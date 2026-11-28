@@ -342,7 +342,7 @@ la primera vez que sólo una de ellas se actualizó.
 |---|---|---|
 | `comprehensive` | spa, eng, por, fra, ita, deu (6) | 292 – 679 |
 | `moderate` | ron, nld, swe, dan, nor, rus, ukr, pol, ces, slk, bul, ell, hun, fin, tur, ara, heb, hin, jpn, kor, yue, tha, vie, ind (24) | 149 – 329 |
-| `basic` | isl, swa, tgl (3) | 105 – 123 |
+| `basic` | isl, swa, tgl (3) | 105 – 121 |
 
 ```php
 $reviewer->languages()->byCoverage('moderate');  // los candidatos a comprehensive
@@ -973,9 +973,9 @@ sistemático se ve enseguida: con ella se vio que los adjetivos búlgaros en «-
 | búlgaro | 50 % / 64 % | 57 % / 26 % |
 | húngaro | 70 % / 59 % | 68 % / 70 % |
 | turco | 54 % / 81 % | — |
-| noruego | 48 % / 88 % | 51 % / 62 % |
-| danés | 42 % / 33 % | 59 % / 53 % |
-| sueco | 46 % / 39 % | 53 % / 27 % |
+| noruego | 48 % / 88 % | 57 % / 62 % |
+| danés | 42 % / 33 % | 65 % / 53 % |
+| sueco | 46 % / 39 % | 78 % / 39 % |
 | rumano | 46 % / 37 % | 80 % / 77 % |
 | islandés | 62 % / 64 % | — |
 | árabe | 30 % / 8 % | 61 % / 6 % |
