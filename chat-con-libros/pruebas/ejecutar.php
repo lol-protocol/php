@@ -689,6 +689,58 @@ if (str_starts_with($tmp, sys_get_temp_dir() . '/chat-libros-pruebas-')) {
     rmdir($tmp);
 }
 
+echo "Codificación del archivo, orden de los libros y opciones de la terminal\n";
+$tmp3 = sys_get_temp_dir() . '/chat-libros-pruebas3-' . getmypid();
+mkdir($tmp3, 0700, true);
+$original = "Título: El año del señor\nAutor: José Ñandú\n\n# Capítulo 1: La niñez\n\nLa señora cantó una canción en la montaña, bajo el cielo azul.\n";
+$codificaciones = [
+    'UTF-8' => $original,
+    'UTF-8 con marca' => "\xEF\xBB\xBF" . $original,
+    'Windows-1252' => mb_convert_encoding($original, 'Windows-1252', 'UTF-8'),
+    'UTF-16 LE' => "\xFF\xFE" . mb_convert_encoding($original, 'UTF-16LE', 'UTF-8'),
+    'UTF-16 BE' => "\xFE\xFF" . mb_convert_encoding($original, 'UTF-16BE', 'UTF-8'),
+];
+foreach ($codificaciones as $nombre => $bytes) {
+    file_put_contents("$tmp3/libro.txt", $bytes);
+    $leido = Libro::desdeArchivo("$tmp3/libro.txt");
+    comprobar("un .txt en $nombre se lee bien (título, autor y texto con ñ y acentos)", $leido->titulo === 'El año del señor' && $leido->autor === 'José Ñandú'
+        && count($leido->pasajes) === 1 && str_contains($leido->pasajes[0]['texto'], 'La señora cantó una canción en la montaña'), $leido->titulo . ' | ' . $leido->autor);
+}
+comprobar('Normaliza::aUtf8 no convierte dos veces un UTF-8 válido', Normaliza::aUtf8('año señor') === 'año señor' && Normaliza::aUtf8('') === '');
+file_put_contents("$tmp3/sin.tsv", mb_convert_encoding("épocas, tiempos\n", 'Windows-1252', 'UTF-8'));
+comprobar('un archivo de sinónimos en Windows-1252 también se lee', Sinonimos::desdeArchivos("$tmp3/sin.tsv")->expandir(['epoca']) === ['epoca', 'tiempo']);
+
+mkdir("$tmp3/orden/ejemplos", 0700, true);
+foreach (['banana.txt', 'Zorro.txt', 'apple.txt', 'Árbol.txt', 'Mango.txt', 'libro 10.txt', 'libro 2.txt'] as $nombreDeLibro) {
+    file_put_contents("$tmp3/orden/ejemplos/$nombreDeLibro", "Título: x\n\nUn párrafo.");
+}
+comprobar('los libros salen en orden alfabético: sin distinguir mayúsculas ni acentos, y «libro 2» antes que «libro 10»',
+    array_map('basename', (new Biblioteca("$tmp3/orden"))->ids()) === ['apple.txt', 'Árbol.txt', 'banana.txt', 'libro 2.txt', 'libro 10.txt', 'Mango.txt', 'Zorro.txt']);
+
+$correr = static fn (string $argumentos, string $entrada = "salir\n"): string => (string) shell_exec(
+    'printf %s ' . escapeshellarg($entrada) . ' | ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/chat.php") . " $argumentos 2>&1; echo \"codigo=\$?\"",
+);
+$muestra = escapeshellarg("$raiz/ejemplos/muestra.txt");
+$s = $correr('--ai');
+comprobar('una opción mal escrita lo dice y muestra el uso, en vez de «no encuentro el libro: --ai»', str_contains($s, 'Opción desconocida: --ai')
+    && str_contains($s, 'Uso: php bin/chat.php') && str_contains($s, 'codigo=1') && !str_contains($s, 'No encuentro el libro'));
+$s = $correr('--ayuda');
+comprobar('--ayuda y -h muestran el uso y salen bien', str_contains($s, 'Uso: php bin/chat.php') && str_contains($s, '--estilo=original') && str_contains($s, 'codigo=0')
+    && str_contains($correr('-h'), 'codigo=0'));
+$s = $correr('--estilo');
+comprobar('--estilo sin valor dice cuál le falta', str_contains($s, '--estilo necesita un valor') && str_contains($s, 'codigo=1'));
+comprobar('dos libros a la vez es un error claro, no se ignora el segundo', str_contains($correr("$muestra $muestra"), 'Solo se acepta un libro') && str_contains($correr("$muestra $muestra"), 'codigo=1'));
+$s = $correr("-- $muestra");
+comprobar('«--» deja pasar una ruta que empieza con «-» y los libros normales siguen funcionando', str_contains($s, 'Las horas de Tomás') && str_contains($s, 'codigo=0'));
+
+if (str_starts_with($tmp3, sys_get_temp_dir() . '/chat-libros-pruebas3-')) {
+    $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($tmp3, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
+    foreach ($it as $f) {
+        $f->isDir() ? rmdir($f->getPathname()) : unlink($f->getPathname());
+    }
+    rmdir($tmp3);
+}
+
 echo "Consistencia: el código fuente y las tablas de PHP y Java\n";
 // PHP lee como parte del nombre de una variable cualquier byte no ASCII que le sigue: "$titulo»" es la variable «titulo»»,
 // vacía, con un aviso. Se escribe «{$titulo}». Ya pasó tres veces (dos mías y una en bin/preparar-quijote.php).
@@ -706,6 +758,15 @@ if (!function_exists('token_get_all')) {
     }
     comprobar('ninguna variable lleva una letra no ASCII pegada (el error de «$titulo»); se escribe «{$titulo}»', $mal === [] && count($archivosPhp) > 10, implode(', ', $mal));
 }
+
+// Una cifra de pruebas escrita a mano en un documento se desactualiza al agregar una prueba (pasó: el README decía 181 con 186).
+$conCifra = [];
+foreach (array_merge(["$raiz/README.md"], glob("$raiz/docs/*.mmd") ?: []) as $documento) {
+    if (preg_match('/\b\d+ pruebas\b/u', (string) file_get_contents($documento), $cifra)) {
+        $conCifra[] = basename($documento) . ': «' . $cifra[0] . '»';
+    }
+}
+comprobar('el README y los diagramas no llevan cifras de pruebas escritas a mano (se desactualizan)', $conCifra === [], implode(', ', $conCifra));
 
 $java = (string) file_get_contents("$raiz/java/src/chatlibros/Normaliza.java");
 $entreComillas = static function (string $patron, string $texto): array {

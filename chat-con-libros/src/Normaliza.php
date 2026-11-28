@@ -37,6 +37,27 @@ final class Normaliza
     /** @var array<string,true>|null */
     private static ?array $vacias = null;
 
+    /**
+     * El contenido de un archivo de texto como UTF-8, sea cual sea su codificación: UTF-16 (el
+     * «Unicode» del Bloc de notas, que empieza con una marca de orden de bytes), UTF-8 con o sin
+     * marca, y, si los bytes no son UTF-8 válido, Windows-1252 (que cubre Latin-1, lo más común en
+     * libros viejos). Sin esto, un .txt en Windows-1252 se leía como basura sin avisar.
+     * Java hace lo mismo (Normaliza.aUtf8).
+     */
+    public static function aUtf8(string $bytes): string
+    {
+        if (str_starts_with($bytes, "\xFF\xFE")) {
+            return mb_convert_encoding(substr($bytes, 2), 'UTF-8', 'UTF-16LE');
+        }
+        if (str_starts_with($bytes, "\xFE\xFF")) {
+            return mb_convert_encoding(substr($bytes, 2), 'UTF-8', 'UTF-16BE');
+        }
+        if (str_starts_with($bytes, "\xEF\xBB\xBF")) {
+            $bytes = substr($bytes, 3);
+        }
+        return mb_check_encoding($bytes, 'UTF-8') ? $bytes : mb_convert_encoding($bytes, 'UTF-8', 'Windows-1252');
+    }
+
     /** Minúsculas y sin acentos (ñ pasa a n). */
     public static function texto(string $s): string
     {

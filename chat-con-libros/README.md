@@ -34,7 +34,9 @@ con IA: no gastan una llamada.
 
 ## Formato del libro
 
-Un archivo de texto en UTF-8:
+Un archivo de texto. Lo normal es UTF-8, pero también se leen solos los de **Windows-1252** (Latin-1,
+lo común en libros viejos) y **UTF-16** (el «Unicode» del Bloc de notas): se detecta la codificación y
+no hace falta convertir nada. Así:
 
 ```text
 Título: Las horas de Tomás
@@ -103,6 +105,7 @@ php bin/chat.php mis-libros/mi.txt     # tu libro (.txt)
 php bin/chat.php mis-libros/mi.epub    # un EPUB
 php bin/chat.php mis-libros/Un-autor   # una carpeta con varios libros
 php bin/chat.php --ia mis-libros/mi.txt  # además redacta con Claude (ver «Modo con IA»)
+php bin/chat.php --ayuda               # todas las opciones
 ```
 
 Escribe una pregunta y Enter; `salir` termina. En la terminal, una pregunta corta como «¿y la
@@ -293,7 +296,7 @@ editores los dibujan, y `mmdc` (mermaid-cli) los convierte a SVG o PNG.
 ## Pruebas
 
 ```bash
-php pruebas/ejecutar.php              # 181 pruebas: el núcleo, el Quijote y su paráfrasis, los EPUB, las colecciones, la API web y el modo con IA (con un cliente falso)
+php pruebas/ejecutar.php              # el núcleo, el Quijote y su paráfrasis, los EPUB, las colecciones, la API web y el modo con IA (con un cliente falso)
 php bin/vectores.php --comprobar      # que pruebas/vectores.tsv esté al día
 ```
 
@@ -305,7 +308,7 @@ El port de Java lee el mismo archivo y debe dar lo mismo:
 
 ```bash
 javac -encoding UTF-8 -d /tmp/chat-libros $(find java -name '*.java')
-java -cp /tmp/chat-libros chatlibros.EjecutarPruebas   # 55 pruebas del port (la parte sin IA)
+java -cp /tmp/chat-libros chatlibros.EjecutarPruebas   # las pruebas del port (la parte sin IA)
 ```
 
 `pruebas/evaluacion.tsv` tiene preguntas de ejemplo con los pasajes que las responden. Las pruebas

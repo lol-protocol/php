@@ -1,7 +1,6 @@
 package chatlibros;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -30,7 +29,7 @@ public final class Sinonimos {
         Sinonimos sinonimos = new Sinonimos();
         for (Path ruta : rutas) {
             if (Files.isRegularFile(ruta)) {
-                sinonimos.agregarTexto(Files.readString(ruta, StandardCharsets.UTF_8));
+                sinonimos.agregarTexto(Normaliza.aUtf8(Files.readAllBytes(ruta)));
             }
         }
         return sinonimos;

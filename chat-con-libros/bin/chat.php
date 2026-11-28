@@ -9,6 +9,7 @@ declare(strict_types=1);
  *   php bin/chat.php ruta/al/libro.epub       # un EPUB
  *   php bin/chat.php mis-libros/Un-autor      # una carpeta con varios libros: se consulta como uno solo
  *   php bin/chat.php --ia ruta/al/libro.txt   # además redacta con Claude (ver README: modo con IA)
+ *   php bin/chat.php --ayuda                  # todas las opciones
  *   php bin/chat.php --estilo=original ejemplos/quijote.txt   # libros largos: el texto como lo escribió el autor
  *                                                             # (por defecto «moderno»; en la conversación: /original, /moderno)
  *
@@ -23,20 +24,54 @@ use ChatLibros\Dialogo;
 use ChatLibros\GeneradorClaude;
 use ChatLibros\Parafrasea;
 
+function uso(): string
+{
+    return <<<'TXT'
+Uso: php bin/chat.php [opciones] [libro.txt | libro.epub | carpeta]
+
+Sin argumento usa ejemplos/muestra.txt. Una carpeta con varios libros se consulta como uno solo.
+
+Opciones:
+  --ia                 además redacta la respuesta con Claude (ver «Modo con IA» en el README)
+  --estilo=moderno     libros largos: lo cuenta en español de hoy (por defecto)
+  --estilo=original    libros largos: el texto como lo escribió el autor
+  --ayuda, -h          muestra esto
+  --                   lo que sigue es la ruta del libro, aunque empiece con «-»
+
+En la conversación: «salir» (o Ctrl+D) termina; /original y /moderno cambian el estilo.
+
+TXT;
+}
+
 $usarIa = false;
 $estilo = Parafrasea::MODERNO;
 $ruta = null;
+$soloRutas = false;
 foreach (array_slice($argv, 1) as $argumento) {
-    if ($argumento === '--ia') {
+    if (!$soloRutas && $argumento === '--') {
+        $soloRutas = true;
+    } elseif (!$soloRutas && in_array($argumento, ['-h', '--help', '--ayuda'], true)) {
+        echo uso();
+        exit(0);
+    } elseif (!$soloRutas && $argumento === '--ia') {
         $usarIa = true;
-    } elseif (str_starts_with($argumento, '--estilo=')) {
+    } elseif (!$soloRutas && $argumento === '--estilo') {
+        fwrite(STDERR, "--estilo necesita un valor: --estilo=moderno o --estilo=original.\n");
+        exit(1);
+    } elseif (!$soloRutas && str_starts_with($argumento, '--estilo=')) {
         $estilo = substr($argumento, strlen('--estilo='));
         if ($estilo !== Parafrasea::MODERNO && $estilo !== Parafrasea::ORIGINAL) {
             fwrite(STDERR, "--estilo debe ser «moderno» o «original».\n");
             exit(1);
         }
+    } elseif (!$soloRutas && str_starts_with($argumento, '-')) {
+        fwrite(STDERR, "Opción desconocida: $argumento\n\n" . uso());
+        exit(1);
     } elseif ($ruta === null) {
         $ruta = $argumento;
+    } else {
+        fwrite(STDERR, "Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).\n");
+        exit(1);
     }
 }
 $ruta ??= __DIR__ . '/../ejemplos/muestra.txt';

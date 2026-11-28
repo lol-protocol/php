@@ -7,7 +7,8 @@ namespace ChatLibros;
  * Un libro en texto plano (o EPUB), dividido en pasajes (párrafos) con el capítulo en que están, o
  * una colección de varios libros (por ejemplo, la obra de un autor) que se consulta como uno solo.
  *
- * Formato que se espera (ver README.md):
+ * Formato que se espera (ver README.md); el archivo puede estar en UTF-8, Windows-1252 o UTF-16
+ * (ver Normaliza::aUtf8):
  *   - «Título:» y «Autor:» en cualquier línea; si faltan, se usan valores genéricos.
  *   - «# Capítulo …» (o una línea que empiece por «Capítulo ») abre un capítulo.
  *   - Los párrafos se separan con una línea en blanco.
@@ -128,6 +129,6 @@ final class Libro
         if ($texto === false) {
             throw new \RuntimeException("No se pudo leer el libro: $ruta");
         }
-        return self::desdeTexto($texto);
+        return self::desdeTexto(Normaliza::aUtf8($texto));
     }
 }

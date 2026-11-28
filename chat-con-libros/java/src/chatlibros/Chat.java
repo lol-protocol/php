@@ -24,6 +24,22 @@ public final class Chat {
 
     public static void main(String[] args) throws IOException {
         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
+        // También los errores: System.err usa la codificación de la plataforma y sin esto salían «Opci?n».
+        System.setErr(new PrintStream(new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF_8));
+        if (args.length > 0 && List.of("-h", "--help", "--ayuda").contains(args[0])) {
+            System.out.println("Uso: java -cp <carpeta> chatlibros.Chat [libro.txt]");
+            System.out.println("Sin argumento usa ejemplos/muestra.txt. El port a Java lee un .txt a la vez y sin IA:");
+            System.out.println("para EPUB, carpetas de libros, --ia o --estilo usa php bin/chat.php.");
+            return;
+        }
+        if (args.length > 1) {
+            System.err.println("Solo se acepta un libro (llegó también: " + args[1] + ").");
+            System.exit(1);
+        }
+        if (args.length == 1 && args[0].startsWith("-")) {
+            System.err.println("Opción desconocida: " + args[0] + ". El port a Java solo acepta la ruta de un .txt (--ayuda).");
+            System.exit(1);
+        }
         Path ruta = Path.of(args.length > 0 ? args[0] : "ejemplos/muestra.txt");
         if (Files.isDirectory(ruta) || ruta.toString().toLowerCase(Locale.ROOT).endsWith(".epub")) {
             System.err.println("El port a Java lee un .txt a la vez: para un EPUB o una carpeta de libros usa php bin/chat.php.");

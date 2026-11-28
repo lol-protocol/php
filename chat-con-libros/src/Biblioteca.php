@@ -36,8 +36,7 @@ final class Biblioteca
             if (!is_dir($this->raiz . '/' . $carpeta)) {
                 continue; // p. ej. mis-libros/, que no existe hasta que pones algo ahí
             }
-            $entradas = scandir($this->raiz . '/' . $carpeta) ?: [];
-            sort($entradas);
+            $entradas = self::ordenar(scandir($this->raiz . '/' . $carpeta) ?: []);
             $archivos = $colecciones = [];
             foreach ($entradas as $entrada) {
                 $ruta = $this->raiz . '/' . $carpeta . '/' . $entrada;
@@ -97,14 +96,26 @@ final class Biblioteca
     public static function librosDe(string $carpeta): array
     {
         $libros = [];
-        $entradas = scandir($carpeta) ?: [];
-        sort($entradas);
+        $entradas = self::ordenar(scandir($carpeta) ?: []);
         foreach ($entradas as $entrada) {
             if ($entrada !== '' && $entrada[0] !== '.' && self::esLibro($entrada) && is_file($carpeta . '/' . $entrada)) {
                 $libros[] = rtrim($carpeta, '/') . '/' . $entrada;
             }
         }
         return $libros;
+    }
+
+    /**
+     * Orden alfabético de verdad: sin distinguir mayúsculas ni acentos y con los números por su
+     * valor («libro 2» antes que «libro 10»). Con sort() salía «Mango, Zorro, apple, banana, Árbol».
+     *
+     * @param list<string> $nombres
+     * @return list<string>
+     */
+    private static function ordenar(array $nombres): array
+    {
+        usort($nombres, static fn (string $a, string $b): int => strnatcmp(Normaliza::texto($a), Normaliza::texto($b)) ?: strcmp($a, $b));
+        return $nombres;
     }
 
     private static function esLibro(string $nombre): bool
