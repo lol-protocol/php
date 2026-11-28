@@ -325,7 +325,7 @@ test('normalesDeAltura: la inclinación está limitada, así que ni un cráter d
   const n = T.normalesDeAltura(escalon, ancho, alto, 5);
   for (let i = 0; i < ancho * alto; i++) {
     const [, , z] = decodificar(n, i);
-    assert.ok(z > 0.8, `z = ${z}: más inclinada que el tope`);
+    assert.ok(z > 0.9, `z = ${z}: más inclinada que el tope`);
   }
 });
 
@@ -372,7 +372,7 @@ test('formaCrater: -1 en el centro, sin escalón en el borde y 0 lejos del crát
 });
 
 test('valorCrater: el cráter oscurece poco (nada de agujeros negros) y el reborde apenas se insinúa', () => {
-  assert.ok(T.valorCrater(0) >= -0.12, `centro: ${T.valorCrater(0)}`);
+  assert.ok(T.valorCrater(0) >= -0.08, `centro: ${T.valorCrater(0)}`);
   assert.ok(T.valorCrater(0) < 0, 'el centro debe oscurecerse algo');
   let rebordeMaximo = 0;
   for (let d = 0.9; d < 1.3; d += 0.01) rebordeMaximo = Math.max(rebordeMaximo, T.valorCrater(d));
@@ -398,7 +398,7 @@ test('ningún cráter es un hoyito de uno o dos píxeles: el más pequeño ocupa
   assert.ok(tocados >= 30, `el cráter más pequeño ocupa solo ${tocados} píxeles`);
 });
 
-test('relieve plano: la inclinación media es mínima y ninguna pared pasa de unos 31°', () => {
+test('relieve alisado: la inclinación media es mínima y ninguna pared pasa de unos 19°', () => {
   for (const a of ASTROS) {
     const n = T.generarNormales(a, 128, 64);
     if (!n) continue;
@@ -408,7 +408,7 @@ test('relieve plano: la inclinación media es mínima y ninguna pared pasa de un
       suma += g;
       if (g > maxima) maxima = g;
     }
-    assert.ok(suma / (128 * 64) < 0.12, `${a.id}: inclinación media ${(suma / (128 * 64)).toFixed(3)}`);
-    assert.ok(maxima < 0.56, `${a.id}: la pared más inclinada llega a ${maxima.toFixed(2)}`);
+    assert.ok(suma / (128 * 64) < 0.06, `${a.id}: inclinación media ${(suma / (128 * 64)).toFixed(3)}`);
+    assert.ok(maxima < 0.36, `${a.id}: la pared más inclinada llega a ${maxima.toFixed(2)}`);
   }
 });

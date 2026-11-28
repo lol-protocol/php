@@ -167,12 +167,16 @@
   // Color: el centro del cráter se oscurece muy poco. Antes era el doble y con un escalón duro en el borde,
   // y los cráteres se veían como agujeros oscuros.
   function valorCrater(d) {
-    return 0.1 * formaCrater(d);
+    return 0.07 * formaCrater(d);
   }
 
   // Cuántos de los cráteres que pide el catálogo se dibujan, y el radio mínimo (en fracción del ancho de la
   // textura). Muchos hoyitos iguales y juntos incomodan a quien tiene tripofobia: mejor pocos, y más anchos.
   const DENSIDAD_CRATERES = 0.5;
+
+  // Octavas de ruido del terreno de los cuerpos rocosos y helados. Con 5 había grano fino; con 3 el terreno
+  // es una mancha suave (alisado: la preferencia de quien lo usa).
+  const OCTAVAS_TERRENO = 3;
   const RADIO_MINIMO_CRATER = 1 / 170;
 
   function estamparCrateres(mapa, ancho, alto, cantidad, rng, perfil) {
@@ -254,7 +258,7 @@
 
         switch (tx.tipo) {
           case 'rocoso': {
-            const h = muestraEsfera(u, v, tx.escala || 3, semilla, 5) + relieve[i];
+            const h = muestraEsfera(u, v, tx.escala || 3, semilla, OCTAVAS_TERRENO) + relieve[i];
             c = rampa(paleta, clamp(h, 0, 1));
             if (tx.maria) {
               const m = muestraEsfera(u, v, 1.6, semilla + 7, 3);
@@ -318,7 +322,7 @@
             break;
           }
           case 'hielo': {
-            const h = muestraEsfera(u, v, tx.escala || 4, semilla, 5) + relieve[i];
+            const h = muestraEsfera(u, v, tx.escala || 4, semilla, OCTAVAS_TERRENO) + relieve[i];
             c = rampa(paleta, clamp(h, 0, 1));
             if (tx.lineas) {
               // Grietas: líneas finas donde el ruido cruza un valor, como las de Europa.
@@ -365,7 +369,7 @@
     const semilla = semillaDe(astro.id);
     const crateres = mapaCrateres(astro, ancho, alto, perfilRelieve);
     // Ruido fino del terreno: el hielo es liso (Europa debe verse como hielo con grietas, no arrugado).
-    const amplitudDetalle = tx.tipo === 'hielo' ? 0.04 : 0.1;
+    const amplitudDetalle = tx.tipo === 'hielo' ? 0.015 : 0.03;
     const salida = new Float32Array(ancho * alto);
     for (let y = 0; y < alto; y++) {
       const v = (y + 0.5) / alto;
@@ -384,8 +388,8 @@
   // se encoge hacia los polos con el coseno de la latitud). La inclinación se limita para que ni los cráteres
   // más pequeños den una pared vertical. Se calcula en la CPU y con las alturas sin redondear: derivarlas en
   // el shader con dFdx daba píxeles sueltos en el borde de los cráteres.
-  // Pendiente máxima (tangente del ángulo): 0,6 son unos 31°. Con más, los cráteres pequeños daban paredes.
-  const TOPE_INCLINACION = 0.6;
+  // Pendiente máxima (tangente del ángulo): 0,35 son unos 19°. Con más, los cráteres pequeños daban paredes.
+  const TOPE_INCLINACION = 0.35;
 
   function normalesDeAltura(altura, ancho, alto, fuerza) {
     const salida = new Uint8Array(ancho * alto * 4);
@@ -413,7 +417,7 @@
 
   // Cuánto se inclina la normal con el relieve. Los cuerpos helados llevan menos que los rocosos, y
   // textura.relieve ajusta astro por astro (1 = lo normal).
-  const FUERZA_RELIEVE = 0.06;
+  const FUERZA_RELIEVE = 0.04;
 
   function generarNormales(astro, ancho, alto) {
     ancho = ancho || 512;
