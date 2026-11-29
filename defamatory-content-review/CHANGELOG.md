@@ -4,6 +4,9 @@
 
 ### Corregido
 
+- **`composer.json` declara las extensiones que la librería ya usaba** (`ext-mbstring`, con 75 usos de `mb_*` en
+  `src/`, y `ext-ctype`): el README ya decía que `mbstring` era un requisito, pero Composer no lo comprobaba, y sin
+  ella el fallo llegaba en medio de una revisión. El README explica además cómo se carga sin Composer (`Loader`).
 - **Adjetivos del sueco, el danés y el noruego** (`NordicInflection`, `SwedishInflection`): los acabados en
   «-e» («moderne») ya no reciben «-ee» ni «-et» (0 % de precisión contra UniMorph) y los acabados en «-t» no
   reciben una segunda «t» en el neutro. En sueco, los participios y adjetivos en «-ad»/«-d» y en «-en» llevan

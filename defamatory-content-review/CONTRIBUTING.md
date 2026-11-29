@@ -48,20 +48,20 @@ Al revisar un idioma, amplía también su entrada en
 
 ## Cómo revisar un diccionario
 
-1. Abrí `config/languages/<código>.php` (por ejemplo `config/languages/pol.php`
+1. Abre `config/languages/<código>.php` (por ejemplo `config/languages/pol.php`
    para polaco). El `código` es ISO 639-3, tres letras — está también en
    `meta.code` dentro del propio archivo.
 2. Cada entrada es:
    ```php
    ['word' => 'suka', 'riskType' => 'animal', 'severity' => 'high'],
    ```
-   Revisá `word` (¿es realmente así, con la ortografía correcta?),
+   Revisa `word` (¿es realmente así, con la ortografía correcta?),
    `riskType` (debe ser uno de los 11 definidos en
    `config/risk-categories.php`: `animal`, `intelectual`, `discapacidad`,
    `fisico`, `moral`, `genero`, `ordinario`, `burlesco`, `etnico`,
    `religioso`, `fonetico`) y `severity` (`low`, `medium` o `high`).
 3. Si el término también es o podría ser un nombre o apellido real,
-   agregá `'nameCollision' => true`:
+   agrega `'nameCollision' => true`:
    ```php
    ['word' => 'cerda', 'riskType' => 'animal', 'severity' => 'medium', 'nameCollision' => true],
    ```
@@ -71,10 +71,10 @@ Al revisar un idioma, amplía también su entrada en
    Sin este flag, un término legítimo como apellido quedaría bloqueado sin
    posibilidad de excepción.
    Si la palabra es, ante todo, una palabra cotidiana («яйца» = huevos,
-   «leche», «כוס» = vaso), agregá `'ambiguous' => true`: `validateName()` la
+   «leche», «כוס» = vaso), agrega `'ambiguous' => true`: `validateName()` la
    sigue marcando, pero `ChatLineReviewer` la ignora para no censurar
    «compra huevos y pan».
-4. Corregí, quitá o agregá entradas según haga falta. Un término mal
+4. Corrige, quita o agrega entradas según haga falta. Un término mal
    clasificado (categoría o severidad equivocada) es tan importante de
    corregir como uno que falta.
 5. No dupliques una palabra en dos categorías distintas dentro del mismo
@@ -131,7 +131,7 @@ niveles y sus mínimos de palabras, verificados por
 El mínimo de palabras es una condición necesaria, no suficiente: subir
 `coverage` a `comprehensive` sólo porque el conteo lo permite, sin haber
 hecho la revisión nativa descrita arriba, reintroduce exactamente el
-problema que esta guía busca evitar. Subí el nivel únicamente cuando el
+problema que esta guía busca evitar. Sube el nivel únicamente cuando el
 diccionario completo — no sólo el conteo — pasó esa revisión.
 
 ## Verificar los cambios
