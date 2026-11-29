@@ -3,6 +3,12 @@
 What changed in `document-formats/`, newest first. Each entry names the pull request that
 carries the details. Dates are those of the merge.
 
+## Unreleased
+
+- Fixed: `parseCSV()` split a quoted field that holds a line break into two rows (PHP's `fgetcsv()`, used
+  by the importer, reads it as one); it now cuts records outside quotes, and a quote opens a field only at
+  its start, so `Tablet 10"` is still plain text. (#726)
+
 ## 2026-11-15
 
 - Test: `tests/pruebas_navegador.py` opens the demo in Chromium and checks the 30 languages (`lang`, `dir`, no
