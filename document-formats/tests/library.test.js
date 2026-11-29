@@ -59,6 +59,14 @@ test('parseCSV converts known numeric columns and leaves placeholders as text', 
     assert.equal(rows[0].format_name, 'A4');
 });
 
+test('parseCSV keeps a line break inside quotes in its field, and reads CRLF files and a BOM', () => {
+    const rows = parseCSV('\ufeffformat_name,notes\r\nA4,"first line\nsecond ""quoted"" line"\r\nA5,plain\r\n');
+    assert.deepEqual(rows, [
+        {format_name: 'A4', notes: 'first line\nsecond "quoted" line'},
+        {format_name: 'A5', notes: 'plain'},
+    ]);
+});
+
 test('findEquivalents finds a same-height match whose width is far away', () => {
     // Regression: a width-only pre-filter once hid this 93% match.
     const converter = new FormatConverter([
