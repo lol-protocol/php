@@ -23,13 +23,13 @@ if ($language === '' || !is_file($list)) {
 }
 $limit = max(1, (int) ($argv[3] ?? 50000));
 $chat = ChatLineReviewer::create(__DIR__ . '/../config', $language);
-$out = fopen('php://stdout', 'w');
+$out = STDOUT;
 fputcsv($out, ['rango', 'palabra', 'decision', 'tipos', 'termino']);
 $rank = 0;
 $flagged = 0;
 
 foreach (new SplFileObject($list) as $line) {
-    $word = trim(explode(' ', trim((string) $line))[0] ?? '');
+    $word = trim(explode(' ', trim((string) $line))[0]);
     if ($word === '') {
         continue;
     }
