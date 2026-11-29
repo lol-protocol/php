@@ -37,6 +37,22 @@ Requiere PHP >= 8.1 y la extensión `mbstring`. La extensión `intl` es opcional
 sin ella el japonés, el cantonés y el tailandés sólo se reconocen por palabra
 suelta (ver «Idiomas sin espacios»).
 
+`composer.json` declara `ext-mbstring` y `ext-ctype` como requisitos, así que Composer avisa si falta una.
+
+**Sin Composer.** Quien usa la librería desde otra carpeta del repositorio (hoy `url-routing/` y `sistema-nuevo/`)
+la carga con `Loader`, que no depende de nada:
+
+```php
+require __DIR__ . '/../defamatory-content-review/src/Loader.php';
+
+if (\DefamatoryContentReview\Loader::exists(__DIR__ . '/../defamatory-content-review')) {
+    \DefamatoryContentReview\Loader::register(__DIR__ . '/../defamatory-content-review');
+}
+```
+
+`exists()` dice si la carpeta trae la librería (un revisor de chat en `src/Chat`) y `register()` instala el cargador una
+sola vez por carpeta.
+
 ## Uso
 
 ```php
