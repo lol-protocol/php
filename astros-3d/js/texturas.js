@@ -200,6 +200,29 @@
     return mapa;
   }
 
+  // Manchas volcánicas (Ío). Igual que con los cráteres: muchas manchas pequeñas y brillantes, juntas, incomodan a
+  // quien tiene tripofobia (Ío tenía 38 puntos y los 38 de menos de 40 píxeles). Ahora hay menos, son más anchas,
+  // de borde suave (sin el cono de punta) y mezclan menos con el color vivo.
+  const DENSIDAD_VOLCANES = 0.4;
+  const RADIO_MINIMO_VOLCAN = 1 / 90;      // en fracción del ancho de la textura
+  const INTENSIDAD_VOLCANES = 0.5;         // antes 0,9
+
+  // Forma de una mancha: 1 en el centro y 0 en el borde, sin escalón ni punta (la pendiente en el borde es 0).
+  function perfilVolcan(d) {
+    return d < 1 ? Math.pow(1 - d * d, 2) : 0;
+  }
+
+  function estamparVolcanes(mapa, ancho, alto, cantidad, rng) {
+    const n = Math.round(cantidad * DENSIDAD_VOLCANES);
+    const rMin = ancho * RADIO_MINIMO_VOLCAN;
+    for (let i = 0; i < n; i++) {
+      const cx = rng() * ancho;
+      const cy = rng() * alto;
+      const r = rMin + (ancho / 60) * rng();
+      estampar(mapa, ancho, alto, cx, cy, r, perfilVolcan);
+    }
+  }
+
   // Mancha elíptica (Gran Mancha Roja, Gran Mancha Oscura): devuelve la mezcla 0..1 en (u, v).
   function mezclaMancha(u, v, mancha) {
     const mu = (mancha.lon / 360 + 1) % 1;
@@ -243,10 +266,7 @@
     const oceano = (tx.oceano || []).map(hexARgb);
     const tierraFirme = (tx.tierra || []).map(hexARgb);
     if (tx.tipo === 'volcanico') {
-      for (let i = 0; i < (tx.volcanes || 0); i++) {
-        estampar(marcas, ancho, alto, rng() * ancho, rng() * alto, 2 + rng() * 5,
-          function (d) { return d < 1 ? 1 - d : 0; });
-      }
+      estamparVolcanes(marcas, ancho, alto, tx.volcanes || 0, rng);
     }
     for (let y = 0; y < alto; y++) {
       const v = (y + 0.5) / alto;
@@ -317,7 +337,7 @@
             c = rampa(paleta.slice(0, 3), clamp(h * 1.4, 0, 1));
             const marca = clamp(marcas[i], 0, 1);
             if (marca > 0) {
-              c = mezclar(c, paleta[4] || paleta[paleta.length - 1], marca * 0.9);
+              c = mezclar(c, paleta[4] || paleta[paleta.length - 1], marca * INTENSIDAD_VOLCANES);
             }
             break;
           }
@@ -490,6 +510,10 @@
     temperaturaARgb: temperaturaARgb,
     generarTextura: generarTextura,
     formaCrater: formaCrater,
+    perfilVolcan: perfilVolcan,
+    estamparVolcanes: estamparVolcanes,
+    DENSIDAD_VOLCANES: DENSIDAD_VOLCANES,
+    INTENSIDAD_VOLCANES: INTENSIDAD_VOLCANES,
     valorCrater: valorCrater,
     estamparCrateres: estamparCrateres,
     DENSIDAD_CRATERES: DENSIDAD_CRATERES,
