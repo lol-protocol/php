@@ -81,3 +81,21 @@ test('ningún tinte de la paleta de un atuendo es imposible en su época, y cada
     }
   }
 });
+
+test('una etnia sin trajes con su nombre no se viste con los que otro pueblo reclamó con su prefijo (un inuit no sale de sami)', () => {
+  const reclamados = (id) => ETNIAS.filter((e) => e.id !== id).flatMap((e) => e.prefijos ?? []);
+  for (const e of ETNIAS.filter((x) => !x.prefijos)) {
+    const ajenos = reclamados(e.id);
+    for (let semilla = 1; semilla <= 40; semilla++) {
+      const p = generarPersona({ etnia: e.id, semilla, sexo: semilla % 2 ? 'f' : 'm', anio: semilla % 4 === 0 ? 1900 : undefined });
+      const ajeno = ajenos.some((pre) => p.atuendo.startsWith(pre));
+      // Solo si ya no queda otro (y entonces lo dice un aviso).
+      assert.ok(!ajeno || p.avisos.some((a) => /otro pueblo/.test(a)), `${e.id}/${semilla}: ${p.atuendo} es de otro pueblo y no hay aviso`);
+    }
+  }
+  for (let semilla = 1; semilla <= 100; semilla++) {
+    assert.doesNotMatch(generarPersona({ etnia: 'inuit', semilla, sexo: semilla % 2 ? 'f' : 'm' }).atuendo, /^sami/);
+    assert.doesNotMatch(generarPersona({ etnia: 'mestizo-latinoamericano', semilla }).atuendo, /^isleno/);
+    assert.doesNotMatch(generarPersona({ etnia: 'afrolatino', semilla }).atuendo, /^isleno/);
+  }
+});
