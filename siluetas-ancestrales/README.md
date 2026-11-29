@@ -62,6 +62,28 @@ const paleta = generarPaleta({ esquema: 'triada', semilla: 9 });   // { A, B, C,
 
 En el navegador, sin módulos: `<script src="dist/siluetas-ancestrales.js">` expone `window.SiluetasAncestrales` con las mismas funciones.
 
+### Referencia de la API
+
+Todo sale de `src/index.js` (y, empaquetado, de `window.SiluetasAncestrales` en `dist/`).
+
+| Exportación | Qué hace |
+|---|---|
+| `generarSVG(opciones)` | el SVG (texto) de una persona; con `ropaNueva` o `estilo` viste ropa inventada |
+| `generarPersona(opciones)` | la descripción (JSON simple) de una persona del catálogo; ver las opciones abajo |
+| `generarPersonaConRopaNueva(opciones)` | lo mismo, con ropa inventada por `generarRopaNueva` en lugar de un atuendo |
+| `renderizar(persona, { detalle, fondo, contorno, compacto, vista })` | dibuja una persona ya descrita |
+| `generarRopaNueva({ semilla, sexo, estilo, esquema, paleta })` | inventa prendas combinando plantillas; devuelve `{ prendas, paleta, nombre }` |
+| `generarPaleta({ esquema, semilla, base })` | una paleta `{ A, B, C, D }` según un esquema de color |
+| `buscarAtuendos({ region, regiones, prefijos, anio, sexo, clase, edad })` | los atuendos que cumplen los filtros (con `edad`, solo los de esa edad) |
+| `generarFamilia(opciones)`, `nombreDeRuta(ruta)`, `GENERACIONES_MIN`, `GENERACIONES_MAX` | el árbol de ascendencia (ver «Árbol de ascendencia») y el nombre de cada lugar (`'pm'` es «Abuela paterna») |
+| `listarCatalogo()`, `listarRegiones()` | cuántas entradas tiene cada parte del catálogo y las regiones con su nombre |
+| `tintesDelAnio(ids, anio)` | los tintes de una lista que ya existían ese año; si ninguno, los más parecidos de su familia, con `sustituye` |
+| `edadesDe(atuendo)` | `[mínima, máxima]` de edades de un atuendo (las que declara, desde 16 si lleva una prenda de adulto, o 2 a 100) |
+| `distribucionColor`, `catalogoColores`, `perfilDe`, `PERFILES` | el catálogo de colores de cada prenda y la probabilidad de cada color (ver «Catálogo de colores por prenda») |
+| `muestrearColor`, `muestrearColorLibre` | eligen un color de una prenda según esa probabilidad (el segundo, para cualquier prenda suelta) |
+| `poseAleatoria(azar, intensidad, perfil)`, `POSE_FIRME`, `POSTURAS`, `CORPULENCIAS` | las poses (casual, firme, infantil, mayor) y las complexiones y posturas con nombre |
+| `ATUENDOS`, `PRENDAS`, `ETNIAS`, `TINTES`, `TINTES_POR_ID`, `PIELES`, `CABELLOS`, `REGIONES`, `PEINADOS`, `BARBAS`, `TOCADOS`, `PATRONES_ID` | los datos del catálogo, para listarlos o armar una interfaz |
+
 ### Opciones de `generarPersona` / `generarSVG`
 
 | Opción | Qué hace |
@@ -206,7 +228,7 @@ Después corre las pruebas y `node bin/construir.js`. La guía paso a paso, con 
 
 ## Cobertura por país
 
-`node bin/cobertura.js` cruza la prioridad genealógica de cada país (`../Listado-paises/priorizacion.csv`) con lo que el catálogo trae para él y dice dónde faltan pueblos: ordena los países por prioridad y los marca 🟢 (ropa **propia** de mujer y de hombre en casi todas las décadas de 1700 a 1950), 🟡 (solo ropa **genérica** de su región, o propia incompleta) o 🔴 (ni siquiera genérica). «Propia» es la ropa hecha para el pueblo (su nombre está en el atuendo); «genérica», la de la región, que sirve a muchos pueblos (por ejemplo, Noruega y Finlandia usan «Europa rural»). Opciones: `--estado amarillo`, `--todos` (incluye los excluidos), `--desde` y `--hasta`, `--csv ruta` y `-o archivo.md`.
+`node bin/cobertura.js` cruza la prioridad genealógica de cada país (`../Listado-paises/priorizacion.csv`) con lo que el catálogo trae para él y dice dónde faltan pueblos: ordena los países por prioridad y los marca 🟢 (ropa **propia** de mujer y de hombre en casi todas las décadas de 1700 a 1950), 🟡 (solo ropa **genérica** de su región, o propia incompleta) o 🔴 (ni siquiera genérica). «Propia» es la ropa hecha para el pueblo (su nombre está en el atuendo); «genérica», la de la región, que sirve a muchos pueblos (por ejemplo, Luxemburgo o Malta usan «Europa rural»). Opciones: `--estado amarillo`, `--todos` (incluye los excluidos), `--desde` y `--hasta`, `--csv ruta` y `-o archivo.md`.
 
 El mapeo de cada país a sus regiones y etnias está en [`datos/paises-regiones.json`](datos/paises-regiones.json): es **aproximado y editable**, una guía para decidir qué agregar y no un dato demográfico. Una prueba exige que todo país del CSV esté ahí.
 
