@@ -27,6 +27,43 @@ class ConfigTest extends TestCase
         return $key;
     }
 
+    public function testLoadFailsWhenEnvFileCannotBeRead(): void
+    {
+        // A directory stands in for an unreadable file (chmod does not stop root, who runs the CI containers).
+        $dir = sys_get_temp_dir() . '/config-test-' . str_replace('.', '', uniqid());
+        mkdir($dir);
+
+        try {
+            $this->expectException(\RuntimeException::class);
+            $this->expectExceptionMessage(basename($dir));
+            Config::load([], $dir);
+        } finally {
+            rmdir($dir);
+        }
+    }
+
+    public function testLoadErrorDoesNotRevealTheFullPath(): void
+    {
+        $dir = sys_get_temp_dir() . '/config-test-' . str_replace('.', '', uniqid());
+        mkdir($dir);
+
+        try {
+            Config::load([], $dir);
+            $this->fail('Se esperaba una excepción.');
+        } catch (\RuntimeException $e) {
+            $this->assertStringNotContainsString(sys_get_temp_dir(), $e->getMessage());
+        } finally {
+            rmdir($dir);
+        }
+    }
+
+    public function testLoadIgnoresMissingEnvFile(): void
+    {
+        Config::load(['X' => '1'], sys_get_temp_dir() . '/no-existe-' . uniqid());
+
+        $this->assertSame('1', Config::get('X'));
+    }
+
     public function testGetReturnsDefaultWhenUnset(): void
     {
         Config::load([]);
