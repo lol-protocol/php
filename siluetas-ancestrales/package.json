@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Generador de siluetas de frente de personas ancestrales, en JS y SVG, con un catálogo grande de ropa y un generador de prendas y colores.",
+  "description": "Generador de siluetas de frente y de espalda de personas ancestrales, en JS y SVG, sin dependencias: catálogo grande de ropa, pueblos y colores, generador de ropa nueva y árbol de ascendencia.",
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test 'pruebas/*.test.js'",
     "generar": "node bin/generar.js",
-    "comprobar": "node bin/generar.js --comprobar"
+    "construir": "node bin/construir.js",
+    "comprobar": "node bin/construir.js --comprobar",
+    "cobertura": "node bin/cobertura.js"
   }
 }
