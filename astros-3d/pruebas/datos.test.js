@@ -244,3 +244,40 @@ test('la incertidumbre de radio solo toma los tres valores previstos', () => {
     assert.ok(['baja', 'media', 'alta'].includes(a.incertidumbre_radio), `${a.id}`);
   }
 });
+
+// ---------- Estrellas: luminosidad ----------
+
+const TEMPERATURA_SOL_K = 5772;
+const luminosidad = a => a.radio_solar ** 2 * (a.temperatura_superficial_k / TEMPERATURA_SOL_K) ** 4;
+const esSecuenciaPrincipal = a => /^[OBAFGKM][0-9.]*V[a-z]*$/.test(a.tipo_espectral);
+
+test('la luminosidad que sale del radio y la temperatura cuadra con la masa en las estrellas de secuencia principal', () => {
+  // L = R² (T / T☉)⁴, y en la secuencia principal L ~ M^3,5. Con un margen de 4 caben todas (Vega, la más
+  // alejada, sale a 3x), pero no un radio o una temperatura mal copiados por un factor de 10.
+  const principales = ASTROS.filter(a => a.categoria === 'sol' && esSecuenciaPrincipal(a));
+  assert.ok(principales.length >= 5, `solo ${principales.length} estrellas de secuencia principal reconocidas`);
+  for (const a of principales) {
+    const razon = luminosidad(a) / Math.pow(a.masa_solar, 3.5);
+    assert.ok(razon > 1 / 4 && razon < 4, `${a.id}: L = ${luminosidad(a).toFixed(3)} frente a M^3,5 = ${Math.pow(a.masa_solar, 3.5).toFixed(3)} (razón ${razon.toFixed(2)})`);
+  }
+});
+
+test('el Sol sale con luminosidad 1 (la unidad)', () => {
+  const sol = ASTROS.find(a => a.id === 'sol');
+  assert.ok(Math.abs(luminosidad(sol) - 1) < 0.01, `L = ${luminosidad(sol)}`);
+});
+
+test('las supergigantes (Ia, Iab, Ib) son muy luminosas y las enanas rojas casi no brillan', () => {
+  for (const a of ASTROS.filter(x => x.categoria === 'sol' && /I[ab]/.test(x.tipo_espectral))) {
+    assert.ok(luminosidad(a) > 1000, `${a.id}: supergigante con L = ${luminosidad(a).toFixed(0)}`);
+  }
+  const proxima = ASTROS.find(a => a.id === 'proxima');
+  assert.ok(luminosidad(proxima) < 0.01, `Próxima: L = ${luminosidad(proxima)}`);
+});
+
+test('ninguna estrella sale con una luminosidad imposible (entre 0,0001 y 1.000.000 veces la del Sol)', () => {
+  for (const a of ASTROS.filter(x => x.categoria === 'sol')) {
+    const l = luminosidad(a);
+    assert.ok(l > 1e-4 && l < 1e6, `${a.id}: L = ${l}`);
+  }
+});

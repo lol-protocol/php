@@ -14,6 +14,7 @@
       --panel: #ffffff;
       --borde: #d7dbe3;
       --acento: #2b5bd7;
+      --acento-texto: #ffffff;   /* texto sobre el acento: blanco sobre azul oscuro (5,9:1) */
       --espacio: #05070d;
     }
     @media (prefers-color-scheme: dark) {
@@ -24,6 +25,7 @@
         --panel: #161a23;
         --borde: #2a3040;
         --acento: #7ea6ff;
+        --acento-texto: #0b0f1a;   /* sobre el azul claro del tema oscuro, el blanco daba 2,4:1 */
       }
     }
     :root[data-theme="dark"] {
@@ -33,6 +35,7 @@
       --panel: #161a23;
       --borde: #2a3040;
       --acento: #7ea6ff;
+      --acento-texto: #0b0f1a;
     }
     * { box-sizing: border-box; }
     body {
@@ -81,7 +84,7 @@
     nav button[aria-pressed="true"], .controles button[aria-pressed="true"] {
       background: var(--acento);
       border-color: var(--acento);
-      color: #ffffff;
+      color: var(--acento-texto);
     }
     nav .punto {
       display: inline-block;
@@ -106,6 +109,7 @@
       cursor: grab;
     }
     #escena:active { cursor: grabbing; }
+    #escena:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
     .controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
     .velocidad {
       display: flex;
@@ -118,6 +122,7 @@
     }
     .velocidad input { accent-color: var(--acento); width: 140px; min-height: 36px; }
     .ayuda { color: var(--texto-suave); font-size: .9rem; margin: 4px 0 0; }
+    .sin-js { grid-column: 1 / -1; margin: 0; padding: 12px; border-radius: 8px; border: 1px dashed var(--borde); background: var(--panel); }
     #aviso {
       padding: 12px;
       border-radius: 8px;
@@ -149,13 +154,14 @@
   </header>
 
   <main>
+    <noscript><p class="sin-js">Este visor necesita JavaScript para dibujar los astros y mostrar sus fichas. Las tablas con sus características están en <a href="caracteristicas.md">caracteristicas.md</a>.</p></noscript>
     <nav aria-label="Astros">
       <div id="lista-astros"></div>
     </nav>
 
     <div class="visor">
-      <p id="aviso" hidden></p>
-      <canvas id="escena" aria-label="Vista 3D del astro seleccionado"></canvas>
+      <p id="aviso" role="status" hidden></p>
+      <canvas id="escena" tabindex="0" role="application" aria-roledescription="visor 3D" aria-label="Vista 3D del astro seleccionado"></canvas>
       <div class="controles">
         <button type="button" id="girar" aria-pressed="false">Girar</button>
         <button type="button" id="reiniciar">Restablecer vista</button>
@@ -164,7 +170,7 @@
           <span id="velocidad-texto" aria-live="polite"></span>
         </label>
       </div>
-      <p class="ayuda">Arrastra para girar. Usa la rueda para acercar o alejar.</p>
+      <p class="ayuda">Arrastra para girar. Acerca y aleja con la rueda o pellizcando con dos dedos. Con el teclado, enfoca la imagen: flechas para girar, + y − para acercar y alejar, Inicio para restablecer.</p>
     </div>
 
     <aside id="ficha" aria-live="polite"></aside>
@@ -179,6 +185,8 @@
   <script src="js/ajustes.js"></script>
   <script src="js/orientacion.js"></script>
   <script src="js/sombras.js"></script>
+  <script src="js/camara.js"></script>
+  <script src="js/cache.js"></script>
   <script src="js/visor.js"></script>
 </body>
 </html>

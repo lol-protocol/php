@@ -13,6 +13,8 @@
   const AJUSTES = window.AstrosAjustes;
   const ORIENTACION = window.AstrosOrientacion;
   const SOMBRAS = window.AstrosSombras;
+  const CAMARA = window.AstrosCamara;
+  const CACHE = window.AstrosCache;
 
   const canvas = document.getElementById('escena');
   const aviso = document.getElementById('aviso');
@@ -89,7 +91,7 @@
   let gl = null;
   try {
     gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
-  } catch (e) {
+  } catch {
     gl = null;
   }
   if (!gl) {
@@ -277,7 +279,22 @@ void main() {
   salida = vec4(t.rgb * uBrillo * sombra, t.a);
 }`;
 
+  // geoHalo: @deprecated desde que el halo se dibuja con la misma esfera que el cuerpo; no se usa. Se conserva
+  // por la regla del repo (no se borra código sin uso).
   let progCuerpo, progHalo, progAnillo, progNubes, esfera, geoHalo, texVaciaRgba;
+  let contextoPerdido = false;
+
+  // La ubicación de un uniform no cambia mientras el programa exista: se pregunta una vez, no en cada cuadro.
+  const ubicaciones = new WeakMap();
+  function ubic(prog, nombre) {
+    let porNombre = ubicaciones.get(prog);
+    if (!porNombre) {
+      porNombre = new Map();
+      ubicaciones.set(prog, porNombre);
+    }
+    if (!porNombre.has(nombre)) porNombre.set(nombre, gl.getUniformLocation(prog, nombre));
+    return porNombre.get(nombre);
+  }
 
   function inicializarGL() {
     progCuerpo = programa(VS_CUERPO, FS_CUERPO);
@@ -337,7 +354,14 @@ void main() {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
     gl.bindVertexArray(null);
-    return { vao: vao, cuenta: indices.length };
+    return { vao: vao, cuenta: indices.length, vbo: vbo, ibo: ibo };
+  }
+
+  function liberarMalla(malla) {
+    if (!malla) return;
+    gl.deleteVertexArray(malla.vao);
+    gl.deleteBuffer(malla.vbo);
+    gl.deleteBuffer(malla.ibo);
   }
 
   // Anillo plano en el plano XZ, de radio interior a exterior, con u radial y v = 0.5.
@@ -373,14 +397,27 @@ void main() {
 
   // ---------- Astros: texturas y geometría, una vez por astro ----------
 
-  const cache = new Map();
+  // Máximo de astros con sus texturas en la GPU a la vez. Cada uno ocupa de 5 a 8 MB; sin tope, recorrer los
+  // 52 las dejaba todas ocupadas. Al pasar del máximo se libera el astro menos usado.
+  const MAXIMO_ASTROS_EN_GPU = 8;
+
+  function liberarAstro(id, entrada) {
+    if (!gl || contextoPerdido) return;
+    for (const tex of [entrada.tex, entrada.texRelieve, entrada.texNubes, entrada.texAnillo]) {
+      if (tex) gl.deleteTexture(tex);
+    }
+    liberarMalla(entrada.geoAnillo);
+  }
+
+  const cache = CACHE.crearCacheLru(MAXIMO_ASTROS_EN_GPU, liberarAstro);
 
   function colorRgb(hex) {
     return T.hexARgb(hex).map(c => c / 255);
   }
 
   function prepararAstro(a) {
-    if (cache.has(a.id)) return cache.get(a.id);
+    const previa = cache.obtener(a.id);
+    if (previa) return previa;
     const entrada = {};
     const px = T.generarTextura(a, ANCHO_TEXTURA, ALTO_TEXTURA);
     entrada.tex = subirTextura(px, ANCHO_TEXTURA, ALTO_TEXTURA, true);
@@ -410,7 +447,7 @@ void main() {
       entrada.texAnillo = subirTextura(T.generarAnillo(anillo, 512, anillo.opacidad == null ? 1 : anillo.opacidad), 512, 1, false);
       entrada.brilloAnillo = a.id === 'urano' ? 0.7 : 0.95;
     }
-    cache.set(a.id, entrada);
+    cache.poner(a.id, entrada);
     return entrada;
   }
 
@@ -426,7 +463,7 @@ void main() {
     try {
       const crudo = window.localStorage.getItem(CLAVE_AJUSTES);
       return crudo ? JSON.parse(crudo) : null;
-    } catch (e) {
+    } catch {
       return null;
     }
   }
@@ -434,7 +471,7 @@ void main() {
   function guardarAjustes() {
     try {
       window.localStorage.setItem(CLAVE_AJUSTES, JSON.stringify({ girando: estado.girando, velocidad: estado.velocidad }));
-    } catch (e) {
+    } catch {
       // sin almacenamiento: no pasa nada
     }
   }
@@ -443,16 +480,21 @@ void main() {
 
   const estado = {
     actual: null,
-    yaw: 0.5,
-    pitch: 0.25,
-    distancia: 3.4,
+    yaw: CAMARA.VISTA_INICIAL.yaw,
+    pitch: CAMARA.VISTA_INICIAL.pitch,
+    distancia: CAMARA.VISTA_INICIAL.distancia,
     giro: 0,
     girando: inicial.girando,
     velocidad: inicial.velocidad,
-    arrastrando: false,
-    ultimoX: 0,
-    ultimoY: 0
+    sucio: true    // algo cambió y hay que dibujar; con el astro quieto no se dibuja nada más
   };
+
+  function pedirDibujo() {
+    estado.sucio = true;
+  }
+
+  // Si cambia el tamaño del lienzo (girar el teléfono, cambiar la ventana), hay que volver a dibujar.
+  if (window.ResizeObserver) new ResizeObserver(pedirDibujo).observe(canvas);
 
   function ajustarTamano() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -464,9 +506,10 @@ void main() {
     }
   }
 
-  function dibujar(ahora) {
-    if (!gl || !estado.actual) return;
+  function dibujar() {
+    if (!gl || !estado.actual || contextoPerdido) return;
     ajustarTamano();
+    if (canvas.width === 0 || canvas.height === 0) return;   // lienzo oculto o sin tamaño: la proyección saldría NaN
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0.02, 0.025, 0.04, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -486,27 +529,27 @@ void main() {
 
     // Cuerpo
     gl.useProgram(progCuerpo);
-    gl.uniformMatrix4fv(gl.getUniformLocation(progCuerpo, 'uMVP'), false, mult(P, mult(V, M)));
-    gl.uniformMatrix4fv(gl.getUniformLocation(progCuerpo, 'uModelo'), false, M);
-    gl.uniform3f(gl.getUniformLocation(progCuerpo, 'uLuz'), LUZ[0], LUZ[1], LUZ[2]);
-    gl.uniform1f(gl.getUniformLocation(progCuerpo, 'uEmision'), a.categoria === 'sol' ? 1 : 0);
-    gl.uniform1f(gl.getUniformLocation(progCuerpo, 'uRelieveActivo'), prep.texRelieve ? 1 : 0);
-    gl.uniform1f(gl.getUniformLocation(progCuerpo, 'uAnilloActivo'), prep.geoAnillo ? 1 : 0);
+    gl.uniformMatrix4fv(ubic(progCuerpo, 'uMVP'), false, mult(P, mult(V, M)));
+    gl.uniformMatrix4fv(ubic(progCuerpo, 'uModelo'), false, M);
+    gl.uniform3f(ubic(progCuerpo, 'uLuz'), LUZ[0], LUZ[1], LUZ[2]);
+    gl.uniform1f(ubic(progCuerpo, 'uEmision'), a.categoria === 'sol' ? 1 : 0);
+    gl.uniform1f(ubic(progCuerpo, 'uRelieveActivo'), prep.texRelieve ? 1 : 0);
+    gl.uniform1f(ubic(progCuerpo, 'uAnilloActivo'), prep.geoAnillo ? 1 : 0);
     if (prep.geoAnillo) {
       const eje = SOMBRAS.ejeDeAnillos(a.inclinacion_eje_grados);
-      gl.uniform3f(gl.getUniformLocation(progCuerpo, 'uEjeAnillo'), eje[0], eje[1], eje[2]);
-      gl.uniform1f(gl.getUniformLocation(progCuerpo, 'uAnilloInterior'), a.textura.anillos.interior);
-      gl.uniform1f(gl.getUniformLocation(progCuerpo, 'uAnilloExterior'), a.textura.anillos.exterior);
+      gl.uniform3f(ubic(progCuerpo, 'uEjeAnillo'), eje[0], eje[1], eje[2]);
+      gl.uniform1f(ubic(progCuerpo, 'uAnilloInterior'), a.textura.anillos.interior);
+      gl.uniform1f(ubic(progCuerpo, 'uAnilloExterior'), a.textura.anillos.exterior);
     }
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, prep.tex);
-    gl.uniform1i(gl.getUniformLocation(progCuerpo, 'uTex'), 0);
+    gl.uniform1i(ubic(progCuerpo, 'uTex'), 0);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, prep.texAnillo || texVaciaRgba);
-    gl.uniform1i(gl.getUniformLocation(progCuerpo, 'uAnillo'), 1);
+    gl.uniform1i(ubic(progCuerpo, 'uAnillo'), 1);
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, prep.texRelieve || texVaciaRgba);
-    gl.uniform1i(gl.getUniformLocation(progCuerpo, 'uRelieve'), 2);
+    gl.uniform1i(ubic(progCuerpo, 'uRelieve'), 2);
     gl.bindVertexArray(esfera.vao);
     gl.drawElements(gl.TRIANGLES, esfera.cuenta, gl.UNSIGNED_INT, 0);
 
@@ -517,12 +560,12 @@ void main() {
       gl.depthMask(false);
       gl.useProgram(progNubes);
       const Mn = mult(mult(rotX(inclinacion), rotY(estado.giro * sentido * prep.derivaNubes)), escalar(RADIO_NUBES));
-      gl.uniformMatrix4fv(gl.getUniformLocation(progNubes, 'uMVP'), false, mult(P, mult(V, Mn)));
-      gl.uniformMatrix4fv(gl.getUniformLocation(progNubes, 'uModelo'), false, Mn);
-      gl.uniform3f(gl.getUniformLocation(progNubes, 'uLuz'), LUZ[0], LUZ[1], LUZ[2]);
+      gl.uniformMatrix4fv(ubic(progNubes, 'uMVP'), false, mult(P, mult(V, Mn)));
+      gl.uniformMatrix4fv(ubic(progNubes, 'uModelo'), false, Mn);
+      gl.uniform3f(ubic(progNubes, 'uLuz'), LUZ[0], LUZ[1], LUZ[2]);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, prep.texNubes);
-      gl.uniform1i(gl.getUniformLocation(progNubes, 'uTex'), 0);
+      gl.uniform1i(ubic(progNubes, 'uTex'), 0);
       gl.bindVertexArray(esfera.vao);
       gl.drawElements(gl.TRIANGLES, esfera.cuenta, gl.UNSIGNED_INT, 0);
       gl.depthMask(true);
@@ -535,14 +578,14 @@ void main() {
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(progAnillo);
-      gl.uniform1f(gl.getUniformLocation(progAnillo, 'uBrillo'), prep.brilloAnillo);
-      gl.uniform3f(gl.getUniformLocation(progAnillo, 'uLuz'), LUZ[0], LUZ[1], LUZ[2]);
-      gl.uniformMatrix4fv(gl.getUniformLocation(progAnillo, 'uModelo'), false, rotX(inclinacion));
+      gl.uniform1f(ubic(progAnillo, 'uBrillo'), prep.brilloAnillo);
+      gl.uniform3f(ubic(progAnillo, 'uLuz'), LUZ[0], LUZ[1], LUZ[2]);
+      gl.uniformMatrix4fv(ubic(progAnillo, 'uModelo'), false, rotX(inclinacion));
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, prep.texAnillo);
-      gl.uniform1i(gl.getUniformLocation(progAnillo, 'uAnillo'), 1);
+      gl.uniform1i(ubic(progAnillo, 'uAnillo'), 1);
       // Los anillos siguen la inclinación del planeta pero no su giro.
-      gl.uniformMatrix4fv(gl.getUniformLocation(progAnillo, 'uMVP'), false, mult(P, mult(V, rotX(inclinacion))));
+      gl.uniformMatrix4fv(ubic(progAnillo, 'uMVP'), false, mult(P, mult(V, rotX(inclinacion))));
       gl.bindVertexArray(prep.geoAnillo.vao);
       gl.drawElements(gl.TRIANGLES, prep.geoAnillo.cuenta, gl.UNSIGNED_INT, 0);
       gl.enable(gl.CULL_FACE);
@@ -556,11 +599,11 @@ void main() {
       gl.depthMask(false);
       gl.useProgram(progHalo);
       const Mh = escalar(prep.radioHalo);
-      gl.uniformMatrix4fv(gl.getUniformLocation(progHalo, 'uMVP'), false, mult(P, mult(V, Mh)));
-      gl.uniformMatrix3fv(gl.getUniformLocation(progHalo, 'uRotVista'), false, rotacion3(R));
-      gl.uniform3fv(gl.getUniformLocation(progHalo, 'uColor'), prep.halo);
-      gl.uniform1f(gl.getUniformLocation(progHalo, 'uPot'), prep.potHalo);
-      gl.uniform1f(gl.getUniformLocation(progHalo, 'uIntensidad'), prep.intensidadHalo);
+      gl.uniformMatrix4fv(ubic(progHalo, 'uMVP'), false, mult(P, mult(V, Mh)));
+      gl.uniformMatrix3fv(ubic(progHalo, 'uRotVista'), false, rotacion3(R));
+      gl.uniform3fv(ubic(progHalo, 'uColor'), prep.halo);
+      gl.uniform1f(ubic(progHalo, 'uPot'), prep.potHalo);
+      gl.uniform1f(ubic(progHalo, 'uIntensidad'), prep.intensidadHalo);
       gl.bindVertexArray(esfera.vao);
       gl.drawElements(gl.TRIANGLES, esfera.cuenta, gl.UNSIGNED_INT, 0);
       gl.depthMask(true);
@@ -573,34 +616,92 @@ void main() {
     if (!estado.ultimoTiempo) estado.ultimoTiempo = ahora;
     const dt = Math.min((ahora - estado.ultimoTiempo) / 1000, 0.1);
     estado.ultimoTiempo = ahora;
-    if (estado.girando && !estado.arrastrando) estado.giro += dt * estado.velocidad;
-    dibujar(ahora);
+    const girando = estado.girando && punteros.size === 0;
+    if (girando) estado.giro += dt * estado.velocidad;
+    // Dibujar a 60 cuadros por segundo una imagen quieta gasta batería sin mostrar nada nuevo.
+    if (girando || estado.sucio) {
+      estado.sucio = false;
+      dibujar();
+    }
     requestAnimationFrame(bucle);
   }
 
-  // Arrastre con mouse, dedo o lápiz; la rueda acerca y aleja.
+  // Gestos. Un dedo o el ratón giran la vista; dos dedos la acercan o alejan (pellizco); la rueda acerca y aleja;
+  // y con el lienzo enfocado, el teclado hace lo mismo (flechas, + y -, Inicio). Todos pasan por js/camara.js,
+  // así que comparten límites.
+  const punteros = new Map();   // id del puntero -> { x, y }
+  let pellizco = null;          // { separacion, distancia } cuando empezó el pellizco
+
+  function separacionEntrePunteros() {
+    const dos = Array.from(punteros.values());
+    return Math.hypot(dos[0].x - dos[1].x, dos[0].y - dos[1].y);
+  }
+
   canvas.addEventListener('pointerdown', function (e) {
-    estado.arrastrando = true;
-    estado.ultimoX = e.clientX;
-    estado.ultimoY = e.clientY;
+    punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
     canvas.setPointerCapture(e.pointerId);
+    if (punteros.size === 2) pellizco = { separacion: separacionEntrePunteros(), distancia: estado.distancia };
   });
   canvas.addEventListener('pointermove', function (e) {
-    if (!estado.arrastrando) return;
-    estado.yaw += (e.clientX - estado.ultimoX) * 0.008;
-    estado.pitch = Math.max(-1.45, Math.min(1.45, estado.pitch + (e.clientY - estado.ultimoY) * 0.008));
-    estado.ultimoX = e.clientX;
-    estado.ultimoY = e.clientY;
+    const p = punteros.get(e.pointerId);
+    if (!p) return;
+    if (punteros.size === 1) {
+      // Solo con un puntero se gira. Antes, con dos dedos el segundo pisaba la posición del primero y la vista saltaba.
+      const v = CAMARA.girarPorArrastre(estado, e.clientX - p.x, e.clientY - p.y);
+      estado.yaw = v.yaw;
+      estado.pitch = v.pitch;
+    }
+    p.x = e.clientX;
+    p.y = e.clientY;
+    if (punteros.size === 2 && pellizco) {
+      estado.distancia = CAMARA.distanciaPorPellizco(pellizco.distancia, pellizco.separacion, separacionEntrePunteros());
+    }
+    pedirDibujo();
   });
-  function soltar() {
-    estado.arrastrando = false;
+  function soltar(e) {
+    punteros.delete(e.pointerId);
+    pellizco = null;   // si queda un dedo, sigue girando desde donde está: su posición ya está guardada
+    pedirDibujo();
   }
   canvas.addEventListener('pointerup', soltar);
   canvas.addEventListener('pointercancel', soltar);
   canvas.addEventListener('wheel', function (e) {
     e.preventDefault();
-    estado.distancia = Math.max(1.6, Math.min(12, estado.distancia * Math.exp(e.deltaY * 0.0015)));
+    estado.distancia = CAMARA.distanciaPorRueda(estado.distancia, e.deltaY, e.deltaMode);
+    pedirDibujo();
   }, { passive: false });
+  canvas.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;   // Ctrl y + es el zoom del navegador: no se toca
+    const accion = CAMARA.accionDeTecla(e.key);
+    if (!accion) return;
+    e.preventDefault();
+    const v = CAMARA.aplicarAccion(estado, accion);
+    estado.yaw = v.yaw;
+    estado.pitch = v.pitch;
+    estado.distancia = v.distancia;
+    pedirDibujo();
+  });
+
+  // Si el navegador pierde el contexto WebGL (poca memoria, cambio de tarjeta gráfica), el visor lo recupera solo.
+  // Sin preventDefault en "lost", el navegador no intenta restaurarlo y el visor se queda congelado.
+  canvas.addEventListener('webglcontextlost', function (e) {
+    e.preventDefault();
+    contextoPerdido = true;
+    aviso.hidden = false;
+    aviso.textContent = 'Se perdió el contexto gráfico. Se intentará recuperar solo.';
+  });
+  canvas.addEventListener('webglcontextrestored', function () {
+    cache.vaciar();   // las texturas del contexto anterior ya no existen: no se liberan, se descartan
+    try {
+      inicializarGL();
+      contextoPerdido = false;
+      aviso.hidden = true;
+      if (estado.actual) prepararAstro(estado.actual);
+      pedirDibujo();
+    } catch (err) {
+      aviso.textContent = 'No se pudo recuperar WebGL: ' + err.message;
+    }
+  });
 
   // ---------- Ficha y lista ----------
 
@@ -698,7 +799,8 @@ void main() {
     mostrarFicha(a);
     if (gl) {
       prepararAstro(a);
-      dibujar(performance.now());
+      dibujar();
+      estado.sucio = false;
     }
   }
 
@@ -751,9 +853,11 @@ void main() {
     guardarAjustes();
   });
   botonReiniciar.addEventListener('click', function () {
-    estado.yaw = 0.5;
-    estado.pitch = 0.25;
-    estado.distancia = 3.4;
+    const v = CAMARA.aplicarAccion(estado, { reiniciar: true });
+    estado.yaw = v.yaw;
+    estado.pitch = v.pitch;
+    estado.distancia = v.distancia;
+    pedirDibujo();
   });
 
   construirLista();
