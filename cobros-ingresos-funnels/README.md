@@ -438,7 +438,7 @@ salen en la moneda nueva. Los territorios sin población permanente y el Sahara
 Occidental no están. **Cotejo con ISO (15 de noviembre de 2026).** Se comparó el catálogo con la
 lista vigente de ISO 4217 que publica SIX (la agencia de mantenimiento,
 `six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml`) y
-con ISO 3166-1 (paquete `pycountry` 26.2.16). Monedas: las 154 del catálogo están en la lista y sus
+con ISO 3166-1 (paquete `pycountry` 26.2.16). Monedas: las 153 vigentes del catálogo (son 155 con `BGN` y `ZWL`) están en la lista y sus
 decimales coinciden todas; no están `SVC` (El Salvador usa el dólar) ni `VED` (el bolívar digital:
 Venezuela usa `VES`), y `BGN` y `ZWL` ya no figuran en ISO, pero se conservan por lo que ya se cobró en
 ellas (migraciones `014` y `016`). Países: son los 249 de ISO 3166-1 menos los ocho sin población
@@ -705,8 +705,15 @@ src/
                         con un cursor de PostgreSQL, para exportar; testeado
   EscritorCsv.php       escribe filas en CSV (RFC 4180) y neutraliza las celdas que una
                         planilla tomaría por fórmula, testeado
+  CeldaNumerica.php     un número de una celda de CSV con los decimales que se le piden
+                        (los de su moneda: `1500` en yenes, `1500.000` en dinares): lo
+                        escribe EscritorCsv; testeado
   Descarga.php          la respuesta de una exportación (headers de archivo adjunto y
                         sin caché, marca UTF-8, y las filas de a una)
+  Busqueda.php          el texto de un buscador listo para un `ILIKE` (escapa el `%` y
+                        el `_`), testeado
+  ClienteMenorDeEdad.php  la excepción de ClienteRepository::crear cuando la fecha exacta
+                        no alcanza la mayoría de edad del país
   Csrf.php              token CSRF por sesión propia (no depende de ningún login),
                         verificado en Router (testeado)
   ConexionSegura.php    detecta HTTPS (directo o detras de proxy), testeado
@@ -906,6 +913,7 @@ phpstan.neon            configuracion del analisis estatico
   primer envío registra su token junto con el cambio; un reenvío del mismo
   formulario lo encuentra y recibe la misma redirección, sin crear nada. Se
   purgan a los 7 días.
+- `usuarios_sistema` e `intentos_login`: lo que quedó del login que se retiró (ver `_Garbage/README.md`). Siguen en el esquema (la migración `001`), vacías y sin uso, salvo que `auditoria.usuario_id` apunta a `usuarios_sistema` (`NULL` en todo lo nuevo, porque nadie inicia sesión; las filas de antes de retirar el login conservan el suyo) y `AuditoriaRepository` la une para mostrar el nombre de esas filas. Se conservan, como todo lo de `_Garbage/`.
 - `migraciones_aplicadas`: qué migraciones de `database/migraciones/` ya corrieron
   en esta base.
 
