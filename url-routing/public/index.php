@@ -14,7 +14,6 @@ use App\Support\Migrator;
 use App\Support\Router;
 use App\Support\UrlHelper;
 use App\Support\ServiceLocator;
-use App\Support\Logger;
 use App\Support\SessionManager;
 use App\Support\Textos;
 use App\Support\HttpSecurityHeaders;
