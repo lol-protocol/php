@@ -240,7 +240,7 @@ export function renderizar(persona, opciones = {}) {
       if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
       for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
     }
-    cuerpo += `<g data-brazos-frente>${capa(piezas, 'piel')}</g>`;
+    cuerpo += `<g data-brazos-frente="true">${capa(piezas, 'piel')}</g>`;
   }
 
   // 4. Cabeza
