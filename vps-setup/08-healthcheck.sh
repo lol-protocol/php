@@ -6,6 +6,8 @@
 #              Sin la opcion, se activa solo si el vhost del dominio no tiene HTTPS configurado.
 # Sale con codigo 1 si algo FALLA; los AVISOS (cosas opcionales) y lo PENDIENTE (falta el certificado, o el DNS
 # aun no apunta aqui) no cuentan.
+# Sin 'set -e' a proposito: cada chequeo que falla se cuenta (FAILS) y el script sigue, para informar de todo
+# en una sola corrida en vez de parar en el primer problema.
 
 source "$(dirname "$0")/lib.sh"
 
