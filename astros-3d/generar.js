@@ -124,7 +124,7 @@ function generarJs(datos) {
 function leer(ruta) {
   try {
     return fs.readFileSync(ruta, 'utf8');
-  } catch (e) {
+  } catch {
     return null;
   }
 }
