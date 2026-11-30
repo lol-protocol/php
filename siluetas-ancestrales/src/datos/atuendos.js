@@ -10,6 +10,7 @@ import { ATUENDOS_MODA } from './atuendos-moda.js';
 import { ATUENDOS_PUEBLOS } from './atuendos-pueblos.js';
 import { ATUENDOS_INFANTILES } from './atuendos-infantiles.js';
 import { ATUENDOS_EPOCAS } from './atuendos-epocas.js';
+import { ATUENDOS_COBERTURA } from './atuendos-cobertura.js';
 
 export const REGIONES = {
   egipto: 'Egipto antiguo', mesopotamia: 'Mesopotamia', grecia: 'Grecia antigua', roma: 'Roma', bizancio: 'Bizancio',
@@ -177,6 +178,7 @@ export const ATUENDOS = [
   ...ATUENDOS_PUEBLOS,
   ...ATUENDOS_INFANTILES,
   ...ATUENDOS_EPOCAS,
+  ...ATUENDOS_COBERTURA,
 ];
 
 export const ATUENDOS_POR_ID = Object.fromEntries(ATUENDOS.map((a) => [a.id, a]));
