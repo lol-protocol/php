@@ -88,3 +88,10 @@ test('bin/cobertura.js imprime el informe y falla con un mensaje claro si algo e
   assert.equal(sinCsv.status, 2);
   assert.match(sinCsv.stderr, /No se pudo leer/);
 });
+
+test('la cobertura no retrocede: estos países tienen ropa propia de mujer y de hombre en casi todas las décadas de 1700 a 1950', () => {
+  for (const codigo of ['US', 'DE', 'AT', 'CH', 'CW', 'JM', 'BS', 'BB', 'EE', 'LV', 'LT', 'PL', 'GR', 'NL', 'BE', 'DK', 'NO', 'SE', 'FI', 'IE', 'GB', 'CA', 'ES', 'FR', 'IT', 'KR', 'JP', 'ZA', 'CL', 'MX', 'AR']) {
+    const c = coberturaDePais(codigo, mapa);
+    assert.equal(c.estado, 'verde', `${codigo}: ${c.estado} (${Math.round(c.decadas * 100)} % de las décadas, ropa propia ${c.propios.mujeres}/${c.propios.hombres})`);
+  }
+});
