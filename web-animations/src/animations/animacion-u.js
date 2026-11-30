@@ -1,1 +1,1 @@
-const toggle = new AnimationToggle('button');
+const toggle = new AnimationToggle('.hand');
