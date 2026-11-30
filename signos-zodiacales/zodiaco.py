@@ -51,6 +51,7 @@ import datetime
 import json
 import math
 import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -535,6 +536,30 @@ def angel_de_fecha(fecha, datos=None):
     numero, signo, tramo = _espiritu_de_fecha(fecha, datos)
     return _copia({"angel": cargar_espiritus()["angeles"][numero - 1], "signo": signo,
                    "coro": CHOROS[(numero - 1) // 8], "tramo": tramo})
+
+
+def clave_de_nombre(nombre):
+    """El nombre sin mayúsculas, acentos, guiones ni espacios: «Nith-Haiah» y «nithhaiah» son la misma clave."""
+    if not isinstance(nombre, str):
+        raise TypeError(f"el nombre debe ser str, no {type(nombre).__name__}")
+    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", nombre.lower()).encode("ascii", "ignore").decode())
+
+
+def espiritu_por_nombre(nombre):
+    """El ángel o el demonio que lleva ese nombre o una de sus grafías alternativas, o None si ninguno.
+
+    Devuelve {"tipo": "angel" | "demonio", "entrada": …}; «entrada» es el diccionario de los datos. La búsqueda
+    ignora mayúsculas, acentos, guiones y espacios. Las grafías alternativas están en el campo «alias» (la tabla
+    de Reuchlin escribe «Jelial» donde otros escriben «Jeliel»).
+    """
+    clave = clave_de_nombre(nombre)
+    if clave:
+        datos = cargar_espiritus()
+        for tipo, lista in (("angel", datos["angeles"]), ("demonio", datos["demonios"])):
+            for entrada in lista:
+                if clave in (clave_de_nombre(n) for n in [entrada["nombre"], *entrada.get("alias", [])]):
+                    return _copia({"tipo": tipo, "entrada": entrada})
+    return None
 
 
 def demonio_de_fecha(fecha, datos=None):
