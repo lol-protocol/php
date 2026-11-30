@@ -32,7 +32,7 @@ final class Sinonimos
         $sinonimos = new self();
         foreach ((array) $rutas as $ruta) {
             if (is_file($ruta)) {
-                $sinonimos->agregarTexto((string) file_get_contents($ruta));
+                $sinonimos->agregarTexto(Normaliza::aUtf8((string) file_get_contents($ruta)));
             }
         }
         return $sinonimos;

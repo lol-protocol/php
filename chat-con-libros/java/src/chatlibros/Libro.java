@@ -1,7 +1,6 @@
 package chatlibros;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -53,7 +52,7 @@ public record Libro(String titulo, String autor, List<Pasaje> pasajes) {
     }
 
     public static Libro desdeArchivo(Path ruta) throws IOException {
-        return desdeTexto(Files.readString(ruta, StandardCharsets.UTF_8));
+        return desdeTexto(Normaliza.aUtf8(Files.readAllBytes(ruta)));
     }
 
     private static String valorDespuesDeDosPuntos(String linea) {

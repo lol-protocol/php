@@ -1,5 +1,10 @@
 package chatlibros;
 
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.Charset;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -23,6 +28,8 @@ public final class Normaliza {
             "esto", "estaba", "estaban", "fue", "ha", "habia", "han", "hay", "la", "las", "le", "les",
             "lo", "los", "mas", "me", "mi", "muy", "ni", "no", "o", "para", "pero", "por", "que", "quien",
             "se", "ser", "si", "sin", "tenia", "tiene", "tienen", "dice", "decia", "dijo", "hacia",
+            // El molde de las preguntas («¿qué pasó con…?», «¿qué hizo…?»): no dicen de qué se pregunta.
+            "paso", "pasa", "pasan", "sucedio", "sucede", "ocurrio", "ocurre", "hizo", "hace", "hacen",
             "sobre", "son", "su", "sus", "te", "tu", "u", "un", "una", "unas", "unos", "y", "ya",
             "and", "an", "as", "at", "be", "by", "for", "in", "is", "it", "of", "on", "the", "this",
             "that", "to", "with"));
@@ -30,6 +37,30 @@ public final class Normaliza {
     private static final Pattern PALABRA = Pattern.compile("[a-z0-9]+");
 
     private Normaliza() {
+    }
+
+    /**
+     * Port de Normaliza::aUtf8: el contenido de un archivo de texto como String, sea UTF-16 (con su
+     * marca de orden de bytes), UTF-8 con o sin marca o, si los bytes no son UTF-8 válido,
+     * Windows-1252. Sin esto, un .txt que no era UTF-8 hacía fallar a Java con MalformedInputException.
+     */
+    public static String aUtf8(byte[] bytes) {
+        if (bytes.length >= 2 && (bytes[0] & 0xFF) == 0xFF && (bytes[1] & 0xFF) == 0xFE) {
+            return new String(bytes, 2, bytes.length - 2, StandardCharsets.UTF_16LE);
+        }
+        if (bytes.length >= 2 && (bytes[0] & 0xFF) == 0xFE && (bytes[1] & 0xFF) == 0xFF) {
+            return new String(bytes, 2, bytes.length - 2, StandardCharsets.UTF_16BE);
+        }
+        int desde = bytes.length >= 3 && (bytes[0] & 0xFF) == 0xEF && (bytes[1] & 0xFF) == 0xBB && (bytes[2] & 0xFF) == 0xBF ? 3 : 0;
+        try {
+            return StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(bytes, desde, bytes.length - desde))
+                    .toString();
+        } catch (CharacterCodingException e) {
+            return new String(bytes, desde, bytes.length - desde, Charset.forName("windows-1252"));
+        }
     }
 
     /** Minúsculas y sin acentos (ñ pasa a n). */
