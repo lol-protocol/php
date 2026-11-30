@@ -30,13 +30,13 @@ if (!is_file("$config/languages/$language.php") || ($list !== '' && !is_file($li
 $chat = ChatLineReviewer::create($config, $language);
 [$ranks, $rank, $limit] = [[], 0, max(1, (int) ($argv[3] ?? 50000))];
 foreach ($list === '' ? [] : new SplFileObject($list) as $line) {
-    $word = mb_strtolower(trim(explode(' ', trim((string) $line))[0] ?? ''));
+    $word = mb_strtolower(trim(explode(' ', trim((string) $line))[0]));
     if ($word !== '' && ++$rank <= $limit) {
         $ranks[$word] ??= $rank;
     }
 }
 
-$out = fopen('php://stdout', 'w');
+$out = STDOUT;
 fputcsv($out, ['seccion', 'termino', 'origen', 'categoria', 'riskType', 'severidad', 'marcas', 'rango', 'decision_chat', 'correcto', 'comentario']);
 $sources = ['diccionario' => "$config/languages/$language.php", 'temas' => "$config/chat-topics/$language.php"];
 [$topics, $listed] = [[], []];
