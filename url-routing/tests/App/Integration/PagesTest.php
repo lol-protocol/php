@@ -547,6 +547,20 @@ class PagesTest extends TestCase
         $this->assertStringContainsString('<link rel="alternate" hreflang="x-default" href="http://tudominio.local/r/6128473101/">', $form);
     }
 
+    /** The breadcrumbs of a Spanish page under eng.: «Home» and the label are English, the names of the places are Spanish. */
+    public function testTheBreadcrumbsMarkTheLanguageOfEachPart(): void
+    {
+        [, $eng] = $this->get('eng.tudominio.local', '/mx/jal/');
+        $this->assertStringContainsString('<nav class="meta" aria-label="Breadcrumbs" lang="en">', $eng);
+        $this->assertStringContainsString('<a href="/">Home</a>', $eng);
+        $this->assertMatchesRegularExpression('~<a href="/mx/" lang="es">México</a>~', $eng, 'the places keep their Spanish names');
+        $this->assertMatchesRegularExpression('~<span aria-current="page" lang="es">Jalisco</span>~', $eng);
+
+        [, $spa] = $this->get('spa.tudominio.local', '/mx/jal/');
+        $this->assertStringNotContainsString('<nav class="meta" aria-label="Migas de pan" lang=', $spa);
+        $this->assertStringNotContainsString('lang="es">México', $spa, 'nothing to mark when frame and page speak the same language');
+    }
+
     /** The page declares the language its text is in: Spanish body under eng. is not English, only its header and footer are. */
     public function testThePageDeclaresTheLanguageItIsWrittenIn(): void
     {

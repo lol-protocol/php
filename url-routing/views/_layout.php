@@ -30,6 +30,7 @@ $propia = !empty($traducida) && $idiomaMarco === get_locale();
 $lang = HostParser::IDIOMAS_CONOCIDOS[$propia ? $idiomaMarco : HostParser::IDIOMA_BASE] ?? HostParser::IDIOMAS_CONOCIDOS[HostParser::IDIOMA_BASE];
 $langMarco = HostParser::IDIOMAS_CONOCIDOS[$idiomaMarco] ?? $lang;
 $atributoMarco = $langMarco !== $lang ? ' lang="' . esc($langMarco) . '"' : '';
+$atributoPagina = $langMarco !== $lang ? ' lang="' . esc($lang) . '"' : ''; // lo de la página dentro de un marco en otro idioma
 $flash = (new Flash())->consumir();
 // On a search page (/b/...), the box shows that search.
 $qActual = isset($query) && is_string($query) ? $query : '';
@@ -125,8 +126,8 @@ foreach ($jsonLd as $objeto): ?>
 </header>
 <main>
 <?php if (!empty($migas)): ?>
-<nav class="meta" aria-label="<?= esc(t('layout.migas')) ?>">
-    <a href="/"><?= esc(t('layout.inicio')) ?></a><?php foreach ($migas as [$nombre, $url]): ?> › <?php if ($url === null): ?><span aria-current="page"><?= esc($nombre) ?></span><?php else: ?><a href="<?= esc($url) ?>"><?= esc($nombre) ?></a><?php endif; ?><?php endforeach; ?>
+<nav class="meta" aria-label="<?= esc(t('layout.migas')) ?>"<?= $atributoMarco ?>>
+    <a href="/"><?= esc(t('layout.inicio')) ?></a><?php foreach ($migas as [$nombre, $url]): ?> › <?php if ($url === null): ?><span aria-current="page"<?= $atributoPagina ?>><?= esc($nombre) ?></span><?php else: ?><a href="<?= esc($url) ?>"<?= $atributoPagina ?>><?= esc($nombre) ?></a><?php endif; ?><?php endforeach; ?>
 
 </nav>
 <?php endif; ?>
