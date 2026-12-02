@@ -38,5 +38,10 @@ mensaje.no-encuentro	我在《{titulo}》里找不到这个。请换几个词，
 mensaje.cita.cabecera	书中是这样说的：
 mensaje.estilo.no-disponible	这本书按原文引用：目前“现代”和“原文”两种风格只适用于西班牙语的长篇书籍。
 mensaje.separador	、
+mensaje.y	和
+mensaje.varios-autores	多位作者
+mensaje.coleccion.titulo	这个合集叫《{titulo}》，包括：{obras}。
+mensaje.coleccion.resumen	《{titulo}》（作者：{autor}）合集共 {n} 本书：{obras}。出现最多的是：{temas}。
+mensaje.titulo-entre-comillas	《{texto}》
 mensaje.sin-titulo	无题的书
 mensaje.sin-autor	作者不详

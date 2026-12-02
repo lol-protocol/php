@@ -39,5 +39,10 @@ mensaje.no-encuentro	Não encontro isso em «{titulo}». Tente outras palavras o
 mensaje.cita.cabecera	Isto é o que diz o livro:
 mensaje.estilo.no-disponible	Este livro é citado tal como está: por agora os estilos «moderno» e «original» só existem para livros longos em espanhol.
 mensaje.separador	,
+mensaje.y	e
+mensaje.varios-autores	vários autores
+mensaje.coleccion.titulo	Esta coleção chama-se «{titulo}» e reúne: {obras}.
+mensaje.coleccion.resumen	«{titulo}», de {autor}, reúne {n} livros: {obras}. O que mais se repete: {temas}.
+mensaje.titulo-entre-comillas	«{texto}»
 mensaje.sin-titulo	Livro sem título
 mensaje.sin-autor	autor desconhecido

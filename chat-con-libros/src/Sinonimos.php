@@ -7,7 +7,7 @@ namespace ChatLibros;
  * Grupos de sinónimos para ampliar la pregunta: quien pregunta por «el mensaje» encuentra
  * «la carta» aunque el libro nunca diga «mensaje».
  *
- * Formato (datos/sinonimos.tsv): una línea por grupo, palabras separadas por comas; las
+ * Formato (datos/sinonimos/<código>.tsv): una línea por grupo, palabras separadas por comas; las
  * líneas que empiezan con «#» son comentarios. Las palabras pasan por Normaliza::terminos,
  * así que valen con o sin acento y en singular o plural.
  *
@@ -37,25 +37,10 @@ final class Sinonimos
         $sinonimos = new self($idioma);
         foreach ((array) $rutas as $ruta) {
             if (is_file($ruta)) {
-                $sinonimos->agregarTexto((string) file_get_contents($ruta));
+                $sinonimos->agregarTexto(Normaliza::aUtf8((string) file_get_contents($ruta)));
             }
         }
         return $sinonimos;
-    }
-
-    /**
-     * Los sinónimos de un libro: los generales de su idioma (datos/sinonimos/<código>.tsv, si hay) y
-     * los del libro (<libro>.sinonimos.tsv junto al .txt, si hay).
-     *
-     * @param string $raizProyecto la carpeta de chat-con-libros
-     * @param string $rutaLibro la ruta del .txt
-     */
-    public static function paraLibro(string $raizProyecto, Libro $libro, string $rutaLibro): self
-    {
-        return self::desdeArchivos([
-            "$raizProyecto/datos/sinonimos/{$libro->idioma}.tsv",
-            (string) preg_replace('/\.txt$/i', '', $rutaLibro) . '.sinonimos.tsv',
-        ], Idioma::cargar($libro->idioma));
     }
 
     public function agregarTexto(string $texto): void

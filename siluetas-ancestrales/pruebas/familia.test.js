@@ -88,9 +88,9 @@ test('nombres de lugar del árbol', () => {
 });
 
 test('los errores dicen qué está mal y dónde', () => {
-  assert.throws(() => generarFamilia({ generaciones: 0 }), /generaciones no válido.*1 a 4/);
-  assert.throws(() => generarFamilia({ generaciones: 5 }), /generaciones no válido/);
-  assert.throws(() => generarFamilia({ generaciones: 2.5 }), /generaciones no válido/);
+  assert.throws(() => generarFamilia({ generaciones: 0 }), /generaciones no válidas.*1 a 4/);
+  assert.throws(() => generarFamilia({ generaciones: 5 }), /generaciones no válidas/);
+  assert.throws(() => generarFamilia({ generaciones: 2.5 }), /generaciones no válidas/);
   assert.throws(() => generarFamilia({ anio: NaN }), /anio no válido/);
   assert.throws(() => generarFamilia({ detalle: 'enorme' }), /detalle no válido/);
   assert.throws(() => generarFamilia({ linaje: { abuelo: {} } }), /clave desconocida «abuelo»/);

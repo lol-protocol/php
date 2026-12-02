@@ -1232,7 +1232,7 @@ const __e = {};
 // atuendos.js. Los colores de casi todas las prendas modernas vienen de su propio perfil (colores-prendas.js); la
 // paleta de cada atuendo pesa sobre ellos (los tintes que ya usa salen 2,5 veces más) y manda en las prendas sin perfil.
 
-const { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST } = __m['datos/ayuda'];
+const { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA } = __m['datos/ayuda'];
 
 
 const ATUENDOS_SIGLO20 = [
@@ -1252,7 +1252,7 @@ const ATUENDOS_SIGLO20 = [
   A('chile-campesina-1950', 'Campesina chilena de 1950', 'chile-rural', [1930, 1975], 'f', 'baja', 'vestido-casa delantal-blanco chal-lana zapatos-cuero', VEST, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: MEST }),
   A('chile-carabinero', 'Carabinero', 'chile-rural', [1927, 1980], 'm', 'media', 'camisa-blanca chaqueta-militar pantalon-militar botas-militares cinturon-cuero', { A: 'verde-militar verde-oliva-oscuro', B: BL, C: 'cuero-oscuro', D: 'oro' }, { peinados: 'corto-raya corto', barbas: 'bigote ninguna', tocados: 'kepi', pieles: MEST }),
   A('chile-novia-1940', 'Novia chilena de 1940', 'chile-rural', [1930, 1970], 'f', 'media', 'vestido-novia perlas zapatos-vestir', { A: 'blanco-optico marfil', B: 'crema', C: 'marfil', D: 'plata' }, { peinados: 'ondas recogido', tocados: 'velo', pieles: MEST }),
-  A('chile-novio-1940', 'Novio chileno de 1940', 'chile-rural', [1930, 1970], 'm', 'media', 'camisa-blanca corbata saco-terno pantalon-vestir zapatos-vestir', CIUDAD, { peinados: 'corto-raya', barbas: 'bigote ninguna', pieles: MEST }),
+  A('chile-novio-1940', 'Novio chileno de 1940', 'chile-rural', [1930, 1970], 'm', 'media', 'camisa-blanca corbata saco-terno chaleco-terno pantalon-vestir zapatos-vestir', GALA, { peinados: 'corto-raya', barbas: 'bigote ninguna', pieles: MEST }),
   A('chile-viuda-1900', 'Viuda chilena de luto', 'chile-rural', [1860, 1950], 'f', 'media', 'vestido-luto mantilla zapatos-cuero', { A: 'negro-carbon lana-negra', B: 'lana-negra', C: 'lana-negra', D: 'plata' }, { peinados: 'recogido', tocados: 'velo', pieles: MEST }),
   A('chile-abuelo-1960', 'Abuelo chileno de 1960', 'chile-rural', [1950, 1985], 'm', 'baja', 'camisa-manga-corta chaleco-lana pantalon-vestir zapatos-vestir', CIUDAD, { peinados: 'corto-raya corto', barbas: 'bigote ninguna', tocados: 'boina fedora', pieles: MEST }),
   A('chile-abuela-1960', 'Abuela chilena de 1960', 'chile-rural', [1950, 1985], 'f', 'baja', 'vestido-casa cardigan zapatos-vestir perlas', VEST, { peinados: 'recogido ondas', pieles: MEST }),
@@ -1515,7 +1515,7 @@ const __e = {};
 // Atuendos de los pueblos de etnias-pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son
 // representaciones genéricas con las prendas que ya tiene el catálogo, no trajes reconstruidos prenda por prenda.
 
-const { A, BL, CLAROS, OSCURA, EBANO } = __m['datos/ayuda'];
+const { A, BL, CLAROS } = __m['datos/ayuda'];
 
 const NOTA = 'Representación genérica con prendas del catálogo; revisar con fuentes del propio pueblo antes de publicar.';
 
@@ -1545,7 +1545,7 @@ const ATUENDOS_PUEBLOS = [
   A('polaco-hombre', 'Campesino polaco', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda azul-marino rojo-granza', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
   A('polaca-mujer', 'Campesina polaca', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina corpino falda-volantes delantal-bordado botas-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo corona-flores ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
   A('ingles-hombre', 'Campesino inglés', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-largo calzones-rodilla calzas-largas botas-cuero', { A: 'lana-parda umbra kaki', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('ingles-mujer', 'Campesina inglesa', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo rojo-granza lana-parda', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('ingles-mujer', 'Campesina inglesa', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-volantes delantal-blanco chal-corto zapatos-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
 ];
 
 Object.assign(__e, { ATUENDOS_PUEBLOS });
@@ -4193,7 +4193,7 @@ function renderizar(persona, opciones = {}) {
       if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
       for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
     }
-    cuerpo += `<g data-brazos-frente>${capa(piezas, 'piel')}</g>`;
+    cuerpo += `<g data-brazos-frente="true">${capa(piezas, 'piel')}</g>`;
   }
 
   // 4. Cabeza
@@ -4756,11 +4756,15 @@ const { CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, 
 const { esHex } = __m['util'];
 
 const lista = (v) => v.join(', ');
-const falla = (campo, valor, validos) => { throw new Error(`${campo} no válido: ${JSON.stringify(valor)}. Valores posibles: ${lista(validos)}.`); };
+// El adjetivo concuerda con el campo: «Edad no válida», «Sexo no válido», «pose.manos no válidas», «Colores no válidos».
+const FEMENINOS = new Set(['Edad', 'Altura', 'Corpulencia', 'Clase', 'Región', 'Piel', 'Pose', 'Postura', 'Variación', 'Vista', 'Barba', 'pose.carga']);
+const PLURALES = { Colores: 'no válidos', 'pose.manos': 'no válidas' };
+const noValido = (campo) => PLURALES[campo] ?? (FEMENINOS.has(campo) ? 'no válida' : 'no válido');
+const falla = (campo, valor, validos) => { throw new Error(`${campo} ${noValido(campo)}: ${JSON.stringify(valor)}. Valores posibles: ${lista(validos)}.`); };
 const enLista = (campo, valor, validos) => { if (!validos.includes(valor)) falla(campo, valor, validos); };
 const numero = (campo, valor, min, max, unidad = '') => {
   if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < min || valor > max) {
-    throw new Error(`${campo} no válido: ${JSON.stringify(valor)}. Debe ser un número entre ${min} y ${max}${unidad}.`);
+    throw new Error(`${campo} ${noValido(campo)}: ${JSON.stringify(valor)}. Debe ser un número entre ${min} y ${max}${unidad}.`);
   }
 };
 const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor)) falla(campo, valor, [...ids, '#rrggbb']); };
@@ -4817,7 +4821,7 @@ function validarOpciones(opc = {}) {
   }
 }
 
-Object.assign(__e, { ESTILOS_ROPA_NUEVA, ESQUEMAS, SALUDOS, validarOpciones });
+Object.assign(__e, { noValido, ESTILOS_ROPA_NUEVA, ESQUEMAS, SALUDOS, validarOpciones });
 return __e;
 })();
 
@@ -5450,7 +5454,7 @@ function generarFamilia(opc = {}) {
   const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', ...resto } = opc;
   if (!['minimo', 'medio', 'alto'].includes(detalle)) throw new Error(`detalle no válido: ${JSON.stringify(detalle)}. Valores posibles: minimo, medio, alto.`);
   if (!Number.isInteger(generaciones) || generaciones < GENERACIONES_MIN || generaciones > GENERACIONES_MAX) {
-    throw new Error(`generaciones no válido: ${JSON.stringify(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
+    throw new Error(`generaciones no válidas: ${JSON.stringify(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
   }
   if (typeof anio !== 'number' || !Number.isFinite(anio)) throw new Error(`anio no válido: ${JSON.stringify(anio)}.`);
   validarLinaje(linaje, '', 0, generaciones);
@@ -5471,7 +5475,7 @@ function generarFamilia(opc = {}) {
     if (saludo !== undefined) opciones.saludo = saludo; // el mismo saludo para todos
     if (e !== undefined) opciones.etnia = e;
     let persona;
-    try { persona = generarPersona(opciones); } catch (err) { throw new Error(`${nombreDeRuta(ruta)}: ${err.message}`); }
+    try { persona = generarPersona(opciones); } catch (err) { throw new Error(`${nombreDeRuta(ruta)}: ${err.message}`, { cause: err }); }
     personas.push({ ruta, rol: nodo?.nombre ?? nombreDeRuta(ruta), generacion: g, sexo: sexoDe, edad: edadRetrato, anio: anioRetrato, nacimiento, etnia: persona.etnia, nombre: nodo?.nombre ?? null, persona });
     if (g < generaciones - 1) {
       recorrer(`${ruta}p`, nodo?.padre, e, nacimiento, g + 1);

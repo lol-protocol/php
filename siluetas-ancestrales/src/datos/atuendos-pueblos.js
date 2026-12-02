@@ -1,7 +1,7 @@
 // Atuendos de los pueblos de etnias-pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son
 // representaciones genéricas con las prendas que ya tiene el catálogo, no trajes reconstruidos prenda por prenda.
 
-import { A, BL, CLAROS, OSCURA, EBANO } from './ayuda.js';
+import { A, BL, CLAROS } from './ayuda.js';
 
 const NOTA = 'Representación genérica con prendas del catálogo; revisar con fuentes del propio pueblo antes de publicar.';
 
@@ -31,5 +31,5 @@ export const ATUENDOS_PUEBLOS = [
   A('polaco-hombre', 'Campesino polaco', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda azul-marino rojo-granza', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
   A('polaca-mujer', 'Campesina polaca', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina corpino falda-volantes delantal-bordado botas-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo corona-flores ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
   A('ingles-hombre', 'Campesino inglés', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-largo calzones-rodilla calzas-largas botas-cuero', { A: 'lana-parda umbra kaki', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('ingles-mujer', 'Campesina inglesa', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo rojo-granza lana-parda', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('ingles-mujer', 'Campesina inglesa', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-volantes delantal-blanco chal-corto zapatos-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
 ];

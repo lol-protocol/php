@@ -24,7 +24,7 @@ Razones concretas:
   catálogo que se lee mucho y se escribe poco.
 - **PostgreSQL** escala en volumen y concurrencia, planifica bien las consultas
   recursivas sobre tablas grandes y ya está instalado y centralizado en el VPS
-  (ver `vps-setup/` y `ARCHITECTURE.md` en la raíz del repositorio).
+  (ver `vps-setup/ARCHITECTURE.md` en la raíz del repositorio).
 
 ## Configuración
 

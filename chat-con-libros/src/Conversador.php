@@ -6,9 +6,11 @@ namespace ChatLibros;
 /**
  * Responde preguntas sobre un libro citando sus pasajes.
  *
- * No genera texto nuevo: o saluda, o da el autor, el título o un resumen armado con las
- * palabras más repetidas (intencion), o busca en el libro los pasajes más parecidos a la
- * pregunta y los cita con su capítulo (pasajesPara). Si nada pasa el umbral, lo dice.
+ * No inventa nada: o saluda, o da el autor, el título o un resumen armado con las palabras más
+ * repetidas (intencion), o busca en el libro los pasajes más parecidos a la pregunta y los cita
+ * con su capítulo (pasajesPara). En un libro largo, en vez de citar el pasaje tal cual, lo dice
+ * con otras palabras con reglas y tablas (Parafrasea, que descarta lo que no salga del pasaje).
+ * Si nada pasa el umbral, lo dice.
  */
 final class Conversador
 {
@@ -177,7 +179,9 @@ final class Conversador
             'saludo' => $i->mensaje('saludo', $datos),
             'ayuda' => $i->mensaje('ayuda', $datos),
             'autor' => $i->mensaje('autor', $datos),
-            'titulo' => $i->mensaje('titulo', $datos),
+            'titulo' => $this->libro->obras === []
+                ? $i->mensaje('titulo', $datos)
+                : $i->mensaje('coleccion.titulo', ['titulo' => $this->libro->titulo, 'obras' => $this->lista($this->libro->obras)]),
             'resumen' => $this->resumen(),
             default => null,
         };
@@ -281,10 +285,16 @@ final class Conversador
 
     private function resumen(): string
     {
-        $primero = $this->libro->pasajes[0]['texto'] ?? '';
         $i = $this->idioma;
         $separador = $i->mensaje('separador') . ($i->escritura === 'cjk' ? '' : ' ');
         $temas = $this->temas === [] ? $i->mensaje('resumen.sin-temas') : implode($separador, $this->temas);
+        if ($this->libro->obras !== []) {
+            return $i->mensaje('coleccion.resumen', [
+                'titulo' => $this->libro->titulo, 'autor' => $this->libro->autor, 'n' => (string) count($this->libro->obras),
+                'obras' => $this->lista($this->libro->obras), 'temas' => $temas,
+            ]);
+        }
+        $primero = $this->libro->pasajes[0]['texto'] ?? '';
         $inicio = $primero === '' ? '' : $i->mensaje('resumen.inicio', ['texto' => self::extracto($primero, 300)]);
         return $i->mensaje('resumen', ['titulo' => $this->libro->titulo, 'autor' => $this->libro->autor, 'temas' => $temas, 'inicio' => $inicio]);
     }
@@ -309,6 +319,24 @@ final class Conversador
             $lineas[] = '— [' . $pasaje['capitulo'] . '] «' . self::extracto($pasaje['texto']) . '»';
         }
         return implode("\n\n", $lineas);
+    }
+
+    /**
+     * «A», «A y B», «A, B y C» con cada título entre las comillas del idioma, y «y» en el idioma del libro.
+     *
+     * @param list<string> $titulos
+     */
+    private function lista(array $titulos): string
+    {
+        $i = $this->idioma;
+        $citados = array_map(fn (string $t): string => $i->mensaje('titulo-entre-comillas', ['texto' => $t]), $titulos);
+        if (count($citados) <= 1) {
+            return implode('', $citados);
+        }
+        $cjk = $i->escritura === 'cjk';
+        $coma = $i->mensaje('separador') . ($cjk ? '' : ' ');
+        $y = $cjk ? $i->mensaje('y') : ' ' . $i->mensaje('y') . ' ';
+        return implode($coma, array_slice($citados, 0, -1)) . $y . $citados[count($citados) - 1];
     }
 
     /** Corta un texto en el último espacio antes de $max caracteres y agrega «…». */

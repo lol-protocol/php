@@ -40,5 +40,10 @@ mensaje.no-encuentro	Я не нахожу этого в «{titulo}». Попро
 mensaje.cita.cabecera	Вот что говорится в книге:
 mensaje.estilo.no-disponible	Эта книга цитируется как есть: пока стили «современный» и «оригинальный» есть только для длинных книг на испанском.
 mensaje.separador	,
+mensaje.y	и
+mensaje.varios-autores	несколько авторов
+mensaje.coleccion.titulo	Эта коллекция называется «{titulo}» и объединяет: {obras}.
+mensaje.coleccion.resumen	«{titulo}», автор — {autor}. В коллекции книг: {n} — {obras}. Чаще всего встречается: {temas}.
+mensaje.titulo-entre-comillas	«{texto}»
 mensaje.sin-titulo	Книга без названия
 mensaje.sin-autor	автор неизвестен

@@ -1,8 +1,9 @@
 # chat-con-libros
 
-Un chat personal para «hablar» con un libro o con la obra de un autor. Le das el texto (un
-`.txt`) y responde a tus preguntas **citando los pasajes del libro**, con su capítulo. Se usa
-en la terminal o en una página web local, y tiene dos modos:
+Un chat personal para «hablar» con un libro o con la obra de un autor. Le das el libro (un `.txt`
+o un `.epub`), o una carpeta con varios libros de un autor, y responde a tus preguntas **citando
+los pasajes**, con el libro y el capítulo de donde salen. Se usa en la terminal o en una página
+web local, y tiene dos modos:
 
 - **Sin IA (por defecto):** busca en el texto los párrafos más parecidos a tu pregunta
   (TF-IDF con similitud coseno, más sinónimos) y los muestra. No hay modelo de lenguaje ni
@@ -41,7 +42,9 @@ con IA: no gastan una llamada.
 
 ## Formato del libro
 
-Un archivo de texto en UTF-8:
+Un archivo de texto. Lo normal es UTF-8, pero también se leen solos los de **Windows-1252** (Latin-1,
+lo común en libros viejos) y **UTF-16** (el «Unicode» del Bloc de notas): se detecta la codificación y
+no hace falta convertir nada. Así:
 
 ```text
 Título: Las horas de Tomás
@@ -106,20 +109,56 @@ repositorio, porque la mayoría tiene derechos de autor.
   (`ejemplos/muestra-<código>.txt` y `pruebas/evaluacion-idiomas.tsv`), `pruebas/frases-idiomas.tsv` y
   regenera `php bin/vectores.php --escribir`.
 
+### EPUB
+
+`php bin/chat.php mis-libros/mi.epub` (o elígelo en la web). `src/Epub.php` lee EPUB 2 y 3: el
+título y el autor salen de sus metadatos, los capítulos de su tabla de contenido (si no la tiene,
+del primer encabezado, y si no, «Sección N»), y cada párrafo es un pasaje; los muy cortos (un
+diálogo de frases de tres palabras) se unen con el siguiente para poder buscarlos. Necesita las
+extensiones `zip` y `dom` de PHP.
+
+Un EPUB es un zip de otra persona, así que se lee con cuidado: no se extrae nada a disco, las
+rutas internas no pueden salirse del archivo, hay topes de tamaño y no se cargan entidades
+externas ni se abre la red. Un EPUB **con DRM** (cifrado) no se puede leer y lo dice. Solo lee el
+texto: sin imágenes, notas al pie enlazadas ni fórmulas. PDF no está soportado.
+
+### Varios libros: la obra de un autor
+
+Una **carpeta con varios libros** (`.txt` o `.epub`) se consulta como un solo libro, y cada cita
+dice de cuál viene: `[La balsa — Capítulo 2: El pescador]`. Sirve para preguntarle a toda la obra
+de un autor o a una saga. Pon la carpeta en `mis-libros/` (el título de la colección es el nombre
+de la carpeta) y elígela en la web, o pásala a la terminal:
+
+```bash
+php bin/chat.php "ejemplos/Obra de Elena Varela"
+> ¿Cómo se llama?
+Esta colección se llama «Obra de Elena Varela» y reúne: «El jardín de la señora Ibarra» y «La balsa».
+> ¿Quién ayudó al pescador?
+Esto dice el libro: — [La balsa — Capítulo 2: El pescador] «…»
+```
+
+Los sinónimos de la colección van en un `sinonimos.tsv` dentro de su carpeta. Si en conjunto
+suma 1.000 pasajes o más, se busca como un libro largo (ver «Libros largos»).
+
+`ejemplos/Obra de Elena Varela/` trae dos cuentos inventados de la autora ficticia para probar.
+
 ## Uso en la terminal
 
 En PHP 8.1 o superior (probado con 8.3), desde esta carpeta:
 
 ```bash
 php bin/chat.php                       # usa ejemplos/muestra.txt
-php bin/chat.php mis-libros/mi.txt     # tu libro
+php bin/chat.php mis-libros/mi.txt     # tu libro (.txt)
+php bin/chat.php mis-libros/mi.epub    # un EPUB
+php bin/chat.php mis-libros/Un-autor   # una carpeta con varios libros
 php bin/chat.php --ia mis-libros/mi.txt  # además redacta con Claude (ver «Modo con IA»)
+php bin/chat.php --ayuda               # todas las opciones
 ```
 
 Escribe una pregunta y Enter; `salir` termina. En la terminal, una pregunta corta como «¿y la
 hermana?» se completa con la anterior (solo con IA).
 
-En Java 17 o superior (solo la versión sin IA):
+En Java 17 o superior (solo la versión sin IA, y solo un `.txt` a la vez: ni EPUB ni carpetas):
 
 ```bash
 javac -encoding UTF-8 -d /tmp/chat-libros $(find java -name '*.java')
@@ -132,7 +171,8 @@ java -cp /tmp/chat-libros chatlibros.Chat mis-libros/mi.txt
 php -S 127.0.0.1:8080 -t web
 ```
 
-y abre <http://127.0.0.1:8080>. Elige el libro (los `.txt` de `ejemplos/` y `mis-libros/`),
+y abre <http://127.0.0.1:8080>. Elige el libro (los `.txt` y `.epub` de `ejemplos/` y `mis-libros/`, o una
+carpeta con varios libros, que se consulta como una colección),
 escribe tu pregunta y, si el modo con IA está disponible, marca la casilla. Cada respuesta dice
 cómo se obtuvo (reglas, pasajes del libro, o IA) y, con IA, deja ver los pasajes usados.
 
@@ -157,8 +197,13 @@ El SDK de Anthropic no es una dependencia del proyecto: se instala solo si quier
 ```bash
 composer require anthropic-ai/sdk guzzlehttp/guzzle   # Guzzle: el SDK necesita un cliente HTTP PSR-18
 export ANTHROPIC_API_KEY=...                          # tu clave de https://console.anthropic.com
+php bin/probar-ia.php                                 # una sola pregunta de prueba contra la API real
 php bin/chat.php --ia mis-libros/mi.txt               # o marca la casilla en la web
 ```
+
+`php bin/probar-ia.php` hace **una** llamada de pocos cientos de tokens (céntimos) sobre el cuento
+de ejemplo, muestra el modelo, el tiempo y la respuesta, y sale con 0 si la redactó el modelo o con
+1 (diciendo por qué) si no pudo. Córrelo antes de usar `--ia` con tus libros.
 
 - **Modelo.** Por defecto `claude-opus-5-5`. Para algo más rápido y barato:
   `export ANTHROPIC_MODEL=claude-haiku-5-5` (o `claude-sonnet-5-5`).
@@ -193,7 +238,7 @@ php bin/chat.php ejemplos/quijote.txt
 php bin/chat.php --estilo=original ejemplos/quijote.txt
 ```
 
-Con un libro de más de 1.000 pasajes (`Ajustes::PASAJES_LIBRO_LARGO`) la búsqueda cambia,
+Con un libro de 1.000 pasajes o más (`Ajustes::PASAJES_LIBRO_LARGO`) la búsqueda cambia,
 porque un párrafo del Quijote ocupa una página y un párrafo largo gana solo por tener muchas
 palabras:
 
@@ -265,7 +310,8 @@ en `Parafrasea` y comprobados en las pruebas. En la web hay una casilla para ver
 2. **Normalizar** (`src/Idioma.php`, `src/Plegado.php`): minúsculas, sin acentos, sin palabras
    vacías («de», «la», «que»…) y con una raíz simple: quita el plural («relojeros» → «relojero») y
    terminaciones frecuentes («esperaban» → «esper», «claramente» → «clara»). No es un
-   lematizador: junta las formas comunes, no todas.
+   lematizador: junta las formas comunes, no todas. Tampoco cuentan los verbos del molde de las
+   preguntas («¿qué pasó con…?», «¿qué hizo…?»): «pasó» no dice de qué se pregunta (en español).
 3. **Sinónimos** (`src/Sinonimos.php`, `datos/sinonimos/<código>.tsv`): grupos como «carta, mensaje,
    misiva». La pregunta se amplía con los demás miembros del grupo, así «¿qué decía el mensaje?»
    encuentra la carta aunque el libro nunca diga «mensaje». Para un libro concreto, pon un
@@ -278,6 +324,10 @@ en `Parafrasea` y comprobados en las pruebas. En la web hay una casilla para ver
    pasa, se dice que el libro no habla de eso.
 7. **Redacción con IA** (`src/GeneradorClaude.php`): solo en el modo con IA.
 
+Antes de todo eso, `src/Biblioteca.php` decide qué libros hay (los `.txt` y `.epub` de `ejemplos/`
+y `mis-libros/`, y cada subcarpeta con libros como una colección) y `src/Epub.php` lee los EPUB.
+Las colecciones, los EPUB y la web son solo PHP: el port a Java lee `.txt` de a uno.
+
 ## Documentación de arquitectura
 
 Diagramas en [Mermaid](https://mermaid.js.org/) (`.mmd`) en `docs/`; GitHub y la mayoría de los
@@ -288,14 +338,14 @@ editores los dibujan, y `mmdc` (mermaid-cli) los convierte a SVG o PNG.
 | [`docs/contexto.mmd`](docs/contexto.mmd) | El sistema visto desde fuera: quién lo usa y qué datos lee. |
 | [`docs/arquitectura.mmd`](docs/arquitectura.mmd) | Capas y componentes de PHP y de Java, y cómo `vectores.tsv` los mantiene iguales. |
 | [`docs/clases.mmd`](docs/clases.mmd) | Clases del núcleo y sus relaciones. |
-| [`docs/flujo-carga-e-indexado.mmd`](docs/flujo-carga-e-indexado.mmd) | Del `.txt` al índice TF-IDF al arrancar. |
+| [`docs/flujo-carga-e-indexado.mmd`](docs/flujo-carga-e-indexado.mmd) | Del libro (`.txt`, `.epub` o una carpeta) al índice TF-IDF al arrancar. |
 | [`docs/flujo-pregunta.mmd`](docs/flujo-pregunta.mmd) | Qué pasa desde que preguntas hasta que recibes la respuesta, con y sin IA. |
 | [`docs/pruebas-y-ci.mmd`](docs/pruebas-y-ci.mmd) | Las pruebas, la CI y la paridad entre PHP y Java. |
 
 ## Pruebas
 
 ```bash
-php pruebas/ejecutar.php              # 217 pruebas: el núcleo, los 9 idiomas, el Quijote y su paráfrasis, la API web y el modo con IA (con un cliente falso)
+php pruebas/ejecutar.php              # el núcleo, los 9 idiomas, el Quijote y su paráfrasis, los EPUB, las colecciones, la API web y el modo con IA (con un cliente falso)
 php bin/vectores.php --comprobar      # que pruebas/vectores*.tsv estén al día
 ```
 
@@ -314,7 +364,7 @@ El port de Java lee los mismos archivos y debe dar lo mismo:
 
 ```bash
 javac -encoding UTF-8 -d /tmp/chat-libros $(find java -name '*.java')
-java -cp /tmp/chat-libros chatlibros.EjecutarPruebas   # 123 pruebas del port (la parte sin IA, sin la búsqueda para libros largos)
+java -cp /tmp/chat-libros chatlibros.EjecutarPruebas   # las pruebas del port (la parte sin IA, sin la búsqueda para libros largos)
 ```
 
 `pruebas/evaluacion.tsv` (en español) y `pruebas/evaluacion-idiomas.tsv` (en los otros ocho) tienen
@@ -323,6 +373,12 @@ miden en cuántas acierta la búsqueda: en español, con y sin sinónimos (8 de 
 otros ocho idiomas, 8 de 8 en cada uno (el ruso, 7 de 8 sin sus sinónimos). Es una evaluación
 pequeña, sobre un solo texto inventado: sirve para notar si un cambio empeora la búsqueda, no como
 medida general de calidad. Para tus libros, escribe tus propias preguntas.
+
+Los EPUB se prueban con archivos que las propias pruebas arman al vuelo (EPUB 2 con NCX, EPUB 3 con
+`nav`, entidades de HTML, DRM, rutas hostiles, entradas enormes, archivos que no son zip): no hay
+ningún libro real en el repo, y necesitan `zip` y `dom`. Lo que **no** se probó es un EPUB real de
+una librería (Project Gutenberg no responde desde donde se escribió esto): con el tuyo, si algo sale
+raro, es un caso para agregar.
 
 Con el Quijote se comprueba, además, que el archivo tenga sus 126 capítulos y nada de Gutenberg,
 y que la búsqueda para libros largos acierte al menos 40 de 53 capítulos y supere por 8 a la de
@@ -335,15 +391,18 @@ El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vec
 ## Estructura
 
 ```text
-src/          núcleo en PHP: Idioma, Plegado, Normaliza, Sinonimos, Libro, Ventanas, Ajustes, Parafrasea, Indice, Conversador, Dialogo, Api,
-              Generador (interfaz), GeneradorClaude (modo con IA) y GeneradorError
-bin/          chat.php (la conversación en la terminal), vectores.php (genera vectores.tsv) y
-              preparar-quijote.php (arma ejemplos/quijote.txt desde Project Gutenberg)
+src/          núcleo en PHP: Idioma, Plegado, Normaliza, Sinonimos, Libro, Epub, Biblioteca, Ventanas, Ajustes,
+              Parafrasea, Indice, Conversador, Dialogo, Api, Generador (interfaz), GeneradorClaude (modo con IA)
+              y GeneradorError
+bin/          chat.php (la conversación en la terminal), vectores.php (genera los vectores*.tsv), probar-ia.php
+              (una pregunta de prueba contra la API real) y preparar-quijote.php (arma ejemplos/quijote.txt)
 web/          la página (index.html, estilo.css, app.js) y api.php, la entrada de src/Api.php
+composer.json  solo declara lo opcional (el SDK de Anthropic para el modo con IA; zip y dom para EPUB)
 datos/        idiomas/ (un perfil por idioma), plegado.tsv, sinonimos/ (por idioma) y modernizar.json (las tablas del estilo moderno)
 java/src/     port a Java de la búsqueda (con Idioma y Plegado), con Chat.java para la terminal
 java/pruebas/ pruebas del port a Java
 pruebas/      pruebas en PHP, consultas.txt, vectores*.tsv, evaluacion*.tsv, frases-idiomas.tsv y quijote.tsv
-ejemplos/     muestra.txt (un cuento inventado para probar), el mismo en otros ocho idiomas (muestra-<código>.txt) y quijote.txt, con sus sinónimos
+ejemplos/     muestra.txt (un cuento inventado para probar), el mismo en otros ocho idiomas (muestra-<código>.txt),
+              quijote.txt (con sus sinónimos) y Obra de Elena Varela/ (una colección de dos cuentos inventados)
 docs/         diagramas de arquitectura en Mermaid (.mmd)
 ```

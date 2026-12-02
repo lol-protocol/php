@@ -2,7 +2,7 @@
 // atuendos.js. Los colores de casi todas las prendas modernas vienen de su propio perfil (colores-prendas.js); la
 // paleta de cada atuendo pesa sobre ellos (los tintes que ya usa salen 2,5 veces más) y manda en las prendas sin perfil.
 
-import { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST } from './ayuda.js';
+import { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA } from './ayuda.js';
 
 
 export const ATUENDOS_SIGLO20 = [
@@ -22,7 +22,7 @@ export const ATUENDOS_SIGLO20 = [
   A('chile-campesina-1950', 'Campesina chilena de 1950', 'chile-rural', [1930, 1975], 'f', 'baja', 'vestido-casa delantal-blanco chal-lana zapatos-cuero', VEST, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: MEST }),
   A('chile-carabinero', 'Carabinero', 'chile-rural', [1927, 1980], 'm', 'media', 'camisa-blanca chaqueta-militar pantalon-militar botas-militares cinturon-cuero', { A: 'verde-militar verde-oliva-oscuro', B: BL, C: 'cuero-oscuro', D: 'oro' }, { peinados: 'corto-raya corto', barbas: 'bigote ninguna', tocados: 'kepi', pieles: MEST }),
   A('chile-novia-1940', 'Novia chilena de 1940', 'chile-rural', [1930, 1970], 'f', 'media', 'vestido-novia perlas zapatos-vestir', { A: 'blanco-optico marfil', B: 'crema', C: 'marfil', D: 'plata' }, { peinados: 'ondas recogido', tocados: 'velo', pieles: MEST }),
-  A('chile-novio-1940', 'Novio chileno de 1940', 'chile-rural', [1930, 1970], 'm', 'media', 'camisa-blanca corbata saco-terno pantalon-vestir zapatos-vestir', CIUDAD, { peinados: 'corto-raya', barbas: 'bigote ninguna', pieles: MEST }),
+  A('chile-novio-1940', 'Novio chileno de 1940', 'chile-rural', [1930, 1970], 'm', 'media', 'camisa-blanca corbata saco-terno chaleco-terno pantalon-vestir zapatos-vestir', GALA, { peinados: 'corto-raya', barbas: 'bigote ninguna', pieles: MEST }),
   A('chile-viuda-1900', 'Viuda chilena de luto', 'chile-rural', [1860, 1950], 'f', 'media', 'vestido-luto mantilla zapatos-cuero', { A: 'negro-carbon lana-negra', B: 'lana-negra', C: 'lana-negra', D: 'plata' }, { peinados: 'recogido', tocados: 'velo', pieles: MEST }),
   A('chile-abuelo-1960', 'Abuelo chileno de 1960', 'chile-rural', [1950, 1985], 'm', 'baja', 'camisa-manga-corta chaleco-lana pantalon-vestir zapatos-vestir', CIUDAD, { peinados: 'corto-raya corto', barbas: 'bigote ninguna', tocados: 'boina fedora', pieles: MEST }),
   A('chile-abuela-1960', 'Abuela chilena de 1960', 'chile-rural', [1950, 1985], 'f', 'baja', 'vestido-casa cardigan zapatos-vestir perlas', VEST, { peinados: 'recogido ondas', pieles: MEST }),

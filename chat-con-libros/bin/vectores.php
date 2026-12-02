@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
+use ChatLibros\Biblioteca;
 use ChatLibros\Idioma;
 use ChatLibros\Indice;
 use ChatLibros\Libro;
@@ -79,7 +80,7 @@ function vectoresLibros(string $raiz): string
         $libro = $libros[$ruta];
         $idioma = Idioma::cargar($libro->idioma);
         $indice = new Indice(array_map(static fn (array $p): array => $idioma->terminos($p['texto']), $libro->pasajes));
-        $sinonimos = Sinonimos::paraLibro($raiz, $libro, "$raiz/$ruta");
+        $sinonimos = Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libro);
         $mejor = $indice->buscar($sinonimos->expandir($idioma->terminos($pregunta)), 1)[0];
         $salida[] = sprintf("pregunta\t%s\t%s\t%d\t%.6f", $ruta, $pregunta, $mejor['pasaje'], $mejor['puntaje']);
     }

@@ -39,5 +39,10 @@ mensaje.no-encuentro	『{titulo}』にはそれが見つかりません。別の
 mensaje.cita.cabecera	本にはこう書かれています：
 mensaje.estilo.no-disponible	この本は原文のまま引用します。今のところ「現代風」と「原文」のスタイルはスペイン語の長い本だけで使えます。
 mensaje.separador	、
+mensaje.y	と
+mensaje.varios-autores	複数の著者
+mensaje.coleccion.titulo	このコレクションは『{titulo}』で、次の本をまとめています：{obras}。
+mensaje.coleccion.resumen	『{titulo}』（{autor}）は {n} 冊をまとめています：{obras}。よく出てくる言葉：{temas}。
+mensaje.titulo-entre-comillas	『{texto}』
 mensaje.sin-titulo	無題の本
 mensaje.sin-autor	著者不明

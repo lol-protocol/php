@@ -40,5 +40,10 @@ mensaje.no-encuentro	I can’t find that in “{titulo}”. Try other words or a
 mensaje.cita.cabecera	This is what the book says:
 mensaje.estilo.no-disponible	This book is quoted as is: for now the “modern” and “original” styles only exist for long books in Spanish.
 mensaje.separador	,
+mensaje.y	and
+mensaje.varios-autores	several authors
+mensaje.coleccion.titulo	This collection is called “{titulo}” and brings together: {obras}.
+mensaje.coleccion.resumen	“{titulo}”, by {autor}, brings together {n} books: {obras}. What comes up most: {temas}.
+mensaje.titulo-entre-comillas	“{texto}”
 mensaje.sin-titulo	Untitled book
 mensaje.sin-autor	unknown author

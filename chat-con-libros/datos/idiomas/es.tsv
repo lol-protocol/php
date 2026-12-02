@@ -17,7 +17,7 @@ escritura	latina
 raiz-minima	4
 plural	es:4|s:3
 sufijos	mente|aban|iendo|ando|aba|ado|ido|ar|er|ir
-vacias	a|al|algo|algun|alguna|algunos|ante|aqui|asi|aun|cada|como|con|contra|cual|cuales|cuando|cuyo|de|del|desde|donde|durante|e|el|ella|ellas|ellos|en|entre|era|eran|eres|es|esa|ese|eso|esos|esta|estaba|estaban|este|esto|estos|fue|fueron|ha|habia|han|hasta|hay|la|las|le|les|lo|los|mas|me|mi|mis|mucho|muy|ni|no|nos|nosotros|o|os|otra|otro|otros|para|pero|poco|por|porque|que|quien|quienes|se|sea|ser|si|sido|sin|sobre|son|soy|su|sus|tambien|tampoco|te|tenia|tiene|tienen|todo|todos|tras|tu|tus|u|un|una|unas|uno|unos|usted|ustedes|vez|vosotros|y|ya|yo|dice|decia|dijo|hacia|nadie|nunca|siempre|ahora|entonces|aunque|mientras
+vacias	a|al|algo|algun|alguna|algunos|ante|aqui|asi|aun|cada|como|con|contra|cual|cuales|cuando|cuyo|de|del|desde|donde|durante|e|el|ella|ellas|ellos|en|entre|era|eran|eres|es|esa|ese|eso|esos|esta|estaba|estaban|este|esto|estos|fue|fueron|ha|habia|han|hasta|hay|la|las|le|les|lo|los|mas|me|mi|mis|mucho|muy|ni|no|nos|nosotros|o|os|otra|otro|otros|para|pero|poco|por|porque|que|quien|quienes|se|sea|ser|si|sido|sin|sobre|son|soy|su|sus|tambien|tampoco|te|tenia|tiene|tienen|todo|todos|tras|tu|tus|u|un|una|unas|uno|unos|usted|ustedes|vez|vosotros|y|ya|yo|dice|decia|dijo|hacia|nadie|nunca|siempre|ahora|entonces|aunque|mientras|paso|pasa|pasan|sucedio|sucede|ocurrio|ocurre|hizo|hace|hacen
 etiqueta.titulo	titulo
 etiqueta.autor	autor|autora
 etiqueta.idioma	idioma|lengua
@@ -40,5 +40,10 @@ mensaje.no-encuentro	No encuentro eso en «{titulo}». Prueba con otras palabras
 mensaje.cita.cabecera	Esto dice el libro:
 mensaje.estilo.no-disponible	Este libro se cita tal cual: por ahora los estilos «moderno» y «original» solo existen en los libros largos en español.
 mensaje.separador	,
+mensaje.y	y
+mensaje.varios-autores	varios autores
+mensaje.coleccion.titulo	Esta colección se llama «{titulo}» y reúne: {obras}.
+mensaje.coleccion.resumen	«{titulo}», de {autor}, reúne {n} libros: {obras}. Lo que más se repite: {temas}.
+mensaje.titulo-entre-comillas	«{texto}»
 mensaje.sin-titulo	Libro sin título
 mensaje.sin-autor	autor desconocido
