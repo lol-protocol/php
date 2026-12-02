@@ -4,6 +4,10 @@ import { COUNTRY_FIELDS, jsonFile, tldOf, toCsv, translationFile, withSideData }
 import { COLUMNS } from "./constants.js";
 import { translationDictionaries } from "./core.js";
 
+/**
+ * Each law as published: its columns plus `sources` ({field: {url, confidence, checked}})
+ * and `changes` (newest first: {date, field, from, to}).
+ */
 export function buildArtifacts(records, { sources = [], changes = [], translations = [] } = {}) {
   const byCode = new Map();
   for (const record of withSideData(records, sources, changes)) {

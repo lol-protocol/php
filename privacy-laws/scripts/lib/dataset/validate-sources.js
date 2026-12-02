@@ -25,13 +25,3 @@ export function validateSources(sources, records, header = SOURCE_COLUMNS) {
   });
   return errors;
 }
-
-/**
- * A value that changed after its source was last looked at may no longer be backed by it.
- * Entries recorded for the day the source was checked are fine: the check came with the edit.
- */
-
-/**
- * Each law as published: its columns plus `sources` ({field: {url, confidence, checked}})
- * and `changes` (newest first: {date, field, from, to}).
- */
