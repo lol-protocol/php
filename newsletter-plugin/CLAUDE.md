@@ -42,6 +42,7 @@ Decididos (ver docs/05):
 - 20-nov-2026: el host entrega la clasificación con el evento, y la lista sensible incluye opiniones políticas.
 - 25-nov-2026: base del aviso sensible (interés legítimo), arranque sin fecha, correo por proveedor externo, plazos de conservación, aviso que no nombra campos de categoría especial, correo con solo los apellidos que el titular ya ve, y baja de los avisos sensibles para el titular y la persona afectada con cuenta.
 - 26-nov-2026: formato de la clasificación (el host manda las categorías detectadas), sin framework (PHP plano con PDO), PostgreSQL propio del plugin en el VPS del host, un estado por destinatario en `sensitive_event` y fechas del Gantt como referencia orientativa.
+- 2-dic-2026: `campo` en el evento, estado `correo_invalido` tras un rebote definitivo, máximo 3 intentos para el aviso sensible y `MailSender` del host como correo, que envía por el proveedor externo.
 
 ## Stack
 Lenguaje: PHP, igual que el resto del repo (decidido el 18-nov-2026), plano y con PDO, sin framework. Base de datos: un PostgreSQL propio del plugin, una base por integración, en el VPS del host (decidido el 26-nov-2026). La versión mínima de PHP se fija al implementar.
