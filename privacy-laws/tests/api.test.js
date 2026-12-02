@@ -19,6 +19,7 @@ before(async () => {
 
   sandboxDir = mkdtempSync(join(tmpdir(), "laws-api-"));
   cpSync(join(root, "api.php"), join(sandboxDir, "api.php"));
+  cpSync(join(root, "api"), join(sandboxDir, "api"), { recursive: true }); // api.php loads its pieces from api/
   const xa = join(sandboxDir, "countries", "xa");
   mkdirSync(join(xa, "texts"), { recursive: true });
   writeFileSync(join(xa, "texts", "index.json"), '[{"slug":"demo-law","status":"ok","file":"demo-law.md"}]\n');
@@ -145,6 +146,7 @@ test("a 304 for the list does not read the dataset: the validators come from the
   let server;
   try {
     cpSync(join(root, "api.php"), join(broken, "api.php"));
+    cpSync(join(root, "api"), join(broken, "api"), { recursive: true });
     mkdirSync(join(broken, "countries"), { recursive: true });
     writeFileSync(join(broken, "countries", "index.json"), "not json at all\n");
     server = await startPhpServer(broken);

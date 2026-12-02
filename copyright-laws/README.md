@@ -53,7 +53,7 @@ copyright-laws/
 ├── app/                          # static web app (index.html, copyright-laws.js, lib/, translations/, styles/)
 ├── scripts/                      # validate-csv.js, reorganize-by-jurisdiction.js, cache-texts.php, check-links.js, record-changes.js
 ├── tests/                        # node:test suite (tests/e2e: browser tests)
-├── api.php  API.md               # read-only HTTP API
+├── api.php  api/  API.md         # read-only HTTP API (api.php + its pieces)
 ├── database_schema.sql  import_database.php
 └── package.json
 ```
