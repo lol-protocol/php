@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { CONFIDENCE_LEVELS, DATA_STATUSES, REGIONS } from "../scripts/lib/dataset.js";
 import { COMPARE_CRITERIA, FLAG_ORDER, SEARCH_SCOPES, TREATY_ORDER } from "../app/lib/domain.js";
 
@@ -32,6 +32,11 @@ const {
 } = await import("../app/translations/i18n.js");
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf-8");
+// All the page's code (not the texts): the main file and everything under app/lib/, however it is split.
+const appCode = (dir = "../app/") =>
+  readdirSync(new URL(dir, import.meta.url), { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? (e.name === "translations" ? [] : [appCode(`${dir}${e.name}/`)]) : e.name.endsWith(".js") ? [read(`${dir}${e.name}`)] : []))
+    .join("\n");
 const english = TRANSLATIONS.eng;
 const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
@@ -71,7 +76,7 @@ test("plural keys always come in .one/.other pairs", () => {
 
 test("every key used by the page exists, and no key is left unused", () => {
   const html = read("../app/index.html");
-  const js = read("../app/copyright-laws.js") + read("../app/lib/view.js") + read("../app/lib/domain.js");
+  const js = appCode();
   const used = new Set();
   for (const m of js.matchAll(/\bt\(\s*["'`]([\w.]+)["'`]/g)) used.add(m[1]);
   for (const m of html.matchAll(/data-i18n(?:-[a-z-]+)?="([\w.]+)"/g)) used.add(m[1]);
