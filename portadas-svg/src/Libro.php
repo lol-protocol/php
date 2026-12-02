@@ -190,7 +190,7 @@ final class Libro
         }
 
         $idioma = self::cadena($datos, 'idioma', 'es');
-        if (preg_match('/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/', $idioma) !== 1) {
+        if (preg_match('/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/D', $idioma) !== 1) {
             throw new \InvalidArgumentException("$id: 'idioma' debe ser un código como es, en o pt-BR.");
         }
 

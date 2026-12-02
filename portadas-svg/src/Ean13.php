@@ -50,7 +50,7 @@ final class Ean13
     /** Los 95 módulos de un EAN de 13 dígitos, como una cadena de `0` y `1`. */
     public static function modulos(string $ean): string
     {
-        if (preg_match('/^\d{13}$/', $ean) !== 1 || $ean[12] !== self::control(substr($ean, 0, 12))) {
+        if (preg_match('/^\d{13}$/D', $ean) !== 1 || $ean[12] !== self::control(substr($ean, 0, 12))) {
             throw new \InvalidArgumentException("«{$ean}» no es un EAN-13 válido.");
         }
         $paridad = self::PARIDAD[(int) $ean[0]];
