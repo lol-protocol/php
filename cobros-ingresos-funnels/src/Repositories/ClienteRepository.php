@@ -127,8 +127,8 @@ final class ClienteRepository
         }
 
         $stmt = $this->db->prepare(
-            "INSERT INTO clientes (nombre, email, segmento, fecha_alta, pais_codigo, ciudad, idioma, genero, rango_de_edad)
-             VALUES (:nombre, :email, :segmento, :fecha_alta, :pais_codigo, :ciudad, :idioma, :genero, :rango_de_edad)
+            "INSERT INTO clientes (nombre, email, segmento, fecha_alta, pais_codigo, ciudad, idioma, genero, rango_de_edad, rango_de_edad_al)
+             VALUES (:nombre, :email, :segmento, :fecha_alta, :pais_codigo, :ciudad, :idioma, :genero, :rango_de_edad, :rango_al)
              RETURNING id"
         );
         $stmt->execute([
@@ -141,6 +141,7 @@ final class ClienteRepository
             ':idioma' => $datos['idioma'],
             ':genero' => $datos['genero'],
             ':rango_de_edad' => RangoEdad::deFecha((string) $datos['fecha_nacimiento'], $hoy),
+            ':rango_al' => $hoy->format('Y-m-d'),   // el tramo es de hoy (migracion 023)
         ]);
         return (int) $stmt->fetchColumn();
     }

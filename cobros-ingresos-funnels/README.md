@@ -471,7 +471,11 @@ cambia:
 
 - **El tramo es el de la fecha del alta y no envejece**: quien tenía 24 y cumple 25 sigue en «18-24».
   En lo que ya existía cuando se aplicó la migración, es el del día en que corrió. Es el precio de no
-  guardar la fecha.
+  guardar la fecha. Para que se vea cuánto pudo moverse, la migración `023` guarda **desde cuándo es el
+  tramo** (`rango_de_edad_al`): el día del alta, o el de la `021` en lo que ya existía. La ficha dice
+  «Rango de edad (calculado el AAAA-MM-DD)» y, si es de hace más de un año, que puede haber cambiado. No se
+  recalcula: en «18-24» hay gente de 18 a 24 y no se sabe cuándo cambia de tramo, y guardar el año de
+  nacimiento volvería a ser un dato personal.
 - **La fecha se borra y no se recupera**, pero los respaldos hechos antes de la `021` (`bin/respaldar.php`)
   todavía la tienen: si la idea es dejar de guardarla, hay que depurarlos según la retención que se
   quiera.
@@ -786,7 +790,7 @@ database/
                         mayoría de edad de Puerto Rico, 018 = el historial de las
                         tasas de cambio, 019 = montos con tres decimales, 020 = la tasa de
                         la fecha de cada fila nueva, 021 = solo el rango de edad, 022 = anonimizar
-                        clientes)
+                        clientes, 023 = la fecha del rango de edad)
 bin/                    los comandos, todos con `php bin/<comando>.php`:
   migrar.php             aplica las migraciones pendientes (en cada despliegue)
   respaldar.php          respalda la base con pg_dump y borra los viejos (cron, una vez
