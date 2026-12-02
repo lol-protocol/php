@@ -34,7 +34,7 @@ flowchart LR
     NA["Adaptador de notificaciones"]
   end
   CRON["Scheduler cron"]
-  MAIL["Correo existente"]
+  MAIL["Correo del host (MailSender, por proveedor externo)"]
   NOTIF["Carril de notificaciones"]
 
   DU --> PERF --> POL --> AGR
@@ -119,4 +119,4 @@ sequenceDiagram
 - **Observabilidad:** métricas de envíos, omitidos por falta de contenido, errores, notificaciones pendientes y avisos omitidos por preferencia.
 - **Privacidad:** los logs no contienen valores de datos personales.
 - **Resiliencia:** reintentos acotados, idempotencia y fail-closed.
-- **Dependencias externas:** correo existente, carril de notificaciones (firmas propuestas en docs/02, por validar con Conce) y datos del host, que entrega también la clasificación de los cambios sensibles.
+- **Dependencias externas:** correo del host (que envía por el proveedor externo), carril de notificaciones (firmas propuestas en docs/02, por validar con Conce) y datos del host, que entrega también la clasificación de los cambios sensibles.
