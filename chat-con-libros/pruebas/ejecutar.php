@@ -723,6 +723,18 @@ if (!Epub::disponible()) {
     comprobar('EPUB 3: no se cuela el script ni el estilo', !str_contains(implode(' ', $textos3), 'alert') && !str_contains(implode(' ', $textos3), 'color'));
     comprobar('EPUB 3: los párrafos cortos se unen con el que sigue, dentro de su capítulo', str_contains($textos3[0] ?? '', 'Corto. Otro corto.')
         && str_ends_with($textos3[1] ?? '', 'Tercera.'));
+    // El idioma de un EPUB: el que dice dc:language, o el que se detecta por el texto.
+    $opfIdioma = static fn (string $lengua): string => '<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>The Clockmaker</dc:title><dc:creator>Jane Doe</dc:creator>'
+        . ($lengua !== '' ? "<dc:language>$lengua</dc:language>" : '') . '</metadata><manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c1"/></spine></package>';
+    $capEn = $xhtml('<h1>Chapter 1</h1><p>The old clockmaker opened his shop every morning at six, and the children laughed at him because he talked to the clocks in the village.</p>');
+    $armar("$tmp/en-gb.epub", ['OEBPS/content.opf' => $opfIdioma('en-GB'), 'OEBPS/c1.xhtml' => $capEn]);
+    $armar("$tmp/sin-lengua.epub", ['OEBPS/content.opf' => $opfIdioma(''), 'OEBPS/c1.xhtml' => $capEn]);
+    $armar("$tmp/lengua-rara.epub", ['OEBPS/content.opf' => $opfIdioma('tlh'), 'OEBPS/c1.xhtml' => $capEn]);
+    comprobar('EPUB: el idioma sale de dc:language («en-GB» → en)', Epub::desdeArchivo("$tmp/en-gb.epub")->idioma === 'en');
+    comprobar('EPUB: sin dc:language, o con un idioma sin perfil, se detecta por el texto', Epub::desdeArchivo("$tmp/sin-lengua.epub")->idioma === 'en' && Epub::desdeArchivo("$tmp/lengua-rara.epub")->idioma === 'en');
+    comprobar('EPUB: sin autor ni título, los valores por defecto son del idioma', Epub::desdeArchivo("$tmp/en-gb.epub")->titulo === 'The Clockmaker'
+        && Libro::armar('', '', [['capitulo' => 'x', 'texto' => 'The old man walked slowly to the harbour and the children laughed at him.']])->autor === 'unknown author');
+    comprobar('un EPUB en inglés se contesta en inglés', str_starts_with((new Conversador(Epub::desdeArchivo("$tmp/en-gb.epub")))->responder('Who wrote this book?'), '“The Clockmaker” was written by Jane Doe'));
     comprobar('una cita de un EPUB dice su capítulo', str_contains((new Conversador($e3))->responder('la carta de la hermana'), '[La carta]'));
 
     $opf2 = '<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Libro viejo</dc:title></metadata>'
@@ -813,6 +825,15 @@ comprobar('la biblioteca lista archivos y colecciones (primero archivos), sin oc
     $biblio->ids() === ['ejemplos/suelto.txt', 'ejemplos/Dos cuentos'], json_encode($biblio->ids()) ?: '');
 $colT = $biblio->cargar('ejemplos/Dos cuentos');
 comprobar('cargar una carpeta arma la colección (título = nombre de la carpeta, con mayúscula inicial)', $colT->titulo === 'Dos cuentos' && $colT->obras === ['Dos', 'Uno'] && $colT->autor === 'X');
+$libroEnA = Libro::desdeTexto("Title: The Raft\nAuthor: Jane Doe\n\nThe old fisherman pushed the raft into the river every morning, and the children watched him from the bridge.");
+$libroEnB = Libro::desdeTexto("Title: The Garden\nAuthor: John Roe\n\nThe garden behind the house was full of orange trees, and nobody remembered who had planted them.");
+$colEn = Libro::coleccion('Jane and John', [$libroEnA, $libroEnB]);
+$cvEn = new Conversador($colEn);
+comprobar('una colección en inglés: idioma, autores y mensajes en inglés', $colEn->idioma === 'en' && $colEn->autor === 'Jane Doe and John Roe'
+    && $cvEn->responder('What is the book called?') === 'This collection is called “Jane and John” and brings together: “The Raft” and “The Garden”.', $colEn->autor . ' | ' . $cvEn->responder('What is the book called?'));
+comprobar('una colección en inglés: el resumen dice cuántos libros reúne', str_contains($cvEn->responder('What is it about?'), 'brings together 2 books: “The Raft” and “The Garden”.'));
+$colZh = Libro::coleccion('合集', [Libro::desdeTexto("标题：钟\n作者：李\n\n老钟表匠每天早上六点开门。孩子们嘲笑他，因为他会对着钟说话。"), Libro::desdeTexto("标题：信\n作者：王\n\n一个冬天的日子，港口寄来一封信。信上说他的妹妹病了。")]);
+comprobar('una colección en chino: los títulos van entre 《》 y se unen con 、 y 和', (new Conversador($colZh))->responder('这本书叫什么名字？') === '这个合集叫《合集》，包括：《钟》和《信》。', (new Conversador($colZh))->responder('这本书叫什么名字？'));
 comprobar('los sinónimos de una colección salen de su sinonimos.tsv', (new Conversador($colT, $biblio->sinonimos('ejemplos/Dos cuentos', $colT)))->pasajesPara('un cítrico') !== []
     && (new Conversador($colT, Sinonimos::desdeArchivos([])))->pasajesPara('un cítrico') === []);
 comprobar('Biblioteca::cargarRuta acepta un archivo suelto', Biblioteca::cargarRuta("$raizTmp/ejemplos/suelto.txt")->titulo === 'Suelto');
