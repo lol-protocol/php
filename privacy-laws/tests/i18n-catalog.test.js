@@ -1,44 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
 import { CONFIDENCE_LEVELS, DATA_STATUSES, FRAMEWORKS, REGIONS } from "../scripts/lib/dataset.js";
 import { COMPARE_CRITERIA, FLAG_ORDER, FRAMEWORK_ORDER, SEARCH_SCOPES } from "../app/lib/domain.js";
-
-// Minimal browser surface so setLanguage()/applyTranslations() can run under Node.
-const dataset = {};
-const stored = {};
-globalThis.document = {
-  documentElement: { lang: "", dataset },
-  title: "",
-  querySelectorAll: () => [],
-};
-globalThis.localStorage = {
-  getItem: (key) => stored[key] ?? null,
-  setItem: (key, value) => {
-    stored[key] = value;
-  },
-};
-
-const {
-  DEFAULT_LANGUAGE,
-  LANGUAGES,
-  TRANSLATIONS,
-  detectLanguage,
-  getLanguage,
-  normalizeLanguage,
-  plural,
-  setLanguage,
-  t,
-} = await import("../app/translations/i18n.js");
-
-const read = (path) => readFileSync(new URL(path, import.meta.url), "utf-8");
-// All the page's code (not the texts): the main file and everything under app/lib/, however it is split.
-const appCode = (dir = "../app/") =>
-  readdirSync(new URL(dir, import.meta.url), { withFileTypes: true })
-    .flatMap((e) => (e.isDirectory() ? (e.name === "translations" ? [] : [appCode(`${dir}${e.name}/`)]) : e.name.endsWith(".js") ? [read(`${dir}${e.name}`)] : []))
-    .join("\n");
-const english = TRANSLATIONS.eng;
-const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+import { DEFAULT_LANGUAGE, LANGUAGES, TRANSLATIONS, appCode, dataset, english, placeholders, plural, read } from "./helpers/i18n-env.js";
 
 test("languages use three-letter ISO 639-2 codes", () => {
   assert.deepEqual(Object.keys(LANGUAGES), ["eng", "spa", "fra", "deu", "por"]);
@@ -106,52 +70,4 @@ test("every key used by the page exists, and no key is left unused", () => {
   assert.deepEqual(missing, [], "keys used but not translated");
   const unused = Object.keys(english).filter((key) => !used.has(key));
   assert.deepEqual(unused, [], "translated but never used");
-});
-
-test("language codes are normalised and detected (URL > storage > browser > default)", () => {
-  assert.equal(normalizeLanguage("spa"), "spa");
-  assert.equal(normalizeLanguage("ES-mx"), "spa");
-  assert.equal(normalizeLanguage("fr"), "fra");
-  assert.equal(normalizeLanguage(" DEU "), "deu");
-  assert.equal(normalizeLanguage("pt_BR"), "por");
-  for (const bad of ["", null, undefined, "xx", "klingon", "constructor", "__proto__", "toString"]) {
-    assert.equal(normalizeLanguage(bad), null, String(bad));
-  }
-
-  assert.equal(detectLanguage({ search: "?lang=fra", stored: "spa", preferred: ["de"] }), "fra");
-  assert.equal(detectLanguage({ search: "?lang=nope", stored: "spa", preferred: ["de"] }), "spa");
-  assert.equal(detectLanguage({ search: "", stored: null, preferred: ["it-IT", "de-AT"] }), "deu");
-  assert.equal(detectLanguage({}), "eng");
-});
-
-test("t() interpolates, falls back to English and then to the key", () => {
-  assert.equal(getLanguage(), "eng");
-  assert.equal(t("chip.country", { value: "Peru" }), "Country: Peru");
-  assert.equal(t("chip.country", {}), "Country: {value}");
-  assert.equal(t("does.not.exist"), "does.not.exist");
-});
-
-test("setLanguage switches language, <html lang> (BCP 47) and storage", () => {
-  assert.equal(setLanguage("spa"), "spa");
-  assert.equal(globalThis.document.documentElement.lang, "es");
-  assert.equal(dataset.lang, "spa");
-  assert.equal(stored.preferredLanguage, "spa");
-  assert.equal(t("btn.search"), "Buscar");
-
-  assert.equal(setLanguage("zz", { persist: false }), "eng"); // unsupported → default
-  assert.equal(stored.preferredLanguage, "spa"); // not persisted
-});
-
-test("plurals follow each language's rules", () => {
-  const forms = {};
-  for (const code of Object.keys(LANGUAGES)) {
-    setLanguage(code, { persist: false });
-    forms[code] = [0, 1, 2].map((n) => plural("unit.law", n));
-  }
-  assert.deepEqual(forms.eng, ["0 laws", "1 law", "2 laws"]);
-  assert.deepEqual(forms.spa, ["0 leyes", "1 ley", "2 leyes"]);
-  assert.deepEqual(forms.fra, ["0 loi", "1 loi", "2 lois"]); // French: 0 is singular
-  assert.deepEqual(forms.deu, ["0 Gesetze", "1 Gesetz", "2 Gesetze"]);
-  assert.deepEqual(forms.por, ["0 lei", "1 lei", "2 leis"]); // pt: 0 takes the singular
-  setLanguage("eng", { persist: false });
 });
