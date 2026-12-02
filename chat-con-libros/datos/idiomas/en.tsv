@@ -1,0 +1,44 @@
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+#   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
+#   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
+#   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
+#   sufijos         terminaciones que se quitan después, de la más larga a la más corta, si queda una raíz de
+#                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
+#   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
+#   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
+#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+codigo	en
+nombre	English
+escritura	latina
+raiz-minima	3
+doble-consonante	si
+sufijos	ies>y|ied>y|edly|ing|ness|ments|ment|ers|er|ed|ly|es|s
+vacias	a|about|after|again|all|also|am|an|and|any|are|as|at|be|because|been|before|being|but|by|can|could|did|do|does|for|from|had|has|have|he|her|here|him|his|how|i|if|in|into|is|it|its|me|more|my|no|not|of|on|one|or|our|out|over|she|so|some|than|that|the|their|them|then|there|these|they|this|those|to|too|up|us|very|was|we|were|what|when|where|which|who|whom|why|will|with|would|you|your|said|nobody|nothing|every|each|just|still|never|always|upon
+etiqueta.titulo	title
+etiqueta.autor	author
+etiqueta.idioma	language|lang
+etiqueta.capitulo	chapter
+intencion.saludo.inicio	hello|hi|hey|good morning|good afternoon|good evening|greetings
+intencion.ayuda.contiene	help|what can i ask
+intencion.autor.contiene	who wrote|who is the author|who is its author|who authored|author of the book|who wrote this book
+intencion.titulo.contiene	what is the book called|what is it called|title of the book|name of the book|what is the title
+intencion.resumen.inicio	what is it about|what is this book about|what is the book about|summary|summarize
+intencion.resumen.contiene	what is the book about|what is this book about
+mensaje.vacia	Write a question about the book.
+mensaje.saludo	Hello. I am the assistant for “{titulo}”, by {autor}. Ask me something about the book: I answer by quoting its passages.
+mensaje.ayuda	I answer by quoting passages from the book. Ask about a topic, a character or an object (for example, “what happens with the clock?”), or ask for “a summary”, “who wrote it” or “what is it called”. If the book does not talk about something, I will tell you.
+mensaje.autor	“{titulo}” was written by {autor}.
+mensaje.titulo	The book is called “{titulo}”.
+mensaje.resumen	“{titulo}”, by {autor}, is about: {temas}.{inicio}
+mensaje.resumen.sin-temas	nothing in particular
+mensaje.resumen.inicio	 It begins like this: “{texto}”
+mensaje.no-encuentro	I can’t find that in “{titulo}”. Try other words or ask about a topic of the book.
+mensaje.cita.cabecera	This is what the book says:
+mensaje.estilo.no-disponible	This book is quoted as is: for now the “modern” and “original” styles only exist for long books in Spanish.
+mensaje.separador	,
+mensaje.sin-titulo	Untitled book
+mensaje.sin-autor	unknown author

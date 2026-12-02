@@ -134,11 +134,9 @@ final class Api
         }
 
         $ruta = $this->raiz . '/' . $id;
-        $sinonimos = Sinonimos::desdeArchivos([
-            $this->raiz . '/datos/sinonimos.tsv',
-            (string) preg_replace('/\.txt$/i', '', $ruta) . '.sinonimos.tsv',
-        ]);
-        $conversador = new Conversador(Libro::desdeArchivo($ruta), $sinonimos);
+        $libro = Libro::desdeArchivo($ruta);
+        $sinonimos = Sinonimos::paraLibro($this->raiz, $libro, $ruta);
+        $conversador = new Conversador($libro, $sinonimos);
         $conversador->conEstilo($estilo);
         $dialogo = new Dialogo($conversador, $generador);
         return ['codigo' => 200, 'cuerpo' => $dialogo->responder(trim($pregunta), $historial)];

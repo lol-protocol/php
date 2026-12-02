@@ -10,8 +10,13 @@ en la terminal o en una página web local, y tiene dos modos:
 - **Con IA (opcional):** la misma búsqueda encuentra los pasajes y Claude, el modelo de
   Anthropic, redacta la respuesta en lenguaje natural usando solo esos pasajes.
 
+Sirve para **cualquier libro y en cualquier idioma**: tiene perfil propio para español, inglés,
+francés, portugués, italiano, alemán, ruso, chino y japonés (ver «Idiomas»), y cualquier otro
+idioma se busca igual, sin palabras vacías ni raíz de palabras. El idioma lo dice el libro o se
+detecta solo, y el chat entiende las preguntas y responde en ese idioma.
+
 El núcleo está en PHP sin dependencias, con un port a Java de la búsqueda que da las mismas
-respuestas. La web y el modo con IA son solo PHP.
+respuestas, en los mismos idiomas. La web y el modo con IA son solo PHP.
 
 > **Lo que es y lo que no.** Sin IA no sintetiza ni razona: te muestra lo que el libro dice.
 > Con IA puede resumir y explicar, pero un modelo de lenguaje puede equivocarse: el prompt le
@@ -19,6 +24,9 @@ respuestas. La web y el modo con IA son solo PHP.
 > ni siquiera se le pregunta, pero conviene verificar lo importante en la cita.
 
 ## Qué puedes preguntar
+
+Los ejemplos están en español; en cada idioma valen las preguntas equivalentes (`who wrote this
+book?`, `qui a écrit ce livre ?`, `谁写了这本书？`…).
 
 | Pregunta | Qué responde |
 |---|---|
@@ -38,6 +46,7 @@ Un archivo de texto en UTF-8:
 ```text
 Título: Las horas de Tomás
 Autor: Elena Varela
+Idioma: es
 
 # Capítulo 1: El relojero
 
@@ -50,14 +59,52 @@ Los niños se burlaban de él…
 …
 ```
 
-- `Título:` y `Autor:` van en cualquier línea. Si faltan, se usan «Libro sin título» y
-  «autor desconocido».
-- Una línea que empieza con `#` o con `Capítulo ` abre un capítulo nuevo.
+- `Título:` y `Autor:` van en cualquier línea y se escriben en el idioma del libro (`Title:`,
+  `Titre :`, `Titel:`, `Название:`, `标题：`, `タイトル：`…; vale el espacio antes de los dos puntos y
+  los dos puntos de ancho completo). Si faltan, se usan los de «sin título» y «autor
+  desconocido» del idioma del libro.
+- `Idioma:` es opcional: un código como `es`, `en`, `fr`, `zh`. Si falta o no es de un idioma con
+  perfil, se detecta por el texto.
+- Una línea que empieza con `#`, o con la palabra «capítulo» de algún idioma (`Capítulo`,
+  `Chapter`, `Chapitre`, `Kapitel`, `Capitolo`, `Глава`, `第一章`…) seguida de un número, un
+  espacio o dos puntos, abre un capítulo nuevo.
 - Cada párrafo es un pasaje; los párrafos se separan con una línea en blanco.
 
 `ejemplos/muestra.txt` es un cuento corto **inventado** (de una autora ficticia) que sirve para
-probar. Tus propios libros guárdalos en `mis-libros/`, que está en `.gitignore`: no los subas al
+probar, y `ejemplos/muestra-<código>.txt` es el mismo cuento en cada uno de los otros ocho idiomas.
+Tus propios libros guárdalos en `mis-libros/`, que está en `.gitignore`: no los subas al
 repositorio, porque la mayoría tiene derechos de autor.
+
+## Idiomas
+
+| Código | Idioma | Escritura | Palabras vacías | Raíz de palabras |
+|---|---|---|---|---|
+| `es` `en` `fr` `pt` `it` `de` | español, inglés, francés, portugués, italiano, alemán | latina | sí | plural y terminaciones frecuentes |
+| `ru` | ruso | cirílica | sí | casos, reflexivos y pasado |
+| `zh` `ja` | chino, japonés | sin espacios | caracteres sueltos | no hay: se indexa cada carácter y cada par de caracteres seguidos |
+| `und` | cualquier otro | la que sea | no | no |
+
+- **Qué trae un perfil** (`datos/idiomas/<código>.tsv`): sus palabras vacías, las terminaciones
+  para la raíz, cómo se escriben «Título», «Autor» y «Capítulo», las frases con que se pregunta
+  por el saludo, la ayuda, el autor, el título o el resumen, y los mensajes de respuesta. PHP y
+  Java leen los mismos archivos.
+- **Letras:** `datos/plegado.tsv` dice cómo se pliega cada letra (é → e, ñ → n, ß → ss, ё → е), sin
+  depender de la extensión `intl` de PHP. Todo lo que sea letra o cifra Unicode se indexa, así que
+  el cirílico, el griego o el hangul también (sin perfil, pero con sus palabras enteras).
+- **Detección:** por la escritura (kana → japonés, ideogramas → chino, cirílico → ruso) y, en
+  alfabeto latino, por cuál de los seis idiomas tiene más palabras vacías en las primeras 3.000
+  palabras (con un mínimo del 12 %; si ninguno llega, es `und`).
+- **Es una raíz sencilla, no un lematizador:** junta las formas comunes. En ruso, por ejemplo, no
+  junta «болен» con «больна» (la vocal cambia dentro de la palabra), y `datos/sinonimos/ru.tsv`
+  lo resuelve a mano. En japonés, el hiragana corta el texto, así que una palabra escrita solo
+  en hiragana no se indexa.
+- **Sinónimos:** hay por idioma (`datos/sinonimos/<código>.tsv`; por ahora de es, en y ru) y por
+  libro (`<libro>.sinonimos.tsv`).
+- **La pregunta va en el idioma del libro.** Preguntar en otro idioma todavía no funciona.
+- **Para agregar un idioma:** copia un perfil de `datos/idiomas/`, tradúcelo, agrega su código a
+  `CODIGOS` en `src/Idioma.php` y en `Idioma.java`, y escribe el cuento y las preguntas de ejemplo
+  (`ejemplos/muestra-<código>.txt` y `pruebas/evaluacion-idiomas.tsv`), `pruebas/frases-idiomas.tsv` y
+  regenera `php bin/vectores.php --escribir`.
 
 ## Uso en la terminal
 
@@ -159,7 +206,7 @@ palabras:
    después, dentro de él, el pasaje que más se parece por su texto solo.
 
 Los alias de personajes y cosas («Rocinante, rocín, caballo»; «yelmo, bacía, celada») están en
-`ejemplos/quijote.sinonimos.tsv`, que se suma a los generales porque se llama como el libro.
+`ejemplos/quijote.sinonimos.tsv`, que se suma a los de su idioma porque se llama como el libro.
 
 `pruebas/quijote.tsv` tiene 53 preguntas con el capítulo que las responde y una palabra clave del
 pasaje (las 16 últimas son de cosas que **no** salen en los títulos, para no medir solo el truco
@@ -213,21 +260,23 @@ en `Parafrasea` y comprobados en las pruebas. En la web hay una casilla para ver
 
 ## Cómo funciona
 
-1. **Normalizar** (`src/Normaliza.php`): minúsculas, sin acentos, sin palabras vacías
-   («de», «la», «que»…) y con una raíz simple: quita el plural («relojeros» → «relojero») y
+1. **Idioma** (`src/Libro.php`, `src/Idioma.php`): el libro dice su idioma o se detecta (ver
+   «Idiomas»), y con su perfil se normaliza y se divide el texto en palabras.
+2. **Normalizar** (`src/Idioma.php`, `src/Plegado.php`): minúsculas, sin acentos, sin palabras
+   vacías («de», «la», «que»…) y con una raíz simple: quita el plural («relojeros» → «relojero») y
    terminaciones frecuentes («esperaban» → «esper», «claramente» → «clara»). No es un
    lematizador: junta las formas comunes, no todas.
-2. **Sinónimos** (`src/Sinonimos.php`, `datos/sinonimos.tsv`): grupos como «carta, mensaje,
+3. **Sinónimos** (`src/Sinonimos.php`, `datos/sinonimos/<código>.tsv`): grupos como «carta, mensaje,
    misiva». La pregunta se amplía con los demás miembros del grupo, así «¿qué decía el mensaje?»
    encuentra la carta aunque el libro nunca diga «mensaje». Para un libro concreto, pon un
-   `<libro>.sinonimos.tsv` junto al `.txt`: se suma al general.
-3. **Índice** (`src/Indice.php`): cada pasaje es un vector de pesos TF-IDF normalizado. Una
+   `<libro>.sinonimos.tsv` junto al `.txt`: se suma al de su idioma.
+4. **Índice** (`src/Indice.php`): cada pasaje es un vector de pesos TF-IDF normalizado. Una
    pregunta se convierte al mismo espacio, y el puntaje es el coseno entre los dos.
-4. **Libros largos** (`src/Ajustes.php`, `src/Ventanas.php`): ver «Libros largos».
-5. **Respuesta** (`src/Conversador.php`, `src/Dialogo.php`): si el puntaje de un pasaje pasa el
+5. **Libros largos** (`src/Ajustes.php`, `src/Ventanas.php`): ver «Libros largos».
+6. **Respuesta** (`src/Conversador.php`, `src/Dialogo.php`): si el puntaje de un pasaje pasa el
    umbral de 0,10, se cita (hasta dos; con IA, hasta cuatro se le dan al modelo). Si ninguno lo
    pasa, se dice que el libro no habla de eso.
-6. **Redacción con IA** (`src/GeneradorClaude.php`): solo en el modo con IA.
+7. **Redacción con IA** (`src/GeneradorClaude.php`): solo en el modo con IA.
 
 ## Documentación de arquitectura
 
@@ -246,25 +295,34 @@ editores los dibujan, y `mmdc` (mermaid-cli) los convierte a SVG o PNG.
 ## Pruebas
 
 ```bash
-php pruebas/ejecutar.php              # 143 pruebas: el núcleo, el Quijote y su paráfrasis, la API web y el modo con IA (con un cliente falso)
-php bin/vectores.php --comprobar      # que pruebas/vectores.tsv esté al día
+php pruebas/ejecutar.php              # 217 pruebas: el núcleo, los 9 idiomas, el Quijote y su paráfrasis, la API web y el modo con IA (con un cliente falso)
+php bin/vectores.php --comprobar      # que pruebas/vectores*.tsv estén al día
 ```
 
-No necesitan el SDK ni red. `pruebas/vectores.tsv` guarda, para cada consulta de
-`pruebas/consultas.txt`, el pasaje que queda primero y su puntaje con seis decimales (con los
-sinónimos de `datos/sinonimos.tsv`). Lo genera `bin/vectores.php`; si cambias las palabras vacías,
-la raíz, los sinónimos o el índice, regenéralo con `php bin/vectores.php > pruebas/vectores.tsv`.
-El port de Java lee el mismo archivo y debe dar lo mismo:
+No necesitan el SDK ni red. Tres archivos guardan lo que PHP y Java tienen que dar igual, y los genera
+`bin/vectores.php` (si cambias las palabras vacías, la raíz, los sinónimos, los perfiles o el índice,
+regéneralos con `php bin/vectores.php --escribir`):
+
+- `pruebas/vectores.tsv`: para cada consulta de `pruebas/consultas.txt`, el pasaje que queda primero
+  en el cuento en español y su puntaje con seis decimales (con los sinónimos de `datos/sinonimos/es.tsv`).
+- `pruebas/vectores-idiomas.tsv`: para cada frase de `pruebas/frases-idiomas.tsv` (28, en los 9
+  idiomas y en uno sin perfil), los términos de búsqueda que salen.
+- `pruebas/vectores-libros.tsv`: de cada cuento de `ejemplos/`, su idioma, título, autor y pasajes; y
+  de cada pregunta de `pruebas/evaluacion-idiomas.tsv` (64), el pasaje que queda primero y su puntaje.
+
+El port de Java lee los mismos archivos y debe dar lo mismo:
 
 ```bash
 javac -encoding UTF-8 -d /tmp/chat-libros $(find java -name '*.java')
-java -cp /tmp/chat-libros chatlibros.EjecutarPruebas   # 54 pruebas del port (la parte sin IA)
+java -cp /tmp/chat-libros chatlibros.EjecutarPruebas   # 123 pruebas del port (la parte sin IA, sin la búsqueda para libros largos)
 ```
 
-`pruebas/evaluacion.tsv` tiene preguntas de ejemplo con los pasajes que las responden. Las pruebas
-miden en cuántas acierta la búsqueda con y sin sinónimos (hoy 8 de 8 contra 4 de 8). Es una
-evaluación pequeña, sobre un solo texto inventado: sirve para notar si un cambio empeora la
-búsqueda, no como medida general de calidad. Para tus libros, escribe tus propias preguntas.
+`pruebas/evaluacion.tsv` (en español) y `pruebas/evaluacion-idiomas.tsv` (en los otros ocho) tienen
+preguntas de ejemplo con los pasajes que las responden, sobre el mismo cuento inventado. Las pruebas
+miden en cuántas acierta la búsqueda: en español, con y sin sinónimos (8 de 8 contra 4 de 8); en los
+otros ocho idiomas, 8 de 8 en cada uno (el ruso, 7 de 8 sin sus sinónimos). Es una evaluación
+pequeña, sobre un solo texto inventado: sirve para notar si un cambio empeora la búsqueda, no como
+medida general de calidad. Para tus libros, escribe tus propias preguntas.
 
 Con el Quijote se comprueba, además, que el archivo tenga sus 126 capítulos y nada de Gutenberg,
 y que la búsqueda para libros largos acierte al menos 40 de 53 capítulos y supere por 8 a la de
@@ -272,20 +330,20 @@ párrafos (`pruebas/quijote.tsv`). Con la paráfrasis se comprueba que ninguna v
 produzca una palabra inventada, cada regla de modernización, los dos estilos y que la respuesta
 principal traiga la palabra clave en al menos 36 de 53 (hoy 38).
 
-El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que `vectores.tsv` coincida.
+El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vectores*.tsv` coincidan.
 
 ## Estructura
 
 ```text
-src/          núcleo en PHP: Normaliza, Sinonimos, Libro, Ventanas, Ajustes, Parafrasea, Indice, Conversador, Dialogo, Api,
+src/          núcleo en PHP: Idioma, Plegado, Normaliza, Sinonimos, Libro, Ventanas, Ajustes, Parafrasea, Indice, Conversador, Dialogo, Api,
               Generador (interfaz), GeneradorClaude (modo con IA) y GeneradorError
 bin/          chat.php (la conversación en la terminal), vectores.php (genera vectores.tsv) y
               preparar-quijote.php (arma ejemplos/quijote.txt desde Project Gutenberg)
 web/          la página (index.html, estilo.css, app.js) y api.php, la entrada de src/Api.php
-datos/        sinonimos.tsv y modernizar.json (las tablas del estilo moderno)
-java/src/     port a Java de la búsqueda, con Chat.java para la terminal
+datos/        idiomas/ (un perfil por idioma), plegado.tsv, sinonimos/ (por idioma) y modernizar.json (las tablas del estilo moderno)
+java/src/     port a Java de la búsqueda (con Idioma y Plegado), con Chat.java para la terminal
 java/pruebas/ pruebas del port a Java
-pruebas/      pruebas en PHP, consultas.txt, vectores.tsv, evaluacion.tsv y quijote.tsv
-ejemplos/     muestra.txt (un cuento inventado para probar) y quijote.txt, con sus sinónimos
+pruebas/      pruebas en PHP, consultas.txt, vectores*.tsv, evaluacion*.tsv, frases-idiomas.tsv y quijote.tsv
+ejemplos/     muestra.txt (un cuento inventado para probar), el mismo en otros ocho idiomas (muestra-<código>.txt) y quijote.txt, con sus sinónimos
 docs/         diagramas de arquitectura en Mermaid (.mmd)
 ```

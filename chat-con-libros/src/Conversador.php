@@ -41,38 +41,49 @@ final class Conversador
     /** @var list<string> las palabras más repetidas del libro */
     private array $temas;
 
+    /** El idioma del libro: con él se normaliza, se entienden las preguntas y se responde. */
+    private Idioma $idioma;
+
     public function __construct(
         private readonly Libro $libro,
         private readonly ?Sinonimos $sinonimos = null,
         ?Ajustes $ajustes = null,
         ?Parafrasea $parafrasea = null,
     ) {
+        $this->idioma = Idioma::cargar($libro->idioma);
         $this->ajustes = $ajustes ?? Ajustes::paraLibro($libro);
         $this->unidades = $this->ajustes->ventana > 0
             ? Ventanas::partir($libro->pasajes, $this->ajustes->ventana, $this->ajustes->solape, $this->ajustes->corto)
             : $libro->pasajes;
 
         $cuenta = [];
+        $escritas = [];
         foreach ($libro->pasajes as $pasaje) {
             // Para mostrar los temas se cuenta la palabra tal como está escrita, no su raíz.
-            foreach (Normaliza::palabras($pasaje['texto']) as $palabra) {
+            foreach ($this->idioma->formas($pasaje['texto']) as [$palabra, $escrita]) {
+                // En chino y japonés, los pares de caracteres (los de uno solo no dicen nada).
+                if ($this->idioma->escritura === 'cjk' && mb_strlen($palabra) < 2) {
+                    continue;
+                }
                 $cuenta[$palabra] = ($cuenta[$palabra] ?? 0) + 1;
+                $escritas[$palabra][$escrita] = ($escritas[$palabra][$escrita] ?? 0) + 1;
             }
         }
 
         $terminosTexto = $terminosIndice = [];
         foreach ($this->unidades as $unidad) {
-            $t = Normaliza::terminos($unidad['texto']);
+            $t = $this->idioma->terminos($unidad['texto']);
             $terminosTexto[] = $t;
             $terminosIndice[] = $this->ajustes->titulo
-                ? array_merge($t, Normaliza::terminos((string) preg_replace('/^[^:]*:\s*/', '', $unidad['capitulo'])))
+                ? array_merge($t, $this->idioma->terminos((string) preg_replace('/^[^:]*:\s*/u', '', $unidad['capitulo'])))
                 : $t;
         }
         $this->indice = new Indice($terminosIndice);
         if ($this->ajustes->dosPasos) {
             $this->indiceTexto = new Indice($terminosTexto);
         }
-        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
+        // La paráfrasis (datos/modernizar.json) es de libros largos en español, por ahora.
+        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos && $this->idioma->codigo === 'es'
             ? new Parafrasea(dirname(__DIR__) . '/datos/modernizar.json', self::pesosIdf($terminosTexto))
             : null);
 
@@ -82,10 +93,12 @@ final class Conversador
         }
         usort($pares, static fn (array $a, array $b): int => ($b['veces'] <=> $a['veces'])
             ?: strcmp($a['termino'], $b['termino']));
-        $this->temas = array_map(
-            static fn (array $p): string => $p['termino'],
-            array_slice($pares, 0, 5),
-        );
+        $this->temas = array_map(static function (array $p) use ($escritas): string {
+            // Se muestra la forma escrita más usada (a igual uso, la primera por orden alfabético).
+            $formas = $escritas[$p['termino']];
+            uksort($formas, static fn (string $a, string $b): int => ($formas[$b] <=> $formas[$a]) ?: strcmp($a, $b));
+            return (string) array_key_first($formas);
+        }, array_slice($pares, 0, 5));
     }
 
     public function libro(): Libro
@@ -142,47 +155,32 @@ final class Conversador
 
     /**
      * La respuesta si la pregunta es de las que se contestan con reglas (vacía, saludo, ayuda,
-     * autor, título o resumen); null si hay que buscar en el contenido del libro.
+     * autor, título o resumen), en el idioma del libro; null si hay que buscar en el contenido.
      */
     public function intencion(string $pregunta): ?string
     {
-        // Sin los signos de apertura («¿», «¡») para que los patrones de abajo anclados al inicio sigan valiendo.
-        $p = (string) preg_replace('/^[¿¡\s]+/u', '', Normaliza::texto(trim($pregunta)));
-        $titulo = $this->libro->titulo;
-        $autor = $this->libro->autor;
-
-        if ($p === '') {
-            return 'Escribe una pregunta sobre el libro.';
+        $i = $this->idioma;
+        if (trim($pregunta) === '') {
+            return $i->mensaje('vacia');
         }
-        if (preg_match('/^(hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hey)\b/', $p)) {
-            return "Hola. Soy el asistente de «{$titulo}», de {$autor}. Pregúntame algo del libro: "
-                . 'te respondo citando sus pasajes.';
-        }
-        if (preg_match('/\b(ayuda|que puedo preguntar)\b/', $p)) {
-            return 'Puedo responder citando pasajes del libro. Pregunta por un tema, un personaje '
-                . 'o un objeto (por ejemplo, «¿qué pasa con el reloj?»), o pide «un resumen», '
-                . '«quién lo escribió» o «cómo se llama». Si el libro no habla de algo, te lo digo.';
-        }
-        if (preg_match('/^(quien|quienes)\b.*\b(escribio|escrito|autor|autora)\b/', $p)) {
-            return "«{$titulo}» lo escribió {$autor}.";
-        }
-        if (preg_match('/\b(como se llama|titulo del libro|nombre del libro)\b/', $p)) {
-            return "El libro se llama «{$titulo}».";
-        }
-        if (preg_match('/^\/(original|moderno)$/', $p, $m)) {
+        if (preg_match('/^\/(original|moderno)$/i', trim($pregunta), $m) === 1) {
             if ($this->parafrasea === null) {
-                return 'Este libro se cita tal cual: el estilo «moderno» y el «original» son para los libros largos.';
+                return $i->mensaje('estilo.no-disponible');
             }
-            $this->estilo = $m[1];
-            return $m[1] === Parafrasea::ORIGINAL
+            $this->estilo = strtolower($m[1]);
+            return $this->estilo === Parafrasea::ORIGINAL
                 ? 'Estilo original: te muestro el texto como lo escribió el autor. Escribe /moderno para volver al español de hoy.'
                 : 'Estilo moderno: te lo cuento en español de hoy, con el texto original debajo. Escribe /original para verlo solo como lo escribió el autor.';
         }
-        if (preg_match('/^(de que (trata|va|se trata)|resumen|resumeme)\b/', $p)
-            || preg_match('/\bde que (trata|va) el libro\b/', $p)) {
-            return $this->resumen();
-        }
-        return null;
+        $datos = ['titulo' => $this->libro->titulo, 'autor' => $this->libro->autor];
+        return match ($i->intencion($pregunta)) {
+            'saludo' => $i->mensaje('saludo', $datos),
+            'ayuda' => $i->mensaje('ayuda', $datos),
+            'autor' => $i->mensaje('autor', $datos),
+            'titulo' => $i->mensaje('titulo', $datos),
+            'resumen' => $this->resumen(),
+            default => null,
+        };
     }
 
     /**
@@ -271,23 +269,24 @@ final class Conversador
      */
     private function terminosDe(string $pregunta): array
     {
-        $terminos = Normaliza::terminos($pregunta);
+        $terminos = $this->idioma->terminos($pregunta);
         return $this->sinonimos !== null ? $this->sinonimos->expandir($terminos) : $terminos;
     }
 
     /** El mensaje de «no encuentro eso», que también usan el modo con IA y la web. */
     public function noEncuentro(): string
     {
-        return "No encuentro eso en «{$this->libro->titulo}». Prueba con otras palabras "
-            . 'o pregunta por algún tema del libro.';
+        return $this->idioma->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
     }
 
     private function resumen(): string
     {
         $primero = $this->libro->pasajes[0]['texto'] ?? '';
-        $temas = $this->temas === [] ? 'nada que destacar' : implode(', ', $this->temas);
-        $inicio = $primero === '' ? '' : ' Empieza así: «' . self::extracto($primero, 300) . '»';
-        return "«{$this->libro->titulo}», de {$this->libro->autor}, trata sobre: $temas.$inicio";
+        $i = $this->idioma;
+        $separador = $i->mensaje('separador') . ($i->escritura === 'cjk' ? '' : ' ');
+        $temas = $this->temas === [] ? $i->mensaje('resumen.sin-temas') : implode($separador, $this->temas);
+        $inicio = $primero === '' ? '' : $i->mensaje('resumen.inicio', ['texto' => self::extracto($primero, 300)]);
+        return $i->mensaje('resumen', ['titulo' => $this->libro->titulo, 'autor' => $this->libro->autor, 'temas' => $temas, 'inicio' => $inicio]);
     }
 
     private function citar(string $pregunta): string
@@ -305,7 +304,7 @@ final class Conversador
             return implode("\n\n", $lineas);
         }
 
-        $lineas = ['Esto dice el libro:'];
+        $lineas = [$this->idioma->mensaje('cita.cabecera')];
         foreach ($pasajes as $pasaje) {
             $lineas[] = '— [' . $pasaje['capitulo'] . '] «' . self::extracto($pasaje['texto']) . '»';
         }
