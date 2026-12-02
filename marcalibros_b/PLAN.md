@@ -340,3 +340,9 @@ El check del catálogo llegó a tardar 21–30 min (casi todo, el build de las 2
 - 19 ramas `marcalibros_b*` ya fusionadas siguen en `origin`; se limpian con el workflow manual `borrar-ramas-fusionadas.yml` (lo decide la persona).
 - Las listas de autores y obras son canon conocido y no exhaustivo; ampliar es repetir el procedimiento de las fases 2 y 4 (DSL por movimiento, `validar_taxonomia`, `build`, `--actualizar` de hashes).
 
+## Decisiones tras la revisión de diciembre
+- **Frases de Oriente (1a):** el movimiento solo tiene 4 frases verificables (Bashō, Li Bai, Du Fu, Tagore). Con la proporción general (0,5), 61 de sus 100 piezas llevaban frase y una línea de Du Fu salía en 19. `catalog/frases.yaml` admite `reparto.proporcion_por_movimiento` y Oriente va a 0,2: 24 piezas con frase y ninguna línea más de 7 veces. Al verificar más frases (árabe, persa, hindi, chino), se sube la proporción o se quita la entrada.
+- **Frase y autor de la pieza (2a):** se mantiene el diseño: la frase sale de un fondo común del movimiento, no del autor de la pieza; la autoría va debajo de la propia frase.
+- **Id `eliot` repetido (3a):** se deja, con la prueba que impide otros repetidos.
+- **Chromium por pieza en el build (4a):** no por ahora; sigue como mejora opcional.
+
