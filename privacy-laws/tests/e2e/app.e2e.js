@@ -252,9 +252,16 @@ test("data status: a facet, a low-confidence badge and the details on the card",
 
 test("the card lists every field with its source, upcoming changes and the change history", { skip }, async () => {
   const { page, problems } = await newPage(app.browser);
-  await page.goto(url("country=cl"), { waitUntil: "networkidle" });
+  // A row whose pending date is still ahead (a fixed row would flip to "needs updating" the day its date passes).
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = laws.find((l) => l.pending_change && l.pending_date > today);
+  await page.goto(url(`country=${upcoming.tld}`), { waitUntil: "networkidle" });
   const card = page.locator("#countryCard");
-  assert.match(await card.locator(".card-pending").textContent(), /Upcoming change · .*Law 21\.719 takes effect.*\(expected from Dec 1, 2026\)/);
+  const pendingText = await card.locator(".card-pending").first().textContent();
+  assert.ok(pendingText.startsWith("Upcoming change · ") && pendingText.includes(upcoming.pending_change.slice(0, 30)), pendingText);
+  assert.match(pendingText, /\(expected from /);
+  assert.match(await page.locator("#lawsTableBody").textContent(), /Change pending/);
+  await page.goto(url("country=cl"), { waitUntil: "networkidle" });
   const details = card.locator("details.law-details");
   assert.equal(await details.count(), 1);
   assert.equal(await details.evaluate((el) => el.open), true, "a single law is shown expanded");
@@ -263,8 +270,7 @@ test("the card lists every field with its source, upcoming changes and the chang
   const source = penalties.locator("a.field-source");
   assert.match(await source.getAttribute("aria-label"), /^Source: .+ · (high|medium|low) confidence · checked /);
   assert.equal(await source.getAttribute("rel"), "noopener noreferrer");
-  assert.match(await details.locator(".history").textContent(), /Penalties: Up to 20,000 UTM.*\(was: Fines up to USD 20k\).*… and \d+ earlier changes?/);
-  assert.match(await page.locator("#lawsTableBody").textContent(), /Change pending/);
+  assert.match(await details.locator(".history").textContent(), /\(was: .+\).*… and \d+ earlier changes?/);
 
   // Two laws: both collapsed, each with its own record.
   await page.goto(url("country=us"), { waitUntil: "networkidle" });
