@@ -94,7 +94,7 @@ final class Catalogo
         $vistos = [];
         foreach ($filas as $fila) {
             if (!is_array($fila) || !is_string($fila['slug'] ?? null) || !is_string($fila['nombre'] ?? null)
-                || !preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $fila['slug']) || isset($vistos[$fila['slug']])) {
+                || !preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/D', $fila['slug']) || isset($vistos[$fila['slug']])) {
                 throw new \RuntimeException("datos/$nombre.json: cada elemento necesita un 'slug' único (a-z, cifras y guiones) y un 'nombre'.");
             }
             $vistos[$fila['slug']] = true;
