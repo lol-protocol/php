@@ -61,6 +61,14 @@
   }
   function cargarAjustes() {
     window.Almacen.cargarAjustes(estado.ajustes);
+    const a = estado.ajustes;
+    // lo guardado puede estar editado o dañado: cada valor vuelve a su rango
+    const rango = { volumen: [0, 1], fidelidad: [0, 1], variacion: [0, 1], colorModal: [0, 1], contra: [0, 1], cambiosCompas: [0, 1], tempo: [0.6, 1.4], reverb: [0, 1.2] };
+    for (const k of Object.keys(rango)) a[k] = Math.min(rango[k][1], Math.max(rango[k][0], a[k]));
+    if (a.estilo !== 'auto' && !Object.prototype.hasOwnProperty.call(G.ESTILOS, a.estilo)) a.estilo = 'auto';
+    if (V.MODOS.indexOf(a.modoVisual) < 0) a.modoVisual = AJUSTES_POR_OMISION.modoVisual;
+    if (a.bits !== '16' && a.bits !== '24') a.bits = '16';
+    a.semilla = a.semilla.slice(0, 200);
     estado.semillaPersistida = estado.ajustes.semilla;
   }
 
@@ -92,15 +100,19 @@
     for (const ej of E.EJEMPLOS) {
       agregarCancion({ id: 'ejemplo:' + ej.id, nombre: ej.nombre, origen: 'ejemplo', bytes: E.aMidi(ej), activo: true });
     }
-    const desactivados = new Set(JSON.parse(localStorage.getItem('musica-infinita:apagados') || '[]'));
+    const apagados = window.Almacen.cargarApagados();
+    const desactivados = new Set(apagados || []);
     try {
-      const propios = await BD.todosMidis();
+      // lo que haya en IndexedDB puede venir dañado: solo se usan registros con forma de MIDI guardado
+      const propios = (await BD.todosMidis()).filter(function (r) {
+        return r && typeof r.id === 'string' && r.bytes && typeof r.bytes.byteLength === 'number';
+      }).map(function (r) { return { id: r.id, nombre: typeof r.nombre === 'string' && r.nombre ? r.nombre : 'Sin nombre', bytes: r.bytes }; });
       propios.sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); });
       for (const r of propios) {
         agregarCancion({ id: r.id, nombre: r.nombre, origen: 'propio', bytes: new Uint8Array(r.bytes), activo: true });
       }
       const sf = await BD.leer('soundfont');
-      if (sf && sf.bytes) usarSoundFont(new Uint8Array(sf.bytes), sf.nombre, false);
+      if (sf && sf.bytes && typeof sf.bytes.byteLength === 'number') usarSoundFont(new Uint8Array(sf.bytes), typeof sf.nombre === 'string' ? sf.nombre : 'SoundFont', false);
     } catch (e) {
       avisar('No se pudo abrir el almacenamiento del navegador: los MIDI que cargues no se guardarán.');
     }
@@ -108,19 +120,20 @@
     const hayPropios = estado.canciones.some(function (c) { return c.origen === 'propio'; });
     for (const c of estado.canciones) {
       if (desactivados.has(c.id)) c.activo = false;
-      else if (hayPropios && c.origen === 'ejemplo' && !localStorage.getItem('musica-infinita:apagados')) c.activo = false;
+      else if (hayPropios && c.origen === 'ejemplo' && !apagados) c.activo = false;
     }
     pintarLista();
   }
 
   function guardarApagados() {
     const ids = estado.canciones.filter(function (c) { return !c.activo; }).map(function (c) { return c.id; });
-    localStorage.setItem('musica-infinita:apagados', JSON.stringify(ids));
+    window.Almacen.guardarApagados(ids);
   }
 
   async function cargarArchivos(archivos) {
     let nuevos = 0;
     let fallidos = 0;
+    const ilegibles = [];
     for (const f of archivos) {
       const ext = (f.name.split('.').pop() || '').toLowerCase();
       if (ext === 'sf2' || ext === 'sf3') {
@@ -135,7 +148,13 @@
       if (estado.canciones.some(function (c) { return c.id === id; })) continue;
       const c = { id: id, nombre: nombre, origen: 'propio', bytes: bytes, activo: true };
       agregarCancion(c);
-      if (c.error || !c.analisis) fallidos++;
+      if (c.error) {
+        // un archivo que no es un MIDI (o está dañado) ni se lista ni se guarda
+        estado.canciones.splice(estado.canciones.indexOf(c), 1);
+        ilegibles.push('«' + nombre + '»: ' + c.error);
+        continue;
+      }
+      if (!c.analisis) fallidos++;
       else nuevos++;
       try {
         await BD.guardarMidi({ id: id, nombre: nombre, bytes: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) });
@@ -143,7 +162,10 @@
     }
     pintarLista();
     actualizarGenerador();
-    if (nuevos || fallidos) avisar(nuevos + ' MIDI cargados' + (fallidos ? ', ' + fallidos + ' sin melodía reconocible (se pueden tocar tal cual)' : '') + '.');
+    if (nuevos || fallidos || ilegibles.length) {
+      avisar((nuevos || fallidos ? nuevos + ' MIDI cargados' + (fallidos ? ', ' + fallidos + ' sin melodía reconocible (se pueden tocar tal cual)' : '') + '. ' : '') +
+        (ilegibles.length ? 'No se pudo leer ' + ilegibles.slice(0, 3).join('; ') + (ilegibles.length > 3 ? ' (y ' + (ilegibles.length - 3) + ' más)' : '') + '.' : ''));
+    }
   }
 
   function pintarLista() {

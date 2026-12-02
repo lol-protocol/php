@@ -103,6 +103,9 @@ jobs:
       - name: La aplicación en el navegador
         run: node pruebas/navegador.js
 
+      - name: La aplicación con datos y archivos dañados
+        run: node pruebas/navegador-danado.js
+
   mezcla:
     name: Música infinita (mezcla)
     runs-on: ubuntu-24.04
