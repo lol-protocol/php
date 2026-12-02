@@ -23,8 +23,8 @@
     "frameworks": "",
     "frameworks_not": "GDPR/EU-Adequacy/CoE-108",
     "notes": "Law 21.719 rewrites Ley 19.628, creates new agency; in force 2026-12-01",
-    "pending_change": "Law 21.719 takes effect and replaces Law 19.628, which applies until then",
-    "pending_date": "2026-12-01",
+    "pending_change": "",
+    "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
     "last_checked": "2026-10-31",
@@ -86,6 +86,18 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-02",
+        "field": "pending_date",
+        "from": "2026-12-01",
+        "to": ""
+      },
+      {
+        "date": "2026-12-02",
+        "field": "pending_change",
+        "from": "Law 21.719 takes effect and replaces Law 19.628, which applies until then",
+        "to": ""
+      },
       {
         "date": "2026-10-31",
         "field": "genetic_data",
