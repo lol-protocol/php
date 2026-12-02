@@ -301,6 +301,11 @@ export function validateRecords(records, header = COLUMNS, { today = todayIso() 
     if (isRealDate(record.last_checked) && daysBetween(record.last_checked, today) > STALE_AFTER_DAYS) {
       warn(`${record.country_code} "${record.law_name}" was last checked on ${record.last_checked}: due for review`);
     }
+    // A row cannot claim "high" while one of its fields says it is not confirmed.
+    if (record.confidence === "high") {
+      const open = COLUMNS.filter((c) => /\(unconfirmed\)\s*$/i.test(record[c] ?? ""));
+      if (open.length) warn(`${record.country_code} "${record.law_name}" has confidence high but ${open.join(", ")} ${open.length === 1 ? "is" : "are"} unconfirmed: lower the confidence or confirm the value`);
+    }
     if (record.pending_date && !isRealDate(record.pending_date)) {
       fail(`pending_date must be empty or a real YYYY-MM-DD date, got ${JSON.stringify(record.pending_date)}`);
     }

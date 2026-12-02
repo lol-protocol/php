@@ -12,6 +12,7 @@ import {
   parseMaster,
   planWrites,
   toCsv,
+  TRANSLATED_FIELDS,
   validateRecords,
 } from "../scripts/lib/dataset.js";
 
@@ -153,4 +154,14 @@ test("every row says where its data comes from", () => {
   assert.match(only({ last_checked: "" })[0], /last_checked is required/);
   assert.match(only({ data_status: "curated", confidence: "", last_checked: "" })[0], /last_checked is required/, "curated rows need a date too");
   assert.match(only({ website_url: "" })[0], /missing required field website_url/);
+});
+
+test("a row with confidence high and an unconfirmed field is a warning, not an error", () => {
+  const base = records.find((r) => r.data_status === "researched" && r.confidence !== "high" && TRANSLATED_FIELDS.every((f) => !/\(unconfirmed\)\s*$/.test(r[f] ?? "")));
+  const field = TRANSLATED_FIELDS.find((f) => base[f]);
+  const row = { ...base, confidence: "high", [field]: `${base[field]} (unconfirmed)` };
+  const { errors, warnings } = validateRecords([row], COLUMNS);
+  assert.deepEqual(errors.filter((e) => /confidence/.test(e)), []);
+  assert.ok(warnings.some((w) => w.includes("confidence high") && w.includes(field)), warnings.join("\n"));
+  assert.ok(!validateRecords([{ ...row, confidence: "medium" }], COLUMNS).warnings.some((w) => w.includes("confidence high")));
 });

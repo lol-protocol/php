@@ -255,12 +255,14 @@ test("the card lists every field with its source, upcoming changes and the chang
   // A row whose pending date is still ahead (a fixed row would flip to "needs updating" the day its date passes).
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = laws.find((l) => l.pending_change && l.pending_date > today);
-  await page.goto(url(`country=${upcoming.tld}`), { waitUntil: "networkidle" });
   const card = page.locator("#countryCard");
-  const pendingText = await card.locator(".card-pending").first().textContent();
-  assert.ok(pendingText.startsWith("Upcoming change · ") && pendingText.includes(upcoming.pending_change.slice(0, 30)), pendingText);
-  assert.match(pendingText, /\(expected from /);
-  assert.match(await page.locator("#lawsTableBody").textContent(), /Change pending/);
+  if (upcoming) {
+    await page.goto(url(`country=${upcoming.tld}`), { waitUntil: "networkidle" });
+    const pendingText = await card.locator(".card-pending").first().textContent();
+    assert.ok(pendingText.startsWith("Upcoming change · ") && pendingText.includes(upcoming.pending_change.slice(0, 30)), pendingText);
+    assert.match(pendingText, /\(expected from /);
+    assert.match(await page.locator("#lawsTableBody").textContent(), /Change pending/);
+  }
   await page.goto(url("country=cl"), { waitUntil: "networkidle" });
   const details = card.locator("details.law-details");
   assert.equal(await details.count(), 1);

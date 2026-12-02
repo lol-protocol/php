@@ -32,7 +32,7 @@ Use `-- --since=origin/master` to compare with another revision. A renamed law k
 ## 4. Validate, build, test
 
 ```bash
-npm run validate         # strict checks; warnings are things to review, not blockers
+npm run validate         # strict checks; warnings are things to review, not blockers (e.g. a row with confidence high that still has an "(unconfirmed)" field)
 npm run build            # regenerates jurisdictions/{tld}/ and jurisdictions/index.json
 npm test
 npm run test:e2e         # needs Playwright's Chromium (see the README)
