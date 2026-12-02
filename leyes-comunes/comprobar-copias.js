@@ -16,6 +16,17 @@ const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MODULOS = ["privacy-laws", "copyright-laws"];
 export const COPIAS = [
   "app/lib/chart.js",
+  "app/lib/chart/axis.js",
+  "app/lib/chart/columns.js",
+  "app/lib/chart/dom.js",
+  "app/lib/chart/keyboard.js",
+  "app/lib/chart/render.js",
+  "app/lib/chart/scale.js",
+  "app/lib/chart/table.js",
+  "app/lib/chart/tooltip.js",
+  "app/lib/filters/facets.js",
+  "app/lib/filters/search.js",
+  "app/lib/filters/state.js",
   "app/lib/filters.js",
   "app/lib/util.js",
   "app/page/events-table.js",
