@@ -207,7 +207,9 @@ guarda categorías de la persona** (religión, origen, pertenencia a un grupo): 
 guarda de cada solicitud es el identificador de la persona, quién la pide (la propia
 persona, un familiar directo de una persona fallecida o un apoderado), un motivo de una
 lista cerrada (privacidad personal, seguridad, asociación con un familiar u otro), la
-prueba con la que se verificó a quien pide y la fecha de cada cambio.
+prueba con la que se verificó a quien pide (o, si se rechaza, la razón del rechazo) y la
+fecha de cada cambio. Además lleva un historial que solo se agrega, con quién actuó (un
+identificador, no un nombre), qué hizo y cuándo, sin copiar la razón ni la prueba.
 
 33. **Quién puede pedir una exclusión y qué prueba basta.** Hoy se asumen tres figuras:
     la persona viva, un familiar directo de una persona fallecida y un apoderado con
@@ -255,6 +257,10 @@ Sin esto el abogado no puede cerrar los textos:
   confirmar que basta).
 - ~~Qué motivos puede elegir quien pide una exclusión.~~ **Decidido el 20 de noviembre de
   2026:** una lista cerrada de cuatro, sin texto libre.
+- ~~Qué pasa mientras una solicitud de exclusión espera su verificación.~~ **Decidido el 2 de
+  diciembre de 2026:** la persona sigue visible; solo oculta lo verificado, para que nadie pueda
+  ocultar a un tercero con una solicitud falsa. El costo, aceptado: quien pide protección queda
+  expuesto hasta que se la verifica.
 
 ## Qué hacer con las respuestas
 
