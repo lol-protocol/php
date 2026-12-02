@@ -18,6 +18,7 @@ export const COPIAS = [
   "app/lib/chart.js",
   "app/lib/filters.js",
   "app/lib/util.js",
+  "app/page/events-table.js",
   "app/translations/languages.js",
   "app/translations/core.js",
   "app/translations/dom.js",
