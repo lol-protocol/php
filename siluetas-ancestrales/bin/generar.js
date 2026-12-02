@@ -13,6 +13,35 @@ const args = process.argv.slice(2);
 const val = (n) => { const i = args.findIndex((a) => a === `--${n}` || (n === 'o' && a === '-o')); return i >= 0 ? args[i + 1] : undefined; };
 const flag = (n) => args.includes(`--${n}`);
 
+// Una opción mal escrita o sin su valor es un error (antes se ignoraba en silencio y salía otra persona).
+const BOOLEANAS = ['ayuda', 'help', 'avisos', 'compacto', 'familia', 'nueva', 'rasgos'];
+const CON_VALOR = ['altura', 'anio', 'atuendo', 'barba', 'brazo-libre', 'cabello', 'clase', 'colores', 'colores-modo', 'contorno', 'corpulencia', 'detalle', 'edad', 'esquema', 'estilo', 'etnia', 'fondo', 'generaciones', 'linaje', 'listar', 'manos', 'peinado', 'piel', 'pose', 'postura', 'region', 'saludo', 'saludo-estilo', 'semilla', 'sexo', 'tocado', 'vestir', 'vista'];
+function distancia(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function revisarArgumentos() {
+  const conocidas = [...BOOLEANAS, ...CON_VALOR];
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '-o') { if (args[i + 1] === undefined || args[i + 1].startsWith('--')) throw new Error('Falta el valor de -o (el archivo de salida).'); i++; continue; }
+    if (!a.startsWith('--')) throw new Error(`Argumento inesperado: ${JSON.stringify(a)}. Las opciones empiezan con -- (usa --ayuda).`);
+    const nombre = a.slice(2);
+    if (!conocidas.includes(nombre)) {
+      const cerca = conocidas.map((c) => [c, distancia(nombre, c)]).sort((x, y) => x[1] - y[1])[0];
+      throw new Error(`Opción desconocida: ${a}${cerca && cerca[1] <= 2 ? ` (¿quisiste decir --${cerca[0]}?)` : ''}. Usa --ayuda para ver las opciones.`);
+    }
+    if (CON_VALOR.includes(nombre)) {
+      const v = args[i + 1];
+      if (v === undefined || v.startsWith('--') || v === '-o') throw new Error(`Falta el valor de ${a}.`);
+      i++;
+    }
+  }
+}
+try { revisarArgumentos(); } catch (e) { console.error(`Error: ${e.message}`); process.exit(2); }
+
 if (flag('ayuda') || flag('help')) {
   console.log(`Uso: node bin/generar.js [opciones]
   --semilla N        misma semilla, misma persona (por defecto 1)

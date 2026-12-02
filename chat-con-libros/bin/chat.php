@@ -6,7 +6,10 @@ declare(strict_types=1);
  *
  *   php bin/chat.php                          # usa ejemplos/muestra.txt, sin IA
  *   php bin/chat.php ruta/al/libro.txt        # cualquier .txt con el formato del README
+ *   php bin/chat.php ruta/al/libro.epub       # un EPUB
+ *   php bin/chat.php mis-libros/Un-autor      # una carpeta con varios libros: se consulta como uno solo
  *   php bin/chat.php --ia ruta/al/libro.txt   # además redacta con Claude (ver README: modo con IA)
+ *   php bin/chat.php --ayuda                  # todas las opciones
  *   php bin/chat.php --estilo=original ejemplos/quijote.txt   # libros largos: el texto como lo escribió el autor
  *                                                             # (por defecto «moderno»; en la conversación: /original, /moderno)
  *
@@ -15,33 +18,66 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
+use ChatLibros\Biblioteca;
 use ChatLibros\Conversador;
 use ChatLibros\Dialogo;
 use ChatLibros\GeneradorClaude;
-use ChatLibros\Libro;
 use ChatLibros\Parafrasea;
-use ChatLibros\Sinonimos;
+
+function uso(): string
+{
+    return <<<'TXT'
+Uso: php bin/chat.php [opciones] [libro.txt | libro.epub | carpeta]
+
+Sin argumento usa ejemplos/muestra.txt. Una carpeta con varios libros se consulta como uno solo.
+
+Opciones:
+  --ia                 además redacta la respuesta con Claude (ver «Modo con IA» en el README)
+  --estilo=moderno     libros largos: lo cuenta en español de hoy (por defecto)
+  --estilo=original    libros largos: el texto como lo escribió el autor
+  --ayuda, -h          muestra esto
+  --                   lo que sigue es la ruta del libro, aunque empiece con «-»
+
+En la conversación: «salir» (o Ctrl+D) termina; /original y /moderno cambian el estilo.
+
+TXT;
+}
 
 $usarIa = false;
 $estilo = Parafrasea::MODERNO;
 $ruta = null;
+$soloRutas = false;
 foreach (array_slice($argv, 1) as $argumento) {
-    if ($argumento === '--ia') {
+    if (!$soloRutas && $argumento === '--') {
+        $soloRutas = true;
+    } elseif (!$soloRutas && in_array($argumento, ['-h', '--help', '--ayuda'], true)) {
+        echo uso();
+        exit(0);
+    } elseif (!$soloRutas && $argumento === '--ia') {
         $usarIa = true;
-    } elseif (str_starts_with($argumento, '--estilo=')) {
+    } elseif (!$soloRutas && $argumento === '--estilo') {
+        fwrite(STDERR, "--estilo necesita un valor: --estilo=moderno o --estilo=original.\n");
+        exit(1);
+    } elseif (!$soloRutas && str_starts_with($argumento, '--estilo=')) {
         $estilo = substr($argumento, strlen('--estilo='));
         if ($estilo !== Parafrasea::MODERNO && $estilo !== Parafrasea::ORIGINAL) {
             fwrite(STDERR, "--estilo debe ser «moderno» o «original».\n");
             exit(1);
         }
+    } elseif (!$soloRutas && str_starts_with($argumento, '-')) {
+        fwrite(STDERR, "Opción desconocida: $argumento\n\n" . uso());
+        exit(1);
     } elseif ($ruta === null) {
         $ruta = $argumento;
+    } else {
+        fwrite(STDERR, "Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).\n");
+        exit(1);
     }
 }
 $ruta ??= __DIR__ . '/../ejemplos/muestra.txt';
 
-if (!is_file($ruta)) {
-    fwrite(STDERR, "No encuentro el libro: $ruta\n");
+if (!is_file($ruta) && !is_dir($ruta)) {
+    fwrite(STDERR, "No encuentro el libro ni la carpeta de libros: $ruta\n");
     exit(1);
 }
 if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
@@ -49,22 +85,26 @@ if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
     exit(1);
 }
 
-$libro = Libro::desdeArchivo($ruta);
+try {
+    // Un .txt, un .epub o una carpeta con libros (se consulta como una colección).
+    $libro = Biblioteca::cargarRuta($ruta);
+} catch (\RuntimeException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+}
 if ($libro->pasajes === []) {
-    fwrite(STDERR, "El archivo no tiene texto que leer: $ruta\n");
+    fwrite(STDERR, "No hay texto que leer en: $ruta\n");
     exit(1);
 }
 
-// Los sinónimos generales y, si existe, los del libro (<libro>.sinonimos.tsv junto al .txt).
-$sinonimos = Sinonimos::desdeArchivos([
-    __DIR__ . '/../datos/sinonimos.tsv',
-    preg_replace('/\.txt$/i', '', $ruta) . '.sinonimos.tsv',
-]);
+// Los sinónimos generales y, si existen, los del libro («<libro>.sinonimos.tsv») o los de la colección («sinonimos.tsv» en su carpeta).
+$sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $ruta);
 $conversador = new Conversador($libro, $sinonimos);
 $conversador->conEstilo($estilo);
 $dialogo = new Dialogo($conversador, $usarIa ? new GeneradorClaude() : null);
 
-echo "«{$libro->titulo}», de {$libro->autor} — " . count($libro->pasajes) . " pasajes.\n";
+echo "«{$libro->titulo}», de {$libro->autor} — "
+    . ($libro->obras !== [] ? count($libro->obras) . ' libros, ' : '') . count($libro->pasajes) . " pasajes.\n";
 if ($usarIa) {
     echo 'Modo con IA: a la API de Anthropic se envían tu pregunta, los últimos turnos y los pasajes encontrados, '
         . "no el libro entero.\n";

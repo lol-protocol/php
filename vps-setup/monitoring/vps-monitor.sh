@@ -16,6 +16,9 @@
 #
 # Solo avisa cuando CAMBIA el conjunto de problemas (y al recuperarse), mas un
 # recordatorio diario: asi no llena el correo cada 15 minutos.
+#
+# Sin 'set -e' a proposito: es un chequeo periodico y tiene que revisar todo en cada pasada. Un certificado
+# ilegible se informa como problema, y un servicio no instalado se omite; ninguno de los dos aborta el script.
 
 CONF=${VPS_MONITOR_CONF:-/etc/vps-monitor.conf}
 DISK_WARN=85; MEM_WARN=90; LOAD_FACTOR=2; CERT_WARN_DAYS=14

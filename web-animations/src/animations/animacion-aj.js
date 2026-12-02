@@ -12,15 +12,9 @@ class HourglassToggle extends AnimationToggle {
         this.startSand();
     }
 
-    toggle() {
-        super.toggle();
-        if (this.isAnimating) {
-            this.startSand();
-        } else {
-            this._clearInterval();
-        }
-    }
-
+    // toggle() es el de AnimationToggle: llama a pause() o resume() de esta clase, que ya detienen o
+    // arrancan el intervalo. Antes también lo repetía aquí, reiniciando el intervalo que resume() recién
+    // había arrancado.
     pause() {
         super.pause();
         this._clearInterval();

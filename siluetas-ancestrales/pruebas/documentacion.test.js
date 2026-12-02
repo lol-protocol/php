@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
+import * as api from '../src/index.js';
 import { listarCatalogo } from '../src/index.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,4 +29,10 @@ test('el README nombra todos los archivos de src/ y de bin/', () => {
 test('el README no dice que solo hay vista frontal ni cifras viejas de pruebas', () => {
   assert.doesNotMatch(readme, /Solo vista frontal/);
   assert.doesNotMatch(readme, /\b(83|93|105) pruebas\b/);
+});
+
+test('el README describe toda exportación de src/index.js', () => {
+  const referencia = readme.slice(readme.indexOf('### Referencia de la API'), readme.indexOf('### Opciones de'));
+  assert.ok(referencia.length > 500, 'falta la «Referencia de la API» del README');
+  for (const nombre of Object.keys(api)) assert.ok(referencia.includes(nombre), `la referencia del README no menciona ${nombre}`);
 });

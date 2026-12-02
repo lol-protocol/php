@@ -18,7 +18,14 @@ class Config
 
         $envFile ??= dirname(__DIR__) . '/.env';
         if (file_exists($envFile)) {
-            $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            // An unreadable .env must stop the request: running without it silently drops OWNER_TOKEN and falls back
+            // to an empty SQLite file under var/, which looks like a working site with no data.
+            $lines = is_file($envFile) && is_readable($envFile)
+                ? file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)
+                : false;
+            if ($lines === false) {
+                throw new \RuntimeException('No se pudo leer el archivo de configuración ' . basename($envFile) . ': revisa que sea un archivo y que PHP pueda leerlo.');
+            }
             foreach ($lines as $line) {
                 if (strpos($line, '=') === false || strpos($line, '#') === 0) {
                     continue;

@@ -8,6 +8,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.nio.charset.Charset;
 import java.util.Locale;
 
 /**
@@ -20,6 +23,13 @@ import java.util.Locale;
 public final class EjecutarPruebas {
     private static int total = 0;
     private static int fallos = 0;
+
+    private static byte[] unir(byte[] a, byte[] b) {
+        byte[] r = new byte[a.length + b.length];
+        System.arraycopy(a, 0, r, 0, a.length);
+        System.arraycopy(b, 0, r, a.length, b.length);
+        return r;
+    }
 
     private EjecutarPruebas() {
     }
@@ -84,6 +94,9 @@ public final class EjecutarPruebas {
                 && Normaliza.raiz("llegando").equals("lleg") && Normaliza.raiz("claramente").equals("clara"));
         comprobar("raiz no destroza las palabras cortas", Normaliza.raiz("mar").equals("mar")
                 && Normaliza.raiz("mujer").equals("mujer") && Normaliza.raiz("mente").equals("mente"));
+        comprobar("«pasó», «sucedió», «hizo»… (el molde de la pregunta) no cuentan como palabras de búsqueda",
+                Normaliza.palabras("¿Qué pasó, sucedió u ocurrió? ¿Qué hizo? Lo que pasa y hace.").isEmpty()
+                        && Normaliza.palabras("¿Qué pasó con el naranjo?").equals(List.of("naranjo")));
         comprobar("terminos aplica raíz", Normaliza.terminos("Los sueños de los relojeros").equals(List.of("sueno", "relojero")));
 
         System.out.println("Libro");
@@ -171,6 +184,34 @@ public final class EjecutarPruebas {
                     "obtuve pasaje " + mejor.pasaje() + ", puntaje " + obtenido);
         }
         comprobar("el archivo tiene consultas", filas > 0);
+
+        System.out.println("Codificación del archivo");
+        Path tmp = Files.createTempDirectory("chat-libros-java-");
+        String original = "Título: El año del señor\nAutor: José Ñandú\n\n# Capítulo 1: La niñez\n\nLa señora cantó una canción en la montaña, bajo el cielo azul.\n";
+        Map<String, byte[]> codificaciones = new LinkedHashMap<>();
+        codificaciones.put("UTF-8", original.getBytes(StandardCharsets.UTF_8));
+        codificaciones.put("UTF-8 con marca", unir(new byte[] {(byte) 0xEF, (byte) 0xBB, (byte) 0xBF}, original.getBytes(StandardCharsets.UTF_8)));
+        codificaciones.put("Windows-1252", original.getBytes(Charset.forName("windows-1252")));
+        codificaciones.put("UTF-16 LE", unir(new byte[] {(byte) 0xFF, (byte) 0xFE}, original.getBytes(StandardCharsets.UTF_16LE)));
+        codificaciones.put("UTF-16 BE", unir(new byte[] {(byte) 0xFE, (byte) 0xFF}, original.getBytes(StandardCharsets.UTF_16BE)));
+        Path archivo = tmp.resolve("libro.txt");
+        for (Map.Entry<String, byte[]> e : codificaciones.entrySet()) {
+            Files.write(archivo, e.getValue());
+            Libro leido = Libro.desdeArchivo(archivo);
+            comprobar("un .txt en " + e.getKey() + " se lee bien (título, autor y texto con ñ y acentos)",
+                    leido.titulo().equals("El año del señor") && leido.autor().equals("José Ñandú") && leido.pasajes().size() == 1
+                            && leido.pasajes().get(0).texto().contains("La señora cantó una canción en la montaña"),
+                    leido.titulo() + " | " + leido.autor());
+        }
+        comprobar("Normaliza.aUtf8 no convierte dos veces un UTF-8 válido",
+                Normaliza.aUtf8("año señor".getBytes(StandardCharsets.UTF_8)).equals("año señor") && Normaliza.aUtf8(new byte[0]).isEmpty());
+        Path sinTsv = tmp.resolve("sin.tsv");
+        Files.write(sinTsv, "épocas, tiempos\n".getBytes(Charset.forName("windows-1252")));
+        comprobar("un archivo de sinónimos en Windows-1252 también se lee",
+                Sinonimos.desdeArchivos(sinTsv).expandir(List.of("epoca")).equals(List.of("epoca", "tiempo")));
+        Files.delete(archivo);
+        Files.delete(sinTsv);
+        Files.delete(tmp);
 
         System.out.println("Evaluación de la búsqueda (pruebas/evaluacion.tsv)");
         int[] conSin = evaluar(raiz, indiceLibro, sinonimos);

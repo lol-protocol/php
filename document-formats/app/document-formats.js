@@ -112,8 +112,43 @@ const NUMERIC_FIELDS = new Set([
     'top_mm', 'bottom_mm', 'inner_mm', 'outer_mm',
     'top_inches', 'bottom_inches', 'inner_inches', 'outer_inches'
 ]);
+// Records are cut at line breaks outside quotes, so a quoted field may hold a line break
+// (PHP's fgetcsv(), which the importer uses, reads the same file the same way). A quote opens
+// a quoted field only at the start of a field, as in splitCSVLine(): the inch mark in
+// `Tablet 10"` is plain text.
+const splitCSVRecords = (text) => {
+    const records = [];
+    let current = '';
+    let inQuotes = false;
+    let fieldStart = true;
+    for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        if (inQuotes) {
+            if (char === '"' && text[i + 1] === '"') {
+                current += '""';
+                i++;
+                continue;
+            }
+            if (char === '"') inQuotes = false;
+            current += char;
+            continue;
+        }
+        if (char === '\n') {
+            records.push(current);
+            current = '';
+            fieldStart = true;
+            continue;
+        }
+        if (char === '"' && fieldStart) inQuotes = true;
+        fieldStart = char === ',';
+        current += char;
+    }
+    records.push(current);
+    return records;
+};
+
 const parseCSV = (text, numericFields = NUMERIC_FIELDS) => {
-    const lines = text.trim().split('\n');
+    const lines = splitCSVRecords(text.trim());
     const headers = splitCSVLine(lines[0]).map(h => h.trim());
     return lines.slice(1).map(line => {
         const values = splitCSVLine(line);
