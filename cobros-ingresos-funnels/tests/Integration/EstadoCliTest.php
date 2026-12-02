@@ -77,7 +77,7 @@ final class EstadoCliTest extends TestCase
         // Los temas salen alineados: el detalle empieza en la misma columna en las cuatro filas.
         $columnas = [];
         foreach (array_slice($lineas, 0, 4) as $linea) {
-            if (preg_match('/^(?:OK|ATENCIÓN) +(?:Base de datos|Migraciones|Tasas de cambio|Respaldos) +/u', $linea, $m) !== 1) {
+            if (preg_match('/^(?:OK|ATENCIÓN) +(?:Base de datos|Migraciones|Tasas de cambio|Respaldos|Anonimizados) +/u', $linea, $m) !== 1) {
                 self::fail("la fila no tiene el formato esperado: {$linea}");
             }
             $columnas[] = mb_strlen($m[0]);

@@ -548,6 +548,7 @@ OK        Base de datos    PostgreSQL 16.4, responde
 OK        Migraciones      al día (18 aplicadas)
 ATENCIÓN  Tasas de cambio  todas son de ejemplo, no reales: los totales en USD no valen. Corra php bin/actualizar_tasas.php
 OK        Respaldos        el último: cobros-20261112-031500.dump, hace 9 h, 2.1 MB
+OK        Anonimizados     sin datos originales vencidos por purgar
 
 Hay algo que atender.
 ```
@@ -564,6 +565,8 @@ de monitoreo. Qué considera «atención»:
 - **Respaldos**: no hay ninguno en la carpeta (`RESPALDOS_CARPETA`, o `respaldos/` del proyecto) o el último es
   de hace más de 36 horas: con el cron diario, un día entero sin respaldar. Mide por el nombre del archivo
   (la hora en que se hizo), no por su fecha, que cambia al copiarlo.
+- **Anonimizados**: hay clientes anonimizados cuyo plazo para deshacer venció y cuyos datos originales siguen
+  guardados: el cron de `bin/purgar_anonimizados.php` no está corriendo (ver «Anonimizar un cliente»).
 
 No comprueba que el servidor web proteja el panel (eso es `bin/comprobar_acceso.php`, que se corre desde
 afuera con la dirección pública), ni que los respaldos se puedan restaurar, ni que haya una copia en otra
