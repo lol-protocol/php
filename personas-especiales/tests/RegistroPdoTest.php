@@ -224,4 +224,47 @@ final class RegistroPdoTest extends TestCase
         $registro->actualizar($activa->revocar($this->t0->modify('+2 days')), Estado::Activa);
         self::assertTrue($visibilidad->esVisible('p-4'));
     }
+
+    public function testLaRazonDeUnRechazoVaEnSuColumnaYNoEnLaPrueba(): void
+    {
+        $registro = new RegistroPdo($this->pdo);
+        $pendiente = Exclusion::solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::Otro, $this->t0);
+        $registro->insertar($pendiente);
+        $registro->actualizar($pendiente->rechazar("No coincide.\nSe pidió otra prueba.", $this->t0), Estado::Pendiente);
+
+        $leida = $registro->porId('s-1');
+
+        self::assertSame(Estado::Rechazada, $leida?->estado());
+        self::assertSame("No coincide.\nSe pidió otra prueba.", $leida->razon());
+        self::assertNull($leida->prueba());
+        $fila = $this->pdo->query("SELECT prueba, razon FROM exclusion WHERE id = 's-1'")?->fetch(PDO::FETCH_ASSOC);
+        self::assertSame(['prueba' => null, 'razon' => "No coincide.\nSe pidió otra prueba."], $fila);
+    }
+
+    /** @dataProvider filasIncoherentes */
+    public function testLaBaseRechazaUnEstadoSinLoQueLeCorresponde(string $estado, ?string $prueba, ?string $razon): void
+    {
+        $insertar = $this->pdo->prepare(
+            "INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)
+             VALUES ('x', 'p', 'persona', 'otro', :prueba, :razon, :estado, now(), now())"
+        );
+
+        try {
+            $insertar->execute(['prueba' => $prueba, 'razon' => $razon, 'estado' => $estado]);
+            self::fail('La base aceptó una fila incoherente.');
+        } catch (\PDOException $e) {
+            self::assertStringContainsString('exclusion_estado_coherente', $e->getMessage());
+        }
+    }
+
+    /** @return iterable<string, array{string, ?string, ?string}> */
+    public static function filasIncoherentes(): iterable
+    {
+        yield 'pendiente con prueba' => ['pendiente', 'p', null];
+        yield 'pendiente con razón' => ['pendiente', null, 'r'];
+        yield 'activa con razón' => ['activa', 'p', 'r'];
+        yield 'revocada sin prueba' => ['revocada', null, null];
+        yield 'rechazada con prueba' => ['rechazada', 'p', null];
+        yield 'rechazada sin razón' => ['rechazada', null, null];
+    }
 }
