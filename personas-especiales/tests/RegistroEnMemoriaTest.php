@@ -75,4 +75,17 @@ final class RegistroEnMemoriaTest extends TestCase
         self::assertEquals($this->t0, $guardada->creadaEn());
         self::assertSame(Estado::Activa, $guardada->estado());
     }
+
+    public function testElRechazoGuardaLaRazonYNoLaPrueba(): void
+    {
+        $registro = new RegistroEnMemoria();
+        $pendiente = Exclusion::solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::Otro, $this->t0);
+        $registro->insertar($pendiente);
+
+        $registro->actualizar($pendiente->rechazar('No corresponde.', $this->t0), Estado::Pendiente);
+
+        $guardada = $registro->porId('s-1');
+        self::assertSame('No corresponde.', $guardada?->razon());
+        self::assertNull($guardada->prueba());
+    }
 }

@@ -25,6 +25,7 @@ final class Exclusion
         private Solicitante $solicitante,
         private Motivo $motivo,
         private ?string $prueba,
+        private ?string $razon,
         private Estado $estado,
         private DateTimeImmutable $creadaEn,
         private DateTimeImmutable $cambiadaEn,
@@ -41,7 +42,7 @@ final class Exclusion
         $id = self::texto($id, 'id', 64);
         $personaId = self::texto($personaId, 'persona', 64);
 
-        return new self($id, $personaId, $solicitante, $motivo, null, Estado::Pendiente, $ahora, $ahora);
+        return new self($id, $personaId, $solicitante, $motivo, null, null, Estado::Pendiente, $ahora, $ahora);
     }
 
     /** Reconstruye una solicitud guardada. Valida lo mismo que solicitar() y el estado. */
@@ -54,6 +55,7 @@ final class Exclusion
         string $estado,
         DateTimeImmutable $creadaEn,
         DateTimeImmutable $cambiadaEn,
+        ?string $razon = null,
     ): self {
         $sol = Solicitante::tryFrom($solicitante)
             ?? throw new InvalidArgumentException("Solicitante desconocido: {$solicitante}.");
@@ -65,9 +67,8 @@ final class Exclusion
             throw new InvalidArgumentException('cambiadaEn es anterior a creadaEn.');
         }
         $prueba = $prueba === null ? null : self::texto($prueba, 'prueba', self::PRUEBA_MAX, true);
-        if ($est === Estado::Activa && $prueba === null) {
-            throw new InvalidArgumentException('Una exclusión activa necesita la prueba de quien pide.');
-        }
+        $razon = $razon === null ? null : self::texto($razon, 'razón', self::PRUEBA_MAX, true);
+        self::exigirCoherente($est, $prueba, $razon);
 
         return new self(
             self::texto($id, 'id', 64),
@@ -75,6 +76,7 @@ final class Exclusion
             $sol,
             $mot,
             $prueba,
+            $razon,
             $est,
             $creadaEn,
             $cambiadaEn,
@@ -87,16 +89,16 @@ final class Exclusion
         $this->exigir(Estado::Pendiente, 'verificar');
         $prueba = self::texto($prueba, 'prueba', self::PRUEBA_MAX, true);
 
-        return $this->con(Estado::Activa, $prueba, $ahora);
+        return $this->con(Estado::Activa, $prueba, null, $ahora);
     }
 
-    /** Pendiente -> rechazada. La razón queda en la prueba para que se pueda revisar. */
+    /** Pendiente -> rechazada. La razón queda en su propia columna para que se pueda revisar. */
     public function rechazar(string $razon, DateTimeImmutable $ahora): self
     {
         $this->exigir(Estado::Pendiente, 'rechazar');
         $razon = self::texto($razon, 'razón', self::PRUEBA_MAX, true);
 
-        return $this->con(Estado::Rechazada, $this->prueba, $ahora, $razon);
+        return $this->con(Estado::Rechazada, null, $razon, $ahora);
     }
 
     /** Activa -> revocada: la persona o su familia pide que se deje de aplicar. */
@@ -104,7 +106,7 @@ final class Exclusion
     {
         $this->exigir(Estado::Activa, 'revocar');
 
-        return $this->con(Estado::Revocada, $this->prueba, $ahora);
+        return $this->con(Estado::Revocada, $this->prueba, null, $ahora);
     }
 
     public function id(): string
@@ -127,9 +129,16 @@ final class Exclusion
         return $this->motivo;
     }
 
+    /** La prueba con la que se verificó a quien pide (activa y revocada); null en los demás estados. */
     public function prueba(): ?string
     {
         return $this->prueba;
+    }
+
+    /** La razón del rechazo (solo en una rechazada); null en los demás estados. */
+    public function razon(): ?string
+    {
+        return $this->razon;
     }
 
     public function estado(): Estado
@@ -153,6 +162,19 @@ final class Exclusion
         return $this->cambiadaEn;
     }
 
+    /** Lo mismo que exige el CHECK `exclusion_estado_coherente` de la base: cada estado, lo que le corresponde. */
+    private static function exigirCoherente(Estado $estado, ?string $prueba, ?string $razon): void
+    {
+        match ($estado) {
+            Estado::Pendiente => ($prueba === null && $razon === null)
+                || throw new InvalidArgumentException('Una solicitud pendiente no lleva prueba ni razón.'),
+            Estado::Activa, Estado::Revocada => ($prueba !== null && $razon === null)
+                || throw new InvalidArgumentException('Una exclusión activa o revocada lleva la prueba de quien pide, y no una razón de rechazo.'),
+            Estado::Rechazada => ($prueba === null && $razon !== null)
+                || throw new InvalidArgumentException('Una solicitud rechazada lleva la razón del rechazo, y no una prueba.'),
+        };
+    }
+
     private function exigir(Estado $esperado, string $accion): void
     {
         if ($this->estado !== $esperado) {
@@ -162,13 +184,11 @@ final class Exclusion
         }
     }
 
-    private function con(Estado $estado, ?string $prueba, DateTimeImmutable $ahora, ?string $razon = null): self
+    private function con(Estado $estado, ?string $prueba, ?string $razon, DateTimeImmutable $ahora): self
     {
         if ($ahora < $this->cambiadaEn) {
             throw new InvalidArgumentException('La transición es anterior al último cambio.');
         }
-        // Al rechazar, la razón ocupa el lugar de la prueba: no hay prueba que mostrar.
-        $prueba = $razon ?? $prueba;
 
         return new self(
             $this->id,
@@ -176,6 +196,7 @@ final class Exclusion
             $this->solicitante,
             $this->motivo,
             $prueba,
+            $razon,
             $estado,
             $this->creadaEn,
             $ahora,

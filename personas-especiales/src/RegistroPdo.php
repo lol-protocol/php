@@ -20,7 +20,7 @@ final class RegistroPdo implements RegistroExclusiones
     /** Tope de parámetros por consulta de conExclusionActiva (PostgreSQL admite 65535). */
     private const LOTE = 500;
 
-    private const COLUMNAS = 'id, persona_id, solicitante, motivo, prueba, estado, creada_en, cambiada_en';
+    private const COLUMNAS = 'id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en';
 
     public function __construct(private PDO $pdo)
     {
@@ -80,8 +80,8 @@ final class RegistroPdo implements RegistroExclusiones
     {
         $consulta = $this->pdo->prepare(
             'INSERT INTO exclusion
-                (id, persona_id, solicitante, motivo, prueba, estado, creada_en, cambiada_en)
-             VALUES (:id, :persona, :solicitante, :motivo, :prueba, :estado, :creada, :cambiada)'
+                (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)
+             VALUES (:id, :persona, :solicitante, :motivo, :prueba, :razon, :estado, :creada, :cambiada)'
         );
         try {
             $consulta->execute([
@@ -90,6 +90,7 @@ final class RegistroPdo implements RegistroExclusiones
                 'solicitante' => $exclusion->solicitante()->value,
                 'motivo' => $exclusion->motivo()->value,
                 'prueba' => $exclusion->prueba(),
+                'razon' => $exclusion->razon(),
                 'estado' => $exclusion->estado()->value,
                 'creada' => $exclusion->creadaEn()->format(DATE_ATOM),
                 'cambiada' => $exclusion->cambiadaEn()->format(DATE_ATOM),
@@ -109,11 +110,12 @@ final class RegistroPdo implements RegistroExclusiones
         // WHERE hace la comprobación y el cambio en un solo paso: no hay hueco entre leer y escribir.
         $consulta = $this->pdo->prepare(
             'UPDATE exclusion
-                SET prueba = :prueba, estado = :estado, cambiada_en = :cambiada
+                SET prueba = :prueba, razon = :razon, estado = :estado, cambiada_en = :cambiada
               WHERE id = :id AND estado = :esperado'
         );
         $consulta->execute([
             'prueba' => $exclusion->prueba(),
+            'razon' => $exclusion->razon(),
             'estado' => $exclusion->estado()->value,
             'cambiada' => $exclusion->cambiadaEn()->format(DATE_ATOM),
             'id' => $exclusion->id(),
@@ -136,6 +138,7 @@ final class RegistroPdo implements RegistroExclusiones
             Fila::texto($fila, 'estado'),
             new DateTimeImmutable(Fila::texto($fila, 'creada_en')),
             new DateTimeImmutable(Fila::texto($fila, 'cambiada_en')),
+            Fila::textoONulo($fila, 'razon'),
         );
     }
 }

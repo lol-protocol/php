@@ -56,8 +56,9 @@ final class EnumsYBaseTest extends TestCase
         foreach (Estado::cases() as $i => $estado) {
             $id = 's-' . $i;
             // activa y revocada llevan la prueba con la que se verificó; rechazada, la razón del rechazo.
-            $prueba = $estado === Estado::Pendiente ? null : 'una prueba';
-            $registro->insertar(Exclusion::desde($id, 'p-' . $i, 'persona', 'otro', $prueba, $estado->value, $this->t0, $this->t0));
+            $prueba = in_array($estado, [Estado::Activa, Estado::Revocada], true) ? 'una prueba' : null;
+            $razon = $estado === Estado::Rechazada ? 'una razón' : null;
+            $registro->insertar(Exclusion::desde($id, 'p-' . $i, 'persona', 'otro', $prueba, $estado->value, $this->t0, $this->t0, $razon));
 
             self::assertSame($estado, $registro->porId($id)?->estado());
         }
