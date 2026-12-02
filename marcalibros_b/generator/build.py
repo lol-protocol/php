@@ -291,13 +291,15 @@ def _fraccion(clave):
 
 
 def elegir_frase(ident, movimiento, frases):
-    """Frase de la pieza o None. Unas `proporcion_con_frase` de las piezas llevan una; la elige
+    """Frase de la pieza o None. Unas `proporcion_con_frase` de las piezas llevan una (o la de
+    `proporcion_por_movimiento`, si el movimiento tiene pocas frases y así no se repiten tanto); la elige
     entre las del movimiento (y las de los movimientos que éste comparte: `usa_tambien`)."""
     reparto = frases["reparto"]
+    proporcion = reparto.get("proporcion_por_movimiento", {}).get(movimiento, reparto["proporcion_con_frase"])
     pool = list(frases["movimientos"].get(movimiento, []))
     for otro in reparto.get("usa_tambien", {}).get(movimiento, []):
         pool += frases["movimientos"].get(otro, [])
-    if not pool or _fraccion("frase/" + ident) >= reparto["proporcion_con_frase"]:
+    if not pool or _fraccion("frase/" + ident) >= proporcion:
         return None
     return pool[int(_fraccion("frase-n/" + ident) * len(pool))]
 
