@@ -1,5 +1,5 @@
 // What every group of tests reads: the project's importer wrapper, the shared core and the schema.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -9,7 +9,11 @@ export const hayPhp = spawnSync("php", ["-v"]).status === 0;
 
 export function readContext({ root, columns }) {
   const wrapper = readFileSync(join(root, "import_database.php"), "utf-8");
-  const core = readFileSync(join(root, "..", "leyes-comunes", "importador-core.php"), "utf-8");
+  const comunes = join(root, "..", "leyes-comunes");
+  // El importador es una clase repartida en rasgos (importador/*.php): las pruebas leen el conjunto.
+  const core = [join(comunes, "importador-core.php"), ...readdirSync(join(comunes, "importador")).sort().map((f) => join(comunes, "importador", f))]
+    .map((f) => readFileSync(f, "utf-8"))
+    .join("\n");
   const schema = readFileSync(join(root, "database_schema.sql"), "utf-8");
 
   const lista = (clave) => {
