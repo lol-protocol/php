@@ -41,7 +41,7 @@ Señales de contenido que **no** cambian la frecuencia: cantidad de apellidos di
 
 El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 18-nov-2026).
 
-- **Coleccionista:** tiene colección propia con al menos M títulos guardados (M a definir). Recibe bloque de estadísticas de su colección.
+- **Coleccionista:** tiene colección propia con al menos M títulos guardados. **[SUPUESTO]** Valor inicial: M = 40 (decidido el 2-dic-2026), a calibrar con datos de uso. Recibe bloque de estadísticas de su colección.
 - **Explorador:** sin colección propia, con etiquetados o lecturas. Recibe recomendaciones de autores similares.
 
 ---
@@ -60,7 +60,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 ## 4. Suscripción
 
 - Alta por opt-in explícito con doble confirmación por correo (decidido el 18-nov-2026).
-- Baja en un clic desde cualquier correo, con efecto inmediato. Se eliminan los ítems pendientes de ese usuario en esa plataforma.
+- Baja en un clic desde cualquier correo, con efecto inmediato. Los enlaces de baja y de Preferencias llevan un token que no se adivina y caduca a los 30 días (decidido el 2-dic-2026). Un enlace caducado no da de baja: lleva a una página donde se pide uno nuevo con el correo **[PROPUESTA]**. Se eliminan los ítems pendientes de ese usuario en esa plataforma.
 - Sin suscripción activa no hay newsletter, aunque existan novedades.
 - La desuscripción es siempre por plataforma. No hay conflicto, porque no hay integración simultánea.
 
@@ -102,7 +102,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 
 - Un envío por usuario y por ventana. La clave única (usuario, ventana) está en `send_log`.
 - Volver a ejecutar el cron no duplica envíos.
-- Los rebotes definitivos no se reintentan y la suscripción pasa a `correo_invalido` (decidido el 2-dic-2026). No recibe envíos hasta que la persona corrija su correo en el host y vuelva a confirmar el alta **[PROPUESTA]**.
+- Los rebotes definitivos no se reintentan y la suscripción pasa a `correo_invalido` (decidido el 2-dic-2026). No recibe envíos hasta que la persona corrija su correo en el host y vuelva a confirmar el alta con doble confirmación (decidido el 2-dic-2026).
 
 ---
 
