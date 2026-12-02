@@ -12,7 +12,7 @@ gantt
   section Core
   Suscripción y perfiles           :g3b, 2027-01-04, 30d
   Cola y agrupación                :g3c, 2027-02-01, 21d
-  Adaptador de correo existente    :g3d, 2027-02-15, 14d
+  Adaptador de correo del host    :g3d, 2027-02-15, 14d
   Contrato del carril de notificaciones :milestone, g3e, 2027-02-28, 0d
   Adaptador de notificaciones      :g3f, 2027-03-01, 21d
   Proveedor de contenido Conce     :g3g, 2027-03-15, 30d
