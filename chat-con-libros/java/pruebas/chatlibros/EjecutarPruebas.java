@@ -7,11 +7,14 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.LinkedHashMap;
 import java.nio.charset.Charset;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Pruebas del port a Java, sin dependencias. Se corren desde la carpeta del proyecto
@@ -48,6 +51,10 @@ public final class EjecutarPruebas {
         comprobar(nombre, ok, "");
     }
 
+    private static List<String> terminos(String codigo, String texto) {
+        return Idioma.cargar(codigo).terminos(texto);
+    }
+
     /** Aciertos y total de pruebas/evaluacion.tsv: el primer o segundo resultado es un pasaje aceptable. */
     private static int[] evaluar(Path raiz, Indice indice, Sinonimos sinonimos) throws IOException {
         int aciertos = 0;
@@ -78,7 +85,7 @@ public final class EjecutarPruebas {
         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
         Path raiz = Path.of(".");
         Libro libro = Libro.desdeArchivo(raiz.resolve("ejemplos/muestra.txt"));
-        Sinonimos sinonimos = Sinonimos.desdeArchivos(raiz.resolve("datos/sinonimos.tsv"));
+        Sinonimos sinonimos = Sinonimos.desdeArchivos(raiz.resolve("datos/sinonimos/es.tsv"));
         Conversador conversador = new Conversador(libro, sinonimos);
 
         System.out.println("Normaliza");
@@ -111,7 +118,7 @@ public final class EjecutarPruebas {
         comprobar("no mete los títulos ni los encabezados como pasajes", sinEncabezados);
         Libro sin = Libro.desdeTexto("Un párrafo suelto.\n\nOtro.");
         comprobar("sin título ni autor usa valores por defecto",
-                sin.titulo().equals(Libro.TITULO_POR_DEFECTO) && sin.autor().equals(Libro.AUTOR_POR_DEFECTO));
+                sin.titulo().equals("Libro sin título") && sin.autor().equals("autor desconocido"));
         comprobar("un párrafo de varias líneas se une",
                 Libro.desdeTexto("Línea uno\nlínea dos\n\nFin").pasajes().get(0).texto().equals("Línea uno línea dos"));
         comprobar("quita el BOM de UTF-8", Libro.desdeTexto("﻿Título: X\n\nHola").titulo().equals("X"));
@@ -220,6 +227,174 @@ public final class EjecutarPruebas {
         comprobar("con sinónimos acierta todas las preguntas de la evaluación", conSin[1] > 0 && conSin[0] == conSin[1],
                 conSin[0] + " de " + conSin[1]);
         comprobar("los sinónimos mejoran la búsqueda", conSin[0] > sinSin[0], "con " + conSin[0] + ", sin " + sinSin[0]);
+
+        System.out.println("Idiomas (perfiles, plegado, detección: datos/idiomas/*.tsv)");
+        comprobar("hay un perfil para cada uno de los 9 idiomas y uno genérico", Idioma.todos().size() == 9
+                && Idioma.porCodigo("und") != null && Idioma.todos().stream().map(Idioma::codigo).toList().equals(Idioma.CODIGOS));
+        comprobar("un código sin perfil da el genérico, y uno que no es un código, null", Idioma.cargar("fi").codigo().equals("und")
+                && Idioma.porCodigo("../etc") == null && Idioma.porCodigo("") == null);
+        comprobar("plegar quita las marcas de las lenguas con alfabeto latino", Normaliza.texto("Ñandú, Straße, Łódź, ångström, ø, œuvre").equals("nandu, strasse, lodz, angstrom, o, oeuvre"));
+        comprobar("plegar une la forma compuesta y la descompuesta de una letra",
+                Normaliza.texto("café").equals(Normaliza.texto("café")) && Normaliza.texto("café").equals("cafe"));
+        comprobar("plegar pliega la ё rusa a е y deja la й", Normaliza.texto("Ёлка и ЙОГУРТ").equals("елка и йогурт"));
+        comprobar("plegar no toca el chino ni el japonés", Normaliza.texto("钟表匠 トマス").equals("钟表匠 トマス"));
+        comprobar("es: plural y terminaciones, como siempre", terminos("es", "los relojeros esperaban claramente").equals(List.of("relojero", "esper", "clara")));
+        comprobar("en: plural, -ed, -ing, -ies y consonante doble", terminos("en", "stopped running stories walking boxes").equals(List.of("stop", "run", "story", "walk", "box")));
+        comprobar("fr: la elisión y las palabras vacías", terminos("fr", "l'horloger et les horloges").equals(List.of("horlog", "horlog")));
+        comprobar("de: ß, umlauts y composición", terminos("de", "Die Straße über den Häusern").equals(List.of("strass", "haus")));
+        comprobar("ru: reflexivos y -л de pasado dan la misma raíz", terminos("ru", "останавливались останавливаются").equals(List.of("останавлива", "останавлива"))
+                && terminos("ru", "причал причала").equals(List.of("прича", "прича")));
+        comprobar("zh: caracteres y pares de caracteres, cortando en las palabras vacías", terminos("zh", "信上说了什么").equals(List.of("信", "上", "上说", "说"))
+                || terminos("zh", "信上说了什么").equals(List.of("信", "信上", "上", "上说", "说")));
+        comprobar("zh: las palabras latinas y las cifras dentro del texto se conservan", terminos("zh", "Tomás 在 2024 年").equals(List.of("tomas", "2024", "年")));
+        comprobar("ja: el hiragana corta el texto y el katakana se indexa", terminos("ja", "手紙の内容").equals(List.of("手", "手紙", "紙", "内", "内容", "容"))
+                && terminos("ja", "コンピューター").contains("コン"));
+        comprobar("tokeniza el cirílico y el griego (letras Unicode), no solo a-z", Idioma.generico().palabras("Привет, мир! Γεια σου").equals(List.of("привет", "мир", "γεια", "σου")));
+        Map<String, String> detectados = new LinkedHashMap<>();
+        for (String c : Idioma.CODIGOS) {
+            detectados.put(c, Idioma.detectar(Files.readString(raiz.resolve("ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt")), StandardCharsets.UTF_8)).codigo());
+        }
+        comprobar("detecta el idioma de cada cuento de ejemplo", detectados.entrySet().stream().allMatch(e -> e.getKey().equals(e.getValue())), detectados.toString());
+        comprobar("un texto en un idioma sin perfil, o vacío, es «und»",
+                Idioma.detectar("Ukkoset kävelivät hiljaa satamaan, ja lapset nauroivat kelloseppä Tomásille.").codigo().equals("und")
+                && Idioma.detectar("").codigo().equals("und") && Idioma.detectar("1234 5678 --- !!!").codigo().equals("und"));
+        comprobar("detecta aunque el texto sea corto", Idioma.detectar("Where was the sister and what did she write in her letter?").codigo().equals("en")
+                && Idioma.detectar("Où était la sœur et que disait-elle dans sa lettre ?").codigo().equals("fr"));
+
+        System.out.println("Libro en cada idioma");
+        Libro libroEn = Libro.desdeTexto("Title: A\nAuthor: B\n\n# Chapter 1: One\n\nThe old man walked slowly to the harbour and the children laughed at him.\n\nChapter 2\n\nShe was ill and did not want to come back to the village.");
+        comprobar("en: título, autor y capítulos con las palabras del idioma", libroEn.titulo().equals("A") && libroEn.autor().equals("B") && libroEn.idioma().equals("en")
+                && libroEn.pasajes().stream().map(Pasaje::capitulo).toList().equals(List.of("Chapter 1: One", "Chapter 2")));
+        Libro libroFr = Libro.desdeTexto("Titre : L'horloger\nAuteur : J. D.\n\nChapitre 1\n\nLe vieil horloger ouvrait sa boutique chaque matin et les enfants se moquaient de lui.");
+        comprobar("fr: acepta el espacio antes de los dos puntos", libroFr.titulo().equals("L'horloger") && libroFr.autor().equals("J. D.") && libroFr.idioma().equals("fr")
+                && libroFr.pasajes().get(0).capitulo().equals("Chapitre 1"));
+        Libro libroZh = Libro.desdeTexto("标题：钟\n作者：李\n\n第一章：商店\n\n老钟表匠每天早上六点开门。孩子们嘲笑他，因为他会对着钟说话。\n\n第2章 信\n\n一个冬天的日子，港口寄来一封信。");
+        comprobar("zh: dos puntos de ancho completo y «第一章»", libroZh.titulo().equals("钟") && libroZh.autor().equals("李") && libroZh.idioma().equals("zh")
+                && libroZh.pasajes().stream().map(Pasaje::capitulo).toList().equals(List.of("第一章：商店", "第2章 信")));
+        comprobar("«Idioma:» manda sobre la detección, y uno que no existe se ignora", Libro.desdeTexto("Idioma: fr\n\nThe old man walked slowly.").idioma().equals("fr")
+                && Libro.desdeTexto("Language: klingon\n\nThe old man walked slowly to the harbour and the children laughed at him.").idioma().equals("en"));
+        comprobar("sin título ni autor, los valores por defecto son del idioma del libro",
+                Libro.desdeTexto("The old man walked slowly to the harbour and the children laughed at him.").titulo().equals("Untitled book")
+                && Libro.desdeTexto("Der alte Uhrmacher öffnete seinen Laden jeden Morgen und die Kinder lachten über ihn.").autor().equals("unbekannter Autor"));
+        comprobar("una frase que empieza como «Capítulo.» o «Chapters» no abre un capítulo",
+                Libro.desdeTexto("Capítulo. Y así se hizo.\n\nChapters of the old book were lost in the village for years and years.").pasajes().size() == 2
+                && Libro.desdeTexto("Capítulo. Y así se hizo.").pasajes().get(0).capitulo().equals("Inicio"));
+
+        System.out.println("Preguntas y respuestas en cada idioma");
+        Map<String, Libro> muestras = new LinkedHashMap<>();
+        Map<String, Conversador> conversadores = new LinkedHashMap<>();
+        for (String c : Idioma.CODIGOS) {
+            Path ruta = raiz.resolve("ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt"));
+            Libro l = Libro.desdeArchivo(ruta);
+            muestras.put(c, l);
+            conversadores.put(c, new Conversador(l, Sinonimos.paraLibro(l, ruta)));
+        }
+        String[][] reglas = {
+            {"es", "hola", "¿Quién escribió este libro?", "¿Cómo se llama el libro?", "¿De qué trata?"},
+            {"en", "Hello", "Who wrote this book?", "What is the book called?", "What is it about?"},
+            {"fr", "Bonjour", "Qui a écrit ce livre ?", "Comment s'appelle le livre ?", "De quoi parle ce livre ?"},
+            {"pt", "Olá", "Quem escreveu este livro?", "Como se chama o livro?", "Sobre o que fala?"},
+            {"it", "Ciao", "Chi ha scritto questo libro?", "Come si chiama il libro?", "Di cosa parla?"},
+            {"de", "Hallo", "Wer hat das Buch geschrieben?", "Wie heißt das Buch?", "Worum geht es?"},
+            {"ru", "Привет", "Кто написал эту книгу?", "Как называется книга?", "О чем эта книга?"},
+            {"zh", "你好", "谁写了这本书？", "这本书叫什么名字？", "这本书讲什么？"},
+            {"ja", "こんにちは", "誰が書きましたか？", "本の名前は何ですか？", "どんな話ですか？"},
+        };
+        int bien = 0;
+        for (String[] fila : reglas) {
+            Libro l = muestras.get(fila[0]);
+            Conversador cv = conversadores.get(fila[0]);
+            String[] r = {cv.responder(fila[1]), cv.responder(fila[2]), cv.responder(fila[3]), cv.responder(fila[4])};
+            boolean ok = r[0].contains(l.titulo()) && r[1].contains(l.autor()) && r[1].contains(l.titulo())
+                    && r[2].contains(l.titulo()) && !r[2].contains(l.autor())
+                    && r[3].contains(l.titulo()) && r[3].contains(l.autor()) && !r[3].contains("{");
+            bien += ok ? 1 : 0;
+        }
+        comprobar("el saludo, el autor, el título y el resumen se entienden y se responden en cada uno de los 9 idiomas", bien == 9);
+        String[][] sinEncontrar = {{"es", "dragones"}, {"en", "dragons"}, {"fr", "dragons"}, {"pt", "dragões"}, {"it", "draghi"}, {"de", "Drachen"}, {"ru", "драконы"}, {"zh", "龙"}, {"ja", "龍"}};
+        boolean todosNoEncuentro = true;
+        for (String[] f : sinEncontrar) {
+            todosNoEncuentro &= conversadores.get(f[0]).responder(f[1]).equals(Idioma.cargar(f[0]).mensaje("no-encuentro", "titulo", muestras.get(f[0]).titulo()));
+        }
+        comprobar("lo que el libro no dice se contesta «no encuentro», en el idioma del libro", todosNoEncuentro);
+        comprobar("la respuesta que cita lleva la cabecera en el idioma del libro",
+                conversadores.get("de").responder("Was stand in dem Brief?").startsWith("Das sagt das Buch:")
+                && conversadores.get("ja").responder("手紙には何が書いてありましたか？").startsWith("本にはこう書かれています：")
+                && conversadores.get("en").responder("What did the letter say?").startsWith("This is what the book says:"));
+        comprobar("un libro en otro idioma no usa la paráfrasis, y «/original» lo explica en su idioma",
+                conversadores.get("en").responder("/original").equals(Idioma.cargar("en").mensaje("estilo.no-disponible")));
+        comprobar("los temas del resumen de un libro en chino son pares de caracteres",
+                java.util.regex.Pattern.compile("^《托马斯的时光》.*：(\\S+?、){4}\\S+?。").matcher(conversadores.get("zh").responder("这本书讲什么？")).find());
+
+        System.out.println("Evaluación en cada idioma (pruebas/evaluacion-idiomas.tsv)");
+        Map<String, List<String[]>> porLibro = new LinkedHashMap<>();
+        for (String linea : Files.readAllLines(raiz.resolve("pruebas/evaluacion-idiomas.tsv"), StandardCharsets.UTF_8)) {
+            if (linea.isBlank() || linea.startsWith("#")) {
+                continue;
+            }
+            String[] campos = linea.split("\t");
+            porLibro.computeIfAbsent(campos[0], k -> new ArrayList<>()).add(new String[] {campos[1], campos[2]});
+        }
+        int peor = 8;
+        StringBuilder resumenEval = new StringBuilder();
+        for (Map.Entry<String, List<String[]>> e : porLibro.entrySet()) {
+            Path ruta = raiz.resolve(e.getKey());
+            Libro l = Libro.desdeArchivo(ruta);
+            Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
+            List<String> textos = l.pasajes().stream().map(Pasaje::texto).toList();
+            int aciertos = 0;
+            for (String[] q : e.getValue()) {
+                List<String> aceptables = List.of(q[1].split(","));
+                for (Conversador.Cita cita : cv.pasajesPara(q[0], Conversador.MAX_CITAS)) {
+                    if (aceptables.contains(String.valueOf(textos.indexOf(cita.texto())))) {
+                        aciertos++;
+                        break;
+                    }
+                }
+            }
+            resumenEval.append(l.idioma()).append(' ').append(aciertos).append('/').append(e.getValue().size()).append(", ");
+            peor = Math.min(peor, aciertos);
+        }
+        System.out.println("  " + resumenEval);
+        comprobar("la evaluación acierta al menos 7 de 8 preguntas en cada uno de los 8 idiomas", porLibro.size() == 8 && peor >= 7, resumenEval.toString());
+
+        System.out.println("Vectores entre idiomas (pruebas/vectores-idiomas.tsv y vectores-libros.tsv)");
+        int frases = 0;
+        for (String linea : Files.readAllLines(raiz.resolve("pruebas/vectores-idiomas.tsv"), StandardCharsets.UTF_8)) {
+            if (linea.isBlank() || linea.startsWith("#")) {
+                continue;
+            }
+            String[] campos = linea.split("\t", -1);
+            frases++;
+            String obtenidos = String.join(" ", Idioma.cargar(campos[0]).terminos(campos[1]));
+            comprobar(campos[0] + ": «" + campos[1].substring(0, Math.min(30, campos[1].length())) + "…»", obtenidos.equals(campos[2]), "obtuve «" + obtenidos + "»");
+        }
+        comprobar("el archivo de frases tiene 28 filas", frases == 28, String.valueOf(frases));
+        int preguntasLibros = 0;
+        Map<String, Libro> librosVectores = new LinkedHashMap<>();
+        for (String linea : Files.readAllLines(raiz.resolve("pruebas/vectores-libros.tsv"), StandardCharsets.UTF_8)) {
+            if (linea.isBlank() || linea.startsWith("#")) {
+                continue;
+            }
+            String[] c = linea.split("\t", -1);
+            if (c[0].equals("@libro")) {
+                Libro l = Libro.desdeArchivo(raiz.resolve(c[1]));
+                librosVectores.put(c[1], l);
+                comprobar(c[1] + ": idioma, título, autor y pasajes", l.idioma().equals(c[2]) && l.titulo().equals(c[3])
+                        && l.autor().equals(c[4]) && l.pasajes().size() == Integer.parseInt(c[5]));
+                continue;
+            }
+            Libro l = librosVectores.get(c[1]);
+            Idioma idioma = Idioma.cargar(l.idioma());
+            Indice indiceL = new Indice(l.pasajes().stream().map(p -> idioma.terminos(p.texto())).toList());
+            Indice.Resultado mejor = indiceL.buscar(Sinonimos.paraLibro(l, raiz.resolve(c[1])).expandir(idioma.terminos(c[2])), 1).get(0);
+            preguntasLibros++;
+            String puntaje = String.format(Locale.ROOT, "%.6f", mejor.puntaje());
+            if (Integer.parseInt(c[3]) != mejor.pasaje() || !puntaje.equals(c[4])) {
+                comprobar(c[1] + " «" + c[2] + "» → pasaje " + c[3] + ", puntaje " + c[4], false, "obtuve " + mejor.pasaje() + ", " + puntaje);
+            }
+        }
+        comprobar("las " + preguntasLibros + " preguntas de pruebas/vectores-libros.tsv dan el mismo pasaje y puntaje", preguntasLibros == 64, String.valueOf(preguntasLibros));
 
         System.out.println("\n" + total + " pruebas, " + fallos + " fallos");
         System.exit(fallos == 0 ? 0 : 1);

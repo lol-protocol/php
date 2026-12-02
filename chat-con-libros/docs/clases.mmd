@@ -1,9 +1,10 @@
-%% Modelo de clases (PHP). Java tiene Normaliza, Sinonimos, Libro, Pasaje, Indice y Conversador (sin EPUB, colecciones ni modo largo).
+%% Modelo de clases (PHP). Java tiene Plegado, Idioma, Normaliza, Sinonimos, Libro, Pasaje, Indice y Conversador (sin EPUB, colecciones ni modo largo).
 classDiagram
     class Libro {
         +string titulo
         +string autor
         +list~Pasaje~ pasajes
+        +string idioma
         +list~string~ obras
         +desdeTexto(texto) Libro
         +desdeArchivo(ruta) Libro
@@ -36,11 +37,23 @@ classDiagram
         +string capitulo
         +string texto
     }
-    class Normaliza {
-        +texto(s) string
+    class Plegado {
+        +plegar(texto) string
+    }
+    class Idioma {
+        +string codigo
+        +string escritura
+        +porCodigo(codigo) Idioma
+        +detectar(texto) Idioma
         +palabras(s) list~string~
         +terminos(s) list~string~
         +raiz(palabra) string
+        +intencion(pregunta) string
+        +mensaje(clave, datos) string
+    }
+    class Normaliza {
+        +texto(s) string
+        +terminos(s, idioma) list~string~
     }
     class Sinonimos {
         +desdeTexto(texto) Sinonimos
@@ -92,9 +105,11 @@ classDiagram
     Conversador --> Libro : lee
     Conversador --> Indice : consulta
     Conversador --> Sinonimos : amplía la pregunta
-    Conversador ..> Normaliza : usa
-    Libro ..> Normaliza : usa
-    Sinonimos ..> Normaliza : usa
+    Conversador --> Idioma : habla el del libro
+    Libro ..> Idioma : lo declara o lo detecta
+    Sinonimos --> Idioma : normaliza con él
+    Idioma ..> Plegado : usa
+    Normaliza ..> Idioma : atajo (español por defecto)
     Indice "1" --> "many" Resultado : devuelve
     Dialogo --> Conversador
     Dialogo --> Generador : opcional

@@ -54,13 +54,11 @@ public final class Chat {
             System.err.println("El archivo no tiene texto que leer: " + ruta);
             System.exit(1);
         }
-        // Los sinónimos generales (se buscan desde la carpeta del proyecto) y los del libro (<libro>.sinonimos.tsv).
-        Sinonimos sinonimos = Sinonimos.desdeArchivos(
-                Path.of("datos/sinonimos.tsv"),
-                Path.of(ruta.toString().replaceFirst("(?i)\\.txt$", "") + ".sinonimos.tsv"));
+        // Los sinónimos del idioma del libro (datos/sinonimos/<código>.tsv) y los del libro (<libro>.sinonimos.tsv).
+        Sinonimos sinonimos = Sinonimos.paraLibro(libro, ruta);
         Conversador conversador = new Conversador(libro, sinonimos);
 
-        System.out.println("«" + libro.titulo() + "», de " + libro.autor() + " — " + libro.pasajes().size() + " pasajes.");
+        System.out.println("«" + libro.titulo() + "», " + libro.autor() + " — " + libro.pasajes().size() + " pasajes (" + libro.idioma() + ").");
         System.out.println("Escribe tu pregunta (o «salir»).");
 
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));

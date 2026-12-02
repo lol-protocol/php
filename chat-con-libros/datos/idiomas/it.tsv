@@ -1,0 +1,48 @@
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+#   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
+#   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
+#   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
+#   sufijos         terminaciones que se quitan después, de la más larga a la más corta, si queda una raíz de
+#                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
+#   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
+#   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
+#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+codigo	it
+nombre	italiano
+escritura	latina
+raiz-minima	3
+sufijos	azioni|azione|amenti|amento|imenti|imento|mente|abile|ibile|atori|atore|ando|endo|avano|ava|ato|ati|ata|ate|uto|uti|uta|ute|ito|iti|ita|ite|are|ere|ire|ano|ono|i|e|a|o
+vacias	a|ai|al|alla|alle|allo|anche|che|chi|ci|come|con|cui|da|dal|dalla|dei|del|della|delle|dello|di|e|ed|era|erano|gli|ha|hanno|i|il|in|io|la|le|lei|lo|loro|ma|mi|ne|nei|nel|nella|nelle|non|o|per|perche|piu|quale|quando|quello|questa|questo|se|si|sono|su|sua|sul|sulla|suo|tra|tu|un|una|uno|fra|essere|dove|cosa|fu|diceva|disse|senza|ogni|ancora|ormai|sempre|mai|nessuno|dopo|prima
+etiqueta.titulo	titolo
+etiqueta.autor	autore|autrice
+etiqueta.idioma	lingua
+etiqueta.capitulo	capitolo|cap.
+intencion.saludo.inicio	ciao|buongiorno|buonasera|salve|buonanotte
+intencion.ayuda.contiene	aiuto|cosa posso chiedere
+intencion.autor.contiene	chi ha scritto|chi e l autore|chi e l autrice|autore del libro|autrice del libro|chi l ha scritto
+intencion.titulo.contiene	come si chiama|titolo del libro|nome del libro|qual e il titolo
+intencion.resumen.inicio	di cosa parla|di che parla|di che cosa parla|riassunto|riassumi
+intencion.resumen.contiene	di cosa parla il libro|di che parla il libro
+mensaje.vacia	Scrivi una domanda sul libro.
+mensaje.saludo	Ciao. Sono l’assistente di «{titulo}», di {autor}. Chiedimi qualcosa sul libro: rispondo citando i suoi passaggi.
+mensaje.ayuda	Rispondo citando passaggi del libro. Chiedi di un tema, un personaggio o un oggetto (per esempio, «cosa succede con l’orologio?»), oppure chiedi «un riassunto», «chi l’ha scritto» o «come si chiama». Se il libro non parla di qualcosa, te lo dico.
+mensaje.autor	«{titulo}» è stato scritto da {autor}.
+mensaje.titulo	Il libro si chiama «{titulo}».
+mensaje.resumen	«{titulo}», di {autor}, parla di: {temas}.{inicio}
+mensaje.resumen.sin-temas	niente di particolare
+mensaje.resumen.inicio	 Comincia così: «{texto}»
+mensaje.no-encuentro	Non trovo questo in «{titulo}». Prova con altre parole o chiedi di un tema del libro.
+mensaje.cita.cabecera	Ecco cosa dice il libro:
+mensaje.estilo.no-disponible	Questo libro viene citato così com’è: per ora gli stili «moderno» e «originale» esistono solo per i libri lunghi in spagnolo.
+mensaje.separador	,
+mensaje.y	e
+mensaje.varios-autores	più autori
+mensaje.coleccion.titulo	Questa raccolta si chiama «{titulo}» e riunisce: {obras}.
+mensaje.coleccion.resumen	«{titulo}», di {autor}, riunisce {n} libri: {obras}. Ciò che ricorre di più: {temas}.
+mensaje.titulo-entre-comillas	«{texto}»
+mensaje.sin-titulo	Libro senza titolo
+mensaje.sin-autor	autore sconosciuto

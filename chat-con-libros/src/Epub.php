@@ -136,11 +136,16 @@ final class Epub
             array_push($pasajes, ...self::pasajesDeHtml($html, $titulos[$item['ruta']] ?? null, $n));
         }
 
-        $porDefecto = Libro::nombreLegible((string) preg_replace('/\.epub$/i', '', $nombreDeArchivo), Libro::TITULO_POR_DEFECTO);
-        return new Libro(
-            $titulo !== '' ? $titulo : $porDefecto,
-            $autores !== [] ? implode(', ', $autores) : Libro::AUTOR_POR_DEFECTO,
+        // El idioma que dice el EPUB (dc:language, «es» o «en-GB»); si no hay un perfil de él, se detecta por el texto.
+        $idioma = strtolower((string) preg_replace('/[-_].*$/', '', self::limpiar(
+            (string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='language'][1])"),
+        )));
+        $sinTitulo = Libro::nombreLegible((string) preg_replace('/\.epub$/i', '', $nombreDeArchivo), '');
+        return Libro::armar(
+            $titulo !== '' ? $titulo : $sinTitulo,
+            implode(', ', $autores),
             self::unirCortos($pasajes),
+            $idioma,
         );
     }
 
