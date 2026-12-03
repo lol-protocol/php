@@ -525,6 +525,9 @@ sin tocar código: `UPDATE paises SET mayoria_de_edad = 21 WHERE codigo = 'US';`
 20 años cumplidos») y el formulario lista los países que no son de 18; el selector
 de fecha topa en la edad más baja, porque no sabe todavía el país elegido.
 
+Lo que hay que decidir sobre estos datos (qué se guarda, la edad de cada país, cuánto se conservan los respaldos, quién ve el panel) está
+junto en [`docs/DECISIONES-DE-DATOS-PERSONALES.md`](docs/DECISIONES-DE-DATOS-PERSONALES.md).
+
 Ni cambiar la edad de un país ni la migración `021` revisan, cambian o borran a los
 clientes que ya existían. Sin la fecha ya no se puede encontrar a quien no llegue a la edad de su
 país; solo a los que están en «Menor de 18»:
