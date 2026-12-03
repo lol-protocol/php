@@ -53,11 +53,13 @@ motivo, para que la respuesta no revele que existe un registro.
 ### Alcance
 
 - Solo la persona excluida queda fuera de las listas, las conexiones y las exportaciones.
-- **Parientes (decisión de la persona a cargo, 2026-11-20):** en la ficha de un pariente, la persona
-  excluida se muestra con el mismo marcador que `url-routing` usa para una persona viva
-  («Persona viva»), sin nombre ni datos. Así es indistinguible de una persona viva oculta por
-  privacidad y no revela que existe una exclusión. Esto se implementa en la integración con
-  `url-routing` (espera a #611); este módulo hoy solo dice si una persona es visible.
+- **Parientes (decisión de la persona a cargo, 2026-12-02, que reemplaza la del 2026-11-20):** la
+  persona excluida se muestra como ya muestra `url-routing` a una persona oculta, sin nombre ni datos:
+  «Persona viva» si se presume viva y, si no, «Persona privada». No se agrega un marcador nuevo, y una
+  excluida fallecida no se distingue de una persona solo privada o retirada por un pedido de retiro.
+  Esto lo implementa la integración con `url-routing`, que **todavía no existe**: este módulo hoy
+  solo dice si una persona es visible. El análisis y el plan están en
+  [`docs/INTEGRACION.md`](docs/INTEGRACION.md).
 - Una exclusión pendiente o rechazada no excluye. Una revocada vuelve a verse.
 - **Pendientes (decisión de la persona a cargo, 2026-12-02):** mientras una solicitud espera su
   verificación, la persona sigue siendo visible; solo oculta lo verificado. Así nadie puede ocultar a un
@@ -131,7 +133,8 @@ Esta lista la decidió la persona a cargo el 2026-11-20 (se dejan los cuatro mot
 
 - Conectar la coincidencia con el registro: hoy `Exclusion` guarda el id de la persona, no su
   apellido, y el apellido lo tiene la plataforma. Quien consulte pasa los apellidos de las excluidas.
-- Mostrar el marcador de `url-routing` donde aparece una persona excluida (ver «Alcance»).
+- Integrar la exclusión en la privacidad de `url-routing` (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)): es una
+  causa más de ocultamiento en SQL, junto a «viva», «privada» y «retirada», y se solapa con el pedido de retiro.
 - Quién puede pedir la exclusión y cómo se verifica: hoy se asumen la persona viva, un familiar
   directo de una persona fallecida y un apoderado con prueba. Está sin decidir; la pregunta 33 de
   [`PREGUNTAS-PARA-ABOGADO.md`](../PREGUNTAS-PARA-ABOGADO.md) lo recoge.
