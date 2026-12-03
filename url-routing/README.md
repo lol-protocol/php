@@ -64,3 +64,5 @@ La base de datos sale de `DB_DSN_<SITIO>` (o de `.env`), igual que en la aplicac
 | [`docs/DATABASE.md`](docs/DATABASE.md) | Una base de datos por sitio, SQLite o PostgreSQL |
 | [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md) | Cómo ponerlo en un servidor y comprobar que quedó bien |
 | [`docs/MANTENIMIENTO.md`](docs/MANTENIMIENTO.md) | Qué comando de `bin/` usar y en qué orden: cron, duplicados, pedidos de datos, despliegues |
+| [`docs/SOLICITUDES.md`](docs/SOLICITUDES.md) | El recorrido completo cuando alguien pide ver, corregir o borrar sus datos: comprobar quién pide, el acceso, la entrega con clave, rectificar, suprimir y qué responder |
+| [`docs/ENSAYO-SOLICITUDES.md`](docs/ENSAYO-SOLICITUDES.md) | Guía para ensayar ese recorrido una vez con datos reales (y una copia restaurada) antes de abrir al público |
