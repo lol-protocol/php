@@ -309,7 +309,7 @@ async function principal() {
   assert.equal(ses.f.nombre, 'Mi favorita');
   assert.equal(ses.f.semilla, 'semilla-uno');
   assert.equal(ses.f.ajustes.estilo, 'pop');
-  assert.equal(ses.f.generador, 1);
+  assert.equal(ses.f.generador, await pagina.evaluate(function () { return window.Generador.VERSION; }));
   assert.equal(ses.filas, 1);
   assert.equal(ses.guardado, 1);
   // la misma configuración no se guarda dos veces

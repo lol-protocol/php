@@ -98,13 +98,13 @@ test('paraEstilo: sale del grupo del estilo y no repite el actual', function () 
     }
   }
   // un estilo desconocido toma de todos; con una lista de uno solo, no hay otra salida
-  assert.ok(VP.paraEstilo('Rock', az, 'Túnel'));
+  assert.ok(VP.paraEstilo('Estilo inexistente', az, 'Túnel'));
   const solo = [VP.PRESETS[0]];
   assert.equal(VP.paraEstilo('Pop', az, VP.PRESETS[0].nombre, solo), VP.PRESETS[0]);
   // los ajustes propios entran en la elección
   const propio = Object.assign({}, VP.PRESETS[0], { nombre: 'Mío' });
   const vistos = new Set();
-  for (let i = 0; i < 60; i++) vistos.add(VP.paraEstilo('Rock', az, '', VP.PRESETS.concat([propio])).nombre);
+  for (let i = 0; i < 60; i++) vistos.add(VP.paraEstilo('Estilo inexistente', az, '', VP.PRESETS.concat([propio])).nombre);
   assert.ok(vistos.has('Mío'));
 });
 

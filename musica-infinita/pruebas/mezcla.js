@@ -25,7 +25,7 @@ try {
   process.exit(2);
 }
 
-const ESTILOS = ['ambiente', 'pop', 'orquestal', 'chip', 'lofi', 'cajita'];
+const ESTILOS = ['ambiente', 'pop', 'orquestal', 'chip', 'lofi', 'cajita', 'bossa', 'blues', 'rock', 'barroco', 'tango', 'jazz'];
 const SEMILLAS = ['m1', 'm2'];
 
 async function principal() {

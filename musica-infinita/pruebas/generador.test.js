@@ -122,6 +122,50 @@ test('estilo fijo y tempo', function () {
   assert.ok(!sinBateria.some(function (e) { return e.canal === 9; }));
 });
 
+test('cada estilo suena con lo suyo: voces, batería, rango y programas válidos, en 4/4 y en 3/4', function () {
+  const claves = Object.keys(G.ESTILOS);
+  assert.ok(claves.length >= 12, 'faltan estilos: ' + claves.join(', '));
+  for (const k of claves) {
+    const E = G.ESTILOS[k];
+    const programas = [].concat(E.melodia, E.contra || [], E.acordes.map(function (x) { return x.programa; }), E.bajo.map(function (x) { return x.programa; }), E.arpegio.filter(Boolean).map(function (x) { return x.programa; }));
+    for (const p of programas) assert.ok(Number.isInteger(p) && p >= 0 && p <= 127, k + ': programa ' + p);
+    for (const compas of [3, 4]) {
+      // un MIDI de 3/4 ancla las secciones en tres tiempos; el de 4/4, en cuatro
+      const base = CANCIONES.filter(function (c) { return c.pulsosCompas === compas; });
+      const evs = new G.Generador({ canciones: base.length ? base : CANCIONES, semilla: 'estilo-' + k, estilo: k, cambiosCompas: 0 }).eventosHasta(120);
+      const info = evs.filter(function (e) { return e.tipo === 'info'; });
+      assert.ok(info.length > 0 && info.every(function (i) { return i.estilo === E.nombre; }), k);
+      const notas = evs.filter(function (e) { return e.tipo !== 'info'; });
+      for (const e of notas) {
+        assert.ok(Number.isFinite(e.t) && e.dur > 0 && e.vel >= 1 && e.vel <= 127, k + ': evento inválido ' + JSON.stringify(e));
+        if (e.voz !== 'bateria') assert.ok(e.nota >= 21 && e.nota <= 108, k + ': nota fuera del piano ' + e.nota + ' (' + e.voz + ')');
+      }
+      for (const voz of ['melodia', 'acordes', 'bajo']) assert.ok(notas.some(function (e) { return e.voz === voz; }), k + ' sin ' + voz);
+      assert.equal(notas.some(function (e) { return e.voz === 'bateria'; }), !!E.bateria, k + ': batería');
+    }
+  }
+});
+
+test('blues: los acordes mayores son de séptima dominante y el bajo es un boogie a corcheas', function () {
+  const g = new G.Generador({ canciones: CANCIONES, semilla: 'azul', estilo: 'blues' });
+  const evs = g.eventosHasta(120);
+  assert.equal(g.seccion.dominante7, true);
+  assert.equal(g.seccion.swing, 1, 'el blues va con shuffle (swing de tresillo)');
+  // la séptima menor (10 semitonos sobre la raíz) suena en los acordes: el bajo del boogie la toca
+  const bajos = evs.filter(function (e) { return e.voz === 'bajo'; });
+  assert.ok(bajos.length > 100, 'bajo ralo: ' + bajos.length);
+  const distintas = new Set(bajos.map(function (e) { return e.nota % 12; }));
+  assert.ok(distintas.size >= 5, 'el boogie sube por la escala: ' + distintas.size + ' notas distintas');
+});
+
+test('jazz: el bajo camina un tiempo por nota y la batería lleva platillo ride', function () {
+  const evs = generar({ estilo: 'jazz', semilla: 'swing' }, 90);
+  assert.ok(evs.some(function (e) { return e.canal === 9 && e.nota === 51; }), 'sin ride');
+  const bajos = evs.filter(function (e) { return e.voz === 'bajo'; });
+  const distintas = new Set(bajos.map(function (e) { return e.nota; }));
+  assert.ok(distintas.size >= 4, 'el bajo caminante tiene que moverse: ' + distintas.size + ' notas');
+});
+
 test('saltar corta lo que viene y empieza otra sección ahí', function () {
   const g = new G.Generador({ canciones: CANCIONES, semilla: 5 });
   g.eventosHasta(20);
@@ -314,5 +358,5 @@ test('guarda de la versión: la música de una semilla fija no cambia sin subir 
     return e.tipo === 'info' ? ['i', Math.round(e.t * 1e4), e.estilo, e.tonalidad, e.compas, e.material, e.cancion, e.frase].join(',') : [Math.round(e.t * 1e4), Math.round(e.dur * 1e4), e.nota, e.vel, e.canal, e.programa].join(',');
   }).join(';');
   const hash = require('node:crypto').createHash('sha256').update(resumen).digest('hex').slice(0, 16);
-  assert.equal(hash, 'bb350cda0a86f276', 'hash actual: ' + hash + ' (versión ' + G.VERSION + ')');
+  assert.equal(hash, 'd3cf9f70a5f16a25', 'hash actual: ' + hash + ' (versión ' + G.VERSION + ')');
 });

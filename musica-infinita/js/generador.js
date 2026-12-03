@@ -150,6 +150,81 @@
       septimas: 0.9,
       swing: 0.55,
     },
+    bossa: {
+      nombre: 'Bossa nova',
+      melodia: [24, 73, 11, 26],
+      acordes: [{ programa: 24, patron: 'bossa' }, { programa: 26, patron: 'bossa' }],
+      bajo: [{ programa: 32, patron: 'bossa' }],
+      arpegio: [null, { programa: 11, patron: 'lento' }],
+      bateria: 'bossa',
+      contra: [73, 11],
+      contraProb: 0.4,
+      tempo: 0.92,
+      septimas: 0.75,
+    },
+    blues: {
+      nombre: 'Blues',
+      melodia: [22, 27, 65, 56],
+      acordes: [{ programa: 16, patron: 'contratiempo' }, { programa: 27, patron: 'contratiempo' }],
+      bajo: [{ programa: 33, patron: 'boogie' }, { programa: 32, patron: 'boogie' }],
+      arpegio: [null],
+      bateria: 'blues',
+      contra: [22, 65],
+      contraProb: 0.35,
+      tempo: 0.88,
+      septimas: 0.9,
+      dominante7: true,
+      swing: 1,
+    },
+    rock: {
+      nombre: 'Rock',
+      melodia: [29, 30, 27, 18],
+      acordes: [{ programa: 29, patron: 'corcheas-acordes' }, { programa: 30, patron: 'corcheas-acordes' }, { programa: 18, patron: 'sostenido' }],
+      bajo: [{ programa: 34, patron: 'corcheas' }],
+      arpegio: [null],
+      bateria: 'rock',
+      contra: [29, 18],
+      contraProb: 0.3,
+      tempo: 1.1,
+      septimas: 0.05,
+    },
+    barroco: {
+      nombre: 'Barroco',
+      melodia: [6, 19, 40, 73],
+      acordes: [{ programa: 19, patron: 'sostenido' }, { programa: 48, patron: 'sostenido' }],
+      bajo: [{ programa: 42, patron: 'caminante' }, { programa: 43, patron: 'blancas' }],
+      arpegio: [{ programa: 6, patron: 'alberti' }, { programa: 6, patron: 'arpa' }],
+      bateria: null,
+      contra: [40, 73, 6],
+      contraProb: 0.9,
+      tempo: 1,
+      septimas: 0.1,
+    },
+    tango: {
+      nombre: 'Tango',
+      melodia: [23, 40, 21, 0],
+      acordes: [{ programa: 21, patron: 'marcato' }, { programa: 48, patron: 'marcato' }],
+      bajo: [{ programa: 32, patron: 'marcato' }, { programa: 43, patron: 'marcato' }],
+      arpegio: [null, { programa: 0, patron: 'pulsos-arpegio' }],
+      bateria: 'tango',
+      contra: [40, 23],
+      contraProb: 0.6,
+      tempo: 1,
+      septimas: 0.3,
+    },
+    jazz: {
+      nombre: 'Jazz',
+      melodia: [66, 56, 11, 0],
+      acordes: [{ programa: 0, patron: 'charleston' }, { programa: 4, patron: 'charleston' }],
+      bajo: [{ programa: 32, patron: 'caminante' }],
+      arpegio: [null, { programa: 11, patron: 'lento' }],
+      bateria: 'jazz',
+      contra: [56, 66],
+      contraProb: 0.4,
+      tempo: 0.9,
+      septimas: 0.95,
+      swing: 0.85,
+    },
     cajita: {
       nombre: 'Cajita de música',
       melodia: [10, 8, 9],
@@ -178,8 +253,30 @@
       4: { 36: 'x...x...x...x...', 38: '....x.......x...', 42: '..x...x...x...x.' },
       3: { 36: 'x...........', 38: '....x...x...', 42: '..x...x...x.' },
     },
+    bossa: {
+      4: { 36: 'x..x..x.x..x..x.', 37: 'x..x..x...x.x...', 42: 'x.x.x.x.x.x.x.x.' },
+      3: { 36: 'x...........', 37: 'x..x..x.....', 42: 'x.x.x.x.x.x.' },
+    },
+    blues: {
+      4: { 36: 'x.......x.......', 38: '....x.......x...', 42: 'x.x.x.x.x.x.x.x.' },
+      3: { 36: 'x.....x.....', 38: '....x.......', 42: 'x.x.x.x.x.x.' },
+    },
+    rock: {
+      4: { 36: 'x.......x.x.x...', 38: '....x.......x...', 42: 'x.x.x.x.x.x.x.x.', 46: '..............x.' },
+      3: { 36: 'x.....x.....', 38: '....x...x...', 42: 'x.x.x.x.x.x.' },
+    },
+    tango: {
+      4: { 36: 'x...x...x...x...', 37: '..x.....x.x.....', 42: '....x.......x...' },
+      3: { 36: 'x...x...x...', 37: '..x.....x...', 42: '....x.......' },
+    },
+    jazz: {
+      4: { 51: 'x..xx..xx..xx..x', 44: '....x.......x...', 36: 'x...x...x...x...' },
+      3: { 51: 'x..xx..xx..x', 44: '....x.......', 36: 'x...x...x...' },
+    },
   };
-  const VEL_BATERIA = { 36: 100, 38: 88, 42: 58, 46: 64, 49: 96 };
+  const VEL_BATERIA = { 36: 100, 37: 66, 38: 88, 42: 58, 44: 52, 46: 64, 49: 96, 51: 62 };
+  // lo bajito que toca cada juego de batería (1 = a todo volumen)
+  const SUAVIDAD_BATERIA = { lofi: 0.7, bossa: 0.7, jazz: 0.6, tango: 0.85 };
 
   const CANAL = { melodia: 0, acordes: 1, bajo: 2, arpegio: 3, contra: 4, bateria: 9 };
 
@@ -417,6 +514,7 @@
       modoColor: modoColor,
       contraTipo: contraTipo,
       septimas: E.septimas,
+      dominante7: !!E.dominante7,
       swing: E.swing || 0,
       forma: az.elegir([['A', 'A2', 'B', 'A'], ['A', 'B', 'A', 'B2'], ['A', 'B', 'C', 'A'], ['A', 'A2', 'B', 'B2', 'A'], ['A', 'B', 'A2', 'C', 'A']]),
       materiales: {},
@@ -859,7 +957,7 @@
     const pc = sec.pulsosCompas;
     for (const a of mat.acordes) {
       let tipo = a.tipo;
-      if (sec.septimas && az.prob(sec.septimas)) tipo = tipo === 'M' ? (a.raizRel === 7 ? '7' : 'maj7') : tipo === 'm' ? 'm7' : tipo;
+      if (sec.septimas && az.prob(sec.septimas)) tipo = tipo === 'M' ? (a.raizRel === 7 || sec.dominante7 ? '7' : 'maj7') : tipo === 'm' ? 'm7' : tipo;
       const raizPc = T.mod(sec.tonica + a.raizRel, 12);
       const pcs = T.notasAcorde(raizPc, tipo);
       this.voicing = conducir(this.voicing, pcs);
@@ -877,7 +975,7 @@
       const pat = BATERIAS[sec.voces.bateria][pc === 3 ? 3 : 4];
       const pasos = pc === 3 ? 12 : 16;
       const compases = Math.round(mat.pulsos / pc);
-      const suave = sec.voces.bateria === 'lofi' ? 0.7 : 1;
+      const suave = SUAVIDAD_BATERIA[sec.voces.bateria] || 1;
       for (let k = 0; k < compases; k++) {
         const relleno = esUltimo && k === compases - 1;
         for (const nota in pat) {
@@ -925,6 +1023,32 @@
           emitir('acordes', p, v[i % v.length] + 12, a.inicio + b, 0.22, vel - 10);
         }
         break;
+      case 'bossa':
+        // la guitarra de la bossa: golpes en 1, en la y del 2 y en el 4 (en el compás de 4)
+        for (const b of [0, 1.5, 3]) {
+          if (b >= a.pulsos - 1e-6) continue;
+          v.forEach(function (n, i) { emitir('acordes', p, n, a.inicio + b + 0.02 * i, b === 1.5 ? 0.9 : 0.6, b === 0 ? vel : vel - 6); });
+        }
+        break;
+      case 'charleston':
+        // el piano del jazz: un golpe en 1 y otro en la y del 2
+        for (const b of [0, 1.5]) {
+          if (b >= a.pulsos - 1e-6) continue;
+          for (const n of v) emitir('acordes', p, n, a.inicio + b, b === 0 ? 1.2 : 0.5, b === 0 ? vel : vel - 8);
+        }
+        break;
+      case 'marcato':
+        // el tango marca los cuatro tiempos, cortos y secos
+        for (let b = 0; b < a.pulsos - 1e-6; b += 1) {
+          for (const n of v) emitir('acordes', p, n, a.inicio + b, 0.45, b % 2 === 0 ? vel + 8 : vel - 2);
+        }
+        break;
+      case 'corcheas-acordes':
+        // rock: rasgueo a corcheas, apagado
+        for (let b = 0; b < a.pulsos - 1e-6; b += 0.5) {
+          for (const n of v) emitir('acordes', p, n - 12, a.inicio + b, 0.42, b % 1 === 0 ? vel + 2 : vel - 8);
+        }
+        break;
       default: // sostenido
         for (const n of v) emitir('acordes', p, n, a.inicio, a.pulsos, vel - 8);
     }
@@ -947,6 +1071,37 @@
       case 'redonda-alta':
         emitir('bajo', p, r + 24, a.inicio, a.pulsos, 70);
         break;
+      case 'caminante': {
+        // bajo caminante: un tiempo por nota, subiendo y bajando por las notas del acorde
+        const tonos = pcs.map(function (x) { return r + T.mod(x - raizPc, 12); }).sort(function (x, y) { return x - y; });
+        const orden = [0, 1, 2, 1];
+        for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 1, i++) {
+          let nota = tonos[orden[i % 4] % tonos.length];
+          if (nota > 52) nota -= 12;
+          emitir('bajo', p, nota, a.inicio + b, 0.92, b % 2 === 0 ? 86 : 74);
+        }
+        break;
+      }
+      case 'bossa': {
+        const baja = quinta > 52 ? quinta - 12 : quinta;
+        [[0, r, 1.4], [1.5, baja, 0.5], [2, r, 1.4], [3.5, baja, 0.5]].forEach(function (x) {
+          if (x[0] < a.pulsos - 1e-6) emitir('bajo', p, x[1], a.inicio + x[0], Math.min(x[2], a.pulsos - x[0]), x[0] % 1 === 0 ? 82 : 70);
+        });
+        break;
+      }
+      case 'marcato':
+        for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 1, i++) emitir('bajo', p, i % 2 === 0 ? r : quinta > 52 ? quinta - 12 : quinta, a.inicio + b, 0.6, i % 2 === 0 ? 94 : 80);
+        break;
+      case 'boogie': {
+        // boogie-woogie: raíz, tercera, quinta, sexta, séptima menor y de vuelta, a corcheas
+        const subida = [0, 4, 7, 9, 10, 9, 7, 4];
+        for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 0.5, i++) {
+          let nota = r + subida[i % 8];
+          if (nota > 54) nota -= 12;
+          emitir('bajo', p, nota, a.inicio + b, 0.45, b % 1 === 0 ? 90 : 76);
+        }
+        break;
+      }
       default: // redonda
         emitir('bajo', p, r, a.inicio, a.pulsos, 84);
     }
@@ -962,6 +1117,15 @@
       case 'arpa': {
         const sube = notas.concat(notas.slice(1, -1).reverse());
         for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 0.5, i++) emitir('arpegio', p, sube[i % sube.length], a.inicio + b, 1.2, 56);
+        break;
+      }
+      case 'alberti': {
+        // bajo de Alberti: grave, agudo, medio, agudo
+        const lo = v[0];
+        const hi = v[v.length - 1];
+        const md = v[Math.floor(v.length / 2)];
+        const seq = [lo, hi, md, hi];
+        for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 0.5, i++) emitir('arpegio', p, seq[i % 4], a.inicio + b, 0.45, i % 4 === 0 ? 56 : 46);
         break;
       }
       case 'pulsos-arpegio':
@@ -1069,7 +1233,7 @@
 
   // Versión de la composición: sube cuando un cambio hace que una misma semilla suene distinta.
   // Los favoritos la guardan para avisar si se tocan con otro compositor.
-  const VERSION = 1;
+  const VERSION = 2;
 
   const API = {
     VERSION: VERSION,

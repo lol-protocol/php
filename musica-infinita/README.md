@@ -37,7 +37,7 @@ Cada canción muestra la tonalidad, el tempo, el compás y la cantidad de frases
 | Color modal | Con qué frecuencia una sección toca sus frases libres en un modo (dórico, frigio, mixolidio o lidio, según sea mayor o menor la canción de la que parte). Las citas conservan el modo de su canción. |
 | Contramelodía | Cuántas secciones llevan una segunda voz: en terceras por debajo de la melodía, o que le responde en sus silencios. 60 % es lo que trae cada estilo; 0 la quita. |
 | Cambios de compás | Cuántas secciones pasan de 3/4 a 4/4 o al revés. Sin cambio, cada sección toma el compás de su canción. |
-| Estilo | Ambiente, Pop, Orquestal, Chiptune, Lo-fi o Cajita de música (cambian los instrumentos y los patrones del acompañamiento). En «Automático» cambia de vez en cuando. |
+| Estilo | Ambiente, Pop, Orquestal, Chiptune, Lo-fi, Cajita de música, Bossa nova, Blues, Rock, Barroco, Tango o Jazz (cambian los instrumentos, los patrones del acompañamiento y el swing). En «Automático» cambia de vez en cuando. |
 | Tempo | Multiplica el tempo de las canciones. |
 | Semilla | La misma semilla da la misma música. Vacía, sale una al azar, y la pantallita muestra cuál fue. |
 
@@ -100,9 +100,9 @@ El codificador FLAC es propio (`js/flac.js`): cada canal de cada bloque se guard
 5. **Cadencias.** Cada frase libre cierra con sentido. La primera de cada pareja de bloques queda abierta, en semicadencia sobre la dominante. La última de la sección cierra con cadencia auténtica (dominante a tónica, o la del modo), y la melodía cae sobre la tónica. Una frase que se repite al final de la sección se cierra aunque la primera vez haya quedado abierta.
 6. **Contramelodía.** Una segunda voz, con su instrumento, va en terceras por debajo de la melodía (saltándose algunas notas, y en nota del acorde en los tiempos fuertes), o le responde: llena sus silencios con una figura por grados conjuntos en sentido contrario al último movimiento, y sostiene una nota del acorde bajo cada nota larga. Nunca va en unísono ni por encima.
 7. **Compás.** Cada sección toma el compás de su canción (3/4 o 4/4) y, a veces, cambia al otro al empezar. Las citas se sacan de canciones del mismo compás cuando las hay.
-8. **Arreglo.** La melodía, los acordes (con conducción de voces: cada acorde queda cerca del anterior), el bajo, el arpegio y la batería salen de patrones por estilo. Cada nota lleva un poco de humanización en el tiempo y en la fuerza, y en lo-fi hay swing.
+8. **Arreglo.** La melodía, los acordes (con conducción de voces: cada acorde queda cerca del anterior), el bajo, el arpegio y la batería salen de patrones por estilo. Cada nota lleva un poco de humanización en el tiempo y en la fuerza. Hay swing en lo-fi, jazz (0,85) y blues (1, el shuffle de tresillo). Cada estilo tiene lo suyo: la guitarra y la clave de la bossa nova, el boogie del blues sobre séptimas dominantes, el rasgueo apagado del rock, el bajo caminante con ride del jazz, el bajo de Alberti y el clavecín del barroco, y los cuatro tiempos marcados del tango.
 
-Todo es determinista con la semilla: el mismo generador da la misma música en vivo, en la exportación y en las pruebas.
+Todo es determinista con la semilla: el mismo generador da la misma música en vivo, en la exportación y en las pruebas. Agregar estilos cambia qué estilo sale en «Automático» con una semilla dada, así que subió la versión del compositor (2): un favorito guardado con la versión 1 avisa con «⚠» que puede sonar distinto.
 
 ## Contenido
 
