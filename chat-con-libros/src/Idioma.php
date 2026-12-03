@@ -320,6 +320,25 @@ final class Idioma
     }
 
     /**
+     * Qué se pregunta, para presentar la respuesta: «por-que», «quien», «donde» o «defecto» (otra cosa). Compara con las frases
+     * de intencion.por-que.contiene, intencion.quien.contiene e intencion.donde.contiene del perfil.
+     */
+    public function tipoDePregunta(string $pregunta): string
+    {
+        $q = trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', ' ', $this->normalizar($pregunta)));
+        $cjk = $this->escritura === 'cjk';
+        $texto = $cjk ? str_replace(' ', '', $q) : " $q ";
+        foreach (['por-que', 'quien', 'donde'] as $tipo) {
+            foreach (self::lista($this->datos["intencion.$tipo.contiene"] ?? '') as $frase) {
+                if (str_contains($texto, $cjk ? str_replace(' ', '', $frase) : " $frase ")) {
+                    return $tipo;
+                }
+            }
+        }
+        return 'defecto';
+    }
+
+    /**
      * Un mensaje del perfil con {titulo}, {autor}, {temas}… reemplazados.
      *
      * @param array<string,string> $datos

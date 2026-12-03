@@ -34,7 +34,7 @@ final class Ventanas
     }
 
     /**
-     * Un párrafo de menos de $corto caracteres («Y dijo don Quijote:», «—preguntó Maritornes.»)
+     * Un párrafo de menos de $corto caracteres («Y dijo él:», «—preguntó ella.»)
      * se une con el siguiente del mismo capítulo: solo no dice nada y, con el peso del título,
      * ganaría la búsqueda sin tener contenido.
      *

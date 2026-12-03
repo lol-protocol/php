@@ -36,12 +36,23 @@ mensaje.resumen.sin-temas	没有特别突出的内容
 mensaje.resumen.inicio	开头是这样的：“{texto}”
 mensaje.no-encuentro	我在《{titulo}》里找不到这个。请换几个词，或问问书里的某个主题。
 mensaje.cita.cabecera	书中是这样说的：
-mensaje.estilo.no-disponible	这本书按原文引用：目前“现代”和“原文”两种风格只适用于西班牙语的长篇书籍。
 mensaje.separador	、
 mensaje.y	和
 mensaje.varios-autores	多位作者
 mensaje.coleccion.titulo	这个合集叫《{titulo}》，包括：{obras}。
 mensaje.coleccion.resumen	《{titulo}》（作者：{autor}）合集共 {n} 本书：{obras}。出现最多的是：{temas}。
-mensaje.titulo-entre-comillas	《{texto}》
+mensaje.comillas	《{texto}》
+intencion.por-que.contiene	为什么|为何
+intencion.quien.contiene	谁
+intencion.donde.contiene	哪里|在哪|哪儿
+mensaje.presentacion.por-que	原因见{donde}：
+mensaje.presentacion.quien	这在{donde}中提到：
+mensaje.presentacion.donde	地点出现在{donde}：
+mensaje.presentacion.defecto	据{donde}：
+mensaje.tambien	另见：
+mensaje.texto-original	原文：
+mensaje.estilo.original	原文风格：我按书中的原样显示文字。输入 /moderno 可改用现代语言。
+mensaje.estilo.moderno	现代风格：我用现代语言转述，原文放在下面。输入 /original 可按书中的原样显示。
+mensaje.estilo.no-disponible	这本书没有现代化对照表（<书名>.modernizar.json），所以总是按原样显示。
 mensaje.sin-titulo	无题的书
 mensaje.sin-autor	作者不详

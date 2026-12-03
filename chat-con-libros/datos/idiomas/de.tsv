@@ -37,12 +37,23 @@ mensaje.resumen.sin-temas	nichts Besonderem
 mensaje.resumen.inicio	 Es beginnt so: „{texto}“
 mensaje.no-encuentro	Das finde ich nicht in „{titulo}“. Versuche andere Wörter oder frag nach einem Thema des Buches.
 mensaje.cita.cabecera	Das sagt das Buch:
-mensaje.estilo.no-disponible	Dieses Buch wird wörtlich zitiert: Die Stile „modern“ und „original“ gibt es vorerst nur für lange Bücher auf Spanisch.
 mensaje.separador	,
 mensaje.y	und
 mensaje.varios-autores	mehrere Autoren
 mensaje.coleccion.titulo	Diese Sammlung heißt „{titulo}“ und vereint: {obras}.
 mensaje.coleccion.resumen	„{titulo}“ von {autor} vereint {n} Bücher: {obras}. Am häufigsten kommt vor: {temas}.
-mensaje.titulo-entre-comillas	„{texto}“
+mensaje.comillas	„{texto}“
+intencion.por-que.contiene	warum|weshalb
+intencion.quien.contiene	wer|wen|wem
+intencion.donde.contiene	wo|wohin
+mensaje.presentacion.por-que	Der Grund steht in {donde}:
+mensaje.presentacion.quien	Davon handelt {donde}:
+mensaje.presentacion.donde	Der Ort kommt in {donde} vor:
+mensaje.presentacion.defecto	Laut {donde}:
+mensaje.tambien	Auch:
+mensaje.texto-original	Originaltext:
+mensaje.estilo.original	Originalstil: Ich zeige den Text so, wie er im Buch steht. Schreibe /moderno, um ihn in heutiger Sprache zu sehen.
+mensaje.estilo.moderno	Moderner Stil: Ich erzähle es in heutiger Sprache, mit dem Originaltext darunter. Schreibe /original, um ihn so zu sehen, wie er im Buch steht.
+mensaje.estilo.no-disponible	Dieses Buch hat keine Modernisierungstabelle (<Buch>.modernizar.json), deshalb wird es immer so gezeigt, wie es ist.
 mensaje.sin-titulo	Buch ohne Titel
 mensaje.sin-autor	unbekannter Autor

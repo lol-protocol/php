@@ -60,6 +60,11 @@ final class Biblioteca
     }
 
     /** @param Libro $libro el libro del id, ya cargado: de él sale el idioma de los sinónimos */
+    public function modernizador(string $id): ?Modernizador
+    {
+        return self::modernizadorDeRuta($this->raiz . '/' . $id);
+    }
+
     public function sinonimos(string $id, Libro $libro): Sinonimos
     {
         return self::sinonimosDeRuta($this->raiz, $this->raiz . '/' . $id, $libro);
@@ -91,6 +96,12 @@ final class Biblioteca
             "$raiz/datos/sinonimos/{$libro->idioma}.tsv",
             is_dir($ruta) ? rtrim($ruta, '/') . '/sinonimos.tsv' : (string) preg_replace('/\.(txt|epub)$/i', '', $ruta) . '.sinonimos.tsv',
         ], Idioma::cargar($libro->idioma));
+    }
+
+    /** La tabla de modernización del libro o de la colección en $ruta (<libro>.modernizar.json), si la tiene. */
+    public static function modernizadorDeRuta(string $ruta): ?Modernizador
+    {
+        return Modernizador::paraRuta($ruta);
     }
 
     /** @return list<string> las rutas de los libros de una carpeta, en orden alfabético */

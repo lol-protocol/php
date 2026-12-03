@@ -192,6 +192,12 @@ final class Libro
         return null;
     }
 
+    /** Si una línea abre un capítulo según las palabras de todos los idiomas con perfil («Chapter 3», «Kapitel 3», «第一章»…). */
+    public static function esEncabezadoDeCapitulo(string $linea): bool
+    {
+        return self::abreCapitulo(trim($linea), self::etiquetasDeTodosLosIdiomas());
+    }
+
     /**
      * Si la línea abre un capítulo: empieza con la palabra «capítulo» de algún idioma seguida de
      * un espacio, una cifra o dos puntos, o con una forma como «第一章».
