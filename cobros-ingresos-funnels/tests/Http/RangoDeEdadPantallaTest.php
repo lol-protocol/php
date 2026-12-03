@@ -45,12 +45,34 @@ final class RangoDeEdadPantallaTest extends HttpTestCase
             self::fail('el alta tenia que redirigir a la ficha');
         }
         $ficha = $this->get(ltrim($m[1], '/?'))['cuerpo'];
-        self::assertStringContainsString('Rango de edad (al alta)', $ficha);
-        self::assertMatchesRegularExpression('~Rango de edad \(al alta\)</span><span class="valor">25-34</span>~', $ficha);
+        self::assertMatchesRegularExpression('~Rango de edad \(calculado el ' . date('Y-m-d') . '\)</span><span class="valor">25-34</span>~', $ficha);
+        self::assertStringNotContainsString('puede haber cambiado', $ficha, 'es de hoy: no hay nada que advertir');
         self::assertStringNotContainsString($nacimiento, $ficha, 'la fecha no esta en la ficha');
         self::assertStringNotContainsString('años</span>', $ficha, 'ya no se muestra una edad exacta');
 
         $auditoria = Database::connection()->query("SELECT string_agg(detalle, ' ') FROM auditoria WHERE entidad = 'cliente' AND detalle LIKE '%{$email}%'")->fetchColumn();
         self::assertStringNotContainsString($nacimiento, (string) $auditoria, 'la fecha tampoco queda en la auditoria');
+    }
+
+    /** Un tramo de hace mas de un anio avisa que puede haber cambiado; uno reciente no. */
+    public function testUnRangoViejoAvisaQuePuedeHaberCambiado(): void
+    {
+        $email = 'rango-viejo-' . uniqid() . '@example.com';
+        $db = Database::connection();
+        $db->prepare(
+            "INSERT INTO clientes (nombre, email, fecha_alta, pais_codigo, ciudad, idioma, genero, rango_de_edad, rango_de_edad_al)
+             VALUES ('Rango viejo', :e, CURRENT_DATE, 'AR', 'X', 'Espanol', 'No especifica', '18-24', CURRENT_DATE - interval '2 years')"
+        )->execute([':e' => $email]);
+        $id = (int) $db->lastInsertId('clientes_id_seq');
+        $this->alTerminar(static function () use ($id): void {
+            Database::connection()->exec("DELETE FROM clientes WHERE id = {$id}");
+        });
+
+        $viejo = $this->get("page=cliente&id={$id}")['cuerpo'];
+        self::assertStringContainsString('puede haber cambiado', $viejo);
+        self::assertStringContainsString('Rango de edad (calculado el ' . date('Y-m-d', strtotime('-2 years')) . ')', $viejo);
+
+        $db->exec("UPDATE clientes SET rango_de_edad_al = CURRENT_DATE - interval '11 months' WHERE id = {$id}");
+        self::assertStringNotContainsString('puede haber cambiado', $this->get("page=cliente&id={$id}")['cuerpo'], 'de hace menos de un anio');
     }
 }
