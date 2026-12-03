@@ -45,7 +45,7 @@ privacy-laws/
 ├── app/                          # static web app (index.html, privacy-laws.js, lib/, translations/, styles/)
 ├── scripts/                      # validate-csv.js, reorganize-by-country.js, cache-texts.php, check-links.js, record-changes.js
 ├── tests/                        # node:test suite (tests/e2e: browser tests)
-├── api.php  API.md               # read-only HTTP API
+├── api.php  api/  API.md         # read-only HTTP API (api.php + its pieces)
 ├── database_schema.sql  import_database.php
 └── package.json
 ```
@@ -101,7 +101,7 @@ npm test              # also fails if generated files are out of date
 URL parameters: `q` (text), `in` (`all|name|authority|requirements|penalties`), `region` (comma separated), `framework` (comma separated; all must apply), `year` (`2018-2024`, `2018-`, `-2010`), `language`, `country` (folder code), `source` (`verified,researched,curated`), `lang` (`eng|spa|fra|deu|por`).
 The interface language comes from `?lang=`, then the saved choice, then the browser language.
 
-To add a language, add its code to `LANGUAGES` and a full block to `TRANSLATIONS` in `app/translations/i18n.js`; `npm test` fails until every key is translated.
+To add a language, add its code to `LANGUAGES` and `BCP47` in `app/translations/languages.js`, copy a language folder in `app/translations/` (one file per group of texts: `ui`, `filters`, `results`, `compare`, `card`) and list it in `catalog.js`; `npm test` fails until every key is translated.
 
 ## Text cache (optional)
 

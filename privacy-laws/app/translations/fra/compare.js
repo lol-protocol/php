@@ -1,0 +1,22 @@
+// fra — compare strings of the interface.
+export default {
+  "compare.title": "Comparaison des lois",
+  "compare.criterion": "Critère",
+  "compare.scope": "Champ d'application",
+  "compare.applies_to": "S'applique à",
+  "compare.key_requirements": "Exigences clés",
+  "compare.data_categories": "Catégories de données",
+  "compare.retention_period": "Durée de conservation",
+  "compare.penalties_range": "Sanctions",
+  "compare.exemptions": "Exemptions",
+  "compare.deceased_data": "Personnes décédées",
+  "compare.research_exemption": "Recherche et archives",
+  "compare.genetic_data": "Données génétiques (ADN)",
+  "compare.frameworks": "Participe à",
+  "compare.frameworks_not": "Ne participe pas à",
+  "compare.needTwo": "Sélectionnez des lois d'au moins 2 pays différents pour les comparer.",
+  "compare.onlyDiff": "Afficher seulement les lignes qui diffèrent ({count})",
+  "compare.enactment_date": "Adoptée",
+  "compare.effective_date": "En vigueur",
+  "compare.jurisdiction": "Juridiction",
+};

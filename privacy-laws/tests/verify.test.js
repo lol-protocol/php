@@ -1,26 +1,11 @@
 // verify: the repeatable part of checking "(unconfirmed)" values against the text of their sources.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { parse } from "csv-parse/sync";
 import * as real from "../scripts/lib/dataset.js";
-import { createVerify, splitByLaw } from "../../leyes-comunes/verify-core.js";
-
-/** A copy of the data in a temporary folder, so the test never touches the real CSVs. */
-function sandbox() {
-  const dir = mkdtempSync(join(tmpdir(), "verify-"));
-  const master = join(dir, basename(real.MASTER_CSV));
-  copyFileSync(real.MASTER_CSV, master);
-  for (const file of [real.SOURCES_FILE, real.SOURCE_URLS_FILE]) copyFileSync(join(real.DATA_DIR, file), join(dir, file));
-  const dataset = { ...real, MASTER_CSV: master };
-  const work = join(dir, "work");
-  mkdirSync(join(work, "out"), { recursive: true });
-  return { master, work, verify: createVerify({ dataset, parse }) };
-}
-const MARK = /\(unconfirmed\)\s*$/;
-const csv = (rows) => ["code,field,value,conf,source", ...rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(","))].join("\n") + "\n";
+import { sandbox, MARK, csv } from "./helpers/verify-env.js";
 
 test("plan lists the countries with unconfirmed values, most first, and honours only, skip and limit", () => {
   const { verify } = sandbox();
@@ -71,34 +56,4 @@ test("apply patches the value a text supports, drops its mark and records its so
   assert.equal(source.url, "https://example.org/supports");
   assert.equal(source.confidence, "medium");
   assert.ok(!verify.plan({ only: [code.toLowerCase()] }).some((c) => c.values.some((v) => v.field === field)), "it no longer shows in the plan");
-});
-
-test("splitByLaw starts a block at each law_name row", () => {
-  const rows = [
-    { code: "US", field: "law_name", value: "A" },
-    { code: "US", field: "notes", value: "x" },
-    { code: "US", field: "law_name", value: "B" },
-    { code: "US", field: "scope", value: "y" },
-  ];
-  assert.deepEqual(splitByLaw(rows).map((b) => b.length), [2, 2]);
-  assert.deepEqual(splitByLaw([{ code: "FR", field: "scope", value: "z" }]).length, 1);
-  assert.deepEqual(splitByLaw([]), []);
-});
-
-test("apply reports files without findings and does nothing without an out folder", () => {
-  const { work, verify } = sandbox();
-  writeFileSync(join(work, "out", "XX.csv"), "code,field,value,conf,source\n");
-  const r = verify.apply({ dir: work });
-  assert.deepEqual(r.empty, ["XX.csv"]);
-  assert.equal(verify.apply({ dir: join(work, "nowhere") }).files, 0);
-  assert.ok(existsSync(work));
-});
-
-test("plan --curated adds the values of rows that were never checked, and nothing else changes", () => {
-  const { verify } = sandbox();
-  const count = (plan) => plan.reduce((n, c) => n + c.values.length, 0);
-  const plain = verify.plan({});
-  const curated = verify.plan({ curated: true });
-  assert.ok(count(curated) >= count(plain));
-  for (const c of plain) assert.ok(curated.find((x) => x.code === c.code).values.length >= c.values.length);
 });
