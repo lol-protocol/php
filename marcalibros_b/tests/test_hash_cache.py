@@ -13,15 +13,16 @@ GENERADOR = RAIZ / "generator"
 
 
 def _importados(modulo):
-    """Módulos locales (de generator/) que importa un módulo."""
-    arbol = ast.parse((GENERADOR / f"{modulo}.py").read_text(encoding="utf-8"))
+    """Módulos locales (de generator/) que importa un módulo o un paquete. Los imports relativos son internos
+    del paquete y no cuentan."""
     nombres = set()
-    for nodo in ast.walk(arbol):
-        if isinstance(nodo, ast.Import):
-            nombres |= {a.name.split(".")[0] for a in nodo.names}
-        elif isinstance(nodo, ast.ImportFrom) and nodo.module:
-            nombres.add(nodo.module.split(".")[0])
-    return {n for n in nombres if (GENERADOR / f"{n}.py").exists()}
+    for archivo in build.archivos_de_modulo(modulo):
+        for nodo in ast.walk(ast.parse(archivo.read_text(encoding="utf-8"))):
+            if isinstance(nodo, ast.Import):
+                nombres |= {a.name.split(".")[0] for a in nodo.names}
+            elif isinstance(nodo, ast.ImportFrom) and nodo.module and not nodo.level:
+                nombres.add(nodo.module.split(".")[0])
+    return {n for n in nombres - {modulo} if (GENERADOR / f"{n}.py").exists() or (GENERADOR / n / "__init__.py").exists()}
 
 
 def test_la_lista_cubre_todo_lo_que_build_importa():
@@ -48,11 +49,11 @@ def test_solo_los_modulos_de_render_cambian_el_hash(tmp_path, monkeypatch):
             f.write("\n# cambio sin efecto en las piezas\n")
     assert build.hash_generador() == base
     for propio in build.MODULOS_DE_RENDER:
-        ruta = tmp_path / "generator" / f"{propio}.py"
-        antes = ruta.read_text(encoding="utf-8")
-        ruta.write_text(antes + "\n# cambio\n", encoding="utf-8")
-        assert build.hash_generador() != base, propio
-        ruta.write_text(antes, encoding="utf-8")
+        for ruta in build.archivos_de_modulo(propio):  # cada archivo de un paquete cuenta
+            antes = ruta.read_text(encoding="utf-8")
+            ruta.write_text(antes + "\n# cambio\n", encoding="utf-8")
+            assert build.hash_generador() != base, ruta.relative_to(tmp_path)
+            ruta.write_text(antes, encoding="utf-8")
 
 
 def test_la_clave_de_cache_del_workflow_cubre_lo_que_dibuja_las_piezas():
@@ -62,7 +63,8 @@ def test_la_clave_de_cache_del_workflow_cubre_lo_que_dibuja_las_piezas():
     import re
     flujo = (RAIZ.parent / ".github" / "workflows" / "marcalibros-b.yml").read_text(encoding="utf-8")
     clave = re.search(r"hashFiles\((.*?)\) \}\}", flujo).group(1)
-    faltan = [m for m in build.MODULOS_DE_RENDER if f"marcalibros_b/generator/{m}.py" not in clave]
+    faltan = [m for m in build.MODULOS_DE_RENDER
+              if f"marcalibros_b/generator/{m}.py" not in clave and f"marcalibros_b/generator/{m}/**/*.py" not in clave]
     assert not faltan, f"faltan en la clave de caché de marcalibros-b.yml: {faltan}"
     for extension in sorted({f.suffix for f in (GENERADOR / "fuentes").glob("*") if f.suffix in (".ttf", ".otf")}):
         assert f"fuentes/*{extension}" in clave, f"la clave no cubre las fuentes {extension}"

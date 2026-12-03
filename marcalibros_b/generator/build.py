@@ -367,17 +367,25 @@ def copiar_muestras(generados, rutas, por_movimiento=3):
 # Módulos que dibujan las piezas. Los demás (editor, modelo, marca, revisión, Gutenberg) no cambian el
 # catálogo: tocarlos no debe invalidar la caché de las 2000 piezas. tests/test_incremental.py comprueba
 # que esta lista cubre todo lo que build.py importa.
-MODULOS_DE_RENDER = ("build", "color", "movimientos", "movimientos4", "muestreo", "plantillas", "qa", "regiones", "render_raster", "render_svg", "scene", "texto")
+MODULOS_DE_RENDER = ("build", "color", "muestreo", "plantillas", "qa", "regiones", "render_raster", "render_svg", "scene", "texto")
+
+
+def archivos_de_modulo(modulo):
+    """Los .py de un módulo de render: su archivo o, si es un paquete (plantillas/), todos los suyos."""
+    base = RAIZ / "generator"
+    if (base / f"{modulo}.py").exists():
+        return [base / f"{modulo}.py"]
+    return sorted(p for p in (base / modulo).rglob("*.py") if "__pycache__" not in p.parts)
 
 
 def hash_generador():
     """Hash del código que dibuja las piezas, su fuente y los catálogos que lo parametrizan."""
     h = hashlib.sha256()
-    for ruta in ([RAIZ / "generator" / f"{m}.py" for m in MODULOS_DE_RENDER]
+    for ruta in ([f for m in MODULOS_DE_RENDER for f in archivos_de_modulo(m)]
                  + sorted((RAIZ / "generator" / "fuentes").glob("*.[to]tf"))
                  + [CATALOGO / "animos.yaml", CATALOGO / "motivos.yaml", CATALOGO / "frases.yaml",
                     CATALOGO / "escrituras.yaml", CATALOGO / "regiones.yaml"]):
-        h.update(ruta.name.encode() + b"\0" + ruta.read_bytes() + b"\0")
+        h.update(ruta.relative_to(RAIZ).as_posix().encode() + b"\0" + ruta.read_bytes() + b"\0")
     return h.hexdigest()
 
 
