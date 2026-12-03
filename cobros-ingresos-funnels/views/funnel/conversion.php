@@ -134,6 +134,7 @@ $usd = static fn (?float $monto): string => $monto === null ? '—' : Config::di
 ?>
 <div class="panel">
     <h2>Ingresos por canal de adquisición</h2>
+    <p class="subtitulo"><a href="<?= e(url_con_parametro('page', 'funnel-csv')) ?>">Exportar CSV</a> · estos ingresos por canal, con el período elegido</p>
     <p class="subtitulo">Lo que ya cobraron los clientes que llegaron en el período, por el canal por el que llegaron: pagos menos notas de crédito, en USD, <strong>hasta hoy</strong>. No es lo cobrado dentro del período sino lo que vale esa cohorte. «Por visitante» reparte ese cobrado entre todos los que visitaron, hayan comprado o no; los visitantes y los clientes de cada canal son los de la tabla de conversión.</p>
     <div class="table-wrap">
         <table>

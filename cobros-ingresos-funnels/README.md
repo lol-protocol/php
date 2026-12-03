@@ -79,6 +79,11 @@ Pequeño sistema en PHP (sin framework) para analizar:
   así que una base grande no agota la memoria de PHP. Llevan datos personales (nombre y
   email de los clientes): valen las mismas precauciones de acceso que el resto de la app
   (ver «Antes de exponerlo»), y se mandan con `Cache-Control: no-store`.
+  El **Funnel** exporta sus **ingresos por canal** (`?page=funnel-csv`: una fila por canal y «Todos los canales» al
+  final, con el período elegido; el LTV y lo cobrado por visitante quedan vacíos si no hay con quién calcularlos) y las
+  **Cohortes** su conversión acumulada (`?page=cohortes-csv`: conteos, no porcentajes, con el mes en ISO y cuántos meses
+  lleva cerrada cada cohorte). Los encabezados no empiezan con `+` ni con `=`: `EscritorCsv` le antepone un apóstrofe a lo
+  que parece una fórmula. **Clientes no se exporta a propósito**: sería sacar nombre y email de todos los clientes del panel.
   El **Flujo de caja** también se exporta (`?page=flujo-csv`): las filas de la pantalla con el
   horizonte y el supuesto elegidos (el cobro esperado como «Ya vencido», «Más adelante» o el mes
   `AAAA-MM`, y el saldo como número en dólares). No lleva fila de totales: los clientes de una fila se repiten en
