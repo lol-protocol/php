@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Avisos;
 use App\ClienteMenorDeEdad;
+use App\Database;
 use App\EnvioUnico;
 use App\MayoriaDeEdad;
 use App\Paginacion;
