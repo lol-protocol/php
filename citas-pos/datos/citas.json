@@ -16,6 +16,7 @@
       "etiquetas": null,
       "estado": "sin-verificar",
       "por_comprobar": [
+        "Variantes halladas el 2026-11-30 en la Rima XXI (sin fijar aún una edición base): la edición de 1885 en es.wikisource.org dice «¿Qué es poesía? dices mientras clavas / En mi pupila tu pupila azul; / ¿Qué es poesía? ¿Y tú me lo preguntas? / Poesía... eres tú.» (con la errata «proguntas» en la transcripción); la de 1925 en es.wikisource.org y los escaneos de 1891 y 1897 en archive.org (rimas01bcgoog y rimas00bcgoog) terminan «¡Poesía... eres tú!»; un texto sin escaneo, fechado «1871» en archive.org (gustavoadolfobecquerrimas), escribe «—¿Qué es poesía?, dices, mientras clavas» y «¡Qué es poesía! ¿Y tú me lo preguntas?». Hay que elegir la edición base, copiar su puntuación de un escaneo y que una segunda fuente de otro sitio la confirme.",
         "El texto exacto de los primeros versos y su puntuación: hay variantes entre ediciones.",
         "Una edición de dominio público como base (las Rimas se publicaron tras su muerte).",
         "Cuántos versos entran en la cita (debe quedar entre 6 y 20 palabras)."
