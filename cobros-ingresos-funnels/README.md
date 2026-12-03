@@ -479,6 +479,9 @@ cambia:
   «Rango de edad (calculado el AAAA-MM-DD)» y, si es de hace más de un año, que puede haber cambiado. No se
   recalcula: en «18-24» hay gente de 18 a 24 y no se sabe cuándo cambia de tramo, y guardar el año de
   nacimiento volvería a ser un dato personal.
+  Si alguien sabe que el tramo ya no es el de hoy, lo corrige en la ficha, con «Corregir rango de edad»: elige
+  entre los tramos de adulto (nunca «Menor de 18»), no se pide la fecha de nacimiento, el tramo pasa a ser «calculado
+  hoy» y la auditoría anota «rango de edad 25-34 -> 35-44» sin ningún dato personal. Un cliente anonimizado no se edita.
 - **La fecha se borra y no se recupera**, pero los respaldos hechos antes de la `021` (`bin/respaldar.php`)
   todavía la tienen: si la idea es dejar de guardarla, hay que depurarlos según la retención que se
   quiera.

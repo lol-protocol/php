@@ -66,6 +66,7 @@ $paginas = [
     'clientes' => fn () => (new ClientesController())->index(),
     'cliente-nuevo' => fn () => (new ClientesController())->nuevo(),
     'cliente' => fn () => (new ClientesController())->ficha(),
+    'cliente-rango' => fn () => (new ClientesController())->corregirRango(),
     'cliente-anonimizar' => fn () => (new ClientesController())->anonimizar(),
     'cliente-deshacer-anonimizacion' => fn () => (new ClientesController())->deshacerAnonimizacion(),
     'tasas' => fn () => (new HistorialDeTasasController())->index(),

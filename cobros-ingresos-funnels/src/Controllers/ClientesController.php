@@ -11,6 +11,7 @@ use App\EnvioUnico;
 use App\MayoriaDeEdad;
 use App\Paginacion;
 use App\Peticion;
+use App\RangoEdad;
 use App\Repositories\AnonimizacionRepository;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
@@ -157,6 +158,52 @@ final class ClientesController
             'error' => $error,
             'activePage' => 'clientes',
             'titulo' => 'Anonimizar cliente',
+        ]);
+    }
+
+    /**
+     * Corregir a mano el rango de edad de un cliente (migracion 023): el tramo no envejece solo y nada permitia cambiarlo. Se elige entre los
+     * tramos de un adulto; no se pide la fecha de nacimiento. La auditoria dice el tramo de antes y el de despues, sin datos personales.
+     */
+    public function corregirRango(): void
+    {
+        $id = Peticion::id();
+        $cliente = (new ClienteRepository())->porId($id);
+        if (Peticion::abortarSiNoExiste($cliente, 'Cliente no encontrado.')) {
+            return;
+        }
+        if ($cliente['anonimizado_en'] !== null) {
+            Peticion::redirigir('?page=cliente&id=' . $id);
+        }
+
+        $error = null;
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $rango = (string) ($_POST['rango_de_edad'] ?? '');
+            if (!in_array($rango, RangoEdad::ADULTOS, true)) {
+                $error = 'Elegí uno de los rangos de edad de la lista.';
+            } else {
+                $cambio = Database::transaccion(static function () use ($id, $rango): ?string {
+                    $antes = (new ClienteRepository())->corregirRango($id, $rango);
+                    if ($antes !== null) {
+                        AuditoriaRepository::auditar('editar', 'cliente', $id, sprintf('Cliente #%d: rango de edad %s -> %s', $id, $antes, $rango));
+                    }
+
+                    return $antes;
+                });
+                if ($cambio === null) {
+                    $error = 'El cliente ya no se puede editar (se anonimizó mientras tanto).';
+                } else {
+                    Peticion::redirigir('?page=cliente&id=' . $id . '&rango=' . $id);
+                }
+            }
+        }
+
+        View::render('clientes/rango', [
+            'cliente' => $cliente,
+            'rangos' => RangoEdad::ADULTOS,
+            'error' => $error,
+            'activePage' => 'clientes',
+            'titulo' => 'Corregir rango de edad',
         ]);
     }
 
