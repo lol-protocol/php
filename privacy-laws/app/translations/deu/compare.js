@@ -1,0 +1,22 @@
+// deu — compare strings of the interface.
+export default {
+  "compare.title": "Gesetzesvergleich",
+  "compare.criterion": "Kriterium",
+  "compare.scope": "Anwendungsbereich",
+  "compare.applies_to": "Gilt für",
+  "compare.key_requirements": "Wesentliche Anforderungen",
+  "compare.data_categories": "Datenkategorien",
+  "compare.retention_period": "Aufbewahrungsfrist",
+  "compare.penalties_range": "Sanktionen",
+  "compare.exemptions": "Ausnahmen",
+  "compare.deceased_data": "Verstorbene Personen",
+  "compare.research_exemption": "Forschung und Archive",
+  "compare.genetic_data": "Genetische Daten (DNA)",
+  "compare.frameworks": "Beteiligt an",
+  "compare.frameworks_not": "Nicht beteiligt an",
+  "compare.needTwo": "Wählen Sie Gesetze aus mindestens 2 verschiedenen Ländern zum Vergleichen aus.",
+  "compare.onlyDiff": "Nur abweichende Zeilen zeigen ({count})",
+  "compare.enactment_date": "Erlassen",
+  "compare.effective_date": "In Kraft",
+  "compare.jurisdiction": "Zuständigkeit",
+};

@@ -88,3 +88,12 @@ no cambia.
 ## Las fuentes: `source_urls.csv` y `field_sources.csv`
 
 Cada URL de referencia vive una sola vez en `source_urls.csv` (`source_id,url`), y `field_sources.csv` (`country_code,law_name,field,source_id,confidence,checked`) apunta a ella. El `source_id` son los primeros 10 dígitos hexadecimales del SHA-1 de la URL: dos personas que añaden fuentes a la vez no eligen nunca el mismo id para URL distintas (no hay contador que choque al fusionar), y un enlace muerto se arregla en una fila. En memoria una fuente sigue teniendo `url`: `loadSources()` y `writeSources()` de `dataset-core.js` traducen entre los dos archivos, y la validación falla si un id no es el de su URL, si una URL está dos veces o si nadie la usa. Los módulos PHP (`cache-texts-core.php`, `importador-core.php`, `database-check-core.php`) resuelven el id con `source_urls.csv`.
+
+## Tamaño y estructura del código
+
+Los archivos de código se mantienen en unas 100 líneas o menos. Cada `*-core.js` / `*-core.php` de esta carpeta es
+un punto de entrada chico que reúne lo que vive en su carpeta (`dataset/`, `verify/`, `check-links/`,
+`apply-research/`, `record-changes/`, `importer-tests/`, `cache-texts/`, `html-to-text/`, `database-check/` e
+`importador/`, esta última con traits de PHP). Quien lo usa sigue importando el mismo archivo de siempre. Las pruebas
+se parten por tema, con lo que comparten en `tests/helpers/`; los archivos que deben ser idénticos en los dos módulos
+están en la lista de `comprobar-copias.js`.

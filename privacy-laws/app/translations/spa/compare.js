@@ -1,0 +1,22 @@
+// spa — compare strings of the interface.
+export default {
+  "compare.title": "Comparación de leyes",
+  "compare.criterion": "Criterio",
+  "compare.scope": "Ámbito",
+  "compare.applies_to": "Se aplica a",
+  "compare.key_requirements": "Requisitos clave",
+  "compare.data_categories": "Categorías de datos",
+  "compare.retention_period": "Plazo de conservación",
+  "compare.penalties_range": "Sanciones",
+  "compare.exemptions": "Exenciones",
+  "compare.deceased_data": "Personas fallecidas",
+  "compare.research_exemption": "Investigación y archivos",
+  "compare.genetic_data": "Datos genéticos (ADN)",
+  "compare.frameworks": "Participa en",
+  "compare.frameworks_not": "No participa en",
+  "compare.needTwo": "Selecciona leyes de al menos 2 países distintos para compararlas.",
+  "compare.onlyDiff": "Mostrar solo las filas que difieren ({count})",
+  "compare.enactment_date": "Promulgada",
+  "compare.effective_date": "En vigor",
+  "compare.jurisdiction": "Jurisdicción",
+};

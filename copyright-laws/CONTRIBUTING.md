@@ -32,7 +32,7 @@ Use `-- --since=origin/master` to compare with another revision. A renamed law k
 ## 4. Validate, build, test
 
 ```bash
-npm run validate         # strict checks; warnings are things to review, not blockers
+npm run validate         # strict checks; warnings are things to review, not blockers (e.g. a row with confidence high that still has an "(unconfirmed)" field)
 npm run build            # regenerates jurisdictions/{tld}/ and jurisdictions/index.json
 npm test
 npm run test:e2e         # needs Playwright's Chromium (see the README)
@@ -53,6 +53,7 @@ A 401, 403, 429, a 5xx that persists, a timeout or a redirect loop is only a war
 
 ## What not to do
 
+- Keep code files at about 100 lines or fewer. Big modules are split into a folder next to a one-line barrel (`export * from`) that keeps the imports stable (`app/lib/view.js` and `view/`, `scripts/lib/dataset.js` and `dataset/`, `api.php` and `api/`). Tests are split by topic, with what they share in `tests/helpers/`. Files that must stay identical in both modules are listed in `leyes-comunes/comprobar-copias.js`: if you add one, add it there.
 - Do not edit `jurisdictions/{tld}/*` or `jurisdictions/index.json` by hand: the next build overwrites them.
 - Do not copy code between this module and `privacy-laws/`: they are independent on purpose.
 - Do not mark rows `verified` from search results or summaries.
