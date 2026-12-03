@@ -61,6 +61,9 @@ export const COPIAS = [
   "tests/helpers/names/undefined-names.js",
   "tests/importer.test.js",
   "tests/verify.test.js",
+  "tests/cache-texts-run.test.js",
+  "tests/verify-2.test.js",
+  "tests/helpers/verify-env.js",
   "scripts/verify.js",
   "tests/fixtures/law-page.html",
 ];
