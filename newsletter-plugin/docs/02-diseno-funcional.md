@@ -55,7 +55,7 @@ Almacenamiento propio por integración, en un PostgreSQL propio del plugin, que 
 - `subscriptions(user_id, status, zona_horaria, opt_in_at, baja_at)`: `status` toma `pendiente_de_confirmar`, `activa`, `baja` o `correo_invalido` (rebote definitivo, decidido el 2-dic-2026), y `opt_in_at` es el momento de la confirmación (doble confirmación, docs/01, §4) **[PROPUESTA]**
 - `profile_snapshot(user_id, calculado_at, perfil, señales)`
 - `queue_item(id, user_id, ref_contenido, creado_at, estado)`
-- `send_log(user_id, ventana_id, enviado_at, estado)`, con clave única (user_id, ventana_id)
+- `send_log(user_id, ventana_id, enviado_at, estado)`, con clave única (user_id, ventana_id). `ventana_id` es la fecha UTC de inicio de la ventana en Conce y el mes (`2027-01`) en POS (decidido el 2-dic-2026)
 - `sensitive_event(id, ref_registro, campo, tipo_cambio, clasificacion, detectado_at, estado_titular, estado_afectada, notificado_titular_at, notificado_afectada_at, intentos_titular, intentos_afectada)`, solo en Conce: un estado por destinatario, en la misma fila (decidido el 26-nov-2026). `estado_titular` y `estado_afectada` toman `pendiente`, `enviado`, `omitido` (el destinatario apagó los avisos o no existe) o `error` (tras 3 intentos fallidos, contados en `intentos_*`) **[PROPUESTA]**
 - `preferencias_aviso(user_id, avisos_sensibles, actualizado_at)`, solo en Conce **[PROPUESTA]**: guarda si cada destinatario (titular o persona afectada con cuenta) apagó los avisos sensibles (decidido el 25-nov-2026; la tabla es una propuesta)
 
