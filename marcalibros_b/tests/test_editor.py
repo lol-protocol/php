@@ -10,6 +10,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "generator"))
 import almacen  # noqa: E402
 import editor  # noqa: E402
+from editor import subidas  # noqa: E402
 import modelo  # noqa: E402
 from qa import MIN_CONTRASTE_TEXTO  # noqa: E402
 
@@ -60,7 +61,7 @@ def test_limites_de_bytes_pixeles_y_tamano_minimo(monkeypatch):
         editor.recodificar(_bytes(Image.new("L", (6000, 5000)), "PNG"))  # 30 MP, pesa poco
     with pytest.raises(editor.ErrorEditor, match="pequeña"):
         editor.recodificar(_bytes(_foto(tam=(40, 300)), "PNG"))
-    monkeypatch.setattr(editor, "MAX_BYTES", 1000)
+    monkeypatch.setattr(subidas, "MAX_BYTES", 1000)
     with pytest.raises(editor.ErrorEditor, match="pesa"):
         editor.recodificar(_bytes(_foto(), "JPEG"))
 
@@ -84,7 +85,7 @@ def test_almacen_ids_aleatorios_cuotas_y_propiedad(tmp_path, monkeypatch):
             a.ruta(mal, "u1")
     with pytest.raises(editor.ErrorEditor):
         a.ruta(i1, "")  # sin usuario no hay lectura
-    monkeypatch.setattr(editor, "CUOTA_IMAGENES", 2)
+    monkeypatch.setattr(subidas, "CUOTA_IMAGENES", 2)
     with pytest.raises(editor.ErrorEditor, match="máximo"):
         a.guardar("u1", datos)
     a.guardar("u2", datos)  # la cuota es por usuario
@@ -95,7 +96,7 @@ def test_almacen_ids_aleatorios_cuotas_y_propiedad(tmp_path, monkeypatch):
 
 def test_cuota_de_bytes(tmp_path, monkeypatch):
     a = editor.AlmacenSubidas(tmp_path)
-    monkeypatch.setattr(editor, "CUOTA_BYTES", 10)
+    monkeypatch.setattr(subidas, "CUOTA_BYTES", 10)
     with pytest.raises(editor.ErrorEditor, match="espacio"):
         a.guardar("u1", _bytes(_foto(), "JPEG"))
 
@@ -184,7 +185,7 @@ def test_recorte_se_mide_sobre_la_imagen_guardada(tmp_path):
 def test_subidas_concurrentes_respetan_la_cuota(tmp_path, monkeypatch):
     from concurrent.futures import ThreadPoolExecutor
     a = editor.AlmacenSubidas(tmp_path)
-    monkeypatch.setattr(editor, "CUOTA_IMAGENES", 3)
+    monkeypatch.setattr(subidas, "CUOTA_IMAGENES", 3)
     datos = _bytes(_foto(), "JPEG")
 
     def subir(_):
@@ -202,7 +203,7 @@ def test_la_cuota_aguanta_sin_flock_ni_msvcrt(tmp_path, monkeypatch):
     from concurrent.futures import ThreadPoolExecutor
     monkeypatch.setattr(almacen, "fcntl", None)
     monkeypatch.setattr(almacen, "msvcrt", None)
-    monkeypatch.setattr(editor, "CUOTA_IMAGENES", 3)
+    monkeypatch.setattr(subidas, "CUOTA_IMAGENES", 3)
     a = editor.AlmacenSubidas(tmp_path)
     datos = _bytes(_foto(), "JPEG")
 
