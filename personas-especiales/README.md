@@ -27,7 +27,7 @@ integración con `url-routing` espera a que se fusione #611.
 
 | Pieza | Qué hace |
 |---|---|
-| `src/Exclusion.php` | La solicitud, inmutable. Transiciones: `solicitar` → `verificar` (activa) o `rechazar`; `activa` → `revocar`. Entradas inválidas lanzan `InvalidArgumentException`; transiciones no permitidas, `DomainException`. |
+| `src/Exclusion.php` | La solicitud, inmutable. Transiciones: `solicitar` → `verificar` (activa) o `rechazar`; `activa` → `revocar`. Cada estado lleva lo que le corresponde: `pendiente`, nada; `activa` y `revocada`, la **prueba** con la que se verificó a quien pide; `rechazada`, la **razón** del rechazo (y no una prueba). Entradas inválidas lanzan `InvalidArgumentException`; transiciones no permitidas, `DomainException`. |
 | `src/Estado.php` | `pendiente`, `activa`, `rechazada`, `revocada`. |
 | `src/Solicitante.php` | `persona`, `familiar_fallecido`, `apoderado`. |
 | `src/Motivo.php` | `privacidad_personal`, `seguridad`, `asociacion_con_familiar`, `otro`. Lista cerrada, **sin texto libre**: lo elige quien pide, y ninguno nombra una religión, un origen ni una organización. |
@@ -41,8 +41,8 @@ integración con `url-routing` espera a que se fusione #611.
 | `src/AuditoriaPdo.php`, `src/AuditoriaEnMemoria.php` | Las dos implementaciones de la auditoría. |
 | `src/Texto.php` | Valida los textos que entran (ids, actor, prueba): rechaza UTF-8 inválido, caracteres de control (un NUL, un salto de línea dentro de un id) y lo vacío o demasiado largo, antes de escribir nada. La prueba y la razón de un rechazo admiten varias líneas. |
 | `src/Fila.php` | Lectura comprobada de lo que devuelve la base: un tipo inesperado falla con un error claro en vez de convertirse en `""`. |
-| `src/Migrador.php`, `bin/migrar.php` | Aplican en orden las migraciones que faltan, cada una en su transacción, con un candado asesor de PostgreSQL para que dos instancias no choquen. `bin/migrar.php` sale con 0 (sin errores, haya o no pendientes), 1 (falló la conexión o una migración: un mensaje de una línea, sin traza) o 2 (falta `PE_DSN`). |
-| `database/migraciones/` | `001_exclusion.sql`: tabla `exclusion`, con `CHECK` de longitudes, estados y motivos, y de que una activa tenga prueba. `002_exclusion_evento.sql`: la auditoría. |
+| `src/Migrador.php`, `bin/migrar.php` | Aplican en orden las migraciones que faltan, cada una en su transacción, con un candado asesor de PostgreSQL para que dos instancias no choquen, y anotan la suma SHA-256 de cada una: si el archivo de una ya aplicada cambia, se detienen antes de aplicar nada. `bin/migrar.php` sale con 0 (sin errores, haya o no pendientes), 1 (falló la conexión o una migración: un mensaje de una línea, sin traza) o 2 (falta `PE_DSN`). |
+| `database/migraciones/` | `001_exclusion.sql`: tabla `exclusion`, con `CHECK` de longitudes, estados y motivos, y de que una activa tenga prueba. `002_exclusion_evento.sql`: la auditoría. `003_razon_del_rechazo.sql`: la razón de un rechazo en su propia columna, y un `CHECK` que exige a cada estado lo que le corresponde. |
 
 ### Respuesta uniforme
 
@@ -53,12 +53,18 @@ motivo, para que la respuesta no revele que existe un registro.
 ### Alcance
 
 - Solo la persona excluida queda fuera de las listas, las conexiones y las exportaciones.
-- **Parientes (decisión de la persona a cargo, 2026-11-20):** en la ficha de un pariente, la persona
-  excluida se muestra con el mismo marcador que `url-routing` usa para una persona viva
-  («Persona viva»), sin nombre ni datos. Así es indistinguible de una persona viva oculta por
-  privacidad y no revela que existe una exclusión. Esto se implementa en la integración con
-  `url-routing` (espera a #611); este módulo hoy solo dice si una persona es visible.
+- **Parientes (decisión de la persona a cargo, 2026-12-02, que reemplaza la del 2026-11-20):** la
+  persona excluida se muestra como ya muestra `url-routing` a una persona oculta, sin nombre ni datos:
+  «Persona viva» si se presume viva y, si no, «Persona privada». No se agrega un marcador nuevo, y una
+  excluida fallecida no se distingue de una persona solo privada o retirada por un pedido de retiro.
+  Esto lo implementa la integración con `url-routing`, que **todavía no existe**: este módulo hoy
+  solo dice si una persona es visible. El análisis y el plan están en
+  [`docs/INTEGRACION.md`](docs/INTEGRACION.md).
 - Una exclusión pendiente o rechazada no excluye. Una revocada vuelve a verse.
+- **Pendientes (decisión de la persona a cargo, 2026-12-02):** mientras una solicitud espera su
+  verificación, la persona sigue siendo visible; solo oculta lo verificado. Así nadie puede ocultar a un
+  tercero con una solicitud falsa antes de que se compruebe quién pide. El costo, aceptado: quien pide
+  protección queda expuesto hasta que se la verifica, así que conviene que la verificación sea rápida.
 
 ### Coincidencia por apellido: solo para revisión
 
@@ -99,6 +105,21 @@ personales.
   PostgreSQL (`Migrador::CLAVE_CANDADO`), la segunda espera y luego no encuentra nada pendiente.
   El candado se libera al terminar, también si una migración falla, y si la conexión se cae.
 
+### Autorización: es de quien usa el módulo
+
+Este módulo **no autentica ni autoriza**. `Gestion` acepta cualquier `actor` para verificar, rechazar o
+revocar, y solo **registra** quién actuó: confía en que quien lo llama ya comprobó que esa persona puede
+hacerlo. Quien lo integre (hoy, nadie: la integración con `url-routing` espera a #611) debe decidir y
+comprobar:
+
+- quién puede **verificar o rechazar** (un revisor, nunca quien pide);
+- quién puede **revocar** (la propia persona o un familiar, y cómo se comprueba);
+- que quien dice ser quien pide, lo es (la pregunta 33 de `PREGUNTAS-PARA-ABOGADO.md`).
+
+Sin esas comprobaciones, cualquiera que pueda llamar a `Gestion` podría revocar una exclusión ajena.
+(Decisión de la persona a cargo, 2026-12-02: se documenta, no se agrega una política de permisos mientras
+no existan los roles reales de la plataforma.)
+
 ### El motivo es una lista cerrada
 
 Un campo de texto libre invitaría a escribir justo lo que el módulo no debe guardar («es
@@ -112,11 +133,14 @@ Esta lista la decidió la persona a cargo el 2026-11-20 (se dejan los cuatro mot
 
 - Conectar la coincidencia con el registro: hoy `Exclusion` guarda el id de la persona, no su
   apellido, y el apellido lo tiene la plataforma. Quien consulte pasa los apellidos de las excluidas.
-- Mostrar el marcador de `url-routing` donde aparece una persona excluida (ver «Alcance»).
+- Integrar la exclusión en la privacidad de `url-routing` (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)): es una
+  causa más de ocultamiento en SQL, junto a «viva», «privada» y «retirada», y se solapa con el pedido de retiro.
 - Quién puede pedir la exclusión y cómo se verifica: hoy se asumen la persona viva, un familiar
   directo de una persona fallecida y un apoderado con prueba. Está sin decidir; la pregunta 33 de
   [`PREGUNTAS-PARA-ABOGADO.md`](../PREGUNTAS-PARA-ABOGADO.md) lo recoge.
 - Guardar las pruebas de forma segura, y el contacto del solicitante.
+- La razón de un rechazo es un texto libre que escribe quien revisa, con el mismo riesgo que tenía el
+  motivo: podría traer un dato sensible. Hoy solo se validan su forma y su largo.
 
 ## Pruebas
 

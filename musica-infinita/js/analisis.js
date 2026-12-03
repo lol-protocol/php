@@ -87,10 +87,19 @@
     return pista + ':' + canal;
   }
 
+  // Límites del análisis: un MIDI dañado puede traer una nota de medio millón de pulsos (80 horas), y el
+  // análisis de acordes recorre un tramo por cada pulso. Se mira hasta el pulso 20 000 (unas 3 horas a
+  // 100 bpm) y una nota no pasa de 64 pulsos (16 compases: la melodía se cuantiza a 8 como mucho).
+  const MAX_PULSOS = 20000;
+  const MAX_DURACION = 64;
+
   function notasTonales(midi) {
-    return midi.notas.filter(function (n) {
-      return n.canal !== CANAL_BATERIA;
-    });
+    const out = [];
+    for (const n of midi.notas) {
+      if (n.canal === CANAL_BATERIA || !(n.inicioPulso < MAX_PULSOS)) continue;
+      out.push(n.durPulsos > MAX_DURACION ? Object.assign({}, n, { durPulsos: MAX_DURACION }) : n);
+    }
+    return out;
   }
 
   /** Las notas tonales agrupadas por pista y canal: Map clave -> {clave, pista, canal, notas}. */
@@ -161,7 +170,8 @@
       return { nota: n.nota, dur: n.durPulsos };
     }), { final: bajoEn(tonales, 'ultimo'), inicial: bajoEn(tonales, 'primero') });
     const compas = midi.compases[0] || { num: 4, den: 4 };
-    const pulsosCompas = (compas.num * 4) / compas.den;
+    let pulsosCompas = (compas.num * 4) / compas.den;
+    if (!(pulsosCompas >= 0.5 && pulsosCompas <= 16)) pulsosCompas = 4; // por si llega un análisis con un compás absurdo
     const bpm = Math.round(60e6 / midi.tempos[0].uspq);
 
     // Grupos por pista y canal; el más melódico da la melodía, salvo que la persona haya elegido otro.

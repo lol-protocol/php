@@ -26,7 +26,7 @@ El piloto de 3 idiomas, la cobertura de los 30 y el registro los propuso Claude 
 | Fase | Qué se entrega | Estado |
 |---|---|---|
 | 0. Decisiones | Las de arriba | Hecha |
-| 1. Corpus | Las 6 fichas del piloto (6 citas en `spa`), cada una con la ficha de [`CRITERIOS.md`](CRITERIOS.md) y su estado de verificación | **En curso, bloqueada por la red.** Las 6 candidatas están en [`datos/citas.json`](datos/citas.json) con su autor, obra y qué falta comprobar, y un validador impide darlas por verificadas sin dos fuentes. **Ninguna tiene texto**: desde el entorno de la sesión no se pudo abrir ninguna edición de dominio público. Ver «Para desbloquear la verificación» |
+| 1. Corpus | Las 6 fichas del piloto (6 citas en `spa`), cada una con la ficha de [`CRITERIOS.md`](CRITERIOS.md) y su estado de verificación | **En curso, bloqueada por las fuentes.** Las 6 candidatas están en [`datos/citas.json`](datos/citas.json) con su autor, obra y qué falta comprobar, y un validador impide darlas por verificadas sin dos fuentes. **Ninguna tiene texto**: falta fijar la edición base de cada una y una segunda fuente de otro sitio (Cervantes Virtual bloquea a los clientes automáticos). Ver «Para desbloquear la verificación» |
 | 2. Paleta y datos | La paleta de las 17 categorías (con variante para daltonismo) y `datos/citas.json` con un esquema que usa códigos de 3 letras | **Paleta hecha, provisional**: [`datos/paleta.json`](datos/paleta.json), su comprobador y un [prototipo web](prototipo/index.html). [`datos/citas.json`](datos/citas.json) existe con las 6 candidatas, aún sin texto. Falta probar la paleta con personas |
 | 3. Traducciones y etiquetas | Etiquetas de categoría de las citas en `spa`; traducciones a otros idiomas solo como borrador interno | Pendiente. Una persona que hable el idioma revisa y firma cada idioma en [`revisiones.csv`](revisiones.csv). **Con solo `spa` revisable, esta fase se limita a ese idioma** hasta que haya revisores de otros. Para `spa` **ya hay una guía de revisión**: [`GUIA-REVISION.md`](GUIA-REVISION.md); para cada otro idioma hará falta una como la de `marketing/idiomas/GUIA-REVISION.md` |
 | 4. Render | Un script PHP sin dependencias que genera la pieza del sitio y el texto HTML del correo, con `--comprobar` | **Hecha en lo que no depende de las citas**: [`bin/render.php`](bin/render.php) genera [`salida/`](salida/) (hoja del sitio y, por frase, un fragmento de correo y otro de sitio) y no publica ninguna cita sin texto verificado y revisión `correcta` de su texto y sus etiquetas. También genera el juego «Adivina la categoría» (fragmento, hoja, script y una página de demostración): sin JavaScript sale coloreado y explicado; con JavaScript se descubre palabra a palabra. Hoy genera solo las frases de prueba. Falta probar el correo en clientes reales y el juego con un lector de pantalla y en más navegadores (en Chromium ya lo prueba la CI) y adaptarlo a la herramienta de correo cuando exista |
@@ -36,11 +36,18 @@ La fase 1 no necesita código, y es la que más valor tiene y más riesgo quita.
 
 ### Para desbloquear la verificación
 
-Verificar una cita exige leerla en una edición de dominio público y contrastarla con una segunda fuente. El entorno de la nube donde se trabajó **no llega a esos sitios**: la política de red rechaza `es.wikisource.org`, `www.gutenberg.org`, `www.cervantesvirtual.com`, `en.wikipedia.org` y `human.libretexts.org` (con `curl` y con la herramienta de lectura web). La búsqueda web sí responde, pero solo da resúmenes con enlaces, no el texto.
+Verificar una cita exige leerla en una edición de dominio público y contrastarla con una segunda fuente **de otro sitio** (el dominio principal cuenta: dos ediciones de Wikisource son una sola fuente).
+
+**Lo que se comprobó en noviembre de 2026**, desde el entorno de la nube, con `curl` (la herramienta de lectura web y sus agentes seguían sin resolver los dominios):
+
+- `es.wikisource.org` responde, pero limita las peticiones (429 con `retry-after`): hay que ir de una en una y con pausas. La API `action=parse` devuelve el texto de una página transcrita.
+- `archive.org` responde: `advancedsearch.php` encuentra escaneos de ediciones antiguas y `/download/<id>/<id>_djvu.txt` da su OCR (ruidoso: hay que cotejarlo, no copiarlo).
+- `www.cervantesvirtual.com` pone un desafío de Cloudflare (403) a los clientes automáticos: no se esquiva, así que no sirve como fuente desde aquí. `www.gutenberg.org` dio 503 y `bne.es`, 403.
+- **Las ediciones difieren, y eso decide la cita.** La Rima XXI de Bécquer, por ejemplo, termina «Poesía... eres tú.» en la edición de 1885 de Wikisource y «¡Poesía... eres tú!» en la de 1925 y en el escaneo de 1897 (`rimas00bcgoog`, en `archive.org`); las dos transcripciones de Wikisource además tienen erratas evidentes. Antes de rellenar una ficha hay que fijar **una edición base** y copiar su puntuación, y que la segunda fuente la confirme; si coincide solo en las palabras, la ficha lo dice en `por_comprobar` y no se marca `coincide`.
 
 Dos caminos, y sirve cualquiera:
 
-1. **Permitir esos sitios en el entorno.** En los ajustes del entorno de la nube, en «Acceso a la red», añadir esos dominios a los permitidos (o ampliar el nivel de acceso). Con eso, la fase 1 se completa en una sesión: se verifica cada cita contra dos fuentes y se rellenan las fichas. Los pasos están en https://code.claude.com/docs/en/cloud-environments#network-access.
+1. **Seguir con escaneos de `archive.org` y Wikisource** (sin esquivar ningún bloqueo): se fija la edición base, se lee su escaneo y se coteja con la transcripción de Wikisource y con un segundo escaneo; es lento por el límite de peticiones y por el OCR.
 2. **Verificar a mano.** Quien lee español abre cada obra en una edición de dominio público, copia el texto exacto de `por_comprobar` en la ficha y anota las dos fuentes. El validador (`comprobar-citas.php`) dice si la ficha quedó completa.
 
 ### Qué se puede ejecutar hoy

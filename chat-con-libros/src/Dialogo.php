@@ -51,9 +51,9 @@ final class Dialogo
         }
 
         $historial = array_slice($historial, -self::MAX_HISTORIAL);
-        $pasajes = $this->conversador->pasajesPara(self::consulta($pregunta, $historial), self::MAX_PASAJES_IA);
+        $pasajes = $this->conversador->pasajesPara($this->consulta($pregunta, $historial), self::MAX_PASAJES_IA);
         if ($pasajes === []) {
-            return ['texto' => $this->conversador->noEncuentro(), 'modo' => 'busqueda', 'citas' => []];
+            return ['texto' => $this->conversador->noEncuentro($pregunta), 'modo' => 'busqueda', 'citas' => []];
         }
 
         $citas = array_map(
@@ -80,9 +80,9 @@ final class Dialogo
      *
      * @param list<array{pregunta:string, respuesta:string}> $historial
      */
-    private static function consulta(string $pregunta, array $historial): string
+    private function consulta(string $pregunta, array $historial): string
     {
-        if ($historial !== [] && count(Normaliza::terminos($pregunta)) < 3) {
+        if ($historial !== [] && $this->conversador->cantidadDeTerminos($pregunta) < 3) {
             return $historial[array_key_last($historial)]['pregunta'] . ' ' . $pregunta;
         }
         return $pregunta;

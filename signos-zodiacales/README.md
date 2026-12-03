@@ -199,7 +199,11 @@ zodiaco.demonio_de_fecha(datetime.date(1990, 4, 3))["demonio"]["nombre"]   # 'Va
 zodiaco.tramos_de_espiritus("aries")               # [[[3, 21], [3, 25]], [[3, 26], [3, 30]], …]
 zodiaco.cualidades_de("angel", 3, "es")            # 'Construcción, protección, nobleza'
 zodiaco.cualidades_de("demonio", 1, "en")          # 'Invisibility, wisdom'
+zodiaco.espiritu_por_nombre("Jelial")["entrada"]["numero"]   # 2 (la grafía de Reuchlin: el ángel se llama Jeliel)
+zodiaco.espiritu_por_nombre("nadie")               # None
 ```
+
+**Buscar por nombre.** `espiritu_por_nombre(nombre)` devuelve `{"tipo": "angel" | "demonio", "entrada": …}` o `None`. Ignora mayúsculas, acentos, guiones y espacios (`Nith Haiah` encuentra a Nith-Haiah), y también encuentra las grafías alternativas que guarda el campo `alias` (28 ángeles y 12 demonios, las que difieren en la tabla de Reuchlin de Wikipedia). Un nombre o alias no puede ser de dos entradas: `validar_espiritus()` lo exige. En PHP, `Zodiaco::espirituPorNombre()`; los acentos se quitan con la extensión `intl`.
 
 En PHP: `Zodiaco::angelDeFecha()`, `demonioDeFecha()`, `tramosDeEspiritus()` y `cualidadesDe()`. Cada ficha de `por-idioma/` termina con las dos tablas (número, nombre, coro o rango, legiones, fechas y cualidades) en su idioma.
 
@@ -273,6 +277,20 @@ En PHP: `Zodiaco::caminoDeVida()`, `anioPersonal()`, `rasgosDeNumero()` y `reduc
 
 `por` y `fecha` (AAAA-MM-DD) son obligatorios si el estado es `revisado`. Luego `python3 generar.py` actualiza la ficha y el índice, y se apunta en `CHANGELOG.md` (versión menor, o parche si solo cambia esto) con la misma versión en `datos/signos.json`.
 
+## Decisiones que conviene no perder
+
+Están repartidas por el texto; aquí van juntas, con dónde se explica cada una.
+
+| Tema | Decisión | Dónde |
+|---|---|---|
+| Huso horario | Cada tradición cuenta el día como ella lo define: el año chino a la hora de China, la Luna en UTC. No se unificó todo en UTC porque rompe el año chino. | «Husos horarios», en «Uso» |
+| Fechas de los tramos (decanatos, los 72) | Un año de 365 días: el 29/02 cuenta con el 28/02, así que ningún día cambia por caer en año bisiesto. | «Los 72 ángeles y los 72 demonios» |
+| Legiones de los demonios | Se siguen las cifras de Wikipedia (Belial 80, Vassago 26, Morax 36, Ose 30), aunque las ediciones de la *Goetia* y de Weyer no coinciden. | «Los 72 ángeles y los 72 demonios» |
+| Revisión de los idiomas | No habrá revisión con personas nativas: los 30 idiomas siguen en `sin_revisar` y las fichas lo avisan. Los paquetes de `revision/` se conservan como referencia. | «Versión y revisión» |
+| Árboles y nakshatras | El horóscopo de los árboles y los árboles de los nakshatras no se pudieron contrastar con una fuente; los 11 nakshatras dudosos llevan `"variable": true`. | «Los árboles» |
+| Palabras repetidas | Una ficha no puede decir dos veces la misma palabra en un idioma: lo comprueba `generar.py --comprobar`. | `_errores_de_ficha()` en `generar.py` |
+| Todo es referencia cultural | Nada de esto tiene respaldo científico; las fichas lo dicen en cada tabla. | todo el README |
+
 ## Esquema de `datos/espiritus.json`
 
 ```jsonc
@@ -280,7 +298,8 @@ En PHP: `Zodiaco::caminoDeVida()`, `anioPersonal()`, `rasgosDeNumero()` y `reduc
   "terminos": { "coro_serafines": { "es": "Serafines", … }, "rango_rey": {…}, "col_nombre": {…}, "separador": {…},
                 "angeles_titulo": {…}, "angeles_nota": {…}, … },       // textos de las tablas × 30 idiomas
   "cualidades": { "proteccion": { "es": "protección", "en": "protection", … }, … },   // el glosario: 158 claves
-  "angeles":  [ { "numero": 1, "id": "vehuiah", "nombre": "Vehuiah", "cualidades": ["voluntad", "comienzos", "energia"] }, … ],
+  "angeles":  [ { "numero": 1, "id": "vehuiah", "nombre": "Vehuiah", "cualidades": ["voluntad", "comienzos", "energia"] },
+                { "numero": 2, "id": "jeliel", "nombre": "Jeliel", "alias": ["Jelial"], "cualidades": […] }, … ],   // «alias» es opcional (también en los demonios)
   "demonios": [ { "numero": 1, "id": "bael", "nombre": "Bael", "rangos": ["rey"], "legiones": 66,
                  "cualidades": ["invisibilidad", "sabiduria"] }, … ]
 }

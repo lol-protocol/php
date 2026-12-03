@@ -36,7 +36,14 @@ Registro de contradicciones encontradas durante el diseño, con la resolución p
 | 30 | Estado de cada destinatario | `sensitive_event` guarda `estado_titular` y `estado_afectada` en la misma fila. | Decidido (26-nov-2026) |
 | 31 | Servidor del PostgreSQL del plugin | Corre en el VPS del host de cada plataforma, junto al cron, y comparte su país. Falta saber en qué país está ese VPS. | Decidido (26-nov-2026); falta el país del VPS |
 | 32 | Fechas del Gantt de implementación | Se dejan como referencia orientativa, con la nota de que el arranque no tiene fecha firme. | Decidido (26-nov-2026) |
+| 33 | Campo que cambió, ausente del evento | `EventoSensible` suma `campo` (identificador, sin valor), para comparar con la lista y nombrarlo solo si no es categoría especial. Identificadores: propuesta. | Decidido (2-dic-2026) |
+| 34 | Rebote definitivo sin dónde guardarse | `subscriptions.status` suma `correo_invalido`; sin envíos hasta corregir el correo y volver a confirmar el alta (confirmado el 2-dic-2026). | Decidido (2-dic-2026) |
+| 35 | Cuándo un aviso sensible pasa a `error` | Máximo 3 intentos, uno por ciclo del cron; `sensitive_event` suma `intentos_titular` e `intentos_afectada`. | Decidido (2-dic-2026) |
+| 36 | «Sistema de correo existente» y proveedor externo | `MailSender` del host sigue siendo la superficie y envía por el proveedor externo. | Decidido (2-dic-2026) |
+| 37 | `ventana_id` sin definir | Fecha UTC de inicio de la ventana en Conce; el mes en POS. | Decidido (2-dic-2026) |
+| 38 | Caducidad de los enlaces de baja y Preferencias | Token que no se adivina y caduca a los 30 días, ambos. Un enlace caducado lleva a pedir uno nuevo (propuesta). | Decidido (2-dic-2026) |
+| 39 | Umbral M del coleccionista | M = 40 como valor inicial, a calibrar con datos de uso. | Decidido (2-dic-2026) |
 
 ## Notas
-- Quedan abiertas: la 5 (se decide al implementar), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 17 (se fija al implementar) la 21 (falta el nombre del proveedor de correo y el país de sus servidores) y la 31 (falta el país del VPS del host).
+- Quedan abiertas: la 5 (se decide al implementar), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 17 (se fija al implementar), la 21 (falta el nombre del proveedor de correo y el país de sus servidores) y la 31 (falta el país del VPS del host).
 - Un supuesto no validado no es una decisión. Ver docs/05-riesgos-y-pendientes.md.

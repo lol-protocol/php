@@ -431,6 +431,45 @@ final class Zodiaco
     }
 
     /**
+     * El nombre sin mayúsculas, acentos, guiones ni espacios: «Nith-Haiah» y «nithhaiah» son la misma clave. Los
+     * acentos se quitan con la extensión intl; sin ella, una letra con acento se descarta (los nombres de los
+     * datos son todos ASCII).
+     */
+    public static function claveDeNombre(string $nombre): string
+    {
+        $minusculas = mb_strtolower($nombre, 'UTF-8');
+        if (class_exists(\Normalizer::class)) {
+            $minusculas = \Normalizer::normalize($minusculas, \Normalizer::FORM_KD) ?: $minusculas;
+        }
+        return (string) preg_replace('/[^a-z]/', '', $minusculas);
+    }
+
+    /**
+     * El ángel o el demonio que lleva ese nombre o una de sus grafías alternativas (el campo «alias»), o null si
+     * ninguno: «tipo» («angel» o «demonio») y «entrada». Ignora mayúsculas, guiones y espacios.
+     *
+     * @return array{tipo: string, entrada: array<string, mixed>}|null
+     */
+    public static function espirituPorNombre(string $nombre): ?array
+    {
+        $clave = self::claveDeNombre($nombre);
+        if ($clave === '') {
+            return null;
+        }
+        $datos = self::cargarEspiritus();
+        foreach (['angel' => $datos['angeles'], 'demonio' => $datos['demonios']] as $tipo => $lista) {
+            foreach ($lista as $entrada) {
+                foreach ([$entrada['nombre'], ...($entrada['alias'] ?? [])] as $candidato) {
+                    if (self::claveDeNombre($candidato) === $clave) {
+                        return ['tipo' => $tipo, 'entrada' => $entrada];
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * El demonio de la Goetia que se atribuye a una fecha: el del mismo número que su ángel. Esa correspondencia
      * es de la esoterología moderna, no de los grimorios.
      *

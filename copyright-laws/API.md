@@ -1,6 +1,6 @@
 # Copyright Laws API
 
-Read-only HTTP API in [`api.php`](api.php). It serves the generated files in `jurisdictions/`; there is no database involved.
+Read-only HTTP API in [`api.php`](api.php), which loads its pieces from the [`api/`](api) folder next to it (deploy both). It serves the generated files in `jurisdictions/`; there is no database involved.
 
 ```
 GET /copyright-laws/api.php?action=<action>[&tld=<jurisdiction>][&slug=<text>]

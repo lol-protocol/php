@@ -187,7 +187,7 @@ final class Lista
             } elseif ($columna === 'paginas') {
                 $datos['paginas'] = ctype_digit($valor) ? (int) $valor : throw new \InvalidArgumentException("'paginas' debe ser un número entero, no «{$valor}».");
             } else {
-                $datos['id'] = preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $valor) === 1 && strlen($valor) <= self::ID_MAXIMO
+                $datos['id'] = preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/D', $valor) === 1 && strlen($valor) <= self::ID_MAXIMO
                     ? $valor
                     : throw new \InvalidArgumentException("'id' debe llevar solo letras minúsculas sin tilde, cifras y guiones (hasta " . self::ID_MAXIMO . " caracteres), no «{$valor}».");
             }

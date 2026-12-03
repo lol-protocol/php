@@ -97,14 +97,14 @@ if ($libro->pasajes === []) {
     exit(1);
 }
 
-// Los sinónimos generales y, si existen, los del libro («<libro>.sinonimos.tsv») o los de la colección («sinonimos.tsv» en su carpeta).
-$sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $ruta);
+// Los sinónimos del idioma del libro y, si existen, los del libro («<libro>.sinonimos.tsv») o los de la colección («sinonimos.tsv» en su carpeta).
+$sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $ruta, $libro);
 $conversador = new Conversador($libro, $sinonimos);
 $conversador->conEstilo($estilo);
 $dialogo = new Dialogo($conversador, $usarIa ? new GeneradorClaude() : null);
 
-echo "«{$libro->titulo}», de {$libro->autor} — "
-    . ($libro->obras !== [] ? count($libro->obras) . ' libros, ' : '') . count($libro->pasajes) . " pasajes.\n";
+echo "«{$libro->titulo}», {$libro->autor} — "
+    . ($libro->obras !== [] ? count($libro->obras) . ' libros, ' : '') . count($libro->pasajes) . " pasajes ({$libro->idioma}).\n";
 if ($usarIa) {
     echo 'Modo con IA: a la API de Anthropic se envían tu pregunta, los últimos turnos y los pasajes encontrados, '
         . "no el libro entero.\n";

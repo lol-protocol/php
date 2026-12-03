@@ -13,6 +13,7 @@ use PortadasSvg\Catalogo;
 use PortadasSvg\Cli;
 use PortadasSvg\Color;
 use PortadasSvg\Degradado;
+use PortadasSvg\Ean13;
 use PortadasSvg\FactorFijo;
 use PortadasSvg\Fuentes;
 use PortadasSvg\Generador;
@@ -69,5 +70,20 @@ return [
             }
             verdadero(str_contains((string) file_get_contents("$dir/medidas.txt"), 'Fondo: degradado lineal, 90°'), 'medidas.txt no describe el fondo');
         });
+    },
+    'Un salto de línea al final no vuelve válido un color, un número ni un EAN' => function (): void {
+        // `$` sin el modificador D acepta un salto de línea final, y esos datos acaban en nombres de archivo y atributos SVG.
+        verdadero(Color::valido('#aabbcc'), 'el color sin salto es válido');
+        verdadero(!Color::valido("#aabbcc\n"), 'el color con salto final no debe pasar');
+        igual(5.6, Numeros::decimal('5,6'));
+        igual(null, Numeros::decimal("5\n"));
+        igual(null, Numeros::decimal("-3\n", true));
+        $lanzo = false;
+        try {
+            Ean13::modulos("9780306406157\n");
+        } catch (InvalidArgumentException) {
+            $lanzo = true;
+        }
+        verdadero($lanzo, 'un EAN con salto final no debe pasar');
     },
 ];

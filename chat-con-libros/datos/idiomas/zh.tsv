@@ -1,0 +1,47 @@
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+#   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
+#   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
+#   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
+#   sufijos         terminaciones que se quitan después, de la más larga a la más corta, si queda una raíz de
+#                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
+#   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
+#   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
+#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+codigo	zh
+nombre	中文
+escritura	cjk
+vacias	的|了|是|在|和|与|及|也|都|就|很|把|被|对|从|向|给|让|吗|呢|吧|啊|么|什|谁|哪|怎|样|为|这|那|个|他|她|它|我|你|们|不|有
+etiqueta.titulo	标题|书名|題目|標題
+etiqueta.autor	作者
+etiqueta.idioma	语言|語言
+etiqueta.capitulo	chapter
+capitulo-regex	^第[0-9零〇一二三四五六七八九十百千两兩]+[章节節回幕]
+intencion.saludo.inicio	你好|您好|嗨|哈喽|早上好|晚上好
+intencion.ayuda.contiene	帮助|怎么用|可以问什么|能问什么
+intencion.autor.contiene	谁写|谁是作者|作者是谁|作者是|谁的作品|誰寫|作者是誰
+intencion.titulo.contiene	书名|书叫什么|叫什么名字|标题是什么|書名
+intencion.resumen.inicio	讲什么|讲的什么|讲了什么|主要内容|概述|摘要|总结
+intencion.resumen.contiene	这本书讲|这本书是关于|这本书写的是
+mensaje.vacia	请写一个关于这本书的问题。
+mensaje.saludo	你好。我是《{titulo}》（作者：{autor}）的助手。请问关于这本书的问题：我会引用书中的段落来回答。
+mensaje.ayuda	我会引用书中的段落来回答。你可以问一个主题、一个人物或一件物品（例如“钟发生了什么？”），也可以要“摘要”、问“谁写的”或“书名是什么”。如果书中没有提到，我会如实告诉你。
+mensaje.autor	《{titulo}》的作者是{autor}。
+mensaje.titulo	这本书叫《{titulo}》。
+mensaje.resumen	《{titulo}》（作者：{autor}）主要讲：{temas}。{inicio}
+mensaje.resumen.sin-temas	没有特别突出的内容
+mensaje.resumen.inicio	开头是这样的：“{texto}”
+mensaje.no-encuentro	我在《{titulo}》里找不到这个。请换几个词，或问问书里的某个主题。
+mensaje.cita.cabecera	书中是这样说的：
+mensaje.estilo.no-disponible	这本书按原文引用：目前“现代”和“原文”两种风格只适用于西班牙语的长篇书籍。
+mensaje.separador	、
+mensaje.y	和
+mensaje.varios-autores	多位作者
+mensaje.coleccion.titulo	这个合集叫《{titulo}》，包括：{obras}。
+mensaje.coleccion.resumen	《{titulo}》（作者：{autor}）合集共 {n} 本书：{obras}。出现最多的是：{temas}。
+mensaje.titulo-entre-comillas	《{texto}》
+mensaje.sin-titulo	无题的书
+mensaje.sin-autor	作者不详

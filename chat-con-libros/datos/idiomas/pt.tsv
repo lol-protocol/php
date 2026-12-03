@@ -1,0 +1,48 @@
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+#   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
+#   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
+#   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
+#   sufijos         terminaciones que se quitan después, de la más larga a la más corta, si queda una raíz de
+#                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
+#   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
+#   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
+#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+codigo	pt
+nombre	português
+escritura	latina
+raiz-minima	3
+sufijos	amentos|amento|imentos|imento|acoes|acao|adores|ador|mente|aveis|avel|idades|idade|icas|ica|icos|ico|osas|osa|osos|oso|ando|endo|indo|aram|eram|iram|avam|ava|adas|ada|ados|ado|idas|ida|idos|ido|oes|ar|er|ir|as|os|es|s|a|o|e
+vacias	a|ao|aos|as|com|como|da|das|de|dela|dele|deles|do|dos|e|ela|elas|ele|eles|em|entre|era|eram|essa|esse|esta|este|eu|foi|foram|ha|isso|isto|ja|mais|mas|me|mesmo|meu|minha|muito|na|nas|nem|no|nos|nossa|nosso|num|numa|o|os|ou|para|pela|pelas|pelo|pelos|por|qual|quando|que|quem|se|sem|ser|seu|seus|sua|suas|sao|tambem|te|tem|tinha|tu|um|uma|voce|voces|vos|disse|nao|lhe|lhes|ate|entao|so|disse|ainda|sempre|nunca|sobre
+etiqueta.titulo	titulo
+etiqueta.autor	autor|autora
+etiqueta.idioma	idioma|lingua
+etiqueta.capitulo	capitulo|cap.
+intencion.saludo.inicio	ola|oi|bom dia|boa tarde|boa noite|saudacoes
+intencion.ayuda.contiene	ajuda|o que posso perguntar
+intencion.autor.contiene	quem escreveu|quem e o autor|quem e a autora|quem foi o autor|autor do livro|autora do livro|quem o escreveu
+intencion.titulo.contiene	como se chama|titulo do livro|nome do livro|qual e o titulo
+intencion.resumen.inicio	do que trata|sobre o que e|sobre o que fala|resumo|resuma
+intencion.resumen.contiene	do que trata o livro|sobre o que e o livro
+mensaje.vacia	Escreva uma pergunta sobre o livro.
+mensaje.saludo	Olá. Sou o assistente de «{titulo}», de {autor}. Pergunte-me algo sobre o livro: respondo citando as suas passagens.
+mensaje.ayuda	Respondo citando passagens do livro. Pergunte por um tema, um personagem ou um objeto (por exemplo, «o que acontece com o relógio?»), ou peça «um resumo», «quem o escreveu» ou «como se chama». Se o livro não fala de algo, eu digo.
+mensaje.autor	«{titulo}» foi escrito por {autor}.
+mensaje.titulo	O livro chama-se «{titulo}».
+mensaje.resumen	«{titulo}», de {autor}, fala sobre: {temas}.{inicio}
+mensaje.resumen.sin-temas	nada em particular
+mensaje.resumen.inicio	 Começa assim: «{texto}»
+mensaje.no-encuentro	Não encontro isso em «{titulo}». Tente outras palavras ou pergunte por um tema do livro.
+mensaje.cita.cabecera	Isto é o que diz o livro:
+mensaje.estilo.no-disponible	Este livro é citado tal como está: por agora os estilos «moderno» e «original» só existem para livros longos em espanhol.
+mensaje.separador	,
+mensaje.y	e
+mensaje.varios-autores	vários autores
+mensaje.coleccion.titulo	Esta coleção chama-se «{titulo}» e reúne: {obras}.
+mensaje.coleccion.resumen	«{titulo}», de {autor}, reúne {n} livros: {obras}. O que mais se repete: {temas}.
+mensaje.titulo-entre-comillas	«{texto}»
+mensaje.sin-titulo	Livro sem título
+mensaje.sin-autor	autor desconhecido

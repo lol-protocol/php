@@ -122,12 +122,16 @@ jobs:
 
   # Al lanzarlo a mano (workflow_dispatch) y una vez al mes (schedule): baja las fuentes fijadas por commit,
   # comprueba su SHA-256 contra fuentes.sha256, rehace todos los datos y falla si algún
-  # archivo del proyecto cambia. Tarda menos de un minuto y baja unos 35 MB.
+  # archivo del proyecto cambia. Tarda menos de un minuto y baja unos 35 MB. Si falla en la corrida
+  # mensual, abre un issue (uno solo mientras siga abierto) con el enlace a la corrida.
   reproducir:
     name: "Listado-paises: los datos se rehacen idénticos desde las fuentes"
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
 
     steps:
       - name: Checkout
@@ -141,3 +145,26 @@ jobs:
         run: |
           git status --porcelain
           test -z "$(git status --porcelain)"
+
+      - name: Avisar con un issue si una fuente cambió
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CORRIDA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITULO: "Listado-paises: las fuentes cambiaron o dejaron de bajarse"
+        run: |
+          abiertos=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+            --jq "[.[] | select(.title == env.TITULO)] | length")
+          if [ "$abiertos" != "0" ]; then
+            echo "Ya hay un issue abierto: no se abre otro."
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITULO" -f body="La corrida mensual de \`reproducir\` falló: $CORRIDA
+
+          Casi siempre es que el grapher de Our World in Data o la API del Banco Mundial se actualizaron (no tienen versiones fijas). Qué hacer, desde \`Listado-paises/\`:
+
+          1. \`python3 descargar_fuentes.py --destino /tmp/fuentes --escribir-manifiesto\` baja las fuentes y rehace \`fuentes.sha256\`.
+          2. \`python3 descargar_fuentes.py --destino /tmp/fuentes --rehacer\` rehace los datos con lo nuevo.
+          3. \`python3 generar_tabla.py --comprobar\` y \`python3 -m unittest pruebas\`; revisar el cambio de los datos antes de fusionarlo.
+
+          Si la falla es otra (una fuente dejó de existir, un error del script), el registro de la corrida lo dice."

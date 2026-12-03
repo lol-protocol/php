@@ -7,6 +7,7 @@ namespace Tests;
 use InvalidArgumentException;
 use PDO;
 use PDOException;
+use RuntimeException;
 use PersonasEspeciales\Migrador;
 use PHPUnit\Framework\TestCase;
 
@@ -42,7 +43,7 @@ final class MigradorTest extends TestCase
 
         self::assertSame([], $otraVez);
         $nombres = $this->pdo->query('SELECT nombre FROM schema_migraciones ORDER BY nombre')?->fetchAll(PDO::FETCH_COLUMN);
-        self::assertSame(['001_exclusion.sql', '002_exclusion_evento.sql'], $nombres);
+        self::assertSame(['001_exclusion.sql', '002_exclusion_evento.sql', '003_razon_del_rechazo.sql'], $nombres);
     }
 
     public function testAplicaSoloLasNuevasYEnOrden(): void
@@ -158,5 +159,69 @@ final class MigradorTest extends TestCase
 
         $this->expectException(InvalidArgumentException::class);
         (new Migrador($this->pdo, $this->carpeta))->aplicar();
+    }
+
+    public function testUnaMigracionAplicadaQueCambiaDetieneLaSiguienteCorridaSinAplicarNada(): void
+    {
+        file_put_contents($this->carpeta . '/001_a.sql', 'CREATE TABLE pe_prueba_a (x INT)');
+        $migrador = new Migrador($this->pdo, $this->carpeta);
+        $migrador->aplicar();
+
+        // Alguien edita la 001 ya aplicada y, de paso, agrega una nueva.
+        file_put_contents($this->carpeta . '/001_a.sql', 'CREATE TABLE pe_prueba_a (x INT, y INT)');
+        file_put_contents($this->carpeta . '/002_b.sql', 'CREATE TABLE pe_prueba_b (z INT)');
+
+        try {
+            $migrador->aplicar();
+            self::fail('Debía detenerse.');
+        } catch (RuntimeException $e) {
+            self::assertStringContainsString('001_a.sql', $e->getMessage());
+            self::assertStringNotContainsString('002_b.sql', $e->getMessage());
+        }
+
+        $tabla = $this->pdo->query("SELECT to_regclass('pe_prueba_b')")?->fetchColumn();
+        self::assertNull($tabla, 'No debe aplicar la nueva si una aplicada cambió.');
+        self::assertTrue($this->candadoLibre());
+    }
+
+    public function testCambiarLosFinesDeLineaNoCuentaComoCambio(): void
+    {
+        file_put_contents($this->carpeta . '/001_a.sql', "CREATE TABLE pe_prueba_a (\n    x INT\n)");
+        $migrador = new Migrador($this->pdo, $this->carpeta);
+        $migrador->aplicar();
+
+        // El mismo archivo guardado desde un sistema con fines de línea de Windows.
+        file_put_contents($this->carpeta . '/001_a.sql', "CREATE TABLE pe_prueba_a (\r\n    x INT\r\n)");
+
+        self::assertSame([], $migrador->aplicar());
+    }
+
+    public function testUnaBaseAnteriorALaSumaAdoptaLaDeLosArchivosUnaVez(): void
+    {
+        file_put_contents($this->carpeta . '/001_a.sql', 'CREATE TABLE pe_prueba_a (x INT)');
+        $migrador = new Migrador($this->pdo, $this->carpeta);
+        $migrador->aplicar();
+        // Como una base creada antes de que existiera la suma: sin la columna.
+        $this->pdo->exec('ALTER TABLE schema_migraciones DROP COLUMN suma');
+
+        self::assertSame([], $migrador->aplicar(), 'No debe fallar ni reaplicar.');
+        $suma = $this->pdo->query("SELECT suma FROM schema_migraciones WHERE nombre = '001_a.sql'")?->fetchColumn();
+        self::assertSame(64, strlen((string) $suma), 'Adopta la suma del archivo actual (SHA-256 en hexadecimal).');
+
+        // Y a partir de ahí ya vigila: un cambio posterior se detecta.
+        file_put_contents($this->carpeta . '/001_a.sql', 'CREATE TABLE pe_prueba_a (x INT, y INT)');
+        $this->expectException(RuntimeException::class);
+        $migrador->aplicar();
+    }
+
+    public function testUnaMigracionArchivadaNoEsUnCambio(): void
+    {
+        file_put_contents($this->carpeta . '/001_a.sql', 'CREATE TABLE pe_prueba_a (x INT)');
+        (new Migrador($this->pdo, $this->carpeta))->aplicar();
+
+        // Se archiva el archivo (ya no está en la carpeta): la base conserva su anotación y no pasa nada.
+        unlink($this->carpeta . '/001_a.sql');
+
+        self::assertSame([], (new Migrador($this->pdo, $this->carpeta))->aplicar());
     }
 }

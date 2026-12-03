@@ -14,13 +14,19 @@ final class Ventanas
 {
     /**
      * Las oraciones de un texto. Corta después de «. ? ! …» (y de las comillas o paréntesis de
-     * cierre) cuando sigue un espacio y una mayúscula, un signo de apertura o una raya de diálogo.
+     * cierre) cuando sigue un espacio y una mayúscula, un signo de apertura o una raya de diálogo; y
+     * en chino y japonés, después de «。！？» (y de la comilla de cierre «」』”）»), que no llevan espacio.
      *
      * @return list<string>
      */
     public static function oraciones(string $texto): array
     {
-        $partes = preg_split('/(?<=[.?!…])[»")\]]?\s+(?=[\p{Lu}¿¡«"(—–-])/u', trim($texto)) ?: [];
+        $partes = preg_split(
+            '/(?<=[.?!…])[»")\]]?\s+(?=[\p{Lu}¿¡«"(—–-])|(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\S)/u',
+            trim($texto),
+            -1,
+            PREG_SPLIT_NO_EMPTY,
+        ) ?: [];
         return array_values(array_filter(
             array_map('trim', $partes),
             static fn (string $s): bool => $s !== '',
