@@ -572,6 +572,10 @@ No comprueba que el servidor web proteja el panel (eso es `bin/comprobar_acceso.
 afuera con la dirección pública), ni que los respaldos se puedan restaurar, ni que haya una copia en otra
 máquina: ver «Respaldos» y «Antes de exponerlo».
 
+Las cuatro líneas de cron del panel (tasas, respaldo, purga de anonimizados y esta alarma) están juntas en
+[`deploy/cobros.cron`](deploy/cobros.cron), con una prueba (`tests/Unit/CronTest.php`) que comprueba que cada
+comando existe, que no se pisan las horas y que el respaldo y la alarma miran la misma carpeta.
+
 Para que avise solo, un cron que deje pasar únicamente lo que pide atención. Cron manda por correo (al
 `MAILTO`) lo que el trabajo imprime, y `estado.php` imprime siempre, así que el `>/dev/null` de los otros
 comandos no sirve aquí: se filtra por el código de salida.
