@@ -217,7 +217,7 @@ Rediseñadas alas (siete plumas de punta redondeada), lobo (sentado, aullando, c
 Los 100 JPG se generan también a 400×2800 en `catalog/jpg2x/` (misma escena, `a_imagen(esc, 2)`, grano incluido; ~160 KB, límite 600 KB). El manifest lleva `archivo_2x`, `sha256_2x`, `ancho_2x`, `alto_2x` solo en las piezas JPG. Los SVG son vectoriales: se escalan sin versión aparte. La salida a 1× no cambió (hashes de referencia idénticos). CI: `jpg2x` va en la caché y en el artefacto.
 
 ## Modelo de datos del lector (hecho)
-`datos/` (JSON Schema 2020-12) y `generator/modelo.py` (validación con `jsonschema`, dependencia de desarrollo). Tests: `tests/test_modelo.py`.
+`datos/` (JSON Schema 2020-12) y paquete `generator/modelo/` (validación con `jsonschema`, dependencia de desarrollo). Tests: `tests/test_disenos.py`, `test_sugerencias.py` y `test_prellenado.py`.
 - **Diseño** (`diseno.schema.json`): `cat:<id de pieza>` (referencia al manifest, con `sha256` opcional) o `usr:<uuid>` (receta declarativa: fondo = plantilla | generado | imagen subida con recorte 1:7, y texto opcional; propietario, visibilidad privado/compartido; compartido exige moderación aprobada). Nunca guarda SVG, HTML ni URLs: las imágenes son ids de archivos ya recodificados.
 - **Marca** (`marca.schema.json`): usuario, texto (`gutenberg`|`subido`, id, huella sha256 del texto normalizado), rango en puntos de código (`inicio`/`fin`, `inicio = fin` para un punto) con ancla de contexto opcional para recolocar si cambia la edición, etiqueta (texto plano ≤80) y `diseno` (solo el id). Cambiar o borrar un diseño no toca las marcas.
 - `sugerencias_por_gutenberg(manifest)`: id de Gutenberg → diseños sugeribles; solo cuenta `verificado`. Hoy devuelve vacío porque ningún id está verificado.
@@ -225,7 +225,7 @@ Los 100 JPG se generan también a 400×2800 en `catalog/jpg2x/` (misma escena, `
 - Siguiente: editor de marcalibros de usuario y subidas seguras (renderizado de recetas en el servidor, recodificación, cuotas, moderación).
 
 ## Editor de usuario y subidas seguras (hecho: lado servidor)
-`generator/editor.py` (tests en `tests/test_editor.py`, 15 casos). No hay interfaz ni servidor HTTP en este repo: es la lógica que el servidor debe llamar.
+paquete `generator/editor/` (tests en `tests/test_subidas.py`, `test_almacen_subidas.py` y `test_recetas.py`). No hay interfaz ni servidor HTTP en este repo: es la lógica que el servidor debe llamar.
 - **Subidas** (`recodificar`, `AlmacenSubidas`): solo JPG, PNG y WebP, detectados por firma del contenido (no por nombre ni tipo declarado); ≤5 MB, ≤24 MP y ≤8000 px por lado, comprobados antes de decodificar; mínimo 50×350; sin animación; aplica orientación EXIF y descarta todo metadato; PNG con transparencia se aplana sobre blanco; **siempre se recodifica a JPEG** (máx. 4000 px) y no se guarda el original. SVG, GIF, PDF y demás se rechazan. Nombre aleatorio (`secrets.token_hex(16)`), nunca derivado del original; las rutas solo se componen con ids hexadecimales de 32 caracteres y se comprueba el propietario.
 - **Cuotas por usuario:** 50 imágenes y 100 MB (constantes `CUOTA_*`, ajustables).
 - **Recetas** (`renderizar_receta`): fondo `plantilla` (reconstruye el paisaje de una pieza del manifest con su semilla), `generado` (paleta, arquetipo, motivo y semilla del catálogo; usa los adornos de Romanticismo) o `imagen` (recorte 1:7 reescalado a 200×1400 o 400×2800). El texto usa la fuente vectorial de las frases y su tono se elige/valida a ≥4,5:1; si la imagen no lo permite, se añade un velo del color contrario en la franja. Todo valor desconocido (paleta, arquetipo, motivo, pieza, recorte fuera de la imagen o no 1:7) lanza `ErrorEditor`.
@@ -285,7 +285,7 @@ Qué semilla sale en cada pieza (parecido a otra, motivo visible en miniatura, t
 - Orden de vistas: vector (exacto) → sprite (exacto, borroso al ampliar) → aproximada del editor (solo luna, cipreses y árbol), que ahora solo sale si la página se abre como archivo o sin los archivos generados.
 
 ## Moderación y borrado de imágenes en cascada (hecho)
-`generator/moderacion.py` (reglas en `catalog/moderacion.yaml`) y `generator/almacen.py` (JSON atómico con bloqueo por archivo, reentrante, que ahora usa también `AlmacenSubidas`). Tests: `tests/test_moderacion.py`.
+paquete `generator/moderacion/` (reglas en `catalog/moderacion.yaml`) y `generator/almacen.py` (JSON atómico con bloqueo por archivo, reentrante, que ahora usa también `AlmacenSubidas`). Tests: `tests/test_moderacion.py`.
 - **Flujo:** un diseño nace `privado`. `pedir_publicacion` aplica las reglas (`evaluar`): *duras* (enlace, correo, teléfono, suplantación de «Marcalibros»/«Plataforma POS», palabras bloqueadas) lo rechazan con los motivos; *blandas* (todo en mayúsculas, caracteres repetidos, imagen propia o lo que devuelva un clasificador opcional) lo mandan a la cola de revisión humana (`cola`, `aprobar`, `rechazar` con motivo); sin banderas y sin imagen propia se aprueba solo. Solo `aprobar` deja un diseño `compartido`; rechazar lo devuelve a `privado`.
 - **Esquema:** `moderacion_motivo` y `revisado` (solo diseños de usuario); un diseño rechazado es privado y lleva motivo.
 - **Cascada:** `usos_de_imagen` lista los diseños que usan una imagen; `borrar_imagen` avisa de cuáles (y cuántos están compartidos) y no borra; con `forzar` los borra también. Las marcas no se tocan: `resolver_diseno` devuelve el diseño, la pieza del catálogo o `None` si se borró.
@@ -346,4 +346,22 @@ El check del catálogo llegó a tardar 21–30 min (casi todo, el build de las 2
 - **Frase y autor de la pieza (2a):** se mantiene el diseño: la frase sale de un fondo común del movimiento, no del autor de la pieza; la autoría va debajo de la propia frase.
 - **Id `eliot` repetido (3a):** se deja, con la prueba que impide otros repetidos.
 - **Chromium por pieza en el build (4a):** no por ahora; sigue como mejora opcional.
+
+## Modularización (diciembre)
+Ningún archivo de `generator/` ni de `tests/` pasa de 100 líneas (ni baja de ~30, salvo `construccion/ajustes.py`, que es deliberadamente pequeño: es el único sitio de las rutas y los límites del build y de donde las pruebas los cambian). Se hizo moviendo el código función por función, sin editar los cuerpos, y comprobando en cada ronda que las piezas salen idénticas (los 2000 hashes de referencia y un build forzado completo).
+
+| Antes | Ahora |
+|---|---|
+| `plantillas.py`, `movimientos.py`, `movimientos4.py` | `plantillas/`: `paletas/`, `motivos/` (uno por tema o movimiento), `adornos/`, `geometria.py`, `arquetipos.py`, `colocacion.py`, `paisaje.py` |
+| `build.py` (642 líneas) | `build.py` (orquesta) + `construccion/` (asignación, pieza, navegador, franja de texto, frases, selección, claves, caché, proceso, catálogo, informes, ajustes) |
+| `qa.py`, `texto.py` | `qa/` (archivos, datos, legibilidad, duplicados, hojas) y `texto/` (fuentes, glifos, composición) |
+| `editor.py`, `modelo.py`, `moderacion.py` | paquetes con el mismo nombre; los límites y cuotas del editor viven en `editor/subidas.py` |
+| `marca.py`, `editor_datos.py`, `verificar_gutenberg.py`, `gutenberg_manual.py` | siguen siendo los scripts (42–83 líneas) y su lógica está en `identidad/`, `datos_editor/`, `busqueda_gutenberg/` y `csv_gutenberg/` |
+| `tests/test_generador.py` y otros 6 | 7 archivos partidos por tema, con los módulos de apoyo `tests/apoyo_*.py` y un `tests/conftest.py` que pone el generador en `sys.path`; se recogen los mismos 145 tests |
+
+Cosas a tener en cuenta:
+- `from plantillas import …`, `import texto as tx`, `import qa`… siguen funcionando: cada paquete reexporta lo que usaba el resto del código.
+- `MODULOS_DE_RENDER` lista paquetes además de módulos: el hash cubre todos los `.py` de `plantillas/`, `construccion/`, `qa/` y `texto/` (`archivos_de_modulo`), y la clave de caché del workflow usa `…/**/*.py`.
+- Lo que las pruebas parchean se lee siempre por su módulo, no copiado: `construccion.ajustes` (`RAIZ`, `CATALOGO`), `editor.subidas` (límites y cuotas) y `datos_editor.miniaturas` (`SPRITES`).
+- Un paquete no debe tener un archivo con el mismo nombre que una función que reexporta (por ejemplo `datos_editor/catalogo.py` y `catalogo()`): el nombre del paquete apuntaría a la función.
 

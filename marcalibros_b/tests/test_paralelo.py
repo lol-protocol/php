@@ -1,30 +1,11 @@
 """Generación en paralelo: el bloqueo de los archivos compartidos y el orquestador (rápidas, sin generar piezas)."""
 import os
 import subprocess
-import sys
-import threading
 import time
-from pathlib import Path
-
-import pytest
-
-RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "generator"))
-
-from construccion import ajustes  # noqa: E402
-from construccion.cache import _bloqueo, cargar_cache, guardar_cache, guardar_cache_mezclando  # noqa: E402
-import build_paralelo  # noqa: E402
-
-
-@pytest.fixture
-def catalogo(tmp_path, monkeypatch):
-    monkeypatch.setattr(ajustes, "CATALOGO", tmp_path)
-    return tmp_path
-
-
-def _pieza(movimiento, n):
-    return {"clave": f"k{n}", "huella": "h", "entrada": {"movimiento": movimiento, "id": f"{movimiento}-{n}"}}
-
+import build_paralelo
+import threading
+from construccion.cache import _bloqueo, cargar_cache, guardar_cache, guardar_cache_mezclando
+from apoyo_paralelo import _pieza, catalogo
 
 def test_la_cache_mezclada_no_pisa_los_otros_movimientos(catalogo):
     guardar_cache({"a-1": _pieza("a", 1), "a-2": _pieza("a", 2), "b-1": _pieza("b", 1)})
@@ -82,32 +63,3 @@ def test_si_un_movimiento_falla_el_orquestador_devuelve_error(monkeypatch, capsy
     assert "con errores: gotico" in salida and "14 de 15" in salida
     monkeypatch.setattr(build_paralelo.subprocess, "run", lambda o, **_: subprocess.CompletedProcess(o, 0, "", ""))
     assert build_paralelo.main(["--procesos", "3"]) == 0
-
-
-def test_leer_la_cache_mientras_otro_proceso_la_escribe_nunca_falla(catalogo):
-    """Regresión de la CI: un proceso que arrancaba leía piezas.json justo cuando otro lo reescribía y veía el
-    archivo vacío (JSONDecodeError). La escritura es atómica: se lee siempre el contenido viejo o el nuevo."""
-    grande = {f"m-{n}": _pieza("m", n) for n in range(4000)}
-    guardar_cache(grande)
-    fin = threading.Event()
-    errores = []
-
-    def escribir():
-        while not fin.is_set():
-            guardar_cache(grande)
-
-    def leer():
-        for _ in range(300):
-            try:
-                assert len(cargar_cache()) == 4000
-            except Exception as e:  # noqa: BLE001
-                errores.append(repr(e))
-                break
-
-    escritor = threading.Thread(target=escribir)
-    escritor.start()
-    leer()
-    fin.set()
-    escritor.join()
-    assert errores == []
-    assert not list(catalogo.glob(".cache/*.tmp"))  # no quedan temporales

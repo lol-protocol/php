@@ -10,7 +10,7 @@ from .asignacion import combinacion
 
 
 # Módulos que dibujan las piezas. Los demás (editor, modelo, marca, revisión, Gutenberg) no cambian el
-# catálogo: tocarlos no debe invalidar la caché de las 2000 piezas. tests/test_incremental.py comprueba
+# catálogo: tocarlos no debe invalidar la caché de las 2000 piezas. tests/test_hash_cache.py comprueba
 # que esta lista cubre todo lo que build.py importa.
 MODULOS_DE_RENDER = ("build", "color", "construccion", "muestreo", "plantillas", "qa", "regiones", "render_raster", "render_svg", "scene", "texto")
 
