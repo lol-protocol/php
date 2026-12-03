@@ -4,6 +4,16 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.4.0] - 2026-11-30
+
+### Agregado
+- `espiritu_por_nombre(nombre)` (y `Zodiaco::espirituPorNombre()` en PHP): busca un ángel o un demonio por su nombre o por una grafía alternativa, sin importar mayúsculas, acentos, guiones ni espacios. Devuelve `{"tipo", "entrada"}` o `None`. Nuevo campo opcional `alias` en `datos/espiritus.json` (28 ángeles y 12 demonios, las grafías de la tabla de Reuchlin que difieren de las nuestras: Jelial/Jeliel, Gamigin/Samigina…), con su validación (una lista de nombres, y ningún nombre o alias en dos entradas) y sus vectores compartidos.
+- README: la sección «Decisiones que conviene no perder», con las decisiones de husos, fechas, legiones, revisión y árboles en un solo sitio.
+
+### Cambiado
+- `generar.py` solo reescribe los archivos cuyo contenido cambia, y dice cuántos («Escritos 1 de 113»).
+- Un solo validador para la lista de cualidades o rasgos de una ficha (`_errores_de_ficha`), en vez de dos copias.
+
 ## [1.3.6] - 2026-11-27
 
 ### Agregado

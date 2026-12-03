@@ -237,6 +237,12 @@ $b = Zodiaco::arbolCelta(new DateTimeImmutable('2025-06-11', $utc));
 igual(false, in_array('X', $b['mes']['rasgos'], true), 'modificar el resultado no corrompe los datos');
 igual(true, count($b['arbol']['nombres']) === 30, 'los nombres siguen en los 30 idiomas');
 
+// La búsqueda de ángeles y demonios por nombre o por alias.
+foreach ($vectores['espiritu_por_nombre'] as [$consulta, $tipo, $numero]) {
+    $r = Zodiaco::espirituPorNombre($consulta);
+    igual([$tipo, $numero], $r === null ? [null, null] : [$r['tipo'], $r['entrada']['numero']], 'espiritu_por_nombre: ' . json_encode($consulta, JSON_UNESCAPED_UNICODE));
+}
+
 // Los casos que tienen que fallar, los mismos que prueba Python.
 $conFecha = ['signo_occidental', 'cuspide', 'animal_chino_de_fecha', 'angel_de_fecha', 'demonio_de_fecha', 'arbol_celta', 'arbol_de_fecha', 'camino_de_vida', 'anio_personal'];
 foreach ($vectores['errores'] as $caso) {

@@ -148,6 +148,17 @@ def _errores_de_palabras_repetidas(donde, claves, glosario):
     return errores
 
 
+def _errores_de_ficha(donde, claves, glosario, plural, singular, ausente):
+    """Problemas de la lista de conceptos de una ficha (de 1 a 5, sin repetir, todos en el glosario, ninguno que se diga igual)."""
+    errores = []
+    if not 1 <= len(claves) <= 5 or len(set(claves)) != len(claves):
+        errores.append(f"{donde}: de 1 a 5 {plural}, sin repetir")
+    for clave in claves:
+        if clave not in glosario:
+            errores.append(f"{donde}: {singular} {clave!r} no está en {ausente}")
+    return errores + _errores_de_palabras_repetidas(donde, claves, glosario)
+
+
 TERMINOS_DE_ESPIRITUS = ({f"coro_{c}" for c in zodiaco.CHOROS} | {f"rango_{r}" for r in zodiaco.RANGOS}
                          | {"col_nombre", "col_coro", "col_rango", "col_legiones", "col_tramo", "col_cualidades",
                             "separador", "angeles_titulo", "demonios_titulo", "angeles_nota", "demonios_nota"})
@@ -161,6 +172,7 @@ def validar_espiritus(esp):
                + _errores_de_glosario("espiritus/cualidades", esp["cualidades"]))
 
     usadas = set()
+    claves_de_nombre = {}  # nombre o alias normalizado -> (tipo, número): ninguno puede ser de dos
     for tipo, lista in (("angeles", esp["angeles"]), ("demonios", esp["demonios"])):
         if [e.get("numero") for e in lista] != list(range(1, 73)):
             errores.append(f"espiritus/{tipo}: tienen que ser 72, numerados del 1 al 72 en orden")
@@ -172,21 +184,25 @@ def validar_espiritus(esp):
             if not re.fullmatch(r"[a-z]+(-[a-z]+)?", str(e.get("id", ""))) or not str(e.get("nombre", "")).strip():
                 errores.append(f"{donde}: id (minúsculas) o nombre no válidos")
             q = e.get("cualidades", [])
-            if not 1 <= len(q) <= 5 or len(set(q)) != len(q):
-                errores.append(f"{donde}: de 1 a 5 cualidades, sin repetir")
             usadas |= set(q)
-            for c in q:
-                if c not in esp["cualidades"]:
-                    errores.append(f"{donde}: la cualidad {c!r} no está en el glosario")
-            errores += _errores_de_palabras_repetidas(donde, q, esp["cualidades"])
+            errores += _errores_de_ficha(donde, q, esp["cualidades"], "cualidades", "la cualidad", "el glosario")
             if tipo == "demonios":
                 if not e.get("rangos") or not set(e["rangos"]) <= set(zodiaco.RANGOS) or len(set(e["rangos"])) != len(e["rangos"]):
                     errores.append(f"{donde}: rangos tiene que ser una lista sin repetir de {zodiaco.RANGOS}")
                 legiones = e.get("legiones")
                 if legiones is not None and (isinstance(legiones, bool) or not isinstance(legiones, int) or legiones < 1):
                     errores.append(f"{donde}: legiones es un entero positivo o null")
-            elif set(e) != {"numero", "id", "nombre", "cualidades"}:
-                errores.append(f"{donde}: un ángel solo lleva numero, id, nombre y cualidades")
+            elif not set(e) <= {"numero", "id", "nombre", "alias", "cualidades"} or "cualidades" not in e:
+                errores.append(f"{donde}: un ángel solo lleva numero, id, nombre, alias (opcional) y cualidades")
+            alias = e.get("alias", [])
+            if not isinstance(alias, list) or not all(isinstance(x, str) and zodiaco.clave_de_nombre(x) for x in alias):
+                errores.append(f"{donde}: alias es una lista de nombres")
+            else:
+                for nombre in [e.get("nombre", ""), *alias]:
+                    clave = zodiaco.clave_de_nombre(str(nombre))
+                    if clave in claves_de_nombre and claves_de_nombre[clave] != (tipo, e.get("numero")):
+                        errores.append(f"{donde}: el nombre {nombre!r} ya es de {claves_de_nombre[clave]}")
+                    claves_de_nombre.setdefault(clave, (tipo, e.get("numero")))
     for c in sorted(set(esp["cualidades"]) - usadas):
         errores.append(f"espiritus/cualidades/{c}: nadie la usa (bórrala del glosario)")
     return errores
@@ -218,13 +234,10 @@ def validar_arboles(arb, esp):
 
     usadas, arboles_usados = set(), set()
 
+    glosario_de_rasgos = {**esp["cualidades"], **arb["rasgos"]}
+
     def rasgos_validos(donde, q):
-        if not 1 <= len(q) <= 5 or len(set(q)) != len(q):
-            errores.append(f"{donde}: de 1 a 5 rasgos, sin repetir")
-        for c in q:
-            if c not in arb["rasgos"] and c not in esp["cualidades"]:
-                errores.append(f"{donde}: el rasgo {c!r} no está en ningún glosario")
-        errores.extend(_errores_de_palabras_repetidas(donde, q, {**esp["cualidades"], **arb["rasgos"]}))
+        errores.extend(_errores_de_ficha(donde, q, glosario_de_rasgos, "rasgos", "el rasgo", "ningún glosario"))
         usadas.update(q)
 
     celta = arb["calendario_celta"]
@@ -871,6 +884,17 @@ def galeria_de(datos):
 # Casos que tienen que fallar, para que cualquier port compruebe que también lanza excepción. «args» usa
 # fechas como texto AAAA-MM-DD; el tipo de error es el de Python (TypeError o ValueError) y en un port
 # basta con que lance cualquier excepción.
+def _consultas_por_nombre():
+    """[consulta, tipo, número] de cada nombre y alias (tal cual, en mayúsculas y con los guiones como espacios), y de cuatro que no existen."""
+    consultas = []
+    for tipo, lista in (("angel", "angeles"), ("demonio", "demonios")):
+        for e in zodiaco.cargar_espiritus()[lista]:
+            for nombre in [e["nombre"], *e.get("alias", [])]:
+                for consulta in dict.fromkeys([nombre, nombre.upper(), nombre.replace("-", " ")]):
+                    consultas.append([consulta, tipo, e["numero"]])
+    return consultas + [[c, None, None] for c in ("Nadie", "", "  ", "Jeliell")]
+
+
 CASOS_DE_ERROR = (
     ("signo_occidental", ["1990-04-03", "marciano"]),
     ("cuspide", ["1990-04-03", "tropical", -1]),
@@ -884,6 +908,7 @@ CASOS_DE_ERROR = (
     ("regentes_de_decanatos", ["rata"]),
     ("anios_del_animal", ["aries", 2000, 2030]),
     ("revision", ["xx"]),
+    ("espiritu_por_nombre", [1]),
     ("tramos_de_espiritus", ["rata"]),
     ("tramos_de_espiritus", ["aries", "2025"]),
     ("cualidades_de", ["arcangel", 1, "es"]),
@@ -1024,6 +1049,7 @@ def vectores_de(datos):
                      for n in zodiaco.cargar_numerologia()["numeros"][(0 if codigo == "es" else 9):]]
             for codigo in IDIOMAS
         },
+        "espiritu_por_nombre": _consultas_por_nombre(),
         "errores": [{"funcion": f, "args": a} for f, a in CASOS_DE_ERROR],
     }
     for d in dias:
@@ -1144,6 +1170,17 @@ def sobrantes(archivos):
     )
 
 
+def escribir_los_que_cambian(archivos):
+    """Escribe los archivos de {ruta: texto} cuyo contenido es distinto del que hay (o que no existen) y devuelve cuántos."""
+    escritos = 0
+    for ruta, texto in archivos.items():
+        if ruta.exists() and ruta.read_text(encoding="utf-8") == texto:
+            continue
+        ruta.write_text(texto, encoding="utf-8")
+        escritos += 1
+    return escritos
+
+
 def main():
     archivos = esperados(cargar())
     if "--comprobar" in sys.argv:
@@ -1170,9 +1207,8 @@ def main():
         return 0
     for carpeta in (SALIDA_SVG, SALIDA_SVG_SIN_FONDO, SALIDA_MD, SALIDA_REVISION):
         carpeta.mkdir(exist_ok=True)
-    for ruta, texto in archivos.items():
-        ruta.write_text(texto, encoding="utf-8")
-    print(f"Escritos {len(archivos)} archivos.")
+    escritos = escribir_los_que_cambian(archivos)
+    print(f"Escritos {escritos} de {len(archivos)} archivos (los demás ya estaban al día).")
     return 0
 
 
