@@ -1,0 +1,77 @@
+# idioma de la pregunta	libro (en otro idioma)	pregunta	pasajes aceptables (números de pasaje, separados por comas; el primero es el 0)
+# Las mismas 8 preguntas de pruebas/evaluacion-idiomas.tsv, hechas sobre el cuento de OTRO idioma: cada idioma pregunta sobre el siguiente
+# (es → en → fr → pt → it → de → ru → zh → ja → es). Cada pregunta está escrita con palabras del libro y de su idioma, como la haría quien
+# lo leyó. Sirven para medir el diccionario de datos/equivalencias.tsv: las pruebas cuentan en cuántas el primer o el segundo resultado
+# es un pasaje aceptable.
+es	ejemplos/muestra-en.txt	¿Qué decía la carta?	3,4
+es	ejemplos/muestra-en.txt	¿Por qué se detenía el reloj?	1
+es	ejemplos/muestra-en.txt	¿Cómo era la lluvia?	4,7
+es	ejemplos/muestra-en.txt	¿Dónde estaba el muelle?	7
+es	ejemplos/muestra-en.txt	¿Qué sintió Tomás al mirar el agua?	9
+es	ejemplos/muestra-en.txt	¿Quién esperaba a Tomás en el café?	7
+es	ejemplos/muestra-en.txt	¿Cómo fue el viaje?	6
+es	ejemplos/muestra-en.txt	¿Quién estaba enfermo?	4
+en	ejemplos/muestra-fr.txt	What did the letter say?	3,4
+en	ejemplos/muestra-fr.txt	Why did the clock stop?	1
+en	ejemplos/muestra-fr.txt	What was the rain like?	4,7
+en	ejemplos/muestra-fr.txt	Where was the quay?	7
+en	ejemplos/muestra-fr.txt	What did Tomás feel when he looked at the water?	9
+en	ejemplos/muestra-fr.txt	Who was waiting for Tomás in the café?	7
+en	ejemplos/muestra-fr.txt	How was the journey?	6
+en	ejemplos/muestra-fr.txt	Who was ill?	4
+fr	ejemplos/muestra-pt.txt	Que disait la lettre ?	3,4
+fr	ejemplos/muestra-pt.txt	Pourquoi l'horloge s'arrêtait-elle ?	1
+fr	ejemplos/muestra-pt.txt	Comment était la pluie ?	4,7
+fr	ejemplos/muestra-pt.txt	Où se trouvait le quai ?	7
+fr	ejemplos/muestra-pt.txt	Qu'a ressenti Tomás en regardant l'eau ?	9
+fr	ejemplos/muestra-pt.txt	Qui attendait Tomás au café ?	7
+fr	ejemplos/muestra-pt.txt	Comment s'est passé le voyage ?	6
+fr	ejemplos/muestra-pt.txt	Qui était malade ?	4
+pt	ejemplos/muestra-it.txt	O que dizia a carta?	3,4
+pt	ejemplos/muestra-it.txt	Porque é que o relógio parava?	1
+pt	ejemplos/muestra-it.txt	Como era a chuva?	4,7
+pt	ejemplos/muestra-it.txt	Onde ficava o cais?	7
+pt	ejemplos/muestra-it.txt	O que sentiu Tomás ao olhar para a água?	9
+pt	ejemplos/muestra-it.txt	Quem esperava Tomás no café?	7
+pt	ejemplos/muestra-it.txt	Como foi a viagem?	6
+pt	ejemplos/muestra-it.txt	Quem estava doente?	4
+it	ejemplos/muestra-de.txt	Cosa diceva la lettera?	3,4
+it	ejemplos/muestra-de.txt	Perché l'orologio si fermava?	1
+it	ejemplos/muestra-de.txt	Com'era la pioggia?	4,7
+it	ejemplos/muestra-de.txt	Dov'era il molo?	7
+it	ejemplos/muestra-de.txt	Cosa sentì Tomás guardando l'acqua?	9
+it	ejemplos/muestra-de.txt	Chi aspettava Tomás nel caffè?	7
+it	ejemplos/muestra-de.txt	Com'è stato il viaggio?	6
+it	ejemplos/muestra-de.txt	Chi era malata?	4
+de	ejemplos/muestra-ru.txt	Was stand in dem Brief?	3,4
+de	ejemplos/muestra-ru.txt	Warum blieb die Uhr stehen?	1
+de	ejemplos/muestra-ru.txt	Wie war der Regen?	4,7
+de	ejemplos/muestra-ru.txt	Wo war der Kai?	7
+de	ejemplos/muestra-ru.txt	Was fühlte Tomás, als er auf das Wasser sah?	9
+de	ejemplos/muestra-ru.txt	Wer wartete im Café auf Tomás?	7
+de	ejemplos/muestra-ru.txt	Wie war die Reise?	6
+de	ejemplos/muestra-ru.txt	Wer war krank?	4
+ru	ejemplos/muestra-zh.txt	Что говорилось в письме?	3,4
+ru	ejemplos/muestra-zh.txt	Почему часы останавливались?	1
+ru	ejemplos/muestra-zh.txt	Какой был дождь?	4,7
+ru	ejemplos/muestra-zh.txt	Где находился причал?	7
+ru	ejemplos/muestra-zh.txt	Что почувствовал Томас, глядя на воду?	9
+ru	ejemplos/muestra-zh.txt	Кто ждал Томаса в кафе?	7
+ru	ejemplos/muestra-zh.txt	Как прошла дорога?	6
+ru	ejemplos/muestra-zh.txt	Кто был болен?	4
+zh	ejemplos/muestra-ja.txt	信上说了什么？	3,4
+zh	ejemplos/muestra-ja.txt	钟为什么会停下来？	1
+zh	ejemplos/muestra-ja.txt	雨是什么样的？	4,7
+zh	ejemplos/muestra-ja.txt	码头在哪里？	7
+zh	ejemplos/muestra-ja.txt	托马斯望着海水时有什么感觉？	9
+zh	ejemplos/muestra-ja.txt	谁在咖啡馆等托马斯？	7
+zh	ejemplos/muestra-ja.txt	旅程怎么样？	6
+zh	ejemplos/muestra-ja.txt	谁病了？	4
+ja	ejemplos/muestra.txt	手紙には何が書いてありましたか？	3,4
+ja	ejemplos/muestra.txt	時計はなぜ止まったのですか？	1
+ja	ejemplos/muestra.txt	雨はどんなでしたか？	4,7
+ja	ejemplos/muestra.txt	桟橋はどこにありましたか？	7
+ja	ejemplos/muestra.txt	トマスは水を見て何を感じましたか？	9
+ja	ejemplos/muestra.txt	喫茶店で誰がトマスを待っていましたか？	7
+ja	ejemplos/muestra.txt	旅はどうでしたか？	6
+ja	ejemplos/muestra.txt	誰が病気でしたか？	4

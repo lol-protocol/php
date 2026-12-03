@@ -51,6 +51,10 @@ public final class EjecutarPruebas {
         comprobar(nombre, ok, "");
     }
 
+    private static List<String> codigos(List<Idioma> idiomas) {
+        return idiomas.stream().map(Idioma::codigo).toList();
+    }
+
     private static List<String> terminos(String codigo, String texto) {
         return Idioma.cargar(codigo).terminos(texto);
     }
@@ -395,6 +399,95 @@ public final class EjecutarPruebas {
             }
         }
         comprobar("las " + preguntasLibros + " preguntas de pruebas/vectores-libros.tsv dan el mismo pasaje y puntaje", preguntasLibros == 64, String.valueOf(preguntasLibros));
+
+        System.out.println("Preguntas en otro idioma (datos/equivalencias.tsv)");
+        Equivalencias eq = Equivalencias.estandar();
+        comprobar("el diccionario tiene unos 100 conceptos", eq.cantidad() >= 90);
+        comprobar("traduce una palabra común entre idiomas (letter → carta)", eq.traducir(Idioma.cargar("en").terminos("the letter"), "en", "es").contains("carta"));
+        comprobar("traduce entre alfabetos distintos (письмо → 信, 手紙 → carta)", eq.traducir(Idioma.cargar("ru").terminos("письмо"), "ru", "zh").contains("信")
+                && eq.traducir(Idioma.cargar("ja").terminos("手紙"), "ja", "es").contains("carta")
+                && eq.traducir(Idioma.cargar("en").terminos("letter"), "en", "ja").contains("手紙")
+                && !eq.traducir(Idioma.cargar("en").terminos("letter"), "en", "ja").contains("手"));
+        comprobar("una palabra que no está en el diccionario no se traduce", eq.traducir(Idioma.cargar("en").terminos("Tomás dragon"), "en", "es").isEmpty());
+        comprobar("un diccionario vacío o que no existe no traduce nada ni falla", Equivalencias.desdeArchivo(raiz.resolve("datos/no-existe.tsv")).cantidad() == 0
+                && Equivalencias.desdeTexto("# nada\n\n").traducir(List.of("carta"), "es", "en").isEmpty());
+        comprobar("las líneas con un código de idioma desconocido se saltan",
+                Equivalencias.desdeTexto("es:carta\tzz:xx\ten:letter\n").traducir(List.of("carta"), "es", "en").equals(List.of("let")));
+        comprobar("una pregunta en el idioma del libro no tiene idiomas candidatos", Idioma.candidatas("¿Qué decía la carta?", Idioma.cargar("es")).isEmpty()
+                && Idioma.candidatas("Where was the quay?", Idioma.cargar("en")).isEmpty());
+        comprobar("una pregunta en inglés sobre un libro en español tiene a «en» como candidato",
+                Idioma.candidatas("What did the letter say?", Idioma.cargar("es")).stream().anyMatch(i -> i.codigo().equals("en")));
+        comprobar("ideogramas solos son chinos o japonés: el que no es el del libro",
+                codigos(Idioma.candidatas("信上说了什么？", Idioma.cargar("ja"))).equals(List.of("zh"))
+                && codigos(Idioma.candidatas("信上说了什么？", Idioma.cargar("zh"))).equals(List.of("ja"))
+                && codigos(Idioma.candidatas("信上说了什么？", Idioma.cargar("en"))).equals(List.of("zh", "ja")));
+        comprobar("kana es japonés y cirílico es ruso, salvo que el libro ya lo sea",
+                codigos(Idioma.candidatas("手紙には何が書いてありましたか？", Idioma.cargar("zh"))).equals(List.of("ja"))
+                && Idioma.candidatas("手紙には何が書いてありましたか？", Idioma.cargar("ja")).isEmpty()
+                && codigos(Idioma.candidatas("Что говорилось в письме?", Idioma.cargar("fr"))).equals(List.of("ru"))
+                && Idioma.candidatas("Что говорилось в письме?", Idioma.cargar("ru")).isEmpty());
+        comprobar("un nombre o una palabra suelta no tiene idioma: no se traduce", Idioma.candidatas("Lucía", Idioma.cargar("en")).isEmpty()
+                && Idioma.candidatas("", Idioma.cargar("en")).isEmpty() && Idioma.candidatas("???", Idioma.cargar("en")).isEmpty());
+        comprobar("con un idioma preferido, un empate lo gana ese", Idioma.detectar("o que dizia a carta", Idioma.cargar("pt")).codigo().equals("pt")
+                && Idioma.detectar("o que dizia a carta", Idioma.cargar("es")).codigo().equals("es"));
+        Conversador conEs = conversadores.get("es");
+        comprobar("los términos de una pregunta en inglés incluyen su traducción al español", conEs.terminosParaBuscar("What did the letter say?").contains("carta"));
+        comprobar("«What did the letter say?» sobre el libro en español cita la carta, con la cabecera en inglés",
+                conEs.responder("What did the letter say?").startsWith("This is what the book says:") && conEs.responder("What did the letter say?").contains("La carta decía solo tres líneas"));
+        comprobar("lo que el libro no dice se contesta en el idioma de la pregunta",
+                conEs.responder("Where are the dragons in the book?").equals(Idioma.cargar("en").mensaje("no-encuentro", "titulo", muestras.get("es").titulo())));
+        comprobar("«Hello» a un libro en español es un saludo, y se responde en inglés", conEs.responder("Hello").startsWith("Hello. I am the assistant for “Las horas de Tomás”"));
+        comprobar("«hola» a un libro en inglés es un saludo, y se responde en español", conversadores.get("en").responder("hola").startsWith("Hola. Soy el asistente de"));
+        comprobar("«谁写了这本书？» a un libro en inglés: el autor, en chino", conversadores.get("en").responder("谁写了这本书？")
+                .equals(Idioma.cargar("zh").mensaje("autor", "titulo", muestras.get("en").titulo(), "autor", muestras.get("en").autor())));
+
+        int preguntasCruzadas = 0;
+        int aciertosCruzados = 0;
+        Map<String, Integer> porPar = new LinkedHashMap<>();
+        for (String linea : Files.readAllLines(raiz.resolve("pruebas/evaluacion-cruzada.tsv"), StandardCharsets.UTF_8)) {
+            if (linea.isBlank() || linea.startsWith("#")) {
+                continue;
+            }
+            String[] c = linea.split("\t");
+            Path ruta = raiz.resolve(c[1]);
+            Libro l = Libro.desdeArchivo(ruta);
+            Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
+            List<String> textos = l.pasajes().stream().map(Pasaje::texto).toList();
+            List<String> aceptables = List.of(c[3].split(","));
+            boolean acierto = false;
+            for (Conversador.Cita cita : cv.pasajesPara(c[2], Conversador.MAX_CITAS)) {
+                if (aceptables.contains(String.valueOf(textos.indexOf(cita.texto())))) {
+                    acierto = true;
+                    break;
+                }
+            }
+            preguntasCruzadas++;
+            aciertosCruzados += acierto ? 1 : 0;
+            porPar.merge(c[0] + "→" + l.idioma(), acierto ? 1 : 0, Integer::sum);
+        }
+        System.out.println("  " + aciertosCruzados + " de " + preguntasCruzadas + "; por pareja: " + porPar);
+        comprobar("la evaluación cruzada acierta al menos 66 de las 72 preguntas", preguntasCruzadas == 72 && aciertosCruzados >= 66, aciertosCruzados + " de " + preguntasCruzadas);
+        comprobar("y al menos 6 de 8 en cada pareja de idiomas", porPar.size() == 9 && porPar.values().stream().allMatch(v -> v >= 6), porPar.toString());
+
+        int filasCruzadas = 0;
+        for (String linea : Files.readAllLines(raiz.resolve("pruebas/vectores-cruzados.tsv"), StandardCharsets.UTF_8)) {
+            if (linea.isBlank() || linea.startsWith("#")) {
+                continue;
+            }
+            String[] c = linea.split("\t", -1);
+            Path ruta = raiz.resolve(c[0]);
+            Libro l = Libro.desdeArchivo(ruta);
+            Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
+            List<Conversador.Cita> citas = cv.pasajesPara(c[1], 1);
+            int pasaje = citas.isEmpty() ? -1 : l.pasajes().stream().map(Pasaje::texto).toList().indexOf(citas.get(0).texto());
+            String puntaje = String.format(Locale.ROOT, "%.6f", citas.isEmpty() ? 0.0 : citas.get(0).puntaje());
+            filasCruzadas++;
+            String terminos = String.join(" ", cv.terminosParaBuscar(c[1]));
+            if (!terminos.equals(c[2]) || pasaje != Integer.parseInt(c[3]) || !puntaje.equals(c[4])) {
+                comprobar(c[0] + " «" + c[1] + "»: términos, pasaje y puntaje", false, "obtuve «" + terminos + "», pasaje " + pasaje);
+            }
+        }
+        comprobar("las " + filasCruzadas + " preguntas de pruebas/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", filasCruzadas == 72, String.valueOf(filasCruzadas));
 
         System.out.println("\n" + total + " pruebas, " + fallos + " fallos");
         System.exit(fallos == 0 ? 0 : 1);

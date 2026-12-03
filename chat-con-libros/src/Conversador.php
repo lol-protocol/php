@@ -43,8 +43,12 @@ final class Conversador
     /** @var list<string> las palabras más repetidas del libro */
     private array $temas;
 
-    /** El idioma del libro: con él se normaliza, se entienden las preguntas y se responde. */
+    /** El idioma del libro: con él se normaliza y se busca. */
     private Idioma $idioma;
+
+    /** La última pregunta y su idioma, para no detectarlo dos veces en el mismo turno. */
+    private string $ultimaPregunta = "\0";
+    private Idioma $idiomaUltimaPregunta;
 
     public function __construct(
         private readonly Libro $libro,
@@ -53,6 +57,7 @@ final class Conversador
         ?Parafrasea $parafrasea = null,
     ) {
         $this->idioma = Idioma::cargar($libro->idioma);
+        $this->idiomaUltimaPregunta = $this->idioma;
         $this->ajustes = $ajustes ?? Ajustes::paraLibro($libro);
         $this->unidades = $this->ajustes->ventana > 0
             ? Ventanas::partir($libro->pasajes, $this->ajustes->ventana, $this->ajustes->solape, $this->ajustes->corto)
@@ -174,17 +179,61 @@ final class Conversador
                 ? 'Estilo original: te muestro el texto como lo escribió el autor. Escribe /moderno para volver al español de hoy.'
                 : 'Estilo moderno: te lo cuento en español de hoy, con el texto original debajo. Escribe /original para verlo solo como lo escribió el autor.';
         }
+        // Se entiende en el idioma del libro; si no, en el de la pregunta y, si no, en cualquiera de los 9
+        // («hola» a un libro en inglés es un saludo) y se responde en el idioma en que se entendió.
+        foreach ($this->idiomasParaEntender($pregunta) as $idioma) {
+            $clave = $idioma->intencion($pregunta);
+            if ($clave !== null) {
+                return $this->contestar($idioma, $clave);
+            }
+        }
+        return null;
+    }
+
+    /** La respuesta de una pregunta de reglas («saludo», «autor»…), en el idioma $i. */
+    private function contestar(Idioma $i, string $clave): string
+    {
         $datos = ['titulo' => $this->libro->titulo, 'autor' => $this->libro->autor];
-        return match ($i->intencion($pregunta)) {
+        return match ($clave) {
             'saludo' => $i->mensaje('saludo', $datos),
             'ayuda' => $i->mensaje('ayuda', $datos),
             'autor' => $i->mensaje('autor', $datos),
             'titulo' => $this->libro->obras === []
                 ? $i->mensaje('titulo', $datos)
-                : $i->mensaje('coleccion.titulo', ['titulo' => $this->libro->titulo, 'obras' => $this->lista($this->libro->obras)]),
-            'resumen' => $this->resumen(),
-            default => null,
+                : $i->mensaje('coleccion.titulo', ['titulo' => $this->libro->titulo, 'obras' => $this->lista($this->libro->obras, $i)]),
+            default => $this->resumen($i),
         };
+    }
+
+    /**
+     * El idioma del libro, el de la pregunta (si se reconoce y es otro) y los demás, en ese orden.
+     *
+     * @return list<Idioma>
+     */
+    private function idiomasParaEntender(string $pregunta): array
+    {
+        $orden = [$this->idioma];
+        $de = $this->idiomaDeLaPregunta($pregunta);
+        if ($de->codigo !== $this->idioma->codigo) {
+            $orden[] = $de;
+        }
+        foreach (Idioma::todos() as $idioma) {
+            if (!in_array($idioma, $orden, true)) {
+                $orden[] = $idioma;
+            }
+        }
+        return $orden;
+    }
+
+    /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */
+    private function idiomaDeLaPregunta(string $pregunta): Idioma
+    {
+        if ($this->ultimaPregunta !== $pregunta) {
+            $detectado = Idioma::detectar($pregunta, $this->idioma);
+            $this->idiomaUltimaPregunta = $detectado->codigo === Idioma::GENERICO ? $this->idioma : $detectado;
+            $this->ultimaPregunta = $pregunta;
+        }
+        return $this->idiomaUltimaPregunta;
     }
 
     /**
@@ -195,7 +244,7 @@ final class Conversador
      */
     public function pasajesPara(string $pregunta, int $max = self::MAX_CITAS): array
     {
-        $terminos = $this->terminosDe($pregunta);
+        $terminos = $this->terminosParaBuscar($pregunta);
         if ($this->indiceTexto !== null) {
             return $this->enDosPasos($terminos, $max);
         }
@@ -267,31 +316,47 @@ final class Conversador
     }
 
     /**
-     * Los términos de búsqueda de una pregunta, con sus sinónimos.
+     * Los términos con que se busca una pregunta: los suyos en el idioma del libro, los que el diccionario de equivalencias
+     * da si está en otro idioma, y los sinónimos de unos y otros.
      *
      * @return list<string>
      */
-    private function terminosDe(string $pregunta): array
+    public function terminosParaBuscar(string $pregunta): array
     {
+        // Las palabras de la pregunta tal como las lee el idioma del libro (sirven para los nombres propios) y, si la
+        // pregunta puede estar en otro idioma, lo que el diccionario de equivalencias dice de las suyas.
         $terminos = $this->idioma->terminos($pregunta);
+        foreach (Idioma::candidatas($pregunta, $this->idioma) as $de) {
+            foreach (Equivalencias::estandar()->traducir($de->terminos($pregunta), $de->codigo, $this->idioma->codigo) as $t) {
+                if (!in_array($t, $terminos, true)) {
+                    $terminos[] = $t;
+                }
+            }
+        }
         return $this->sinonimos !== null ? $this->sinonimos->expandir($terminos) : $terminos;
     }
 
-    /** El mensaje de «no encuentro eso», que también usan el modo con IA y la web. */
-    public function noEncuentro(): string
+    /** Cuántos términos de búsqueda tiene una pregunta (una muy corta se completa con la anterior: ver Dialogo). */
+    public function cantidadDeTerminos(string $pregunta): int
     {
-        return $this->idioma->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
+        return count($this->idioma->terminos($pregunta));
     }
 
-    private function resumen(): string
+    /** El mensaje de «no encuentro eso», que también usan el modo con IA y la web. */
+    public function noEncuentro(string $pregunta = ''): string
     {
-        $i = $this->idioma;
+        $i = $pregunta === '' ? $this->idioma : $this->idiomaDeLaPregunta($pregunta);
+        return $i->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
+    }
+
+    private function resumen(Idioma $i): string
+    {
         $separador = $i->mensaje('separador') . ($i->escritura === 'cjk' ? '' : ' ');
         $temas = $this->temas === [] ? $i->mensaje('resumen.sin-temas') : implode($separador, $this->temas);
         if ($this->libro->obras !== []) {
             return $i->mensaje('coleccion.resumen', [
                 'titulo' => $this->libro->titulo, 'autor' => $this->libro->autor, 'n' => (string) count($this->libro->obras),
-                'obras' => $this->lista($this->libro->obras), 'temas' => $temas,
+                'obras' => $this->lista($this->libro->obras, $i), 'temas' => $temas,
             ]);
         }
         $primero = $this->libro->pasajes[0]['texto'] ?? '';
@@ -303,10 +368,10 @@ final class Conversador
     {
         $pasajes = $this->pasajesPara($pregunta);
         if ($pasajes === []) {
-            return $this->noEncuentro();
+            return $this->noEncuentro($pregunta);
         }
         if ($this->parafrasea !== null) {
-            $r = $this->parafrasea->responder($this->terminosDe($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo);
+            $r = $this->parafrasea->responder($this->terminosParaBuscar($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo);
             $lineas = [$r['texto']];
             if (isset($pasajes[1])) {
                 $lineas[] = 'También: [' . $pasajes[1]['capitulo'] . '] «' . self::extracto($pasajes[1]['texto']) . '»';
@@ -314,7 +379,7 @@ final class Conversador
             return implode("\n\n", $lineas);
         }
 
-        $lineas = [$this->idioma->mensaje('cita.cabecera')];
+        $lineas = [$this->idiomaDeLaPregunta($pregunta)->mensaje('cita.cabecera')];
         foreach ($pasajes as $pasaje) {
             $lineas[] = '— [' . $pasaje['capitulo'] . '] «' . self::extracto($pasaje['texto']) . '»';
         }
@@ -322,13 +387,12 @@ final class Conversador
     }
 
     /**
-     * «A», «A y B», «A, B y C» con cada título entre las comillas del idioma, y «y» en el idioma del libro.
+     * «A», «A y B», «A, B y C» con cada título entre las comillas del idioma $i, y «y» en ese idioma.
      *
      * @param list<string> $titulos
      */
-    private function lista(array $titulos): string
+    private function lista(array $titulos, Idioma $i): string
     {
-        $i = $this->idioma;
         $citados = array_map(fn (string $t): string => $i->mensaje('titulo-entre-comillas', ['texto' => $t]), $titulos);
         if (count($citados) <= 1) {
             return implode('', $citados);
