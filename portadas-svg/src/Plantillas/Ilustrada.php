@@ -9,6 +9,7 @@ use PortadasSvg\Libro;
 use PortadasSvg\Mayusculas;
 use PortadasSvg\Plantilla;
 use PortadasSvg\Rectangulo;
+use PortadasSvg\Svg;
 
 /**
  * Libro ilustrado: la imagen del libro (`imagen`) ocupa la parte de arriba de la portada, a sangre, y debajo va una
@@ -18,13 +19,19 @@ final class Ilustrada extends Plantilla
 {
     /** Fracción del alto de la portada que ocupa la imagen. */
     private const IMAGEN_ALTO = 0.58;
-    /** Emblema que sustituye a la imagen: radio (fracción del ancho) y trazo. */
-    private const EMBLEMA_RADIO = 0.28;
+    /** Sin imagen: anillos concéntricos tenues (el mayor, como fracción del ancho y sin salirse de la zona), el emblema dentro de ellos (fracción del anillo mayor) y su trazo. */
+    private const ANILLO_RADIO = 0.43;
+    private const ANILLO_MARGEN = 6.0;
+    private const ANILLO_INTERIOR = 0.78;
+    private const ANILLO_OPACIDAD = 0.35;
+    private const ANILLO_TRAZO = 0.3;
+    private const EMBLEMA_RADIO = 0.55;
     private const EMBLEMA_TRAZO = 0.5;
+    private const CENTRO_RADIO = 1.2;
     /** Título: alto disponible bajo la imagen (fracción del alto de la portada) y tamaño. */
     private const TITULO_ALTO = 0.2;
     private const TITULO_ARRIBA = 6.0;
-    private const TITULO_TAMANO_MAX = 11.0;
+    private const TITULO_TAMANO_MAX = 12.0;
     private const TITULO_TAMANO_MIN = 6.0;
     /** Subtítulo: alto disponible y tamaño. */
     private const SUBTITULO_ALTO = 12.0;
@@ -74,9 +81,17 @@ final class Ilustrada extends Plantilla
             $svg .= $this->imagen($libro->imagen, $zona, 'xMidYMid slice');
         } else {
             $svg .= $this->rectangulo($zona, ['fill' => $colores['acento'], 'fill-opacity' => 0.12]);
+            $cy = $panel->y + $alto / 2;
+            $mayor = min($panel->ancho * self::ANILLO_RADIO, $alto / 2 - self::ANILLO_MARGEN);
+            $anillos = '';
+            foreach ([$mayor, $mayor * self::ANILLO_INTERIOR] as $radio) {
+                $anillos .= Svg::elemento('circle', ['cx' => $cx, 'cy' => $cy, 'r' => $radio, 'fill' => 'none', 'stroke' => $colores['acento'], 'stroke-width' => self::ANILLO_TRAZO]);
+            }
+            $svg .= Svg::elemento('g', ['opacity' => self::ANILLO_OPACIDAD], $anillos);
             if ($libro->tradicion !== null) {
-                $radio = $panel->ancho * self::EMBLEMA_RADIO;
-                $svg .= $this->adorno($libro)->emblema($cx, $panel->y + $alto / 2, $radio, $colores['acento'], self::EMBLEMA_TRAZO);
+                $svg .= $this->adorno($libro)->emblema($cx, $cy, $mayor * self::EMBLEMA_RADIO, $colores['acento'], self::EMBLEMA_TRAZO);
+            } else {
+                $svg .= Svg::elemento('circle', ['cx' => $cx, 'cy' => $cy, 'r' => self::CENTRO_RADIO, 'fill' => $colores['acento']]);
             }
         }
         $svg .= $this->rectangulo(new Rectangulo($panel->x, $panel->y + $alto, $panel->ancho + $sangrado, self::FILETE_ALTO), ['fill' => $colores['acento']]);
