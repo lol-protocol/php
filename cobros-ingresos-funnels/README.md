@@ -137,6 +137,9 @@ servidor, el seed y los tests, para que los tres apunten a la misma base.
 
 ## Despliegue en producción
 
+> **Primer despliegue paso a paso:** [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md) (en orden, con la comprobación de cada paso).
+> Lo que sigue explica cada pieza.
+
 `php -S` (el comando de arriba) es el servidor de desarrollo embebido de PHP.
 El propio manual de PHP dice que no está pensado para producción (es
 mono-proceso, sin tuning de rendimiento ni manejo serio de concurrencia). Para
