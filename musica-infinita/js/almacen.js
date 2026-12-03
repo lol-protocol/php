@@ -48,8 +48,16 @@
 
   function cargarAjustes(ajustes) {
     try {
-      Object.assign(ajustes, JSON.parse(raiz.localStorage.getItem('musica-infinita:ajustes') || '{}'));
-    } catch (e) { /* ajustes dañados: los de siempre */ }
+      const d = JSON.parse(raiz.localStorage.getItem('musica-infinita:ajustes') || '{}');
+      if (!d || typeof d !== 'object' || Array.isArray(d)) return;
+      // solo los ajustes que existen, y del mismo tipo que el de siempre (quien llama valida el rango)
+      for (const k of Object.keys(ajustes)) {
+        if (!Object.prototype.hasOwnProperty.call(d, k)) continue;
+        const por = ajustes[k];
+        const v = d[k];
+        if (por === null ? (typeof v === 'boolean' || v === null) : typeof v === typeof por && (typeof v !== 'number' || Number.isFinite(v))) ajustes[k] = v;
+      }
+    } catch (e) { /* ajustes dañados o sin almacenamiento: los de siempre */ }
   }
 
   /** Los ajustes propios de la MilkDrop (una lista de objetos ya validados al leerlos). */
@@ -86,6 +94,22 @@
     return out;
   }
 
+  /** Los MIDI que la persona apagó: una lista de ids (o null si nunca eligió, o si está dañada). */
+  function cargarApagados() {
+    try {
+      const l = JSON.parse(raiz.localStorage.getItem('musica-infinita:apagados'));
+      return Array.isArray(l) ? l.filter(function (x) { return typeof x === 'string'; }) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function guardarApagados(ids) {
+    try {
+      raiz.localStorage.setItem('musica-infinita:apagados', JSON.stringify(ids));
+    } catch (e) { /* sin almacenamiento */ }
+  }
+
   /** Favoritos, listas e historial en bruto: quien los lee los sanea (sesiones.js). */
   function guardarSesiones(datos) {
     try {
@@ -105,5 +129,5 @@
     }
   }
 
-  raiz.Almacen = { BD: BD, guardarAjustes: guardarAjustes, cargarAjustes: cargarAjustes, guardarPresets: guardarPresets, cargarPresets: cargarPresets, guardarPistas: guardarPistas, cargarPistas: cargarPistas, guardarSesiones: guardarSesiones, cargarSesiones: cargarSesiones };
+  raiz.Almacen = { BD: BD, guardarAjustes: guardarAjustes, cargarAjustes: cargarAjustes, guardarPresets: guardarPresets, cargarPresets: cargarPresets, guardarPistas: guardarPistas, cargarApagados: cargarApagados, guardarApagados: guardarApagados, cargarPistas: cargarPistas, guardarSesiones: guardarSesiones, cargarSesiones: cargarSesiones };
 })(window);

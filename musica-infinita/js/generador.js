@@ -797,6 +797,12 @@
       return Math.max(1, Math.min(127, Math.round(v)));
     }
     function emitir(voz, programa, nota, p, durP, vel) {
+      // una melodía de rango enorme (de un MIDI con un glissando, o dañado) puede salirse de las 88 teclas
+      // del piano: la nota se pliega por octavas (la batería no, que sus notas son otra cosa)
+      if (voz !== 'bateria') {
+        if (nota > 108) nota -= 12 * Math.ceil((nota - 108) / 12);
+        else if (nota < 21) nota += 12 * Math.ceil((21 - nota) / 12);
+      }
       self.cola.push({
         t: Math.max(t0, hum(tiempo(p))),
         dur: Math.max(0.04, durP * seg),

@@ -98,8 +98,10 @@
         const hi = st & 0xf0;
         const canal = st & 0x0f;
         estado = st;
-        const d1 = r.u8();
-        const d2 = hi === 0xc0 || hi === 0xd0 ? 0 : r.u8();
+        // un byte de datos MIDI es de 7 bits: uno con el bit alto puesto es un archivo dañado, y se enmascara
+        // para que no salgan notas o velocidades fuera de 0..127
+        const d1 = r.u8() & 0x7f;
+        const d2 = hi === 0xc0 || hi === 0xd0 ? 0 : r.u8() & 0x7f;
         eventos.push({ tick: tick, tipo: hi, canal: canal, d1: d1, d2: d2 });
       }
     }
@@ -145,8 +147,19 @@
     };
   }
 
+  /** Lee un MIDI. Lanza un Error con un mensaje claro si el archivo no es un MIDI o está dañado. */
   function leer(datos) {
     const b = aBytes(datos);
+    try {
+      return leerBytes(b);
+    } catch (e) {
+      // un archivo dañado puede hacer que el lector se salga de sus límites: se dice como lo que es
+      if (e instanceof RangeError || e instanceof TypeError) throw new Error('El archivo MIDI está dañado o incompleto', { cause: e });
+      throw e;
+    }
+  }
+
+  function leerBytes(b) {
     let pos = 0;
     // Algunos .mid vienen envueltos en RIFF (RMID): se busca el trozo MThd.
     if (texto(b, 0, 4) === 'RIFF') {
@@ -185,7 +198,8 @@
         if (e.meta === 0x51 && e.datos.length >= 3) {
           const uspq = (e.datos[0] << 16) | (e.datos[1] << 8) | e.datos[2];
           if (uspq > 0) tempos.push({ tick: e.tick, uspq: uspq });
-        } else if (e.meta === 0x58 && e.datos.length >= 2) {
+        } else if (e.meta === 0x58 && e.datos.length >= 2 && e.datos[0] >= 1 && e.datos[0] <= 64 && e.datos[1] <= 6) {
+          // un compás imposible (0 pulsos, o una figura de 2^192) es un archivo dañado: se ignora
           compases.push({ tick: e.tick, num: e.datos[0], den: Math.pow(2, e.datos[1]) });
         } else if (e.meta === 0x03 && !nombres[p]) {
           nombres[p] = textoMeta(e.datos).replace(/\0/g, '').trim();
