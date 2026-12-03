@@ -498,6 +498,11 @@ anular como siempre.
 - **Se puede deshacer 7 días** (`AnonimizacionRepository::PLAZO_DIAS`). Los originales se guardan aparte, en
   `datos_anonimizados` y `datos_anonimizados_funnel`, con su `vence_en`; la ficha ofrece «Deshacer la anonimización»
   hasta entonces. Si el email original lo tomó otro cliente mientras tanto, deshacer avisa y no cambia nada.
+- **También por comando**, cuando alguien lo pide por escrito: `php bin/anonimizar.php ID --confirmar=EMAIL` (el mismo email que
+  pide la pantalla), `--simular` para ver si se podría sin cambiar nada y `--deshacer`. Hace lo mismo que el botón
+  (`AnonimizacionRepository::anonimizarYAuditar`), anota en la auditoría que fue «por la línea de comandos» y **nunca imprime
+  nombre, email ni ciudad**. Termina con `0` si hizo lo pedido, `1` si no se pudo (no existe, ya estaba anonimizado, el email no es el
+  suyo, venció el plazo) y `2` si los argumentos están mal.
 - **Pasado el plazo es definitivo**: `php bin/purgar_anonimizados.php` borra los originales vencidos. Va en el cron, una
   vez por día (`17 3 * * *  cd /ruta/cobros-ingresos-funnels && php bin/purgar_anonimizados.php`). Sin ese cron los
   datos personales **siguen guardados** después de los 7 días, aunque la pantalla ya no ofrezca deshacer.
@@ -804,6 +809,7 @@ bin/                    los comandos, todos con `php bin/<comando>.php`:
                         vez por día)
   estado.php             el estado en una pantalla: base, migraciones, tasas y respaldos
                         (termina con 1 si algo pide atención; ver «Estado del sistema»)
+  anonimizar.php         anonimiza a un cliente por comando, o lo deshace (ver «Anonimizar un cliente»)
   purgar_anonimizados.php borra los datos originales de los clientes anonimizados cuyo plazo
                         para deshacer venció (cron, una vez por día; ver «Anonimizar un cliente»)
   recrear_con_datos_de_ejemplo.php   SOLO desarrollo: rearma la base y carga datos de ejemplo

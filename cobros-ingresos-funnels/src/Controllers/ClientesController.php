@@ -6,7 +6,6 @@ namespace App\Controllers;
 
 use App\Avisos;
 use App\ClienteMenorDeEdad;
-use App\Database;
 use App\EnvioUnico;
 use App\MayoriaDeEdad;
 use App\Paginacion;
@@ -138,15 +137,7 @@ final class ClientesController
             if (mb_strtolower($escrito) !== mb_strtolower((string) $cliente['email'])) {
                 $error = 'El email que escribiste no es el del cliente: no se anonimizó.';
             } else {
-                Database::transaccion(static function () use ($id): void {
-                    if ((new AnonimizacionRepository())->anonimizar($id)) {
-                        AuditoriaRepository::auditar('anonimizar', 'cliente', $id, sprintf(
-                            'Cliente #%d anonimizado (nombre, email y ciudad); se puede deshacer durante %d días.',
-                            $id,
-                            AnonimizacionRepository::PLAZO_DIAS
-                        ));
-                    }
-                });
+                (new AnonimizacionRepository())->anonimizarYAuditar($id, 'desde la pantalla');
                 Peticion::redirigir('?page=cliente&id=' . $id . '&anonimizado=' . $id);
             }
         }
@@ -176,14 +167,7 @@ final class ClientesController
         }
 
         try {
-            $hecho = Database::transaccion(static function () use ($id): bool {
-                if (!(new AnonimizacionRepository())->deshacer($id)) {
-                    return false;
-                }
-                AuditoriaRepository::auditar('deshacer', 'cliente', $id, "Cliente #{$id}: se deshizo la anonimización.");
-
-                return true;
-            });
+            $hecho = (new AnonimizacionRepository())->deshacerYAuditar($id, 'desde la pantalla');
         } catch (\PDOException) {
             // El email original lo tomo otro cliente mientras tanto (unico): no se cambia nada.
             Peticion::redirigir('?page=cliente&id=' . $id . '&sin_restaurar=' . $id);
