@@ -338,8 +338,13 @@ public final class Idioma {
 
     // ---- detección ------------------------------------------------------------------------------
 
-    /** El idioma de un texto: por la escritura y, en alfabeto latino, por cuál tiene más palabras vacías (mín. 12 %). */
-    public static Idioma detectar(String texto) {
+    /** Desde cuántos idiomas se traduce una pregunta: los de alfabeto latino se parecen (es, pt, it empatan a menudo). */
+    private static final int CANDIDATAS = 3;
+
+    private record Analisis(long letras, long kana, long han, long cirilico, String muestra) {
+    }
+
+    private static Analisis analizar(String texto) {
         int[] cps = texto.codePoints().limit(30000).toArray();
         long letras = 0;
         long kana = 0;
@@ -358,45 +363,111 @@ public final class Idioma {
                 cirilico++;
             }
         }
-        if (letras == 0) {
-            return generico();
-        }
-        if (kana * 20 >= letras) {
-            return cargar("ja");
-        }
-        if (han * 5 >= letras) {
-            return cargar("zh");
-        }
-        if (cirilico * 5 >= letras * 2) {
-            return cargar("ru");
-        }
+        return new Analisis(letras, kana, han, cirilico, new String(cps, 0, cps.length));
+    }
 
-        String muestra = new String(cps, 0, cps.length);
+    private record Puntajes(Map<String, Integer> aciertos, int terminos) {
+    }
+
+    /** De cada idioma de alfabeto latino, cuántas de las primeras palabras del texto son palabras vacías suyas. */
+    private static Puntajes puntajesLatinos(String muestra) {
         Matcher m = LETRAS_Y_CIFRAS.matcher(generico().normalizar(muestra));
         List<String> terminos = new ArrayList<>();
         while (m.find() && terminos.size() < TERMINOS_PARA_DETECTAR) {
             terminos.add(m.group());
         }
-        Idioma mejor = null;
-        int mejorAciertos = 0;
+        Map<String, Integer> aciertos = new java.util.LinkedHashMap<>();
         for (Idioma idioma : todos()) {
             if (!idioma.escritura.equals("latina")) {
                 continue;
             }
-            int aciertos = 0;
+            int n = 0;
             for (String t : terminos) {
                 if (idioma.vacias.contains(t)) {
-                    aciertos++;
+                    n++;
                 }
             }
-            if (aciertos > mejorAciertos) {
-                mejor = idioma;
-                mejorAciertos = aciertos;
+            aciertos.put(idioma.codigo, n);
+        }
+        return new Puntajes(aciertos, terminos.size());
+    }
+
+    /** El idioma de un texto: por la escritura y, en alfabeto latino, por cuál tiene más palabras vacías (mín. 12 %). */
+    public static Idioma detectar(String texto) {
+        return detectar(texto, null);
+    }
+
+    /** Con un idioma preferido (el del libro), un empate lo gana ese; unos ideogramas solos, si es chino o japonés, también. */
+    public static Idioma detectar(String texto, Idioma preferido) {
+        Analisis a = analizar(texto);
+        if (a.letras == 0) {
+            return generico();
+        }
+        if (a.kana * 20 >= a.letras) {
+            return cargar("ja");
+        }
+        if (a.han * 5 >= a.letras) {
+            return preferido != null && preferido.escritura.equals("cjk") ? preferido : cargar("zh");
+        }
+        if (a.cirilico * 5 >= a.letras * 2) {
+            return cargar("ru");
+        }
+        Puntajes p = puntajesLatinos(a.muestra);
+        Idioma mejor = null;
+        int mejorAciertos = 0;
+        for (Map.Entry<String, Integer> e : p.aciertos.entrySet()) {
+            if (e.getValue() > mejorAciertos) {
+                mejor = cargar(e.getKey());
+                mejorAciertos = e.getValue();
             }
         }
-        if (mejor == null || terminos.isEmpty() || (long) mejorAciertos * 100 < (long) terminos.size() * MINIMO_VACIAS_POR_CIEN) {
+        if (preferido != null && mejorAciertos > 0 && p.aciertos.getOrDefault(preferido.codigo, -1) == mejorAciertos) {
+            mejor = preferido;
+        }
+        if (mejor == null || p.terminos == 0 || (long) mejorAciertos * 100 < (long) p.terminos * MINIMO_VACIAS_POR_CIEN) {
             return generico();
         }
         return mejor;
+    }
+
+    /**
+     * Los idiomas, distintos del del libro, en que podría estar escrita una pregunta, para traducirla con el diccionario
+     * de equivalencias desde cada uno (ver Idioma.php): vacía si parece estar en el idioma del libro.
+     */
+    public static List<Idioma> candidatas(String texto, Idioma libro) {
+        Analisis a = analizar(texto);
+        if (a.letras == 0) {
+            return List.of();
+        }
+        if (a.kana * 20 >= a.letras) {
+            return libro.codigo.equals("ja") ? List.of() : List.of(cargar("ja"));
+        }
+        if (a.han * 5 >= a.letras) {
+            List<Idioma> cjk = new ArrayList<>();
+            for (String c : List.of("zh", "ja")) {
+                if (!c.equals(libro.codigo)) {
+                    cjk.add(cargar(c));
+                }
+            }
+            return cjk;
+        }
+        if (a.cirilico * 5 >= a.letras * 2) {
+            return libro.codigo.equals("ru") ? List.of() : List.of(cargar("ru"));
+        }
+        Puntajes p = puntajesLatinos(a.muestra);
+        int delLibro = p.aciertos.getOrDefault(libro.codigo, 0);
+        List<Map.Entry<String, Integer>> candidatas = new ArrayList<>();
+        for (Map.Entry<String, Integer> e : p.aciertos.entrySet()) {
+            if (!e.getKey().equals(libro.codigo) && e.getValue() > 0 && e.getValue() >= delLibro
+                    && (long) e.getValue() * 100 >= (long) p.terminos * MINIMO_VACIAS_POR_CIEN) {
+                candidatas.add(e);
+            }
+        }
+        candidatas.sort((x, y) -> Integer.compare(y.getValue(), x.getValue())); // estable: a igual puntaje, el orden de CODIGOS
+        List<Idioma> salida = new ArrayList<>();
+        for (int i = 0; i < Math.min(CANDIDATAS, candidatas.size()); i++) {
+            salida.add(cargar(candidatas.get(i).getKey()));
+        }
+        return salida;
     }
 }

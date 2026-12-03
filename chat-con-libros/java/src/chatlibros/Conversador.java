@@ -88,18 +88,49 @@ public final class Conversador {
             // La paráfrasis y sus estilos son de PHP (libros largos en español); aquí nunca están.
             return idioma.mensaje("estilo.no-disponible");
         }
-        String[] datos = {"titulo", libro.titulo(), "autor", libro.autor()};
-        String i = idioma.intencion(pregunta);
-        if (i == null) {
-            return null;
+        // Se entiende en el idioma del libro; si no, en el de la pregunta y, si no, en cualquiera de los 9
+        // («hola» a un libro en inglés es un saludo) y se responde en el idioma en que se entendió.
+        for (Idioma i : idiomasParaEntender(pregunta)) {
+            String clave = i.intencion(pregunta);
+            if (clave != null) {
+                return contestar(i, clave);
+            }
         }
-        return switch (i) {
-            case "saludo" -> idioma.mensaje("saludo", datos);
-            case "ayuda" -> idioma.mensaje("ayuda", datos);
-            case "autor" -> idioma.mensaje("autor", datos);
-            case "titulo" -> idioma.mensaje("titulo", datos);
-            default -> resumen();
+        return null;
+    }
+
+    /** La respuesta de una pregunta de reglas («saludo», «autor»…), en el idioma i. */
+    private String contestar(Idioma i, String clave) {
+        String[] datos = {"titulo", libro.titulo(), "autor", libro.autor()};
+        return switch (clave) {
+            case "saludo" -> i.mensaje("saludo", datos);
+            case "ayuda" -> i.mensaje("ayuda", datos);
+            case "autor" -> i.mensaje("autor", datos);
+            case "titulo" -> i.mensaje("titulo", datos);
+            default -> resumen(i);
         };
+    }
+
+    /** El idioma del libro, el de la pregunta (si se reconoce y es otro) y los demás, en ese orden. */
+    private List<Idioma> idiomasParaEntender(String pregunta) {
+        List<Idioma> orden = new ArrayList<>();
+        orden.add(idioma);
+        Idioma de = idiomaDeLaPregunta(pregunta);
+        if (!de.codigo().equals(idioma.codigo())) {
+            orden.add(de);
+        }
+        for (Idioma i : Idioma.todos()) {
+            if (orden.stream().noneMatch(o -> o.codigo().equals(i.codigo()))) {
+                orden.add(i);
+            }
+        }
+        return orden;
+    }
+
+    /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */
+    private Idioma idiomaDeLaPregunta(String pregunta) {
+        Idioma detectado = Idioma.detectar(pregunta, idioma);
+        return detectado.codigo().equals(Idioma.GENERICO) ? idioma : detectado;
     }
 
     /**
@@ -107,10 +138,7 @@ public final class Conversador {
      * parecido al menos, y solo los que pasan el umbral.
      */
     public List<Cita> pasajesPara(String pregunta, int max) {
-        List<String> terminos = idioma.terminos(pregunta);
-        if (sinonimos != null) {
-            terminos = sinonimos.expandir(terminos);
-        }
+        List<String> terminos = terminosParaBuscar(pregunta);
         List<Cita> citas = new ArrayList<>();
         for (Indice.Resultado r : indice.buscar(terminos, max)) {
             if (r.puntaje() < UMBRAL) {
@@ -122,12 +150,38 @@ public final class Conversador {
         return citas;
     }
 
-    /** El mensaje de «no encuentro eso». */
-    public String noEncuentro() {
-        return idioma.mensaje("no-encuentro", "titulo", libro.titulo());
+    /**
+     * Los términos con que se busca una pregunta: los suyos en el idioma del libro, los que el diccionario de equivalencias
+     * da si está en otro idioma, y los sinónimos de unos y otros.
+     */
+    public List<String> terminosParaBuscar(String pregunta) {
+        List<String> terminos = new ArrayList<>(idioma.terminos(pregunta));
+        for (Idioma de : Idioma.candidatas(pregunta, idioma)) {
+            for (String t : Equivalencias.estandar().traducir(de.terminos(pregunta), de.codigo(), idioma.codigo())) {
+                if (!terminos.contains(t)) {
+                    terminos.add(t);
+                }
+            }
+        }
+        return sinonimos != null ? sinonimos.expandir(terminos) : terminos;
     }
 
-    private String resumen() {
+    /** Cuántos términos de búsqueda tiene una pregunta. */
+    public int cantidadDeTerminos(String pregunta) {
+        return idioma.terminos(pregunta).size();
+    }
+
+    /** El mensaje de «no encuentro eso», en el idioma de la pregunta (o del libro, si no se dice la pregunta). */
+    public String noEncuentro() {
+        return noEncuentro("");
+    }
+
+    public String noEncuentro(String pregunta) {
+        Idioma i = pregunta.isEmpty() ? idioma : idiomaDeLaPregunta(pregunta);
+        return i.mensaje("no-encuentro", "titulo", libro.titulo());
+    }
+
+    private String resumen(Idioma idioma) {
         String separador = idioma.mensaje("separador") + (idioma.escritura().equals("cjk") ? "" : " ");
         String temas = this.temas.isEmpty() ? idioma.mensaje("resumen.sin-temas") : String.join(separador, this.temas);
         String primero = libro.pasajes().isEmpty() ? "" : libro.pasajes().get(0).texto();
@@ -138,10 +192,10 @@ public final class Conversador {
     private String citar(String pregunta) {
         List<Cita> citas = pasajesPara(pregunta, MAX_CITAS);
         if (citas.isEmpty()) {
-            return noEncuentro();
+            return noEncuentro(pregunta);
         }
         List<String> lineas = new ArrayList<>();
-        lineas.add(idioma.mensaje("cita.cabecera"));
+        lineas.add(idiomaDeLaPregunta(pregunta).mensaje("cita.cabecera"));
         for (Cita cita : citas) {
             lineas.add("— [" + cita.capitulo() + "] «" + extracto(cita.texto(), 350) + "»");
         }

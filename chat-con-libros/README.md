@@ -16,6 +16,8 @@ francés, portugués, italiano, alemán, ruso, chino y japonés (ver «Idiomas»
 idioma se busca igual, sin palabras vacías ni raíz de palabras. El idioma lo dice el libro o se
 detecta solo, y el chat entiende las preguntas y responde en ese idioma.
 
+La pregunta puede ir en otro idioma que el del libro, con un diccionario pequeño de términos comunes.
+
 El núcleo está en PHP sin dependencias, con un port a Java de la búsqueda que da las mismas
 respuestas, en los mismos idiomas. La web y el modo con IA son solo PHP.
 
@@ -103,7 +105,7 @@ repositorio, porque la mayoría tiene derechos de autor.
   en hiragana no se indexa.
 - **Sinónimos:** hay por idioma (`datos/sinonimos/<código>.tsv`; por ahora de es, en y ru) y por
   libro (`<libro>.sinonimos.tsv`).
-- **La pregunta va en el idioma del libro.** Preguntar en otro idioma todavía no funciona.
+- **La pregunta puede ir en otro idioma que el del libro:** ver «Preguntar en otro idioma».
 - **Para agregar un idioma:** copia un perfil de `datos/idiomas/`, tradúcelo, agrega su código a
   `CODIGOS` en `src/Idioma.php` y en `Idioma.java`, y escribe el cuento y las preguntas de ejemplo
   (`ejemplos/muestra-<código>.txt` y `pruebas/evaluacion-idiomas.tsv`), `pruebas/frases-idiomas.tsv` y
@@ -224,6 +226,28 @@ de ejemplo, muestra el modelo, el tiempo y la respuesta, y sale con 0 si la reda
   que responda bien. Tampoco activé el reintento automático con otro modelo ante una negativa
   (`fallbacks`): el SDK de PHP lo permite, pero su forma exacta no está documentada aquí.
 
+## Preguntar en otro idioma
+
+Una pregunta no tiene que estar en el idioma del libro: `What did the letter say?` sobre un libro en español, `信上说了什么？`
+sobre uno en inglés, `Что говорилось в письме?` sobre uno en francés. `datos/equivalencias.tsv` es un **diccionario pequeño de
+términos comunes** (personas, lugares, objetos, naturaleza, ideas y unos pocos verbos, en los 9 idiomas): la pregunta se busca con
+sus palabras tal como las lee el idioma del libro (sirven para los nombres de los personajes) más lo que el diccionario dice de
+las suyas.
+
+- **No traduce.** Una palabra que no está en el diccionario no se traduce, y los sinónimos no la alcanzan. El
+  diccionario es chico a propósito: para tu libro, los nombres propios se buscan tal cual y lo demás depende de que su palabra
+  esté. Para ampliarlo, agrega una fila (un concepto, con sus palabras en cada idioma); las palabras pasan por la raíz de su idioma.
+- **Cómo se sabe el idioma de la pregunta:** por la escritura y, en alfabeto latino, por las palabras vacías. Como una pregunta
+  corta se confunde con un idioma parecido (portugués con español, italiano con español) y unos ideogramas solos son igual de chinos
+  que de japoneses, se traduce desde los dos o tres idiomas más probables y no solo desde uno.
+- **Se responde en el idioma de la pregunta:** el saludo, el autor, el título, el resumen, «no encuentro» y la cabecera de las citas.
+  Las citas son del libro y siguen en su idioma. «hola» a un libro en inglés es un saludo y se contesta en español.
+- **Cuánto acierta:** `pruebas/evaluacion-cruzada.tsv` hace las mismas 8 preguntas de siempre sobre el cuento de otro idioma (cada
+  idioma pregunta sobre el siguiente: es → en → fr → pt → it → de → ru → zh → ja → es), 72 en total. Hoy el primer o el segundo
+  resultado es un pasaje correcto en 70. Los que fallan: «¿por qué se paraba el reloj?» sobre el libro en alemán (el verbo es
+  «bleibe stehen», separado) y la misma pregunta en chino sobre el libro en japonés. Es un diccionario de lo más común, no un
+  traductor: un libro con vocabulario raro necesita sus propios sinónimos.
+
 ## Libros largos: el Quijote
 
 `ejemplos/quijote.txt` es *El ingenioso hidalgo don Quijote de la Mancha* completo: 126 capítulos
@@ -312,17 +336,19 @@ en `Parafrasea` y comprobados en las pruebas. En la web hay una casilla para ver
    terminaciones frecuentes («esperaban» → «esper», «claramente» → «clara»). No es un
    lematizador: junta las formas comunes, no todas. Tampoco cuentan los verbos del molde de las
    preguntas («¿qué pasó con…?», «¿qué hizo…?»): «pasó» no dice de qué se pregunta (en español).
-3. **Sinónimos** (`src/Sinonimos.php`, `datos/sinonimos/<código>.tsv`): grupos como «carta, mensaje,
+3. **Otro idioma** (`src/Equivalencias.php`, `datos/equivalencias.tsv`): si la pregunta parece estar en otro idioma, se le
+   suman los términos que el diccionario da en el del libro (ver «Preguntar en otro idioma»).
+4. **Sinónimos** (`src/Sinonimos.php`, `datos/sinonimos/<código>.tsv`): grupos como «carta, mensaje,
    misiva». La pregunta se amplía con los demás miembros del grupo, así «¿qué decía el mensaje?»
    encuentra la carta aunque el libro nunca diga «mensaje». Para un libro concreto, pon un
    `<libro>.sinonimos.tsv` junto al `.txt`: se suma al de su idioma.
-4. **Índice** (`src/Indice.php`): cada pasaje es un vector de pesos TF-IDF normalizado. Una
+5. **Índice** (`src/Indice.php`): cada pasaje es un vector de pesos TF-IDF normalizado. Una
    pregunta se convierte al mismo espacio, y el puntaje es el coseno entre los dos.
-5. **Libros largos** (`src/Ajustes.php`, `src/Ventanas.php`): ver «Libros largos».
-6. **Respuesta** (`src/Conversador.php`, `src/Dialogo.php`): si el puntaje de un pasaje pasa el
+6. **Libros largos** (`src/Ajustes.php`, `src/Ventanas.php`): ver «Libros largos».
+7. **Respuesta** (`src/Conversador.php`, `src/Dialogo.php`): si el puntaje de un pasaje pasa el
    umbral de 0,10, se cita (hasta dos; con IA, hasta cuatro se le dan al modelo). Si ninguno lo
    pasa, se dice que el libro no habla de eso.
-7. **Redacción con IA** (`src/GeneradorClaude.php`): solo en el modo con IA.
+8. **Redacción con IA** (`src/GeneradorClaude.php`): solo en el modo con IA.
 
 Antes de todo eso, `src/Biblioteca.php` decide qué libros hay (los `.txt` y `.epub` de `ejemplos/`
 y `mis-libros/`, y cada subcarpeta con libros como una colección) y `src/Epub.php` lee los EPUB.
@@ -349,7 +375,7 @@ php pruebas/ejecutar.php              # el núcleo, los 9 idiomas, el Quijote y 
 php bin/vectores.php --comprobar      # que pruebas/vectores*.tsv estén al día
 ```
 
-No necesitan el SDK ni red. Tres archivos guardan lo que PHP y Java tienen que dar igual, y los genera
+No necesitan el SDK ni red. Cuatro archivos guardan lo que PHP y Java tienen que dar igual, y los genera
 `bin/vectores.php` (si cambias las palabras vacías, la raíz, los sinónimos, los perfiles o el índice,
 regéneralos con `php bin/vectores.php --escribir`):
 
@@ -359,6 +385,8 @@ regéneralos con `php bin/vectores.php --escribir`):
   idiomas y en uno sin perfil), los términos de búsqueda que salen.
 - `pruebas/vectores-libros.tsv`: de cada cuento de `ejemplos/`, su idioma, título, autor y pasajes; y
   de cada pregunta de `pruebas/evaluacion-idiomas.tsv` (64), el pasaje que queda primero y su puntaje.
+- `pruebas/vectores-cruzados.tsv`: de cada pregunta de `pruebas/evaluacion-cruzada.tsv` (72, hechas sobre
+  un libro en otro idioma), los términos con que se busca, el pasaje que queda primero y su puntaje.
 
 El port de Java lee los mismos archivos y debe dar lo mismo:
 
@@ -391,17 +419,18 @@ El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vec
 ## Estructura
 
 ```text
-src/          núcleo en PHP: Idioma, Plegado, Normaliza, Sinonimos, Libro, Epub, Biblioteca, Ventanas, Ajustes,
+src/          núcleo en PHP: Idioma, Plegado, Normaliza, Equivalencias, Sinonimos, Libro, Epub, Biblioteca, Ventanas, Ajustes,
               Parafrasea, Indice, Conversador, Dialogo, Api, Generador (interfaz), GeneradorClaude (modo con IA)
               y GeneradorError
 bin/          chat.php (la conversación en la terminal), vectores.php (genera los vectores*.tsv), probar-ia.php
               (una pregunta de prueba contra la API real) y preparar-quijote.php (arma ejemplos/quijote.txt)
 web/          la página (index.html, estilo.css, app.js) y api.php, la entrada de src/Api.php
 composer.json  solo declara lo opcional (el SDK de Anthropic para el modo con IA; zip y dom para EPUB)
-datos/        idiomas/ (un perfil por idioma), plegado.tsv, sinonimos/ (por idioma) y modernizar.json (las tablas del estilo moderno)
+datos/        idiomas/ (un perfil por idioma), plegado.tsv, equivalencias.tsv (términos comunes entre idiomas),
+              sinonimos/ (por idioma) y modernizar.json (las tablas del estilo moderno)
 java/src/     port a Java de la búsqueda (con Idioma y Plegado), con Chat.java para la terminal
 java/pruebas/ pruebas del port a Java
-pruebas/      pruebas en PHP, consultas.txt, vectores*.tsv, evaluacion*.tsv, frases-idiomas.tsv y quijote.tsv
+pruebas/      pruebas en PHP, consultas.txt, vectores*.tsv, evaluacion*.tsv (por idioma y cruzada), frases-idiomas.tsv y quijote.tsv
 ejemplos/     muestra.txt (un cuento inventado para probar), el mismo en otros ocho idiomas (muestra-<código>.txt),
               quijote.txt (con sus sinónimos) y Obra de Elena Varela/ (una colección de dos cuentos inventados)
 docs/         diagramas de arquitectura en Mermaid (.mmd)

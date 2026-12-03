@@ -18,6 +18,7 @@ flowchart TB
         sin_php["Sinonimos"]
         libro_php["Libro<br/>título, autor, capítulos, pasajes,<br/>idioma (declarado o detectado)"]
         idioma_php["Idioma<br/>palabras, raíz, preguntas,<br/>mensajes y detección"]
+        eq_php["Equivalencias<br/>términos comunes entre idiomas"]
         norm_php["Normaliza / Plegado<br/>minúsculas y letras sin marcas"]
         bib["Biblioteca<br/>.txt, .epub y carpetas (colecciones)"]
         epub["Epub<br/>zip + DOM, con topes y sin red"]
@@ -41,6 +42,7 @@ flowchart TB
         conv_php --> libro_php
         conv_php --> sin_php
         conv_php --> idioma_php
+        conv_php --> eq_php
         libro_php --> idioma_php
         idioma_php --> norm_php
         ind_php -.-> norm_php
@@ -55,11 +57,13 @@ flowchart TB
         sin_java["Sinonimos"]
         libro_java["Libro + Pasaje"]
         idioma_java["Idioma + Plegado"]
+        eq_java["Equivalencias"]
         norm_java["Normaliza"]
         conv_java --> ind_java
         conv_java --> libro_java
         conv_java --> sin_java
         conv_java --> idioma_java
+        conv_java --> eq_java
         libro_java --> idioma_java
         norm_java -.-> idioma_java
         sin_java --> idioma_java
@@ -77,11 +81,15 @@ flowchart TB
     sinonimos -.-> sin_php
     sinonimos -.-> sin_java
 
+    equivalencias[("datos/equivalencias.tsv<br/>unos 100 conceptos en 9 idiomas")]
+    equivalencias -.-> eq_php
+    equivalencias -.-> eq_java
+
     idiomas[("datos/idiomas/*.tsv<br/>datos/plegado.tsv<br/>9 idiomas + genérico")]
     idiomas -.-> idioma_php
     idiomas -.-> idioma_java
 
-    vectores[("pruebas/vectores*.tsv<br/>términos, pasaje, puntaje<br/>por idioma y por cuento")]
+    vectores[("pruebas/vectores*.tsv<br/>términos, pasaje, puntaje<br/>por idioma, cuento y pregunta cruzada")]
     evaluacion[("pruebas/evaluacion.tsv")]
     consultas[("pruebas/consultas.txt")]
     genvec["bin/vectores.php<br/>(genera o --comprobar)"]

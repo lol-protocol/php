@@ -26,6 +26,9 @@ final class Idioma
     private const TERMINOS_PARA_DETECTAR = 3000;
     private const MINIMO_VACIAS_POR_CIEN = 12;
 
+    /** Desde cuántos idiomas se traduce una pregunta: los de alfabeto latino se parecen (es, pt, it empatan a menudo). */
+    private const CANDIDATAS = 3;
+
     /** @var array<string,self> */
     private static array $cache = [];
 
@@ -354,11 +357,92 @@ final class Idioma
     // ---- detección ----------------------------------------------------------------------------
 
     /**
-     * El idioma en que está escrito un texto. Primero por la escritura (kana → japonés, ideogramas
-     * → chino, cirílico → ruso) y, en alfabeto latino, por cuál de los idiomas tiene más palabras
-     * vacías entre las primeras palabras; si ninguno llega al 12 %, es «und».
+     * El idioma en que está escrito un texto. Primero por la escritura (kana → japonés, ideogramas → chino, cirílico
+     * → ruso) y, en alfabeto latino, por cuál de los idiomas tiene más palabras vacías entre las primeras palabras;
+     * si ninguno llega al 12 %, es «und». Con $preferido (el idioma del libro, para detectar el de una pregunta), un
+     * empate lo gana ese: «o que dizia a carta» es igual de español que de portugués.
      */
-    public static function detectar(string $texto): self
+    public static function detectar(string $texto, ?self $preferido = null): self
+    {
+        $a = self::analizar($texto);
+        if ($a['letras'] === 0) {
+            return self::generico();
+        }
+        if ($a['kana'] * 20 >= $a['letras']) {
+            return self::cargar('ja');
+        }
+        if ($a['han'] * 5 >= $a['letras']) {
+            // Un texto de solo ideogramas es igual de chino que de japonés: gana el idioma preferido si es uno de los dos.
+            return $preferido !== null && $preferido->escritura === 'cjk' ? $preferido : self::cargar('zh');
+        }
+        if ($a['cirilico'] * 5 >= $a['letras'] * 2) {
+            return self::cargar('ru');
+        }
+
+        $puntajes = self::puntajesLatinos($a['muestra']);
+        $mejor = null;
+        $mejorAciertos = 0;
+        foreach ($puntajes['aciertos'] as $codigo => $aciertos) {
+            if ($aciertos > $mejorAciertos) {
+                [$mejor, $mejorAciertos] = [self::cargar($codigo), $aciertos];
+            }
+        }
+        if ($preferido !== null && $mejorAciertos > 0 && ($puntajes['aciertos'][$preferido->codigo] ?? -1) === $mejorAciertos) {
+            $mejor = $preferido;
+        }
+        if ($mejor === null || $puntajes['terminos'] === 0 || $mejorAciertos * 100 < $puntajes['terminos'] * self::MINIMO_VACIAS_POR_CIEN) {
+            return self::generico();
+        }
+        return $mejor;
+    }
+
+    /**
+     * Los idiomas, distintos del del libro, en que podría estar escrita una pregunta, para traducirla con el diccionario
+     * de equivalencias desde cada uno: no solo el más probable, porque una pregunta corta se confunde con un idioma
+     * parecido (el portugués con el español) y, si solo tiene ideogramas, es igual de china que de japonesa. En
+     * alfabeto latino, los que tienen al menos tantas palabras vacías como el del libro (y el 12 % del texto), los
+     * tres mejores. Vacía si la pregunta parece estar en el idioma del libro.
+     *
+     * @return list<self>
+     */
+    public static function candidatas(string $texto, self $libro): array
+    {
+        $a = self::analizar($texto);
+        if ($a['letras'] === 0) {
+            return [];
+        }
+        if ($a['kana'] * 20 >= $a['letras']) {
+            return $libro->codigo === 'ja' ? [] : [self::cargar('ja')];
+        }
+        if ($a['han'] * 5 >= $a['letras']) {
+            return array_values(array_filter(
+                [self::cargar('zh'), self::cargar('ja')],
+                static fn (self $i): bool => $i->codigo !== $libro->codigo,
+            ));
+        }
+        if ($a['cirilico'] * 5 >= $a['letras'] * 2) {
+            return $libro->codigo === 'ru' ? [] : [self::cargar('ru')];
+        }
+
+        $puntajes = self::puntajesLatinos($a['muestra']);
+        $delLibro = $puntajes['aciertos'][$libro->codigo] ?? 0;
+        $candidatas = [];
+        foreach ($puntajes['aciertos'] as $codigo => $aciertos) {
+            if ($codigo !== $libro->codigo && $aciertos > 0 && $aciertos >= $delLibro
+                && $aciertos * 100 >= $puntajes['terminos'] * self::MINIMO_VACIAS_POR_CIEN) {
+                $candidatas[$codigo] = $aciertos;
+            }
+        }
+        arsort($candidatas); // estable: a igual puntaje, el orden de CODIGOS
+        return array_map([self::class, 'cargar'], array_slice(array_keys($candidatas), 0, self::CANDIDATAS));
+    }
+
+    /**
+     * Cuántas letras de cada escritura tiene el principio de un texto.
+     *
+     * @return array{letras:int, kana:int, han:int, cirilico:int, muestra:string}
+     */
+    private static function analizar(string $texto): array
     {
         $muestra = mb_substr($texto, 0, 30000);
         $letras = $kana = $han = $cirilico = 0;
@@ -376,40 +460,30 @@ final class Idioma
                 $cirilico++;
             }
         }
-        if ($letras === 0) {
-            return self::generico();
-        }
-        if ($kana * 20 >= $letras) {
-            return self::cargar('ja');
-        }
-        if ($han * 5 >= $letras) {
-            return self::cargar('zh');
-        }
-        if ($cirilico * 5 >= $letras * 2) {
-            return self::cargar('ru');
-        }
+        return ['letras' => $letras, 'kana' => $kana, 'han' => $han, 'cirilico' => $cirilico, 'muestra' => $muestra];
+    }
 
-        $base = self::generico();
-        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', $base->normalizar($muestra), $m);
+    /**
+     * De cada idioma de alfabeto latino, cuántas de las primeras palabras del texto son palabras vacías suyas.
+     *
+     * @return array{aciertos:array<string,int>, terminos:int}
+     */
+    private static function puntajesLatinos(string $muestra): array
+    {
+        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', self::generico()->normalizar($muestra), $m);
         $terminos = array_slice($m[0], 0, self::TERMINOS_PARA_DETECTAR);
-        $mejor = null;
-        $mejorAciertos = 0;
+        $aciertos = [];
         foreach (self::todos() as $idioma) {
             if ($idioma->escritura !== 'latina') {
                 continue;
             }
-            $aciertos = 0;
+            $n = 0;
             foreach ($terminos as $t) {
-                $aciertos += isset($idioma->vacias[$t]) ? 1 : 0;
+                $n += isset($idioma->vacias[$t]) ? 1 : 0;
             }
-            if ($aciertos > $mejorAciertos) {
-                [$mejor, $mejorAciertos] = [$idioma, $aciertos];
-            }
+            $aciertos[$idioma->codigo] = $n;
         }
-        if ($mejor === null || $terminos === [] || $mejorAciertos * 100 < count($terminos) * self::MINIMO_VACIAS_POR_CIEN) {
-            return self::generico();
-        }
-        return $mejor;
+        return ['aciertos' => $aciertos, 'terminos' => count($terminos)];
     }
 
     /** @return list<string> */
