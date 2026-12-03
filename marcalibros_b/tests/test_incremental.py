@@ -14,8 +14,15 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "generator"))
 
 import build  # noqa: E402
+from construccion import ajustes  # noqa: E402
+from construccion.asignacion import _ASIGNACIONES, cargar_animos  # noqa: E402
+from construccion.claves import clave_pieza  # noqa: E402
+from construccion.frases import cargar_frases  # noqa: E402
+from construccion.informes import RESUMEN  # noqa: E402
+from construccion.navegador import chromium  # noqa: E402
+from construccion.seleccion import _huellas_del_movimiento, _movimiento_de  # noqa: E402
 
-pytestmark = [pytest.mark.lento, pytest.mark.skipif(build.chromium() is None, reason="hace falta Chromium")]
+pytestmark = [pytest.mark.lento, pytest.mark.skipif(chromium() is None, reason="hace falta Chromium")]
 
 MOV = "romanticismo"
 
@@ -33,22 +40,22 @@ def catalogo(tmp_path, monkeypatch):
     autor["obras"] = autor["obras"][:4]
     mov["autores"] = [autor]
     config["movimientos"] = [mov]
-    monkeypatch.setattr(build, "RAIZ", tmp_path)
-    monkeypatch.setattr(build, "CATALOGO", tmp_path / "catalog")
-    build._ASIGNACIONES.clear()
-    build.cargar_frases.cache_clear()  # apunta al catálogo temporal, no al real
+    monkeypatch.setattr(ajustes, "RAIZ", tmp_path)
+    monkeypatch.setattr(ajustes, "CATALOGO", tmp_path / "catalog")
+    _ASIGNACIONES.clear()
+    cargar_frases.cache_clear()  # apunta al catálogo temporal, no al real
 
     def guardar(cfg):
         (tmp_path / "catalog" / "taxonomia.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False),
                                                            encoding="utf-8")
     guardar(config)
     yield tmp_path, config, guardar
-    build.cargar_frases.cache_clear()
+    cargar_frases.cache_clear()
 
 
 def _ejecutar(*extra):
     assert build.main(["--movimiento", MOV, *extra]) == 0
-    return dict(build.RESUMEN)
+    return dict(RESUMEN)
 
 
 def test_segunda_pasada_reutiliza_todo(catalogo):
@@ -95,21 +102,21 @@ def test_la_clave_cambia_con_el_codigo_del_generador(catalogo):
     _, config, _ = catalogo
     mov = config["movimientos"][0]
     autor = mov["autores"][0]
-    animos = build.cargar_animos()
-    base = build.clave_pieza("gen-a", config, mov, autor, 1, animos, {})
-    assert base == build.clave_pieza("gen-a", config, mov, autor, 1, animos, {})
-    assert base != build.clave_pieza("gen-b", config, mov, autor, 1, animos, {})
+    animos = cargar_animos()
+    base = clave_pieza("gen-a", config, mov, autor, 1, animos, {})
+    assert base == clave_pieza("gen-a", config, mov, autor, 1, animos, {})
+    assert base != clave_pieza("gen-b", config, mov, autor, 1, animos, {})
 
 
 def test_las_previas_de_un_movimiento_no_incluyen_a_los_de_prefijo_parecido():
     ids = ["realismo", "realismo-magico", "gotico"]
     huellas = {"realismo-galdos-01": 1, "realismo-magico-garro-01": 2, "gotico-poe-01": 3}
-    assert build._huellas_del_movimiento(huellas, "realismo", ids) == {"realismo-galdos-01": 1}
-    assert build._huellas_del_movimiento(huellas, "realismo-magico", ids) == {"realismo-magico-garro-01": 2}
+    assert _huellas_del_movimiento(huellas, "realismo", ids) == {"realismo-galdos-01": 1}
+    assert _huellas_del_movimiento(huellas, "realismo-magico", ids) == {"realismo-magico-garro-01": 2}
 
 
 def test_movimiento_de_no_confunde_prefijos():
     ids = ["realismo", "realismo-magico"]
-    assert build._movimiento_de("realismo-magico-garro-01", ids) == "realismo-magico"
-    assert build._movimiento_de("realismo-galdos-01", ids) == "realismo"
-    assert build._movimiento_de("otro-x-01", ids) is None
+    assert _movimiento_de("realismo-magico-garro-01", ids) == "realismo-magico"
+    assert _movimiento_de("realismo-galdos-01", ids) == "realismo"
+    assert _movimiento_de("otro-x-01", ids) is None

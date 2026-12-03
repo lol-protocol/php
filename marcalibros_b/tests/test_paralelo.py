@@ -11,13 +11,14 @@ import pytest
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "generator"))
 
-import build  # noqa: E402
+from construccion import ajustes  # noqa: E402
+from construccion.cache import _bloqueo, cargar_cache, guardar_cache, guardar_cache_mezclando  # noqa: E402
 import build_paralelo  # noqa: E402
 
 
 @pytest.fixture
 def catalogo(tmp_path, monkeypatch):
-    monkeypatch.setattr(build, "CATALOGO", tmp_path)
+    monkeypatch.setattr(ajustes, "CATALOGO", tmp_path)
     return tmp_path
 
 
@@ -26,11 +27,11 @@ def _pieza(movimiento, n):
 
 
 def test_la_cache_mezclada_no_pisa_los_otros_movimientos(catalogo):
-    build.guardar_cache({"a-1": _pieza("a", 1), "a-2": _pieza("a", 2), "b-1": _pieza("b", 1)})
-    build.guardar_cache_mezclando({"a-3": _pieza("a", 3)}, {"a"})  # a se regenera: a-1 y a-2 ya no valen
-    assert sorted(build.cargar_cache()) == ["a-3", "b-1"]
-    build.guardar_cache_mezclando({"b-2": _pieza("b", 2)}, {"b"})  # otro proceso, otro movimiento
-    assert sorted(build.cargar_cache()) == ["a-3", "b-2"]
+    guardar_cache({"a-1": _pieza("a", 1), "a-2": _pieza("a", 2), "b-1": _pieza("b", 1)})
+    guardar_cache_mezclando({"a-3": _pieza("a", 3)}, {"a"})  # a se regenera: a-1 y a-2 ya no valen
+    assert sorted(cargar_cache()) == ["a-3", "b-1"]
+    guardar_cache_mezclando({"b-2": _pieza("b", 2)}, {"b"})  # otro proceso, otro movimiento
+    assert sorted(cargar_cache()) == ["a-3", "b-2"]
 
 
 def test_el_bloqueo_evita_que_dos_hilos_se_pisen(catalogo):
@@ -39,7 +40,7 @@ def test_el_bloqueo_evita_que_dos_hilos_se_pisen(catalogo):
 
     def sumar():
         for _ in range(15):
-            with build._bloqueo(espera=0.001):
+            with _bloqueo(espera=0.001):
                 n = int(contador.read_text())  # leer-modificar-escribir: sin bloqueo se pierden sumas
                 time.sleep(0.0005)
                 contador.write_text(str(n + 1))
@@ -57,7 +58,7 @@ def test_un_bloqueo_viejo_de_un_proceso_caido_se_retira(catalogo):
     lock.write_text("")
     viejo = time.time() - 3600
     os.utime(lock, (viejo, viejo))
-    with build._bloqueo(espera=0.001, caduca=60):
+    with _bloqueo(espera=0.001, caduca=60):
         assert lock.exists()  # ahora es el nuestro
     assert not lock.exists()
 
@@ -87,18 +88,18 @@ def test_leer_la_cache_mientras_otro_proceso_la_escribe_nunca_falla(catalogo):
     """Regresión de la CI: un proceso que arrancaba leía piezas.json justo cuando otro lo reescribía y veía el
     archivo vacío (JSONDecodeError). La escritura es atómica: se lee siempre el contenido viejo o el nuevo."""
     grande = {f"m-{n}": _pieza("m", n) for n in range(4000)}
-    build.guardar_cache(grande)
+    guardar_cache(grande)
     fin = threading.Event()
     errores = []
 
     def escribir():
         while not fin.is_set():
-            build.guardar_cache(grande)
+            guardar_cache(grande)
 
     def leer():
         for _ in range(300):
             try:
-                assert len(build.cargar_cache()) == 4000
+                assert len(cargar_cache()) == 4000
             except Exception as e:  # noqa: BLE001
                 errores.append(repr(e))
                 break

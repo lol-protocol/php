@@ -7,7 +7,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "generator"))
 
-import build  # noqa: E402
+from construccion import ajustes  # noqa: E402
+from construccion.claves import MODULOS_DE_RENDER, archivos_de_modulo, hash_generador  # noqa: E402
 
 GENERADOR = RAIZ / "generator"
 
@@ -16,7 +17,7 @@ def _importados(modulo):
     """Módulos locales (de generator/) que importa un módulo o un paquete. Los imports relativos son internos
     del paquete y no cuentan."""
     nombres = set()
-    for archivo in build.archivos_de_modulo(modulo):
+    for archivo in archivos_de_modulo(modulo):
         for nodo in ast.walk(ast.parse(archivo.read_text(encoding="utf-8"))):
             if isinstance(nodo, ast.Import):
                 nombres |= {a.name.split(".")[0] for a in nodo.names}
@@ -32,8 +33,8 @@ def test_la_lista_cubre_todo_lo_que_build_importa():
         if m not in visto:
             visto.add(m)
             pendientes += sorted(_importados(m))
-    assert visto == set(build.MODULOS_DE_RENDER), (
-        f"MODULOS_DE_RENDER no coincide con lo que build.py importa: sobran {set(build.MODULOS_DE_RENDER) - visto}, faltan {visto - set(build.MODULOS_DE_RENDER)}")
+    assert visto == set(MODULOS_DE_RENDER), (
+        f"MODULOS_DE_RENDER no coincide con lo que build.py importa: sobran {set(MODULOS_DE_RENDER) - visto}, faltan {visto - set(MODULOS_DE_RENDER)}")
 
 
 def test_solo_los_modulos_de_render_cambian_el_hash(tmp_path, monkeypatch):
@@ -41,18 +42,18 @@ def test_solo_los_modulos_de_render_cambian_el_hash(tmp_path, monkeypatch):
     (tmp_path / "catalog").mkdir()
     for nombre in ("animos.yaml", "motivos.yaml", "frases.yaml", "escrituras.yaml", "regiones.yaml"):
         shutil.copy(RAIZ / "catalog" / nombre, tmp_path / "catalog" / nombre)
-    monkeypatch.setattr(build, "RAIZ", tmp_path)
-    monkeypatch.setattr(build, "CATALOGO", tmp_path / "catalog")
-    base = build.hash_generador()
+    monkeypatch.setattr(ajustes, "RAIZ", tmp_path)
+    monkeypatch.setattr(ajustes, "CATALOGO", tmp_path / "catalog")
+    base = hash_generador()
     for ajeno in ("editor", "modelo", "marca", "gutenberg_manual", "revision_web", "verificar_gutenberg"):
         with open(tmp_path / "generator" / f"{ajeno}.py", "a", encoding="utf-8") as f:
             f.write("\n# cambio sin efecto en las piezas\n")
-    assert build.hash_generador() == base
-    for propio in build.MODULOS_DE_RENDER:
-        for ruta in build.archivos_de_modulo(propio):  # cada archivo de un paquete cuenta
+    assert hash_generador() == base
+    for propio in MODULOS_DE_RENDER:
+        for ruta in archivos_de_modulo(propio):  # cada archivo de un paquete cuenta
             antes = ruta.read_text(encoding="utf-8")
             ruta.write_text(antes + "\n# cambio\n", encoding="utf-8")
-            assert build.hash_generador() != base, ruta.relative_to(tmp_path)
+            assert hash_generador() != base, ruta.relative_to(tmp_path)
             ruta.write_text(antes, encoding="utf-8")
 
 
@@ -63,7 +64,7 @@ def test_la_clave_de_cache_del_workflow_cubre_lo_que_dibuja_las_piezas():
     import re
     flujo = (RAIZ.parent / ".github" / "workflows" / "marcalibros-b.yml").read_text(encoding="utf-8")
     clave = re.search(r"hashFiles\((.*?)\) \}\}", flujo).group(1)
-    faltan = [m for m in build.MODULOS_DE_RENDER
+    faltan = [m for m in MODULOS_DE_RENDER
               if f"marcalibros_b/generator/{m}.py" not in clave and f"marcalibros_b/generator/{m}/**/*.py" not in clave]
     assert not faltan, f"faltan en la clave de caché de marcalibros-b.yml: {faltan}"
     for extension in sorted({f.suffix for f in (GENERADOR / "fuentes").glob("*") if f.suffix in (".ttf", ".otf")}):

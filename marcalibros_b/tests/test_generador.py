@@ -17,14 +17,17 @@ import yaml
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "generator"))
 
-import build  # noqa: E402
+from construccion.asignacion import cargar_animos, combinacion, recorrer  # noqa: E402
+from construccion.franja_texto import INTENSIDADES_CALMA  # noqa: E402
+from construccion.frases import cargar_frases, elegir_frase  # noqa: E402
+from construccion.seleccion import SIN_COMPROBAR_VISIBILIDAD, _movimiento_de, elegir_pieza  # noqa: E402
 from qa import UMBRAL_DUPLICADO, validar_taxonomia, validar_jpg, validar_svg  # noqa: E402
 from plantillas import NOMBRES_ARQUETIPOS, PALETAS  # noqa: E402
 from render_svg import a_svg  # noqa: E402
 
 REFERENCIA = Path(__file__).with_name("hashes_referencia.json")
 MOTIVOS = yaml.safe_load((RAIZ / "catalog" / "motivos.yaml").read_text(encoding="utf-8"))
-ANIMOS = build.cargar_animos()
+ANIMOS = cargar_animos()
 ESCENAS = set(NOMBRES_ARQUETIPOS)
 CONFIG = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
 
@@ -33,9 +36,9 @@ CONFIG = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding
 def _piezas():
     """Reproduce la generación completa en memoria, con la misma lógica que el build."""
     huellas, salida = {}, {}
-    for mov, autor, v in build.recorrer(CONFIG):
+    for mov, autor, v in recorrer(CONFIG):
         previas = {k: h for k, h in huellas.items() if k.startswith(mov["id"] + "-")}
-        entrada, esc, h, _, problema = build.elegir_pieza(CONFIG, mov, autor, v, ANIMOS, previas)
+        entrada, esc, h, _, problema = elegir_pieza(CONFIG, mov, autor, v, ANIMOS, previas)
         assert problema is None, f"{entrada['id']}: {problema}"
         huellas[entrada["id"]] = h
         salida[entrada["id"]] = (entrada, esc)
@@ -73,14 +76,14 @@ def test_sin_duplicados_visuales():
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
             # el movimiento se saca con _movimiento_de: «realismo» y «realismo-magico» comparten el primer trozo
-            if build._movimiento_de(a, movimientos) == build._movimiento_de(b, movimientos):
+            if _movimiento_de(a, movimientos) == _movimiento_de(b, movimientos):
                 assert np.abs(huellas[a] - huellas[b]).mean() >= UMBRAL_DUPLICADO, f"{a} ≈ {b}"
 
 
 def test_pares_arquetipo_paleta_unicos_por_autor():
     for mov in CONFIG["movimientos"]:
         for autor in mov["autores"]:
-            pares = [build.combinacion(mov, autor, v, ANIMOS) for v in range(1, len(autor["obras"]) + 1)]
+            pares = [combinacion(mov, autor, v, ANIMOS) for v in range(1, len(autor["obras"]) + 1)]
             assert len(set(pares)) == len(pares)
 
 
@@ -111,7 +114,7 @@ def test_la_paleta_respeta_el_animo():
     for mov in CONFIG["movimientos"]:
         for autor in mov["autores"]:
             for v, obra in enumerate(autor["obras"], 1):
-                assert build.combinacion(mov, autor, v, ANIMOS)[1] in ANIMOS[obra["animo"]]
+                assert combinacion(mov, autor, v, ANIMOS)[1] in ANIMOS[obra["animo"]]
 
 
 def test_informe_gutenberg_con_respuesta_simulada():
@@ -134,7 +137,7 @@ def test_motivos_visibles_en_miniatura():
     from qa import MIN_PIXELES_MOTIVO
     manifiesto = json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))
     for e in manifiesto["entradas"]:
-        if e["motivo"] not in build.SIN_COMPROBAR_VISIBILIDAD:
+        if e["motivo"] not in SIN_COMPROBAR_VISIBILIDAD:
             assert e["pixeles_motivo"] >= MIN_PIXELES_MOTIVO, f"{e['id']}: {e['motivo']}"
 
 
@@ -144,7 +147,7 @@ def test_franja_de_texto_en_el_manifest():
     for e in manifiesto["entradas"]:
         assert e["texto_recomendado"] in ("claro", "oscuro")
         assert e["velo"] in (0.0, *OPACIDADES_VELO)
-        assert e["calma_cielo"] in (0.0, *build.INTENSIDADES_CALMA)
+        assert e["calma_cielo"] in (0.0, *INTENSIDADES_CALMA)
         assert not (e["velo"] and e["calma_cielo"]), "o se calma el cielo o se pone velo, no ambas"
         assert len(e["franja"]) == 4
         if e["velo"] < OPACIDADES_VELO[-1]:  # solo el velo más fuerte puede quedarse corto
@@ -188,7 +191,7 @@ def test_gutenberg_no_disponible_no_lleva_id():
 def test_frases_en_dominio_publico_y_dibujables():
     import texto
     from qa import validar_frases
-    datos = build.cargar_frases()
+    datos = cargar_frases()
     assert validar_frases(datos, texto.soporta) == []
     for lista in datos["movimientos"].values():
         for q in lista:
@@ -204,17 +207,17 @@ def test_una_autoria_con_derechos_se_rechaza():
 
 
 def test_reparto_de_frases_es_reproducible_y_ronda_la_mitad():
-    frases = build.cargar_frases()
+    frases = cargar_frases()
     ids = [f"{m['id']}-{a['id']}-{v:02d}" for m in CONFIG["movimientos"] for a in m["autores"] for v in range(1, 11)]
-    primera = [build.elegir_frase(i, i.split("-")[0], frases) is not None for i in ids]
-    assert primera == [build.elegir_frase(i, i.split("-")[0], frases) is not None for i in ids]
+    primera = [elegir_frase(i, i.split("-")[0], frases) is not None for i in ids]
+    assert primera == [elegir_frase(i, i.split("-")[0], frases) is not None for i in ids]
     assert 0.4 < sum(primera) / len(primera) < 0.6
 
 
 def test_realismo_magico_solo_lleva_frases_originales():
     import texto
     from qa import validar_frases
-    frases = build.cargar_frases()
+    frases = cargar_frases()
     lista = frases["movimientos"]["realismo-magico"]
     assert len(lista) >= 12 and all(q["original"] and q["autor"] == "Marcalibros" for q in lista)
     assert validar_frases(frases, texto.soporta) == []
@@ -281,13 +284,13 @@ def test_los_ids_de_autor_repetidos_son_solo_los_conocidos():
 
 
 def test_la_proporcion_de_frases_por_movimiento():
-    frases = build.cargar_frases()
+    frases = cargar_frases()
     por_mov = frases["reparto"].get("proporcion_por_movimiento", {})
     ids = {m["id"] for m in CONFIG["movimientos"]}
     assert set(por_mov) <= ids and all(0 <= p <= 1 for p in por_mov.values())
     for mov, proporcion in por_mov.items():
         piezas = [f"{mov}-{a['id']}-{v:02d}" for m in CONFIG["movimientos"] if m["id"] == mov for a in m["autores"] for v in range(1, 11)]
-        con = [build.elegir_frase(i, mov, frases) for i in piezas]
+        con = [elegir_frase(i, mov, frases) for i in piezas]
         usadas = [f["texto"] for f in con if f]
         assert abs(len(usadas) / len(piezas) - proporcion) < 0.1, (mov, len(usadas))
         # el objetivo: ninguna frase se repite mucho más que la media
