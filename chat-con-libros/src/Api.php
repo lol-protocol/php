@@ -144,7 +144,7 @@ final class Api
         if ($libro->pasajes === []) {
             return self::error(422, 'Ese libro no tiene texto que leer.');
         }
-        $conversador = new Conversador($libro, $biblioteca->sinonimos($id, $libro));
+        $conversador = new Conversador($libro, $biblioteca->sinonimos($id, $libro), null, $biblioteca->modernizador($id));
         $conversador->conEstilo($estilo);
         $dialogo = new Dialogo($conversador, $generador);
         return ['codigo' => 200, 'cuerpo' => $dialogo->responder(trim($pregunta), $historial)];

@@ -37,12 +37,23 @@ mensaje.resumen.sin-temas	特にありません
 mensaje.resumen.inicio	冒頭は次のとおりです：「{texto}」
 mensaje.no-encuentro	『{titulo}』にはそれが見つかりません。別の言葉で試すか、本の話題について聞いてください。
 mensaje.cita.cabecera	本にはこう書かれています：
-mensaje.estilo.no-disponible	この本は原文のまま引用します。今のところ「現代風」と「原文」のスタイルはスペイン語の長い本だけで使えます。
 mensaje.separador	、
 mensaje.y	と
 mensaje.varios-autores	複数の著者
 mensaje.coleccion.titulo	このコレクションは『{titulo}』で、次の本をまとめています：{obras}。
 mensaje.coleccion.resumen	『{titulo}』（{autor}）は {n} 冊をまとめています：{obras}。よく出てくる言葉：{temas}。
-mensaje.titulo-entre-comillas	『{texto}』
+mensaje.comillas	『{texto}』
+intencion.por-que.contiene	なぜ|どうして
+intencion.quien.contiene	誰
+intencion.donde.contiene	どこ
+mensaje.presentacion.por-que	理由は{donde}にあります：
+mensaje.presentacion.quien	これは{donde}で語られています：
+mensaje.presentacion.donde	場所は{donde}に出てきます：
+mensaje.presentacion.defecto	{donde}によると：
+mensaje.tambien	あわせて：
+mensaje.texto-original	原文：
+mensaje.estilo.original	原文スタイル：本に書かれているとおりに表示します。現代語で見るには /moderno と入力してください。
+mensaje.estilo.moderno	現代語スタイル：現代語で説明し、原文をその下に示します。本のとおりに見るには /original と入力してください。
+mensaje.estilo.no-disponible	この本には現代語化の表（<本>.modernizar.json）がないため、常にそのまま表示します。
 mensaje.sin-titulo	無題の本
 mensaje.sin-autor	著者不明

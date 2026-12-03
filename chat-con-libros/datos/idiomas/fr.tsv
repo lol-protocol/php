@@ -37,12 +37,23 @@ mensaje.resumen.sin-temas	rien de particulier
 mensaje.resumen.inicio	 Il commence ainsi : « {texto} »
 mensaje.no-encuentro	Je ne trouve pas cela dans « {titulo} ». Essaie d’autres mots ou demande un sujet du livre.
 mensaje.cita.cabecera	Voici ce que dit le livre :
-mensaje.estilo.no-disponible	Ce livre est cité tel quel : pour l’instant, les styles « moderne » et « original » n’existent que pour les longs livres en espagnol.
 mensaje.separador	,
 mensaje.y	et
 mensaje.varios-autores	plusieurs auteurs
 mensaje.coleccion.titulo	Cette collection s’appelle « {titulo} » et réunit : {obras}.
 mensaje.coleccion.resumen	« {titulo} », de {autor}, réunit {n} livres : {obras}. Ce qui revient le plus : {temas}.
-mensaje.titulo-entre-comillas	« {texto} »
+mensaje.comillas	« {texto} »
+intencion.por-que.contiene	pourquoi
+intencion.quien.contiene	qui
+intencion.donde.contiene	ou est|ou etait|ou se trouve|ou sont|ou etaient
+mensaje.presentacion.por-que	La raison se trouve dans {donde} :
+mensaje.presentacion.quien	On en parle dans {donde} :
+mensaje.presentacion.donde	Le lieu apparaît dans {donde} :
+mensaje.presentacion.defecto	D’après {donde} :
+mensaje.tambien	Aussi :
+mensaje.texto-original	Texte original :
+mensaje.estilo.original	Style original : je montre le texte tel qu’il est dans le livre. Écris /moderno pour le voir en langage actuel.
+mensaje.estilo.moderno	Style moderne : je le raconte en langage actuel, avec le texte original en dessous. Écris /original pour le voir tel qu’il est dans le livre.
+mensaje.estilo.no-disponible	Ce livre n’a pas de table de modernisation (<livre>.modernizar.json) : il est toujours montré tel quel.
 mensaje.sin-titulo	Livre sans titre
 mensaje.sin-autor	auteur inconnu

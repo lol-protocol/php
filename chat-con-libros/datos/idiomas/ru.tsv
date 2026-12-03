@@ -38,12 +38,23 @@ mensaje.resumen.sin-temas	ничего особенного
 mensaje.resumen.inicio	 Начинается так: «{texto}»
 mensaje.no-encuentro	Я не нахожу этого в «{titulo}». Попробуйте другие слова или спросите о теме книги.
 mensaje.cita.cabecera	Вот что говорится в книге:
-mensaje.estilo.no-disponible	Эта книга цитируется как есть: пока стили «современный» и «оригинальный» есть только для длинных книг на испанском.
 mensaje.separador	,
 mensaje.y	и
 mensaje.varios-autores	несколько авторов
 mensaje.coleccion.titulo	Эта коллекция называется «{titulo}» и объединяет: {obras}.
 mensaje.coleccion.resumen	«{titulo}», автор — {autor}. В коллекции книг: {n} — {obras}. Чаще всего встречается: {temas}.
-mensaje.titulo-entre-comillas	«{texto}»
+mensaje.comillas	«{texto}»
+intencion.por-que.contiene	почему|зачем
+intencion.quien.contiene	кто|кого
+intencion.donde.contiene	где|куда
+mensaje.presentacion.por-que	Причина — в {donde}:
+mensaje.presentacion.quien	Об этом говорится в {donde}:
+mensaje.presentacion.donde	Место упоминается в {donde}:
+mensaje.presentacion.defecto	Согласно {donde}:
+mensaje.tambien	Также:
+mensaje.texto-original	Оригинальный текст:
+mensaje.estilo.original	Оригинальный стиль: я показываю текст таким, как он в книге. Напишите /moderno, чтобы увидеть его на современном языке.
+mensaje.estilo.moderno	Современный стиль: я пересказываю на современном языке, а оригинал — ниже. Напишите /original, чтобы увидеть текст таким, как он в книге.
+mensaje.estilo.no-disponible	У этой книги нет таблицы осовременивания (<книга>.modernizar.json), поэтому текст всегда показывается как есть.
 mensaje.sin-titulo	Книга без названия
 mensaje.sin-autor	автор неизвестен

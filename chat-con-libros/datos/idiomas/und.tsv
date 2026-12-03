@@ -36,12 +36,23 @@ mensaje.resumen.sin-temas	nothing in particular
 mensaje.resumen.inicio	 It begins like this: “{texto}”
 mensaje.no-encuentro	I can’t find that in “{titulo}”. Try other words or ask about a topic of the book.
 mensaje.cita.cabecera	This is what the book says:
-mensaje.estilo.no-disponible	This book is quoted as is: for now the “modern” and “original” styles only exist for long books in Spanish.
 mensaje.separador	,
 mensaje.y	and
 mensaje.varios-autores	several authors
 mensaje.coleccion.titulo	This collection is called “{titulo}” and brings together: {obras}.
 mensaje.coleccion.resumen	“{titulo}”, by {autor}, brings together {n} books: {obras}. What comes up most: {temas}.
-mensaje.titulo-entre-comillas	“{texto}”
+mensaje.comillas	“{texto}”
+intencion.por-que.contiene	why
+intencion.quien.contiene	who|whom
+intencion.donde.contiene	where
+mensaje.presentacion.por-que	The reason is in {donde}:
+mensaje.presentacion.quien	It is covered in {donde}:
+mensaje.presentacion.donde	The place appears in {donde}:
+mensaje.presentacion.defecto	According to {donde}:
+mensaje.tambien	Also:
+mensaje.texto-original	Original text:
+mensaje.estilo.original	Original style: I show the text exactly as it is in the book. Type /moderno to see it in today’s language.
+mensaje.estilo.moderno	Modern style: I tell it in today’s language, with the original text below. Type /original to see it exactly as it is in the book.
+mensaje.estilo.no-disponible	This book has no modernization table (<book>.modernizar.json), so it is always shown as it is.
 mensaje.sin-titulo	Untitled book
 mensaje.sin-autor	unknown author

@@ -2,12 +2,12 @@
 declare(strict_types=1);
 
 /*
- * Arma ejemplos/quijote.txt (el formato de este proyecto) a partir del texto de Project Gutenberg
+ * Arma mis-libros/quijote.txt (el formato de este proyecto) a partir del texto de Project Gutenberg
  * (eBook #2000, «Don Quijote», de Miguel de Cervantes Saavedra, dominio público):
  *
- *   php bin/preparar-quijote.php pg2000.txt                  # escribe ejemplos/quijote.txt
- *   php bin/preparar-quijote.php pg2000.txt otra/ruta.txt    # lo escribe en otra parte
- *   php bin/preparar-quijote.php --comprobar pg2000.txt      # sale con 1 si ejemplos/quijote.txt no coincide
+ *   php _Garbage/quijote/preparar-quijote.php pg2000.txt                  # escribe mis-libros/quijote.txt
+ *   php _Garbage/quijote/preparar-quijote.php pg2000.txt otra/ruta.txt    # lo escribe en otra parte
+ *   php _Garbage/quijote/preparar-quijote.php --comprobar pg2000.txt      # sale con 1 si mis-libros/quijote.txt no coincide
  *
  * El texto de Gutenberg se baja de https://www.gutenberg.org/ebooks/2000 (la versión «Plain Text
  * UTF-8»). Se queda con los 126 capítulos (52 de la primera parte y 74 de la segunda), con el
@@ -27,15 +27,15 @@ foreach (array_slice($argv, 1) as $a) {
         $args[] = $a;
     }
 }
-[$entrada, $salida] = [$args[0] ?? null, $args[1] ?? __DIR__ . '/../ejemplos/quijote.txt'];
+[$entrada, $salida] = [$args[0] ?? null, $args[1] ?? __DIR__ . '/../../mis-libros/quijote.txt'];
 if ($entrada === null || !is_file($entrada)) {
-    fwrite(STDERR, "uso: php bin/preparar-quijote.php [--comprobar] pg2000.txt [salida.txt]\n");
+    fwrite(STDERR, "uso: php _Garbage/quijote/preparar-quijote.php [--comprobar] pg2000.txt [salida.txt]\n");
     exit(2);
 }
 
 $bruto = (string) file_get_contents($entrada);
 if (hash('sha256', $bruto) !== $fuenteSha256) {
-    fwrite(STDERR, "aviso: $entrada no es el archivo con el que se armó ejemplos/quijote.txt (sha256 distinto); revisa la diferencia.\n");
+    fwrite(STDERR, "aviso: $entrada no es el archivo con el que se armó mis-libros/quijote.txt (sha256 distinto); revisa la diferencia.\n");
 }
 
 $texto = str_replace("\r\n", "\n", $bruto);
@@ -124,7 +124,7 @@ $resultado = rtrim((string) preg_replace("/\n{3,}/", "\n\n", implode("\n", $sali
 if ($comprobar) {
     $actual = is_file($salida) ? (string) file_get_contents($salida) : '';
     if ($actual !== $resultado) {
-        fwrite(STDERR, "$salida no coincide con lo que sale de $entrada: corre «php bin/preparar-quijote.php {$entrada}» y revisa el cambio.\n");
+        fwrite(STDERR, "$salida no coincide con lo que sale de $entrada: corre «php _Garbage/quijote/preparar-quijote.php {$entrada}» y revisa el cambio.\n");
         exit(1);
     }
     echo "$salida al día (126 capítulos).\n";

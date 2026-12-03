@@ -10,8 +10,8 @@ declare(strict_types=1);
  *   php bin/chat.php mis-libros/Un-autor      # una carpeta con varios libros: se consulta como uno solo
  *   php bin/chat.php --ia ruta/al/libro.txt   # además redacta con Claude (ver README: modo con IA)
  *   php bin/chat.php --ayuda                  # todas las opciones
- *   php bin/chat.php --estilo=original ejemplos/quijote.txt   # libros largos: el texto como lo escribió el autor
- *                                                             # (por defecto «moderno»; en la conversación: /original, /moderno)
+ *   php bin/chat.php --estilo=original libro.txt   # solo con <libro>.modernizar.json: el texto tal como está
+ *                                                  # (por defecto «moderno»; en la conversación: /original, /moderno)
  *
  * Escribe una pregunta y Enter; «salir» (o Ctrl+D) termina.
  */
@@ -33,8 +33,8 @@ Sin argumento usa ejemplos/muestra.txt. Una carpeta con varios libros se consult
 
 Opciones:
   --ia                 además redacta la respuesta con Claude (ver «Modo con IA» en el README)
-  --estilo=moderno     libros largos: lo cuenta en español de hoy (por defecto)
-  --estilo=original    libros largos: el texto como lo escribió el autor
+  --estilo=moderno     libros con <libro>.modernizar.json: lo cuenta en lenguaje actual (por defecto)
+  --estilo=original    libros con <libro>.modernizar.json: el texto tal como está en el libro
   --ayuda, -h          muestra esto
   --                   lo que sigue es la ruta del libro, aunque empiece con «-»
 
@@ -99,7 +99,7 @@ if ($libro->pasajes === []) {
 
 // Los sinónimos del idioma del libro y, si existen, los del libro («<libro>.sinonimos.tsv») o los de la colección («sinonimos.tsv» en su carpeta).
 $sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $ruta, $libro);
-$conversador = new Conversador($libro, $sinonimos);
+$conversador = new Conversador($libro, $sinonimos, null, Biblioteca::modernizadorDeRuta($ruta));
 $conversador->conEstilo($estilo);
 $dialogo = new Dialogo($conversador, $usarIa ? new GeneradorClaude() : null);
 
@@ -109,8 +109,8 @@ if ($usarIa) {
     echo 'Modo con IA: a la API de Anthropic se envían tu pregunta, los últimos turnos y los pasajes encontrados, '
         . "no el libro entero.\n";
 }
-if ($conversador->parafrasea()) {
-    echo "Estilo {$conversador->estilo()}: /original muestra el texto como lo escribió el autor y /moderno lo cuenta en español de hoy.\n";
+if ($conversador->tieneEstilos()) {
+    echo "Estilo {$conversador->estilo()}: /original muestra el texto tal como está en el libro y /moderno lo cuenta en lenguaje actual.\n";
 }
 echo "Escribe tu pregunta (o «salir»).\n";
 
