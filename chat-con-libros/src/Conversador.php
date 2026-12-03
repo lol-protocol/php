@@ -54,6 +54,7 @@ final class Conversador
         private readonly Libro $libro,
         private readonly ?Sinonimos $sinonimos = null,
         ?Ajustes $ajustes = null,
+        ?Modernizador $modernizador = null,
         ?Parafrasea $parafrasea = null,
     ) {
         $this->idioma = Idioma::cargar($libro->idioma);
@@ -82,16 +83,17 @@ final class Conversador
             $t = $this->idioma->terminos($unidad['texto']);
             $terminosTexto[] = $t;
             $terminosIndice[] = $this->ajustes->titulo
-                ? array_merge($t, $this->idioma->terminos((string) preg_replace('/^[^:]*:\s*/u', '', $unidad['capitulo'])))
+                ? array_merge($t, $this->idioma->terminos((string) preg_replace('/^[^:：]*[:：]\s*/u', '', $unidad['capitulo'])))
                 : $t;
         }
         $this->indice = new Indice($terminosIndice);
         if ($this->ajustes->dosPasos) {
             $this->indiceTexto = new Indice($terminosTexto);
         }
-        // La paráfrasis (datos/modernizar.json) es de libros largos en español, por ahora.
-        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos && $this->idioma->codigo === 'es'
-            ? new Parafrasea(dirname(__DIR__) . '/datos/modernizar.json', self::pesosIdf($terminosTexto))
+        // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
+        // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
+        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
+            ? new Parafrasea($this->idioma, self::pesosIdf($terminosTexto), $this->idioma->codigo === 'es' ? $modernizador : null)
             : null);
 
         $pares = [];
@@ -113,10 +115,16 @@ final class Conversador
         return $this->libro;
     }
 
-    /** Si este libro se responde con paráfrasis (los libros largos), y no solo citándolo. */
+    /** Si este libro se responde presentando la oración que responde (los libros largos), y no solo citándolo. */
     public function parafrasea(): bool
     {
         return $this->parafrasea !== null;
+    }
+
+    /** Si este libro tiene los estilos «moderno» y «original» (los que traen una tabla de modernización). */
+    public function tieneEstilos(): bool
+    {
+        return $this->parafrasea?->tieneEstilos() ?? false;
     }
 
     public function estilo(): string
@@ -171,13 +179,11 @@ final class Conversador
             return $i->mensaje('vacia');
         }
         if (preg_match('/^\/(original|moderno)$/i', trim($pregunta), $m) === 1) {
-            if ($this->parafrasea === null) {
+            if (!$this->tieneEstilos()) {
                 return $i->mensaje('estilo.no-disponible');
             }
             $this->estilo = strtolower($m[1]);
-            return $this->estilo === Parafrasea::ORIGINAL
-                ? 'Estilo original: te muestro el texto como lo escribió el autor. Escribe /moderno para volver al español de hoy.'
-                : 'Estilo moderno: te lo cuento en español de hoy, con el texto original debajo. Escribe /original para verlo solo como lo escribió el autor.';
+            return $i->mensaje('estilo.' . $this->estilo);
         }
         // Se entiende en el idioma del libro; si no, en el de la pregunta y, si no, en cualquiera de los 9
         // («hola» a un libro en inglés es un saludo) y se responde en el idioma en que se entendió.
@@ -266,7 +272,7 @@ final class Conversador
     /**
      * Búsqueda en dos pasos para un libro largo: (1) los capítulos con más puntaje entre los 5
      * mejores pasajes (con el título sumado); (2) en cada uno de los $max primeros, el pasaje que
-     * más se parece a la pregunta por su texto solo. Los títulos del Quijote resumen cada capítulo,
+     * más se parece a la pregunta por su texto solo. Los títulos de capítulo suelen resumirlo,
      * así que sirven para elegirlo, pero no para elegir una frase dentro de él.
      *
      * @param list<string> $terminos
@@ -371,10 +377,11 @@ final class Conversador
             return $this->noEncuentro($pregunta);
         }
         if ($this->parafrasea !== null) {
-            $r = $this->parafrasea->responder($this->terminosParaBuscar($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo);
+            $iq = $this->idiomaDeLaPregunta($pregunta);
+            $r = $this->parafrasea->responder($this->terminosParaBuscar($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo, $iq);
             $lineas = [$r['texto']];
             if (isset($pasajes[1])) {
-                $lineas[] = 'También: [' . $pasajes[1]['capitulo'] . '] «' . self::extracto($pasajes[1]['texto']) . '»';
+                $lineas[] = $iq->mensaje('tambien') . ' [' . $pasajes[1]['capitulo'] . '] ' . $this->idioma->mensaje('comillas', ['texto' => self::extracto($pasajes[1]['texto'])]);
             }
             return implode("\n\n", $lineas);
         }
@@ -393,7 +400,7 @@ final class Conversador
      */
     private function lista(array $titulos, Idioma $i): string
     {
-        $citados = array_map(fn (string $t): string => $i->mensaje('titulo-entre-comillas', ['texto' => $t]), $titulos);
+        $citados = array_map(fn (string $t): string => $i->mensaje('comillas', ['texto' => $t]), $titulos);
         if (count($citados) <= 1) {
             return implode('', $citados);
         }

@@ -1,0 +1,58 @@
+# Preguntas sobre el Quijote preparado con preparar-quijote.php, para medir la búsqueda en un libro largo real (ver README.md de esta carpeta y
+# «Libros largos» en el README del proyecto). Tres columnas separadas por tabuladores:
+#   pregunta | capítulos aceptables (varios separados por «;»; basta con que el nombre del capítulo EMPIECE con uno) | palabras que la
+#   frase elegida debería tener, con que tenga una (separadas por «|»; sin importar mayúsculas ni acentos)
+# Las primeras 37 preguntas salieron de leer los títulos de los capítulos; las 16 últimas son de cosas que NO están en los títulos.
+¿Qué pasó con los molinos de viento?	Parte I, cap. VIII:	gigantes|aspas
+¿Cómo se llamaba el caballo de don Quijote?	Parte I, cap. I:	Rocinante
+¿Qué libros quemaron el cura y el barbero?	Parte I, cap. VI:	Amadís|corral|fuego|hoguera
+¿Cómo lo armaron caballero en la venta?	Parte I, cap. III:	espaldarazo|pescozada|velar las armas|vela de las armas|ceremonia
+¿Qué le pasó al muchacho Andrés al que azotaba su amo?	Parte I, cap. IV:;Parte I, cap. XXXI:	Andrés
+¿Qué le prometió don Quijote a Sancho para que fuera su escudero?	Parte I, cap. VII:	ínsula
+¿Cómo fue la pelea con el vizcaíno?	Parte I, cap. VIII:;Parte I, cap. IX:	vizcaíno
+¿Qué dijo don Quijote sobre la edad dorada a los cabreros?	Parte I, cap. XI:	dichosa edad|siglos dichosos|edad dorada
+¿Quién era la pastora Marcela?	Parte I, cap. XII:;Parte I, cap. XIII:;Parte I, cap. XIV:	Marcela
+¿Qué es el bálsamo de Fierabrás?	Parte I, cap. X:;Parte I, cap. XVII:	bálsamo
+¿Por qué mantearon a Sancho?	Parte I, cap. XVII:	manta|mantear
+¿Qué pasó con los rebaños de ovejas?	Parte I, cap. XVIII:	ovejas|carneros|ejército|manada
+¿Por qué lo llamaron el Caballero de la Triste Figura?	Parte I, cap. XIX:	Triste Figura
+¿Qué eran los batanes que asustaron a Sancho?	Parte I, cap. XX:	batanes
+¿Qué es el yelmo de Mambrino?	Parte I, cap. XXI:;Parte I, cap. XLIV:;Parte I, cap. XLV:	yelmo|bacía
+¿Qué pasó cuando liberó a los galeotes?	Parte I, cap. XXII:	galeotes|forzados
+¿Quién es Ginés de Pasamonte?	Parte I, cap. XXII:;Parte II, cap. XXVII:	Ginés|Pasamonte
+¿Qué penitencia hizo don Quijote en Sierra Morena?	Parte I, cap. XXV:;Parte I, cap. XXVI:	penitencia|Beltenebros
+¿De qué trata la novela del Curioso impertinente?	Parte I, cap. XXXIII:;Parte I, cap. XXXIV:;Parte I, cap. XXXV:	Anselmo|Lotario|Camila
+¿Por qué atacó los cueros de vino?	Parte I, cap. XXXV:;Parte I, cap. XXXVI:	cueros
+¿Qué dijo don Quijote de las armas y las letras?	Parte I, cap. XXXVII:;Parte I, cap. XXXVIII:	letras
+¿Cómo encantó Sancho a Dulcinea?	Parte II, cap. X:	labradora|labradoras|pollina|pollinas
+¿Qué pasó con la carreta de las Cortes de la Muerte?	Parte II, cap. XI:	Muerte|carreta
+¿Quién era el Caballero de los Espejos?	Parte II, cap. XII:;Parte II, cap. XIV:;Parte II, cap. XV:	Sansón|bachiller|Espejos
+¿Qué pasó con los leones?	Parte II, cap. XVII:	león|leones
+¿Qué pasó en las bodas de Camacho?	Parte II, cap. XX:;Parte II, cap. XXI:	Basilio|Quiteria|Camacho
+¿Qué vio don Quijote en la cueva de Montesinos?	Parte II, cap. XXII:;Parte II, cap. XXIII:	Durandarte|Belerma|palacio|vi
+¿Qué hacía el mono adivino de maese Pedro?	Parte II, cap. XXV:;Parte II, cap. XXVII:	mono
+¿Cómo fue la aventura del barco encantado?	Parte II, cap. XXIX:	barco
+¿Qué es Clavileño?	Parte II, cap. XL:;Parte II, cap. XLI:	Clavileño
+¿Qué consejos le dio don Quijote a Sancho antes de gobernar?	Parte II, cap. XLII:;Parte II, cap. XLIII:	consejo|consejos|has de|procura
+¿Cómo gobernó Sancho la ínsula Barataria?	Parte II, cap. XLV:;Parte II, cap. XLVII:;Parte II, cap. XLIX:;Parte II, cap. LI:	gobierno|gobernador|sentencia|juzgar
+¿Qué hacía el médico Pedro Recio?	Parte II, cap. XLVII:	Recio|comer|comida|manjar
+¿Quién es Roque Guinart?	Parte II, cap. LX:;Parte II, cap. LXI:	Roque
+¿Qué es la cabeza encantada?	Parte II, cap. LXII:	cabeza
+¿Quién venció a don Quijote en Barcelona?	Parte II, cap. LXIV:;Parte II, cap. LXV:	Blanca Luna
+¿Cómo murió don Quijote?	Parte II, cap. LXXIV:	testamento|Alonso Quijano|dio su espíritu|espíritu
+¿Quién es Maritornes?	Parte I, cap. XVI:;Parte I, cap. XLIII:;Parte I, cap. XLIV:	Maritornes
+¿Quién es Teresa Panza?	Parte II, cap. V:;Parte II, cap. L:;Parte II, cap. LII:	Teresa
+¿Qué pasó con Altisidora?	Parte II, cap. XLVI:;Parte II, cap. LVII:;Parte II, cap. LXIX:;Parte II, cap. LXX:	Altisidora
+¿Quién es Ricote?	Parte II, cap. LIV:;Parte II, cap. LXIII:;Parte II, cap. LXV:	Ricote
+¿Quién era Tosilos?	Parte II, cap. LVI:;Parte II, cap. LXVI:	Tosilos
+¿Qué dijo Merlín para desencantar a Dulcinea?	Parte II, cap. XXXV:	azotes|Merlín
+¿Cuántos azotes tenía que darse Sancho?	Parte II, cap. XXXV:;Parte II, cap. XXXVI:;Parte II, cap. LXXI:	tres mil|azotes
+¿Quién era el capitán Viedma?	Parte I, cap. XLII:	Viedma
+¿Qué le pasó a Cardenio con Luscinda?	Parte I, cap. XXIV:;Parte I, cap. XXVII:;Parte I, cap. XXVIII:;Parte I, cap. XXXVI:	Luscinda
+¿Quién es Dorotea?	Parte I, cap. XXVIII:;Parte I, cap. XXIX:;Parte I, cap. XXX:;Parte I, cap. XXXVI:	Dorotea
+¿Qué pensaba don Quijote de la poesía?	Parte II, cap. XVI:;Parte II, cap. XVIII:	poesía|poeta
+¿Cuál era el verdadero nombre de don Quijote?	Parte I, cap. I:;Parte II, cap. LXXIV:	Quijano|Quijada|Quesada|Quejana
+¿Quién era el cura y qué hacía?	Parte I, cap. VI:;Parte I, cap. XXVI:;Parte I, cap. XXVII:	cura
+¿Qué comía don Quijote antes de volverse loco?	Parte I, cap. I:	olla|salpicón|duelos|lantejas
+¿Qué es la orden de caballería?	Parte I, cap. III:;Parte I, cap. IV:	orden de caballería
+¿Quién es Sansón Carrasco?	Parte II, cap. III:;Parte II, cap. IV:;Parte II, cap. VII:;Parte II, cap. XV:;Parte II, cap. LXV:	Sansón

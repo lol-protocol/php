@@ -248,84 +248,81 @@ las suyas.
   «bleibe stehen», separado) y la misma pregunta en chino sobre el libro en japonés. Es un diccionario de lo más común, no un
   traductor: un libro con vocabulario raro necesita sus propios sinónimos.
 
-## Libros largos: el Quijote
+## Libros largos
 
-`ejemplos/quijote.txt` es *El ingenioso hidalgo don Quijote de la Mancha* completo: 126 capítulos
-(52 de la primera parte y 74 de la segunda, nombrados «Parte I, cap. VIII»: las dos partes
-numeran los suyos desde el I). Es de dominio público; el texto sale del eBook #2000 de Project
-Gutenberg, sin su encabezado ni su licencia, y `bin/preparar-quijote.php` lo arma a partir de él
-(`php bin/preparar-quijote.php pg2000.txt`; con `--comprobar` verifica que el archivo guardado
-sigue al día).
-
-```bash
-php bin/chat.php ejemplos/quijote.txt
-php bin/chat.php --estilo=original ejemplos/quijote.txt
-```
-
-Con un libro de 1.000 pasajes o más (`Ajustes::PASAJES_LIBRO_LARGO`) la búsqueda cambia,
-porque un párrafo del Quijote ocupa una página y un párrafo largo gana solo por tener muchas
-palabras:
+Un libro de 1.000 pasajes o más (`Ajustes::PASAJES_LIBRO_LARGO`; 50 caracteres en vez de 150 en chino
+y japonés, que escriben más por carácter) se busca distinto, porque en una novela un párrafo ocupa una
+página y un párrafo largo gana solo por tener muchas palabras. Vale para cualquier idioma:
 
 1. **Ventanas** (`src/Ventanas.php`): cada párrafo largo se parte en ventanas de tres oraciones que
-   se solapan en una, y un párrafo de menos de 150 caracteres («Y dijo don Quijote:») se une con el
-   siguiente.
-2. **Título del capítulo**: sus palabras se suman a cada ventana. Los títulos del Quijote resumen
-   el capítulo («…la espantable y jamás imaginada aventura de los molinos de viento»).
+   se solapan en una, y un párrafo corto («Y dijo él:») se une con el siguiente.
+2. **Título del capítulo**: sus palabras se suman a cada ventana (en muchas novelas el título resume
+   el capítulo).
 3. **Dos pasos**: primero el capítulo (por los 5 pasajes que más se parecen, con el título), y
    después, dentro de él, el pasaje que más se parece por su texto solo.
 
-Los alias de personajes y cosas («Rocinante, rocín, caballo»; «yelmo, bacía, celada») están en
-`ejemplos/quijote.sinonimos.tsv`, que se suma a los de su idioma porque se llama como el libro.
-
-`pruebas/quijote.tsv` tiene 53 preguntas con el capítulo que las responde y una palabra clave del
-pasaje (las 16 últimas son de cosas que **no** salen en los títulos, para no medir solo el truco
-del título). Hoy el primer resultado cae en el capítulo correcto en 43 de 53, y trae la palabra
-clave en 38, contra 28 y 31 de la búsqueda por párrafos. Lo que falla es de búsqueda: una palabra
-parecida en otro capítulo («¿Quién venció a don Quijote en Barcelona?» cae en la fanfarronada del
-Caballero del Bosque) o el capítulo bueno con otro pasaje. Armar el índice tarda menos de un
-segundo y cada pregunta, unos 20 ms.
-
-### Moderno y original
-
 En un libro largo la respuesta no es solo la cita: `src/Parafrasea.php` elige la oración que
-responde y la presenta con una frase según la pregunta («Lo cuenta la primera parte, capítulo
-VIII:»). Hay dos estilos, y se cambia de uno a otro en medio de la conversación con `/original` y
-`/moderno`, o al empezar con `--estilo=original` (por defecto, moderno):
+responde (la que más palabras raras de la pregunta tiene; una pregunta vale la mitad, y si se elige
+una se le suma la respuesta que sigue) y la presenta con una frase según el tipo de pregunta
+(«por qué», «quién», «dónde» u otra), en el idioma de la pregunta: «Según «Capítulo 3»:»,
+«According to “Chapter 3”:». Las frases están en el perfil de cada idioma (`datos/idiomas/`).
 
-```text
-> ¿Qué pasó con los molinos de viento?
-Lo cuenta la primera parte, capítulo VIII: Sancho respondió: «Mire usted, que aquellos que allí se parecen no son gigantes, sino molinos de viento…»
-   Texto original: «— Mire vuestra merced —respondió Sancho— que aquellos que allí se parecen no son gigantes, sino molinos de viento…»
-
-> /original
-> ¿Qué pasó con los molinos de viento?
-Lo cuenta la primera parte, capítulo VIII: «— Mire vuestra merced —respondió Sancho— que aquellos que allí se parecen no son gigantes, sino molinos de viento…»
-```
-
-- **Original**: solo elige la oración (la que más palabras raras de la pregunta tiene; una pregunta
-  vale la mitad, y si se elige una se le suma la respuesta que sigue) y la presenta. El texto es el de Cervantes.
-- **Moderno**: además actualiza el español con las tablas de `datos/modernizar.json` («vuestra
-  merced» → «usted», «mesmo» → «mismo», «agora» → «ahora», «decille» → «decirle», «yelmo» → «casco»),
-  pasa los pronombres pegados al verbo a su lugar («díjole» → «le dijo», «llegóse» → «se llegó») y
-  convierte el diálogo con raya en «Sancho respondió: «…»». Deja el texto original debajo.
-
-**No inventa nada.** Cada palabra de la respuesta tiene que salir del pasaje, de las tablas o de
-la frase de presentación; si una regla produce otra, se descarta la paráfrasis y se muestra la
-cita tal cual (`Parafrasea::comprobar`). Las pruebas lo verifican sobre las 5.018 ventanas del
-Quijote. Lo que **no** hace: pasar el diálogo a estilo indirecto, juntar ideas de varios
-capítulos ni responder preguntas globales («¿cómo cambia Sancho?»): ante esas, responde con los
-pasajes más cercanos.
-
-Para ampliar las tablas, edita `datos/modernizar.json` (una palabra por entrada, con la misma
-concordancia). Los pronombres pegados («díjole») son una regla y no una tabla: cuidado con los
-falsos amigos («sólo», «Euríalo», los imperativos de «guiar», «enviar»): están excluidos a mano
-en `Parafrasea` y comprobados en las pruebas. En la web hay una casilla para ver el texto como lo escribió el autor (el pedido lleva
-`estilo: "moderno"|"original"`).
+**No inventa nada.** Cada palabra de la respuesta tiene que salir del pasaje o de la frase de
+presentación; si una regla produce otra, se descarta la paráfrasis y se muestra la cita tal cual
+(`Parafrasea::comprobar`). Lo que **no** hace: pasar el diálogo a estilo indirecto, juntar ideas de
+varios capítulos ni responder preguntas globales («¿cómo cambia el protagonista?»): ante esas,
+responde con los pasajes más cercanos.
 
 > **Solo PHP.** El port a Java busca por párrafos, así que no da lo mismo que PHP con un libro
-> largo. Con la muestra y con cualquier libro de menos de 1.000 pasajes, las dos dan lo mismo.
+> largo. Con cualquier libro de menos de 1.000 pasajes, las dos dan lo mismo.
 > Si quieres la búsqueda por párrafos también en un libro largo:
 > `new Conversador($libro, $sinonimos, Ajustes::parrafos())`.
+
+### Moderno y original (opcional, para libros en español antiguo)
+
+Si junto al libro hay un `<libro>.modernizar.json` (o `modernizar.json` dentro de la carpeta de una
+colección), el libro tiene dos estilos y se cambia de uno a otro en medio de la conversación con
+`/original` y `/moderno`, o al empezar con `--estilo=original` (por defecto, moderno):
+
+- **Original**: el texto como lo escribió el autor.
+- **Moderno**: actualiza el español con las tablas del archivo (`frases`, `palabras`, `sinonimos` e
+  `infinitivos`: «vuestra merced» → «usted», «mesmo» → «mismo», «decille» → «decirle»), pasa los
+  pronombres pegados al verbo a su lugar («díjole» → «le dijo») y convierte el diálogo con raya en
+  «Sancho respondió: «…»». Deja el texto original debajo.
+
+Sin ese archivo no hay estilos: `/original` y `/moderno` lo explican y la respuesta es la cita. En la
+web, la casilla del estilo original solo cambia algo en un libro con tabla. Las reglas de
+`src/Modernizador.php` no inventan palabras: las tablas definen las que pueden salir
+(`Modernizador::permitidas`), y `pruebas/modernizar-ejemplo.json` es una tabla chica para probar.
+Una tabla completa para el *Quijote*, su lista de sinónimos y una evaluación están en
+[`_Garbage/quijote/`](_Garbage/quijote/README.md).
+
+### Preparar un libro de Project Gutenberg
+
+```bash
+php bin/preparar-gutenberg.php pg2000.txt            # escribe mis-libros/<título>.txt
+php bin/chat.php "mis-libros/<título>.txt"
+```
+
+`bin/preparar-gutenberg.php` toma el «Plain Text UTF-8» de cualquier idioma, quita el encabezado y la
+licencia, saca título, autor e idioma, y arma los capítulos (`Capítulo`, `Chapter`, `Chapitre`,
+`Kapitel`, `Глава`, `第…章`… o solo el número romano o arábigo en su línea; descarta el índice y los
+preliminares). No es perfecto: si un libro numera sus partes desde el I, los capítulos se repiten
+(el aviso lo dice), y conviene revisar el resultado. `mis-libros/` está en `.gitignore`: no subas
+libros al repositorio.
+
+### Probar con un libro real (opcional)
+
+Las pruebas usan un libro largo sintético (40 capítulos, en español y en inglés). Para medir sobre
+uno real, prepáralo y dale al runner un archivo de preguntas con `pregunta<TAB>capítulos<TAB>claves`
+(capítulos separados por `;`, claves por `|`):
+
+```bash
+CHAT_LIBRO_LARGO=mis-libros/libro.txt CHAT_LIBRO_LARGO_PREGUNTAS=mis-libros/preguntas.tsv php pruebas/ejecutar.php
+```
+
+Pasa si el primer resultado cae en el capítulo correcto en el 70 % o más. Los números de referencia
+con el *Quijote* (126 capítulos, 53 preguntas) están en `_Garbage/quijote/README.md`.
 
 ## Cómo funciona
 
@@ -371,7 +368,7 @@ editores los dibujan, y `mmdc` (mermaid-cli) los convierte a SVG o PNG.
 ## Pruebas
 
 ```bash
-php pruebas/ejecutar.php              # el núcleo, los 9 idiomas, el Quijote y su paráfrasis, los EPUB, las colecciones, la API web y el modo con IA (con un cliente falso)
+php pruebas/ejecutar.php              # el núcleo, los 9 idiomas, los libros largos y su paráfrasis, Gutenberg, los EPUB, las colecciones, la API web y el modo con IA (con un cliente falso)
 php bin/vectores.php --comprobar      # que pruebas/vectores*.tsv estén al día
 ```
 
@@ -408,11 +405,11 @@ ningún libro real en el repo, y necesitan `zip` y `dom`. Lo que **no** se prob�
 una librería (Project Gutenberg no responde desde donde se escribió esto): con el tuyo, si algo sale
 raro, es un caso para agregar.
 
-Con el Quijote se comprueba, además, que el archivo tenga sus 126 capítulos y nada de Gutenberg,
-y que la búsqueda para libros largos acierte al menos 40 de 53 capítulos y supere por 8 a la de
-párrafos (`pruebas/quijote.tsv`). Con la paráfrasis se comprueba que ninguna ventana del libro
-produzca una palabra inventada, cada regla de modernización, los dos estilos y que la respuesta
-principal traiga la palabra clave en al menos 36 de 53 (hoy 38).
+Con un libro largo sintético se comprueba que la búsqueda para libros largos encuentre el capítulo
+(también cuando la palabra solo sale en el título) y supere a la de párrafos, en español y en inglés.
+Con la paráfrasis, que ninguna ventana produzca una palabra inventada, cada regla de modernización,
+los dos estilos y las frases de presentación por idioma. Con Gutenberg, encabezados, licencias y
+capítulos en varios idiomas.
 
 El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vectores*.tsv` coincidan.
 
@@ -420,18 +417,19 @@ El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vec
 
 ```text
 src/          núcleo en PHP: Idioma, Plegado, Normaliza, Equivalencias, Sinonimos, Libro, Epub, Biblioteca, Ventanas, Ajustes,
-              Parafrasea, Indice, Conversador, Dialogo, Api, Generador (interfaz), GeneradorClaude (modo con IA)
+              Modernizador, Parafrasea, Gutenberg, Indice, Conversador, Dialogo, Api, Generador (interfaz), GeneradorClaude (modo con IA)
               y GeneradorError
 bin/          chat.php (la conversación en la terminal), vectores.php (genera los vectores*.tsv), probar-ia.php
-              (una pregunta de prueba contra la API real) y preparar-quijote.php (arma ejemplos/quijote.txt)
+              (una pregunta de prueba contra la API real) y preparar-gutenberg.php (pasa un libro de Project Gutenberg a este formato)
 web/          la página (index.html, estilo.css, app.js) y api.php, la entrada de src/Api.php
 composer.json  solo declara lo opcional (el SDK de Anthropic para el modo con IA; zip y dom para EPUB)
 datos/        idiomas/ (un perfil por idioma), plegado.tsv, equivalencias.tsv (términos comunes entre idiomas),
-              sinonimos/ (por idioma) y modernizar.json (las tablas del estilo moderno)
+              y sinonimos/ (por idioma)
 java/src/     port a Java de la búsqueda (con Idioma y Plegado), con Chat.java para la terminal
 java/pruebas/ pruebas del port a Java
-pruebas/      pruebas en PHP, consultas.txt, vectores*.tsv, evaluacion*.tsv (por idioma y cruzada), frases-idiomas.tsv y quijote.tsv
+pruebas/      pruebas en PHP, consultas.txt, vectores*.tsv, evaluacion*.tsv (por idioma y cruzada), frases-idiomas.tsv y modernizar-ejemplo.json
 ejemplos/     muestra.txt (un cuento inventado para probar), el mismo en otros ocho idiomas (muestra-<código>.txt),
-              quijote.txt (con sus sinónimos) y Obra de Elena Varela/ (una colección de dos cuentos inventados)
+              y Obra de Elena Varela/ (una colección de dos cuentos inventados)
+_Garbage/     quijote/: el Quijote como caso real de libro largo (script, sinónimos, tabla de modernización, preguntas)
 docs/         diagramas de arquitectura en Mermaid (.mmd)
 ```
