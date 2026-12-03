@@ -1522,30 +1522,30 @@ const NOTA = 'Representación genérica con prendas del catálogo; revisar con f
 const ATUENDOS_PUEBLOS = [
   A('sami-hombre', 'Sami con gákti (representación genérica)', 'artico', [1700, 1950], 'm', 'baja', 'tunica-corta-lana pantalon-recto cinturon-cuero botas-piel', { A: 'azul-ultramar azul-marino', B: 'rojo-cartamo', C: 'gualda', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: 'El gákti de verdad lleva bandas de colores y bordados que identifican la familia y la región; aquí solo hay una túnica azul con ribetes.' }),
   A('sami-mujer', 'Mujer sami con gákti (representación genérica)', 'artico', [1700, 1950], 'f', 'baja', 'vestido-sencillo-corto chal-lana cinturon-cuero botas-piel', { A: 'azul-ultramar azul-marino', B: 'rojo-cartamo', C: 'gualda', D: 'plata' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: 'El gákti de verdad lleva bandas de colores y bordados que identifican la familia y la región; aquí solo hay un vestido azul con ribetes.' }),
-  A('fines-hombre', 'Campesino finés', 'europa-campesina', [1800, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda umbra azul-plomo', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('fines-mujer', 'Campesina finlandesa', 'europa-campesina', [1800, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo rojo-granza lana-parda', B: BL, C: BL, D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('romani-hombre', 'Hombre romaní (representación genérica)', 'europa-campesina', [1800, 1950], 'm', 'baja', 'camisa-blanca chaleco-largo pantalon-recto panuelo-cuello botas-cuero', { A: 'lana-negra burdeos verde-botella', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'corto largo-ondulado', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: 'No existe un traje único romaní: son comunidades distintas entre sí y por país. Es una imagen genérica; revisarla con miembros de cada comunidad.' }),
-  A('romani-mujer', 'Mujer romaní (representación genérica)', 'europa-campesina', [1800, 1950], 'f', 'baja', 'blusa-campesina falda-volantes chal-corto collar-cuentas zapatos-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'oro' }, { peinados: 'largo-ondulado recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: 'No existe un traje único romaní: son comunidades distintas entre sí y por país. Es una imagen genérica; revisarla con miembros de cada comunidad.' }),
-  A('baltico-hombre', 'Campesino báltico', 'europa-campesina', [1800, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('baltico-mujer', 'Campesina báltica', 'europa-campesina', [1800, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-bordado chal-lana botas-cuero', { A: 'rojo-granza verde-musgo azul-plomo', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'corona-flores panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('fines-hombre', 'Campesino finés', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda umbra azul-plomo', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('fines-mujer', 'Campesina finlandesa', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo rojo-granza lana-parda', B: BL, C: BL, D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('romani-hombre', 'Hombre romaní (representación genérica)', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-blanca chaleco-largo pantalon-recto panuelo-cuello botas-cuero', { A: 'lana-negra burdeos verde-botella', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'corto largo-ondulado', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: 'No existe un traje único romaní: son comunidades distintas entre sí y por país. Es una imagen genérica; revisarla con miembros de cada comunidad.' }),
+  A('romani-mujer', 'Mujer romaní (representación genérica)', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-volantes chal-corto collar-cuentas zapatos-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'oro' }, { peinados: 'largo-ondulado recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: 'No existe un traje único romaní: son comunidades distintas entre sí y por país. Es una imagen genérica; revisarla con miembros de cada comunidad.' }),
+  A('baltico-hombre', 'Campesino báltico', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('baltico-mujer', 'Campesina báltica', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-bordado chal-lana botas-cuero', { A: 'rojo-granza verde-musgo azul-plomo', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'corona-flores panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
   A('afrikaner-hombre', 'Colono afrikáner', 'africa-este-sur', [1830, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-lana pantalon-recto cinturon-cuero botas-cuero', { A: 'kaki lana-parda umbra', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'barba-corta bigote ninguna', tocados: 'sombrero-ala-ancha', pieles: CLAROS, conf: 'baja', nota: NOTA }),
   A('afrikaner-mujer', 'Colona afrikáner', 'africa-este-sur', [1830, 1950], 'f', 'baja', 'vestido-sencillo delantal-blanco chal-lana zapatos-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: 'El tocado típico de la época (el kappie) no está en el catálogo; se usa un pañuelo.' }),
-  A('malayo-cabo-hombre', 'Hombre malayo del Cabo', 'africa-este-sur', [1800, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto zapatos-cuero', { A: 'azul-marino lana-parda verde-botella', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'fez', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: NOTA }),
-  A('malayo-cabo-mujer', 'Mujer malayo del Cabo', 'africa-este-sur', [1800, 1950], 'f', 'baja', 'blusa-campesina falda-larga chal-seda zapatos-cuero', { A: 'verde-esmeralda rojo-granza azul-ultramar', B: BL, C: 'rosa-antiguo', D: 'oro' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: NOTA }),
-  A('francocanadiense-hombre', 'Habitante rural francocanadiense', 'norteamerica-moderna', [1800, 1940], 'm', 'baja', 'camisa-cuadros chaqueta-corta pantalon-trabajo cinturon-cuero botas-trabajo', { A: 'rojo-granza lana-negra azul-plomo', B: 'lana-parda', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: 'No incluye la faja fléchée ni los trajes métis; es ropa rural genérica.' }),
-  A('francocanadiense-mujer', 'Habitante rural francocanadiense', 'norteamerica-moderna', [1800, 1940], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: 'Ropa rural genérica del Quebec.' }),
+  A('malayo-cabo-hombre', 'Hombre malayo del Cabo', 'africa-este-sur', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto zapatos-cuero', { A: 'azul-marino lana-parda verde-botella', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'fez', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: NOTA }),
+  A('malayo-cabo-mujer', 'Mujer malayo del Cabo', 'africa-este-sur', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga chal-seda zapatos-cuero', { A: 'verde-esmeralda rojo-granza azul-ultramar', B: BL, C: 'rosa-antiguo', D: 'oro' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: NOTA }),
+  A('francocanadiense-hombre', 'Habitante rural francocanadiense', 'norteamerica-moderna', [1700, 1940], 'm', 'baja', 'camisa-cuadros chaqueta-corta pantalon-trabajo cinturon-cuero botas-trabajo', { A: 'rojo-granza lana-negra azul-plomo', B: 'lana-parda', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: 'No incluye la faja fléchée ni los trajes métis; es ropa rural genérica.' }),
+  A('francocanadiense-mujer', 'Habitante rural francocanadiense', 'norteamerica-moderna', [1700, 1940], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: 'Ropa rural genérica del Quebec.' }),
   A('isleno-hombre', 'Hombre criollo de las islas', 'latinoamerica-moderna', [1850, 1980], 'm', 'baja', 'guayabera pantalon-recto cinturon-fino zapatos-cuero', { A: 'blanco-lino crema beige', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto rizos', barbas: 'bigote ninguna', tocados: 'canotier ninguno', pieles: 'oliva canela bronce castana', conf: 'baja', nota: 'Agrupa islas muy distintas; es ropa cotidiana de clima cálido, no un traje de cada isla.' }),
   A('isleno-mujer', 'Mujer criolla de las islas', 'latinoamerica-moderna', [1850, 1980], 'f', 'baja', 'vestido-sencillo chal-seda sandalias-cuero', { A: 'azul-celeste verde-agua rosa-palido', B: BL, C: BL, D: 'oro' }, { peinados: 'corto recogido rizos', tocados: 'panuelo ninguno', pieles: 'oliva canela bronce castana', conf: 'baja', nota: 'Agrupa islas muy distintas; es ropa cotidiana de clima cálido, no un traje de cada isla.' }),
-  A('neerlandes-hombre', 'Campesino neerlandés', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto zuecos', { A: 'azul-plomo indigo lana-negra', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('neerlandesa-mujer', 'Campesina neerlandesa', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana zuecos', { A: 'indigo lana-negra rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('escandinavo-hombre', 'Campesino escandinavo', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-lana pantalon-recto polainas-lana botas-cuero', { A: 'lana-negra azul-marino lana-parda', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('escandinava-mujer', 'Campesina escandinava', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-bordado chal-lana botas-cuero', { A: 'azul-marino rojo-granza verde-botella', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('griego-moderno-hombre', 'Campesino griego con foustanella', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-blanca chaleco-corto foustanella calzas-largas botas-cuero', { A: 'azul-marino lana-negra burdeos', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'fez ninguno', pieles: 'clara-calida oliva-clara oliva', conf: 'baja', nota: 'La foustanella y el chaleco bordado variaron mucho por región; el calzado típico (tsarouchia) no está en el catálogo.' }),
-  A('griego-moderno-mujer', 'Campesina griega', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-bordado chal-lana zapatos-cuero', { A: 'azul-marino rojo-granza lana-negra', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva', conf: 'baja', nota: NOTA }),
-  A('polaco-hombre', 'Campesino polaco', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda azul-marino rojo-granza', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('polaca-mujer', 'Campesina polaca', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina corpino falda-volantes delantal-bordado botas-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo corona-flores ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('ingles-hombre', 'Campesino inglés', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-largo calzones-rodilla calzas-largas botas-cuero', { A: 'lana-parda umbra kaki', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('ingles-mujer', 'Campesina inglesa', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-volantes delantal-blanco chal-corto zapatos-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('neerlandes-hombre', 'Campesino neerlandés', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto zuecos', { A: 'azul-plomo indigo lana-negra', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('neerlandesa-mujer', 'Campesina neerlandesa', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana zuecos', { A: 'indigo lana-negra rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('escandinavo-hombre', 'Campesino escandinavo', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-lana pantalon-recto polainas-lana botas-cuero', { A: 'lana-negra azul-marino lana-parda', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('escandinava-mujer', 'Campesina escandinava', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-bordado chal-lana botas-cuero', { A: 'azul-marino rojo-granza verde-botella', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('griego-moderno-hombre', 'Campesino griego con foustanella', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-blanca chaleco-corto foustanella calzas-largas botas-cuero', { A: 'azul-marino lana-negra burdeos', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'fez ninguno', pieles: 'clara-calida oliva-clara oliva', conf: 'baja', nota: 'La foustanella y el chaleco bordado variaron mucho por región; el calzado típico (tsarouchia) no está en el catálogo.' }),
+  A('griego-moderno-mujer', 'Campesina griega', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-bordado chal-lana zapatos-cuero', { A: 'azul-marino rojo-granza lana-negra', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva', conf: 'baja', nota: NOTA }),
+  A('polaco-hombre', 'Campesino polaco', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda azul-marino rojo-granza', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('polaca-mujer', 'Campesina polaca', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina corpino falda-volantes delantal-bordado botas-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo corona-flores ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('ingles-hombre', 'Campesino inglés', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-largo calzones-rodilla calzas-largas botas-cuero', { A: 'lana-parda umbra kaki', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('ingles-mujer', 'Campesina inglesa', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-volantes delantal-blanco chal-corto zapatos-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
 ];
 
 Object.assign(__e, { ATUENDOS_PUEBLOS });
@@ -1591,6 +1591,63 @@ Object.assign(__e, { ATUENDOS_INFANTILES });
 return __e;
 })();
 
+__m['datos/atuendos-epocas'] = (() => {
+const __e = {};
+// Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,
+// criollos de las islas, filipinos): el siglo XVIII y el comienzo del XIX, para que la cobertura por país llegue a 1700.
+// Todos de confianza baja y con nota: son trajes genéricos con prendas del catálogo, sin fuente.
+
+const { A, BL, CLAROS } = __m['datos/ayuda'];
+
+const NOTA = 'Traje genérico del siglo XVIII con prendas del catálogo; revisar con fuentes antes de publicar.';
+
+const ATUENDOS_EPOCAS = [
+  A('bavaro-antiguo-hombre', 'Campesino bávaro del siglo XVIII', 'europa-campesina', [1700, 1810], 'm', 'baja', 'camisa-blanca chaleco-largo calzones-rodilla calzas-largas zapatos-hebilla', { A: 'lana-parda umbra verde-botella', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'tricornio sombrero-ala-ancha', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('bavara-antigua-mujer', 'Campesina bávara del siglo XVIII', 'europa-campesina', [1700, 1810], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-blanco zapatos-cuero', { A: 'rojo-granza azul-plomo verde-botella', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('eeuu-colonial-hombre', 'Colono de las colonias norteamericanas', 'norteamerica-moderna', [1700, 1840], 'm', 'baja', 'camisa-blanca chaleco-largo casaca calzones-rodilla calzas-largas zapatos-hebilla', { A: 'lana-parda azul-plomo umbra', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto recogido', barbas: 'ninguna', tocados: 'tricornio sombrero-ala-ancha', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('eeuu-colonial-mujer', 'Colona de las colonias norteamericanas', 'norteamerica-moderna', [1700, 1840], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-blanco chal-corto zapatos-hebilla', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('isleno-colonial-hombre', 'Hombre de las islas en la época colonial (ropa de trabajo)', 'latinoamerica-moderna', [1700, 1850], 'm', 'baja', 'camisa-lino-larga pantalon-recto descalzo', { A: 'crudo lana-clara algodon-crudo', B: BL, C: 'indigo', D: 'cobre' }, { peinados: 'corto', barbas: 'ninguna bigote', tocados: 'panuelo sombrero-ala-ancha', pieles: 'oliva canela bronce castana', conf: 'baja', nota: 'Ropa de trabajo sencilla del Caribe y del Atlántico colonial. La ropa variaba mucho con la condición de la persona (libre, esclavizada, de la élite), con la isla y con la época; aquí solo hay una imagen genérica.' }),
+  A('isleno-colonial-mujer', 'Mujer de las islas en la época colonial (ropa de trabajo)', 'latinoamerica-moderna', [1700, 1850], 'f', 'baja', 'blusa-campesina falda-larga chal-corto descalzo', { A: 'crudo lana-clara algodon-crudo', B: BL, C: 'indigo', D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'oliva canela bronce castana', conf: 'baja', nota: 'Ropa de trabajo sencilla del Caribe y del Atlántico colonial. La ropa variaba mucho con la condición de la persona (libre, esclavizada, de la élite), con la isla y con la época; aquí solo hay una imagen genérica.' }),
+  A('filipino-hombre-colonial', 'Filipino del siglo XVIII (ropa sencilla)', 'sudeste-regional', [1700, 1850], 'm', 'baja', 'camisa-lino-larga pantalon-pescador descalzo', { A: BL + ' marfil', B: BL, C: 'indigo', D: 'plata' }, { peinados: 'corto', barbas: 'ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'oliva canela bronce', conf: 'baja', nota: NOTA }),
+];
+
+Object.assign(__e, { ATUENDOS_EPOCAS });
+return __e;
+})();
+
+__m['datos/atuendos-cobertura'] = (() => {
+const __e = {};
+// Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al
+// periodo clásico. Todos de confianza baja y con nota: trajes genéricos con prendas del catálogo, sin fuente.
+
+const { A, BL, CLAROS } = __m['datos/ayuda'];
+
+const NOTA = 'Traje genérico de trabajo y de diario con prendas del catálogo; revisar con fuentes antes de publicar.';
+const OSCURA = 'castana ebano-claro ebano ebano-profundo';
+const dos = (id, nombre, region, sexo, prendas, colores, extra) => A(id, nombre, region, [1700, 1960], sexo, 'baja', prendas, colores, { conf: 'baja', nota: NOTA, ...extra });
+
+const ATUENDOS_COBERTURA = [
+  A('maya-hombre-moderno', 'Hombre maya del campo (siglos XVIII a XX)', 'mesoamerica', [1700, 1960], 'm', 'baja', 'camisa-manta pantalon-recto sandalias-cuero', { A: 'blanco-lino algodon-crudo', B: 'rojo-cochinilla', C: 'crudo', D: 'cobre' }, { peinados: 'corto', barbas: 'ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'canela bronce cobre', conf: 'baja', nota: NOTA }),
+  dos('centroam-hombre', 'Campesino centroamericano', 'latinoamerica-moderna', 'm', 'camisa-manta pantalon-recto sandalias-cuero', { A: 'blanco-lino algodon-crudo', B: BL, C: 'indigo', D: 'cobre' }, { peinados: 'corto', barbas: 'ninguna bigote', tocados: 'sombrero-ala-ancha', pieles: 'clara-calida oliva-clara oliva canela bronce' }),
+  dos('centroam-mujer', 'Campesina centroamericana', 'latinoamerica-moderna', 'f', 'blusa-campesina falda-larga delantal-blanco chal-corto sandalias-cuero', { A: 'crudo algodon-crudo rojo-granza', B: BL, C: 'indigo', D: 'cobre' }, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela bronce' }),
+  dos('afatl-hombre', 'Hombre de la costa atlántica africana', 'africa-oeste', 'm', 'buba sokoto sandalias-cuero', { A: 'indigo blanco-lino verde-hoja', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'rapado corto', barbas: 'bigote ninguna', tocados: 'kufi ninguno', pieles: OSCURA }),
+  dos('afatl-mujer', 'Mujer de la costa atlántica africana', 'africa-oeste', 'f', 'buba iro sandalias-cuero', { A: 'indigo rojo-cartamo azafran', B: 'rojo-cartamo', C: 'oro', D: 'oro' }, { peinados: 'trenzas-pegadas trenzas-dos', tocados: 'panuelo gele', pieles: OSCURA }),
+  dos('ucraniano-hombre', 'Campesino ucraniano', 'eslavo', 'm', 'rubakha pantalon-recto faja-huasa botas-cuero', { A: 'blanco-lino crudo', B: 'rojo-granza', C: 'rojo-granza', D: 'rojo-granza' }, { peinados: 'corto bob', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: CLAROS }),
+  dos('ucraniana-mujer', 'Campesina ucraniana', 'eslavo', 'f', 'rubakha-larga sarafan delantal-blanco botas-cuero', { A: 'blanco-lino crudo', B: 'rojo-granza', C: 'rojo-granza', D: 'rojo-granza' }, { peinados: 'trenzas-dos corona-trenzas', tocados: 'corona-flores ninguno', pieles: CLAROS }),
+  dos('moldavo-hombre', 'Campesino moldavo', 'eslavo', 'm', 'rubakha pantalon-recto faja-huasa zapatos-cuero', { A: 'blanco-lino crudo', B: 'rojo-granza', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: CLAROS }),
+  dos('moldava-mujer', 'Campesina moldava', 'eslavo', 'f', 'rubakha-larga sarafan delantal-blanco zapatos-cuero', { A: 'blanco-lino crudo', B: 'rojo-granza', C: 'rojo-granza', D: 'cobre' }, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: CLAROS }),
+  dos('luxemburgues-hombre', 'Campesino luxemburgués', 'europa-campesina', 'm', 'camisa-blanca chaleco-largo pantalon-recto zapatos-cuero', { A: 'lana-parda azul-plomo umbra', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: CLAROS }),
+  dos('luxemburguesa-mujer', 'Campesina luxemburguesa', 'europa-campesina', 'f', 'blusa-campesina corpino falda-larga delantal-blanco zapatos-cuero', { A: 'azul-plomo lana-parda verde-botella', B: BL, C: 'azul-plomo', D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS }),
+  dos('maltes-hombre', 'Campesino maltés', 'europa-campesina', 'm', 'camisa-blanca chaleco-corto pantalon-recto faja-huasa zapatos-cuero', { A: 'crudo lana-parda umbra', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  dos('maltesa-mujer', 'Campesina maltesa', 'europa-campesina', 'f', 'blusa-campesina falda-larga delantal-blanco chal-lana zapatos-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  dos('indochino-hombre', 'Campesino de Camboya o Laos', 'sudeste-regional', 'm', 'camisa-lino-larga pantalon-pescador descalzo', { A: 'indigo crudo algodon-crudo', B: 'indigo', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'oliva canela bronce' }),
+  dos('indochino-mujer', 'Campesina de Camboya o Laos', 'sudeste-regional', 'f', 'blusa-campesina falda-larga panuelo-cuello descalzo', { A: 'indigo rojo-granza azafran', B: 'crudo', C: 'rojo-granza', D: 'plata' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'oliva canela bronce' }),
+];
+
+Object.assign(__e, { ATUENDOS_COBERTURA });
+return __e;
+})();
+
 __m['datos/atuendos'] = (() => {
 const __e = {};
 // Atuendos completos: una combinación de prendas del catálogo (prendas.js) típica de una región, una época,
@@ -1604,6 +1661,8 @@ const { ATUENDOS_MAS } = __m['datos/atuendos-mas'];
 const { ATUENDOS_MODA } = __m['datos/atuendos-moda'];
 const { ATUENDOS_PUEBLOS } = __m['datos/atuendos-pueblos'];
 const { ATUENDOS_INFANTILES } = __m['datos/atuendos-infantiles'];
+const { ATUENDOS_EPOCAS } = __m['datos/atuendos-epocas'];
+const { ATUENDOS_COBERTURA } = __m['datos/atuendos-cobertura'];
 
 const REGIONES = {
   egipto: 'Egipto antiguo', mesopotamia: 'Mesopotamia', grecia: 'Grecia antigua', roma: 'Roma', bizancio: 'Bizancio',
@@ -1770,6 +1829,8 @@ const ATUENDOS = [
   ...ATUENDOS_MODA,
   ...ATUENDOS_PUEBLOS,
   ...ATUENDOS_INFANTILES,
+  ...ATUENDOS_EPOCAS,
+  ...ATUENDOS_COBERTURA,
 ];
 
 const ATUENDOS_POR_ID = Object.fromEntries(ATUENDOS.map((a) => [a.id, a]));
@@ -4264,11 +4325,11 @@ const ETNIAS_AMPLIADAS = [
   E('irlandes', 'Irlandés', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'irland', pieles: 'porcelana clara', cabellos: [['pelirrojo', 2.5], ['castano', 3], ['castano-claro', 2], ['castano-oscuro', 2], ['negro', 1.5]], peinados: 'corto trenza-una recogido', barba: 0.4, altura: [162, 174] }),
   E('godo-anglosajon', 'Visigodo y anglosajón', { grupo: 'Europa', regiones: 'germano', prefijos: 'visigod anglosaj', pieles: 'porcelana clara', cabellos: CLARO, peinados: 'largo-liso corto trenza-una', barba: 0.7, altura: [158, 171], conf: 'baja' }),
   // ----- Caucaso, Asia central, Siberia, Himalaya -----
-  E('caucasico', 'Georgiano, armenio y circasiano', { grupo: 'Cáucaso', regiones: 'caucaso', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto trenzas-dos recogido', barba: 0.6, altura: [158, 171] }),
+  E('caucasico', 'Georgiano, armenio y circasiano', { grupo: 'Cáucaso', regiones: 'caucaso', prefijos: 'caucasic', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto trenzas-dos recogido', barba: 0.6, altura: [158, 171] }),
   E('mongol', 'Mongol', { grupo: 'Asia central', regiones: 'asia-central', prefijos: 'mongol', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'trenza-una trenzas-dos monos-laterales corto', barba: 0.2, altura: [155, 167] }),
   E('kazajo-turquico', 'Kazajo y pueblos túrquicos de Asia central', { grupo: 'Asia central', regiones: 'asia-central', prefijos: 'kazaj', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'corto trenzas-dos recogido', barba: 0.35, altura: [157, 169] }),
   E('siberiano-yakuto', 'Pueblos de Siberia (yakutos, evenkos, nenets)', { grupo: 'Siberia', regiones: 'siberia', pieles: 'clara clara-calida oliva-clara', cabellos: OSC, peinados: 'trenzas-dos largo-liso corto', barba: 0.15, altura: [152, 164], corpulencia: [['media', 3], ['robusta', 3]] }),
-  E('tibetano', 'Tibetano', { grupo: 'Himalaya', regiones: 'asia-himalaya', pieles: 'clara-calida oliva-clara oliva canela', cabellos: OSC, peinados: 'trenza-una trenzas-dos corto', barba: 0.15, altura: [155, 167], corpulencia: [['media', 3], ['robusta', 2.5]] }),
+  E('tibetano', 'Tibetano', { grupo: 'Himalaya', regiones: 'asia-himalaya', prefijos: 'tibetan', pieles: 'clara-calida oliva-clara oliva canela', cabellos: OSC, peinados: 'trenza-una trenzas-dos corto', barba: 0.15, altura: [155, 167], corpulencia: [['media', 3], ['robusta', 2.5]] }),
   // ----- India y sudeste asiático -----
   E('rajasthani', 'Rajastaní y rajput', { grupo: 'Asia', regiones: 'asia-sur-regional', prefijos: 'rajput rajasthan', pieles: 'oliva canela bronce', cabellos: [['negro', 8], ['negro-azulado', 2]], peinados: 'trenza-una recogido corto', barba: 0.6, altura: [152, 167] }),
   E('punjabi-sij', 'Panyabí (incluye sijs)', { grupo: 'Asia', regiones: 'asia-sur-regional', prefijos: 'punjab', pieles: 'oliva-clara oliva canela', cabellos: [['negro', 8], ['negro-azulado', 1], ['castano-oscuro', 1]], peinados: 'trenza-una recogido corto', barba: 0.8, altura: [155, 171] }),
@@ -4298,7 +4359,7 @@ const ETNIAS_AMPLIADAS = [
   E('kurdo', 'Kurdo', { grupo: 'Medio Oriente y África del norte', regiones: 'medio-oriente', prefijos: 'kurd', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto trenzas-dos largo-liso', barba: 0.7, altura: [157, 170] }),
   E('yemenita', 'Yemenita', { grupo: 'Medio Oriente y África del norte', regiones: 'medio-oriente', prefijos: 'yemenit', pieles: 'oliva canela bronce', cabellos: [['negro', 7], ['castano-oscuro', 2]], peinados: 'corto trenzas-dos', barba: 0.7, altura: [152, 165] }),
   // ----- África -----
-  E('etiope-habesha', 'Etíope y eritreo (habesha)', { grupo: 'África subsahariana', regiones: 'africa-cuerno', pieles: 'canela bronce cobre castana', cabellos: NEG, peinados: 'trenzas-pegadas trenzas-dos corto rapado', barba: 0.35, altura: [156, 168], corpulencia: [['delgada', 3], ['media', 3]] }),
+  E('etiope-habesha', 'Etíope y eritreo (habesha)', { grupo: 'África subsahariana', regiones: 'africa-cuerno', prefijos: 'etiop', pieles: 'canela bronce cobre castana', cabellos: NEG, peinados: 'trenzas-pegadas trenzas-dos corto rapado', barba: 0.35, altura: [156, 168], corpulencia: [['delgada', 3], ['media', 3]] }),
   E('tuareg', 'Tuareg', { grupo: 'África subsahariana', regiones: 'africa-sahel', prefijos: 'tuareg', pieles: 'oliva canela bronce cobre', cabellos: NEG, peinados: 'corto trenzas-dos', barba: 0.2, altura: [160, 173], corpulencia: [['delgada', 3], ['media', 3]] }),
   E('hausa-fulani', 'Hausa y fulani', { grupo: 'África subsahariana', regiones: 'africa-sahel', prefijos: 'hausa fulani', pieles: 'canela bronce cobre castana ebano-claro', cabellos: NEG, peinados: 'rapado trenzas-pegadas trenzas-dos', barba: 0.4, altura: [158, 171] }),
   E('yoruba', 'Yoruba', { grupo: 'África subsahariana', regiones: 'africa-oeste', prefijos: 'yoruba', pieles: 'castana ebano-claro ebano ebano-profundo', cabellos: NEG, peinados: 'rapado trenzas-pegadas corto', barba: 0.35, altura: [158, 170] }),
@@ -4371,6 +4432,29 @@ Object.assign(__e, { ETNIAS_PUEBLOS });
 return __e;
 })();
 
+__m['datos/etnias-cobertura'] = (() => {
+const __e = {};
+// Pueblos que le faltaban al catálogo para que la cobertura por país tuviera ropa propia (ver `src/cobertura.js`):
+// centroamericanos, africanos de la costa atlántica, ucranianos, moldavos, luxemburgueses y malteses.
+// Todos de confianza baja y con nota: son imágenes genéricas hechas con prendas del catálogo, sin fuente.
+
+const { E, MED, CLARO, MESTIZO } = __m['datos/ayuda'];
+
+const ETNIAS_COBERTURA = [
+  E('centroamericano', 'Centroamericano (ladino y mestizo)', { grupo: 'Latinoamérica', regiones: 'latinoamerica-moderna hispanoamerica-colonial', prefijos: 'centroam', pieles: 'clara-calida oliva-clara oliva canela bronce', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.4, altura: [150, 164], conf: 'baja' }),
+  E('africano-atlantico', 'Africano de la costa atlántica (Senegambia a Angola)', { grupo: 'África subsahariana', regiones: 'africa-oeste', prefijos: 'afatl', pieles: 'castana ebano-claro ebano ebano-profundo', cabellos: [['negro', 10]], peinados: 'rapado corto trenzas-dos rizos', barba: 0.35, altura: [158, 172], conf: 'baja', nota: 'Cientos de pueblos con ropa muy distinta: es una imagen genérica de la costa atlántica, no la de un pueblo concreto.' }),
+  E('ucraniano', 'Ucraniano', { grupo: 'Europa', regiones: 'eslavo europa-campesina', prefijos: 'ucrani', pieles: 'porcelana clara clara-calida', cabellos: CLARO, peinados: 'corto trenzas-dos corona-trenzas', barba: 0.4, altura: [162, 175], conf: 'baja' }),
+  E('moldavo', 'Moldavo', { grupo: 'Europa', regiones: 'eslavo europa-campesina', prefijos: 'moldav', pieles: 'porcelana clara clara-calida', cabellos: MED, peinados: 'corto trenzas-dos recogido', barba: 0.4, altura: [160, 173], conf: 'baja' }),
+  E('luxemburgues', 'Luxemburgués', { grupo: 'Europa', regiones: 'europa-campesina europa-xix', prefijos: 'luxemburg', pieles: 'porcelana clara', cabellos: CLARO, peinados: 'corto recogido', barba: 0.4, altura: [164, 177], conf: 'baja' }),
+  E('maltes', 'Maltés', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'maltes', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto recogido', barba: 0.45, altura: [158, 171], conf: 'baja' }),
+  E('andino-mestizo', 'Andino mestizo (Bolivia y Ecuador)', { grupo: 'Pueblos andinos', regiones: 'andes', prefijos: 'andin', pieles: 'clara-calida oliva-clara oliva canela bronce cobre', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.2, altura: [150, 163], conf: 'baja' }),
+  E('indochino', 'Camboyano y laosiano (khmer y lao)', { grupo: 'Sudeste asiático', regiones: 'sudeste-asiatico sudeste-regional', prefijos: 'indochin', pieles: 'oliva canela bronce cobre', cabellos: [['negro', 8], ['negro-azulado', 2]], peinados: 'corto recogido trenza-una', barba: 0.1, altura: [152, 165], conf: 'baja', nota: 'Imagen genérica de la ropa de diario; no distingue entre khmer, lao ni otros pueblos de la región.' }),
+];
+
+Object.assign(__e, { ETNIAS_COBERTURA });
+return __e;
+})();
+
 __m['datos/etnias'] = (() => {
 const __e = {};
 // Pueblos y culturas para estimar, a partir de la etnia, la región del atuendo, la piel, el cabello, los peinados,
@@ -4385,6 +4469,7 @@ const __e = {};
 const { E, OSC, CLARO, MED, MESTIZO } = __m['datos/ayuda'];
 const { ETNIAS_AMPLIADAS } = __m['datos/etnias-ampliadas'];
 const { ETNIAS_PUEBLOS } = __m['datos/etnias-pueblos'];
+const { ETNIAS_COBERTURA } = __m['datos/etnias-cobertura'];
 
 const ETNIAS = [
   // ----- Chile y el cono sur -----
@@ -4397,16 +4482,16 @@ const ETNIAS = [
   E('selknam', 'Selk\'nam (ona)', { grupo: 'Pueblos de la Patagonia y Tierra del Fuego', regiones: 'patagonia-fueguina', prefijos: 'selknam', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'largo-liso corto', barba: 0.05, altura: [165, 178], corpulencia: [['media', 4], ['robusta', 2]], nota: 'Se cuentan entre los pueblos más altos de América en los registros del siglo XIX.' }),
   E('kawesqar', 'Kawésqar y yagán', { grupo: 'Pueblos de la Patagonia y Tierra del Fuego', regiones: 'patagonia-fueguina', prefijos: 'kawesqar', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'largo-liso corto', barba: 0.05, altura: [148, 160], nota: 'Pueblos canoeros; el catálogo los representa con trajes de piel genéricos de la región.' }),
   E('rapanui', 'Rapanui', { grupo: 'Polinesia', regiones: 'rapa-nui', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'corto largo-ondulado trenza-una mono-alto', barba: 0.3, altura: [160, 172], corpulencia: [['media', 3], ['robusta', 3]] }),
-  E('polinesio', 'Polinesio', { grupo: 'Polinesia', regiones: 'polinesia rapa-nui', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'corto largo-ondulado trenza-una mono-alto', barba: 0.3, altura: [160, 173], corpulencia: [['media', 3], ['robusta', 3]] }),
+  E('polinesio', 'Polinesio', { grupo: 'Polinesia', regiones: 'polinesia rapa-nui', prefijos: 'polinesia', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'corto largo-ondulado trenza-una mono-alto', barba: 0.3, altura: [160, 173], corpulencia: [['media', 3], ['robusta', 3]] }),
   E('criollo-chileno', 'Criollo y mestizo chileno', { grupo: 'Chile', regiones: 'chile-rural hispanoamerica-colonial', pieles: 'clara-calida oliva-clara oliva canela', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido bob', barba: 0.4, altura: [155, 167], nota: 'Mezcla de ascendencia europea e indígena; la piel se estima en un rango amplio.' }),
   E('espanol', 'Español y vasco', { grupo: 'Europa', regiones: 'hispanoamerica-colonial europa-moderna europa-xix europa-medieval', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto recogido bob', barba: 0.45, altura: [157, 168] }),
   E('rioplatense', 'Criollo rioplatense', { grupo: 'Río de la Plata', regiones: 'rio-de-la-plata', pieles: 'clara clara-calida oliva-clara oliva', cabellos: MESTIZO, peinados: 'corto', barba: 0.5, altura: [158, 170] }),
   E('afrodescendiente', 'Afrodescendiente de las Américas', { grupo: 'Pueblos africanos y afrodescendientes', regiones: 'hispanoamerica-colonial africa-oeste', pieles: 'castana ebano-claro ebano', cabellos: [['negro', 9], ['castano-oscuro', 1]], peinados: 'afro rizos trenzas-dos rapado corto', barba: 0.4, altura: [158, 170], nota: 'El catálogo no tiene trajes específicos de comunidades afrodescendientes de las Américas: usa los coloniales y los de África occidental.' }),
   // ----- Mesoamérica y Norteamérica -----
-  E('maya', 'Maya', { grupo: 'Pueblos de Mesoamérica', regiones: 'mesoamerica', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'trenzas-dos largo-liso flequillo', barba: 0.05, altura: [145, 157] }),
+  E('maya', 'Maya', { grupo: 'Pueblos de Mesoamérica', regiones: 'mesoamerica', prefijos: 'maya', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'trenzas-dos largo-liso flequillo', barba: 0.05, altura: [145, 157] }),
   E('nahua', 'Nahua (azteca)', { grupo: 'Pueblos de Mesoamérica', regiones: 'mesoamerica', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'coletas corona-trenzas flequillo corto', barba: 0.05, altura: [147, 160] }),
   E('pueblos-llanuras', 'Pueblos de las llanuras norteamericanas', { grupo: 'Pueblos de Norteamérica', regiones: 'norteamerica', pieles: 'canela bronce cobre oliva', cabellos: OSC, peinados: 'trenzas-dos largo-liso', barba: 0.05, altura: [160, 174] }),
-  E('inuit', 'Inuit', { grupo: 'Pueblos del Ártico', regiones: 'artico', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'trenzas-dos largo-liso corto', barba: 0.08, altura: [150, 160], corpulencia: [['media', 3], ['robusta', 3]] }),
+  E('inuit', 'Inuit', { grupo: 'Pueblos del Ártico', regiones: 'artico', prefijos: 'inuit', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'trenzas-dos largo-liso corto', barba: 0.08, altura: [150, 160], corpulencia: [['media', 3], ['robusta', 3]] }),
   // ----- Europa -----
   E('europeo-occidental', 'Europeo occidental', { grupo: 'Europa', regiones: 'europa-medieval europa-moderna europa-xix', pieles: 'porcelana clara clara-calida', cabellos: CLARO, peinados: 'corto bob trenza-una recogido', barba: 0.4, altura: [160, 171] }),
   E('europeo-mediterraneo', 'Europeo mediterráneo (italiano, griego)', { grupo: 'Europa', regiones: 'roma grecia bizancio europa-moderna europa-xix europa-medieval', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto recogido romano', barba: 0.5, altura: [157, 169] }),
@@ -4437,6 +4522,7 @@ const ETNIAS = [
   E('maasai', 'Maasái', { grupo: 'África subsahariana', regiones: 'africa-este-sur', prefijos: 'maasai', pieles: 'ebano-claro ebano ebano-profundo', cabellos: [['negro', 10]], peinados: 'rapado rastas', barba: 0.05, altura: [165, 178], corpulencia: [['delgada', 3], ['media', 3]], nota: 'Estatura alta y complexión delgada son típicas de los registros de pastores de África oriental.' }),
   ...ETNIAS_AMPLIADAS,
   ...ETNIAS_PUEBLOS,
+  ...ETNIAS_COBERTURA,
 ];
 
 const ETNIAS_POR_ID = Object.fromEntries(ETNIAS.map((e) => [e.id, e]));

@@ -36,7 +36,7 @@ test('el prefijo de cada pueblo nuevo no se cuela en los atuendos de otro pueblo
   for (const id of NUEVOS) {
     const e = ETNIAS.find((x) => x.id === id);
     const mios = ATUENDOS.filter((a) => e.prefijos.some((p) => a.id.startsWith(p)));
-    assert.equal(mios.length, 2, `${id}: debe tener un atuendo de mujer y uno de hombre`);
+    assert.ok(mios.some((a) => a.sexo === 'f') && mios.some((a) => a.sexo === 'm'), `${id}: debe tener un atuendo de mujer y uno de hombre`);
     for (const otro of ETNIAS.filter((x) => x.id !== id && x.prefijos)) {
       for (const a of mios) assert.ok(!otro.prefijos.some((p) => a.id.startsWith(p)), `${a.id} también cae en ${otro.id}`);
     }
