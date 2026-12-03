@@ -190,11 +190,6 @@ async function principal() {
   await pagina.evaluate(function () { window.MusicaInfinita.estado.vis.dibujar = window.__dibujarReal; });
   assert.ok(estrobo.maxPorSegundo >= 8, 'el control positivo (estroboscopio a 10 Hz) dio solo ' + estrobo.maxPorSegundo + ' destellos: la medición no sirve');
   paso('control positivo: un estroboscopio de 10 Hz en el mismo lienzo se mide como ' + estrobo.maxPorSegundo + ' destellos por segundo');
-  const normal = await (async function () {
-    await pagina.evaluate(function () { window.MusicaInfinita.estado.vis.ponerModo('milkdrop'); window.MusicaInfinita.siguienteSeccion(); });
-    await pagina.waitForTimeout(1500);
-    return movimiento(await muestrear(pagina, 6));
-  })();
   assert.equal(await pagina.evaluate(function () { return window.MusicaInfinita.estado.vis.movimientoReducido; }), false);
   assert.equal(await pagina.evaluate(function () { return document.getElementById('movimiento-reducido').checked; }), false);
   await ctx.close();
@@ -213,16 +208,20 @@ async function principal() {
   await pr.evaluate(function () { window.MusicaInfinita.estado.vis.ponerModo('milkdrop'); window.MusicaInfinita.siguienteSeccion(); });
   await pr.waitForTimeout(1500);
   const reducido = movimiento(await muestrear(pr, 6));
-  assert.ok(reducido < normal * 0.8, 'con menos movimiento la MilkDrop cambia ' + reducido.toFixed(4) + ' por cuadro y sin él ' + normal.toFixed(4) + ' (debería ser menos del 80 %)');
   // la persona puede decidir otra cosa, y se recuerda
   await pr.evaluate(function () { window.MusicaInfinita.estado.panelFijo = true; });
   await pr.mouse.move(300, 300);
   await pr.uncheck('#movimiento-reducido');
   assert.equal(await pr.evaluate(function () { return window.MusicaInfinita.estado.vis.movimientoReducido; }), false);
+  // se compara en la misma página y con la misma sección de música: cuánto se mueve depende de lo que suena
+  // (una sección tranquila se mueve poco con o sin la preferencia), y entre dos páginas distintas, minutos
+  // después una de otra, no suena lo mismo
+  const sinReducir = movimiento(await muestrear(pr, 6));
+  assert.ok(reducido < sinReducir * 0.8, 'con menos movimiento la MilkDrop cambia ' + reducido.toFixed(4) + ' por cuadro y sin él ' + sinReducir.toFixed(4) + ' (debería ser menos del 80 %)');
   assert.equal(await pr.evaluate(function () { return JSON.parse(localStorage.getItem('musica-infinita:ajustes')).movimientoReducido; }), false);
   // sin transiciones en los paneles (la regla CSS de prefers-reduced-motion)
   assert.equal(await pr.evaluate(function () { return getComputedStyle(document.getElementById('panel')).transitionDuration; }), '0s');
-  paso('menos movimiento: se enciende con la preferencia del sistema, la MilkDrop se mueve ' + (100 * reducido / normal).toFixed(0) + ' % de lo normal, se puede cambiar y se recuerda');
+  paso('menos movimiento: se enciende con la preferencia del sistema, la MilkDrop se mueve ' + (100 * reducido / sinReducir).toFixed(0) + ' % de lo normal, se puede cambiar y se recuerda');
   await ctxR.close();
 
   await navegador.close();
