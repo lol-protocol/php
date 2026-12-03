@@ -1,7 +1,7 @@
 # Versiones exactas: la salida del generador (hashes de referencia, elección de semillas por
 # parecido visual) depende de cómo rasteriza Pillow. Si se suben, regenerar los hashes.
 Pillow==12.3.0
-PyYAML==6.0.3
+PyYAML==6.0.4
 numpy==2.5.5
-fonttools==4.68.0
+fonttools==4.69.1
 uharfbuzz==0.57.0
