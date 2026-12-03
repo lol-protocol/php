@@ -511,7 +511,7 @@ Para los recursos de las lenguas y el mapa:
 baja las 436 fuentes (unos 35 MB) desde sus commits fijos, compara cada una con su SHA-256 en
 `fuentes.sha256` y corre todos los scripts. Si las fuentes no cambiaron, el proyecto queda
 idéntico. El job `reproducir` de `pruebas-listado-paises.yml` lo hace en la CI cuando se lanza a
-mano (*Run workflow*) y el día 3 de cada mes, y falla si algún archivo cambia. Como el grapher de
+mano (*Run workflow*) y el día 3 de cada mes, y falla si algún archivo cambia; la corrida mensual, si falla, abre un issue (uno solo mientras siga abierto) con el enlace y los pasos para rehacer el manifiesto. Como el grapher de
 Our World in Data y la API del Banco Mundial no tienen versiones fijas, una falla mensual suele
 querer decir que una de las dos se actualizó: hay que bajarla, revisar el cambio y rehacer el
 manifiesto con `--escribir-manifiesto`.
