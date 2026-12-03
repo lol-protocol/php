@@ -12,6 +12,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "generator"))
 
 import editor_datos  # noqa: E402
+from datos_editor import miniaturas  # noqa: E402
 import plantillas  # noqa: E402
 
 
@@ -61,7 +62,7 @@ def test_el_catalogo_de_la_pagina_son_las_piezas_del_manifest():
 
 def test_los_sprites_de_un_movimiento_tienen_el_tamano_de_la_rejilla(tmp_path, monkeypatch):
     from PIL import Image
-    monkeypatch.setattr(editor_datos, "SPRITES", tmp_path / "plantillas")
+    monkeypatch.setattr(miniaturas, "SPRITES", tmp_path / "plantillas")
     assert editor_datos.sprites(["romanticismo"]) == ["romanticismo"]
     ancho, alto = editor_datos.CELDA_REVISION
     hoja = Image.open(tmp_path / "plantillas" / "romanticismo.jpg")
@@ -110,7 +111,7 @@ def test_las_escenas_compactas_dibujan_lo_mismo_que_la_receta():
 
 def test_los_sprites_traen_tambien_las_escenas_en_json(tmp_path, monkeypatch):
     import json as _json
-    monkeypatch.setattr(editor_datos, "SPRITES", tmp_path / "plantillas")
+    monkeypatch.setattr(miniaturas, "SPRITES", tmp_path / "plantillas")
     editor_datos.sprites(["romanticismo"])
     escenas = _json.loads((tmp_path / "plantillas" / "romanticismo.json").read_text(encoding="utf-8"))
     assert len(escenas) == 150 and all(e[0][0] == "g" for e in escenas)
