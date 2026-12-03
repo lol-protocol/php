@@ -228,13 +228,15 @@ identificador, no un nombre), qué hizo y cuándo, sin copiar la razón ni la pr
     listas y de las exportaciones, pero **no borra sus datos**: es la misma pregunta que
     la 31, ahora para quien lo pide por su propia cuenta. ¿Basta para atender un derecho
     de oposición o de supresión?
-36. **Los parientes.** La persona a cargo decidió (20 de noviembre de 2026) que, en la
-    ficha de un pariente, la persona excluida se muestre con el mismo marcador que ya
-    se usa para una persona viva («Persona viva»), sin nombre ni datos, para que no se
-    pueda distinguir de una persona viva oculta por privacidad. ¿Basta eso para no
-    identificar a la persona excluida por deducción (por ejemplo, por el número de hijos
-    o por las fechas de los demás)? ¿Y para quien es pariente de la persona excluida pero
-    no pidió nada?
+36. **Los parientes.** La persona a cargo decidió (2 de diciembre de 2026, y reemplaza lo
+    del 20 de noviembre) que, en la ficha de un pariente, la persona excluida se muestre
+    como ya muestra el sitio a cualquier persona oculta, sin nombre ni datos: «Persona
+    viva» si se presume viva y, si no, «Persona privada». No hay un marcador nuevo, y una
+    excluida fallecida no se distingue de una persona que solo está en colecciones
+    privadas o que fue retirada por un pedido de retiro. ¿Basta eso para no identificar a
+    la persona excluida por deducción (por ejemplo, por el número de hijos o por las
+    fechas de los demás)? ¿Y para quien es pariente de la persona excluida pero no pidió
+    nada?
 
 ## Lo que tiene que decidir la persona a cargo antes de la reunión
 
@@ -253,8 +255,10 @@ Sin esto el abogado no puede cerrar los textos:
 - Quién puede pedir una exclusión y con qué prueba (pregunta 33). Sin decidir desde el
   20 de noviembre de 2026.
 - ~~Qué se muestra en la ficha de los parientes de una persona excluida.~~ **Decidido el
-  20 de noviembre de 2026:** el marcador de «Persona viva» (pregunta 36 sigue abierta, para
-  confirmar que basta).
+  2 de diciembre de 2026** (reemplaza lo del 20 de noviembre, que era «Persona viva» para
+  toda excluida): el marcador que el sitio ya usa para una persona oculta, «Persona viva»
+  si se presume viva y, si no, «Persona privada». La pregunta 36 sigue abierta, para
+  confirmar que basta.
 - ~~Qué motivos puede elegir quien pide una exclusión.~~ **Decidido el 20 de noviembre de
   2026:** una lista cerrada de cuatro, sin texto libre.
 - ~~Qué pasa mientras una solicitud de exclusión espera su verificación.~~ **Decidido el 2 de
