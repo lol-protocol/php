@@ -64,11 +64,11 @@ def test_el_editor_ofrece_los_filtros_de_region_y_lengua():
 
 import pytest  # noqa: E402
 
-import build  # noqa: E402
+from construccion.navegador import chromium  # noqa: E402
 
 
 @pytest.mark.lento
-@pytest.mark.skipif(build.chromium() is None, reason="hace falta Chromium")
+@pytest.mark.skipif(chromium() is None, reason="hace falta Chromium")
 def test_los_filtros_de_region_y_lengua_acotan_la_lista_de_autores():
     from playwright.sync_api import sync_playwright
 
@@ -82,7 +82,7 @@ def test_los_filtros_de_region_y_lengua_acotan_la_lista_de_autores():
         return page.evaluate("() => Array.from(document.querySelectorAll('#f-autor option')).slice(1).map(o => o.textContent)")
 
     with sync_playwright() as p:
-        nav = p.chromium.launch(executable_path=build.chromium(), args=["--no-sandbox"])
+        nav = p.chromium.launch(executable_path=chromium(), args=["--no-sandbox"])
         page = nav.new_page()
         page.goto((RAIZ / "editor" / "index.html").as_uri())
         todos = autores(page)
