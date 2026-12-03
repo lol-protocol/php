@@ -5,6 +5,8 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Fixed: `parseCSV()` turned a blank line into a record with every field empty (a nameless format in the
+  search and lists); the PHP importer already skips it, and now both readers agree. (#773)
 - Fixed: `parseCSV()` split a quoted field that holds a line break into two rows (PHP's `fgetcsv()`, used
   by the importer, reads it as one); it now cuts records outside quotes, and a quote opens a field only at
   its start, so `Tablet 10"` is still plain text. (#726)
