@@ -10,7 +10,7 @@ Visor WebGL de 52 astros: 12 planetas (8 planetas y 4 planetas enanos: Plutón, 
 |---|---|
 | `index.html` | El visor. Abre el archivo en el navegador: no hace falta servidor. |
 | `js/visor.js` | WebGL2 a mano, sin dependencias: matrices, geometría de esfera, anillos y halo, shaders, gestos y ficha. Solo dibuja cuando algo cambió. |
-| `js/texturas.js` | Texturas procedurales: ruido con semilla, bandas, cráteres, océanos y nubes (la Tierra, además, con una capa de nubes aparte), el mapa de normales del relieve de los cuerpos rocosos y helados, y el color de cada estrella (el propio del catálogo o, si falta, el de su temperatura). Funciones puras: corren en el navegador y en Node. |
+| `js/texturas.js` | (con `texturas-ruido.js`, `texturas-formas.js` y `texturas-relieve.js`, que `index.html` carga antes) Texturas procedurales: ruido con semilla, bandas, cráteres, océanos y nubes (la Tierra, además, con una capa de nubes aparte), el mapa de normales del relieve de los cuerpos rocosos y helados, y el color de cada estrella (el propio del catálogo o, si falta, el de su temperatura). Funciones puras: corren en el navegador y en Node. |
 | `js/camara.js` | La cámara: la vista inicial, los límites y cómo cada gesto (arrastre, rueda, pellizco con dos dedos y teclado) la mueve. Todos comparten los mismos límites. Funciones puras, probadas en Node. |
 | `js/cache.js` | Caché con tope y expulsión del menos usado. El visor guarda como mucho 8 astros con sus texturas en la GPU y libera el resto. Funciones puras, probadas en Node. |
 | `js/ajustes.js` | Los ajustes de comodidad: el astro empieza quieto, la velocidad de giro se limita a un rango lento y se recuerda la elección. Funciones puras, probadas en Node. |
