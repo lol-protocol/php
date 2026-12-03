@@ -11,6 +11,7 @@
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	it
 nombre	italiano
 escritura	latina
@@ -57,3 +58,34 @@ mensaje.estilo.moderno	Stile moderno: lo racconto in linguaggio attuale, con il 
 mensaje.estilo.no-disponible	Questo libro non ha una tabella di modernizzazione (<libro>.modernizar.json), quindi viene mostrato sempre così com’è.
 mensaje.sin-titulo	Libro senza titolo
 mensaje.sin-autor	autore sconosciuto
+mensaje.web.titulo	Chat con i libri
+mensaje.web.sub	Fai una domanda a un libro. Risponde con i suoi stessi passi.
+mensaje.web.libro	Libro
+mensaje.web.estilo-original	Mostra il testo come lo scrisse l’autore
+mensaje.web.usar-ia	Scrivi la risposta con l’IA (Claude)
+mensaje.web.ia-nota	Se la usi, la tua domanda, gli ultimi scambi e i passi trovati vengono inviati all’API di Anthropic (non il libro intero).
+mensaje.web.ia-no	Non disponibile.
+mensaje.web.pregunta	La tua domanda
+mensaje.web.ejemplo	Scrivi la tua domanda sul libro
+mensaje.web.preguntar	Chiedi
+mensaje.web.buscando	Cerco…
+mensaje.web.saludo	Ciao. Stai parlando con «{titulo}». Chiedimi quello che vuoi sul libro: rispondo con i suoi passi.
+mensaje.web.pasajes	Passi usati ({n})
+mensaje.web.coleccion	raccolta di {n} libri
+mensaje.web.ilegible	impossibile leggere: {motivo}
+mensaje.web.sin-libros	Non ci sono libri: metti un .txt o un .epub in ejemplos/ o in mis-libros/ (o una cartella con più libri).
+mensaje.web.error	Qualcosa è andato storto.
+mensaje.web.error-carga	Non sono riuscito a caricare i libri.
+mensaje.web.etiqueta.reglas	Risposta per regole
+mensaje.web.etiqueta.busqueda	Passi del libro, senza IA
+mensaje.web.etiqueta.ia	Scritta con l’IA a partire da passi del libro
+mensaje.error.libro	Quel libro non è disponibile.
+mensaje.error.larga	La domanda è troppo lunga (al massimo {max} caratteri).
+mensaje.error.ia	La modalità con IA non è disponibile. {motivo}
+mensaje.error.ilegible	Impossibile leggere quel libro: {motivo}
+mensaje.error.sin-texto	Quel libro non ha testo da leggere.
+mensaje.cli.cabecera	«{titulo}», {autor} — {n} passi ({idioma}).
+mensaje.cli.cabecera-coleccion	«{titulo}», {autor} — {libros} libri, {n} passi ({idioma}).
+mensaje.cli.ia	Modalità con IA: la tua domanda, gli ultimi scambi e i passi trovati vengono inviati all’API di Anthropic, non il libro intero.
+mensaje.cli.estilo	Stile {estilo}: /original mostra il testo com’è nel libro e /moderno lo racconta in lingua di oggi.
+mensaje.cli.escribe	Scrivi la tua domanda (o «salir»).

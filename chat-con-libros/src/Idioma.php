@@ -353,6 +353,22 @@ final class Idioma
     }
 
     /**
+     * Los textos de la página web de este idioma (las claves «mensaje.web.*», sin el prefijo), con {…} sin reemplazar.
+     *
+     * @return array<string,string>
+     */
+    public function textosWeb(): array
+    {
+        $textos = [];
+        foreach ($this->datos as $clave => $valor) {
+            if (str_starts_with($clave, 'mensaje.web.')) {
+                $textos[substr($clave, strlen('mensaje.web.'))] = $valor;
+            }
+        }
+        return $textos;
+    }
+
+    /**
      * Las etiquetas de «Título:», «Autor:», «Idioma:» y «Capítulo» de este idioma.
      *
      * @return list<string>

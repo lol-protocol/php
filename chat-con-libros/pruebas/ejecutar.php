@@ -260,6 +260,48 @@ foreach ($lista['cuerpo']['libros'] ?? [] as $entrada) {
 comprobar('lista los libros con título, autor y pasajes', $lista['codigo'] === 200
     && ($entradaMuestra['pasajes'] ?? 0) === 10 && ($entradaMuestra['titulo'] ?? '') === 'Las horas de Tomás');
 comprobar('la lista incluye los cuentos de ejemplo en todos los idiomas', count($lista['cuerpo']['libros'] ?? []) >= 10);
+$porId = [];
+foreach ($lista['cuerpo']['libros'] ?? [] as $entrada) {
+    $porId[$entrada['id']] = $entrada;
+}
+comprobar('cada libro de la lista dice su idioma, y el cuento en inglés es «en»', ($porId['ejemplos/muestra-en.txt']['idioma'] ?? '') === 'en'
+    && ($porId['ejemplos/muestra-ja.txt']['idioma'] ?? '') === 'ja' && ($entradaMuestra['idioma'] ?? '') === 'es');
+comprobar('sin tabla de modernización, el libro lo dice (estilos: false)', ($entradaMuestra['estilos'] ?? null) === false);
+$textosApi = $lista['cuerpo']['textos'] ?? [];
+comprobar('la lista trae los textos de la página en cada idioma que aparece, y en español', isset($textosApi['es'], $textosApi['en'], $textosApi['ja'], $textosApi['ru'])
+    && $textosApi['en']['preguntar'] === 'Ask' && $textosApi['es']['preguntar'] === 'Preguntar');
+$clavesWeb = array_keys(Idioma::cargar('es')->textosWeb());
+$faltan = [];
+foreach (Idioma::todos() as $perfil) {
+    $propias = $perfil->textosWeb();
+    foreach ($clavesWeb as $k) {
+        if (($propias[$k] ?? '') === '') {
+            $faltan[] = "{$perfil->codigo}:$k";
+        }
+    }
+    foreach (['error.libro', 'error.larga', 'error.ia', 'error.ilegible', 'error.sin-texto', 'cli.cabecera', 'cli.cabecera-coleccion', 'cli.ia', 'cli.estilo', 'cli.escribe'] as $k) {
+        if ($perfil->mensaje($k) === '') {
+            $faltan[] = "{$perfil->codigo}:$k";
+        }
+    }
+}
+comprobar('todos los perfiles traen los mismos textos de la página, de los errores y de la terminal', $faltan === [], implode(', ', array_slice($faltan, 0, 5)));
+$marcadoresMalos = [];
+foreach (Idioma::todos() as $perfil) {
+    foreach (['web.saludo' => '{titulo}', 'web.pasajes' => '{n}', 'web.coleccion' => '{n}', 'web.ilegible' => '{motivo}', 'error.larga' => '{max}', 'error.ia' => '{motivo}', 'cli.cabecera' => '{titulo}', 'cli.cabecera-coleccion' => '{libros}', 'cli.estilo' => '{estilo}'] as $k => $marca) {
+        if (!str_contains($perfil->mensaje($k), $marca)) {
+            $marcadoresMalos[] = "{$perfil->codigo}:$k";
+        }
+    }
+}
+comprobar('cada texto con datos conserva su marcador ({titulo}, {n}, {motivo}…) en todos los idiomas', $marcadoresMalos === [], implode(', ', $marcadoresMalos));
+$cuerpoErr = static fn (array $r): string => (string) ($r['cuerpo']['error'] ?? '');
+comprobar('un libro que no existe, preguntado en inglés, se rechaza en inglés; en español, en español',
+    $cuerpoErr($pedir($api, $buenas, ['libro' => 'ejemplos/nada.txt', 'pregunta' => 'What happened to the clockmaker in the story?'])) === 'That book is not available.'
+    && $cuerpoErr($pedir($api, $buenas, ['libro' => 'ejemplos/nada.txt', 'pregunta' => '¿Qué le pasó al relojero del cuento?'])) === 'Ese libro no está disponible.');
+comprobar('una pregunta demasiado larga se rechaza en el idioma de la pregunta, con el máximo',
+    str_contains($cuerpoErr($pedir($api, $buenas, ['libro' => 'ejemplos/muestra-fr.txt', 'pregunta' => str_repeat('Pourquoi la pendule s’arrête-t-elle ? ', 20)])), 'trop longue')
+    && str_contains($cuerpoErr($pedir($api, $buenas, ['libro' => 'ejemplos/muestra-fr.txt', 'pregunta' => str_repeat('Pourquoi la pendule s’arrête-t-elle ? ', 20)])), (string) Api::MAX_PREGUNTA));
 comprobar('dice que la IA está disponible cuando hay generador', ($lista['cuerpo']['ia']['disponible'] ?? false) === true);
 $r = $pedir($api, $buenas, $valido);
 comprobar('responde una pregunta válida sin IA', $r['codigo'] === 200 && $r['cuerpo']['modo'] === 'busqueda'
@@ -963,6 +1005,11 @@ $api3 = new Api("$tmp/raiz2");
 $l3 = $api3->manejar('GET', 'libros', ['host' => 'localhost'], '');
 comprobar('un EPUB ilegible no tumba la lista: aparece con su motivo', $l3['codigo'] === 200 && count($l3['cuerpo']['libros']) === 2
     && isset(array_values(array_filter($l3['cuerpo']['libros'], static fn (array $l): bool => $l['id'] === 'ejemplos/roto.epub'))[0]['error']));
+file_put_contents("$tmp/raiz2/ejemplos/antiguo.txt", "Título: Antiguo\n\nUn párrafo.");
+copy("$raiz/pruebas/modernizar-ejemplo.json", "$tmp/raiz2/ejemplos/antiguo.modernizar.json");
+$l4 = (new Api("$tmp/raiz2"))->manejar('GET', 'libros', ['host' => 'localhost'], '')['cuerpo']['libros'];
+$estilosPorId = array_column($l4, 'estilos', 'id');
+comprobar('un libro con <libro>.modernizar.json lo dice (estilos: true) y uno sin tabla no', ($estilosPorId['ejemplos/antiguo.txt'] ?? null) === true && ($estilosPorId['ejemplos/bueno.txt'] ?? null) === false);
 $r = $api3->manejar('POST', 'preguntar', $buenas, $json(['libro' => 'ejemplos/roto.epub', 'pregunta' => 'hola']));
 comprobar('preguntarle a un EPUB ilegible es 422 con el motivo, no un error de PHP', $r['codigo'] === 422 && str_contains($r['cuerpo']['error'], 'No se pudo leer'));
 
