@@ -19,7 +19,7 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino, en 
 | `CHANGELOG.md` | Historial de cambios de los datos. Su primera entrada tiene que coincidir con `version` de `datos/signos.json`. |
 | `zodiaco.py` | Consultas: `signo_occidental(fecha)`, `cuspide(fecha)`, `animal_chino(anio)`, `animal_chino_de_fecha(fecha)`, `anios_del_animal(id, desde, hasta)`, `version()` y `revision(idioma)`, entre otras (ver «Uso»). |
 | `php/` | El port a PHP de `zodiaco.py` (`php/src/Zodiaco.php`) y sus pruebas (`php/pruebas/ejecutar.php`). Sin dependencias. |
-| `generar.py` | Valida el JSON y genera lo demás. Solo usa la biblioteca estándar de Python 3. |
+| `generar.py` | Script de entrada: valida el JSON y genera lo demás. La lógica está en `generar_*.py` (rutas, constantes, `generar_validar*.py`, `generar_svg.py`, `generar_fichas*.py`, `generar_galeria*.py` y `generar_vectores*.py`); `generar.py` los reexporta. Solo usa la biblioteca estándar de Python 3. |
 | `pruebas.py` | Pruebas de los datos, las consultas y lo generado (`unittest`). |
 | `pruebas_navegador.py` | Abre la galería en Chromium y la recorre en los 30 idiomas (Playwright). |
 | `constelaciones/*.svg` | Una ilustración por signo (24) sobre fondo de cielo nocturno, más `conejo-vi.svg`. Generadas, no editar a mano. |
