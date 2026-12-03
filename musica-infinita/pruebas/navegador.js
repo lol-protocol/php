@@ -216,6 +216,43 @@ async function principal() {
   await pagina.waitForTimeout(800);
   assert.equal(await pagina.evaluate(function () { return window.MusicaInfinita.estado.modo; }), 'infinito');
 
+  // atajos de volumen: ↑ ↓ de 5 en 5 %, M silencia y devuelve sin tocar el volumen, ? lista los atajos
+  const volumenes = async function () {
+    return pagina.evaluate(function () {
+      const s = window.MusicaInfinita.estado;
+      return { ajuste: Number(s.ajustes.volumen), real: s.motor.volumen.gain.value, deslizador: Number(document.getElementById('volumen').value), silenciado: !!s.silenciado, aviso: document.getElementById('aviso').hidden ? '' : document.getElementById('aviso').textContent };
+    });
+  };
+  await pagina.evaluate(function () { document.activeElement.blur(); });
+  const v0 = (await volumenes()).ajuste;
+  await pagina.keyboard.press('ArrowDown');
+  await pagina.keyboard.press('ArrowDown');
+  await pagina.waitForTimeout(400);
+  const v1 = await volumenes();
+  assert.ok(Math.abs(v1.ajuste - (v0 - 0.1)) < 1e-9 && v1.deslizador === v1.ajuste, 'las flechas no bajaron el volumen: ' + JSON.stringify(v1));
+  assert.ok(Math.abs(v1.real - v1.ajuste) < 0.01, 'el motor no sigue al volumen');
+  assert.match(v1.aviso, /Volumen 70 %/);
+  await pagina.keyboard.press('m');
+  await pagina.waitForTimeout(600);
+  const v2 = await volumenes();
+  assert.equal(v2.silenciado, true);
+  assert.ok(v2.real < 0.01 && v2.ajuste === v1.ajuste, 'M no silenció sin tocar el ajuste: ' + JSON.stringify(v2));
+  await pagina.keyboard.press('m');
+  await pagina.waitForTimeout(600);
+  const v3 = await volumenes();
+  assert.ok(!v3.silenciado && Math.abs(v3.real - v1.ajuste) < 0.01, 'M no devolvió el sonido: ' + JSON.stringify(v3));
+  await pagina.keyboard.press('Shift+/'); // «?»
+  assert.match((await volumenes()).aviso, /Atajos: espacio/);
+  for (let i = 0; i < 40; i++) await pagina.keyboard.press('ArrowUp');
+  assert.equal((await volumenes()).ajuste, 1, 'el volumen no pasa de 100 %');
+  await pagina.keyboard.press('ArrowDown');
+  await pagina.keyboard.press('ArrowDown');
+  await pagina.keyboard.press('ArrowDown');
+  await pagina.keyboard.press('ArrowDown');
+  // el volumen queda como estaba, para lo que sigue
+  await pagina.evaluate(function (v) { const el = document.getElementById('volumen'); el.value = v; el.dispatchEvent(new Event('input')); }, v0);
+  paso('atajos de volumen: ↑ ↓ de 5 en 5 %, M silencia sin tocar el ajuste, ? lista los atajos');
+
   // el motor de SoundFont: vibrato, LFO, envolvente de modulación y moduladores, sin errores y sonando
   const modulado = await pagina.evaluate(async function (datos) {
     const SF = window.SoundFont;
