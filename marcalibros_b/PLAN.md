@@ -50,7 +50,7 @@ generator/scene.py       modelo de escena compartido (degradado, círculo, polí
 generator/plantillas/    paquete: paletas, motivos, adornos, arquetipos y paisaje por movimiento
 generator/render_svg.py  escena → SVG determinista
 generator/render_raster.py  escena → imagen (2× supersampling, grano opcional)
-generator/qa.py          validaciones, detección de duplicados, hojas de contacto
+generator/qa/           paquete: validaciones, legibilidad del texto, duplicados y hojas de contacto
 generator/build.py       orquestador
 ```
 
@@ -206,7 +206,7 @@ Hecha por Claude sin marcas de la página de revisión (no había ninguna guarda
 - `estados-vacios/`: biblioteca vacía, sin resultados, sin conexión, sin marcas (480×320).
 - `cabeceras/`: inicio, biblioteca, lector, editor (1920×1080, sin texto).
 - `previews/`: marcalibros, plataforma-pos, lector (1200×630, SVG y PNG con Chromium).
-Texto como vectores con `texto.py` (Liberation Serif Italic). Tests en `tests/test_marca.py`.
+Texto como vectores con el paquete `texto/` (Liberation Serif Italic). Tests en `tests/test_marca.py`.
 Pendiente de revisión del usuario: ajustar paisaje del símbolo, tipografía del logo y paletas de cabeceras.
 
 

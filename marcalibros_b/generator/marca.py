@@ -3,7 +3,7 @@
 
 Símbolo de Marcalibros: una tira vertical 1:7 con un paisaje mínimo (las mismas paletas que
 los marcalibros). Símbolo de Plataforma POS: un libro abierto con esa tira como cinta del
-lomo. Todo sale de este script, determinista, sin dependencias nuevas (usa texto.py para el
+lomo. Todo sale de este script, determinista, sin dependencias nuevas (usa el paquete texto/ para el
 texto vectorial).
 
     python generator/marca.py          # SVG en marca/
