@@ -277,14 +277,15 @@ class Programa(unittest.TestCase):
         self.assertIn("--sqlite necesita la ruta de la base", error)
 
     def test_comprobar_falla_si_la_base_no_coincide_con_los_csv(self):
-        original = exportes.construir_sqlite
+        # comprobar_sqlite() busca construir_sqlite en el módulo donde vive (exportes_sqlite), no en la fachada exportes.
+        original = exportes_sqlite.construir_sqlite
         for tabla in ("lexico", "categorias"):
             def con_una_fila_menos(ruta, datos):
                 conexion = original(ruta, datos)
                 conexion.execute(f"DELETE FROM {tabla} WHERE rowid = (SELECT min(rowid) FROM {tabla})")
                 return conexion
 
-            with self.subTest(tabla), mock.patch.object(exportes, "construir_sqlite", con_una_fila_menos):
+            with self.subTest(tabla), mock.patch.object(exportes_sqlite, "construir_sqlite", con_una_fila_menos):
                 codigo, _, error = ejecutar(self.carpeta, "--comprobar")
                 self.assertEqual(codigo, 1)
                 self.assertIn("La base SQLite no coincide con los CSV", error)

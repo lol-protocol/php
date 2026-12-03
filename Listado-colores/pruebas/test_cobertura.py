@@ -102,9 +102,16 @@ class CeldaMarkdown(unittest.TestCase):
 
     def test_los_cuatro_informes_usan_la_misma_funcion(self):
         import md  # noqa: PLC0415
-        for modulo in (ambiguedad, auditoria, categorias, revision):
-            self.assertIs(modulo.celda, md.celda, modulo.__name__)
-            self.assertFalse(hasattr(modulo, "_celda"), f"{modulo.__name__} conserva su copia")
+        import sys  # noqa: PLC0415
+        for base in (ambiguedad, auditoria, categorias, revision):
+            # Un informe puede estar repartido en varios módulos (revision.py, revision_informe.py…): se revisan todos.
+            partes = [m for n, m in sys.modules.items() if n == base.__name__ or n.startswith(base.__name__ + "_")]
+            con_celda = [m for m in partes if hasattr(m, "celda")]
+            self.assertTrue(con_celda, f"{base.__name__}: ninguna de sus partes usa celda()")
+            for modulo in partes:
+                if hasattr(modulo, "celda"):
+                    self.assertIs(modulo.celda, md.celda, modulo.__name__)
+                self.assertFalse(hasattr(modulo, "_celda"), f"{modulo.__name__} conserva su copia")
 
 
 class Cobertura(unittest.TestCase):
