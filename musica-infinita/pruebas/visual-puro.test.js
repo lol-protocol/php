@@ -299,3 +299,74 @@ test('suavizarPreset: cada parámetro se acerca a la quietud de forma monótona 
   assert.deepEqual(VP.suavizarPreset(p, 7), VP.suavizarPreset(p, 1));
   assert.deepEqual(VP.suavizarPreset(p, -3), VP.suavizarPreset(p, 0));
 });
+
+// ------------------------------------------------------------ túnel, cascada y círculo
+
+test('túnel: los anillos avanzan, dan la vuelta al fondo y su aspecto no salta', function () {
+  const t = VP.crearTunel(14);
+  assert.equal(t.z.length, 14);
+  for (let i = 0; i < 1000; i++) {
+    const antes = Array.from(t.z);
+    VP.pasoTunel(t, 0.016, 0.4);
+    for (let k = 0; k < t.n; k++) {
+      assert.ok(t.z[k] >= 0 && t.z[k] < 1, 'z fuera de [0,1): ' + t.z[k]);
+      // sube de a poco, o da la vuelta al fondo
+      const d = t.z[k] - antes[k];
+      assert.ok(d >= 0 ? d < 0.01 : d > -1.01 && t.z[k] < 0.01);
+    }
+  }
+  // un paso de tiempo o velocidad negativos no los hace retroceder
+  const z0 = Array.from(t.z);
+  VP.pasoTunel(t, -1, 0.4);
+  VP.pasoTunel(t, 1, -0.4);
+  assert.deepEqual(Array.from(t.z), z0);
+  // el radio crece con la cercanía, y la opacidad entra y sale sin golpes: no hay parpadeo
+  let r = -1;
+  let alfaPrevia = 0;
+  for (let z = 0; z <= 1.0001; z += 0.001) {
+    const a = VP.anilloTunel(z);
+    assert.ok(a.r >= r - 1e-9 && a.r >= 0 && a.r <= 1);
+    assert.ok(a.alfa >= 0 && a.alfa <= 1);
+    assert.ok(Math.abs(a.alfa - alfaPrevia) < 0.02, 'la opacidad salta en z=' + z);
+    r = a.r;
+    alfaPrevia = a.alfa;
+  }
+  assert.equal(VP.anilloTunel(0).alfa, 0);
+  assert.equal(VP.anilloTunel(1).alfa, 0);
+  assert.deepEqual(VP.anilloTunel(-5), VP.anilloTunel(0));
+  assert.deepEqual(VP.anilloTunel(9), VP.anilloTunel(1));
+});
+
+test('cascada: la luz sube con la intensidad, sin saltos, y todo queda en rango', function () {
+  let luz = -1;
+  for (let v = 0; v <= 1.0001; v += 0.01) {
+    const c = VP.colorCascada(v, 190);
+    assert.ok(c.h >= 0 && c.h < 360 && c.s >= 0 && c.s <= 100 && c.l >= 0 && c.l <= 100, JSON.stringify(c));
+    assert.ok(c.l >= luz, 'la luz baja en v=' + v);
+    assert.ok(c.l - luz < 3 || luz < 0, 'salto de luz en v=' + v);
+    luz = c.l;
+  }
+  assert.ok(VP.colorCascada(0, 0).l < 8, 'el silencio es casi negro');
+  assert.ok(VP.colorCascada(1, 0).l > 65, 'el máximo es claro');
+  // valores raros no rompen
+  for (const x of [-5, 7, NaN, undefined]) {
+    const c = VP.colorCascada(x, undefined);
+    assert.ok(Number.isFinite(c.h) && Number.isFinite(c.l), String(x));
+  }
+  assert.ok(VP.colorCascada(0.5, 725).h >= 0 && VP.colorCascada(0.5, -40).h < 360);
+});
+
+test('suavizarBarras: sube rápido, baja despacio y no pasa de lo pedido', function () {
+  const a = new Float32Array(3);
+  VP.suavizarBarras(a, [1, 0, 0.5], 0.5, 0.1);
+  assert.deepEqual(Array.from(a), [0.5, 0, 0.25]);
+  VP.suavizarBarras(a, [0, 0, 0.5], 0.5, 0.1);
+  assert.ok(Math.abs(a[0] - 0.45) < 1e-6, 'baja con la caída: ' + a[0]);
+  assert.ok(a[2] > 0.25 && a[2] <= 0.5);
+  for (let i = 0; i < 100; i++) VP.suavizarBarras(a, [1, 1, 1], 0.5, 0.1);
+  assert.ok(a.every(function (x) { return x <= 1 && x > 0.99; }));
+  // una lista más corta que las barras cuenta como ceros
+  const b = new Float32Array([1, 1]);
+  VP.suavizarBarras(b, [], 0.5, 0.5);
+  assert.deepEqual(Array.from(b), [0.5, 0.5]);
+});

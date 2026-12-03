@@ -10,7 +10,7 @@
 //      Tab no entra), y al empezar el Tab llega a los controles.
 //   3. La pantallita no es una región aria-live (se actualiza con cada bloque de música y un
 //      lector de pantalla la leería sin parar).
-//   4. Destellos: cada una de las seis visualizaciones, con música de ritmo marcado (pop y
+//   4. Destellos: cada una de las visualizaciones, con música de ritmo marcado (pop y
 //      chiptune, con batería), se mide cuadro a cuadro y no puede pasar de 3 destellos por
 //      segundo (WCAG 2.3.1; ver pruebas/ayudas/destellos.js).
 //   5. «Menos movimiento»: se enciende solo con la preferencia del sistema, se puede cambiar y
@@ -37,7 +37,6 @@ try {
 
 const URL_APP = 'file://' + path.resolve(__dirname, '..', 'index.html');
 const ETIQUETAS_AXE = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
-const MODOS = ['milkdrop', 'espectro', 'notas', 'osciloscopio', 'particulas', 'lissajous3d'];
 const paso = function (t) { console.log('· ' + t); };
 
 /** Mide cuadro a cuadro lo que se ve en el lienzo: una rejilla de 16 x 9 de luminancias relativas. */
@@ -161,7 +160,7 @@ async function principal() {
   for (const estilo of ['pop', 'chip']) {
     await pagina.evaluate(function (e) { window.MusicaInfinita.estado.ajustes.estilo = e; window.MusicaInfinita.estado.gen.configurar({ estilo: e }); window.MusicaInfinita.siguienteSeccion(); }, estilo);
     await pagina.waitForTimeout(800);
-    for (const modo of MODOS) {
+    for (const modo of await pagina.evaluate(function () { return window.Visualizador.MODOS.slice(); })) {
       await pagina.evaluate(function (m) { window.MusicaInfinita.estado.vis.ponerModo(m); }, modo);
       await pagina.waitForTimeout(700);
       const frames = await muestrear(pagina, 6);
