@@ -30,6 +30,7 @@ final class Avisos
             'creado' => 'Cliente creado.',
             'anonimizado' => 'Cliente #%d anonimizado: ya no tiene nombre, email ni ciudad. Se puede deshacer durante 7 días.',
             'restaurado' => 'Cliente #%d restaurado: volvieron su nombre, email y ciudad.',
+            'rango' => 'Rango de edad del cliente #%d actualizado.',
         ],
         'notas' => ['devuelta' => 'Devolución de la nota de crédito #%d registrada.'],
     ];
