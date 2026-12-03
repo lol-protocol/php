@@ -278,3 +278,18 @@ def test_los_ids_de_autor_repetidos_son_solo_los_conocidos():
     assert {k for k, n in ids.items() if n > 1} == {"eliot"}
     titulos = yaml.safe_load((RAIZ / "catalog" / "titulos-originales.yaml").read_text(encoding="utf-8")) or {}
     assert "eliot" not in titulos.get("autores", titulos)
+
+
+def test_la_proporcion_de_frases_por_movimiento():
+    frases = build.cargar_frases()
+    por_mov = frases["reparto"].get("proporcion_por_movimiento", {})
+    ids = {m["id"] for m in CONFIG["movimientos"]}
+    assert set(por_mov) <= ids and all(0 <= p <= 1 for p in por_mov.values())
+    for mov, proporcion in por_mov.items():
+        piezas = [f"{mov}-{a['id']}-{v:02d}" for m in CONFIG["movimientos"] if m["id"] == mov for a in m["autores"] for v in range(1, 11)]
+        con = [build.elegir_frase(i, mov, frases) for i in piezas]
+        usadas = [f["texto"] for f in con if f]
+        assert abs(len(usadas) / len(piezas) - proporcion) < 0.1, (mov, len(usadas))
+        # el objetivo: ninguna frase se repite mucho más que la media
+        repeticion = max(usadas.count(t) for t in set(usadas))
+        assert repeticion <= 2 * len(usadas) / len(set(usadas)) + 1, (mov, repeticion)
