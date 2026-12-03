@@ -4945,13 +4945,13 @@ const INFANTIL_MAX = 12;
 const esInfantil = (a) => a.edades && a.edades[1] <= INFANTIL_MAX;
 
 /**
- * Atuendos que cumplen los filtros: { region, anio, sexo, clase, edad }. Con `edad`: no salen los de adulto para un niño
+ * Atuendos que cumplen los filtros: { region, anio, sexo, clase, edad }. `excluirPrefijos` quita los atuendos cuyo id empieza con alguno de esos prefijos. Con `edad`: no salen los de adulto para un niño
  * ni los infantiles para un adulto, y hasta los 12 años se prefieren los infantiles si los hay.
  */
-function buscarAtuendos({ region, regiones, prefijos, anio, sexo, clase, edad } = {}) {
+function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad } = {}) {
   const rs = regiones ?? (region ? [region] : null);
   const r = ATUENDOS.filter((a) =>
-    (!rs || rs.includes(a.region)) && (!prefijos || prefijos.some((p) => a.id.startsWith(p))) && contiene(a.epoca, anio) && (!sexo || a.sexo === sexo) && (!clase || a.clase === clase)
+    (!rs || rs.includes(a.region)) && (!prefijos || prefijos.some((p) => a.id.startsWith(p))) && (!excluirPrefijos || !excluirPrefijos.some((p) => a.id.startsWith(p))) && contiene(a.epoca, anio) && (!sexo || a.sexo === sexo) && (!clase || a.clase === clase)
     && (edad === undefined || edad === null || (edad >= edadesDe(a)[0] && edad <= edadesDe(a)[1])));
   if (edad !== undefined && edad !== null && edad <= INFANTIL_MAX) {
     const ninos = r.filter(esInfantil);
@@ -5107,6 +5107,9 @@ function variarParams(params, azar, fuerza) {
 
 const SEXOS = { f: 'mujer', m: 'hombre' };
 
+/** Prefijos de atuendos que reclaman las demás etnias (todas las que no son `id`). */
+const PREFIJOS_AJENOS = (id) => ETNIAS.filter((e) => e.id !== id).flatMap((e) => e.prefijos ?? []);
+
 function edadAleatoria(azar) {
   return Math.round(azar.ponderado([[azar.entre(3, 12), 1.2], [azar.entre(13, 19), 1], [azar.entre(20, 39), 3.4], [azar.entre(40, 59), 2.4], [azar.entre(60, 88), 1.2]]));
 }
@@ -5228,13 +5231,16 @@ function generarPersona(opc = {}) {
   } else {
     const regiones = opc.region ? [opc.region] : (etnia ? etnia[0].e.regiones : null);
     const prefijos = opc.region ? null : (etnia ? etnia[0].e.prefijos : null);
-    const f = (extra) => ({ regiones, prefijos, anio, sexo, clase: opc.clase, edad, ...extra });
+    // Una etnia sin trajes con su nombre usa los de su región, pero no los que otro pueblo ya reclamó con su prefijo
+    // (un inuit no se viste de sami, ni un mestizo latinoamericano de criollo de las islas).
+    const excluirPrefijos = !opc.region && etnia && !prefijos ? PREFIJOS_AJENOS(etnia[0].e.id) : null;
+    const f = (extra) => ({ regiones, prefijos, excluirPrefijos, anio, sexo, clase: opc.clase, edad, ...extra });
     const intentos = [
       [f({}), null],
       [f({ clase: undefined }), 'la clase social'],
       [f({ anio: undefined }), 'el año'],
       [f({ clase: undefined, anio: undefined }), 'el año y la clase social'],
-      [f({ prefijos: null, clase: undefined, anio: undefined }), 'el año, la clase social ni el pueblo concreto: es un atuendo de otro pueblo de la misma región'],
+      [f({ prefijos: null, excluirPrefijos: null, clase: undefined, anio: undefined }), 'el año, la clase social ni el pueblo concreto: es un atuendo de otro pueblo de la misma región'],
       [{ anio, sexo, clase: opc.clase, edad }, 'la región'],
       [{ anio, sexo, edad }, 'la región y la clase social'],
       [{ sexo, edad }, 'la región, el año y la clase social'],
