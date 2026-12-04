@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Plantillas;
 
-use PortadasSvg\Color;
 use PortadasSvg\Libro;
-use PortadasSvg\Mayusculas;
 use PortadasSvg\Plantilla;
 use PortadasSvg\Rectangulo;
 use PortadasSvg\Svg;
@@ -38,9 +36,7 @@ final class Ilustrada extends Plantilla
     private const SUBTITULO_TAMANO_MAX = 4.2;
     /** Autor: distancia de su línea base al margen inferior, tamaño y espaciado entre letras. */
     private const AUTOR_ARRIBA_DEL_MARGEN = 4.0;
-    private const AUTOR_TAMANO_MAX = 4.4;
-    private const AUTOR_TAMANO_MIN = 3.0;
-    private const AUTOR_ESPACIADO = 0.9;
+    private const AUTOR = [4.4, 3.0, 0.9];
     /** Línea de acento entre la imagen y el título: grosor. */
     private const FILETE_ALTO = 1.2;
 
@@ -55,15 +51,10 @@ final class Ilustrada extends Plantilla
         return '';
     }
 
-    public function coloresPorDefecto(): array
-    {
-        return ['fondo' => '#f6f1e6', 'texto' => '#1d1b17', 'acento' => '#9a3b22'];
-    }
+    protected const COLORES = ['fondo' => '#f6f1e6', 'texto' => '#1d1b17', 'acento' => '#9a3b22'];
 
-    public function paleta(float $tono): array
-    {
-        return ['fondo' => Color::hsl($tono, 0.40, 0.92), 'texto' => Color::hsl($tono, 0.30, 0.12), 'acento' => Color::hsl($tono, 0.55, 0.32)];
-    }
+    /** Saturación y luminosidad de cada color de un libro con categoría; el tono lo da la categoría. */
+    protected const PALETA = ['fondo' => [0.40, 0.92], 'texto' => [0.30, 0.12], 'acento' => [0.55, 0.32]];
 
     protected function portada(Libro $libro, Rectangulo $panel): string
     {
@@ -102,7 +93,7 @@ final class Ilustrada extends Plantilla
             ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => [], 'color' => $colores['texto']],
             ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => ['font-style' => 'italic'], 'color' => $colores['texto']],
         );
-        $svg .= $this->rotulo(Mayusculas::de($libro->textos->autor, $libro->idioma), $cx, $panel->y + $panel->alto - self::AUTOR_ARRIBA_DEL_MARGEN - self::MARGEN / 2, $ancho, self::AUTOR_TAMANO_MAX, self::AUTOR_TAMANO_MIN, 'middle', $colores['acento'], ['letter-spacing' => self::AUTOR_ESPACIADO]);
+        $svg .= $this->rotuloDelAutor($libro, $cx, $panel->y + $panel->alto - self::AUTOR_ARRIBA_DEL_MARGEN - self::MARGEN / 2, $ancho, self::AUTOR, 'middle', $colores['acento']);
 
         return $svg;
     }
