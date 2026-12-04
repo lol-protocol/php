@@ -1,0 +1,68 @@
+"""Qué es cada archivo: su docstring o cabecera si la tiene, y si no, lo que dice su carpeta."""
+import ast
+import re
+
+POR_CARPETA = (
+    ("catalog/muestras/", "Pieza de muestra del catálogo (versionada)."),
+    ("marca/iconos/", "Icono de la identidad de marca, generado por marca.py."),
+    ("marca/logos/", "Logo de la identidad de marca, generado por marca.py."),
+    ("marca/previews/", "Preview social de la marca, generado por marca.py."),
+    ("marca/estados-vacios/", "Ilustración de estado vacío de Plataforma POS, generada por marca.py."),
+    ("marca/cabeceras/", "Cabecera de pantalla de Plataforma POS, generada por marca.py."),
+    ("generator/fuentes/", "Fuente tipográfica que se hornea en las piezas."),
+    ("datos/ejemplos/", "Ejemplo de diseño o marca que valida el esquema JSON."),
+)
+
+
+POR_ARCHIVO = {
+    "REVISION-GUTENBERG.csv": "Lista de autores y obras para verificar a mano su id de Project Gutenberg.",
+    "catalog/manifest.json": "Índice generado de todas las piezas del catálogo (id, archivo, paleta, región, lengua…).",
+    "catalog/motivos.yaml": "Biblioteca de motivos: qué dibuja cada uno y en qué movimientos aparece.",
+    "datos/diseno.schema.json": "Esquema JSON de un diseño del editor.",
+    "datos/marca.schema.json": "Esquema JSON de una marca (identidad) del editor.",
+    "editor/index.html": "El editor web de marcalibros, de un solo archivo, con los datos del generador copiados.",
+    "generator/requirements-dev.txt": "Dependencias de desarrollo y de las pruebas del generador.",
+    "generator/revision_web.html": "Página de revisión del catálogo generada por revision_web.py.",
+    "marca/brand-tokens.yaml": "Tokens de la marca (colores, tipografías, medidas), generados por marca.py.",
+    "tests/hashes_referencia.json": "Hash de cada una de las 2000 piezas; detecta cualquier cambio de render (--actualizar).",
+    "pytest.ini": "Configuración de pytest y la marca `lento`.",
+}
+
+
+def primera_linea(texto):
+    for linea in texto.strip().split("\n"):
+        if linea.strip():
+            return linea.strip()
+    return ""
+
+
+def de_python(texto):
+    try:
+        doc = ast.get_docstring(ast.parse(texto))
+    except SyntaxError:
+        doc = None
+    return primera_linea(doc) if doc else ""
+
+
+def de_texto(ruta, texto):
+    """Cabecera de un Markdown, YAML, INI o CSV; vacío si no hay."""
+    if ruta.endswith(".md"):
+        m = re.match(r"\s*#+\s*(.+)", texto)
+        return m.group(1).strip() if m else ""
+    if ruta.endswith((".yaml", ".ini", ".gitignore", ".txt")):
+        for l in texto.split("\n")[:6]:
+            if l.startswith("#"):
+                return l.lstrip("# ").strip()
+    return ""
+
+
+def describir(ruta, texto):
+    """(descripción, de dónde sale: 'cabecera' o 'carpeta' o '')."""
+    d = de_python(texto) if ruta.endswith(".py") and texto else de_texto(ruta, texto or "")
+    d = d or POR_ARCHIVO.get(ruta, "")
+    if d:
+        return d, "cabecera"
+    for prefijo, frase in POR_CARPETA:
+        if ruta.startswith(prefijo):
+            return frase, "carpeta"
+    return "", ""
