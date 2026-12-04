@@ -1,0 +1,82 @@
+name: Pruebas efemerides
+
+# Misma convencion que los demas proyectos del repo: solo cuando cambia este proyecto
+# (o este archivo), en los pull requests y en master. Tambien corre si cambia
+# signos-zodiacales/datos/signos.json, porque una prueba comprueba que el orden de los
+# signos sea el mismo.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "efemerides/**"
+      - "signos-zodiacales/datos/signos.json"
+      - ".github/workflows/pruebas-efemerides.yml"
+  pull_request:
+    paths:
+      - "efemerides/**"
+      - "signos-zodiacales/datos/signos.json"
+      - ".github/workflows/pruebas-efemerides.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  js:
+    name: Efemérides (Node)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: efemerides
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # Calendarios, signos, fases y la exactitud contra JPL Horizons (datos/referencia-horizons.json).
+      - name: Pruebas
+        run: node --test 'pruebas/*.test.js'
+
+      # js/datos.js se copia de datos/modelo.json y datos/vectores.json sale de js/efemerides.js:
+      # si alguien cambia uno y no regenera, falla aqui.
+      - name: js/datos.js y datos/vectores.json al dia
+        run: node generar.js --comprobar
+
+      # manifiesto.tsv lista cada archivo del modulo: falla si falta uno, si sobra una fila
+      # o si las lineas medidas quedaron viejas.
+      - name: manifiesto.tsv al dia
+        run: node herramientas/manifiesto.js --comprobar
+
+  php:
+    name: "Efemérides: port a PHP ${{ matrix.php-version }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.1", "8.3", "8.4"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+
+      # Compara el port con datos/vectores.json (las respuestas de JS) y con JPL Horizons.
+      - name: Pruebas del port a PHP
+        working-directory: efemerides/php
+        run: php pruebas/ejecutar.php
