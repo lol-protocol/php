@@ -7,7 +7,7 @@ namespace ChatLibros;
  * Grupos de sinónimos para ampliar la pregunta: quien pregunta por «el mensaje» encuentra
  * «la carta» aunque el libro nunca diga «mensaje».
  *
- * Formato (datos/sinonimos.tsv): una línea por grupo, palabras separadas por comas; las
+ * Formato (datos/sinonimos/<código>.tsv): una línea por grupo, palabras separadas por comas; las
  * líneas que empiezan con «#» son comentarios. Las palabras pasan por Normaliza::terminos,
  * así que valen con o sin acento y en singular o plural.
  *
@@ -19,17 +19,22 @@ final class Sinonimos
     /** @var array<string,list<string>> raíz → raíces de los demás miembros de sus grupos */
     private array $companeros = [];
 
-    public static function desdeTexto(string $texto): self
+    /** @param Idioma|null $idioma el idioma de las palabras de los grupos y de la pregunta; sin decirlo, español */
+    public function __construct(private readonly ?Idioma $idioma = null)
     {
-        $sinonimos = new self();
+    }
+
+    public static function desdeTexto(string $texto, ?Idioma $idioma = null): self
+    {
+        $sinonimos = new self($idioma);
         $sinonimos->agregarTexto($texto);
         return $sinonimos;
     }
 
     /** @param string|list<string> $rutas uno o varios archivos; los que no existan se saltan */
-    public static function desdeArchivos(string|array $rutas): self
+    public static function desdeArchivos(string|array $rutas, ?Idioma $idioma = null): self
     {
-        $sinonimos = new self();
+        $sinonimos = new self($idioma);
         foreach ((array) $rutas as $ruta) {
             if (is_file($ruta)) {
                 $sinonimos->agregarTexto(Normaliza::aUtf8((string) file_get_contents($ruta)));
@@ -40,14 +45,10 @@ final class Sinonimos
 
     public function agregarTexto(string $texto): void
     {
-        foreach (preg_split('/\r\n|\n|\r/', $texto) ?: [] as $linea) {
-            $linea = trim($linea);
-            if ($linea === '' || str_starts_with($linea, '#')) {
-                continue;
-            }
+        foreach (Lineas::utiles($texto) as $linea) {
             $grupo = [];
             foreach (explode(',', $linea) as $palabra) {
-                foreach (Normaliza::terminos($palabra) as $t) {
+                foreach (Normaliza::terminos($palabra, $this->idioma) as $t) {
                     if (!in_array($t, $grupo, true)) {
                         $grupo[] = $t;
                     }

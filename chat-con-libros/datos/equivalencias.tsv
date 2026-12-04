@@ -1,0 +1,104 @@
+# Equivalencias entre idiomas: términos comunes de un libro (personas, lugares, objetos, naturaleza, ideas y unos pocos verbos).
+# Sirven para preguntar en un idioma distinto al del libro: «What did the letter say?» sobre un libro en español busca «carta».
+# Una línea por concepto; cada campo es «código:palabra|otra palabra» y los campos van separados por un tabulador. Las palabras
+# pasan por el perfil de su idioma (datos/idiomas/<código>.tsv), así que valen con o sin acentos y en singular o plural; de los
+# verbos van las formas más comunes, porque la raíz sencilla de cada idioma no junta todas. En chino y japonés, una palabra de
+# dos o más caracteres se busca por sus pares de caracteres y una de uno, por su carácter.
+# Es un diccionario pequeño a propósito: no traduce, solo junta lo más común. Para un libro concreto no hace falta tocarlo:
+# las palabras que no están (nombres de personajes, por ejemplo) se buscan tal cual.
+es:padre|papá	en:father|dad	fr:père|papa	pt:pai|papai	it:padre|papà	de:Vater|Papa	ru:отец|папа	zh:父亲|爸爸	ja:父|お父さん
+es:madre|mamá	en:mother|mum|mom	fr:mère|maman	pt:mãe|mamãe	it:madre|mamma	de:Mutter|Mama	ru:мать|мама	zh:母亲|妈妈	ja:母|お母さん
+es:hermana	en:sister	fr:sœur	pt:irmã	it:sorella	de:Schwester	ru:сестра	zh:姐姐|妹妹	ja:姉|妹
+es:hermano	en:brother	fr:frère	pt:irmão	it:fratello	de:Bruder	ru:брат	zh:哥哥|弟弟	ja:兄|弟
+es:niño|niños|hijo	en:child|children|kid	fr:enfant|enfants	pt:criança|crianças|filho	it:bambino|bambini|figlio	de:Kind|Kinder	ru:ребёнок|дети|ребенок	zh:孩子|孩子们|儿童	ja:子ども|子供
+es:hombre	en:man	fr:homme	pt:homem	it:uomo	de:Mann	ru:мужчина	zh:男人	ja:男
+es:mujer	en:woman	fr:femme	pt:mulher	it:donna	de:Frau	ru:женщина	zh:女人	ja:女
+es:anciano|viejo	en:old man|elder|old	fr:vieillard|vieux	pt:velho|idoso	it:anziano|vecchio	de:Greis|alt|alte	ru:старик|старый	zh:老人	ja:老人|年寄り
+es:amigo	en:friend	fr:ami	pt:amigo	it:amico	de:Freund	ru:друг	zh:朋友	ja:友達
+es:rey	en:king	fr:roi	pt:rei	it:re	de:König	ru:король	zh:国王|君主	ja:王
+es:reina	en:queen	fr:reine	pt:rainha	it:regina	de:Königin	ru:королева	zh:女王|王后	ja:女王
+es:dios	en:god	fr:dieu	pt:deus	it:dio	de:Gott	ru:бог	zh:上帝|神灵	ja:神
+es:vendedor|vendedores	en:seller|vendor|salesman	fr:marchand|vendeur	pt:vendedor|vendedores	it:venditore|venditori	de:Verkäufer|Händler	ru:продавец|продавцы	zh:小贩|卖家	ja:売り手|商人
+es:casa|hogar	en:house|home	fr:maison|foyer	pt:casa|lar	it:casa|dimora	de:Haus|Heim	ru:дом	zh:房子|家	ja:家|住まい
+es:pueblo|aldea	en:village|town	fr:village|bourg	pt:aldeia|vila|povoado	it:paese|villaggio	de:Dorf	ru:деревня|село	zh:村庄|村子	ja:村
+es:ciudad	en:city	fr:ville	pt:cidade	it:città	de:Stadt	ru:город	zh:城市	ja:都市|町
+es:puerto	en:harbour|harbor|port	fr:port	pt:porto	it:porto	de:Hafen	ru:порт|гавань	zh:港口	ja:港
+es:muelle|embarcadero	en:quay|pier|wharf|dock	fr:quai|embarcadère|môle	pt:cais|molhe	it:molo|banchina	de:Kai|Pier|Anleger	ru:причал|пристань	zh:码头	ja:桟橋|埠頭
+es:mar	en:sea	fr:mer	pt:mar	it:mare	de:Meer	ru:море	zh:海|大海|海洋	ja:海
+es:río	en:river	fr:rivière|fleuve	pt:rio	it:fiume	de:Fluss	ru:река	zh:河|河流	ja:川|河
+es:bosque	en:forest|woods	fr:forêt|bois	pt:floresta|bosque	it:foresta|bosco	de:Wald	ru:лес	zh:森林|树林	ja:森|森林
+es:montaña	en:mountain	fr:montagne	pt:montanha	it:montagna	de:Berg|Gebirge	ru:гора	zh:高山|山峰	ja:山
+es:isla	en:island	fr:île	pt:ilha	it:isola	de:Insel	ru:остров	zh:岛屿|海岛	ja:島
+es:calle|camino	en:street|road|path	fr:rue|route|chemin	pt:rua|estrada|caminho	it:strada|via|sentiero	de:Straße|Weg	ru:улица|дорога|путь	zh:街道|道路	ja:道|通り
+es:plaza	en:square|plaza	fr:place	pt:praça	it:piazza	de:Platz|Marktplatz	ru:площадь	zh:广场	ja:広場
+es:iglesia	en:church	fr:église	pt:igreja	it:chiesa	de:Kirche	ru:церковь	zh:教堂	ja:教会
+es:torre	en:tower	fr:tour	pt:torre	it:torre	de:Turm	ru:башня	zh:塔楼|高塔	ja:塔
+es:taller|tienda	en:workshop|shop|store	fr:atelier|boutique|magasin	pt:oficina|loja|ateliê	it:bottega|negozio|laboratorio	de:Werkstatt|Laden|Geschäft	ru:мастерская|магазин|лавка	zh:作坊|商店|店铺	ja:仕事場|店
+es:café|cafetería	en:café|cafe|coffeehouse	fr:café	pt:café|cafeteria	it:caffè|bar	de:Café|Kaffeehaus	ru:кафе|кофейня	zh:咖啡馆|咖啡店	ja:喫茶店|カフェ
+es:estación	en:station	fr:gare|station	pt:estação	it:stazione	de:Bahnhof|Station	ru:станция|вокзал	zh:车站|火车站	ja:駅
+es:tren	en:train	fr:train	pt:comboio|trem	it:treno	de:Zug|Eisenbahn	ru:поезд	zh:火车|列车	ja:電車|列車
+es:barco|nave	en:ship|boat|vessel	fr:bateau|navire|vaisseau	pt:barco|navio|embarcação	it:nave|barca|battello	de:Schiff|Boot	ru:корабль|лодка|судно	zh:船只|轮船|小船	ja:船
+es:jardín	en:garden	fr:jardin	pt:jardim	it:giardino	de:Garten	ru:сад	zh:花园|园子	ja:庭|庭園
+es:puerta	en:door|gate	fr:porte	pt:porta	it:porta	de:Tür|Tor	ru:дверь|ворота	zh:大门|房门	ja:ドア|扉
+es:ventana	en:window	fr:fenêtre	pt:janela	it:finestra	de:Fenster	ru:окно	zh:窗户|窗口	ja:窓
+es:mesa	en:table	fr:table	pt:mesa	it:tavolo	de:Tisch	ru:стол	zh:桌子|餐桌	ja:テーブル|机
+es:cama	en:bed	fr:lit	pt:cama	it:letto	de:Bett	ru:кровать|постель	zh:床铺|睡床	ja:ベッド|寝床
+es:cocina	en:kitchen	fr:cuisine	pt:cozinha	it:cucina	de:Küche	ru:кухня	zh:厨房	ja:台所|キッチン
+es:carta|mensaje|misiva	en:letter|message|note	fr:lettre|message	pt:carta|mensagem|bilhete	it:lettera|messaggio	de:Brief|Nachricht	ru:письмо|послание	zh:信|信件|书信	ja:手紙|便り
+es:libro	en:book	fr:livre	pt:livro	it:libro	de:Buch	ru:книга	zh:书籍|图书	ja:本|書物
+es:reloj|relojes	en:clock|watch|timepiece	fr:horloge|montre|pendule	pt:relógio|relógios	it:orologio|orologi	de:Uhr|Uhren|Taschenuhr	ru:часы	zh:钟|钟表|时钟|怀表	ja:時計|懐中時計
+es:llave	en:key	fr:clé|clef	pt:chave	it:chiave	de:Schlüssel	ru:ключ	zh:钥匙	ja:鍵
+es:dinero|plata|monedas	en:money|cash|coins	fr:argent|monnaie|pièces	pt:dinheiro|moedas	it:denaro|soldi|monete	de:Geld|Münzen	ru:деньги|монеты	zh:金钱|钱财|硬币	ja:お金|金|硬貨
+es:pan	en:bread	fr:pain	pt:pão	it:pane	de:Brot	ru:хлеб	zh:面包	ja:パン
+es:agua	en:water	fr:eau	pt:água	it:acqua	de:Wasser	ru:вода	zh:水|海水|淡水|清水	ja:水
+es:fuego	en:fire	fr:feu	pt:fogo	it:fuoco	de:Feuer	ru:огонь	zh:火焰|大火	ja:火
+es:espada	en:sword	fr:épée	pt:espada	it:spada	de:Schwert	ru:меч	zh:宝剑|长剑	ja:剣
+es:periódico|diario	en:newspaper|paper	fr:journal|quotidien	pt:jornal	it:giornale	de:Zeitung	ru:газета	zh:报纸	ja:新聞
+es:abrigo	en:coat|overcoat	fr:manteau	pt:casaco|sobretudo	it:cappotto	de:Mantel	ru:пальто	zh:外套|大衣	ja:コート|外套
+es:estufa	en:stove	fr:poêle	pt:fogão|estufa	it:stufa	de:Ofen	ru:печь|печка	zh:火炉|炉子	ja:ストーブ
+es:cristal|cristales|vidrio	en:glass|pane|windowpane	fr:vitre|vitres|verre	pt:vidraça|vidraças|vidro	it:vetro|vetri	de:Scheibe|Scheiben|Glas	ru:стекло|стёкла	zh:玻璃	ja:ガラス
+es:lluvia|aguacero	en:rain|downpour	fr:pluie|averse	pt:chuva|aguaceiro	it:pioggia|acquazzone	de:Regen	ru:дождь|ливень	zh:雨|雨水|大雨	ja:雨
+es:nieve	en:snow	fr:neige	pt:neve	it:neve	de:Schnee	ru:снег	zh:雪花|大雪	ja:雪
+es:viento	en:wind	fr:vent	pt:vento	it:vento	de:Wind	ru:ветер	zh:大风|风	ja:風
+es:sol	en:sun	fr:soleil	pt:sol	it:sole	de:Sonne	ru:солнце	zh:太阳|阳光	ja:太陽|日
+es:luna	en:moon	fr:lune	pt:lua	it:luna	de:Mond	ru:луна	zh:月亮	ja:月
+es:estrella|estrellas	en:star|stars	fr:étoile|étoiles	pt:estrela|estrelas	it:stella|stelle	de:Stern|Sterne	ru:звезда|звёзды	zh:星星|恒星	ja:星
+es:noche	en:night	fr:nuit	pt:noite	it:notte	de:Nacht	ru:ночь	zh:夜晚|夜里	ja:夜
+es:día	en:day	fr:jour|journée	pt:dia	it:giorno|giornata	de:Tag	ru:день	zh:白天|日子	ja:日|一日
+es:mañana	en:morning	fr:matin	pt:manhã	it:mattina	de:Morgen|Vormittag	ru:утро	zh:早晨|清晨	ja:朝
+es:invierno	en:winter	fr:hiver	pt:inverno	it:inverno	de:Winter	ru:зима	zh:冬天|冬季	ja:冬
+es:verano	en:summer	fr:été	pt:verão	it:estate	de:Sommer	ru:лето	zh:夏天|夏季	ja:夏
+es:año|años	en:year|years	fr:an|ans|année|années	pt:ano|anos	it:anno|anni	de:Jahr|Jahre|Jahren	ru:год|годы|лет	zh:年份|岁月	ja:年
+es:hora|horas	en:hour|hours	fr:heure|heures	pt:hora|horas	it:ora|ore	de:Stunde|Stunden	ru:час|часы	zh:小时|钟头	ja:時間
+es:tiempo|clima	en:weather	fr:temps|météo	pt:tempo|clima	it:tempo|meteo	de:Wetter	ru:погода	zh:天气|气候	ja:天気
+es:muerte	en:death	fr:mort	pt:morte	it:morte	de:Tod	ru:смерть	zh:死|死亡|去世	ja:死
+es:amor	en:love	fr:amour	pt:amor	it:amore	de:Liebe	ru:любовь	zh:爱情|恋爱	ja:愛
+es:miedo	en:fear|dread	fr:peur|crainte	pt:medo|temor	it:paura|timore	de:Angst|Furcht	ru:страх|боязнь	zh:恐惧|害怕	ja:恐怖|恐れ
+es:guerra	en:war	fr:guerre	pt:guerra	it:guerra	de:Krieg	ru:война	zh:战争	ja:戦争
+es:vida	en:life	fr:vie	pt:vida	it:vita	de:Leben	ru:жизнь	zh:生活|生命	ja:人生|生活
+es:verdad	en:truth	fr:vérité	pt:verdade	it:verità	de:Wahrheit	ru:правда|истина	zh:真相|真理	ja:真実|真理
+es:mentira	en:lie|falsehood	fr:mensonge	pt:mentira	it:bugia|menzogna	de:Lüge	ru:ложь|обман	zh:谎言|说谎	ja:嘘
+es:tristeza	en:sadness|sorrow	fr:tristesse|chagrin	pt:tristeza	it:tristezza	de:Traurigkeit|Trauer	ru:грусть|печаль	zh:悲伤|忧伤	ja:悲しみ
+es:alegría	en:joy|happiness	fr:joie|bonheur	pt:alegria|felicidade	it:gioia|felicità	de:Freude|Glück	ru:радость|счастье	zh:快乐|喜悦	ja:喜び|幸せ
+es:enfermo|enferma|enfermedad	en:ill|sick|illness|disease	fr:malade|maladie	pt:doente|doença	it:malato|malata|malattia	de:krank|Krankheit	ru:больной|больна|болен|болезнь	zh:病|生病|病人|疾病	ja:病気|病
+es:viaje|travesía	en:journey|trip|voyage|travel	fr:voyage|trajet|traversée	pt:viagem|travessia	it:viaggio|traversata	de:Reise|Fahrt	ru:путешествие|поездка|дорога	zh:旅|旅程|旅行	ja:旅|旅行
+es:secreto	en:secret	fr:secret	pt:segredo	it:segreto	de:Geheimnis	ru:тайна|секрет	zh:秘密	ja:秘密
+es:sueño	en:dream	fr:rêve	pt:sonho	it:sogno	de:Traum	ru:мечта|сон	zh:梦想|梦境	ja:夢
+es:paz	en:peace	fr:paix	pt:paz	it:pace	de:Frieden	ru:мир|спокойствие	zh:和平|安宁	ja:平和
+es:nombre	en:name	fr:nom	pt:nome	it:nome	de:Name	ru:имя|название	zh:名字|姓名	ja:名前
+es:palabra	en:word	fr:mot	pt:palavra	it:parola	de:Wort	ru:слово	zh:词语|单词	ja:言葉|単語
+es:perdón	en:forgiveness|pardon	fr:pardon|pardonner	pt:perdão	it:perdono	de:Verzeihung|Vergebung	ru:прощение	zh:原谅|宽恕	ja:許し|ゆるし
+es:silencio	en:silence	fr:silence	pt:silêncio	it:silenzio	de:Stille|Schweigen	ru:тишина|молчание	zh:沉默|寂静	ja:沈黙|静けさ
+es:pasado	en:past	fr:passé	pt:passado	it:passato	de:Vergangenheit	ru:прошлое	zh:过去|往事	ja:過去
+es:esperar|esperaba|esperó|esperando	en:wait|waited|waiting	fr:attendre|attendait|attendu	pt:esperar|esperava|esperou	it:aspettare|aspettava|aspettò	de:warten|wartete|gewartet	ru:ждать|ждал|ждала|ждёт	zh:等|等待|等候	ja:待つ|待って|待っていた
+es:sentir|sintió|sentía|siente	en:feel|felt|feels	fr:sentir|ressentir|ressenti|sentait	pt:sentir|sentiu|sentia	it:sentire|sentì|sentiva	de:fühlen|fühlte|spürte|spüren	ru:чувствовать|почувствовал|ощутил	zh:感觉|感到|觉得	ja:感じる|感じた|感じ
+es:morir|murió|moría	en:die|died|dying	fr:mourir|mort|mourut	pt:morrer|morreu	it:morire|morì|morto	de:sterben|starb|gestorben	ru:умереть|умер|умерла	zh:死|去世|死去	ja:死ぬ|亡くなった|死んだ
+es:escribir|escribió|escribía|escrito	en:write|wrote|written|writing	fr:écrire|écrit|écrivit|écrivait	pt:escrever|escreveu|escrevia|escrito	it:scrivere|scrisse|scriveva|scritto	de:schreiben|schrieb|geschrieben	ru:писать|написал|написала|писал	zh:写|写作|书写|撰写	ja:書く|書いた|書き
+es:leer|leyó|leía	en:read|reads|reading	fr:lire|lu|lut|lisait	pt:ler|leu|lia	it:leggere|lesse|leggeva	de:lesen|las|gelesen	ru:читать|прочитал|читал	zh:读|阅读|读书	ja:読む|読んだ|読み
+es:parar|detener|detenía|detuvo|parado	en:stop|stopped|stops|halt	fr:arrêter|arrêtait|arrêta|s'arrêter	pt:parar|parava|parou	it:fermare|fermarsi|fermava|fermò	de:anhalten|stehenbleiben|blieb	ru:останавливаться|останавливались|остановился|остановились	zh:停|停下|停止|停住	ja:止まる|止まった|止まっ
+es:dormir|durmió|dormía	en:sleep|slept|sleeping	fr:dormir|dormit|dormait	pt:dormir|dormiu|dormia	it:dormire|dormì|dormiva	de:schlafen|schlief|geschlafen	ru:спать|спал|спала	zh:睡|睡觉|入睡	ja:眠る|寝る|眠った
+es:mirar|miró|miraba	en:look|looked|watch|looking	fr:regarder|regarda|regardait	pt:olhar|olhou|olhava	it:guardare|guardò|guardava	de:schauen|sah|blickte|schaute	ru:смотреть|смотрел|смотрела	zh:看|望|看着|望着|注视	ja:見る|見つめ|見つめて
+es:llegar|llegó|llegaba	en:arrive|arrived|arriving|reach	fr:arriver|arriva|arrivait	pt:chegar|chegou|chegava	it:arrivare|arrivò|arrivava	de:ankommen|kam|angekommen|ankam	ru:приехать|приехал|приехала|прибыл	zh:到|到达|抵达	ja:着く|到着|着いた
+es:abrir|abrió|abría	en:open|opened|opening	fr:ouvrir|ouvrit|ouvrait	pt:abrir|abriu|abria	it:aprire|aprì|apriva	de:öffnen|öffnete|geöffnet	ru:открывать|открыл|открывал	zh:开|打开|开门	ja:開ける|開けた|開い
+es:hablar|habló|hablaba	en:speak|spoke|talk|talked|talking	fr:parler|parla|parlait	pt:falar|falou|falava	it:parlare|parlò|parlava	de:sprechen|sprach|redete|gesprochen	ru:говорить|говорил|разговаривал	zh:说|说话|谈话|交谈	ja:話す|話した|話し
+es:volver|volvió|regresar|regresó	en:return|returned|come back|came back	fr:revenir|retourner|revint|retourna	pt:voltar|voltou|regressar|regressou	it:tornare|tornò|ritornare	de:zurückkehren|zurückkommen|kehrte	ru:вернуться|вернулся|вернулась	zh:回|回来|返回	ja:戻る|帰る|戻った

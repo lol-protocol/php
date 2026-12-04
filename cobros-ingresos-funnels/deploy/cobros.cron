@@ -1,0 +1,24 @@
+# Los cuatro crons de cobros-ingresos-funnels, en formato de `crontab -e` (sin columna de usuario).
+# Para /etc/cron.d/ hay que agregar el usuario entre la hora y el comando (por ejemplo `www-data`).
+#
+# Antes de instalarlo, cambiar:
+#   /ruta/al/proyecto            donde esta el proyecto (la carpeta con composer.json)
+#   /var/backups/cobros          donde guardar los respaldos (fuera del proyecto, de preferencia en otro disco)
+#   quien-mire-el-correo@...     quien recibe los errores
+#
+# Las variables DB_* tienen que estar disponibles para estos comandos (exportadas arriba o en el entorno del cron): son las mismas que usa
+# la app. No definir APP_ENV. Las horas son las del servidor.
+
+MAILTO=quien-mire-el-correo@ejemplo.com
+
+# Tasas de cambio reales, una vez por dia. Calla salvo que falle o haya una tasa que pida atencion.
+15 6 * * *  cd /ruta/al/proyecto && php bin/actualizar_tasas.php >/dev/null
+
+# Respaldo de la base, una vez por dia, y borra los de mas de 14 dias (--dias=N cambia ese plazo). Calla salvo que falle.
+30 3 * * *  cd /ruta/al/proyecto && php bin/respaldar.php --carpeta=/var/backups/cobros >/dev/null
+
+# Borra los datos originales de los clientes anonimizados cuyo plazo para deshacer (7 dias) vencio. Sin esto siguen guardados. Calla salvo que falle.
+17 3 * * *  cd /ruta/al/proyecto && php bin/purgar_anonimizados.php >/dev/null
+
+# La alarma: avisa si alguna de las anteriores dejo de correr. Imprime solo si hay algo que atender (termina con 1), asi que no lleva >/dev/null.
+17 7 * * *  cd /ruta/al/proyecto && { out=$(php bin/estado.php --carpeta=/var/backups/cobros) || echo "$out"; }

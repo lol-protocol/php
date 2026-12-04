@@ -1,0 +1,91 @@
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+#   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
+#   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
+#   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
+#   sufijos         terminaciones que se quitan después, de la más larga a la más corta, si queda una raíz de
+#                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
+#   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
+#   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
+#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
+codigo	de
+nombre	Deutsch
+escritura	latina
+raiz-minima	3
+sufijos	ungen|ung|heiten|heit|keiten|keit|lich|isch|ern|em|en|er|es|e|s|n
+vacias	aber|alle|allem|allen|aller|als|also|am|an|auch|auf|aus|bei|bin|bis|da|dann|das|dass|dem|den|der|des|die|dies|diese|diesem|diesen|dieser|doch|du|durch|ein|eine|einem|einen|einer|er|es|fur|hat|hatte|hatten|ich|ihm|ihn|ihr|ihre|im|in|ist|ja|kann|man|mit|nach|nicht|noch|nur|oder|ohne|sein|seine|sich|sie|sind|so|uber|um|und|uns|unter|von|vor|war|waren|was|weil|wenn|wer|wie|wir|wo|wurde|wurden|zu|zum|zur|sagte|seit|niemand|mehr|schon|sehr|immer|wieder|jetzt|hier|dort|jede|jeden|jedem|jeder|jedes|kein|keine|keinen|viel|viele|etwas|dieses|damit|darin|dabei|daher|dazu|ihrem|ihren|ihrer|seinem|seinen|seiner|meine|dein|deine|nichts|jahren
+etiqueta.titulo	titel
+etiqueta.autor	autor|autorin|verfasser
+etiqueta.idioma	sprache
+etiqueta.capitulo	kapitel
+intencion.saludo.inicio	hallo|guten morgen|guten tag|guten abend|servus|gruss gott|hi
+intencion.ayuda.contiene	hilfe|was kann ich fragen
+intencion.autor.contiene	wer hat das buch geschrieben|wer hat geschrieben|wer schrieb|wer ist der autor|wer ist die autorin|autor des buches|wer hat es geschrieben
+intencion.titulo.contiene	wie heisst das buch|titel des buches|name des buches|wie lautet der titel
+intencion.resumen.inicio	worum geht es|wovon handelt|zusammenfassung|fasse zusammen
+intencion.resumen.contiene	worum geht es in dem buch|wovon handelt das buch
+mensaje.vacia	Schreibe eine Frage zum Buch.
+mensaje.saludo	Hallo. Ich bin der Assistent für „{titulo}“ von {autor}. Frag mich etwas zum Buch: Ich antworte, indem ich seine Stellen zitiere.
+mensaje.ayuda	Ich antworte mit Zitaten aus dem Buch. Frag nach einem Thema, einer Figur oder einem Gegenstand (zum Beispiel „was passiert mit der Uhr?“), oder bitte um „eine Zusammenfassung“, „wer es geschrieben hat“ oder „wie es heißt“. Wenn das Buch etwas nicht behandelt, sage ich es dir.
+mensaje.autor	„{titulo}“ wurde von {autor} geschrieben.
+mensaje.titulo	Das Buch heißt „{titulo}“.
+mensaje.resumen	„{titulo}“ von {autor} handelt von: {temas}.{inicio}
+mensaje.resumen.sin-temas	nichts Besonderem
+mensaje.resumen.inicio	 Es beginnt so: „{texto}“
+mensaje.no-encuentro	Das finde ich nicht in „{titulo}“. Versuche andere Wörter oder frag nach einem Thema des Buches.
+mensaje.cita.cabecera	Das sagt das Buch:
+mensaje.separador	,
+mensaje.y	und
+mensaje.varios-autores	mehrere Autoren
+mensaje.coleccion.titulo	Diese Sammlung heißt „{titulo}“ und vereint: {obras}.
+mensaje.coleccion.resumen	„{titulo}“ von {autor} vereint {n} Bücher: {obras}. Am häufigsten kommt vor: {temas}.
+mensaje.comillas	„{texto}“
+intencion.por-que.contiene	warum|weshalb
+intencion.quien.contiene	wer|wen|wem
+intencion.donde.contiene	wo|wohin
+mensaje.presentacion.por-que	Der Grund steht in {donde}:
+mensaje.presentacion.quien	Davon handelt {donde}:
+mensaje.presentacion.donde	Der Ort kommt in {donde} vor:
+mensaje.presentacion.defecto	Laut {donde}:
+mensaje.tambien	Auch:
+mensaje.texto-original	Originaltext:
+mensaje.estilo.original	Originalstil: Ich zeige den Text so, wie er im Buch steht. Schreibe /moderno, um ihn in heutiger Sprache zu sehen.
+mensaje.estilo.moderno	Moderner Stil: Ich erzähle es in heutiger Sprache, mit dem Originaltext darunter. Schreibe /original, um ihn so zu sehen, wie er im Buch steht.
+mensaje.estilo.no-disponible	Dieses Buch hat keine Modernisierungstabelle (<Buch>.modernizar.json), deshalb wird es immer so gezeigt, wie es ist.
+mensaje.sin-titulo	Buch ohne Titel
+mensaje.sin-autor	unbekannter Autor
+mensaje.web.titulo	Chat mit Büchern
+mensaje.web.sub	Frag ein Buch. Es antwortet mit seinen eigenen Textstellen.
+mensaje.web.libro	Buch
+mensaje.web.estilo-original	Den Text so zeigen, wie ihn der Autor geschrieben hat
+mensaje.web.usar-ia	Antwort mit KI (Claude) formulieren
+mensaje.web.ia-nota	Wenn aktiv, werden deine Frage, die letzten Runden und die gefundenen Stellen an die Anthropic-API gesendet (nicht das ganze Buch).
+mensaje.web.ia-no	Nicht verfügbar.
+mensaje.web.pregunta	Deine Frage
+mensaje.web.ejemplo	Schreibe deine Frage zum Buch
+mensaje.web.preguntar	Fragen
+mensaje.web.buscando	Suche…
+mensaje.web.saludo	Hallo. Du sprichst mit „{titulo}“. Frag mich, was du willst: Ich antworte mit Stellen aus dem Buch.
+mensaje.web.pasajes	Verwendete Stellen ({n})
+mensaje.web.coleccion	Sammlung mit {n} Büchern
+mensaje.web.ilegible	konnte nicht gelesen werden: {motivo}
+mensaje.web.sin-libros	Keine Bücher: Lege eine .txt oder .epub in ejemplos/ oder mis-libros/ (oder einen Ordner mit mehreren Büchern).
+mensaje.web.error	Etwas ist schiefgelaufen.
+mensaje.web.error-carga	Die Bücher konnten nicht geladen werden.
+mensaje.web.etiqueta.reglas	Antwort nach Regeln
+mensaje.web.etiqueta.busqueda	Stellen aus dem Buch, ohne KI
+mensaje.web.etiqueta.ia	Mit KI aus Stellen des Buchs formuliert
+mensaje.error.libro	Dieses Buch ist nicht verfügbar.
+mensaje.error.larga	Die Frage ist zu lang (höchstens {max} Zeichen).
+mensaje.error.ia	Der KI-Modus ist nicht verfügbar. {motivo}
+mensaje.error.ilegible	Dieses Buch konnte nicht gelesen werden: {motivo}
+mensaje.error.sin-texto	Dieses Buch enthält keinen lesbaren Text.
+mensaje.cli.cabecera	„{titulo}“, {autor} — {n} Textstellen ({idioma}).
+mensaje.cli.cabecera-coleccion	„{titulo}“, {autor} — {libros} Bücher, {n} Textstellen ({idioma}).
+mensaje.cli.ia	KI-Modus: Deine Frage, die letzten Runden und die gefundenen Stellen werden an die Anthropic-API gesendet, nicht das ganze Buch.
+mensaje.cli.estilo	Stil {estilo}: /original zeigt den Text, wie er im Buch steht, und /moderno erzählt ihn in heutiger Sprache.
+mensaje.cli.escribe	Schreibe deine Frage (oder „salir“).

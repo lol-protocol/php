@@ -1,0 +1,20 @@
+# Grupos de sinónimos del inglés para ampliar las preguntas. Una línea por grupo, palabras separadas por comas.
+# Las palabras pasan por la misma normalización que el texto (singular o plural, con o sin marcas).
+# Para un libro concreto, pon un «<nombre-del-libro>.sinonimos.tsv» junto al .txt: se suma al de su idioma.
+letter, message, note, missive
+harbour, harbor, port, quay, wharf, dock, pier
+rain, shower, downpour, drizzle, storm
+clock, watch, timepiece
+sister, brother, sibling
+ill, sick, unwell, illness, disease
+journey, trip, voyage, travel, crossing
+house, home, dwelling
+father, dad
+mother, mum, mom
+child, kid, boy, girl
+old, elderly, aged
+fear, dread, fright, terror
+sadness, sorrow, grief, melancholy
+joy, happiness, delight
+death, decease
+money, cash, coins

@@ -207,8 +207,20 @@
 
   // ------------------------------------------------------------ lectura
 
+  /** Lee una SoundFont. Lanza un Error con un mensaje claro si el archivo no lo es, está incompleto o está dañado. */
   function leer(datos) {
     const b = aBytes(datos);
+    try {
+      return leerBytes(b);
+    } catch (e) {
+      // un archivo dañado puede hacer que el lector se salga de sus límites: se dice como lo que es
+      if (e instanceof RangeError || e instanceof TypeError) throw new Error('La SoundFont está dañada o incompleta', { cause: e });
+      throw e;
+    }
+  }
+
+  function leerBytes(b) {
+    if (b.length < 12) throw new Error('No es una SoundFont (el archivo es demasiado corto)');
     const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
     if (id4(b, 0) !== 'RIFF' || id4(b, 8) !== 'sfbk') throw new Error('No es una SoundFont (falta RIFF sfbk)');
     const trozos = {};
@@ -222,10 +234,12 @@
       if (id === 'LIST') {
         const tipo = id4(b, pos + 8);
         let p = pos + 12;
-        const finLista = pos + 8 + largo;
+        const finLista = Math.min(b.length, pos + 8 + largo);
         while (p + 8 <= finLista) {
           const sid = id4(b, p);
           const sl = dv.getUint32(p + 4, true);
+          // un bloque que dice medir más de lo que queda del archivo: la descarga se cortó o el archivo está dañado
+          if (p + 8 + sl > b.length) throw new Error('La SoundFont está incompleta o dañada: el bloque «' + sid + '» pasa del final del archivo (¿una descarga cortada?)');
           if (tipo === 'INFO') {
             if (sid === 'ifil' && sl >= 4) info.version = dv.getUint16(p + 8, true);
             if (sid === 'INAM') info.nombre = nombre20Largo(b, p + 8, sl);
@@ -391,8 +405,14 @@
     return sf.presets.get(banco + ':' + programa) || (banco === 128 ? sf.presets.get('128:0') : null) || sf.presets.get('0:' + programa) || sf.presets.get('0:0') || sf.presets.values().next().value || null;
   }
 
+  function acotar(x, lo, hi) {
+    return x < lo ? lo : x > hi ? hi : x;
+  }
+
+  // Los tiempos de la norma van de -12000 a 8000 cents (de nada a unos 100 s): un archivo dañado puede
+  // traer valores absurdos (2^27 segundos de ataque) y hay que acotarlos.
   function seg(tc) {
-    return tc <= -12000 ? 0 : Math.pow(2, tc / 1200);
+    return tc <= -12000 ? 0 : Math.pow(2, Math.min(tc, 8000) / 1200);
   }
 
   function hzLfo(cents) {
@@ -421,6 +441,17 @@
       if (!sobreescribeVelocidad(r.mods, G.initialFilterFc) && !sobreescribeVelocidad(r.modsPreset, G.initialFilterFc)) {
         g[G.initialFilterFc] -= 2400 * (1 - vel / 127);
       }
+      // valores dentro de lo que la norma permite (un archivo dañado puede traer cualquier cosa, y una
+      // afinación de -2^15 semitonos da una razón de reproducción de 0 y una duración infinita)
+      g[G.coarseTune] = acotar(g[G.coarseTune], -120, 120);
+      g[G.fineTune] = acotar(g[G.fineTune], -99, 99);
+      g[G.scaleTuning] = acotar(g[G.scaleTuning], 0, 1200);
+      g[G.initialAttenuation] = acotar(g[G.initialAttenuation], 0, 1440);
+      g[G.initialFilterFc] = acotar(g[G.initialFilterFc], 1500, 13500);
+      g[G.initialFilterQ] = acotar(g[G.initialFilterQ], 0, 960);
+      g[G.pan] = acotar(g[G.pan], -500, 500);
+      for (const op of [G.modLfoToPitch, G.vibLfoToPitch, G.modEnvToPitch, G.modLfoToFilterFc, G.modEnvToFilterFc]) g[op] = acotar(g[op], -12000, 12000);
+      g[G.modLfoToVolume] = acotar(g[G.modLfoToVolume], -960, 960);
       const comprimida = (m.tipo & MUESTRA_OGG) !== 0;
       const raizNota = g[G.overridingRootKey] >= 0 ? g[G.overridingRootKey] : m.tono === 255 ? 60 : m.tono;
       let inicio;
@@ -441,7 +472,7 @@
         loopFin = m.loopFin + g[G.endloopAddrsOffset] + 32768 * g[G.endloopAddrsCoarseOffset];
       }
       const teclaEfectiva = g[G.keynum] >= 0 ? g[G.keynum] : nota;
-      const cents = (teclaEfectiva - raizNota) * g[G.scaleTuning] + g[G.coarseTune] * 100 + g[G.fineTune] + m.correccion;
+      const cents = acotar((teclaEfectiva - raizNota) * g[G.scaleTuning] + g[G.coarseTune] * 100 + g[G.fineTune] + m.correccion, -14400, 14400);
       const decaimiento = g[G.decayVolEnv] + (60 - teclaEfectiva) * g[G.keynumToVolEnvDecay];
       const sostenido = g[G.holdVolEnv] + (60 - teclaEfectiva) * g[G.keynumToVolEnvHold];
       const sustainCb = Math.max(0, Math.min(1440, g[G.sustainVolEnv]));

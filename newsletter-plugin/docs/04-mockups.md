@@ -68,7 +68,7 @@ TU FAMILIA
 [ Ver novedades en Conce ]
 
 Recibes este resumen cada [INTERVALO] días, según tu actividad.
-Desuscribirme · Preferencias de frecuencia
+Desuscribirme · Preferencias
 ```
 
 ---

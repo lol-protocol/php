@@ -61,7 +61,8 @@ final class ExclusionTest extends TestCase
 
         self::assertSame(Estado::Rechazada, $e->estado());
         self::assertFalse($e->estaActiva());
-        self::assertSame('La prueba no corresponde al solicitante.', $e->prueba());
+        self::assertSame('La prueba no corresponde al solicitante.', $e->razon());
+        self::assertNull($e->prueba(), 'La razón de un rechazo no es una prueba.');
     }
 
     public function testRevocarSoloDesdeActiva(): void
@@ -235,5 +236,57 @@ final class ExclusionTest extends TestCase
             ->rechazar("No coincide.\nSe pidió otra prueba.", $this->t0);
 
         self::assertSame(Estado::Rechazada, $e->estado());
+    }
+
+    /** @dataProvider combinacionesIncoherentes */
+    public function testDesdeRechazaUnEstadoQueNoTieneLoQueLeCorresponde(string $estado, ?string $prueba, ?string $razon): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        Exclusion::desde('s-9', 'p-9', 'persona', 'otro', $prueba, $estado, $this->t0, $this->t0, $razon);
+    }
+
+    /** @return iterable<string, array{string, ?string, ?string}> */
+    public static function combinacionesIncoherentes(): iterable
+    {
+        yield 'pendiente con prueba' => ['pendiente', 'una prueba', null];
+        yield 'pendiente con razón' => ['pendiente', null, 'una razón'];
+        yield 'activa sin prueba' => ['activa', null, null];
+        yield 'activa con razón' => ['activa', 'una prueba', 'una razón'];
+        yield 'revocada sin prueba' => ['revocada', null, null];
+        yield 'revocada con razón' => ['revocada', 'una prueba', 'una razón'];
+        yield 'rechazada sin razón' => ['rechazada', null, null];
+        yield 'rechazada con prueba' => ['rechazada', 'una prueba', null];
+        yield 'rechazada con prueba y razón' => ['rechazada', 'una prueba', 'una razón'];
+    }
+
+    /** @dataProvider combinacionesCoherentes */
+    public function testDesdeAceptaCadaEstadoConLoQueLeCorresponde(string $estado, ?string $prueba, ?string $razon): void
+    {
+        $e = Exclusion::desde('s-9', 'p-9', 'persona', 'otro', $prueba, $estado, $this->t0, $this->t0, $razon);
+
+        self::assertSame($estado, $e->estado()->value);
+        self::assertSame($prueba, $e->prueba());
+        self::assertSame($razon, $e->razon());
+    }
+
+    /** @return iterable<string, array{string, ?string, ?string}> */
+    public static function combinacionesCoherentes(): iterable
+    {
+        yield 'pendiente' => ['pendiente', null, null];
+        yield 'activa' => ['activa', 'una prueba', null];
+        yield 'revocada' => ['revocada', 'una prueba', null];
+        yield 'rechazada' => ['rechazada', null, 'una razón'];
+    }
+
+    public function testCadaTransicionDejaElEstadoCoherente(): void
+    {
+        $activa = $this->pendiente()->verificar('Cédula.', $this->t0);
+        $revocada = $activa->revocar($this->t0->modify('+1 day'));
+        $rechazada = $this->pendiente()->rechazar('No corresponde.', $this->t0);
+
+        self::assertSame(['Cédula.', null], [$activa->prueba(), $activa->razon()]);
+        self::assertSame(['Cédula.', null], [$revocada->prueba(), $revocada->razon()], 'Revocar conserva la prueba.');
+        self::assertSame([null, 'No corresponde.'], [$rechazada->prueba(), $rechazada->razon()]);
+        self::assertSame([null, null], [$this->pendiente()->prueba(), $this->pendiente()->razon()]);
     }
 }

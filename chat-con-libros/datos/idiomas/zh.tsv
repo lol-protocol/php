@@ -1,0 +1,90 @@
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+#   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
+#   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
+#   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
+#   sufijos         terminaciones que se quitan después, de la más larga a la más corta, si queda una raíz de
+#                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
+#   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
+#   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
+#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
+codigo	zh
+nombre	中文
+escritura	cjk
+vacias	的|了|是|在|和|与|及|也|都|就|很|把|被|对|从|向|给|让|吗|呢|吧|啊|么|什|谁|哪|怎|样|为|这|那|个|他|她|它|我|你|们|不|有
+etiqueta.titulo	标题|书名|題目|標題
+etiqueta.autor	作者
+etiqueta.idioma	语言|語言
+etiqueta.capitulo	chapter
+capitulo-regex	^第[0-9零〇一二三四五六七八九十百千两兩]+[章节節回幕]
+intencion.saludo.inicio	你好|您好|嗨|哈喽|早上好|晚上好
+intencion.ayuda.contiene	帮助|怎么用|可以问什么|能问什么
+intencion.autor.contiene	谁写|谁是作者|作者是谁|作者是|谁的作品|誰寫|作者是誰
+intencion.titulo.contiene	书名|书叫什么|叫什么名字|标题是什么|書名
+intencion.resumen.inicio	讲什么|讲的什么|讲了什么|主要内容|概述|摘要|总结
+intencion.resumen.contiene	这本书讲|这本书是关于|这本书写的是
+mensaje.vacia	请写一个关于这本书的问题。
+mensaje.saludo	你好。我是《{titulo}》（作者：{autor}）的助手。请问关于这本书的问题：我会引用书中的段落来回答。
+mensaje.ayuda	我会引用书中的段落来回答。你可以问一个主题、一个人物或一件物品（例如“钟发生了什么？”），也可以要“摘要”、问“谁写的”或“书名是什么”。如果书中没有提到，我会如实告诉你。
+mensaje.autor	《{titulo}》的作者是{autor}。
+mensaje.titulo	这本书叫《{titulo}》。
+mensaje.resumen	《{titulo}》（作者：{autor}）主要讲：{temas}。{inicio}
+mensaje.resumen.sin-temas	没有特别突出的内容
+mensaje.resumen.inicio	开头是这样的：“{texto}”
+mensaje.no-encuentro	我在《{titulo}》里找不到这个。请换几个词，或问问书里的某个主题。
+mensaje.cita.cabecera	书中是这样说的：
+mensaje.separador	、
+mensaje.y	和
+mensaje.varios-autores	多位作者
+mensaje.coleccion.titulo	这个合集叫《{titulo}》，包括：{obras}。
+mensaje.coleccion.resumen	《{titulo}》（作者：{autor}）合集共 {n} 本书：{obras}。出现最多的是：{temas}。
+mensaje.comillas	《{texto}》
+intencion.por-que.contiene	为什么|为何
+intencion.quien.contiene	谁
+intencion.donde.contiene	哪里|在哪|哪儿
+mensaje.presentacion.por-que	原因见{donde}：
+mensaje.presentacion.quien	这在{donde}中提到：
+mensaje.presentacion.donde	地点出现在{donde}：
+mensaje.presentacion.defecto	据{donde}：
+mensaje.tambien	另见：
+mensaje.texto-original	原文：
+mensaje.estilo.original	原文风格：我按书中的原样显示文字。输入 /moderno 可改用现代语言。
+mensaje.estilo.moderno	现代风格：我用现代语言转述，原文放在下面。输入 /original 可按书中的原样显示。
+mensaje.estilo.no-disponible	这本书没有现代化对照表（<书名>.modernizar.json），所以总是按原样显示。
+mensaje.sin-titulo	无题的书
+mensaje.sin-autor	作者不详
+mensaje.web.titulo	与书对话
+mensaje.web.sub	向一本书提问，它会用自己的段落回答。
+mensaje.web.libro	书
+mensaje.web.estilo-original	按作者原文显示
+mensaje.web.usar-ia	用 AI（Claude）撰写回答
+mensaje.web.ia-nota	启用后，你的问题、最近几轮对话和找到的段落会发送到 Anthropic 的 API（不是整本书）。
+mensaje.web.ia-no	不可用。
+mensaje.web.pregunta	你的问题
+mensaje.web.ejemplo	输入你关于这本书的问题
+mensaje.web.preguntar	提问
+mensaje.web.buscando	正在搜索……
+mensaje.web.saludo	你好。你正在与《{titulo}》对话。随便问关于这本书的问题：我会用书中的段落回答。
+mensaje.web.pasajes	引用的段落（{n}）
+mensaje.web.coleccion	{n} 本书的合集
+mensaje.web.ilegible	无法读取：{motivo}
+mensaje.web.sin-libros	没有书：请把 .txt 或 .epub 放进 ejemplos/ 或 mis-libros/（或放入含多本书的文件夹）。
+mensaje.web.error	出了点问题。
+mensaje.web.error-carga	无法加载书籍。
+mensaje.web.etiqueta.reglas	规则回答
+mensaje.web.etiqueta.busqueda	书中的段落（未使用 AI）
+mensaje.web.etiqueta.ia	由 AI 根据书中段落撰写
+mensaje.error.libro	这本书不可用。
+mensaje.error.larga	问题太长（最多 {max} 个字符）。
+mensaje.error.ia	AI 模式不可用。{motivo}
+mensaje.error.ilegible	无法读取这本书：{motivo}
+mensaje.error.sin-texto	这本书没有可读的文字。
+mensaje.cli.cabecera	《{titulo}》，{autor} — {n} 段（{idioma}）。
+mensaje.cli.cabecera-coleccion	《{titulo}》，{autor} — {libros} 本书，{n} 段（{idioma}）。
+mensaje.cli.ia	AI 模式：你的问题、最近几轮对话和找到的段落会发送到 Anthropic 的 API，而不是整本书。
+mensaje.cli.estilo	{estilo}风格：/original 按书中原样显示，/moderno 用现代语言讲述。
+mensaje.cli.escribe	输入你的问题（或 “salir”）。

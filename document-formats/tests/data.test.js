@@ -284,3 +284,13 @@ test('format catalogs have positive numeric dimensions', () => {
         });
     }
 });
+
+test('parseCSV ignora las líneas en blanco, como el importador de PHP', () => {
+    // Una línea en blanco no es un registro: sin esto saldría un formato con todos los campos vacíos.
+    const esperado = [{ a: '1', b: '2' }, { a: '3', b: '4' }];
+    assert.deepEqual(parseCSV('a,b\n1,2\n\n3,4\n'), esperado);
+    assert.deepEqual(parseCSV('a,b\r\n1,2\r\n\r\n3,4\r\n'), esperado);
+    assert.deepEqual(parseCSV('a,b\n1,2\n   \n3,4'), esperado);
+    // Una línea en blanco dentro de comillas sí es parte del campo.
+    assert.deepEqual(parseCSV('a,b\n"x\n\ny",2'), [{ a: 'x\n\ny', b: '2' }]);
+});

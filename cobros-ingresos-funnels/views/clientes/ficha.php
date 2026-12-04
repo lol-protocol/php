@@ -38,6 +38,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
     <p class="acciones-ficha">
         <a href="?page=boleta-nueva&amp;cliente_id=<?= (int) $cliente['id'] ?>">+ Nueva boleta</a>
         <a href="?page=pago-nuevo&amp;cliente_id=<?= (int) $cliente['id'] ?>">+ Registrar pago</a>
+        <a href="?page=cliente-rango&amp;id=<?= (int) $cliente['id'] ?>">Corregir rango de edad</a>
         <a href="?page=cliente-anonimizar&amp;id=<?= (int) $cliente['id'] ?>">Anonimizar cliente</a>
     </p>
 <?php endif; ?>
@@ -50,7 +51,8 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
         <div class="campo"><span class="label">Ciudad</span><span class="valor"><?= e($cliente['ciudad']) ?></span></div>
         <div class="campo"><span class="label">Idioma</span><span class="valor"><?= e($cliente['idioma']) ?></span></div>
         <div class="campo"><span class="label">Género</span><span class="valor"><?= e($cliente['genero']) ?></span></div>
-        <div class="campo"><span class="label">Rango de edad (al alta)</span><span class="valor"><?= e($cliente['rango_de_edad']) ?></span></div>
+        <?php $rangoAl = new DateTimeImmutable($cliente['rango_de_edad_al']); ?>
+        <div class="campo"><span class="label">Rango de edad (calculado el <?= e($rangoAl->format('Y-m-d')) ?>)</span><span class="valor"><?= e($cliente['rango_de_edad']) ?><?php if ($rangoAl < new DateTimeImmutable('-1 year')): ?> <span class="subtitulo">(de hace más de un año: puede haber cambiado)</span><?php endif; ?></span></div>
         <div class="campo"><span class="label">Segmento</span><span class="valor"><?= e($cliente['segmento']) ?></span></div>
         <div class="campo"><span class="label">Cliente desde</span><span class="valor"><?= e($cliente['fecha_alta']) ?></span></div>
         <div class="campo"><span class="label">Moneda</span><span class="valor"><?= e($cliente['moneda_codigo']) ?> (<?= e($cliente['moneda_simbolo']) ?>)</span></div>

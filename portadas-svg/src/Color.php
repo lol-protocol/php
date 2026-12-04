@@ -9,7 +9,7 @@ final class Color
 {
     public static function valido(string $hex): bool
     {
-        return preg_match('/^#[0-9a-f]{6}$/i', $hex) === 1;
+        return preg_match('/^#[0-9a-f]{6}$/iD', $hex) === 1;
     }
 
     /** @return array{0: int, 1: int, 2: int} */

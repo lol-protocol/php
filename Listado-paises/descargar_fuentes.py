@@ -91,11 +91,17 @@ FIJAS = {
 }
 
 
+# Se identifica en vez de usar el agente de urllib, que algunos sitios (Our World in Data, desde los
+# servidores de la CI) rechazan con 403.
+CLIENTE = "listado-paises-descargar-fuentes (+https://github.com/lol-protocol/php)"
+
+
 def bajar(url, ruta, intentos=4):
     ruta.parent.mkdir(parents=True, exist_ok=True)
     for intento in range(intentos):
         try:
-            with urllib.request.urlopen(url, timeout=120) as respuesta:
+            pedido = urllib.request.Request(url, headers={"User-Agent": CLIENTE})
+            with urllib.request.urlopen(pedido, timeout=120) as respuesta:
                 ruta.write_bytes(respuesta.read())
             return
         except OSError as error:

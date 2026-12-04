@@ -29,6 +29,17 @@ Registradas también en docs/00-inconsistencias.md.
 23. **Estado por destinatario** (26-nov-2026): `sensitive_event` guarda `estado_titular` y `estado_afectada` en la misma fila.
 24. **Servidor del PostgreSQL del plugin** (26-nov-2026): corre en el VPS del host de cada plataforma, junto al cron, y comparte su país.
 25. **Fechas del Gantt de implementación** (26-nov-2026): se dejan como referencia orientativa, con la nota de que el arranque no tiene fecha firme (docs/gantt/conce-implementacion.md).
+26. **Campo en el evento** (2-dic-2026): `EventoSensible` suma `campo`, el identificador del campo que cambió, sin su valor. Los identificadores son una propuesta (docs/02).
+27. **Rebote definitivo** (2-dic-2026): la suscripción pasa a `correo_invalido` y no recibe envíos hasta que la persona corrija su correo y vuelva a confirmar el alta con doble confirmación (confirmado el 2-dic-2026).
+28. **Reintentos del aviso sensible** (2-dic-2026): máximo 3 intentos, como el correo; al tercer fallo el estado del destinatario queda `error`.
+29. **Correo existente y proveedor** (2-dic-2026): `MailSender` del host sigue siendo la superficie y envía por el proveedor externo.
+30. **Identificador de ventana** (2-dic-2026): `ventana_id` es la fecha UTC de inicio de la ventana en Conce y el mes en POS.
+31. **Token de los enlaces** (2-dic-2026): los enlaces de baja y de Preferencias caducan a los 30 días, ambos.
+32. **Umbral M** (2-dic-2026): M = 40 títulos como valor inicial del perfil coleccionista, a calibrar.
+33. **Identificadores de `campo`** (3-dic-2026): `nombre_legal`, `fecha_nacimiento`, `fecha_defuncion`, `filiacion`, `adopcion`, `notas_biograficas` y `marcado_sensible`. Conce puede ajustarlos al validar el contrato.
+34. **Plazo de `preferencias_aviso`** (3-dic-2026): mientras exista la cuenta.
+35. **Enlace caducado** (3-dic-2026): lleva a una página donde se pide uno nuevo con el correo; la respuesta es la misma exista o no el correo.
+36. **Token de los enlaces** (3-dic-2026): aleatorio de 32 bytes; la base guarda su hash y su caducidad (`tokens_enlace`, propuesta).
 
 ## Decisiones pendientes
 
@@ -60,11 +71,11 @@ Marcados como **[SUPUESTO]** en los documentos:
 - Umbrales de perfil: valores iniciales (decisión 5).
 - Interés legítimo como base del aviso sensible, con la ponderación por documentar (decisión 12).
 - Plazos de conservación decididos (decisión 15), sin cotejar con el texto oficial.
-- Umbral de colección para el perfil coleccionista (M a definir).
-- Reintentos de correo: máximo 3.
+- Umbral de colección del perfil coleccionista: M = 40 como valor inicial (decisión 32).
+- Reintentos de correo y de avisos sensibles: máximo 3.
 - Envío POS el día 15 a las 09:00 hora de Santiago, sin fecha firme para el primer envío.
 - Casos típicos de los diagramas Gantt (docs/gantt/), ilustrativos.
-- Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas.
+- Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas. También lo es la tabla `tokens_enlace` y su plazo (docs/02, docs/01 §10).
 
 ## Estado de madurez
 

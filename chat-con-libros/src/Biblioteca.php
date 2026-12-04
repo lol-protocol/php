@@ -10,7 +10,7 @@ namespace ChatLibros;
  * El id de un libro es su ruta relativa a la raíz del proyecto («ejemplos/muestra.txt»,
  * «mis-libros/Elena Varela»). La web solo acepta ids de esta lista, nunca una ruta del cliente.
  *
- * Sinónimos: los generales (datos/sinonimos.tsv) más, si existen, los del libro
+ * Sinónimos: los de su idioma (datos/sinonimos/<código>.tsv) más, si existen, los del libro
  * («<libro>.sinonimos.tsv» junto al archivo) o los de la colección («sinonimos.tsv» dentro de su carpeta).
  */
 final class Biblioteca
@@ -33,16 +33,9 @@ final class Biblioteca
     {
         $ids = [];
         foreach ($this->carpetas as $carpeta) {
-            if (!is_dir($this->raiz . '/' . $carpeta)) {
-                continue; // p. ej. mis-libros/, que no existe hasta que pones algo ahí
-            }
-            $entradas = self::ordenar(scandir($this->raiz . '/' . $carpeta) ?: []);
             $archivos = $colecciones = [];
-            foreach ($entradas as $entrada) {
-                $ruta = $this->raiz . '/' . $carpeta . '/' . $entrada;
-                if ($entrada === '' || $entrada[0] === '.') {
-                    continue;
-                }
+            foreach (self::entradasDe($this->ruta($carpeta)) as $entrada) {
+                $ruta = $this->ruta($carpeta . '/' . $entrada);
                 if (is_file($ruta) && self::esLibro($entrada)) {
                     $archivos[] = $carpeta . '/' . $entrada;
                 } elseif (is_dir($ruta) && self::librosDe($ruta) !== []) {
@@ -56,12 +49,22 @@ final class Biblioteca
 
     public function cargar(string $id): Libro
     {
-        return self::cargarRuta($this->raiz . '/' . $id);
+        return self::cargarRuta($this->ruta($id));
     }
 
-    public function sinonimos(string $id): Sinonimos
+    private function ruta(string $id): string
     {
-        return self::sinonimosDeRuta($this->raiz, $this->raiz . '/' . $id);
+        return $this->raiz . '/' . $id;
+    }
+
+    public function modernizador(string $id): ?Modernizador
+    {
+        return self::modernizadorDeRuta($this->ruta($id));
+    }
+
+    public function sinonimos(string $id, Libro $libro): Sinonimos
+    {
+        return self::sinonimosDeRuta($this->raiz, $this->ruta($id), $libro);
     }
 
     /**
@@ -83,26 +86,59 @@ final class Biblioteca
         return Libro::coleccion(Libro::nombreLegible(basename(rtrim($ruta, '/')), 'Colección'), $libros);
     }
 
-    /** Los sinónimos generales de $raiz/datos/ y los del libro o de la colección en $ruta. */
-    public static function sinonimosDeRuta(string $raiz, string $ruta): Sinonimos
+    /** Los sinónimos del idioma del libro (de $raiz/datos/sinonimos/) y los del libro o de la colección en $ruta. */
+    public static function sinonimosDeRuta(string $raiz, string $ruta, Libro $libro): Sinonimos
     {
         return Sinonimos::desdeArchivos([
-            $raiz . '/datos/sinonimos.tsv',
-            is_dir($ruta) ? rtrim($ruta, '/') . '/sinonimos.tsv' : (string) preg_replace('/\.(txt|epub)$/i', '', $ruta) . '.sinonimos.tsv',
-        ]);
+            "$raiz/datos/sinonimos/{$libro->idioma}.tsv",
+            self::junto($ruta, 'sinonimos.tsv'),
+        ], Idioma::cargar($libro->idioma));
+    }
+
+    /** La tabla de modernización del libro o de la colección en $ruta (<libro>.modernizar.json), si la tiene. */
+    public static function modernizadorDeRuta(string $ruta): ?Modernizador
+    {
+        return Modernizador::paraRuta($ruta);
+    }
+
+    /**
+     * Donde se guarda un archivo de datos de un libro o de una colección: «<libro>.<nombre>» junto al libro (sin su
+     * extensión) o «<nombre>» dentro de la carpeta de la colección. No comprueba que exista.
+     */
+    public static function junto(string $ruta, string $nombre): string
+    {
+        return is_dir($ruta)
+            ? rtrim($ruta, '/') . '/' . $nombre
+            : (string) preg_replace('/\.(txt|epub)$/i', '', $ruta) . '.' . $nombre;
     }
 
     /** @return list<string> las rutas de los libros de una carpeta, en orden alfabético */
     public static function librosDe(string $carpeta): array
     {
         $libros = [];
-        $entradas = self::ordenar(scandir($carpeta) ?: []);
-        foreach ($entradas as $entrada) {
-            if ($entrada !== '' && $entrada[0] !== '.' && self::esLibro($entrada) && is_file($carpeta . '/' . $entrada)) {
+        foreach (self::entradasDe($carpeta) as $entrada) {
+            if (self::esLibro($entrada) && is_file($carpeta . '/' . $entrada)) {
                 $libros[] = rtrim($carpeta, '/') . '/' . $entrada;
             }
         }
         return $libros;
+    }
+
+    /**
+     * Los nombres de una carpeta sin los ocultos, en orden alfabético; vacío si la carpeta no existe (p. ej.
+     * mis-libros/, que no existe hasta que pones algo ahí).
+     *
+     * @return list<string>
+     */
+    private static function entradasDe(string $carpeta): array
+    {
+        if (!is_dir($carpeta)) {
+            return [];
+        }
+        return array_values(array_filter(
+            self::ordenar(scandir($carpeta) ?: []),
+            static fn (string $nombre): bool => $nombre !== '' && $nombre[0] !== '.',
+        ));
     }
 
     /**

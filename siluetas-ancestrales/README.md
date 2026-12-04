@@ -8,10 +8,10 @@ Trae un **catálogo grande de ropa** organizado por región, época, sexo y clas
 
 | | |
 |---|---|
-| Atuendos completos | 539, por región, época, sexo y clase social, **de la Antigüedad a 1985**: mundo antiguo, Europa medieval, moderna y del siglo XX, pueblos de todos los continentes y, para genealogía, la ropa de abuelos y bisabuelos (Chile, Latinoamérica, Estados Unidos y Europa de 1850 a 1980: jeans, overoles, ternos, vestidos de cada década, uniformes, oficios, novias y luto) |
+| Atuendos completos | 561, por región, época, sexo y clase social, **de la Antigüedad a 1985**: mundo antiguo, Europa medieval, moderna y del siglo XX, pueblos de todos los continentes y, para genealogía, la ropa de abuelos y bisabuelos (Chile, Latinoamérica, Estados Unidos y Europa de 1850 a 1980: jeans, overoles, ternos, vestidos de cada década, uniformes, oficios, novias y luto) |
 | Prendas | 486 (túnicas, mantos, faldas, pantalones, chaquetas, calzado, joyas…) sobre 16 plantillas paramétricas con decenas de variantes (escotes, mangas, formas, bolsillos, capuchas, pieles…), cada una con su **catálogo de colores y la probabilidad de cada color** |
 | Tintes con nombre | 110, con época y costo aproximados (índigo, cochinilla, púrpura de Tiro, denim, anilinas…) y 70 perfiles de color reutilizables |
-| Etnias y culturas | 129, con los que se estiman región, atuendo, piel, cabello, peinado, barba, complexión y estatura |
+| Etnias y culturas | 137, con los que se estiman región, atuendo, piel, cabello, peinado, barba, complexión y estatura |
 | Pieles, cabellos | 12 tonos de piel y 13 de cabello |
 | Peinados, barbas, tocados | 26, 8 y 44 |
 | Patrones de tela | 19 (rayas, tartán, grecas, escalonado, rombos, escamas, diseños geométricos amazónicos…) |
@@ -168,18 +168,18 @@ Al dibujar, `renderizar` también revisa cada prenda contra `src/tipos-de-ropa.j
 
 ## Cómo está hecho
 
-- `src/cuerpo.js`: proporciones por edad, sexo y complexión; el cuerpo se dibuja con curvas suaves a partir de puntos de referencia (hombro, cintura, cadera, rodilla…).
-- `src/cabeza.js`: cabeza, orejas, peinados, barbas y tocados, dibujados en unidades de la cabeza.
+- `src/cuerpo.js` (con `src/cuerpo-pose.js`, `src/cuerpo-miembros.js` y `src/cuerpo-manos.js`; `cuerpo.js` los reexporta): proporciones por edad, sexo y complexión; el cuerpo se dibuja con curvas suaves a partir de puntos de referencia (hombro, cintura, cadera, rodilla…).
+- `src/cabeza.js` (con `src/cabeza-peinados.js` y `src/cabeza-tocados.js`): cabeza, orejas, peinados, barbas y tocados, dibujados en unidades de la cabeza.
 - `src/prendas.js` y `src/prendas/`: las plantillas de prenda, una por archivo (`tunica.js`, `pantalon.js`…) con lo que comparten en `comun.js`; `prendas.js` las reúne en `PLANTILLAS`. Cada una se **ancla a las medidas del cuerpo**, así que la misma túnica sirve para un niño y para un anciano corpulento.
 - `src/datos/`: los datos. `prendas.js` (cada prenda es una plantilla con sus parámetros), `atuendos.js` (combinaciones por región y época, con su paleta de tintes), `colores.js` (tintes, pieles, cabellos).
 - `src/util.js` y `src/patrones.js`: el azar con semilla, el color (mezclas, tono, luminosidad), las curvas y los patrones de tela.
-- `src/generador.js`: elige atuendo, colores y rasgos; inventa ropa nueva; arma paletas.
+- `src/generador.js` (con `src/generador-catalogo.js`, `src/generador-color.js`, `src/generador-persona.js` y `src/generador-ropa.js`): elige atuendo, colores y rasgos; inventa ropa nueva; arma paletas.
 - `src/validacion.js` y `src/tipos-de-ropa.js`: comprueban las opciones y las prendas (qué parámetros lee cada plantilla y qué valores admite cada uno) y lanzan un error claro si algo no vale.
 - `src/espalda.js`: la vista de espalda (qué prendas y detalles se ven por detrás).
 - `src/familia.js`: el árbol de ascendencia (`generarFamilia`).
 - `src/cobertura.js`: el informe de cobertura por país (`bin/cobertura.js`).
 - `src/datos/` también trae `atuendos-*.js`, `prendas-*.js`, `etnias-*.js` (el catálogo en varios archivos por tema), `colores-prendas.js` (los perfiles de color de cada prenda) y `ayuda.js` (los ayudantes `A`, `E`, `P` y las paletas compartidas).
-- `src/svg.js`: capas, degradados, patrones y sombras. Cada forma se define una vez y se reutiliza con `<use>`; todos los `id` de una figura llevan un prefijo propio, así que se pueden poner varias figuras en una misma página sin que choquen. El SVG resultante no lleva scripts, imágenes ni enlaces externos.
+- `src/svg.js` (con `src/svg-ayudas.js`): capas, degradados, patrones y sombras. Cada forma se define una vez y se reutiliza con `<use>`; todos los `id` de una figura llevan un prefijo propio, así que se pueden poner varias figuras en una misma página sin que choquen. El SVG resultante no lleva scripts, imágenes ni enlaces externos.
 
 ### Catálogo de colores por prenda y probabilidad de cada color
 

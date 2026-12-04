@@ -67,6 +67,7 @@ final class RegistroEnMemoria implements RegistroExclusiones
             $exclusion->estado()->value,
             $actual->creadaEn(),
             $exclusion->cambiadaEn(),
+            $exclusion->razon(),
         );
     }
 }

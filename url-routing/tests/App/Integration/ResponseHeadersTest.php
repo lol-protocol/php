@@ -6,7 +6,6 @@ namespace Tests\App\Integration;
 
 use App\Repositories\Genealogy\EntregaRepository;
 use App\Support\Database;
-use App\Support\Migrator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\ServidorDePrueba;

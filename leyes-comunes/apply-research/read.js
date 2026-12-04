@@ -1,0 +1,41 @@
+// Reading a research file (code,field,value,conf,source) and grouping its facts by country.
+import { readFileSync } from "node:fs";
+
+export const RANK = { high: 3, medium: 2, low: 1 };
+const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
+const isUnknown = (value) => !value || /^unknown\b/i.test(value);
+const unmark = (value) => value.replace(/\s*\(unconfirmed\)\s*$/i, "");
+
+/** Parses `code,field,value,conf,source` (quoted values allowed) with `parse`, the csv-parse of the calling project. */
+export function readResearch(path, parse) {
+  return parse(readFileSync(path, "utf-8"), { columns: true, relax_column_count: true, skip_empty_lines: true, trim: true });
+}
+
+/** `CODE | name | region` lines, as an object keyed by code. */
+export function readBatch(path) {
+  const out = {};
+  for (const line of readFileSync(path, "utf-8").split("\n")) {
+    const [code, name, region] = line.split("|").map((x) => x.trim());
+    if (code && name) out[code] = { name, region };
+  }
+  return out;
+}
+
+/** Groups the facts of a research file by country: { facts: Map(field -> {value, conf, source}), nolaw }. */
+export function groupFacts(rows, { min = "low" } = {}) {
+  const places = new Map();
+  for (const r of rows) {
+    const place = places.get(r.code) ?? { code: r.code, facts: new Map(), nolaw: null };
+    places.set(r.code, place);
+    const conf = clean(r.conf).toLowerCase();
+    const value = clean(r.value);
+    if (r.field === "status") {
+      if (/^NOLAW/i.test(value)) place.nolaw = clean(value.replace(/^NOLAW:?\s*/i, ""));
+      continue;
+    }
+    if (isUnknown(value) || (RANK[conf] ?? 0) < RANK[min]) continue;
+    const before = place.facts.get(r.field);
+    if (!before || RANK[conf] > RANK[before.conf]) place.facts.set(r.field, { value: unmark(value), conf, source: clean(r.source) });
+  }
+  return places;
+}

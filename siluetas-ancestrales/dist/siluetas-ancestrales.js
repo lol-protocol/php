@@ -1522,30 +1522,30 @@ const NOTA = 'Representación genérica con prendas del catálogo; revisar con f
 const ATUENDOS_PUEBLOS = [
   A('sami-hombre', 'Sami con gákti (representación genérica)', 'artico', [1700, 1950], 'm', 'baja', 'tunica-corta-lana pantalon-recto cinturon-cuero botas-piel', { A: 'azul-ultramar azul-marino', B: 'rojo-cartamo', C: 'gualda', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: 'El gákti de verdad lleva bandas de colores y bordados que identifican la familia y la región; aquí solo hay una túnica azul con ribetes.' }),
   A('sami-mujer', 'Mujer sami con gákti (representación genérica)', 'artico', [1700, 1950], 'f', 'baja', 'vestido-sencillo-corto chal-lana cinturon-cuero botas-piel', { A: 'azul-ultramar azul-marino', B: 'rojo-cartamo', C: 'gualda', D: 'plata' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: 'El gákti de verdad lleva bandas de colores y bordados que identifican la familia y la región; aquí solo hay un vestido azul con ribetes.' }),
-  A('fines-hombre', 'Campesino finés', 'europa-campesina', [1800, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda umbra azul-plomo', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('fines-mujer', 'Campesina finlandesa', 'europa-campesina', [1800, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo rojo-granza lana-parda', B: BL, C: BL, D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('romani-hombre', 'Hombre romaní (representación genérica)', 'europa-campesina', [1800, 1950], 'm', 'baja', 'camisa-blanca chaleco-largo pantalon-recto panuelo-cuello botas-cuero', { A: 'lana-negra burdeos verde-botella', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'corto largo-ondulado', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: 'No existe un traje único romaní: son comunidades distintas entre sí y por país. Es una imagen genérica; revisarla con miembros de cada comunidad.' }),
-  A('romani-mujer', 'Mujer romaní (representación genérica)', 'europa-campesina', [1800, 1950], 'f', 'baja', 'blusa-campesina falda-volantes chal-corto collar-cuentas zapatos-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'oro' }, { peinados: 'largo-ondulado recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: 'No existe un traje único romaní: son comunidades distintas entre sí y por país. Es una imagen genérica; revisarla con miembros de cada comunidad.' }),
-  A('baltico-hombre', 'Campesino báltico', 'europa-campesina', [1800, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('baltico-mujer', 'Campesina báltica', 'europa-campesina', [1800, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-bordado chal-lana botas-cuero', { A: 'rojo-granza verde-musgo azul-plomo', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'corona-flores panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('fines-hombre', 'Campesino finés', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda umbra azul-plomo', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('fines-mujer', 'Campesina finlandesa', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo rojo-granza lana-parda', B: BL, C: BL, D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('romani-hombre', 'Hombre romaní (representación genérica)', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-blanca chaleco-largo pantalon-recto panuelo-cuello botas-cuero', { A: 'lana-negra burdeos verde-botella', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'corto largo-ondulado', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: 'No existe un traje único romaní: son comunidades distintas entre sí y por país. Es una imagen genérica; revisarla con miembros de cada comunidad.' }),
+  A('romani-mujer', 'Mujer romaní (representación genérica)', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-volantes chal-corto collar-cuentas zapatos-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'oro' }, { peinados: 'largo-ondulado recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: 'No existe un traje único romaní: son comunidades distintas entre sí y por país. Es una imagen genérica; revisarla con miembros de cada comunidad.' }),
+  A('baltico-hombre', 'Campesino báltico', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('baltico-mujer', 'Campesina báltica', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-bordado chal-lana botas-cuero', { A: 'rojo-granza verde-musgo azul-plomo', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'corona-flores panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
   A('afrikaner-hombre', 'Colono afrikáner', 'africa-este-sur', [1830, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-lana pantalon-recto cinturon-cuero botas-cuero', { A: 'kaki lana-parda umbra', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'barba-corta bigote ninguna', tocados: 'sombrero-ala-ancha', pieles: CLAROS, conf: 'baja', nota: NOTA }),
   A('afrikaner-mujer', 'Colona afrikáner', 'africa-este-sur', [1830, 1950], 'f', 'baja', 'vestido-sencillo delantal-blanco chal-lana zapatos-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: 'El tocado típico de la época (el kappie) no está en el catálogo; se usa un pañuelo.' }),
-  A('malayo-cabo-hombre', 'Hombre malayo del Cabo', 'africa-este-sur', [1800, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto zapatos-cuero', { A: 'azul-marino lana-parda verde-botella', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'fez', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: NOTA }),
-  A('malayo-cabo-mujer', 'Mujer malayo del Cabo', 'africa-este-sur', [1800, 1950], 'f', 'baja', 'blusa-campesina falda-larga chal-seda zapatos-cuero', { A: 'verde-esmeralda rojo-granza azul-ultramar', B: BL, C: 'rosa-antiguo', D: 'oro' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: NOTA }),
-  A('francocanadiense-hombre', 'Habitante rural francocanadiense', 'norteamerica-moderna', [1800, 1940], 'm', 'baja', 'camisa-cuadros chaqueta-corta pantalon-trabajo cinturon-cuero botas-trabajo', { A: 'rojo-granza lana-negra azul-plomo', B: 'lana-parda', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: 'No incluye la faja fléchée ni los trajes métis; es ropa rural genérica.' }),
-  A('francocanadiense-mujer', 'Habitante rural francocanadiense', 'norteamerica-moderna', [1800, 1940], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: 'Ropa rural genérica del Quebec.' }),
+  A('malayo-cabo-hombre', 'Hombre malayo del Cabo', 'africa-este-sur', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto zapatos-cuero', { A: 'azul-marino lana-parda verde-botella', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'fez', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: NOTA }),
+  A('malayo-cabo-mujer', 'Mujer malayo del Cabo', 'africa-este-sur', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga chal-seda zapatos-cuero', { A: 'verde-esmeralda rojo-granza azul-ultramar', B: BL, C: 'rosa-antiguo', D: 'oro' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela', conf: 'baja', nota: NOTA }),
+  A('francocanadiense-hombre', 'Habitante rural francocanadiense', 'norteamerica-moderna', [1700, 1940], 'm', 'baja', 'camisa-cuadros chaqueta-corta pantalon-trabajo cinturon-cuero botas-trabajo', { A: 'rojo-granza lana-negra azul-plomo', B: 'lana-parda', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: 'No incluye la faja fléchée ni los trajes métis; es ropa rural genérica.' }),
+  A('francocanadiense-mujer', 'Habitante rural francocanadiense', 'norteamerica-moderna', [1700, 1940], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana botas-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: 'Ropa rural genérica del Quebec.' }),
   A('isleno-hombre', 'Hombre criollo de las islas', 'latinoamerica-moderna', [1850, 1980], 'm', 'baja', 'guayabera pantalon-recto cinturon-fino zapatos-cuero', { A: 'blanco-lino crema beige', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto rizos', barbas: 'bigote ninguna', tocados: 'canotier ninguno', pieles: 'oliva canela bronce castana', conf: 'baja', nota: 'Agrupa islas muy distintas; es ropa cotidiana de clima cálido, no un traje de cada isla.' }),
   A('isleno-mujer', 'Mujer criolla de las islas', 'latinoamerica-moderna', [1850, 1980], 'f', 'baja', 'vestido-sencillo chal-seda sandalias-cuero', { A: 'azul-celeste verde-agua rosa-palido', B: BL, C: BL, D: 'oro' }, { peinados: 'corto recogido rizos', tocados: 'panuelo ninguno', pieles: 'oliva canela bronce castana', conf: 'baja', nota: 'Agrupa islas muy distintas; es ropa cotidiana de clima cálido, no un traje de cada isla.' }),
-  A('neerlandes-hombre', 'Campesino neerlandés', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto zuecos', { A: 'azul-plomo indigo lana-negra', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('neerlandesa-mujer', 'Campesina neerlandesa', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana zuecos', { A: 'indigo lana-negra rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('escandinavo-hombre', 'Campesino escandinavo', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-lana pantalon-recto polainas-lana botas-cuero', { A: 'lana-negra azul-marino lana-parda', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('escandinava-mujer', 'Campesina escandinava', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-bordado chal-lana botas-cuero', { A: 'azul-marino rojo-granza verde-botella', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('griego-moderno-hombre', 'Campesino griego con foustanella', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-blanca chaleco-corto foustanella calzas-largas botas-cuero', { A: 'azul-marino lana-negra burdeos', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'fez ninguno', pieles: 'clara-calida oliva-clara oliva', conf: 'baja', nota: 'La foustanella y el chaleco bordado variaron mucho por región; el calzado típico (tsarouchia) no está en el catálogo.' }),
-  A('griego-moderno-mujer', 'Campesina griega', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-bordado chal-lana zapatos-cuero', { A: 'azul-marino rojo-granza lana-negra', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva', conf: 'baja', nota: NOTA }),
-  A('polaco-hombre', 'Campesino polaco', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda azul-marino rojo-granza', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('polaca-mujer', 'Campesina polaca', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina corpino falda-volantes delantal-bordado botas-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo corona-flores ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('ingles-hombre', 'Campesino inglés', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-largo calzones-rodilla calzas-largas botas-cuero', { A: 'lana-parda umbra kaki', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
-  A('ingles-mujer', 'Campesina inglesa', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-volantes delantal-blanco chal-corto zapatos-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('neerlandes-hombre', 'Campesino neerlandés', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto zuecos', { A: 'azul-plomo indigo lana-negra', B: BL, C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('neerlandesa-mujer', 'Campesina neerlandesa', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco chal-lana zuecos', { A: 'indigo lana-negra rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('escandinavo-hombre', 'Campesino escandinavo', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-lana pantalon-recto polainas-lana botas-cuero', { A: 'lana-negra azul-marino lana-parda', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'gorro-lana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('escandinava-mujer', 'Campesina escandinava', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-bordado chal-lana botas-cuero', { A: 'azul-marino rojo-granza verde-botella', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('griego-moderno-hombre', 'Campesino griego con foustanella', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-blanca chaleco-corto foustanella calzas-largas botas-cuero', { A: 'azul-marino lana-negra burdeos', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'fez ninguno', pieles: 'clara-calida oliva-clara oliva', conf: 'baja', nota: 'La foustanella y el chaleco bordado variaron mucho por región; el calzado típico (tsarouchia) no está en el catálogo.' }),
+  A('griego-moderno-mujer', 'Campesina griega', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-bordado chal-lana zapatos-cuero', { A: 'azul-marino rojo-granza lana-negra', B: BL, C: 'rojo-granza', D: 'oro' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva', conf: 'baja', nota: NOTA }),
+  A('polaco-hombre', 'Campesino polaco', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-campesino pantalon-recto cinturon-cuero botas-cuero', { A: 'lana-parda azul-marino rojo-granza', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('polaca-mujer', 'Campesina polaca', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina corpino falda-volantes delantal-bordado botas-cuero', { A: 'rojo-granza azul-ultramar verde-hoja', B: BL, C: 'azafran', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo corona-flores ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('ingles-hombre', 'Campesino inglés', 'europa-campesina', [1700, 1950], 'm', 'baja', 'camisa-lino-larga chaleco-largo calzones-rodilla calzas-largas botas-cuero', { A: 'lana-parda umbra kaki', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorra-plana', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('ingles-mujer', 'Campesina inglesa', 'europa-campesina', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-volantes delantal-blanco chal-corto zapatos-cuero', { A: 'lana-parda verde-musgo azul-plomo', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
 ];
 
 Object.assign(__e, { ATUENDOS_PUEBLOS });
@@ -1591,6 +1591,63 @@ Object.assign(__e, { ATUENDOS_INFANTILES });
 return __e;
 })();
 
+__m['datos/atuendos-epocas'] = (() => {
+const __e = {};
+// Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,
+// criollos de las islas, filipinos): el siglo XVIII y el comienzo del XIX, para que la cobertura por país llegue a 1700.
+// Todos de confianza baja y con nota: son trajes genéricos con prendas del catálogo, sin fuente.
+
+const { A, BL, CLAROS } = __m['datos/ayuda'];
+
+const NOTA = 'Traje genérico del siglo XVIII con prendas del catálogo; revisar con fuentes antes de publicar.';
+
+const ATUENDOS_EPOCAS = [
+  A('bavaro-antiguo-hombre', 'Campesino bávaro del siglo XVIII', 'europa-campesina', [1700, 1810], 'm', 'baja', 'camisa-blanca chaleco-largo calzones-rodilla calzas-largas zapatos-hebilla', { A: 'lana-parda umbra verde-botella', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'tricornio sombrero-ala-ancha', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('bavara-antigua-mujer', 'Campesina bávara del siglo XVIII', 'europa-campesina', [1700, 1810], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-blanco zapatos-cuero', { A: 'rojo-granza azul-plomo verde-botella', B: BL, C: 'rojo-granza', D: 'plata' }, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('eeuu-colonial-hombre', 'Colono de las colonias norteamericanas', 'norteamerica-moderna', [1700, 1840], 'm', 'baja', 'camisa-blanca chaleco-largo casaca calzones-rodilla calzas-largas zapatos-hebilla', { A: 'lana-parda azul-plomo umbra', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto recogido', barbas: 'ninguna', tocados: 'tricornio sombrero-ala-ancha', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('eeuu-colonial-mujer', 'Colona de las colonias norteamericanas', 'norteamerica-moderna', [1700, 1840], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-blanco chal-corto zapatos-hebilla', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: BL, D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS, conf: 'baja', nota: NOTA }),
+  A('isleno-colonial-hombre', 'Hombre de las islas en la época colonial (ropa de trabajo)', 'latinoamerica-moderna', [1700, 1850], 'm', 'baja', 'camisa-lino-larga pantalon-recto descalzo', { A: 'crudo lana-clara algodon-crudo', B: BL, C: 'indigo', D: 'cobre' }, { peinados: 'corto', barbas: 'ninguna bigote', tocados: 'panuelo sombrero-ala-ancha', pieles: 'oliva canela bronce castana', conf: 'baja', nota: 'Ropa de trabajo sencilla del Caribe y del Atlántico colonial. La ropa variaba mucho con la condición de la persona (libre, esclavizada, de la élite), con la isla y con la época; aquí solo hay una imagen genérica.' }),
+  A('isleno-colonial-mujer', 'Mujer de las islas en la época colonial (ropa de trabajo)', 'latinoamerica-moderna', [1700, 1850], 'f', 'baja', 'blusa-campesina falda-larga chal-corto descalzo', { A: 'crudo lana-clara algodon-crudo', B: BL, C: 'indigo', D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'oliva canela bronce castana', conf: 'baja', nota: 'Ropa de trabajo sencilla del Caribe y del Atlántico colonial. La ropa variaba mucho con la condición de la persona (libre, esclavizada, de la élite), con la isla y con la época; aquí solo hay una imagen genérica.' }),
+  A('filipino-hombre-colonial', 'Filipino del siglo XVIII (ropa sencilla)', 'sudeste-regional', [1700, 1850], 'm', 'baja', 'camisa-lino-larga pantalon-pescador descalzo', { A: BL + ' marfil', B: BL, C: 'indigo', D: 'plata' }, { peinados: 'corto', barbas: 'ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'oliva canela bronce', conf: 'baja', nota: NOTA }),
+];
+
+Object.assign(__e, { ATUENDOS_EPOCAS });
+return __e;
+})();
+
+__m['datos/atuendos-cobertura'] = (() => {
+const __e = {};
+// Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al
+// periodo clásico. Todos de confianza baja y con nota: trajes genéricos con prendas del catálogo, sin fuente.
+
+const { A, BL, CLAROS } = __m['datos/ayuda'];
+
+const NOTA = 'Traje genérico de trabajo y de diario con prendas del catálogo; revisar con fuentes antes de publicar.';
+const OSCURA = 'castana ebano-claro ebano ebano-profundo';
+const dos = (id, nombre, region, sexo, prendas, colores, extra) => A(id, nombre, region, [1700, 1960], sexo, 'baja', prendas, colores, { conf: 'baja', nota: NOTA, ...extra });
+
+const ATUENDOS_COBERTURA = [
+  A('maya-hombre-moderno', 'Hombre maya del campo (siglos XVIII a XX)', 'mesoamerica', [1700, 1960], 'm', 'baja', 'camisa-manta pantalon-recto sandalias-cuero', { A: 'blanco-lino algodon-crudo', B: 'rojo-cochinilla', C: 'crudo', D: 'cobre' }, { peinados: 'corto', barbas: 'ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'canela bronce cobre', conf: 'baja', nota: NOTA }),
+  dos('centroam-hombre', 'Campesino centroamericano', 'latinoamerica-moderna', 'm', 'camisa-manta pantalon-recto sandalias-cuero', { A: 'blanco-lino algodon-crudo', B: BL, C: 'indigo', D: 'cobre' }, { peinados: 'corto', barbas: 'ninguna bigote', tocados: 'sombrero-ala-ancha', pieles: 'clara-calida oliva-clara oliva canela bronce' }),
+  dos('centroam-mujer', 'Campesina centroamericana', 'latinoamerica-moderna', 'f', 'blusa-campesina falda-larga delantal-blanco chal-corto sandalias-cuero', { A: 'crudo algodon-crudo rojo-granza', B: BL, C: 'indigo', D: 'cobre' }, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela bronce' }),
+  dos('afatl-hombre', 'Hombre de la costa atlántica africana', 'africa-oeste', 'm', 'buba sokoto sandalias-cuero', { A: 'indigo blanco-lino verde-hoja', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'rapado corto', barbas: 'bigote ninguna', tocados: 'kufi ninguno', pieles: OSCURA }),
+  dos('afatl-mujer', 'Mujer de la costa atlántica africana', 'africa-oeste', 'f', 'buba iro sandalias-cuero', { A: 'indigo rojo-cartamo azafran', B: 'rojo-cartamo', C: 'oro', D: 'oro' }, { peinados: 'trenzas-pegadas trenzas-dos', tocados: 'panuelo gele', pieles: OSCURA }),
+  dos('ucraniano-hombre', 'Campesino ucraniano', 'eslavo', 'm', 'rubakha pantalon-recto faja-huasa botas-cuero', { A: 'blanco-lino crudo', B: 'rojo-granza', C: 'rojo-granza', D: 'rojo-granza' }, { peinados: 'corto bob', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: CLAROS }),
+  dos('ucraniana-mujer', 'Campesina ucraniana', 'eslavo', 'f', 'rubakha-larga sarafan delantal-blanco botas-cuero', { A: 'blanco-lino crudo', B: 'rojo-granza', C: 'rojo-granza', D: 'rojo-granza' }, { peinados: 'trenzas-dos corona-trenzas', tocados: 'corona-flores ninguno', pieles: CLAROS }),
+  dos('moldavo-hombre', 'Campesino moldavo', 'eslavo', 'm', 'rubakha pantalon-recto faja-huasa zapatos-cuero', { A: 'blanco-lino crudo', B: 'rojo-granza', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: CLAROS }),
+  dos('moldava-mujer', 'Campesina moldava', 'eslavo', 'f', 'rubakha-larga sarafan delantal-blanco zapatos-cuero', { A: 'blanco-lino crudo', B: 'rojo-granza', C: 'rojo-granza', D: 'cobre' }, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: CLAROS }),
+  dos('luxemburgues-hombre', 'Campesino luxemburgués', 'europa-campesina', 'm', 'camisa-blanca chaleco-largo pantalon-recto zapatos-cuero', { A: 'lana-parda azul-plomo umbra', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: CLAROS }),
+  dos('luxemburguesa-mujer', 'Campesina luxemburguesa', 'europa-campesina', 'f', 'blusa-campesina corpino falda-larga delantal-blanco zapatos-cuero', { A: 'azul-plomo lana-parda verde-botella', B: BL, C: 'azul-plomo', D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: CLAROS }),
+  dos('maltes-hombre', 'Campesino maltés', 'europa-campesina', 'm', 'camisa-blanca chaleco-corto pantalon-recto faja-huasa zapatos-cuero', { A: 'crudo lana-parda umbra', B: BL, C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  dos('maltesa-mujer', 'Campesina maltesa', 'europa-campesina', 'f', 'blusa-campesina falda-larga delantal-blanco chal-lana zapatos-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  dos('indochino-hombre', 'Campesino de Camboya o Laos', 'sudeste-regional', 'm', 'camisa-lino-larga pantalon-pescador descalzo', { A: 'indigo crudo algodon-crudo', B: 'indigo', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'oliva canela bronce' }),
+  dos('indochino-mujer', 'Campesina de Camboya o Laos', 'sudeste-regional', 'f', 'blusa-campesina falda-larga panuelo-cuello descalzo', { A: 'indigo rojo-granza azafran', B: 'crudo', C: 'rojo-granza', D: 'plata' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'oliva canela bronce' }),
+];
+
+Object.assign(__e, { ATUENDOS_COBERTURA });
+return __e;
+})();
+
 __m['datos/atuendos'] = (() => {
 const __e = {};
 // Atuendos completos: una combinación de prendas del catálogo (prendas.js) típica de una región, una época,
@@ -1604,6 +1661,8 @@ const { ATUENDOS_MAS } = __m['datos/atuendos-mas'];
 const { ATUENDOS_MODA } = __m['datos/atuendos-moda'];
 const { ATUENDOS_PUEBLOS } = __m['datos/atuendos-pueblos'];
 const { ATUENDOS_INFANTILES } = __m['datos/atuendos-infantiles'];
+const { ATUENDOS_EPOCAS } = __m['datos/atuendos-epocas'];
+const { ATUENDOS_COBERTURA } = __m['datos/atuendos-cobertura'];
 
 const REGIONES = {
   egipto: 'Egipto antiguo', mesopotamia: 'Mesopotamia', grecia: 'Grecia antigua', roma: 'Roma', bizancio: 'Bizancio',
@@ -1770,6 +1829,8 @@ const ATUENDOS = [
   ...ATUENDOS_MODA,
   ...ATUENDOS_PUEBLOS,
   ...ATUENDOS_INFANTILES,
+  ...ATUENDOS_EPOCAS,
+  ...ATUENDOS_COBERTURA,
 ];
 
 const ATUENDOS_POR_ID = Object.fromEntries(ATUENDOS.map((a) => [a.id, a]));
@@ -1778,67 +1839,12 @@ Object.assign(__e, { REGIONES, ATUENDOS, ATUENDOS_POR_ID });
 return __e;
 })();
 
-__m['cabeza'] = (() => {
+__m['cabeza-peinados'] = (() => {
 const __e = {};
-// Cabeza de frente, orejas, rostro opcional, peinados, barbas y tocados.
-// Las formas se dibujan en unidades de la cabeza: x en semianchos (1 = sienes), y en alturas de cabeza desde la coronilla.
-
-const { suavizar, espejo, oscurecer, aclarar, mezclar, limitar, lerp } = __m['util'];
+// Peinados y barbas.
+const { oscurecer, suavizar } = __m['util'];
 
 const S = (d, fill, extra = {}) => ({ d, fill, ...extra });
-
-function geometriaCabeza(M, rostro = {}) {
-  const headH = M.y.menton - M.y.cabeza;
-  const ancho = limitar(rostro.ancho ?? 1, 0.85, 1.2);
-  const hw = headH * (M.u < 0.5 ? 0.40 : 0.365) * ancho;
-  const top = M.y.cabeza;
-  const cx = M.cx;
-  const P = (xu, yu) => [cx + xu * hw, top + yu * headH];
-  /** Contorno cerrado a partir de la mitad derecha en unidades; el primer y último punto van sobre el eje. */
-  const E = (mitad) => suavizar(espejo(mitad.map((p) => [p[0] * hw, top + p[1] * headH, p[2]]), cx));
-  const C = (xu, yu, rx, ry) => { // elipse (en unidades)
-    const [x, y] = P(xu, yu), a = rx * hw, b = ry * headH;
-    return suavizar([[x + a, y], [x, y + b], [x - a, y], [x, y - b]]);
-  };
-  return { M, P, E, C, hw, headH, top, cx, rostro };
-}
-
-const MANDIBULAS = {
-  ovalada: [[0.74, 0.82], [0.44, 0.96]],
-  cuadrada: [[0.84, 0.76], [0.66, 0.93], [0.4, 0.99]],
-  redonda: [[0.84, 0.78], [0.58, 0.95]],
-  afilada: [[0.64, 0.82], [0.34, 0.97]],
-};
-const MANDIBULAS_ID = Object.keys(MANDIBULAS);
-
-function trazoCabeza(G) {
-  const mand = MANDIBULAS[G.rostro?.mandibula] ?? MANDIBULAS.ovalada;
-  return G.E([[0, 0], [0.55, 0.025], [0.9, 0.12], [1.0, 0.3], [0.97, 0.5], [0.92, 0.64], ...mand, [0, 1.0]]);
-}
-
-function trazoOrejas(G) {
-  const o = (s) => {
-    const [x, y] = G.P(s * 1.0, 0.52);
-    const a = G.hw * 0.17, b = G.headH * 0.115;
-    return suavizar([[x + s * a * 1.3, y - b * 0.2], [x + s * a * 0.4, y + b], [x - s * a * 0.2, y + b * 0.4], [x - s * a * 0.2, y - b * 0.8], [x + s * a * 0.7, y - b]]);
-  };
-  return [o(1), o(-1)];
-}
-
-/** Rasgos suaves, solo si se piden: la silueta por defecto no los lleva. */
-function rasgosRostro(G, piel) {
-  const osc = oscurecer(piel, 0.42), suave = oscurecer(piel, 0.18);
-  const f = [];
-  for (const s of [-1, 1]) {
-    f.push(S(G.C(s * 0.42, 0.43, 0.15, 0.028), osc, { op: 0.8 }));
-    f.push(S(suavizar([G.P(s * 0.62, 0.36), G.P(s * 0.4, 0.34), G.P(s * 0.2, 0.355)], false), 'none', { stroke: oscurecer(piel, 0.5), sw: 1.6, op: 0.55, cap: 'round' }));
-  }
-  f.push(S(suavizar([G.P(-0.06, 0.45), G.P(-0.1, 0.62), G.P(0, 0.67), G.P(0.1, 0.62), G.P(0.06, 0.45)], false), 'none', { stroke: suave, sw: 1.6, op: 0.7, cap: 'round' }));
-  f.push(S(suavizar([G.P(-0.2, 0.79), G.P(0, 0.815), G.P(0.2, 0.79)], false), 'none', { stroke: oscurecer(piel, 0.45), sw: 1.8, op: 0.75, cap: 'round' }));
-  return f;
-}
-
-// ---------- Cabello ----------
 
 /** Casquete que cubre el cráneo; `lat` es hasta dónde baja por los lados y `frente` dónde queda la línea del pelo. */
 function casquete(G, { vol = 0.06, frente = 0.17, lat = 0.34, ancho = 0 } = {}) {
@@ -1986,6 +1992,7 @@ const PEINADOS = {
     return { atras: [S(G.E([[0, -0.05], [0.95, 0.0], [1.14, 0.4], [1.16, 0.85], [0.8, 0.95], [0, 0.95]]), c)], frente: [S(casquete(G, { vol: 0.08, frente: 0.17, lat: 0.5, ancho: 0.04 }), c), ...o] };
   },
 };
+
 const PEINADOS_ID = Object.keys(PEINADOS);
 
 // ---------- Barbas ----------
@@ -2001,10 +2008,23 @@ const BARBAS = {
   'barba-larga': (G, c) => [S(G.E([[0, 0.66], [0.5, 0.62], [0.92, 0.5], [1.0, 0.6], [0.95, 0.85], [0.8, 1.2], [0.5, 1.65], [0, 1.9]]), c)],
   'barba-completa': (G, c) => [S(G.E([[0, 0.68], [0.55, 0.64], [0.92, 0.5], [1.0, 0.6], [0.94, 0.85], [0.7, 1.12], [0.35, 1.3], [0, 1.35]]), c)],
 };
+
 const BARBAS_ID = Object.keys(BARBAS);
 
 // ---------- Tocados ----------
 // colores: { principal, secundario, detalle }
+
+
+
+Object.assign(__e, { S, casquete, PEINADOS, PEINADOS_ID, BARBAS, BARBAS_ID });
+return __e;
+})();
+
+__m['cabeza-tocados'] = (() => {
+const __e = {};
+// Tocados.
+const { oscurecer, suavizar } = __m['util'];
+const { S, casquete } = __m['cabeza-peinados'];
 
 const ala = (G, rx, y, ry = 0.08) => G.C(0, y, rx, ry);
 
@@ -2182,13 +2202,89 @@ const TOCADOS = {
     S(G.E([[0, 0.08], [1.08, 0.1], [1.1, 0.24], [0, 0.26]]), k.secundario),
     S(G.C(0, -0.5, 0.1, 0.07), k.detalle)] }),
 };
+
 const TOCADOS_ID = Object.keys(TOCADOS);
+
+Object.assign(__e, { TOCADOS, TOCADOS_ID });
+return __e;
+})();
+
+__m['cabeza'] = (() => {
+const __e = {};
+// Cabeza de frente, orejas, rostro opcional, peinados, barbas y tocados.
+// Las formas se dibujan en unidades de la cabeza: x en semianchos (1 = sienes), y en alturas de cabeza desde la coronilla.
+
+const { suavizar, espejo, oscurecer, aclarar, mezclar, limitar, lerp } = __m['util'];
+const { S } = __m['cabeza-peinados'];
+
+
+
+function geometriaCabeza(M, rostro = {}) {
+  const headH = M.y.menton - M.y.cabeza;
+  const ancho = limitar(rostro.ancho ?? 1, 0.85, 1.2);
+  const hw = headH * (M.u < 0.5 ? 0.40 : 0.365) * ancho;
+  const top = M.y.cabeza;
+  const cx = M.cx;
+  const P = (xu, yu) => [cx + xu * hw, top + yu * headH];
+  /** Contorno cerrado a partir de la mitad derecha en unidades; el primer y último punto van sobre el eje. */
+  const E = (mitad) => suavizar(espejo(mitad.map((p) => [p[0] * hw, top + p[1] * headH, p[2]]), cx));
+  const C = (xu, yu, rx, ry) => { // elipse (en unidades)
+    const [x, y] = P(xu, yu), a = rx * hw, b = ry * headH;
+    return suavizar([[x + a, y], [x, y + b], [x - a, y], [x, y - b]]);
+  };
+  return { M, P, E, C, hw, headH, top, cx, rostro };
+}
+
+const MANDIBULAS = {
+  ovalada: [[0.74, 0.82], [0.44, 0.96]],
+  cuadrada: [[0.84, 0.76], [0.66, 0.93], [0.4, 0.99]],
+  redonda: [[0.84, 0.78], [0.58, 0.95]],
+  afilada: [[0.64, 0.82], [0.34, 0.97]],
+};
+
+const MANDIBULAS_ID = Object.keys(MANDIBULAS);
+
+function trazoCabeza(G) {
+  const mand = MANDIBULAS[G.rostro?.mandibula] ?? MANDIBULAS.ovalada;
+  return G.E([[0, 0], [0.55, 0.025], [0.9, 0.12], [1.0, 0.3], [0.97, 0.5], [0.92, 0.64], ...mand, [0, 1.0]]);
+}
+
+function trazoOrejas(G) {
+  const o = (s) => {
+    const [x, y] = G.P(s * 1.0, 0.52);
+    const a = G.hw * 0.17, b = G.headH * 0.115;
+    return suavizar([[x + s * a * 1.3, y - b * 0.2], [x + s * a * 0.4, y + b], [x - s * a * 0.2, y + b * 0.4], [x - s * a * 0.2, y - b * 0.8], [x + s * a * 0.7, y - b]]);
+  };
+  return [o(1), o(-1)];
+}
+
+/** Rasgos suaves, solo si se piden: la silueta por defecto no los lleva. */
+function rasgosRostro(G, piel) {
+  const osc = oscurecer(piel, 0.42), suave = oscurecer(piel, 0.18);
+  const f = [];
+  for (const s of [-1, 1]) {
+    f.push(S(G.C(s * 0.42, 0.43, 0.15, 0.028), osc, { op: 0.8 }));
+    f.push(S(suavizar([G.P(s * 0.62, 0.36), G.P(s * 0.4, 0.34), G.P(s * 0.2, 0.355)], false), 'none', { stroke: oscurecer(piel, 0.5), sw: 1.6, op: 0.55, cap: 'round' }));
+  }
+  f.push(S(suavizar([G.P(-0.06, 0.45), G.P(-0.1, 0.62), G.P(0, 0.67), G.P(0.1, 0.62), G.P(0.06, 0.45)], false), 'none', { stroke: suave, sw: 1.6, op: 0.7, cap: 'round' }));
+  f.push(S(suavizar([G.P(-0.2, 0.79), G.P(0, 0.815), G.P(0.2, 0.79)], false), 'none', { stroke: oscurecer(piel, 0.45), sw: 1.8, op: 0.75, cap: 'round' }));
+  return f;
+}
+
+// ---------- Cabello ----------
 
 /** Atributos de volumen de un cabello para el sombreado: devuelve un color de brillo. */
 const brilloCabello = (c) => aclarar(c, 0.18);
 
 
-Object.assign(__e, { mezclar, lerp, geometriaCabeza, MANDIBULAS_ID, trazoCabeza, trazoOrejas, rasgosRostro, PEINADOS, PEINADOS_ID, BARBAS, BARBAS_ID, TOCADOS, TOCADOS_ID, brilloCabello });
+
+Object.assign(__e, { mezclar, lerp, geometriaCabeza, MANDIBULAS_ID, trazoCabeza, trazoOrejas, rasgosRostro, brilloCabello });
+__e.BARBAS = __m['cabeza-peinados'].BARBAS;
+__e.BARBAS_ID = __m['cabeza-peinados'].BARBAS_ID;
+__e.PEINADOS = __m['cabeza-peinados'].PEINADOS;
+__e.PEINADOS_ID = __m['cabeza-peinados'].PEINADOS_ID;
+__e.TOCADOS = __m['cabeza-tocados'].TOCADOS;
+__e.TOCADOS_ID = __m['cabeza-tocados'].TOCADOS_ID;
 return __e;
 })();
 
@@ -2225,12 +2321,10 @@ Object.assign(__e, { PATRONES, PATRONES_ID });
 return __e;
 })();
 
-__m['cuerpo'] = (() => {
+__m['cuerpo-pose'] = (() => {
 const __e = {};
-// Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.
-// Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
-
-const { limitar, lerp, espejo, tubo, suavizar } = __m['util'];
+// Constantes, tablas y poses del cuerpo.
+const { lerp, limitar } = __m['util'];
 
 const LIENZO = { ancho: 600, alto: 1000, cx: 300, suelo: 980 };
 
@@ -2239,6 +2333,7 @@ const ALTURA = {
   f: [[2, 86], [5, 108], [8, 127], [11, 143], [14, 156], [17, 160], [20, 161]],
   m: [[2, 87], [5, 109], [8, 128], [11, 143], [14, 160], [17, 171], [20, 174]],
 };
+
 // Cuántas cabezas mide el cuerpo, según la edad.
 const CABEZAS = [[2, 4.5], [5, 5.7], [8, 6.4], [11, 6.9], [14, 7.2], [18, 7.5]];
 
@@ -2257,6 +2352,7 @@ const Y = {
   codo: [0.43, 0.352], muneca: [0.54, 0.46], puntaMano: [0.615, 0.55],
   rodilla: [0.77, 0.725], tobillo: [0.95, 0.947],
 };
+
 // Semianchos (fracción de la altura): [niño, adulto hombre, adulto mujer].
 const A = {
   cuello: [0.032, 0.029, 0.024], hombro: [0.112, 0.132, 0.114], pecho: [0.098, 0.112, 0.104],
@@ -2266,11 +2362,17 @@ const A = {
 };
 
 /** Rangos que acepta el cuerpo; el generador y las opciones los validan con estos mismos valores. */
-const EDAD_MIN = 2, EDAD_MAX = 100;
-const ALTURA_MIN = 70, ALTURA_MAX = 190; // cm
-const CORPULENCIA_MIN = 0.6, CORPULENCIA_MAX = 1.6; // si se da como número
+const EDAD_MIN = 2;
+const EDAD_MAX = 100;
+
+const ALTURA_MIN = 70;
+const ALTURA_MAX = 190; // cm
+
+const CORPULENCIA_MIN = 0.6;
+const CORPULENCIA_MAX = 1.6; // si se da como número
 
 const CORPULENCIAS = { delgada: 0.86, media: 1, robusta: 1.2, corpulenta: 1.34 };
+
 const POSTURAS = { firme: 7, relajada: 11, abierta: 22 };
 
 /** Estilos de saludo: cuánto baja el codo bajo la horizontal (menos grados = el codo más arriba), cuánto se inclina el antebrazo hacia afuera y cuánto gira la mano (grados). */
@@ -2361,6 +2463,260 @@ function normalizarPose(spec) {
     saludo: { ...POSE_FIRME.saludo, ...(o.saludo ?? {}) },
   };
 }
+
+Object.assign(__e, { LIENZO, ALTURA, CABEZAS, porTabla, Y, A, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, POSE_FIRME, poseAleatoria, normalizarPose });
+return __e;
+})();
+
+__m['cuerpo-miembros'] = (() => {
+const __e = {};
+// Torso, brazos, piernas, pie, cuello y deformación.
+const { espejo, lerp, limitar, suavizar, tubo } = __m['util'];
+const { A } = __m['cuerpo-pose'];
+
+/**
+ * Mitad derecha del contorno del torso (de la base del cuello a la entrepierna), desplazada `d` hacia afuera.
+ * @deprecated `desde` y `hasta` (desde 2026-11, PR de limpieza) no se usan: ninguna llamada los pasa y la función siempre devuelve el torso completo. Se conservan como referencia.
+ */
+function perfilTorso(M, d = 0, { desde = 'cuello', hasta = 'entrepierna' } = {}) {
+  const { y, w, H } = M;
+  const f = M.sexo === 'f' && M.u > 0.6 ? 1 : 0;
+  const pts = [
+    [0, y.cuello + (y.hombro - y.cuello) * 0.55, true],
+    [w.cuello * 1.08 + d * 0.3, y.hombro - H * 0.016],
+    [w.cuello + (w.hombro - w.cuello) * 0.58 + d * 0.5, y.hombro - H * 0.004],
+    [w.hombro + d * 0.9, y.hombro + H * 0.014],
+    [w.hombro - H * 0.003 + d, y.hombro + H * 0.045],
+    [w.pecho + H * 0.003 * f + d, lerp(y.axila, y.pecho, 0.6)],
+    [w.pecho + H * 0.006 * f + d, y.pecho + H * 0.012],
+    [lerp(w.pecho, w.cintura, 0.6) + d, lerp(y.pecho, y.cintura, 0.6)],
+    [w.cintura + d, y.cintura],
+    [lerp(w.cintura, w.cadera, 0.7) + d, lerp(y.cintura, y.cadera, 0.6)],
+    [w.cadera + d, y.cadera],
+    [w.cadera * 0.97 + d, lerp(y.cadera, y.entrepierna, 0.6)],
+    [0, y.entrepierna + H * 0.004, true],
+  ];
+  return pts;
+}
+
+/** Contorno completo del torso (para la piel y para ropa ceñida). */
+function trazoTorso(M, d = 0) {
+  return suavizar(espejo(perfilTorso(M, d), M.cx));
+}
+
+const lado = (pts, s, cx) => pts.map((p) => [cx + s * (p[0]), p[1], p[2]]);
+
+/**
+ * Línea central del brazo en el lado `s` (+1 a la derecha de quien mira, -1 a su izquierda), con la pose que le toca:
+ * caído, en la cintura, en el bolsillo o saludando.
+ */
+function brazoLado(M, s) {
+  const b = M.brazos[s];
+  return { ...b, linea: lado(b.linea, s, M.cx) };
+}
+
+/**
+ * Punto del brazo (x, y absolutos y semiancho) según el parámetro `uu`, que para el brazo caído es la altura y
+ * y para los demás recorre los mismos tramos. Más allá de la muñeca sigue la dirección del antebrazo.
+ */
+function brazoEnU(M, s, uu) {
+  const { linea: L, anchos: A, u: U } = brazoLado(M, s);
+  for (let i = 0; i < L.length - 1; i++) {
+    if (uu <= U[i + 1] || i === L.length - 2) {
+      const t = limitar((uu - U[i]) / ((U[i + 1] - U[i]) || 1), 0, 1.6);
+      return { x: lerp(L[i][0], L[i + 1][0], t), y: lerp(L[i][1], L[i + 1][1], t), w: lerp(A[i], A[i + 1], t) };
+    }
+  }
+  return { x: L[0][0], y: L[0][1], w: A[0] };
+}
+
+/**
+ * Centro y ancho de una línea con anchos (pierna o brazo) a la altura `yy`, interpolando entre sus puntos.
+ * `tope` es cuánto se deja extrapolar por debajo del último punto (1 = nada).
+ */
+function lineaEnY(Lg, yy, tope = 1.3) {
+  const { linea, anchos } = Lg;
+  for (let j = 0; j < linea.length - 1; j++) {
+    if (yy <= linea[j + 1][1] || j === linea.length - 2) {
+      const tt = limitar((yy - linea[j][1]) / ((linea[j + 1][1] - linea[j][1]) || 1), 0, tope);
+      return { x: lerp(linea[j][0], linea[j + 1][0], tt), w: lerp(anchos[j], anchos[j + 1], tt) };
+    }
+  }
+  return { x: linea[0][0], w: anchos[0] };
+}
+
+/** Línea central de la pierna del lado `s` con su pie, en coordenadas absolutas. */
+function piernaLado(M, s) {
+  const p = M.piernas[s];
+  return { linea: lado(p.linea, s, M.cx), anchos: p.anchos, pie: { ...p.pie, x: M.cx + s * p.pie.x } };
+}
+
+function trazoBrazo(M, s, holgura = 0) {
+  const b = brazoLado(M, s);
+  return suavizar(tubo(b.linea, b.anchos.map((a) => a + holgura)));
+}
+
+function trazoPierna(M, s, holgura = 0) {
+  const p = piernaLado(M, s);
+  return suavizar(tubo(p.linea, p.anchos.map((a) => a + holgura)));
+}
+
+/** Pie visto de frente; `giro` abre la punta hacia afuera. */
+function trazoPie(M, s) {
+  const { x: xx, y0, y1, ancho, largo, giro } = piernaLado(M, s).pie;
+  const punta = s * largo * Math.tan(((giro ?? 10) * Math.PI) / 180);
+  const pts = [
+    [xx - ancho * 0.78, y0 - 4],
+    [xx - ancho * 0.9, y0 + (y1 - y0) * 0.55],
+    [xx - ancho * 1.25 + punta, y1 - largo * 0.15],
+    [xx + punta * 1.3, y1 + 0.5],
+    [xx + ancho * 1.25 + punta, y1 - largo * 0.15],
+    [xx + ancho * 0.9, y0 + (y1 - y0) * 0.55],
+    [xx + ancho * 0.78, y0 - 4],
+  ];
+  return suavizar(pts, true);
+}
+
+function trazoCuello(M) {
+  const { cx, y, w, H } = M;
+  const top = y.menton - H * 0.025;
+  // El cuello se inclina con la cabeza: la parte de arriba gira alrededor del arranque en los hombros.
+  const ang = ((M.pose.cabeza ?? 0) * Math.PI) / 180;
+  const girar = (p, peso) => {
+    const a = ang * peso, c = Math.cos(a), n = Math.sin(a), dx = p[0] - cx, dy = p[1] - y.hombro;
+    return [cx + dx * c - dy * n, y.hombro + dx * n + dy * c, p[2]];
+  };
+  const pts = [
+    girar([cx - w.cuello, top], 1), girar([cx + w.cuello, top, true], 1),
+    girar([cx + w.cuello * 1.05, lerp(top, y.hombro, 0.5)], 0.5),
+    [cx + w.cuello * 1.35, y.hombro - H * 0.012],
+    [cx, y.hombro + H * 0.012, true],
+    [cx - w.cuello * 1.35, y.hombro - H * 0.012],
+    girar([cx - w.cuello * 1.05, lerp(top, y.hombro, 0.5)], 0.5),
+  ];
+  return suavizar(pts, true);
+}
+
+/**
+ * Deformación suave de la figura por su pose: un hombro más bajo que el otro y la columna con una curva (la cabeza
+ * se desplaza sobre las caderas). Se aplica a todas las formas, ropa incluida, y deja quietos los pies y las caderas.
+ */
+function deformar(M) {
+  const { cx, y, H } = M;
+  const tilt = Math.tan(((M.pose.hombros ?? 0) * Math.PI) / 180);
+  const sway = (M.pose.columna ?? 0) * H;
+  if (Math.abs(tilt) < 1e-6 && Math.abs(sway) < 1e-6) return null;
+  const paso = (t) => { const c = limitar(t, 0, 1); return c * c * (3 - 2 * c); };
+  return (x, yy) => {
+    const wTilt = paso((y.cintura - yy) / (y.cintura - y.hombro));
+    const wSway = paso((y.cadera - yy) / (y.cadera - y.menton)) ** 1.3;
+    return [x + sway * wSway, yy + (x - cx) * tilt * wTilt];
+  };
+}
+
+Object.assign(__e, { perfilTorso, trazoTorso, lado, brazoLado, brazoEnU, lineaEnY, piernaLado, trazoBrazo, trazoPierna, trazoPie, trazoCuello, deformar });
+return __e;
+})();
+
+__m['cuerpo-manos'] = (() => {
+const __e = {};
+// Manos y antebrazo.
+const { lerp, suavizar, tubo } = __m['util'];
+const { brazoEnU, brazoLado, lado } = __m['cuerpo-miembros'];
+
+/** Piezas (rutas) de la mano; vacío si el brazo está en el bolsillo (la mano no se ve). */
+function trazoMano(M, s) {
+  const b = M.brazos[s];
+  if (b.tipo === 'saludo') return manoSaludo(M, s);
+  if (b.tipo === 'bolsillo') return [];
+  if (['cintura', 'pecho', 'juntas', 'cruzado'].includes(b.tipo)) return [manoCerrada(M, s)];
+  return manoCaida(M, s);
+}
+
+/** Mano abierta, con la palma hacia quien mira, al final del antebrazo levantado. */
+function manoSaludo(M, s) {
+  const b = brazoLado(M, s);
+  const L = b.linea;
+  const W = L[L.length - 1], P = L[L.length - 2];
+  const l = Math.hypot(W[0] - P[0], W[1] - P[1]) || 1;
+  let u = [(W[0] - P[0]) / l, (W[1] - P[1]) / l];
+  // La mano puede ir girada respecto del antebrazo: positivo la inclina hacia afuera.
+  const rot = ((b.manoRot ?? 0) * Math.PI) / 180 * (s > 0 ? -1 : 1);
+  u = [u[0] * Math.cos(rot) - u[1] * Math.sin(rot), u[0] * Math.sin(rot) + u[1] * Math.cos(rot)];
+  const v = [-u[1], u[0]];
+  const wm = M.w.muneca, largo = M.y.puntaMano - M.y.muneca, palma = largo * 0.5, pw = wm * 1.45;
+  const ts = -s; // el pulgar queda del lado del cuerpo
+  const loc = (a, c) => [W[0] + u[0] * a + v[0] * c, W[1] + u[1] * a + v[1] * c];
+  const dir = (ang) => [u[0] * Math.cos(ang) + v[0] * Math.sin(ang) * ts, u[1] * Math.cos(ang) + v[1] * Math.sin(ang) * ts];
+  const partes = [suavizar([loc(-3, -wm), loc(palma * 0.45, -pw), loc(palma, -pw * 0.92), loc(palma, pw * 0.92), loc(palma * 0.45, pw), loc(-3, wm)], true)];
+  const ab = b.dedos ?? 1; // apertura de los dedos
+  const dedos = [[0.72, 0.9, 0.12 * ab], [0.25, 1.0, 0.03 * ab], [-0.22, 0.93, -0.06 * ab], [-0.68, 0.74, -0.16 * ab]];
+  const fl = largo * 0.54, wf = pw * 0.27;
+  for (const [c, f, ang] of dedos) {
+    const base = loc(palma * 0.85, ts * pw * c), d = dir(ang);
+    const fin = [base[0] + d[0] * fl * f, base[1] + d[1] * fl * f];
+    partes.push(suavizar(tubo([base, fin], [wf, wf * 0.82], 'redonda'), true));
+  }
+  const bp = loc(palma * 0.25, ts * pw * 0.95), dp = dir(0.9);
+  partes.push(suavizar(tubo([bp, [bp[0] + dp[0] * largo * 0.4, bp[1] + dp[1] * largo * 0.4]], [wf * 1.15, wf * 0.9], 'redonda'), true));
+  return partes;
+}
+
+/** Antebrazo desde el parámetro `uDesde` hasta la muñeca (se dibuja sobre mantos que lo taparían). */
+function trazoAntebrazo(M, s, uDesde) {
+  const n = 4, linea = [], anchos = [];
+  const uFin = M.brazos[s].u[M.brazos[s].u.length - 1];
+  for (let i = 0; i <= n; i++) {
+    const q = brazoEnU(M, s, lerp(uDesde, uFin, i / n));
+    linea.push([q.x, q.y]); anchos.push(q.w);
+  }
+  return suavizar(tubo(linea, anchos, 'plana'));
+}
+
+/** Mano cerrada apoyada en la cintura. */
+function manoCerrada(M, s) {
+  const b = brazoLado(M, s);
+  const W = b.linea[b.linea.length - 1];
+  const fx = ((b.manoFlex ?? 0) * Math.PI) / 180 * s;
+  const d0 = [b.manoDir[0] * s, b.manoDir[1]];
+  const d = [d0[0] * Math.cos(fx) - d0[1] * Math.sin(fx), d0[0] * Math.sin(fx) + d0[1] * Math.cos(fx)];
+  const v = [-d[1], d[0]];
+  const wm = M.w.muneca, largo = (M.y.puntaMano - M.y.muneca) * 0.62;
+  const loc = (a, c) => [W[0] + d[0] * a + v[0] * c, W[1] + d[1] * a + v[1] * c];
+  return suavizar([loc(-2, -wm), loc(largo * 0.35, -wm * 1.45), loc(largo * 0.8, -wm * 1.2), loc(largo, 0), loc(largo * 0.8, wm * 1.2), loc(largo * 0.35, wm * 1.45), loc(-2, wm)], true);
+}
+
+/** Mano que cuelga, orientada según el antebrazo y la flexión de la muñeca, con el pulgar hacia el cuerpo. */
+function manoCaida(M, s) {
+  const b = brazoLado(M, s);
+  const W = b.linea[b.linea.length - 1];
+  const a = (b.mano.ang * Math.PI) / 180;
+  const d = [s * Math.sin(a), Math.cos(a)]; // hacia abajo, abierta hacia afuera
+  const v = [-d[1], d[0]];
+  const wm = M.w.muneca, largo = M.y.puntaMano - M.y.muneca;
+  const loc = (t, c) => [W[0] + d[0] * t + v[0] * c, W[1] + d[1] * t + v[1] * c];
+  const palma = suavizar([loc(-2, -wm), loc(largo * 0.35, -wm * 1.25), loc(largo * 0.75, -wm * 1.1), loc(largo, 0), loc(largo * 0.75, wm * 1.1), loc(largo * 0.35, wm * 1.25), loc(-2, wm)], true);
+  // Pulgar: asoma por el lado del cuerpo.
+  const lado = s; // v apunta hacia -x: el lado del cuerpo es +v para el brazo derecho de quien mira y -v para el otro
+  const bp = loc(largo * 0.18, lado * wm * 1.0), fin = loc(largo * 0.56, lado * wm * 1.55);
+  return [palma, suavizar(tubo([bp, fin], [wm * 0.62, wm * 0.5], 'redonda'), true)];
+}
+
+Object.assign(__e, { trazoMano, trazoAntebrazo });
+return __e;
+})();
+
+__m['cuerpo'] = (() => {
+const __e = {};
+// Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.
+// Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
+
+const { limitar, lerp, espejo, tubo, suavizar } = __m['util'];
+const { A, ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, CORPULENCIA_MAX, CORPULENCIA_MIN, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS, Y, normalizarPose, porTabla } = __m['cuerpo-pose'];
+
+const { lado } = __m['cuerpo-miembros'];
+
+
 
 /**
  * Calcula todas las medidas del cuerpo.
@@ -2518,224 +2874,35 @@ function medidas(opc = {}) {
   return { sexo, edad, corpulencia: corp, cm, H, cx, top, suelo, y, w, grados: grados0, pose, brazos, saludoLado, piernas, cabezas, u, hombroX: w.hombro };
 }
 
-/**
- * Mitad derecha del contorno del torso (de la base del cuello a la entrepierna), desplazada `d` hacia afuera.
- * @deprecated `desde` y `hasta` (desde 2026-11, PR de limpieza) no se usan: ninguna llamada los pasa y la función siempre devuelve el torso completo. Se conservan como referencia.
- */
-function perfilTorso(M, d = 0, { desde = 'cuello', hasta = 'entrepierna' } = {}) {
-  const { y, w, H } = M;
-  const f = M.sexo === 'f' && M.u > 0.6 ? 1 : 0;
-  const pts = [
-    [0, y.cuello + (y.hombro - y.cuello) * 0.55, true],
-    [w.cuello * 1.08 + d * 0.3, y.hombro - H * 0.016],
-    [w.cuello + (w.hombro - w.cuello) * 0.58 + d * 0.5, y.hombro - H * 0.004],
-    [w.hombro + d * 0.9, y.hombro + H * 0.014],
-    [w.hombro - H * 0.003 + d, y.hombro + H * 0.045],
-    [w.pecho + H * 0.003 * f + d, lerp(y.axila, y.pecho, 0.6)],
-    [w.pecho + H * 0.006 * f + d, y.pecho + H * 0.012],
-    [lerp(w.pecho, w.cintura, 0.6) + d, lerp(y.pecho, y.cintura, 0.6)],
-    [w.cintura + d, y.cintura],
-    [lerp(w.cintura, w.cadera, 0.7) + d, lerp(y.cintura, y.cadera, 0.6)],
-    [w.cadera + d, y.cadera],
-    [w.cadera * 0.97 + d, lerp(y.cadera, y.entrepierna, 0.6)],
-    [0, y.entrepierna + H * 0.004, true],
-  ];
-  return pts;
-}
 
-/** Contorno completo del torso (para la piel y para ropa ceñida). */
-function trazoTorso(M, d = 0) {
-  return suavizar(espejo(perfilTorso(M, d), M.cx));
-}
 
-const lado = (pts, s, cx) => pts.map((p) => [cx + s * (p[0]), p[1], p[2]]);
-
-/**
- * Línea central del brazo en el lado `s` (+1 a la derecha de quien mira, -1 a su izquierda), con la pose que le toca:
- * caído, en la cintura, en el bolsillo o saludando.
- */
-function brazoLado(M, s) {
-  const b = M.brazos[s];
-  return { ...b, linea: lado(b.linea, s, M.cx) };
-}
-
-/**
- * Punto del brazo (x, y absolutos y semiancho) según el parámetro `uu`, que para el brazo caído es la altura y
- * y para los demás recorre los mismos tramos. Más allá de la muñeca sigue la dirección del antebrazo.
- */
-function brazoEnU(M, s, uu) {
-  const { linea: L, anchos: A, u: U } = brazoLado(M, s);
-  for (let i = 0; i < L.length - 1; i++) {
-    if (uu <= U[i + 1] || i === L.length - 2) {
-      const t = limitar((uu - U[i]) / ((U[i + 1] - U[i]) || 1), 0, 1.6);
-      return { x: lerp(L[i][0], L[i + 1][0], t), y: lerp(L[i][1], L[i + 1][1], t), w: lerp(A[i], A[i + 1], t) };
-    }
-  }
-  return { x: L[0][0], y: L[0][1], w: A[0] };
-}
-
-/**
- * Centro y ancho de una línea con anchos (pierna o brazo) a la altura `yy`, interpolando entre sus puntos.
- * `tope` es cuánto se deja extrapolar por debajo del último punto (1 = nada).
- */
-function lineaEnY(Lg, yy, tope = 1.3) {
-  const { linea, anchos } = Lg;
-  for (let j = 0; j < linea.length - 1; j++) {
-    if (yy <= linea[j + 1][1] || j === linea.length - 2) {
-      const tt = limitar((yy - linea[j][1]) / ((linea[j + 1][1] - linea[j][1]) || 1), 0, tope);
-      return { x: lerp(linea[j][0], linea[j + 1][0], tt), w: lerp(anchos[j], anchos[j + 1], tt) };
-    }
-  }
-  return { x: linea[0][0], w: anchos[0] };
-}
-
-/** Línea central de la pierna del lado `s` con su pie, en coordenadas absolutas. */
-function piernaLado(M, s) {
-  const p = M.piernas[s];
-  return { linea: lado(p.linea, s, M.cx), anchos: p.anchos, pie: { ...p.pie, x: M.cx + s * p.pie.x } };
-}
-
-function trazoBrazo(M, s, holgura = 0) {
-  const b = brazoLado(M, s);
-  return suavizar(tubo(b.linea, b.anchos.map((a) => a + holgura)));
-}
-function trazoPierna(M, s, holgura = 0) {
-  const p = piernaLado(M, s);
-  return suavizar(tubo(p.linea, p.anchos.map((a) => a + holgura)));
-}
-
-/** Piezas (rutas) de la mano; vacío si el brazo está en el bolsillo (la mano no se ve). */
-function trazoMano(M, s) {
-  const b = M.brazos[s];
-  if (b.tipo === 'saludo') return manoSaludo(M, s);
-  if (b.tipo === 'bolsillo') return [];
-  if (['cintura', 'pecho', 'juntas', 'cruzado'].includes(b.tipo)) return [manoCerrada(M, s)];
-  return manoCaida(M, s);
-}
-
-/** Mano abierta, con la palma hacia quien mira, al final del antebrazo levantado. */
-function manoSaludo(M, s) {
-  const b = brazoLado(M, s);
-  const L = b.linea;
-  const W = L[L.length - 1], P = L[L.length - 2];
-  const l = Math.hypot(W[0] - P[0], W[1] - P[1]) || 1;
-  let u = [(W[0] - P[0]) / l, (W[1] - P[1]) / l];
-  // La mano puede ir girada respecto del antebrazo: positivo la inclina hacia afuera.
-  const rot = ((b.manoRot ?? 0) * Math.PI) / 180 * (s > 0 ? -1 : 1);
-  u = [u[0] * Math.cos(rot) - u[1] * Math.sin(rot), u[0] * Math.sin(rot) + u[1] * Math.cos(rot)];
-  const v = [-u[1], u[0]];
-  const wm = M.w.muneca, largo = M.y.puntaMano - M.y.muneca, palma = largo * 0.5, pw = wm * 1.45;
-  const ts = -s; // el pulgar queda del lado del cuerpo
-  const loc = (a, c) => [W[0] + u[0] * a + v[0] * c, W[1] + u[1] * a + v[1] * c];
-  const dir = (ang) => [u[0] * Math.cos(ang) + v[0] * Math.sin(ang) * ts, u[1] * Math.cos(ang) + v[1] * Math.sin(ang) * ts];
-  const partes = [suavizar([loc(-3, -wm), loc(palma * 0.45, -pw), loc(palma, -pw * 0.92), loc(palma, pw * 0.92), loc(palma * 0.45, pw), loc(-3, wm)], true)];
-  const ab = b.dedos ?? 1; // apertura de los dedos
-  const dedos = [[0.72, 0.9, 0.12 * ab], [0.25, 1.0, 0.03 * ab], [-0.22, 0.93, -0.06 * ab], [-0.68, 0.74, -0.16 * ab]];
-  const fl = largo * 0.54, wf = pw * 0.27;
-  for (const [c, f, ang] of dedos) {
-    const base = loc(palma * 0.85, ts * pw * c), d = dir(ang);
-    const fin = [base[0] + d[0] * fl * f, base[1] + d[1] * fl * f];
-    partes.push(suavizar(tubo([base, fin], [wf, wf * 0.82], 'redonda'), true));
-  }
-  const bp = loc(palma * 0.25, ts * pw * 0.95), dp = dir(0.9);
-  partes.push(suavizar(tubo([bp, [bp[0] + dp[0] * largo * 0.4, bp[1] + dp[1] * largo * 0.4]], [wf * 1.15, wf * 0.9], 'redonda'), true));
-  return partes;
-}
-
-/** Antebrazo desde el parámetro `uDesde` hasta la muñeca (se dibuja sobre mantos que lo taparían). */
-function trazoAntebrazo(M, s, uDesde) {
-  const n = 4, linea = [], anchos = [];
-  const uFin = M.brazos[s].u[M.brazos[s].u.length - 1];
-  for (let i = 0; i <= n; i++) {
-    const q = brazoEnU(M, s, lerp(uDesde, uFin, i / n));
-    linea.push([q.x, q.y]); anchos.push(q.w);
-  }
-  return suavizar(tubo(linea, anchos, 'plana'));
-}
-
-/** Mano cerrada apoyada en la cintura. */
-function manoCerrada(M, s) {
-  const b = brazoLado(M, s);
-  const W = b.linea[b.linea.length - 1];
-  const fx = ((b.manoFlex ?? 0) * Math.PI) / 180 * s;
-  const d0 = [b.manoDir[0] * s, b.manoDir[1]];
-  const d = [d0[0] * Math.cos(fx) - d0[1] * Math.sin(fx), d0[0] * Math.sin(fx) + d0[1] * Math.cos(fx)];
-  const v = [-d[1], d[0]];
-  const wm = M.w.muneca, largo = (M.y.puntaMano - M.y.muneca) * 0.62;
-  const loc = (a, c) => [W[0] + d[0] * a + v[0] * c, W[1] + d[1] * a + v[1] * c];
-  return suavizar([loc(-2, -wm), loc(largo * 0.35, -wm * 1.45), loc(largo * 0.8, -wm * 1.2), loc(largo, 0), loc(largo * 0.8, wm * 1.2), loc(largo * 0.35, wm * 1.45), loc(-2, wm)], true);
-}
-
-/** Mano que cuelga, orientada según el antebrazo y la flexión de la muñeca, con el pulgar hacia el cuerpo. */
-function manoCaida(M, s) {
-  const b = brazoLado(M, s);
-  const W = b.linea[b.linea.length - 1];
-  const a = (b.mano.ang * Math.PI) / 180;
-  const d = [s * Math.sin(a), Math.cos(a)]; // hacia abajo, abierta hacia afuera
-  const v = [-d[1], d[0]];
-  const wm = M.w.muneca, largo = M.y.puntaMano - M.y.muneca;
-  const loc = (t, c) => [W[0] + d[0] * t + v[0] * c, W[1] + d[1] * t + v[1] * c];
-  const palma = suavizar([loc(-2, -wm), loc(largo * 0.35, -wm * 1.25), loc(largo * 0.75, -wm * 1.1), loc(largo, 0), loc(largo * 0.75, wm * 1.1), loc(largo * 0.35, wm * 1.25), loc(-2, wm)], true);
-  // Pulgar: asoma por el lado del cuerpo.
-  const lado = s; // v apunta hacia -x: el lado del cuerpo es +v para el brazo derecho de quien mira y -v para el otro
-  const bp = loc(largo * 0.18, lado * wm * 1.0), fin = loc(largo * 0.56, lado * wm * 1.55);
-  return [palma, suavizar(tubo([bp, fin], [wm * 0.62, wm * 0.5], 'redonda'), true)];
-}
-
-/** Pie visto de frente; `giro` abre la punta hacia afuera. */
-function trazoPie(M, s) {
-  const { x: xx, y0, y1, ancho, largo, giro } = piernaLado(M, s).pie;
-  const punta = s * largo * Math.tan(((giro ?? 10) * Math.PI) / 180);
-  const pts = [
-    [xx - ancho * 0.78, y0 - 4],
-    [xx - ancho * 0.9, y0 + (y1 - y0) * 0.55],
-    [xx - ancho * 1.25 + punta, y1 - largo * 0.15],
-    [xx + punta * 1.3, y1 + 0.5],
-    [xx + ancho * 1.25 + punta, y1 - largo * 0.15],
-    [xx + ancho * 0.9, y0 + (y1 - y0) * 0.55],
-    [xx + ancho * 0.78, y0 - 4],
-  ];
-  return suavizar(pts, true);
-}
-
-function trazoCuello(M) {
-  const { cx, y, w, H } = M;
-  const top = y.menton - H * 0.025;
-  // El cuello se inclina con la cabeza: la parte de arriba gira alrededor del arranque en los hombros.
-  const ang = ((M.pose.cabeza ?? 0) * Math.PI) / 180;
-  const girar = (p, peso) => {
-    const a = ang * peso, c = Math.cos(a), n = Math.sin(a), dx = p[0] - cx, dy = p[1] - y.hombro;
-    return [cx + dx * c - dy * n, y.hombro + dx * n + dy * c, p[2]];
-  };
-  const pts = [
-    girar([cx - w.cuello, top], 1), girar([cx + w.cuello, top, true], 1),
-    girar([cx + w.cuello * 1.05, lerp(top, y.hombro, 0.5)], 0.5),
-    [cx + w.cuello * 1.35, y.hombro - H * 0.012],
-    [cx, y.hombro + H * 0.012, true],
-    [cx - w.cuello * 1.35, y.hombro - H * 0.012],
-    girar([cx - w.cuello * 1.05, lerp(top, y.hombro, 0.5)], 0.5),
-  ];
-  return suavizar(pts, true);
-}
-
-/**
- * Deformación suave de la figura por su pose: un hombro más bajo que el otro y la columna con una curva (la cabeza
- * se desplaza sobre las caderas). Se aplica a todas las formas, ropa incluida, y deja quietos los pies y las caderas.
- */
-function deformar(M) {
-  const { cx, y, H } = M;
-  const tilt = Math.tan(((M.pose.hombros ?? 0) * Math.PI) / 180);
-  const sway = (M.pose.columna ?? 0) * H;
-  if (Math.abs(tilt) < 1e-6 && Math.abs(sway) < 1e-6) return null;
-  const paso = (t) => { const c = limitar(t, 0, 1); return c * c * (3 - 2 * c); };
-  return (x, yy) => {
-    const wTilt = paso((y.cintura - yy) / (y.cintura - y.hombro));
-    const wSway = paso((y.cadera - yy) / (y.cadera - y.menton)) ** 1.3;
-    return [x + sway * wSway, yy + (x - cx) * tilt * wTilt];
-  };
-}
-
-Object.assign(__e, { LIENZO, EDAD_MIN, ALTURA_MIN, CORPULENCIA_MIN, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, POSE_FIRME, poseAleatoria, normalizarPose, medidas, perfilTorso, trazoTorso, brazoLado, brazoEnU, lineaEnY, piernaLado, trazoBrazo, trazoPierna, trazoMano, trazoAntebrazo, trazoPie, trazoCuello, deformar });
+Object.assign(__e, { medidas });
+__e.ALTURA_MAX = __m['cuerpo-pose'].ALTURA_MAX;
+__e.ALTURA_MIN = __m['cuerpo-pose'].ALTURA_MIN;
+__e.CORPULENCIAS = __m['cuerpo-pose'].CORPULENCIAS;
+__e.CORPULENCIA_MAX = __m['cuerpo-pose'].CORPULENCIA_MAX;
+__e.CORPULENCIA_MIN = __m['cuerpo-pose'].CORPULENCIA_MIN;
+__e.EDAD_MAX = __m['cuerpo-pose'].EDAD_MAX;
+__e.EDAD_MIN = __m['cuerpo-pose'].EDAD_MIN;
+__e.LIENZO = __m['cuerpo-pose'].LIENZO;
+__e.POSE_FIRME = __m['cuerpo-pose'].POSE_FIRME;
+__e.POSTURAS = __m['cuerpo-pose'].POSTURAS;
+__e.SALUDOS_ESTILO = __m['cuerpo-pose'].SALUDOS_ESTILO;
+__e.normalizarPose = __m['cuerpo-pose'].normalizarPose;
+__e.poseAleatoria = __m['cuerpo-pose'].poseAleatoria;
+__e.brazoEnU = __m['cuerpo-miembros'].brazoEnU;
+__e.brazoLado = __m['cuerpo-miembros'].brazoLado;
+__e.deformar = __m['cuerpo-miembros'].deformar;
+__e.lineaEnY = __m['cuerpo-miembros'].lineaEnY;
+__e.perfilTorso = __m['cuerpo-miembros'].perfilTorso;
+__e.piernaLado = __m['cuerpo-miembros'].piernaLado;
+__e.trazoBrazo = __m['cuerpo-miembros'].trazoBrazo;
+__e.trazoCuello = __m['cuerpo-miembros'].trazoCuello;
+__e.trazoPie = __m['cuerpo-miembros'].trazoPie;
+__e.trazoPierna = __m['cuerpo-miembros'].trazoPierna;
+__e.trazoTorso = __m['cuerpo-miembros'].trazoTorso;
+__e.trazoAntebrazo = __m['cuerpo-manos'].trazoAntebrazo;
+__e.trazoMano = __m['cuerpo-manos'].trazoMano;
 return __e;
 })();
 
@@ -3949,21 +4116,13 @@ Object.assign(__e, { prendaDeEspalda, prendasDeEspalda });
 return __e;
 })();
 
-__m['svg'] = (() => {
+__m['svg-ayudas'] = (() => {
 const __e = {};
-// Dibuja una persona descrita por `generarPersona` como SVG.
-//
-// Sin bordes: el volumen sale de degradados propios de cada color (luz desde arriba a la izquierda, sombra y calor
-// en el lado opuesto) y de sombras suaves que cada capa proyecta sobre las de abajo (la manga sobre el torso, la
-// cabeza sobre el cuello, el pelo sobre la frente). Cada forma se define una vez y se reutiliza con <use>.
-
-const { LIENZO, medidas, deformar, trazoTorso, trazoBrazo, trazoPierna, trazoMano, trazoPie, trazoCuello, trazoAntebrazo } = __m['cuerpo'];
-const { geometriaCabeza, trazoCabeza, trazoOrejas, rasgosRostro, PEINADOS, BARBAS, TOCADOS } = __m['cabeza'];
-const { PLANTILLAS, ORDEN_RANURAS, finManga } = __m['prendas'];
+// Ayudas del dibujo: contexto, hash, rutas y validación.
+const { BARBAS, PEINADOS, TOCADOS } = __m['cabeza'];
 const { PATRONES } = __m['patrones'];
 const { validarPrenda } = __m['tipos-de-ropa'];
-const { prendasDeEspalda } = __m['espalda'];
-const { mezclar, escapar, num } = __m['util'];
+const { escapar, num } = __m['util'];
 
 function contexto(pref) {
   const defs = new Map();
@@ -4037,6 +4196,28 @@ function validarPersona(persona) {
 function compactar(svg) {
   return svg.replace(/ d="([^"]*)"/g, (_, d) => ` d="${d.replace(/-?\d+\.\d\d+/g, (m) => String(Math.round(Number(m) * 10) / 10))}"`);
 }
+
+Object.assign(__e, { contexto, hashCorto, attr, rotarRuta, deformarRuta, trazoDe, CAMPOS_DESCRIPTIVOS, validarPersona, compactar });
+return __e;
+})();
+
+__m['svg'] = (() => {
+const __e = {};
+// Dibuja una persona descrita por `generarPersona` como SVG.
+//
+// Sin bordes: el volumen sale de degradados propios de cada color (luz desde arriba a la izquierda, sombra y calor
+// en el lado opuesto) y de sombras suaves que cada capa proyecta sobre las de abajo (la manga sobre el torso, la
+// cabeza sobre el cuello, el pelo sobre la frente). Cada forma se define una vez y se reutiliza con <use>.
+
+const { LIENZO, medidas, deformar, trazoTorso, trazoBrazo, trazoPierna, trazoMano, trazoPie, trazoCuello, trazoAntebrazo } = __m['cuerpo'];
+const { geometriaCabeza, trazoCabeza, trazoOrejas, rasgosRostro, PEINADOS, BARBAS, TOCADOS } = __m['cabeza'];
+const { PLANTILLAS, ORDEN_RANURAS, finManga } = __m['prendas'];
+const { PATRONES } = __m['patrones'];
+const { validarPrenda } = __m['tipos-de-ropa'];
+const { prendasDeEspalda } = __m['espalda'];
+const { mezclar, escapar, num } = __m['util'];
+const { CAMPOS_DESCRIPTIVOS, attr, compactar, contexto, deformarRuta, hashCorto, rotarRuta, trazoDe, validarPersona } = __m['svg-ayudas'];
+
 
 /** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
 function renderizar(persona, opciones = {}) {
@@ -4237,7 +4418,10 @@ function renderizar(persona, opciones = {}) {
   return opciones.compacto ? compactar(svg) : svg;
 }
 
-Object.assign(__e, { compactar, renderizar });
+
+
+Object.assign(__e, { renderizar });
+__e.compactar = __m['svg-ayudas'].compactar;
 return __e;
 })();
 
@@ -4264,11 +4448,11 @@ const ETNIAS_AMPLIADAS = [
   E('irlandes', 'Irlandés', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'irland', pieles: 'porcelana clara', cabellos: [['pelirrojo', 2.5], ['castano', 3], ['castano-claro', 2], ['castano-oscuro', 2], ['negro', 1.5]], peinados: 'corto trenza-una recogido', barba: 0.4, altura: [162, 174] }),
   E('godo-anglosajon', 'Visigodo y anglosajón', { grupo: 'Europa', regiones: 'germano', prefijos: 'visigod anglosaj', pieles: 'porcelana clara', cabellos: CLARO, peinados: 'largo-liso corto trenza-una', barba: 0.7, altura: [158, 171], conf: 'baja' }),
   // ----- Caucaso, Asia central, Siberia, Himalaya -----
-  E('caucasico', 'Georgiano, armenio y circasiano', { grupo: 'Cáucaso', regiones: 'caucaso', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto trenzas-dos recogido', barba: 0.6, altura: [158, 171] }),
+  E('caucasico', 'Georgiano, armenio y circasiano', { grupo: 'Cáucaso', regiones: 'caucaso', prefijos: 'caucasic', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto trenzas-dos recogido', barba: 0.6, altura: [158, 171] }),
   E('mongol', 'Mongol', { grupo: 'Asia central', regiones: 'asia-central', prefijos: 'mongol', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'trenza-una trenzas-dos monos-laterales corto', barba: 0.2, altura: [155, 167] }),
   E('kazajo-turquico', 'Kazajo y pueblos túrquicos de Asia central', { grupo: 'Asia central', regiones: 'asia-central', prefijos: 'kazaj', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'corto trenzas-dos recogido', barba: 0.35, altura: [157, 169] }),
   E('siberiano-yakuto', 'Pueblos de Siberia (yakutos, evenkos, nenets)', { grupo: 'Siberia', regiones: 'siberia', pieles: 'clara clara-calida oliva-clara', cabellos: OSC, peinados: 'trenzas-dos largo-liso corto', barba: 0.15, altura: [152, 164], corpulencia: [['media', 3], ['robusta', 3]] }),
-  E('tibetano', 'Tibetano', { grupo: 'Himalaya', regiones: 'asia-himalaya', pieles: 'clara-calida oliva-clara oliva canela', cabellos: OSC, peinados: 'trenza-una trenzas-dos corto', barba: 0.15, altura: [155, 167], corpulencia: [['media', 3], ['robusta', 2.5]] }),
+  E('tibetano', 'Tibetano', { grupo: 'Himalaya', regiones: 'asia-himalaya', prefijos: 'tibetan', pieles: 'clara-calida oliva-clara oliva canela', cabellos: OSC, peinados: 'trenza-una trenzas-dos corto', barba: 0.15, altura: [155, 167], corpulencia: [['media', 3], ['robusta', 2.5]] }),
   // ----- India y sudeste asiático -----
   E('rajasthani', 'Rajastaní y rajput', { grupo: 'Asia', regiones: 'asia-sur-regional', prefijos: 'rajput rajasthan', pieles: 'oliva canela bronce', cabellos: [['negro', 8], ['negro-azulado', 2]], peinados: 'trenza-una recogido corto', barba: 0.6, altura: [152, 167] }),
   E('punjabi-sij', 'Panyabí (incluye sijs)', { grupo: 'Asia', regiones: 'asia-sur-regional', prefijos: 'punjab', pieles: 'oliva-clara oliva canela', cabellos: [['negro', 8], ['negro-azulado', 1], ['castano-oscuro', 1]], peinados: 'trenza-una recogido corto', barba: 0.8, altura: [155, 171] }),
@@ -4298,7 +4482,7 @@ const ETNIAS_AMPLIADAS = [
   E('kurdo', 'Kurdo', { grupo: 'Medio Oriente y África del norte', regiones: 'medio-oriente', prefijos: 'kurd', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto trenzas-dos largo-liso', barba: 0.7, altura: [157, 170] }),
   E('yemenita', 'Yemenita', { grupo: 'Medio Oriente y África del norte', regiones: 'medio-oriente', prefijos: 'yemenit', pieles: 'oliva canela bronce', cabellos: [['negro', 7], ['castano-oscuro', 2]], peinados: 'corto trenzas-dos', barba: 0.7, altura: [152, 165] }),
   // ----- África -----
-  E('etiope-habesha', 'Etíope y eritreo (habesha)', { grupo: 'África subsahariana', regiones: 'africa-cuerno', pieles: 'canela bronce cobre castana', cabellos: NEG, peinados: 'trenzas-pegadas trenzas-dos corto rapado', barba: 0.35, altura: [156, 168], corpulencia: [['delgada', 3], ['media', 3]] }),
+  E('etiope-habesha', 'Etíope y eritreo (habesha)', { grupo: 'África subsahariana', regiones: 'africa-cuerno', prefijos: 'etiop', pieles: 'canela bronce cobre castana', cabellos: NEG, peinados: 'trenzas-pegadas trenzas-dos corto rapado', barba: 0.35, altura: [156, 168], corpulencia: [['delgada', 3], ['media', 3]] }),
   E('tuareg', 'Tuareg', { grupo: 'África subsahariana', regiones: 'africa-sahel', prefijos: 'tuareg', pieles: 'oliva canela bronce cobre', cabellos: NEG, peinados: 'corto trenzas-dos', barba: 0.2, altura: [160, 173], corpulencia: [['delgada', 3], ['media', 3]] }),
   E('hausa-fulani', 'Hausa y fulani', { grupo: 'África subsahariana', regiones: 'africa-sahel', prefijos: 'hausa fulani', pieles: 'canela bronce cobre castana ebano-claro', cabellos: NEG, peinados: 'rapado trenzas-pegadas trenzas-dos', barba: 0.4, altura: [158, 171] }),
   E('yoruba', 'Yoruba', { grupo: 'África subsahariana', regiones: 'africa-oeste', prefijos: 'yoruba', pieles: 'castana ebano-claro ebano ebano-profundo', cabellos: NEG, peinados: 'rapado trenzas-pegadas corto', barba: 0.35, altura: [158, 170] }),
@@ -4371,6 +4555,29 @@ Object.assign(__e, { ETNIAS_PUEBLOS });
 return __e;
 })();
 
+__m['datos/etnias-cobertura'] = (() => {
+const __e = {};
+// Pueblos que le faltaban al catálogo para que la cobertura por país tuviera ropa propia (ver `src/cobertura.js`):
+// centroamericanos, africanos de la costa atlántica, ucranianos, moldavos, luxemburgueses y malteses.
+// Todos de confianza baja y con nota: son imágenes genéricas hechas con prendas del catálogo, sin fuente.
+
+const { E, MED, CLARO, MESTIZO } = __m['datos/ayuda'];
+
+const ETNIAS_COBERTURA = [
+  E('centroamericano', 'Centroamericano (ladino y mestizo)', { grupo: 'Latinoamérica', regiones: 'latinoamerica-moderna hispanoamerica-colonial', prefijos: 'centroam', pieles: 'clara-calida oliva-clara oliva canela bronce', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.4, altura: [150, 164], conf: 'baja' }),
+  E('africano-atlantico', 'Africano de la costa atlántica (Senegambia a Angola)', { grupo: 'África subsahariana', regiones: 'africa-oeste', prefijos: 'afatl', pieles: 'castana ebano-claro ebano ebano-profundo', cabellos: [['negro', 10]], peinados: 'rapado corto trenzas-dos rizos', barba: 0.35, altura: [158, 172], conf: 'baja', nota: 'Cientos de pueblos con ropa muy distinta: es una imagen genérica de la costa atlántica, no la de un pueblo concreto.' }),
+  E('ucraniano', 'Ucraniano', { grupo: 'Europa', regiones: 'eslavo europa-campesina', prefijos: 'ucrani', pieles: 'porcelana clara clara-calida', cabellos: CLARO, peinados: 'corto trenzas-dos corona-trenzas', barba: 0.4, altura: [162, 175], conf: 'baja' }),
+  E('moldavo', 'Moldavo', { grupo: 'Europa', regiones: 'eslavo europa-campesina', prefijos: 'moldav', pieles: 'porcelana clara clara-calida', cabellos: MED, peinados: 'corto trenzas-dos recogido', barba: 0.4, altura: [160, 173], conf: 'baja' }),
+  E('luxemburgues', 'Luxemburgués', { grupo: 'Europa', regiones: 'europa-campesina europa-xix', prefijos: 'luxemburg', pieles: 'porcelana clara', cabellos: CLARO, peinados: 'corto recogido', barba: 0.4, altura: [164, 177], conf: 'baja' }),
+  E('maltes', 'Maltés', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'maltes', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto recogido', barba: 0.45, altura: [158, 171], conf: 'baja' }),
+  E('andino-mestizo', 'Andino mestizo (Bolivia y Ecuador)', { grupo: 'Pueblos andinos', regiones: 'andes', prefijos: 'andin', pieles: 'clara-calida oliva-clara oliva canela bronce cobre', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.2, altura: [150, 163], conf: 'baja' }),
+  E('indochino', 'Camboyano y laosiano (khmer y lao)', { grupo: 'Sudeste asiático', regiones: 'sudeste-asiatico sudeste-regional', prefijos: 'indochin', pieles: 'oliva canela bronce cobre', cabellos: [['negro', 8], ['negro-azulado', 2]], peinados: 'corto recogido trenza-una', barba: 0.1, altura: [152, 165], conf: 'baja', nota: 'Imagen genérica de la ropa de diario; no distingue entre khmer, lao ni otros pueblos de la región.' }),
+];
+
+Object.assign(__e, { ETNIAS_COBERTURA });
+return __e;
+})();
+
 __m['datos/etnias'] = (() => {
 const __e = {};
 // Pueblos y culturas para estimar, a partir de la etnia, la región del atuendo, la piel, el cabello, los peinados,
@@ -4385,6 +4592,7 @@ const __e = {};
 const { E, OSC, CLARO, MED, MESTIZO } = __m['datos/ayuda'];
 const { ETNIAS_AMPLIADAS } = __m['datos/etnias-ampliadas'];
 const { ETNIAS_PUEBLOS } = __m['datos/etnias-pueblos'];
+const { ETNIAS_COBERTURA } = __m['datos/etnias-cobertura'];
 
 const ETNIAS = [
   // ----- Chile y el cono sur -----
@@ -4397,16 +4605,16 @@ const ETNIAS = [
   E('selknam', 'Selk\'nam (ona)', { grupo: 'Pueblos de la Patagonia y Tierra del Fuego', regiones: 'patagonia-fueguina', prefijos: 'selknam', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'largo-liso corto', barba: 0.05, altura: [165, 178], corpulencia: [['media', 4], ['robusta', 2]], nota: 'Se cuentan entre los pueblos más altos de América en los registros del siglo XIX.' }),
   E('kawesqar', 'Kawésqar y yagán', { grupo: 'Pueblos de la Patagonia y Tierra del Fuego', regiones: 'patagonia-fueguina', prefijos: 'kawesqar', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'largo-liso corto', barba: 0.05, altura: [148, 160], nota: 'Pueblos canoeros; el catálogo los representa con trajes de piel genéricos de la región.' }),
   E('rapanui', 'Rapanui', { grupo: 'Polinesia', regiones: 'rapa-nui', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'corto largo-ondulado trenza-una mono-alto', barba: 0.3, altura: [160, 172], corpulencia: [['media', 3], ['robusta', 3]] }),
-  E('polinesio', 'Polinesio', { grupo: 'Polinesia', regiones: 'polinesia rapa-nui', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'corto largo-ondulado trenza-una mono-alto', barba: 0.3, altura: [160, 173], corpulencia: [['media', 3], ['robusta', 3]] }),
+  E('polinesio', 'Polinesio', { grupo: 'Polinesia', regiones: 'polinesia rapa-nui', prefijos: 'polinesia', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'corto largo-ondulado trenza-una mono-alto', barba: 0.3, altura: [160, 173], corpulencia: [['media', 3], ['robusta', 3]] }),
   E('criollo-chileno', 'Criollo y mestizo chileno', { grupo: 'Chile', regiones: 'chile-rural hispanoamerica-colonial', pieles: 'clara-calida oliva-clara oliva canela', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido bob', barba: 0.4, altura: [155, 167], nota: 'Mezcla de ascendencia europea e indígena; la piel se estima en un rango amplio.' }),
   E('espanol', 'Español y vasco', { grupo: 'Europa', regiones: 'hispanoamerica-colonial europa-moderna europa-xix europa-medieval', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto recogido bob', barba: 0.45, altura: [157, 168] }),
   E('rioplatense', 'Criollo rioplatense', { grupo: 'Río de la Plata', regiones: 'rio-de-la-plata', pieles: 'clara clara-calida oliva-clara oliva', cabellos: MESTIZO, peinados: 'corto', barba: 0.5, altura: [158, 170] }),
   E('afrodescendiente', 'Afrodescendiente de las Américas', { grupo: 'Pueblos africanos y afrodescendientes', regiones: 'hispanoamerica-colonial africa-oeste', pieles: 'castana ebano-claro ebano', cabellos: [['negro', 9], ['castano-oscuro', 1]], peinados: 'afro rizos trenzas-dos rapado corto', barba: 0.4, altura: [158, 170], nota: 'El catálogo no tiene trajes específicos de comunidades afrodescendientes de las Américas: usa los coloniales y los de África occidental.' }),
   // ----- Mesoamérica y Norteamérica -----
-  E('maya', 'Maya', { grupo: 'Pueblos de Mesoamérica', regiones: 'mesoamerica', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'trenzas-dos largo-liso flequillo', barba: 0.05, altura: [145, 157] }),
+  E('maya', 'Maya', { grupo: 'Pueblos de Mesoamérica', regiones: 'mesoamerica', prefijos: 'maya', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'trenzas-dos largo-liso flequillo', barba: 0.05, altura: [145, 157] }),
   E('nahua', 'Nahua (azteca)', { grupo: 'Pueblos de Mesoamérica', regiones: 'mesoamerica', pieles: 'canela bronce cobre', cabellos: OSC, peinados: 'coletas corona-trenzas flequillo corto', barba: 0.05, altura: [147, 160] }),
   E('pueblos-llanuras', 'Pueblos de las llanuras norteamericanas', { grupo: 'Pueblos de Norteamérica', regiones: 'norteamerica', pieles: 'canela bronce cobre oliva', cabellos: OSC, peinados: 'trenzas-dos largo-liso', barba: 0.05, altura: [160, 174] }),
-  E('inuit', 'Inuit', { grupo: 'Pueblos del Ártico', regiones: 'artico', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'trenzas-dos largo-liso corto', barba: 0.08, altura: [150, 160], corpulencia: [['media', 3], ['robusta', 3]] }),
+  E('inuit', 'Inuit', { grupo: 'Pueblos del Ártico', regiones: 'artico', prefijos: 'inuit', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'trenzas-dos largo-liso corto', barba: 0.08, altura: [150, 160], corpulencia: [['media', 3], ['robusta', 3]] }),
   // ----- Europa -----
   E('europeo-occidental', 'Europeo occidental', { grupo: 'Europa', regiones: 'europa-medieval europa-moderna europa-xix', pieles: 'porcelana clara clara-calida', cabellos: CLARO, peinados: 'corto bob trenza-una recogido', barba: 0.4, altura: [160, 171] }),
   E('europeo-mediterraneo', 'Europeo mediterráneo (italiano, griego)', { grupo: 'Europa', regiones: 'roma grecia bizancio europa-moderna europa-xix europa-medieval', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto recogido romano', barba: 0.5, altura: [157, 169] }),
@@ -4437,6 +4645,7 @@ const ETNIAS = [
   E('maasai', 'Maasái', { grupo: 'África subsahariana', regiones: 'africa-este-sur', prefijos: 'maasai', pieles: 'ebano-claro ebano ebano-profundo', cabellos: [['negro', 10]], peinados: 'rapado rastas', barba: 0.05, altura: [165, 178], corpulencia: [['delgada', 3], ['media', 3]], nota: 'Estatura alta y complexión delgada son típicas de los registros de pastores de África oriental.' }),
   ...ETNIAS_AMPLIADAS,
   ...ETNIAS_PUEBLOS,
+  ...ETNIAS_COBERTURA,
 ];
 
 const ETNIAS_POR_ID = Object.fromEntries(ETNIAS.map((e) => [e.id, e]));
@@ -4825,47 +5034,40 @@ Object.assign(__e, { noValido, ESTILOS_ROPA_NUEVA, ESQUEMAS, SALUDOS, validarOpc
 return __e;
 })();
 
-__m['generador'] = (() => {
+__m['generador-catalogo'] = (() => {
 const __e = {};
-// Generador de personas: elige un atuendo del catálogo (o inventa uno), le pone colores y devuelve la
-// descripción que `renderizar` dibuja. Con la misma semilla y las mismas opciones sale siempre lo mismo.
-
-const { hexARgb, crearAzar, variar, mezclar, oscurecer, aclarar, luminancia, hexAHsl, hslAHex, limitar, esHex } = __m['util'];
-const { PIELES, CABELLOS, TINTES, TINTES_POR_ID } = __m['datos/colores'];
-const { PRENDAS_POR_ID, PRENDAS } = __m['datos/prendas'];
-const { ATUENDOS, ATUENDOS_POR_ID, REGIONES } = __m['datos/atuendos'];
-const { MANDIBULAS_ID, PEINADOS, BARBAS, TOCADOS } = __m['cabeza'];
+// Consulta del catálogo de atuendos.
+const { CABELLOS, PIELES, TINTES } = __m['datos/colores'];
+const { PRENDAS } = __m['datos/prendas'];
+const { ATUENDOS } = __m['datos/atuendos'];
+const { BARBAS, PEINADOS, TOCADOS } = __m['cabeza'];
 const { PATRONES_ID } = __m['patrones'];
-const { CORPULENCIAS, POSTURAS, POSE_FIRME, SALUDOS_ESTILO, poseAleatoria } = __m['cuerpo'];
-const { renderizar } = __m['svg'];
-const { ETNIAS, ETNIAS_POR_ID } = __m['datos/etnias'];
-const { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre, perfilDe, PERFILES } = __m['datos/colores-prendas'];
-const { medidas } = __m['cuerpo'];
-const { validarOpciones } = __m['validacion'];
-const { TIPOS } = __m['tipos-de-ropa'];
-
-// ---------- Consulta del catálogo ----------
+const { ETNIAS } = __m['datos/etnias'];
+const { PERFILES } = __m['datos/colores-prendas'];
 
 const contiene = (epoca, anio) => anio === undefined || anio === null || (anio >= epoca[0] && anio <= epoca[1]);
 
 /** Prendas que solo se usan de adulto (armadura, toga, hábito, sotana, estola…). */
 const SOLO_ADULTO = new Set(['lorica-segmentata', 'lorica-escamas', 'pteruges', 'toga', 'toga-praetexta', 'stola', 'habito-monje', 'sotana', 'sobrepelliz', 'cuerda-franciscana', 'escapulario', 'casaca', 'frac', 'saco-terno', 'saco-cruzado', 'traje-sastre', 'vestido-novia', 'vestido-luto']);
+
 /** Edades de un atuendo: las que declara, o desde los 16 si lleva una prenda de adulto, o todas. */
 function edadesDe(a) {
   if (a.edades) return a.edades;
   return a.prendas.some((id) => SOLO_ADULTO.has(id)) ? [16, 100] : [2, 100];
 }
+
 const INFANTIL_MAX = 12;
+
 const esInfantil = (a) => a.edades && a.edades[1] <= INFANTIL_MAX;
 
 /**
- * Atuendos que cumplen los filtros: { region, anio, sexo, clase, edad }. Con `edad`: no salen los de adulto para un niño
+ * Atuendos que cumplen los filtros: { region, anio, sexo, clase, edad }. `excluirPrefijos` quita los atuendos cuyo id empieza con alguno de esos prefijos. Con `edad`: no salen los de adulto para un niño
  * ni los infantiles para un adulto, y hasta los 12 años se prefieren los infantiles si los hay.
  */
-function buscarAtuendos({ region, regiones, prefijos, anio, sexo, clase, edad } = {}) {
+function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad } = {}) {
   const rs = regiones ?? (region ? [region] : null);
   const r = ATUENDOS.filter((a) =>
-    (!rs || rs.includes(a.region)) && (!prefijos || prefijos.some((p) => a.id.startsWith(p))) && contiene(a.epoca, anio) && (!sexo || a.sexo === sexo) && (!clase || a.clase === clase)
+    (!rs || rs.includes(a.region)) && (!prefijos || prefijos.some((p) => a.id.startsWith(p))) && (!excluirPrefijos || !excluirPrefijos.some((p) => a.id.startsWith(p))) && contiene(a.epoca, anio) && (!sexo || a.sexo === sexo) && (!clase || a.clase === clase)
     && (edad === undefined || edad === null || (edad >= edadesDe(a)[0] && edad <= edadesDe(a)[1])));
   if (edad !== undefined && edad !== null && edad <= INFANTIL_MAX) {
     const ninos = r.filter(esInfantil);
@@ -4875,6 +5077,7 @@ function buscarAtuendos({ region, regiones, prefijos, anio, sexo, clase, edad } 
 }
 
 function listarRegiones() { return { ...REGIONES }; }
+
 function listarCatalogo() {
   return { perfilesDeColor: Object.keys(PERFILES).length, atuendos: ATUENDOS.length, prendas: PRENDAS.length, tintes: TINTES.length, pieles: PIELES.length, cabellos: CABELLOS.length,
     etnias: ETNIAS.length, peinados: Object.keys(PEINADOS).length, barbas: Object.keys(BARBAS).length, tocados: Object.keys(TOCADOS).length, patrones: PATRONES_ID.length };
@@ -4883,6 +5086,19 @@ function listarCatalogo() {
 // ---------- Paletas ----------
 
 const disponible = (t, anio) => anio === undefined || (anio >= t.desde && anio <= t.hasta);
+
+Object.assign(__e, { edadesDe, buscarAtuendos, listarRegiones, listarCatalogo, disponible });
+return __e;
+})();
+
+__m['generador-color'] = (() => {
+const __e = {};
+// Paletas y colores de las prendas.
+const { aclarar, crearAzar, hexAHsl, hexARgb, hslAHex, limitar, luminancia, mezclar, oscurecer, variar } = __m['util'];
+const { TINTES, TINTES_POR_ID } = __m['datos/colores'];
+const { distribucionColor, muestrearColor, muestrearColorLibre } = __m['datos/colores-prendas'];
+const { disponible } = __m['generador-catalogo'];
+
 const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2] = hexARgb(b); return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2; };
 
 /**
@@ -5019,7 +5235,21 @@ function variarParams(params, azar, fuerza) {
 
 // ---------- Rasgos de la persona ----------
 
+Object.assign(__e, { tintesDelAnio, generarPaleta, paletaDeAtuendo, coloresDePrenda, enlazarConjuntos, distinguirCapas, variarParams });
+return __e;
+})();
+
+__m['generador-persona'] = (() => {
+const __e = {};
+// Piel, cabello, etnia y estatura.
+const { esHex, limitar, luminancia, mezclar, variar } = __m['util'];
+const { CABELLOS, PIELES } = __m['datos/colores'];
+const { ETNIAS, ETNIAS_POR_ID } = __m['datos/etnias'];
+
 const SEXOS = { f: 'mujer', m: 'hombre' };
+
+/** Prefijos de atuendos que reclaman las demás etnias (todas las que no son `id`). */
+const PREFIJOS_AJENOS = (id) => ETNIAS.filter((e) => e.id !== id).flatMap((e) => e.prefijos ?? []);
 
 function edadAleatoria(azar) {
   return Math.round(azar.ponderado([[azar.entre(3, 12), 1.2], [azar.entre(13, 19), 1], [azar.entre(20, 39), 3.4], [azar.entre(40, 59), 2.4], [azar.entre(60, 88), 1.2]]));
@@ -5105,6 +5335,7 @@ function ajusteEstaturaAnio(anio) {
 }
 
 const RANGO_CONFIANZA = { baja: 0, media: 1, alta: 2 };
+
 /** La menor confianza de las que se combinan: una representación es tan sólida como su parte más débil. */
 function menorConfianza(lista) {
   return lista.reduce((m, c) => (RANGO_CONFIANZA[c] < RANGO_CONFIANZA[m] ? c : m), 'alta');
@@ -5113,6 +5344,136 @@ function menorConfianza(lista) {
 const ESTATURA_REF = { f: 161, m: 174 }; // los promedios con los que medidas() calcula la altura por edad
 
 // ---------- Persona ----------
+
+Object.assign(__e, { SEXOS, PREFIJOS_AJENOS, edadAleatoria, elegirPiel, elegirCabello, normalizarEtnia, sumaPesos, ajusteEstaturaAnio, menorConfianza, ESTATURA_REF });
+return __e;
+})();
+
+__m['generador-ropa'] = (() => {
+const __e = {};
+// Ropa nueva elegida al azar.
+const { crearAzar, oscurecer } = __m['util'];
+const { PATRONES_ID } = __m['patrones'];
+const { validarOpciones } = __m['validacion'];
+const { TIPOS } = __m['tipos-de-ropa'];
+const { generarPaleta } = __m['generador-color'];
+
+// Las variantes salen de tipos-de-ropa.js, la fuente única que también valida las prendas.
+// 'trapelacucha' es un adorno de un pueblo concreto (mapuche): no se mezcla al azar con otros estilos.
+const sinEspecificos = (lista) => lista.filter((x) => x !== 'trapelacucha');
+
+const MANGAS = TIPOS.manga, ESCOTES = TIPOS.escote, BAJOS = TIPOS.bajo, ANCHOS_PANTALON = TIPOS.anchoPantalon;
+
+const CALZADOS = TIPOS.calzado, CUELLOS = sinEspecificos(TIPOS.cuello);
+
+const ROLES_PATRON = PATRONES_ID.filter((p) => !['piel', 'jaspe', 'malla', 'escamas'].includes(p));
+
+function patronAzar(azar, prob) {
+  return azar.bool(prob) ? { tipo: azar.elegir(ROLES_PATRON), escala: Math.round(azar.entre(0.7, 1.4) * 10) / 10, rol: 'secundario' } : undefined;
+}
+
+/**
+ * Inventa una ropa que no está en el catálogo: combina plantillas con parámetros al azar.
+ * estilo: 'sobrio' | 'trabajo' | 'festivo' | 'ceremonial'. Devuelve { prendas, paleta, nombre }.
+ */
+function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', esquema, paleta } = {}) {
+  validarOpciones({ sexo, estilo, esquema, paleta });
+  const azar = crearAzar(`ropa:${semilla}:${sexo}:${estilo}`);
+  const festivo = estilo === 'festivo' || estilo === 'ceremonial';
+  const pal = paleta ?? generarPaleta({ semilla, esquema: esquema ?? (estilo === 'trabajo' ? 'tierra' : festivo ? 'festivo' : azar.elegir(['analogo', 'monocromo', 'complementario'])) });
+  const col = (r = {}) => ({ principal: pal.A, secundario: pal.B, ribete: pal.C, detalle: pal.D, ...r });
+  const out = [];
+  const add = (ranura, plantilla, params, colores, nombre) => out.push({ id: `nueva-${plantilla}-${out.length}`, nombre, ranura, plantilla, params, colores: colores ?? col() });
+  const largoLargo = sexo === 'f' ? azar.bool(0.6) : azar.bool(0.25);
+  const ornato = festivo ? 0.8 : estilo === 'trabajo' ? 0.1 : 0.4;
+
+  // Torso (y a veces falda)
+  const vestido = largoLargo && azar.bool(0.55);
+  const torso = {
+    largo: vestido ? azar.elegir(['pantorrilla', 'tobillo', 'suelo']) : azar.elegir(['cadera', 'muslo-alto', 'muslo', 'rodilla']),
+    manga: estilo === 'trabajo' ? azar.elegir(['corta', 'tres-cuartos', 'larga']) : azar.elegir(MANGAS.filter((m) => m !== 'sin' || azar.bool(0.5))),
+    escote: azar.elegir(ESCOTES), prof: Math.round(azar.entre(0.5, 1.4) * 10) / 10,
+    cintura: vestido ? azar.elegir([0, 0.3, 0.6, 1]) : azar.elegir([0.7, 0.9, 1]),
+    holgura: Math.round(azar.entre(0.006, 0.03) * 1000) / 1000, vuelo: vestido ? Math.round(azar.entre(0.02, 0.18) * 100) / 100 : 0.02,
+    bajo: azar.elegir(BAJOS), ribete: azar.bool(0.6), puños: azar.bool(ornato),
+    pliegues: azar.bool(0.5) ? azar.int(2, 8) : 0,
+    ribeteBajo: azar.bool(ornato) ? Math.round(azar.entre(0.015, 0.035) * 1000) / 1000 : false,
+    bandas: azar.bool(ornato * 0.5) ? azar.elegir(['central', 'lateral']) : undefined,
+    botones: azar.bool(0.3) ? azar.int(3, 8) : 0,
+    cruzada: azar.bool(0.12) ? azar.elegir(['izq', 'der']) : undefined,
+    volantes: vestido && azar.bool(festivo ? 0.4 : 0.1) ? azar.int(1, 3) : 0,
+    patron: patronAzar(azar, festivo ? 0.35 : 0.15),
+    bandaPatron: azar.bool(ornato * 0.5) ? azar.elegir(ROLES_PATRON) : undefined,
+  };
+  // Variantes extra con su propio azar: no cambian los valores de arriba.
+  const extra = azar.hijo('variantes');
+  if (extra.bool(0.2)) torso.forma = extra.elegir(TIPOS.forma);
+  if (extra.bool(0.12)) torso.capucha = true;
+  if (extra.bool(0.15)) torso.bolsillos = extra.elegir(TIPOS.bolsillosTorso);
+  if (extra.bool(0.15)) torso.cuelloCamisa = true;
+  if (extra.bool(0.15)) torso.cinturon = true;
+  if (extra.bool(0.1)) torso.pieles = extra.elegir(TIPOS.pieles);
+  add('torso', 'tunica', torso, col(), vestido ? 'Vestido nuevo' : 'Túnica nueva');
+
+  if (!vestido) {
+    if (sexo === 'f' && azar.bool(0.55)) {
+      add('inferior', 'falda', { largo: azar.elegir(['rodilla', 'pantorrilla', 'tobillo', 'suelo']), vuelo: Math.round(azar.entre(0.03, 0.16) * 100) / 100, cintura: azar.elegir(['natural', 'alta', 'baja']), pliegues: azar.int(2, 8), volantes: azar.bool(0.2) ? azar.int(1, 3) : 0, bajo: azar.elegir(['recto', 'curvo', 'ondulado']), ribeteBajo: azar.bool(ornato) ? 0.02 : false, patron: patronAzar(azar, 0.2) }, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Falda nueva');
+    } else {
+      add('inferior', 'pantalon', { largo: azar.elegir(['bajo-rodilla', 'pantorrilla', 'tobillo']), ancho: azar.elegir(ANCHOS_PANTALON), cintura: azar.elegir(['natural', 'baja']), cordon: azar.bool(0.3), puños: azar.bool(0.3), patron: patronAzar(azar, 0.1) }, col({ principal: pal.C ?? pal.A, ribete: pal.A }), 'Pantalón nuevo');
+    }
+  }
+  // Sobreprenda
+  if (azar.bool(festivo ? 0.55 : 0.4)) {
+    add('sobre', 'chaqueta', { largo: azar.elegir(['cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'pantorrilla']), manga: azar.elegir(['sin', 'sin', 'corta', 'larga', 'ancha']), botones: azar.int(0, 8), cintura: azar.elegir([0.3, 0.6, 0.9]), solapa: azar.bool(0.4), abertura: 0.01, aberturaBajo: azar.elegir([0.012, 0.03, 0.05]), vuelo: 0.04, puños: azar.bool(0.3), pliegues: azar.bool(0.3) ? azar.int(2, 5) : 0, bordadoBorde: azar.bool(ornato * 0.5) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Sobreprenda nueva');
+  }
+  // Capa o manto
+  if (azar.bool(festivo ? 0.5 : 0.3)) {
+    const tipo = azar.elegir(['capa', 'poncho', 'drapeado', 'chal']);
+    const params = { capa: { largo: azar.elegir(['cadera', 'muslo', 'pantorrilla', 'tobillo', 'suelo']), ancho: Math.round(azar.entre(0.6, 1.3) * 10) / 10, cierre: 'broche', ribete: azar.bool(0.6), ribeteBajo: azar.bool(ornato) },
+      poncho: { largo: azar.elegir(['cadera', 'muslo-alto', 'muslo']), ancho: Math.round(azar.entre(0.8, 1.2) * 10) / 10, listas: azar.int(0, 4), punta: Math.round(azar.entre(0.02, 0.09) * 100) / 100, patron: patronAzar(azar, 0.35) },
+      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(['izq', 'der']), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
+      chal: { largo: azar.elegir(['pecho', 'cintura', 'cadera']), flecos: azar.bool(0.5), patron: patronAzar(azar, 0.3) } }[tipo];
+    add('capa', tipo, params, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Manto nuevo');
+  }
+  // Faja, cuello, calzado, accesorios
+  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: Math.round(azar.entre(0.008, 0.05) * 1000) / 1000, hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(['izq', 'der']) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
+  if (azar.bool(festivo ? 0.8 : 0.4)) add('cuello', 'cuello', { tipo: azar.elegir(CUELLOS), colgante: azar.bool(0.4) }, col({ principal: pal.D ?? pal.B, secundario: pal.B }), 'Adorno de cuello nuevo');
+  add('calzado', 'calzado', { tipo: azar.elegir(CALZADOS), hebilla: azar.bool(0.2) }, col({ principal: oscurecer(pal.C ?? pal.A, 0.35), secundario: pal.B }), 'Calzado nuevo');
+  if (azar.bool(ornato * 0.7)) add('accesorio', 'accesorio', { tipo: azar.elegir(['brazaletes', 'bolso']), alto: azar.bool(0.3), lado: azar.elegir(['izq', 'der']) }, col({ principal: pal.D }), 'Accesorio nuevo');
+  return { prendas: out, paleta: pal, nombre: `Ropa nueva (${estilo}), semilla ${semilla}` };
+}
+
+Object.assign(__e, { generarRopaNueva });
+return __e;
+})();
+
+__m['generador'] = (() => {
+const __e = {};
+// Generador de personas: elige un atuendo del catálogo (o inventa uno), le pone colores y devuelve la
+// descripción que `renderizar` dibuja. Con la misma semilla y las mismas opciones sale siempre lo mismo.
+
+const { hexARgb, crearAzar, variar, mezclar, oscurecer, aclarar, luminancia, hexAHsl, hslAHex, limitar, esHex } = __m['util'];
+const { PIELES, CABELLOS, TINTES, TINTES_POR_ID } = __m['datos/colores'];
+const { PRENDAS_POR_ID, PRENDAS } = __m['datos/prendas'];
+const { ATUENDOS, ATUENDOS_POR_ID, REGIONES } = __m['datos/atuendos'];
+const { MANDIBULAS_ID, PEINADOS, BARBAS, TOCADOS } = __m['cabeza'];
+const { PATRONES_ID } = __m['patrones'];
+const { CORPULENCIAS, POSTURAS, POSE_FIRME, SALUDOS_ESTILO, poseAleatoria } = __m['cuerpo'];
+const { renderizar } = __m['svg'];
+const { ETNIAS, ETNIAS_POR_ID } = __m['datos/etnias'];
+const { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre, perfilDe, PERFILES } = __m['datos/colores-prendas'];
+const { medidas } = __m['cuerpo'];
+const { validarOpciones } = __m['validacion'];
+const { TIPOS } = __m['tipos-de-ropa'];
+const { buscarAtuendos } = __m['generador-catalogo'];
+
+const { coloresDePrenda, distinguirCapas, enlazarConjuntos, paletaDeAtuendo, variarParams } = __m['generador-color'];
+
+const { ESTATURA_REF, PREFIJOS_AJENOS, SEXOS, ajusteEstaturaAnio, edadAleatoria, elegirCabello, elegirPiel, menorConfianza, normalizarEtnia, sumaPesos } = __m['generador-persona'];
+const { generarRopaNueva } = __m['generador-ropa'];
+
+
+// ---------- Consulta del catálogo ----------
 
 /**
  * Opciones (todas opcionales; una opción mal escrita lanza un Error, ver validacion.js): semilla, sexo ('f'|'m'), edad (2 a 100),
@@ -5142,13 +5503,16 @@ function generarPersona(opc = {}) {
   } else {
     const regiones = opc.region ? [opc.region] : (etnia ? etnia[0].e.regiones : null);
     const prefijos = opc.region ? null : (etnia ? etnia[0].e.prefijos : null);
-    const f = (extra) => ({ regiones, prefijos, anio, sexo, clase: opc.clase, edad, ...extra });
+    // Una etnia sin trajes con su nombre usa los de su región, pero no los que otro pueblo ya reclamó con su prefijo
+    // (un inuit no se viste de sami, ni un mestizo latinoamericano de criollo de las islas).
+    const excluirPrefijos = !opc.region && etnia && !prefijos ? PREFIJOS_AJENOS(etnia[0].e.id) : null;
+    const f = (extra) => ({ regiones, prefijos, excluirPrefijos, anio, sexo, clase: opc.clase, edad, ...extra });
     const intentos = [
       [f({}), null],
       [f({ clase: undefined }), 'la clase social'],
       [f({ anio: undefined }), 'el año'],
       [f({ clase: undefined, anio: undefined }), 'el año y la clase social'],
-      [f({ prefijos: null, clase: undefined, anio: undefined }), 'el año, la clase social ni el pueblo concreto: es un atuendo de otro pueblo de la misma región'],
+      [f({ prefijos: null, excluirPrefijos: null, clase: undefined, anio: undefined }), 'el año, la clase social ni el pueblo concreto: es un atuendo de otro pueblo de la misma región'],
       [{ anio, sexo, clase: opc.clase, edad }, 'la región'],
       [{ anio, sexo, edad }, 'la región y la clase social'],
       [{ sexo, edad }, 'la región, el año y la clase social'],
@@ -5287,88 +5651,6 @@ function generarPersona(opc = {}) {
 
 // ---------- Ropa nueva ----------
 
-// Las variantes salen de tipos-de-ropa.js, la fuente única que también valida las prendas.
-// 'trapelacucha' es un adorno de un pueblo concreto (mapuche): no se mezcla al azar con otros estilos.
-const sinEspecificos = (lista) => lista.filter((x) => x !== 'trapelacucha');
-const MANGAS = TIPOS.manga, ESCOTES = TIPOS.escote, BAJOS = TIPOS.bajo, ANCHOS_PANTALON = TIPOS.anchoPantalon;
-const CALZADOS = TIPOS.calzado, CUELLOS = sinEspecificos(TIPOS.cuello);
-const ROLES_PATRON = PATRONES_ID.filter((p) => !['piel', 'jaspe', 'malla', 'escamas'].includes(p));
-
-function patronAzar(azar, prob) {
-  return azar.bool(prob) ? { tipo: azar.elegir(ROLES_PATRON), escala: Math.round(azar.entre(0.7, 1.4) * 10) / 10, rol: 'secundario' } : undefined;
-}
-
-/**
- * Inventa una ropa que no está en el catálogo: combina plantillas con parámetros al azar.
- * estilo: 'sobrio' | 'trabajo' | 'festivo' | 'ceremonial'. Devuelve { prendas, paleta, nombre }.
- */
-function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', esquema, paleta } = {}) {
-  validarOpciones({ sexo, estilo, esquema, paleta });
-  const azar = crearAzar(`ropa:${semilla}:${sexo}:${estilo}`);
-  const festivo = estilo === 'festivo' || estilo === 'ceremonial';
-  const pal = paleta ?? generarPaleta({ semilla, esquema: esquema ?? (estilo === 'trabajo' ? 'tierra' : festivo ? 'festivo' : azar.elegir(['analogo', 'monocromo', 'complementario'])) });
-  const col = (r = {}) => ({ principal: pal.A, secundario: pal.B, ribete: pal.C, detalle: pal.D, ...r });
-  const out = [];
-  const add = (ranura, plantilla, params, colores, nombre) => out.push({ id: `nueva-${plantilla}-${out.length}`, nombre, ranura, plantilla, params, colores: colores ?? col() });
-  const largoLargo = sexo === 'f' ? azar.bool(0.6) : azar.bool(0.25);
-  const ornato = festivo ? 0.8 : estilo === 'trabajo' ? 0.1 : 0.4;
-
-  // Torso (y a veces falda)
-  const vestido = largoLargo && azar.bool(0.55);
-  const torso = {
-    largo: vestido ? azar.elegir(['pantorrilla', 'tobillo', 'suelo']) : azar.elegir(['cadera', 'muslo-alto', 'muslo', 'rodilla']),
-    manga: estilo === 'trabajo' ? azar.elegir(['corta', 'tres-cuartos', 'larga']) : azar.elegir(MANGAS.filter((m) => m !== 'sin' || azar.bool(0.5))),
-    escote: azar.elegir(ESCOTES), prof: Math.round(azar.entre(0.5, 1.4) * 10) / 10,
-    cintura: vestido ? azar.elegir([0, 0.3, 0.6, 1]) : azar.elegir([0.7, 0.9, 1]),
-    holgura: Math.round(azar.entre(0.006, 0.03) * 1000) / 1000, vuelo: vestido ? Math.round(azar.entre(0.02, 0.18) * 100) / 100 : 0.02,
-    bajo: azar.elegir(BAJOS), ribete: azar.bool(0.6), puños: azar.bool(ornato),
-    pliegues: azar.bool(0.5) ? azar.int(2, 8) : 0,
-    ribeteBajo: azar.bool(ornato) ? Math.round(azar.entre(0.015, 0.035) * 1000) / 1000 : false,
-    bandas: azar.bool(ornato * 0.5) ? azar.elegir(['central', 'lateral']) : undefined,
-    botones: azar.bool(0.3) ? azar.int(3, 8) : 0,
-    cruzada: azar.bool(0.12) ? azar.elegir(['izq', 'der']) : undefined,
-    volantes: vestido && azar.bool(festivo ? 0.4 : 0.1) ? azar.int(1, 3) : 0,
-    patron: patronAzar(azar, festivo ? 0.35 : 0.15),
-    bandaPatron: azar.bool(ornato * 0.5) ? azar.elegir(ROLES_PATRON) : undefined,
-  };
-  // Variantes extra con su propio azar: no cambian los valores de arriba.
-  const extra = azar.hijo('variantes');
-  if (extra.bool(0.2)) torso.forma = extra.elegir(TIPOS.forma);
-  if (extra.bool(0.12)) torso.capucha = true;
-  if (extra.bool(0.15)) torso.bolsillos = extra.elegir(TIPOS.bolsillosTorso);
-  if (extra.bool(0.15)) torso.cuelloCamisa = true;
-  if (extra.bool(0.15)) torso.cinturon = true;
-  if (extra.bool(0.1)) torso.pieles = extra.elegir(TIPOS.pieles);
-  add('torso', 'tunica', torso, col(), vestido ? 'Vestido nuevo' : 'Túnica nueva');
-
-  if (!vestido) {
-    if (sexo === 'f' && azar.bool(0.55)) {
-      add('inferior', 'falda', { largo: azar.elegir(['rodilla', 'pantorrilla', 'tobillo', 'suelo']), vuelo: Math.round(azar.entre(0.03, 0.16) * 100) / 100, cintura: azar.elegir(['natural', 'alta', 'baja']), pliegues: azar.int(2, 8), volantes: azar.bool(0.2) ? azar.int(1, 3) : 0, bajo: azar.elegir(['recto', 'curvo', 'ondulado']), ribeteBajo: azar.bool(ornato) ? 0.02 : false, patron: patronAzar(azar, 0.2) }, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Falda nueva');
-    } else {
-      add('inferior', 'pantalon', { largo: azar.elegir(['bajo-rodilla', 'pantorrilla', 'tobillo']), ancho: azar.elegir(ANCHOS_PANTALON), cintura: azar.elegir(['natural', 'baja']), cordon: azar.bool(0.3), puños: azar.bool(0.3), patron: patronAzar(azar, 0.1) }, col({ principal: pal.C ?? pal.A, ribete: pal.A }), 'Pantalón nuevo');
-    }
-  }
-  // Sobreprenda
-  if (azar.bool(festivo ? 0.55 : 0.4)) {
-    add('sobre', 'chaqueta', { largo: azar.elegir(['cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'pantorrilla']), manga: azar.elegir(['sin', 'sin', 'corta', 'larga', 'ancha']), botones: azar.int(0, 8), cintura: azar.elegir([0.3, 0.6, 0.9]), solapa: azar.bool(0.4), abertura: 0.01, aberturaBajo: azar.elegir([0.012, 0.03, 0.05]), vuelo: 0.04, puños: azar.bool(0.3), pliegues: azar.bool(0.3) ? azar.int(2, 5) : 0, bordadoBorde: azar.bool(ornato * 0.5) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Sobreprenda nueva');
-  }
-  // Capa o manto
-  if (azar.bool(festivo ? 0.5 : 0.3)) {
-    const tipo = azar.elegir(['capa', 'poncho', 'drapeado', 'chal']);
-    const params = { capa: { largo: azar.elegir(['cadera', 'muslo', 'pantorrilla', 'tobillo', 'suelo']), ancho: Math.round(azar.entre(0.6, 1.3) * 10) / 10, cierre: 'broche', ribete: azar.bool(0.6), ribeteBajo: azar.bool(ornato) },
-      poncho: { largo: azar.elegir(['cadera', 'muslo-alto', 'muslo']), ancho: Math.round(azar.entre(0.8, 1.2) * 10) / 10, listas: azar.int(0, 4), punta: Math.round(azar.entre(0.02, 0.09) * 100) / 100, patron: patronAzar(azar, 0.35) },
-      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(['izq', 'der']), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
-      chal: { largo: azar.elegir(['pecho', 'cintura', 'cadera']), flecos: azar.bool(0.5), patron: patronAzar(azar, 0.3) } }[tipo];
-    add('capa', tipo, params, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Manto nuevo');
-  }
-  // Faja, cuello, calzado, accesorios
-  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: Math.round(azar.entre(0.008, 0.05) * 1000) / 1000, hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(['izq', 'der']) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
-  if (azar.bool(festivo ? 0.8 : 0.4)) add('cuello', 'cuello', { tipo: azar.elegir(CUELLOS), colgante: azar.bool(0.4) }, col({ principal: pal.D ?? pal.B, secundario: pal.B }), 'Adorno de cuello nuevo');
-  add('calzado', 'calzado', { tipo: azar.elegir(CALZADOS), hebilla: azar.bool(0.2) }, col({ principal: oscurecer(pal.C ?? pal.A, 0.35), secundario: pal.B }), 'Calzado nuevo');
-  if (azar.bool(ornato * 0.7)) add('accesorio', 'accesorio', { tipo: azar.elegir(['brazaletes', 'bolso']), alto: azar.bool(0.3), lado: azar.elegir(['izq', 'der']) }, col({ principal: pal.D }), 'Accesorio nuevo');
-  return { prendas: out, paleta: pal, nombre: `Ropa nueva (${estilo}), semilla ${semilla}` };
-}
-
 /** Una persona con ropa inventada en lugar de un atuendo del catálogo. */
 function generarPersonaConRopaNueva(opc = {}) {
   const semilla = opc.semilla ?? 1;
@@ -5393,7 +5675,15 @@ function generarSVG(opc = {}) {
 
 
 
-Object.assign(__e, { POSE_FIRME, poseAleatoria, muestrearColorLibre, renderizar, PIELES, CABELLOS, TINTES, ATUENDOS, PRENDAS, REGIONES, CORPULENCIAS, POSTURAS, ETNIAS, TINTES_POR_ID, distribucionColor, catalogoColores, muestrearColor, perfilDe, PERFILES, edadesDe, buscarAtuendos, listarRegiones, listarCatalogo, tintesDelAnio, generarPaleta, generarPersona, generarRopaNueva, generarPersonaConRopaNueva, generarSVG });
+
+Object.assign(__e, { POSE_FIRME, poseAleatoria, muestrearColorLibre, renderizar, PIELES, CABELLOS, TINTES, ATUENDOS, PRENDAS, REGIONES, CORPULENCIAS, POSTURAS, ETNIAS, TINTES_POR_ID, distribucionColor, catalogoColores, muestrearColor, perfilDe, PERFILES, generarPersona, generarPersonaConRopaNueva, generarSVG });
+__e.buscarAtuendos = __m['generador-catalogo'].buscarAtuendos;
+__e.edadesDe = __m['generador-catalogo'].edadesDe;
+__e.listarCatalogo = __m['generador-catalogo'].listarCatalogo;
+__e.listarRegiones = __m['generador-catalogo'].listarRegiones;
+__e.generarPaleta = __m['generador-color'].generarPaleta;
+__e.tintesDelAnio = __m['generador-color'].tintesDelAnio;
+__e.generarRopaNueva = __m['generador-ropa'].generarRopaNueva;
 __e.PEINADOS = __m['cabeza'].PEINADOS;
 __e.BARBAS = __m['cabeza'].BARBAS;
 __e.TOCADOS = __m['cabeza'].TOCADOS;
