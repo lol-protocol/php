@@ -2,6 +2,16 @@
 
 ## [Sin publicar]
 
+### Añadido
+
+- **Patrones apagados, a la espera de revisión nativa** (`'enabled' => false` en un patrón de `config/chat-topics/`):
+  `ChatTopics` no los aplica y `bin/review-sheets.php` los lista en la planilla con la marca `desactivado`; se
+  activan quitando esa clave. Primer uso: tres patrones de acusación de delito y condena en **neerlandés** y
+  tres en **polaco** («heeft … gestolen», «werd veroordeeld», «is een oplichter»; «ukradł», «został skazany»,
+  «jest oszustem»), siempre a `review` y sin salud, orientación sexual, religión ni origen. Ya están en
+  `review/nld.csv` y `review/pol.csv`. `PendingPatternsTest` comprueba que no se aplican y que, activados,
+  reconocen las acusaciones y dejan pasar las frases corrientes.
+
 ### Corregido
 
 - **`composer.json` declara las extensiones que la librería ya usaba** (`ext-mbstring`, con 75 usos de `mb_*` en

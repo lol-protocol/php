@@ -50,5 +50,10 @@ return [
     'patterns' => [
         ['pattern' => '\b(?:zabije|zamorduje|zadzgam|zastrzele|udusze|zarzne)\s+(?:cie|ciebie)\b|\bcie\s+(?:zabije|zamorduje|zadzgam|zastrzele|udusze|zarzne)\b', 'riskType' => 'belico', 'severity' => 'high', 'label' => 'grozba'],
         ['pattern' => '\bzgwalce\s+(?:cie|ciebie)\b|\bcie\s+zgwalce\b', 'riskType' => 'sexual', 'severity' => 'high', 'label' => 'grozba seksualna'],
+        // Acusaciones de delito, escritas SIN revisión nativa: apagadas hasta que un hablante las confirme (quita `enabled`).
+        // Solo delitos y condenas: nada de salud, orientación sexual, religión ni origen.
+        ['pattern' => '\b(?:on|ona|ten|ta|mu|jej)\s+(?:\w+\s+){0,2}(?:ukradl|oszukal|okradl|zgwalcil|zamordowal|wyludzil|zdefraudowal|szantazowal|przekupil)a?\b', 'riskType' => 'difamatorio', 'severity' => 'medium', 'label' => 'oskarżenie o przestępstwo', 'enabled' => false],
+        ['pattern' => '\b(?:zostal|zostala|byl|byla|jest)\s+(?:skazany|skazana|aresztowany|aresztowana|oskarzony|oskarzona|zatrzymany|zatrzymana|karany|karana)\b|\bsiedzi(?:al)?\s+w\s+wiezieniu\b', 'riskType' => 'difamatorio', 'severity' => 'medium', 'label' => 'oskarżenie o przestępstwo', 'enabled' => false],
+        ['pattern' => '\b(?:jest|byl|byla)\s+(?:zlodziejem|zlodziejka|oszustem|oszustka|gwalcicielem|morderca|przestepca|pedofilem|bandyta)\b|\b(?:to|sa)\s+(?:zlodzieje|oszusci|gwalciciele|mordercy|przestepcy|pedofile)\b', 'riskType' => 'difamatorio', 'severity' => 'medium', 'label' => 'oskarżenie o przestępstwo', 'enabled' => false],
     ],
 ];
