@@ -41,8 +41,12 @@ Registro de contradicciones encontradas durante el diseño, con la resolución p
 | 35 | Cuándo un aviso sensible pasa a `error` | Máximo 3 intentos, uno por ciclo del cron; `sensitive_event` suma `intentos_titular` e `intentos_afectada`. | Decidido (2-dic-2026) |
 | 36 | «Sistema de correo existente» y proveedor externo | `MailSender` del host sigue siendo la superficie y envía por el proveedor externo. | Decidido (2-dic-2026) |
 | 37 | `ventana_id` sin definir | Fecha UTC de inicio de la ventana en Conce; el mes en POS. | Decidido (2-dic-2026) |
-| 38 | Caducidad de los enlaces de baja y Preferencias | Token que no se adivina y caduca a los 30 días, ambos. Un enlace caducado lleva a pedir uno nuevo (propuesta). | Decidido (2-dic-2026) |
+| 38 | Caducidad de los enlaces de baja y Preferencias | Token que no se adivina y caduca a los 30 días, ambos. Un enlace caducado lleva a pedir uno nuevo con el correo (confirmado el 3-dic-2026). | Decidido (2-dic-2026) |
 | 39 | Umbral M del coleccionista | M = 40 como valor inicial, a calibrar con datos de uso. | Decidido (2-dic-2026) |
+| 40 | Identificadores de `campo` | `nombre_legal`, `fecha_nacimiento`, `fecha_defuncion`, `filiacion`, `adopcion`, `notas_biograficas` y `marcado_sensible`; Conce puede ajustarlos al validar el contrato. | Decidido (3-dic-2026) |
+| 41 | Plazo de `preferencias_aviso` | Mientras exista la cuenta. | Decidido (3-dic-2026) |
+| 42 | Enlace caducado | Página para pedir uno nuevo con el correo; misma respuesta exista o no el correo. | Decidido (3-dic-2026) |
+| 43 | Generación del token de los enlaces | Aleatorio de 32 bytes; la base guarda el hash y la caducidad (`tokens_enlace`, propuesta; plazo: hasta que caduque). | Decidido (3-dic-2026) |
 
 ## Notas
 - Quedan abiertas: la 5 (se decide al implementar), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 17 (se fija al implementar), la 21 (falta el nombre del proveedor de correo y el país de sus servidores) y la 31 (falta el país del VPS del host).

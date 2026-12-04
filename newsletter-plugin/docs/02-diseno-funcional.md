@@ -42,7 +42,7 @@ EventoSensible = { id, arbol_id, ref_registro, campo, tipo_cambio, clasificacion
 
 `id` es la clave de idempotencia: un reintento del cron no duplica el aviso. El evento no lleva valores del dato (docs/01, sección 5), y el aviso no nombra el campo cuando es de categoría especial (decidido el 25-nov-2026). Si un destinatario apagó los avisos desde Preferencias, el plugin deja su campo en `null` y el aviso no se le envía; si los dos campos quedan en `null`, registra el evento y no llama al adaptador (decidido el 25-nov-2026).
 
-`campo` es el identificador del campo que cambió (por ejemplo `fecha_nacimiento`), nunca su valor (decidido el 2-dic-2026). El plugin lo compara con su lista de campos sensibles (docs/01, §5) y lo nombra en el aviso solo si no es categoría especial. **[PROPUESTA]** Los identificadores los fija el host con Conce.
+`campo` es el identificador del campo que cambió (por ejemplo `fecha_nacimiento`), nunca su valor (decidido el 2-dic-2026). El plugin lo compara con su lista de campos sensibles (docs/01, §5) y lo nombra en el aviso solo si no es categoría especial. Los identificadores son `nombre_legal`, `fecha_nacimiento`, `fecha_defuncion`, `filiacion`, `adopcion`, `notas_biograficas` y `marcado_sensible`, este último para cualquier otro campo que el host marque (decidido el 3-dic-2026). Conce puede ajustarlos al validar el contrato.
 
 `clasificacion` es la lista de categorías sensibles que el revisor del host detectó en el cambio; queda vacía si no detectó ninguna (decidido el 26-nov-2026). **[PROPUESTA]** Identificadores: `salud`, `origen_etnico`, `creencias`, `vida_sexual` y `opinion_politica`. El revisor etiqueta cada coincidencia como «dato sensible (…)»; el host las traduce, y el suicidio se informa como `salud`. El plugin las compara con su lista (docs/01, §5): si coincide alguna, el aviso no nombra el campo. Si `clasificacion` falta o viene incompleta, el evento se trata como sensible.
 
@@ -57,7 +57,8 @@ Almacenamiento propio por integración, en un PostgreSQL propio del plugin, que 
 - `queue_item(id, user_id, ref_contenido, creado_at, estado)`
 - `send_log(user_id, ventana_id, enviado_at, estado)`, con clave única (user_id, ventana_id). `ventana_id` es la fecha UTC de inicio de la ventana en Conce y el mes (`2027-01`) en POS (decidido el 2-dic-2026)
 - `sensitive_event(id, ref_registro, campo, tipo_cambio, clasificacion, detectado_at, estado_titular, estado_afectada, notificado_titular_at, notificado_afectada_at, intentos_titular, intentos_afectada)`, solo en Conce: un estado por destinatario, en la misma fila (decidido el 26-nov-2026). `estado_titular` y `estado_afectada` toman `pendiente`, `enviado`, `omitido` (el destinatario apagó los avisos o no existe) o `error` (tras 3 intentos fallidos, contados en `intentos_*`) **[PROPUESTA]**
-- `preferencias_aviso(user_id, avisos_sensibles, actualizado_at)`, solo en Conce **[PROPUESTA]**: guarda si cada destinatario (titular o persona afectada con cuenta) apagó los avisos sensibles (decidido el 25-nov-2026; la tabla es una propuesta)
+- `preferencias_aviso(user_id, avisos_sensibles, actualizado_at)`, solo en Conce **[PROPUESTA]**: guarda si cada destinatario (titular o persona afectada con cuenta) apagó los avisos sensibles (decidido el 25-nov-2026; la tabla es una propuesta, y su plazo, mientras exista la cuenta, se decidió el 3-dic-2026)
+- `tokens_enlace(token_hash, user_id, tipo, caduca_at)` **[PROPUESTA]**: `tipo` es `baja` o `preferencias`. El token es aleatorio (32 bytes) y solo se guarda su hash; caduca a los 30 días y se puede revocar (decidido el 3-dic-2026)
 
 ---
 
