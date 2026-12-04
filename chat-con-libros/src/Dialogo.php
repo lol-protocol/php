@@ -10,6 +10,10 @@ namespace ChatLibros;
  * Con IA, el modelo solo se llama cuando la búsqueda encontró pasajes: si el libro no habla de
  * eso, se dice «no encuentro» sin gastar una llamada y sin darle pie a inventar. Si la llamada
  * falla, se muestra la búsqueda normal con un aviso.
+ *
+ * @phpstan-import-type Pasaje from Libro
+ * @phpstan-type Turno array{pregunta:string, respuesta:string}
+ * @phpstan-type Respuesta array{texto:string, modo:string, citas:list<Pasaje>, aviso?:string}
  */
 final class Dialogo
 {
@@ -36,24 +40,24 @@ final class Dialogo
     }
 
     /**
-     * @param list<array{pregunta:string, respuesta:string}> $historial turnos anteriores, del más viejo al más nuevo
-     * @return array{texto:string, modo:string, citas:list<array{capitulo:string, texto:string}>, aviso?:string}
+     * @param list<Turno> $historial turnos anteriores, del más viejo al más nuevo
+     * @return Respuesta
      *         modo: «reglas» (saludo, autor, resumen…), «busqueda» (pasajes citados) o «ia»
      */
     public function responder(string $pregunta, array $historial = []): array
     {
         $regla = $this->conversador->intencion($pregunta);
         if ($regla !== null) {
-            return ['texto' => $regla, 'modo' => 'reglas', 'citas' => []];
+            return self::respuesta($regla, 'reglas');
         }
         if ($this->generador === null) {
-            return ['texto' => $this->conversador->responder($pregunta), 'modo' => 'busqueda', 'citas' => []];
+            return self::respuesta($this->conversador->responder($pregunta), 'busqueda');
         }
 
         $historial = array_slice($historial, -self::MAX_HISTORIAL);
         $pasajes = $this->conversador->pasajesPara($this->consulta($pregunta, $historial), self::MAX_PASAJES_IA);
         if ($pasajes === []) {
-            return ['texto' => $this->conversador->noEncuentro($pregunta), 'modo' => 'busqueda', 'citas' => []];
+            return self::respuesta($this->conversador->noEncuentro($pregunta), 'busqueda');
         }
 
         $citas = array_map(
@@ -64,21 +68,31 @@ final class Dialogo
             $libro = $this->conversador->libro();
             $texto = $this->generador->generar($libro->titulo, $libro->autor, $pregunta, $citas, $historial);
         } catch (GeneradorError $e) {
-            return [
-                'texto' => $this->conversador->responder($pregunta),
-                'modo' => 'busqueda',
-                'citas' => [],
-                'aviso' => 'No pude consultar a Claude: ' . $e->getMessage() . ' Te muestro lo que dice el libro.',
-            ];
+            return self::respuesta(
+                $this->conversador->responder($pregunta),
+                'busqueda',
+                [],
+                'No pude consultar a Claude: ' . $e->getMessage() . ' Te muestro lo que dice el libro.',
+            );
         }
-        return ['texto' => $texto, 'modo' => 'ia', 'citas' => $citas];
+        return self::respuesta($texto, 'ia', $citas);
+    }
+
+    /**
+     * @param list<Pasaje> $citas
+     * @return Respuesta
+     */
+    private static function respuesta(string $texto, string $modo, array $citas = [], ?string $aviso = null): array
+    {
+        $respuesta = ['texto' => $texto, 'modo' => $modo, 'citas' => $citas];
+        return $aviso === null ? $respuesta : $respuesta + ['aviso' => $aviso];
     }
 
     /**
      * Qué buscar en el libro: una pregunta corta («¿y la hermana?») se completa con la anterior,
      * porque sola no alcanza para encontrar nada.
      *
-     * @param list<array{pregunta:string, respuesta:string}> $historial
+     * @param list<Turno> $historial
      */
     private function consulta(string $pregunta, array $historial): string
     {

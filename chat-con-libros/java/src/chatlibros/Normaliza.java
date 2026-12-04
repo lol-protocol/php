@@ -1,10 +1,13 @@
 package chatlibros;
 
+import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.Charset;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 /**
@@ -37,6 +40,14 @@ public final class Normaliza {
         } catch (CharacterCodingException e) {
             return new String(bytes, desde, bytes.length - desde, Charset.forName("windows-1252"));
         }
+    }
+
+    /**
+     * Port de Normaliza::leer: el texto de un archivo como String (ver aUtf8); null si no es un archivo. Lo repetían
+     * Libro, Sinonimos y Equivalencias.
+     */
+    public static String leer(Path ruta) throws IOException {
+        return Files.isRegularFile(ruta) ? aUtf8(Files.readAllBytes(ruta)) : null;
     }
 
     /** Minúsculas y sin acentos ni otras marcas (ñ pasa a n, ß a ss). */

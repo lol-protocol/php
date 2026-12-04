@@ -24,6 +24,12 @@ final class Parafrasea
     /** Solo elige y presenta; el texto queda como lo escribió el autor. */
     public const ORIGINAL = 'original';
 
+    /** Si es uno de los dos estilos; acepta cualquier tipo porque viene de un JSON o de la línea de comandos. */
+    public static function esEstilo(mixed $estilo): bool
+    {
+        return in_array($estilo, [self::MODERNO, self::ORIGINAL], true);
+    }
+
     /** Largo (en caracteres) desde el que una oración se recorta a su cláusula principal, y debajo del cual no se entiende sola. */
     private const ORACION_LARGA = 320;
     private const ORACION_CORTA = 90;

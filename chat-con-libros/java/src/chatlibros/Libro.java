@@ -1,7 +1,7 @@
 package chatlibros;
 
 import java.io.IOException;
-import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -78,7 +78,7 @@ public record Libro(String titulo, String autor, List<Pasaje> pasajes, String id
         String capitulo = "Inicio";
         List<String> parrafo = new ArrayList<>();
 
-        for (String linea : texto.split("\r\n|\n|\r", -1)) {
+        for (String linea : Lineas.de(texto)) {
             String l = linea.trim();
 
             if (l.isEmpty()) {
@@ -124,7 +124,11 @@ public record Libro(String titulo, String autor, List<Pasaje> pasajes, String id
     }
 
     public static Libro desdeArchivo(Path ruta) throws IOException {
-        return desdeTexto(Normaliza.aUtf8(Files.readAllBytes(ruta)));
+        String texto = Normaliza.leer(ruta);
+        if (texto == null) {
+            throw new NoSuchFileException(ruta.toString());
+        }
+        return desdeTexto(texto);
     }
 
     private static boolean esMetadato(String etiqueta, Etiquetas et) {

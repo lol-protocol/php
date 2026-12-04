@@ -1,7 +1,6 @@
 package chatlibros;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -42,8 +41,9 @@ public final class Sinonimos {
     public static Sinonimos desdeArchivos(Idioma idioma, Path... rutas) throws IOException {
         Sinonimos sinonimos = new Sinonimos(idioma);
         for (Path ruta : rutas) {
-            if (Files.isRegularFile(ruta)) {
-                sinonimos.agregarTexto(Normaliza.aUtf8(Files.readAllBytes(ruta)));
+            String texto = Normaliza.leer(ruta);
+            if (texto != null) {
+                sinonimos.agregarTexto(texto);
             }
         }
         return sinonimos;
@@ -60,11 +60,7 @@ public final class Sinonimos {
     }
 
     public void agregarTexto(String texto) {
-        for (String linea : texto.split("\r\n|\n|\r", -1)) {
-            linea = linea.trim();
-            if (linea.isEmpty() || linea.startsWith("#")) {
-                continue;
-            }
+        for (String linea : Lineas.utiles(texto)) {
             List<String> grupo = new ArrayList<>();
             for (String palabra : linea.split(",", -1)) {
                 for (String t : idioma.terminos(palabra)) {

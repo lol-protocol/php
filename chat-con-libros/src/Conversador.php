@@ -11,6 +11,9 @@ namespace ChatLibros;
  * con su capítulo (pasajesPara). En un libro largo, en vez de citar el pasaje tal cual, lo dice
  * con otras palabras con reglas y tablas (Parafrasea, que descarta lo que no salga del pasaje).
  * Si nada pasa el umbral, lo dice.
+ *
+ * @phpstan-import-type Pasaje from Libro
+ * @phpstan-type Cita array{capitulo:string, texto:string, puntaje:float}
  */
 final class Conversador
 {
@@ -29,7 +32,7 @@ final class Conversador
     /** Solo en la búsqueda en dos pasos: índice del texto de los pasajes, sin el título. */
     private ?Indice $indiceTexto = null;
 
-    /** @var list<array{capitulo:string, texto:string}> lo que se busca: párrafos o ventanas de oraciones */
+    /** @var list<Pasaje> lo que se busca: párrafos o ventanas de oraciones */
     private array $unidades;
 
     private Ajustes $ajustes;
@@ -134,7 +137,7 @@ final class Conversador
 
     public function conEstilo(string $estilo): void
     {
-        if ($estilo !== Parafrasea::MODERNO && $estilo !== Parafrasea::ORIGINAL) {
+        if (!Parafrasea::esEstilo($estilo)) {
             throw new \InvalidArgumentException("Estilo desconocido: $estilo");
         }
         $this->estilo = $estilo;
@@ -223,7 +226,7 @@ final class Conversador
      * Los pasajes del libro que más se parecen a la pregunta (con sus sinónimos), del más
      * parecido al menos, y solo los que pasan el umbral.
      *
-     * @return list<array{capitulo:string, texto:string, puntaje:float}>
+     * @return list<Cita>
      */
     public function pasajesPara(string $pregunta, int $max = self::MAX_CITAS): array
     {
@@ -248,7 +251,7 @@ final class Conversador
      * así que sirven para elegirlo, pero no para elegir una frase dentro de él.
      *
      * @param list<string> $terminos
-     * @return list<array{capitulo:string, texto:string, puntaje:float}>
+     * @return list<Cita>
      */
     private function enDosPasos(array $terminos, int $max): array
     {
@@ -291,7 +294,7 @@ final class Conversador
         return null;
     }
 
-    /** @return array{capitulo:string, texto:string, puntaje:float} la unidad de búsqueda $i con el puntaje dado */
+    /** @return Cita la unidad de búsqueda $i con el puntaje dado */
     private function resultado(int $i, float $puntaje): array
     {
         return ['capitulo' => $this->unidades[$i]['capitulo'], 'texto' => $this->unidades[$i]['texto'], 'puntaje' => $puntaje];

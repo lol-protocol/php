@@ -16,6 +16,8 @@ namespace ChatLibros;
  *
  * Necesita las extensiones zip y dom de PHP. Solo PHP: el port a Java no lee EPUB.
  * Lo que no hace: imágenes, notas al pie enlazadas ni fórmulas (solo el texto), ni PDF.
+ *
+ * @phpstan-import-type Pasaje from Libro
  */
 final class Epub
 {
@@ -86,17 +88,17 @@ final class Epub
         }
         $this->rechazarSiTieneDrm();
 
-        $contenedor = $this->xpath($this->entrada('META-INF/container.xml') ?? '');
+        $contenedor = $this->xpathDe('META-INF/container.xml');
         $rutaOpf = $contenedor?->evaluate("string(//*[local-name()='rootfile']/@full-path)");
         if (!is_string($rutaOpf) || $rutaOpf === '') {
             throw new \RuntimeException('El EPUB no tiene META-INF/container.xml con su libro de paquete (.opf).');
         }
         $rutaOpf = self::resolver('', $rutaOpf) ?? '';
-        $opf = $this->xpath($this->entrada($rutaOpf) ?? '');
+        $opf = $this->xpathDe($rutaOpf);
         if ($opf === null) {
             throw new \RuntimeException('No se pudo leer el paquete .opf del EPUB.');
         }
-        $base = dirname($rutaOpf) === '.' ? '' : dirname($rutaOpf);
+        $base = self::carpetaDe($rutaOpf);
 
         $titulo = self::limpiar((string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='title'][1])"));
         $autores = [];
@@ -162,7 +164,7 @@ final class Epub
         foreach ($manifiesto as $item) {
             if ($item['ruta'] !== null && str_contains($item['propiedades'], ' nav ')) {
                 $doc = self::htmlADom($this->entrada($item['ruta']) ?? '');
-                $carpeta = dirname($item['ruta']) === '.' ? '' : dirname($item['ruta']);
+                $carpeta = self::carpetaDe($item['ruta']);
                 foreach ((new \DOMXPath($doc))->query('//nav//a[@href]') ?: [] as $a) {
                     /** @var \DOMElement $a */
                     $ruta = self::resolver($carpeta, $a->getAttribute('href'));
@@ -179,9 +181,9 @@ final class Epub
 
         $idNcx = (string) $opf->evaluate("string(//*[local-name()='spine']/@toc)");
         $ncx = $manifiesto[$idNcx] ?? null;
-        $xp = $ncx !== null && $ncx['ruta'] !== null ? $this->xpath($this->entrada($ncx['ruta']) ?? '') : null;
+        $xp = $ncx !== null && $ncx['ruta'] !== null ? $this->xpathDe($ncx['ruta']) : null;
         if ($ncx !== null && $ncx['ruta'] !== null && $xp !== null) {
-            $carpeta = dirname($ncx['ruta']) === '.' ? '' : dirname($ncx['ruta']);
+            $carpeta = self::carpetaDe($ncx['ruta']);
             foreach ($xp->query("//*[local-name()='navPoint']") ?: [] as $punto) {
                 if (!$punto instanceof \DOMElement) {
                     continue;
@@ -201,7 +203,7 @@ final class Epub
      * capítulo (y no es un pasaje); el título de la tabla de contenido manda sobre el primer
      * encabezado si lo incluye («Capítulo 1: El relojero» sobre «Capítulo 1»).
      *
-     * @return list<array{capitulo:string, texto:string}>
+     * @return list<Pasaje>
      */
     private static function pasajesDeHtml(string $html, ?string $tituloToc, int $n): array
     {
@@ -290,8 +292,8 @@ final class Epub
      * PASAJE_MINIMO, sin pasar de PASAJE_MAXIMO: un diálogo de frases de tres palabras no se
      * puede buscar de una en una.
      *
-     * @param list<array{capitulo:string, texto:string}> $pasajes
-     * @return list<array{capitulo:string, texto:string}>
+     * @param list<Pasaje> $pasajes
+     * @return list<Pasaje>
      */
     private static function unirCortos(array $pasajes): array
     {
@@ -365,6 +367,19 @@ final class Epub
             $partes[] = $parte;
         }
         return $partes === [] ? null : implode('/', $partes);
+    }
+
+    /** El XML de una entrada del zip, listo para consultar con XPath; null si falta o no es XML. */
+    private function xpathDe(string $nombre): ?\DOMXPath
+    {
+        return $this->xpath($this->entrada($nombre) ?? '');
+    }
+
+    /** La carpeta de una ruta del zip, o «» si está en la raíz. */
+    private static function carpetaDe(string $ruta): string
+    {
+        $carpeta = dirname($ruta);
+        return $carpeta === '.' ? '' : $carpeta;
     }
 
     private function xpath(string $xml): ?\DOMXPath
