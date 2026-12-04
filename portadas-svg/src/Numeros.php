@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg;
 
-/** Números escritos a mano en una celda de una hoja de cálculo. */
+/** Números escritos a mano en una celda de una hoja de cálculo, y números escritos para el lector o para un SVG. */
 final class Numeros
 {
     /**
@@ -18,5 +18,13 @@ final class Numeros
         }
 
         return (float) str_replace(',', '.', $valor);
+    }
+
+    /** Un número con a lo sumo `$decimales` decimales y sin ceros sobrantes ni separador suelto: 135, 4,8 o 461.6 según `$separador`. */
+    public static function sinCeros(float $valor, int $decimales, string $separador = '.'): string
+    {
+        $texto = number_format($valor, $decimales, $separador, '');
+
+        return str_contains($texto, $separador) ? rtrim(rtrim($texto, '0'), $separador) : $texto;
     }
 }

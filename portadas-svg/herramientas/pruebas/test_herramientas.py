@@ -7,6 +7,7 @@ corren en cualquier sitio con `pip install fonttools brotli uharfbuzz`.
 """
 
 import importlib.util
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,6 +16,8 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 HERRAMIENTAS = Path(__file__).resolve().parent.parent
+# Los scripts importan `comun`, que está a su lado.
+sys.path.insert(0, str(HERRAMIENTAS))
 
 
 def cargar(nombre: str):

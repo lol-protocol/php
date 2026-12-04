@@ -82,12 +82,11 @@ return [
             Generador::escribir(libroDeEjemplo(['isbn' => '978-0-306-40615-7']), "$dir/bien");
             Generador::escribir(libroDeEjemplo(['isbn' => '978-0-306-40615-8']), "$dir/malo");
             Generador::escribir(libroDeEjemplo(), "$dir/sin");
-            $leer = static fn (string $ruta): string => (string) file_get_contents($ruta);
-            $bien = $leer("$dir/bien/contratapa.svg");
+            $bien = leer("$dir/bien/contratapa.svg");
             verdadero(str_contains($bien, 'fill="#000000"'), 'las barras van en negro');
             verdadero(str_contains($bien, '780306') && str_contains($bien, '406157'), 'los dígitos van bajo las barras');
             foreach (['malo', 'sin'] as $caso) {
-                verdadero(!str_contains($leer("$dir/$caso/contratapa.svg"), 'fill="#000000"'), "$caso: el hueco queda en blanco");
+                verdadero(!str_contains(leer("$dir/$caso/contratapa.svg"), 'fill="#000000"'), "$caso: el hueco queda en blanco");
             }
         });
     },

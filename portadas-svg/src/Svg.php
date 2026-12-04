@@ -78,7 +78,7 @@ final class Svg
     /** Número con punto decimal y sin ceros sobrantes: 135, 4.8, 461.6. */
     public static function n(float $valor): string
     {
-        $texto = rtrim(rtrim(number_format($valor, 3, '.', ''), '0'), '.');
+        $texto = Numeros::sinCeros($valor, 3);
 
         return $texto === '-0' ? '0' : $texto;
     }
