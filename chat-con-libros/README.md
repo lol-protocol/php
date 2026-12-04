@@ -178,6 +178,17 @@ carpeta con varios libros, que se consulta como una colección),
 escribe tu pregunta y, si el modo con IA está disponible, marca la casilla. Cada respuesta dice
 cómo se obtuvo (reglas, pasajes del libro, o IA) y, con IA, deja ver los pasajes usados.
 
+**La página habla el idioma del libro.** Al elegir un libro cambian el título, los botones, el saludo, las
+etiquetas y el idioma de la página (`<html lang>`): el chino para un libro en chino, el ruso para uno en ruso, y
+en inglés para un idioma sin perfil o que no se reconoce. Los textos están en `datos/idiomas/<código>.tsv`
+(`mensaje.web.*`) y la API los manda con la lista de libros (`textos`, por idioma); cada libro de la lista
+trae además su `idioma` y si tiene `estilos`, y la casilla de «texto como lo escribió el autor» solo aparece en
+los que tienen tabla de modernización. Los errores de la API por una pregunta o un libro (libro no disponible,
+pregunta demasiado larga, IA no disponible, libro ilegible o vacío) salen en el idioma de la pregunta, o en el
+del libro si no se distingue, y los de la terminal al arrancar (la cabecera, el aviso del modo con IA y el del
+estilo), en el del libro. Lo que no se traduce: los errores técnicos del protocolo (`Host` ajeno, cuerpo que no
+es JSON, método incorrecto…), el motivo que da el SDK de Anthropic y el texto de `--ayuda` y de las opciones de la terminal.
+
 Está pensada para tu propio computador, no para publicarla en internet: no tiene cuentas ni
 límites de uso, y el modo con IA gasta el saldo de tu clave. Por eso, la API (`src/Api.php`):
 

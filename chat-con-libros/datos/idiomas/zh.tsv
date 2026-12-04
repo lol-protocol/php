@@ -11,6 +11,7 @@
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	zh
 nombre	中文
 escritura	cjk
@@ -56,3 +57,34 @@ mensaje.estilo.moderno	现代风格：我用现代语言转述，原文放在下
 mensaje.estilo.no-disponible	这本书没有现代化对照表（<书名>.modernizar.json），所以总是按原样显示。
 mensaje.sin-titulo	无题的书
 mensaje.sin-autor	作者不详
+mensaje.web.titulo	与书对话
+mensaje.web.sub	向一本书提问，它会用自己的段落回答。
+mensaje.web.libro	书
+mensaje.web.estilo-original	按作者原文显示
+mensaje.web.usar-ia	用 AI（Claude）撰写回答
+mensaje.web.ia-nota	启用后，你的问题、最近几轮对话和找到的段落会发送到 Anthropic 的 API（不是整本书）。
+mensaje.web.ia-no	不可用。
+mensaje.web.pregunta	你的问题
+mensaje.web.ejemplo	输入你关于这本书的问题
+mensaje.web.preguntar	提问
+mensaje.web.buscando	正在搜索……
+mensaje.web.saludo	你好。你正在与《{titulo}》对话。随便问关于这本书的问题：我会用书中的段落回答。
+mensaje.web.pasajes	引用的段落（{n}）
+mensaje.web.coleccion	{n} 本书的合集
+mensaje.web.ilegible	无法读取：{motivo}
+mensaje.web.sin-libros	没有书：请把 .txt 或 .epub 放进 ejemplos/ 或 mis-libros/（或放入含多本书的文件夹）。
+mensaje.web.error	出了点问题。
+mensaje.web.error-carga	无法加载书籍。
+mensaje.web.etiqueta.reglas	规则回答
+mensaje.web.etiqueta.busqueda	书中的段落（未使用 AI）
+mensaje.web.etiqueta.ia	由 AI 根据书中段落撰写
+mensaje.error.libro	这本书不可用。
+mensaje.error.larga	问题太长（最多 {max} 个字符）。
+mensaje.error.ia	AI 模式不可用。{motivo}
+mensaje.error.ilegible	无法读取这本书：{motivo}
+mensaje.error.sin-texto	这本书没有可读的文字。
+mensaje.cli.cabecera	《{titulo}》，{autor} — {n} 段（{idioma}）。
+mensaje.cli.cabecera-coleccion	《{titulo}》，{autor} — {libros} 本书，{n} 段（{idioma}）。
+mensaje.cli.ia	AI 模式：你的问题、最近几轮对话和找到的段落会发送到 Anthropic 的 API，而不是整本书。
+mensaje.cli.estilo	{estilo}风格：/original 按书中原样显示，/moderno 用现代语言讲述。
+mensaje.cli.escribe	输入你的问题（或 “salir”）。

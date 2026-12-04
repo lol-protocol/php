@@ -11,6 +11,7 @@
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	es
 nombre	español
 escritura	latina
@@ -58,3 +59,34 @@ mensaje.estilo.moderno	Estilo moderno: te lo cuento en lenguaje actual, con el t
 mensaje.estilo.no-disponible	Este libro no tiene tabla de modernización (<libro>.modernizar.json), así que se muestra siempre tal como está.
 mensaje.sin-titulo	Libro sin título
 mensaje.sin-autor	autor desconocido
+mensaje.web.titulo	Chat con libros
+mensaje.web.sub	Pregúntale a un libro. Te responde con sus propios pasajes.
+mensaje.web.libro	Libro
+mensaje.web.estilo-original	Mostrar el texto como lo escribió el autor
+mensaje.web.usar-ia	Redactar la respuesta con IA (Claude)
+mensaje.web.ia-nota	Al usarla se envían tu pregunta, los últimos turnos y los pasajes encontrados a la API de Anthropic (no el libro entero).
+mensaje.web.ia-no	No disponible.
+mensaje.web.pregunta	Tu pregunta
+mensaje.web.ejemplo	Escribe tu pregunta sobre el libro
+mensaje.web.preguntar	Preguntar
+mensaje.web.buscando	Buscando…
+mensaje.web.saludo	Hola. Estás hablando con «{titulo}». Pregúntame lo que quieras sobre el libro: te respondo con sus pasajes.
+mensaje.web.pasajes	Pasajes usados ({n})
+mensaje.web.coleccion	colección de {n} libros
+mensaje.web.ilegible	no se pudo leer: {motivo}
+mensaje.web.sin-libros	No hay libros: pon un .txt o un .epub en ejemplos/ o en mis-libros/ (o una carpeta con varios libros).
+mensaje.web.error	Algo salió mal.
+mensaje.web.error-carga	No pude cargar los libros.
+mensaje.web.etiqueta.reglas	Respuesta por reglas
+mensaje.web.etiqueta.busqueda	Pasajes del libro, sin IA
+mensaje.web.etiqueta.ia	Redactada con IA a partir de pasajes del libro
+mensaje.error.libro	Ese libro no está disponible.
+mensaje.error.larga	La pregunta es demasiado larga (máximo {max} caracteres).
+mensaje.error.ia	El modo con IA no está disponible. {motivo}
+mensaje.error.ilegible	No se pudo leer ese libro: {motivo}
+mensaje.error.sin-texto	Ese libro no tiene texto que leer.
+mensaje.cli.cabecera	«{titulo}», {autor} — {n} pasajes ({idioma}).
+mensaje.cli.cabecera-coleccion	«{titulo}», {autor} — {libros} libros, {n} pasajes ({idioma}).
+mensaje.cli.ia	Modo con IA: a la API de Anthropic se envían tu pregunta, los últimos turnos y los pasajes encontrados, no el libro entero.
+mensaje.cli.estilo	Estilo {estilo}: /original muestra el texto tal como está en el libro y /moderno lo cuenta en lenguaje actual.
+mensaje.cli.escribe	Escribe tu pregunta (o «salir»).
