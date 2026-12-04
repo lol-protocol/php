@@ -28,9 +28,7 @@ final class Generador
      */
     public static function escribir(Libro $libro, string $directorio, bool $textoATrazos = false, array $ocultas = []): array
     {
-        if (!is_dir($directorio) && !mkdir($directorio, 0777, true)) {
-            throw new \RuntimeException("No se pudo crear la carpeta $directorio.");
-        }
+        self::crearCarpeta($directorio);
 
         // Todo se calcula antes de tocar el disco: si algo falla al dibujar, la carpeta no cambia.
         $medidas = new Medidas($libro);
@@ -282,16 +280,28 @@ final class Generador
         return array_diff_key(self::PIEZAS, [$excluida => true]);
     }
 
+    /**
+     * Crea la carpeta (y las que falten) o lanza una excepción con un mensaje en español. El `@` es a propósito:
+     * el aviso de PHP diría lo mismo y saldría además del error, con la ruta en inglés.
+     */
+    public static function crearCarpeta(string $directorio): void
+    {
+        if (!is_dir($directorio) && !@mkdir($directorio, 0777, true) && !is_dir($directorio)) {
+            throw new \RuntimeException("No se pudo crear la carpeta $directorio.");
+        }
+    }
+
     private static function borrar(string $ruta): void
     {
-        if (is_file($ruta) && !unlink($ruta)) {
+        if (is_file($ruta) && !@unlink($ruta)) {
             throw new \RuntimeException("No se pudo borrar $ruta.");
         }
     }
 
-    private static function guardar(string $ruta, string $contenido): void
+    /** Escribe el archivo o lanza una excepción: un archivo que no se pudo escribir no puede pasar por escrito. */
+    public static function guardar(string $ruta, string $contenido): void
     {
-        if (file_put_contents($ruta, $contenido) === false) {
+        if (@file_put_contents($ruta, $contenido) === false) {
             throw new \RuntimeException("No se pudo escribir $ruta.");
         }
     }
