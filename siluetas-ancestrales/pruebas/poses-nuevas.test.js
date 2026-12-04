@@ -5,6 +5,7 @@ import { generarPersona, renderizar, PRENDAS } from '../src/index.js';
 import { medidas, poseAleatoria, SALUDOS_ESTILO } from '../src/cuerpo.js';
 import { crearAzar } from '../src/util.js';
 import { puntosDeRuta } from './ayuda.js';
+import { validarOpciones } from '../src/validacion.js';
 
 const media = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
@@ -91,4 +92,25 @@ test('los estilos de saludo levantan la mano a distinta altura y un valor explí
   assert.equal(generarPersona({ semilla: 3, pose: { saludoEstilo: 'alto', saludo: { codo: 40 } } }).cuerpo.pose.saludo.codo, 40);
   assert.throws(() => generarPersona({ pose: { saludoEstilo: 'frenetico' } }), /pose\.saludoEstilo.*alto, medio, bajo, inclinado/);
   assert.throws(() => generarPersona({ pose: { manos: 'rezando' } }), /pose\.manos.*juntas, plegaria, cruzados, jarras/);
+});
+
+test('saludo «ambas» levanta las dos manos, también con capa, y la figura sigue siendo XML válido', () => {
+  for (const conCapa of [false, true]) {
+    const p = generarPersona({ semilla: 3, saludo: 'ambas', ...(conCapa ? { atuendo: 'roma-senador' } : {}) });
+    const M = medidas({ ...p.cuerpo, saludo: 'ambas' });
+    assert.deepEqual(M.saludoLados, [-1, 1]);
+    assert.equal(M.brazos[1].tipo, 'saludo');
+    assert.equal(M.brazos[-1].tipo, 'saludo');
+    const svg = renderizar(p);
+    assert.equal((svg.match(/data-saludo=/g) ?? []).length, 2);
+    assert.match(svg, /data-saludo="derecha"/);
+    assert.match(svg, /data-saludo="izquierda"/);
+  }
+});
+
+test('saludo «ambas» ignora pose.manos y lo acepta la validación y la CLI', () => {
+  const p = generarPersona({ semilla: 3, saludo: 'ambas', pose: { manos: 'juntas' } });
+  const M = medidas({ ...p.cuerpo, saludo: 'ambas' });
+  assert.equal(M.brazos[1].tipo, 'saludo');
+  assert.doesNotThrow(() => validarOpciones({ saludo: 'ambas' }));
 });
