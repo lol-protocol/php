@@ -1,11 +1,11 @@
 // Names that are used but declared nowhere in a module's source.
-import { parse } from "acorn";
 import { scopeHandlers } from "./handlers-scope.js";
 import { simpleHandlers } from "./handlers-simple.js";
 
 const HANDLERS = { ...scopeHandlers, ...simpleHandlers };
 
-export function undefinedNames(source) {
+/** `parse` is acorn's: this folder has no packages of its own, each module passes the one it installed. */
+export function undefinedNames(source, parse) {
   const ast = parse(source, { ecmaVersion: "latest", sourceType: "module", allowHashBang: true });
   const w = { missing: new Set() };
 

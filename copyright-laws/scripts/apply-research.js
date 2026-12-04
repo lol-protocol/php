@@ -7,18 +7,11 @@
 //
 // Afterwards: npm run build && npm run changes
 import { parse } from "csv-parse/sync";
-import { pathToFileURL } from "node:url";
 import * as dataset from "./lib/dataset.js";
 import { createApplyResearch } from "../../leyes-comunes/apply-research-core.js";
+import { runMain } from "../../leyes-comunes/run-main.js";
 
 // The engine is shared with the other laws module; see ../../leyes-comunes/apply-research-core.js.
 export const { applyResearch, main } = createApplyResearch({ dataset, parse });
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try {
-    process.exit(main());
-  } catch (error) {
-    console.error(`Error: ${error.message}`);
-    process.exit(2);
-  }
-}
+runMain(import.meta.url, main);

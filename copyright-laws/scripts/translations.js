@@ -8,20 +8,13 @@
 //                                                         merge {"id","t"} lines (same ids as todo.jsonl) into the CSV
 // The key of a translation is the exact English text: when a value is edited its translation stops being used
 // (validate warns about the leftovers) and the value shows up again under --missing.
-import { pathToFileURL } from "node:url";
 import * as dataset from "./lib/dataset.js";
 import { createTranslations, importedRows } from "../../leyes-comunes/translations-core.js";
+import { runMain } from "../../leyes-comunes/run-main.js";
 
 // The coverage, the missing list and the import are shared with the other laws module; see
 // ../../leyes-comunes/translations-core.js. This file supplies only this project's dataset.
 export { importedRows };
 export const { coverage, missing, pruned, main } = createTranslations({ dataset });
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try {
-    process.exit(main());
-  } catch (error) {
-    console.error(`Error: ${error.message}`);
-    process.exit(2);
-  }
-}
+runMain(import.meta.url, main);
