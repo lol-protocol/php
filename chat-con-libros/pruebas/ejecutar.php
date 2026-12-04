@@ -22,6 +22,7 @@ use ChatLibros\Gutenberg;
 use ChatLibros\Idioma;
 use ChatLibros\Indice;
 use ChatLibros\Libro;
+use ChatLibros\Lineas;
 use ChatLibros\Modernizador;
 use ChatLibros\Normaliza;
 use ChatLibros\Parafrasea;
@@ -47,10 +48,7 @@ function comprobar(string $nombre, bool $ok, string $detalle = ''): void
 /** @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios */
 function lineas_de(string $ruta): array
 {
-    return array_values(array_filter(
-        file($ruta, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [],
-        static fn (string $l): bool => $l !== '' && $l[0] !== '#',
-    ));
+    return Lineas::utiles((string) file_get_contents($ruta));
 }
 
 $libro = Libro::desdeArchivo("$raiz/ejemplos/muestra.txt");
@@ -630,6 +628,22 @@ if ($rutaReal === '' || !is_file($rutaReal) || !is_file($rutaPreguntas)) {
     echo "  {$real->titulo}: {$nReal} preguntas; capítulo correcto {$capituloBien}, respuesta con la palabra clave {$claveBien}\n";
     comprobar('el libro largo real: el primer resultado cae en el capítulo correcto en al menos el 70 % de las preguntas', $nReal > 0 && $capituloBien * 10 >= $nReal * 7, "$capituloBien de $nReal");
 }
+
+echo "Ayudas compartidas (Lineas, Biblioteca::junto, Idioma::citar y coma, Indice::pesos)\n";
+comprobar('Lineas::utiles salta las líneas vacías, las de solo espacios y los comentarios, con cualquier salto de línea',
+    Lineas::utiles("a\tb\r\n\r\n# nota\n   # otra\n  \nc\rd") === ["a\tb", 'c', 'd']);
+comprobar('Lineas::de parte con \r\n, \n y \r', Lineas::de("a\r\nb\nc\rd") === ['a', 'b', 'c', 'd']);
+comprobar('Biblioteca::junto: «<libro>.<nombre>» junto a un archivo y «<nombre>» dentro de una carpeta',
+    Biblioteca::junto('mis-libros/Un libro.TXT', 'sinonimos.tsv') === 'mis-libros/Un libro.sinonimos.tsv'
+    && Biblioteca::junto('mis-libros/otro.epub', 'modernizar.json') === 'mis-libros/otro.modernizar.json'
+    && Biblioteca::junto("$raiz/ejemplos/Obra de Elena Varela/", 'sinonimos.tsv') === "$raiz/ejemplos/Obra de Elena Varela/sinonimos.tsv");
+comprobar('Idioma::citar usa las comillas del idioma y Idioma::coma no deja espacio en chino y japonés',
+    Idioma::cargar('es')->citar('x') === '«x»' && Idioma::cargar('en')->citar('x') === '“x”'
+    && str_ends_with(Idioma::cargar('es')->coma(), ' ') && !str_ends_with(Idioma::cargar('zh')->coma(), ' ') && !str_ends_with(Idioma::cargar('ja')->coma(), ' '));
+$indicePesos = new Indice([['gato', 'perro'], ['gato', 'raton'], ['gato']]);
+comprobar('Indice::pesos da el idf de cada término: lo raro pesa más que lo común',
+    $indicePesos->pesos()['raton'] > $indicePesos->pesos()['gato'] && abs($indicePesos->pesos()['gato'] - 1.0) < 1e-9
+    && abs($indicePesos->pesos()['perro'] - (log(4 / 2) + 1.0)) < 1e-9);
 
 echo "Libros de Project Gutenberg (src/Gutenberg.php, bin/preparar-gutenberg.php)\n";
 $gutEn = "\xEF\xBB\xBFThe Project Gutenberg eBook of A Small Story\r\n\r\nTitle: A Small Story\r\nAuthor: Jane Doe\r\nLanguage: English\r\n\r\n*** START OF THE PROJECT GUTENBERG EBOOK A SMALL STORY ***\r\n\r\n"

@@ -45,7 +45,7 @@ final class Normaliza
      */
     public static function palabras(string $s, ?Idioma $idioma = null): array
     {
-        return ($idioma ?? Idioma::cargar('es'))->palabras($s);
+        return ($idioma ?? Idioma::predeterminado())->palabras($s);
     }
 
     /**
@@ -55,12 +55,12 @@ final class Normaliza
      */
     public static function terminos(string $s, ?Idioma $idioma = null): array
     {
-        return ($idioma ?? Idioma::cargar('es'))->terminos($s);
+        return ($idioma ?? Idioma::predeterminado())->terminos($s);
     }
 
     /** La raíz de una palabra ya normalizada (ver Idioma::raiz). */
     public static function raiz(string $palabra, ?Idioma $idioma = null): string
     {
-        return ($idioma ?? Idioma::cargar('es'))->raiz($palabra);
+        return ($idioma ?? Idioma::predeterminado())->raiz($palabra);
     }
 }

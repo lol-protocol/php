@@ -24,6 +24,7 @@ use ChatLibros\Conversador;
 use ChatLibros\Idioma;
 use ChatLibros\Indice;
 use ChatLibros\Libro;
+use ChatLibros\Lineas;
 use ChatLibros\Normaliza;
 use ChatLibros\Sinonimos;
 
@@ -32,10 +33,13 @@ $raiz = __DIR__ . '/..';
 /** @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios */
 function lineas(string $ruta): array
 {
-    return array_values(array_filter(
-        file($ruta, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [],
-        static fn (string $l): bool => $l !== '' && $l[0] !== '#',
-    ));
+    return Lineas::utiles((string) file_get_contents($ruta));
+}
+
+/** @param list<string> $filas el encabezado y las filas de un archivo de vectores */
+function tsv(array $filas): string
+{
+    return implode("\n", $filas) . "\n";
 }
 
 function vectoresEspanol(string $raiz): string
@@ -53,7 +57,7 @@ function vectoresEspanol(string $raiz): string
         $mejor = $indice->buscar($sinonimos->expandir(Normaliza::terminos($consulta)), 1)[0];
         $salida[] = sprintf("%s\t%d\t%.6f", $consulta, $mejor['pasaje'], $mejor['puntaje']);
     }
-    return implode("\n", $salida) . "\n";
+    return tsv($salida);
 }
 
 function vectoresIdiomas(string $raiz): string
@@ -63,7 +67,7 @@ function vectoresIdiomas(string $raiz): string
         [$codigo, $frase] = explode("\t", $linea, 2);
         $salida[] = "$codigo\t$frase\t" . implode(' ', Idioma::cargar($codigo)->terminos($frase));
     }
-    return implode("\n", $salida) . "\n";
+    return tsv($salida);
 }
 
 function vectoresLibros(string $raiz): string
@@ -87,7 +91,7 @@ function vectoresLibros(string $raiz): string
         $mejor = $indice->buscar($sinonimos->expandir($idioma->terminos($pregunta)), 1)[0];
         $salida[] = sprintf("pregunta\t%s\t%s\t%d\t%.6f", $ruta, $pregunta, $mejor['pasaje'], $mejor['puntaje']);
     }
-    return implode("\n", $salida) . "\n";
+    return tsv($salida);
 }
 
 function vectoresCruzados(string $raiz): string
@@ -101,7 +105,7 @@ function vectoresCruzados(string $raiz): string
         $indice = $primero === null ? -1 : (int) array_search($primero['texto'], array_column($libro->pasajes, 'texto'), true);
         $salida[] = sprintf("%s\t%s\t%s\t%d\t%.6f", $ruta, $pregunta, implode(' ', $conversador->terminosParaBuscar($pregunta)), $indice, $primero['puntaje'] ?? 0.0);
     }
-    return implode("\n", $salida) . "\n";
+    return tsv($salida);
 }
 
 $archivos = [
