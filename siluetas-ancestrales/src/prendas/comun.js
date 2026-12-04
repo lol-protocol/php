@@ -182,8 +182,8 @@ export function mangaForma(M, s, tipo, d, vuelo = 0) {
     else if (tipo === 'ajustada') f = 0.9;
     else if (tipo === 'cap') f = 1.1;
     // Con el brazo levantado la manga ancha se recoge hacia el codo: menos vuelo.
-    if (s === M.saludoLado) f = 1 + (f - 1) * 0.55;
-    linea.push([q.x + (s === M.saludoLado ? 0 : s * desp), q.y]);
+    if (M.saludoLados.includes(s)) f = 1 + (f - 1) * 0.55;
+    linea.push([q.x + (M.saludoLados.includes(s) ? 0 : s * desp), q.y]);
     anchos.push((q.w + d * (i === 0 ? 1.15 : 1)) * f);
   }
   return { pts: tubo(linea, anchos, 'plana'), linea, anchos, fin: { x: linea[n - 1][0], y: linea[n - 1][1], w: anchos[n - 1] } };
