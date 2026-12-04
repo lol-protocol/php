@@ -1,11 +1,12 @@
 """El visor HTML para revisar en el navegador. @deprecated desde el 2026-11-12 (la revisión por hablantes nativos no se mantiene; ver revision.py)."""
 import json
 from revision_datos import ALCANCES, MARCA_DATOS, VEREDICTOS, huellas
+from md import codigos_de
 
 
 def datos_visor(d):
     """Lo que necesita el visor, como un diccionario que se escribe como JSON dentro del HTML."""
-    codigos = [c for c, _ in d["idiomas"]]
+    codigos = codigos_de(d["idiomas"])
     lexico, categorias = {}, {}
     for f in d["lexico"]:
         propios = lexico.setdefault(f["idioma"], {}).setdefault(

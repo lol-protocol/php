@@ -1,8 +1,6 @@
 """Exportes para procesamiento del lenguaje: patrones de spaCy, léxico en Universal Dependencies y ejemplos CoNLL-U."""
-import csv
-import io
 import re
-from md import orden_idiomas
+from md import orden_idiomas, tsv
 from exportes_colores import _json, filas_gazetteer
 
 
@@ -62,11 +60,7 @@ def lexico_ud(d):
     orden_idioma = orden_idiomas(d["idiomas"])
     orden_upos = {u: n for n, u in enumerate(("ADJ", "NOUN", "PROPN", "VERB"))}
     ordenadas = sorted(filas, key=lambda r: (orden_idioma[r[4]], r[0].casefold(), r[0], r[1], orden_upos[r[2]], r[3], r[5]))
-    salida = io.StringIO()
-    escritor = csv.writer(salida, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
-    escritor.writerow(COLUMNAS_LEXICO_UD)
-    escritor.writerows(ordenadas)
-    return salida.getvalue()
+    return tsv(COLUMNAS_LEXICO_UD, ordenadas)
 
 
 def ejemplos_conllu(d):

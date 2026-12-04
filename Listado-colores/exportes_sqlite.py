@@ -3,6 +3,7 @@ import sqlite3
 from pathlib import Path
 from normalizacion import normalizar
 from exportes_colores import _rgb
+from md import codigos_de
 
 
 ESQUEMA = """
@@ -35,7 +36,7 @@ def construir_sqlite(ruta, d):
         Path(ruta).unlink(missing_ok=True)
     conexion = sqlite3.connect(ruta)
     conexion.executescript(ESQUEMA)
-    codigos = [c for c, _ in d["idiomas"]]
+    codigos = codigos_de(d["idiomas"])
     colores, nombres, significados, alias = [], [], [], []
     for f in d["anotada"]:
         n = f["nombre_ingles"]
