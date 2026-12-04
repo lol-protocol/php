@@ -45,7 +45,9 @@ final class Efemerides
             if ($texto === false) {
                 throw new RuntimeException("no se puede leer $ruta");
             }
-            self::$modelo = json_decode($texto, true, 512, JSON_THROW_ON_ERROR);
+            /** @var array<string, mixed> $modelo */
+            $modelo = json_decode($texto, true, 512, JSON_THROW_ON_ERROR);
+            self::$modelo = $modelo;
         }
         return self::$modelo;
     }

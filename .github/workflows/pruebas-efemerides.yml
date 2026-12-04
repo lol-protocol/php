@@ -53,6 +53,11 @@ jobs:
       - name: js/datos.js y datos/vectores.json al dia
         run: node generar.js --comprobar
 
+      # manifiesto.tsv lista cada archivo del modulo: falla si falta uno, si sobra una fila
+      # o si las lineas medidas quedaron viejas.
+      - name: manifiesto.tsv al dia
+        run: node herramientas/manifiesto.js --comprobar
+
   php:
     name: "Efemérides: port a PHP ${{ matrix.php-version }}"
     runs-on: ubuntu-24.04

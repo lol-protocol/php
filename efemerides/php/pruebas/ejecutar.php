@@ -53,8 +53,18 @@ function diferencia(float $a, float $b): float
     return fmod(fmod($a - $b + 540, 360) + 360, 360) - 180;
 }
 
-$vectores = json_decode(file_get_contents(__DIR__ . '/../../datos/vectores.json'), true, 512, JSON_THROW_ON_ERROR);
-$referencia = json_decode(file_get_contents(__DIR__ . '/../../datos/referencia-horizons.json'), true, 512, JSON_THROW_ON_ERROR);
+/** @return array<string, mixed> */
+function leerJson(string $ruta): array
+{
+    $texto = file_get_contents($ruta);
+    if ($texto === false) {
+        throw new RuntimeException("no se puede leer $ruta");
+    }
+    return json_decode($texto, true, 512, JSON_THROW_ON_ERROR);
+}
+
+$vectores = leerJson(__DIR__ . '/../../datos/vectores.json');
+$referencia = leerJson(__DIR__ . '/../../datos/referencia-horizons.json');
 const TOL = 1e-7;
 
 igual($vectores['version'], Efemerides::version(), 'versión del modelo');
@@ -149,7 +159,9 @@ lanza(fn () => Efemerides::posicionesDeUnaFecha(2024, 2, 1, 'gregoriano', ['sist
 lanza(fn () => Efemerides::longitudes(NAN), 'jd NaN');
 lanza(fn () => Efemerides::longitudes(Efemerides::diaJuliano(-3001, 1, 1.0, 'juliano')), 'jd antes del rango');
 lanza(fn () => Efemerides::longitudes(Efemerides::diaJuliano(3002, 1, 1.0, 'juliano')), 'jd después del rango');
-lanza(fn () => Efemerides::validarFecha('2000', 1, 1, 'gregoriano'), 'año como texto (strict_types)'); // @phpstan-ignore argument.type
+/** @var mixed $anioComoTexto el tipo se rechaza en tiempo de ejecución (strict_types), no al analizar */
+$anioComoTexto = '2000';
+lanza(fn () => Efemerides::validarFecha($anioComoTexto, 1, 1, 'gregoriano'), 'año como texto (strict_types)');
 
 if ($fallos) {
     fwrite(STDERR, count($fallos) . " de $comprobaciones comprobaciones fallaron:\n  " . implode("\n  ", array_slice($fallos, 0, 40)) . "\n");

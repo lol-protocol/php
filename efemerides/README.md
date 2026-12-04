@@ -9,21 +9,27 @@ Dónde estaban el Sol, la Luna y los siete planetas (de Mercurio a Neptuno) en u
 - **La fecha no sale del navegador.** El cálculo en JavaScript corre en la máquina de quien lo abre, sin red y sin guardar nada, así que sirve también para personas vivas.
 - JS y PHP, con **las mismas respuestas**: JS es la fuente de verdad, genera `datos/vectores.json` y el port a PHP lo repite.
 
-## Contenido
+## Manifiesto: qué es cada archivo
 
-| Archivo | Qué es |
+La lista de archivos, con lo que hace cada uno, está en [`manifiesto.tsv`](manifiesto.tsv) (una fila por archivo, columnas separadas por tabuladores: se abre en cualquier hoja de cálculo). Por dónde empezar:
+
+- `js/efemerides.js`: el cálculo. `php/src/Efemerides.php` es su port.
+- `datos/modelo.json`: las tablas y constantes que usa (la fuente de verdad); `js/datos.js` y `datos/vectores.json` se **generan** de él.
+- `index.html`: la página de demostración.
+
+Columnas:
+
+| Columna | Qué dice |
 |---|---|
-| `index.html` | Página de demostración: fecha, calendario, hora opcional y zodiaco tropical o sideral. Ábrela en el navegador, sin servidor. |
-| `js/efemerides.js` | El cálculo. Funciones puras: corren en el navegador y en Node. |
-| `js/datos.js` | La copia de `datos/modelo.json` que carga el navegador. **Generado**, no editar a mano. |
-| `datos/modelo.json` | Fuente de verdad: las tablas del JPL, los términos de la Luna y las constantes, con su procedencia. |
-| `datos/vectores.json` | Respuestas de JS que el port a PHP tiene que repetir. **Generado.** |
-| `datos/referencia-horizons.json` | Longitudes de JPL Horizons en 157 fechas: la referencia independiente de las pruebas. |
-| `generar.js` | Genera `js/datos.js` y `datos/vectores.json` (`--comprobar` solo verifica). |
-| `herramientas/horizontes.py` | Baja de Horizons la referencia (necesita red; solo cuando se quiera rehacer). |
-| `php/src/Efemerides.php` | El port a PHP. |
-| `php/pruebas/ejecutar.php` | Pruebas del port, sin dependencias. |
-| `pruebas/efemerides.test.js` | Pruebas de JS. |
+| `archivo`, `emoji`, `tipo`, `que_hace` | Qué es y qué hace. Emojis: 🧮 cálculo, 📦 datos, 🔁 generado, 🧪 pruebas, 🌐 página, 🛠️ herramienta, ⚙️ CI, 📖 y 📋 documentación. |
+| `lenguaje`, `version_compatible` | El lenguaje y la versión: la que la sintaxis exige y la que se probó (CI o navegador). |
+| `loc`, `loc_codigo`, `lineas_comentario`, `tiene_comentarios` | Líneas del archivo, líneas de código (sin blancos ni comentarios) y líneas que son solo comentario. JSON, Markdown y TSV no llevan comentarios: `n/a`. |
+| `datos_en_duro` | Si el archivo trae datos escritos dentro (tablas, casos de prueba, nombres). |
+| `generado` | Si lo escribe un script y no se edita a mano. |
+| `cubierto_por` | Qué lo prueba o lo comprueba, y qué no (por ejemplo, la página no está en la CI). |
+| `calidad`, `nota_calidad` | `alta`, `media` o `baja`, y por qué, con lo que se sabe que le falta. Es una valoración de quien lo escribió, no una medida. |
+
+Las columnas **medidas** (`lenguaje` y las cuatro de líneas) las calcula `herramientas/manifiesto.js`; el resto se escribe a mano y el script lo conserva. Un archivo nuevo entra con `PENDIENTE`. `node herramientas/manifiesto.js` actualiza las medidas, y con `--comprobar` falla si falta una fila, sobra otra, una medida quedó vieja o queda un `PENDIENTE`: lo corren la CI y una prueba.
 
 ## Uso
 
@@ -109,10 +115,11 @@ Desde esta carpeta:
 ```
 node --test 'pruebas/*.test.js'
 node generar.js --comprobar
+node herramientas/manifiesto.js --comprobar
 php php/pruebas/ejecutar.php
 ```
 
-La CI corre las tres (JS en Node 22; PHP en 8.1, 8.3 y 8.4). Cubren: los ejemplos del libro de Meeus para el día juliano, la reforma de 1582, que fecha → día → fecha sea la identidad en todo el rango, los años bisiestos de cada calendario, el año 0, equinoccios y solsticios de 2000, la luna nueva y llena de enero de 2000 y un eclipse total de Sol (1999-08-11), los límites de cada signo y de cada fase, la exactitud contra Horizons, y que PHP dé lo mismo que JS en los vectores. Los controles negativos (quitar la precesión, cruzar los calendarios, estropear un elemento o el factor de excentricidad de la Luna) hacen fallar entre una y ocho pruebas de JS; los de PHP, las comprobaciones contra los vectores.
+La CI corre las cuatro (JS en Node 22; PHP en 8.1, 8.3 y 8.4). PHPStan 2.1 pasa sin errores hasta el nivel 8 sobre `php/src` y `php/pruebas` (corrido a mano: no está en la CI; el nivel 9 da unos 240 avisos por leer el modelo de un JSON). Cubren: los ejemplos del libro de Meeus para el día juliano, la reforma de 1582, que fecha → día → fecha sea la identidad en todo el rango, los años bisiestos de cada calendario, el año 0, equinoccios y solsticios de 2000, la luna nueva y llena de enero de 2000 y un eclipse total de Sol (1999-08-11), los límites de cada signo y de cada fase, la exactitud contra Horizons, y que PHP dé lo mismo que JS en los vectores. Los controles negativos (quitar la precesión, cruzar los calendarios, estropear un elemento o el factor de excentricidad de la Luna) hacen fallar entre una y ocho pruebas de JS; los de PHP, las comprobaciones contra los vectores.
 
 `generar.js` falla con código 2 ante un argumento que no conoce, en vez de escribir los archivos sin avisar.
 

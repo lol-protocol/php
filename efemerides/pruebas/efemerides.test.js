@@ -411,3 +411,48 @@ test('generar.js falla con código 2 ante un argumento que no conoce, sin escrib
   assert.match(r.stderr, /Argumento desconocido/);
   assert.equal(fs.statSync(path.join(RAIZ, 'datos', 'vectores.json')).mtimeMs, antes);
 });
+
+// ---------- Manifiesto ----------
+
+function leerManifiesto() {
+  const filas = fs.readFileSync(path.join(RAIZ, 'manifiesto.tsv'), 'utf8').split('\n').filter((l) => l !== '').map((l) => l.split('\t'));
+  const cabecera = filas.shift();
+  return { cabecera, filas: filas.map((f) => Object.fromEntries(cabecera.map((c, i) => [c, f[i]]))) };
+}
+
+test('manifiesto.tsv: cada archivo del módulo tiene su fila y las medidas están al día', () => {
+  const r = spawnSync(process.execPath, [path.join(RAIZ, 'herramientas', 'manifiesto.js'), '--comprobar'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('manifiesto.tsv: todas las filas están completas, con una calidad válida y sin PENDIENTE', () => {
+  const { cabecera, filas } = leerManifiesto();
+  assert.equal(cabecera.length, 15);
+  assert.ok(filas.length >= 15);
+  for (const f of filas) {
+    assert.ok(['alta', 'media', 'baja'].includes(f.calidad), `${f.archivo}: calidad «${f.calidad}»`);
+    for (const c of cabecera) {
+      assert.ok(f[c] !== undefined && f[c].trim() !== '', `${f.archivo}: columna ${c} vacía`);
+      assert.ok(!/PENDIENTE/.test(f[c]), `${f.archivo}: ${c} dice PENDIENTE`);
+    }
+    assert.ok(Number(f.loc_codigo) + Number(f.lineas_comentario) <= Number(f.loc), f.archivo);
+    assert.ok(fs.existsSync(path.join(RAIZ, f.archivo)), `${f.archivo} no existe`);
+  }
+  assert.equal(new Set(filas.map((f) => f.archivo)).size, filas.length, 'hay filas repetidas');
+});
+
+test('manifiesto.tsv: el conteo de comentarios coincide con uno independiente (una expresión regular sobre js/efemerides.js)', () => {
+  const texto = fs.readFileSync(path.join(RAIZ, 'js', 'efemerides.js'), 'utf8').split('\n');
+  const independiente = texto.filter((l) => /^\s*(\/\/|\/\*|\*)/.test(l)).length;
+  const fila = leerManifiesto().filas.find((f) => f.archivo === 'js/efemerides.js');
+  assert.equal(Number(fila.lineas_comentario), independiente);
+  assert.equal(Number(fila.loc), texto.length - (texto[texto.length - 1] === '' ? 1 : 0));
+});
+
+test('manifiesto.js falla con código 2 ante un argumento que no conoce, sin escribir nada', () => {
+  const antes = fs.statSync(path.join(RAIZ, 'manifiesto.tsv')).mtimeMs;
+  const r = spawnSync(process.execPath, [path.join(RAIZ, 'herramientas', 'manifiesto.js'), '--comprobr'], { encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /Argumento desconocido/);
+  assert.equal(fs.statSync(path.join(RAIZ, 'manifiesto.tsv')).mtimeMs, antes);
+});
