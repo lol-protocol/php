@@ -5,7 +5,7 @@
 > comprobó en el código, y de los [`TERMINOS-DE-USO.md`](TERMINOS-DE-USO.md). No afirma nada
 > que esos documentos no digan.
 >
-> - Lo que va entre corchetes (`[NOMBRE]`, `[CORREO]`…) **falta**: solo la persona a cargo lo sabe.
+> - Lo que va entre corchetes (`[NOMBRE]`, `[DOMICILIO]`…) **falta**: solo la persona a cargo lo sabe.
 > - Lo marcado con **⚖️** depende de lo que diga el texto oficial de la Ley 21.719, que no se ha
 >   cotejado (ver §7 de `CUMPLIMIENTO-LEY-21719.md`). No lo publiques con un plazo o una base
 >   que no hayas comprobado.
@@ -14,7 +14,9 @@
 ## 1. Quién es el responsable
 
 [NOMBRE DE LA PLATAFORMA] es un sitio de genealogía administrado por [NOMBRE DEL RESPONSABLE],
-con domicilio en [DOMICILIO], Chile. Contacto para todo lo de esta política: [CORREO].
+con domicilio en [DOMICILIO], Chile. Contacto para todo lo de esta política: el sitio no tiene un correo de contacto (decidido el 30 de noviembre de 2026); se
+escribe por sus formularios, sobre todo «Pedir ver, corregir o borrar mis datos» (`/s/{id}/`) y «Pedir el retiro
+de esta página» (`/r/{id}/`). **⚖️** Comprobar si la ley exige además una dirección de correo.
 
 El sitio incluye una tienda (el mismo programa, otro dominio) y, aparte, guías telefónicas
 históricas. Esta política cubre los tres. **⚖️** Si el servidor está fuera de Chile, ver el
@@ -101,8 +103,8 @@ para quien revisa; decide una persona.
 Puedes pedir **acceso, rectificación, supresión u oposición**, y **⚖️** portabilidad si aplica a estos
 datos, respecto de los tuyos o, si ya falleció, de un familiar.
 
-- **Cómo:** por el formulario que enlaza el pie de la página de cada persona (`/s/{id}/`), o escribiendo
-  a [CORREO]. Para pedir que se oculte una página, el formulario `/r/{id}/`. Recibir el pedido no
+- **Cómo:** por el formulario que enlaza el pie de la página de cada persona (`/s/{id}/`); el sitio no tiene
+  correo de contacto. Para pedir que se oculte una página, el formulario `/r/{id}/`. Recibir el pedido no
   oculta nada por sí solo: la página se oculta mientras se revisa si el propietario lo decide, o sola
   si pasa el plazo sin respuesta [CONFIRMAR el plazo: 24 horas hoy, y que el sitio lo tiene activado].
 - **Recibir tu solicitud no entrega, cambia ni borra nada.** Una persona la lee, **comprueba que
@@ -115,8 +117,9 @@ datos, respecto de los tuyos o, si ya falleció, de un familiar.
   valores. **Borrar** a una persona la quita de la base, con sus vínculos y su lugar en colecciones y
   organizaciones; se conservan los documentos y los sucesos que comparte con otras personas, y el
   registro de que se hizo no lleva el nombre.
-- **Plazo para responder:** [PLAZO ⚖️]. No lo firmes sin comprobarlo: el borrador de los términos
-  promete 10 días hábiles y la ley podría decir otra cosa.
+- **Plazo para responder:** [30 días corridos], un plazo interno **provisional** que fijó la persona a cargo el
+  30 de noviembre de 2026. **⚖️** Compruébalo con el texto de la ley antes de firmarlo. (El borrador de los términos promete
+  [10] días hábiles, pero solo para los pedidos de retiro.)
 - **Si no estás de acuerdo**, puedes reclamar ante la Agencia de Protección de Datos Personales.
   **⚖️** Confirmar el procedimiento.
 
@@ -147,13 +150,12 @@ Si cambia, se publica aquí con su fecha. Última revisión: [FECHA].
 
 ## Qué falta para poder publicarla
 
-1. Completar los huecos: responsable, domicilio, correo, proveedor, país del servidor y fecha.
+1. Completar los huecos: responsable, domicilio, proveedor, país del servidor y fecha.
 2. Elegir la **base** de cada fila del punto 3 (depende de la ley: personas fallecidas, investigación
    histórica) y el **plazo de respuesta** del punto 7. **⚖️**
 3. Decidir los plazos marcados **POR DECIDIR** (el de las copias, 30 días, ya está aprobado).
 4. Confirmar lo marcado **CONFIRMAR** contra el servidor real: que los borrados programados corren, que
    el registro del servidor dura 14 días y que no hay scripts de terceros.
-5. Cambiar «**Hoy**, pedir la supresión no tiene pantalla» en [`TERMINOS-DE-USO.md`](TERMINOS-DE-USO.md)
-   (§7): ya existe el formulario `/s/{id}/`. Y que los términos enlacen a esta política.
+5. Que los términos enlacen a esta política.
 6. Que alguien la lea como la leería quien aparece en el árbol, y que un abogado la revise si algún día
    se decide consultarlo ([`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOGADO.md)).
