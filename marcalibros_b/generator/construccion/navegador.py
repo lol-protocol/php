@@ -22,8 +22,8 @@ def chromium():
     return next((c for c in candidatos if c and Path(c).exists()), None)
 
 
-def rasterizar_svg(ruta):
-    """Rasteriza el SVG real con Chromium headless a ANCHO×ALTO exactos."""
+def rasterizar_svg(ruta, ancho=ANCHO, alto=ALTO):
+    """Rasteriza el SVG real con Chromium headless a ancho×alto exactos (por defecto, el tamaño de una pieza)."""
     binario = chromium()
     if not binario:
         raise RuntimeError("no se encontró Chromium (define la variable CHROMIUM)")
@@ -34,16 +34,16 @@ def rasterizar_svg(ruta):
         pagina = Path(tmp) / "p.html"
         pagina.write_text(
             '<!doctype html><body style="margin:0;background:#f0f">'
-            f'<img src="{ruta.resolve().as_uri()}" width="{ANCHO}" height="{ALTO}" style="display:block">',
+            f'<img src="{ruta.resolve().as_uri()}" width="{ancho}" height="{alto}" style="display:block">',
             encoding="utf-8")
         subprocess.run(
             [binario, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-             f"--window-size={ANCHO},{ALTO + 300}", f"--screenshot={salida}", pagina.as_uri()],
+             f"--window-size={ancho},{alto + 300}", f"--screenshot={salida}", pagina.as_uri()],
             capture_output=True, check=True, timeout=60,
         )
-        img = Image.open(salida).convert("RGB").crop((0, 0, ANCHO, ALTO))
-    if img.size != (ANCHO, ALTO):
-        raise RuntimeError(f"Chromium devolvió {img.size}, esperado {(ANCHO, ALTO)}")
+        img = Image.open(salida).convert("RGB").crop((0, 0, ancho, alto))
+    if img.size != (ancho, alto):
+        raise RuntimeError(f"Chromium devolvió {img.size}, esperado {(ancho, alto)}")
     return img
 
 

@@ -12,10 +12,7 @@ texto vectorial).
 Salida: marca/brand-tokens.yaml, logos/, iconos/, estados-vacios/, cabeceras/, previews/.
 """
 import argparse
-import os
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import yaml
@@ -25,6 +22,7 @@ from identidad.colores import MIN_ACENTO, tokens  # noqa: E402, F401
 from identidad.iconos import ICONOS, icono, sprite  # noqa: E402
 from identidad.logos import logo_horizontal, logo_simbolo_marcalibros, logo_simbolo_plataforma  # noqa: E402
 from identidad.pantallas import CABECERAS, PREVIEWS, cabecera, estado, preview  # noqa: E402
+from construccion.navegador import rasterizar_svg  # noqa: E402
 from rutas import RAIZ  # noqa: E402
 
 
@@ -53,15 +51,7 @@ def todo():
 
 
 def a_png(svg, destino, w, h):
-    from PIL import Image
-    chromium = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium")
-    with tempfile.TemporaryDirectory() as d:
-        pagina = Path(d) / "p.html"
-        pagina.write_text(f'<body style="margin:0"><img src="{svg.resolve().as_uri()}" width="{w}" height="{h}"></body>')
-        crudo = Path(d) / "c.png"
-        subprocess.run([chromium, "--headless", "--no-sandbox", "--disable-gpu", f"--screenshot={crudo}",
-                        f"--window-size={w},{h + 300}", pagina.as_uri()], check=True, capture_output=True)
-        Image.open(crudo).convert("RGB").crop((0, 0, w, h)).save(destino, optimize=True)
+    rasterizar_svg(svg, w, h).save(destino, optimize=True)
 
 
 def main(argv=None):
