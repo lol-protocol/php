@@ -142,6 +142,35 @@ class Sugerencias(unittest.TestCase):
         self.assertEqual(marcas, {"P3": {"il": marcas["P3"]["il"]}})
         self.assertIn("| País 3 | 5 |", sg.sugerencias_md(registros))
 
+class AyudantesComunes(unittest.TestCase):
+    def test_serie_por_clave_salta_claves_y_valores_vacios_y_convierte(self):
+        import comun
+        filas = [{"c": "AA", "a": "2000", "v": "1.5"}, {"c": "AA", "a": "2001", "v": ""},
+                 {"c": "", "a": "2000", "v": "9"}, {"c": "BB", "a": "1999", "v": "0"}]
+        self.assertEqual(comun.serie_por_clave(filas, lambda f: f["c"], lambda f: f["a"], lambda f: f["v"]),
+                         {"AA": {2000: 1.5}, "BB": {1999: 0.0}})
+        self.assertEqual(comun.serie_por_clave([{"c": "A", "a": 1, "v": 0}], lambda f: f["c"], lambda f: f["a"],
+                                               lambda f: f["v"]), {"A": {1: 0.0}})  # 0 numérico no es vacío
+        self.assertEqual(comun.serie_por_clave([{"c": "A", "a": 1, "v": "x"}], lambda f: f["c"], lambda f: f["a"],
+                                               lambda f: f["v"], convertir=str), {"A": {1: "x"}})
+
+    def test_lista_une_o_dice_que_no_hay(self):
+        import comun
+        self.assertEqual(comun.lista(["AA", "BB"]), "AA, BB")
+        self.assertEqual(comun.lista([]), "ninguno")
+        self.assertEqual(comun.lista([], "ninguna"), "ninguna")
+
+    def test_poner_dato_escribe_y_anota_o_deja_vacio_y_anota_la_falta(self):
+        import preparar_fuentes as pf
+        fila, faltan, detalle = {"codigo": "AA", "idh": "x"}, [], []
+        pf.poner_dato(fila, "idh", (2023, 0.5), "{:.3f}".format, "PNUD", faltan, detalle)
+        self.assertEqual((fila["idh"], faltan, detalle), ("0.500", [], [("AA", "idh", 2023, "PNUD")]))
+        pf.poner_dato(fila, "idh", None, "{:.3f}".format, "PNUD", faltan, detalle)
+        self.assertEqual((fila["idh"], faltan, len(detalle)), ("", ["AA"], 1))
+        self.assertEqual(pf.en_anio({2020: 1.0}, 2020), (2020, 1.0))
+        self.assertIsNone(pf.en_anio({2020: 1.0}, 2021))
+
+
 class Exportes(unittest.TestCase):
     def test_literales_de_postgresql(self):
         import exportes as ex

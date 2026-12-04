@@ -28,6 +28,25 @@ def filas_csv(ruta):
     return leer_csv(ruta)[1]
 
 
+def serie_por_clave(filas, clave, anio, valor, convertir=float):
+    """{clave: {año: valor}} de las filas, con clave, anio y valor como funciones de la fila.
+
+    Salta las filas sin clave o con el valor vacío: es lo que hacían, cada uno por su lado, los
+    lectores de preparar_datos.py.
+    """
+    datos = {}
+    for f in filas:
+        k, v = clave(f), valor(f)
+        if k and v not in ("", None):
+            datos.setdefault(k, {})[int(anio(f))] = convertir(v)
+    return datos
+
+
+def lista(elementos, vacio="ninguno"):
+    """Los elementos separados por comas para un mensaje, o `vacio` si no hay ninguno."""
+    return ", ".join(elementos) or vacio
+
+
 def escribir_dicts(ruta, columnas, filas):
     with Path(ruta).open("w", encoding="utf-8", newline="") as f:
         escritor = csv.DictWriter(f, fieldnames=columnas)
