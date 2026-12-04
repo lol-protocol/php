@@ -37,10 +37,7 @@ final class Equivalencias
     public static function desdeTexto(string $texto): self
     {
         $e = new self();
-        foreach (preg_split('/\r\n|\n|\r/', $texto) ?: [] as $linea) {
-            if (trim($linea) === '' || $linea[0] === '#') {
-                continue;
-            }
+        foreach (Lineas::utiles($texto) as $linea) {
             $concepto = count($e->destinos);
             $e->destinos[] = [];
             foreach (explode("\t", $linea) as $campo) {

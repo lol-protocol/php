@@ -427,7 +427,7 @@ El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vec
 ## Estructura
 
 ```text
-src/          núcleo en PHP: Idioma, Plegado, Normaliza, Equivalencias, Sinonimos, Libro, Epub, Biblioteca, Ventanas, Ajustes,
+src/          núcleo en PHP: Idioma, Plegado, Normaliza, Equivalencias, Sinonimos, Libro, Lineas, Epub, Biblioteca, Ventanas, Ajustes,
               Modernizador, Parafrasea, Gutenberg, Indice, Conversador, Dialogo, Api, Generador (interfaz), GeneradorClaude (modo con IA)
               y GeneradorError
 bin/          chat.php (la conversación en la terminal), vectores.php (genera los vectores*.tsv), probar-ia.php

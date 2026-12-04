@@ -30,7 +30,7 @@ function aplicarIdioma() {
   }
   // La casilla del estilo solo tiene sentido en un libro con tabla de modernización.
   const conEstilos = !!opcion && opcion.dataset.estilos === '1';
-  document.getElementById('campo-estilo').hidden = !conEstilos;
+  campoEstilo.hidden = !conEstilos;
   if (!conEstilos) casillaOriginal.checked = false;
   notaIaTexto();
 }
@@ -38,6 +38,7 @@ function aplicarIdioma() {
 const selLibro = document.getElementById('libro');
 const casillaIa = document.getElementById('usar-ia');
 const casillaOriginal = document.getElementById('estilo-original');
+const campoEstilo = document.getElementById('campo-estilo');
 const notaIa = document.getElementById('nota-ia');
 const conversacion = document.getElementById('conversacion');
 const errorCaja = document.getElementById('error');
@@ -163,7 +164,7 @@ formulario.addEventListener('submit', async (ev) => {
         libro: selLibro.value,
         pregunta,
         modo: casillaIa.checked ? 'ia' : 'sin-ia',
-        estilo: casillaOriginal.checked && !document.getElementById('campo-estilo').hidden ? 'original' : 'moderno',
+        estilo: casillaOriginal.checked && !campoEstilo.hidden ? 'original' : 'moderno',
         historial,
       }),
     });

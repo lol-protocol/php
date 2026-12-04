@@ -112,7 +112,7 @@ final class Libro
         $capitulo = 'Inicio';
         $parrafo = [];
 
-        foreach (preg_split('/\r\n|\n|\r/', $texto) ?: [] as $linea) {
+        foreach (Lineas::de($texto) as $linea) {
             $l = trim($linea);
 
             if ($l === '') {
