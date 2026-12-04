@@ -11,6 +11,7 @@
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	de
 nombre	Deutsch
 escritura	latina
@@ -37,12 +38,54 @@ mensaje.resumen.sin-temas	nichts Besonderem
 mensaje.resumen.inicio	 Es beginnt so: „{texto}“
 mensaje.no-encuentro	Das finde ich nicht in „{titulo}“. Versuche andere Wörter oder frag nach einem Thema des Buches.
 mensaje.cita.cabecera	Das sagt das Buch:
-mensaje.estilo.no-disponible	Dieses Buch wird wörtlich zitiert: Die Stile „modern“ und „original“ gibt es vorerst nur für lange Bücher auf Spanisch.
 mensaje.separador	,
 mensaje.y	und
 mensaje.varios-autores	mehrere Autoren
 mensaje.coleccion.titulo	Diese Sammlung heißt „{titulo}“ und vereint: {obras}.
 mensaje.coleccion.resumen	„{titulo}“ von {autor} vereint {n} Bücher: {obras}. Am häufigsten kommt vor: {temas}.
-mensaje.titulo-entre-comillas	„{texto}“
+mensaje.comillas	„{texto}“
+intencion.por-que.contiene	warum|weshalb
+intencion.quien.contiene	wer|wen|wem
+intencion.donde.contiene	wo|wohin
+mensaje.presentacion.por-que	Der Grund steht in {donde}:
+mensaje.presentacion.quien	Davon handelt {donde}:
+mensaje.presentacion.donde	Der Ort kommt in {donde} vor:
+mensaje.presentacion.defecto	Laut {donde}:
+mensaje.tambien	Auch:
+mensaje.texto-original	Originaltext:
+mensaje.estilo.original	Originalstil: Ich zeige den Text so, wie er im Buch steht. Schreibe /moderno, um ihn in heutiger Sprache zu sehen.
+mensaje.estilo.moderno	Moderner Stil: Ich erzähle es in heutiger Sprache, mit dem Originaltext darunter. Schreibe /original, um ihn so zu sehen, wie er im Buch steht.
+mensaje.estilo.no-disponible	Dieses Buch hat keine Modernisierungstabelle (<Buch>.modernizar.json), deshalb wird es immer so gezeigt, wie es ist.
 mensaje.sin-titulo	Buch ohne Titel
 mensaje.sin-autor	unbekannter Autor
+mensaje.web.titulo	Chat mit Büchern
+mensaje.web.sub	Frag ein Buch. Es antwortet mit seinen eigenen Textstellen.
+mensaje.web.libro	Buch
+mensaje.web.estilo-original	Den Text so zeigen, wie ihn der Autor geschrieben hat
+mensaje.web.usar-ia	Antwort mit KI (Claude) formulieren
+mensaje.web.ia-nota	Wenn aktiv, werden deine Frage, die letzten Runden und die gefundenen Stellen an die Anthropic-API gesendet (nicht das ganze Buch).
+mensaje.web.ia-no	Nicht verfügbar.
+mensaje.web.pregunta	Deine Frage
+mensaje.web.ejemplo	Schreibe deine Frage zum Buch
+mensaje.web.preguntar	Fragen
+mensaje.web.buscando	Suche…
+mensaje.web.saludo	Hallo. Du sprichst mit „{titulo}“. Frag mich, was du willst: Ich antworte mit Stellen aus dem Buch.
+mensaje.web.pasajes	Verwendete Stellen ({n})
+mensaje.web.coleccion	Sammlung mit {n} Büchern
+mensaje.web.ilegible	konnte nicht gelesen werden: {motivo}
+mensaje.web.sin-libros	Keine Bücher: Lege eine .txt oder .epub in ejemplos/ oder mis-libros/ (oder einen Ordner mit mehreren Büchern).
+mensaje.web.error	Etwas ist schiefgelaufen.
+mensaje.web.error-carga	Die Bücher konnten nicht geladen werden.
+mensaje.web.etiqueta.reglas	Antwort nach Regeln
+mensaje.web.etiqueta.busqueda	Stellen aus dem Buch, ohne KI
+mensaje.web.etiqueta.ia	Mit KI aus Stellen des Buchs formuliert
+mensaje.error.libro	Dieses Buch ist nicht verfügbar.
+mensaje.error.larga	Die Frage ist zu lang (höchstens {max} Zeichen).
+mensaje.error.ia	Der KI-Modus ist nicht verfügbar. {motivo}
+mensaje.error.ilegible	Dieses Buch konnte nicht gelesen werden: {motivo}
+mensaje.error.sin-texto	Dieses Buch enthält keinen lesbaren Text.
+mensaje.cli.cabecera	„{titulo}“, {autor} — {n} Textstellen ({idioma}).
+mensaje.cli.cabecera-coleccion	„{titulo}“, {autor} — {libros} Bücher, {n} Textstellen ({idioma}).
+mensaje.cli.ia	KI-Modus: Deine Frage, die letzten Runden und die gefundenen Stellen werden an die Anthropic-API gesendet, nicht das ganze Buch.
+mensaje.cli.estilo	Stil {estilo}: /original zeigt den Text, wie er im Buch steht, und /moderno erzählt ihn in heutiger Sprache.
+mensaje.cli.escribe	Schreibe deine Frage (oder „salir“).

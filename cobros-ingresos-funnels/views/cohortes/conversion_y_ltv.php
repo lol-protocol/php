@@ -24,6 +24,7 @@ use App\Config;
 
 <div class="panel">
     <h2>Conversión acumulada por cohorte</h2>
+    <p class="subtitulo"><a href="<?= e(url_con_parametro('page', 'cohortes-csv')) ?>">Exportar CSV</a> · la conversión por cohorte, con el período elegido (conteos, no porcentajes)</p>
     <div class="table-wrap">
         <table>
             <thead>

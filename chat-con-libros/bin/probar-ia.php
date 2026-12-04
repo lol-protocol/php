@@ -17,19 +17,18 @@ declare(strict_types=1);
 require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
 use ChatLibros\Dialogo;
 use ChatLibros\GeneradorClaude;
+use ChatLibros\Terminal;
 
 if (($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
-    fwrite(STDERR, "No se puede probar el modo con IA. $motivo\n");
-    exit(1);
+    Terminal::fallar("No se puede probar el modo con IA. $motivo");
 }
 
 $raiz = dirname(__DIR__);
 $ruta = $raiz . '/ejemplos/muestra.txt';
 $generador = new GeneradorClaude();
-$dialogo = new Dialogo(new Conversador(Biblioteca::cargarRuta($ruta), Biblioteca::sinonimosDeRuta($raiz, $ruta)), $generador);
+$dialogo = new Dialogo(Biblioteca::conversadorDeRuta($raiz, $ruta), $generador);
 
 $pregunta = '¿Qué decía el mensaje que recibió Tomás?';
 echo 'Modelo: ', $generador->modelo(), "\nPregunta: $pregunta\n\n";
@@ -42,8 +41,7 @@ if (isset($r['aviso'])) {
 }
 echo "Modo: {$r['modo']}\n\n{$r['texto']}\n";
 if ($r['modo'] !== 'ia') {
-    fwrite(STDERR, "\nLa respuesta no la redactó el modelo (ver el aviso). Revisa la clave, la red y el modelo (ANTHROPIC_MODEL).\n");
-    exit(1);
+    Terminal::fallar("\nLa respuesta no la redactó el modelo (ver el aviso). Revisa la clave, la red y el modelo (ANTHROPIC_MODEL).");
 }
 echo "\nTodo en orden: la respuesta la redactó el modelo con los pasajes del libro.\n";
 foreach ($r['citas'] as $cita) {

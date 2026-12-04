@@ -74,7 +74,7 @@ return [
             igual(['portada.svg', 'contratapa.svg', 'lomo.svg', 'sobrelomo.svg', 'medidas.txt'], $con);
             foreach (glob("$dir/con/*.svg") ?: [] as $archivo) {
                 $xml = new DOMDocument();
-                verdadero($xml->loadXML((string) file_get_contents($archivo)), "$archivo no es XML válido");
+                verdadero($xml->loadXML(leer($archivo)), "$archivo no es XML válido");
             }
 
         });
@@ -126,7 +126,7 @@ return [
 
             igual(['portada.svg', 'contratapa.svg', 'lomo.svg', 'cubierta-completa.svg', 'medidas.txt'], $sinSolapas);
             verdadero(!is_file("$dir/sobrelomo.svg"), 'sigue en la carpeta el sobrelomo de la escritura anterior');
-            verdadero(!str_contains((string) file_get_contents("$dir/medidas.txt"), 'sobrelomo.svg'), 'medidas.txt sigue listando el sobrelomo');
+            verdadero(!str_contains(leer("$dir/medidas.txt"), 'sobrelomo.svg'), 'medidas.txt sigue listando el sobrelomo');
         });
     },
 
@@ -162,7 +162,7 @@ return [
                 'solapas_mm' => 90,
             ]), $dir);
             // El título y la descripción de cada pieza nombran el libro y, en la contratapa, su texto: no cuentan como dibujo.
-            $esta = static fn (string $archivo, string $texto): bool => str_contains((string) preg_replace('#<(title|desc)\b[^>]*>.*?</\1>#s', '', (string) file_get_contents("$dir/$archivo")), $texto);
+            $esta = static fn (string $archivo, string $texto): bool => str_contains((string) preg_replace('#<(title|desc)\b[^>]*>.*?</\1>#s', '', leer("$dir/$archivo")), $texto);
 
             verdadero($esta('portada.svg', 'SUBTITULO-X'), 'la portada no lleva su subtítulo');
             verdadero(!$esta('portada.svg', 'TEXTO-CONTRATAPA') && !$esta('portada.svg', 'TEXTO-SOLAPA'), 'portada.svg arrastra otros paneles');
@@ -269,7 +269,7 @@ return [
         if (!is_file($ruta)) {
             return; // el proyecto se usa suelto, sin el resto del repositorio
         }
-        $manifiesto = json_decode((string) file_get_contents($ruta), true);
+        $manifiesto = json_decode(leer($ruta), true);
         $categorias = is_array($manifiesto) ? ($manifiesto['categorias'] ?? null) : null;
         if (!is_array($categorias)) {
             throw new RuntimeException('el manifiesto de Marcalibros no tiene categorías');

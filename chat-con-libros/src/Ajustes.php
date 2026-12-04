@@ -9,11 +9,11 @@ namespace ChatLibros;
  * búsqueda en dos pasos (primero el capítulo, después el pasaje dentro de él).
  *
  * Los dos modos dan resultados distintos: el de párrafos es el que comprueban los vectores y la
- * evaluación de la muestra; el largo, el de pruebas/quijote.tsv.
+ * evaluación de la muestra; el largo, el de un libro de más de 1.000 pasajes.
  */
 final class Ajustes
 {
-    /** Desde cuántos pasajes se considera largo un libro (el cuento de ejemplo tiene 10; el Quijote, unos 5000). */
+    /** Desde cuántos pasajes se considera largo un libro (el cuento de ejemplo tiene 10; una novela larga, unos miles). */
     public const PASAJES_LIBRO_LARGO = 1000;
 
     public function __construct(
@@ -35,13 +35,16 @@ final class Ajustes
         return new self();
     }
 
-    public static function largo(): self
+    /** @param bool $cjk en chino y japonés un párrafo «corto» tiene menos caracteres que en una lengua con espacios */
+    public static function largo(bool $cjk = false): self
     {
-        return new self(ventana: 3, solape: 1, corto: 150, titulo: true, dosPasos: true);
+        return new self(ventana: 3, solape: 1, corto: $cjk ? 50 : 150, titulo: true, dosPasos: true);
     }
 
     public static function paraLibro(Libro $libro): self
     {
-        return count($libro->pasajes) >= self::PASAJES_LIBRO_LARGO ? self::largo() : self::parrafos();
+        return count($libro->pasajes) >= self::PASAJES_LIBRO_LARGO
+            ? self::largo(Idioma::cargar($libro->idioma)->escritura === 'cjk')
+            : self::parrafos();
     }
 }

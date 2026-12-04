@@ -11,6 +11,7 @@
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	ru
 nombre	русский
 escritura	cirilica
@@ -38,12 +39,54 @@ mensaje.resumen.sin-temas	ничего особенного
 mensaje.resumen.inicio	 Начинается так: «{texto}»
 mensaje.no-encuentro	Я не нахожу этого в «{titulo}». Попробуйте другие слова или спросите о теме книги.
 mensaje.cita.cabecera	Вот что говорится в книге:
-mensaje.estilo.no-disponible	Эта книга цитируется как есть: пока стили «современный» и «оригинальный» есть только для длинных книг на испанском.
 mensaje.separador	,
 mensaje.y	и
 mensaje.varios-autores	несколько авторов
 mensaje.coleccion.titulo	Эта коллекция называется «{titulo}» и объединяет: {obras}.
 mensaje.coleccion.resumen	«{titulo}», автор — {autor}. В коллекции книг: {n} — {obras}. Чаще всего встречается: {temas}.
-mensaje.titulo-entre-comillas	«{texto}»
+mensaje.comillas	«{texto}»
+intencion.por-que.contiene	почему|зачем
+intencion.quien.contiene	кто|кого
+intencion.donde.contiene	где|куда
+mensaje.presentacion.por-que	Причина — в {donde}:
+mensaje.presentacion.quien	Об этом говорится в {donde}:
+mensaje.presentacion.donde	Место упоминается в {donde}:
+mensaje.presentacion.defecto	Согласно {donde}:
+mensaje.tambien	Также:
+mensaje.texto-original	Оригинальный текст:
+mensaje.estilo.original	Оригинальный стиль: я показываю текст таким, как он в книге. Напишите /moderno, чтобы увидеть его на современном языке.
+mensaje.estilo.moderno	Современный стиль: я пересказываю на современном языке, а оригинал — ниже. Напишите /original, чтобы увидеть текст таким, как он в книге.
+mensaje.estilo.no-disponible	У этой книги нет таблицы осовременивания (<книга>.modernizar.json), поэтому текст всегда показывается как есть.
 mensaje.sin-titulo	Книга без названия
 mensaje.sin-autor	автор неизвестен
+mensaje.web.titulo	Чат с книгами
+mensaje.web.sub	Задайте вопрос книге. Она отвечает собственными отрывками.
+mensaje.web.libro	Книга
+mensaje.web.estilo-original	Показывать текст так, как его написал автор
+mensaje.web.usar-ia	Составлять ответ с помощью ИИ (Claude)
+mensaje.web.ia-nota	Если включить, ваш вопрос, последние реплики и найденные отрывки отправляются в API Anthropic (не вся книга).
+mensaje.web.ia-no	Недоступно.
+mensaje.web.pregunta	Ваш вопрос
+mensaje.web.ejemplo	Напишите вопрос о книге
+mensaje.web.preguntar	Спросить
+mensaje.web.buscando	Ищу…
+mensaje.web.saludo	Здравствуйте. Вы говорите с книгой «{titulo}». Спрашивайте что угодно: я отвечаю её отрывками.
+mensaje.web.pasajes	Использованные отрывки ({n})
+mensaje.web.coleccion	сборник из {n} книг
+mensaje.web.ilegible	не удалось прочитать: {motivo}
+mensaje.web.sin-libros	Книг нет: положите .txt или .epub в ejemplos/ или mis-libros/ (или папку с несколькими книгами).
+mensaje.web.error	Что-то пошло не так.
+mensaje.web.error-carga	Не удалось загрузить книги.
+mensaje.web.etiqueta.reglas	Ответ по правилам
+mensaje.web.etiqueta.busqueda	Отрывки из книги, без ИИ
+mensaje.web.etiqueta.ia	Составлен ИИ по отрывкам из книги
+mensaje.error.libro	Эта книга недоступна.
+mensaje.error.larga	Вопрос слишком длинный (не больше {max} символов).
+mensaje.error.ia	Режим с ИИ недоступен. {motivo}
+mensaje.error.ilegible	Не удалось прочитать эту книгу: {motivo}
+mensaje.error.sin-texto	В этой книге нет текста для чтения.
+mensaje.cli.cabecera	«{titulo}», {autor} — отрывков: {n} ({idioma}).
+mensaje.cli.cabecera-coleccion	«{titulo}», {autor} — книг: {libros}, отрывков: {n} ({idioma}).
+mensaje.cli.ia	Режим с ИИ: ваш вопрос, последние реплики и найденные отрывки отправляются в API Anthropic, а не вся книга.
+mensaje.cli.estilo	Стиль {estilo}: /original показывает текст как в книге, а /moderno пересказывает его современным языком.
+mensaje.cli.escribe	Напишите вопрос (или «salir»).

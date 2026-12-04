@@ -45,7 +45,7 @@ class Escena:
                                 "color": color, "opacidad": opacidad, "radio": radio})
 
     def texto(self, bloques, color):
-        """Texto como contornos de glifos (ver texto.py). `bloques`: [{"tam", "glifos": [(c, x, y)]}]."""
+        """Texto como contornos de glifos (ver el paquete texto/). `bloques`: [{"tam", "glifos": [(c, x, y)]}]."""
         self.primitivas.append({"tipo": "texto", "bloques": bloques, "color": color})
 
 

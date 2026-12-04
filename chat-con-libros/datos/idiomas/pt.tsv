@@ -11,6 +11,7 @@
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	pt
 nombre	português
 escritura	latina
@@ -37,12 +38,54 @@ mensaje.resumen.sin-temas	nada em particular
 mensaje.resumen.inicio	 Começa assim: «{texto}»
 mensaje.no-encuentro	Não encontro isso em «{titulo}». Tente outras palavras ou pergunte por um tema do livro.
 mensaje.cita.cabecera	Isto é o que diz o livro:
-mensaje.estilo.no-disponible	Este livro é citado tal como está: por agora os estilos «moderno» e «original» só existem para livros longos em espanhol.
 mensaje.separador	,
 mensaje.y	e
 mensaje.varios-autores	vários autores
 mensaje.coleccion.titulo	Esta coleção chama-se «{titulo}» e reúne: {obras}.
 mensaje.coleccion.resumen	«{titulo}», de {autor}, reúne {n} livros: {obras}. O que mais se repete: {temas}.
-mensaje.titulo-entre-comillas	«{texto}»
+mensaje.comillas	«{texto}»
+intencion.por-que.contiene	porque|por que
+intencion.quien.contiene	quem
+intencion.donde.contiene	onde
+mensaje.presentacion.por-que	A razão está em {donde}:
+mensaje.presentacion.quien	Fala-se disso em {donde}:
+mensaje.presentacion.donde	O lugar aparece em {donde}:
+mensaje.presentacion.defecto	Segundo {donde}:
+mensaje.tambien	Também:
+mensaje.texto-original	Texto original:
+mensaje.estilo.original	Estilo original: mostro o texto tal como está no livro. Escreva /moderno para o ver em linguagem atual.
+mensaje.estilo.moderno	Estilo moderno: conto em linguagem atual, com o texto original por baixo. Escreva /original para o ver tal como está no livro.
+mensaje.estilo.no-disponible	Este livro não tem tabela de modernização (<livro>.modernizar.json), por isso mostra-se sempre tal como está.
 mensaje.sin-titulo	Livro sem título
 mensaje.sin-autor	autor desconhecido
+mensaje.web.titulo	Conversa com livros
+mensaje.web.sub	Pergunte a um livro. Ele responde com as suas próprias passagens.
+mensaje.web.libro	Livro
+mensaje.web.estilo-original	Mostrar o texto como o autor o escreveu
+mensaje.web.usar-ia	Redigir a resposta com IA (Claude)
+mensaje.web.ia-nota	Ao usá-la, a sua pergunta, as últimas trocas e as passagens encontradas são enviadas à API da Anthropic (não o livro inteiro).
+mensaje.web.ia-no	Indisponível.
+mensaje.web.pregunta	A sua pergunta
+mensaje.web.ejemplo	Escreva a sua pergunta sobre o livro
+mensaje.web.preguntar	Perguntar
+mensaje.web.buscando	A procurar…
+mensaje.web.saludo	Olá. Está a falar com «{titulo}». Pergunte o que quiser sobre o livro: respondo com as suas passagens.
+mensaje.web.pasajes	Passagens usadas ({n})
+mensaje.web.coleccion	coleção de {n} livros
+mensaje.web.ilegible	não foi possível ler: {motivo}
+mensaje.web.sin-libros	Não há livros: ponha um .txt ou um .epub em ejemplos/ ou em mis-libros/ (ou uma pasta com vários livros).
+mensaje.web.error	Algo correu mal.
+mensaje.web.error-carga	Não consegui carregar os livros.
+mensaje.web.etiqueta.reglas	Resposta por regras
+mensaje.web.etiqueta.busqueda	Passagens do livro, sem IA
+mensaje.web.etiqueta.ia	Redigida com IA a partir de passagens do livro
+mensaje.error.libro	Esse livro não está disponível.
+mensaje.error.larga	A pergunta é demasiado longa (máximo de {max} caracteres).
+mensaje.error.ia	O modo com IA não está disponível. {motivo}
+mensaje.error.ilegible	Não foi possível ler esse livro: {motivo}
+mensaje.error.sin-texto	Esse livro não tem texto para ler.
+mensaje.cli.cabecera	«{titulo}», {autor} — {n} passagens ({idioma}).
+mensaje.cli.cabecera-coleccion	«{titulo}», {autor} — {libros} livros, {n} passagens ({idioma}).
+mensaje.cli.ia	Modo com IA: a sua pergunta, as últimas trocas e as passagens encontradas são enviadas à API da Anthropic, não o livro inteiro.
+mensaje.cli.estilo	Estilo {estilo}: /original mostra o texto tal como está no livro e /moderno conta-o em linguagem atual.
+mensaje.cli.escribe	Escreva a sua pergunta (ou «salir»).

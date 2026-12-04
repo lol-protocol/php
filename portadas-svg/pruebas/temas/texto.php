@@ -76,7 +76,7 @@ return [
     'El título se escapa en el SVG' => function (): void {
         conCarpeta(function (string $dir): void {
             Generador::escribir(libroDeEjemplo(['titulo' => 'Ana & Luis']), $dir);
-            verdadero(str_contains((string) file_get_contents("$dir/portada.svg"), 'Ana &amp; Luis'), 'el & no se escapó');
+            verdadero(str_contains(leer("$dir/portada.svg"), 'Ana &amp; Luis'), 'el & no se escapó');
         });
     },
 
@@ -102,7 +102,7 @@ return [
 
     'El subtítulo deja bajo el título un espacio proporcional a su tamaño' => function (): void {
         $apretados = [];
-        foreach (['clasica', 'sobria', 'tipografica'] as $plantilla) {
+        foreach (plantillasConAdornos() as $plantilla) {
             foreach (['Hola', 'Apología de Sócrates', 'Diálogos de Platón sobre la justicia, el alma, el amor y la ciudad ideal, con notas'] as $titulo) {
                 $libro = libroDeEjemplo(['plantilla' => $plantilla, 'titulo' => $titulo, 'subtitulo' => 'SUBTITULO-PRUEBA']);
                 $plantillaObjeto = Plantilla::crear($plantilla);

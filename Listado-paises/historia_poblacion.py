@@ -119,6 +119,9 @@ def nacimientos(puntos, natal, epoca=natalidad_por_epoca):
     Recorre los tramos entre puntos en orden, sin buscar el tramo de cada año: da los mismos P(t)
     que poblacion_en, sumados en el mismo orden, así que el resultado es idéntico.
     """
+    def tasa(t):
+        return natal[t] if t in natal else epoca(t)
+
     total = 0.0
     tramos = [(a0, p0, a1, p1) for (a0, p0), (a1, p1) in zip(puntos, puntos[1:])]
     for a0, p0, a1, p1 in tramos:
@@ -127,11 +130,10 @@ def nacimientos(puntos, natal, epoca=natalidad_por_epoca):
             w = (t - a0) / (a1 - a0)
             p = p0 * (p1 / p0) ** w if geometrica else p0 + (p1 - p0) * w
             if p:
-                total += p * (natal[t] if t in natal else epoca(t))
+                total += p * tasa(t)
     ultimo, p = puntos[-1]
-    for t in range(ultimo, ANIO_FIN + 1):
-        if p:
-            total += p * (natal[t] if t in natal else epoca(t))
+    if p:
+        total += p * sum(tasa(t) for t in range(ultimo, ANIO_FIN + 1))
     return total
 
 

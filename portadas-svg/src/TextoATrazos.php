@@ -87,7 +87,7 @@ final class TextoATrazos
             };
             $base = $y + $indice * $tamano * $interlineado;
             $svg .= Svg::elemento('g', [
-                'transform' => $antes . 'translate(' . Svg::n($inicio) . ' ' . Svg::n($base) . ') scale(' . rtrim(rtrim(number_format($escala, 6, '.', ''), '0'), '.') . ')',
+                'transform' => $antes . 'translate(' . Svg::n($inicio) . ' ' . Svg::n($base) . ') scale(' . Numeros::sinCeros($escala, 6) . ')',
                 'fill' => $color,
             ], "\n" . $letras);
         }

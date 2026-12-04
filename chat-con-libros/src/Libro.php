@@ -16,6 +16,8 @@ namespace ChatLibros;
  *   - «# Capítulo …» (o «# Chapter …», una línea que empiece por «Capítulo», «Chapter», «Kapitel»,
  *     «Глава», «第一章»…) abre un capítulo.
  *   - Los párrafos se separan con una línea en blanco.
+ *
+ * @phpstan-type Pasaje array{capitulo:string, texto:string}
  */
 final class Libro
 {
@@ -26,7 +28,7 @@ final class Libro
     public const AUTOR_POR_DEFECTO = 'autor desconocido';
 
     /**
-     * @param list<array{capitulo:string, texto:string}> $pasajes
+     * @param list<Pasaje> $pasajes
      * @param list<string> $obras los títulos de los libros que reúne, si es una colección (vacío en un libro suelto)
      * @param string $idioma código del perfil de idioma (Idioma::cargar); «und» si no se reconoce
      */
@@ -43,7 +45,7 @@ final class Libro
      * Un libro con su idioma: el que se dice (si hay un perfil de él) o, si no, el que se detecta por el
      * texto; y, donde falte el título o el autor, el valor genérico de ese idioma.
      *
-     * @param list<array{capitulo:string, texto:string}> $pasajes
+     * @param list<Pasaje> $pasajes
      * @param string $codigoDeclarado el código que dice el libro («es», «fr»…), o vacío
      */
     public static function armar(string $titulo, string $autor, array $pasajes, string $codigoDeclarado = ''): self
@@ -112,7 +114,7 @@ final class Libro
         $capitulo = 'Inicio';
         $parrafo = [];
 
-        foreach (preg_split('/\r\n|\n|\r/', $texto) ?: [] as $linea) {
+        foreach (Lineas::de($texto) as $linea) {
             $l = trim($linea);
 
             if ($l === '') {
@@ -140,7 +142,7 @@ final class Libro
      * Cierra el párrafo en curso como un pasaje del capítulo vigente, si hay algo.
      *
      * @param list<string> $parrafo
-     * @param list<array{capitulo:string, texto:string}> $pasajes
+     * @param list<Pasaje> $pasajes
      */
     private static function cerrarParrafo(array &$parrafo, array &$pasajes, string $capitulo): void
     {
@@ -163,11 +165,7 @@ final class Libro
         if (preg_match('/\.epub$/i', $ruta)) {
             return Epub::desdeArchivo($ruta);
         }
-        $texto = file_get_contents($ruta);
-        if ($texto === false) {
-            throw new \RuntimeException("No se pudo leer el libro: $ruta");
-        }
-        return self::desdeTexto(Normaliza::aUtf8($texto));
+        return self::desdeTexto(Normaliza::leer($ruta) ?? throw new \RuntimeException("No se pudo leer el libro: $ruta"));
     }
 
     /**
@@ -190,6 +188,12 @@ final class Libro
             }
         }
         return null;
+    }
+
+    /** Si una línea abre un capítulo según las palabras de todos los idiomas con perfil («Chapter 3», «Kapitel 3», «第一章»…). */
+    public static function esEncabezadoDeCapitulo(string $linea): bool
+    {
+        return self::abreCapitulo(trim($linea), self::etiquetasDeTodosLosIdiomas());
     }
 
     /**

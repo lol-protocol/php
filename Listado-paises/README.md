@@ -40,7 +40,7 @@ están al día, así que el resto del README las remite aquí en vez de repetirl
 - `niveles_lenguas.csv`: cada lengua con sus códigos ISO 639-3, sus palabras anotadas, su texto
   web y su nivel (1 a 5). De ahí salen IP (el máximo de las lenguas de un país) e IP local (la
   primera lengua).
-- `generar_tabla.py`: valida los CSV y genera `tabla_genealogia.md`, `tabla_pos.md`,
+- `generar_tabla.py` (con `tabla_datos.py`, `tabla_formato.py` y `tabla_informes.py`): valida los CSV y genera `tabla_genealogia.md`, `tabla_pos.md`,
   `priorizacion.csv` y `vista.html`.
 - `priorizacion.csv`: una fila por país con las dos prioridades, si está excluido y por qué.
   Pensado para usarlo desde otro programa.
@@ -50,7 +50,7 @@ están al día, así que el resto del README las remite aquí en vez de repetirl
   medidas de `niveles_lenguas.csv` y los IP de `paises_pos.csv`.
 - `preparar_mapa.py`: proyecta las fronteras de Natural Earth y escribe `mapa_paises.csv`, los
   trazados que usa la vista.
-- `preparar_datos.py`: lee las fuentes de Our World in Data, Gapminder y el Banco Mundial (ver
+- `preparar_datos.py` (con `preparar_constantes.py`, `preparar_serie.py` y `preparar_fuentes.py`): lee las fuentes de Our World in Data, Gapminder y el Banco Mundial (ver
   «Fuentes») y escribe `poblacion_larga.csv`, `natalidad.csv` y las columnas de datos de
   `paises.csv`.
 - `codigos_iso.csv`: código ISO alfa-2 del repositorio y su alfa-3, con el que se cruzan Our World

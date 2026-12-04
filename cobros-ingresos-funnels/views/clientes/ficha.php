@@ -38,6 +38,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
     <p class="acciones-ficha">
         <a href="?page=boleta-nueva&amp;cliente_id=<?= (int) $cliente['id'] ?>">+ Nueva boleta</a>
         <a href="?page=pago-nuevo&amp;cliente_id=<?= (int) $cliente['id'] ?>">+ Registrar pago</a>
+        <a href="?page=cliente-rango&amp;id=<?= (int) $cliente['id'] ?>">Corregir rango de edad</a>
         <a href="?page=cliente-anonimizar&amp;id=<?= (int) $cliente['id'] ?>">Anonimizar cliente</a>
     </p>
 <?php endif; ?>

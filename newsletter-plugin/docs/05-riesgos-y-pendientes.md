@@ -36,6 +36,10 @@ Registradas también en docs/00-inconsistencias.md.
 30. **Identificador de ventana** (2-dic-2026): `ventana_id` es la fecha UTC de inicio de la ventana en Conce y el mes en POS.
 31. **Token de los enlaces** (2-dic-2026): los enlaces de baja y de Preferencias caducan a los 30 días, ambos.
 32. **Umbral M** (2-dic-2026): M = 40 títulos como valor inicial del perfil coleccionista, a calibrar.
+33. **Identificadores de `campo`** (3-dic-2026): `nombre_legal`, `fecha_nacimiento`, `fecha_defuncion`, `filiacion`, `adopcion`, `notas_biograficas` y `marcado_sensible`. Conce puede ajustarlos al validar el contrato.
+34. **Plazo de `preferencias_aviso`** (3-dic-2026): mientras exista la cuenta.
+35. **Enlace caducado** (3-dic-2026): lleva a una página donde se pide uno nuevo con el correo; la respuesta es la misma exista o no el correo.
+36. **Token de los enlaces** (3-dic-2026): aleatorio de 32 bytes; la base guarda su hash y su caducidad (`tokens_enlace`, propuesta).
 
 ## Decisiones pendientes
 
@@ -71,7 +75,7 @@ Marcados como **[SUPUESTO]** en los documentos:
 - Reintentos de correo y de avisos sensibles: máximo 3.
 - Envío POS el día 15 a las 09:00 hora de Santiago, sin fecha firme para el primer envío.
 - Casos típicos de los diagramas Gantt (docs/gantt/), ilustrativos.
-- Identificadores de las categorías de `clasificacion`, de `campo` y valores de `estado_*` (docs/02): propuestas. También son propuesta la página para pedir un enlace nuevo cuando el token caducó (docs/01, §4).
+- Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas. También lo es la tabla `tokens_enlace` y su plazo (docs/02, docs/01 §10).
 
 ## Estado de madurez
 

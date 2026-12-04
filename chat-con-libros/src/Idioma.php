@@ -19,6 +19,9 @@ final class Idioma
 {
     public const GENERICO = 'und';
 
+    /** El idioma de los textos cuando no se sabe cuál es el de la persona (el de la mayoría de los libros del repositorio). */
+    public const PREDETERMINADO = 'es';
+
     /** Orden en que se prueban los idiomas al detectar; el primero gana los empates. */
     public const CODIGOS = ['es', 'en', 'fr', 'pt', 'it', 'de', 'ru', 'zh', 'ja'];
 
@@ -79,11 +82,7 @@ final class Idioma
             return null;
         }
         $datos = [];
-        foreach (file($ruta, FILE_IGNORE_NEW_LINES) ?: [] as $linea) {
-            if ($linea === '' || $linea[0] === '#') {
-                continue;
-            }
-            $partes = explode("\t", $linea, 2);
+        foreach (Lineas::filasDelArchivo($ruta, 2) as $partes) {
             $datos[$partes[0]] = $partes[1] ?? '';
         }
         return self::$cache[$codigo] = new self(
@@ -95,6 +94,12 @@ final class Idioma
             ($datos['doble-consonante'] ?? '') === 'si',
             $datos,
         );
+    }
+
+    /** El perfil de Idioma::PREDETERMINADO. */
+    public static function predeterminado(): self
+    {
+        return self::cargar(self::PREDETERMINADO);
     }
 
     /** Lo mismo, pero con «und» cuando no hay perfil. */
@@ -320,6 +325,25 @@ final class Idioma
     }
 
     /**
+     * Qué se pregunta, para presentar la respuesta: «por-que», «quien», «donde» o «defecto» (otra cosa). Compara con las frases
+     * de intencion.por-que.contiene, intencion.quien.contiene e intencion.donde.contiene del perfil.
+     */
+    public function tipoDePregunta(string $pregunta): string
+    {
+        $q = trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', ' ', $this->normalizar($pregunta)));
+        $cjk = $this->escritura === 'cjk';
+        $texto = $cjk ? str_replace(' ', '', $q) : " $q ";
+        foreach (['por-que', 'quien', 'donde'] as $tipo) {
+            foreach (self::lista($this->datos["intencion.$tipo.contiene"] ?? '') as $frase) {
+                if (str_contains($texto, $cjk ? str_replace(' ', '', $frase) : " $frase ")) {
+                    return $tipo;
+                }
+            }
+        }
+        return 'defecto';
+    }
+
+    /**
      * Un mensaje del perfil con {titulo}, {autor}, {temas}… reemplazados.
      *
      * @param array<string,string> $datos
@@ -331,6 +355,34 @@ final class Idioma
             $texto = str_replace('{' . $nombre . '}', $valor, $texto);
         }
         return $texto;
+    }
+
+    /** Un texto entre las comillas de este idioma («…», “…”, 「…」). */
+    public function citar(string $texto): string
+    {
+        return $this->mensaje('comillas', ['texto' => $texto]);
+    }
+
+    /** Lo que separa los elementos de una lista en este idioma: «, » (sin espacio en chino y japonés). */
+    public function coma(): string
+    {
+        return $this->mensaje('separador') . ($this->escritura === 'cjk' ? '' : ' ');
+    }
+
+    /**
+     * Los textos de la página web de este idioma (las claves «mensaje.web.*», sin el prefijo), con {…} sin reemplazar.
+     *
+     * @return array<string,string>
+     */
+    public function textosWeb(): array
+    {
+        $textos = [];
+        foreach ($this->datos as $clave => $valor) {
+            if (str_starts_with($clave, 'mensaje.web.')) {
+                $textos[substr($clave, strlen('mensaje.web.'))] = $valor;
+            }
+        }
+        return $textos;
     }
 
     /**

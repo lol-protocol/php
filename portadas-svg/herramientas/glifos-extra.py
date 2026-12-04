@@ -38,12 +38,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
+from comun import RAIZ, UNIDADES, anchos, contorno_svg
 from fontTools.ttLib import TTFont
 
-RAIZ = Path(__file__).resolve().parent.parent
-UNIDADES = 1000
 
 
 def letras_de(origen: Path) -> str:
@@ -57,7 +54,7 @@ def letras_de(origen: Path) -> str:
 
 def cubiertas() -> set[int]:
     """Las letras que ya tienen las fuentes del proyecto, según datos/anchos.json."""
-    datos = json.loads((RAIZ / "datos" / "anchos.json").read_text(encoding="utf-8"))
+    datos = anchos()
     codigos: set[int] = set()
     for estilos in datos["caras"].values():
         for pesos in estilos.values():
@@ -110,9 +107,7 @@ def formas(fuente: TTFont, palabras: list[str]) -> tuple[dict[str, list], list[s
             if info.codepoint == 0:  # el glifo «.notdef»: la fuente no tiene la letra
                 sin_forma.append(palabra)
                 break
-            lapiz = SVGPathPen(glifos, ntos=lambda v: str(round(v)))
-            glifos[orden[info.codepoint]].draw(TransformPen(lapiz, (escala, 0, 0, -escala, 0, 0)))
-            contorno = lapiz.getCommands()
+            contorno = contorno_svg(glifos, orden[info.codepoint], escala)
             if contorno:
                 piezas.append([round((x + pos.x_offset) * escala), round(-pos.y_offset * escala), contorno])
             x += pos.x_advance
@@ -168,9 +163,7 @@ def main() -> int:
             faltan.append(chr(codigo))
             continue
         nombre = cmap[codigo]
-        lapiz = SVGPathPen(glifos, ntos=lambda v: str(round(v)))
-        glifos[nombre].draw(TransformPen(lapiz, (escala, 0, 0, -escala, 0, 0)))
-        resultado[str(codigo)] = [round(fuente["hmtx"][nombre][0] * escala), lapiz.getCommands()]
+        resultado[str(codigo)] = [round(fuente["hmtx"][nombre][0] * escala), contorno_svg(glifos, nombre, escala)]
 
     args.salida.write_text(json.dumps(resultado, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(resultado)} letras escritas en {args.salida} ({args.salida.stat().st_size} bytes)", file=sys.stderr)

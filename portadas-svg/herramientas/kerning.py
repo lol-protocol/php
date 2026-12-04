@@ -28,10 +28,9 @@ import unicodedata
 from pathlib import Path
 
 import uharfbuzz as hb
+from comun import RAIZ, UNIDADES, anchos
 from fontTools.ttLib import TTFont
 
-RAIZ = Path(__file__).resolve().parent.parent
-UNIDADES = 1000
 # Los ajustes menores que esto (en milésimas de em: a 20 mm de letra, 0,1 mm) no se ven y harían el archivo enorme.
 MINIMO = 5
 # familia -> estilo -> peso -> (paquete, archivo) dentro de la carpeta de los paquetes de npm
@@ -63,7 +62,7 @@ def escritura(codigo: int) -> str:
 
 def codigos_del_proyecto(familia: str, estilo: str, peso: int) -> list[int]:
     """Las letras que tiene la cara en datos/anchos.json, sin espacios ni controles."""
-    datos = json.loads((RAIZ / "datos" / "anchos.json").read_text(encoding="utf-8"))
+    datos = anchos()
     cara = datos["caras"][familia][estilo][str(peso)]["anchos"]
     return sorted(c for c in map(int, cara) if c > 0x20 and not chr(c).isspace())
 
