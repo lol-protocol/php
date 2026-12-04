@@ -43,7 +43,7 @@ Cada canción muestra la tonalidad, el tempo, el compás y la cantidad de frases
 
 **Accesibilidad y seguridad visual.** La aplicación pasa axe-core (WCAG 2.2 AA) sin violaciones: tiene su región principal, todos los controles con nombre, y la bienvenida deja «inerte» lo de atrás (el Tab no se escapa detrás de ella). La pantallita de lo que suena no es `aria-live`, para que un lector de pantalla no la lea con cada bloque de música; lo que haces tú se anuncia en el aviso. Los textos sobre las visualizaciones cumplen contraste 4,5:1 aunque detrás haya algo blanco (los paneles son más opacos por eso). Ninguna de las seis visualizaciones pasa de 3 destellos por segundo (WCAG 2.3.1): se mide cuadro a cuadro con pop y chiptune, y en las pruebas un estroboscopio real a 10 Hz se mide como 10. **Menos movimiento** (casilla en la barra de controles) calma las visualizaciones: la MilkDrop con ajustes suavizados y sin latidos de brillo (se mueve un tercio de lo normal), partículas menos y más lentas, Lissajous 3D que gira más despacio, sin cambio automático de visualización. Viene encendido solo si el sistema pide «reducir movimiento»; si lo cambias tú, se recuerda.
 
-Atajos de teclado: **espacio** reproduce o pausa, **N** pasa a otra sección (o sale del modo «tal cual»), **V** cambia de visualización, **P** cambia el ajuste de la MilkDrop, **F** pone la pantalla completa, **R** graba y **H** oculta el panel. El panel también se esconde solo cuando no mueves el ratón.
+Atajos de teclado: **espacio** reproduce o pausa, **N** pasa a otra sección (o sale del modo «tal cual»), **V** cambia de visualización, **P** cambia el ajuste de la MilkDrop, **F** pone la pantalla completa, **R** graba, **H** oculta el panel, **↑** y **↓** suben y bajan el volumen (de 5 en 5 %), **M** silencia y devuelve el sonido sin mover el volumen, y **?** muestra la lista de atajos. El panel también se esconde solo cuando no mueves el ratón. Para probarla la primera vez y contar lo que oyes, ver la [guía para ajustar el sonido](docs/AJUSTAR-EL-SONIDO.md).
 
 ### Ajustes de la MilkDrop
 
@@ -127,7 +127,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
 | `js/exportar.js` | Grabación en vivo a FLAC y exportación a FLAC, WAV o MIDI. Solo navegador. |
 | `js/app.js` | Interfaz, biblioteca y reproducción. Solo navegador. |
-| `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), las capturas y el GIF de este README. |
+| `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), la guía para [probarla y ajustar el sonido](docs/AJUSTAR-EL-SONIDO.md), las capturas y el GIF de este README. |
 | `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba y las mutaciones con las que se dañan archivos a propósito. |
 | `eslint.config.cjs` | La configuración de ESLint (errores reales, no estilo). |
 
