@@ -1,5 +1,6 @@
 """Datos de la revisión por hablantes nativos: columnas, alcances, veredictos y huellas de lo revisable. @deprecated desde el 2026-11-12 (la revisión por hablantes nativos no se mantiene; ver revision.py)."""
 from cobertura import ORIGEN_IA
+from md import codigos_de
 
 
 COLUMNAS = ["idioma", "alcance", "elemento", "veredicto", "revisor", "fecha", "huella", "nota"]
@@ -43,7 +44,7 @@ def huella(texto):
 
 def huellas(d):
     """{(idioma, alcance): {elemento: huella}} del contenido que ve el revisor, ahora mismo."""
-    codigos = [c for c, _ in d["idiomas"]]
+    codigos = codigos_de(d["idiomas"])
     lexico, categorias = {}, {}
     for f in d["lexico"]:
         # La marca de propuesta de IA no es parte de lo que se revisa: quitarla al confirmar el lema no debe caducar la revisión.
@@ -69,7 +70,7 @@ def huellas(d):
 
 def universo(d):
     """{(idioma, alcance): [elementos]} de lo que se puede revisar, en el orden de los CSV."""
-    codigos = [c for c, _ in d["idiomas"]]
+    codigos = codigos_de(d["idiomas"])
     colores = [f["nombre_ingles"] for f in d["anotada"]]
     resultado = {}
     for codigo in codigos:
