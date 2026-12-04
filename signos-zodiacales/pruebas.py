@@ -8,9 +8,11 @@ import csv
 import datetime
 import io
 import json
+import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from xml.etree import ElementTree
 
@@ -896,6 +898,31 @@ class PruebasDeEspiritus(unittest.TestCase):
                     palabras = [datos["cualidades"][c][codigo].strip().lower() for c in entrada["cualidades"]]
                     self.assertEqual(len(palabras), len(set(palabras)), (lista, entrada["numero"], codigo, palabras))
 
+    def test_espiritu_por_nombre_encuentra_el_nombre_y_sus_alias(self):
+        for consulta, tipo, numero in (("Sitael", "angel", 3), ("sitael", "angel", 3), ("Jelial", "angel", 2), ("JELIEL", "angel", 2),
+                                       ("Nith Haiah", "angel", 25), ("Nith-Haiah", "angel", 25), ("Valefar", "demonio", 6),
+                                       ("Sámigina", "demonio", 4), ("glasya labolas", "demonio", 25)):
+            encontrado = zodiaco.espiritu_por_nombre(consulta)
+            self.assertEqual((encontrado["tipo"], encontrado["entrada"]["numero"]), (tipo, numero), consulta)
+
+    def test_espiritu_por_nombre_sin_resultado_y_con_tipo_invalido(self):
+        for consulta in ("Nadie", "", "   ", "---", "Jeliell"):
+            self.assertIsNone(zodiaco.espiritu_por_nombre(consulta), repr(consulta))
+        for invalido in (1, None, ["Sitael"], b"Sitael"):
+            with self.assertRaises(TypeError):
+                zodiaco.espiritu_por_nombre(invalido)
+
+    def test_espiritu_por_nombre_devuelve_una_copia(self):
+        zodiaco.espiritu_por_nombre("Sitael")["entrada"]["nombre"] = "roto"
+        self.assertEqual(zodiaco.espiritu_por_nombre("Sitael")["entrada"]["nombre"], "Sitael")
+
+    def test_cada_nombre_y_alias_lleva_a_su_propia_entrada(self):
+        for lista, tipo in (("angeles", "angel"), ("demonios", "demonio")):
+            for e in zodiaco.cargar_espiritus()[lista]:
+                for nombre in [e["nombre"], *e.get("alias", [])]:
+                    encontrado = zodiaco.espiritu_por_nombre(nombre)
+                    self.assertEqual((encontrado["tipo"], encontrado["entrada"]["numero"]), (tipo, e["numero"]), nombre)
+
     def test_cualidades_rechaza_entradas_no_validas(self):
         for args, error in ((("arcangel", 1, "es"), ValueError), (("angel", 0, "es"), ValueError),
                             (("angel", 73, "es"), ValueError), (("angel", 1, "xx"), ValueError),
@@ -948,6 +975,21 @@ class PruebasDeValidacionDeEspiritus(unittest.TestCase):
     def test_detecta_dos_cualidades_de_una_ficha_que_se_dicen_igual(self):
         self.esp["cualidades"]["lealtad"]["fa"] = self.esp["cualidades"]["fidelidad"]["fa"]
         self.assertTrue(self.errores_con("'fidelidad' y 'lealtad' se dicen igual en fa"))
+
+    def test_detecta_un_alias_que_ya_es_de_otro(self):
+        self.esp["angeles"][0]["alias"] = [self.esp["angeles"][1]["nombre"]]
+        self.assertTrue(self.errores_con("ya es de"))
+        self.esp["angeles"][0]["alias"] = [self.esp["demonios"][0]["nombre"]]
+        self.assertTrue(self.errores_con("ya es de"))
+
+    def test_detecta_un_alias_que_no_es_una_lista_de_nombres(self):
+        for malo in ("Sitael", [1], [""], ["---"]):
+            self.esp["angeles"][2]["alias"] = malo
+            self.assertTrue(self.errores_con("alias es una lista de nombres"), malo)
+
+    def test_un_alias_valido_no_da_errores(self):
+        self.esp["angeles"][0]["alias"] = ["Vehu-Iah"]
+        self.assertEqual(generar.validar_espiritus(self.esp), [])
 
     def test_detecta_una_cualidad_que_nadie_usa(self):
         self.esp["cualidades"]["sobrante"] = dict(self.esp["cualidades"]["amor"])
@@ -1554,6 +1596,20 @@ class PruebasDelBuscadorDeFrases(unittest.TestCase):
         self.assertEqual(len(v["claves_de_arboles"]), 61)
         self.assertEqual(v["claves_de_arboles"][0], ["celta", "beth"])
         self.assertEqual(v["claves_de_arboles"][-1], ["nakshatra", "revati"])
+
+
+class PruebasDeEscribirLosQueCambian(unittest.TestCase):
+    def test_solo_escribe_lo_que_falta_o_es_distinto(self):
+        with tempfile.TemporaryDirectory() as carpeta:
+            igual, distinto, nuevo = (pathlib.Path(carpeta) / x for x in ("igual.txt", "distinto.txt", "nuevo.txt"))
+            igual.write_text("a", encoding="utf-8")
+            distinto.write_text("viejo", encoding="utf-8")
+            marca = igual.stat().st_mtime_ns
+            escritos = generar.escribir_los_que_cambian({igual: "a", distinto: "nuevo", nuevo: "b"})
+            self.assertEqual(escritos, 2)
+            self.assertEqual(igual.stat().st_mtime_ns, marca)  # el que ya estaba al día ni se toca
+            self.assertEqual((distinto.read_text(encoding="utf-8"), nuevo.read_text(encoding="utf-8")), ("nuevo", "b"))
+            self.assertEqual(generar.escribir_los_que_cambian({igual: "a", distinto: "nuevo", nuevo: "b"}), 0)
 
 
 class PruebasDeLosPaquetesDeRevision(unittest.TestCase):

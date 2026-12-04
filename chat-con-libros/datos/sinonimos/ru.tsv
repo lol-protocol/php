@@ -1,0 +1,7 @@
+# Grupos de sinónimos del ruso para ampliar las preguntas. Una línea por grupo, palabras separadas por comas.
+# El ruso cambia vocales dentro de la palabra («болен» → «больна»), y la raíz sencilla no lo junta: aquí van esas formas.
+# Para un libro concreto, pon un «<nombre-del-libro>.sinonimos.tsv» junto al .txt: se suma al de su idioma.
+болен, больна, больны, больной, болезнь
+письмо, послание
+порт, причал, пристань, гавань
+дождь, ливень

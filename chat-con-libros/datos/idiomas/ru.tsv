@@ -1,0 +1,92 @@
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+#   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
+#   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
+#   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
+#   sufijos         terminaciones que se quitan después, de la más larga a la más corta, si queda una raíz de
+#                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
+#   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
+#   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
+#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
+codigo	ru
+nombre	русский
+escritura	cirilica
+raiz-minima	3
+plural	ся:5|сь:5
+sufijos	ования|ование|ений|ение|ости|ость|ыми|ими|ого|его|ому|ему|ами|ями|ой|ей|ий|ый|ая|яя|ое|ее|ые|ие|ом|ем|ах|ях|ов|ев|ам|ям|ую|юю|ют|ут|ет|ит|ат|ят|ть|ла|ло|ли|л|ы|и|а|я|у|ю|е|о|ь|й
+vacias	и|в|во|не|что|он|на|я|с|со|как|а|то|все|она|так|его|но|да|ты|к|у|же|вы|за|бы|по|только|ее|мне|было|вот|от|меня|еще|нет|о|из|ему|теперь|когда|даже|ну|вдруг|ли|если|уже|или|ни|быть|был|него|до|вас|нибудь|опять|уж|вам|ведь|там|потом|себя|ничего|ей|может|они|тут|где|есть|надо|ней|для|мы|тебя|их|чем|была|сам|чтоб|без|будто|чего|раз|тоже|себе|под|будет|тогда|кто|этот|того|потому|этого|какой|совсем|ним|здесь|этом|один|почти|мой|тем|чтобы|нее|сейчас|были|куда|зачем|всех|можно|при|два|об|другой|хоть|после|над|больше|тот|через|эти|нас|про|всего|них|какая|много|разве|три|эту|моя|свою|этой|перед|чуть|том|такой|им|более|всегда|конечно|всю|между|говорилось|сказал|говорил|говорила|сказала|лет|год|года
+etiqueta.titulo	название|заглавие
+etiqueta.autor	автор
+etiqueta.idioma	язык
+etiqueta.capitulo	глава
+intencion.saludo.inicio	привет|здравствуйте|добрый день|доброе утро|добрый вечер
+intencion.ayuda.contiene	помощь|помоги|что можно спросить|что я могу спросить
+intencion.autor.contiene	кто написал|кто автор|кто автор этой книги|автор книги|кто ее написал
+intencion.titulo.contiene	как называется|название книги|как называется книга|какое название
+intencion.resumen.inicio	о чем|про что|краткое содержание|пересказ|кратко
+intencion.resumen.contiene	о чем эта книга|о чем книга|про что книга
+mensaje.vacia	Напиши вопрос о книге.
+mensaje.saludo	Здравствуйте. Я помощник по книге «{titulo}», автор — {autor}. Спросите что-нибудь о книге: я отвечаю, цитируя её отрывки.
+mensaje.ayuda	Я отвечаю, цитируя отрывки из книги. Спросите о теме, герое или предмете (например, «что происходит с часами?»), или попросите «краткое содержание», «кто написал» или «как называется». Если в книге об этом нет, я так и скажу.
+mensaje.autor	«{titulo}» написал(а) {autor}.
+mensaje.titulo	Книга называется «{titulo}».
+mensaje.resumen	«{titulo}», автор — {autor}, — о том: {temas}.{inicio}
+mensaje.resumen.sin-temas	ничего особенного
+mensaje.resumen.inicio	 Начинается так: «{texto}»
+mensaje.no-encuentro	Я не нахожу этого в «{titulo}». Попробуйте другие слова или спросите о теме книги.
+mensaje.cita.cabecera	Вот что говорится в книге:
+mensaje.separador	,
+mensaje.y	и
+mensaje.varios-autores	несколько авторов
+mensaje.coleccion.titulo	Эта коллекция называется «{titulo}» и объединяет: {obras}.
+mensaje.coleccion.resumen	«{titulo}», автор — {autor}. В коллекции книг: {n} — {obras}. Чаще всего встречается: {temas}.
+mensaje.comillas	«{texto}»
+intencion.por-que.contiene	почему|зачем
+intencion.quien.contiene	кто|кого
+intencion.donde.contiene	где|куда
+mensaje.presentacion.por-que	Причина — в {donde}:
+mensaje.presentacion.quien	Об этом говорится в {donde}:
+mensaje.presentacion.donde	Место упоминается в {donde}:
+mensaje.presentacion.defecto	Согласно {donde}:
+mensaje.tambien	Также:
+mensaje.texto-original	Оригинальный текст:
+mensaje.estilo.original	Оригинальный стиль: я показываю текст таким, как он в книге. Напишите /moderno, чтобы увидеть его на современном языке.
+mensaje.estilo.moderno	Современный стиль: я пересказываю на современном языке, а оригинал — ниже. Напишите /original, чтобы увидеть текст таким, как он в книге.
+mensaje.estilo.no-disponible	У этой книги нет таблицы осовременивания (<книга>.modernizar.json), поэтому текст всегда показывается как есть.
+mensaje.sin-titulo	Книга без названия
+mensaje.sin-autor	автор неизвестен
+mensaje.web.titulo	Чат с книгами
+mensaje.web.sub	Задайте вопрос книге. Она отвечает собственными отрывками.
+mensaje.web.libro	Книга
+mensaje.web.estilo-original	Показывать текст так, как его написал автор
+mensaje.web.usar-ia	Составлять ответ с помощью ИИ (Claude)
+mensaje.web.ia-nota	Если включить, ваш вопрос, последние реплики и найденные отрывки отправляются в API Anthropic (не вся книга).
+mensaje.web.ia-no	Недоступно.
+mensaje.web.pregunta	Ваш вопрос
+mensaje.web.ejemplo	Напишите вопрос о книге
+mensaje.web.preguntar	Спросить
+mensaje.web.buscando	Ищу…
+mensaje.web.saludo	Здравствуйте. Вы говорите с книгой «{titulo}». Спрашивайте что угодно: я отвечаю её отрывками.
+mensaje.web.pasajes	Использованные отрывки ({n})
+mensaje.web.coleccion	сборник из {n} книг
+mensaje.web.ilegible	не удалось прочитать: {motivo}
+mensaje.web.sin-libros	Книг нет: положите .txt или .epub в ejemplos/ или mis-libros/ (или папку с несколькими книгами).
+mensaje.web.error	Что-то пошло не так.
+mensaje.web.error-carga	Не удалось загрузить книги.
+mensaje.web.etiqueta.reglas	Ответ по правилам
+mensaje.web.etiqueta.busqueda	Отрывки из книги, без ИИ
+mensaje.web.etiqueta.ia	Составлен ИИ по отрывкам из книги
+mensaje.error.libro	Эта книга недоступна.
+mensaje.error.larga	Вопрос слишком длинный (не больше {max} символов).
+mensaje.error.ia	Режим с ИИ недоступен. {motivo}
+mensaje.error.ilegible	Не удалось прочитать эту книгу: {motivo}
+mensaje.error.sin-texto	В этой книге нет текста для чтения.
+mensaje.cli.cabecera	«{titulo}», {autor} — отрывков: {n} ({idioma}).
+mensaje.cli.cabecera-coleccion	«{titulo}», {autor} — книг: {libros}, отрывков: {n} ({idioma}).
+mensaje.cli.ia	Режим с ИИ: ваш вопрос, последние реплики и найденные отрывки отправляются в API Anthropic, а не вся книга.
+mensaje.cli.estilo	Стиль {estilo}: /original показывает текст как в книге, а /moderno пересказывает его современным языком.
+mensaje.cli.escribe	Напишите вопрос (или «salir»).

@@ -98,12 +98,30 @@ final class EstadoDelSistemaTest extends IntegracionTestCase
 
         $filas = $this->estado()->comprobar($ahora);
 
-        self::assertSame(['Base de datos', 'Migraciones', 'Tasas de cambio', 'Respaldos'], array_column($filas, 'tema'));
+        self::assertSame(['Base de datos', 'Migraciones', 'Tasas de cambio', 'Respaldos', 'Anonimizados'], array_column($filas, 'tema'));
         self::assertTrue(EstadoDelSistema::todoEnOrden($filas), json_encode($filas, JSON_UNESCAPED_UNICODE) ?: '');
         self::assertStringContainsString('PostgreSQL', self::fila($filas, 'Base de datos')['detalle']);
         self::assertStringContainsString('al día', self::fila($filas, 'Migraciones')['detalle']);
         self::assertStringContainsString('fuente-de-prueba', self::fila($filas, 'Tasas de cambio')['detalle']);
         self::assertStringContainsString('hace 3 h', self::fila($filas, 'Respaldos')['detalle']);
+    }
+
+    public function testConAnonimizadosVencidosSinPurgarPideAtencion(): void
+    {
+        $db = Database::connection();
+        $db->exec("INSERT INTO clientes (nombre, email, fecha_alta, pais_codigo, ciudad, idioma, genero, rango_de_edad)
+                   VALUES ('Estado', 'estado-anon@example.com', CURRENT_DATE, 'AR', 'X', 'Espanol', 'No especifica', '25-34')");
+        $id = (int) $db->lastInsertId('clientes_id_seq');
+        $db->exec("INSERT INTO datos_anonimizados (cliente_id, nombre, email, ciudad, vence_en) VALUES ({$id}, 'a', 'a@x.com', 'c', now() + interval '1 day')");
+
+        self::assertTrue(self::fila($this->estado()->comprobar($this->ahoraReal()), 'Anonimizados')['ok'], 'en plazo: nada que purgar');
+
+        $db->exec("UPDATE datos_anonimizados SET vence_en = now() - interval '1 minute' WHERE cliente_id = {$id}");
+        $fila = self::fila($this->estado()->comprobar($this->ahoraReal()), 'Anonimizados');
+
+        self::assertFalse($fila['ok']);
+        self::assertStringContainsString('1 cliente con el plazo para deshacer vencido', $fila['detalle']);
+        self::assertStringContainsString('php bin/purgar_anonimizados.php', $fila['detalle']);
     }
 
     public function testUnaMigracionSinAplicarPideAtencionYDiceCualEs(): void

@@ -10,7 +10,7 @@ namespace ChatLibros;
  * El id de un libro es su ruta relativa a la raíz del proyecto («ejemplos/muestra.txt»,
  * «mis-libros/Elena Varela»). La web solo acepta ids de esta lista, nunca una ruta del cliente.
  *
- * Sinónimos: los generales (datos/sinonimos.tsv) más, si existen, los del libro
+ * Sinónimos: los de su idioma (datos/sinonimos/<código>.tsv) más, si existen, los del libro
  * («<libro>.sinonimos.tsv» junto al archivo) o los de la colección («sinonimos.tsv» dentro de su carpeta).
  */
 final class Biblioteca
@@ -59,9 +59,15 @@ final class Biblioteca
         return self::cargarRuta($this->raiz . '/' . $id);
     }
 
-    public function sinonimos(string $id): Sinonimos
+    /** @param Libro $libro el libro del id, ya cargado: de él sale el idioma de los sinónimos */
+    public function modernizador(string $id): ?Modernizador
     {
-        return self::sinonimosDeRuta($this->raiz, $this->raiz . '/' . $id);
+        return self::modernizadorDeRuta($this->raiz . '/' . $id);
+    }
+
+    public function sinonimos(string $id, Libro $libro): Sinonimos
+    {
+        return self::sinonimosDeRuta($this->raiz, $this->raiz . '/' . $id, $libro);
     }
 
     /**
@@ -83,13 +89,19 @@ final class Biblioteca
         return Libro::coleccion(Libro::nombreLegible(basename(rtrim($ruta, '/')), 'Colección'), $libros);
     }
 
-    /** Los sinónimos generales de $raiz/datos/ y los del libro o de la colección en $ruta. */
-    public static function sinonimosDeRuta(string $raiz, string $ruta): Sinonimos
+    /** Los sinónimos del idioma del libro (de $raiz/datos/sinonimos/) y los del libro o de la colección en $ruta. */
+    public static function sinonimosDeRuta(string $raiz, string $ruta, Libro $libro): Sinonimos
     {
         return Sinonimos::desdeArchivos([
-            $raiz . '/datos/sinonimos.tsv',
+            "$raiz/datos/sinonimos/{$libro->idioma}.tsv",
             is_dir($ruta) ? rtrim($ruta, '/') . '/sinonimos.tsv' : (string) preg_replace('/\.(txt|epub)$/i', '', $ruta) . '.sinonimos.tsv',
-        ]);
+        ], Idioma::cargar($libro->idioma));
+    }
+
+    /** La tabla de modernización del libro o de la colección en $ruta (<libro>.modernizar.json), si la tiene. */
+    public static function modernizadorDeRuta(string $ruta): ?Modernizador
+    {
+        return Modernizador::paraRuta($ruta);
     }
 
     /** @return list<string> las rutas de los libros de una carpeta, en orden alfabético */

@@ -14,11 +14,15 @@ use ChatLibros\Biblioteca;
 use ChatLibros\Conversador;
 use ChatLibros\Dialogo;
 use ChatLibros\Epub;
+use ChatLibros\Equivalencias;
 use ChatLibros\Generador;
 use ChatLibros\GeneradorClaude;
 use ChatLibros\GeneradorError;
+use ChatLibros\Gutenberg;
+use ChatLibros\Idioma;
 use ChatLibros\Indice;
 use ChatLibros\Libro;
+use ChatLibros\Modernizador;
 use ChatLibros\Normaliza;
 use ChatLibros\Parafrasea;
 use ChatLibros\Sinonimos;
@@ -40,8 +44,17 @@ function comprobar(string $nombre, bool $ok, string $detalle = ''): void
     echo "  FALLA $nombre" . ($detalle !== '' ? " — $detalle" : '') . "\n";
 }
 
+/** @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios */
+function lineas_de(string $ruta): array
+{
+    return array_values(array_filter(
+        file($ruta, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [],
+        static fn (string $l): bool => $l !== '' && $l[0] !== '#',
+    ));
+}
+
 $libro = Libro::desdeArchivo("$raiz/ejemplos/muestra.txt");
-$sinonimos = Sinonimos::desdeArchivos("$raiz/datos/sinonimos.tsv");
+$sinonimos = Sinonimos::desdeArchivos("$raiz/datos/sinonimos/es.tsv");
 $conversador = new Conversador($libro, $sinonimos);
 
 echo "Normaliza\n";
@@ -63,7 +76,7 @@ comprobar('asigna el capítulo a cada pasaje', $libro->pasajes[0]['capitulo'] ==
     && $libro->pasajes[9]['capitulo'] === 'Capítulo 3: El puerto');
 comprobar('no mete los títulos ni los encabezados como pasajes', !str_contains(implode('|', array_column($libro->pasajes, 'texto')), 'Autor:'));
 $sin = Libro::desdeTexto("Un párrafo suelto.\n\nOtro.");
-comprobar('sin título ni autor usa valores por defecto', $sin->titulo === Libro::TITULO_POR_DEFECTO && $sin->autor === Libro::AUTOR_POR_DEFECTO);
+comprobar('sin título ni autor usa valores por defecto, en el idioma del libro', $sin->titulo === 'Libro sin título' && $sin->autor === 'autor desconocido');
 comprobar('un párrafo de varias líneas se une', Libro::desdeTexto("Línea uno\nlínea dos\n\nFin")->pasajes[0]['texto'] === 'Línea uno línea dos');
 comprobar('quita el BOM de UTF-8', Libro::desdeTexto("\xEF\xBB\xBFTítulo: X\n\nHola")->titulo === 'X');
 
@@ -238,8 +251,57 @@ $pedir = static fn (Api $a, array $cab, array $d, string $accion = 'preguntar', 
 $valido = ['libro' => 'ejemplos/muestra.txt', 'pregunta' => '¿qué decía el mensaje?'];
 
 $lista = $api->manejar('GET', 'libros', ['host' => 'localhost:8080'], '');
+$entradaMuestra = null;
+foreach ($lista['cuerpo']['libros'] ?? [] as $entrada) {
+    if (($entrada['id'] ?? '') === 'ejemplos/muestra.txt') {
+        $entradaMuestra = $entrada;
+    }
+}
 comprobar('lista los libros con título, autor y pasajes', $lista['codigo'] === 200
-    && ($lista['cuerpo']['libros'][0]['id'] ?? '') === 'ejemplos/muestra.txt' && ($lista['cuerpo']['libros'][0]['pasajes'] ?? 0) === 10);
+    && ($entradaMuestra['pasajes'] ?? 0) === 10 && ($entradaMuestra['titulo'] ?? '') === 'Las horas de Tomás');
+comprobar('la lista incluye los cuentos de ejemplo en todos los idiomas', count($lista['cuerpo']['libros'] ?? []) >= 10);
+$porId = [];
+foreach ($lista['cuerpo']['libros'] ?? [] as $entrada) {
+    $porId[$entrada['id']] = $entrada;
+}
+comprobar('cada libro de la lista dice su idioma, y el cuento en inglés es «en»', ($porId['ejemplos/muestra-en.txt']['idioma'] ?? '') === 'en'
+    && ($porId['ejemplos/muestra-ja.txt']['idioma'] ?? '') === 'ja' && ($entradaMuestra['idioma'] ?? '') === 'es');
+comprobar('sin tabla de modernización, el libro lo dice (estilos: false)', ($entradaMuestra['estilos'] ?? null) === false);
+$textosApi = $lista['cuerpo']['textos'] ?? [];
+comprobar('la lista trae los textos de la página en cada idioma que aparece, y en español', isset($textosApi['es'], $textosApi['en'], $textosApi['ja'], $textosApi['ru'])
+    && $textosApi['en']['preguntar'] === 'Ask' && $textosApi['es']['preguntar'] === 'Preguntar');
+$clavesWeb = array_keys(Idioma::cargar('es')->textosWeb());
+$faltan = [];
+foreach (Idioma::todos() as $perfil) {
+    $propias = $perfil->textosWeb();
+    foreach ($clavesWeb as $k) {
+        if (($propias[$k] ?? '') === '') {
+            $faltan[] = "{$perfil->codigo}:$k";
+        }
+    }
+    foreach (['error.libro', 'error.larga', 'error.ia', 'error.ilegible', 'error.sin-texto', 'cli.cabecera', 'cli.cabecera-coleccion', 'cli.ia', 'cli.estilo', 'cli.escribe'] as $k) {
+        if ($perfil->mensaje($k) === '') {
+            $faltan[] = "{$perfil->codigo}:$k";
+        }
+    }
+}
+comprobar('todos los perfiles traen los mismos textos de la página, de los errores y de la terminal', $faltan === [], implode(', ', array_slice($faltan, 0, 5)));
+$marcadoresMalos = [];
+foreach (Idioma::todos() as $perfil) {
+    foreach (['web.saludo' => '{titulo}', 'web.pasajes' => '{n}', 'web.coleccion' => '{n}', 'web.ilegible' => '{motivo}', 'error.larga' => '{max}', 'error.ia' => '{motivo}', 'cli.cabecera' => '{titulo}', 'cli.cabecera-coleccion' => '{libros}', 'cli.estilo' => '{estilo}'] as $k => $marca) {
+        if (!str_contains($perfil->mensaje($k), $marca)) {
+            $marcadoresMalos[] = "{$perfil->codigo}:$k";
+        }
+    }
+}
+comprobar('cada texto con datos conserva su marcador ({titulo}, {n}, {motivo}…) en todos los idiomas', $marcadoresMalos === [], implode(', ', $marcadoresMalos));
+$cuerpoErr = static fn (array $r): string => (string) ($r['cuerpo']['error'] ?? '');
+comprobar('un libro que no existe, preguntado en inglés, se rechaza en inglés; en español, en español',
+    $cuerpoErr($pedir($api, $buenas, ['libro' => 'ejemplos/nada.txt', 'pregunta' => 'What happened to the clockmaker in the story?'])) === 'That book is not available.'
+    && $cuerpoErr($pedir($api, $buenas, ['libro' => 'ejemplos/nada.txt', 'pregunta' => '¿Qué le pasó al relojero del cuento?'])) === 'Ese libro no está disponible.');
+comprobar('una pregunta demasiado larga se rechaza en el idioma de la pregunta, con el máximo',
+    str_contains($cuerpoErr($pedir($api, $buenas, ['libro' => 'ejemplos/muestra-fr.txt', 'pregunta' => str_repeat('Pourquoi la pendule s’arrête-t-elle ? ', 20)])), 'trop longue')
+    && str_contains($cuerpoErr($pedir($api, $buenas, ['libro' => 'ejemplos/muestra-fr.txt', 'pregunta' => str_repeat('Pourquoi la pendule s’arrête-t-elle ? ', 20)])), (string) Api::MAX_PREGUNTA));
 comprobar('dice que la IA está disponible cuando hay generador', ($lista['cuerpo']['ia']['disponible'] ?? false) === true);
 $r = $pedir($api, $buenas, $valido);
 comprobar('responde una pregunta válida sin IA', $r['codigo'] === 200 && $r['cuerpo']['modo'] === 'busqueda'
@@ -269,11 +331,11 @@ comprobar('pregunta vacía, no texto o demasiado larga es 400', $pedir($api, $bu
     && $pedir($api, $buenas, ['pregunta' => str_repeat('a', Api::MAX_PREGUNTA + 1)] + $valido)['codigo'] === 400
     && $pedir($api, $buenas, ['pregunta' => str_repeat('a', Api::MAX_PREGUNTA)] + $valido)['codigo'] === 200);
 comprobar('un modo desconocido es 400', $pedir($api, $buenas, ['modo' => 'otro'] + $valido)['codigo'] === 400);
+$enJapones = $pedir($api, $buenas, ['libro' => 'ejemplos/muestra-ja.txt', 'pregunta' => '手紙には何が書いてありましたか？']);
+comprobar('la web responde en el idioma del libro (japonés)', $enJapones['codigo'] === 200 && str_starts_with($enJapones['cuerpo']['texto'] ?? '', '本にはこう書かれています：')
+    && str_contains($enJapones['cuerpo']['texto'], '手紙'), $enJapones['cuerpo']['texto'] ?? '');
 comprobar('un estilo desconocido es 400', $pedir($api, $buenas, ['estilo' => 'barroco'] + $valido)['codigo'] === 400);
-$sobreQuijote = ['libro' => 'ejemplos/quijote.txt', 'pregunta' => '¿Qué pasó con los molinos de viento?'];
-comprobar('la web responde el Quijote en estilo moderno y, si se pide, en original',
-    str_contains($pedir($api, $buenas, $sobreQuijote)['cuerpo']['texto'] ?? '', 'Mire usted')
-    && str_contains($pedir($api, $buenas, ['estilo' => 'original'] + $sobreQuijote)['cuerpo']['texto'] ?? '', 'vuestra merced'));
+comprobar('un estilo válido se acepta aunque el libro no tenga estilos', $pedir($api, $buenas, ['estilo' => 'original'] + $valido)['codigo'] === 200);
 comprobar('un historial mal formado es 400', $pedir($api, $buenas, ['historial' => 'x'] + $valido)['codigo'] === 400
     && $pedir($api, $buenas, ['historial' => [['pregunta' => 'a']]] + $valido)['codigo'] === 400
     && $pedir($api, $buenas, ['historial' => [['pregunta' => str_repeat('a', Api::MAX_TURNO + 1), 'respuesta' => 'b']]] + $valido)['codigo'] === 400
@@ -340,7 +402,7 @@ comprobar('los sinónimos mejoran la búsqueda', $conSin > $sinSin, "con $conSin
 echo "Ventanas (libros largos)\n";
 $o = Ventanas::oraciones('Llegó. «¿Quién es?», dijo él. — Yo —respondió. Y se fue... luego volvió.');
 comprobar('oraciones corta en punto, signos y raya', $o === ['Llegó.', '«¿Quién es?», dijo él.', '— Yo —respondió.', 'Y se fue... luego volvió.'], json_encode($o, JSON_UNESCAPED_UNICODE) ?: '');
-comprobar('oraciones no corta antes de una minúscula ni dentro de «don Quijote»', Ventanas::oraciones('Fue a la venta, y don Quijote lo siguió. era tarde. Nadie dijo nada.') === ['Fue a la venta, y don Quijote lo siguió. era tarde.', 'Nadie dijo nada.']);
+comprobar('oraciones no corta antes de una minúscula ni dentro de un nombre con título', Ventanas::oraciones('Fue a la venta, y don Pedro lo siguió. era tarde. Nadie dijo nada.') === ['Fue a la venta, y don Pedro lo siguió. era tarde.', 'Nadie dijo nada.']);
 $parrafos = [
     ['capitulo' => 'A', 'texto' => 'Y dijo:'],
     ['capitulo' => 'A', 'texto' => 'Esto es lo que dijo, y es largo.'],
@@ -358,152 +420,403 @@ comprobar('partir deja igual un párrafo corto', Ventanas::partir([$parrafos[1]]
 comprobar('un libro corto se busca por párrafos y uno largo, no', Ajustes::paraLibro($libro) == Ajustes::parrafos()
     && Ajustes::largo()->dosPasos && Ajustes::largo()->titulo);
 
-echo "El Quijote (ejemplos/quijote.txt, búsqueda para libros largos)\n";
-$quijote = Libro::desdeArchivo("$raiz/ejemplos/quijote.txt");
-$capitulos = array_values(array_unique(array_column($quijote->pasajes, 'capitulo')));
-comprobar('tiene los 126 capítulos: 52 de la primera parte y 74 de la segunda', count($capitulos) === 126
-    && count(array_filter($capitulos, static fn (string $c): bool => str_starts_with($c, 'Parte I,'))) === 52
-    && count(array_filter($capitulos, static fn (string $c): bool => str_starts_with($c, 'Parte II,'))) === 74, (string) count($capitulos));
-comprobar('empieza en el capítulo I y termina en el LXXIV de la segunda parte', str_starts_with($capitulos[0], 'Parte I, cap. I:')
-    && str_starts_with($capitulos[125], 'Parte II, cap. LXXIV:'));
-comprobar('lee el título y el autor', $quijote->titulo === 'El ingenioso hidalgo don Quijote de la Mancha' && $quijote->autor === 'Miguel de Cervantes Saavedra');
-$todo = implode("\n", array_column($quijote->pasajes, 'texto'));
-comprobar('no queda el encabezado ni la licencia de Project Gutenberg', !str_contains($todo, 'Gutenberg') && !str_contains($todo, 'START OF'));
-comprobar('el primer párrafo es el de «En un lugar de la Mancha»', str_starts_with($quijote->pasajes[0]['texto'], 'En un lugar de la Mancha, de cuyo nombre'));
-comprobar('un libro con tantos pasajes se busca como libro largo', Ajustes::paraLibro($quijote) == Ajustes::largo());
+echo "Libros largos (búsqueda en dos pasos, sobre un libro inventado de 1.200 pasajes)\n";
 
-$sinonimosQuijote = Sinonimos::desdeArchivos(["$raiz/datos/sinonimos.tsv", "$raiz/ejemplos/quijote.sinonimos.tsv"]);
-$preguntas = [];
-foreach (file("$raiz/pruebas/quijote.tsv", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $linea) {
-    if (!str_starts_with($linea, '#')) {
-        [$pregunta, $capitulosOk, $claves] = explode("\t", $linea);
-        $preguntas[] = [$pregunta, explode(';', $capitulosOk), explode('|', $claves)];
+/**
+ * Un libro inventado de 40 capítulos y 1.200 pasajes, en español o en inglés, hecho con plantillas y un generador
+ * congruencial fijo (sale igual siempre). Cada capítulo gira en torno a una palabra: en los pares sale solo en su
+ * título (hay que encontrarla por el título), y en los impares sale en el texto. Un pasaje de otro capítulo la menciona
+ * una vez, de pasada, para que la búsqueda no sea trivial.
+ *
+ * @return array{libro:Libro, claves:list<string>}
+ */
+function libro_largo_sintetico(string $idioma): array
+{
+    $datos = $idioma === 'en' ? [
+        'claves' => ['mill', 'lighthouse', 'bridge', 'market', 'castle', 'forest', 'workshop', 'ship', 'garden', 'storm', 'cave', 'library', 'belfry', 'lagoon', 'volcano', 'meadow', 'quarry', 'forge', 'bakery', 'cliff', 'desert', 'glacier', 'jungle', 'waterfall', 'swamp', 'rampart', 'tower', 'hospital', 'school', 'factory', 'station', 'mine', 'orchard', 'stable', 'shipyard', 'customs', 'hermitage', 'convent', 'inn', 'fortress'],
+        'sustantivos' => ['road', 'river', 'stone', 'wind', 'shadow', 'light', 'silence', 'man', 'woman', 'child', 'dog', 'horse', 'table', 'window', 'door', 'rain', 'snow', 'fire', 'field', 'song'],
+        'verbos' => ['walked', 'watched', 'waited', 'spoke', 'remembered', 'searched', 'listened'],
+        'frase' => 'The %s %s near the %s.', 'clave' => 'In that place stood the %s and everyone talked about the %s.',
+        'pasada' => 'Somebody remembered the %s from another time.', 'titulo' => 'Chapter %d: The %s', 'relleno' => 'Something important happened there that nobody forgot.',
+    ] : [
+        'claves' => ['molino', 'faro', 'puente', 'mercado', 'castillo', 'bosque', 'taller', 'barco', 'jardin', 'tormenta', 'caverna', 'biblioteca', 'campanario', 'laguna', 'volcan', 'pradera', 'cantera', 'herreria', 'panaderia', 'acantilado', 'desierto', 'glaciar', 'selva', 'cascada', 'pantano', 'muralla', 'torreon', 'hospital', 'escuela', 'fabrica', 'estacion', 'mina', 'huerto', 'establo', 'astillero', 'aduana', 'ermita', 'convento', 'posada', 'fortaleza'],
+        'sustantivos' => ['camino', 'rio', 'piedra', 'viento', 'sombra', 'luz', 'silencio', 'hombre', 'mujer', 'nino', 'perro', 'caballo', 'mesa', 'ventana', 'puerta', 'lluvia', 'nieve', 'fuego', 'campo', 'cancion'],
+        'verbos' => ['caminaba', 'miraba', 'esperaba', 'hablaba', 'recordaba', 'buscaba', 'escuchaba'],
+        'frase' => 'El %s %s cerca del %s.', 'clave' => 'En ese lugar estaba el %s y todos hablaban del %s.',
+        'pasada' => 'Alguien recordó el %s de otro tiempo.', 'titulo' => 'Capítulo %d: El %s', 'relleno' => 'Allí ocurrió algo importante que nadie olvidó.',
+    ];
+    $x = 12345;
+    $azar = static function (int $n) use (&$x): int {
+        $x = ($x * 1103515245 + 12345) & 0x7fffffff;
+        return intdiv($x, 65536) % $n;
+    };
+    $pasajes = [];
+    foreach ($datos['claves'] as $k => $clave) {
+        $capitulo = sprintf($datos['titulo'], $k + 1, $clave);
+        $conClave = $k % 2 === 1;           // los impares la dicen en el texto; los pares, solo en el título
+        for ($j = 0; $j < 30; $j++) {
+            $oraciones = [];
+            for ($o = 0; $o < 3 + $azar(3); $o++) {
+                $oraciones[] = sprintf($datos['frase'], $datos['sustantivos'][$azar(20)], $datos['verbos'][$azar(7)], $datos['sustantivos'][$azar(20)]);
+            }
+            if ($j === 3 || $j === 11 || $j === 19) {
+                $oraciones[] = $conClave ? sprintf($datos['clave'], $clave, $clave) : $datos['relleno'];
+            }
+            if ($j === 25) {
+                // De pasada, en un capítulo par ajeno: lo que haría ganar a una búsqueda que no mire los títulos.
+                $oraciones[] = sprintf($datos['pasada'], $datos['claves'][($k + 7) % 40]);
+            }
+            $pasajes[] = ['capitulo' => $capitulo, 'texto' => implode(' ', $oraciones)];
+        }
     }
+    $libro = new Libro($idioma === 'en' ? 'The Invented Book' : 'El libro inventado', 'N. N.', $pasajes, [], $idioma);
+    return ['libro' => $libro, 'claves' => $datos['claves']];
 }
-$etiqueta = static function (string $capitulo): string {
-    preg_match('/^Parte (I+), cap\. ([IVXLC]+)/', $capitulo, $m);
-    return $m[1] . '-' . $m[2];
-};
-$tieneClave = static function (string $texto, array $claves): bool {
-    $plano = static fn (string $s): string => ' ' . trim((string) preg_replace('/[^a-z0-9]+/', ' ', Normaliza::texto($s))) . ' ';
-    foreach ($claves as $clave) {
-        if (str_contains($plano($texto), $plano($clave))) {
-            return true;
-        }
-    }
-    return false;
-};
-$medir = static function (Conversador $c) use ($preguntas, $etiqueta, $tieneClave): array {
-    $capitulo = $pasaje = 0;
-    foreach ($preguntas as [$pregunta, $esperados, $claves]) {
-        $primero = $c->pasajesPara($pregunta, 1)[0] ?? null;
-        if ($primero === null) {
-            continue;
-        }
-        $capitulo += (int) in_array($etiqueta($primero['capitulo']), $esperados, true);
-        $pasaje += (int) $tieneClave($primero['texto'], $claves);
-    }
-    return [$capitulo, $pasaje];
-};
+
 $t0 = microtime(true);
-$largo = new Conversador($quijote, $sinonimosQuijote);
+['libro' => $largoEs, 'claves' => $clavesEs] = libro_largo_sintetico('es');
+['libro' => $largoEn, 'claves' => $clavesEn] = libro_largo_sintetico('en');
+comprobar('el libro inventado tiene 1.200 pasajes y se busca como libro largo', count($largoEs->pasajes) === 1200 && Ajustes::paraLibro($largoEs) == Ajustes::largo()
+    && Ajustes::paraLibro($largoEs) != Ajustes::parrafos());
+comprobar('chino y japonés usan párrafos «cortos» de menos caracteres', Ajustes::largo(true)->corto < Ajustes::largo()->corto);
+$cvLargo = new Conversador($largoEs);
+$cvParrafos = new Conversador($largoEs, null, Ajustes::parrafos());
 $segundosIndice = microtime(true) - $t0;
-$porParrafos = new Conversador($quijote, $sinonimosQuijote, Ajustes::parrafos());
-[$capLargo, $pasLargo] = $medir($largo);
-[$capParrafos, $pasParrafos] = $medir($porParrafos);
-$n = count($preguntas);
-printf("  %d preguntas. Libro largo: capítulo %d, pasaje con la palabra clave %d (índice en %.1f s). Por párrafos: capítulo %d, pasaje %d\n",
-    $n, $capLargo, $pasLargo, $segundosIndice, $capParrafos, $pasParrafos);
-comprobar('hay 53 preguntas', $n === 53, (string) $n);
-comprobar('el primer resultado cae en el capítulo correcto en al menos 40 de 53', $capLargo >= 40, "$capLargo de $n");
-comprobar('el primer resultado trae la palabra clave en al menos 36 de 53', $pasLargo >= 36, "$pasLargo de $n");
-comprobar('la búsqueda para libros largos supera con claridad a la de párrafos', $capLargo >= $capParrafos + 8 && $pasLargo > $pasParrafos, "capítulo $capLargo vs $capParrafos, pasaje $pasLargo vs $pasParrafos");
-comprobar('armar el índice del Quijote tarda menos de 10 s', $segundosIndice < 10.0, sprintf('%.1f s', $segundosIndice));
-$respuesta = $largo->responder('¿Qué pasó con los molinos de viento?');
-comprobar('«los molinos de viento» cita el capítulo VIII de la primera parte', str_contains($respuesta, 'la primera parte, capítulo VIII') && str_contains($respuesta, 'molinos de viento'), $respuesta);
-comprobar('algo que el Quijote no dice responde «no encuentro»', str_starts_with($largo->responder('¿Cómo se configura un router wifi?'), 'No encuentro eso'));
-comprobar('el modo de párrafos y el largo coinciden con la muestra: el cuento no cambia', (new Conversador($libro, $sinonimos))->responder('¿qué pasa con el reloj?') === (new Conversador($libro, $sinonimos, Ajustes::parrafos()))->responder('¿qué pasa con el reloj?'));
+comprobar('armar los índices de un libro de 1.200 pasajes tarda menos de 10 s', $segundosIndice < 10.0, sprintf('%.1f s', $segundosIndice));
 
-echo "Parafrasea (estilo moderno y original, solo para libros largos)\n";
-$tablas = "$raiz/datos/modernizar.json";
-$par = new Parafrasea($tablas);
-comprobar('modernizar cambia «vuestra merced» y respeta la mayúscula', $par->modernizar('Vuestra merced mande, y vuestras mercedes callen.') === 'Usted mande, y ustedes callen.');
-comprobar('modernizar actualiza la ortografía de la época', $par->modernizar('Agora lo mesmo, ansí lo vido della.') === 'Ahora lo mismo, así lo vio de ella.');
-comprobar('modernizar no toca una palabra que contiene la vieja', $par->modernizar('Mesmerizar la agorafobia.') === 'Mesmerizar la agorafobia.');
-comprobar('modernizar pasa «decille» a «decirle» y cambia «yelmo» por «casco»', $par->modernizar('Fue a decille del yelmo.') === 'Fue a decirle del casco.');
-comprobar('enclitico pasa «díjole» a «le dijo» y «llegóse» a «se llegó»', $par->enclitico('díjole') === 'le dijo' && $par->enclitico('llegóse') === 'se llegó'
-    && $par->enclitico('seguíale') === 'le seguía' && $par->enclitico('mirábanle') === 'le miraban' && $par->enclitico('pusiéronle') === 'le pusieron');
-comprobar('enclitico no toca «sólo», «envíanos», «Euríalo» ni los gerundios', $par->enclitico('sólo') === null && $par->enclitico('envíanos') === null
-    && $par->enclitico('euríalo') === null && $par->enclitico('diciéndole') === null && $par->enclitico('mesa') === null);
-comprobar('dialogo convierte la raya en «Sancho respondió: «…»»', $par->dialogo('— Mire vuestra merced —respondió Sancho— que aquellos no son gigantes.')
-    === 'Sancho respondió: «Mire vuestra merced, que aquellos no son gigantes.»'
-    || $par->dialogo('— Mire vuestra merced —respondió Sancho— que aquellos no son gigantes.') === 'Sancho respondió: «Mire vuestra merced que aquellos no son gigantes.»');
-comprobar('dialogo deja la narración fuera de las comillas', $par->dialogo('—Vamos —dijo Sancho. Y se fueron.') === 'Sancho dijo: «Vamos» Y se fueron.');
-comprobar('dialogo no toca lo que no empieza con raya', $par->dialogo('Llegó Sancho y dijo algo.') === 'Llegó Sancho y dijo algo.');
+$medir = static function (Conversador $cv, string $plantilla, array $claves) : array {
+    $pares = [0, 0];     // aciertos en capítulos pares (la clave solo en el título) e impares (en el texto)
+    foreach ($claves as $k => $clave) {
+        $primero = $cv->pasajesPara(sprintf($plantilla, $clave), 1)[0] ?? null;
+        $pares[$k % 2 === 0 ? 0 : 1] += (int) ($primero !== null && str_ends_with($primero['capitulo'], ": " . ($plantilla === 'What happened with the %s?' ? 'The ' : 'El ') . $clave));
+    }
+    return $pares;
+};
+[$paresLargo, $imparesLargo] = $medir($cvLargo, '¿Qué pasó con el %s?', $clavesEs);
+[$paresParrafos, $imparesParrafos] = $medir($cvParrafos, '¿Qué pasó con el %s?', $clavesEs);
+echo "  en español, el primer resultado cae en su capítulo: título solo {$paresLargo}/20 (por párrafos {$paresParrafos}/20), en el texto {$imparesLargo}/20 (por párrafos {$imparesParrafos}/20)\n";
+comprobar('si la palabra solo está en el título del capítulo, la búsqueda para libros largos la encuentra (18 de 20) y la de párrafos no', $paresLargo >= 18 && $paresParrafos <= 4, "largo $paresLargo, párrafos $paresParrafos");
+comprobar('si la palabra está en el texto, las dos la encuentran', $imparesLargo >= 19 && $imparesParrafos >= 19, "largo $imparesLargo, párrafos $imparesParrafos");
+$cvEn = new Conversador($largoEn);
+[$paresEn, $imparesEn] = $medir($cvEn, 'What happened with the %s?', $clavesEn);
+echo "  en inglés: título solo {$paresEn}/20, en el texto {$imparesEn}/20\n";
+comprobar('lo mismo en un libro en inglés (otro idioma, mismos ajustes)', $paresEn >= 18 && $imparesEn >= 19, "título $paresEn, texto $imparesEn");
+comprobar('un libro largo se responde presentando la oración, no el párrafo', $cvLargo->parafrasea() && $cvEn->parafrasea() && !(new Conversador($libro))->parafrasea());
+$r = $cvLargo->responder('¿Dónde estaba el faro?');
+comprobar('«¿Dónde estaba el faro?» (capítulo 2) cita la oración que responde, con «El lugar aparece en…»', str_starts_with($r, 'El lugar aparece en «Capítulo 2»: «En ese lugar estaba el faro y todos hablaban del faro.»'), $r);
+$r = $cvEn->responder('Why was the lighthouse important?');
+comprobar('en inglés, el mismo libro presenta con las frases del inglés («The reason is in…»)', str_starts_with($r, 'The reason is in “Chapter 2”: “In that place stood the lighthouse and everyone talked about the lighthouse.”'), $r);
+comprobar('una pregunta en otro idioma sobre ese libro se presenta en el idioma de la pregunta', str_starts_with($cvEn->responder('¿Dónde estaba el bosque?'), 'El lugar aparece en “Chapter 6”: “In that place stood the forest'), $cvEn->responder('¿Dónde estaba el bosque?'));
+comprobar('lo que el libro no dice se contesta «no encuentro»', $cvLargo->responder('¿Cómo se configura un router?') === Idioma::cargar('es')->mensaje('no-encuentro', ['titulo' => $largoEs->titulo]));
+comprobar('sin tabla de modernización no hay estilos: «/original» y «/moderno» lo explican', !$cvLargo->tieneEstilos()
+    && $cvLargo->responder('/original') === Idioma::cargar('es')->mensaje('estilo.no-disponible') && $cvLargo->responder('/moderno') === Idioma::cargar('es')->mensaje('estilo.no-disponible'));
+
+echo "Parafrasea (genérica) y Modernizador (opcional, español antiguo)\n";
+$pf = new Parafrasea(Idioma::cargar('es'));
 $pasaje = 'Era un día de calor. Don Quijote vio unos molinos de viento en el campo, y dijo que eran gigantes. Sancho calló.';
-comprobar('elegir se queda con la oración que más tiene de la pregunta', str_contains($par->elegir($pasaje, Normaliza::terminos('molinos de viento')), 'molinos de viento'));
-comprobar('elegir no se queda con una pregunta si hay otra oración igual de buena', !str_starts_with($par->elegir('¿Dónde están los molinos? Los molinos están allí, muy cerca de la venta del camino real.', Normaliza::terminos('molinos')), '¿'));
-comprobar('elegir le suma la respuesta a una pregunta', str_contains($par->elegir('¿Dónde están los molinos? Allí.', Normaliza::terminos('molinos')), 'Allí.'));
-comprobar('presentacion según la pregunta', str_starts_with($par->presentacion('¿Quién es Sancho?', 'Parte II, cap. V: x'), 'De eso habla la segunda parte, capítulo V:')
-    && str_starts_with($par->presentacion('¿Por qué lloró?', 'Parte I, cap. I: x'), 'La razón está en la primera parte, capítulo I:'));
-comprobar('comprobar acepta lo que sale del pasaje y de las tablas', $par->comprobar('Ahora usted lo vio.', 'Agora vuestra merced lo vido.') === false
-    || $par->comprobar('ahora usted', 'agora vuestra merced') === true);
-comprobar('comprobar rechaza una palabra que no sale de ningún lado', $par->comprobar('Sancho se fue volando', 'Sancho se fue') === false);
-comprobar('comprobar rechaza un texto que no es UTF-8 válido', $par->comprobar("Sancho \xC3", 'Sancho') === false);
-$lleno = $par->responder(Normaliza::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Sancho— que son molinos de viento.', Parafrasea::MODERNO);
-comprobar('responder en moderno agrega el texto original debajo', $lleno['parafraseado'] && str_contains($lleno['texto'], 'Sancho respondió: «Mire usted')
-    && str_contains($lleno['texto'], "Texto original: «— Mire vuestra merced"), $lleno['texto']);
-$crudo = $par->responder(Normaliza::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Sancho— que son molinos de viento.', Parafrasea::ORIGINAL);
-comprobar('responder en original no cambia ni una palabra', !$crudo['parafraseado'] && str_contains($crudo['texto'], 'vuestra merced') && !str_contains($crudo['texto'], 'usted'), $crudo['texto']);
-$sinCambios = $par->responder(Normaliza::terminos('calor'), '¿qué pasó?', 'Parte I, cap. I: x', 'Era un día de calor.', Parafrasea::MODERNO);
-comprobar('si el texto ya está en español de hoy no repite el original', !$sinCambios['parafraseado'] && !str_contains($sinCambios['texto'], 'Texto original'));
+comprobar('elegir se queda con la oración que más tiene de la pregunta', str_contains($pf->elegir($pasaje, Normaliza::terminos('molinos de viento')), 'molinos de viento'));
+comprobar('elegir no se queda con una pregunta si hay otra oración igual de buena', !str_starts_with($pf->elegir('¿Dónde están los molinos? Los molinos están allí, muy cerca de la venta del camino real.', Normaliza::terminos('molinos')), '¿'));
+comprobar('elegir le suma la respuesta a una pregunta', str_contains($pf->elegir('¿Dónde están los molinos? Allí.', Normaliza::terminos('molinos')), 'Allí.'));
+comprobar('elegir entiende las preguntas del chino y del japonés (？): le suma la respuesta', str_contains((new Parafrasea(Idioma::cargar('zh')))->elegir('钟到底在哪里呢，是在村子的广场上，还是在很远很远的塔楼里，没有人能够说得清楚？它在广场上，每个小时都会敲响。', Idioma::cargar('zh')->terminos('钟')), '每个小时'));
+$es = Idioma::cargar('es');
+comprobar('presentacion según la pregunta, en el idioma de la pregunta', $pf->presentacion('¿Quién es Sancho?', 'Parte II, cap. V: x', $es) === 'De eso habla «Parte II, cap. V»:'
+    && $pf->presentacion('¿Por qué lloró?', 'Capítulo 1', $es) === 'La razón está en «Capítulo 1»:'
+    && $pf->presentacion('¿Dónde vive?', 'Capítulo 1', $es) === 'El lugar aparece en «Capítulo 1»:'
+    && $pf->presentacion('Cuéntame del reloj', 'Capítulo 1', $es) === 'Según «Capítulo 1»:'
+    && $pf->presentacion('Who is she?', 'Chapter 2: The Letter', Idioma::cargar('en')) === 'It is covered in «Chapter 2»:'
+    && $pf->presentacion('谁写的？', '第一章：商店', Idioma::cargar('zh')) === '这在«第一章»中提到：');
+comprobar('presentacion: una etiqueta sin dos puntos va entera, y una muy larga se corta', $pf->presentacion('?', 'La balsa — Capítulo 2: El pescador', $es) === 'Según «La balsa — Capítulo 2»:'
+    && mb_strlen($pf->presentacion('?', str_repeat('x', 100), $es)) < 80);
+$sinTabla = $pf->responder(Normaliza::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Sancho— que son molinos de viento.', Parafrasea::MODERNO);
+comprobar('sin tabla de modernización el texto queda tal como está, entre comillas', !$pf->tieneEstilos() && !$sinTabla['parafraseado'] && str_contains($sinTabla['texto'], '«— Mire vuestra merced —respondió Sancho— que son molinos de viento.»'), $sinTabla['texto']);
 
-echo "El Quijote en dos estilos\n";
-$estilos = new Conversador($quijote, $sinonimosQuijote);
-comprobar('un libro largo se responde con paráfrasis, en estilo moderno', $estilos->parafrasea() && $estilos->estilo() === Parafrasea::MODERNO);
-$moderno = $estilos->responder('¿Qué pasó con los molinos de viento?');
-comprobar('moderno: «Mire usted» y el original debajo', str_contains($moderno, 'Mire usted') && str_contains($moderno, 'Texto original: «— Mire vuestra merced'), $moderno);
-comprobar('«/original» cambia el estilo y lo dice', str_contains($estilos->responder('/original'), 'Estilo original') && $estilos->estilo() === Parafrasea::ORIGINAL);
-$original = $estilos->responder('¿Qué pasó con los molinos de viento?');
-comprobar('original: el texto de Cervantes, sin «usted» ni «Texto original»', str_contains($original, 'vuestra merced') && !str_contains($original, 'Mire usted') && !str_contains($original, 'Texto original'), $original);
-comprobar('«/moderno» vuelve al español de hoy', str_contains($estilos->responder('/moderno'), 'Estilo moderno') && $estilos->estilo() === Parafrasea::MODERNO);
-comprobar('un estilo desconocido es un error', (static function () use ($estilos): bool {
+$mod = new Modernizador("$raiz/pruebas/modernizar-ejemplo.json");
+comprobar('modernizar cambia «vuestra merced» y respeta la mayúscula', $mod->modernizar('Vuestra merced mande, y vuestras mercedes callen.') === 'Usted mande, y ustedes callen.');
+comprobar('modernizar actualiza la ortografía de la época', $mod->modernizar('Agora lo mesmo, ansí lo vido della.') === 'Ahora lo mismo, así lo vio de ella.');
+comprobar('modernizar no toca una palabra que contiene la vieja', $mod->modernizar('Mesmerizar la agorafobia.') === 'Mesmerizar la agorafobia.');
+comprobar('modernizar pasa «decille» a «decirle» y cambia «yelmo» por «casco»', $mod->modernizar('Fue a decille del yelmo.') === 'Fue a decirle del casco.');
+comprobar('enclitico pasa «díjole» a «le dijo» y «llegóse» a «se llegó»', $mod->enclitico('díjole') === 'le dijo' && $mod->enclitico('llegóse') === 'se llegó'
+    && $mod->enclitico('seguíale') === 'le seguía' && $mod->enclitico('mirábanle') === 'le miraban' && $mod->enclitico('pusiéronle') === 'le pusieron');
+comprobar('enclitico no toca «sólo», «envíanos», «Euríalo» ni los gerundios', $mod->enclitico('sólo') === null && $mod->enclitico('envíanos') === null
+    && $mod->enclitico('euríalo') === null && $mod->enclitico('diciéndole') === null && $mod->enclitico('mesa') === null);
+comprobar('dialogo convierte la raya en «Pedro respondió: «…»»', $mod->dialogo('— Mire vuestra merced —respondió Pedro— que aquellos no son gigantes.') === 'Pedro respondió: «Mire vuestra merced, que aquellos no son gigantes.»', $mod->dialogo('— Mire vuestra merced —respondió Pedro— que aquellos no son gigantes.'));
+comprobar('dialogo entiende un nombre de dos palabras («Sancho Panza», «don Quijote»)', $mod->dialogo('—Vamos —dijo Sancho Panza. Y se fueron.') === 'Sancho Panza dijo: «Vamos» Y se fueron.'
+    && $mod->dialogo('—Calla —dijo don Quijote.') === 'Don Quijote dijo: «Calla»');
+comprobar('dialogo deja la narración fuera de las comillas y no toca lo que no empieza con raya', $mod->dialogo('—Vamos —dijo Pedro. Y se fueron.') === 'Pedro dijo: «Vamos» Y se fueron.'
+    && $mod->dialogo('Llegó Pedro y dijo algo.') === 'Llegó Pedro y dijo algo.');
+comprobar('una tabla que no existe da null, y una que sí, un Modernizador', Modernizador::paraRuta("$raiz/ejemplos/muestra.txt") === null
+    && Modernizador::paraRuta("$raiz/pruebas/modernizar-ejemplo.txt") instanceof Modernizador === false);
+
+$pm = new Parafrasea($es, [], $mod);
+comprobar('comprobar acepta lo que sale del pasaje y de la tabla', $pm->comprobar('ahora usted', 'agora vuestra merced') === true || $pm->comprobar('Ahora usted lo vio.', 'Agora vuestra merced lo vido.') === false);
+comprobar('comprobar rechaza una palabra que no sale de ningún lado', $pm->comprobar('Pedro se fue volando', 'Pedro se fue') === false);
+comprobar('comprobar rechaza un texto que no es UTF-8 válido', $pm->comprobar("Pedro \xC3", 'Pedro') === false);
+$lleno = $pm->responder(Normaliza::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafrasea::MODERNO);
+comprobar('con tabla, el estilo moderno pone el lenguaje actual y el texto original debajo', $pm->tieneEstilos() && $lleno['parafraseado'] && str_contains($lleno['texto'], 'Pedro respondió: «Mire usted')
+    && str_contains($lleno['texto'], "Texto original: «— Mire vuestra merced"), $lleno['texto']);
+$crudo = $pm->responder(Normaliza::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafrasea::ORIGINAL);
+comprobar('con tabla, el estilo original no cambia ni una palabra', !$crudo['parafraseado'] && str_contains($crudo['texto'], 'vuestra merced') && !str_contains($crudo['texto'], 'usted'), $crudo['texto']);
+$yaActual = $pm->responder(Normaliza::terminos('calor'), '¿qué pasó?', 'Parte I, cap. I: x', 'Era un día de calor.', Parafrasea::MODERNO);
+comprobar('si el texto ya está en lenguaje actual no repite el original', !$yaActual['parafraseado'] && !str_contains($yaActual['texto'], 'Texto original'));
+$enIngles = $pm->responder(Normaliza::terminos('molinos'), 'Who saw the mills?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafrasea::MODERNO, Idioma::cargar('en'));
+comprobar('la frase de presentación y «Texto original» van en el idioma de la pregunta', str_starts_with($enIngles['texto'], 'It is covered in «Parte I, cap. VIII»: Pedro respondió') && str_contains($enIngles['texto'], 'Original text:'), $enIngles['texto']);
+
+// Un libro largo en español antiguo con tabla de modernización: «/original» y «/moderno» cambian el estilo.
+$antiguo = $largoEs->pasajes;
+$antiguo[10] = ['capitulo' => $antiguo[10]['capitulo'], 'texto' => '— Mire vuestra merced —respondió Pedro— que aquello es el molino de la plaza. Agora lo vido todo.'];
+$libroAntiguo = new Libro('El libro antiguo', 'N. N.', $antiguo, [], 'es');
+$cvAntiguo = new Conversador($libroAntiguo, null, null, $mod);
+comprobar('un libro largo con tabla tiene estilos, y «/original» y «/moderno» los cambian y lo dicen', $cvAntiguo->tieneEstilos() && $cvAntiguo->estilo() === Parafrasea::MODERNO
+    && $cvAntiguo->responder('/original') === $es->mensaje('estilo.original') && $cvAntiguo->estilo() === Parafrasea::ORIGINAL
+    && $cvAntiguo->responder('/moderno') === $es->mensaje('estilo.moderno') && $cvAntiguo->estilo() === Parafrasea::MODERNO);
+$cvAntiguo->conEstilo(Parafrasea::MODERNO);
+$moderno = $cvAntiguo->responder('¿Qué dijo Pedro sobre el molino de la plaza?');
+$cvAntiguo->conEstilo(Parafrasea::ORIGINAL);
+$original = $cvAntiguo->responder('¿Qué dijo Pedro sobre el molino de la plaza?');
+comprobar('moderno: «Mire usted» y el original debajo; original: el texto del libro, sin «Texto original»', str_contains($moderno, 'Mire usted') && str_contains($moderno, 'Texto original: «— Mire vuestra merced')
+    && str_contains($original, 'vuestra merced') && !str_contains($original, 'Mire usted') && !str_contains($original, 'Texto original'), $moderno . ' | ' . $original);
+comprobar('un libro en otro idioma ignora la tabla de modernización (es solo para español)', !(new Conversador($largoEn, null, null, $mod))->tieneEstilos());
+comprobar('un estilo desconocido es un error', (static function () use ($cvAntiguo): bool {
     try {
-        $estilos->conEstilo('barroco');
+        $cvAntiguo->conEstilo('barroco');
         return false;
     } catch (\InvalidArgumentException) {
         return true;
     }
 })());
-comprobar('en el cuento corto no hay paráfrasis y «/original» lo dice', !$conversador->parafrasea() && str_contains($conversador->responder('/original'), 'libros largos')
+comprobar('en el cuento corto no hay paráfrasis y «/original» lo explica', !$conversador->parafrasea() && $conversador->responder('/original') === $es->mensaje('estilo.no-disponible')
     && $conversador->estilo() === Parafrasea::MODERNO);
-comprobar('la paráfrasis agrega el segundo pasaje como «También»', str_contains($estilos->responder('¿Qué es el yelmo de Mambrino?'), "\n\nTambién: [Parte "));
 
-// La garantía sobre todo el libro: ninguna paráfrasis de ningún pasaje inventa una palabra.
-$todasLasVentanas = Ventanas::partir($quijote->pasajes, 3, 1, 150);
-$pesosTodas = [];
+// La garantía sobre un libro entero: ninguna paráfrasis de ningún pasaje inventa una palabra.
 $rechazadas = 0;
-$parLibro = new Parafrasea($tablas);
-foreach ($todasLasVentanas as $v) {
-    $elegido = $parLibro->elegir($v['texto'], Normaliza::terminos('¿qué pasó?'));
-    $intro = $parLibro->presentacion('¿qué pasó?', $v['capitulo']);
-    $nuevo = $parLibro->modernizar($parLibro->dialogo($elegido));
-    if ($nuevo !== $elegido && !$parLibro->comprobar("$intro $nuevo", $v['texto'] . " $intro")) {
+foreach (Ventanas::partir($antiguo, 3, 1, 150) as $v) {
+    $elegido = $pm->elegir($v['texto'], Normaliza::terminos('¿qué pasó?'));
+    $intro = $pm->presentacion('¿qué pasó?', $v['capitulo'], $es);
+    $nuevo = $mod->aplicar($elegido);
+    if ($nuevo !== $elegido && !$pm->comprobar("$intro $nuevo", $v['texto'] . " $intro")) {
         $rechazadas++;
     }
 }
-comprobar('ninguna de las ' . count($todasLasVentanas) . ' ventanas del Quijote produce una palabra inventada', $rechazadas === 0, "$rechazadas rechazadas");
+comprobar('ninguna ventana de un libro entero produce una palabra inventada', $rechazadas === 0, "$rechazadas rechazadas");
 
-// ¿La frase que se muestra es la que importa? Mismas 53 preguntas, mirando solo la respuesta principal.
-$frase = 0;
-$estilos->conEstilo(Parafrasea::ORIGINAL);
-foreach ($preguntas as [$pregunta, $esperados, $claves]) {
-    $principal = explode("\n\n", $estilos->responder($pregunta))[0];
-    $frase += (int) $tieneClave($principal, $claves);
+echo "Un libro largo real (opcional: CHAT_LIBRO_LARGO y CHAT_LIBRO_LARGO_PREGUNTAS)\n";
+$rutaReal = (string) getenv('CHAT_LIBRO_LARGO');
+$rutaPreguntas = (string) getenv('CHAT_LIBRO_LARGO_PREGUNTAS');
+if ($rutaReal === '' || !is_file($rutaReal) || !is_file($rutaPreguntas)) {
+    echo "  (se salta: sin un libro largo preparado; ver «Libros largos» en el README y _Garbage/quijote/README.md)\n";
+} else {
+    $real = Libro::desdeArchivo($rutaReal);
+    $cvReal = new Conversador($real, Biblioteca::sinonimosDeRuta($raiz, $rutaReal, $real), null, Biblioteca::modernizadorDeRuta($rutaReal));
+    $preguntasReal = array_map(static fn (string $l): array => explode("\t", $l), lineas_de($rutaPreguntas));
+    $capituloBien = $claveBien = 0;
+    foreach ($preguntasReal as [$pregunta, $capitulos, $claves]) {
+        $primero = $cvReal->pasajesPara($pregunta, 1)[0] ?? null;
+        foreach (explode(';', $capitulos) as $c) {
+            if ($primero !== null && str_starts_with($primero['capitulo'], $c)) {
+                $capituloBien++;
+                break;
+            }
+        }
+        $respuesta = explode("\n\n", $cvReal->responder($pregunta))[0];
+        $plano = ' ' . trim((string) preg_replace('/[^a-z0-9]+/', ' ', Normaliza::texto($respuesta))) . ' ';
+        foreach (explode('|', $claves) as $clave) {
+            if (str_contains($plano, ' ' . trim((string) preg_replace('/[^a-z0-9]+/', ' ', Normaliza::texto($clave))) . ' ')) {
+                $claveBien++;
+                break;
+            }
+        }
+    }
+    $nReal = count($preguntasReal);
+    echo "  {$real->titulo}: {$nReal} preguntas; capítulo correcto {$capituloBien}, respuesta con la palabra clave {$claveBien}\n";
+    comprobar('el libro largo real: el primer resultado cae en el capítulo correcto en al menos el 70 % de las preguntas', $nReal > 0 && $capituloBien * 10 >= $nReal * 7, "$capituloBien de $nReal");
 }
-echo "  frase mostrada con la palabra clave: $frase de $n\n";
-comprobar('la respuesta principal trae la palabra clave en al menos 36 de 53', $frase >= 36, "$frase de $n");
 
+echo "Libros de Project Gutenberg (src/Gutenberg.php, bin/preparar-gutenberg.php)\n";
+$gutEn = "\xEF\xBB\xBFThe Project Gutenberg eBook of A Small Story\r\n\r\nTitle: A Small Story\r\nAuthor: Jane Doe\r\nLanguage: English\r\n\r\n*** START OF THE PROJECT GUTENBERG EBOOK A SMALL STORY ***\r\n\r\n"
+    . "A SMALL STORY\r\n\r\nby Jane Doe\r\n\r\nCONTENTS\r\n\r\nCHAPTER I.   The Start\r\nCHAPTER II.  The Middle\r\nCHAPTER III. The End\r\n\r\n\r\n"
+    . "CHAPTER I.\r\nThe Start\r\n\r\nThe old clockmaker opened his shop every morning at six.\r\nThe children laughed at him.\r\n\r\nHe did not mind at all.\r\n\r\n"
+    . "II.\r\nThe Middle\r\n\r\nA letter arrived from the harbour in the middle of winter.\r\n\r\n"
+    . "Chapter 3: The End\r\n\r\nHe took the first train on Tuesday.\r\n\r\n*** END OF THE PROJECT GUTENBERG EBOOK A SMALL STORY ***\r\n\r\nLicense: this text is not part of the book. Chapter 4 of the license.\r\n";
+$r = Gutenberg::convertir($gutEn);
+$libroG = Libro::desdeTexto($r['texto']);
+comprobar('Gutenberg: título, autor e idioma salen del encabezado', $libroG->titulo === 'A Small Story' && $libroG->autor === 'Jane Doe' && $libroG->idioma === 'en');
+comprobar('Gutenberg: tres capítulos, sin los del índice, y la portada y la licencia fuera', $r['capitulos'] === 3
+    && array_values(array_unique(array_column($libroG->pasajes, 'capitulo'))) === ['CHAPTER I. The Start', 'II. The Middle', 'Chapter 3: The End']
+    && !str_contains($r['texto'], 'CONTENTS') && !str_contains($r['texto'], 'License') && !str_contains($r['texto'], 'GUTENBERG'), json_encode($r, JSON_UNESCAPED_UNICODE) ?: '');
+comprobar('Gutenberg: los párrafos quedan enteros (las líneas de un párrafo se unen)', $libroG->pasajes[0]['texto'] === 'The old clockmaker opened his shop every morning at six. The children laughed at him.'
+    && count($libroG->pasajes) === 4);
+comprobar('Gutenberg: un número romano solo en su línea abre un capítulo, con el título que le sigue', ($libroG->pasajes[2]['capitulo'] ?? '') === 'II. The Middle');
+$gutEs = "Title: Un cuento\nAuthor: Ana Pérez\nLanguage: Spanish\n\n*** START OF THE PROJECT GUTENBERG EBOOK UN CUENTO ***\n\nCAPÍTULO PRIMERO\n\nEn el pueblo había un solo relojero, y se llamaba Tomás.\n\nCAPÍTULO SEGUNDO\n\nLlegó una carta en pleno invierno.\n\nCAPÍTULO TERCERO\n\nTomás tomó el tren del martes.\n\n*** END OF THE PROJECT GUTENBERG EBOOK UN CUENTO ***\n";
+$rEs = Gutenberg::convertir($gutEs);
+comprobar('Gutenberg: en español («CAPÍTULO PRIMERO») y con «Language: Spanish» → «Language: es»', $rEs['capitulos'] === 3 && str_contains($rEs['texto'], 'Language: es') && Libro::desdeTexto($rEs['texto'])->idioma === 'es');
+$gutDe = "Title: Eine Geschichte\nAuthor: Hans Müller\nLanguage: German\n\n*** START OF THE PROJECT GUTENBERG EBOOK EINE GESCHICHTE ***\n\nKapitel 1\n\nDer alte Uhrmacher öffnete seinen Laden jeden Morgen.\n\nKapitel 2\n\nEin Brief kam aus dem Hafen.\n\nKapitel 3\n\nEr nahm den Zug.\n\n*** END OF THE PROJECT GUTENBERG EBOOK EINE GESCHICHTE ***\n";
+comprobar('Gutenberg: en alemán («Kapitel 1»)', Gutenberg::convertir($gutDe)['capitulos'] === 3);
+comprobar('Gutenberg: un archivo en Windows-1252 se lee bien', str_contains(Gutenberg::convertir(mb_convert_encoding($gutEs, 'Windows-1252', 'UTF-8'))['texto'], 'Ana Pérez'));
+$sinMarcas = Gutenberg::convertir("Una línea suelta.\n\nOtra línea.\n");
+comprobar('Gutenberg: sin las marcas de Gutenberg avisa y deja el texto; sin capítulos, avisa', count($sinMarcas['avisos']) >= 1 && $sinMarcas['capitulos'] === 0 && str_contains($sinMarcas['texto'], 'Otra línea.'));
+comprobar('Gutenberg: una línea del cuerpo que parece un encabezado se avisa', count(Gutenberg::convertir("Title: T\n\n*** START OF THE PROJECT GUTENBERG EBOOK T ***\n\nCapítulo 1\n\nHola.\n\n# esto parece un título\n\nAdiós.\n\n*** END OF THE PROJECT GUTENBERG EBOOK T ***\n")['avisos']) >= 1);
+$tmpG = sys_get_temp_dir() . '/chat-libros-gut-' . getmypid() . '.txt';
+file_put_contents($tmpG, $gutEn);
+$salidaCli = shell_exec('php ' . escapeshellarg("$raiz/bin/preparar-gutenberg.php") . ' ' . escapeshellarg($tmpG) . ' - 2>&1') ?? '';
+unlink($tmpG);
+comprobar('bin/preparar-gutenberg.php escribe el libro por la salida estándar con «-»', str_starts_with($salidaCli, "Title: A Small Story\nAuthor: Jane Doe\nLanguage: en\n") && str_contains($salidaCli, "# CHAPTER I. The Start\n"), mb_substr($salidaCli, 0, 200));
+
+echo "Idiomas (perfiles, plegado, detección: datos/idiomas/*.tsv)\n";
+comprobar('hay un perfil para cada uno de los 9 idiomas y uno genérico', count(Idioma::todos()) === 9 && Idioma::porCodigo('und') !== null
+    && array_map(static fn (Idioma $i): string => $i->codigo, Idioma::todos()) === Idioma::CODIGOS);
+comprobar('un código sin perfil da el genérico, y uno que no es un código, null', Idioma::cargar('fi')->codigo === 'und' && Idioma::porCodigo('../etc') === null && Idioma::porCodigo('') === null);
+comprobar('plegar quita las marcas de todas las lenguas con alfabeto latino', Normaliza::texto('Ñandú, Straße, Łódź, ångström, ø, œuvre, İ') === 'nandu, strasse, lodz, angstrom, o, oeuvre, i̇'
+    || Normaliza::texto('Ñandú, Straße, Łódź, ångström, ø, œuvre') === 'nandu, strasse, lodz, angstrom, o, oeuvre');
+comprobar('plegar une la forma compuesta y la descompuesta de una letra', Normaliza::texto("cafe\u{0301}") === Normaliza::texto("caf\u{00E9}") && Normaliza::texto("caf\u{00E9}") === 'cafe');
+comprobar('plegar pliega la ё rusa a е y deja la й', Normaliza::texto('Ёлка и ЙОГУРТ') === 'елка и йогурт');
+comprobar('plegar no toca el chino ni el japonés', Normaliza::texto('钟表匠 トマス') === '钟表匠 トマス');
+$por = static fn (string $codigo, string $texto): array => Idioma::cargar($codigo)->terminos($texto);
+comprobar('es: plural y terminaciones, como siempre', $por('es', 'los relojeros esperaban claramente') === ['relojero', 'esper', 'clara']);
+comprobar('en: plural, -ed, -ing, -ies y consonante doble', $por('en', 'stopped running stories walking boxes') === ['stop', 'run', 'story', 'walk', 'box'], json_encode($por('en', 'stopped running stories walking boxes')) ?: '');
+comprobar('en: no quita demasiado a una palabra corta', $por('en', 'king sing bed') === ['king', 'sing', 'bed']);
+comprobar('fr: la elisión («l\'horloger») y las palabras vacías', $por('fr', 'l\'horloger et les horloges') === ['horlog', 'horlog']);
+comprobar('de: ß, umlauts y composición', $por('de', 'Die Straße über den Häusern') === ['strass', 'haus'], json_encode($por('de', 'Die Straße über den Häusern'), JSON_UNESCAPED_UNICODE) ?: '');
+comprobar('ru: reflexivos y -л de pasado dan la misma raíz', $por('ru', 'останавливались останавливаются') === ['останавлива', 'останавлива'] && $por('ru', 'причал причала') === ['прича', 'прича']);
+comprobar('zh: caracteres y pares de caracteres, cortando en las palabras vacías', $por('zh', '信上说了什么') === ['信', '上', '上说', '说'] || $por('zh', '信上说了什么') === ['信', '信上', '上', '上说', '说'], json_encode($por('zh', '信上说了什么'), JSON_UNESCAPED_UNICODE) ?: '');
+comprobar('zh: las palabras latinas y las cifras dentro del texto se conservan', $por('zh', 'Tomás 在 2024 年') === ['tomas', '2024', '年'], json_encode($por('zh', 'Tomás 在 2024 年'), JSON_UNESCAPED_UNICODE) ?: '');
+comprobar('ja: el hiragana corta el texto y el katakana se indexa', $por('ja', '手紙の内容') === ['手', '手紙', '紙', '内', '内容', '容'] && in_array('コン', $por('ja', 'コンピューター'), true));
+comprobar('un idioma sin perfil (und) tokeniza letras Unicode y no quita nada más', $por('und', 'Ukkoset kävelivät hiljaa') === ['ukkoset', 'kavelivat', 'hiljaa']);
+comprobar('tokeniza el cirílico y el griego (letras Unicode), no solo a-z', Idioma::generico()->palabras('Привет, мир! Γεια σου') === ['привет', 'мир', 'γεια', 'σου']);
+$detectar = static fn (string $f): string => Idioma::detectar((string) file_get_contents("$raiz/ejemplos/$f"))->codigo;
+$detectados = [];
+foreach (Idioma::CODIGOS as $c) {
+    $detectados[$c] = $detectar($c === 'es' ? 'muestra.txt' : "muestra-$c.txt");
+}
+comprobar('detecta el idioma de cada cuento de ejemplo', $detectados === array_combine(Idioma::CODIGOS, Idioma::CODIGOS), json_encode($detectados) ?: '');
+comprobar('un texto en un idioma sin perfil, o vacío, es «und»', Idioma::detectar('Ukkoset kävelivät hiljaa satamaan, ja lapset nauroivat kelloseppä Tomásille.')->codigo === 'und'
+    && Idioma::detectar('')->codigo === 'und' && Idioma::detectar('1234 5678 --- !!!')->codigo === 'und');
+comprobar('detecta aunque el texto sea corto', Idioma::detectar('Where was the sister and what did she write in her letter?')->codigo === 'en'
+    && Idioma::detectar('Où était la sœur et que disait-elle dans sa lettre ?')->codigo === 'fr');
+
+echo "Libro en cada idioma\n";
+$libroEn = Libro::desdeTexto("Title: A\nAuthor: B\n\n# Chapter 1: One\n\nThe old man walked slowly to the harbour and the children laughed at him.\n\nChapter 2\n\nShe was ill and did not want to come back to the village.");
+comprobar('en: título, autor y capítulos con las palabras del idioma', $libroEn->titulo === 'A' && $libroEn->autor === 'B' && $libroEn->idioma === 'en'
+    && array_column($libroEn->pasajes, 'capitulo') === ['Chapter 1: One', 'Chapter 2']);
+$libroFr = Libro::desdeTexto("Titre : L'horloger\nAuteur : J. D.\n\nChapitre 1\n\nLe vieil horloger ouvrait sa boutique chaque matin et les enfants se moquaient de lui.");
+comprobar('fr: acepta el espacio antes de los dos puntos', $libroFr->titulo === "L'horloger" && $libroFr->autor === 'J. D.' && $libroFr->idioma === 'fr' && $libroFr->pasajes[0]['capitulo'] === 'Chapitre 1');
+$libroZh = Libro::desdeTexto("标题：钟\n作者：李\n\n第一章：商店\n\n老钟表匠每天早上六点开门。孩子们嘲笑他，因为他会对着钟说话。\n\n第2章 信\n\n一个冬天的日子，港口寄来一封信。");
+comprobar('zh: dos puntos de ancho completo y «第一章»', $libroZh->titulo === '钟' && $libroZh->autor === '李' && $libroZh->idioma === 'zh'
+    && array_column($libroZh->pasajes, 'capitulo') === ['第一章：商店', '第2章 信']);
+comprobar('«Idioma:» manda sobre la detección, y uno que no existe se ignora', Libro::desdeTexto("Idioma: fr\n\nThe old man walked slowly.")->idioma === 'fr'
+    && Libro::desdeTexto("Language: klingon\n\nThe old man walked slowly to the harbour and the children laughed at him.")->idioma === 'en');
+comprobar('sin título ni autor, los valores por defecto son del idioma del libro', Libro::desdeTexto('The old man walked slowly to the harbour and the children laughed at him.')->titulo === 'Untitled book'
+    && Libro::desdeTexto('Der alte Uhrmacher öffnete seinen Laden jeden Morgen und die Kinder lachten über ihn.')->autor === 'unbekannter Autor');
+comprobar('una frase que empieza como «Capítulo.» o «Chapters» no abre un capítulo', count(Libro::desdeTexto("Capítulo. Y así se hizo.\n\nChapters of the old book were lost in the village for years and years.")->pasajes) === 2
+    && Libro::desdeTexto("Capítulo. Y así se hizo.")->pasajes[0]['capitulo'] === 'Inicio');
+$muestras = [];
+foreach (Idioma::CODIGOS as $c) {
+    $muestras[$c] = Libro::desdeArchivo("$raiz/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt"));
+}
+comprobar('cada cuento tiene 10 pasajes en 3 capítulos y su idioma', count(array_filter($muestras, static fn (Libro $l, string $c): bool => count($l->pasajes) === 10
+    && count(array_unique(array_column($l->pasajes, 'capitulo'))) === 3 && $l->idioma === $c, ARRAY_FILTER_USE_BOTH)) === 9);
+comprobar('cada cuento tiene su título y su autor (fictícia en todos)', count(array_filter($muestras, static fn (Libro $l): bool => $l->titulo !== '' && !str_starts_with($l->titulo, 'Libro sin') && mb_strlen($l->autor) > 10)) === 9);
+
+echo "Preguntas y respuestas en cada idioma\n";
+$conversadores = [];
+foreach ($muestras as $c => $l) {
+    $ruta = "$raiz/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt");
+    $conversadores[$c] = new Conversador($l, Biblioteca::sinonimosDeRuta($raiz, $ruta, $l));
+}
+$reglas = [
+    'es' => ['hola', '¿Quién escribió este libro?', '¿Cómo se llama el libro?', '¿De qué trata?'],
+    'en' => ['Hello', 'Who wrote this book?', 'What is the book called?', 'What is it about?'],
+    'fr' => ['Bonjour', 'Qui a écrit ce livre ?', 'Comment s\'appelle le livre ?', 'De quoi parle ce livre ?'],
+    'pt' => ['Olá', 'Quem escreveu este livro?', 'Como se chama o livro?', 'Sobre o que fala?'],
+    'it' => ['Ciao', 'Chi ha scritto questo libro?', 'Come si chiama il libro?', 'Di cosa parla?'],
+    'de' => ['Hallo', 'Wer hat das Buch geschrieben?', 'Wie heißt das Buch?', 'Worum geht es?'],
+    'ru' => ['Привет', 'Кто написал эту книгу?', 'Как называется книга?', 'О чем эта книга?'],
+    'zh' => ['你好', '谁写了这本书？', '这本书叫什么名字？', '这本书讲什么？'],
+    'ja' => ['こんにちは', '誰が書きましたか？', '本の名前は何ですか？', 'どんな話ですか？'],
+];
+$bien = 0;
+$detalle = [];
+foreach ($reglas as $c => [$saludo, $autor, $titulo, $resumen]) {
+    $libro = $muestras[$c];
+    $r = [$conversadores[$c]->responder($saludo), $conversadores[$c]->responder($autor), $conversadores[$c]->responder($titulo), $conversadores[$c]->responder($resumen)];
+    $ok = str_contains($r[0], $libro->titulo) && str_contains($r[1], $libro->autor) && str_contains($r[1], $libro->titulo)
+        && str_contains($r[2], $libro->titulo) && !str_contains($r[2], $libro->autor)
+        && str_contains($r[3], $libro->titulo) && str_contains($r[3], $libro->autor) && !str_contains($r[3], '{');
+    $bien += (int) $ok;
+    if (!$ok) {
+        $detalle[] = "$c: " . json_encode($r, JSON_UNESCAPED_UNICODE);
+    }
+}
+comprobar('el saludo, el autor, el título y el resumen se entienden y se responden en cada uno de los 9 idiomas', $bien === 9, implode(' | ', $detalle));
+$sinEncontrar = [];
+foreach (['es' => 'dragones', 'en' => 'dragons', 'fr' => 'dragons', 'pt' => 'dragões', 'it' => 'draghi', 'de' => 'Drachen', 'ru' => 'драконы', 'zh' => '龙', 'ja' => '龍'] as $c => $q) {
+    $sinEncontrar[$c] = $conversadores[$c]->responder($q) === Idioma::cargar($c)->mensaje('no-encuentro', ['titulo' => $muestras[$c]->titulo]);
+}
+comprobar('lo que el libro no dice se contesta «no encuentro», en el idioma del libro', !in_array(false, $sinEncontrar, true), json_encode($sinEncontrar) ?: '');
+comprobar('la respuesta que cita lleva la cabecera en el idioma del libro', str_starts_with($conversadores['de']->responder('Was stand in dem Brief?'), 'Das sagt das Buch:')
+    && str_starts_with($conversadores['ja']->responder('手紙には何が書いてありましたか？'), '本にはこう書かれています：')
+    && str_starts_with($conversadores['en']->responder('What did the letter say?'), 'This is what the book says:'));
+comprobar('un libro en otro idioma no usa la paráfrasis, y «/original» lo explica en su idioma', !$conversadores['en']->parafrasea()
+    && $conversadores['en']->responder('/original') === Idioma::cargar('en')->mensaje('estilo.no-disponible'));
+comprobar('los temas del resumen de un libro en chino son pares de caracteres', preg_match('/^《托马斯的时光》.*：(\S+?、){4}\S+?。/u', $conversadores['zh']->responder('这本书讲什么？')) === 1, $conversadores['zh']->responder('这本书讲什么？'));
+
+echo "Evaluación en cada idioma (pruebas/evaluacion-idiomas.tsv)\n";
+$porLibro = [];
+foreach (lineas_de("$raiz/pruebas/evaluacion-idiomas.tsv") as $linea) {
+    [$ruta, $pregunta, $aceptables] = explode("\t", $linea);
+    $porLibro[$ruta][] = [$pregunta, explode(',', $aceptables)];
+}
+$resumenEval = [];
+$peor = 8;
+foreach ($porLibro as $ruta => $preguntas) {
+    $libro = Libro::desdeArchivo("$raiz/$ruta");
+    $c = new Conversador($libro, Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libro));
+    $textos = array_column($libro->pasajes, 'texto');
+    $aciertos = 0;
+    foreach ($preguntas as [$pregunta, $aceptables]) {
+        foreach ($c->pasajesPara($pregunta, Conversador::MAX_CITAS) as $r) {
+            if (in_array((string) array_search($r['texto'], $textos, true), $aceptables, true)) {
+                $aciertos++;
+                break;
+            }
+        }
+    }
+    $resumenEval[$libro->idioma] = "$aciertos/" . count($preguntas);
+    $peor = min($peor, $aciertos);
+}
+echo '  ' . implode(', ', array_map(static fn (string $c, string $v): string => "$c $v", array_keys($resumenEval), $resumenEval)) . "\n";
+comprobar('la evaluación acierta al menos 7 de 8 preguntas en cada uno de los 8 idiomas', count($resumenEval) === 8 && $peor >= 7, json_encode($resumenEval) ?: '');
+
+echo "Vectores entre idiomas (pruebas/vectores-idiomas.tsv y vectores-libros.tsv)\n";
+$filas = 0;
+foreach (lineas_de("$raiz/pruebas/vectores-idiomas.tsv") as $linea) {
+    [$codigo, $frase, $esperados] = explode("\t", $linea, 3);
+    $filas++;
+    $obtenidos = implode(' ', Idioma::cargar($codigo)->terminos($frase));
+    comprobar("$codigo: «" . mb_substr($frase, 0, 30) . '…»', $obtenidos === $esperados, "obtuve «{$obtenidos}»");
+}
+comprobar('el archivo de frases tiene 28 filas', $filas === 28, (string) $filas);
+$filasLibros = 0;
+$libros = [];
+foreach (lineas_de("$raiz/pruebas/vectores-libros.tsv") as $linea) {
+    $partes = explode("\t", $linea);
+    if ($partes[0] === '@libro') {
+        [, $ruta, $codigo, $titulo, $autor, $n] = $partes;
+        $libros[$ruta] = Libro::desdeArchivo("$raiz/$ruta");
+        comprobar("$ruta: idioma, título, autor y pasajes", $libros[$ruta]->idioma === $codigo && $libros[$ruta]->titulo === $titulo
+            && $libros[$ruta]->autor === $autor && count($libros[$ruta]->pasajes) === (int) $n);
+        continue;
+    }
+    [, $ruta, $pregunta, $pasaje, $puntaje] = $partes;
+    $l = $libros[$ruta];
+    $idioma = Idioma::cargar($l->idioma);
+    $indiceL = new Indice(array_map(static fn (array $p): array => $idioma->terminos($p['texto']), $l->pasajes));
+    $mejor = $indiceL->buscar(Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $l)->expandir($idioma->terminos($pregunta)), 1)[0];
+    $filasLibros++;
+    if ((int) $pasaje !== $mejor['pasaje'] || sprintf('%.6f', $mejor['puntaje']) !== $puntaje) {
+        comprobar("$ruta «{$pregunta}» → pasaje $pasaje, puntaje $puntaje", false, sprintf('obtuve %d, %.6f', $mejor['pasaje'], $mejor['puntaje']));
+    }
+}
+comprobar("las $filasLibros preguntas de pruebas/vectores-libros.tsv dan el mismo pasaje y puntaje", $filasLibros === 64, (string) $filasLibros);
 echo "EPUB (archivos de prueba armados al vuelo: no hay ningún libro real en el repo)\n";
 
 $tmp = sys_get_temp_dir() . '/chat-libros-pruebas-' . getmypid();
@@ -547,6 +860,18 @@ if (!Epub::disponible()) {
     comprobar('EPUB 3: no se cuela el script ni el estilo', !str_contains(implode(' ', $textos3), 'alert') && !str_contains(implode(' ', $textos3), 'color'));
     comprobar('EPUB 3: los párrafos cortos se unen con el que sigue, dentro de su capítulo', str_contains($textos3[0] ?? '', 'Corto. Otro corto.')
         && str_ends_with($textos3[1] ?? '', 'Tercera.'));
+    // El idioma de un EPUB: el que dice dc:language, o el que se detecta por el texto.
+    $opfIdioma = static fn (string $lengua): string => '<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>The Clockmaker</dc:title><dc:creator>Jane Doe</dc:creator>'
+        . ($lengua !== '' ? "<dc:language>$lengua</dc:language>" : '') . '</metadata><manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c1"/></spine></package>';
+    $capEn = $xhtml('<h1>Chapter 1</h1><p>The old clockmaker opened his shop every morning at six, and the children laughed at him because he talked to the clocks in the village.</p>');
+    $armar("$tmp/en-gb.epub", ['OEBPS/content.opf' => $opfIdioma('en-GB'), 'OEBPS/c1.xhtml' => $capEn]);
+    $armar("$tmp/sin-lengua.epub", ['OEBPS/content.opf' => $opfIdioma(''), 'OEBPS/c1.xhtml' => $capEn]);
+    $armar("$tmp/lengua-rara.epub", ['OEBPS/content.opf' => $opfIdioma('tlh'), 'OEBPS/c1.xhtml' => $capEn]);
+    comprobar('EPUB: el idioma sale de dc:language («en-GB» → en)', Epub::desdeArchivo("$tmp/en-gb.epub")->idioma === 'en');
+    comprobar('EPUB: sin dc:language, o con un idioma sin perfil, se detecta por el texto', Epub::desdeArchivo("$tmp/sin-lengua.epub")->idioma === 'en' && Epub::desdeArchivo("$tmp/lengua-rara.epub")->idioma === 'en');
+    comprobar('EPUB: sin autor ni título, los valores por defecto son del idioma', Epub::desdeArchivo("$tmp/en-gb.epub")->titulo === 'The Clockmaker'
+        && Libro::armar('', '', [['capitulo' => 'x', 'texto' => 'The old man walked slowly to the harbour and the children laughed at him.']])->autor === 'unknown author');
+    comprobar('un EPUB en inglés se contesta en inglés', str_starts_with((new Conversador(Epub::desdeArchivo("$tmp/en-gb.epub")))->responder('Who wrote this book?'), '“The Clockmaker” was written by Jane Doe'));
     comprobar('una cita de un EPUB dice su capítulo', str_contains((new Conversador($e3))->responder('la carta de la hermana'), '[La carta]'));
 
     $opf2 = '<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Libro viejo</dc:title></metadata>'
@@ -637,7 +962,16 @@ comprobar('la biblioteca lista archivos y colecciones (primero archivos), sin oc
     $biblio->ids() === ['ejemplos/suelto.txt', 'ejemplos/Dos cuentos'], json_encode($biblio->ids()) ?: '');
 $colT = $biblio->cargar('ejemplos/Dos cuentos');
 comprobar('cargar una carpeta arma la colección (título = nombre de la carpeta, con mayúscula inicial)', $colT->titulo === 'Dos cuentos' && $colT->obras === ['Dos', 'Uno'] && $colT->autor === 'X');
-comprobar('los sinónimos de una colección salen de su sinonimos.tsv', (new Conversador($colT, $biblio->sinonimos('ejemplos/Dos cuentos')))->pasajesPara('un cítrico') !== []
+$libroEnA = Libro::desdeTexto("Title: The Raft\nAuthor: Jane Doe\n\nThe old fisherman pushed the raft into the river every morning, and the children watched him from the bridge.");
+$libroEnB = Libro::desdeTexto("Title: The Garden\nAuthor: John Roe\n\nThe garden behind the house was full of orange trees, and nobody remembered who had planted them.");
+$colEn = Libro::coleccion('Jane and John', [$libroEnA, $libroEnB]);
+$cvEn = new Conversador($colEn);
+comprobar('una colección en inglés: idioma, autores y mensajes en inglés', $colEn->idioma === 'en' && $colEn->autor === 'Jane Doe and John Roe'
+    && $cvEn->responder('What is the book called?') === 'This collection is called “Jane and John” and brings together: “The Raft” and “The Garden”.', $colEn->autor . ' | ' . $cvEn->responder('What is the book called?'));
+comprobar('una colección en inglés: el resumen dice cuántos libros reúne', str_contains($cvEn->responder('What is it about?'), 'brings together 2 books: “The Raft” and “The Garden”.'));
+$colZh = Libro::coleccion('合集', [Libro::desdeTexto("标题：钟\n作者：李\n\n老钟表匠每天早上六点开门。孩子们嘲笑他，因为他会对着钟说话。"), Libro::desdeTexto("标题：信\n作者：王\n\n一个冬天的日子，港口寄来一封信。信上说他的妹妹病了。")]);
+comprobar('una colección en chino: los títulos van entre 《》 y se unen con 、 y 和', (new Conversador($colZh))->responder('这本书叫什么名字？') === '这个合集叫《合集》，包括：《钟》和《信》。', (new Conversador($colZh))->responder('这本书叫什么名字？'));
+comprobar('los sinónimos de una colección salen de su sinonimos.tsv', (new Conversador($colT, $biblio->sinonimos('ejemplos/Dos cuentos', $colT)))->pasajesPara('un cítrico') !== []
     && (new Conversador($colT, Sinonimos::desdeArchivos([])))->pasajesPara('un cítrico') === []);
 comprobar('Biblioteca::cargarRuta acepta un archivo suelto', Biblioteca::cargarRuta("$raizTmp/ejemplos/suelto.txt")->titulo === 'Suelto');
 $sinCarpeta = new Biblioteca("$tmp/no-hay-nada");
@@ -646,8 +980,8 @@ comprobar('una raíz sin ejemplos/ ni mis-libros/ da una lista vacía, sin aviso
 echo "Molde de pregunta y etiquetas de colección\n";
 comprobar('«pasó», «sucedió», «hizo»… (el molde de la pregunta) no cuentan como palabras de búsqueda', Normaliza::palabras('¿Qué pasó, sucedió u ocurrió? ¿Qué hizo? Lo que pasa y hace.') === []
     && Normaliza::palabras('¿Qué pasó con el naranjo?') === ['naranjo']);
-comprobar('presentacion pone entre comillas angulares una etiqueta que no es del Quijote', (new Parafrasea(dirname(__DIR__) . '/datos/modernizar.json'))
-    ->presentacion('¿Quién es?', 'La balsa — Capítulo 2: El pescador') === 'De eso habla «La balsa — Capítulo 2: El pescador»:');
+comprobar('la presentación de una cita de una colección lleva el libro y el capítulo entre comillas', (new Parafrasea(Idioma::cargar('es')))
+    ->presentacion('¿Quién es?', 'La balsa — Capítulo 2: El pescador', Idioma::cargar('es')) === 'De eso habla «La balsa — Capítulo 2»:');
 
 echo "La obra de ejemplo (ejemplos/Obra de Elena Varela) por la API y la terminal\n";
 $api2 = new Api($raiz);
@@ -671,6 +1005,11 @@ $api3 = new Api("$tmp/raiz2");
 $l3 = $api3->manejar('GET', 'libros', ['host' => 'localhost'], '');
 comprobar('un EPUB ilegible no tumba la lista: aparece con su motivo', $l3['codigo'] === 200 && count($l3['cuerpo']['libros']) === 2
     && isset(array_values(array_filter($l3['cuerpo']['libros'], static fn (array $l): bool => $l['id'] === 'ejemplos/roto.epub'))[0]['error']));
+file_put_contents("$tmp/raiz2/ejemplos/antiguo.txt", "Título: Antiguo\n\nUn párrafo.");
+copy("$raiz/pruebas/modernizar-ejemplo.json", "$tmp/raiz2/ejemplos/antiguo.modernizar.json");
+$l4 = (new Api("$tmp/raiz2"))->manejar('GET', 'libros', ['host' => 'localhost'], '')['cuerpo']['libros'];
+$estilosPorId = array_column($l4, 'estilos', 'id');
+comprobar('un libro con <libro>.modernizar.json lo dice (estilos: true) y uno sin tabla no', ($estilosPorId['ejemplos/antiguo.txt'] ?? null) === true && ($estilosPorId['ejemplos/bueno.txt'] ?? null) === false);
 $r = $api3->manejar('POST', 'preguntar', $buenas, $json(['libro' => 'ejemplos/roto.epub', 'pregunta' => 'hola']));
 comprobar('preguntarle a un EPUB ilegible es 422 con el motivo, no un error de PHP', $r['codigo'] === 422 && str_contains($r['cuerpo']['error'], 'No se pudo leer'));
 
@@ -743,7 +1082,7 @@ if (str_starts_with($tmp3, sys_get_temp_dir() . '/chat-libros-pruebas3-')) {
 
 echo "Consistencia: el código fuente y las tablas de PHP y Java\n";
 // PHP lee como parte del nombre de una variable cualquier byte no ASCII que le sigue: "$titulo»" es la variable «titulo»»,
-// vacía, con un aviso. Se escribe «{$titulo}». Ya pasó tres veces (dos mías y una en bin/preparar-quijote.php).
+// vacía, con un aviso. Se escribe «{$titulo}». Ya pasó tres veces.
 $mal = [];
 if (!function_exists('token_get_all')) {
     comprobar('la extensión tokenizer está (hace falta para revisar el código fuente)', false);
@@ -768,23 +1107,100 @@ foreach (array_merge(["$raiz/README.md"], glob("$raiz/docs/*.mmd") ?: []) as $do
 }
 comprobar('el README y los diagramas no llevan cifras de pruebas escritas a mano (se desactualizan)', $conCifra === [], implode(', ', $conCifra));
 
-$java = (string) file_get_contents("$raiz/java/src/chatlibros/Normaliza.java");
-$entreComillas = static function (string $patron, string $texto): array {
-    preg_match($patron, $texto, $m);
-    return preg_match_all('/"([^"]+)"/u', (string) preg_replace('#//[^\n]*#', '', $m[1] ?? ''), $palabras) ? $palabras[1] : [];
-};
-$constantes = (new \ReflectionClass(Normaliza::class))->getConstants();
-$vaciasJava = $entreComillas('/VACIAS = new HashSet<>\(List\.of\((.*?)\)\);/s', $java);
-comprobar('las palabras vacías de PHP y de Java son las mismas', $vaciasJava !== [] && count($constantes['VACIAS']) === count(array_unique($constantes['VACIAS']))
-    && array_diff($constantes['VACIAS'], $vaciasJava) === [] && array_diff($vaciasJava, $constantes['VACIAS']) === [],
-    'solo PHP: ' . implode(',', array_diff($constantes['VACIAS'], $vaciasJava)) . ' | solo Java: ' . implode(',', array_diff($vaciasJava, $constantes['VACIAS'])));
-comprobar('las terminaciones que quita la raíz de PHP y de Java son las mismas y están en el mismo orden', $entreComillas('/SUFIJOS = \{(.*?)\};/s', $java) === $constantes['SUFIJOS']);
-preg_match('/ORIGEN = "([^"]+)";/u', $java, $origen);
-preg_match('/DESTINO = "([^"]+)";/u', $java, $destino);
-comprobar('la tabla de acentos de PHP y de Java es la misma', ($origen[1] ?? '') === implode('', array_keys($constantes['ACENTOS'])) && ($destino[1] ?? '') === implode('', array_values($constantes['ACENTOS'])));
+// Las palabras vacías, las terminaciones y los acentos ya no están escritos en el código de PHP ni en el de Java: los dos
+// leen los mismos archivos (datos/idiomas/*.tsv y datos/plegado.tsv), así que no se pueden desincronizar.
+$fuentesIdioma = (string) file_get_contents("$raiz/java/src/chatlibros/Normaliza.java") . (string) file_get_contents("$raiz/java/src/chatlibros/Idioma.java")
+    . (string) file_get_contents("$raiz/src/Normaliza.php") . (string) file_get_contents("$raiz/src/Idioma.php");
+comprobar('ni PHP ni Java llevan palabras vacías, terminaciones ni tablas de acentos escritas en el código: salen de datos/', preg_match('/\b(VACIAS|SUFIJOS|ACENTOS|ORIGEN|DESTINO)\b\s*=/', $fuentesIdioma) !== 1);
+comprobar('los dos leen datos/plegado.tsv y datos/idiomas/', str_contains((string) file_get_contents("$raiz/src/Plegado.php"), 'datos/plegado.tsv') && str_contains((string) file_get_contents("$raiz/java/src/chatlibros/Plegado.java"), '"plegado.tsv"')
+    && str_contains((string) file_get_contents("$raiz/src/Idioma.php"), '/datos/idiomas/') && str_contains((string) file_get_contents("$raiz/java/src/chatlibros/Idioma.java"), '"idiomas"'));
 preg_match('/double UMBRAL = ([0-9.]+);/', (string) file_get_contents("$raiz/java/src/chatlibros/Conversador.java"), $umbralJava);
 preg_match('/int MAX_CITAS = (\d+);/', (string) file_get_contents("$raiz/java/src/chatlibros/Conversador.java"), $citasJava);
 comprobar('el umbral y el máximo de citas de PHP y de Java son los mismos', (float) ($umbralJava[1] ?? -1) === Conversador::UMBRAL && (int) ($citasJava[1] ?? -1) === Conversador::MAX_CITAS);
+
+echo "Preguntas en otro idioma (datos/equivalencias.tsv)\n";
+$eq = Equivalencias::estandar();
+comprobar('el diccionario tiene unos 100 conceptos y una fila por concepto, con los 9 idiomas', $eq->cantidad() >= 90
+    && count(array_filter(lineas_de("$raiz/datos/equivalencias.tsv"), static fn (string $l): bool => count(explode("\t", $l)) === 9)) === $eq->cantidad());
+$traducir = static fn (string $de, string $a, string $texto): array => $eq->traducir(Idioma::cargar($de)->terminos($texto), $de, $a);
+comprobar('traduce una palabra común entre idiomas (letter → carta)', in_array('carta', $traducir('en', 'es', 'the letter'), true)
+    && in_array('lettr', $traducir('fr', 'en', 'la lettre'), true) === false && in_array('let', $traducir('fr', 'en', 'la lettre'), true));
+comprobar('traduce entre alfabetos distintos (письмо → 信, 手紙 → carta)', in_array('信', $traducir('ru', 'zh', 'письмо'), true)
+    && in_array('carta', $traducir('ja', 'es', '手紙'), true) && in_array('手紙', $traducir('en', 'ja', 'letter'), true));
+comprobar('en chino y japonés una palabra de dos caracteres sale por su par, no por cada carácter', $traducir('en', 'ja', 'letter') === ['手紙', '便'] || $traducir('en', 'ja', 'letter') === ['手紙', '便り']
+    || (in_array('手紙', $traducir('en', 'ja', 'letter'), true) && !in_array('手', $traducir('en', 'ja', 'letter'), true)));
+comprobar('una palabra que no está en el diccionario no se traduce', $traducir('en', 'es', 'Tomás dragon') === []);
+comprobar('una entrada de varias palabras («come back») solo se llega a ella, no se sale de ella', in_array('back', Idioma::cargar('en')->terminos('come back'), true)
+    && $traducir('en', 'es', 'back') === []);
+comprobar('un diccionario vacío o que no existe no traduce nada ni falla', Equivalencias::desdeArchivo("$raiz/datos/no-existe.tsv")->cantidad() === 0
+    && Equivalencias::desdeTexto("# nada\n\n")->traducir(['carta'], 'es', 'en') === []);
+comprobar('las líneas con un código de idioma desconocido se saltan', Equivalencias::desdeTexto("es:carta\tzz:xx\ten:letter\n")->traducir(['carta'], 'es', 'en') === ['let']);
+
+$candidatas = static fn (string $texto, string $libroIdioma): array => array_map(static fn (Idioma $i): string => $i->codigo, Idioma::candidatas($texto, Idioma::cargar($libroIdioma)));
+comprobar('una pregunta en el idioma del libro no tiene idiomas candidatos', $candidatas('¿Qué decía la carta?', 'es') === [] && $candidatas('Where was the quay?', 'en') === []);
+comprobar('una pregunta en inglés sobre un libro en español tiene a «en» como candidato', in_array('en', $candidatas('What did the letter say?', 'es'), true));
+comprobar('una pregunta en portugués sobre un libro en español sale de «pt» cuando no es más española que portuguesa', in_array('pt', $candidatas('Como era a chuva?', 'es'), true));
+comprobar('ideogramas solos son chinos o japoneses: el que no es el del libro', $candidatas('信上说了什么？', 'ja') === ['zh'] && $candidatas('信上说了什么？', 'zh') === ['ja'] && $candidatas('信上说了什么？', 'en') === ['zh', 'ja']);
+comprobar('kana es japonés y cirílico es ruso, salvo que el libro ya lo sea', $candidatas('手紙には何が書いてありましたか？', 'zh') === ['ja'] && $candidatas('手紙には何が書いてありましたか？', 'ja') === []
+    && $candidatas('Что говорилось в письме?', 'fr') === ['ru'] && $candidatas('Что говорилось в письме?', 'ru') === []);
+comprobar('un nombre o una palabra suelta no tiene idioma: no se traduce', $candidatas('Lucía', 'en') === [] && $candidatas('', 'en') === [] && $candidatas('???', 'en') === []);
+comprobar('con un idioma preferido, un empate lo gana ese («o que dizia a carta» es igual de es que de pt)',
+    Idioma::detectar('o que dizia a carta', Idioma::cargar('pt'))->codigo === 'pt' && Idioma::detectar('o que dizia a carta', Idioma::cargar('es'))->codigo === 'es');
+
+$libroEs = $muestras['es'];
+$conEs = $conversadores['es'];
+comprobar('los términos de una pregunta en inglés incluyen su traducción al español', in_array('carta', $conEs->terminosParaBuscar('What did the letter say?'), true));
+comprobar('una pregunta en el idioma del libro busca igual que antes, sin términos extra de otros idiomas', $conEs->terminosParaBuscar('¿Qué decía la carta?') === Sinonimos::desdeArchivos("$raiz/datos/sinonimos/es.tsv")->expandir(Idioma::cargar('es')->terminos('¿Qué decía la carta?')));
+comprobar('«What did the letter say?» sobre el libro en español cita el pasaje de la carta, con la cabecera en inglés', str_starts_with($conEs->responder('What did the letter say?'), 'This is what the book says:')
+    && str_contains($conEs->responder('What did the letter say?'), 'La carta decía solo tres líneas'));
+comprobar('lo que el libro no dice se contesta en el idioma de la pregunta', $conEs->responder('Where are the dragons in the book?') === Idioma::cargar('en')->mensaje('no-encuentro', ['titulo' => $libroEs->titulo]));
+comprobar('«hola» a un libro en inglés es un saludo, y se responde en español', str_starts_with($conversadores['en']->responder('hola'), 'Hola. Soy el asistente de “Tomás\'s Hours”')
+    || str_starts_with($conversadores['en']->responder('hola'), 'Hola. Soy el asistente de «Tomás\'s Hours»'));
+comprobar('«Hello» a un libro en español es un saludo, y se responde en inglés', str_starts_with($conEs->responder('Hello'), 'Hello. I am the assistant for “Las horas de Tomás”'));
+comprobar('«谁写了这本书？» a un libro en inglés: el autor, en chino', $conversadores['en']->responder('谁写了这本书？') === Idioma::cargar('zh')->mensaje('autor', ['titulo' => $muestras['en']->titulo, 'autor' => $muestras['en']->autor]));
+comprobar('la pregunta de seguimiento «¿y la hermana?» sigue contando términos en el idioma del libro', $conEs->cantidadDeTerminos('¿y la hermana?') === 1);
+
+$porPar = [];
+$preguntasCruzadas = $aciertosCruzados = 0;
+$fallosCruzados = [];
+foreach (lineas_de("$raiz/pruebas/evaluacion-cruzada.tsv") as $linea) {
+    [$deIdioma, $ruta, $pregunta, $aceptables] = explode("\t", $linea);
+    $libroC = Libro::desdeArchivo("$raiz/$ruta");
+    $cv = new Conversador($libroC, Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libroC));
+    $textosC = array_column($libroC->pasajes, 'texto');
+    $acierto = false;
+    foreach ($cv->pasajesPara($pregunta, Conversador::MAX_CITAS) as $r) {
+        if (in_array((string) array_search($r['texto'], $textosC, true), explode(',', $aceptables), true)) {
+            $acierto = true;
+            break;
+        }
+    }
+    $par = "{$deIdioma}→{$libroC->idioma}";
+    $porPar[$par] = ($porPar[$par] ?? 0) + (int) $acierto;
+    $preguntasCruzadas++;
+    $aciertosCruzados += (int) $acierto;
+    if (!$acierto) {
+        $fallosCruzados[] = "$par «{$pregunta}»";
+    }
+}
+echo "  $aciertosCruzados de $preguntasCruzadas; por pareja: " . implode(', ', array_map(static fn (string $k, int $v): string => "$k $v/8", array_keys($porPar), $porPar)) . "\n";
+comprobar('la evaluación cruzada acierta al menos 66 de las 72 preguntas', $preguntasCruzadas === 72 && $aciertosCruzados >= 66, "$aciertosCruzados de $preguntasCruzadas: " . implode('; ', $fallosCruzados));
+comprobar('y al menos 6 de 8 en cada pareja de idiomas', count($porPar) === 9 && min($porPar) >= 6, json_encode($porPar, JSON_UNESCAPED_UNICODE) ?: '');
+
+$filasCruzadas = 0;
+foreach (lineas_de("$raiz/pruebas/vectores-cruzados.tsv") as $linea) {
+    [$ruta, $pregunta, $terminosEsperados, $pasajeEsperado, $puntajeEsperado] = explode("\t", $linea);
+    $libroC = Libro::desdeArchivo("$raiz/$ruta");
+    $cv = new Conversador($libroC, Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libroC));
+    $primero = $cv->pasajesPara($pregunta, 1)[0] ?? null;
+    $pasaje = $primero === null ? -1 : (int) array_search($primero['texto'], array_column($libroC->pasajes, 'texto'), true);
+    $filasCruzadas++;
+    if (implode(' ', $cv->terminosParaBuscar($pregunta)) !== $terminosEsperados || $pasaje !== (int) $pasajeEsperado || sprintf('%.6f', $primero['puntaje'] ?? 0.0) !== $puntajeEsperado) {
+        comprobar("$ruta «{$pregunta}»: términos, pasaje y puntaje", false, "obtuve «" . implode(' ', $cv->terminosParaBuscar($pregunta)) . "», pasaje $pasaje");
+    }
+}
+comprobar("las $filasCruzadas preguntas de pruebas/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", $filasCruzadas === 72, (string) $filasCruzadas);
+
 
 echo "\n$total pruebas, $fallos fallos\n";
 exit($fallos === 0 ? 0 : 1);

@@ -269,4 +269,24 @@ return [
         // Sin palabras de derecha a izquierda no se toca nada, ni siquiera los paréntesis.
         igual(['(', 'a', ')'], $orden(['(', 'a', ')']));
     },
+
+    'El cartel lleva la colección arriba y una franja de acento en la contratapa, y la ilustrada sin imagen dibuja anillos' => function (): void {
+        conCarpeta(static function (string $dir): void {
+            Generador::escribir(libroDeEjemplo(['plantilla' => 'cartel', 'coleccion' => 'Clásicos', 'volumen' => '2', 'editorial' => 'Ed']), "$dir/cartel");
+            Generador::escribir(libroDeEjemplo(['plantilla' => 'cartel']), "$dir/cartel-sin");
+            Generador::escribir(libroDeEjemplo(['plantilla' => 'ilustrada', 'tradicion' => 'griega']), "$dir/ilustrada");
+            Generador::escribir(libroDeEjemplo(['plantilla' => 'ilustrada']), "$dir/ilustrada-sin");
+            $leer = static fn (string $ruta): string => (string) file_get_contents($ruta);
+            $portada = $leer("$dir/cartel/portada.svg");
+            verdadero(str_contains($portada, '<line '), 'la cabecera lleva su regla');
+            verdadero(!str_contains($leer("$dir/cartel-sin/portada.svg"), '<line '), 'sin colección ni volumen no hay cabecera');
+            // El pie del cartel solo lleva la editorial: la colección no se repite abajo.
+            verdadero(str_contains($portada, 'CLÁSICOS · VOL. 2') && !str_contains($portada, 'Clásicos'), 'la colección va arriba en mayúsculas y no se repite abajo');
+            $acento = libroDeEjemplo(['plantilla' => 'cartel'])->colores['acento'];
+            verdadero(str_contains($leer("$dir/cartel/contratapa.svg"), 'fill="' . $acento . '"'), 'la contratapa lleva la franja de acento');
+            // Dos anillos, y un punto en el centro si no hay emblema de tradición.
+            igual(2, substr_count($leer("$dir/ilustrada/portada.svg"), '<circle '));
+            igual(3, substr_count($leer("$dir/ilustrada-sin/portada.svg"), '<circle '));
+        });
+    },
 ];

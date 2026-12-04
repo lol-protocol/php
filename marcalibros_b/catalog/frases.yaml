@@ -5,6 +5,8 @@ nota: 'Frases breves de autores en dominio público (fallecidos antes de 1956), 
   (solo hay dos propias).'
 reparto:
   proporcion_con_frase: 0.5
+  proporcion_por_movimiento:  # menos frases en el movimiento, menos piezas con frase: cada línea sale ~5 veces, no ~15
+    oriente: 0.2
   usa_tambien:
     naturalismo:
     - realismo

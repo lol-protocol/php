@@ -7,6 +7,7 @@ namespace App\Estado;
 use App\Config;
 use App\Database;
 use App\Migrador;
+use App\Repositories\AnonimizacionRepository;
 use App\Repositories\MonedaRepository;
 use App\Respaldo\RespaldoDeLaBase;
 use DateTimeImmutable;
@@ -53,7 +54,7 @@ final class EstadoDelSistema
             return [$base];
         }
 
-        return [$base, $this->migraciones(), $this->tasas($ahora), $this->respaldo($ahora)];
+        return [$base, $this->migraciones(), $this->tasas($ahora), $this->respaldo($ahora), $this->anonimizados()];
     }
 
     /** @param list<Fila> $filas */
@@ -150,6 +151,27 @@ final class EstadoDelSistema
         }
 
         return ['tema' => 'Respaldos', 'ok' => true, 'detalle' => 'el último: ' . $descripcion];
+    }
+
+    /**
+     * Los datos originales de un cliente anonimizado se guardan 7 dias (migracion 022) y despues los borra
+     * bin/purgar_anonimizados.php (cron diario). Si hay vencidos todavia, el cron no esta corriendo y los datos
+     * personales siguen guardados aunque la pantalla ya no ofrezca deshacer.
+     *
+     * @return Fila
+     */
+    private function anonimizados(): array
+    {
+        $vencidos = (new AnonimizacionRepository())->pendientesDePurga();
+        if ($vencidos > 0) {
+            return [
+                'tema' => 'Anonimizados',
+                'ok' => false,
+                'detalle' => $vencidos . ' cliente' . ($vencidos === 1 ? '' : 's') . ' con el plazo para deshacer vencido y sus datos originales todavía guardados: el cron de php bin/purgar_anonimizados.php no está corriendo',
+            ];
+        }
+
+        return ['tema' => 'Anonimizados', 'ok' => true, 'detalle' => 'sin datos originales vencidos por purgar'];
     }
 
     /** «hace 5 min», «hace 3 h» o «hace 4 días»: lo bastante para ver si algo esta viejo. Una fecha futura es «ahora». */

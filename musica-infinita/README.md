@@ -128,7 +128,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/exportar.js` | Grabación en vivo a FLAC y exportación a FLAC, WAV o MIDI. Solo navegador. |
 | `js/app.js` | Interfaz, biblioteca y reproducción. Solo navegador. |
 | `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), las capturas y el GIF de este README. |
-| `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`) y trae un decodificador FLAC de prueba. |
+| `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba y las mutaciones con las que se dañan archivos a propósito. |
 | `eslint.config.cjs` | La configuración de ESLint (errores reales, no estilo). |
 
 Los módulos de lógica (`midi`, `teoria`, `analisis`, `ejemplos`, `generador`, `sf2`, `flac`, `dsp`, `visual-puro`, `planificador` y `sesiones`) son funciones puras. Corren igual en el navegador, cargados como `<script>`, y en Node, con `require`. El resto toca el navegador (audio, canvas, WebGL, almacenamiento).
@@ -138,6 +138,7 @@ Los módulos de lógica (`midi`, `teoria`, `analisis`, `ejemplos`, `generador`, 
 ```
 node --test 'pruebas/*.test.js'
 node pruebas/navegador.js
+node pruebas/navegador-danado.js
 node pruebas/mezcla.js
 NODE_PATH=... node pruebas/accesibilidad.js   # necesita playwright y axe-core
 ```
@@ -152,9 +153,11 @@ npm install --no-save --no-package-lock eslint@10.15.0 @eslint/js@10.0.1 && npx 
 
 La primera tanda prueba el MIDI (ida y vuelta, tempos, running status), la teoría, el análisis de los ejemplos, el generador (determinismo, continuidad, fidelidad, escala, estilos, modos, cadencias, contramelodía y compás), el lector de SoundFont (zonas, moduladores y sus curvas, LFO, envolvente de modulación, muestras enlazadas y `.sf3`), el FLAC, las recetas del sintetizador, la parte pura de las visualizaciones, el planificador, las sesiones (favoritos, historial, listas, exportar e importar, con topes y saneo), una guarda que obliga a subir la versión del compositor si una semilla fija cambia de sonido, y el rendimiento y la memoria en sesiones largas (una hora de música se genera de una vez, doce horas no acumulan memoria y el costo por cuadro no crece). Para el FLAC hay tres comprobaciones: la ida y vuelta exacta con un decodificador propio que verifica los CRC y el MD5, la lectura bit a bit con ffmpeg (si está instalado) y la afinación de las recetas. Los módulos de lógica quedan por encima del 90 % de líneas cubiertas.
 
+`pruebas/robustez.test.js` daña archivos a propósito, con un generador pseudoaleatorio de semilla fija (así un fallo se repite): 6 000 variantes de MIDI (bits cambiados, cortes, bloques duplicados, tamaños gigantes, bytes al azar), 5 000 de SoundFont, 3 000 sesiones y 3 000 ajustes de la MilkDrop, más casos hostiles escritos a mano (un compás de 127/2^192, un MIDI de 100 000 notas, JSON anidado, claves como `__proto__`). Cada una tiene que terminar rápido y dar un archivo que se pueda usar de punta a punta (leer, analizar y componer) o un `Error` con una frase clara: nunca un cuelgue, un `RangeError` crudo ni un valor imposible. `pruebas/navegador-danado.js` hace lo mismo en Chromium con lo que guarda el navegador (ajustes, listas, sesiones, MIDI y SoundFont en IndexedDB corruptos o editados a mano) y con archivos rotos cargados desde la pantalla: la aplicación arranca, la música sigue, el aviso dice qué archivo no pudo leer y la consola queda limpia.
+
 `pruebas/mezcla.js` exporta 30 s de cada estilo con dos semillas y mide, con la sonoridad de la norma BS.1770 (que se verifica contra el filtro `ebur128` de ffmpeg), que ningún estilo ni sección suene mucho más fuerte que otro (rango de 4,5 LU como máximo, entre −17 y −10 LUFS), que los picos queden por debajo de −1 dBFS y que no haya corriente continua. Tarda unos 3 minutos. `pruebas/accesibilidad.js` pasa axe-core (WCAG 2.0, 2.1 y 2.2 AA y buenas prácticas) en la bienvenida, sonando y con el panel abierto; comprueba el teclado (foco en «Empezar», que el Tab no entre detrás de la bienvenida, que llegue a los controles); mide los destellos por segundo de las seis visualizaciones con pop y chiptune (tope de 3, con un estroboscopio real como control positivo); y comprueba «menos movimiento». `pruebas/contraste.test.js` calcula el contraste de los textos en el peor caso (fondo blanco o negro detrás), con los colores de `css/estilo.css`. La segunda abre la aplicación en Chromium: arranca y suena, cada una de las seis visualizaciones deja píxeles dibujados, el color y los ajustes siguen al estilo, el panel de ajustes de la MilkDrop (elegir, editar, guardar, exportar, importar con recorte y descartes, y borrar) funciona, un favorito repone sus ajustes y canciones y suena su misma primera sección, el historial marca los cambios en vivo, una lista avanza sola entre favoritos y MIDI y al terminar reanuda la música infinita, la sesión exportada vuelve entera al importarla (sin duplicar al repetirlo), una SoundFont con vibrato y envolvente de modulación suena, una `.sf3` con Ogg Vorbis hecho por ffmpeg se decodifica y suena, las voces y las notas de la visualización tienen tope, y un FLAC exportado se verifica. Necesita el paquete `playwright`; en las sesiones en la nube ya está instalado globalmente: `NODE_PATH=$(npm root -g) node pruebas/navegador.js`.
 
-`.github/workflows/pruebas-musica-infinita.yml` corre las pruebas con cobertura, ESLint, la de Chromium, la de la mezcla y la de accesibilidad cuando cambia esta carpeta.
+`.github/workflows/pruebas-musica-infinita.yml` corre las pruebas con cobertura, ESLint, las de Chromium (la normal y la de datos dañados), la de la mezcla y la de accesibilidad cuando cambia esta carpeta.
 
 ## Límites conocidos
 

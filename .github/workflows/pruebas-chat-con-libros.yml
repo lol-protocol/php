@@ -24,9 +24,14 @@ concurrency:
 
 jobs:
   php:
-    name: "chat-con-libros: núcleo en PHP"
+    name: "chat-con-libros: núcleo en PHP ${{ matrix.php-version }}"
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    # El piso de composer.json es PHP 8.1: se prueba el piso, el 8.3 de siempre y el más nuevo.
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.1", "8.3", "8.4"]
 
     steps:
       - name: Checkout
@@ -36,14 +41,15 @@ jobs:
       # que traiga el runner (sus pruebas fallan, no se omiten, si faltan).
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.3"
+          php-version: ${{ matrix.php-version }}
           extensions: dom, mbstring, zip
           coverage: none
 
-      # Las pruebas del núcleo (normalización, sinónimos, lectura del libro, EPUB, colecciones, índice,
-      # conversador, el Quijote, la API de la página web, el modo con IA con un cliente falso, los vectores
-      # de pruebas/vectores.tsv y la evaluación de pruebas/evaluacion.tsv). No necesitan el SDK de
-      # Anthropic ni red: los EPUB los arman las propias pruebas.
+      # Las pruebas del núcleo (normalización y perfiles de los 9 idiomas, sinónimos, preguntas en otro idioma,
+      # lectura del libro, EPUB, colecciones, índice, libros largos y su paráfrasis, libros de Gutenberg,
+      # conversador, la API de la página web, el modo con IA con un cliente falso, los vectores de
+      # pruebas/vectores*.tsv y las evaluaciones). No necesitan el SDK de Anthropic ni red: los EPUB y los
+      # libros largos los arman las propias pruebas.
       - name: Pruebas
         working-directory: chat-con-libros
         run: php pruebas/ejecutar.php

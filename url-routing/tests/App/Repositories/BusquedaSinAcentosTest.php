@@ -6,7 +6,6 @@ namespace Tests\App\Repositories;
 
 use App\Repositories\Genealogy\GrupoRepository;
 use App\Repositories\Repository;
-use App\Support\Database;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\TestDatabases;

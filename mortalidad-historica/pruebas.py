@@ -14,8 +14,11 @@ from unittest import mock
 
 import comun
 import consultas
+import consultas_londres
 import descargar_fuentes
 import generar_tabla as g
+import validacion
+import validacion_base
 import leer_rda
 import modelo
 import preparar_datos as pd
@@ -46,10 +49,11 @@ class Plantilla(unittest.TestCase):
         escribir(self.datos, "londres_muertes", [("1665", "97306", "655", "verificado", "londres-owid")])
         escribir(self.datos, "inglaterra_tasas", [("1541", "39.84", "29.41", "verificado", "wrigley-schofield-owid")])
         escribir(self.datos, "esperanza_vida", [])
-        # validar() lee de comun.DATOS a través de leer_csv(DATOS / ...), que generar_tabla importó.
-        parche = mock.patch.object(g, "DATOS", self.datos)
-        parche.start()
-        self.addCleanup(parche.stop)
+        # validar() lee de comun.DATOS a través de leer_csv(DATOS / ...), que validacion_base y validacion importaron.
+        for modulo in (validacion_base, validacion):
+            parche = mock.patch.object(modulo, "DATOS", self.datos)
+            parche.start()
+            self.addCleanup(parche.stop)
 
     def errores(self):
         return g.validar()[0]
@@ -367,7 +371,7 @@ class PrepararDatosTest(unittest.TestCase):
     def test_toda_fila_construida_es_valida(self):
         e0 = {"XX": {a: 30.0 for a in range(1900, 1910)}}
         q5 = {"XX": {a: 300.0 for a in range(1900, 1910)}}
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(g, "DATOS", Path(tmp)):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(validacion_base, "DATOS", Path(tmp)):
             escribir(Path(tmp), "esperanza_vida", pd.construir(e0, q5, {}, {}))
             errores = g.Errores()
             g.validar_esperanza_vida(errores, {"XX": "América"})
@@ -987,19 +991,19 @@ class ConsultasEpidemiasYLondresTest(unittest.TestCase):
 
     def test_exceso_de_inglaterra_con_una_serie_conocida(self):
         serie = ((1, 0, 10.0), (2, 0, 10.0), (3, 0, 30.0), (4, 0, 10.0), (5, 0, 10.0))
-        with mock.patch.object(consultas, "_tasas_de_inglaterra", lambda: serie):
+        with mock.patch.object(consultas_londres, "_tasas_de_inglaterra", lambda: serie):
             self.assertEqual(consultas.exceso_de_mortalidad_inglaterra(3), 3.0)
             self.assertIsNone(consultas.exceso_de_mortalidad_inglaterra(2))  # solo 3 vecinos con dato
 
     def test_exceso_con_una_serie_conocida(self):
         # Vecinos 100, 100, 100, 100 y el año a medir con 300: la mediana es 100 y el exceso, 3.
         serie = {a: (100, 0) for a in range(1, 6)} | {6: (300, 0)}
-        with mock.patch.object(consultas, "_muertes_de_londres", lambda: serie):
+        with mock.patch.object(consultas_londres, "_muertes_de_londres", lambda: serie):
             self.assertEqual(consultas.exceso_de_muertes_londres(6), 3.0)
 
     def test_exceso_con_menos_de_cuatro_vecinos_o_sin_el_anio_es_none(self):
         serie = {1: (100, 0), 2: (100, 0), 3: (300, 0), 4: (100, 0)}
-        with mock.patch.object(consultas, "_muertes_de_londres", lambda: serie):
+        with mock.patch.object(consultas_londres, "_muertes_de_londres", lambda: serie):
             self.assertIsNone(consultas.exceso_de_muertes_londres(3))   # solo 3 vecinos
             self.assertIsNone(consultas.exceso_de_muertes_londres(99))  # el año no está
 

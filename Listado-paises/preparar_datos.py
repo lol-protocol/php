@@ -3,13 +3,13 @@
 
 Uso (desde esta carpeta; las rutas apuntan a copias locales de las fuentes, ver README.md):
 
-    python3 preparar_datos.py --co2 owid-co2-data.csv --maddison maddison-2020.csv \\
-        --hyde hyde-regiones.csv --clio clio-infra.csv --natalidad-gapminder natalidad-gapminder.csv \\
-        --fecundidad-gapminder fecundidad-gapminder.csv --idh idh-gapminder.csv \\
-        --alfabetizacion alfabetizacion-gapminder.csv --internet internet-gapminder.csv \\
-        --emigrantes emigrantes-gapminder.csv --poblacion-gapminder poblacion-gapminder.csv \\
-        --libertad libertad-gapminder.csv --democracia democracia-gapminder.csv \\
-        --corrupcion corrupcion-owid.csv \\
+    python3 preparar_datos.py --co2 owid-co2-data.csv --maddison maddison-2020.csv \
+        --hyde hyde-regiones.csv --clio clio-infra.csv --natalidad-gapminder natalidad-gapminder.csv \
+        --fecundidad-gapminder fecundidad-gapminder.csv --idh idh-gapminder.csv \
+        --alfabetizacion alfabetizacion-gapminder.csv --internet internet-gapminder.csv \
+        --emigrantes emigrantes-gapminder.csv --poblacion-gapminder poblacion-gapminder.csv \
+        --libertad libertad-gapminder.csv --democracia democracia-gapminder.csv \
+        --corrupcion corrupcion-owid.csv \
         --pib-ppa pib-ppa-gapminder.csv --pib-pc-bm pib-pc.csv --poblacion-bm population.csv
 
 Escribe:
@@ -63,232 +63,14 @@ Emigrantes: los de ANIO_EMIGRANTES (ONU, vía Gapminder), en porcentaje de la po
 Solo biblioteca estándar.
 """
 import argparse
-import json
-from pathlib import Path
-
 from comun import (ANIO_EMIGRANTES, ANIO_IDH, ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO, ANIO_PIB_PPA,
                    ANIO_POBLACION, escribir_dicts, escribir_filas, filas_csv, leer_csv)
-from historia_poblacion import ANIO_FIN, poblacion_en
-
-AQUI = Path(__file__).resolve().parent
-ANIO_MINIMO_ALFABETIZACION = 2010  # la UNESCO no publica todos los años, y casi nunca en países ricos
-ANIO_MINIMO_INTERNET = 2020
-ANIO_MINIMO_GOBERNANZA = 2019  # libertad, democracia y corrupción
-LIBERTAD = {"F": "libre", "PF": "parcial", "NF": "no libre"}  # estatus de Freedom House
-ANIO_MAXIMO_GAPMINDER = 2015  # después, la población de Gapminder es proyección
-FACTOR_NATALIDAD = 7.0  # tasa bruta por mil ~ 7 x fecundidad total, para países sin tasa
-SUDAMERICA = {"AR", "BO", "BR", "CL", "CO", "EC", "GY", "PY", "PE", "SR", "UY", "VE"}
-POBLACION_POBLAMIENTO = 100_000  # ver empieza_poblado
-# Deshabitados hasta poco antes del primer año de OWID, aunque la serie empiece en 1800 (Seychelles, 1770).
-SIN_GENTE_ANTES = {"SC"}
-EMPALME_MAXIMO = 1.5  # Clio-Infra se descarta si difiere más que esto (o su inversa) en el empalme
-REGION_HYDE = {"África": "Africa", "Asia": "Asia", "Europa": "Europe", "Oceanía": "Oceania"}
-# Las mismas regiones en co2-data, que llega hasta ANIO_POBLACION (HYDE, hasta 2015).
-# Denevan (1992), The Native Population of the Americas in 1492, 2.ª ed.: millones en 1492 por
-# región. HYDE da un total parecido (unos 60 M en 1500) pero lo reparte mal: México y Brasil
-# muy por encima, los Andes muy por debajo. Ver ajustar_america.
-DENEVAN = {
-    "Norteamérica": (3.79, {"US", "CA", "GL"}),
-    "México": (17.174, {"MX"}),
-    "Centroamérica": (5.625, {"BZ", "GT", "SV", "HN", "NI", "CR", "PA"}),
-    # El Caribe queda como en HYDE: Denevan da 3 M, que es el factor más alto (x3,6) y el más
-    # discutido (otros autores dan entre 0,5 y 1 M).
-    "Andes": (15.696, {"CO", "EC", "PE", "BO", "CL"}),
-    "Sudamérica baja": (8.619, {"BR", "VE", "GY", "SR", "PY", "UY", "AR"}),
-}
-ANIO_CONTACTO = 1500  # el punto de HYDE más cercano a 1492
-REGION_OWID = {"North and Central America": "North America"}
-# Nombres que la fuente usa distinto de co2-data.
-ALIAS = {"Czech Republic": "CZE", "Macedonia": "MKD", "Swaziland": "SWZ", "Timor": "TLS",
-         "Puerto Rico": "PRI", "Kosovo": "OWID_KOS"}
-
-
-def leer(ruta):
-    """@deprecated desde noviembre de 2026: usa comun.filas_csv, que comparten todos los scripts."""
-    return filas_csv(ruta)
-
-
-def region_hyde(fila):
-    if fila["region"] == "América":
-        return "South America" if fila["codigo"] in SUDAMERICA else "North and Central America"
-    return REGION_HYDE[fila["region"]]
-
-
-def con_cuota(anio0, pob0, region, incluir):
-    """Los puntos de la región cuyo año cumple incluir(año), por la cuota del país en anio0."""
-    anios, pobs = [a for a, _ in region], [p for _, p in region]
-    referencia = poblacion_en(anios, pobs, anio0)
-    if referencia <= 0:
-        raise SystemExit(f"La región no tiene población en {anio0}: no hay cuota con la que proyectar")
-    return [(a, pob0 / referencia * p) for a, p in region if incluir(a)]
-
-
-def empieza_poblado(historica):
-    """True si la serie de OWID (pares año, población) empieza con el poblamiento del país.
-
-    OWID (HYDE) arranca en el 10 000 a. C. salvo donde no había nadie: una serie que empieza
-    antes de 1800 con poca gente marca la llegada de los primeros pobladores.
-    """
-    if not historica:
-        return False
-    anio0, pob0 = historica[0]
-    return -10000 < anio0 < 1800 and pob0 < POBLACION_POBLAMIENTO
-
-
-def ajustar_america(series):
-    """Escala los puntos de América hasta ANIO_CONTACTO para que cada región sume lo de DENEVAN.
-
-    El factor de cada región es Denevan / suma de sus países en ANIO_CONTACTO, y se aplica igual a
-    todos los años anteriores: conserva la forma de cada serie y cambia solo su nivel. Desde el
-    punto siguiente (1600 en HYDE, ya después del derrumbe) la serie queda como estaba, y entre
-    los dos la interpolación une ambos niveles. Devuelve {region: factor}.
-    """
-    factores = {}
-    for region, (millones, codigos) in DENEVAN.items():
-        presentes = [c for c in codigos if c in series]
-        if not presentes:
-            continue
-        suma = sum(dict(series[c]).get(ANIO_CONTACTO, 0) for c in presentes)
-        if not suma:
-            raise SystemExit(f"{region}: sin población en {ANIO_CONTACTO} con la que ajustar a Denevan")
-        factor = factores[region] = millones * 1e6 / suma
-        for c in presentes:
-            series[c] = [(a, p * factor if a <= ANIO_CONTACTO else p) for a, p in series[c]]
-    return factores
-
-
-def retroproyectar(conocidos, region):
-    """Puntos anteriores al primer año conocido: región HYDE x cuota del país en ese año."""
-    anio0, pob0 = conocidos[0]
-    return con_cuota(anio0, pob0, region, lambda a: a < anio0)
-
-
-def extender(conocidos, region, hasta=ANIO_POBLACION):
-    """Puntos posteriores al último año conocido, hasta `hasta`: región x cuota del país en ese año.
-
-    Así una serie que termina antes (Jersey en 2008, Reunión en 2013) sigue la evolución de su
-    región en vez de quedar congelada en su último valor.
-    """
-    anio1, pob1 = conocidos[-1]
-    return con_cuota(anio1, pob1, region, lambda a: anio1 < a <= hasta)
-
-
-def codigo_bm(clave):
-    """Código del Banco Mundial a partir del de OWID: igual salvo Kosovo."""
-    return "XKX" if clave == "OWID_KOS" else clave
-
-
-def leer_bm(ruta):
-    """Archivo del Banco Mundial (Country Code, Year, Value) -> codigo -> {anio: valor}."""
-    datos = {}
-    for f in filas_csv(ruta):
-        if f["Value"]:
-            datos.setdefault(f["Country Code"], {})[int(f["Year"])] = float(f["Value"])
-    return datos
-
-
-def leer_gapminder(ruta, convertir=float):
-    """Archivo DDF de Gapminder (geo o country, time, valor) -> código ISO alfa-3 -> {anio: valor}."""
-    datos = {}
-    for f in filas_csv(ruta):
-        geo = f.get("geo") or f["country"]
-        (columna,) = set(f) - {"geo", "country", "time"}
-        if f[columna]:
-            datos.setdefault(geo.upper(), {})[int(f["time"])] = convertir(f[columna])
-    return datos
-
-
-def leer_owid(ruta):
-    """Archivo de un grapher de OWID (entity, code, year, valor[, owid_region]) -> código OWID -> {anio: valor}."""
-    datos = {}
-    for f in filas_csv(ruta):
-        (columna,) = set(f) - {"entity", "code", "year", "owid_region"}
-        if f[columna] and f["code"]:
-            datos.setdefault(f["code"], {})[int(f["year"])] = float(f[columna])
-    return datos
-
-
-def leer_bm_api(ruta):
-    """JSON de la API del Banco Mundial (una página con todo) -> código ISO alfa-3 -> {anio: valor}."""
-    datos = {}
-    meta, filas = json.loads(Path(ruta).read_text(encoding="utf-8"))
-    if meta.get("pages", 1) != 1:  # per_page de descargar_fuentes.py ya no alcanza: faltarían países
-        raise SystemExit(f"{Path(ruta).name} viene en {meta['pages']} páginas: sube per_page en la URL")
-    for f in filas:
-        if f["value"] is not None and f["countryiso3code"]:
-            datos.setdefault(f["countryiso3code"], {})[int(f["date"])] = float(f["value"])
-    return datos
-
-
-def natalidad_pais(tasas, fecundidad, bm=None):
-    """{anio: nacimientos por mil} de un país, hasta ANIO_FIN.
-
-    tasas son las de Gapminder; bm, las del Banco Mundial. Con tasas de Gapminder, las del Banco
-    Mundial entran solo después de ANIO_MAXIMO_GAPMINDER; sin ellas, entran todas. Los años sin
-    dato entre dos tasas se interpolan. Antes de la primera tasa, FACTOR_NATALIDAD x fecundidad.
-    Después de la última, la última escalada por la fecundidad (tasa(t) = tasa(u) x TFR(t) /
-    TFR(u)), o constante si falta la fecundidad. Sin ninguna tasa: FACTOR_NATALIDAD x fecundidad;
-    sin fecundidad tampoco, vacío.
-    """
-    desde = ANIO_MAXIMO_GAPMINDER if tasas else float("-inf")
-    tasas = {**tasas, **{a: v for a, v in (bm or {}).items() if a > desde}}
-    if not tasas:
-        return {a: FACTOR_NATALIDAD * v for a, v in fecundidad.items() if a <= ANIO_FIN}
-    primero = min(tasas)
-    serie = {a: FACTOR_NATALIDAD * v for a, v in fecundidad.items() if a < primero}
-    serie.update({a: v for a, v in tasas.items() if a <= ANIO_FIN})
-    conocidos = sorted(tasas.items())
-    for (a0, v0), (a1, v1) in zip(conocidos, conocidos[1:]):  # huecos: interpolación lineal
-        for anio in range(a0 + 1, min(a1, ANIO_FIN + 1)):
-            serie[anio] = v0 + (v1 - v0) * (anio - a0) / (a1 - a0)
-    ultimo = max(tasas)
-    for anio in range(ultimo + 1, ANIO_FIN + 1):
-        if fecundidad.get(ultimo) and fecundidad.get(anio):
-            serie[anio] = tasas[ultimo] * fecundidad[anio] / fecundidad[ultimo]
-        else:
-            serie[anio] = tasas[ultimo]
-    return serie
-
-
-def ultimo_dato(serie, minimo):
-    """(año, valor) del último año de la serie si es desde minimo; si no, None."""
-    if not serie or max(serie) < minimo:
-        return None
-    return max(serie), serie[max(serie)]
-
-
-def pib_nominal(serie):
-    """(año, PIB per cápita) del último año del rango con dato, o None."""
-    for anio in range(ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO - 1, -1):
-        if anio in serie:
-            return anio, serie[anio]
-    return None
-
-
-def empalmar(viejos, conocidos):
-    """Puntos de viejos anteriores al primer año conocido, escalados para coincidir en ese año.
-
-    El factor es población conocida / la de viejos interpolada en ese año. Si no está entre
-    1 / EMPALME_MAXIMO y EMPALME_MAXIMO, las dos fuentes no cuentan lo mismo: devuelve [].
-    """
-    anio0, pob0 = conocidos[0]
-    anteriores = [(a, p) for a, p in viejos if a < anio0]
-    if not anteriores:
-        return []
-    referencia = poblacion_en([a for a, _ in viejos], [p for _, p in viejos], anio0)
-    if referencia <= 0 or not 1 / EMPALME_MAXIMO <= pob0 / referencia <= EMPALME_MAXIMO:
-        return []
-    return [(a, p * pob0 / referencia) for a, p in anteriores]
-
-
-def formato_millones(personas):
-    """Millones con tres cifras significativas como mínimo: 1450.9, 67.50, 4.00, 0.185, 0.034.
-
-    Por debajo de un millón van tres decimales (con dos, 185 482 personas salían como 0,19: un 2 % de
-    error); con un decimal o dos por encima, el error no pasa de un 0,5 %.
-    """
-    m = personas / 1e6
-    return f"{m:.1f}" if m >= 10 else f"{m:.2f}" if m >= 1 else f"{m:.3f}"
+from preparar_constantes import ALIAS, ANIO_CONTACTO, ANIO_MAXIMO_GAPMINDER, ANIO_MINIMO_ALFABETIZACION, ANIO_MINIMO_GOBERNANZA, ANIO_MINIMO_INTERNET, AQUI, DENEVAN, LIBERTAD, REGION_HYDE, REGION_OWID, SIN_GENTE_ANTES
+from preparar_fuentes import codigo_bm, formato_millones, leer_bm, leer_bm_api, leer_gapminder, leer_owid, natalidad_pais, pib_nominal, ultimo_dato
+from preparar_serie import ajustar_america, empalmar, empieza_poblado, extender, region_hyde, retroproyectar
+from preparar_constantes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
+from preparar_serie import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
+from preparar_fuentes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
 
 
 def main(argv=None, carpeta=AQUI):

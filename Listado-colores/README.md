@@ -262,14 +262,14 @@ Quién sube la versión: el generador no puede saber si un cambio de datos merec
 - `significados-culturales.csv`: matices culturales. Columnas: `color`, `ambito`, `matiz`, `solidez`, `referencias`.
 - `categorias.csv`: categorías gramaticales de las palabras de color (ver «Categorías gramaticales»). Columnas: `idioma`, `concepto`, `forma`, `categoria`, `ocurrencia`, `ejemplo`. Filas ordenadas por idioma, concepto (los colores CSS primero, luego los del léxico) y categoría (`ADJ`, `NOUN`, `PROPN`, `VERB`).
 - `categorias.md`: las mismas categorías por idioma, con un resumen. Generado.
-- `categorias.py`: valida `categorias.csv` y genera ese informe. Lo importa `generar-tabla.py`.
+- `categorias.py`: valida `categorias.csv` y genera ese informe (repartido en `categorias_validar.py` y `categorias_informe.py`; `categorias.py` los reexporta). Lo importa `generar-tabla.py`.
 - `colisiones-revisadas.csv`: los 29 casos en que un idioma llama igual a dos colores de distinto hex (ver «Cobertura»). Columnas: `idioma`, `nombre`, `colores` (los nombres CSS separados por `|`). No entra en `exportes/manifiesto.json`: es un registro de revisión, no parte de los datos.
 - `revisiones.csv`: registro de las revisiones de hablantes nativos (ver «Revisión por hablantes nativos»). Columnas: `idioma`, `alcance`, `elemento`, `veredicto`, `revisor`, `fecha`, `nota`. Empieza vacío; las filas pueden ir en cualquier orden.
 - `revisiones.md`: cobertura de la revisión por idioma, pendientes y avisos (revisiones caducadas, correcciones sin aplicar, desacuerdos). Generado.
 - `cobertura.md`: lo que falta o es ambiguo en los datos (conceptos del léxico sin lema por idioma, idiomas sin categorías, nombres CSS repetidos con hex distinto, lemas que sirven a dos colores). Generado.
-- `cobertura.py`: calcula ese informe. Lo importa `generar-tabla.py`.
+- `cobertura.py`: calcula ese informe (repartido en `cobertura_datos.py` y `cobertura_informe.py`). Lo importa `generar-tabla.py`.
 - `visor-plantilla.html`: la página del visor, con una marca donde el generador pone los datos. Se edita a mano.
-- `revision.py`: valida `revisiones.csv`, genera el informe y el visor. Lo importa `generar-tabla.py`.
+- `revision.py`: valida `revisiones.csv`, genera el informe y el visor (repartido en `revision_datos.py`, `revision_validar.py`, `revision_informe.py` y `revision_visor.py`). Lo importa `generar-tabla.py`.
 - `referencias.csv`: fuentes. Columnas: `id`, `tipo` (`articulo`, `libro`, `web`), `cita`, `url`, `verificacion` (`resumen`, `pagina`, `existencia`). Con él se genera `referencias.md`, donde cada fuente tiene un ancla.
 - `significados-idiomas.csv`: los significados en los otros 29 idiomas. Columnas: `idioma`, `nombre_ingles`, `significado_psicologico`, `significado_mistico`. Una fila por color e idioma, ordenadas por `nombre_ingles` y, dentro de cada color, por el orden de idiomas de `generar-tabla.py`. Los pares que en `colores.csv` tienen el mismo texto en español (como `gray` y `grey`) tienen también el mismo texto traducido. El generador lo exige para todo par de colores con el mismo hex (también `aqua` y `cyan`, `fuchsia` y `magenta`): dos nombres del mismo color no pueden decir cosas distintas.
 - `por-idioma/<código>.md`: una página por idioma con el nombre, el hex, los alias, los dos significados y su base para los 148 colores, los matices culturales asociados al idioma y la tabla de su léxico básico. Generado.
@@ -279,17 +279,17 @@ Quién sube la versión: el generador no puede saber si un cambio de datos merec
 - `exportes/colores.jsonl` y `exportes/gazetteer.tsv`: exportes para PLN. Generados.
 - `exportes/spacy/<código>.jsonl`, y `exportes/lexico-ud.tsv`: patrones de spaCy y léxico de Universal Dependencies (ver «spaCy y Universal Dependencies»). Generados. Los ejemplos en CoNLL-U se construyen con `--conllu` y el visor de revisión con `--visor`; ninguno se guarda.
 - `usar_con_spacy.py`: ejemplo de uso de los patrones de spaCy (ver «spaCy y Universal Dependencies»). Solo necesita spaCy; no lo importa ningún otro módulo.
-- `exportes.py`: genera los exportes (incluidos los de spaCy y UD) y la base SQLite. Lo importa `generar-tabla.py`.
+- `exportes.py`: genera los exportes (incluidos los de spaCy y UD) y la base SQLite (repartido en `exportes_colores.py`, `exportes_nlp.py` y `exportes_sqlite.py`). Lo importa `generar-tabla.py`.
 - `normalizacion.py`: la forma normalizada de un nombre (ver «Forma normalizada»). Lo importan `exportes.py` y `ambiguedad.py`.
 - `ambiguedad.md`: informe de las formas que designan más de un color (ver «Ambigüedad»). Generado.
-- `ambiguedad.py`: calcula ese informe. Lo importa `generar-tabla.py`.
+- `ambiguedad.py`: calcula ese informe (repartido en `ambiguedad_bandas.py`, `ambiguedad_colores.py` y `ambiguedad_informe.py`). Lo importa `generar-tabla.py`.
 - `auditoria-nombres.md`: informe de los nombres sospechosos de `nombres-completos.csv` (ver «Auditoría de los nombres completos»). Generado.
-- `auditoria.py`: calcula ese informe. Lo importa `generar-tabla.py`.
+- `auditoria.py`: calcula ese informe (repartido en `auditoria_analisis.py` y `auditoria_informe.py`). Lo importa `generar-tabla.py`.
 - `CHANGELOG.md`: registro de cambios de los datos, con su versión (ver «Versión de los datos y manifiesto»). Se edita a mano.
 - `exportes/manifiesto.json`: versión, filas y sumas SHA-256 de los CSV y de los exportes. Generado.
 - `manifiesto.py`: valida `CHANGELOG.md` y arma el manifiesto. Lo importa `generar-tabla.py`.
 - `md.py`: lo que comparten los módulos que generan Markdown y validan textos de CSV (`celda`, que escapa `|` y saltos de línea, y `texto_valido`). Lo importan `ambiguedad.py`, `auditoria.py`, `categorias.py`, `revision.py` y `generar-tabla.py`.
-- `constantes.py`, `validadores.py`, `cercania.py` y `paginas.py`: lo que `generar-tabla.py` reúne y re-exporta (las pruebas lo leen como `gt.IDIOMAS`, `gt.validar_lexico`…): los idiomas, columnas y vocabularios cerrados; las reglas de validación de cada CSV; el color CSS más cercano de cada nombre; y las páginas Markdown (tabla del README, páginas por idioma e índice). Las rutas de los archivos y `main()` siguen en `generar-tabla.py`.
+- `constantes.py`, `validadores.py`, `cercania.py` y `paginas.py`: lo que `generar-tabla.py` reúne y re-exporta (las pruebas lo leen como `gt.IDIOMAS`, `gt.validar_lexico`…): los idiomas, columnas y vocabularios cerrados; las reglas de validación de cada CSV; el color CSS más cercano de cada nombre; y las páginas Markdown (tabla del README, páginas por idioma e índice). `validadores.py` y `paginas.py` son fachadas: el código está en `validadores_tablas.py`, `validadores_fuentes.py`, `validadores_lexico.py` y `validadores_alias.py`, y en `paginas_tablas.py` y `paginas_idioma.py`. Las rutas de los archivos y `main()` siguen en `generar-tabla.py`.
 - `generar-tabla.py`: valida todos los CSV y genera la tabla de este README, `colores-por-idioma.md`, `por-idioma/`, `referencias.md`, `categorias.md`, `revisiones.md` y `exportes/`; con `--sqlite`, `--conllu` o `--visor` construye a petición una base SQLite, los ejemplos en CoNLL-U o el visor de revisión.
 - `pruebas/`: pruebas del generador (`unittest`, solo biblioteca estándar), un módulo `test_*.py` por tema y `apoyo.py` con lo que comparten. Se corren con `python3 -m unittest pruebas`. Ver «Pruebas» en «Uso».
 - `LICENCIA-meodai-color-names.txt`: licencia MIT de la fuente de la lista completa.

@@ -43,7 +43,7 @@ test('el semáforo distingue ropa propia del pueblo de ropa genérica de la regi
   const corea = coberturaDePais('KR', mapa);
   assert.ok(corea.propios.mujeres > 0 && corea.propios.hombres > 0);
   assert.equal(corea.estado, 'verde');
-  const noruega = coberturaDePais('LU', mapa); // Luxemburgo: solo «Europa» genérica
+  const noruega = coberturaDePais('MV', mapa); // Maldivas: solo «Europa» genérica
   assert.deepEqual(noruega.propios, { mujeres: 0, hombres: 0 });
   assert.ok(noruega.genericos.mujeres > 0 && noruega.genericos.hombres > 0);
   assert.equal(noruega.estado, 'amarillo');
@@ -63,7 +63,7 @@ test('las décadas cubiertas se miden con la ropa propia, de mujer y de hombre a
 
 test('el informe ordena por prioridad, excluye los países excluidos y filtra por estado', () => {
   const paises = [
-    { codigo: 'LU', pais: 'Luxemburgo', prioridad: 25, excluido: false },
+    { codigo: 'MV', pais: 'Maldivas', prioridad: 25, excluido: false },
     { codigo: 'KR', pais: 'Corea del Sur', prioridad: 25, excluido: false },
     { codigo: 'FI', pais: 'Finlandia', prioridad: 20, excluido: false },
     { codigo: 'AF', pais: 'Afganistán', prioridad: 99, excluido: true },
@@ -71,10 +71,10 @@ test('el informe ordena por prioridad, excluye los países excluidos y filtra po
   const md = informeDeCobertura(paises, mapa);
   assert.match(md, /3 países no excluidos/);
   assert.ok(!md.includes('Afganistán'));
-  assert.ok(md.indexOf('Corea del Sur') < md.indexOf('Luxemburgo') && md.indexOf('Luxemburgo') < md.indexOf('Finlandia'));
+  assert.ok(md.indexOf('Corea del Sur') < md.indexOf('Maldivas') && md.indexOf('Maldivas') < md.indexOf('Finlandia'));
   assert.match(informeDeCobertura(paises, mapa, { todos: true }), /Afganistán \(excluido\)/);
   const rojos = informeDeCobertura(paises, mapa, { estado: 'amarillo' });
-  assert.ok(rojos.includes('Luxemburgo') && !rojos.includes('Corea del Sur'));
+  assert.ok(rojos.includes('Maldivas') && !rojos.includes('Corea del Sur'));
 });
 
 test('bin/cobertura.js imprime el informe y falla con un mensaje claro si algo está mal', { skip: !hayCsv && 'no está Listado-paises/' }, () => {
@@ -87,4 +87,11 @@ test('bin/cobertura.js imprime el informe y falla con un mensaje claro si algo e
   const sinCsv = spawnSync('node', [join(RAIZ, 'bin', 'cobertura.js'), '--csv', '/no/existe.csv'], { encoding: 'utf8' });
   assert.equal(sinCsv.status, 2);
   assert.match(sinCsv.stderr, /No se pudo leer/);
+});
+
+test('la cobertura no retrocede: estos países tienen ropa propia de mujer y de hombre en casi todas las décadas de 1700 a 1950', () => {
+  for (const codigo of ['US', 'DE', 'AT', 'CH', 'CW', 'JM', 'BS', 'BB', 'EE', 'LV', 'LT', 'PL', 'GR', 'NL', 'BE', 'DK', 'NO', 'SE', 'FI', 'IE', 'GB', 'CA', 'ES', 'FR', 'IT', 'KR', 'JP', 'ZA', 'CL', 'MX', 'AR']) {
+    const c = coberturaDePais(codigo, mapa);
+    assert.equal(c.estado, 'verde', `${codigo}: ${c.estado} (${Math.round(c.decadas * 100)} % de las décadas, ropa propia ${c.propios.mujeres}/${c.propios.hombres})`);
+  }
 });

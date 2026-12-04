@@ -13,7 +13,7 @@ final class Numeros
      */
     public static function decimal(string $valor, bool $conSigno = false): ?float
     {
-        if (preg_match($conSigno ? '/^-?\d+(?:[.,]\d+)?$/' : '/^\d+(?:[.,]\d+)?$/', $valor) !== 1) {
+        if (preg_match($conSigno ? '/^-?\d+(?:[.,]\d+)?$/D' : '/^\d+(?:[.,]\d+)?$/D', $valor) !== 1) {
             return null;
         }
 

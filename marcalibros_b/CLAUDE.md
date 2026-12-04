@@ -10,4 +10,5 @@ Lee `PLAN.md` antes de empezar: contiene las decisiones tomadas, el estado del p
 - Tras cambiar plantillas a propósito: `python tests/test_generador.py --actualizar` y revisa las hojas de `catalog/revision/`.
 - Pruebas rápidas (segundos, sin generar el catálogo): `python -m pytest -q -m "not lento"`. Las marcadas `lento` generan las 2000 piezas o usan Chromium; la CI corre todo.
 - `editor/index.html` copia datos del generador (paletas, franja, límites): tras tocarlos, `python generator/editor_datos.py` (y `--comprobar` para verificarlo, como hace una prueba).
-- Solo los módulos de `MODULOS_DE_RENDER` (build.py) invalidan la caché del catálogo: editor, modelo, marca, revisión y Gutenberg pueden cambiar sin rehacer las 2000 piezas.
+- Solo los módulos de `MODULOS_DE_RENDER` (generator/construccion/claves.py) invalidan la caché del catálogo: editor, modelo, marca, revisión y Gutenberg pueden cambiar sin rehacer las 2000 piezas.
+- Archivos de unas 30 a 100 líneas, en `generator/` y en `tests/`: al añadir código, cabe en el archivo de su tema o se crea uno nuevo (mapa en «Modularización» de `PLAN.md`). Las pruebas parchean `construccion.ajustes`, `editor.subidas` y `datos_editor.miniaturas`, no copias de sus constantes.

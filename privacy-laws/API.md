@@ -1,6 +1,6 @@
 # Privacy Laws API
 
-Read-only HTTP API in [`api.php`](api.php). It serves the generated files in `countries/`; there is no database involved.
+Read-only HTTP API in [`api.php`](api.php), which loads its pieces from the [`api/`](api) folder next to it (deploy both). It serves the generated files in `countries/`; there is no database involved.
 
 ```
 GET /privacy-laws/api.php?action=<action>[&tld=<country>][&slug=<text>]

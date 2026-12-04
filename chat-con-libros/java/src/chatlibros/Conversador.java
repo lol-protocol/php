@@ -4,23 +4,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-/** Port de src/Conversador.php: responde citando pasajes del libro, sin generar texto nuevo. */
+/**
+ * Port de src/Conversador.php: responde citando pasajes del libro, sin generar texto nuevo, en el idioma del libro.
+ * La búsqueda para libros largos (ventanas, título del capítulo, dos pasos) y la paráfrasis son solo de PHP.
+ */
 public final class Conversador {
     /** Puntaje coseno mínimo para citar un pasaje. */
     public static final double UMBRAL = 0.10;
     /** Cuántos pasajes se citan como mucho. */
     public static final int MAX_CITAS = 2;
-
-    private static final Pattern SALUDO = Pattern.compile("^(hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hey)\\b");
-    private static final Pattern AYUDA = Pattern.compile("\\b(ayuda|que puedo preguntar)\\b");
-    private static final Pattern AUTOR = Pattern.compile("^(quien|quienes)\\b.*\\b(escribio|escrito|autor|autora)\\b");
-    private static final Pattern TITULO = Pattern.compile("\\b(como se llama|titulo del libro|nombre del libro)\\b");
-    private static final Pattern RESUMEN = Pattern.compile("^(de que (trata|va|se trata)|resumen|resumeme)\\b");
-    private static final Pattern RESUMEN_EN_FRASE = Pattern.compile("\\bde que (trata|va) el libro\\b");
-    private static final Pattern SIGNOS_DE_APERTURA = Pattern.compile("^[¿¡\\s]+");
 
     /** Un pasaje citado: capítulo, texto y puntaje coseno. */
     public record Cita(String capitulo, String texto, double puntaje) {
@@ -30,6 +24,7 @@ public final class Conversador {
     private final Sinonimos sinonimos;
     private final Indice indice;
     private final List<String> temas;
+    private final Idioma idioma;
 
     public Conversador(Libro libro) {
         this(libro, null);
@@ -38,13 +33,20 @@ public final class Conversador {
     public Conversador(Libro libro, Sinonimos sinonimos) {
         this.libro = libro;
         this.sinonimos = sinonimos;
+        this.idioma = Idioma.cargar(libro.idioma());
         List<List<String>> terminosPorPasaje = new ArrayList<>();
         Map<String, Integer> cuenta = new HashMap<>();
+        Map<String, Map<String, Integer>> escritas = new HashMap<>();
         for (Pasaje pasaje : libro.pasajes()) {
-            terminosPorPasaje.add(Normaliza.terminos(pasaje.texto()));
+            terminosPorPasaje.add(idioma.terminos(pasaje.texto()));
             // Para mostrar los temas se cuenta la palabra tal como está escrita, no su raíz.
-            for (String palabra : Normaliza.palabras(pasaje.texto())) {
-                cuenta.merge(palabra, 1, Integer::sum);
+            for (String[] forma : idioma.formas(pasaje.texto())) {
+                // En chino y japonés, los pares de caracteres (los de uno solo no dicen nada).
+                if (idioma.escritura().equals("cjk") && forma[0].codePointCount(0, forma[0].length()) < 2) {
+                    continue;
+                }
+                cuenta.merge(forma[0], 1, Integer::sum);
+                escritas.computeIfAbsent(forma[0], k -> new HashMap<>()).merge(forma[1], 1, Integer::sum);
             }
         }
         this.indice = new Indice(terminosPorPasaje);
@@ -55,7 +57,13 @@ public final class Conversador {
                     return porVeces != 0 ? porVeces : a.getKey().compareTo(b.getKey());
                 })
                 .limit(5)
-                .map(Map.Entry::getKey)
+                .map(e -> escritas.get(e.getKey()).entrySet().stream()
+                        // Se muestra la forma escrita más usada (a igual uso, la primera por orden alfabético).
+                        .min((x, y) -> {
+                            int porUso = Integer.compare(y.getValue(), x.getValue());
+                            return porUso != 0 ? porUso : x.getKey().compareTo(y.getKey());
+                        })
+                        .get().getKey())
                 .collect(Collectors.toList());
     }
 
@@ -70,35 +78,59 @@ public final class Conversador {
 
     /**
      * La respuesta si la pregunta es de las que se contestan con reglas (vacía, saludo, ayuda,
-     * autor, título o resumen); null si hay que buscar en el contenido del libro.
+     * autor, título o resumen), en el idioma del libro; null si hay que buscar en el contenido.
      */
     public String intencion(String pregunta) {
-        String p = SIGNOS_DE_APERTURA.matcher(Normaliza.texto(pregunta.trim())).replaceFirst("");
-        String titulo = libro.titulo();
-        String autor = libro.autor();
-
-        if (p.isEmpty()) {
-            return "Escribe una pregunta sobre el libro.";
+        if (pregunta.trim().isEmpty()) {
+            return idioma.mensaje("vacia");
         }
-        if (SALUDO.matcher(p).find()) {
-            return "Hola. Soy el asistente de «" + titulo + "», de " + autor + ". Pregúntame algo del libro: "
-                    + "te respondo citando sus pasajes.";
+        if (pregunta.trim().toLowerCase(java.util.Locale.ROOT).matches("/(original|moderno)")) {
+            // La paráfrasis y sus estilos son de PHP (libros largos en español); aquí nunca están.
+            return idioma.mensaje("estilo.no-disponible");
         }
-        if (AYUDA.matcher(p).find()) {
-            return "Puedo responder citando pasajes del libro. Pregunta por un tema, un personaje "
-                    + "o un objeto (por ejemplo, «¿qué pasa con el reloj?»), o pide «un resumen», "
-                    + "«quién lo escribió» o «cómo se llama». Si el libro no habla de algo, te lo digo.";
-        }
-        if (AUTOR.matcher(p).find()) {
-            return "«" + titulo + "» lo escribió " + autor + ".";
-        }
-        if (TITULO.matcher(p).find()) {
-            return "El libro se llama «" + titulo + "».";
-        }
-        if (RESUMEN.matcher(p).find() || RESUMEN_EN_FRASE.matcher(p).find()) {
-            return resumen();
+        // Se entiende en el idioma del libro; si no, en el de la pregunta y, si no, en cualquiera de los 9
+        // («hola» a un libro en inglés es un saludo) y se responde en el idioma en que se entendió.
+        for (Idioma i : idiomasParaEntender(pregunta)) {
+            String clave = i.intencion(pregunta);
+            if (clave != null) {
+                return contestar(i, clave);
+            }
         }
         return null;
+    }
+
+    /** La respuesta de una pregunta de reglas («saludo», «autor»…), en el idioma i. */
+    private String contestar(Idioma i, String clave) {
+        String[] datos = {"titulo", libro.titulo(), "autor", libro.autor()};
+        return switch (clave) {
+            case "saludo" -> i.mensaje("saludo", datos);
+            case "ayuda" -> i.mensaje("ayuda", datos);
+            case "autor" -> i.mensaje("autor", datos);
+            case "titulo" -> i.mensaje("titulo", datos);
+            default -> resumen(i);
+        };
+    }
+
+    /** El idioma del libro, el de la pregunta (si se reconoce y es otro) y los demás, en ese orden. */
+    private List<Idioma> idiomasParaEntender(String pregunta) {
+        List<Idioma> orden = new ArrayList<>();
+        orden.add(idioma);
+        Idioma de = idiomaDeLaPregunta(pregunta);
+        if (!de.codigo().equals(idioma.codigo())) {
+            orden.add(de);
+        }
+        for (Idioma i : Idioma.todos()) {
+            if (orden.stream().noneMatch(o -> o.codigo().equals(i.codigo()))) {
+                orden.add(i);
+            }
+        }
+        return orden;
+    }
+
+    /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */
+    private Idioma idiomaDeLaPregunta(String pregunta) {
+        Idioma detectado = Idioma.detectar(pregunta, idioma);
+        return detectado.codigo().equals(Idioma.GENERICO) ? idioma : detectado;
     }
 
     /**
@@ -106,10 +138,7 @@ public final class Conversador {
      * parecido al menos, y solo los que pasan el umbral.
      */
     public List<Cita> pasajesPara(String pregunta, int max) {
-        List<String> terminos = Normaliza.terminos(pregunta);
-        if (sinonimos != null) {
-            terminos = sinonimos.expandir(terminos);
-        }
+        List<String> terminos = terminosParaBuscar(pregunta);
         List<Cita> citas = new ArrayList<>();
         for (Indice.Resultado r : indice.buscar(terminos, max)) {
             if (r.puntaje() < UMBRAL) {
@@ -121,26 +150,52 @@ public final class Conversador {
         return citas;
     }
 
-    /** El mensaje de «no encuentro eso». */
-    public String noEncuentro() {
-        return "No encuentro eso en «" + libro.titulo() + "». Prueba con otras palabras "
-                + "o pregunta por algún tema del libro.";
+    /**
+     * Los términos con que se busca una pregunta: los suyos en el idioma del libro, los que el diccionario de equivalencias
+     * da si está en otro idioma, y los sinónimos de unos y otros.
+     */
+    public List<String> terminosParaBuscar(String pregunta) {
+        List<String> terminos = new ArrayList<>(idioma.terminos(pregunta));
+        for (Idioma de : Idioma.candidatas(pregunta, idioma)) {
+            for (String t : Equivalencias.estandar().traducir(de.terminos(pregunta), de.codigo(), idioma.codigo())) {
+                if (!terminos.contains(t)) {
+                    terminos.add(t);
+                }
+            }
+        }
+        return sinonimos != null ? sinonimos.expandir(terminos) : terminos;
     }
 
-    private String resumen() {
-        String temas = this.temas.isEmpty() ? "nada que destacar" : String.join(", ", this.temas);
+    /** Cuántos términos de búsqueda tiene una pregunta. */
+    public int cantidadDeTerminos(String pregunta) {
+        return idioma.terminos(pregunta).size();
+    }
+
+    /** El mensaje de «no encuentro eso», en el idioma de la pregunta (o del libro, si no se dice la pregunta). */
+    public String noEncuentro() {
+        return noEncuentro("");
+    }
+
+    public String noEncuentro(String pregunta) {
+        Idioma i = pregunta.isEmpty() ? idioma : idiomaDeLaPregunta(pregunta);
+        return i.mensaje("no-encuentro", "titulo", libro.titulo());
+    }
+
+    private String resumen(Idioma idioma) {
+        String separador = idioma.mensaje("separador") + (idioma.escritura().equals("cjk") ? "" : " ");
+        String temas = this.temas.isEmpty() ? idioma.mensaje("resumen.sin-temas") : String.join(separador, this.temas);
         String primero = libro.pasajes().isEmpty() ? "" : libro.pasajes().get(0).texto();
-        String inicio = primero.isEmpty() ? "" : " Empieza así: «" + extracto(primero, 300) + "»";
-        return "«" + libro.titulo() + "», de " + libro.autor() + ", trata sobre: " + temas + "." + inicio;
+        String inicio = primero.isEmpty() ? "" : idioma.mensaje("resumen.inicio", "texto", extracto(primero, 300));
+        return idioma.mensaje("resumen", "titulo", libro.titulo(), "autor", libro.autor(), "temas", temas, "inicio", inicio);
     }
 
     private String citar(String pregunta) {
         List<Cita> citas = pasajesPara(pregunta, MAX_CITAS);
         if (citas.isEmpty()) {
-            return noEncuentro();
+            return noEncuentro(pregunta);
         }
         List<String> lineas = new ArrayList<>();
-        lineas.add("Esto dice el libro:");
+        lineas.add(idiomaDeLaPregunta(pregunta).mensaje("cita.cabecera"));
         for (Cita cita : citas) {
             lineas.add("— [" + cita.capitulo() + "] «" + extracto(cita.texto(), 350) + "»");
         }

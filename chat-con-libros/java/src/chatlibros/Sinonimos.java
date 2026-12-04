@@ -17,22 +17,46 @@ import java.util.Set;
  */
 public final class Sinonimos {
     private final Map<String, List<String>> companeros = new HashMap<>();
+    private final Idioma idioma;
+
+    /** El idioma de las palabras de los grupos y de la pregunta; sin decirlo, español. */
+    public Sinonimos(Idioma idioma) {
+        this.idioma = idioma != null ? idioma : Idioma.cargar("es");
+    }
 
     public static Sinonimos desdeTexto(String texto) {
-        Sinonimos sinonimos = new Sinonimos();
+        return desdeTexto(texto, null);
+    }
+
+    public static Sinonimos desdeTexto(String texto, Idioma idioma) {
+        Sinonimos sinonimos = new Sinonimos(idioma);
         sinonimos.agregarTexto(texto);
         return sinonimos;
     }
 
     /** Los archivos que no existan se saltan. */
     public static Sinonimos desdeArchivos(Path... rutas) throws IOException {
-        Sinonimos sinonimos = new Sinonimos();
+        return desdeArchivos(null, rutas);
+    }
+
+    public static Sinonimos desdeArchivos(Idioma idioma, Path... rutas) throws IOException {
+        Sinonimos sinonimos = new Sinonimos(idioma);
         for (Path ruta : rutas) {
             if (Files.isRegularFile(ruta)) {
                 sinonimos.agregarTexto(Normaliza.aUtf8(Files.readAllBytes(ruta)));
             }
         }
         return sinonimos;
+    }
+
+    /**
+     * Los sinónimos de un libro: los de su idioma (datos/sinonimos/&lt;código&gt;.tsv, si hay) y los del libro
+     * (&lt;libro&gt;.sinonimos.tsv junto al .txt, si hay).
+     */
+    public static Sinonimos paraLibro(Libro libro, Path rutaLibro) throws IOException {
+        return desdeArchivos(Idioma.cargar(libro.idioma()),
+                Datos.carpeta().resolve("sinonimos").resolve(libro.idioma() + ".tsv"),
+                Path.of(rutaLibro.toString().replaceFirst("(?i)\\.txt$", "") + ".sinonimos.tsv"));
     }
 
     public void agregarTexto(String texto) {
@@ -43,7 +67,7 @@ public final class Sinonimos {
             }
             List<String> grupo = new ArrayList<>();
             for (String palabra : linea.split(",", -1)) {
-                for (String t : Normaliza.terminos(palabra)) {
+                for (String t : idioma.terminos(palabra)) {
                     if (!grupo.contains(t)) {
                         grupo.add(t);
                     }
