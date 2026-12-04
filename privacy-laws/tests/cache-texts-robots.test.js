@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { startPhpServer } from "./helpers/php-server.js";
+import { startPhpServer } from "../../leyes-comunes/tests/helpers/php-server.js";
 import { fixtures, index, pageDir, php, server, skip } from "./helpers/cache-texts-env.js";
 
 test("robots.txt is honoured: our group wins over *, longest rule wins, every redirect hop is checked", { skip }, async () => {

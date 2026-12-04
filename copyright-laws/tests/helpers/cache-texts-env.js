@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { hasPhp, startPhpServer } from "./php-server.js";
+import { hasPhp, startPhpServer } from "../../../leyes-comunes/tests/helpers/php-server.js";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const fixtures = join(root, "tests", "fixtures");

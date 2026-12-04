@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { hasPhp, startPhpServer } from "./php-server.js";
+import { hasPhp, startPhpServer } from "../../../leyes-comunes/tests/helpers/php-server.js";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const skip = hasPhp ? false : "php is not installed";

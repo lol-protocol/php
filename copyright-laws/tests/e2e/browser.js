@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { hasPhp, startPhpServer } from "../helpers/php-server.js";
+import { hasPhp, startPhpServer } from "../../../leyes-comunes/tests/helpers/php-server.js";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const require = createRequire(import.meta.url);

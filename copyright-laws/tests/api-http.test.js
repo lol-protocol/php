@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { startPhpServer } from "./helpers/php-server.js";
+import { startPhpServer } from "../../leyes-comunes/tests/helpers/php-server.js";
 import { get, real, root, sandbox, skip } from "./helpers/api-env.js";
 
 test("large responses are gzip-compressed", { skip }, async () => {
