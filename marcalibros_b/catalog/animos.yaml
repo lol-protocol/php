@@ -1,4 +1,4 @@
-# Ánimo de una obra -> paletas que lo expresan (ver PALETAS en generator/plantillas.py).
+# Ánimo de una obra -> paletas que lo expresan (ver generator/plantillas/paletas/).
 # El generador rota la lista según la obra y elige la primera paleta que ese autor
 # no haya usado ya con la misma escena.
 version: "0.4"

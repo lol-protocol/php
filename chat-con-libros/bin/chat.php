@@ -22,6 +22,7 @@ use ChatLibros\Biblioteca;
 use ChatLibros\Conversador;
 use ChatLibros\Dialogo;
 use ChatLibros\GeneradorClaude;
+use ChatLibros\Idioma;
 use ChatLibros\Parafrasea;
 
 function uso(): string
@@ -103,16 +104,18 @@ $conversador = new Conversador($libro, $sinonimos, null, Biblioteca::modernizado
 $conversador->conEstilo($estilo);
 $dialogo = new Dialogo($conversador, $usarIa ? new GeneradorClaude() : null);
 
-echo "«{$libro->titulo}», {$libro->autor} — "
-    . ($libro->obras !== [] ? count($libro->obras) . ' libros, ' : '') . count($libro->pasajes) . " pasajes ({$libro->idioma}).\n";
+// Los textos de arranque van en el idioma del libro.
+$idiomaLibro = Idioma::cargar($libro->idioma);
+$datosCabecera = ['titulo' => $libro->titulo, 'autor' => $libro->autor, 'libros' => (string) count($libro->obras),
+    'n' => (string) count($libro->pasajes), 'idioma' => $libro->idioma];
+echo $idiomaLibro->mensaje($libro->obras !== [] ? 'cli.cabecera-coleccion' : 'cli.cabecera', $datosCabecera), "\n";
 if ($usarIa) {
-    echo 'Modo con IA: a la API de Anthropic se envían tu pregunta, los últimos turnos y los pasajes encontrados, '
-        . "no el libro entero.\n";
+    echo $idiomaLibro->mensaje('cli.ia'), "\n";
 }
 if ($conversador->tieneEstilos()) {
-    echo "Estilo {$conversador->estilo()}: /original muestra el texto tal como está en el libro y /moderno lo cuenta en lenguaje actual.\n";
+    echo $idiomaLibro->mensaje('cli.estilo', ['estilo' => $conversador->estilo()]), "\n";
 }
-echo "Escribe tu pregunta (o «salir»).\n";
+echo $idiomaLibro->mensaje('cli.escribe'), "\n";
 
 $historial = [];
 while (true) {

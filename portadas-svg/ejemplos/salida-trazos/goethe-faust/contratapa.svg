@@ -57,6 +57,7 @@
 <path id="ga99" d="M299 12Q225 12 169 -23Q113 -59 82 -122Q51 -186 51 -270Q51 -355 82 -419Q113 -482 169 -518Q225 -553 299 -553Q339 -553 374 -542Q409 -532 438 -513Q467 -494 488 -466Q509 -438 521 -402L436 -378Q430 -399 418 -417Q406 -434 388 -447Q371 -460 349 -467Q326 -474 299 -474Q245 -474 209 -446Q174 -417 157 -371Q140 -324 140 -270Q140 -216 157 -170Q174 -124 209 -95Q245 -67 299 -67Q327 -67 350 -74Q373 -82 390 -95Q408 -108 420 -127Q433 -146 438 -167L522 -144Q512 -107 490 -78Q469 -50 440 -30Q411 -9 375 1Q339 12 299 12Z"/>
 </defs>
 <rect x="0" y="0" width="138" height="216" fill="#261a17"/>
+<rect x="0" y="0" width="138" height="12" fill="#d38069"/>
 <polyline points="19,22.5 55,22.5" fill="none" stroke="#d38069" stroke-width="0.23" stroke-linejoin="miter" stroke-linecap="square"/>
 <polygon points="29.4,22.5 28,23.9 26.6,22.5 28,21.1" fill="none" stroke="#d38069" stroke-width="0.23" stroke-linejoin="miter" stroke-linecap="square"/>
 <polygon points="47.4,22.5 46,23.9 44.6,22.5 46,21.1" fill="none" stroke="#d38069" stroke-width="0.23" stroke-linejoin="miter" stroke-linecap="square"/>

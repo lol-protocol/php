@@ -27,5 +27,6 @@ Requiere Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`): el QA ras
 ## Convenciones
 
 - Cada marcalibro sale en un solo formato: la variante 01 de cada autor es JPG (paisaje con grano, calidad 85, sin metadatos); el resto, SVG.
-- Los colores se definen una sola vez, en `generator/plantillas.py` y en los módulos `movimientos.py` y `movimientos4.py` (que `plantillas.py` mezcla en `PALETAS`), y se reutilizan en SVG y en raster.
+- Los colores se definen una sola vez, en `generator/plantillas/paletas/` (el paquete `plantillas/` reparte el dibujo en archivos pequeños: `paletas/`, `motivos/` y `adornos/`, uno por tema o movimiento), y se reutilizan en SVG y en raster.
+- Archivos pequeños: de unas 30 a 100 líneas (los paquetes `plantillas/`, `construccion/`, `qa/`, `texto/`…; el mapa está en «Modularización» de `PLAN.md`).
 - Estado, decisiones y pendientes: `PLAN.md`.
