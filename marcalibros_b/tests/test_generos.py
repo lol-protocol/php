@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-RAIZ = Path(__file__).resolve().parent.parent
+from rutas import RAIZ  # noqa: E402, F401
 sys.path.insert(0, str(RAIZ / "generator"))
 
 import modelo  # noqa: E402

@@ -9,10 +9,10 @@ import moderacion as mod
 import pytest
 
 
-RAIZ = Path(__file__).resolve().parent.parent
+from rutas import RAIZ, CATALOGO, cargar_json  # noqa: E402, F401
 
 
-MANIFIESTO = json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))
+MANIFIESTO = cargar_json(CATALOGO / "manifest.json")
 
 
 PIEZAS = {e["id"] for e in MANIFIESTO["entradas"]}

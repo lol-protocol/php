@@ -3,9 +3,8 @@ import json
 
 from construccion.frases import cargar_frases, elegir_frase
 
-from apoyo_generador import CONFIG, RAIZ
-
-
+from apoyo_generador import CONFIG
+from rutas import CATALOGO, cargar_json  # noqa: E402, F401
 def test_frases_en_dominio_publico_y_dibujables():
     import texto
     from qa import validar_frases
@@ -45,7 +44,7 @@ def test_realismo_magico_solo_lleva_frases_originales():
 
 
 def test_las_piezas_con_frase_la_llevan_dibujada():
-    manifiesto = json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))
+    manifiesto = cargar_json(CATALOGO / "manifest.json")
     con = [e for e in manifiesto["entradas"] if e.get("frase")]
     assert 0.4 < len(con) / len(manifiesto["entradas"]) < 0.6  # alrededor de la mitad de las piezas
     for e in con[:25]:
@@ -56,7 +55,7 @@ def test_las_piezas_con_frase_la_llevan_dibujada():
 
 def test_frases_originales_van_sin_firma_y_las_demas_firmadas():
     import texto
-    manifiesto = json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))
+    manifiesto = cargar_json(CATALOGO / "manifest.json")
     for e in manifiesto["entradas"]:
         if e.get("frase"):
             assert e["frase"]["firmada"] == (e["movimiento"] not in ("realismo-magico", "surrealismo")), e["id"]  # solo estos llevan frases originales
