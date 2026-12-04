@@ -69,7 +69,7 @@ foreach ($sources as $source => $file) {
     }
 }
 foreach ($topics['patterns'] ?? [] as $pattern) {
-    fputcsv($out, ['patrón', $pattern['label'] ?? '', $pattern['pattern'], 'patterns', $pattern['riskType'], $pattern['severity'], '', '', '', '', '']);
+    fputcsv($out, ['patrón', $pattern['label'] ?? '', $pattern['pattern'], 'patterns', $pattern['riskType'], $pattern['severity'], ($pattern['enabled'] ?? true) === false ? 'desactivado' : '', '', '', '', '']);
 }
 foreach (['everyday' => 'no se busca en el chat', 'legit' => 'no se lee sin letras repetidas'] as $key => $meaning) {
     foreach ($topics[$key] ?? [] as $word) {
