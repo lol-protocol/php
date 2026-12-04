@@ -155,7 +155,9 @@ try {
         $entregas = new EntregaRepository($db);
         if ($revocar) {
             $n = $entregas->revocar((int)$id);
-            echo $n === 0 ? "La persona {$id} no tenía entregas vigentes.\n" : "Se terminaron {$n} entrega" . ($n === 1 ? '' : 's') . " vigente" . ($n === 1 ? '' : 's') . " de la persona {$id}.\n";
+            echo $n === 0
+                ? "La persona {$id} no tenía entregas vigentes.\n"
+                : ($n === 1 ? 'Se terminó 1 entrega vigente' : "Se terminaron {$n} entregas vigentes") . " de la persona {$id}.\n";
             exit(0);
         }
         $e = $entregas->crear((int)$id, $dias ?? EntregaRepository::VIGENCIA_DIAS);
