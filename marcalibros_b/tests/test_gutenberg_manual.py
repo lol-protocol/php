@@ -9,7 +9,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "generator"))
 import gutenberg_manual as gm  # noqa: E402
 
-RAIZ = Path(__file__).resolve().parent.parent
+from rutas import RAIZ  # noqa: E402, F401
 CONFIG = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
 
 

@@ -4,7 +4,7 @@ import shutil
 import sys
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
+from rutas import RAIZ  # noqa: E402, F401
 sys.path.insert(0, str(RAIZ / "generator"))
 
 from construccion import ajustes  # noqa: E402

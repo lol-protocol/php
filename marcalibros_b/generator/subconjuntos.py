@@ -13,12 +13,11 @@ import argparse
 import sys
 from pathlib import Path
 
-import yaml
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otBase
+from rutas import CATALOGO, cargar_yaml
 
-RAIZ = Path(__file__).resolve().parent.parent
 BASICOS = " ,.;:!?-—()«»“”‘’、。，．；：！？「」『』（）·"
 
 
@@ -51,8 +50,8 @@ def main(argv=None):
     ap.add_argument("--origen", required=True, type=Path)
     ap.add_argument("--comprobar", action="store_true", help="solo verifica que cada subconjunto cubre sus caracteres")
     a = ap.parse_args(argv)
-    esc = yaml.safe_load((RAIZ / "catalog" / "escrituras.yaml").read_text(encoding="utf-8"))
-    frases = yaml.safe_load((RAIZ / "catalog" / "frases.yaml").read_text(encoding="utf-8"))
+    esc = cargar_yaml(CATALOGO / "escrituras.yaml")
+    frases = cargar_yaml(CATALOGO / "frases.yaml")
     carpeta = Path(__file__).with_name("fuentes")
     mal = 0
     for clave, datos in esc["fuentes"].items():

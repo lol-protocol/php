@@ -2,14 +2,14 @@
 import hashlib
 from functools import lru_cache
 
-import yaml
+from rutas import cargar_yaml
 
 from . import ajustes
 
 
 @lru_cache(maxsize=1)
 def cargar_frases():
-    return yaml.safe_load((ajustes.CATALOGO / "frases.yaml").read_text(encoding="utf-8"))
+    return cargar_yaml(ajustes.CATALOGO / "frases.yaml")
 
 
 def _fraccion(clave):
