@@ -564,6 +564,42 @@
             "idioma": "en",
             "entrada": "SMITH, John\n12 Oak Street\né555-123-4567",
             "esperado": [{"tipo": "natural", "nombre": "SMITH, John", "calle": "12 Oak Street", "telefono": null}]
+        },
+        {
+            "id": "es-razon-social-con-puntos-sl",
+            "idioma": "es",
+            "entrada": "Bar El Rincón, S.L.\nCalle Sol 4\n91 111 22 33",
+            "esperado": [{"tipo": "juridical", "nombre": "Bar El Rincón, S.L.", "calle": "Calle Sol 4", "telefono": "91 111 22 33"}]
+        },
+        {
+            "id": "de-razon-social-con-puntos-gmbh",
+            "idioma": "de",
+            "entrada": "Müller G.m.b.H.\nHauptstraße 5\n030 123456",
+            "esperado": [{"tipo": "juridical", "nombre": "Müller G.m.b.H.", "calle": "Hauptstraße 5", "telefono": "030 123456"}]
+        },
+        {
+            "id": "en-campos-separados-por-barra-vertical",
+            "idioma": "en",
+            "entrada": "SMITH, John | 12 Oak Street | 555-123-4567",
+            "esperado": [{"tipo": "natural", "nombre": "SMITH, John", "calle": "12 Oak Street", "telefono": "555-123-4567"}]
+        },
+        {
+            "id": "en-campos-separados-por-punto-y-coma",
+            "idioma": "en",
+            "entrada": "SMITH, John;12 Oak Street;555-123-4567",
+            "esperado": [{"tipo": "natural", "nombre": "SMITH, John", "calle": "12 Oak Street", "telefono": "555-123-4567"}]
+        },
+        {
+            "id": "de-telefono-con-prefijo-entre-parentesis-y-pares",
+            "idioma": "de",
+            "entrada": "MÜLLER, Hans\nHauptstraße 5\n(030) 12 34 56",
+            "esperado": [{"tipo": "natural", "nombre": "MÜLLER, Hans", "calle": "Hauptstraße 5", "telefono": "(030) 12 34 56"}]
+        },
+        {
+            "id": "pt-telefono-en-pares-al-final",
+            "idioma": "pt",
+            "entrada": "SILVA, João\nRua Augusta 100\nTel. 21 342 00 00",
+            "esperado": [{"tipo": "natural", "nombre": "SILVA, João", "calle": "Rua Augusta 100", "telefono": "21 342 00 00"}]
         }
     ]
 }
