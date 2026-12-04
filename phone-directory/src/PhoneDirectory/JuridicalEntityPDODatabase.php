@@ -43,40 +43,17 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         'business_name_folded', 'street_folded',
     ];
 
-    private readonly Privacy $privacy;
-
-    /**
-     * @param Privacy|null $privacy who is asking: by default a visitor, who gets no business named after
-     *        someone who may be alive (see Privacy::mayNameALivingPerson). Pass Privacy::forOwner() to read
-     *        everything that is stored.
-     */
-    public function __construct(string $dsn = 'sqlite::memory:', ?string $username = null, ?string $password = null, ?Privacy $privacy = null)
-    {
-        parent::__construct($dsn, $username, $password);
-        $this->privacy = $privacy ?? Privacy::forVisitors();
-    }
-
-    public function getPrivacy(): Privacy
-    {
-        return $this->privacy;
-    }
-
     protected function getTableName(): string
     {
         return self::TABLE_NAME;
     }
 
-    public function createTable(): void
+    protected function tableColumns(): array
     {
-        $this->ensureConnection();
-
-        $this->dialect->ensureTable(self::TABLE_NAME, self::BASE_COLUMNS, self::ADDED_COLUMNS, self::INDEXED_COLUMNS);
-
-        $this->pdo->exec(sprintf(DatabaseConstants::MIGRATION_NULL_COUNTRY_CODE, self::TABLE_NAME, $this->getDefaultCountryCode()));
-        $this->backfillFoldedColumns();
+        return [self::BASE_COLUMNS, self::ADDED_COLUMNS, self::INDEXED_COLUMNS];
     }
 
-    private function backfillFoldedColumns(): void
+    protected function backfillColumns(): void
     {
         $selectQuery = 'SELECT id, business_name, street FROM ' . self::TABLE_NAME . ' WHERE business_name_folded IS NULL';
         $updateStmt = 'UPDATE juridical_entities SET business_name_folded = :businessNameFolded, street_folded = :streetFolded WHERE id = :id';

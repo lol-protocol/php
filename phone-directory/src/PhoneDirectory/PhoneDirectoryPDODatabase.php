@@ -50,39 +50,17 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
         'surname_soundex', 'surname_phonetic', 'full_name_folded', 'street_folded',
     ];
 
-    private readonly Privacy $privacy;
-
-    /**
-     * @param Privacy|null $privacy who is asking: by default a visitor, who gets no entry that may be a
-     *        living person (see Privacy). Pass Privacy::forOwner() to read everything that is stored.
-     */
-    public function __construct(string $dsn = 'sqlite::memory:', ?string $username = null, ?string $password = null, ?Privacy $privacy = null)
-    {
-        parent::__construct($dsn, $username, $password);
-        $this->privacy = $privacy ?? Privacy::forVisitors();
-    }
-
-    public function getPrivacy(): Privacy
-    {
-        return $this->privacy;
-    }
-
     protected function getTableName(): string
     {
         return self::TABLE_NAME;
     }
 
-    public function createTable(): void
+    protected function tableColumns(): array
     {
-        $this->ensureConnection();
-
-        $this->dialect->ensureTable(self::TABLE_NAME, self::BASE_COLUMNS, self::ADDED_COLUMNS, self::INDEXED_COLUMNS);
-
-        $this->pdo->exec(sprintf(DatabaseConstants::MIGRATION_NULL_COUNTRY_CODE, self::TABLE_NAME, $this->getDefaultCountryCode()));
-        $this->backfillDerivedColumns();
+        return [self::BASE_COLUMNS, self::ADDED_COLUMNS, self::INDEXED_COLUMNS];
     }
 
-    private function backfillDerivedColumns(): void
+    protected function backfillColumns(): void
     {
         $selectQuery = 'SELECT id, full_name, street FROM ' . self::TABLE_NAME . ' WHERE surname_soundex IS NULL OR full_name_folded IS NULL';
         $updateStmt = <<<SQL
