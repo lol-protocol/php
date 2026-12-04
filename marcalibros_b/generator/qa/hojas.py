@@ -15,7 +15,8 @@ def _fuente(tam):
 
 
 def _guardar(hoja, salida: Path):
-    _guardar(hoja, salida)
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    hoja.save(salida, "JPEG", quality=90)
 
 
 def hoja_de_miniaturas(piezas, salida: Path, columnas: int = 20):
