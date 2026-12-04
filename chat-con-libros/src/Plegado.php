@@ -17,9 +17,7 @@ final class Plegado
     {
         if (self::$tabla === null) {
             self::$tabla = [];
-            $ruta = dirname(__DIR__) . '/datos/plegado.tsv';
-            foreach (Lineas::utiles((string) file_get_contents($ruta)) as $linea) {
-                [$letra, $reemplazo] = explode("\t", $linea, 2);
+            foreach (Lineas::filasDelArchivo(dirname(__DIR__) . '/datos/plegado.tsv', 2) as [$letra, $reemplazo]) {
                 self::$tabla[$letra] = $reemplazo;
             }
         }

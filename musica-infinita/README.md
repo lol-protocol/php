@@ -37,13 +37,13 @@ Cada canción muestra la tonalidad, el tempo, el compás y la cantidad de frases
 | Color modal | Con qué frecuencia una sección toca sus frases libres en un modo (dórico, frigio, mixolidio o lidio, según sea mayor o menor la canción de la que parte). Las citas conservan el modo de su canción. |
 | Contramelodía | Cuántas secciones llevan una segunda voz: en terceras por debajo de la melodía, o que le responde en sus silencios. 60 % es lo que trae cada estilo; 0 la quita. |
 | Cambios de compás | Cuántas secciones pasan de 3/4 a 4/4 o al revés. Sin cambio, cada sección toma el compás de su canción. |
-| Estilo | Ambiente, Pop, Orquestal, Chiptune, Lo-fi o Cajita de música (cambian los instrumentos y los patrones del acompañamiento). En «Automático» cambia de vez en cuando. |
+| Estilo | Ambiente, Pop, Orquestal, Chiptune, Lo-fi, Cajita de música, Bossa nova, Blues, Rock, Barroco, Tango o Jazz (cambian los instrumentos, los patrones del acompañamiento y el swing). En «Automático» cambia de vez en cuando. |
 | Tempo | Multiplica el tempo de las canciones. |
 | Semilla | La misma semilla da la misma música. Vacía, sale una al azar, y la pantallita muestra cuál fue. |
 
 **Accesibilidad y seguridad visual.** La aplicación pasa axe-core (WCAG 2.2 AA) sin violaciones: tiene su región principal, todos los controles con nombre, y la bienvenida deja «inerte» lo de atrás (el Tab no se escapa detrás de ella). La pantallita de lo que suena no es `aria-live`, para que un lector de pantalla no la lea con cada bloque de música; lo que haces tú se anuncia en el aviso. Los textos sobre las visualizaciones cumplen contraste 4,5:1 aunque detrás haya algo blanco (los paneles son más opacos por eso). Ninguna de las seis visualizaciones pasa de 3 destellos por segundo (WCAG 2.3.1): se mide cuadro a cuadro con pop y chiptune, y en las pruebas un estroboscopio real a 10 Hz se mide como 10. **Menos movimiento** (casilla en la barra de controles) calma las visualizaciones: la MilkDrop con ajustes suavizados y sin latidos de brillo (se mueve un tercio de lo normal), partículas menos y más lentas, Lissajous 3D que gira más despacio, sin cambio automático de visualización. Viene encendido solo si el sistema pide «reducir movimiento»; si lo cambias tú, se recuerda.
 
-Atajos de teclado: **espacio** reproduce o pausa, **N** pasa a otra sección (o sale del modo «tal cual»), **V** cambia de visualización, **P** cambia el ajuste de la MilkDrop, **F** pone la pantalla completa, **R** graba y **H** oculta el panel. El panel también se esconde solo cuando no mueves el ratón.
+Atajos de teclado: **espacio** reproduce o pausa, **N** pasa a otra sección (o sale del modo «tal cual»), **V** cambia de visualización, **P** cambia el ajuste de la MilkDrop, **F** pone la pantalla completa, **R** graba, **H** oculta el panel, **↑** y **↓** suben y bajan el volumen (de 5 en 5 %), **M** silencia y devuelve el sonido sin mover el volumen, y **?** muestra la lista de atajos. El panel también se esconde solo cuando no mueves el ratón. Para probarla la primera vez y contar lo que oyes, ver la [guía para ajustar el sonido](docs/AJUSTAR-EL-SONIDO.md).
 
 ### Ajustes de la MilkDrop
 
@@ -73,9 +73,9 @@ Los instrumentos propios suenan bien, pero una SoundFont con muestras grabadas s
 
 Cárgala con **Cargar SoundFont** o arrastrándola a la ventana. Queda guardada en el navegador para la próxima vez. Si a la SoundFont le falta un instrumento, ese instrumento suena con el sintetizador propio.
 
-Del formato se usan los rangos, el bucle, la afinación, la atenuación, el paneo, la envolvente de volumen, el filtro, la reverberación, la clase exclusiva, el vibrato y el LFO de modulación (a la afinación, al filtro y al volumen), la envolvente de modulación (a la afinación y al filtro) y los moduladores del archivo cuya fuente es la velocidad o la nota, con sus cuatro curvas. La velocidad actúa como en la norma: la amplitud sube como (v/127)² y el filtro se abre. Las muestras izquierda y derecha enlazadas se separan a los lados si la zona no trae paneo. Las `.sf3` (muestras en Ogg Vorbis) se decodifican con el navegador antes de tocar, de a poco: una nota cuya muestra aún no está decodificada suena esa vez con el instrumento propio.
+Del formato se usan los rangos, el bucle, la afinación, la atenuación, el paneo, la envolvente de volumen, el filtro, la reverberación, la clase exclusiva, el vibrato y el LFO de modulación (a la afinación, al filtro y al volumen), la envolvente de modulación (a la afinación y al filtro) y los moduladores del archivo, con cualquier fuente (velocidad, nota, controladores, presión, rueda de tono o la salida de otro modulador) y con sus cuatro curvas. La velocidad actúa como en la norma: la amplitud sube como (v/127)² y el filtro se abre. Las muestras izquierda y derecha enlazadas se separan a los lados si la zona no trae paneo. Las `.sf3` (muestras en Ogg Vorbis) se decodifican con el navegador antes de tocar, de a poco: una nota cuya muestra aún no está decodificada suena esa vez con el instrumento propio.
 
-No se usan los moduladores de la norma que dependen de controles MIDI (rueda de modulación, volumen y expresión, reverberación, rueda de tono): la aplicación no genera esos controles. Tampoco se usan los moduladores enlazados a otros moduladores.
+La aplicación no genera controles MIDI: los moduladores del archivo que dependen de ellos (rueda de modulación, volumen, expresión, paneo, reverberación, rueda de tono, presión) se evalúan con los valores de reposo (volumen 100, expresión 127, paneo en el centro, rueda de tono al medio, el resto en 0). Los moduladores enlazados a otros se resuelven (un ciclo vale cero). De los moduladores por defecto de la norma se aplican los que valen cero en reposo y responden a los controles (rueda de modulación y presión al vibrato, paneo CC10 y expresión CC11); no se aplican el volumen (CC7), la reverberación (CC91), el coro (CC93) ni la rueda de tono, porque la mezcla ya tiene sus propios controles. `SoundFont.regiones()` acepta un último argumento con los controles (`{ cc: { 1: 64 }, rueda, presion, sensibilidad }`) para quien quiera moverlos.
 
 ### Grabar y exportar
 
@@ -100,9 +100,9 @@ El codificador FLAC es propio (`js/flac.js`): cada canal de cada bloque se guard
 5. **Cadencias.** Cada frase libre cierra con sentido. La primera de cada pareja de bloques queda abierta, en semicadencia sobre la dominante. La última de la sección cierra con cadencia auténtica (dominante a tónica, o la del modo), y la melodía cae sobre la tónica. Una frase que se repite al final de la sección se cierra aunque la primera vez haya quedado abierta.
 6. **Contramelodía.** Una segunda voz, con su instrumento, va en terceras por debajo de la melodía (saltándose algunas notas, y en nota del acorde en los tiempos fuertes), o le responde: llena sus silencios con una figura por grados conjuntos en sentido contrario al último movimiento, y sostiene una nota del acorde bajo cada nota larga. Nunca va en unísono ni por encima.
 7. **Compás.** Cada sección toma el compás de su canción (3/4 o 4/4) y, a veces, cambia al otro al empezar. Las citas se sacan de canciones del mismo compás cuando las hay.
-8. **Arreglo.** La melodía, los acordes (con conducción de voces: cada acorde queda cerca del anterior), el bajo, el arpegio y la batería salen de patrones por estilo. Cada nota lleva un poco de humanización en el tiempo y en la fuerza, y en lo-fi hay swing.
+8. **Arreglo.** La melodía, los acordes (con conducción de voces: cada acorde queda cerca del anterior), el bajo, el arpegio y la batería salen de patrones por estilo. Cada nota lleva un poco de humanización en el tiempo y en la fuerza. Hay swing en lo-fi, jazz (0,85) y blues (1, el shuffle de tresillo). Cada estilo tiene lo suyo: la guitarra y la clave de la bossa nova, el boogie del blues sobre séptimas dominantes, el rasgueo apagado del rock, el bajo caminante con ride del jazz, el bajo de Alberti y el clavecín del barroco, y los cuatro tiempos marcados del tango.
 
-Todo es determinista con la semilla: el mismo generador da la misma música en vivo, en la exportación y en las pruebas.
+Todo es determinista con la semilla: el mismo generador da la misma música en vivo, en la exportación y en las pruebas. Agregar estilos cambia qué estilo sale en «Automático» con una semilla dada, así que subió la versión del compositor (2): un favorito guardado con la versión 1 avisa con «⚠» que puede sonar distinto.
 
 ## Contenido
 
@@ -127,7 +127,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
 | `js/exportar.js` | Grabación en vivo a FLAC y exportación a FLAC, WAV o MIDI. Solo navegador. |
 | `js/app.js` | Interfaz, biblioteca y reproducción. Solo navegador. |
-| `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), las capturas y el GIF de este README. |
+| `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), la guía para [probarla y ajustar el sonido](docs/AJUSTAR-EL-SONIDO.md), las capturas y el GIF de este README. |
 | `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba y las mutaciones con las que se dañan archivos a propósito. |
 | `eslint.config.cjs` | La configuración de ESLint (errores reales, no estilo). |
 
@@ -165,6 +165,6 @@ La primera tanda prueba el MIDI (ida y vuelta, tempos, running status), la teor�
 - Las citas solo toman la melodía y la armonía de la canción, no su arreglo: el acompañamiento lo pone el estilo.
 - Todo se probó con instrumentos propios y con SoundFont de prueba, no con una SoundFont comercial grande: el balance de volúmenes con GeneralUser GS o FluidR3_GM puede pedir ajustes.
 - Un favorito reproduce la misma música mientras el compositor sea de la misma versión y las canciones sigan en la biblioteca. Si mueves los controles mientras suena, lo que oyes ya no sale de la semilla sola (la corrida del historial lo marca con «≈»). Al importar una sesión, la semilla escrita a mano que traiga entre sus ajustes no reinicia la música que está sonando: vale desde que empiezas de nuevo.
-- Los moduladores de la SoundFont que dependen de controles MIDI y los enlazados entre moduladores no se aplican (ver arriba).
+- Los moduladores de la SoundFont que dependen de controles MIDI se evalúan con el reposo: no hay en la pantalla una rueda de modulación ni un pedal que los mueva (ver arriba).
 - La MilkDrop necesita WebGL2; sin WebGL2 se ve una versión más simple en canvas 2D.
 - «Cargar carpeta» depende de `webkitdirectory`, que no está en todos los navegadores. Siempre se puede arrastrar la carpeta o elegir varios archivos.

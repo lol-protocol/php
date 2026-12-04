@@ -62,7 +62,7 @@
 **Lo que falta para poder abrir el sitio** (detalle en §5):
 
 1. La política de privacidad es un **borrador con huecos** ([`POLITICA-DE-PRIVACIDAD.md`](POLITICA-DE-PRIVACIDAD.md)) y
-   los términos también (responsable, domicilio, correo, país del servidor, plazos).
+   los términos también (responsable, domicilio, país del servidor, plazos).
 2. Los pedidos de retiro y las solicitudes de datos tienen un plazo de conservación (`--depurar`, 12 meses; ya
    están en las guías de despliegue y falta instalarlos en el cron del servidor); las direcciones de la tienda y los
    logs no; las copias de seguridad sí: 30 días, aprobado el 22 de noviembre de 2026.
@@ -88,7 +88,7 @@ Lo que se decidió y lo que **se dejó sin decidir**, para que quede por escrito
 
 | Qué | Decisión | Qué falta |
 |---|---|---|
-| **Responsable** del tratamiento (fila 1, §5 punto 4) | **Una persona natural**: la persona a cargo | Su nombre, su domicilio y el **correo de contacto**. El correo será público: sin decidir si es uno propio para esto o el de su cuenta, y no se usa ninguno hasta que lo autorice por escrito |
+| **Responsable** del tratamiento (fila 1, §5 punto 4) | **Una persona natural**: la persona a cargo | Su nombre y su domicilio. **No habrá correo de contacto** (decidido el 30 de noviembre de 2026): se escribe por los formularios `/s/{id}/` y `/r/{id}/`. Falta comprobar ⚖️ si basta (§7, pregunta 11) |
 | **País del servidor** (fila 15) | **Sin decidir** | Elegirlo y, si es fuera de Chile, comprobar qué exige la ley para una transferencia al extranjero ⚖️ |
 | **Política de copias** (fila 11): una al día, 30 días, fuera del servidor, **sin cifrar por ahora** | **Aprobada el 22 de noviembre de 2026** (30 días; cifrar, no por ahora) | Programar `bin/copias.php` (y `--vigilar`) en el cron y ensayar una restauración (`--verificar`): hasta entonces el plazo de 30 días es una intención, no una práctica. Si algún día se cifran, decidir dónde vive la clave privada |
 | **Base para tratar la ficha de una persona fallecida** (fila 2) | **Pendiente del texto de la ley**: se decide «más adelante» | Comprobar las preguntas 2 y 3 de §7 contra el texto oficial; después, elegir la base |
@@ -166,7 +166,7 @@ solo el apellido y se oculta de más la que tiene una palabra que también es no
 
 | # | Qué pide la ley (según §2) | Qué hace el sitio hoy | Estado | Qué falta |
 |---|---|---|---|---|
-| 1 | **Informar** quién trata los datos, para qué y con qué base | Hay un borrador de términos con huecos y un **borrador de política de privacidad** ([`POLITICA-DE-PRIVACIDAD.md`](POLITICA-DE-PRIVACIDAD.md)), escrito a partir de §3, también con huecos | ◐ | Completar `[NOMBRE]`, `[CORREO]`, `[PLAZO]` y lo que la política marca como **POR DECIDIR** y **CONFIRMAR**; elegir la base de cada dato (fila 2) |
+| 1 | **Informar** quién trata los datos, para qué y con qué base | Hay un borrador de términos con huecos y un **borrador de política de privacidad** ([`POLITICA-DE-PRIVACIDAD.md`](POLITICA-DE-PRIVACIDAD.md)), escrito a partir de §3, también con huecos | ◐ | Completar `[NOMBRE]`, `[DOMICILIO]`, `[PLAZO]` y lo que la política marca como **POR DECIDIR** y **CONFIRMAR**; elegir la base de cada dato (fila 2) |
 | 2 | **Base para tratar** los datos de cada persona | Solo se muestra a quien no puede estar vivo; no hay una base escrita (interés legítimo, fuente pública, investigación) | ◐ | Elegir y escribir la base **por tipo de dato**. Depende de las preguntas 2 y 3 de §7 |
 | 3 | **Acceso**: la persona pide ver qué se tiene de ella | Se pide en `/s/{id}/` y espera en `php bin/solicitudes.php`. `php bin/persona.php acceso <id>` imprime en JSON la ficha, sus sucesos, registros, colecciones y organizaciones. Los parientes salen como cantidades y de los pedidos de retiro no se dice quién los pidió ni qué escribió | ◐ | **Cómo se comprueba que quien pide es la persona** (o su familiar) antes de mandarle el resultado: imprime también lo que un visitante no ve. Las salidas posibles están en [`SOLICITUDES.md`](url-routing/docs/SOLICITUDES.md); **decidido el 11 de noviembre de 2026**: pedir un dato que está en la ficha pero no se muestra y responder solo al mismo correo; falta ponerlo en práctica. A la persona se le manda un resumen legible (`persona.php resumen` da el borrador, se revisa a mano); lo oculto solo por una **entrega con clave** (enlace y clave por dos medios), decisión de quien administra en cada caso. Y ensayarlo con datos reales ([`ENSAYO-SOLICITUDES.md`](url-routing/docs/ENSAYO-SOLICITUDES.md)) |
 | 4 | **Rectificación** | Se pide en `/s/{id}/`. `php bin/persona.php rectificar <id> tabla.columna=valor` corrige un campo (nombres, apellidos, sexo, la fecha o la descripción de un suceso que es solo de la persona), dice si el cambio la oculta o la muestra a un visitante y lo anota (`rectificaciones_persona`: persona, fecha, campo y pedido, **nunca los valores**). Lo demás sigue a mano ([`SOLICITUDES.md`](url-routing/docs/SOLICITUDES.md), «Rectificar»). El panel `/0/4/` lista y cierra las solicitudes; corregir sigue siendo por línea de comandos | ◐ | Falta ensayarlo con datos reales |
@@ -174,7 +174,7 @@ solo el apellido y se oculta de más la que tiene una palabra que también es no
 | 6 | **Oposición** | El formulario `/r/{id}/` con el motivo «habla de mí» o «de un familiar fallecido» | ✅ | Solo atender dentro del plazo |
 | 7 | **Portabilidad** | Exporta a GEDCOM una colección (`/{id}/3/`) | ◐ | No hay salida para una persona suelta. Comprobar si aplica a estos datos (§7, pregunta 5) |
 | 8 | **Bloqueo temporal** mientras se revisa | El estado «oculto» hace justo eso. A las 24 horas se aplica solo, **cuando el cron del servidor lleve `--ocultar`** (decidido; falta instalarlo) | ✅ | Comprobar que la ley lo pide con ese nombre, e instalar el cron |
-| 9 | **Plazo de respuesta** | El borrador de términos promete 10 días hábiles para responder | ◐ | Si el plazo legal son 30 días corridos, lo prometido es más estricto; no firmar un plazo que no se puede cumplir |
+| 9 | **Plazo de respuesta** | Los términos prometen [30] días corridos para responder a una solicitud de datos (plazo interno **provisional**, fijado el 30 de noviembre de 2026) y [10] días hábiles para un pedido de retiro | ◐ | Comprobar el plazo legal en el texto (§7, pregunta 7): si es menor, bajar el prometido; no firmar un plazo que no se puede cumplir |
 | 10 | **Decisiones automatizadas** sobre personas | Ninguna. El filtro de difamación solo marca para quien revisa; decide una persona | ✅ | — |
 | 11 | **Seguridad** | HTTPS obligatorio, un solo secreto que se rota, cabeceras, limitador, sin contraseñas de visitantes, sin pagos. **Sin cifrado de la base en reposo** (depende del servidor); las copias sí pueden cifrarse con age. Las entregas con clave guardan solo hashes y limitan intentos, aperturas y vigencia | ◐ | La política de copias está aprobada (paso 11 de [`DESPLIEGUE.md`](url-routing/docs/DESPLIEGUE.md): 30 días, fuera del servidor, sin cifrar por ahora); falta programar `bin/copias.php` y `--vigilar` en el cron. Si algún día se cifran, decidir dónde vive la clave privada |
 | 12 | **Avisar de una vulneración** a la Agencia y a las personas | [`SECURITY.md`](SECURITY.md) dice cómo **reportarle** una falla al mantenedor. Para cuando **ya pasó** hay un borrador, [`SI-HAY-UNA-FUGA.md`](SI-HAY-UNA-FUGA.md): detectar, contener (rotar el token cierra todas las sesiones), evaluar, avisar, anotar | ◐ | Ensayarla, completar los contactos y **comprobar contra el texto de la ley a quién se avisa y en qué plazo** (§7, pregunta 8) |
@@ -194,8 +194,8 @@ solo el apellido y se oculta de más la que tiene una palabra que también es no
 
 **Antes de abrir** (sin esto, el sitio no debería recibir público):
 
-1. **Política de privacidad escrita y términos completos**, con un correo real que
-   alguien lea.
+1. **Política de privacidad escrita y términos completos**, con un medio de contacto que
+   alguien lea: hoy son los formularios `/s/{id}/` y `/r/{id}/` (el sitio no tiene correo; ⚖️ comprobar si basta, §7, pregunta 11).
 2. **Plazos de conservación** decididos para las direcciones de la tienda y los logs
    de la aplicación (el de las copias, 30 días, ya está aprobado), y `--depurar` puesto en el cron de los
    pedidos de retiro (ya existe, con 12 meses como valor inicial).
@@ -206,7 +206,7 @@ solo el apellido y se oculta de más la que tiene una palabra que también es no
    nombre. Falta **ensayarla con datos reales** ([`ENSAYO-SOLICITUDES.md`](url-routing/docs/ENSAYO-SOLICITUDES.md)) y
    ponerla en práctica: **cómo se comprueba quién pide** está decidido (11 de noviembre) pero no usado todavía.
 4. **País del servidor y responsable** (nombre, domicilio) decididos y puestos. El 22 de noviembre se decidió que el
-   responsable es una persona natural; faltan su nombre, su domicilio, su correo y el país (ver «Decisiones»).
+   responsable es una persona natural; faltan su nombre, su domicilio y el país (ver «Decisiones»).
 5. **Una hoja de «si hay una fuga»** de una página: hay un borrador, falta ensayarla y comprobar el plazo de aviso.
 
 **Puede esperar a después de abrir:**
@@ -254,6 +254,8 @@ cambia una fila de §4:
 9. **Conservación.** ¿Hay un plazo máximo o solo «el necesario»? (Fila 14.)
 10. **Encargados y transferencias al extranjero.** ¿Qué exige la ley si el
     servidor está fuera de Chile? (Fila 15.)
+11. **Medio de contacto del responsable.** ¿Basta un formulario en el sitio, sin
+    correo, o la ley exige una dirección de correo u otro medio? (Fila 1.)
 
 ---
 

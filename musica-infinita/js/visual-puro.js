@@ -48,8 +48,14 @@
     Chiptune: ['Caleidoscopio', 'Lissajous', 'Cristal'],
     'Lo-fi': ['Aurora', 'Océano', 'Remolino'],
     'Cajita de música': ['Cristal', 'Caleidoscopio', 'Nebulosa'],
+    'Bossa nova': ['Océano', 'Aurora', 'Espejo'],
+    Blues: ['Brasas', 'Océano', 'Remolino'],
+    Rock: ['Pulso', 'Vórtice', 'Brasas', 'Túnel'],
+    Barroco: ['Cristal', 'Caleidoscopio', 'Espejo'],
+    Tango: ['Brasas', 'Remolino', 'Vórtice'],
+    Jazz: ['Nebulosa', 'Aurora', 'Brasas'],
   };
-  const MATIZ_ESTILO = { Ambiente: 190, Pop: 320, Orquestal: 40, Chiptune: 125, 'Lo-fi': 25, 'Cajita de música': 270 };
+  const MATIZ_ESTILO = { Ambiente: 190, Pop: 320, Orquestal: 40, Chiptune: 125, 'Lo-fi': 25, 'Cajita de música': 270, 'Bossa nova': 90, Blues: 215, Rock: 10, Barroco: 55, Tango: 350, Jazz: 245 };
 
   function acotar(x, lo, hi) {
     return x < lo ? lo : x > hi ? hi : x;

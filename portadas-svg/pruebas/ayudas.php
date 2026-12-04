@@ -116,6 +116,34 @@ function textoDe(DOMDocument $doc, string $etiqueta): string
  *
  * @param callable(string): void $cuerpo
  */
+/** El contenido de un archivo como texto: falla si no se puede leer, en lugar de dar `false`. */
+function leer(string $ruta): string
+{
+    $contenido = file_get_contents($ruta);
+    if ($contenido === false) {
+        throw new RuntimeException("No se pudo leer $ruta.");
+    }
+
+    return $contenido;
+}
+
+/**
+ * Las plantillas que dibujan adornos y se prueban con todos los textos, tradiciones y motivos.
+ *
+ * @return list<string>
+ */
+function plantillasConAdornos(): array
+{
+    return ['clasica', 'sobria', 'tipografica'];
+}
+
+/** Un `$aviso` para `Lista::leer` que no hace nada, cuando la prueba no mira los avisos. */
+function sinAvisos(): Closure
+{
+    return static function (string $mensaje): void {
+    };
+}
+
 function conCarpeta(callable $cuerpo): void
 {
     $dir = sys_get_temp_dir() . '/portadas-svg-prueba-' . bin2hex(random_bytes(4));
@@ -318,7 +346,7 @@ function dentro(array $caja, Rectangulo $panel): bool
 function librosParaGeometria(): array
 {
     $libros = [];
-    foreach (['clasica', 'sobria', 'tipografica'] as $plantilla) {
+    foreach (plantillasConAdornos() as $plantilla) {
         foreach ([0.0, 90.0] as $solapas) {
             // Sin tradición y con cada una de las que tienen adorno propio.
             foreach ([null, ...array_column(Catalogo::tradiciones(), 'slug')] as $indice => $tradicion) {

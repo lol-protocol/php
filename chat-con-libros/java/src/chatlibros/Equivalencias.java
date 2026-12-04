@@ -2,7 +2,6 @@ package chatlibros;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -32,7 +31,8 @@ public final class Equivalencias {
 
     public static Equivalencias desdeArchivo(Path ruta) {
         try {
-            return desdeTexto(Files.isRegularFile(ruta) ? Normaliza.aUtf8(Files.readAllBytes(ruta)) : "");
+            String texto = Normaliza.leer(ruta);
+            return desdeTexto(texto == null ? "" : texto);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -40,13 +40,10 @@ public final class Equivalencias {
 
     public static Equivalencias desdeTexto(String texto) {
         Equivalencias e = new Equivalencias();
-        for (String linea : texto.split("\r\n|\n|\r", -1)) {
-            if (linea.isBlank() || linea.charAt(0) == '#') {
-                continue;
-            }
+        for (String[] campos : Lineas.filas(texto)) {
             int concepto = e.destinos.size();
             e.destinos.add(new HashMap<>());
-            for (String campo : linea.split("\t", -1)) {
+            for (String campo : campos) {
                 int dos = campo.indexOf(':');
                 if (dos < 0) {
                     continue;

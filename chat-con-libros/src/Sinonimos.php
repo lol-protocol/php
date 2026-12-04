@@ -36,9 +36,7 @@ final class Sinonimos
     {
         $sinonimos = new self($idioma);
         foreach ((array) $rutas as $ruta) {
-            if (is_file($ruta)) {
-                $sinonimos->agregarTexto(Normaliza::aUtf8((string) file_get_contents($ruta)));
-            }
+            $sinonimos->agregarTexto(Normaliza::leer($ruta) ?? '');
         }
         return $sinonimos;
     }

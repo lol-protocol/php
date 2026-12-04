@@ -11,10 +11,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.LinkedHashMap;
 import java.nio.charset.Charset;
 import java.util.Locale;
-import java.util.Map;
 
 /**
  * Pruebas del port a Java, sin dependencias. Se corren desde la carpeta del proyecto
@@ -63,11 +61,7 @@ public final class EjecutarPruebas {
     private static int[] evaluar(Path raiz, Indice indice, Sinonimos sinonimos) throws IOException {
         int aciertos = 0;
         int filas = 0;
-        for (String linea : Files.readAllLines(raiz.resolve("pruebas/evaluacion.tsv"), StandardCharsets.UTF_8)) {
-            if (linea.isBlank() || linea.startsWith("#")) {
-                continue;
-            }
-            String[] campos = linea.split("\t");
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/evaluacion.tsv"))) {
             List<String> terminos = Normaliza.terminos(campos[0]);
             if (sinonimos != null) {
                 terminos = sinonimos.expandir(terminos);
@@ -182,11 +176,7 @@ public final class EjecutarPruebas {
         Indice indiceLibro = new Indice(libro.pasajes().stream()
                 .map(p -> Normaliza.terminos(p.texto())).toList());
         int filas = 0;
-        for (String linea : Files.readAllLines(raiz.resolve("pruebas/vectores.tsv"), StandardCharsets.UTF_8)) {
-            if (linea.isBlank() || linea.startsWith("#")) {
-                continue;
-            }
-            String[] campos = linea.split("\t");
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores.tsv"))) {
             Indice.Resultado mejor = indiceLibro.buscar(sinonimos.expandir(Normaliza.terminos(campos[0])), 1).get(0);
             filas++;
             String obtenido = String.format(Locale.ROOT, "%.6f", mejor.puntaje());
@@ -220,6 +210,21 @@ public final class EjecutarPruebas {
         Files.write(sinTsv, "épocas, tiempos\n".getBytes(Charset.forName("windows-1252")));
         comprobar("un archivo de sinónimos en Windows-1252 también se lee",
                 Sinonimos.desdeArchivos(sinTsv).expandir(List.of("epoca")).equals(List.of("epoca", "tiempo")));
+        comprobar("Lineas.filas parte cada línea útil en campos por tabulador, con un tope opcional",
+                Lineas.filas("a\tb\tc\n# nota\n\nd\te").stream().map(f -> String.join("|", f)).toList().equals(List.of("a|b|c", "d|e"))
+                        && String.join("|", Lineas.filas("a\tb\tc", 2).get(0)).equals("a|b\tc"));
+        comprobar("Lineas.utiles salta las líneas vacías, las de solo espacios y los comentarios, con cualquier salto de línea",
+                Lineas.utiles("a\tb\r\n\r\n# nota\n   # otra\n  \nc\rd").equals(List.of("a\tb", "c", "d")));
+        comprobar("Lineas.de parte con CRLF, LF y CR", Lineas.de("a\r\nb\nc\rd").equals(List.of("a", "b", "c", "d")));
+        Path datos = tmp.resolve("datos.tsv");
+        Files.write(datos, "# comentario\nñandú\tvalor\n".getBytes(Charset.forName("windows-1252")));
+        List<String[]> filasDeDatos = Lineas.filasDelArchivo(datos);
+        comprobar("Lineas.filasDelArchivo lee un archivo en cualquier codificación, y no da nada si no se puede leer",
+                filasDeDatos.size() == 1 && filasDeDatos.get(0)[0].equals("ñandú") && filasDeDatos.get(0)[1].equals("valor")
+                        && Lineas.filasDelArchivo(tmp.resolve("no-existe.tsv")).isEmpty());
+        comprobar("Normaliza.leer da el texto en UTF-8, y null si no hay archivo o es una carpeta",
+                "# comentario\nñandú\tvalor\n".equals(Normaliza.leer(datos)) && Normaliza.leer(tmp.resolve("no-existe.tsv")) == null && Normaliza.leer(tmp) == null);
+        Files.delete(datos);
         Files.delete(archivo);
         Files.delete(sinTsv);
         Files.delete(tmp);
@@ -332,11 +337,7 @@ public final class EjecutarPruebas {
 
         System.out.println("Evaluación en cada idioma (pruebas/evaluacion-idiomas.tsv)");
         Map<String, List<String[]>> porLibro = new LinkedHashMap<>();
-        for (String linea : Files.readAllLines(raiz.resolve("pruebas/evaluacion-idiomas.tsv"), StandardCharsets.UTF_8)) {
-            if (linea.isBlank() || linea.startsWith("#")) {
-                continue;
-            }
-            String[] campos = linea.split("\t");
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/evaluacion-idiomas.tsv"))) {
             porLibro.computeIfAbsent(campos[0], k -> new ArrayList<>()).add(new String[] {campos[1], campos[2]});
         }
         int peor = 8;
@@ -364,11 +365,7 @@ public final class EjecutarPruebas {
 
         System.out.println("Vectores entre idiomas (pruebas/vectores-idiomas.tsv y vectores-libros.tsv)");
         int frases = 0;
-        for (String linea : Files.readAllLines(raiz.resolve("pruebas/vectores-idiomas.tsv"), StandardCharsets.UTF_8)) {
-            if (linea.isBlank() || linea.startsWith("#")) {
-                continue;
-            }
-            String[] campos = linea.split("\t", -1);
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores-idiomas.tsv"))) {
             frases++;
             String obtenidos = String.join(" ", Idioma.cargar(campos[0]).terminos(campos[1]));
             comprobar(campos[0] + ": «" + campos[1].substring(0, Math.min(30, campos[1].length())) + "…»", obtenidos.equals(campos[2]), "obtuve «" + obtenidos + "»");
@@ -376,11 +373,7 @@ public final class EjecutarPruebas {
         comprobar("el archivo de frases tiene 28 filas", frases == 28, String.valueOf(frases));
         int preguntasLibros = 0;
         Map<String, Libro> librosVectores = new LinkedHashMap<>();
-        for (String linea : Files.readAllLines(raiz.resolve("pruebas/vectores-libros.tsv"), StandardCharsets.UTF_8)) {
-            if (linea.isBlank() || linea.startsWith("#")) {
-                continue;
-            }
-            String[] c = linea.split("\t", -1);
+        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores-libros.tsv"))) {
             if (c[0].equals("@libro")) {
                 Libro l = Libro.desdeArchivo(raiz.resolve(c[1]));
                 librosVectores.put(c[1], l);
@@ -444,11 +437,7 @@ public final class EjecutarPruebas {
         int preguntasCruzadas = 0;
         int aciertosCruzados = 0;
         Map<String, Integer> porPar = new LinkedHashMap<>();
-        for (String linea : Files.readAllLines(raiz.resolve("pruebas/evaluacion-cruzada.tsv"), StandardCharsets.UTF_8)) {
-            if (linea.isBlank() || linea.startsWith("#")) {
-                continue;
-            }
-            String[] c = linea.split("\t");
+        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/evaluacion-cruzada.tsv"))) {
             Path ruta = raiz.resolve(c[1]);
             Libro l = Libro.desdeArchivo(ruta);
             Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
@@ -470,11 +459,7 @@ public final class EjecutarPruebas {
         comprobar("y al menos 6 de 8 en cada pareja de idiomas", porPar.size() == 9 && porPar.values().stream().allMatch(v -> v >= 6), porPar.toString());
 
         int filasCruzadas = 0;
-        for (String linea : Files.readAllLines(raiz.resolve("pruebas/vectores-cruzados.tsv"), StandardCharsets.UTF_8)) {
-            if (linea.isBlank() || linea.startsWith("#")) {
-                continue;
-            }
-            String[] c = linea.split("\t", -1);
+        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores-cruzados.tsv"))) {
             Path ruta = raiz.resolve(c[0]);
             Libro l = Libro.desdeArchivo(ruta);
             Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));

@@ -96,8 +96,18 @@ test('curvas de los moduladores', function () {
   cerca(v(0x0802, 0, 127 / 2) + SF.concava(0.5), 1, 1e-9); // convexa: espejo de la cóncava
   cerca(v(0x0202, 0, 127), 1, 1e-9); // bipolar: 1
   cerca(v(0x0202, 0, 0), -1, 1e-9);
-  assert.equal(v(0x0081, 0, 100), null); // un CC: la aplicación no los genera
-  assert.equal(v(0x000e, 0, 100), null); // rueda de tono
+  // los controles que la aplicación no genera valen lo que en reposo
+  assert.equal(v(0x0081, 0, 100), 0); // rueda de modulación (CC1): 0
+  cerca(v(0x0087, 0, 100), 100 / 127, 1e-9); // volumen (CC7): 100
+  assert.equal(v(0x000e, 0, 100), 8192 / 16383); // rueda de tono: en el centro
+  assert.equal(v(0x020e, 0, 100), 2 * 8192 / 16383 - 1); // y bipolar: casi 0
+  assert.equal(v(0x000d, 0, 100), 0); // presión
+  cerca(v(0x0010, 0, 100), 2 / 127, 1e-9); // sensibilidad de la rueda: 2 semitonos
+  assert.equal(v(0x0007, 0, 100), null); // un controlador general que no existe en la norma
+  assert.equal(v(0x007f, 0, 100), null); // el enlace a otro modulador lo resuelve aplicarMods
+  // con controles propios
+  cerca(v(0x0081, 0, 100, { cc: { 1: 127 }, rueda: 0, presion: 0, sensibilidad: 2 }), 1, 1e-9);
+  cerca(v(0x000e, 0, 100, { cc: {}, rueda: 16383, presion: 0, sensibilidad: 2 }), 1, 1e-9);
 });
 
 test('muestras izquierda y derecha enlazadas sin paneo: cada una a su lado', function () {
@@ -140,4 +150,49 @@ test('SoundFont 3: las muestras comprimidas se reconocen y piden decodificarse',
 
 test('un archivo que no es SoundFont da un error claro', function () {
   assert.throws(function () { SF.leer(new Uint8Array(64)); }, /No es una SoundFont/);
+});
+
+// ------------------------------------------------------------ controles y moduladores enlazados
+
+const sfc = SF.leer(minima.crear({ controlado: true }));
+const ganancia = function (r) { return -200 * Math.log10(r.ganancia); }; // en cB de atenuación
+
+test('moduladores del archivo con un controlador: valen lo del reposo, o lo que pase quien llame', function () {
+  const a = ganancia(SF.regiones(sfc, 3, 69, 127, false)[0]);
+  // CC7 en reposo = 100 (100/127 de 100 cB), y a velocidad 127 la norma no atenúa nada más
+  cerca(a, 100 * 100 / 127, 1e-6);
+  cerca(ganancia(SF.regiones(sfc, 3, 69, 127, false, { cc: { 7: 127 } })[0]), 100, 1e-6);
+  cerca(ganancia(SF.regiones(sfc, 3, 69, 127, false, { cc: { 7: 0 } })[0]), 0, 1e-6);
+  // sin los controles, el resto de presets suena como siempre
+  cerca(SF.regiones(sf, 0, 70, 100, false)[0].pan, SF.regiones(sf, 0, 70, 100, false, {})[0].pan, 0);
+});
+
+test('moduladores enlazados: la salida de uno es la fuente del otro, y un ciclo no cuelga', function () {
+  for (const v of [1, 64, 127]) {
+    // la velocidad llega al paneo pasando por el modulador 2: 2 × (100 × v/127) décimas de por ciento
+    cerca(SF.regiones(sfc, 3, 69, v, false)[0].pan, (2 * 100 * (v / 127)) / 500, 1e-9);
+  }
+  // el ciclo entre los moduladores 3 y 4 vale cero y termina
+  assert.equal(SF.regiones(sfc, 3, 69, 100, false).length, 1);
+});
+
+test('moduladores por defecto de la norma: no hacen nada en reposo, y responden a los controles', function () {
+  const base = SF.regiones(sf, 0, 70, 100, false)[0];
+  assert.equal(base.vibrato, null);
+  // la rueda de modulación abre un vibrato de 50 cents; la presión, otro tanto
+  const rueda = SF.regiones(sf, 0, 70, 100, false, { cc: { 1: 127 } })[0];
+  assert.equal(rueda.vibrato.cents, 50);
+  const medio = SF.regiones(sf, 0, 70, 100, false, { presion: 127 / 2 })[0];
+  cerca(medio.vibrato.cents, 25, 1e-9);
+  // la expresión (CC11) atenúa hasta 96 dB, el paneo (CC10) mueve la región
+  cerca(ganancia(SF.regiones(sf, 0, 70, 100, false, { cc: { 11: 0 } })[0]) - ganancia(base), 960, 1e-6);
+  const izq = SF.regiones(sf, 0, 70, 100, false, { cc: { 10: 0 } })[0];
+  const der = SF.regiones(sf, 0, 70, 100, false, { cc: { 10: 127 } })[0];
+  assert.ok(izq.pan < base.pan && der.pan > base.pan);
+  assert.ok(izq.pan >= -1 && der.pan <= 1);
+  // los controles raros no rompen: NaN, fuera de rango o de otro tipo
+  for (const c of [{ cc: { 1: NaN, 11: 'x' }, rueda: Infinity, presion: -4, sensibilidad: null }, null, undefined, 5]) {
+    const r = SF.regiones(sf, 0, 70, 100, false, c)[0];
+    assert.ok(Number.isFinite(r.ganancia) && Math.abs(r.pan) <= 1 && r.semitonos != null);
+  }
 });

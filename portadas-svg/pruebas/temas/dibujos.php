@@ -94,8 +94,8 @@ return [
             igual('', Adorno::de(null)->friso(new Rectangulo(0.0, 0.0, 36.0, 6.0), '#000000'));
             Generador::escribir(libroDeEjemplo(), "$dir/sin");
             Generador::escribir(libroDeEjemplo(['tradicion' => 'griega']), "$dir/con");
-            $sin = (string) file_get_contents("$dir/sin/contratapa.svg");
-            $con = (string) file_get_contents("$dir/con/contratapa.svg");
+            $sin = leer("$dir/sin/contratapa.svg");
+            $con = leer("$dir/con/contratapa.svg");
             verdadero(str_contains($sin, '<line') && !str_contains($sin, '<polyline'), 'sin tradición, la contratapa lleva su raya');
             verdadero(str_contains($con, '<polyline') && !str_contains($con, '<line'), 'con tradición, el friso sustituye a la raya');
         });
@@ -133,7 +133,7 @@ return [
 
         $mal = [];
         foreach (Catalogo::categorias() as $categoria) {
-            foreach (['clasica', 'sobria', 'tipografica'] as $plantilla) {
+            foreach (plantillasConAdornos() as $plantilla) {
                 $colores = Plantilla::crear($plantilla)->paleta((float) $categoria['tono']);
                 $texto = $contraste($colores['texto'], $colores['fondo']);
                 $acento = $contraste($colores['acento'], $colores['fondo']);
@@ -174,8 +174,8 @@ return [
         conCarpeta(function (string $dir): void {
             Generador::escribir(libroDeEjemplo(), "$dir/sin");
             Generador::escribir(libroDeEjemplo(['categoria' => 'poesia']), "$dir/con");
-            $sin = (string) file_get_contents("$dir/sin/contratapa.svg");
-            $con = (string) file_get_contents("$dir/con/contratapa.svg");
+            $sin = leer("$dir/sin/contratapa.svg");
+            $con = leer("$dir/con/contratapa.svg");
             verdadero(substr_count($con, '<polyline') > substr_count($sin, '<polyline'), 'la lira no está');
             igual(0, substr_count($sin, '<polyline'));
         });
@@ -189,7 +189,7 @@ return [
             Generador::escribir(libroDeEjemplo(['paginas' => 224]), "$dir/sin");
             Generador::escribir(libroDeEjemplo(['categoria' => 'leyes', 'plantilla' => 'sobria']), "$dir/sobria");
             Generador::escribir(libroDeEjemplo(['plantilla' => 'sobria']), "$dir/sobria-sin");
-            $lineas = static fn (string $ruta): int => substr_count((string) file_get_contents($ruta), '<polyline');
+            $lineas = static fn (string $ruta): int => substr_count(leer($ruta), '<polyline');
             verdadero($lineas("$dir/ancho/lomo.svg") > 0, 'el lomo de 11,2 mm no lleva motivo');
             igual(0, $lineas("$dir/estrecho/lomo.svg")); // 3 mm: no cabe
             igual(0, $lineas("$dir/sin/lomo.svg"));
@@ -200,7 +200,7 @@ return [
     'Los dibujos no cambian sin querer' => function (): void {
         $ruta = __DIR__ . '/../dibujos.json';
         $ahora = huellasDeDibujos();
-        $leidas = is_file($ruta) ? json_decode((string) file_get_contents($ruta), true) : null;
+        $leidas = is_file($ruta) ? json_decode(leer($ruta), true) : null;
         if (!is_array($leidas)) {
             throw new RuntimeException('falta pruebas/dibujos.json: se crea con `php pruebas/ejecutar.php --actualizar-dibujos`');
         }
@@ -224,7 +224,7 @@ return [
             Generador::escribir(libroDeEjemplo(['tradicion' => 'griega', 'contratapa' => 'Un texto corto.']), "$dir/corta");
             Generador::escribir(libroDeEjemplo(['tradicion' => 'griega', 'contratapa' => str_repeat('Un texto largo que llega muy abajo. ', 60)]), "$dir/larga");
             Generador::escribir(libroDeEjemplo(['contratapa' => 'Un texto corto.']), "$dir/sin");
-            $marca = static fn (string $ruta): bool => str_contains((string) file_get_contents($ruta), '<g opacity="0.3">');
+            $marca = static fn (string $ruta): bool => str_contains(leer($ruta), '<g opacity="0.3">');
             verdadero($marca("$dir/corta/contratapa.svg"), 'la contratapa corta no lleva marca de agua');
             verdadero(!$marca("$dir/larga/contratapa.svg"), 'la contratapa larga lleva marca de agua y pisaría el texto');
             verdadero(!$marca("$dir/sin/contratapa.svg"), 'sin tradición no hay marca de agua');

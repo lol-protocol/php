@@ -137,6 +137,12 @@ final class Cli
         }
     }
 
+    /** @param array<string, mixed> $datos */
+    private static function json(array $datos): string
+    {
+        return json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n";
+    }
+
     /** @param callable(string): void $errores */
     private static function uso(callable $errores, string $motivo): int
     {
@@ -218,10 +224,10 @@ final class Cli
             'segundos' => round(microtime(true) - $inicio, 2),
         ];
         if ($opciones['manifiesto']) {
-            Generador::guardar("$carpeta/manifiesto.json", json_encode($manifiesto, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
+            Generador::guardar("$carpeta/manifiesto.json", self::json($manifiesto));
         }
         if ($opciones['json']) {
-            $salida(json_encode($manifiesto, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
+            $salida(self::json($manifiesto));
         } elseif (count($entradas) > 1 || $opciones['incremental']) {
             $salida(sprintf("%d libros (%d escritos, %d sin cambios), %d avisos, %s MB, %s s\n", count($entradas), $escritos, count($entradas) - $escritos, $manifiesto['avisos'], number_format($bytes / 1048576, 1, ',', ''), number_format($manifiesto['segundos'], 1, ',', '')));
         }

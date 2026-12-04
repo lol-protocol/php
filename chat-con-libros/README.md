@@ -424,10 +424,25 @@ capítulos en varios idiomas.
 
 El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vectores*.tsv` coincidan.
 
+## Convenciones de código
+
+- **Lo que se repite 3 o más veces va a un ayudante** (DRY). Los que ya hay: `Lineas` (partir un texto en líneas y en
+  filas con tabuladores, de un texto o de un archivo), `Normaliza::leer` (un archivo como UTF-8), `Biblioteca::conversadorDeRuta`
+  (el conversador de un libro o carpeta, con sus sinónimos y su modernización), `Parafrasea::esEstilo`, `Terminal::fallar`
+  (decirlo por STDERR y salir, en `bin/chat.php` y `bin/probar-ia.php`) y, en Java, los mismos `Lineas`, `Normaliza.leer` y `Chat.fallar`.
+  Las formas de datos que se repiten en los docblocks son tipos compartidos: `Pasaje` (en `Libro`), `Turno` y
+  `Respuesta` (en `Dialogo`), `Cita` (en `Conversador`) y `RespuestaHttp` (en `Api`), que se traen con
+  `@phpstan-import-type`. Dos repeticiones no se unifican: casi siempre cuesta más leer el ayudante que la copia.
+- **Las pruebas** comparten `Lineas::filasDelArchivo` (los TSV), `carpeta_temporal` (se borra sola al terminar) y
+  `crear_arbol` (los archivos de un libro de prueba); una aserción de una línea no se factoriza.
+- **El código que queda sin uso se marca `@deprecated`** y se deja donde está (regla del repo), como `lineas_de` en las pruebas.
+- **Una variable pegada a un carácter no ASCII se escribe `{$variable}`** (`"«{$titulo}»"`, no `"«$titulo»"`: PHP lee la
+  segunda como una variable llamada `titulo»`). Una prueba revisa todo el código.
+
 ## Estructura
 
 ```text
-src/          núcleo en PHP: Idioma, Plegado, Normaliza, Equivalencias, Sinonimos, Libro, Lineas, Epub, Biblioteca, Ventanas, Ajustes,
+src/          núcleo en PHP: Idioma, Plegado, Normaliza, Equivalencias, Sinonimos, Libro, Lineas, Epub, Biblioteca, Terminal, Ventanas, Ajustes,
               Modernizador, Parafrasea, Gutenberg, Indice, Conversador, Dialogo, Api, Generador (interfaz), GeneradorClaude (modo con IA)
               y GeneradorError
 bin/          chat.php (la conversación en la terminal), vectores.php (genera los vectores*.tsv), probar-ia.php

@@ -150,9 +150,9 @@ class PhonePattern:
     # in another language's directory.
     LANGUAGE_FORMATS = {
         'fr': [r'(?:\+33[ .]?[1-9]|0[1-9])(?:[ .]?\d{2}){4}'],
-        'de': [r'(?:\+49[ ]?[1-9]\d{1,3}|\(0\d{2,4}\)|0\d{2,4})[ /-]?\d{3,8}(?:-\d{1,4})?'],
+        'de': [r'(?:\+49[ ]?[1-9]\d{1,3}|\(0\d{2,4}\)|0\d{2,4})[ /-]?(?:\d{3,8}|\d{2}(?:[ ]\d{2}){2,3})(?:-\d{1,4})?'],
         'it': [r'(?:\+39[ ]?)?0\d{1,3}[ /-]?\d{4,8}'],
-        'pt': [r'(?:\+351[ ]?)?(?:[2-9]\d[ ]\d{3}[ ]\d{4}|[2-9]\d{2}[ ]\d{3}[ ]\d{3})'],
+        'pt': [r'(?:\+351[ ]?)?(?:[2-9]\d[ ]\d{3}[ ]\d{4}|[2-9]\d[ ]\d{3}[ ]\d{2}[ ]\d{2}|[2-9]\d{2}[ ]\d{3}[ ]\d{3})'],
         'es': [r'(?:\+34[ ]?)?[6-9]\d[ ]\d{3}(?:[ ]\d{2}){2}',
                r'(?:\(\d{1,3}\)[ ]?|\d{1,3}[ -])\d{3}[ -]\d{3,4}'],
     }
@@ -445,7 +445,7 @@ class SingleLineEntrySplitter:
 
     LEADER_CHARS = " \t\n\r\0\x0b.,-–—"
     # At least 2 dots for a dot leader (so "Mrs. John" and "St. Louis" do not split) and at least 2 spaces or dashes.
-    FIELD_DELIMITER = re.compile(r'\s*,\s*|(?:\.\s?){2,}|\t+|[ ]{2,}|[-–—]{2,}')
+    FIELD_DELIMITER = re.compile(r'\s*[,|;]\s*|(?:\.\s?){2,}|\t+|[ ]{2,}|[-–—]{2,}')
 
     @classmethod
     def split(cls, line: str, looks_like_street, surname_word_count: int = 1,
@@ -574,7 +574,7 @@ class MultiLanguagePhoneDirectoryParser:
     # has for a surname. A word many people carry as a surname (Baker, Miller, Bank...) does not belong here.
     # BEGIN generated: palabras/empresas (de data/palabras.json: no se edita aquí, ver bin/generar-palabras.php)
     ENTITY_TYPE_MARKERS = {
-        'es': ['spa', 'srl', 'sa', 'ltda', 'inc', 'comercial', 'empresa', 'negocio', 'tienda', 'restaurante', 'hotel', 'banco', 'farmacia', 'hospital', 'hnos', 'hermanos', 'hijos', 'sucesores', 'taller', 'ferretería', 'clínica', 'panadería', 'carnicería', 'librería', 'zapatería'],
+        'es': ['spa', 'srl', 'sl', 'sa', 'ltda', 'inc', 'comercial', 'empresa', 'negocio', 'tienda', 'restaurante', 'hotel', 'banco', 'farmacia', 'hospital', 'hnos', 'hermanos', 'hijos', 'sucesores', 'taller', 'ferretería', 'clínica', 'panadería', 'carnicería', 'librería', 'zapatería'],
         'en': ['corp', 'inc', 'ltd', 'llc', 'company', 'store', 'shop', 'restaurant', 'hotel', 'bank', 'pharmacy', 'hospital', 'sons', 'bros', 'associates', 'enterprises', 'industries', 'services', 'plumbing', 'garage', 'bakery', 'hardware', 'clinic', 'pub', 'motel'],
         'fr': ['sarl', 'sas', 'eirl', 'eurl', 'magasin', 'restaurant', 'hôtel', 'banque', 'pharmacie', 'hôpital', 'frères', 'boulangerie', 'boucherie', 'garage', 'clinique', 'quincaillerie', 'cabinet'],
         'pt': ['ltda', 'lda', 'eireli', 'empresa', 'comercial', 'loja', 'padaria', 'restaurante', 'hotel', 'banco', 'farmácia', 'hospital', 'irmãos', 'filhos', 'oficina', 'clínica', 'mercearia', 'ferragens', 'sapataria'],
@@ -726,6 +726,8 @@ class MultiLanguagePhoneDirectoryParser:
         if language not in self._entity_patterns:
             self._entity_patterns[language] = re.compile(
                 r'\b(' + '|'.join(re.escape(m) for m in markers) + r')\b', re.IGNORECASE)
+        # "S.L." and "G.m.b.H." are written with their dots: read them as "SL" and "GmbH", the words of the lists.
+        line = re.sub(r'\b(' + _L + r')\.(?=' + _L + r'\b)', r'\1', line)
         match = self._entity_patterns[language].search(line)
         return match.group(1).lower() if match else None
 
