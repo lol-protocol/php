@@ -122,12 +122,12 @@ en la base».
 ## 7. La respuesta
 
 Redacta, con las plantillas de «Qué responder» de [`SOLICITUDES.md`](SOLICITUDES.md), la respuesta a tu persona de
-prueba para acceso, rectificación y supresión. **Mira** que no prometa un plazo que no hayas decidido, que no incluya
-el JSON y que salga de la dirección propia del sitio (cuando exista).
+prueba para acceso, rectificación y supresión. **Mira** que no prometa un plazo distinto del decidido (30 días corridos, provisional ⚖️), que no incluya
+el JSON y que salga de un correo tuyo: el sitio no tiene uno propio.
 
 ## Al terminar
 
 Anota en la hoja aparte, sin datos de nadie: qué pasos fallaron o confundieron, cuánto tardó cada uno y qué
-cambiarías. Con eso se decide lo que sigue pendiente en `SOLICITUDES.md` («Lo que falta»): el plazo de respuesta, el de
-conservación de la nota de cada solicitud y la dirección del correo. Cuando lo hayas
+cambiarías. Con eso se decide lo que sigue pendiente en `SOLICITUDES.md` («Lo que falta»): el plazo de respuesta (provisional), el de
+conservación de la nota de cada solicitud y si basta un formulario como medio de contacto. Cuando lo hayas
 corrido, dilo y se actualiza la fila de ensayo de [`CUMPLIMIENTO-LEY-21719.md`](../../CUMPLIMIENTO-LEY-21719.md).
