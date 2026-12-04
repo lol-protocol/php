@@ -4,6 +4,14 @@ Los cambios de `datos/` y de lo que se calcula con ellos, de lo más reciente a 
 
 Versionado semántico: la **mayor** cambia si se rompe el esquema de `datos/signos.json` o lo que devuelven las consultas; la **menor** cuando se agregan datos, campos o funciones; la **parche** cuando se corrige un texto, una fecha o una figura sin cambiar la forma.
 
+## [1.5.0] - 2026-12-04
+
+### Agregado
+- `manifiesto.tsv`: un manifiesto con una fila por archivo (y una por familia en los generados) con qué es, un emoji, lenguaje, versión probada y versión mínima detectada por la sintaxis, líneas, líneas de código, bytes, definiciones, comentarios, datos en duro, emojis, si es generado o se edita a mano, quién lo prueba y su calidad (🟢 alta, 🟡 media, 🟠 baja, con la razón). Lo genera `generar.py` (`generar_manifiesto.py`; lo que no se mide está en `generar_manifiesto_datos.py`) y `--comprobar` falla si está viejo. Una prueba falla si a un archivo le falta su fila o sobra una.
+
+### Cambiado
+- La tabla «Contenido» del README pasa al manifiesto; el README conserva la leyenda de las columnas.
+
 ## [1.4.0] - 2026-11-30
 
 ### Agregado
