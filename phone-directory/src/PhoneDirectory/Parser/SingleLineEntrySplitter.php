@@ -31,7 +31,8 @@ final class SingleLineEntrySplitter
 
     // Requires at least 2 literal dots for a "dot leader" (so "Mrs. John" and "St. Louis" don't split on
     // their single abbreviation period) and at least 2 literal spaces or dashes for those to count either.
-    private const FIELD_DELIMITER = '/\s*,\s*|(?:\.\s?){2,}|\t+|[ ]{2,}|[-\x{2013}\x{2014}]{2,}/u';
+    // A pipe or a semicolon between fields (a spreadsheet exported as text) separates them too.
+    private const FIELD_DELIMITER = '/\s*[,|;]\s*|(?:\.\s?){2,}|\t+|[ ]{2,}|[-\x{2013}\x{2014}]{2,}/u';
 
     /**
      * $surnameWordCount: with no delimiter to go by (the digit-boundary strategy), the name portion is
