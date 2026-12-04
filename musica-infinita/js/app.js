@@ -709,7 +709,7 @@
     enlazarRango('contra', 'contra', function (v) { if (estado.gen) estado.gen.configurar({ contra: v }); }, pct);
     enlazarRango('cambiosCompas', 'cambiosCompas', function (v) { if (estado.gen) estado.gen.configurar({ cambiosCompas: v }); }, pct);
     enlazarRango('tempo', 'tempo', function (v) { if (estado.gen) estado.gen.configurar({ tempo: v }); }, function (x) { return '×' + x.toFixed(2); });
-    enlazarRango('volumen', 'volumen', function (v) { if (estado.motor) estado.motor.ponerVolumen(v); });
+    enlazarRango('volumen', 'volumen', function (v) { estado.silenciado = false; if (estado.motor) estado.motor.ponerVolumen(v); });
     enlazarRango('reverb', 'reverb', function (v) { if (estado.motor) estado.motor.ponerReverb(v); });
 
     $('semilla').value = estado.ajustes.semilla;
@@ -768,6 +768,11 @@
       else if (k === 'f') pantallaCompleta();
       else if (k === 'r') alternarGrabacion();
       else if (k === 'h') ocultarPanel();
+      else if (k === 'm') alternarSilencio();
+      else if ((k === 'arrowup' || k === 'arrowdown') && !e.target.matches('input[type="range"]')) {
+        e.preventDefault();
+        cambiarVolumen(k === 'arrowup' ? 0.05 : -0.05);
+      } else if (k === '?' || k === '/') avisar(ATAJOS);
     });
 
     // el panel y la pantallita se esconden solos al no mover el ratón
@@ -815,6 +820,25 @@
     guardarApagados();
     pintarLista();
     actualizarGenerador();
+  }
+
+  const ATAJOS = 'Atajos: espacio reproduce o pausa · N otra sección · V visualización · P ajuste de la MilkDrop · F pantalla completa · R grabar · H oculta el panel · ↑ ↓ volumen · M silencio';
+
+  /** Sube o baja el volumen (en pasos de 5 %) moviendo el mismo deslizador, así se guarda y se pinta como si lo movieras. */
+  function cambiarVolumen(paso) {
+    const c = controles.volumen;
+    if (!c) return;
+    const nuevo = Math.max(0, Math.min(1, Math.round((Number(c.el.value) + paso) * 100) / 100));
+    c.el.value = nuevo;
+    c.el.dispatchEvent(new Event('input'));
+    avisar('Volumen ' + Math.round(nuevo * 100) + ' %');
+  }
+
+  /** Silencio y vuelta, sin tocar el ajuste de volumen guardado. */
+  function alternarSilencio() {
+    estado.silenciado = !estado.silenciado;
+    if (estado.motor) estado.motor.ponerVolumen(estado.silenciado ? 0 : Number(estado.ajustes.volumen));
+    avisar(estado.silenciado ? 'Silencio (M para volver)' : 'Sonido');
   }
 
   function ocultarPanel() {

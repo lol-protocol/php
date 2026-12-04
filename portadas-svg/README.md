@@ -140,7 +140,7 @@ datos/frases.json        las frases de la ficha, por idioma
 datos/categorias.json    las 27 categorías de Marcalibros
 datos/tradiciones.json   las tradiciones culturales
 herramientas/pruebas/     pruebas de las herramientas y regresión visual (pruebas/visual/ guarda los PNG)
-herramientas/            kerning.py, preparar-fuentes.py (genera fuentes/, datos/fuentes.json y datos/anchos.json), glifos-extra.py (contornos y palabras compuestas de una fuente tuya) y a-png.sh (SVG a PNG o JPG)
+herramientas/            comun.py (lo que comparten los scripts), kerning.py, preparar-fuentes.py (genera fuentes/, datos/fuentes.json y datos/anchos.json), glifos-extra.py (contornos y palabras compuestas de una fuente tuya) y a-png.sh (SVG a PNG o JPG)
 ejemplos/*.json          libros de ejemplo
 ejemplos/lista.csv       lista de ejemplo, con la ficha armada a partir de los datos
 ejemplos/salida/         SVG de los ejemplos, versionados y comprobados por CI

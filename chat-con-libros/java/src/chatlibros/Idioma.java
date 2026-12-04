@@ -2,7 +2,6 @@ package chatlibros;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -91,12 +90,8 @@ public final class Idioma {
         }
         Map<String, String> datos = new HashMap<>();
         try {
-            for (String linea : Files.readAllLines(ruta, StandardCharsets.UTF_8)) {
-                if (linea.isEmpty() || linea.charAt(0) == '#') {
-                    continue;
-                }
-                int tab = linea.indexOf('\t');
-                datos.put(tab < 0 ? linea : linea.substring(0, tab), tab < 0 ? "" : linea.substring(tab + 1));
+            for (String[] fila : Lineas.filasDelArchivo(ruta, 2)) {
+                datos.put(fila[0], fila.length > 1 ? fila[1] : "");
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);

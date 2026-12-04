@@ -1,8 +1,6 @@
 """Exportes de colores: colores.jsonl y el gazetteer (forma, idioma, concepto y hex)."""
-import csv
-import io
 import json
-from md import orden_idiomas
+from md import codigos_de, orden_idiomas, tsv
 from normalizacion import normalizar
 
 
@@ -26,7 +24,7 @@ def _rgb(color):
 
 def colores_jsonl(d):
     """Una línea JSON por color CSS, con todo lo que se sabe de él en los 30 idiomas."""
-    codigos = [c for c, _ in d["idiomas"]]
+    codigos = codigos_de(d["idiomas"])
     gramaticales = {}
     for f in d["categorias"]:
         gramaticales.setdefault(f["concepto"], {}).setdefault(f["idioma"], []).append(
@@ -109,11 +107,7 @@ def filas_gazetteer(d):
 
 def gazetteer_tsv(d, filas=None):
     """El gazetteer como TSV. `filas` son las de filas_gazetteer(d) si ya se calcularon (ordenarlas cuesta)."""
-    salida = io.StringIO()
-    escritor = csv.writer(salida, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
-    escritor.writerow(COLUMNAS_GAZETTEER)
-    escritor.writerows(filas_gazetteer(d) if filas is None else filas)
-    return salida.getvalue()
+    return tsv(COLUMNAS_GAZETTEER, filas_gazetteer(d) if filas is None else filas)
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.

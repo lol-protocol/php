@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const S = require('../js/sesiones.js');
 const VP = require('../js/visual-puro.js');
 
-const ESTILOS = ['ambiente', 'pop', 'orquestal', 'chip', 'lofi', 'cajita'];
+const ESTILOS = ['ambiente', 'pop', 'orquestal', 'chip', 'lofi', 'cajita', 'bossa', 'blues', 'rock', 'barroco', 'tango', 'jazz'];
 const AJ = { fidelidad: 0.7, variacion: 0.4, colorModal: 0.3, contra: 0.6, cambiosCompas: 0.15, tempo: 1, estilo: 'pop' };
 
 function fav(nombre, semilla, extra) {
@@ -24,7 +24,7 @@ function azarFijo(valores) {
 test('ajustes: se recortan a sus rangos, se descarta lo desconocido y el estilo debe existir', function () {
   const a = S.sanearAjustes({ fidelidad: 5, variacion: -1, tempo: 9, contra: '0.5', colorModal: 'mucho', cambiosCompas: null, estilo: 'pop', otra: 1, __proto__x: 2 }, { estilos: ESTILOS });
   assert.deepEqual(a, { fidelidad: 1, variacion: 0, tempo: 1.4, contra: 0.5, estilo: 'pop' });
-  assert.deepEqual(S.sanearAjustes({ estilo: 'rock' }, { estilos: ESTILOS }), {});
+  assert.deepEqual(S.sanearAjustes({ estilo: 'no-existe' }, { estilos: ESTILOS }), {});
   assert.deepEqual(S.sanearAjustes({ estilo: 'auto' }, { estilos: ESTILOS }), { estilo: 'auto' });
   assert.deepEqual(S.sanearAjustes(null), {});
   const app = S.sanearAjustesApp({ volumen: 3, reverb: 0.5, modoVisual: 'espectro', autoVisual: true, bits: 24, semilla: 'a<b>c', xx: 1 }, { modos: ['espectro', 'notas'] });

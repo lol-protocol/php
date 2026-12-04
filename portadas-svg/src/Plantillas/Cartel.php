@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace PortadasSvg\Plantillas;
 
 use PortadasSvg\Color;
-use PortadasSvg\Frases;
 use PortadasSvg\Libro;
 use PortadasSvg\Mayusculas;
 use PortadasSvg\Plantilla;
@@ -30,9 +29,7 @@ final class Cartel extends Plantilla
     private const SUBTITULO_TAMANO_MAX = 5.0;
     /** Autor: distancia de su línea base al margen inferior, tamaño y espaciado entre letras. */
     private const AUTOR_ARRIBA_DEL_MARGEN = 6.0;
-    private const AUTOR_TAMANO_MAX = 6.0;
-    private const AUTOR_TAMANO_MIN = 3.4;
-    private const AUTOR_ESPACIADO = 1.6;
+    private const AUTOR = [6.0, 3.4, 1.6];
     /** Línea de arriba con la colección y el volumen: distancia de su línea base al borde superior del corte, tamaño y espaciado, y separación de la regla fina que la subraya. */
     private const CABECERA_Y = 19.0;
     private const CABECERA_TAMANO_MAX = 3.2;
@@ -44,8 +41,6 @@ final class Cartel extends Plantilla
     private const CONTRATAPA_FRANJA = 9.0;
     /** Traductor: separación bajo el autor y tamaño. */
     private const TRADUCTOR_SEPARACION = 6.0;
-    private const TRADUCTOR_TAMANO_MAX = 3.4;
-    private const TRADUCTOR_TAMANO_MIN = 2.4;
 
     /** El cartel es solo letra: no dibuja la imagen del libro. */
     public function dibujaImagen(): bool
@@ -53,15 +48,10 @@ final class Cartel extends Plantilla
         return false;
     }
 
-    public function coloresPorDefecto(): array
-    {
-        return ['fondo' => '#f4f1ea', 'texto' => '#16161a', 'acento' => '#e8452c'];
-    }
+    protected const COLORES = ['fondo' => '#f4f1ea', 'texto' => '#16161a', 'acento' => '#e8452c'];
 
-    public function paleta(float $tono): array
-    {
-        return ['fondo' => Color::hsl($tono, 0.30, 0.94), 'texto' => Color::hsl($tono, 0.30, 0.10), 'acento' => Color::hsl($tono, 0.52, 0.36)];
-    }
+    /** Saturación y luminosidad de cada color de un libro con categoría; el tono lo da la categoría. */
+    protected const PALETA = ['fondo' => [0.30, 0.94], 'texto' => [0.30, 0.10], 'acento' => [0.52, 0.36]];
 
     public function familia(): string
     {
@@ -120,10 +110,8 @@ final class Cartel extends Plantilla
             $svg .= $this->rotulo($libro->textos->subtitulo, $x, $arriba + self::SUBTITULO_TAMANO_MAX * self::ASCENDENTE, $ancho, self::SUBTITULO_TAMANO_MAX, 3.2, 'start', $colores['texto']);
         }
         $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
-        $svg .= $this->rotulo(Mayusculas::de($libro->textos->autor, $libro->idioma), $x, $autorY, $ancho, self::AUTOR_TAMANO_MAX, self::AUTOR_TAMANO_MIN, 'start', $colores['texto'], ['letter-spacing' => self::AUTOR_ESPACIADO, 'font-weight' => 'bold']);
-        if ($libro->textos->traductor !== '') {
-            $svg .= $this->rotulo(Frases::texto($libro->idioma, 'traduccion_rotulo', ['traductor' => $libro->textos->traductor]), $x, $autorY + self::TRADUCTOR_SEPARACION, $ancho, self::TRADUCTOR_TAMANO_MAX, self::TRADUCTOR_TAMANO_MIN, 'start', $colores['texto']);
-        }
+        $svg .= $this->rotuloDelAutor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', $colores['texto'], ['font-weight' => 'bold']);
+        $svg .= $this->rotuloDelTraductor($libro, $x, $autorY + self::TRADUCTOR_SEPARACION, $ancho, 'start');
 
         // La colección y el volumen ya van arriba: el pie solo lleva la editorial.
         return $libro->textos->editorial === '' ? $svg : $svg . $this->rotulo($libro->textos->editorial, $x, $panel->y + $panel->alto - self::MARGEN / 2 + 2.0, $ancho, self::PIE_TAMANO_MAX, self::PIE_TAMANO_MIN, 'start', $colores['texto']);
