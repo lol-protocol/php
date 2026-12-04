@@ -4,7 +4,9 @@ import json
 from construccion.frases import cargar_frases, elegir_frase
 
 from apoyo_generador import CONFIG
-from rutas import CATALOGO, cargar_json  # noqa: E402, F401
+from rutas import CATALOGO, RAIZ, cargar_json
+
+
 def test_frases_en_dominio_publico_y_dibujables():
     import texto
     from qa import validar_frases
