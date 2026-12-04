@@ -4,9 +4,41 @@
 const MAX_TURNOS = 3;
 const API = 'api.php';
 
+// Los textos de la página vienen del servidor, en el idioma del libro elegido (datos/idiomas/<código>.tsv).
+let textos = {};
+let idiomaActual = 'es';
+
+function t(clave, datos) {
+  let texto = (textos[idiomaActual] || textos.es || {})[clave] || (textos.es || {})[clave] || '';
+  for (const [nombre, valor] of Object.entries(datos || {})) {
+    texto = texto.split('{' + nombre + '}').join(String(valor));
+  }
+  return texto;
+}
+
+function aplicarIdioma() {
+  const opcion = selLibro.selectedOptions[0];
+  idiomaActual = (opcion && opcion.dataset.idioma) || 'es';
+  document.documentElement.lang = idiomaActual;
+  for (const e of document.querySelectorAll('[data-t]')) {
+    const texto = t(e.dataset.t);
+    if (texto) e.textContent = texto;
+  }
+  for (const e of document.querySelectorAll('[data-t-placeholder]')) {
+    const texto = t(e.dataset.tPlaceholder);
+    if (texto) e.placeholder = texto;
+  }
+  // La casilla del estilo solo tiene sentido en un libro con tabla de modernización.
+  const conEstilos = !!opcion && opcion.dataset.estilos === '1';
+  campoEstilo.hidden = !conEstilos;
+  if (!conEstilos) casillaOriginal.checked = false;
+  notaIaTexto();
+}
+
 const selLibro = document.getElementById('libro');
 const casillaIa = document.getElementById('usar-ia');
 const casillaOriginal = document.getElementById('estilo-original');
+const campoEstilo = document.getElementById('campo-estilo');
 const notaIa = document.getElementById('nota-ia');
 const conversacion = document.getElementById('conversacion');
 const errorCaja = document.getElementById('error');
@@ -15,6 +47,20 @@ const entrada = document.getElementById('pregunta');
 const boton = document.getElementById('enviar');
 
 let historial = [];
+let ia = { disponible: false, motivo: '' };
+
+function notaIaTexto() {
+  notaIa.textContent = ia.disponible ? t('ia-nota') : t('ia-no') + ' ' + (ia.motivo || '');
+}
+
+// Un texto de la página en el idioma de un libro (para la lista de libros, donde cada uno va en el suyo).
+function tEn(idioma, clave, datos) {
+  const antes = idiomaActual;
+  idiomaActual = idioma || 'es';
+  const texto = t(clave, datos);
+  idiomaActual = antes;
+  return texto;
+}
 
 function mostrarError(texto) {
   errorCaja.textContent = texto;
@@ -35,11 +81,7 @@ function agregarUsuario(texto) {
   caja.scrollIntoView({ block: 'end' });
 }
 
-const ETIQUETAS = {
-  reglas: 'Respuesta por reglas',
-  busqueda: 'Pasajes del libro, sin IA',
-  ia: 'Redactada con IA a partir de pasajes del libro',
-};
+const ETIQUETAS = { reglas: 'etiqueta.reglas', busqueda: 'etiqueta.busqueda', ia: 'etiqueta.ia' };
 
 function agregarLibro(r) {
   const caja = elemento('div', 'msg libro' + (r.aviso ? ' aviso-caja' : ''));
@@ -47,7 +89,7 @@ function agregarLibro(r) {
   caja.appendChild(elemento('p', 'texto', r.texto));
   if (Array.isArray(r.citas) && r.citas.length > 0) {
     const detalles = elemento('details');
-    detalles.appendChild(elemento('summary', '', 'Pasajes usados (' + r.citas.length + ')'));
+    detalles.appendChild(elemento('summary', '', t('pasajes', { n: r.citas.length })));
     for (const c of r.citas) {
       const cita = elemento('blockquote');
       cita.appendChild(elemento('span', 'cap', c.capitulo));
@@ -56,7 +98,7 @@ function agregarLibro(r) {
     }
     caja.appendChild(detalles);
   }
-  caja.appendChild(elemento('span', 'etiqueta', ETIQUETAS[r.modo] || ''));
+  caja.appendChild(elemento('span', 'etiqueta', t(ETIQUETAS[r.modo] || '')));
   conversacion.appendChild(caja);
   caja.scrollIntoView({ block: 'end' });
 }
@@ -65,13 +107,9 @@ function reiniciar() {
   historial = [];
   conversacion.replaceChildren();
   mostrarError('');
+  aplicarIdioma();
   const opcion = selLibro.selectedOptions[0];
-  const titulo = opcion ? opcion.dataset.titulo : 'el libro';
-  agregarLibro({
-    modo: 'reglas',
-    texto: 'Hola. Estás hablando con «' + titulo + '». Pregúntame lo que quieras sobre el libro: te respondo con sus pasajes.',
-    citas: [],
-  });
+  agregarLibro({ modo: 'reglas', texto: t('saludo', { titulo: opcion ? opcion.dataset.titulo : '' }), citas: [] });
 }
 
 async function cargar() {
@@ -79,30 +117,29 @@ async function cargar() {
     const r = await fetch(API + '?accion=libros');
     const datos = await r.json();
     if (!r.ok) throw new Error(datos.error || 'No pude cargar los libros.');
+    textos = datos.textos || {};
     for (const l of datos.libros) {
       const o = document.createElement('option');
       o.value = l.id;
       if (l.error) {
         // Un EPUB que no se pudo leer: aparece, pero no se puede elegir, y dice por qué.
         o.disabled = true;
-        o.textContent = l.titulo + ' (no se pudo leer: ' + l.error + ')';
+        o.textContent = l.titulo + ' (' + tEn(l.idioma, 'ilegible', { motivo: l.error }) + ')';
       } else {
-        const coleccion = l.libros > 0 ? ' · colección de ' + l.libros + ' libros' : '';
+        const coleccion = l.libros > 0 ? ' · ' + tEn(l.idioma, 'coleccion', { n: l.libros }) : '';
         o.textContent = l.titulo + ' — ' + l.autor + coleccion;
       }
       o.dataset.titulo = l.titulo;
+      o.dataset.idioma = l.idioma || 'es';
+      o.dataset.estilos = l.estilos ? '1' : '';
       selLibro.appendChild(o);
     }
     if (datos.libros.length === 0) {
-      mostrarError('No hay libros: pon un .txt o un .epub en ejemplos/ o en mis-libros/ (o una carpeta con varios libros).');
+      mostrarError(t('sin-libros'));
       boton.disabled = true;
     }
-    if (datos.ia.disponible) {
-      notaIa.textContent = 'Al usarla se envían tu pregunta, los últimos turnos y los pasajes encontrados a la API de Anthropic (no el libro entero).';
-    } else {
-      casillaIa.disabled = true;
-      notaIa.textContent = 'No disponible. ' + (datos.ia.motivo || '');
-    }
+    ia = datos.ia;
+    casillaIa.disabled = !ia.disponible;
     reiniciar();
   } catch (e) {
     mostrarError(e.message || 'No pude cargar los libros.');
@@ -118,7 +155,7 @@ formulario.addEventListener('submit', async (ev) => {
   agregarUsuario(pregunta);
   entrada.value = '';
   boton.disabled = true;
-  boton.textContent = 'Buscando…';
+  boton.textContent = t('buscando');
   try {
     const r = await fetch(API + '?accion=preguntar', {
       method: 'POST',
@@ -127,22 +164,22 @@ formulario.addEventListener('submit', async (ev) => {
         libro: selLibro.value,
         pregunta,
         modo: casillaIa.checked ? 'ia' : 'sin-ia',
-        estilo: casillaOriginal.checked ? 'original' : 'moderno',
+        estilo: casillaOriginal.checked && !campoEstilo.hidden ? 'original' : 'moderno',
         historial,
       }),
     });
     const datos = await r.json();
-    if (!r.ok) throw new Error(datos.error || 'Algo salió mal.');
+    if (!r.ok) throw new Error(datos.error || t('error') || 'Algo salió mal.');
     agregarLibro(datos);
     if (datos.modo !== 'reglas') {
       historial.push({ pregunta, respuesta: datos.texto });
       historial = historial.slice(-MAX_TURNOS);
     }
   } catch (e) {
-    mostrarError(e.message || 'Algo salió mal.');
+    mostrarError(e.message || t('error') || 'Algo salió mal.');
   } finally {
     boton.disabled = false;
-    boton.textContent = 'Preguntar';
+    boton.textContent = t('preguntar');
     entrada.focus();
   }
 });

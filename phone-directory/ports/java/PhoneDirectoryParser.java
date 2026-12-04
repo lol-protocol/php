@@ -234,9 +234,9 @@ final class PhonePattern {
     // in another language's directory.
     private static final Map<String, List<String>> LANGUAGE_FORMATS = Map.of(
         "fr", List.of("(?:\\+33[ .]?[1-9]|0[1-9])(?:[ .]?\\d{2}){4}"),
-        "de", List.of("(?:\\+49[ ]?[1-9]\\d{1,3}|\\(0\\d{2,4}\\)|0\\d{2,4})[ /-]?\\d{3,8}(?:-\\d{1,4})?"),
+        "de", List.of("(?:\\+49[ ]?[1-9]\\d{1,3}|\\(0\\d{2,4}\\)|0\\d{2,4})[ /-]?(?:\\d{3,8}|\\d{2}(?:[ ]\\d{2}){2,3})(?:-\\d{1,4})?"),
         "it", List.of("(?:\\+39[ ]?)?0\\d{1,3}[ /-]?\\d{4,8}"),
-        "pt", List.of("(?:\\+351[ ]?)?(?:[2-9]\\d[ ]\\d{3}[ ]\\d{4}|[2-9]\\d{2}[ ]\\d{3}[ ]\\d{3})"),
+        "pt", List.of("(?:\\+351[ ]?)?(?:[2-9]\\d[ ]\\d{3}[ ]\\d{4}|[2-9]\\d[ ]\\d{3}[ ]\\d{2}[ ]\\d{2}|[2-9]\\d{2}[ ]\\d{3}[ ]\\d{3})"),
         "es", List.of("(?:\\+34[ ]?)?[6-9]\\d[ ]\\d{3}(?:[ ]\\d{2}){2}",
                       "(?:\\(\\d{1,3}\\)[ ]?|\\d{1,3}[ -])\\d{3}[ -]\\d{3,4}")
     );
@@ -654,7 +654,7 @@ final class SingleLineEntrySplitter {
     private static final String LEADER_CHARS = " \t\n\r\0\u000b.,-–—";
     private static final String TRIM_CHARS = " \n\r\t\u000b\0";
     // At least 2 dots for a dot leader (so "Mrs. John" and "St. Louis" do not split) and at least 2 spaces or dashes.
-    private static final Pattern FIELD_DELIMITER = Pattern.compile("\\s*,\\s*|(?:\\.\\s?){2,}|\\t+|[ ]{2,}|[-–—]{2,}");
+    private static final Pattern FIELD_DELIMITER = Pattern.compile("\\s*[,|;]\\s*|(?:\\.\\s?){2,}|\\t+|[ ]{2,}|[-–—]{2,}");
     private static final Pattern STARTS_WITH_DIGIT = Pattern.compile("^\\d");
     private static final Pattern FROM_FIRST_DIGIT = Pattern.compile("\\d.*", Pattern.DOTALL);
 
@@ -849,7 +849,7 @@ class MultiLanguagePhoneDirectoryParser {
     // for a surname. A word many people carry as a surname (Baker, Miller, Bank...) does not belong here.
     // BEGIN generated: palabras/empresas (de data/palabras.json: no se edita aquí, ver bin/generar-palabras.php)
     private static final Map<String, List<String>> ENTITY_TYPE_MARKERS = Map.of(
-        "es", List.of("spa", "srl", "sa", "ltda", "inc", "comercial", "empresa", "negocio", "tienda", "restaurante", "hotel", "banco", "farmacia", "hospital", "hnos", "hermanos", "hijos", "sucesores", "taller", "ferretería", "clínica", "panadería", "carnicería", "librería", "zapatería"),
+        "es", List.of("spa", "srl", "sl", "sa", "ltda", "inc", "comercial", "empresa", "negocio", "tienda", "restaurante", "hotel", "banco", "farmacia", "hospital", "hnos", "hermanos", "hijos", "sucesores", "taller", "ferretería", "clínica", "panadería", "carnicería", "librería", "zapatería"),
         "en", List.of("corp", "inc", "ltd", "llc", "company", "store", "shop", "restaurant", "hotel", "bank", "pharmacy", "hospital", "sons", "bros", "associates", "enterprises", "industries", "services", "plumbing", "garage", "bakery", "hardware", "clinic", "pub", "motel"),
         "fr", List.of("sarl", "sas", "eirl", "eurl", "magasin", "restaurant", "hôtel", "banque", "pharmacie", "hôpital", "frères", "boulangerie", "boucherie", "garage", "clinique", "quincaillerie", "cabinet"),
         "pt", List.of("ltda", "lda", "eireli", "empresa", "comercial", "loja", "padaria", "restaurante", "hotel", "banco", "farmácia", "hospital", "irmãos", "filhos", "oficina", "clínica", "mercearia", "ferragens", "sapataria"),
@@ -1037,6 +1037,8 @@ class MultiLanguagePhoneDirectoryParser {
         }
     }
 
+    private static final Pattern DOTTED_INITIAL = Pattern.compile("\\b(\\p{L})\\.(?=\\p{L}\\b)", Pattern.UNICODE_CHARACTER_CLASS);
+
     private static synchronized String extractBusinessType(String line, String language) {
         List<String> markers = ENTITY_TYPE_MARKERS.getOrDefault(language, List.of());
         if (markers.isEmpty()) {
@@ -1048,6 +1050,8 @@ class MultiLanguagePhoneDirectoryParser {
             return Pattern.compile("\\b(" + String.join("|", quoted) + ")\\b",
                 Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS);
         });
+        // "S.L." and "G.m.b.H." are written with their dots: read them as "SL" and "GmbH", the words of the lists.
+        line = DOTTED_INITIAL.matcher(line).replaceAll("$1");
         Matcher match = pattern.matcher(line);
         return match.find() ? match.group(1).toLowerCase(Locale.ROOT) : null;
     }

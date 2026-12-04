@@ -9,6 +9,8 @@ namespace ChatLibros;
  * En un libro con párrafos de una página, un párrafo gana la búsqueda solo por tener muchas
  * palabras, y la respuesta tiene que mostrar el trozo que importa. Cada ventana conserva el
  * capítulo de su párrafo. Solo PHP: la versión en Java busca por párrafos.
+ *
+ * @phpstan-import-type Pasaje from Libro
  */
 final class Ventanas
 {
@@ -34,12 +36,12 @@ final class Ventanas
     }
 
     /**
-     * Un párrafo de menos de $corto caracteres («Y dijo don Quijote:», «—preguntó Maritornes.»)
+     * Un párrafo de menos de $corto caracteres («Y dijo él:», «—preguntó ella.»)
      * se une con el siguiente del mismo capítulo: solo no dice nada y, con el peso del título,
      * ganaría la búsqueda sin tener contenido.
      *
-     * @param list<array{capitulo:string, texto:string}> $parrafos
-     * @return list<array{capitulo:string, texto:string}>
+     * @param list<Pasaje> $parrafos
+     * @return list<Pasaje>
      */
     public static function unirCortos(array $parrafos, int $corto): array
     {
@@ -71,8 +73,8 @@ final class Ventanas
      * Ventanas de $tamano oraciones que avanzan de $tamano - $solape en $tamano - $solape. Un
      * párrafo con $tamano oraciones o menos es una sola ventana.
      *
-     * @param list<array{capitulo:string, texto:string}> $parrafos
-     * @return list<array{capitulo:string, texto:string}>
+     * @param list<Pasaje> $parrafos
+     * @return list<Pasaje>
      */
     public static function partir(array $parrafos, int $tamano, int $solape, int $corto = 0): array
     {

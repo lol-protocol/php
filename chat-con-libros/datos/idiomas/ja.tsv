@@ -11,6 +11,7 @@
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	ja
 nombre	日本語
 escritura	cjk
@@ -37,12 +38,54 @@ mensaje.resumen.sin-temas	特にありません
 mensaje.resumen.inicio	冒頭は次のとおりです：「{texto}」
 mensaje.no-encuentro	『{titulo}』にはそれが見つかりません。別の言葉で試すか、本の話題について聞いてください。
 mensaje.cita.cabecera	本にはこう書かれています：
-mensaje.estilo.no-disponible	この本は原文のまま引用します。今のところ「現代風」と「原文」のスタイルはスペイン語の長い本だけで使えます。
 mensaje.separador	、
 mensaje.y	と
 mensaje.varios-autores	複数の著者
 mensaje.coleccion.titulo	このコレクションは『{titulo}』で、次の本をまとめています：{obras}。
 mensaje.coleccion.resumen	『{titulo}』（{autor}）は {n} 冊をまとめています：{obras}。よく出てくる言葉：{temas}。
-mensaje.titulo-entre-comillas	『{texto}』
+mensaje.comillas	『{texto}』
+intencion.por-que.contiene	なぜ|どうして
+intencion.quien.contiene	誰
+intencion.donde.contiene	どこ
+mensaje.presentacion.por-que	理由は{donde}にあります：
+mensaje.presentacion.quien	これは{donde}で語られています：
+mensaje.presentacion.donde	場所は{donde}に出てきます：
+mensaje.presentacion.defecto	{donde}によると：
+mensaje.tambien	あわせて：
+mensaje.texto-original	原文：
+mensaje.estilo.original	原文スタイル：本に書かれているとおりに表示します。現代語で見るには /moderno と入力してください。
+mensaje.estilo.moderno	現代語スタイル：現代語で説明し、原文をその下に示します。本のとおりに見るには /original と入力してください。
+mensaje.estilo.no-disponible	この本には現代語化の表（<本>.modernizar.json）がないため、常にそのまま表示します。
 mensaje.sin-titulo	無題の本
 mensaje.sin-autor	著者不明
+mensaje.web.titulo	本とチャット
+mensaje.web.sub	本に質問してください。本の中の一節で答えます。
+mensaje.web.libro	本
+mensaje.web.estilo-original	著者が書いたとおりに表示する
+mensaje.web.usar-ia	AI（Claude）で回答を作成する
+mensaje.web.ia-nota	使うと、質問、直近のやり取り、見つかった一節が Anthropic の API に送られます（本全体は送りません）。
+mensaje.web.ia-no	利用できません。
+mensaje.web.pregunta	質問
+mensaje.web.ejemplo	この本についての質問を入力してください
+mensaje.web.preguntar	質問する
+mensaje.web.buscando	検索中…
+mensaje.web.saludo	こんにちは。『{titulo}』と話しています。本について何でも聞いてください。本の一節で答えます。
+mensaje.web.pasajes	使った一節（{n}）
+mensaje.web.coleccion	{n} 冊のコレクション
+mensaje.web.ilegible	読み込めませんでした：{motivo}
+mensaje.web.sin-libros	本がありません。.txt か .epub を ejemplos/ または mis-libros/ に置いてください（複数の本を入れたフォルダも可）。
+mensaje.web.error	問題が起きました。
+mensaje.web.error-carga	本を読み込めませんでした。
+mensaje.web.etiqueta.reglas	ルールによる回答
+mensaje.web.etiqueta.busqueda	本の一節（AI なし）
+mensaje.web.etiqueta.ia	本の一節をもとに AI が作成
+mensaje.error.libro	その本は利用できません。
+mensaje.error.larga	質問が長すぎます（最大 {max} 文字）。
+mensaje.error.ia	AI モードは利用できません。{motivo}
+mensaje.error.ilegible	その本を読み込めませんでした：{motivo}
+mensaje.error.sin-texto	その本には読めるテキストがありません。
+mensaje.cli.cabecera	『{titulo}』、{autor} — {n} 件の一節（{idioma}）。
+mensaje.cli.cabecera-coleccion	『{titulo}』、{autor} — {libros} 冊、{n} 件の一節（{idioma}）。
+mensaje.cli.ia	AI モード：質問、直近のやり取り、見つかった一節が Anthropic の API に送られます（本全体は送りません）。
+mensaje.cli.estilo	{estilo}スタイル：/original は本のとおりに表示し、/moderno は現代の言葉で語ります。
+mensaje.cli.escribe	質問を入力してください（または “salir”）。

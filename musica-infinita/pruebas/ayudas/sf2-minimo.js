@@ -7,6 +7,9 @@
 //               moduladores explícitos (velocidad al filtro y nota al paneo).
 //   Preset 0:2  "Estéreo": una muestra izquierda y una derecha enlazadas, sin paneo.
 //   Preset 128:0 "Batería": una zona de bombo con clase exclusiva.
+//   Preset 0:3  "Controlado" (solo con opciones.controlado): moduladores explícitos con un
+//               controlador (CC7 a la atenuación), dos enlazados (la velocidad llega al paneo
+//               pasando por otro modulador) y dos enlazados en ciclo.
 //
 // Las muestras son senos con bucle. Con opciones.ogg (cuatro trozos de Ogg Vorbis) arma una
 // SoundFont 3: las muestras son esos trozos y la versión del archivo es la 3.
@@ -150,6 +153,16 @@ function crear(opciones) {
   igen.push(gen(53, 2));
   nuevaZona();
   igen.push(gen(53, 3));
+  // Controlado: moduladores con controles, enlazados y un ciclo
+  if (opciones.controlado) {
+    nuevaZona();
+    igen.push(gen(53, 0));
+    imod.push(mod(0x0087, 48, 100, 0, 0)); // 0: CC7 a la atenuación, 100 cB
+    imod.push(mod(0x0002, 0x8000 | 2, 100, 0, 0)); // 1: velocidad, al modulador 2
+    imod.push(mod(0x007f, 17, 2, 0, 0)); // 2: su fuente es la salida del 1, al paneo
+    imod.push(mod(0x007f, 0x8000 | 4, 1, 0, 0)); // 3 y 4: se apuntan uno al otro
+    imod.push(mod(0x007f, 0x8000 | 3, 1, 0, 0));
+  }
   // terminales
   ibag.push(bag(igen.length, imod.length));
   igen.push(Buffer.alloc(4));
@@ -166,7 +179,8 @@ function crear(opciones) {
   insReg('Bombo', 3);
   insReg('Modulado', 4);
   insReg('Estereo', 5);
-  insReg('EOI', 7);
+  if (opciones.controlado) insReg('Controlado', 7);
+  insReg('EOI', opciones.controlado ? 8 : 7);
 
   const pgen = [];
   const pbag = [];
@@ -183,6 +197,10 @@ function crear(opciones) {
   // preset Estéreo
   pbag.push(bag(pgen.length));
   pgen.push(gen(41, 3));
+  if (opciones.controlado) {
+    pbag.push(bag(pgen.length));
+    pgen.push(gen(41, 4));
+  }
   pbag.push(bag(pgen.length));
   pgen.push(Buffer.alloc(4));
 
@@ -199,7 +217,8 @@ function crear(opciones) {
   preReg('Bateria de prueba', 0, 128, 1);
   preReg('Modulado', 1, 0, 2);
   preReg('Estereo', 2, 0, 3);
-  preReg('EOP', 0, 0, 4);
+  if (opciones.controlado) preReg('Controlado', 3, 0, 4);
+  preReg('EOP', 0, 0, opciones.controlado ? 5 : 4);
 
   const shdr = [];
   muestras.forEach(function (m, i) {

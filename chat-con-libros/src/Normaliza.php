@@ -31,6 +31,19 @@ final class Normaliza
         return mb_check_encoding($bytes, 'UTF-8') ? $bytes : mb_convert_encoding($bytes, 'UTF-8', 'Windows-1252');
     }
 
+    /**
+     * El texto de un archivo, ya como UTF-8 (ver aUtf8); null si no es un archivo que se pueda leer.
+     * Lo repetían Libro, Sinonimos y Equivalencias. Java: Normaliza.leer.
+     */
+    public static function leer(string $ruta): ?string
+    {
+        if (!is_file($ruta)) {
+            return null;
+        }
+        $bytes = file_get_contents($ruta);
+        return $bytes === false ? null : self::aUtf8($bytes);
+    }
+
     /** Minúsculas y sin acentos ni otras marcas (ñ pasa a n, ß a ss). */
     public static function texto(string $s): string
     {
@@ -45,7 +58,7 @@ final class Normaliza
      */
     public static function palabras(string $s, ?Idioma $idioma = null): array
     {
-        return ($idioma ?? Idioma::cargar('es'))->palabras($s);
+        return ($idioma ?? Idioma::predeterminado())->palabras($s);
     }
 
     /**
@@ -55,12 +68,12 @@ final class Normaliza
      */
     public static function terminos(string $s, ?Idioma $idioma = null): array
     {
-        return ($idioma ?? Idioma::cargar('es'))->terminos($s);
+        return ($idioma ?? Idioma::predeterminado())->terminos($s);
     }
 
     /** La raíz de una palabra ya normalizada (ver Idioma::raiz). */
     public static function raiz(string $palabra, ?Idioma $idioma = null): string
     {
-        return ($idioma ?? Idioma::cargar('es'))->raiz($palabra);
+        return ($idioma ?? Idioma::predeterminado())->raiz($palabra);
     }
 }

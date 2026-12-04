@@ -28,6 +28,7 @@ import cercania  # noqa: E402
 import cobertura  # noqa: E402
 import colorimetria  # noqa: E402
 import exportes  # noqa: E402
+import exportes_sqlite  # noqa: E402
 import manifiesto  # noqa: E402
 import normalizacion  # noqa: E402
 import revision  # noqa: E402

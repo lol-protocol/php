@@ -29,13 +29,11 @@ import json
 import sys
 from pathlib import Path
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
+from comun import RAIZ, UNIDADES, contorno_svg
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-RAIZ = Path(__file__).resolve().parent.parent
 
 # familia -> prefijo de los archivos de origen, y las caras (estilo, peso) que usan las plantillas
 FAMILIAS = {
@@ -55,7 +53,6 @@ TROZOS = [
     ("cirilico-ext", "cyrillic-ext"),
 ]
 
-UNIDADES = 1000
 BASICO = range(0x20, 0x7F)
 
 
@@ -87,9 +84,7 @@ def contornos(fuente: TTFont, codigos: list[int], cmap: dict[int, str], por_em: 
         if codigo not in cmap:
             continue
         nombre = cmap[codigo]
-        lapiz = SVGPathPen(glifos, ntos=lambda v: str(round(v)))
-        glifos[nombre].draw(TransformPen(lapiz, (escala, 0, 0, -escala, 0, 0)))
-        resultado[str(codigo)] = [round(hmtx[nombre][0] * escala), lapiz.getCommands()]
+        resultado[str(codigo)] = [round(hmtx[nombre][0] * escala), contorno_svg(glifos, nombre, escala)]
     return resultado
 
 

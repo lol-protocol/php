@@ -79,6 +79,11 @@ Pequeño sistema en PHP (sin framework) para analizar:
   así que una base grande no agota la memoria de PHP. Llevan datos personales (nombre y
   email de los clientes): valen las mismas precauciones de acceso que el resto de la app
   (ver «Antes de exponerlo»), y se mandan con `Cache-Control: no-store`.
+  El **Funnel** exporta sus **ingresos por canal** (`?page=funnel-csv`: una fila por canal y «Todos los canales» al
+  final, con el período elegido; el LTV y lo cobrado por visitante quedan vacíos si no hay con quién calcularlos) y las
+  **Cohortes** su conversión acumulada (`?page=cohortes-csv`: conteos, no porcentajes, con el mes en ISO y cuántos meses
+  lleva cerrada cada cohorte). Los encabezados no empiezan con `+` ni con `=`: `EscritorCsv` le antepone un apóstrofe a lo
+  que parece una fórmula. **Clientes no se exporta a propósito**: sería sacar nombre y email de todos los clientes del panel.
   El **Flujo de caja** también se exporta (`?page=flujo-csv`): las filas de la pantalla con el
   horizonte y el supuesto elegidos (el cobro esperado como «Ya vencido», «Más adelante» o el mes
   `AAAA-MM`, y el saldo como número en dólares). No lleva fila de totales: los clientes de una fila se repiten en
@@ -136,6 +141,9 @@ siempre los mismos datos; las fechas son relativas a hoy). Por eso solo corre co
 servidor, el seed y los tests, para que los tres apunten a la misma base.
 
 ## Despliegue en producción
+
+> **Primer despliegue paso a paso:** [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md) (en orden, con la comprobación de cada paso).
+> Lo que sigue explica cada pieza.
 
 `php -S` (el comando de arriba) es el servidor de desarrollo embebido de PHP.
 El propio manual de PHP dice que no está pensado para producción (es
@@ -476,6 +484,9 @@ cambia:
   «Rango de edad (calculado el AAAA-MM-DD)» y, si es de hace más de un año, que puede haber cambiado. No se
   recalcula: en «18-24» hay gente de 18 a 24 y no se sabe cuándo cambia de tramo, y guardar el año de
   nacimiento volvería a ser un dato personal.
+  Si alguien sabe que el tramo ya no es el de hoy, lo corrige en la ficha, con «Corregir rango de edad»: elige
+  entre los tramos de adulto (nunca «Menor de 18»), no se pide la fecha de nacimiento, el tramo pasa a ser «calculado
+  hoy» y la auditoría anota «rango de edad 25-34 -> 35-44» sin ningún dato personal. Un cliente anonimizado no se edita.
 - **La fecha se borra y no se recupera**, pero los respaldos hechos antes de la `021` (`bin/respaldar.php`)
   todavía la tienen: si la idea es dejar de guardarla, hay que depurarlos según la retención que se
   quiera.
@@ -498,6 +509,11 @@ anular como siempre.
 - **Se puede deshacer 7 días** (`AnonimizacionRepository::PLAZO_DIAS`). Los originales se guardan aparte, en
   `datos_anonimizados` y `datos_anonimizados_funnel`, con su `vence_en`; la ficha ofrece «Deshacer la anonimización»
   hasta entonces. Si el email original lo tomó otro cliente mientras tanto, deshacer avisa y no cambia nada.
+- **También por comando**, cuando alguien lo pide por escrito: `php bin/anonimizar.php ID --confirmar=EMAIL` (el mismo email que
+  pide la pantalla), `--simular` para ver si se podría sin cambiar nada y `--deshacer`. Hace lo mismo que el botón
+  (`AnonimizacionRepository::anonimizarYAuditar`), anota en la auditoría que fue «por la línea de comandos» y **nunca imprime
+  nombre, email ni ciudad**. Termina con `0` si hizo lo pedido, `1` si no se pudo (no existe, ya estaba anonimizado, el email no es el
+  suyo, venció el plazo) y `2` si los argumentos están mal.
 - **Pasado el plazo es definitivo**: `php bin/purgar_anonimizados.php` borra los originales vencidos. Va en el cron, una
   vez por día (`17 3 * * *  cd /ruta/cobros-ingresos-funnels && php bin/purgar_anonimizados.php`). Sin ese cron los
   datos personales **siguen guardados** después de los 7 días, aunque la pantalla ya no ofrezca deshacer.
@@ -521,6 +537,9 @@ sin tocar código: `UPDATE paises SET mayoria_de_edad = 21 WHERE codigo = 'US';`
 (la base acepta de 16 a 25). El alta nombra al país en el rechazo («en Tailandia,
 20 años cumplidos») y el formulario lista los países que no son de 18; el selector
 de fecha topa en la edad más baja, porque no sabe todavía el país elegido.
+
+Lo que hay que decidir sobre estos datos (qué se guarda, la edad de cada país, cuánto se conservan los respaldos, quién ve el panel) está
+junto en [`docs/DECISIONES-DE-DATOS-PERSONALES.md`](docs/DECISIONES-DE-DATOS-PERSONALES.md).
 
 Ni cambiar la edad de un país ni la migración `021` revisan, cambian o borran a los
 clientes que ya existían. Sin la fecha ya no se puede encontrar a quien no llegue a la edad de su
@@ -571,6 +590,10 @@ de monitoreo. Qué considera «atención»:
 No comprueba que el servidor web proteja el panel (eso es `bin/comprobar_acceso.php`, que se corre desde
 afuera con la dirección pública), ni que los respaldos se puedan restaurar, ni que haya una copia en otra
 máquina: ver «Respaldos» y «Antes de exponerlo».
+
+Las cuatro líneas de cron del panel (tasas, respaldo, purga de anonimizados y esta alarma) están juntas en
+[`deploy/cobros.cron`](deploy/cobros.cron), con una prueba (`tests/Unit/CronTest.php`) que comprueba que cada
+comando existe, que no se pisan las horas y que el respaldo y la alarma miran la misma carpeta.
 
 Para que avise solo, un cron que deje pasar únicamente lo que pide atención. Cron manda por correo (al
 `MAILTO`) lo que el trabajo imprime, y `estado.php` imprime siempre, así que el `>/dev/null` de los otros
@@ -804,6 +827,7 @@ bin/                    los comandos, todos con `php bin/<comando>.php`:
                         vez por día)
   estado.php             el estado en una pantalla: base, migraciones, tasas y respaldos
                         (termina con 1 si algo pide atención; ver «Estado del sistema»)
+  anonimizar.php         anonimiza a un cliente por comando, o lo deshace (ver «Anonimizar un cliente»)
   purgar_anonimizados.php borra los datos originales de los clientes anonimizados cuyo plazo
                         para deshacer venció (cron, una vez por día; ver «Anonimizar un cliente»)
   recrear_con_datos_de_ejemplo.php   SOLO desarrollo: rearma la base y carga datos de ejemplo

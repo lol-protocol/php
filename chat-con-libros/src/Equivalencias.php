@@ -31,19 +31,16 @@ final class Equivalencias
 
     public static function desdeArchivo(string $ruta): self
     {
-        return self::desdeTexto(is_file($ruta) ? Normaliza::aUtf8((string) file_get_contents($ruta)) : '');
+        return self::desdeTexto(Normaliza::leer($ruta) ?? '');
     }
 
     public static function desdeTexto(string $texto): self
     {
         $e = new self();
-        foreach (preg_split('/\r\n|\n|\r/', $texto) ?: [] as $linea) {
-            if (trim($linea) === '' || $linea[0] === '#') {
-                continue;
-            }
+        foreach (Lineas::filas($texto) as $campos) {
             $concepto = count($e->destinos);
             $e->destinos[] = [];
-            foreach (explode("\t", $linea) as $campo) {
+            foreach ($campos as $campo) {
                 $partes = explode(':', $campo, 2);
                 if (count($partes) !== 2 || Idioma::porCodigo(trim($partes[0])) === null) {
                     continue;

@@ -94,6 +94,45 @@ final class AnonimizacionRepository
     }
 
     /**
+     * Anonimiza al cliente y deja la entrada de auditoria, en la misma transaccion (la usan la pantalla y bin/anonimizar.php, para que las
+     * dos hagan y anoten lo mismo). $origen dice desde donde se pidio («desde la pantalla», «por la linea de comandos»). Nada de lo que se
+     * anota lleva datos personales. false si no existe o ya estaba anonimizado.
+     */
+    public function anonimizarYAuditar(int $id, string $origen): bool
+    {
+        return Database::transaccion(function () use ($id, $origen): bool {
+            if (!$this->anonimizar($id)) {
+                return false;
+            }
+            AuditoriaRepository::auditar('anonimizar', 'cliente', $id, sprintf(
+                'Cliente #%d anonimizado (nombre, email y ciudad), %s; se puede deshacer durante %d días.',
+                $id,
+                $origen,
+                self::PLAZO_DIAS
+            ));
+
+            return true;
+        });
+    }
+
+    /**
+     * Deshace la anonimizacion y lo anota, en la misma transaccion. false si no hay nada que deshacer o el plazo vencio.
+     *
+     * @throws PDOException si el email original lo tomo otro cliente (unique): no se cambia nada
+     */
+    public function deshacerYAuditar(int $id, string $origen): bool
+    {
+        return Database::transaccion(function () use ($id, $origen): bool {
+            if (!$this->deshacer($id)) {
+                return false;
+            }
+            AuditoriaRepository::auditar('deshacer', 'cliente', $id, "Cliente #{$id}: se deshizo la anonimización, {$origen}.");
+
+            return true;
+        });
+    }
+
+    /**
      * Cuando vence el plazo para deshacer la anonimizacion del cliente: null si no esta anonimizado, o si el plazo ya paso (los originales
      * se purgaron, o estan por purgarse y ya no se devuelven).
      */

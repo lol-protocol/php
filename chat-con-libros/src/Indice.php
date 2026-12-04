@@ -40,6 +40,16 @@ final class Indice
     }
 
     /**
+     * El idf de cada término sobre los pasajes (para pesar las palabras raras al elegir una oración: ver Parafrasea).
+     *
+     * @return array<string,float>
+     */
+    public function pesos(): array
+    {
+        return $this->idf;
+    }
+
+    /**
      * Pasajes más parecidos a la consulta, del más parecido al menos parecido.
      *
      * @param list<string> $terminos términos ya normalizados (Normaliza::terminos)

@@ -11,6 +11,7 @@
 #   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
 #                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
 #   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
 codigo	fr
 nombre	français
 escritura	latina
@@ -37,12 +38,54 @@ mensaje.resumen.sin-temas	rien de particulier
 mensaje.resumen.inicio	 Il commence ainsi : « {texto} »
 mensaje.no-encuentro	Je ne trouve pas cela dans « {titulo} ». Essaie d’autres mots ou demande un sujet du livre.
 mensaje.cita.cabecera	Voici ce que dit le livre :
-mensaje.estilo.no-disponible	Ce livre est cité tel quel : pour l’instant, les styles « moderne » et « original » n’existent que pour les longs livres en espagnol.
 mensaje.separador	,
 mensaje.y	et
 mensaje.varios-autores	plusieurs auteurs
 mensaje.coleccion.titulo	Cette collection s’appelle « {titulo} » et réunit : {obras}.
 mensaje.coleccion.resumen	« {titulo} », de {autor}, réunit {n} livres : {obras}. Ce qui revient le plus : {temas}.
-mensaje.titulo-entre-comillas	« {texto} »
+mensaje.comillas	« {texto} »
+intencion.por-que.contiene	pourquoi
+intencion.quien.contiene	qui
+intencion.donde.contiene	ou est|ou etait|ou se trouve|ou sont|ou etaient
+mensaje.presentacion.por-que	La raison se trouve dans {donde} :
+mensaje.presentacion.quien	On en parle dans {donde} :
+mensaje.presentacion.donde	Le lieu apparaît dans {donde} :
+mensaje.presentacion.defecto	D’après {donde} :
+mensaje.tambien	Aussi :
+mensaje.texto-original	Texte original :
+mensaje.estilo.original	Style original : je montre le texte tel qu’il est dans le livre. Écris /moderno pour le voir en langage actuel.
+mensaje.estilo.moderno	Style moderne : je le raconte en langage actuel, avec le texte original en dessous. Écris /original pour le voir tel qu’il est dans le livre.
+mensaje.estilo.no-disponible	Ce livre n’a pas de table de modernisation (<livre>.modernizar.json) : il est toujours montré tel quel.
 mensaje.sin-titulo	Livre sans titre
 mensaje.sin-autor	auteur inconnu
+mensaje.web.titulo	Discuter avec des livres
+mensaje.web.sub	Posez une question à un livre. Il répond avec ses propres passages.
+mensaje.web.libro	Livre
+mensaje.web.estilo-original	Afficher le texte tel que l’auteur l’a écrit
+mensaje.web.usar-ia	Rédiger la réponse avec l’IA (Claude)
+mensaje.web.ia-nota	Si vous l’activez, votre question, les derniers échanges et les passages trouvés sont envoyés à l’API d’Anthropic (pas le livre entier).
+mensaje.web.ia-no	Indisponible.
+mensaje.web.pregunta	Votre question
+mensaje.web.ejemplo	Écrivez votre question sur le livre
+mensaje.web.preguntar	Demander
+mensaje.web.buscando	Recherche…
+mensaje.web.saludo	Bonjour. Vous parlez avec « {titulo} ». Posez-moi vos questions sur le livre : je réponds avec ses passages.
+mensaje.web.pasajes	Passages utilisés ({n})
+mensaje.web.coleccion	collection de {n} livres
+mensaje.web.ilegible	lecture impossible : {motivo}
+mensaje.web.sin-libros	Aucun livre : placez un .txt ou un .epub dans ejemplos/ ou mis-libros/ (ou un dossier de plusieurs livres).
+mensaje.web.error	Quelque chose s’est mal passé.
+mensaje.web.error-carga	Impossible de charger les livres.
+mensaje.web.etiqueta.reglas	Réponse par règles
+mensaje.web.etiqueta.busqueda	Passages du livre, sans IA
+mensaje.web.etiqueta.ia	Rédigée avec l’IA à partir de passages du livre
+mensaje.error.libro	Ce livre n’est pas disponible.
+mensaje.error.larga	La question est trop longue ({max} caractères au maximum).
+mensaje.error.ia	Le mode IA n’est pas disponible. {motivo}
+mensaje.error.ilegible	Impossible de lire ce livre : {motivo}
+mensaje.error.sin-texto	Ce livre ne contient aucun texte à lire.
+mensaje.cli.cabecera	« {titulo} », {autor} — {n} passages ({idioma}).
+mensaje.cli.cabecera-coleccion	« {titulo} », {autor} — {libros} livres, {n} passages ({idioma}).
+mensaje.cli.ia	Mode IA : votre question, les derniers échanges et les passages trouvés sont envoyés à l’API d’Anthropic, pas le livre entier.
+mensaje.cli.estilo	Style {estilo} : /original montre le texte tel qu’il est dans le livre et /moderno le raconte en langage actuel.
+mensaje.cli.escribe	Écrivez votre question (ou « salir »).

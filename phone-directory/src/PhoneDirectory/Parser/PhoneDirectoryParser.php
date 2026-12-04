@@ -3,7 +3,6 @@
 namespace PhoneDirectory\Parser;
 
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\PhoneDirectoryCatalog;
 use PhoneDirectory\Validation\InputValidator;
 
 /**
@@ -14,6 +13,7 @@ use PhoneDirectory\Validation\InputValidator;
 class PhoneDirectoryParser
 {
     use InputValidator;
+    use ParserSource;
 
     /** @var list<PhoneDirectoryEntry> */
     private array $entries = [];
@@ -21,8 +21,6 @@ class PhoneDirectoryParser
     private array $parseErrors = [];
     /** @var list<PhoneDirectoryEntry> Entries finalizeEntry() has produced and the reader has not taken yet */
     private array $pending = [];
-    private string $countryCode;
-    private ?string $sourceDirectoryId;
     /** @var Patterns|null */
     private ?array $patterns = null;
 
@@ -32,26 +30,6 @@ class PhoneDirectoryParser
 
         $this->countryCode = strtoupper($countryCode);
         $this->sourceDirectoryId = $sourceDirectoryId;
-    }
-
-    public static function forCatalogDirectory(string $directoryId, ?PhoneDirectoryCatalog $catalog = null): self
-    {
-        $directory = ($catalog ?? new PhoneDirectoryCatalog())->get($directoryId);
-        if ($directory === null) {
-            throw new \InvalidArgumentException("Unknown catalog directory: {$directoryId}");
-        }
-
-        return new self($directory['country'], $directoryId);
-    }
-
-    public function getCountryCode(): string
-    {
-        return $this->countryCode;
-    }
-
-    public function getSourceDirectoryId(): ?string
-    {
-        return $this->sourceDirectoryId;
     }
 
     /** @return Patterns */
@@ -287,17 +265,6 @@ class PhoneDirectoryParser
     private function extractStreet(string $line, bool $afterName = false): ?string
     {
         return StreetRules::strong($line, 'en') ?? ($afterName ? StreetRules::afterName($line, 'en') : null);
-    }
-
-    /** @param RawEntry $data */
-    private function validateEntry(array $data): bool
-    {
-        // Strict comparisons: empty("0") is true in PHP, which made the ports (they take "0") disagree. A name
-        // needs a letter; text that is not UTF-8 is left for the encoding check that follows.
-        $name = trim((string) ($data['name'] ?? ''));
-
-        return $name !== '' && (preg_match('/\p{L}/u', $name) === 1 || !mb_check_encoding($name, 'UTF-8'))
-            && trim((string) ($data['street'] ?? '')) !== '';
     }
 
     /** @return list<PhoneDirectoryEntry> */

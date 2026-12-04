@@ -1,0 +1,49 @@
+"""Lo que se escribe en el catálogo al terminar: el manifest, las muestras y la limpieza de archivos huérfanos."""
+import json
+import shutil
+
+from . import ajustes
+from .ajustes import VERSION_GENERADOR
+from .cache import _bloqueo, _escribir_atomico
+from .seleccion import _movimiento_de
+
+
+def escribir_manifest(generados):
+    """El manifest conserva los movimientos que no se regeneraron. Devuelve las entradas escritas."""
+    manifiesto = ajustes.CATALOGO / "manifest.json"
+    rehechos = {e["movimiento"] for e in generados}
+    with _bloqueo():  # leer y escribir, sin que otro proceso (otro movimiento) lo haga en medio
+        previas_manifest = []
+        if manifiesto.exists():
+            previas_manifest = json.loads(manifiesto.read_text(encoding="utf-8"))["entradas"]
+        entradas = sorted(
+            [e for e in previas_manifest if e["movimiento"] not in rehechos] + generados,
+            key=lambda e: e["id"],
+        )
+        _escribir_atomico(manifiesto, json.dumps({"version_generador": VERSION_GENERADOR, "total": len(entradas),
+                                                  "entradas": entradas}, ensure_ascii=False, indent=2) + "\n")
+    return entradas
+
+
+def retirar_huerfanos(generados, rehechos, ids_movimientos):
+    """Archivos huérfanos (obras quitadas de la taxonomía) de los movimientos regenerados."""
+    vigentes = {e["id"] for e in generados}
+    for sub in ("svg", "jpg", "jpg2x"):
+        for f in sorted((ajustes.CATALOGO / sub).glob("*")) if (ajustes.CATALOGO / sub).exists() else []:
+            if _movimiento_de(f.stem, ids_movimientos) in rehechos and f.stem not in vigentes:
+                f.unlink()
+                print(f"  - huérfano eliminado: {f.relative_to(ajustes.RAIZ)}")
+
+
+def copiar_muestras(generados, rutas, por_movimiento=3):
+    """Copia unas pocas piezas (las primeras del primer autor de cada movimiento) a
+    catalog/muestras/, que sí se versiona: el catálogo completo va como artefacto de CI."""
+    for mov_id in sorted({e["movimiento"] for e in generados}):
+        destino = ajustes.CATALOGO / "muestras" / mov_id
+        destino.mkdir(parents=True, exist_ok=True)
+        for viejo in destino.glob("*"):
+            viejo.unlink()
+        propias = [e for e in generados if e["movimiento"] == mov_id]
+        primero = propias[0]["autor_id"]
+        for e in [x for x in propias if x["autor_id"] == primero][:por_movimiento]:
+            shutil.copy2(rutas[e["id"]], destino / rutas[e["id"]].name)

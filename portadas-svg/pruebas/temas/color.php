@@ -63,12 +63,12 @@ return [
         conCarpeta(function (string $dir): void {
             Generador::escribir(libroDeEjemplo(['degradado' => ['angulo' => 90]]), $dir);
             foreach (glob("$dir/*.svg") ?: [] as $archivo) {
-                $svg = (string) file_get_contents($archivo);
+                $svg = leer($archivo);
                 verdadero(str_contains($svg, '<linearGradient'), "$archivo sin degradado");
                 verdadero(str_contains($svg, 'fill="url(#fondo-degradado)"'), "$archivo no usa el degradado");
                 verdadero(!str_contains($svg, '<script') && !str_contains($svg, '<html'), "$archivo lleva HTML o JS");
             }
-            verdadero(str_contains((string) file_get_contents("$dir/medidas.txt"), 'Fondo: degradado lineal, 90°'), 'medidas.txt no describe el fondo');
+            verdadero(str_contains(leer("$dir/medidas.txt"), 'Fondo: degradado lineal, 90°'), 'medidas.txt no describe el fondo');
         });
     },
     'Un salto de línea al final no vuelve válido un color, un número ni un EAN' => function (): void {

@@ -322,6 +322,6 @@ final class Generador
     /** Milímetros con coma decimal y sin ceros sobrantes: 461,6 y 135, no 461,60 ni 135,00. */
     private static function fmt(float $mm): string
     {
-        return rtrim(rtrim(number_format($mm, 2, ',', ''), '0'), ',');
+        return Numeros::sinCeros($mm, 2, ',');
     }
 }

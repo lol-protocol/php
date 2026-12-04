@@ -7,7 +7,6 @@ use PhoneDirectory\Exception\InvalidLanguageException;
 use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 use PhoneDirectory\Entity\PersonName;
-use PhoneDirectory\PhoneDirectoryCatalog;
 
 /**
  * @phpstan-type RawEntry array{name: string|null, phone: string|null, street: string|null, type: string|null}
@@ -19,6 +18,7 @@ use PhoneDirectory\PhoneDirectoryCatalog;
 class MultiLanguagePhoneDirectoryParser
 {
     use InputValidator;
+    use ParserSource;
     // Subset of StreetRules' street words used only to detect the language, deliberately excluding words
     // that are also ordinary English words or English street types ("plaza", "avenue", "boulevard",
     // "square", "via", "ring"): one of those appearing in an otherwise-English directory would otherwise
@@ -47,7 +47,7 @@ class MultiLanguagePhoneDirectoryParser
     // does not belong in these lists: it would take them out from under Privacy, which only covers persons.
     // BEGIN generated: palabras/empresas (de data/palabras.json: no se edita aquí, ver bin/generar-palabras.php)
     private const ENTITY_TYPE_MARKERS = [
-        'es' => ['spa', 'srl', 'sa', 'ltda', 'inc', 'comercial', 'empresa', 'negocio', 'tienda', 'restaurante', 'hotel', 'banco', 'farmacia', 'hospital', 'hnos', 'hermanos', 'hijos', 'sucesores', 'taller', 'ferretería', 'clínica', 'panadería', 'carnicería', 'librería', 'zapatería'],
+        'es' => ['spa', 'srl', 'sl', 'sa', 'ltda', 'inc', 'comercial', 'empresa', 'negocio', 'tienda', 'restaurante', 'hotel', 'banco', 'farmacia', 'hospital', 'hnos', 'hermanos', 'hijos', 'sucesores', 'taller', 'ferretería', 'clínica', 'panadería', 'carnicería', 'librería', 'zapatería'],
         'en' => ['corp', 'inc', 'ltd', 'llc', 'company', 'store', 'shop', 'restaurant', 'hotel', 'bank', 'pharmacy', 'hospital', 'sons', 'bros', 'associates', 'enterprises', 'industries', 'services', 'plumbing', 'garage', 'bakery', 'hardware', 'clinic', 'pub', 'motel'],
         'fr' => ['sarl', 'sas', 'eirl', 'eurl', 'magasin', 'restaurant', 'hôtel', 'banque', 'pharmacie', 'hôpital', 'frères', 'boulangerie', 'boucherie', 'garage', 'clinique', 'quincaillerie', 'cabinet'],
         'pt' => ['ltda', 'lda', 'eireli', 'empresa', 'comercial', 'loja', 'padaria', 'restaurante', 'hotel', 'banco', 'farmácia', 'hospital', 'irmãos', 'filhos', 'oficina', 'clínica', 'mercearia', 'ferragens', 'sapataria'],
@@ -63,8 +63,6 @@ class MultiLanguagePhoneDirectoryParser
     private array $entries = [];
     /** @var list<ParseError> */
     private array $parseErrors = [];
-    private string $countryCode;
-    private ?string $sourceDirectoryId;
 
     /** @var array<string, string|null> */
     private array $entityTypePatternCache = [];
@@ -83,26 +81,6 @@ class MultiLanguagePhoneDirectoryParser
 
         $this->countryCode = strtoupper($countryCode);
         $this->sourceDirectoryId = $sourceDirectoryId;
-    }
-
-    public static function forCatalogDirectory(string $directoryId, ?PhoneDirectoryCatalog $catalog = null): self
-    {
-        $directory = ($catalog ?? new PhoneDirectoryCatalog())->get($directoryId);
-        if ($directory === null) {
-            throw new \InvalidArgumentException("Unknown catalog directory: {$directoryId}");
-        }
-
-        return new self($directory['country'], $directoryId);
-    }
-
-    public function getCountryCode(): string
-    {
-        return $this->countryCode;
-    }
-
-    public function getSourceDirectoryId(): ?string
-    {
-        return $this->sourceDirectoryId;
     }
 
     /** @return list<ParsedEntry> */
@@ -437,6 +415,9 @@ class MultiLanguagePhoneDirectoryParser
             return null;
         }
 
+        // "S.L." and "G.m.b.H." are written with their dots: read them as "SL" and "GmbH", the words of the lists.
+        $line = preg_replace('/\b(\p{L})\.(?=\p{L}\b)/u', '$1', $line) ?? $line;
+
         $pattern = $this->getEntityTypePattern($language);
         if (preg_match($pattern, $line, $matches)) {
             return mb_strtolower($matches[1], 'UTF-8');
@@ -504,17 +485,6 @@ class MultiLanguagePhoneDirectoryParser
         }
 
         return true;
-    }
-
-    /** @param RawEntry $data */
-    private function validateEntry(array $data): bool
-    {
-        // Strict comparisons: empty("0") is true in PHP, which made the ports (they take "0") disagree. A name
-        // needs a letter; text that is not UTF-8 is left for the encoding check that follows.
-        $name = trim((string) ($data['name'] ?? ''));
-
-        return $name !== '' && (preg_match('/\p{L}/u', $name) === 1 || !mb_check_encoding($name, 'UTF-8'))
-            && trim((string) ($data['street'] ?? '')) !== '';
     }
 
     /** @return list<ParsedEntry> */

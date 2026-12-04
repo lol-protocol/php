@@ -10,8 +10,8 @@ declare(strict_types=1);
  *   php bin/chat.php mis-libros/Un-autor      # una carpeta con varios libros: se consulta como uno solo
  *   php bin/chat.php --ia ruta/al/libro.txt   # además redacta con Claude (ver README: modo con IA)
  *   php bin/chat.php --ayuda                  # todas las opciones
- *   php bin/chat.php --estilo=original ejemplos/quijote.txt   # libros largos: el texto como lo escribió el autor
- *                                                             # (por defecto «moderno»; en la conversación: /original, /moderno)
+ *   php bin/chat.php --estilo=original libro.txt   # solo con <libro>.modernizar.json: el texto tal como está
+ *                                                  # (por defecto «moderno»; en la conversación: /original, /moderno)
  *
  * Escribe una pregunta y Enter; «salir» (o Ctrl+D) termina.
  */
@@ -19,10 +19,11 @@ declare(strict_types=1);
 require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
 use ChatLibros\Dialogo;
 use ChatLibros\GeneradorClaude;
+use ChatLibros\Idioma;
 use ChatLibros\Parafrasea;
+use ChatLibros\Terminal;
 
 function uso(): string
 {
@@ -33,8 +34,8 @@ Sin argumento usa ejemplos/muestra.txt. Una carpeta con varios libros se consult
 
 Opciones:
   --ia                 además redacta la respuesta con Claude (ver «Modo con IA» en el README)
-  --estilo=moderno     libros largos: lo cuenta en español de hoy (por defecto)
-  --estilo=original    libros largos: el texto como lo escribió el autor
+  --estilo=moderno     libros con <libro>.modernizar.json: lo cuenta en lenguaje actual (por defecto)
+  --estilo=original    libros con <libro>.modernizar.json: el texto tal como está en el libro
   --ayuda, -h          muestra esto
   --                   lo que sigue es la ruta del libro, aunque empiece con «-»
 
@@ -56,63 +57,55 @@ foreach (array_slice($argv, 1) as $argumento) {
     } elseif (!$soloRutas && $argumento === '--ia') {
         $usarIa = true;
     } elseif (!$soloRutas && $argumento === '--estilo') {
-        fwrite(STDERR, "--estilo necesita un valor: --estilo=moderno o --estilo=original.\n");
-        exit(1);
+        Terminal::fallar('--estilo necesita un valor: --estilo=moderno o --estilo=original.');
     } elseif (!$soloRutas && str_starts_with($argumento, '--estilo=')) {
         $estilo = substr($argumento, strlen('--estilo='));
-        if ($estilo !== Parafrasea::MODERNO && $estilo !== Parafrasea::ORIGINAL) {
-            fwrite(STDERR, "--estilo debe ser «moderno» o «original».\n");
-            exit(1);
+        if (!Parafrasea::esEstilo($estilo)) {
+            Terminal::fallar('--estilo debe ser «moderno» o «original».');
         }
     } elseif (!$soloRutas && str_starts_with($argumento, '-')) {
-        fwrite(STDERR, "Opción desconocida: $argumento\n\n" . uso());
-        exit(1);
+        Terminal::fallar("Opción desconocida: $argumento\n\n" . uso());
     } elseif ($ruta === null) {
         $ruta = $argumento;
     } else {
-        fwrite(STDERR, "Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).\n");
-        exit(1);
+        Terminal::fallar("Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).");
     }
 }
 $ruta ??= __DIR__ . '/../ejemplos/muestra.txt';
 
 if (!is_file($ruta) && !is_dir($ruta)) {
-    fwrite(STDERR, "No encuentro el libro ni la carpeta de libros: $ruta\n");
-    exit(1);
+    Terminal::fallar("No encuentro el libro ni la carpeta de libros: $ruta");
 }
 if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
-    fwrite(STDERR, "No se puede usar --ia. $motivo\n");
-    exit(1);
+    Terminal::fallar("No se puede usar --ia. $motivo");
 }
 
 try {
-    // Un .txt, un .epub o una carpeta con libros (se consulta como una colección).
-    $libro = Biblioteca::cargarRuta($ruta);
+    // Un .txt, un .epub o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
+    // los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
+    $conversador = Biblioteca::conversadorDeRuta(dirname(__DIR__), $ruta);
 } catch (\RuntimeException $e) {
-    fwrite(STDERR, $e->getMessage() . "\n");
-    exit(1);
+    Terminal::fallar($e->getMessage());
 }
+$libro = $conversador->libro();
 if ($libro->pasajes === []) {
-    fwrite(STDERR, "No hay texto que leer en: $ruta\n");
-    exit(1);
+    Terminal::fallar("No hay texto que leer en: $ruta");
 }
-
-// Los sinónimos del idioma del libro y, si existen, los del libro («<libro>.sinonimos.tsv») o los de la colección («sinonimos.tsv» en su carpeta).
-$sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $ruta, $libro);
-$conversador = new Conversador($libro, $sinonimos);
 $conversador->conEstilo($estilo);
 $dialogo = new Dialogo($conversador, $usarIa ? new GeneradorClaude() : null);
 
-echo "«{$libro->titulo}», {$libro->autor} — "
-    . ($libro->obras !== [] ? count($libro->obras) . ' libros, ' : '') . count($libro->pasajes) . " pasajes ({$libro->idioma}).\n";
+// Los textos de arranque van en el idioma del libro.
+$idiomaLibro = Idioma::cargar($libro->idioma);
+$datosCabecera = ['titulo' => $libro->titulo, 'autor' => $libro->autor, 'libros' => (string) count($libro->obras),
+    'n' => (string) count($libro->pasajes), 'idioma' => $libro->idioma];
+echo $idiomaLibro->mensaje($libro->obras !== [] ? 'cli.cabecera-coleccion' : 'cli.cabecera', $datosCabecera), "\n";
 if ($usarIa) {
-    echo 'Modo con IA: a la API de Anthropic se envían tu pregunta, los últimos turnos y los pasajes encontrados, '
-        . "no el libro entero.\n";
+    echo $idiomaLibro->mensaje('cli.ia'), "\n";
 }
-if ($conversador->parafrasea()) {
-    echo "Estilo {$conversador->estilo()}: /original muestra el texto como lo escribió el autor y /moderno lo cuenta en español de hoy.\n";
+if ($conversador->tieneEstilos()) {
+    echo $idiomaLibro->mensaje('cli.estilo', ['estilo' => $conversador->estilo()]), "\n";
 }
-echo "Escribe tu pregunta (o «salir»).\n";
+echo $idiomaLibro->mensaje('cli.escribe'), "\n";
 
 $historial = [];
 while (true) {

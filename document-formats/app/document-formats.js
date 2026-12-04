@@ -150,7 +150,9 @@ const splitCSVRecords = (text) => {
 const parseCSV = (text, numericFields = NUMERIC_FIELDS) => {
     const lines = splitCSVRecords(text.trim());
     const headers = splitCSVLine(lines[0]).map(h => h.trim());
-    return lines.slice(1).map(line => {
+    // A blank line is no record (the PHP importer skips it too, with `$values === [null]`):
+    // without this it would become a format with every field empty.
+    return lines.slice(1).filter(line => line.trim() !== '').map(line => {
         const values = splitCSVLine(line);
         const obj = {};
         headers.forEach((header, i) => {

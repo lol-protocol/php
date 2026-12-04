@@ -36,20 +36,14 @@ final class Sinonimos
     {
         $sinonimos = new self($idioma);
         foreach ((array) $rutas as $ruta) {
-            if (is_file($ruta)) {
-                $sinonimos->agregarTexto(Normaliza::aUtf8((string) file_get_contents($ruta)));
-            }
+            $sinonimos->agregarTexto(Normaliza::leer($ruta) ?? '');
         }
         return $sinonimos;
     }
 
     public function agregarTexto(string $texto): void
     {
-        foreach (preg_split('/\r\n|\n|\r/', $texto) ?: [] as $linea) {
-            $linea = trim($linea);
-            if ($linea === '' || str_starts_with($linea, '#')) {
-                continue;
-            }
+        foreach (Lineas::utiles($texto) as $linea) {
             $grupo = [];
             foreach (explode(',', $linea) as $palabra) {
                 foreach (Normaliza::terminos($palabra, $this->idioma) as $t) {

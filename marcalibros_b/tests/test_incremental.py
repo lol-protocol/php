@@ -1,54 +1,11 @@
-"""Pruebas de la compilación incremental, con un catálogo pequeño en un directorio temporal.
-
-Necesitan Chromium (el build lo usa para el QA de los SVG); sin él se omiten.
-"""
-import copy
-import shutil
-import sys
-from pathlib import Path
-
+"""La compilación incremental: qué se reutiliza, qué se rehace y qué se borra."""
 import pytest
-import yaml
+from construccion.navegador import chromium
 
-RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "generator"))
-
-import build  # noqa: E402
-
-pytestmark = [pytest.mark.lento, pytest.mark.skipif(build.chromium() is None, reason="hace falta Chromium")]
-
-MOV = "romanticismo"
+from apoyo_incremental import MOV, _ejecutar, catalogo
 
 
-@pytest.fixture
-def catalogo(tmp_path, monkeypatch):
-    """Raíz temporal con la taxonomía reducida a un autor de 4 obras."""
-    (tmp_path / "catalog").mkdir()
-    (tmp_path / "generator").symlink_to(RAIZ / "generator", target_is_directory=True)
-    for nombre in ("motivos.yaml", "animos.yaml", "frases.yaml", "escrituras.yaml", "regiones.yaml"):
-        shutil.copy(RAIZ / "catalog" / nombre, tmp_path / "catalog" / nombre)
-    config = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
-    mov = next(m for m in config["movimientos"] if m["id"] == MOV)
-    autor = copy.deepcopy(mov["autores"][0])
-    autor["obras"] = autor["obras"][:4]
-    mov["autores"] = [autor]
-    config["movimientos"] = [mov]
-    monkeypatch.setattr(build, "RAIZ", tmp_path)
-    monkeypatch.setattr(build, "CATALOGO", tmp_path / "catalog")
-    build._ASIGNACIONES.clear()
-    build.cargar_frases.cache_clear()  # apunta al catálogo temporal, no al real
-
-    def guardar(cfg):
-        (tmp_path / "catalog" / "taxonomia.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False),
-                                                           encoding="utf-8")
-    guardar(config)
-    yield tmp_path, config, guardar
-    build.cargar_frases.cache_clear()
-
-
-def _ejecutar(*extra):
-    assert build.main(["--movimiento", MOV, *extra]) == 0
-    return dict(build.RESUMEN)
+pytestmark = [pytest.mark.lento, pytest.mark.skipif(chromium() is None, reason="hace falta Chromium")]
 
 
 def test_segunda_pasada_reutiliza_todo(catalogo):
@@ -89,27 +46,3 @@ def test_archivo_borrado_se_rehace_y_forzar_rehace_todo(catalogo):
     next((raiz / "catalog").glob("svg/*-02.svg")).unlink()
     assert _ejecutar()["ids_rehechas"][0] == f"{MOV}-becquer-02"
     assert _ejecutar("--forzar")["rehechas"] == 4
-
-
-def test_la_clave_cambia_con_el_codigo_del_generador(catalogo):
-    _, config, _ = catalogo
-    mov = config["movimientos"][0]
-    autor = mov["autores"][0]
-    animos = build.cargar_animos()
-    base = build.clave_pieza("gen-a", config, mov, autor, 1, animos, {})
-    assert base == build.clave_pieza("gen-a", config, mov, autor, 1, animos, {})
-    assert base != build.clave_pieza("gen-b", config, mov, autor, 1, animos, {})
-
-
-def test_las_previas_de_un_movimiento_no_incluyen_a_los_de_prefijo_parecido():
-    ids = ["realismo", "realismo-magico", "gotico"]
-    huellas = {"realismo-galdos-01": 1, "realismo-magico-garro-01": 2, "gotico-poe-01": 3}
-    assert build._huellas_del_movimiento(huellas, "realismo", ids) == {"realismo-galdos-01": 1}
-    assert build._huellas_del_movimiento(huellas, "realismo-magico", ids) == {"realismo-magico-garro-01": 2}
-
-
-def test_movimiento_de_no_confunde_prefijos():
-    ids = ["realismo", "realismo-magico"]
-    assert build._movimiento_de("realismo-magico-garro-01", ids) == "realismo-magico"
-    assert build._movimiento_de("realismo-galdos-01", ids) == "realismo"
-    assert build._movimiento_de("otro-x-01", ids) is None
