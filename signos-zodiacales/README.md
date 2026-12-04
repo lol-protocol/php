@@ -8,25 +8,23 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino, en 
 
 ## Contenido
 
-| Archivo | Qué es |
+Qué es cada archivo, en qué lenguaje y versión está, cuántas líneas tiene, si lleva comentarios, datos en duro o emojis, quién lo prueba y qué calidad tiene está en [`manifiesto.tsv`](manifiesto.tsv): una fila por archivo, y una por familia en los generados (`constelaciones/*.svg`, `por-idioma/*.md`…). Es un TSV (con tabuladores, sin comillas) que se abre en una hoja de cálculo. Lo genera `python3 generar.py` y `--comprobar` falla si está viejo; las columnas que no se miden (qué es, emoji, calidad, quién lo prueba) están en `generar_manifiesto_datos.py`, y una prueba falla si falta o sobra la fila de un archivo.
+
+| Columna | Qué dice |
 |---|---|
-| `datos/signos.json` | La fuente de verdad: nombres, descripciones, rasgos, fechas, troncos celestes, términos traducidos y la figura de cada signo. |
-| `datos/anio-nuevo-lunar.json` | La fecha del Año Nuevo lunar de cada año, de 1900 a 2099. |
-| `datos/espiritus.json` | Los 72 ángeles y los 72 demonios: nombre, coro o rango, legiones y cualidades, más un glosario de 158 cualidades traducidas a los 30 idiomas y los textos de las tablas. |
-| `datos/arboles.json` | Tres sistemas de árboles: el calendario celta (13 meses), el horóscopo de los árboles (21) y los árboles de los 27 nakshatras, con nombres en 30 idiomas, nombre científico y rasgos. |
-| `datos/numerologia.json` | El número del camino de vida (1 a 9 y los maestros 11, 22 y 33) con sus rasgos en 30 idiomas, y los textos de su tabla. |
-| `datos/vectores.json` | Las respuestas de `zodiaco.py` a un conjunto fijo de entradas (cada día del año, cada año de 1900 a 2099, cada par de signos…), que comparten Python y PHP. Generado, no editar a mano. |
-| `CHANGELOG.md` | Historial de cambios de los datos. Su primera entrada tiene que coincidir con `version` de `datos/signos.json`. |
-| `zodiaco.py` | Consultas: `signo_occidental(fecha)`, `cuspide(fecha)`, `animal_chino(anio)`, `animal_chino_de_fecha(fecha)`, `anios_del_animal(id, desde, hasta)`, `version()` y `revision(idioma)`, entre otras (ver «Uso»). |
-| `php/` | El port a PHP de `zodiaco.py` (`php/src/Zodiaco.php`) y sus pruebas (`php/pruebas/ejecutar.php`). Sin dependencias. |
-| `generar.py` | Script de entrada: valida el JSON y genera lo demás. La lógica está en `generar_*.py` (rutas, constantes, `generar_validar*.py`, `generar_svg.py`, `generar_fichas*.py`, `generar_galeria*.py` y `generar_vectores*.py`); `generar.py` los reexporta. Solo usa la biblioteca estándar de Python 3. |
-| `pruebas.py` | Pruebas de los datos, las consultas y lo generado (`unittest`). |
-| `pruebas_navegador.py` | Abre la galería en Chromium y la recorre en los 30 idiomas (Playwright). |
-| `constelaciones/*.svg` | Una ilustración por signo (24) sobre fondo de cielo nocturno, más `conejo-vi.svg`. Generadas, no editar a mano. |
-| `constelaciones-sin-fondo/*.svg` | Las mismas 25, transparentes y en `currentColor`. Generadas. |
-| `por-idioma/*.md` | Una ficha por idioma (30) y un índice. Generadas, no editar a mano. |
-| `revision/*.csv` | Un paquete por idioma (30) con todos sus textos, al lado del español y el inglés, para que lo revise una persona nativa. Generados: las correcciones van en `datos/*.json`. |
-| `galeria.html` | Página para ver las ilustraciones con su nombre y descripción en cada idioma. Generada. |
+| `archivo`, `emoji`, `que_es` | El nombre (o el patrón de la familia), un emoji que lo explica y qué hace. |
+| `lenguaje`, `version_probada` | El lenguaje y las versiones con que se probó (el workflow de la CI y esta sesión). |
+| `version_minima_detectada` | `≥X.Y` si la sintaxis del archivo lo fija (`:=`, `dict \| dict`, `match`, funciones de PHP 8…); `—` si no se detecta ninguna. No es una garantía. |
+| `archivos`, `lineas`, `lineas_de_codigo`, `bytes` | Cuántos archivos hay en la fila y su tamaño. Las líneas de código son las no vacías que no son comentario ni docstring. |
+| `definiciones` | Funciones y clases (Python y PHP) o claves de nivel superior (JSON). |
+| `lineas_de_comentario`, `tiene_comentarios` | Líneas con comentario o docstring, y la bandera `sí`/`no` (`—` si el formato no tiene comentarios). |
+| `datos_en_duro` | `sí (N)` si el código lleva N literales grandes de datos (tablas, plantillas, listas de casos); `—` en los archivos que ya son datos. |
+| `contiene_emojis` | Si el archivo tiene emojis o símbolos como ♈ (los de las fichas y los datos incluidos). |
+| `generado`, `se_edita_a_mano` | Si lo escribe `generar.py` (no se edita) o una persona. |
+| `probado_por` | Qué lo prueba. |
+| `calidad`, `nota_de_calidad` | 🟢 alta (probado y con contenido verificado o comprobado en la CI), 🟡 media (probado, con reservas en el contenido o en lo que lo prueba), 🟠 baja (contenido sin contrastar con una fuente), y la razón. |
+
+El manifiesto no se mide a sí mismo (sus cifras dependerían de su propio contenido): su fila lleva `—`.
 
 ### Idiomas
 
