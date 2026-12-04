@@ -12,22 +12,20 @@ con una nota, y esas marcas se guardan en la base de datos del Artifact.
 import json
 from pathlib import Path
 
-import yaml
 from PIL import Image
 
 from scene import CELDA_REVISION
+from rutas import RAIZ, CATALOGO, cargar_yaml, cargar_json
 
-RAIZ = Path(__file__).resolve().parent.parent
-CATALOGO = RAIZ / "catalog"
 SALIDA = CATALOGO / "revision" / "web"
 CELDA = CELDA_REVISION  # vistas de revisión que guarda el build
 COLUMNAS = 20
 
 
 def main():
-    config = yaml.safe_load((CATALOGO / "taxonomia.yaml").read_text(encoding="utf-8"))
-    motivos = yaml.safe_load((CATALOGO / "motivos.yaml").read_text(encoding="utf-8"))
-    manifiesto = {e["id"]: e for e in json.loads((CATALOGO / "manifest.json").read_text(encoding="utf-8"))["entradas"]}
+    config = cargar_yaml(CATALOGO / "taxonomia.yaml")
+    motivos = cargar_yaml(CATALOGO / "motivos.yaml")
+    manifiesto = {e["id"]: e for e in cargar_json(CATALOGO / "manifest.json")["entradas"]}
     (SALIDA / "sprites").mkdir(parents=True, exist_ok=True)
 
     movimientos, autores, piezas = [], [], []

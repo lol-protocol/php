@@ -14,25 +14,26 @@ Con `--csv` además prerrellena, para `gutenberg_manual.py aplicar`, los ids que
 """
 import argparse
 
-import yaml
-from busqueda_gutenberg.consulta import RAIZ, informe
+from busqueda_gutenberg.consulta import informe
 from busqueda_gutenberg.prellenado import escribir_csv, prellenar
+from rutas import CATALOGO, RAIZ, cargar_yaml
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--movimiento")
     ap.add_argument("--csv", action="store_true", help="prellena catalog/revision/gutenberg-prellenado.csv")
     args = ap.parse_args()
-    config = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = cargar_yaml(CATALOGO / "taxonomia.yaml")
     if args.csv:
-        destino = RAIZ / "catalog" / "revision" / "gutenberg-prellenado.csv"
+        destino = CATALOGO / "revision" / "gutenberg-prellenado.csv"
         filas = prellenar(config, movimiento=args.movimiento)
         escribir_csv(filas, destino)
         hechas = sum(1 for f in filas if f["estado"])
         print(f"escrito {destino.relative_to(RAIZ)}: {hechas} de {len(filas)} filas prellenadas; revísalo y aplícalo con "
               f"python generator/gutenberg_manual.py aplicar {destino.relative_to(RAIZ)}")
         return
-    salida = RAIZ / "catalog" / "revision" / "gutenberg-candidatos.md"
+    salida = CATALOGO / "revision" / "gutenberg-candidatos.md"
     salida.parent.mkdir(parents=True, exist_ok=True)
     salida.write_text(informe(config, args.movimiento), encoding="utf-8")
     print(f"escrito {salida.relative_to(RAIZ)}")

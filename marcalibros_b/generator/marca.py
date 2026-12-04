@@ -21,12 +21,12 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from identidad.colores import MIN_ACENTO, tokens  # noqa: E402  # noqa: F401
+from identidad.colores import MIN_ACENTO, tokens  # noqa: E402, F401
 from identidad.iconos import ICONOS, icono, sprite  # noqa: E402
 from identidad.logos import logo_horizontal, logo_simbolo_marcalibros, logo_simbolo_plataforma  # noqa: E402
 from identidad.pantallas import CABECERAS, PREVIEWS, cabecera, estado, preview  # noqa: E402
+from rutas import RAIZ  # noqa: E402
 
-RAIZ = Path(__file__).resolve().parent.parent
 
 
 SALIDA = RAIZ / "marca"

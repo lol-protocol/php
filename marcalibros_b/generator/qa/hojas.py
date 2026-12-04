@@ -6,6 +6,18 @@ from PIL import Image, ImageDraw, ImageFont
 from scene import ALTO, ANCHO
 
 
+def _fuente(tam):
+    """DejaVu si está (la de Pillow no dibuja bien las tildes); si no, la de Pillow."""
+    try:
+        return ImageFont.truetype("DejaVuSans.ttf", tam)
+    except OSError:
+        return ImageFont.load_default()
+
+
+def _guardar(hoja, salida: Path):
+    _guardar(hoja, salida)
+
+
 def hoja_de_miniaturas(piezas, salida: Path, columnas: int = 20):
     """Tamaño real de lectura (50×350): para juzgar a ojo qué sobrevive al reducir.
     piezas: lista de (etiqueta corta, imagen)."""
@@ -15,17 +27,13 @@ def hoja_de_miniaturas(piezas, salida: Path, columnas: int = 20):
     hoja = Image.new("RGB", (columnas * (ancho_i + margen) + margen, filas * (alto_i + etiqueta + margen) + margen),
                      (244, 238, 225))
     dibujo = ImageDraw.Draw(hoja)
-    try:
-        fuente = ImageFont.truetype("DejaVuSans.ttf", 9)
-    except OSError:
-        fuente = ImageFont.load_default()
+    fuente = _fuente(9)
     for k, (titulo, img) in enumerate(piezas):
         x = margen + (k % columnas) * (ancho_i + margen)
         y = margen + (k // columnas) * (alto_i + etiqueta + margen)
         dibujo.text((x, y), titulo, fill=(30, 42, 56), font=fuente)
         hoja.paste(img.convert("RGB"), (x, y + etiqueta))
-    salida.parent.mkdir(parents=True, exist_ok=True)
-    hoja.save(salida, "JPEG", quality=90)
+    _guardar(hoja, salida)
 
 
 def hoja_de_contacto(piezas, salida: Path, columnas: int = 10, escala: float = 0.4):
@@ -39,10 +47,7 @@ def hoja_de_contacto(piezas, salida: Path, columnas: int = 10, escala: float = 0
     alto = filas * (alto_i + etiqueta + margen) + margen + leyenda * linea + margen
     hoja = Image.new("RGB", (ancho, alto), (244, 238, 225))
     dibujo = ImageDraw.Draw(hoja)
-    try:  # la fuente por defecto de Pillow no dibuja bien las tildes
-        fuente = ImageFont.truetype("DejaVuSans.ttf", 12)
-    except OSError:
-        fuente = ImageFont.load_default()
+    fuente = _fuente(12)
     for k, (titulo, img) in enumerate(piezas):
         x = margen + (k % columnas) * (ancho_i + margen)
         y = margen + (k // columnas) * (alto_i + etiqueta + margen)
@@ -51,5 +56,4 @@ def hoja_de_contacto(piezas, salida: Path, columnas: int = 10, escala: float = 0
         col, fila = divmod(k, leyenda)
         dibujo.text((margen + col * ancho // 2, filas * (alto_i + etiqueta + margen) + margen + fila * linea),
                     f"{k + 1:02d}  {titulo}", fill=(30, 42, 56), font=fuente)
-    salida.parent.mkdir(parents=True, exist_ok=True)
-    hoja.save(salida, "JPEG", quality=90)
+    _guardar(hoja, salida)
