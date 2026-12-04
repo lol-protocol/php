@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hasPhp, startPhpServer } from "../../../leyes-comunes/tests/helpers/php-server.js";
+import { P } from "./profile.js";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const fixtures = join(root, "tests", "fixtures");
@@ -32,9 +33,9 @@ before(async () => {
   cpSync(join(fixtures, "law-page.html"), join(pageDir, "law-page.html"));
   server = await startPhpServer(pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: pageDir } });
 
-  const law = (law_name, path) => ({ law_name, website_url: `${server.url}${path}` });
+  const law = (law_name, path) => ({ law_name, [P.urlField]: `${server.url}${path}` });
   const bundle = {
-    countries: [
+    [P.bundleKey]: [
       { code: "XA", tld: "xa", name: "A", region: "europe", lawCount: 5, laws: [
         law("Ley Orgánica Uno", "/law.html"),
         law("Law Redirect", "/redirect"),
@@ -46,7 +47,7 @@ before(async () => {
         law("Law PDF", "/doc.pdf"),
         law("Law Empty", "/empty.html"),
         law("Law Forbidden", "/forbidden"),
-        { law_name: "Law Down", website_url: "http://127.0.0.1:9/nothing" },
+        { law_name: "Law Down", [P.urlField]: "http://127.0.0.1:9/nothing" },
       ] },
     ],
   };

@@ -1,37 +1,7 @@
-import { test } from "node:test";
-import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { startPhpServer } from "../../leyes-comunes/tests/helpers/php-server.js";
-import { fixtures, index, pageDir, php, server, skip } from "./helpers/cache-texts-env.js";
+// The test lives in leyes-comunes/tests/cache-texts-robots.js; this file passes what is the module's own.
+import { fixtures, index, php, skip } from "./helpers/cache-texts-env.js";
+import * as live from "./helpers/cache-texts-env.js";
+import { P } from "./helpers/profile.js";
+import { defineCacheTextsRobots } from "../../leyes-comunes/tests/cache-texts-robots.js";
 
-test("robots.txt is honoured: our group wins over *, longest rule wins, every redirect hop is checked", { skip }, async () => {
-  const site = await startPhpServer(pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: pageDir, ROBOTS: "rules" } });
-  const broken = await startPhpServer(pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: pageDir, ROBOTS: "500" } });
-  const isolated = mkdtempSync(join(tmpdir(), "laws-robots-"));
-  try {
-    const law = (law_name, base, path) => ({ law_name, linked_resources: `${base}${path}` });
-    const bundle = { jurisdictions: [{ code: "XR", tld: "xr", name: "R", region: "europe", lawCount: 6, laws: [
-      law("Open", site.url, "/law.html"),
-      law("Secret", site.url, "/private/secret"),
-      law("Public page", site.url, "/private/public-page"),
-      law("Public page two", site.url, "/private/public-page-2"),
-      law("Via redirect", site.url, "/to-private"),
-      law("Broken robots", broken.url, "/law.html"),
-    ] }] };
-    writeFileSync(join(isolated, "index.json"), JSON.stringify(bundle));
-    const { stdout, status } = php(["--delay=0", "--timeout=5", "--allow-private-hosts"], { env: { LAWS_DATA_DIR: isolated } });
-    assert.equal(status, 0);
-    assert.match(stdout, /\[ok\] xr\/open /); // "User-agent: *" says Disallow: /, but our own group applies
-    assert.match(stdout, /\[skip\] xr\/secret {2}disallowed by robots\.txt/);
-    assert.match(stdout, /\[fail\] xr\/public-page {2}HTTP 404/); // allowed by the longer Allow rule, so it was requested
-    assert.match(stdout, /\[skip\] xr\/public-page-two {2}disallowed by robots\.txt/); // "$" anchors the Allow rule
-    assert.match(stdout, /\[skip\] xr\/via-redirect {2}disallowed by robots\.txt/);
-    assert.match(stdout, /\[skip\] xr\/broken-robots {2}robots\.txt answered with a server error/);
-  } finally {
-    await site.stop();
-    await broken.stop();
-    rmSync(isolated, { recursive: true, force: true });
-  }
-});
+defineCacheTextsRobots({ fixtures, index, php, skip, live, P });
