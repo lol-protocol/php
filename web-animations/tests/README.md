@@ -215,40 +215,11 @@ console.log(suite.exportJSON());
 
 **Solución**: Normal, cargando 36 animaciones en paralelo
 
-## 🔄 Integración CI/CD
+## 🔄 Integración continua
 
-### GitHub Actions (Ejemplo)
-
-```yaml
-name: Tests
-on: [push, pull_request]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - name: Tests
-        run: |
-          cd tests
-          # Aquí irían los tests
-```
-
-## 📊 Histórico de Ejecución
-
-```
-2026-09-24 16:30 | ✅ 100% | 8/8 PASS | Initial testing
-2026-09-24 16:45 | ✅ 100% | 8/8 PASS | Después de fixes
-```
-
-## 🎯 Roadmap de Mejoras
-
-- [ ] Tests de performance (FPS, memory)
-- [ ] Tests E2E con Playwright
-- [ ] Tests visuales (screenshot comparison)
-- [ ] Dashboard en tiempo real
-- [ ] Integración CI/CD completa
-- [ ] Cobertura de código
+Las pruebas automáticas (`npm test`, los `.mjs` de esta carpeta) corren en CI con Playwright en cada push
+(`.github/workflows/pruebas-web-animations.yml`). Las suites de esta carpeta que se abren desde `index.html` son
+manuales y no corren en CI.
 
 ## 💡 Tips y Trucos
 
