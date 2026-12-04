@@ -62,6 +62,12 @@ final class Biblioteca
         return self::modernizadorDeRuta($this->ruta($id));
     }
 
+    /** El conversador de un libro o colección de la lista (ver conversadorDeRuta). */
+    public function conversador(string $id): Conversador
+    {
+        return self::conversadorDeRuta($this->raiz, $this->ruta($id));
+    }
+
     public function sinonimos(string $id, Libro $libro): Sinonimos
     {
         return self::sinonimosDeRuta($this->raiz, $this->ruta($id), $libro);
@@ -93,6 +99,17 @@ final class Biblioteca
             "$raiz/datos/sinonimos/{$libro->idioma}.tsv",
             self::junto($ruta, 'sinonimos.tsv'),
         ], Idioma::cargar($libro->idioma));
+    }
+
+    /**
+     * El conversador de un .txt, un .epub o una carpeta de libros: con su libro, sus sinónimos (los del idioma y los
+     * suyos) y su tabla de modernización, si la tiene. Es lo que armaban a mano la terminal, la web, los scripts de
+     * bin/ y las pruebas.
+     */
+    public static function conversadorDeRuta(string $raiz, string $ruta): Conversador
+    {
+        $libro = self::cargarRuta($ruta);
+        return new Conversador($libro, self::sinonimosDeRuta($raiz, $ruta, $libro), null, self::modernizadorDeRuta($ruta));
     }
 
     /** La tabla de modernización del libro o de la colección en $ruta (<libro>.modernizar.json), si la tiene. */

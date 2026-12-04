@@ -45,10 +45,56 @@ function comprobar(string $nombre, bool $ok, string $detalle = ''): void
     echo "  FALLA $nombre" . ($detalle !== '' ? " — $detalle" : '') . "\n";
 }
 
-/** @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios */
+/**
+ * @deprecated desde 2026-12: usar Lineas::delArchivo (o Lineas::filasDelArchivo para los TSV), que es lo mismo y lo comparten el código y los scripts.
+ * @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios
+ */
 function lineas_de(string $ruta): array
 {
-    return Lineas::utiles((string) file_get_contents($ruta));
+    return Lineas::delArchivo($ruta);
+}
+
+/** @var list<string> las carpetas temporales de estas pruebas, que se borran solas al terminar */
+$carpetasTemporales = [];
+
+/** Una carpeta temporal propia de estas pruebas: se borra sola al terminar, también si una prueba falla. */
+function carpeta_temporal(string $etiqueta): string
+{
+    global $carpetasTemporales;
+    $ruta = sys_get_temp_dir() . "/chat-libros-pruebas-$etiqueta-" . getmypid();
+    mkdir($ruta, 0700, true);
+    $carpetasTemporales[] = $ruta;
+    return $ruta;
+}
+
+register_shutdown_function(static function (): void {
+    global $carpetasTemporales;
+    foreach ($carpetasTemporales as $carpeta) {
+        $contenido = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($carpeta, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
+        foreach ($contenido as $f) {
+            $f->isDir() ? rmdir($f->getPathname()) : unlink($f->getPathname());
+        }
+        rmdir($carpeta);
+    }
+});
+
+/**
+ * Crea un árbol de archivos bajo $base: «ruta relativa» => contenido, con las carpetas que haga falta; una ruta que
+ * termina en «/» es una carpeta vacía.
+ *
+ * @param array<string,string> $archivos
+ */
+function crear_arbol(string $base, array $archivos): void
+{
+    foreach ($archivos as $relativa => $contenido) {
+        $destino = "$base/$relativa";
+        if (str_ends_with($relativa, '/')) {
+            mkdir($destino, 0700, true);
+            continue;
+        }
+        is_dir(dirname($destino)) || mkdir(dirname($destino), 0700, true);
+        file_put_contents($destino, $contenido);
+    }
 }
 
 $libro = Libro::desdeArchivo("$raiz/ejemplos/muestra.txt");
@@ -349,14 +395,9 @@ if (!GeneradorClaude::disponible()) {
 }
 
 echo "Vectores (pruebas/vectores.tsv)\n";
-$tsv = file("$raiz/pruebas/vectores.tsv", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
 $indiceLibro = new Indice(array_map(static fn (array $p): array => Normaliza::terminos($p['texto']), $libro->pasajes));
 $filas = 0;
-foreach ($tsv as $linea) {
-    if (str_starts_with($linea, '#')) {
-        continue;
-    }
-    [$consulta, $pasaje, $puntaje] = explode("\t", $linea);
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores.tsv") as [$consulta, $pasaje, $puntaje]) {
     $mejor = $indiceLibro->buscar($sinonimos->expandir(Normaliza::terminos($consulta)), 1)[0];
     $filas++;
     comprobar(
@@ -371,12 +412,7 @@ echo "Evaluación de la búsqueda (pruebas/evaluacion.tsv)\n";
 $acierta = static function (?Sinonimos $sinonimos) use ($indiceLibro): array {
     $aciertos = 0;
     $filas = 0;
-    $evaluacion = file(dirname(__DIR__) . '/pruebas/evaluacion.tsv', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
-    foreach ($evaluacion as $linea) {
-        if (str_starts_with($linea, '#')) {
-            continue;
-        }
-        [$pregunta, $aceptables] = explode("\t", $linea);
+    foreach (Lineas::filasDelArchivo(dirname(__DIR__) . '/pruebas/evaluacion.tsv') as [$pregunta, $aceptables]) {
         $terminos = Normaliza::terminos($pregunta);
         if ($sinonimos !== null) {
             $terminos = $sinonimos->expandir($terminos);
@@ -603,9 +639,9 @@ $rutaPreguntas = (string) getenv('CHAT_LIBRO_LARGO_PREGUNTAS');
 if ($rutaReal === '' || !is_file($rutaReal) || !is_file($rutaPreguntas)) {
     echo "  (se salta: sin un libro largo preparado; ver «Libros largos» en el README y _Garbage/quijote/README.md)\n";
 } else {
-    $real = Libro::desdeArchivo($rutaReal);
-    $cvReal = new Conversador($real, Biblioteca::sinonimosDeRuta($raiz, $rutaReal, $real), null, Biblioteca::modernizadorDeRuta($rutaReal));
-    $preguntasReal = array_map(static fn (string $l): array => explode("\t", $l), lineas_de($rutaPreguntas));
+    $cvReal = Biblioteca::conversadorDeRuta($raiz, $rutaReal);
+    $real = $cvReal->libro();
+    $preguntasReal = Lineas::filasDelArchivo($rutaPreguntas);
     $capituloBien = $claveBien = 0;
     foreach ($preguntasReal as [$pregunta, $capitulos, $claves]) {
         $primero = $cvReal->pasajesPara($pregunta, 1)[0] ?? null;
@@ -633,6 +669,23 @@ echo "Ayudas compartidas (Lineas, Biblioteca::junto, Idioma::citar y coma, Indic
 comprobar('Lineas::utiles salta las líneas vacías, las de solo espacios y los comentarios, con cualquier salto de línea',
     Lineas::utiles("a\tb\r\n\r\n# nota\n   # otra\n  \nc\rd") === ["a\tb", 'c', 'd']);
 comprobar('Lineas::de parte con \r\n, \n y \r', Lineas::de("a\r\nb\nc\rd") === ['a', 'b', 'c', 'd']);
+comprobar('Lineas::filas parte cada línea útil en campos por tabulador, con un tope opcional', Lineas::filas("a\tb\tc\n# nota\n\nd\te") === [['a', 'b', 'c'], ['d', 'e']]
+    && Lineas::filas("a\tb\tc", 2) === [['a', "b\tc"]]);
+$tsvTemporal = carpeta_temporal('lineas') . '/datos.tsv';
+file_put_contents($tsvTemporal, mb_convert_encoding("# comentario\nñandú\tvalor\n", 'Windows-1252', 'UTF-8'));
+comprobar('Lineas::delArchivo y filasDelArchivo leen un archivo en cualquier codificación, y no dan nada si no se puede leer',
+    Lineas::delArchivo($tsvTemporal) === ["ñandú\tvalor"] && Lineas::filasDelArchivo($tsvTemporal) === [['ñandú', 'valor']]
+    && Lineas::delArchivo("$tsvTemporal.no") === [] && Lineas::filasDelArchivo("$tsvTemporal.no") === []);
+comprobar('Normaliza::leer da el texto en UTF-8, y null si no hay archivo o es una carpeta', Normaliza::leer($tsvTemporal) === "# comentario\nñandú\tvalor\n"
+    && Normaliza::leer("$tsvTemporal.no") === null && Normaliza::leer(dirname($tsvTemporal)) === null);
+comprobar('Parafrasea::esEstilo acepta solo los dos estilos, de cualquier tipo', Parafrasea::esEstilo('moderno') && Parafrasea::esEstilo('original')
+    && !Parafrasea::esEstilo('otro') && !Parafrasea::esEstilo(5) && !Parafrasea::esEstilo(null) && !Parafrasea::esEstilo(['moderno']));
+$sale = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg('require "' . $raiz . '/src/cargar.php"; ChatLibros\Terminal::fallar("uno\n\n", 3);') . ' 2>&1 >/dev/null; echo "codigo=$?"');
+comprobar('Terminal::fallar escribe el mensaje en STDERR con un solo salto de línea y sale con el código dado', $sale === "uno\ncodigo=3\n", $sale);
+$cvDeRuta = Biblioteca::conversadorDeRuta($raiz, "$raiz/ejemplos/muestra.txt");
+comprobar('Biblioteca::conversadorDeRuta arma el conversador con su libro y sus sinónimos (mensaje → carta), también para una carpeta',
+    $cvDeRuta->libro()->titulo === 'Las horas de Tomás' && str_contains($cvDeRuta->responder('¿qué decía el mensaje?'), '[Capítulo 2: La carta]')
+    && count(Biblioteca::conversadorDeRuta($raiz, "$raiz/ejemplos/Obra de Elena Varela")->libro()->obras) === 2);
 comprobar('Biblioteca::junto: «<libro>.<nombre>» junto a un archivo y «<nombre>» dentro de una carpeta',
     Biblioteca::junto('mis-libros/Un libro.TXT', 'sinonimos.tsv') === 'mis-libros/Un libro.sinonimos.tsv'
     && Biblioteca::junto('mis-libros/otro.epub', 'modernizar.json') === 'mis-libros/otro.modernizar.json'
@@ -669,10 +722,9 @@ comprobar('Gutenberg: un archivo en Windows-1252 se lee bien', str_contains(Gute
 $sinMarcas = Gutenberg::convertir("Una línea suelta.\n\nOtra línea.\n");
 comprobar('Gutenberg: sin las marcas de Gutenberg avisa y deja el texto; sin capítulos, avisa', count($sinMarcas['avisos']) >= 1 && $sinMarcas['capitulos'] === 0 && str_contains($sinMarcas['texto'], 'Otra línea.'));
 comprobar('Gutenberg: una línea del cuerpo que parece un encabezado se avisa', count(Gutenberg::convertir("Title: T\n\n*** START OF THE PROJECT GUTENBERG EBOOK T ***\n\nCapítulo 1\n\nHola.\n\n# esto parece un título\n\nAdiós.\n\n*** END OF THE PROJECT GUTENBERG EBOOK T ***\n")['avisos']) >= 1);
-$tmpG = sys_get_temp_dir() . '/chat-libros-gut-' . getmypid() . '.txt';
+$tmpG = carpeta_temporal('gutenberg') . '/libro.txt';
 file_put_contents($tmpG, $gutEn);
 $salidaCli = shell_exec('php ' . escapeshellarg("$raiz/bin/preparar-gutenberg.php") . ' ' . escapeshellarg($tmpG) . ' - 2>&1') ?? '';
-unlink($tmpG);
 comprobar('bin/preparar-gutenberg.php escribe el libro por la salida estándar con «-»', str_starts_with($salidaCli, "Title: A Small Story\nAuthor: Jane Doe\nLanguage: en\n") && str_contains($salidaCli, "# CHAPTER I. The Start\n"), mb_substr($salidaCli, 0, 200));
 
 echo "Idiomas (perfiles, plegado, detección: datos/idiomas/*.tsv)\n";
@@ -732,9 +784,8 @@ comprobar('cada cuento tiene su título y su autor (fictícia en todos)', count(
 
 echo "Preguntas y respuestas en cada idioma\n";
 $conversadores = [];
-foreach ($muestras as $c => $l) {
-    $ruta = "$raiz/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt");
-    $conversadores[$c] = new Conversador($l, Biblioteca::sinonimosDeRuta($raiz, $ruta, $l));
+foreach (array_keys($muestras) as $c) {
+    $conversadores[$c] = Biblioteca::conversadorDeRuta($raiz, "$raiz/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt"));
 }
 $reglas = [
     'es' => ['hola', '¿Quién escribió este libro?', '¿Cómo se llama el libro?', '¿De qué trata?'],
@@ -775,15 +826,14 @@ comprobar('los temas del resumen de un libro en chino son pares de caracteres', 
 
 echo "Evaluación en cada idioma (pruebas/evaluacion-idiomas.tsv)\n";
 $porLibro = [];
-foreach (lineas_de("$raiz/pruebas/evaluacion-idiomas.tsv") as $linea) {
-    [$ruta, $pregunta, $aceptables] = explode("\t", $linea);
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/evaluacion-idiomas.tsv") as [$ruta, $pregunta, $aceptables]) {
     $porLibro[$ruta][] = [$pregunta, explode(',', $aceptables)];
 }
 $resumenEval = [];
 $peor = 8;
 foreach ($porLibro as $ruta => $preguntas) {
-    $libro = Libro::desdeArchivo("$raiz/$ruta");
-    $c = new Conversador($libro, Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libro));
+    $c = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+    $libro = $c->libro();
     $textos = array_column($libro->pasajes, 'texto');
     $aciertos = 0;
     foreach ($preguntas as [$pregunta, $aceptables]) {
@@ -802,8 +852,7 @@ comprobar('la evaluación acierta al menos 7 de 8 preguntas en cada uno de los 8
 
 echo "Vectores entre idiomas (pruebas/vectores-idiomas.tsv y vectores-libros.tsv)\n";
 $filas = 0;
-foreach (lineas_de("$raiz/pruebas/vectores-idiomas.tsv") as $linea) {
-    [$codigo, $frase, $esperados] = explode("\t", $linea, 3);
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-idiomas.tsv", 3) as [$codigo, $frase, $esperados]) {
     $filas++;
     $obtenidos = implode(' ', Idioma::cargar($codigo)->terminos($frase));
     comprobar("$codigo: «" . mb_substr($frase, 0, 30) . '…»', $obtenidos === $esperados, "obtuve «{$obtenidos}»");
@@ -811,8 +860,7 @@ foreach (lineas_de("$raiz/pruebas/vectores-idiomas.tsv") as $linea) {
 comprobar('el archivo de frases tiene 28 filas', $filas === 28, (string) $filas);
 $filasLibros = 0;
 $libros = [];
-foreach (lineas_de("$raiz/pruebas/vectores-libros.tsv") as $linea) {
-    $partes = explode("\t", $linea);
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-libros.tsv") as $partes) {
     if ($partes[0] === '@libro') {
         [, $ruta, $codigo, $titulo, $autor, $n] = $partes;
         $libros[$ruta] = Libro::desdeArchivo("$raiz/$ruta");
@@ -833,8 +881,7 @@ foreach (lineas_de("$raiz/pruebas/vectores-libros.tsv") as $linea) {
 comprobar("las $filasLibros preguntas de pruebas/vectores-libros.tsv dan el mismo pasaje y puntaje", $filasLibros === 64, (string) $filasLibros);
 echo "EPUB (archivos de prueba armados al vuelo: no hay ningún libro real en el repo)\n";
 
-$tmp = sys_get_temp_dir() . '/chat-libros-pruebas-' . getmypid();
-mkdir($tmp, 0700, true);
+$tmp = carpeta_temporal('epub');
 
 if (!Epub::disponible()) {
     comprobar('las extensiones zip y dom están (la CI las instala con setup-php)', false, 'faltan zip o dom: no se pudo probar el lector de EPUB');
@@ -878,9 +925,10 @@ if (!Epub::disponible()) {
     $opfIdioma = static fn (string $lengua): string => '<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>The Clockmaker</dc:title><dc:creator>Jane Doe</dc:creator>'
         . ($lengua !== '' ? "<dc:language>$lengua</dc:language>" : '') . '</metadata><manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c1"/></spine></package>';
     $capEn = $xhtml('<h1>Chapter 1</h1><p>The old clockmaker opened his shop every morning at six, and the children laughed at him because he talked to the clocks in the village.</p>');
-    $armar("$tmp/en-gb.epub", ['OEBPS/content.opf' => $opfIdioma('en-GB'), 'OEBPS/c1.xhtml' => $capEn]);
-    $armar("$tmp/sin-lengua.epub", ['OEBPS/content.opf' => $opfIdioma(''), 'OEBPS/c1.xhtml' => $capEn]);
-    $armar("$tmp/lengua-rara.epub", ['OEBPS/content.opf' => $opfIdioma('tlh'), 'OEBPS/c1.xhtml' => $capEn]);
+    $epubEnIdioma = static fn (string $archivo, string $lengua) => $armar("$tmp/$archivo.epub", ['OEBPS/content.opf' => $opfIdioma($lengua), 'OEBPS/c1.xhtml' => $capEn]);
+    $epubEnIdioma('en-gb', 'en-GB');
+    $epubEnIdioma('sin-lengua', '');
+    $epubEnIdioma('lengua-rara', 'tlh');
     comprobar('EPUB: el idioma sale de dc:language («en-GB» → en)', Epub::desdeArchivo("$tmp/en-gb.epub")->idioma === 'en');
     comprobar('EPUB: sin dc:language, o con un idioma sin perfil, se detecta por el texto', Epub::desdeArchivo("$tmp/sin-lengua.epub")->idioma === 'en' && Epub::desdeArchivo("$tmp/lengua-rara.epub")->idioma === 'en');
     comprobar('EPUB: sin autor ni título, los valores por defecto son del idioma', Epub::desdeArchivo("$tmp/en-gb.epub")->titulo === 'The Clockmaker'
@@ -960,17 +1008,17 @@ comprobar('una colección dice cómo se llama y qué libros reúne', $cc->respon
 comprobar('el resumen de una colección cuenta sus libros', str_contains($cc->responder('de qué trata'), 'reúne 2 libros: «Libro A» y «Libro B»'));
 
 $raizTmp = "$tmp/raiz";
-mkdir("$raizTmp/ejemplos/Dos cuentos", 0700, true);
-mkdir("$raizTmp/ejemplos/Vacia", 0700, true);
-mkdir("$raizTmp/ejemplos/.oculta", 0700, true);
-mkdir("$raizTmp/datos", 0700, true);
-file_put_contents("$raizTmp/ejemplos/suelto.txt", "Título: Suelto\n\nUn párrafo del libro suelto sobre un faro.");
-file_put_contents("$raizTmp/ejemplos/Dos cuentos/uno.txt", "Título: Uno\nAutor: X\n\nUn cuento sobre un naranjo.");
-file_put_contents("$raizTmp/ejemplos/Dos cuentos/dos.txt", "Título: Dos\nAutor: X\n\nOtro cuento sobre una balsa y su río.");
-file_put_contents("$raizTmp/ejemplos/Dos cuentos/sinonimos.tsv", "naranjo, cítrico\n");
-file_put_contents("$raizTmp/ejemplos/Dos cuentos/leeme.md", 'no es un libro');
-file_put_contents("$raizTmp/ejemplos/.oculto.txt", 'oculto');
-file_put_contents("$raizTmp/ejemplos/Vacia/nota.md", 'sin libros');
+crear_arbol($raizTmp, [
+    'ejemplos/suelto.txt' => "Título: Suelto\n\nUn párrafo del libro suelto sobre un faro.",
+    'ejemplos/Dos cuentos/uno.txt' => "Título: Uno\nAutor: X\n\nUn cuento sobre un naranjo.",
+    'ejemplos/Dos cuentos/dos.txt' => "Título: Dos\nAutor: X\n\nOtro cuento sobre una balsa y su río.",
+    'ejemplos/Dos cuentos/sinonimos.tsv' => "naranjo, cítrico\n",
+    'ejemplos/Dos cuentos/leeme.md' => 'no es un libro',
+    'ejemplos/.oculto.txt' => 'oculto',
+    'ejemplos/Vacia/nota.md' => 'sin libros',
+    'ejemplos/.oculta/' => '',
+    'datos/' => '',
+]);
 $biblio = new Biblioteca($raizTmp);
 comprobar('la biblioteca lista archivos y colecciones (primero archivos), sin ocultos ni carpetas sin libros, y sin avisos si falta mis-libros/',
     $biblio->ids() === ['ejemplos/suelto.txt', 'ejemplos/Dos cuentos'], json_encode($biblio->ids()) ?: '');
@@ -1002,29 +1050,29 @@ $api2 = new Api($raiz);
 $lista2 = $api2->manejar('GET', 'libros', ['host' => 'localhost'], '')['cuerpo']['libros'];
 $entrada = array_values(array_filter($lista2, static fn (array $l): bool => $l['id'] === 'ejemplos/Obra de Elena Varela'))[0] ?? [];
 comprobar('la lista dice que la obra es una colección de 2 libros', ($entrada['libros'] ?? 0) === 2 && ($entrada['titulo'] ?? '') === 'Obra de Elena Varela' && ($entrada['pasajes'] ?? 0) === 12);
-$r = $api2->manejar('POST', 'preguntar', $buenas, $json(['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => '¿Quién ayudó al pescador?']));
+$r = $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => '¿Quién ayudó al pescador?']);
 comprobar('una pregunta a la colección cita el libro y el capítulo de donde sale', $r['codigo'] === 200 && str_contains($r['cuerpo']['texto'], '[La balsa — Capítulo 2: El pescador]'));
-$r = $api2->manejar('POST', 'preguntar', $buenas, $json(['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => 'el naranjo']));
+$r = $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => 'el naranjo']);
 comprobar('y distingue entre los libros de la colección', str_contains($r['cuerpo']['texto'], '[El jardín de la señora Ibarra — Capítulo') && !str_contains($r['cuerpo']['texto'], 'La balsa'));
-$r = $api2->manejar('POST', 'preguntar', $buenas, $json(['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué pasó con el naranjo?']));
+$r = $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué pasó con el naranjo?']);
 comprobar('«¿qué pasó con el naranjo?» va al jardín y no al pasaje que dice «pasó una hora»', str_contains($r['cuerpo']['texto'], '[El jardín de la señora Ibarra — Capítulo') && !str_contains($r['cuerpo']['texto'], 'La balsa'));
-$r = $api2->manejar('POST', 'preguntar', $buenas, $json(['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué decía el mensaje?']));
+$r = $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué decía el mensaje?']);
 comprobar('lo que no está en ninguno de los libros se dice', str_starts_with($r['cuerpo']['texto'], 'No encuentro eso'));
-comprobar('un archivo de dentro de una colección no es un id válido', $api2->manejar('POST', 'preguntar', $buenas, $json(['libro' => 'ejemplos/Obra de Elena Varela/la-balsa.txt', 'pregunta' => 'x']))['codigo'] === 404);
+comprobar('un archivo de dentro de una colección no es un id válido', $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela/la-balsa.txt', 'pregunta' => 'x'])['codigo'] === 404);
 
-mkdir("$tmp/raiz2/ejemplos", 0700, true);
-file_put_contents("$tmp/raiz2/ejemplos/roto.epub", 'esto no es un zip');
-file_put_contents("$tmp/raiz2/ejemplos/bueno.txt", "Título: Bueno\n\nUn párrafo.");
+crear_arbol("$tmp/raiz2", ['ejemplos/roto.epub' => 'esto no es un zip', 'ejemplos/bueno.txt' => "Título: Bueno\n\nUn párrafo."]);
 $api3 = new Api("$tmp/raiz2");
 $l3 = $api3->manejar('GET', 'libros', ['host' => 'localhost'], '');
 comprobar('un EPUB ilegible no tumba la lista: aparece con su motivo', $l3['codigo'] === 200 && count($l3['cuerpo']['libros']) === 2
     && isset(array_values(array_filter($l3['cuerpo']['libros'], static fn (array $l): bool => $l['id'] === 'ejemplos/roto.epub'))[0]['error']));
-file_put_contents("$tmp/raiz2/ejemplos/antiguo.txt", "Título: Antiguo\n\nUn párrafo.");
-copy("$raiz/pruebas/modernizar-ejemplo.json", "$tmp/raiz2/ejemplos/antiguo.modernizar.json");
+crear_arbol("$tmp/raiz2", [
+    'ejemplos/antiguo.txt' => "Título: Antiguo\n\nUn párrafo.",
+    'ejemplos/antiguo.modernizar.json' => (string) file_get_contents("$raiz/pruebas/modernizar-ejemplo.json"),
+]);
 $l4 = (new Api("$tmp/raiz2"))->manejar('GET', 'libros', ['host' => 'localhost'], '')['cuerpo']['libros'];
 $estilosPorId = array_column($l4, 'estilos', 'id');
 comprobar('un libro con <libro>.modernizar.json lo dice (estilos: true) y uno sin tabla no', ($estilosPorId['ejemplos/antiguo.txt'] ?? null) === true && ($estilosPorId['ejemplos/bueno.txt'] ?? null) === false);
-$r = $api3->manejar('POST', 'preguntar', $buenas, $json(['libro' => 'ejemplos/roto.epub', 'pregunta' => 'hola']));
+$r = $pedir($api3, $buenas, ['libro' => 'ejemplos/roto.epub', 'pregunta' => 'hola']);
 comprobar('preguntarle a un EPUB ilegible es 422 con el motivo, no un error de PHP', $r['codigo'] === 422 && str_contains($r['cuerpo']['error'], 'No se pudo leer'));
 
 $salida = (string) shell_exec('printf %s ' . escapeshellarg("¿cómo se llama?\n¿Quién ayudó al pescador?\n") . ' | ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/chat.php") . ' ' . escapeshellarg("$raiz/ejemplos/Obra de Elena Varela") . ' 2>&1');
@@ -1033,18 +1081,9 @@ comprobar('bin/chat.php acepta una carpeta de libros', str_contains($salida, '2 
 $salida = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/chat.php") . ' ' . escapeshellarg("$tmp/no-existe") . ' 2>&1; echo "codigo=$?"');
 comprobar('bin/chat.php con una ruta que no existe sale con error claro', str_contains($salida, 'No encuentro el libro') && str_contains($salida, 'codigo=1'));
 
-// Limpieza de lo que armaron estas pruebas (solo dentro del directorio temporal propio).
-if (str_starts_with($tmp, sys_get_temp_dir() . '/chat-libros-pruebas-')) {
-    $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($tmp, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
-    foreach ($it as $f) {
-        $f->isDir() ? rmdir($f->getPathname()) : unlink($f->getPathname());
-    }
-    rmdir($tmp);
-}
 
 echo "Codificación del archivo, orden de los libros y opciones de la terminal\n";
-$tmp3 = sys_get_temp_dir() . '/chat-libros-pruebas3-' . getmypid();
-mkdir($tmp3, 0700, true);
+$tmp3 = carpeta_temporal('codificacion');
 $original = "Título: El año del señor\nAutor: José Ñandú\n\n# Capítulo 1: La niñez\n\nLa señora cantó una canción en la montaña, bajo el cielo azul.\n";
 $codificaciones = [
     'UTF-8' => $original,
@@ -1063,10 +1102,10 @@ comprobar('Normaliza::aUtf8 no convierte dos veces un UTF-8 válido', Normaliza:
 file_put_contents("$tmp3/sin.tsv", mb_convert_encoding("épocas, tiempos\n", 'Windows-1252', 'UTF-8'));
 comprobar('un archivo de sinónimos en Windows-1252 también se lee', Sinonimos::desdeArchivos("$tmp3/sin.tsv")->expandir(['epoca']) === ['epoca', 'tiempo']);
 
-mkdir("$tmp3/orden/ejemplos", 0700, true);
-foreach (['banana.txt', 'Zorro.txt', 'apple.txt', 'Árbol.txt', 'Mango.txt', 'libro 10.txt', 'libro 2.txt'] as $nombreDeLibro) {
-    file_put_contents("$tmp3/orden/ejemplos/$nombreDeLibro", "Título: x\n\nUn párrafo.");
-}
+crear_arbol("$tmp3/orden", array_fill_keys(
+    ['ejemplos/banana.txt', 'ejemplos/Zorro.txt', 'ejemplos/apple.txt', 'ejemplos/Árbol.txt', 'ejemplos/Mango.txt', 'ejemplos/libro 10.txt', 'ejemplos/libro 2.txt'],
+    "Título: x\n\nUn párrafo.",
+));
 comprobar('los libros salen en orden alfabético: sin distinguir mayúsculas ni acentos, y «libro 2» antes que «libro 10»',
     array_map('basename', (new Biblioteca("$tmp3/orden"))->ids()) === ['apple.txt', 'Árbol.txt', 'banana.txt', 'libro 2.txt', 'libro 10.txt', 'Mango.txt', 'Zorro.txt']);
 
@@ -1086,13 +1125,6 @@ comprobar('dos libros a la vez es un error claro, no se ignora el segundo', str_
 $s = $correr("-- $muestra");
 comprobar('«--» deja pasar una ruta que empieza con «-» y los libros normales siguen funcionando', str_contains($s, 'Las horas de Tomás') && str_contains($s, 'codigo=0'));
 
-if (str_starts_with($tmp3, sys_get_temp_dir() . '/chat-libros-pruebas3-')) {
-    $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($tmp3, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
-    foreach ($it as $f) {
-        $f->isDir() ? rmdir($f->getPathname()) : unlink($f->getPathname());
-    }
-    rmdir($tmp3);
-}
 
 echo "Consistencia: el código fuente y las tablas de PHP y Java\n";
 // PHP lee como parte del nombre de una variable cualquier byte no ASCII que le sigue: "$titulo»" es la variable «titulo»»,
@@ -1135,7 +1167,7 @@ comprobar('el umbral y el máximo de citas de PHP y de Java son los mismos', (fl
 echo "Preguntas en otro idioma (datos/equivalencias.tsv)\n";
 $eq = Equivalencias::estandar();
 comprobar('el diccionario tiene unos 100 conceptos y una fila por concepto, con los 9 idiomas', $eq->cantidad() >= 90
-    && count(array_filter(lineas_de("$raiz/datos/equivalencias.tsv"), static fn (string $l): bool => count(explode("\t", $l)) === 9)) === $eq->cantidad());
+    && count(array_filter(Lineas::filasDelArchivo("$raiz/datos/equivalencias.tsv"), static fn (array $f): bool => count($f) === 9)) === $eq->cantidad());
 $traducir = static fn (string $de, string $a, string $texto): array => $eq->traducir(Idioma::cargar($de)->terminos($texto), $de, $a);
 comprobar('traduce una palabra común entre idiomas (letter → carta)', in_array('carta', $traducir('en', 'es', 'the letter'), true)
     && in_array('lettr', $traducir('fr', 'en', 'la lettre'), true) === false && in_array('let', $traducir('fr', 'en', 'la lettre'), true));
@@ -1177,10 +1209,9 @@ comprobar('la pregunta de seguimiento «¿y la hermana?» sigue contando términ
 $porPar = [];
 $preguntasCruzadas = $aciertosCruzados = 0;
 $fallosCruzados = [];
-foreach (lineas_de("$raiz/pruebas/evaluacion-cruzada.tsv") as $linea) {
-    [$deIdioma, $ruta, $pregunta, $aceptables] = explode("\t", $linea);
-    $libroC = Libro::desdeArchivo("$raiz/$ruta");
-    $cv = new Conversador($libroC, Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libroC));
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/evaluacion-cruzada.tsv") as [$deIdioma, $ruta, $pregunta, $aceptables]) {
+    $cv = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+    $libroC = $cv->libro();
     $textosC = array_column($libroC->pasajes, 'texto');
     $acierto = false;
     foreach ($cv->pasajesPara($pregunta, Conversador::MAX_CITAS) as $r) {
@@ -1202,10 +1233,9 @@ comprobar('la evaluación cruzada acierta al menos 66 de las 72 preguntas', $pre
 comprobar('y al menos 6 de 8 en cada pareja de idiomas', count($porPar) === 9 && min($porPar) >= 6, json_encode($porPar, JSON_UNESCAPED_UNICODE) ?: '');
 
 $filasCruzadas = 0;
-foreach (lineas_de("$raiz/pruebas/vectores-cruzados.tsv") as $linea) {
-    [$ruta, $pregunta, $terminosEsperados, $pasajeEsperado, $puntajeEsperado] = explode("\t", $linea);
-    $libroC = Libro::desdeArchivo("$raiz/$ruta");
-    $cv = new Conversador($libroC, Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libroC));
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-cruzados.tsv") as [$ruta, $pregunta, $terminosEsperados, $pasajeEsperado, $puntajeEsperado]) {
+    $cv = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+    $libroC = $cv->libro();
     $primero = $cv->pasajesPara($pregunta, 1)[0] ?? null;
     $pasaje = $primero === null ? -1 : (int) array_search($primero['texto'], array_column($libroC->pasajes, 'texto'), true);
     $filasCruzadas++;

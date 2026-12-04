@@ -82,8 +82,7 @@ final class Idioma
             return null;
         }
         $datos = [];
-        foreach (Lineas::utiles((string) file_get_contents($ruta)) as $linea) {
-            $partes = explode("\t", $linea, 2);
+        foreach (Lineas::filasDelArchivo($ruta, 2) as $partes) {
             $datos[$partes[0]] = $partes[1] ?? '';
         }
         return self::$cache[$codigo] = new self(

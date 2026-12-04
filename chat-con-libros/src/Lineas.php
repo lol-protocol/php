@@ -20,4 +20,27 @@ final class Lineas
             static fn (string $l): bool => ($t = ltrim($l)) !== '' && $t[0] !== '#',
         ));
     }
+
+    /**
+     * Las filas de un texto de datos separado por tabuladores: cada línea útil, partida en campos.
+     *
+     * @param int $campos cuántos campos como máximo (el último se queda con el resto de la línea); sin tope por defecto
+     * @return list<list<string>>
+     */
+    public static function filas(string $texto, int $campos = PHP_INT_MAX): array
+    {
+        return array_map(static fn (string $l): array => explode("\t", $l, $campos), self::utiles($texto));
+    }
+
+    /** @return list<string> las líneas útiles de un archivo (ninguna si no se puede leer) */
+    public static function delArchivo(string $ruta): array
+    {
+        return self::utiles(Normaliza::leer($ruta) ?? '');
+    }
+
+    /** @return list<list<string>> las filas de un archivo de datos con tabuladores (ninguna si no se puede leer) */
+    public static function filasDelArchivo(string $ruta, int $campos = PHP_INT_MAX): array
+    {
+        return self::filas(Normaliza::leer($ruta) ?? '', $campos);
+    }
 }
