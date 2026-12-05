@@ -853,7 +853,8 @@ tests/
   Unit/                 sin base de datos (calculo de estado, las reglas de pago y de
                         boleta, filtros, el escapado de las vistas, funciones de
                         vista, paginación, CSRF, router, headers de seguridad,
-                        deteccion de HTTPS, el comprobador de acceso)
+                        deteccion de HTTPS, el comprobador de acceso, y que este README nombre cada archivo
+                        de src/, cada comando de bin/ y cada migración)
   Integration/           contra la base real, casi todos en una transaccion que
                         se deshace (un archivo por repositorio, migraciones,
                         auditoría, zona horaria, conexión persistente, que una
