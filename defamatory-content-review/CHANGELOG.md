@@ -14,6 +14,11 @@
 
 ### Corregido
 
+- **`WordListScanner::stripInsideWord()` con bytes que no son UTF-8** lanzaba `TypeError` (`preg_replace` con `/u` devuelve
+  `null` y el tipo de retorno es `string`); ahora devuelve la palabra como estaba. Ninguna entrada pública llegaba ahí
+  (las revisadas lo absorben antes), así que era un error latente. Además, `bin/false-positives.php`,
+  `bin/review-sheets.php` e `bin/inflection-check.php` ya no convierten con `(string)` lo que lee `SplFileObject`
+  (que puede ser `false` o una lista) y `bin/` usa `STDOUT`: misma salida, menos avisos de PHPStan nivel 7.
 - **`composer.json` declara las extensiones que la librería ya usaba** (`ext-mbstring`, con 75 usos de `mb_*` en
   `src/`, y `ext-ctype`): el README ya decía que `mbstring` era un requisito, pero Composer no lo comprobaba, y sin
   ella el fallo llegaba en medio de una revisión. El README explica además cómo se carga sin Composer (`Loader`).
