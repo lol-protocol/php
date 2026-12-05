@@ -96,6 +96,10 @@ foreach ($vectores['posiciones'] as $p) {
         igual($esperado['signo'], $r['cuerpos'][$c]['signo'], "signo de $c en $donde");
         cerca($esperado['longitud'], $r['cuerpos'][$c]['longitud'], TOL, "longitud de $c en $donde");
         cerca($esperado['grado'], $r['cuerpos'][$c]['grado'], TOL, "grado de $c en $donde");
+        cerca($esperado['margen_grados'], $r['cuerpos'][$c]['margen_grados'], TOL, "margen de $c en $donde");
+        igual($esperado['signo_vecino'], $r['cuerpos'][$c]['signo_vecino'], "signo vecino de $c en $donde");
+        cerca($esperado['incertidumbre_grados'], $r['cuerpos'][$c]['incertidumbre_grados'], TOL, "incertidumbre de $c en $donde");
+        igual($esperado['dudoso'], $r['cuerpos'][$c]['dudoso'], "dudoso de $c en $donde");
     }
     igual($p['luna']['fase'], $r['luna']['fase'], "fase en $donde");
     cerca($p['luna']['elongacion'], $r['luna']['elongacion'], TOL, "elongación en $donde");
@@ -107,10 +111,22 @@ foreach ($vectores['dias'] as $d) {
     $r = Efemerides::posicionesDeUnaFecha($d['anio'], $d['mes'], $d['dia'], $d['calendario'], $d['opciones']);
     igual($d['preciso'], $r['preciso'], "preciso de $donde");
     igual($d['fase'], $r['luna']['fase'], "fase de $donde");
+    igual($d['fecha_calculada'], $r['fecha_calculada'], "fecha calculada de $donde");
     foreach ($d['signos'] as $c => $signos) {
         igual($signos, $r['signos'][$c], "signos de $c en $donde");
         cerca($d['longitudes'][$c], $r['cuerpos'][$c]['longitud'], TOL, "longitud de $c en $donde");
     }
+}
+
+foreach ($vectores['estilo_antiguo'] as $e) {
+    $donde = "estilo antiguo {$e['anio']}-{$e['mes']}-{$e['dia']}";
+    igual($e['anio_moderno'], Efemerides::anioDeEstiloAntiguo($e['anio'], $e['mes'], $e['dia']), "año moderno de $donde");
+    igual($e['doble_fecha'], Efemerides::dobleFecha($e['anio'], $e['mes'], $e['dia']), "doble fecha de $donde");
+}
+
+foreach ($vectores['incertidumbres'] as $i) {
+    $jd = Efemerides::diaJuliano($i['anio'], 6, 1.0, 'gregoriano');
+    cerca($i['grados'], Efemerides::incertidumbre($i['cuerpo'], $jd), 1e-12, "incertidumbre de {$i['cuerpo']} en {$i['anio']}");
 }
 
 // Contra JPL Horizons, sin pasar por JS: cada cuerpo, en las 157 fechas, a menos de 1°.
@@ -128,6 +144,21 @@ foreach ($referencia['jds'] as $jdTT) {
 $comprobaciones += count($referencia['jds']) * count(Efemerides::cuerpos());
 igual(true, $peor < 0.7, "el peor error contra Horizons ({$peor}°) debería quedar bajo 0,7°");
 
+// De punta a punta (con ΔT): cada cuerpo, en las 157 fechas, queda dentro de la incertidumbre que declara el modelo.
+$peorUT = 0.0;
+foreach ($referencia['jds'] as $jd) {
+    $l = Efemerides::longitudes((float) $jd);
+    foreach (Efemerides::cuerpos() as $c) {
+        $d = abs(diferencia($l[$c], $referencia['longitudes_ut'][$c][(string) $jd]));
+        $peorUT = max($peorUT, $d);
+        $tope = Efemerides::incertidumbre($c, (float) $jd);
+        if ($d > $tope) {
+            $fallos[] = "Horizons (UT): $c en jd $jd se aleja " . round($d, 3) . "°, más que su incertidumbre declarada de {$tope}°";
+        }
+    }
+}
+$comprobaciones += count($referencia['jds']) * count(Efemerides::cuerpos());
+
 // Ejemplos del README.
 cerca(2451545.0, Efemerides::diaJuliano(2000, 1, 1.5, 'gregoriano'), 1e-9, 'J2000');
 igual(['anio' => 1582, 'mes' => 10, 'dia' => 5], Efemerides::convertirFecha(1582, 10, 15, 'gregoriano', 'juliano'), 'reforma de 1582');
@@ -142,6 +173,9 @@ igual('nueva', Efemerides::faseLunar(0.0, 337.6)['fase'], 'fase nueva 337,6°');
 igual(-3000, Efemerides::anioAstronomico(3001, 'aC'), '3001 a. C.');
 igual(['capricornio'], Efemerides::posicionesDeUnaFecha(1987, 1, 27, 'gregoriano', ['hora' => 14.5, 'zona' => -5])['signos']['luna'], 'luna de 1987-01-27 14:30 (UT-5)');
 
+// Mercurio cruza el límite Capricornio–Acuario el 4 de enero de 1970 y retrocede ese mismo día: pasa por los dos signos.
+igual(['capricornio', 'acuario'], Efemerides::posicionesDeUnaFecha(1970, 1, 4, 'gregoriano')['signos']['mercurio'], 'Mercurio el 4/1/1970');
+
 // Casos de error.
 lanza(fn () => Efemerides::validarFecha(1900, 2, 29, 'gregoriano'), '29/2/1900 gregoriano');
 igual(true, Efemerides::validarFecha(1900, 2, 29, 'juliano') > 0, '29/2/1900 juliano existe');
@@ -152,6 +186,12 @@ lanza(fn () => Efemerides::validarFecha(2000, 1, 1, 'maya'), 'calendario descono
 lanza(fn () => Efemerides::anioAstronomico(0, 'dC'), 'año 0 d. C.');
 lanza(fn () => Efemerides::anioAstronomico(5, 'ac'), 'era en minúscula');
 lanza(fn () => Efemerides::signoDeLongitud(10.0, 'ptolemaico'), 'sistema desconocido');
+lanza(fn () => Efemerides::signoDeLongitud(10.0, 'sideral'), 'sideral sin jdUT');
+lanza(fn () => Efemerides::signoDeLongitud(10.0, 'sideral', NAN), 'sideral con jdUT NaN');
+lanza(fn () => Efemerides::signoDeLongitud(NAN), 'longitud NaN');
+lanza(fn () => Efemerides::incertidumbre('pluton', 2451545.0), 'cuerpo desconocido');
+lanza(fn () => Efemerides::posicionesDeUnaFecha(1731, 2, 1, 'gregoriano', ['anioDesdeMarzo' => true]), 'anioDesdeMarzo con calendario gregoriano');
+lanza(fn () => Efemerides::posicionesDeUnaFecha(3000, 2, 1, 'juliano', ['anioDesdeMarzo' => true]), 'anioDesdeMarzo que pasa del rango');
 lanza(fn () => Efemerides::posicionesDeUnaFecha(2024, 2, 1, 'gregoriano', ['hora' => 24]), 'hora 24');
 lanza(fn () => Efemerides::posicionesDeUnaFecha(2024, 2, 1, 'gregoriano', ['hora' => -1]), 'hora -1');
 lanza(fn () => Efemerides::posicionesDeUnaFecha(2024, 2, 1, 'gregoriano', ['zona' => 15]), 'zona 15');
@@ -167,4 +207,4 @@ if ($fallos) {
     fwrite(STDERR, count($fallos) . " de $comprobaciones comprobaciones fallaron:\n  " . implode("\n  ", array_slice($fallos, 0, 40)) . "\n");
     exit(1);
 }
-echo "OK: $comprobaciones comprobaciones (peor error contra Horizons: " . round($peor, 3) . "°).\n";
+echo "OK: $comprobaciones comprobaciones (peor error contra Horizons: " . round($peor, 3) . "° del modelo, " . round($peorUT, 3) . "° de punta a punta).\n";

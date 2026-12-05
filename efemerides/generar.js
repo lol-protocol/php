@@ -103,7 +103,12 @@ function vectoresDe(E) {
       var p = E.posiciones(jd, sistema);
       var cuerpos = {};
       E.CUERPOS.forEach(function (c) {
-        cuerpos[c] = { longitud: redondear(p.cuerpos[c].longitud), signo: p.cuerpos[c].signo, grado: redondear(p.cuerpos[c].grado) };
+        var q = p.cuerpos[c];
+        cuerpos[c] = {
+          longitud: redondear(q.longitud), signo: q.signo, grado: redondear(q.grado),
+          margen_grados: redondear(q.margen_grados), signo_vecino: q.signo_vecino,
+          incertidumbre_grados: q.incertidumbre_grados, dudoso: q.dudoso
+        };
       });
       v.posiciones.push({
         jd: jd, sistema: sistema, cuerpos: cuerpos,
@@ -126,14 +131,36 @@ function vectoresDe(E) {
     { calendario: 'gregoriano', anio: 3000, mes: 12, dia: 31, opciones: { hora: 23.5, zona: -14 } },
     { calendario: 'juliano', anio: -3000, mes: 1, dia: 1, opciones: { hora: 0, zona: 14 } },
     { calendario: 'gregoriano', anio: -3000, mes: 1, dia: 1, opciones: { hora: 0, zona: 14 } },
-    { calendario: 'juliano', anio: 3000, mes: 12, dia: 31, opciones: {} }
+    { calendario: 'juliano', anio: 3000, mes: 12, dia: 31, opciones: {} },
+    // Mercurio cruza la frontera Capricornio–Acuario y retrocede dentro del mismo día (o casi): miran cada hora.
+    { calendario: 'gregoriano', anio: 1970, mes: 1, dia: 4, opciones: {} },
+    // Año de «estilo antiguo» (empieza el 25 de marzo): enero a 24 de marzo se calcula para el año siguiente.
+    { calendario: 'juliano', anio: 1731, mes: 2, dia: 1, opciones: { anioDesdeMarzo: true } },
+    { calendario: 'juliano', anio: 1731, mes: 3, dia: 24, opciones: { anioDesdeMarzo: true, hora: 12 } },
+    { calendario: 'juliano', anio: 1731, mes: 3, dia: 25, opciones: { anioDesdeMarzo: true, hora: 12 } },
+    { calendario: 'juliano', anio: 1731, mes: 12, dia: 31, opciones: { anioDesdeMarzo: true, sistema: 'sideral' } }
   ];
   v.dias = dias.map(function (d) {
     var p = E.posicionesDeUnaFecha(d.anio, d.mes, d.dia, d.calendario, d.opciones);
     var signos = {};
     var longitudes = {};
     E.CUERPOS.forEach(function (c) { signos[c] = p.signos[c]; longitudes[c] = redondear(p.cuerpos[c].longitud); });
-    return { calendario: d.calendario, anio: d.anio, mes: d.mes, dia: d.dia, opciones: d.opciones, preciso: p.preciso, signos: signos, longitudes: longitudes, fase: p.luna.fase };
+    return {
+      calendario: d.calendario, anio: d.anio, mes: d.mes, dia: d.dia, opciones: d.opciones, preciso: p.preciso,
+      signos: signos, longitudes: longitudes, fase: p.luna.fase, fecha_calculada: p.fecha_calculada
+    };
+  });
+
+  // Estilo antiguo: el año moderno y la doble fecha.
+  v.estilo_antiguo = [[1731, 2, 1], [1731, 3, 24], [1731, 3, 25], [1731, 12, 31], [1699, 1, 1], [1704, 1, 1], [1, 1, 1], [0, 2, 1]].map(function (f) {
+    return { anio: f[0], mes: f[1], dia: f[2], anio_moderno: E.anioDeEstiloAntiguo(f[0], f[1], f[2]), doble_fecha: E.dobleFecha(f[0], f[1], f[2]) };
+  });
+
+  // Incertidumbre declarada por cuerpo y tramo (justo en cada límite de tramo y a ambos lados).
+  v.incertidumbres = [];
+  [-3000, -1001, -1000, 0, 1799, 1800, 2000, 2049, 2050, 2500, 3000].forEach(function (anio) {
+    var jd = E.diaJuliano(anio, 6, 1, 'gregoriano');
+    E.CUERPOS.forEach(function (c) { v.incertidumbres.push({ anio: anio, cuerpo: c, grados: E.incertidumbre(c, jd) }); });
   });
 
   return v;

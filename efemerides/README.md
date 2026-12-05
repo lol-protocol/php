@@ -5,31 +5,21 @@ Dónde estaban el Sol, la Luna y los siete planetas (de Mercurio a Neptuno) en u
 > **Aviso.** La astrología no tiene respaldo científico: ningún astro influye en el carácter ni en el destino de una persona. Este proyecto calcula posiciones astronómicas. Las lecturas que la astrología les atribuye no están aquí.
 
 - **Aproximado, con error de menos de 1°** entre 3000 a. C. y 3000 d. C. (la tabla de abajo da el error real, medido).
-- **El calendario lo elige quien la usa, en cada fecha:** juliano o gregoriano, con conversión entre los dos.
+- **El calendario lo elige quien la usa, en cada fecha:** juliano o gregoriano, con conversión entre los dos, y con la opción de «el año empezaba el 25 de marzo» (estilo antiguo) para los documentos ingleses de antes de 1752.
+- **Avisa cuando un signo es dudoso:** si un astro está más cerca del límite de su signo que la incertidumbre del cálculo, lo marca (`dudoso`) y dice qué signo hay al otro lado.
 - **La fecha no sale del navegador.** El cálculo en JavaScript corre en la máquina de quien lo abre, sin red y sin guardar nada, así que sirve también para personas vivas.
 - JS y PHP, con **las mismas respuestas**: JS es la fuente de verdad, genera `datos/vectores.json` y el port a PHP lo repite.
 
 ## Manifiesto: qué es cada archivo
 
-La lista de archivos, con lo que hace cada uno, está en [`manifiesto.tsv`](manifiesto.tsv) (una fila por archivo, columnas separadas por tabuladores: se abre en cualquier hoja de cálculo). Por dónde empezar:
+La lista de archivos, con lo que hace cada uno, sus líneas, su lenguaje y versión, su calidad (0 a 100) y sus marcas, está en [`manifiesto.tsv`](manifiesto.tsv) (una fila por archivo, columnas separadas por tabuladores: se abre en cualquier hoja de cálculo). Lo escribe la herramienta común del repositorio, `.github/scripts/manifiesto.py`: `python3 .github/scripts/manifiesto.py efemerides` (desde la raíz) lo actualiza conservando las descripciones, y con `--comprobar` dice si quedó viejo. Qué mide y cómo se calcula la calidad: `.github/scripts/manifiesto/calidad.py`. No está en la CI.
+
+Por dónde empezar:
 
 - `js/efemerides.js`: el cálculo. `php/src/Efemerides.php` es su port.
-- `datos/modelo.json`: las tablas y constantes que usa (la fuente de verdad); `js/datos.js` y `datos/vectores.json` se **generan** de él.
-- `index.html`: la página de demostración.
-
-Columnas:
-
-| Columna | Qué dice |
-|---|---|
-| `archivo`, `emoji`, `tipo`, `que_hace` | Qué es y qué hace. Emojis: 🧮 cálculo, 📦 datos, 🔁 generado, 🧪 pruebas, 🌐 página, 🛠️ herramienta, ⚙️ CI, 📖 y 📋 documentación. |
-| `lenguaje`, `version_compatible` | El lenguaje y la versión: la que la sintaxis exige y la que se probó (CI o navegador). |
-| `loc`, `loc_codigo`, `lineas_comentario`, `tiene_comentarios` | Líneas del archivo, líneas de código (sin blancos ni comentarios) y líneas que son solo comentario. JSON, Markdown y TSV no llevan comentarios: `n/a`. |
-| `datos_en_duro` | Si el archivo trae datos escritos dentro (tablas, casos de prueba, nombres). |
-| `generado` | Si lo escribe un script y no se edita a mano. |
-| `cubierto_por` | Qué lo prueba o lo comprueba, y qué no (por ejemplo, la página no está en la CI). |
-| `calidad`, `nota_calidad` | `alta`, `media` o `baja`, y por qué, con lo que se sabe que le falta. Es una valoración de quien lo escribió, no una medida. |
-
-Las columnas **medidas** (`lenguaje` y las cuatro de líneas) las calcula `herramientas/manifiesto.js`; el resto se escribe a mano y el script lo conserva. Un archivo nuevo entra con `PENDIENTE`. `node herramientas/manifiesto.js` actualiza las medidas, y con `--comprobar` falla si falta una fila, sobra otra, una medida quedó vieja o queda un `PENDIENTE`: lo corren la CI y una prueba.
+- `js/pagina.js`: la lógica de la página (leer, validar, calcular, redactar), sin tocar el DOM; `index.html` solo pinta lo que sale de ahí.
+- `datos/modelo.json`: las tablas, constantes e incertidumbres que usa (la fuente de verdad); `js/datos.js` y `datos/vectores.json` se **generan** de él.
+- `herramientas/`: `horizontes.py` rehace la referencia de JPL Horizons y `tablas-jpl.py` saca las tablas del JPL (ver «Pruebas»). `herramientas/manifiesto.js` es el manifiesto anterior de este módulo: está `@deprecated` (ver su cabecera) y se deja como referencia.
 
 ## Uso
 
@@ -53,9 +43,16 @@ E.convertirFecha(1582, 10, 15, 'gregoriano', 'juliano');       // { anio: 1582, 
 
 // «a. C.» → año astronómico (el 1 a. C. es el año 0):
 E.anioAstronomico(44, 'aC');                                    // -43
+
+// Cada cuerpo dice qué tan cerca está del límite de su signo y si el signo es dudoso:
+p.cuerpos.sol;     // { …, margen_grados: 7.3, signo_vecino: 'capricornio', incertidumbre_grados: 0.03, dudoso: false }
+
+// Año de «estilo antiguo» (empezaba el 25 de marzo): el 1 de febrero de «1731» es el de 1732 para el calendario de hoy.
+E.posicionesDeUnaFecha(1731, 2, 1, 'juliano', { anioDesdeMarzo: true }).fecha_calculada;  // { anio: 1732, mes: 2, dia: 1, calendario: 'juliano' }
+E.dobleFecha(1731, 2, 1);                                       // '1731/32'  (null si la fecha no lleva doble fecha)
 ```
 
-Otras funciones: `validarFecha`, `diaJuliano`, `fechaDeDiaJuliano`, `longitudes(jdUT)`, `posiciones(jdUT, sistema)`, `signoDeLongitud`, `faseLunar`, `deltaT`, `ayanamsa`. Las fechas que no existen en su calendario (el 29 de febrero de 1900 no existe en el gregoriano, sí en el juliano) y las que caen fuera del rango lanzan `RangeError`.
+Otras funciones: `validarFecha`, `diaJuliano`, `fechaDeDiaJuliano`, `longitudes(jdUT)`, `posiciones(jdUT, sistema)`, `signoDeLongitud(longitud, sistema, jdUT)`, `faseLunar`, `deltaT`, `ayanamsa`, `incertidumbre(cuerpo, jd)`, `margenDeSigno(longitud)`, `anioDeEstiloAntiguo(anio, mes, dia)` y `dobleFecha(anio, mes, dia)`. Las fechas que no existen en su calendario (el 29 de febrero de 1900 no existe en el gregoriano, sí en el juliano) y las que caen fuera del rango lanzan `RangeError`. **Con el zodiaco sideral, `signoDeLongitud` exige `jdUT`** (la ayanamsa crece unos 50″ al año: sin la fecha daría un signo equivocado sin avisar) y lanza `TypeError` si falta; en PHP, `InvalidArgumentException`. `anioDesdeMarzo` solo vale con el calendario juliano.
 
 ### PHP
 
@@ -95,13 +92,24 @@ Se midió contra **JPL Horizons** (la efeméride de referencia del JPL, que este
 | 1800 a 2050 (83) | 0,02 | 0,02 | 0,02 | 0,02 | 0,03 | 0,15 | 0,21 | 0,03 | 0,02 |
 | después de 2050 (14) | 0,02 | 0,01 | 0,02 | 0,04 | 0,04 | 0,21 | 0,33 | 0,32 | 0,08 |
 
-El peor caso de toda la muestra es la Luna antes de 1000 a. C. (0,61°); el de los planetas, Saturno y Urano (0,41°). Una prueba fija un tope por cuerpo y tramo, y otra exige que ninguno pase de 1°. **No se mide, y no está incluido en esa tabla:** el error de ΔT (ver abajo), porque la referencia se da en tiempo terrestre.
+El peor caso de toda la muestra es la Luna antes de 1000 a. C. (0,61°); el de los planetas, Saturno y Urano (0,41°). Una prueba fija un tope por cuerpo y tramo, y otra exige que ninguno pase de 1°. Esa tabla es el error **del modelo solo**, con la referencia en tiempo terrestre (TT). El error **de punta a punta**, desde el tiempo universal (UT) que se escribe en una fecha, incluye además a ΔT: se midió pidiendo a Horizons las mismas fechas en UT, y el máximo de cada tramo, con holgura, es la **incertidumbre declarada** que usa el código (`incertidumbre_grados` en `datos/modelo.json`, función `incertidumbre`):
+
+| Hasta el año | Sol | Luna | Mercurio | Venus | Marte | Júpiter | Saturno | Urano | Neptuno |
+|---|---|---|---|---|---|---|---|---|---|
+| −1000 | 0,09 | **0,91** | 0,13 | 0,11 | 0,11 | 0,23 | 0,52 | 0,39 | 0,13 |
+| 1800 | 0,03 | 0,21 | 0,04 | 0,05 | 0,10 | 0,17 | 0,49 | 0,52 | 0,20 |
+| 2050 | 0,03 | 0,03 | 0,03 | 0,03 | 0,04 | 0,19 | 0,26 | 0,05 | 0,03 |
+| después | 0,07 | 0,73 | 0,09 | 0,09 | 0,07 | 0,27 | 0,41 | 0,40 | 0,11 |
+
+Una prueba exige que, en las 157 fechas, cada cuerpo quede dentro de su incertidumbre (en JS y en PHP), y otra, que la incertidumbre declarada no sea más de 2,5 veces lo medido más 0,03° (que no se «infle» para pasar). **Después de 2050 la Luna llega a 0,58° medidos** porque la parábola de ΔT se aleja de la que usa Horizons; antes de 1000 a. C. el error de ΔT es incierto de verdad (ver abajo). **ΔT: se probó la fórmula de Espenak y Meeus por tramos y se descartó:** de 1000 a 1800 daba 0,17° de error en la Luna contra 0,08° de la parábola, o sea, no mejoraba contra Horizons; se dejó la parábola.
 
 ### Lo que hay que saber antes de fiarse de un signo
 
 - **Sin hora, la Luna cambia de signo en un día de cada 2,3.** Se mueve unos 13° al día y un signo mide 30°. Por eso `posicionesDeUnaFecha` sin `hora` devuelve el mediodía y los dos signos posibles; guardar uno solo sería inventar un dato. Con hora y huso, un solo signo.
 - **El día local no es el día UT.** El día de una persona empieza y acaba según su huso: sin `zona`, se toma UT. La hora «oficial» antes de 1884 era la solar local de cada ciudad, no la de un huso.
-- **Cerca de un cambio de signo, 0,05° son un par de horas** (el Sol) **o unos minutos** (la Luna). Los días de «cúspide» no son fiables sin hora.
+- **Cerca de un cambio de signo, 0,05° son un par de horas** (el Sol) **o unos minutos** (la Luna). Por eso cada cuerpo trae `margen_grados` (cuánto le falta al límite más cercano), `signo_vecino` y `dudoso` (verdadero si ese margen es menor que su incertidumbre): la página los muestra con un «⚠» y texto, no solo con color.
+- **Un planeta puede pasar dos veces por el mismo límite en un día.** Con el movimiento retrógrado en la cúspide, empieza y termina el día en el mismo signo y estuvo en el otro entre medias (Mercurio, el 4 de enero de 1970). Los `signos` posibles de un día **se miran cada hora** (25 puntos), no solo al principio y al final. Un barrido de 73.000 días (1900–2100) había encontrado un solo caso así con el método antiguo; con el cálculo cada hora desaparece, pero un cruce y retroceso en menos de una hora podría pasar de largo.
+- **El año de «estilo antiguo».** En Inglaterra y sus colonias hasta 1751 (en Escocia, hasta 1599) el año empezaba el 25 de marzo: de enero al 24 de marzo se escribía el año anterior, y se anotaba «doble fecha» (1731/32). La opción `anioDesdeMarzo` (la casilla de la página) calcula esa fecha para el año siguiente. **No es automática:** el proyecto no sabe en qué lugar se escribió la fecha, así que la persona decide.
 - **ΔT crece con los siglos.** La parábola de Morrison y Stephenson sirve para fechas antiguas, pero la rotación de la Tierra en la antigüedad no se conoce mejor que a minutos u horas; la Luna, que recorre 0,5° por hora, hereda esa incertidumbre. **Antes de unos 1000 a. C. el signo de la Luna puede equivocarse por esto, por encima de lo que dice la tabla.** Los planetas lentos casi no se ven afectados.
 - **Los calendarios son una decisión de la fuente.** El gregoriano empezó el 15 de octubre de 1582 en los países católicos, y en otros mucho después (Inglaterra y sus colonias en 1752, Suecia en 1753, Rusia en 1918, Grecia en 1923). Un acta anterior a la reforma de su país está casi siempre en juliano. Aquí se elige a mano; el proyecto no adivina nada. Aplicar el gregoriano antes de 1582 es válido (así lo hacen los astrónomos), y la página lo avisa.
 - **Saltos entre las tablas del JPL** (1800 y 2050): hasta 0,6° en los planetas lentos al cruzar el límite. Es el costo de usar la tabla mejor para cada tramo; una prueba lo acota.
@@ -115,17 +123,22 @@ Desde esta carpeta:
 ```
 node --test 'pruebas/*.test.js'
 node generar.js --comprobar
-node herramientas/manifiesto.js --comprobar
+python3 -I -m unittest discover -s pruebas -p 'test_*.py'
 php php/pruebas/ejecutar.php
+cd php && phpstan analyse            # nivel 8, ver php/phpstan.neon.dist
+NODE_PATH=$(npm root -g) node pruebas/navegador.js   # Playwright y axe-core; Chromium
 ```
 
-La CI corre las cuatro (JS en Node 22; PHP en 8.1, 8.3 y 8.4). PHPStan 2.1 pasa sin errores hasta el nivel 8 sobre `php/src` y `php/pruebas` (corrido a mano: no está en la CI; el nivel 9 da unos 240 avisos por leer el modelo de un JSON). Cubren: los ejemplos del libro de Meeus para el día juliano, la reforma de 1582, que fecha → día → fecha sea la identidad en todo el rango, los años bisiestos de cada calendario, el año 0, equinoccios y solsticios de 2000, la luna nueva y llena de enero de 2000 y un eclipse total de Sol (1999-08-11), los límites de cada signo y de cada fase, la exactitud contra Horizons, y que PHP dé lo mismo que JS en los vectores. Los controles negativos (quitar la precesión, cruzar los calendarios, estropear un elemento o el factor de excentricidad de la Luna) hacen fallar entre una y ocho pruebas de JS; los de PHP, las comprobaciones contra los vectores.
+La CI corre todo: JS en Node 22, el script de las tablas, la página en Chromium, y PHP en 8.1, 8.3 y 8.4 con PHPStan 2.1. PHPStan pasa sin errores hasta el nivel 8 sobre `php/src` y `php/pruebas`; el nivel 9 da unos 240 avisos por leer el modelo de un JSON, y subirlo pide declarar esa forma. Las pruebas cubren: los ejemplos del libro de Meeus para el día juliano, la reforma de 1582, que fecha → día → fecha sea la identidad en todo el rango, los años bisiestos de cada calendario, el año 0, equinoccios y solsticios de 2000, la luna nueva y llena de enero de 2000 y un eclipse total de Sol (1999-08-11), los límites de cada signo y de cada fase, la exactitud contra Horizons (del modelo solo y de punta a punta), el cruce con retroceso de Mercurio, el margen de cúspide, el estilo antiguo, la lógica de la página (`pruebas/pagina.test.js`), y que PHP dé lo mismo que JS en los vectores. Los controles negativos (quitar la precesión, cruzar los calendarios, estropear un elemento, la incertidumbre de un cuerpo, el muestreo cada hora o la guarda del zodiaco sideral) hacen fallar entre una y ocho pruebas; los de PHP, las comprobaciones contra los vectores.
 
 `generar.js` falla con código 2 ante un argumento que no conoce, en vez de escribir los archivos sin avisar.
 
-Para rehacer la referencia de Horizons (necesita red): `python3 -I herramientas/horizontes.py`. Da las mismas 157 fechas, porque salen de una semilla fija.
+**Rehacer lo que viene de fuera** (necesita red; lo corre una persona, no la CI):
 
-La revisión de la página en navegador (que calcule, que no haga ninguna petición, el aviso de calendario, los mensajes de error, y el auditor axe-core en los dos temas y a 320 px sin violaciones ni desborde) se hizo a mano con Chromium: **no está en la CI.**
+- `python3 -I herramientas/horizontes.py` rehace la referencia de Horizons (`datos/referencia-horizons.json`): las mismas 157 fechas (salen de una semilla fija), leídas como TT y como UT.
+- `python3 -I herramientas/tablas-jpl.py [--comprobar]` saca las Tablas 1, 2a y 2b de la página del JPL y reescribe `tabla1` y `tabla2` de `datos/modelo.json` sin tocar lo demás; con `--comprobar` solo dice si coinciden (sale con 1 si no). Después, `node generar.js`. La CI lo prueba sin red, con una página armada desde el propio modelo (`pruebas/test_tablas_jpl.py`).
+
+La página (`index.html`) se prueba en Chromium con Playwright y axe-core (`pruebas/navegador.js`): que calcule, que aparezca la casilla del estilo antiguo solo cuando toca, los avisos de cúspide, los mensajes de error, que no haga ninguna petición ni guarde nada (ni `localStorage`, ni cookies), que la consola quede limpia, y cero violaciones de axe-core en claro y oscuro, a 1200 y a 320 px, sin desborde.
 
 ## Decisiones
 
