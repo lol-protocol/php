@@ -19,14 +19,19 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-05",
     "sources": {
       "enforcement_body": {
         "url": "https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=524",
         "confidence": "high",
         "checked": "2026-10-14"
+      },
+      "term_of_protection": {
+        "url": "https://www.copyright.or.kr/eng/doc/activities/2013AR.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-05"
       }
     },
     "changes": [
