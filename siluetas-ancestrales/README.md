@@ -168,18 +168,33 @@ Al dibujar, `renderizar` también revisa cada prenda contra `src/tipos-de-ropa.j
 
 ## Cómo está hecho
 
-- `src/cuerpo.js` (con `src/cuerpo-pose.js`, `src/cuerpo-miembros.js` y `src/cuerpo-manos.js`; `cuerpo.js` los reexporta): proporciones por edad, sexo y complexión; el cuerpo se dibuja con curvas suaves a partir de puntos de referencia (hombro, cintura, cadera, rodilla…).
-- `src/cabeza.js` (con `src/cabeza-peinados.js` y `src/cabeza-tocados.js`): cabeza, orejas, peinados, barbas y tocados, dibujados en unidades de la cabeza.
-- `src/prendas.js` y `src/prendas/`: las plantillas de prenda, una por archivo (`tunica.js`, `pantalon.js`…) con lo que comparten en `comun.js`; `prendas.js` las reúne en `PLANTILLAS`. Cada una se **ancla a las medidas del cuerpo**, así que la misma túnica sirve para un niño y para un anciano corpulento.
-- `src/datos/`: los datos. `prendas.js` (cada prenda es una plantilla con sus parámetros), `atuendos.js` (combinaciones por región y época, con su paleta de tintes), `colores.js` (tintes, pieles, cabellos).
-- `src/util.js` y `src/patrones.js`: el azar con semilla, el color (mezclas, tono, luminosidad), las curvas y los patrones de tela.
-- `src/generador.js` (con `src/generador-catalogo.js`, `src/generador-color.js`, `src/generador-persona.js` y `src/generador-ropa.js`): elige atuendo, colores y rasgos; inventa ropa nueva; arma paletas.
-- `src/validacion.js` y `src/tipos-de-ropa.js`: comprueban las opciones y las prendas (qué parámetros lee cada plantilla y qué valores admite cada uno) y lanzan un error claro si algo no vale.
-- `src/espalda.js`: la vista de espalda (qué prendas y detalles se ven por detrás).
-- `src/familia.js`: el árbol de ascendencia (`generarFamilia`).
-- `src/cobertura.js`: el informe de cobertura por país (`bin/cobertura.js`).
-- `src/datos/` también trae `atuendos-*.js`, `prendas-*.js`, `etnias-*.js` (el catálogo en varios archivos por tema), `colores-prendas.js` (los perfiles de color de cada prenda) y `ayuda.js` (los ayudantes `A`, `E`, `P` y las paletas compartidas).
-- `src/svg.js` (con `src/svg-ayudas.js`): capas, degradados, patrones y sombras. Cada forma se define una vez y se reutiliza con `<use>`; todos los `id` de una figura llevan un prefijo propio, así que se pueden poner varias figuras en una misma página sin que choquen. El SVG resultante no lleva scripts, imágenes ni enlaces externos.
+El inventario archivo por archivo (qué hace cada uno, lenguaje y versión, líneas, calidad y marcas) vive en [`manifiesto.tsv`](manifiesto.tsv); abajo quedan las ideas de diseño.
+
+- **El cuerpo se dibuja con curvas suaves** a partir de puntos de referencia (hombro, cintura, cadera, rodilla…), con proporciones por edad, sexo y complexión.
+- **Cada prenda se ancla a las medidas del cuerpo**, así que la misma túnica sirve para un niño y para un anciano corpulento. Las plantillas están en `src/prendas/`, una por archivo, con lo que comparten en `comun.js`.
+- **Los datos están aparte del código** (`src/datos/`): prendas, atuendos por región y época con su paleta de tintes, etnias y colores, repartidos en varios archivos por tema; los ayudantes `A`, `E` y `P` y las paletas compartidas están en `ayuda.js`.
+- **Las opciones y las prendas se validan** antes de dibujar (`src/validacion.js` y `src/tipos-de-ropa.js`) y lanzan un error claro si algo no vale.
+- **El SVG reutiliza cada forma con `<use>`** y todos los `id` de una figura llevan un prefijo propio, así que se pueden poner varias figuras en una misma página sin que choquen. No lleva scripts, imágenes ni enlaces externos.
+
+### Manifiesto de archivos
+
+`manifiesto.tsv` tiene una fila por archivo de la carpeta (menos él mismo), con cabecera y separado por tabuladores. Lo genera `node bin/manifiesto.js`, que se prueba con `--comprobar` (lo corre también `node --test`): si agregas, quitas o cambias un archivo, vuelve a correrlo y commitea lo que cambie.
+
+| Columna | Qué es |
+|---|---|
+| `ruta`, `nombre` | ruta desde esta carpeta y nombre del archivo |
+| `que_hace` | primera línea del comentario de cabecera (o, si no hay, una descripción fija en el generador; en SVG y HTML, el título) |
+| `lenguaje`, `version_compatible` | lenguaje y versión mínima: en JavaScript, la ECMAScript más nueva que exige alguna construcción del archivo y el Node declarado en `package.json` |
+| `loc_total`, `loc_codigo`, `loc_comentarios`, `loc_vacias`, `bytes` | tamaño; en JavaScript se distinguen código, comentarios (`//` y `/* */`) y líneas vacías |
+| `calidad` | 1 a 5, solo para JavaScript escrito a mano: parte de 5 y resta 1 por cada falta (sin comentario de cabecera, sin pruebas que lo alcancen, más de 600 líneas de código, marcas de pendiente, más de 5 líneas de más de 160 caracteres fuera de los archivos de datos); `-` en el resto. `notas_calidad` dice qué se restó. Es una regla mecánica, no una revisión |
+| `tiene_comentarios`, `pct_comentarios` | si tiene comentarios y qué parte de las líneas con contenido son comentario |
+| `datos_en_duro`, `pct_datos` | si es sobre todo datos escritos en el código (todo `src/datos/`, los JSON y los archivos con la mitad o más de sus líneas de código como entradas de datos) y el porcentaje; es una heurística |
+| `generado` | si lo produce `bin/construir.js` (`dist/` y los SVG de `ejemplos/`) |
+| `con_pruebas` | si algún `pruebas/*.test.js` lo alcanza por sus imports (directos o encadenados) o nombra su ruta |
+| `lineas_largas`, `pendientes`, `exportaciones`, `importa` | líneas de más de 160 caracteres, marcas de pendiente, cantidad de `export` y archivos locales que importa |
+| `marcas` | resumen en emojis, abajo |
+
+Marcas: 📖 tiene comentarios · 🗃️ datos en duro · 🤖 generado · 🧪 con pruebas · 🐘 más de 600 líneas de código · 📏 líneas muy largas · 📝 marcas de pendiente · ⭐ calidad 5 · ⚠️ calidad 3 o menos · 🌐 HTML · 📄 Markdown · 🛠️ herramienta de `bin/` · ✅ prueba.
 
 ### Catálogo de colores por prenda y probabilidad de cada color
 
