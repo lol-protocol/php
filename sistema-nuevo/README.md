@@ -37,100 +37,20 @@ consultas (`AlmacenAlertas.php`) o una suite e2e ya acotada a un tema
 (`panel-nuevas-features.e2e.cjs`) — fragmentarlos solo para bajar el número
 cambiaría "piezas enfocadas" por "piezas dispersas".
 
-```
-sistema-nuevo/
-├── manual_usuario.md                Guía de uso del panel (no técnica)
-│
-├── datos/                          Datos semilla + generador (modularizado)
-│   ├── generar-datos-semilla.php      Orquesta la generación (requiere generador/*.php);
-│   │                                   recrea la base desde cero (borra también notas y filtros)
-│   ├── sembrar-si-falta.php           Lo mismo, pero solo si la base no está sembrada
-│   ├── generador/                     Catálogos, generación de flujo/registro, saneo,
-│   │                                   escritura de archivos y carga a PostgreSQL
-│   ├── usuarios.json                  60 usuarios sintéticos (país, edad, género, nombre)
-│   ├── acciones-crudas.json           Log "crudo": formatos inconsistentes a propósito
-│   ├── acciones.json                  Log saneado (esquema canónico), en flujos por usuario
-│   ├── acciones-planas.csv            Igual que acciones.json pero desnormalizado, para Java
-│   ├── grupos-de-paises.json          Presets de grupos de países + catálogo de países
-│   ├── monedas.json                   Moneda por país + cotización fija frente al USD
-│   ├── esquema.sql                    DDL PostgreSQL: catálogos (monedas, países, grupos, tipos)
-│   ├── esquema-nucleo.sql             DDL PostgreSQL: usuarios, administradores, acciones
-│   ├── esquema-datos-ejemplo.sql      Filas de ejemplo, van después de esquema*.sql (no las carga el sistema)
-│   └── ejemplos/                      muestra-antes-despues.json, peticiones-api.http
-│
-├── preparar-postgres.sh            Deja PostgreSQL listo (servicio, rol, base) — idempotente
-│
-├── servicio-estadisticas-java/     Microservicio de estadísticas (Java, solo JDK)
-│   ├── ServicioEstadisticas.java      main(): carga el CSV, arranca el watcher, levanta el HTTP
-│   ├── CargadorAcciones.java          Lee el CSV + watcher que recarga sola si cambia el mtime
-│   ├── Accion.java                    record de una fila ya aplanada
-│   ├── ManejadorEstadisticas.java     GET /stats: filtra el cohort según los query params
-│   ├── EstadisticasCalculo.java       Agrega avg/mediana/p90 del cohort filtrado
-│   ├── JsonBuilder.java               Arma objetos JSON campo por campo (sin String.format posicional)
-│   └── UtilHttp.java                  Parseo de query string, escape JSON, respuesta HTTP
-│
-├── servidor-php/                   API backend (PHP), lee de PostgreSQL
-│   ├── publico/index.php              Front controller: CORS+cookies, preflight, despacha por la tabla de rutas
-│   └── codigo/
-│       ├── ConexionBd.php             Singleton PDO hacia PostgreSQL
-│       ├── AlmacenDatos.php           Usuarios (paginado/buscable) y grupos de países
-│       ├── AlmacenAcciones.php        Acciones de un usuario: paginado, filtro por tipo,
-│       │                               resumen diario para el gráfico
-│       ├── AlmacenAlertas.php         Las dos reglas de alerta (IP fuera del país, cambio de país
-│       │                               imposible): las usan el panel de alertas y el KPI
-│       ├── AlmacenConfiguracion.php   Config de alertas (habilitadas/umbral), clave-valor
-│       ├── AlmacenFiltros.php         CRUD de combinaciones de filtro guardadas
-│       ├── AlmacenKpis.php            Métricas agregadas del dashboard inicial
-│       ├── AlmacenNotas.php           Notas por acción (guardar es upsert, texto vacío borra)
-│       ├── AlmacenRegistroNotas.php   Registro de cada guardado de nota (quién, cuándo, qué decidió el filtro)
-│       ├── FiltroNotas.php            Pasa una nota por el filtro de ../defamatory-content-review
-│       ├── ClienteEstadisticas.php    Llama al servicio de estadísticas por HTTP
-│       ├── Universo.php               Contra quién se compara: países, edad, género y el usuario excluido
-│       ├── autenticacion.php          Sesión + CSRF (login/logout, un solo usuario)
-│       ├── AlmacenIntentosLogin.php   Rate limiting de /api/login por IP
-│       ├── AlmacenAdministradores.php Lee la tabla administradores (login en vivo)
-│       ├── credenciales.php           Solo semilla: carga admin/hash a la tabla al generar datos
-│       ├── saneador.php               Punto de entrada del saneador (ver saneador/)
-│       ├── saneador/                  primitivas, marca-temporal, accion(-monto/-campos/-ip)
-│       ├── api.php                    Punto de entrada de los endpoints (ver api/)
-│       ├── rutas.php                  La tabla de rutas: qué función atiende cada una y cuáles exigen sesión
-│       └── api/                       sesion, usuarios (+ groups, action-types), alertas(-config),
-│                                       linea-tiempo (+ linea-tiempo-cohortes), filtros, kpis,
-│                                       notas, ayudantes (api_responder/api_error, CSRF, delta %)
-│
-├── interfaz/                       Panel de administración (HTML/CSS/JS, sin frameworks)
-│   ├── index.php                      Ensambla partes/*.php + enlaza los .css
-│   ├── partes/                        pantalla-login.php, topbar.php, panel-principal.php
-│   ├── css/                           18 archivos chicos (base, login, topbar, tarjetas,
-│   │                                   paginacion, grafico, alertas, modal...)
-│   └── js/                            Módulos ES: nucleo, formato, sesion, selectores,
-│       ├── i18n/es.js, i18n/en.js         tarjeta-usuario, metricas, linea-tiempo, paginacion,
-│       ├── idioma.js, idioma-refrescar.js grafico, alertas, idioma(-refrescar), errores, aplicacion,
-│       └── aplicacion.js, eventos.js      eventos (entry point), configuracion-alertas, filtros,
-│                                           controles-filtro (los 5 filtros de la barra, por nombre),
-│                                           respuesta-timeline (pinta lo que trae /api/timeline),
-│                                           inactividad, modal (prompt/confirm/aviso propios, ver abajo),
-│                                           kpis, nota-bloque, notas, notificaciones
-│
-├── pruebas/                        Pruebas automatizadas, sin dependencias nuevas
-│   ├── marco-pruebas.php / ejecutar-php.php     Framework mínimo + ayudantes (procesos, servidores falsos) + runner
-│   ├── php/                                     Unit tests del saneador, los helpers y la tabla de rutas de la API,
-│   │                                             la muestra y ejecutar.sh
-│   ├── ejecutar-integracion.php                 Runner de integración (Almacen*.php, PostgreSQL real)
-│   ├── ayudantes-integracion.php                Schema descartable para probar los esquemas SQL
-│   ├── php-integracion/                         Unit tests de Almacen*.php, ClienteEstadisticas.php y la siembra
-│   ├── ejecutar-js.sh                           Runner (node:test, ya viene con Node)
-│   ├── js/                                      Unit tests de formato, idioma, errores, alertas, los controles
-│   │                                             de filtro, el aviso y que cada cosa viva en un solo módulo
-│   ├── ejecutar-e2e.sh                          Runner e2e (Playwright, ya instalado)
-│   └── e2e/                                     Login, timeline, paginación, filtros,
-│                                                 gráfico, alertas, idioma — panel completo;
-│                                                 los ejemplos .http contra la API real, las rutas
-│                                                 sin sesión y los valores de comparación contra PostgreSQL
-│
-└── ejecutar.sh                     Levanta PostgreSQL, siembra los datos si faltan y los 3
-                                    servicios (--regenerar: recrea los datos desde cero)
-```
+Qué hay en cada archivo, con sus líneas, su lenguaje, su calidad y unas marcas en emojis (comentarios, datos
+escritos en duro, pruebas, tamaño fuera de rango), está en [`manifiesto.tsv`](manifiesto.tsv), un renglón por
+archivo. Lo escribe `python3 .github/scripts/manifiesto.py sistema-nuevo` (con `--comprobar` dice si quedó
+desactualizado) y conserva las descripciones, que son de una persona. A grandes rasgos:
+
+| Carpeta | Qué es |
+|---|---|
+| `datos/` | Datos semilla (JSON/CSV), los esquemas SQL y el generador, repartido en `datos/generador/` |
+| `servidor-php/` | El backend: `publico/index.php` (front controller) y `codigo/` (los `Almacen*`, la tabla de rutas, `api/` y `saneador/`) |
+| `servicio-estadisticas-java/` | El microservicio de estadísticas (solo JDK) |
+| `interfaz/` | El panel: `partes/*.php`, `css/` y módulos ES en `js/` (con `js/i18n/`) |
+| `pruebas/` | Las pruebas de PHP, JS, integración y e2e, con sus runners |
+| `ejecutar.sh`, `preparar-postgres.sh` | Levantan todo, y dejan PostgreSQL listo (idempotente) |
+| `manual_usuario.md` | La guía de uso del panel (no técnica) |
 
 **Flujo de una request:** el navegador solo habla con el backend PHP. El backend PHP
 lee el log de acciones del usuario elegido desde PostgreSQL y, por cada tipo de acción
