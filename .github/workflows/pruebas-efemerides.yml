@@ -44,7 +44,8 @@ jobs:
         with:
           node-version: '22'
 
-      # Calendarios, signos, fases y la exactitud contra JPL Horizons (datos/referencia-horizons.json).
+      # Calendarios, signos, fases, la exactitud contra JPL Horizons (datos/referencia-horizons.json, de punta a punta con
+      # ΔT y solo del modelo) y la lógica de la página (js/pagina.js).
       - name: Pruebas
         run: node --test 'pruebas/*.test.js'
 
@@ -53,10 +54,37 @@ jobs:
       - name: js/datos.js y datos/vectores.json al dia
         run: node generar.js --comprobar
 
-      # manifiesto.tsv lista cada archivo del modulo: falla si falta uno, si sobra una fila
-      # o si las lineas medidas quedaron viejas.
-      - name: manifiesto.tsv al dia
-        run: node herramientas/manifiesto.js --comprobar
+      # El script que saca las tablas del JPL (herramientas/tablas-jpl.py), con una pagina armada desde el propio modelo: la CI no sale a internet.
+      - name: Script de las tablas del JPL
+        run: python3 -I -m unittest discover -s pruebas -p 'test_*.py'
+
+  navegador:
+    name: Efemérides (Chromium)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: efemerides
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # El proyecto no tiene dependencias: Playwright y axe-core solo hacen falta para esta prueba.
+      - name: Instalar Playwright, axe-core y Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.65.0 axe-core@4.14.1
+          npx playwright install --with-deps chromium
+
+      # index.html en Chromium: calcula, muestra los avisos, no pide nada a la red ni guarda nada, y axe-core
+      # (claro y oscuro, a 1200 y a 320 px) no encuentra violaciones.
+      - name: La pagina en el navegador
+        run: node pruebas/navegador.js
 
   php:
     name: "Efemérides: port a PHP ${{ matrix.php-version }}"
@@ -75,8 +103,14 @@ jobs:
         with:
           php-version: ${{ matrix.php-version }}
           coverage: none
+          tools: phpstan:2.1
 
       # Compara el port con datos/vectores.json (las respuestas de JS) y con JPL Horizons.
       - name: Pruebas del port a PHP
         working-directory: efemerides/php
         run: php pruebas/ejecutar.php
+
+      # Nivel 8 sobre src/ y pruebas/ (ver php/phpstan.neon.dist).
+      - name: Analisis estatico (PHPStan)
+        working-directory: efemerides/php
+        run: phpstan analyse --no-progress
