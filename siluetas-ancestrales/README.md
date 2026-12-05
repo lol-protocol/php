@@ -178,23 +178,18 @@ El inventario archivo por archivo (qué hace cada uno, lenguaje y versión, lín
 
 ### Manifiesto de archivos
 
-`manifiesto.tsv` tiene una fila por archivo de la carpeta (menos él mismo), con cabecera y separado por tabuladores. Lo genera `node bin/manifiesto.js`, que se prueba con `--comprobar` (lo corre también `node --test`): si agregas, quitas o cambias un archivo, vuelve a correrlo y commitea lo que cambie.
+`manifiesto.tsv` tiene una fila por archivo versionado de la carpeta (menos él mismo), con cabecera y separado por tabuladores. Lo escribe el script común del repo: desde la raíz, `python3 .github/scripts/manifiesto.py siluetas-ancestrales` (y `--comprobar` verifica que esté al día).
 
 | Columna | Qué es |
 |---|---|
-| `ruta`, `nombre` | ruta desde esta carpeta y nombre del archivo |
-| `que_hace` | primera línea del comentario de cabecera (o, si no hay, una descripción fija en el generador; en SVG y HTML, el título) |
-| `lenguaje`, `version_compatible` | lenguaje y versión mínima: en JavaScript, la ECMAScript más nueva que exige alguna construcción del archivo y el Node declarado en `package.json` |
-| `loc_total`, `loc_codigo`, `loc_comentarios`, `loc_vacias`, `bytes` | tamaño; en JavaScript se distinguen código, comentarios (`//` y `/* */`) y líneas vacías |
-| `calidad` | 1 a 5, solo para JavaScript escrito a mano: parte de 5 y resta 1 por cada falta (sin comentario de cabecera, sin pruebas que lo alcancen, más de 600 líneas de código, marcas de pendiente, más de 5 líneas de más de 160 caracteres fuera de los archivos de datos); `-` en el resto. `notas_calidad` dice qué se restó. Es una regla mecánica, no una revisión |
-| `tiene_comentarios`, `pct_comentarios` | si tiene comentarios y qué parte de las líneas con contenido son comentario |
-| `datos_en_duro`, `pct_datos` | si es sobre todo datos escritos en el código (todo `src/datos/`, los JSON y los archivos con la mitad o más de sus líneas de código como entradas de datos) y el porcentaje; es una heurística |
-| `generado` | si lo produce `bin/construir.js` (`dist/` y los SVG de `ejemplos/`) |
-| `con_pruebas` | si algún `pruebas/*.test.js` lo alcanza por sus imports (directos o encadenados) o nombra su ruta |
-| `lineas_largas`, `pendientes`, `exportaciones`, `importa` | líneas de más de 160 caracteres, marcas de pendiente, cantidad de `export` y archivos locales que importa |
-| `marcas` | resumen en emojis, abajo |
+| `archivo`, `descripcion` | ruta desde esta carpeta y qué hace; la descripción la escribe una persona y el script la conserva al regenerar |
+| `lineas`, `lineas_codigo` | líneas totales y líneas de código (sin comentarios ni vacías) |
+| `lenguaje`, `version` | lenguaje y versión que declara el proyecto (aquí, Node ≥22) |
+| `calidad`, `marcas` | nota de 0 a 100 solo para el código y los emojis que la explican; la fórmula y la leyenda están en `.github/scripts/manifiesto/calidad.py` |
+| `comentarios`, `datos_en_duro`, `emojis` | si tiene comentarios, si trae datos escritos en duro y los emojis que contiene |
+| `pruebas` | qué prueba lo nombra |
 
-Marcas: 📖 tiene comentarios · 🗃️ datos en duro · 🤖 generado · 🧪 con pruebas · 🐘 más de 600 líneas de código · 📏 líneas muy largas · 📝 marcas de pendiente · ⭐ calidad 5 · ⚠️ calidad 3 o menos · 🌐 HTML · 📄 Markdown · 🛠️ herramienta de `bin/` · ✅ prueba.
+No se engancha a la CI (cualquier cambio de código cambia un número): al cambiar archivos, regenéralo y commitea lo que cambie.
 
 ### Catálogo de colores por prenda y probabilidad de cada color
 
