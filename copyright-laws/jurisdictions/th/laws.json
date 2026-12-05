@@ -19,10 +19,16 @@
     "notes": "",
     "pending_change": "Draft amendment (RCEP/WPPT) had a public hearing in Jun 2025; not enacted",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
-    "sources": {},
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-05",
+    "sources": {
+      "term_of_protection": {
+        "url": "https://www.tilleke.com/insights/the-2022-amendment-of-thailands-copyright-act-the-good-the-bad-and-the-backstory",
+        "confidence": "medium",
+        "checked": "2026-12-05"
+      }
+    },
     "changes": [
       {
         "date": "2026-10-08",

@@ -19,10 +19,16 @@
     "notes": "",
     "pending_change": "AI-use presumption bill (new art. L.331-4-1 CPI) passed the Senate 8 Apr 2026; pending in the Assemblée nationale",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
-    "sources": {},
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-05",
+    "sources": {
+      "term_of_protection": {
+        "url": "https://www.doctrine.fr/l/texts/codes/LEGITEXT000006069414/articles/LEGIARTI000006278936",
+        "confidence": "medium",
+        "checked": "2026-12-05"
+      }
+    },
     "changes": [
       {
         "date": "2026-11-25",
