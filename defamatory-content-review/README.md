@@ -1153,101 +1153,23 @@ ScoringPolicy::default(): self   // pesos none=0/low=1/medium=2/high=3, cortes 1
 
 ## Estructura
 
-```
-src/                                Namespace DefamatoryContentReview\ (cada carpeta es un subnamespace)
-├── DefamatoryContentReviewer.php   Fachada: construcción y validación en el idioma principal
-├── NameEvaluator.php               Coincidencias literales y fusión fonética (interno)
-├── Language/
-│   ├── LanguageRegistry.php        Identidad de idiomas (códigos, alias, familias)
-│   ├── LanguageAffinity.php        Afinidad léxica — colaborador de LanguageRegistry
-│   ├── LanguageAccess.php          Diccionarios y cobertura — $reviewer->languages()
-│   └── RelatedLanguageValidator.php  Validación entre idiomas emparentados — $reviewer->related()
-├── Dictionary/
-│   ├── WordList.php                Diccionario: carga, normalización, búsqueda
-│   ├── WordListIndex.php / WordListPhonetics.php   Colaboradores de WordList (almacén, plegado)
-│   ├── WordListScanner.php         Búsqueda de términos en texto
-│   ├── WholeWords.php              Segundo paso: la palabra entera sin separadores o leída con símbolos de hacker
-│   └── WordSegmenter.php           Parte en palabras el japonés, cantonés y tailandés (ICU, ext-intl)
-├── Normalization/
-│   ├── AccentFolding.php           Plegado de diacríticos
-│   ├── EvasionCleaner.php          Deshace disfraces de Unicode: cirílico camuflado, invisibles, ancho completo, emoji
-│   ├── HackerSpelling.php          Lecturas de una palabra con símbolos: «p|_|ta», «1d!0t4», «N.4.Z.|»
-│   ├── ScriptFolding.php           Variantes estándar de griego, cirílico, árabe y hebreo
-│   └── Leetspeak.php / LeetspeakFolding.php   Sustitución numérica («c3rda»)
-├── Phonetic/
-│   ├── PhoneticFolderRegistry.php  Qué idioma usa qué folder
-│   ├── AbstractPhoneticFolder.php / CommonPhoneticAccents.php   Base compartida de los folders
-│   ├── FusionSupport.php           Qué idiomas tienen fusión (fonética o literal) y por qué no el resto
-│   ├── PhoneticFusionDetector.php  Fusión nombre+apellido y variantes ortográficas
-│   └── Folders/                    Spanish…TurkishPhoneticFolder.php: 17 idiomas (ver tabla arriba)
-├── Scoring/
-│   ├── ScoringPolicy.php           Orquesta pesos/bandas/decisión (configurable)
-│   └── ScoringWeights.php / SeverityBands.php / DecisionTable.php   Colaboradores de ScoringPolicy
-├── Report/
-│   ├── ValidationResult.php        Resultado con trazabilidad por idioma y método
-│   ├── FlaggedTermCollection.php   Términos marcados y sus consultas — colaborador de ValidationResult
-│   ├── TermExplanation.php         Frase legible de por qué se marcó cada término
-│   ├── Messages.php                Frases del informe por idioma (config/messages/)
-│   └── RiskReportBuilder.php       Arma getDetailedReport() (interno)
-├── Review/                         Planillas de revisión nativa → config/ (bin/apply-review.php)
-│   ├── ReviewSheet.php             Respuestas del revisor → cambios
-│   ├── ReviewApplier.php           Cambios → texto nuevo de cada archivo, con chequeo de planilla vieja
-│   └── ConfigEditor.php            Edita una entrada o lista sin reescribir el archivo
-├── Http/
-│   └── ModerationEndpoint.php      Endpoint JSON del chat, sin superglobales — lo usa public/moderar.php
-└── Chat/
-    ├── ChatLineReviewer.php        Revisión de mensajes de chat — ver «Revisar mensajes de chat»
-    ├── ChatLineResult.php          Decisión, tipos de contenido y línea censurada de un mensaje
-    ├── ChatTopics.php              Lista de temas de un idioma (palabras, ambiguas y patrones) — interno
-    ├── ChatMatches.php / ChatPatternMatcher.php   Operaciones sobre los hallazgos y frases con forma — internos
-    ├── SpacedLetters.php           Letras sueltas («p u t a») unidas en una palabra — interno
-    ├── SpacedRunTerms.php          Términos dentro de una racha más larga («h o l a p u t a») — interno
-    ├── RepeatedLetters.php / RepeatedReadings.php   Letras repetidas («puuuta»), leídas como 1 o 2 — internos
-    ├── EverydayWords.php           Tapa las palabras de `everyday` antes de buscar — interno
-    ├── TargetContext.php / TargetWindow.php   Sólo cuenta si va dirigido a alguien («eres un cerdo») — internos
-    ├── MaskedTerms.php             Insultos con asteriscos («p*ta») — interno
-    ├── CombinedReview.php          La misma línea en varios idiomas: manda la decisión más grave
-    └── Inflection/                 TopicInflector (expande `forms`), contrato TopicInflection;
-                                    Spanish/Portuguese/Italian/French/EnglishInflection,
-                                    y la conjugación romance común en RomanceVerbs (+ *Verbs);
-                                    FormSeverity (severidad por forma, `by`) y Diminutives
+Qué hace cada archivo, con sus líneas, su lenguaje, su nota de calidad y unas marcas en emojis (comentarios,
+datos escritos en duro, pruebas, tamaño fuera de rango), está en [`manifiesto.tsv`](manifiesto.tsv), un renglón por
+archivo. Lo escribe `python3 .github/scripts/manifiesto.py defamatory-content-review` (con `--comprobar` dice si
+quedó desactualizado) y conserva las descripciones, que son de una persona. A grandes rasgos:
 
-docs/
-├── ORIGEN.md                       Por qué existe esta librería
-└── RIESGOS.md                      Qué protege, qué no, y qué tiene que hacer la plataforma
-
-config/
-├── chat-topics/                    Temas del chat (sexual, belico, ambiguous, patterns, acusaciones), uno por idioma
-├── bio-topics/                     Opcional: lo que alguien dice de sí mismo (datos sensibles), para revisar biografías
-├── supported-languages.php         Catálogo ISO 639-3 + alias 639-1
-├── language-families.php           Familias y afinidades
-├── risk-categories.php             Los 11 tipos de riesgo
-└── languages/                      33 diccionarios: spa.php eng.php por.php …
-
-js/
-├── limit-repeated-letters.js       Tope de letras iguales seguidas para el front (máx. 2) — sin dependencias
-├── example.html                    Página de prueba
-└── tests/                          node --test
-
-tests/                              Misma división que src/ (namespace Tests\…)
-├── Chat/ Dictionary/ Http/ Language/ Normalization/ Phonetic/ Report/ Review/ Scoring/
-├── PrimaryLanguageValidationTest.php  ExamplesRunTest.php  FileSizeLimitTest.php
-└── fixtures/
-    ├── common-names.php            Nombres reales comunes por idioma (falsos positivos y benchmark)
-    ├── chat-lines-detection.php    Líneas de chat que deben marcarse y que no (ChatLineDetectionTest)
-    └── chat-lines-coverage.php     Una línea sexual, una amenaza y una cotidiana por idioma (ChatTopicsCoverageTest)
-examples/                           Ejecutados por ExamplesRunTest
-public/
-├── moderar.php                     Endpoint JSON de moderación de chat (ModerationEndpoint)
-├── router.php                      Servidor de la demo: php -S localhost:8000 public/router.php
-└── demo.html                       Chat de prueba: tope de letras del front + decisión del servidor
-bin/benchmark.php                   Nombres validados por segundo, por idioma
-bin/false-positives.php             Palabras frecuentes de un idioma que el chat censuraría
-bin/review-sheets.php               Planilla CSV de revisión nativa de un idioma
-bin/apply-review.php                Aplica a config/ una planilla revisada (plan; --apply escribe)
-review/                             Planillas generadas, una por idioma (ver review/README.md)
-_Garbage/                           Obsoleto, conservado sin borrar (ver su README)
-```
+| Carpeta | Qué es |
+|---|---|
+| `src/` | Namespace `DefamatoryContentReview\`; cada carpeta es un subnamespace. `DefamatoryContentReviewer.php` es la fachada |
+| `config/` | Un diccionario por idioma (`languages/`, 33), los temas del chat (`chat-topics/`) y de biografías (`bio-topics/`), el catálogo de idiomas, las familias y los 11 tipos de riesgo |
+| `js/` | El tope de letras iguales seguidas para el front (`limit-repeated-letters.js`, sin dependencias) y su página de prueba |
+| `public/` | El endpoint JSON de moderación del chat (`moderar.php`) y la demo (`router.php`, `demo.html`) |
+| `tests/` | Misma división que `src/` (namespace `Tests\…`) |
+| `examples/` | Ejecutados por `ExamplesRunTest` |
+| `bin/` | Benchmark, falsos positivos y las herramientas de revisión nativa (`review-sheets.php`, `apply-review.php`) |
+| `review/` | Las planillas generadas, una por idioma (ver `review/README.md`) |
+| `docs/` | Por qué existe la librería (`ORIGEN.md`) y qué protege, qué no y qué tiene que hacer la plataforma (`RIESGOS.md`) |
+| `_Garbage/` | Obsoleto, conservado sin borrar (ver su README) |
 
 Ningún archivo de `src/`, `tests/`, `examples/` o `bin/` supera 100 líneas de código
 —sin contar las vacías ni las de comentario— (lo verifica `FileSizeLimitTest`) — cuando una clase
