@@ -1,15 +1,13 @@
 """Región y lengua de un autor (catalog/regiones.yaml). Solo depende de PyYAML: lo usa build.py para el manifest."""
 from functools import lru_cache
-from pathlib import Path
+from rutas import CATALOGO, cargar_yaml
 
-import yaml
-
-RUTA = Path(__file__).resolve().parent.parent / "catalog" / "regiones.yaml"
+RUTA = CATALOGO / "regiones.yaml"
 
 
 @lru_cache(maxsize=1)
 def cargar_regiones():
-    return yaml.safe_load(RUTA.read_text(encoding="utf-8"))
+    return cargar_yaml(RUTA)
 
 
 def zona_de_autor(autor, regiones=None):

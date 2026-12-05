@@ -258,7 +258,7 @@ return [
             [$codigo, $texto] = correrCli($opciones);
             igual(0, $codigo);
             verdadero(str_contains($texto, '2 libros (2 escritos, 0 sin cambios)'), $texto);
-            $manifiesto = json_decode((string) file_get_contents("$dir/salida/manifiesto.json"), true);
+            $manifiesto = json_decode(leer("$dir/salida/manifiesto.json"), true);
             verdadero(is_array($manifiesto) && $manifiesto['total'] === 2 && $manifiesto['escritos'] === 2, 'manifiesto.json');
             $primero = is_array($manifiesto) && is_array($manifiesto['libros'] ?? null) ? ($manifiesto['libros'][0] ?? null) : null;
             $tamanos = is_array($primero) && is_array($primero['archivos'] ?? null) ? $primero['archivos'] : [];

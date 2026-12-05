@@ -77,8 +77,7 @@ return [
             $textos = ['subtitulo' => 'Con cursiva', 'contratapa' => 'Un texto de contratapa.', 'editorial' => 'Editorial de prueba'];
             Generador::escribir(libroDeEjemplo($textos), "$dir/clasica");
             Generador::escribir(libroDeEjemplo(['plantilla' => 'sobria'] + $textos), "$dir/sobria");
-            $contenido = static fn (string $ruta): string => (string) file_get_contents($ruta);
-            $reglas = static fn (string $ruta, string $estilo): int => substr_count($contenido($ruta), "font-style:$estilo;");
+            $reglas = static fn (string $ruta, string $estilo): int => substr_count(leer($ruta), "font-style:$estilo;");
 
             // Portada: el texto lleva tilde (trozos básico y latino) y el subtítulo va en cursiva, sin tilde (solo el básico).
             igual(2, $reglas("$dir/clasica/portada.svg", 'normal'));
@@ -86,12 +85,12 @@ return [
             // El lomo no usa cursiva; la contratapa, sin tildes, solo el trozo básico.
             igual(0, $reglas("$dir/clasica/lomo.svg", 'italic'));
             igual(1, $reglas("$dir/clasica/contratapa.svg", 'normal'));
-            verdadero(!str_contains($contenido("$dir/sobria/portada.svg"), 'Source Serif'), 'la sobria lleva la serif');
-            verdadero(str_contains($contenido("$dir/sobria/portada.svg"), "font-family:'Inter'"), 'la sobria no incrusta Inter');
-            verdadero(str_contains($contenido("$dir/sobria/portada.svg"), 'font-weight:700'), 'el título de la sobria va en negrita');
+            verdadero(!str_contains(leer("$dir/sobria/portada.svg"), 'Source Serif'), 'la sobria lleva la serif');
+            verdadero(str_contains(leer("$dir/sobria/portada.svg"), "font-family:'Inter'"), 'la sobria no incrusta Inter');
+            verdadero(str_contains(leer("$dir/sobria/portada.svg"), 'font-weight:700'), 'el título de la sobria va en negrita');
 
             // Cada trozo lleva su unicode-range y es de verdad un archivo woff2.
-            verdadero(preg_match('/base64,([A-Za-z0-9+\/=]+)\) format\(\'woff2\'\);unicode-range:(U\+[0-9A-F,\-U+]+)\}/', $contenido("$dir/clasica/contratapa.svg"), $datos) === 1, 'no hay un trozo completo');
+            verdadero(preg_match('/base64,([A-Za-z0-9+\/=]+)\) format\(\'woff2\'\);unicode-range:(U\+[0-9A-F,\-U+]+)\}/', leer("$dir/clasica/contratapa.svg"), $datos) === 1, 'no hay un trozo completo');
             igual('wOF2', substr((string) base64_decode($datos[1] ?? '', true), 0, 4));
             igual('U+20-7E', $datos[2] ?? '');
 
@@ -105,8 +104,8 @@ return [
             // (El lomo escribe «título · autor»: el punto medio está en el trozo latino, así que lleva dos.)
             igual(2, $reglas("$dir/abc/lomo.svg", 'normal'));
             igual(3, $reglas("$dir/griego/lomo.svg", 'normal'));
-            verdadero(str_contains($contenido("$dir/griego/lomo.svg"), 'U+3A3-'), 'falta el trozo griego');
-            verdadero(str_contains($contenido("$dir/ruso/lomo.svg"), 'U+400-'), 'falta el trozo cirílico');
+            verdadero(str_contains(leer("$dir/griego/lomo.svg"), 'U+3A3-'), 'falta el trozo griego');
+            verdadero(str_contains(leer("$dir/ruso/lomo.svg"), 'U+400-'), 'falta el trozo cirílico');
             verdadero(filesize("$dir/clasica/lomo.svg") < 40000, 'el lomo pesa más de 40 KB: ' . filesize("$dir/clasica/lomo.svg"));
         });
     },
@@ -168,7 +167,7 @@ return [
             $portada = new DOMDocument();
             $portada->load("$dir/trazos/portada.svg");
             verdadero($portada->getElementsByTagName('use')->length > 20, 'la portada no tiene letras');
-            verdadero(str_contains((string) file_get_contents("$dir/trazos/lomo.svg"), 'rotate(90)'), 'el lomo no va girado');
+            verdadero(str_contains(leer("$dir/trazos/lomo.svg"), 'rotate(90)'), 'el lomo no va girado');
             verdadero(filesize("$dir/trazos/lomo.svg") < filesize("$dir/fuente/lomo.svg"), 'el lomo a trazos no pesa menos que con la fuente');
 
             // El grupo de una línea empieza donde la empezaría el texto: el título centrado queda centrado en la portada.
@@ -189,7 +188,7 @@ return [
 
             [$codigo] = correrCli(['ejemplos/platon-apologia.json', '--trazos', "--salida=$dir/cli"]);
             igual(0, $codigo);
-            verdadero(!str_contains((string) file_get_contents("$dir/cli/platon-apologia/contratapa.svg"), '<text'), 'la salida con --trazos lleva <text>');
+            verdadero(!str_contains(leer("$dir/cli/platon-apologia/contratapa.svg"), '<text'), 'la salida con --trazos lleva <text>');
         });
     },
 
@@ -219,13 +218,13 @@ return [
 
                 foreach (['trazos' => true, 'sin-pedirlo' => false] as $carpeta => $pedido) {
                     Generador::escribir($libro, "$dir/$carpeta", $pedido);
-                    $svg = (string) file_get_contents("$dir/$carpeta/lomo.svg");
+                    $svg = leer("$dir/$carpeta/lomo.svg");
                     verdadero(str_contains($svg, 'id="ga36947"') && str_contains($svg, 'M100 0L900 0'), "el lomo ($carpeta) no dibuja la letra extra");
                 }
-                verdadero(str_contains((string) file_get_contents("$dir/sin-pedirlo/medidas.txt"), 'a trazos'), 'medidas.txt no dice que salió a trazos');
+                verdadero(str_contains(leer("$dir/sin-pedirlo/medidas.txt"), 'a trazos'), 'medidas.txt no dice que salió a trazos');
                 // Un libro que no usa esas letras sigue saliendo con la fuente.
                 Generador::escribir(libroDeEjemplo(), "$dir/normal");
-                verdadero(str_contains((string) file_get_contents("$dir/normal/portada.svg"), '@font-face'), 'un libro sin letras extra dejó de llevar fuentes');
+                verdadero(str_contains(leer("$dir/normal/portada.svg"), '@font-face'), 'un libro sin letras extra dejó de llevar fuentes');
 
                 [$codigo] = correrCli(['ejemplos/platon-apologia.json', '--trazos', "--extra=$dir/extra", "--salida=$dir/cli"]);
                 igual(0, $codigo);
@@ -270,7 +269,7 @@ return [
                 $x = static function (string $svg, string $contorno) use ($id): ?float {
                     return preg_match('/<use xlink:href="#' . $id($contorno) . '"[^>]* x="([\d.]+)"/', $svg, $m) === 1 ? (float) $m[1] : null;
                 };
-                $lomo = (string) file_get_contents("$dir/mixta/lomo.svg");
+                $lomo = leer("$dir/mixta/lomo.svg");
                 $alef = $x($lomo, $primera);
                 $guimel = $x($lomo, $tercera);
                 verdadero($alef !== null && $guimel !== null, 'el lomo no dibuja las palabras');
@@ -278,7 +277,7 @@ return [
 
                 // Una línea escrita solo con palabras de derecha a izquierda se invierte entera; con varias palabras sueltas, no.
                 Generador::escribir(libroDeEjemplo(['titulo' => 'Ana', 'autor' => 'אב גד']), "$dir/pura", true);
-                $portada = (string) file_get_contents("$dir/pura/portada.svg");
+                $portada = leer("$dir/pura/portada.svg");
                 $alef = $x($portada, $primera);
                 $guimel = $x($portada, $tercera);
                 verdadero($alef !== null && $guimel !== null && $guimel < $alef, 'el autor, de derecha a izquierda, no se invirtió entero');

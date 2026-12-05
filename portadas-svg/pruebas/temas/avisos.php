@@ -61,7 +61,7 @@ return [
         $dir = sys_get_temp_dir() . '/portadas-svg-prueba-' . bin2hex(random_bytes(4));
         conCarpeta(function (string $dir): void {
             Generador::escribir(libroDeEjemplo(['idioma' => 'en', 'traductor' => 'Ana']), "$dir/en");
-            verdadero(str_contains((string) file_get_contents("$dir/en/portada.svg"), 'Translated by Ana'), 'la portada no dice «Translated by»');
+            verdadero(str_contains(leer("$dir/en/portada.svg"), 'Translated by Ana'), 'la portada no dice «Translated by»');
         });
     },
 

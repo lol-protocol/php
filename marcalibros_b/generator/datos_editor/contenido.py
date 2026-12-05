@@ -1,8 +1,5 @@
 """El catálogo de plantillas en forma compacta y los datos del generador (paletas, franja, límites)."""
-import json
-from pathlib import Path
 
-import yaml
 
 import editor
 import modelo
@@ -10,9 +7,9 @@ import plantillas
 import qa
 import regiones as regiones_mod
 from scene import ALTO, ANCHO, CELDA_REVISION, FRANJA_CENTRAL
+from rutas import CATALOGO, RAIZ, cargar_json, cargar_yaml  # noqa: F401  (RAIZ lo importan sus vecinos)
 
 
-RAIZ = Path(__file__).resolve().parent.parent.parent
 
 
 COLUMNAS = 20  # piezas por fila en cada sprite
@@ -33,13 +30,13 @@ def _paleta(nombre, mostrado=None):
 
 
 def _manifiesto():
-    return json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))["entradas"]
+    return cargar_json(CATALOGO / "manifest.json")["entradas"]
 
 
 def catalogo():
     """Las plantillas del catálogo, en forma compacta. Cada pieza: [id, autor, obra, paleta, composición,
     motivo, género]; su posición dentro de su movimiento es su lugar en el sprite de ese movimiento."""
-    config = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = cargar_yaml(CATALOGO / "taxonomia.yaml")
     movs = [{"id": m["id"], "nombre": m["nombre"]} for m in config["movimientos"]]
     generos = modelo.cargar_generos()
     lista_generos = [{"id": g["id"], "nombre": g["nombre"]} for g in generos["generos"]]

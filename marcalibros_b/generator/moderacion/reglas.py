@@ -2,12 +2,10 @@
 import re
 from datetime import datetime, timezone
 from functools import lru_cache
-from pathlib import Path
 
-import yaml
+from rutas import CATALOGO, cargar_yaml
 
 
-RAIZ = Path(__file__).resolve().parent.parent.parent
 
 
 class ErrorModeracion(ValueError):
@@ -16,7 +14,7 @@ class ErrorModeracion(ValueError):
 
 @lru_cache(maxsize=1)
 def reglas():
-    return yaml.safe_load((RAIZ / "catalog" / "moderacion.yaml").read_text(encoding="utf-8"))
+    return cargar_yaml(CATALOGO / "moderacion.yaml")
 
 
 ENLACE = re.compile(r"(https?://|www\.|\b[\w-]+\.(com|net|org|es|io|co|mx|ar|cl|me|ly)\b)", re.I)

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Efemérides: posiciones por fecha</title>
+  <meta name="description" content="Dónde estaban el Sol, la Luna y los planetas en una fecha, con el calendario juliano o el gregoriano. Todo se calcula en este navegador.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --fondo: #f4f5f8;
+      --texto: #14161c;
+      --texto-suave: #4a505c;
+      --panel: #ffffff;
+      --borde: #d7dbe3;
+      --acento: #2b5bd7;
+      --acento-texto: #ffffff;
+      --aviso: #7a4b00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --fondo: #0d1017;
+        --texto: #e8eaf0;
+        --texto-suave: #aab1bf;
+        --panel: #161a23;
+        --borde: #2a3040;
+        --acento: #7ea6ff;
+        --acento-texto: #0b0f1a;
+        --aviso: #f0c27a;
+      }
+    }
+    :root[data-theme="dark"] {
+      --fondo: #0d1017;
+      --texto: #e8eaf0;
+      --texto-suave: #aab1bf;
+      --panel: #161a23;
+      --borde: #2a3040;
+      --acento: #7ea6ff;
+      --acento-texto: #0b0f1a;
+      --aviso: #f0c27a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    header, main, footer { padding: 0 16px; max-width: 880px; margin: 0 auto; }
+    header { padding-top: 16px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    .intro { color: var(--texto-suave); margin: 0 0 12px; }
+    .privacidad { margin: 0 0 16px; padding: 8px 12px; border: 1px solid var(--borde); border-radius: 8px; background: var(--panel); }
+    form, .resultado { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+    legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+    .fila { display: flex; flex-wrap: wrap; gap: 12px; }
+    label { display: flex; flex-direction: column; gap: 2px; font-size: .9rem; color: var(--texto-suave); }
+    input, select, button { font: inherit; color: var(--texto); background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 10px; min-height: 40px; }
+    input[type="number"] { width: 6.5rem; }
+    button { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); cursor: pointer; padding: 6px 18px; }
+    :is(input, select, button):focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+    .ayuda { color: var(--texto-suave); font-size: .9rem; margin: 4px 0 0; }
+    .error { color: #b3261e; margin: 8px 0 0; font-weight: 600; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .error { color: #ffb4ab; } }
+    :root[data-theme="dark"] .error { color: #ffb4ab; }
+    .nota { color: var(--aviso); font-size: .9rem; margin: 6px 0 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--borde); }
+    th { color: var(--texto-suave); font-weight: 600; font-size: .9rem; }
+    td.num { font-variant-numeric: tabular-nums; }
+    .tabla { overflow-x: auto; }
+    @media (max-width: 480px) {
+      form, .resultado { padding: 12px; }
+      th, td { padding: 6px 4px; font-size: .85rem; }
+    }
+    .luna { margin: 12px 0 0; }
+    footer { padding-bottom: 24px; color: var(--texto-suave); font-size: .85rem; }
+    .sin-js { padding: 12px; border: 1px dashed var(--borde); border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Efemérides</h1>
+    <p class="intro">Dónde estaban el Sol, la Luna y los planetas en una fecha, y en qué signo del zodiaco, con el calendario que elijas.</p>
+    <p class="privacidad"><strong>Tu fecha no sale de este navegador.</strong> Todo se calcula aquí, sin enviar nada a ningún servidor y sin guardarlo. Sirve también para personas vivas.</p>
+    <noscript><p class="sin-js">Esta página necesita JavaScript para calcular las posiciones.</p></noscript>
+  </header>
+
+  <main>
+    <form id="formulario" novalidate>
+      <fieldset>
+        <legend>Fecha</legend>
+        <div class="fila">
+          <label for="dia">Día<input id="dia" type="number" inputmode="numeric" min="1" max="31" value="27" required></label>
+          <label for="mes">Mes
+            <select id="mes" required></select>
+          </label>
+          <label for="anio">Año<input id="anio" type="number" inputmode="numeric" min="1" max="3001" value="1987" required></label>
+          <label for="era">Era
+            <select id="era"><option value="dC">d. C.</option><option value="aC">a. C.</option></select>
+          </label>
+          <label for="calendario">Calendario
+            <select id="calendario"><option value="gregoriano">Gregoriano</option><option value="juliano">Juliano</option></select>
+          </label>
+        </div>
+        <p class="ayuda" id="ayuda-calendario">Elige el calendario en que está escrita la fecha. El gregoriano empezó el 15 de octubre de 1582 en los países católicos; otros lo adoptaron mucho después (Inglaterra en 1752, Rusia en 1918, Grecia en 1923).</p>
+        <p class="nota" id="nota-calendario" role="status"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Hora (opcional)</legend>
+        <div class="fila">
+          <label for="hora">Hora local (0 a 23,99)<input id="hora" type="number" inputmode="decimal" min="0" max="23.99" step="any" placeholder="sin hora"></label>
+          <label for="zona">Diferencia con UT, en horas<input id="zona" type="number" inputmode="decimal" min="-14" max="14" step="any" value="0"></label>
+          <label for="sistema">Zodiaco
+            <select id="sistema"><option value="tropical">Tropical (el de las estaciones)</option><option value="sideral">Sideral (Lahiri)</option></select>
+          </label>
+        </div>
+        <p class="ayuda">Sin hora, el Sol y los planetas casi no cambian en un día, pero la Luna recorre unos 13° y puede cambiar de signo: se muestran los dos signos posibles. Colombia es UT −5.</p>
+      </fieldset>
+      <button type="submit">Calcular</button>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+
+    <section class="resultado" id="resultado" aria-live="polite" hidden>
+      <h2 id="titulo" style="margin:0 0 8px;font-size:1.2rem"></h2>
+      <p class="ayuda" id="equivalente"></p>
+      <div class="tabla"><table>
+        <thead><tr><th scope="col">Astro</th><th scope="col">Signo</th><th scope="col">Grado</th><th scope="col">Longitud</th></tr></thead>
+        <tbody id="cuerpos"></tbody>
+      </table></div>
+      <p class="luna" id="luna"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Posiciones astronómicas aproximadas: el error es de menos de 1° entre 3000 a. C. y 3000 d. C. (casi siempre de centésimas de grado). Planetas: elementos keplerianos aproximados del JPL de la NASA; Luna: serie de Meeus. No es una lectura astrológica: la astrología no tiene respaldo científico y no dice nada del carácter de nadie.</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/efemerides.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var E = window.Efemerides;
+    var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    var SIGNOS = { aries: '♈ Aries', tauro: '♉ Tauro', geminis: '♊ Géminis', cancer: '♋ Cáncer', leo: '♌ Leo', virgo: '♍ Virgo',
+      libra: '♎ Libra', escorpio: '♏ Escorpio', sagitario: '♐ Sagitario', capricornio: '♑ Capricornio', acuario: '♒ Acuario', piscis: '♓ Piscis' };
+    var ASTROS = { sol: 'Sol', luna: 'Luna', mercurio: 'Mercurio', venus: 'Venus', marte: 'Marte', jupiter: 'Júpiter', saturno: 'Saturno', urano: 'Urano', neptuno: 'Neptuno' };
+    var FASES = { nueva: 'luna nueva', creciente: 'creciente', cuarto_creciente: 'cuarto creciente', gibosa_creciente: 'gibosa creciente', llena: 'luna llena',
+      gibosa_menguante: 'gibosa menguante', cuarto_menguante: 'cuarto menguante', menguante: 'menguante' };
+
+    function $(id) { return document.getElementById(id); }
+    function nombreDeSigno(ids) { return ids.map(function (s) { return SIGNOS[s]; }).join(' → '); }
+    function grados(x) { return x.toFixed(2).replace('.', ',') + '°'; }
+    function fechaTexto(f) { return f.dia + ' de ' + MESES[f.mes - 1] + ' de ' + (f.anio > 0 ? f.anio + ' d. C.' : (1 - f.anio) + ' a. C.'); }
+
+    MESES.forEach(function (m, i) {
+      var o = document.createElement('option');
+      o.value = String(i + 1);
+      o.textContent = m;
+      if (i === 0) o.selected = true;
+      $('mes').appendChild(o);
+    });
+
+    function leerFecha() {
+      var anioTexto = $('anio').value, dia = Number($('dia').value), mes = Number($('mes').value);
+      var anio = Number(anioTexto);
+      if (anioTexto === '' || !isFinite(anio) || Math.floor(anio) !== anio || anio < 1) throw new RangeError('Escribe el año como un número entero desde 1 (el «a. C.» se elige en «Era»).');
+      var era = $('era').value;
+      if (anio > (era === 'aC' ? 3001 : 3000)) throw new RangeError('El año debe estar entre 3001 a. C. y 3000 d. C.');
+      return { anio: E.anioAstronomico(anio, era), mes: mes, dia: dia, calendario: $('calendario').value };
+    }
+
+    function notaDelCalendario() {
+      var nota = '';
+      try {
+        var f = leerFecha();
+        var jd = E.diaJuliano(f.anio, f.mes, f.dia, f.calendario);
+        if (f.calendario === 'gregoriano' && jd < E.JD_REFORMA) nota = 'Esa fecha es anterior a la reforma de 1582: el calendario gregoriano se aplica hacia atrás, como lo hacen los astrónomos. Si el documento es de la época, lo normal es que use el juliano.';
+        else if (f.calendario === 'juliano' && jd >= E.JD_REFORMA) nota = 'El calendario juliano siguió en uso en muchos lugares después de 1582. Si el documento es de un país que ya usaba el gregoriano, elige este.';
+      } catch (e) { nota = ''; }
+      $('nota-calendario').textContent = nota;
+    }
+
+    function mostrar() {
+      $('error').hidden = true;
+      var f = leerFecha();
+      var hora = $('hora').value === '' ? undefined : Number($('hora').value);
+      var zona = $('zona').value === '' ? 0 : Number($('zona').value);
+      var p = E.posicionesDeUnaFecha(f.anio, f.mes, f.dia, f.calendario, { hora: hora, zona: zona, sistema: $('sistema').value });
+      var otro = f.calendario === 'gregoriano' ? 'juliano' : 'gregoriano';
+      var c = E.convertirFecha(f.anio, f.mes, f.dia, f.calendario, otro);
+      $('titulo').textContent = fechaTexto(f) + ' (' + f.calendario + ')' + (p.preciso ? ', a las ' + $('hora').value.replace('.', ',') + ' h' : '');
+      $('equivalente').textContent = 'Zodiaco ' + p.sistema + '. En el calendario ' + otro + ' es el ' + fechaTexto(c);
+      var cuerpos = $('cuerpos');
+      cuerpos.textContent = '';
+      E.CUERPOS.forEach(function (id) {
+        var fila = document.createElement('tr');
+        var celdas = [ASTROS[id], nombreDeSigno(p.signos[id]), grados(p.cuerpos[id].grado), grados(p.cuerpos[id].longitud)];
+        celdas.forEach(function (t, i) {
+          var td = document.createElement(i === 0 ? 'th' : 'td');
+          if (i === 0) td.scope = 'row';
+          if (i >= 2) td.className = 'num';
+          td.textContent = t;
+          fila.appendChild(td);
+        });
+        cuerpos.appendChild(fila);
+      });
+      $('luna').textContent = 'Luna: ' + FASES[p.luna.fase] + ', iluminada al ' + Math.round(p.luna.iluminacion * 100) + ' %.' +
+        (p.preciso ? '' : ' Sin hora, la Luna se muestra a mediodía; si cambia de signo ese día, salen los dos con una flecha.');
+      $('resultado').hidden = false;
+    }
+
+    $('formulario').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      try { mostrar(); } catch (e) {
+        $('resultado').hidden = true;
+        $('error').textContent = e.message;
+        $('error').hidden = false;
+      }
+    });
+    ['anio', 'mes', 'dia', 'era', 'calendario'].forEach(function (id) { $(id).addEventListener('input', notaDelCalendario); });
+    notaDelCalendario();
+  }());
+  </script>
+</body>
+</html>

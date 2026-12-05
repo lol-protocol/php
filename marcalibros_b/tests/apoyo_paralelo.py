@@ -5,7 +5,7 @@ import pytest
 from construccion import ajustes
 
 
-RAIZ = Path(__file__).resolve().parent.parent
+from rutas import RAIZ, CATALOGO  # noqa: E402, F401
 
 
 @pytest.fixture

@@ -10,11 +10,13 @@
  *
  * Se implementan: rangos, muestra, bucle, afinación, atenuación, paneo, envolvente de volumen,
  * filtro, reverberación, clase exclusiva, el LFO de vibrato y el de modulación, la envolvente
- * de modulación (a la afinación y al filtro) y los moduladores explícitos del archivo cuya
- * fuente es la velocidad o la nota (con sus cuatro curvas, polaridad y dirección). Los
- * moduladores por defecto de la norma que dependen de controles MIDI (rueda, volumen,
- * reverberación...) no se aplican, porque la aplicación no genera esos controles; el de la
- * velocidad (atenuación y filtro) sí.
+ * de modulación (a la afinación y al filtro) y los moduladores explícitos del archivo con
+ * cualquier fuente (velocidad, nota, controladores continuos, presión, rueda de tono, y la
+ * salida de otro modulador), con sus cuatro curvas, polaridad y dirección. La aplicación no
+ * genera controles MIDI: se evalúan con los de reposo (CONTROLES_EN_REPOSO), o con los que
+ * pase quien llame a regiones(). De los moduladores por defecto de la norma se aplican el de
+ * la velocidad (atenuación y filtro), la rueda de modulación y la presión (vibrato), el paneo
+ * (CC10) y la expresión (CC11); no el volumen, la reverberación, el coro ni la rueda de tono.
  *
  * Además, las muestras izquierda y derecha enlazadas se separan a los lados si su zona no
  * trae paneo, y las muestras comprimidas en Ogg Vorbis (SoundFont 3, .sf3) se leen: hay que
@@ -163,20 +165,47 @@
     }
   }
 
+  // Los controles MIDI en reposo, que es como están cuando la aplicación toca: la aplicación no genera
+  // controladores, pero los moduladores del archivo que los usan se evalúan con estos valores en vez
+  // de ignorarse. cc: valor (0..127) de cada controlador continuo; rueda: la rueda de tono
+  // (0..16383, 8192 es el centro); presion: la presión del canal y de la tecla (0..127);
+  // (el paneo, CC10, está en 63,5: el centro exacto, no el 64 de MIDI, que queda 0,8 % a la derecha);
+  // sensibilidad: el rango de la rueda en semitonos (2 por omisión, como en GM).
+  const CONTROLES_EN_REPOSO = { cc: { 1: 0, 7: 100, 10: 63.5, 11: 127, 91: 40, 93: 0 }, rueda: 8192, presion: 0, sensibilidad: 2 };
+
+  /** Los controles de quien llama, completados con los de reposo. */
+  function controlesCon(c) {
+    if (!c) return CONTROLES_EN_REPOSO;
+    return {
+      cc: Object.assign({}, CONTROLES_EN_REPOSO.cc, c.cc),
+      rueda: Number.isFinite(c.rueda) ? acotar(c.rueda, 0, 16383) : CONTROLES_EN_REPOSO.rueda,
+      presion: Number.isFinite(c.presion) ? acotar(c.presion, 0, 127) : CONTROLES_EN_REPOSO.presion,
+      sensibilidad: Number.isFinite(c.sensibilidad) ? acotar(c.sensibilidad, 0, 127) : CONTROLES_EN_REPOSO.sensibilidad,
+    };
+  }
+
   /**
-   * Valor (de -1 a 1) de una fuente de modulador para una nota, o null si la fuente es un
-   * control que la aplicación no genera (cualquier CC, la rueda de tono, la presión...).
+   * Valor (de 0 a 1 antes de la curva, de -1 a 1 después si es bipolar) de una fuente de modulador
+   * para una nota, o null si la fuente no existe en la norma o es la de otro modulador (índice 127,
+   * que resuelve aplicarMods). Los controles son los de reposo si no se pasan.
    */
-  function valorFuente(src, nota, vel) {
+  function valorFuente(src, nota, vel, controles) {
     const idx = src & 127;
-    if ((src & 128) !== 0) return null;
+    const cc = (src & 128) !== 0;
     const negativa = ((src >> 8) & 1) === 1;
     const bipolar = ((src >> 9) & 1) === 1;
     const tipo = (src >> 10) & 63;
+    const c = controles || CONTROLES_EN_REPOSO;
     let x;
-    if (idx === 0) x = 1; // sin controlador: vale 1
+    if (cc) {
+      const v = c.cc[idx];
+      x = (v === undefined ? 0 : acotar(Number(v) || 0, 0, 127)) / 127;
+    } else if (idx === 0) x = 1; // sin controlador: vale 1
     else if (idx === 2) x = vel / 127;
     else if (idx === 3) x = nota / 127;
+    else if (idx === 10 || idx === 13) x = c.presion / 127; // presión de la tecla y del canal
+    else if (idx === 14) x = c.rueda / 16383;
+    else if (idx === 16) x = c.sensibilidad / 127;
     else return null;
     if (negativa) x = 1 - x;
     if (bipolar) {
@@ -186,16 +215,52 @@
     return curva(tipo, x);
   }
 
-  function aplicarMods(g, mods, nota, vel) {
-    for (const m of mods) {
-      if (m.dest & 0x8000 || m.dest >= N_GEN) continue; // enlazados a otro modulador: no
-      const s = valorFuente(m.src, nota, vel);
-      if (s === null) continue;
-      const a = m.amtSrc === 0 ? 1 : valorFuente(m.amtSrc, nota, vel);
-      if (a === null) continue;
-      let v = m.cant * s * a;
+  // Los moduladores por defecto de la norma (8.4) que valen cero con los controles en reposo y
+  // que la aplicación puede mover si quien la use pasa controles: la rueda de modulación y la
+  // presión (vibrato), el paneo (CC10) y la expresión (CC11). Quedan fuera el volumen (CC7), la
+  // reverberación (CC91) y el coro (CC93), que ya tienen su control en la mezcla, y la rueda de tono,
+  // que cambiaría la afinación fuera de lo que deja acotada la zona.
+  const MODS_POR_OMISION = [
+    { src: 0x0081, dest: G.vibLfoToPitch, cant: 50, amtSrc: 0, trans: 0 },
+    { src: 0x000d, dest: G.vibLfoToPitch, cant: 50, amtSrc: 0, trans: 0 },
+    { src: 0x028a, dest: G.pan, cant: 1000, amtSrc: 0, trans: 0 },
+    { src: 0x058b, dest: G.initialAttenuation, cant: 960, amtSrc: 0, trans: 0 },
+  ];
+
+  function repiteMod(mods, d) {
+    return mods.some(function (m) { return m.src === d.src && m.dest === d.dest && m.amtSrc === d.amtSrc; });
+  }
+
+  /**
+   * Suma a los generadores lo que valen los moduladores. Un modulador que apunta a otro (su destino
+   * lleva el bit 15 y el índice del modulador) le da su salida como fuente (la fuente 127 del
+   * destino); los ciclos y las cadenas largas se cortan.
+   */
+  function aplicarMods(g, mods, nota, vel, controles) {
+    const memo = new Map();
+    const salida = function (m, prof) {
+      if (memo.has(m)) return memo.get(m);
+      if (prof > 8) return 0;
+      memo.set(m, 0); // si hay un ciclo, la segunda vuelta ve 0
+      const fuente = function (src) {
+        if (!(src & 128) && (src & 127) === 127) {
+          // la salida de los moduladores que apuntan a este
+          let suma = 0;
+          for (const o of mods) if (o.destMod === m) suma += salida(o, prof + 1);
+          return suma;
+        }
+        return valorFuente(src, nota, vel, controles);
+      };
+      const sv = fuente(m.src);
+      const a = m.amtSrc === 0 ? 1 : fuente(m.amtSrc);
+      let v = sv === null || a === null ? 0 : m.cant * sv * a;
       if (m.trans === 2) v = Math.abs(v);
-      g[m.dest] += v;
+      memo.set(m, Number.isFinite(v) ? v : 0);
+      return memo.get(m);
+    };
+    for (const m of mods) {
+      if (m.dest & 0x8000 || m.dest >= N_GEN) continue; // los enlazados a otro modulador no tocan los generadores
+      g[m.dest] += salida(m, 0);
     }
   }
 
@@ -315,7 +380,9 @@
         const g1 = z + 1 < bags.length ? bags[z + 1].gen : gens.length;
         const m0 = bags[z].mod;
         const m1 = z + 1 < bags.length ? bags[z + 1].mod : mods.length;
-        const zona = { gens: new Map(), mods: mods.slice(m0, m1), rangoTeclas: [0, 127], rangoVel: [0, 127], final: null };
+        const zona = { gens: new Map(), mods: mods.slice(m0, m1).map(function (m) { return Object.assign({}, m); }), rangoTeclas: [0, 127], rangoVel: [0, 127], final: null };
+        // los moduladores enlazados apuntan al índice de otro de la misma zona: se guarda el objeto
+        for (const m of zona.mods) if (m.dest & 0x8000) m.destMod = zona.mods[m.dest & 0x7fff] || null;
         for (let k = g0; k < g1 && k < gens.length; k++) {
           const g = gens[k];
           if (g.op === G.keyRange) zona.rangoTeclas = [g.lo, g.hi];
@@ -423,7 +490,8 @@
    * Las regiones que suenan para una nota, ya con todos sus parámetros resueltos.
    * percusion = true usa el banco 128 (la batería GM).
    */
-  function regiones(sf, programa, nota, vel, percusion) {
+  function regiones(sf, programa, nota, vel, percusion, controles) {
+    const ctl = controlesCon(controles);
     const p = buscarPreset(sf, percusion ? 128 : 0, percusion ? 0 : programa);
     if (!p) return [];
     const out = [];
@@ -432,8 +500,10 @@
       const m = sf.muestras[r.muestra];
       // generadores con los moduladores aplicados (en coma flotante)
       const g = Float64Array.from(r.gens);
-      aplicarMods(g, r.mods, nota, vel);
-      aplicarMods(g, r.modsPreset, nota, vel);
+      aplicarMods(g, r.mods, nota, vel, ctl);
+      aplicarMods(g, r.modsPreset, nota, vel, ctl);
+      // los moduladores por defecto de la norma, salvo que el archivo traiga el suyo igual
+      aplicarMods(g, MODS_POR_OMISION.filter(function (d) { return !repiteMod(r.mods, d) && !repiteMod(r.modsPreset, d); }), nota, vel, ctl);
       // moduladores por defecto de la velocidad, salvo que el archivo traiga el suyo
       if (!sobreescribeVelocidad(r.mods, G.initialAttenuation) && !sobreescribeVelocidad(r.modsPreset, G.initialAttenuation)) {
         g[G.initialAttenuation] += 960 * concava(1 - vel / 127);
@@ -602,6 +672,7 @@
     G: G,
     // para las pruebas
     valorFuente: valorFuente,
+    CONTROLES_EN_REPOSO: CONTROLES_EN_REPOSO,
     concava: concava,
     convexa: convexa,
   };

@@ -1,12 +1,11 @@
 """El CSV de revisión: una fila por autor y por obra."""
 import urllib.parse
-from pathlib import Path
+from rutas import RAIZ, CATALOGO
 
 
-RAIZ = Path(__file__).resolve().parent.parent.parent
 
 
-TAXONOMIA = RAIZ / "catalog" / "taxonomia.yaml"
+TAXONOMIA = CATALOGO / "taxonomia.yaml"
 
 
 CSV_LISTA = RAIZ / "REVISION-GUTENBERG.csv"
