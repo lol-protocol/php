@@ -186,6 +186,35 @@ return [
         });
     },
 
+    'Si no se puede escribir la hoja, el manifiesto o la carpeta de salida, el CLI sale con 1 y lo dice, sin avisos de PHP' => function (): void {
+        conCarpeta(static function (string $dir): void {
+            $libro = dirname(__DIR__, 2) . '/ejemplos/platon-apologia.json';
+            // Un directorio donde iría el archivo: file_put_contents falla, y eso no puede pasar por escrito.
+            foreach (['indice.svg' => '--indice', 'manifiesto.json' => '--manifiesto'] as $archivo => $opcion) {
+                mkdir("$dir/salida-$archivo/$archivo", 0777, true);
+                [$codigo, , $errores] = correrCli([$libro, $opcion, "--salida=$dir/salida-$archivo"]);
+                igual(1, $codigo);
+                verdadero(str_contains($errores, "No se pudo escribir $dir/salida-$archivo/$archivo"), "$archivo: el error dice qué no se pudo escribir");
+                verdadero(!str_contains($errores, 'Warning'), "$archivo: sin aviso de PHP");
+            }
+            // Una carpeta de salida que cuelga de un archivo: no se puede crear.
+            file_put_contents("$dir/archivo", 'x');
+            [$codigo, , $errores] = correrCli([$libro, "--salida=$dir/archivo/dentro"]);
+            igual(1, $codigo);
+            verdadero(str_contains($errores, 'No se pudo crear la carpeta') && !str_contains($errores, 'Warning'), 'carpeta imposible: un solo error, en español');
+        });
+    },
+
+    'Una opción con valor escrita sin su «=» dice qué le falta, no que no existe' => function (): void {
+        foreach (['--salida', '--lista', '--extra', '--interruptores'] as $opcion) {
+            [$codigo, , $errores] = correrCli(['ejemplos/platon-apologia.json', $opcion]);
+            igual(2, $codigo);
+            verdadero(str_contains($errores, "$opcion necesita su valor") && !str_contains($errores, 'desconocida'), "$opcion: dice que falta el valor");
+        }
+        [, , $errores] = correrCli(['--nada']);
+        verdadero(str_contains($errores, 'Opción desconocida: --nada'), 'una opción que no existe sigue siendo desconocida');
+    },
+
     'La imagen es marca de agua tenue detrás del texto en clásica, sobria y tipográfica, y no en el cartel' => function (): void {
         conCarpeta(static function (string $dir): void {
             $png = pngDePrueba("$dir/foto.png");
