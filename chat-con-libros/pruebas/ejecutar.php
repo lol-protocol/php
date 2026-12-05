@@ -11,6 +11,7 @@ require __DIR__ . '/../src/cargar.php';
 use ChatLibros\Api;
 use ChatLibros\Ajustes;
 use ChatLibros\Biblioteca;
+use ChatLibros\CachePreparacion;
 use ChatLibros\Conversador;
 use ChatLibros\Dialogo;
 use ChatLibros\Epub;
@@ -1244,6 +1245,49 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-cruzados.tsv") as [$rut
     }
 }
 comprobar("las $filasCruzadas preguntas de pruebas/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", $filasCruzadas === 72, (string) $filasCruzadas);
+
+
+echo "CachePreparacion (los términos de un libro largo, guardados entre pedidos de la web)\n";
+$cacheCarpeta = carpeta_temporal('cache') . '/copias';
+$cache = new CachePreparacion($cacheCarpeta);
+$largoCache = libro_largo_sintetico('es')['libro'];
+$preguntaCache = '¿Qué había en el molino?';
+$sinCache = new Conversador($largoCache);
+$primera = new Conversador($largoCache, null, null, null, null, $cache);
+$copias = glob("$cacheCarpeta/*.json") ?: [];
+comprobar('un libro largo guarda una copia, con permisos que solo deja escribir a su dueño',
+    count($copias) === 1 && (fileperms($cacheCarpeta) & 0022) === 0);
+$segunda = new Conversador($largoCache, null, null, null, null, $cache);
+comprobar('con la copia, el conversador responde y presenta lo mismo que sin ella',
+    $segunda->responder($preguntaCache) === $sinCache->responder($preguntaCache)
+    && $primera->responder($preguntaCache) === $sinCache->responder($preguntaCache)
+    && $segunda->responder('de qué trata el libro') === $sinCache->responder('de qué trata el libro') && count(glob("$cacheCarpeta/*.json") ?: []) === 1);
+file_put_contents($copias[0], '{"temas": 1}');
+$tercera = new Conversador($largoCache, null, null, null, null, $cache);
+comprobar('una copia dañada se ignora, se vuelve a calcular y se reemplaza por una buena',
+    $tercera->responder($preguntaCache) === $sinCache->responder($preguntaCache)
+    && is_array(json_decode((string) file_get_contents($copias[0]), true)) && isset(json_decode((string) file_get_contents($copias[0]), true)['indice']));
+$otrosPasajes = $largoCache->pasajes;
+$otrosPasajes[0]['texto'] .= ' Un cambio.';
+comprobar('otro texto no reutiliza la copia: usa otra clave',
+    $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $otrosPasajes)
+    && $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), Ajustes::parrafos(), $largoCache->pasajes)
+    && $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('en'), Ajustes::largo(), $largoCache->pasajes));
+new Conversador(Libro::desdeArchivo("$raiz/ejemplos/muestra.txt"), null, null, null, null, $cache);
+comprobar('un libro corto no guarda nada (no vale la pena)', count(glob("$cacheCarpeta/*.json") ?: []) === 1);
+chmod($cacheCarpeta, 0777);
+clearstatcache();
+file_put_contents($copias[0], '{"temas": 1}');
+$insegura = new Conversador($largoCache, null, null, null, null, $cache);
+comprobar('una carpeta que otras cuentas pueden escribir no se usa: ni se lee ni se escribe',
+    $insegura->responder($preguntaCache) === $sinCache->responder($preguntaCache)
+    && (string) file_get_contents($copias[0]) === '{"temas": 1}');
+chmod($cacheCarpeta, 0700);
+clearstatcache();
+for ($i = 0; $i < CachePreparacion::MAX_COPIAS + 4; $i++) {
+    $cache->guardar(hash('sha256', "otra-$i"), ['temas' => [], 'texto' => [], 'indice' => []]);
+}
+comprobar('guarda como máximo ' . CachePreparacion::MAX_COPIAS . ' copias', count(glob("$cacheCarpeta/*.json") ?: []) === CachePreparacion::MAX_COPIAS, (string) count(glob("$cacheCarpeta/*.json") ?: []));
 
 
 echo "\n$total pruebas, $fallos fallos\n";

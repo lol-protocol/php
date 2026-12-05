@@ -203,6 +203,15 @@ límites de uso, y el modo con IA gasta el saldo de tu clave. Por eso, la API (`
 Si necesitas abrirla desde otra máquina, ponle delante un proxy con autenticación: no la expongas
 tal cual.
 
+**Libros largos y velocidad.** El servidor de PHP arranca un proceso por pedido, así que sin ayuda cada pregunta volvía a
+normalizar todo el libro (en uno de unos 2.500 pasajes, 0,6 s de los que 0,5 s eran eso). `src/CachePreparacion.php` guarda
+en la carpeta temporal del sistema (`chat-con-libros-<resumen de la ruta>/`, con permisos `0700`) los términos de los libros de
+500 unidades o más, como JSON y nunca como objetos serializados: la pregunta baja a 0,1 s. La copia se identifica por un
+resumen del texto, de los ajustes y del código y los datos que lo normalizan, así que cambiar el libro, un perfil de idioma o la
+tabla de plegado la deja sin uso; si la carpeta no es tuya, si otras cuentas pueden escribir en ella o si la copia está dañada,
+se ignora y todo se calcula como siempre. Guarda 16 copias como máximo. Se borra sin miedo (`rm -r /tmp/chat-con-libros-*`), y
+la terminal no la usa.
+
 ## Modo con IA (opcional)
 
 El SDK de Anthropic no es una dependencia del proyecto: se instala solo si quieres este modo.
