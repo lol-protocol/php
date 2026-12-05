@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { leerCsv, leerPrioridades, coberturaDePais, informeDeCobertura } from '../src/cobertura.js';
-import { REGIONES, ETNIAS } from '../src/index.js';
+import { REGIONES, ETNIAS, generarPersona } from '../src/index.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CSV = join(RAIZ, '..', 'Listado-paises', 'priorizacion.csv');
@@ -93,5 +93,19 @@ test('la cobertura no retrocede: estos países tienen ropa propia de mujer y de 
   for (const codigo of ['US', 'DE', 'AT', 'CH', 'CW', 'JM', 'BS', 'BB', 'EE', 'LV', 'LT', 'PL', 'GR', 'NL', 'BE', 'DK', 'NO', 'SE', 'FI', 'IE', 'GB', 'CA', 'ES', 'FR', 'IT', 'KR', 'JP', 'ZA', 'CL', 'MX', 'AR']) {
     const c = coberturaDePais(codigo, mapa);
     assert.equal(c.estado, 'verde', `${codigo}: ${c.estado} (${Math.round(c.decadas * 100)} % de las décadas, ropa propia ${c.propios.mujeres}/${c.propios.hombres})`);
+  }
+});
+
+test('las etnias a las que se les dio prefijos siguen vistiendo a hombres y mujeres, con trajes de su pueblo', () => {
+  for (const id of ['maya', 'inuit', 'tibetano', 'etiope-habesha', 'caucasico', 'polinesio']) {
+    const etnia = ETNIAS.find((e) => e.id === id);
+    assert.ok(etnia.prefijos?.length, `${id} debería tener prefijos`);
+    const sexos = new Set();
+    for (let semilla = 1; semilla <= 30; semilla++) {
+      const p = generarPersona({ etnia: id, semilla, anio: 1850 });
+      sexos.add(p.sexo);
+      assert.ok(etnia.prefijos.some((x) => p.atuendo.startsWith(x)), `${id} (semilla ${semilla}) se vistió con ${p.atuendo}, que no es de su pueblo`);
+    }
+    assert.deepEqual([...sexos].sort(), ['f', 'm'], `${id} debería salir en los dos sexos`);
   }
 });
