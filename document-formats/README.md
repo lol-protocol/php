@@ -22,8 +22,7 @@ document-formats/
 ├── import_database.php   Loads the CSV files into database_schema.sql
 ├── api_reference.json
 ├── generate_api_examples.js   Keeps the API examples equal to the CSV rows they show
-├── manifiesto.tsv        One row per file: what it does, language, lines, quality, flags (see "The files")
-└── generate_manifest.js  Keeps manifiesto.tsv up to date
+└── manifiesto.tsv        One row per file: what it does, language, lines, quality, flags (see "The files")
 ```
 
 File names use mixed case (`Tutorials.md`, `Localization.md`), except the
@@ -66,27 +65,24 @@ come from retailer spec sheets); `release_year` and `refresh_hz` were not
 re-checked. The tests check that `ppi`, `aspect_ratio` and the sizes agree
 with the resolution and the screen size.
 
-Columns of `manifiesto.tsv` (their names are those of `efemerides/manifiesto.tsv`; the cells are in English, like
-the rest of this module):
+Columns of `manifiesto.tsv` (the same for every folder of the repository):
 
 | Column | What it holds |
 |---|---|
-| `archivo` | Path from this folder (the CI workflow of the module is listed as `../.github/workflows/…`) |
-| `emoji`, `tipo` | A symbol and the kind of file: data, translation, library, demo, test, tool, documentation, config… |
-| `que_hace` | What the file contains or does |
-| `lenguaje`, `version_compatible` | The language and what it needs to run: Node 22 and the browsers of the demo, PHP, MySQL and MariaDB, Python and Chromium for the browser test |
-| `loc`, `loc_codigo`, `lineas_comentario`, `tiene_comentarios` | Lines of the file, lines that are neither blank nor only a comment, lines that are only a comment, and whether it has comments (`n/a` for JSON, Markdown, CSV and TSV) |
-| `datos_en_duro` | Whether the file holds hard-coded data (every data file does; for code, which tables or lists it spells out) |
-| `generado` | Whether a script writes part of it |
-| `cubierto_por` | What checks it: the tests, the CI job or the tool that fails when it is wrong |
-| `calidad`, `nota_calidad` | `alta`, `media` or `baja`, and why: how much of the file a test or a source backs |
+| `archivo` | Path from this folder |
+| `descripcion` | What the file contains or does (written by hand; the script keeps it) |
+| `lineas`, `lineas_codigo` | Lines of the file, and lines that are neither blank nor only a comment |
+| `lenguaje`, `version` | The language, and the version the folder declares in `composer.json` or `package.json` (this folder declares none: Node 22 is in `.nvmrc`, PHP 8.3 and MySQL 8.0 / MariaDB 10.11 in the CI workflow) |
+| `calidad` | A 0 to 100 score for code files only (data and documents have none), by the formula in `.github/scripts/manifiesto/calidad.py` |
+| `comentarios`, `datos_en_duro`, `emojis` | Whether the file has comments, hard-coded data, or emojis |
+| `pruebas` | Whether a test names the file |
+| `marcas` | Emojis that explain the score: 💬 comments, 🗃️ hard-coded data, 🧪 covered by a test, 📏 outside 30 to 100 lines of code, 🔣 emojis, ⚠️ syntax error, 📄 data or document |
 
-The measured columns (`lenguaje` and the four of lines) are computed by `generate_manifest.js`; the rest is
-written by hand, and the script keeps it. `node generate_manifest.js` updates the measures, adds a row (with
-`PENDIENTE` in the hand-written columns) for a new file and drops the row of a file that is gone;
-`node generate_manifest.js --check` fails if a row is missing or stale or a `PENDIENTE` is left (the tests run it).
-`calidad` is the maintainer's reading, not a measurement: `media` means the numbers are checked but the text or
-the source is not.
+Everything but `descripcion` is measured by `python3 .github/scripts/manifiesto.py document-formats` (run it from
+the root of the repository); `--comprobar` fails if the file is out of date. It is not part of the CI, because
+any change to a file changes a number. A new file only needs its row: run the script and write its description.
+The score is a rule of thumb about size, comments and tests, not a judgement of the data: for that, the README
+says what each data file was checked against (see "Tests").
 
 ## Columns
 
@@ -378,8 +374,8 @@ Two more tests keep the pieces in step:
   If a CSV changes, run `node generate_api_examples.js` to refresh them. It also checks that the
   primary format of each country in `country_compatibility_guide.csv` is a catalog format name
   (otherwise the importer left it empty) and that the tagline of every language gives the
-  number of countries in `countries_200_complete.csv`. It also runs `node generate_manifest.js --check`, so
-  `manifiesto.tsv` has a row for every file of the module and no stale measure.
+  number of countries in `countries_200_complete.csv`. It also checks that `manifiesto.tsv` has a row for every
+  file of the module.
 - `tests/docs.test.js` checks that every JavaScript example in this README and in `docs/` is valid
   JavaScript and only calls methods the library has. It doesn't run them.
 
@@ -412,4 +408,5 @@ Follow the column layout of the file you're adding to, give both mm and
 inches, and set `country`, `category`, `description` and `common_use`. If the
 format is representative, add it to `formats/all_formats_master.csv` too. The
 tests will flag mm/inch mismatches and duplicate names. A new file needs its row in
-`manifiesto.tsv`: run `node generate_manifest.js` and write the cells that say `PENDIENTE`.
+`manifiesto.tsv`: run `python3 .github/scripts/manifiesto.py document-formats` from the root of the repository
+and write its description.

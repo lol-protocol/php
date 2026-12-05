@@ -121,35 +121,20 @@ test('no file of the project is named in capitals only, except the usual convent
     assert.deepEqual(offenders, [], 'rename these (see the note on file names in README.md)');
 });
 
-const manifest = () => {
+test('manifiesto.tsv has a row, with its description, for every file of the module', () => {
     const [header, ...lines] = read('manifiesto.tsv').split('\n').filter(line => line !== '');
     const columns = header.split('\t');
-    return lines.map(line => Object.fromEntries(line.split('\t').map((cell, i) => [columns[i], cell])));
-};
-
-test('manifiesto.tsv has a row for every file of the module and no stale measure (generate_manifest.js)', () => {
-    assert.doesNotThrow(() => execFileSync(process.execPath, ['generate_manifest.js', '--check'], { cwd: ROOT, stdio: 'pipe' }),
-        'manifiesto.tsv is out of date: run `node generate_manifest.js` and fill in what says PENDIENTE');
-});
-
-test('manifiesto.tsv lists every CSV, and the lines it counts are the rows the parser reads plus the header', () => {
-    const listed = new Map(manifest().map(row => [row.archivo, row]));
-    for (const dir of ['countries', 'formats', 'devices', 'specs']) {
-        for (const name of fs.readdirSync(path.join(ROOT, dir)).filter(file => file.endsWith('.csv'))) {
-            const row = listed.get(`${dir}/${name}`);
-            assert.ok(row, `manifiesto.tsv has no row for ${dir}/${name}`);
-            assert.equal(Number(row.loc_codigo), rows(`${dir}/${name}`).length + 1,
-                `manifiesto.tsv counts ${row.loc_codigo} lines in ${name}; the parser reads ${rows(`${dir}/${name}`).length} rows and a header`);
-        }
+    const described = new Map(lines.map(line => {
+        const cells = line.split('\t');
+        return [cells[columns.indexOf('archivo')], cells[columns.indexOf('descripcion')]];
+    }));
+    const tracked = execFileSync('git', ['ls-files', '.'], { cwd: ROOT, encoding: 'utf8' }).split('\n')
+        .filter(file => file && file !== 'manifiesto.tsv');
+    for (const file of tracked) {
+        assert.ok(described.get(file), `manifiesto.tsv has no description for ${file}: run python3 .github/scripts/manifiesto.py document-formats`);
     }
-});
-
-test('every row of manifiesto.tsv has its hand-written cells, and a quality of alta, media or baja', () => {
-    for (const row of manifest()) {
-        assert.ok(['alta', 'media', 'baja'].includes(row.calidad), `${row.archivo}: calidad is "${row.calidad}"`);
-        for (const column of ['emoji', 'tipo', 'que_hace', 'version_compatible', 'datos_en_duro', 'generado', 'cubierto_por', 'nota_calidad']) {
-            assert.ok(row[column] && row[column] !== 'PENDIENTE', `${row.archivo}: ${column} is empty`);
-        }
+    for (const file of described.keys()) {
+        assert.ok(tracked.includes(file), `manifiesto.tsv names ${file}, which is not in the folder`);
     }
 });
 
