@@ -53,7 +53,9 @@ async function principal() {
   paso('arranca y suena: ' + e1.titulo);
 
   // cada visualización dibuja de verdad: se cuenta cuántos píxeles brillantes deja un cuadro
-  const MODOS = ['espectro', 'notas', 'osciloscopio', 'particulas', 'lissajous3d', 'milkdrop'];
+  // todas las visualizaciones de la aplicación (la MilkDrop, con WebGL, la última)
+  const MODOS = (await pagina.evaluate(function () { return window.Visualizador.MODOS.slice(); })).filter(function (m) { return m !== 'milkdrop'; }).concat('milkdrop');
+  assert.ok(MODOS.length >= 10, 'faltan visualizaciones: ' + MODOS.join(', '));
   const brillantes = {};
   for (const modo of MODOS) {
     await pagina.mouse.move(200, 300);
@@ -82,7 +84,7 @@ async function principal() {
     assert.ok(r.n > 300, modo + ' no dibuja nada (píxeles brillantes: ' + r.n + ')');
     brillantes[modo] = r.n;
   }
-  paso('las seis visualizaciones dibujan: ' + MODOS.map(function (m) { return m + ' ' + brillantes[m]; }).join(', '));
+  paso('las ' + MODOS.length + ' visualizaciones dibujan: ' + MODOS.map(function (m) { return m + ' ' + brillantes[m]; }).join(', '));
 
   // reaccionan al estilo de la música: el color y los ajustes siguen al de la sección
   const estilo = await pagina.evaluate(async function () {
