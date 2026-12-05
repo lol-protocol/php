@@ -90,7 +90,8 @@ function versionMinima(string $ruta, string $texto): string
             '8.3' => '/\bconst\s+(?:string|int|float|bool|array)\s+[A-Z_]+\s*=|#\[\\\\?Override\]|\bjson_validate\(|\bmb_str_pad\(/',
             '8.2' => '/\breadonly\s+class\b/',
             '8.1' => '/\breadonly\s+(?:[?\w\\\\]+\s+)?\$|\benum\s+[A-Z]|:\s*never\b|\(\.\.\.\)|\barray_is_list\(/',
-            '8.0' => '/\bmatch\s*\(|\bstr_contains\(|\bstr_starts_with\(|\bstr_ends_with\(|\?->|:\s*\??mixed\b|#\[|\?\?\s*throw\b|\(\s*(?:private|public|protected)\s+(?:readonly\s+)?[?\w\\\\]+\s+\$/',
+            '8.0' => '/\bmatch\s*\(|\bstr_(?:contains|starts_with|ends_with)\(|\?->|:\s*\??mixed\b|#\[|\?\?\s*throw\b'
+                . '|\(\s*(?:private|public|protected)\s+(?:readonly\s+)?[?\w\\\\]+\s+\$/',
             '7.4' => '/\bfn\s*\(|\?\?=/',
         ];
         foreach ($reglas as $version => $patron) {
@@ -139,6 +140,17 @@ function esComentario(string $linea, string $ext): bool
     };
 }
 
+/** Todo el código de las pruebas (PHP y Java) junto, para ver qué clases nombran. */
+function textoDePruebas(string $raiz): string
+{
+    static $texto = [];
+    $texto[$raiz] ??= implode("\n", array_map(
+        static fn (string $f): string => (string) @file_get_contents($f),
+        array_merge(["{$raiz}/pruebas/ejecutar.php"], glob("{$raiz}/pruebas/secciones/*.php") ?: [], glob("{$raiz}/java/pruebas/chatlibros/*.java") ?: []),
+    ));
+    return $texto[$raiz];
+}
+
 /**
  * @param array<string,string> $descripciones ruta → descripción guardada
  * @return array<string,mixed>
@@ -178,13 +190,16 @@ function analiza(string $raiz, string $ruta, array $descripciones): array
     $pendientes = $esCodigo ? preg_match_all('/\b(?:TODO|FIXME|XXX|HACK)\b/', $enComentarios) : 0;
     $deprecated = $esCodigo && str_contains($enComentarios, '@deprecated');
     $usaRed = $esCodigo && preg_match('/\bcurl_\w+\(|fsockopen\(|java\.net\.http|HttpURLConnection|\bfetch\(|XMLHttpRequest|stream_context_create/', $sinCadenas) === 1;
-    $leeArchivos = $esCodigo && preg_match('/\bfile_get_contents\(|\bfopen\(|\bis_file\(|\bfile\(|ZipArchive|Files\.(?:read|lines|newBuffered)|\bglob\(|scandir\(|DirectoryIterator/', $sinCadenas) === 1;
+    $leeArchivos = $esCodigo && preg_match(
+        '/\b(?:file_get_contents|fopen|is_file|file|glob|scandir)\(|ZipArchive|Files\.(?:read|lines|newBuffered)|DirectoryIterator/',
+        $sinCadenas,
+    ) === 1;
     $conComentarios = $esCodigo ? $comentarios > 0 : null;
 
     $probado = '-';
     if (($tipo === 'codigo') && !str_starts_with($ruta, 'bin/') && !str_starts_with($ruta, '_Garbage/') && !str_starts_with($ruta, 'web/')) {
         $clase = pathinfo($ruta, PATHINFO_FILENAME);
-        $pruebas = (string) @file_get_contents("{$raiz}/pruebas/ejecutar.php") . (string) @file_get_contents("{$raiz}/java/pruebas/chatlibros/EjecutarPruebas.java");
+        $pruebas = textoDePruebas($raiz);
         $probado = preg_match('/\b' . preg_quote($clase, '/') . '\b/', $pruebas) === 1 ? 'si' : 'no';
         if ($clase === 'cargar') {
             $probado = 'si';
@@ -233,7 +248,8 @@ function calidad(string $ruta, string $ext, string $tipo, string $bytes, string 
 {
     if (in_array($ext, ['php', 'java', 'js'], true)) {
         $p = 0;
-        $p += preg_match('~^(?:<\?php\s+)?(?:declare\(strict_types=1\);\s+)?(?:package [\w.]+;\s+)?(?:import [\w.*]+;\s+)*(?:namespace [\w\\\\]+;\s+)?(?:use [\w\\\\ ,{}]+;\s+)*/\*|^(?:<\?php\s+)?(?:declare\(strict_types=1\);\s+)?(?://|/\*)~', $texto) === 1
+        $cabecera = implode("\n", array_slice($lineas, 0, 25));
+        $p += preg_match('~/\*|^\s*//~m', $cabecera) === 1
             || preg_match('~/\*\*[^/]*\*/\s*(?:#\[[^\]]*\]\s*)*(?:public |final |abstract |readonly )*(?:class|interface|enum|record)\b~s', $texto) === 1 ? 20 : 0;
         $p += match ($ext) {
             'php' => str_contains($texto, 'declare(strict_types=1);') ? 15 : 0,
@@ -343,7 +359,8 @@ function carpetas(array $filas, array $descripciones): array
     $salida = [];
     foreach ($acumulado as $dir => $hijos) {
         $suma = static fn (string $c): int => array_sum(array_map(static fn (array $f): int => (int) $f[$c], $hijos));
-        $notas = array_values(array_filter(array_map(static fn (array $f): ?int => in_array($f['lenguaje'], ['PHP', 'Java', 'JavaScript'], true) ? (int) $f['puntaje'] : null, $hijos), static fn ($n): bool => $n !== null));
+        $codigo = array_filter($hijos, static fn (array $f): bool => in_array($f['lenguaje'], ['PHP', 'Java', 'JavaScript'], true));
+        $notas = array_values(array_map(static fn (array $f): int => (int) $f['puntaje'], $codigo));
         $media = $notas === [] ? null : (int) round(array_sum($notas) / count($notas));
         $lenguajes = array_values(array_unique(array_map(static fn (array $f): string => (string) $f['lenguaje'], $hijos)));
         sort($lenguajes);
@@ -370,7 +387,9 @@ function tabla(string $raiz, string $guardado): string
         $filas[$ruta] = analiza($raiz, $ruta, $descripciones);
     }
     $todas = array_merge(array_values($filas), carpetas($filas, $descripciones));
-    usort($todas, static fn (array $a, array $b): int => strcmp(rtrim((string) $a['ruta'], '/') . ($a['tipo'] === 'carpeta' ? '' : "\0"), rtrim((string) $b['ruta'], '/') . ($b['tipo'] === 'carpeta' ? '' : "\0")));
+    // Cada carpeta va justo antes de su contenido: su ruta sin la barra final ordena antes que la de sus archivos.
+    $clave = static fn (array $f): string => rtrim((string) $f['ruta'], '/') . ($f['tipo'] === 'carpeta' ? '' : "\0");
+    usort($todas, static fn (array $a, array $b): int => strcmp($clave($a), $clave($b)));
     $texto = implode("\t", COLUMNAS) . "\n";
     foreach ($todas as $fila) {
         $texto .= implode("\t", array_map(static fn (string $c): string => str_replace(["\t", "\n"], ' ', (string) $fila[$c]), COLUMNAS)) . "\n";

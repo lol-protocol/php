@@ -390,7 +390,13 @@ editores los dibujan, y `mmdc` (mermaid-cli) los convierte a SVG o PNG.
 ```bash
 php pruebas/ejecutar.php              # el núcleo, los 9 idiomas, los libros largos y su paráfrasis, Gutenberg, los EPUB, las colecciones, la API web y el modo con IA (con un cliente falso)
 php bin/vectores.php --comprobar      # que pruebas/vectores*.tsv estén al día
+php bin/manifiesto.php --comprobar    # que manifiesto.tsv esté al día
 ```
+
+`pruebas/ejecutar.php` solo trae los ayudantes y carga, en orden, los temas de `pruebas/secciones/*.php` (comparten sus
+variables, porque se cargan con `require`). En Java, `EjecutarPruebas` reparte lo mismo en `PruebasNucleo`, `PruebasBusqueda`,
+`PruebasIdiomas` y `PruebasTerminal`; cada sección corre dentro de un `try`, así que una excepción cuenta como una FALLA con
+su mensaje y el resto sigue. `PruebasTerminal` corre `Chat` en otro proceso de Java, porque termina con `System.exit`.
 
 No necesitan el SDK ni red. Cuatro archivos guardan lo que PHP y Java tienen que dar igual, y los genera
 `bin/vectores.php` (si cambias las palabras vacías, la raíz, los sinónimos, los perfiles o el índice,
