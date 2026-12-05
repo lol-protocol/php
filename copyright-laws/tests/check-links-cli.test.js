@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkUrl, collectUrls } from "../scripts/check-links.js";
 import { COLUMNS, SOURCE_COLUMNS, loadMaster, toCsv } from "../scripts/lib/dataset.js";
-import { hasPhp, startPhpServer } from "./helpers/php-server.js";
+import { hasPhp, startPhpServer } from "../../leyes-comunes/tests/helpers/php-server.js";
 import { root, skip } from "./helpers/check-links-env.js";
 
 let server;
