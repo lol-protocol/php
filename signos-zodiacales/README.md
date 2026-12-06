@@ -8,23 +8,18 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino, en 
 
 ## Contenido
 
-Qué es cada archivo, en qué lenguaje y versión está, cuántas líneas tiene, si lleva comentarios, datos en duro o emojis, quién lo prueba y qué calidad tiene está en [`manifiesto.tsv`](manifiesto.tsv): una fila por archivo, y una por familia en los generados (`constelaciones/*.svg`, `por-idioma/*.md`…). Es un TSV (con tabuladores, sin comillas) que se abre en una hoja de cálculo. Lo genera `python3 generar.py` y `--comprobar` falla si está viejo; las columnas que no se miden (qué es, emoji, calidad, quién lo prueba) están en `generar_manifiesto_datos.py`, y una prueba falla si falta o sobra la fila de un archivo.
+El inventario archivo por archivo (qué hace cada uno, lenguaje y versión, líneas, calidad y marcas) vive en [`manifiesto.tsv`](manifiesto.tsv). Tiene una fila por archivo versionado de la carpeta (menos él mismo), con cabecera y separado por tabuladores, y lo escribe el script común del repo: desde la raíz, `python3 .github/scripts/manifiesto.py signos-zodiacales` (y `--comprobar` verifica que esté al día). Los generados (`constelaciones/*.svg`, `constelaciones-sin-fondo/*.svg`, `por-idioma/*.md`, `revision/*.csv`, `galeria.html` y `datos/vectores.json`) no se editan a mano: los escribe `python3 generar.py`.
 
-| Columna | Qué dice |
+| Columna | Qué es |
 |---|---|
-| `archivo`, `emoji`, `que_es` | El nombre (o el patrón de la familia), un emoji que lo explica y qué hace. |
-| `lenguaje`, `version_probada` | El lenguaje y las versiones con que se probó (el workflow de la CI y esta sesión). |
-| `version_minima_detectada` | `≥X.Y` si la sintaxis del archivo lo fija (`:=`, `dict \| dict`, `match`, funciones de PHP 8…); `—` si no se detecta ninguna. No es una garantía. |
-| `archivos`, `lineas`, `lineas_de_codigo`, `bytes` | Cuántos archivos hay en la fila y su tamaño. Las líneas de código son las no vacías que no son comentario ni docstring. |
-| `definiciones` | Funciones y clases (Python y PHP) o claves de nivel superior (JSON). |
-| `lineas_de_comentario`, `tiene_comentarios` | Líneas con comentario o docstring, y la bandera `sí`/`no` (`—` si el formato no tiene comentarios). |
-| `datos_en_duro` | `sí (N)` si el código lleva N literales grandes de datos (tablas, plantillas, listas de casos); `—` en los archivos que ya son datos. |
-| `contiene_emojis` | Si el archivo tiene emojis o símbolos como ♈ (los de las fichas y los datos incluidos). |
-| `generado`, `se_edita_a_mano` | Si lo escribe `generar.py` (no se edita) o una persona. |
-| `probado_por` | Qué lo prueba. |
-| `calidad`, `nota_de_calidad` | 🟢 alta (probado y con contenido verificado o comprobado en la CI), 🟡 media (probado, con reservas en el contenido o en lo que lo prueba), 🟠 baja (contenido sin contrastar con una fuente), y la razón. |
+| `archivo`, `descripcion` | ruta desde esta carpeta y qué hace; la descripción la escribe una persona y el script la conserva al regenerar |
+| `lineas`, `lineas_codigo` | líneas totales y líneas de código (sin comentarios ni vacías) |
+| `lenguaje`, `version` | lenguaje y versión que declara el proyecto (aquí no declara ninguna: queda vacía) |
+| `calidad`, `marcas` | nota de 0 a 100 solo para el código y los emojis que la explican; la fórmula y la leyenda están en `.github/scripts/manifiesto/calidad.py` |
+| `comentarios`, `datos_en_duro`, `emojis` | si tiene comentarios, si trae datos escritos en duro y los emojis que contiene |
+| `pruebas` | qué prueba lo nombra |
 
-El manifiesto no se mide a sí mismo (sus cifras dependerían de su propio contenido): su fila lleva `—`.
+No se engancha a la CI (cualquier cambio de código cambia un número): al cambiar archivos, regenéralo y commitea lo que cambie.
 
 ### Idiomas
 

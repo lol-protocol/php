@@ -17,7 +17,6 @@ from generar_galeria_plantilla import GALERIA
 from generar_rutas import RAIZ, SALIDA_MD, SALIDA_REVISION, SALIDA_SVG, SALIDA_SVG_SIN_FONDO, VECTORES
 from generar_svg import cargar, ilustraciones, svg_de, svg_sin_fondo
 from generar_vectores import vectores_de
-from generar_manifiesto import MANIFIESTO, manifiesto_de
 from generar_rutas import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
 from generar_constantes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
 from generar_validar_base import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
@@ -32,7 +31,6 @@ from generar_galeria_plantilla import *  # noqa: F401,F403  (re-exportado: las p
 from generar_galeria import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
 from generar_vectores_casos import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
 from generar_vectores import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from generar_manifiesto import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
 from generar_validar_base import _fecha_valida  # noqa: F401
 from generar_validar_base import _fecha_iso_valida  # noqa: F401
 from generar_validar_base import _errores_de_traducciones  # noqa: F401
@@ -116,7 +114,6 @@ def esperados(datos):
         for ident, dibujo in ilustraciones(s):
             archivos[SALIDA_SVG / f"{ident}.svg"] = svg_de(dibujo)
             archivos[SALIDA_SVG_SIN_FONDO / f"{ident}.svg"] = svg_sin_fondo(dibujo)
-    archivos[MANIFIESTO] = manifiesto_de(archivos)
     return archivos
 
 

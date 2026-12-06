@@ -6,7 +6,6 @@ Solo usa la biblioteca estándar.
 import copy
 import csv
 import datetime
-import fnmatch
 import io
 import json
 import pathlib
@@ -15,11 +14,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest import mock
 from xml.etree import ElementTree
 
 import generar
-import generar_manifiesto
 import zodiaco
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
@@ -1680,121 +1677,19 @@ class PruebasDelReadme(unittest.TestCase):
 
 
 class PruebasDelManifiesto(unittest.TestCase):
-    """manifiesto.tsv: una fila por archivo, con lo que se mide y lo que se sabe."""
+    """manifiesto.tsv lo escribe .github/scripts/manifiesto.py: aquí solo se vigila que nombre cada archivo del proyecto."""
 
-    @classmethod
-    def setUpClass(cls):
-        cls.archivos = generar.esperados(cargar_datos())
-        cls.texto = cls.archivos[generar.MANIFIESTO]
-        cls.filas = [linea.split("\t") for linea in cls.texto.split("\n")[:-1]]
-
-    def test_es_un_tsv_sin_comillas_con_las_columnas_de_siempre(self):
-        self.assertEqual(self.filas[0], list(generar.COLUMNAS))
-        self.assertTrue(all(len(f) == len(generar.COLUMNAS) for f in self.filas))
-        self.assertNotIn('"', self.texto)
-        self.assertTrue(self.texto.endswith("\n") and "\r" not in self.texto)
-
-    def test_cada_archivo_del_proyecto_tiene_su_fila_y_cada_fila_su_archivo(self):
-        todos = generar_manifiesto.archivos_del_proyecto(self.archivos)
-        patrones = [f[0] for f in self.filas[1:]]
-        for relativa in todos:
-            self.assertTrue(any(fnmatch.fnmatchcase(relativa, p) for p in patrones), relativa)
-        for patron in patrones:
-            self.assertTrue(any(fnmatch.fnmatchcase(r, patron) for r in todos), patron)
-
-    def test_falla_si_falta_o_sobra_una_fila(self):
-        with mock.patch.object(generar_manifiesto, "FILAS", generar_manifiesto.FILAS[1:]):
-            with self.assertRaisesRegex(ValueError, "sin fila"):
-                generar.manifiesto_de(self.archivos)
-        sobra = (*generar_manifiesto.FILAS, ("no-existe.py", "x", "x", "no", "sí", "x", "🟢 alta", "x"))
-        with mock.patch.object(generar_manifiesto, "FILAS", sobra):
-            with self.assertRaisesRegex(ValueError, "no coincide con ningún archivo"):
-                generar.manifiesto_de(self.archivos)
-
-    def test_las_cifras_son_las_del_archivo(self):
-        fila = dict(zip(generar.COLUMNAS, next(f for f in self.filas if f[0] == "generar_rutas.py")))
-        texto = (generar.RAIZ / "generar_rutas.py").read_text(encoding="utf-8")
-        self.assertEqual(int(fila["lineas"]), len(texto.splitlines()))
-        self.assertEqual(int(fila["bytes"]), len(texto.encode("utf-8")))
-        self.assertEqual(fila["lenguaje"], "Python")
-
-    def test_las_familias_suman_sus_archivos(self):
-        fila = dict(zip(generar.COLUMNAS, next(f for f in self.filas if f[0] == "revision/*.csv")))
-        self.assertEqual(int(fila["archivos"]), len(generar.IDIOMAS))
-        self.assertEqual(int(fila["bytes"]), sum(len(t.encode("utf-8")) for r, t in self.archivos.items() if r.parent == generar.SALIDA_REVISION))
-
-    def test_el_manifiesto_no_se_mide_a_si_mismo(self):
-        fila = dict(zip(generar.COLUMNAS, next(f for f in self.filas if f[0] == "manifiesto.tsv")))
-        for columna in ("lineas", "lineas_de_codigo", "bytes", "tiene_comentarios", "datos_en_duro", "contiene_emojis"):
-            self.assertEqual(fila[columna], "—", columna)
-
-    def test_calidad_y_banderas_usan_solo_los_valores_permitidos(self):
-        for fila in self.filas[1:]:
-            f = dict(zip(generar.COLUMNAS, fila))
-            self.assertIn(f["calidad"], ("🟢 alta", "🟡 media", "🟠 baja"), f["archivo"])
-            self.assertIn(f["generado"], ("sí", "no"), f["archivo"])
-            self.assertIn(f["se_edita_a_mano"], ("sí", "no"), f["archivo"])
-            self.assertIn(f["tiene_comentarios"], ("sí", "no", "—"), f["archivo"])
-            self.assertIn(f["contiene_emojis"], ("sí", "no", "—"), f["archivo"])
-            self.assertRegex(f["datos_en_duro"], r"^(—|sí \(\d+\)|no \(0\))$", f["archivo"])
-            self.assertRegex(f["version_minima_detectada"], r"^(—|≥\d+\.\d+)$", f["archivo"])
-            self.assertTrue(f["que_es"].strip() and f["probado_por"].strip() and f["nota_de_calidad"].strip(), f["archivo"])
-
-    def test_lo_generado_no_se_edita_y_lo_escrito_a_mano_no_se_genera(self):
-        for fila in self.filas[1:]:
-            f = dict(zip(generar.COLUMNAS, fila))
-            self.assertNotEqual(f["generado"], f["se_edita_a_mano"], f["archivo"])
-
-    def test_las_versiones_probadas_siguen_las_del_workflow(self):
-        flujo = (generar.RAIZ.parent / ".github" / "workflows" / "pruebas-signos-zodiacales.yml").read_text(encoding="utf-8")
-        self.assertIn(re.search(r'python-version: "([\d.]+)"', flujo).group(1), generar_manifiesto.VERSION_PROBADA["Python"])
-        for version in re.search(r"php-version: \[(.*?)\]", flujo).group(1).replace('"', "").split(","):
-            self.assertIn(version.strip(), generar_manifiesto.VERSION_PROBADA["PHP"])
-
-    def test_es_determinista(self):
-        self.assertEqual(generar.manifiesto_de(self.archivos), self.texto)
-
-
-class PruebasDeLosDetectoresDelManifiesto(unittest.TestCase):
-    def test_comentarios_de_python(self):
-        texto = '"""Doc\nde dos líneas."""\n# solo comentario\nx = 1  # con código\ny = 2\n'
-        self.assertEqual(generar_manifiesto.lineas_de_comentario_python(texto), (4, 3))
-        self.assertEqual(generar_manifiesto.lineas_de_comentario_python("x = 1\n"), (0, 0))
-        self.assertEqual(generar_manifiesto.lineas_de_comentario_python('x = "# no es comentario"\n'), (0, 0))
-
-    def test_comentarios_de_php(self):
-        texto = "<?php\n/**\n * Doc\n */\n// línea\n$x = 1; // al final\n$u = 'http://x';\n#[Attr]\n"
-        self.assertEqual(generar_manifiesto.lineas_de_comentario_php(texto), (5, 4))
-
-    def test_comentarios_de_html(self):
-        self.assertEqual(generar_manifiesto.lineas_de_comentario_html("<a><!-- uno -->\n<!--\ndos\n--></a>"), (4, 4))
-
-    def test_datos_en_duro_de_python(self):
-        grande = "T = (" + ", ".join(str(n) for n in range(40)) + ")\n"
-        texto_largo = 'Q = """' + "x\n" * 14 + '"""\n'
-        self.assertEqual(generar_manifiesto.datos_en_duro_python(grande + "P = (1, 2)\n" + texto_largo), 2)
-        self.assertEqual(generar_manifiesto.datos_en_duro_python("def f():\n    return [" + ", ".join(map(str, range(60))) + "]\n"), 0)
-
-    def test_datos_en_duro_de_php(self):
-        texto = "class A {\n  private const X = [\n 1,\n 2,\n 3,\n ];\n  const Y = [1, 2];\n}\n"
-        self.assertEqual(generar_manifiesto.datos_en_duro_php(texto), 1)
-
-    def test_version_minima_de_python(self):
-        self.assertIsNone(generar_manifiesto.version_minima_python("x = 1\n"))
-        self.assertEqual(generar_manifiesto.version_minima_python("if (n := 1): pass\n"), "≥3.8")
-        self.assertEqual(generar_manifiesto.version_minima_python("a = {1: 2} | {3: 4}\n"), "≥3.9")
-        self.assertEqual(generar_manifiesto.version_minima_python("a = {1: 2} | {3: 4}\nzip([], [], strict=True)\n"), "≥3.10")
-        self.assertEqual(generar_manifiesto.version_minima_python("'x'.removeprefix('y')\n"), "≥3.9")
-
-    def test_version_minima_de_php(self):
-        self.assertIsNone(generar_manifiesto.version_minima_php("<?php\n$x = 1;\n"))
-        self.assertEqual(generar_manifiesto.version_minima_php("<?php\n$f = strlen(...);\n"), "≥8.1")
-        self.assertEqual(generar_manifiesto.version_minima_php("<?php\n$r = match ($x) { default => 1 };\n"), "≥8.0")
-
-    def test_emojis(self):
-        self.assertTrue(generar_manifiesto.EMOJI.search("hola 🔭"))
-        self.assertTrue(generar_manifiesto.EMOJI.search("♈"))
-        self.assertIsNone(generar_manifiesto.EMOJI.search("añ ü 火马 العربية"))
+    def test_el_readme_apunta_al_manifiesto_y_este_nombra_cada_archivo_de_codigo_y_de_datos(self):
+        self.assertIn("manifiesto.tsv", (generar.RAIZ / "README.md").read_text(encoding="utf-8"))
+        with open(generar.RAIZ / "manifiesto.tsv", encoding="utf-8", newline="") as f:
+            filas = list(csv.DictReader(f, delimiter="\t"))
+        nombrados = {fila["archivo"] for fila in filas}
+        esperados = {p.relative_to(generar.RAIZ).as_posix()
+                     for patron in ("*.py", "datos/*.json", "php/src/*.php", "php/pruebas/*.php", "README.md", "CHANGELOG.md")
+                     for p in generar.RAIZ.glob(patron)}
+        self.assertEqual(sorted(esperados - nombrados), [], "faltan en manifiesto.tsv: corre .github/scripts/manifiesto.py")
+        self.assertEqual(sorted(n for n in nombrados if not (generar.RAIZ / n).exists()), [], "sobran en manifiesto.tsv")
+        self.assertTrue(all(fila["descripcion"].strip() for fila in filas), "una fila sin descripción")
 
 
 if __name__ == "__main__":
