@@ -59,7 +59,8 @@ public final class Chat {
         Sinonimos sinonimos = Sinonimos.paraLibro(libro, ruta);
         Conversador conversador = new Conversador(libro, sinonimos);
 
-        System.out.println("«" + libro.titulo() + "», " + libro.autor() + " — " + libro.pasajes().size() + " pasajes (" + libro.idioma() + ").");
+        System.out.println("«" + libro.titulo() + "», " + libro.autor() + " — " + libro.pasajes().size()
+                + " pasajes (" + libro.idioma() + ").");
         System.out.println("Escribe tu pregunta (o «salir»).");
 
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));

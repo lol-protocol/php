@@ -59,6 +59,7 @@ final class Conversador
         ?Ajustes $ajustes = null,
         ?Modernizador $modernizador = null,
         ?Parafrasea $parafrasea = null,
+        ?CachePreparacion $cache = null,
     ) {
         $this->idioma = Idioma::cargar($libro->idioma);
         $this->idiomaUltimaPregunta = $this->idioma;
@@ -67,6 +68,39 @@ final class Conversador
             ? Ventanas::partir($libro->pasajes, $this->ajustes->ventana, $this->ajustes->solape, $this->ajustes->corto)
             : $libro->pasajes;
 
+        $preparado = $this->prepararTerminos($cache);
+        $terminosTexto = $preparado['texto'];
+        $terminosIndice = $preparado['indice'];
+        $this->temas = $preparado['temas'];
+        $this->indice = new Indice($terminosIndice);
+        if ($this->ajustes->dosPasos) {
+            $this->indiceTexto = new Indice($terminosTexto);
+        }
+        // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
+        // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
+        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
+            ? new Parafrasea($this->idioma, $this->indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
+            : null);
+    }
+
+    /**
+     * Lo que más cuesta de armar en un libro largo (llevar a términos cada oración, y contar las palabras para los temas) y no
+     * cambia mientras no cambien el texto ni el código que lo normaliza: con $cache se guarda y la siguiente vez se lee.
+     *
+     * @return array{temas:list<string>, texto:list<list<string>>, indice:list<list<string>>}
+     */
+    private function prepararTerminos(?CachePreparacion $cache): array
+    {
+        $clave = $cache !== null && count($this->unidades) >= CachePreparacion::MIN_UNIDADES
+            ? $cache->clave($this->idioma, $this->ajustes, $this->unidades)
+            : null;
+        if ($cache !== null && $clave !== null) {
+            $guardado = $cache->leer($clave, count($this->unidades));
+            if ($guardado !== null) {
+                return $guardado;
+            }
+        }
+        $libro = $this->libro;
         $cuenta = [];
         $escritas = [];
         foreach ($libro->pasajes as $pasaje) {
@@ -89,15 +123,6 @@ final class Conversador
                 ? array_merge($t, $this->idioma->terminos((string) preg_replace('/^[^:：]*[:：]\s*/u', '', $unidad['capitulo'])))
                 : $t;
         }
-        $this->indice = new Indice($terminosIndice);
-        if ($this->ajustes->dosPasos) {
-            $this->indiceTexto = new Indice($terminosTexto);
-        }
-        // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
-        // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
-        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
-            ? new Parafrasea($this->idioma, $this->indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
-            : null);
 
         $pares = [];
         foreach ($cuenta as $t => $c) {
@@ -105,12 +130,17 @@ final class Conversador
         }
         usort($pares, static fn (array $a, array $b): int => ($b['veces'] <=> $a['veces'])
             ?: strcmp($a['termino'], $b['termino']));
-        $this->temas = array_map(static function (array $p) use ($escritas): string {
+        $temas = array_map(static function (array $p) use ($escritas): string {
             // Se muestra la forma escrita más usada (a igual uso, la primera por orden alfabético).
             $formas = $escritas[$p['termino']];
             uksort($formas, static fn (string $a, string $b): int => ($formas[$b] <=> $formas[$a]) ?: strcmp($a, $b));
             return (string) array_key_first($formas);
         }, array_slice($pares, 0, 5));
+        $preparado = ['temas' => $temas, 'texto' => $terminosTexto, 'indice' => $terminosIndice];
+        if ($cache !== null && $clave !== null) {
+            $cache->guardar($clave, $preparado);
+        }
+        return $preparado;
     }
 
     public function libro(): Libro

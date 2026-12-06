@@ -164,6 +164,14 @@ class RetiroTest extends TestCase
         $this->assertSame(303, $this->pedir('/r/582317/', 'POST', $this->pedidoValido($token), $sid, entorno: ['RETIRO_MAX_PENDIENTES' => '4'])[0], 'under the limit');
     }
 
+    /** A cap of 0 closes the page (every count is >= 0): the same meaning as 0 per hour, and no error. */
+    public function testAPendingCapOfZeroClosesThePage(): void
+    {
+        [$sid, $token] = $this->formulario('/r/582317/');
+
+        $this->assertSame(429, $this->pedir('/r/582317/', 'POST', $this->pedidoValido($token), $sid, entorno: ['RETIRO_MAX_PENDIENTES' => '0'])[0]);
+    }
+
     public function testTheDecoyFieldDiscardsTheBotWithoutSayingSo(): void
     {
         [, $form] = $this->pedir(self::PEDIR);

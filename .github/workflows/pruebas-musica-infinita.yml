@@ -98,7 +98,12 @@ jobs:
       - name: Instalar Playwright y Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.65.0
-          npx playwright install --with-deps chromium
+          # Hasta tres intentos de 5 minutos: el espejo de apt a veces no resuelve o se cuelga (fallo de red del runner).
+          for intento in 1 2 3; do
+            timeout 300 npx playwright install --with-deps chromium && break
+            [ "$intento" = 3 ] && exit 1
+            sleep 20
+          done
 
       - name: La aplicación en el navegador
         run: node pruebas/navegador.js
@@ -126,7 +131,12 @@ jobs:
       - name: Instalar Playwright y Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.65.0
-          npx playwright install --with-deps chromium
+          # Hasta tres intentos de 5 minutos: el espejo de apt a veces no resuelve o se cuelga (fallo de red del runner).
+          for intento in 1 2 3; do
+            timeout 300 npx playwright install --with-deps chromium && break
+            [ "$intento" = 3 ] && exit 1
+            sleep 20
+          done
 
       # Exporta 30 s de cada estilo con dos semillas y mide sonoridad (LUFS), pico y corriente continua.
       - name: Balance de la mezcla
@@ -152,7 +162,12 @@ jobs:
       - name: Instalar Playwright, axe-core y Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.65.0 axe-core@4.14.1
-          npx playwright install --with-deps chromium
+          # Hasta tres intentos de 5 minutos: el espejo de apt a veces no resuelve o se cuelga (fallo de red del runner).
+          for intento in 1 2 3; do
+            timeout 300 npx playwright install --with-deps chromium && break
+            [ "$intento" = 3 ] && exit 1
+            sleep 20
+          done
 
       # axe-core (WCAG 2.2 AA), el teclado, los destellos por segundo de cada visualización y «menos movimiento».
       - name: Accesibilidad y seguridad visual

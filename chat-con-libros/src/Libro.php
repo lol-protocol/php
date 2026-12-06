@@ -93,7 +93,8 @@ final class Libro
         $autor = match (true) {
             $autores === [] => $perfil->mensaje('sin-autor'),
             count($autores) === 1 => $autores[0],
-            count($autores) <= 3 => implode(', ', array_slice($autores, 0, -1)) . ' ' . $perfil->mensaje('y') . ' ' . $autores[count($autores) - 1],
+            count($autores) <= 3 => implode(', ', array_slice($autores, 0, -1))
+                . ' ' . $perfil->mensaje('y') . ' ' . $autores[count($autores) - 1],
             default => $perfil->mensaje('varios-autores'),
         };
         return new self($titulo, $autor, $pasajes, $obras, $codigo);
