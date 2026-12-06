@@ -1,3 +1,5 @@
+// Plantilla `calzado`: de los pies descalzos a las botas altas y las polainas (`tipo`, con `hebilla` opcional). Se
+// ancla al largo y al ancho del pie del cuerpo.
 import { suavizar, poligono, tubo, lerp, oscurecer } from '../util.js';
 import { piernaLado, lineaEnY } from '../cuerpo.js';
 import { parte, linea, sombraDe } from './comun.js';
@@ -37,11 +39,13 @@ export function calzado(M, p, k, ctx) {
         if (tipo === 'oxford') for (let i = 0; i < 3; i++) detalles.push(linea(`M${x - aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}L${x + aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}`, k.detalle ?? sombraDe(k.principal), 1.4, 0.8));
         if (tipo === 'tacones') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.005}L${x + aw * 0.5} ${suelaY - H * 0.005}`, k.ribete ?? oscurecer(k.principal, 0.3), 3, 0.9, { cap: 'butt' }));
         if (tipo === 'zapatos') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.026}Q${x} ${suelaY - H * 0.034} ${x + aw * 0.5} ${suelaY - H * 0.026}`, sombraDe(k.principal), 1.3, 0.7));
-        if (p.hebilla) detalles.push({ d: poligono([[x - 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.018], [x - 4, suelaY - H * 0.018]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 0.9 });
+        if (p.hebilla) detalles.push({ d: poligono([[x - 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.018], [x - 4,
+          suelaY - H * 0.018]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 0.9 });
         break;
       }
       case 'botas': case 'botas-altas': case 'polainas': case 'botines': {
-        const yTop = tipo === 'botines' ? y.tobillo - H * 0.034 : tipo === 'botas' ? lerp(y.rodilla, y.tobillo, 0.45) : tipo === 'polainas' ? lerp(y.rodilla, y.tobillo, 0.3) : y.rodilla + H * 0.01;
+        const yTop = tipo === 'botines' ? y.tobillo - H * 0.034 : tipo === 'botas' ? lerp(y.rodilla, y.tobillo, 0.45) : tipo === 'polainas' ? lerp(y.rodilla,
+          y.tobillo, 0.3) : y.rodilla + H * 0.01;
         const L = PL;
         const linePts = [], ws = [];
         for (let i = 0; i <= 4; i++) {
