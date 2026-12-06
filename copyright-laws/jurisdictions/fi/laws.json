@@ -19,9 +19,9 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-06",
     "sources": {
       "enforcement_body": {
         "url": "https://stm.fi/en/web/okm/copyright",

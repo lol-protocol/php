@@ -27,6 +27,22 @@ Una cita no se publica en un idioma hasta que su traducción y sus etiquetas ten
 - Un elemento de un idioma solo se puede revisar con el código de ese idioma: `spa-1` va con `spa`.
 - Quien mantiene el proyecto aplica las correcciones a los datos y cambia esas filas de `corregir` a `corregido`.
 
+## Revisor automático
+
+[`bin/revisar-auto.php`](bin/revisar-auto.php) deja en este mismo registro lo que una máquina puede comprobar, con el revisor `auto:revisar-auto` y la fecha, y la herramienta en la nota. No sustituye el juicio de una persona sobre el sentido ni sobre una traducción: comprueba lo mecánico.
+
+- **Alcance `cita`** (solo en citas `verificada`): `correcto` si al menos dos fuentes de **dominios distintos** traen un `extracto` (una ruta bajo `datos/` con el texto bajado por [`bin/bajar-fuente.php`](bin/bajar-fuente.php)) que contiene el texto exacto de la cita. Solo se ignoran los saltos de línea y los espacios repetidos: la puntuación y las tildes cuentan. Si no, `dudoso`, con lo que falló.
+- **Alcance `etiquetas`**: las etiquetas deben reconstruir el texto y coincidir, palabra por palabra y en su lugar, con las de un **segundo etiquetador independiente** (`datos/segundo-etiquetador.json`, con su `herramienta` y las `etiquetas` por id). Con el acuerdo mínimo (90 % por defecto, `--min-acuerdo=`) es `correcto`; con menos, `dudoso` y la nota nombra las palabras que difieren. Sin ese archivo no pone fila de etiquetas.
+- **Nunca levanta el bloqueo de una persona.** Si alguien dejó un elemento en `corregir` o `dudoso`, el revisor automático no escribe nada sobre él, y solo edita su propia fila (una por alcance y elemento). Un `dudoso` suyo bloquea como cualquier otro hasta que lo resuelva quien mantiene el proyecto, o hasta que el propio revisor, tras corregirse los datos, lo cambie a `correcto`.
+
+```bash
+php citas-pos/bin/revisar-auto.php              # muestra qué filas pondría o cambiaría
+php citas-pos/bin/revisar-auto.php --escribir   # las escribe en revisiones.csv
+php citas-pos/bin/revisar-auto.php --comprobar  # sale con 1 si hay filas por poner o cambiar
+```
+
+Hoy no hay ninguna cita verificada, así que no escribe nada.
+
 ## Cómo añadir una revisión
 
 1. Añade tus filas al final de `revisiones.csv`, en un PR o pasándoselas a quien mantiene el proyecto.

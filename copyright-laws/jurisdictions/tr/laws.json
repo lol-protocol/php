@@ -19,9 +19,9 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-06",
     "sources": {
       "digital_protection": {
         "url": "https://www.morogluarseven.com/insights/ma-gazette-en/ma-gazette-edition-113-11-march-2022/the-scope-of-crime-of-circumventing-technological-measures-regarding-intellectual-and-artistic-works-is-extended/",
@@ -32,6 +32,11 @@
         "url": "https://www.wipo.int/en/web/country-profiles/contact?code=TR",
         "confidence": "high",
         "checked": "2026-10-14"
+      },
+      "term_of_protection": {
+        "url": "https://teda.ktb.gov.tr/Eklenti/48019,law-on-intellectual-and-artistic-works-no5846.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-06"
       }
     },
     "changes": [
