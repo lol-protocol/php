@@ -664,6 +664,7 @@
   {
     "archivo": "saludo-ambas-manos",
     "opciones": {
+      "atuendo": "kushita-mujer",
       "semilla": 3,
       "sexo": "f",
       "edad": 34,
