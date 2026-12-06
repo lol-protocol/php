@@ -17,6 +17,8 @@ con huecos), [`SI-HAY-UNA-FUGA.md`](SI-HAY-UNA-FUGA.md) (qué hacer el día que 
 [`CONTRIBUTING.md`](CONTRIBUTING.md) (cómo abrir un PR a mano)
 y [`SECURITY.md`](SECURITY.md) (cómo avisar de una fuga de datos sin publicarla).
 
+[`manifiesto.tsv`](manifiesto.tsv) lista cada archivo versionado del repositorio, una fila por archivo (se abre en cualquier hoja de cálculo): qué hace, su lenguaje y la versión que lo corre, sus líneas, una señal de calidad para el código, y si tiene comentarios, datos escritos en duro o es generado. La columna `origen_que_hace` dice si la descripción la escribió una persona, salió de un README o del comentario de cabecera del archivo, o es una frase hecha. Lo mantiene `python3 .github/scripts/manifiesto-repositorio.py` (con `--comprobar` dice si está al día); no está en la CI de los PR, porque cualquier cambio de cualquier archivo lo dejaría viejo, así que se regenera de vez en cuando. Las carpetas de proyecto pueden tener además el suyo, con `.github/scripts/manifiesto.py`.
+
 | Proyecto | Qué es |
 |---|---|
 | [`defamatory-content-review/`](defamatory-content-review/) | Librería PHP — detección de insultos y ridiculización en nombres, y de insultos, amenazas y acusaciones contra personas en textos libres, para plataformas genealógicas. El proyecto principal del repositorio. |
