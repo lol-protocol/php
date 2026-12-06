@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 const { parseCSV, FORMAT_CATALOG_FILES, COUNTRIES_FILE, TYPE_BY_CATEGORY } = require('../app/document-formats.js');
 
@@ -98,7 +99,6 @@ test('api_reference.json: endpoints are well formed and its paper examples are r
 });
 
 test('api_reference.json: the examples taken from CSV rows are those rows (generate_api_examples.js)', () => {
-    const { execFileSync } = require('node:child_process');
     // Exits 1 with a message if a CSV changed and the file was not regenerated.
     assert.doesNotThrow(() => execFileSync(process.execPath, ['generate_api_examples.js', '--check'], { cwd: ROOT, stdio: 'pipe' }),
         'api_reference.json is out of date: run `node generate_api_examples.js`');
@@ -121,16 +121,20 @@ test('no file of the project is named in capitals only, except the usual convent
     assert.deepEqual(offenders, [], 'rename these (see the note on file names in README.md)');
 });
 
-test('the README table lists every CSV with its real number of rows', () => {
-    const readme = read('README.md');
-    const files = ['countries', 'formats', 'devices', 'specs'].flatMap(dir =>
-        fs.readdirSync(path.join(ROOT, dir)).filter(name => name.endsWith('.csv')).map(name => ({ name, dir })));
-
-    const listed = new Map([...readme.matchAll(/^\| `([\w.-]+\.csv)` \| (\d+) \|/gm)].map(m => [m[1], Number(m[2])]));
-    for (const { name, dir } of files) {
-        assert.ok(listed.has(name), `README.md has no row for ${dir}/${name}`);
-        const count = rows(`${dir}/${name}`).length;
-        assert.equal(listed.get(name), count, `README.md says ${name} has ${listed.get(name)} rows, it has ${count}`);
+test('manifiesto.tsv has a row, with its description, for every file of the module', () => {
+    const [header, ...lines] = read('manifiesto.tsv').split('\n').filter(line => line !== '');
+    const columns = header.split('\t');
+    const described = new Map(lines.map(line => {
+        const cells = line.split('\t');
+        return [cells[columns.indexOf('archivo')], cells[columns.indexOf('descripcion')]];
+    }));
+    const tracked = execFileSync('git', ['ls-files', '.'], { cwd: ROOT, encoding: 'utf8' }).split('\n')
+        .filter(file => file && file !== 'manifiesto.tsv');
+    for (const file of tracked) {
+        assert.ok(described.get(file), `manifiesto.tsv has no description for ${file}: run python3 .github/scripts/manifiesto.py document-formats`);
+    }
+    for (const file of described.keys()) {
+        assert.ok(tracked.includes(file), `manifiesto.tsv names ${file}, which is not in the folder`);
     }
 });
 
