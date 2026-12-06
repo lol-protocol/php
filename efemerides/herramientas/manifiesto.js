@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 /*
- * Mantiene manifiesto.tsv, la lista de cada archivo del módulo: qué hace, su lenguaje, cuántas líneas tiene, su calidad…
+ * @deprecated Desde diciembre de 2026: el repositorio tiene una herramienta común, `.github/scripts/manifiesto.py`
+ * (#815), que escribe el manifiesto.tsv de cualquier carpeta de proyecto con otras columnas. Este script escribía el
+ * formato anterior de efemerides/ (15 columnas) y ya no se usa ni se corre en la CI; **no lo corras: sobrescribiría
+ * el manifiesto.tsv actual con el formato viejo y fallaría al leerlo.** Se conserva como referencia, como pide el
+ * repo con el código sin uso.
+ *
+ * Mantenía manifiesto.tsv, la lista de cada archivo del módulo: qué hace, su lenguaje, cuántas líneas tiene, su calidad…
  *
  * Hay dos clases de columnas:
  *   - MEDIDAS (las calcula este script y no se editan a mano): lenguaje, loc, loc_codigo, lineas_comentario, tiene_comentarios.

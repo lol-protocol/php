@@ -250,13 +250,48 @@
     return r;
   }
 
-  /** El signo de una longitud tropical, o sideral (Lahiri) si se pide: {signo, indice, grado}. */
+  /**
+   * El signo de una longitud tropical, o sideral (Lahiri) si se pide: {signo, indice, grado}. Con el zodiaco sideral
+   * hace falta `jdUT`: la ayanamsa crece unos 50″ al año y sin la fecha el resultado sería un signo equivocado.
+   */
   function signoDeLongitud(longitud, sistema, jdUT) {
     var s = sistema === undefined ? 'tropical' : sistema;
     comprobarSistema(s);
+    if (typeof longitud !== 'number' || !isFinite(longitud)) throw new TypeError('longitud debe ser un número');
+    if (s === 'sideral' && (typeof jdUT !== 'number' || !isFinite(jdUT))) {
+      throw new TypeError('con el zodiaco sideral hace falta jdUT, el día juliano: la ayanamsa cambia con los años');
+    }
     var l = normalizar(longitud - (s === 'sideral' ? ayanamsa(jdUT) : 0));
     var indice = Math.min(11, Math.floor(l / 30));
     return { signo: SIGNOS[indice], indice: indice, grado: l - indice * 30 };
+  }
+
+  /**
+   * La incertidumbre declarada, en grados, de la longitud de un cuerpo en un día juliano: el error máximo medido contra
+   * JPL Horizons en ese tramo de años, con holgura (ver «incertidumbre_grados» en datos/modelo.json).
+   */
+  function incertidumbre(cuerpo, jd) {
+    var tabla = MODELO.incertidumbre_grados;
+    var lista = tabla.por_cuerpo[cuerpo];
+    if (!lista) throw new RangeError("cuerpo desconocido: '" + cuerpo + "'");
+    var anio = anioDecimal(jd);
+    var lim = tabla.tramos_hasta_anio;
+    return lista[anio < lim[0] ? 0 : anio < lim[1] ? 1 : anio < lim[2] ? 2 : 3];
+  }
+
+  /**
+   * Qué tan cerca está una longitud (ya en el zodiaco que se use) del límite de su signo: los grados que le faltan
+   * al límite más cercano y el signo que hay al otro lado.
+   */
+  function margenDeSigno(longitud) {
+    var l = normalizar(longitud);
+    var indice = Math.min(11, Math.floor(l / 30));
+    var grado = l - indice * 30;
+    var cercaDelInicio = grado < 15;
+    return {
+      margen: cercaDelInicio ? grado : 30 - grado,
+      vecino: SIGNOS[cercaDelInicio ? (indice + 11) % 12 : (indice + 1) % 12]
+    };
   }
 
   /** La fase de la Luna a partir de las longitudes del Sol y de la Luna. */
@@ -269,7 +304,12 @@
     };
   }
 
-  /** Todo para un instante (día juliano en UT): longitud, signo y grado de cada cuerpo, y la fase de la Luna. */
+  /**
+   * Todo para un instante (día juliano en UT): longitud, signo y grado de cada cuerpo, y la fase de la Luna. Cada
+   * cuerpo trae además qué tan cerca está del límite de su signo (`margen_grados`, y el `signo_vecino` al otro lado)
+   * y `dudoso`: verdadero si ese margen es menor que la incertidumbre del cálculo, o sea, si el signo real podría ser
+   * el vecino.
+   */
   function posiciones(jdUT, sistema) {
     var s = sistema === undefined ? 'tropical' : sistema;
     comprobarSistema(s);
@@ -277,16 +317,75 @@
     var cuerpos = {};
     CUERPOS.forEach(function (c) {
       var g = signoDeLongitud(lon[c], s, jdUT);
-      cuerpos[c] = { longitud: normalizar(lon[c] - (s === 'sideral' ? ayanamsa(jdUT) : 0)), signo: g.signo, grado: g.grado };
+      var mostrada = normalizar(lon[c] - (s === 'sideral' ? ayanamsa(jdUT) : 0));
+      var m = margenDeSigno(mostrada);
+      var inc = incertidumbre(c, jdUT);
+      cuerpos[c] = {
+        longitud: mostrada, signo: g.signo, grado: g.grado,
+        margen_grados: m.margen, signo_vecino: m.vecino, incertidumbre_grados: inc, dudoso: m.margen < inc
+      };
     });
     return { jd: jdUT, sistema: s, cuerpos: cuerpos, luna: faseLunar(lon.sol, lon.luna) };
+  }
+
+  /**
+   * Los signos por los que pasa cada cuerpo entre dos instantes, en orden de aparición, mirando cada hora. No basta
+   * comparar el principio con el final: un planeta que cruza el límite de un signo y retrocede el mismo día
+   * (movimiento retrógrado en la cúspide) empieza y termina en el mismo signo, pero estuvo en el otro.
+   */
+  function signosDelDia(jdInicio, sistema) {
+    var signos = {};
+    CUERPOS.forEach(function (c) { signos[c] = []; });
+    for (var h = 0; h <= 24; h++) {
+      var jd = h === 24 ? jdInicio + 1 - 1e-9 : jdInicio + h / 24;
+      var lon = longitudes(jd);
+      CUERPOS.forEach(function (c) {
+        var s = signoDeLongitud(lon[c], sistema, jd).signo;
+        if (signos[c].indexOf(s) === -1) signos[c].push(s);
+      });
+    }
+    return signos;
+  }
+
+  /** ¿Es una fecha anterior al 25 de marzo? (El año de «estilo antiguo» empezaba ese día.) */
+  function antesDel25DeMarzo(mes, dia) {
+    return mes < 3 || (mes === 3 && dia < 25);
+  }
+
+  /**
+   * El año moderno de una fecha escrita en «estilo antiguo», con el año empezando el 25 de marzo (Inglaterra y sus
+   * colonias hasta 1751, Escocia hasta 1599, y otros lugares con otras fechas): el 1 de febrero de «1731» es, para el
+   * calendario de hoy, el 1 de febrero de 1732. Del 25 de marzo al 31 de diciembre, el año es el mismo.
+   */
+  function anioDeEstiloAntiguo(anio, mes, dia) {
+    comprobarEntero(anio, 'anio');
+    comprobarEntero(mes, 'mes');
+    comprobarEntero(dia, 'dia');
+    return antesDel25DeMarzo(mes, dia) ? anio + 1 : anio;
+  }
+
+  /**
+   * La doble fecha con que se anotaban los días de enero al 24 de marzo (1731/32), o null si la fecha no la lleva. Solo
+   * tiene sentido para fechas del calendario juliano escritas en un lugar donde el año empezaba el 25 de marzo.
+   */
+  function dobleFecha(anio, mes, dia) {
+    comprobarEntero(anio, 'anio');
+    comprobarEntero(mes, 'mes');
+    comprobarEntero(dia, 'dia');
+    if (!antesDel25DeMarzo(mes, dia)) return null;
+    var siguiente = anio + 1;
+    return anio + '/' + (siguiente % 100 === 0 ? siguiente : ('0' + (((siguiente % 100) + 100) % 100)).slice(-2));
   }
 
   /**
    * Las posiciones de una fecha. Con `hora` (0 a 24, hora local) y `zona` (horas de diferencia con UT: -5 para
    * Colombia), son las de ese instante. Sin hora, lo único honesto es el día entero: la Luna recorre unos 13°
    * al día y puede cambiar de signo, así que se devuelve la posición al mediodía local y los signos posibles
-   * (`signos`, uno solo si no cambia ese día). `zona` es 0 si no se da.
+   * (`signos`, uno solo si no cambia ese día; se miran cada hora). `zona` es 0 si no se da.
+   *
+   * `anioDesdeMarzo: true` dice que el año de la fecha se escribió con el año empezando el 25 de marzo («estilo
+   * antiguo»): de enero al 24 de marzo se calcula para el año siguiente. Solo vale con el calendario juliano. La
+   * fecha con que se calculó queda en `fecha_calculada`.
    */
   function posicionesDeUnaFecha(anio, mes, dia, calendario, opciones) {
     var o = opciones || {};
@@ -296,7 +395,14 @@
     if (typeof zona !== 'number' || !isFinite(zona) || zona < -14 || zona > 14) {
       throw new RangeError('zona debe estar entre -14 y 14 horas');
     }
-    var jd0 = validarFecha(anio, mes, dia, calendario) - zona / 24;
+    var anioCalculo = anio;
+    if (o.anioDesdeMarzo) {
+      comprobarCalendario(calendario);
+      if (calendario !== 'juliano') throw new RangeError("anioDesdeMarzo solo vale con el calendario 'juliano'");
+      anioCalculo = anioDeEstiloAntiguo(anio, mes, dia);
+    }
+    var jd0 = validarFecha(anioCalculo, mes, dia, calendario) - zona / 24;
+    var fechaCalculada = { anio: anioCalculo, mes: mes, dia: dia, calendario: calendario };
     if (o.hora !== undefined && o.hora !== null) {
       if (typeof o.hora !== 'number' || !isFinite(o.hora) || o.hora < 0 || o.hora >= 24) {
         throw new RangeError('hora debe estar entre 0 (incluida) y 24');
@@ -305,18 +411,13 @@
       uno.preciso = true;
       uno.signos = {};
       CUERPOS.forEach(function (c) { uno.signos[c] = [uno.cuerpos[c].signo]; });
+      uno.fecha_calculada = fechaCalculada;
       return uno;
     }
     var mediodia = posiciones(jd0 + 0.5, sistema);
-    var inicio = posiciones(jd0, sistema);
-    var fin = posiciones(jd0 + 1 - 1e-9, sistema);
     mediodia.preciso = false;
-    mediodia.signos = {};
-    CUERPOS.forEach(function (c) {
-      var s = [inicio.cuerpos[c].signo];
-      if (fin.cuerpos[c].signo !== s[0]) s.push(fin.cuerpos[c].signo);
-      mediodia.signos[c] = s;
-    });
+    mediodia.signos = signosDelDia(jd0, sistema);
+    mediodia.fecha_calculada = fechaCalculada;
     return mediodia;
   }
 
@@ -341,6 +442,10 @@
     ayanamsa: ayanamsa,
     longitudes: longitudes,
     signoDeLongitud: signoDeLongitud,
+    incertidumbre: incertidumbre,
+    margenDeSigno: margenDeSigno,
+    anioDeEstiloAntiguo: anioDeEstiloAntiguo,
+    dobleFecha: dobleFecha,
     faseLunar: faseLunar,
     posiciones: posiciones,
     posicionesDeUnaFecha: posicionesDeUnaFecha
