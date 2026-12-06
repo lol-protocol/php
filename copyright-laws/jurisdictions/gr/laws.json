@@ -19,14 +19,19 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-06",
     "sources": {
       "enforcement_body": {
         "url": "https://opi.gr/en/hco/about-o-p-i/",
         "confidence": "high",
         "checked": "2026-10-14"
+      },
+      "term_of_protection": {
+        "url": "https://www.wipo.int/wipolex/fr/text/127654",
+        "confidence": "medium",
+        "checked": "2026-12-06"
       }
     },
     "changes": [

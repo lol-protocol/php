@@ -19,14 +19,19 @@
     "notes": "",
     "pending_change": "Deepfake likeness bill L 49 introduced 8 Oct 2026; intended to take effect 1 Jan 2027",
     "pending_date": "2027-01-01",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-06",
     "sources": {
       "enforcement_body": {
         "url": "https://digitalpolicyalert.org/event/37845-ministry-of-culture-closes-consultation-on-bill-amending-copyright-act-introducing-performance-protection-and-protection-against-digitally-generated-imitations-20250654dk",
         "confidence": "high",
         "checked": "2026-10-14"
+      },
+      "term_of_protection": {
+        "url": "https://www.en.aub.aau.dk/students/copyright/the-70-year-rule",
+        "confidence": "medium",
+        "checked": "2026-12-06"
       }
     },
     "changes": [
