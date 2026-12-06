@@ -46,7 +46,9 @@ final class ChatTopics
             $this->everyday[mb_strtolower($word)] = true;
         }
         $this->targeting = $config['targeted'] ?? [];
-        $patterns = $config['patterns'] ?? [];
+        // Un patrón con `'enabled' => false` está escrito pero a la espera de revisión nativa: se lista en la planilla
+        // (bin/review-sheets.php) y no se aplica; se activa quitándole esa clave.
+        $patterns = array_values(array_filter($config['patterns'] ?? [], static fn(array $pattern): bool => ($pattern['enabled'] ?? true) !== false));
         $this->patterns = $this->collapseRepeats
             ? array_map(fn(array $pattern): array => ['pattern' => RepeatedLetters::tolerant($pattern['pattern'])] + $pattern, $patterns)
             : $patterns;

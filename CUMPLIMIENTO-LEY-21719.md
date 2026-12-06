@@ -6,8 +6,9 @@
 > **no consultar a un abogado** (26 de octubre de 2026), así que este documento
 > existe para que decida con la lista delante y sepa qué comprobar ella misma.
 >
-> Preparado el **31 de octubre de 2026** y puesto al día el **30 de noviembre de 2026**. La
-> ley rige desde el **1 de diciembre de 2026**: falta **1 día**.
+> Preparado el **31 de octubre de 2026** y puesto al día el **4 de diciembre de 2026**. Según las
+> fuentes del repositorio, la ley rige desde el **1 de diciembre de 2026**: ya pasó esa fecha (la vigencia sigue
+> sin cotejarse con el texto oficial: §7, pregunta 1).
 
 ## Cómo leerlo
 

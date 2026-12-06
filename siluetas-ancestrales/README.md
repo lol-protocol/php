@@ -30,7 +30,11 @@ node bin/generar.js --nueva --estilo festivo --semilla 12 -o nueva.svg     # rop
 node bin/generar.js --listar etnias          # también: atuendos, regiones, prendas, tintes, fuentes, resumen
 node bin/generar.js --semilla 7 --compacto -o liviana.svg     # SVG un 8 % más liviano (coordenadas con 1 decimal)
 node bin/generar.js --ayuda
+node bin/exportar.js huaso.svg huaso.png --ancho 1200       # PNG (fondo transparente) con Chromium sin interfaz
+node bin/exportar.js huaso.svg huaso.pdf --fondo '#efe9dd'   # PDF de una página, del tamaño de la figura
 ```
+
+`bin/exportar.js` convierte cualquier SVG de la biblioteca (una persona o un árbol de ascendencia) a PNG o PDF sin dependencias de npm: busca el navegador en la variable `CHROMIUM`, en `/opt/pw-browsers` o en el `PATH` (`chromium`, `google-chrome`). `--ancho` (50 a 8000 px, 900 por defecto) fija el ancho del PNG; el alto sale del `viewBox`.
 
 La **galería** (`galeria.html`) se abre directo desde el disco: elige región y atuendo, edad, complexión, postura, piel, nivel de detalle y fondo, genera ropa nueva y descarga el SVG. Usa `dist/siluetas-ancestrales.js`, el mismo código empaquetado en un solo archivo. Tiene enlace para saltar a la figura, etiquetas en todos los campos, tema claro y oscuro con contraste de al menos 4,5 a 1 (una prueba lo comprueba) y anuncia la descripción de cada persona.
 
@@ -96,7 +100,7 @@ Todo sale de `src/index.js` (y, empaquetado, de `window.SiluetasAncestrales` en 
 | `vestir` | lista de ids de prenda o `{ ranura: id }`: viste prenda por prenda (ver «Vestir prenda por prenda») |
 | `vista` | `'frente'` (por defecto) o `'espalda'` (ver «Vista de espalda») |
 | `contorno` | `'ninguno'` (por defecto: sin bordes) o `'suave'` (un borde fino y tenue, por si se prefiere) |
-| `saludo` | `derecha` (por defecto), `izquierda` o `ninguno`: la mano levantada es la de la persona; de frente, la derecha queda a la izquierda de quien mira |
+| `saludo` | `derecha` (por defecto), `izquierda`, `ambas` (las dos manos en alto) o `ninguno`: la mano levantada es la de la persona; de frente, la derecha queda a la izquierda de quien mira |
 | `sexo` (`f`/`m`), `edad` (2–100), `corpulencia` (`delgada`, `media`, `robusta`, `corpulenta` o un número), `altura` (cm), `postura` (`firme`, `relajada`, `abierta`) | cuerpo; los niños tienen otras proporciones |
 | `piel`, `cabello` | id del catálogo o `#rrggbb` |
 | `barba`, `peinado`, `tocado`, `calzado` | ids para forzarlos |

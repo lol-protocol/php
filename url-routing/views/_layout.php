@@ -71,8 +71,12 @@ foreach ($jsonLd as $objeto): ?>
         }
         * { box-sizing: border-box; }
         body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        /* Un enlace dentro de un texto no se distingue solo por el color (WCAG 1.4.1): va subrayado. Los de la barra no. */
+        a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
+        a:hover { text-decoration-thickness: 2px; }
+        header a, .marca, nav.acciones a { text-decoration: none; }
+        header a:hover, nav.acciones a:hover { text-decoration: underline; }
+        .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
         header { border-bottom: 1px solid var(--line); background: var(--soft); }
         .barra { max-width: 60rem; margin: 0 auto; padding: .75rem 1rem; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
         .marca { font-weight: 700; color: var(--fg); }

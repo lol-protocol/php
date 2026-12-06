@@ -203,6 +203,15 @@ límites de uso, y el modo con IA gasta el saldo de tu clave. Por eso, la API (`
 Si necesitas abrirla desde otra máquina, ponle delante un proxy con autenticación: no la expongas
 tal cual.
 
+**Libros largos y velocidad.** El servidor de PHP arranca un proceso por pedido, así que sin ayuda cada pregunta volvía a
+normalizar todo el libro (en uno de unos 2.500 pasajes, 0,6 s de los que 0,5 s eran eso). `src/CachePreparacion.php` guarda
+en la carpeta temporal del sistema (`chat-con-libros-<resumen de la ruta>/`, con permisos `0700`) los términos de los libros de
+500 unidades o más, como JSON y nunca como objetos serializados: la pregunta baja a 0,1 s. La copia se identifica por un
+resumen del texto, de los ajustes y del código y los datos que lo normalizan, así que cambiar el libro, un perfil de idioma o la
+tabla de plegado la deja sin uso; si la carpeta no es tuya, si otras cuentas pueden escribir en ella o si la copia está dañada,
+se ignora y todo se calcula como siempre. Guarda 16 copias como máximo. Se borra sin miedo (`rm -r /tmp/chat-con-libros-*`), y
+la terminal no la usa.
+
 ## Modo con IA (opcional)
 
 El SDK de Anthropic no es una dependencia del proyecto: se instala solo si quieres este modo.
@@ -381,7 +390,13 @@ editores los dibujan, y `mmdc` (mermaid-cli) los convierte a SVG o PNG.
 ```bash
 php pruebas/ejecutar.php              # el núcleo, los 9 idiomas, los libros largos y su paráfrasis, Gutenberg, los EPUB, las colecciones, la API web y el modo con IA (con un cliente falso)
 php bin/vectores.php --comprobar      # que pruebas/vectores*.tsv estén al día
+php bin/manifiesto.php --comprobar    # que manifiesto.tsv esté al día
 ```
+
+`pruebas/ejecutar.php` solo trae los ayudantes y carga, en orden, los temas de `pruebas/secciones/*.php` (comparten sus
+variables, porque se cargan con `require`). En Java, `EjecutarPruebas` reparte lo mismo en `PruebasNucleo`, `PruebasBusqueda`,
+`PruebasIdiomas` y `PruebasTerminal`; cada sección corre dentro de un `try`, así que una excepción cuenta como una FALLA con
+su mensaje y el resto sigue. `PruebasTerminal` corre `Chat` en otro proceso de Java, porque termina con `System.exit`.
 
 No necesitan el SDK ni red. Cuatro archivos guardan lo que PHP y Java tienen que dar igual, y los genera
 `bin/vectores.php` (si cambias las palabras vacías, la raíz, los sinónimos, los perfiles o el índice,
@@ -439,23 +454,36 @@ El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vec
 - **Una variable pegada a un carácter no ASCII se escribe `{$variable}`** (`"«{$titulo}»"`, no `"«$titulo»"`: PHP lee la
   segunda como una variable llamada `titulo»`). Una prueba revisa todo el código.
 
-## Estructura
+## Manifiesto
 
-```text
-src/          núcleo en PHP: Idioma, Plegado, Normaliza, Equivalencias, Sinonimos, Libro, Lineas, Epub, Biblioteca, Terminal, Ventanas, Ajustes,
-              Modernizador, Parafrasea, Gutenberg, Indice, Conversador, Dialogo, Api, Generador (interfaz), GeneradorClaude (modo con IA)
-              y GeneradorError
-bin/          chat.php (la conversación en la terminal), vectores.php (genera los vectores*.tsv), probar-ia.php
-              (una pregunta de prueba contra la API real) y preparar-gutenberg.php (pasa un libro de Project Gutenberg a este formato)
-web/          la página (index.html, estilo.css, app.js) y api.php, la entrada de src/Api.php
-composer.json  solo declara lo opcional (el SDK de Anthropic para el modo con IA; zip y dom para EPUB)
-datos/        idiomas/ (un perfil por idioma), plegado.tsv, equivalencias.tsv (términos comunes entre idiomas),
-              y sinonimos/ (por idioma)
-java/src/     port a Java de la búsqueda (con Idioma y Plegado), con Chat.java para la terminal
-java/pruebas/ pruebas del port a Java
-pruebas/      pruebas en PHP, consultas.txt, vectores*.tsv, evaluacion*.tsv (por idioma y cruzada), frases-idiomas.tsv y modernizar-ejemplo.json
-ejemplos/     muestra.txt (un cuento inventado para probar), el mismo en otros ocho idiomas (muestra-<código>.txt),
-              y Obra de Elena Varela/ (una colección de dos cuentos inventados)
-_Garbage/     quijote/: el Quijote como caso real de libro largo (script, sinónimos, tabla de modernización, preguntas)
-docs/         diagramas de arquitectura en Mermaid (.mmd)
-```
+`manifiesto.tsv` es el inventario de todo lo que hay en esta carpeta (antes, la sección «Estructura» de este README):
+un renglón por archivo y uno por carpeta, con lo que hace, su lenguaje y versión mínima, sus líneas, su calidad y
+unas banderas. Ábrelo en una hoja de cálculo, o con `column -s$'\t' -t manifiesto.tsv`. No se edita a mano salvo la
+columna `descripcion`: lo demás lo escribe `php bin/manifiesto.php`, y `php bin/manifiesto.php --comprobar` (que corre la CI)
+falla si no coincide con los archivos o si una fila queda «(sin descripción)». Un archivo nuevo entra con la primera frase de
+su comentario de cabecera; retócala. El manifiesto no se lista a sí mismo.
+
+| Columna | Qué es |
+|---|---|
+| `ruta`, `nombre`, `tipo` | dónde está, cómo se llama y qué es: `codigo`, `prueba`, `dato`, `documento`, `diagrama`, `web`, `ejemplo`, `configuracion`, `archivo` (lo de `_Garbage/`) o `carpeta` |
+| `emoji` | de un vistazo: 🐘 PHP, ☕ Java, 🛠️ script de `bin/`, 🧪 prueba, 🗂️ dato, 📖 ejemplo, 🧭 diagrama, 🌐 web, 📝 documento, ⚙️ configuración, 🚧 `_Garbage/`, 📁 carpeta |
+| `descripcion` | qué hace (la única columna que se escribe a mano) |
+| `lenguaje`, `version_minima` | PHP, Java, JavaScript, TSV…; en PHP, la mayor entre 8.1 (lo que pide `composer.json` y prueban la CI en 8.1, 8.3 y 8.4) y la que piden sus rasgos (`match`, `readonly`, enums…); en Java, la que piden sus rasgos (`record`, `instanceof` con variable…: en conjunto, 16; `javac --release 16` compila todo y `--release 15`, no); en JavaScript, ES2015 o ES2020. Es una detección por patrones, no un compilador |
+| `lineas`, `loc`, `comentarios`, `bytes` | líneas totales; líneas de código (sin vacías ni comentarios); líneas de comentario; tamaño. En una carpeta, la suma de lo que contiene |
+| `calidad`, `puntaje` | letra y nota de 0 a 100 (A ≥ 90, B ≥ 75, C ≥ 60, D); ver abajo. En una carpeta, el promedio de su código |
+| `tiene_comentarios` | 💬 si el código trae comentarios |
+| `datos_en_duro` | 🗃️ si el código lleva 8 o más líneas de tabla escrita en el propio código (pares `'clave' => …`, listas de textos) |
+| `deprecated` | ⚠️ si algo está marcado `@deprecated` (regla del repo: lo sin uso se marca, no se borra) |
+| `usa_red`, `lee_archivos` | 🔌 si pide algo por la red (`fetch`, `curl`…); 📂 si lee archivos |
+| `probado` | 🧪 si el nombre de la clase sale en las pruebas de PHP o de Java; 🚫 si no (solo para `src/` y `java/src/`) |
+| `contiene_emoji` | 😀 si el texto del archivo lleva emoji |
+| `pendientes`, `linea_mas_larga` | cuántos `TODO`, `FIXME`, `XXX` o `HACK` hay (📌 si hay); la línea más larga, en caracteres |
+| `marcas` | las banderas de arriba juntas, y 🏆 si la calidad es A o 🩹 si es D |
+
+La nota del **código** (PHP, Java y JavaScript) suma: comentario de cabecera o de clase, 20; `declare(strict_types=1)` en PHP,
+clase `final`, `record` o interfaz en Java, y ni un `var` en JavaScript, 15; sin pendientes, 10; ninguna línea de más de 140
+caracteres, 15 (hasta 200, 7); hasta 400 líneas de código, 20 (hasta 600, 10); y que las pruebas la nombren, 20
+(los archivos sin pruebas posibles, como `bin/` y `web/`, lo reciben). Para el **resto** parte de 100 y resta 25 por cada falta de
+forma: no termina en salto de línea, trae retornos de carro (`\r`), empieza con BOM o no es UTF-8 válido, más 50 si un `.json` no
+se puede leer o un `.mmd` no empieza con un tipo de diagrama de Mermaid. La nota mide forma, no si el código es correcto: de eso
+se encargan las pruebas.

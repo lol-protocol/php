@@ -295,6 +295,8 @@ class PersonaCliTest extends TestCase
         $this->correr('entrega', (string)self::ELLA);
 
         $this->assertStringContainsString('Se terminaron 2 entregas vigentes', $this->correr('entrega', (string)self::ELLA, '--revocar')[1]);
+        $this->correr('entrega', (string)self::ELLA);
+        $this->assertStringContainsString('Se terminó 1 entrega vigente de la persona', $this->correr('entrega', (string)self::ELLA, '--revocar')[1], 'singular: «terminó 1 entrega», no «terminaron 1 entrega»');
         $this->assertStringContainsString('no tenía entregas vigentes', $this->correr('entrega', (string)self::ELLA, '--revocar')[1]);
         [$codigo, $salida, $error] = $this->correr('entrega', '6128479777');
         $this->assertSame([1, ''], [$codigo, $salida]);
@@ -302,7 +304,7 @@ class PersonaCliTest extends TestCase
         foreach ([['entrega'], ['entrega', (string)self::ELLA, '--confirmar'], ['entrega', (string)self::ELLA, '--dias=2', '--revocar'], ['acceso', (string)self::ELLA, '--revocar'], ['entrega', (string)self::ELLA, '--dias=x']] as $args) {
             $this->assertSame(2, $this->correr(...$args)[0], implode(' ', $args));
         }
-        $this->assertSame(2, (int)$this->db->fetchValue('SELECT COUNT(*) FROM entregas_persona'), 'only the two of before; the rest changed nothing');
+        $this->assertSame(3, (int)$this->db->fetchValue('SELECT COUNT(*) FROM entregas_persona'), 'only the three of before; the rest changed nothing');
     }
 
     public function testResumenPrintsTheDraftAloneOnStdoutAndTheAdviceOnStderr(): void
