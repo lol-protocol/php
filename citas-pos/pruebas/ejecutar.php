@@ -1028,6 +1028,38 @@ $pruebas['revisar-auto: rechaza argumentos desconocidos y un acuerdo mínimo fue
     rechaza(correr(RAIZ . '/bin/revisar-auto.php', ['--min-acuerdo=101']), 'inválido');
 };
 
+$pruebas['revisar-auto: un «correcto» que ya no se puede comprobar pasa a «dudoso» y deja de aprobar (sin segundo etiquetador)'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    $segundo = segundoEtiquetador(['spa-t1' => ETIQUETAS_DE_PRUEBA]);
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . $segundo]), '2 fila(s)');
+    verdadero(isset(aprobadas($dir . '/revisiones.csv')['spa|etiquetas|spa-t1']), 'antes tenía que aprobar');
+    rechaza(correr($dir . '/bin/revisar-auto.php', ['--comprobar', '--segundo=/no/existe.json']), 'OBSOLETA');
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=/no/existe.json']), '1 fila(s)');
+    verdadero(!isset(aprobadas($dir . '/revisiones.csv')['spa|etiquetas|spa-t1']), 'ya no tenía que aprobar');
+    verdadero(isset(aprobadas($dir . '/revisiones.csv')['spa|cita|spa-t1']), 'la cita sigue comprobable');
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--comprobar', '--segundo=/no/existe.json']), 'no tiene nada que poner');
+    pasa(correr($dir . '/bin/comprobar-revisiones.php'), 'Registro correcto');
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . $segundo]), 'CAMBIAR'); // vuelve el segundo etiquetador: se recupera
+    verdadero(isset(aprobadas($dir . '/revisiones.csv')['spa|etiquetas|spa-t1']), 'recuperada');
+};
+
+$pruebas['revisar-auto: si la cita deja de estar verificada, su «correcto» pasa a «dudoso»'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), '1 fila(s)');
+    escribirJson($dir . '/datos/citas.json', ['citas' => [citaConExtractos(['estado' => 'sin-verificar'])]]);
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'OBSOLETA');
+    verdadero(!isset(aprobadas($dir . '/revisiones.csv')['spa|cita|spa-t1']), 'ya no tenía que aprobar');
+};
+
+$pruebas['revisar-auto: una ficha con fuentes mal formadas no rompe el script, da «dudoso»'] = function (): void {
+    foreach ([['fuentes' => 'x'], ['fuentes' => ['x', ['nombre' => 'sin url']]]] as $cambios) {
+        $dir = proyectoConCitas([citaConExtractos($cambios)], EXTRACTOS_BUENOS);
+        $r = correr($dir . '/bin/revisar-auto.php');
+        pasa($r, 'dudoso');
+        verdadero(!preg_match('/Warning|Notice|Deprecated|Fatal/', $r[1]), 'avisos de PHP: ' . $r[1]);
+    }
+};
+
 $pruebas['fuentes: leerCabeceras toma la última respuesta y pasa los nombres a minúsculas'] = function (): void {
     require_once RAIZ . '/bin/lib/fuentes.php';
     igual([200, ['retry-after' => '5']], leerCabeceras(['HTTP/1.1 301 Moved', 'Location: x', 'HTTP/1.1 200 OK', 'Retry-After: 5']));

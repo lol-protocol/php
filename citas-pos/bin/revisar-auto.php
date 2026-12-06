@@ -47,15 +47,19 @@ function revisarCita(array $c): array
 {
     $dominios = [];
     $fallos = [];
-    foreach ($c['fuentes'] as $i => $f) {
+    foreach (is_array($c['fuentes'] ?? null) ? $c['fuentes'] : [] as $i => $f) {
         $k = $i + 1;
+        if (!is_array($f) || !is_string($f['url'] ?? null)) {
+            $fallos[] = "la fuente $k no tiene el formato de una fuente";
+            continue;
+        }
         $extracto = is_string($f['extracto'] ?? null) ? leerExtracto($f['extracto']) : null;
         if ($extracto === null) {
             $fallos[] = "la fuente $k no tiene un extracto guardado que se pueda leer";
         } elseif (!contieneTexto($extracto, (string) $c['texto'])) {
             $fallos[] = "el extracto de la fuente $k no contiene el texto exacto";
         } else {
-            $dominios[dominioPrincipal((string) $f['url'])] = true;
+            $dominios[dominioPrincipal($f['url'])] = true;
         }
     }
     if (count($dominios) >= 2) {
@@ -158,6 +162,7 @@ function main(array $argv): int
     }
 
     $pendientes = 0;
+    $vigentes = []; // los elementos que el revisor automático sabe comprobar hoy (o que una persona dejó abiertos)
     foreach ($citas as $c) {
         if (($c['estado'] ?? null) !== 'verificada' || !textoNoVacio($c['texto'] ?? null)) {
             continue;
@@ -172,6 +177,7 @@ function main(array $argv): int
                 echo "SIN COMPARAR  {$c['id']} ($alcance): falta el segundo etiquetador.\n";
                 continue;
             }
+            $vigentes[$clave] = true;
             if (isset($bloqueadasPorPersona[$clave])) {
                 echo "BLOQUEADA     {$c['id']} ($alcance): {$bloqueadasPorPersona[$clave]} la dejó abierta; el revisor automático no la toca.\n";
                 continue;
@@ -194,6 +200,16 @@ function main(array $argv): int
             } else {
                 $filas[$donde] = $nueva;
             }
+        }
+    }
+
+    // Un «correcto» suyo que ya no se puede volver a comprobar (la cita dejó de estar verificada, perdió el texto o las
+    // etiquetas, o falta el segundo etiquetador) no se queda aprobando: pasa a «dudoso» hasta que se vuelva a revisar.
+    foreach ($filas as $i => $f) {
+        if (count($f) === 7 && $f[4] === REVISOR_AUTO && in_array($f[3], VEREDICTOS_QUE_APRUEBAN, true) && !isset($vigentes["{$f[0]}|{$f[1]}|{$f[2]}"])) {
+            $pendientes++;
+            echo "OBSOLETA      {$f[2]} ({$f[1]}): el «correcto» automático ya no se puede comprobar; pasa a dudoso.\n";
+            $filas[$i] = [$f[0], $f[1], $f[2], 'dudoso', REVISOR_AUTO, $hoy, 'El revisor automático ya no puede comprobarlo: la cita ya no está verificada, no tiene texto o etiquetas, o falta el segundo etiquetador. Hay que volver a revisarla.'];
         }
     }
 

@@ -12,7 +12,7 @@ Apoyo de marketing para el etiquetador POS **Contrastocolor** (el proyecto de et
 | Canal | El sitio de Contrastocolor y el correo. Sin redes sociales ni impreso por ahora |
 | Tono | Cercano y lúdico, con los límites de abajo |
 | Idiomas | Los 30 de `Listado-colores/`, con **códigos de 3 letras** (ISO 639-3), como alcance a largo plazo. Hoy solo se publica lo que una persona que habla el idioma haya revisado, y eso es `spa` |
-| Etiquetas | Manuales, revisadas por una persona que hable el idioma |
+| Etiquetas | Manuales, revisadas por una persona que hable el idioma o, mientras no haya revisión manual, por el [revisor automático](REVISIONES.md) (texto reconstruido y acuerdo con un segundo etiquetador) |
 | Script | PHP sin dependencias |
 | Marca | «Contrastocolor» directamente, sin marcador |
 | Piloto | **1 idioma (`spa`) × 6 citas = 6 fichas**, revisadas por la persona. No habrá revisores nativos de otros idiomas por ahora; los demás idiomas quedan como borrador interno hasta que los haya |
