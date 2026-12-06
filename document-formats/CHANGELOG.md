@@ -5,6 +5,9 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Fixed: three example color pairs of `specs/wcag_contrast.csv` fell short of the AA ratio their own row states
+  (Success Message 3.11:1, Info Message 3.52:1, String Highlight 4.0:1); they now reach it, and a test computes the
+  ratio of every pair. Two rows keep a bad pair on purpose (Disabled State, Graph Line) and the test names them. (#820)
 - `manifiesto.tsv` lists every file of the module (what it does, language, lines, quality, comments, hard-coded
   data, tests that name it). It replaces the per-file tables of the README; `.github/scripts/manifiesto.py`
   keeps it. The Safari version of the frontend guide is 14.1+, which `Intl.DisplayNames` needs. (#820)

@@ -1,6 +1,6 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .nvmrc	Pins Node 22, the version CI uses.	1	1	Otro			no	no		n/a	📄
-CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	136	111	Markdown			no	no		n/a	📄
+CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	139	114	Markdown			no	no		n/a	📄
 README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	412	342	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
 api_reference.json	Specification of a REST API over the schema (/formats, /formats/search, /countries/{code}/formats…). No server is included.	407	407	JSON			no	no		n/a	📄
 app/demo.css	Styles of the demo: light and dark colors, responsive grids (down to 320 px), right-to-left, print and reduced motion.	627	531	CSS		80	sí	no		sí	💬🧪📏
@@ -85,7 +85,7 @@ specs/standards_reference.csv	ISO, ANSI, JIS, GB/T and DIN standard numbers per 
 specs/technical_specifications.csv	Paper weight (gsm), recommended DPI and finish for each sheet size that has one.	12	12	CSV			no	no		n/a	📄
 specs/wcag_contrast.csv	WCAG A/AA/AAA contrast ratios per UI element, with an example color pair for each.	30	30	CSV			no	no		n/a	📄
 tests/coherence.test.js	Checks the pieces agree: importer and schema, importer and library, API examples, file names, .nvmrc, taglines, the manifest.	227	194	JavaScript		80	sí	no		es prueba	💬🧪📏
-tests/data.test.js	Checks every CSV: fields per row, duplicates, mm against inches, device arithmetic, folds, equivalences, standards.	296	247	JavaScript		80	sí	no		es prueba	💬🧪📏
+tests/data.test.js	Checks every CSV: fields per row, duplicates, mm against inches, device arithmetic, folds, equivalences, standards.	324	270	JavaScript		80	sí	no		es prueba	💬🧪📏
 tests/database_check.php	Checks the imported database against the CSV files: every catalog row is there with its size and nothing else, the views keep every row, and technical and product specifications are complete.	99	73	PHP		100	sí	no		es prueba	💬🧪
 tests/demo.test.js	Checks the demo without a browser: labels, tabs, translation keys, plural forms, numbers and units, the Localization.md statistics.	288	246	JavaScript		80	sí	no		es prueba	💬🧪📏
 tests/docs.test.js	Checks that every JavaScript example in the README and docs/ is valid and only calls methods the library has.	72	59	JavaScript		100	sí	no		es prueba	💬🧪
