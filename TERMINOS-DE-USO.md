@@ -145,7 +145,7 @@ judicial o a la autoridad competente. **⚖️** Plazo de conservación y base l
 ## 7. Tus datos personales
 
 - Tratamos tus datos según la **Ley 19.628** y, desde su entrada en vigencia
-  (prevista para el 1 de diciembre de 2026), la **Ley 21.719**, que crea la
+  (el 1 de diciembre de 2026, según las fuentes del repositorio), la **Ley 21.719**, que crea la
   Agencia de Protección de Datos Personales. **⚖️** Confirmar fechas y
   obligaciones (ver `privacy-laws/countries/cl/`).
 - Puedes pedir acceso, rectificación, supresión u oposición respecto de tus
