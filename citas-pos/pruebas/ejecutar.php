@@ -887,6 +887,238 @@ $pruebas['filtrarPorCanales: un archivo que no es de ningún canal es un error']
     igual(['a.sitio.html' => '1', 'citas-pos.css' => '2'], filtrarPorCanales(['a.sitio.html' => '1', 'b.correo.html' => '3', 'citas-pos.css' => '2'], ['sitio']));
 };
 
+// --- revisor automático y descarga de fuentes ------------------------------------------------------------------------
+
+/**
+ * Una copia del proyecto con estas citas y estos extractos (ruta bajo datos/ => contenido).
+ *
+ * @param list<array<string, mixed>> $citas
+ * @param array<string, string> $extractos
+ */
+function proyectoConCitas(array $citas, array $extractos = []): string
+{
+    $dir = proyecto();
+    escribirJson($dir . '/datos/citas.json', ['citas' => $citas]);
+    foreach ($extractos as $ruta => $contenido) {
+        @mkdir(dirname($dir . '/datos/' . $ruta), 0775, true);
+        file_put_contents($dir . '/datos/' . $ruta, $contenido);
+    }
+    return $dir;
+}
+
+/** @return array<string, string|bool> */
+function fuenteConExtracto(string $sitio, string $extracto): array
+{
+    return fuente($sitio) + ['extracto' => $extracto];
+}
+
+const TEXTO_DE_PRUEBA = 'Una frase de prueba con seis palabras';
+
+/** @return array<string, mixed> una cita verificada con dos extractos de sitios distintos */
+function citaConExtractos(array $cambios = []): array
+{
+    return verificada('spa-t1', array_merge([
+        'fuentes' => [fuenteConExtracto('a.org', 'extractos/a.txt'), fuenteConExtracto('b.org', 'extractos/b.txt')],
+    ], $cambios));
+}
+
+const EXTRACTOS_BUENOS = ['extractos/a.txt' => "Prólogo.\nUna frase de prueba\ncon seis   palabras\nFin.", 'extractos/b.txt' => 'Otro libro: Una frase de prueba con seis palabras. Fin.'];
+
+$pruebas['revisar-auto: sin citas verificadas no hace nada, y --comprobar sale con 0'] = function (): void {
+    pasa(correr(RAIZ . '/bin/revisar-auto.php'), 'no tiene nada que poner');
+    pasa(correr(RAIZ . '/bin/revisar-auto.php', ['--comprobar']), 'no tiene nada que poner');
+};
+
+$pruebas['revisar-auto: dos extractos de sitios distintos con el texto exacto dan «correcto», y el registro sigue válido'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
+    pasa(correr($dir . '/bin/revisar-auto.php'), 'PONER');
+    igual(1, count(leerRevisiones($dir . '/revisiones.csv')['filas']) + 1); // en seco no escribió nada
+    rechaza(correr($dir . '/bin/revisar-auto.php', ['--comprobar']), 'por poner o cambiar');
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), '1 fila(s) escrita(s)');
+    $filas = leerRevisiones($dir . '/revisiones.csv')['filas'];
+    igual(['spa', 'cita', 'spa-t1', 'correcto', 'auto:revisar-auto', HOY_EN_PRUEBAS], array_slice($filas[0][1], 0, 6));
+    pasa(correr($dir . '/bin/comprobar-revisiones.php'), 'Registro correcto');
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--comprobar']), 'no tiene nada que poner');
+    verdadero(isset(aprobadas($dir . '/revisiones.csv')['spa|cita|spa-t1']), 'el «correcto» automático tenía que aprobar la cita');
+};
+
+foreach ([
+    'un extracto sin el texto exacto' => [['extractos/a.txt' => 'Una frase de prueba con seis palabras', 'extractos/b.txt' => 'Una frase de prueba, con seis palabras'], 'no contiene el texto exacto'],
+    'un extracto que falta' => [['extractos/a.txt' => 'Una frase de prueba con seis palabras'], 'no tiene un extracto guardado'],
+] as $nombre => [$extractos, $motivo]) {
+    $pruebas["revisar-auto: $nombre da «dudoso»"] = function () use ($extractos, $motivo): void {
+        $dir = proyectoConCitas([citaConExtractos()], $extractos);
+        pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), $motivo);
+        igual('dudoso', leerRevisiones($dir . '/revisiones.csv')['filas'][0][1][3]);
+        verdadero(!isset(aprobadas($dir . '/revisiones.csv')['spa|cita|spa-t1']), 'un «dudoso» no aprueba');
+    };
+}
+
+$pruebas['revisar-auto: dos extractos del mismo sitio cuentan como uno'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos(['fuentes' => [fuenteConExtracto('a.org', 'extractos/a.txt'), fuenteConExtracto('www.a.org', 'extractos/b.txt')]])], EXTRACTOS_BUENOS);
+    pasa(correr($dir . '/bin/revisar-auto.php'), 'hay 1');
+};
+
+$pruebas['revisar-auto: un extracto fuera de datos/ no se lee'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos(['fuentes' => [fuenteConExtracto('a.org', '../revisiones.csv'), fuenteConExtracto('b.org', 'extractos/b.txt')]])], EXTRACTOS_BUENOS);
+    file_put_contents($dir . '/revisiones.csv', "idioma,alcance,elemento,veredicto,revisor,fecha,nota\n" . TEXTO_DE_PRUEBA . "\n");
+    pasa(correr($dir . '/bin/revisar-auto.php'), 'la fuente 1 no tiene un extracto guardado');
+};
+
+$pruebas['revisar-auto: no toca un elemento que una persona dejó en «corregir» ni su fila'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
+    $antes = "idioma,alcance,elemento,veredicto,revisor,fecha,nota\nspa,cita,spa-t1,corregir,Ana,2026-11-01,Falta una coma\n";
+    file_put_contents($dir . '/revisiones.csv', $antes);
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'BLOQUEADA');
+    igual($antes, file_get_contents($dir . '/revisiones.csv'));
+};
+
+$pruebas['revisar-auto: cambia su fila en lugar de repetirla y deja intactas las de otros'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
+    file_put_contents($dir . '/revisiones.csv', "idioma,alcance,elemento,veredicto,revisor,fecha,nota\nspa,cita,spa-t1,correcto,Ana,2026-11-01,\nspa,cita,spa-t1,dudoso,auto:revisar-auto,2026-11-02,vieja\n");
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'CAMBIAR');
+    $filas = leerRevisiones($dir . '/revisiones.csv')['filas'];
+    igual(2, count($filas));
+    igual('Ana', $filas[0][1][4]);
+    igual(['correcto', 'auto:revisar-auto', HOY_EN_PRUEBAS], [$filas[1][1][3], $filas[1][1][4], $filas[1][1][5]]);
+    pasa(correr($dir . '/bin/comprobar-revisiones.php'), 'Registro correcto');
+};
+
+/** @param array<string, list<array{string, string}>> $etiquetas */
+function segundoEtiquetador(array $etiquetas): string
+{
+    $ruta = temporal() . '/segundo.json';
+    escribirJson($ruta, ['herramienta' => 'Stanza de prueba', 'etiquetas' => $etiquetas]);
+    return $ruta;
+}
+
+$pruebas['revisar-auto: etiquetas iguales a las del segundo etiquetador dan «correcto» y dejan la herramienta en la nota'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . segundoEtiquetador(['spa-t1' => ETIQUETAS_DE_PRUEBA])]), '2 fila(s)');
+    $filas = array_column(array_map(static fn (array $p): array => $p[1], leerRevisiones($dir . '/revisiones.csv')['filas']), null, 1);
+    igual('correcto', $filas['etiquetas'][3]);
+    verdadero(str_contains($filas['etiquetas'][6], '100.0 % de acuerdo con Stanza de prueba'), $filas['etiquetas'][6]);
+    pasa(correr($dir . '/bin/comprobar-revisiones.php'), 'Registro correcto');
+};
+
+$pruebas['revisar-auto: etiquetas que discrepan por debajo del mínimo dan «dudoso» y nombran las palabras'] = function (): void {
+    $otras = ETIQUETAS_DE_PRUEBA;
+    $otras[1][1] = 'VERB';
+    $otras[3][1] = 'ADJ';
+    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    $salida = correr($dir . '/bin/revisar-auto.php', ['--segundo=' . segundoEtiquetador(['spa-t1' => $otras])]);
+    pasa($salida, 'dudoso. 71.4 % de acuerdo');
+    verdadero(str_contains($salida[1], 'frase (NOUN / VERB)'), $salida[1]);
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--min-acuerdo=70', '--segundo=' . segundoEtiquetador(['spa-t1' => $otras])]), 'etiquetas): correcto');
+};
+
+$pruebas['revisar-auto: sin segundo etiquetador no pone fila de etiquetas y lo avisa'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
+    pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'SIN COMPARAR');
+    igual(1, count(leerRevisiones($dir . '/revisiones.csv')['filas']));
+};
+
+$pruebas['revisar-auto: etiquetas que no reconstruyen el texto dan «dudoso» aunque no haya segundo etiquetador'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos(['etiquetas' => [['Otra', 'DET'], ['cosa', 'NOUN']]])], EXTRACTOS_BUENOS);
+    pasa(correr($dir . '/bin/revisar-auto.php'), 'no reconstruyen el texto');
+};
+
+$pruebas['revisar-auto: rechaza argumentos desconocidos y un acuerdo mínimo fuera de 0 a 100'] = function (): void {
+    rechaza(correr(RAIZ . '/bin/revisar-auto.php', ['--nada']), 'Argumento desconocido');
+    rechaza(correr(RAIZ . '/bin/revisar-auto.php', ['--min-acuerdo=101']), 'inválido');
+};
+
+$pruebas['fuentes: leerCabeceras toma la última respuesta y pasa los nombres a minúsculas'] = function (): void {
+    require_once RAIZ . '/bin/lib/fuentes.php';
+    igual([200, ['retry-after' => '5']], leerCabeceras(['HTTP/1.1 301 Moved', 'Location: x', 'HTTP/1.1 200 OK', 'Retry-After: 5']));
+};
+
+$pruebas['fuentes: un 403 de Cloudflare es un bloqueo y no se reintenta; un 429, un 503 y un corte sí'] = function (): void {
+    require_once RAIZ . '/bin/lib/fuentes.php';
+    verdadero(esBloqueoAntibots(403, ['server' => 'cloudflare']), 'server: cloudflare');
+    verdadero(esBloqueoAntibots(403, ['cf-ray' => 'x']), 'cf-ray');
+    verdadero(esBloqueoAntibots(200, ['cf-mitigated' => 'challenge']), 'cf-mitigated');
+    verdadero(!esBloqueoAntibots(403, []), 'un 403 sin pistas no es un desafío');
+    igual(null, esperaAntesDeReintentar(403, [], 1, 4, 20));
+    igual(null, esperaAntesDeReintentar(404, [], 1, 4, 20));
+    igual(20, esperaAntesDeReintentar(0, [], 1, 4, 20));
+    igual(40, esperaAntesDeReintentar(429, [], 2, 4, 20));
+    igual(45, esperaAntesDeReintentar(503, ['retry-after' => '45'], 1, 4, 20));
+    igual(ESPERA_MAXIMA, esperaAntesDeReintentar(429, ['retry-after' => '9999'], 1, 4, 20));
+    igual(null, esperaAntesDeReintentar(429, [], 4, 4, 20));
+};
+
+$pruebas['fuentes: contieneTexto ignora saltos de línea y espacios repetidos, pero no la puntuación ni las tildes'] = function (): void {
+    require_once RAIZ . '/bin/lib/fuentes.php';
+    verdadero(contieneTexto("¿Qué es poesía?\n  dices, mientras clavas", '¿Qué es poesía? dices, mientras clavas'), 'el verso partido');
+    verdadero(!contieneTexto('¿Qué es poesía? dices mientras clavas', '¿Qué es poesía? dices, mientras clavas'), 'falta una coma');
+    verdadero(!contieneTexto('Que es poesia', 'Qué es poesía'), 'sin tildes');
+    verdadero(!contieneTexto('algo', ''), 'un texto vacío no está en ningún sitio');
+};
+
+/**
+ * Un servidor local con un guion de respuestas: $router es el código PHP del enrutador. Devuelve la url base y lo que
+ * hay que llamar para pararlo.
+ *
+ * @return array{string, callable(): void}
+ */
+function servidorLocal(string $router): array
+{
+    $dir = temporal();
+    file_put_contents($dir . '/router.php', $router);
+    for ($intento = 0; $intento < 20; $intento++) {
+        $puerto = random_int(20000, 60000);
+        $proceso = proc_open([PHP_BINARY, '-S', "127.0.0.1:$puerto", $dir . '/router.php'], [['pipe', 'r'], ['file', '/dev/null', 'w'], ['file', '/dev/null', 'w']], $tuberias, $dir, ['TMP_ESTADO' => $dir . '/estado']);
+        for ($i = 0; $i < 50; $i++) {
+            $socket = @fsockopen('127.0.0.1', $puerto, $n, $m, 0.2);
+            if ($socket !== false) {
+                fclose($socket);
+                return ["http://127.0.0.1:$puerto", static function () use ($proceso, $tuberias): void {
+                    proc_terminate($proceso);
+                    fclose($tuberias[0]);
+                    proc_close($proceso);
+                }];
+            }
+            usleep(100000);
+        }
+        proc_terminate($proceso);
+    }
+    throw new RuntimeException('no arrancó el servidor local');
+}
+
+$pruebas['bajar-fuente: baja el texto, muestra su SHA-256, reintenta un 429 y busca el texto'] = function (): void {
+    [$base, $parar] = servidorLocal('<?php
+        if ($_SERVER["REQUEST_URI"] === "/limite") { $f = getenv("TMP_ESTADO"); if (!is_file($f)) { file_put_contents($f, "1"); http_response_code(429); header("Retry-After: 0"); exit; } }
+        if ($_SERVER["REQUEST_URI"] === "/desafio") { http_response_code(403); header("cf-mitigated: challenge"); exit; }
+        if ($_SERVER["REQUEST_URI"] === "/falta") { http_response_code(404); exit; }
+        header("Content-Type: text/plain; charset=utf-8"); echo "Uno\nUna frase de prueba\ncon seis palabras\nTres\n";');
+    try {
+        $destino = temporal() . '/fuente.txt';
+        $esperado = hash('sha256', "Uno\nUna frase de prueba\ncon seis palabras\nTres\n");
+        $r = correr(RAIZ . '/bin/bajar-fuente.php', [$base . '/limite', "--destino=$destino", '--espera=0', '--buscar=Una frase de prueba con seis']);
+        pasa($r, "sha256 $esperado");
+        verdadero(str_contains($r[1], 'Intento 1: estado 429'), $r[1]);
+        verdadero(str_contains($r[1], 'no aparece línea a línea'), 'la búsqueda no cruza líneas: ' . $r[1]);
+        igual("Uno\nUna frase de prueba\ncon seis palabras\nTres\n", file_get_contents($destino));
+        pasa(correr(RAIZ . '/bin/bajar-fuente.php', [$base . '/x', "--destino=$destino", '--buscar=Una frase de prueba']), 'línea 2: Una frase de prueba');
+        $d2 = temporal() . '/no.txt';
+        $bloqueo = correr(RAIZ . '/bin/bajar-fuente.php', [$base . '/desafio', "--destino=$d2"]);
+        igual(2, $bloqueo[0]);
+        verdadero(str_contains($bloqueo[1], 'No se esquiva') && !is_file($d2), $bloqueo[1]);
+        rechaza(correr(RAIZ . '/bin/bajar-fuente.php', [$base . '/falta', "--destino=$d2", '--espera=0']), 'estado 404 tras 1 intento');
+    } finally {
+        $parar();
+    }
+};
+
+$pruebas['bajar-fuente: rechaza una url que no es https, un destino que falta y argumentos inválidos'] = function (): void {
+    rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['http://example.org/x', '--destino=/tmp/x']), 'debe ser https');
+    rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x']), 'Uso:');
+    rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x', '--destino=/tmp/x', '--intentos=0']), '--intentos debe ser');
+    rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x', '--destino=/tmp/x', '--otra=1']), 'Argumento desconocido');
+};
+
+
 $fallidas = 0;
 foreach ($pruebas as $nombre => $cuerpo) {
     try {
