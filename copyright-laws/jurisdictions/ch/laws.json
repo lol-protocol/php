@@ -19,10 +19,16 @@
     "notes": "",
     "pending_change": "Press publishers' right bill returned to the Federal Council by both chambers (2026)",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
-    "sources": {},
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-05",
+    "sources": {
+      "term_of_protection": {
+        "url": "https://www.ige.ch/en/protecting-your-ip/copyright/the-basics",
+        "confidence": "medium",
+        "checked": "2026-12-05"
+      }
+    },
     "changes": [
       {
         "date": "2026-11-25",
