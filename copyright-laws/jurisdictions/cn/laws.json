@@ -19,10 +19,16 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
-    "sources": {},
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-06",
+    "sources": {
+      "term_of_protection": {
+        "url": "https://wilmap.stanford.edu/node/31101",
+        "confidence": "medium",
+        "checked": "2026-12-06"
+      }
+    },
     "changes": [
       {
         "date": "2026-10-11",

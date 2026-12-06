@@ -19,14 +19,19 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-06",
     "sources": {
       "enforcement_body": {
         "url": "https://www.urheberrecht.org/events/20190503_Auinger.pdf",
         "confidence": "medium",
         "checked": "2026-10-14"
+      },
+      "term_of_protection": {
+        "url": "https://www.wko.at/stmk/information-consulting/buch-medienwirtschaft/urheberrechtsgesetz--fassung-vom-07.01.2014.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-06"
       }
     },
     "changes": [
