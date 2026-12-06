@@ -19,8 +19,8 @@
 
   const VP = raiz.VisualPuro;
 
-  const MODOS = ['milkdrop', 'espectro', 'notas', 'osciloscopio', 'particulas', 'lissajous3d'];
-  const NOMBRES_MODOS = { milkdrop: 'MilkDrop', espectro: 'Espectro', notas: 'Lluvia de notas', osciloscopio: 'Osciloscopio', particulas: 'Partículas', lissajous3d: 'Lissajous 3D' };
+  const MODOS = ['milkdrop', 'espectro', 'notas', 'osciloscopio', 'particulas', 'lissajous3d', 'circular', 'tunel', 'kaleidoscopio', 'cascada'];
+  const NOMBRES_MODOS = { milkdrop: 'MilkDrop', espectro: 'Espectro', notas: 'Lluvia de notas', osciloscopio: 'Osciloscopio', particulas: 'Partículas', lissajous3d: 'Lissajous 3D', circular: 'Espectro circular', tunel: 'Túnel de anillos', kaleidoscopio: 'Caleidoscopio de ondas', cascada: 'Cascada' };
 
   const COLOR_VOZ = { melodia: [255, 214, 92], acordes: [120, 170, 255], bajo: [255, 96, 140], arpegio: [120, 255, 200], contra: [200, 140, 255], bateria: [200, 200, 200], midi: [255, 180, 120] };
   const MATIZ_VOZ = { melodia: 45, acordes: 220, bajo: 345, arpegio: 160, contra: 270, bateria: 0, midi: 25 };
@@ -54,6 +54,9 @@
     this.ultimoCuadro = performance.now();
     this.angulo = { x: 0.5, y: 0 };
     this.puntos3d = new Float32Array(1024 * 3);
+    this.tunel = VP.crearTunel(14);
+    this.giroNuevo = 0; // giro del espectro circular y del caleidoscopio
+    this.restoCascada = 0;
 
     const ctx = motor.ctx;
     this.analizador = ctx.createAnalyser();
@@ -237,6 +240,10 @@
     else if (this.modo === 'notas') this.dibujarNotas();
     else if (this.modo === 'particulas') this.dibujarParticulas();
     else if (this.modo === 'lissajous3d') this.dibujarLissajous3d();
+    else if (this.modo === 'circular') this.dibujarCircular();
+    else if (this.modo === 'tunel') this.dibujarTunel();
+    else if (this.modo === 'kaleidoscopio') this.dibujarKaleidoscopio();
+    else if (this.modo === 'cascada') this.dibujarCascada();
     else this.dibujarOsciloscopio();
   };
 
@@ -507,6 +514,193 @@
       c.stroke();
     }
     c.globalCompositeOperation = 'source-over';
+  };
+
+  // ------------------------------------------------------------ espectro circular
+
+  /** Las barras del espectro (0..1, suavizadas) para n valores; las comparten los modos que las usan. */
+  Visualizador.prototype.barrasSuaves = function (clave, n, fMin, fMax) {
+    if (!this[clave] || this[clave].length !== n) {
+      this[clave] = new Float32Array(n);
+      this[clave + 'Crudo'] = new Float32Array(n);
+    }
+    VP.barrasEspectro(this.frec, this.motor.ctx.sampleRate, this.analizador.fftSize, n, fMin, fMax, this[clave + 'Crudo']);
+    return VP.suavizarBarras(this[clave], this[clave + 'Crudo'], 0.45, 0.12);
+  };
+
+  Visualizador.prototype.dibujarCircular = function () {
+    const c = this.c2d;
+    const W = this.canvas.width;
+    const H = this.canvas.height;
+    const calma = this.movimientoReducido ? 0.3 : 1;
+    c.globalCompositeOperation = 'destination-out';
+    c.fillStyle = 'rgba(0,0,0,0.28)';
+    c.fillRect(0, 0, W, H);
+    this.giroNuevo += (0.003 + (this.energia || 0) * 0.012) * calma;
+    const m = Math.min(W, H);
+    const R0 = m * (0.2 + this.pulso * 0.02);
+    const mitad = 48; // la mitad del círculo; la otra es su espejo, para que quede simétrico
+    const v = this.barrasSuaves('barrasCirc', mitad, 30, 16000);
+    c.globalCompositeOperation = 'lighter';
+    c.lineCap = 'round';
+    c.lineWidth = Math.max(2, m / 150);
+    for (let i = 0; i < mitad; i++) {
+      const largo = m * (0.015 + v[i] * 0.26);
+      const hue = (this.matiz + this.deriva * 0.5 + (i / mitad) * 140) % 360;
+      c.strokeStyle = 'hsla(' + hue.toFixed(1) + ',90%,' + (48 + v[i] * 22).toFixed(1) + '%,' + (0.5 + v[i] * 0.45).toFixed(2) + ')';
+      for (const lado of [1, -1]) {
+        const a = this.giroNuevo - Math.PI / 2 + lado * ((i + 0.5) / mitad) * Math.PI;
+        c.beginPath();
+        c.moveTo(W / 2 + Math.cos(a) * R0, H / 2 + Math.sin(a) * R0);
+        c.lineTo(W / 2 + Math.cos(a) * (R0 + largo), H / 2 + Math.sin(a) * (R0 + largo));
+        c.stroke();
+      }
+    }
+    // la onda, en un anillo por dentro
+    const gan = VP.gananciaAuto(this.ondaI, this.ondaD);
+    c.strokeStyle = 'hsla(' + ((this.matiz + 180) % 360).toFixed(1) + ',80%,70%,0.6)';
+    c.lineWidth = Math.max(1.2, m / 500);
+    c.beginPath();
+    const puntos = 180;
+    for (let k = 0; k <= puntos; k++) {
+      const a = (k / puntos) * Math.PI * 2 - this.giroNuevo;
+      const o = this.ondaI[Math.floor((k / puntos) * (this.ondaI.length - 1))] * gan;
+      const r = R0 * (0.72 + o * 0.22);
+      if (k) c.lineTo(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r);
+      else c.moveTo(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r);
+    }
+    c.stroke();
+    c.globalCompositeOperation = 'source-over';
+  };
+
+  // ------------------------------------------------------------ túnel de anillos
+
+  Visualizador.prototype.dibujarTunel = function () {
+    const c = this.c2d;
+    const W = this.canvas.width;
+    const H = this.canvas.height;
+    const ya = performance.now();
+    const dt = Math.min(0.1, (ya - this.ultimoCuadro) / 1000);
+    this.ultimoCuadro = ya;
+    const calma = this.movimientoReducido ? 0.3 : 1;
+    // los graves aceleran el túnel; el bombo lo empuja un poco
+    VP.pasoTunel(this.tunel, dt, (0.14 + (this.energia || 0) * 0.45 + this.pulso * 0.25) * calma);
+    c.globalCompositeOperation = 'destination-out';
+    c.fillStyle = 'rgba(0,0,0,0.35)';
+    c.fillRect(0, 0, W, H);
+    const lados = 8;
+    const v = this.barrasSuaves('barrasTunel', lados, 40, 12000);
+    const Rmax = Math.hypot(W, H) * 0.55;
+    c.globalCompositeOperation = 'lighter';
+    c.lineJoin = 'round';
+    // del fondo (z chico) al frente: lo cercano se dibuja encima
+    const orden = Array.from(this.tunel.z).sort(function (a, b) { return a - b; });
+    for (const z of orden) {
+      const a = VP.anilloTunel(z);
+      if (a.alfa <= 0.01) continue;
+      const R = Rmax * a.r;
+      const giro = this.tunel.giro * 0.5 + z * 1.2 * calma;
+      c.strokeStyle = 'hsla(' + ((this.matiz + this.deriva * 0.6 + z * 90) % 360).toFixed(1) + ',88%,' + (42 + z * 24).toFixed(1) + '%,' + (a.alfa * 0.8).toFixed(2) + ')';
+      c.lineWidth = Math.max(1, (Math.min(W, H) / 120) * (0.4 + z * 2.2));
+      c.beginPath();
+      for (let k = 0; k <= lados; k++) {
+        // el espectro abulta cada vértice: cada lado del túnel baila con una banda
+        const r = R * (1 + 0.22 * v[k % lados] * (0.4 + z));
+        const ang = giro + (k / lados) * Math.PI * 2;
+        const x = W / 2 + Math.cos(ang) * r;
+        const y = H / 2 + Math.sin(ang) * r;
+        if (k) c.lineTo(x, y);
+        else c.moveTo(x, y);
+      }
+      c.stroke();
+    }
+    c.globalCompositeOperation = 'source-over';
+  };
+
+  // ------------------------------------------------------------ caleidoscopio de ondas
+
+  Visualizador.prototype.dibujarKaleidoscopio = function () {
+    const c = this.c2d;
+    const W = this.canvas.width;
+    const H = this.canvas.height;
+    const calma = this.movimientoReducido ? 0.3 : 1;
+    c.globalCompositeOperation = 'destination-out';
+    c.fillStyle = 'rgba(0,0,0,0.2)';
+    c.fillRect(0, 0, W, H);
+    this.giroNuevo += (0.004 + (this.energia || 0) * 0.014) * calma;
+    const gan = VP.gananciaAuto(this.ondaI, this.ondaD);
+    const m = Math.min(W, H);
+    const R = m * 0.46;
+    const gajos = 8;
+    const v = this.barrasSuaves('barrasKal', 24, 40, 14000);
+    c.globalCompositeOperation = 'lighter';
+    c.lineWidth = Math.max(1.2, m / 450);
+    c.lineJoin = 'round';
+    const puntos = 96;
+    for (let g = 0; g < gajos; g++) {
+      c.save();
+      c.translate(W / 2, H / 2);
+      c.rotate(this.giroNuevo + (g * Math.PI * 2) / gajos);
+      if (g % 2) c.scale(1, -1); // los gajos vecinos son espejo uno del otro
+      // la onda, enrollada: el tiempo es la distancia al centro y la señal, el ángulo
+      c.strokeStyle = 'hsla(' + ((this.matiz + this.deriva + g * 6) % 360).toFixed(1) + ',90%,62%,0.42)';
+      c.beginPath();
+      for (let k = 0; k < puntos; k++) {
+        const t = k / (puntos - 1);
+        const o = this.ondaI[Math.floor(t * (this.ondaI.length - 1))] * gan;
+        const r = R * (0.08 + 0.92 * t);
+        const a = o * 0.9 + t * 0.7;
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        if (k) c.lineTo(x, y);
+        else c.moveTo(x, y);
+      }
+      c.stroke();
+      // los pétalos: una burbuja por banda, a lo largo del gajo
+      for (let k = 0; k < v.length; k++) {
+        const t = (k + 0.5) / v.length;
+        const r = R * (0.08 + 0.92 * t);
+        const rad = Math.max(0.8, m * (0.002 + v[k] * 0.011));
+        c.fillStyle = 'hsla(' + ((this.matiz + 60 + t * 120) % 360).toFixed(1) + ',90%,66%,' + (0.08 + v[k] * 0.22).toFixed(2) + ')';
+        c.beginPath();
+        c.arc(Math.cos(t * 0.7 + 0.35) * r, Math.sin(t * 0.7 + 0.35) * r * 0.9, rad, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+    }
+    c.globalCompositeOperation = 'source-over';
+  };
+
+  // ------------------------------------------------------------ cascada (espectrograma)
+
+  Visualizador.prototype.dibujarCascada = function () {
+    const c = this.c2d;
+    const W = this.canvas.width;
+    const H = this.canvas.height;
+    const ya = performance.now();
+    const dt = Math.min(0.1, (ya - this.ultimoCuadro) / 1000);
+    this.ultimoCuadro = ya;
+    const calma = this.movimientoReducido ? 0.5 : 1;
+    if (this.limpiarCascada !== this.canvas) {
+      c.globalCompositeOperation = 'source-over';
+      c.fillStyle = '#04060b';
+      c.fillRect(0, 0, W, H);
+      this.limpiarCascada = this.canvas;
+    }
+    // el tiempo avanza hacia la izquierda: unos 16 s de ancho de pantalla
+    this.restoCascada += (W / 16) * dt * calma;
+    const paso = Math.floor(this.restoCascada);
+    if (paso < 1) return;
+    this.restoCascada -= paso;
+    c.drawImage(this.canvas, -paso, 0);
+    const filas = Math.max(32, Math.min(160, Math.floor(H / 4)));
+    const v = VP.barrasEspectro(this.frec, this.motor.ctx.sampleRate, this.analizador.fftSize, filas, 30, 16000, this.filasCascada && this.filasCascada.length === filas ? this.filasCascada : (this.filasCascada = new Float32Array(filas)));
+    const alto = H / filas;
+    for (let i = 0; i < filas; i++) {
+      const col = VP.colorCascada(v[i], this.matiz);
+      c.fillStyle = 'hsl(' + col.h.toFixed(1) + ',' + col.s + '%,' + col.l + '%)';
+      c.fillRect(W - paso, H - (i + 1) * alto, paso + 1, Math.ceil(alto) + 1);
+    }
   };
 
   // ------------------------------------------------------------ MilkDrop en 2D (respaldo)
