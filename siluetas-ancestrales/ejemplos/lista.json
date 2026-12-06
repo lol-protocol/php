@@ -660,5 +660,20 @@
         "zapatos-vestir"
       ]
     }
+  },
+  {
+    "archivo": "saludo-ambas-manos",
+    "opciones": {
+      "atuendo": "kushita-mujer",
+      "semilla": 3,
+      "sexo": "f",
+      "edad": 34,
+      "saludo": "ambas",
+      "vestir": [
+        "camiseta-cap",
+        "falda-midi",
+        "zapatos-vestir"
+      ]
+    }
   }
 ]
