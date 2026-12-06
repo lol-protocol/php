@@ -154,7 +154,8 @@ Si cambia, se publica aquí con su fecha. Última revisión: [FECHA].
 2. Elegir la **base** de cada fila del punto 3 (depende de la ley: personas fallecidas, investigación
    histórica) y el **plazo de respuesta** del punto 7. **⚖️**
 3. Decidir los plazos marcados **POR DECIDIR** (el de las copias, 30 días, ya está aprobado).
-4. Confirmar lo marcado **CONFIRMAR** contra el servidor real: que los borrados programados corren, que
+4. Confirmar lo marcado **CONFIRMAR** contra el servidor real (los comandos están en
+   [`url-routing/docs/MANTENIMIENTO.md`](url-routing/docs/MANTENIMIENTO.md), «Comprobar en el servidor real lo que afirma la política de privacidad»): que los borrados programados corren, que
    el registro del servidor dura 14 días y que no hay scripts de terceros.
 5. Que los términos enlacen a esta política.
 6. Que alguien la lea como la leería quien aparece en el árbol, y que un abogado la revise si algún día

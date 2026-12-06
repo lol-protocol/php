@@ -111,3 +111,15 @@ test('cientos de personas aleatorias se dibujan sin valores inválidos', () => {
     assert.ok(!/NaN|undefined/.test(svg), `semilla ${i * 7 + 1}`);
   }
 });
+
+test('si se afloja el año, se elige el atuendo de la época más cercana y se avisa', () => {
+  // El único maya de hombre en el año 1000 es el noble (termina en 900), no el campesino (empieza en 1700).
+  for (let semilla = 1; semilla <= 20; semilla++) {
+    const p = generarPersona({ etnia: 'maya', semilla, anio: 1000, sexo: 'm' });
+    assert.equal(p.atuendo, 'maya-noble');
+    assert.ok(p.avisos.some((a) => /No hay atuendo que cumpla el año/.test(a)), 'debería avisar que se aflojó el año');
+  }
+  // Con un año que sí tiene trajes no se afloja nada ni se avisa.
+  const normal = generarPersona({ etnia: 'maya', semilla: 3, anio: 1850, sexo: 'm' });
+  assert.ok(!normal.avisos.some((a) => /No hay atuendo/.test(a)));
+});

@@ -165,6 +165,30 @@ const pruebas = {
     });
   },
 
+  // Una página que sigue en español bajo eng.: el cuerpo declara es y solo el marco (encabezado, pie, migas) lleva en.
+  async 'una persona y un lugar en español, bajo eng.'() {
+    return con({}, async (p) => {
+      for (const [ruta, nombre] of [['/6128473101/', 'persona'], ['/mx/jal/', 'lugar con migas']]) {
+        await p.goto(`${base}${ruta}`);
+        await auditar(p, `${nombre} (spa.)`);
+        const respuesta = await p.goto(`${baseEng}${ruta}`);
+        igual(200, respuesta.status(), `${nombre}: responde`);
+        igual('es', await p.locator('html').getAttribute('lang'), `${nombre}: el cuerpo está en español`);
+        igual('en', await p.locator('header').getAttribute('lang'), `${nombre}: el encabezado, en inglés`);
+        await auditar(p, `${nombre} (eng.)`);
+      }
+    });
+  },
+
+  // El POS comparte el diseño: sus enlaces dentro de texto también van subrayados.
+  async 'un producto del POS'() {
+    return con({}, async (p) => {
+      const respuesta = await p.goto(`${basePos}/81372047/`);
+      igual(200, respuesta.status(), 'el producto responde');
+      await auditar(p, 'producto (POS)');
+    });
+  },
+
   async 'un 404, en inglés'() {
     return con({ esperados: [404] }, async (p) => {
       const respuesta = await p.goto(`${baseEng}/999999999/`);

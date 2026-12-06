@@ -5,6 +5,8 @@ import os
 import time
 from contextlib import contextmanager
 
+from rutas import cargar_json
+
 from . import ajustes
 
 
@@ -14,7 +16,7 @@ def _rutas_cache(ident):
 
 def cargar_cache():
     ruta = ajustes.CATALOGO / ".cache" / "piezas.json"
-    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+    return cargar_json(ruta) if ruta.exists() else {}
 
 
 def _escribir_atomico(ruta, texto):

@@ -125,14 +125,17 @@ export function medidas(opc = {}) {
   };
 
   // Saludo: `saludo` 'derecha' levanta la mano derecha de la persona, que de frente queda a la izquierda de quien mira.
+  // 'ambas' levanta las dos manos (un saludo con los dos brazos).
+  const ambas = opc.saludo === 'ambas' || opc.saludo === 'ambos';
   const saludoLado = opc.saludo === 'derecha' ? -1 : opc.saludo === 'izquierda' ? 1 : 0;
+  const saludoLados = ambas ? [-1, 1] : saludoLado ? [saludoLado] : [];
   const ladoLibre = saludoLado ? -saludoLado : 1; // el brazo que lleva la pose especial (cintura, bolsillo)
   const anguloDe = (s) => (pose.angulos ? pose.angulos[s] : grados0);
   const brazos = {};
   // `pose.manos` ('juntas' o 'cruzados') ocupa los dos brazos, así que solo vale sin saludo.
-  const manos = saludoLado === 0 ? pose.manos : undefined;
+  const manos = saludoLados.length === 0 ? pose.manos : undefined;
   for (const s of [1, -1]) {
-    if (s === saludoLado) brazos[s] = brazoSaludo();
+    if (saludoLados.includes(s)) brazos[s] = brazoSaludo();
     else if (manos === 'juntas') brazos[s] = brazoJuntas();
     else if (manos === 'plegaria') brazos[s] = brazoJuntas(true);
     else if (manos === 'jarras') brazos[s] = brazoCintura(s);
@@ -161,7 +164,7 @@ export function medidas(opc = {}) {
   };
   const piernas = { 1: piernaDe(1), '-1': piernaDe(-1) };
 
-  return { sexo, edad, corpulencia: corp, cm, H, cx, top, suelo, y, w, grados: grados0, pose, brazos, saludoLado, piernas, cabezas, u, hombroX: w.hombro };
+  return { sexo, edad, corpulencia: corp, cm, H, cx, top, suelo, y, w, grados: grados0, pose, brazos, saludoLado, saludoLados, piernas, cabezas, u, hombroX: w.hombro };
 }
 
 

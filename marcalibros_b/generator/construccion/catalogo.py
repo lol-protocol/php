@@ -2,6 +2,8 @@
 import json
 import shutil
 
+from rutas import cargar_json
+
 from . import ajustes
 from .ajustes import VERSION_GENERADOR
 from .cache import _bloqueo, _escribir_atomico
@@ -15,7 +17,7 @@ def escribir_manifest(generados):
     with _bloqueo():  # leer y escribir, sin que otro proceso (otro movimiento) lo haga en medio
         previas_manifest = []
         if manifiesto.exists():
-            previas_manifest = json.loads(manifiesto.read_text(encoding="utf-8"))["entradas"]
+            previas_manifest = cargar_json(manifiesto)["entradas"]
         entradas = sorted(
             [e for e in previas_manifest if e["movimiento"] not in rehechos] + generados,
             key=lambda e: e["id"],

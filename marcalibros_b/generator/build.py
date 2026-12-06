@@ -15,7 +15,6 @@ La lógica está repartida en generator/construccion/ (asignación, pieza, cach�
 """
 import argparse
 
-import yaml
 
 import texto as tx
 from construccion import ajustes
@@ -28,6 +27,7 @@ from construccion.informes import hacer_hojas, imprimir_resumen, validar_archivo
 from construccion.proceso import procesar_piezas
 from plantillas import NOMBRES_ARQUETIPOS, PALETAS
 from qa import validar_frases, validar_taxonomia
+from rutas import cargar_yaml
 
 
 def _argumentos(argv):
@@ -42,7 +42,7 @@ def _argumentos(argv):
 
 
 def _taxonomia_valida(config, animos):
-    motivos = yaml.safe_load((ajustes.CATALOGO / "motivos.yaml").read_text(encoding="utf-8"))
+    motivos = cargar_yaml(ajustes.CATALOGO / "motivos.yaml")
     problemas = validar_taxonomia(config, motivos, animos, set(NOMBRES_ARQUETIPOS), PALETAS)
     problemas += [f"frases: {p}" for p in validar_frases(cargar_frases(), tx.soporta)]
     for p in problemas:
@@ -52,7 +52,7 @@ def _taxonomia_valida(config, animos):
 
 def main(argv=None):
     ap, args = _argumentos(argv)
-    config = yaml.safe_load((ajustes.CATALOGO / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = cargar_yaml(ajustes.CATALOGO / "taxonomia.yaml")
     animos = cargar_animos()
     if not _taxonomia_valida(config, animos):
         return 1

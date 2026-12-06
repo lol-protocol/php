@@ -3,7 +3,7 @@ import re
 from importlib.metadata import version
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
+from rutas import RAIZ  # noqa: E402, F401
 
 
 def test_las_versiones_instaladas_son_las_fijadas():

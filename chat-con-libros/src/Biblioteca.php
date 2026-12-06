@@ -62,10 +62,13 @@ final class Biblioteca
         return self::modernizadorDeRuta($this->ruta($id));
     }
 
-    /** El conversador de un libro o colección de la lista (ver conversadorDeRuta). */
+    /**
+     * El conversador de un libro o colección de la lista (ver conversadorDeRuta). Como la web arranca un proceso por pedido,
+     * guarda en disco lo que cuesta armar en un libro largo (ver CachePreparacion).
+     */
     public function conversador(string $id): Conversador
     {
-        return self::conversadorDeRuta($this->raiz, $this->ruta($id));
+        return self::conversadorDeRuta($this->raiz, $this->ruta($id), CachePreparacion::paraRaiz($this->raiz));
     }
 
     public function sinonimos(string $id, Libro $libro): Sinonimos
@@ -106,10 +109,10 @@ final class Biblioteca
      * suyos) y su tabla de modernización, si la tiene. Es lo que armaban a mano la terminal, la web, los scripts de
      * bin/ y las pruebas.
      */
-    public static function conversadorDeRuta(string $raiz, string $ruta): Conversador
+    public static function conversadorDeRuta(string $raiz, string $ruta, ?CachePreparacion $cache = null): Conversador
     {
         $libro = self::cargarRuta($ruta);
-        return new Conversador($libro, self::sinonimosDeRuta($raiz, $ruta, $libro), null, self::modernizadorDeRuta($ruta));
+        return new Conversador($libro, self::sinonimosDeRuta($raiz, $ruta, $libro), null, self::modernizadorDeRuta($ruta), null, $cache);
     }
 
     /** La tabla de modernización del libro o de la colección en $ruta (<libro>.modernizar.json), si la tiene. */

@@ -594,7 +594,9 @@ generan plurales y conjugaciones (ver «Lo que no cubre» para las demás).
   en 1920» y «murió de cáncer» no se marcan. Español e inglés tienen los
   patrones completos; portugués, francés, italiano y alemán, los básicos
   (delito, condena, salud, vida privada, orientación sexual), sin revisión
-  nativa todavía. Los otros 27 idiomas sólo detectan insultos.
+  nativa todavía. Los otros 27 idiomas sólo detectan insultos; el neerlandés y el
+  polaco tienen escritas las acusaciones de delito y condena, **apagadas**
+  (`'enabled' => false`) hasta que un hablante nativo las confirme en su planilla.
 - **Datos sensibles de un tercero, aunque sean ciertos** (Ley 19.628):
   orientación sexual («era homosexual»), filiación («es hijo ilegítimo»,
   «fue adoptada»), salud y suicidio, religión, origen étnico y opinión
@@ -714,7 +716,7 @@ dos países chocan, se elige la regla que sirve a los dos:
 | `'legit' => [...]` | Palabras con letra doble legítima —y apellidos— cuya lectura reducida coincide con un insulto: «calle» → «calé», «morro» → «moro», «Pratt» → «prat». Nunca se leen reducidas. `ChatTopicsExemptionsTest` verifica que cada una siga haciendo falta. |
 | `'targeted' => ['types' => [...], 'before' => [...], 'after' => [...]]` | Qué riskTypes sólo cuentan dirigidos a alguien (`animal`, `discapacidad`) y las marcas del idioma que lo indican, antes o después del término (hasta 3 palabras). En un diccionario, `'targeted' => true` suma una entrada suelta a la regla y `'targeted' => false` la saca. `TargetMarkersConfigTest` verifica el formato. |
 | `'everyday' => [...]` | Palabras cotidianas que sin tildes coinciden con un término: «possède» → «possédé», «katıl» (únete) → «katil» (asesino), «moc» (mucho) → «moč». Escritas exactamente así (da igual la mayúscula) no se buscan en el chat; «katil» sin tilde sigue marcándose. `ChatTopicsExemptionsTest` verifica que cada una siga haciendo falta. |
-| `'patterns'` | Frases con forma: expresión regular sin delimitadores contra el texto plegado (minúsculas, sin tildes ni puntuación, leet resuelto), con `riskType`, `severity` y `label`. |
+| `'patterns'` | Frases con forma: expresión regular sin delimitadores contra el texto plegado (minúsculas, sin tildes ni puntuación, leet resuelto), con `riskType`, `severity` y `label`. Con `'enabled' => false` el patrón está escrito pero no se aplica (espera revisión nativa; la planilla de `review/` lo marca `desactivado`): se activa quitando esa clave. |
 
 `ChatTopicsConfigTest` verifica que las entradas estén bien formadas, que
 todos los patrones compilen y que ninguna forma caiga en dos categorías, y

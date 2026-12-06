@@ -1,21 +1,19 @@
 """Los fondos de una receta: generado, plantilla del catálogo o la imagen subida."""
 from functools import lru_cache
-from pathlib import Path
 
-import yaml
 from PIL import Image
 
 from plantillas import CONSTRUCTORES, NOMBRES_ARQUETIPOS, PALETAS
+from rutas import CATALOGO, cargar_yaml
 
 from .subidas import ErrorEditor
 
 
-RAIZ = Path(__file__).resolve().parent.parent.parent
 
 
 @lru_cache(maxsize=1)
 def _motivos_validos():
-    datos = yaml.safe_load((RAIZ / "catalog" / "motivos.yaml").read_text(encoding="utf-8"))
+    datos = cargar_yaml(CATALOGO / "motivos.yaml")
     return {m["id"] for m in datos["motivos"]}
 
 
