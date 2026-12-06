@@ -448,7 +448,11 @@ function correrCli(array $argumentos): array
 {
     $salida = '';
     $errores = '';
-    set_error_handler(static function (int $nivel, string $mensaje): never {
+    set_error_handler(static function (int $nivel, string $mensaje): bool {
+        // Un aviso silenciado con @ es uno que el código ya maneja por su cuenta: no es una sorpresa.
+        if ((error_reporting() & $nivel) === 0) {
+            return false;
+        }
         throw new ErrorException($mensaje);
     });
     try {

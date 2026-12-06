@@ -92,6 +92,9 @@ final class Cli
                     return self::uso($errores, '--lista necesita un archivo: --lista=libros.csv');
                 }
                 $listas[] = $lista;
+            } elseif (in_array($argumento, ['--salida', '--lista', '--extra', '--interruptores'], true)) {
+                // Sin el «=» no es una opción desconocida: es una que existe y se escribió sin su valor.
+                return self::uso($errores, "$argumento necesita su valor pegado con «=»: $argumento=…");
             } elseif (str_starts_with($argumento, '-')) {
                 return self::uso($errores, "Opción desconocida: $argumento");
             } else {
@@ -211,10 +214,8 @@ final class Cli
         }
 
         if ($opciones['indice']) {
-            if (!is_dir($carpeta) && !mkdir($carpeta, 0777, true) && !is_dir($carpeta)) {
-                throw new \RuntimeException("No se pudo crear $carpeta.");
-            }
-            file_put_contents("$carpeta/indice.svg", Indice::svg(array_map(static fn (array $par): Libro => $par[0], array_values($libros))));
+            Generador::crearCarpeta($carpeta);
+            Generador::guardar("$carpeta/indice.svg", Indice::svg(array_map(static fn (array $par): Libro => $par[0], array_values($libros))));
         }
 
         $manifiesto = [
@@ -223,7 +224,7 @@ final class Cli
             'segundos' => round(microtime(true) - $inicio, 2),
         ];
         if ($opciones['manifiesto']) {
-            file_put_contents("$carpeta/manifiesto.json", self::json($manifiesto));
+            Generador::guardar("$carpeta/manifiesto.json", self::json($manifiesto));
         }
         if ($opciones['json']) {
             $salida(self::json($manifiesto));
