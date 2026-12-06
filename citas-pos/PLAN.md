@@ -43,7 +43,7 @@ Verificar una cita exige leerla en una edición de dominio público y contrastar
 - `es.wikisource.org` responde, pero limita las peticiones (429 con `retry-after`): hay que ir de una en una y con pausas. La API `action=parse` devuelve el texto de una página transcrita.
 - `archive.org` responde: `advancedsearch.php` encuentra escaneos de ediciones antiguas y `/download/<id>/<id>_djvu.txt` da su OCR (ruidoso: hay que cotejarlo, no copiarlo).
 - `www.cervantesvirtual.com` pone un desafío de Cloudflare (403) a los clientes automáticos: no se esquiva, así que no sirve como fuente desde aquí. `www.gutenberg.org` dio 503 y `bne.es`, 403.
-- **Las ediciones difieren, y eso decide la cita.** La Rima XXI de Bécquer, por ejemplo, termina «Poesía... eres tú.» en la edición de 1885 de Wikisource y «¡Poesía... eres tú!» en la de 1925 y en el escaneo de 1897 (`rimas00bcgoog`, en `archive.org`); las dos transcripciones de Wikisource además tienen erratas evidentes. Antes de rellenar una ficha hay que fijar **una edición base** y copiar su puntuación, y que la segunda fuente la confirme; si coincide solo en las palabras, la ficha lo dice en `por_comprobar` y no se marca `coincide`.
+- **Las ediciones difieren, y eso decide la cita.** La Rima XXI de Bécquer, por ejemplo, termina «Poesía... eres tú.» en la edición de 1885 de Wikisource y «¡Poesía... eres tú!» en la de 1925 y en el escaneo de 1897 (`rimas00bcgoog`, en `archive.org`); las dos transcripciones de Wikisource además tienen erratas evidentes. El ítem `gustavoadolfobecquerrimas` de `archive.org`, fechado «1871» por quien lo subió, es el texto de un libro electrónico moderno sin portada ni imprenta: esa fecha no se puede comprobar, y no sirve de edición base (los escaneos con pie de imprenta son `rimas01bcgoog`, de 1891, y `rimas00bcgoog`, de 1897). Antes de rellenar una ficha hay que fijar **una edición base** y copiar su puntuación, y que la segunda fuente la confirme; si coincide solo en las palabras, la ficha lo dice en `por_comprobar` y no se marca `coincide`.
 
 Dos caminos, y sirve cualquiera:
 
@@ -58,6 +58,8 @@ php citas-pos/bin/comprobar-paleta.php          # las 17 categorías, contraste,
 php citas-pos/bin/prototipo.php --comprobar     # prototipo/index.html al día con datos/ (sin --comprobar, lo regenera)
 php citas-pos/bin/render.php --comprobar        # salida/ al día con datos/ (sin --comprobar, la regenera)
 php citas-pos/bin/comprobar-citas.php           # datos/citas.json: fichas completas y nada verificado sin fuentes
+php citas-pos/bin/bajar-fuente.php <url> --destino=<archivo>   # baja una fuente con reintentos y da su SHA-256 (no esquiva bloqueos anti-bots)
+php citas-pos/bin/revisar-auto.php              # el revisor automático: qué filas pondría en revisiones.csv
 php citas-pos/bin/comprobar-revisiones.php      # revisiones.csv válido
 ```
 
