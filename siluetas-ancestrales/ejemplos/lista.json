@@ -116,6 +116,7 @@
   {
     "archivo": "ropa-nueva-festiva",
     "opciones": {
+      "atuendo": "moda-falda-sirena",
       "ropaNueva": true,
       "estilo": "festivo",
       "semilla": 21,
@@ -126,6 +127,7 @@
   {
     "archivo": "ropa-nueva-trabajo",
     "opciones": {
+      "atuendo": "mapuche-lonko",
       "ropaNueva": true,
       "estilo": "trabajo",
       "semilla": 22,
@@ -415,6 +417,7 @@
   {
     "archivo": "ropa-a-medida-sirena",
     "opciones": {
+      "atuendo": "campesina-chilena-1900",
       "sexo": "f",
       "edad": 31,
       "semilla": 81,
@@ -431,6 +434,7 @@
   {
     "archivo": "ropa-a-medida-safari",
     "opciones": {
+      "atuendo": "huaso-fiesta",
       "sexo": "m",
       "edad": 42,
       "semilla": 82,
@@ -445,6 +449,7 @@
   {
     "archivo": "ropa-a-medida-sudadera",
     "opciones": {
+      "atuendo": "chile-obrero-1920",
       "sexo": "m",
       "edad": 19,
       "semilla": 83,
@@ -459,6 +464,7 @@
   {
     "archivo": "ropa-a-medida-parka",
     "opciones": {
+      "atuendo": "chile-abuela-1960",
       "sexo": "f",
       "edad": 35,
       "semilla": 84,
@@ -523,6 +529,7 @@
   {
     "archivo": "pose-brazos-cruzados",
     "opciones": {
+      "atuendo": "tamil-hombre",
       "semilla": 3,
       "sexo": "m",
       "edad": 34,
@@ -540,6 +547,7 @@
   {
     "archivo": "pose-manos-juntas",
     "opciones": {
+      "atuendo": "kushita-mujer",
       "semilla": 3,
       "sexo": "f",
       "edad": 34,
@@ -557,6 +565,7 @@
   {
     "archivo": "pose-mano-en-el-pecho",
     "opciones": {
+      "atuendo": "moda-motera",
       "semilla": 5,
       "sexo": "m",
       "edad": 70,
@@ -567,6 +576,7 @@
   {
     "archivo": "pose-infantil",
     "opciones": {
+      "atuendo": "europa-campesina-nina",
       "semilla": 8,
       "sexo": "f",
       "edad": 8,
@@ -619,6 +629,7 @@
   {
     "archivo": "gesto-saludo-en-alto",
     "opciones": {
+      "atuendo": "tamil-hombre",
       "semilla": 3,
       "sexo": "m",
       "edad": 34,
@@ -635,6 +646,7 @@
   {
     "archivo": "gesto-manos-en-las-caderas",
     "opciones": {
+      "atuendo": "kushita-mujer",
       "semilla": 3,
       "sexo": "f",
       "edad": 34,
