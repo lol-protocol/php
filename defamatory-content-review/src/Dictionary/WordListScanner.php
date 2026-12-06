@@ -23,7 +23,8 @@ final class WordListScanner
      * conservara el guion, ninguna búsqueda llegaría a la entrada "half-breed". */
     public static function stripInsideWord(string $word): string
     {
-        return preg_replace(self::INSIDE_WORD, '', $word);
+        // Con bytes que no son UTF-8 válido preg_replace devuelve null: la palabra queda como estaba, no un TypeError.
+        return preg_replace(self::INSIDE_WORD, '', $word) ?? $word;
     }
 
     /**
