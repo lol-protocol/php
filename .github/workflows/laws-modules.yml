@@ -115,7 +115,12 @@ jobs:
         env:
           E2E_REQUIRED: '1'
         run: |
-          npx playwright install --with-deps chromium
+          # Hasta tres intentos de 5 minutos: el espejo de apt a veces no resuelve o se cuelga (fallo de red del runner).
+          for intento in 1 2 3; do
+            timeout 300 npx playwright install --with-deps chromium && break
+            [ "$intento" = 3 ] && exit 1
+            sleep 20
+          done
           npm run test:e2e
 
   # import_database.php had never run against a database: its first real run (MariaDB 10.11, October

@@ -58,6 +58,10 @@ jobs:
         working-directory: chat-con-libros
         run: php bin/vectores.php --comprobar
 
+      - name: Comprobar que manifiesto.tsv está al día
+        working-directory: chat-con-libros
+        run: php bin/manifiesto.php --comprobar
+
   java:
     name: "chat-con-libros: port a Java"
     runs-on: ubuntu-24.04
