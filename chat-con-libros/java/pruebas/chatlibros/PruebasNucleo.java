@@ -1,0 +1,103 @@
+package chatlibros;
+
+import java.nio.file.Path;
+import java.util.List;
+
+import static chatlibros.EjecutarPruebas.*;
+
+/** Parte de EjecutarPruebas: normalización, libro, sinónimos, índice y conversador. Comparte con ella los contadores, el libro de ejemplo y los ayudantes. */
+final class PruebasNucleo {
+    private PruebasNucleo() {
+    }
+
+    static void normaliza() throws Exception {
+        comprobar("texto quita acentos y pasa a minúsculas",
+                Normaliza.texto("Él dijo: ¡Mañana, en la CAÑADA!").equals("el dijo: ¡manana, en la canada!"));
+        comprobar("palabras descarta vacías y cortas",
+                Normaliza.palabras("Los sueños de la casa, y a").equals(List.of("suenos", "casa")));
+        comprobar("raiz quita -es y -s",
+                Normaliza.raiz("reyes").equals("rey") && Normaliza.raiz("relojeros").equals("relojero"));
+        comprobar("raiz deja las palabras cortas",
+                Normaliza.raiz("mes").equals("mes") && Normaliza.raiz("casa").equals("casa"));
+        comprobar("raiz quita terminaciones verbales y -mente", Normaliza.raiz("esperaban").equals("esper")
+                && Normaliza.raiz("llegando").equals("lleg") && Normaliza.raiz("claramente").equals("clara"));
+        comprobar("raiz no destroza las palabras cortas", Normaliza.raiz("mar").equals("mar")
+                && Normaliza.raiz("mujer").equals("mujer") && Normaliza.raiz("mente").equals("mente"));
+        comprobar("«pasó», «sucedió», «hizo»… (el molde de la pregunta) no cuentan como palabras de búsqueda",
+                Normaliza.palabras("¿Qué pasó, sucedió u ocurrió? ¿Qué hizo? Lo que pasa y hace.").isEmpty()
+                        && Normaliza.palabras("¿Qué pasó con el naranjo?").equals(List.of("naranjo")));
+        comprobar("terminos aplica raíz", Normaliza.terminos("Los sueños de los relojeros").equals(List.of("sueno", "relojero")));
+    }
+
+    static void libro() throws Exception {
+        comprobar("lee título y autor",
+                libro.titulo().equals("Las horas de Tomás") && libro.autor().startsWith("Elena Varela"));
+        comprobar("cuenta los 10 pasajes", libro.pasajes().size() == 10, String.valueOf(libro.pasajes().size()));
+        comprobar("asigna el capítulo a cada pasaje",
+                libro.pasajes().get(0).capitulo().equals("Capítulo 1: El relojero")
+                        && libro.pasajes().get(5).capitulo().equals("Capítulo 2: La carta")
+                        && libro.pasajes().get(9).capitulo().equals("Capítulo 3: El puerto"));
+        boolean sinEncabezados = libro.pasajes().stream().noneMatch(p -> p.texto().contains("Autor:"));
+        comprobar("no mete los títulos ni los encabezados como pasajes", sinEncabezados);
+        Libro sin = Libro.desdeTexto("Un párrafo suelto.\n\nOtro.");
+        comprobar("sin título ni autor usa valores por defecto",
+                sin.titulo().equals("Libro sin título") && sin.autor().equals("autor desconocido"));
+        comprobar("un párrafo de varias líneas se une",
+                Libro.desdeTexto("Línea uno\nlínea dos\n\nFin").pasajes().get(0).texto().equals("Línea uno línea dos"));
+        comprobar("quita el BOM de UTF-8", Libro.desdeTexto("﻿Título: X\n\nHola").titulo().equals("X"));
+    }
+
+    static void sinonimos() throws Exception {
+        Sinonimos sin2 = Sinonimos.desdeTexto("# comentario\ncarta, mensaje, misiva\n\npuerto, muelle");
+        comprobar("agrega los del grupo después de los originales",
+                sin2.expandir(List.of("mensaje")).equals(List.of("mensaje", "carta", "misiva")));
+        comprobar("no repite lo que ya estaba",
+                sin2.expandir(List.of("carta", "misiva")).equals(List.of("carta", "misiva", "mensaje")));
+        comprobar("lo que no está en ningún grupo no cambia", sin2.expandir(List.of("reloj")).equals(List.of("reloj")));
+        comprobar("las palabras valen con acento y plural",
+                Sinonimos.desdeTexto("épocas, tiempos").expandir(List.of("epoca")).equals(List.of("epoca", "tiempo")));
+        comprobar("un archivo que no existe se salta",
+                Sinonimos.desdeArchivos(Path.of("/no/existe.tsv")).expandir(List.of("a1")).equals(List.of("a1")));
+    }
+
+    static void indice() throws Exception {
+        Indice indice = new Indice(List.of(List.of("gato", "perro"), List.of("perro", "perro", "casa"), List.of("mar", "sal")));
+        comprobar("el pasaje con más repeticiones gana", indice.buscar(List.of("perro"), 3).get(0).pasaje() == 1);
+        comprobar("un término ausente da puntaje 0", indice.buscar(List.of("dragon"), 1).get(0).puntaje() == 0.0);
+        comprobar("los empates los decide el número de pasaje",
+                new Indice(List.of(List.of("x"), List.of("x"))).buscar(List.of("x"), 2).get(0).pasaje() == 0);
+        comprobar("puntaje coseno máximo 1 para el mismo pasaje",
+                Math.abs(indice.buscar(List.of("mar", "sal"), 1).get(0).puntaje() - 1.0) < 1e-9);
+    }
+
+    static void conversador() throws Exception {
+        comprobar("saluda con el título", conversador.responder("hola").contains("Las horas de Tomás"));
+        comprobar("dice quién lo escribió",
+                conversador.responder("¿quién escribió esto?").contains("lo escribió Elena Varela"));
+        comprobar("dice cómo se llama",
+                conversador.responder("¿cómo se llama?").equals("El libro se llama «Las horas de Tomás»."));
+        String resumen = conversador.responder("¿de qué trata?");
+        comprobar("resume con temas y el inicio", resumen.contains("trata sobre: ") && resumen.contains("Empieza así"));
+        comprobar("un tema del libro cita pasajes con su capítulo",
+                conversador.responder("¿qué pasa con la carta de la hermana?").contains("[Capítulo 2: La carta]"));
+        comprobar("cita el pasaje sobre la llave", conversador.responder("la llave de la torre").contains("llave de la torre"));
+        comprobar("no inventa lo que no está", conversador.responder("¿hay dragones?").startsWith("No encuentro eso"));
+        comprobar("pregunta vacía", conversador.responder("   ").equals("Escribe una pregunta sobre el libro."));
+        comprobar("con sinónimos, «mensaje» encuentra la carta",
+                conversador.responder("¿qué decía el mensaje?").contains("[Capítulo 2: La carta]"));
+        comprobar("sin sinónimos, «mensaje» no está en el libro",
+                new Conversador(libro).responder("¿qué decía el mensaje?").startsWith("No encuentro eso"));
+        comprobar("intencion es null cuando hay que buscar en el libro",
+                conversador.intencion("¿qué pasa con la carta?") == null && conversador.intencion("hola") != null);
+        List<Conversador.Cita> pp = conversador.pasajesPara("el puerto y el café", 3);
+        comprobar("pasajesPara devuelve capítulo, texto y puntaje, del mayor al menor",
+                !pp.isEmpty() && pp.get(0).capitulo().equals("Capítulo 3: El puerto")
+                        && (pp.size() < 2 || pp.get(1).puntaje() <= pp.get(0).puntaje()));
+        comprobar("pasajesPara no devuelve nada bajo el umbral", conversador.pasajesPara("dragones", 2).isEmpty());
+        comprobar("\"qué dice el autor sobre X\" busca, no da el autor",
+                conversador.responder("qué dice el autor sobre la lluvia").contains("Esto dice el libro"));
+        comprobar("extracto corta en un espacio y agrega «…»",
+                Conversador.extracto("palabra ".repeat(100), 50).equals("palabra palabra palabra palabra palabra palabra…"));
+        comprobar("extracto no toca un texto corto", Conversador.extracto("corto", 50).equals("corto"));
+    }
+}

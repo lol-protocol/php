@@ -2835,14 +2835,17 @@ function medidas(opc = {}) {
   };
 
   // Saludo: `saludo` 'derecha' levanta la mano derecha de la persona, que de frente queda a la izquierda de quien mira.
+  // 'ambas' levanta las dos manos (un saludo con los dos brazos).
+  const ambas = opc.saludo === 'ambas' || opc.saludo === 'ambos';
   const saludoLado = opc.saludo === 'derecha' ? -1 : opc.saludo === 'izquierda' ? 1 : 0;
+  const saludoLados = ambas ? [-1, 1] : saludoLado ? [saludoLado] : [];
   const ladoLibre = saludoLado ? -saludoLado : 1; // el brazo que lleva la pose especial (cintura, bolsillo)
   const anguloDe = (s) => (pose.angulos ? pose.angulos[s] : grados0);
   const brazos = {};
   // `pose.manos` ('juntas' o 'cruzados') ocupa los dos brazos, así que solo vale sin saludo.
-  const manos = saludoLado === 0 ? pose.manos : undefined;
+  const manos = saludoLados.length === 0 ? pose.manos : undefined;
   for (const s of [1, -1]) {
-    if (s === saludoLado) brazos[s] = brazoSaludo();
+    if (saludoLados.includes(s)) brazos[s] = brazoSaludo();
     else if (manos === 'juntas') brazos[s] = brazoJuntas();
     else if (manos === 'plegaria') brazos[s] = brazoJuntas(true);
     else if (manos === 'jarras') brazos[s] = brazoCintura(s);
@@ -2871,7 +2874,7 @@ function medidas(opc = {}) {
   };
   const piernas = { 1: piernaDe(1), '-1': piernaDe(-1) };
 
-  return { sexo, edad, corpulencia: corp, cm, H, cx, top, suelo, y, w, grados: grados0, pose, brazos, saludoLado, piernas, cabezas, u, hombroX: w.hombro };
+  return { sexo, edad, corpulencia: corp, cm, H, cx, top, suelo, y, w, grados: grados0, pose, brazos, saludoLado, saludoLados, piernas, cabezas, u, hombroX: w.hombro };
 }
 
 
@@ -3092,8 +3095,8 @@ function mangaForma(M, s, tipo, d, vuelo = 0) {
     else if (tipo === 'ajustada') f = 0.9;
     else if (tipo === 'cap') f = 1.1;
     // Con el brazo levantado la manga ancha se recoge hacia el codo: menos vuelo.
-    if (s === M.saludoLado) f = 1 + (f - 1) * 0.55;
-    linea.push([q.x + (s === M.saludoLado ? 0 : s * desp), q.y]);
+    if (M.saludoLados.includes(s)) f = 1 + (f - 1) * 0.55;
+    linea.push([q.x + (M.saludoLados.includes(s) ? 0 : s * desp), q.y]);
     anchos.push((q.w + d * (i === 0 ? 1.15 : 1)) * f);
   }
   return { pts: tubo(linea, anchos, 'plana'), linea, anchos, fin: { x: linea[n - 1][0], y: linea[n - 1][1], w: anchos[n - 1] } };
@@ -4333,7 +4336,7 @@ function renderizar(persona, opciones = {}) {
   // 2. Piel: piernas y pies, torso, brazos, manos y cuello, cada uno proyectando su sombra sobre lo anterior
   const sp = { fill: piel };
   const brazosPiel = [1, -1].map((s) => ({ d: trazoBrazo(M, s), ...sp }));
-  const manosPiel = [1, -1].filter((s) => s !== M.saludoLado).flatMap((s) => trazoMano(M, s).map((d) => ({ d, ...sp })));
+  const manosPiel = [1, -1].filter((s) => !M.saludoLados.includes(s)).flatMap((s) => trazoMano(M, s).map((d) => ({ d, ...sp })));
   cuerpo += capa([...[1, -1].map((s) => ({ d: trazoPierna(M, s), ...sp })), ...[1, -1].map((s) => ({ d: trazoPie(M, s), ...sp }))], 'piel');
   cuerpo += capa([{ d: trazoTorso(M), ...sp }], 'piel');
   for (const b of brazosPiel) cuerpo += capa([b], 'piel');
@@ -4354,14 +4357,14 @@ function renderizar(persona, opciones = {}) {
   }
 
   // 3b. Mano en saludo: encima de la ropa para que ni mangas ni mantos la tapen.
-  if (M.saludoLado) {
+  for (const lado of M.saludoLados) {
     const piezas = [];
     if (prendas.some((p) => p.ranura === 'capa')) {
       const finMax = Math.max(M.y.codo, ...prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga)));
-      if (finMax < M.y.muneca - 2) piezas.push({ d: trazoAntebrazo(M, M.saludoLado, finMax), ...sp });
+      if (finMax < M.y.muneca - 2) piezas.push({ d: trazoAntebrazo(M, lado, finMax), ...sp });
     }
-    for (const d of trazoMano(M, M.saludoLado)) piezas.push({ d, ...sp });
-    cuerpo += `<g data-saludo="${M.saludoLado === -1 ? 'derecha' : 'izquierda'}">${capa(piezas, 'piel')}</g>`;
+    for (const d of trazoMano(M, lado)) piezas.push({ d, ...sp });
+    cuerpo += `<g data-saludo="${lado === -1 ? 'derecha' : 'izquierda'}">${capa(piezas, 'piel')}</g>`;
   }
 
   // 3c. Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía.
@@ -4980,7 +4983,7 @@ const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor
 
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
-const SALUDOS = ['derecha', 'izquierda', 'ninguno', 'ninguna'];
+const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
 const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho'];
 const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras'];
 
@@ -5479,7 +5482,7 @@ const { generarRopaNueva } = __m['generador-ropa'];
  * Opciones (todas opcionales; una opción mal escrita lanza un Error, ver validacion.js): semilla, sexo ('f'|'m'), edad (2 a 100),
  * corpulencia (nombre o número), altura (cm), postura, atuendo (id), region, anio, clase ('baja'|'media'|'alta'), etnia (id, lista,
  * texto con comas o { id: peso }), piel, cabello, barba (true|false|id), peinado, tocado, calzado, paleta ({A,B,C,D} en hex),
- * variacion (0..1), colores ('atuendo'|'prenda'), vestir (ids de prenda o { ranura: id }), saludo ('derecha'|'izquierda'|'ninguno'),
+ * variacion (0..1), colores ('atuendo'|'prenda'), vestir (ids de prenda o { ranura: id }), saludo ('derecha'|'izquierda'|'ambas'|'ninguno'),
  * pose ('casual'|'firme'|'infantil'|'mayor'|'segun-edad' o un objeto parcial: brazoLibre, manos, carga, cabeza…), vista ('frente'|'espalda'),
  * detalle ('minimo'|'medio'|'alto'), contorno ('ninguno'|'suave'), rasgos (true: ojos, cejas y boca suaves), fondo,
  * prendas (lista propia de prendas ya armadas).
@@ -5519,8 +5522,15 @@ function generarPersona(opc = {}) {
       [{ sexo }, 'la edad, la región, el año ni la clase social: no hay atuendo para esa edad'],
     ].filter(([filtro], i, todos) => i === 0 || JSON.stringify(filtro) !== JSON.stringify(todos[i - 1][0]));
     for (const [filtro, relajado] of intentos) {
-      const r = buscarAtuendos(filtro);
+      let r = buscarAtuendos(filtro);
       if (r.length) {
+        // Si se aflojó el año, se prefieren los atuendos de la época más cercana (un maya del 1000 se viste como el
+        // noble que termina en 900 y no como el campesino que empieza en 1700).
+        if (relajado && anio !== undefined && filtro.anio === undefined) {
+          const lejania = (a) => (anio < a.epoca[0] ? a.epoca[0] - anio : anio > a.epoca[1] ? anio - a.epoca[1] : 0);
+          const cerca = Math.min(...r.map(lejania));
+          r = r.filter((a) => lejania(a) === cerca);
+        }
         atuendo = azar.elegir(r);
         if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${atuendo.epoca[0]} a ${atuendo.epoca[1]}).`);
         break;

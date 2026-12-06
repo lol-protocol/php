@@ -1,0 +1,105 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Unit;
+
+use PHPUnit\Framework\TestCase;
+
+/**
+ * El README describe el árbol del proyecto, y cada vez que alguien agregó un archivo, una carpeta o una migración
+ * sin tocarlo, quedó desfasado (pasó con CeldaNumerica, Busqueda, ClienteMenorDeEdad y las migraciones 002 a 004).
+ * Esta guarda no revisa lo que el README dice de cada cosa, solo que la nombre.
+ */
+final class ReadmeNombraLoQueHayTest extends TestCase
+{
+    private static function raiz(): string
+    {
+        return dirname(__DIR__, 2);
+    }
+
+    private static function readme(): string
+    {
+        return (string) file_get_contents(self::raiz() . '/README.md');
+    }
+
+    /** @return list<string> */
+    private static function nombresDe(string $patron): array
+    {
+        $archivos = glob(self::raiz() . '/' . $patron) ?: [];
+        sort($archivos);
+
+        return array_map('basename', $archivos);
+    }
+
+    public function testCadaArchivoDeSrcNombradoPorSuNombreApareceEnElReadme(): void
+    {
+        $readme = self::readme();
+        $sinNombrar = array_values(array_filter(
+            self::nombresDe('src/*.php'),
+            static fn (string $archivo): bool => !str_contains($readme, $archivo),
+        ));
+
+        self::assertSame([], $sinNombrar, 'archivos de src/ que el README no nombra: agregales su fila al árbol de «src/»');
+    }
+
+    public function testCadaCarpetaDeSrcApareceEnElReadme(): void
+    {
+        $readme = self::readme();
+        $carpetas = array_map('basename', glob(self::raiz() . '/src/*', GLOB_ONLYDIR) ?: []);
+        sort($carpetas);
+        $sinNombrar = array_values(array_filter(
+            $carpetas,
+            static fn (string $carpeta): bool => !str_contains($readme, $carpeta . '/'),
+        ));
+
+        self::assertSame([], $sinNombrar, 'carpetas de src/ que el README no nombra');
+    }
+
+    public function testCadaComandoDeBinApareceEnElReadme(): void
+    {
+        $readme = self::readme();
+        $sinNombrar = array_values(array_filter(
+            self::nombresDe('bin/*.php'),
+            static fn (string $archivo): bool => !str_contains($readme, $archivo),
+        ));
+
+        self::assertSame([], $sinNombrar, 'comandos de bin/ que el README no nombra');
+    }
+
+    public function testCadaMigracionApareceEnElReadmeConSuNumero(): void
+    {
+        $readme = self::readme();
+        $sinNombrar = [];
+        foreach (self::nombresDe('database/migraciones/*.sql') as $archivo) {
+            $numero = substr($archivo, 0, 3);
+            if (preg_match('/(?<!\d)' . $numero . '(?!\d)/', $readme) !== 1) {
+                $sinNombrar[] = $archivo;
+            }
+        }
+
+        self::assertSame([], $sinNombrar, 'migraciones que el README no menciona: sumala al resumen de «database/»');
+    }
+
+    public function testElReadmeNoNombraArchivosDeSrcQueYaNoExisten(): void
+    {
+        $existentes = array_merge(
+            self::nombresDe('src/*.php'),
+            self::nombresDe('src/*/*.php'),
+            self::nombresDe('public/*.php'),
+            self::nombresDe('bin/*.php'),
+            self::nombresDe('views/*.php'),
+            self::nombresDe('views/*/*.php'),
+            self::nombresDe('tests/*/*.php'),
+            self::nombresDe('tests/*/*/*.php'),
+            self::nombresDe('_Garbage/*.php'),
+            self::nombresDe('_Garbage/*/*.php'),
+            self::nombresDe('_Garbage/*/*/*.php'),
+        );
+        preg_match_all('/\b([A-Z][A-Za-z]+\.php)\b/', self::readme(), $coincidencias);
+        $inexistentes = array_values(array_diff(array_unique($coincidencias[1]), $existentes));
+        sort($inexistentes);
+
+        self::assertSame([], $inexistentes, 'archivos que el README nombra y ya no existen');
+    }
+}

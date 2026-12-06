@@ -651,7 +651,7 @@ api.searchFormats('A4').then(results => {
 
 - Chrome 90+
 - Firefox 88+
-- Safari 14+
+- Safari 14.1+
 - Edge 90+
 
 ---

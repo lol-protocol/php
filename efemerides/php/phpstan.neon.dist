@@ -1,0 +1,7 @@
+parameters:
+    # Nivel 8: el último que cierra sin tipar a mano cada lectura de datos/modelo.json (con el 9, `mixed` sale por todas
+    # partes porque el modelo es un JSON). Subirlo pide declarar esa forma, no arreglar errores.
+    level: 8
+    paths:
+        - src
+        - pruebas

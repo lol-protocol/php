@@ -29,7 +29,10 @@ $rank = 0;
 $flagged = 0;
 
 foreach (new SplFileObject($list) as $line) {
-    $word = trim(explode(' ', trim((string) $line))[0]);
+    if (!is_string($line)) {
+        continue;
+    }
+    $word = trim(explode(' ', trim($line))[0]);
     if ($word === '') {
         continue;
     }

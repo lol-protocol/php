@@ -29,6 +29,14 @@ classDiagram
         +delArchivo(ruta) list~string~
         +filasDelArchivo(ruta, campos) list~list~string~~
     }
+    class CachePreparacion {
+        +MIN_UNIDADES = 500
+        +MAX_COPIAS = 16
+        +paraRaiz(raiz) CachePreparacion
+        +clave(idioma, ajustes, unidades) string
+        +leer(clave, unidades) Preparado
+        +guardar(clave, preparado) void
+    }
     class Terminal {
         +fallar(mensaje, codigo) never
     }
@@ -111,6 +119,8 @@ classDiagram
     Libro ..> Epub : si es .epub
     Biblioteca --> Libro : arma libros y colecciones
     Biblioteca --> Conversador : lo arma con sus sinónimos
+    Biblioteca --> CachePreparacion : la web guarda los términos de un libro largo
+    Conversador --> CachePreparacion : lee y guarda sus términos
     Lineas ..> Normaliza : leer el archivo
     Idioma ..> Lineas : lee su perfil
     Sinonimos ..> Lineas : lee sus grupos

@@ -1,0 +1,165 @@
+archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
+README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	283	208	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
+bin/cobertura.js	Informe de cobertura del catálogo por país, ordenado por la prioridad genealógica de Listado-paises/priorizacion.csv.	36	26	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+bin/construir.js	Genera dist/ y ejemplos/ (derivados del código) o los comprueba con --comprobar	92	75	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+bin/exportar.js	Convierte un SVG de siluetas-ancestrales a PNG o PDF con Chromium sin interfaz (sin dependencias de npm).	77	61	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+bin/generar.js	CLI: genera una silueta y la escribe en un archivo SVG o la imprime.	129	117	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	5848	4868	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	97	75	Markdown			no	no		n/a	📄
+docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
+ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/borde-suave.svg	Huaso de fiesta con chamanto. Hombre de 44 años; Huaso de fiesta con chamanto (Chile (campo, ciudad y colonia), 1850 a 1970).	1	1	SVG			no	no		n/a	📄
+ejemplos/color-abuela-1960.svg	Abuela chilena de 1960. Mujer de 72 años; Abuela chilena de 1960 (Chile (campo, ciudad y colonia), 1950 a 1985).	1	1	SVG			no	no		n/a	📄
+ejemplos/color-chile-dama-1955.svg	Dama chilena de 1955. Mujer de 36 años; Dama chilena de 1955 (Chile (campo, ciudad y colonia), 1945 a 1968).	1	1	SVG			no	no		n/a	📄
+ejemplos/color-chile-oficinista-1930.svg	Oficinista chileno de 1930. Mujer de 41 años; Oficinista chileno de 1930 (Chile (campo, ciudad y colonia), 1910 a 1965).	1	1	SVG			no	no		n/a	📄
+ejemplos/color-estudiante-1955.svg	Estudiante de 1955. Hombre de 15 años; Estudiante de 1955 (Estados Unidos y Canadá, 1840 a 1980, 1945 a 1965).	1	1	SVG			no	no		n/a	📄
+ejemplos/color-huaso-fiesta.svg	Huaso de fiesta con chamanto. Mujer de 44 años; Huaso de fiesta con chamanto (Chile (campo, ciudad y colonia), 1850 a 1970).	1	1	SVG			no	no		n/a	📄
+ejemplos/color-novia-1940.svg	Novia chilena de 1940. Hombre de 26 años; Novia chilena de 1940 (Chile (campo, ciudad y colonia), 1930 a 1970).	1	1	SVG			no	no		n/a	📄
+ejemplos/color-obrero-overol.svg	Granjero de 1930. Hombre de 39 años; Granjero de 1930 (Estados Unidos y Canadá, 1840 a 1980, 1900 a 1960).	1	1	SVG			no	no		n/a	📄
+ejemplos/color-vaquero-jeans.svg	Vaquero del oeste. Hombre de 34 años; Vaquero del oeste (Estados Unidos y Canadá, 1840 a 1980, 1865 a 1960).	1	1	SVG			no	no		n/a	📄
+ejemplos/detalle-alto-rasgos.svg	Mujer mapuche. Mujer de 36 años; Mujer mapuche (Pueblo mapuche, 1500 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/egipto-noble.svg	Dama egipcia. Mujer de 28 años; Dama egipcia (Egipto antiguo, 2600 a. C. a 300 a. C.).	1	1	SVG			no	no		n/a	📄
+ejemplos/espalda-huaso.svg	Huaso chileno. Mujer de 45 años; Huaso chileno (Chile (campo, ciudad y colonia), 1750 a 1990). Vista de espalda.	1	1	SVG			no	no		n/a	📄
+ejemplos/espalda-mapuche-trenzas.svg	Mujer mapuche. Hombre de 30 años; Mujer mapuche (Pueblo mapuche, 1500 a 1950). Vista de espalda.	1	1	SVG			no	no		n/a	📄
+ejemplos/etnia-aymara-hombre.svg	Minero boliviano. Hombre de 48 años; Minero boliviano (Andes, 1900 a 1985).	1	1	SVG			no	no		n/a	📄
+ejemplos/etnia-europeo-norte-vikingo.svg	Vikingo. Hombre de 35 años; Vikingo (Pueblos celtas y germanos, 750 a 1100).	1	1	SVG			no	no		n/a	📄
+ejemplos/etnia-mapuche-1850.svg	Mujer mapuche con küpam. Mujer de 34 años; Mujer mapuche con küpam (Pueblo mapuche, 1500 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/etnia-mezcla-mapuche-espanol.svg	Hombre mapuche. Hombre de 29 años; Hombre mapuche (Pueblo mapuche, 1500 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/etnia-selknam-1890.svg	Cazador selk&#39;nam. Hombre de 38 años; Cazador selk&#39;nam (Patagonia y Tierra del Fuego, 6000 a. C. a 1930).	1	1	SVG			no	no		n/a	📄
+ejemplos/familia-mapuche-espanol-vasco.svg	Árbol de ascendencia de 3 generaciones. Mujer de 30 años; Mujer mapuche (Pueblo mapuche, 1500 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/gesto-manos-en-las-caderas.svg	Vestuario a medida. Mujer de 34 años con vestuario a medida (Camiseta de manga corta ajustada, Falda midi, Zapatos de vestir).	1	1	SVG			no	no		n/a	📄
+ejemplos/gesto-saludo-en-alto.svg	Vestuario a medida. Hombre de 34 años con vestuario a medida (Camisa de manga corta, Pantalón de vestir, Zapatos de vestir).	1	1	SVG			no	no		n/a	📄
+ejemplos/huaso.svg	Huaso chileno. Hombre de 50 años; Huaso chileno (Chile (campo, ciudad y colonia), 1750 a 1990).	1	1	SVG			no	no		n/a	📄
+ejemplos/inca-hombre.svg	Noble inca. Mujer de 40 años; Noble inca (Andes, 1300 a 1560).	1	1	SVG			no	no		n/a	📄
+ejemplos/japon-kimono.svg	Mujer con kimono. Mujer de 24 años; Mujer con kimono (Asia oriental, 1200 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/lista.json	Lista de ejemplos y opciones con que bin/construir.js genera los SVG de ejemplos/	679	679	JSON			no	no		n/a	📄
+ejemplos/maasai.svg	Maasái. Mujer de 27 años; Maasái (África oriental y austral, 1600 a 2000).	1	1	SVG			no	no		n/a	📄
+ejemplos/mapuche-mujer.svg	Mujer mapuche. Mujer de 36 años; Mujer mapuche (Pueblo mapuche, 1500 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/nina-andina.svg	Mujer andina con pollera. Hombre de 8 años; Mujer andina con pollera (Andes, 1550 a 2000).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-croata-chile.svg	Obrero croata de 1900. Hombre de 52 años; Obrero croata de 1900 (Europa rural y regional, 1880 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-maori.svg	Maorí con korowai. Hombre de 45 años; Maorí con korowai (Oceanía (Australia, Nueva Zelanda y Melanesia), 1200 a 1900).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-minoica.svg	Mujer minoica. Hombre de 26 años; Mujer minoica (Mundo antiguo del Mediterráneo y Asia occidental, 2700 a. C. a 1100 a. C.).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-mongol.svg	Mongola con del y collares. Hombre de 30 años; Mongola con del y collares (Asia central y Mongolia, 1200 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-navajo.svg	Diné (navajo) con falda de volantes. Hombre de 33 años; Diné (navajo) con falda de volantes (Norteamérica, 1850 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-palestina.svg	Palestina con thobe bordado. Mujer de 40 años; Palestina con thobe bordado (Medio Oriente y Persia, 1700 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-tehuana.svg	Tehuana con resplandor. Mujer de 35 años; Tehuana con resplandor (México regional, 1800 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-tibetana.svg	Tibetana con chuba y pangden. Mujer de 28 años; Tibetana con chuba y pangden (Himalaya y Tíbet, 1000 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-vasca.svg	Vasca con mandil y chal. Mujer de 60 años; Vasca con mandil y chal (Europa rural y regional, 1700 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/nuevo-yoruba.svg	Yoruba con buba, iro y gele. Mujer de 38 años; Yoruba con buba, iro y gele (África occidental, 1000 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/pose-brazo-en-bolsillo.svg	Joven con jeans (1965). Mujer de 24 años; Joven con jeans (1965) (Estados Unidos y Canadá, 1840 a 1980, 1955 a 1980).	1	1	SVG			no	no		n/a	📄
+ejemplos/pose-brazos-cruzados.svg	Vestuario a medida. Hombre de 34 años con vestuario a medida (Camisa de manga corta, Pantalón de vestir, Zapatos de vestir).	1	1	SVG			no	no		n/a	📄
+ejemplos/pose-firme.svg	Senador romano. Hombre de 55 años; Senador romano (Roma, 100 a. C. a 400).	1	1	SVG			no	no		n/a	📄
+ejemplos/pose-infantil.svg	Niña campesina europea. Mujer de 8 años; Niña campesina europea (Europa rural y regional, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/pose-mano-en-cintura.svg	Dama chilena de 1955. Mujer de 38 años; Dama chilena de 1955 (Chile (campo, ciudad y colonia), 1945 a 1968).	1	1	SVG			no	no		n/a	📄
+ejemplos/pose-mano-en-el-pecho.svg	Motociclista con chaqueta de cuero. Hombre de 70 años; Motociclista con chaqueta de cuero (Estados Unidos y Canadá, 1840 a 1980, 1950 a 1985).	1	1	SVG			no	no		n/a	📄
+ejemplos/pose-manos-juntas.svg	Vestuario a medida. Mujer de 34 años con vestuario a medida (Camiseta de manga corta ajustada, Falda midi, Zapatos de vestir).	1	1	SVG			no	no		n/a	📄
+ejemplos/pose-natural-1.svg	Huaso de fiesta con chamanto. Mujer de 50 años; Huaso de fiesta con chamanto (Chile (campo, ciudad y colonia), 1850 a 1970).	1	1	SVG			no	no		n/a	📄
+ejemplos/pose-natural-2.svg	Dama chilena de 1955. Mujer de 39 años; Dama chilena de 1955 (Chile (campo, ciudad y colonia), 1945 a 1968).	1	1	SVG			no	no		n/a	📄
+ejemplos/renacimiento-dama.svg	Dama renacentista. Mujer de 26 años; Dama renacentista (Europa, siglos XV al XVIII, 1480 a 1620).	1	1	SVG			no	no		n/a	📄
+ejemplos/roma-senador.svg	Senador romano. Mujer de 55 años; Senador romano (Roma, 100 a. C. a 400).	1	1	SVG			no	no		n/a	📄
+ejemplos/ropa-a-medida-parka.svg	Vestuario a medida. Mujer de 35 años con vestuario a medida (Parka con capucha, Pantalón de pinzas, Botines).	1	1	SVG			no	no		n/a	📄
+ejemplos/ropa-a-medida-safari.svg	Vestuario a medida. Hombre de 42 años con vestuario a medida (Camisa safari, Bermudas, Zapatos oxford).	1	1	SVG			no	no		n/a	📄
+ejemplos/ropa-a-medida-sirena.svg	Vestuario a medida. Mujer de 31 años con vestuario a medida (Vestido de sirena, Estola, Zapatos de taco, Collar de perlas).	1	1	SVG			no	no		n/a	📄
+ejemplos/ropa-a-medida-sudadera.svg	Vestuario a medida. Hombre de 19 años con vestuario a medida (Sudadera con capucha, Jeans de cinco bolsillos, Zapatillas de lona).	1	1	SVG			no	no		n/a	📄
+ejemplos/ropa-nueva-festiva.svg	Ropa nueva (festivo), semilla 21. Mujer de 30 años con ropa nueva (festivo), semilla 21.	1	1	SVG			no	no		n/a	📄
+ejemplos/ropa-nueva-trabajo.svg	Ropa nueva (trabajo), semilla 22. Hombre de 45 años con ropa nueva (trabajo), semilla 22.	1	1	SVG			no	no		n/a	📄
+ejemplos/roto-chileno.svg	Roto chileno del siglo XIX. Mujer de 33 años; Roto chileno del siglo XIX (Chile (campo, ciudad y colonia), 1800 a 1920).	1	1	SVG			no	no		n/a	📄
+ejemplos/saludo-ambas-manos.svg	Vestuario a medida. Mujer de 34 años con vestuario a medida (Camiseta de manga corta ajustada, Falda midi, Zapatos de vestir).	1	1	SVG			no	no		n/a	📄
+ejemplos/saludo-izquierda.svg	Mujer con kimono. Mujer de 22 años; Mujer con kimono (Asia oriental, 1200 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/selknam.svg	Cazador selk&#39;nam. Hombre de 29 años; Cazador selk&#39;nam (Patagonia y Tierra del Fuego, 6000 a. C. a 1930).	1	1	SVG			no	no		n/a	📄
+ejemplos/sin-saludo.svg	Huaso chileno. Hombre de 50 años; Huaso chileno (Chile (campo, ciudad y colonia), 1750 a 1990).	1	1	SVG			no	no		n/a	📄
+ejemplos/tipo-abrigo-piel.svg	Dama con abrigo de piel y vestido de 1950. Hombre de 44 años; Dama con abrigo de piel y vestido de 1950 (Europa, siglos XIX y XX, 1920 a 1965).	1	1	SVG			no	no		n/a	📄
+ejemplos/tipo-halter-palazzo.svg	Joven con top halter y pantalón palazzo. Mujer de 27 años; Joven con top halter y pantalón palazzo (Estados Unidos y Canadá, 1840 a 1980, 1965 a 1985).	1	1	SVG			no	no		n/a	📄
+ejemplos/vikinga.svg	Mujer vikinga. Hombre de 31 años; Mujer vikinga (Pueblos celtas y germanos, 750 a 1100).	1	1	SVG			no	no		n/a	📄
+ejemplos/xix-victoriana.svg	Dama victoriana. Hombre de 41 años; Dama victoriana (Europa, siglos XIX y XX, 1840 a 1900).	1	1	SVG			no	no		n/a	📄
+galeria.html	Galería interactiva: elige región, atuendo y rasgos, genera ropa nueva y descarga el SVG (usa dist/)	250	249	HTML		65	no	no		sí	🧪📏
+package.json	Metadatos del paquete (ES modules, Node ≥22, sin dependencias) y atajos de npm	15	15	JSON			no	no		n/a	📄
+prendas.html	Muestra cada prenda del catálogo sola y sobre un niño, un adulto y un anciano corpulento	105	100	HTML		85	no	no		sí	🧪
+pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glob 'pruebas/*.test.js' no lo ejecuta).	42	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/catalogo-integridad.test.js	Revisiones del catálogo que no se ven al dibujar: que un traje no use un tinte de otra época sin avisar	101	87	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/catalogo.test.js	Pruebas del catálogo: ids únicos y en ASCII, colores hex válidos, plantillas y ranuras que existen	95	83	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	56	47	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	111	100	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/colores-prendas.test.js	Pruebas de los perfiles de color: tintes que existen, pesos positivos y catálogos que suman 100 %	150	132	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/documentacion.test.js	El README de la carpeta no debe quedarse atrás del código: las cifras del catálogo y los archivos que describe.	40	34	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/ejemplos.test.js	Los ejemplos commiteados deben ser lo que el código genera hoy. `node bin/construir.js --comprobar` lo mira en la CI;	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
+pruebas/empaquetado.test.js	Pruebas de dist/: el paquete sin módulos da el mismo SVG que src/ y no trae import ni export	24	21	JavaScript	Node >=22	90	no	no		es prueba	🧪📏
+pruebas/espalda.test.js	Vista de espalda: la figura reflejada, sin rostro ni barba y sin las prendas ni los detalles que solo se ven por delante.	79	69	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/etnia.test.js	Pruebas de las etnias: datos válidos y estimación de región, atuendo, rasgos y año	128	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/exportar.test.js	bin/exportar.js: PNG y PDF con Chromium sin interfaz. Las pruebas que lo necesitan se omiten si no hay navegador.	46	41	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/familia.test.js	Árbol de ascendencia: estructura, coherencia de fechas y etnias, dibujo y errores.	103	91	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/generador.test.js	Pruebas del generador: semillas, filtros de región, año, sexo y clase, y qué pasa si no hay coincidencia	125	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/paginas.test.js	Las páginas HTML (galeria.html, prendas.html) se abren desde el disco con dist/: aquí se comprueba, sin navegador,	71	59	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos naturales y simetría	115	103	JavaScript	Node >=22	65	no	no		es prueba	🧪📏
+pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	116	101	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
+pruebas/pueblos.test.js	Los pueblos agregados por cobertura de país (sami, finés, romaní, bálticos, afrikáner, malayo del Cabo, francocanadiense,	44	38	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/ropa-nueva.test.js	Pruebas de la ropa nueva: escotes, mangas, formas de falda y demás variantes de las plantillas	151	135	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	80	69	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/saludo.test.js	Pruebas del saludo: mano derecha o izquierda, altura de la mano y sin saludo	72	63	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/validacion.test.js	Un error de uso (valor mal escrito, fuera de rango o peso inválido) debe fallar con un mensaje claro,	97	83	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	43	36	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+src/cabeza-peinados.js	Peinados y barbas.	174	157	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/cabeza-tocados.js	Tocados.	182	178	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/cabeza.js	Cabeza de frente, orejas, rostro opcional, peinados, barbas y tocados.	66	50	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/cobertura.js	Cobertura del catálogo por país: cruza la prioridad genealógica de cada país (Listado-paises/priorizacion.csv) con las	96	72	JavaScript	Node >=22	90	sí	no	🟢🟡🔴✔	sí	💬🧪🔣
+src/cuerpo-manos.js	Manos y antebrazo.	81	68	JavaScript	Node >=22	75	sí	no		no	💬
+src/cuerpo-miembros.js	Torso, brazos, piernas, pie, cuello y deformación.	143	106	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/cuerpo-pose.js	Constantes, tablas y poses del cuerpo.	140	101	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/cuerpo.js	Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.	170	139	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/datos/atuendos-ampliados.js	Atuendos de la ampliación. Misma forma que atuendos.js. El campo `conf` marca cuán específica y respaldada es la	171	151	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/datos/atuendos-cobertura.js	Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al	26	21	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/datos/atuendos-epocas.js	Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,	17	11	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/datos/atuendos-infantiles.js	Atuendos de niños y niñas (hasta 12 años) de las regiones y épocas más usadas. Sin ellos un niño se vestía como un adulto	32	26	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/datos/atuendos-mas.js	Más atuendos: invierno y abrigo, gala, viaje, oficios y ceremonias, de la Antigüedad a 1985. Misma forma que atuendos.js.	64	56	JavaScript	Node >=22	75	sí	no		no	💬
+src/datos/atuendos-moda.js	Atuendos que usan los tipos de ropa nuevos (tirantes, halter, sirena, trapecio, capuchas, pieles, pantalones y faldas	66	57	JavaScript	Node >=22	75	sí	no		no	💬
+src/datos/atuendos-pueblos.js	Atuendos de los pueblos de etnias-pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son	35	30	JavaScript	Node >=22	75	sí	no		no	💬
+src/datos/atuendos-siglo20.js	Atuendos de 1850 a 1980 (la ropa de abuelos y bisabuelos) y variantes históricas de oficios. Misma forma que	133	118	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/datos/atuendos.js	Atuendos completos: una combinación de prendas del catálogo (prendas.js) típica de una región, una época,	184	155	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/datos/ayuda.js	Ayudantes para escribir los datos de forma compacta.	62	42	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/datos/colores-prendas.js	Catálogo de colores por prenda, con la probabilidad de cada color.	290	243	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/datos/colores.js	Pieles, cabellos y tintes con nombre. Los tintes traen época y costo aproximados para que el	159	143	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/datos/etnias-ampliadas.js	Etnias y culturas de la ampliación. Misma forma y misma advertencia que etnias.js: promedios aproximados de	94	79	JavaScript	Node >=22	75	sí	no		no	💬
+src/datos/etnias-cobertura.js	Pueblos que le faltaban al catálogo para que la cobertura por país tuviera ropa propia (ver `src/cobertura.js`)	16	11	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/datos/etnias-pueblos.js	Pueblos que faltaban respecto de los países de mayor prioridad genealógica de Listado-paises/: sami, finés, romaní,	22	16	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/datos/etnias.js	Pueblos y culturas para estimar, a partir de la etnia, la región del atuendo, la piel, el cabello, los peinados,	69	52	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/datos/prendas-ampliadas.js	Prendas de la ampliación: Asia central y el Himalaya, Europa regional, el mundo antiguo, África, la India y el	119	106	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/datos/prendas-moda.js	Prendas con los tipos de ropa nuevos: escotes de tirantes, halter, asimétrico y corazón; mangas farol, pagoda, cap y	87	74	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/datos/prendas-pueblos.js	Prendas de los pueblos agregados por cobertura de país (ver etnias-pueblos.js). Misma forma que prendas.js; su color	8	4	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/datos/prendas-regionales-2.js	Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas.js.	34	30	JavaScript	Node >=22	75	sí	no		no	💬
+src/datos/prendas-siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	88	76	JavaScript	Node >=22	75	sí	no		no	💬
+src/datos/prendas.js	Catálogo de prendas. Cada una es una plantilla (src/prendas.js) con sus parámetros, la ranura donde se	245	228	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/espalda.js	Vista de espalda. La silueta de un cuerpo visto por detrás es la del frente reflejada, así que la figura se dibuja igual y se	30	18	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/familia.js	Árbol de ascendencia en un solo SVG: la persona abajo y, encima, sus padres, abuelos y bisabuelos, cada uno con la ropa	129	99	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/generador-catalogo.js	Consulta del catálogo de atuendos.	50	32	JavaScript	Node >=22	75	sí	no		no	💬
+src/generador-color.js	Paletas y colores de las prendas.	141	107	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/generador-persona.js	Piel, cabello, etnia y estatura.	103	80	JavaScript	Node >=22	75	sí	no		no	💬
+src/generador-ropa.js	Ropa nueva elegida al azar.	91	71	JavaScript	Node >=22	75	sí	no		no	💬
+src/generador.js	Generador de personas: elige un atuendo del catálogo (o inventa uno), le pone colores y devuelve la	233	193	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/index.js	Punto de entrada de la biblioteca: reexporta el generador, el árbol de ascendencia y el resto de la API	2	2	JavaScript	Node >=22	90	no	no		sí	🧪📏
+src/patrones.js	Patrones de tela como <pattern> de SVG. Cada uno recibe dos colores y una escala.	26	23	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/prendas.js	Plantillas de prendas. Cada una recibe las medidas del cuerpo (M), sus parámetros (p), los colores ya	31	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/prendas/accesorio.js	Plantilla de prenda: accesorios (joyas, bolsos y similares)	28	27	JavaScript	Node >=22	90	no	no		sí	🧪📏
+src/prendas/bandolera.js	Plantilla de prenda: bandolera cruzada sobre el torso	11	10	JavaScript	Node >=22	65	no	no		no	📏
+src/prendas/calzado.js	Plantilla de prenda: calzado (zapatos, botas, sandalias)	62	61	JavaScript	Node >=22	85	no	no		sí	🧪
+src/prendas/capa.js	Plantilla de prenda: capas y mantos	41	39	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/prendas/chal.js	Plantilla de prenda: chales y estolas	20	19	JavaScript	Node >=22	65	no	no		no	📏
+src/prendas/chaqueta.js	Plantilla de prenda: chaquetas, abrigos y prendas abiertas del torso	43	41	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/prendas/comun.js	Piezas que comparten las plantillas de prendas: medidas del cuerpo vestido, escotes, bajos, mangas y adornos.	301	258	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/prendas/cuello.js	Plantilla de prenda: cuellos, bufandas y adornos del cuello	104	103	JavaScript	Node >=22	65	no	no		sí	🧪📏
+src/prendas/delantal.js	Plantilla de prenda: delantales	17	16	JavaScript	Node >=22	90	no	no		sí	🧪📏
+src/prendas/drapeado.js	Plantilla de prenda: telas drapeadas (toga, himation, sari y similares)	36	32	JavaScript	Node >=22	75	sí	no		no	💬
+src/prendas/faja.js	Plantilla de prenda: fajas y cinturones	22	21	JavaScript	Node >=22	90	no	no		sí	🧪📏
+src/prendas/falda.js	Plantilla de prenda: faldas (campana, sirena, globo, lápiz…)	39	38	JavaScript	Node >=22	85	no	no		sí	🧪
+src/prendas/mono.js	Plantilla de prenda: monos y vestidos enteros de una pieza	9	7	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/prendas/pantalon.js	Plantilla de prenda: pantalones, calzones y bermudas	57	56	JavaScript	Node >=22	85	no	no		sí	🧪
+src/prendas/poncho.js	Plantilla de prenda: ponchos	29	28	JavaScript	Node >=22	65	no	no		no	📏
+src/prendas/taparrabo.js	Plantilla de prenda: taparrabos y paños de cintura	15	14	JavaScript	Node >=22	65	no	no		no	📏
+src/prendas/tunica.js	Plantilla de prenda: túnicas, camisas y vestidos de torso	69	63	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/svg-ayudas.js	Ayudas del dibujo: contexto, hash, rutas y validación.	78	59	JavaScript	Node >=22	75	sí	no		no	💬
+src/svg.js	Dibuja una persona descrita por `generarPersona` como SVG.	216	171	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/tipos-de-ropa.js	Fuente única de los tipos de ropa que entienden las plantillas (src/prendas.js): qué parámetros acepta cada una y	102	79	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/util.js	Utilidades sin dependencias: azar con semilla, color y trazos suaves.	181	144	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/validacion.js	Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,	76	67	JavaScript	Node >=22	100	sí	no		sí	💬🧪

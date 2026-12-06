@@ -128,7 +128,7 @@ export function renderizar(persona, opciones = {}) {
   // 2. Piel: piernas y pies, torso, brazos, manos y cuello, cada uno proyectando su sombra sobre lo anterior
   const sp = { fill: piel };
   const brazosPiel = [1, -1].map((s) => ({ d: trazoBrazo(M, s), ...sp }));
-  const manosPiel = [1, -1].filter((s) => s !== M.saludoLado).flatMap((s) => trazoMano(M, s).map((d) => ({ d, ...sp })));
+  const manosPiel = [1, -1].filter((s) => !M.saludoLados.includes(s)).flatMap((s) => trazoMano(M, s).map((d) => ({ d, ...sp })));
   cuerpo += capa([...[1, -1].map((s) => ({ d: trazoPierna(M, s), ...sp })), ...[1, -1].map((s) => ({ d: trazoPie(M, s), ...sp }))], 'piel');
   cuerpo += capa([{ d: trazoTorso(M), ...sp }], 'piel');
   for (const b of brazosPiel) cuerpo += capa([b], 'piel');
@@ -149,14 +149,14 @@ export function renderizar(persona, opciones = {}) {
   }
 
   // 3b. Mano en saludo: encima de la ropa para que ni mangas ni mantos la tapen.
-  if (M.saludoLado) {
+  for (const lado of M.saludoLados) {
     const piezas = [];
     if (prendas.some((p) => p.ranura === 'capa')) {
       const finMax = Math.max(M.y.codo, ...prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga)));
-      if (finMax < M.y.muneca - 2) piezas.push({ d: trazoAntebrazo(M, M.saludoLado, finMax), ...sp });
+      if (finMax < M.y.muneca - 2) piezas.push({ d: trazoAntebrazo(M, lado, finMax), ...sp });
     }
-    for (const d of trazoMano(M, M.saludoLado)) piezas.push({ d, ...sp });
-    cuerpo += `<g data-saludo="${M.saludoLado === -1 ? 'derecha' : 'izquierda'}">${capa(piezas, 'piel')}</g>`;
+    for (const d of trazoMano(M, lado)) piezas.push({ d, ...sp });
+    cuerpo += `<g data-saludo="${lado === -1 ? 'derecha' : 'izquierda'}">${capa(piezas, 'piel')}</g>`;
   }
 
   // 3c. Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía.

@@ -8,25 +8,18 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino, en 
 
 ## Contenido
 
-| Archivo | Qué es |
+El inventario archivo por archivo (qué hace cada uno, lenguaje y versión, líneas, calidad y marcas) vive en [`manifiesto.tsv`](manifiesto.tsv). Tiene una fila por archivo versionado de la carpeta (menos él mismo), con cabecera y separado por tabuladores, y lo escribe el script común del repo: desde la raíz, `python3 .github/scripts/manifiesto.py signos-zodiacales` (y `--comprobar` verifica que esté al día). Los generados (`constelaciones/*.svg`, `constelaciones-sin-fondo/*.svg`, `por-idioma/*.md`, `revision/*.csv`, `galeria.html` y `datos/vectores.json`) no se editan a mano: los escribe `python3 generar.py`.
+
+| Columna | Qué es |
 |---|---|
-| `datos/signos.json` | La fuente de verdad: nombres, descripciones, rasgos, fechas, troncos celestes, términos traducidos y la figura de cada signo. |
-| `datos/anio-nuevo-lunar.json` | La fecha del Año Nuevo lunar de cada año, de 1900 a 2099. |
-| `datos/espiritus.json` | Los 72 ángeles y los 72 demonios: nombre, coro o rango, legiones y cualidades, más un glosario de 158 cualidades traducidas a los 30 idiomas y los textos de las tablas. |
-| `datos/arboles.json` | Tres sistemas de árboles: el calendario celta (13 meses), el horóscopo de los árboles (21) y los árboles de los 27 nakshatras, con nombres en 30 idiomas, nombre científico y rasgos. |
-| `datos/numerologia.json` | El número del camino de vida (1 a 9 y los maestros 11, 22 y 33) con sus rasgos en 30 idiomas, y los textos de su tabla. |
-| `datos/vectores.json` | Las respuestas de `zodiaco.py` a un conjunto fijo de entradas (cada día del año, cada año de 1900 a 2099, cada par de signos…), que comparten Python y PHP. Generado, no editar a mano. |
-| `CHANGELOG.md` | Historial de cambios de los datos. Su primera entrada tiene que coincidir con `version` de `datos/signos.json`. |
-| `zodiaco.py` | Consultas: `signo_occidental(fecha)`, `cuspide(fecha)`, `animal_chino(anio)`, `animal_chino_de_fecha(fecha)`, `anios_del_animal(id, desde, hasta)`, `version()` y `revision(idioma)`, entre otras (ver «Uso»). |
-| `php/` | El port a PHP de `zodiaco.py` (`php/src/Zodiaco.php`) y sus pruebas (`php/pruebas/ejecutar.php`). Sin dependencias. |
-| `generar.py` | Script de entrada: valida el JSON y genera lo demás. La lógica está en `generar_*.py` (rutas, constantes, `generar_validar*.py`, `generar_svg.py`, `generar_fichas*.py`, `generar_galeria*.py` y `generar_vectores*.py`); `generar.py` los reexporta. Solo usa la biblioteca estándar de Python 3. |
-| `pruebas.py` | Pruebas de los datos, las consultas y lo generado (`unittest`). |
-| `pruebas_navegador.py` | Abre la galería en Chromium y la recorre en los 30 idiomas (Playwright). |
-| `constelaciones/*.svg` | Una ilustración por signo (24) sobre fondo de cielo nocturno, más `conejo-vi.svg`. Generadas, no editar a mano. |
-| `constelaciones-sin-fondo/*.svg` | Las mismas 25, transparentes y en `currentColor`. Generadas. |
-| `por-idioma/*.md` | Una ficha por idioma (30) y un índice. Generadas, no editar a mano. |
-| `revision/*.csv` | Un paquete por idioma (30) con todos sus textos, al lado del español y el inglés, para que lo revise una persona nativa. Generados: las correcciones van en `datos/*.json`. |
-| `galeria.html` | Página para ver las ilustraciones con su nombre y descripción en cada idioma. Generada. |
+| `archivo`, `descripcion` | ruta desde esta carpeta y qué hace; la descripción la escribe una persona y el script la conserva al regenerar |
+| `lineas`, `lineas_codigo` | líneas totales y líneas de código (sin comentarios ni vacías) |
+| `lenguaje`, `version` | lenguaje y versión que declara el proyecto (aquí no declara ninguna: queda vacía) |
+| `calidad`, `marcas` | nota de 0 a 100 solo para el código y los emojis que la explican; la fórmula y la leyenda están en `.github/scripts/manifiesto/calidad.py` |
+| `comentarios`, `datos_en_duro`, `emojis` | si tiene comentarios, si trae datos escritos en duro y los emojis que contiene |
+| `pruebas` | qué prueba lo nombra |
+
+No se engancha a la CI (cualquier cambio de código cambia un número): al cambiar archivos, regenéralo y commitea lo que cambie.
 
 ### Idiomas
 

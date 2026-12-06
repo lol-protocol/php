@@ -56,7 +56,8 @@ siguiente es lo que los cubre.
 - **Acusaciones en otros idiomas**: español e inglés tienen los patrones completos;
   portugués, francés, italiano y alemán, los básicos (delito, condena, salud, vida
   privada, orientación sexual), escritos sin revisión de un hablante nativo. Los
-  otros 27 idiomas sólo detectan insultos.
+  otros 27 idiomas sólo detectan insultos; el neerlandés y el polaco tienen las
+  acusaciones de delito escritas y apagadas (`'enabled' => false`) hasta la revisión.
 - **Personas identificables sin nombre**: «el decano de Ingeniería», «el
   carnicero de la calle Maipú».
 - **Imágenes y archivos**: una foto con texto, un PDF o un audio no pasan por el filtro.

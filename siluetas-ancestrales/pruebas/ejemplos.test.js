@@ -23,3 +23,10 @@ test('no sobra ningún .svg en ejemplos/ que no esté en lista.json, y cada arch
   const enDisco = readdirSync(DIR).filter((f) => f.endsWith('.svg')).map((f) => f.replace(/\.svg$/, '')).sort();
   assert.deepEqual(enDisco, [...nombres].sort());
 });
+
+test('los ejemplos que no muestran una etnia fijan su atuendo, para no cambiar cuando crece el catálogo', () => {
+  for (const e of lista) {
+    if (e.tipo === 'familia' || e.opciones.etnia) continue; // la familia y los de etnia eligen a propósito
+    assert.ok(e.opciones.atuendo, `${e.archivo} no fija su atuendo: su dibujo cambiaría al agregar atuendos`);
+  }
+});

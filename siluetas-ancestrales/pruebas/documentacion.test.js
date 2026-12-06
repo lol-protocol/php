@@ -21,9 +21,11 @@ test('las cifras de la tabla del README coinciden con el catálogo', () => {
   assert.match(fila('Peinados, barbas, tocados'), new RegExp(`^${c.peinados}, ${c.barbas} y ${c.tocados}`));
 });
 
-test('el README nombra todos los archivos de src/ y de bin/', () => {
-  for (const f of readdirSync(join(RAIZ, 'src')).filter((x) => x.endsWith('.js') && x !== 'index.js')) assert.ok(readme.includes(`src/${f}`), `el README no menciona src/${f}`);
-  for (const f of readdirSync(join(RAIZ, 'bin')).filter((x) => x.endsWith('.js'))) assert.ok(readme.includes(`bin/${f}`), `el README no menciona bin/${f}`);
+test('el README apunta al manifiesto y el manifiesto nombra todos los archivos de src/ y de bin/', () => {
+  assert.ok(readme.includes('manifiesto.tsv'), 'el README no menciona manifiesto.tsv');
+  const manifiesto = readFileSync(join(RAIZ, 'manifiesto.tsv'), 'utf8').split('\n').map((l) => l.split('\t')[0]);
+  for (const f of readdirSync(join(RAIZ, 'src')).filter((x) => x.endsWith('.js'))) assert.ok(manifiesto.includes(`src/${f}`), `el manifiesto no menciona src/${f}`);
+  for (const f of readdirSync(join(RAIZ, 'bin')).filter((x) => x.endsWith('.js'))) assert.ok(manifiesto.includes(`bin/${f}`), `el manifiesto no menciona bin/${f}`);
 });
 
 test('el README no dice que solo hay vista frontal ni cifras viejas de pruebas', () => {

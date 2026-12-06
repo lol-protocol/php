@@ -44,9 +44,15 @@ web-animations/
 │   ├── guides/                        Patrones DRY y módulos compartidos
 │   ├── analysis/                      Reportes de errores y su estado actual
 │   └── testing/                       Guías de testing, accesibilidad y rendimiento
+├── manifiesto.tsv                     Un renglón por archivo versionado (descripción, líneas,
+│                                      lenguaje, calidad, comentarios, datos en duro, emojis, pruebas)
 └── _Garbage/                          Archivos obsoletos que ninguna página carga
                                        (ver su README)
 ```
+
+`manifiesto.tsv` detalla cada `animacion-<id>.{html,css,js}` uno por uno (no solo el patrón de
+arriba). Lo escribe `python3 .github/scripts/manifiesto.py web-animations` (desde la raíz del
+repo); `--comprobar` dice si quedó desactualizado. Las descripciones se conservan entre corridas.
 
 ## Crear una animación
 

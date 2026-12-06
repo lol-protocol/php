@@ -331,16 +331,59 @@ final class Efemerides
     }
 
     /**
-     * El signo de una longitud tropical, o sideral (Lahiri) si se pide.
+     * El signo de una longitud tropical, o sideral (Lahiri) si se pide. Con el zodiaco sideral hace falta `$jdUT`: la
+     * ayanamsa crece unos 50″ al año y sin la fecha el resultado sería un signo equivocado.
      *
      * @return array{signo: string, indice: int, grado: float}
      */
-    public static function signoDeLongitud(float $longitud, string $sistema = 'tropical', float $jdUT = self::J2000): array
+    public static function signoDeLongitud(float $longitud, string $sistema = 'tropical', ?float $jdUT = null): array
     {
         self::comprobarSistema($sistema);
-        $l = self::normalizar($longitud - ($sistema === 'sideral' ? self::ayanamsa($jdUT) : 0.0));
+        if (!is_finite($longitud)) {
+            throw new InvalidArgumentException('longitud debe ser un número finito');
+        }
+        if ($sistema === 'sideral') {
+            if ($jdUT === null || !is_finite($jdUT)) {
+                throw new InvalidArgumentException('con el zodiaco sideral hace falta jdUT, el día juliano: la ayanamsa cambia con los años');
+            }
+        }
+        $l = self::normalizar($longitud - ($sistema === 'sideral' ? self::ayanamsa((float) $jdUT) : 0.0));
         $indice = min(11, (int) floor($l / 30));
         return ['signo' => self::signos()[$indice], 'indice' => $indice, 'grado' => $l - $indice * 30];
+    }
+
+    /**
+     * La incertidumbre declarada, en grados, de la longitud de un cuerpo en un día juliano: el error máximo medido contra
+     * JPL Horizons en ese tramo de años, con holgura (ver «incertidumbre_grados» en datos/modelo.json).
+     */
+    public static function incertidumbre(string $cuerpo, float $jd): float
+    {
+        $tabla = self::modelo()['incertidumbre_grados'];
+        if (!isset($tabla['por_cuerpo'][$cuerpo])) {
+            throw new InvalidArgumentException("cuerpo desconocido: '$cuerpo'");
+        }
+        $lista = $tabla['por_cuerpo'][$cuerpo];
+        $anio = self::anioDecimal($jd);
+        $lim = $tabla['tramos_hasta_anio'];
+        return (float) $lista[$anio < $lim[0] ? 0 : ($anio < $lim[1] ? 1 : ($anio < $lim[2] ? 2 : 3))];
+    }
+
+    /**
+     * Qué tan cerca está una longitud (ya en el zodiaco que se use) del límite de su signo: los grados que le faltan al
+     * límite más cercano y el signo que hay al otro lado.
+     *
+     * @return array{margen: float, vecino: string}
+     */
+    public static function margenDeSigno(float $longitud): array
+    {
+        $l = self::normalizar($longitud);
+        $indice = min(11, (int) floor($l / 30));
+        $grado = $l - $indice * 30;
+        $cercaDelInicio = $grado < 15;
+        return [
+            'margen' => $cercaDelInicio ? $grado : 30 - $grado,
+            'vecino' => self::signos()[$cercaDelInicio ? ($indice + 11) % 12 : ($indice + 1) % 12],
+        ];
     }
 
     /**
@@ -359,9 +402,11 @@ final class Efemerides
     }
 
     /**
-     * Todo para un instante (día juliano en UT): longitud, signo y grado de cada cuerpo, y la fase de la Luna.
+     * Todo para un instante (día juliano en UT): longitud, signo y grado de cada cuerpo, y la fase de la Luna. Cada cuerpo
+     * trae además qué tan cerca está del límite de su signo («margen_grados», y el «signo_vecino» al otro lado) y «dudoso»:
+     * verdadero si ese margen es menor que la incertidumbre del cálculo, o sea, si el signo real podría ser el vecino.
      *
-     * @return array{jd: float, sistema: string, cuerpos: array<string, array{longitud: float, signo: string, grado: float}>, luna: array{fase: string, elongacion: float, iluminacion: float}}
+     * @return array{jd: float, sistema: string, cuerpos: array<string, array{longitud: float, signo: string, grado: float, margen_grados: float, signo_vecino: string, incertidumbre_grados: float, dudoso: bool}>, luna: array{fase: string, elongacion: float, iluminacion: float}}
      */
     public static function posiciones(float $jdUT, string $sistema = 'tropical'): array
     {
@@ -370,22 +415,88 @@ final class Efemerides
         $cuerpos = [];
         foreach (self::cuerpos() as $c) {
             $g = self::signoDeLongitud($lon[$c], $sistema, $jdUT);
+            $mostrada = self::normalizar($lon[$c] - ($sistema === 'sideral' ? self::ayanamsa($jdUT) : 0.0));
+            $m = self::margenDeSigno($mostrada);
+            $inc = self::incertidumbre($c, $jdUT);
             $cuerpos[$c] = [
-                'longitud' => self::normalizar($lon[$c] - ($sistema === 'sideral' ? self::ayanamsa($jdUT) : 0.0)),
+                'longitud' => $mostrada,
                 'signo' => $g['signo'],
                 'grado' => $g['grado'],
+                'margen_grados' => $m['margen'],
+                'signo_vecino' => $m['vecino'],
+                'incertidumbre_grados' => $inc,
+                'dudoso' => $m['margen'] < $inc,
             ];
         }
         return ['jd' => $jdUT, 'sistema' => $sistema, 'cuerpos' => $cuerpos, 'luna' => self::faseLunar($lon['sol'], $lon['luna'])];
     }
 
     /**
+     * Los signos por los que pasa cada cuerpo entre dos instantes, en orden de aparición, mirando cada hora. No basta
+     * comparar el principio con el final: un planeta que cruza el límite de un signo y retrocede el mismo día (movimiento
+     * retrógrado en la cúspide) empieza y termina en el mismo signo, pero estuvo en el otro.
+     *
+     * @return array<string, list<string>>
+     */
+    private static function signosDelDia(float $jdInicio, string $sistema): array
+    {
+        $signos = [];
+        foreach (self::cuerpos() as $c) {
+            $signos[$c] = [];
+        }
+        for ($h = 0; $h <= 24; $h++) {
+            $jd = $h === 24 ? $jdInicio + 1 - 1e-9 : $jdInicio + $h / 24;
+            $lon = self::longitudes($jd);
+            foreach (self::cuerpos() as $c) {
+                $s = self::signoDeLongitud($lon[$c], $sistema, $jd)['signo'];
+                if (!in_array($s, $signos[$c], true)) {
+                    $signos[$c][] = $s;
+                }
+            }
+        }
+        return $signos;
+    }
+
+    private static function antesDel25DeMarzo(int $mes, int $dia): bool
+    {
+        return $mes < 3 || ($mes === 3 && $dia < 25);
+    }
+
+    /**
+     * El año moderno de una fecha escrita en «estilo antiguo», con el año empezando el 25 de marzo (Inglaterra y sus
+     * colonias hasta 1751, Escocia hasta 1599, y otros lugares con otras fechas): el 1 de febrero de «1731» es, para el
+     * calendario de hoy, el 1 de febrero de 1732. Del 25 de marzo al 31 de diciembre, el año es el mismo.
+     */
+    public static function anioDeEstiloAntiguo(int $anio, int $mes, int $dia): int
+    {
+        return self::antesDel25DeMarzo($mes, $dia) ? $anio + 1 : $anio;
+    }
+
+    /**
+     * La doble fecha con que se anotaban los días de enero al 24 de marzo («1731/32»), o null si la fecha no la lleva. Solo
+     * tiene sentido para fechas del calendario juliano escritas en un lugar donde el año empezaba el 25 de marzo.
+     */
+    public static function dobleFecha(int $anio, int $mes, int $dia): ?string
+    {
+        if (!self::antesDel25DeMarzo($mes, $dia)) {
+            return null;
+        }
+        $siguiente = $anio + 1;
+        $sufijo = $siguiente % 100 === 0 ? (string) $siguiente : substr('0' . ((($siguiente % 100) + 100) % 100), -2);
+        return $anio . '/' . $sufijo;
+    }
+
+    /**
      * Las posiciones de una fecha. Con «hora» (0 a 24, hora local) y «zona» (horas de diferencia con UT: -5 para Colombia),
      * son las de ese instante. Sin hora, lo único honesto es el día entero: la Luna recorre unos 13° al día y puede
      * cambiar de signo, así que se devuelve la posición al mediodía local y los signos posibles («signos», uno solo si no
-     * cambia ese día). «zona» es 0 si no se da. «sistema» es «tropical» (por omisión) o «sideral».
+     * cambia ese día; se miran cada hora). «zona» es 0 si no se da. «sistema» es «tropical» (por omisión) o «sideral».
      *
-     * @param array{hora?: float|int|null, zona?: float|int, sistema?: string} $opciones
+     * «anioDesdeMarzo»: true dice que el año de la fecha se escribió con el año empezando el 25 de marzo («estilo antiguo»):
+     * de enero al 24 de marzo se calcula para el año siguiente. Solo vale con el calendario juliano. La fecha con que se
+     * calculó queda en «fecha_calculada».
+     *
+     * @param array{hora?: float|int|null, zona?: float|int, sistema?: string, anioDesdeMarzo?: bool} $opciones
      * @return array<string, mixed>
      */
     public static function posicionesDeUnaFecha(int $anio, int $mes, int $dia, string $calendario, array $opciones = []): array
@@ -396,9 +507,17 @@ final class Efemerides
         if (!is_finite($zona) || $zona < -14 || $zona > 14) {
             throw new InvalidArgumentException('zona debe estar entre -14 y 14 horas');
         }
-        $jd0 = self::validarFecha($anio, $mes, $dia, $calendario) - $zona / 24;
+        $anioCalculo = $anio;
+        if (($opciones['anioDesdeMarzo'] ?? false) === true) {
+            self::comprobarCalendario($calendario);
+            if ($calendario !== 'juliano') {
+                throw new InvalidArgumentException("anioDesdeMarzo solo vale con el calendario 'juliano'");
+            }
+            $anioCalculo = self::anioDeEstiloAntiguo($anio, $mes, $dia);
+        }
+        $jd0 = self::validarFecha($anioCalculo, $mes, $dia, $calendario) - $zona / 24;
+        $fechaCalculada = ['anio' => $anioCalculo, 'mes' => $mes, 'dia' => $dia, 'calendario' => $calendario];
         $hora = $opciones['hora'] ?? null;
-        $cuerpos = self::cuerpos();
         if ($hora !== null) {
             $hora = (float) $hora;
             if (!is_finite($hora) || $hora < 0 || $hora >= 24) {
@@ -407,23 +526,16 @@ final class Efemerides
             $uno = self::posiciones($jd0 + $hora / 24, $sistema);
             $uno['preciso'] = true;
             $uno['signos'] = [];
-            foreach ($cuerpos as $c) {
+            foreach (self::cuerpos() as $c) {
                 $uno['signos'][$c] = [$uno['cuerpos'][$c]['signo']];
             }
+            $uno['fecha_calculada'] = $fechaCalculada;
             return $uno;
         }
         $mediodia = self::posiciones($jd0 + 0.5, $sistema);
-        $inicio = self::posiciones($jd0, $sistema);
-        $fin = self::posiciones($jd0 + 1 - 1e-9, $sistema);
         $mediodia['preciso'] = false;
-        $mediodia['signos'] = [];
-        foreach ($cuerpos as $c) {
-            $s = [$inicio['cuerpos'][$c]['signo']];
-            if ($fin['cuerpos'][$c]['signo'] !== $s[0]) {
-                $s[] = $fin['cuerpos'][$c]['signo'];
-            }
-            $mediodia['signos'][$c] = $s;
-        }
+        $mediodia['signos'] = self::signosDelDia($jd0, $sistema);
+        $mediodia['fecha_calculada'] = $fechaCalculada;
         return $mediodia;
     }
 }
