@@ -45,6 +45,14 @@ class RequestValidatorTest extends TestCase
         $this->assertNull(RequestValidator::validateCodes(['a', 'b', 'c', 'd']));
     }
 
+    /** Un elemento que no es texto pasaba como «Array» (con un aviso de PHP) y se devolvía dentro de la lista. */
+    public function testValidateCodesRejectsAnythingThatIsNotAString(): void
+    {
+        $this->assertNull(RequestValidator::validateCodes(['mx', ['jal']]));
+        $this->assertNull(RequestValidator::validateCodes(['mx', 5]));
+        $this->assertSame(['mx', 'jal'], RequestValidator::validateCodes([3 => 'mx', 7 => 'jal']), 'a list again, with keys 0 and 1');
+    }
+
     public function testValidateCodesRejectsEmptyOrNonArray(): void
     {
         $this->assertNull(RequestValidator::validateCodes([]));

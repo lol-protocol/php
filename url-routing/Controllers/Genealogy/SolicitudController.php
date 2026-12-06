@@ -42,7 +42,7 @@ class SolicitudController extends BaseController
             return $denegado;
         }
 
-        $id = $params['ruta'][0] ?? '';
+        $id = (string)($params['ruta'][0] ?? '');
         $tipo = ctype_digit($id) ? ServiceLocator::getInstance()->getRouter()->typeForLength(strlen($id)) : null;
         if ($tipo !== 'persona' || !(new RetiroRepository($this->db()))->existe('persona', (int)$id)) {
             return $this->handleNotFound();

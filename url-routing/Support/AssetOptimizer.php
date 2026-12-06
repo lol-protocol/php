@@ -179,7 +179,7 @@ class AssetOptimizer
         $extension = isset($pathInfo['extension']) ? '.' . $pathInfo['extension'] : '';
 
         // `dirname` de un archivo en la raíz es «/»: sin el rtrim la ruta salía con «//» al principio.
-        return rtrim($pathInfo['dirname'], '/') . '/' . $pathInfo['filename'] . '.' . $shortHash . $extension;
+        return rtrim($pathInfo['dirname'] ?? '', '/') . '/' . $pathInfo['filename'] . '.' . $shortHash . $extension;
     }
 
     public function getCriticalCss(string $viewName): string

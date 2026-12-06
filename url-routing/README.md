@@ -34,7 +34,7 @@ composer install
 phpstan analyse --no-progress    # la CI lo corre en el job `analisis-estatico`
 ```
 
-La suite corre siempre contra SQLite en memoria y, si defines `TEST_PG_DSN`, de nuevo contra PostgreSQL (así lo hace la CI). Detalle en [`docs/DATABASE.md`](docs/DATABASE.md). PHPStan va a nivel 6 sobre PHP 8.1, el piso de `composer.json` (`phpstan.neon.dist`): pide que cada array diga de qué es en el docblock (`@param array<string, mixed> $params`, `@return list<string>`). Si no lo tienes, `composer global require phpstan/phpstan:^2.1`.
+La suite corre siempre contra SQLite en memoria y, si defines `TEST_PG_DSN`, de nuevo contra PostgreSQL (así lo hace la CI). Detalle en [`docs/DATABASE.md`](docs/DATABASE.md). PHPStan va a nivel 7 sobre PHP 8.1, el piso de `composer.json` (`phpstan.neon.dist`): pide que cada array diga de qué es en el docblock (`@param array<string, mixed> $params`, `@return list<string>`). Si no lo tienes, `composer global require phpstan/phpstan:^2.1`.
 
 ## Scripts de `bin/`
 

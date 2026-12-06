@@ -39,7 +39,7 @@ final class Pista
 
             $acciones = $entrada['actions'] ?? [];
             $lista = implode(', ', array_map(
-                static fn(int $codigo, string $metodo): string => "{$codigo} {$metodo}",
+                static fn(int|string $codigo, string $metodo): string => "{$codigo} {$metodo}",
                 array_keys($acciones),
                 $acciones
             ));
