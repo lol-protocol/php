@@ -1,11 +1,11 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Lo que git no versiona en esta carpeta	3	3	Otro			no	no		n/a	📄
-CHANGELOG.md	Changelog	1640	1447	Markdown			no	no	🙂	n/a	📄🔣
+CHANGELOG.md	Changelog	1655	1460	Markdown			no	no	🙂	n/a	📄🔣
 CONTRIBUTING.md	Contribuir	171	144	Markdown			no	no		n/a	📄
-README.md	Módulo de Revisión de Contenido Difamatorio	1264	1046	Markdown			no	no	🙂	n/a	📄🔣
+README.md	Módulo de Revisión de Contenido Difamatorio	1266	1048	Markdown			no	no	🙂	n/a	📄🔣
 bin/apply-review.php	Aplica a config/ una planilla de review/ llenada por un hablante nativo (ver	47	34	PHP	PHP >=8.1	75	sí	no		no	💬
 bin/benchmark.php	Benchmark: nombres completos validados por segundo, por idioma, sobre el	40	26	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-bin/false-positives.php	Palabras frecuentes de un idioma que el chat censuraría (decisión review o reject).	47	29	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+bin/false-positives.php	Palabras frecuentes de un idioma que el chat censuraría (decisión review o reject).	50	32	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 bin/inflection-check.php	Compara las formas que genera TopicInflector con las de UniMorph (https://unimorph.github.io) para palabras	84	66	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 bin/review-sheets.php	Planilla de revisión de un idioma para un hablante nativo, en CSV:	92	68	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 composer.json	Dependencias, autoload y versión de PHP que pide la librería	31	31	JSON			no	no		n/a	📄
@@ -29,9 +29,9 @@ config/chat-topics/isl.php	Icelandic chat topics — see spa.php for the format 
 config/chat-topics/ita.php	Italian chat topics — see spa.php for the format and severity meaning.	67	62	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
 config/chat-topics/jpn.php	Japanese chat topics — see spa.php for the format and severity meaning.	47	44	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
 config/chat-topics/kor.php	Korean chat topics — see spa.php for the format and severity meaning.	48	45	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
-config/chat-topics/nld.php	Dutch chat topics — see spa.php for the format and severity meaning.	56	53	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
+config/chat-topics/nld.php	Dutch chat topics — see spa.php for the format and severity meaning.	61	56	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
 config/chat-topics/nor.php	Norwegian chat topics — see spa.php for the format and severity meaning.	55	52	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
-config/chat-topics/pol.php	Polish chat topics — see spa.php for the format and severity meaning.	54	51	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
+config/chat-topics/pol.php	Polish chat topics — see spa.php for the format and severity meaning.	59	54	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
 config/chat-topics/por.php	Portuguese chat topics — see spa.php for the format and severity meaning.	64	59	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
 config/chat-topics/ron.php	Romanian chat topics — see spa.php for the format and severity meaning.	53	50	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
 config/chat-topics/rus.php	Russian chat topics — see spa.php for the format and severity meaning.	56	53	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
@@ -114,7 +114,7 @@ config/messages/yue.php	Traducción propia: el proyecto no prevé revisión de h
 config/risk-categories.php	Los 11 tipos de riesgo	72	70	PHP	PHP >=8.1	70	no	sí		sí	🗃️🧪
 config/supported-languages.php	Catálogo ISO 639-3 + alias 639-1	53	35	PHP	PHP >=8.1	85	sí	sí		sí	💬🗃️🧪
 docs/ORIGEN.md	Por qué existe esta librería	49	41	Markdown			no	no		n/a	📄
-docs/RIESGOS.md	Qué protege, qué no, y qué tiene que hacer la plataforma	108	95	Markdown			no	no	🙂️	n/a	📄🔣
+docs/RIESGOS.md	Qué protege, qué no, y qué tiene que hacer la plataforma	109	96	Markdown			no	no	🙂️	n/a	📄🔣
 examples/01-basic-validation.php	1. Validación en el idioma principal.	25	14	PHP	PHP >=8.1	65	sí	no		no	💬📏
 examples/02-phonetic-fusion.php	2. Fusión fonética: nombre y apellido componen otra palabra al unirse.	25	12	PHP	PHP >=8.1	65	sí	no		no	💬📏
 examples/03-legitimate-surnames.php	3. Apellidos legítimos que coinciden con el diccionario.	25	14	PHP	PHP >=8.1	65	sí	no		no	💬📏
@@ -133,7 +133,7 @@ phpunit.xml	Configuración de las pruebas (PHPUnit)	23	21	Otro			no	no		n/a	📄
 public/demo.html	Chat de prueba: tope de letras del front + decisión del servidor	174	165	HTML		40	no	no		no	📏
 public/moderar.php	Endpoint JSON de moderación de chat (ModerationEndpoint)	47	31	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 public/router.php	Servidor de la demo: php -S localhost:8000 public/router.php	24	16	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-review/README.md	Planillas de revisión nativa del chat	116	97	Markdown			no	no		n/a	📄
+review/README.md	Planillas de revisión nativa del chat	117	98	Markdown			no	no		n/a	📄
 review/ara.csv	Planilla de revisión nativa del idioma ara (ver review/README.md)	741	741	CSV			no	no		n/a	📄
 review/bul.csv	Planilla de revisión nativa del idioma bul (ver review/README.md)	1610	1610	CSV			no	no		n/a	📄
 review/ces.csv	Planilla de revisión nativa del idioma ces (ver review/README.md)	2386	2386	CSV			no	no		n/a	📄
@@ -151,9 +151,9 @@ review/isl.csv	Planilla de revisión nativa del idioma isl (ver review/README.md
 review/ita.csv	Planilla de revisión nativa del idioma ita (ver review/README.md)	423	423	CSV			no	no		n/a	📄
 review/jpn.csv	Planilla de revisión nativa del idioma jpn (ver review/README.md)	274	274	CSV			no	no		n/a	📄
 review/kor.csv	Planilla de revisión nativa del idioma kor (ver review/README.md)	208	208	CSV			no	no		n/a	📄
-review/nld.csv	Planilla de revisión nativa del idioma nld (ver review/README.md)	482	482	CSV			no	no		n/a	📄
+review/nld.csv	Planilla de revisión nativa del idioma nld (ver review/README.md)	485	485	CSV			no	no		n/a	📄
 review/nor.csv	Planilla de revisión nativa del idioma nor (ver review/README.md)	1046	1046	CSV			no	no		n/a	📄
-review/pol.csv	Planilla de revisión nativa del idioma pol (ver review/README.md)	2967	2967	CSV			no	no		n/a	📄
+review/pol.csv	Planilla de revisión nativa del idioma pol (ver review/README.md)	2970	2970	CSV			no	no		n/a	📄
 review/por.csv	Planilla de revisión nativa del idioma por (ver review/README.md)	449	449	CSV			no	no		n/a	📄
 review/ron.csv	Planilla de revisión nativa del idioma ron (ver review/README.md)	1327	1327	CSV			no	no		n/a	📄
 review/rus.csv	Planilla de revisión nativa del idioma rus (ver review/README.md)	2811	2811	CSV			no	no		n/a	📄
@@ -174,7 +174,7 @@ src/Chat/ChatLineResult.php	Decisión, tipos de contenido y línea censurada de 
 src/Chat/ChatLineReviewer.php	Revisión de mensajes de chat — ver «Revisar mensajes de chat»	101	60	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/ChatMatches.php	Operaciones sobre los hallazgos y frases con forma — internos	100	58	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/ChatPatternMatcher.php	Operaciones sobre los hallazgos y frases con forma — internos	57	32	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/Chat/ChatTopics.php	Lista de temas de un idioma (palabras, ambiguas y patrones) — interno	100	55	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Chat/ChatTopics.php	Lista de temas de un idioma (palabras, ambiguas y patrones) — interno	102	55	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/CliticPrefixes.php	Preposiciones y artículo pegados a la palabra: en hebreo «הטיפש» (el tonto), «ובטיפש»;	63	38	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/CombinedReview.php	La misma línea en varios idiomas: manda la decisión más grave	28	17	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Chat/EverydayWords.php	Tapa las palabras de `everyday` antes de buscar — interno	35	16	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
@@ -232,7 +232,7 @@ src/Dictionary/WholeWords.php	Segundo paso: la palabra entera sin separadores o 
 src/Dictionary/WordList.php	Diccionario: carga, normalización, búsqueda	104	69	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Dictionary/WordListIndex.php	Colaboradores de WordList (almacén, plegado)	78	45	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Dictionary/WordListPhonetics.php	Colaboradores de WordList (almacén, plegado)	88	47	PHP	PHP >=8.1	75	sí	no		no	💬
-src/Dictionary/WordListScanner.php	Búsqueda de términos en texto	97	54	PHP	PHP >=8.1	75	sí	no		no	💬
+src/Dictionary/WordListScanner.php	Búsqueda de términos en texto	98	54	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Dictionary/WordSegmenter.php	Parte en palabras el japonés, cantonés y tailandés (ICU, ext-intl)	53	31	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Http/Findings.php	Los hallazgos de una línea tal como los muestra ModerationEndpoint: uno por	38	22	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Http/LongText.php	Un texto largo (una biografía, una nota) revisado por partes de hasta PIECE_CHARS:	92	59	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -330,6 +330,7 @@ tests/Chat/Inflection/RomanceInflectionTest.php	Portugués, italiano y francés:
 tests/Chat/Inflection/TopicInflectorTest.php	(auto) define TopicInflectorTest	46	34	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/Chat/Inflection/TurkishPossessivesTest.php	Posesivos del turco y los casos que se les añaden (TurkishInflection), medidos contra UniMorph.	61	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Chat/MaskedTermsTest.php	«p*ta», «m*erda»: cada asterisco vale por una letra; a lo sumo va a revisión (MaskedTerms).	46	34	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Chat/PendingPatternsTest.php	Patrones escritos y a la espera de revisión nativa (`'enabled' => false`): se listan en la planilla, no se aplican,	92	70	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Chat/PersonalDataTest.php	Un RUT, un correo, un teléfono o una dirección de alguien van a revisión	76	58	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Chat/RegionalWordsTest.php	Palabras de un país hispanohablante, fusionadas en el español base (ver README, «Palabras de cada país»).	34	27	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/Chat/RepeatedLettersByLanguageTest.php	Las rachas de 3 o más letras se leen en todos los idiomas; reducir las dobles,	39	28	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
@@ -351,6 +352,7 @@ tests/Dictionary/FrequentSurnameCollisionTest.php	Apellidos y nombres frecuentes
 tests/Dictionary/GeneratedFormsTest.php	Una forma generada nunca reemplaza a una entrada escrita, aunque con los acentos plegados sean la misma clave.	30	21	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/Dictionary/NameCollisionAuditTest.php	Auditoría de `nameCollision` en los diccionarios `moderate`/`basic`: nombres	73	57	PHP	PHP >=8.1	85	sí	sí		es prueba	💬🗃️🧪
 tests/Dictionary/NameCollisionRegressionTest.php	Apellidos reales que en algún momento se rechazaron en automático por	49	31	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Dictionary/StripInsideWordTest.php	(auto) define StripInsideWordTest	21	15	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/Dictionary/WordSegmenterTest.php	Japonés, cantonés y tailandés no separan palabras con espacios: WordSegmenter las parte con ICU.	51	40	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/ExamplesRunTest.php	Los ejemplos de examples/ son documentación ejecutable: si la API cambia y uno se rompe, falla aquí.	32	24	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/FileSizeLimitTest.php	Regla del proyecto: ningún archivo de lógica supera 100 líneas de código, sin contar las vacías ni las de comentario (los diccionarios de config/ quedan exentos	54	41	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
