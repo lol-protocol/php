@@ -5522,8 +5522,15 @@ function generarPersona(opc = {}) {
       [{ sexo }, 'la edad, la región, el año ni la clase social: no hay atuendo para esa edad'],
     ].filter(([filtro], i, todos) => i === 0 || JSON.stringify(filtro) !== JSON.stringify(todos[i - 1][0]));
     for (const [filtro, relajado] of intentos) {
-      const r = buscarAtuendos(filtro);
+      let r = buscarAtuendos(filtro);
       if (r.length) {
+        // Si se aflojó el año, se prefieren los atuendos de la época más cercana (un maya del 1000 se viste como el
+        // noble que termina en 900 y no como el campesino que empieza en 1700).
+        if (relajado && anio !== undefined && filtro.anio === undefined) {
+          const lejania = (a) => (anio < a.epoca[0] ? a.epoca[0] - anio : anio > a.epoca[1] ? anio - a.epoca[1] : 0);
+          const cerca = Math.min(...r.map(lejania));
+          r = r.filter((a) => lejania(a) === cerca);
+        }
         atuendo = azar.elegir(r);
         if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${atuendo.epoca[0]} a ${atuendo.epoca[1]}).`);
         break;

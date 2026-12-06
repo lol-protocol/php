@@ -1,15 +1,14 @@
 """Géneros como eje del catálogo: a qué género pertenece una obra."""
 from functools import lru_cache
 
-import yaml
+from rutas import CATALOGO, cargar_yaml
 
 from .libros import obra_base
-from .validacion import RAIZ
 
 
 @lru_cache(maxsize=1)
 def cargar_generos():
-    return yaml.safe_load((RAIZ / "catalog" / "generos.yaml").read_text(encoding="utf-8"))
+    return cargar_yaml(CATALOGO / "generos.yaml")
 
 
 def genero_de_obra(obra, autor, generos=None):

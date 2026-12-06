@@ -15,7 +15,8 @@ origen (dominio sin cookies), solo como `<img>`, con `Content-Type: image/jpeg`,
 `X-Content-Type-Options: nosniff` y `Content-Disposition: inline`."""
 from .subidas import MAX_BYTES, MAX_PIXELES, MAX_LADO, LADO_MAXIMO_GUARDADO, CUOTA_IMAGENES, CUOTA_BYTES, FORMATOS, ErrorEditor, _firma, recodificar
 from .almacen_subidas import AlmacenSubidas
-from .fondos import RAIZ, _motivos_validos, _fondo_generado, _fondo_de_pieza, _recorte_imagen
+from rutas import RAIZ
+from .fondos import _motivos_validos, _fondo_generado, _fondo_de_pieza, _recorte_imagen
 from .recetas import FRANJA, renderizar_receta, _tono_legible, a_jpeg
 
 __all__ = ["MAX_BYTES", "MAX_PIXELES", "MAX_LADO", "LADO_MAXIMO_GUARDADO", "CUOTA_IMAGENES", "CUOTA_BYTES", "FORMATOS", "ErrorEditor", "_firma", "recodificar", "AlmacenSubidas", "RAIZ", "_motivos_validos", "_fondo_generado", "_fondo_de_pieza", "_recorte_imagen", "FRANJA", "renderizar_receta", "_tono_legible", "a_jpeg"]

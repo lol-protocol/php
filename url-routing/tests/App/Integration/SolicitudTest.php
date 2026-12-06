@@ -171,6 +171,14 @@ class SolicitudTest extends TestCase
         $this->assertSame(303, $this->pedir($uri, 'POST', $this->valida($token), $sid, ['SOLICITUD_MAX_PENDIENTES' => '4'])[0], 'under the limit');
     }
 
+    /** A cap of 0 closes the persona (every count is >= 0): the same meaning as 0 per hour, and no error. */
+    public function testAPendingCapOfZeroClosesThePersona(): void
+    {
+        [$sid, $token] = $this->formulario('/s/6128473106/');
+
+        $this->assertSame(429, $this->pedir('/s/6128473106/', 'POST', $this->valida($token), $sid, ['SOLICITUD_MAX_PENDIENTES' => '0'])[0]);
+    }
+
     public function testTheDecoyFieldDiscardsTheBotWithoutSayingSo(): void
     {
         [, $form] = $this->pedir(self::PEDIR);

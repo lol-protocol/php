@@ -345,6 +345,56 @@
     return ((((a - de) % 360) + 540) % 360) - 180;
   }
 
+  // ------------------------------------------------------------ túnel, cascada y círculo
+
+  /** Los anillos de un túnel: z va de 0 (lejos, en el centro) a 1 (encima, fuera de la pantalla). */
+  function crearTunel(n) {
+    const z = new Float32Array(n);
+    for (let i = 0; i < n; i++) z[i] = i / n;
+    return { n: n, z: z, giro: 0 };
+  }
+
+  /** Avanza los anillos `dt` segundos a `velocidad` (profundidades por segundo); al pasar de 1 vuelven al fondo. */
+  function pasoTunel(est, dt, velocidad) {
+    const d = Math.max(0, dt) * Math.max(0, velocidad);
+    for (let i = 0; i < est.n; i++) {
+      let z = est.z[i] + d;
+      z -= Math.floor(z);
+      est.z[i] = z;
+    }
+    est.giro = (est.giro + d * 0.9) % (Math.PI * 2);
+    return est;
+  }
+
+  /**
+   * Cómo se ve un anillo a profundidad z: su radio (0..1 del radio máximo) crece como en
+   * perspectiva, y su opacidad entra y sale de a poco (nunca aparece ni desaparece de golpe,
+   * para que el túnel no parpadee).
+   */
+  function anilloTunel(z) {
+    const zz = acotar(z, 0, 1);
+    return { r: Math.pow(zz, 2.2), alfa: Math.max(0, Math.min(1, zz / 0.12, (1 - zz) / 0.15)) };
+  }
+
+  /**
+   * Color de una celda de la cascada (espectrograma) según su intensidad v (0..1): del azul
+   * oscuro al blanco cálido pasando por el matiz de la paleta. La luz sube con v sin saltos.
+   */
+  function colorCascada(v, matiz) {
+    const x = Number.isFinite(v) ? acotar(v, 0, 1) : 0;
+    const h = (((matiz || 0) + 230 * (1 - x) * 0.35) % 360 + 360) % 360;
+    return { h: h, s: Math.round(88 - 40 * x * x), l: Math.round((4 + 66 * Math.pow(x, 0.85)) * 10) / 10 };
+  }
+
+  /** Suaviza las barras del espectro: suben rápido (ataque) y bajan despacio (caída). */
+  function suavizarBarras(actual, nuevo, ataque, caida) {
+    for (let i = 0; i < actual.length; i++) {
+      const v = nuevo[i] || 0;
+      actual[i] += (v - actual[i]) * (v > actual[i] ? ataque : caida);
+    }
+    return actual;
+  }
+
   const API = {
     LIMITES: LIMITES,
     CLAVES_NUMERICAS: CLAVES_NUMERICAS,
@@ -373,6 +423,11 @@
     rectNota: rectNota,
     matizDeEstilo: matizDeEstilo,
     difMatiz: difMatiz,
+    crearTunel: crearTunel,
+    pasoTunel: pasoTunel,
+    anilloTunel: anilloTunel,
+    colorCascada: colorCascada,
+    suavizarBarras: suavizarBarras,
   };
 
   if (typeof module !== 'undefined' && module.exports) {

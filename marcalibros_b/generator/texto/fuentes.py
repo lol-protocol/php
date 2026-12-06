@@ -1,18 +1,17 @@
 """Las fuentes: la latina y las de cada escritura, y qué caracteres tiene cada una."""
 from functools import lru_cache
-from pathlib import Path
 
-import yaml
 from fontTools.ttLib import TTFont
 
+from rutas import CATALOGO, FUENTES, cargar_yaml
 
-CARPETA_FUENTES = Path(__file__).resolve().parent.parent / "fuentes"
+CARPETA_FUENTES = FUENTES
 
 
 RUTA_FUENTE = CARPETA_FUENTES / "LiberationSerif-Italic.ttf"
 
 
-RUTA_ESCRITURAS = Path(__file__).resolve().parent.parent.parent / "catalog" / "escrituras.yaml"
+RUTA_ESCRITURAS = CATALOGO / "escrituras.yaml"
 
 
 UNIDADES = 100  # unidades por em de los contornos guardados
@@ -27,7 +26,7 @@ def _fuente():
 @lru_cache(maxsize=1)
 def escrituras():
     """Registro de catalog/escrituras.yaml: fuentes, idiomas y muestras."""
-    return yaml.safe_load(RUTA_ESCRITURAS.read_text(encoding="utf-8"))
+    return cargar_yaml(RUTA_ESCRITURAS)
 
 
 def fuente_de_idioma(idioma):

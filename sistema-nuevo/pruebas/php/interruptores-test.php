@@ -154,7 +154,7 @@ foreach ([API_INTERRUPTOR_BACKOFFICE, ...array_values(API_INTERRUPTORES)] as $re
     } catch (Throwable) {
         $existe = false;
     }
-    assert_verdadero($existe, "interruptores: «$ref» existe en el catálogo de interruptores/");
+    assert_verdadero($existe, "interruptores: «{$ref}» existe en el catálogo de interruptores/");
 }
 
 // --- De extremo a extremo: publico/index.php con una sesión fabricada (sin base de datos) -------------------------------

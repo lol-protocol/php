@@ -16,7 +16,7 @@ trait Fechas
         $fecha = DateTime::createFromFormat('!Y-m-d', $valor);
         $errores = DateTime::getLastErrors();
         if ($fecha === false || ($errores && ($errores['warning_count'] || $errores['error_count'])) || $fecha->format('Y-m-d') !== $valor) {
-            throw new InvalidArgumentException("fecha no válida «$valor» (se espera AAAA-MM-DD)");
+            throw new InvalidArgumentException("fecha no válida «{$valor}» (se espera AAAA-MM-DD)");
         }
         return $valor;
     }

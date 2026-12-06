@@ -12,7 +12,7 @@ from plantillas import NOMBRES_ARQUETIPOS
 from render_svg import a_svg
 
 
-RAIZ = Path(__file__).resolve().parent.parent
+from rutas import RAIZ  # noqa: E402, F401
 
 
 REFERENCIA = Path(__file__).with_name("hashes_referencia.json")

@@ -12,14 +12,13 @@ import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-import yaml
+from rutas import CATALOGO, cargar_yaml
 
-RAIZ = Path(__file__).resolve().parent.parent
 BUILD = Path(__file__).with_name("build.py")
 
 
 def movimientos():
-    config = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = cargar_yaml(CATALOGO / "taxonomia.yaml")
     return [m["id"] for m in config["movimientos"]]
 
 

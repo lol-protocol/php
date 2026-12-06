@@ -34,7 +34,7 @@ $common = [];
 if (isset($args[2]) && is_file($args[2])) {
     foreach (new SplFileObject($args[2]) as $i => $line) {
         if ($i >= 50000) { break; }
-        $common[mb_strtolower(trim(explode(' ', (string) $line)[0]))] = true;
+        $common[mb_strtolower(trim(explode(' ', is_string($line) ? $line : '')[0]))] = true;
     }
 }
 $limit = (int) ($args[3] ?? 600);
@@ -43,7 +43,7 @@ $norm = fn(string $w): string => $strip ? (string) preg_replace('/\p{Mn}/u', '',
 
 $data = ['N' => [], 'ADJ' => []];
 foreach (new SplFileObject($file) as $line) {
-    [$lemma, $form, $tags] = array_pad(explode("\t", rtrim((string) $line, "\r\n")), 3, '');
+    [$lemma, $form, $tags] = array_pad(explode("\t", rtrim(is_string($line) ? $line : '', "\r\n")), 3, '');
     $pos = explode(';', $tags)[0];
     if (isset($data[$pos]) && !str_contains($lemma, ' ') && ($common === [] || isset($common[mb_strtolower($lemma)]))) {
         $data[$pos][$lemma][$norm($form)] = true;

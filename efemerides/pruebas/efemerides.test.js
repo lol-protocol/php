@@ -1,0 +1,458 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const E = require('../js/efemerides.js');
+const MODELO = require('../js/datos.js');
+const RAIZ = path.join(__dirname, '..');
+const REFERENCIA = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'referencia-horizons.json'), 'utf8'));
+
+function diferencia(a, b) {
+  return ((a - b + 540) % 360 + 360) % 360 - 180;
+}
+
+function cerca(obtenido, esperado, tolerancia, mensaje) {
+  assert.ok(Math.abs(obtenido - esperado) <= tolerancia, `${mensaje || ''} esperado ${esperado} ± ${tolerancia}, obtenido ${obtenido}`);
+}
+
+// ---------- Calendarios ----------
+
+test('día juliano: ejemplos de Meeus («Astronomical Algorithms», cap. 7)', () => {
+  assert.equal(E.diaJuliano(2000, 1, 1.5, 'gregoriano'), 2451545.0);
+  assert.equal(E.diaJuliano(1987, 1, 27, 'gregoriano'), 2446822.5);
+  assert.equal(E.diaJuliano(1987, 6, 19.5, 'gregoriano'), 2446966.0);
+  assert.equal(E.diaJuliano(1988, 1, 27, 'gregoriano'), 2447187.5);
+  assert.equal(E.diaJuliano(1900, 1, 1, 'gregoriano'), 2415020.5);
+  assert.equal(E.diaJuliano(1600, 12, 31, 'gregoriano'), 2305812.5);
+  assert.equal(E.diaJuliano(837, 4, 10.3, 'juliano'), 2026871.8);
+  assert.equal(E.diaJuliano(-1000, 2, 29, 'juliano'), 1355866.5);
+  assert.equal(E.diaJuliano(-4712, 1, 1.5, 'juliano'), 0.0);
+  assert.equal(E.diaJuliano(333, 1, 27.5, 'juliano'), 1842713.0);
+});
+
+test('la reforma de 1582: el 4 de octubre juliano es el día antes del 15 gregoriano', () => {
+  assert.equal(E.diaJuliano(1582, 10, 4, 'juliano') + 1, E.diaJuliano(1582, 10, 15, 'gregoriano'));
+  assert.equal(E.JD_REFORMA, E.diaJuliano(1582, 10, 15, 'gregoriano'));
+});
+
+test('fecha → día juliano → fecha es la identidad en los dos calendarios y todo el rango', () => {
+  let n = 0;
+  for (const calendario of E.CALENDARIOS) {
+    for (let anio = E.ANIO_MINIMO; anio <= E.ANIO_MAXIMO; anio += 7) {
+      for (const [mes, dia] of [[1, 1], [2, 28], [3, 1], [7, 15], [12, 31]]) {
+        const jd = E.validarFecha(anio, mes, dia, calendario);
+        const f = E.fechaDeDiaJuliano(jd, calendario);
+        assert.deepEqual([f.anio, f.mes, f.dia], [anio, mes, dia], `${calendario} ${anio}-${mes}-${dia}`);
+        n++;
+      }
+    }
+  }
+  assert.ok(n > 4000);
+});
+
+test('los días son consecutivos: cada día juliano sigue al anterior, sin saltos ni repeticiones', () => {
+  for (const calendario of E.CALENDARIOS) {
+    let jd = E.diaJuliano(1580, 1, 1, calendario);
+    let previa = E.fechaDeDiaJuliano(jd, calendario);
+    for (let i = 0; i < 3000; i++) {
+      jd += 1;
+      const f = E.fechaDeDiaJuliano(jd, calendario);
+      const delMismoMes = f.anio === previa.anio && f.mes === previa.mes && f.dia === previa.dia + 1;
+      const mesNuevo = f.dia === 1 && (f.mes === previa.mes + 1 || (previa.mes === 12 && f.mes === 1 && f.anio === previa.anio + 1));
+      assert.ok(delMismoMes || mesNuevo, `${calendario}: ${JSON.stringify(previa)} → ${JSON.stringify(f)}`);
+      previa = f;
+    }
+  }
+});
+
+test('el 29 de febrero: 1900 existe en el calendario juliano y no en el gregoriano; 2000 existe en los dos', () => {
+  assert.doesNotThrow(() => E.validarFecha(1900, 2, 29, 'juliano'));
+  assert.throws(() => E.validarFecha(1900, 2, 29, 'gregoriano'), RangeError);
+  assert.doesNotThrow(() => E.validarFecha(2000, 2, 29, 'gregoriano'));
+  assert.doesNotThrow(() => E.validarFecha(2000, 2, 29, 'juliano'));
+  assert.throws(() => E.validarFecha(2023, 2, 29, 'gregoriano'), RangeError);
+  assert.throws(() => E.validarFecha(1901, 2, 29, 'juliano'), RangeError);
+});
+
+test('el año 0 existe (1 a. C.) y los años bisiestos negativos también', () => {
+  assert.doesNotThrow(() => E.validarFecha(0, 2, 29, 'gregoriano'));
+  assert.doesNotThrow(() => E.validarFecha(-4, 2, 29, 'juliano'));
+  assert.throws(() => E.validarFecha(-1, 2, 29, 'juliano'), RangeError);
+});
+
+test('fechas que no existen o fuera del rango lanzan, con un mensaje que dice por qué', () => {
+  assert.throws(() => E.validarFecha(2024, 4, 31, 'gregoriano'), /no existe en el calendario gregoriano/);
+  assert.throws(() => E.validarFecha(2024, 13, 1, 'gregoriano'), /mes debe estar entre 1 y 12/);
+  assert.throws(() => E.validarFecha(2024, 1, 0, 'gregoriano'), /dia debe estar entre 1 y 31/);
+  assert.throws(() => E.validarFecha(-3001, 1, 1, 'gregoriano'), /anio debe estar entre -3000 y 3000/);
+  assert.throws(() => E.validarFecha(3001, 1, 1, 'juliano'), RangeError);
+  assert.throws(() => E.validarFecha(2000, 1, 1, 'antiguo'), /calendario debe ser/);
+  assert.throws(() => E.validarFecha(2000.5, 1, 1, 'gregoriano'), TypeError);
+  assert.throws(() => E.validarFecha('2000', 1, 1, 'gregoriano'), TypeError);
+  assert.throws(() => E.validarFecha(2000, NaN, 1, 'gregoriano'), TypeError);
+});
+
+test('convertir de calendario', () => {
+  assert.deepEqual(E.convertirFecha(1582, 10, 15, 'gregoriano', 'juliano'), { anio: 1582, mes: 10, dia: 5 });
+  assert.deepEqual(E.convertirFecha(1582, 10, 4, 'juliano', 'gregoriano'), { anio: 1582, mes: 10, dia: 14 });
+  assert.deepEqual(E.convertirFecha(1752, 9, 2, 'juliano', 'gregoriano'), { anio: 1752, mes: 9, dia: 13 });
+  assert.deepEqual(E.convertirFecha(1918, 2, 14, 'gregoriano', 'juliano'), { anio: 1918, mes: 2, dia: 1 });
+  assert.deepEqual(E.convertirFecha(1987, 1, 27, 'gregoriano', 'gregoriano'), { anio: 1987, mes: 1, dia: 27 });
+  // Hoy los dos calendarios se llevan 13 días; en 1900 eran 12, y en el año 200 eran 0.
+  assert.deepEqual(E.convertirFecha(2024, 3, 1, 'gregoriano', 'juliano'), { anio: 2024, mes: 2, dia: 17 });
+  assert.deepEqual(E.convertirFecha(200, 3, 1, 'gregoriano', 'juliano'), { anio: 200, mes: 3, dia: 1 });
+  assert.deepEqual(E.convertirFecha(200, 2, 28, 'gregoriano', 'juliano'), { anio: 200, mes: 2, dia: 29 });
+});
+
+test('«a. C.» se pasa al año astronómico: 1 a. C. es el año 0', () => {
+  assert.equal(E.anioAstronomico(1, 'aC'), 0);
+  assert.equal(E.anioAstronomico(44, 'aC'), -43);
+  assert.equal(E.anioAstronomico(3001, 'aC'), -3000);
+  assert.equal(E.anioAstronomico(2024, 'dC'), 2024);
+  assert.throws(() => E.anioAstronomico(0, 'dC'), RangeError);
+  assert.throws(() => E.anioAstronomico(5, 'ac'), RangeError);
+  assert.throws(() => E.anioAstronomico(1.5, 'dC'), TypeError);
+});
+
+// ---------- Signos, fases, ayanamsa ----------
+
+test('el signo de una longitud: los límites caen donde tienen que caer', () => {
+  const s = (l) => E.signoDeLongitud(l);
+  assert.deepEqual([s(0).signo, s(0).grado], ['aries', 0]);
+  assert.equal(s(29.999).signo, 'aries');
+  assert.equal(s(30).signo, 'tauro');
+  assert.equal(s(359.999).signo, 'piscis');
+  assert.equal(s(360).signo, 'aries');
+  assert.equal(s(-0.5).signo, 'piscis');
+  assert.equal(s(725).signo, 'aries');
+  E.SIGNOS.forEach((id, i) => assert.equal(s(i * 30 + 15).signo, id));
+  cerca(s(100).grado, 10, 1e-12);
+  assert.equal(s(100).indice, 3);
+});
+
+test('el orden de los signos coincide con el de signos-zodiacales/ (si está al lado)', (t) => {
+  const ruta = path.join(RAIZ, '..', 'signos-zodiacales', 'datos', 'signos.json');
+  if (!fs.existsSync(ruta)) return t.skip('no está signos-zodiacales/');
+  const ids = JSON.parse(fs.readFileSync(ruta, 'utf8')).signos.filter((x) => x.tipo === 'occidental').map((x) => x.id);
+  assert.deepEqual(E.SIGNOS, ids);
+});
+
+test('sideral: la ayanamsa de Lahiri resta ~24° (en 2000: 23,85°)', () => {
+  cerca(E.ayanamsa(2451545.0), 23.85306, 1e-9);
+  const r = E.signoDeLongitud(24, 'sideral', 2451545.0);
+  assert.equal(r.signo, 'aries');
+  cerca(r.grado, 0.14694, 1e-4);
+  assert.equal(E.signoDeLongitud(10, 'sideral', 2451545.0).signo, 'piscis');
+  assert.throws(() => E.signoDeLongitud(10, 'ptolemaico', 2451545.0), RangeError);
+  // La ayanamsa crece con los años: 50,29″ al año.
+  cerca(E.ayanamsa(2451545.0 + 365.25 * 100) - E.ayanamsa(2451545.0), 50.29 * 100 / 3600, 1e-9);
+});
+
+test('fases de la Luna: ocho, cada una en su tramo de 45°', () => {
+  const casos = [[0, 'nueva'], [22.4, 'nueva'], [22.6, 'creciente'], [45, 'creciente'], [90, 'cuarto_creciente'], [135, 'gibosa_creciente'],
+    [180, 'llena'], [225, 'gibosa_menguante'], [270, 'cuarto_menguante'], [315, 'menguante'], [337.4, 'menguante'], [337.6, 'nueva'], [359.9, 'nueva']];
+  for (const [elong, fase] of casos) {
+    assert.equal(E.faseLunar(100, 100 + elong).fase, fase, `elongación ${elong}`);
+  }
+  assert.equal(E.faseLunar(350, 10).elongacion, 20);
+  cerca(E.faseLunar(0, 0).iluminacion, 0, 1e-12);
+  cerca(E.faseLunar(0, 90).iluminacion, 0.5, 1e-12);
+  cerca(E.faseLunar(0, 180).iluminacion, 1, 1e-12);
+  assert.deepEqual(new Set(casos.map((c) => c[1])), new Set(E.FASES));
+});
+
+test('ΔT: la parábola de Morrison y Stephenson', () => {
+  cerca(E.deltaT(E.diaJuliano(1820, 1, 1, 'gregoriano')), -20, 0.2);
+  cerca(E.deltaT(E.diaJuliano(-500, 1, 1, 'juliano')), 17190, 700);
+  assert.ok(E.deltaT(E.diaJuliano(-3000, 1, 1, 'juliano')) > E.deltaT(E.diaJuliano(-1000, 1, 1, 'juliano')));
+});
+
+// ---------- Hechos astronómicos conocidos ----------
+
+test('el Sol: equinoccios y solsticios de 2000 (tiempos de las tablas del U. S. Naval Observatory)', () => {
+  // 2000-03-20 07:35 UT: longitud 0°. 2000-06-21 01:48 UT: 90°. 2000-09-22 17:27 UT: 180°. 2000-12-21 13:37 UT: 270°.
+  const casos = [[3, 20, 7 + 35 / 60, 0], [6, 21, 1 + 48 / 60, 90], [9, 22, 17 + 27 / 60, 180], [12, 21, 13 + 37 / 60, 270]];
+  for (const [mes, dia, hora, lon] of casos) {
+    const jd = E.diaJuliano(2000, mes, dia, 'gregoriano') + hora / 24;
+    cerca(Math.abs(diferencia(E.longitudes(jd).sol, lon)), 0, 0.03, `${dia}/${mes}/2000`);
+  }
+});
+
+test('la Luna: luna nueva y llena de enero de 2000, y el eclipse total de Sol de 1999-08-11', () => {
+  const nueva = E.diaJuliano(2000, 1, 6, 'gregoriano') + (18 + 14 / 60) / 24;
+  cerca(Math.abs(E.faseLunar(E.longitudes(nueva).sol, E.longitudes(nueva).luna).elongacion + 180) % 360 - 180, 0, 0.3, 'nueva');
+  const llena = E.diaJuliano(2000, 1, 21, 'gregoriano') + (4 + 40 / 60) / 24;
+  cerca(Math.abs(E.faseLunar(E.longitudes(llena).sol, E.longitudes(llena).luna).elongacion - 180), 0, 0.3, 'llena');
+  const eclipse = E.diaJuliano(1999, 8, 11, 'gregoriano') + (11 + 3 / 60) / 24;
+  const l = E.longitudes(eclipse);
+  cerca(Math.abs(diferencia(l.luna, l.sol)), 0, 0.3, 'eclipse');
+  assert.equal(E.signoDeLongitud(l.sol).signo, 'leo');
+});
+
+test('la Luna recorre entre 11 y 15,5° al día, y el Sol, cerca de 1°', () => {
+  let jd = E.diaJuliano(2024, 1, 1, 'gregoriano');
+  let previas = E.longitudes(jd);
+  for (let i = 0; i < 400; i++) {
+    jd += 1;
+    const l = E.longitudes(jd);
+    const luna = diferencia(l.luna, previas.luna);
+    const sol = diferencia(l.sol, previas.sol);
+    assert.ok(luna > 11 && luna < 15.6, `luna ${luna}`);
+    assert.ok(sol > 0.9 && sol < 1.1, `sol ${sol}`);
+    previas = l;
+  }
+});
+
+test('Mercurio y Venus nunca se alejan del Sol más de 28° y 48°', () => {
+  let jd = E.diaJuliano(2000, 1, 1, 'gregoriano');
+  let maxMercurio = 0;
+  let maxVenus = 0;
+  for (let i = 0; i < 800; i++) {
+    jd += 1;
+    const l = E.longitudes(jd);
+    maxMercurio = Math.max(maxMercurio, Math.abs(diferencia(l.mercurio, l.sol)));
+    maxVenus = Math.max(maxVenus, Math.abs(diferencia(l.venus, l.sol)));
+  }
+  assert.ok(maxMercurio > 20 && maxMercurio < 28.5, `Mercurio ${maxMercurio}`);
+  assert.ok(maxVenus > 40 && maxVenus < 48.5, `Venus ${maxVenus}`);
+});
+
+test('los planetas exteriores retroceden alguna vez (movimiento retrógrado)', () => {
+  for (const c of ['marte', 'jupiter', 'saturno', 'urano', 'neptuno']) {
+    let jd = E.diaJuliano(2020, 1, 1, 'gregoriano');
+    let previa = E.longitudes(jd)[c];
+    let retrogrado = false;
+    for (let i = 0; i < 800 && !retrogrado; i++) {
+      jd += 1;
+      const lon = E.longitudes(jd)[c];
+      if (diferencia(lon, previa) < 0) retrogrado = true;
+      previa = lon;
+    }
+    assert.ok(retrogrado, c);
+  }
+});
+
+// ---------- Exactitud contra JPL Horizons ----------
+
+// Máximos medidos con estas mismas fechas, con holgura. El tope prometido en el README es 1°.
+const TOPES = {
+  // [hasta el año -1000, después]
+  sol: [0.08, 0.03], luna: [0.7, 0.2], mercurio: [0.1, 0.05], venus: [0.1, 0.06], marte: [0.1, 0.1],
+  jupiter: [0.25, 0.25], saturno: [0.45, 0.45], urano: [0.45, 0.45], neptuno: [0.2, 0.2]
+};
+
+test('contra JPL Horizons: todos los cuerpos en las 157 fechas quedan a menos de 1°, y cada uno dentro de su tope', () => {
+  assert.ok(REFERENCIA.jds.length >= 150);
+  const peor = {};
+  for (const jdTT of REFERENCIA.jds) {
+    const anio = 2000 + (jdTT - 2451545) / 365.25;
+    const jdUT = jdTT - E.deltaT(jdTT) / 86400; // Horizons da TT: longitudes() espera UT y vuelve a sumar ΔT
+    const l = E.longitudes(jdUT);
+    for (const c of E.CUERPOS) {
+      const d = Math.abs(diferencia(l[c], REFERENCIA.longitudes[c][String(jdTT)]));
+      assert.ok(d < 1, `${c} a ${anio.toFixed(0)}: ${d}`);
+      const tope = TOPES[c][anio < -1000 ? 0 : 1];
+      assert.ok(d <= tope, `${c} a ${anio.toFixed(0)}: ${d.toFixed(3)}° pasa su tope de ${tope}°`);
+      peor[c] = Math.max(peor[c] || 0, d);
+    }
+  }
+  assert.deepEqual(Object.keys(peor).sort(), [...E.CUERPOS].sort());
+});
+
+test('contra JPL Horizons: entre 1800 y 2050 el error es de pocas centésimas de grado, salvo Júpiter y Saturno (< 0,25°)', () => {
+  let n = 0;
+  for (const jdTT of REFERENCIA.jds) {
+    if (jdTT < 2378496.5 || jdTT > 2469807.5) continue;
+    const l = E.longitudes(jdTT - E.deltaT(jdTT) / 86400);
+    for (const c of E.CUERPOS) {
+      const d = Math.abs(diferencia(l[c], REFERENCIA.longitudes[c][String(jdTT)]));
+      assert.ok(d < (c === 'jupiter' || c === 'saturno' ? 0.25 : 0.05), `${c}: ${d}`);
+    }
+    n++;
+  }
+  assert.ok(n >= 60, `solo ${n} fechas entre 1800 y 2050`);
+});
+
+test('la referencia es independiente de la precesión: sin ella el error pasa de 1° (control negativo)', () => {
+  // Si alguien quitara la precesión, las pruebas de arriba tendrían que fallar: se comprueba que esa cuenta cambia mucho.
+  const jdTT = REFERENCIA.jds.find((j) => j < 2451545 - 36525 * 10);
+  const l = E.longitudes(jdTT - E.deltaT(jdTT) / 86400);
+  const t = (jdTT - 2451545) / 36525;
+  const precesion = (MODELO.precesion_segundos[0] * t + MODELO.precesion_segundos[1] * t * t) / 3600;
+  assert.ok(Math.abs(precesion) > 1, `precesión ${precesion}`);
+  const sinPrecesion = ((l.sol - precesion) % 360 + 360) % 360;
+  assert.ok(Math.abs(diferencia(sinPrecesion, REFERENCIA.longitudes.sol[String(jdTT)])) > 1);
+});
+
+test('las tablas del JPL cambian en 1800 y en 2050: el salto en el cambio de tabla no pasa de 0,6°', () => {
+  for (const jd of [2451545.0 - 36525 * 2, 2451545.0 + 36525 * 0.5]) {
+    const antes = E.longitudes(jd - 0.001);
+    const despues = E.longitudes(jd + 0.001);
+    for (const c of E.CUERPOS) {
+      assert.ok(Math.abs(diferencia(despues[c], antes[c])) < (c === 'luna' ? 0.1 : 0.6), `${c} en ${jd}`);
+    }
+  }
+});
+
+// ---------- Posiciones de una fecha ----------
+
+test('con hora exacta hay un solo signo por cuerpo; sin hora, la Luna puede tener dos', () => {
+  const exacta = E.posicionesDeUnaFecha(1987, 1, 27, 'gregoriano', { hora: 14.5, zona: -5 });
+  assert.equal(exacta.preciso, true);
+  for (const c of E.CUERPOS) assert.equal(exacta.signos[c].length, 1);
+  assert.equal(exacta.cuerpos.sol.signo, 'acuario');
+  const aproximada = E.posicionesDeUnaFecha(1987, 1, 27, 'gregoriano');
+  assert.equal(aproximada.preciso, false);
+  let con2 = 0;
+  for (let d = 1; d <= 28; d++) {
+    const p = E.posicionesDeUnaFecha(2024, 2, d, 'gregoriano');
+    assert.ok(p.signos.luna.length <= 2);
+    assert.ok(p.signos.sol.length >= 1);
+    if (p.signos.luna.length === 2) con2++;
+  }
+  // La Luna cambia de signo cada 2,3 días: en 28 días lo hace unas 12 veces.
+  assert.ok(con2 >= 10 && con2 <= 14, `con2=${con2}`);
+});
+
+test('la hora y la zona mueven el instante: las 0 h en UT+3 son las 21 h UT del día anterior', () => {
+  const a = E.posicionesDeUnaFecha(2000, 1, 6, 'gregoriano', { hora: 0, zona: 3 });
+  const b = E.posiciones(E.diaJuliano(2000, 1, 5, 'gregoriano') + 21 / 24);
+  assert.equal(a.jd, b.jd);
+  assert.equal(a.cuerpos.luna.longitud, b.cuerpos.luna.longitud);
+});
+
+test('sin hora, el signo que sale es el del mediodía y está entre los posibles', () => {
+  for (const [y, m, d] of [[1987, 1, 27], [1066, 10, 14], [2000, 1, 21], [1918, 2, 14]]) {
+    const p = E.posicionesDeUnaFecha(y, m, d, y < 1582 ? 'juliano' : 'gregoriano');
+    for (const c of E.CUERPOS) assert.ok(p.signos[c].includes(p.cuerpos[c].signo), `${c} ${y}-${m}-${d}`);
+  }
+});
+
+test('las entradas inválidas lanzan en posicionesDeUnaFecha y en longitudes', () => {
+  assert.throws(() => E.posicionesDeUnaFecha(2024, 2, 30, 'gregoriano'), RangeError);
+  assert.throws(() => E.posicionesDeUnaFecha(2024, 2, 1, 'gregoriano', { hora: 24 }), RangeError);
+  assert.throws(() => E.posicionesDeUnaFecha(2024, 2, 1, 'gregoriano', { hora: -1 }), RangeError);
+  assert.throws(() => E.posicionesDeUnaFecha(2024, 2, 1, 'gregoriano', { zona: 15 }), RangeError);
+  assert.throws(() => E.posicionesDeUnaFecha(2024, 2, 1, 'gregoriano', { sistema: 'x' }), RangeError);
+  assert.throws(() => E.posicionesDeUnaFecha(2024, 2, 1, 'maya'), RangeError);
+  assert.throws(() => E.longitudes(NaN), TypeError);
+  assert.throws(() => E.longitudes('2451545'), TypeError);
+  assert.throws(() => E.longitudes(E.diaJuliano(-3001, 1, 1, 'juliano')), RangeError);
+  assert.throws(() => E.longitudes(E.diaJuliano(3002, 1, 1, 'juliano')), RangeError);
+  assert.doesNotThrow(() => E.longitudes(E.diaJuliano(-3000, 1, 2, 'juliano')));
+  assert.doesNotThrow(() => E.longitudes(E.diaJuliano(3000, 12, 31, 'gregoriano')));
+});
+
+test('el primer y el último día del rango se calculan en los dos calendarios, con cualquier hora y huso', () => {
+  // El juliano y el gregoriano se llevan decenas de días en los extremos: una fecha que validarFecha acepta no puede fallar después.
+  for (const calendario of E.CALENDARIOS) {
+    for (const [anio, mes, dia] of [[E.ANIO_MINIMO, 1, 1], [E.ANIO_MAXIMO, 12, 31]]) {
+      for (const opciones of [{}, { hora: 0, zona: 14 }, { hora: 0, zona: -14 }, { hora: 23.99, zona: 14 }, { hora: 23.99, zona: -14 }, { sistema: 'sideral' }]) {
+        assert.doesNotThrow(() => E.posicionesDeUnaFecha(anio, mes, dia, calendario, opciones), `${calendario} ${anio}-${mes}-${dia} ${JSON.stringify(opciones)}`);
+      }
+    }
+  }
+  // Y justo fuera de esos extremos sí falla: el rango no se ensancha de más.
+  assert.throws(() => E.longitudes(E.JD_MINIMO - 0.5), RangeError);
+  assert.throws(() => E.longitudes(E.JD_MAXIMO + 0.5), RangeError);
+  assert.ok(E.JD_MAXIMO - E.diaJuliano(3000, 12, 31, 'gregoriano') < 25, 'el margen sobre el último día gregoriano es la diferencia entre calendarios (21 días en el 3000) más 3');
+});
+
+test('las longitudes siempre están en [0, 360) y no son NaN, en todo el rango', () => {
+  for (let anio = -3000; anio <= 3000; anio += 13) {
+    const l = E.longitudes(E.diaJuliano(anio, 6, 15, anio < 1582 ? 'juliano' : 'gregoriano'));
+    for (const c of E.CUERPOS) assert.ok(l[c] >= 0 && l[c] < 360, `${c} ${anio}: ${l[c]}`);
+  }
+});
+
+// ---------- Datos y generador ----------
+
+test('el modelo está completo: 8 cuerpos con 6 elementos y su velocidad en cada tabla, 4 gigantes con b, c, s y f, 32 términos lunares', () => {
+  const cuerpos = ['mercurio', 'venus', 'tierra_luna', 'marte', 'jupiter', 'saturno', 'urano', 'neptuno'];
+  for (const tabla of [MODELO.tabla1.elementos, MODELO.tabla2.elementos]) {
+    assert.deepEqual(Object.keys(tabla), cuerpos);
+    for (const c of cuerpos) {
+      assert.deepEqual(Object.keys(tabla[c]), MODELO.orden_elementos);
+      for (const k of MODELO.orden_elementos) {
+        assert.equal(tabla[c][k].length, 2);
+        assert.ok(tabla[c][k].every(Number.isFinite));
+      }
+    }
+  }
+  assert.deepEqual(Object.keys(MODELO.tabla2.terminos_m), ['jupiter', 'saturno', 'urano', 'neptuno']);
+  assert.equal(MODELO.terminos_lunares.length, 32);
+  assert.equal(MODELO.signos.length, 12);
+  assert.equal(MODELO.fases.length, 8);
+  assert.equal(MODELO.cuerpos.length, 9);
+  // Los semiejes son los de los planetas (en ua): una columna cambiada de sitio se vería aquí.
+  const semieje = Object.fromEntries(cuerpos.map((c) => [c, MODELO.tabla1.elementos[c].a[0]]));
+  assert.ok(semieje.mercurio < semieje.venus && semieje.venus < semieje.tierra_luna && semieje.tierra_luna < semieje.marte);
+  assert.ok(semieje.marte < semieje.jupiter && semieje.jupiter < semieje.saturno && semieje.saturno < semieje.urano && semieje.urano < semieje.neptuno);
+  // La tercera ley de Kepler con la velocidad media: L̇ (°/siglo) · a^1,5 es casi constante (360° · 100 / 365,25 d ≈ 98,6 por año).
+  for (const c of cuerpos) {
+    const revolucionesPorSiglo = MODELO.tabla1.elementos[c].L[1] / 360;
+    cerca(revolucionesPorSiglo * Math.pow(MODELO.tabla1.elementos[c].a[0], 1.5), 100, 0.5, c);
+  }
+});
+
+test('generar.js --comprobar: js/datos.js y datos/vectores.json están al día con el modelo y con efemerides.js', () => {
+  const r = spawnSync(process.execPath, [path.join(RAIZ, 'generar.js'), '--comprobar'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('generar.js falla con código 2 ante un argumento que no conoce, sin escribir nada', () => {
+  const antes = fs.statSync(path.join(RAIZ, 'datos', 'vectores.json')).mtimeMs;
+  const r = spawnSync(process.execPath, [path.join(RAIZ, 'generar.js'), '--comprobr'], { encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /Argumento desconocido/);
+  assert.equal(fs.statSync(path.join(RAIZ, 'datos', 'vectores.json')).mtimeMs, antes);
+});
+
+// ---------- Manifiesto ----------
+
+function leerManifiesto() {
+  const filas = fs.readFileSync(path.join(RAIZ, 'manifiesto.tsv'), 'utf8').split('\n').filter((l) => l !== '').map((l) => l.split('\t'));
+  const cabecera = filas.shift();
+  return { cabecera, filas: filas.map((f) => Object.fromEntries(cabecera.map((c, i) => [c, f[i]]))) };
+}
+
+test('manifiesto.tsv: cada archivo del módulo tiene su fila y las medidas están al día', () => {
+  const r = spawnSync(process.execPath, [path.join(RAIZ, 'herramientas', 'manifiesto.js'), '--comprobar'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('manifiesto.tsv: todas las filas están completas, con una calidad válida y sin PENDIENTE', () => {
+  const { cabecera, filas } = leerManifiesto();
+  assert.equal(cabecera.length, 15);
+  assert.ok(filas.length >= 15);
+  for (const f of filas) {
+    assert.ok(['alta', 'media', 'baja'].includes(f.calidad), `${f.archivo}: calidad «${f.calidad}»`);
+    for (const c of cabecera) {
+      assert.ok(f[c] !== undefined && f[c].trim() !== '', `${f.archivo}: columna ${c} vacía`);
+      assert.ok(!/PENDIENTE/.test(f[c]), `${f.archivo}: ${c} dice PENDIENTE`);
+    }
+    assert.ok(Number(f.loc_codigo) + Number(f.lineas_comentario) <= Number(f.loc), f.archivo);
+    assert.ok(fs.existsSync(path.join(RAIZ, f.archivo)), `${f.archivo} no existe`);
+  }
+  assert.equal(new Set(filas.map((f) => f.archivo)).size, filas.length, 'hay filas repetidas');
+});
+
+test('manifiesto.tsv: el conteo de comentarios coincide con uno independiente (una expresión regular sobre js/efemerides.js)', () => {
+  const texto = fs.readFileSync(path.join(RAIZ, 'js', 'efemerides.js'), 'utf8').split('\n');
+  const independiente = texto.filter((l) => /^\s*(\/\/|\/\*|\*)/.test(l)).length;
+  const fila = leerManifiesto().filas.find((f) => f.archivo === 'js/efemerides.js');
+  assert.equal(Number(fila.lineas_comentario), independiente);
+  assert.equal(Number(fila.loc), texto.length - (texto[texto.length - 1] === '' ? 1 : 0));
+});
+
+test('manifiesto.js falla con código 2 ante un argumento que no conoce, sin escribir nada', () => {
+  const antes = fs.statSync(path.join(RAIZ, 'manifiesto.tsv')).mtimeMs;
+  const r = spawnSync(process.execPath, [path.join(RAIZ, 'herramientas', 'manifiesto.js'), '--comprobr'], { encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /Argumento desconocido/);
+  assert.equal(fs.statSync(path.join(RAIZ, 'manifiesto.tsv')).mtimeMs, antes);
+});

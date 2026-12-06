@@ -263,31 +263,7 @@ for (let i = 0; i < 10; i++) {
 
 ---
 
-## 📂 Estructura Recomendada
+## 📂 Dónde está cada cosa
 
-```
-project/
-├── index.html          (Galería principal)
-├── common.css          (Variables y estilos base)
-├── common.js           (Utilidades compartidas)
-├── README.md           (Documentación)
-├── modulos.md          (Esta guía)
-│
-└── animaciones/
-    ├── animacion-a.html
-    ├── animacion-a.css
-    ├── animacion-a.js
-    ├── animacion-b.html
-    ├── animacion-b.css
-    ├── animacion-b.js
-    └── ... (resto de animaciones)
-```
-
----
-
-## 🚀 Próximos Pasos
-
-1. **Refactorizar animaciones existentes** para usar módulos
-2. **Crear componentes reutilizables** (barras, bolas, etc.)
-3. **Agregar temas** (light/dark mode)
-4. **Documentar patrones comunes** en cada categoría
+La estructura de carpetas real (`src/animations/`, `src/helpers/`, `tests/`, `docs/`) está en el [README](../../README.md#estructura).
+Cada animación son tres archivos, `animacion-<id>.{html,css,js}`, que importan `common.css` y `common.js` de `src/helpers/`.

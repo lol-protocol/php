@@ -20,7 +20,8 @@ Columnas:
 
 - `marcas`: `nameCollision` (también es nombre o apellido: va a revisión, no se
   bloquea), `ambiguous` (palabra cotidiana: el chat la ignora, los nombres no),
-  `targeted` (en el chat sólo cuenta dirigida a alguien), `forms:noun|adj|verb` (se generan plurales, géneros o conjugación).
+  `targeted` (en el chat sólo cuenta dirigida a alguien), `forms:noun|adj|verb` (se generan plurales, géneros o conjugación),
+  `desactivado` (un `patrón` ya escrito que el chat **todavía no aplica**: confirmarlo es lo que lo deja activar).
 - `rango`: posición de la palabra entre las 50.000 más usadas del idioma (1 = la
   más usada). Una palabra ofensiva rara vez está muy arriba; si lo está, mira si
   tiene otro sentido cotidiano.
