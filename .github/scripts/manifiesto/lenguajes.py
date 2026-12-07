@@ -39,13 +39,22 @@ def _json(ruta):
         return {}
 
 
+def _nvmrc(raiz_proyecto):
+    """La versión de Node que fija .nvmrc ('22' o 'v22.1.0' -> '22' o '22.1.0'), o '' si no hay."""
+    try:
+        with open(os.path.join(raiz_proyecto, '.nvmrc'), encoding='utf-8') as f:
+            return f.read().strip().lstrip('v')
+    except OSError:
+        return ''
+
+
 def version_de(lenguaje, raiz_proyecto):
-    """La versión que el proyecto declara (composer.json, package.json), o '' si no la declara."""
+    """La versión que el proyecto declara (composer.json, package.json o, para Node, .nvmrc), o '' si no la declara."""
     if lenguaje == 'PHP':
         v = _json(os.path.join(raiz_proyecto, 'composer.json')).get('require', {}).get('php')
         return f'PHP {v}' if v else ''
     if lenguaje in ('JavaScript', 'TypeScript'):
-        v = _json(os.path.join(raiz_proyecto, 'package.json')).get('engines', {}).get('node')
+        v = _json(os.path.join(raiz_proyecto, 'package.json')).get('engines', {}).get('node') or _nvmrc(raiz_proyecto)
         return f'Node {v}' if v else ''
     if lenguaje == 'Shell':
         return 'bash'
