@@ -368,7 +368,7 @@ def cabecera(archivo, ext, texto):
                 if l.strip():
                     parrafo.append(l.strip())
             t = ' '.join(parrafo)
-            if t and not t.startswith('@') and not re.match(r'^(Mantiene|Copyright|License)\b', t) or t.startswith('Mantiene'):
+            if t and not t.startswith('@') and not re.match(r'^(Copyright|License|Licensed)\b', t):
                 return primera_frase(t)
         comentarios = []
         for l in lineas:
@@ -608,6 +608,12 @@ def filas_a_mano():
         with open(efemerides, encoding='utf-8', newline='') as f:
             for fila in csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE):
                 ruta = os.path.normpath(os.path.join('efemerides', fila['archivo'])).replace('\\', '/')
+                if 'que_hace' not in fila:
+                    # Formato de manifiesto.py (#815): solo se hereda la descripción, y no si es una automática («(auto)»).
+                    texto = (fila.get('descripcion') or '').strip()
+                    if not texto or '(auto)' in texto:
+                        continue
+                    fila = {'que_hace': texto}
                 heredadas[ruta] = fila
     return a_mano, heredadas
 
@@ -661,13 +667,12 @@ def construir():
         fila['calidad'], fila['nota_calidad'] = nivel, nota
 
         ext_efectivo = ext if ext in EXT else {'PHP': '.php', 'Python': '.py', 'Bash': '.sh', 'JavaScript': '.js'}.get(lenguaje, ext)
-        previa = a_mano.get(a)
-        heredada = heredadas.get(a)
-        if previa or heredada:
-            origen = previa or heredada
-            for c in ('emoji', 'tipo', 'que_hace', 'version_compatible', 'datos_en_duro', 'generado', 'cubierto_por', 'calidad', 'nota_calidad'):
-                if origen.get(c, '') != '':
-                    fila[c] = origen[c]
+        # La primera fuente que traiga un texto: una fila «a mano» vacía (error de una versión anterior) no tapa a las demás.
+        origen = next((o for o in (a_mano.get(a), heredadas.get(a)) if o and o.get('que_hace')), {})
+        heredado = {c: origen[c] for c in ('emoji', 'tipo', 'que_hace', 'version_compatible', 'datos_en_duro', 'generado',
+                                           'cubierto_por', 'calidad', 'nota_calidad') if origen.get(c, '') != ''}
+        if heredado.get('que_hace'):
+            fila.update(heredado)
             # El vocabulario del manifiesto de la raíz es uno solo: se normalizan las categorías de las filas heredadas.
             fila['tipo'] = {'pruebas': 'prueba', 'herramienta': 'código', 'página': 'interfaz'}.get(fila['tipo'], fila['tipo'])
             m_gen = re.match(r'^(sí|no|parcial)\b\s*(.*)$', fila['generado'])
@@ -677,10 +682,10 @@ def construir():
                 fila['generado'] = m_gen.group(1)
             fila['origen_que_hace'] = 'a mano'
         else:
-            for origen, texto_que in (('readme', readme.get(a, '')), ('cabecera', util_cabecera(cabecera(a, ext_efectivo, texto))),
-                                      ('titulo', titulo(a, ext_efectivo, texto)), ('declaraciones', declaraciones(a, ext_efectivo, texto))):
+            for origen_, texto_que in (('readme', readme.get(a, '')), ('cabecera', util_cabecera(cabecera(a, ext_efectivo, texto))),
+                                       ('titulo', titulo(a, ext_efectivo, texto)), ('declaraciones', declaraciones(a, ext_efectivo, texto))):
                 if texto_que:
-                    fila['que_hace'], fila['origen_que_hace'] = texto_que, origen
+                    fila['que_hace'], fila['origen_que_hace'] = texto_que, origen_
                     break
             else:
                 fila['que_hace'], fila['origen_que_hace'] = regla(a, tipo, lenguaje, proyecto, proyectos), 'regla'
