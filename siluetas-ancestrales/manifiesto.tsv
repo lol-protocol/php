@@ -5,7 +5,7 @@ bin/construir.js	Genera dist/ y ejemplos/ (derivados del código) o los comprueb
 bin/exportar.js	Convierte un SVG de siluetas-ancestrales a PNG o PDF con Chromium sin interfaz (sin dependencias de npm).	77	61	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 bin/generar.js	CLI: genera una silueta y la escribe en un archivo SVG o la imprime.	129	117	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	5848	4868	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	5928	4918	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	97	75	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -95,7 +95,7 @@ pruebas/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos nat
 pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	116	101	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/pueblos.test.js	Los pueblos agregados por cobertura de país (sami, finés, romaní, bálticos, afrikáner, malayo del Cabo, francocanadiense,	44	38	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/ropa-nueva.test.js	Pruebas de la ropa nueva: escotes, mangas, formas de falda y demás variantes de las plantillas	151	135	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/ropa-nueva.test.js	Pruebas de la ropa nueva: escotes, mangas, formas de falda y demás variantes de las plantillas	158	142	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	80	69	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/saludo.test.js	Pruebas del saludo: mano derecha o izquierda, altura de la mano y sin saludo	72	63	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
@@ -141,23 +141,23 @@ src/generador.js	Generador de personas: elige un atuendo del catálogo (o invent
 src/index.js	Punto de entrada de la biblioteca: reexporta el generador, el árbol de ascendencia y el resto de la API	2	2	JavaScript	Node >=22	90	no	no		sí	🧪📏
 src/patrones.js	Patrones de tela como <pattern> de SVG. Cada uno recibe dos colores y una escala.	26	23	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/prendas.js	Plantillas de prendas. Cada una recibe las medidas del cuerpo (M), sus parámetros (p), los colores ya	31	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
-src/prendas/accesorio.js	Plantilla de prenda: accesorios (joyas, bolsos y similares)	28	27	JavaScript	Node >=22	90	no	no		sí	🧪📏
-src/prendas/bandolera.js	Plantilla de prenda: bandolera cruzada sobre el torso	11	10	JavaScript	Node >=22	65	no	no		no	📏
-src/prendas/calzado.js	Plantilla de prenda: calzado (zapatos, botas, sandalias)	62	61	JavaScript	Node >=22	85	no	no		sí	🧪
-src/prendas/capa.js	Plantilla de prenda: capas y mantos	41	39	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/prendas/chal.js	Plantilla de prenda: chales y estolas	20	19	JavaScript	Node >=22	65	no	no		no	📏
-src/prendas/chaqueta.js	Plantilla de prenda: chaquetas, abrigos y prendas abiertas del torso	43	41	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/prendas/comun.js	Piezas que comparten las plantillas de prendas: medidas del cuerpo vestido, escotes, bajos, mangas y adornos.	301	258	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
-src/prendas/cuello.js	Plantilla de prenda: cuellos, bufandas y adornos del cuello	104	103	JavaScript	Node >=22	65	no	no		sí	🧪📏
-src/prendas/delantal.js	Plantilla de prenda: delantales	17	16	JavaScript	Node >=22	90	no	no		sí	🧪📏
-src/prendas/drapeado.js	Plantilla de prenda: telas drapeadas (toga, himation, sari y similares)	36	32	JavaScript	Node >=22	75	sí	no		no	💬
-src/prendas/faja.js	Plantilla de prenda: fajas y cinturones	22	21	JavaScript	Node >=22	90	no	no		sí	🧪📏
-src/prendas/falda.js	Plantilla de prenda: faldas (campana, sirena, globo, lápiz…)	39	38	JavaScript	Node >=22	85	no	no		sí	🧪
-src/prendas/mono.js	Plantilla de prenda: monos y vestidos enteros de una pieza	9	7	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
-src/prendas/pantalon.js	Plantilla de prenda: pantalones, calzones y bermudas	57	56	JavaScript	Node >=22	85	no	no		sí	🧪
-src/prendas/poncho.js	Plantilla de prenda: ponchos	29	28	JavaScript	Node >=22	65	no	no		no	📏
-src/prendas/taparrabo.js	Plantilla de prenda: taparrabos y paños de cintura	15	14	JavaScript	Node >=22	65	no	no		no	📏
-src/prendas/tunica.js	Plantilla de prenda: túnicas, camisas y vestidos de torso	69	63	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/prendas/accesorio.js	Plantilla de prenda: accesorios (joyas, bolsos y similares)	33	30	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/prendas/bandolera.js	Plantilla de prenda: bandolera cruzada sobre el torso	14	11	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/prendas/calzado.js	Plantilla de prenda: calzado (zapatos, botas, sandalias)	66	63	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/prendas/capa.js	Plantilla de prenda: capas y mantos	45	41	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/prendas/chal.js	Plantilla de prenda: chales y estolas	22	20	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/prendas/chaqueta.js	Plantilla de prenda: chaquetas, abrigos y prendas abiertas del torso	49	45	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/prendas/comun.js	Piezas que comparten las plantillas de prendas: medidas del cuerpo vestido, escotes, bajos, mangas y adornos.	310	267	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/prendas/cuello.js	Plantilla de prenda: cuellos, bufandas y adornos del cuello	122	119	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/prendas/delantal.js	Plantilla de prenda: delantales	19	17	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/prendas/drapeado.js	Plantilla de prenda: telas drapeadas (toga, himation, sari y similares)	38	32	JavaScript	Node >=22	75	sí	no		no	💬
+src/prendas/faja.js	Plantilla de prenda: fajas y cinturones	26	23	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/prendas/falda.js	Plantilla de prenda: faldas (campana, sirena, globo, lápiz…)	42	39	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/prendas/mono.js	Plantilla de prenda: monos y vestidos enteros de una pieza	11	7	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/prendas/pantalon.js	Plantilla de prenda: pantalones, calzones y bermudas	61	58	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/prendas/poncho.js	Plantilla de prenda: ponchos	31	28	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/prendas/taparrabo.js	Plantilla de prenda: taparrabos y paños de cintura	17	15	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/prendas/tunica.js	Plantilla de prenda: túnicas, camisas y vestidos de torso	77	68	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/svg-ayudas.js	Ayudas del dibujo: contexto, hash, rutas y validación.	78	59	JavaScript	Node >=22	75	sí	no		no	💬
 src/svg.js	Dibuja una persona descrita por `generarPersona` como SVG.	216	171	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/tipos-de-ropa.js	Fuente única de los tipos de ropa que entienden las plantillas (src/prendas.js): qué parámetros acepta cada una y	102	79	JavaScript	Node >=22	100	sí	no		sí	💬🧪

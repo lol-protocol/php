@@ -15,8 +15,10 @@ const hacer = (plantilla, params) => PLANTILLAS[plantilla](M, params, K, ctx);
 const puntos = puntosDeRuta;
 const ancho = (d) => { const xs = puntos(d).map((q) => q[0]); return Math.max(...xs) - Math.min(...xs); };
 /** Ancho de una pierna cerca del bajo (y del arranque), medido en una franja de 14 px. */
-const anchoBajo = (d) => { const p = puntos(d), yMax = Math.max(...p.map((q) => q[1])); const f = p.filter((q) => q[1] > yMax - 14).map((q) => q[0]); return Math.max(...f) - Math.min(...f); };
-const anchoAlto = (d) => { const p = puntos(d), yMin = Math.min(...p.map((q) => q[1])); const f = p.filter((q) => q[1] < yMin + 14).map((q) => q[0]); return Math.max(...f) - Math.min(...f); };
+const anchoBajo = (d) => { const p = puntos(d),
+  yMax = Math.max(...p.map((q) => q[1])); const f = p.filter((q) => q[1] > yMax - 14).map((q) => q[0]); return Math.max(...f) - Math.min(...f); };
+const anchoAlto = (d) => { const p = puntos(d),
+  yMin = Math.min(...p.map((q) => q[1])); const f = p.filter((q) => q[1] < yMin + 14).map((q) => q[0]); return Math.max(...f) - Math.min(...f); };
 const altoMin = (d) => Math.min(...puntos(d).map((q) => q[1]));
 
 test('los escotes sin hombro llevan tirantes y el corpiño empieza más abajo del hombro', () => {
@@ -59,13 +61,15 @@ test('los pantalones nuevos tienen el ancho que dicen (medido en el bajo y en el
   const pierna = (a) => hacer('pantalon', { largo: 'tobillo', ancho: a }).partes[1].d;
   assert.ok(anchoBajo(pierna('pitillo')) < anchoBajo(pierna('recto')), 'el pitillo es más estrecho en el bajo que el recto');
   assert.ok(anchoBajo(pierna('tubo')) < anchoBajo(pierna('recto')));
-  assert.ok(anchoBajo(pierna('recto')) < anchoBajo(pierna('palazzo')) && anchoBajo(pierna('palazzo')) > anchoBajo(pierna('amplio')), 'el palazzo es el más ancho en el bajo');
+  assert.ok(anchoBajo(pierna('recto')) < anchoBajo(pierna('palazzo')) && anchoBajo(pierna('palazzo')) > anchoBajo(pierna('amplio')),
+    'el palazzo es el más ancho en el bajo');
   assert.ok(anchoAlto(pierna('jodhpur')) > anchoAlto(pierna('recto')) * 1.15, 'el jodhpur se ensancha en el muslo');
   assert.ok(anchoBajo(pierna('jodhpur')) <= anchoBajo(pierna('recto')), 'y se ajusta bajo la rodilla');
 });
 
 test('capucha, bolsillos, cuello de camisa, piel, cinturón y cordones agregan sus piezas', () => {
-  const cuenta = (extra) => { const t = hacer('tunica', { largo: 'cadera', manga: 'larga', escote: 'alto', ...extra }); return { partes: t.partes.length, det: t.detalles.length, atras: t.atras.length, t }; };
+  const cuenta = (extra) => { const t = hacer('tunica', { largo: 'cadera', manga: 'larga', escote: 'alto', ...extra }); return { partes: t.partes.length,
+    det: t.detalles.length, atras: t.atras.length, t }; };
   const base = cuenta({});
   assert.equal(cuenta({ capucha: true }).atras, 1);
   assert.equal(cuenta({ cuelloCamisa: true }).partes, base.partes + 2);
@@ -102,7 +106,8 @@ test('las prendas de la ampliación de tipos se dibujan en mujer y en hombre sin
   assert.ok(PRENDAS_MODA.length >= 70);
   for (const p of PRENDAS_MODA) {
     for (const sexo of ['f', 'm']) {
-      const pers = generarPersona({ semilla: 2, sexo, edad: 30, prendas: [{ id: p.id, nombre: p.nombre, ranura: p.ranura, plantilla: p.plantilla, params: p.params, colores: K }] });
+      const pers = generarPersona({ semilla: 2, sexo, edad: 30, prendas: [{ id: p.id, nombre: p.nombre, ranura: p.ranura, plantilla: p.plantilla,
+        params: p.params, colores: K }] });
       assert.ok(!/NaN|undefined/.test(renderizar(pers)), `${p.id} ${sexo}`);
     }
     assert.ok(distribucionColor(p.id, 'principal').length > 0, `${p.id}: sin colores`);
@@ -114,7 +119,8 @@ test('vestir: se viste prenda por prenda y los colores salen del catálogo de ca
   const p = generarPersona({ semilla: 3, sexo: 'f', vestir: ids });
   assert.deepEqual(p.prendas.map((x) => x.id), ids);
   assert.equal(p.titulo, 'Vestuario a medida');
-  assert.deepEqual(generarPersona({ semilla: 3, sexo: 'f', vestir: { torso: 'camisa-clasica', inferior: 'pantalon-pitillo', sobre: 'blazer-ajustado', calzado: 'tacones', cuello: 'perlas' } }).prendas.map((x) => x.id), ids);
+  assert.deepEqual(generarPersona({ semilla: 3, sexo: 'f', vestir: { torso: 'camisa-clasica', inferior: 'pantalon-pitillo', sobre: 'blazer-ajustado',
+    calzado: 'tacones', cuello: 'perlas' } }).prendas.map((x) => x.id), ids);
   for (const c of p.coloresPrendas) {
     const permitido = new Set(distribucionColor(c.prenda, 'principal').map((x) => x.id));
     assert.ok(permitido.has(c.roles.principal.id), `${c.prenda}: ${c.roles.principal.id} no está en su catálogo`);
@@ -129,7 +135,8 @@ test('vestir: un id desconocido falla, dos prendas en una ranura avisan, y una l
   assert.ok(p.avisos.some((a) => /2 prendas en la ranura «torso»/.test(a)), p.avisos.join('|'));
   const vacia = generarPersona({ semilla: 1, vestir: [] });
   assert.ok(vacia.prendas.length > 0 && vacia.avisos.some((a) => /Sin prendas elegidas/.test(a)), 'una lista vacía usa el atuendo y lo avisa');
-  for (let i = 0; i < 30; i++) assert.ok(['azul-denim', 'denim-oscuro'].includes(generarPersona({ semilla: i, vestir: ['jeans-clasicos'], anio: 1880 }).coloresPrendas[0].roles.principal.id), 'en 1880 los jeans solo pueden ser denim crudo');
+  for (let i = 0; i < 30; i++) assert.ok(['azul-denim', 'denim-oscuro'].includes(generarPersona({ semilla: i, vestir: ['jeans-clasicos'],
+    anio: 1880 }).coloresPrendas[0].roles.principal.id), 'en 1880 los jeans solo pueden ser denim crudo');
 });
 
 test('los tocados, peinados y barbas nuevos existen y se pueden elegir', () => {
