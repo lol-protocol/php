@@ -76,6 +76,13 @@ async function principal() {
   await llenar(pagina, { mes: 2 });
   assert.equal(await pagina.isVisible('#estilo-antiguo-etiqueta'), true);
 
+  paso('un febrero juliano de 1900 (Rusia, Grecia) no ofrece la casilla ni advierte de doble fecha');
+  await llenar(pagina, { anio: 1900 });
+  assert.equal(await pagina.isVisible('#estilo-antiguo-etiqueta'), false);
+  await pagina.click('button[type=submit]');
+  assert.doesNotMatch(await pagina.textContent('#equivalente'), /doble fecha/);
+  await llenar(pagina, { anio: 1731 });
+
   paso('sin marcar la casilla, el resultado advierte de la doble fecha; marcada, dice con qué año calculó');
   await pagina.click('button[type=submit]');
   assert.match(await pagina.textContent('#equivalente'), /doble fecha \(1731\/32\)/);

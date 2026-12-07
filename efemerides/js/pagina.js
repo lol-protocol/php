@@ -31,6 +31,14 @@
   function nombreDeSigno(ids) { return ids.map(function (s) { return SIGNOS[s]; }).join(' → '); }
   function nombreSimple(id) { return SIGNOS[id].replace(/^\S+ /, ''); }
   function grados(x) { return x.toFixed(2).replace('.', ',') + '°'; }
+  /**
+   * Un grado dentro de su signo (0 a 30) o una longitud (0 a 360), con dos decimales. Redondear 29,996° da «30,00°» y 359,996°
+   * da «360,00°», que no existen: se muestra el último valor que sí (29,99° / 359,99°), sin pasarse del límite.
+   */
+  function gradosHasta(x, tope) {
+    var r = Number(x.toFixed(2));
+    return grados(r >= tope ? tope - 0.01 : x);
+  }
   function fechaTexto(f) {
     return f.dia + ' de ' + MESES[f.mes - 1] + ' de ' + (f.anio > 0 ? f.anio + ' d. C.' : (1 - f.anio) + ' a. C.');
   }
@@ -57,13 +65,19 @@
   }
 
   /**
-   * ¿Tiene sentido ofrecer «el año empezaba el 25 de marzo»? Solo con el calendario juliano y de enero al 24 de marzo (el
-   * resto del año no cambia). Con una fecha que no se pueda leer, no.
+   * El último año escrito con doble fecha: el 24 de marzo de 1750 fue el último día del año 1750 en Inglaterra y sus colonias,
+   * y el siguiente, 25 de marzo, ya contó 1751 (la ley de 1751 hizo que 1752 empezara el 1 de enero). Después no se usó.
+   */
+  var ULTIMO_ANIO_ANTIGUO = 1750;
+
+  /**
+   * ¿Tiene sentido ofrecer «el año empezaba el 25 de marzo»? Solo con el calendario juliano, de enero al 24 de marzo (el
+   * resto del año no cambia) y entre los años 1 y 1750 (después, ningún lugar lo usó). Con una fecha que no se pueda leer, no.
    */
   function estiloAntiguoDisponible(v) {
     try {
       var f = leerFecha(v);
-      return f.calendario === 'juliano' && E.anioDeEstiloAntiguo(f.anio, f.mes, f.dia) !== f.anio;
+      return f.calendario === 'juliano' && f.anio >= 1 && f.anio <= ULTIMO_ANIO_ANTIGUO && E.anioDeEstiloAntiguo(f.anio, f.mes, f.dia) !== f.anio;
     } catch (e) {
       return false;
     }
@@ -104,7 +118,7 @@
     var equivalente = 'Zodiaco ' + p.sistema + '. ';
     if (antiguo) equivalente += 'El año empezaba el 25 de marzo: se calculó para el ' + fechaTexto(c) + '. ';
     equivalente += 'En el calendario ' + otro + ' es el ' + fechaTexto(equiv);
-    var doble = f.calendario === 'juliano' ? E.dobleFecha(f.anio, f.mes, f.dia) : null;
+    var doble = f.calendario === 'juliano' && f.anio >= 1 && f.anio <= ULTIMO_ANIO_ANTIGUO ? E.dobleFecha(f.anio, f.mes, f.dia) : null;
     if (doble && !antiguo) {
       equivalente += '. Ojo: los documentos ingleses de esos meses se anotaban con doble fecha (' + doble + ') porque el año empezaba el 25 de marzo; si el año que tienes es el primero de la pareja, marca «El año empezaba el 25 de marzo».';
     }
@@ -116,7 +130,7 @@
         aviso = 'Muy cerca del límite con ' + nombreSimple(q.signo_vecino) + ' (a ' + grados(q.margen_grados) + '; el cálculo tiene ±' +
           grados(q.incertidumbre_grados) + '): podría ser ' + nombreSimple(q.signo_vecino) + '.';
       }
-      return { id: id, astro: ASTROS[id], signos: nombreDeSigno(p.signos[id]), grado: grados(q.grado), longitud: grados(q.longitud), aviso: aviso };
+      return { id: id, astro: ASTROS[id], signos: nombreDeSigno(p.signos[id]), grado: gradosHasta(q.grado, 30), longitud: gradosHasta(q.longitud, 360), aviso: aviso };
     });
 
     var luna = 'Luna: ' + FASES[p.luna.fase] + ', iluminada al ' + Math.round(p.luna.iluminacion * 100) + ' %.' +
@@ -126,7 +140,7 @@
   }
 
   return {
-    MESES: MESES, leerFecha: leerFecha, estiloAntiguoDisponible: estiloAntiguoDisponible,
-    notaDelCalendario: notaDelCalendario, calcular: calcular, fechaTexto: fechaTexto, grados: grados
+    MESES: MESES, ULTIMO_ANIO_ANTIGUO: ULTIMO_ANIO_ANTIGUO, leerFecha: leerFecha, estiloAntiguoDisponible: estiloAntiguoDisponible,
+    notaDelCalendario: notaDelCalendario, calcular: calcular, fechaTexto: fechaTexto, grados: grados, gradosHasta: gradosHasta
   };
 }));

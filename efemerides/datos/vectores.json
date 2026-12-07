@@ -4742,11 +4742,50 @@
    "doble_fecha": "1/02"
   },
   {
+   "anio": 1750,
+   "mes": 3,
+   "dia": 24,
+   "anio_moderno": 1751,
+   "doble_fecha": "1750/51"
+  },
+  {
+   "anio": 1750,
+   "mes": 3,
+   "dia": 25,
+   "anio_moderno": 1750,
+   "doble_fecha": null
+  }
+ ],
+ "estilo_antiguo_invalidos": [
+  {
    "anio": 0,
    "mes": 2,
-   "dia": 1,
-   "anio_moderno": 1,
-   "doble_fecha": "0/01"
+   "dia": 1
+  },
+  {
+   "anio": -44,
+   "mes": 3,
+   "dia": 15
+  },
+  {
+   "anio": 1731,
+   "mes": 0,
+   "dia": 1
+  },
+  {
+   "anio": 1731,
+   "mes": 13,
+   "dia": 1
+  },
+  {
+   "anio": 1731,
+   "mes": 2,
+   "dia": 0
+  },
+  {
+   "anio": 1731,
+   "mes": 2,
+   "dia": 32
   }
  ],
  "incertidumbres": [

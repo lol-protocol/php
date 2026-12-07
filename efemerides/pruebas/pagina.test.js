@@ -135,8 +135,40 @@ test('calcular: lo inválido lanza con un mensaje para mostrar, no un error inte
   assert.throws(() => P.calcular(con({ anio: 'x' })), /número entero/);
 });
 
-test('el año 3000 con estilo antiguo pasaría a 3001: se ofrece la casilla y calcular lo rechaza con un error de rango', () => {
-  const v = con({ calendario: 'juliano', anio: '3000', mes: '2', dia: '1', estiloAntiguo: true });
-  assert.equal(P.estiloAntiguoDisponible(v), true);
-  assert.throws(() => P.calcular(v), RangeError);
+test('el estilo antiguo solo se ofrece de 1 a 1750: antes y después no hay doble fecha ni casilla', () => {
+  const j = (anio, mes = '2', dia = '1') => con({ calendario: 'juliano', anio: String(anio), mes, dia });
+  assert.equal(P.ULTIMO_ANIO_ANTIGUO, 1750);
+  assert.equal(P.estiloAntiguoDisponible(j(1750)), true);
+  assert.equal(P.estiloAntiguoDisponible(j(1751)), false);
+  assert.equal(P.estiloAntiguoDisponible(j(1900)), false);
+  assert.equal(P.estiloAntiguoDisponible(j(3000)), false);
+  assert.equal(P.estiloAntiguoDisponible(j(1)), true);
+  assert.equal(P.estiloAntiguoDisponible(con({ calendario: 'juliano', anio: '44', era: 'aC', mes: '3', dia: '15' })), false); // 44 a. C.: no hay año de estilo antiguo
+  // Un febrero juliano de 1900 (Rusia, Grecia) no lleva doble fecha: no se advierte nada ni se ofrece la casilla.
+  const r = P.calcular(j(1900));
+  assert.equal(r.dobleFecha, null);
+  assert.doesNotMatch(r.equivalente, /doble fecha/);
+  assert.match(P.calcular(j(1750)).equivalente, /doble fecha \(1750\/51\)/);
+  // Una casilla marcada que ya no corresponde se ignora, también en los extremos (3000 pasaría a 3001).
+  assert.equal(P.calcular({ ...j(3000), estiloAntiguo: true }).estiloAntiguo, false);
+  assert.equal(P.calcular({ ...j(1900), estiloAntiguo: true }).estiloAntiguo, false);
+});
+
+test('un grado que redondea a 30 o una longitud que redondea a 360 no se muestran así', () => {
+  assert.equal(P.gradosHasta(29.996, 30), '29,99°');
+  assert.equal(P.gradosHasta(29.9951, 30), '29,99°');
+  assert.equal(P.gradosHasta(29.994, 30), '29,99°');
+  assert.equal(P.gradosHasta(29.99, 30), '29,99°');
+  assert.equal(P.gradosHasta(12.346, 30), '12,35°'); // el redondeo normal no cambia
+  assert.equal(P.gradosHasta(0, 30), '0,00°');
+  assert.equal(P.gradosHasta(0.285, 30), P.grados(0.285));
+  assert.equal(P.gradosHasta(359.9999, 360), '359,99°');
+  assert.equal(P.gradosHasta(359.004, 360), '359,00°');
+  // Ninguna fila de la página llega a 30,00° ni a 360,00°: se barre un mes de cada signo.
+  for (let m = 1; m <= 12; m++) for (let d = 1; d <= 28; d++) {
+    for (const f of P.calcular(con({ anio: '2001', mes: String(m), dia: String(d) })).filas) {
+      assert.notEqual(f.grado, '30,00°', `${f.astro} ${d}/${m}`);
+      assert.notEqual(f.longitud, '360,00°', `${f.astro} ${d}/${m}`);
+    }
+  }
 });

@@ -124,6 +124,11 @@ foreach ($vectores['estilo_antiguo'] as $e) {
     igual($e['doble_fecha'], Efemerides::dobleFecha($e['anio'], $e['mes'], $e['dia']), "doble fecha de $donde");
 }
 
+foreach ($vectores['estilo_antiguo_invalidos'] as $e) {
+    lanza(fn () => Efemerides::anioDeEstiloAntiguo($e['anio'], $e['mes'], $e['dia']), "anioDeEstiloAntiguo {$e['anio']}-{$e['mes']}-{$e['dia']}");
+    lanza(fn () => Efemerides::dobleFecha($e['anio'], $e['mes'], $e['dia']), "dobleFecha {$e['anio']}-{$e['mes']}-{$e['dia']}");
+}
+
 foreach ($vectores['incertidumbres'] as $i) {
     $jd = Efemerides::diaJuliano($i['anio'], 6, 1.0, 'gregoriano');
     cerca($i['grados'], Efemerides::incertidumbre($i['cuerpo'], $jd), 1e-12, "incertidumbre de {$i['cuerpo']} en {$i['anio']}");
@@ -190,6 +195,24 @@ lanza(fn () => Efemerides::signoDeLongitud(10.0, 'sideral'), 'sideral sin jdUT')
 lanza(fn () => Efemerides::signoDeLongitud(10.0, 'sideral', NAN), 'sideral con jdUT NaN');
 lanza(fn () => Efemerides::signoDeLongitud(NAN), 'longitud NaN');
 lanza(fn () => Efemerides::incertidumbre('pluton', 2451545.0), 'cuerpo desconocido');
+lanza(fn () => Efemerides::incertidumbre('sol', NAN), 'incertidumbre con jd NaN');
+lanza(fn () => Efemerides::deltaT(NAN), 'deltaT NaN');
+lanza(fn () => Efemerides::deltaT(INF), 'deltaT infinito');
+lanza(fn () => Efemerides::ayanamsa(NAN), 'ayanamsa NaN');
+lanza(fn () => Efemerides::faseLunar(NAN, 0.0), 'fase con sol NaN');
+lanza(fn () => Efemerides::faseLunar(0.0, INF), 'fase con luna infinita');
+lanza(fn () => Efemerides::margenDeSigno(NAN), 'margen NaN');
+lanza(fn () => Efemerides::fechaDeDiaJuliano(NAN, 'gregoriano'), 'fechaDeDiaJuliano NaN');
+lanza(fn () => Efemerides::diaJuliano(2000, 13, 1.0, 'gregoriano'), 'diaJuliano con mes 13');
+lanza(fn () => Efemerides::diaJuliano(2000, 0, 1.0, 'gregoriano'), 'diaJuliano con mes 0');
+lanza(fn () => Efemerides::diaJuliano(2000, 1, NAN, 'gregoriano'), 'diaJuliano con día NaN');
+lanza(fn () => Efemerides::posicionesDeUnaFecha(1731, 2, 1, 'juliano', ['anioDesdeMarzo' => 'no']), 'anioDesdeMarzo no booleano');
+lanza(fn () => Efemerides::posicionesDeUnaFecha(1731, 2, 1, 'juliano', ['anioDesdeMarzo' => 1]), 'anioDesdeMarzo = 1');
+
+// Un negativo diminuto no da 360 (grado 30, elongación 360): vuelve a 0.
+igual('aries', Efemerides::signoDeLongitud(-1e-15)['signo'], 'signo de -1e-15°');
+igual(0.0, Efemerides::signoDeLongitud(-1e-15)['grado'], 'grado de -1e-15°');
+igual(0.0, Efemerides::faseLunar(0.0, -1e-15)['elongacion'], 'elongación de -1e-15°');
 lanza(fn () => Efemerides::posicionesDeUnaFecha(1731, 2, 1, 'gregoriano', ['anioDesdeMarzo' => true]), 'anioDesdeMarzo con calendario gregoriano');
 lanza(fn () => Efemerides::posicionesDeUnaFecha(3000, 2, 1, 'juliano', ['anioDesdeMarzo' => true]), 'anioDesdeMarzo que pasa del rango');
 lanza(fn () => Efemerides::posicionesDeUnaFecha(2024, 2, 1, 'gregoriano', ['hora' => 24]), 'hora 24');

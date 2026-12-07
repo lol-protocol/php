@@ -38,7 +38,9 @@
 
   function normalizar(grados) {
     var r = grados % 360;
-    return r < 0 ? r + 360 : r;
+    if (r < 0) r += 360;
+    // Un negativo diminuto (-1e-15) suma 360 y se redondea a 360 exacto: fuera de [0, 360) y con «30°» de grado.
+    return r >= 360 ? 0 : r;
   }
 
   function polinomio(c, t) {
@@ -59,6 +61,10 @@
     }
   }
 
+  function comprobarNumero(valor, nombre) {
+    if (typeof valor !== 'number' || !isFinite(valor)) throw new TypeError(nombre + ' debe ser un número finito');
+  }
+
   function comprobarEntero(valor, nombre) {
     if (typeof valor !== 'number' || !isFinite(valor) || Math.floor(valor) !== valor) {
       throw new TypeError(nombre + ' debe ser un entero');
@@ -77,6 +83,10 @@
   /** El día juliano (a las 0 h UT del día dado; con decimales en el día, la hora) de una fecha de un calendario. */
   function diaJuliano(anio, mes, dia, calendario) {
     comprobarCalendario(calendario);
+    comprobarEntero(anio, 'anio');
+    comprobarEntero(mes, 'mes');
+    if (mes < 1 || mes > 12) throw new RangeError('mes debe estar entre 1 y 12, no ' + mes);
+    comprobarNumero(dia, 'dia');
     var a = anio;
     var m = mes;
     if (m <= 2) { a -= 1; m += 12; }
@@ -91,6 +101,7 @@
   /** La fecha de un día juliano en un calendario: {anio, mes, dia} con el día fraccionario. */
   function fechaDeDiaJuliano(jd, calendario) {
     comprobarCalendario(calendario);
+    comprobarNumero(jd, 'jd');
     var z = Math.floor(jd + 0.5);
     var f = jd + 0.5 - z;
     var a = z;
@@ -147,6 +158,7 @@
    * el error es de minutos; hoy se equivoca en un minuto o dos, que a la Luna le cuesta menos de 0,02°.
    */
   function deltaT(jd) {
+    comprobarNumero(jd, 'jd');
     var t = (anioDecimal(jd) - 1820) / 100;
     return -20 + 32 * t * t;
   }
@@ -214,6 +226,7 @@
 
   /** Distancia entre el equinoccio tropical y el origen sideral (ayanamsa de Lahiri), en grados. */
   function ayanamsa(jd) {
+    comprobarNumero(jd, 'jd');
     return MODELO.ayanamsa_lahiri.j2000 + (jd - J2000) / 365.25 * MODELO.ayanamsa_lahiri.por_anio_segundos / 3600;
   }
 
@@ -274,6 +287,7 @@
     var tabla = MODELO.incertidumbre_grados;
     var lista = tabla.por_cuerpo[cuerpo];
     if (!lista) throw new RangeError("cuerpo desconocido: '" + cuerpo + "'");
+    comprobarNumero(jd, 'jd');
     var anio = anioDecimal(jd);
     var lim = tabla.tramos_hasta_anio;
     return lista[anio < lim[0] ? 0 : anio < lim[1] ? 1 : anio < lim[2] ? 2 : 3];
@@ -284,6 +298,7 @@
    * al límite más cercano y el signo que hay al otro lado.
    */
   function margenDeSigno(longitud) {
+    comprobarNumero(longitud, 'longitud');
     var l = normalizar(longitud);
     var indice = Math.min(11, Math.floor(l / 30));
     var grado = l - indice * 30;
@@ -296,6 +311,8 @@
 
   /** La fase de la Luna a partir de las longitudes del Sol y de la Luna. */
   function faseLunar(lonSol, lonLuna) {
+    comprobarNumero(lonSol, 'lonSol');
+    comprobarNumero(lonLuna, 'lonLuna');
     var elongacion = normalizar(lonLuna - lonSol);
     return {
       fase: FASES[Math.floor(normalizar(elongacion + 22.5) / 45)],
@@ -347,6 +364,16 @@
     return signos;
   }
 
+  /** El año de «estilo antiguo» solo existe desde el año 1 d. C.; el mes y el día, como en validarFecha (que no mira si existe). */
+  function comprobarFechaDeEstiloAntiguo(anio, mes, dia) {
+    comprobarEntero(anio, 'anio');
+    comprobarEntero(mes, 'mes');
+    comprobarEntero(dia, 'dia');
+    if (anio < 1) throw new RangeError('el año de estilo antiguo solo existe desde el año 1 d. C., no ' + anio);
+    if (mes < 1 || mes > 12) throw new RangeError('mes debe estar entre 1 y 12, no ' + mes);
+    if (dia < 1 || dia > 31) throw new RangeError('dia debe estar entre 1 y 31, no ' + dia);
+  }
+
   /** ¿Es una fecha anterior al 25 de marzo? (El año de «estilo antiguo» empezaba ese día.) */
   function antesDel25DeMarzo(mes, dia) {
     return mes < 3 || (mes === 3 && dia < 25);
@@ -358,9 +385,7 @@
    * calendario de hoy, el 1 de febrero de 1732. Del 25 de marzo al 31 de diciembre, el año es el mismo.
    */
   function anioDeEstiloAntiguo(anio, mes, dia) {
-    comprobarEntero(anio, 'anio');
-    comprobarEntero(mes, 'mes');
-    comprobarEntero(dia, 'dia');
+    comprobarFechaDeEstiloAntiguo(anio, mes, dia);
     return antesDel25DeMarzo(mes, dia) ? anio + 1 : anio;
   }
 
@@ -369,9 +394,7 @@
    * tiene sentido para fechas del calendario juliano escritas en un lugar donde el año empezaba el 25 de marzo.
    */
   function dobleFecha(anio, mes, dia) {
-    comprobarEntero(anio, 'anio');
-    comprobarEntero(mes, 'mes');
-    comprobarEntero(dia, 'dia');
+    comprobarFechaDeEstiloAntiguo(anio, mes, dia);
     if (!antesDel25DeMarzo(mes, dia)) return null;
     var siguiente = anio + 1;
     return anio + '/' + (siguiente % 100 === 0 ? siguiente : ('0' + (((siguiente % 100) + 100) % 100)).slice(-2));
@@ -396,6 +419,7 @@
       throw new RangeError('zona debe estar entre -14 y 14 horas');
     }
     var anioCalculo = anio;
+    if (o.anioDesdeMarzo !== undefined && typeof o.anioDesdeMarzo !== 'boolean') throw new TypeError('anioDesdeMarzo debe ser verdadero o falso');
     if (o.anioDesdeMarzo) {
       comprobarCalendario(calendario);
       if (calendario !== 'juliano') throw new RangeError("anioDesdeMarzo solo vale con el calendario 'juliano'");

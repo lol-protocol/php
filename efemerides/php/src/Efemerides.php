@@ -78,7 +78,18 @@ final class Efemerides
     private static function normalizar(float $grados): float
     {
         $r = fmod($grados, 360.0);
-        return $r < 0 ? $r + 360.0 : $r;
+        if ($r < 0) {
+            $r += 360.0;
+        }
+        // Un negativo diminuto (-1e-15) suma 360 y se redondea a 360 exacto: fuera de [0, 360) y con «30°» de grado.
+        return $r >= 360.0 ? 0.0 : $r;
+    }
+
+    private static function comprobarFinito(float $valor, string $nombre): void
+    {
+        if (!is_finite($valor)) {
+            throw new InvalidArgumentException("$nombre debe ser un número finito");
+        }
     }
 
     /** @param list<float|int> $c */
@@ -122,6 +133,10 @@ final class Efemerides
     public static function diaJuliano(int $anio, int $mes, float $dia, string $calendario): float
     {
         self::comprobarCalendario($calendario);
+        if ($mes < 1 || $mes > 12) {
+            throw new InvalidArgumentException("mes debe estar entre 1 y 12, no $mes");
+        }
+        self::comprobarFinito($dia, 'dia');
         $a = $anio;
         $m = $mes;
         if ($m <= 2) {
@@ -143,6 +158,7 @@ final class Efemerides
      */
     public static function fechaDeDiaJuliano(float $jd, string $calendario): array
     {
+        self::comprobarFinito($jd, 'jd');
         self::comprobarCalendario($calendario);
         $z = floor($jd + 0.5);
         $f = $jd + 0.5 - $z;
@@ -204,6 +220,7 @@ final class Efemerides
     /** ΔT = TT − UT en segundos: la parábola de largo plazo de Morrison y Stephenson. */
     public static function deltaT(float $jd): float
     {
+        self::comprobarFinito($jd, 'jd');
         $t = (self::anioDecimal($jd) - 1820) / 100;
         return -20 + 32 * $t * $t;
     }
@@ -289,6 +306,7 @@ final class Efemerides
     /** Distancia entre el equinoccio tropical y el origen sideral (ayanamsa de Lahiri), en grados. */
     public static function ayanamsa(float $jd): float
     {
+        self::comprobarFinito($jd, 'jd');
         $a = self::modelo()['ayanamsa_lahiri'];
         return $a['j2000'] + ($jd - self::J2000) / 365.25 * $a['por_anio_segundos'] / 3600;
     }
@@ -358,6 +376,7 @@ final class Efemerides
      */
     public static function incertidumbre(string $cuerpo, float $jd): float
     {
+        self::comprobarFinito($jd, 'jd');
         $tabla = self::modelo()['incertidumbre_grados'];
         if (!isset($tabla['por_cuerpo'][$cuerpo])) {
             throw new InvalidArgumentException("cuerpo desconocido: '$cuerpo'");
@@ -376,6 +395,7 @@ final class Efemerides
      */
     public static function margenDeSigno(float $longitud): array
     {
+        self::comprobarFinito($longitud, 'longitud');
         $l = self::normalizar($longitud);
         $indice = min(11, (int) floor($l / 30));
         $grado = $l - $indice * 30;
@@ -393,6 +413,8 @@ final class Efemerides
      */
     public static function faseLunar(float $lonSol, float $lonLuna): array
     {
+        self::comprobarFinito($lonSol, 'lonSol');
+        self::comprobarFinito($lonLuna, 'lonLuna');
         $elongacion = self::normalizar($lonLuna - $lonSol);
         return [
             'fase' => self::fases()[(int) floor(self::normalizar($elongacion + 22.5) / 45)],
@@ -457,6 +479,20 @@ final class Efemerides
         return $signos;
     }
 
+    /** El año de «estilo antiguo» solo existe desde el año 1 d. C.; el mes y el día, como en validarFecha (que no mira si existe). */
+    private static function comprobarFechaDeEstiloAntiguo(int $anio, int $mes, int $dia): void
+    {
+        if ($anio < 1) {
+            throw new InvalidArgumentException("el año de estilo antiguo solo existe desde el año 1 d. C., no $anio");
+        }
+        if ($mes < 1 || $mes > 12) {
+            throw new InvalidArgumentException("mes debe estar entre 1 y 12, no $mes");
+        }
+        if ($dia < 1 || $dia > 31) {
+            throw new InvalidArgumentException("dia debe estar entre 1 y 31, no $dia");
+        }
+    }
+
     private static function antesDel25DeMarzo(int $mes, int $dia): bool
     {
         return $mes < 3 || ($mes === 3 && $dia < 25);
@@ -469,6 +505,7 @@ final class Efemerides
      */
     public static function anioDeEstiloAntiguo(int $anio, int $mes, int $dia): int
     {
+        self::comprobarFechaDeEstiloAntiguo($anio, $mes, $dia);
         return self::antesDel25DeMarzo($mes, $dia) ? $anio + 1 : $anio;
     }
 
@@ -478,6 +515,7 @@ final class Efemerides
      */
     public static function dobleFecha(int $anio, int $mes, int $dia): ?string
     {
+        self::comprobarFechaDeEstiloAntiguo($anio, $mes, $dia);
         if (!self::antesDel25DeMarzo($mes, $dia)) {
             return null;
         }
@@ -494,9 +532,10 @@ final class Efemerides
      *
      * «anioDesdeMarzo»: true dice que el año de la fecha se escribió con el año empezando el 25 de marzo («estilo antiguo»):
      * de enero al 24 de marzo se calcula para el año siguiente. Solo vale con el calendario juliano. La fecha con que se
-     * calculó queda en «fecha_calculada».
+     * calculó queda en «fecha_calculada». Tiene que ser verdadero o falso: cualquier otro tipo lanza (como en JS), en vez de
+     * tomarse por verdadero o por falso según el lenguaje.
      *
-     * @param array{hora?: float|int|null, zona?: float|int, sistema?: string, anioDesdeMarzo?: bool} $opciones
+     * @param array{hora?: float|int|null, zona?: float|int, sistema?: string, anioDesdeMarzo?: mixed} $opciones
      * @return array<string, mixed>
      */
     public static function posicionesDeUnaFecha(int $anio, int $mes, int $dia, string $calendario, array $opciones = []): array
@@ -508,6 +547,9 @@ final class Efemerides
             throw new InvalidArgumentException('zona debe estar entre -14 y 14 horas');
         }
         $anioCalculo = $anio;
+        if (isset($opciones['anioDesdeMarzo']) && !is_bool($opciones['anioDesdeMarzo'])) {
+            throw new InvalidArgumentException('anioDesdeMarzo debe ser verdadero o falso');
+        }
         if (($opciones['anioDesdeMarzo'] ?? false) === true) {
             self::comprobarCalendario($calendario);
             if ($calendario !== 'juliano') {
