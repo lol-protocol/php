@@ -90,10 +90,10 @@ class QueryCache
 
             foreach ($tags as $tag) {
                 if (isset(self::$tags[$tag])) {
-                    self::$tags[$tag] = array_filter(
+                    self::$tags[$tag] = array_values(array_filter(
                         self::$tags[$tag],
                         fn($k) => $k !== $key
-                    );
+                    ));
                 }
             }
         }
@@ -156,7 +156,7 @@ class QueryCache
         $expiredCount = 0;
 
         foreach (self::$cache as $item) {
-            $totalSize += strlen(json_encode($item['value']));
+            $totalSize += strlen((string)json_encode($item['value']));
             if ($item['expiry'] <= time()) {
                 $expiredCount++;
             }

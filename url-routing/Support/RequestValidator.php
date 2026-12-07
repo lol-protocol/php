@@ -39,11 +39,11 @@ class RequestValidator
             return null;
         }
         foreach ($codes as $code) {
-            if (!ctype_alpha((string)$code)) {
+            if (!is_string($code) || !ctype_alpha($code)) {
                 return null;
             }
         }
-        return $codes;
+        return array_values($codes);
     }
 
     public static function validateString(mixed $value, int $maxLength = 1000): string|null

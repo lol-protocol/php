@@ -24,12 +24,14 @@ class LugarController extends BaseController
         if (!is_array($codes) || $codes === [] || count($codes) > 3) {
             return [null, $this->handleBadRequest('Código de lugar inválido')];
         }
+        $validos = [];
         foreach ($codes as $code) {
             if (!is_string($code) || !ctype_alpha($code)) {
                 return [null, $this->handleBadRequest('Código de lugar inválido')];
             }
+            $validos[] = $code;
         }
-        return [LugarRepository::ruta($codes), null];
+        return [LugarRepository::ruta($validos), null];
     }
 
     /**
