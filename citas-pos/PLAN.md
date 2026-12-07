@@ -10,7 +10,7 @@ Cada fase va en su propio PR, en borrador, y se fusiona solo cuando la persona l
 | Canal | Sitio de Contrastocolor y correo | Sin tarjeta de redes. El correo lleva texto HTML con color en línea, no solo imagen. |
 | Tono | Cercano y lúdico | Juego en el acompañamiento, nunca en la cita ni en los hechos. |
 | Idiomas | Los 30 de `Listado-colores/`, con códigos de 3 letras | Ver el cuello de botella en «Riesgos». |
-| Etiquetas | Manuales, revisadas por quien hable el idioma | Nada afirma la precisión del producto. |
+| Etiquetas | Manuales, revisadas por quien hable el idioma o, mientras no haya revisión manual, por el revisor automático (`bin/revisar-auto.php`) | Nada afirma la precisión del producto. |
 | Script | PHP sin dependencias | Como `marketing/render.php` y `portadas-svg/`. |
 | Marca | «Contrastocolor» directamente | Si la pregunta 30 de `PREGUNTAS-PARA-ABOGADO.md` acaba en un cambio de nombre, hay que reescribir las piezas. |
 | Medición | Clics y aperturas, **pospuesta** hasta que haya audiencia y herramienta de correo | Hoy no hay ni audiencia ni herramienta de correo. Se prepara el material y la prueba queda pendiente (ver «Cómo se mide si sirve»). |

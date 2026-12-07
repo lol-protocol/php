@@ -40,7 +40,7 @@ final class Controlador
                 return $error("Method not found: {$method}");
             }
 
-            return (string)call_user_func([$controller, $method], $match['params']);
+            return (string)$controller->{$method}($match['params']);
         } catch (\Throwable $e) {
             return $error("Controller error in {$fullClass}::{$match['method']}: " . ResumenDeError::de($e));
         }

@@ -247,7 +247,12 @@ final class RetiroRepository extends Repository
     public function depurar(int $meses, ?int $ahora = null): array
     {
         $ahora ??= time();
-        $limite = self::fecha(strtotime("-{$meses} months", $ahora));
+        $corte = strtotime("-{$meses} months", $ahora);
+        // Con un número de meses entero strtotime() no devuelve false; la comprobación es para que fecha() no reciba un false.
+        if ($corte === false) {
+            throw new \InvalidArgumentException("No se puede calcular el plazo de {$meses} meses.");
+        }
+        $limite = self::fecha($corte);
 
         return $this->db->transaction(function () use ($limite, $ahora): array {
             $ids = $this->db->fetchAll(

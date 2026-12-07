@@ -4,7 +4,7 @@
 
 Para revisar en español, sigue la [guía de revisión](GUIA-REVISION.md): qué se mira, las convenciones de etiquetado y cómo dejar tus filas.
 
-Una cita no se publica en un idioma hasta que su traducción y sus etiquetas tengan una revisión `correcta` de una persona que hable ese idioma (ver `README.md`, reglas 2 y 3).
+Una cita no se publica en un idioma hasta que su traducción y sus etiquetas tengan una revisión `correcta` de una persona que hable ese idioma (ver `README.md`, reglas 2 y 3). Por decisión de quien encarga el trabajo no habrá revisión manual por ahora: la puerta de la cita y de las etiquetas la puede pasar el [revisor automático](#revisor-automático), y las traducciones siguen siendo borrador.
 
 ## Columnas
 
@@ -40,6 +40,8 @@ php citas-pos/bin/revisar-auto.php              # muestra qué filas pondría o 
 php citas-pos/bin/revisar-auto.php --escribir   # las escribe en revisiones.csv
 php citas-pos/bin/revisar-auto.php --comprobar  # sale con 1 si hay filas por poner o cambiar
 ```
+
+- **No deja aprobaciones obsoletas.** Un `correcto` suyo que ya no se puede volver a comprobar (la cita dejó de estar verificada, perdió el texto o las etiquetas, o falta el segundo etiquetador) pasa a `dudoso` la próxima vez que corre con `--escribir`, y `--comprobar` lo avisa como `OBSOLETA`. Correrlo sin el segundo etiquetador baja, por tanto, las aprobaciones de etiquetas hasta que vuelva a correr con él.
 
 Hoy no hay ninguna cita verificada, así que no escribe nada.
 

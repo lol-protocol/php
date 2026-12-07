@@ -16,6 +16,7 @@ final class Resolucion
     public static function de(array $segments, array $config, array $strategies): array|null
     {
         if (empty($segments)) {
+            /** @var array{controller: string, method: string}|null $entry la ruta de la portada, en la configuración */
             $entry = $config['reserved'][''] ?? null;
 
             return $entry ? $entry + ['params' => []] : null;

@@ -53,7 +53,7 @@ A 401, 403, 429, a 5xx that persists, a timeout or a redirect loop is only a war
 
 ## What not to do
 
-- Keep code files at about 100 lines or fewer. Big modules are split into a folder next to a one-line barrel (`export * from`) that keeps the imports stable (`app/lib/view.js` and `view/`, `scripts/lib/dataset.js` and `dataset/`, `api.php` and `api/`). Tests are split by topic, with what they share in `tests/helpers/`. Files that must stay identical in both modules are listed in `leyes-comunes/comprobar-copias.js`: if you add one, add it there.
+- Keep code files at about 100 lines or fewer. Big modules are split into a folder next to a one-line barrel (`export * from`) that keeps the imports stable (`app/lib/view.js` and `view/`, `scripts/lib/dataset.js` and `dataset/`, `api.php` and `api/`). Tests are split by topic, with what they share in `tests/helpers/`. A test that would be the same in the other module is written once in `leyes-comunes/tests/` and called from a short file here; what differs (URL column, bundle key, wording, budgets) is in `tests/helpers/profile.js`. Files that must stay identical in both modules are listed in `leyes-comunes/comprobar-copias.js`: if you add one, add it there.
 - Do not edit `countries/{tld}/*` or `countries/index.json` by hand: the next build overwrites them.
 - Do not copy code between this module and `copyright-laws/`: they are independent on purpose.
 - Do not mark rows `verified` from search results or summaries.

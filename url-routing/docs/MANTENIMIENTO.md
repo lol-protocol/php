@@ -79,7 +79,7 @@ Si el cambio toca `config/routes/`, regenera la lista antes de empujar: `php bin
 | Un pedido de retiro sin respuesta se oculta a las 24 horas | `grep RETIRO_PLAZO_HORAS .env` y el cron con `--ocultar --solo-ocultados` | `RETIRO_PLAZO_HORAS=24` (o sin la línea: 24 por omisión) y el cron instalado |
 | Se borran el correo y el texto a los 12 meses | `grep -E "RETIRO_CONSERVAR_MESES\|SOLICITUD_CONSERVAR_MESES" .env` y los crons con `--depurar` | 12 (o sin las líneas: 12 por omisión) y los dos crons instalados |
 | Hay copias recientes y se pueden restaurar | `php bin/copias.php --destino=… --vigilar` y, en el equipo donde está la clave si se cifran, `--verificar=ARCHIVO` | Sin salida con `--vigilar`; con `--verificar`, las tablas con sus filas |
-| No se cargan scripts de terceros | `curl -sI https://tu-dominio/ \| grep -i content-security-policy` | `script-src 'self'` (y ningún dominio ajeno en `default-src`) |
+| No se cargan scripts de terceros | `curl -sI https://tu-dominio/ \| grep -i content-security-policy` | `script-src 'self'` y `img-src 'self' data:` (ningún dominio ajeno en ninguna directiva) |
 | El acceso va por HTTPS y el sitio no se deja enmarcar | `curl -sI https://tu-dominio/ \| grep -i -E "strict-transport\|x-frame"` | `Strict-Transport-Security` y `X-Frame-Options: DENY` |
 | La configuración no la lee cualquiera | `stat -c '%a %U:%G' .env` | `640 root:www-data` |
 
