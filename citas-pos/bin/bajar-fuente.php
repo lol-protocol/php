@@ -30,8 +30,9 @@ function pedir(string $url): array
         'timeout' => 60, 'ignore_errors' => true, 'follow_location' => 1, 'max_redirects' => 5,
     ]]);
     $cuerpo = @file_get_contents($url, false, $contexto);
-    /** @var list<string> $http_response_header lo rellena file_get_contents */
-    [$estado, $cabeceras] = leerCabeceras($http_response_header ?? []);
+    // PHP 8.4 añade http_get_last_response_headers() y 8.5 da por obsoleta la variable local $http_response_header.
+    $lineas = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : ($http_response_header ?? []);
+    [$estado, $cabeceras] = leerCabeceras($lineas ?? []);
     return [$estado, $cabeceras, $cuerpo === false ? '' : $cuerpo];
 }
 
