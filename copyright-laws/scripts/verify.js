@@ -9,18 +9,11 @@
 //
 // The full procedure is in CONTRIBUTING.md ("Check unconfirmed values against their sources").
 import { parse } from "csv-parse/sync";
-import { pathToFileURL } from "node:url";
 import * as dataset from "./lib/dataset.js";
 import { createVerify } from "../../leyes-comunes/verify-core.js";
+import { runMain } from "../../leyes-comunes/run-main.js";
 
 // The engine is shared with the other laws module; see ../../leyes-comunes/verify-core.js.
 export const { plan, apply, main } = createVerify({ dataset, parse });
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try {
-    process.exit(main());
-  } catch (error) {
-    console.error(`Error: ${error.message}`);
-    process.exit(2);
-  }
-}
+runMain(import.meta.url, main);
