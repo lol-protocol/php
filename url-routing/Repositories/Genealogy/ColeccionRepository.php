@@ -50,7 +50,7 @@ final class ColeccionRepository extends Repository
      * Everything a GEDCOM export needs: personas with sex and vital dates. A
      * living persona is exported as a hidden one, with no dates or place.
      *
-     * @return list<array>
+     * @return list<array<string, mixed>>
      */
     public function personasParaExportar(int $id): array
     {

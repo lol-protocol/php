@@ -364,6 +364,21 @@ class ResponseHeadersTest extends TestCase
         $this->assertSame(404, $this->pedirAlServidor(self::GENEALOGIA, '/582398/')['status']);
     }
 
+    /** The policy of privacy says no third party gets anything from a visit: the browser is told the same, on both sites. */
+    public function testTheContentPolicyOnlyAllowsTheSitesOwnResources(): void
+    {
+        foreach ([self::GENEALOGIA, self::POS] as $host) {
+            $csp = $this->pedirAlServidor($host, '/')['headers']['content-security-policy'][0] ?? '';
+
+            $this->assertNotSame('', $csp, "{$host}: no Content-Security-Policy");
+            $this->assertStringNotContainsString('http', $csp, "{$host}: a policy that names an origin or scheme such as https: lets a third party in");
+            $this->assertStringNotContainsString('*', $csp, "{$host}: no wildcard");
+            foreach (["default-src 'self'", "script-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "form-action 'self'", "frame-ancestors 'none'"] as $directiva) {
+                $this->assertStringContainsString($directiva, $csp, "{$host}: {$directiva}");
+            }
+        }
+    }
+
     /** The owner's pages do depend on who asks, so a shared cache must not keep them. */
     public function testTheOwnersPagesAreMarkedPrivate(): void
     {

@@ -98,7 +98,7 @@ src/animations/animacion-u.css	Estilos y @keyframes de «Reloj Analógico Animad
 src/animations/animacion-u.html	Página de la animación U) Reloj Analógico Animado: Manecillas de reloj que giran en un ciclo continuo	27	25	HTML		65	no	no		no	📏
 src/animations/animacion-u.js	AnimationToggle para `.hand` (arreglado en PR #737: apuntaba a 'button' y no pausaba nada)	1	1	JavaScript	Node >=22	65	no	no		no	📏
 src/animations/animacion-v.css	Estilos y @keyframes de «Brújula Girando»	71	60	CSS		60	no	no		no	
-src/animations/animacion-v.html	Página de la animación V) Brújula Girando: Una brújula que gira y apunta a direcciones cardinales	33	31	HTML		60	no	no		no	
+src/animations/animacion-v.html	Página de la animación V) Brújula Girando: Una brújula que gira sin parar, con la aguja dando una vuelta completa cada 8 segundos	33	31	HTML		60	no	no		no	
 src/animations/animacion-v.js	AnimationToggle para `.needle` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
 src/animations/animacion-w.css	Estilos y @keyframes de «Onda Gravitacional»	47	44	CSS		60	no	no		no	
 src/animations/animacion-w.html	Página de la animación W) Onda Gravitacional: Ondas que se propagan desde el centro como en un estanque	24	22	HTML		65	no	no		no	📏
@@ -116,7 +116,7 @@ src/animations/dashboard-interactive.js	Copiar código y modal de detalles	187	1
 src/animations/data.js	Metadatos de las 36 animaciones	362	357	JavaScript	Node >=22	70	sí	no	🎬🚀⚡	sí	💬🧪📏🔣
 src/animations/index.html	Galería interactiva de las 36 animaciones: búsqueda, filtros por grupo/categoría, tarjetas con 'Copiar iframe' y modal de detalles	689	598	HTML		70	sí	no	🎬📁🎯⚙️✅🔍🚀⚡🎨📚📦📖📋	sí	💬🧪📏🔣
 src/helpers/animation-templates.js	Plantillas para generar animaciones nuevas	137	105	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
-src/helpers/common.css	Variables, clases base y keyframes compartidos	216	172	CSS		80	sí	no		sí	💬🧪📏
+src/helpers/common.css	Variables, clases base y keyframes compartidos	218	174	CSS		80	sí	no		sí	💬🧪📏
 src/helpers/common.js	AnimationToggle, AnimationManager, helpers	440	360	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 tests/README.md	🧪 Test Suite - Animaciones Web	264	193	Markdown			no	no	🧪📂🚀️📄📋📊✅⚠📈❌🔍❏🛠🚨🔄💡📞	n/a	📄🔣
 tests/accessibility-tests.js	Test Suite para Validación de Accesibilidad	342	274	JavaScript	Node >=22	70	sí	no	✅❌⚠️🎯📈	es prueba	💬🧪📏🔣

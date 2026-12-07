@@ -141,7 +141,10 @@ final class Database
      */
     public function fetchAll(string $sql, array $params = []): array
     {
-        return $this->run($sql, $params)->fetchAll();
+        /** @var list<array<string, mixed>> $filas */
+        $filas = $this->run($sql, $params)->fetchAll();
+
+        return $filas;
     }
 
     /**

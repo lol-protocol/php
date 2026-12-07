@@ -13,7 +13,7 @@
 .dot {
     width: 10px;
     height: 10px;
-    background: radial-gradient(circle at 35% 35%, #ff8e72, #ff4444);
+    background: radial-gradient(circle at 35% 35%, var(--color-7), var(--color-8));
     border-radius: 50%;
     box-shadow: 0 2px var(--radius) rgba(0, 0, 0, 0.3);
 }

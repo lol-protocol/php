@@ -1,15 +1,17 @@
 # Analisis estatico: phpstan analyse. Lo corre la CI (job `analisis-estatico` de pruebas-url-routing.yml).
 #
-# Nivel 6: tipos de argumentos y de retornos, comparaciones que no pueden cambiar, propiedades que
-# nadie lee, metodos y clases que no existen, y ademas que cada array diga de que es (`array<string,
-# mixed>`, `list<string>`, `array{...}`) en un @param / @return / @var. Es el mismo nivel que corren
-# phone-directory y defamatory-content-review. Una firma nueva con un array pelado falla aqui: describe
-# sus claves y valores en el docblock en vez de subir una linea base.
+# Nivel 7: lo del nivel 6 (tipos de argumentos y de retornos, comparaciones que no pueden cambiar,
+# propiedades que nadie lee, metodos y clases que no existen, y que cada array diga de que es:
+# `array<string, mixed>`, `list<string>`, `array{...}` en un @param / @return / @var) y ademas que un
+# valor que puede ser `false` o `null` (strtotime, json_encode, session_name, un indice que quiza no
+# existe) se compruebe antes de usarse como texto o como numero. phone-directory y
+# defamatory-content-review corren el nivel 6: este proyecto va un nivel por delante. Una firma nueva con
+# un array pelado falla aqui: describe sus claves y valores en el docblock en vez de subir una linea base.
 #
 # Entran el codigo de la aplicacion y los scripts de bin/. Las vistas (views/), las migraciones y las
 # pruebas no: PHPUnit les da ruido (assertIsArray sobre algo que ya se sabe que es array, etc.).
 parameters:
-    level: 6
+    level: 7
     # El piso de composer.json (>=8.1): se analiza como si fuera 8.1 aunque la CI corra en otra version,
     # asi una funcion o una sintaxis de 8.2 o mas nueva sale como error en vez de romper en un servidor viejo.
     phpVersion: 80100
