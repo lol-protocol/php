@@ -56,6 +56,7 @@ devices/pixel_density_guide.csv	Recommended PPI and viewing distance per device 
 devices/smartphones.csv	Phones: screen size, size of the device, resolution, PPI and panel type. Read by ScreenDeviceManager.	21	21	CSV			no	no		n/a	📄
 devices/tablets.csv	Tablets: same columns as smartphones. Read by ScreenDeviceManager.	21	21	CSV			no	no		n/a	📄
 devices/video_resolutions.csv	Video resolutions from QVGA to 8K, DCI 4K and ultrawide, with bitrate recommendations.	25	25	CSV			no	no		n/a	📄
+docs/DataQuality.md	Data quality	53	49	Markdown			no	no		n/a	📄
 docs/Localization.md	How to translate the interface, add a language and use LocalizationManager.	505	383	Markdown			no	no		n/a	📄
 docs/Tutorials.md	Step-by-step tutorials: a format selector, a comparison tool, a PHP endpoint and Python analysis.	516	419	Markdown			no	no		n/a	📄
 docs/frontend_implementation_guide.md	Ready-made HTML and JavaScript components and the UI patterns around them.	659	550	Markdown			no	no		n/a	📄
