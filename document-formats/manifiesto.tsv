@@ -1,7 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .nvmrc	Pins Node 22, the version CI uses.	1	1	Otro			no	no		n/a	📄
-CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	139	114	Markdown			no	no		n/a	📄
-README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	412	342	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
+CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	146	121	Markdown			no	no		n/a	📄
+README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	413	343	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
 api_reference.json	Specification of a REST API over the schema (/formats, /formats/search, /countries/{code}/formats…). No server is included.	407	407	JSON			no	no		n/a	📄
 app/demo.css	Styles of the demo: light and dark colors, responsive grids (down to 320 px), right-to-left, print and reduced motion.	627	531	CSS		80	sí	no		sí	💬🧪📏
 app/demo.js	The demo page: its tabs, lists, filters, comparison, converter, language switch, copy-link button and address state.	791	647	JavaScript	Node 22	70	sí	no	🔍	sí	💬🧪📏🔣
@@ -56,8 +56,9 @@ devices/pixel_density_guide.csv	Recommended PPI and viewing distance per device 
 devices/smartphones.csv	Phones: screen size, size of the device, resolution, PPI and panel type. Read by ScreenDeviceManager.	21	21	CSV			no	no		n/a	📄
 devices/tablets.csv	Tablets: same columns as smartphones. Read by ScreenDeviceManager.	21	21	CSV			no	no		n/a	📄
 devices/video_resolutions.csv	Video resolutions from QVGA to 8K, DCI 4K and ultrawide, with bitrate recommendations.	25	25	CSV			no	no		n/a	📄
+docs/DataQuality.md	Data quality	53	49	Markdown			no	no		n/a	📄
 docs/Localization.md	How to translate the interface, add a language and use LocalizationManager.	505	383	Markdown			no	no		n/a	📄
-docs/Tutorials.md	Step-by-step tutorials: a format selector, a comparison tool, a PHP endpoint and Python analysis.	513	417	Markdown			no	no		n/a	📄
+docs/Tutorials.md	Step-by-step tutorials: a format selector, a comparison tool, a PHP endpoint and Python analysis.	516	419	Markdown			no	no		n/a	📄
 docs/frontend_implementation_guide.md	Ready-made HTML and JavaScript components and the UI patterns around them.	659	550	Markdown			no	no		n/a	📄
 formats/all_formats_master.csv	Representative sample of the ISO, USA, Mexico, Japan and China catalogs and of the book, stationery, legal and specialty files, with format_id and type. The other regional files, labels and photo prints have no row here.	37	37	CSV			no	no		n/a	📄
 formats/book_formats.csv	Mass Market, Trade Paperback, Digest, Royal, Demy, Crown, hardcover, coffee table. Loaded by FORMAT_CATALOG_FILES.	16	16	CSV			no	no		n/a	📄
@@ -84,11 +85,11 @@ specs/regional_compatibility.csv	Primary, secondary and legal standards per regi
 specs/standards_reference.csv	ISO, ANSI, JIS, GB/T and DIN standard numbers per format.	34	34	CSV			no	no		n/a	📄
 specs/technical_specifications.csv	Paper weight (gsm), recommended DPI and finish for each sheet size that has one.	12	12	CSV			no	no		n/a	📄
 specs/wcag_contrast.csv	WCAG A/AA/AAA contrast ratios per UI element, with an example color pair for each.	30	30	CSV			no	no		n/a	📄
-tests/coherence.test.js	Checks the pieces agree: importer and schema, importer and library, API examples, file names, .nvmrc, taglines, the manifest.	227	194	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
+tests/coherence.test.js	Checks the pieces agree: importer and schema, importer and library, API examples, file names, .nvmrc, taglines, the manifest.	235	201	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/data.test.js	Checks every CSV: fields per row, duplicates, mm against inches, device arithmetic, folds, equivalences, standards.	324	270	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/database_check.php	Checks the imported database against the CSV files: every catalog row is there with its size and nothing else, the views keep every row, and technical and product specifications are complete.	99	73	PHP		100	sí	no		es prueba	💬🧪
 tests/demo.test.js	Checks the demo without a browser: labels, tabs, translation keys, plural forms, numbers and units, the Localization.md statistics.	288	246	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
-tests/docs.test.js	Checks that every JavaScript example in the README and docs/ is valid and only calls methods the library has.	72	59	JavaScript	Node 22	100	sí	no		es prueba	💬🧪
+tests/docs.test.js	Checks that every JavaScript example in the README and docs/ is valid and only calls methods the library has.	128	109	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/library.test.js	Tests of the library: parsing, loading, converting, searching, validating, statistics, plurals, margins, devices and specifications.	700	599	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/pruebas_navegador.py	Opens the demo in Chromium and checks the 30 languages, Copy link, translated search, the converter's arrow in Arabic, the two Half Letter sheets and 320 px.	184	155	Python		55	no	no	✗✓	es prueba	🧪📏🔣
 tests/tabs.test.js	Tests of the Tabs class (keys, Home, End, right-to-left) and of the address state.	112	97	JavaScript	Node 22	100	sí	no		es prueba	💬🧪

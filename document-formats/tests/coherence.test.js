@@ -138,6 +138,14 @@ test('manifiesto.tsv has a row, with its description, for every file of the modu
     }
 });
 
+test('docs/DataQuality.md has a row for every CSV, and only for CSV files that exist', () => {
+    const listed = new Set([...read('docs/DataQuality.md').matchAll(/^\| `([\w/.-]+\.csv)` \|/gm)].map(m => m[1]));
+    const files = ['countries', 'formats', 'devices', 'specs'].flatMap(dir =>
+        fs.readdirSync(path.join(ROOT, dir)).filter(name => name.endsWith('.csv')).map(name => `${dir}/${name}`));
+    assert.deepEqual(files.filter(file => !listed.has(file)), [], 'DataQuality.md has no row for these files');
+    assert.deepEqual([...listed].filter(file => !files.includes(file)), [], 'DataQuality.md names files that do not exist');
+});
+
 // ---- CSV columns, importer and schema must name the same things --------------------------
 
 // Columns of a CSV the importer deliberately does not read, with the reason.

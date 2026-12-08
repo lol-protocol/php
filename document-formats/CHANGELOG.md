@@ -5,6 +5,13 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Fixed: the tutorial's search example read `common_use` from `all_formats_master.csv`, which has `description`
+  (the JavaScript one threw on every search, the PHP one printed a warning into its JSON), and the PHP endpoint
+  warned about the `action`, `q`, `code` and `name` parameters when missing. Both examples are fixed, the
+  parameter `code` is `country` (the file holds "USA", not a code), and two tests now check them: one runs the PHP
+  endpoint for every action and fails on any warning, the other checks that an example reading a CSV names only
+  columns it has. (#849)
+- `docs/DataQuality.md`: what checks each CSV file and what nothing checks yet; a test keeps it complete. (#849)
 - Fixed: three example color pairs of `specs/wcag_contrast.csv` fell short of the AA ratio their own row states
   (Success Message 3.11:1, Info Message 3.52:1, String Highlight 4.0:1); they now reach it, and a test computes the
   ratio of every pair. Two rows keep a bad pair on purpose (Disabled State, Graph Line) and the test names them. (#820)
