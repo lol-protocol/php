@@ -91,7 +91,13 @@ def desde_la_pagina(html):
 def main():
     args = sys.argv[1:]
     comprobar = "--comprobar" in args
-    archivo = args[args.index("--archivo") + 1] if "--archivo" in args else None
+    archivo = None
+    if "--archivo" in args:
+        i = args.index("--archivo")
+        if i + 1 >= len(args) or args[i + 1].startswith("--"):
+            print("--archivo necesita la ruta de una copia de la página\nUso: python3 -I herramientas/tablas-jpl.py [--comprobar] [--archivo pagina.html]", file=sys.stderr)
+            sys.exit(2)
+        archivo = args[i + 1]
     resto = [a for a in args if a not in ("--comprobar", "--archivo", archivo)]
     if resto:
         print(f"Argumento desconocido: {' '.join(resto)}\nUso: python3 -I herramientas/tablas-jpl.py [--comprobar] [--archivo pagina.html]", file=sys.stderr)

@@ -152,8 +152,18 @@ function vectoresDe(E) {
   });
 
   // Estilo antiguo: el año moderno y la doble fecha.
-  v.estilo_antiguo = [[1731, 2, 1], [1731, 3, 24], [1731, 3, 25], [1731, 12, 31], [1699, 1, 1], [1704, 1, 1], [1, 1, 1], [0, 2, 1]].map(function (f) {
+  v.estilo_antiguo = [[1731, 2, 1], [1731, 3, 24], [1731, 3, 25], [1731, 12, 31], [1699, 1, 1], [1704, 1, 1], [1, 1, 1], [1750, 3, 24], [1750, 3, 25]].map(function (f) {
     return { anio: f[0], mes: f[1], dia: f[2], anio_moderno: E.anioDeEstiloAntiguo(f[0], f[1], f[2]), doble_fecha: E.dobleFecha(f[0], f[1], f[2]) };
+  });
+
+  // Estilo antiguo con lo que no tiene sentido: tiene que lanzar (año antes del 1, mes o día fuera de rango).
+  v.estilo_antiguo_invalidos = [[0, 2, 1], [-44, 3, 15], [1731, 0, 1], [1731, 13, 1], [1731, 2, 0], [1731, 2, 32]].map(function (f) {
+    [E.anioDeEstiloAntiguo, E.dobleFecha].forEach(function (fn) {
+      var lanzo = false;
+      try { fn(f[0], f[1], f[2]); } catch (e) { lanzo = true; }
+      if (!lanzo) throw new Error('el estilo antiguo ' + f.join('-') + ' no lanzó');
+    });
+    return { anio: f[0], mes: f[1], dia: f[2] };
   });
 
   // Incertidumbre declarada por cuerpo y tramo (justo en cada límite de tramo y a ambos lados).

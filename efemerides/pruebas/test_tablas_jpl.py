@@ -110,6 +110,13 @@ class TablasJpl(unittest.TestCase):
         r = correr(html, "--comprobar")
         self.assertNotEqual(r.returncode, 0)
 
+    def test_archivo_sin_ruta_sale_con_2_y_un_mensaje_en_vez_de_un_traceback(self):
+        for args in (["--archivo"], ["--comprobar", "--archivo"], ["--archivo", "--comprobar"]):
+            r = subprocess.run([sys.executable, "-I", str(SCRIPT), *args], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 2, args)
+            self.assertIn("--archivo necesita la ruta", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+
     def test_argumento_desconocido_sale_con_2_sin_tocar_el_modelo(self):
         antes = (RAIZ / "datos" / "modelo.json").read_bytes()
         r = subprocess.run([sys.executable, "-I", str(SCRIPT), "--comprobr"], capture_output=True, text=True)

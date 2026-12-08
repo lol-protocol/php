@@ -313,6 +313,44 @@ test('contra JPL Horizons: entre 1800 y 2050 el error es de pocas centésimas de
   assert.ok(n >= 60, `solo ${n} fechas entre 1800 y 2050`);
 });
 
+function filasDeTabla(texto, inicio) {
+  // Las filas de la tabla que sigue a la línea `inicio` (que empieza con «| »): celdas sin los negritas ni la coma decimal.
+  const lineas = texto.split('\n');
+  const i = lineas.findIndex((l) => l.startsWith(inicio));
+  assert.ok(i >= 0, `no encuentro «${inicio}» en el README`);
+  const filas = [];
+  for (let k = i + 2; k < lineas.length && lineas[k].startsWith('|'); k++) {
+    filas.push(lineas[k].split('|').slice(1, -1).map((c) => c.trim().replace(/\*\*/g, '')));
+  }
+  return filas;
+}
+
+test('las dos tablas de exactitud del README son las que mide el código (el máximo medido, redondeado a 0,01°)', () => {
+  const readme = fs.readFileSync(path.join(RAIZ, 'README.md'), 'utf8');
+  const redondeado = (x) => x.toFixed(2).replace('.', ',');
+  const tramo = (anio) => (anio < -1000 ? 0 : anio < 1000 ? 1 : anio < 1800 ? 2 : anio < 2050 ? 3 : 4);
+  const maximos = Array.from({ length: 5 }, () => ({}));
+  const cuantas = [0, 0, 0, 0, 0];
+  for (const jd of REFERENCIA.jds) {
+    const t = tramo(2000 + (jd - 2451545) / 365.25);
+    cuantas[t]++;
+    const l = E.longitudes(jd - E.deltaT(jd) / 86400);
+    for (const c of E.CUERPOS) maximos[t][c] = Math.max(maximos[t][c] || 0, Math.abs(diferencia(l[c], REFERENCIA.longitudes[c][String(jd)])));
+  }
+  const filas = filasDeTabla(readme, '| Tramo |');
+  assert.equal(filas.length, 5);
+  filas.forEach((fila, t) => {
+    assert.equal(fila[0].match(/\((\d+)/)[1], String(cuantas[t]), `fechas de la fila ${t}`);
+    E.CUERPOS.forEach((c, i) => assert.equal(fila[i + 1], redondeado(maximos[t][c]), `fila ${t}, ${c}`));
+  });
+  // La incertidumbre declarada: la segunda tabla es la de datos/modelo.json, celda por celda.
+  const declarada = filasDeTabla(readme, '| Hasta el año |');
+  assert.equal(declarada.length, 4);
+  declarada.forEach((fila, t) => E.CUERPOS.forEach((c, i) => {
+    assert.equal(fila[i + 1], MODELO.incertidumbre_grados.por_cuerpo[c][t].toFixed(2).replace('.', ','), `incertidumbre ${t}, ${c}`);
+  }));
+});
+
 test('la referencia es independiente de la precesión: sin ella el error pasa de 1° (control negativo)', () => {
   // Si alguien quitara la precesión, las pruebas de arriba tendrían que fallar: se comprueba que esa cuenta cambia mucho.
   const jdTT = REFERENCIA.jds.find((j) => j < 2451545 - 36525 * 10);
@@ -449,6 +487,77 @@ test('anioDesdeMarzo: 1 de febrero de «1731» se calcula como 1 de febrero de 1
   assert.equal(E.posicionesDeUnaFecha(1731, 3, 24, 'juliano', { anioDesdeMarzo: true, hora: 12 }).fecha_calculada.anio, 1732);
   assert.throws(() => E.posicionesDeUnaFecha(1731, 2, 1, 'gregoriano', { anioDesdeMarzo: true }), /solo vale con el calendario 'juliano'/);
   assert.throws(() => E.posicionesDeUnaFecha(3000, 2, 1, 'juliano', { anioDesdeMarzo: true }), RangeError); // pasaría a 3001
+});
+
+test('un negativo diminuto no se redondea a 360: el grado queda en [0, 30) y la elongación en [0, 360)', () => {
+  for (const x of [-1e-15, -1e-300, -Number.MIN_VALUE, -0]) {
+    const g = E.signoDeLongitud(x);
+    assert.equal(g.signo, 'aries', String(x));
+    assert.ok(g.grado >= 0 && g.grado < 30, `grado ${g.grado}`);
+    const f = E.faseLunar(0, x);
+    assert.ok(f.elongacion >= 0 && f.elongacion < 360, `elongación ${f.elongacion}`);
+    assert.equal(E.margenDeSigno(x).vecino, 'piscis');
+  }
+  for (const x of [359.99999999999994, 360 - 1e-13]) assert.equal(E.signoDeLongitud(x).signo, 'piscis');
+});
+
+test('las funciones de bajo nivel rechazan lo que no es un número (en vez de devolver NaN o null en silencio)', () => {
+  const malos = [undefined, null, NaN, Infinity, -Infinity, '2000', true, {}, []];
+  for (const m of malos) {
+    const txt = String(typeof m === 'object' ? JSON.stringify(m) : m);
+    assert.throws(() => E.diaJuliano(m, 1, 1, 'gregoriano'), TypeError, 'diaJuliano anio ' + txt);
+    assert.throws(() => E.diaJuliano(2000, m, 1, 'gregoriano'), TypeError, 'diaJuliano mes ' + txt);
+    assert.throws(() => E.diaJuliano(2000, 1, m, 'gregoriano'), TypeError, 'diaJuliano dia ' + txt);
+    assert.throws(() => E.fechaDeDiaJuliano(m, 'gregoriano'), TypeError, 'fechaDeDiaJuliano ' + txt);
+    assert.throws(() => E.deltaT(m), TypeError, 'deltaT ' + txt);
+    assert.throws(() => E.ayanamsa(m), TypeError, 'ayanamsa ' + txt);
+    assert.throws(() => E.incertidumbre('sol', m), TypeError, 'incertidumbre ' + txt);
+    assert.throws(() => E.faseLunar(m, 0), TypeError, 'faseLunar sol ' + txt);
+    assert.throws(() => E.faseLunar(0, m), TypeError, 'faseLunar luna ' + txt);
+    assert.throws(() => E.margenDeSigno(m), TypeError, 'margenDeSigno ' + txt);
+  }
+  assert.throws(() => E.diaJuliano(2000, 1.5, 1, 'gregoriano'), TypeError);
+  assert.throws(() => E.diaJuliano(1999.5, 1, 1, 'gregoriano'), TypeError);
+  assert.throws(() => E.diaJuliano(2000, 0, 1, 'gregoriano'), RangeError);
+  assert.throws(() => E.diaJuliano(2000, 13, 1, 'gregoriano'), RangeError);
+  cerca(E.diaJuliano(2000, 1, 1.5, 'gregoriano'), 2451545.0, 1e-9); // el día con decimales sigue valiendo (es la hora)
+  cerca(E.diaJuliano(-4712, 1, 1.5, 'juliano'), 0, 1e-9); // y los años fuera del rango del cálculo, para los ejemplos de Meeus
+});
+
+test('anioDesdeMarzo solo acepta verdadero o falso; el estilo antiguo, años desde 1 y fechas con mes y día posibles', () => {
+  for (const x of ['no', 'false', 1, 0, null, {}]) {
+    assert.throws(() => E.posicionesDeUnaFecha(1731, 2, 1, 'juliano', { anioDesdeMarzo: x }), TypeError, String(x));
+  }
+  assert.equal(E.posicionesDeUnaFecha(1731, 2, 1, 'juliano', { anioDesdeMarzo: false }).fecha_calculada.anio, 1731);
+  assert.equal(E.posicionesDeUnaFecha(1731, 2, 1, 'juliano', { anioDesdeMarzo: undefined }).fecha_calculada.anio, 1731);
+  for (const [a, m, d] of [[0, 2, 1], [-44, 3, 15], [1731, 0, 1], [1731, 13, 1], [1731, 2, 0], [1731, 2, 32]]) {
+    assert.throws(() => E.anioDeEstiloAntiguo(a, m, d), RangeError, `${a}-${m}-${d}`);
+    assert.throws(() => E.dobleFecha(a, m, d), RangeError, `${a}-${m}-${d}`);
+  }
+});
+
+test('el día juliano coincide con fórmulas independientes (Fliegel y Van Flandern; la juliana de Wikipedia) en todos los días del rango', () => {
+  const fl = Math.floor;
+  const bisJ = (y) => ((y % 4) + 4) % 4 === 0;
+  const bisG = (y) => (bisJ(y) && ((y % 100) + 100) % 100 !== 0) || ((y % 400) + 400) % 400 === 0;
+  const dias = (y, m, bis) => [31, bis(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  let n = 0;
+  for (let y = -3000; y <= 3000; y++) {
+    for (let m = 1; m <= 12; m++) {
+      for (let d = 1; d <= dias(y, m, bisJ); d++) {
+        const jdn = 367 * y - Math.trunc(7 * (y + 5001 + Math.trunc((m - 9) / 7)) / 4) + Math.trunc(275 * m / 9) + d + 1729777;
+        if (E.diaJuliano(y, m, d, 'juliano') !== jdn - 0.5) assert.fail(`juliano ${y}-${m}-${d}`);
+        n++;
+      }
+      for (let d = 1; d <= dias(y, m, bisG); d++) {
+        const a = fl((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+        const jdn = d + fl((153 * mm + 2) / 5) + 365 * yy + fl(yy / 4) - fl(yy / 100) + fl(yy / 400) - 32045;
+        if (E.diaJuliano(y, m, d, 'gregoriano') !== jdn - 0.5) assert.fail(`gregoriano ${y}-${m}-${d}`);
+        n++;
+      }
+    }
+  }
+  assert.ok(n > 4.3e6, `solo ${n} días`);
 });
 
 test('las entradas inválidas lanzan en posicionesDeUnaFecha y en longitudes', () => {
