@@ -36,7 +36,7 @@ node bin/exportar.js huaso.svg huaso.pdf --fondo '#efe9dd'   # PDF de una págin
 
 `bin/exportar.js` convierte cualquier SVG de la biblioteca (una persona o un árbol de ascendencia) a PNG o PDF sin dependencias de npm: busca el navegador en la variable `CHROMIUM`, en `/opt/pw-browsers` o en el `PATH` (`chromium`, `google-chrome`). `--ancho` (50 a 8000 px, 900 por defecto) fija el ancho del PNG; el alto sale del `viewBox`.
 
-La **galería** (`galeria.html`) se abre directo desde el disco: elige región y atuendo, edad, complexión, postura, piel, nivel de detalle y fondo, genera ropa nueva y descarga el SVG. Usa `dist/siluetas-ancestrales.js`, el mismo código empaquetado en un solo archivo. Tiene enlace para saltar a la figura, etiquetas en todos los campos, tema claro y oscuro con contraste de al menos 4,5 a 1 (una prueba lo comprueba) y anuncia la descripción de cada persona.
+La **galería** (`galeria.html`) se abre directo desde el disco: elige región y atuendo, edad, complexión, postura, piel, nivel de detalle y fondo, genera ropa nueva y descarga el SVG o un PNG al doble de tamaño. Usa `dist/siluetas-ancestrales.js`, el mismo código empaquetado en un solo archivo. Tiene enlace para saltar a la figura, etiquetas en todos los campos, tema claro y oscuro con contraste de al menos 4,5 a 1 (una prueba lo comprueba) y anuncia la descripción de cada persona.
 
 La página **`prendas.html`** (también desde el disco) muestra cada prenda del catálogo sola, sobre un niño, un adulto y un anciano corpulento, con filtros por ranura y plantilla: sirve para ver a ojo si una plantilla se deforma. `pruebas/prendas-sobre-cuerpos.test.js` hace la misma comprobación por las coordenadas.
 

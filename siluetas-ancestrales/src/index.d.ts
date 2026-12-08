@@ -1,0 +1,172 @@
+// Tipos del paquete (a mano: el código es JavaScript puro y no se compila). Los exporta `package.json` con "types".
+// La prueba pruebas/tipos.test.js comprueba que cada nombre exportado por src/index.js esté declarado aquí.
+
+export type Sexo = 'f' | 'm';
+export type Detalle = 'minimo' | 'medio' | 'alto';
+export type Saludo = 'derecha' | 'izquierda' | 'ambas' | 'ambos' | 'ninguno';
+export type Vista = 'frente' | 'espalda';
+export type Contorno = 'ninguno' | 'suave';
+export type Confianza = 'alta' | 'media' | 'baja';
+
+/** Colores de la persona: A, B, C y D en hexadecimal (#rrggbb). */
+export interface Paleta { A: string; B: string; C: string; D: string }
+
+export interface Pose {
+  brazoLibre?: unknown;
+  manos?: 'juntas' | 'plegaria' | 'cruzados' | 'jarras';
+  carga?: unknown;
+  cabeza?: unknown;
+  saludoEstilo?: 'alto' | 'medio' | 'bajo' | 'inclinado';
+  [clave: string]: unknown;
+}
+
+/** Opciones de `generarPersona` y `generarSVG`; una opción mal escrita lanza un Error. */
+export interface OpcionesPersona {
+  semilla?: number | string;
+  sexo?: Sexo;
+  /** De 2 a 100. */
+  edad?: number;
+  corpulencia?: string | number;
+  /** Altura en centímetros. */
+  altura?: number;
+  postura?: string;
+  atuendo?: string;
+  region?: string;
+  anio?: number;
+  clase?: 'baja' | 'media' | 'alta';
+  etnia?: string | string[] | Record<string, number>;
+  piel?: string;
+  cabello?: string;
+  barba?: boolean | string;
+  peinado?: string;
+  tocado?: string;
+  calzado?: string;
+  paleta?: Partial<Paleta>;
+  /** De 0 a 1. */
+  variacion?: number;
+  colores?: 'atuendo' | 'prenda';
+  vestir?: string[] | Record<string, string>;
+  saludo?: Saludo;
+  pose?: 'casual' | 'firme' | 'infantil' | 'mayor' | 'segun-edad' | Pose;
+  vista?: Vista;
+  detalle?: Detalle;
+  contorno?: Contorno;
+  rasgos?: boolean;
+  fondo?: string;
+  prendas?: unknown[];
+  /** Solo con `generarPersonaConRopaNueva`. */
+  estilo?: 'sobrio' | 'trabajo' | 'festivo' | 'ceremonial';
+  esquema?: 'analogo' | 'complementario' | 'triada' | 'monocromo' | 'tierra' | 'festivo';
+}
+
+export interface Persona {
+  semilla: number | string;
+  titulo: string;
+  descripcion: string;
+  sexo: Sexo;
+  edad: number;
+  atuendo: string | null;
+  region: string;
+  epoca: [number, number];
+  clase: string;
+  cuerpo: unknown;
+  rostro: unknown;
+  piel: string;
+  cabello: string;
+  barba: unknown;
+  tocado: unknown;
+  prendas: unknown[];
+  paleta: Paleta;
+  nombresPaleta?: Partial<Paleta>;
+  coloresPrendas?: Array<{ nombre: string; roles: Record<string, { id: string; nombre: string; pct?: number | null }> }>;
+  etnia?: unknown;
+  estimaciones?: string[];
+  avisos?: string[];
+  confianza: Confianza;
+  notas?: string[];
+  fuentes?: unknown[];
+  detalle: Detalle;
+  contorno: Contorno;
+  fondo?: string;
+}
+
+export interface Atuendo {
+  id: string;
+  nombre: string;
+  region: string;
+  /** [año desde, año hasta]; negativo = antes de nuestra era. */
+  epoca: [number, number];
+  sexo: Sexo;
+  clase: string;
+  prendas: unknown[];
+  paleta: Paleta;
+  peinados: string[];
+  barbas: string[];
+  tocados: string[];
+  pieles: string[];
+  nota?: string;
+  fuente?: string;
+  edades?: unknown;
+  confianza: Confianza;
+}
+
+export interface Prenda { id: string; nombre: string; ranura: string; plantilla: string; params: unknown; col: unknown }
+export interface Etnia {
+  id: string; nombre: string; grupo: string; regiones: string[]; prefijos?: string[]; pieles?: string[]; cabellos?: string[];
+  peinados?: string[]; barba?: unknown; altura?: unknown; corpulencia?: unknown; nota?: string; fuente?: string; confianza: Confianza;
+}
+export interface Piel { id: string; nombre: string; hex: string }
+export interface Tinte { id: string; nombre: string; hex: string; familia: string; origen: string; costo: string; desde?: number; hasta?: number }
+
+export interface OpcionesRenderizado { detalle?: Detalle; fondo?: string; contorno?: Contorno }
+
+export interface OpcionesFamilia extends OpcionesPersona {
+  /** De 1 a 4 (por defecto 3). */
+  generaciones?: number;
+  linaje?: Linaje;
+}
+export interface Linaje { etnia?: string; nombre?: string; padre?: Linaje; madre?: Linaje }
+export interface Familia {
+  svg: string;
+  titulo: string;
+  personas: Array<{ ruta: string; rol: string; generacion: number; sexo: Sexo; edad: number; anio: number; nacimiento: number; etnia: string; nombre: string; persona: Persona }>;
+}
+
+export const GENERACIONES_MIN: number;
+export const GENERACIONES_MAX: number;
+export const ATUENDOS: Atuendo[];
+export const PRENDAS: Prenda[];
+export const ETNIAS: Etnia[];
+export const PIELES: Piel[];
+export const CABELLOS: Array<{ id: string; nombre: string; hex: string }>;
+export const TINTES: Tinte[];
+export const TINTES_POR_ID: Record<string, Tinte>;
+export const PATRONES_ID: string[];
+export const REGIONES: Record<string, string>;
+export const CORPULENCIAS: Record<string, number>;
+export const POSTURAS: Record<string, number>;
+export const PEINADOS: Record<string, unknown>;
+export const BARBAS: Record<string, unknown>;
+export const TOCADOS: Record<string, unknown>;
+export const PERFILES: Record<string, unknown>;
+export const POSE_FIRME: Pose;
+
+export function generarPersona(opc?: OpcionesPersona): Persona;
+export function generarPersonaConRopaNueva(opc?: OpcionesPersona): Persona;
+export function generarSVG(opc?: OpcionesPersona): string;
+export function renderizar(persona: Persona, opciones?: OpcionesRenderizado): string;
+export function generarFamilia(opc?: OpcionesFamilia): Familia;
+export function nombreDeRuta(ruta: string): string;
+export function buscarAtuendos(filtro?: Record<string, unknown>): Atuendo[];
+export function listarCatalogo(...args: unknown[]): unknown;
+export function listarRegiones(...args: unknown[]): unknown;
+export function edadesDe(atuendo: Atuendo): unknown;
+export function generarPaleta(...args: unknown[]): Paleta;
+export function generarRopaNueva(...args: unknown[]): unknown;
+export function tintesDelAnio(...args: unknown[]): Tinte[];
+export function catalogoColores(...args: unknown[]): unknown;
+export function distribucionColor(prenda: string, rol?: string, opc?: { anio?: number }): Array<{ id: string; nombre: string; hex: string; pct: number; origen: string }>;
+export function muestrearColor(...args: unknown[]): unknown;
+export function muestrearColorLibre(...args: unknown[]): unknown;
+export function perfilDe(prenda: string): unknown;
+export function poseAleatoria(...args: unknown[]): Pose;

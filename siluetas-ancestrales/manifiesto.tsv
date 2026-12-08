@@ -73,8 +73,8 @@ ejemplos/tipo-abrigo-piel.svg	Dama con abrigo de piel y vestido de 1950. Hombre 
 ejemplos/tipo-halter-palazzo.svg	Joven con top halter y pantalón palazzo. Mujer de 27 años; Joven con top halter y pantalón palazzo (Estados Unidos y Canadá, 1840 a 1980, 1965 a 1985).	1	1	SVG			no	no		n/a	📄
 ejemplos/vikinga.svg	Mujer vikinga. Hombre de 31 años; Mujer vikinga (Pueblos celtas y germanos, 750 a 1100).	1	1	SVG			no	no		n/a	📄
 ejemplos/xix-victoriana.svg	Dama victoriana. Hombre de 41 años; Dama victoriana (Europa, siglos XIX y XX, 1840 a 1900).	1	1	SVG			no	no		n/a	📄
-galeria.html	Galería interactiva: elige región, atuendo y rasgos, genera ropa nueva y descarga el SVG (usa dist/)	250	249	HTML		65	no	no		sí	🧪📏
-package.json	Metadatos del paquete (ES modules, Node ≥22, sin dependencias) y atajos de npm	15	15	JSON			no	no		n/a	📄
+galeria.html	Galería interactiva: elige región, atuendo y rasgos, genera ropa nueva y descarga el SVG (usa dist/)	272	271	HTML		65	no	no		sí	🧪📏
+package.json	Metadatos del paquete (ES modules, Node ≥22, sin dependencias) y atajos de npm	16	16	JSON			no	no		n/a	📄
 prendas.html	Muestra cada prenda del catálogo sola y sobre un niño, un adulto y un anciano corpulento	105	100	HTML		85	no	no		sí	🧪
 pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glob 'pruebas/*.test.js' no lo ejecuta).	42	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/catalogo-integridad.test.js	Revisiones del catálogo que no se ven al dibujar: que un traje no use un tinte de otra época sin avisar	101	87	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
