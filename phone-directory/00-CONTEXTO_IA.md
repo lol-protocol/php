@@ -1,0 +1,48 @@
+# Contexto de phone-directory para otra IA
+
+Módulo `phone-directory/` del monorepo `lol-protocol/php`. Lee directorios telefónicos históricos (6 idiomas: es, en, fr, pt, de, it)
+y los guarda como registros genealógicos. Escrito en español; responde y documenta en español.
+
+## Stack
+- PHP >= 8.1 (la CI prueba 8.1 a 8.4 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 6).
+- PDO con SQLite, MySQL o PostgreSQL. Extensiones: `mbstring`, `pdo_sqlite` (o `pdo_mysql` / `pdo_pgsql`).
+- Dependencia local `../defamatory-content-review` (^6.0, repositorio `path` con symlink): debe estar al lado.
+- Puertos sin dependencias: Python (`ports/python`, CI con 3.12) y Java (`ports/java`, CI con 21).
+
+## Arquitectura (`src/PhoneDirectory/`)
+- Lectura: `Parser/MultiLanguagePhoneDirectoryParser` (6 idiomas) y `PhoneDirectoryParser` (inglés). Usan `BlockReader` y
+`LineFacts` (bloques), `SingleLineEntrySplitter` (una línea por registro), `StreetRules` y `StreetFallback` (calles),
+`PhonePattern` (teléfonos, con correcciones de OCR) y `GivenNames`.
+- Modelo: `Entity/PhoneDirectoryEntry` (persona), `JuridicalEntity` (empresa), `PersonName`, `GeoLocation`.
+- Base de datos: `Database/AbstractPDODatabase`, `EntityPDODatabase`, `PhoneDirectoryPDODatabase`,
+`JuridicalEntityPDODatabase`, `SqlDialect`. Búsquedas con `limit` y `offset`.
+- Orquesta: `Manager/PhoneDirectoryManagerV2` (`processFile`, por lotes de 5000). Enlaza registros: `RecordLinker`.
+- Privacidad: `Privacy` (vista de visitante por omisión; `Privacy::forOwner()` ve todo). CLI: `bin/phonedir`.
+
+## Decisiones que no se cambian sin preguntar
+- Un visitante solo ve guías con más de 92 años (en 2026, hasta 1933): se supone un suscriptor adulto de 18 años y
+que vive hasta los 110. El propietario puede marcar una defunción con comprobante (`markDeceased`); aun así, esa
+entrada no se muestra mientras otra que pueda estar viva comparta teléfono o dirección exacta.
+- Una empresa con un nombre de pila en su nombre se oculta como una persona; el propietario puede marcarla
+publicable, con comprobante (`markPublishable`).
+- Las listas de palabras de los tres parsers salen de `data/palabras.json` (`bin/generar-palabras.php`).
+- `tests/fixtures/parser-evaluation.json` (casos inventados, con `falla_conocida`) mide el parser;
+`tests/fixtures/parser-paridad.json` (`bin/generar-corpus-paridad.php`) exige que Python y Java den lo mismo que PHP.
+- El código sin uso se marca `@deprecated` y no se borra. Los PR se abren en borrador y los fusiona la persona.
+
+## Comandos (desde `phone-directory/`)
+```bash
+composer install && ./vendor/bin/phpunit          # pruebas de PHP
+php -d memory_limit=1G phpstan.phar analyse       # PHPStan (la 2.1.x más reciente)
+php bin/evaluate-parser.php                       # conjunto de evaluación
+php bin/generar-palabras.php --comprobar          # listas de palabras al día
+php bin/generar-corpus-paridad.php --comprobar    # corpus de paridad al día
+python3 -m unittest discover -s ports/python      # puerto de Python
+javac -encoding UTF-8 -d /tmp/pd ports/java/*.java && (cd ports/java && java -cp /tmp/pd PhoneDirectoryParserTest)
+php bin/phonedir help                             # CLI: import, search, stats, link, deceased, publishable, catalog
+```
+Conexión del CLI: `--dsn`, `--user`, `--password` o las variables `PHONEDIR_DSN`, `PHONEDIR_USER`, `PHONEDIR_PASSWORD`.
+
+## Para desplegar
+`despliegue/desplegar-vps.sh` (simula sin argumentos; `--aplicar` ejecuta; respalda antes de copiar; nunca usa
+`rsync --delete`) copia las dos carpetas. Pasos para la persona: `00-LEEME.md`. Pendientes: `02-PENDIENTES.md`.

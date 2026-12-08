@@ -52,7 +52,16 @@ function parseArgv(array $argv): array
 /** @param array<string, string|true> $options */
 function option(array $options, string $key, ?string $default = null): ?string
 {
-    $value = $options[$key] ?? $default;
+    $value = $options[$key] ?? null;
+
+    // La conexión también puede venir del entorno (PHONEDIR_DSN, PHONEDIR_USER, PHONEDIR_PASSWORD): así la clave no
+    // queda en el historial del shell ni en `ps`. Una opción de la línea de comandos manda sobre el entorno.
+    if ($value === null && in_array($key, ['dsn', 'user', 'password'], true)) {
+        $fromEnvironment = getenv('PHONEDIR_' . strtoupper($key));
+        $value = $fromEnvironment !== false && $fromEnvironment !== '' ? $fromEnvironment : null;
+    }
+
+    $value ??= $default;
 
     return $value === true ? $default : $value;
 }
@@ -84,7 +93,9 @@ function printHelp(): void
     Opciones comunes:
       --dsn=<dsn>          Cadena de conexión PDO (por defecto: sqlite:phonedirectory.sqlite)
       --user=<usuario>     Usuario de la base de datos (MySQL/PostgreSQL)
-      --password=<clave>   Contraseña de la base de datos (MySQL/PostgreSQL)
+      --password=<clave>   Contraseña de la base de datos (MySQL/PostgreSQL). Mejor por el entorno: una clave puesta aquí
+                           queda en el historial del shell y en `ps`.
+                           Variables de entorno: PHONEDIR_DSN, PHONEDIR_USER y PHONEDIR_PASSWORD (la opción manda sobre el entorno)
       --publico            Muestra solo lo que vería un visitante: sin las personas que podrían estar vivas
                            (guías de 92 años o menos). Por defecto se ve todo: quien corre este comando
                            tiene la base. Pensado para comprobar qué saldría si se publicara
