@@ -40,6 +40,7 @@ Which guide to open:
 | `manifiesto.tsv` | Look up any file: what it does, its language and version, its size, its quality and what covers it |
 | `docs/Tutorials.md` | Build something small step by step: a format selector, a comparison tool, a PHP endpoint, Python analysis |
 | `docs/frontend_implementation_guide.md` | Reuse ready-made HTML and JavaScript components and the UI patterns around them |
+| `docs/DataQuality.md` | See what checks each CSV file and what nothing checks yet |
 | `docs/Localization.md` | Translate the interface, add a language, use `LocalizationManager` |
 | `api_reference.json` | See the REST endpoints the database would serve (the examples are generated from the CSV files) |
 
