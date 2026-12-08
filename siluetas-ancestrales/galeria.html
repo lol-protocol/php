@@ -53,6 +53,7 @@
   <h1>Siluetas ancestrales</h1>
   <p>Personas de frente, como ilustración y no como fotografía, con un catálogo de ropa por región y época y un generador de ropa y colores nuevos. Misma semilla, misma persona.</p>
 </header>
+<noscript><p class="nota" style="max-width:70ch;margin:0 auto;padding:0 16px">Esta página necesita JavaScript para dibujar las siluetas. Desde la línea de comandos puedes usar bin/generar.js.</p></noscript>
 <main>
   <section aria-label="Opciones de la persona">
     <fieldset><legend>Origen</legend>
@@ -112,7 +113,8 @@
       <label for="fondo">Fondo</label>
       <select id="fondo"><option value="ninguno">Transparente</option><option value="#efe9dd" selected>Crema</option><option value="#c9d6d4">Verde agua</option><option value="#2f3a46">Pizarra</option></select>
     </fieldset>
-    <div class="fila"><button id="otra" type="button">Otra semilla</button><button id="descargar" type="button" class="sec">Descargar SVG</button></div>
+    <div class="fila"><button id="otra" type="button">Otra semilla</button><button id="descargar" type="button" class="sec">Descargar SVG</button><button id="descargar-png" type="button" class="sec">Descargar PNG</button></div>
+    <p class="nota" id="estado-descarga" role="status"></p>
     <p class="nota">Semilla: <output id="semilla">1</output>. Las prendas y los tintes son una aproximación histórica pensada para ilustrar, no un estudio de indumentaria.</p>
   </section>
   <section aria-label="Resultado">
@@ -197,7 +199,7 @@
     }
     const mos = $('mosaico'); mos.innerHTML = '';
     for (let i = 1; i <= 12; i++) {
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Semilla ${semilla * 100 + i}`);
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Usar la variante ${i} (semilla ${semilla * 100 + i})`);
       const o = opciones({ semilla: semilla * 100 + i, detalle: 'medio', fondo: 'ninguno' });
       b.innerHTML = S.generarSVG(o);
       b.addEventListener('click', () => { semilla = semilla * 100 + i; dibujar(); });
@@ -213,6 +215,26 @@
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ultimo], { type: 'image/svg+xml' }));
     a.download = `silueta-${semilla}.svg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  // PNG: se dibuja el SVG en un lienzo al doble de su tamaño (con el fondo elegido; transparente si no hay fondo).
+  $('descargar-png').addEventListener('click', () => {
+    const estado = $('estado-descarga');
+    const [, , ancho, alto] = ultimo.match(/viewBox="0 0 (\d+) (\d+)"/) || [];
+    if (!ancho) { estado.textContent = 'No se pudo leer el tamaño de la figura.'; return; }
+    const url = URL.createObjectURL(new Blob([ultimo], { type: 'image/svg+xml' }));
+    const img = new Image();
+    img.onload = () => {
+      const lienzo = document.createElement('canvas'); lienzo.width = ancho * 2; lienzo.height = alto * 2;
+      lienzo.getContext('2d').drawImage(img, 0, 0, lienzo.width, lienzo.height);
+      URL.revokeObjectURL(url);
+      lienzo.toBlob((png) => {
+        if (!png) { estado.textContent = 'No se pudo crear el PNG.'; return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(png); a.download = `silueta-${semilla}.png`; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000); estado.textContent = 'PNG descargado.';
+      }, 'image/png');
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); estado.textContent = 'No se pudo crear el PNG.'; };
+    img.src = url;
   });
   // Vestuario a medida: un selector por ranura
   const RANURAS = [['torso', 'Torso (camisa, vestido, blusa…)'], ['inferior', 'Pantalón o falda'], ['sobre', 'Chaqueta, abrigo o chaleco'], ['capa', 'Capa, manto o poncho'], ['faja', 'Faja o cinturón'], ['cuello', 'Cuello y collares'], ['calzado', 'Calzado'], ['accesorio', 'Accesorios']];
