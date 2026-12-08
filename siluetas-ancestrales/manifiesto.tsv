@@ -73,8 +73,8 @@ ejemplos/tipo-abrigo-piel.svg	Dama con abrigo de piel y vestido de 1950. Hombre 
 ejemplos/tipo-halter-palazzo.svg	Joven con top halter y pantalón palazzo. Mujer de 27 años; Joven con top halter y pantalón palazzo (Estados Unidos y Canadá, 1840 a 1980, 1965 a 1985).	1	1	SVG			no	no		n/a	📄
 ejemplos/vikinga.svg	Mujer vikinga. Hombre de 31 años; Mujer vikinga (Pueblos celtas y germanos, 750 a 1100).	1	1	SVG			no	no		n/a	📄
 ejemplos/xix-victoriana.svg	Dama victoriana. Hombre de 41 años; Dama victoriana (Europa, siglos XIX y XX, 1840 a 1900).	1	1	SVG			no	no		n/a	📄
-galeria.html	Galería interactiva: elige región, atuendo y rasgos, genera ropa nueva y descarga el SVG (usa dist/)	250	249	HTML		65	no	no		sí	🧪📏
-package.json	Metadatos del paquete (ES modules, Node ≥22, sin dependencias) y atajos de npm	15	15	JSON			no	no		n/a	📄
+galeria.html	Galería interactiva: elige región, atuendo y rasgos, genera ropa nueva y descarga el SVG (usa dist/)	272	271	HTML		65	no	no		sí	🧪📏
+package.json	Metadatos del paquete (ES modules, Node ≥22, sin dependencias) y atajos de npm	16	16	JSON			no	no		n/a	📄
 prendas.html	Muestra cada prenda del catálogo sola y sobre un niño, un adulto y un anciano corpulento	105	100	HTML		85	no	no		sí	🧪
 pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glob 'pruebas/*.test.js' no lo ejecuta).	42	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/catalogo-integridad.test.js	Revisiones del catálogo que no se ven al dibujar: que un traje no use un tinte de otra época sin avisar	101	87	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
@@ -94,11 +94,13 @@ pruebas/paginas.test.js	Las páginas HTML (galeria.html, prendas.html) se abren 
 pruebas/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos naturales y simetría	115	103	JavaScript	Node >=22	65	no	no		es prueba	🧪📏
 pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	116	101	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
+pruebas/propiedades.test.js	Pruebas de propiedades: en vez de casos escogidos, se barren muchas combinaciones de opciones con un generador	61	53	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/pueblos.test.js	Los pueblos agregados por cobertura de país (sami, finés, romaní, bálticos, afrikáner, malayo del Cabo, francocanadiense,	44	38	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/ropa-nueva.test.js	Pruebas de la ropa nueva: escotes, mangas, formas de falda y demás variantes de las plantillas	158	142	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	80	69	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/saludo.test.js	Pruebas del saludo: mano derecha o izquierda, altura de la mano y sin saludo	72	63	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/tipos.test.js	Los tipos de src/index.d.ts se escriben a mano: esta prueba evita que se queden atrás del código.	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/validacion.test.js	Un error de uso (valor mal escrito, fuera de rango o peso inválido) debe fallar con un mensaje claro,	97	83	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	43	36	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 src/cabeza-peinados.js	Peinados y barbas.	174	157	JavaScript	Node >=22	55	sí	no		no	💬📏
@@ -138,6 +140,7 @@ src/generador-color.js	Paletas y colores de las prendas.	141	107	JavaScript	Node
 src/generador-persona.js	Piel, cabello, etnia y estatura.	103	80	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador-ropa.js	Ropa nueva elegida al azar.	91	71	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador.js	Generador de personas: elige un atuendo del catálogo (o inventa uno), le pone colores y devuelve la	233	193	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/index.d.ts	"Tipos del paquete (a mano: el código es JavaScript puro y no se compila). Los exporta `package.json` con ""types""."	172	151	TypeScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/index.js	Punto de entrada de la biblioteca: reexporta el generador, el árbol de ascendencia y el resto de la API	2	2	JavaScript	Node >=22	90	no	no		sí	🧪📏
 src/patrones.js	Patrones de tela como <pattern> de SVG. Cada uno recibe dos colores y una escala.	26	23	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/prendas.js	Plantillas de prendas. Cada una recibe las medidas del cuerpo (M), sus parámetros (p), los colores ya	31	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏

@@ -1,0 +1,6 @@
+# Saltos de línea LF siempre, también al copiar desde Windows con core.autocrlf:
+# con CRLF falla el shebang (#!/usr/bin/env php) de bin/ y de despliegue/ en Ubuntu.
+* text=auto eol=lf
+*.sh text eol=lf
+*.php text eol=lf
+bin/phonedir text eol=lf

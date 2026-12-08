@@ -46,3 +46,8 @@ jobs:
       # dist/ y ejemplos/ se generan desde src/: si alguien toca src/ y no regenera, falla aqui.
       - name: dist/ y ejemplos/ al dia con src/
         run: node bin/construir.js --comprobar
+
+      # manifiesto.tsv lo genera .github/scripts/manifiesto.py: si cambian los archivos, hay que regenerarlo.
+      - name: manifiesto.tsv al dia
+        working-directory: .
+        run: python3 .github/scripts/manifiesto.py siluetas-ancestrales --comprobar
