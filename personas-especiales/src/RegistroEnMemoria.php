@@ -12,7 +12,7 @@ final class RegistroEnMemoria implements RegistroExclusiones
     /** @var array<string, Exclusion> */
     private array $porId = [];
 
-    public function activasDe(string $personaId): array
+    public function activasDe(int $personaId): array
     {
         $activas = [];
         foreach ($this->porId as $exclusion) {

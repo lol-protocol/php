@@ -17,19 +17,19 @@ use InvalidArgumentException;
  */
 final class Exclusion
 {
-    /** Largo máximo de un id (de la solicitud y de la persona); es también el del CHECK de la base. */
+    /** Largo máximo del id de la solicitud; es también el del CHECK de la base. */
     public const ID_MAX = 64;
 
-    /** Largo máximo de la prueba y de la razón de un rechazo. */
+    /** Largo máximo de la prueba. */
     public const PRUEBA_MAX = 1000;
 
     private function __construct(
         private string $id,
-        private string $personaId,
+        private int $personaId,
         private Solicitante $solicitante,
         private Motivo $motivo,
         private ?string $prueba,
-        private ?string $razon,
+        private ?RazonRechazo $razon,
         private Estado $estado,
         private DateTimeImmutable $creadaEn,
         private DateTimeImmutable $cambiadaEn,
@@ -38,14 +38,14 @@ final class Exclusion
 
     public static function solicitar(
         string $id,
-        string $personaId,
+        int $personaId,
         Solicitante $solicitante,
         Motivo $motivo,
         DateTimeImmutable $ahora,
     ): self {
         return new self(
             self::identificador($id, 'id'),
-            self::identificador($personaId, 'persona'),
+            self::persona($personaId),
             $solicitante,
             $motivo,
             null,
@@ -59,7 +59,7 @@ final class Exclusion
     /** Reconstruye una solicitud guardada. Valida lo mismo que solicitar() y el estado. */
     public static function desde(
         string $id,
-        string $personaId,
+        int $personaId,
         string $solicitante,
         string $motivo,
         ?string $prueba,
@@ -78,16 +78,17 @@ final class Exclusion
             throw new InvalidArgumentException('cambiadaEn es anterior a creadaEn.');
         }
         $prueba = $prueba === null ? null : self::textoLibre($prueba, 'prueba');
-        $razon = $razon === null ? null : self::textoLibre($razon, 'razón');
-        self::exigirCoherente($est, $prueba, $razon);
+        $raz = $razon === null ? null : (RazonRechazo::tryFrom($razon)
+            ?? throw new InvalidArgumentException('Razón de rechazo desconocida: no está en la lista cerrada.'));
+        self::exigirCoherente($est, $prueba, $raz);
 
         return new self(
             self::identificador($id, 'id'),
-            self::identificador($personaId, 'persona'),
+            self::persona($personaId),
             $sol,
             $mot,
             $prueba,
-            $razon,
+            $raz,
             $est,
             $creadaEn,
             $cambiadaEn,
@@ -103,11 +104,10 @@ final class Exclusion
         return $this->con(Estado::Activa, $prueba, null, $ahora);
     }
 
-    /** Pendiente -> rechazada. La razón queda en su propia columna para que se pueda revisar. */
-    public function rechazar(string $razon, DateTimeImmutable $ahora): self
+    /** Pendiente -> rechazada. La razón es de una lista cerrada y queda en su propia columna para que se pueda revisar. */
+    public function rechazar(RazonRechazo $razon, DateTimeImmutable $ahora): self
     {
         $this->exigir(Estado::Pendiente, 'rechazar');
-        $razon = self::textoLibre($razon, 'razón');
 
         return $this->con(Estado::Rechazada, null, $razon, $ahora);
     }
@@ -125,7 +125,7 @@ final class Exclusion
         return $this->id;
     }
 
-    public function personaId(): string
+    public function personaId(): int
     {
         return $this->personaId;
     }
@@ -147,7 +147,7 @@ final class Exclusion
     }
 
     /** La razón del rechazo (solo en una rechazada); null en los demás estados. */
-    public function razon(): ?string
+    public function razon(): ?RazonRechazo
     {
         return $this->razon;
     }
@@ -184,7 +184,7 @@ final class Exclusion
     }
 
     /** Lo mismo que exige el CHECK `exclusion_estado_coherente` de la base: cada estado, lo que le corresponde. */
-    private static function exigirCoherente(Estado $estado, ?string $prueba, ?string $razon): void
+    private static function exigirCoherente(Estado $estado, ?string $prueba, ?RazonRechazo $razon): void
     {
         match ($estado) {
             Estado::Pendiente => ($prueba === null && $razon === null)
@@ -205,7 +205,7 @@ final class Exclusion
         }
     }
 
-    private function con(Estado $estado, ?string $prueba, ?string $razon, DateTimeImmutable $ahora): self
+    private function con(Estado $estado, ?string $prueba, ?RazonRechazo $razon, DateTimeImmutable $ahora): self
     {
         if ($ahora < $this->cambiadaEn) {
             throw new InvalidArgumentException('La transición es anterior al último cambio.');
@@ -215,7 +215,7 @@ final class Exclusion
     }
 
     /** La única manera de armar la siguiente versión de esta solicitud: todo igual, salvo lo que una transición cambia. */
-    private function copiaCon(Estado $estado, ?string $prueba, ?string $razon, DateTimeImmutable $cambiadaEn): self
+    private function copiaCon(Estado $estado, ?string $prueba, ?RazonRechazo $razon, DateTimeImmutable $cambiadaEn): self
     {
         return new self(
             $this->id,
@@ -230,13 +230,23 @@ final class Exclusion
         );
     }
 
-    /** Un id (de la solicitud o de la persona): de una línea, sin caracteres de control. */
+    /** El id de la solicitud: de una línea, sin caracteres de control. */
     private static function identificador(string $valor, string $campo): string
     {
         return Texto::limpio($valor, $campo, self::ID_MAX);
     }
 
-    /** La prueba o la razón de un rechazo: un texto libre corto, que puede tener varias líneas. */
+    /** El id de la persona: un entero positivo, como el BIGINT de la base y el de personas.id de url-routing/. */
+    private static function persona(int $valor): int
+    {
+        if ($valor < 1) {
+            throw new InvalidArgumentException('El id de la persona debe ser un entero positivo.');
+        }
+
+        return $valor;
+    }
+
+    /** La prueba: un texto libre corto, que puede tener varias líneas. */
     private static function textoLibre(string $valor, string $campo): string
     {
         return Texto::limpio($valor, $campo, self::PRUEBA_MAX, true);

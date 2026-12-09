@@ -25,7 +25,7 @@ final class Gestion
 
     public function solicitar(
         string $id,
-        string $personaId,
+        int $personaId,
         Solicitante $solicitante,
         Motivo $motivo,
         string $actor,
@@ -50,7 +50,7 @@ final class Gestion
             static fn (Exclusion $e): Exclusion => $e->verificar($prueba, $ahora));
     }
 
-    public function rechazar(string $id, string $razon, string $actor, DateTimeImmutable $ahora): Exclusion
+    public function rechazar(string $id, RazonRechazo $razon, string $actor, DateTimeImmutable $ahora): Exclusion
     {
         return $this->transicion($id, TipoEvento::Rechazada, $actor, $ahora,
             static fn (Exclusion $e): Exclusion => $e->rechazar($razon, $ahora));
