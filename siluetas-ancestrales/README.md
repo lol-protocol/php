@@ -30,9 +30,13 @@ node bin/generar.js --nueva --estilo festivo --semilla 12 -o nueva.svg     # rop
 node bin/generar.js --listar etnias          # también: atuendos, regiones, prendas, tintes, fuentes, resumen
 node bin/generar.js --semilla 7 --compacto -o liviana.svg     # SVG un 8 % más liviano (coordenadas con 1 decimal)
 node bin/generar.js --ayuda
+node bin/exportar.js huaso.svg huaso.png --ancho 1200       # PNG (fondo transparente) con Chromium sin interfaz
+node bin/exportar.js huaso.svg huaso.pdf --fondo '#efe9dd'   # PDF de una página, del tamaño de la figura
 ```
 
-La **galería** (`galeria.html`) se abre directo desde el disco: elige región y atuendo, edad, complexión, postura, piel, nivel de detalle y fondo, genera ropa nueva y descarga el SVG. Usa `dist/siluetas-ancestrales.js`, el mismo código empaquetado en un solo archivo. Tiene enlace para saltar a la figura, etiquetas en todos los campos, tema claro y oscuro con contraste de al menos 4,5 a 1 (una prueba lo comprueba) y anuncia la descripción de cada persona.
+`bin/exportar.js` convierte cualquier SVG de la biblioteca (una persona o un árbol de ascendencia) a PNG o PDF sin dependencias de npm: busca el navegador en la variable `CHROMIUM`, en `/opt/pw-browsers` o en el `PATH` (`chromium`, `google-chrome`). `--ancho` (50 a 8000 px, 900 por defecto) fija el ancho del PNG; el alto sale del `viewBox`.
+
+La **galería** (`galeria.html`) se abre directo desde el disco: elige región y atuendo, edad, complexión, postura, piel, nivel de detalle y fondo, genera ropa nueva y descarga el SVG o un PNG al doble de tamaño. Usa `dist/siluetas-ancestrales.js`, el mismo código empaquetado en un solo archivo. Tiene enlace para saltar a la figura, etiquetas en todos los campos, tema claro y oscuro con contraste de al menos 4,5 a 1 (una prueba lo comprueba) y anuncia la descripción de cada persona.
 
 La página **`prendas.html`** (también desde el disco) muestra cada prenda del catálogo sola, sobre un niño, un adulto y un anciano corpulento, con filtros por ranura y plantilla: sirve para ver a ojo si una plantilla se deforma. `pruebas/prendas-sobre-cuerpos.test.js` hace la misma comprobación por las coordenadas.
 
@@ -96,7 +100,7 @@ Todo sale de `src/index.js` (y, empaquetado, de `window.SiluetasAncestrales` en 
 | `vestir` | lista de ids de prenda o `{ ranura: id }`: viste prenda por prenda (ver «Vestir prenda por prenda») |
 | `vista` | `'frente'` (por defecto) o `'espalda'` (ver «Vista de espalda») |
 | `contorno` | `'ninguno'` (por defecto: sin bordes) o `'suave'` (un borde fino y tenue, por si se prefiere) |
-| `saludo` | `derecha` (por defecto), `izquierda` o `ninguno`: la mano levantada es la de la persona; de frente, la derecha queda a la izquierda de quien mira |
+| `saludo` | `derecha` (por defecto), `izquierda`, `ambas` (las dos manos en alto) o `ninguno`: la mano levantada es la de la persona; de frente, la derecha queda a la izquierda de quien mira |
 | `sexo` (`f`/`m`), `edad` (2–100), `corpulencia` (`delgada`, `media`, `robusta`, `corpulenta` o un número), `altura` (cm), `postura` (`firme`, `relajada`, `abierta`) | cuerpo; los niños tienen otras proporciones |
 | `piel`, `cabello` | id del catálogo o `#rrggbb` |
 | `barba`, `peinado`, `tocado`, `calzado` | ids para forzarlos |
@@ -168,18 +172,28 @@ Al dibujar, `renderizar` también revisa cada prenda contra `src/tipos-de-ropa.j
 
 ## Cómo está hecho
 
-- `src/cuerpo.js` (con `src/cuerpo-pose.js`, `src/cuerpo-miembros.js` y `src/cuerpo-manos.js`; `cuerpo.js` los reexporta): proporciones por edad, sexo y complexión; el cuerpo se dibuja con curvas suaves a partir de puntos de referencia (hombro, cintura, cadera, rodilla…).
-- `src/cabeza.js` (con `src/cabeza-peinados.js` y `src/cabeza-tocados.js`): cabeza, orejas, peinados, barbas y tocados, dibujados en unidades de la cabeza.
-- `src/prendas.js` y `src/prendas/`: las plantillas de prenda, una por archivo (`tunica.js`, `pantalon.js`…) con lo que comparten en `comun.js`; `prendas.js` las reúne en `PLANTILLAS`. Cada una se **ancla a las medidas del cuerpo**, así que la misma túnica sirve para un niño y para un anciano corpulento.
-- `src/datos/`: los datos. `prendas.js` (cada prenda es una plantilla con sus parámetros), `atuendos.js` (combinaciones por región y época, con su paleta de tintes), `colores.js` (tintes, pieles, cabellos).
-- `src/util.js` y `src/patrones.js`: el azar con semilla, el color (mezclas, tono, luminosidad), las curvas y los patrones de tela.
-- `src/generador.js` (con `src/generador-catalogo.js`, `src/generador-color.js`, `src/generador-persona.js` y `src/generador-ropa.js`): elige atuendo, colores y rasgos; inventa ropa nueva; arma paletas.
-- `src/validacion.js` y `src/tipos-de-ropa.js`: comprueban las opciones y las prendas (qué parámetros lee cada plantilla y qué valores admite cada uno) y lanzan un error claro si algo no vale.
-- `src/espalda.js`: la vista de espalda (qué prendas y detalles se ven por detrás).
-- `src/familia.js`: el árbol de ascendencia (`generarFamilia`).
-- `src/cobertura.js`: el informe de cobertura por país (`bin/cobertura.js`).
-- `src/datos/` también trae `atuendos-*.js`, `prendas-*.js`, `etnias-*.js` (el catálogo en varios archivos por tema), `colores-prendas.js` (los perfiles de color de cada prenda) y `ayuda.js` (los ayudantes `A`, `E`, `P` y las paletas compartidas).
-- `src/svg.js` (con `src/svg-ayudas.js`): capas, degradados, patrones y sombras. Cada forma se define una vez y se reutiliza con `<use>`; todos los `id` de una figura llevan un prefijo propio, así que se pueden poner varias figuras en una misma página sin que choquen. El SVG resultante no lleva scripts, imágenes ni enlaces externos.
+El inventario archivo por archivo (qué hace cada uno, lenguaje y versión, líneas, calidad y marcas) vive en [`manifiesto.tsv`](manifiesto.tsv); abajo quedan las ideas de diseño.
+
+- **El cuerpo se dibuja con curvas suaves** a partir de puntos de referencia (hombro, cintura, cadera, rodilla…), con proporciones por edad, sexo y complexión.
+- **Cada prenda se ancla a las medidas del cuerpo**, así que la misma túnica sirve para un niño y para un anciano corpulento. Las plantillas están en `src/prendas/`, una por archivo, con lo que comparten en `comun.js`.
+- **Los datos están aparte del código** (`src/datos/`): prendas, atuendos por región y época con su paleta de tintes, etnias y colores, repartidos en varios archivos por tema; los ayudantes `A`, `E` y `P` y las paletas compartidas están en `ayuda.js`.
+- **Las opciones y las prendas se validan** antes de dibujar (`src/validacion.js` y `src/tipos-de-ropa.js`) y lanzan un error claro si algo no vale.
+- **El SVG reutiliza cada forma con `<use>`** y todos los `id` de una figura llevan un prefijo propio, así que se pueden poner varias figuras en una misma página sin que choquen. No lleva scripts, imágenes ni enlaces externos.
+
+### Manifiesto de archivos
+
+`manifiesto.tsv` tiene una fila por archivo versionado de la carpeta (menos él mismo), con cabecera y separado por tabuladores. Lo escribe el script común del repo: desde la raíz, `python3 .github/scripts/manifiesto.py siluetas-ancestrales` (y `--comprobar` verifica que esté al día).
+
+| Columna | Qué es |
+|---|---|
+| `archivo`, `descripcion` | ruta desde esta carpeta y qué hace; la descripción la escribe una persona y el script la conserva al regenerar |
+| `lineas`, `lineas_codigo` | líneas totales y líneas de código (sin comentarios ni vacías) |
+| `lenguaje`, `version` | lenguaje y versión que declara el proyecto (aquí, Node ≥22) |
+| `calidad`, `marcas` | nota de 0 a 100 solo para el código y los emojis que la explican; la fórmula y la leyenda están en `.github/scripts/manifiesto/calidad.py` |
+| `comentarios`, `datos_en_duro`, `emojis` | si tiene comentarios, si trae datos escritos en duro y los emojis que contiene |
+| `pruebas` | qué prueba lo nombra |
+
+No se engancha a la CI (cualquier cambio de código cambia un número): al cambiar archivos, regenéralo y commitea lo que cambie.
 
 ### Catálogo de colores por prenda y probabilidad de cada color
 

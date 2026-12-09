@@ -4,7 +4,7 @@
 
 Para revisar en español, sigue la [guía de revisión](GUIA-REVISION.md): qué se mira, las convenciones de etiquetado y cómo dejar tus filas.
 
-Una cita no se publica en un idioma hasta que su traducción y sus etiquetas tengan una revisión `correcta` de una persona que hable ese idioma (ver `README.md`, reglas 2 y 3).
+Una cita no se publica en un idioma hasta que su traducción y sus etiquetas tengan una revisión `correcta` de una persona que hable ese idioma (ver `README.md`, reglas 2 y 3). Por decisión de quien encarga el trabajo no habrá revisión manual por ahora: la puerta de la cita y de las etiquetas la puede pasar el [revisor automático](#revisor-automático), y las traducciones siguen siendo borrador.
 
 ## Columnas
 
@@ -26,6 +26,24 @@ Una cita no se publica en un idioma hasta que su traducción y sus etiquetas ten
 - **Un «corregir» o un «dudoso» bloquea la publicación, venga de quien venga.** El generador solo crea las piezas de una cita si su texto y sus etiquetas tienen al menos un «correcto» o «corregido» **y ninguna fila abierta** («corregir» o «dudoso») de ningún revisor. Un «correcto» de Ana no tapa el «corregir» de Bob: hasta que quien mantiene el proyecto aplique la corrección y cambie esa fila a «corregido» (o su autor la edite), la cita no sale.
 - Un elemento de un idioma solo se puede revisar con el código de ese idioma: `spa-1` va con `spa`.
 - Quien mantiene el proyecto aplica las correcciones a los datos y cambia esas filas de `corregir` a `corregido`.
+
+## Revisor automático
+
+[`bin/revisar-auto.php`](bin/revisar-auto.php) deja en este mismo registro lo que una máquina puede comprobar, con el revisor `auto:revisar-auto` y la fecha, y la herramienta en la nota. No sustituye el juicio de una persona sobre el sentido ni sobre una traducción: comprueba lo mecánico.
+
+- **Alcance `cita`** (solo en citas `verificada`): `correcto` si al menos dos fuentes de **dominios distintos** traen un `extracto` (una ruta bajo `datos/` con el texto bajado por [`bin/bajar-fuente.php`](bin/bajar-fuente.php)) que contiene el texto exacto de la cita. Solo se ignoran los saltos de línea y los espacios repetidos: la puntuación y las tildes cuentan. Si no, `dudoso`, con lo que falló.
+- **Alcance `etiquetas`**: las etiquetas deben reconstruir el texto y coincidir, palabra por palabra y en su lugar, con las de un **segundo etiquetador independiente** (`datos/segundo-etiquetador.json`, con su `herramienta` y las `etiquetas` por id). Con el acuerdo mínimo (90 % por defecto, `--min-acuerdo=`) es `correcto`; con menos, `dudoso` y la nota nombra las palabras que difieren. Sin ese archivo no pone fila de etiquetas.
+- **Nunca levanta el bloqueo de una persona.** Si alguien dejó un elemento en `corregir` o `dudoso`, el revisor automático no escribe nada sobre él, y solo edita su propia fila (una por alcance y elemento). Un `dudoso` suyo bloquea como cualquier otro hasta que lo resuelva quien mantiene el proyecto, o hasta que el propio revisor, tras corregirse los datos, lo cambie a `correcto`.
+
+```bash
+php citas-pos/bin/revisar-auto.php              # muestra qué filas pondría o cambiaría
+php citas-pos/bin/revisar-auto.php --escribir   # las escribe en revisiones.csv
+php citas-pos/bin/revisar-auto.php --comprobar  # sale con 1 si hay filas por poner o cambiar
+```
+
+- **No deja aprobaciones obsoletas.** Un `correcto` suyo que ya no se puede volver a comprobar (la cita dejó de estar verificada, perdió el texto o las etiquetas, o falta el segundo etiquetador) pasa a `dudoso` la próxima vez que corre con `--escribir`, y `--comprobar` lo avisa como `OBSOLETA`. Correrlo sin el segundo etiquetador baja, por tanto, las aprobaciones de etiquetas hasta que vuelva a correr con él.
+
+Hoy no hay ninguna cita verificada, así que no escribe nada.
 
 ## Cómo añadir una revisión
 

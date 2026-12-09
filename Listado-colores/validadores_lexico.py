@@ -1,7 +1,7 @@
 """Validación del léxico básico (lexico-basico.csv): formas, flexiones y colores a los que remiten."""
 import re
 from constantes import *  # noqa: F401,F403
-from md import texto_valido
+from md import codigos_de, texto_valido
 
 
 def hex_de_concepto(concepto, anotada, completa):
@@ -31,7 +31,7 @@ def hex_cotidiano_de_concepto(concepto, completa, anotada):
 
 def validar_lexico(filas, anotada, completa, errores):
     """El léxico básico: valida cada fila y que cada concepto tenga su lema en cada idioma donde aparece."""
-    codigos = [c for c, _ in IDIOMAS]
+    codigos = codigos_de(IDIOMAS)
     orden_tipo = {tipo: n for n, tipo in enumerate(TIPOS_LEXICO)}
     for concepto in CONCEPTOS:
         if hex_de_concepto(concepto, anotada, completa) is None:

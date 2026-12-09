@@ -19,6 +19,9 @@ final class Idioma
 {
     public const GENERICO = 'und';
 
+    /** El idioma de los textos cuando no se sabe cuál es el de la persona (el de la mayoría de los libros del repositorio). */
+    public const PREDETERMINADO = 'es';
+
     /** Orden en que se prueban los idiomas al detectar; el primero gana los empates. */
     public const CODIGOS = ['es', 'en', 'fr', 'pt', 'it', 'de', 'ru', 'zh', 'ja'];
 
@@ -79,11 +82,7 @@ final class Idioma
             return null;
         }
         $datos = [];
-        foreach (file($ruta, FILE_IGNORE_NEW_LINES) ?: [] as $linea) {
-            if ($linea === '' || $linea[0] === '#') {
-                continue;
-            }
-            $partes = explode("\t", $linea, 2);
+        foreach (Lineas::filasDelArchivo($ruta, 2) as $partes) {
             $datos[$partes[0]] = $partes[1] ?? '';
         }
         return self::$cache[$codigo] = new self(
@@ -95,6 +94,12 @@ final class Idioma
             ($datos['doble-consonante'] ?? '') === 'si',
             $datos,
         );
+    }
+
+    /** El perfil de Idioma::PREDETERMINADO. */
+    public static function predeterminado(): self
+    {
+        return self::cargar(self::PREDETERMINADO);
     }
 
     /** Lo mismo, pero con «und» cuando no hay perfil. */
@@ -350,6 +355,18 @@ final class Idioma
             $texto = str_replace('{' . $nombre . '}', $valor, $texto);
         }
         return $texto;
+    }
+
+    /** Un texto entre las comillas de este idioma («…», “…”, 「…」). */
+    public function citar(string $texto): string
+    {
+        return $this->mensaje('comillas', ['texto' => $texto]);
+    }
+
+    /** Lo que separa los elementos de una lista en este idioma: «, » (sin espacio en chino y japonés). */
+    public function coma(): string
+    {
+        return $this->mensaje('separador') . ($this->escritura === 'cjk' ? '' : ' ');
     }
 
     /**

@@ -1,3 +1,5 @@
+// Plantilla `pantalon`: pantalones, calzones y bermudas. Lee `largo`, `ancho`, `holgura`, `cintura`, `bolsillos` y
+// `cordon`.
 import { suavizar, espejo, tubo, lerp, aclarar } from '../util.js';
 import { piernaLado, lineaEnY } from '../cuerpo.js';
 import { yLargo, relleno, parte, linea, sombraDe } from './comun.js';
@@ -10,7 +12,8 @@ export function pantalon(M, p, k, ctx) {
   const factor = { ajustado: 1, recto: 1.28, amplio: 1.7, bombacho: 1.55, campana: 1.3, palazzo: 2.3 }[p.ancho ?? 'recto'] ?? 1.28;
   const partes = [];
   const alto = p.cintura === 'baja' ? y.cintura + H * 0.045 : p.cintura === 'alta' ? y.cintura - H * 0.035 : y.cintura - H * 0.005;
-  const half = [[0, alto, true], [w.cintura + d * 1.2, alto, true], [lerp(w.cintura, w.cadera, 0.7) + d, lerp(alto, y.cadera, 0.6)], [w.cadera + d * 1.3, y.cadera], [w.cadera * 0.98 + d, lerp(y.cadera, y.entrepierna, 0.7)], [0, y.entrepierna + H * 0.012, true]];
+  const half = [[0, alto, true], [w.cintura + d * 1.2, alto, true], [lerp(w.cintura, w.cadera, 0.7) + d, lerp(alto, y.cadera, 0.6)], [w.cadera + d * 1.3,
+    y.cadera], [w.cadera * 0.98 + d, lerp(y.cadera, y.entrepierna, 0.7)], [0, y.entrepierna + H * 0.012, true]];
   partes.push(parte(suavizar(espejo(half, cx)), F, k));
   for (const s of [1, -1]) {
     const Lg = piernaLado(M, s);
@@ -20,7 +23,8 @@ export function pantalon(M, p, k, ctx) {
       const t = i / (n - 1);
       const yy = lerp(yy0, yHem, t);
       const q = lineaEnY(Lg, yy);
-      let f = 1 + (factor - 1) * (p.ancho === 'bombacho' ? Math.sin(Math.min(1, t * 1.4) * Math.PI * 0.5) * (t > 0.78 ? 1 - (t - 0.78) * 3.4 : 1) : p.ancho === 'campana' ? t ** 2 : Math.min(1, t * 2));
+      let f = 1 + (factor - 1) * (p.ancho === 'bombacho' ? Math.sin(Math.min(1,
+        t * 1.4) * Math.PI * 0.5) * (t > 0.78 ? 1 - (t - 0.78) * 3.4 : 1) : p.ancho === 'campana' ? t ** 2 : Math.min(1, t * 2));
       if (p.ancho === 'ajustado') f = 1;
       else if (p.ancho === 'pitillo') f = 0.93;
       else if (p.ancho === 'tubo') f = 1.1;

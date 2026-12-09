@@ -14,7 +14,7 @@ de demostración.
 
 | # | Qué pasa | Dónde |
 |---|---|---|
-| 1 | **Llega la solicitud.** Por el formulario de `/s/{id}/` (enlazado al pie de la página de cada persona) o por correo: [`TERMINOS-DE-USO.md`](../../TERMINOS-DE-USO.md) dice «escribiendo a [CORREO]», y ese dato **falta**: se decidió que sea un correo propio del sitio, pero la dirección real aún no está. El formulario no entrega, cambia ni borra nada: la solicitud espera. Léela en el panel (`/0/4/`, entrando como propietario: el mismo menú que los pedidos de retiro) o con `php bin/solicitudes.php` (lo que espera) y `--ver=N` (quién y qué). (`/r/{id}/` sirve para pedir el retiro o la oposición; si pide además borrar, se atiende aquí.) **Anota la fecha y la hora en que llegó**: de ahí corre el plazo ⚖️ (pregunta 7 de la sección 7 de `CUMPLIMIENTO-LEY-21719.md`). | `/s/{id}/`, correo |
+| 1 | **Llega la solicitud.** Por el formulario de `/s/{id}/` (enlazado al pie de la página de cada persona). [`TERMINOS-DE-USO.md`](../../TERMINOS-DE-USO.md) ya no ofrece un correo: el sitio **no tiene correo de contacto** (decidido el 30 de noviembre de 2026), así que el formulario es la única vía. El formulario no entrega, cambia ni borra nada: la solicitud espera. Léela en el panel (`/0/4/`, entrando como propietario: el mismo menú que los pedidos de retiro) o con `php bin/solicitudes.php` (lo que espera) y `--ver=N` (quién y qué). (`/r/{id}/` sirve para pedir el retiro o la oposición; si pide además borrar, se atiende aquí.) **Anota la fecha y la hora en que llegó**: de ahí corre el plazo ⚖️ (pregunta 7 de la sección 7 de `CUMPLIMIENTO-LEY-21719.md`). | `/s/{id}/` |
 | 2 | **Comprobar que quien pide es la persona** (o, si ya falleció, un familiar) antes de mandar o cambiar nada. **⚖️ Sin decidir**: ver la sección siguiente. | — |
 | 3 | **Encontrar el id.** Busca por nombre en `/b/10/{texto}/` **entrando como propietario** ([`ACCESO.md`](ACCESO.md), «Entrar como propietario»): un visitante no ve a una persona que puede estar viva, y es justo quien suele pedir. Con homónimos, confirma por fechas y lugares, no solo por el nombre. | `/b/10/…` |
 | 4 | **Acceso.** `php bin/persona.php acceso <id>` (JSON). Mira abajo qué contiene y qué no. | servidor |
@@ -115,7 +115,7 @@ cuidado y en este orden:
 
 ## Qué responder
 
-Desde el correo de contacto y por una persona (el sitio no escribe solo). **Sin cifrar no se manda el JSON**:
+Desde un correo tuyo, por una persona (el sitio no escribe solo ni tiene un correo propio). **Sin cifrar no se manda el JSON**:
 el correo viaja en claro, y es la misma razón por la que el aviso de `bin/pedidos-retiro.php` no dice quién pidió
 ni qué escribió. **Decidido el 12 de noviembre de 2026:** se manda un **resumen legible**, escrito a mano a partir de
 `acceso`, sin JSON: lo que un visitante ya ve de esa persona, más las **cantidades** de lo demás (sucesos, registros,
@@ -125,7 +125,7 @@ que no puede dar por descuido algo que el sitio oculta. Léelo, ponle el saludo 
 que debe, no lo mandes. **Lo que el sitio oculta no se manda por correo.** Si la persona
 necesita verlo, hay una **entrega con clave** (sección siguiente), que es una decisión tuya en cada caso, no el camino
 por omisión.
-Estos textos son un punto de partida; **el plazo de respuesta sigue ⚖️ sin decidir**, no prometas uno:
+Estos textos son un punto de partida; **el plazo de respuesta es provisional ⚖️**: 30 días corridos, un plazo interno que fijó la persona a cargo el 30 de noviembre de 2026 (no es el legal: compruébalo con el texto de la ley antes de firmarlo). Puedes prometerlo como «hasta [30] días corridos»:
 
 - **Acceso.** «Recibimos tu solicitud el [FECHA]. Comprobamos [lo decidido en la sección anterior]. Esto es lo que
   tenemos de [NOMBRE]: [resumen]. Si algo no es correcto, dínoslo y lo corregimos.»
@@ -165,9 +165,9 @@ php bin/persona.php entrega <id> --revocar       # termina las que siguen vigent
 ## Lo que falta
 
 - **Poner en práctica la comprobación de quién pide** (sección anterior) y ensayarla.
-- **La dirección del correo propio del sitio** que reemplaza el `[CORREO]` de los términos (o un formulario como
-  `/r/{id}/`): hay que preguntarla, no se inventa.
-- **Los plazos** de respuesta y de conservación de la nota de cada solicitud. El de las copias de seguridad ya está decidido:
+- **Comprobar ⚖️ si basta un formulario como medio de contacto**: el sitio no tiene correo (decidido el 30 de noviembre de 2026) y
+  la pregunta 11 de la sección 7 de `CUMPLIMIENTO-LEY-21719.md` dice qué falta cotejar con el texto de la ley.
+- **Los plazos.** El de respuesta es provisional (30 días corridos, ⚖️ por confirmar); falta el de conservación de la nota de cada solicitud. El de las copias de seguridad ya está decidido:
   30 días, aprobados el 22 de noviembre de 2026 en [`DESPLIEGUE.md`](DESPLIEGUE.md) (sección 11), sin puesta en práctica todavía.
 - Ensayar todo con **datos reales**, no con la base de demostración: la guía está en
   [`ENSAYO-SOLICITUDES.md`](ENSAYO-SOLICITUDES.md).

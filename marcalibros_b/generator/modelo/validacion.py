@@ -1,20 +1,17 @@
 """Validar un diseño y la marca contra sus esquemas JSON (datos/)."""
-import json
 from functools import lru_cache
-from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
+from rutas import DATOS, cargar_json
 
 
-RAIZ = Path(__file__).resolve().parent.parent.parent
 
 
-DATOS = RAIZ / "datos"
 
 
 @lru_cache(maxsize=None)
 def _validador(nombre):
-    esquema = json.loads((DATOS / f"{nombre}.schema.json").read_text(encoding="utf-8"))
+    esquema = cargar_json(DATOS / f"{nombre}.schema.json")
     return Draft202012Validator(esquema, format_checker=FormatChecker())
 
 

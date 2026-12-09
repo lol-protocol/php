@@ -18,6 +18,9 @@ namespace ChatLibros;
  *    CORS, y esta API no manda cabeceras CORS.
  *  - El libro (o la colección) se elige de una lista (ejemplos/ y mis-libros/), nunca por una ruta que mande el cliente.
  *  - Todo tiene tope de tamaño: el modo con IA gasta saldo de tu clave.
+ *
+ * @phpstan-import-type Turno from Dialogo
+ * @phpstan-type RespuestaHttp array{codigo:int, cuerpo:array<string,mixed>}
  */
 final class Api
 {
@@ -35,7 +38,7 @@ final class Api
 
     /**
      * @param array<string,string> $cabeceras con los nombres en minúsculas
-     * @return array{codigo:int, cuerpo:array<string,mixed>}
+     * @return RespuestaHttp
      */
     public function manejar(string $metodo, string $accion, array $cabeceras, string $cuerpo): array
     {
@@ -52,16 +55,21 @@ final class Api
         return self::error(404, 'Acción desconocida.');
     }
 
+    private function biblioteca(): Biblioteca
+    {
+        return new Biblioteca($this->raiz);
+    }
+
     /** @return list<string> ids de libro: rutas relativas a la raíz, como «ejemplos/muestra.txt» o «mis-libros/Elena Varela» (una colección) */
     public function idsDeLibros(): array
     {
-        return (new Biblioteca($this->raiz))->ids();
+        return $this->biblioteca()->ids();
     }
 
-    /** @return array{codigo:int, cuerpo:array<string,mixed>} */
+    /** @return RespuestaHttp */
     private function listar(): array
     {
-        $biblioteca = new Biblioteca($this->raiz);
+        $biblioteca = $this->biblioteca();
         $libros = [];
         foreach ($biblioteca->ids() as $id) {
             try {
@@ -79,7 +87,7 @@ final class Api
         }
         $motivo = $this->generador !== null ? null : GeneradorClaude::motivoNoDisponible();
         // Los textos de la página, en cada idioma que aparece (y en español, que es el de respaldo).
-        $textos = ['es' => Idioma::cargar('es')->textosWeb()];
+        $textos = [Idioma::PREDETERMINADO => Idioma::predeterminado()->textosWeb()];
         foreach ($libros as $l) {
             $textos[$l['idioma']] ??= Idioma::cargar($l['idioma'])->textosWeb();
         }
@@ -92,7 +100,7 @@ final class Api
 
     /**
      * @param array<string,string> $cabeceras
-     * @return array{codigo:int, cuerpo:array<string,mixed>}
+     * @return RespuestaHttp
      */
     private function preguntar(array $cabeceras, string $cuerpo): array
     {
@@ -113,7 +121,7 @@ final class Api
         }
         $pregunta = $datos['pregunta'] ?? null;
         if (!is_string($pregunta) || trim($pregunta) === '') {
-            return self::error(400, Idioma::cargar('es')->mensaje('vacia'));
+            return self::error(400, Idioma::predeterminado()->mensaje('vacia'));
         }
         if (mb_strlen($pregunta) > self::MAX_PREGUNTA) {
             return self::error(400, self::idiomaDe($pregunta)->mensaje('error.larga', ['max' => (string) self::MAX_PREGUNTA]));
@@ -123,7 +131,7 @@ final class Api
             return self::error(400, 'El modo debe ser «sin-ia» o «ia».');
         }
         $estilo = $datos['estilo'] ?? Parafrasea::MODERNO;
-        if ($estilo !== Parafrasea::MODERNO && $estilo !== Parafrasea::ORIGINAL) {
+        if (!Parafrasea::esEstilo($estilo)) {
             return self::error(400, 'El estilo debe ser «moderno» o «original».');
         }
         $historial = self::historial($datos['historial'] ?? []);
@@ -143,25 +151,24 @@ final class Api
             }
         }
 
-        $biblioteca = new Biblioteca($this->raiz);
         try {
-            $libro = $biblioteca->cargar($id);
+            $conversador = $this->biblioteca()->conversador($id);
         } catch (\RuntimeException $e) {
             return self::error(422, self::idiomaDe($pregunta)->mensaje('error.ilegible', ['motivo' => $e->getMessage()]));
         }
+        $libro = $conversador->libro();
         // Desde aquí el libro está cargado: sus errores van en el idioma de la pregunta, y si no se distingue, en el del libro.
         $idioma = self::idiomaDe($pregunta, Idioma::cargar($libro->idioma));
         if ($libro->pasajes === []) {
             return self::error(422, $idioma->mensaje('error.sin-texto'));
         }
-        $conversador = new Conversador($libro, $biblioteca->sinonimos($id, $libro), null, $biblioteca->modernizador($id));
         $conversador->conEstilo($estilo);
         $dialogo = new Dialogo($conversador, $generador);
         return ['codigo' => 200, 'cuerpo' => $dialogo->responder(trim($pregunta), $historial)];
     }
 
     /**
-     * @return list<array{pregunta:string, respuesta:string}>|null null si no tiene el formato esperado
+     * @return list<Turno>|null null si no tiene el formato esperado
      */
     private static function historial(mixed $crudo): ?array
     {
@@ -181,7 +188,7 @@ final class Api
 
     /**
      * @param array<string,string> $cabeceras
-     * @return array{codigo:int, cuerpo:array<string,mixed>}|null
+     * @return RespuestaHttp|null
      */
     private function rechazarSiNoEsLocal(array $cabeceras): ?array
     {
@@ -205,7 +212,7 @@ final class Api
     /** El idioma de los errores: el de la pregunta si se distingue (con $preferido, el del libro, en los empates); si no se distingue, $preferido o español. */
     private static function idiomaDe(mixed $pregunta, ?Idioma $preferido = null): Idioma
     {
-        $porDefecto = $preferido ?? Idioma::cargar('es');
+        $porDefecto = $preferido ?? Idioma::predeterminado();
         if (!is_string($pregunta) || trim($pregunta) === '') {
             return $porDefecto;
         }
@@ -213,7 +220,7 @@ final class Api
         return $detectado->codigo === Idioma::GENERICO ? $porDefecto : $detectado;
     }
 
-    /** @return array{codigo:int, cuerpo:array<string,mixed>} */
+    /** @return RespuestaHttp */
     private static function error(int $codigo, string $mensaje): array
     {
         return ['codigo' => $codigo, 'cuerpo' => ['error' => $mensaje]];

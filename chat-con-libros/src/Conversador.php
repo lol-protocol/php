@@ -11,6 +11,9 @@ namespace ChatLibros;
  * con su capítulo (pasajesPara). En un libro largo, en vez de citar el pasaje tal cual, lo dice
  * con otras palabras con reglas y tablas (Parafrasea, que descarta lo que no salga del pasaje).
  * Si nada pasa el umbral, lo dice.
+ *
+ * @phpstan-import-type Pasaje from Libro
+ * @phpstan-type Cita array{capitulo:string, texto:string, puntaje:float}
  */
 final class Conversador
 {
@@ -29,7 +32,7 @@ final class Conversador
     /** Solo en la búsqueda en dos pasos: índice del texto de los pasajes, sin el título. */
     private ?Indice $indiceTexto = null;
 
-    /** @var list<array{capitulo:string, texto:string}> lo que se busca: párrafos o ventanas de oraciones */
+    /** @var list<Pasaje> lo que se busca: párrafos o ventanas de oraciones */
     private array $unidades;
 
     private Ajustes $ajustes;
@@ -56,6 +59,7 @@ final class Conversador
         ?Ajustes $ajustes = null,
         ?Modernizador $modernizador = null,
         ?Parafrasea $parafrasea = null,
+        ?CachePreparacion $cache = null,
     ) {
         $this->idioma = Idioma::cargar($libro->idioma);
         $this->idiomaUltimaPregunta = $this->idioma;
@@ -64,6 +68,39 @@ final class Conversador
             ? Ventanas::partir($libro->pasajes, $this->ajustes->ventana, $this->ajustes->solape, $this->ajustes->corto)
             : $libro->pasajes;
 
+        $preparado = $this->prepararTerminos($cache);
+        $terminosTexto = $preparado['texto'];
+        $terminosIndice = $preparado['indice'];
+        $this->temas = $preparado['temas'];
+        $this->indice = new Indice($terminosIndice);
+        if ($this->ajustes->dosPasos) {
+            $this->indiceTexto = new Indice($terminosTexto);
+        }
+        // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
+        // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
+        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
+            ? new Parafrasea($this->idioma, $this->indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
+            : null);
+    }
+
+    /**
+     * Lo que más cuesta de armar en un libro largo (llevar a términos cada oración, y contar las palabras para los temas) y no
+     * cambia mientras no cambien el texto ni el código que lo normaliza: con $cache se guarda y la siguiente vez se lee.
+     *
+     * @return array{temas:list<string>, texto:list<list<string>>, indice:list<list<string>>}
+     */
+    private function prepararTerminos(?CachePreparacion $cache): array
+    {
+        $clave = $cache !== null && count($this->unidades) >= CachePreparacion::MIN_UNIDADES
+            ? $cache->clave($this->idioma, $this->ajustes, $this->unidades)
+            : null;
+        if ($cache !== null && $clave !== null) {
+            $guardado = $cache->leer($clave, count($this->unidades));
+            if ($guardado !== null) {
+                return $guardado;
+            }
+        }
+        $libro = $this->libro;
         $cuenta = [];
         $escritas = [];
         foreach ($libro->pasajes as $pasaje) {
@@ -86,15 +123,6 @@ final class Conversador
                 ? array_merge($t, $this->idioma->terminos((string) preg_replace('/^[^:：]*[:：]\s*/u', '', $unidad['capitulo'])))
                 : $t;
         }
-        $this->indice = new Indice($terminosIndice);
-        if ($this->ajustes->dosPasos) {
-            $this->indiceTexto = new Indice($terminosTexto);
-        }
-        // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
-        // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
-        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
-            ? new Parafrasea($this->idioma, self::pesosIdf($terminosTexto), $this->idioma->codigo === 'es' ? $modernizador : null)
-            : null);
 
         $pares = [];
         foreach ($cuenta as $t => $c) {
@@ -102,12 +130,17 @@ final class Conversador
         }
         usort($pares, static fn (array $a, array $b): int => ($b['veces'] <=> $a['veces'])
             ?: strcmp($a['termino'], $b['termino']));
-        $this->temas = array_map(static function (array $p) use ($escritas): string {
+        $temas = array_map(static function (array $p) use ($escritas): string {
             // Se muestra la forma escrita más usada (a igual uso, la primera por orden alfabético).
             $formas = $escritas[$p['termino']];
             uksort($formas, static fn (string $a, string $b): int => ($formas[$b] <=> $formas[$a]) ?: strcmp($a, $b));
             return (string) array_key_first($formas);
         }, array_slice($pares, 0, 5));
+        $preparado = ['temas' => $temas, 'texto' => $terminosTexto, 'indice' => $terminosIndice];
+        if ($cache !== null && $clave !== null) {
+            $cache->guardar($clave, $preparado);
+        }
+        return $preparado;
     }
 
     public function libro(): Libro
@@ -134,33 +167,10 @@ final class Conversador
 
     public function conEstilo(string $estilo): void
     {
-        if ($estilo !== Parafrasea::MODERNO && $estilo !== Parafrasea::ORIGINAL) {
+        if (!Parafrasea::esEstilo($estilo)) {
             throw new \InvalidArgumentException("Estilo desconocido: $estilo");
         }
         $this->estilo = $estilo;
-    }
-
-    /**
-     * El idf de cada término sobre los pasajes, para que al elegir la oración las palabras raras
-     * («Viedma») pesen más que las comunes («capitán»). Mismo cálculo que Indice.
-     *
-     * @param list<list<string>> $terminosPorPasaje
-     * @return array<string,float>
-     */
-    private static function pesosIdf(array $terminosPorPasaje): array
-    {
-        $df = [];
-        foreach ($terminosPorPasaje as $terminos) {
-            foreach (array_unique($terminos) as $t) {
-                $df[$t] = ($df[$t] ?? 0) + 1;
-            }
-        }
-        $n = count($terminosPorPasaje);
-        $pesos = [];
-        foreach ($df as $t => $d) {
-            $pesos[(string) $t] = log(($n + 1) / ($d + 1)) + 1.0;
-        }
-        return $pesos;
     }
 
     public function responder(string $pregunta): string
@@ -199,14 +209,14 @@ final class Conversador
     /** La respuesta de una pregunta de reglas («saludo», «autor»…), en el idioma $i. */
     private function contestar(Idioma $i, string $clave): string
     {
-        $datos = ['titulo' => $this->libro->titulo, 'autor' => $this->libro->autor];
+        $datos = $this->datosDelLibro();
         return match ($clave) {
             'saludo' => $i->mensaje('saludo', $datos),
             'ayuda' => $i->mensaje('ayuda', $datos),
             'autor' => $i->mensaje('autor', $datos),
             'titulo' => $this->libro->obras === []
                 ? $i->mensaje('titulo', $datos)
-                : $i->mensaje('coleccion.titulo', ['titulo' => $this->libro->titulo, 'obras' => $this->lista($this->libro->obras, $i)]),
+                : $i->mensaje('coleccion.titulo', ['titulo' => $datos['titulo'], 'obras' => $this->lista($this->libro->obras, $i)]),
             default => $this->resumen($i),
         };
     }
@@ -246,7 +256,7 @@ final class Conversador
      * Los pasajes del libro que más se parecen a la pregunta (con sus sinónimos), del más
      * parecido al menos, y solo los que pasan el umbral.
      *
-     * @return list<array{capitulo:string, texto:string, puntaje:float}>
+     * @return list<Cita>
      */
     public function pasajesPara(string $pregunta, int $max = self::MAX_CITAS): array
     {
@@ -259,12 +269,7 @@ final class Conversador
             if ($r['puntaje'] < self::UMBRAL) {
                 continue;
             }
-            $pasaje = $this->unidades[$r['pasaje']];
-            $pasajes[] = [
-                'capitulo' => $pasaje['capitulo'],
-                'texto' => $pasaje['texto'],
-                'puntaje' => $r['puntaje'],
-            ];
+            $pasajes[] = $this->resultado($r['pasaje'], $r['puntaje']);
         }
         return $pasajes;
     }
@@ -276,7 +281,7 @@ final class Conversador
      * así que sirven para elegirlo, pero no para elegir una frase dentro de él.
      *
      * @param list<string> $terminos
-     * @return list<array{capitulo:string, texto:string, puntaje:float}>
+     * @return list<Cita>
      */
     private function enDosPasos(array $terminos, int $max): array
     {
@@ -294,31 +299,35 @@ final class Conversador
         $porTexto = $this->indiceTexto?->buscar($terminos, count($this->unidades)) ?? [];
         $pasajes = [];
         foreach (array_slice($porCapitulo, 0, max(0, $max), true) as $capitulo => $puntaje) {
-            $elegido = null;
-            foreach ($porTexto as $r) {
-                if ($r['puntaje'] > 0.0 && $this->unidades[$r['pasaje']]['capitulo'] === (string) $capitulo) {
-                    $elegido = $r['pasaje'];
-                    break;
-                }
-            }
-            if ($elegido === null) {
-                // Ninguna palabra de la pregunta está en el texto del capítulo, solo en su título.
-                foreach ($mejores as $r) {
-                    if ($this->unidades[$r['pasaje']]['capitulo'] === (string) $capitulo) {
-                        $elegido = $r['pasaje'];
-                        break;
-                    }
-                }
-            }
+            // Ninguna palabra de la pregunta puede estar en el texto del capítulo y sí en su título: se cae a los mejores.
+            $elegido = $this->primeroDelCapitulo($porTexto, (string) $capitulo, true) ?? $this->primeroDelCapitulo($mejores, (string) $capitulo, false);
             if ($elegido !== null) {
-                $pasajes[] = [
-                    'capitulo' => (string) $capitulo,
-                    'texto' => $this->unidades[$elegido]['texto'],
-                    'puntaje' => $puntaje,
-                ];
+                $pasajes[] = $this->resultado($elegido, $puntaje);
             }
         }
         return $pasajes;
+    }
+
+    /**
+     * El primero de los resultados (ya ordenados) que es del capítulo dado.
+     *
+     * @param list<array{pasaje:int, puntaje:float}> $resultados
+     * @param bool $conPuntaje si solo valen los que tienen alguna palabra en común con la pregunta
+     */
+    private function primeroDelCapitulo(array $resultados, string $capitulo, bool $conPuntaje): ?int
+    {
+        foreach ($resultados as $r) {
+            if (($r['puntaje'] > 0.0 || !$conPuntaje) && $this->unidades[$r['pasaje']]['capitulo'] === $capitulo) {
+                return $r['pasaje'];
+            }
+        }
+        return null;
+    }
+
+    /** @return Cita la unidad de búsqueda $i con el puntaje dado */
+    private function resultado(int $i, float $puntaje): array
+    {
+        return ['capitulo' => $this->unidades[$i]['capitulo'], 'texto' => $this->unidades[$i]['texto'], 'puntaje' => $puntaje];
     }
 
     /**
@@ -357,17 +366,21 @@ final class Conversador
 
     private function resumen(Idioma $i): string
     {
-        $separador = $i->mensaje('separador') . ($i->escritura === 'cjk' ? '' : ' ');
-        $temas = $this->temas === [] ? $i->mensaje('resumen.sin-temas') : implode($separador, $this->temas);
+        $temas = $this->temas === [] ? $i->mensaje('resumen.sin-temas') : implode($i->coma(), $this->temas);
         if ($this->libro->obras !== []) {
-            return $i->mensaje('coleccion.resumen', [
-                'titulo' => $this->libro->titulo, 'autor' => $this->libro->autor, 'n' => (string) count($this->libro->obras),
-                'obras' => $this->lista($this->libro->obras, $i), 'temas' => $temas,
+            return $i->mensaje('coleccion.resumen', $this->datosDelLibro() + [
+                'n' => (string) count($this->libro->obras), 'obras' => $this->lista($this->libro->obras, $i), 'temas' => $temas,
             ]);
         }
         $primero = $this->libro->pasajes[0]['texto'] ?? '';
         $inicio = $primero === '' ? '' : $i->mensaje('resumen.inicio', ['texto' => self::extracto($primero, 300)]);
-        return $i->mensaje('resumen', ['titulo' => $this->libro->titulo, 'autor' => $this->libro->autor, 'temas' => $temas, 'inicio' => $inicio]);
+        return $i->mensaje('resumen', $this->datosDelLibro() + ['temas' => $temas, 'inicio' => $inicio]);
+    }
+
+    /** @return array{titulo:string, autor:string} lo que los mensajes dicen del libro */
+    private function datosDelLibro(): array
+    {
+        return ['titulo' => $this->libro->titulo, 'autor' => $this->libro->autor];
     }
 
     private function citar(string $pregunta): string
@@ -381,7 +394,7 @@ final class Conversador
             $r = $this->parafrasea->responder($this->terminosParaBuscar($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo, $iq);
             $lineas = [$r['texto']];
             if (isset($pasajes[1])) {
-                $lineas[] = $iq->mensaje('tambien') . ' [' . $pasajes[1]['capitulo'] . '] ' . $this->idioma->mensaje('comillas', ['texto' => self::extracto($pasajes[1]['texto'])]);
+                $lineas[] = $iq->mensaje('tambien') . ' [' . $pasajes[1]['capitulo'] . '] ' . $this->idioma->citar(self::extracto($pasajes[1]['texto']));
             }
             return implode("\n\n", $lineas);
         }
@@ -400,14 +413,13 @@ final class Conversador
      */
     private function lista(array $titulos, Idioma $i): string
     {
-        $citados = array_map(fn (string $t): string => $i->mensaje('comillas', ['texto' => $t]), $titulos);
+        $citados = array_map($i->citar(...), $titulos);
         if (count($citados) <= 1) {
             return implode('', $citados);
         }
         $cjk = $i->escritura === 'cjk';
-        $coma = $i->mensaje('separador') . ($cjk ? '' : ' ');
         $y = $cjk ? $i->mensaje('y') : ' ' . $i->mensaje('y') . ' ';
-        return implode($coma, array_slice($citados, 0, -1)) . $y . $citados[count($citados) - 1];
+        return implode($i->coma(), array_slice($citados, 0, -1)) . $y . $citados[count($citados) - 1];
     }
 
     /** Corta un texto en el último espacio antes de $max caracteres y agrega «…». */

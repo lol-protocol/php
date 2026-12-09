@@ -1,0 +1,141 @@
+archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
+CHANGELOG.md	Historial de cambios de los datos; su primera entrada coincide con la versión de signos.json.	98	70	Markdown			no	no		n/a	📄
+README.md	Instalación, uso, esquemas de los datos y decisiones del proyecto.	388	285	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+constelaciones-sin-fondo/acuario.svg	Las mismas ilustraciones, transparentes y en currentColor.	31	31	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/aries.svg	Las mismas ilustraciones, transparentes y en currentColor.	29	29	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/buey.svg	Las mismas ilustraciones, transparentes y en currentColor.	28	28	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/caballo.svg	Las mismas ilustraciones, transparentes y en currentColor.	34	34	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/cabra.svg	Las mismas ilustraciones, transparentes y en currentColor.	29	29	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/cancer.svg	Las mismas ilustraciones, transparentes y en currentColor.	38	38	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/capricornio.svg	Las mismas ilustraciones, transparentes y en currentColor.	29	29	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/cerdo.svg	Las mismas ilustraciones, transparentes y en currentColor.	30	30	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/conejo-vi.svg	Las mismas ilustraciones, transparentes y en currentColor.	37	37	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/conejo.svg	Las mismas ilustraciones, transparentes y en currentColor.	30	30	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/dragon.svg	Las mismas ilustraciones, transparentes y en currentColor.	40	40	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/escorpio.svg	Las mismas ilustraciones, transparentes y en currentColor.	35	35	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/gallo.svg	Las mismas ilustraciones, transparentes y en currentColor.	35	35	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/geminis.svg	Las mismas ilustraciones, transparentes y en currentColor.	37	37	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/leo.svg	Las mismas ilustraciones, transparentes y en currentColor.	31	31	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/libra.svg	Las mismas ilustraciones, transparentes y en currentColor.	32	32	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/mono.svg	Las mismas ilustraciones, transparentes y en currentColor.	35	35	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/perro.svg	Las mismas ilustraciones, transparentes y en currentColor.	29	29	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/piscis.svg	Las mismas ilustraciones, transparentes y en currentColor.	27	27	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/rata.svg	Las mismas ilustraciones, transparentes y en currentColor.	32	32	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/sagitario.svg	Las mismas ilustraciones, transparentes y en currentColor.	36	36	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/serpiente.svg	Las mismas ilustraciones, transparentes y en currentColor.	29	29	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/tauro.svg	Las mismas ilustraciones, transparentes y en currentColor.	33	33	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/tigre.svg	Las mismas ilustraciones, transparentes y en currentColor.	35	35	SVG			no	no		n/a	📄
+constelaciones-sin-fondo/virgo.svg	Las mismas ilustraciones, transparentes y en currentColor.	33	33	SVG			no	no		n/a	📄
+constelaciones/acuario.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	52	52	SVG			no	no		n/a	📄
+constelaciones/aries.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	50	50	SVG			no	no		n/a	📄
+constelaciones/buey.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	49	49	SVG			no	no		n/a	📄
+constelaciones/caballo.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	55	55	SVG			no	no		n/a	📄
+constelaciones/cabra.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	50	50	SVG			no	no		n/a	📄
+constelaciones/cancer.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	59	59	SVG			no	no		n/a	📄
+constelaciones/capricornio.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	50	50	SVG			no	no		n/a	📄
+constelaciones/cerdo.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	50	50	SVG			no	no		n/a	📄
+constelaciones/conejo-vi.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	58	58	SVG			no	no		n/a	📄
+constelaciones/conejo.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	51	51	SVG			no	no		n/a	📄
+constelaciones/dragon.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	61	61	SVG			no	no		n/a	📄
+constelaciones/escorpio.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	56	56	SVG			no	no		n/a	📄
+constelaciones/gallo.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	56	56	SVG			no	no		n/a	📄
+constelaciones/geminis.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	58	58	SVG			no	no		n/a	📄
+constelaciones/leo.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	52	52	SVG			no	no		n/a	📄
+constelaciones/libra.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	53	53	SVG			no	no		n/a	📄
+constelaciones/mono.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	56	56	SVG			no	no		n/a	📄
+constelaciones/perro.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	50	50	SVG			no	no		n/a	📄
+constelaciones/piscis.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	48	48	SVG			no	no		n/a	📄
+constelaciones/rata.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	53	53	SVG			no	no		n/a	📄
+constelaciones/sagitario.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	57	57	SVG			no	no		n/a	📄
+constelaciones/serpiente.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	50	50	SVG			no	no		n/a	📄
+constelaciones/tauro.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	54	54	SVG			no	no		n/a	📄
+constelaciones/tigre.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	56	56	SVG			no	no		n/a	📄
+constelaciones/virgo.svg	Una ilustración por signo sobre fondo de cielo nocturno, más el conejo vietnamita.	54	54	SVG			no	no		n/a	📄
+datos/anio-nuevo-lunar.json	La fecha del Año Nuevo lunar de cada año, de 1900 a 2099.	206	206	JSON			no	no		n/a	📄
+datos/arboles.json	El calendario celta, el horóscopo de los árboles y los árboles de los 27 nakshatras.	182	182	JSON			no	no		n/a	📄
+datos/espiritus.json	Los 72 ángeles y los 72 demonios con sus cualidades, un glosario traducido y los alias de los nombres.	339	339	JSON			no	no		n/a	📄
+datos/numerologia.json	El número del camino de vida con sus rasgos en 30 idiomas y los textos de su tabla.	23	23	JSON			no	no		n/a	📄
+datos/signos.json	La fuente de verdad: nombres, descripciones, rasgos, fechas, troncos, términos traducidos y la figura de cada signo.	5889	5889	JSON			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+datos/vectores.json	Las respuestas de zodiaco.py a entradas fijas, que comparten Python y PHP.	6884	6884	JSON			no	no		n/a	📄
+galeria.html	Página para ver las ilustraciones con su nombre y descripción en cada idioma.	95	94	HTML		65	sí	no	♈♉♊♋♌♍♎♏♐♑♒♓	no	💬🔣
+generar.py	Script de entrada y fachada: genera lo demás y con --comprobar verifica que esté al día.	174	156	Python		80	sí	no		sí	💬🧪📏
+generar_constantes.py	Constantes compartidas: los 30 idiomas, elementos, modalidades, estados de revisión y los términos que exige cada archivo de datos.	71	34	Python		75	sí	no		no	💬
+generar_fichas.py	Arma la ficha de cada idioma y el índice de por-idioma/.	64	55	Python		75	sí	no		no	💬
+generar_fichas_base.py	Auxiliares de las fichas: filas de tabla, fechas, rasgos, años y decanatos de cada signo.	58	41	Python		75	sí	no		no	💬
+generar_fichas_secciones.py	Las secciones de cada ficha para los 72, los árboles y la numerología.	77	62	Python		75	sí	no		no	💬
+generar_galeria.py	Arma galeria.html con los datos de cada idioma.	33	27	Python		65	sí	no		no	💬📏
+generar_galeria_plantilla.py	La plantilla HTML de la galería, con su CSS y su JavaScript.	108	100	Python		65	sí	no	♈	no	💬🔣
+generar_rutas.py	Las rutas del proyecto: datos, salidas y changelog.	30	11	Python		65	sí	no		no	💬📏
+generar_svg.py	Dibuja la figura y las estrellas de cada signo (los animales chinos también) como SVG, con y sin fondo.	134	109	Python		55	sí	no		no	💬📏
+generar_validar.py	Validación general de signos.json y de las figuras.	117	103	Python		55	sí	no		no	💬📏
+generar_validar_arboles.py	Validación de los árboles: meses, tramos, nakshatras y rasgos.	106	93	Python		75	sí	no		no	💬
+generar_validar_base.py	Validaciones comunes: traducciones, glosarios, fechas y palabras repetidas.	103	83	Python		75	sí	no		no	💬
+generar_validar_espiritus.py	Validación de los 72, la numerología y el Año Nuevo lunar.	96	86	Python		75	sí	no		no	💬
+generar_vectores.py	Arma datos/vectores.json: las respuestas que comparten Python y PHP.	134	126	Python		55	sí	no		no	💬📏
+generar_vectores_casos.py	Las entradas fijas de los vectores: fechas, instantes, nombres y casos de error.	100	74	Python		75	sí	no		no	💬
+php/pruebas/ejecutar.php	Pruebas del port a PHP contra los vectores, los ejemplos del README y los casos de error.	307	239	PHP		80	sí	no		es prueba	💬🧪📏
+php/src/Zodiaco.php	El port a PHP de zodiaco.py, sin dependencias.	963	610	PHP		80	sí	no		sí	💬🧪📏
+por-idioma/README.md	Una ficha por idioma y un índice.	38	35	Markdown			no	no		n/a	📄
+por-idioma/ar.md	Una ficha por idioma y un índice.	516	370	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/bn.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/cs.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/da.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/de.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/el.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/en.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/es.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/fa.md	Una ficha por idioma y un índice.	516	370	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/fi.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/fr.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/he.md	Una ficha por idioma y un índice.	516	370	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/hi.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/id.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/it.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/ja.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/ko.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/nl.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/pl.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/pt.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/ro.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/ru.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/sv.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/sw.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/th.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/tr.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/uk.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/ur.md	Una ficha por idioma y un índice.	516	370	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/vi.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+por-idioma/zh.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
+pruebas.py	Pruebas de los datos, las consultas de zodiaco.py y lo que genera generar.py (unittest).	1696	1356	Python		70	sí	no	♈♉♊♋♌♍♎♏♐♑♒♓	sí	💬🧪📏🔣
+pruebas_navegador.py	Abre la galería en Chromium y la recorre en los 30 idiomas (Playwright).	107	93	Python		60	no	no		no	
+revision/ar.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/bn.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/cs.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/da.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/de.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/el.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/en.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/es.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/fa.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/fi.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/fr.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/he.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/hi.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/id.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/it.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/ja.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/ko.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/nl.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/pl.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/pt.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/ro.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/ru.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/sv.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/sw.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/th.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/tr.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/uk.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/ur.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/vi.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+revision/zh.csv	Un paquete por idioma con todos sus textos para una revisión nativa que ya no se hará.	390	390	CSV			no	no		n/a	📄
+zodiaco.py	Las consultas: signo de una fecha, animal y elemento de un año, decanatos, los 72, árboles, Luna y numerología.	776	596	Python		80	sí	no		sí	💬🧪📏

@@ -4,6 +4,7 @@ namespace PhoneDirectory\Database;
 
 use PhoneDirectory\DatabaseConstants;
 use PhoneDirectory\Exception\DatabaseException;
+use PhoneDirectory\Privacy;
 
 /**
  * @template TEntity of object
@@ -12,7 +13,45 @@ use PhoneDirectory\Exception\DatabaseException;
  */
 abstract class EntityPDODatabase extends AbstractPDODatabase
 {
+    protected readonly Privacy $privacy;
+
+    /**
+     * @param Privacy|null $privacy who is asking: by default a visitor, who gets nothing that may be a
+     *        living person (see Privacy). Pass Privacy::forOwner() to read everything that is stored.
+     */
+    public function __construct(string $dsn = 'sqlite::memory:', ?string $username = null, ?string $password = null, ?Privacy $privacy = null)
+    {
+        parent::__construct($dsn, $username, $password);
+        $this->privacy = $privacy ?? Privacy::forVisitors();
+    }
+
+    public function getPrivacy(): Privacy
+    {
+        return $this->privacy;
+    }
+
     abstract protected function getTableName(): string;
+
+    /**
+     * Columns of the table, as the three lists SqlDialect::ensureTable() takes.
+     *
+     * @return array{0: array<string, mixed>, 1: array<string, mixed>, 2: list<string>}
+     */
+    abstract protected function tableColumns(): array;
+
+    /** Fills the columns derived from the others in the rows stored before they existed. */
+    abstract protected function backfillColumns(): void;
+
+    public function createTable(): void
+    {
+        $this->ensureConnection();
+
+        [$baseColumns, $addedColumns, $indexedColumns] = $this->tableColumns();
+        $this->dialect->ensureTable($this->getTableName(), $baseColumns, $addedColumns, $indexedColumns);
+
+        $this->pdo->exec(sprintf(DatabaseConstants::MIGRATION_NULL_COUNTRY_CODE, $this->getTableName(), $this->getDefaultCountryCode()));
+        $this->backfillColumns();
+    }
 
     /**
      * @param Row $row

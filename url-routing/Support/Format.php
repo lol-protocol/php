@@ -47,7 +47,7 @@ final class Format
             return $valor;
         }
 
-        if (!isset($m[4])) {
+        if (!isset($m[4], $m[5])) {
             return $texto;
         }
 

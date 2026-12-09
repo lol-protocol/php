@@ -24,6 +24,12 @@ final class Parafrasea
     /** Solo elige y presenta; el texto queda como lo escribió el autor. */
     public const ORIGINAL = 'original';
 
+    /** Si es uno de los dos estilos; acepta cualquier tipo porque viene de un JSON o de la línea de comandos. */
+    public static function esEstilo(mixed $estilo): bool
+    {
+        return in_array($estilo, [self::MODERNO, self::ORIGINAL], true);
+    }
+
     /** Largo (en caracteres) desde el que una oración se recorta a su cláusula principal, y debajo del cual no se entiende sola. */
     private const ORACION_LARGA = 320;
     private const ORACION_CORTA = 90;
@@ -60,7 +66,7 @@ final class Parafrasea
         $i = $deLaPregunta ?? $this->idioma;
         $elegido = $this->elegir($pasaje, $terminos);
         $intro = $this->presentacion($pregunta, $capitulo, $i);
-        $tal = "$intro " . $this->comillas($elegido);
+        $tal = "$intro " . $this->idioma->citar($elegido);
 
         if ($this->modernizador === null || $estilo === self::ORIGINAL) {
             return ['texto' => $tal, 'parafraseado' => false];
@@ -70,14 +76,9 @@ final class Parafrasea
             return ['texto' => $tal, 'parafraseado' => false];
         }
         return [
-            'texto' => "$intro $nuevo" . ($nuevo === $elegido ? '' : "\n   " . $i->mensaje('texto-original') . ' ' . $this->comillas($elegido)),
+            'texto' => "$intro $nuevo" . ($nuevo === $elegido ? '' : "\n   " . $i->mensaje('texto-original') . ' ' . $this->idioma->citar($elegido)),
             'parafraseado' => $nuevo !== $elegido,
         ];
-    }
-
-    private function comillas(string $texto): string
-    {
-        return $this->idioma->mensaje('comillas', ['texto' => $texto]);
     }
 
     /** En chino y japonés una oración es mucho más corta en caracteres que en una lengua con espacios. */
@@ -164,7 +165,7 @@ final class Parafrasea
     /** «Según «Chapter 2»:», «La razón está en «Capítulo 3»:»…, según qué se pregunta, en el idioma $i. */
     public function presentacion(string $pregunta, string $capitulo, Idioma $i): string
     {
-        $intro = $i->mensaje('presentacion.' . $i->tipoDePregunta($pregunta), ['donde' => $this->comillas(self::etiqueta($capitulo))]);
+        $intro = $i->mensaje('presentacion.' . $i->tipoDePregunta($pregunta), ['donde' => $this->idioma->citar(self::etiqueta($capitulo))]);
         foreach (preg_split('/[^\p{L}\p{M}\p{N}]+/u', mb_strtolower($intro), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $w) {
             $this->permitidas[$w] = true;
         }

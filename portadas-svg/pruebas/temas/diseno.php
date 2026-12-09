@@ -50,16 +50,15 @@ return [
 
     'El volumen va en el pie y en el lomo: en grande si es ancho, y en el texto girado si es estrecho' => function (): void {
         conCarpeta(static function (string $dir): void {
-            $leer = static fn (string $ruta): string => (string) file_get_contents($ruta);
             Generador::escribir(libroDeEjemplo(['volumen' => '3', 'coleccion' => 'Clásicos', 'editorial' => 'Ed']), "$dir/ancho");
             Generador::escribir(libroDeEjemplo(['volumen' => '3', 'lomo_mm' => 4]), "$dir/estrecho");
             Generador::escribir(libroDeEjemplo(['volumen' => '3', 'lomo_mm' => 4, 'idioma' => 'fr']), "$dir/fr");
             Generador::escribir(libroDeEjemplo(['coleccion' => 'Clásicos']), "$dir/sin");
-            verdadero(str_contains($leer("$dir/ancho/contratapa.svg"), 'Clásicos · Vol. 3'), 'el pie lleva colección y volumen');
-            verdadero(str_contains($leer("$dir/ancho/lomo.svg"), '>3</tspan>') && !str_contains($leer("$dir/ancho/lomo.svg"), 'Vol.'), 'el lomo ancho lleva el número en grande');
-            verdadero(str_contains($leer("$dir/estrecho/lomo.svg"), 'Vol. 3'), 'el lomo estrecho lo lleva en el texto');
-            verdadero(str_contains($leer("$dir/fr/lomo.svg"), 'T. 3'), 'en francés es «T. 3»');
-            verdadero(!str_contains($leer("$dir/sin/lomo.svg"), 'Vol.') && !str_contains($leer("$dir/sin/lomo.svg"), '<tspan'), 'sin volumen no se escribe nada');
+            verdadero(str_contains(leer("$dir/ancho/contratapa.svg"), 'Clásicos · Vol. 3'), 'el pie lleva colección y volumen');
+            verdadero(str_contains(leer("$dir/ancho/lomo.svg"), '>3</tspan>') && !str_contains(leer("$dir/ancho/lomo.svg"), 'Vol.'), 'el lomo ancho lleva el número en grande');
+            verdadero(str_contains(leer("$dir/estrecho/lomo.svg"), 'Vol. 3'), 'el lomo estrecho lo lleva en el texto');
+            verdadero(str_contains(leer("$dir/fr/lomo.svg"), 'T. 3'), 'en francés es «T. 3»');
+            verdadero(!str_contains(leer("$dir/sin/lomo.svg"), 'Vol.') && !str_contains(leer("$dir/sin/lomo.svg"), '<tspan'), 'sin volumen no se escribe nada');
         });
     },
 
@@ -69,10 +68,10 @@ return [
             Generador::escribir(libroDeEjemplo(['logo' => "$dir/logo.svg", 'categoria' => 'filosofia']), "$dir/ancho");
             Generador::escribir(libroDeEjemplo(['logo' => "$dir/logo.svg", 'lomo_mm' => 4]), "$dir/estrecho");
             Generador::escribir(libroDeEjemplo(['categoria' => 'filosofia']), "$dir/sin");
-            $ancho = (string) file_get_contents("$dir/ancho/lomo.svg");
+            $ancho = leer("$dir/ancho/lomo.svg");
             verdadero(str_contains($ancho, '<image '), 'el lomo ancho lleva el logo');
-            verdadero(!str_contains((string) file_get_contents("$dir/estrecho/lomo.svg"), '<image '), 'el estrecho no');
-            verdadero(strlen($ancho) > strlen((string) file_get_contents("$dir/sin/lomo.svg")), 'el logo y el motivo conviven');
+            verdadero(!str_contains(leer("$dir/estrecho/lomo.svg"), '<image '), 'el estrecho no');
+            verdadero(strlen($ancho) > strlen(leer("$dir/sin/lomo.svg")), 'el logo y el motivo conviven');
         });
     },
 
@@ -86,8 +85,8 @@ return [
 
             $libro = libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => $png, 'logo' => "$dir/bien.svg"]);
             Generador::escribir($libro, "$dir/salida");
-            $portada = (string) file_get_contents("$dir/salida/portada.svg");
-            $contratapa = (string) file_get_contents("$dir/salida/contratapa.svg");
+            $portada = leer("$dir/salida/portada.svg");
+            $contratapa = leer("$dir/salida/contratapa.svg");
             verdadero(str_contains($portada, 'xlink:href="data:image/png;base64,'), 'la portada lleva la imagen incrustada');
             verdadero(str_contains($contratapa, 'data:image/svg+xml;base64,'), 'la contratapa lleva el logo');
             verdadero(!str_contains($portada, 'href="http'), 'ningún enlace a archivos de fuera');
@@ -107,8 +106,7 @@ return [
             file_put_contents("$dir/libro.json", json_encode(['titulo' => 'T', 'autor' => 'A', 'paginas' => 100, 'imagen' => 'foto.png']));
             igual(realpath("$dir/foto.png"), Libro::desdeArchivo("$dir/libro.json")->imagen);
             file_put_contents("$dir/lista.csv", "id,titulo,autor,paginas,imagen,formato,tema,volumen\nuno,T,A,100,foto.png,a5,oscuro,2\n");
-            $libros = Lista::leer("$dir/lista.csv", false, static function (string $mensaje): void {
-            });
+            $libros = Lista::leer("$dir/lista.csv", false, sinAvisos());
             igual(realpath("$dir/foto.png"), $libros[0]->imagen);
             aproximado(148.0, $libros[0]->formato->ancho);
             igual('2', $libros[0]->textos->volumen);
@@ -130,7 +128,7 @@ return [
             $png = pngDePrueba("$dir/foto.png");
             $libro = libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => $png]);
             $antes = Generador::huella($libro, false);
-            file_put_contents($png, (string) file_get_contents($png) . 'cambio');
+            file_put_contents($png, leer($png) . 'cambio');
             verdadero($antes !== Generador::huella($libro, false), 'la huella cambia con la imagen');
             igual([], array_filter(Generador::avisos($libro), static fn (string $a): bool => str_contains($a, 'la imagen no se usa')));
             $otro = libroDeEjemplo(['plantilla' => 'cartel', 'imagen' => $png]);
@@ -155,7 +153,7 @@ return [
                 Generador::escribir(libroDeEjemplo(['contratapa' => 'אב גד', 'cita' => '']), "$dir/rtl", true);
                 Generador::escribir(libroDeEjemplo(['contratapa' => 'Hola mundo']), "$dir/ltr", true);
                 $traslado = static function (string $ruta): float {
-                    preg_match_all('/translate\(([\d.]+) /', (string) file_get_contents($ruta), $m);
+                    preg_match_all('/translate\(([\d.]+) /', leer($ruta), $m);
 
                     return $m[1] === [] ? 0.0 : (float) max(array_map('floatval', $m[1]));
                 };
@@ -176,7 +174,7 @@ return [
             file_put_contents("$dir/lista.csv", $filas);
             [$codigo] = correrCli(["--lista=$dir/lista.csv", "--salida=$dir/salida", '--indice']);
             igual(0, $codigo);
-            $svg = (string) file_get_contents("$dir/salida/indice.svg");
+            $svg = leer("$dir/salida/indice.svg");
             $doc = new DOMDocument();
             verdadero($doc->loadXML($svg) !== false, 'el índice es XML válido');
             igual(8, substr_count($svg, '<image '));
@@ -188,22 +186,51 @@ return [
         });
     },
 
+    'Si no se puede escribir la hoja, el manifiesto o la carpeta de salida, el CLI sale con 1 y lo dice, sin avisos de PHP' => function (): void {
+        conCarpeta(static function (string $dir): void {
+            $libro = dirname(__DIR__, 2) . '/ejemplos/platon-apologia.json';
+            // Un directorio donde iría el archivo: file_put_contents falla, y eso no puede pasar por escrito.
+            foreach (['indice.svg' => '--indice', 'manifiesto.json' => '--manifiesto'] as $archivo => $opcion) {
+                mkdir("$dir/salida-$archivo/$archivo", 0777, true);
+                [$codigo, , $errores] = correrCli([$libro, $opcion, "--salida=$dir/salida-$archivo"]);
+                igual(1, $codigo);
+                verdadero(str_contains($errores, "No se pudo escribir $dir/salida-$archivo/$archivo"), "$archivo: el error dice qué no se pudo escribir");
+                verdadero(!str_contains($errores, 'Warning'), "$archivo: sin aviso de PHP");
+            }
+            // Una carpeta de salida que cuelga de un archivo: no se puede crear.
+            file_put_contents("$dir/archivo", 'x');
+            [$codigo, , $errores] = correrCli([$libro, "--salida=$dir/archivo/dentro"]);
+            igual(1, $codigo);
+            verdadero(str_contains($errores, 'No se pudo crear la carpeta') && !str_contains($errores, 'Warning'), 'carpeta imposible: un solo error, en español');
+        });
+    },
+
+    'Una opción con valor escrita sin su «=» dice qué le falta, no que no existe' => function (): void {
+        foreach (['--salida', '--lista', '--extra', '--interruptores'] as $opcion) {
+            [$codigo, , $errores] = correrCli(['ejemplos/platon-apologia.json', $opcion]);
+            igual(2, $codigo);
+            verdadero(str_contains($errores, "$opcion necesita su valor") && !str_contains($errores, 'desconocida'), "$opcion: dice que falta el valor");
+        }
+        [, , $errores] = correrCli(['--nada']);
+        verdadero(str_contains($errores, 'Opción desconocida: --nada'), 'una opción que no existe sigue siendo desconocida');
+    },
+
     'La imagen es marca de agua tenue detrás del texto en clásica, sobria y tipográfica, y no en el cartel' => function (): void {
         conCarpeta(static function (string $dir): void {
             $png = pngDePrueba("$dir/foto.png");
-            foreach (['clasica', 'sobria', 'tipografica'] as $plantilla) {
+            foreach (plantillasConAdornos() as $plantilla) {
                 Generador::escribir(libroDeEjemplo(['plantilla' => $plantilla, 'imagen' => $png]), "$dir/$plantilla");
-                $portada = (string) file_get_contents("$dir/$plantilla/portada.svg");
+                $portada = leer("$dir/$plantilla/portada.svg");
                 verdadero(str_contains($portada, '<g opacity="0.25">'), "$plantilla: la imagen va con opacidad 0.25");
                 verdadero(strpos($portada, '<image ') < strpos($portada, '<text'), "$plantilla: la imagen va detrás del texto");
-                verdadero(!str_contains((string) file_get_contents("$dir/$plantilla/contratapa.svg"), '<image '), "$plantilla: la contratapa no lleva la imagen");
+                verdadero(!str_contains(leer("$dir/$plantilla/contratapa.svg"), '<image '), "$plantilla: la contratapa no lleva la imagen");
                 igual([], array_filter(Generador::avisos(libroDeEjemplo(['plantilla' => $plantilla, 'imagen' => $png])), static fn (string $a): bool => str_contains($a, 'la imagen no se usa')));
             }
             Generador::escribir(libroDeEjemplo(['plantilla' => 'cartel', 'imagen' => $png]), "$dir/cartel");
-            verdadero(!str_contains((string) file_get_contents("$dir/cartel/portada.svg"), '<image '), 'el cartel no dibuja la imagen');
+            verdadero(!str_contains(leer("$dir/cartel/portada.svg"), '<image '), 'el cartel no dibuja la imagen');
             Generador::escribir(libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => $png]), "$dir/ilustrada");
-            igual(1, substr_count((string) file_get_contents("$dir/ilustrada/portada.svg"), '<image '));
-            verdadero(!str_contains((string) file_get_contents("$dir/ilustrada/portada.svg"), '<g opacity="0.25">'), 'la ilustrada no la repite como marca de agua');
+            igual(1, substr_count(leer("$dir/ilustrada/portada.svg"), '<image '));
+            verdadero(!str_contains(leer("$dir/ilustrada/portada.svg"), '<g opacity="0.25">'), 'la ilustrada no la repite como marca de agua');
         });
     },
 
@@ -212,13 +239,12 @@ return [
             $png = pngDePrueba("$dir/foto.png");
             aproximado(0.25, libroDeEjemplo(['imagen' => $png])->imagenOpacidad);
             Generador::escribir(libroDeEjemplo(['imagen' => $png, 'imagen_opacidad' => 0.6]), "$dir/salida");
-            verdadero(str_contains((string) file_get_contents("$dir/salida/portada.svg"), '<g opacity="0.6">'), 'la marca usa la opacidad pedida');
+            verdadero(str_contains(leer("$dir/salida/portada.svg"), '<g opacity="0.6">'), 'la marca usa la opacidad pedida');
             foreach ([-0.1, 1.5, 'mucha'] as $malo) {
                 lanza(InvalidArgumentException::class, static fn () => libroDeEjemplo(['imagen' => $png, 'imagen_opacidad' => $malo]));
             }
             file_put_contents("$dir/lista.csv", "id,titulo,autor,paginas,imagen,imagen_opacidad\nuno,T,A,100,foto.png,\"0,4\"\n");
-            $libros = Lista::leer("$dir/lista.csv", false, static function (string $mensaje): void {
-            });
+            $libros = Lista::leer("$dir/lista.csv", false, sinAvisos());
             aproximado(0.4, $libros[0]->imagenOpacidad);
         });
     },
@@ -276,17 +302,16 @@ return [
             Generador::escribir(libroDeEjemplo(['plantilla' => 'cartel']), "$dir/cartel-sin");
             Generador::escribir(libroDeEjemplo(['plantilla' => 'ilustrada', 'tradicion' => 'griega']), "$dir/ilustrada");
             Generador::escribir(libroDeEjemplo(['plantilla' => 'ilustrada']), "$dir/ilustrada-sin");
-            $leer = static fn (string $ruta): string => (string) file_get_contents($ruta);
-            $portada = $leer("$dir/cartel/portada.svg");
+            $portada = leer("$dir/cartel/portada.svg");
             verdadero(str_contains($portada, '<line '), 'la cabecera lleva su regla');
-            verdadero(!str_contains($leer("$dir/cartel-sin/portada.svg"), '<line '), 'sin colección ni volumen no hay cabecera');
+            verdadero(!str_contains(leer("$dir/cartel-sin/portada.svg"), '<line '), 'sin colección ni volumen no hay cabecera');
             // El pie del cartel solo lleva la editorial: la colección no se repite abajo.
             verdadero(str_contains($portada, 'CLÁSICOS · VOL. 2') && !str_contains($portada, 'Clásicos'), 'la colección va arriba en mayúsculas y no se repite abajo');
             $acento = libroDeEjemplo(['plantilla' => 'cartel'])->colores['acento'];
-            verdadero(str_contains($leer("$dir/cartel/contratapa.svg"), 'fill="' . $acento . '"'), 'la contratapa lleva la franja de acento');
+            verdadero(str_contains(leer("$dir/cartel/contratapa.svg"), 'fill="' . $acento . '"'), 'la contratapa lleva la franja de acento');
             // Dos anillos, y un punto en el centro si no hay emblema de tradición.
-            igual(2, substr_count($leer("$dir/ilustrada/portada.svg"), '<circle '));
-            igual(3, substr_count($leer("$dir/ilustrada-sin/portada.svg"), '<circle '));
+            igual(2, substr_count(leer("$dir/ilustrada/portada.svg"), '<circle '));
+            igual(3, substr_count(leer("$dir/ilustrada-sin/portada.svg"), '<circle '));
         });
     },
 ];

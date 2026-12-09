@@ -294,3 +294,31 @@ test('parseCSV ignora las líneas en blanco, como el importador de PHP', () => {
     // Una línea en blanco dentro de comillas sí es parte del campo.
     assert.deepEqual(parseCSV('a,b\n"x\n\ny",2'), [{ a: 'x\n\ny', b: '2' }]);
 });
+
+// The example colors of each row are meant to show a pair that passes its own AA ratio. Two rows show a bad
+// pair on purpose (their notes and perception_difficulty say so), and the test names them so a third can't slip in.
+const WCAG_BAD_EXAMPLES = new Set(['Disabled State', 'Graph Line']);
+
+const contrastRatio = (a, b) => {
+    const luminance = (hex) => {
+        const [r, g, bl] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+            .map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+    };
+    const [lighter, darker] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (lighter + 0.05) / (darker + 0.05);
+};
+
+test('wcag_contrast.csv: the example colors of a row reach the AA ratio the row states', () => {
+    const rowsWithColors = parseCSV(read('specs/wcag_contrast.csv')).filter(row => /^#[0-9A-F]{6}$/i.test(row.color_example_light));
+    assert.ok(rowsWithColors.length > 20, 'few rows have example colors');
+    for (const row of rowsWithColors) {
+        const required = parseFloat(row.wcag_level_aa);
+        const ratio = contrastRatio(row.color_example_light, row.color_example_dark);
+        if (WCAG_BAD_EXAMPLES.has(row.element_type)) {
+            assert.ok(ratio < required, `${row.element_type} is listed as a bad example but reaches ${ratio.toFixed(2)}: take it out of WCAG_BAD_EXAMPLES`);
+        } else {
+            assert.ok(ratio >= required, `${row.element_type}: ${row.color_example_light} on ${row.color_example_dark} is ${ratio.toFixed(2)}:1, the row asks for ${required}:1`);
+        }
+    }
+});

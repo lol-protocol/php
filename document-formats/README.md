@@ -21,7 +21,8 @@ document-formats/
 ├── database_schema.sql
 ├── import_database.php   Loads the CSV files into database_schema.sql
 ├── api_reference.json
-└── generate_api_examples.js   Keeps the API examples equal to the CSV rows they show
+├── generate_api_examples.js   Keeps the API examples equal to the CSV rows they show
+└── manifiesto.tsv        One row per file: what it does, language, lines, quality, flags (see "The files")
 ```
 
 File names use mixed case (`Tutorials.md`, `Localization.md`), except the
@@ -35,52 +36,27 @@ Which guide to open:
 
 | Guide | Read it to |
 |---|---|
-| This README | Know what the files are, load them from JavaScript or SQL, run the demo and the tests |
+| This README | Know what the folders hold, load the data from JavaScript or SQL, run the demo and the tests |
+| `manifiesto.tsv` | Look up any file: what it does, its language and version, its size, its quality and what covers it |
 | `docs/Tutorials.md` | Build something small step by step: a format selector, a comparison tool, a PHP endpoint, Python analysis |
 | `docs/frontend_implementation_guide.md` | Reuse ready-made HTML and JavaScript components and the UI patterns around them |
+| `docs/DataQuality.md` | See what checks each CSV file and what nothing checks yet |
 | `docs/Localization.md` | Translate the interface, add a language, use `LocalizationManager` |
 | `api_reference.json` | See the REST endpoints the database would serve (the examples are generated from the CSV files) |
 
-## Data files
+## The files
 
-### `countries/`
+`manifiesto.tsv` lists every file of the module, one row each, with columns separated by tabs (any
+spreadsheet opens it). It replaces the per-file tables this README used to carry. By folder:
 
-| File | Rows | Contents |
-|---|---|---|
-| `usa_formats.csv` | 13 | Letter, Legal, Tabloid, Ledger, Executive, envelopes, index and business cards |
-| `mexico_formats.csv` | 10 | Carta, Oficio, Oficio Extendido, Media Carta, A4/A3 |
-| `europe_formats.csv` | 14 | ISO A, B and C series, DL and E4 envelopes |
-| `japan_formats.csv` | 14 | JIS B series, Hagaki, Oufuku Hagaki, Meishi |
-| `china_formats.csv` | 12 | 16K, 8K, 32K, ISO A3/A4, invoices |
-| `asia_pacific_formats.csv` | 27 | India, Thailand, Vietnam, Philippines, Singapore, Hong Kong, Malaysia, Indonesia, Pakistan, Bangladesh |
-| `middle_east_africa_formats.csv` | 28 | Turkey, UAE, Saudi Arabia, Israel, Egypt, South Africa, Nigeria, Kenya, Morocco, Tanzania |
-| `other_countries_formats.csv` | 40 | Canada, Australia, India, Brazil, UK, Russia |
-| `countries_200_complete.csv` | 197 | Primary format, measurement system, region, language and currency for 197 countries and territories |
-| `country_compatibility_guide.csv` | 32 | Per-country compatibility notes and adoption challenges |
-
-### `formats/`
-
-| File | Rows | Contents |
-|---|---|---|
-| `all_formats_master.csv` | 36 | Representative sample of the ISO, USA, Mexico, Japan and China catalogs and of the book, stationery, legal document and specialty paper files (the other regional files, labels and photo prints have no row here), with `format_id` and `type` |
-| `book_formats.csv` | 15 | Mass Market, Trade Paperback, Digest, Royal, Demy, Crown, hardcover, coffee table |
-| `book_margins.csv` | 17 | Typical top/bottom/inner/outer margins per book format |
-| `legal_documents.csv` | 12 | Pleading paper, deeds, contracts, wills, affidavits, powers of attorney |
-| `corporate_stationery_formats.csv` | 27 | Letterhead, business cards, envelopes, folders, memos, certificates |
-| `labels_stickers_formats.csv` | 25 | Rectangular, round and barcode labels, bumper stickers |
-| `photo_print_formats.csv` | 22 | 4x6 to large prints, instant film, slides |
-| `specialty_papers.csv` | 17 | Cards, booklets, brochures, flyers, posters, banners |
-
-### `devices/`
-
-| File | Rows | Contents |
-|---|---|---|
-| `monitors.csv` | 19 | Size, physical width/height, resolution and PPI |
-| `smartphones.csv` | 20 | Screen size, size of the device, resolution, PPI, panel type |
-| `tablets.csv` | 20 | Same columns as smartphones |
-| `ereaders.csv` | 18 | Same columns plus manufacturer and refresh rate (a nominal value, not measured) |
-| `pixel_density_guide.csv` | 23 | Recommended PPI and viewing distance per device and use |
-| `video_resolutions.csv` | 24 | QVGA to 8K, DCI 4K, ultrawide, with bitrate recommendations |
+- `countries/`: the formats of each country or region, plus `countries_200_complete.csv` (primary format,
+  measurement system, region, language and currency of 197 countries and territories) and
+  `country_compatibility_guide.csv`.
+- `formats/`: formats by kind of document (books and their margins, legal documents, stationery, labels,
+  photo prints, specialty papers) and `all_formats_master.csv`, a representative sample with `format_id` and `type`.
+- `devices/`: monitors, phones, tablets, e-readers, pixel density and video resolutions.
+- `specs/`: standards, production and accessibility specs, and the paper type catalog with its translations.
+- `app/`, `docs/`, `tests/` and the files in the folder itself: the library, the demo, the guides, the tests and the tools.
 
 In the phone, tablet and e-reader files `width_inches` and `height_inches` are
 the size of the whole device (its body; for a foldable, unfolded), in the same
@@ -90,25 +66,24 @@ come from retailer spec sheets); `release_year` and `refresh_hz` were not
 re-checked. The tests check that `ppi`, `aspect_ratio` and the sizes agree
 with the resolution and the screen size.
 
-### `specs/`
+Columns of `manifiesto.tsv` (the same for every folder of the repository):
 
-| File | Rows | Contents |
-|---|---|---|
-| `iso_216_series.csv` | 33 | ISO A0–A10 and B0–B10 (ISO 216) and C0–C10 (envelopes, ISO 269) |
-| `standards_reference.csv` | 33 | ISO, ANSI, JIS, GB/T and DIN standard numbers per format |
-| `technical_specifications.csv` | 11 | Paper weight (gsm), recommended DPI and finish for each sheet size that has one |
-| `product_specifications.csv` | 22 | The same for printed products that are not a sheet size (Brochure, Receipt, Sticker…), each linked to its usual paper type when one is clear |
-| `format_equivalence_matrix.csv` | 34 | How close two formats are, and whether one folds, trims or fits into the other (see below) |
-| `fold_compatibility.csv` | 20 | Which formats fold into which (A4 → A5, Letter → half-letter…) |
-| `binding_styles.csv` | 15 | Binding methods with cost factor, durability and page range |
-| `color_spaces.csv` | 20 | sRGB, Adobe RGB, DCI-P3, Rec. 2020, CMYK… with gamut coverage |
-| `minimum_font_sizes.csv` | 29 | Minimum and recommended font sizes per format and device |
-| `wcag_contrast.csv` | 29 | WCAG AA/AAA contrast ratios per UI element |
-| `regional_compatibility.csv` | 29 | Primary, secondary and legal standards per region |
-| `paper_types.csv` | 50 | Named paper stock — color, texture, finish and weight — independent of sheet size (see below) |
-| `finish_types.csv` | 13 | The finish vocabulary (Uncoated, Matte, Glossy, Thermal…) every `finish` and `finish_type` column draws from |
-| `paper_weight_standards.csv` | 12 | Standard paper weights: gsm with its bond, text and cover pound equivalents |
-| `paper_type_translations.csv` | 50 | `paper_types.csv` names in the 28 languages the demo doesn't cover with `type_name`/`type_name_en` |
+| Column | What it holds |
+|---|---|
+| `archivo` | Path from this folder |
+| `descripcion` | What the file contains or does (written by hand; the script keeps it) |
+| `lineas`, `lineas_codigo` | Lines of the file, and lines that are neither blank nor only a comment |
+| `lenguaje`, `version` | The language, and the version the folder declares in `composer.json` or `package.json` (this folder declares none: Node 22 is in `.nvmrc`, PHP 8.3 and MySQL 8.0 / MariaDB 10.11 in the CI workflow) |
+| `calidad` | A 0 to 100 score for code files only (data and documents have none), by the formula in `.github/scripts/manifiesto/calidad.py` |
+| `comentarios`, `datos_en_duro`, `emojis` | Whether the file has comments, hard-coded data, or emojis |
+| `pruebas` | Whether a test names the file |
+| `marcas` | Emojis that explain the score: 💬 comments, 🗃️ hard-coded data, 🧪 covered by a test, 📏 outside 30 to 100 lines of code, 🔣 emojis, ⚠️ syntax error, 📄 data or document |
+
+Everything but `descripcion` is measured by `python3 .github/scripts/manifiesto.py document-formats` (run it from
+the root of the repository); `--comprobar` fails if the file is out of date. It is not part of the CI, because
+any change to a file changes a number. A new file only needs its row: run the script and write its description.
+The score is a rule of thumb about size, comments and tests, not a judgement of the data: for that, the README
+says what each data file was checked against (see "Tests").
 
 ## Columns
 
@@ -400,7 +375,8 @@ Two more tests keep the pieces in step:
   If a CSV changes, run `node generate_api_examples.js` to refresh them. It also checks that the
   primary format of each country in `country_compatibility_guide.csv` is a catalog format name
   (otherwise the importer left it empty) and that the tagline of every language gives the
-  number of countries in `countries_200_complete.csv`.
+  number of countries in `countries_200_complete.csv`. It also checks that `manifiesto.tsv` has a row for every
+  file of the module.
 - `tests/docs.test.js` checks that every JavaScript example in this README and in `docs/` is valid
   JavaScript and only calls methods the library has. It doesn't run them.
 
@@ -432,4 +408,6 @@ its own job.
 Follow the column layout of the file you're adding to, give both mm and
 inches, and set `country`, `category`, `description` and `common_use`. If the
 format is representative, add it to `formats/all_formats_master.csv` too. The
-tests will flag mm/inch mismatches and duplicate names.
+tests will flag mm/inch mismatches and duplicate names. A new file needs its row in
+`manifiesto.tsv`: run `python3 .github/scripts/manifiesto.py document-formats` from the root of the repository
+and write its description.

@@ -2,6 +2,8 @@
 
 Solo biblioteca estándar. Antes cada módulo tenía su copia de `celda`; una corrección en una dejaba las otras viejas.
 """
+import csv
+import io
 
 
 def celda(texto):
@@ -21,3 +23,17 @@ def texto_valido(valor, prohibidos="|\n", sin_espacios_sobrantes=False):
 def orden_idiomas(idiomas):
     """{código: posición} de una lista de códigos o de pares (código, nombre), en el orden de generar-tabla.py."""
     return {(i[0] if isinstance(i, tuple) else i): n for n, i in enumerate(idiomas)}
+
+
+def tsv(cabecera, filas):
+    """Una tabla como TSV (separador tab, saltos `\\n`, sin comillas): la forma de los exportes de gazetteer y de léxico UD."""
+    salida = io.StringIO()
+    escritor = csv.writer(salida, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
+    escritor.writerow(cabecera)
+    escritor.writerows(filas)
+    return salida.getvalue()
+
+
+def codigos_de(idiomas):
+    """Los códigos de una lista de pares (código, nombre), en el orden de generar-tabla.py."""
+    return [c for c, _ in idiomas]

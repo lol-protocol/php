@@ -2,8 +2,6 @@ package chatlibros;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -22,12 +20,8 @@ public final class Plegado {
         if (tabla == null) {
             Map<Integer, String> t = new HashMap<>();
             try {
-                for (String linea : Files.readAllLines(Datos.carpeta().resolve("plegado.tsv"), StandardCharsets.UTF_8)) {
-                    if (linea.isEmpty() || linea.charAt(0) == '#') {
-                        continue;
-                    }
-                    int tab = linea.indexOf('\t');
-                    t.put(linea.codePointAt(0), linea.substring(tab + 1));
+                for (String[] fila : Lineas.filasDelArchivo(Datos.carpeta().resolve("plegado.tsv"), 2)) {
+                    t.put(fila[0].codePointAt(0), fila[1]);
                 }
             } catch (IOException e) {
                 throw new UncheckedIOException(e);

@@ -79,10 +79,7 @@ trait Contratapa
         $ancho = $panel->ancho - 2 * self::MARGEN;
 
         // Arriba, el friso de la tradición; si no tiene, una raya de acento.
-        $svg = $this->adorno($libro)->friso(new Rectangulo($x, $panel->y + self::CONTRATAPA_FRISO_Y, self::CONTRATAPA_FRISO_ANCHO, self::CONTRATAPA_FRISO_ALTO), $colores['acento']);
-        if ($svg === '') {
-            $svg = $this->linea($x, $panel->y + self::CONTRATAPA_RAYA_Y, $x + self::CONTRATAPA_RAYA_LARGO, $panel->y + self::CONTRATAPA_RAYA_Y, $colores['acento'], self::CONTRATAPA_RAYA_GROSOR);
-        }
+        $svg = $this->frisoOAlternativa($libro, new Rectangulo($x, $panel->y + self::CONTRATAPA_FRISO_Y, self::CONTRATAPA_FRISO_ANCHO, self::CONTRATAPA_FRISO_ALTO), $this->linea($x, $panel->y + self::CONTRATAPA_RAYA_Y, $x + self::CONTRATAPA_RAYA_LARGO, $panel->y + self::CONTRATAPA_RAYA_Y, $colores['acento'], self::CONTRATAPA_RAYA_GROSOR));
         $y = $panel->y + self::CONTRATAPA_TEXTO_Y;
         $alto = $panel->alto * self::CONTRATAPA_TEXTO_ALTO;
         if ($libro->textos->cita !== '') {

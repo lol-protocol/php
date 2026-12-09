@@ -1,0 +1,30 @@
+# 🧽 Cambios del pulido de phone-directory
+
+Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8.3.6, Python 3.11 y Java 21.
+
+## 🐞 Hallazgos corregidos
+- ✅ C1 · `README.md` · avisa de que `defamatory-content-review/` va **al lado** de `phone-directory/`: copiar solo una carpeta rompía `composer install`. No se tocó `composer.json`.
+- ✅ C2 · `.gitignore` (nuevo) · ignora `*.sqlite`, `*.sqlite3`, `*.sqlite-journal`, `*.db` y `.env`: `bin/phonedir` crea `phonedirectory.sqlite` con datos de personas en la carpeta donde se corre.
+- ✅ C3 · `bin/phonedir` · lee `PHONEDIR_DSN`, `PHONEDIR_USER` y `PHONEDIR_PASSWORD` del entorno (la opción de la línea de comandos manda). Antes la clave solo iba en `--password=` y quedaba en el historial y en `ps`.
+- ✅ C3 · `.env.ejemplo` (nuevo) · modelo con `<<COMPLETAR_PHONEDIR_USER>>` y `<<COMPLETAR_PHONEDIR_PASSWORD>>`.
+- ✅ C3 · `tests/PhoneDirectory/CliEntornoTest.php` (nuevo) · 3 pruebas: el DSN del entorno se usa, la opción manda sobre el entorno y sin ninguno se usa el archivo por omisión. Sin el cambio de `bin/phonedir` fallan.
+- ✅ C4 · `README.md` · el `apt install` de Ubuntu 24.04 (`php8.3-cli php8.3-mbstring php8.3-sqlite3 unzip`): `php8.3-cli` no trae mbstring ni SQLite.
+- ✅ C5 · `.gitattributes` (nuevo) · saltos de línea LF siempre, para que una copia desde Windows no rompa los shebang.
+- ✅ C6 · `bin/generar-corpus-paridad.php` · pasa a ejecutable (modo 755), como sus hermanos con shebang. Solo cambia el permiso.
+- ✅ C7 · `README.md` · la ruta completa de `tests/fixtures/parser-paridad-entradas.json`.
+
+## 📝 Opcionales
+- ✅ D1 · `00-LEEME.md` · pasos de Windows al VPS, cortos y con emojis.
+- ✅ D2 · `00-CONTEXTO_IA.md` · stack, arquitectura, decisiones, dependencias y comandos, para otra IA.
+- ✅ D3 · `despliegue/desplegar-vps.sh` · sin argumentos solo simula; con `--aplicar` ejecuta; respalda antes de copiar; copia las dos carpetas; nunca usa `rsync --delete`; no se conecta en simulación.
+- ✅ D4 · `02-PENDIENTES.md` · lo que queda, con prioridad.
+
+## 🧪 Verificado
+- phpunit 574 pruebas OK (571 + 3 nuevas); evaluación 95 de 95; listas de palabras y corpus de paridad al día; PHPStan sin errores; Python y Java OK.
+- `desplegar-vps.sh`: simula sin tocar nada, rechaza `--aplicar` si faltan datos del VPS y rechaza argumentos desconocidos.
+- Archivos nuevos: tabs, comentarios en español, menos de 100 líneas, helpers con prefijo `_`, sin librerías externas.
+
+## ❓ Sin verificar
+- Ubuntu 26.04 y PHP 8.5 (no están disponibles aquí).
+- Copiar desde un Windows real con `core.autocrlf` (C5 no se reprodujo).
+- `desplegar-vps.sh --aplicar` contra un VPS real: faltan host, usuario y ruta. Tampoco pude verificar aquí los paquetes de apt de `composer` y `rsync`.

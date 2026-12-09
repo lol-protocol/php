@@ -4,7 +4,7 @@
 <p class="vacio">El carrito está vacío.</p>
 <?php else: ?>
 <table>
-    <thead><tr><th>Producto</th><th class="num">Precio</th><th class="num">Cantidad</th><th class="num">Subtotal</th><th></th></tr></thead>
+    <thead><tr><th>Producto</th><th class="num">Precio</th><th class="num">Cantidad</th><th class="num">Subtotal</th><th><span class="solo-lector">Acciones</span></th></tr></thead>
     <tbody>
 <?php foreach ($lineas as $l): ?>
         <tr>
@@ -15,7 +15,7 @@
                 <form action="/c/2/" method="post">
                     <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
                     <input type="hidden" name="sku" value="<?= esc($l['sku']) ?>">
-                    <input type="number" name="cantidad" value="<?= (int)$l['cantidad'] ?>" min="1" max="<?= (int)$l['stock'] ?>" style="width: 4em">
+                    <input type="number" name="cantidad" value="<?= (int)$l['cantidad'] ?>" aria-label="Cantidad de <?= esc($l['producto_nombre']) ?> (<?= esc($l['variante_nombre']) ?>)" min="1" max="<?= (int)$l['stock'] ?>" style="width: 4em">
                     <button type="submit">Actualizar</button>
                 </form>
             </td>

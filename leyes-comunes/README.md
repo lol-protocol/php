@@ -61,12 +61,17 @@ corriendo contra el script de su propio proyecto.
 - **`scripts/lib/dataset.js`**: es el corazón de cada módulo y los campos de cada ley son distintos (los de
   privacidad frente a los de derechos de autor, y `website_url` frente a `linked_resources`). Un núcleo
   compartido sería un refactor más grande que el resto junto, con el riesgo de tocar cómo se valida cada CSV.
-- **`tests/`**: las pruebas son las que vigilan los envoltorios, así que cada proyecto conserva las suyas. Algunos
-  archivos son idénticos (`tests/helpers/php-server.js`, `tests/fixtures/law-page.html`, `tests/translations.test.js`, `tests/app-names.test.js`, `tests/importer.test.js`, `tests/verify.test.js`).
+- **`tests/`**: las pruebas que dicen lo mismo en los dos módulos viven una vez en `leyes-comunes/tests/` como
+  `define<Nombre>(ctx)`, y cada módulo conserva un archivo de pocas líneas que le pasa lo suyo (`tests/<nombre>.test.js`).
+  Lo que cambia entre los dos (el campo de la URL, la clave del bundle, la palabra «country»/«jurisdiction», un
+  código de ejemplo, los presupuestos de tamaño) está en el perfil `tests/helpers/profile.js` de cada módulo (`P`).
+  Las que dependen de datos propios (reglas de las filas, catálogo de textos, tarjetas) se quedan en cada módulo.
+  Los helpers que no dependen del módulo (`tests/helpers/php-server.js`, `names/`, `sandbox.js`) están en `leyes-comunes/tests/helpers/`.
+  Los scripts terminan con `runMain(import.meta.url, main)` (`run-main.js`).
 
 No se pueden compartir, pero sí vigilar: `comprobar-copias.js` falla en CI si una de esas copias (`app/lib/chart.js`,
 `filters.js`, `util.js`, `view.js`, las hojas `app/styles/base.css`, `comparison.css` y `search.css`,
-`tests/helpers/php-server.js`, `tests/fixtures/law-page.html`, `tests/translations.test.js`, `tests/app-names.test.js`, `tests/importer.test.js`, `tests/verify.test.js`, `scripts/verify.js`) deja de ser igual en los dos módulos.
+`tests/fixtures/law-page.html`, los envoltorios de pruebas que son idénticos y `scripts/verify.js`) deja de ser igual en los dos módulos.
 
 ## Sitios que rechazan a los runners
 

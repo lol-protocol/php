@@ -2,9 +2,9 @@
 import hashlib
 import random
 
-import yaml
 
 from plantillas import NOMBRES_ARQUETIPOS
+from rutas import cargar_yaml
 
 from . import ajustes
 
@@ -17,7 +17,7 @@ def semilla(movimiento, autor, variante, intento=0):
 
 
 def cargar_animos():
-    return yaml.safe_load((ajustes.CATALOGO / "animos.yaml").read_text(encoding="utf-8"))["animos"]
+    return cargar_yaml(ajustes.CATALOGO / "animos.yaml")["animos"]
 
 
 def recorrer(config, movimiento=None):

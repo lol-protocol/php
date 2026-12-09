@@ -22,6 +22,12 @@ public final class Chat {
     private Chat() {
     }
 
+    /** Escribe el mensaje por la salida de errores y termina con error: lo que repetía cada comprobación de main. */
+    private static void fallar(String mensaje) {
+        System.err.println(mensaje);
+        System.exit(1);
+    }
+
     public static void main(String[] args) throws IOException {
         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
         // También los errores: System.err usa la codificación de la plataforma y sin esto salían «Opci?n».
@@ -33,32 +39,28 @@ public final class Chat {
             return;
         }
         if (args.length > 1) {
-            System.err.println("Solo se acepta un libro (llegó también: " + args[1] + ").");
-            System.exit(1);
+            fallar("Solo se acepta un libro (llegó también: " + args[1] + ").");
         }
         if (args.length == 1 && args[0].startsWith("-")) {
-            System.err.println("Opción desconocida: " + args[0] + ". El port a Java solo acepta la ruta de un .txt (--ayuda).");
-            System.exit(1);
+            fallar("Opción desconocida: " + args[0] + ". El port a Java solo acepta la ruta de un .txt (--ayuda).");
         }
         Path ruta = Path.of(args.length > 0 ? args[0] : "ejemplos/muestra.txt");
         if (Files.isDirectory(ruta) || ruta.toString().toLowerCase(Locale.ROOT).endsWith(".epub")) {
-            System.err.println("El port a Java lee un .txt a la vez: para un EPUB o una carpeta de libros usa php bin/chat.php.");
-            System.exit(1);
+            fallar("El port a Java lee un .txt a la vez: para un EPUB o una carpeta de libros usa php bin/chat.php.");
         }
         if (!Files.isRegularFile(ruta)) {
-            System.err.println("No encuentro el libro: " + ruta);
-            System.exit(1);
+            fallar("No encuentro el libro: " + ruta);
         }
         Libro libro = Libro.desdeArchivo(ruta);
         if (libro.pasajes().isEmpty()) {
-            System.err.println("El archivo no tiene texto que leer: " + ruta);
-            System.exit(1);
+            fallar("El archivo no tiene texto que leer: " + ruta);
         }
         // Los sinónimos del idioma del libro (datos/sinonimos/<código>.tsv) y los del libro (<libro>.sinonimos.tsv).
         Sinonimos sinonimos = Sinonimos.paraLibro(libro, ruta);
         Conversador conversador = new Conversador(libro, sinonimos);
 
-        System.out.println("«" + libro.titulo() + "», " + libro.autor() + " — " + libro.pasajes().size() + " pasajes (" + libro.idioma() + ").");
+        System.out.println("«" + libro.titulo() + "», " + libro.autor() + " — " + libro.pasajes().size()
+                + " pasajes (" + libro.idioma() + ").");
         System.out.println("Escribe tu pregunta (o «salir»).");
 
         BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));

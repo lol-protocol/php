@@ -12,7 +12,7 @@ Apoyo de marketing para el etiquetador POS **Contrastocolor** (el proyecto de et
 | Canal | El sitio de Contrastocolor y el correo. Sin redes sociales ni impreso por ahora |
 | Tono | Cercano y lúdico, con los límites de abajo |
 | Idiomas | Los 30 de `Listado-colores/`, con **códigos de 3 letras** (ISO 639-3), como alcance a largo plazo. Hoy solo se publica lo que una persona que habla el idioma haya revisado, y eso es `spa` |
-| Etiquetas | Manuales, revisadas por una persona que hable el idioma |
+| Etiquetas | Manuales, revisadas por una persona que hable el idioma o, mientras no haya revisión manual, por el [revisor automático](REVISIONES.md) (texto reconstruido y acuerdo con un segundo etiquetador) |
 | Script | PHP sin dependencias |
 | Marca | «Contrastocolor» directamente, sin marcador |
 | Piloto | **1 idioma (`spa`) × 6 citas = 6 fichas**, revisadas por la persona. No habrá revisores nativos de otros idiomas por ahora; los demás idiomas quedan como borrador interno hasta que los haya |
@@ -39,7 +39,7 @@ Apoyo de marketing para el etiquetador POS **Contrastocolor** (el proyecto de et
 | [`prototipo/index.html`](prototipo/index.html) | La paleta en una sola página, sin servidor: leyenda, frases de prueba, tema claro y oscuro, simulación de daltonismo y marcas. Generado: no se edita a mano. |
 | [`salida/`](salida/) | Las piezas de cita coloreada: `citas-pos.css` (la hoja del sitio) y, por cada frase, un fragmento para el **correo** (`*.correo.html`, estilos en línea, fondo propio, sin imágenes), otro para el **sitio** (`*.sitio.html`, con las clases de la hoja) y otro del juego **«Adivina la categoría»** (`*.juego.html`, que además necesita `citas-pos-juego.css` y `citas-pos-juego.js`). `demo-juego.html` es una página autónoma para probar el juego. Hoy solo hay las de `ejemplos/`, que son frases de prueba y **no son citas**; las de `citas/` aparecerán cuando una cita esté verificada y revisada. Generado: no se edita a mano. |
 | [`juego/`](juego/) | `juego.css` y `juego.js`: las fuentes, escritas a mano, de «Adivina la categoría». `render.php` las copia a `salida/` (CSS sin dependencias, JavaScript sin dependencias). |
-| [`bin/`](bin/) | `comprobar-paleta.php`, `prototipo.php`, `render.php`, `comprobar-citas.php` y `comprobar-revisiones.php`, y `lib/` con lo que comparten: `comun.php` (JSON, fechas, dominios, registro de revisiones) y `paleta.php` (categorías UPOS, daltonismo, CSS de colores y marcas, piezas de una frase). PHP sin dependencias. |
+| [`bin/`](bin/) | `comprobar-paleta.php`, `prototipo.php`, `render.php`, `comprobar-citas.php`, `comprobar-revisiones.php`, `revisar-auto.php` (el [revisor automático](REVISIONES.md)) y `bajar-fuente.php` (baja el texto de una fuente con reintentos y deja su SHA-256), y `lib/` con lo que comparten: `comun.php` (JSON, fechas, dominios, registro de revisiones), `fuentes.php` (reintentos, bloqueos anti-bots y comparación de extractos) y `paleta.php` (categorías UPOS, daltonismo, CSS de colores y marcas, piezas de una frase). PHP sin dependencias. |
 
 ## Idea central
 
@@ -101,6 +101,7 @@ php citas-pos/bin/prototipo.php --comprobar   # prototipo/index.html al día con
 php citas-pos/bin/render.php --comprobar      # salida/ al día (sin --comprobar, la regenera). Una cita solo sale si está verificada y revisada
 php citas-pos/bin/comprobar-citas.php         # datos/citas.json: fichas completas y ninguna verificada sin texto, edición y dos fuentes
 php citas-pos/bin/comprobar-revisiones.php    # revisiones.csv válido
+php citas-pos/bin/revisar-auto.php              # qué pondría el revisor automático (--escribir lo escribe, --comprobar sale con 1 si hay algo por poner)
 ```
 
 El workflow [`pruebas-citas-pos.yml`](../.github/workflows/pruebas-citas-pos.yml) corre las pruebas y los cinco comprobadores, con filtro de rutas, en cada PR que toque esta carpeta.

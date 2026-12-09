@@ -65,7 +65,11 @@ final class GrupoRepository extends Repository
      */
     public function dispersion(int $id): array
     {
-        return $this->db->fetchAll(
+        return array_map(static fn(array $fila): array => [
+            'lugar_ruta' => (string)$fila['lugar_ruta'],
+            'lugar_nombre' => (string)$fila['lugar_nombre'],
+            'total' => (int)$fila['total'],
+        ], $this->db->fetchAll(
             "SELECT s.lugar_ruta, l.nombre AS lugar_nombre, COUNT(DISTINCT p.id) AS total
                FROM {$this->privacidad->personas()} p
                JOIN suceso_participantes sp ON sp.persona_id = p.id AND sp.rol = '" . Privacidad::ROL_PRINCIPAL . "'
@@ -75,7 +79,7 @@ final class GrupoRepository extends Repository
               GROUP BY s.lugar_ruta, l.nombre
               ORDER BY total DESC, s.lugar_ruta",
             [$id, $id]
-        );
+        ));
     }
 
     /** @return list<array> */

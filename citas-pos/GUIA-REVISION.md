@@ -2,7 +2,7 @@
 
 Para quien revisa las citas en `spa`: hoy, la persona que encarga el trabajo. Dice qué se revisa, cómo se decide cada etiqueta gramatical y cómo dejar la revisión en [`revisiones.csv`](revisiones.csv) (el formato y las reglas del registro están en [`REVISIONES.md`](REVISIONES.md)).
 
-**Por qué importa:** [`bin/render.php`](bin/render.php) solo genera la pieza de una cita si su texto **y** sus etiquetas tienen una revisión `correcto` o `corregido` tuya. Tu revisión es la puerta de la publicación.
+**Por qué importa:** [`bin/render.php`](bin/render.php) solo genera la pieza de una cita si su texto **y** sus etiquetas tienen una revisión `correcto` o `corregido` tuya. Tu revisión es la puerta de la publicación (el [revisor automático](REVISIONES.md) puede dar la suya mientras no haya revisión manual, pero nunca levanta un «corregir» o un «dudoso» tuyo).
 
 **Estado hoy:** ninguna cita tiene texto todavía (la verificación está bloqueada; ver `PLAN.md`), así que lo único revisable son las **etiquetas de las dos frases de prueba en español**, `spa-1` y `spa-2`. Sirven para practicar el criterio antes de que lleguen las citas.
 

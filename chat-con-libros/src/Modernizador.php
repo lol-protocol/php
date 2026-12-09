@@ -55,9 +55,7 @@ final class Modernizador
     /** La tabla de un libro o de una colección si existe junto a él; null si no. */
     public static function paraRuta(string $ruta): ?self
     {
-        $tabla = is_dir($ruta)
-            ? rtrim($ruta, '/') . '/modernizar.json'
-            : (string) preg_replace('/\.(txt|epub)$/i', '', $ruta) . '.modernizar.json';
+        $tabla = Biblioteca::junto($ruta, 'modernizar.json');
         return is_file($tabla) ? new self($tabla) : null;
     }
 

@@ -92,6 +92,9 @@ final class Cli
                     return self::uso($errores, '--lista necesita un archivo: --lista=libros.csv');
                 }
                 $listas[] = $lista;
+            } elseif (in_array($argumento, ['--salida', '--lista', '--extra', '--interruptores'], true)) {
+                // Sin el «=» no es una opción desconocida: es una que existe y se escribió sin su valor.
+                return self::uso($errores, "$argumento necesita su valor pegado con «=»: $argumento=…");
             } elseif (str_starts_with($argumento, '-')) {
                 return self::uso($errores, "Opción desconocida: $argumento");
             } else {
@@ -132,6 +135,12 @@ final class Cli
 
             return 1;
         }
+    }
+
+    /** @param array<string, mixed> $datos */
+    private static function json(array $datos): string
+    {
+        return json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n";
     }
 
     /** @param callable(string): void $errores */
@@ -205,10 +214,8 @@ final class Cli
         }
 
         if ($opciones['indice']) {
-            if (!is_dir($carpeta) && !mkdir($carpeta, 0777, true) && !is_dir($carpeta)) {
-                throw new \RuntimeException("No se pudo crear $carpeta.");
-            }
-            file_put_contents("$carpeta/indice.svg", Indice::svg(array_map(static fn (array $par): Libro => $par[0], array_values($libros))));
+            Generador::crearCarpeta($carpeta);
+            Generador::guardar("$carpeta/indice.svg", Indice::svg(array_map(static fn (array $par): Libro => $par[0], array_values($libros))));
         }
 
         $manifiesto = [
@@ -217,10 +224,10 @@ final class Cli
             'segundos' => round(microtime(true) - $inicio, 2),
         ];
         if ($opciones['manifiesto']) {
-            file_put_contents("$carpeta/manifiesto.json", json_encode($manifiesto, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
+            Generador::guardar("$carpeta/manifiesto.json", self::json($manifiesto));
         }
         if ($opciones['json']) {
-            $salida(json_encode($manifiesto, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
+            $salida(self::json($manifiesto));
         } elseif (count($entradas) > 1 || $opciones['incremental']) {
             $salida(sprintf("%d libros (%d escritos, %d sin cambios), %d avisos, %s MB, %s s\n", count($entradas), $escritos, count($entradas) - $escritos, $manifiesto['avisos'], number_format($bytes / 1048576, 1, ',', ''), number_format($manifiesto['segundos'], 1, ',', '')));
         }

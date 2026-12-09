@@ -10,13 +10,19 @@ final class Isbn
     /** Si el texto es un ISBN con el dígito de control bien. Admite guiones y espacios, y un `ISBN` delante. */
     public static function valido(string $texto): bool
     {
-        $limpio = strtoupper((string) preg_replace('/^\s*ISBN(?:-1[03])?:?\s*|[\s-]/i', '', $texto));
+        $limpio = self::limpiar($texto);
 
         return match (strlen($limpio)) {
             13 => preg_match('/^97[89]\d{10}$/', $limpio) === 1 && self::control13($limpio),
             10 => preg_match('/^\d{9}[\dX]$/', $limpio) === 1 && self::control10($limpio),
             default => false,
         };
+    }
+
+    /** Los caracteres del ISBN, en mayúsculas y sin guiones, espacios ni el `ISBN` de delante. */
+    public static function limpiar(string $texto): string
+    {
+        return strtoupper((string) preg_replace('/^\s*ISBN(?:-1[03])?:?\s*|[\s-]/i', '', $texto));
     }
 
     private static function control13(string $isbn): bool

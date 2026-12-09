@@ -24,6 +24,7 @@ use ChatLibros\Conversador;
 use ChatLibros\Idioma;
 use ChatLibros\Indice;
 use ChatLibros\Libro;
+use ChatLibros\Lineas;
 use ChatLibros\Normaliza;
 use ChatLibros\Sinonimos;
 
@@ -32,10 +33,13 @@ $raiz = __DIR__ . '/..';
 /** @return list<string> las líneas de un archivo de pruebas, sin las vacías ni los comentarios */
 function lineas(string $ruta): array
 {
-    return array_values(array_filter(
-        file($ruta, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [],
-        static fn (string $l): bool => $l !== '' && $l[0] !== '#',
-    ));
+    return Lineas::delArchivo($ruta);
+}
+
+/** @param list<string> $filas el encabezado y las filas de un archivo de vectores */
+function tsv(array $filas): string
+{
+    return implode("\n", $filas) . "\n";
 }
 
 function vectoresEspanol(string $raiz): string
@@ -53,17 +57,16 @@ function vectoresEspanol(string $raiz): string
         $mejor = $indice->buscar($sinonimos->expandir(Normaliza::terminos($consulta)), 1)[0];
         $salida[] = sprintf("%s\t%d\t%.6f", $consulta, $mejor['pasaje'], $mejor['puntaje']);
     }
-    return implode("\n", $salida) . "\n";
+    return tsv($salida);
 }
 
 function vectoresIdiomas(string $raiz): string
 {
     $salida = ["# código\tfrase\ttérminos (separados por un espacio)"];
-    foreach (lineas("$raiz/pruebas/frases-idiomas.tsv") as $linea) {
-        [$codigo, $frase] = explode("\t", $linea, 2);
+    foreach (Lineas::filasDelArchivo("$raiz/pruebas/frases-idiomas.tsv", 2) as [$codigo, $frase]) {
         $salida[] = "$codigo\t$frase\t" . implode(' ', Idioma::cargar($codigo)->terminos($frase));
     }
-    return implode("\n", $salida) . "\n";
+    return tsv($salida);
 }
 
 function vectoresLibros(string $raiz): string
@@ -78,8 +81,7 @@ function vectoresLibros(string $raiz): string
         $l = $libros[$ruta];
         $salida[] = "@libro\t$ruta\t{$l->idioma}\t{$l->titulo}\t{$l->autor}\t" . count($l->pasajes);
     }
-    foreach (lineas("$raiz/pruebas/evaluacion-idiomas.tsv") as $linea) {
-        [$ruta, $pregunta] = explode("\t", $linea);
+    foreach (Lineas::filasDelArchivo("$raiz/pruebas/evaluacion-idiomas.tsv") as [$ruta, $pregunta]) {
         $libro = $libros[$ruta];
         $idioma = Idioma::cargar($libro->idioma);
         $indice = new Indice(array_map(static fn (array $p): array => $idioma->terminos($p['texto']), $libro->pasajes));
@@ -87,21 +89,20 @@ function vectoresLibros(string $raiz): string
         $mejor = $indice->buscar($sinonimos->expandir($idioma->terminos($pregunta)), 1)[0];
         $salida[] = sprintf("pregunta\t%s\t%s\t%d\t%.6f", $ruta, $pregunta, $mejor['pasaje'], $mejor['puntaje']);
     }
-    return implode("\n", $salida) . "\n";
+    return tsv($salida);
 }
 
 function vectoresCruzados(string $raiz): string
 {
     $salida = ["# libro\tpregunta\ttérminos con que se busca (separados por un espacio)\tpasaje_primero (-1 si ninguno pasa el umbral)\tpuntaje"];
-    foreach (lineas("$raiz/pruebas/evaluacion-cruzada.tsv") as $linea) {
-        [, $ruta, $pregunta] = explode("\t", $linea);
-        $libro = Libro::desdeArchivo("$raiz/$ruta");
-        $conversador = new Conversador($libro, Biblioteca::sinonimosDeRuta($raiz, "$raiz/$ruta", $libro));
+    foreach (Lineas::filasDelArchivo("$raiz/pruebas/evaluacion-cruzada.tsv") as [, $ruta, $pregunta]) {
+        $conversador = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+        $libro = $conversador->libro();
         $primero = $conversador->pasajesPara($pregunta, 1)[0] ?? null;
         $indice = $primero === null ? -1 : (int) array_search($primero['texto'], array_column($libro->pasajes, 'texto'), true);
         $salida[] = sprintf("%s\t%s\t%s\t%d\t%.6f", $ruta, $pregunta, implode(' ', $conversador->terminosParaBuscar($pregunta)), $indice, $primero['puntaje'] ?? 0.0);
     }
-    return implode("\n", $salida) . "\n";
+    return tsv($salida);
 }
 
 $archivos = [

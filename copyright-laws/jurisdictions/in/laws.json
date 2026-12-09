@@ -19,10 +19,16 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
-    "sources": {},
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-05",
+    "sources": {
+      "term_of_protection": {
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1367/1/a195714.pdf",
+        "confidence": "medium",
+        "checked": "2026-12-05"
+      }
+    },
     "changes": [
       {
         "date": "2026-10-08",
