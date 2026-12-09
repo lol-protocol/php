@@ -14,7 +14,7 @@ Cada punto dice **qué hace hoy el código**, **qué hay que decidir** y **cómo
 | `clientes` | nombre, email, ciudad, país, idioma, género, rango de edad (no la fecha de nacimiento: migración `021`) | hasta que alguien lo anonimiza |
 | `usuarios_funnel` | nombre, email, ciudad, país, idioma, género, rango de edad, canal y fechas de cada etapa | hasta que se anonimiza al cliente enlazado; los que no se convirtieron, para siempre |
 | `boletas`, `pagos`, `notas_credito` | montos, fechas, concepto y motivo (texto libre), ligados a un cliente | para siempre: son los libros de cobros |
-| `auditoria` | quién hizo qué y cuándo; la entrada del alta de un cliente llevaba su nombre y email (se reescribe al anonimizar) | para siempre |
+| `auditoria` | quién hizo qué y cuándo; la entrada del alta de un cliente lleva su nombre y email, y las de sus boletas, pagos y devoluciones su nombre (todas se reescriben al anonimizar, migración `024`) | para siempre |
 | `datos_anonimizados*` | los datos originales de quien se anonimizó, **durante el plazo para deshacer** | 7 días, y luego los borra `bin/purgar_anonimizados.php` |
 | respaldos (`bin/respaldar.php`) | **todo lo de arriba**, tal como estaba el día del respaldo | `--dias` (14 por defecto), y las copias que se hagan a mano |
 

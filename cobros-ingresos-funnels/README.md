@@ -500,7 +500,10 @@ cambia:
 **Anonimizar un cliente** (migración `022`). En la ficha del cliente, «Anonimizar cliente» pide escribir su
 email para confirmar y borra su **nombre, email y ciudad** (quedan «Cliente anonimizado #id», un email
 `anonimizado-id@anonimizado.invalid` que sigue siendo único, y «(anonimizada)»). Con él se anonimiza su usuario
-del funnel (nombre y email) y se reescribe, sin esos datos, la entrada de auditoría de su alta. **Quedan** su país,
+del funnel (nombre y email) y se reescribe, sin esos datos, la auditoría del alta del cliente y la de lo que se le cargó (migración `024`: «Boleta #5 para …»,
+«Pago #7 de …» y las devoluciones de sus notas llevaban su nombre). Esas entradas se buscan por lo que es **suyo** (el cliente de cada
+boleta, pago o nota), no por el nombre en todo el texto: dos clientes pueden llamarse igual. Las anonimizaciones hechas antes de la `024` no
+se corrigen solas: hay que deshacerlas (si no venció el plazo) y volver a anonimizar. **Quedan** su país,
 idioma, género, rango de edad y todas sus boletas, pagos y notas: las cifras, la cartera y la segmentación no
 cambian (salvo el top de ciudades, donde pasa a una ciudad «(anonimizada)»). Un cliente anonimizado no recibe boletas
 ni pagos nuevos (trigger `exigir_cliente_no_anonimizado`), no sale en los desplegables, y sus boletas se pueden
@@ -816,7 +819,8 @@ database/
                         mayoría de edad de Puerto Rico, 018 = el historial de las
                         tasas de cambio, 019 = montos con tres decimales, 020 = la tasa de
                         la fecha de cada fila nueva, 021 = solo el rango de edad, 022 = anonimizar
-                        clientes, 023 = la fecha del rango de edad)
+                        clientes, 023 = la fecha del rango de edad, 024 = la auditoría de lo cargado a un cliente
+                        anonimizado)
 bin/                    los comandos, todos con `php bin/<comando>.php`:
   migrar.php             aplica las migraciones pendientes (en cada despliegue)
   respaldar.php          respalda la base con pg_dump y borra los viejos (cron, una vez
