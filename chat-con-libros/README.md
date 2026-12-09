@@ -344,6 +344,11 @@ CHAT_LIBRO_LARGO=mis-libros/libro.txt CHAT_LIBRO_LARGO_PREGUNTAS=mis-libros/preg
 Pasa si el primer resultado cae en el capítulo correcto en el 70 % o más. Los números de referencia
 con el *Quijote* (126 capítulos, 53 preguntas) están en `_Garbage/quijote/README.md`.
 
+Para medir varios libros a la vez, con la respuesta correcta sacada de unas palabras clave y no de capítulos
+escritos a mano, usa `bin/medir.php` (`php bin/medir.php libro.txt preguntas.tsv […] [--modo=parrafos|largo]`). Las
+preguntas de ocho libros reales de Project Gutenberg, en ocho idiomas, están en `pruebas/real/`, y sus resultados y
+lo que se aprendió, en [`docs/medicion.md`](docs/medicion.md).
+
 ## Cómo funciona
 
 1. **Idioma** (`src/Libro.php`, `src/Idioma.php`): el libro dice su idioma o se detecta (ver

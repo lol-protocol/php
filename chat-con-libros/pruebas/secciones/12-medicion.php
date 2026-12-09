@@ -1,0 +1,31 @@
+<?php
+declare(strict_types=1);
+
+/*
+ * Parte de pruebas/ejecutar.php: bin/medir.php (la medición con libros reales) y los capítulos con ordinal en alemán.
+ * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
+ */
+
+use ChatLibros\Gutenberg;
+use ChatLibros\Libro;
+
+echo "Medición con libros reales (bin/medir.php) y capítulos con ordinal en alemán\n";
+$carpetaMedir = carpeta_temporal('medir');
+crear_arbol($carpetaMedir, [
+    'medir.txt' => "Title: Prueba\nLanguage: en\n\n# Chapter 1\n\nThe lighthouse keeper polished the great lamp every evening.\n\n# Chapter 2\n\nA baker sold warm bread near the harbour every morning.\n\n# Chapter 3\n\nThe sailor repaired the torn sail before the storm arrived.\n\n# Chapter 4\n\nThe night was quiet and the sea was calm.\n",
+    'medir.tsv' => "# una por línea\nWho polished the lamp?\tlamp\nWho sold bread?\tbaker|bread\nPregunta sin clave en el libro\tzzzz\nWhat is everywhere?\tthe\n",
+]);
+$medir = static fn (string $argumentos): string => (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/medir.php") . " $argumentos 2>&1; echo codigo=\$?");
+$medida = $medir(escapeshellarg("$carpetaMedir/medir.txt") . ' ' . escapeshellarg("$carpetaMedir/medir.tsv"));
+comprobar('medir.php cuenta las válidas y acierta las del libro de prueba', str_contains($medida, 'En total, 2 preguntas válidas: capítulo 1° 2 (100 %)') && str_contains($medida, 'codigo=0'), $medida);
+comprobar('medir.php descarta la pregunta cuya clave no está en el libro y la que no distingue capítulo',
+    str_contains($medida, 'descartada (medir): 0 capítulos con la clave') && str_contains($medida, 'descartada (medir): 4 capítulos con la clave'), $medida);
+comprobar('medir.php sin pares de archivos explica el uso y sale con 2', str_contains($medir(''), 'codigo=2') && str_contains($medir(escapeshellarg("$carpetaMedir/medir.txt")), 'codigo=2'));
+comprobar('medir.php --modo=parrafos y --modo=largo miden lo mismo con otros ajustes',
+    str_contains($medir(escapeshellarg("$carpetaMedir/medir.txt") . ' ' . escapeshellarg("$carpetaMedir/medir.tsv") . ' --modo=parrafos'), 'párrafos')
+    && str_contains($medir(escapeshellarg("$carpetaMedir/medir.txt") . ' ' . escapeshellarg("$carpetaMedir/medir.tsv") . ' --modo=largo'), 'largo'));
+
+$aleman = Libro::desdeTexto("Title: Eins\nLanguage: de\n\n# Erstes Kapitel\n\nEs war einmal ein Müller.\n\n# Zweites Kapitel\n\nEr hatte eine Tochter.\n\n# Drittes Kapitel\n\nSie ging fort.\n");
+comprobar('un libro en alemán con «Erstes Kapitel» tiene sus tres capítulos', count(array_unique(array_column($aleman->pasajes, 'capitulo'))) === 3);
+$alemanGutenberg = Gutenberg::convertir("Title: Zwei\nLanguage: German\n\n*** START OF THE PROJECT GUTENBERG EBOOK ZWEI ***\n\nErstes Kapitel\n\nEs war einmal ein Müller.\n\nZweites Kapitel\n\nEr hatte eine Tochter.\n\n*** END OF THE PROJECT GUTENBERG EBOOK ZWEI ***\n");
+comprobar('Gutenberg en alemán detecta «Erstes Kapitel» y «Zweites Kapitel»', $alemanGutenberg['capitulos'] === 2, (string) $alemanGutenberg['capitulos']);

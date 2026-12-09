@@ -16,6 +16,7 @@ codigo	de
 nombre	Deutsch
 escritura	latina
 raiz-minima	3
+capitulo-regex	^\p{Lu}\p{Ll}+ Kapitel$
 sufijos	ungen|ung|heiten|heit|keiten|keit|lich|isch|ern|em|en|er|es|e|s|n
 vacias	aber|alle|allem|allen|aller|als|also|am|an|auch|auf|aus|bei|bin|bis|da|dann|das|dass|dem|den|der|des|die|dies|diese|diesem|diesen|dieser|doch|du|durch|ein|eine|einem|einen|einer|er|es|fur|hat|hatte|hatten|ich|ihm|ihn|ihr|ihre|im|in|ist|ja|kann|man|mit|nach|nicht|noch|nur|oder|ohne|sein|seine|sich|sie|sind|so|uber|um|und|uns|unter|von|vor|war|waren|was|weil|wenn|wer|wie|wir|wo|wurde|wurden|zu|zum|zur|sagte|seit|niemand|mehr|schon|sehr|immer|wieder|jetzt|hier|dort|jede|jeden|jedem|jeder|jedes|kein|keine|keinen|viel|viele|etwas|dieses|damit|darin|dabei|daher|dazu|ihrem|ihren|ihrer|seinem|seinen|seiner|meine|dein|deine|nichts|jahren
 etiqueta.titulo	titel
