@@ -6,7 +6,7 @@
 --
 -- No guarda categorías de la persona (religión, origen, pertenencia a un grupo): motivo y razón son listas cerradas.
 -- Sin REFERENCES personas: como pedidos_retiro, que tampoco la lleva, para que borrar o fusionar una persona no
--- falle por una exclusión (ver la nota de la fusión en INTEGRACION.md).
+-- falle por una exclusión. Bloquear la fusión de una excluida falta: está en personas-especiales/docs/INTEGRACION.md.
 CREATE TABLE exclusion (
     id TEXT PRIMARY KEY CHECK (length(trim(id)) BETWEEN 1 AND 64),
     persona_id BIGINT NOT NULL CHECK (persona_id > 0),
