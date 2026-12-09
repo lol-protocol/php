@@ -6,7 +6,7 @@ Registradas también en docs/00-inconsistencias.md.
 
 1. **Destinatarios del carril de notificaciones** (18-nov-2026): titular del árbol y persona afectada si tiene cuenta. Ambos pueden apagar los avisos (decisión 19).
 2. **Cron** (18-nov-2026): en el VPS del host.
-3. **Lenguaje** (18-nov-2026): PHP, igual que el resto del repo. Framework y base de datos: decisiones 21 y 22.
+3. **Lenguaje** (18-nov-2026): PHP, igual que el resto del repo (versión: decisión 38). Framework y base de datos: decisiones 21 y 22.
 4. **Doble confirmación en el alta** (18-nov-2026): sí.
 5. **Umbrales de perfil** (18-nov-2026): se implementan con los valores de docs/01 como supuesto, y se calibran con datos de uso.
 6. **Campos sensibles** (18-nov-2026, ampliada el 20-nov-2026): la lista se amplía con salud, origen étnico o racial, creencias o religión, vida sexual u orientación, y opiniones políticas. Falta validarla.
@@ -40,16 +40,20 @@ Registradas también en docs/00-inconsistencias.md.
 34. **Plazo de `preferencias_aviso`** (3-dic-2026): mientras exista la cuenta.
 35. **Enlace caducado** (3-dic-2026): lleva a una página donde se pide uno nuevo con el correo; la respuesta es la misma exista o no el correo.
 36. **Token de los enlaces** (3-dic-2026): aleatorio de 32 bytes; la base guarda su hash y su caducidad (`tokens_enlace`, propuesta).
+37. **Caso del abuelo** (9-dic-2026): dentro del alcance. Aviso neutro a familiares con cuenta en el árbol del titular, automático desde que el titular lo activa, y cada familiar puede apagarlo. El evento suma `familiares`; `sensitive_event_familiar` y `preferencias_aviso.avisar_familia` son propuestas.
+38. **Versión de PHP** (9-dic-2026): 8.3, igual que `cobros-ingresos-funnels/`.
+39. **Resumen para Conce** (9-dic-2026): se versiona como docs/07; no es fuente de verdad.
+40. **Requisito para empezar a implementar** (9-dic-2026): Conce valida el contrato y la lista sensible, y `docs/06` se coteja con el texto oficial. El resto no bloquea el inicio.
 
 ## Decisiones pendientes
 
 Necesarias antes de implementar.
 
-1. **El abuelo que avisa a familiares:** diferido; se decide al implementar el carril. Propuesta: fuera del alcance del plugin.
+1. **Base legal del aviso a familiares** (decisión 37): falta decidirla con el texto oficial (docs/06, pregunta 12).
 2. **Contrato del carril de notificaciones:** propuesta de firmas en docs/02, pendiente de validación con Conce (decisión 11). Incluye `clasificacion` en el evento (decisión 9).
 3. **Lista de campos sensibles:** la valida Conce junto con el contrato (decisión 10).
 4. **Ley 21.719 aplicada al newsletter:** revisada en docs/06 (21-nov-2026, actualizada el 25-nov-2026). Falta cotejarla con el texto oficial.
-5. **Versión mínima de PHP:** se fija al implementar. No bloquea los documentos.
+5. **PHP 8.3 en los VPS:** confirmar que los VPS de Conce y POS lo tengan (decisión 38).
 6. **Encargado del correo** (25-nov-2026): falta el nombre del proveedor y el país de sus servidores (docs/06, sección 3, punto 5).
 7. **País del VPS del host** (26-nov-2026): el cron y el PostgreSQL del plugin corren allí; falta saber en qué país está (docs/06, sección 3, punto 5).
 
@@ -75,7 +79,7 @@ Marcados como **[SUPUESTO]** en los documentos:
 - Reintentos de correo y de avisos sensibles: máximo 3.
 - Envío POS el día 15 a las 09:00 hora de Santiago, sin fecha firme para el primer envío.
 - Casos típicos de los diagramas Gantt (docs/gantt/), ilustrativos.
-- Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas. También lo es la tabla `tokens_enlace` y su plazo (docs/02, docs/01 §10).
+- Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas. También lo son la tabla `tokens_enlace` y su plazo (docs/02, docs/01 §10), y `familiares`, `sensitive_event_familiar` y `avisar_familia` (decisión 37).
 
 ## Estado de madurez
 
