@@ -65,6 +65,9 @@ Configurar nginx como en «Despliegue en producción» del README, con autentica
 php bin/comprobar_acceso.php https://tu-dominio.com
 ```
 
+En el `php.ini` de PHP-FPM, poner `expose_php = Off`: así las respuestas no llevan la cabecera `X-Powered-By: PHP/8.x`, que le dice a cualquiera qué versión
+corre. La app ya manda el resto de las cabeceras de seguridad (CSP estricta, `X-Frame-Options: DENY`, `nosniff`).
+
 Comprobar: termina con `0` y dice `PROTEGIDO`. Con `1` y `ABIERTO` hay que corregir el servidor **antes de seguir**. Con `2` no pudo afirmar nada
 (una redirección, un 404, un 500): probar con la dirección a la que redirige. Repetirlo después de cada cambio en la configuración del servidor web.
 
@@ -91,16 +94,10 @@ se restauró no se sabe si sirve. Y copiarlo a **otra máquina o disco**: un res
 
 ### 8. Los crons
 
-Cuatro líneas, con la ruta del proyecto y la carpeta de respaldos ajustadas, en `crontab -e` (o en `/etc/cron.d/`, que además lleva el usuario
-antes del comando). Poner `MAILTO` para que lleguen los errores:
-
-```
-MAILTO=quien-mire-el-correo@ejemplo.com
-15 6 * * *  cd /ruta/al/proyecto && php bin/actualizar_tasas.php >/dev/null
-30 3 * * *  cd /ruta/al/proyecto && php bin/respaldar.php --carpeta=/var/backups/cobros >/dev/null
-17 3 * * *  cd /ruta/al/proyecto && php bin/purgar_anonimizados.php >/dev/null
-17 7 * * *  cd /ruta/al/proyecto && { out=$(php bin/estado.php --carpeta=/var/backups/cobros) || echo "$out"; }
-```
+Las cuatro líneas están juntas en [`deploy/cobros.cron`](../deploy/cobros.cron), con una prueba que comprueba que cada comando existe, que no se pisan las
+horas y que el respaldo y la alarma miran la misma carpeta. Copiarlo, **cambiar la ruta del proyecto, la carpeta de respaldos y el correo** (están
+marcados arriba del archivo) e instalarlo con `crontab -e` (o en `/etc/cron.d/`, que además lleva el usuario antes del comando). Las variables `DB_*`
+tienen que estar disponibles para el cron, igual que para PHP-FPM.
 
 Las tres primeras callan salvo que fallen; la cuarta es la alarma que avisa si alguna de las otras dejó de correr, y por eso no usa `>/dev/null`
 (imprime solo si termina con `1`). Explicación de cada una en el README.
@@ -117,6 +114,9 @@ Termina con `0` y sin filas `ATENCIÓN`. Después abrir el panel en el navegador
 
 ## Después
 
+- **Las decisiones sobre datos personales** (qué se guarda, la edad de mayoría de cada país, cuánto conservar los respaldos, quién ve el panel) están en
+  [`DECISIONES-DE-DATOS-PERSONALES.md`](DECISIONES-DE-DATOS-PERSONALES.md). Hay siete países que quedaron en 18 con dudas: conviene decidirlos antes de
+  atender clientes de ahí.
 - **Depurar los respaldos anteriores a la `021` y la `022`** si la idea es dejar de guardar las fechas de nacimiento y los datos de los clientes
   anonimizados: los respaldos viejos todavía los tienen. Con la retención de `--dias` (14 por defecto) se borran solos; las copias que hayas hecho
   a mano o en otra máquina, no.
