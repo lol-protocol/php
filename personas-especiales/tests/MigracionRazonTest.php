@@ -33,12 +33,21 @@ final class MigracionRazonTest extends TestCase
         (new Migrador($this->pdo, $this->carpeta))->aplicar();
     }
 
+    /** Aplica la 003 sobre la base anterior, y solo ella: las posteriores no existen en la carpeta de esta prueba. */
+    /** @return list<string> */
+    private function aplicarLaTercera(): array
+    {
+        copy(__DIR__ . '/../database/migraciones/003_razon_del_rechazo.sql', $this->carpeta . '/003_razon_del_rechazo.sql');
+
+        return (new Migrador($this->pdo, $this->carpeta))->aplicar();
+    }
+
     private function insertarComoAntes(string $id, string $estado, ?string $prueba): void
     {
         $this->pdo->prepare(
             "INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, estado, creada_en, cambiada_en)
              VALUES (:id, :persona, 'persona', 'otro', :prueba, :estado, now(), now())"
-        )->execute(['id' => $id, 'persona' => 'p-' . $id, 'prueba' => $prueba, 'estado' => $estado]);
+        )->execute(['id' => $id, 'persona' => $id, 'prueba' => $prueba, 'estado' => $estado]);
     }
 
     public function testLaRazonDeLosRechazosYaGuardadosPasaASuColumna(): void
@@ -48,7 +57,7 @@ final class MigracionRazonTest extends TestCase
         $this->insertarComoAntes('c', 'rechazada', 'La prueba no corresponde.');
         $this->insertarComoAntes('d', 'revocada', 'Acta de defunción.');
 
-        $aplicadas = (new Migrador($this->pdo, __DIR__ . '/../database/migraciones'))->aplicar();
+        $aplicadas = $this->aplicarLaTercera();
 
         self::assertSame(['003_razon_del_rechazo.sql'], $aplicadas, 'Solo aplica la nueva: las dos primeras no cambiaron.');
         $filas = $this->pdo->query('SELECT id, prueba, razon FROM exclusion ORDER BY id')?->fetchAll(PDO::FETCH_ASSOC);
@@ -66,7 +75,7 @@ final class MigracionRazonTest extends TestCase
         $this->insertarComoAntes('x', 'pendiente', 'una prueba que no debería estar');
 
         try {
-            (new Migrador($this->pdo, __DIR__ . '/../database/migraciones'))->aplicar();
+            $this->aplicarLaTercera();
             self::fail('Debía fallar.');
         } catch (PDOException $e) {
             self::assertStringContainsString('exclusion_estado_coherente', $e->getMessage());

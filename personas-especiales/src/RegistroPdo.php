@@ -33,7 +33,7 @@ final class RegistroPdo implements RegistroExclusiones
         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     }
 
-    public function activasDe(string $personaId): array
+    public function activasDe(int $personaId): array
     {
         return array_map($this->hidratar(...), Fila::todas(
             $this->pdo,
@@ -54,7 +54,7 @@ final class RegistroPdo implements RegistroExclusiones
                 $lote,
             );
             foreach ($filas as $fila) {
-                $excluidas[] = Fila::texto($fila, 'persona_id');
+                $excluidas[] = Fila::entero($fila, 'persona_id');
             }
         }
 
@@ -109,7 +109,7 @@ final class RegistroPdo implements RegistroExclusiones
     /**
      * La solicitud como la guarda la tabla: columna => valor.
      *
-     * @return array<string, string|null>
+     * @return array<string, string|int|null>
      */
     private static function valores(Exclusion $exclusion): array
     {
@@ -119,7 +119,7 @@ final class RegistroPdo implements RegistroExclusiones
             'solicitante' => $exclusion->solicitante()->value,
             'motivo' => $exclusion->motivo()->value,
             'prueba' => $exclusion->prueba(),
-            'razon' => $exclusion->razon(),
+            'razon' => $exclusion->razon()?->value,
             'estado' => $exclusion->estado()->value,
             'creada_en' => $exclusion->creadaEn()->format(DATE_ATOM),
             'cambiada_en' => $exclusion->cambiadaEn()->format(DATE_ATOM),
@@ -131,7 +131,7 @@ final class RegistroPdo implements RegistroExclusiones
     {
         return Exclusion::desde(
             Fila::texto($fila, 'id'),
-            Fila::texto($fila, 'persona_id'),
+            Fila::entero($fila, 'persona_id'),
             Fila::texto($fila, 'solicitante'),
             Fila::texto($fila, 'motivo'),
             Fila::textoONulo($fila, 'prueba'),

@@ -27,6 +27,17 @@ final class Fila
     }
 
     /** @param array<array-key, mixed> $fila */
+    public static function entero(array $fila, string $columna): int
+    {
+        $valor = $fila[$columna] ?? null;
+        if (!is_int($valor)) {
+            throw new UnexpectedValueException("La columna {$columna} debía ser un entero y no lo es.");
+        }
+
+        return $valor;
+    }
+
+    /** @param array<array-key, mixed> $fila */
     public static function textoONulo(array $fila, string $columna): ?string
     {
         $valor = $fila[$columna] ?? null;
