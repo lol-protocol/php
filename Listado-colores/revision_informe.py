@@ -17,6 +17,12 @@ def aviso(atencion):
 def informe(filas, universo_revisable, idiomas, huellas_actuales):
     """El texto de revisiones.md. `idiomas` es la lista [(código, nombre)] de generar-tabla.py."""
     nombres = dict(idiomas)
+    orden_idioma = orden_idiomas(idiomas)
+    orden_alcance = orden_idiomas(ALCANCES)
+
+    def orden(f):
+        return (orden_idioma[f["idioma"]], orden_alcance[f["alcance"]], _lugar(universo_revisable, f), f["revisor"].casefold())
+
     atencion, validados, con_dudas = situacion(filas, huellas_actuales)
     total = sum(len(v) for v in universo_revisable.values())
     n_validados, n_dudas = sum(len(v) for v in validados.values()), sum(len(v) for v in con_dudas.values())
@@ -77,11 +83,8 @@ def informe(filas, universo_revisable, idiomas, huellas_actuales):
     if not pendientes:
         partes.append("No hay correcciones propuestas ni dudas por atender.")
     else:
-        orden_idioma = orden_idiomas(idiomas)
-        orden_alcance = {a: n for n, a in enumerate(ALCANCES)}
         partes += ["| Idioma | Alcance | Elemento | Veredicto | Nota | Revisor | Fecha |", "|---|---|---|---|---|---|---|"]
-        for f in sorted(pendientes, key=lambda f: (orden_idioma[f["idioma"]], orden_alcance[f["alcance"]],
-                                                    _lugar(universo_revisable, f), f["revisor"].casefold())):
+        for f in sorted(pendientes, key=orden):
             partes.append(f"| `{f['idioma']}` | `{f['alcance']}` | `{f['elemento']}` | `{f['veredicto']}` | {celda(f['nota'])} | "
                           f"{celda(f['revisor'])} | {f['fecha']} |")
     partes += ["", "## Atención", ""]
@@ -98,16 +101,13 @@ def informe(filas, universo_revisable, idiomas, huellas_actuales):
          "Se renombró o se quitó el elemento (o hay un error de escritura en `elemento`): no cuentan como revisadas. "
          "Corrige la fila o bórrala."),
     ]
-    orden_idioma = orden_idiomas(idiomas)
-    orden_alcance = {a: n for n, a in enumerate(ALCANCES)}
     hay = False
     for clave, titulo, texto in avisos:
         if not atencion[clave]:
             continue
         hay = True
         partes += [f"### {titulo}", "", texto, "", "| Idioma | Alcance | Elemento | Veredicto | Revisor | Fecha |", "|---|---|---|---|---|---|"]
-        for f in sorted(atencion[clave], key=lambda f: (orden_idioma[f["idioma"]], orden_alcance[f["alcance"]],
-                                                         _lugar(universo_revisable, f), f["revisor"].casefold())):
+        for f in sorted(atencion[clave], key=orden):
             partes.append(f"| `{f['idioma']}` | `{f['alcance']}` | `{f['elemento']}` | `{f['veredicto']}` | {celda(f['revisor'])} | {f['fecha']} |")
         partes.append("")
     if not hay:

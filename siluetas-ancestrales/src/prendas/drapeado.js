@@ -1,3 +1,5 @@
+// Plantilla `drapeado`: mantos de tela sin costuras (shamma, manta xhosa, lamba, tob sudanés…) con `lado`, `largo`,
+// `pliegues` y `orla`.
 import { suavizar, lerp } from '../util.js';
 import { yLargo, relleno, parte, linea, sombraDe } from './comun.js';
 

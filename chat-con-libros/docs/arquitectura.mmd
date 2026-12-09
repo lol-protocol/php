@@ -5,6 +5,7 @@ flowchart TB
         paginaweb["web/index.html + app.js<br/>(sin scripts en línea, CSP estricta)"]
         apiphp["web/api.php"]
         chatphp["bin/chat.php<br/>REPL en la terminal"]
+        terminal["Terminal<br/>fallar(): STDERR y salir"]
         chatjava["Chat.java<br/>REPL en la terminal"]
         paginaweb -- "fetch JSON" --> apiphp
     end
@@ -20,7 +21,9 @@ flowchart TB
         idioma_php["Idioma<br/>palabras, raíz, preguntas,<br/>mensajes y detección"]
         eq_php["Equivalencias<br/>términos comunes entre idiomas"]
         norm_php["Normaliza / Plegado<br/>minúsculas y letras sin marcas"]
-        bib["Biblioteca<br/>.txt, .epub y carpetas (colecciones)"]
+        bib["Biblioteca<br/>.txt, .epub y carpetas (colecciones);<br/>conversadorDeRuta lo arma todo"]
+        cache["CachePreparacion<br/>términos de un libro largo, en JSON,<br/>entre pedidos de la web"]
+        lineas["Lineas<br/>líneas y filas TSV de datos/"]
         epub["Epub<br/>zip + DOM, con topes y sin red"]
         ajustes["Ajustes<br/>párrafos, o libro largo (1000+ pasajes)"]
         ventanas["Ventanas<br/>de 3 oraciones, con solape"]
@@ -30,9 +33,11 @@ flowchart TB
         api --> bib
         api --> dialogo
         bib --> libro_php
+        bib --> cache
         bib --> epub
         epub --> libro_php
         conv_php --> ajustes
+        conv_php -.-> cache
         ajustes --> ventanas
         conv_php -. "libro largo" .-> parafrasea
         dialogo --> conv_php
@@ -71,6 +76,8 @@ flowchart TB
 
     apiphp --> api
     chatphp --> bib
+    chatphp --> terminal
+    bib --> lineas
     chatphp --> dialogo
     chatjava --> conv_java
 

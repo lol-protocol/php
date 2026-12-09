@@ -1,0 +1,9 @@
+# Bases de datos locales: guardan datos de personas y no se suben nunca.
+# `bin/phonedir` crea phonedirectory.sqlite en la carpeta donde se corre.
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.db
+
+# Variables de entorno con claves reales (el modelo es .env.ejemplo).
+.env

@@ -365,3 +365,12 @@ Cosas a tener en cuenta:
 - Lo que las pruebas parchean se lee siempre por su módulo, no copiado: `construccion.ajustes` (`RAIZ`, `CATALOGO`), `editor.subidas` (límites y cuotas) y `datos_editor.miniaturas` (`SPRITES`).
 - Un paquete no debe tener un archivo con el mismo nombre que una función que reexporta (por ejemplo `datos_editor/catalogo.py` y `catalogo()`): el nombre del paquete apuntaría a la función.
 
+### Ronda DRY (diciembre)
+- `generator/rutas.py` es el único sitio de `RAIZ`, `CATALOGO`, `DATOS` y `FUENTES`, y de `cargar_yaml()` / `cargar_json()` (UTF-8). Antes había ~25 definiciones de `RAIZ` y 33 lecturas `yaml.safe_load(….read_text(encoding="utf-8"))`. `construccion/ajustes.py` las reexporta: las pruebas siguen parcheando `ajustes.RAIZ` / `ajustes.CATALOGO`. `rutas` está en `MODULOS_DE_RENDER` y en la clave de caché del workflow.
+- Las pruebas importan `RAIZ`, `CATALOGO`, `cargar_yaml` y `cargar_json` de `rutas` (se acabaron los `__import__("yaml")…`).
+- `marca.a_png` usa `construccion.navegador.rasterizar_svg(ruta, ancho, alto)` en vez de repetir la lógica de Chromium.
+- `qa/hojas.py`: `_fuente()` y `_guardar()` comunes a las dos hojas.
+- Descartado a propósito: un helper de rectángulo para los polígonos de `plantillas/motivos/` (cualquier cambio arriesga coordenadas, orden de primitivas o consumo de rng; el beneficio es pequeño).
+
+### Manifiesto por archivo (diciembre)
+`manifiesto.tsv` (18 columnas, una fila por archivo versionado, `generator/inventario/` + `generator/manifiesto_tsv.py`): qué es (docstring o cabecera; si no, una tabla por carpeta o por archivo), líneas, LOC, bytes, lenguaje, versión de Python probada (3.13, la de CI) y mínima detectada por sintaxis, líneas de comentario, y banderas (comentarios, datos en duro, emoji, generado, se edita a mano). La calidad es una regla automática (sin descripción, más de 100 LOC, sin comentarios o TODO/FIXME: ninguno = 🟢, uno = 🟡, dos o más = 🔴), no una revisión de código; los binarios y lo generado van con «—». El README no tenía un análisis por archivo, así que no se movió nada de él; solo lo enlaza.

@@ -14,7 +14,8 @@ import argparse
 import csv
 import sys
 
-import yaml
+from rutas import cargar_yaml
+
 from csv_gutenberg.aplicar import aplicar
 from csv_gutenberg.lista import CAMPOS, CSV_LISTA, RAIZ, TAXONOMIA, filas
 
@@ -24,7 +25,7 @@ def main(argv=None):
     ap.add_argument("archivo", nargs="?")
     args = ap.parse_args(argv)
     if args.orden == "lista":
-        config = yaml.safe_load(TAXONOMIA.read_text(encoding="utf-8"))
+        config = cargar_yaml(TAXONOMIA)
         with open(CSV_LISTA, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, CAMPOS)
             w.writeheader()

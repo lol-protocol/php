@@ -1,3 +1,5 @@
+// Plantilla `mono`: monos y ropa de trabajo de una pieza. Dibuja un torso con `tunica` y un pantalón con `pantalon`
+// del mismo color; `torso` y `pantalon` ajustan los parámetros de cada una.
 import { tunica } from './tunica.js';
 import { pantalon } from './pantalon.js';
 

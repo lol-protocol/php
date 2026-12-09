@@ -162,10 +162,10 @@ final class CatalogoRepository extends Repository
             default => throw new \InvalidArgumentException("Not a catalog type: {$tipo}"),
         };
 
-        return $this->db->fetchAll(
+        return array_map(static fn(array $fila): array => ['id' => (int)$fila['id'], 'nombre' => (string)$fila['nombre']], $this->db->fetchAll(
             "SELECT id, nombre FROM {$tabla} WHERE " . self::sinAcentos('nombre') . self::LIKE_ESCAPED . " ORDER BY nombre, id"
                 . self::page($limit, $offset),
             [self::patron($texto)]
-        );
+        ));
     }
 }

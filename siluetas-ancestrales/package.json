@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "types": "src/index.d.ts",
   "description": "Generador de siluetas de frente y de espalda de personas ancestrales, en JS y SVG, sin dependencias: catálogo grande de ropa, pueblos y colores, generador de ropa nueva y árbol de ascendencia.",
   "engines": { "node": ">=22" },
   "scripts": {

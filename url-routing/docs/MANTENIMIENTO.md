@@ -68,6 +68,23 @@ El paso a paso está en el paso 9 de [`DESPLIEGUE.md`](./DESPLIEGUE.md): `git pu
 
 Si el cambio toca `config/routes/`, regenera la lista antes de empujar: `php bin/rutas.php > docs/RUTAS.md` (una prueba falla si no coincide). `deploy/smoke-test.sh` repite la comprobación completa contra un servidor real.
 
+## Comprobar en el servidor real lo que afirma la política de privacidad
+
+[`POLITICA-DE-PRIVACIDAD.md`](../../POLITICA-DE-PRIVACIDAD.md) tiene varias afirmaciones marcadas **CONFIRMAR** que el código no puede probar por sí solo: dependen de lo que hay instalado en el servidor. Estas son las comprobaciones, para correr **una vez** (y después de cada cambio del servidor). Ninguna cambia nada.
+
+| La política dice | Cómo se comprueba | Qué tiene que salir |
+|---|---|---|
+| Los borrados y avisos programados corren | `sudo grep -rh "bin/" /etc/cron.d/` (o `sudo crontab -l -u www-data`) | Las líneas de la tabla «Lo que corre solo»: `pedidos-retiro.php`, `solicitudes.php` y `copias.php`, cada una con su opción |
+| El registro del servidor web dura 14 días | `grep -n "rotate" /etc/logrotate.d/nginx-domains` (si el servidor se armó con `vps-setup/`, paso `07_D`) | `rotate 14` |
+| Un pedido de retiro sin respuesta se oculta a las 24 horas | `grep RETIRO_PLAZO_HORAS .env` y el cron con `--ocultar --solo-ocultados` | `RETIRO_PLAZO_HORAS=24` (o sin la línea: 24 por omisión) y el cron instalado |
+| Se borran el correo y el texto a los 12 meses | `grep -E "RETIRO_CONSERVAR_MESES\|SOLICITUD_CONSERVAR_MESES" .env` y los crons con `--depurar` | 12 (o sin las líneas: 12 por omisión) y los dos crons instalados |
+| Hay copias recientes y se pueden restaurar | `php bin/copias.php --destino=… --vigilar` y, en el equipo donde está la clave si se cifran, `--verificar=ARCHIVO` | Sin salida con `--vigilar`; con `--verificar`, las tablas con sus filas |
+| No se cargan scripts de terceros | `curl -sI https://tu-dominio/ \| grep -i content-security-policy` | `script-src 'self'` y `img-src 'self' data:` (ningún dominio ajeno en ninguna directiva) |
+| El acceso va por HTTPS y el sitio no se deja enmarcar | `curl -sI https://tu-dominio/ \| grep -i -E "strict-transport\|x-frame"` | `Strict-Transport-Security` y `X-Frame-Options: DENY` |
+| La configuración no la lee cualquiera | `stat -c '%a %U:%G' .env` | `640 root:www-data` |
+
+Lo que esto **no** comprueba: que «no vendemos ni cedemos datos a terceros» (es un compromiso, no algo que se vea en el servidor), ni la tienda ni las guías telefónicas (otros proyectos, con su propio código).
+
 ## Lo que no hay que hacer
 
 - No edites `docs/RUTAS.md` a mano: se genera.

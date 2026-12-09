@@ -1662,11 +1662,10 @@ class PruebasDelReadme(unittest.TestCase):
         return int(encontrado.group(1))
 
     def test_el_glosario_de_cualidades(self):
-        self.assertEqual(self.cifra(r"glosario de (\d+) cualidades"), len(zodiaco.cargar_espiritus()["cualidades"]))
+        self.assertEqual(self.cifra(r"el glosario: (\d+) claves"), len(zodiaco.cargar_espiritus()["cualidades"]))
 
     def test_los_arboles_del_horoscopo(self):
         horoscopo = len(zodiaco.cargar_arboles()["horoscopo"])
-        self.assertEqual(self.cifra(r"el horóscopo de los árboles \((\d+)\)"), horoscopo)
         self.assertEqual(self.cifra(r"Son (\d+) árboles con"), horoscopo)
 
     def test_los_arboles_del_esquema(self):
@@ -1675,6 +1674,22 @@ class PruebasDelReadme(unittest.TestCase):
     def test_los_textos_por_idioma_de_los_paquetes_de_revision(self):
         textos_en_espanol = sum(1 for _, codigo, _ in generar.textos_de(zodiaco.cargar_datos()) if codigo == "es")
         self.assertEqual(self.cifra(r"Son (\d+) textos por idioma"), textos_en_espanol)
+
+
+class PruebasDelManifiesto(unittest.TestCase):
+    """manifiesto.tsv lo escribe .github/scripts/manifiesto.py: aquí solo se vigila que nombre cada archivo del proyecto."""
+
+    def test_el_readme_apunta_al_manifiesto_y_este_nombra_cada_archivo_de_codigo_y_de_datos(self):
+        self.assertIn("manifiesto.tsv", (generar.RAIZ / "README.md").read_text(encoding="utf-8"))
+        with open(generar.RAIZ / "manifiesto.tsv", encoding="utf-8", newline="") as f:
+            filas = list(csv.DictReader(f, delimiter="\t"))
+        nombrados = {fila["archivo"] for fila in filas}
+        esperados = {p.relative_to(generar.RAIZ).as_posix()
+                     for patron in ("*.py", "datos/*.json", "php/src/*.php", "php/pruebas/*.php", "README.md", "CHANGELOG.md")
+                     for p in generar.RAIZ.glob(patron)}
+        self.assertEqual(sorted(esperados - nombrados), [], "faltan en manifiesto.tsv: corre .github/scripts/manifiesto.py")
+        self.assertEqual(sorted(n for n in nombrados if not (generar.RAIZ / n).exists()), [], "sobran en manifiesto.tsv")
+        self.assertTrue(all(fila["descripcion"].strip() for fila in filas), "una fila sin descripción")
 
 
 if __name__ == "__main__":

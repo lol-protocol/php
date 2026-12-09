@@ -30,7 +30,7 @@ final class Ean13
         if (!Isbn::valido($isbn)) {
             return null;
         }
-        $limpio = strtoupper((string) preg_replace('/^\s*ISBN(?:-1[03])?:?\s*|[\s-]/i', '', $isbn));
+        $limpio = Isbn::limpiar($isbn);
         $base = strlen($limpio) === 13 ? substr($limpio, 0, 12) : '978' . substr($limpio, 0, 9);
 
         return $base . self::control($base);

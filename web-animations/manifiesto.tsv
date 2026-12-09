@@ -1,0 +1,131 @@
+archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
+.gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
+README.md	Animaciones Web	159	139	Markdown			no	no		n/a	📄
+docs/analysis/errors_found.md	Errores encontrados y su estado	32	25	Markdown			no	no		n/a	📄
+docs/guides/dry-guide.md	📐 Guía DRY - Reduciendo Duplicación de Código	361	278	Markdown			no	no	📐	n/a	📄🔣
+docs/guides/modulos.md	📦 Guía de Módulos - Arquitectura Refactorizada	269	215	Markdown			no	no	📦📝🔄🎯📋📂	n/a	📄🔣
+docs/testing/accessibility.md	♿ Guía de Accesibilidad - Animaciones Web	448	336	Markdown			no	no	♿📌✅⚠️❌🎯🔧📝📊🌍📚	n/a	📄🔣
+docs/testing/performance.md	🚀 Performance Testing Guide - Animaciones Web	407	313	Markdown			no	no	🚀📊🧪📋✅⚠️❌🐢🎯⚡📈🧠⚙🔍🛠🔄📚	n/a	📄🔣
+docs/testing/test-guide.md	🧪 Guía de Testing - Animaciones Web	322	236	Markdown			no	no	🧪📋✅🚀📊📈❌⚠️🎯✨🎉🛠🐛📝🔄📚💡	n/a	📄🔣
+package-lock.json	Lockfile de npm, generado automáticamente a partir de package.json	45	45	JSON			no	no		n/a	📄
+package.json	Manifiesto de npm: engines (Node >=22), script 'test' y devDependency de Playwright 1.65.1	12	12	JSON			no	no		n/a	📄
+src/animations/animacion-a.css	Estilos y @keyframes de «Vuelo 3D»	43	41	CSS		85	no	no		sí	🧪
+src/animations/animacion-a.html	Página de la animación A) Vuelo 3D: Rectángulo centrado que rota en 3D y vuela a la esquina superior izquierda	25	22	HTML		90	no	no		sí	🧪📏
+src/animations/animacion-a.js	AnimationToggle para `.rectangle` (animación 100% CSS, sin lógica propia)	1	1	JavaScript	Node >=22	90	no	no		sí	🧪📏
+src/animations/animacion-aa.css	Estilos y @keyframes de «Prisma de Luz»	58	52	CSS		60	no	no		no	
+src/animations/animacion-aa.html	Página de la animación AA) Prisma de Luz: Rayos de luz refractándose a través de un prisma	27	25	HTML		65	no	no		no	📏
+src/animations/animacion-aa.js	AnimationToggle para `.light-ray` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-ab.css	Estilos y @keyframes de «Engranajes Giratorios»	52	46	CSS		60	no	no		no	
+src/animations/animacion-ab.html	Página de la animación AB) Engranajes Giratorios: Ruedas dentadas que rotan en perfecta sincronía	26	24	HTML		65	no	no		no	📏
+src/animations/animacion-ab.js	AnimationToggle para `.gear` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-ac.css	Estilos y @keyframes de «Nebulosa Estelar»	23	21	CSS		65	no	no		no	📏
+src/animations/animacion-ac.html	Página de la animación AC) Nebulosa Estelar: Polvo estelar moviéndose en el espacio	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-ac.js	Crea 30 estrellas (createAnimatedElements) con posición/duración/delay al azar; AnimationToggle para `.star`	11	10	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-ad.css	Estilos y @keyframes de «Espejos Recursivos»	32	28	CSS		65	no	no		no	📏
+src/animations/animacion-ad.html	Página de la animación AD) Espejos Recursivos: Espejos reflejándose infinitamente entre sí	25	23	HTML		65	no	no		no	📏
+src/animations/animacion-ad.js	AnimationToggle para `.mirror` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-ae.css	Estilos y @keyframes de «Nodo de Red»	31	27	CSS		65	no	no		no	📏
+src/animations/animacion-ae.html	Página de la animación AE) Nodo de Red: Nodos conectados pulsando al transferir datos	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-ae.js	Dibuja una red SVG de 5 nodos con líneas al azar entre ellos (createSVGElement); AnimationToggle para `.network-node`	32	25	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/animations/animacion-af.css	Estilos y @keyframes de «Mandala Geométrico»	31	28	CSS		65	no	no		no	📏
+src/animations/animacion-af.html	Página de la animación AF) Mandala Geométrico: Patrón simétrico que rota hipnóticamente	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-af.js	Genera 6 anillos concéntricos y 12 puntos radiales (Patterns.createRadial) para el mandala; AnimationToggle para `.mandala-container`	25	21	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-ag.css	Estilos y @keyframes de «ADN Helicoidal»	47	40	CSS		60	no	no		no	
+src/animations/animacion-ag.html	Página de la animación AG) ADN Helicoidal: Doble hélice de ADN girando lentamente	25	23	HTML		65	no	no		no	📏
+src/animations/animacion-ag.js	AnimationToggle para `.dna-strand` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-ah.css	Estilos y @keyframes de «Lluvia de Estrellas»	26	24	CSS		65	no	no		no	📏
+src/animations/animacion-ah.html	Página de la animación AH) Lluvia de Estrellas: Estrellas cayendo con brillo intermitente	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-ah.js	ParticleEmitterToggle: genera estrellas cayendo cada 200ms, cada una se autoelimina tras 5s (createFallingStar)	18	15	JavaScript	Node >=22	55	no	no	★	no	📏🔣
+src/animations/animacion-ai.css	Estilos y @keyframes de «Telaraña Oscilante»	22	19	CSS		65	no	no		no	📏
+src/animations/animacion-ai.html	Página de la animación AI) Telaraña Oscilante: Red de araña oscilando suavemente	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-ai.js	Dibuja la telaraña radial con SVGPatterns.createRadialWeb(svg,200,200,5,8); AnimationToggle para `.web-svg`	9	7	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-aj.css	Estilos y @keyframes de «Arena Cayendo»	57	51	CSS		60	no	no		no	
+src/animations/animacion-aj.html	Página de la animación AJ) Arena Cayendo: Arena fluyendo y cayendo con comportamiento realista de particulado	27	25	HTML		65	no	no		no	📏
+src/animations/animacion-aj.js	HourglassToggle (extiende AnimationToggle): genera granos de arena cada 150ms mientras anima; pause()/resume() propios manejan el intervalo	50	40	JavaScript	Node >=22	75	sí	no		no	💬
+src/animations/animacion-b.css	Estilos y @keyframes de «Círculos Rebotadores»	30	27	CSS		65	no	no		no	📏
+src/animations/animacion-b.html	Página de la animación B) Círculos Rebotadores: Dos círculos con degradados 3D rebotan dentro de un rectángulo dorado	26	23	HTML		65	no	no		no	📏
+src/animations/animacion-b.js	Clase Ball (extiende PhysicsObject, bounceMode 'reflect'): 2 bolas rebotan; AnimationToggle sin selector + bridge manual a AnimationManager; bounds se actualiza en 'resize'	51	43	JavaScript	Node >=22	75	sí	no		no	💬
+src/animations/animacion-c.css	Estilos y @keyframes de «Página Volteándose»	44	39	CSS		60	no	no		no	
+src/animations/animacion-c.html	Página de la animación C) Página Volteándose: Un libro/página se voltea en 3D mostrando ambos lados	29	27	HTML		65	no	no		no	📏
+src/animations/animacion-d.css	Estilos y @keyframes de «Cubo 3D»	39	35	CSS		60	no	no		no	
+src/animations/animacion-d.html	Página de la animación D) Cubo 3D: Cubo rotando continuamente mostrando sus 6 caras con colores distintos	33	31	HTML		60	no	no		no	
+src/animations/animacion-e.css	Estilos y @keyframes de «Pirámide Construyéndose»	36	32	CSS		60	no	no		no	
+src/animations/animacion-e.html	Página de la animación E) Pirámide Construyéndose: Pirámide construyéndose capa por capa con bloques que caen	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-e.js	buildPyramid() reconstruye la pirámide fila por fila con delay en cascada (generateCascadeDelay); SequenceToggle la repite cada 4s	26	22	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-f.css	Estilos y @keyframes de «Polígono Morphing»	22	20	CSS		65	no	no		no	📏
+src/animations/animacion-f.html	Página de la animación F) Polígono Morphing: Forma que se transforma entre círculo, cuadrado, triángulo y hexágono	26	24	HTML		65	no	no		no	📏
+src/animations/animacion-f.js	morphShape() cambia el atributo d del <path> SVG entre 4 formas fijas; SequenceToggle la repite cada 2s	23	18	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-g.css	Estilos y @keyframes de «Lluvia Partículas»	30	27	CSS		90	no	no		sí	🧪📏
+src/animations/animacion-g.html	Página de la animación G) Lluvia Partículas: Partículas caen con gravedad realista y rebotan en las paredes	22	20	HTML		90	no	no		sí	🧪📏
+src/animations/animacion-g.js	Clase Particle (extiende PhysicsObject): 15 partículas de color/tamaño al azar; AnimationToggle sin selector + bridge a AnimationManager	50	40	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/animations/animacion-h.css	Estilos y @keyframes de «Hoja Cayendo»	37	31	CSS		60	no	no		no	
+src/animations/animacion-h.html	Página de la animación H) Hoja Cayendo: Hoja cae con movimiento ondulante realista, girando mientras cae	24	22	HTML		55	no	no	🍂	no	📏🔣
+src/animations/animacion-h.js	AnimationToggle para `.leaf` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-i.css	Estilos y @keyframes de «Péndulo»	49	41	CSS		60	no	no		no	
+src/animations/animacion-i.html	Página de la animación I) Péndulo: Péndulo oscila con movimiento natural suave	26	24	HTML		65	no	no		no	📏
+src/animations/animacion-i.js	AnimationToggle para `.rod` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-j.css	Estilos y @keyframes de «Bola Rodando por Laberinto»	34	27	CSS		65	no	no		no	📏
+src/animations/animacion-j.html	Página de la animación J) Bola Rodando por Laberinto: Una bola rueda a través de un laberinto simple	30	28	HTML		65	no	no		no	📏
+src/animations/animacion-j.js	AnimationToggle para `.ball` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-k.css	Estilos y @keyframes de «Barras Ecualizador»	33	30	CSS		60	no	no		no	
+src/animations/animacion-k.html	Página de la animación K) Barras Ecualizador: Barras que suben y bajan en patrón de cascada	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-k.js	Crea 7 barras (createDiv) dentro de #eqContainer; AnimationToggle para `.bar`	13	10	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-l.css	Estilos y @keyframes de «Círculos Concéntricos»	49	43	CSS		60	no	no		no	
+src/animations/animacion-l.html	Página de la animación L) Círculos Concéntricos: Anillos concéntricos que se expanden y contraen desde el centro	29	27	HTML		65	no	no		no	📏
+src/animations/animacion-m.css	Estilos y @keyframes de «Grid de Puntos Deformándose»	27	20	CSS		65	no	no		no	📏
+src/animations/animacion-m.html	Página de la animación M) Grid de Puntos Deformándose: Una cuadrícula de puntos que se deforma ondulando	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-m.js	Crea una grilla de 10x6 puntos con delay diagonal (generateCascadeDelay) para el efecto de ola; AnimationToggle para `.dot` (arreglado en PR #737: el contenedor quedaba vacío)	21	15	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/animations/animacion-n.css	Estilos y @keyframes de «Espiral Hipnótica Rotando»	47	39	CSS		60	no	no		no	
+src/animations/animacion-n.html	Página de la animación N) Espiral Hipnótica Rotando: Una espiral de anillos que rota hipnóticamente	24	22	HTML		65	no	no		no	📏
+src/animations/animacion-n.js	AnimationToggle para `.spiral` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-o.css	Estilos y @keyframes de «Tinta Derramándose»	38	36	CSS		60	no	no		no	
+src/animations/animacion-o.html	Página de la animación O) Tinta Derramándose: Mancha de tinta se disuelve y expande como en agua	26	24	HTML		65	no	no		no	📏
+src/animations/animacion-p.css	Estilos y @keyframes de «Tela Ondeando al Viento»	28	21	CSS		65	no	no		no	📏
+src/animations/animacion-p.html	Página de la animación P) Tela Ondeando al Viento: Una tela se ondula como si estuviera en el viento	32	30	HTML		60	no	no		no	
+src/animations/animacion-p.js	AnimationToggle para `#fabricPath` (arreglado en PR #737: apuntaba a 'button' y no pausaba nada)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-q.css	Estilos y @keyframes de «Aurora Boreal»	61	53	CSS		60	no	no		no	
+src/animations/animacion-q.html	Página de la animación Q) Aurora Boreal: Luces danzantes de colores simulando una aurora boreal	28	26	HTML		65	no	no		no	📏
+src/animations/animacion-r.css	Estilos y @keyframes de «Efecto Matriz (Código Cayendo)»	30	23	CSS		65	no	no		no	📏
+src/animations/animacion-r.html	Página de la animación R) Efecto Matriz (Código Cayendo): Caracteres digitales caen como en Matrix	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-r.js	AnimationToggle para `.matrix-bg` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-s.css	Estilos y @keyframes de «Dominó Cayendo en Secuencia»	29	22	CSS		65	no	no		no	📏
+src/animations/animacion-s.html	Página de la animación S) Dominó Cayendo en Secuencia: Fichas de dominó caen en cascada ordenadamente	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-s.js	buildDominoes() reconstruye 10 fichas con delay en cascada en cada ciclo de SequenceToggle, cada 3s (arreglado en PR #737: el contenedor quedaba vacío)	20	16	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-t.css	Estilos y @keyframes de «Engranajes Rotando»	34	25	CSS		65	no	no		no	📏
+src/animations/animacion-t.html	Página de la animación T) Engranajes Rotando: Engranajes interconectados rotando en conjunto	41	39	HTML		60	no	no		no	
+src/animations/animacion-t.js	AnimationToggle para `.gear` (arreglado en PR #737: apuntaba a 'button' y no pausaba nada)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-u.css	Estilos y @keyframes de «Reloj Analógico Animado»	60	50	CSS		60	no	no		no	
+src/animations/animacion-u.html	Página de la animación U) Reloj Analógico Animado: Manecillas de reloj que giran en un ciclo continuo	27	25	HTML		65	no	no		no	📏
+src/animations/animacion-u.js	AnimationToggle para `.hand` (arreglado en PR #737: apuntaba a 'button' y no pausaba nada)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-v.css	Estilos y @keyframes de «Brújula Girando»	71	60	CSS		60	no	no		no	
+src/animations/animacion-v.html	Página de la animación V) Brújula Girando: Una brújula que gira sin parar, con la aguja dando una vuelta completa cada 8 segundos	33	31	HTML		60	no	no		no	
+src/animations/animacion-v.js	AnimationToggle para `.needle` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-w.css	Estilos y @keyframes de «Onda Gravitacional»	47	44	CSS		60	no	no		no	
+src/animations/animacion-w.html	Página de la animación W) Onda Gravitacional: Ondas que se propagan desde el centro como en un estanque	24	22	HTML		65	no	no		no	📏
+src/animations/animacion-w.js	ParticleEmitterToggle: genera ondas cada 600ms, cada una se autoelimina tras 2s (createWave)	15	12	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-x.css	Estilos y @keyframes de «Rayos Fractal»	33	30	CSS		60	no	no		no	
+src/animations/animacion-x.html	Página de la animación X) Rayos Fractal: Ramificaciones fractales que crecen desde el centro	33	31	HTML		60	no	no		no	
+src/animations/animacion-x.js	AnimationToggle para `.ray` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-y.css	Estilos y @keyframes de «Patrón Hexagonal»	37	34	CSS		60	no	no		no	
+src/animations/animacion-y.html	Página de la animación Y) Patrón Hexagonal: Estructura hexagonal que se expande y contrae	22	20	HTML		65	no	no		no	📏
+src/animations/animacion-y.js	Crea 7 hexágonos (createDiv) dentro de #hexContainer; AnimationToggle para `.hexagon`	13	10	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/animacion-z.css	Estilos y @keyframes de «Zoom Infinito»	61	54	CSS		60	no	no		no	
+src/animations/animacion-z.html	Página de la animación Z) Zoom Infinito: Efecto de zoom infinito con capas anidadas	28	26	HTML		65	no	no		no	📏
+src/animations/animacion-z.js	AnimationToggle para `.zoom-layer` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
+src/animations/dashboard-interactive.js	Copiar código y modal de detalles	187	156	JavaScript	Node >=22	70	sí	no	✅❌📝📊🏷️⚙📋💻🔗	sí	💬🧪📏🔣
+src/animations/data.js	Metadatos de las 36 animaciones	362	357	JavaScript	Node >=22	70	sí	no	🎬🚀⚡	sí	💬🧪📏🔣
+src/animations/index.html	Galería interactiva de las 36 animaciones: búsqueda, filtros por grupo/categoría, tarjetas con 'Copiar iframe' y modal de detalles	689	598	HTML		70	sí	no	🎬📁🎯⚙️✅🔍🚀⚡🎨📚📦📖📋	sí	💬🧪📏🔣
+src/helpers/animation-templates.js	Plantillas para generar animaciones nuevas	137	105	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/helpers/common.css	Variables, clases base y keyframes compartidos	218	174	CSS		80	sí	no		sí	💬🧪📏
+src/helpers/common.js	AnimationToggle, AnimationManager, helpers	440	360	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+tests/README.md	🧪 Test Suite - Animaciones Web	264	193	Markdown			no	no	🧪📂🚀️📄📋📊✅⚠📈❌🔍❏🛠🚨🔄💡📞	n/a	📄🔣
+tests/accessibility-tests.js	Test Suite para Validación de Accesibilidad	342	274	JavaScript	Node >=22	70	sí	no	✅❌⚠️🎯📈	es prueba	💬🧪📏🔣
+tests/animation-validation.js	Test Suite para Validación de Animaciones	396	328	JavaScript	Node >=22	70	sí	no	✅❌⚠️🧪📊📈🎯✨🎉	es prueba	💬🧪📏🔣
+tests/dashboard-modal.mjs	Test automático: el modal de detalles de la galería cierra con ×, fondo y Escape; diálogo accesible (foco, Tab); 'Copiar iframe' avisa	94	71	JavaScript	Node >=22	90	sí	no	✅✗✓	es prueba	💬🧪🔣
+tests/gallery-metadata.mjs	Test automático: la galería, las páginas y esta tabla cuentan lo mismo	85	66	JavaScript	Node >=22	90	sí	no	✗	es prueba	💬🧪🔣
+tests/index.html	Panel HTML para correr a mano animation-validation.js, accessibility-tests.js y performance-tests.js	532	457	HTML		55	no	no	🧪️🚀📄📋🗑✨❌✅⚠🐢❓⚙🎉	es prueba	🧪📏🔣
+tests/particles-in-bounds.mjs	Test automático: las partículas de G no se hunden en el piso ni salen por una pared, tampoco al redimensionar la ventana	103	75	JavaScript	Node >=22	90	sí	no	✗✓	es prueba	💬🧪🔣
+tests/performance-tests.js	Performance Test Suite para Animaciones Web	445	346	JavaScript	Node >=22	70	sí	no	🚀📊⚡📈✅⚠️❌🧠⚙	es prueba	💬🧪📏🔣
+tests/physics-object.mjs	Test automático: PhysicsObject (ceros, modos clamp y reflect, bordes de la ventana)	83	57	JavaScript	Node >=22	90	sí	no	✗✓	es prueba	💬🧪🔣
+tests/smoke.mjs	Test automático (corre en CI)	53	39	JavaScript	Node >=22	90	sí	no	✗✓	es prueba	💬🧪🔣
+tests/toggles-y-red.mjs	Test automático: alternadores (un solo callback al reanudar), red radial con los anillos cerrados, la plantilla de secuencias y AnimationManager en pausa	120	98	JavaScript	Node >=22	90	sí	no	✗✓	es prueba	💬🧪🔣

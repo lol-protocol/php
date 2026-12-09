@@ -41,7 +41,7 @@ class RetiroController extends BaseController
             return $denegado;
         }
 
-        $id = $params['ruta'][0] ?? '';
+        $id = (string)($params['ruta'][0] ?? '');
         $tipo = ctype_digit($id) ? ServiceLocator::getInstance()->getRouter()->typeForLength(strlen($id)) : null;
         $repo = new RetiroRepository($this->db());
         if ($tipo === null || !$repo->existe($tipo, (int)$id)) {

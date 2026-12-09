@@ -13,7 +13,7 @@ from construccion.frases import cargar_frases
 from construccion.informes import RESUMEN
 
 
-RAIZ = Path(__file__).resolve().parent.parent
+from rutas import RAIZ, CATALOGO  # noqa: E402, F401
 
 
 MOV = "romanticismo"

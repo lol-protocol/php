@@ -15,32 +15,22 @@ use PHPUnit\Framework\TestCase;
  */
 final class MigracionRazonTest extends TestCase
 {
-    use PostgresDePrueba;
+    use ConBaseLimpia;
+    use ConCarpetaTemporal;
 
-    private PDO $pdo;
     private string $carpeta;
 
     protected function setUp(): void
     {
-        $this->pdo = $this->conectar();
         $this->pdo->exec('DROP TABLE IF EXISTS exclusion_evento, exclusion, schema_migraciones CASCADE');
         $this->pdo->exec('DROP FUNCTION IF EXISTS exclusion_evento_solo_agrega() CASCADE');
 
         // Una carpeta con solo las dos primeras migraciones, copiadas de las reales: la base tal como estaba antes.
-        $this->carpeta = sys_get_temp_dir() . '/pe-anterior-' . bin2hex(random_bytes(4));
-        mkdir($this->carpeta);
+        $this->carpeta = $this->carpetaTemporal('pe-anterior-');
         foreach (['001_exclusion.sql', '002_exclusion_evento.sql'] as $nombre) {
             copy(__DIR__ . '/../database/migraciones/' . $nombre, $this->carpeta . '/' . $nombre);
         }
         (new Migrador($this->pdo, $this->carpeta))->aplicar();
-    }
-
-    protected function tearDown(): void
-    {
-        if (isset($this->carpeta) && is_dir($this->carpeta)) {
-            array_map('unlink', glob($this->carpeta . '/*') ?: []);
-            rmdir($this->carpeta);
-        }
     }
 
     private function insertarComoAntes(string $id, string $estado, ?string $prueba): void

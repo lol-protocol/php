@@ -105,7 +105,7 @@ class FormatSelector {
     handleSearch(query) {
         const filtered = this.formats.filter(f =>
             f.format_name.toLowerCase().includes(query.toLowerCase()) ||
-            f.common_use.toLowerCase().includes(query.toLowerCase())
+            f.description.toLowerCase().includes(query.toLowerCase())
         );
         this.displayFormats(filtered);
     }
@@ -124,7 +124,7 @@ class FormatSelector {
                 <h3>${f.format_name}</h3>
                 <p><strong>Country:</strong> ${f.country}</p>
                 <p><strong>Size:</strong> ${f.width_mm}×${f.height_mm}mm</p>
-                <p><strong>Use:</strong> ${f.common_use}</p>
+                <p><strong>Description:</strong> ${f.description}</p>
                 <button onclick="selectFormat('${f.format_name}')">Select</button>
             </div>
         `).join('');
@@ -297,7 +297,7 @@ class DocumentFormat {
     public function search($query) {
         return array_filter($this->data, function($f) use ($query) {
             return stripos($f['format_name'], $query) !== false ||
-                   stripos($f['common_use'], $query) !== false;
+                   stripos($f['description'], $query) !== false;
         });
     }
 
@@ -311,14 +311,17 @@ header('Content-Type: application/json');
 
 $formats = new DocumentFormat('../formats/all_formats_master.csv');
 
-if ($_GET['action'] === 'search') {
-    $results = $formats->search($_GET['q']);
+$action = $_GET['action'] ?? '';
+
+if ($action === 'search') {
+    $results = $formats->search($_GET['q'] ?? '');
     echo json_encode($results);
-} else if ($_GET['action'] === 'country') {
-    $results = $formats->getByCountry($_GET['code']);
+} else if ($action === 'country') {
+    // The country as the file writes it: "USA", "Mexico", "International"…
+    $results = $formats->getByCountry($_GET['country'] ?? '');
     echo json_encode($results);
-} else if ($_GET['action'] === 'format') {
-    $format = $formats->getFormat($_GET['name']);
+} else if ($action === 'format') {
+    $format = $formats->getFormat($_GET['name'] ?? '');
     echo json_encode($format);
 } else {
     echo json_encode($formats->all());

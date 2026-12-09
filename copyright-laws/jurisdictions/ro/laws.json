@@ -19,10 +19,16 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
-    "sources": {},
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-06",
+    "sources": {
+      "term_of_protection": {
+        "url": "https://www.wipo.int/wipolex/es/text/129486",
+        "confidence": "medium",
+        "checked": "2026-12-06"
+      }
+    },
     "changes": [
       {
         "date": "2026-10-14",

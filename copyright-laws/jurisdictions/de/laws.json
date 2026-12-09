@@ -19,9 +19,9 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-05",
     "sources": {
       "enforcement_body": {
         "url": "https://www.lobbyregister.bundestag.de/inhalte-der-interessenvertretung/regelungsvorhabensuche/RV0027623/506429",
@@ -42,6 +42,11 @@
         "url": "https://www.gesetze-im-internet.de/urhg/BJNR012730965.html",
         "confidence": "medium",
         "checked": "2026-11-25"
+      },
+      "term_of_protection": {
+        "url": "https://www.gesetze-im-internet.de/urhg/BJNR012730965.html",
+        "confidence": "medium",
+        "checked": "2026-12-05"
       }
     },
     "changes": [

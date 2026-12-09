@@ -5,10 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Plantillas;
 
 use PortadasSvg\Adornos\Motivo;
-use PortadasSvg\Color;
-use PortadasSvg\Frases;
 use PortadasSvg\Libro;
-use PortadasSvg\Mayusculas;
 use PortadasSvg\Plantilla;
 use PortadasSvg\Rectangulo;
 
@@ -35,29 +32,20 @@ final class Sobria extends Plantilla
     private const SUBTITULO_TAMANO_MAX = 5.0;
     /** Autor: distancia de su línea base al margen inferior, tamaño y espaciado entre letras. */
     private const AUTOR_ARRIBA_DEL_MARGEN = 12.0;
-    private const AUTOR_TAMANO_MAX = 5.2;
-    private const AUTOR_TAMANO_MIN = 3.4;
-    private const AUTOR_ESPACIADO = 1.2;
+    private const AUTOR = [5.2, 3.4, 1.2];
     /** Regla de acento sobre el autor: separación, ancho y alto. */
     private const REGLA_SEPARACION = 9.0;
     private const REGLA_ANCHO = 12.0;
     private const REGLA_ALTO = 0.8;
     /** Traductor: separación bajo el autor y tamaño. */
     private const TRADUCTOR_SEPARACION = 7.0;
-    private const TRADUCTOR_TAMANO_MAX = 3.4;
-    private const TRADUCTOR_TAMANO_MIN = 2.4;
     /** Pie con la editorial: cuánto baja bajo el margen inferior. */
     private const PIE_BAJO_EL_MARGEN = 4.0;
 
-    public function coloresPorDefecto(): array
-    {
-        return ['fondo' => '#1c1f24', 'texto' => '#f2efe6', 'acento' => '#c8a24a'];
-    }
+    protected const COLORES = ['fondo' => '#1c1f24', 'texto' => '#f2efe6', 'acento' => '#c8a24a'];
 
-    public function paleta(float $tono): array
-    {
-        return ['fondo' => Color::hsl($tono, 0.25, 0.12), 'texto' => Color::hsl($tono, 0.30, 0.94), 'acento' => Color::hsl($tono, 0.55, 0.62)];
-    }
+    /** Saturación y luminosidad de cada color de un libro con categoría; el tono lo da la categoría. */
+    protected const PALETA = ['fondo' => [0.25, 0.12], 'texto' => [0.30, 0.94], 'acento' => [0.55, 0.62]];
 
     public function familia(): string
     {
@@ -76,10 +64,7 @@ final class Sobria extends Plantilla
         $ancho = $panel->ancho - 2 * self::MARGEN;
 
         // Arriba, el friso de la tradición; si no tiene, una barra de acento.
-        $svg = $this->adorno($libro)->friso(new Rectangulo($x, $panel->y + self::BARRA_Y, self::FRISO_ANCHO, self::FRISO_ALTO), $colores['acento']);
-        if ($svg === '') {
-            $svg = $this->rectangulo(new Rectangulo($x, $panel->y + self::BARRA_Y, self::BARRA_ANCHO, self::BARRA_ALTO), ['fill' => $colores['acento']]);
-        }
+        $svg = $this->frisoOAlternativa($libro, new Rectangulo($x, $panel->y + self::BARRA_Y, self::FRISO_ANCHO, self::FRISO_ALTO), $this->rectangulo(new Rectangulo($x, $panel->y + self::BARRA_Y, self::BARRA_ANCHO, self::BARRA_ALTO), ['fill' => $colores['acento']]));
 
         if ($libro->categoria !== null) {
             $svg .= Motivo::dibujar($libro->categoria, $panel->x + $panel->ancho - self::MARGEN - self::MOTIVO_RADIO, $panel->y + self::MOTIVO_Y, self::MOTIVO_RADIO, $colores['acento']);
@@ -94,10 +79,8 @@ final class Sobria extends Plantilla
         // Abajo: una regla de acento, el autor en mayúsculas espaciadas, el traductor y la editorial.
         $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
         $svg .= $this->rectangulo(new Rectangulo($x, $autorY - self::REGLA_SEPARACION, self::REGLA_ANCHO, self::REGLA_ALTO), ['fill' => $colores['acento']]);
-        $svg .= $this->rotulo(Mayusculas::de($libro->textos->autor, $libro->idioma), $x, $autorY, $ancho, self::AUTOR_TAMANO_MAX, self::AUTOR_TAMANO_MIN, 'start', $colores['texto'], ['letter-spacing' => self::AUTOR_ESPACIADO]);
-        if ($libro->textos->traductor !== '') {
-            $svg .= $this->rotulo(Frases::texto($libro->idioma, 'traduccion_rotulo', ['traductor' => $libro->textos->traductor]), $x, $autorY + self::TRADUCTOR_SEPARACION, $ancho, self::TRADUCTOR_TAMANO_MAX, self::TRADUCTOR_TAMANO_MIN, 'start', $colores['texto']);
-        }
+        $svg .= $this->rotuloDelAutor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', $colores['texto']);
+        $svg .= $this->rotuloDelTraductor($libro, $x, $autorY + self::TRADUCTOR_SEPARACION, $ancho, 'start');
         $svg .= $this->editorial($libro, $x, $panel->y + $panel->alto - self::MARGEN + self::PIE_BAJO_EL_MARGEN, 'start', $ancho);
 
         return $svg;

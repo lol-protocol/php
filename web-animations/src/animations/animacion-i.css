@@ -34,7 +34,7 @@
     position: absolute;
     width: 60px;
     height: 60px;
-    background: radial-gradient(circle at 35% 35%, #ff8e72, #ff4444);
+    background: radial-gradient(circle at 35% 35%, var(--color-7), var(--color-8));
     border-radius: 50%;
     bottom: 100px;
     left: 50%;

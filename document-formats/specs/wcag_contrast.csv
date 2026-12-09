@@ -13,9 +13,9 @@ Icon + Text,Not specified,4.5:1,7:1,12,#0000FF,#FFFFFF,Not difficult,Text provid
 Image Text,3:1,4.5:1,7:1,12,#FFFFFF,#000000,Difficult,Text overlaid on image
 Graph Line,3:1,4.5:1,7:1,N/A,#FF0000,#00FF00,Very difficult,Data visualization line
 Error Message,3:1,4.5:1,7:1,12,#FFFFFF,#CC0000,Moderate,Alert important information
-Success Message,3:1,4.5:1,7:1,12,#FFFFFF,#00AA00,Moderate,Confirmation positive feedback
+Success Message,3:1,4.5:1,7:1,12,#FFFFFF,#008000,Moderate,Confirmation positive feedback
 Warning Message,3:1,4.5:1,7:1,12,#000000,#FFFF00,Moderate,Caution yellow standard
-Info Message,3:1,4.5:1,7:1,12,#FFFFFF,#0088FF,Moderate,Information blue standard
+Info Message,3:1,4.5:1,7:1,12,#FFFFFF,#0070C0,Moderate,Information blue standard
 Tooltip Text,3:1,4.5:1,7:1,10,#FFFFFF,#333333,Difficult,Small help text very small
 Menu Item,3:1,4.5:1,7:1,13,#FFFFFF,#333333,Not difficult,Navigation menu standard
 Breadcrumb,3:1,4.5:1,7:1,11,#0066CC,#FFFFFF,Moderate,Navigation path link
@@ -25,6 +25,6 @@ Tab Inactive,3:1,4.5:1,7:1,12,#666666,#FFFFFF,Difficult,Unselected tab deemphasi
 Code Block,3:1,4.5:1,7:1,11,#CCCCCC,#1E1E1E,Not difficult,Monospace programming text
 Comment Text,3:1,4.5:1,7:1,10,#008000,#FFFFFF,Moderate,Code comments green standard
 Keyword Highlight,3:1,4.5:1,7:1,11,#0000FF,#FFFFFF,Moderate,Syntax highlighting blue
-String Highlight,3:1,4.5:1,7:1,11,#FF0000,#FFFFFF,Moderate,Syntax highlighting red string
+String Highlight,3:1,4.5:1,7:1,11,#C00000,#FFFFFF,Moderate,Syntax highlighting red string
 Citation,3:1,4.5:1,7:1,11,#800080,#FFFFFF,Difficult,Quote or source reference
 Footnote,3:1,4.5:1,7:1,10,#666666,#FFFFFF,Very difficult,Small reference text

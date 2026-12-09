@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use DateTimeImmutable;
 use DomainException;
 use InvalidArgumentException;
 use PersonasEspeciales\Estado;
@@ -15,17 +14,8 @@ use PHPUnit\Framework\TestCase;
 
 final class ExclusionTest extends TestCase
 {
-    private DateTimeImmutable $t0;
+    use ConSolicitudes;
 
-    protected function setUp(): void
-    {
-        $this->t0 = new DateTimeImmutable('2026-01-10 10:00:00+00');
-    }
-
-    private function pendiente(): Exclusion
-    {
-        return Exclusion::solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::PrivacidadPersonal, $this->t0);
-    }
 
     public function testSolicitarQuedaPendienteSinPrueba(): void
     {
@@ -288,5 +278,20 @@ final class ExclusionTest extends TestCase
         self::assertSame(['Cédula.', null], [$revocada->prueba(), $revocada->razon()], 'Revocar conserva la prueba.');
         self::assertSame([null, 'No corresponde.'], [$rechazada->prueba(), $rechazada->razon()]);
         self::assertSame([null, null], [$this->pendiente()->prueba(), $this->pendiente()->razon()]);
+    }
+
+    public function testConLoQueCambiaDeCopiaSoloLoQueUnaTransicionCambia(): void
+    {
+        $guardada = $this->pendiente('s-1', 'p-1', Motivo::Seguridad, Solicitante::Persona);
+        // Otra solicitud distinta en todo, ya verificada: de ella solo debe tomarse lo que cambia una transición.
+        $otra = Exclusion::solicitar('s-OTRA', 'p-OTRA', Solicitante::Apoderado, Motivo::Otro, $this->t0->modify('-3 days'))
+            ->verificar('Cédula.', $this->t0->modify('+1 day'));
+
+        $resultado = $guardada->conLoQueCambiaDe($otra);
+
+        self::assertSame(['s-1', 'p-1', Solicitante::Persona, Motivo::Seguridad], [$resultado->id(), $resultado->personaId(), $resultado->solicitante(), $resultado->motivo()]);
+        self::assertEquals($guardada->creadaEn(), $resultado->creadaEn(), 'La fecha de alta no cambia.');
+        self::assertSame([Estado::Activa, 'Cédula.', null], [$resultado->estado(), $resultado->prueba(), $resultado->razon()]);
+        self::assertEquals($otra->cambiadaEn(), $resultado->cambiadaEn());
     }
 }

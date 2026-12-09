@@ -1,0 +1,5288 @@
+{
+ "version": "1.0.0",
+ "fechas_validas": [
+  {
+   "calendario": "gregoriano",
+   "anio": 2000,
+   "mes": 1,
+   "dia": 1,
+   "jd": 2451544.5
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 1987,
+   "mes": 1,
+   "dia": 27,
+   "jd": 2446822.5
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 1900,
+   "mes": 3,
+   "dia": 1,
+   "jd": 2415079.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1900,
+   "mes": 2,
+   "dia": 29,
+   "jd": 2415091.5
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2000,
+   "mes": 2,
+   "dia": 29,
+   "jd": 2451603.5
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 1582,
+   "mes": 10,
+   "dia": 15,
+   "jd": 2299160.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1582,
+   "mes": 10,
+   "dia": 4,
+   "jd": 2299159.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1582,
+   "mes": 10,
+   "dia": 10,
+   "jd": 2299165.5
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 1582,
+   "mes": 10,
+   "dia": 10,
+   "jd": 2299155.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1752,
+   "mes": 9,
+   "dia": 2,
+   "jd": 2361220.5
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 1752,
+   "mes": 9,
+   "dia": 14,
+   "jd": 2361221.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1000,
+   "mes": 1,
+   "dia": 1,
+   "jd": 2086307.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1,
+   "mes": 1,
+   "dia": 1,
+   "jd": 1721423.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": 0,
+   "mes": 12,
+   "dia": 31,
+   "jd": 1721422.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": -44,
+   "mes": 3,
+   "dia": 15,
+   "jd": 1705060.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": -3000,
+   "mes": 1,
+   "dia": 1,
+   "jd": 625307.5
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 3000,
+   "mes": 12,
+   "dia": 31,
+   "jd": 2817151.5
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": -3000,
+   "mes": 1,
+   "dia": 1,
+   "jd": 625332.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": 3000,
+   "mes": 12,
+   "dia": 31,
+   "jd": 2817172.5
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 1918,
+   "mes": 2,
+   "dia": 14,
+   "jd": 2421638.5
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1918,
+   "mes": 2,
+   "dia": 1,
+   "jd": 2421638.5
+  }
+ ],
+ "fechas_invalidas": [
+  {
+   "calendario": "gregoriano",
+   "anio": 1900,
+   "mes": 2,
+   "dia": 29
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2023,
+   "mes": 2,
+   "dia": 29
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1901,
+   "mes": 2,
+   "dia": 29
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2024,
+   "mes": 4,
+   "dia": 31
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2024,
+   "mes": 13,
+   "dia": 1
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2024,
+   "mes": 0,
+   "dia": 1
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2024,
+   "mes": 1,
+   "dia": 0
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2024,
+   "mes": 1,
+   "dia": 32
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": -3001,
+   "mes": 1,
+   "dia": 1
+  },
+  {
+   "calendario": "juliano",
+   "anio": 3001,
+   "mes": 1,
+   "dia": 1
+  },
+  {
+   "calendario": "antiguo",
+   "anio": 2000,
+   "mes": 1,
+   "dia": 1
+  }
+ ],
+ "conversiones": [
+  {
+   "desde": "gregoriano",
+   "anio": 1582,
+   "mes": 10,
+   "dia": 15,
+   "hacia": "juliano",
+   "resultado": [
+    1582,
+    10,
+    5
+   ]
+  },
+  {
+   "desde": "juliano",
+   "anio": 1582,
+   "mes": 10,
+   "dia": 4,
+   "hacia": "gregoriano",
+   "resultado": [
+    1582,
+    10,
+    14
+   ]
+  },
+  {
+   "desde": "juliano",
+   "anio": 1752,
+   "mes": 9,
+   "dia": 2,
+   "hacia": "gregoriano",
+   "resultado": [
+    1752,
+    9,
+    13
+   ]
+  },
+  {
+   "desde": "gregoriano",
+   "anio": 2000,
+   "mes": 1,
+   "dia": 1,
+   "hacia": "juliano",
+   "resultado": [
+    1999,
+    12,
+    19
+   ]
+  },
+  {
+   "desde": "juliano",
+   "anio": 1,
+   "mes": 1,
+   "dia": 1,
+   "hacia": "gregoriano",
+   "resultado": [
+    0,
+    12,
+    30
+   ]
+  },
+  {
+   "desde": "gregoriano",
+   "anio": 1918,
+   "mes": 2,
+   "dia": 14,
+   "hacia": "juliano",
+   "resultado": [
+    1918,
+    2,
+    1
+   ]
+  },
+  {
+   "desde": "juliano",
+   "anio": 1900,
+   "mes": 2,
+   "dia": 29,
+   "hacia": "gregoriano",
+   "resultado": [
+    1900,
+    3,
+    13
+   ]
+  },
+  {
+   "desde": "gregoriano",
+   "anio": 1987,
+   "mes": 1,
+   "dia": 27,
+   "hacia": "gregoriano",
+   "resultado": [
+    1987,
+    1,
+    27
+   ]
+  }
+ ],
+ "eras": [
+  {
+   "anio": 1,
+   "era": "dC",
+   "astronomico": 1
+  },
+  {
+   "anio": 2024,
+   "era": "dC",
+   "astronomico": 2024
+  },
+  {
+   "anio": 1,
+   "era": "aC",
+   "astronomico": 0
+  },
+  {
+   "anio": 44,
+   "era": "aC",
+   "astronomico": -43
+  },
+  {
+   "anio": 3001,
+   "era": "aC",
+   "astronomico": -3000
+  }
+ ],
+ "posiciones": [
+  {
+   "jd": 2451545,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 280.381167394,
+     "signo": "capricornio",
+     "grado": 10.381167394,
+     "margen_grados": 10.381167394,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 223.330289479,
+     "signo": "escorpio",
+     "grado": 13.330289479,
+     "margen_grados": 13.330289479,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 271.907924517,
+     "signo": "capricornio",
+     "grado": 1.907924517,
+     "margen_grados": 1.907924517,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 241.579460253,
+     "signo": "sagitario",
+     "grado": 1.579460253,
+     "margen_grados": 1.579460253,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 327.976814243,
+     "signo": "acuario",
+     "grado": 27.976814243,
+     "margen_grados": 2.023185757,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 25.353294487,
+     "signo": "aries",
+     "grado": 25.353294487,
+     "margen_grados": 4.646705513,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 40.239602583,
+     "signo": "tauro",
+     "grado": 10.239602583,
+     "margen_grados": 10.239602583,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 314.800204829,
+     "signo": "acuario",
+     "grado": 14.800204829,
+     "margen_grados": 14.800204829,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 303.191125567,
+     "signo": "acuario",
+     "grado": 3.191125567,
+     "margen_grados": 3.191125567,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 302.949122084,
+    "iluminacion": 0.228052954
+   }
+  },
+  {
+   "jd": 2451545,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 256.528107394,
+     "signo": "sagitario",
+     "grado": 16.528107394,
+     "margen_grados": 13.471892606,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 199.477229479,
+     "signo": "libra",
+     "grado": 19.477229479,
+     "margen_grados": 10.522770521,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 248.054864517,
+     "signo": "sagitario",
+     "grado": 8.054864517,
+     "margen_grados": 8.054864517,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 217.726400253,
+     "signo": "escorpio",
+     "grado": 7.726400253,
+     "margen_grados": 7.726400253,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 304.123754243,
+     "signo": "acuario",
+     "grado": 4.123754243,
+     "margen_grados": 4.123754243,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 1.500234487,
+     "signo": "aries",
+     "grado": 1.500234487,
+     "margen_grados": 1.500234487,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 16.386542583,
+     "signo": "aries",
+     "grado": 16.386542583,
+     "margen_grados": 13.613457417,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 290.947144829,
+     "signo": "capricornio",
+     "grado": 20.947144829,
+     "margen_grados": 9.052855171,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 279.338065567,
+     "signo": "capricornio",
+     "grado": 9.338065567,
+     "margen_grados": 9.338065567,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 302.949122084,
+    "iluminacion": 0.228052954
+   }
+  },
+  {
+   "jd": 2451545.3,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 280.686945763,
+     "signo": "capricornio",
+     "grado": 10.686945763,
+     "margen_grados": 10.686945763,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 226.93061584,
+     "signo": "escorpio",
+     "grado": 16.93061584,
+     "margen_grados": 13.06938416,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 272.375015943,
+     "signo": "capricornio",
+     "grado": 2.375015943,
+     "margen_grados": 2.375015943,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 241.942141448,
+     "signo": "sagitario",
+     "grado": 1.942141448,
+     "margen_grados": 1.942141448,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 328.209558911,
+     "signo": "acuario",
+     "grado": 28.209558911,
+     "margen_grados": 1.790441089,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 25.365610003,
+     "signo": "aries",
+     "grado": 25.365610003,
+     "margen_grados": 4.634389997,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 40.233806308,
+     "signo": "tauro",
+     "grado": 10.233806308,
+     "margen_grados": 10.233806308,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 314.815346551,
+     "signo": "acuario",
+     "grado": 14.815346551,
+     "margen_grados": 14.815346551,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 303.201818472,
+     "signo": "acuario",
+     "grado": 3.201818472,
+     "margen_grados": 3.201818472,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 306.243670078,
+    "iluminacion": 0.204389725
+   }
+  },
+  {
+   "jd": 2451545.3,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 256.833874289,
+     "signo": "sagitario",
+     "grado": 16.833874289,
+     "margen_grados": 13.166125711,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 203.077544366,
+     "signo": "libra",
+     "grado": 23.077544366,
+     "margen_grados": 6.922455634,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 248.521944469,
+     "signo": "sagitario",
+     "grado": 8.521944469,
+     "margen_grados": 8.521944469,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 218.089069974,
+     "signo": "escorpio",
+     "grado": 8.089069974,
+     "margen_grados": 8.089069974,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 304.356487437,
+     "signo": "acuario",
+     "grado": 4.356487437,
+     "margen_grados": 4.356487437,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 1.512538529,
+     "signo": "aries",
+     "grado": 1.512538529,
+     "margen_grados": 1.512538529,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 16.380734834,
+     "signo": "aries",
+     "grado": 16.380734834,
+     "margen_grados": 13.619265166,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 290.962275077,
+     "signo": "capricornio",
+     "grado": 20.962275077,
+     "margen_grados": 9.037724923,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 279.348746998,
+     "signo": "capricornio",
+     "grado": 9.348746998,
+     "margen_grados": 9.348746998,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 306.243670078,
+    "iluminacion": 0.204389725
+   }
+  },
+  {
+   "jd": 2378495.001,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 278.908313184,
+     "signo": "capricornio",
+     "grado": 8.908313184,
+     "margen_grados": 8.908313184,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 329.197617265,
+     "signo": "acuario",
+     "grado": 29.197617265,
+     "margen_grados": 0.802382735,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 269.783098647,
+     "signo": "sagitario",
+     "grado": 29.783098647,
+     "margen_grados": 0.216901353,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 232.073168384,
+     "signo": "escorpio",
+     "grado": 22.073168384,
+     "margen_grados": 7.926831616,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 243.310497271,
+     "signo": "sagitario",
+     "grado": 3.310497271,
+     "margen_grados": 3.310497271,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 84.794644442,
+     "signo": "geminis",
+     "grado": 24.794644442,
+     "margen_grados": 5.205355558,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 128.731890126,
+     "signo": "leo",
+     "grado": 8.731890126,
+     "margen_grados": 8.731890126,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 177.115317587,
+     "signo": "virgo",
+     "grado": 27.115317587,
+     "margen_grados": 2.884682413,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 226.602729901,
+     "signo": "escorpio",
+     "grado": 16.602729901,
+     "margen_grados": 13.397270099,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "creciente",
+    "elongacion": 50.289304081,
+    "iluminacion": 0.180544281
+   }
+  },
+  {
+   "jd": 2378495.001,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 257.849142035,
+     "signo": "sagitario",
+     "grado": 17.849142035,
+     "margen_grados": 12.150857965,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 308.138446116,
+     "signo": "acuario",
+     "grado": 8.138446116,
+     "margen_grados": 8.138446116,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 248.723927498,
+     "signo": "sagitario",
+     "grado": 8.723927498,
+     "margen_grados": 8.723927498,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 211.013997235,
+     "signo": "escorpio",
+     "grado": 1.013997235,
+     "margen_grados": 1.013997235,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 222.251326122,
+     "signo": "escorpio",
+     "grado": 12.251326122,
+     "margen_grados": 12.251326122,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 63.735473293,
+     "signo": "geminis",
+     "grado": 3.735473293,
+     "margen_grados": 3.735473293,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 107.672718976,
+     "signo": "cancer",
+     "grado": 17.672718976,
+     "margen_grados": 12.327281024,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 156.056146438,
+     "signo": "virgo",
+     "grado": 6.056146438,
+     "margen_grados": 6.056146438,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 205.543558752,
+     "signo": "libra",
+     "grado": 25.543558752,
+     "margen_grados": 4.456441248,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "creciente",
+    "elongacion": 50.289304081,
+    "iluminacion": 0.180544281
+   }
+  },
+  {
+   "jd": 2378494.999,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 278.907319605,
+     "signo": "capricornio",
+     "grado": 8.907319605,
+     "margen_grados": 8.907319605,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 329.171277249,
+     "signo": "acuario",
+     "grado": 29.171277249,
+     "margen_grados": 0.828722751,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 269.787402993,
+     "signo": "sagitario",
+     "grado": 29.787402993,
+     "margen_grados": 0.212597007,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 232.073373468,
+     "signo": "escorpio",
+     "grado": 22.073373468,
+     "margen_grados": 7.926626532,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 243.308262568,
+     "signo": "sagitario",
+     "grado": 3.308262568,
+     "margen_grados": 3.308262568,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 84.722199169,
+     "signo": "geminis",
+     "grado": 24.722199169,
+     "margen_grados": 5.277800831,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 129.004004684,
+     "signo": "leo",
+     "grado": 9.004004684,
+     "margen_grados": 9.004004684,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 176.843280006,
+     "signo": "virgo",
+     "grado": 26.843280006,
+     "margen_grados": 3.156719994,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 226.633544714,
+     "signo": "escorpio",
+     "grado": 16.633544714,
+     "margen_grados": 13.366455286,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "creciente",
+    "elongacion": 50.263957644,
+    "iluminacion": 0.180374156
+   }
+  },
+  {
+   "jd": 2378494.999,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 257.848148532,
+     "signo": "sagitario",
+     "grado": 17.848148532,
+     "margen_grados": 12.151851468,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 308.112106176,
+     "signo": "acuario",
+     "grado": 8.112106176,
+     "margen_grados": 8.112106176,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 248.72823192,
+     "signo": "sagitario",
+     "grado": 8.72823192,
+     "margen_grados": 8.72823192,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 211.014202395,
+     "signo": "escorpio",
+     "grado": 1.014202395,
+     "margen_grados": 1.014202395,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 222.249091495,
+     "signo": "escorpio",
+     "grado": 12.249091495,
+     "margen_grados": 12.249091495,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 63.663028096,
+     "signo": "geminis",
+     "grado": 3.663028096,
+     "margen_grados": 3.663028096,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 107.944833611,
+     "signo": "cancer",
+     "grado": 17.944833611,
+     "margen_grados": 12.055166389,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 155.784108933,
+     "signo": "virgo",
+     "grado": 5.784108933,
+     "margen_grados": 5.784108933,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 205.574373641,
+     "signo": "libra",
+     "grado": 25.574373641,
+     "margen_grados": 4.425626359,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "creciente",
+    "elongacion": 50.263957644,
+    "iluminacion": 0.180374156
+   }
+  },
+  {
+   "jd": 2469807.499,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 280.75253784,
+     "signo": "capricornio",
+     "grado": 10.75253784,
+     "margen_grados": 10.75253784,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 18.671787656,
+     "signo": "aries",
+     "grado": 18.671787656,
+     "margen_grados": 11.328212344,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 270.054700152,
+     "signo": "capricornio",
+     "grado": 0.054700152,
+     "margen_grados": 0.054700152,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 281.258536709,
+     "signo": "capricornio",
+     "grado": 11.258536709,
+     "margen_grados": 11.258536709,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 227.722909793,
+     "signo": "escorpio",
+     "grado": 17.722909793,
+     "margen_grados": 12.277090207,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 121.746517308,
+     "signo": "leo",
+     "grado": 1.746517308,
+     "margen_grados": 1.746517308,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 297.541830888,
+     "signo": "capricornio",
+     "grado": 27.541830888,
+     "margen_grados": 2.458169112,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 170.582345306,
+     "signo": "virgo",
+     "grado": 20.582345306,
+     "margen_grados": 9.417654694,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 53.582121117,
+     "signo": "tauro",
+     "grado": 23.582121117,
+     "margen_grados": 6.417878883,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_creciente",
+    "elongacion": 97.919249816,
+    "iluminacion": 0.568888661
+   }
+  },
+  {
+   "jd": 2469807.499,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 256.201005656,
+     "signo": "sagitario",
+     "grado": 16.201005656,
+     "margen_grados": 13.798994344,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 354.120255472,
+     "signo": "piscis",
+     "grado": 24.120255472,
+     "margen_grados": 5.879744528,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 245.503167968,
+     "signo": "sagitario",
+     "grado": 5.503167968,
+     "margen_grados": 5.503167968,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 256.707004525,
+     "signo": "sagitario",
+     "grado": 16.707004525,
+     "margen_grados": 13.292995475,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 203.171377609,
+     "signo": "libra",
+     "grado": 23.171377609,
+     "margen_grados": 6.828622391,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 97.194985124,
+     "signo": "cancer",
+     "grado": 7.194985124,
+     "margen_grados": 7.194985124,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 272.990298704,
+     "signo": "capricornio",
+     "grado": 2.990298704,
+     "margen_grados": 2.990298704,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 146.030813122,
+     "signo": "leo",
+     "grado": 26.030813122,
+     "margen_grados": 3.969186878,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 29.030588933,
+     "signo": "aries",
+     "grado": 29.030588933,
+     "margen_grados": 0.969411067,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_creciente",
+    "elongacion": 97.919249816,
+    "iluminacion": 0.568888661
+   }
+  },
+  {
+   "jd": 2469807.501,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 280.754576337,
+     "signo": "capricornio",
+     "grado": 10.754576337,
+     "margen_grados": 10.754576337,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.07,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 18.698774762,
+     "signo": "aries",
+     "grado": 18.698774762,
+     "margen_grados": 11.301225238,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.73,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 270.052787473,
+     "signo": "capricornio",
+     "grado": 0.052787473,
+     "margen_grados": 0.052787473,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.09,
+     "dudoso": true
+    },
+    "venus": {
+     "longitud": 281.261053697,
+     "signo": "capricornio",
+     "grado": 11.261053697,
+     "margen_grados": 11.261053697,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.09,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 227.724180959,
+     "signo": "escorpio",
+     "grado": 17.724180959,
+     "margen_grados": 12.275819041,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.07,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 121.746280941,
+     "signo": "leo",
+     "grado": 1.746280941,
+     "margen_grados": 1.746280941,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.27,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 297.542061645,
+     "signo": "capricornio",
+     "grado": 27.542061645,
+     "margen_grados": 2.457938355,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.41,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 170.582333025,
+     "signo": "virgo",
+     "grado": 20.582333025,
+     "margen_grados": 9.417666975,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.4,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 53.582086893,
+     "signo": "tauro",
+     "grado": 23.582086893,
+     "margen_grados": 6.417913107,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.11,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_creciente",
+    "elongacion": 97.944198425,
+    "iluminacion": 0.569104296
+   }
+  },
+  {
+   "jd": 2469807.501,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 256.203044077,
+     "signo": "sagitario",
+     "grado": 16.203044077,
+     "margen_grados": 13.796955923,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.07,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 354.147242502,
+     "signo": "piscis",
+     "grado": 24.147242502,
+     "margen_grados": 5.852757498,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.73,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 245.501255212,
+     "signo": "sagitario",
+     "grado": 5.501255212,
+     "margen_grados": 5.501255212,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.09,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 256.709521436,
+     "signo": "sagitario",
+     "grado": 16.709521436,
+     "margen_grados": 13.290478564,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.09,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 203.172648698,
+     "signo": "libra",
+     "grado": 23.172648698,
+     "margen_grados": 6.827351302,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.07,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 97.194748681,
+     "signo": "cancer",
+     "grado": 7.194748681,
+     "margen_grados": 7.194748681,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.27,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 272.990529384,
+     "signo": "capricornio",
+     "grado": 2.990529384,
+     "margen_grados": 2.990529384,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.41,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 146.030800764,
+     "signo": "leo",
+     "grado": 26.030800764,
+     "margen_grados": 3.969199236,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.4,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 29.030554632,
+     "signo": "aries",
+     "grado": 29.030554632,
+     "margen_grados": 0.969445368,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.11,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_creciente",
+    "elongacion": 97.944198425,
+    "iluminacion": 0.569104296
+   }
+  },
+  {
+   "jd": 625308.5,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 258.736773355,
+     "signo": "sagitario",
+     "grado": 18.736773355,
+     "margen_grados": 11.263226645,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.09,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 134.891547091,
+     "signo": "leo",
+     "grado": 14.891547091,
+     "margen_grados": 14.891547091,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.91,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 240.800517284,
+     "signo": "sagitario",
+     "grado": 0.800517284,
+     "margen_grados": 0.800517284,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.13,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 285.702953561,
+     "signo": "capricornio",
+     "grado": 15.702953561,
+     "margen_grados": 14.297046439,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.11,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 186.878170142,
+     "signo": "libra",
+     "grado": 6.878170142,
+     "margen_grados": 6.878170142,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.11,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 149.394827402,
+     "signo": "leo",
+     "grado": 29.394827402,
+     "margen_grados": 0.605172598,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.23,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 84.399724433,
+     "signo": "geminis",
+     "grado": 24.399724433,
+     "margen_grados": 5.600275567,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 56.358511354,
+     "signo": "tauro",
+     "grado": 26.358511354,
+     "margen_grados": 3.641488646,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.39,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 113.354710383,
+     "signo": "cancer",
+     "grado": 23.354710383,
+     "margen_grados": 6.645289617,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.13,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "gibosa_menguante",
+    "elongacion": 236.154773737,
+    "iluminacion": 0.778475689
+   }
+  },
+  {
+   "jd": 625308.5,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 304.730419252,
+     "signo": "acuario",
+     "grado": 4.730419252,
+     "margen_grados": 4.730419252,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.09,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 180.885192989,
+     "signo": "libra",
+     "grado": 0.885192989,
+     "margen_grados": 0.885192989,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.91,
+     "dudoso": true
+    },
+    "mercurio": {
+     "longitud": 286.794163181,
+     "signo": "capricornio",
+     "grado": 16.794163181,
+     "margen_grados": 13.205836819,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.13,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 331.696599459,
+     "signo": "piscis",
+     "grado": 1.696599459,
+     "margen_grados": 1.696599459,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.11,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 232.87181604,
+     "signo": "escorpio",
+     "grado": 22.87181604,
+     "margen_grados": 7.12818396,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.11,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 195.3884733,
+     "signo": "libra",
+     "grado": 15.3884733,
+     "margen_grados": 14.6115267,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.23,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 130.393370331,
+     "signo": "leo",
+     "grado": 10.393370331,
+     "margen_grados": 10.393370331,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 102.352157252,
+     "signo": "cancer",
+     "grado": 12.352157252,
+     "margen_grados": 12.352157252,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.39,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 159.348356281,
+     "signo": "virgo",
+     "grado": 9.348356281,
+     "margen_grados": 9.348356281,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.13,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "gibosa_menguante",
+    "elongacion": 236.154773737,
+    "iluminacion": 0.778475689
+   }
+  },
+  {
+   "jd": 2817150.5,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 277.945516505,
+     "signo": "capricornio",
+     "grado": 7.945516505,
+     "margen_grados": 7.945516505,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.07,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 55.025404125,
+     "signo": "tauro",
+     "grado": 25.025404125,
+     "margen_grados": 4.974595875,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.73,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 279.552027542,
+     "signo": "capricornio",
+     "grado": 9.552027542,
+     "margen_grados": 9.552027542,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.09,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 255.676067771,
+     "signo": "sagitario",
+     "grado": 15.676067771,
+     "margen_grados": 14.323932229,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.09,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 74.880413991,
+     "signo": "geminis",
+     "grado": 14.880413991,
+     "margen_grados": 14.880413991,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.07,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 199.19855542,
+     "signo": "libra",
+     "grado": 19.19855542,
+     "margen_grados": 10.80144458,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.27,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 47.62678926,
+     "signo": "tauro",
+     "grado": 17.62678926,
+     "margen_grados": 12.37321074,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.41,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 301.130950944,
+     "signo": "acuario",
+     "grado": 1.130950944,
+     "margen_grados": 1.130950944,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.4,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 342.319841057,
+     "signo": "piscis",
+     "grado": 12.319841057,
+     "margen_grados": 12.319841057,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.11,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "gibosa_creciente",
+    "elongacion": 137.079887619,
+    "iluminacion": 0.866151951
+   }
+  },
+  {
+   "jd": 2817150.5,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 240.109415517,
+     "signo": "sagitario",
+     "grado": 0.109415517,
+     "margen_grados": 0.109415517,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.07,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 17.189303137,
+     "signo": "aries",
+     "grado": 17.189303137,
+     "margen_grados": 12.810696863,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.73,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 241.715926554,
+     "signo": "sagitario",
+     "grado": 1.715926554,
+     "margen_grados": 1.715926554,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.09,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 217.839966783,
+     "signo": "escorpio",
+     "grado": 7.839966783,
+     "margen_grados": 7.839966783,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.09,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 37.044313003,
+     "signo": "tauro",
+     "grado": 7.044313003,
+     "margen_grados": 7.044313003,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.07,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 161.362454432,
+     "signo": "virgo",
+     "grado": 11.362454432,
+     "margen_grados": 11.362454432,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.27,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 9.790688272,
+     "signo": "aries",
+     "grado": 9.790688272,
+     "margen_grados": 9.790688272,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.41,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 263.294849956,
+     "signo": "sagitario",
+     "grado": 23.294849956,
+     "margen_grados": 6.705150044,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.4,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 304.483740069,
+     "signo": "acuario",
+     "grado": 4.483740069,
+     "margen_grados": 4.483740069,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.11,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "gibosa_creciente",
+    "elongacion": 137.079887619,
+    "iluminacion": 0.866151951
+   }
+  },
+  {
+   "jd": 2299161,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 201.732467294,
+     "signo": "libra",
+     "grado": 21.732467294,
+     "margen_grados": 8.267532706,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 72.60011805,
+     "signo": "geminis",
+     "grado": 12.60011805,
+     "margen_grados": 12.60011805,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 196.325023559,
+     "signo": "libra",
+     "grado": 16.325023559,
+     "margen_grados": 13.674976441,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 167.746935898,
+     "signo": "virgo",
+     "grado": 17.746935898,
+     "margen_grados": 12.253064102,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 106.402856745,
+     "signo": "cancer",
+     "grado": 16.402856745,
+     "margen_grados": 13.597143255,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 312.365592245,
+     "signo": "acuario",
+     "grado": 12.365592245,
+     "margen_grados": 12.365592245,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 334.671800147,
+     "signo": "piscis",
+     "grado": 4.671800147,
+     "margen_grados": 4.671800147,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 319.517448128,
+     "signo": "acuario",
+     "grado": 19.517448128,
+     "margen_grados": 10.482551872,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 110.433666349,
+     "signo": "cancer",
+     "grado": 20.433666349,
+     "margen_grados": 9.566333651,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "gibosa_menguante",
+    "elongacion": 230.867650756,
+    "iluminacion": 0.815556932
+   }
+  },
+  {
+   "jd": 2299161,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 183.707524535,
+     "signo": "libra",
+     "grado": 3.707524535,
+     "margen_grados": 3.707524535,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 54.575175291,
+     "signo": "tauro",
+     "grado": 24.575175291,
+     "margen_grados": 5.424824709,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 178.3000808,
+     "signo": "virgo",
+     "grado": 28.3000808,
+     "margen_grados": 1.6999192,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 149.721993139,
+     "signo": "leo",
+     "grado": 29.721993139,
+     "margen_grados": 0.278006861,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 88.377913986,
+     "signo": "geminis",
+     "grado": 28.377913986,
+     "margen_grados": 1.622086014,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 294.340649485,
+     "signo": "capricornio",
+     "grado": 24.340649485,
+     "margen_grados": 5.659350515,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 316.646857388,
+     "signo": "acuario",
+     "grado": 16.646857388,
+     "margen_grados": 13.353142612,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 301.492505369,
+     "signo": "acuario",
+     "grado": 1.492505369,
+     "margen_grados": 1.492505369,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 92.40872359,
+     "signo": "cancer",
+     "grado": 2.40872359,
+     "margen_grados": 2.40872359,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "gibosa_menguante",
+    "elongacion": 230.867650756,
+    "iluminacion": 0.815556932
+   }
+  },
+  {
+   "jd": 2446822.75,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 306.76396869,
+     "signo": "acuario",
+     "grado": 6.76396869,
+     "margen_grados": 6.76396869,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 273.954160183,
+     "signo": "capricornio",
+     "grado": 3.954160183,
+     "margen_grados": 3.954160183,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 316.662556692,
+     "signo": "acuario",
+     "grado": 16.662556692,
+     "margen_grados": 13.337443308,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 260.27649616,
+     "signo": "sagitario",
+     "grado": 20.27649616,
+     "margen_grados": 9.72350384,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 13.088288955,
+     "signo": "aries",
+     "grado": 13.088288955,
+     "margen_grados": 13.088288955,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 352.399862257,
+     "signo": "piscis",
+     "grado": 22.399862257,
+     "margen_grados": 7.600137743,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 258.041908935,
+     "signo": "sagitario",
+     "grado": 18.041908935,
+     "margen_grados": 11.958091065,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 265.034226429,
+     "signo": "sagitario",
+     "grado": 25.034226429,
+     "margen_grados": 4.965773571,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 276.638921054,
+     "signo": "capricornio",
+     "grado": 6.638921054,
+     "margen_grados": 6.638921054,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 327.190191493,
+    "iluminacion": 0.079763072
+   }
+  },
+  {
+   "jd": 2446822.75,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 283.091517065,
+     "signo": "capricornio",
+     "grado": 13.091517065,
+     "margen_grados": 13.091517065,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 250.281708558,
+     "signo": "sagitario",
+     "grado": 10.281708558,
+     "margen_grados": 10.281708558,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 292.990105067,
+     "signo": "capricornio",
+     "grado": 22.990105067,
+     "margen_grados": 7.009894933,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 236.604044535,
+     "signo": "escorpio",
+     "grado": 26.604044535,
+     "margen_grados": 3.395955465,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 349.41583733,
+     "signo": "piscis",
+     "grado": 19.41583733,
+     "margen_grados": 10.58416267,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 328.727410632,
+     "signo": "acuario",
+     "grado": 28.727410632,
+     "margen_grados": 1.272589368,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 234.36945731,
+     "signo": "escorpio",
+     "grado": 24.36945731,
+     "margen_grados": 5.63054269,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 241.361774805,
+     "signo": "sagitario",
+     "grado": 1.361774805,
+     "margen_grados": 1.361774805,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 252.966469429,
+     "signo": "sagitario",
+     "grado": 12.966469429,
+     "margen_grados": 12.966469429,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 327.190191493,
+    "iluminacion": 0.079763072
+   }
+  },
+  {
+   "jd": 2415192.4,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 89.999597932,
+     "signo": "geminis",
+     "grado": 29.999597932,
+     "margen_grados": 0.000402068,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.03,
+     "dudoso": true
+    },
+    "luna": {
+     "longitud": 24.558924608,
+     "signo": "aries",
+     "grado": 24.558924608,
+     "margen_grados": 5.441075392,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 112.25310462,
+     "signo": "cancer",
+     "grado": 22.25310462,
+     "margen_grados": 7.74689538,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 113.51284036,
+     "signo": "cancer",
+     "grado": 23.51284036,
+     "margen_grados": 6.48715964,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 56.090019349,
+     "signo": "tauro",
+     "grado": 26.090019349,
+     "margen_grados": 3.909980651,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 242.992232409,
+     "signo": "sagitario",
+     "grado": 2.992232409,
+     "margen_grados": 2.992232409,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 272.043362797,
+     "signo": "capricornio",
+     "grado": 2.043362797,
+     "margen_grados": 2.043362797,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 249.655908385,
+     "signo": "sagitario",
+     "grado": 9.655908385,
+     "margen_grados": 9.655908385,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 86.844727997,
+     "signo": "geminis",
+     "grado": 26.844727997,
+     "margen_grados": 3.155272003,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 294.559326675,
+    "iluminacion": 0.292182382
+   }
+  },
+  {
+   "jd": 2415192.4,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 67.536888722,
+     "signo": "geminis",
+     "grado": 7.536888722,
+     "margen_grados": 7.536888722,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 2.096215398,
+     "signo": "aries",
+     "grado": 2.096215398,
+     "margen_grados": 2.096215398,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 89.79039541,
+     "signo": "geminis",
+     "grado": 29.79039541,
+     "margen_grados": 0.20960459,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 91.05013115,
+     "signo": "cancer",
+     "grado": 1.05013115,
+     "margen_grados": 1.05013115,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 33.627310139,
+     "signo": "tauro",
+     "grado": 3.627310139,
+     "margen_grados": 3.627310139,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 220.529523199,
+     "signo": "escorpio",
+     "grado": 10.529523199,
+     "margen_grados": 10.529523199,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 249.580653587,
+     "signo": "sagitario",
+     "grado": 9.580653587,
+     "margen_grados": 9.580653587,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 227.193199175,
+     "signo": "escorpio",
+     "grado": 17.193199175,
+     "margen_grados": 12.806800825,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 64.382018788,
+     "signo": "geminis",
+     "grado": 4.382018788,
+     "margen_grados": 4.382018788,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 294.559326675,
+    "iluminacion": 0.292182382
+   }
+  },
+  {
+   "jd": 2440423.3,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 117.87397698,
+     "signo": "cancer",
+     "grado": 27.87397698,
+     "margen_grados": 2.12602302,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 187.302892359,
+     "signo": "libra",
+     "grado": 7.302892359,
+     "margen_grados": 7.302892359,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 115.762835506,
+     "signo": "cancer",
+     "grado": 25.762835506,
+     "margen_grados": 4.237164494,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 74.99534835,
+     "signo": "geminis",
+     "grado": 14.99534835,
+     "margen_grados": 14.99534835,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 242.77305638,
+     "signo": "sagitario",
+     "grado": 2.77305638,
+     "margen_grados": 2.77305638,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 180.753083017,
+     "signo": "libra",
+     "grado": 0.753083017,
+     "margen_grados": 0.753083017,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 38.226917729,
+     "signo": "tauro",
+     "grado": 8.226917729,
+     "margen_grados": 8.226917729,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 180.701545157,
+     "signo": "libra",
+     "grado": 0.701545157,
+     "margen_grados": 0.701545157,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 236.024506332,
+     "signo": "escorpio",
+     "grado": 26.024506332,
+     "margen_grados": 3.975493668,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_creciente",
+    "elongacion": 69.428915379,
+    "iluminacion": 0.324315398
+   }
+  },
+  {
+   "jd": 2440423.3,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 94.446280349,
+     "signo": "cancer",
+     "grado": 4.446280349,
+     "margen_grados": 4.446280349,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 163.875195728,
+     "signo": "virgo",
+     "grado": 13.875195728,
+     "margen_grados": 13.875195728,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 92.335138874,
+     "signo": "cancer",
+     "grado": 2.335138874,
+     "margen_grados": 2.335138874,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 51.567651718,
+     "signo": "tauro",
+     "grado": 21.567651718,
+     "margen_grados": 8.432348282,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 219.345359749,
+     "signo": "escorpio",
+     "grado": 9.345359749,
+     "margen_grados": 9.345359749,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 157.325386386,
+     "signo": "virgo",
+     "grado": 7.325386386,
+     "margen_grados": 7.325386386,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 14.799221097,
+     "signo": "aries",
+     "grado": 14.799221097,
+     "margen_grados": 14.799221097,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 157.273848525,
+     "signo": "virgo",
+     "grado": 7.273848525,
+     "margen_grados": 7.273848525,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 212.5968097,
+     "signo": "escorpio",
+     "grado": 2.5968097,
+     "margen_grados": 2.5968097,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_creciente",
+    "elongacion": 69.428915379,
+    "iluminacion": 0.324315398
+   }
+  },
+  {
+   "jd": 2110701,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 206.838627291,
+     "signo": "libra",
+     "grado": 26.838627291,
+     "margen_grados": 3.161372709,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 119.3459901,
+     "signo": "cancer",
+     "grado": 29.3459901,
+     "margen_grados": 0.6540099,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 212.814461483,
+     "signo": "escorpio",
+     "grado": 2.814461483,
+     "margen_grados": 2.814461483,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 209.571337453,
+     "signo": "libra",
+     "grado": 29.571337453,
+     "margen_grados": 0.428662547,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 252.691712645,
+     "signo": "sagitario",
+     "grado": 12.691712645,
+     "margen_grados": 12.691712645,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 152.12181606,
+     "signo": "virgo",
+     "grado": 2.12181606,
+     "margen_grados": 2.12181606,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 163.219573188,
+     "signo": "virgo",
+     "grado": 13.219573188,
+     "margen_grados": 13.219573188,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 264.814903748,
+     "signo": "sagitario",
+     "grado": 24.814903748,
+     "margen_grados": 5.185096252,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 54.037578388,
+     "signo": "tauro",
+     "grado": 24.037578388,
+     "margen_grados": 5.962421612,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_menguante",
+    "elongacion": 272.507362809,
+    "iluminacion": 0.478126115
+   }
+  },
+  {
+   "jd": 2110701,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 196.021573648,
+     "signo": "libra",
+     "grado": 16.021573648,
+     "margen_grados": 13.978426352,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 108.528936458,
+     "signo": "cancer",
+     "grado": 18.528936458,
+     "margen_grados": 11.471063542,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 201.997407841,
+     "signo": "libra",
+     "grado": 21.997407841,
+     "margen_grados": 8.002592159,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 198.754283811,
+     "signo": "libra",
+     "grado": 18.754283811,
+     "margen_grados": 11.245716189,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 241.874659002,
+     "signo": "sagitario",
+     "grado": 1.874659002,
+     "margen_grados": 1.874659002,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 141.304762417,
+     "signo": "leo",
+     "grado": 21.304762417,
+     "margen_grados": 8.695237583,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 152.402519546,
+     "signo": "virgo",
+     "grado": 2.402519546,
+     "margen_grados": 2.402519546,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 253.997850106,
+     "signo": "sagitario",
+     "grado": 13.997850106,
+     "margen_grados": 13.997850106,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 43.220524746,
+     "signo": "tauro",
+     "grado": 13.220524746,
+     "margen_grados": 13.220524746,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_menguante",
+    "elongacion": 272.507362809,
+    "iluminacion": 0.478126115
+   }
+  },
+  {
+   "jd": 1705061,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 352.679172375,
+     "signo": "piscis",
+     "grado": 22.679172375,
+     "margen_grados": 7.320827625,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 175.096384767,
+     "signo": "virgo",
+     "grado": 25.096384767,
+     "margen_grados": 4.903615233,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 337.478653913,
+     "signo": "piscis",
+     "grado": 7.478653913,
+     "margen_grados": 7.478653913,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 35.80740461,
+     "signo": "tauro",
+     "grado": 5.80740461,
+     "margen_grados": 5.80740461,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 70.815345305,
+     "signo": "geminis",
+     "grado": 10.815345305,
+     "margen_grados": 10.815345305,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 266.045751735,
+     "signo": "sagitario",
+     "grado": 26.045751735,
+     "margen_grados": 3.954248265,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 248.139483426,
+     "signo": "sagitario",
+     "grado": 8.139483426,
+     "margen_grados": 8.139483426,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 172.019000081,
+     "signo": "virgo",
+     "grado": 22.019000081,
+     "margen_grados": 7.980999919,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 129.753941736,
+     "signo": "leo",
+     "grado": 9.753941736,
+     "margen_grados": 9.753941736,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "llena",
+    "elongacion": 182.417212393,
+    "iluminacion": 0.999555103
+   }
+  },
+  {
+   "jd": 1705061,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 357.376329395,
+     "signo": "piscis",
+     "grado": 27.376329395,
+     "margen_grados": 2.623670605,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 179.793541788,
+     "signo": "virgo",
+     "grado": 29.793541788,
+     "margen_grados": 0.206458212,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.21,
+     "dudoso": true
+    },
+    "mercurio": {
+     "longitud": 342.175810934,
+     "signo": "piscis",
+     "grado": 12.175810934,
+     "margen_grados": 12.175810934,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 40.50456163,
+     "signo": "tauro",
+     "grado": 10.50456163,
+     "margen_grados": 10.50456163,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 75.512502325,
+     "signo": "geminis",
+     "grado": 15.512502325,
+     "margen_grados": 14.487497675,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 270.742908756,
+     "signo": "capricornio",
+     "grado": 0.742908756,
+     "margen_grados": 0.742908756,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 252.836640446,
+     "signo": "sagitario",
+     "grado": 12.836640446,
+     "margen_grados": 12.836640446,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 176.716157101,
+     "signo": "virgo",
+     "grado": 26.716157101,
+     "margen_grados": 3.283842899,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 134.451098756,
+     "signo": "leo",
+     "grado": 14.451098756,
+     "margen_grados": 14.451098756,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "llena",
+    "elongacion": 182.417212393,
+    "iluminacion": 0.999555103
+   }
+  },
+  {
+   "jd": 1721424,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 279.894583774,
+     "signo": "capricornio",
+     "grado": 9.894583774,
+     "margen_grados": 9.894583774,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 140.577440625,
+     "signo": "leo",
+     "grado": 20.577440625,
+     "margen_grados": 9.422559375,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 285.340038989,
+     "signo": "capricornio",
+     "grado": 15.340038989,
+     "margen_grados": 14.659961011,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 325.731984773,
+     "signo": "acuario",
+     "grado": 25.731984773,
+     "margen_grados": 4.268015227,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 11.253583206,
+     "signo": "aries",
+     "grado": 11.253583206,
+     "margen_grados": 11.253583206,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 189.216916659,
+     "signo": "libra",
+     "grado": 9.216916659,
+     "margen_grados": 9.216916659,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 71.393553086,
+     "signo": "geminis",
+     "grado": 11.393553086,
+     "margen_grados": 11.393553086,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 355.960565368,
+     "signo": "piscis",
+     "grado": 25.960565368,
+     "margen_grados": 4.039434632,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 229.604159597,
+     "signo": "escorpio",
+     "grado": 19.604159597,
+     "margen_grados": 10.395840403,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "gibosa_menguante",
+    "elongacion": 220.682856851,
+    "iluminacion": 0.879164706
+   }
+  },
+  {
+   "jd": 1721424,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 283.965917333,
+     "signo": "capricornio",
+     "grado": 13.965917333,
+     "margen_grados": 13.965917333,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 144.648774184,
+     "signo": "leo",
+     "grado": 24.648774184,
+     "margen_grados": 5.351225816,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 289.411372547,
+     "signo": "capricornio",
+     "grado": 19.411372547,
+     "margen_grados": 10.588627453,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 329.803318331,
+     "signo": "acuario",
+     "grado": 29.803318331,
+     "margen_grados": 0.196681669,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 15.324916764,
+     "signo": "aries",
+     "grado": 15.324916764,
+     "margen_grados": 14.675083236,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 193.288250217,
+     "signo": "libra",
+     "grado": 13.288250217,
+     "margen_grados": 13.288250217,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 75.464886645,
+     "signo": "geminis",
+     "grado": 15.464886645,
+     "margen_grados": 14.535113355,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 0.031898926,
+     "signo": "aries",
+     "grado": 0.031898926,
+     "margen_grados": 0.031898926,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.52,
+     "dudoso": true
+    },
+    "neptuno": {
+     "longitud": 233.675493156,
+     "signo": "escorpio",
+     "grado": 23.675493156,
+     "margen_grados": 6.324506844,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "gibosa_menguante",
+    "elongacion": 220.682856851,
+    "iluminacion": 0.879164706
+   }
+  },
+  {
+   "jd": 1355932.6,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 34.184523806,
+     "signo": "tauro",
+     "grado": 4.184523806,
+     "margen_grados": 4.184523806,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 350.833809638,
+     "signo": "piscis",
+     "grado": 20.833809638,
+     "margen_grados": 9.166190362,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 34.723254794,
+     "signo": "tauro",
+     "grado": 4.723254794,
+     "margen_grados": 4.723254794,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 75.302180394,
+     "signo": "geminis",
+     "grado": 15.302180394,
+     "margen_grados": 14.697819606,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 29.981402991,
+     "signo": "aries",
+     "grado": 29.981402991,
+     "margen_grados": 0.018597009,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.1,
+     "dudoso": true
+    },
+    "jupiter": {
+     "longitud": 40.737490926,
+     "signo": "tauro",
+     "grado": 10.737490926,
+     "margen_grados": 10.737490926,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 69.708195669,
+     "signo": "geminis",
+     "grado": 9.708195669,
+     "margen_grados": 9.708195669,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 16.462286172,
+     "signo": "aries",
+     "grado": 16.462286172,
+     "margen_grados": 13.537713828,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 187.658954679,
+     "signo": "libra",
+     "grado": 7.658954679,
+     "margen_grados": 7.658954679,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 316.649285832,
+    "iluminacion": 0.136417283
+   }
+  },
+  {
+   "jd": 1355932.6,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 52.234534455,
+     "signo": "tauro",
+     "grado": 22.234534455,
+     "margen_grados": 7.765465545,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 8.883820287,
+     "signo": "aries",
+     "grado": 8.883820287,
+     "margen_grados": 8.883820287,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.21,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 52.773265443,
+     "signo": "tauro",
+     "grado": 22.773265443,
+     "margen_grados": 7.226734557,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 93.352191042,
+     "signo": "cancer",
+     "grado": 3.352191042,
+     "margen_grados": 3.352191042,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 48.03141364,
+     "signo": "tauro",
+     "grado": 18.03141364,
+     "margen_grados": 11.96858636,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.1,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 58.787501575,
+     "signo": "tauro",
+     "grado": 28.787501575,
+     "margen_grados": 1.212498425,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.17,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 87.758206318,
+     "signo": "geminis",
+     "grado": 27.758206318,
+     "margen_grados": 2.241793682,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.49,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 34.51229682,
+     "signo": "tauro",
+     "grado": 4.51229682,
+     "margen_grados": 4.51229682,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.52,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 205.708965327,
+     "signo": "libra",
+     "grado": 25.708965327,
+     "margen_grados": 4.291034673,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.2,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "menguante",
+    "elongacion": 316.649285832,
+    "iluminacion": 0.136417283
+   }
+  },
+  {
+   "jd": 2460665.9,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 270.02033493,
+     "signo": "capricornio",
+     "grado": 0.02033493,
+     "margen_grados": 0.02033493,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": true
+    },
+    "luna": {
+     "longitud": 163.278225972,
+     "signo": "virgo",
+     "grado": 13.278225972,
+     "margen_grados": 13.278225972,
+     "signo_vecino": "leo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 248.588876846,
+     "signo": "sagitario",
+     "grado": 8.588876846,
+     "margen_grados": 8.588876846,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 316.096766773,
+     "signo": "acuario",
+     "grado": 16.096766773,
+     "margen_grados": 13.903233227,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 124.749123925,
+     "signo": "leo",
+     "grado": 4.749123925,
+     "margen_grados": 4.749123925,
+     "signo_vecino": "cancer",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 74.409152714,
+     "signo": "geminis",
+     "grado": 14.409152714,
+     "margen_grados": 14.409152714,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 343.873527299,
+     "signo": "piscis",
+     "grado": 13.873527299,
+     "margen_grados": 13.873527299,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 53.938917191,
+     "signo": "tauro",
+     "grado": 23.938917191,
+     "margen_grados": 6.061082809,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 357.176004857,
+     "signo": "piscis",
+     "grado": 27.176004857,
+     "margen_grados": 2.823995143,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_menguante",
+    "elongacion": 253.257891042,
+    "iluminacion": 0.644032192
+   }
+  },
+  {
+   "jd": 2460665.9,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 245.818434668,
+     "signo": "sagitario",
+     "grado": 5.818434668,
+     "margen_grados": 5.818434668,
+     "signo_vecino": "escorpio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 139.07632571,
+     "signo": "leo",
+     "grado": 19.07632571,
+     "margen_grados": 10.92367429,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 224.386976584,
+     "signo": "escorpio",
+     "grado": 14.386976584,
+     "margen_grados": 14.386976584,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 291.894866511,
+     "signo": "capricornio",
+     "grado": 21.894866511,
+     "margen_grados": 8.105133489,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 100.547223663,
+     "signo": "cancer",
+     "grado": 10.547223663,
+     "margen_grados": 10.547223663,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 50.207252451,
+     "signo": "tauro",
+     "grado": 20.207252451,
+     "margen_grados": 9.792747549,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 319.671627036,
+     "signo": "acuario",
+     "grado": 19.671627036,
+     "margen_grados": 10.328372964,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 29.737016928,
+     "signo": "aries",
+     "grado": 29.737016928,
+     "margen_grados": 0.262983072,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 332.974104595,
+     "signo": "piscis",
+     "grado": 2.974104595,
+     "margen_grados": 2.974104595,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "cuarto_menguante",
+    "elongacion": 253.257891042,
+    "iluminacion": 0.644032192
+   }
+  },
+  {
+   "jd": 2462581.1,
+   "sistema": "tropical",
+   "cuerpos": {
+    "sol": {
+     "longitud": 0.024281642,
+     "signo": "aries",
+     "grado": 0.024281642,
+     "margen_grados": 0.024281642,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": true
+    },
+    "luna": {
+     "longitud": 191.68623656,
+     "signo": "libra",
+     "grado": 11.68623656,
+     "margen_grados": 11.68623656,
+     "signo_vecino": "virgo",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 10.368832335,
+     "signo": "aries",
+     "grado": 10.368832335,
+     "margen_grados": 10.368832335,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 313.469578041,
+     "signo": "acuario",
+     "grado": 13.469578041,
+     "margen_grados": 13.469578041,
+     "signo_vecino": "capricornio",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 15.978766267,
+     "signo": "aries",
+     "grado": 15.978766267,
+     "margen_grados": 14.021233733,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 237.574495415,
+     "signo": "escorpio",
+     "grado": 27.574495415,
+     "margen_grados": 2.425504585,
+     "signo_vecino": "sagitario",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 51.32358504,
+     "signo": "tauro",
+     "grado": 21.32358504,
+     "margen_grados": 8.67641496,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 74.845493996,
+     "signo": "geminis",
+     "grado": 14.845493996,
+     "margen_grados": 14.845493996,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 10.397504644,
+     "signo": "aries",
+     "grado": 10.397504644,
+     "margen_grados": 10.397504644,
+     "signo_vecino": "piscis",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "llena",
+    "elongacion": 191.661954918,
+    "iluminacion": 0.989678624
+   }
+  },
+  {
+   "jd": 2462581.1,
+   "sistema": "sideral",
+   "cuerpos": {
+    "sol": {
+     "longitud": 335.749132153,
+     "signo": "piscis",
+     "grado": 5.749132153,
+     "margen_grados": 5.749132153,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "luna": {
+     "longitud": 167.411087071,
+     "signo": "virgo",
+     "grado": 17.411087071,
+     "margen_grados": 12.588912929,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "mercurio": {
+     "longitud": 346.093682846,
+     "signo": "piscis",
+     "grado": 16.093682846,
+     "margen_grados": 13.906317154,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "venus": {
+     "longitud": 289.194428553,
+     "signo": "capricornio",
+     "grado": 19.194428553,
+     "margen_grados": 10.805571447,
+     "signo_vecino": "acuario",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    },
+    "marte": {
+     "longitud": 351.703616778,
+     "signo": "piscis",
+     "grado": 21.703616778,
+     "margen_grados": 8.296383222,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.04,
+     "dudoso": false
+    },
+    "jupiter": {
+     "longitud": 213.299345926,
+     "signo": "escorpio",
+     "grado": 3.299345926,
+     "margen_grados": 3.299345926,
+     "signo_vecino": "libra",
+     "incertidumbre_grados": 0.19,
+     "dudoso": false
+    },
+    "saturno": {
+     "longitud": 27.048435551,
+     "signo": "aries",
+     "grado": 27.048435551,
+     "margen_grados": 2.951564449,
+     "signo_vecino": "tauro",
+     "incertidumbre_grados": 0.26,
+     "dudoso": false
+    },
+    "urano": {
+     "longitud": 50.570344507,
+     "signo": "tauro",
+     "grado": 20.570344507,
+     "margen_grados": 9.429655493,
+     "signo_vecino": "geminis",
+     "incertidumbre_grados": 0.05,
+     "dudoso": false
+    },
+    "neptuno": {
+     "longitud": 346.122355155,
+     "signo": "piscis",
+     "grado": 16.122355155,
+     "margen_grados": 13.877644845,
+     "signo_vecino": "aries",
+     "incertidumbre_grados": 0.03,
+     "dudoso": false
+    }
+   },
+   "luna": {
+    "fase": "llena",
+    "elongacion": 191.661954918,
+    "iluminacion": 0.989678624
+   }
+  }
+ ],
+ "dias": [
+  {
+   "calendario": "gregoriano",
+   "anio": 1987,
+   "mes": 1,
+   "dia": 27,
+   "opciones": {},
+   "preciso": false,
+   "signos": {
+    "sol": [
+     "acuario"
+    ],
+    "luna": [
+     "capricornio"
+    ],
+    "mercurio": [
+     "acuario"
+    ],
+    "venus": [
+     "sagitario"
+    ],
+    "marte": [
+     "aries"
+    ],
+    "jupiter": [
+     "piscis"
+    ],
+    "saturno": [
+     "sagitario"
+    ],
+    "urano": [
+     "sagitario"
+    ],
+    "neptuno": [
+     "capricornio"
+    ]
+   },
+   "longitudes": {
+    "sol": 307.018059883,
+    "luna": 277.723091304,
+    "mercurio": 317.096264821,
+    "venus": 260.546299392,
+    "marte": 13.262644564,
+    "jupiter": 352.450979212,
+    "saturno": 258.064612929,
+    "urano": 265.046473241,
+    "neptuno": 276.647352241
+   },
+   "fase": "menguante",
+   "fecha_calculada": {
+    "anio": 1987,
+    "mes": 1,
+    "dia": 27,
+    "calendario": "gregoriano"
+   }
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 1987,
+   "mes": 1,
+   "dia": 27,
+   "opciones": {
+    "hora": 14.5,
+    "zona": -5
+   },
+   "preciso": true,
+   "signos": {
+    "sol": [
+     "acuario"
+    ],
+    "luna": [
+     "capricornio"
+    ],
+    "mercurio": [
+     "acuario"
+    ],
+    "venus": [
+     "sagitario"
+    ],
+    "marte": [
+     "aries"
+    ],
+    "jupiter": [
+     "piscis"
+    ],
+    "saturno": [
+     "sagitario"
+    ],
+    "urano": [
+     "sagitario"
+    ],
+    "neptuno": [
+     "capricornio"
+    ]
+   },
+   "longitudes": {
+    "sol": 307.335652384,
+    "luna": 282.448706805,
+    "mercurio": 317.638293122,
+    "venus": 260.883936659,
+    "marte": 13.48057178,
+    "jupiter": 352.514996678,
+    "saturno": 258.092902906,
+    "urano": 265.061734976,
+    "neptuno": 276.65786786
+   },
+   "fase": "menguante",
+   "fecha_calculada": {
+    "anio": 1987,
+    "mes": 1,
+    "dia": 27,
+    "calendario": "gregoriano"
+   }
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2024,
+   "mes": 3,
+   "dia": 20,
+   "opciones": {
+    "sistema": "sideral"
+   },
+   "preciso": false,
+   "signos": {
+    "sol": [
+     "piscis"
+    ],
+    "luna": [
+     "cancer"
+    ],
+    "mercurio": [
+     "piscis"
+    ],
+    "venus": [
+     "acuario"
+    ],
+    "marte": [
+     "acuario"
+    ],
+    "jupiter": [
+     "aries"
+    ],
+    "saturno": [
+     "acuario"
+    ],
+    "urano": [
+     "aries"
+    ],
+    "neptuno": [
+     "piscis"
+    ]
+   },
+   "longitudes": {
+    "sol": 336.184865335,
+    "luna": 104.109203492,
+    "mercurio": 353.793566964,
+    "venus": 316.450099549,
+    "marte": 303.878652922,
+    "jupiter": 20.723227019,
+    "saturno": 318.153935833,
+    "urano": 26.098380627,
+    "neptuno": 333.285114345
+   },
+   "fase": "gibosa_creciente",
+   "fecha_calculada": {
+    "anio": 2024,
+    "mes": 3,
+    "dia": 20,
+    "calendario": "gregoriano"
+   }
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1066,
+   "mes": 10,
+   "dia": 14,
+   "opciones": {},
+   "preciso": false,
+   "signos": {
+    "sol": [
+     "libra"
+    ],
+    "luna": [
+     "cancer",
+     "leo"
+    ],
+    "mercurio": [
+     "escorpio"
+    ],
+    "venus": [
+     "libra",
+     "escorpio"
+    ],
+    "marte": [
+     "sagitario"
+    ],
+    "jupiter": [
+     "virgo"
+    ],
+    "saturno": [
+     "virgo"
+    ],
+    "urano": [
+     "sagitario"
+    ],
+    "neptuno": [
+     "tauro"
+    ]
+   },
+   "longitudes": {
+    "sol": 206.838627291,
+    "luna": 119.3459901,
+    "mercurio": 212.814461483,
+    "venus": 209.571337453,
+    "marte": 252.691712645,
+    "jupiter": 152.12181606,
+    "saturno": 163.219573188,
+    "urano": 264.814903748,
+    "neptuno": 54.037578388
+   },
+   "fase": "cuarto_menguante",
+   "fecha_calculada": {
+    "anio": 1066,
+    "mes": 10,
+    "dia": 14,
+    "calendario": "juliano"
+   }
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 1918,
+   "mes": 2,
+   "dia": 14,
+   "opciones": {
+    "hora": 0,
+    "zona": 3
+   },
+   "preciso": true,
+   "signos": {
+    "sol": [
+     "acuario"
+    ],
+    "luna": [
+     "piscis"
+    ],
+    "mercurio": [
+     "acuario"
+    ],
+    "venus": [
+     "acuario"
+    ],
+    "marte": [
+     "libra"
+    ],
+    "jupiter": [
+     "geminis"
+    ],
+    "saturno": [
+     "leo"
+    ],
+    "urano": [
+     "acuario"
+    ],
+    "neptuno": [
+     "leo"
+    ]
+   },
+   "longitudes": {
+    "sol": 324.372334244,
+    "luna": 359.047999752,
+    "mercurio": 305.100015108,
+    "venus": 318.209581813,
+    "marte": 182.437663177,
+    "jupiter": 61.982630745,
+    "saturno": 130.164369698,
+    "urano": 323.719590798,
+    "neptuno": 125.2145515
+   },
+   "fase": "creciente",
+   "fecha_calculada": {
+    "anio": 1918,
+    "mes": 2,
+    "dia": 14,
+    "calendario": "gregoriano"
+   }
+  },
+  {
+   "calendario": "juliano",
+   "anio": -44,
+   "mes": 3,
+   "dia": 15,
+   "opciones": {
+    "hora": 12,
+    "sistema": "sideral"
+   },
+   "preciso": true,
+   "signos": {
+    "sol": [
+     "piscis"
+    ],
+    "luna": [
+     "virgo"
+    ],
+    "mercurio": [
+     "piscis"
+    ],
+    "venus": [
+     "tauro"
+    ],
+    "marte": [
+     "geminis"
+    ],
+    "jupiter": [
+     "capricornio"
+    ],
+    "saturno": [
+     "sagitario"
+    ],
+    "urano": [
+     "virgo"
+    ],
+    "neptuno": [
+     "leo"
+    ]
+   },
+   "longitudes": {
+    "sol": 357.376329395,
+    "luna": 179.793541788,
+    "mercurio": 342.175810934,
+    "venus": 40.50456163,
+    "marte": 75.512502325,
+    "jupiter": 270.742908756,
+    "saturno": 252.836640446,
+    "urano": 176.716157101,
+    "neptuno": 134.451098756
+   },
+   "fase": "llena",
+   "fecha_calculada": {
+    "anio": -44,
+    "mes": 3,
+    "dia": 15,
+    "calendario": "juliano"
+   }
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2000,
+   "mes": 1,
+   "dia": 6,
+   "opciones": {},
+   "preciso": false,
+   "signos": {
+    "sol": [
+     "capricornio"
+    ],
+    "luna": [
+     "capricornio"
+    ],
+    "mercurio": [
+     "capricornio"
+    ],
+    "venus": [
+     "sagitario"
+    ],
+    "marte": [
+     "piscis"
+    ],
+    "jupiter": [
+     "aries"
+    ],
+    "saturno": [
+     "tauro"
+    ],
+    "urano": [
+     "acuario"
+    ],
+    "neptuno": [
+     "acuario"
+    ]
+   },
+   "longitudes": {
+    "sol": 285.477565853,
+    "luna": 282.651669285,
+    "mercurio": 279.758145771,
+    "venus": 247.636503889,
+    "marte": 331.855304664,
+    "jupiter": 25.597688739,
+    "saturno": 40.164618094,
+    "urano": 315.057386311,
+    "neptuno": 303.371558258
+   },
+   "fase": "nueva",
+   "fecha_calculada": {
+    "anio": 2000,
+    "mes": 1,
+    "dia": 6,
+    "calendario": "gregoriano"
+   }
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 2000,
+   "mes": 1,
+   "dia": 21,
+   "opciones": {
+    "zona": 9
+   },
+   "preciso": false,
+   "signos": {
+    "sol": [
+     "capricornio",
+     "acuario"
+    ],
+    "luna": [
+     "cancer",
+     "leo"
+    ],
+    "mercurio": [
+     "acuario"
+    ],
+    "venus": [
+     "sagitario"
+    ],
+    "marte": [
+     "piscis"
+    ],
+    "jupiter": [
+     "aries"
+    ],
+    "saturno": [
+     "tauro"
+    ],
+    "urano": [
+     "acuario"
+    ],
+    "neptuno": [
+     "acuario"
+    ]
+   },
+   "longitudes": {
+    "sol": 300.375905639,
+    "luna": 119.412624088,
+    "mercurio": 303.725655252,
+    "venus": 265.475746746,
+    "marte": 343.178539122,
+    "jupiter": 26.768370838,
+    "saturno": 40.213709643,
+    "urano": 315.857720245,
+    "neptuno": 303.918389251
+   },
+   "fase": "llena",
+   "fecha_calculada": {
+    "anio": 2000,
+    "mes": 1,
+    "dia": 21,
+    "calendario": "gregoriano"
+   }
+  },
+  {
+   "calendario": "juliano",
+   "anio": 3000,
+   "mes": 12,
+   "dia": 31,
+   "opciones": {
+    "hora": 23.5,
+    "zona": -14
+   },
+   "preciso": true,
+   "signos": {
+    "sol": [
+     "acuario"
+    ],
+    "luna": [
+     "aries"
+    ],
+    "mercurio": [
+     "acuario"
+    ],
+    "venus": [
+     "capricornio"
+    ],
+    "marte": [
+     "geminis"
+    ],
+    "jupiter": [
+     "libra"
+    ],
+    "saturno": [
+     "tauro"
+    ],
+    "urano": [
+     "acuario"
+    ],
+    "neptuno": [
+     "piscis"
+    ]
+   },
+   "longitudes": {
+    "sol": 301.928126967,
+    "luna": 6.394103979,
+    "mercurio": 317.133860587,
+    "venus": 285.189256969,
+    "marte": 73.190751851,
+    "jupiter": 200.976341439,
+    "saturno": 47.275007914,
+    "urano": 302.506972337,
+    "neptuno": 342.925640041
+   },
+   "fase": "creciente",
+   "fecha_calculada": {
+    "anio": 3000,
+    "mes": 12,
+    "dia": 31,
+    "calendario": "juliano"
+   }
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 3000,
+   "mes": 12,
+   "dia": 31,
+   "opciones": {
+    "hora": 23.5,
+    "zona": -14
+   },
+   "preciso": true,
+   "signos": {
+    "sol": [
+     "capricornio"
+    ],
+    "luna": [
+     "cancer"
+    ],
+    "mercurio": [
+     "capricornio"
+    ],
+    "venus": [
+     "sagitario"
+    ],
+    "marte": [
+     "geminis"
+    ],
+    "jupiter": [
+     "libra"
+    ],
+    "saturno": [
+     "tauro"
+    ],
+    "urano": [
+     "acuario"
+    ],
+    "neptuno": [
+     "piscis"
+    ]
+   },
+   "longitudes": {
+    "sol": 280.550112194,
+    "luna": 92.11674886,
+    "mercurio": 283.595635218,
+    "venus": 258.880029974,
+    "marte": 74.334644379,
+    "jupiter": 199.464690753,
+    "saturno": 47.540580982,
+    "urano": 301.275415707,
+    "neptuno": 342.373641206
+   },
+   "fase": "llena",
+   "fecha_calculada": {
+    "anio": 3000,
+    "mes": 12,
+    "dia": 31,
+    "calendario": "gregoriano"
+   }
+  },
+  {
+   "calendario": "juliano",
+   "anio": -3000,
+   "mes": 1,
+   "dia": 1,
+   "opciones": {
+    "hora": 0,
+    "zona": 14
+   },
+   "preciso": true,
+   "signos": {
+    "sol": [
+     "sagitario"
+    ],
+    "luna": [
+     "cancer"
+    ],
+    "mercurio": [
+     "escorpio"
+    ],
+    "venus": [
+     "capricornio"
+    ],
+    "marte": [
+     "libra"
+    ],
+    "jupiter": [
+     "leo"
+    ],
+    "saturno": [
+     "geminis"
+    ],
+    "urano": [
+     "tauro"
+    ],
+    "neptuno": [
+     "cancer"
+    ]
+   },
+   "longitudes": {
+    "sol": 257.146250166,
+    "luna": 114.500290904,
+    "mercurio": 238.35949221,
+    "venus": 283.757093722,
+    "marte": 185.835143671,
+    "jupiter": 149.359833787,
+    "saturno": 84.524094704,
+    "urano": 56.421352929,
+    "neptuno": 113.388155877
+   },
+   "fase": "gibosa_menguante",
+   "fecha_calculada": {
+    "anio": -3000,
+    "mes": 1,
+    "dia": 1,
+    "calendario": "juliano"
+   }
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": -3000,
+   "mes": 1,
+   "dia": 1,
+   "opciones": {
+    "hora": 0,
+    "zona": 14
+   },
+   "preciso": true,
+   "signos": {
+    "sol": [
+     "capricornio"
+    ],
+    "luna": [
+     "geminis"
+    ],
+    "mercurio": [
+     "capricornio"
+    ],
+    "venus": [
+     "acuario"
+    ],
+    "marte": [
+     "libra"
+    ],
+    "jupiter": [
+     "leo"
+    ],
+    "saturno": [
+     "geminis"
+    ],
+    "urano": [
+     "tauro"
+    ],
+    "neptuno": [
+     "cancer"
+    ]
+   },
+   "longitudes": {
+    "sol": 282.085435506,
+    "luna": 82.085620169,
+    "mercurio": 282.081974981,
+    "venus": 314.23265371,
+    "marte": 202.222428731,
+    "jupiter": 148.994930547,
+    "saturno": 82.586461302,
+    "urano": 55.580148824,
+    "neptuno": 112.778382038
+   },
+   "fase": "llena",
+   "fecha_calculada": {
+    "anio": -3000,
+    "mes": 1,
+    "dia": 1,
+    "calendario": "gregoriano"
+   }
+  },
+  {
+   "calendario": "juliano",
+   "anio": 3000,
+   "mes": 12,
+   "dia": 31,
+   "opciones": {},
+   "preciso": false,
+   "signos": {
+    "sol": [
+     "acuario"
+    ],
+    "luna": [
+     "piscis"
+    ],
+    "mercurio": [
+     "acuario"
+    ],
+    "venus": [
+     "capricornio"
+    ],
+    "marte": [
+     "geminis"
+    ],
+    "jupiter": [
+     "libra"
+    ],
+    "saturno": [
+     "tauro"
+    ],
+    "urano": [
+     "acuario"
+    ],
+    "neptuno": [
+     "piscis"
+    ]
+   },
+   "longitudes": {
+    "sol": 300.845892868,
+    "luna": 353.627199789,
+    "mercurio": 315.467816593,
+    "venus": 283.856588656,
+    "marte": 73.110383728,
+    "jupiter": 200.930512087,
+    "saturno": 47.268947929,
+    "urano": 302.443611022,
+    "neptuno": 342.893452509
+   },
+   "fase": "creciente",
+   "fecha_calculada": {
+    "anio": 3000,
+    "mes": 12,
+    "dia": 31,
+    "calendario": "juliano"
+   }
+  },
+  {
+   "calendario": "gregoriano",
+   "anio": 1970,
+   "mes": 1,
+   "dia": 4,
+   "opciones": {},
+   "preciso": false,
+   "signos": {
+    "sol": [
+     "capricornio"
+    ],
+    "luna": [
+     "escorpio",
+     "sagitario"
+    ],
+    "mercurio": [
+     "capricornio",
+     "acuario"
+    ],
+    "venus": [
+     "capricornio"
+    ],
+    "marte": [
+     "piscis"
+    ],
+    "jupiter": [
+     "escorpio"
+    ],
+    "saturno": [
+     "tauro"
+    ],
+    "urano": [
+     "libra"
+    ],
+    "neptuno": [
+     "escorpio",
+     "sagitario"
+    ]
+   },
+   "longitudes": {
+    "sol": 283.727277554,
+    "luna": 237.309065159,
+    "mercurio": 299.998550834,
+    "venus": 278.867124127,
+    "marte": 344.855746145,
+    "jupiter": 212.792341788,
+    "saturno": 32.196890647,
+    "urano": 188.764588845,
+    "neptuno": 239.996825681
+   },
+   "fase": "menguante",
+   "fecha_calculada": {
+    "anio": 1970,
+    "mes": 1,
+    "dia": 4,
+    "calendario": "gregoriano"
+   }
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1731,
+   "mes": 2,
+   "dia": 1,
+   "opciones": {
+    "anioDesdeMarzo": true
+   },
+   "preciso": false,
+   "signos": {
+    "sol": [
+     "acuario"
+    ],
+    "luna": [
+     "virgo"
+    ],
+    "mercurio": [
+     "acuario"
+    ],
+    "venus": [
+     "piscis"
+    ],
+    "marte": [
+     "escorpio"
+    ],
+    "jupiter": [
+     "libra"
+    ],
+    "saturno": [
+     "aries"
+    ],
+    "urano": [
+     "sagitario"
+    ],
+    "neptuno": [
+     "geminis"
+    ]
+   },
+   "longitudes": {
+    "sol": 323.12057285,
+    "luna": 159.911507671,
+    "mercurio": 301.957694192,
+    "venus": 346.899920405,
+    "marte": 228.772389201,
+    "jupiter": 189.382648496,
+    "saturno": 1.607033247,
+    "urano": 249.726453285,
+    "neptuno": 74.74478347
+   },
+   "fase": "llena",
+   "fecha_calculada": {
+    "anio": 1732,
+    "mes": 2,
+    "dia": 1,
+    "calendario": "juliano"
+   }
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1731,
+   "mes": 3,
+   "dia": 24,
+   "opciones": {
+    "anioDesdeMarzo": true,
+    "hora": 12
+   },
+   "preciso": true,
+   "signos": {
+    "sol": [
+     "aries"
+    ],
+    "luna": [
+     "leo"
+    ],
+    "mercurio": [
+     "aries"
+    ],
+    "venus": [
+     "tauro"
+    ],
+    "marte": [
+     "sagitario"
+    ],
+    "jupiter": [
+     "libra"
+    ],
+    "saturno": [
+     "aries"
+    ],
+    "urano": [
+     "sagitario"
+    ],
+    "neptuno": [
+     "geminis"
+    ]
+   },
+   "longitudes": {
+    "sol": 14.946273697,
+    "luna": 130.003403884,
+    "mercurio": 9.020317982,
+    "venus": 50.252177139,
+    "marte": 245.541328887,
+    "jupiter": 183.743197773,
+    "saturno": 7.875692288,
+    "urano": 249.969501479,
+    "neptuno": 75.156901613
+   },
+   "fase": "gibosa_creciente",
+   "fecha_calculada": {
+    "anio": 1732,
+    "mes": 3,
+    "dia": 24,
+    "calendario": "juliano"
+   }
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1731,
+   "mes": 3,
+   "dia": 25,
+   "opciones": {
+    "anioDesdeMarzo": true,
+    "hora": 12
+   },
+   "preciso": true,
+   "signos": {
+    "sol": [
+     "aries"
+    ],
+    "luna": [
+     "piscis"
+    ],
+    "mercurio": [
+     "piscis"
+    ],
+    "venus": [
+     "acuario"
+    ],
+    "marte": [
+     "tauro"
+    ],
+    "jupiter": [
+     "virgo"
+    ],
+    "saturno": [
+     "piscis"
+    ],
+    "urano": [
+     "sagitario"
+    ],
+    "neptuno": [
+     "geminis"
+    ]
+   },
+   "longitudes": {
+    "sol": 15.184150116,
+    "luna": 358.778011224,
+    "mercurio": 355.09422168,
+    "venus": 328.828002713,
+    "marte": 32.832640292,
+    "jupiter": 150.550496894,
+    "saturno": 356.667068353,
+    "urano": 245.422820475,
+    "neptuno": 72.967667348
+   },
+   "fase": "nueva",
+   "fecha_calculada": {
+    "anio": 1731,
+    "mes": 3,
+    "dia": 25,
+    "calendario": "juliano"
+   }
+  },
+  {
+   "calendario": "juliano",
+   "anio": 1731,
+   "mes": 12,
+   "dia": 31,
+   "opciones": {
+    "anioDesdeMarzo": true,
+    "sistema": "sideral"
+   },
+   "preciso": false,
+   "signos": {
+    "sol": [
+     "capricornio"
+    ],
+    "luna": [
+     "geminis"
+    ],
+    "mercurio": [
+     "capricornio"
+    ],
+    "venus": [
+     "capricornio"
+    ],
+    "marte": [
+     "libra"
+    ],
+    "jupiter": [
+     "virgo"
+    ],
+    "saturno": [
+     "piscis"
+    ],
+    "urano": [
+     "escorpio"
+    ],
+    "neptuno": [
+     "tauro"
+    ]
+   },
+   "longitudes": {
+    "sol": 270.529672465,
+    "luna": 82.669637302,
+    "mercurio": 288.365607279,
+    "venus": 286.887812004,
+    "marte": 192.615910098,
+    "jupiter": 169.532634849,
+    "saturno": 338.596817151,
+    "urano": 228.366056893,
+    "neptuno": 55.108661755
+   },
+   "fase": "llena",
+   "fecha_calculada": {
+    "anio": 1731,
+    "mes": 12,
+    "dia": 31,
+    "calendario": "juliano"
+   }
+  }
+ ],
+ "estilo_antiguo": [
+  {
+   "anio": 1731,
+   "mes": 2,
+   "dia": 1,
+   "anio_moderno": 1732,
+   "doble_fecha": "1731/32"
+  },
+  {
+   "anio": 1731,
+   "mes": 3,
+   "dia": 24,
+   "anio_moderno": 1732,
+   "doble_fecha": "1731/32"
+  },
+  {
+   "anio": 1731,
+   "mes": 3,
+   "dia": 25,
+   "anio_moderno": 1731,
+   "doble_fecha": null
+  },
+  {
+   "anio": 1731,
+   "mes": 12,
+   "dia": 31,
+   "anio_moderno": 1731,
+   "doble_fecha": null
+  },
+  {
+   "anio": 1699,
+   "mes": 1,
+   "dia": 1,
+   "anio_moderno": 1700,
+   "doble_fecha": "1699/1700"
+  },
+  {
+   "anio": 1704,
+   "mes": 1,
+   "dia": 1,
+   "anio_moderno": 1705,
+   "doble_fecha": "1704/05"
+  },
+  {
+   "anio": 1,
+   "mes": 1,
+   "dia": 1,
+   "anio_moderno": 2,
+   "doble_fecha": "1/02"
+  },
+  {
+   "anio": 1750,
+   "mes": 3,
+   "dia": 24,
+   "anio_moderno": 1751,
+   "doble_fecha": "1750/51"
+  },
+  {
+   "anio": 1750,
+   "mes": 3,
+   "dia": 25,
+   "anio_moderno": 1750,
+   "doble_fecha": null
+  }
+ ],
+ "estilo_antiguo_invalidos": [
+  {
+   "anio": 0,
+   "mes": 2,
+   "dia": 1
+  },
+  {
+   "anio": -44,
+   "mes": 3,
+   "dia": 15
+  },
+  {
+   "anio": 1731,
+   "mes": 0,
+   "dia": 1
+  },
+  {
+   "anio": 1731,
+   "mes": 13,
+   "dia": 1
+  },
+  {
+   "anio": 1731,
+   "mes": 2,
+   "dia": 0
+  },
+  {
+   "anio": 1731,
+   "mes": 2,
+   "dia": 32
+  }
+ ],
+ "incertidumbres": [
+  {
+   "anio": -3000,
+   "cuerpo": "sol",
+   "grados": 0.09
+  },
+  {
+   "anio": -3000,
+   "cuerpo": "luna",
+   "grados": 0.91
+  },
+  {
+   "anio": -3000,
+   "cuerpo": "mercurio",
+   "grados": 0.13
+  },
+  {
+   "anio": -3000,
+   "cuerpo": "venus",
+   "grados": 0.11
+  },
+  {
+   "anio": -3000,
+   "cuerpo": "marte",
+   "grados": 0.11
+  },
+  {
+   "anio": -3000,
+   "cuerpo": "jupiter",
+   "grados": 0.23
+  },
+  {
+   "anio": -3000,
+   "cuerpo": "saturno",
+   "grados": 0.52
+  },
+  {
+   "anio": -3000,
+   "cuerpo": "urano",
+   "grados": 0.39
+  },
+  {
+   "anio": -3000,
+   "cuerpo": "neptuno",
+   "grados": 0.13
+  },
+  {
+   "anio": -1001,
+   "cuerpo": "sol",
+   "grados": 0.09
+  },
+  {
+   "anio": -1001,
+   "cuerpo": "luna",
+   "grados": 0.91
+  },
+  {
+   "anio": -1001,
+   "cuerpo": "mercurio",
+   "grados": 0.13
+  },
+  {
+   "anio": -1001,
+   "cuerpo": "venus",
+   "grados": 0.11
+  },
+  {
+   "anio": -1001,
+   "cuerpo": "marte",
+   "grados": 0.11
+  },
+  {
+   "anio": -1001,
+   "cuerpo": "jupiter",
+   "grados": 0.23
+  },
+  {
+   "anio": -1001,
+   "cuerpo": "saturno",
+   "grados": 0.52
+  },
+  {
+   "anio": -1001,
+   "cuerpo": "urano",
+   "grados": 0.39
+  },
+  {
+   "anio": -1001,
+   "cuerpo": "neptuno",
+   "grados": 0.13
+  },
+  {
+   "anio": -1000,
+   "cuerpo": "sol",
+   "grados": 0.03
+  },
+  {
+   "anio": -1000,
+   "cuerpo": "luna",
+   "grados": 0.21
+  },
+  {
+   "anio": -1000,
+   "cuerpo": "mercurio",
+   "grados": 0.04
+  },
+  {
+   "anio": -1000,
+   "cuerpo": "venus",
+   "grados": 0.05
+  },
+  {
+   "anio": -1000,
+   "cuerpo": "marte",
+   "grados": 0.1
+  },
+  {
+   "anio": -1000,
+   "cuerpo": "jupiter",
+   "grados": 0.17
+  },
+  {
+   "anio": -1000,
+   "cuerpo": "saturno",
+   "grados": 0.49
+  },
+  {
+   "anio": -1000,
+   "cuerpo": "urano",
+   "grados": 0.52
+  },
+  {
+   "anio": -1000,
+   "cuerpo": "neptuno",
+   "grados": 0.2
+  },
+  {
+   "anio": 0,
+   "cuerpo": "sol",
+   "grados": 0.03
+  },
+  {
+   "anio": 0,
+   "cuerpo": "luna",
+   "grados": 0.21
+  },
+  {
+   "anio": 0,
+   "cuerpo": "mercurio",
+   "grados": 0.04
+  },
+  {
+   "anio": 0,
+   "cuerpo": "venus",
+   "grados": 0.05
+  },
+  {
+   "anio": 0,
+   "cuerpo": "marte",
+   "grados": 0.1
+  },
+  {
+   "anio": 0,
+   "cuerpo": "jupiter",
+   "grados": 0.17
+  },
+  {
+   "anio": 0,
+   "cuerpo": "saturno",
+   "grados": 0.49
+  },
+  {
+   "anio": 0,
+   "cuerpo": "urano",
+   "grados": 0.52
+  },
+  {
+   "anio": 0,
+   "cuerpo": "neptuno",
+   "grados": 0.2
+  },
+  {
+   "anio": 1799,
+   "cuerpo": "sol",
+   "grados": 0.03
+  },
+  {
+   "anio": 1799,
+   "cuerpo": "luna",
+   "grados": 0.21
+  },
+  {
+   "anio": 1799,
+   "cuerpo": "mercurio",
+   "grados": 0.04
+  },
+  {
+   "anio": 1799,
+   "cuerpo": "venus",
+   "grados": 0.05
+  },
+  {
+   "anio": 1799,
+   "cuerpo": "marte",
+   "grados": 0.1
+  },
+  {
+   "anio": 1799,
+   "cuerpo": "jupiter",
+   "grados": 0.17
+  },
+  {
+   "anio": 1799,
+   "cuerpo": "saturno",
+   "grados": 0.49
+  },
+  {
+   "anio": 1799,
+   "cuerpo": "urano",
+   "grados": 0.52
+  },
+  {
+   "anio": 1799,
+   "cuerpo": "neptuno",
+   "grados": 0.2
+  },
+  {
+   "anio": 1800,
+   "cuerpo": "sol",
+   "grados": 0.03
+  },
+  {
+   "anio": 1800,
+   "cuerpo": "luna",
+   "grados": 0.03
+  },
+  {
+   "anio": 1800,
+   "cuerpo": "mercurio",
+   "grados": 0.03
+  },
+  {
+   "anio": 1800,
+   "cuerpo": "venus",
+   "grados": 0.03
+  },
+  {
+   "anio": 1800,
+   "cuerpo": "marte",
+   "grados": 0.04
+  },
+  {
+   "anio": 1800,
+   "cuerpo": "jupiter",
+   "grados": 0.19
+  },
+  {
+   "anio": 1800,
+   "cuerpo": "saturno",
+   "grados": 0.26
+  },
+  {
+   "anio": 1800,
+   "cuerpo": "urano",
+   "grados": 0.05
+  },
+  {
+   "anio": 1800,
+   "cuerpo": "neptuno",
+   "grados": 0.03
+  },
+  {
+   "anio": 2000,
+   "cuerpo": "sol",
+   "grados": 0.03
+  },
+  {
+   "anio": 2000,
+   "cuerpo": "luna",
+   "grados": 0.03
+  },
+  {
+   "anio": 2000,
+   "cuerpo": "mercurio",
+   "grados": 0.03
+  },
+  {
+   "anio": 2000,
+   "cuerpo": "venus",
+   "grados": 0.03
+  },
+  {
+   "anio": 2000,
+   "cuerpo": "marte",
+   "grados": 0.04
+  },
+  {
+   "anio": 2000,
+   "cuerpo": "jupiter",
+   "grados": 0.19
+  },
+  {
+   "anio": 2000,
+   "cuerpo": "saturno",
+   "grados": 0.26
+  },
+  {
+   "anio": 2000,
+   "cuerpo": "urano",
+   "grados": 0.05
+  },
+  {
+   "anio": 2000,
+   "cuerpo": "neptuno",
+   "grados": 0.03
+  },
+  {
+   "anio": 2049,
+   "cuerpo": "sol",
+   "grados": 0.03
+  },
+  {
+   "anio": 2049,
+   "cuerpo": "luna",
+   "grados": 0.03
+  },
+  {
+   "anio": 2049,
+   "cuerpo": "mercurio",
+   "grados": 0.03
+  },
+  {
+   "anio": 2049,
+   "cuerpo": "venus",
+   "grados": 0.03
+  },
+  {
+   "anio": 2049,
+   "cuerpo": "marte",
+   "grados": 0.04
+  },
+  {
+   "anio": 2049,
+   "cuerpo": "jupiter",
+   "grados": 0.19
+  },
+  {
+   "anio": 2049,
+   "cuerpo": "saturno",
+   "grados": 0.26
+  },
+  {
+   "anio": 2049,
+   "cuerpo": "urano",
+   "grados": 0.05
+  },
+  {
+   "anio": 2049,
+   "cuerpo": "neptuno",
+   "grados": 0.03
+  },
+  {
+   "anio": 2050,
+   "cuerpo": "sol",
+   "grados": 0.07
+  },
+  {
+   "anio": 2050,
+   "cuerpo": "luna",
+   "grados": 0.73
+  },
+  {
+   "anio": 2050,
+   "cuerpo": "mercurio",
+   "grados": 0.09
+  },
+  {
+   "anio": 2050,
+   "cuerpo": "venus",
+   "grados": 0.09
+  },
+  {
+   "anio": 2050,
+   "cuerpo": "marte",
+   "grados": 0.07
+  },
+  {
+   "anio": 2050,
+   "cuerpo": "jupiter",
+   "grados": 0.27
+  },
+  {
+   "anio": 2050,
+   "cuerpo": "saturno",
+   "grados": 0.41
+  },
+  {
+   "anio": 2050,
+   "cuerpo": "urano",
+   "grados": 0.4
+  },
+  {
+   "anio": 2050,
+   "cuerpo": "neptuno",
+   "grados": 0.11
+  },
+  {
+   "anio": 2500,
+   "cuerpo": "sol",
+   "grados": 0.07
+  },
+  {
+   "anio": 2500,
+   "cuerpo": "luna",
+   "grados": 0.73
+  },
+  {
+   "anio": 2500,
+   "cuerpo": "mercurio",
+   "grados": 0.09
+  },
+  {
+   "anio": 2500,
+   "cuerpo": "venus",
+   "grados": 0.09
+  },
+  {
+   "anio": 2500,
+   "cuerpo": "marte",
+   "grados": 0.07
+  },
+  {
+   "anio": 2500,
+   "cuerpo": "jupiter",
+   "grados": 0.27
+  },
+  {
+   "anio": 2500,
+   "cuerpo": "saturno",
+   "grados": 0.41
+  },
+  {
+   "anio": 2500,
+   "cuerpo": "urano",
+   "grados": 0.4
+  },
+  {
+   "anio": 2500,
+   "cuerpo": "neptuno",
+   "grados": 0.11
+  },
+  {
+   "anio": 3000,
+   "cuerpo": "sol",
+   "grados": 0.07
+  },
+  {
+   "anio": 3000,
+   "cuerpo": "luna",
+   "grados": 0.73
+  },
+  {
+   "anio": 3000,
+   "cuerpo": "mercurio",
+   "grados": 0.09
+  },
+  {
+   "anio": 3000,
+   "cuerpo": "venus",
+   "grados": 0.09
+  },
+  {
+   "anio": 3000,
+   "cuerpo": "marte",
+   "grados": 0.07
+  },
+  {
+   "anio": 3000,
+   "cuerpo": "jupiter",
+   "grados": 0.27
+  },
+  {
+   "anio": 3000,
+   "cuerpo": "saturno",
+   "grados": 0.41
+  },
+  {
+   "anio": 3000,
+   "cuerpo": "urano",
+   "grados": 0.4
+  },
+  {
+   "anio": 3000,
+   "cuerpo": "neptuno",
+   "grados": 0.11
+  }
+ ]
+}

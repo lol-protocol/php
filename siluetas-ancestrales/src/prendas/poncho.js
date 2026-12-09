@@ -1,3 +1,5 @@
+// Plantilla `poncho`: ponchos y mantas de una pieza sobre los hombros; lee `largo`, `ancho`, `punta`, `listas` y
+// `flecos`.
 import { suavizar, espejo, lerp } from '../util.js';
 import { yLargo, anchoEn, relleno, parte, linea, sombraDe, flecos } from './comun.js';
 

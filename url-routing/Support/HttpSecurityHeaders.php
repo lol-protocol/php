@@ -56,7 +56,9 @@ class HttpSecurityHeaders
         $csp = "default-src 'self'; " .
                "script-src 'self'; " .
                "style-src 'self' 'unsafe-inline'; " .
-               "img-src 'self' data: https:; " .
+               // Own images and inline data: only. No view loads an image today, and allowing any https: origin would
+               // let a page hand its visitors' IP to a third party, which the privacy policy says never happens.
+               "img-src 'self' data:; " .
                "font-src 'self'; " .
                "connect-src 'self'; " .
                "form-action 'self'; " .

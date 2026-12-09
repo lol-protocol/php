@@ -118,7 +118,7 @@ Se usa UPOS (Universal Dependencies): 17 categorías. Sus colores y su marca (el
 
 Reglas de etiquetado para las citas:
 
-- **Las etiquetas son manuales** y las revisa una persona que hable el idioma. La ficha de cada cita anota quién etiquetó y quién revisó. Si un día se usa un etiquetador externo o el propio Contrastocolor, la ficha dice cuál y su versión; hasta que el etiquetador exista en este repo, nunca se escribe «etiquetado por Contrastocolor».
+- **Las etiquetas son manuales** y las revisa una persona que hable el idioma o, mientras no haya revisión manual, el revisor automático (`bin/revisar-auto.php`: reconstruyen el texto y coinciden con un segundo etiquetador por encima de un acuerdo mínimo). La ficha de cada cita anota quién etiquetó y quién revisó. Si un día se usa un etiquetador externo o el propio Contrastocolor, la ficha dice cuál y su versión; hasta que el etiquetador exista en este repo, nunca se escribe «etiquetado por Contrastocolor».
 - **Los nombres de color** pueden partir de `Listado-colores/exportes/lexico-ud.tsv`, que ya trae su categoría UPOS, pero se revisan en contexto como cualquier otra palabra.
 - **Las citas con contracciones, clíticos (*dímelo*) o compuestos largos** (alemán) van en una serie aparte, porque complican la etiqueta; no en la primera oleada.
 - **Una cita con una palabra ambigua** (dos categorías posibles) anota cuál se eligió y por qué.

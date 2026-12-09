@@ -200,7 +200,7 @@ const animationsData = {
         category: 'Mecánico',
         difficulty: 'Fácil',
         techniques: ['Rotación', 'Gradientes', 'Sombra de texto'],
-        description: 'Una brújula que gira y apunta a direcciones cardinales.',
+        description: 'Una brújula que gira sin parar, con la aguja dando una vuelta completa cada 8 segundos.',
         color: 'from-purple-600 to-pink-600'
       }
     ]

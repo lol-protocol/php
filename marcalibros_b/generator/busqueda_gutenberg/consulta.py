@@ -2,12 +2,8 @@
 import json
 import urllib.parse
 import urllib.request
-from pathlib import Path
 
 from modelo import autor_del_libro, obras_del_libro
-
-
-RAIZ = Path(__file__).resolve().parent.parent.parent
 
 
 API = "https://gutendex.com/books/"

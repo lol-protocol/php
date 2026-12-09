@@ -17,6 +17,10 @@ use InvalidArgumentException;
  */
 final class Exclusion
 {
+    /** Largo máximo de un id (de la solicitud y de la persona); es también el del CHECK de la base. */
+    public const ID_MAX = 64;
+
+    /** Largo máximo de la prueba y de la razón de un rechazo. */
     public const PRUEBA_MAX = 1000;
 
     private function __construct(
@@ -39,10 +43,17 @@ final class Exclusion
         Motivo $motivo,
         DateTimeImmutable $ahora,
     ): self {
-        $id = self::texto($id, 'id', 64);
-        $personaId = self::texto($personaId, 'persona', 64);
-
-        return new self($id, $personaId, $solicitante, $motivo, null, null, Estado::Pendiente, $ahora, $ahora);
+        return new self(
+            self::identificador($id, 'id'),
+            self::identificador($personaId, 'persona'),
+            $solicitante,
+            $motivo,
+            null,
+            null,
+            Estado::Pendiente,
+            $ahora,
+            $ahora,
+        );
     }
 
     /** Reconstruye una solicitud guardada. Valida lo mismo que solicitar() y el estado. */
@@ -66,13 +77,13 @@ final class Exclusion
         if ($cambiadaEn < $creadaEn) {
             throw new InvalidArgumentException('cambiadaEn es anterior a creadaEn.');
         }
-        $prueba = $prueba === null ? null : self::texto($prueba, 'prueba', self::PRUEBA_MAX, true);
-        $razon = $razon === null ? null : self::texto($razon, 'razón', self::PRUEBA_MAX, true);
+        $prueba = $prueba === null ? null : self::textoLibre($prueba, 'prueba');
+        $razon = $razon === null ? null : self::textoLibre($razon, 'razón');
         self::exigirCoherente($est, $prueba, $razon);
 
         return new self(
-            self::texto($id, 'id', 64),
-            self::texto($personaId, 'persona', 64),
+            self::identificador($id, 'id'),
+            self::identificador($personaId, 'persona'),
             $sol,
             $mot,
             $prueba,
@@ -87,7 +98,7 @@ final class Exclusion
     public function verificar(string $prueba, DateTimeImmutable $ahora): self
     {
         $this->exigir(Estado::Pendiente, 'verificar');
-        $prueba = self::texto($prueba, 'prueba', self::PRUEBA_MAX, true);
+        $prueba = self::textoLibre($prueba, 'prueba');
 
         return $this->con(Estado::Activa, $prueba, null, $ahora);
     }
@@ -96,7 +107,7 @@ final class Exclusion
     public function rechazar(string $razon, DateTimeImmutable $ahora): self
     {
         $this->exigir(Estado::Pendiente, 'rechazar');
-        $razon = self::texto($razon, 'razón', self::PRUEBA_MAX, true);
+        $razon = self::textoLibre($razon, 'razón');
 
         return $this->con(Estado::Rechazada, null, $razon, $ahora);
     }
@@ -146,6 +157,16 @@ final class Exclusion
         return $this->estado;
     }
 
+    /**
+     * Esta misma solicitud con lo único que una transición cambia, tomado de $otra: el estado, la prueba o la
+     * razón, y cuándo. La persona, quién pide, el motivo y la fecha de alta no se tocan. Lo usa un registro
+     * al guardar el resultado de una transición; el de PostgreSQL lo hace con las columnas CAMBIABLES.
+     */
+    public function conLoQueCambiaDe(self $otra): self
+    {
+        return $this->copiaCon($otra->estado, $otra->prueba, $otra->razon, $otra->cambiadaEn);
+    }
+
     /** Solo una exclusión activa le quita visibilidad a la persona. */
     public function estaActiva(): bool
     {
@@ -190,6 +211,12 @@ final class Exclusion
             throw new InvalidArgumentException('La transición es anterior al último cambio.');
         }
 
+        return $this->copiaCon($estado, $prueba, $razon, $ahora);
+    }
+
+    /** La única manera de armar la siguiente versión de esta solicitud: todo igual, salvo lo que una transición cambia. */
+    private function copiaCon(Estado $estado, ?string $prueba, ?string $razon, DateTimeImmutable $cambiadaEn): self
+    {
         return new self(
             $this->id,
             $this->personaId,
@@ -199,13 +226,19 @@ final class Exclusion
             $razon,
             $estado,
             $this->creadaEn,
-            $ahora,
+            $cambiadaEn,
         );
     }
 
-    /** El id y la persona son identificadores (sin saltos de línea); la prueba y la razón admiten texto de varias líneas. */
-    private static function texto(string $valor, string $campo, int $max, bool $permiteSaltos = false): string
+    /** Un id (de la solicitud o de la persona): de una línea, sin caracteres de control. */
+    private static function identificador(string $valor, string $campo): string
     {
-        return Texto::limpio($valor, $campo, $max, $permiteSaltos);
+        return Texto::limpio($valor, $campo, self::ID_MAX);
+    }
+
+    /** La prueba o la razón de un rechazo: un texto libre corto, que puede tener varias líneas. */
+    private static function textoLibre(string $valor, string $campo): string
+    {
+        return Texto::limpio($valor, $campo, self::PRUEBA_MAX, true);
     }
 }

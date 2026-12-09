@@ -8,7 +8,6 @@ use DateTimeImmutable;
 use DomainException;
 use PDO;
 use PDOException;
-use UnexpectedValueException;
 
 /**
  * Registro sobre la tabla `exclusion` (PostgreSQL; ver database/migraciones/).
@@ -20,7 +19,14 @@ final class RegistroPdo implements RegistroExclusiones
     /** Tope de parámetros por consulta de conExclusionActiva (PostgreSQL admite 65535). */
     private const LOTE = 500;
 
-    private const COLUMNAS = 'id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en';
+    /** Las columnas de `exclusion`: de aquí salen el SELECT, el INSERT y los valores de cada solicitud. */
+    private const COLUMNAS = ['id', 'persona_id', 'solicitante', 'motivo', 'prueba', 'razon', 'estado', 'creada_en', 'cambiada_en'];
+
+    /**
+     * Lo único que una transición cambia (es lo que Exclusion::conLoQueCambiaDe() copia): el estado, la
+     * prueba o la razón, y cuándo. La persona, quién pide, el motivo y la fecha de alta no se tocan nunca.
+     */
+    private const CAMBIABLES = ['prueba', 'razon', 'estado', 'cambiada_en'];
 
     public function __construct(private PDO $pdo)
     {
@@ -29,18 +35,12 @@ final class RegistroPdo implements RegistroExclusiones
 
     public function activasDe(string $personaId): array
     {
-        $consulta = $this->pdo->prepare(
-            'SELECT ' . self::COLUMNAS . " FROM exclusion
-              WHERE persona_id = :persona AND estado = 'activa' ORDER BY id"
-        );
-        $consulta->execute(['persona' => $personaId]);
-
-        $exclusiones = [];
-        while (($fila = Fila::deFetch($consulta->fetch(PDO::FETCH_ASSOC))) !== null) {
-            $exclusiones[] = $this->hidratar($fila);
-        }
-
-        return $exclusiones;
+        return array_map($this->hidratar(...), Fila::todas(
+            $this->pdo,
+            'SELECT ' . self::columnas() . " FROM exclusion
+              WHERE persona_id = :persona AND estado = 'activa' ORDER BY id",
+            ['persona' => $personaId],
+        ));
     }
 
     public function conExclusionActiva(array $personaIds): array
@@ -48,16 +48,13 @@ final class RegistroPdo implements RegistroExclusiones
         $excluidas = [];
         foreach (array_chunk(array_values(array_unique($personaIds)), self::LOTE) as $lote) {
             $marcas = implode(', ', array_fill(0, count($lote), '?'));
-            $consulta = $this->pdo->prepare(
-                "SELECT DISTINCT persona_id FROM exclusion
-                  WHERE estado = 'activa' AND persona_id IN ({$marcas})"
+            $filas = Fila::todas(
+                $this->pdo,
+                "SELECT DISTINCT persona_id FROM exclusion WHERE estado = 'activa' AND persona_id IN ({$marcas})",
+                $lote,
             );
-            $consulta->execute($lote);
-            foreach ($consulta->fetchAll(PDO::FETCH_COLUMN) as $persona) {
-                if (!is_string($persona)) {
-                    throw new UnexpectedValueException('persona_id debía ser texto y no lo es.');
-                }
-                $excluidas[] = $persona;
+            foreach ($filas as $fila) {
+                $excluidas[] = Fila::texto($fila, 'persona_id');
             }
         }
 
@@ -69,32 +66,17 @@ final class RegistroPdo implements RegistroExclusiones
         // Dentro de una transacción se bloquea la fila: dos revisores que actúan a la vez sobre la
         // misma solicitud se turnan, y el segundo ve el estado que dejó el primero.
         $bloqueo = $this->pdo->inTransaction() ? ' FOR UPDATE' : '';
-        $consulta = $this->pdo->prepare('SELECT ' . self::COLUMNAS . ' FROM exclusion WHERE id = :id' . $bloqueo);
-        $consulta->execute(['id' => $id]);
-        $fila = Fila::deFetch($consulta->fetch(PDO::FETCH_ASSOC));
+        $fila = Fila::una($this->pdo, 'SELECT ' . self::columnas() . ' FROM exclusion WHERE id = :id' . $bloqueo, ['id' => $id]);
 
         return $fila === null ? null : $this->hidratar($fila);
     }
 
     public function insertar(Exclusion $exclusion): void
     {
-        $consulta = $this->pdo->prepare(
-            'INSERT INTO exclusion
-                (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)
-             VALUES (:id, :persona, :solicitante, :motivo, :prueba, :razon, :estado, :creada, :cambiada)'
-        );
+        $marcas = implode(', ', array_map(static fn (string $c): string => ":{$c}", self::COLUMNAS));
+        $consulta = $this->pdo->prepare('INSERT INTO exclusion (' . self::columnas() . ") VALUES ({$marcas})");
         try {
-            $consulta->execute([
-                'id' => $exclusion->id(),
-                'persona' => $exclusion->personaId(),
-                'solicitante' => $exclusion->solicitante()->value,
-                'motivo' => $exclusion->motivo()->value,
-                'prueba' => $exclusion->prueba(),
-                'razon' => $exclusion->razon(),
-                'estado' => $exclusion->estado()->value,
-                'creada' => $exclusion->creadaEn()->format(DATE_ATOM),
-                'cambiada' => $exclusion->cambiadaEn()->format(DATE_ATOM),
-            ]);
+            $consulta->execute(self::valores($exclusion));
         } catch (PDOException $e) {
             // 23505 = unique_violation: otro (o este mismo) ya agregó una solicitud con ese id.
             if ($e->getCode() === '23505') {
@@ -108,22 +90,40 @@ final class RegistroPdo implements RegistroExclusiones
     {
         // Solo las columnas que una transición cambia, y solo si sigue en el estado que se leyó. El
         // WHERE hace la comprobación y el cambio en un solo paso: no hay hueco entre leer y escribir.
-        $consulta = $this->pdo->prepare(
-            'UPDATE exclusion
-                SET prueba = :prueba, razon = :razon, estado = :estado, cambiada_en = :cambiada
-              WHERE id = :id AND estado = :esperado'
+        $cambios = implode(', ', array_map(static fn (string $c): string => "{$c} = :{$c}", self::CAMBIABLES));
+        $consulta = $this->pdo->prepare("UPDATE exclusion SET {$cambios} WHERE id = :id AND estado = :esperado");
+        $consulta->execute(
+            array_intersect_key(self::valores($exclusion), array_flip(self::CAMBIABLES))
+            + ['id' => $exclusion->id(), 'esperado' => $estadoEsperado->value]
         );
-        $consulta->execute([
-            'prueba' => $exclusion->prueba(),
-            'razon' => $exclusion->razon(),
-            'estado' => $exclusion->estado()->value,
-            'cambiada' => $exclusion->cambiadaEn()->format(DATE_ATOM),
-            'id' => $exclusion->id(),
-            'esperado' => $estadoEsperado->value,
-        ]);
         if ($consulta->rowCount() !== 1) {
             throw new DomainException('La solicitud no existe o cambió de estado mientras se trabajaba en ella.');
         }
+    }
+
+    private static function columnas(): string
+    {
+        return implode(', ', self::COLUMNAS);
+    }
+
+    /**
+     * La solicitud como la guarda la tabla: columna => valor.
+     *
+     * @return array<string, string|null>
+     */
+    private static function valores(Exclusion $exclusion): array
+    {
+        return [
+            'id' => $exclusion->id(),
+            'persona_id' => $exclusion->personaId(),
+            'solicitante' => $exclusion->solicitante()->value,
+            'motivo' => $exclusion->motivo()->value,
+            'prueba' => $exclusion->prueba(),
+            'razon' => $exclusion->razon(),
+            'estado' => $exclusion->estado()->value,
+            'creada_en' => $exclusion->creadaEn()->format(DATE_ATOM),
+            'cambiada_en' => $exclusion->cambiadaEn()->format(DATE_ATOM),
+        ];
     }
 
     /** @param array<array-key, mixed> $fila */

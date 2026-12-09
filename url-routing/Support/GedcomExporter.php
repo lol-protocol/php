@@ -15,9 +15,8 @@ final class GedcomExporter
     private const MESES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
     /**
-     * @param list<array{id: int|string, nombres: string, apellidos: string, sexo: ?string,
-     *   padre_id: int|string|null, madre_id: int|string|null, nacimiento?: ?string,
-     *   lugar_nacimiento?: ?string, defuncion?: ?string}> $personas
+     * @param list<array<string, mixed>> $personas las filas de ColeccionRepository::personasParaExportar(): id, nombres,
+     *   apellidos, sexo, padre_id, madre_id y, si las hay, nacimiento, lugar_nacimiento y defuncion
      */
     public function export(array $personas, string $titulo): string
     {

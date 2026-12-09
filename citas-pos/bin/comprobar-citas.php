@@ -11,8 +11,9 @@ declare(strict_types=1);
  *
  * Las fechas y el año de corte de los derechos salen de «hoy»: CITAS_POS_HOY=AAAA-MM-DD lo fija.
  *
- * No comprueba que el texto coincida con la fuente (eso es trabajo de una persona, y queda
- * anotado en la ficha): comprueba que la ficha diga lo que hace falta para poder comprobarlo.
+ * No comprueba que el texto coincida con la fuente (eso es trabajo de una persona o del revisor
+ * automático, bin/revisar-auto.php, que lo hace contra los extractos guardados): comprueba que la ficha
+ * diga lo que hace falta para poder comprobarlo.
  */
 
 require_once __DIR__ . '/lib/paleta.php';

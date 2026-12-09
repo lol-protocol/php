@@ -1,0 +1,121 @@
+name: Pruebas efemerides
+
+# Misma convencion que los demas proyectos del repo: solo cuando cambia este proyecto
+# (o este archivo), en los pull requests y en master. Tambien corre si cambia
+# signos-zodiacales/datos/signos.json, porque una prueba comprueba que el orden de los
+# signos sea el mismo.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "efemerides/**"
+      - "signos-zodiacales/datos/signos.json"
+      - ".github/workflows/pruebas-efemerides.yml"
+  pull_request:
+    paths:
+      - "efemerides/**"
+      - "signos-zodiacales/datos/signos.json"
+      - ".github/workflows/pruebas-efemerides.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  js:
+    name: Efemérides (Node)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: efemerides
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # Calendarios, signos, fases, la exactitud contra JPL Horizons (datos/referencia-horizons.json, de punta a punta con
+      # ΔT y solo del modelo) y la lógica de la página (js/pagina.js).
+      - name: Pruebas
+        run: node --test 'pruebas/*.test.js'
+
+      # js/datos.js se copia de datos/modelo.json y datos/vectores.json sale de js/efemerides.js:
+      # si alguien cambia uno y no regenera, falla aqui.
+      - name: js/datos.js y datos/vectores.json al dia
+        run: node generar.js --comprobar
+
+      # El script que saca las tablas del JPL (herramientas/tablas-jpl.py), con una pagina armada desde el propio modelo: la CI no sale a internet.
+      - name: Script de las tablas del JPL
+        run: python3 -I -m unittest discover -s pruebas -p 'test_*.py'
+
+  navegador:
+    name: Efemérides (Chromium)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: efemerides
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # El proyecto no tiene dependencias: Playwright y axe-core solo hacen falta para esta prueba.
+      - name: Instalar Playwright, axe-core y Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.65.0 axe-core@4.14.1
+          # Hasta tres intentos de 5 minutos: el espejo de apt a veces no resuelve o se cuelga (fallo de red del runner).
+          for intento in 1 2 3; do
+            timeout 300 npx playwright install --with-deps chromium && break
+            [ "$intento" = 3 ] && exit 1
+            sleep 20
+          done
+
+      # index.html en Chromium: calcula, muestra los avisos, no pide nada a la red ni guarda nada, y axe-core
+      # (claro y oscuro, a 1200 y a 320 px) no encuentra violaciones.
+      - name: La pagina en el navegador
+        run: node pruebas/navegador.js
+
+  php:
+    name: "Efemérides: port a PHP ${{ matrix.php-version }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.1", "8.3", "8.4"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+          tools: phpstan:2.1
+
+      # Compara el port con datos/vectores.json (las respuestas de JS) y con JPL Horizons.
+      - name: Pruebas del port a PHP
+        working-directory: efemerides/php
+        run: php pruebas/ejecutar.php
+
+      # Nivel 8 sobre src/ y pruebas/ (ver php/phpstan.neon.dist).
+      - name: Analisis estatico (PHPStan)
+        working-directory: efemerides/php
+        run: phpstan analyse --no-progress

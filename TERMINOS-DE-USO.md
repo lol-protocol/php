@@ -7,7 +7,8 @@
 > Lo que hay que confirmar o decidir está marcado con **⚖️**: son decisiones que
 > toma el propietario, bajo su responsabilidad, y las preguntas, reunidas y
 > ordenadas, están en [`PREGUNTAS-PARA-ABOGADO.md`](PREGUNTAS-PARA-ABOGADO.md).
-> Los datos entre corchetes (`[NOMBRE]`, `[CORREO]`…) faltan.
+> Los datos entre corchetes (`[NOMBRE]`, `[DOMICILIO]`…) faltan. El sitio **no tiene un correo de contacto**
+> (decidido el 30 de noviembre de 2026): se escribe por sus formularios.
 >
 > Cada compromiso lleva, cuando hace falta, una línea **«Hoy:»** que dice qué
 > hace ya el código y qué todavía no, para no prometer lo que el sitio no hace.
@@ -17,7 +18,9 @@
 ## 1. Quiénes somos y qué es este sitio
 
 [NOMBRE DE LA PLATAFORMA] es un sitio de genealogía administrado por [NOMBRE
-DEL RESPONSABLE], con domicilio en [DOMICILIO], Chile. Contacto: [CORREO].
+DEL RESPONSABLE], con domicilio en [DOMICILIO], Chile. Contacto: el sitio no tiene un correo; se escribe por los
+formularios que hay al pie de sus páginas: «Pedir el retiro de esta página» (`/r/{id}/`) y, en la página de una
+persona, «Pedir ver, corregir o borrar mis datos» (`/s/{id}/`).
 
 Sirve para investigar y compartir la historia de las familias: árboles,
 fichas de personas, registros históricos, fotos y notas. Al usarlo aceptas
@@ -62,7 +65,8 @@ Por eso está prohibido:
   humana** las acusaciones, los datos sensibles y los datos personales. Lo
   que queda en revisión no se muestra hasta que una persona lo apruebe.
 - El filtro se equivoca a veces, en los dos sentidos. Si algo tuyo quedó
-  bloqueado sin razón, escríbenos a [CORREO].
+  bloqueado sin razón, avísanos con el formulario «Pedir el retiro de esta página» (`/r/{id}/`, motivo «Otro
+  motivo»). **Hoy** esto aún no puede pasar: el sitio no tiene formularios para publicar.
 - **Las personas que podrían estar vivas se muestran como «Persona viva»**, sin
   nombre, fechas ni lugar, y también quien sólo figura en colecciones privadas
   («Persona privada»). Se presume viva a quien nació hace menos de 110 años y no
@@ -84,7 +88,7 @@ Por eso está prohibido:
   habla de ella o de un familiar fallecido, o si cree que infringe estos
   términos. Cada página de una persona, un suceso, un registro, una colección,
   un apellido o una organización lleva al pie **«Pedir el retiro de esta
-  página»**; también puedes escribir a [CORREO]. El formulario pide un motivo
+  página»**. El formulario pide un motivo
   (habla de mí, de un familiar fallecido, infringe los términos u otro), qué hay
   que retirar y por qué, y un correo para responderte.
 - **Recibir un pedido no oculta nada por sí solo**: lo revisa una persona. Si no
@@ -141,13 +145,15 @@ judicial o a la autoridad competente. **⚖️** Plazo de conservación y base l
 ## 7. Tus datos personales
 
 - Tratamos tus datos según la **Ley 19.628** y, desde su entrada en vigencia
-  (prevista para el 1 de diciembre de 2026), la **Ley 21.719**, que crea la
+  (el 1 de diciembre de 2026, según las fuentes del repositorio), la **Ley 21.719**, que crea la
   Agencia de Protección de Datos Personales. **⚖️** Confirmar fechas y
   obligaciones (ver `privacy-laws/countries/cl/`).
 - Puedes pedir acceso, rectificación, supresión u oposición respecto de tus
-  datos escribiendo a [CORREO].
-- **Hoy**, pedir la supresión no tiene pantalla: se atiende a mano, borrando lo
-  que corresponda en la base de datos.
+  datos con el formulario «Pedir ver, corregir o borrar mis datos» (`/s/{id}/`), que enlaza el pie de la página
+  de cada persona. Te respondemos en [30] días corridos. **⚖️** Es un plazo interno provisional (fijado el
+  30 de noviembre de 2026): confirmar con el texto de la ley.
+- **Hoy**, el formulario solo **recibe** la solicitud: una persona la atiende a mano, después de comprobar quién
+  pide. Recibirla no entrega, cambia ni borra nada por sí sola.
 - **Tienda.** La dirección de envío de un pedido se copia al pedido y se
   conserva mientras exista el pedido, sin borrarse sola: la boleta, una garantía
   o una devolución tienen que mostrar adónde se mandó. La libreta de direcciones

@@ -19,11 +19,11 @@ declare(strict_types=1);
 require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
 use ChatLibros\Dialogo;
 use ChatLibros\GeneradorClaude;
 use ChatLibros\Idioma;
 use ChatLibros\Parafrasea;
+use ChatLibros\Terminal;
 
 function uso(): string
 {
@@ -57,50 +57,40 @@ foreach (array_slice($argv, 1) as $argumento) {
     } elseif (!$soloRutas && $argumento === '--ia') {
         $usarIa = true;
     } elseif (!$soloRutas && $argumento === '--estilo') {
-        fwrite(STDERR, "--estilo necesita un valor: --estilo=moderno o --estilo=original.\n");
-        exit(1);
+        Terminal::fallar('--estilo necesita un valor: --estilo=moderno o --estilo=original.');
     } elseif (!$soloRutas && str_starts_with($argumento, '--estilo=')) {
         $estilo = substr($argumento, strlen('--estilo='));
-        if ($estilo !== Parafrasea::MODERNO && $estilo !== Parafrasea::ORIGINAL) {
-            fwrite(STDERR, "--estilo debe ser «moderno» o «original».\n");
-            exit(1);
+        if (!Parafrasea::esEstilo($estilo)) {
+            Terminal::fallar('--estilo debe ser «moderno» o «original».');
         }
     } elseif (!$soloRutas && str_starts_with($argumento, '-')) {
-        fwrite(STDERR, "Opción desconocida: $argumento\n\n" . uso());
-        exit(1);
+        Terminal::fallar("Opción desconocida: $argumento\n\n" . uso());
     } elseif ($ruta === null) {
         $ruta = $argumento;
     } else {
-        fwrite(STDERR, "Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).\n");
-        exit(1);
+        Terminal::fallar("Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).");
     }
 }
 $ruta ??= __DIR__ . '/../ejemplos/muestra.txt';
 
 if (!is_file($ruta) && !is_dir($ruta)) {
-    fwrite(STDERR, "No encuentro el libro ni la carpeta de libros: $ruta\n");
-    exit(1);
+    Terminal::fallar("No encuentro el libro ni la carpeta de libros: $ruta");
 }
 if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
-    fwrite(STDERR, "No se puede usar --ia. $motivo\n");
-    exit(1);
+    Terminal::fallar("No se puede usar --ia. $motivo");
 }
 
 try {
-    // Un .txt, un .epub o una carpeta con libros (se consulta como una colección).
-    $libro = Biblioteca::cargarRuta($ruta);
+    // Un .txt, un .epub o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
+    // los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
+    $conversador = Biblioteca::conversadorDeRuta(dirname(__DIR__), $ruta);
 } catch (\RuntimeException $e) {
-    fwrite(STDERR, $e->getMessage() . "\n");
-    exit(1);
+    Terminal::fallar($e->getMessage());
 }
+$libro = $conversador->libro();
 if ($libro->pasajes === []) {
-    fwrite(STDERR, "No hay texto que leer en: $ruta\n");
-    exit(1);
+    Terminal::fallar("No hay texto que leer en: $ruta");
 }
-
-// Los sinónimos del idioma del libro y, si existen, los del libro («<libro>.sinonimos.tsv») o los de la colección («sinonimos.tsv» en su carpeta).
-$sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $ruta, $libro);
-$conversador = new Conversador($libro, $sinonimos, null, Biblioteca::modernizadorDeRuta($ruta));
 $conversador->conEstilo($estilo);
 $dialogo = new Dialogo($conversador, $usarIa ? new GeneradorClaude() : null);
 

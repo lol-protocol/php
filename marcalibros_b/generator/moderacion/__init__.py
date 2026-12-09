@@ -8,7 +8,8 @@ editan: si se corrige algo, se crea otro.
 Las imágenes subidas pueden estar en uso por diseños (propios o compartidos): `borrar_imagen` avisa de cuáles
 antes de borrar y, con `forzar`, los borra también (las marcas guardadas en un texto no se tocan: solo
 referencian el diseño por id, y `resolver_diseno` las resuelve a un diseño existente o a ninguno)."""
-from .reglas import RAIZ, ErrorModeracion, reglas, ENLACE, CORREO, TELEFONO, _ahora, revisar_texto, evaluar
+from rutas import RAIZ
+from .reglas import ErrorModeracion, reglas, ENLACE, CORREO, TELEFONO, _ahora, revisar_texto, evaluar
 from .disenos import AlmacenDisenos, pedir_publicacion, cola, aprobar, rechazar
 from .imagenes import usos_de_imagen, borrar_imagen, resolver_diseno
 

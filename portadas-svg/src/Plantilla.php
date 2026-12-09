@@ -52,6 +52,10 @@ abstract class Plantilla
     /** Subtítulo: tamaño mínimo de letra, el mismo en todas las plantillas. */
     protected const SUBTITULO_TAMANO_MIN = 3.2;
 
+    /** Rótulo del traductor: tamaño máximo y mínimo, el mismo en todas las plantillas. */
+    protected const TRADUCTOR_TAMANO_MAX = 3.4;
+    protected const TRADUCTOR_TAMANO_MIN = 2.4;
+
     /**
      * Caras tipográficas que ha dibujado la pieza en curso, con todo el texto escrito con cada una. Se vacía
      * en cada `dibujar`.
@@ -90,8 +94,27 @@ abstract class Plantilla
         return new $clase();
     }
 
+    /**
+     * Colores de la plantilla para un libro sin categoría. Cada plantilla da los suyos.
+     *
+     * @var array{fondo: string, texto: string, acento: string}
+     */
+    protected const COLORES = ['fondo' => '#ffffff', 'texto' => '#000000', 'acento' => '#000000'];
+    /**
+     * Saturación y luminosidad de cada color para un libro con categoría (el tono lo da la categoría). Cada plantilla da la suya.
+     *
+     * @var array{fondo: array{float, float}, texto: array{float, float}, acento: array{float, float}}
+     */
+    protected const PALETA = ['fondo' => [0.3, 0.9], 'texto' => [0.3, 0.1], 'acento' => [0.5, 0.4]];
+    /** La paleta del tema claro y la del oscuro, iguales en todas las plantillas. */
+    private const TEMA_CLARO = ['fondo' => [0.45, 0.91], 'texto' => [0.35, 0.13], 'acento' => [0.55, 0.33]];
+    private const TEMA_OSCURO = ['fondo' => [0.25, 0.12], 'texto' => [0.30, 0.94], 'acento' => [0.55, 0.62]];
+
     /** @return array{fondo: string, texto: string, acento: string} */
-    abstract public function coloresPorDefecto(): array;
+    public function coloresPorDefecto(): array
+    {
+        return static::COLORES;
+    }
 
     /**
      * Los colores de la plantilla para un libro de la categoría que tiene ese tono (0–360°, ver
@@ -99,7 +122,23 @@ abstract class Plantilla
      *
      * @return array{fondo: string, texto: string, acento: string}
      */
-    abstract public function paleta(float $tono): array;
+    public function paleta(float $tono): array
+    {
+        return self::tintar(static::PALETA, $tono);
+    }
+
+    /**
+     * @param array{fondo: array{float, float}, texto: array{float, float}, acento: array{float, float}} $tabla saturación y luminosidad de cada color
+     * @return array{fondo: string, texto: string, acento: string}
+     */
+    private static function tintar(array $tabla, float $tono): array
+    {
+        return [
+            'fondo' => Color::hsl($tono, $tabla['fondo'][0], $tabla['fondo'][1]),
+            'texto' => Color::hsl($tono, $tabla['texto'][0], $tabla['texto'][1]),
+            'acento' => Color::hsl($tono, $tabla['acento'][0], $tabla['acento'][1]),
+        ];
+    }
 
     /**
      * Atributos de la letra de la cita de la contratapa: cursiva en la serif. La plantilla sans la escribe en
@@ -121,8 +160,8 @@ abstract class Plantilla
     public function paletaConTema(float $tono, ?string $tema): array
     {
         return match ($tema) {
-            'claro' => ['fondo' => Color::hsl($tono, 0.45, 0.91), 'texto' => Color::hsl($tono, 0.35, 0.13), 'acento' => Color::hsl($tono, 0.55, 0.33)],
-            'oscuro' => ['fondo' => Color::hsl($tono, 0.25, 0.12), 'texto' => Color::hsl($tono, 0.30, 0.94), 'acento' => Color::hsl($tono, 0.55, 0.62)],
+            'claro' => self::tintar(self::TEMA_CLARO, $tono),
+            'oscuro' => self::tintar(self::TEMA_OSCURO, $tono),
             default => $this->paleta($tono),
         };
     }
@@ -244,6 +283,39 @@ abstract class Plantilla
     protected function rotuloDeVolumen(Libro $libro): string
     {
         return $libro->textos->volumen === '' ? '' : Frases::texto($libro->idioma, 'volumen', ['n' => $libro->textos->volumen]);
+    }
+
+    /**
+     * El autor en mayúsculas de su idioma, espaciado, en una línea que cabe en `ancho`.
+     *
+     * @param array{float, float, float} $tamano tamaño máximo, tamaño mínimo y espaciado entre letras (mm)
+     * @param array<string, float|int|string> $extra atributos extra, como font-weight
+     */
+    protected function rotuloDelAutor(Libro $libro, float $x, float $y, float $ancho, array $tamano, string $anclaje, string $color, array $extra = []): string
+    {
+        return $this->rotulo(Mayusculas::de($libro->textos->autor, $libro->idioma), $x, $y, $ancho, $tamano[0], $tamano[1], $anclaje, $color, ['letter-spacing' => $tamano[2]] + $extra);
+    }
+
+    /**
+     * «Traducción de …» en una línea que cabe en `ancho`, o vacío si el libro no tiene traductor.
+     *
+     * @param array<string, float|int|string> $extra atributos extra, como font-style
+     */
+    protected function rotuloDelTraductor(Libro $libro, float $x, float $y, float $ancho, string $anclaje, array $extra = []): string
+    {
+        if ($libro->textos->traductor === '') {
+            return '';
+        }
+
+        return $this->rotulo(Frases::texto($libro->idioma, 'traduccion_rotulo', ['traductor' => $libro->textos->traductor]), $x, $y, $ancho, self::TRADUCTOR_TAMANO_MAX, self::TRADUCTOR_TAMANO_MIN, $anclaje, $libro->colores['texto'], $extra);
+    }
+
+    /** El friso de la tradición del libro en `zona`; si no tiene adorno propio, lo que se dibuje en su lugar (`alternativa`). */
+    protected function frisoOAlternativa(Libro $libro, Rectangulo $zona, string $alternativa): string
+    {
+        $friso = $this->adorno($libro)->friso($zona, $libro->colores['acento']);
+
+        return $friso === '' ? $alternativa : $friso;
     }
 
     /**

@@ -11,6 +11,8 @@ import os
 import threading
 from pathlib import Path
 
+from rutas import cargar_json
+
 try:  # exclusión entre procesos
     import fcntl
     msvcrt = None
@@ -55,7 +57,7 @@ class Documentos:
         self.ruta.parent.mkdir(parents=True, exist_ok=True)
 
     def leer(self):
-        return json.loads(self.ruta.read_text(encoding="utf-8")) if self.ruta.exists() else {}
+        return cargar_json(self.ruta) if self.ruta.exists() else {}
 
     def escribir(self, datos):
         tmp = self.ruta.with_suffix(".tmp")

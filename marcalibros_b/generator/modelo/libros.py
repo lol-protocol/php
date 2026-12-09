@@ -1,10 +1,9 @@
 """Sugerir qué piezas del catálogo corresponden a un libro (por Gutenberg o por sus metadatos)."""
 from functools import lru_cache
 
-import yaml
+from rutas import CATALOGO, cargar_yaml
 
 from .autores import _parecido, _tokens, reconoce_autor
-from .validacion import RAIZ
 
 
 def sugerencias_por_gutenberg(manifiesto):
@@ -20,10 +19,10 @@ def sugerencias_por_gutenberg(manifiesto):
 @lru_cache(maxsize=1)
 def cargar_titulos_originales():
     """{id de autor: {id de obra: [títulos en el idioma original]}} (catalog/titulos-originales.yaml, opcional)."""
-    ruta = RAIZ / "catalog" / "titulos-originales.yaml"
+    ruta = CATALOGO / "titulos-originales.yaml"
     if not ruta.exists():
         return {}
-    return (yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}).get("autores", {})
+    return (cargar_yaml(ruta) or {}).get("autores", {})
 
 
 def autor_del_libro(libro, autor):

@@ -1,3 +1,4 @@
+// Plantilla `chal`: chales y estolas sobre los hombros, con `largo` y `flecos` opcionales.
 import { suavizar, espejo, lerp } from '../util.js';
 import { yLargo, relleno, parte, pliegues, flecos } from './comun.js';
 
@@ -13,7 +14,8 @@ export function chal(M, p, k, ctx) {
   const partes = [parte(suavizar(espejo(half, cx)), F, k)];
   const detalles = [];
   if (p.flecos !== false && k.ribete) {
-    for (const s of [1, -1]) detalles.push(...flecos({ ...M, cx: cx + s * (w.hombro + w.pecho * 0.8) / 2 }, yH + H * 0.006, (w.hombro - w.pecho * 0.8) / 2 + 10, k.ribete).slice(0, 6));
+    for (const s of [1, -1]) detalles.push(...flecos({ ...M, cx: cx + s * (w.hombro + w.pecho * 0.8) / 2 }, yH + H * 0.006,
+      (w.hombro - w.pecho * 0.8) / 2 + 10, k.ribete).slice(0, 6));
   }
   detalles.push(...pliegues(M, half.slice(2, 9).map(([x, yy]) => [x, yy]), y.hombro + H * 0.04, yH, 3, k.principal, 0.008).map((q) => q));
   return { atras: [], partes, detalles };

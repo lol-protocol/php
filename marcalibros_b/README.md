@@ -13,6 +13,7 @@ Marcalibros son los marcadores de lectura con diseño propio (libros en SVG y pa
 - `catalog/svg/`, `catalog/jpg/`, `catalog/jpg2x/` (los JPG a 400×2800; los SVG son vectoriales y escalan solos), `catalog/revision/`: **catálogo completo, salida del generador. No está en git**: lo publica el flujo de CI como artefacto `marcalibros-catalogo` (`.github/workflows/marcalibros-b.yml`, en la raíz del repo).
 - `generator/`: generador reproducible. Misma entrada, misma salida. **Incremental**: solo rehace las piezas cuya configuración, o cuyo código, haya cambiado (caché en `catalog/.cache`, fuera de git).
 - `tests/`: pruebas y hashes de referencia.
+- `manifiesto.tsv`: el inventario por archivo (qué es, líneas y LOC, lenguaje y versión de Python, calidad y banderas: comentarios, datos en duro, emoji, generado). Lo genera `python generator/manifiesto_tsv.py` y una prueba comprueba que esté al día.
 
 ## Generar en local
 
