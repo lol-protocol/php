@@ -84,8 +84,9 @@ Es otro consumidor, y hoy se mantiene **a mano**: su README dice que no está co
 retiro y que quien decide uno debe agregar la entrada. Pero trabaja con **URL y `red:usuario`**
 (`twitter:ana`, `wikidata:Q42`), no con ids de persona, y este módulo no guarda esos identificadores.
 Alimentarla exigiría guardar identificadores de personas que pidieron no aparecer: es una decisión de
-producto y una pregunta legal (una lista de supresión necesita guardar lo mínimo para cumplirse), y no
-se decidió.
+producto y una pregunta legal (una lista de supresión necesita guardar lo mínimo para cumplirse).
+**Decisión de la persona a cargo (2026-12-09): no por ahora.** No se guardan esos identificadores y la
+lista sigue a mano, como hoy.
 
 ## Orden sugerido (un PR por paso, cada uno cuando el anterior esté en `master`)
 
@@ -107,6 +108,10 @@ existe, no se distinguen.
   camino cambia dónde está la tabla y quién la migra.
 - ¿Se conecta alguna vez con el pedido de retiro (por ejemplo, que decidir «retirar» a una persona cree
   la exclusión)? Hoy se decidió que no.
-- ¿Se guardan identificadores para alimentar a `Parsing-fb-in-mas/`? Ver arriba.
-- La pregunta 36 de [`PREGUNTAS-PARA-ABOGADO.md`](../../PREGUNTAS-PARA-ABOGADO.md) todavía habla del marcador
-  de «Persona viva»: quedó desactualizada por la decisión de arriba.
+- ~~¿Se guardan identificadores para alimentar a `Parsing-fb-in-mas/`?~~ **Decidido el 2026-12-09:** no por
+  ahora (ver arriba).
+
+Sobre la primera: el 2026-12-09 la persona a cargo respondió **«todavía no decido»**, y la integración
+sigue parada hasta que elija. Con las dos opciones sobre la mesa: una migración portable en el sitio
+(lo que necesitan las pruebas en SQLite y PostgreSQL, a costa de definir el esquema en dos lugares) o que
+el despliegue corra el migrador de este módulo (un solo esquema, pero solo PostgreSQL).

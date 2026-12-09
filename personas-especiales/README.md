@@ -135,9 +135,10 @@ Esta lista la decidió la persona a cargo el 2026-11-20 (se dejan los cuatro mot
   apellido, y el apellido lo tiene la plataforma. Quien consulte pasa los apellidos de las excluidas.
 - Integrar la exclusión en la privacidad de `url-routing` (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)): es una
   causa más de ocultamiento en SQL, junto a «viva», «privada» y «retirada», y se solapa con el pedido de retiro.
-- Quién puede pedir la exclusión y cómo se verifica: hoy se asumen la persona viva, un familiar
-  directo de una persona fallecida y un apoderado con prueba. Está sin decidir; la pregunta 33 de
-  [`PREGUNTAS-PARA-ABOGADO.md`](../PREGUNTAS-PARA-ABOGADO.md) lo recoge.
+- Quién puede pedir la exclusión: **decidido por la persona a cargo (2026-12-09)**, la persona viva, un
+  familiar directo de una persona fallecida o un apoderado, con prueba escrita. Qué prueba concreta basta
+  para cada figura sigue siendo una duda para quien tenga criterio legal; la pregunta 33 de
+  [`PREGUNTAS-PARA-ABOGADO.md`](../PREGUNTAS-PARA-ABOGADO.md) la recoge.
 - Guardar las pruebas de forma segura, y el contacto del solicitante.
 - La razón de un rechazo es un texto libre que escribe quien revisa, con el mismo riesgo que tenía el
   motivo: podría traer un dato sensible. Hoy solo se validan su forma y su largo.
