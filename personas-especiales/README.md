@@ -27,9 +27,10 @@ integración con `url-routing` espera a que se fusione #611.
 
 | Pieza | Qué hace |
 |---|---|
-| `src/Exclusion.php` | La solicitud, inmutable. Transiciones: `solicitar` → `verificar` (activa) o `rechazar`; `activa` → `revocar`. Cada estado lleva lo que le corresponde: `pendiente`, nada; `activa` y `revocada`, la **prueba** con la que se verificó a quien pide; `rechazada`, la **razón** del rechazo (y no una prueba). Entradas inválidas lanzan `InvalidArgumentException`; transiciones no permitidas, `DomainException`. |
+| `src/Exclusion.php` | La solicitud, inmutable. Transiciones: `solicitar` → `verificar` (activa) o `rechazar`; `activa` → `revocar`. Cada estado lleva lo que le corresponde: `pendiente`, nada; `activa` y `revocada`, la **prueba** con la que se verificó a quien pide; `rechazada`, la **razón** del rechazo, de una lista cerrada (y no una prueba). La persona es un entero positivo (`BIGINT`), como `personas.id` de `url-routing/`. Entradas inválidas lanzan `InvalidArgumentException`; transiciones no permitidas, `DomainException`. |
 | `src/Estado.php` | `pendiente`, `activa`, `rechazada`, `revocada`. |
 | `src/Solicitante.php` | `persona`, `familiar_fallecido`, `apoderado`. |
+| `src/RazonRechazo.php` | `sin_prueba_suficiente`, `no_corresponde`, `duplicada`, `otra`. Lista cerrada, **sin texto libre**, por lo mismo que `Motivo`. |
 | `src/Motivo.php` | `privacidad_personal`, `seguridad`, `asociacion_con_familiar`, `otro`. Lista cerrada, **sin texto libre**: lo elige quien pide, y ninguno nombra una religión, un origen ni una organización. |
 | `src/Visibilidad.php` | La política: `esVisible`, `puedeConectar`, `puedeExportar` y `filtrar` (quita excluidas de una lista, sin cambiar el orden). Solo dice sí o no, sin decir por qué. |
 | `src/Coincidencias.php` | Compara apellidos normalizados para revisión humana. No oculta a nadie. |
@@ -39,10 +40,10 @@ integración con `url-routing` espera a que se fusione #611.
 | `src/Gestion.php` | El camino de una solicitud: aplica la transición, la guarda y deja el evento de auditoría. Con un `PDO`, las tres cosas van en una transacción. |
 | `src/Evento.php`, `src/TipoEvento.php`, `src/Auditoria.php` | Un hecho de la auditoría: quién (identificador opaco), qué y cuándo. No lleva razones ni pruebas. |
 | `src/AuditoriaPdo.php`, `src/AuditoriaEnMemoria.php` | Las dos implementaciones de la auditoría. |
-| `src/Texto.php` | Valida los textos que entran (ids, actor, prueba): rechaza UTF-8 inválido, caracteres de control (un NUL, un salto de línea dentro de un id) y lo vacío o demasiado largo, antes de escribir nada. La prueba y la razón de un rechazo admiten varias líneas. |
+| `src/Texto.php` | Valida los textos que entran (ids, actor, prueba): rechaza UTF-8 inválido, caracteres de control (un NUL, un salto de línea dentro de un id) y lo vacío o demasiado largo, antes de escribir nada. La prueba admite varias líneas. |
 | `src/Fila.php` | Lectura comprobada de lo que devuelve la base: un tipo inesperado falla con un error claro en vez de convertirse en `""`. `Fila::todas()` y `Fila::una()` hacen además el «preparar, ejecutar y leer filas» que usan el registro, la auditoría y el migrador. |
 | `src/Migrador.php`, `bin/migrar.php` | Aplican en orden las migraciones que faltan, cada una en su transacción, con un candado asesor de PostgreSQL para que dos instancias no choquen, y anotan la suma SHA-256 de cada una: si el archivo de una ya aplicada cambia, se detienen antes de aplicar nada. `bin/migrar.php` sale con 0 (sin errores, haya o no pendientes), 1 (falló la conexión o una migración: un mensaje de una línea, sin traza) o 2 (falta `PE_DSN`). |
-| `database/migraciones/` | `001_exclusion.sql`: tabla `exclusion`, con `CHECK` de longitudes, estados y motivos, y de que una activa tenga prueba. `002_exclusion_evento.sql`: la auditoría. `003_razon_del_rechazo.sql`: la razón de un rechazo en su propia columna, y un `CHECK` que exige a cada estado lo que le corresponde. |
+| `database/migraciones/` | `001_exclusion.sql`: tabla `exclusion`, con `CHECK` de longitudes, estados y motivos, y de que una activa tenga prueba. `002_exclusion_evento.sql`: la auditoría. `003_razon_del_rechazo.sql`: la razón de un rechazo en su propia columna, y un `CHECK` que exige a cada estado lo que le corresponde. `004_razon_cerrada_y_persona_numerica.sql`: la razón pasa a la lista cerrada (lo que ya estaba escrito a mano pasa a `otra`: el texto se pierde a propósito) y `persona_id` pasa de `TEXT` a `BIGINT`. |
 
 ### Respuesta uniforme
 
@@ -129,6 +130,13 @@ motivo más, se agrega al `enum` y a la migración, a propósito y a mano.
 
 Esta lista la decidió la persona a cargo el 2026-11-20 (se dejan los cuatro motivos).
 
+### La razón del rechazo también es una lista cerrada
+
+Por el mismo motivo que el del motivo: un texto que escribe quien revisa podría traer un dato
+sensible de quien pidió («no es judío», «no es hijo de tal político»). `RazonRechazo` tiene cuatro
+casos y la base los exige con un `CHECK`. El detalle de un caso se queda fuera del registro.
+Decidido por la persona a cargo el 2026-12-09.
+
 ### Pendiente
 
 - Conectar la coincidencia con el registro: hoy `Exclusion` guarda el id de la persona, no su
@@ -140,8 +148,6 @@ Esta lista la decidió la persona a cargo el 2026-11-20 (se dejan los cuatro mot
   para cada figura sigue siendo una duda para quien tenga criterio legal; la pregunta 33 de
   [`PREGUNTAS-PARA-ABOGADO.md`](../PREGUNTAS-PARA-ABOGADO.md) la recoge.
 - Guardar las pruebas de forma segura, y el contacto del solicitante.
-- La razón de un rechazo es un texto libre que escribe quien revisa, con el mismo riesgo que tenía el
-  motivo: podría traer un dato sensible. Hoy solo se validan su forma y su largo.
 
 ## Pruebas
 
@@ -160,7 +166,7 @@ una omisión es un fallo, como en la CI.
 La CI (`.github/workflows/pruebas-personas-especiales.yml`) corre PHPUnit en PHP 8.1 a 8.4
 contra PostgreSQL 16 (con `--fail-on-skipped`), aplica las migraciones dos veces con
 `bin/migrar.php` y comprueba que la base rechace lo que debe (una activa sin prueba, un
-motivo de texto libre y editar o borrar la auditoría), y corre PHPStan 2.1 en nivel `max`.
+motivo o una razón de texto libre, una persona que no es un entero positivo, y editar o borrar la auditoría), y corre PHPStan 2.1 en nivel `max`.
 
 ## Dependencias
 

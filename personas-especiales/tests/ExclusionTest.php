@@ -9,6 +9,7 @@ use InvalidArgumentException;
 use PersonasEspeciales\Estado;
 use PersonasEspeciales\Exclusion;
 use PersonasEspeciales\Motivo;
+use PersonasEspeciales\RazonRechazo;
 use PersonasEspeciales\Solicitante;
 use PHPUnit\Framework\TestCase;
 
@@ -47,11 +48,11 @@ final class ExclusionTest extends TestCase
 
     public function testRechazarGuardaLaRazonYNoActiva(): void
     {
-        $e = $this->pendiente()->rechazar('La prueba no corresponde al solicitante.', $this->t0);
+        $e = $this->pendiente()->rechazar(RazonRechazo::SinPruebaSuficiente, $this->t0);
 
         self::assertSame(Estado::Rechazada, $e->estado());
         self::assertFalse($e->estaActiva());
-        self::assertSame('La prueba no corresponde al solicitante.', $e->razon());
+        self::assertSame(RazonRechazo::SinPruebaSuficiente, $e->razon());
         self::assertNull($e->prueba(), 'La razón de un rechazo no es una prueba.');
     }
 
@@ -70,7 +71,7 @@ final class ExclusionTest extends TestCase
 
     public function testEstadosFinalesNoCambian(): void
     {
-        $rechazada = $this->pendiente()->rechazar('No corresponde.', $this->t0);
+        $rechazada = $this->pendiente()->rechazar(RazonRechazo::NoCorresponde, $this->t0);
 
         $this->expectException(DomainException::class);
         $rechazada->verificar('Otra prueba.', $this->t0);
@@ -81,7 +82,7 @@ final class ExclusionTest extends TestCase
         $activa = $this->pendiente()->verificar('Prueba.', $this->t0);
 
         $this->expectException(DomainException::class);
-        $activa->rechazar('Razón.', $this->t0);
+        $activa->rechazar(RazonRechazo::Otra, $this->t0);
     }
 
     public function testInmutable(): void
@@ -100,24 +101,33 @@ final class ExclusionTest extends TestCase
         $e->revocar($this->t0);
     }
 
-    /** @dataProvider camposVacios */
-    public function testCamposObligatoriosNoPuedenEstarVacios(string $id, string $persona): void
+    /** @dataProvider camposInvalidos */
+    public function testCamposObligatoriosNoPuedenEstarVaciosNiFueraDeRango(string $id, int $persona): void
     {
         $this->expectException(InvalidArgumentException::class);
         Exclusion::solicitar($id, $persona, Solicitante::Apoderado, Motivo::Otro, $this->t0);
     }
 
-    /** @return iterable<string, array{string, string}> */
-    public static function camposVacios(): iterable
+    /** @return iterable<string, array{string, int}> */
+    public static function camposInvalidos(): iterable
     {
-        yield 'id vacío' => ['', 'p-1'];
-        yield 'persona vacía' => ['s-1', ' '];
+        yield 'id vacío' => ['', 1];
+        yield 'id en blanco' => [' ', 1];
+        yield 'persona cero' => ['s-1', 0];
+        yield 'persona negativa' => ['s-1', -7];
+    }
+
+    public function testElIdDeLaPersonaAdmiteTodoElRangoDeUnBigint(): void
+    {
+        $e = Exclusion::solicitar('s-1', PHP_INT_MAX, Solicitante::Persona, Motivo::Otro, $this->t0);
+
+        self::assertSame(PHP_INT_MAX, $e->personaId());
     }
 
     public function testDesdeReconstruyeUnaActiva(): void
     {
         $e = Exclusion::desde(
-            's-9', 'p-9', 'familiar_fallecido', 'seguridad', 'Acta.', 'activa',
+            's-9', 9, 'familiar_fallecido', 'seguridad', 'Acta.', 'activa',
             $this->t0, $this->t0->modify('+1 day'),
         );
 
@@ -128,25 +138,25 @@ final class ExclusionTest extends TestCase
     public function testDesdeRechazaActivaSinPrueba(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        Exclusion::desde('s-9', 'p-9', 'persona', 'privacidad_personal', null, 'activa', $this->t0, $this->t0);
+        Exclusion::desde('s-9', 9, 'persona', 'privacidad_personal', null, 'activa', $this->t0, $this->t0);
     }
 
     public function testDesdeRechazaSolicitanteDesconocido(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        Exclusion::desde('s-9', 'p-9', 'religion', 'privacidad_personal', null, 'pendiente', $this->t0, $this->t0);
+        Exclusion::desde('s-9', 9, 'religion', 'privacidad_personal', null, 'pendiente', $this->t0, $this->t0);
     }
 
     public function testDesdeRechazaEstadoDesconocido(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        Exclusion::desde('s-9', 'p-9', 'persona', 'privacidad_personal', null, 'borrada', $this->t0, $this->t0);
+        Exclusion::desde('s-9', 9, 'persona', 'privacidad_personal', null, 'borrada', $this->t0, $this->t0);
     }
 
     public function testDesdeRechazaCambioAnteriorAlAlta(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        Exclusion::desde('s-9', 'p-9', 'persona', 'privacidad_personal', null, 'pendiente', $this->t0, $this->t0->modify('-1 day'));
+        Exclusion::desde('s-9', 9, 'persona', 'privacidad_personal', null, 'pendiente', $this->t0, $this->t0->modify('-1 day'));
     }
 
     /** @dataProvider motivosLibres */
@@ -154,7 +164,7 @@ final class ExclusionTest extends TestCase
     {
         // Lo que ya estuviera guardado con texto libre no se reconstruye: la lista es cerrada.
         $this->expectException(InvalidArgumentException::class);
-        Exclusion::desde('s-9', 'p-9', 'persona', $motivo, null, 'pendiente', $this->t0, $this->t0);
+        Exclusion::desde('s-9', 9, 'persona', $motivo, null, 'pendiente', $this->t0, $this->t0);
     }
 
     /** @return iterable<string, array{string}> */
@@ -168,7 +178,7 @@ final class ExclusionTest extends TestCase
 
     public function testElMotivoSeGuardaTalCual(): void
     {
-        $e = Exclusion::solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::AsociacionConFamiliar, $this->t0);
+        $e = Exclusion::solicitar('s-1', 1, Solicitante::Persona, Motivo::AsociacionConFamiliar, $this->t0);
 
         self::assertSame(Motivo::AsociacionConFamiliar, $e->motivo());
     }
@@ -190,16 +200,10 @@ final class ExclusionTest extends TestCase
     }
 
     /** @dataProvider idsInvalidos */
-    public function testUnIdOUnaPersonaConControlesOUtf8InvalidoSeRechaza(string $malo): void
+    public function testUnIdConControlesOUtf8InvalidoSeRechaza(string $malo): void
     {
-        try {
-            Exclusion::solicitar($malo, 'p-1', Solicitante::Persona, Motivo::Otro, $this->t0);
-            self::fail('Aceptó un id inválido.');
-        } catch (InvalidArgumentException) {
-            // esperado
-        }
         $this->expectException(InvalidArgumentException::class);
-        Exclusion::solicitar('s-1', $malo, Solicitante::Persona, Motivo::Otro, $this->t0);
+        Exclusion::solicitar($malo, 1, Solicitante::Persona, Motivo::Otro, $this->t0);
     }
 
     /** @return iterable<string, array{string}> */
@@ -212,51 +216,66 @@ final class ExclusionTest extends TestCase
 
     public function testLaPruebaAdmiteVariasLineasPeroNoNul(): void
     {
-        $e = Exclusion::solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::Otro, $this->t0)
+        $e = Exclusion::solicitar('s-1', 1, Solicitante::Persona, Motivo::Otro, $this->t0)
             ->verificar("Cédula vista.\nNúmero anotado aparte.", $this->t0);
         self::assertSame("Cédula vista.\nNúmero anotado aparte.", $e->prueba());
 
         $this->expectException(InvalidArgumentException::class);
-        Exclusion::solicitar('s-2', 'p-1', Solicitante::Persona, Motivo::Otro, $this->t0)->verificar("mala\0", $this->t0);
+        Exclusion::solicitar('s-2', 1, Solicitante::Persona, Motivo::Otro, $this->t0)->verificar("mala\0", $this->t0);
     }
 
-    public function testLaRazonDeUnRechazoAdmiteVariasLineas(): void
+    /** @dataProvider razonesLibres */
+    public function testDesdeRechazaUnaRazonQueNoEsDeLaListaCerrada(string $razon): void
     {
-        $e = Exclusion::solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::Otro, $this->t0)
-            ->rechazar("No coincide.\nSe pidió otra prueba.", $this->t0);
+        // Lo que ya estuviera guardado como texto libre no se reconstruye: la lista es cerrada.
+        $this->expectException(InvalidArgumentException::class);
+        Exclusion::desde('s-9', 9, 'persona', 'otro', null, 'rechazada', $this->t0, $this->t0, $razon);
+    }
 
-        self::assertSame(Estado::Rechazada, $e->estado());
+    /** @return iterable<string, array{string}> */
+    public static function razonesLibres(): iterable
+    {
+        yield 'texto libre' => ['No es de esa religión.'];
+        yield 'vacía' => [''];
+        yield 'otra capitalización' => ['OTRA'];
+    }
+
+    public function testCadaRazonDeRechazoSeGuardaTalCual(): void
+    {
+        foreach (RazonRechazo::cases() as $razon) {
+            self::assertSame($razon, $this->pendiente()->rechazar($razon, $this->t0)->razon());
+        }
     }
 
     /** @dataProvider combinacionesIncoherentes */
     public function testDesdeRechazaUnEstadoQueNoTieneLoQueLeCorresponde(string $estado, ?string $prueba, ?string $razon): void
     {
         $this->expectException(InvalidArgumentException::class);
-        Exclusion::desde('s-9', 'p-9', 'persona', 'otro', $prueba, $estado, $this->t0, $this->t0, $razon);
+        Exclusion::desde('s-9', 9, 'persona', 'otro', $prueba, $estado, $this->t0, $this->t0, $razon);
     }
 
     /** @return iterable<string, array{string, ?string, ?string}> */
     public static function combinacionesIncoherentes(): iterable
     {
         yield 'pendiente con prueba' => ['pendiente', 'una prueba', null];
-        yield 'pendiente con razón' => ['pendiente', null, 'una razón'];
+        yield 'pendiente con razón' => ['pendiente', null, 'otra'];
         yield 'activa sin prueba' => ['activa', null, null];
-        yield 'activa con razón' => ['activa', 'una prueba', 'una razón'];
+        yield 'activa con razón' => ['activa', 'una prueba', 'otra'];
         yield 'revocada sin prueba' => ['revocada', null, null];
-        yield 'revocada con razón' => ['revocada', 'una prueba', 'una razón'];
+        yield 'revocada con razón' => ['revocada', 'una prueba', 'otra'];
         yield 'rechazada sin razón' => ['rechazada', null, null];
         yield 'rechazada con prueba' => ['rechazada', 'una prueba', null];
-        yield 'rechazada con prueba y razón' => ['rechazada', 'una prueba', 'una razón'];
+        yield 'rechazada con prueba y razón' => ['rechazada', 'una prueba', 'otra'];
     }
 
     /** @dataProvider combinacionesCoherentes */
     public function testDesdeAceptaCadaEstadoConLoQueLeCorresponde(string $estado, ?string $prueba, ?string $razon): void
     {
-        $e = Exclusion::desde('s-9', 'p-9', 'persona', 'otro', $prueba, $estado, $this->t0, $this->t0, $razon);
+        $e = Exclusion::desde('s-9', 9, 'persona', 'otro', $prueba, $estado, $this->t0, $this->t0, $razon);
 
         self::assertSame($estado, $e->estado()->value);
         self::assertSame($prueba, $e->prueba());
-        self::assertSame($razon, $e->razon());
+        self::assertSame($razon, $e->razon()?->value);
     }
 
     /** @return iterable<string, array{string, ?string, ?string}> */
@@ -265,31 +284,31 @@ final class ExclusionTest extends TestCase
         yield 'pendiente' => ['pendiente', null, null];
         yield 'activa' => ['activa', 'una prueba', null];
         yield 'revocada' => ['revocada', 'una prueba', null];
-        yield 'rechazada' => ['rechazada', null, 'una razón'];
+        yield 'rechazada' => ['rechazada', null, 'otra'];
     }
 
     public function testCadaTransicionDejaElEstadoCoherente(): void
     {
         $activa = $this->pendiente()->verificar('Cédula.', $this->t0);
         $revocada = $activa->revocar($this->t0->modify('+1 day'));
-        $rechazada = $this->pendiente()->rechazar('No corresponde.', $this->t0);
+        $rechazada = $this->pendiente()->rechazar(RazonRechazo::NoCorresponde, $this->t0);
 
         self::assertSame(['Cédula.', null], [$activa->prueba(), $activa->razon()]);
         self::assertSame(['Cédula.', null], [$revocada->prueba(), $revocada->razon()], 'Revocar conserva la prueba.');
-        self::assertSame([null, 'No corresponde.'], [$rechazada->prueba(), $rechazada->razon()]);
+        self::assertSame([null, RazonRechazo::NoCorresponde], [$rechazada->prueba(), $rechazada->razon()]);
         self::assertSame([null, null], [$this->pendiente()->prueba(), $this->pendiente()->razon()]);
     }
 
     public function testConLoQueCambiaDeCopiaSoloLoQueUnaTransicionCambia(): void
     {
-        $guardada = $this->pendiente('s-1', 'p-1', Motivo::Seguridad, Solicitante::Persona);
+        $guardada = $this->pendiente('s-1', 1, Motivo::Seguridad, Solicitante::Persona);
         // Otra solicitud distinta en todo, ya verificada: de ella solo debe tomarse lo que cambia una transición.
-        $otra = Exclusion::solicitar('s-OTRA', 'p-OTRA', Solicitante::Apoderado, Motivo::Otro, $this->t0->modify('-3 days'))
+        $otra = Exclusion::solicitar('s-OTRA', 99, Solicitante::Apoderado, Motivo::Otro, $this->t0->modify('-3 days'))
             ->verificar('Cédula.', $this->t0->modify('+1 day'));
 
         $resultado = $guardada->conLoQueCambiaDe($otra);
 
-        self::assertSame(['s-1', 'p-1', Solicitante::Persona, Motivo::Seguridad], [$resultado->id(), $resultado->personaId(), $resultado->solicitante(), $resultado->motivo()]);
+        self::assertSame(['s-1', 1, Solicitante::Persona, Motivo::Seguridad], [$resultado->id(), $resultado->personaId(), $resultado->solicitante(), $resultado->motivo()]);
         self::assertEquals($guardada->creadaEn(), $resultado->creadaEn(), 'La fecha de alta no cambia.');
         self::assertSame([Estado::Activa, 'Cédula.', null], [$resultado->estado(), $resultado->prueba(), $resultado->razon()]);
         self::assertEquals($otra->cambiadaEn(), $resultado->cambiadaEn());

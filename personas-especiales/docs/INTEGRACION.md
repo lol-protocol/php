@@ -65,10 +65,10 @@ este módulo (PHP, persona por persona) no encaja tal cual: la integración es u
    Las de este módulo **no** son portables: además de eso usan un índice parcial. Una migración del sitio
    necesita una versión portable de `exclusion`, y el disparador que impide editar la auditoría solo puede
    existir en PostgreSQL.
-2. **Tipo del id.** `personas.id` es `BIGINT` de 10 dígitos (`CHECK (id BETWEEN 1000000000 AND 9999999999)`);
-   `exclusion.persona_id` es `TEXT` de hasta 64 caracteres. Un `CAST` a `BIGINT` de un id que no sea
-   numérico haría fallar toda la consulta en PostgreSQL. Si la tabla vive en el sitio, conviene que su
-   columna sea `BIGINT` con su `REFERENCES personas (id)`.
+2. **Tipo del id.** `personas.id` es `BIGINT` de 10 dígitos (`CHECK (id BETWEEN 1000000000 AND 9999999999)`).
+   **Decidido el 2026-12-09:** `exclusion.persona_id` pasa a `BIGINT` (migración 004 del módulo), así la comparación
+   es directa y con índice, sin un `CAST` en cada consulta. Costo aceptado: el módulo queda atado a ids numéricos.
+   En el sitio, la columna llevará además su `REFERENCES personas (id)`.
 3. **Dos migradores.** `url-routing/Support/Migrator.php` anota en `schema_migrations` (`<sitio>/NNN_nombre`);
    este módulo, en `schema_migraciones`. No chocan por nombre, pero tener la tabla `exclusion` definida en
    dos lugares es una fuente de deriva: la integración debe decidir cuál manda (una migración del sitio, o
@@ -104,14 +104,20 @@ existe, no se distinguen.
 
 ## Preguntas abiertas
 
-- ¿La exclusión vive en la base del sitio (una migración portable) o se consulta a este módulo? Cada
-  camino cambia dónde está la tabla y quién la migra.
+- ~~¿La exclusión vive en la base del sitio (una migración portable) o se consulta a este módulo?~~ **Decidido el
+  2026-12-09:** una migración portable en el sitio (ver abajo).
 - ¿Se conecta alguna vez con el pedido de retiro (por ejemplo, que decidir «retirar» a una persona cree
   la exclusión)? Hoy se decidió que no.
 - ~~¿Se guardan identificadores para alimentar a `Parsing-fb-in-mas/`?~~ **Decidido el 2026-12-09:** no por
   ahora (ver arriba).
 
-Sobre la primera: el 2026-12-09 la persona a cargo respondió **«todavía no decido»**, y la integración
-sigue parada hasta que elija. Con las dos opciones sobre la mesa: una migración portable en el sitio
-(lo que necesitan las pruebas en SQLite y PostgreSQL, a costa de definir el esquema en dos lugares) o que
-el despliegue corra el migrador de este módulo (un solo esquema, pero solo PostgreSQL).
+Sobre la primera: **decidido el 2026-12-09, una migración portable en el sitio** (la 016 de su sitio de
+genealogía), a costa de definir el esquema en dos lugares: la del sitio, que corren SQLite y PostgreSQL, y la de
+este módulo, solo PostgreSQL. Para que no se desvíen, las dos deben tener las mismas columnas, los mismos
+valores permitidos (`motivo`, `solicitante`, `estado` y `razon`) y la misma coherencia por estado. **No hay una
+prueba que compare los dos esquemas** (cada proyecto tiene su CI y su filtro de rutas): quien cambie uno
+tiene que cambiar el otro, y el PR que lo haga debe decirlo.
+
+También se decidió el 2026-12-09 que la razón de un rechazo sea una lista cerrada (`RazonRechazo`), igual que el
+motivo, y que el grado de parentesco de un «familiar directo» llegue **hasta el segundo grado** (cónyuge, hijos,
+padres, hermanos, abuelos y nietos); esto último queda anotado en la pregunta 33 de `PREGUNTAS-PARA-ABOGADO.md`.
