@@ -31,7 +31,7 @@ Están marcados en docs/. No implementarlos como definitivos sin validación.
 ## Pendientes [PENDIENTE]
 No implementar hasta que Conce valide el contrato y la lista sensible, y se cotejen docs/06 con el texto oficial (decidido el 9-dic-2026); lo demás no bloquea el inicio. Pendientes:
 - Contrato del carril de notificaciones (propuesta en docs/02; la envía el usuario a Conce).
-- Base legal del aviso a familiares (el caso del abuelo está dentro del alcance desde el 9-dic-2026; docs/06, pregunta 12).
+- Base legal del aviso a familiares: consentimiento del familiar, decidido; falta confirmar con el texto oficial que baste (docs/06, pregunta 12).
 - Validación de la lista de campos sensibles, con el contrato (la valida Conce; docs/05, pendiente 3).
 - Ley 21.719 aplicada al newsletter: cotejar docs/06 con el texto oficial (docs/05, pendiente 4).
 - Encargado del correo: faltan el nombre del proveedor y el país de sus servidores (docs/06, sección 3, punto 5).
@@ -44,6 +44,7 @@ Decididos (ver docs/05):
 - 26-nov-2026: formato de la clasificación (el host manda las categorías detectadas), sin framework (PHP plano con PDO), PostgreSQL propio del plugin en el VPS del host, un estado por destinatario en `sensitive_event` y fechas del Gantt como referencia orientativa.
 - 2-dic-2026: `campo` en el evento, estado `correo_invalido` tras un rebote definitivo, máximo 3 intentos para el aviso sensible y `MailSender` del host como correo, que envía por el proveedor externo, `ventana_id` como fecha de inicio de la ventana (mes en POS), enlaces con token de 30 días, M = 40 y reconfirmación del alta tras un correo inválido.
 - 9-dic-2026: el caso del abuelo entra al alcance (aviso neutro a familiares con cuenta, opt-in del titular, apagable por cada familiar), PHP 8.3, el resumen para Conce se versiona como docs/07 y el requisito para empezar a implementar.
+- 9-dic-2026 (segunda ronda): el familiar acepta una vez antes de recibir avisos, un solo aviso por persona y evento, avisos independientes del boletín y todos los familiares con cuenta por defecto, con exclusiones del titular.
 - 3-dic-2026: identificadores de `campo`, plazo de `preferencias_aviso` (mientras exista la cuenta), página para pedir un enlace nuevo cuando caduca y token aleatorio con hash (`tokens_enlace`, propuesta).
 
 ## Stack
