@@ -73,6 +73,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 - **Campo:** el evento trae el identificador del campo que cambió, sin su valor, y el plugin lo compara con esta lista (decidido el 2-dic-2026; docs/02, §2). Identificadores: `nombre_legal`, `fecha_nacimiento`, `fecha_defuncion`, `filiacion`, `adopcion`, `notas_biograficas` y `marcado_sensible` (cualquier otro campo que el host marque), decididos el 3-dic-2026.
 - **Clasificación:** el host revisa el texto del cambio con `defamatory-content-review/` y pasa el resultado con el evento (decidido el 20-nov-2026). El plugin no llama al revisor, no ve el valor del dato y decide si notifica.
 - **Destinatarios:** titular del árbol y persona afectada si tiene cuenta (decidido el 18-nov-2026). El titular y la persona afectada con cuenta pueden apagar los avisos que reciben, cada uno desde sus Preferencias (decidido el 25-nov-2026).
+- **Aviso a familiares:** si el titular lo activa, los familiares con cuenta en su árbol reciben el mismo aviso neutro; pueden apagarlo desde sus Preferencias, como el titular y la persona afectada (decidido el 9-dic-2026). Es automático desde que el titular lo activa (opt-in previo, guardado en `preferencias_aviso.avisar_familia`, **[PROPUESTA]**). El host resuelve quiénes son esos familiares; el plugin no escribe a quien no tiene cuenta.
 - **Base:** interés legítimo, con una ponderación documentada (decidido el 25-nov-2026). Falta confirmar con el texto oficial que la ley acepte esta base (docs/06).
 - **Fail-closed:** si la clasificación no llega o viene incompleta, el evento se trata como sensible.
 - **Tiempo real:** no pasa por cola, ventana, umbral ni agrupación.
@@ -126,4 +127,5 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 | `sensitive_event` | Mientras exista la ficha; se borra con ella |
 | `subscriptions` | 6 meses desde la baja |
 | `preferencias_aviso` | Mientras exista la cuenta (decidido el 3-dic-2026) |
+| `sensitive_event_familiar` | **[PROPUESTA]** Mientras exista la ficha, igual que `sensitive_event` |
 | `tokens_enlace` | **[PROPUESTA]** Hasta que caduque (30 días) |

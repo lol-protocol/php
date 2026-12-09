@@ -8,7 +8,7 @@ Registro de contradicciones encontradas durante el diseño, con la resolución p
 | 2 | Perfil vs. envío global en POS | En POS el perfil solo segmenta contenido (coleccionista o explorador). La fecha la fija la plataforma. | Resuelto (18-nov-2026) |
 | 3 | Cola única vs. colas por usuario | Un core con una interfaz `ScheduleStrategy` y dos implementaciones: fecha fija (POS) y ventana por usuario (Conce). | Resuelto |
 | 4 | Agrupación por familia: ¿reemplaza o es opcional? | Es un bloque dentro del correo personal. Nunca hay envío conjunto. | Resuelto |
-| 5 | Caso "el abuelo informa a hijos y nietos" | Implica que un usuario dispara avisos hacia otros, algo que el newsletter no contempla. Propuesta: fuera del alcance del plugin. | Diferido: se decide al implementar |
+| 5 | Caso "el abuelo informa a hijos y nietos" | Implica que un usuario dispara avisos hacia otros. Decidido (9-dic-2026): dentro del alcance, como aviso neutro a familiares con cuenta en su árbol, automático desde que el titular lo activa (opt-in previo), y cada familiar puede apagarlo desde sus Preferencias. Detalles de contrato y tablas: propuesta (docs/02). Falta su base legal (docs/06, pregunta 12). | Decidido (9-dic-2026); falta la base legal |
 | 6 | Destinatario del carril de notificaciones | Titular del árbol y persona afectada si tiene cuenta (decidido el 18-nov-2026). Ambos pueden apagar los avisos (filas 26 y 27). | Resuelto |
 | 7 | Rol del submódulo de difamación | Identificado como `defamatory-content-review/` (18-nov-2026): revisa nombres y texto libre, y no guarda registros de personas. La regla de qué se notifica vive en el plugin. Decidido (20-nov-2026): el host guarda el resultado del revisor y lo pasa con el evento; el plugin no llama al revisor ni ve el valor del dato (docs/05, decisión 9). Si la clasificación no llega o viene incompleta, el evento se trata como sensible (fail-closed). | Resuelto |
 | 8 | Contrato del carril de notificaciones | Propuesta de firmas en docs/02 (18-nov-2026). El adaptador es la única superficie de contacto. | Propuesta; la envía el usuario a Conce (decisión 11 de docs/05) |
@@ -20,7 +20,7 @@ Registro de contradicciones encontradas durante el diseño, con la resolución p
 | 14 | Stack | Lenguaje: PHP, igual que el resto del repo (18-nov-2026). Framework: ninguno, PHP plano con PDO. Base de datos: un PostgreSQL propio del plugin, una base por integración (26-nov-2026). | Decidido (26-nov-2026) |
 | 15 | Lista de campos sensibles | Ampliada con salud, origen étnico o racial, creencias o religión, vida sexual u orientación, y opiniones políticas (20-nov-2026), a partir de PRIVACIDAD-Y-HONRA.md (Ley 19.628). Sigue [SUPUESTO] hasta validarla. | Ampliada; la valida Conce con el contrato (21-nov-2026) |
 | 16 | Ley 21.719 aplicada al newsletter | Cruce con `CUMPLIMIENTO-LEY-21719.md`: el boletín no estaba en el registro de tratamientos. Ver docs/06. | Revisada; falta cotejar con el texto oficial |
-| 17 | Versión mínima de PHP | Se fija al implementar. No bloquea los documentos. | Diferido |
+| 17 | Versión mínima de PHP | PHP 8.3, igual que `cobros-ingresos-funnels/`. Falta confirmar que los VPS de Conce y POS lo tengan. | Decidido (9-dic-2026) |
 | 18 | Contrato con Conce | La propuesta la envía el usuario a Conce con un resumen de una página. | Decidido (21-nov-2026) |
 | 19 | Base del aviso sensible | Interés legítimo, con una ponderación documentada (decisión 12 de docs/05). Falta confirmarla con el texto oficial. | Decidido (25-nov-2026) |
 | 20 | Arranque del boletín | Sin fecha por ahora; no se fija hasta cerrar docs/06. | Decidido (25-nov-2026) |
@@ -47,7 +47,11 @@ Registro de contradicciones encontradas durante el diseño, con la resolución p
 | 41 | Plazo de `preferencias_aviso` | Mientras exista la cuenta. | Decidido (3-dic-2026) |
 | 42 | Enlace caducado | Página para pedir uno nuevo con el correo; misma respuesta exista o no el correo. | Decidido (3-dic-2026) |
 | 43 | Generación del token de los enlaces | Aleatorio de 32 bytes; la base guarda el hash y la caducidad (`tokens_enlace`, propuesta; plazo: hasta que caduque). | Decidido (3-dic-2026) |
+| 44 | Caso del abuelo | Dentro del alcance: aviso neutro a familiares con cuenta en su árbol, automático con opt-in previo del titular, apagable por cada familiar. El evento suma `familiares`; `sensitive_event_familiar` y `preferencias_aviso.avisar_familia` son propuestas. | Decidido (9-dic-2026) |
+| 45 | PHP mínimo | PHP 8.3. | Decidido (9-dic-2026) |
+| 46 | Resumen para Conce en el repo | Se versiona como `docs/07-resumen-para-conce.md`; no es fuente de verdad, resume docs/02. | Decidido (9-dic-2026) |
+| 47 | Requisito para empezar a implementar | Que Conce valide el contrato y la lista sensible, y que `docs/06` se coteje con el texto oficial de la Ley 21.719. El resto no bloquea el inicio. | Decidido (9-dic-2026) |
 
 ## Notas
-- Quedan abiertas: la 5 (se decide al implementar), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 17 (se fija al implementar), la 21 (falta el nombre del proveedor de correo y el país de sus servidores) y la 31 (falta el país del VPS del host).
+- Quedan abiertas: la 5 (falta su base legal), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 21 (falta el nombre del proveedor de correo y el país de sus servidores) y la 31 (falta el país del VPS del host).
 - Un supuesto no validado no es una decisión. Ver docs/05-riesgos-y-pendientes.md.

@@ -97,7 +97,7 @@ sequenceDiagram
   P->>S: evaluar
   alt campo sensible, o clasificación ausente o incompleta
     S-->>P: notificar
-    P->>P: consultar las preferencias de cada destinatario
+    P->>P: consultar las preferencias de cada destinatario, familiares incluidos
     alt algún destinatario no apagó los avisos
       P->>A: emitir evento, con null en quien apagó los avisos
       A->>N: llamada directa
