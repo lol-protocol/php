@@ -58,16 +58,6 @@ final class RegistroEnMemoria implements RegistroExclusiones
             throw new DomainException('La solicitud no existe o cambió de estado mientras se trabajaba en ella.');
         }
         // Solo cambia lo que una transición puede cambiar: se conserva lo demás de la solicitud guardada.
-        $this->porId[$exclusion->id()] = Exclusion::desde(
-            $actual->id(),
-            $actual->personaId(),
-            $actual->solicitante()->value,
-            $actual->motivo()->value,
-            $exclusion->prueba(),
-            $exclusion->estado()->value,
-            $actual->creadaEn(),
-            $exclusion->cambiadaEn(),
-            $exclusion->razon(),
-        );
+        $this->porId[$exclusion->id()] = $actual->conLoQueCambiaDe($exclusion);
     }
 }

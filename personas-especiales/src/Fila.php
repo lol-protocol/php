@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace PersonasEspeciales;
 
+use PDO;
 use UnexpectedValueException;
 
 /**
- * Lectura comprobada de una fila que devuelve la base. PDO entrega `mixed`; en vez de convertir
+ * Lectura comprobada de lo que devuelve la base. PDO entrega `mixed`; en vez de convertir
  * a texto a ciegas (un tipo inesperado se volvería «» sin avisar), se exige lo que el esquema promete.
  *
  * @internal
@@ -31,6 +32,37 @@ final class Fila
         $valor = $fila[$columna] ?? null;
 
         return $valor === null ? null : self::texto($fila, $columna);
+    }
+
+    /**
+     * Prepara, ejecuta y lee todas las filas de una consulta, ya comprobadas como filas. Es el patrón que
+     * repetían el registro, la auditoría y el migrador.
+     *
+     * @param array<string|int, mixed> $parametros
+     * @return list<array<array-key, mixed>>
+     */
+    public static function todas(PDO $pdo, string $sql, array $parametros = []): array
+    {
+        $consulta = $pdo->prepare($sql);
+        $consulta->execute($parametros);
+
+        $filas = [];
+        while (($fila = self::deFetch($consulta->fetch(PDO::FETCH_ASSOC))) !== null) {
+            $filas[] = $fila;
+        }
+
+        return $filas;
+    }
+
+    /**
+     * La primera fila de una consulta, o null si no hay ninguna.
+     *
+     * @param array<string|int, mixed> $parametros
+     * @return array<array-key, mixed>|null
+     */
+    public static function una(PDO $pdo, string $sql, array $parametros = []): ?array
+    {
+        return self::todas($pdo, $sql, $parametros)[0] ?? null;
     }
 
     /**

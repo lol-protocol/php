@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use DateTimeImmutable;
 use PDO;
 use PersonasEspeciales\AuditoriaPdo;
 use PersonasEspeciales\Estado;
@@ -22,15 +21,13 @@ use PHPUnit\Framework\TestCase;
  */
 final class EnumsYBaseTest extends TestCase
 {
-    use PostgresDePrueba;
+    use ConBaseLimpia;
+    use ConSolicitudes;
 
-    private PDO $pdo;
-    private DateTimeImmutable $t0;
 
     protected function setUp(): void
     {
         $this->pdo = $this->conectar();
-        $this->t0 = new DateTimeImmutable('2026-01-10 10:00:00+00');
     }
 
     public function testLaBaseAceptaCadaMotivoYCadaSolicitante(): void
@@ -66,7 +63,7 @@ final class EnumsYBaseTest extends TestCase
 
     public function testLaBaseAceptaCadaTipoDeEvento(): void
     {
-        (new RegistroPdo($this->pdo))->insertar(Exclusion::solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::Otro, $this->t0));
+        (new RegistroPdo($this->pdo))->insertar($this->pendiente());
         $auditoria = new AuditoriaPdo($this->pdo);
 
         foreach (TipoEvento::cases() as $tipo) {
