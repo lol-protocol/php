@@ -35,7 +35,7 @@ fecha exacta al alta (`ClienteRepository::crear`). Después se guarda solo el tr
 | 18 | todos los demás |
 
 **Qué hay que decidir.** Quedaron en 18 **con dudas**, porque la edad depende del acto o de la región: Estados Unidos (19 en Alabama y Nebraska, 21 en
-Mississippi), Nueva Zelanda, Indonesia, Túnez, Camerún, Nicaragua y Bolivia. Para cada uno, o se confirma el 18 o se cambia. Y la misma tabla completa
+Mississippi), Nueva Zelanda, Indonesia, Túnez, Camerún, Nicaragua y Bolivia. Para cada uno, o se confirma el 18 o se cambia: [`MAYORIA-DE-EDAD-A-REVISAR.md`](MAYORIA-DE-EDAD-A-REVISAR.md) trae lo que encontré de cada país, con su fuente, qué tan firme es y una propuesta. Y la misma tabla completa
 merece una revisión de quien conozca esos países: **la lista no es asesoría legal**.
 
 **Cómo se cambia.** Es una fila, sin tocar código: `UPDATE paises SET mayoria_de_edad = 21 WHERE codigo = 'US';` (la base acepta de 16 a 25).
