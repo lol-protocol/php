@@ -44,12 +44,16 @@ Registradas también en docs/00-inconsistencias.md.
 38. **Versión de PHP** (9-dic-2026): 8.3, igual que `cobros-ingresos-funnels/`.
 39. **Resumen para Conce** (9-dic-2026): se versiona como docs/07; no es fuente de verdad.
 40. **Requisito para empezar a implementar** (9-dic-2026): Conce valida el contrato y la lista sensible, y `docs/06` se coteja con el texto oficial. El resto no bloquea el inicio.
+41. **Aceptación del familiar** (9-dic-2026): cada familiar acepta una vez, tras una invitación, antes de recibir avisos; puede retirar su aceptación. Base: su consentimiento. La tabla `familiares_aceptados` y que la invitación salga por el adaptador de notificaciones son propuestas.
+42. **Un aviso por persona** (9-dic-2026): quien ya es titular o persona afectada del mismo evento no recibe además el aviso de familiar.
+43. **Independencia del boletín** (9-dic-2026): la baja del boletín no apaga los avisos sensibles; solo el apagado desde Preferencias lo hace.
+44. **Selección de familiares** (9-dic-2026): por defecto todos los familiares con cuenta; el titular puede excluir a personas concretas.
 
 ## Decisiones pendientes
 
 Necesarias antes de implementar.
 
-1. **Base legal del aviso a familiares** (decisión 37): falta decidirla con el texto oficial (docs/06, pregunta 12).
+1. **Base legal del aviso a familiares** (decisión 41): consentimiento del familiar, decidido; falta confirmar con el texto oficial que baste (docs/06, pregunta 12).
 2. **Contrato del carril de notificaciones:** propuesta de firmas en docs/02, pendiente de validación con Conce (decisión 11). Incluye `clasificacion` en el evento (decisión 9).
 3. **Lista de campos sensibles:** la valida Conce junto con el contrato (decisión 10).
 4. **Ley 21.719 aplicada al newsletter:** revisada en docs/06 (21-nov-2026, actualizada el 25-nov-2026). Falta cotejarla con el texto oficial.
@@ -79,7 +83,7 @@ Marcados como **[SUPUESTO]** en los documentos:
 - Reintentos de correo y de avisos sensibles: máximo 3.
 - Envío POS el día 15 a las 09:00 hora de Santiago, sin fecha firme para el primer envío.
 - Casos típicos de los diagramas Gantt (docs/gantt/), ilustrativos.
-- Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas. También lo son la tabla `tokens_enlace` y su plazo (docs/02, docs/01 §10), y `familiares`, `sensitive_event_familiar` y `avisar_familia` (decisión 37).
+- Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas. También lo son la tabla `tokens_enlace` y su plazo (docs/02, docs/01 §10), y `familiares`, `sensitive_event_familiar`, `familiares_aceptados` y `avisar_familia` (decisiones 37 y 41).
 
 ## Estado de madurez
 
