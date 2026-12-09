@@ -211,13 +211,14 @@ prueba con la que se verificó a quien pide (o, si se rechaza, la razón del rec
 fecha de cada cambio. Además lleva un historial que solo se agrega, con quién actuó (un
 identificador, no un nombre), qué hizo y cuándo, sin copiar la razón ni la prueba.
 
-33. **Quién puede pedir una exclusión y qué prueba basta.** Hoy se asumen tres figuras:
-    la persona viva, un familiar directo de una persona fallecida y un apoderado con
-    prueba de representación. ¿Son las correctas? ¿Qué grado de parentesco cuenta como
-    «directo»? ¿Qué documento prueba cada una (cédula, acta de defunción, poder
-    notarial)? Se parece a la 16 (quiénes pueden pedir el retiro por un
-    difunto), y conviene que las dos respuestas coincidan. **Sin decidir** (la persona a cargo respondió «todavía
-    no lo sé» el 20 de noviembre de 2026): mientras tanto el módulo asume esas tres.
+33. **Quién puede pedir una exclusión y qué prueba basta.** Hay tres figuras: la persona
+    viva, un familiar directo de una persona fallecida y un apoderado con prueba de
+    representación. **Las tres están decididas** (la persona a cargo las confirmó el 9 de
+    diciembre de 2026, con prueba escrita; el 20 de noviembre había respondido «todavía no
+    lo sé»). Lo que sigue abierto es lo que sí es una duda legal: ¿qué grado de parentesco
+    cuenta como «directo»? ¿Qué documento prueba cada figura (cédula, acta de defunción,
+    poder notarial)? Se parece a la 16 (quiénes pueden pedir el retiro por un difunto), y
+    conviene que las dos respuestas coincidan.
 34. **Los datos de la propia solicitud.** La solicitud y su prueba son datos personales de
     quien pide, y la prueba puede ser un documento de identidad. ¿Cuál es la base de
     licitud para guardarlos? ¿Por cuánto tiempo, y se borra la prueba una vez verificada
@@ -252,8 +253,10 @@ Sin esto el abogado no puede cerrar los textos:
   correo.
 - Si habrá cuentas y contenido subido por usuarios, o si el sitio seguirá siendo
   de solo lectura. Los términos de uso cambian mucho según la respuesta.
-- Quién puede pedir una exclusión y con qué prueba (pregunta 33). Sin decidir desde el
-  20 de noviembre de 2026.
+- ~~Quién puede pedir una exclusión.~~ **Decidido el 9 de diciembre de 2026:** la persona
+  viva, un familiar directo de una persona fallecida o un apoderado, con prueba escrita.
+  Sigue abierto (pregunta 33) qué grado de parentesco es «directo» y qué documento prueba
+  cada figura.
 - ~~Qué se muestra en la ficha de los parientes de una persona excluida.~~ **Decidido el
   2 de diciembre de 2026** (reemplaza lo del 20 de noviembre, que era «Persona viva» para
   toda excluida): el marcador que el sitio ya usa para una persona oculta, «Persona viva»
