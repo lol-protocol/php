@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use DateTimeImmutable;
 use DomainException;
 use InvalidArgumentException;
-use PDO;
 use PDOException;
 use PersonasEspeciales\Auditoria;
 use PersonasEspeciales\AuditoriaEnMemoria;
@@ -25,13 +23,9 @@ use PHPUnit\Framework\TestCase;
 final class GestionTest extends TestCase
 {
     use PostgresDePrueba;
+    use ConSolicitudes;
 
-    private DateTimeImmutable $t0;
 
-    protected function setUp(): void
-    {
-        $this->t0 = new DateTimeImmutable('2026-01-10 10:00:00+00');
-    }
 
     private function enMemoria(): array
     {

@@ -85,9 +85,8 @@ final class Migrador
      */
     private function aplicadas(): array
     {
-        $consulta = $this->pdo->query('SELECT nombre, suma FROM schema_migraciones');
         $hechas = [];
-        while ($consulta !== false && ($fila = Fila::deFetch($consulta->fetch(PDO::FETCH_ASSOC))) !== null) {
+        foreach (Fila::todas($this->pdo, 'SELECT nombre, suma FROM schema_migraciones') as $fila) {
             $hechas[Fila::texto($fila, 'nombre')] = Fila::textoONulo($fila, 'suma');
         }
 

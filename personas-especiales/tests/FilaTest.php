@@ -10,6 +10,8 @@ use UnexpectedValueException;
 
 final class FilaTest extends TestCase
 {
+    use PostgresDePrueba;
+
     public function testTextoDevuelveElValor(): void
     {
         self::assertSame('hola', Fila::texto(['a' => 'hola'], 'a'));
@@ -59,5 +61,16 @@ final class FilaTest extends TestCase
     {
         $this->expectException(UnexpectedValueException::class);
         Fila::deFetch('texto');
+    }
+
+    public function testTodasYUnaLeenLasFilasDeUnaConsulta(): void
+    {
+        $pdo = $this->abrir();
+        $sql = 'SELECT n::text AS n FROM generate_series(1, 4) AS n WHERE n > :minimo ORDER BY n';
+
+        self::assertSame([['n' => '3'], ['n' => '4']], Fila::todas($pdo, $sql, ['minimo' => 2]));
+        self::assertSame(['n' => '3'], Fila::una($pdo, $sql, ['minimo' => 2]));
+        self::assertSame([], Fila::todas($pdo, $sql, ['minimo' => 9]));
+        self::assertNull(Fila::una($pdo, $sql, ['minimo' => 9]));
     }
 }

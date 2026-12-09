@@ -23,12 +23,8 @@ final class Evento
         string $actor,
         public readonly DateTimeImmutable $ocurridoEn,
     ) {
-        $this->exclusionId = self::texto($exclusionId, 'exclusión');
-        $this->actor = self::texto($actor, 'actor');
-    }
-
-    private static function texto(string $valor, string $campo): string
-    {
-        return Texto::limpio($valor, $campo, self::ACTOR_MAX);
+        // El id de la solicitud tiene el largo de un id de Exclusion; el actor, el suyo.
+        $this->exclusionId = Texto::limpio($exclusionId, 'exclusión', Exclusion::ID_MAX);
+        $this->actor = Texto::limpio($actor, 'actor', self::ACTOR_MAX);
     }
 }

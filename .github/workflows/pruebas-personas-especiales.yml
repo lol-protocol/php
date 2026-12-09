@@ -106,7 +106,14 @@ jobs:
       PE_DSN: pgsql:host=127.0.0.1;port=5432;dbname=pe_test
       PE_USER: pe_test
       PE_PASSWORD: pe_test
+      # psql lee la conexion de aqui (variables de libpq): los pasos no repiten -h, -U ni -d.
+      PGHOST: 127.0.0.1
+      PGUSER: pe_test
       PGPASSWORD: pe_test
+      PGDATABASE: pe_test
+      # Las columnas de `exclusion` para los INSERT de prueba: un INSERT posicional se rompe (o peor, pasa por
+      # otra razon) cuando una migracion agrega una columna.
+      COLS: "(id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)"
 
     steps:
       - name: Checkout
@@ -130,49 +137,44 @@ jobs:
 
       # Cada rechazo lleva su control positivo: la misma fila, corregida solo en lo que se prueba, tiene
       # que entrar. Sin él, una fila con dos defectos pasaría por el defecto equivocado.
-      # Las filas de prueba nombran sus columnas: un INSERT posicional se rompe (o peor, pasa por otra razon)
-      # cuando una migracion agrega una columna.
+      # Las filas de prueba nombran sus columnas ($COLS, arriba).
       - name: Una exclusion activa sin prueba se rechaza
         run: |
-          COLS="(id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)"
-          if psql -h 127.0.0.1 -U pe_test -d pe_test -q -c "INSERT INTO exclusion $COLS VALUES ('a1', 'p', 'persona', 'otro', NULL, NULL, 'activa', now(), now())" 2>/dev/null; then
+          if psql -q -c "INSERT INTO exclusion $COLS VALUES ('a1', 'p', 'persona', 'otro', NULL, NULL, 'activa', now(), now())" 2>/dev/null; then
             echo "::error::La base aceptó una exclusión activa sin prueba"
             exit 1
           fi
-          psql -h 127.0.0.1 -U pe_test -d pe_test -v ON_ERROR_STOP=1 -q -c "INSERT INTO exclusion $COLS VALUES ('a2', 'p', 'persona', 'otro', 'una prueba', NULL, 'activa', now(), now())"
+          psql -v ON_ERROR_STOP=1 -q -c "INSERT INTO exclusion $COLS VALUES ('a2', 'p', 'persona', 'otro', 'una prueba', NULL, 'activa', now(), now())"
           echo "Sin prueba se rechaza; con prueba entra."
 
       - name: Un estado sin lo que le corresponde se rechaza
         run: |
-          COLS="(id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)"
           # rechazada sin razón, rechazada con prueba, pendiente con razón, activa con razón
           n=0
           for fila in "NULL, NULL, 'rechazada'" "'una prueba', NULL, 'rechazada'" "NULL, 'una razón', 'pendiente'" "'una prueba', 'una razón', 'activa'"; do
             n=$((n + 1))
-            if psql -h 127.0.0.1 -U pe_test -d pe_test -q -c "INSERT INTO exclusion $COLS VALUES ('e$n', 'p', 'persona', 'otro', $fila, now(), now())" 2>/dev/null; then
+            if psql -q -c "INSERT INTO exclusion $COLS VALUES ('e$n', 'p', 'persona', 'otro', $fila, now(), now())" 2>/dev/null; then
               echo "::error::La base aceptó un estado incoherente: $fila"
               exit 1
             fi
           done
-          psql -h 127.0.0.1 -U pe_test -d pe_test -v ON_ERROR_STOP=1 -q -c "INSERT INTO exclusion $COLS VALUES ('e9', 'p', 'persona', 'otro', NULL, 'una razón', 'rechazada', now(), now())"
+          psql -v ON_ERROR_STOP=1 -q -c "INSERT INTO exclusion $COLS VALUES ('e9', 'p', 'persona', 'otro', NULL, 'una razón', 'rechazada', now(), now())"
           echo "Los estados incoherentes se rechazan; una rechazada con su razón entra."
 
       - name: Un motivo de texto libre se rechaza
         run: |
-          COLS="(id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)"
-          if psql -h 127.0.0.1 -U pe_test -d pe_test -q -c "INSERT INTO exclusion $COLS VALUES ('m1', 'p', 'persona', 'texto libre', NULL, NULL, 'pendiente', now(), now())" 2>/dev/null; then
+          if psql -q -c "INSERT INTO exclusion $COLS VALUES ('m1', 'p', 'persona', 'texto libre', NULL, NULL, 'pendiente', now(), now())" 2>/dev/null; then
             echo "::error::La base aceptó un motivo de texto libre"
             exit 1
           fi
-          psql -h 127.0.0.1 -U pe_test -d pe_test -v ON_ERROR_STOP=1 -q -c "INSERT INTO exclusion $COLS VALUES ('m2', 'p', 'persona', 'seguridad', NULL, NULL, 'pendiente', now(), now())"
+          psql -v ON_ERROR_STOP=1 -q -c "INSERT INTO exclusion $COLS VALUES ('m2', 'p', 'persona', 'seguridad', NULL, NULL, 'pendiente', now(), now())"
           echo "Texto libre se rechaza; uno de la lista entra."
 
       - name: La auditoria no se edita ni se borra
         run: |
-          COLS="(id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)"
-          psql -h 127.0.0.1 -U pe_test -d pe_test -v ON_ERROR_STOP=1 -q -c "INSERT INTO exclusion $COLS VALUES ('x', 'p', 'persona', 'otro', NULL, NULL, 'pendiente', now(), now())" -c "INSERT INTO exclusion_evento (exclusion_id, tipo, actor, ocurrido_en) VALUES ('x', 'solicitada', 'a', now())"
+          psql -v ON_ERROR_STOP=1 -q -c "INSERT INTO exclusion $COLS VALUES ('x', 'p', 'persona', 'otro', NULL, NULL, 'pendiente', now(), now())" -c "INSERT INTO exclusion_evento (exclusion_id, tipo, actor, ocurrido_en) VALUES ('x', 'solicitada', 'a', now())"
           for sql in "UPDATE exclusion_evento SET actor = 'otro'" "DELETE FROM exclusion_evento" "TRUNCATE exclusion_evento"; do
-            if psql -h 127.0.0.1 -U pe_test -d pe_test -q -c "$sql" 2>/dev/null; then
+            if psql -q -c "$sql" 2>/dev/null; then
               echo "::error::La base aceptó: $sql"
               exit 1
             fi

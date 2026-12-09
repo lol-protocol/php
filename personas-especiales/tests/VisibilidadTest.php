@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use DateTimeImmutable;
 use PersonasEspeciales\Estado;
-use PersonasEspeciales\Exclusion;
 use PersonasEspeciales\RegistroEnMemoria;
 use PersonasEspeciales\Motivo;
 use PersonasEspeciales\Solicitante;
@@ -15,20 +13,20 @@ use PHPUnit\Framework\TestCase;
 
 final class VisibilidadTest extends TestCase
 {
-    private DateTimeImmutable $t0;
+    use ConSolicitudes;
+
     private RegistroEnMemoria $registro;
     private Visibilidad $visibilidad;
 
     protected function setUp(): void
     {
-        $this->t0 = new DateTimeImmutable('2026-01-10 10:00:00+00');
         $this->registro = new RegistroEnMemoria();
         $this->visibilidad = new Visibilidad($this->registro);
     }
 
     private function excluir(string $id, string $persona): void
     {
-        $e = Exclusion::solicitar($id, $persona, Solicitante::Persona, Motivo::PrivacidadPersonal, $this->t0)
+        $e = $this->pendiente($id, $persona, Motivo::PrivacidadPersonal)
             ->verificar('Cédula presentada.', $this->t0);
         $this->registro->insertar($e);
     }
@@ -55,7 +53,7 @@ final class VisibilidadTest extends TestCase
 
     public function testPendienteNoExcluye(): void
     {
-        $pendiente = Exclusion::solicitar('s-2', 'p-4', Solicitante::Apoderado, Motivo::PrivacidadPersonal, $this->t0);
+        $pendiente = $this->pendiente('s-2', 'p-4', Motivo::PrivacidadPersonal, Solicitante::Apoderado);
         $this->registro->insertar($pendiente);
 
         self::assertTrue($this->visibilidad->esVisible('p-4'));
@@ -63,7 +61,7 @@ final class VisibilidadTest extends TestCase
 
     public function testRechazadaNoExcluye(): void
     {
-        $rechazada = Exclusion::solicitar('s-3', 'p-5', Solicitante::Persona, Motivo::PrivacidadPersonal, $this->t0)
+        $rechazada = $this->pendiente('s-3', 'p-5', Motivo::PrivacidadPersonal)
             ->rechazar('No corresponde.', $this->t0);
         $this->registro->insertar($rechazada);
 
