@@ -22,19 +22,19 @@ final class Visibilidad
     }
 
     /** Sin exclusión activa, la persona es visible. Una revocada vuelve a serlo. */
-    public function esVisible(string $personaId): bool
+    public function esVisible(int $personaId): bool
     {
         return $this->registro->activasDe($personaId) === [];
     }
 
     /** Dos personas solo se conectan si las dos son visibles. */
-    public function puedeConectar(string $personaA, string $personaB): bool
+    public function puedeConectar(int $personaA, int $personaB): bool
     {
         return $this->esVisible($personaA) && $this->esVisible($personaB);
     }
 
     /** Una exportación (GEDCOM u otra) no incluye a la persona excluida. */
-    public function puedeExportar(string $personaId): bool
+    public function puedeExportar(int $personaId): bool
     {
         return $this->esVisible($personaId);
     }
@@ -42,8 +42,8 @@ final class Visibilidad
     /**
      * Quita de una lista de personas a las excluidas, sin cambiar el orden.
      *
-     * @param list<string> $personaIds
-     * @return list<string>
+     * @param list<int> $personaIds
+     * @return list<int>
      */
     public function filtrar(array $personaIds): array
     {

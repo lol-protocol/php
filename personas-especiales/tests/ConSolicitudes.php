@@ -27,7 +27,7 @@ trait ConSolicitudes
 
     private function pendiente(
         string $id = 's-1',
-        string $persona = 'p-1',
+        int $persona = 1,
         Motivo $motivo = Motivo::Otro,
         Solicitante $solicitante = Solicitante::Persona,
     ): Exclusion {
@@ -35,7 +35,7 @@ trait ConSolicitudes
     }
 
     /** Una solicitud ya verificada: la que oculta a la persona. */
-    private function activa(string $id = 's-1', string $persona = 'p-1', Motivo $motivo = Motivo::Otro): Exclusion
+    private function activa(string $id = 's-1', int $persona = 1, Motivo $motivo = Motivo::Otro): Exclusion
     {
         return $this->pendiente($id, $persona, $motivo)->verificar('Cédula.', $this->t0);
     }

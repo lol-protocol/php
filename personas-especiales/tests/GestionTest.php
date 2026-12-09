@@ -16,6 +16,7 @@ use PersonasEspeciales\Gestion;
 use PersonasEspeciales\RegistroEnMemoria;
 use PersonasEspeciales\RegistroPdo;
 use PersonasEspeciales\Motivo;
+use PersonasEspeciales\RazonRechazo;
 use PersonasEspeciales\Solicitante;
 use PersonasEspeciales\TipoEvento;
 use PHPUnit\Framework\TestCase;
@@ -39,7 +40,7 @@ final class GestionTest extends TestCase
     {
         [$gestion, $registro, $auditoria] = $this->enMemoria();
 
-        $gestion->solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::PrivacidadPersonal, 'solicitante-1', $this->t0);
+        $gestion->solicitar('s-1', 1, Solicitante::Persona, Motivo::PrivacidadPersonal, 'solicitante-1', $this->t0);
         $gestion->verificar('s-1', 'Cédula.', 'revisor-9', $this->t0->modify('+1 day'));
         $gestion->revocar('s-1', 'revisor-9', $this->t0->modify('+2 days'));
 
@@ -52,9 +53,9 @@ final class GestionTest extends TestCase
     public function testRechazarDejaSuEvento(): void
     {
         [$gestion, , $auditoria] = $this->enMemoria();
-        $gestion->solicitar('s-2', 'p-2', Solicitante::Apoderado, Motivo::PrivacidadPersonal, 'a', $this->t0);
+        $gestion->solicitar('s-2', 2, Solicitante::Apoderado, Motivo::PrivacidadPersonal, 'a', $this->t0);
 
-        $gestion->rechazar('s-2', 'No corresponde.', 'revisor-1', $this->t0);
+        $gestion->rechazar('s-2', RazonRechazo::NoCorresponde, 'revisor-1', $this->t0);
 
         self::assertSame(TipoEvento::Rechazada, $auditoria->eventosDe('s-2')[1]->tipo);
     }
@@ -62,7 +63,7 @@ final class GestionTest extends TestCase
     public function testUnaTransicionInvalidaNoDejaEvento(): void
     {
         [$gestion, , $auditoria] = $this->enMemoria();
-        $gestion->solicitar('s-3', 'p-3', Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
+        $gestion->solicitar('s-3', 3, Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
 
         try {
             $gestion->revocar('s-3', 'revisor-1', $this->t0); // pendiente: no se revoca
@@ -85,16 +86,16 @@ final class GestionTest extends TestCase
     public function testNoSePisaUnaSolicitudConElMismoId(): void
     {
         [$gestion, $registro] = $this->enMemoria();
-        $gestion->solicitar('s-4', 'p-4', Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
+        $gestion->solicitar('s-4', 4, Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
 
         try {
-            $gestion->solicitar('s-4', 'p-OTRA', Solicitante::Persona, Motivo::PrivacidadPersonal, 'b', $this->t0);
+            $gestion->solicitar('s-4', 99, Solicitante::Persona, Motivo::PrivacidadPersonal, 'b', $this->t0);
             self::fail('Debía fallar.');
         } catch (DomainException) {
             // esperado
         }
 
-        self::assertSame('p-4', $registro->porId('s-4')?->personaId());
+        self::assertSame(4, $registro->porId('s-4')?->personaId());
     }
 
     public function testElActorNoPuedeEstarVacio(): void
@@ -102,7 +103,7 @@ final class GestionTest extends TestCase
         [$gestion] = $this->enMemoria();
 
         $this->expectException(InvalidArgumentException::class);
-        $gestion->solicitar('s-5', 'p-5', Solicitante::Persona, Motivo::PrivacidadPersonal, '  ', $this->t0);
+        $gestion->solicitar('s-5', 5, Solicitante::Persona, Motivo::PrivacidadPersonal, '  ', $this->t0);
     }
 
     public function testConPostgresLaAuditoriaQuedaEnLaBase(): void
@@ -111,7 +112,7 @@ final class GestionTest extends TestCase
         $auditoria = new AuditoriaPdo($pdo);
         $gestion = new Gestion(new RegistroPdo($pdo), $auditoria, $pdo);
 
-        $gestion->solicitar('s-1', 'p-1', Solicitante::FamiliarFallecido, Motivo::PrivacidadPersonal, 'solicitante-1', $this->t0);
+        $gestion->solicitar('s-1', 1, Solicitante::FamiliarFallecido, Motivo::PrivacidadPersonal, 'solicitante-1', $this->t0);
         $gestion->verificar('s-1', 'Acta.', 'revisor-9', $this->t0->modify('+1 day'));
 
         $eventos = $auditoria->eventosDe('s-1');
@@ -125,7 +126,7 @@ final class GestionTest extends TestCase
     {
         $pdo = $this->conectar();
         $gestion = new Gestion(new RegistroPdo($pdo), new AuditoriaPdo($pdo), $pdo);
-        $gestion->solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
+        $gestion->solicitar('s-1', 1, Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
 
         $rota = new class implements Auditoria {
             public function registrar(Evento $evento): void
@@ -155,7 +156,7 @@ final class GestionTest extends TestCase
     {
         $pdo = $this->conectar();
         (new Gestion(new RegistroPdo($pdo), new AuditoriaPdo($pdo), $pdo))
-            ->solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
+            ->solicitar('s-1', 1, Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
 
         $this->expectException(PDOException::class);
         $this->expectExceptionMessage('solo admite INSERT');
@@ -183,7 +184,7 @@ final class GestionTest extends TestCase
         [$gestion, $registro, $auditoria] = $this->enMemoria();
 
         try {
-            $gestion->solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::Otro, "  ", $this->t0);
+            $gestion->solicitar('s-1', 1, Solicitante::Persona, Motivo::Otro, "  ", $this->t0);
             self::fail('Debía fallar.');
         } catch (InvalidArgumentException) {
             // esperado
@@ -196,7 +197,7 @@ final class GestionTest extends TestCase
     public function testUnActorInvalidoNoCambiaElEstadoSinSuEventoNiAunSinPdo(): void
     {
         [$gestion, $registro, $auditoria] = $this->enMemoria();
-        $gestion->solicitar('s-1', 'p-1', Solicitante::Persona, Motivo::Otro, 'a', $this->t0);
+        $gestion->solicitar('s-1', 1, Solicitante::Persona, Motivo::Otro, 'a', $this->t0);
 
         foreach (["", "dos\nlíneas", "con\0nul"] as $actorMalo) {
             try {

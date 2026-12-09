@@ -47,7 +47,7 @@ final class MigradorTest extends TestCase
 
         self::assertSame([], $otraVez);
         $nombres = $this->pdo->query('SELECT nombre FROM schema_migraciones ORDER BY nombre')?->fetchAll(PDO::FETCH_COLUMN);
-        self::assertSame(['001_exclusion.sql', '002_exclusion_evento.sql', '003_razon_del_rechazo.sql'], $nombres);
+        self::assertSame(['001_exclusion.sql', '002_exclusion_evento.sql', '003_razon_del_rechazo.sql', '004_razon_cerrada_y_persona_numerica.sql'], $nombres);
     }
 
     public function testAplicaSoloLasNuevasYEnOrden(): void

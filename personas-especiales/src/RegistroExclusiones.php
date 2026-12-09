@@ -17,14 +17,14 @@ interface RegistroExclusiones
      *
      * @return list<Exclusion>
      */
-    public function activasDe(string $personaId): array;
+    public function activasDe(int $personaId): array;
 
     /**
      * Las personas de la lista que tienen al menos una exclusión activa, en una sola consulta
      * (una por persona no aguanta un árbol de miles).
      *
-     * @param list<string> $personaIds
-     * @return list<string>
+     * @param list<int> $personaIds
+     * @return list<int>
      */
     public function conExclusionActiva(array $personaIds): array;
 
