@@ -3,7 +3,8 @@
 namespace Tests\Chat\Inflection;
 
 use DefamatoryContentReview\Chat\ChatLineReviewer;
-use DefamatoryContentReview\Chat\Inflection\{FormSeverity, TopicInflector};
+use DefamatoryContentReview\Chat\Inflection\FormSeverity;
+use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

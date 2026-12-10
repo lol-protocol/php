@@ -14,6 +14,11 @@
 
 ### Cambiado
 
+- **`src/Chat/Inflection/` ordenado en tres carpetas** (eran 40 archivos sueltos): la base queda en la carpeta,
+  las 26 clases por idioma pasan a `Languages/` y los ayudantes (`*Verbs`, `ArabicPlurals`, `FinnishGradation`) a
+  `Support/`, como ya hacía `Phonetic/Folders/`. Cambian los espacios de nombres (`Chat\Inflection\Languages\…`,
+  `Chat\Inflection\Support\…`); `InflectionLanguages::classFor()` y `TopicInflector` no cambian. Ningún proyecto de
+  fuera de la carpeta usa esas clases. Solo mover y ajustar `use`: mismas pruebas, mismas formas.
 - **`Cli\FrequencyList`**: la lectura de las listas de frecuencias (FrequencyWords) vivía repetida en
   `bin/false-positives.php`, `bin/review-sheets.php` y `bin/inflection-check.php`; ahora es un helper
   (`words()` con rango, `ranks()`), con `FrequencyListTest`. Salida de los tres scripts idéntica (comprobada

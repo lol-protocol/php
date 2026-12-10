@@ -20,7 +20,8 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Cli\FrequencyList;
-use DefamatoryContentReview\Chat\Inflection\{FormSeverity, TopicInflector};
+use DefamatoryContentReview\Chat\Inflection\FormSeverity;
+use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 
 [$language, $list] = [$argv[1] ?? '', $argv[2] ?? ''];
 $config = __DIR__ . '/../config';

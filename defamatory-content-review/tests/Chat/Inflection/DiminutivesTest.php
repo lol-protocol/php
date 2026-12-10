@@ -3,7 +3,8 @@
 namespace Tests\Chat\Inflection;
 
 use DefamatoryContentReview\Chat\ChatLineReviewer;
-use DefamatoryContentReview\Chat\Inflection\{Diminutives, FormSeverity};
+use DefamatoryContentReview\Chat\Inflection\Diminutives;
+use DefamatoryContentReview\Chat\Inflection\FormSeverity;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
