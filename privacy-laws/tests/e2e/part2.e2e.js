@@ -1,7 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { focused, newPage, shownCount } from "./browser.js";
 import { app, skip, laws, TOTAL, url } from "./env.js";
 

@@ -35,7 +35,7 @@ con_https() {
     con_https
     CERTBOT_EXIT=1 run bash "$VPS_DIR/06_A-setup-php-app.sh" tienda tienda.ejemplo.com
     [ "$status" -eq 0 ]
-    [[ "$output" == *"solo en HTTP"* ]] && [[ "$output" == *"04-setup-ssl.sh tienda.ejemplo.com"* ]]
+    [[ "$output" == *"solo en HTTP"* ]]; [[ "$output" == *"04-setup-ssl.sh tienda.ejemplo.com"* ]]
 }
 
 @test "03, 06_B y 06_D tambien usan claim_nginx_vhost antes de reescribir (la reinstalacion los cubre)" {

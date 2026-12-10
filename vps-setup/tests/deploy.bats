@@ -50,7 +50,7 @@ deploy() { run bash "$VPS_DIR/10_C-deploy-app.sh" "$@"; }
     [ -f "$WWW_DIR/blog/venv/bin/pip" ]
     grep -q 'pip install --no-cache-dir -r requirements.txt' "$SUDO_LOG"
     a=$(grep -n 'systemctl reset-failed blog' "$SUDO_LOG" | cut -d: -f1); b=$(grep -n 'systemctl restart blog' "$SUDO_LOG" | cut -d: -f1)
-    [ -n "$a" ] && [ "$a" -lt "$b" ]
+    [ -n "$a" ]; [ "$a" -lt "$b" ]
     [[ "$output" == *"desplegada"* ]]
 }
 
@@ -72,7 +72,7 @@ deploy() { run bash "$VPS_DIR/10_C-deploy-app.sh" "$@"; }
     deploy blog
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
     [ "$(cat "$WWW_DIR/blog/app.py")" = v2 ]
-    [[ "$output" == *"Commit: "*" -> "* ]] && [[ "$output" == *"Para volver al anterior"* ]]
+    [[ "$output" == *"Commit: "*" -> "* ]]; [[ "$output" == *"Para volver al anterior"* ]]
 }
 
 @test "10_C: con cambios sin guardar en los archivos del repo NO pisa nada y lo explica" {
@@ -101,7 +101,7 @@ deploy() { run bash "$VPS_DIR/10_C-deploy-app.sh" "$@"; }
     alta_python; mkrepo app.py 'v1'
     ACTIVE_RC=3 deploy blog --repo "$R"
     [ "$status" -eq 1 ]
-    [[ "$output" == *"no quedo activo"* ]] && [[ "$output" == *"checkout -B main"* ]]
+    [[ "$output" == *"no quedo activo"* ]]; [[ "$output" == *"checkout -B main"* ]]
     grep -q 'journalctl -u blog' "$SUDO_LOG"
 }
 
@@ -133,7 +133,7 @@ deploy() { run bash "$VPS_DIR/10_C-deploy-app.sh" "$@"; }
 case "$1" in rev-parse) echo abc1234 ;; esac'
     deploy blog --repo git@github.com:yo/blog.git --key "$BATS_TEST_TMPDIR/dk"
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-    [ "$(stat -c %a "$DEPLOY_KEYS_DIR/blog/key")" = 600 ] && [ "$(stat -c %a "$DEPLOY_KEYS_DIR/blog")" = 700 ]
+    [ "$(stat -c %a "$DEPLOY_KEYS_DIR/blog/key")" = 600 ]; [ "$(stat -c %a "$DEPLOY_KEYS_DIR/blog")" = 700 ]
     cmp "$BATS_TEST_TMPDIR/dk" "$DEPLOY_KEYS_DIR/blog/key"
     [ -f "$BATS_TEST_TMPDIR/dk" ]
     grep -q "IdentitiesOnly=yes" "$BATS_TEST_TMPDIR/git.log"
@@ -167,14 +167,14 @@ case "$1" in rev-parse) echo abc1234 ;; esac'
     deploy blog;          [ "$status" -eq 2 ]; [[ "$output" == *"falta --repo"* ]]
     deploy nada --repo "$R"; [ "$status" -eq 1 ]; [[ "$output" == *"no es una app"* ]]
     deploy; [ "$status" -eq 2 ]
-    [ ! -d "$WWW_DIR/blog/.git" ] && [ ! -d "$BACKUP_DIR" ]
+    [ ! -d "$WWW_DIR/blog/.git" ]; [ ! -d "$BACKUP_DIR" ]
 }
 
 @test "10_C --dry-run no toca nada" {
     alta_python; mkrepo app.py v1
     deploy blog --repo "$R" --dry-run
     [ "$status" -eq 0 ]; [[ "$output" == *"[dry-run]"* ]]
-    [ ! -d "$WWW_DIR/blog/.git" ] && [ ! -d "$BACKUP_DIR" ]
+    [ ! -d "$WWW_DIR/blog/.git" ]; [ ! -d "$BACKUP_DIR" ]
     ! grep -q 'systemctl restart' "$SUDO_LOG"
 }
 

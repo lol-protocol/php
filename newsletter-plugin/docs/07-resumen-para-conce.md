@@ -18,9 +18,10 @@
 1. El aviso no lleva el valor del dato. Tampoco nombra el campo cuando `clasificacion` trae alguna categoría sensible (salud, origen étnico o racial, creencias o religión, vida sexual u orientación, u opiniones políticas).
 2. `id` es la clave de idempotencia: un reintento no duplica el aviso.
 3. Destinatarios: los titulares del árbol y la persona afectada si tiene cuenta. Cada uno puede apagar los avisos desde sus Preferencias, y el plugin no se los envía. Los familiares solo reciben avisos si aceptaron una invitación, y pueden apagarlos o retirar su aceptación. Si no queda ningún destinatario, registra el evento y no llama al adaptador.
-4. Reintentos: si `emit` falla, el plugin lo reintenta en el siguiente ciclo horario, hasta 3 intentos por destinatario; al tercer fallo el estado de ese destinatario queda `error`.
-5. Si la clasificación no llega o viene incompleta, el evento se trata como sensible (fail-closed).
-6. La clasificación la produce la plataforma con su revisor de textos (`defamatory-content-review/`). El plugin no la calcula ni ve el valor del dato.
+4. Freno de ráfagas: si el mismo campo de la misma ficha cambia varias veces, el plugin llama al adaptador una vez cada 10 minutos por destinatario; las demás ediciones se registran y no llegan al adaptador.
+5. Reintentos: si `emit` falla, el plugin lo reintenta en el siguiente ciclo horario, hasta 3 intentos por destinatario; al tercer fallo el estado de ese destinatario queda `error`.
+6. Si la clasificación no llega o viene incompleta, el evento se trata como sensible (fail-closed).
+7. La clasificación la produce la plataforma con su revisor de textos (`defamatory-content-review/`). El plugin no la calcula ni ve el valor del dato.
 
 **Lo que necesitamos de Conce.**
 
@@ -35,4 +36,4 @@
 
 **Caso del abuelo (decidido el 9-dic-2026).** Cada titular que activa «avisar a mi familia» avisa a sus familiares: cada familiar con cuenta recibe una invitación (que no caduca) y, solo si acepta, el mismo aviso neutro; puede apagarlo o retirar su aceptación desde sus Preferencias. Base: el consentimiento del familiar; falta confirmarla con el texto oficial (Ley 21.719). Los avisos sensibles no dependen de estar suscrito al boletín.
 
-Referencias: carpeta `newsletter-plugin/` del repositorio `lol-protocol/php`, docs/02 (propuesta de contrato) y docs/06 (Ley 21.719). Fecha: 21-nov-2026, actualizado el 10-dic-2026.
+Referencias: carpeta `newsletter-plugin/` del repositorio `lol-protocol/php`, docs/02 (propuesta de contrato) y docs/06 (Ley 21.719). Fecha: 21-nov-2026, actualizado el 10-dic-2026 (segunda ronda).

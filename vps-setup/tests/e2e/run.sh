@@ -32,6 +32,14 @@ step()  { echo; echo "=== $* ==="; }
 
 cd "$VPS_DIR" || exit 2
 
+step "Comprobacion previa (00) en un servidor limpio"
+# Solo se exige lo que no depende de internet: una falla de red del runner no debe tumbar el e2e.
+PRE=$(./00-preflight.sh "$D" 2>&1 || true)
+echo "$PRE" | sed 's/^/    /'
+check "00 reconoce Ubuntu 24.04 y deja libres el 80 y el 443" bash -c "echo \"\$1\" | grep -q 'Ubuntu 24.04 LTS' && echo \"\$1\" | grep -q 'puerto 80 esta libre' && echo \"\$1\" | grep -q 'puerto 443 esta libre'" _ "$PRE"
+check "00 no da ninguna FALLA que no sea de red" bash -c "! echo \"\$1\" | grep '\[FALLA\]' | grep -v 'repositorios de Ubuntu'" _ "$PRE"
+check "00 no cambio nada (UFW sigue inactivo y no hay Nginx de estos scripts)" bash -c "! ufw status | grep -q '^Status: active' && test ! -e /etc/nginx/sites-available/$D" 
+
 step "install-all (con Webmin, sin SSL: $D no tiene DNS publico)"
 ./install-all.sh "$D" "admin@$D" --yes --with-webmin --skip-ssl < /dev/null
 echo "install-all termino con codigo $?"

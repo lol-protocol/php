@@ -1,6 +1,5 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { join } from "node:path";
 import { newPage, shownCount } from "./browser.js";
 import { app, skip, rows, N, J, YEARS, OTHER, BARS, PTYPES, count, url } from "./env.js";
 

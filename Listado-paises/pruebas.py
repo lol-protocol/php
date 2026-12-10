@@ -109,6 +109,21 @@ class CargaYCalculo(unittest.TestCase):
         self.assertEqual(cu["fija_40_antes_1800_millones"], cu["central_millones"])
 
 
+class NatalidadRegional(unittest.TestCase):
+    def test_la_tasa_de_la_region_vale_antes_de_1800_y_despues_la_de_siempre(self):
+        tasa = hp.natalidad_regional_antes_de_1800("Europa")
+        self.assertEqual((tasa(1000), tasa(1799)), (0.035, 0.035))
+        self.assertEqual(tasa(1800), hp.B_DESDE_1750)
+        self.assertEqual(hp.natalidad_regional_antes_de_1800("África")(1500), 0.048)
+
+    def test_el_escenario_regional_baja_a_europa_frente_a_las_epocas_del_prb(self):
+        puntos = [(1000, 1e6), (1700, 1e6), (1800, 1e6)]
+        central = hp.nacimientos(puntos, {})
+        regional = hp.nacimientos(puntos, {}, hp.natalidad_regional_antes_de_1800("Europa"))
+        self.assertLess(regional, central)  # 35 por mil contra 80, 60 y 50
+        self.assertEqual(set(hp.NATALIDAD_REGIONAL), {"Europa", "Asia", "África", "América", "Oceanía"})
+
+
 class Sugerencias(unittest.TestCase):
     def test_minimos_cuadrados_recupera_coeficientes_exactos(self):
         import sugerencias as sg

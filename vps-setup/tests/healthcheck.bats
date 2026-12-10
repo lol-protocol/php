@@ -15,7 +15,7 @@ hc() { run bash "$VPS_DIR/08-healthcheck.sh" "$@"; }
     REDIR=200 hc ejemplo.com --sin-ssl     # el stub de curl contesta REDIR a las direcciones http://
     [ "$status" -eq 0 ]
     [[ "$output" == *"http://ejemplo.com responde 200"* ]]
-    [[ "$output" != *"https://"* ]] && [[ "$output" != *"Certificado:"* ]]
+    [[ "$output" != *"https://"* ]]; [[ "$output" != *"Certificado:"* ]]
     REDIR=502 hc ejemplo.com --sin-ssl
     [ "$status" -eq 1 ]
 }
@@ -106,8 +106,8 @@ vhost_http() { printf '# vps-setup: 03-landing\nserver { listen 80; server_name 
     REDIR=200 NOPORT="443" hc ejemplo.com
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
     [[ "$output" == *"[PENDIENTE] puerto 443"* ]]
-    [[ "$output" == *"[PENDIENTE] HTTPS, certificado y headers"* ]] && [[ "$output" == *"04-setup-ssl.sh ejemplo.com"* ]]
-    [[ "$output" != *"[FALLA]"* ]] && [[ "$output" != *"Certificado:"* ]]
+    [[ "$output" == *"[PENDIENTE] HTTPS, certificado y headers"* ]]; [[ "$output" == *"04-setup-ssl.sh ejemplo.com"* ]]
+    [[ "$output" != *"[FALLA]"* ]]; [[ "$output" != *"Certificado:"* ]]
     [[ "$output" == *"0 falla(s), 0 aviso(s)"* ]]
 }
 
@@ -123,7 +123,7 @@ vhost_http() { printf '# vps-setup: 03-landing\nserver { listen 80; server_name 
     printf 'server { listen 443 ssl; ssl_certificate /x; }\n' > "$NGINX_DIR/sites-enabled/ejemplo.com"
     DIGIP=1.2.3.4 NOPORT="443" hc ejemplo.com
     [ "$status" -eq 1 ]
-    [[ "$output" == *"[FALLA] DNS de ejemplo.com"* ]] && [[ "$output" == *"[FALLA] nada escucha en el puerto 443"* ]]
+    [[ "$output" == *"[FALLA] DNS de ejemplo.com"* ]]; [[ "$output" == *"[FALLA] nada escucha en el puerto 443"* ]]
 }
 
 @test "--sin-ssl explicito: el HTTP caido sigue siendo FALLA aunque lo demas este pendiente" {

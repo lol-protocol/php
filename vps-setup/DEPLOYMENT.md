@@ -9,6 +9,20 @@ Qué hace cada script está en el [README](README.md); aquí está el **orden** 
 
 En los comandos, `<IP_DEL_VPS>`, `tudominio.com` y `tu@email.com` son tuyos.
 
+### Resumen: del VPS vacío a funcionando
+
+| # | Qué haces | Comando o lugar | Detalle |
+|---|-----------|-----------------|---------|
+| 1 | Crear el VPS con **Ubuntu 24.04 LTS** y subir tu llave SSH | panel del proveedor | §1 |
+| 2 | Apuntar el DNS (`@` y `www`) a la IP del VPS | panel de tu registrador | §2 |
+| 3 | Configurar el acceso desde tu equipo | `cp vps.env.example vps.env` + `ssh-copy-id` | §3 |
+| 4 | **Comprobar que el servidor está listo** | `./remote-run.sh 00-preflight.sh tudominio.com` | §4 |
+| 5 | Ver el plan y luego instalar | `install-all.sh … --dry-run`, y después sin `--dry-run` | §4 |
+| 6 | Pedir el certificado si usaste `--skip-ssl` | `./remote-run.sh 04-setup-ssl.sh tudominio.com tu@email.com` | §4 |
+| 7 | Endurecer SSH y activar las alertas | `07_C-harden-ssh.sh`, `09_A-setup-monitoring.sh` | §5 |
+| 8 | Crear una app y subir su código | `10_A-add-domain.sh …` y `10_C-deploy-app.sh …` | §6 |
+| 9 | Verificar | `./remote-run.sh 08-healthcheck.sh tudominio.com` | §8 |
+
 ---
 
 ## 1. Antes de crear nada
@@ -57,6 +71,17 @@ el script en el VPS con terminal, así que los prompts funcionan. También puede
 VPS y correr los scripts allí: los comandos son los mismos, sin el `./remote-run.sh` delante.
 
 ## 4. Instalación
+
+Antes de instalar, comprueba el servidor (solo lee, no cambia nada):
+
+```bash
+./remote-run.sh 00-preflight.sh tudominio.com
+```
+
+Revisa Ubuntu 24.04, RAM, disco libre, que el puerto 80 y el 443 estén libres, que lleguen los repositorios de Ubuntu y
+Let's Encrypt y, con dominio, que el DNS ya apunte al VPS (si aún no, sale `[PENDIENTE]`, no falla: usa `--skip-ssl`). Lo más
+importante: **si tu SSH escucha en un puerto distinto del 22, sale `[FALLA]`**, porque `01` activa el firewall dejando abierto
+solo el 22 y te quedarías fuera del VPS.
 
 ```bash
 ./remote-run.sh install-all.sh tudominio.com tu@email.com --dry-run     # el plan, sin ejecutar nada

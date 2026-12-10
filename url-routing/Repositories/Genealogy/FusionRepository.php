@@ -85,6 +85,8 @@ final class FusionRepository extends Repository
             }
 
             $this->db->execute('UPDATE persona_alias SET persona_id = ? WHERE persona_id = ?', [$vigente, $duplicado]);
+            // Las exclusiones que ya no aplican (rechazadas y revocadas) siguen siendo su historia: pasan a la que se queda.
+            $this->db->execute('UPDATE exclusion SET persona_id = ? WHERE persona_id = ?', [$vigente, $duplicado]);
             $this->db->execute('DELETE FROM personas WHERE id = ?', [$duplicado]);
             $this->db->execute('INSERT INTO persona_alias (id, persona_id) VALUES (?, ?)', [$duplicado, $vigente]);
         });
@@ -107,6 +109,19 @@ final class FusionRepository extends Repository
             if ((int)$fila['padre_id'] === $otra || (int)$fila['madre_id'] === $otra) {
                 throw new \DomainException('Una es madre o padre de la otra: no pueden ser la misma persona.');
             }
+        }
+
+        // Una persona con una exclusión por resolver (pendiente) o vigente (activa) no se fusiona: la que se
+        // borra se llevaría su exclusión (la tabla no tiene REFERENCES, y quedaría apuntando a un id que ya
+        // no existe), y la que se queda la perdería o la heredaría sin que nadie lo haya decidido. Se
+        // resuelve primero, en la exclusión. Una rechazada o una revocada ya no aplica a nadie: se conserva
+        // y pasa a la que se queda (ver fusionar()).
+        $exclusiones = $this->db->fetchValue(
+            "SELECT COUNT(*) FROM exclusion WHERE persona_id IN (?, ?) AND estado IN ('pendiente', 'activa')",
+            [$duplicado, $vigente]
+        );
+        if ((int)$exclusiones > 0) {
+            throw new \DomainException('Una de las dos tiene una exclusión pendiente o activa: resuélvela antes de fusionar.');
         }
 
         $vinculadas = $this->db->fetchValue(

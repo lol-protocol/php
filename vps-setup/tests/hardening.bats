@@ -165,7 +165,7 @@ esac'
     for j in nginx-botsearch nginx-http-auth nginx-bad-request; do grep -q "^\[$j\]" "$FAIL2BAN_JAIL"; done
     grep -q "$NGINX_LOG_DIR/\*/error.log" "$FAIL2BAN_JAIL"     # glob: todos los dominios
     grep -q "^logpath  = $NGINX_LOG_DIR/error.log" "$FAIL2BAN_JAIL"   # y uno que siempre existe
-    [ -f "$NGINX_LOG_DIR/error.log" ] && [ -f "$NGINX_LOG_DIR/access.log" ]
+    [ -f "$NGINX_LOG_DIR/error.log" ]; [ -f "$NGINX_LOG_DIR/access.log" ]
     grep -q 'Unattended-Upgrade "1"' "$APT_AUTO_CONF"
     grep -q "apt-get install -y fail2ban unattended-upgrades python3-systemd" "$SUDO_LOG"
     grep -q "systemctl restart fail2ban" "$SUDO_LOG"
@@ -186,7 +186,7 @@ esac'
     run bash "$VPS_DIR/07_A-install-fail2ban-autoupdates.sh"
     ping=$(grep -n "fail2ban-client ping" "$SUDO_LOG" | head -1 | cut -d: -f1)
     stat=$(grep -n "fail2ban-client status sshd" "$SUDO_LOG" | head -1 | cut -d: -f1)
-    [ -n "$ping" ] && [ "$ping" -lt "$stat" ]
+    [ -n "$ping" ]; [ "$ping" -lt "$stat" ]
 }
 
 # ---- 07_D: logrotate ----
@@ -225,7 +225,7 @@ esac'
     ln -s "$NGINX_DIR/sites-available/default" "$NGINX_DIR/sites-enabled/default"
     run bash "$VPS_DIR/07_B-nginx-security-headers.sh"
     [ "$status" -eq 0 ]
-    [ ! -e "$NGINX_DIR/sites-enabled/default" ] && [ -f "$NGINX_DIR/sites-available/default" ]
+    [ ! -e "$NGINX_DIR/sites-enabled/default" ]; [ -f "$NGINX_DIR/sites-available/default" ]
 }
 
 @test "07_B: si nginx rechaza la configuracion, quita el vhost por defecto y falla" {
@@ -268,7 +268,7 @@ exit 0'
     grep -qx 'port=10000' "$WEBMIN_CONF"                         # lo demas de la config intacto
     ! grep -q "ufw allow" "$SUDO_LOG"
     grep -q "systemctl restart webmin" "$SUDO_LOG"               # miniserv.conf solo se relee al reiniciar
-    [[ "$output" == *"ssh -L 10000:localhost:10000"* ]] && [[ "$output" == *"https://localhost:10000"* ]]
+    [[ "$output" == *"ssh -L 10000:localhost:10000"* ]]; [[ "$output" == *"https://localhost:10000"* ]]
     [[ "$output" != *"AVISO DE SEGURIDAD"* ]]
 }
 
@@ -291,7 +291,7 @@ exit 0'
     ! grep -q '^bind=' "$WEBMIN_CONF"                            # quitado el bind de localhost
     grep -q "ufw allow from 203.0.113.5 to any port 10000 proto tcp" "$SUDO_LOG"
     ! grep -q "ufw allow 10000/tcp" "$SUDO_LOG"
-    [[ "$output" == *"solo desde 203.0.113.5"* ]] && [[ "$output" != *"AVISO DE SEGURIDAD"* ]]
+    [[ "$output" == *"solo desde 203.0.113.5"* ]]; [[ "$output" != *"AVISO DE SEGURIDAD"* ]]
 }
 
 @test "02_J WEBMIN_PUBLIC=1: abierto a todo internet, y lo avisa" {
@@ -376,7 +376,7 @@ exit 0'
     make_stub lsb_release 'echo "Description:	Ubuntu"'
     run bash "$VPS_DIR/01-system-update.sh"
     [ "$status" -eq 1 ]
-    [[ "$output" == *"ubuntu 26.04"* ]] && [[ "$output" == *"Ubuntu 24.04"* ]]
+    [[ "$output" == *"ubuntu 26.04"* ]]; [[ "$output" == *"Ubuntu 24.04"* ]]
     [ ! -s "$SUDO_LOG" ]                 # no toco nada
     ALLOW_UNSUPPORTED_OS=1 run bash "$VPS_DIR/01-system-update.sh"
     [ "$status" -eq 0 ]

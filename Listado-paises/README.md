@@ -339,14 +339,18 @@ Sudamérica, que tuvieron poblaciones muy pequeñas durante casi toda la histori
   exponencial).
 - `b(t)`: tasa bruta de natalidad, como fracción (40 por mil = 0,040). Desde 1800, la del país
   (`natalidad.csv`); antes, la de su época (ver abajo).
-- **Banda de incertidumbre:** `N` se recalcula en cuatro escenarios más, y la banda va del menor al
-  mayor de los cinco. Todo queda en `poblacion_historica_detalle.csv`, y la vista muestra la banda
+- **Banda de incertidumbre:** `N` se recalcula en cinco escenarios más, y la banda va del menor al
+  mayor de los seis. Todo queda en `poblacion_historica_detalle.csv`, y la vista muestra la banda
   junto a los nacidos.
   - natalidad × 0,9 y × 1,1;
   - 40 por mil fijo antes de 1800, en vez de las épocas del PRB (lo que más baja el total);
+  - natalidad por región antes de 1800 (`NATALIDAD_REGIONAL`: Europa 35 por mil, Asia 40, África
+    48, América y Oceanía 45). **Es un supuesto mío, no una fuente citable**: órdenes de magnitud
+    de la demografía histórica de sociedades preindustriales. Solo alimenta la banda; el resultado
+    central sigue con las épocas del PRB;
   - América sin el ajuste a Denevan (lo que más sube a México y Brasil).
 
-  El total mundial va de 60 700 a 99 700 millones (central, 88 600). La banda es ancha a
+  El total mundial va de 60 000 a 99 700 millones (central, 88 600). La banda es ancha a
   propósito: muestra cuánto dependen las cifras de supuestos que no se pueden verificar. Por
   ejemplo, México va de 1 700 a 3 930 millones y Brasil de 1 030 a 3 100, mientras que India
   (16 000 a 26 500) y China (11 400 a 17 700) mantienen su lugar en cualquier escenario.
@@ -583,4 +587,6 @@ aparece un caso nuevo.
    se revisaron los que chocaban con los datos (emigrantes, corrupción): Tonga, Comoras, Nauru y
    Palaos subieron de IG, y Albania, Panamá y República Dominicana bajaron a IO 3. En IL,
    cruzado con alfabetización, internet e IDH, Andorra, Arabia Saudita y los Emiratos subieron a 4,
-   y Tayikistán bajó a 3. Lo que queda es repasar los demás casos uno por uno, si se quiere.
+   y Tayikistán bajó a 3. En un segundo repaso (por región), Baréin, Catar, Omán, Kuwait, Polonia y
+   Montenegro subieron a 4 y Jamaica bajó a 3. El repaso completo sale de comparar cada IL con el
+   modelo de `sugerencias.py`; lo que queda, si se quiere, es repasar los demás uno por uno.

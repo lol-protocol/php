@@ -41,7 +41,14 @@ steps_run() { sed 's|.*/||; s| .*||' "$RUN_LOG"; }
     ia ejemplo.com a@ejemplo.com --yes --with-webmin
     [ "$(cat "$BATS_TEST_TMPDIR/ip_en_hijo")" = "203.0.113.9" ]
     [ "$(wc -l < "$BATS_TEST_TMPDIR/ifconfig.calls")" -eq 1 ]
-    [[ "$output" == *"ssh -L 10000:localhost:10000 usuario@203.0.113.9"* ]] && [[ "$output" == *"https://localhost:10000"* ]]
+    [[ "$output" == *"ssh -L 10000:localhost:10000 usuario@203.0.113.9"* ]]; [[ "$output" == *"https://localhost:10000"* ]]
+}
+
+@test "--dry-run recomienda correr antes 00-preflight.sh con el dominio" {
+    ia ejemplo.com --dry-run
+    [[ "$output" == *"./00-preflight.sh ejemplo.com"* ]]
+    ia ejemplo.com --yes --skip-ssl
+    [[ "$output" != *"00-preflight"* ]]
 }
 
 @test "--dry-run no ejecuta nada y no guarda estado" {
@@ -154,7 +161,7 @@ steps_run() { sed 's|.*/||; s| .*||' "$RUN_LOG"; }
     [[ "$output" == *"./04-setup-ssl.sh ejemplo.com a@ejemplo.com"* ]]
     ! grep -q 04-setup-ssl "$INSTALL_STATE_FILE"     # no queda como "hecho": --resume sin el flag lo correra
     grep -q "08-healthcheck.sh ejemplo.com --sin-ssl" "$RUN_LOG"   # sin certificado, HTTPS fallaria siempre
-    [[ "$output" == *"http://ejemplo.com"* ]] && [[ "$output" != *"https://ejemplo.com"* ]]
+    [[ "$output" == *"http://ejemplo.com"* ]]; [[ "$output" != *"https://ejemplo.com"* ]]
 }
 
 @test "con SSL el healthcheck no lleva --sin-ssl y el resumen da las direcciones https" {
