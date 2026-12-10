@@ -227,40 +227,40 @@ marca/previews/marcalibros.svg	🎨	Preview social de la marca, generado por mar
 marca/previews/plataforma-pos.png	🖼️	Preview social de la marca, generado por marca.py.	PNG	—	—	—	—	45994	—	—	—	—	no	sí	no	—	Binario o generado: no se evalúa como código
 marca/previews/plataforma-pos.svg	🎨	Preview social de la marca, generado por marca.py.	SVG	—	—	1	0	15102	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
 pytest.ini	⚙️	Configuración de pytest y la marca `lento`.	INI	—	—	3	2	130	—	0	no	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/apoyo_editor.py	🧪	Lo que comparten las pruebas del editor: el manifest, fotos de ejemplo y recetas.	Python	3.13	3.8	33	18	788	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/apoyo_editor_datos.py	🧪	Lo que comparten las pruebas de los datos del editor.	Python	3.13	3.8	22	16	656	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_editor.py	🧪	Lo que comparten las pruebas del editor: el manifest, fotos de ejemplo y recetas.	Python	3.13	3.8	31	16	751	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_editor_datos.py	🧪	Lo que comparten las pruebas de los datos del editor.	Python	3.13	3.8	21	15	631	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/apoyo_generador.py	🧪	Lo que comparten las pruebas del generador: la taxonomía, los hashes de referencia y la generación en memoria.	Python	3.13	3.8	50	28	1690	2	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/apoyo_incremental.py	🧪	Lo que comparten las pruebas de la compilación incremental: un catálogo pequeño en un directorio temporal.	Python	3.13	3.8	50	36	1833	3	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/apoyo_modelo.py	🧪	Lo que comparten las pruebas del modelo de datos: los ejemplos, el manifest y un libro de Gutendex de prueba.	Python	3.13	3.8	23	9	675	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/apoyo_moderacion.py	🧪	Lo que comparten las pruebas de moderación: diseños de ejemplo, imágenes y el almacén de prueba.	Python	3.13	3.8	35	19	1031	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/apoyo_paralelo.py	🧪	Lo que comparten las pruebas de la generación en paralelo: un catálogo temporal y piezas de caché de ejemplo.	Python	3.13	3.8	18	9	517	2	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_incremental.py	🧪	Lo que comparten las pruebas de la compilación incremental: un catálogo pequeño en un directorio temporal.	Python	3.13	3.8	49	35	1808	3	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_modelo.py	🧪	Lo que comparten las pruebas del modelo de datos: los ejemplos, el manifest y un libro de Gutendex de prueba.	Python	3.13	3.8	22	8	650	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_moderacion.py	🧪	Lo que comparten las pruebas de moderación: diseños de ejemplo, imágenes y el almacén de prueba.	Python	3.13	3.8	33	17	994	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_paralelo.py	🧪	Lo que comparten las pruebas de la generación en paralelo: un catálogo temporal y piezas de caché de ejemplo.	Python	3.13	3.8	17	8	492	2	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/conftest.py	🧪	Configuración común de las pruebas: el generador y esta carpeta (con los módulos de apoyo `apoyo_*.py`) en sys.path.	Python	3.13	3.8	8	5	330	0	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/hashes_referencia.json	🧾	Hash de cada una de las 2000 piezas; detecta cualquier cambio de render (--actualizar).	JSON	—	—	2002	2001	191133	—	—	—	sí	no	sí	no	—	Generado: no se evalúa como código
 tests/test_almacen_subidas.py	🧪	El almacén de subidas: ids aleatorios, cuotas, propiedad y concurrencia.	Python	3.13	3.8	71	57	2664	6	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_cache_atomica.py	🧪	La caché se lee entera aunque otro proceso la esté reescribiendo.	Python	3.13	3.8	34	24	1166	3	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_claves_incrementales.py	🧪	Las claves de la caché: cambian con el código y no confunden movimientos de prefijo parecido.	Python	3.13	3.8	35	24	1586	3	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_cache_atomica.py	🧪	La caché se lee entera aunque otro proceso la esté reescribiendo.	Python	3.13	3.8	34	24	1201	3	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_claves_incrementales.py	🧪	Las claves de la caché: cambian con el código y no confunden movimientos de prefijo parecido.	Python	3.13	3.8	35	24	1621	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_disenos.py	🧪	Los esquemas de diseño y de marca: ejemplos válidos e inválidos.	Python	3.13	3.8	72	59	2840	5	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_escrituras.py	🧪	Escrituras no latinas: fuentes Noto en subconjunto, composición con HarfBuzz y los dos renderers.	Python	3.13	3.8	89	64	3813	9	12	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_frases.py	🧪	Las frases de las piezas: dominio público, reparto, autoría y firma.	Python	3.13	3.8	81	61	4004	7	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_escrituras.py	🧪	Escrituras no latinas: fuentes Noto en subconjunto, composición con HarfBuzz y los dos renderers.	Python	3.13	3.8	88	63	3788	9	12	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_frases.py	🧪	Las frases de las piezas: dominio público, reparto, autoría y firma.	Python	3.13	3.8	80	60	3992	7	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_generador.py	🧪	Tests del generador. Ejecutar desde la raíz: python -m pytest tests	Python	3.13	3.8	77	55	3238	5	15	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_generos.py	🧪	Géneros como eje: cada obra del catálogo tiene uno, y los temas heredan el de su obra base.	Python	3.13	3.8	51	36	2301	4	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_generos.py	🧪	Géneros como eje: cada obra del catálogo tiene uno, y los temas heredan el de su obra base.	Python	3.13	3.8	50	35	2276	4	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_gutenberg_manual.py	🧪	Verificación manual de Gutenberg: lista, validación de filas y edición de la taxonomía.	Python	3.13	3.8	72	56	3339	5	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_hash_cache.py	🧪	El hash de la caché cubre lo que dibuja las piezas y nada más (rápido, sin Chromium).	Python	3.13	3.8	72	54	3810	4	10	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_hash_cache.py	🧪	El hash de la caché cubre lo que dibuja las piezas y nada más (rápido, sin Chromium).	Python	3.13	3.8	71	53	3785	4	10	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_hojas.py	🧪	Las hojas de revisión (miniaturas y contacto) se escriben como JPEG.	Python	3.13	3.8	21	14	832	2	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_incremental.py	🧪	La compilación incremental: qué se reutiliza, qué se rehace y qué se borra.	Python	3.13	3.8	48	35	1854	4	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_incremental.py	🧪	La compilación incremental: qué se reutiliza, qué se rehace y qué se borra.	Python	3.13	3.8	48	35	1889	4	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_legibilidad.py	🧪	Legibilidad de las piezas: siluetas, motivos visibles, franja de texto y formato.	Python	3.13	3.8	61	45	2576	6	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_manifiesto.py	🧪	El manifiesto.tsv: una fila por archivo versionado, con sus columnas completas y al día.	Python	3.13	3.8	27	17	956	3	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_marca.py	🧪	Línea de marca: SVG bien formados, sin referencias externas, iconos 24×24, tokens con contraste.	Python	3.13	3.8	60	40	2652	7	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_moderacion_cola.py	🧪	La cola de revisión humana, el esquema de compartir y el borrado de imágenes en cascada.	Python	3.13	3.8	72	59	4208	5	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_moderacion_reglas.py	🧪	Las reglas de texto, los veredictos y la publicación automática.	Python	3.13	3.8	57	45	3016	4	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_moderacion_cola.py	🧪	La cola de revisión humana, el esquema de compartir y el borrado de imágenes en cascada.	Python	3.13	3.8	72	59	4243	5	9	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_moderacion_reglas.py	🧪	Las reglas de texto, los veredictos y la publicación automática.	Python	3.13	3.8	57	45	3051	4	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_muestreo.py	🧪	El muestreo de escenas (sin Pillow) decide como el raster: mismos colores, mismas decisiones.	Python	3.13	3.8	87	65	3507	7	11	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_pagina_editor.py	🧪	La página del editor: sus datos al día, paletas, catálogo y género de cada plantilla.	Python	3.13	3.8	62	46	2870	6	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_paralelo.py	🧪	Generación en paralelo: el bloqueo de los archivos compartidos y el orquestador (rápidas, sin generar piezas).	Python	3.13	3.8	65	51	2834	7	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_paralelo.py	🧪	Generación en paralelo: el bloqueo de los archivos compartidos y el orquestador (rápidas, sin generar piezas).	Python	3.13	3.8	65	51	2869	7	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_prellenado.py	🧪	El prellenado del CSV de Gutenberg: solo con lo que Gutendex afirma.	Python	3.13	3.8	49	41	3426	2	9	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 tests/test_recetas.py	🧪	Recetas: tamaño, imagen de fondo, contraste del texto y plantillas.	Python	3.13	3.8	87	67	4732	7	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_regiones.py	🧪	Región y lengua como eje: cada autor tiene zona y lengua, y el manifest y el editor las llevan.	Python	3.13	3.8	98	72	4404	8	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_regiones.py	🧪	Región y lengua como eje: cada autor tiene zona y lengua, y el manifest y el editor las llevan.	Python	3.13	3.8	97	71	4379	8	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_sprites_editor.py	🧪	Los sprites de las plantillas: rejilla, escenas en vectores y su fidelidad con la receta.	Python	3.13	3.8	45	36	2067	3	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_subidas.py	🧪	Subidas: qué imágenes se aceptan y cómo se recodifican.	Python	3.13	3.8	63	45	2519	5	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_sugerencias.py	🧪	Sugerencias de piezas para un libro: por Gutenberg y por metadatos (autor, años y títulos originales).	Python	3.13	3.8	94	68	7046	7	13	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_taxonomia.py	🧪	La taxonomía: coherencia de motivos, ánimos y paletas, y los ids de Gutenberg.	Python	3.13	3.8	68	46	3255	7	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_versiones.py	🧪	Las versiones instaladas son las fijadas: de ellas depende la salida del generador.	Python	3.13	3.8	18	13	1129	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_versiones.py	🧪	Las versiones instaladas son las fijadas: de ellas depende la salida del generador.	Python	3.13	3.8	17	12	1104	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla

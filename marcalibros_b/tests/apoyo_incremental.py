@@ -1,6 +1,5 @@
 """Lo que comparten las pruebas de la compilación incremental: un catálogo pequeño en un directorio temporal."""
 import shutil
-from pathlib import Path
 
 import yaml
 

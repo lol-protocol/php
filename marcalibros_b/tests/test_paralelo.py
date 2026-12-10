@@ -5,7 +5,7 @@ import time
 import build_paralelo
 import threading
 from construccion.cache import _bloqueo, cargar_cache, guardar_cache, guardar_cache_mezclando
-from apoyo_paralelo import _pieza, catalogo
+from apoyo_paralelo import _pieza, catalogo  # noqa: F401  (fixture de pytest)
 
 def test_la_cache_mezclada_no_pisa_los_otros_movimientos(catalogo):
     guardar_cache({"a-1": _pieza("a", 1), "a-2": _pieza("a", 2), "b-1": _pieza("b", 1)})
