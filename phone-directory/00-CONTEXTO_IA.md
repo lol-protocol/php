@@ -15,7 +15,7 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 `PhonePattern` (teléfonos, con correcciones de OCR) y `GivenNames`.
 - Modelo: `Entity/PhoneDirectoryEntry` (persona), `JuridicalEntity` (empresa), `PersonName`, `GeoLocation`.
 - Base de datos: `Database/AbstractPDODatabase`, `EntityPDODatabase`, `PhoneDirectoryPDODatabase`,
-`JuridicalEntityPDODatabase`, `SqlDialect`. Búsquedas con `limit` y `offset`.
+`JuridicalEntityPDODatabase`, `SqlDialect`; los traits `DeathMarks`, `VisibleEntries` y `EntryRows` reparten `PhoneDirectoryPDODatabase`. Búsquedas con `limit` y `offset`.
 - Orquesta: `Manager/PhoneDirectoryManagerV2` (`processFile`, por lotes de 5000). Enlaza registros: `RecordLinker`.
 - Privacidad: `Privacy` (vista de visitante por omisión; `Privacy::forOwner()` ve todo).
 - CLI: `bin/phonedir` solo despacha; los comandos están en `Cli/` (`Application`, `Options`, `Databases`, `Formatter`, `Help`, `EntryId` y un
