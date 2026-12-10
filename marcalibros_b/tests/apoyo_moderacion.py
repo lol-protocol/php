@@ -9,13 +9,10 @@ import moderacion as mod
 import pytest
 
 
-from rutas import RAIZ, CATALOGO, cargar_json  # noqa: E402, F401
+from rutas import RAIZ  # noqa: E402, F401
 
 
-MANIFIESTO = cargar_json(CATALOGO / "manifest.json")
-
-
-PIEZAS = {e["id"] for e in MANIFIESTO["entradas"]}
+from apoyo_comun import MANIFIESTO, PIEZAS  # noqa: E402, F401
 
 
 def _diseno(ident="ab" * 16, frase="Lee despacio.", autor="Yo", fondo=None, usuario="u1", creado="2026-10-18T09:30:00Z"):
