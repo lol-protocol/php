@@ -103,12 +103,30 @@ if ! command -v curl > /dev/null 2>&1; then
     HAVE_CURL=0
     warn "curl no esta instalado todavia (lo instala 01-system-update.sh): la red y el DNS se comprueban despues, con 08-healthcheck.sh"
 else
-    # El espejo que apt usa DE VERDAD (muchos proveedores traen el suyo); archive.ubuntu.com si no se puede leer.
+    # El espejo que apt usa DE VERDAD (muchos proveedores traen el suyo): ubuntu.sources o sources.list, y si apunta a una
+    # lista de espejos ("mirror+file:/etc/apt/apt-mirrors.txt", como los runners de CI y algunos proveedores), el primero de
+    # esa lista. Solo si NO se puede saber cual es se prueba archive.ubuntu.com, y entonces un fallo es un AVISO (tu proveedor
+    # puede usar otro espejo): una FALLA solo cuando el espejo configurado es conocido y no responde.
     APT_SOURCES=${APT_SOURCES:-/etc/apt/sources.list.d/ubuntu.sources}
-    MIRROR=$(sed -n 's/^URIs:[[:space:]]*\([^[:space:]]*\).*/\1/p' "$APT_SOURCES" 2> /dev/null | head -1)
-    [[ "$MIRROR" =~ ^https?://[A-Za-z0-9.:/_-]+$ ]] || MIRROR=http://archive.ubuntu.com/ubuntu/
+    APT_SOURCES_LIST=${APT_SOURCES_LIST:-/etc/apt/sources.list}
+    MIRROR=""
+    for f in "$APT_SOURCES" "$APT_SOURCES_LIST"; do
+        [ -r "$f" ] || continue
+        MIRROR=$(sed -n 's/^URIs:[[:space:]]*//p; s/^deb[[:space:]]\{1,\}\(\[[^]]*\][[:space:]]*\)\{0,1\}\([^[:space:]]*\).*/\2/p' "$f" 2> /dev/null | awk '{print $1; exit}')
+        [ -z "$MIRROR" ] || break
+    done
+    case "$MIRROR" in mirror+file:*) MIRROR=$(awk '/^https?:\/\//{print $1; exit}' "${MIRROR#mirror+file:}" 2> /dev/null) ;; esac
+    MIRROR_KNOWN=1
+    if ! [[ "$MIRROR" =~ ^https?://[A-Za-z0-9.:/_-]+$ ]]; then MIRROR=http://archive.ubuntu.com/ubuntu/; MIRROR_KNOWN=0; fi
     CODE=$(curl -s -o /dev/null -m 8 -I -w '%{http_code}' "$MIRROR" 2> /dev/null)
-    case "$CODE" in 2*|3*) ok "los repositorios de Ubuntu responden ($MIRROR)" ;; *) fail "no se alcanzan los repositorios de Ubuntu ($MIRROR): sin ellos apt no puede instalar nada" ;; esac
+    case "$CODE" in
+        2*|3*) ok "los repositorios de Ubuntu responden ($MIRROR)" ;;
+        *) if [ "$MIRROR_KNOWN" -eq 1 ]; then
+               fail "no se alcanzan los repositorios de Ubuntu ($MIRROR): sin ellos apt no puede instalar nada"
+           else
+               warn "no pude saber que espejo usa apt y archive.ubuntu.com no responde: si tu proveedor usa otro espejo, ignora este aviso (prueba: sudo apt-get update)"
+           fi ;;
+    esac
     CODE=$(curl -s -o /dev/null -m 8 -w '%{http_code}' https://acme-v02.api.letsencrypt.org/directory 2> /dev/null)
     case "$CODE" in 2*) ok "Let's Encrypt responde" ;; *) warn "no se alcanza Let's Encrypt: no podras pedir el certificado (04); usa --skip-ssl si es solo temporal" ;; esac
 fi
