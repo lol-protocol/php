@@ -111,7 +111,7 @@ php bin/respaldar.php --carpeta=/var/backups/cobros
 ```
 
 Comprobar: crea `base-AAAAMMDD-HHMMSS.dump`. **Restaurarlo una vez en una base de prueba** (receta en «Respaldos» del README): un respaldo que nunca
-se restauró no se sabe si sirve. Y copiarlo a **otra máquina o disco**: un respaldo en el mismo servidor no protege del servidor.
+se restauró no se sabe si sirve. Y copiarlo a **otra máquina o disco**: un respaldo en el mismo servidor no protege del servidor. Para la copia a un disco externo, cifrado y a mano, ver [RESPALDOS-A-DISCO-EXTERNO.md](RESPALDOS-A-DISCO-EXTERNO.md).
 
 ### 8. Los crons
 
