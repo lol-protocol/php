@@ -949,9 +949,10 @@ palabras no entiende contexto:
   vocálica y alternancia de consonantes: «paskaa», «vittuun», «idiootin»), el árabe
   (plurales sanos y los rotos de las palabras más comunes), el hindi (casos
   oblicuos y plurales), el tagalo (el ligamento «-ng»: «tangang») y el islandés (sustantivos
-  con artículo pospuesto, por terminación: «hundur» → «hundinn»; sin cambios de vocal ni adjetivos).
-  El suajili no tiene reglas (UniMorph trae 2 sustantivos y no hay lista de frecuencias para medir
-  falsos positivos), y el indonesio, el vietnamita, el japonés, el coreano, el tailandés y el cantonés no flexionan. Las amenazas con forma (`patterns`) sólo están en
+  con artículo pospuesto, por terminación: «hundur» → «hundinn»; sin cambios de vocal ni adjetivos: UniMorph no trae adjetivos islandeses, así que no se pueden medir contra el
+  umbral de 50 % y no se añaden).
+  El suajili no tiene reglas, y es una decisión: UniMorph trae 2 sustantivos y no hay lista de frecuencias para
+  medir falsos positivos, así que ninguna regla podría cumplir el umbral de 50 %, y el indonesio, el vietnamita, el japonés, el coreano, el tailandés y el cantonés no flexionan. Las amenazas con forma (`patterns`) sólo están en
   21 idiomas de alfabeto latino y cirílico; en el resto hay frases literales.
   Los idiomas sin reglas no tienen plurales, géneros ni conjugaciones automáticos —sólo la
   forma base y las que se añadan a mano con `also`—, y se escribieron
