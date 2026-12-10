@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use App\Support\Database\Conexion;
+use App\Support\Database\FuncionesSqlite;
+use App\Support\Database\Reintento;
+use App\Support\Database\Sentencias;
+use App\Support\Database\Transaccion;
+
 /**
  * Thin PDO wrapper shared by SQLite and PostgreSQL. All SQL in this project
  * is written to run unchanged on both engines; which one a site uses is a
@@ -17,14 +23,14 @@ final class Database
 {
     private ?\PDO $pdo = null;
 
-    /** How many transaction() calls are open inside each other right now: names the savepoint of each inner one. */
-    private int $profundidad = 0;
+    private Transaccion $transaccion;
 
     public function __construct(
         private readonly string $dsn,
         private readonly string $user = '',
         private readonly string $password = '',
     ) {
+        $this->transaccion = new Transaccion();
     }
 
     /**
@@ -47,87 +53,19 @@ final class Database
 
     public function pdo(): \PDO
     {
-        if ($this->pdo !== null) {
-            return $this->pdo;
-        }
-
-        if (str_starts_with($this->dsn, 'sqlite:')) {
-            $path = substr($this->dsn, strlen('sqlite:'));
-            if ($path !== ':memory:' && $path !== '' && !is_dir(dirname($path))) {
-                mkdir(dirname($path), 0775, true);
-            }
-        }
-
-        $pdo = new \PDO($this->dsn, $this->user, $this->password, [
-            \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
-            \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC,
-            \PDO::ATTR_EMULATE_PREPARES => false,
-            \PDO::ATTR_STRINGIFY_FETCHES => false,
-        ]);
-
-        if ($this->driver($pdo) === 'sqlite') {
-            // SQLite ignores FOREIGN KEY clauses unless told otherwise; WAL lets
-            // readers proceed while a checkout is writing.
-            $pdo->exec('PRAGMA foreign_keys = ON');
-            $pdo->exec('PRAGMA busy_timeout = 5000');
-            $pdo->exec('PRAGMA journal_mode = WAL');
-            // PostgreSQL's TRANSLATE(), which SQLite lacks: the searches use it
-            // to ignore accents (Repository::sinAcentos()), so both engines run the same SQL.
-            $pdo->sqliteCreateFunction('translate', [self::class, 'traducir'], 3, \PDO::SQLITE_DETERMINISTIC);
-            // And octet_length(), which PostgreSQL has and SQLite only since 3.43: sinAcentos() asks it whether a
-            // text is all ASCII, to skip the translation. A newer SQLite brings its own, which is faster.
-            if (version_compare((string)$pdo->getAttribute(\PDO::ATTR_SERVER_VERSION), '3.43.0', '<')) {
-                $pdo->sqliteCreateFunction('octet_length', [self::class, 'bytes'], 1, \PDO::SQLITE_DETERMINISTIC);
-            }
-        }
-
-        if ($this->driver($pdo) === 'pgsql') {
-            // PostgreSQL compiles (JIT) any query whose estimated cost is high, and the privacy expressions
-            // (Privacidad) make a visitor's searches and lists look expensive to it: with 20,000 personas the
-            // compilation took 2.5 s of a search that runs in 70 ms without it, on every request. For short
-            // queries like this app's it never pays off, so it is off for this connection whatever the server
-            // is configured to do. A server without the setting (before PostgreSQL 11) has no JIT to turn off.
-            try {
-                $pdo->exec('SET jit = off');
-            } catch (\PDOException) {
-            }
-        }
-
-        return $this->pdo = $pdo;
+        return $this->pdo ??= Conexion::abrir($this->dsn, $this->user, $this->password);
     }
 
-    /** octet_length($texto): how many bytes the text takes. */
+    /** octet_length($texto): how many bytes the text takes (see FuncionesSqlite). */
     public static function bytes(?string $texto): ?int
     {
-        return $texto === null ? null : strlen($texto);
+        return FuncionesSqlite::bytes($texto);
     }
 
-    /**
-     * TRANSLATE($texto, $de, $a): each character of $de becomes the one at the same place in $a, and the
-     * characters of $de that have none (when $de is longer) are deleted, as PostgreSQL does. A character
-     * repeated in $de keeps its first meaning, also as in PostgreSQL.
-     *
-     * SQLite calls this once per row a search reads, always with the same two strings, so the map is built
-     * once and reused: building it (array_combine of two mb_str_split) used to cost nine times the translation.
-     */
+    /** TRANSLATE($texto, $de, $a) as PostgreSQL does it, for SQLite (see FuncionesSqlite). */
     public static function traducir(?string $texto, string $de, string $a): ?string
     {
-        static $de0 = null, $a0 = null, $mapa = [];
-
-        if ($texto === null) {
-            return null;
-        }
-
-        if ($de !== $de0 || $a !== $a0) {
-            $nuevos = mb_str_split($a);
-            $mapa = [];
-            foreach (mb_str_split($de) as $i => $caracter) {
-                $mapa[$caracter] ??= $nuevos[$i] ?? '';
-            }
-            [$de0, $a0] = [$de, $a];
-        }
-
-        return $mapa === [] ? $texto : strtr($texto, $mapa);
+        return FuncionesSqlite::traducir($texto, $de, $a);
     }
 
     public function driver(?\PDO $pdo = null): string
@@ -192,54 +130,7 @@ final class Database
      */
     public function transaction(callable $work): mixed
     {
-        $pdo = $this->pdo();
-        $anidada = $pdo->inTransaction();
-        $punto = 'sp_' . $this->profundidad;
-
-        if ($anidada) {
-            $pdo->exec("SAVEPOINT {$punto}");
-        } else {
-            $pdo->beginTransaction();
-        }
-        $this->profundidad++;
-
-        try {
-            $result = $work($this);
-            $this->profundidad--;
-            if ($anidada) {
-                $pdo->exec("RELEASE SAVEPOINT {$punto}");
-            } else {
-                $pdo->commit();
-            }
-
-            return $result;
-        } catch (\Throwable $e) {
-            $this->profundidad = max(0, $this->profundidad - 1);
-            $this->deshacer($pdo, $anidada, $punto);
-            throw $e;
-        }
-    }
-
-    /**
-     * Undoes a failed transaction() without hiding why it failed: if the engine already ended the
-     * transaction (a COMMIT that failed on a deferred constraint, $work that rolled back itself) there is
-     * nothing to undo, and a rollBack() would throw "There is no active transaction" over the real error.
-     */
-    private function deshacer(\PDO $pdo, bool $anidada, string $punto): void
-    {
-        try {
-            if (!$pdo->inTransaction()) {
-                return;
-            }
-            if ($anidada) {
-                $pdo->exec("ROLLBACK TO SAVEPOINT {$punto}");
-                $pdo->exec("RELEASE SAVEPOINT {$punto}");
-            } else {
-                $pdo->rollBack();
-            }
-        } catch (\PDOException) {
-            // The error that matters is the one $work threw, which the caller is about to get.
-        }
+        return $this->transaccion->correr($this->pdo(), $this, $work);
     }
 
     /**
@@ -251,28 +142,15 @@ final class Database
      */
     public function siguienteNumero(string $tabla, string $columna, array $donde = []): int
     {
-        $this->assertIdentifiers($tabla, [$columna => 1], $donde);
-        $sql = "SELECT COALESCE(MAX({$columna}), 0) + 1 FROM {$tabla}";
-        if ($donde !== []) {
-            $sql .= ' WHERE ' . implode(' AND ', array_map(static fn(string $c): string => "{$c} = ?", array_keys($donde)));
-        }
+        [$sql, $params] = Sentencias::siguienteNumero($tabla, $columna, $donde);
 
-        return (int)$this->fetchValue($sql, array_values($donde));
+        return (int)$this->fetchValue($sql, $params);
     }
 
-    /**
-     * Whether the database refused a write because the row already exists (PostgreSQL gives SQLSTATE 23505;
-     * SQLite gives the generic 23000, so its message is read). A CHECK, a foreign key or a database that is
-     * down is not this: it would fail the same way every time.
-     */
+    /** Whether the database refused a write because the row already exists (see Reintento). */
     public static function esChoqueDeUnicidad(\PDOException $e): bool
     {
-        if ((string)$e->getCode() === '23505') {
-            return true;
-        }
-        $mensaje = strtolower($e->getMessage());
-
-        return str_contains($mensaje, 'duplicate key') || str_contains($mensaje, 'unique constraint failed');
+        return Reintento::esChoqueDeUnicidad($e);
     }
 
     /**
@@ -285,15 +163,7 @@ final class Database
      */
     public function transaccionConReintento(callable $work, int $intentos = 3): mixed
     {
-        for ($intento = 1; ; $intento++) {
-            try {
-                return $this->transaction($work);
-            } catch (\PDOException $e) {
-                if ($intento >= $intentos || !self::esChoqueDeUnicidad($e)) {
-                    throw $e;
-                }
-            }
-        }
+        return Reintento::conReintento(fn() => $this->transaction($work), $intentos);
     }
 
     /**
@@ -301,14 +171,7 @@ final class Database
      */
     public function insert(string $table, array $data): void
     {
-        $this->assertIdentifiers($table, $data);
-        if ($data === []) {
-            throw new \InvalidArgumentException('Nothing to insert');
-        }
-
-        $columns = implode(', ', array_keys($data));
-        $placeholders = implode(', ', array_fill(0, count($data), '?'));
-        $this->execute("INSERT INTO {$table} ({$columns}) VALUES ({$placeholders})", array_values($data));
+        $this->execute(...Sentencias::insert($table, $data));
     }
 
     /**
@@ -317,18 +180,7 @@ final class Database
      */
     public function update(string $table, array $data, array $where): int
     {
-        $this->assertIdentifiers($table, $data, $where);
-        if ($data === [] || $where === []) {
-            throw new \InvalidArgumentException('Update needs both data and a WHERE clause');
-        }
-
-        $set = implode(', ', array_map(static fn($c) => "{$c} = ?", array_keys($data)));
-        $cond = implode(' AND ', array_map(static fn($c) => "{$c} = ?", array_keys($where)));
-
-        return $this->execute(
-            "UPDATE {$table} SET {$set} WHERE {$cond}",
-            array_merge(array_values($data), array_values($where))
-        );
+        return $this->execute(...Sentencias::update($table, $data, $where));
     }
 
     /**
@@ -336,13 +188,7 @@ final class Database
      */
     public function delete(string $table, array $where): int
     {
-        $this->assertIdentifiers($table, $where);
-        if ($where === []) {
-            throw new \InvalidArgumentException('Refusing to delete without a WHERE clause');
-        }
-
-        $cond = implode(' AND ', array_map(static fn($c) => "{$c} = ?", array_keys($where)));
-        return $this->execute("DELETE FROM {$table} WHERE {$cond}", array_values($where));
+        return $this->execute(...Sentencias::delete($table, $where));
     }
 
     /**
@@ -361,29 +207,5 @@ final class Database
         }
         $stmt->execute();
         return $stmt;
-    }
-
-    /**
-     * Values are bound as parameters, but table and column names can't be —
-     * they're interpolated into the SQL. Reject anything that isn't a plain
-     * identifier so a caller passing request data (e.g. $_POST) as $data
-     * can't inject SQL through the array keys.
-     *
-     * @param array<string, mixed> ...$columnSets
-     */
-    private function assertIdentifiers(string $table, array ...$columnSets): void
-    {
-        $names = [$table];
-        foreach ($columnSets as $set) {
-            foreach (array_keys($set) as $column) {
-                $names[] = (string)$column;
-            }
-        }
-
-        foreach ($names as $name) {
-            if (preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name) !== 1) {
-                throw new \InvalidArgumentException("Invalid SQL identifier: {$name}");
-            }
-        }
     }
 }
