@@ -51,8 +51,8 @@ Son muestras chicas (4 a 12 preguntas por libro, escritas por quien programó la
 
 ## Qué se encontró
 
-1. **La búsqueda para libros largos ayuda, pero no donde más hace falta.** Mejora 12 puntos el capítulo a la primera. Pero el umbral de «libro largo» cuenta pasajes (1.000), y *紅樓夢* tiene 2,5 MB en solo 383 párrafos (de unos 6 KB cada uno): el chat lo trata como libro corto y acierta 3 de 8. Forzando el modo largo acierta 7 de 8 (con 53 ms por pregunta). El umbral debería mirar también el tamaño en caracteres.
-2. **Los números de capítulo que se repiten por partes se mezclan.** En *Madame Bovary* y *Buddenbrooks* cada parte empieza otra vez en «Capítulo I»: el libro tiene 35 y 97 capítulos y el chat ve 15 y 15, porque identifica los capítulos por su etiqueta. Lo mismo pasa con el *Quijote*. La cita sale con un capítulo equivocado y el voto por capítulo suma pasajes de partes distintas.
+1. **La búsqueda para libros largos ayuda, pero no donde más hace falta.** Mejora 12 puntos el capítulo a la primera. Pero el umbral de «libro largo» cuenta pasajes (1.000), y *紅樓夢* tiene 2,5 MB en solo 383 párrafos (de unos 6 KB cada uno): el chat lo trata como libro corto y acierta 3 de 8. Forzando el modo largo acierta 7 de 8 (con 53 ms por pregunta). **Arreglado:** `Ajustes::esLargo` mira también el tamaño (200.000 caracteres); con eso *紅樓夢* acierta 7 de 8.
+2. **Los números de capítulo que se repiten por partes se mezclan.** En *Madame Bovary* y *Buddenbrooks* cada parte empieza otra vez en «Capítulo I»: el libro tiene 35 y 97 capítulos y el chat ve 15 y 15, porque identifica los capítulos por su etiqueta. Lo mismo pasa con el *Quijote*. La cita sale con un capítulo equivocado y el voto por capítulo suma pasajes de partes distintas. **Arreglado:** una etiqueta repetida se numera («Chapter I · 2»); ahora se ven 35 y 97 capítulos.
 3. **El chino pone mal los títulos.** En *紅樓夢* los capítulos tienen el título pegado al texto sin línea en blanco, y `Gutenberg::convertir` pega hasta 4 líneas al título: en el archivo, el «título» del capítulo 4 es el primer párrafo entero. Se leen 43 capítulos y el libro tiene unos 120.
 4. **La ortografía anterior a 1918 en ruso no se encuentra con una pregunta moderna.** «Герберштейн» no está en el libro; sí «Герберштейнъ».
 5. **El inglés va mal con nombres propios que están en todas partes.** En *Pride and Prejudice* (`cap 1°` 2/12) casi todas las preguntas mencionan a Elizabeth, Darcy o Mr. Bennet, que aparecen en los 61 capítulos: no distinguen nada y gana lo demás. Es un caso donde BM25 o un peso mayor a las palabras raras debería ayudar.
@@ -60,4 +60,4 @@ Son muestras chicas (4 a 12 preguntas por libro, escritas por quien programó la
 
 ## Qué sigue
 
-En orden de lo que más se espera ganar: (1) el umbral de libro largo por tamaño; (2) que el capítulo lleve su parte («Parte I, cap. VIII»), aprovechando que el título de cada parte se sabe al preparar el libro; (3) más peso a las palabras raras, o BM25; (4) el chino: no pegar al título las líneas que no son un título. Más libros y más preguntas, de otras personas, mejorarían la medición.
+En orden de lo que más se espera ganar: (1) más peso a las palabras raras, o BM25; (2) el chino: no pegar al título las líneas que no son un título. Más libros y más preguntas, de otras personas, mejorarían la medición.

@@ -270,7 +270,8 @@ las suyas.
 
 ## Libros largos
 
-Un libro de 1.000 pasajes o más (`Ajustes::PASAJES_LIBRO_LARGO`; 50 caracteres en vez de 150 en chino
+Un libro de 1.000 pasajes o más (`Ajustes::PASAJES_LIBRO_LARGO`) o de 200.000 caracteres o más
+(`Ajustes::CARACTERES_LIBRO_LARGO`, para el de pocos párrafos enormes; 50 caracteres en vez de 150 en chino
 y japonés, que escriben más por carácter) se busca distinto, porque en una novela un párrafo ocupa una
 página y un párrafo largo gana solo por tener muchas palabras. Vale para cualquier idioma:
 
