@@ -10,7 +10,7 @@ Cada libro es un JSON con sus datos. El generador escribe un SVG por pieza, con 
 - Sin dependencias: no hace falta `composer install`.
 - Opcional: la extensión `gd` de PHP, para medir el contraste del texto sobre la imagen de marca de agua (sin ella, avisa de que no pudo medirlo).
 - Para ver o convertir los SVG: cualquier navegador, Inkscape o `rsvg-convert`. Las fuentes van dentro del SVG, así que se ven igual en todos.
-- Solo para volver a medir las fuentes o el kerning (casi nunca) y para las pruebas de las herramientas: Python 3 con `fonttools`, `brotli` y `uharfbuzz` (y `resvg-py` y `Pillow` para la regresión visual). Ver [Fuentes](docs/fuentes.md).
+- Solo para volver a medir las fuentes o el kerning (casi nunca) y para las pruebas de las herramientas: Python 3 con las versiones fijas de `herramientas/requirements.txt` (`fonttools`, `brotli`, `uharfbuzz`, y `resvg-py` y `Pillow` para la regresión visual): `pip install -r herramientas/requirements.txt`. Ver [Fuentes](docs/fuentes.md).
 - El proyecto es solo PHP y SVG: no tiene HTML ni JavaScript, y una prueba lo comprueba.
 
 ## Uso
@@ -157,7 +157,7 @@ pruebas/dibujos.json     huellas de los dibujos, para que no cambien sin querer
 
 - El ajuste de texto mide con anchos reales y con kerning de los pares latinos, griegos y cirílicos; en los alfabetos sin fuente no se ajusta, así que ahí la línea puede quedar algo más corta de lo posible. Las letras que las fuentes no cubren (ver [Fuentes](docs/fuentes.md)) se miden con un ancho medio.
 - Cada SVG pesa unos 20–60 KB por las fuentes incrustadas.
-- La imagen de la portada es una ilustración solo en `ilustrada`; en clásica, sobria y tipográfica es una marca de agua al 25 % cuyo contraste con el texto no se mide, y el cartel no la dibuja.
+- La imagen de la portada es una ilustración solo en `ilustrada`; en clásica, sobria y tipográfica es una marca de agua al 25 % cuyo contraste con el texto se mide con una muestra de la imagen si PHP tiene la extensión `gd` (un SVG no se puede muestrear), y el cartel no la dibuja.
 - Probado en Chromium, CairoSVG, resvg, librsvg (`rsvg-convert`) e Inkscape 1.2. Todos menos Chromium **ignoran las fuentes incrustadas** (Inkscape lo avisa: «font face rule limited support») y usan otras: la maqueta aguanta, pero no se ve igual. Para esos visores, `--trazos`, que se ve igual que en Chromium. No he probado lectores de ebook, que pueden hacer lo mismo. El enlace de Python de resvg (`resvg-py`) no acepta el tamaño en mm del `width`/`height`; hay que pasarlo a píxeles.
 - No genera el PDF para imprenta; se obtiene desde los SVG con una herramienta externa. El código de barras es solo el EAN-13 del ISBN (sin complemento de precio).
 - Hay cinco plantillas; para otra, ver [Plantillas](docs/plantillas.md).

@@ -54,7 +54,7 @@ jobs:
 
       - name: Herramientas de Python (fuentes, kerning y regresión visual)
         run: |
-          pip install fonttools brotli uharfbuzz resvg-py Pillow
+          pip install -r herramientas/requirements.txt
           python3 -m unittest discover -s herramientas/pruebas -v
           mkdir /tmp/kerning && cd /tmp/kerning
           npm pack @expo-google-fonts/inter@0.4.2 @expo-google-fonts/source-serif-4@0.4.2
