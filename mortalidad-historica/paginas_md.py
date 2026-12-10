@@ -1,10 +1,6 @@
 """Las páginas Markdown: la de cada idioma, su índice y la tabla de epidemias."""
 from collections import Counter
-from comun import (
-    CALIDADES, CAUSAS_DELICADAS, CONFIANZAS, DATOS, ESTADOS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, POR_IDIOMA, RAIZ,
-    RE_FECHA, RESULTADOS_REVISION, cie10_compacto, escritura_coherente, huella,
-    RE_CIE10, RE_ID, RE_MONDO, RE_PAIS, REGIONES, SEXOS, leer_csv,
-)
+from comun import CAUSAS_DELICADAS, IDIOMAS, cie10_compacto
 
 
 def pagina_idioma(codigo, datos):

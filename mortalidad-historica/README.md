@@ -125,7 +125,7 @@ El glosario lo escribió un asistente de IA y **nadie lo ha revisado**. **Decisi
 
 Qué hay en lugar de una revisión nativa, que es poco:
 
-- **Comprobaciones mecánicas** (`generar_tabla.py --comprobar` y `pruebas.py`): cada término debe estar escrito en la escritura de su idioma (cirílico para el ruso, griego para el griego…; un término mal etiquetado falla), sus causas y códigos CIE-10 deben existir y tener la forma correcta, no puede haber términos repetidos, y los ambiguos salen con todas sus causas y con confianza `media` o `baja`. Eso detecta errores de etiquetado, **no errores de significado**.
+- **Comprobaciones mecánicas** (`generar_tabla.py --comprobar` y `pruebas/`): cada término debe estar escrito en la escritura de su idioma (cirílico para el ruso, griego para el griego…; un término mal etiquetado falla), sus causas y códigos CIE-10 deben existir y tener la forma correcta, no puede haber términos repetidos, y los ambiguos salen con todas sus causas y con confianza `media` o `baja`. Eso detecta errores de etiquetado, **no errores de significado**.
 - **Los términos más dudosos llevan confianza `baja`** (la fiebre «a secas», «dentición», «croup»…) y los que no se conocían con seguridad no se incluyeron.
 
 Qué se conserva: `datos/revisiones.csv` (el registro de quién ha revisado qué, vacío), su informe `revisiones.md` y la pestaña «Revisar el glosario» de `vista.html` **siguen ahí por si alguna vez alguien (nativo o no) quiere revisar algo**; no se borran. Si lo hace, el procedimiento es:
@@ -167,7 +167,7 @@ Qué se conserva: `datos/revisiones.csv` (el registro de quién ha revisado qué
 | `fuentes.sha256` | SHA-256 de cada fuente. |
 | `generar_tabla.py` | Script de entrada; la validación está en `validacion*.py` y los generadores en `paginas_md.py`, `revisiones_md.py`, `vectores_json.py`, `vista_html.py` y `resumen_readme.py`. Valida los CSV y genera `por-idioma/`, `epidemias.md`, `revisiones.md`, `datos/vectores.json`, `vista.html` y el «Resumen» de este README. |
 | `comun.py` | Constantes (idiomas, regiones, valores permitidos) y lectura de CSV. |
-| `pruebas.py` | Pruebas del validador, de la generación y de las consultas. |
+| `pruebas/` | Pruebas del validador, de la generación y de las consultas, en módulos `test_*.py` (`apoyo.py` guarda lo que comparten). |
 
 Los códigos de país y las cinco regiones son los de [`Listado-paises/`](../Listado-paises/README.md) para poder cruzar las tablas. Esta carpeta **no depende de ella** para validar, probar ni consultar (los copia en `comun.py`); solo `preparar_datos.py`, al **rehacer** los datos, lee `Listado-paises/codigos_iso.csv` (para pasar los nombres y códigos de las fuentes a ISO alfa-2) y `Listado-paises/paises.csv` (para `datos/paises.csv`).
 
