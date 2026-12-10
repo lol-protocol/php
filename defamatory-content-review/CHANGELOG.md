@@ -2,16 +2,6 @@
 
 ## [Sin publicar]
 
-### Cambiado
-
-- **`Cli\FrequencyList`**: la lectura de las listas de frecuencias (FrequencyWords) vivía repetida en
-  `bin/false-positives.php`, `bin/review-sheets.php` y `bin/inflection-check.php`; ahora es un helper
-  (`words()` con rango, `ranks()`), con `FrequencyListTest`. Salida de los tres scripts idéntica (comprobada
-  con md5 sobre una lista de 3.000 palabras). De paso, `inflection-check` ya usa los mismos criterios de
-  palabra y de límite que los otros dos.
-- **`NordicInflection`** trae los plurales y la terminación del adjetivo que compartían `DanishInflection` y
-  `NorwegianInflection` (copias idénticas); el sueco los redefine. Mismas formas que antes (medido con UniMorph).
-
 ### Añadido
 
 - **Patrones apagados, a la espera de revisión nativa** (`'enabled' => false` en un patrón de `config/chat-topics/`):
@@ -21,6 +11,16 @@
   «jest oszustem»), siempre a `review` y sin salud, orientación sexual, religión ni origen. Ya están en
   `review/nld.csv` y `review/pol.csv`. `PendingPatternsTest` comprueba que no se aplican y que, activados,
   reconocen las acusaciones y dejan pasar las frases corrientes.
+
+### Cambiado
+
+- **`Cli\FrequencyList`**: la lectura de las listas de frecuencias (FrequencyWords) vivía repetida en
+  `bin/false-positives.php`, `bin/review-sheets.php` y `bin/inflection-check.php`; ahora es un helper
+  (`words()` con rango, `ranks()`), con `FrequencyListTest`. Salida de los tres scripts idéntica (comprobada
+  con md5 sobre una lista de 3.000 palabras). De paso, `inflection-check` ya usa los mismos criterios de
+  palabra y de límite que los otros dos.
+- **`NordicInflection`** trae los plurales y la terminación del adjetivo que compartían `DanishInflection` y
+  `NorwegianInflection` (copias idénticas); el sueco los redefine. Mismas formas que antes (medido con UniMorph).
 
 ### Corregido
 
