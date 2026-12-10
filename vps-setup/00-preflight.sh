@@ -9,6 +9,7 @@
 
 source "$(dirname "$0")/lib.sh"
 
+case "${1:-}" in -h|--help) sed -n '2,6p' "$0"; exit 0 ;; esac
 DOMAIN=${1:-""}
 if [ "$#" -gt 1 ]; then echo "Uso: $0 [dominio]" >&2; exit 2; fi
 [ -z "$DOMAIN" ] || require_valid domain "$DOMAIN" "El dominio (argumento 1)"
@@ -23,10 +24,8 @@ pend() { echo "  [PENDIENTE] $1"; }   # esperable antes de instalar: no es falla
 print_header "00" "Comprobacion previa${DOMAIN:+ ($DOMAIN)}"
 
 echo "Sistema:"
-OS_RELEASE=${OS_RELEASE:-/etc/os-release}
-# shellcheck disable=SC1090
-OS_ID=$(. "$OS_RELEASE" 2> /dev/null; echo "${ID:-?} ${VERSION_ID:-?}")
-if [ "$OS_ID" = "ubuntu 24.04" ]; then
+OS_ID=$(os_id)
+if os_supported; then
     ok "Ubuntu 24.04 LTS"
 elif [ "${ALLOW_UNSUPPORTED_OS:-0}" = 1 ]; then
     warn "sistema no soportado ($OS_ID), pero ALLOW_UNSUPPORTED_OS=1: sigue bajo tu riesgo"
@@ -47,7 +46,8 @@ echo "Recursos:"
 RAM_MB=$(mem_total_mb)
 if [ "$RAM_MB" -le 0 ]; then
     warn "no se pudo leer la RAM"
-elif [ "$RAM_MB" -lt 900 ]; then
+elif [ "$RAM_MB" -lt 700 ]; then
+    # (un VPS de "1 GB" suele reportar 900-990 MB por lo que reserva el kernel: eso entra en el aviso, no aqui)
     fail "${RAM_MB} MB de RAM: es muy poco incluso para Nginx + PHP + PostgreSQL (se recomiendan 2 GB; 1 GB alcanza sin Tomcat ni Whisper)"
 elif [ "$RAM_MB" -lt 1800 ]; then
     warn "${RAM_MB} MB de RAM: alcanza para Nginx, PHP-FPM, PostgreSQL y pocas apps; no instales Tomcat ni Whisper aqui"
@@ -74,19 +74,23 @@ if ! [[ "$SSH_PORT" =~ ^[0-9]+$ ]]; then
     warn "no se pudo saber en que puerto escucha tu SSH (corre esto conectado por ssh, o como root con sshd instalado)"
 elif [ "$SSH_PORT" = 22 ]; then
     ok "SSH en el puerto 22 (el que abre 01 con ufw)"
-elif sudo -n ufw status 2> /dev/null | grep -qE "^$SSH_PORT(/tcp)?[[:space:]]+(ALLOW|LIMIT)"; then
+elif sudo -n ufw show added 2> /dev/null | grep -qE "^ufw (limit|allow) $SSH_PORT(/tcp)?( |\$)" \
+    || sudo -n ufw status 2> /dev/null | grep -qE "^$SSH_PORT(/tcp)?[[:space:]]+(ALLOW|LIMIT)"; then
     ok "SSH en el puerto $SSH_PORT y UFW ya lo permite"
 else
-    fail "tu SSH escucha en el puerto $SSH_PORT, pero 01-system-update.sh solo abre el 22 antes de activar UFW: te quedarias fuera. Antes: sudo ufw limit $SSH_PORT/tcp"
+    fail "tu SSH escucha en el puerto $SSH_PORT, pero 01-system-update.sh solo abre el 22 antes de activar UFW: te quedarias fuera. Antes: sudo ufw limit $SSH_PORT/tcp (con UFW aun inactivo basta: la regla queda guardada y este chequeo la reconoce)"
 fi
 
 echo "Puertos:"
 for port in 80 443; do
-    if [ -n "$(ss -ltn "( sport = :$port )" 2> /dev/null | awk 'NR>1')" ]; then
-        if command -v nginx > /dev/null 2>&1 && systemctl is-active --quiet nginx 2> /dev/null; then
+    LISTEN=$(ss -ltnp "( sport = :$port )" 2> /dev/null | awk 'NR>1')
+    if [ -n "$LISTEN" ]; then
+        # Con permisos, ss dice QUE proceso escucha (users:(("nginx",...))); sin ellos, se infiere de si nginx esta activo.
+        WHO=$(echo "$LISTEN" | grep -o 'users:(("[^"]*"' | head -1 | sed 's/users:(("//; s/"$//')
+        if [ "$WHO" = nginx ] || { [ -z "$WHO" ] && command -v nginx > /dev/null 2>&1 && systemctl is-active --quiet nginx 2> /dev/null; }; then
             ok "el puerto $port lo usa nginx (instalacion previa)"
         else
-            warn "ya hay algo escuchando en el puerto $port (¿apache2 u otro servidor web?): Nginx no podra arrancar; detenlo o quitalo antes"
+            warn "ya hay ${WHO:-algo} escuchando en el puerto $port (¿apache2 u otro servidor web?): Nginx no podra arrancar; detenlo o quitalo antes"
         fi
     else
         ok "el puerto $port esta libre"
@@ -94,12 +98,22 @@ for port in 80 443; do
 done
 
 echo "Red:"
-CODE=$(curl -s -o /dev/null -m 8 -I -w '%{http_code}' http://archive.ubuntu.com/ubuntu/ 2> /dev/null)
-case "$CODE" in 2*|3*) ok "los repositorios de Ubuntu responden" ;; *) fail "no se alcanzan los repositorios de Ubuntu (archive.ubuntu.com): sin ellos apt no puede instalar nada" ;; esac
-CODE=$(curl -s -o /dev/null -m 8 -w '%{http_code}' https://acme-v02.api.letsencrypt.org/directory 2> /dev/null)
-case "$CODE" in 2*) ok "Let's Encrypt responde" ;; *) warn "no se alcanza Let's Encrypt: no podras pedir el certificado (04); usa --skip-ssl si es solo temporal" ;; esac
+HAVE_CURL=1
+if ! command -v curl > /dev/null 2>&1; then
+    HAVE_CURL=0
+    warn "curl no esta instalado todavia (lo instala 01-system-update.sh): la red y el DNS se comprueban despues, con 08-healthcheck.sh"
+else
+    # El espejo que apt usa DE VERDAD (muchos proveedores traen el suyo); archive.ubuntu.com si no se puede leer.
+    APT_SOURCES=${APT_SOURCES:-/etc/apt/sources.list.d/ubuntu.sources}
+    MIRROR=$(sed -n 's/^URIs:[[:space:]]*\([^[:space:]]*\).*/\1/p' "$APT_SOURCES" 2> /dev/null | head -1)
+    [[ "$MIRROR" =~ ^https?://[A-Za-z0-9.:/_-]+$ ]] || MIRROR=http://archive.ubuntu.com/ubuntu/
+    CODE=$(curl -s -o /dev/null -m 8 -I -w '%{http_code}' "$MIRROR" 2> /dev/null)
+    case "$CODE" in 2*|3*) ok "los repositorios de Ubuntu responden ($MIRROR)" ;; *) fail "no se alcanzan los repositorios de Ubuntu ($MIRROR): sin ellos apt no puede instalar nada" ;; esac
+    CODE=$(curl -s -o /dev/null -m 8 -w '%{http_code}' https://acme-v02.api.letsencrypt.org/directory 2> /dev/null)
+    case "$CODE" in 2*) ok "Let's Encrypt responde" ;; *) warn "no se alcanza Let's Encrypt: no podras pedir el certificado (04); usa --skip-ssl si es solo temporal" ;; esac
+fi
 
-if [ -n "$DOMAIN" ]; then
+if [ -n "$DOMAIN" ] && [ "$HAVE_CURL" -eq 1 ]; then
     echo "DNS:"
     MY_IP=$(get_public_ip)
     if [ "$MY_IP" = "TU_IP_PUBLICA" ]; then
