@@ -60,7 +60,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 ## 4. Suscripción
 
 - Alta por opt-in explícito con doble confirmación por correo (decidido el 18-nov-2026).
-- Baja en un clic desde cualquier correo, con efecto inmediato. Los enlaces de baja y de Preferencias llevan un token que no se adivina y caduca a los 30 días (decidido el 2-dic-2026). Un enlace caducado no da de baja: lleva a una página donde se pide uno nuevo con el correo, y la respuesta es la misma exista o no el correo (decidido el 3-dic-2026). El token es aleatorio (32 bytes) y la base guarda solo su hash y la fecha de caducidad; se puede revocar un enlace (decidido el 3-dic-2026). Se eliminan los ítems pendientes de ese usuario en esa plataforma.
+- Baja en un clic desde cualquier correo, con efecto inmediato. Los enlaces de baja y de Preferencias llevan un token que no se adivina y caduca a los 30 días (decidido el 2-dic-2026). Un enlace caducado no da de baja: lleva a una página donde se pide uno nuevo con el correo, y la respuesta es la misma exista o no el correo (decidido el 3-dic-2026). Máximo 3 solicitudes por correo al día: pasado el tope sigue respondiendo lo mismo pero no envía, y el registro no guarda el correo en claro (decidido el 10-dic-2026). El token es aleatorio (32 bytes) y la base guarda solo su hash y la fecha de caducidad; se puede revocar un enlace (decidido el 3-dic-2026). Se eliminan los ítems pendientes de ese usuario en esa plataforma.
 - Sin suscripción activa no hay newsletter, aunque existan novedades. Los avisos sensibles del carril de notificaciones son independientes de esta suscripción (§5).
 - La desuscripción es siempre por plataforma. No hay conflicto, porque no hay integración simultánea.
 
@@ -77,7 +77,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 - **Independencia del boletín:** los avisos sensibles no dependen de estar suscrito al boletín. La baja del boletín no los apaga; solo lo hace el apagado desde Preferencias (decidido el 9-dic-2026).
 - **Base:** interés legítimo, con una ponderación documentada (decidido el 25-nov-2026). Falta confirmar con el texto oficial que la ley acepte esta base (docs/06).
 - **Fail-closed:** si la clasificación no llega o viene incompleta, el evento se trata como sensible.
-- **Tiempo real:** no pasa por cola, ventana, umbral ni agrupación.
+- **Tiempo real:** no pasa por cola, ventana, umbral ni agrupación. Un solo freno contra ráfagas: si el mismo campo de la misma ficha cambia varias veces, el plugin registra todas las ediciones pero avisa a cada destinatario una vez cada 10 minutos; las demás quedan `omitido` (decidido el 10-dic-2026). **[SUPUESTO]** Los 10 minutos son un valor inicial, a calibrar.
 - **Contenido neutral:** el aviso indica que hubo un cambio y enlaza a la ficha. No reproduce el valor del dato, y no nombra el campo si es categoría especial (decidido el 25-nov-2026).
 - **Categoría especial:** el host manda en `clasificacion` las categorías sensibles que detectó. El plugin las compara con su lista; si coincide alguna, el aviso no nombra el campo (decidido el 26-nov-2026).
 - **Trazabilidad:** cada evento se registra antes de llamar al carril. Si un destinatario apagó los avisos, el evento se registra y no se le envía a él.
@@ -112,7 +112,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 
 - **Correo falla:** reintento en el siguiente ciclo, máximo 3 intentos. **[SUPUESTO]**
 - **Proveedor de contenido falla:** no encola ni envía, y registra el error.
-- **Notificación falla:** el estado del destinatario que falló queda `pendiente` en `sensitive_event_destinatario` y se reintenta en el cron, máximo 3 intentos; al tercer fallo queda `error` y se alerta a quien administra la plataforma (decidido el 2-dic y el 10-dic-2026).
+- **Notificación falla:** el estado del destinatario que falló queda `pendiente` en `sensitive_event_destinatario` y se reintenta en el cron, máximo 3 intentos; al tercer fallo queda `error` y se alerta por correo a una dirección de la plataforma que define cada integración; la alerta lleva el id del evento y no valores de datos (decidido el 2-dic y el 10-dic-2026).
 - **Clasificación ausente o incompleta:** fail-closed según la sección 5.
 
 ---

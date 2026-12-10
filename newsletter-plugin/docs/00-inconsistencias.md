@@ -61,7 +61,11 @@ Registro de contradicciones encontradas durante el diseño, con la resolución p
 | 55 | Varios titulares por árbol | Todos reciben el aviso; el evento lleva `titulares: [user_id]`. | Decidido (10-dic-2026) |
 | 56 | Tabla de destinatarios | `sensitive_event_destinatario(evento_id, user_id, rol, estado, intentos, notificado_at)`: propuesta; reemplaza las columnas `estado_*` e `intentos_*` y `sensitive_event_familiar`. | Decidido (10-dic-2026) |
 | 57 | «Avisar a mi familia» con varios titulares | Cada titular lo activa y excluye por su cuenta; `familiares` lleva el `titular_id` de cada candidato. | Decidido (10-dic-2026) |
+| 58 | Ráfagas de ediciones sensibles | Un aviso por campo y ficha cada 10 minutos y destinatario; las demás se registran y quedan `omitido`. Único freno del carril; valor inicial. | Decidido (10-dic-2026) |
+| 59 | Abuso de la página de enlace nuevo | Máximo 3 solicitudes por correo al día; misma respuesta; el registro no guarda el correo en claro. | Decidido (10-dic-2026) |
+| 60 | Canal de la alerta por `error` | Correo a una dirección de la plataforma que define cada integración. | Decidido (10-dic-2026) |
+| 61 | Respaldo del PostgreSQL del plugin | Lo cubre el respaldo del VPS del host; falta confirmar qué hace. | Decidido (10-dic-2026); falta confirmar el respaldo |
 
 ## Notas
-- Quedan abiertas: la 5 (falta su base legal), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 54 (idioma, se decide al implementar), la 21 (falta el nombre del proveedor de correo y el país de sus servidores) y la 31 (falta el país del VPS del host).
+- Quedan abiertas: la 5 (falta su base legal), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 54 (idioma, se decide al implementar), la 21 (falta el nombre del proveedor de correo y el país de sus servidores), la 31 (falta el país del VPS del host) y la 61 (falta confirmar el respaldo del VPS del host).
 - Un supuesto no validado no es una decisión. Ver docs/05-riesgos-y-pendientes.md.
