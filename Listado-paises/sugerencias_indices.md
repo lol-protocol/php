@@ -32,6 +32,6 @@ Ningún país se aparta tanto.
 
 ## IL
 
-191 países (17 sin datos suficientes). R² = 0.79. Modelo: IL ≈ -1.62 + 1.11 × alfabetización / 100 − 0.45 × internet / 100 + 5.78 × IDH.
+191 países (17 sin datos suficientes). R² = 0.84. Modelo: IL ≈ -1.76 + 1.16 × alfabetización / 100 − 0.47 × internet / 100 + 5.96 × IDH.
 
 Ningún país se aparta tanto.

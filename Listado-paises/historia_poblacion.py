@@ -12,8 +12,9 @@
           (natalidad_por_epoca).
 
 Banda de incertidumbre: N se calcula también en cada escenario de ESCENARIOS (natalidad x0,9 y
-x1,1, 40 por mil fijo antes de 1800, y América sin el ajuste a Denevan de preparar_datos.py), y la
-banda va del menor al mayor de todos.
+x1,1, 40 por mil fijo antes de 1800, una natalidad por región antes de 1800 que es un supuesto
+propio (NATALIDAD_REGIONAL), y América sin el ajuste a Denevan de preparar_datos.py), y la banda va
+del menor al mayor de todos.
 
 Entradas (en esta carpeta; las genera preparar_datos.py, ver README.md):
     poblacion_larga.csv   codigo,anio,poblacion      puntos de una serie larga
@@ -51,6 +52,18 @@ def natalidad_fija_antes_de_1800(t):
     return B_DESDE_1750
 
 
+# SUPUESTO PROPIO, no una fuente citable: natalidad antes de 1800 por región, por mil. Son órdenes de
+# magnitud de la demografía histórica (sociedades preindustriales: Europa occidental unos 30–40,
+# Asia unos 35–45, África y América unos 45–50). Solo alimenta un escenario de la banda
+# (natalidad_regional), no el resultado central.
+NATALIDAD_REGIONAL = {"Europa": 0.035, "Asia": 0.040, "África": 0.048, "América": 0.045, "Oceanía": 0.045}
+
+
+def natalidad_regional_antes_de_1800(region):
+    """La función de natalidad de época del escenario regional: la tasa de la región antes de 1800."""
+    return lambda t: NATALIDAD_REGIONAL[region] if t < 1800 else B_DESDE_1750
+
+
 def cargar_ajuste(ruta):
     """codigo -> (hasta, factor) de ajuste_america.csv; vacío si no existe."""
     if not ruta.exists():
@@ -67,12 +80,13 @@ def sin_ajuste(puntos, ajuste):
 
 
 # (columna de poblacion_historica_detalle.csv, cálculo). Cada cálculo recibe puntos, natalidad del
-# país y ajuste de América, y devuelve N.
+# país, ajuste de América y región, y devuelve N.
 ESCENARIOS = [
-    ("natalidad_baja", lambda pts, nat, aj: 0.9 * nacimientos(pts, nat)),
-    ("natalidad_alta", lambda pts, nat, aj: 1.1 * nacimientos(pts, nat)),
-    ("fija_40_antes_1800", lambda pts, nat, aj: nacimientos(pts, nat, natalidad_fija_antes_de_1800)),
-    ("sin_ajuste_america", lambda pts, nat, aj: nacimientos(sin_ajuste(pts, aj), nat)),
+    ("natalidad_baja", lambda pts, nat, aj, reg: 0.9 * nacimientos(pts, nat)),
+    ("natalidad_alta", lambda pts, nat, aj, reg: 1.1 * nacimientos(pts, nat)),
+    ("fija_40_antes_1800", lambda pts, nat, aj, reg: nacimientos(pts, nat, natalidad_fija_antes_de_1800)),
+    ("natalidad_regional", lambda pts, nat, aj, reg: nacimientos(pts, nat, natalidad_regional_antes_de_1800(reg))),
+    ("sin_ajuste_america", lambda pts, nat, aj, reg: nacimientos(sin_ajuste(pts, aj), nat)),
 ]
 
 
@@ -163,7 +177,7 @@ def main(carpeta=AQUI):
         nat = natal.get(codigo, {})
         central = nacimientos(puntos[codigo], nat)
         fila["poblacion_historica_acumulada"] = f"{central / 1e6:.2f}"
-        variantes = [calculo(puntos[codigo], nat, ajustes.get(codigo)) for _, calculo in ESCENARIOS]
+        variantes = [calculo(puntos[codigo], nat, ajustes.get(codigo), fila["region"]) for _, calculo in ESCENARIOS]
         todos = [central, *variantes]
         detalle.append([codigo, *(f"{v / 1e6:.2f}" for v in [*todos, min(todos), max(todos)])])
 
