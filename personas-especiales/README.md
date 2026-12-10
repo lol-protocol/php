@@ -23,7 +23,8 @@ para este módulo.
 **La política ya restringe** (en este módulo): una persona con una exclusión activa no se
 conecta, no se muestra en listas y no sale en una exportación. La coincidencia por apellido
 existe pero solo marca para revisión. Cada paso de una solicitud deja un evento de auditoría. La
-integración con `url-routing` espera a que se fusione #611.
+ocultación ya está integrada en `url-routing/` (migración `016_exclusion.sql` y `Privacidad::sqlExcluida()`);
+faltan el formulario, el panel de revisión y la auditoría en el sitio (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)).
 
 | Pieza | Qué hace |
 |---|---|
@@ -58,9 +59,8 @@ motivo, para que la respuesta no revele que existe un registro.
   persona excluida se muestra como ya muestra `url-routing` a una persona oculta, sin nombre ni datos:
   «Persona viva» si se presume viva y, si no, «Persona privada». No se agrega un marcador nuevo, y una
   excluida fallecida no se distingue de una persona solo privada o retirada por un pedido de retiro.
-  Esto lo implementa la integración con `url-routing`, que **todavía no existe**: este módulo hoy
-  solo dice si una persona es visible. El análisis y el plan están en
-  [`docs/INTEGRACION.md`](docs/INTEGRACION.md).
+  Esto ya lo hace `url-routing/` (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)); este módulo solo dice,
+  persona por persona, si es visible.
 - Una exclusión pendiente o rechazada no excluye. Una revocada vuelve a verse.
 - **Pendientes (decisión de la persona a cargo, 2026-12-02):** mientras una solicitud espera su
   verificación, la persona sigue siendo visible; solo oculta lo verificado. Así nadie puede ocultar a un
@@ -110,7 +110,7 @@ personales.
 
 Este módulo **no autentica ni autoriza**. `Gestion` acepta cualquier `actor` para verificar, rechazar o
 revocar, y solo **registra** quién actuó: confía en que quien lo llama ya comprobó que esa persona puede
-hacerlo. Quien lo integre (hoy, nadie: la integración con `url-routing` espera a #611) debe decidir y
+hacerlo. Quien lo integre (hoy, el sitio solo lee la tabla: todavía no hay panel que llame a `Gestion`) debe decidir y
 comprobar:
 
 - quién puede **verificar o rechazar** (un revisor, nunca quien pide);
@@ -141,8 +141,10 @@ Decidido por la persona a cargo el 2026-12-09.
 
 - Conectar la coincidencia con el registro: hoy `Exclusion` guarda el id de la persona, no su
   apellido, y el apellido lo tiene la plataforma. Quien consulte pasa los apellidos de las excluidas.
-- Integrar la exclusión en la privacidad de `url-routing` (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)): es una
-  causa más de ocultamiento en SQL, junto a «viva», «privada» y «retirada», y se solapa con el pedido de retiro.
+- ~~Integrar la exclusión en la privacidad de `url-routing`.~~ **Hecho** (#858 y #872, ver
+  [`docs/INTEGRACION.md`](docs/INTEGRACION.md)). Falta el formulario, el panel de revisión y la auditoría en el sitio.
+- El esquema de `exclusion` está también en `url-routing/database/genealogy/migrations/016_exclusion.sql`, en su
+  versión portable. Si cambias una columna o un valor permitido aquí, cámbialo allí: ninguna prueba los compara.
 - Quién puede pedir la exclusión: **decidido por la persona a cargo (2026-12-09)**, la persona viva, un
   familiar directo de una persona fallecida o un apoderado, con prueba escrita. Qué prueba concreta basta
   para cada figura sigue siendo una duda para quien tenga criterio legal; la pregunta 33 de

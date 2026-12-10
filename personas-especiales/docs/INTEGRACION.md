@@ -1,8 +1,10 @@
 # Integración con `url-routing/`: análisis y plan
 
-**Estado:** nada está integrado. Este documento deja por escrito lo que se vio al leer `url-routing/`
-(el 2 de diciembre de 2026, sobre `master`), la decisión que tomó la persona a cargo y lo que haría
-falta, para que quien lo haga no parta de cero. Lo que no se pudo comprobar está marcado como tal.
+**Estado (10 de diciembre de 2026): la ocultación ya está integrada; faltan el formulario, el panel y la auditoría.**
+Está en `master` (#858 y #872): la tabla `exclusion` en el sitio de genealogía (migración `016_exclusion.sql`),
+`Privacidad::sqlExcluida()` como cuarta causa de ocultamiento, todas las consultas derivadas, y el bloqueo de la
+fusión. Lo que falta está en «Lo que falta», al final. El resto del documento conserva el análisis que se hizo
+al leer `url-routing/` el 2 de diciembre, con lo que ya se hizo marcado como hecho.
 
 ## Lo que `url-routing/` ya hace: el pedido de retiro
 
@@ -34,49 +36,47 @@ decisión y el historial.
    Consecuencia: «Persona privada» se distingue de «Persona viva», y una excluida fallecida es
    indistinguible de una persona que solo está en colecciones privadas o fue retirada por un pedido.
 
-## Dónde engancharse
+## Dónde engancharse (hecho)
 
 La privacidad de `url-routing/` se aplica **en SQL**: `Support/Privacidad.php` devuelve expresiones que
 **reemplazan las tablas**, para que una consulta no pueda olvidar ocultar algo. Por eso `Visibilidad` de
 este módulo (PHP, persona por persona) no encaja tal cual: la integración es una condición SQL.
 
-- `Privacidad::sqlOculta($q)` es hoy `sqlViva($q) OR sqlPrivada($q) OR sqlRetirada($q)`. La exclusión sería
-  una cuarta causa (`sqlExcluida($q)`), con la misma regla de alias que las demás.
-- `Privacidad::personas()` calcula `oculta` con las tres causas y enmascara nombre, sexo, apellidos, grupo,
-  aportante y fecha de alta, **conservando** `id`, `padre_id` y `madre_id` para que el árbol no pierda su
-  forma. Hay que sumar la cuarta causa en su subconsulta.
-- Según la documentación de la clase, lo derivado de nombres o sucesos (búsqueda, grupos de apellidos,
-  lugares de nacimiento, miembros de organizaciones, sucesos y registros con un participante oculto) cuelga
-  de la misma condición. **No se comprobó** que cada una la use; hay que cubrirlo con pruebas.
-- `Support/Retiros.php` retira la página y, según la documentación de `RetiroRepository`, el sitemap la
-  deja fuera (`Support/SitemapEstado.php` está en esa zona, pero **no se leyó**). Una excluida tiene que
-  recibir el mismo trato.
-- `Repositories/Genealogy/FusionRepository.php` y `bin/fusionar.php` copian `padre_id` y `madre_id` al
-  fusionar personas: es el único lugar visto donde se «conecta» a alguien. Una excluida no debería poder
-  fusionarse con otra persona.
-- `Support/GedcomExporter.php` **no menciona `Privacidad`** (se comprobó con una búsqueda): quien lo llama
-  tendría que filtrar antes. **No se verificó** que lo haga; hay que revisarlo.
+- **Hecho.** `Privacidad::sqlOculta($q)` es ahora `sqlViva($q) OR sqlPrivada($q) OR sqlRetirada($q) OR
+  sqlExcluida($q)`. `sqlExcluida()` solo mira si hay una exclusión en estado `activa`; no lee ninguna otra columna.
+- **Hecho.** `Privacidad::personas()` calcula `oculta` con las cuatro causas y enmascara igual que antes,
+  conservando `id`, `padre_id` y `madre_id`.
+- **Hecho y probado.** Lo derivado (búsqueda, grupos de apellidos, lugares, organizaciones, sucesos, registros,
+  árbol, GEDCOM y sitemap) cuelga de esa condición. `ExclusionEnTodasLasConsultasTest` compara cada consulta
+  contra ocultar a la misma persona con `viva = TRUE`, y tiene que ser idéntico. El GEDCOM no necesitaba
+  cambios: sale de `personas()`, la vista enmascarada.
+- **Hecho.** `FusionRepository` se niega a fusionar si una de las dos personas tiene una exclusión pendiente
+  o activa; las rechazadas y revocadas pasan a la que se queda.
+- **Decidido, no cambiado.** La ficha de una excluida existe, como la de cualquier persona oculta, y trae solo el
+  disfraz; un id que no existe da 404. Es el diseño del sitio (que un enlace desde un árbol no se rompa), y lo
+  que importa es que una excluida no se distinga de las demás ocultas. Igualarla con una inexistente sería otra
+  decisión, con costo en los árboles.
 
 ## Restricciones que cambian el diseño
 
-1. **Dos motores.** La CI de `url-routing/` corre su suite en SQLite y otra vez en PostgreSQL (lo dice el
-   comentario de su workflow), y las migraciones de su sitio de genealogía (hoy 001 a 015) no usan nada de lo
-   que usan las de este módulo: `btrim`, `TIMESTAMPTZ`, disparadores `plpgsql` (se comprobó con una búsqueda).
-   Las de este módulo **no** son portables: además de eso usan un índice parcial. Una migración del sitio
-   necesita una versión portable de `exclusion`, y el disparador que impide editar la auditoría solo puede
-   existir en PostgreSQL.
+1. **Dos motores.** La CI de `url-routing/` corre su suite en SQLite y otra vez en PostgreSQL, y las migraciones de
+   su sitio de genealogía no usan lo que usan las de este módulo: `btrim`, `TIMESTAMPTZ`, disparadores `plpgsql`.
+   **Resuelto:** la 016 es la versión portable de `exclusion` (`trim`, `TIMESTAMP`, sin disparador). El disparador
+   que impide editar la auditoría solo puede existir en PostgreSQL: cuando llegue `exclusion_evento` al sitio,
+   habrá que decidir cómo garantizar lo mismo en SQLite.
 2. **Tipo del id.** `personas.id` es `BIGINT` de 10 dígitos (`CHECK (id BETWEEN 1000000000 AND 9999999999)`).
    **Decidido el 2026-12-09:** `exclusion.persona_id` pasa a `BIGINT` (migración 004 del módulo), así la comparación
    es directa y con índice, sin un `CAST` en cada consulta. Costo aceptado: el módulo queda atado a ids numéricos.
-   En el sitio, la columna llevará además su `REFERENCES personas (id)`.
-3. **Dos migradores.** `url-routing/Support/Migrator.php` anota en `schema_migrations` (`<sitio>/NNN_nombre`);
-   este módulo, en `schema_migraciones`. No chocan por nombre, pero tener la tabla `exclusion` definida en
-   dos lugares es una fuente de deriva: la integración debe decidir cuál manda (una migración del sitio, o
-   que el despliegue corra `bin/migrar.php` contra la base del sitio, solo en PostgreSQL).
-4. **Número de migración.** La última del sitio, vista hoy, es la 015. Antes de crear una, mirar `master` y
-   los PR y ramas abiertos (regla de `CLAUDE.md`).
-5. **Carpeta ocupada.** Al escribir esto hay un PR abierto de otra sesión que toca `url-routing/` (#730) y
-   varias ramas con trabajo sin fusionar. `CLAUDE.md` pide no tocar una carpeta así: la integración espera.
+   En el sitio, la columna **no** lleva `REFERENCES personas (id)`, como `pedidos_retiro`: así borrar o fusionar
+   una persona no falla por una exclusión (la fusión se encarga de ellas, ver arriba).
+3. **Dos migradores y dos esquemas.** `url-routing/Support/Migrator.php` anota en `schema_migrations`
+   (`<sitio>/NNN_nombre`); este módulo, en `schema_migraciones`. **Decidido:** manda la migración del sitio
+   (016). El esquema queda definido en dos lugares y **ninguna prueba los compara** (cada proyecto tiene su CI
+   y su filtro de rutas): quien cambie una columna o un valor permitido en uno debe cambiarlo en el otro, y el
+   PR que lo haga debe decirlo.
+4. **Número de migración.** La última del sitio es la 016. Antes de crear otra, mirar `master` y los PR y ramas
+   abiertos (regla de `CLAUDE.md`).
+5. **Carpeta ocupada.** `url-routing/` suele tener PR de otras sesiones abiertos: mirarlos antes de tocarla.
 
 ## Lo que queda fuera: la lista `--excluir` de `Parsing-fb-in-mas/`
 
@@ -88,36 +88,38 @@ producto y una pregunta legal (una lista de supresión necesita guardar lo míni
 **Decisión de la persona a cargo (2026-12-09): no por ahora.** No se guardan esos identificadores y la
 lista sigue a mano, como hoy.
 
-## Orden sugerido (un PR por paso, cada uno cuando el anterior esté en `master`)
+## Orden seguido (un PR por paso, cada uno cuando el anterior estuvo en `master`)
 
-1. Migración portable de `exclusion` en el sitio de genealogía, `Privacidad::sqlExcluida()`, y sumarla a
-   `sqlOculta()` y a `personas()`, con pruebas en SQLite y PostgreSQL.
-2. Que cada consulta derivada (búsqueda, grupos, lugares, sucesos, registros, sitemap) la respete, y bloquear
-   la fusión de una excluida.
-3. Revisar `GedcomExporter` y cualquier otra salida.
-4. Solo si se decide: puente con `--excluir` de `Parsing-fb-in-mas/`.
+1. ~~Migración portable de `exclusion`, `Privacidad::sqlExcluida()`, sumarla a `sqlOculta()` y a `personas()`.~~
+   Hecho en #858.
+2. ~~Que cada consulta derivada la respete, y bloquear la fusión de una excluida.~~ Hecho en #872.
+3. ~~Revisar `GedcomExporter` y cualquier otra salida.~~ Hecho en #872 (no necesitaba cambios).
+4. Solo si se decide: puente con `--excluir` de `Parsing-fb-in-mas/` (hoy, «no por ahora»).
 
-Pruebas que no deben faltar: una excluida activa se enmascara como cualquier otra oculta; una pendiente,
-una rechazada y una revocada **no**; la excluida no aparece en la búsqueda, el sitemap ni la exportación;
-sus parientes conservan su forma en el árbol; y dos peticiones, una a una excluida y otra a una que no
-existe, no se distinguen.
+Pruebas que no deben faltar (todas están hechas en `url-routing/`): una excluida activa se enmascara como
+cualquier otra oculta; una pendiente, una rechazada y una revocada **no**; la excluida no aparece en la
+búsqueda, el sitemap ni la exportación; y sus parientes conservan su forma en el árbol.
 
-## Preguntas abiertas
+## Lo que falta
 
-- ~~¿La exclusión vive en la base del sitio (una migración portable) o se consulta a este módulo?~~ **Decidido el
-  2026-12-09:** una migración portable en el sitio (ver abajo).
+- **Formulario** para pedir una exclusión, y **panel de revisión** (verificar, rechazar, revocar). Sin ellos, las
+  filas de `exclusion` se cargan a mano. Viven en `url-routing/` o en su backoffice.
+- **Auditoría en el sitio:** `exclusion_evento`, que escribe el panel. En SQLite no hay disparador `plpgsql`:
+  decidir cómo garantizar que solo se agrega.
+- **Quién puede verificar o rechazar:** el módulo no autentica ni autoriza; falta definirlo cuando existan los
+  roles reales.
+- **Preguntas legales** 33 a 36 de `PREGUNTAS-PARA-ABOGADO.md` (documento por figura, base de licitud y plazo de
+  la prueba, efecto de ocultar sin borrar, y si el disfraz basta para que no se deduzca a la excluida).
+- **Una prueba que compare el esquema del sitio con el del módulo.** Hoy no existe.
+
+## Decisiones tomadas
+
+- ~~¿La exclusión vive en la base del sitio o se consulta a este módulo?~~ **Decidido el 2026-12-09:** una
+  migración portable en el sitio (la 016).
 - ¿Se conecta alguna vez con el pedido de retiro (por ejemplo, que decidir «retirar» a una persona cree
   la exclusión)? Hoy se decidió que no.
 - ~~¿Se guardan identificadores para alimentar a `Parsing-fb-in-mas/`?~~ **Decidido el 2026-12-09:** no por
   ahora (ver arriba).
-
-Sobre la primera: **decidido el 2026-12-09, una migración portable en el sitio** (la 016 de su sitio de
-genealogía), a costa de definir el esquema en dos lugares: la del sitio, que corren SQLite y PostgreSQL, y la de
-este módulo, solo PostgreSQL. Para que no se desvíen, las dos deben tener las mismas columnas, los mismos
-valores permitidos (`motivo`, `solicitante`, `estado` y `razon`) y la misma coherencia por estado. **No hay una
-prueba que compare los dos esquemas** (cada proyecto tiene su CI y su filtro de rutas): quien cambie uno
-tiene que cambiar el otro, y el PR que lo haga debe decirlo.
-
-También se decidió el 2026-12-09 que la razón de un rechazo sea una lista cerrada (`RazonRechazo`), igual que el
-motivo, y que el grado de parentesco de un «familiar directo» llegue **hasta el segundo grado** (cónyuge, hijos,
-padres, hermanos, abuelos y nietos); esto último queda anotado en la pregunta 33 de `PREGUNTAS-PARA-ABOGADO.md`.
+- La razón de un rechazo es una lista cerrada (`RazonRechazo`), igual que el motivo.
+- «Familiar directo» llega hasta el segundo grado (cónyuge, hijos, padres, hermanos, abuelos y nietos), mientras
+  el abogado no responda (pregunta 33).
