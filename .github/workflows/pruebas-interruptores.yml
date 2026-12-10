@@ -49,3 +49,21 @@ jobs:
 
       - name: FUNCIONES.md al día con catalogo.json
         run: php interruptores/bin/generar.php --comprobar
+
+  phpstan:
+    name: Análisis estático (PHPStan)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: phpstan:2.1
+
+      - name: PHPStan (nivel 6, ver phpstan.neon.dist)
+        working-directory: interruptores
+        run: phpstan analyse --no-progress

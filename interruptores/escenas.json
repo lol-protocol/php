@@ -4,37 +4,69 @@
     {
       "id": "mantenimiento",
       "nombre": "Mantenimiento",
-      "descripcion": "Corta lo que cobra, exporta o consulta fuentes externas, para tocar la infraestructura sin que entre nada nuevo. Propuesta: edita escenas.json.",
+      "descripcion": "Corta lo que cobra, exporta o consulta fuentes externas, para tocar la infraestructura sin que entre nada nuevo.",
       "confirmar": false,
       "apagar": [
-        "gen.pagos", "gen.pasarela", "pos.pasarela", "gen.exportar", "gen.acc-archivos",
-        "gen.fuentes-externas", "gen.directorios", "gen.busqueda", "gen.prensa", "gen.congresos",
-        "gen.deduccion", "gen.inferencia", "gen.estimacion", "gen.busqueda-fuentes", "gen.busqueda-paises"
+        "gen.pagos",
+        "gen.pasarela",
+        "pos.pasarela",
+        "gen.exportar",
+        "gen.acc-archivos",
+        "gen.fuentes-externas",
+        "gen.directorios",
+        "gen.busqueda",
+        "gen.prensa",
+        "gen.congresos",
+        "gen.deduccion",
+        "gen.inferencia",
+        "gen.estimacion",
+        "gen.busqueda-fuentes",
+        "gen.busqueda-paises"
       ]
     },
     {
       "id": "emergencia",
       "nombre": "Apagado de emergencia",
-      "descripcion": "Apaga todo salvo la protección de personas vivas, el filtro de contenido y los pedidos de retiro. Deshacer la restaura. Propuesta: edita escenas.json.",
+      "descripcion": "Apaga todo salvo la protección de personas vivas, las exclusiones, el filtro de contenido y los pedidos de retiro. Deshacer la restaura.",
       "confirmar": true,
-      "apagar_tipos": ["producto", "interno", "datos", "visual", "contenido"],
-      "mantener": ["gen.privacidad", "gen.filtro", "gen.retiros"]
+      "apagar_tipos": [
+        "producto",
+        "interno",
+        "datos",
+        "visual",
+        "contenido"
+      ],
+      "mantener": [
+        "gen.privacidad",
+        "gen.filtro",
+        "gen.retiros",
+        "gen.exclusiones"
+      ]
     },
     {
       "id": "silencio",
       "nombre": "Silencio comercial",
-      "descripcion": "Apaga los asistentes (perritos y gatitos) y los textos de marketing. Propuesta: edita escenas.json.",
+      "descripcion": "Apaga los asistentes (perritos y gatitos) y los textos de marketing.",
       "confirmar": false,
-      "apagar": ["gen.mascotas", "gen.marketing"]
+      "apagar": [
+        "gen.mascotas",
+        "gen.marketing"
+      ]
     },
     {
       "id": "campana",
       "nombre": "Campaña",
-      "descripcion": "Enciende los asistentes y los textos de marketing, con todas sus opciones. Propuesta: edita escenas.json.",
+      "descripcion": "Enciende los asistentes y los textos de marketing, con todas sus opciones.",
       "confirmar": false,
       "encender": [
-        "gen.mascotas", "gen.mascotas:perritos", "gen.mascotas:gatitos",
-        "gen.marketing", "gen.marketing:lemas", "gen.marketing:esloganes", "gen.marketing:redes", "gen.marketing:correo"
+        "gen.mascotas",
+        "gen.mascotas:perritos",
+        "gen.mascotas:gatitos",
+        "gen.marketing",
+        "gen.marketing:lemas",
+        "gen.marketing:esloganes",
+        "gen.marketing:redes",
+        "gen.marketing:correo"
       ]
     }
   ]

@@ -2,8 +2,8 @@
 
 > Generado desde [`catalogo.json`](catalogo.json) con `php interruptores/bin/generar.php`. **No lo edites a mano**: cambia el catálogo y vuelve a generar.
 
-- **62 funciones** (41 de genealogía y 21 de POS).
-- **315 opciones** (sub-interruptores), y **377 interruptores** en total.
+- **65 funciones** (43 de genealogía y 22 de POS).
+- **315 opciones** (sub-interruptores), y **380 interruptores** en total.
 - **0 funciones supuestas**, marcadas con *(supuesto)*: no vienen de la lista de la persona, las propuse a partir de sus respuestas. Hay que confirmarlas o quitarlas.
 
 Cada función tiene su interruptor. Si tiene opciones, cada una tiene el suyo: una opción está encendida solo si su función también lo está. «Mínimo de opciones» dice cuántas tienen que quedar encendidas mientras la función esté encendida.
@@ -71,6 +71,8 @@ Cada función tiene su interruptor. Si tiene opciones, cada una tiene el suyo: u
 | `gen.pasarela` | Pasarela de pagos | 1 | producto | `fuera_del_repo` | encendida | — |
 | `gen.busqueda-fuentes` | Tipos de fuente de las búsquedas externas | 5 | interno | `fuera_del_repo` | encendida | `gen.privacidad` |
 | `gen.busqueda-paises` | Países de las búsquedas externas | 101 | interno | `fuera_del_repo` | encendida | `gen.privacidad` |
+| `gen.newsletter` | Boletín (newsletter) de genealogía | — | producto | `repo` | apagada | — |
+| `gen.exclusiones` | Registro de exclusiones | — | producto | `repo` | encendida | `gen.privacidad` |
 
 ### `gen.vistas` · Modos de visualización del árbol
 
@@ -657,6 +659,22 @@ País de origen de la fuente consultada. Las 101 opciones son los 100 países de
 | `gen.busqueda-paises:ao` | Angola | encendida |
 | `gen.busqueda-paises:ec` | Ecuador | encendida |
 
+### `gen.newsletter` · Boletín (newsletter) de genealogía
+
+Boletín que envía el plugin de newsletter a la plataforma de genealogía (ventana de envío por usuario).
+
+Carpetas: `newsletter-plugin/`.
+
+*Nota:* Hoy newsletter-plugin/ solo tiene diseño (v0.1, sin código): apagada hasta que exista.
+
+### `gen.exclusiones` · Registro de exclusiones
+
+Respeta las solicitudes de las personas que no deben ser conectadas en un árbol ni mostradas. No guarda categorías de personas, solo quién pide, el motivo y la prueba.
+
+Carpetas: `personas-especiales/`.
+
+*Nota:* Protege a quien pidió ser excluido: la escena de emergencia la mantiene encendida y no conviene apagarla fuera de una prueba.
+
 ## B) Librería y etiquetado POS
 
 | Id | Función | Opciones | Tipo | Origen | Por defecto | Depende de |
@@ -670,7 +688,7 @@ País de origen de la fuente consultada. Las 101 opciones son los 100 países de
 | `pos.mb-h-propios` | Marcalibros horizontales: marcalibros propios (PHP) | — | producto | `repo` | encendida | `gen.filtro:textos` |
 | `pos.mb-h-app` | Aplicación web de marcalibros (sin cuentas) | — | producto | `repo` | encendida | `pos.mb-h-propios` |
 | `pos.mb-h-paisajes` | Paisajes y vista previa del catálogo horizontal | — | visual | `repo` | encendida | — |
-| `pos.chat-libros` | Chat con un libro | 2 | producto | `repo` | apagada | — |
+| `pos.chat-libros` | Chat con un libro | 2 | producto | `repo` | encendida | — |
 | `pos.colores-lista` | Léxico de colores: lista completa | — | datos | `repo` | encendida | — |
 | `pos.colores-css` | Léxico de colores: 148 colores CSS anotados | — | datos | `repo` | encendida | — |
 | `pos.colores-categorias` | Categorías gramaticales de los colores | — | datos | `repo` | encendida | — |
@@ -682,6 +700,7 @@ País de origen de la fuente consultada. Las 101 opciones son los 100 países de
 | `pos.iconos-biblioteca` | Iconos de biblioteca virtual | — | visual | `repo` | encendida | — |
 | `pos.portadas` | Portadas de libro en SVG | 4 | visual | `repo` | encendida | — |
 | `pos.pasarela` | Pasarela de pagos del POS | 1 | producto | `fuera_del_repo` | encendida | — |
+| `pos.newsletter` | Boletín (newsletter) de POS | — | producto | `repo` | apagada | — |
 
 ### `pos.mb-v-movimientos` · Marcalibros verticales: movimientos literarios
 
@@ -800,7 +819,7 @@ Chat con un libro, en PHP y en Java. Sus opciones son sinónimos y un modo opcio
 
 Carpetas: `chat-con-libros/`.
 
-*Nota:* Apagado por defecto: la persona decide cuándo se ofrece.
+*Nota:* Encendido por defecto (decisión de la persona). Sus opciones, sinónimos y modo con IA, siguen apagadas.
 
 | Opción (ref) | Nombre | Por defecto |
 |---|---|---|
@@ -906,6 +925,14 @@ Al apagar: `no_disponible` (se muestra como no disponible en vez de ocultarse).
 | Opción (ref) | Nombre | Por defecto |
 |---|---|---|
 | `pos.pasarela:stripe` | Stripe | encendida |
+
+### `pos.newsletter` · Boletín (newsletter) de POS
+
+Boletín que envía el plugin de newsletter a Plataforma POS (fecha fija de envío).
+
+Carpetas: `newsletter-plugin/`.
+
+*Nota:* Hoy newsletter-plugin/ solo tiene diseño (v0.1, sin código): apagada hasta que exista.
 
 ## Fuera del interruptor
 
