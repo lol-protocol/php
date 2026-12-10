@@ -1,6 +1,5 @@
 """Lo que comparten las pruebas del modelo de datos: los ejemplos, el manifest y un libro de Gutendex de prueba."""
 import json
-from pathlib import Path
 
 
 from rutas import RAIZ  # noqa: E402, F401

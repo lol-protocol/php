@@ -1,5 +1,4 @@
 """Lo que comparten las pruebas de la generación en paralelo: un catálogo temporal y piezas de caché de ejemplo."""
-from pathlib import Path
 
 import pytest
 from construccion import ajustes

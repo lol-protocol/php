@@ -1,7 +1,5 @@
 """Lo que comparten las pruebas del editor: el manifest, fotos de ejemplo y recetas."""
 import io
-import json
-from pathlib import Path
 
 from PIL import Image
 

@@ -1,5 +1,4 @@
 """Las frases de las piezas: dominio público, reparto, autoría y firma."""
-import json
 
 from construccion.frases import cargar_frases, elegir_frase
 

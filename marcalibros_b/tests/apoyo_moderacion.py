@@ -1,7 +1,5 @@
 """Lo que comparten las pruebas de moderación: diseños de ejemplo, imágenes y el almacén de prueba."""
 import io
-import json
-from pathlib import Path
 
 from PIL import Image
 
