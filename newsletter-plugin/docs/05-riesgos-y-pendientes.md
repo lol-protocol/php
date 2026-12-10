@@ -54,6 +54,10 @@ Registradas también en docs/00-inconsistencias.md.
 48. **Varios titulares por árbol** (10-dic-2026): todos reciben el aviso; `EventoSensible` pasa de `titular_id` a `titulares: [user_id]`.
 49. **Tabla de destinatarios** (10-dic-2026): `sensitive_event_destinatario(evento_id, user_id, rol, estado, intentos, notificado_at)` reemplaza las columnas `estado_*` e `intentos_*` y `sensitive_event_familiar` (propuesta). Sustituye la decisión 23.
 50. **«Avisar a mi familia» con varios titulares** (10-dic-2026): cada titular lo activa y excluye por su cuenta; `familiares` lleva el `titular_id` de cada candidato.
+51. **Freno contra ráfagas** (10-dic-2026): un aviso por campo y ficha cada 10 minutos y destinatario; las demás ediciones se registran y quedan `omitido`. Es el único freno del carril. Los 10 minutos son un valor inicial.
+52. **Límite de enlaces nuevos** (10-dic-2026): máximo 3 solicitudes por correo al día, con la misma respuesta y sin guardar el correo en claro.
+53. **Canal de la alerta** (10-dic-2026): correo a una dirección de la plataforma que define cada integración.
+54. **Respaldo del PostgreSQL** (10-dic-2026): lo cubre el respaldo del VPS del host (pendiente 9).
 
 ## Decisiones pendientes
 
@@ -67,6 +71,7 @@ Necesarias antes de implementar.
 6. **Encargado del correo** (25-nov-2026): falta el nombre del proveedor y el país de sus servidores (docs/06, sección 3, punto 5).
 7. **País del VPS del host** (26-nov-2026): el cron y el PostgreSQL del plugin corren allí; falta saber en qué país está (docs/06, sección 3, punto 5).
 8. **Idioma del boletín y de los avisos** (10-dic-2026): se decide al implementar. No bloquea los documentos.
+9. **Respaldo del VPS del host** (10-dic-2026): confirmar frecuencia, cifrado y conservación de las copias, y que cubran el PostgreSQL del plugin (docs/06, sección 3, punto 9).
 
 ## Riesgos
 
@@ -88,6 +93,7 @@ Marcados como **[SUPUESTO]** en los documentos:
 - Plazos de conservación decididos (decisión 15), sin cotejar con el texto oficial.
 - Umbral de colección del perfil coleccionista: M = 40 como valor inicial (decisión 32).
 - Reintentos de correo y de avisos sensibles: máximo 3.
+- Freno de 10 minutos contra ráfagas de avisos (decisión 51), valor inicial.
 - Envío POS el día 15 a las 09:00 hora de Santiago, sin fecha firme para el primer envío.
 - Casos típicos de los diagramas Gantt (docs/gantt/), ilustrativos.
 - Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas. También lo son la tabla `tokens_enlace` y su plazo (docs/02, docs/01 §10), y `familiares`, `sensitive_event_destinatario`, `familiares_aceptados` y `avisar_familia` (decisiones 37 y 41).

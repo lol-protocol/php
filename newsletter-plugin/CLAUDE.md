@@ -17,7 +17,7 @@ Hay decisiones pendientes (ver docs/05-riesgos-y-pendientes.md, sección "Decisi
 
 ## Reglas no negociables
 - No hay vía urgente en el newsletter.
-- Carril de notificaciones: llamada directa, tiempo real, sin cola ni agrupación. Solo Conce.
+- Carril de notificaciones: llamada directa, tiempo real, sin cola ni agrupación. Solo Conce. Único freno: un aviso por campo y ficha cada 10 minutos (los demás cambios se registran).
 - Clasificación de cambios sensibles: la entrega el host con el evento. El plugin no llama a `defamatory-content-review/` ni ve el valor del dato, y el revisor solo lee y no decide política.
 - Fail-closed ante datos sensibles.
 - Los logs no contienen valores de datos personales.
@@ -35,6 +35,7 @@ No implementar hasta que Conce valide el contrato y la lista sensible, y se cote
 - Validación de la lista de campos sensibles, con el contrato (la valida Conce; docs/05, pendiente 3).
 - Ley 21.719 aplicada al newsletter: cotejar docs/06 con el texto oficial (docs/05, pendiente 4).
 - Encargado del correo: faltan el nombre del proveedor y el país de sus servidores (docs/06, sección 3, punto 5).
+- Respaldo del VPS del host: confirmar qué hace y que cubra el PostgreSQL del plugin (docs/05, pendiente 9).
 - País del VPS del host, donde corren el cron y el PostgreSQL del plugin (docs/05, pendiente 7).
 
 Decididos (ver docs/05):
@@ -46,6 +47,7 @@ Decididos (ver docs/05):
 - 9-dic-2026: el caso del abuelo entra al alcance (aviso neutro a familiares con cuenta, opt-in del titular, apagable por cada familiar), PHP 8.3, el resumen para Conce se versiona como docs/07 y el requisito para empezar a implementar.
 - 9-dic-2026 (segunda ronda): el familiar acepta una vez antes de recibir avisos, un solo aviso por persona y evento, avisos independientes del boletín y todos los familiares con cuenta por defecto, con exclusiones del titular.
 - 10-dic-2026: varios titulares por árbol, tabla `sensitive_event_destinatario`, familia activada por cada titular, invitación que no caduca, alerta al administrador por un aviso en `error`; el idioma queda para la implementación.
+- 10-dic-2026 (segunda ronda): freno de 10 minutos contra ráfagas de avisos, máximo 3 enlaces nuevos por correo al día, alerta por correo y respaldo a cargo del VPS del host.
 - 3-dic-2026: identificadores de `campo`, plazo de `preferencias_aviso` (mientras exista la cuenta), página para pedir un enlace nuevo cuando caduca y token aleatorio con hash (`tokens_enlace`, propuesta).
 
 ## Stack
