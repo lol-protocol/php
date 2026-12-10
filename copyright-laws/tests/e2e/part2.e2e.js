@@ -1,10 +1,9 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
 import { focused, newPage, shownCount } from "./browser.js";
-import { app, skip, rows, N, J, PTYPES, count, url } from "./env.js";
+import { app, skip, rows, N, J, PTYPES, url } from "./env.js";
 
 after(() => app.close());
 
