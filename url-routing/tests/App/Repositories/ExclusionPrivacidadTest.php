@@ -120,11 +120,11 @@ class ExclusionPrivacidadTest extends TestCase
     }
 
     #[DataProvider('drivers')]
-    public function testUnaPersonaQueNoExisteYUnaExcluidaNoSeDistinguenPorSuFicha(string $driver): void
+    public function testLaFichaDeUnaExcluidaExisteComoLaDeCualquierOcultaYLaDeUnaInexistenteNo(string $driver): void
     {
-        // La ficha de una excluida dice «Persona privada» y la de una que no existe es null: lo que impide que se
-        // distingan es que el controlador responde igual a las dos (ver INTEGRACION.md); aquí queda dicho lo que la
-        // consulta entrega, para que ese cambio no pase desapercibido.
+        // Es el diseño del sitio para toda persona oculta (viva, privada, retirada): la página existe, para que un
+        // enlace desde un árbol no se rompa, y solo trae el disfraz. Una excluida no se distingue de las demás
+        // ocultas (lo prueba ExclusionEnTodasLasConsultasTest); sí se distingue de un id que no existe, que da 404.
         $db = $this->catalogo($driver);
         $this->excluir($db, self::PADRE);
         $repo = new PersonaRepository($db, Privacidad::publica(self::hoy()));
