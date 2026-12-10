@@ -149,7 +149,8 @@ Los cambios se hacen con un bloqueo exclusivo sobre el estado: dos personas que 
    - `repo`: su código está en una carpeta de este repositorio; las pruebas comprueban que la carpeta exista.
    - `fuera_del_repo`: vive en la aplicación principal, que no está aquí.
    - `pr_abierto`: su carpeta todavía está en un PR sin fusionar (hoy ninguna función lo usa).
-3. Corre `php bin/generar.php` y `php pruebas/ejecutar.php`.
+3. `supuesto` (opcional, `false` por omisión): `true` marca una función que no viene de la lista de la persona sino de una propuesta; `FUNCIONES.md` la señala con *(supuesto)*. **Hoy ninguna función lo usa** (la persona dio por buenas todas las supuestas), pero el campo y su marca siguen funcionando: no se borran.
+4. Corre `php bin/generar.php` y `php pruebas/ejecutar.php`.
 
 Las pruebas rechazan un catálogo con ids repetidos, con `:` en un id, con una dependencia a algo que no existe o a sí mismo, con un mínimo mayor que el número de opciones, o con una plataforma que no existe.
 
