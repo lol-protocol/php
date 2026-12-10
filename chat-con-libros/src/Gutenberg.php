@@ -25,6 +25,9 @@ final class Gutenberg
     /** Cuántas líneas, como mucho, puede tener el título de un capítulo que sigue a su encabezado. */
     private const LINEAS_DE_TITULO = 4;
 
+    /** Un encabezado con caracteres chinos de más caracteres que esto ya trae su título («第一百二十回» es solo la etiqueta). */
+    private const LARGO_ENCABEZADO_HAN = 8;
+
     /**
      * @return array{texto:string, capitulos:int, avisos:list<string>}
      */
@@ -101,6 +104,8 @@ final class Gutenberg
      */
     private static function capitulos(array $lineas): array
     {
+        // Las líneas de solo guiones o signos de igual (el separador de algunas ediciones) no son texto.
+        $lineas = array_values(array_filter($lineas, static fn (string $l): bool => preg_match('/^\s*[-=_*]{5,}\s*$/', $l) !== 1));
         $capitulos = [['titulo' => '', 'parrafos' => []]];
         $parrafo = [];
         $cerrar = static function () use (&$parrafo, &$capitulos): void {
@@ -118,11 +123,16 @@ final class Gutenberg
             }
             $anteriorVacia = $i === 0 || trim($lineas[$i - 1]) === '';
             $esNumero = $anteriorVacia && preg_match('/^(?:[IVXLCDM]+|\d{1,3})\.?$/', $l) === 1;
-            if ($parrafo === [] && ($esNumero || Libro::esEncabezadoDeCapitulo($l))) {
+            // En chino, «第三回» puede venir pegado a la línea de arriba, sin línea en blanco.
+            $etiquetaHan = preg_match('/\p{Han}/u', $l) === 1 && mb_strlen($l) <= self::LARGO_ENCABEZADO_HAN && Libro::esEncabezadoDeCapitulo($l);
+            if (($parrafo === [] || $etiquetaHan) && ($esNumero || Libro::esEncabezadoDeCapitulo($l))) {
                 $cerrar();
                 // El título sigue en las líneas de abajo, hasta la primera en blanco.
+                // En chino y japonés el título suele venir en la misma línea («第一回　甄士隱…»), y lo que
+                // sigue es ya el texto: solo se pegan líneas si el encabezado es solo la etiqueta («第一回»).
                 $titulo = $l;
-                for ($k = 0; $k < self::LINEAS_DE_TITULO && $i + 1 < $n && trim($lineas[$i + 1]) !== ''; $k++) {
+                $yaTieneTitulo = preg_match('/\p{Han}/u', $l) === 1 && mb_strlen($l) > self::LARGO_ENCABEZADO_HAN;
+                for ($k = 0; !$yaTieneTitulo && $k < self::LINEAS_DE_TITULO && $i + 1 < $n && trim($lineas[$i + 1]) !== ''; $k++) {
                     $titulo .= ' ' . trim($lineas[++$i]);
                 }
                 $capitulos[] = ['titulo' => $titulo, 'parrafos' => []];
