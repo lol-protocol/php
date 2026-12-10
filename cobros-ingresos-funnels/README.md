@@ -227,13 +227,28 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 
 | Variable | Obligatoria | Para qué |
 |---|---|---|
-| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | sí | La conexión a Postgres. Si falta alguna, la app no arranca y el log de errores nombra todas las que faltan. |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | sí | La conexión a Postgres. Si falta alguna, la app no arranca y el log de errores nombra todas las que faltan. Pueden salir de `DATABASE_URL` (abajo). |
+| `DATABASE_URL` | no | `postgresql://usuario:clave@host:puerto/base`: la forma en que `vps-setup/` entrega la base. Rellena `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` que no estén definidas aparte. La clave puede ir con `%40`, `%3A`… (se decodifica). |
+| `APP_ENV_FILE` | no | La ruta de un archivo `.env` (ver «El archivo `.env`»). Si no se define, se busca `.env` en la carpeta del proyecto y en la de arriba. |
 | `DB_HOST`, `DB_PORT` | no (`127.0.0.1`, `5432`) | |
 | `DB_PERSISTENT` | no (`1` en la web) | Si la conexión a Postgres se reutiliza entre peticiones (ahorra entre 10 y 20 ms por petición; en CLI nunca es persistente). Poné `0` detrás de un pooler como PgBouncer, o si hay más procesos de PHP-FPM que `max_connections` en Postgres: cada proceso guarda su conexión abierta, así que `pm.max_children` no debería superarlo. |
 | `APP_TIMEZONE` | no (`UTC`) | La zona horaria del negocio, en formato IANA (ej. `America/Argentina/Buenos_Aires`). Define qué día es "hoy" para vencimientos, rangos de fechas y notas de crédito, y se aplica a PHP y a Postgres por igual. |
 | `TASAS_URL` | no (`https://open.er-api.com/v6/latest/USD`) | Solo para `bin/actualizar_tasas.php`: de dónde baja las tasas de cambio (tiene que ser https). Ver «Tasas de cambio». |
 | `TASAS_FUENTE` | no (el host de `TASAS_URL`) | Solo para ese comando: cómo se llama la fuente en las pantallas y en la auditoría. |
-| `APP_ENV` | no | Solo `dev`, en desarrollo. En producción no se define. |
+| `APP_ENV` | no | Solo `dev`, en desarrollo. En producción no se define. **Nunca se lee del `.env`.** |
+
+**El archivo `.env`.** Si no hay variables de entorno (por ejemplo, porque el servidor las entrega en un archivo como hace `vps-setup/06_A`, con
+`DATABASE_URL`), la app lee un `.env` de la carpeta del proyecto o, si el proyecto vive en una subcarpeta del repositorio, de la de arriba (o el que diga
+`APP_ENV_FILE`). Reglas, pensadas para que el archivo no pueda hacer daño:
+
+- **Lo que está definido de verdad en el entorno siempre gana** al archivo, y una `DB_*` suelta gana a la `DATABASE_URL`.
+- **Solo se leen estos nombres**: `DATABASE_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`,
+  `TASAS_FUENTE` y `RESPALDOS_CARPETA`. Un `APP_ENV=dev` escrito en el archivo se ignora: no puede convertir producción en desarrollo.
+- Formato mínimo: `NOMBRE=valor` por línea, `#` para comentarios, comillas opcionales; sin interpolación ni ejecución de nada.
+- Una `DATABASE_URL` mal armada da un error que **no repite el valor** (lleva la clave). Un `.env` que existe pero no se puede leer (un permiso) también
+  da un error que dice cuál es, en vez de caer en «faltan variables».
+- El archivo debe ser **modo 600** y del usuario con el que corre PHP. Los comandos de `bin/` y los crons tienen que correr con **ese mismo usuario**
+  para poder leerlo.
 
 ### Tasas de cambio
 

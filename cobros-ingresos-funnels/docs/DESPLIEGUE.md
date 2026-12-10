@@ -16,6 +16,27 @@ y **qué hacer si no**. El detalle de cada pieza está en el [README](../README.
 - PostgreSQL, y el cliente (`pg_dump` y `pg_restore`, de una versión igual o mayor que la del servidor) en la misma máquina que corre los crons.
 - Una dirección (`https://...`) y un certificado TLS.
 
+## Si el servidor se arma con `vps-setup/`
+
+El repositorio trae scripts para armar un VPS ([`vps-setup/`](../../vps-setup/README.md)). Con ellos, los pasos 2 y 3 de abajo **los hace el script**, y hay
+dos diferencias que importan. **Esta ruta no la probé en un servidor real**: cada punto sale de leer los scripts.
+
+1. **Orden:** `01-system-update.sh`, `02_B-install-php.sh`, `02_D-install-postgresql.sh`, `02_E-install-nginx.sh`, `02_F-install-certbot.sh`, y el vhost y el certificado
+   (`03`, `04`). Después `06_A-setup-php-app.sh <app> <dominio> --docroot <carpeta>/public`, con la carpeta del proyecto dentro del repositorio
+   (`vps-setup` acepta un docroot anidado). `06_A` crea el usuario de la app, su pool de PHP-FPM, la base `app_<app>` con clave aleatoria y la guarda como
+   `DATABASE_URL` en `/var/www/<app>/.env` (modo 600).
+2. **La base llega por `DATABASE_URL`, no por `DB_*`**: cobros la lee de ese `.env` (en la carpeta del proyecto o en la de arriba), así que **no hace falta**
+   tocar el pool de PHP-FPM ni crear el rol a mano (paso 2) ni definir variables (paso 3). Sí hay que poner `APP_TIMEZONE`, que no la da el script:
+   agregarla al mismo `.env` (`APP_TIMEZONE=America/Argentina/Buenos_Aires`).
+3. **`10_C-deploy-app.sh` instala dependencias solo en la raíz del repositorio**, no en la subcarpeta de cobros: hay que correr `composer install --no-dev
+   --optimize-autoloader` **dentro de la carpeta del proyecto, como el usuario de la app** (`sudo -u <usuario> …`), porque es quien lee el `.env`.
+4. **Los comandos de `bin/` y los crons corren como el usuario de la app**, no como root ni `www-data`: el `.env` es modo 600 y solo ese usuario lo lee
+   (`sudo -u <usuario> crontab -e`). Las migraciones (paso 4) también: `sudo -u <usuario> php bin/migrar.php`.
+5. **Contraseña de nginx:** `07_A` ya trae una regla de fail2ban para las páginas con usuario y clave (`auth_basic`). Hay que agregar `auth_basic` y el
+   `htpasswd` al vhost (paso 5), porque `06_A` no los pone.
+6. **Cabeceras de seguridad:** `07_B` agrega las suyas en nginx y la app manda las propias (con una CSP más estricta). Comprobar con
+   `curl -sI https://tu-dominio.com/` que no salgan duplicadas o contradictorias.
+
 ## Los pasos
 
 ### 1. El código y las dependencias

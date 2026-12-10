@@ -97,7 +97,7 @@ sequenceDiagram
   P->>S: evaluar
   alt campo sensible, o clasificación ausente o incompleta
     S-->>P: notificar
-    P->>P: consultar las preferencias de cada destinatario, familiares incluidos
+    P->>P: consultar las preferencias de cada destinatario y la aceptación de los familiares
     alt algún destinatario no apagó los avisos
       P->>A: emitir evento, con null en quien apagó los avisos
       A->>N: llamada directa
@@ -116,7 +116,7 @@ sequenceDiagram
 
 ## 5. Atributos no funcionales
 
-- **Observabilidad:** métricas de envíos, omitidos por falta de contenido, errores, notificaciones pendientes y avisos omitidos por preferencia.
+- **Observabilidad:** métricas de envíos, omitidos por falta de contenido, errores, notificaciones pendientes y avisos omitidos por preferencia. Un aviso sensible en `error` genera una alerta a quien administra la plataforma (decidido el 10-dic-2026).
 - **Privacidad:** los logs no contienen valores de datos personales.
 - **Resiliencia:** reintentos acotados, idempotencia y fail-closed.
 - **Dependencias externas:** correo del host (que envía por el proveedor externo), carril de notificaciones (firmas propuestas en docs/02, por validar con Conce) y datos del host, que entrega también la clasificación de los cambios sensibles.

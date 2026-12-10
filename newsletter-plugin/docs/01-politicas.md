@@ -61,7 +61,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 
 - Alta por opt-in explícito con doble confirmación por correo (decidido el 18-nov-2026).
 - Baja en un clic desde cualquier correo, con efecto inmediato. Los enlaces de baja y de Preferencias llevan un token que no se adivina y caduca a los 30 días (decidido el 2-dic-2026). Un enlace caducado no da de baja: lleva a una página donde se pide uno nuevo con el correo, y la respuesta es la misma exista o no el correo (decidido el 3-dic-2026). El token es aleatorio (32 bytes) y la base guarda solo su hash y la fecha de caducidad; se puede revocar un enlace (decidido el 3-dic-2026). Se eliminan los ítems pendientes de ese usuario en esa plataforma.
-- Sin suscripción activa no hay newsletter, aunque existan novedades.
+- Sin suscripción activa no hay newsletter, aunque existan novedades. Los avisos sensibles del carril de notificaciones son independientes de esta suscripción (§5).
 - La desuscripción es siempre por plataforma. No hay conflicto, porque no hay integración simultánea.
 
 ---
@@ -72,8 +72,9 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
   **[SUPUESTO]** Lista de campos: nombre legal, fechas de nacimiento y defunción, filiación, adopción, notas biográficas, cualquier campo marcado como sensible, y las categorías salud, origen étnico o racial, creencias o religión, vida sexual u orientación, y opiniones políticas (ampliada el 18-nov-2026, y con opiniones políticas el 20-nov-2026, a partir de PRIVACIDAD-Y-HONRA.md). Falta validarla: la valida Conce junto con el contrato del carril (21-nov-2026).
 - **Campo:** el evento trae el identificador del campo que cambió, sin su valor, y el plugin lo compara con esta lista (decidido el 2-dic-2026; docs/02, §2). Identificadores: `nombre_legal`, `fecha_nacimiento`, `fecha_defuncion`, `filiacion`, `adopcion`, `notas_biograficas` y `marcado_sensible` (cualquier otro campo que el host marque), decididos el 3-dic-2026.
 - **Clasificación:** el host revisa el texto del cambio con `defamatory-content-review/` y pasa el resultado con el evento (decidido el 20-nov-2026). El plugin no llama al revisor, no ve el valor del dato y decide si notifica.
-- **Destinatarios:** titular del árbol y persona afectada si tiene cuenta (decidido el 18-nov-2026). El titular y la persona afectada con cuenta pueden apagar los avisos que reciben, cada uno desde sus Preferencias (decidido el 25-nov-2026).
-- **Aviso a familiares:** si el titular lo activa, los familiares con cuenta en su árbol reciben el mismo aviso neutro; pueden apagarlo desde sus Preferencias, como el titular y la persona afectada (decidido el 9-dic-2026). Es automático desde que el titular lo activa (opt-in previo, guardado en `preferencias_aviso.avisar_familia`, **[PROPUESTA]**). El host resuelve quiénes son esos familiares; el plugin no escribe a quien no tiene cuenta.
+- **Destinatarios:** los titulares del árbol (puede haber varios, decidido el 10-dic-2026) y la persona afectada si tiene cuenta (decidido el 18-nov-2026). Los titulares y la persona afectada con cuenta pueden apagar los avisos que reciben, cada uno desde sus Preferencias (decidido el 25-nov-2026).
+- **Aviso a familiares:** si el titular lo activa, los familiares con cuenta en su árbol pueden recibir el mismo aviso neutro (decidido el 9-dic-2026). Cada familiar debe aceptar una vez, tras una invitación, antes de recibir avisos; sin aceptación no recibe ninguno. Base: el consentimiento del familiar. Puede apagarlos o retirar su aceptación desde sus Preferencias, como el titular y la persona afectada. Por defecto se avisa a todos los familiares con cuenta, y el titular puede excluir a personas concretas (decidido el 9-dic-2026). Con varios titulares, cada uno activa y excluye por su cuenta, y el familiar acepta la invitación de cada titular por separado (decidido el 10-dic-2026). La invitación no caduca. Quien ya es titular o persona afectada del mismo evento recibe un solo aviso, el de ese rol. El host resuelve quiénes son los familiares candidatos; el plugin no escribe a quien no tiene cuenta ni a quien no aceptó. La activación se guarda en `preferencias_aviso.avisar_familia` y la aceptación en `familiares_aceptados` (ambos **[PROPUESTA]**, docs/02, §3). La invitación sale por el mismo adaptador de notificaciones **[PROPUESTA]**.
+- **Independencia del boletín:** los avisos sensibles no dependen de estar suscrito al boletín. La baja del boletín no los apaga; solo lo hace el apagado desde Preferencias (decidido el 9-dic-2026).
 - **Base:** interés legítimo, con una ponderación documentada (decidido el 25-nov-2026). Falta confirmar con el texto oficial que la ley acepte esta base (docs/06).
 - **Fail-closed:** si la clasificación no llega o viene incompleta, el evento se trata como sensible.
 - **Tiempo real:** no pasa por cola, ventana, umbral ni agrupación.
@@ -111,7 +112,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 
 - **Correo falla:** reintento en el siguiente ciclo, máximo 3 intentos. **[SUPUESTO]**
 - **Proveedor de contenido falla:** no encola ni envía, y registra el error.
-- **Notificación falla:** el estado del destinatario que falló queda `pendiente` en `sensitive_event` y se reintenta en el cron, máximo 3 intentos; al tercer fallo queda `error` (decidido el 2-dic-2026).
+- **Notificación falla:** el estado del destinatario que falló queda `pendiente` en `sensitive_event_destinatario` y se reintenta en el cron, máximo 3 intentos; al tercer fallo queda `error` y se alerta a quien administra la plataforma (decidido el 2-dic y el 10-dic-2026).
 - **Clasificación ausente o incompleta:** fail-closed según la sección 5.
 
 ---
@@ -127,5 +128,6 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 | `sensitive_event` | Mientras exista la ficha; se borra con ella |
 | `subscriptions` | 6 meses desde la baja |
 | `preferencias_aviso` | Mientras exista la cuenta (decidido el 3-dic-2026) |
-| `sensitive_event_familiar` | **[PROPUESTA]** Mientras exista la ficha, igual que `sensitive_event` |
+| `familiares_aceptados` | **[PROPUESTA]** Mientras exista la cuenta del titular, o hasta que el familiar retire su aceptación |
+| `sensitive_event_destinatario` | **[PROPUESTA]** Mientras exista la ficha, igual que `sensitive_event` |
 | `tokens_enlace` | **[PROPUESTA]** Hasta que caduque (30 días) |

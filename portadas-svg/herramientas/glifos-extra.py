@@ -6,7 +6,7 @@ en chino, japonés, hebreo u otro alfabeto no hay fuente. En vez de meter fuente
 script toma una fuente que ya tengas (por ejemplo Noto Sans CJK, con licencia libre) y guarda solo los contornos de
 las letras que tus libros usan. El generador los usa con `--trazos` y con ellos mide el texto:
 
-    pip install fonttools brotli
+    pip install -r herramientas/requirements.txt
     python3 herramientas/glifos-extra.py NotoSansTC-Regular.otf mis-glifos.json --texto "道德經"
     python3 herramientas/glifos-extra.py NotoSansTC-Regular.otf mis-glifos.json --lista libros.csv
     php bin/generar.php --lista=libros.csv --trazos --extra=carpeta/con/mis-glifos
@@ -22,7 +22,7 @@ izquierda (hebreo, árabe). Para esos, con `--formas`, en lugar de guardar letra
 compuesta** por HarfBuzz (el motor que usan los navegadores): sus letras en su sitio y con la forma que les toca.
 El generador pone esas palabras tal cual (y las líneas escritas solo con palabras de derecha a izquierda las invierte):
 
-    pip install fonttools brotli uharfbuzz
+    pip install -r herramientas/requirements.txt
     python3 herramientas/glifos-extra.py NotoSansArabic-Regular.otf fuentes/extra/arabe.formas.json --formas --lista libros.csv
 
 El archivo se llama `*.formas.json`. Una palabra que no esté en él no se dibuja, así que hay que volver a correr el

@@ -1705,6 +1705,38 @@
       ]
     },
     {
+      "id": "gen.newsletter",
+      "plataforma": "genealogia",
+      "nombre": "Boletín (newsletter) de genealogía",
+      "tipo": "producto",
+      "origen": "repo",
+      "carpetas": [
+        "newsletter-plugin"
+      ],
+      "descripcion": "Boletín que envía el plugin de newsletter a la plataforma de genealogía (ventana de envío por usuario).",
+      "depende_de": [],
+      "por_defecto": false,
+      "supuesto": false,
+      "nota": "Hoy newsletter-plugin/ solo tiene diseño (v0.1, sin código): apagada hasta que exista."
+    },
+    {
+      "id": "gen.exclusiones",
+      "plataforma": "genealogia",
+      "nombre": "Registro de exclusiones",
+      "tipo": "producto",
+      "origen": "repo",
+      "carpetas": [
+        "personas-especiales"
+      ],
+      "descripcion": "Respeta las solicitudes de las personas que no deben ser conectadas en un árbol ni mostradas. No guarda categorías de personas, solo quién pide, el motivo y la prueba.",
+      "depende_de": [
+        "gen.privacidad"
+      ],
+      "por_defecto": true,
+      "supuesto": false,
+      "nota": "Protege a quien pidió ser excluido: la escena de emergencia la mantiene encendida y no conviene apagarla fuera de una prueba."
+    },
+    {
       "id": "pos.mb-v-movimientos",
       "plataforma": "pos",
       "nombre": "Marcalibros verticales: movimientos literarios",
@@ -2039,7 +2071,7 @@
       ],
       "descripcion": "Chat con un libro, en PHP y en Java. Sus opciones son sinónimos y un modo opcional con IA.",
       "depende_de": [],
-      "por_defecto": false,
+      "por_defecto": true,
       "min_opciones": 0,
       "opciones": [
         {
@@ -2054,7 +2086,7 @@
         }
       ],
       "supuesto": false,
-      "nota": "Apagado por defecto: la persona decide cuándo se ofrece."
+      "nota": "Encendido por defecto (decisión de la persona). Sus opciones, sinónimos y modo con IA, siguen apagadas."
     },
     {
       "id": "pos.colores-lista",
@@ -2303,6 +2335,21 @@
       ],
       "al_apagar": "no_disponible",
       "nota": "Se supone la misma pasarela que en genealogía; confirmar."
+    },
+    {
+      "id": "pos.newsletter",
+      "plataforma": "pos",
+      "nombre": "Boletín (newsletter) de POS",
+      "tipo": "producto",
+      "origen": "repo",
+      "carpetas": [
+        "newsletter-plugin"
+      ],
+      "descripcion": "Boletín que envía el plugin de newsletter a Plataforma POS (fecha fija de envío).",
+      "depende_de": [],
+      "por_defecto": false,
+      "supuesto": false,
+      "nota": "Hoy newsletter-plugin/ solo tiene diseño (v0.1, sin código): apagada hasta que exista."
     }
   ],
   "fuera_del_interruptor": [

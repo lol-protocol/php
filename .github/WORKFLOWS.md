@@ -24,7 +24,7 @@ se regenera con `python3 .github/scripts/listar-workflows.py`, y `estructura.yml
 | [`pruebas-defamatory-content-review.yml`](workflows/pruebas-defamatory-content-review.yml) | Pruebas defamatory-content-review | `push`, `pull_request`, `workflow_dispatch` | `phpunit`, `chat-front-guard` |
 | [`pruebas-document-formats.yml`](workflows/pruebas-document-formats.yml) | Pruebas document-formats | `push`, `pull_request`, `workflow_dispatch` | `document-formats`, `document-formats-database`, `document-formats-navegador` |
 | [`pruebas-efemerides.yml`](workflows/pruebas-efemerides.yml) | Pruebas efemerides | `push`, `pull_request`, `workflow_dispatch` | `js`, `navegador`, `php` |
-| [`pruebas-interruptores.yml`](workflows/pruebas-interruptores.yml) | Pruebas interruptores | `push`, `pull_request`, `workflow_dispatch` | `pruebas` |
+| [`pruebas-interruptores.yml`](workflows/pruebas-interruptores.yml) | Pruebas interruptores | `push`, `pull_request`, `workflow_dispatch` | `pruebas`, `phpstan` |
 | [`pruebas-listado-colores.yml`](workflows/pruebas-listado-colores.yml) | Pruebas Listado-colores | `push`, `pull_request`, `workflow_dispatch` | `listado-colores`, `listado-colores-matriz` |
 | [`pruebas-listado-paises.yml`](workflows/pruebas-listado-paises.yml) | Pruebas Listado-paises | `push`, `pull_request`, `schedule`, `workflow_dispatch` | `listado-paises`, `navegador`, `postgresql`, `reproducir` |
 | [`pruebas-marcalibros.yml`](workflows/pruebas-marcalibros.yml) | Pruebas marcalibros | `push`, `pull_request`, `workflow_dispatch` | `php`, `catalogo`, `navegador` |

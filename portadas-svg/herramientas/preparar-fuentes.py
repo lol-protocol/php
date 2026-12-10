@@ -10,7 +10,7 @@ Es una herramienta de desarrollo. El generador en PHP no la necesita para correr
 
 Hay que volver a correrla solo si cambian las fuentes o los pesos que usan las plantillas.
 
-    pip install fonttools brotli
+    pip install -r herramientas/requirements.txt
     npm pack @fontsource-variable/source-serif-4@5.3.1 @fontsource-variable/inter@5.3.0
     # se extraen los dos .tgz y se pasa la carpeta con sus `files/` juntos, o una que los reúna
     python3 herramientas/preparar-fuentes.py carpeta/con/los/woff2
