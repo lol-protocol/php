@@ -45,6 +45,7 @@ Decididos (ver docs/05):
 - 2-dic-2026: `campo` en el evento, estado `correo_invalido` tras un rebote definitivo, máximo 3 intentos para el aviso sensible y `MailSender` del host como correo, que envía por el proveedor externo, `ventana_id` como fecha de inicio de la ventana (mes en POS), enlaces con token de 30 días, M = 40 y reconfirmación del alta tras un correo inválido.
 - 9-dic-2026: el caso del abuelo entra al alcance (aviso neutro a familiares con cuenta, opt-in del titular, apagable por cada familiar), PHP 8.3, el resumen para Conce se versiona como docs/07 y el requisito para empezar a implementar.
 - 9-dic-2026 (segunda ronda): el familiar acepta una vez antes de recibir avisos, un solo aviso por persona y evento, avisos independientes del boletín y todos los familiares con cuenta por defecto, con exclusiones del titular.
+- 10-dic-2026: varios titulares por árbol, tabla `sensitive_event_destinatario`, familia activada por cada titular, invitación que no caduca, alerta al administrador por un aviso en `error`; el idioma queda para la implementación.
 - 3-dic-2026: identificadores de `campo`, plazo de `preferencias_aviso` (mientras exista la cuenta), página para pedir un enlace nuevo cuando caduca y token aleatorio con hash (`tokens_enlace`, propuesta).
 
 ## Stack
