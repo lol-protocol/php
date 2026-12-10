@@ -99,7 +99,7 @@ py() { run bash "$VPS_DIR/06_B-setup-python-app.sh" "$@"; }
 @test "06_B con APP_DB=0 no crea base ni .env; sin PostgreSQL instalado avisa y sigue" {
     APP_DB=0 py blog blog.ejemplo.com 8001
     [ "$status" -eq 0 ]
-    [ ! -s "$PSQL_IN" ] && [ ! -f "$WWW_DIR/blog/.env" ]
+    [ ! -s "$PSQL_IN" ]; [ ! -f "$WWW_DIR/blog/.env" ]
     rm -f "$STUB_BIN/psql"
     # (si el contenedor tuviera un psql real, este caso no se puede probar)
     command -v psql > /dev/null && skip "hay un psql real en el PATH"
@@ -248,7 +248,7 @@ php_setup() {
     grep -qF 'location ~* ^/(vendor|node_modules)/ {' "$v"
     grep -qF 'location ~* ^/(composer\.(json|lock)|package(-lock)?\.json)$ {' "$v"
     hid=$(grep -n 'well-known' "$v" | head -1 | cut -d: -f1); ven=$(grep -n 'vendor|node_modules' "$v" | cut -d: -f1); php=$(grep -n 'location ~ \\.php\$' "$v" | cut -d: -f1)
-    [ "$hid" -lt "$php" ] && [ "$ven" -lt "$php" ]                 # primera coincidencia gana: tienen que ir antes
+    [ "$hid" -lt "$php" ]; [ "$ven" -lt "$php" ]                 # primera coincidencia gana: tienen que ir antes
     ! grep -q 'include fastcgi_params' "$v" && ! grep -q 'fastcgi_param SCRIPT_FILENAME' "$v"
     grep -q 'include snippets/fastcgi-php.conf;' "$v"
     ! grep -q 'location ~ /\\.ht ' "$v"                            # el viejo bloque solo de .ht
@@ -259,7 +259,7 @@ php_setup() {
     run bash "$VPS_DIR/06_A-setup-php-app.sh" tienda tienda.ejemplo.com --docroot public
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
     grep -q "root $WWW_DIR/tienda/public;" "$NGINX_DIR/sites-available/tienda.ejemplo.com"
-    [ -f "$WWW_DIR/tienda/public/index.php" ] && [ ! -e "$WWW_DIR/tienda/index.php" ]
+    [ -f "$WWW_DIR/tienda/public/index.php" ]; [ ! -e "$WWW_DIR/tienda/index.php" ]
     [[ "$output" == *"Nginx sirve solo $WWW_DIR/tienda/public"* ]]
 }
 
@@ -287,7 +287,7 @@ php_setup() {
     run bash "$VPS_DIR/06_A-setup-php-app.sh" tienda tienda.ejemplo.com --nada;        [ "$status" -eq 2 ]
     run bash "$VPS_DIR/06_A-setup-php-app.sh" tienda tienda.ejemplo.com extra;         [ "$status" -eq 2 ]
     run bash "$VPS_DIR/06_A-setup-php-app.sh" tienda tienda.ejemplo.com --docroot;     [ "$status" -eq 2 ]
-    [ ! -e "$NGINX_DIR/sites-available/tienda.ejemplo.com" ] && [ ! -e "$WWW_DIR/tienda" ]
+    [ ! -e "$NGINX_DIR/sites-available/tienda.ejemplo.com" ]; [ ! -e "$WWW_DIR/tienda" ]
 }
 
 @test "10_A --docroot llega a 06_A solo con --type php; con otro tipo o valor invalido se rechaza" {

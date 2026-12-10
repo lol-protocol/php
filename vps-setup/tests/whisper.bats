@@ -32,7 +32,7 @@ whisper() { run bash "$VPS_DIR/02_I-install-python-whisper.sh"; }
     free_gb 3
     whisper
     [ "$status" -eq 1 ]
-    [[ "$output" == *"quedan 3 GB libres"* ]] && [[ "$output" == *"al menos 8 GB"* ]] && [[ "$output" == *"WHISPER_FORCE=1"* ]]
+    [[ "$output" == *"quedan 3 GB libres"* ]]; [[ "$output" == *"al menos 8 GB"* ]]; [[ "$output" == *"WHISPER_FORCE=1"* ]]
     ! grep -q 'apt-get\|venv\|pip' "$SUDO_LOG"
 }
 

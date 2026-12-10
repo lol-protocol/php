@@ -60,7 +60,7 @@ del() { run bash "$FAKE/10_B-remove-domain.sh" "$@"; }
     add ejemplo.com --type python
     [[ "$output" == *"10_B-remove-domain.sh ejemplo.com --app ejemplo-com"* ]]
     add ejemplo.com
-    [[ "$output" == *"10_B-remove-domain.sh ejemplo.com"* ]] && [[ "$output" != *"--app"* ]]
+    [[ "$output" == *"10_B-remove-domain.sh ejemplo.com"* ]]; [[ "$output" != *"--app"* ]]
 }
 
 @test "10_A --dry-run no ejecuta nada" {
@@ -98,12 +98,12 @@ del() { run bash "$FAKE/10_B-remove-domain.sh" "$@"; }
 @test "10_B archiva vhost, sitio y logs SIN borrar nada, y desactiva el enlace" {
     del ejemplo.com --yes
     [ "$status" -eq 0 ]
-    [ ! -e "$NGINX_DIR/sites-enabled/ejemplo.com" ] && [ ! -L "$NGINX_DIR/sites-enabled/ejemplo.com" ]
+    [ ! -e "$NGINX_DIR/sites-enabled/ejemplo.com" ]; [ ! -L "$NGINX_DIR/sites-enabled/ejemplo.com" ]
     d=$(ls -d "$REMOVED_DIR"/ejemplo.com-*)
     [ "$(cat "$d/sites-available/ejemplo.com")" = conf ]
     [ "$(cat "$d/www/landing-page/ejemplo.com/index.html")" = hola ]
     [ "$(cat "$d/logs/ejemplo.com/access.log")" = log ]
-    [ -d "$WWW_DIR/miapp" ] && [ -L "$NGINX_DIR/sites-enabled/miapp" ]   # la app no se toca sin --app
+    [ -d "$WWW_DIR/miapp" ]; [ -L "$NGINX_DIR/sites-enabled/miapp" ]   # la app no se toca sin --app
     grep -q "nginx -t" "$SUDO_LOG"; grep -q "systemctl reload nginx" "$SUDO_LOG"
     [[ "$output" == *"certbot delete --cert-name ejemplo.com"* ]]
 }
@@ -112,10 +112,10 @@ del() { run bash "$FAKE/10_B-remove-domain.sh" "$@"; }
     del ejemplo.com --app miapp --yes
     [ "$status" -eq 0 ]
     d=$(ls -d "$REMOVED_DIR"/ejemplo.com-*)
-    [ -d "$d/www/miapp" ] && [ "$(cat "$d/systemd/miapp.service")" = unit ]
+    [ -d "$d/www/miapp" ]; [ "$(cat "$d/systemd/miapp.service")" = unit ]
     [ ! -e "$WWW_DIR/miapp" ]
     # el vhost con nombre de app tambien se desactiva y se archiva (si no, el sitio seguiria publicado)
-    [ ! -L "$NGINX_DIR/sites-enabled/miapp" ] && [ "$(cat "$d/sites-available/miapp")" = appconf ]
+    [ ! -L "$NGINX_DIR/sites-enabled/miapp" ]; [ "$(cat "$d/sites-available/miapp")" = appconf ]
     grep -q "systemctl disable --now miapp" "$SUDO_LOG"
 }
 
@@ -142,12 +142,12 @@ del() { run bash "$FAKE/10_B-remove-domain.sh" "$@"; }
     printf 'server { access_log %s/ejemplo.com/access.log; }\n' "$NGINX_LOG_DIR" > "$NGINX_DIR/sites-available/miapp"
     del ejemplo.com --yes
     [ "$status" -eq 1 ]
-    [[ "$output" == *"--app"* ]] && [[ "$output" == *"miapp"* ]]
+    [[ "$output" == *"--app"* ]]; [[ "$output" == *"miapp"* ]]
     [ -L "$NGINX_DIR/sites-enabled/ejemplo.com" ]          # se restauro el enlace
-    [ -f "$NGINX_LOG_DIR/ejemplo.com/access.log" ] && [ ! -d "$REMOVED_DIR" ]
+    [ -f "$NGINX_LOG_DIR/ejemplo.com/access.log" ]; [ ! -d "$REMOVED_DIR" ]
     del ejemplo.com --app miapp --yes                       # con --app si procede
     [ "$status" -eq 0 ]
-    [ ! -L "$NGINX_DIR/sites-enabled/miapp" ] && [ ! -e "$NGINX_LOG_DIR/ejemplo.com" ]
+    [ ! -L "$NGINX_DIR/sites-enabled/miapp" ]; [ ! -e "$NGINX_LOG_DIR/ejemplo.com" ]
 }
 
 @test "10_B sin --app toma la app de la marca del vhost (06_A/06_B) y archiva su carpeta y su servicio" {
@@ -156,7 +156,7 @@ del() { run bash "$FAKE/10_B-remove-domain.sh" "$@"; }
     [ "$status" -eq 0 ]
     [[ "$output" == *"App detectada en el vhost: miapp"* ]]
     d=$(ls -d "$REMOVED_DIR"/ejemplo.com-*)
-    [ -d "$d/www/miapp" ] && [ "$(cat "$d/systemd/miapp.service")" = unit ] && [ ! -e "$WWW_DIR/miapp" ]
+    [ -d "$d/www/miapp" ]; [ "$(cat "$d/systemd/miapp.service")" = unit ]; [ ! -e "$WWW_DIR/miapp" ]
     grep -q "systemctl disable --now miapp" "$SUDO_LOG"
 }
 
@@ -180,7 +180,7 @@ del() { run bash "$FAKE/10_B-remove-domain.sh" "$@"; }
     ln -s "$NGINX_DIR/sites-available/ejemplo.com.ar" "$NGINX_DIR/sites-enabled/ejemplo.com.ar"
     del ejemplo.com --yes
     [ "$status" -eq 0 ]
-    [ -L "$NGINX_DIR/sites-enabled/ejemplo.com.ar" ] && [ -d "$NGINX_LOG_DIR/ejemplo.com.ar" ]
+    [ -L "$NGINX_DIR/sites-enabled/ejemplo.com.ar" ]; [ -d "$NGINX_LOG_DIR/ejemplo.com.ar" ]
 }
 
 @test "10_B sin nada del dominio avisa y sale 0; entradas invalidas -> 2" {
@@ -224,10 +224,10 @@ exec "$@"'
     del ejemplo.com --app miapp --purge-app --yes
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
     d=$(ls -d "$REMOVED_DIR"/ejemplo.com-*)
-    [ "$(cat "$d/db/app_miapp.dump")" = DATOS-DEL-DUMP ] && [ "$(stat -c %a "$d/db/app_miapp.dump")" = 600 ]
+    [ "$(cat "$d/db/app_miapp.dump")" = DATOS-DEL-DUMP ]; [ "$(stat -c %a "$d/db/app_miapp.dump")" = 600 ]
     dump=$(grep -n 'pg_dump -Fc app_miapp' "$SUDO_LOG" | cut -d: -f1)
     drop=$(grep -n 'dropdb app_miapp' "$SUDO_LOG" | cut -d: -f1)
-    [ -n "$dump" ] && [ "$dump" -lt "$drop" ]                       # primero el respaldo
+    [ -n "$dump" ]; [ "$dump" -lt "$drop" ]                       # primero el respaldo
     grep -q 'dropuser app_miapp' "$SUDO_LOG" && grep -q 'userdel app-miapp' "$SUDO_LOG"
     [[ "$output" != *"sudo -u postgres dropdb"* ]]                    # ya no manda a hacerlo a mano
 }
@@ -245,7 +245,7 @@ exec "$@"'
     run bash -c "printf 's\notra\n' | bash '$FAKE/10_B-remove-domain.sh' ejemplo.com --app miapp --purge-app"
     [ "$status" -eq 1 ]
     [[ "$output" == *"No coincide"* ]]
-    [ -L "$NGINX_DIR/sites-enabled/ejemplo.com" ] && [ -d "$WWW_DIR/miapp" ] && [ ! -d "$REMOVED_DIR" ]
+    [ -L "$NGINX_DIR/sites-enabled/ejemplo.com" ]; [ -d "$WWW_DIR/miapp" ]; [ ! -d "$REMOVED_DIR" ]
     ! grep -q 'dropdb' "$SUDO_LOG"
     run bash -c "printf 's\nmiapp\n' | bash '$FAKE/10_B-remove-domain.sh' ejemplo.com --app miapp --purge-app"
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
@@ -257,7 +257,7 @@ exec "$@"'
     del ejemplo.com --app miapp --purge-app --dry-run
     [ "$status" -eq 0 ]
     [[ "$output" == *"BORRAR la base app_miapp"* ]]
-    [ -L "$NGINX_DIR/sites-enabled/ejemplo.com" ] && [ ! -d "$REMOVED_DIR" ]
+    [ -L "$NGINX_DIR/sites-enabled/ejemplo.com" ]; [ ! -d "$REMOVED_DIR" ]
     ! grep -q 'dropdb\|pg_dump' "$SUDO_LOG"
 }
 
@@ -284,6 +284,6 @@ exec "$@"'
     del ejemplo.com --app miapp --yes
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
     d=$(ls -d "$REMOVED_DIR"/ejemplo.com-*)
-    [ "$(cat "$d/deploy-key/miapp/key")" = LLAVE ] && [ ! -e "$DEPLOY_KEYS_DIR/miapp" ]
+    [ "$(cat "$d/deploy-key/miapp/key")" = LLAVE ]; [ ! -e "$DEPLOY_KEYS_DIR/miapp" ]
     [ "$(stat -c %a "$d")" = 700 ]
 }
