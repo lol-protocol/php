@@ -26,7 +26,7 @@ Registradas también en docs/00-inconsistencias.md.
 20. **Formato de la clasificación** (26-nov-2026): el host manda en `clasificacion` las categorías sensibles que detectó; el plugin las compara con su lista y, si coincide alguna, el aviso no nombra el campo. Los identificadores son una propuesta (docs/02).
 21. **Framework** (26-nov-2026): ninguno; PHP plano con PDO, como el resto del repo.
 22. **Base de datos** (26-nov-2026): un PostgreSQL propio del plugin, una base por integración (docs/02, §3).
-23. **Estado por destinatario** (26-nov-2026): `sensitive_event` guarda `estado_titular` y `estado_afectada` en la misma fila.
+23. **Estado por destinatario** (26-nov-2026): `sensitive_event` guarda `estado_titular` y `estado_afectada` en la misma fila. Reemplazada el 10-dic-2026 por la decisión 49.
 24. **Servidor del PostgreSQL del plugin** (26-nov-2026): corre en el VPS del host de cada plataforma, junto al cron, y comparte su país.
 25. **Fechas del Gantt de implementación** (26-nov-2026): se dejan como referencia orientativa, con la nota de que el arranque no tiene fecha firme (docs/gantt/conce-implementacion.md).
 26. **Campo en el evento** (2-dic-2026): `EventoSensible` suma `campo`, el identificador del campo que cambió, sin su valor. Los identificadores son una propuesta (docs/02).
@@ -40,7 +40,7 @@ Registradas también en docs/00-inconsistencias.md.
 34. **Plazo de `preferencias_aviso`** (3-dic-2026): mientras exista la cuenta.
 35. **Enlace caducado** (3-dic-2026): lleva a una página donde se pide uno nuevo con el correo; la respuesta es la misma exista o no el correo.
 36. **Token de los enlaces** (3-dic-2026): aleatorio de 32 bytes; la base guarda su hash y su caducidad (`tokens_enlace`, propuesta).
-37. **Caso del abuelo** (9-dic-2026): dentro del alcance. Aviso neutro a familiares con cuenta en el árbol del titular, automático desde que el titular lo activa, y cada familiar puede apagarlo. El evento suma `familiares`; `sensitive_event_familiar` y `preferencias_aviso.avisar_familia` son propuestas.
+37. **Caso del abuelo** (9-dic-2026): dentro del alcance. Aviso neutro a familiares con cuenta en el árbol del titular, automático desde que el titular lo activa, y cada familiar puede apagarlo. El evento suma `familiares`; `sensitive_event_destinatario` y `preferencias_aviso.avisar_familia` son propuestas.
 38. **Versión de PHP** (9-dic-2026): 8.3, igual que `cobros-ingresos-funnels/`.
 39. **Resumen para Conce** (9-dic-2026): se versiona como docs/07; no es fuente de verdad.
 40. **Requisito para empezar a implementar** (9-dic-2026): Conce valida el contrato y la lista sensible, y `docs/06` se coteja con el texto oficial. El resto no bloquea el inicio.
@@ -48,6 +48,12 @@ Registradas también en docs/00-inconsistencias.md.
 42. **Un aviso por persona** (9-dic-2026): quien ya es titular o persona afectada del mismo evento no recibe además el aviso de familiar.
 43. **Independencia del boletín** (9-dic-2026): la baja del boletín no apaga los avisos sensibles; solo el apagado desde Preferencias lo hace.
 44. **Selección de familiares** (9-dic-2026): por defecto todos los familiares con cuenta; el titular puede excluir a personas concretas.
+45. **Invitación a familiares** (10-dic-2026): no caduca; queda `invitado` hasta que el familiar responda.
+46. **Alerta por aviso en `error`** (10-dic-2026): un aviso sensible que llega a `error` genera una alerta a quien administra la plataforma.
+47. **Idioma del boletín y de los avisos** (10-dic-2026): se decide al implementar (pendiente 8).
+48. **Varios titulares por árbol** (10-dic-2026): todos reciben el aviso; `EventoSensible` pasa de `titular_id` a `titulares: [user_id]`.
+49. **Tabla de destinatarios** (10-dic-2026): `sensitive_event_destinatario(evento_id, user_id, rol, estado, intentos, notificado_at)` reemplaza las columnas `estado_*` e `intentos_*` y `sensitive_event_familiar` (propuesta). Sustituye la decisión 23.
+50. **«Avisar a mi familia» con varios titulares** (10-dic-2026): cada titular lo activa y excluye por su cuenta; `familiares` lleva el `titular_id` de cada candidato.
 
 ## Decisiones pendientes
 
@@ -60,6 +66,7 @@ Necesarias antes de implementar.
 5. **PHP 8.3 en los VPS:** confirmar que los VPS de Conce y POS lo tengan (decisión 38).
 6. **Encargado del correo** (25-nov-2026): falta el nombre del proveedor y el país de sus servidores (docs/06, sección 3, punto 5).
 7. **País del VPS del host** (26-nov-2026): el cron y el PostgreSQL del plugin corren allí; falta saber en qué país está (docs/06, sección 3, punto 5).
+8. **Idioma del boletín y de los avisos** (10-dic-2026): se decide al implementar. No bloquea los documentos.
 
 ## Riesgos
 
@@ -83,7 +90,7 @@ Marcados como **[SUPUESTO]** en los documentos:
 - Reintentos de correo y de avisos sensibles: máximo 3.
 - Envío POS el día 15 a las 09:00 hora de Santiago, sin fecha firme para el primer envío.
 - Casos típicos de los diagramas Gantt (docs/gantt/), ilustrativos.
-- Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas. También lo son la tabla `tokens_enlace` y su plazo (docs/02, docs/01 §10), y `familiares`, `sensitive_event_familiar`, `familiares_aceptados` y `avisar_familia` (decisiones 37 y 41).
+- Identificadores de las categorías de `clasificacion` y valores de `estado_*` (docs/02): propuestas. También lo son la tabla `tokens_enlace` y su plazo (docs/02, docs/01 §10), y `familiares`, `sensitive_event_destinatario`, `familiares_aceptados` y `avisar_familia` (decisiones 37 y 41).
 
 ## Estado de madurez
 
