@@ -6,6 +6,7 @@ export const P = {
   Unit: "Country",
   sample: "FR",
   sampleTld: "us",
+  freeField: "penalties_range",
   rawBudgetKb: 900,
   gzipBudgetKb: 170,
 };

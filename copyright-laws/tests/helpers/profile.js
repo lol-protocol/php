@@ -6,6 +6,7 @@ export const P = {
   Unit: "Jurisdiction",
   sample: "GB",
   sampleTld: "gb",
+  freeField: "fair_use_exceptions",
   rawBudgetKb: 700,
   gzipBudgetKb: 130,
 };
