@@ -374,3 +374,8 @@ Cosas a tener en cuenta:
 
 ### Manifiesto por archivo (diciembre)
 `manifiesto.tsv` (18 columnas, una fila por archivo versionado, `generator/inventario/` + `generator/manifiesto_tsv.py`): qué es (docstring o cabecera; si no, una tabla por carpeta o por archivo), líneas, LOC, bytes, lenguaje, versión de Python probada (3.13, la de CI) y mínima detectada por sintaxis, líneas de comentario, y banderas (comentarios, datos en duro, emoji, generado, se edita a mano). La calidad es una regla automática (sin descripción, más de 100 LOC, sin comentarios o TODO/FIXME: ninguno = 🟢, uno = 🟡, dos o más = 🔴), no una revisión de código; los binarios y lo generado van con «—». El README no tenía un análisis por archivo, así que no se movió nada de él; solo lo enlaza.
+
+### Segunda pasada DRY (diciembre)
+- `rutas.py` suma `del_catalogo(nombre, base=None)` (YAML o JSON de `catalog/`, según la extensión), `taxonomia(base=None)` y `entradas_del_manifest(base=None)`. Los módulos de `construccion/` pasan `ajustes.CATALOGO` como `base`, para que las pruebas sigan cambiándolo en un solo sitio; el resto usa el valor por defecto. Se acabaron las ~15 construcciones `cargar_yaml(CATALOGO / "….yaml")`.
+- `tests/apoyo_comun.py` tiene `MANIFIESTO` y `PIEZAS`, que antes se definían igual en `apoyo_editor.py`, `apoyo_modelo.py` y `apoyo_moderacion.py`.
+- Revisión de errores: `ruff` (F, E7, B, PLE, PLW) no encuentra fallos reales; los `zip()` sin `strict=` son pares desplazados a propósito (`zip(puntos, puntos[1:])`) y no deben llevarlo. Ningún archivo de `generator/` ni de `tests/` pasa de 100 líneas.
