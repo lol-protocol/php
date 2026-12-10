@@ -188,7 +188,7 @@ meminfo() { printf 'MemTotal:       %s kB\nMemFree: 1 kB\n' "$(( $1 * 1024 ))" >
     e=$(grep -n 'systemctl enable miapp' "$SUDO_LOG" | cut -d: -f1)
     r=$(grep -n 'systemctl reset-failed miapp' "$SUDO_LOG" | cut -d: -f1)
     s=$(grep -n 'systemctl restart miapp' "$SUDO_LOG" | cut -d: -f1)
-    [ -n "$r" ] && [ "$e" -lt "$r" ] && [ "$r" -lt "$s" ]
+    [ -n "$r" ]; [ "$e" -lt "$r" ]; [ "$r" -lt "$s" ]
 }
 
 @test "set_conf_line reemplaza, agrega y es idempotente; unset_conf_line la quita" {
@@ -205,9 +205,9 @@ meminfo() { printf 'MemTotal:       %s kB\nMemFree: 1 kB\n' "$(( $1 * 1024 ))" >
 
 @test "nginx_server_head y nginx_proxy_location: salida literal con los \$ de Nginx intactos" {
     run_lib 'nginx_server_head ejemplo.com'
-    [[ "$output" == *"server_name ejemplo.com www.ejemplo.com;"* ]] && [[ "$output" == *"listen [::]:80;"* ]]
+    [[ "$output" == *"server_name ejemplo.com www.ejemplo.com;"* ]]; [[ "$output" == *"listen [::]:80;"* ]]
     [[ "$output" == *"access_log /var/log/nginx/ejemplo.com/access.log;"* ]]
     PROXY_TIMEOUT=90s run_lib 'nginx_proxy_location http://127.0.0.1:8001'
-    [[ "$output" == *"proxy_pass http://127.0.0.1:8001;"* ]] && [[ "$output" == *"proxy_read_timeout 90s;"* ]]
-    [[ "$output" == *'proxy_set_header Host $host;'* ]] && [[ "$output" == *'X-Forwarded-For $proxy_add_x_forwarded_for;'* ]]
+    [[ "$output" == *"proxy_pass http://127.0.0.1:8001;"* ]]; [[ "$output" == *"proxy_read_timeout 90s;"* ]]
+    [[ "$output" == *'proxy_set_header Host $host;'* ]]; [[ "$output" == *'X-Forwarded-For $proxy_add_x_forwarded_for;'* ]]
 }

@@ -61,7 +61,7 @@ teardown() {
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
     grep -q "root /var/www/marcalibros/marcalibros-plataforma-pos-brand-identity/app/public;" /etc/nginx/sites-available/$D2
     [ -f /var/www/marcalibros/marcalibros-plataforma-pos-brand-identity/app/public/index.php ]
-    [ -d /var/lib/marcalibros ] && [ -f /etc/cron.d/marcalibros ]
+    [ -d /var/lib/marcalibros ]; [ -f /etc/cron.d/marcalibros ]
     run nginx -t
     [ "$status" -eq 0 ]
 }
@@ -88,9 +88,9 @@ teardown() {
         [[ "$output" != *secreto* && "$output" != *CLAVE* && "$output" != *EJECUTADO* ]]
     done
     run curl -s -w ' %{http_code}' -H "Host: $D2" http://127.0.0.1/leeme.txt
-    [[ "$output" == "hola"* ]] && [[ "$output" == *" 200" ]]
+    [[ "$output" == "hola"* ]]; [[ "$output" == *" 200" ]]
     run curl -s -w ' %{http_code}' -H "Host: $D2" http://127.0.0.1/.well-known/acme-challenge/abc
-    [[ "$output" == "token"* ]] && [[ "$output" == *" 200" ]]           # certbot sigue pudiendo validar
+    [[ "$output" == "token"* ]]; [[ "$output" == *" 200" ]]           # certbot sigue pudiendo validar
 }
 
 @test "06_A --docroot public: Nginx sirve solo esa subcarpeta (lo de fuera de public/ no se alcanza)" {
@@ -103,7 +103,9 @@ teardown() {
     chmod -R a+rX /var/www/$APP
     nginx_up
     run curl -s -w ' %{http_code}' -H "Host: $D2" http://127.0.0.1/privado.txt
-    [[ "$output" == *" 404" ]] && [[ "$output" != *fuera* ]]
+    # Lo de fuera de public/ NO se sirve. (Sin PHP-FPM en este test, el respaldo a /index.php da 502; con PHP real lo resuelve la app.)
+    [[ "$output" != *fuera* ]]
+    [[ "$output" != *" 200" ]]
     run curl -s -w ' %{http_code}' -H "Host: $D2" http://127.0.0.1/dentro.txt
     [[ "$output" == "dentro"* ]]
 }
@@ -150,7 +152,7 @@ teardown() {
     bash "$VPS_DIR/06_D-setup-tomcat-app.sh" $D3 > /dev/null
     run nginx -t
     [ "$status" -eq 0 ]
-    [ -e /etc/nginx/sites-enabled/$D1 ] && [ -e /etc/nginx/sites-enabled/$D3 ]
+    [ -e /etc/nginx/sites-enabled/$D1 ]; [ -e /etc/nginx/sites-enabled/$D3 ]
 }
 
 @test "08-healthcheck contra un nginx real con certificado: HTTPS, redireccion, cert y headers" {
@@ -186,9 +188,9 @@ EOT
     export REMOVED_DIR="$BATS_TEST_TMPDIR/removed"
     run bash "$VPS_DIR/10_B-remove-domain.sh" $D1 --yes
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-    [ ! -e /etc/nginx/sites-enabled/$D1 ] && [ ! -e /etc/nginx/sites-available/$D1 ]
+    [ ! -e /etc/nginx/sites-enabled/$D1 ]; [ ! -e /etc/nginx/sites-available/$D1 ]
     d=$(ls -d "$REMOVED_DIR"/$D1-*)
-    [ -f "$d/sites-available/$D1" ] && [ -f "$d/www/landing-page/$D1/index.html" ]
+    [ -f "$d/sites-available/$D1" ]; [ -f "$d/www/landing-page/$D1/index.html" ]
     nginx -t
     run curl -s -o /dev/null -w '%{http_code}' -H "Host: $D3" http://127.0.0.1/;  [ "$output" = "200" ]
 }

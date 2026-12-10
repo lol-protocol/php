@@ -29,7 +29,7 @@ EOC
     f="$PHP_POOL_DIR/www.conf"
     grep -qx 'pm = ondemand' "$f" && grep -qx 'pm.max_children = 2' "$f" && grep -qx 'pm.process_idle_timeout = 10s' "$f"
     grep -qx 'user = www-data' "$f" && grep -qx 'listen = /run/php/php8.3-fpm.sock' "$f"
-    [ "$(grep -c '^pm = ' "$f")" -eq 1 ] && [ "$(grep -c 'process_idle_timeout' "$f")" -eq 1 ]
+    [ "$(grep -c '^pm = ' "$f")" -eq 1 ]; [ "$(grep -c 'process_idle_timeout' "$f")" -eq 1 ]
 }
 
 @test "02_B reinicia PHP-FPM para aplicar el ajuste, y re-correrlo no cambia nada mas" {
@@ -59,5 +59,5 @@ EOC
     grep -qx 'pm = ondemand' "$PHP_POOL_DIR/www.conf" && grep -qx 'pm.max_children = 2' "$PHP_POOL_DIR/www.conf"
     rm "$PHP_POOL_DIR/www.conf"
     run bash "$VPS_DIR/02_B-install-php.sh"
-    [ "$status" -eq 0 ] && [[ "$output" == *"no se ajusta el pool por defecto"* ]]
+    [ "$status" -eq 0 ]; [[ "$output" == *"no se ajusta el pool por defecto"* ]]
 }
