@@ -114,6 +114,7 @@ final class Libro
         $pasajes = [];
         $capitulo = 'Inicio';
         $parrafo = [];
+        $vistos = [];
 
         foreach (Lineas::de($texto) as $linea) {
             $l = trim($linea);
@@ -130,6 +131,11 @@ final class Libro
             } elseif (str_starts_with($l, '#') || self::abreCapitulo($l, $etiquetas)) {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
                 $capitulo = trim(ltrim($l, '# '));
+                // Si cada parte reinicia «Capítulo I», las etiquetas repetidas se numeran para no fundir capítulos.
+                $vistos[$capitulo] = ($vistos[$capitulo] ?? 0) + 1;
+                if ($vistos[$capitulo] > 1) {
+                    $capitulo .= ' · ' . $vistos[$capitulo];
+                }
             } else {
                 $parrafo[] = $l;
             }
