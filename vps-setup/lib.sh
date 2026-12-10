@@ -62,6 +62,14 @@ MAX_UPLOAD=${MAX_UPLOAD:-20M}
 # eligio para nada en particular. Formato Nginx: 120s, 5m...
 PROXY_TIMEOUT=${PROXY_TIMEOUT:-120s}
 
+# os_id: "ubuntu 24.04" (o "? ?" si no se puede leer). OS_RELEASE es reemplazable en los tests.
+os_id() {
+    # shellcheck disable=SC1090
+    (. "${OS_RELEASE:-/etc/os-release}" 2> /dev/null; echo "${ID:-?} ${VERSION_ID:-?}")
+}
+# os_supported: 0 si es Ubuntu 24.04 (la unica version para la que estan hechos estos scripts: php8.3-*, PostgreSQL 16).
+os_supported() { [ "$(os_id)" = "ubuntu 24.04" ]; }
+
 # require_arg <valor> <uso>: sin valor, muestra el uso y sale con 2. Los scripts NO usan
 # un dominio por defecto: correr uno sin argumentos en el servidor equivocado configuraria
 # (o pediria certificados para) un dominio que no es el tuyo.

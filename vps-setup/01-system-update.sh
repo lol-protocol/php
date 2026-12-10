@@ -8,10 +8,8 @@ print_header "01" "Actualizacion del Sistema"
 # Estos scripts estan hechos para Ubuntu 24.04: instalan php8.3-*, PostgreSQL 16, etc. En otra
 # version esos paquetes no existen (Ubuntu 26.04 trae PHP 8.5) y la instalacion fallaria a mitad
 # de camino. Se comprueba ANTES de tocar nada. ALLOW_UNSUPPORTED_OS=1 lo salta (bajo tu riesgo).
-OS_RELEASE=${OS_RELEASE:-/etc/os-release}
-# shellcheck disable=SC1090
-OS_ID=$(. "$OS_RELEASE" 2>/dev/null; echo "${ID:-?} ${VERSION_ID:-?}")
-if [ "$OS_ID" != "ubuntu 24.04" ] && [ "${ALLOW_UNSUPPORTED_OS:-0}" != 1 ]; then
+OS_ID=$(os_id)
+if ! os_supported && [ "${ALLOW_UNSUPPORTED_OS:-0}" != 1 ]; then
     echo "ERROR: sistema no soportado ($OS_ID). Estos scripts requieren Ubuntu 24.04 LTS."
     echo "Al crear el VPS elige la imagen Ubuntu 24.04 (o usa ALLOW_UNSUPPORTED_OS=1 bajo tu riesgo)."
     exit 1
