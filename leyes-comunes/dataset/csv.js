@@ -1,6 +1,5 @@
 // Writing CSV and JSON files.
 import { writeFileSync } from "node:fs";
-import { join } from "node:path";
 
 export function writeCsv(path, columns, rows) {
   const quote = (value) => {
