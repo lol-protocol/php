@@ -27,4 +27,10 @@ final class Numeros
 
         return str_contains($texto, $separador) ? rtrim(rtrim($texto, '0'), $separador) : $texto;
     }
+
+    /** Milímetros con coma decimal y sin ceros sobrantes: 461,6 y 135, no 461,60 ni 135,00. */
+    public static function mm(float $mm): string
+    {
+        return self::sinCeros($mm, 2, ',');
+    }
 }

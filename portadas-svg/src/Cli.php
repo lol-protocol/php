@@ -214,8 +214,8 @@ final class Cli
         }
 
         if ($opciones['indice']) {
-            Generador::crearCarpeta($carpeta);
-            Generador::guardar("$carpeta/indice.svg", Indice::svg(array_map(static fn (array $par): Libro => $par[0], array_values($libros))));
+            Archivos::crearCarpeta($carpeta);
+            Archivos::guardar("$carpeta/indice.svg", Indice::svg(array_map(static fn (array $par): Libro => $par[0], array_values($libros))));
         }
 
         $manifiesto = [
@@ -224,7 +224,7 @@ final class Cli
             'segundos' => round(microtime(true) - $inicio, 2),
         ];
         if ($opciones['manifiesto']) {
-            Generador::guardar("$carpeta/manifiesto.json", self::json($manifiesto));
+            Archivos::guardar("$carpeta/manifiesto.json", self::json($manifiesto));
         }
         if ($opciones['json']) {
             $salida(self::json($manifiesto));
