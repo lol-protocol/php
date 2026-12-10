@@ -17,6 +17,10 @@ namespace App\Support;
  * says so, and hiding every undated ancestor would hollow out the catalog (mark
  * the rare living one with personas.viva instead).
  *
+ * A persona is excluded when she has an exclusion in estado 'activa' (see sqlExcluida()): she, a direct relative if
+ * she has died, or her apoderado asked not to be connected or shown. It hides her like the other causes, with the same
+ * mask; a pending, a rejected and a revoked exclusion hide nobody.
+ *
  * A persona is private when she is in at least one colección and in none that
  * is public (colecciones.publica). A private tree hides its collection, and
  * this hides the people only it holds: otherwise anyone with a persona's id
@@ -152,11 +156,23 @@ final class Privacidad
 
     /**
      * SQL boolean: the persona aliased $q is hidden from a visitor, whether she may be alive, is only
-     * private, or was withdrawn after a pedido de retiro (see sqlRetirada()).
+     * private, was withdrawn after a pedido de retiro (see sqlRetirada()), or has an active exclusion (see sqlExcluida()).
      */
     public function sqlOculta(string $q): string
     {
-        return '(' . $this->sqlViva($q) . ' OR ' . $this->sqlPrivada($q) . ' OR ' . self::sqlRetirada($q) . ')';
+        return '(' . $this->sqlViva($q) . ' OR ' . $this->sqlPrivada($q) . ' OR ' . self::sqlRetirada($q) . ' OR ' . self::sqlExcluida($q) . ')';
+    }
+
+    /**
+     * SQL boolean: the persona aliased $q has an active exclusion. Only 'activa' counts: the request is not
+     * decided while it is pendiente, and a rechazada or revocada one no longer applies. It reads no other
+     * column, so nothing about why she asked, or who did, can reach a query that uses it.
+     */
+    public static function sqlExcluida(string $q): string
+    {
+        self::alias($q);
+
+        return "EXISTS (SELECT 1 FROM exclusion {$q}_ex WHERE {$q}_ex.persona_id = {$q}.id AND {$q}_ex.estado = 'activa')";
     }
 
     /** SQL boolean: the persona aliased $q has a pedido de retiro that hides or withdraws her. */
@@ -194,6 +210,7 @@ final class Privacidad
         $viva = $this->sqlViva('q');
         $privada = $this->sqlPrivada('q');
         $retirada = self::sqlRetirada('q');
+        $excluida = self::sqlExcluida('q');
 
         return "(SELECT b.id,
                 CASE WHEN b.oculta THEN CASE WHEN b.viva_presunta THEN '" . self::NOMBRE_OCULTO . "' ELSE '" . self::NOMBRE_PRIVADO . "' END
@@ -205,8 +222,8 @@ final class Privacidad
                 CASE WHEN b.oculta THEN NULL ELSE b.aportado_por END AS aportado_por,
                 CASE WHEN b.oculta THEN NULL ELSE b.creado_en END AS creado_en,
                 b.oculta
-           FROM (SELECT x.*, (x.viva_presunta OR x.privada OR x.retirada) AS oculta
-                   FROM (SELECT q.*, {$viva} AS viva_presunta, {$privada} AS privada, {$retirada} AS retirada FROM personas q) x) b)";
+           FROM (SELECT x.*, (x.viva_presunta OR x.privada OR x.retirada OR x.excluida) AS oculta
+                   FROM (SELECT q.*, {$viva} AS viva_presunta, {$privada} AS privada, {$retirada} AS retirada, {$excluida} AS excluida FROM personas q) x) b)";
     }
 
     /** sucesos, without any event that has a hidden participant. */

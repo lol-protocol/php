@@ -196,12 +196,12 @@ class PrivacidadTest extends TestCase
         $this->assertStringContainsString('x_pc.publica', $sql);
     }
 
-    public function testHiddenMeansAliveOrPrivateOrWithdrawn(): void
+    public function testHiddenMeansAliveOrPrivateOrWithdrawnOrExcluded(): void
     {
         $visita = Privacidad::publica(new \DateTimeImmutable('2026-10-09'));
         $sql = $visita->sqlOculta('x');
 
-        $this->assertSame('(' . $visita->sqlViva('x') . ' OR ' . $visita->sqlPrivada('x') . ' OR ' . Privacidad::sqlRetirada('x') . ')', $sql);
+        $this->assertSame('(' . $visita->sqlViva('x') . ' OR ' . $visita->sqlPrivada('x') . ' OR ' . Privacidad::sqlRetirada('x') . ' OR ' . Privacidad::sqlExcluida('x') . ')', $sql);
         $this->assertStringContainsString("rr.tipo = 'persona' AND rr.recurso_id = x.id AND rr.estado IN ('oculto', 'retirado')", Privacidad::sqlRetirada('x'));
     }
 
@@ -213,7 +213,7 @@ class PrivacidadTest extends TestCase
         $this->assertSame('Persona privada', Privacidad::NOMBRE_PRIVADO);
         $this->assertStringContainsString("'" . Privacidad::NOMBRE_OCULTO . "'", $sql);
         $this->assertStringContainsString("'" . Privacidad::NOMBRE_PRIVADO . "'", $sql);
-        $this->assertStringContainsString('x.viva_presunta OR x.privada OR x.retirada', $sql);
+        $this->assertStringContainsString('x.viva_presunta OR x.privada OR x.retirada OR x.excluida', $sql);
     }
 
     /** Events and records are filtered by the same notion of hidden, not by "alive" alone. */
