@@ -10,7 +10,7 @@ no con las otras (un par latín-griego nunca se junta en una palabra).
 Hace falta la fuente completa, no los trozos de `fuentes/` (un trozo no trae sus pares con las letras de los otros).
 Se usan las instancias estáticas de Google Fonts, de un paquete de npm de versión fija:
 
-    pip install fonttools brotli uharfbuzz
+    pip install -r herramientas/requirements.txt
     npm pack @expo-google-fonts/inter@0.4.2 @expo-google-fonts/source-serif-4@0.4.2
     # cada .tgz se extrae en una carpeta con su nombre: for f in *.tgz; do d=${f%.tgz}; mkdir $d; tar xzf $f -C $d; done
     python3 herramientas/kerning.py carpeta/con/los/dos/paquetes             # escribe datos/kerning.json.gz

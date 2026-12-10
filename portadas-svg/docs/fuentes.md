@@ -26,7 +26,7 @@ Cada letra es un trazado definido una sola vez en `<defs>` (con `fuentes/trazos/
 Meter en el repositorio una fuente de chino o de japonés pesaría decenas de megas. En su lugar, el proyecto saca los contornos de **una fuente que ya tengas** (por ejemplo Noto Sans CJK, de licencia libre), solo de las letras que tus libros usan:
 
 ```bash
-pip install fonttools brotli
+pip install -r herramientas/requirements.txt
 python3 herramientas/glifos-extra.py NotoSansTC-Regular.otf fuentes/extra/chino.json --lista libros.csv
 php bin/generar.php --lista=libros.csv --trazos
 ```
@@ -40,7 +40,7 @@ Sirve para los alfabetos que se escriben letra a letra y de izquierda a derecha 
 En esos alfabetos una letra cambia de forma según las vecinas (árabe, devanagari) o se escribe de derecha a izquierda (hebreo, árabe): no basta con un contorno por letra. Para ellos, el mismo script compone **cada palabra de antemano con HarfBuzz** (el motor de formas de letras de los navegadores) y guarda la palabra entera, con sus letras ya colocadas:
 
 ```bash
-pip install fonttools brotli uharfbuzz
+pip install -r herramientas/requirements.txt
 python3 herramientas/glifos-extra.py NotoSansArabic-Regular.otf fuentes/extra/arabe.formas.json --formas --lista libros.csv
 python3 herramientas/glifos-extra.py NotoSansHebrew-Regular.otf fuentes/extra/hebreo.formas.json --formas --lista libros.csv
 python3 herramientas/glifos-extra.py NotoSansDevanagari-Regular.otf fuentes/extra/hindi.formas.json --formas --lista libros.csv
@@ -64,7 +64,7 @@ El ajuste de títulos, subtítulos, rótulos y párrafos mide el texto con los a
 `fuentes/*.woff2`, `datos/fuentes.json` (qué letras trae cada trozo) y `datos/anchos.json` los genera `herramientas/preparar-fuentes.py` a partir de las fuentes variables de Fontsource. Solo hay que correrla si cambian las fuentes o los pesos que usan las plantillas:
 
 ```bash
-pip install fonttools brotli
+pip install -r herramientas/requirements.txt
 npm pack @fontsource-variable/source-serif-4@5.3.1 @fontsource-variable/inter@5.3.0
 # extrae los dos .tgz, junta sus carpetas files/ en una y pásala:
 python3 herramientas/preparar-fuentes.py carpeta/con/los/woff2
@@ -79,7 +79,7 @@ Una prueba compara la tabla de anchos con las medidas de un navegador.
 Se calcula con la fuente completa (no con los trozos de `fuentes/`, que no traen los pares entre trozos), de las instancias estáticas de `@expo-google-fonts/inter@0.4.2` y `@expo-google-fonts/source-serif-4@0.4.2`:
 
 ```bash
-pip install fonttools brotli uharfbuzz
+pip install -r herramientas/requirements.txt
 npm pack @expo-google-fonts/inter@0.4.2 @expo-google-fonts/source-serif-4@0.4.2
 for f in *.tgz; do d=${f%.tgz}; mkdir $d; tar xzf $f -C $d; done
 python3 herramientas/kerning.py .                # escribe datos/kerning.json.gz
