@@ -135,6 +135,7 @@ Todo lo que hagas ahí se refleja en los mismos archivos que tocan estos scripts
 
 | Paso | Script | Qué hace |
 |------|--------|----------|
+| 00 | `00-preflight.sh [dominio]` | Comprobación **previa** a `install-all` (solo lee): Ubuntu 24.04, RAM, disco, puertos 80/443 libres, SSH en el puerto 22 (si no, `01` te dejaría fuera con UFW), repositorios de Ubuntu y Let's Encrypt alcanzables y, con dominio, el DNS. Sale con 1 si algo falla |
 | 01 | `01-system-update.sh` | Actualiza APT, instala utilidades base (git, curl, build-essential) y **activa UFW** (con SSH permitido —con `limit`: frena a una IP que abre más de 6 conexiones en 30 s— antes de encenderlo). Ajusta apt para que no se cuelgue: espera el lock hasta 5 min, conserva tus configs y `needrestart` reinicia servicios solo |
 | 02_A | `02_A-install-java.sh` | Instala Java 21 (OpenJDK) |
 | 02_B | `02_B-install-php.sh` | Instala PHP 8.3 + FPM + extensiones comunes. Deja el pool `www` por defecto en `ondemand` con pocos procesos (`PHP_WWW_MAX_CHILDREN`): las apps usan su propio pool |

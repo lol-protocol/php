@@ -44,6 +44,13 @@ steps_run() { sed 's|.*/||; s| .*||' "$RUN_LOG"; }
     [[ "$output" == *"ssh -L 10000:localhost:10000 usuario@203.0.113.9"* ]] && [[ "$output" == *"https://localhost:10000"* ]]
 }
 
+@test "--dry-run recomienda correr antes 00-preflight.sh con el dominio" {
+    ia ejemplo.com --dry-run
+    [[ "$output" == *"./00-preflight.sh ejemplo.com"* ]]
+    ia ejemplo.com --yes --skip-ssl
+    [[ "$output" != *"00-preflight"* ]]
+}
+
 @test "--dry-run no ejecuta nada y no guarda estado" {
     ia ejemplo.com --dry-run
     [ "$status" -eq 0 ]

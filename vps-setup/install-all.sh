@@ -62,6 +62,7 @@ echo "║   Email: $EMAIL"
 echo "╚════════════════════════════════════════════════════════════╝"
 echo ""
 
+[ "$DRY_RUN" -eq 0 ] || echo "Antes de instalar de verdad, comprueba el servidor: ./00-preflight.sh $DOMAIN"
 # RAM: con menos de ~2 GB conviene instalar solo lo necesario. Solo avisa (tambien en --dry-run).
 RAM_MB=$(mem_total_mb)
 if [ "$RAM_MB" -gt 0 ] && [ "$RAM_MB" -lt "${LOW_RAM_MB:-1800}" ]; then
