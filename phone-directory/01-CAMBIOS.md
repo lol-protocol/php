@@ -37,3 +37,7 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🐞 R5 · `--dsn` (o `--user`, `--password`) sin valor tapaba lo que decía el entorno; ahora cuenta como ausente y se usa `PHONEDIR_*`.
 - ♻️ R6 · `PhoneDirectoryManagerV2`: los dos `ensure…Ready()` y sus 20 llamadas pasan a dos accesores (`natural()` y `juridical()`) que devuelven la base lista; 398 → 362 líneas.
 - 🧪 R7 · 10 pruebas nuevas (`CliTest` y `CliEntornoTest`); fallan con el script anterior. phpunit 584 OK, PHPStan sin errores, evaluación 95 de 95, Python y Java OK.
+
+## 🧱 Revisión y modularización (ronda 3: capa de base de datos)
+- ♻️ B1 · Lo que repetían `PhoneDirectoryPDODatabase` y `JuridicalEntityPDODatabase` sube a `EntityPDODatabase`: `count()`, `clear()`, `requireOwner()`, `checkedEvidence()` (vacía o de más de 1000 caracteres) y `updateColumns()` (el UPDATE de las marcas). `markPublishable`/`clearPublishable` pasan de 25 a 6 líneas.
+- ♻️ B2 · `PhoneDirectoryPDODatabase` (516 → 269 líneas) reparte tres piezas en traits de `Database/`: `DeathMarks` (marcar/quitar fallecimiento), `VisibleEntries` (lo que ve cada lector, parientes vivos) y `EntryRows` (fila ↔ entrada y parámetros SQL). Sin cambios de comportamiento: las mismas 584 pruebas pasan sin tocarlas.
