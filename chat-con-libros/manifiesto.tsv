@@ -34,13 +34,13 @@ datos/sinonimos/	📁	carpeta	sinonimos	Grupos de sinónimos por idioma para amp
 datos/sinonimos/en.tsv	🗂️	dato	en.tsv	Sinónimos en inglés.	TSV	-	20	17	3	781	A	100	-	-	-	-	-	-	no	-	111	🏆
 datos/sinonimos/es.tsv	🗂️	dato	es.tsv	Sinónimos en español.	TSV	-	21	17	4	995	A	100	-	-	-	-	-	-	no	-	125	🏆
 datos/sinonimos/ru.tsv	🗂️	dato	ru.tsv	Sinónimos en ruso.	TSV	-	7	4	3	545	A	100	-	-	-	-	-	-	no	-	121	🏆
-docs/	📁	carpeta	docs	Diagramas de arquitectura en Mermaid (.mmd).	Markdown+Mermaid	-	464	418	7	20824	-	-	-	-	-	-	-	-	-	-	490	
+docs/	📁	carpeta	docs	Diagramas de arquitectura en Mermaid (.mmd).	Markdown+Mermaid	-	464	418	7	21294	-	-	-	-	-	-	-	-	-	-	749	
 docs/arquitectura.mmd	🧭	diagrama	arquitectura.mmd	Vista de capas y componentes del sistema, de la entrada al índice.	Mermaid	-	109	98	2	4258	A	100	-	-	-	-	-	-	no	-	119	🏆
 docs/clases.mmd	🧭	diagrama	clases.mmd	Diagrama de clases de PHP y Java, con sus relaciones.	Mermaid	-	147	145	1	4522	A	100	-	-	-	-	-	-	no	-	151	🏆
 docs/contexto.mmd	🧭	diagrama	contexto.mmd	Contexto: quién usa el sistema y con qué se comunica.	Mermaid	-	40	34	1	1733	A	100	-	-	-	-	-	-	no	-	136	🏆
 docs/flujo-carga-e-indexado.mmd	🧭	diagrama	flujo-carga-e-indexado.mmd	Cómo se carga un libro, se parte en pasajes y se indexa.	Mermaid	-	27	25	1	1590	A	100	-	-	-	-	-	-	no	-	135	🏆
 docs/flujo-pregunta.mmd	🧭	diagrama	flujo-pregunta.mmd	El camino de una pregunta hasta su respuesta con citas.	Mermaid	-	50	47	1	1999	A	100	-	-	-	-	-	-	no	-	113	🏆
-docs/medicion.md	🧭	diagrama	medicion.md	Medición con libros reales.	Markdown	-	63	46	0	5811	A	100	-	-	-	-	-	-	no	-	490	🏆
+docs/medicion.md	🧭	diagrama	medicion.md	Medición con libros reales.	Markdown	-	63	46	0	6281	A	100	-	-	-	-	-	-	no	-	749	🏆
 docs/pruebas-y-ci.mmd	🧭	diagrama	pruebas-y-ci.mmd	Pruebas, vectores compartidos y workflow de CI.	Mermaid	-	28	23	1	911	A	100	-	-	-	-	-	-	no	-	120	🏆
 ejemplos/	📁	carpeta	ejemplos	Libros inventados para probar.	texto	-	295	160	0	22236	-	-	-	-	-	-	-	-	-	-	268	
 ejemplos/Obra de Elena Varela/	📁	carpeta	Obra de Elena Varela	Colección de ejemplo: la obra de una autora inventada, con dos cuentos.	texto	-	40	22	0	2651	-	-	-	-	-	-	-	-	-	-	225	
