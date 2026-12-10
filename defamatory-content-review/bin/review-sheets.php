@@ -19,6 +19,7 @@
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use DefamatoryContentReview\Chat\ChatLineReviewer;
+use DefamatoryContentReview\Cli\FrequencyList;
 use DefamatoryContentReview\Chat\Inflection\{FormSeverity, TopicInflector};
 
 [$language, $list] = [$argv[1] ?? '', $argv[2] ?? ''];
@@ -28,13 +29,7 @@ if (!is_file("$config/languages/$language.php") || ($list !== '' && !is_file($li
     exit(2);
 }
 $chat = ChatLineReviewer::create($config, $language);
-[$ranks, $rank, $limit] = [[], 0, max(1, (int) ($argv[3] ?? 50000))];
-foreach ($list === '' ? [] : new SplFileObject($list) as $line) {
-    $word = is_string($line) ? mb_strtolower(trim(explode(' ', trim($line))[0])) : '';
-    if ($word !== '' && ++$rank <= $limit) {
-        $ranks[$word] ??= $rank;
-    }
-}
+$ranks = $list === '' ? [] : FrequencyList::ranks($list, (int) ($argv[3] ?? FrequencyList::DEFAULT_LIMIT));
 
 $out = STDOUT;
 fputcsv($out, ['seccion', 'termino', 'origen', 'categoria', 'riskType', 'severidad', 'marcas', 'rango', 'decision_chat', 'correcto', 'comentario']);
@@ -89,4 +84,4 @@ foreach ($ranks as $word => $position) {
         $flagged++;
     }
 }
-fwrite(STDERR, sprintf("%s: %d de %d palabras frecuentes se censurarían sin ser términos\n", $language, $flagged, min($rank, $limit)));
+fwrite(STDERR, sprintf("%s: %d de %d palabras frecuentes se censurarían sin ser términos\n", $language, $flagged, $ranks === [] ? 0 : max($ranks)));
