@@ -415,6 +415,17 @@ comparar países entre sí, no como conteo exacto.**
 
 **Limitaciones que hay que conocer:**
 
+- **«Nacidos» son los nacimientos de quienes viven en el país, no de los nacidos allí.** El cálculo
+  suma población × natalidad, así que un país con mucha inmigración reciente puede salir con menos
+  nacidos acumulados que habitantes: pasa con Catar (1,1 contra 3,1 millones) y con Singapur (5,0
+  contra 5,8). No es un error del cálculo, y la cifra de esos dos países no sirve como «nacidos en
+  su territorio».
+- **Un salto de la fuente entre 1790 y 1800.** La serie de Our World in Data empalma HYDE (hasta 1790)
+  con Gapminder (desde 1800), y en diez países las dos no coinciden: Benín baja de 3,0 a 0,6
+  millones, Etiopía sube de 2,8 a 12,0, Sierra Leona de 21 mil a 794 mil, y también Bután, Brunéi,
+  Catar, Gambia, Macao, Mauricio y Samoa. Se dejó como viene, porque no se puede saber cuál de los
+  dos lados es el correcto. Pesa poco: esos diez años suman unos 3 millones de nacidos de los
+  88 600 millones del total.
 - Antes de 1500, casi todo viene de las estimaciones de HYDE por país, que son gruesas.
 - **América precolombina, ajustada a Denevan** (`ajustar_america`). HYDE da unos 60 millones para
   América en 1500, parecido a los 54 de Denevan (*The Native Population of the Americas in 1492*,
