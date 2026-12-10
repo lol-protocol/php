@@ -14,7 +14,10 @@ namespace LolProtocol\Interruptores;
  *  - `confirmar`: el panel pide una confirmación antes de aplicarla.
  *
  * Aplicar una escena es una sola operación (Interruptores::aplicar): se valida el estado final y, si rompería algo,
- * no cambia nada. Se recuerda lo que cambió para poder deshacer la última (var/ultima-escena.json).
+ * no cambia nada. Se recuerda lo que cambió, y a qué valor, para poder deshacer la última (var/ultima-escena.json).
+ *
+ * Deshacer respeta lo posterior: solo restaura lo que sigue como lo dejó la escena. Lo que alguien cambió después a
+ * mano no se toca, y se informa de cuántos se saltaron.
  */
 final class Escenas
 {
@@ -104,14 +107,17 @@ final class Escenas
      */
     public function aplicar(string $id, string $quien): array
     {
-        $antes = $this->interruptores->aplicar($this->cambios($id), $quien, "escena:{$id}");
+        $cambios = $this->cambios($id);
+        $antes = $this->interruptores->aplicar($cambios, $quien, "escena:{$id}");
         if ($antes !== []) {
-            $this->guardarUltima(['escena' => $id, 'quien' => $quien, 'ts' => gmdate('Y-m-d\TH:i:s\Z'), 'antes' => $antes]);
+            // `despues` es lo que la escena dejó: deshacer solo toca lo que sigue así.
+            $despues = array_intersect_key($cambios, $antes);
+            $this->guardarUltima(['escena' => $id, 'quien' => $quien, 'ts' => gmdate('Y-m-d\TH:i:s\Z'), 'antes' => $antes, 'despues' => $despues]);
         }
         return $antes;
     }
 
-    /** @return array{escena: string, quien: string, ts: string, antes: array<string, bool>}|null */
+    /** @return array{escena: string, quien: string, ts: string, antes: array<string, bool>, despues?: array<string, bool>}|null */
     public function ultima(): ?array
     {
         if (!is_file($this->rutaUltima)) {
@@ -122,9 +128,12 @@ final class Escenas
     }
 
     /**
-     * Vuelve al estado anterior a la última escena aplicada.
+     * Vuelve al estado anterior a la última escena aplicada, pero solo en lo que sigue como la escena lo dejó: lo que
+     * alguien cambió después a mano se respeta y se cuenta aparte. (Un archivo de una versión anterior, sin `despues`,
+     * restaura todo, como hacía antes.)
      *
-     * @return array<string, bool> ref => valor que tenía justo antes de deshacer
+     * @return array{restaurados: array<string, bool>, saltados: list<string>} restaurados: ref => valor que tenía justo
+     *         antes de deshacer; saltados: las refs que no se tocaron porque alguien las cambió después
      * @throws \RuntimeException si no hay nada que deshacer.
      * @throws DependenciaRota si, desde entonces, restaurar rompería algo.
      */
@@ -134,9 +143,20 @@ final class Escenas
         if ($ultima === null) {
             throw new \RuntimeException('No hay ninguna escena que deshacer.');
         }
-        $cambiado = $this->interruptores->aplicar($ultima['antes'], $quien, "deshacer:{$ultima['escena']}");
+        $despues = $ultima['despues'] ?? null;
+        $actuales = $this->interruptores->interruptores();
+        $restaurar = [];
+        $saltados = [];
+        foreach ($ultima['antes'] as $ref => $valorAnterior) {
+            if ($despues === null || ($actuales[$ref] ?? null) === ($despues[$ref] ?? null)) {
+                $restaurar[$ref] = $valorAnterior;
+            } else {
+                $saltados[] = (string) $ref;
+            }
+        }
+        $cambiado = $this->interruptores->aplicar($restaurar, $quien, "deshacer:{$ultima['escena']}");
         @unlink($this->rutaUltima);
-        return $cambiado;
+        return ['restaurados' => $cambiado, 'saltados' => $saltados];
     }
 
     /** @return array<string, mixed> */

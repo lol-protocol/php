@@ -204,8 +204,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 volver("Escena «{$escenas->escenas()[$id]['nombre']}» aplicada: " . count($cambiados) . ' interruptor(es) cambiado(s).');
             }
             if ($accion === 'deshacer') {
-                $vueltos = $escenas->deshacer($quien);
-                volver('Escena deshecha: ' . count($vueltos) . ' interruptor(es) restaurado(s).');
+                $resultado = $escenas->deshacer($quien);
+                $saltados = count($resultado['saltados']);
+                volver('Escena deshecha: ' . count($resultado['restaurados']) . ' interruptor(es) restaurado(s)'
+                    . ($saltados > 0 ? ", y {$saltados} no se tocaron porque alguien los cambió después" : '') . '.');
             }
             if ($accion === 'agendar') {
                 $cuando = (string) ($_POST['cuando'] ?? '');

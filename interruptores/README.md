@@ -6,9 +6,9 @@ Es una mesa de mezclas: cada **canal** es una función, y cada canal puede tener
 
 | | Funciones | Opciones | Interruptores |
 |---|---|---|---|
-| A) Genealogía | 41 | 251 | 292 |
-| B) Librería y etiquetado POS | 21 | 64 | 85 |
-| **Total** | **62** | **315** | **377** |
+| A) Genealogía | 43 | 251 | 294 |
+| B) Librería y etiquetado POS | 22 | 64 | 86 |
+| **Total** | **65** | **315** | **380** |
 
 Cifras de `FUNCIONES.md`, que es el listado completo: cada función, sus opciones, su origen y sus dependencias. Ya no queda ninguna función supuesta: la persona confirmó las de búsqueda por tipo de fuente y por país.
 
@@ -35,7 +35,7 @@ Estado que usa el sitio:
 ## Probar
 
 ```bash
-php pruebas/ejecutar.php            # 156 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
+php pruebas/ejecutar.php            # 159 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
 php pruebas/panel.php               # 49 pruebas: el panel en vivo, con php -S
 php bin/generar.php --comprobar     # FUNCIONES.md al día
 ```
@@ -100,9 +100,9 @@ La aplicación de genealogía y POS vive en otro repositorio que no se comparte:
 
 ## Escenas, apagado de emergencia y cambios programados
 
-- **Escenas** (`escenas.json`, clase `Escenas`): conjuntos de cambios con nombre. Una escena puede `apagar` o `encender` refs, `apagar_tipos` (todas las funciones de un tipo) y `mantener` lo que no debe apagarse. El panel las muestra con un botón «Aplicar»; las que llevan `confirmar` piden marcar una casilla. Hay cuatro de ejemplo: `mantenimiento`, `emergencia`, `silencio` y `campana`. **Son una propuesta, no una decisión.**
+- **Escenas** (`escenas.json`, clase `Escenas`): conjuntos de cambios con nombre. Una escena puede `apagar` o `encender` refs, `apagar_tipos` (todas las funciones de un tipo) y `mantener` lo que no debe apagarse. El panel las muestra con un botón «Aplicar»; las que llevan `confirmar` piden marcar una casilla. Hay cuatro de ejemplo: `mantenimiento`, `emergencia`, `silencio` y `campana`. Confirmadas por la persona; se editan en `escenas.json`.
 - **Apagado de emergencia** es la escena `emergencia`: apaga todo lo de producto, interno, datos, visual y contenido, salvo la protección de personas vivas, el filtro de contenido y los pedidos de retiro.
-- **Deshacer:** se recuerda lo que cambió la **última** escena (`var/ultima-escena.json`) y «Deshacer la última escena» lo restaura. Solo la última.
+- **Deshacer:** se recuerda lo que cambió la **última** escena (`var/ultima-escena.json`) y «Deshacer la última escena» lo restaura. Solo la última. Deshacer **respeta lo posterior**: restaura solo lo que sigue como lo dejó la escena; lo que alguien cambió a mano después no se toca, y el panel dice cuántos se saltó.
 - **Aplicar es atómico:** `Interruptores::aplicar()` valida el **estado final** completo y, si rompería algo (una función encendida sin lo que necesita, o sin su mínimo de opciones), no cambia nada. Por eso una escena puede apagar una cadena de dependencias de golpe, cosa que uno por uno no se podría. Cada cambio queda en el registro con su motivo (`escena:silencio`).
 - **Cambios programados** (clase `Programados`, `var/programados.json`): encender o apagar una ref, o aplicar una escena, a una hora **UTC**. Se programan desde el panel (escenas) o con `php bin/programados.php agendar …`. Nada se ejecuta solo: `php bin/programados.php ejecutar` aplica lo vencido y va en un cron, cada minuto. Cada cambio pasa a `hecho`, `error` (con el motivo; un error no se reintenta) o `cancelado`.
 
@@ -155,7 +155,6 @@ Las pruebas rechazan un catálogo con ids repetidos, con `:` en un id, con una d
 
 ## Lo que falta
 
-- **Confirmar las escenas.** Las cuatro de `escenas.json` (mantenimiento, emergencia, silencio comercial y campaña) son una propuesta: qué apaga cada una lo decide la persona.
 - **Un cron para los cambios programados.** Nada se ejecuta solo: hay que poner `php bin/programados.php ejecutar` en un cron (cada minuto).
 - **Límites conocidos.** El bloqueo de archivo sirve con un solo servidor; con varios hace falta una base de datos. Un proxy comparte la IP entre sus usuarios. `sistema-nuevo/` lee el estado en cada petición. Los registros apartados al rotar quedan en `var/` sin borrarse.
 - **A confirmar de plataforma:** `document-formats` está fuera del interruptor; no se sabe si va en A o en B.

@@ -66,9 +66,9 @@ $nuevo = fn (): Interruptores => new Interruptores($cat, $estado);
 
 $i = $nuevo();
 $funciones = $i->catalogo();
-comprobar('hay 41 funciones de genealogía', count(array_filter($funciones, fn ($f) => $f['plataforma'] === 'genealogia')) === 41);
-comprobar('hay 21 funciones de POS', count(array_filter($funciones, fn ($f) => $f['plataforma'] === 'pos')) === 21);
-comprobar('hay 377 interruptores en total (62 funciones + 315 opciones)', $i->totalInterruptores() === 377);
+comprobar('hay 43 funciones de genealogía', count(array_filter($funciones, fn ($f) => $f['plataforma'] === 'genealogia')) === 43);
+comprobar('hay 22 funciones de POS', count(array_filter($funciones, fn ($f) => $f['plataforma'] === 'pos')) === 22);
+comprobar('hay 380 interruptores en total (65 funciones + 315 opciones)', $i->totalInterruptores() === 380);
 
 $carpetasInexistentes = [];
 foreach ($funciones as $id => $f) {
@@ -107,7 +107,7 @@ comprobar('no hay ciclos de dependencia', !$ciclo);
 // Valores por defecto.
 comprobar('gen.vistas arranca encendida', $i->activo('gen.vistas') === true);
 comprobar('gen.vistas:circular arranca encendida', $i->activo('gen.vistas:circular') === true);
-comprobar('pos.chat-libros arranca apagada', $i->activo('pos.chat-libros') === false);
+comprobar('pos.chat-libros arranca encendida (decisión de la persona)', $i->activo('pos.chat-libros') === true);
 comprobar('pos.chat-libros:ia arranca apagada', $i->activo('pos.chat-libros:ia') === false);
 
 // Refs que no existen.
@@ -372,7 +372,7 @@ comprobar('una política al apagar desconocida impide cargar el catálogo',
 // --- Privacidad: lo que busca, deduce, infiere o estima depende de ella; y las políticas al apagar --------------
 
 $i = $nuevo();
-$buscan = ['gen.fuentes-externas', 'gen.directorios', 'gen.busqueda', 'gen.prensa', 'gen.congresos', 'gen.deduccion', 'gen.inferencia', 'gen.estimacion', 'gen.busqueda-fuentes', 'gen.busqueda-paises'];
+$buscan = ['gen.fuentes-externas', 'gen.directorios', 'gen.busqueda', 'gen.prensa', 'gen.congresos', 'gen.deduccion', 'gen.inferencia', 'gen.estimacion', 'gen.busqueda-fuentes', 'gen.busqueda-paises', 'gen.exclusiones'];
 $dependientes = $i->dependientesActivos('gen.privacidad');
 sort($buscan);
 sort($dependientes);
@@ -518,6 +518,16 @@ comprobar('campaña enciende lo que silencio apagó', $i->activo('gen.mascotas:p
 comprobar('una escena inexistente lanza UnknownInterruptor', lanza(fn () => $esc->aplicar('nada', 'ana'), UnknownInterruptor::class));
 $esc->deshacer('ana'); // solo se recuerda la última escena: deshace la campaña
 comprobar('solo se deshace la última escena', $esc->ultima() === null);
+
+// deshacer respeta lo que alguien cambió después de la escena
+$esc->aplicar('mantenimiento', 'ana');
+$i->cambiar('gen.pagos', true, 'bea'); // alguien vuelve a encender los pagos a mano
+$r = $esc->deshacer('ana');
+comprobar('deshacer no toca lo que alguien cambió después, y lo cuenta', in_array('gen.pagos', $r['saltados'], true) && $i->activo('gen.pagos') && $r['restaurados'] !== []);
+comprobar('deshacer restaura lo demás', $i->activo('gen.prensa') === ($antesEstado['gen.prensa'] ?? true));
+$esc->aplicar('mantenimiento', 'ana');
+$r = $esc->deshacer('ana');
+comprobar('sin cambios posteriores no se salta nada', $r['saltados'] === []);
 
 $roto = $tmp . '/escenas-rotas.json';
 file_put_contents($roto, json_encode(['escenas' => [['id' => 'mala', 'apagar' => ['no.existe']]]]));
