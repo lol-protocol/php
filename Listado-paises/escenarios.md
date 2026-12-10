@@ -67,9 +67,11 @@
 | Argentina | 16 | 16 | 18 | 20 |
 | Bahamas | 16 | 16 | 18 | 20 |
 | Barbados | 16 | 16 | 18 | 20 |
+| Baréin | 16 | 16 | 18 | 20 |
 | Bermudas | 16 | 16 | 18 | 20 |
 | Bielorrusia | 16 | 16 | 18 | 20 |
 | Brasil | 16 | 16 | 18 | 20 |
+| Catar | 16 | 16 | 18 | 20 |
 | Chequia | 16 | 16 | 18 | 20 |
 | Chile | 16 | 16 | 18 | 20 |
 | Colombia | 16 | 16 | 18 | 20 |
@@ -87,14 +89,16 @@
 | Guernsey | 16 | 16 | 18 | 20 |
 | Isla de Man | 16 | 16 | 18 | 20 |
 | Italia | 16 | 16 | 18 | 20 |
-| Jamaica | 16 | 16 | 18 | 20 |
 | Jersey | 16 | 16 | 18 | 20 |
+| Kuwait | 16 | 16 | 18 | 20 |
 | Liechtenstein | 16 | 16 | 18 | 20 |
 | Luxemburgo | 16 | 16 | 18 | 20 |
 | México | 16 | 16 | 18 | 20 |
 | Moldavia | 16 | 16 | 18 | 20 |
 | Mónaco | 16 | 16 | 18 | 20 |
+| Omán | 16 | 16 | 18 | 20 |
 | Panamá | 16 | 16 | 18 | 20 |
+| Polonia | 16 | 16 | 18 | 20 |
 | Portugal | 16 | 16 | 18 | 20 |
 | Rumania | 16 | 16 | 18 | 20 |
 | Rusia | 16 | 16 | 18 | 20 |
@@ -107,18 +111,18 @@
 | Trinidad y Tobago | 16 | 16 | 18 | 20 |
 | Turquía | 16 | 16 | 18 | 20 |
 | Uruguay | 16 | 16 | 18 | 20 |
-| Brunéi | 62 | 62 | 18 | 62 |
-| Chipre | 62 | 62 | 18 | 62 |
-| Israel | 62 | 62 | 18 | 62 |
-| Malasia | 62 | 62 | 18 | 62 |
-| Ucrania | 62 | 62 | 18 | 62 |
-| Hong Kong | 112 | 112 | 18 | 75 |
-| Kazajistán | 112 | 112 | 18 | 75 |
-| Macao | 112 | 112 | 18 | 75 |
-| Malta | 112 | 112 | 18 | 75 |
-| Sudáfrica | 112 | 112 | 18 | 75 |
-| Tailandia | 112 | 112 | 18 | 75 |
-| Uzbekistán | 112 | 112 | 18 | 75 |
+| Brunéi | 66 | 66 | 18 | 66 |
+| Chipre | 66 | 66 | 18 | 66 |
+| Israel | 66 | 66 | 18 | 66 |
+| Malasia | 66 | 66 | 18 | 66 |
+| Ucrania | 66 | 66 | 18 | 66 |
+| Hong Kong | 113 | 113 | 18 | 80 |
+| Kazajistán | 113 | 113 | 18 | 80 |
+| Macao | 113 | 113 | 18 | 80 |
+| Malta | 113 | 113 | 18 | 80 |
+| Sudáfrica | 113 | 113 | 18 | 80 |
+| Tailandia | 113 | 113 | 18 | 80 |
+| Uzbekistán | 113 | 113 | 18 | 80 |
 | Azerbaiyán | 150 | 150 | 18 | 129 |
 | Filipinas | 150 | 150 | 18 | 129 |
 | Sri Lanka | 150 | 150 | 18 | 129 |

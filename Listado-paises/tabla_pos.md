@@ -25,9 +25,11 @@
 | Argentina | español | estado | 99.1 | 89.7 | 4 | 5 | 5 | 1 022 971 | 4.7448 | 20 | no |  |
 | Bahamas | inglés | estado | — | 92.5 | 4 | 5 | 5 | 1 126 448 | 41.8620 | 20 | no |  |
 | Barbados | inglés | estado | — | 70.4 | 4 | 5 | 5 | 1 126 448 | 41.8620 | 20 | no |  |
+| Baréin | árabe; inglés | estado | 97.8 | 100.0 | 4 | 5 | 5 | 1 042 020 | 0.6679 | 20 | no | internet universal e IDH alto, como los demás países del Golfo |
 | Bermudas | inglés | territorio | — | — | 4 | 5 | 5 | 1 126 448 | 41.8620 | 20 | no |  |
 | Bielorrusia | ruso; bielorruso | estado | 99.9 | 94.3 | 4 | 5 | 5 | 3 455 957 | 6.6954 | 20 | no |  |
 | Brasil | portugués | estado | 94.8 | 84.5 | 4 | 5 | 5 | 1 545 443 | 2.4899 | 20 | no | Mercado editorial amplio |
+| Catar | árabe; inglés | estado | 97.8 | 98.1 | 4 | 5 | 5 | 1 042 020 | 0.6679 | 20 | no | internet universal e IDH alto, como los demás países del Golfo |
 | Chequia | checo | estado | — | 87.7 | 4 | 5 | 5 | 4 162 402 | 1.1277 | 20 | no |  |
 | Chile | español | estado | 96.4 | 95.6 | 4 | 5 | 5 | 1 022 971 | 4.7448 | 20 | no |  |
 | Colombia | español | estado | 95.3 | 79.3 | 4 | 5 | 5 | 1 022 971 | 4.7448 | 20 | no |  |
@@ -45,14 +47,16 @@
 | Guernsey | inglés | territorio | — | — | 4 | 5 | 5 | 1 126 448 | 41.8620 | 20 | no |  |
 | Isla de Man | inglés | territorio | — | — | 4 | 5 | 5 | 1 126 448 | 41.8620 | 20 | no |  |
 | Italia | italiano | estado | 99.3 | 89.2 | 4 | 5 | 5 | 1 020 333 | 2.4622 | 20 | no |  |
-| Jamaica | inglés; criollo jamaiquino | estado | — | 90.1 | 4 | 5 | 5 | 1 126 448 | 41.8620 | 20 | no |  |
 | Jersey | inglés | territorio | — | — | 4 | 5 | 5 | 1 126 448 | 41.8620 | 20 | no |  |
+| Kuwait | árabe; inglés | estado | 96.5 | 100.0 | 4 | 5 | 5 | 1 042 020 | 0.6679 | 20 | no | internet universal e IDH alto, como los demás países del Golfo |
 | Liechtenstein | alemán | estado | — | 98.3 | 4 | 5 | 5 | 3 810 118 | 5.7252 | 20 | no | Mercado editorial pequeño |
 | Luxemburgo | francés; alemán; luxemburgués | estado | — | 99.1 | 4 | 5 | 5 | 708 727 | 4.6769 | 20 | no |  |
 | México | español | estado | 95.9 | 83.1 | 4 | 5 | 5 | 1 022 971 | 4.7448 | 20 | no |  |
 | Moldavia | rumano; ruso | estado | 99.4 | 77.4 | 4 | 5 | 5 | 942 151 | 0.5730 | 20 | no |  |
 | Mónaco | francés | estado | — | 99.0 | 4 | 5 | 5 | 708 727 | 4.6769 | 20 | no | Mercado editorial pequeño |
+| Omán | árabe; inglés | estado | 97.3 | 95.3 | 4 | 5 | 5 | 1 042 020 | 0.6679 | 20 | no | internet universal e IDH alto, como los demás países del Golfo |
 | Panamá | español | estado | 96.3 | 72.8 | 4 | 5 | 5 | 1 022 971 | 4.7448 | 20 | no |  |
+| Polonia | polaco | estado | — | 88.6 | 4 | 5 | 5 | 546 602 | 2.0329 | 20 | no | mercado editorial grande y lectores numerosos |
 | Portugal | portugués | estado | 94.5 | 88.5 | 4 | 5 | 5 | 1 545 443 | 2.4899 | 20 | no |  |
 | Rumania | rumano | estado | 99.2 | 91.3 | 4 | 5 | 5 | 942 151 | 0.5730 | 20 | no |  |
 | Rusia | ruso | estado | 99.9 | 94.4 | 4 | 5 | 5 | 3 455 957 | 6.6954 | 20 | no |  |
@@ -76,14 +80,13 @@
 | Israel | hebreo; árabe; inglés | estado | — | 88.2 | 4 | 5 | 4 | 376 192 | 0.2567 | 16 | no | IP por árabe (mejor recurso listado). |
 | Letonia | letón | estado | 99.9 | 92.7 | 4 | 4 | 4 | 330 486 | 0.0886 | 16 | no |  |
 | Malasia | malayo; inglés; chino | estado | 95.8 | 98.0 | 4 | 5 | 4 | 169 728 | 1.1800 | 16 | no | IP por inglés (mejor recurso listado). |
+| Montenegro | montenegrino (serbocroata); serbio | estado | 98.5 | 88.9 | 4 | 4 | 4 | 297 082 | 0.5279 | 16 | no | alfabetización e IDH altos |
 | Serbia | serbio | estado | 99.3 | 87.7 | 4 | 4 | 4 | 297 082 | 0.5279 | 16 | no |  |
 | Ucrania | ucraniano; ruso | estado | — | 82.5 | 4 | 5 | 4 | 231 916 | 0.8138 | 16 | no | IP por ruso (mejor recurso listado). |
 | Argelia | árabe; francés | estado | — | 77.4 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
-| Baréin | árabe; inglés | estado | 97.8 | 100.0 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
 | Belice | inglés; español | estado | 87.9 | 80.0 | 3 | 5 | 5 | 1 126 448 | 41.8620 | 15 | no |  |
 | Bolivia | español; quechua; aimara | estado | 95.5 | 79.7 | 3 | 5 | 5 | 1 022 971 | 4.7448 | 15 | no |  |
 | Cabo Verde | portugués; criollo caboverdiano | estado | 88.5 | 74.7 | 3 | 5 | 5 | 1 545 443 | 2.4899 | 15 | no |  |
-| Catar | árabe; inglés | estado | 97.8 | 98.1 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
 | Corea del Norte | coreano | estado | — | — | 3 | 5 | 5 | 615 756 | 0.8396 | 15 | no | El acceso a texto de Corea del Norte es un problema de IO, no de IP |
 | Dominica | inglés; criollo dominiqués | estado | — | 82.0 | 3 | 5 | 5 | 1 126 448 | 41.8620 | 15 | no |  |
 | Egipto | árabe; árabe egipcio | estado | 79.5 | 74.6 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
@@ -95,16 +98,14 @@
 | Honduras | español | estado | 88.2 | 58.6 | 3 | 5 | 5 | 1 022 971 | 4.7448 | 15 | no |  |
 | Irak | árabe; kurdo | estado | 84.1 | 81.5 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
 | Irán | persa | estado | 88.9 | 85.3 | 3 | 5 | 5 | 654 699 | 0.6934 | 15 | no | Mercado editorial grande |
+| Jamaica | inglés; criollo jamaiquino | estado | — | 90.1 | 3 | 5 | 5 | 1 126 448 | 41.8620 | 15 | no | mercado lector menor que el que sugiere su IDH |
 | Jordania | árabe; inglés | estado | 94.8 | 95.6 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
-| Kuwait | árabe; inglés | estado | 96.5 | 100.0 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
 | Líbano | árabe; francés; inglés | estado | 92.0 | 80.6 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
 | Libia | árabe | estado | — | 82.0 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
 | Mauricio | inglés; francés; criollo mauriciano | estado | 94.3 | 73.3 | 3 | 5 | 5 | 1 126 448 | 41.8620 | 15 | no |  |
 | Nicaragua | español | estado | 87.3 | 61.4 | 3 | 5 | 5 | 1 022 971 | 4.7448 | 15 | no |  |
-| Omán | árabe; inglés | estado | 97.3 | 95.3 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
 | Palestina | árabe; árabe palestino | entidad disputada | 97.9 | 86.6 | 3 | 5 | 5 | 1 042 020 | 0.6679 | 15 | no |  |
 | Perú | español; quechua | estado | 93.7 | 82.0 | 3 | 5 | 5 | 1 022 971 | 4.7448 | 15 | no |  |
-| Polonia | polaco | estado | — | 88.6 | 3 | 5 | 5 | 546 602 | 2.0329 | 15 | no |  |
 | Puerto Rico | español; inglés | territorio | 92.4 | — | 3 | 5 | 5 | 1 022 971 | 4.7448 | 15 | no | El mercado editorial local es pequeño |
 | República Dominicana | español | estado | 94.0 | 91.0 | 3 | 5 | 5 | 1 022 971 | 4.7448 | 15 | no |  |
 | Reunión | francés; criollo reunionés | territorio | — | — | 3 | 5 | 5 | 708 727 | 4.6769 | 15 | no |  |
@@ -127,7 +128,6 @@
 | Lituania | lituano | estado | 99.8 | 89.2 | 4 | 3 | 3 | 75 403 | 0.1700 | 12 | no |  |
 | Macao | chino cantonés; portugués; chino | territorio | 96.5 | 89.8 | 4 | 5 | 3 | 13 918 | — | 12 | no | IP por portugués (mejor recurso listado). |
 | Malta | maltés; inglés | estado | 93.3 | 93.9 | 4 | 5 | 3 | 44 162 | 0.0032 | 12 | no | IP por inglés (mejor recurso listado). |
-| Montenegro | montenegrino (serbocroata); serbio | estado | 98.5 | 88.9 | 3 | 4 | 4 | 297 082 | 0.5279 | 12 | no |  |
 | Sudáfrica | zulú; inglés; afrikáans; xhosa | estado | 91.2 | 78.4 | 4 | 5 | 3 | 24 028 | 0.0018 | 12 | no | IP por inglés (mejor recurso listado). |
 | Tailandia | tailandés; inglés | estado | 91.1 | 90.9 | 4 | 5 | 3 | 99 545 | 0.3577 | 12 | no | IP por inglés (mejor recurso listado). La segmentación sin espacios exige herramientas |
 | Uzbekistán | uzbeko; ruso | estado | 100.0 | 89.5 | 4 | 5 | 3 | 14 451 | 0.0311 | 12 | no | IP por ruso (mejor recurso listado). |
