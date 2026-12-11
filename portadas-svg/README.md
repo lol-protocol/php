@@ -149,7 +149,7 @@ ejemplos/entradas/imagenes/      las imágenes y el logo de los ejemplos (ilustr
 docs/                    la documentación por temas
 pruebas/ejecutar.php     corre las pruebas, sin dependencias
 pruebas/temas/           las pruebas, por temas (libro, lista, fuentes, dibujos, color, texto)
-pruebas/ayudas.php       aserciones y funciones que comparten las pruebas
+pruebas/ayudas/          aserciones, libros de ejemplo, geometría y huellas que comparten las pruebas
 pruebas/dibujos.json     huellas de los dibujos, para que no cambien sin querer
 ```
 

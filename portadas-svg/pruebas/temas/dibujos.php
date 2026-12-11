@@ -13,7 +13,7 @@ use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Catalogo;
 use PortadasSvg\Salida\Generador;
 
-/** Pruebas de los adornos, los motivos, los colores por categoría y las huellas de los dibujos. Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas de los adornos, los motivos, los colores por categoría y las huellas de los dibujos. Las funciones auxiliares están en ../ayudas/. */
 
 
 return [

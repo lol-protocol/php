@@ -8,7 +8,7 @@ use PortadasSvg\Cli\Cli;
 use PortadasSvg\Libro\Libro;
 use PortadasSvg\Libro\Lista;
 
-/** Pruebas de la lista CSV y la línea de comandos. Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas de la lista CSV y la línea de comandos. Las funciones auxiliares están en ../ayudas/. */
 
 
 return [

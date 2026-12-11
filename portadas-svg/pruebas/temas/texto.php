@@ -9,7 +9,7 @@ use PortadasSvg\Salida\Generador;
 use PortadasSvg\Texto\MedidorFijo;
 use PortadasSvg\Texto\Texto;
 
-/** Pruebas de el texto (ajuste, escapes, geometría de la maqueta) y el SVG. Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas de el texto (ajuste, escapes, geometría de la maqueta) y el SVG. Las funciones auxiliares están en ../ayudas/. */
 
 
 return [

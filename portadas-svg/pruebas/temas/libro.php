@@ -10,7 +10,7 @@ use PortadasSvg\Libro\Catalogo;
 use PortadasSvg\Libro\Libro;
 use PortadasSvg\Salida\Generador;
 
-/** Pruebas de el libro, sus medidas, la ficha, el catálogo y la salida de las piezas. Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas de el libro, sus medidas, la ficha, el catálogo y la salida de las piezas. Las funciones auxiliares están en ../ayudas/. */
 
 
 return [

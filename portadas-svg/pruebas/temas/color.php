@@ -9,7 +9,7 @@ use PortadasSvg\Dibujo\Ean13;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Salida\Generador;
 
-/** Pruebas de los colores y los degradados. Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas de los colores y los degradados. Las funciones auxiliares están en ../ayudas/. */
 
 
 return [

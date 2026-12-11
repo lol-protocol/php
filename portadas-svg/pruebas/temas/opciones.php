@@ -8,7 +8,7 @@ use PortadasSvg\Cli\Opciones;
 use PortadasSvg\Cli\UsoIncorrecto;
 use PortadasSvg\Salida\Generador;
 
-/** Pruebas de la lectura de las opciones del CLI y de los ayudantes de archivos y números. Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas de la lectura de las opciones del CLI y de los ayudantes de archivos y números. Las funciones auxiliares están en ../ayudas/. */
 
 
 /**

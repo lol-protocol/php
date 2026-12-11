@@ -6,11 +6,13 @@ declare(strict_types=1);
  * Pruebas de portadas-svg, sin dependencias. Uso: php pruebas/ejecutar.php
  *
  * Las pruebas están en pruebas/temas/*.php (cada archivo devuelve un arreglo nombre => función) y las funciones que
- * comparten, en pruebas/ayudas.php. Con --actualizar-dibujos se regenera pruebas/dibujos.json.
+ * comparten, en pruebas/ayudas/. Con --actualizar-dibujos se regenera pruebas/dibujos.json.
  */
 
 require __DIR__ . '/../src/autocarga.php';
-require __DIR__ . '/ayudas.php';
+foreach (glob(__DIR__ . '/ayudas/*.php') ?: [] as $ayuda) {
+    require $ayuda;
+}
 
 /** @var array<string, callable(): void> $pruebas */
 $pruebas = [];

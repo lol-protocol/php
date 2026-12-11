@@ -12,7 +12,7 @@ use PortadasSvg\Salida\Generador;
 use PortadasSvg\Texto\Fuentes;
 use PortadasSvg\Texto\OrdenVisual;
 
-/** Pruebas del diseño: formatos con nombre, tema, volumen, imagen, logo y las plantillas ilustrada y cartel. Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas del diseño: formatos con nombre, tema, volumen, imagen, logo y las plantillas ilustrada y cartel. Las funciones auxiliares están en ../ayudas/. */
 
 
 /** Un PNG de 1×1, para probar la incrustación sin depender de ningún archivo del repositorio. */

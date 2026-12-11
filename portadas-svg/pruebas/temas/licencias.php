@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use PortadasSvg\Apoyo\Rutas;
 
-/** Pruebas de las licencias de las fuentes incrustadas. Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas de las licencias de las fuentes incrustadas. Las funciones auxiliares están en ../ayudas/. */
 
 return [
     'Cada fuente que se incrusta tiene su licencia y su fila en fuentes/licencias/ORIGEN.md' => function (): void {

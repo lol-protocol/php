@@ -9,7 +9,7 @@ use PortadasSvg\Salida\Generador;
 use PortadasSvg\Texto\Anchos;
 use PortadasSvg\Texto\Fuentes;
 
-/** Pruebas de las fuentes, el ancho del texto, el texto a trazos y los otros alfabetos. Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas de las fuentes, el ancho del texto, el texto a trazos y los otros alfabetos. Las funciones auxiliares están en ../ayudas/. */
 
 
 return [

@@ -13,7 +13,7 @@ use PortadasSvg\Salida\Generador;
 use PortadasSvg\Texto\MedidorFijo;
 use PortadasSvg\Texto\Texto;
 
-/** Pruebas de los avisos, el idioma de la ficha y los datos que se validan (ISBN, largos, contraste). Las funciones auxiliares están en ../ayudas.php. */
+/** Pruebas de los avisos, el idioma de la ficha y los datos que se validan (ISBN, largos, contraste). Las funciones auxiliares están en ../ayudas/. */
 
 
 return [
