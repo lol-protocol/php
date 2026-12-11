@@ -163,13 +163,13 @@ class AnimationTestSuite {
     }
   }
 
-  // Test 7: Verificar data.js
+  // Test 7: Verificar catalog.js
   async testDataFile() {
-    const testName = 'Data Test: Archivo data.js contiene 36 animaciones';
+    const testName = 'Data Test: Archivo catalog.js contiene 36 animaciones';
     try {
-      const response = await fetch('../src/animations/data.js');
+      const response = await fetch('../data/catalog.js');
       if (!response.ok) {
-        this.failed('Data', testName, 'data.js no accesible');
+        this.failed('Data', testName, 'catalog.js no accesible');
         return;
       }
 
@@ -179,10 +179,10 @@ class AnimationTestSuite {
       if (initialCount >= 36) {
         this.passed('Data', testName);
       } else {
-        this.failed('Data', testName, `Solo se encontraron ${initialCount} animaciones en data.js`);
+        this.failed('Data', testName, `Solo se encontraron ${initialCount} animaciones en catalog.js`);
       }
     } catch (err) {
-      this.failed('Data', testName, 'Error al leer data.js');
+      this.failed('Data', testName, 'Error al leer catalog.js');
     }
   }
 
