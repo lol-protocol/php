@@ -27,7 +27,7 @@ from construccion.informes import hacer_hojas, imprimir_resumen, validar_archivo
 from construccion.proceso import procesar_piezas
 from plantillas import NOMBRES_ARQUETIPOS, PALETAS
 from qa import validar_frases, validar_taxonomia
-from rutas import cargar_yaml
+from rutas import del_catalogo, taxonomia
 
 
 def _argumentos(argv):
@@ -42,7 +42,7 @@ def _argumentos(argv):
 
 
 def _taxonomia_valida(config, animos):
-    motivos = cargar_yaml(ajustes.CATALOGO / "motivos.yaml")
+    motivos = del_catalogo("motivos.yaml", ajustes.CATALOGO)
     problemas = validar_taxonomia(config, motivos, animos, set(NOMBRES_ARQUETIPOS), PALETAS)
     problemas += [f"frases: {p}" for p in validar_frases(cargar_frases(), tx.soporta)]
     for p in problemas:
@@ -52,7 +52,7 @@ def _taxonomia_valida(config, animos):
 
 def main(argv=None):
     ap, args = _argumentos(argv)
-    config = cargar_yaml(ajustes.CATALOGO / "taxonomia.yaml")
+    config = taxonomia(ajustes.CATALOGO)
     animos = cargar_animos()
     if not _taxonomia_valida(config, animos):
         return 1

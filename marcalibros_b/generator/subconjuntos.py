@@ -16,7 +16,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otBase
-from rutas import CATALOGO, cargar_yaml
+from rutas import del_catalogo
 
 BASICOS = " ,.;:!?-—()«»“”‘’、。，．；：！？「」『』（）·"
 
@@ -50,8 +50,8 @@ def main(argv=None):
     ap.add_argument("--origen", required=True, type=Path)
     ap.add_argument("--comprobar", action="store_true", help="solo verifica que cada subconjunto cubre sus caracteres")
     a = ap.parse_args(argv)
-    esc = cargar_yaml(CATALOGO / "escrituras.yaml")
-    frases = cargar_yaml(CATALOGO / "frases.yaml")
+    esc = del_catalogo("escrituras.yaml")
+    frases = del_catalogo("frases.yaml")
     carpeta = Path(__file__).with_name("fuentes")
     mal = 0
     for clave, datos in esc["fuentes"].items():

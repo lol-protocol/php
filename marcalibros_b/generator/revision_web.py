@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image
 
 from scene import CELDA_REVISION
-from rutas import RAIZ, CATALOGO, cargar_yaml, cargar_json
+from rutas import CATALOGO, RAIZ, del_catalogo, entradas_del_manifest, taxonomia
 
 SALIDA = CATALOGO / "revision" / "web"
 CELDA = CELDA_REVISION  # vistas de revisión que guarda el build
@@ -23,9 +23,9 @@ COLUMNAS = 20
 
 
 def main():
-    config = cargar_yaml(CATALOGO / "taxonomia.yaml")
-    motivos = cargar_yaml(CATALOGO / "motivos.yaml")
-    manifiesto = {e["id"]: e for e in cargar_json(CATALOGO / "manifest.json")["entradas"]}
+    config = taxonomia()
+    motivos = del_catalogo("motivos.yaml")
+    manifiesto = {e["id"]: e for e in entradas_del_manifest()}
     (SALIDA / "sprites").mkdir(parents=True, exist_ok=True)
 
     movimientos, autores, piezas = [], [], []

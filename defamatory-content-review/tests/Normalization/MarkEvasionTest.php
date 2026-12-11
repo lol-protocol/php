@@ -7,6 +7,7 @@ use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Normalization\AccentFolding;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Letras tachadas, subrayadas, encerradas o con marcas apiladas (zalgo), letras con
@@ -15,8 +16,6 @@ use PHPUnit\Framework\TestCase;
  */
 class MarkEvasionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<string,array{string}> */
     public static function disguised(): array
     {
@@ -40,7 +39,7 @@ class MarkEvasionTest extends TestCase
     #[DataProvider('disguised')]
     public function testChatSeesTheInsult(string $line): void
     {
-        $result = ChatLineReviewer::create(self::CONFIG_DIR, 'spa')->review($line);
+        $result = ChatLineReviewer::create(Paths::config(), 'spa')->review($line);
 
         $this->assertSame('reject', $result->getDecision(), bin2hex($line));
         $this->assertContains('puta', array_column($result->getMatches(), 'original'));
@@ -48,7 +47,7 @@ class MarkEvasionTest extends TestCase
 
     public function testNamesWithAnInvalidByteAreNotValid(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
 
         $this->assertFalse($reviewer->validateName("Puta\xff")->isValid());
         $this->assertFalse($reviewer->validateFullName('Juan', "Puta\xff")->isValid());
@@ -59,6 +58,6 @@ class MarkEvasionTest extends TestCase
     {
         $this->assertSame('cancion', AccentFolding::fold('canción', 'spa'));
         $this->assertSame('ạ', AccentFolding::fold('ạ', 'vie'), 'en vietnamita el punto es parte de la letra');
-        $this->assertSame('approve', ChatLineReviewer::create(self::CONFIG_DIR, 'spa')->review('el pingüino y la canción')->getDecision());
+        $this->assertSame('approve', ChatLineReviewer::create(Paths::config(), 'spa')->review('el pingüino y la canción')->getDecision());
     }
 }

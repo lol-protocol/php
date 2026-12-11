@@ -7,12 +7,11 @@ use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Normalization\EvasionCleaner;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** Trucos de Unicode que no cambian cómo se ve un insulto (EvasionCleaner). */
 class UnicodeEvasionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<string,array{string}> */
     public static function disguisedInsults(): array
     {
@@ -33,7 +32,7 @@ class UnicodeEvasionTest extends TestCase
     #[DataProvider('disguisedInsults')]
     public function testChatSeesThroughTheDisguise(string $line): void
     {
-        $result = ChatLineReviewer::create(self::CONFIG_DIR, 'spa')->review("eres una {$line}");
+        $result = ChatLineReviewer::create(Paths::config(), 'spa')->review("eres una {$line}");
 
         $this->assertNotSame('approve', $result->getDecision(), $line);
         $this->assertStringNotContainsString($line, $result->censored(), 'se censura lo que se escribió');
@@ -42,12 +41,12 @@ class UnicodeEvasionTest extends TestCase
     #[DataProvider('disguisedInsults')]
     public function testNamesSeeThroughTheDisguise(string $word): void
     {
-        $this->assertFalse(DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa')->validateName($word)->isValid(), $word);
+        $this->assertFalse(DefamatoryContentReviewer::create(Paths::config(), 'spa')->validateName($word)->isValid(), $word);
     }
 
     public function testNameFusionSeesThroughTheDisguise(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
 
         foreach ([["Elba", "G\u{0456}na"], ["Elba", "Gi\u{200B}na"], ['Ｅｌｂａ', 'Ｇｉｎａ']] as [$first, $last]) {
             $this->assertFalse($reviewer->validateFullName($first, $last)->isValid(), "{$first} {$last}");
@@ -66,6 +65,6 @@ class UnicodeEvasionTest extends TestCase
 
     public function testRussianInsultsStillWork(): void
     {
-        $this->assertNotSame('approve', ChatLineReviewer::create(self::CONFIG_DIR, 'rus')->review('ты свинья')->getDecision());
+        $this->assertNotSame('approve', ChatLineReviewer::create(Paths::config(), 'rus')->review('ты свинья')->getDecision());
     }
 }

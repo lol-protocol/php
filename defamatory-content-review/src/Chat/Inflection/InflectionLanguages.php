@@ -2,6 +2,33 @@
 
 namespace DefamatoryContentReview\Chat\Inflection;
 
+use DefamatoryContentReview\Chat\Inflection\Languages\ArabicInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\BulgarianInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\CzechInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\DanishInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\DutchInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\EnglishInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\FinnishInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\FrenchInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\GermanInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\GreekInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\HebrewInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\HindiInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\HungarianInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\IcelandicInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\ItalianInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\NorwegianInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\PolishInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\PortugueseInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\RomanianInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\RussianInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\SlovakInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\SpanishInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\SwedishInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\TagalogInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\TurkishInflection;
+use DefamatoryContentReview\Chat\Inflection\Languages\UkrainianInflection;
+
 /**
  * Qué idiomas tienen reglas de flexión (TopicInflection) y cómo se etiquetan sus formas, en una sola tabla
  * `idioma => [clase, etiqueta]`. La etiqueta es la de toda forma distinta del lema: `null` si se distingue

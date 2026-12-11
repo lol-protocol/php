@@ -30,15 +30,16 @@ final class Libro
         'isbn' => 40, 'epoca' => 100, 'cita' => 1000, 'contratapa' => 5000, 'solapa_contratapa' => 3000, 'solapa_portada' => 3000,
     ];
     private const MAXIMO_POR_DEFECTO = 200;
+    /** Los sentidos en que se puede girar el texto del lomo. */
+    private const LOMO_DIRECCIONES = ['arriba-abajo', 'abajo-arriba'];
+    /** Los temas de color que se pueden pedir (vacío es no pedir ninguno). */
+    private const TEMAS = ['', 'claro', 'oscuro'];
     /** Tono (en grados) de la paleta de un tema pedido sin categoría: el crema de la plantilla clásica. */
     private const TONO_NEUTRO = 41.0;
     /** Formatos con nombre (ancho × alto de corte, en mm) para no escribir las medidas. */
     public const FORMATOS = ['novela' => [135.0, 210.0], 'bolsillo' => [110.0, 178.0], 'a5' => [148.0, 210.0], 'a6' => [105.0, 148.0], 'ebook' => [100.0, 160.0]];
-    /** Tamaño máximo de una imagen, en bytes. */
-    private const IMAGEN_MAXIMA = 2_000_000;
     /** Opacidad por defecto de la imagen cuando es marca de agua. */
     public const IMAGEN_OPACIDAD = 0.25;
-    private const IMAGEN_TIPOS = ['svg' => 'image/svg+xml', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'gif' => 'image/gif', 'webp' => 'image/webp'];
 
     /** @param array{fondo: string, texto: string, acento: string} $colores */
     private function __construct(
@@ -78,13 +79,7 @@ final class Libro
 
     public static function desdeArchivo(string $ruta): self
     {
-        if (!is_file($ruta) || !is_readable($ruta)) {
-            throw new \InvalidArgumentException("$ruta: no existe o no se puede leer.");
-        }
-        $contenido = file_get_contents($ruta);
-        if ($contenido === false) {
-            throw new \InvalidArgumentException("No se pudo leer $ruta.");
-        }
+        $contenido = Archivos::leerONulo($ruta) ?? throw new \InvalidArgumentException("$ruta: no existe o no se puede leer.");
         try {
             $datos = json_decode($contenido, true, 512, JSON_THROW_ON_ERROR);
         } catch (\JsonException $error) {
@@ -95,7 +90,7 @@ final class Libro
             throw new \InvalidArgumentException("$ruta: el JSON debe ser un objeto con los datos del libro, no una lista ni un valor suelto.");
         }
 
-        return self::desdeArray(pathinfo($ruta, PATHINFO_FILENAME), self::rutasDesde(dirname($ruta), self::clavesDeTexto($datos)));
+        return self::desdeArray(pathinfo($ruta, PATHINFO_FILENAME), self::rutasDesde(dirname($ruta), Campos::conClavesDeTexto($datos)));
     }
 
     /**
@@ -119,227 +114,173 @@ final class Libro
     /** @param array<string, mixed> $datos */
     public static function desdeArray(string $id, array $datos): self
     {
-        $titulo = self::cadena($datos, 'titulo');
-        $autor = self::cadena($datos, 'autor');
+        $c = new Campos($id, Campos::conClavesDeTexto($datos));
+        $titulo = self::texto($c, 'titulo');
+        $autor = self::texto($c, 'autor');
         if ($titulo === '' || $autor === '') {
-            throw new \InvalidArgumentException("$id: 'titulo' y 'autor' son obligatorios.");
+            throw $c->error("'titulo' y 'autor' son obligatorios.");
         }
 
-        $plantilla = self::cadena($datos, 'plantilla', 'clasica');
-        $tradicion = self::clasificacion($id, $datos, 'tradicion', Catalogo::tradicion(...));
-        $categoria = self::clasificacion($id, $datos, 'categoria', Catalogo::categoria(...));
-        $tema = self::cadena($datos, 'tema');
-        if (!in_array($tema, ['', 'claro', 'oscuro'], true)) {
-            throw new \InvalidArgumentException("$id: 'tema' debe ser claro u oscuro, no «{$tema}».");
+        $plantilla = self::texto($c, 'plantilla', 'clasica');
+        $tradicion = self::clasificacion($c, 'tradicion', Catalogo::tradicion(...));
+        $categoria = self::clasificacion($c, 'categoria', Catalogo::categoria(...));
+        $colores = self::colores($c, $plantilla, $categoria);
+        $idioma = self::texto($c, 'idioma', 'es');
+        if (preg_match('/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/D', $idioma) !== 1) {
+            throw $c->error("'idioma' debe ser un código como es, en o pt-BR.");
         }
-        // Sin colores propios, los de la categoría (con el tema pedido); sin categoría, los de la plantilla, o los de un
-        // tono neutro si se pidió un tema.
-        $objeto = Plantilla::crear($plantilla);
+        $direccion = self::texto($c, 'lomo_direccion', 'arriba-abajo');
+        if (!in_array($direccion, self::LOMO_DIRECCIONES, true)) {
+            throw $c->error("'lomo_direccion' debe ser " . implode(' o ', self::LOMO_DIRECCIONES) . '.');
+        }
+
+        return new self(
+            id: $id,
+            textos: self::textos($c, $titulo, $autor, $tradicion, $categoria, $idioma),
+            formato: self::formato($c),
+            plantilla: $plantilla,
+            colores: $colores,
+            degradado: $c->tiene('degradado') ? $c->conId(static fn (): Degradado => Degradado::desdeArray($c->objeto('degradado'), $colores['fondo'], $colores['texto'])) : null,
+            lomoDireccion: $direccion,
+            idioma: $idioma,
+            tradicion: $tradicion['slug'] ?? null,
+            categoria: $categoria['slug'] ?? null,
+            imagen: RutaDeImagen::leer($c, 'imagen'),
+            logo: RutaDeImagen::leer($c, 'logo'),
+            imagenOpacidad: $c->numero('imagen_opacidad', self::IMAGEN_OPACIDAD, 0.0, 1.0),
+        );
+    }
+
+    /**
+     * Los colores del libro: sin colores propios, los de la categoría (con el tema pedido); sin categoría, los de la
+     * plantilla, o los de un tono neutro si se pidió un tema. Lo que el libro da en `colores` manda sobre todo eso.
+     *
+     * @param array{slug: string, nombre: string, familia: string, tono: int}|null $categoria
+     * @return array{fondo: string, texto: string, acento: string}
+     */
+    private static function colores(Campos $c, string $plantilla, ?array $categoria): array
+    {
+        $tema = self::texto($c, 'tema');
+        if (!in_array($tema, self::TEMAS, true)) {
+            throw $c->error("'tema' debe ser claro u oscuro, no «{$tema}».");
+        }
+        $objeto = $c->conId(static fn (): Plantilla => Plantilla::crear($plantilla));
         $colores = match (true) {
             $categoria !== null => $objeto->paletaConTema($categoria['tono'], $tema === '' ? null : $tema),
             $tema !== '' => $objeto->paletaConTema(self::TONO_NEUTRO, $tema),
             default => $objeto->coloresPorDefecto(),
         };
-        foreach (self::objeto($datos, 'colores') as $rol => $color) {
+        foreach ($c->objeto('colores') as $rol => $color) {
             if (!array_key_exists($rol, $colores)) {
-                throw new \InvalidArgumentException("$id: el color '$rol' no existe; usa fondo, texto o acento.");
+                throw $c->error("el color '$rol' no existe; usa fondo, texto o acento.");
             }
             if (!is_string($color) || !Color::valido($color)) {
-                throw new \InvalidArgumentException("$id: el color '$rol' debe ser #rrggbb.");
+                throw $c->error("el color '$rol' debe ser #rrggbb.");
             }
             $colores[$rol] = $color;
         }
 
-        $degradado = isset($datos['degradado'])
-            ? Degradado::desdeArray(self::objeto($datos, 'degradado'), $colores['fondo'], $colores['texto'])
-            : null;
+        return $colores;
+    }
 
-        $nombreDeFormato = $datos['formato'] ?? null;
-        if (is_string($nombreDeFormato)) {
-            $clave = Nombres::plegar($nombreDeFormato);
-            $medida = self::FORMATOS[$clave] ?? throw new \InvalidArgumentException("$id: el formato «{$nombreDeFormato}» no existe; usa " . implode(', ', array_keys(self::FORMATOS)) . ' o ancho_mm y alto_mm.');
-            $formato = ['ancho_mm' => $medida[0], 'alto_mm' => $medida[1]];
-        } else {
-            $formato = self::objeto($datos, 'formato');
-        }
-        $ancho = self::numero($formato, 'ancho_mm', 135.0, self::LADO_MINIMO, self::LADO_MAXIMO);
-        $alto = self::numero($formato, 'alto_mm', 210.0, self::LADO_MINIMO, self::LADO_MAXIMO);
-        $sangrado = self::numero($datos, 'sangrado_mm', 3.0, 0.0, self::SANGRADO_MAXIMO);
-
-        $solapas = self::numero($datos, 'solapas_mm', 0.0, 0.0);
+    /** Las medidas de corte, el sangrado, las solapas y el lomo (de `lomo_mm` o de las páginas y el grosor de la hoja). */
+    private static function formato(Campos $c): Formato
+    {
+        $corte = self::medidasDeCorte($c);
+        $ancho = $corte->numero('ancho_mm', 135.0, self::LADO_MINIMO, self::LADO_MAXIMO);
+        $alto = $corte->numero('alto_mm', 210.0, self::LADO_MINIMO, self::LADO_MAXIMO);
+        $solapas = $c->numero('solapas_mm', 0.0, 0.0);
         if ($solapas > 0.0 && $solapas < self::SOLAPA_MINIMA) {
-            throw new \InvalidArgumentException("$id: 'solapas_mm' debe ser 0 (sin solapas) o " . self::SOLAPA_MINIMA . ' o más.');
+            throw $c->error("'solapas_mm' debe ser 0 (sin solapas) o " . self::SOLAPA_MINIMA . ' o más.');
         }
         if ($solapas > $ancho) {
-            throw new \InvalidArgumentException("$id: 'solapas_mm' ($solapas mm) no puede ser mayor que el ancho de la portada ($ancho mm).");
+            throw $c->error("'solapas_mm' ($solapas mm) no puede ser mayor que el ancho de la portada ($ancho mm).");
         }
 
-        if (isset($datos['lomo_mm'])) {
-            $lomo = self::numero($datos, 'lomo_mm', null, 0.0, self::LOMO_MAXIMO);
-        } else {
-            $grosor = self::numero($datos, 'grosor_hoja_mm', 0.1, self::GROSOR_MINIMO, self::GROSOR_MAXIMO);
-            $lomo = ceil(self::numero($datos, 'paginas', null, 2.0) / 2) * $grosor;
-            if ($lomo > self::LOMO_MAXIMO) {
-                throw new \InvalidArgumentException("$id: con esas 'paginas' y ese 'grosor_hoja_mm' el lomo sale de " . round($lomo, 1) . ' mm, y el máximo es ' . self::LOMO_MAXIMO . " mm. Revisa los dos campos o da 'lomo_mm'.");
-            }
+        return new Formato(ancho: $ancho, alto: $alto, sangrado: $c->numero('sangrado_mm', 3.0, 0.0, self::SANGRADO_MAXIMO), solapas: $solapas, lomo: self::lomo($c));
+    }
+
+    /** `formato` es un nombre (`bolsillo`) o un objeto con `ancho_mm` y `alto_mm`; aquí siempre sale como objeto. */
+    private static function medidasDeCorte(Campos $c): Campos
+    {
+        if (!is_string($c->crudo('formato'))) {
+            return $c->dentroDe('formato');
+        }
+        $nombre = self::texto($c, 'formato');
+        $medida = self::FORMATOS[Nombres::plegar($nombre)] ?? throw $c->error("el formato «{$nombre}» no existe; usa " . implode(', ', array_keys(self::FORMATOS)) . ' o ancho_mm y alto_mm.');
+
+        return new Campos($c->id, ['ancho_mm' => $medida[0], 'alto_mm' => $medida[1]]);
+    }
+
+    private static function lomo(Campos $c): float
+    {
+        if ($c->tiene('lomo_mm')) {
+            return $c->numero('lomo_mm', null, 0.0, self::LOMO_MAXIMO);
+        }
+        $grosor = $c->numero('grosor_hoja_mm', 0.1, self::GROSOR_MINIMO, self::GROSOR_MAXIMO);
+        $lomo = ceil($c->numero('paginas', null, 2.0) / 2) * $grosor;
+        if ($lomo > self::LOMO_MAXIMO) {
+            throw $c->error("con esas 'paginas' y ese 'grosor_hoja_mm' el lomo sale de " . round($lomo, 1) . ' mm, y el máximo es ' . self::LOMO_MAXIMO . " mm. Revisa los dos campos o da 'lomo_mm'.");
         }
 
-        $direccion = self::cadena($datos, 'lomo_direccion', 'arriba-abajo');
-        if (!in_array($direccion, ['arriba-abajo', 'abajo-arriba'], true)) {
-            throw new \InvalidArgumentException("$id: 'lomo_direccion' debe ser arriba-abajo o abajo-arriba.");
-        }
+        return $lomo;
+    }
 
-        $idioma = self::cadena($datos, 'idioma', 'es');
-        if (preg_match('/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/D', $idioma) !== 1) {
-            throw new \InvalidArgumentException("$id: 'idioma' debe ser un código como es, en o pt-BR.");
-        }
+    /**
+     * Los textos del libro. Lo que se escribe a mano manda; la ficha rellena solo lo que quedó vacío, y solo si hay datos
+     * con los que armarla.
+     *
+     * @param array{slug: string, nombre: string}|null $tradicion
+     * @param array{slug: string, nombre: string, familia: string, tono: int}|null $categoria
+     */
+    private static function textos(Campos $c, string $titulo, string $autor, ?array $tradicion, ?array $categoria, string $idioma): Textos
+    {
+        $subtitulo = self::texto($c, 'subtitulo');
+        $traductor = self::texto($c, 'traductor');
+        $cita = self::texto($c, 'cita');
+        $paginas = $c->tiene('paginas') && (is_int($c->crudo('paginas')) || is_float($c->crudo('paginas'))) ? (int) $c->crudo('paginas') : null;
+        $ficha = new Ficha($titulo, $subtitulo, $autor, $traductor, self::texto($c, 'epoca'), $cita, $tradicion, $categoria, $paginas, $idioma);
+        $hayFicha = $ficha->hayDatos();
 
-        $subtitulo = self::cadena($datos, 'subtitulo');
-        $traductor = self::cadena($datos, 'traductor');
-        $paginas = isset($datos['paginas']) && (is_int($datos['paginas']) || is_float($datos['paginas'])) ? (int) $datos['paginas'] : null;
-        $ficha = new Ficha($titulo, $subtitulo, $autor, $traductor, self::cadena($datos, 'epoca'), self::cadena($datos, 'cita'), $tradicion, $categoria, $paginas, $idioma);
-
-        // Lo que se escribe a mano manda; la ficha rellena solo lo que quedó vacío, y solo si hay datos con
-        // los que armarla.
-        $textos = new Textos(
+        return new Textos(
             titulo: $titulo,
             subtitulo: $subtitulo,
             autor: $autor,
             traductor: $traductor,
-            editorial: self::cadena($datos, 'editorial'),
-            coleccion: self::cadena($datos, 'coleccion'),
-            isbn: self::cadena($datos, 'isbn'),
-            contratapa: self::cadena($datos, 'contratapa', $ficha->hayDatos() ? $ficha->contratapa() : ''),
-            solapaContratapa: self::cadena($datos, 'solapa_contratapa', $ficha->hayDatos() ? $ficha->solapaContratapa() : ''),
-            solapaPortada: self::cadena($datos, 'solapa_portada', $ficha->hayDatos() ? $ficha->solapaPortada() : ''),
-            cita: self::cadena($datos, 'cita'),
-            volumen: self::cadena($datos, 'volumen'),
-        );
-
-        return new self(
-            id: $id,
-            textos: $textos,
-            formato: new Formato(ancho: $ancho, alto: $alto, sangrado: $sangrado, solapas: $solapas, lomo: $lomo),
-            plantilla: $plantilla,
-            colores: $colores,
-            degradado: $degradado,
-            lomoDireccion: $direccion,
-            idioma: $idioma,
-            tradicion: $tradicion['slug'] ?? null,
-            categoria: $categoria['slug'] ?? null,
-            imagen: self::imagen($id, $datos, 'imagen'),
-            logo: self::imagen($id, $datos, 'logo'),
-            imagenOpacidad: self::numero($datos, 'imagen_opacidad', self::IMAGEN_OPACIDAD, 0.0, 1.0),
+            editorial: self::texto($c, 'editorial'),
+            coleccion: self::texto($c, 'coleccion'),
+            isbn: self::texto($c, 'isbn'),
+            contratapa: self::texto($c, 'contratapa', $hayFicha ? $ficha->contratapa() : ''),
+            solapaContratapa: self::texto($c, 'solapa_contratapa', $hayFicha ? $ficha->solapaContratapa() : ''),
+            solapaPortada: self::texto($c, 'solapa_portada', $hayFicha ? $ficha->solapaPortada() : ''),
+            cita: $cita,
+            volumen: self::texto($c, 'volumen'),
         );
     }
 
-    /**
-     * La ruta de una imagen del libro, ya comprobada: que exista, que sea de un tipo que se puede incrustar y que no
-     * pese demasiado. Un SVG no puede llevar scripts ni cargar nada de fuera. Null si el libro no la trae.
-     *
-     * @param array<string, mixed> $datos
-     */
-    private static function imagen(string $id, array $datos, string $campo): ?string
+    /** Un texto del libro, con el largo máximo que le toca (ver `MAXIMOS`). */
+    private static function texto(Campos $c, string $campo, string $defecto = ''): string
     {
-        $ruta = self::cadena($datos, $campo);
-        if ($ruta === '') {
-            return null;
-        }
-        $tipo = self::IMAGEN_TIPOS[strtolower(pathinfo($ruta, PATHINFO_EXTENSION))] ?? throw new \InvalidArgumentException("$id: '$campo' debe ser un archivo " . implode(', ', array_keys(self::IMAGEN_TIPOS)) . ", no «{$ruta}».");
-        if (!is_file($ruta) || !is_readable($ruta)) {
-            throw new \InvalidArgumentException("$id: '$campo': no existe o no se puede leer «{$ruta}».");
-        }
-        if (filesize($ruta) > self::IMAGEN_MAXIMA) {
-            throw new \InvalidArgumentException("$id: '$campo' pesa " . round((int) filesize($ruta) / 1_000_000, 1) . ' MB y el máximo es ' . self::IMAGEN_MAXIMA / 1_000_000 . ' MB.');
-        }
-        if ($tipo === 'image/svg+xml' && preg_match('/<script|\son[a-z]+\s*=|(?:xlink:)?href\s*=\s*["\'](?!#|data:)/i', (string) file_get_contents($ruta)) === 1) {
-            throw new \InvalidArgumentException("$id: '$campo' es un SVG con scripts o con enlaces a otros archivos: no se incrusta.");
-        }
-
-        return realpath($ruta) ?: $ruta;
+        return $c->cadena($campo, $defecto, self::MAXIMOS[$campo] ?? self::MAXIMO_POR_DEFECTO);
     }
 
     /**
      * Busca en un catálogo lo que el libro dice en `$campo`, o null si no dice nada.
      *
      * @template T of array{slug: string, nombre: string}
-     * @param array<string, mixed> $datos
      * @param callable(string): T $buscar
      * @return T|null
      */
-    private static function clasificacion(string $id, array $datos, string $campo, callable $buscar): ?array
+    private static function clasificacion(Campos $c, string $campo, callable $buscar): ?array
     {
-        $clave = self::cadena($datos, $campo);
+        $clave = self::texto($c, $campo);
         if ($clave === '') {
             return null;
         }
         try {
             return $buscar($clave);
         } catch (\InvalidArgumentException $error) {
-            throw new \InvalidArgumentException("$id: '$campo': " . $error->getMessage());
+            throw $c->error("'$campo': " . $error->getMessage());
         }
-    }
-
-    /** @param array<string, mixed> $datos */
-    private static function cadena(array $datos, string $campo, string $defecto = ''): string
-    {
-        $valor = $datos[$campo] ?? $defecto;
-        if (!is_string($valor)) {
-            throw new \InvalidArgumentException("'$campo' debe ser texto.");
-        }
-        $valor = trim($valor);
-        $maximo = self::MAXIMOS[$campo] ?? self::MAXIMO_POR_DEFECTO;
-        if (mb_strlen($valor) > $maximo) {
-            throw new \InvalidArgumentException("'$campo' tiene " . mb_strlen($valor) . " caracteres y el máximo es $maximo: casi seguro se pegó otro texto en esa celda.");
-        }
-
-        return $valor;
-    }
-
-    /**
-     * Número entre `$minimo` y `$maximo` (sin tope si es null). Con `$defecto` null, el campo es obligatorio.
-     *
-     * @param array<string, mixed> $datos
-     */
-    private static function numero(array $datos, string $campo, ?float $defecto, float $minimo, ?float $maximo = null): float
-    {
-        $valor = $datos[$campo] ?? $defecto;
-        if ((!is_int($valor) && !is_float($valor)) || $valor < $minimo || ($maximo !== null && $valor > $maximo)) {
-            throw new \InvalidArgumentException($maximo === null
-                ? "'$campo' debe ser un número mayor o igual que $minimo."
-                : "'$campo' debe ser un número entre $minimo y $maximo.");
-        }
-
-        return (float) $valor;
-    }
-
-    /**
-     * @param array<string, mixed> $datos
-     * @return array<string, mixed>
-     */
-    private static function objeto(array $datos, string $campo): array
-    {
-        $valor = $datos[$campo] ?? [];
-        if (!is_array($valor)) {
-            throw new \InvalidArgumentException("'$campo' debe ser un objeto JSON.");
-        }
-
-        return self::clavesDeTexto($valor);
-    }
-
-    /**
-     * Un objeto JSON con claves numéricas ("1": ...) sale de json_decode con claves enteras: se pasan a texto.
-     *
-     * @param array<mixed> $datos
-     * @return array<string, mixed>
-     */
-    private static function clavesDeTexto(array $datos): array
-    {
-        $resultado = [];
-        foreach ($datos as $clave => $valor) {
-            $resultado[(string) $clave] = $valor;
-        }
-
-        return $resultado;
     }
 }

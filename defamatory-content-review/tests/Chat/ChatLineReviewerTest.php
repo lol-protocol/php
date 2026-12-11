@@ -5,12 +5,13 @@ namespace Tests\Chat;
 use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 class ChatLineReviewerTest extends TestCase
 {
     private static function reviewer(string $language = 'spa'): ChatLineReviewer
     {
-        return ChatLineReviewer::create(__DIR__ . '/../../config', $language);
+        return ChatLineReviewer::create(Paths::config(), $language);
     }
 
     public static function flaggedLines(): array

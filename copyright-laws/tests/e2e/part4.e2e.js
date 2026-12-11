@@ -2,7 +2,7 @@ import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { newPage } from "./browser.js";
-import { app, skip, count, url } from "./env.js";
+import { app, skip, url } from "./env.js";
 
 after(() => app.close());
 

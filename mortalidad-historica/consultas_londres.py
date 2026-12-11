@@ -1,6 +1,6 @@
 """Consultas de Londres (Bills of Mortality) y de Inglaterra: muertes, tasas y años de mortalidad anormal."""
 import functools
-from comun import IDIOMAS, REGIONES, SEXOS, filas_csv, normalizar
+from comun import filas_csv
 
 
 @functools.cache

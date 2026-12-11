@@ -16,7 +16,7 @@ import argparse
 
 from busqueda_gutenberg.consulta import informe
 from busqueda_gutenberg.prellenado import escribir_csv, prellenar
-from rutas import CATALOGO, RAIZ, cargar_yaml
+from rutas import CATALOGO, RAIZ, taxonomia
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
     ap.add_argument("--movimiento")
     ap.add_argument("--csv", action="store_true", help="prellena catalog/revision/gutenberg-prellenado.csv")
     args = ap.parse_args()
-    config = cargar_yaml(CATALOGO / "taxonomia.yaml")
+    config = taxonomia()
     if args.csv:
         destino = CATALOGO / "revision" / "gutenberg-prellenado.csv"
         filas = prellenar(config, movimiento=args.movimiento)

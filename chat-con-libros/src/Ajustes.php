@@ -16,6 +16,9 @@ final class Ajustes
     /** Desde cuántos pasajes se considera largo un libro (el cuento de ejemplo tiene 10; una novela larga, unos miles). */
     public const PASAJES_LIBRO_LARGO = 1000;
 
+    /** Desde cuántos caracteres se considera largo, aunque tenga pocos pasajes (un libro de párrafos enormes o sin saltos de línea). */
+    public const CARACTERES_LIBRO_LARGO = 200000;
+
     public function __construct(
         /** Oraciones por ventana; 0 = cada párrafo es un pasaje. */
         public readonly int $ventana = 0,
@@ -43,8 +46,24 @@ final class Ajustes
 
     public static function paraLibro(Libro $libro): self
     {
-        return count($libro->pasajes) >= self::PASAJES_LIBRO_LARGO
+        return self::esLargo($libro)
             ? self::largo(Idioma::cargar($libro->idioma)->escritura === 'cjk')
             : self::parrafos();
+    }
+
+    /** Largo por número de pasajes o por tamaño: 紅樓夢 tiene 2,5 MB en 383 párrafos. */
+    public static function esLargo(Libro $libro): bool
+    {
+        if (count($libro->pasajes) >= self::PASAJES_LIBRO_LARGO) {
+            return true;
+        }
+        $total = 0;
+        foreach ($libro->pasajes as $pasaje) {
+            $total += mb_strlen($pasaje['texto']);
+            if ($total >= self::CARACTERES_LIBRO_LARGO) {
+                return true;
+            }
+        }
+        return false;
     }
 }

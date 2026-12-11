@@ -147,6 +147,7 @@ wait_http "$D_JAVA" / 200
 check "Tomcat responde por Nginx" test "$(http "$D_JAVA" /)" = 200
 check "/manager/html NO se alcanza (404)" test "$(http "$D_JAVA" /manager/html)" = 404
 check "Tomcat no queda expuesto en 8080 desde fuera (UFW sin regla)" bash -c '! ufw status | grep -q 8080'
+check "Tomcat escucha SOLO en 127.0.0.1:8080 (no en todas las interfaces: no depende del firewall)" bash -c 'for _ in $(seq 1 30); do ss -ltnH "( sport = :8080 )" | grep -q . && break; sleep 1; done; L=$(ss -ltnH "( sport = :8080 )" | awk "{print \$4}"); echo "escucha en: $L"; echo "$L" | grep -qE "^(127\.0\.0\.1|\[::ffff:127\.0\.0\.1\]):8080$" && ! echo "$L" | grep -qE "^(\*|0\.0\.0\.0|\[::\]):8080$"'
 
 step "Marcalibros (06_E): usuario, pool PHP-FPM y datos propios"
 D_MB=mb.$D

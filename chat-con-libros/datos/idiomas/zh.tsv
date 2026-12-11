@@ -20,7 +20,7 @@ etiqueta.titulo	标题|书名|題目|標題
 etiqueta.autor	作者
 etiqueta.idioma	语言|語言
 etiqueta.capitulo	chapter
-capitulo-regex	^第[0-9零〇一二三四五六七八九十百千两兩]+[章节節回幕]
+capitulo-regex	^第[0-9零〇一二三四五六七八九十百千两兩]+[章节節回幕](?![\x{4E00}-\x{9FFF}])
 intencion.saludo.inicio	你好|您好|嗨|哈喽|早上好|晚上好
 intencion.ayuda.contiene	帮助|怎么用|可以问什么|能问什么
 intencion.autor.contiene	谁写|谁是作者|作者是谁|作者是|谁的作品|誰寫|作者是誰

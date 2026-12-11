@@ -1,7 +1,7 @@
 archivo	emoji	que_es	lenguaje	version_probada	version_minima_detectada	lineas	loc	bytes	definiciones	lineas_de_comentario	tiene_comentarios	datos_en_duro	contiene_emojis	generado	se_edita_a_mano	calidad	nota_de_calidad
 .gitignore	⚙️	El catálogo completo es salida del generador y se publica como artefacto de CI	Texto	—	—	19	8	662	—	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 CLAUDE.md	📖	Marcalibros	Markdown	—	—	15	12	2096	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
-PLAN.md	📖	Marcalibros — plan, decisiones y estado	Markdown	—	—	376	296	57766	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
+PLAN.md	📖	Marcalibros — plan, decisiones y estado	Markdown	—	—	381	300	58610	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 README.md	📖	Marcalibros — Identidad de marca para Plataforma POS	Markdown	—	—	33	23	3150	—	—	—	no	sí	no	sí	🟢 alta	sin problemas según la regla
 REVISION-DUDAS.md	📖	Lo dudoso: revisar solo esto	Markdown	—	—	83	67	7811	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 REVISION-GUTENBERG.csv	🗂️	Lista de autores y obras para verificar a mano su id de Project Gutenberg.	CSV	—	—	2201	2200	314356	—	—	—	sí	no	no	sí	🟢 alta	sin problemas según la regla
@@ -67,20 +67,20 @@ datos/ejemplos/marca.json	🧾	Ejemplo de diseño o marca que valida el esquema 
 datos/marca.schema.json	🧾	Esquema JSON de una marca (identidad) del editor.	JSON	—	—	45	44	2288	—	—	—	sí	no	no	sí	🟢 alta	sin problemas según la regla
 editor/index.html	🌐	El editor web de marcalibros, de un solo archivo, con los datos del generador copiados.	HTML	—	—	20582	20558	394673	—	0	no	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/almacen.py	🐍	Almacén de documentos JSON con exclusión y escritura atómica, compartido por las subidas y los diseños.	Python	3.13	3.8	73	50	2393	7	11	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
-generator/build.py	🐍	Genera los marcalibros a partir de catalog/taxonomia.yaml.	Python	3.13	3.8	81	49	3416	3	17	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
-generator/build_paralelo.py	🐍	Genera el catálogo completo en paralelo: un proceso de `build.py --movimiento <id>` por movimiento, hasta	Python	3.13	3.8	53	33	2279	3	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/build.py	🐍	Genera los marcalibros a partir de catalog/taxonomia.yaml.	Python	3.13	3.8	81	49	3407	3	17	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
+generator/build_paralelo.py	🐍	Genera el catálogo completo en paralelo: un proceso de `build.py --movimiento <id>` por movimiento, hasta	Python	3.13	3.8	53	33	2238	3	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/busqueda_gutenberg/__init__.py	🐍	Buscar en Gutendex candidatos de Project Gutenberg para cada autor y obra, y prellenar el CSV de ids.	Python	3.13	3.8	6	3	385	0	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/busqueda_gutenberg/consulta.py	🐍	La consulta a Gutendex y el informe de candidatos por autor.	Python	3.13	3.8	44	31	2143	3	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/busqueda_gutenberg/prellenado.py	🐍	El CSV prellenado con los ids que Gutendex da sin ambigüedad.	Python	3.13	3.8	67	48	3564	3	10	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/color.py	🐍	Color: conversión, luminancia y contraste WCAG, una sola vez para el generador, el QA, la marca y el editor.	Python	3.13	3.8	42	19	1414	7	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/__init__.py	🐍	El build del catálogo, repartido en archivos pequeños; build.py los orquesta.	Python	3.13	3.8	1	-1	86	0	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/ajustes.py	🐍	Ajustes del build: dónde está el catálogo y los límites que usa.	Python	3.13	3.8	10	4	613	0	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/construccion/asignacion.py	🐍	Qué paisaje (arquetipo y paleta) y qué semilla le toca a cada obra.	Python	3.13	3.8	68	44	2908	5	10	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/construccion/asignacion.py	🐍	Qué paisaje (arquetipo y paleta) y qué semilla le toca a cada obra.	Python	3.13	3.8	68	44	2909	5	10	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/cache.py	🐍	La caché incremental: qué se guardó de cada pieza y cómo se escribe sin pisar a otros procesos.	Python	3.13	3.8	82	56	3187	7	9	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/catalogo.py	🐍	Lo que se escribe en el catálogo al terminar: el manifest, las muestras y la limpieza de archivos huérfanos.	Python	3.13	3.8	51	37	2491	3	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/claves.py	🐍	La clave de cada pieza para la caché: el código que la dibuja, la taxonomía y sus vecinas.	Python	3.13	3.8	59	36	2548	6	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/franja_texto.py	🐍	La franja de texto: cielo calmado y velo hasta llegar al contraste mínimo.	Python	3.13	3.8	73	49	3100	4	12	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/construccion/frases.py	🐍	Las frases horneadas en la franja: cuáles hay y a qué piezas les toca una.	Python	3.13	3.8	31	17	1292	3	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/construccion/frases.py	🐍	Las frases horneadas en la franja: cuáles hay y a qué piezas les toca una.	Python	3.13	3.8	31	17	1293	3	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/informes.py	🐍	Lo que se comprueba y se informa al final: validación de los archivos, hojas de revisión y resumen.	Python	3.13	3.8	59	48	3095	3	4	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/navegador.py	🐍	Chromium: rasterizar los SVG de verdad para el QA y las hojas de revisión.	Python	3.13	3.8	66	44	2901	4	10	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/construccion/pieza.py	🐍	Una pieza: su escena, su entrada del manifest y su archivo.	Python	3.13	3.8	69	60	2696	2	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -90,11 +90,11 @@ generator/csv_gutenberg/__init__.py	🐍	La verificación de ids de Project Gute
 generator/csv_gutenberg/aplicar.py	🐍	Aplicar lo rellenado en el CSV a los bloques `gutenberg` de la taxonomía.	Python	3.13	3.8	73	60	3350	3	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/csv_gutenberg/lista.py	🐍	El CSV de revisión: una fila por autor y por obra.	Python	3.13	3.8	34	18	1194	2	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/datos_editor/__init__.py	🐍	Los datos que editor/index.html copia del generador: el catálogo de plantillas, las paletas y los sprites.	Python	3.13	3.8	6	3	438	0	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/datos_editor/contenido.py	🐍	El catálogo de plantillas en forma compacta y los datos del generador (paletas, franja, límites).	Python	3.13	3.8	84	60	3962	4	7	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
+generator/datos_editor/contenido.py	🐍	El catálogo de plantillas en forma compacta y los datos del generador (paletas, franja, límites).	Python	3.13	3.8	84	60	3939	4	7	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
 generator/datos_editor/miniaturas.py	🐍	Los sprites de las plantillas (miniaturas y escenas en vectores) que carga el editor.	Python	3.13	3.8	57	42	2408	2	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/editor/__init__.py	🐍	Editor de marcalibros de usuario: subidas seguras y renderizado de recetas.	Python	3.13	3.8	22	2	1725	0	15	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/editor/almacen_subidas.py	🐍	El almacén de las imágenes que sube cada persona, con sus cuotas.	Python	3.13	3.8	63	44	2660	7	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/editor/fondos.py	🐍	Los fondos de una receta: generado, plantilla del catálogo o la imagen subida.	Python	3.13	3.8	44	29	1511	4	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/editor/fondos.py	🐍	Los fondos de una receta: generado, plantilla del catálogo o la imagen subida.	Python	3.13	3.8	44	29	1492	4	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/editor/recetas.py	🐍	Renderizar una receta (fondo, texto y su legibilidad) con el mismo motor que el catálogo.	Python	3.13	3.8	73	55	3552	3	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/editor/subidas.py	🐍	Subidas: límites y cuotas, y la recodificación segura de una imagen (siempre a JPEG).	Python	3.13	3.8	82	56	3015	3	13	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/editor_datos.py	🐍	Mantiene al día los datos que `editor/index.html` copia del generador (paletas, franja de texto, tonos,	Python	3.13	3.8	63	36	2778	3	16	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -123,13 +123,13 @@ generator/manifiesto_tsv.py	🐍	Genera marcalibros_b/manifiesto.tsv: una fila p
 generator/marca.py	🐍	Línea de marca de Plataforma POS y Marcalibros (marca/).	Python	3.13	3.8	73	42	2962	3	20	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/modelo/__init__.py	🐍	Modelo de datos del lector: diseño del marcalibros y marca guardada en un texto.	Python	3.13	3.8	14	3	1162	0	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/modelo/autores.py	🐍	Reconocer a un autor del catálogo entre los autores de un libro de Gutenberg (nombre y años de vida).	Python	3.13	3.8	61	41	2570	5	8	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
-generator/modelo/generos.py	🐍	Géneros como eje del catálogo: a qué género pertenece una obra.	Python	3.13	3.8	30	20	1414	2	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/modelo/generos.py	🐍	Géneros como eje del catálogo: a qué género pertenece una obra.	Python	3.13	3.8	30	20	1395	2	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/modelo/libros.py	🐍	Sugerir qué piezas del catálogo corresponden a un libro (por Gutenberg o por sus metadatos).	Python	3.13	3.8	77	47	3985	6	16	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/modelo/validacion.py	🐍	Validar un diseño y la marca contra sus esquemas JSON (datos/).	Python	3.13	3.8	47	30	1769	4	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/moderacion/__init__.py	🐍	Moderación de los diseños de usuario y borrado de imágenes en cascada.	Python	3.13	3.8	16	2	1289	0	10	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/moderacion/disenos.py	🐍	Los diseños publicados y la cola de revisión: pedir publicación, aprobar y rechazar.	Python	3.13	3.8	85	62	3997	11	6	sí	no	sí	no	sí	🟢 alta	sin problemas según la regla
 generator/moderacion/imagenes.py	🐍	Qué diseños usan una imagen subida y su borrado en cascada.	Python	3.13	3.8	30	17	1608	3	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/moderacion/reglas.py	🐍	Las reglas de moderación: qué se rechaza y qué pasa a revisión humana.	Python	3.13	3.8	74	48	2834	5	9	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/moderacion/reglas.py	🐍	Las reglas de moderación: qué se rechaza y qué pasa a revisión humana.	Python	3.13	3.8	74	48	2815	5	9	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/muestreo.py	🐍	Muestreo de una escena sin rasterizarla.	Python	3.13	3.8	93	62	4403	6	20	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/plantillas/__init__.py	🐍	Plantillas por movimiento literario.	Python	3.13	3.8	19	7	1160	0	9	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/plantillas/adornos/__init__.py	🐍	Adornos propios de cada movimiento: se dibujan al final, ya elegida la franja de texto, y la respetan.	Python	3.13	3.8	7	3	428	0	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
@@ -179,15 +179,15 @@ generator/render_svg.py	🐍	Renderer SVG: convierte una Escena en un documento 
 generator/requirements-dev.txt	⚙️	Dependencias de desarrollo y de las pruebas del generador.	Texto	—	—	3	2	142	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/requirements.txt	⚙️	Versiones exactas: la salida del generador (hashes de referencia, elección de semillas por	Texto	—	—	7	6	261	—	—	—	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/revision_web.html	🌐	Página de revisión del catálogo generada por revision_web.py.	HTML	—	—	367	347	20002	—	0	no	no	sí	no	sí	🟢 alta	sin problemas según la regla
-generator/revision_web.py	🐍	Genera la página de revisión del catálogo (catalog/revision/web/).	Python	3.13	3.8	72	49	3539	1	12	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/rutas.py	🐍	Dónde está cada cosa del proyecto: la raíz, el catálogo y los datos. Un solo lugar para todos los módulos.	Python	3.13	3.8	19	10	601	2	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/revision_web.py	🐍	Genera la página de revisión del catálogo (catalog/revision/web/).	Python	3.13	3.8	72	49	3494	1	12	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/rutas.py	🐍	Dónde está cada cosa del proyecto: la raíz, el catálogo y los datos. Un solo lugar para todos los módulos.	Python	3.13	3.8	35	17	1186	5	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/scene.py	🐍	Modelo de escena compartido por los dos renderers.	Python	3.13	3.8	74	42	3522	9	20	sí	sí	no	no	sí	🟢 alta	sin problemas según la regla
-generator/subconjuntos.py	🐍	Rehace los subconjuntos de las fuentes Noto (SIL OFL) de generator/fuentes/.	Python	3.13	3.8	75	49	3363	3	14	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/subconjuntos.py	🐍	Rehace los subconjuntos de las fuentes Noto (SIL OFL) de generator/fuentes/.	Python	3.13	3.8	75	49	3334	3	14	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/texto/__init__.py	🐍	Texto como vectores: contornos de glifos de una fuente, sin depender de fuentes del visor.	Python	3.13	3.8	16	1	1444	0	11	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/texto/composicion.py	🐍	Componer la frase: partir en líneas, centrar y colocar cada glifo (con HarfBuzz en las escrituras no latinas).	Python	3.13	3.8	97	72	4311	5	15	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/texto/fuentes.py	🐍	Las fuentes: la latina y las de cada escritura, y qué caracteres tiene cada una.	Python	3.13	3.8	64	33	1966	7	8	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 generator/texto/glifos.py	🐍	Los glifos como vectores: su trazo SVG y sus contornos poligonales.	Python	3.13	3.8	72	49	2392	10	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-generator/verificar_gutenberg.py	🐍	Busca candidatos de Project Gutenberg para cada autor de la taxonomía (API Gutendex).	Python	3.13	3.8	43	20	2034	1	14	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+generator/verificar_gutenberg.py	🐍	Busca candidatos de Project Gutenberg para cada autor de la taxonomía (API Gutendex).	Python	3.13	3.8	43	20	2003	1	14	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 manifiesto.tsv	🗂️	Este manifiesto: una fila por archivo, con medidas, banderas y calidad.	TSV	—	—	—	—	—	—	—	—	—	no	sí	no	—	Binario o generado: no se evalúa como código
 marca/brand-tokens.yaml	🧾	Tokens de la marca (colores, tipografías, medidas), generados por marca.py.	YAML	—	—	101	100	2276	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
 marca/cabeceras/biblioteca.svg	🎨	Cabecera de pantalla de Plataforma POS, generada por marca.py.	SVG	—	—	1	0	3006	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
@@ -227,12 +227,13 @@ marca/previews/marcalibros.svg	🎨	Preview social de la marca, generado por mar
 marca/previews/plataforma-pos.png	🖼️	Preview social de la marca, generado por marca.py.	PNG	—	—	—	—	45994	—	—	—	—	no	sí	no	—	Binario o generado: no se evalúa como código
 marca/previews/plataforma-pos.svg	🎨	Preview social de la marca, generado por marca.py.	SVG	—	—	1	0	15102	—	0	no	sí	no	sí	no	—	Generado: no se evalúa como código
 pytest.ini	⚙️	Configuración de pytest y la marca `lento`.	INI	—	—	3	2	130	—	0	no	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/apoyo_editor.py	🧪	Lo que comparten las pruebas del editor: el manifest, fotos de ejemplo y recetas.	Python	3.13	3.8	31	16	751	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_comun.py	🧪	Lo que comparten todos los módulos de apoyo de las pruebas: el manifest del catálogo y los ids de sus piezas.	Python	3.13	3.8	5	2	244	0	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_editor.py	🧪	Lo que comparten las pruebas del editor: el manifest, fotos de ejemplo y recetas.	Python	3.13	3.8	28	15	685	3	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/apoyo_editor_datos.py	🧪	Lo que comparten las pruebas de los datos del editor.	Python	3.13	3.8	21	15	631	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/apoyo_generador.py	🧪	Lo que comparten las pruebas del generador: la taxonomía, los hashes de referencia y la generación en memoria.	Python	3.13	3.8	50	28	1690	2	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/apoyo_incremental.py	🧪	Lo que comparten las pruebas de la compilación incremental: un catálogo pequeño en un directorio temporal.	Python	3.13	3.8	49	35	1808	3	4	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/apoyo_modelo.py	🧪	Lo que comparten las pruebas del modelo de datos: los ejemplos, el manifest y un libro de Gutendex de prueba.	Python	3.13	3.8	22	8	650	1	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/apoyo_moderacion.py	🧪	Lo que comparten las pruebas de moderación: diseños de ejemplo, imágenes y el almacén de prueba.	Python	3.13	3.8	33	17	994	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_modelo.py	🧪	Lo que comparten las pruebas del modelo de datos: los ejemplos, el manifest y un libro de Gutendex de prueba.	Python	3.13	3.8	19	7	584	1	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/apoyo_moderacion.py	🧪	Lo que comparten las pruebas de moderación: diseños de ejemplo, imágenes y el almacén de prueba.	Python	3.13	3.8	30	16	928	3	3	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/apoyo_paralelo.py	🧪	Lo que comparten las pruebas de la generación en paralelo: un catálogo temporal y piezas de caché de ejemplo.	Python	3.13	3.8	17	8	492	2	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/conftest.py	🧪	Configuración común de las pruebas: el generador y esta carpeta (con los módulos de apoyo `apoyo_*.py`) en sys.path.	Python	3.13	3.8	8	5	330	0	1	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/hashes_referencia.json	🧾	Hash de cada una de las 2000 piezas; detecta cualquier cambio de render (--actualizar).	JSON	—	—	2002	2001	191133	—	—	—	sí	no	sí	no	—	Generado: no se evalúa como código
@@ -241,7 +242,7 @@ tests/test_cache_atomica.py	🧪	La caché se lee entera aunque otro proceso la 
 tests/test_claves_incrementales.py	🧪	Las claves de la caché: cambian con el código y no confunden movimientos de prefijo parecido.	Python	3.13	3.8	35	24	1621	3	2	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_disenos.py	🧪	Los esquemas de diseño y de marca: ejemplos válidos e inválidos.	Python	3.13	3.8	72	59	2840	5	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_escrituras.py	🧪	Escrituras no latinas: fuentes Noto en subconjunto, composición con HarfBuzz y los dos renderers.	Python	3.13	3.8	88	63	3788	9	12	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
-tests/test_frases.py	🧪	Las frases de las piezas: dominio público, reparto, autoría y firma.	Python	3.13	3.8	80	60	3992	7	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
+tests/test_frases.py	🧪	Las frases de las piezas: dominio público, reparto, autoría y firma.	Python	3.13	3.8	80	60	3963	7	6	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_generador.py	🧪	Tests del generador. Ejecutar desde la raíz: python -m pytest tests	Python	3.13	3.8	77	55	3238	5	15	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_generos.py	🧪	Géneros como eje: cada obra del catálogo tiene uno, y los temas heredan el de su obra base.	Python	3.13	3.8	50	35	2276	4	5	sí	no	no	no	sí	🟢 alta	sin problemas según la regla
 tests/test_gutenberg_manual.py	🧪	Verificación manual de Gutenberg: lista, validación de filas y edición de la taxonomía.	Python	3.13	3.8	72	56	3339	5	7	sí	no	no	no	sí	🟢 alta	sin problemas según la regla

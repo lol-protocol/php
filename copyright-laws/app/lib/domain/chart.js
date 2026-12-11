@@ -1,5 +1,5 @@
 // The bars of the chart of laws.
-import { bucketYears, termBucket } from "./term.js";
+import { bucketYears } from "./term.js";
 
 /**
  * One bar per protection-term bucket. Buckets come from the whole dataset

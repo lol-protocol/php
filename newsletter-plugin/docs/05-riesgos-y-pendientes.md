@@ -4,7 +4,7 @@
 
 Registradas también en docs/00-inconsistencias.md.
 
-1. **Destinatarios del carril de notificaciones** (18-nov-2026): titular del árbol y persona afectada si tiene cuenta. Ambos pueden apagar los avisos (decisión 19).
+1. **Destinatarios del carril de notificaciones** (18-nov-2026): los titulares del árbol (puede haber varios, decisión 48) y la persona afectada si tiene cuenta. Todos pueden apagar los avisos (decisión 19).
 2. **Cron** (18-nov-2026): en el VPS del host.
 3. **Lenguaje** (18-nov-2026): PHP, igual que el resto del repo (versión: decisión 38). Framework y base de datos: decisiones 21 y 22.
 4. **Doble confirmación en el alta** (18-nov-2026): sí.
@@ -22,7 +22,7 @@ Registradas también en docs/00-inconsistencias.md.
 16. **Aviso sensible y categorías especiales** (25-nov-2026): el aviso no nombra el campo cuando es categoría especial; dice que hubo un cambio y enlaza a la ficha.
 17. **Personas vivas en el correo** (25-nov-2026): el correo solo muestra apellidos que el titular ya ve en la ficha.
 18. **Criterio de bloqueo de docs/06** (25-nov-2026): se mantienen las nueve obligaciones marcadas como bloqueantes. Es criterio del equipo, no de la ley.
-19. **Baja de los avisos sensibles** (25-nov-2026): el titular y la persona afectada con cuenta pueden apagarlos, cada uno desde sus Preferencias. El plugin registra el evento y no se lo envía a quien lo apagó.
+19. **Baja de los avisos sensibles** (25-nov-2026): los titulares y la persona afectada con cuenta pueden apagarlos, cada uno desde sus Preferencias. El plugin registra el evento y no se lo envía a quien lo apagó.
 20. **Formato de la clasificación** (26-nov-2026): el host manda en `clasificacion` las categorías sensibles que detectó; el plugin las compara con su lista y, si coincide alguna, el aviso no nombra el campo. Los identificadores son una propuesta (docs/02).
 21. **Framework** (26-nov-2026): ninguno; PHP plano con PDO, como el resto del repo.
 22. **Base de datos** (26-nov-2026): un PostgreSQL propio del plugin, una base por integración (docs/02, §3).

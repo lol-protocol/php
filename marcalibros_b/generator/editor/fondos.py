@@ -4,7 +4,7 @@ from functools import lru_cache
 from PIL import Image
 
 from plantillas import CONSTRUCTORES, NOMBRES_ARQUETIPOS, PALETAS
-from rutas import CATALOGO, cargar_yaml
+from rutas import del_catalogo
 
 from .subidas import ErrorEditor
 
@@ -13,7 +13,7 @@ from .subidas import ErrorEditor
 
 @lru_cache(maxsize=1)
 def _motivos_validos():
-    datos = cargar_yaml(CATALOGO / "motivos.yaml")
+    datos = del_catalogo("motivos.yaml")
     return {m["id"] for m in datos["motivos"]}
 
 

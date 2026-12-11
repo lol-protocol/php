@@ -1,7 +1,7 @@
 // The filters offered, and the config the filtering engine takes.
 import { FLAG_ORDER, REGION_ORDER, SOURCE_ORDER, TREATY_ORDER, rank } from "./orders.js";
 import { SEARCH_SCOPES } from "./search.js";
-import { bucketYears, termBucket } from "./term.js";
+import { bucketYears } from "./term.js";
 
 export const FACETS = [
   {

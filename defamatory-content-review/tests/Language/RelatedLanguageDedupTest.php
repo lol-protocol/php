@@ -5,6 +5,7 @@ namespace Tests\Language;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Scoring\ScoringPolicy;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Con agregación 'sum', un término presente en varios diccionarios de una
@@ -15,7 +16,7 @@ class RelatedLanguageDedupTest extends TestCase
 {
     public function testSumAggregationIsNotInflatedByTheSharedTerm(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(__DIR__ . '/../../config', 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
         $reviewer->setPolicy(ScoringPolicy::default()->withAggregation('sum'));
         $policy = $reviewer->getPolicy();
 
