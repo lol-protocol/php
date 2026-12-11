@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Genera lo que se commitea derivado del código:
 //   dist/siluetas-ancestrales.js   un solo archivo (sin módulos) para abrir galeria.html desde el disco
-//   ejemplos/*.svg                 las siluetas de ejemplo listadas en ejemplos/lista.json
+//   ejemplos/*.svg                 las siluetas de ejemplo listadas en datos/ejemplos.json
 // `--comprobar` no escribe nada: falla si lo commiteado no coincide con lo que saldría hoy.
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { generarSVG, generarFamilia } from '../src/index.js';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = join(RAIZ, 'src');
+// Se empaquetan el código (src/) y el catálogo (datos/catalogo/); cada módulo se nombra por su ruta desde la raíz.
+const CARPETAS_DE_MODULOS = [join(RAIZ, 'src'), join(RAIZ, 'datos', 'catalogo')];
 const comprobar = process.argv.includes('--comprobar');
 
 // ---------- Empaquetado ----------
@@ -23,7 +24,7 @@ function listarModulos(dir) {
   }
   return out;
 }
-const clave = (ruta) => relative(SRC, ruta).replace(/\\/g, '/').replace(/\.js$/, '');
+const clave = (ruta) => relative(RAIZ, ruta).replace(/\\/g, '/').replace(/\.js$/, '');
 
 function transformar(ruta) {
   let src = readFileSync(ruta, 'utf8');
@@ -49,7 +50,7 @@ function transformar(ruta) {
 }
 
 export function empaquetar() {
-  const mods = Object.fromEntries(listarModulos(SRC).sort().map(transformar).map((m) => [m.clave, m]));
+  const mods = Object.fromEntries(CARPETAS_DE_MODULOS.flatMap(listarModulos).sort().map(transformar).map((m) => [m.clave, m]));
   const orden = [], visto = new Set();
   const visitar = (k) => {
     if (visto.has(k)) return;
@@ -58,15 +59,15 @@ export function empaquetar() {
     for (const d of mods[k].deps) visitar(d);
     orden.push(k);
   };
-  visitar('index');
+  visitar('src/index');
   const partes = orden.map((k) => `__m['${k}'] = (() => {\nconst __e = {};\n${mods[k].cuerpo.trim()}\nreturn __e;\n})();`);
-  return `/* Generado por bin/construir.js a partir de src/: no lo edites a mano. */\n(function (global) {\n'use strict';\nconst __m = {};\n${partes.join('\n\n')}\n\nglobal.SiluetasAncestrales = __m['index'];\n})(typeof globalThis !== 'undefined' ? globalThis : this);\n`;
+  return `/* Generado por bin/construir.js a partir de src/: no lo edites a mano. */\n(function (global) {\n'use strict';\nconst __m = {};\n${partes.join('\n\n')}\n\nglobal.SiluetasAncestrales = __m['src/index'];\n})(typeof globalThis !== 'undefined' ? globalThis : this);\n`;
 }
 
 // ---------- Ejemplos ----------
 
 function ejemplos() {
-  const lista = JSON.parse(readFileSync(join(RAIZ, 'ejemplos', 'lista.json'), 'utf8'));
+  const lista = JSON.parse(readFileSync(join(RAIZ, 'datos', 'ejemplos.json'), 'utf8'));
   return lista.map((e) => [`${e.archivo}.svg`, `${e.tipo === 'familia' ? generarFamilia(e.opciones).svg : generarSVG(e.opciones)}\n`]);
 }
 
@@ -86,7 +87,7 @@ for (const [rel, contenido] of salidas) {
 if (comprobar) {
   // Sin SVG sueltos en ejemplos/ que la lista no mencione.
   const esperados = new Set(ejemplos().map(([n]) => n));
-  for (const f of readdirSync(join(RAIZ, 'ejemplos'))) if (f.endsWith('.svg') && !esperados.has(f)) { console.error(`Sobra ejemplos/${f}: no está en lista.json`); mal++; }
+  for (const f of readdirSync(join(RAIZ, 'ejemplos'))) if (f.endsWith('.svg') && !esperados.has(f)) { console.error(`Sobra ejemplos/${f}: no está en datos/ejemplos.json`); mal++; }
   if (mal) process.exit(1);
   console.log(`Al día: ${salidas.length} archivo(s).`);
 }

@@ -2,11 +2,9 @@
 (function (global) {
 'use strict';
 const __m = {};
-__m['util'] = (() => {
+__m['src/nucleo/azar'] = (() => {
 const __e = {};
-// Utilidades sin dependencias: azar con semilla, color y trazos suaves.
-
-// ---------- Azar con semilla (determinista) ----------
+// Azar con semilla: misma semilla, mismos resultados (nada de Math.random).
 
 function xmur3(texto) {
   let h = 1779033703 ^ texto.length;
@@ -58,139 +56,11 @@ function crearAzar(semilla = 1) {
   return azar;
 }
 
-// ---------- Números ----------
-
-const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
-const lerp = (a, b, t) => a + (b - a) * t;
-
-/** Redondea a 2 decimales y falla si no es finito: un NaN en un trazo no debe llegar al SVG. */
-function num(v) {
-  if (!Number.isFinite(v)) throw new Error(`Coordenada no finita en un trazo: ${v}`);
-  return Math.round(v * 100) / 100;
-}
-
-// ---------- Color ----------
-
-function hexARgb(hex) {
-  const h = hex.replace('#', '');
-  const t = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
-  return [parseInt(t.slice(0, 2), 16), parseInt(t.slice(2, 4), 16), parseInt(t.slice(4, 6), 16)];
-}
-function rgbAHex(r, g, b) {
-  const c = (v) => limitar(Math.round(v), 0, 255).toString(16).padStart(2, '0');
-  return `#${c(r)}${c(g)}${c(b)}`;
-}
-function rgbAHsl(r, g, b) {
-  r /= 255; g /= 255; b /= 255;
-  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
-  if (mx === mn) return [0, 0, l];
-  const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
-  let h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return [h * 60, s, l];
-}
-function hslARgb(h, s, l) {
-  h = ((h % 360) + 360) % 360 / 360;
-  if (s === 0) return [l * 255, l * 255, l * 255];
-  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
-  const f = (t) => {
-    t = (t + 1) % 1;
-    if (t < 1 / 6) return p + (q - p) * 6 * t;
-    if (t < 1 / 2) return q;
-    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-    return p;
-  };
-  return [f(h + 1 / 3) * 255, f(h) * 255, f(h - 1 / 3) * 255];
-}
-const hexAHsl = (hex) => rgbAHsl(...hexARgb(hex));
-const hslAHex = (h, s, l) => rgbAHex(...hslARgb(h, limitar(s, 0, 1), limitar(l, 0, 1)));
-
-function mezclar(a, b, t) {
-  const A = hexARgb(a), B = hexARgb(b);
-  return rgbAHex(lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t));
-}
-const oscurecer = (hex, t) => mezclar(hex, '#000000', t);
-const aclarar = (hex, t) => mezclar(hex, '#ffffff', t);
-function luminancia(hex) {
-  const [r, g, b] = hexARgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-/** Cambia un color un poco (tono en grados, saturación y luminosidad en 0..1), para que dos prendas del mismo tinte no sean idénticas. */
-function variar(hex, azar, { tono = 6, sat = 0.06, luz = 0.05 } = {}) {
-  const [h, s, l] = hexAHsl(hex);
-  return hslAHex(h + azar.entre(-tono, tono), s + azar.entre(-sat, sat), l + azar.entre(-luz, luz));
-}
-const esHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
-
-// ---------- Trazos ----------
-// Un punto es [x, y] o [x, y, true]; el tercer valor marca una esquina (sin suavizar).
-
-/** Curva suave cerrada o abierta por los puntos (Catmull-Rom pasada a Bézier). */
-function suavizar(pts, cerrado = true, tension = 1) {
-  const n = pts.length;
-  if (n < 2) return '';
-  const P = (i) => (cerrado ? pts[((i % n) + n) % n] : pts[limitar(i, 0, n - 1)]);
-  let d = `M${num(pts[0][0])} ${num(pts[0][1])}`;
-  const tramos = cerrado ? n : n - 1;
-  for (let i = 0; i < tramos; i++) {
-    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
-    const c1 = p1[2] ? p1 : [p1[0] + ((p2[0] - p0[0]) / 6) * tension, p1[1] + ((p2[1] - p0[1]) / 6) * tension];
-    const c2 = p2[2] ? p2 : [p2[0] - ((p3[0] - p1[0]) / 6) * tension, p2[1] - ((p3[1] - p1[1]) / 6) * tension];
-    d += `C${num(c1[0])} ${num(c1[1])} ${num(c2[0])} ${num(c2[1])} ${num(p2[0])} ${num(p2[1])}`;
-  }
-  return d + (cerrado ? 'Z' : '');
-}
-
-/** Polilínea recta cerrada por los puntos. */
-function poligono(pts) {
-  return `M${pts.map((p) => `${num(p[0])} ${num(p[1])}`).join('L')}Z`;
-}
-
-/**
- * Contorno simétrico: recibe la mitad derecha (x relativa al eje) de arriba abajo y devuelve
- * el contorno completo. El primer y el último punto deben estar sobre el eje (x = 0).
- */
-function espejo(mitad, cx) {
-  const der = mitad.map((p) => [cx + p[0], p[1], p[2]]);
-  const izq = [];
-  for (let i = mitad.length - 2; i >= 1; i--) izq.push([cx - mitad[i][0], mitad[i][1], mitad[i][2]]);
-  return der.concat(izq);
-}
-
-/**
- * Contorno de un tubo (brazo, pierna, manga) a partir de una línea central y el semiancho en cada punto.
- * `capa`: 'redonda' cierra el extremo final con un arco; 'plana' lo deja recto.
- */
-function tubo(linea, anchos, capa = 'redonda') {
-  const n = linea.length;
-  const dir = (i) => {
-    const a = linea[Math.max(i - 1, 0)], b = linea[Math.min(i + 1, n - 1)];
-    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
-    return [dx / l, dy / l];
-  };
-  const izq = [], der = [];
-  for (let i = 0; i < n; i++) {
-    const [dx, dy] = dir(i), w = anchos[i];
-    izq.push([linea[i][0] - dy * w, linea[i][1] + dx * w]);
-    der.push([linea[i][0] + dy * w, linea[i][1] - dx * w]);
-  }
-  const [ex, ey] = dir(n - 1), w = anchos[n - 1];
-  const fin = capa === 'redonda'
-    ? [[linea[n - 1][0] + ex * w * 0.9, linea[n - 1][1] + ey * w * 0.9]]
-    : [];
-  const esquinas = capa === 'plana';
-  if (esquinas) { izq[n - 1][2] = true; der[n - 1][2] = true; }
-  return [...izq, ...fin, ...der.reverse()];
-}
-
-function escapar(texto) {
-  return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
-
-Object.assign(__e, { crearAzar, limitar, lerp, num, hexARgb, rgbAHex, rgbAHsl, hslARgb, hexAHsl, hslAHex, mezclar, oscurecer, aclarar, luminancia, variar, esHex, suavizar, poligono, espejo, tubo, escapar });
+Object.assign(__e, { crearAzar });
 return __e;
 })();
 
-__m['datos/colores'] = (() => {
+__m['datos/catalogo/colores/tintes'] = (() => {
 const __e = {};
 // Pieles, cabellos y tintes con nombre. Los tintes traen época y costo aproximados para que el
 // generador no vista a un campesino medieval con púrpura de Tiro: es una guía, no una tesis.
@@ -356,7 +226,7 @@ Object.assign(__e, { PIELES, CABELLOS, TINTES, TINTES_POR_ID });
 return __e;
 })();
 
-__m['datos/ayuda'] = (() => {
+__m['datos/catalogo/constructores'] = (() => {
 const __e = {};
 // Ayudantes para escribir los datos de forma compacta.
 
@@ -425,12 +295,12 @@ Object.assign(__e, { L, NOTA_BAJA_ATUENDO, NOTA_BAJA_ETNIA, P, A, E, OSC, MORENO
 return __e;
 })();
 
-__m['datos/prendas-ampliadas'] = (() => {
+__m['datos/catalogo/prendas/ampliacion'] = (() => {
 const __e = {};
 // Prendas de la ampliación: Asia central y el Himalaya, Europa regional, el mundo antiguo, África, la India y el
 // sudeste asiático, las Américas indígenas y mestizas, y Oceanía. Misma forma que prendas.js.
 
-const { P } = __m['datos/ayuda'];
+const { P } = __m['datos/catalogo/constructores'];
 
 const pat = (tipo, escala = 1, rol = 'secundario') => ({ tipo, escala, rol });
 
@@ -551,13 +421,13 @@ Object.assign(__e, { PRENDAS_AMPLIADAS });
 return __e;
 })();
 
-__m['datos/prendas-siglo20'] = (() => {
+__m['datos/catalogo/prendas/siglo20'] = (() => {
 const __e = {};
 // Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,
 // Norteamérica y Europa de esa época. Misma forma que prendas.js. Sus colores (el denim solo en azules y grises,
 // la camisa blanca casi siempre blanca…) están en colores-prendas.js.
 
-const { P } = __m['datos/ayuda'];
+const { P } = __m['datos/catalogo/constructores'];
 
 const pat = (tipo, escala = 1, rol = 'secundario') => ({ tipo, escala, rol });
 
@@ -646,11 +516,11 @@ Object.assign(__e, { PRENDAS_SIGLO20 });
 return __e;
 })();
 
-__m['datos/prendas-regionales-2'] = (() => {
+__m['datos/catalogo/prendas/asia-africa-oceania'] = (() => {
 const __e = {};
 // Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas.js.
 
-const { P } = __m['datos/ayuda'];
+const { P } = __m['datos/catalogo/constructores'];
 
 const pat = (tipo, escala = 1, rol = 'secundario') => ({ tipo, escala, rol });
 
@@ -687,14 +557,14 @@ Object.assign(__e, { PRENDAS_REGIONALES_2 });
 return __e;
 })();
 
-__m['datos/prendas-moda'] = (() => {
+__m['datos/catalogo/prendas/moda'] = (() => {
 const __e = {};
 // Prendas con los tipos de ropa nuevos: escotes de tirantes, halter, asimétrico y corazón; mangas farol, pagoda, cap y
 // ajustada; vestidos y faldas de sirena, trapecio y globo; capuchas, bolsillos, cuellos de camisa, ribetes de piel y
 // cordones; pantalones pitillo, palazzo, cargo y jodhpur; monos; cuellos, calzado y accesorios nuevos.
 // Misma forma que prendas.js; sus colores están en colores-prendas.js.
 
-const { P } = __m['datos/ayuda'];
+const { P } = __m['datos/catalogo/constructores'];
 
 
 const PRENDAS_MODA = [
@@ -781,12 +651,12 @@ Object.assign(__e, { PRENDAS_MODA });
 return __e;
 })();
 
-__m['datos/prendas-pueblos'] = (() => {
+__m['datos/catalogo/prendas/pueblos'] = (() => {
 const __e = {};
 // Prendas de los pueblos agregados por cobertura de país (ver etnias-pueblos.js). Misma forma que prendas.js; su color
 // sale del perfil de colores-prendas.js.
 
-const { P } = __m['datos/ayuda'];
+const { P } = __m['datos/catalogo/constructores'];
 
 const PRENDAS_PUEBLOS = [
   P('foustanella', 'Foustanella: falda plisada de lino', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.13, cintura: 'natural', pliegues: 8, bajo: 'recto', ribeteBajo: 0.015 }),
@@ -796,18 +666,18 @@ Object.assign(__e, { PRENDAS_PUEBLOS });
 return __e;
 })();
 
-__m['datos/prendas'] = (() => {
+__m['datos/catalogo/prendas/index'] = (() => {
 const __e = {};
 // Catálogo de prendas. Cada una es una plantilla (src/prendas.js) con sus parámetros, la ranura donde se
 // pone y qué color de la paleta del atuendo usa en cada papel: A = principal, B = secundario, C = ribete,
 // D = detalle. Las fechas y regiones viven en los atuendos (atuendos.js), no aquí.
 
-const { P } = __m['datos/ayuda'];
-const { PRENDAS_AMPLIADAS } = __m['datos/prendas-ampliadas'];
-const { PRENDAS_SIGLO20 } = __m['datos/prendas-siglo20'];
-const { PRENDAS_REGIONALES_2 } = __m['datos/prendas-regionales-2'];
-const { PRENDAS_MODA } = __m['datos/prendas-moda'];
-const { PRENDAS_PUEBLOS } = __m['datos/prendas-pueblos'];
+const { P } = __m['datos/catalogo/constructores'];
+const { PRENDAS_AMPLIADAS } = __m['datos/catalogo/prendas/ampliacion'];
+const { PRENDAS_SIGLO20 } = __m['datos/catalogo/prendas/siglo20'];
+const { PRENDAS_REGIONALES_2 } = __m['datos/catalogo/prendas/asia-africa-oceania'];
+const { PRENDAS_MODA } = __m['datos/catalogo/prendas/moda'];
+const { PRENDAS_PUEBLOS } = __m['datos/catalogo/prendas/pueblos'];
 
 const PRENDAS = [
   // ===== Egipto y Mesopotamia =====
@@ -1048,13 +918,13 @@ Object.assign(__e, { PRENDAS, PRENDAS_POR_ID });
 return __e;
 })();
 
-__m['datos/atuendos-ampliados'] = (() => {
+__m['datos/catalogo/atuendos/ampliacion'] = (() => {
 const __e = {};
 // Atuendos de la ampliación. Misma forma que atuendos.js. El campo `conf` marca cuán específica y respaldada es la
 // representación: 'media' es una aproximación razonable de un traje conocido; 'baja' es genérica o muy simplificada y
 // conviene revisarla con fuentes del propio pueblo antes de publicarla.
 
-const { A, BL, CLAROS, OLIVA, OSCURA, EBANO } = __m['datos/ayuda'];
+const { A, BL, CLAROS, OLIVA, OSCURA, EBANO } = __m['datos/catalogo/constructores'];
 
 
 const ATUENDOS_AMPLIADOS = [
@@ -1226,13 +1096,13 @@ Object.assign(__e, { ATUENDOS_AMPLIADOS });
 return __e;
 })();
 
-__m['datos/atuendos-siglo20'] = (() => {
+__m['datos/catalogo/atuendos/siglo20'] = (() => {
 const __e = {};
 // Atuendos de 1850 a 1980 (la ropa de abuelos y bisabuelos) y variantes históricas de oficios. Misma forma que
 // atuendos.js. Los colores de casi todas las prendas modernas vienen de su propio perfil (colores-prendas.js); la
 // paleta de cada atuendo pesa sobre ellos (los tintes que ya usa salen 2,5 veces más) y manda en las prendas sin perfil.
 
-const { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA } = __m['datos/ayuda'];
+const { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA } = __m['datos/catalogo/constructores'];
 
 
 const ATUENDOS_SIGLO20 = [
@@ -1366,11 +1236,11 @@ Object.assign(__e, { ATUENDOS_SIGLO20 });
 return __e;
 })();
 
-__m['datos/atuendos-mas'] = (() => {
+__m['datos/catalogo/atuendos/abrigo-gala-oficios'] = (() => {
 const __e = {};
 // Más atuendos: invierno y abrigo, gala, viaje, oficios y ceremonias, de la Antigüedad a 1985. Misma forma que atuendos.js.
 
-const { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA, TIERRA } = __m['datos/ayuda'];
+const { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA, TIERRA } = __m['datos/catalogo/constructores'];
 
 
 const ATUENDOS_MAS = [
@@ -1437,12 +1307,12 @@ Object.assign(__e, { ATUENDOS_MAS });
 return __e;
 })();
 
-__m['datos/atuendos-moda'] = (() => {
+__m['datos/catalogo/atuendos/moda'] = (() => {
 const __e = {};
 // Atuendos que usan los tipos de ropa nuevos (tirantes, halter, sirena, trapecio, capuchas, pieles, pantalones y faldas
 // variados, monos…). Misma forma que atuendos.js. Los colores de cada prenda vienen de su perfil (colores-prendas.js).
 
-const { CLAROS, MEST, CIUDAD, TRAB, VEST, GALA, F, M } = __m['datos/ayuda'];
+const { CLAROS, MEST, CIUDAD, TRAB, VEST, GALA, F, M } = __m['datos/catalogo/constructores'];
 
 
 
@@ -1510,12 +1380,12 @@ Object.assign(__e, { ATUENDOS_MODA });
 return __e;
 })();
 
-__m['datos/atuendos-pueblos'] = (() => {
+__m['datos/catalogo/atuendos/pueblos'] = (() => {
 const __e = {};
 // Atuendos de los pueblos de etnias-pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son
 // representaciones genéricas con las prendas que ya tiene el catálogo, no trajes reconstruidos prenda por prenda.
 
-const { A, BL, CLAROS } = __m['datos/ayuda'];
+const { A, BL, CLAROS } = __m['datos/catalogo/constructores'];
 
 const NOTA = 'Representación genérica con prendas del catálogo; revisar con fuentes del propio pueblo antes de publicar.';
 
@@ -1552,13 +1422,13 @@ Object.assign(__e, { ATUENDOS_PUEBLOS });
 return __e;
 })();
 
-__m['datos/atuendos-infantiles'] = (() => {
+__m['datos/catalogo/atuendos/infantiles'] = (() => {
 const __e = {};
 // Atuendos de niños y niñas (hasta 12 años) de las regiones y épocas más usadas. Sin ellos un niño se vestía como un adulto
 // más pequeño. Para los niños, `buscarAtuendos` prefiere estos si los hay; si no, sale uno de adulto sin prendas solo
 // de adulto (armadura, toga, hábito…). Todos de confianza baja: son trajes infantiles genéricos hechos con prendas del catálogo.
 
-const { A, BL, CLAROS, OSCURA } = __m['datos/ayuda'];
+const { A, BL, CLAROS, OSCURA } = __m['datos/catalogo/constructores'];
 
 const E = [2, 12];
 const NOTA = 'Traje infantil genérico con prendas del catálogo: la ropa de los niños varió mucho por familia y condición social.';
@@ -1591,13 +1461,13 @@ Object.assign(__e, { ATUENDOS_INFANTILES });
 return __e;
 })();
 
-__m['datos/atuendos-epocas'] = (() => {
+__m['datos/catalogo/atuendos/epocas'] = (() => {
 const __e = {};
 // Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,
 // criollos de las islas, filipinos): el siglo XVIII y el comienzo del XIX, para que la cobertura por país llegue a 1700.
 // Todos de confianza baja y con nota: son trajes genéricos con prendas del catálogo, sin fuente.
 
-const { A, BL, CLAROS } = __m['datos/ayuda'];
+const { A, BL, CLAROS } = __m['datos/catalogo/constructores'];
 
 const NOTA = 'Traje genérico del siglo XVIII con prendas del catálogo; revisar con fuentes antes de publicar.';
 
@@ -1615,12 +1485,12 @@ Object.assign(__e, { ATUENDOS_EPOCAS });
 return __e;
 })();
 
-__m['datos/atuendos-cobertura'] = (() => {
+__m['datos/catalogo/atuendos/cobertura'] = (() => {
 const __e = {};
 // Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al
 // periodo clásico. Todos de confianza baja y con nota: trajes genéricos con prendas del catálogo, sin fuente.
 
-const { A, BL, CLAROS } = __m['datos/ayuda'];
+const { A, BL, CLAROS } = __m['datos/catalogo/constructores'];
 
 const NOTA = 'Traje genérico de trabajo y de diario con prendas del catálogo; revisar con fuentes antes de publicar.';
 const OSCURA = 'castana ebano-claro ebano ebano-profundo';
@@ -1648,21 +1518,21 @@ Object.assign(__e, { ATUENDOS_COBERTURA });
 return __e;
 })();
 
-__m['datos/atuendos'] = (() => {
+__m['datos/catalogo/atuendos/index'] = (() => {
 const __e = {};
 // Atuendos completos: una combinación de prendas del catálogo (prendas.js) típica de una región, una época,
 // un sexo y una clase social. Las épocas son años (negativos = antes de nuestra era) y aproximadas: los trajes
 // duraron más que sus reglas. La paleta nombra tintes de colores.js; el generador elige uno por letra.
 
-const { A } = __m['datos/ayuda'];
-const { ATUENDOS_AMPLIADOS } = __m['datos/atuendos-ampliados'];
-const { ATUENDOS_SIGLO20 } = __m['datos/atuendos-siglo20'];
-const { ATUENDOS_MAS } = __m['datos/atuendos-mas'];
-const { ATUENDOS_MODA } = __m['datos/atuendos-moda'];
-const { ATUENDOS_PUEBLOS } = __m['datos/atuendos-pueblos'];
-const { ATUENDOS_INFANTILES } = __m['datos/atuendos-infantiles'];
-const { ATUENDOS_EPOCAS } = __m['datos/atuendos-epocas'];
-const { ATUENDOS_COBERTURA } = __m['datos/atuendos-cobertura'];
+const { A } = __m['datos/catalogo/constructores'];
+const { ATUENDOS_AMPLIADOS } = __m['datos/catalogo/atuendos/ampliacion'];
+const { ATUENDOS_SIGLO20 } = __m['datos/catalogo/atuendos/siglo20'];
+const { ATUENDOS_MAS } = __m['datos/catalogo/atuendos/abrigo-gala-oficios'];
+const { ATUENDOS_MODA } = __m['datos/catalogo/atuendos/moda'];
+const { ATUENDOS_PUEBLOS } = __m['datos/catalogo/atuendos/pueblos'];
+const { ATUENDOS_INFANTILES } = __m['datos/catalogo/atuendos/infantiles'];
+const { ATUENDOS_EPOCAS } = __m['datos/catalogo/atuendos/epocas'];
+const { ATUENDOS_COBERTURA } = __m['datos/catalogo/atuendos/cobertura'];
 
 const REGIONES = {
   egipto: 'Egipto antiguo', mesopotamia: 'Mesopotamia', grecia: 'Grecia antigua', roma: 'Roma', bizancio: 'Bizancio',
@@ -1839,10 +1709,157 @@ Object.assign(__e, { REGIONES, ATUENDOS, ATUENDOS_POR_ID });
 return __e;
 })();
 
-__m['cabeza-peinados'] = (() => {
+__m['src/nucleo/numeros'] = (() => {
+const __e = {};
+// Números: límites, interpolación y redondeo seguro de coordenadas.
+
+const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/** Redondea a 2 decimales y falla si no es finito: un NaN en un trazo no debe llegar al SVG. */
+function num(v) {
+  if (!Number.isFinite(v)) throw new Error(`Coordenada no finita en un trazo: ${v}`);
+  return Math.round(v * 100) / 100;
+}
+
+Object.assign(__e, { limitar, lerp, num });
+return __e;
+})();
+
+__m['src/nucleo/trazos'] = (() => {
+const __e = {};
+// Trazos de SVG: curvas suaves, polígonos, contornos simétricos y tubos.
+// Un punto es [x, y] o [x, y, true]; el tercer valor marca una esquina (sin suavizar).
+
+const { limitar, num } = __m['src/nucleo/numeros'];
+
+/** Curva suave cerrada o abierta por los puntos (Catmull-Rom pasada a Bézier). */
+function suavizar(pts, cerrado = true, tension = 1) {
+  const n = pts.length;
+  if (n < 2) return '';
+  const P = (i) => (cerrado ? pts[((i % n) + n) % n] : pts[limitar(i, 0, n - 1)]);
+  let d = `M${num(pts[0][0])} ${num(pts[0][1])}`;
+  const tramos = cerrado ? n : n - 1;
+  for (let i = 0; i < tramos; i++) {
+    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+    const c1 = p1[2] ? p1 : [p1[0] + ((p2[0] - p0[0]) / 6) * tension, p1[1] + ((p2[1] - p0[1]) / 6) * tension];
+    const c2 = p2[2] ? p2 : [p2[0] - ((p3[0] - p1[0]) / 6) * tension, p2[1] - ((p3[1] - p1[1]) / 6) * tension];
+    d += `C${num(c1[0])} ${num(c1[1])} ${num(c2[0])} ${num(c2[1])} ${num(p2[0])} ${num(p2[1])}`;
+  }
+  return d + (cerrado ? 'Z' : '');
+}
+
+/** Polilínea recta cerrada por los puntos. */
+function poligono(pts) {
+  return `M${pts.map((p) => `${num(p[0])} ${num(p[1])}`).join('L')}Z`;
+}
+
+/**
+ * Contorno simétrico: recibe la mitad derecha (x relativa al eje) de arriba abajo y devuelve
+ * el contorno completo. El primer y el último punto deben estar sobre el eje (x = 0).
+ */
+function espejo(mitad, cx) {
+  const der = mitad.map((p) => [cx + p[0], p[1], p[2]]);
+  const izq = [];
+  for (let i = mitad.length - 2; i >= 1; i--) izq.push([cx - mitad[i][0], mitad[i][1], mitad[i][2]]);
+  return der.concat(izq);
+}
+
+/**
+ * Contorno de un tubo (brazo, pierna, manga) a partir de una línea central y el semiancho en cada punto.
+ * `capa`: 'redonda' cierra el extremo final con un arco; 'plana' lo deja recto.
+ */
+function tubo(linea, anchos, capa = 'redonda') {
+  const n = linea.length;
+  const dir = (i) => {
+    const a = linea[Math.max(i - 1, 0)], b = linea[Math.min(i + 1, n - 1)];
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    return [dx / l, dy / l];
+  };
+  const izq = [], der = [];
+  for (let i = 0; i < n; i++) {
+    const [dx, dy] = dir(i), w = anchos[i];
+    izq.push([linea[i][0] - dy * w, linea[i][1] + dx * w]);
+    der.push([linea[i][0] + dy * w, linea[i][1] - dx * w]);
+  }
+  const [ex, ey] = dir(n - 1), w = anchos[n - 1];
+  const fin = capa === 'redonda'
+    ? [[linea[n - 1][0] + ex * w * 0.9, linea[n - 1][1] + ey * w * 0.9]]
+    : [];
+  const esquinas = capa === 'plana';
+  if (esquinas) { izq[n - 1][2] = true; der[n - 1][2] = true; }
+  return [...izq, ...fin, ...der.reverse()];
+}
+
+Object.assign(__e, { suavizar, poligono, espejo, tubo });
+return __e;
+})();
+
+__m['src/nucleo/color'] = (() => {
+const __e = {};
+// Color: conversiones hex, RGB y HSL, mezclas, luminancia y variaciones.
+
+const { limitar, lerp } = __m['src/nucleo/numeros'];
+
+function hexARgb(hex) {
+  const h = hex.replace('#', '');
+  const t = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  return [parseInt(t.slice(0, 2), 16), parseInt(t.slice(2, 4), 16), parseInt(t.slice(4, 6), 16)];
+}
+function rgbAHex(r, g, b) {
+  const c = (v) => limitar(Math.round(v), 0, 255).toString(16).padStart(2, '0');
+  return `#${c(r)}${c(g)}${c(b)}`;
+}
+function rgbAHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  if (mx === mn) return [0, 0, l];
+  const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+  let h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+function hslARgb(h, s, l) {
+  h = ((h % 360) + 360) % 360 / 360;
+  if (s === 0) return [l * 255, l * 255, l * 255];
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  const f = (t) => {
+    t = (t + 1) % 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+  return [f(h + 1 / 3) * 255, f(h) * 255, f(h - 1 / 3) * 255];
+}
+const hexAHsl = (hex) => rgbAHsl(...hexARgb(hex));
+const hslAHex = (h, s, l) => rgbAHex(...hslARgb(h, limitar(s, 0, 1), limitar(l, 0, 1)));
+
+function mezclar(a, b, t) {
+  const A = hexARgb(a), B = hexARgb(b);
+  return rgbAHex(lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t));
+}
+const oscurecer = (hex, t) => mezclar(hex, '#000000', t);
+const aclarar = (hex, t) => mezclar(hex, '#ffffff', t);
+function luminancia(hex) {
+  const [r, g, b] = hexARgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+/** Cambia un color un poco (tono en grados, saturación y luminosidad en 0..1), para que dos prendas del mismo tinte no sean idénticas. */
+function variar(hex, azar, { tono = 6, sat = 0.06, luz = 0.05 } = {}) {
+  const [h, s, l] = hexAHsl(hex);
+  return hslAHex(h + azar.entre(-tono, tono), s + azar.entre(-sat, sat), l + azar.entre(-luz, luz));
+}
+const esHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+
+Object.assign(__e, { hexARgb, rgbAHex, rgbAHsl, hslARgb, hexAHsl, hslAHex, mezclar, oscurecer, aclarar, luminancia, variar, esHex });
+return __e;
+})();
+
+__m['src/figura/cabeza/peinados'] = (() => {
 const __e = {};
 // Peinados y barbas.
-const { oscurecer, suavizar } = __m['util'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { suavizar } = __m['src/nucleo/trazos'];
 
 const S = (d, fill, extra = {}) => ({ d, fill, ...extra });
 
@@ -2020,11 +2037,12 @@ Object.assign(__e, { S, casquete, PEINADOS, PEINADOS_ID, BARBAS, BARBAS_ID });
 return __e;
 })();
 
-__m['cabeza-tocados'] = (() => {
+__m['src/figura/cabeza/tocados'] = (() => {
 const __e = {};
 // Tocados.
-const { oscurecer, suavizar } = __m['util'];
-const { S, casquete } = __m['cabeza-peinados'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { suavizar } = __m['src/nucleo/trazos'];
+const { S, casquete } = __m['src/figura/cabeza/peinados'];
 
 const ala = (G, rx, y, ry = 0.08) => G.C(0, y, rx, ry);
 
@@ -2209,13 +2227,15 @@ Object.assign(__e, { TOCADOS, TOCADOS_ID });
 return __e;
 })();
 
-__m['cabeza'] = (() => {
+__m['src/figura/cabeza/cabeza'] = (() => {
 const __e = {};
 // Cabeza de frente, orejas, rostro opcional, peinados, barbas y tocados.
 // Las formas se dibujan en unidades de la cabeza: x en semianchos (1 = sienes), y en alturas de cabeza desde la coronilla.
 
-const { suavizar, espejo, oscurecer, aclarar, mezclar, limitar, lerp } = __m['util'];
-const { S } = __m['cabeza-peinados'];
+const { suavizar, espejo } = __m['src/nucleo/trazos'];
+const { oscurecer, aclarar, mezclar } = __m['src/nucleo/color'];
+const { limitar, lerp } = __m['src/nucleo/numeros'];
+const { S } = __m['src/figura/cabeza/peinados'];
 
 
 
@@ -2279,52 +2299,19 @@ const brilloCabello = (c) => aclarar(c, 0.18);
 
 
 Object.assign(__e, { mezclar, lerp, geometriaCabeza, MANDIBULAS_ID, trazoCabeza, trazoOrejas, rasgosRostro, brilloCabello });
-__e.BARBAS = __m['cabeza-peinados'].BARBAS;
-__e.BARBAS_ID = __m['cabeza-peinados'].BARBAS_ID;
-__e.PEINADOS = __m['cabeza-peinados'].PEINADOS;
-__e.PEINADOS_ID = __m['cabeza-peinados'].PEINADOS_ID;
-__e.TOCADOS = __m['cabeza-tocados'].TOCADOS;
-__e.TOCADOS_ID = __m['cabeza-tocados'].TOCADOS_ID;
+__e.BARBAS = __m['src/figura/cabeza/peinados'].BARBAS;
+__e.BARBAS_ID = __m['src/figura/cabeza/peinados'].BARBAS_ID;
+__e.PEINADOS = __m['src/figura/cabeza/peinados'].PEINADOS;
+__e.PEINADOS_ID = __m['src/figura/cabeza/peinados'].PEINADOS_ID;
+__e.TOCADOS = __m['src/figura/cabeza/tocados'].TOCADOS;
+__e.TOCADOS_ID = __m['src/figura/cabeza/tocados'].TOCADOS_ID;
 return __e;
 })();
 
-__m['patrones'] = (() => {
-const __e = {};
-// Patrones de tela como <pattern> de SVG. Cada uno recibe dos colores y una escala.
-
-const r = (x, y, w, h, fill, op = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${op < 1 ? ` opacity="${op}"` : ''}/>`;
-
-const PATRONES = {
-  rayas: (a, b, e) => [12 * e, 12 * e, r(0, 0, 12 * e, 12 * e, a) + r(3 * e, 0, 4 * e, 12 * e, b)],
-  'rayas-h': (a, b, e) => [12 * e, 12 * e, r(0, 0, 12 * e, 12 * e, a) + r(0, 3 * e, 12 * e, 4 * e, b)],
-  'rayas-finas': (a, b, e) => [6 * e, 6 * e, r(0, 0, 6 * e, 6 * e, a) + r(0, 0, 1.6 * e, 6 * e, b, 0.8)],
-  bandas: (a, b, e) => [40 * e, 40 * e, r(0, 0, 40 * e, 40 * e, a) + r(0, 12 * e, 40 * e, 6 * e, b) + r(0, 22 * e, 40 * e, 2 * e, b, 0.8)],
-  cuadros: (a, b, e) => [16 * e, 16 * e, r(0, 0, 16 * e, 16 * e, a) + r(0, 0, 8 * e, 16 * e, b, 0.5) + r(0, 0, 16 * e, 8 * e, b, 0.5)],
-  tartan: (a, b, e) => [24 * e, 24 * e, r(0, 0, 24 * e, 24 * e, a) + r(0, 0, 10 * e, 24 * e, b, 0.55) + r(0, 0, 24 * e, 10 * e, b, 0.55) + r(15 * e, 0, 2 * e, 24 * e, '#ffffff', 0.45) + r(0, 15 * e, 24 * e, 2 * e, '#ffffff', 0.45)],
-  puntos: (a, b, e) => [14 * e, 14 * e, r(0, 0, 14 * e, 14 * e, a) + `<circle cx="${7 * e}" cy="${7 * e}" r="${2.2 * e}" fill="${b}"/>`],
-  rombos: (a, b, e) => [20 * e, 20 * e, r(0, 0, 20 * e, 20 * e, a) + `<path d="M${10 * e} ${2 * e}L${18 * e} ${10 * e}L${10 * e} ${18 * e}L${2 * e} ${10 * e}Z" fill="none" stroke="${b}" stroke-width="${1.6 * e}"/>`],
-  zigzag: (a, b, e) => [20 * e, 12 * e, r(0, 0, 20 * e, 12 * e, a) + `<path d="M0 ${9 * e}L${5 * e} ${3 * e}L${10 * e} ${9 * e}L${15 * e} ${3 * e}L${20 * e} ${9 * e}" fill="none" stroke="${b}" stroke-width="${2 * e}"/>`],
-  ondas: (a, b, e) => [24 * e, 12 * e, r(0, 0, 24 * e, 12 * e, a) + `<path d="M0 ${6 * e}Q${6 * e} ${0} ${12 * e} ${6 * e}T${24 * e} ${6 * e}" fill="none" stroke="${b}" stroke-width="${1.8 * e}"/>`],
-  grecas: (a, b, e) => [28 * e, 20 * e, r(0, 0, 28 * e, 20 * e, a) + `<path d="M2 ${16 * e}h${6 * e}v${-8 * e}h${8 * e}v${6 * e}h${-4 * e}v${-2 * e}h${12 * e}" fill="none" stroke="${b}" stroke-width="${2.4 * e}" transform="translate(0 ${2 * e})"/>`],
-  escalonado: (a, b, e) => [24 * e, 24 * e, r(0, 0, 24 * e, 24 * e, a) + `<path d="M0 ${24 * e}h${8 * e}v${-8 * e}h${8 * e}v${-8 * e}h${8 * e}" fill="none" stroke="${b}" stroke-width="${3 * e}"/>`],
-  flores: (a, b, e) => [22 * e, 22 * e, r(0, 0, 22 * e, 22 * e, a) + [[0, -3], [0, 3], [-3, 0], [3, 0]].map(([dx, dy]) => `<circle cx="${11 * e + dx * e}" cy="${11 * e + dy * e}" r="${2 * e}" fill="${b}"/>`).join('') + `<circle cx="${11 * e}" cy="${11 * e}" r="${1.4 * e}" fill="${a}"/>`],
-  cruces: (a, b, e) => [14 * e, 14 * e, r(0, 0, 14 * e, 14 * e, a) + `<path d="M${4 * e} ${4 * e}l${6 * e} ${6 * e}m0 ${-6 * e}l${-6 * e} ${6 * e}" stroke="${b}" stroke-width="${1.6 * e}" fill="none"/>`],
-  piel: (a, b, e) => [30 * e, 30 * e, r(0, 0, 30 * e, 30 * e, a) + `<ellipse cx="${8 * e}" cy="${9 * e}" rx="${4 * e}" ry="${2.6 * e}" fill="${b}" opacity=".7"/><ellipse cx="${22 * e}" cy="${20 * e}" rx="${3 * e}" ry="${4 * e}" fill="${b}" opacity=".7"/><ellipse cx="${6 * e}" cy="${24 * e}" rx="${2.4 * e}" ry="${1.8 * e}" fill="${b}" opacity=".6"/>`],
-  malla: (a, b, e) => [10 * e, 10 * e, r(0, 0, 10 * e, 10 * e, a) + `<path d="M0 0l${5 * e} ${5 * e}l${5 * e} ${-5 * e}M0 ${10 * e}l${5 * e} ${-5 * e}l${5 * e} ${5 * e}" fill="none" stroke="${b}" stroke-width="${1 * e}" opacity=".7"/>`],
-  escamas: (a, b, e) => [14 * e, 10 * e, r(0, 0, 14 * e, 10 * e, a) + `<path d="M0 ${6 * e}Q${3.5 * e} ${12 * e} ${7 * e} ${6 * e}Q${10.5 * e} ${12 * e} ${14 * e} ${6 * e}" fill="none" stroke="${b}" stroke-width="${1.2 * e}" opacity=".8"/>`],
-  kene: (a, b, e) => [30 * e, 30 * e, r(0, 0, 30 * e, 30 * e, a) + `<path d="M4 4h${22 * e}v${22 * e}h${-16 * e}v${-14 * e}h${10 * e}v${6 * e}h${-4 * e}" fill="none" stroke="${b}" stroke-width="${2.2 * e}" transform="scale(1)"/>`],
-  jaspe: (a, b, e) => [26 * e, 26 * e, r(0, 0, 26 * e, 26 * e, a) + `<path d="M0 ${6 * e}Q${8 * e} ${2 * e} ${13 * e} ${8 * e}T${26 * e} ${6 * e}M0 ${18 * e}Q${9 * e} ${14 * e} ${14 * e} ${20 * e}T${26 * e} ${18 * e}" fill="none" stroke="${b}" stroke-width="${2 * e}" opacity=".5"/>`],
-};
-const PATRONES_ID = Object.keys(PATRONES);
-
-Object.assign(__e, { PATRONES, PATRONES_ID });
-return __e;
-})();
-
-__m['cuerpo-pose'] = (() => {
+__m['src/figura/cuerpo/pose'] = (() => {
 const __e = {};
 // Constantes, tablas y poses del cuerpo.
-const { lerp, limitar } = __m['util'];
+const { lerp, limitar } = __m['src/nucleo/numeros'];
 
 const LIENZO = { ancho: 600, alto: 1000, cx: 300, suelo: 980 };
 
@@ -2468,11 +2455,11 @@ Object.assign(__e, { LIENZO, ALTURA, CABEZAS, porTabla, Y, A, EDAD_MIN, EDAD_MAX
 return __e;
 })();
 
-__m['cuerpo-miembros'] = (() => {
+__m['src/figura/cuerpo/miembros'] = (() => {
 const __e = {};
 // Torso, brazos, piernas, pie, cuello y deformación.
-const { espejo, lerp, limitar, suavizar, tubo } = __m['util'];
-const { A } = __m['cuerpo-pose'];
+const { espejo, suavizar, tubo } = __m['src/nucleo/trazos'];
+const { lerp, limitar } = __m['src/nucleo/numeros'];
 
 /**
  * Mitad derecha del contorno del torso (de la base del cuello a la entrepierna), desplazada `d` hacia afuera.
@@ -2618,11 +2605,12 @@ Object.assign(__e, { perfilTorso, trazoTorso, lado, brazoLado, brazoEnU, lineaEn
 return __e;
 })();
 
-__m['cuerpo-manos'] = (() => {
+__m['src/figura/cuerpo/manos'] = (() => {
 const __e = {};
 // Manos y antebrazo.
-const { lerp, suavizar, tubo } = __m['util'];
-const { brazoEnU, brazoLado, lado } = __m['cuerpo-miembros'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { suavizar, tubo } = __m['src/nucleo/trazos'];
+const { brazoEnU, brazoLado } = __m['src/figura/cuerpo/miembros'];
 
 /** Piezas (rutas) de la mano; vacío si el brazo está en el bolsillo (la mano no se ve). */
 function trazoMano(M, s) {
@@ -2706,15 +2694,14 @@ Object.assign(__e, { trazoMano, trazoAntebrazo });
 return __e;
 })();
 
-__m['cuerpo'] = (() => {
+__m['src/figura/cuerpo/cuerpo'] = (() => {
 const __e = {};
 // Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.
 // Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
 
-const { limitar, lerp, espejo, tubo, suavizar } = __m['util'];
-const { A, ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, CORPULENCIA_MAX, CORPULENCIA_MIN, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS, Y, normalizarPose, porTabla } = __m['cuerpo-pose'];
+const { limitar, lerp } = __m['src/nucleo/numeros'];
+const { A, ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS, Y, normalizarPose, porTabla } = __m['src/figura/cuerpo/pose'];
 
-const { lado } = __m['cuerpo-miembros'];
 
 
 
@@ -2880,43 +2867,40 @@ function medidas(opc = {}) {
 
 
 Object.assign(__e, { medidas });
-__e.ALTURA_MAX = __m['cuerpo-pose'].ALTURA_MAX;
-__e.ALTURA_MIN = __m['cuerpo-pose'].ALTURA_MIN;
-__e.CORPULENCIAS = __m['cuerpo-pose'].CORPULENCIAS;
-__e.CORPULENCIA_MAX = __m['cuerpo-pose'].CORPULENCIA_MAX;
-__e.CORPULENCIA_MIN = __m['cuerpo-pose'].CORPULENCIA_MIN;
-__e.EDAD_MAX = __m['cuerpo-pose'].EDAD_MAX;
-__e.EDAD_MIN = __m['cuerpo-pose'].EDAD_MIN;
-__e.LIENZO = __m['cuerpo-pose'].LIENZO;
-__e.POSE_FIRME = __m['cuerpo-pose'].POSE_FIRME;
-__e.POSTURAS = __m['cuerpo-pose'].POSTURAS;
-__e.SALUDOS_ESTILO = __m['cuerpo-pose'].SALUDOS_ESTILO;
-__e.normalizarPose = __m['cuerpo-pose'].normalizarPose;
-__e.poseAleatoria = __m['cuerpo-pose'].poseAleatoria;
-__e.brazoEnU = __m['cuerpo-miembros'].brazoEnU;
-__e.brazoLado = __m['cuerpo-miembros'].brazoLado;
-__e.deformar = __m['cuerpo-miembros'].deformar;
-__e.lineaEnY = __m['cuerpo-miembros'].lineaEnY;
-__e.perfilTorso = __m['cuerpo-miembros'].perfilTorso;
-__e.piernaLado = __m['cuerpo-miembros'].piernaLado;
-__e.trazoBrazo = __m['cuerpo-miembros'].trazoBrazo;
-__e.trazoCuello = __m['cuerpo-miembros'].trazoCuello;
-__e.trazoPie = __m['cuerpo-miembros'].trazoPie;
-__e.trazoPierna = __m['cuerpo-miembros'].trazoPierna;
-__e.trazoTorso = __m['cuerpo-miembros'].trazoTorso;
-__e.trazoAntebrazo = __m['cuerpo-manos'].trazoAntebrazo;
-__e.trazoMano = __m['cuerpo-manos'].trazoMano;
+__e.ALTURA_MAX = __m['src/figura/cuerpo/pose'].ALTURA_MAX;
+__e.ALTURA_MIN = __m['src/figura/cuerpo/pose'].ALTURA_MIN;
+__e.CORPULENCIAS = __m['src/figura/cuerpo/pose'].CORPULENCIAS;
+__e.CORPULENCIA_MAX = __m['src/figura/cuerpo/pose'].CORPULENCIA_MAX;
+__e.CORPULENCIA_MIN = __m['src/figura/cuerpo/pose'].CORPULENCIA_MIN;
+__e.EDAD_MAX = __m['src/figura/cuerpo/pose'].EDAD_MAX;
+__e.EDAD_MIN = __m['src/figura/cuerpo/pose'].EDAD_MIN;
+__e.LIENZO = __m['src/figura/cuerpo/pose'].LIENZO;
+__e.POSE_FIRME = __m['src/figura/cuerpo/pose'].POSE_FIRME;
+__e.POSTURAS = __m['src/figura/cuerpo/pose'].POSTURAS;
+__e.SALUDOS_ESTILO = __m['src/figura/cuerpo/pose'].SALUDOS_ESTILO;
+__e.normalizarPose = __m['src/figura/cuerpo/pose'].normalizarPose;
+__e.poseAleatoria = __m['src/figura/cuerpo/pose'].poseAleatoria;
+__e.brazoEnU = __m['src/figura/cuerpo/miembros'].brazoEnU;
+__e.brazoLado = __m['src/figura/cuerpo/miembros'].brazoLado;
+__e.deformar = __m['src/figura/cuerpo/miembros'].deformar;
+__e.lineaEnY = __m['src/figura/cuerpo/miembros'].lineaEnY;
+__e.perfilTorso = __m['src/figura/cuerpo/miembros'].perfilTorso;
+__e.piernaLado = __m['src/figura/cuerpo/miembros'].piernaLado;
+__e.trazoBrazo = __m['src/figura/cuerpo/miembros'].trazoBrazo;
+__e.trazoCuello = __m['src/figura/cuerpo/miembros'].trazoCuello;
+__e.trazoPie = __m['src/figura/cuerpo/miembros'].trazoPie;
+__e.trazoPierna = __m['src/figura/cuerpo/miembros'].trazoPierna;
+__e.trazoTorso = __m['src/figura/cuerpo/miembros'].trazoTorso;
+__e.trazoAntebrazo = __m['src/figura/cuerpo/manos'].trazoAntebrazo;
+__e.trazoMano = __m['src/figura/cuerpo/manos'].trazoMano;
 return __e;
 })();
 
-__m['prendas/comun'] = (() => {
+__m['src/ropa/plantillas/medidas'] = (() => {
 const __e = {};
-// Piezas que comparten las plantillas de prendas: medidas del cuerpo vestido, escotes, bajos, mangas y adornos.
+// Medidas del cuerpo vestido: a qué altura llega cada largo y qué ancho tiene un perfil a cierta altura.
 
-const { suavizar, espejo, poligono, tubo, lerp, limitar, oscurecer, aclarar } = __m['util'];
-const { perfilTorso, brazoEnU } = __m['cuerpo'];
-
-// ---------- Ayudas ----------
+const { lerp } = __m['src/nucleo/numeros'];
 
 function yLargo(M, largo) {
   const { y, H } = M;
@@ -2948,6 +2932,17 @@ function anchoEn(pts, yy) {
   return pts[pts.length - 1][0];
 }
 
+Object.assign(__e, { yLargo, anchoEn });
+return __e;
+})();
+
+__m['src/ropa/plantillas/formas'] = (() => {
+const __e = {};
+// Formas básicas que comparten las plantillas: relleno, partes y líneas del dibujo, sombras y pliegues.
+
+const { oscurecer, aclarar } = __m['src/nucleo/color'];
+const { anchoEn } = __m['src/ropa/plantillas/medidas'];
+
 const relleno = (p, k, ctx) =>
   p.patron ? ctx.patron(p.patron.tipo ?? p.patron, k.principal, k[p.patron.rol ?? 'secundario'] ?? k.secundario, p.patron.escala ?? 1) : k.principal;
 
@@ -2970,7 +2965,16 @@ function pliegues(M, perfil, yA, yB, n, color, amp = 0.012) {
   return out;
 }
 
-// ---------- Escote, bajo y perfil del cuerpo vestido ----------
+Object.assign(__e, { relleno, parte, linea, sombraDe, pliegues });
+return __e;
+})();
+
+__m['src/ropa/plantillas/torso'] = (() => {
+const __e = {};
+// Contorno de las prendas de torso: escotes, bajos y el perfil del cuerpo vestido (vestidos, túnicas, chaquetas).
+
+const { lerp, limitar } = __m['src/nucleo/numeros'];
+const { perfilTorso } = __m['src/figura/cuerpo/cuerpo'];
 
 function escotePts(M, tipo, prof = 1) {
   const { w, y, H } = M;
@@ -3001,7 +3005,6 @@ function puntosBajo(estilo, xH, yH, H) {
   }
 }
 
-/** Mitad derecha del contorno de una prenda de torso, del escote al bajo. Devuelve también el perfil sin el bajo. */
 /** Escotes que dejan los hombros al aire: el corpiño termina arriba del pecho y los tirantes van aparte. */
 const ESCOTES_SIN_HOMBRO = ['tirantes', 'corazon', 'asimetrico', 'halter'];
 
@@ -3016,6 +3019,7 @@ function vueloSegunForma(forma, t) {
   }
 }
 
+/** Mitad derecha del contorno de una prenda de torso, del escote al bajo. Devuelve también el perfil sin el bajo. */
 function perfilVestido(M, o) {
   const { w, y, H } = M;
   const { d = 0, cin = 1, vuelo = 0, yHem, sinMangas = false, escote = 'redondo', prof = 1, bajo = 'recto', forma } = o;
@@ -3063,7 +3067,18 @@ function perfilVestido(M, o) {
   return { completo, perfil: sinBajo, xBajo: fin[0], yBajo: fin[1], escote: E };
 }
 
-// ---------- Mangas ----------
+Object.assign(__e, { escotePts, puntosBajo, ESCOTES_SIN_HOMBRO, vueloSegunForma, perfilVestido });
+return __e;
+})();
+
+__m['src/ropa/plantillas/mangas'] = (() => {
+const __e = {};
+// Mangas: dónde terminan, cómo se ensanchan según el tipo y las piezas que se dibujan.
+
+const { suavizar, tubo } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { brazoEnU } = __m['src/figura/cuerpo/cuerpo'];
+const { parte, linea } = __m['src/ropa/plantillas/formas'];
 
 const brazoEnY = brazoEnU;
 
@@ -3121,8 +3136,19 @@ function mangas(M, tipo, d, k, F, vuelo, puño) {
   return { partes, detalles, fins };
 }
 
+Object.assign(__e, { brazoEnY, finManga, mangaForma, mangas });
+return __e;
+})();
 
-// ---------- Adornos comunes de las prendas de torso ----------
+__m['src/ropa/plantillas/adornos'] = (() => {
+const __e = {};
+// Adornos comunes de las prendas de torso: pieles, capucha, bolsillos, cinturón, cordones, tirantes y flecos.
+
+const { suavizar, espejo, poligono, tubo } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { oscurecer, aclarar } = __m['src/nucleo/color'];
+const { anchoEn } = __m['src/ropa/plantillas/medidas'];
+const { parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
 
 /** Franja de piel (puntitos mullidos) a lo largo de una ruta. */
 const pielRuta = (d, color, ancho = 7) => linea(d, color, ancho, 0.95, { dash: '0.1 5.2', cap: 'round' });
@@ -3222,18 +3248,25 @@ function flecos(M, yH, xH, color) {
   return out;
 }
 
-Object.assign(__e, { yLargo, anchoEn, relleno, parte, linea, sombraDe, pliegues, escotePts, puntosBajo, ESCOTES_SIN_HOMBRO, vueloSegunForma, perfilVestido, brazoEnY, finManga, mangaForma, mangas, pielRuta, adornosTorso, tirantesDe, flecos });
+Object.assign(__e, { pielRuta, adornosTorso, tirantesDe, flecos });
 return __e;
 })();
 
-__m['prendas/tunica'] = (() => {
+__m['src/ropa/plantillas/tunica'] = (() => {
 const __e = {};
 // Plantilla `tunica`: túnicas, camisas y vestidos de torso. Es la que más parámetros lee: `forma`, `escote`, `manga`,
 // `largo`, `cintura`, `holgura`, `vuelo`, `pliegues`, `bandas`, `botones`, `cruzada`, `flecos` y los ribetes y
 // bordados.
-const { suavizar, espejo, poligono, lerp, oscurecer } = __m['util'];
-const { yLargo, anchoEn, relleno, parte, linea, sombraDe, pliegues, ESCOTES_SIN_HOMBRO, perfilVestido, mangas, adornosTorso, tirantesDe,
-  flecos } = __m['prendas/comun'];
+const { suavizar, espejo, poligono } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { yLargo, anchoEn } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { ESCOTES_SIN_HOMBRO, perfilVestido } = __m['src/ropa/plantillas/torso'];
+const { mangas } = __m['src/ropa/plantillas/mangas'];
+const { adornosTorso } = __m['src/ropa/plantillas/adornos'];
+const { tirantesDe, flecos } = __m['src/ropa/plantillas/adornos'];
+const { pliegues } = __m['src/ropa/plantillas/formas'];
 
 function tunica(M, p, k, ctx) {
   const { H, y, cx } = M;
@@ -3310,13 +3343,16 @@ Object.assign(__e, { tunica });
 return __e;
 })();
 
-__m['prendas/pantalon'] = (() => {
+__m['src/ropa/plantillas/pantalon'] = (() => {
 const __e = {};
 // Plantilla `pantalon`: pantalones, calzones y bermudas. Lee `largo`, `ancho`, `holgura`, `cintura`, `bolsillos` y
 // `cordon`.
-const { suavizar, espejo, tubo, lerp, aclarar } = __m['util'];
-const { piernaLado, lineaEnY } = __m['cuerpo'];
-const { yLargo, relleno, parte, linea, sombraDe } = __m['prendas/comun'];
+const { suavizar, espejo, tubo } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { aclarar } = __m['src/nucleo/color'];
+const { piernaLado, lineaEnY } = __m['src/figura/cuerpo/cuerpo'];
+const { yLargo } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
 
 function pantalon(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -3378,12 +3414,18 @@ Object.assign(__e, { pantalon });
 return __e;
 })();
 
-__m['prendas/falda'] = (() => {
+__m['src/ropa/plantillas/falda'] = (() => {
 const __e = {};
 // Plantilla `falda`: faldas de toda forma (`forma`: campana, sirena, globo, lápiz…). Lee `largo`, `cintura`,
 // `holgura`, `vuelo`, `pliegues`, `volantes`, `abertura`, `flecos` y el ribete del bajo.
-const { suavizar, espejo, poligono, lerp, limitar, aclarar } = __m['util'];
-const { yLargo, anchoEn, relleno, parte, linea, sombraDe, pliegues, puntosBajo, vueloSegunForma, flecos } = __m['prendas/comun'];
+const { suavizar, espejo, poligono } = __m['src/nucleo/trazos'];
+const { lerp, limitar } = __m['src/nucleo/numeros'];
+const { aclarar } = __m['src/nucleo/color'];
+const { yLargo, anchoEn } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { puntosBajo, vueloSegunForma } = __m['src/ropa/plantillas/torso'];
+const { pliegues } = __m['src/ropa/plantillas/formas'];
+const { flecos } = __m['src/ropa/plantillas/adornos'];
 
 function falda(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -3427,11 +3469,12 @@ Object.assign(__e, { falda });
 return __e;
 })();
 
-__m['prendas/taparrabo'] = (() => {
+__m['src/ropa/plantillas/taparrabo'] = (() => {
 const __e = {};
 // Plantilla `taparrabo`: paños de cintura y taparrabos, con `largo`, `ancho`, `punta` y `ribeteBajo`.
-const { suavizar, espejo } = __m['util'];
-const { yLargo, relleno, parte, linea } = __m['prendas/comun'];
+const { suavizar, espejo } = __m['src/nucleo/trazos'];
+const { yLargo } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea } = __m['src/ropa/plantillas/formas'];
 
 function taparrabo(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -3451,12 +3494,16 @@ Object.assign(__e, { taparrabo });
 return __e;
 })();
 
-__m['prendas/capa'] = (() => {
+__m['src/ropa/plantillas/capa'] = (() => {
 const __e = {};
 // Plantilla `capa`: capas y mantos que caen desde los hombros. Lee `largo`, `ancho`, `bajo`, `cierre` y los ribetes
 // (`ribete`, `ribeteBajo`).
-const { suavizar, espejo, poligono, lerp, oscurecer } = __m['util'];
-const { yLargo, anchoEn, relleno, parte, linea, pliegues, puntosBajo } = __m['prendas/comun'];
+const { suavizar, espejo, poligono } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { yLargo, anchoEn } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea, pliegues } = __m['src/ropa/plantillas/formas'];
+const { puntosBajo } = __m['src/ropa/plantillas/torso'];
 
 function capa(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -3503,12 +3550,15 @@ Object.assign(__e, { capa });
 return __e;
 })();
 
-__m['prendas/poncho'] = (() => {
+__m['src/ropa/plantillas/poncho'] = (() => {
 const __e = {};
 // Plantilla `poncho`: ponchos y mantas de una pieza sobre los hombros; lee `largo`, `ancho`, `punta`, `listas` y
 // `flecos`.
-const { suavizar, espejo, lerp } = __m['util'];
-const { yLargo, anchoEn, relleno, parte, linea, sombraDe, flecos } = __m['prendas/comun'];
+const { suavizar, espejo } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { yLargo, anchoEn } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { flecos } = __m['src/ropa/plantillas/adornos'];
 
 function poncho(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -3541,12 +3591,14 @@ Object.assign(__e, { poncho });
 return __e;
 })();
 
-__m['prendas/drapeado'] = (() => {
+__m['src/ropa/plantillas/drapeado'] = (() => {
 const __e = {};
 // Plantilla `drapeado`: mantos de tela sin costuras (shamma, manta xhosa, lamba, tob sudanés…) con `lado`, `largo`,
 // `pliegues` y `orla`.
-const { suavizar, lerp } = __m['util'];
-const { yLargo, relleno, parte, linea, sombraDe } = __m['prendas/comun'];
+const { suavizar } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { yLargo } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
 
 /** Manto diagonal: toga, sari, plaid, arisaid, tilma cruzada. */
 function drapeado(M, p, k, ctx) {
@@ -3586,12 +3638,19 @@ Object.assign(__e, { drapeado });
 return __e;
 })();
 
-__m['prendas/chaqueta'] = (() => {
+__m['src/ropa/plantillas/chaqueta'] = (() => {
 const __e = {};
 // Plantilla `chaqueta`: prendas abiertas del torso (chaquetas, levitas, abrigos). Lee `largo`, `manga`, `solapa`,
 // `botones`, `cintura`, `holgura`, `vuelo`, `abertura` y los ribetes y bordados.
-const { suavizar, poligono, lerp, oscurecer, aclarar } = __m['util'];
-const { yLargo, relleno, parte, linea, pliegues, perfilVestido, mangas, adornosTorso } = __m['prendas/comun'];
+const { suavizar, poligono } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { oscurecer, aclarar } = __m['src/nucleo/color'];
+const { yLargo } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea } = __m['src/ropa/plantillas/formas'];
+const { perfilVestido } = __m['src/ropa/plantillas/torso'];
+const { mangas } = __m['src/ropa/plantillas/mangas'];
+const { adornosTorso } = __m['src/ropa/plantillas/adornos'];
+const { pliegues } = __m['src/ropa/plantillas/formas'];
 
 /** Prendas abiertas por delante: chaleco, chaqueta, abrigo, levita, bolero, bata. */
 function chaqueta(M, p, k, ctx) {
@@ -3642,11 +3701,13 @@ Object.assign(__e, { chaqueta });
 return __e;
 })();
 
-__m['prendas/delantal'] = (() => {
+__m['src/ropa/plantillas/delantal'] = (() => {
 const __e = {};
 // Plantilla `delantal`: delantales con o sin peto. Lee `largo`, `peto` y `vuelo`.
-const { suavizar, espejo } = __m['util'];
-const { yLargo, relleno, parte, linea, pliegues } = __m['prendas/comun'];
+const { suavizar, espejo } = __m['src/nucleo/trazos'];
+const { yLargo } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea } = __m['src/ropa/plantillas/formas'];
+const { pliegues } = __m['src/ropa/plantillas/formas'];
 
 function delantal(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -3668,13 +3729,16 @@ Object.assign(__e, { delantal });
 return __e;
 })();
 
-__m['prendas/faja'] = (() => {
+__m['src/ropa/plantillas/faja'] = (() => {
 const __e = {};
 // Plantilla `faja`: fajas y cinturones (`y` dice a qué altura), con `ancho`, `doble` vuelta, `hebilla` y la parte que
 // `cuelga`.
-const { poligono, oscurecer } = __m['util'];
-const { perfilTorso } = __m['cuerpo'];
-const { anchoEn, relleno, parte, linea, flecos } = __m['prendas/comun'];
+const { poligono } = __m['src/nucleo/trazos'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { perfilTorso } = __m['src/figura/cuerpo/cuerpo'];
+const { anchoEn } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte, linea } = __m['src/ropa/plantillas/formas'];
+const { flecos } = __m['src/ropa/plantillas/adornos'];
 
 function faja(M, p, k, ctx) {
   const { H, y, cx } = M;
@@ -3701,12 +3765,13 @@ Object.assign(__e, { faja });
 return __e;
 })();
 
-__m['prendas/bandolera'] = (() => {
+__m['src/ropa/plantillas/bandolera'] = (() => {
 const __e = {};
 // Plantilla `bandolera`: la correa cruzada sobre el torso y la bolsa que cuelga de ella. Lee `ancho`, `bolsa` y
 // `lado`.
-const { poligono, oscurecer } = __m['util'];
-const { linea } = __m['prendas/comun'];
+const { poligono } = __m['src/nucleo/trazos'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { linea } = __m['src/ropa/plantillas/formas'];
 
 function bandolera(M, p, k) {
   const { H, y, cx, w } = M;
@@ -3722,11 +3787,15 @@ Object.assign(__e, { bandolera });
 return __e;
 })();
 
-__m['prendas/chal'] = (() => {
+__m['src/ropa/plantillas/chal'] = (() => {
 const __e = {};
 // Plantilla `chal`: chales y estolas sobre los hombros, con `largo` y `flecos` opcionales.
-const { suavizar, espejo, lerp } = __m['util'];
-const { yLargo, relleno, parte, pliegues, flecos } = __m['prendas/comun'];
+const { suavizar, espejo } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { yLargo } = __m['src/ropa/plantillas/medidas'];
+const { relleno, parte } = __m['src/ropa/plantillas/formas'];
+const { flecos } = __m['src/ropa/plantillas/adornos'];
+const { pliegues } = __m['src/ropa/plantillas/formas'];
 
 function chal(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -3751,12 +3820,15 @@ Object.assign(__e, { chal });
 return __e;
 })();
 
-__m['prendas/cuello'] = (() => {
+__m['src/ropa/plantillas/cuello'] = (() => {
 const __e = {};
 // Plantilla `cuello`: collares, gargantillas, bufandas, corbatas, gorgueras, pieles y otros adornos del cuello.
 // `tipo` elige el adorno; `cuentas`, `colgante` y `rayas` lo detallan.
-const { suavizar, espejo, poligono, lerp, oscurecer, aclarar } = __m['util'];
-const { parte, linea, sombraDe, flecos } = __m['prendas/comun'];
+const { suavizar, espejo, poligono } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { oscurecer, aclarar } = __m['src/nucleo/color'];
+const { parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { flecos } = __m['src/ropa/plantillas/adornos'];
 
 function cuello(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -3880,13 +3952,15 @@ Object.assign(__e, { cuello });
 return __e;
 })();
 
-__m['prendas/calzado'] = (() => {
+__m['src/ropa/plantillas/calzado'] = (() => {
 const __e = {};
 // Plantilla `calzado`: de los pies descalzos a las botas altas y las polainas (`tipo`, con `hebilla` opcional). Se
 // ancla al largo y al ancho del pie del cuerpo.
-const { suavizar, poligono, tubo, lerp, oscurecer } = __m['util'];
-const { piernaLado, lineaEnY } = __m['cuerpo'];
-const { parte, linea, sombraDe } = __m['prendas/comun'];
+const { suavizar, poligono, tubo } = __m['src/nucleo/trazos'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { piernaLado, lineaEnY } = __m['src/figura/cuerpo/cuerpo'];
+const { parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
 
 function calzado(M, p, k, ctx) {
   const { H, y } = M;
@@ -3953,12 +4027,14 @@ Object.assign(__e, { calzado });
 return __e;
 })();
 
-__m['prendas/accesorio'] = (() => {
+__m['src/ropa/plantillas/accesorio'] = (() => {
 const __e = {};
 // Plantilla `accesorio`: brazaletes, bolso, tirantes y cinta en la frente. `tipo` elige cuál; `lado` y `alto` lo
 // colocan.
-const { poligono, oscurecer } = __m['util'];
-const { linea, sombraDe, brazoEnY } = __m['prendas/comun'];
+const { poligono } = __m['src/nucleo/trazos'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { brazoEnY } = __m['src/ropa/plantillas/mangas'];
 
 function accesorio(M, p, k) {
   const { H, y, cx } = M;
@@ -3993,12 +4069,12 @@ Object.assign(__e, { accesorio });
 return __e;
 })();
 
-__m['prendas/mono'] = (() => {
+__m['src/ropa/plantillas/mono'] = (() => {
 const __e = {};
 // Plantilla `mono`: monos y ropa de trabajo de una pieza. Dibuja un torso con `tunica` y un pantalón con `pantalon`
 // del mismo color; `torso` y `pantalon` ajustan los parámetros de cada una.
-const { tunica } = __m['prendas/tunica'];
-const { pantalon } = __m['prendas/pantalon'];
+const { tunica } = __m['src/ropa/plantillas/tunica'];
+const { pantalon } = __m['src/ropa/plantillas/pantalon'];
 
 /** Mono (jumpsuit) y ropa de trabajo de una pieza: torso y pantalón del mismo color y tela. */
 function mono(M, p, k, ctx) {
@@ -4011,7 +4087,7 @@ Object.assign(__e, { mono });
 return __e;
 })();
 
-__m['prendas'] = (() => {
+__m['src/ropa/plantillas/index'] = (() => {
 const __e = {};
 // Plantillas de prendas. Cada una recibe las medidas del cuerpo (M), sus parámetros (p), los colores ya
 // resueltos (k: principal, secundario, ribete, detalle) y un contexto (ctx.patron) y devuelve:
@@ -4019,22 +4095,24 @@ const __e = {};
 // `atras` va detrás del cuerpo, `partes` son las piezas que se funden en una sola silueta con contorno y
 // `detalles` (trazos, botones, ribetes) se dibujan encima. Las medidas son fracciones de la altura (H).
 
-const { tunica } = __m['prendas/tunica'];
-const { pantalon } = __m['prendas/pantalon'];
-const { falda } = __m['prendas/falda'];
-const { taparrabo } = __m['prendas/taparrabo'];
-const { capa } = __m['prendas/capa'];
-const { poncho } = __m['prendas/poncho'];
-const { drapeado } = __m['prendas/drapeado'];
-const { chaqueta } = __m['prendas/chaqueta'];
-const { delantal } = __m['prendas/delantal'];
-const { faja } = __m['prendas/faja'];
-const { bandolera } = __m['prendas/bandolera'];
-const { chal } = __m['prendas/chal'];
-const { cuello } = __m['prendas/cuello'];
-const { calzado } = __m['prendas/calzado'];
-const { accesorio } = __m['prendas/accesorio'];
-const { mono } = __m['prendas/mono'];
+const { tunica } = __m['src/ropa/plantillas/tunica'];
+const { pantalon } = __m['src/ropa/plantillas/pantalon'];
+const { falda } = __m['src/ropa/plantillas/falda'];
+const { taparrabo } = __m['src/ropa/plantillas/taparrabo'];
+const { capa } = __m['src/ropa/plantillas/capa'];
+const { poncho } = __m['src/ropa/plantillas/poncho'];
+const { drapeado } = __m['src/ropa/plantillas/drapeado'];
+const { chaqueta } = __m['src/ropa/plantillas/chaqueta'];
+const { delantal } = __m['src/ropa/plantillas/delantal'];
+const { faja } = __m['src/ropa/plantillas/faja'];
+const { bandolera } = __m['src/ropa/plantillas/bandolera'];
+const { chal } = __m['src/ropa/plantillas/chal'];
+const { cuello } = __m['src/ropa/plantillas/cuello'];
+const { calzado } = __m['src/ropa/plantillas/calzado'];
+const { accesorio } = __m['src/ropa/plantillas/accesorio'];
+const { mono } = __m['src/ropa/plantillas/mono'];
+
+
 
 
 const PLANTILLAS = { tunica, pantalon, falda, taparrabo, capa, poncho, drapeado, chaqueta, delantal, faja, bandolera, chal, cuello, calzado, accesorio, mono };
@@ -4046,21 +4124,103 @@ const ORDEN_RANURAS = {
 };
 
 Object.assign(__e, { PLANTILLAS, PLANTILLAS_ID, ORDEN_RANURAS });
-__e.yLargo = __m['prendas/comun'].yLargo;
-__e.anchoEn = __m['prendas/comun'].anchoEn;
-__e.finManga = __m['prendas/comun'].finManga;
-__e.ESCOTES_SIN_HOMBRO = __m['prendas/comun'].ESCOTES_SIN_HOMBRO;
+__e.yLargo = __m['src/ropa/plantillas/medidas'].yLargo;
+__e.anchoEn = __m['src/ropa/plantillas/medidas'].anchoEn;
+__e.finManga = __m['src/ropa/plantillas/mangas'].finManga;
+__e.ESCOTES_SIN_HOMBRO = __m['src/ropa/plantillas/torso'].ESCOTES_SIN_HOMBRO;
 return __e;
 })();
 
-__m['tipos-de-ropa'] = (() => {
+__m['src/figura/espalda'] = (() => {
+const __e = {};
+// Vista de espalda. La silueta de un cuerpo visto por detrás es la del frente reflejada, así que la figura se dibuja igual y se
+// refleja (la mano derecha que saluda queda a la derecha de quien mira). Lo que cambia es lo que se ve: el rostro desaparece
+// bajo el pelo y las prendas pierden lo que solo existe por delante (botones, bolsillos del pecho, escotes en V, collares).
+
+/** Parámetros que solo se ven por delante. */
+const SOLO_FRENTE = ['botones', 'bolsillos', 'cordones', 'bordadoPecho', 'cruzada', 'solapa', 'solapaColor', 'hebilla', 'colgante', 'peto'];
+/** Escotes que por detrás se vuelven redondos. */
+const ESCOTE_TRASERO = { v: 'redondo', cuadrado: 'redondo', ojal: 'redondo' };
+/** Adornos de cuello que por detrás no se ven (el resto, como bufandas y gorgueras, sí). */
+const CUELLOS_DE_FRENTE = ['collar', 'gargantilla', 'cuentas-largas', 'pectoral', 'corbata', 'lazo', 'babero', 'triangulo', 'trapelacucha'];
+/** Plantillas que por detrás no se ven. */
+const PLANTILLAS_DE_FRENTE = ['delantal'];
+
+function paramsDeEspalda(plantilla, params = {}) {
+  if (plantilla === 'mono') return { ...params, torso: params.torso && paramsDeEspalda('tunica', params.torso), pantalon: params.pantalon && paramsDeEspalda('pantalon', params.pantalon) };
+  const p = { ...params };
+  for (const k of SOLO_FRENTE) delete p[k];
+  if (p.escote in ESCOTE_TRASERO) p.escote = ESCOTE_TRASERO[p.escote];
+  return p;
+}
+
+/** La prenda como se ve por detrás, o null si por detrás no se ve. */
+function prendaDeEspalda(prenda) {
+  if (PLANTILLAS_DE_FRENTE.includes(prenda.plantilla)) return null;
+  if (prenda.plantilla === 'cuello' && CUELLOS_DE_FRENTE.includes(prenda.params?.tipo)) return null;
+  if (prenda.plantilla === 'accesorio' && prenda.params?.tipo === 'cinta-frente') return null;
+  return { ...prenda, params: paramsDeEspalda(prenda.plantilla, prenda.params) };
+}
+
+const prendasDeEspalda = (prendas) => prendas.map(prendaDeEspalda).filter(Boolean);
+
+Object.assign(__e, { prendaDeEspalda, prendasDeEspalda });
+return __e;
+})();
+
+__m['src/nucleo/texto'] = (() => {
+const __e = {};
+// Texto: escape para XML.
+
+function escapar(texto) {
+  return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+Object.assign(__e, { escapar });
+return __e;
+})();
+
+__m['src/nucleo/patrones'] = (() => {
+const __e = {};
+// Patrones de tela como <pattern> de SVG. Cada uno recibe dos colores y una escala.
+
+const r = (x, y, w, h, fill, op = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${op < 1 ? ` opacity="${op}"` : ''}/>`;
+
+const PATRONES = {
+  rayas: (a, b, e) => [12 * e, 12 * e, r(0, 0, 12 * e, 12 * e, a) + r(3 * e, 0, 4 * e, 12 * e, b)],
+  'rayas-h': (a, b, e) => [12 * e, 12 * e, r(0, 0, 12 * e, 12 * e, a) + r(0, 3 * e, 12 * e, 4 * e, b)],
+  'rayas-finas': (a, b, e) => [6 * e, 6 * e, r(0, 0, 6 * e, 6 * e, a) + r(0, 0, 1.6 * e, 6 * e, b, 0.8)],
+  bandas: (a, b, e) => [40 * e, 40 * e, r(0, 0, 40 * e, 40 * e, a) + r(0, 12 * e, 40 * e, 6 * e, b) + r(0, 22 * e, 40 * e, 2 * e, b, 0.8)],
+  cuadros: (a, b, e) => [16 * e, 16 * e, r(0, 0, 16 * e, 16 * e, a) + r(0, 0, 8 * e, 16 * e, b, 0.5) + r(0, 0, 16 * e, 8 * e, b, 0.5)],
+  tartan: (a, b, e) => [24 * e, 24 * e, r(0, 0, 24 * e, 24 * e, a) + r(0, 0, 10 * e, 24 * e, b, 0.55) + r(0, 0, 24 * e, 10 * e, b, 0.55) + r(15 * e, 0, 2 * e, 24 * e, '#ffffff', 0.45) + r(0, 15 * e, 24 * e, 2 * e, '#ffffff', 0.45)],
+  puntos: (a, b, e) => [14 * e, 14 * e, r(0, 0, 14 * e, 14 * e, a) + `<circle cx="${7 * e}" cy="${7 * e}" r="${2.2 * e}" fill="${b}"/>`],
+  rombos: (a, b, e) => [20 * e, 20 * e, r(0, 0, 20 * e, 20 * e, a) + `<path d="M${10 * e} ${2 * e}L${18 * e} ${10 * e}L${10 * e} ${18 * e}L${2 * e} ${10 * e}Z" fill="none" stroke="${b}" stroke-width="${1.6 * e}"/>`],
+  zigzag: (a, b, e) => [20 * e, 12 * e, r(0, 0, 20 * e, 12 * e, a) + `<path d="M0 ${9 * e}L${5 * e} ${3 * e}L${10 * e} ${9 * e}L${15 * e} ${3 * e}L${20 * e} ${9 * e}" fill="none" stroke="${b}" stroke-width="${2 * e}"/>`],
+  ondas: (a, b, e) => [24 * e, 12 * e, r(0, 0, 24 * e, 12 * e, a) + `<path d="M0 ${6 * e}Q${6 * e} ${0} ${12 * e} ${6 * e}T${24 * e} ${6 * e}" fill="none" stroke="${b}" stroke-width="${1.8 * e}"/>`],
+  grecas: (a, b, e) => [28 * e, 20 * e, r(0, 0, 28 * e, 20 * e, a) + `<path d="M2 ${16 * e}h${6 * e}v${-8 * e}h${8 * e}v${6 * e}h${-4 * e}v${-2 * e}h${12 * e}" fill="none" stroke="${b}" stroke-width="${2.4 * e}" transform="translate(0 ${2 * e})"/>`],
+  escalonado: (a, b, e) => [24 * e, 24 * e, r(0, 0, 24 * e, 24 * e, a) + `<path d="M0 ${24 * e}h${8 * e}v${-8 * e}h${8 * e}v${-8 * e}h${8 * e}" fill="none" stroke="${b}" stroke-width="${3 * e}"/>`],
+  flores: (a, b, e) => [22 * e, 22 * e, r(0, 0, 22 * e, 22 * e, a) + [[0, -3], [0, 3], [-3, 0], [3, 0]].map(([dx, dy]) => `<circle cx="${11 * e + dx * e}" cy="${11 * e + dy * e}" r="${2 * e}" fill="${b}"/>`).join('') + `<circle cx="${11 * e}" cy="${11 * e}" r="${1.4 * e}" fill="${a}"/>`],
+  cruces: (a, b, e) => [14 * e, 14 * e, r(0, 0, 14 * e, 14 * e, a) + `<path d="M${4 * e} ${4 * e}l${6 * e} ${6 * e}m0 ${-6 * e}l${-6 * e} ${6 * e}" stroke="${b}" stroke-width="${1.6 * e}" fill="none"/>`],
+  piel: (a, b, e) => [30 * e, 30 * e, r(0, 0, 30 * e, 30 * e, a) + `<ellipse cx="${8 * e}" cy="${9 * e}" rx="${4 * e}" ry="${2.6 * e}" fill="${b}" opacity=".7"/><ellipse cx="${22 * e}" cy="${20 * e}" rx="${3 * e}" ry="${4 * e}" fill="${b}" opacity=".7"/><ellipse cx="${6 * e}" cy="${24 * e}" rx="${2.4 * e}" ry="${1.8 * e}" fill="${b}" opacity=".6"/>`],
+  malla: (a, b, e) => [10 * e, 10 * e, r(0, 0, 10 * e, 10 * e, a) + `<path d="M0 0l${5 * e} ${5 * e}l${5 * e} ${-5 * e}M0 ${10 * e}l${5 * e} ${-5 * e}l${5 * e} ${5 * e}" fill="none" stroke="${b}" stroke-width="${1 * e}" opacity=".7"/>`],
+  escamas: (a, b, e) => [14 * e, 10 * e, r(0, 0, 14 * e, 10 * e, a) + `<path d="M0 ${6 * e}Q${3.5 * e} ${12 * e} ${7 * e} ${6 * e}Q${10.5 * e} ${12 * e} ${14 * e} ${6 * e}" fill="none" stroke="${b}" stroke-width="${1.2 * e}" opacity=".8"/>`],
+  kene: (a, b, e) => [30 * e, 30 * e, r(0, 0, 30 * e, 30 * e, a) + `<path d="M4 4h${22 * e}v${22 * e}h${-16 * e}v${-14 * e}h${10 * e}v${6 * e}h${-4 * e}" fill="none" stroke="${b}" stroke-width="${2.2 * e}" transform="scale(1)"/>`],
+  jaspe: (a, b, e) => [26 * e, 26 * e, r(0, 0, 26 * e, 26 * e, a) + `<path d="M0 ${6 * e}Q${8 * e} ${2 * e} ${13 * e} ${8 * e}T${26 * e} ${6 * e}M0 ${18 * e}Q${9 * e} ${14 * e} ${14 * e} ${20 * e}T${26 * e} ${18 * e}" fill="none" stroke="${b}" stroke-width="${2 * e}" opacity=".5"/>`],
+};
+const PATRONES_ID = Object.keys(PATRONES);
+
+Object.assign(__e, { PATRONES, PATRONES_ID });
+return __e;
+})();
+
+__m['src/ropa/tipos'] = (() => {
 const __e = {};
 // Fuente única de los tipos de ropa que entienden las plantillas (src/prendas.js): qué parámetros acepta cada una y
 // qué valores puede tomar cada parámetro enumerado. Sirve para validar las prendas (un `manga: 'larg0'` ya no se
 // dibuja en silencio con la manga por defecto) y para que el generador de ropa nueva use todas las variantes.
 // Si agregas una variante a una plantilla, agrégala aquí; una prueba comprueba que todo el catálogo la cumple.
 
-const { PATRONES_ID } = __m['patrones'];
+const { PATRONES_ID } = __m['src/nucleo/patrones'];
 
 const LARGOS = ['pecho', 'cintura', 'cadera', 'muslo-alto', 'muslo', 'rodilla', 'bajo-rodilla', 'pantorrilla', 'tobillo', 'suelo'];
 
@@ -4162,50 +4322,14 @@ Object.assign(__e, { LARGOS, TIPOS, PARAMS, problemasDeParams, validarPrenda });
 return __e;
 })();
 
-__m['espalda'] = (() => {
-const __e = {};
-// Vista de espalda. La silueta de un cuerpo visto por detrás es la del frente reflejada, así que la figura se dibuja igual y se
-// refleja (la mano derecha que saluda queda a la derecha de quien mira). Lo que cambia es lo que se ve: el rostro desaparece
-// bajo el pelo y las prendas pierden lo que solo existe por delante (botones, bolsillos del pecho, escotes en V, collares).
-
-/** Parámetros que solo se ven por delante. */
-const SOLO_FRENTE = ['botones', 'bolsillos', 'cordones', 'bordadoPecho', 'cruzada', 'solapa', 'solapaColor', 'hebilla', 'colgante', 'peto'];
-/** Escotes que por detrás se vuelven redondos. */
-const ESCOTE_TRASERO = { v: 'redondo', cuadrado: 'redondo', ojal: 'redondo' };
-/** Adornos de cuello que por detrás no se ven (el resto, como bufandas y gorgueras, sí). */
-const CUELLOS_DE_FRENTE = ['collar', 'gargantilla', 'cuentas-largas', 'pectoral', 'corbata', 'lazo', 'babero', 'triangulo', 'trapelacucha'];
-/** Plantillas que por detrás no se ven. */
-const PLANTILLAS_DE_FRENTE = ['delantal'];
-
-function paramsDeEspalda(plantilla, params = {}) {
-  if (plantilla === 'mono') return { ...params, torso: params.torso && paramsDeEspalda('tunica', params.torso), pantalon: params.pantalon && paramsDeEspalda('pantalon', params.pantalon) };
-  const p = { ...params };
-  for (const k of SOLO_FRENTE) delete p[k];
-  if (p.escote in ESCOTE_TRASERO) p.escote = ESCOTE_TRASERO[p.escote];
-  return p;
-}
-
-/** La prenda como se ve por detrás, o null si por detrás no se ve. */
-function prendaDeEspalda(prenda) {
-  if (PLANTILLAS_DE_FRENTE.includes(prenda.plantilla)) return null;
-  if (prenda.plantilla === 'cuello' && CUELLOS_DE_FRENTE.includes(prenda.params?.tipo)) return null;
-  if (prenda.plantilla === 'accesorio' && prenda.params?.tipo === 'cinta-frente') return null;
-  return { ...prenda, params: paramsDeEspalda(prenda.plantilla, prenda.params) };
-}
-
-const prendasDeEspalda = (prendas) => prendas.map(prendaDeEspalda).filter(Boolean);
-
-Object.assign(__e, { prendaDeEspalda, prendasDeEspalda });
-return __e;
-})();
-
-__m['svg-ayudas'] = (() => {
+__m['src/dibujo/ayudas'] = (() => {
 const __e = {};
 // Ayudas del dibujo: contexto, hash, rutas y validación.
-const { BARBAS, PEINADOS, TOCADOS } = __m['cabeza'];
-const { PATRONES } = __m['patrones'];
-const { validarPrenda } = __m['tipos-de-ropa'];
-const { escapar, num } = __m['util'];
+const { BARBAS, PEINADOS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
+const { PATRONES } = __m['src/nucleo/patrones'];
+const { validarPrenda } = __m['src/ropa/tipos'];
+const { num } = __m['src/nucleo/numeros'];
+const { escapar } = __m['src/nucleo/texto'];
 
 function contexto(pref) {
   const defs = new Map();
@@ -4284,7 +4408,7 @@ Object.assign(__e, { contexto, hashCorto, attr, rotarRuta, deformarRuta, trazoDe
 return __e;
 })();
 
-__m['svg'] = (() => {
+__m['src/dibujo/renderizar'] = (() => {
 const __e = {};
 // Dibuja una persona descrita por `generarPersona` como SVG.
 //
@@ -4292,14 +4416,14 @@ const __e = {};
 // en el lado opuesto) y de sombras suaves que cada capa proyecta sobre las de abajo (la manga sobre el torso, la
 // cabeza sobre el cuello, el pelo sobre la frente). Cada forma se define una vez y se reutiliza con <use>.
 
-const { LIENZO, medidas, deformar, trazoTorso, trazoBrazo, trazoPierna, trazoMano, trazoPie, trazoCuello, trazoAntebrazo } = __m['cuerpo'];
-const { geometriaCabeza, trazoCabeza, trazoOrejas, rasgosRostro, PEINADOS, BARBAS, TOCADOS } = __m['cabeza'];
-const { PLANTILLAS, ORDEN_RANURAS, finManga } = __m['prendas'];
-const { PATRONES } = __m['patrones'];
-const { validarPrenda } = __m['tipos-de-ropa'];
-const { prendasDeEspalda } = __m['espalda'];
-const { mezclar, escapar, num } = __m['util'];
-const { CAMPOS_DESCRIPTIVOS, attr, compactar, contexto, deformarRuta, hashCorto, rotarRuta, trazoDe, validarPersona } = __m['svg-ayudas'];
+const { LIENZO, medidas, deformar, trazoTorso, trazoBrazo, trazoPierna, trazoMano, trazoPie, trazoCuello, trazoAntebrazo } = __m['src/figura/cuerpo/cuerpo'];
+const { geometriaCabeza, trazoCabeza, trazoOrejas, rasgosRostro, PEINADOS, BARBAS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
+const { PLANTILLAS, ORDEN_RANURAS, finManga } = __m['src/ropa/plantillas/index'];
+const { prendasDeEspalda } = __m['src/figura/espalda'];
+const { mezclar } = __m['src/nucleo/color'];
+const { num } = __m['src/nucleo/numeros'];
+const { escapar } = __m['src/nucleo/texto'];
+const { CAMPOS_DESCRIPTIVOS, attr, compactar, contexto, deformarRuta, hashCorto, rotarRuta, trazoDe, validarPersona } = __m['src/dibujo/ayudas'];
 
 
 /** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
@@ -4504,17 +4628,17 @@ function renderizar(persona, opciones = {}) {
 
 
 Object.assign(__e, { renderizar });
-__e.compactar = __m['svg-ayudas'].compactar;
+__e.compactar = __m['src/dibujo/ayudas'].compactar;
 return __e;
 })();
 
-__m['datos/etnias-ampliadas'] = (() => {
+__m['datos/catalogo/etnias/ampliacion'] = (() => {
 const __e = {};
 // Etnias y culturas de la ampliación. Misma forma y misma advertencia que etnias.js: promedios aproximados de
 // poblaciones, no reglas sobre una persona. `conf: 'baja'` marca los pueblos de los que el catálogo solo tiene una
 // imagen genérica o de los que las cifras de estatura son más inciertas.
 
-const { E, OSC, CLARO, MED, MESTIZO } = __m['datos/ayuda'];
+const { E, OSC, CLARO, MED, MESTIZO } = __m['datos/catalogo/constructores'];
 
 const NEG = [['negro', 9], ['castano-oscuro', 1]];
 const PIEL_OSC = 'canela bronce cobre';
@@ -4609,14 +4733,14 @@ Object.assign(__e, { ETNIAS_AMPLIADAS });
 return __e;
 })();
 
-__m['datos/etnias-pueblos'] = (() => {
+__m['datos/catalogo/etnias/pueblos'] = (() => {
 const __e = {};
 // Pueblos que faltaban respecto de los países de mayor prioridad genealógica de Listado-paises/: sami, finés, romaní,
 // bálticos, afrikáner, malayo del Cabo, francocanadiense y criollo de las islas. Todas con confianza baja: son
 // aproximaciones que sirven para ilustrar un linaje probable, no un estudio de cada pueblo (ver la nota de cada una).
 // Sin `fuente`: no se inventan referencias; hay que revisarlas con fuentes de cada pueblo antes de publicar.
 
-const { E, OSC, MED, CLARO } = __m['datos/ayuda'];
+const { E, OSC, MED, CLARO } = __m['datos/catalogo/constructores'];
 
 const ETNIAS_PUEBLOS = [
   E('sami', 'Sami', { grupo: 'Pueblos del Ártico', regiones: 'artico', prefijos: 'sami', pieles: 'porcelana clara clara-calida', cabellos: [['castano-oscuro', 4], ['castano', 3], ['rubio-oscuro', 2], ['negro', 1]], peinados: 'corto largo-liso trenza-una', barba: 0.3, altura: [155, 168], conf: 'baja', nota: 'Representación genérica del gákti: los colores, bordados y cintas identifican la familia y la región (Sápmi se extiende por Noruega, Suecia, Finlandia y Rusia) y no se reproducen.' }),
@@ -4638,13 +4762,13 @@ Object.assign(__e, { ETNIAS_PUEBLOS });
 return __e;
 })();
 
-__m['datos/etnias-cobertura'] = (() => {
+__m['datos/catalogo/etnias/cobertura'] = (() => {
 const __e = {};
 // Pueblos que le faltaban al catálogo para que la cobertura por país tuviera ropa propia (ver `src/cobertura.js`):
 // centroamericanos, africanos de la costa atlántica, ucranianos, moldavos, luxemburgueses y malteses.
 // Todos de confianza baja y con nota: son imágenes genéricas hechas con prendas del catálogo, sin fuente.
 
-const { E, MED, CLARO, MESTIZO } = __m['datos/ayuda'];
+const { E, MED, CLARO, MESTIZO } = __m['datos/catalogo/constructores'];
 
 const ETNIAS_COBERTURA = [
   E('centroamericano', 'Centroamericano (ladino y mestizo)', { grupo: 'Latinoamérica', regiones: 'latinoamerica-moderna hispanoamerica-colonial', prefijos: 'centroam', pieles: 'clara-calida oliva-clara oliva canela bronce', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.4, altura: [150, 164], conf: 'baja' }),
@@ -4661,7 +4785,7 @@ Object.assign(__e, { ETNIAS_COBERTURA });
 return __e;
 })();
 
-__m['datos/etnias'] = (() => {
+__m['datos/catalogo/etnias/index'] = (() => {
 const __e = {};
 // Pueblos y culturas para estimar, a partir de la etnia, la región del atuendo, la piel, el cabello, los peinados,
 // la barba y la estatura. Son promedios aproximados de poblaciones, no reglas sobre una persona: dentro de cada pueblo
@@ -4672,10 +4796,10 @@ const __e = {};
 // regiones: de dónde salen los atuendos (atuendos.js). prefijos: para separar pueblos que comparten región por el id del atuendo.
 // barba: probabilidad de que un adulto lleve barba o bigote. corpulencia: [nombre, peso].
 
-const { E, OSC, CLARO, MED, MESTIZO } = __m['datos/ayuda'];
-const { ETNIAS_AMPLIADAS } = __m['datos/etnias-ampliadas'];
-const { ETNIAS_PUEBLOS } = __m['datos/etnias-pueblos'];
-const { ETNIAS_COBERTURA } = __m['datos/etnias-cobertura'];
+const { E, OSC, CLARO, MED, MESTIZO } = __m['datos/catalogo/constructores'];
+const { ETNIAS_AMPLIADAS } = __m['datos/catalogo/etnias/ampliacion'];
+const { ETNIAS_PUEBLOS } = __m['datos/catalogo/etnias/pueblos'];
+const { ETNIAS_COBERTURA } = __m['datos/catalogo/etnias/cobertura'];
 
 const ETNIAS = [
   // ----- Chile y el cono sur -----
@@ -4737,7 +4861,7 @@ Object.assign(__e, { ETNIAS, ETNIAS_POR_ID });
 return __e;
 })();
 
-__m['datos/colores-prendas'] = (() => {
+__m['datos/catalogo/colores/por-prenda'] = (() => {
 const __e = {};
 // Catálogo de colores por prenda, con la probabilidad de cada color.
 //
@@ -4752,9 +4876,9 @@ const __e = {};
 // Los pesos son una estimación razonada, no una estadística medida: sirven para que la ropa se vea verosímil y
 // para que se pueda ver y cambiar con qué frecuencia sale cada color.
 
-const { TINTES_POR_ID } = __m['datos/colores'];
-const { ATUENDOS } = __m['datos/atuendos'];
-const { PRENDAS_POR_ID } = __m['datos/prendas'];
+const { TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
+const { ATUENDOS } = __m['datos/catalogo/atuendos/index'];
+const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
 
 /** Perfiles reutilizables: nombre → [tinte, peso]. */
 const PERFILES = {
@@ -5034,18 +5158,19 @@ Object.assign(__e, { PERFILES, IDS_DE_GRUPOS, perfilDe, distribucionColor, catal
 return __e;
 })();
 
-__m['validacion'] = (() => {
+__m['src/generador/validacion'] = (() => {
 const __e = {};
 // Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,
 // `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
 // fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
 
-const { PIELES, CABELLOS } = __m['datos/colores'];
-const { PRENDAS } = __m['datos/prendas'];
-const { REGIONES } = __m['datos/atuendos'];
-const { PEINADOS_ID, BARBAS_ID, TOCADOS_ID } = __m['cabeza'];
-const { CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['cuerpo'];
-const { esHex } = __m['util'];
+const { PIELES, CABELLOS } = __m['datos/catalogo/colores/tintes'];
+const { PRENDAS } = __m['datos/catalogo/prendas/index'];
+const { REGIONES } = __m['datos/catalogo/atuendos/index'];
+const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
+const { CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
+const { esHex } = __m['src/nucleo/color'];
+const { BARBAS_ID } = __m['src/figura/cabeza/peinados'];
 
 const lista = (v) => v.join(', ');
 // El adjetivo concuerda con el campo: «Edad no válida», «Sexo no válido», «pose.manos no válidas», «Colores no válidos».
@@ -5117,16 +5242,17 @@ Object.assign(__e, { noValido, ESTILOS_ROPA_NUEVA, ESQUEMAS, SALUDOS, validarOpc
 return __e;
 })();
 
-__m['generador-catalogo'] = (() => {
+__m['src/generador/consulta-catalogo'] = (() => {
 const __e = {};
 // Consulta del catálogo de atuendos.
-const { CABELLOS, PIELES, TINTES } = __m['datos/colores'];
-const { PRENDAS } = __m['datos/prendas'];
-const { ATUENDOS } = __m['datos/atuendos'];
-const { BARBAS, PEINADOS, TOCADOS } = __m['cabeza'];
-const { PATRONES_ID } = __m['patrones'];
-const { ETNIAS } = __m['datos/etnias'];
-const { PERFILES } = __m['datos/colores-prendas'];
+const { CABELLOS, PIELES, TINTES } = __m['datos/catalogo/colores/tintes'];
+const { PRENDAS } = __m['datos/catalogo/prendas/index'];
+const { ATUENDOS } = __m['datos/catalogo/atuendos/index'];
+const { BARBAS, PEINADOS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
+const { PATRONES_ID } = __m['src/nucleo/patrones'];
+const { ETNIAS } = __m['datos/catalogo/etnias/index'];
+const { PERFILES } = __m['datos/catalogo/colores/por-prenda'];
+const { REGIONES } = __m['datos/catalogo/atuendos/index'];
 
 const contiene = (epoca, anio) => anio === undefined || anio === null || (anio >= epoca[0] && anio <= epoca[1]);
 
@@ -5174,13 +5300,15 @@ Object.assign(__e, { edadesDe, buscarAtuendos, listarRegiones, listarCatalogo, d
 return __e;
 })();
 
-__m['generador-color'] = (() => {
+__m['src/generador/paleta'] = (() => {
 const __e = {};
 // Paletas y colores de las prendas.
-const { aclarar, crearAzar, hexAHsl, hexARgb, hslAHex, limitar, luminancia, mezclar, oscurecer, variar } = __m['util'];
-const { TINTES, TINTES_POR_ID } = __m['datos/colores'];
-const { distribucionColor, muestrearColor, muestrearColorLibre } = __m['datos/colores-prendas'];
-const { disponible } = __m['generador-catalogo'];
+const { aclarar, hexAHsl, hexARgb, hslAHex, luminancia, mezclar, oscurecer, variar } = __m['src/nucleo/color'];
+const { crearAzar } = __m['src/nucleo/azar'];
+const { limitar } = __m['src/nucleo/numeros'];
+const { TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
+const { distribucionColor, muestrearColor, muestrearColorLibre } = __m['datos/catalogo/colores/por-prenda'];
+const { disponible } = __m['src/generador/consulta-catalogo'];
 
 const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2] = hexARgb(b); return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2; };
 
@@ -5322,12 +5450,13 @@ Object.assign(__e, { tintesDelAnio, generarPaleta, paletaDeAtuendo, coloresDePre
 return __e;
 })();
 
-__m['generador-persona'] = (() => {
+__m['src/generador/rasgos-persona'] = (() => {
 const __e = {};
 // Piel, cabello, etnia y estatura.
-const { esHex, limitar, luminancia, mezclar, variar } = __m['util'];
-const { CABELLOS, PIELES } = __m['datos/colores'];
-const { ETNIAS, ETNIAS_POR_ID } = __m['datos/etnias'];
+const { esHex, luminancia, mezclar, variar } = __m['src/nucleo/color'];
+const { limitar } = __m['src/nucleo/numeros'];
+const { CABELLOS, PIELES } = __m['datos/catalogo/colores/tintes'];
+const { ETNIAS, ETNIAS_POR_ID } = __m['datos/catalogo/etnias/index'];
 
 const SEXOS = { f: 'mujer', m: 'hombre' };
 
@@ -5432,14 +5561,15 @@ Object.assign(__e, { SEXOS, PREFIJOS_AJENOS, edadAleatoria, elegirPiel, elegirCa
 return __e;
 })();
 
-__m['generador-ropa'] = (() => {
+__m['src/generador/ropa-nueva'] = (() => {
 const __e = {};
 // Ropa nueva elegida al azar.
-const { crearAzar, oscurecer } = __m['util'];
-const { PATRONES_ID } = __m['patrones'];
-const { validarOpciones } = __m['validacion'];
-const { TIPOS } = __m['tipos-de-ropa'];
-const { generarPaleta } = __m['generador-color'];
+const { crearAzar } = __m['src/nucleo/azar'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { PATRONES_ID } = __m['src/nucleo/patrones'];
+const { validarOpciones } = __m['src/generador/validacion'];
+const { TIPOS } = __m['src/ropa/tipos'];
+const { generarPaleta } = __m['src/generador/paleta'];
 
 // Las variantes salen de tipos-de-ropa.js, la fuente única que también valida las prendas.
 // 'trapelacucha' es un adorno de un pueblo concreto (mapuche): no se mezcla al azar con otros estilos.
@@ -5530,30 +5660,28 @@ Object.assign(__e, { generarRopaNueva });
 return __e;
 })();
 
-__m['generador'] = (() => {
+__m['src/generador/generador'] = (() => {
 const __e = {};
 // Generador de personas: elige un atuendo del catálogo (o inventa uno), le pone colores y devuelve la
 // descripción que `renderizar` dibuja. Con la misma semilla y las mismas opciones sale siempre lo mismo.
 
-const { hexARgb, crearAzar, variar, mezclar, oscurecer, aclarar, luminancia, hexAHsl, hslAHex, limitar, esHex } = __m['util'];
-const { PIELES, CABELLOS, TINTES, TINTES_POR_ID } = __m['datos/colores'];
-const { PRENDAS_POR_ID, PRENDAS } = __m['datos/prendas'];
-const { ATUENDOS, ATUENDOS_POR_ID, REGIONES } = __m['datos/atuendos'];
-const { MANDIBULAS_ID, PEINADOS, BARBAS, TOCADOS } = __m['cabeza'];
-const { PATRONES_ID } = __m['patrones'];
-const { CORPULENCIAS, POSTURAS, POSE_FIRME, SALUDOS_ESTILO, poseAleatoria } = __m['cuerpo'];
-const { renderizar } = __m['svg'];
-const { ETNIAS, ETNIAS_POR_ID } = __m['datos/etnias'];
-const { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre, perfilDe, PERFILES } = __m['datos/colores-prendas'];
-const { medidas } = __m['cuerpo'];
-const { validarOpciones } = __m['validacion'];
-const { TIPOS } = __m['tipos-de-ropa'];
-const { buscarAtuendos } = __m['generador-catalogo'];
+const { crearAzar } = __m['src/nucleo/azar'];
+const { PIELES, CABELLOS, TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
+const { PRENDAS_POR_ID, PRENDAS } = __m['datos/catalogo/prendas/index'];
+const { ATUENDOS, ATUENDOS_POR_ID, REGIONES } = __m['datos/catalogo/atuendos/index'];
+const { MANDIBULAS_ID, PEINADOS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
+const { CORPULENCIAS, POSTURAS, POSE_FIRME, SALUDOS_ESTILO, poseAleatoria } = __m['src/figura/cuerpo/cuerpo'];
+const { renderizar } = __m['src/dibujo/renderizar'];
+const { ETNIAS } = __m['datos/catalogo/etnias/index'];
+const { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre, perfilDe, PERFILES } = __m['datos/catalogo/colores/por-prenda'];
+const { medidas } = __m['src/figura/cuerpo/cuerpo'];
+const { validarOpciones } = __m['src/generador/validacion'];
+const { buscarAtuendos } = __m['src/generador/consulta-catalogo'];
 
-const { coloresDePrenda, distinguirCapas, enlazarConjuntos, paletaDeAtuendo, variarParams } = __m['generador-color'];
+const { coloresDePrenda, distinguirCapas, enlazarConjuntos, paletaDeAtuendo, variarParams } = __m['src/generador/paleta'];
 
-const { ESTATURA_REF, PREFIJOS_AJENOS, SEXOS, ajusteEstaturaAnio, edadAleatoria, elegirCabello, elegirPiel, menorConfianza, normalizarEtnia, sumaPesos } = __m['generador-persona'];
-const { generarRopaNueva } = __m['generador-ropa'];
+const { ESTATURA_REF, PREFIJOS_AJENOS, SEXOS, ajusteEstaturaAnio, edadAleatoria, elegirCabello, elegirPiel, menorConfianza, normalizarEtnia, sumaPesos } = __m['src/generador/rasgos-persona'];
+const { generarRopaNueva } = __m['src/generador/ropa-nueva'];
 
 
 // ---------- Consulta del catálogo ----------
@@ -5767,28 +5895,29 @@ function generarSVG(opc = {}) {
 
 
 Object.assign(__e, { POSE_FIRME, poseAleatoria, muestrearColorLibre, renderizar, PIELES, CABELLOS, TINTES, ATUENDOS, PRENDAS, REGIONES, CORPULENCIAS, POSTURAS, ETNIAS, TINTES_POR_ID, distribucionColor, catalogoColores, muestrearColor, perfilDe, PERFILES, generarPersona, generarPersonaConRopaNueva, generarSVG });
-__e.buscarAtuendos = __m['generador-catalogo'].buscarAtuendos;
-__e.edadesDe = __m['generador-catalogo'].edadesDe;
-__e.listarCatalogo = __m['generador-catalogo'].listarCatalogo;
-__e.listarRegiones = __m['generador-catalogo'].listarRegiones;
-__e.generarPaleta = __m['generador-color'].generarPaleta;
-__e.tintesDelAnio = __m['generador-color'].tintesDelAnio;
-__e.generarRopaNueva = __m['generador-ropa'].generarRopaNueva;
-__e.PEINADOS = __m['cabeza'].PEINADOS;
-__e.BARBAS = __m['cabeza'].BARBAS;
-__e.TOCADOS = __m['cabeza'].TOCADOS;
-__e.PATRONES_ID = __m['patrones'].PATRONES_ID;
+__e.buscarAtuendos = __m['src/generador/consulta-catalogo'].buscarAtuendos;
+__e.edadesDe = __m['src/generador/consulta-catalogo'].edadesDe;
+__e.listarCatalogo = __m['src/generador/consulta-catalogo'].listarCatalogo;
+__e.listarRegiones = __m['src/generador/consulta-catalogo'].listarRegiones;
+__e.generarPaleta = __m['src/generador/paleta'].generarPaleta;
+__e.tintesDelAnio = __m['src/generador/paleta'].tintesDelAnio;
+__e.generarRopaNueva = __m['src/generador/ropa-nueva'].generarRopaNueva;
+__e.PEINADOS = __m['src/figura/cabeza/cabeza'].PEINADOS;
+__e.BARBAS = __m['src/figura/cabeza/cabeza'].BARBAS;
+__e.TOCADOS = __m['src/figura/cabeza/cabeza'].TOCADOS;
+__e.PATRONES_ID = __m['src/nucleo/patrones'].PATRONES_ID;
 return __e;
 })();
 
-__m['familia'] = (() => {
+__m['src/familia'] = (() => {
 const __e = {};
 // Árbol de ascendencia en un solo SVG: la persona abajo y, encima, sus padres, abuelos y bisabuelos, cada uno con la ropa
 // y los rasgos de su pueblo y de su época. Los nacimientos son coherentes entre generaciones (el padre unos 30 años mayor
 // que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
 
-const { generarPersona, renderizar } = __m['generador'];
-const { crearAzar, escapar } = __m['util'];
+const { generarPersona, renderizar } = __m['src/generador/generador'];
+const { crearAzar } = __m['src/nucleo/azar'];
+const { escapar } = __m['src/nucleo/texto'];
 
 const GENERACIONES_MIN = 1, GENERACIONES_MAX = 4;
 const EDAD_RETRATO = 35; // edad con la que se dibuja a cada ancestro
@@ -5917,12 +6046,12 @@ Object.assign(__e, { GENERACIONES_MIN, nombreDeRuta, generarFamilia });
 return __e;
 })();
 
-__m['index'] = (() => {
+__m['src/index'] = (() => {
 const __e = {};
-Object.assign(__e, __m['generador']);
-Object.assign(__e, __m['familia']);
+Object.assign(__e, __m['src/generador/generador']);
+Object.assign(__e, __m['src/familia']);
 return __e;
 })();
 
-global.SiluetasAncestrales = __m['index'];
+global.SiluetasAncestrales = __m['src/index'];
 })(typeof globalThis !== 'undefined' ? globalThis : this);

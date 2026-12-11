@@ -2,8 +2,9 @@
 // y los rasgos de su pueblo y de su época. Los nacimientos son coherentes entre generaciones (el padre unos 30 años mayor
 // que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
 
-import { generarPersona, renderizar } from './generador.js';
-import { crearAzar, escapar } from './util.js';
+import { generarPersona, renderizar } from './generador/generador.js';
+import { crearAzar } from './nucleo/azar.js';
+import { escapar } from './nucleo/texto.js';
 
 export const GENERACIONES_MIN = 1, GENERACIONES_MAX = 4;
 const EDAD_RETRATO = 35; // edad con la que se dibuja a cada ancestro

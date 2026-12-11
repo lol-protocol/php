@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PLANTILLAS } from '../src/prendas.js';
-import { medidas } from '../src/cuerpo.js';
-import { PRENDAS } from '../src/datos/prendas.js';
-import { PRENDAS_MODA } from '../src/datos/prendas-moda.js';
+import { PLANTILLAS } from '../src/ropa/plantillas/index.js';
+import { medidas } from '../src/figura/cuerpo/cuerpo.js';
+import { PRENDAS } from '../datos/catalogo/prendas/index.js';
+import { PRENDAS_MODA } from '../datos/catalogo/prendas/moda.js';
 import { generarPersona, generarSVG, renderizar, TOCADOS, PEINADOS, BARBAS } from '../src/index.js';
-import { distribucionColor } from '../src/datos/colores-prendas.js';
+import { distribucionColor } from '../datos/catalogo/colores/por-prenda.js';
 import { puntosDeRuta } from './ayuda.js';
 
 const K = { principal: '#5f7f9f', secundario: '#e6d8b0', ribete: '#8a3a2a', detalle: '#caa24a' };
