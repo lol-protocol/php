@@ -5,9 +5,7 @@ namespace ChatLibros\Libros;
 
 use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
-use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
-use ChatLibros\Texto\Plegado;
 
 /**
  * Un libro en texto plano (o EPUB), dividido en pasajes (párrafos) con el capítulo en que están y con
