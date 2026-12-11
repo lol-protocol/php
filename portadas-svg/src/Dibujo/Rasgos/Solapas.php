@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PortadasSvg\Dibujo\Piezas;
+namespace PortadasSvg\Dibujo\Rasgos;
 
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
