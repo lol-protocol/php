@@ -1,7 +1,7 @@
 """Series largas de población: poblamiento, América, retroproyección y empalme."""
 from listado.comun import (ANIO_POBLACION, filas_csv)
-from historia_poblacion import poblacion_en
-from listado.preparar_constantes import ANIO_CONTACTO, DENEVAN, EMPALME_MAXIMO, POBLACION_POBLAMIENTO, REGION_HYDE, SUDAMERICA
+from listado.poblacion.nacimientos import poblacion_en
+from listado.preparacion.constantes import ANIO_CONTACTO, DENEVAN, EMPALME_MAXIMO, POBLACION_POBLAMIENTO, REGION_HYDE, SUDAMERICA
 
 
 def leer(ruta):

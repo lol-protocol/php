@@ -43,15 +43,18 @@ Listado-paises/
 ├── priorizacion.csv                una fila por país con las dos prioridades (para otros programas)
 ├── generar_tabla.py, preparar_*.py, historia_poblacion.py, descargar_fuentes.py
 │                                   los scripts que se corren (ver abajo)
-├── pruebas.py, pruebas_navegador.py    las pruebas
-├── listado/                        lo que comparten los scripts (módulos, rutas, constantes)
+├── pruebas/, pruebas_navegador.py  las pruebas (un módulo por tema) y la de la vista en Chromium
+├── listado/                        los módulos que usan los scripts, por tema: rutas.py, comun.py,
+│                                   niveles.py y los paquetes descarga/, lenguas/, mapa/,
+│                                   poblacion/, preparacion/, sugerencias/ y tablas/
 ├── datos/
 │   ├── estaticos/                  lo que se decide a mano o casi no cambia
 │   │                               (paises_pos.csv, niveles_lenguas.csv, fuentes.sha256)
 │   └── generados/                  lo que escriben los scripts y se rehace
 │                                   (poblacion_larga.csv, natalidad.csv, ajuste_america.csv,
 │                                   datos_detalle.csv, poblacion_historica_detalle.csv, mapa_paises.csv)
-├── plantillas/vista_plantilla.html la plantilla de la vista
+├── plantillas/                     la plantilla de la vista: vista_plantilla.html (estructura),
+│                                   estilos.css y comportamiento.js
 ├── informes/                       tablas y resúmenes en Markdown, generados
 │                                   (tabla_genealogia.md, tabla_pos.md, escenarios.md,
 │                                   sugerencias_indices.md)
@@ -69,7 +72,7 @@ Qué hace cada cosa:
 - `datos/estaticos/niveles_lenguas.csv`: cada lengua con sus códigos ISO 639-3, sus palabras
   anotadas, su texto web y su nivel (1 a 5). De ahí salen IP (el máximo de las lenguas de un país) e
   IP local (la primera lengua).
-- `generar_tabla.py` (con `listado/tabla_datos.py`, `tabla_formato.py` y `tabla_informes.py`): valida
+- `generar_tabla.py` (con el paquete `listado/tablas/`: lectura, validación, registros, textos, vista y exportes): valida
   los CSV y genera las tablas de `informes/`, `priorizacion.csv`, `vista.html` y `exportes/`.
 - `priorizacion.csv`: una fila por país con las dos prioridades, si está excluido y por qué.
   Pensado para usarlo desde otro programa.
@@ -79,8 +82,8 @@ Qué hace cada cosa:
   medidas de `niveles_lenguas.csv` y los IP de `paises_pos.csv`.
 - `preparar_mapa.py`: proyecta las fronteras de Natural Earth y escribe `mapa_paises.csv`, los
   trazados que usa la vista.
-- `preparar_datos.py` (con `listado/preparar_constantes.py`, `preparar_serie.py` y
-  `preparar_fuentes.py`): lee las fuentes de Our World in Data, Gapminder y el Banco Mundial (ver
+- `preparar_datos.py` (con el paquete `listado/preparacion/`: constantes, serie de población,
+  lectores de las fuentes, natalidad y columnas): lee las fuentes de Our World in Data, Gapminder y el Banco Mundial (ver
   «Fuentes») y escribe `poblacion_larga.csv`, `natalidad.csv` y las columnas de datos de
   `paises.csv`.
 - `codigos_iso.csv`: código ISO alfa-2 del repositorio y su alfa-3, con el que se cruzan Our World
@@ -94,7 +97,7 @@ Qué hace cada cosa:
 - `historia_poblacion.py`: calcula los nacidos en la historia de cada país a partir de esos dos
   archivos, y escribe la columna de `paises.csv` y `poblacion_historica_detalle.csv` (cada
   escenario y la banda de incertidumbre).
-- `listado/sugerencias.py` y `informes/sugerencias_indices.md`: IG, IO e IL estimados desde los
+- el paquete `listado/sugerencias/` y `informes/sugerencias_indices.md`: IG, IO e IL estimados desde los
   datos con una regresión lineal, y la lista de los países cuyo puntaje se aparta mucho de lo
   estimado. Ver «Sugerencias desde los datos».
 - `informes/escenarios.md`: el puesto de cada país con la regla vigente y con alternativas (otro
@@ -105,7 +108,7 @@ Qué hace cada cosa:
 - `descargar_fuentes.py` y `datos/estaticos/fuentes.sha256`: bajan todas las fuentes, fijadas por
   commit, y comprueban su SHA-256; con `--rehacer` corren todos los scripts. Ver «Fuentes».
 - `exportes/paises.json` y `exportes/paises.sql` (los escribe `generar_tabla.py` con
-  `listado/exportes.py`, y `--comprobar` los verifica): la tabla completa para usarla desde otros
+  `listado/tablas/exportes.py`, y `--comprobar` los verifica): la tabla completa para usarla desde otros
   proyectos. Cada país trae sus datos, sus índices, la prioridad y la exclusión de la regla vigente,
   sus idiomas y la banda de nacidos. El JSON es `{"paises": [...]}`, con números como números,
   vacíos como `null` y las exclusiones como booleanos. El SQL es para PostgreSQL: recrea la tabla
@@ -116,7 +119,7 @@ Qué hace cada cosa:
   «≠ datos» y el tooltip. Las cifras esperadas salen de los CSV. Necesita
   `pip install playwright==1.55.0` y Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`);
   la CI lo corre en el job `navegador`.
-- `pruebas.py`: pruebas del proyecto. La CI las corre junto con `generar_tabla.py --comprobar`
+- `pruebas/`: pruebas del proyecto. La CI las corre junto con `generar_tabla.py --comprobar`
   (`.github/workflows/pruebas-listado-paises.yml`).
 
 Los archivos de `informes/`, `priorizacion.csv`, `vista.html`, `exportes/` y el bloque «Resumen» de
@@ -633,4 +636,4 @@ aparece un caso nuevo.
    cruzado con alfabetización, internet e IDH, Andorra, Arabia Saudita y los Emiratos subieron a 4,
    y Tayikistán bajó a 3. En un segundo repaso (por región), Baréin, Catar, Omán, Kuwait, Polonia y
    Montenegro subieron a 4 y Jamaica bajó a 3. El repaso completo sale de comparar cada IL con el
-   modelo de `sugerencias.py`; lo que queda, si se quiere, es repasar los demás uno por uno.
+   modelo de `listado/sugerencias/modelos.py`; lo que queda, si se quiere, es repasar los demás uno por uno.
