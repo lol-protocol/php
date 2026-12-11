@@ -4934,43 +4934,20 @@ Object.assign(__e, { contexto, hashCorto, attr, rotarRuta, deformarRuta, trazoDe
 return __e;
 })();
 
-__m['src/dibujo/renderizar'] = (() => {
+__m['src/dibujo/pintor'] = (() => {
 const __e = {};
-// Dibuja una persona descrita por `generarPersona` como SVG.
-//
-// Sin bordes: el volumen sale de degradados propios de cada color (luz desde arriba a la izquierda, sombra y calor
-// en el lado opuesto) y de sombras suaves que cada capa proyecta sobre las de abajo (la manga sobre el torso, la
-// cabeza sobre el cuello, el pelo sobre la frente). Cada forma se define una vez y se reutiliza con <use>.
+// Pintor de una figura: registra las formas (<path>) una sola vez, les da degradados y sombras propias y entrega
+// las capas listas para dibujar con <use>. Las funciones devueltas dibujan en este orden: `capa` (formas con volumen),
+// `detalles` (trazos) y `figuras` (cabello, barba y tocado, con o sin giro).
 
-const { LIENZO, medidas, deformar, trazoTorso, trazoBrazo, trazoPierna, trazoMano, trazoPie, trazoCuello, trazoAntebrazo } = __m['src/figura/cuerpo/cuerpo'];
-const { geometriaCabeza, trazoCabeza, trazoOrejas, rasgosRostro, PEINADOS, BARBAS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
-const { PLANTILLAS, ORDEN_RANURAS, finManga } = __m['src/ropa/plantillas/index'];
-const { prendasDeEspalda } = __m['src/figura/espalda'];
 const { mezclar } = __m['src/nucleo/color'];
-const { num } = __m['src/nucleo/numeros'];
-const { escapar } = __m['src/nucleo/texto'];
-const { CAMPOS_DESCRIPTIVOS, attr, compactar, contexto, deformarRuta, hashCorto, rotarRuta, trazoDe, validarPersona } = __m['src/dibujo/ayudas'];
+const { deformar } = __m['src/figura/cuerpo/cuerpo'];
+const { attr, deformarRuta, trazoDe } = __m['src/dibujo/ayudas'];
 
-
-/** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
-function renderizar(persona, opciones = {}) {
-  validarPersona(persona);
-  const nivel = opciones.detalle ?? persona.detalle ?? 'medio';
-  const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
-  validarPersona(persona);
-  const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
-  const M = medidas(persona.cuerpo);
-  const G = geometriaCabeza(M, persona.rostro);
-  const piel = persona.piel;
-  const { cx } = M;
-  const espalda = (opciones.vista ?? persona.vista) === 'espalda';
+/** `M`: medidas del cuerpo; `pref`: prefijo de ids de esta figura; `nivel`: 'minimo' | 'medio' | 'alto'; `contorno`: 'ninguno' | 'suave'. */
+function crearPintor({ M, pref, espalda, nivel, contorno }) {
   const alto = nivel === 'alto';
   const plano = nivel === 'minimo';
-
-  // --- Formas, degradados y sombras ---
-  // Las formas y el recorte son propios de cada figura: llevan un prefijo derivado de su contenido.
-  const pref = `x${hashCorto(JSON.stringify(espalda ? [persona, nivel, contorno, 'espalda'] : [persona, nivel, contorno], (k, v) => (CAMPOS_DESCRIPTIVOS.has(k) ? undefined : v)))}`;
-  const ctx = contexto(pref);
   const caminos = [], idsSilueta = [], degradados = new Map();
   let nForma = 0;
   const def = deformar(M);
@@ -5035,6 +5012,71 @@ function renderizar(persona, opciones = {}) {
     }
     return out;
   };
+
+  return { capa, detalles, figuras, caminos, idsSilueta, degradados };
+}
+
+Object.assign(__e, { crearPintor });
+return __e;
+})();
+
+__m['src/dibujo/definiciones'] = (() => {
+const __e = {};
+// Definiciones fijas de cada figura: degradados de volumen, sombra del suelo y filtros de desenfoque.
+// `pref` es el prefijo propio de la figura (para que dos SVG en una página no choquen) y `espalda` invierte la luz.
+
+function definicionesBase(pref, espalda) {
+  return [
+      `<linearGradient id="${pref}-sh" x1="${espalda ? 1 : 0}" y1="0" x2="${espalda ? 0 : 1}" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.18"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.16"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.4"/></linearGradient>`,
+      `<linearGradient id="${pref}-sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.14"/><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.22"/></linearGradient>`,
+      `<radialGradient id="${pref}-su"><stop offset="0" stop-color="#1c0f0c" stop-opacity="0.34"/><stop offset="0.6" stop-color="#1c0f0c" stop-opacity="0.14"/><stop offset="1" stop-color="#1c0f0c" stop-opacity="0"/></radialGradient>`,
+      `<filter id="${pref}-bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.6"/></filter>`,
+      `<filter id="${pref}-bs" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.9"/></filter>`,
+  ];
+}
+
+Object.assign(__e, { definicionesBase });
+return __e;
+})();
+
+__m['src/dibujo/renderizar'] = (() => {
+const __e = {};
+// Dibuja una persona descrita por `generarPersona` como SVG.
+//
+// Sin bordes: el volumen sale de degradados propios de cada color (luz desde arriba a la izquierda, sombra y calor
+// en el lado opuesto) y de sombras suaves que cada capa proyecta sobre las de abajo (la manga sobre el torso, la
+// cabeza sobre el cuello, el pelo sobre la frente). Cada forma se define una vez y se reutiliza con <use>.
+
+const { LIENZO, medidas, trazoTorso, trazoBrazo, trazoPierna, trazoMano, trazoPie, trazoCuello, trazoAntebrazo } = __m['src/figura/cuerpo/cuerpo'];
+const { geometriaCabeza, trazoCabeza, trazoOrejas, rasgosRostro, PEINADOS, BARBAS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
+const { PLANTILLAS, ORDEN_RANURAS, finManga } = __m['src/ropa/plantillas/index'];
+const { prendasDeEspalda } = __m['src/figura/espalda'];
+const { num } = __m['src/nucleo/numeros'];
+const { escapar } = __m['src/nucleo/texto'];
+const { crearPintor } = __m['src/dibujo/pintor'];
+const { definicionesBase } = __m['src/dibujo/definiciones'];
+const { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto, rotarRuta, validarPersona } = __m['src/dibujo/ayudas'];
+
+
+/** Devuelve el SVG (texto) de la persona descrita. `opciones.compacto` da la versión liviana (ver `compactar`). */
+function renderizar(persona, opciones = {}) {
+  validarPersona(persona);
+  const nivel = opciones.detalle ?? persona.detalle ?? 'medio';
+  const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
+  validarPersona(persona);
+  const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
+  const M = medidas(persona.cuerpo);
+  const G = geometriaCabeza(M, persona.rostro);
+  const piel = persona.piel;
+  const { cx } = M;
+  const espalda = (opciones.vista ?? persona.vista) === 'espalda';
+  const plano = nivel === 'minimo';
+
+  // --- Formas, degradados y sombras ---
+  // Las formas y el recorte son propios de cada figura: llevan un prefijo derivado de su contenido.
+  const pref = `x${hashCorto(JSON.stringify(espalda ? [persona, nivel, contorno, 'espalda'] : [persona, nivel, contorno], (k, v) => (CAMPOS_DESCRIPTIVOS.has(k) ? undefined : v)))}`;
+  const ctx = contexto(pref);
+  const { capa, detalles, figuras, caminos, idsSilueta, degradados } = crearPintor({ M, pref, espalda, nivel, contorno });
 
   // --- Pose de la cabeza: se giran las formas (no un grupo) para que sombras y recortes sigan coincidiendo ---
   const angCabeza = M.pose.cabeza ?? 0;
@@ -5131,11 +5173,7 @@ function renderizar(persona, opciones = {}) {
 
   const inclina = M.pose.inclinacion ?? 0;
   const defs = [
-    `<linearGradient id="${pref}-sh" x1="${espalda ? 1 : 0}" y1="0" x2="${espalda ? 0 : 1}" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.18"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.16"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.4"/></linearGradient>`,
-    `<linearGradient id="${pref}-sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.14"/><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.22"/></linearGradient>`,
-    `<radialGradient id="${pref}-su"><stop offset="0" stop-color="#1c0f0c" stop-opacity="0.34"/><stop offset="0.6" stop-color="#1c0f0c" stop-opacity="0.14"/><stop offset="1" stop-color="#1c0f0c" stop-opacity="0"/></radialGradient>`,
-    `<filter id="${pref}-bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.6"/></filter>`,
-    `<filter id="${pref}-bs" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.9"/></filter>`,
+    ...definicionesBase(pref, espalda),
     ...degradados.values(),
     ...ctx.defs.values(),
     ...caminos,
