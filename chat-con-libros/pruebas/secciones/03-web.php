@@ -10,6 +10,7 @@ use ChatLibros\Chat\Dialogo;
 use ChatLibros\Ia\GeneradorClaude;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Web\Api;
+use ChatLibros\Web\HistorialDelCliente;
 
 echo "Api (la página web, sin servidor)\n";
 $buenas = ['host' => '127.0.0.1:8080', 'content-type' => 'application/json'];
@@ -107,7 +108,7 @@ comprobar('un estilo desconocido es 400', $pedir($api, $buenas, ['estilo' => 'ba
 comprobar('un estilo válido se acepta aunque el libro no tenga estilos', $pedir($api, $buenas, ['estilo' => 'original'] + $valido)['codigo'] === 200);
 comprobar('un historial mal formado es 400', $pedir($api, $buenas, ['historial' => 'x'] + $valido)['codigo'] === 400
     && $pedir($api, $buenas, ['historial' => [['pregunta' => 'a']]] + $valido)['codigo'] === 400
-    && $pedir($api, $buenas, ['historial' => [['pregunta' => str_repeat('a', Api::MAX_TURNO + 1), 'respuesta' => 'b']]] + $valido)['codigo'] === 400
+    && $pedir($api, $buenas, ['historial' => [['pregunta' => str_repeat('a', HistorialDelCliente::MAX_TURNO + 1), 'respuesta' => 'b']]] + $valido)['codigo'] === 400
     && $pedir($api, $buenas, ['historial' => array_fill(0, 2 * Dialogo::MAX_HISTORIAL + 1, ['pregunta' => 'a', 'respuesta' => 'b'])] + $valido)['codigo'] === 400);
 comprobar('un cuerpo enorme es 413', $api->manejar('POST', 'preguntar', $buenas, str_repeat(' ', Api::MAX_CUERPO + 1))['codigo'] === 413);
 comprobar('acción desconocida es 404 y el método equivocado, 405', $api->manejar('GET', 'otra', $buenas, '')['codigo'] === 404

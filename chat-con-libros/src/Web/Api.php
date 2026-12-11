@@ -34,7 +34,6 @@ final class Api
 {
     public const MAX_PREGUNTA = 500;
     public const MAX_CUERPO = 65536;
-    public const MAX_TURNO = 2000;
 
     /**
      * @param string $raiz carpeta del proyecto (la que tiene datos/estaticos/ejemplos/, datos/dinamicos/mis-libros/ y datos/)
@@ -50,9 +49,9 @@ final class Api
      */
     public function manejar(string $metodo, string $accion, array $cabeceras, string $cuerpo): array
     {
-        $rechazo = $this->rechazarSiNoEsLocal($cabeceras);
+        $rechazo = SoloLocal::rechazo($cabeceras);
         if ($rechazo !== null) {
-            return $rechazo;
+            return self::error(403, $rechazo);
         }
         if ($accion === 'libros') {
             return $metodo === 'GET' ? $this->listar() : self::error(405, 'Usa GET.');
@@ -142,7 +141,7 @@ final class Api
         if (!Parafraseador::esEstilo($estilo)) {
             return self::error(400, 'El estilo debe ser «moderno» o «original».');
         }
-        $historial = self::historial($datos['historial'] ?? []);
+        $historial = HistorialDelCliente::validar($datos['historial'] ?? []);
         if ($historial === null) {
             return self::error(400, 'El historial no tiene el formato esperado.');
         }
@@ -173,48 +172,6 @@ final class Api
         $conversador->conEstilo($estilo);
         $dialogo = new Dialogo($conversador, $generador);
         return ['codigo' => 200, 'cuerpo' => $dialogo->responder(trim($pregunta), $historial)];
-    }
-
-    /**
-     * @return list<Turno>|null null si no tiene el formato esperado
-     */
-    private static function historial(mixed $crudo): ?array
-    {
-        if (!is_array($crudo) || count($crudo) > 2 * Dialogo::MAX_HISTORIAL) {
-            return null;
-        }
-        $turnos = [];
-        foreach ($crudo as $turno) {
-            if (!is_array($turno) || !is_string($turno['pregunta'] ?? null) || !is_string($turno['respuesta'] ?? null)
-                || mb_strlen($turno['pregunta']) > self::MAX_TURNO || mb_strlen($turno['respuesta']) > self::MAX_TURNO) {
-                return null;
-            }
-            $turnos[] = ['pregunta' => $turno['pregunta'], 'respuesta' => $turno['respuesta']];
-        }
-        return array_slice($turnos, -Dialogo::MAX_HISTORIAL);
-    }
-
-    /**
-     * @param array<string,string> $cabeceras
-     * @return RespuestaHttp|null
-     */
-    private function rechazarSiNoEsLocal(array $cabeceras): ?array
-    {
-        $host = strtolower($cabeceras['host'] ?? '');
-        $nombre = (string) preg_replace('/:\d+$/', '', $host);
-        if (!in_array($nombre, ['localhost', '127.0.0.1', '[::1]'], true)) {
-            return self::error(403, 'Solo se atiende desde localhost.');
-        }
-        $origen = $cabeceras['origin'] ?? null;
-        if ($origen !== null && $origen !== '') {
-            $autoridad = parse_url($origen, PHP_URL_HOST);
-            $puerto = parse_url($origen, PHP_URL_PORT);
-            $deOrigen = strtolower((is_string($autoridad) ? $autoridad : '') . ($puerto !== null && $puerto !== false ? ':' . $puerto : ''));
-            if ($deOrigen !== $host) {
-                return self::error(403, 'El pedido viene de otro sitio.');
-            }
-        }
-        return null;
     }
 
     /** El idioma de los errores: el de la pregunta si se distingue (con $preferido, el del libro, en los empates); si no se distingue, $preferido o español. */
