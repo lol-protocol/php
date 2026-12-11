@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+function escaparHtml(string $texto): string
+{
+    return htmlspecialchars($texto, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function esTextoNoVacio(mixed $valor): bool
+{
+    return is_string($valor) && trim($valor) !== '';
+}
+
+/** Un texto para compararlo: en NFC (si hay intl) y con todo espacio, salto de línea incluido, reducido a uno. */
+function normalizarTexto(string $texto): string
+{
+    if (class_exists(Normalizer::class)) {
+        $texto = Normalizer::normalize($texto, Normalizer::FORM_C) ?: $texto;
+    }
+    return trim(preg_replace('/\s+/u', ' ', $texto) ?? $texto);
+}
+
+/**
+ * ¿Aparece el texto de la cita, exactamente y sin tocar la puntuación, en el extracto de la fuente? Solo se ignoran
+ * los saltos de línea y los espacios repetidos: un verso partido en dos líneas sigue siendo el mismo verso.
+ */
+function contieneTexto(string $extracto, string $texto): bool
+{
+    $buscado = normalizarTexto($texto);
+    return $buscado !== '' && str_contains(normalizarTexto($extracto), $buscado);
+}
+
+/** «1 palabra», «2 palabras». */
+function conPlural(int $cantidad, string $singular, string $plural): string
+{
+    return $cantidad . ' ' . ($cantidad === 1 ? $singular : $plural);
+}
+
+/**
+ * Hasta $maximo líneas de un texto que contienen lo buscado (sin distinguir espacios repetidos), con su número.
+ *
+ * @return list<array{int, string}> [número de línea desde 1, línea]
+ */
+function lineasConTexto(string $texto, string $buscado, int $maximo = 5): array
+{
+    $buscado = normalizarTexto($buscado);
+    $halladas = [];
+    foreach (preg_split('/\R/u', $texto) ?: [] as $indice => $linea) {
+        if (str_contains(normalizarTexto($linea), $buscado)) {
+            $halladas[] = [$indice + 1, trim($linea)];
+            if (count($halladas) === $maximo) {
+                break;
+            }
+        }
+    }
+    return $halladas;
+}

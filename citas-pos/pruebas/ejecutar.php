@@ -81,11 +81,11 @@ function temporal(): string
     return $dir;
 }
 
-/** Una copia del proyecto para romperla: bin/, datos/, web/ y generado/. */
+/** Una copia del proyecto para romperla: bin/, src/, datos/, web/ y generado/. */
 function proyecto(): string
 {
     $dir = temporal();
-    foreach (['bin', 'datos', 'web', 'generado'] as $carpeta) {
+    foreach (['bin', 'src', 'datos', 'web', 'generado'] as $carpeta) {
         copiar(RAIZ . '/' . $carpeta, $dir . '/' . $carpeta);
     }
     return $dir;
@@ -511,10 +511,10 @@ $pruebas['CRITERIOS.md: las 17 categorías UPOS figuran en la tabla'] = function
     }
 };
 $pruebas['CRITERIOS.md: el largo de 6 a 20 palabras es el del validador'] = function (): void {
-    $codigo = (string) file_get_contents(RAIZ . '/bin/comprobar-citas.php');
-    preg_match('/const PALABRAS_MIN = (\d+);/', $codigo, $min);
-    preg_match('/const PALABRAS_MAX = (\d+);/', $codigo, $max);
-    verdadero(isset($min[1], $max[1]), 'no se encuentran PALABRAS_MIN y PALABRAS_MAX');
+    $codigo = (string) file_get_contents(RAIZ . '/src/citas/reglas.php');
+    preg_match('/const MINIMO_DE_PALABRAS = (\d+);/', $codigo, $min);
+    preg_match('/const MAXIMO_DE_PALABRAS = (\d+);/', $codigo, $max);
+    verdadero(isset($min[1], $max[1]), 'no se encuentran MINIMO_DE_PALABRAS y MAXIMO_DE_PALABRAS');
     $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
     verdadero(str_contains($doc, "De {$min[1]} a {$max[1]} palabras"), 'el resumen de CRITERIOS.md no dice «De N a M palabras» con los valores del validador');
     verdadero(str_contains($doc, "entre {$min[1]} y {$max[1]} palabras"), 'las reglas de CRITERIOS.md no dicen «entre N y M palabras» con los valores del validador');
