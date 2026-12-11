@@ -10,6 +10,7 @@ use PortadasSvg\Dibujo\Plantillas\Clasica;
 use PortadasSvg\Dibujo\Plantillas\Ilustrada;
 use PortadasSvg\Dibujo\Plantillas\Sobria;
 use PortadasSvg\Dibujo\Plantillas\Tipografica;
+use PortadasSvg\Dibujo\Rasgos\CodigoDeBarras;
 use PortadasSvg\Dibujo\Rasgos\Contratapa;
 use PortadasSvg\Dibujo\Rasgos\Escritura;
 use PortadasSvg\Dibujo\Rasgos\Imagenes;
@@ -40,6 +41,7 @@ use PortadasSvg\Texto\Fuentes;
  */
 abstract class Plantilla
 {
+    use CodigoDeBarras;
     use Contratapa;
     use Imagenes;
     use Lomo;
