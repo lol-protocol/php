@@ -1,6 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
-README.md	Animaciones Web	159	139	Markdown			no	no		n/a	📄
+README.md	Animaciones Web	172	151	Markdown			no	no		n/a	📄
+bin/build-common.js	Arma src/helpers/common.js (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	49	33	JavaScript	Node >=22	75	sí	no		no	💬
 docs/analysis/errors_found.md	Errores encontrados y su estado	32	25	Markdown			no	no		n/a	📄
 docs/guides/dry-guide.md	📐 Guía DRY - Reduciendo Duplicación de Código	361	278	Markdown			no	no	📐	n/a	📄🔣
 docs/guides/modulos.md	📦 Guía de Módulos - Arquitectura Refactorizada	269	215	Markdown			no	no	📦📝🔄🎯📋📂	n/a	📄🔣
@@ -117,7 +118,14 @@ src/animations/data.js	Metadatos de las 36 animaciones	362	357	JavaScript	Node >
 src/animations/index.html	Galería interactiva de las 36 animaciones: búsqueda, filtros por grupo/categoría, tarjetas con 'Copiar iframe' y modal de detalles	689	598	HTML		70	sí	no	🎬📁🎯⚙️✅🔍🚀⚡🎨📚📦📖📋	sí	💬🧪📏🔣
 src/helpers/animation-templates.js	Plantillas para generar animaciones nuevas	137	105	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/helpers/common.css	Variables, clases base y keyframes compartidos	218	174	CSS		80	sí	no		sí	💬🧪📏
-src/helpers/common.js	AnimationToggle, AnimationManager, helpers	440	360	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/helpers/common.js	AnimationToggle, AnimationManager, helpers	464	360	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/helpers/common/animation-manager.js	AnimationManager: el bucle de requestAnimationFrame para animaciones con varios objetos de física (B, G)	54	41	JavaScript	Node >=22	75	sí	no		no	💬
+src/helpers/common/dom.js	Crear elementos (div, SVG), poblar un contenedor con varios de una vez, delay de cascada, click del botón y tamaño de ventana	58	45	JavaScript	Node >=22	75	sí	no		no	💬
+src/helpers/common/patterns.js	Geometría pura de patrones (Patterns): puntos de una grilla y puntos distribuidos en círculo, sin tocar el DOM	35	30	JavaScript	Node >=22	75	sí	no		no	💬
+src/helpers/common/physics.js	Physics (gravedad, rebote, bordes de la ventana) y PhysicsObject, la base de los elementos que caen/rebotan	87	65	JavaScript	Node >=22	75	sí	no		no	💬
+src/helpers/common/svg-patterns.js	SVGPatterns: dibuja los patrones de Patterns (y variantes propias) como elementos SVG	76	64	JavaScript	Node >=22	75	sí	no		no	💬
+src/helpers/common/toggles.js	AnimationToggle y sus dos variantes: SequenceToggle (secuencias repetidas) y ParticleEmitterToggle (emisores)	107	85	JavaScript	Node >=22	75	sí	no		no	💬
+src/helpers/common/visuals.js	Paleta de colores compartida (Colors), generadores de transform CSS (Transform) y azar para efectos (Effects)	38	30	JavaScript	Node >=22	75	sí	no		no	💬
 tests/README.md	🧪 Test Suite - Animaciones Web	264	193	Markdown			no	no	🧪📂🚀️📄📋📊✅⚠📈❌🔍❏🛠🚨🔄💡📞	n/a	📄🔣
 tests/accessibility-tests.js	Test Suite para Validación de Accesibilidad	342	274	JavaScript	Node >=22	70	sí	no	✅❌⚠️🎯📈	es prueba	💬🧪📏🔣
 tests/animation-validation.js	Test Suite para Validación de Animaciones	396	328	JavaScript	Node >=22	70	sí	no	✅❌⚠️🧪📊📈🎯✨🎉	es prueba	💬🧪📏🔣
