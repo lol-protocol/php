@@ -20,7 +20,7 @@ flowchart TD
 
     pasajes --> vacio{"¿Hay pasajes?"}
     vacio -- "no" --> error(["Error: el archivo no tiene texto"])
-    vacio -- "sí" --> norm["Normaliza.terminos de cada pasaje<br/>minúsculas, sin acentos,<br/>sin palabras vacías, raíz"]
+    vacio -- "sí" --> norm["Normalizador.terminos de cada pasaje<br/>minúsculas, sin acentos,<br/>sin palabras vacías, raíz"]
     norm --> df["Contar en cuántos pasajes<br/>aparece cada término (df)"]
     df --> idf["idf = ln((N+1)/(df+1)) + 1"]
     idf --> vec["Vector por pasaje:<br/>frecuencia × idf, normalizado a longitud 1"]

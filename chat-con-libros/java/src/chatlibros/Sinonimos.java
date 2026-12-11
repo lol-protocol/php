@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Port de src/Sinonimos.php: grupos de sinónimos para ampliar la pregunta. Una línea por grupo,
+ * Port de src/Texto/Sinonimos.php: grupos de sinónimos para ampliar la pregunta. Una línea por grupo,
  * palabras separadas por comas; «#» abre un comentario. Agrega los demás miembros del grupo
  * después de los términos originales.
  */
@@ -41,7 +41,7 @@ public final class Sinonimos {
     public static Sinonimos desdeArchivos(Idioma idioma, Path... rutas) throws IOException {
         Sinonimos sinonimos = new Sinonimos(idioma);
         for (Path ruta : rutas) {
-            String texto = Normaliza.leer(ruta);
+            String texto = Normalizador.leer(ruta);
             if (texto != null) {
                 sinonimos.agregarTexto(texto);
             }
@@ -50,7 +50,7 @@ public final class Sinonimos {
     }
 
     /**
-     * Los sinónimos de un libro: los de su idioma (datos/sinonimos/&lt;código&gt;.tsv, si hay) y los del libro
+     * Los sinónimos de un libro: los de su idioma (datos/estaticos/sinonimos/&lt;código&gt;.tsv, si hay) y los del libro
      * (&lt;libro&gt;.sinonimos.tsv junto al .txt, si hay).
      */
     public static Sinonimos paraLibro(Libro libro, Path rutaLibro) throws IOException {

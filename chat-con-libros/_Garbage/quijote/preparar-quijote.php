@@ -2,12 +2,12 @@
 declare(strict_types=1);
 
 /*
- * Arma mis-libros/quijote.txt (el formato de este proyecto) a partir del texto de Project Gutenberg
+ * Arma datos/dinamicos/mis-libros/quijote.txt (el formato de este proyecto) a partir del texto de Project Gutenberg
  * (eBook #2000, «Don Quijote», de Miguel de Cervantes Saavedra, dominio público):
  *
- *   php _Garbage/quijote/preparar-quijote.php pg2000.txt                  # escribe mis-libros/quijote.txt
+ *   php _Garbage/quijote/preparar-quijote.php pg2000.txt                  # escribe datos/dinamicos/mis-libros/quijote.txt
  *   php _Garbage/quijote/preparar-quijote.php pg2000.txt otra/ruta.txt    # lo escribe en otra parte
- *   php _Garbage/quijote/preparar-quijote.php --comprobar pg2000.txt      # sale con 1 si mis-libros/quijote.txt no coincide
+ *   php _Garbage/quijote/preparar-quijote.php --comprobar pg2000.txt      # sale con 1 si datos/dinamicos/mis-libros/quijote.txt no coincide
  *
  * El texto de Gutenberg se baja de https://www.gutenberg.org/ebooks/2000 (la versión «Plain Text
  * UTF-8»). Se queda con los 126 capítulos (52 de la primera parte y 74 de la segunda), con el
@@ -27,7 +27,7 @@ foreach (array_slice($argv, 1) as $a) {
         $args[] = $a;
     }
 }
-[$entrada, $salida] = [$args[0] ?? null, $args[1] ?? __DIR__ . '/../../mis-libros/quijote.txt'];
+[$entrada, $salida] = [$args[0] ?? null, $args[1] ?? __DIR__ . '/../../datos/dinamicos/mis-libros/quijote.txt'];
 if ($entrada === null || !is_file($entrada)) {
     fwrite(STDERR, "uso: php _Garbage/quijote/preparar-quijote.php [--comprobar] pg2000.txt [salida.txt]\n");
     exit(2);
@@ -35,7 +35,7 @@ if ($entrada === null || !is_file($entrada)) {
 
 $bruto = (string) file_get_contents($entrada);
 if (hash('sha256', $bruto) !== $fuenteSha256) {
-    fwrite(STDERR, "aviso: $entrada no es el archivo con el que se armó mis-libros/quijote.txt (sha256 distinto); revisa la diferencia.\n");
+    fwrite(STDERR, "aviso: $entrada no es el archivo con el que se armó datos/dinamicos/mis-libros/quijote.txt (sha256 distinto); revisa la diferencia.\n");
 }
 
 $texto = str_replace("\r\n", "\n", $bruto);

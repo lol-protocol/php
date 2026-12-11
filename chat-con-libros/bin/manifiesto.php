@@ -15,8 +15,8 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
-use ChatLibros\Lineas;
-use ChatLibros\Terminal;
+use ChatLibros\Consola\Consola;
+use ChatLibros\Texto\Lineas;
 
 /** Lo que declara composer.json («php»: «>=8.1») y lo que prueba la CI (8.1, 8.3 y 8.4): ningún archivo de PHP baja de ahí. */
 const PISO_PHP = '8.1';
@@ -32,7 +32,7 @@ function archivos(string $raiz): array
 {
     $salida = shell_exec('cd ' . escapeshellarg($raiz) . ' && git ls-files -z 2>/dev/null');
     if (!is_string($salida) || $salida === '') {
-        Terminal::fallar('No pude listar los archivos con git ls-files.');
+        Consola::fallar('No pude listar los archivos con git ls-files.');
     }
     $lista = array_values(array_filter(explode("\0", $salida), static fn (string $r): bool => $r !== '' && $r !== 'manifiesto.tsv'));
     sort($lista, SORT_STRING);
@@ -46,7 +46,7 @@ function tipoDe(string $ruta): string
         str_starts_with($ruta, '_Garbage/') && !in_array($ext, ['php'], true) => 'archivo',
         str_starts_with($ruta, 'pruebas/') && in_array($ext, ['php'], true),
         str_starts_with($ruta, 'java/pruebas/') => 'prueba',
-        str_starts_with($ruta, 'ejemplos/') => 'ejemplo',
+        str_starts_with($ruta, 'datos/estaticos/ejemplos/') => 'ejemplo',
         str_starts_with($ruta, 'docs/'), $ext === 'mmd' => 'diagrama',
         str_starts_with($ruta, 'web/') => 'web',
         $ext === 'md' => 'documento',
@@ -403,13 +403,13 @@ $nuevo = tabla($raiz, $guardado);
 
 if (in_array('--comprobar', $argv, true)) {
     if (!is_file($guardado)) {
-        Terminal::fallar('Falta manifiesto.tsv: corre  php bin/manifiesto.php');
+        Consola::fallar('Falta manifiesto.tsv: corre  php bin/manifiesto.php');
     }
     if (str_contains($nuevo, '(sin descripción)')) {
-        Terminal::fallar('Hay filas de manifiesto.tsv sin descripción: escríbela en la columna «descripcion» y corre  php bin/manifiesto.php');
+        Consola::fallar('Hay filas de manifiesto.tsv sin descripción: escríbela en la columna «descripcion» y corre  php bin/manifiesto.php');
     }
     if ($nuevo !== file_get_contents($guardado)) {
-        Terminal::fallar('manifiesto.tsv no está al día con los archivos: corre  php bin/manifiesto.php  y sube lo que cambie.');
+        Consola::fallar('manifiesto.tsv no está al día con los archivos: corre  php bin/manifiesto.php  y sube lo que cambie.');
     }
     $n = substr_count($nuevo, "\n") - 1;
     echo "manifiesto.tsv al día ({$n} filas).\n";
