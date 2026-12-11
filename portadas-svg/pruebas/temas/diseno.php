@@ -22,6 +22,17 @@ function pngDePrueba(string $ruta): string
     return $ruta;
 }
 
+/**
+ * El orden de lectura de estos trozos, con dos palabras de derecha a izquierda («אב» y «גד») entre las conocidas.
+ *
+ * @param list<string> $trozos
+ * @return list<string>
+ */
+function ordenVisualDe(array $trozos): array
+{
+    return OrdenVisual::ordenar($trozos, ['אב' => [1, true, []], 'גד' => [1, true, []]]);
+}
+
 return [
     'Un formato con nombre da las medidas, y uno que no existe da error' => function (): void {
         $libro = libroDeEjemplo(['formato' => 'Bolsillo']);
@@ -276,21 +287,18 @@ return [
     },
 
     'El bidi ordena números, espacios y paréntesis entre palabras de derecha a izquierda' => function (): void {
-        $formas = ['אב' => [1, true, []], 'גד' => [1, true, []]];
-        /** @param list<string> $trozos */
-        $orden = static fn (array $trozos): array => OrdenVisual::ordenar($trozos, $formas);
         // Un número entre dos palabras se queda entre ellas, y el orden de lectura es de derecha a izquierda.
-        igual(['גד', ' ', '12', ' ', 'אב'], $orden(['אב', ' ', '12', ' ', 'גד']));
+        igual(['גד', ' ', '12', ' ', 'אב'], ordenVisualDe(['אב', ' ', '12', ' ', 'גד']));
         // Una palabra de izquierda a derecha en medio de un párrafo de derecha a izquierda ocupa su sitio de lectura.
-        igual(['גד', ' ', 'Hola', ' ', 'אב'], $orden(['אב', ' ', 'Hola', ' ', 'גד']));
+        igual(['גד', ' ', 'Hola', ' ', 'אב'], ordenVisualDe(['אב', ' ', 'Hola', ' ', 'גד']));
         // Los paréntesis se espejan: el que abre queda a la derecha, con la forma del que cierra.
-        igual(['(', 'אב', ')'], $orden(['(', 'אב', ')']));
-        igual(['(', 'גד', ' ', 'אב', ')'], $orden(['(', 'אב', ' ', 'גד', ')']));
+        igual(['(', 'אב', ')'], ordenVisualDe(['(', 'אב', ')']));
+        igual(['(', 'גד', ' ', 'אב', ')'], ordenVisualDe(['(', 'אב', ' ', 'גד', ')']));
         // Un párrafo de izquierda a derecha con una palabra hebrea no cambia de sitio sus tramos.
-        igual(['Hola', ' ', 'אב', ' ', 'fin'], $orden(['Hola', ' ', 'אב', ' ', 'fin']));
-        igual(['Hola', ' ', '12'], $orden(['Hola', ' ', '12']));
+        igual(['Hola', ' ', 'אב', ' ', 'fin'], ordenVisualDe(['Hola', ' ', 'אב', ' ', 'fin']));
+        igual(['Hola', ' ', '12'], ordenVisualDe(['Hola', ' ', '12']));
         // Sin palabras de derecha a izquierda no se toca nada, ni siquiera los paréntesis.
-        igual(['(', 'a', ')'], $orden(['(', 'a', ')']));
+        igual(['(', 'a', ')'], ordenVisualDe(['(', 'a', ')']));
     },
 
     'El cartel lleva la colección arriba y una franja de acento en la contratapa, y la ilustrada sin imagen dibuja anillos' => function (): void {

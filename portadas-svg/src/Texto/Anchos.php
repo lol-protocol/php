@@ -15,8 +15,6 @@ final class Anchos
 
     /** @var array<string, MedidorConFuente> */
     private static array $caras = [];
-    /** @var array<mixed>|null el contenido de datos/tablas/kerning.json.gz, leído una sola vez */
-    private static ?array $kerning = null;
     /** @var array<mixed>|null el contenido de datos/tablas/anchos.json, leído una sola vez para todas las caras */
     private static ?array $datos = null;
 
@@ -45,50 +43,6 @@ final class Anchos
         $datos = json_decode($contenido, true, 512, JSON_THROW_ON_ERROR);
 
         return self::$datos = is_array($datos) ? $datos : [];
-    }
-
-    /**
-     * El kerning de una cara, de datos/tablas/kerning.json.gz (ver herramientas/kerning.py). Sin ese archivo, o sin esa cara,
-     * no hay ajuste.
-     *
-     * @return array{primero: array<string, string>, segundo: array<string, string>, pares: array<string, int>}
-     */
-    private static function kerning(string $familia, string $estilo, int $peso, int $unidades): array
-    {
-        $vacio = ['primero' => [], 'segundo' => [], 'pares' => []];
-        if (self::$kerning === null) {
-            $comprimido = is_file(Rutas::tabla('kerning.json.gz')) ? file_get_contents(Rutas::tabla('kerning.json.gz')) : false;
-            $contenido = $comprimido === false ? false : gzdecode($comprimido);
-            $datos = $contenido === false ? null : json_decode($contenido, true, 16);
-            self::$kerning = is_array($datos) ? $datos : [];
-        }
-        $datos = self::$kerning;
-        $caras = ($datos['unidades'] ?? null) === $unidades && is_array($datos['caras'] ?? null) ? $datos['caras'] : [];
-        $porFamilia = is_array($caras[$familia] ?? null) ? $caras[$familia] : [];
-        $porEstilo = is_array($porFamilia[$estilo] ?? null) ? $porFamilia[$estilo] : [];
-        $cara = $porEstilo[(string) $peso] ?? null;
-        if (!is_array($cara)) {
-            return $vacio;
-        }
-
-        $texto = static function (mixed $tabla): array {
-            $resultado = [];
-            foreach (is_array($tabla) ? $tabla : [] as $clave => $valor) {
-                if (is_string($valor)) {
-                    $resultado[(string) $clave] = $valor;
-                }
-            }
-
-            return $resultado;
-        };
-        $pares = [];
-        foreach (is_array($cara['pares'] ?? null) ? $cara['pares'] : [] as $par => $ajuste) {
-            if (is_int($ajuste)) {
-                $pares[(string) $par] = $ajuste;
-            }
-        }
-
-        return ['primero' => $texto($cara['primero'] ?? null), 'segundo' => $texto($cara['segundo'] ?? null), 'pares' => $pares];
     }
 
     private static function cargar(string $familia, string $estilo, int $peso): MedidorConFuente
@@ -121,7 +75,7 @@ final class Anchos
             $formas[(string) $palabra] = $avance;
         }
 
-        $kerning = self::kerning($familia, $estilo, $peso, $unidades);
+        $kerning = TablaDeKerning::de($familia, $estilo, $peso, $unidades);
 
         return new MedidorConFuente($anchos, $cara['promedio'], $unidades, $extras, $formas, $kerning['primero'], $kerning['segundo'], $kerning['pares']);
     }
