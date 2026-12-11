@@ -5,6 +5,7 @@ namespace Tests\Dictionary;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Auditoría de `nameCollision` en los diccionarios `moderate`/`basic`: nombres
@@ -63,7 +64,7 @@ class NameCollisionAuditTest extends TestCase
     #[DataProvider('collisions')]
     public function testRealNameIsFlaggedButNeverRejected(string $lang, string $name): void
     {
-        $reviewer = DefamatoryContentReviewer::create(__DIR__ . '/../../config', $lang);
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), $lang);
         $result = $reviewer->validateName($name);
 
         $this->assertFalse($result->isValid(), "'{$name}' ({$lang}) debería seguir detectándose.");

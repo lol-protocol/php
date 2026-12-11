@@ -3,7 +3,7 @@ import modelo
 import moderacion as mod
 import pytest
 
-from apoyo_moderacion import PIEZAS, _diseno, almacen
+from apoyo_moderacion import PIEZAS, _diseno, almacen  # noqa: F401  (fixture de pytest)
 
 
 @pytest.mark.parametrize("texto,esperado", [

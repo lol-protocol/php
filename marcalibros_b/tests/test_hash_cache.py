@@ -2,7 +2,6 @@
 import ast
 import shutil
 import sys
-from pathlib import Path
 
 from rutas import RAIZ  # noqa: E402, F401
 sys.path.insert(0, str(RAIZ / "generator"))

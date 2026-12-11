@@ -48,83 +48,22 @@ final class Cli
      */
     public static function ejecutar(array $argumentos, string $raiz, callable $salida, callable $errores): int
     {
-        $rutas = [];
-        $listas = [];
-        $carpeta = $raiz . '/salida';
-        $comprobar = false;
-        $omitir = false;
-        $trazos = false;
-        $interruptores = null;
-        $extra = null;
-        $opciones = ['incremental' => false, 'manifiesto' => false, 'json' => false, 'indice' => false];
-        foreach ($argumentos as $argumento) {
-            if ($argumento === '--help' || $argumento === '-h') {
+        try {
+            $opciones = Opciones::desdeArgumentos($argumentos, $raiz);
+            if ($opciones->ayuda) {
                 $salida(self::USO . "\n");
 
                 return 0;
             }
-            if ($argumento === '--comprobar') {
-                $comprobar = true;
-            } elseif (str_starts_with($argumento, '--interruptores=')) {
-                $interruptores = substr($argumento, strlen('--interruptores='));
-                if ($interruptores === '') {
-                    return self::uso($errores, '--interruptores necesita una carpeta: --interruptores=../interruptores');
-                }
-            } elseif ($argumento === '--omitir-errores') {
-                $omitir = true;
-            } elseif ($argumento === '--trazos') {
-                $trazos = true;
-            } elseif (in_array($argumento, ['--incremental', '--manifiesto', '--json', '--indice'], true)) {
-                $opciones[substr($argumento, 2)] = true;
-            } elseif (str_starts_with($argumento, '--extra=')) {
-                $extra = substr($argumento, strlen('--extra='));
-                if ($extra === '' || !is_dir($extra)) {
-                    return self::uso($errores, "--extra necesita una carpeta que exista: --extra=carpeta (recibí «{$extra}»).");
-                }
-            } elseif (str_starts_with($argumento, '--salida=')) {
-                $carpeta = substr($argumento, strlen('--salida='));
-                if ($carpeta === '') {
-                    return self::uso($errores, '--salida necesita una carpeta: --salida=carpeta');
-                }
-            } elseif (str_starts_with($argumento, '--lista=')) {
-                $lista = substr($argumento, strlen('--lista='));
-                if ($lista === '') {
-                    return self::uso($errores, '--lista necesita un archivo: --lista=libros.csv');
-                }
-                $listas[] = $lista;
-            } elseif (in_array($argumento, ['--salida', '--lista', '--extra', '--interruptores'], true)) {
-                // Sin el «=» no es una opción desconocida: es una que existe y se escribió sin su valor.
-                return self::uso($errores, "$argumento necesita su valor pegado con «=»: $argumento=…");
-            } elseif (str_starts_with($argumento, '-')) {
-                return self::uso($errores, "Opción desconocida: $argumento");
-            } else {
-                $rutas[] = $argumento;
+            Fuentes::usarExtras($opciones->extra ?? $raiz . '/fuentes/extra');
+            if ($opciones->comprobar) {
+                return ComprobarEjemplos::ejecutar($raiz, $salida, $errores);
             }
-        }
 
-        if ($comprobar && ($rutas !== [] || $listas !== [])) {
-            return self::uso($errores, '--comprobar no admite archivos de libros ni listas.');
-        }
-        if (!$comprobar && $rutas === [] && $listas === []) {
-            return self::uso($errores, 'Falta el archivo JSON del libro o una lista con --lista=.');
-        }
-
-        try {
-            Fuentes::usarExtras($extra ?? $raiz . '/fuentes/extra');
-
-            if ($comprobar && $interruptores !== null) {
-                return self::uso($errores, '--comprobar no admite --interruptores: compara la salida guardada, que no depende del estado.');
-            }
             // Las piezas ocultas se calculan antes de escribir nada: un interruptor ilegible no deja la salida a medias.
-            $ocultas = [];
-            if ($interruptores !== null) {
-                try {
-                    $ocultas = PiezasSegunInterruptores::ocultas($interruptores);
-                } catch (\Throwable $error) {
-                    return self::uso($errores, '--interruptores: ' . $error->getMessage());
-                }
-            }
-            return $comprobar ? self::comprobar($raiz, $salida, $errores) : self::generar($rutas, $listas, $omitir, $trazos, $opciones, $carpeta, $salida, $errores, $ocultas);
+            return self::generar($opciones, self::piezasOcultas($opciones->interruptores), $salida, $errores);
+        } catch (UsoIncorrecto $error) {
+            return self::uso($errores, $error->getMessage());
         } catch (\InvalidArgumentException $error) {
             // Datos que no valen (un libro, una lista, una opción): se pueden corregir sin tocar el programa.
             $errores('Error: ' . $error->getMessage() . "\n");
@@ -134,6 +73,24 @@ final class Cli
             $errores('Error: ' . $error->getMessage() . "\n");
 
             return 1;
+        }
+    }
+
+    /**
+     * Los archivos de pieza que apagan los interruptores, o nada si no se pidió leerlos.
+     *
+     * @return list<string>
+     * @throws UsoIncorrecto si el interruptor no se puede leer
+     */
+    private static function piezasOcultas(?string $carpeta): array
+    {
+        if ($carpeta === null) {
+            return [];
+        }
+        try {
+            return PiezasSegunInterruptores::ocultas($carpeta);
+        } catch (\Throwable $error) {
+            throw new UsoIncorrecto('--interruptores: ' . $error->getMessage());
         }
     }
 
@@ -152,40 +109,20 @@ final class Cli
     }
 
     /**
-     * @param list<string> $rutas
-     * @param list<string> $listas
-     * @param array{incremental: bool, manifiesto: bool, json: bool, indice: bool} $opciones
      * @param callable(string): void $salida
      * @param callable(string): void $errores
      * @param list<string> $ocultas archivos de pieza que no se escriben (los apagados por interruptor)
      */
-    private static function generar(array $rutas, array $listas, bool $omitir, bool $trazos, array $opciones, string $carpeta, callable $salida, callable $errores, array $ocultas = []): int
+    private static function generar(Opciones $opciones, array $ocultas, callable $salida, callable $errores): int
     {
         $inicio = microtime(true);
         // Se leen todos antes de escribir: un libro roto o repetido no deja la salida a medias.
-        $libros = [];
         $omitidas = [];
-        $agregar = static function (Libro $libro, string $origen) use (&$libros): void {
-            if (isset($libros[$libro->id])) {
-                throw new \InvalidArgumentException("$origen y {$libros[$libro->id][1]} se llaman igual ('{$libro->id}') y escribirían en la misma carpeta. Renombra uno.");
-            }
-            $libros[$libro->id] = [$libro, $origen];
-        };
-        foreach ($rutas as $ruta) {
-            $agregar(Libro::desdeArchivo($ruta), $ruta);
-        }
-        foreach ($listas as $lista) {
-            foreach (Lista::leer($lista, $omitir, static function (string $mensaje) use ($errores, &$omitidas): void {
-                $omitidas[] = $mensaje;
-                $errores("Aviso: $mensaje\n");
-            }) as $libro) {
-                $agregar($libro, "$lista (id '{$libro->id}')");
-            }
-        }
+        $libros = self::leerLibros($opciones, $errores, $omitidas);
 
         $avisosPorLibro = [];
-        foreach ($libros as [$libro]) {
-            $avisosPorLibro[$libro->id] = Generador::avisos($libro, $trazos);
+        foreach ($libros as $libro) {
+            $avisosPorLibro[$libro->id] = Generador::avisos($libro, $opciones->trazos);
             foreach ($avisosPorLibro[$libro->id] as $aviso) {
                 $errores("Aviso, {$libro->id}: $aviso\n");
             }
@@ -194,10 +131,10 @@ final class Cli
         $entradas = [];
         $escritos = 0;
         $bytes = 0;
-        foreach ($libros as [$libro]) {
-            $directorio = "$carpeta/{$libro->id}";
-            $igual = $opciones['incremental'] && Generador::sinCambios($libro, $directorio, $trazos, $ocultas);
-            $archivos = $igual ? array_map('basename', glob("$directorio/*.{svg,txt}", GLOB_BRACE) ?: []) : Generador::escribir($libro, $directorio, $trazos, $ocultas);
+        foreach ($libros as $libro) {
+            $directorio = "{$opciones->carpeta}/{$libro->id}";
+            $igual = $opciones->incremental && Generador::sinCambios($libro, $directorio, $opciones->trazos, $ocultas);
+            $archivos = $igual ? array_map('basename', glob("$directorio/*.{svg,txt}", GLOB_BRACE) ?: []) : Generador::escribir($libro, $directorio, $opciones->trazos, $ocultas);
             $escritos += $igual ? 0 : 1;
             $tamanos = [];
             foreach ($archivos as $archivo) {
@@ -208,14 +145,14 @@ final class Cli
                 'id' => $libro->id, 'titulo' => $libro->textos->titulo, 'autor' => $libro->textos->autor, 'carpeta' => $directorio,
                 'estado' => $igual ? 'sin cambios' : 'escrito', 'archivos' => $tamanos, 'avisos' => $avisosPorLibro[$libro->id],
             ];
-            if (!$opciones['json']) {
+            if (!$opciones->json) {
                 $salida("$directorio: " . ($igual ? 'sin cambios' : implode(', ', $archivos)) . "\n");
             }
         }
 
-        if ($opciones['indice']) {
-            Generador::crearCarpeta($carpeta);
-            Generador::guardar("$carpeta/indice.svg", Indice::svg(array_map(static fn (array $par): Libro => $par[0], array_values($libros))));
+        if ($opciones->indice) {
+            Archivos::crearCarpeta($opciones->carpeta);
+            Archivos::guardar("{$opciones->carpeta}/indice.svg", Indice::svg(array_values($libros)));
         }
 
         $manifiesto = [
@@ -223,12 +160,12 @@ final class Cli
             'avisos' => array_sum(array_map('count', $avisosPorLibro)), 'filas_omitidas' => $omitidas, 'bytes' => $bytes,
             'segundos' => round(microtime(true) - $inicio, 2),
         ];
-        if ($opciones['manifiesto']) {
-            Generador::guardar("$carpeta/manifiesto.json", self::json($manifiesto));
+        if ($opciones->manifiesto) {
+            Archivos::guardar("{$opciones->carpeta}/manifiesto.json", self::json($manifiesto));
         }
-        if ($opciones['json']) {
+        if ($opciones->json) {
             $salida(self::json($manifiesto));
-        } elseif (count($entradas) > 1 || $opciones['incremental']) {
+        } elseif (count($entradas) > 1 || $opciones->incremental) {
             $salida(sprintf("%d libros (%d escritos, %d sin cambios), %d avisos, %s MB, %s s\n", count($entradas), $escritos, count($entradas) - $escritos, $manifiesto['avisos'], number_format($bytes / 1048576, 1, ',', ''), number_format($manifiesto['segundos'], 1, ',', '')));
         }
 
@@ -236,53 +173,36 @@ final class Cli
     }
 
     /**
-     * @param callable(string): void $salida
+     * Los libros de los archivos JSON y de las listas, por su id. Dos con el mismo id escribirían en la misma carpeta: es un error.
+     *
      * @param callable(string): void $errores
+     * @param list<string> $omitidas las filas de lista que se saltaron (con `--omitir-errores`); se llena aquí
+     * @return array<string, Libro>
      */
-    private static function comprobar(string $raiz, callable $salida, callable $errores): int
+    private static function leerLibros(Opciones $opciones, callable $errores, array &$omitidas): array
     {
-        $temporal = sys_get_temp_dir() . '/portadas-svg-' . bin2hex(random_bytes(4));
-        $diferencias = [];
-
-        try {
-            foreach (glob("$raiz/ejemplos/*.json") ?: [] as $ruta) {
-                $libro = Libro::desdeArchivo($ruta);
-                // Cada ejemplo con la fuente incrustada, y con el texto a trazos si hay carpeta guardada de ese modo.
-                foreach (['salida' => false, 'salida-trazos' => true] as $guardada => $trazos) {
-                    $carpetaEsperada = "$raiz/ejemplos/$guardada/{$libro->id}";
-                    if ($trazos && !is_dir($carpetaEsperada)) {
-                        continue;
-                    }
-                    $generados = Generador::escribir($libro, "$temporal/$guardada/{$libro->id}", $trazos);
-                    foreach ($generados as $archivo) {
-                        $esperado = "$carpetaEsperada/$archivo";
-                        if (!is_file($esperado) || file_get_contents($esperado) !== file_get_contents("$temporal/$guardada/{$libro->id}/$archivo")) {
-                            $diferencias[] = "$guardada/{$libro->id}/$archivo";
-                        }
-                    }
-                    foreach (glob("$carpetaEsperada/*") ?: [] as $esperado) {
-                        if (!in_array(basename($esperado), $generados, true)) {
-                            $diferencias[] = "$guardada/{$libro->id}/" . basename($esperado) . ' (sobra)';
-                        }
-                    }
-                }
+        $libros = [];
+        $origenes = [];
+        $agregar = static function (Libro $libro, string $origen) use (&$libros, &$origenes): void {
+            if (isset($libros[$libro->id])) {
+                throw new \InvalidArgumentException("$origen y {$origenes[$libro->id]} se llaman igual ('{$libro->id}') y escribirían en la misma carpeta. Renombra uno.");
             }
-        } finally {
-            if (is_dir($temporal)) {
-                Archivos::borrarDirectorio($temporal);
+            $libros[$libro->id] = $libro;
+            $origenes[$libro->id] = $origen;
+        };
+        foreach ($opciones->rutas as $ruta) {
+            $agregar(Libro::desdeArchivo($ruta), $ruta);
+        }
+        foreach ($opciones->listas as $lista) {
+            $avisarFila = static function (string $mensaje) use ($errores, &$omitidas): void {
+                $omitidas[] = $mensaje;
+                $errores("Aviso: $mensaje\n");
+            };
+            foreach (Lista::leer($lista, $opciones->omitirErrores, $avisarFila) as $libro) {
+                $agregar($libro, "$lista (id '{$libro->id}')");
             }
         }
 
-        if ($diferencias !== []) {
-            $errores("ejemplos/salida no coincide con el generador. Para regenerarlo:\n"
-                . "  php bin/generar.php ejemplos/*.json --salida=ejemplos/salida\n"
-                . "  php bin/generar.php ejemplos/*.json --trazos --salida=ejemplos/salida-trazos   (si cambió esa carpeta)\n"
-                . "Diferencias:\n  " . implode("\n  ", $diferencias) . "\n");
-
-            return 1;
-        }
-        $salida("ejemplos/salida al día.\n");
-
-        return 0;
+        return $libros;
     }
 }

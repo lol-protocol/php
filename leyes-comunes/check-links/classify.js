@@ -18,10 +18,10 @@ function refusesRunners(url) {
 
 const SOFT = new Set([401, 403, 429]);
 
-/** @returns {{status: "ok"|"warning"|"broken", code: number|null, detail: string, finalUrl: string}} */
 // Network failures that say little about whether the page is gone.
 const SOFT_ERRORS = /timeout|ETIMEDOUT|UND_ERR_CONNECT_TIMEOUT|UND_ERR_SOCKET|ECONNRESET|EAI_AGAIN|UNABLE_TO_VERIFY_LEAF_SIGNATURE|UNABLE_TO_GET_ISSUER_CERT|redirect count exceeded|TLS_ALERT_HANDSHAKE_FAILURE/;
 
+/** @returns {{status: "ok"|"warning"|"broken", code: number|null, detail: string, finalUrl: string}} */
 export function classify(code, error, finalUrl) {
   if (error && /ECONNREFUSED/.test(error) && refusesRunners(finalUrl)) {
     return { status: "warning", code: null, detail: `${error} (this host is known to refuse cloud runners)`, finalUrl };

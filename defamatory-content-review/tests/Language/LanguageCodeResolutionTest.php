@@ -6,17 +6,16 @@ use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Language\LanguageRegistry;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 class LanguageCodeResolutionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private DefamatoryContentReviewer $reviewer;
     private LanguageRegistry $registry;
 
     protected function setUp(): void
     {
-        $this->reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
         $this->registry = $this->reviewer->languages()->registry();
     }
 
@@ -59,7 +58,7 @@ class LanguageCodeResolutionTest extends TestCase
 
     public function testRegisteredLanguagesAreExactlyTheDictionaryFiles(): void
     {
-        $files = array_map(static fn(string $f): string => basename($f, '.php'), glob(self::CONFIG_DIR . '/languages/*.php') ?: []);
+        $files = array_map(static fn(string $f): string => basename($f, '.php'), glob(Paths::config() . '/languages/*.php') ?: []);
         $codes = $this->registry->getCodes();
         sort($files);
         sort($codes);
@@ -71,7 +70,7 @@ class LanguageCodeResolutionTest extends TestCase
     {
         foreach ($this->registry->getCodes() as $code) {
             $this->assertFileExists(
-                self::CONFIG_DIR . "/languages/{$code}.php",
+                Paths::config() . "/languages/{$code}.php",
                 "Falta el diccionario de '{$code}'."
             );
         }

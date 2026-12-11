@@ -1,6 +1,7 @@
 # Plegado de letras: cada letra minúscula con su forma sin marcas (é → e, ñ → n, ß → ss, ё → е).
 # Lo leen PHP y Java, así que los dos pliegan igual sin depender de la extensión intl. Generado con
 # unicodedata (NFD sin marcas) para el alfabeto latino, más las letras sueltas de la lista de abajo.
+# Las letras de la ortografía rusa anterior a 1918 (ѣ → е, ѳ → ф, ѵ y і → и) van al final: así un libro de entonces se encuentra con una pregunta de hoy.
 # Un carácter y su reemplazo, separados por un tabulador. Las marcas combinantes (U+0300–U+036F) se quitan aparte.
 ß	ss
 à	a
@@ -261,3 +262,7 @@
 ỵ	y
 ỷ	y
 ỹ	y
+ѣ	е
+ѳ	ф
+ѵ	и
+і	и

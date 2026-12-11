@@ -1,18 +1,13 @@
 """Lo que comparten las pruebas del editor: el manifest, fotos de ejemplo y recetas."""
 import io
-import json
-from pathlib import Path
 
 from PIL import Image
 
 
-from rutas import RAIZ, CATALOGO, cargar_json  # noqa: E402, F401
+from rutas import RAIZ  # noqa: E402, F401
 
 
-MANIFIESTO = cargar_json(CATALOGO / "manifest.json")
-
-
-PIEZAS = {e["id"] for e in MANIFIESTO["entradas"]}
+from apoyo_comun import MANIFIESTO, PIEZAS  # noqa: E402, F401
 
 
 def _bytes(im, formato, **kw):

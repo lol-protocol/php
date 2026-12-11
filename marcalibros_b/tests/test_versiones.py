@@ -1,7 +1,6 @@
 """Las versiones instaladas son las fijadas: de ellas depende la salida del generador."""
 import re
 from importlib.metadata import version
-from pathlib import Path
 
 from rutas import RAIZ  # noqa: E402, F401
 

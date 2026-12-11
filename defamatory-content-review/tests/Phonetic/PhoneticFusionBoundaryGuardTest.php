@@ -5,6 +5,7 @@ namespace Tests\Phonetic;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Phonetic\PhoneticFusionDetector;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * El resguardo del detector: sólo cuenta una coincidencia que CRUCE la
@@ -14,13 +15,11 @@ use PHPUnit\Framework\TestCase;
  */
 class PhoneticFusionBoundaryGuardTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private DefamatoryContentReviewer $reviewer;
 
     protected function setUp(): void
     {
-        $this->reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
     }
 
     public function testCommonNamesContainingRiskyFragmentsAreNotFlagged(): void
@@ -57,7 +56,7 @@ class PhoneticFusionBoundaryGuardTest extends TestCase
 
     public function testFusionDetectionIsSkippedForOtherLanguages(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'eng');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'eng');
 
         // Mismos campos que producen una fusión en español: en inglés no se
         // evalúa (SpanishPhoneticFolder es específico del español).

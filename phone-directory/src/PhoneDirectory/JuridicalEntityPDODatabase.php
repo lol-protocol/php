@@ -36,8 +36,6 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         'publishable_evidence' => ['text'],
     ];
 
-    private const MAX_EVIDENCE_LENGTH = 1000;
-
     private const INDEXED_COLUMNS = [
         'business_name', 'street', 'phone_number', 'business_type', 'country_code', 'source_directory_id',
         'business_name_folded', 'street_folded',
@@ -218,24 +216,10 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
     public function markPublishable(int $id, string $evidence): bool
     {
         $this->requireOwner('mark a business publishable');
-
-        $evidence = trim($evidence);
-        if ($evidence === '') {
-            throw new \InvalidArgumentException('Say where it was checked that this is not a person\'s name (the registration, a sign): without it nobody can check the mark');
-        }
-        if (mb_strlen($evidence) > self::MAX_EVIDENCE_LENGTH) {
-            throw new \InvalidArgumentException('The evidence is longer than ' . self::MAX_EVIDENCE_LENGTH . ' characters: say where it is, do not copy it');
-        }
-
+        $evidence = $this->checkedEvidence($evidence, 'Say where it was checked that this is not a person\'s name (the registration, a sign): without it nobody can check the mark');
         $this->validateEntityId($id);
-        if ($this->findOneById($id) === null) {
-            return false;
-        }
 
-        $stmt = $this->pdo->prepare('UPDATE juridical_entities SET publishable_evidence = :evidence, updated_at = CURRENT_TIMESTAMP WHERE id = :id');
-        $stmt->execute([':evidence' => $evidence, ':id' => $id]);
-
-        return true;
+        return $this->updateColumns($id, ['publishable_evidence' => $evidence]);
     }
 
     /**
@@ -247,16 +231,9 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
     public function clearPublishable(int $id): bool
     {
         $this->requireOwner('take back a publishable mark');
-
         $this->validateEntityId($id);
-        if ($this->findOneById($id) === null) {
-            return false;
-        }
 
-        $stmt = $this->pdo->prepare('UPDATE juridical_entities SET publishable_evidence = NULL, updated_at = CURRENT_TIMESTAMP WHERE id = :id');
-        $stmt->execute([':id' => $id]);
-
-        return true;
+        return $this->updateColumns($id, ['publishable_evidence' => null]);
     }
 
     /**
@@ -272,22 +249,6 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         $row = $this->findOneById($id);
 
         return isset($row['publishable_evidence']) ? (string) $row['publishable_evidence'] : null;
-    }
-
-    private function requireOwner(string $action): void
-    {
-        if ($this->privacy->hidesLiving()) {
-            throw new \LogicException("A database opened for visitors cannot {$action}: open it with Privacy::forOwner()");
-        }
-    }
-
-    /**
-     * How many businesses this reader can see: everything stored for the owner, only what may be shown for a
-     * visitor (as PhoneDirectoryPDODatabase::count()).
-     */
-    public function count(): int
-    {
-        return $this->privacy->hidesLiving() ? count($this->getAll()) : $this->countAll();
     }
 
     /**
@@ -310,11 +271,6 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         }
 
         return $this->queryShown(implode(' AND ', $where), $params, 'business_name', $limit, $offset);
-    }
-
-    public function clear(): bool
-    {
-        return $this->clearTable();
     }
 
     /**

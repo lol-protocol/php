@@ -6,6 +6,7 @@ use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Evasión con la forma del texto, no con las letras: frases pegadas, sílabas
@@ -14,8 +15,6 @@ use PHPUnit\Framework\TestCase;
  */
 class LayoutEvasionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<string,array{string,string,string}> idioma, línea, término */
     public static function disguised(): array
     {
@@ -47,7 +46,7 @@ class LayoutEvasionTest extends TestCase
     #[DataProvider('disguised')]
     public function testDisguisedInsultIsFound(string $language, string $line, string $term): void
     {
-        $result = ChatLineReviewer::create(self::CONFIG_DIR, $language)->review($line);
+        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
 
         $this->assertNotSame('approve', $result->getDecision(), $line);
         $this->assertContains($term, array_column($result->getMatches(), 'original'), $line);
@@ -55,7 +54,7 @@ class LayoutEvasionTest extends TestCase
 
     public function testNamesSeeThroughTheLayoutToo(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
 
         foreach (['hijodeputa', '🅿🆄🆃🅰', 'ɐʇnd', 'pu<b></b>ta'] as $name) {
             $this->assertFalse($reviewer->validateName($name)->isValid(), $name);
@@ -81,11 +80,11 @@ class LayoutEvasionTest extends TestCase
     #[DataProvider('ordinaryLines')]
     public function testOrdinaryLinesAreApproved(string $language, string $line): void
     {
-        $this->assertSame('approve', ChatLineReviewer::create(self::CONFIG_DIR, $language)->review($line)->getDecision(), $line);
+        $this->assertSame('approve', ChatLineReviewer::create(Paths::config(), $language)->review($line)->getDecision(), $line);
     }
 
     public function testTheMaskedLineKeepsWhatWasWritten(): void
     {
-        $this->assertSame('eres una ****', ChatLineReviewer::create(self::CONFIG_DIR, 'spa')->review('eres una puta')->censored());
+        $this->assertSame('eres una ****', ChatLineReviewer::create(Paths::config(), 'spa')->review('eres una puta')->censored());
     }
 }

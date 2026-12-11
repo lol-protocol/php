@@ -1,7 +1,6 @@
 """Géneros como eje: cada obra del catálogo tiene uno, y los temas heredan el de su obra base."""
 import collections
 import sys
-from pathlib import Path
 
 import pytest
 import yaml

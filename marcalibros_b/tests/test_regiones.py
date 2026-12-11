@@ -1,7 +1,6 @@
 """Región y lengua como eje: cada autor tiene zona y lengua, y el manifest y el editor las llevan."""
 import json
 import sys
-from pathlib import Path
 
 import yaml
 

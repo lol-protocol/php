@@ -6,6 +6,7 @@ namespace PortadasSvg\Piezas;
 
 use PortadasSvg\Libro;
 use PortadasSvg\Rectangulo;
+use PortadasSvg\RutaDeImagen;
 use PortadasSvg\Svg;
 
 /**
@@ -51,7 +52,6 @@ trait Imagenes
      */
     protected function imagen(string $ruta, Rectangulo $zona, string $ajuste): string
     {
-        $tipos = ['svg' => 'image/svg+xml', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'gif' => 'image/gif', 'webp' => 'image/webp'];
         $contenido = is_file($ruta) ? file_get_contents($ruta) : false;
         if ($contenido === false) {
             throw new \RuntimeException("No se pudo leer la imagen $ruta.");
@@ -60,7 +60,7 @@ trait Imagenes
         return Svg::elemento('image', [
             'x' => $zona->x, 'y' => $zona->y, 'width' => $zona->ancho, 'height' => $zona->alto,
             'preserveAspectRatio' => $ajuste,
-            'xlink:href' => 'data:' . ($tipos[strtolower(pathinfo($ruta, PATHINFO_EXTENSION))] ?? 'application/octet-stream') . ';base64,' . base64_encode($contenido),
+            'xlink:href' => 'data:' . (RutaDeImagen::TIPOS[strtolower(pathinfo($ruta, PATHINFO_EXTENSION))] ?? 'application/octet-stream') . ';base64,' . base64_encode($contenido),
         ]);
     }
 }

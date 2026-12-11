@@ -1,0 +1,60 @@
+"""Lo que comparten las pruebas: imports comunes, `escribir` y `Plantilla` (una carpeta datos/ temporal con filas válidas)."""
+import collections
+import csv
+import inspect
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import comun
+import consultas
+import consultas_londres
+import descargar_fuentes
+import generar_tabla as g
+import validacion
+import validacion_base
+import leer_rda
+import modelo
+import preparar_datos as pd
+
+
+
+def escribir(carpeta, nombre, filas):
+    with (carpeta / f"{nombre}.csv").open("w", encoding="utf-8", newline="") as f:
+        e = csv.writer(f)
+        e.writerow(g.COLUMNAS[nombre])
+        e.writerows(filas)
+
+
+class Plantilla(unittest.TestCase):
+    """Una carpeta datos/ temporal con filas válidas, que cada prueba estropea a su manera."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.datos = Path(self._tmp.name)
+        escribir(self.datos, "revisiones", [])
+        escribir(self.datos, "paises", [("CL", "Chile", "América"), ("GB", "Reino Unido", "Europa")])
+        escribir(self.datos, "causas_modernas", [("tuberculosis", "Tuberculosis", "Tuberculosis", "A15;A16", "infecciosa")])
+        escribir(self.datos, "causas_historicas", [("tisis", "spa", "tuberculosis", "alta", "", "", "", "borrador", "")])
+        escribir(self.datos, "epidemias", [("peste", "Peste", "Y. pestis", "", "1346", "1353", "Europa;Asia", "", "", "", "", "media", "", "borrador", "")])
+        escribir(self.datos, "hereditarias", [("fq", "Fibrosis quística", "Cystic fibrosis", "autosómica recesiva", "219700", "MONDO:0009061", "todas las poblaciones", "infancia", "", "borrador", "")])
+        escribir(self.datos, "hitos_registro", [("CL", "civil", "1885", "", "borrador", "")])
+        escribir(self.datos, "modelo_logcuadratico", [(sexo, str(e), "-1", "1", "0", "0") for sexo in modelo.SEXOS for e in modelo.EDADES])
+        escribir(self.datos, "londres_muertes", [("1665", "97306", "655", "verificado", "londres-owid")])
+        escribir(self.datos, "inglaterra_tasas", [("1541", "39.84", "29.41", "verificado", "wrigley-schofield-owid")])
+        escribir(self.datos, "esperanza_vida", [])
+        # validar() lee de comun.DATOS a través de leer_csv(DATOS / ...), que validacion_base y validacion importaron.
+        for modulo in (validacion_base, validacion):
+            parche = mock.patch.object(modulo, "DATOS", self.datos)
+            parche.start()
+            self.addCleanup(parche.stop)
+
+    def errores(self):
+        return g.validar()[0]
+
+    def cambiar(self, nombre, indice, columna, valor):
+        columnas, filas = comun.leer_csv(self.datos / f"{nombre}.csv")
+        filas[indice][columna] = valor
+        escribir(self.datos, nombre, [[f[c] for c in columnas] for f in filas])

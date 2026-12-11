@@ -126,6 +126,38 @@ deploy() { run bash "$VPS_DIR/10_C-deploy-app.sh" "$@"; }
     ! grep -q 'systemctl restart' "$SUDO_LOG"                            # PHP no se reinicia
 }
 
+@test "10_C PHP: con el docroot en <proyecto>/public corre composer install en la carpeta del proyecto (no en la raiz de la app)" {
+    alta_php
+    mkdir -p "$WWW_DIR/shop/cobros/public"
+    printf '# vps-setup: 06_A-php shop\nserver {\n    root %s/shop/cobros/public;\n}\n' "$WWW_DIR" > "$NGINX_DIR/sites-available/shop.ejemplo.com"
+    make_stub composer 'echo "composer en $PWD: $*" >> "$SUDO_LOG"'
+    mkrepo cobros/public/index.php '<?php echo "MI TIENDA";'; (cd "$R" && echo '{}' > cobros/composer.json && git add -A && git commit -qm c)
+    deploy shop --repo "$R"
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+    grep -q "composer en $WWW_DIR/shop/cobros: install --no-dev --optimize-autoloader" "$SUDO_LOG"
+    ! grep -q "composer en $WWW_DIR/shop:" "$SUDO_LOG"
+}
+
+@test "10_C PHP: con el docroot en una subcarpeta y el composer.json en la raiz de la app, lo corre en la raiz" {
+    alta_php
+    printf '# vps-setup: 06_A-php shop\nserver {\n    root %s/shop/public;\n}\n' "$WWW_DIR" > "$NGINX_DIR/sites-available/shop.ejemplo.com"
+    make_stub composer 'echo "composer en $PWD: $*" >> "$SUDO_LOG"'
+    mkrepo public/index.php '<?php echo "MI TIENDA";'; (cd "$R" && echo '{}' > composer.json && git add -A && git commit -qm c)
+    deploy shop --repo "$R"
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+    grep -q "composer en $WWW_DIR/shop: install" "$SUDO_LOG"
+}
+
+@test "10_C PHP: un composer.json que no esta en la raiz ni sobre el docroot (otro proyecto del repo) no dispara composer" {
+    alta_php
+    printf '# vps-setup: 06_A-php shop\nserver {\n    root %s/shop/cobros/public;\n}\n' "$WWW_DIR" > "$NGINX_DIR/sites-available/shop.ejemplo.com"
+    make_stub composer 'echo "composer en $PWD: $*" >> "$SUDO_LOG"'
+    mkrepo cobros/public/index.php '<?php echo "MI TIENDA";'; (cd "$R" && mkdir -p otro && echo '{}' > otro/composer.json && git add -A && git commit -qm c)
+    deploy shop --repo "$R"
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+    ! grep -q 'composer en' "$SUDO_LOG"
+}
+
 @test "10_C por ssh: copia la llave (600, solo de la app), usa known_hosts propio e IdentitiesOnly, y no la imprime ni toca el original" {
     alta_python
     printf -- '-----BEGIN OPENSSH PRIVATE KEY-----\nSECRETO-DE-LA-LLAVE\n-----END OPENSSH PRIVATE KEY-----\n' > "$BATS_TEST_TMPDIR/dk"

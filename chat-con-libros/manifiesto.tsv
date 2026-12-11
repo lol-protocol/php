@@ -1,6 +1,6 @@
 ruta	emoji	tipo	nombre	descripcion	lenguaje	version_minima	lineas	loc	comentarios	bytes	calidad	puntaje	tiene_comentarios	datos_en_duro	deprecated	usa_red	lee_archivos	probado	contiene_emoji	pendientes	linea_mas_larga	marcas
 .gitignore	⚙️	configuracion	.gitignore	Ignora mis-libros/ (tus libros, casi siempre con derechos de autor) y los archivos locales.	texto	-	6	3	2	242	A	100	-	-	-	-	-	-	no	-	107	🏆
-README.md	📝	documento	README.md	Guía del proyecto: qué es, formato del libro, uso en terminal y web, modo con IA, pruebas y convenciones.	Markdown	-	495	401	0	34328	A	100	-	-	-	-	-	-	si	-	437	🏆😀
+README.md	📝	documento	README.md	Guía del proyecto: qué es, formato del libro, uso en terminal y web, modo con IA, pruebas y convenciones.	Markdown	-	495	401	0	34407	A	100	-	-	-	-	-	-	si	-	437	🏆😀
 _Garbage/	🚧	carpeta	_Garbage	Material guardado como referencia (regla del repo: no se borra ni se limpia).	JSON+Markdown+PHP+TSV	-	485	435	28	22649	A	92	-	-	-	-	-	-	-	-	475	
 _Garbage/quijote/	🚧	carpeta	quijote	El Quijote como caso real de libro largo: script de preparación, sinónimos, modernización y preguntas.	JSON+Markdown+PHP+TSV	-	485	435	28	22649	A	92	-	-	-	-	-	-	-	-	475	
 _Garbage/quijote/README.md	🚧	archivo	README.md	Cómo preparar y probar el Quijote de Project Gutenberg con el chat.	Markdown	-	40	28	0	2615	A	100	-	-	-	-	-	-	no	-	448	🏆
@@ -16,9 +16,9 @@ bin/preparar-gutenberg.php	🛠️	codigo	preparar-gutenberg.php	Convierte el «
 bin/probar-ia.php	🛠️	codigo	probar-ia.php	Hace UNA pregunta de prueba al modo con IA contra la API real de Anthropic (necesita clave).	PHP	8.1	49	30	12	1725	A	100	si	no	no	no	no	-	no	0	134	🏆💬
 bin/vectores.php	🛠️	codigo	vectores.php	Genera o comprueba los pruebas/vectores*.tsv que comparten las pruebas de PHP y de Java.	PHP	8.1	136	106	17	5823	A	92	si	no	no	no	si	-	no	0	166	🏆💬📂
 composer.json	🗂️	dato	composer.json	Declara solo lo opcional: SDK de Anthropic y Guzzle (modo con IA), zip y dom (EPUB); scripts test/web.	JSON	-	25	25	0	1026	A	100	-	-	-	-	-	-	no	-	176	🏆
-datos/	📁	carpeta	datos	Datos de los idiomas, el plegado de letras, las equivalencias y los sinónimos.	TSV	-	1327	1165	162	90890	-	-	-	-	-	-	-	-	-	-	702	
+datos/	📁	carpeta	datos	Datos de los idiomas, el plegado de letras, las equivalencias y los sinónimos.	TSV	-	1332	1169	163	91086	-	-	-	-	-	-	-	-	-	-	702	
 datos/equivalencias.tsv	🗂️	dato	equivalencias.tsv	Diccionario pequeño de términos comunes entre idiomas, para preguntar en un idioma distinto al del libro.	TSV	-	104	96	8	14971	A	100	-	-	-	-	-	-	no	-	280	🏆
-datos/idiomas/	📁	carpeta	idiomas	Un perfil por idioma: palabras vacías, sufijos, acentos, umbral y mensajes.	TSV	-	912	772	140	71741	-	-	-	-	-	-	-	-	-	-	702	
+datos/idiomas/	📁	carpeta	idiomas	Un perfil por idioma: palabras vacías, sufijos, acentos, umbral y mensajes.	TSV	-	912	772	140	71744	-	-	-	-	-	-	-	-	-	-	702	
 datos/idiomas/de.tsv	🗂️	dato	de.tsv	Perfil del alemán.	TSV	-	92	78	14	7331	A	100	-	-	-	-	-	-	no	-	643	🏆
 datos/idiomas/en.tsv	🗂️	dato	en.tsv	Perfil del inglés.	TSV	-	92	78	14	6868	A	100	-	-	-	-	-	-	no	-	450	🏆
 datos/idiomas/es.tsv	🗂️	dato	es.tsv	Perfil del español (el predeterminado).	TSV	-	92	78	14	7171	A	100	-	-	-	-	-	-	no	-	689	🏆
@@ -26,21 +26,21 @@ datos/idiomas/fr.tsv	🗂️	dato	fr.tsv	Perfil del francés.	TSV	-	91	77	14	724
 datos/idiomas/it.tsv	🗂️	dato	it.tsv	Perfil del italiano.	TSV	-	91	77	14	6899	A	100	-	-	-	-	-	-	no	-	383	🏆
 datos/idiomas/ja.tsv	🗂️	dato	ja.tsv	Perfil del japonés.	TSV	-	91	77	14	7125	A	100	-	-	-	-	-	-	no	-	120	🏆
 datos/idiomas/pt.tsv	🗂️	dato	pt.tsv	Perfil del portugués.	TSV	-	91	77	14	7023	A	100	-	-	-	-	-	-	no	-	421	🏆
-datos/idiomas/ru.tsv	🗂️	dato	ru.tsv	Perfil del ruso.	TSV	-	92	78	14	9824	A	100	-	-	-	-	-	-	no	-	702	🏆
+datos/idiomas/ru.tsv	🗂️	dato	ru.tsv	Perfil del ruso.	TSV	-	92	78	14	9827	A	100	-	-	-	-	-	-	no	-	702	🏆
 datos/idiomas/und.tsv	🗂️	dato	und.tsv	Perfil de respaldo para un idioma no detectado (und).	TSV	-	90	76	14	5792	A	90	-	-	-	-	-	-	no	-	162	🏆
 datos/idiomas/zh.tsv	🗂️	dato	zh.tsv	Perfil del chino.	TSV	-	90	76	14	6462	A	100	-	-	-	-	-	-	no	-	120	🏆
-datos/plegado.tsv	🗂️	dato	plegado.tsv	Cada letra con su forma sin marcas (é → e, ñ → n, ß → ss, ё → е); lo leen PHP y Java.	TSV	-	263	259	4	1857	A	100	-	-	-	-	-	-	no	-	114	🏆
+datos/plegado.tsv	🗂️	dato	plegado.tsv	Cada letra con su forma sin marcas (é → e, ñ → n, ß → ss, ё → е); lo leen PHP y Java.	TSV	-	268	263	5	2050	A	100	-	-	-	-	-	-	no	-	153	🏆
 datos/sinonimos/	📁	carpeta	sinonimos	Grupos de sinónimos por idioma para ampliar la pregunta.	TSV	-	48	38	10	2321	-	-	-	-	-	-	-	-	-	-	125	
 datos/sinonimos/en.tsv	🗂️	dato	en.tsv	Sinónimos en inglés.	TSV	-	20	17	3	781	A	100	-	-	-	-	-	-	no	-	111	🏆
 datos/sinonimos/es.tsv	🗂️	dato	es.tsv	Sinónimos en español.	TSV	-	21	17	4	995	A	100	-	-	-	-	-	-	no	-	125	🏆
 datos/sinonimos/ru.tsv	🗂️	dato	ru.tsv	Sinónimos en ruso.	TSV	-	7	4	3	545	A	100	-	-	-	-	-	-	no	-	121	🏆
-docs/	📁	carpeta	docs	Diagramas de arquitectura en Mermaid (.mmd).	Markdown+Mermaid	-	464	418	7	21295	-	-	-	-	-	-	-	-	-	-	750	
+docs/	📁	carpeta	docs	Diagramas de arquitectura en Mermaid (.mmd).	Markdown+Mermaid	-	464	418	7	21496	-	-	-	-	-	-	-	-	-	-	750	
 docs/arquitectura.mmd	🧭	diagrama	arquitectura.mmd	Vista de capas y componentes del sistema, de la entrada al índice.	Mermaid	-	109	98	2	4258	A	100	-	-	-	-	-	-	no	-	119	🏆
 docs/clases.mmd	🧭	diagrama	clases.mmd	Diagrama de clases de PHP y Java, con sus relaciones.	Mermaid	-	147	145	1	4522	A	100	-	-	-	-	-	-	no	-	151	🏆
 docs/contexto.mmd	🧭	diagrama	contexto.mmd	Contexto: quién usa el sistema y con qué se comunica.	Mermaid	-	40	34	1	1733	A	100	-	-	-	-	-	-	no	-	136	🏆
 docs/flujo-carga-e-indexado.mmd	🧭	diagrama	flujo-carga-e-indexado.mmd	Cómo se carga un libro, se parte en pasajes y se indexa.	Mermaid	-	27	25	1	1590	A	100	-	-	-	-	-	-	no	-	135	🏆
 docs/flujo-pregunta.mmd	🧭	diagrama	flujo-pregunta.mmd	El camino de una pregunta hasta su respuesta con citas.	Mermaid	-	50	47	1	1999	A	100	-	-	-	-	-	-	no	-	113	🏆
-docs/medicion.md	🧭	diagrama	medicion.md	Medición con libros reales.	Markdown	-	63	46	0	6282	A	100	-	-	-	-	-	-	no	-	750	🏆
+docs/medicion.md	🧭	diagrama	medicion.md	Medición con libros reales.	Markdown	-	63	46	0	6483	A	100	-	-	-	-	-	-	no	-	750	🏆
 docs/pruebas-y-ci.mmd	🧭	diagrama	pruebas-y-ci.mmd	Pruebas, vectores compartidos y workflow de CI.	Mermaid	-	28	23	1	911	A	100	-	-	-	-	-	-	no	-	120	🏆
 ejemplos/	📁	carpeta	ejemplos	Libros inventados para probar.	texto	-	295	160	0	22236	-	-	-	-	-	-	-	-	-	-	268	
 ejemplos/Obra de Elena Varela/	📁	carpeta	Obra de Elena Varela	Colección de ejemplo: la obra de una autora inventada, con dos cuentos.	texto	-	40	22	0	2651	-	-	-	-	-	-	-	-	-	-	225	
@@ -77,7 +77,7 @@ java/src/chatlibros/Normaliza.java	☕	codigo	Normaliza.java	Port de Normaliza.p
 java/src/chatlibros/Pasaje.java	☕	codigo	Pasaje.java	Un párrafo del libro y el capítulo en que está.	Java	16	5	3	1	135	A	100	si	no	no	no	no	si	no	0	54	🏆💬🧪
 java/src/chatlibros/Plegado.java	☕	codigo	Plegado.java	Port de Plegado.php: letras sin marcas, con la misma tabla que PHP.	Java	8	49	39	5	1627	A	100	si	no	no	no	no	si	no	0	108	🏆💬🧪
 java/src/chatlibros/Sinonimos.java	☕	codigo	Sinonimos.java	Port de Sinonimos.php: grupos de sinónimos para ampliar la pregunta.	Java	11	96	74	12	3474	A	100	si	no	no	no	no	si	no	0	111	🏆💬🧪
-pruebas/	📁	carpeta	pruebas	Pruebas en PHP, consultas y vectores compartidos con Java, y evaluaciones por idioma.	JSON+PHP+TSV+texto	-	1983	1762	117	157291	B	88	-	-	-	-	-	-	-	-	462	
+pruebas/	📁	carpeta	pruebas	Pruebas en PHP, consultas y vectores compartidos con Java, y evaluaciones por idioma.	JSON+PHP+TSV+texto	-	2003	1775	121	158739	B	87	-	-	-	-	-	-	-	-	462	
 pruebas/consultas.txt	🗂️	dato	consultas.txt	Preguntas de las que salen los vectores de prueba.	texto	-	12	12	0	230	A	100	-	-	-	-	-	-	no	-	24	🏆
 pruebas/ejecutar.php	🧪	prueba	ejecutar.php	Corre las pruebas del núcleo en PHP, sin dependencias: ayudantes y carga de pruebas/secciones/*.php; sale con 1 si alguna falla.	PHP	8.1	111	81	17	3516	A	92	si	no	si	no	si	-	no	0	168	🏆💬⚠️📂
 pruebas/evaluacion-cruzada.tsv	🗂️	dato	evaluacion-cruzada.tsv	Preguntas en un idioma sobre libros en otro, con el pasaje esperado.	TSV	-	77	72	5	4868	A	100	-	-	-	-	-	-	no	-	138	🏆
@@ -94,7 +94,7 @@ pruebas/real/it-52484.tsv	🗂️	dato	it-52484.tsv	Preguntas y claves para Le a
 pruebas/real/pt-55752.tsv	🗂️	dato	pt-55752.tsv	Preguntas y claves para Dom Casmurro (Machado de Assis), en portugués.	TSV	-	9	8	1	345	A	100	-	-	-	-	-	-	no	-	74	🏆
 pruebas/real/ru-30774.tsv	🗂️	dato	ru-30774.tsv	Preguntas y claves para Московия в представлении иностранцев (Апостол), en ruso.	TSV	-	5	4	1	530	A	100	-	-	-	-	-	-	no	-	159	🏆
 pruebas/real/zh-24264.tsv	🗂️	dato	zh-24264.tsv	Preguntas y claves para 紅樓夢 (曹雪芹), en chino.	TSV	-	9	8	1	286	A	100	-	-	-	-	-	-	no	-	29	🏆
-pruebas/secciones/	📁	carpeta	secciones	Las pruebas del núcleo en PHP, por tema (se cargan con require desde ejecutar.php y comparten sus variables).	PHP	-	1392	1226	75	117938	B	87	-	-	-	-	-	-	-	-	462	
+pruebas/secciones/	📁	carpeta	secciones	Las pruebas del núcleo en PHP, por tema (se cargan con require desde ejecutar.php y comparten sus variables).	PHP	-	1412	1239	79	119386	B	87	-	-	-	-	-	-	-	-	462	
 pruebas/secciones/01-nucleo.php	🧪	prueba	01-nucleo.php	Parte de pruebas/ejecutar.php: normalización, libro, sinónimos, índice y conversador.	PHP	8.1	76	64	5	6351	A	92	si	no	no	no	no	-	no	0	190	🏆💬
 pruebas/secciones/02-ia.php	🧪	prueba	02-ia.php	Parte de pruebas/ejecutar.php: el modo con IA (con un cliente falso) y el diálogo.	PHP	8.1	134	118	8	7559	A	92	si	no	no	no	no	-	no	0	170	🏆💬
 pruebas/secciones/03-web.php	🧪	prueba	03-web.php	Parte de pruebas/ejecutar.php: la API de la página web.	PHP	8.1	120	112	4	9614	B	85	si	no	no	no	no	-	no	0	290	💬
@@ -108,6 +108,7 @@ pruebas/secciones/10-idiomas-cruzados.php	🧪	prueba	10-idiomas-cruzados.php	Pa
 pruebas/secciones/11-cache.php	🧪	prueba	11-cache.php	Parte de pruebas/ejecutar.php: la caché de términos de los libros largos.	PHP	8.1	55	48	4	3594	B	85	si	no	no	no	si	-	no	0	204	💬📂
 pruebas/secciones/12-medicion.php	🧪	prueba	12-medicion.php	Parte de pruebas/ejecutar.php: bin/medir.php (la medición con libros reales) y los capítulos con ordinal en alemán.	PHP	8.1	31	23	4	3156	B	85	si	no	no	no	no	-	no	0	342	💬
 pruebas/secciones/13-umbral-y-partes.php	🧪	prueba	13-umbral-y-partes.php	Parte de pruebas/ejecutar.php: el umbral de «libro largo» por tamaño y las etiquetas de capítulo repetidas por partes.	PHP	8.1	21	13	4	1383	B	85	si	no	no	no	no	-	no	0	205	💬
+pruebas/secciones/14-ortografia-rusa.php	🧪	prueba	14-ortografia-rusa.php	Parte de pruebas/ejecutar.php: un libro en ruso de antes de 1918 (ѣ, ъ final, і) se encuentra con una pregunta de hoy.	PHP	8.1	20	13	4	1448	B	85	si	no	no	no	no	-	no	0	212	💬
 pruebas/vectores-cruzados.tsv	🗂️	dato	vectores-cruzados.tsv	Preguntas en un idioma sobre libros en otro: términos, pasaje primero y puntaje; PHP y Java.	TSV	-	73	72	1	8959	A	100	-	-	-	-	-	-	no	-	178	🏆
 pruebas/vectores-idiomas.tsv	🗂️	dato	vectores-idiomas.tsv	Términos de búsqueda que salen de cada frase de frases-idiomas.tsv; los comparten PHP y Java.	TSV	-	29	28	1	3665	A	100	-	-	-	-	-	-	no	-	155	🏆
 pruebas/vectores-libros.tsv	🗂️	dato	vectores-libros.tsv	Libros y preguntas con el pasaje que sale primero y su puntaje; los comparten PHP y Java.	TSV	-	74	73	1	5813	A	100	-	-	-	-	-	-	no	-	103	🏆

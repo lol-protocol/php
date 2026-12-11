@@ -7,7 +7,7 @@ import plantillas
 import qa
 import regiones as regiones_mod
 from scene import ALTO, ANCHO, CELDA_REVISION, FRANJA_CENTRAL
-from rutas import CATALOGO, RAIZ, cargar_json, cargar_yaml  # noqa: F401  (RAIZ lo importan sus vecinos)
+from rutas import CATALOGO, RAIZ, cargar_json, cargar_yaml, entradas_del_manifest, taxonomia  # noqa: F401  (RAIZ lo importan sus vecinos)
 
 
 
@@ -30,13 +30,13 @@ def _paleta(nombre, mostrado=None):
 
 
 def _manifiesto():
-    return cargar_json(CATALOGO / "manifest.json")["entradas"]
+    return entradas_del_manifest()
 
 
 def catalogo():
     """Las plantillas del catálogo, en forma compacta. Cada pieza: [id, autor, obra, paleta, composición,
     motivo, género]; su posición dentro de su movimiento es su lugar en el sprite de ese movimiento."""
-    config = cargar_yaml(CATALOGO / "taxonomia.yaml")
+    config = taxonomia()
     movs = [{"id": m["id"], "nombre": m["nombre"]} for m in config["movimientos"]]
     generos = modelo.cargar_generos()
     lista_generos = [{"id": g["id"], "nombre": g["nombre"]} for g in generos["generos"]]

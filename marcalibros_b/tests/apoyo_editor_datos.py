@@ -1,5 +1,4 @@
 """Lo que comparten las pruebas de los datos del editor."""
-from pathlib import Path
 
 
 from rutas import RAIZ  # noqa: E402, F401

@@ -3,7 +3,7 @@ import re
 from datetime import datetime, timezone
 from functools import lru_cache
 
-from rutas import CATALOGO, cargar_yaml
+from rutas import del_catalogo
 
 
 
@@ -14,7 +14,7 @@ class ErrorModeracion(ValueError):
 
 @lru_cache(maxsize=1)
 def reglas():
-    return cargar_yaml(CATALOGO / "moderacion.yaml")
+    return del_catalogo("moderacion.yaml")
 
 
 ENLACE = re.compile(r"(https?://|www\.|\b[\w-]+\.(com|net|org|es|io|co|mx|ar|cl|me|ly)\b)", re.I)

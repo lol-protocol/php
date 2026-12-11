@@ -4,7 +4,7 @@ import random
 
 
 from plantillas import NOMBRES_ARQUETIPOS
-from rutas import cargar_yaml
+from rutas import del_catalogo
 
 from . import ajustes
 
@@ -17,7 +17,7 @@ def semilla(movimiento, autor, variante, intento=0):
 
 
 def cargar_animos():
-    return cargar_yaml(ajustes.CATALOGO / "animos.yaml")["animos"]
+    return del_catalogo("animos.yaml", ajustes.CATALOGO)["animos"]
 
 
 def recorrer(config, movimiento=None):

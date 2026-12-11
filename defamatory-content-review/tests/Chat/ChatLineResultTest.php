@@ -5,6 +5,7 @@ namespace Tests\Chat;
 use DefamatoryContentReview\Chat\ChatLineResult;
 use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 class ChatLineResultTest extends TestCase
 {
@@ -42,7 +43,7 @@ class ChatLineResultTest extends TestCase
 
     public function testMasksSpacedLettersAsWrittenAndAThreatAsAWhole(): void
     {
-        $chat = ChatLineReviewer::create(__DIR__ . '/../../config', 'spa');
+        $chat = ChatLineReviewer::create(Paths::config(), 'spa');
 
         $this->assertSame('Eres una *******', $chat->review('Eres una p u t a')->censored());
         $this->assertSame('vamos a ***********', $chat->review('vamos a f o l l a r')->censored());
