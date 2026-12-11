@@ -4,6 +4,7 @@ namespace Tests\Review;
 
 use DefamatoryContentReview\Review\{ReviewApplier, ReviewSheet};
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * El texto que resulta de aplicar una planilla se lee con `require` para comprobar su forma. Antes de
@@ -19,7 +20,7 @@ class ApplierNeverExecutesTest extends TestCase
     {
         $this->config = sys_get_temp_dir() . '/never-' . bin2hex(random_bytes(4));
         mkdir("{$this->config}/chat-topics", 0777, true);
-        copy(__DIR__ . '/../../config/chat-topics/spa.php', "{$this->config}/chat-topics/spa.php");
+        copy(Paths::config('chat-topics/spa.php'), "{$this->config}/chat-topics/spa.php");
     }
 
     protected function tearDown(): void

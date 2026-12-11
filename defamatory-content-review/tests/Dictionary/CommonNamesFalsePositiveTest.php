@@ -5,6 +5,7 @@ namespace Tests\Dictionary;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * La regla central del proyecto: no marcar linajes reales. Cruza todos los
@@ -18,7 +19,7 @@ class CommonNamesFalsePositiveTest extends TestCase
     public static function corpus(): array
     {
         $cases = [];
-        foreach (require __DIR__ . '/../fixtures/common-names.php' as $lang => [$firsts, $lasts]) {
+        foreach (require Paths::fixture('common-names.php') as $lang => [$firsts, $lasts]) {
             $cases[$lang] = [$lang, $firsts, $lasts];
         }
 
@@ -29,7 +30,7 @@ class CommonNamesFalsePositiveTest extends TestCase
     #[DataProvider('corpus')]
     public function testCommonRealNamesAreNeverFlagged(string $lang, array $firsts, array $lasts): void
     {
-        $reviewer = DefamatoryContentReviewer::create(__DIR__ . '/../../config', $lang);
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), $lang);
         $flagged = [];
 
         foreach ($firsts as $first) {
@@ -47,7 +48,7 @@ class CommonNamesFalsePositiveTest extends TestCase
 
     public function testCorpusCoversEveryFusionLanguage(): void
     {
-        $corpus = array_keys(require __DIR__ . '/../fixtures/common-names.php');
+        $corpus = array_keys(require Paths::fixture('common-names.php'));
         $missing = array_diff(\DefamatoryContentReview\Phonetic\FusionSupport::supportedLanguages(), $corpus);
 
         $this->assertSame([], array_values($missing), 'Idiomas con fusión sin corpus de nombres reales.');

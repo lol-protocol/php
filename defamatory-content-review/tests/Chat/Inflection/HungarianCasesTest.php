@@ -6,6 +6,7 @@ use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use DefamatoryContentReview\Chat\ChatLineReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** Casos del plural y casos menos comunes del húngaro (HungarianInflection), medidos contra UniMorph. */
 class HungarianCasesTest extends TestCase
@@ -34,7 +35,7 @@ class HungarianCasesTest extends TestCase
 
     public function testEverydayWordsThatCollideWithCasesPassThrough(): void
     {
-        $chat = ChatLineReviewer::create(__DIR__ . '/../../../config', 'hun');
+        $chat = ChatLineReviewer::create(Paths::config(), 'hun');
 
         foreach (['sértésekkel', 'sértésként', 'tettükért'] as $word) {
             $this->assertSame('approve', $chat->review("ez $word jó")->getDecision(), $word);
