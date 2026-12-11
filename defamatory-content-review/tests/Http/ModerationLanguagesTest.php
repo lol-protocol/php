@@ -4,15 +4,14 @@ namespace Tests\Http;
 
 use DefamatoryContentReview\Http\ModerationEndpoint;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** El idioma lo elige quien escribe: el endpoint revisa además los de la plataforma. */
 class ModerationLanguagesTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     public function testChoosingAnotherLanguageDoesNotSmuggleAnInsult(): void
     {
-        $body = $this->post(new ModerationEndpoint(self::CONFIG_DIR), 'Fulano es un estafador, hijo de puta', 'eng');
+        $body = $this->post(new ModerationEndpoint(Paths::config()), 'Fulano es un estafador, hijo de puta', 'eng');
 
         $this->assertSame(['eng', 'spa'], $body['checkedLanguages']);
         $this->assertSame('reject', $body['decision']);
@@ -20,7 +19,7 @@ class ModerationLanguagesTest extends TestCase
 
     public function testPlatformLanguagesAreConfigurable(): void
     {
-        $body = $this->post(new ModerationEndpoint(self::CONFIG_DIR, 'por', ['por']), 'hola', 'ita');
+        $body = $this->post(new ModerationEndpoint(Paths::config(), 'por', ['por']), 'hola', 'ita');
 
         $this->assertSame(['ita', 'por'], $body['checkedLanguages']);
         $this->assertSame('approve', $body['decision']);
@@ -28,7 +27,7 @@ class ModerationLanguagesTest extends TestCase
 
     public function testOneFindingPerOccurrenceWithAllItsTypes(): void
     {
-        $body = $this->post(new ModerationEndpoint(self::CONFIG_DIR), 'quiero follar, puta puta', 'spa');
+        $body = $this->post(new ModerationEndpoint(Paths::config()), 'quiero follar, puta puta', 'spa');
         $follar = array_values(array_filter($body['matches'], fn(array $m): bool => $m['term'] === 'follar'));
 
         $this->assertCount(1, $follar);

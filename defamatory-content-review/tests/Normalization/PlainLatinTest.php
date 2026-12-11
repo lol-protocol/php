@@ -6,12 +6,11 @@ use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use DefamatoryContentReview\Normalization\EvasionCleaner;
 use DefamatoryContentReview\Normalization\PlainLatin;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** El atajo de EvasionCleaner::clean() para PlainLatin da lo mismo que el camino largo (deepClean). */
 class PlainLatinTest extends TestCase
 {
-    private const CONFIG = __DIR__ . '/../../config';
-
     public function testEveryLetterIsUnchangedByTheDeepPathAloneAndNextToAnA(): void
     {
         foreach (mb_str_split(PlainLatin::LETTERS) as $letter) {
@@ -26,7 +25,7 @@ class PlainLatinTest extends TestCase
     public function testShortcutEqualsTheDeepPathOnTheWholeVocabulary(): void
     {
         $checked = 0;
-        foreach (glob(self::CONFIG . '/languages/*.php') ?: [] as $file) {
+        foreach (glob(Paths::config() . '/languages/*.php') ?: [] as $file) {
             $code = basename($file, '.php');
             $words = (require $file)['words'];
             foreach (TopicInflector::expand($words, $code, true) as $entries) {

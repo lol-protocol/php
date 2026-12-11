@@ -6,6 +6,7 @@ use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Http\LongText;
 use DefamatoryContentReview\Http\ModerationEndpoint;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Una biografía de más de 2.000 caracteres se revisa por párrafos: lo que hay en
@@ -13,7 +14,6 @@ use PHPUnit\Framework\TestCase;
  */
 class LongTextTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
     private const PARAGRAPH = 'Juan nació en Concepción en 1923, hijo de agricultores. Trabajó treinta años en el ferrocarril. ';
 
     public function testShortTextIsOnePiece(): void
@@ -41,7 +41,7 @@ class LongTextTest extends TestCase
     public function testTheEndpointFindsWhatIsInAnyParagraph(): void
     {
         $text = str_repeat(self::PARAGRAPH, 25) . "\n\nSu vecino decía que Juan estafó a su familia.\n\n" . str_repeat(self::PARAGRAPH, 25) . 'Era un hijo de puta.';
-        $response = (new ModerationEndpoint(self::CONFIG_DIR))->handle('POST', (string) json_encode(['text' => $text]));
+        $response = (new ModerationEndpoint(Paths::config()))->handle('POST', (string) json_encode(['text' => $text]));
 
         $this->assertGreaterThan(LongText::PIECE_CHARS, mb_strlen($text));
         $this->assertSame(200, $response['status']);
@@ -52,14 +52,14 @@ class LongTextTest extends TestCase
 
     public function testAnOrdinaryBiographyIsApproved(): void
     {
-        $response = (new ModerationEndpoint(self::CONFIG_DIR))->handle('POST', (string) json_encode(['text' => str_repeat(self::PARAGRAPH . "\n\n", 60)]));
+        $response = (new ModerationEndpoint(Paths::config()))->handle('POST', (string) json_encode(['text' => str_repeat(self::PARAGRAPH . "\n\n", 60)]));
 
         $this->assertSame('approve', $response['body']['decision']);
     }
 
     public function testTooMuchSpelledOutTextGoesToReviewWithoutSearchingInside(): void
     {
-        $result = ChatLineReviewer::create(self::CONFIG_DIR, 'spa')->review(str_repeat('q w e r t y ', 30));
+        $result = ChatLineReviewer::create(Paths::config(), 'spa')->review(str_repeat('q w e r t y ', 30));
 
         $this->assertSame('review', $result->getDecision());
         $this->assertContains('texto deletreado', array_column($result->getMatches(), 'original'));

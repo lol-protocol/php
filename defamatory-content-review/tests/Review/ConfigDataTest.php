@@ -5,6 +5,7 @@ namespace Tests\Review;
 use DefamatoryContentReview\Review\ConfigData;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** Un archivo de config/ es sólo datos, y se comprueba sin ejecutarlo. */
 class ConfigDataTest extends TestCase
@@ -13,11 +14,11 @@ class ConfigDataTest extends TestCase
     public static function configFiles(): array
     {
         $files = [];
-        foreach (glob(__DIR__ . '/../../config/*/*.php') ?: [] as $path) {
+        foreach (glob(Paths::config('*/*.php')) ?: [] as $path) {
             $files[basename(dirname($path)) . '/' . basename($path)] = [$path];
         }
         // config/ también tiene archivos sueltos (p. ej. language-families.php)
-        foreach (glob(__DIR__ . '/../../config/*.php') ?: [] as $path) {
+        foreach (glob(Paths::config('*.php')) ?: [] as $path) {
             $files[basename($path)] = [$path];
         }
 

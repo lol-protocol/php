@@ -14,6 +14,12 @@
 
 ### Cambiado
 
+- **Pruebas ordenadas**: `tests/Support/Paths.php` da las rutas de `config/` y de `tests/fixtures/` (82 archivos de prueba
+  armaban cada uno la suya con `__DIR__ . '/../../config'`); `tests/Chat/` (32 archivos sueltos) se reparte en `Topics/`,
+  `Patterns/`, `Evasion/` y `Vocabulary/`, además de `Inflection/`; y cinco pruebas de flexión con nombre por
+  orden de llegada se renombran por lo que prueban (`DeclensionTest` → `RegularDeclensionTest`, `DeclensionMoreTest` →
+  `FinnishArabicHindiTagalogTest`, `DutchBulgarianTest` → `DutchBulgarianAdjectivesTest`, `GermanicTurkishInflectionTest` →
+  `GermanDutchTurkishFormsTest`, `IcelandicRomanianTest` → `IcelandicRomanianArabicTest`). Mismas 2.476 pruebas.
 - **`src/Chat/Inflection/` ordenado en tres carpetas** (eran 40 archivos sueltos): la base queda en la carpeta,
   las 26 clases por idioma pasan a `Languages/` y los ayudantes (`*Verbs`, `ArabicPlurals`, `FinnishGradation`) a
   `Support/`, como ya hacía `Phonetic/Folders/`. Cambian los espacios de nombres (`Chat\Inflection\Languages\…`,

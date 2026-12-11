@@ -5,16 +5,15 @@ namespace Tests\Language;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Language\LanguageRegistry;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 class LanguageKinshipTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private LanguageRegistry $registry;
 
     protected function setUp(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
         $this->registry = $reviewer->languages()->registry();
     }
 
