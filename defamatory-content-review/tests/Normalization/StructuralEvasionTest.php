@@ -4,6 +4,7 @@ namespace Tests\Normalization;
 
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Apellidos compuestos con guion/conector (cubierto vía literal — la vía
@@ -12,13 +13,11 @@ use PHPUnit\Framework\TestCase;
  */
 class StructuralEvasionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private DefamatoryContentReviewer $reviewer;
 
     protected function setUp(): void
     {
-        $this->reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
     }
 
     public function testHyphenatedSurnameChecksBothParts(): void
@@ -52,7 +51,7 @@ class StructuralEvasionTest extends TestCase
     /** Una entrada del diccionario con guion tiene que ser alcanzable por texto. */
     public function testHyphenatedDictionaryEntryIsReachable(): void
     {
-        $portuguese = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'por');
+        $portuguese = DefamatoryContentReviewer::create(Paths::config(), 'por');
 
         $this->assertNotNull($portuguese->languages()->wordList('por')->search('vira-lata'));
         $this->assertFalse($portuguese->validateName('Ana Vira-Lata')->isValid());

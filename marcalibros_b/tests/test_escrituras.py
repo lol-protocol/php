@@ -1,6 +1,5 @@
 """Escrituras no latinas: fuentes Noto en subconjunto, composición con HarfBuzz y los dos renderers."""
 import sys
-from pathlib import Path
 
 import pytest
 import yaml

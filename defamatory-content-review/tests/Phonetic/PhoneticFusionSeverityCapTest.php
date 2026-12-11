@@ -5,6 +5,7 @@ namespace Tests\Phonetic;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Report\ValidationResult;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * La decisión nunca rechaza en automático sólo por inferencia fonética —
@@ -12,13 +13,11 @@ use PHPUnit\Framework\TestCase;
  */
 class PhoneticFusionSeverityCapTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private DefamatoryContentReviewer $reviewer;
 
     protected function setUp(): void
     {
-        $this->reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
     }
 
     public function testPhoneticOnlyHighSeverityCapsAtReviewNotReject(): void

@@ -13,6 +13,9 @@ use PhoneDirectory\Privacy;
  */
 abstract class EntityPDODatabase extends AbstractPDODatabase
 {
+    /** Longest evidence text for a mark (a death, a publishable business): where it is, not a copy of it. */
+    protected const MAX_EVIDENCE_LENGTH = 1000;
+
     protected readonly Privacy $privacy;
 
     /**
@@ -28,6 +31,74 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
     public function getPrivacy(): Privacy
     {
         return $this->privacy;
+    }
+
+    /** @return list<TEntity> */
+    abstract public function getAll(?int $limit = null, int $offset = 0): array;
+
+    /**
+     * How many entries this reader can see: everything stored for the owner, only what may be shown for a
+     * visitor (counting the hidden ones too would tell a visitor how many recent entries there are).
+     */
+    public function count(): int
+    {
+        return $this->privacy->hidesLiving() ? count($this->getAll()) : $this->countAll();
+    }
+
+    public function clear(): bool
+    {
+        return $this->clearTable();
+    }
+
+    /** @throws \LogicException If this database was opened for visitors */
+    protected function requireOwner(string $action): void
+    {
+        if ($this->privacy->hidesLiving()) {
+            throw new \LogicException("A database opened for visitors cannot {$action}: open it with Privacy::forOwner()");
+        }
+    }
+
+    /**
+     * The evidence of a mark, trimmed.
+     *
+     * @throws \InvalidArgumentException If it is empty (with $whenEmpty as the message) or too long
+     */
+    protected function checkedEvidence(string $evidence, string $whenEmpty): string
+    {
+        $evidence = trim($evidence);
+        if ($evidence === '') {
+            throw new \InvalidArgumentException($whenEmpty);
+        }
+        if (mb_strlen($evidence) > self::MAX_EVIDENCE_LENGTH) {
+            throw new \InvalidArgumentException('The evidence is longer than ' . self::MAX_EVIDENCE_LENGTH . ' characters: say where it is, do not copy it');
+        }
+
+        return $evidence;
+    }
+
+    /**
+     * Sets columns of one row, and updated_at. $set maps column => parameter value (null writes NULL).
+     *
+     * @param array<string, string|int|null> $set
+     * @return bool false when there is no such row
+     */
+    protected function updateColumns(int $id, array $set): bool
+    {
+        if ($this->findOneById($id) === null) {
+            return false;
+        }
+
+        $assignments = [];
+        $params = [':id' => $id];
+        foreach ($set as $column => $value) {
+            $assignments[] = "{$column} = :{$column}";
+            $params[":{$column}"] = $value;
+        }
+
+        $stmt = $this->pdo->prepare('UPDATE ' . $this->getTableName() . ' SET ' . implode(', ', $assignments) . ', updated_at = CURRENT_TIMESTAMP WHERE id = :id');
+        $stmt->execute($params);
+
+        return true;
     }
 
     abstract protected function getTableName(): string;

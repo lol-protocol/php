@@ -12,13 +12,13 @@ import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from rutas import CATALOGO, cargar_yaml
+from rutas import taxonomia
 
 BUILD = Path(__file__).with_name("build.py")
 
 
 def movimientos():
-    config = cargar_yaml(CATALOGO / "taxonomia.yaml")
+    config = taxonomia()
     return [m["id"] for m in config["movimientos"]]
 
 

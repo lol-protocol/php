@@ -28,3 +28,16 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - Ubuntu 26.04 y PHP 8.5 (no están disponibles aquí).
 - Copiar desde un Windows real con `core.autocrlf` (C5 no se reprodujo).
 - `desplegar-vps.sh --aplicar` contra un VPS real: faltan host, usuario y ruta. Tampoco pude verificar aquí los paquetes de apt de `composer` y `rsync`.
+
+## 🧱 Revisión y modularización (ronda 2)
+- ✅ R1 · `bin/phonedir` (531 líneas) pasa a un despachador de 15 líneas; los comandos viven en `src/PhoneDirectory/Cli/` (11 clases de 8 a 107 líneas). Una sola `Options` arma la conexión, la privacidad y los números (antes se repetían tres veces el DSN/usuario/clave y dos el parseo del id). La salida es idéntica byte a byte (ayuda y comando desconocido comparados con el script anterior).
+- 🐞 R2 · `phonedir link` sobre una base sin tabla mostraba `SQLSTATE… no such table`: `PhoneDirectoryManagerV2::getNaturalDatabase()` y `getJuridicalDatabase()` devolvían la base sin conectar ni crear la tabla. Ahora la devuelven lista, como el resto de los métodos; `link` sobre una base vacía dice «0 enlace(s) propuesto(s)».
+- 🐞 R3 · `--min-score=abc` se tomaba por 0 y enlazaba todo; ahora exige un número entre 0 y 1.
+- 🐞 R4 · `--desde=abc`, `--limite=abc` y `--year-from`/`--year-to=abc` se tomaban por 0 sin avisar; ahora fallan con «tiene que ser un número entero».
+- 🐞 R5 · `--dsn` (o `--user`, `--password`) sin valor tapaba lo que decía el entorno; ahora cuenta como ausente y se usa `PHONEDIR_*`.
+- ♻️ R6 · `PhoneDirectoryManagerV2`: los dos `ensure…Ready()` y sus 20 llamadas pasan a dos accesores (`natural()` y `juridical()`) que devuelven la base lista; 398 → 362 líneas.
+- 🧪 R7 · 10 pruebas nuevas (`CliTest` y `CliEntornoTest`); fallan con el script anterior. phpunit 584 OK, PHPStan sin errores, evaluación 95 de 95, Python y Java OK.
+
+## 🧱 Revisión y modularización (ronda 3: capa de base de datos)
+- ♻️ B1 · Lo que repetían `PhoneDirectoryPDODatabase` y `JuridicalEntityPDODatabase` sube a `EntityPDODatabase`: `count()`, `clear()`, `requireOwner()`, `checkedEvidence()` (vacía o de más de 1000 caracteres) y `updateColumns()` (el UPDATE de las marcas). `markPublishable`/`clearPublishable` pasan de 25 a 6 líneas.
+- ♻️ B2 · `PhoneDirectoryPDODatabase` (516 → 269 líneas) reparte tres piezas en traits de `Database/`: `DeathMarks` (marcar/quitar fallecimiento), `VisibleEntries` (lo que ve cada lector, parientes vivos) y `EntryRows` (fila ↔ entrada y parámetros SQL). Sin cambios de comportamiento: las mismas 584 pruebas pasan sin tocarlas.

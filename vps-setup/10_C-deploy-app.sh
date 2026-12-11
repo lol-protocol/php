@@ -7,7 +7,7 @@
 #   --key     llave privada de SOLO LECTURA ("deploy key") para un repo privado: se COPIA a una carpeta solo de la app
 #             ($DEPLOY_KEYS_DIR/<app>, modo 600) y el archivo original no se toca ni se borra. Nunca se imprime.
 #   --dry-run muestra que se haria sin tocar nada
-# Despues instala dependencias (pip -r requirements.txt o composer install) y reinicia el servicio (Python).
+# Despues instala dependencias (pip -r requirements.txt o composer install, en la carpeta del proyecto si el docroot esta en una subcarpeta) y reinicia el servicio (Python).
 # No usa tokens en la URL (quedarian en .git/config): para un repo privado, usa una deploy key por ssh.
 # Rutas reemplazables para pruebas: WWW_DIR, NGINX_DIR, SYSTEMD_DIR, PHP_POOL_DIR, DEPLOY_KEYS_DIR, REMOVED_DIR.
 set -e
@@ -47,7 +47,7 @@ TYPE=""
 for v in "$NGINX_DIR"/sites-available/*; do
     [ -f "$v" ] || continue
     case "$(sed -n '1p' "$v")" in
-        "# vps-setup: 06_A-php $APP") TYPE=php; break ;;
+        "# vps-setup: 06_A-php $APP") TYPE=php; VHOST_APP=$v; break ;;
         "# vps-setup: 06_B-python $APP") TYPE=python; break ;;
     esac
 done
@@ -170,10 +170,23 @@ case "$TYPE" in
             sudo -u "$APP_USER" env -C "$APP_PATH" "HOME=$APP_PATH" "$APP_PATH/venv/bin/pip" install --no-cache-dir -r requirements.txt || deps_failed
         fi ;;
     php)
-        if [ -f "$APP_PATH/composer.json" ]; then
+        # El composer.json puede estar en la raiz de la app o en la subcarpeta del proyecto (repo con varios proyectos,
+        # servido con --docroot <carpeta>/public): se busca subiendo desde la raiz web del vhost hasta la carpeta de la app.
+        COMPOSER_DIR=""
+        web_root=$(grep -m1 '^[[:space:]]*root ' "$VHOST_APP" 2> /dev/null || true)
+        web_root=${web_root##*root }; web_root=${web_root%;}
+        d=$web_root
+        while :; do
+            case "$d" in "$APP_PATH"|"$APP_PATH"/?*) ;; *) break ;; esac
+            if [ -f "$d/composer.json" ]; then COMPOSER_DIR=$d; break; fi
+            [ "$d" = "$APP_PATH" ] && break
+            d=$(dirname "$d")
+        done
+        [ -n "$COMPOSER_DIR" ] || { [ -f "$APP_PATH/composer.json" ] && COMPOSER_DIR=$APP_PATH; }
+        if [ -n "$COMPOSER_DIR" ]; then
             if command -v composer > /dev/null 2>&1; then
-                echo "composer install..."
-                sudo -u "$APP_USER" env -C "$APP_PATH" "HOME=$APP_PATH" COMPOSER_NO_INTERACTION=1 composer install --no-dev --optimize-autoloader || deps_failed
+                echo "composer install en $COMPOSER_DIR..."
+                sudo -u "$APP_USER" env -C "$COMPOSER_DIR" "HOME=$APP_PATH" COMPOSER_NO_INTERACTION=1 composer install --no-dev --optimize-autoloader || deps_failed
             else
                 echo "AVISO: el repo trae composer.json pero composer no esta instalado: instala las dependencias a mano." >&2
             fi

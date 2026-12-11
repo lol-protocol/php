@@ -164,7 +164,7 @@ Todo lo que hagas ahí se refleja en los mismos archivos que tocan estos scripts
 | 06_E | `06_E-setup-marcalibros-app.sh <dominio> [--png] [--repo DIR]` | *(Opcional)* Instala la app Marcalibros (`marcalibros-plataforma-pos-brand-identity/app`) copiando el código del monorepo a `/var/www/marcalibros/` (de root, con dos renombres seguidos, sin copiar sobre el sitio en uso), sus datos en `/var/lib/marcalibros` (del usuario `app-marcalibros`, 750), su pool de PHP-FPM propio, un vhost que manda todo a `public/index.php` y la limpieza diaria en `/etc/cron.d/marcalibros` (corre como `app-marcalibros`). Re-correrlo actualiza el código y conserva datos y PNG; si los datos son de una instalación anterior (de `www-data`), se detiene antes de tocar nada y te dice el `chown -R`. `--png` genera los PNG del catálogo (necesita Pillow y numpy). `MAX_UPLOAD` es 6M; `MARCALIBROS_RETENTION_DAYS` fija los días de conservación (por defecto 0: no se borran nunca). Solo admite un dominio |
 | 10_A | `10_A-add-domain.sh` | Agrega un dominio nuevo (landing/php/python/tomcat/marcalibros, `--ssl` y `--port` opcionales) encadenando los scripts anteriores |
 | 10_B | `10_B-remove-domain.sh` | Quita un dominio **archivando** (no borrando) su vhost, sitio y logs |
-| 10_C | `10_C-deploy-app.sh <app> [--repo URL] [--branch RAMA] [--key ARCHIVO]` | Despliega el código de una app PHP o Python **desde git, como el usuario de la app**: la primera vez, con `--repo`; después basta `./10_C-deploy-app.sh <app>` (como un `git pull`). Repo privado: una *deploy key* de solo lectura con `--key` (se copia a una carpeta solo de la app, modo 600; el archivo original no se toca ni se imprime); no admite tokens en la URL. Aparta (no borra) la página de ejemplo, se niega si el repo trae un `.env` o si hay cambios locales sin guardar, instala `requirements.txt` o corre `composer install`, y en Python reinicia el servicio y comprueba que queda activo |
+| 10_C | `10_C-deploy-app.sh <app> [--repo URL] [--branch RAMA] [--key ARCHIVO]` | Despliega el código de una app PHP o Python **desde git, como el usuario de la app**: la primera vez, con `--repo`; después basta `./10_C-deploy-app.sh <app>` (como un `git pull`). Repo privado: una *deploy key* de solo lectura con `--key` (se copia a una carpeta solo de la app, modo 600; el archivo original no se toca ni se imprime); no admite tokens en la URL. Aparta (no borra) la página de ejemplo, se niega si el repo trae un `.env` o si hay cambios locales sin guardar, instala `requirements.txt` o corre `composer install` (en la raíz de la app o, si el docroot está en una subcarpeta como `<proyecto>/public`, en `<proyecto>/`, que es donde se busca el `composer.json`), y en Python reinicia el servicio y comprueba que queda activo |
 | — | `remote-run.sh` | Desde TU equipo: sube `vps-setup/` por SSH (solo llave) y ejecuta un script en el VPS. Config en `vps.env` (ver `vps.env.example`) |
 | — | `install-all.sh` | Ejecuta 01 → 02_A..F (+02_J con `--with-webmin`) → 03 → 04 (salvo `--skip-ssl`) → 05 → 07_A → 07_B → 07_D → 07_E en orden y termina corriendo 08. Admite `--dry-run`, `--resume`, `--yes`, `--with-webmin` y `--skip-ssl`. Guarda un log de cada corrida en `~/.local/state/vps-setup/install-all-<fecha>.log` y no deja correr dos a la vez (candado con `flock`) |
 
@@ -270,8 +270,14 @@ Límites conocidos (decisiones de diseño, no bugs):
   propia. Lo que sigue compartido: Nginx (`www-data`) y el servidor PostgreSQL (un rol por app).
 - `remote-run.sh` usa `StrictHostKeyChecking=accept-new`: confía en la huella del VPS en la primera conexión. Verifícala
   con la consola del proveedor si te preocupa un MITM en esa primera vez.
-- Webmin (02_J) escucha solo en localhost; el instalador `setup-repos.sh` y el propio paquete se descargan de `raw.githubusercontent.com/.../master` sin verificar
-  firma ni checksum (es el método oficial de Webmin); las librerías de `02_I`/`06_B` se instalan con `pip` sin fijar versiones.
+- Webmin (02_J) escucha solo en localhost. Para agregar su repositorio se ejecuta como root `setup-repos.sh`, que descarga
+  de `raw.githubusercontent.com/.../master` **otro** script (`webmin-setup-repo.sh`) y lo ejecuta, sin checksum: es el método
+  oficial de Webmin. No lo fijo a un commit porque no serviría (el envoltorio vuelve a bajar `master`) y el paquete `webmin`
+  que se instala después corre como root desde el repositorio del propio proyecto: instalar Webmin es confiar en Webmin
+  (el paquete sí lo verifica `apt` con la firma del repositorio). Las librerías de `02_I`/`06_B` se instalan con `pip` sin fijar versiones.
+- Las apps ven los procesos de las demás (`/proc` sin `hidepid`): por eso ningún script pasa secretos por la línea de comandos
+  (contraseñas de bases por stdin, la URL del webhook del monitor por stdin de curl). Un `hidepid=2` en `/proc` lo cerraría del todo,
+  pero no está probado en Ubuntu 24.04 y puede afectar a systemd, así que no se activa por defecto.
 - Los certificados y la zona DNS no se eliminan al quitar un dominio con `10_B` (se indican los comandos).
 
 ## 🛡️ Validación de entradas

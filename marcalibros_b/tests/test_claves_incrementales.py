@@ -5,7 +5,7 @@ from construccion.claves import clave_pieza
 from construccion.navegador import chromium
 from construccion.seleccion import _huellas_del_movimiento, _movimiento_de
 
-from apoyo_incremental import catalogo
+from apoyo_incremental import catalogo  # noqa: F401  (fixture de pytest)
 
 
 pytestmark = [pytest.mark.lento, pytest.mark.skipif(chromium() is None, reason="hace falta Chromium")]

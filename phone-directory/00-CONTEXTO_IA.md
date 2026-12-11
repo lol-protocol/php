@@ -15,9 +15,11 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 `PhonePattern` (teléfonos, con correcciones de OCR) y `GivenNames`.
 - Modelo: `Entity/PhoneDirectoryEntry` (persona), `JuridicalEntity` (empresa), `PersonName`, `GeoLocation`.
 - Base de datos: `Database/AbstractPDODatabase`, `EntityPDODatabase`, `PhoneDirectoryPDODatabase`,
-`JuridicalEntityPDODatabase`, `SqlDialect`. Búsquedas con `limit` y `offset`.
+`JuridicalEntityPDODatabase`, `SqlDialect`; los traits `DeathMarks`, `VisibleEntries` y `EntryRows` reparten `PhoneDirectoryPDODatabase`. Búsquedas con `limit` y `offset`.
 - Orquesta: `Manager/PhoneDirectoryManagerV2` (`processFile`, por lotes de 5000). Enlaza registros: `RecordLinker`.
-- Privacidad: `Privacy` (vista de visitante por omisión; `Privacy::forOwner()` ve todo). CLI: `bin/phonedir`.
+- Privacidad: `Privacy` (vista de visitante por omisión; `Privacy::forOwner()` ve todo).
+- CLI: `bin/phonedir` solo despacha; los comandos están en `Cli/` (`Application`, `Options`, `Databases`, `Formatter`, `Help`, `EntryId` y un
+`*Command` por comando). Los errores del usuario se lanzan como `CliError`.
 
 ## Decisiones que no se cambian sin preguntar
 - Un visitante solo ve guías con más de 92 años (en 2026, hasta 1933): se supone un suscriptor adulto de 18 años y

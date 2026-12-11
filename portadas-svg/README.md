@@ -129,7 +129,7 @@ La regresión visual dibuja con resvg las piezas a trazos de `ejemplos/salida-tr
 ```
 bin/generar.php          línea de comandos
 src/Adornos/             un adorno por tradición, el Generico, los 27 Motivo de las categorías y los Trazos que comparten
-src/                     Libro (con Formato y Textos), Lista (CSV), Catalogo, Ficha, Frases, Isbn, Mayusculas, Indice, Nombres, Numeros, TextoATrazos, Medidas, Texto, Medida (con FactorFijo y MedidaFuente), Anchos, Fuentes, Color, Degradado, Svg, Generador, Cli, Archivos y las plantillas
+src/                     Libro (con Formato, Textos, Campos y RutaDeImagen), Lista (CSV), Opciones y Cli, Generador (con Avisos, Huella y ResumenDeMedidas), ComprobarEjemplos, Catalogo, Ficha, Frases, Isbn, Mayusculas, Indice, Nombres, Numeros, TextoATrazos, Medidas, Texto, Medida (con FactorFijo y MedidaFuente), Anchos, Fuentes, Color, Degradado, Svg, Generador, Cli, Archivos y las plantillas
 fuentes/                 las fuentes en trozos woff2 que se incrustan en los SVG, con sus licencias
 fuentes/trazos/          el contorno de cada letra de esos trozos (comprimido), para --trazos
 fuentes/extra/           los contornos de otras letras, de una fuente tuya (ver [Fuentes](docs/fuentes.md))

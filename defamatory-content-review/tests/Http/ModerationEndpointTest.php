@@ -5,6 +5,7 @@ namespace Tests\Http;
 use DefamatoryContentReview\Http\ModerationEndpoint;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 class ModerationEndpointTest extends TestCase
 {
@@ -12,7 +13,7 @@ class ModerationEndpointTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->endpoint = new ModerationEndpoint(dirname(__DIR__, 2) . '/config');
+        $this->endpoint = new ModerationEndpoint(Paths::config());
     }
 
     public function testRejectsAThreatWithItsMatchesAndTheCensoredLine(): void

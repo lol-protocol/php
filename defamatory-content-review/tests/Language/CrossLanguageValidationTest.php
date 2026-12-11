@@ -5,17 +5,16 @@ namespace Tests\Language;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Language\LanguageRegistry;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 class CrossLanguageValidationTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private DefamatoryContentReviewer $reviewer;
     private LanguageRegistry $registry;
 
     protected function setUp(): void
     {
-        $this->reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
         $this->registry = $this->reviewer->languages()->registry();
     }
 
@@ -89,7 +88,7 @@ class CrossLanguageValidationTest extends TestCase
 
     public function testSwitchingLanguageChangesTheDictionary(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'eng');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'eng');
 
         $this->assertTrue($reviewer->validateName('cerda')->isValid(), 'No es palabra inglesa.');
         $this->assertFalse($reviewer->validateName('bastard')->isValid());

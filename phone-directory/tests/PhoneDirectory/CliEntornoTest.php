@@ -77,6 +77,16 @@ class CliEntornoTest extends TestCase
 		$this->assertFileDoesNotExist($delEntorno);
 	}
 
+	public function testUnaOpcionDeConexionSinValorSeTomaPorAusenteYUsaElEntorno(): void
+	{
+		$delEntorno = $this->_rutaLibre('.sqlite');
+
+		[$codigo, $salida] = $this->_ejecutar(['stats', '--dsn'], ['PHONEDIR_DSN' => 'sqlite:' . $delEntorno]);
+
+		$this->assertSame(0, $codigo, $salida);
+		$this->assertFileExists($delEntorno, '«--dsn» sin valor no tapa lo que dice el entorno');
+	}
+
 	public function testSinEntornoNiOpcionUsaElArchivoPorOmisionEnLaCarpetaActual(): void
 	{
 		$carpeta = $this->_rutaLibre('_cwd');

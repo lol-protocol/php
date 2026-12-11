@@ -7,6 +7,7 @@ use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Normalization\EvasionCleaner;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Rellenos que no se ven y no son de formato (Hangul filler, braille en blanco): «pu​ta» con U+3164 en medio se
@@ -14,8 +15,6 @@ use PHPUnit\Framework\TestCase;
  */
 class FillerEvasionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<string,array{string}> */
     public static function fillers(): array
     {
@@ -37,14 +36,14 @@ class FillerEvasionTest extends TestCase
     #[DataProvider('fillers')]
     public function testTheChatRejectsTheInsultWithAFillerInside(string $filler): void
     {
-        $chat = ChatLineReviewer::create(self::CONFIG_DIR, 'spa');
+        $chat = ChatLineReviewer::create(Paths::config(), 'spa');
         $this->assertSame('reject', $chat->review("eres una pu{$filler}ta")->getDecision());
     }
 
     #[DataProvider('fillers')]
     public function testANameWithAFillerInsideIsNotApproved(string $filler): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
         $this->assertNotSame('approve', $reviewer->decide($reviewer->validateName("Pu{$filler}ta")));
     }
 

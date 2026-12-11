@@ -2,7 +2,7 @@
 import pytest
 from construccion.navegador import chromium
 
-from apoyo_incremental import MOV, _ejecutar, catalogo
+from apoyo_incremental import MOV, _ejecutar, catalogo  # noqa: F401  (fixture de pytest)
 
 
 pytestmark = [pytest.mark.lento, pytest.mark.skipif(chromium() is None, reason="hace falta Chromium")]

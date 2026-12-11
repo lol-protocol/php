@@ -5,6 +5,7 @@ namespace Tests\Review;
 use DefamatoryContentReview\Review\{FormEditor, ReviewApplier, ReviewSheet};
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** La respuesta del revisor sobre una forma generada («cerdos», «cerdas») va al `by` de su entrada. */
 class FormReviewTest extends TestCase
@@ -51,7 +52,7 @@ class FormReviewTest extends TestCase
     {
         $config = sys_get_temp_dir() . '/forms-' . bin2hex(random_bytes(4));
         mkdir("{$config}/languages", 0777, true);
-        copy(__DIR__ . '/../../config/languages/spa.php', "{$config}/languages/spa.php");
+        copy(Paths::config('languages/spa.php'), "{$config}/languages/spa.php");
         $sheet = new ReviewSheet([self::HEADER,
             ['forma', 'cerdos', 'diccionario', 'animal', 'animal', 'medium', 'forma:m.pl de:cerdo', '', 'review', 'no', ''],
             ['forma', 'putas', 'diccionario', 'genero', 'genero', 'high', 'forma:pl de:puta', '', 'reject', 'media', ''],

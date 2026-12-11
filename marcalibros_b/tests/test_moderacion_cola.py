@@ -5,7 +5,7 @@ import modelo
 import moderacion as mod
 import pytest
 
-from apoyo_moderacion import PIEZAS, _diseno, _jpeg, almacen
+from apoyo_moderacion import PIEZAS, _diseno, _jpeg, almacen  # noqa: F401  (fixture de pytest)
 
 
 def test_cola_de_revision_humana(almacen):
