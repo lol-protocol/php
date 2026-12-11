@@ -3,8 +3,8 @@
 // hay mucha variación y por eso el generador siempre elige al azar dentro de un rango. «Etnia» aquí es cultura de
 // origen y no una categoría biológica.
 //
-// pieles/peinados: listas de ids (colores.js, cabeza.js). cabellos: [id, peso]. altura: [mujer, hombre] en cm de adultos.
-// regiones: de dónde salen los atuendos (atuendos.js). prefijos: para separar pueblos que comparten región por el id del atuendo.
+// pieles/peinados: listas de ids (colores/tintes.js, figura/cabeza/cabeza.js). cabellos: [id, peso]. altura: [mujer, hombre] en cm de adultos.
+// regiones: de dónde salen los atuendos (atuendos/base.js). prefijos: para separar pueblos que comparten región por el id del atuendo.
 // barba: probabilidad de que un adulto lleve barba o bigote. corpulencia: [nombre, peso].
 
 import { E, OSC, CLARO, MED, MESTIZO } from '../constructores.js';

@@ -1,4 +1,4 @@
-// Etnias y culturas de la ampliación. Misma forma y misma advertencia que etnias.js: promedios aproximados de
+// Etnias y culturas de la ampliación. Misma forma y misma advertencia que etnias/index.js: promedios aproximados de
 // poblaciones, no reglas sobre una persona. `conf: 'baja'` marca los pueblos de los que el catálogo solo tiene una
 // imagen genérica o de los que las cifras de estatura son más inciertas.
 

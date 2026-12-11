@@ -1,5 +1,5 @@
 // Atuendos que usan los tipos de ropa nuevos (tirantes, halter, sirena, trapecio, capuchas, pieles, pantalones y faldas
-// variados, monos…). Misma forma que atuendos.js. Los colores de cada prenda vienen de su perfil (colores-prendas.js).
+// variados, monos…). Misma forma que atuendos/base.js. Los colores de cada prenda vienen de su perfil (colores/perfiles.js).
 
 import { CLAROS, MEST, CIUDAD, TRAB, VEST, GALA, F, M } from '../constructores.js';
 

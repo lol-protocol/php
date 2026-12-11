@@ -1,4 +1,4 @@
-// Atuendos de la ampliación. Misma forma que atuendos.js. El campo `conf` marca cuán específica y respaldada es la
+// Atuendos de la ampliación. Misma forma que atuendos/base.js. El campo `conf` marca cuán específica y respaldada es la
 // representación: 'media' es una aproximación razonable de un traje conocido; 'baja' es genérica o muy simplificada y
 // conviene revisarla con fuentes del propio pueblo antes de publicarla.
 

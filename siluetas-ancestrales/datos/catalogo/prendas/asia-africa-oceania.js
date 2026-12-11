@@ -1,4 +1,4 @@
-// Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas.js.
+// Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas/base.js.
 
 import { P } from '../constructores.js';
 

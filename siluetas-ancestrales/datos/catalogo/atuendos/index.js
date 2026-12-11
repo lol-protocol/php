@@ -1,6 +1,6 @@
-// Atuendos completos: una combinación de prendas del catálogo (prendas.js) típica de una región, una época,
+// Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,
 // un sexo y una clase social. Las épocas son años (negativos = antes de nuestra era) y aproximadas: los trajes
-// duraron más que sus reglas. La paleta nombra tintes de colores.js; el generador elige uno por letra.
+// duraron más que sus reglas. La paleta nombra tintes de colores/tintes.js; el generador elige uno por letra.
 
 import { ATUENDOS_BASE } from './base.js';
 import { ATUENDOS_AMPLIADOS } from './ampliacion.js';

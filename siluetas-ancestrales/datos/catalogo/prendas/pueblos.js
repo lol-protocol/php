@@ -1,5 +1,5 @@
-// Prendas de los pueblos agregados por cobertura de país (ver etnias-pueblos.js). Misma forma que prendas.js; su color
-// sale del perfil de colores-prendas.js.
+// Prendas de los pueblos agregados por cobertura de país (ver etnias/pueblos.js). Misma forma que prendas/base.js; su color
+// sale del perfil de colores/perfiles.js.
 
 import { P } from '../constructores.js';
 

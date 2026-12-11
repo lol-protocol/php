@@ -1,4 +1,4 @@
-// Fuente única de los tipos de ropa que entienden las plantillas (src/prendas.js): qué parámetros acepta cada una y
+// Fuente única de los tipos de ropa que entienden las plantillas (src/ropa/plantillas/index.js): qué parámetros acepta cada una y
 // qué valores puede tomar cada parámetro enumerado. Sirve para validar las prendas (un `manga: 'larg0'` ya no se
 // dibuja en silencio con la manga por defecto) y para que el generador de ropa nueva use todas las variantes.
 // Si agregas una variante a una plantilla, agrégala aquí; una prueba comprueba que todo el catálogo la cumple.

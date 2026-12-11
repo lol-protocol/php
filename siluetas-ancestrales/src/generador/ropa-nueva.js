@@ -6,7 +6,7 @@ import { validarOpciones } from './validacion.js';
 import { TIPOS } from '../ropa/tipos.js';
 import { generarPaleta } from './paleta.js';
 
-// Las variantes salen de tipos-de-ropa.js, la fuente única que también valida las prendas.
+// Las variantes salen de ropa/tipos.js, la fuente única que también valida las prendas.
 // 'trapelacucha' es un adorno de un pueblo concreto (mapuche): no se mezcla al azar con otros estilos.
 const sinEspecificos = (lista) => lista.filter((x) => x !== 'trapelacucha');
 

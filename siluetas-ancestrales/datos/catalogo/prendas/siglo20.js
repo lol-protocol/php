@@ -1,6 +1,6 @@
 // Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,
-// Norteamérica y Europa de esa época. Misma forma que prendas.js. Sus colores (el denim solo en azules y grises,
-// la camisa blanca casi siempre blanca…) están en colores-prendas.js.
+// Norteamérica y Europa de esa época. Misma forma que prendas/base.js. Sus colores (el denim solo en azules y grises,
+// la camisa blanca casi siempre blanca…) están en colores/perfiles.js.
 
 import { P } from '../constructores.js';
 

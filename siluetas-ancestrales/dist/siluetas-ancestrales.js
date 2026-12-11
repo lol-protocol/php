@@ -267,7 +267,7 @@ const A = (id, nombre, region, epoca, sexo, clase, prendas, paleta, extra = {}) 
   confianza: extra.conf ?? 'media',
 });
 
-/** Etnia o cultura (ver etnias.js para el significado de cada campo). */
+/** Etnia o cultura (ver etnias/index.js para el significado de cada campo). */
 const E = (id, nombre, d) => ({
   id, nombre, grupo: d.grupo, regiones: L(d.regiones), prefijos: d.prefijos ? L(d.prefijos) : null,
   pieles: L(d.pieles), cabellos: d.cabellos, peinados: L(d.peinados ?? ''), barba: d.barba ?? 0.3,
@@ -545,7 +545,7 @@ return __e;
 __m['datos/catalogo/prendas/ampliacion'] = (() => {
 const __e = {};
 // Prendas de la ampliación: Asia central y el Himalaya, Europa regional, el mundo antiguo, África, la India y el
-// sudeste asiático, las Américas indígenas y mestizas, y Oceanía. Misma forma que prendas.js.
+// sudeste asiático, las Américas indígenas y mestizas, y Oceanía. Misma forma que prendas/base.js.
 
 const { P } = __m['datos/catalogo/constructores'];
 
@@ -671,8 +671,8 @@ return __e;
 __m['datos/catalogo/prendas/siglo20'] = (() => {
 const __e = {};
 // Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,
-// Norteamérica y Europa de esa época. Misma forma que prendas.js. Sus colores (el denim solo en azules y grises,
-// la camisa blanca casi siempre blanca…) están en colores-prendas.js.
+// Norteamérica y Europa de esa época. Misma forma que prendas/base.js. Sus colores (el denim solo en azules y grises,
+// la camisa blanca casi siempre blanca…) están en colores/perfiles.js.
 
 const { P } = __m['datos/catalogo/constructores'];
 
@@ -765,7 +765,7 @@ return __e;
 
 __m['datos/catalogo/prendas/asia-africa-oceania'] = (() => {
 const __e = {};
-// Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas.js.
+// Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas/base.js.
 
 const { P } = __m['datos/catalogo/constructores'];
 
@@ -809,7 +809,7 @@ const __e = {};
 // Prendas con los tipos de ropa nuevos: escotes de tirantes, halter, asimétrico y corazón; mangas farol, pagoda, cap y
 // ajustada; vestidos y faldas de sirena, trapecio y globo; capuchas, bolsillos, cuellos de camisa, ribetes de piel y
 // cordones; pantalones pitillo, palazzo, cargo y jodhpur; monos; cuellos, calzado y accesorios nuevos.
-// Misma forma que prendas.js; sus colores están en colores-prendas.js.
+// Misma forma que prendas/base.js; sus colores están en colores/perfiles.js.
 
 const { P } = __m['datos/catalogo/constructores'];
 
@@ -900,8 +900,8 @@ return __e;
 
 __m['datos/catalogo/prendas/pueblos'] = (() => {
 const __e = {};
-// Prendas de los pueblos agregados por cobertura de país (ver etnias-pueblos.js). Misma forma que prendas.js; su color
-// sale del perfil de colores-prendas.js.
+// Prendas de los pueblos agregados por cobertura de país (ver etnias/pueblos.js). Misma forma que prendas/base.js; su color
+// sale del perfil de colores/perfiles.js.
 
 const { P } = __m['datos/catalogo/constructores'];
 
@@ -1102,7 +1102,7 @@ return __e;
 
 __m['datos/catalogo/atuendos/ampliacion'] = (() => {
 const __e = {};
-// Atuendos de la ampliación. Misma forma que atuendos.js. El campo `conf` marca cuán específica y respaldada es la
+// Atuendos de la ampliación. Misma forma que atuendos/base.js. El campo `conf` marca cuán específica y respaldada es la
 // representación: 'media' es una aproximación razonable de un traje conocido; 'baja' es genérica o muy simplificada y
 // conviene revisarla con fuentes del propio pueblo antes de publicarla.
 
@@ -1281,7 +1281,7 @@ return __e;
 __m['datos/catalogo/atuendos/siglo20'] = (() => {
 const __e = {};
 // Atuendos de 1850 a 1980 (la ropa de abuelos y bisabuelos) y variantes históricas de oficios. Misma forma que
-// atuendos.js. Los colores de casi todas las prendas modernas vienen de su propio perfil (colores-prendas.js); la
+// atuendos/base.js. Los colores de casi todas las prendas modernas vienen de su propio perfil (colores/perfiles.js); la
 // paleta de cada atuendo pesa sobre ellos (los tintes que ya usa salen 2,5 veces más) y manda en las prendas sin perfil.
 
 const { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA } = __m['datos/catalogo/constructores'];
@@ -1420,7 +1420,7 @@ return __e;
 
 __m['datos/catalogo/atuendos/abrigo-gala-oficios'] = (() => {
 const __e = {};
-// Más atuendos: invierno y abrigo, gala, viaje, oficios y ceremonias, de la Antigüedad a 1985. Misma forma que atuendos.js.
+// Más atuendos: invierno y abrigo, gala, viaje, oficios y ceremonias, de la Antigüedad a 1985. Misma forma que atuendos/base.js.
 
 const { A, BL, CLAROS, MEST, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA, TIERRA } = __m['datos/catalogo/constructores'];
 
@@ -1492,7 +1492,7 @@ return __e;
 __m['datos/catalogo/atuendos/moda'] = (() => {
 const __e = {};
 // Atuendos que usan los tipos de ropa nuevos (tirantes, halter, sirena, trapecio, capuchas, pieles, pantalones y faldas
-// variados, monos…). Misma forma que atuendos.js. Los colores de cada prenda vienen de su perfil (colores-prendas.js).
+// variados, monos…). Misma forma que atuendos/base.js. Los colores de cada prenda vienen de su perfil (colores/perfiles.js).
 
 const { CLAROS, MEST, CIUDAD, TRAB, VEST, GALA, F, M } = __m['datos/catalogo/constructores'];
 
@@ -1723,9 +1723,9 @@ return __e;
 
 __m['datos/catalogo/atuendos/index'] = (() => {
 const __e = {};
-// Atuendos completos: una combinación de prendas del catálogo (prendas.js) típica de una región, una época,
+// Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,
 // un sexo y una clase social. Las épocas son años (negativos = antes de nuestra era) y aproximadas: los trajes
-// duraron más que sus reglas. La paleta nombra tintes de colores.js; el generador elige uno por letra.
+// duraron más que sus reglas. La paleta nombra tintes de colores/tintes.js; el generador elige uno por letra.
 
 const { ATUENDOS_BASE } = __m['datos/catalogo/atuendos/base'];
 const { ATUENDOS_AMPLIADOS } = __m['datos/catalogo/atuendos/ampliacion'];
@@ -1760,7 +1760,7 @@ return __e;
 
 __m['datos/catalogo/etnias/ampliacion'] = (() => {
 const __e = {};
-// Etnias y culturas de la ampliación. Misma forma y misma advertencia que etnias.js: promedios aproximados de
+// Etnias y culturas de la ampliación. Misma forma y misma advertencia que etnias/index.js: promedios aproximados de
 // poblaciones, no reglas sobre una persona. `conf: 'baja'` marca los pueblos de los que el catálogo solo tiene una
 // imagen genérica o de los que las cifras de estatura son más inciertas.
 
@@ -1918,8 +1918,8 @@ const __e = {};
 // hay mucha variación y por eso el generador siempre elige al azar dentro de un rango. «Etnia» aquí es cultura de
 // origen y no una categoría biológica.
 //
-// pieles/peinados: listas de ids (colores.js, cabeza.js). cabellos: [id, peso]. altura: [mujer, hombre] en cm de adultos.
-// regiones: de dónde salen los atuendos (atuendos.js). prefijos: para separar pueblos que comparten región por el id del atuendo.
+// pieles/peinados: listas de ids (colores/tintes.js, figura/cabeza/cabeza.js). cabellos: [id, peso]. altura: [mujer, hombre] en cm de adultos.
+// regiones: de dónde salen los atuendos (atuendos/base.js). prefijos: para separar pueblos que comparten región por el id del atuendo.
 // barba: probabilidad de que un adulto lleve barba o bigote. corpulencia: [nombre, peso].
 
 const { E, OSC, CLARO, MED, MESTIZO } = __m['datos/catalogo/constructores'];
@@ -4823,7 +4823,7 @@ return __e;
 
 __m['src/ropa/tipos'] = (() => {
 const __e = {};
-// Fuente única de los tipos de ropa que entienden las plantillas (src/prendas.js): qué parámetros acepta cada una y
+// Fuente única de los tipos de ropa que entienden las plantillas (src/ropa/plantillas/index.js): qué parámetros acepta cada una y
 // qué valores puede tomar cada parámetro enumerado. Sirve para validar las prendas (un `manga: 'larg0'` ya no se
 // dibuja en silencio con la manga por defecto) y para que el generador de ropa nueva use todas las variantes.
 // Si agregas una variante a una plantilla, agrégala aquí; una prueba comprueba que todo el catálogo la cumple.
@@ -5900,7 +5900,7 @@ const { validarOpciones } = __m['src/generador/validacion'];
 const { TIPOS } = __m['src/ropa/tipos'];
 const { generarPaleta } = __m['src/generador/paleta'];
 
-// Las variantes salen de tipos-de-ropa.js, la fuente única que también valida las prendas.
+// Las variantes salen de ropa/tipos.js, la fuente única que también valida las prendas.
 // 'trapelacucha' es un adorno de un pueblo concreto (mapuche): no se mezcla al azar con otros estilos.
 const sinEspecificos = (lista) => lista.filter((x) => x !== 'trapelacucha');
 
@@ -6017,7 +6017,7 @@ const { generarRopaNueva } = __m['src/generador/ropa-nueva'];
 
 
 /**
- * Opciones (todas opcionales; una opción mal escrita lanza un Error, ver validacion.js): semilla, sexo ('f'|'m'), edad (2 a 100),
+ * Opciones (todas opcionales; una opción mal escrita lanza un Error, ver generador/validacion.js): semilla, sexo ('f'|'m'), edad (2 a 100),
  * corpulencia (nombre o número), altura (cm), postura, atuendo (id), region, anio, clase ('baja'|'media'|'alta'), etnia (id, lista,
  * texto con comas o { id: peso }), piel, cabello, barba (true|false|id), peinado, tocado, calzado, paleta ({A,B,C,D} en hex),
  * variacion (0..1), colores ('atuendo'|'prenda'), vestir (ids de prenda o { ranura: id }), saludo ('derecha'|'izquierda'|'ambas'|'ninguno'),

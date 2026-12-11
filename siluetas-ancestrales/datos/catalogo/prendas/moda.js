@@ -1,7 +1,7 @@
 // Prendas con los tipos de ropa nuevos: escotes de tirantes, halter, asimétrico y corazón; mangas farol, pagoda, cap y
 // ajustada; vestidos y faldas de sirena, trapecio y globo; capuchas, bolsillos, cuellos de camisa, ribetes de piel y
 // cordones; pantalones pitillo, palazzo, cargo y jodhpur; monos; cuellos, calzado y accesorios nuevos.
-// Misma forma que prendas.js; sus colores están en colores-prendas.js.
+// Misma forma que prendas/base.js; sus colores están en colores/perfiles.js.
 
 import { P } from '../constructores.js';
 

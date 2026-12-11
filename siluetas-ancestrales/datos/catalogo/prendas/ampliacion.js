@@ -1,5 +1,5 @@
 // Prendas de la ampliación: Asia central y el Himalaya, Europa regional, el mundo antiguo, África, la India y el
-// sudeste asiático, las Américas indígenas y mestizas, y Oceanía. Misma forma que prendas.js.
+// sudeste asiático, las Américas indígenas y mestizas, y Oceanía. Misma forma que prendas/base.js.
 
 import { P } from '../constructores.js';
 

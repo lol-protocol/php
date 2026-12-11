@@ -29,7 +29,7 @@ export const A = (id, nombre, region, epoca, sexo, clase, prendas, paleta, extra
   confianza: extra.conf ?? 'media',
 });
 
-/** Etnia o cultura (ver etnias.js para el significado de cada campo). */
+/** Etnia o cultura (ver etnias/index.js para el significado de cada campo). */
 export const E = (id, nombre, d) => ({
   id, nombre, grupo: d.grupo, regiones: L(d.regiones), prefijos: d.prefijos ? L(d.prefijos) : null,
   pieles: L(d.pieles), cabellos: d.cabellos, peinados: L(d.peinados ?? ''), barba: d.barba ?? 0.3,
