@@ -135,4 +135,15 @@ return [
             verdadero(libroDeEjemplo(['imagen' => "$dir/bien.svg"])->imagen !== null, 'un SVG con referencias internas vale');
         });
     },
+
+    'Numeros lee decimales con punto o coma y rechaza todo lo demás' => function (): void {
+        igual(5.6, Numeros::decimal('5,6'));
+        igual(5.6, Numeros::decimal('5.6'));
+        igual(0.0, Numeros::decimal('0'));
+        igual(null, Numeros::decimal('-5')); // sin signo, salvo que se pida
+        igual(-45.5, Numeros::decimal('-45,5', true));
+        foreach (['', 'abc', '1.000,5', '1e3', ' 5', '5 ', '5,', ',5', '--5'] as $malo) {
+            igual(null, Numeros::decimal($malo, true));
+        }
+    },
 ];
