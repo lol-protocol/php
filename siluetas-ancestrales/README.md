@@ -93,7 +93,7 @@ Todo sale de `src/index.js` (y, empaquetado, de `window.SiluetasAncestrales` en 
 | Opción | Qué hace |
 |---|---|
 | `semilla` | número o texto; fija todo lo que no pidas |
-| `atuendo` | id de `src/datos/atuendos.js`; si falta se elige uno con `region`, `anio`, `sexo` y `clase` (si no hay coincidencia exacta se afloja un filtro a la vez) |
+| `atuendo` | id de `datos/catalogo/atuendos/index.js`; si falta se elige uno con `region`, `anio`, `sexo` y `clase` (si no hay coincidencia exacta se afloja un filtro a la vez) |
 | `etnia` | id, lista (`['mapuche','espanol']`), texto con comas o `{id: peso}`; `--listar etnias`. **Estima** todo lo que no des a mano: región y atuendo, piel, cabello, peinado, barba, complexión y estatura (ver abajo) |
 | `anio` | año (negativo = antes de nuestra era): filtra atuendos por época y tintes por disponibilidad, y ajusta un poco la estatura |
 | `pose` | `casual` (por defecto, distinta con cada semilla), `'firme'` (simétrica, como las primeras versiones), `'infantil'` (pies abiertos, sin cargar el peso, brazos separados), `'mayor'` (carga el peso en una pierna, brazos pegados, a veces una mano en el pecho), `'segun-edad'` (la infantil hasta los 12 años, la de mayor desde los 65 y la casual en medio) o un objeto parcial para fijar partes: `{ brazoLibre: 'abajo'\|'cintura'\|'bolsillo'\|'pecho', manos: 'juntas'\|'plegaria'\|'cruzados'\|'jarras' (los dos brazos al frente o en las caderas; solo sin saludo), saludoEstilo: 'alto'\|'medio'\|'bajo'\|'inclinado' (cómo levanta la mano el saludo), carga: -1\|0\|1 (la pierna que carga el peso, vista de frente), cabeza: grados, inclinacion: grados, abre: 0,85 a 1,5 (apertura de los pies), giro: grados de los pies, saludo: { codo, antebrazo, mano } }`; la pose casual sale en `persona.cuerpo.pose` |
@@ -166,19 +166,35 @@ Cada prenda es una plantilla con parámetros; estas son las variantes que se com
 
 ## Validación y errores
 
-Las opciones se comprueban antes de generar (`src/validacion.js`): un valor mal escrito o fuera de rango lanza un `Error` que dice qué valores hay, en vez de caer en silencio en uno por defecto. Cubre `sexo`, `edad` (2 a 100), `altura` (70 a 190 cm), `corpulencia`, `postura`, `saludo`, `pose`, `detalle`, `contorno`, `clase`, `anio`, `region`, `piel`, `cabello`, `peinado`, `barba`, `tocado`, `calzado`, `colores`, `variacion`, `estilo`, `esquema`, `paleta` y `vestir`. En `etnia`, un peso 0 excluye a ese pueblo; un peso negativo o no numérico, o todos en 0, es un error.
+Las opciones se comprueban antes de generar (`src/generador/validacion.js`): un valor mal escrito o fuera de rango lanza un `Error` que dice qué valores hay, en vez de caer en silencio en uno por defecto. Cubre `sexo`, `edad` (2 a 100), `altura` (70 a 190 cm), `corpulencia`, `postura`, `saludo`, `pose`, `detalle`, `contorno`, `clase`, `anio`, `region`, `piel`, `cabello`, `peinado`, `barba`, `tocado`, `calzado`, `colores`, `variacion`, `estilo`, `esquema`, `paleta` y `vestir`. En `etnia`, un peso 0 excluye a ese pueblo; un peso negativo o no numérico, o todos en 0, es un error.
 
-Al dibujar, `renderizar` también revisa cada prenda contra `src/tipos-de-ropa.js` (qué parámetros lee cada plantilla y qué valores admite cada uno): `manga: 'larg0'` falla con «¿quisiste decir «larga»?». Si agregas una variante a una plantilla, agrégala en ese archivo; el generador de ropa nueva usa las mismas listas. La CLI imprime `Error: …` y sale con código 2.
+Al dibujar, `renderizar` también revisa cada prenda contra `src/ropa/tipos.js` (qué parámetros lee cada plantilla y qué valores admite cada uno): `manga: 'larg0'` falla con «¿quisiste decir «larga»?». Si agregas una variante a una plantilla, agrégala en ese archivo; el generador de ropa nueva usa las mismas listas. La CLI imprime `Error: …` y sale con código 2.
 
 ## Cómo está hecho
 
 El inventario archivo por archivo (qué hace cada uno, lenguaje y versión, líneas, calidad y marcas) vive en [`manifiesto.tsv`](manifiesto.tsv); abajo quedan las ideas de diseño.
 
 - **El cuerpo se dibuja con curvas suaves** a partir de puntos de referencia (hombro, cintura, cadera, rodilla…), con proporciones por edad, sexo y complexión.
-- **Cada prenda se ancla a las medidas del cuerpo**, así que la misma túnica sirve para un niño y para un anciano corpulento. Las plantillas están en `src/prendas/`, una por archivo, con lo que comparten en `comun.js`.
-- **Los datos están aparte del código** (`src/datos/`): prendas, atuendos por región y época con su paleta de tintes, etnias y colores, repartidos en varios archivos por tema; los ayudantes `A`, `E` y `P` y las paletas compartidas están en `ayuda.js`.
-- **Las opciones y las prendas se validan** antes de dibujar (`src/validacion.js` y `src/tipos-de-ropa.js`) y lanzan un error claro si algo no vale.
+- **Cada prenda se ancla a las medidas del cuerpo**, así que la misma túnica sirve para un niño y para un anciano corpulento. Las plantillas están en `src/ropa/plantillas/`, una por archivo, con lo que comparten en `comun.js`.
+- **Los datos están aparte del código** (`datos/catalogo/`): prendas, atuendos por región y época con su paleta de tintes, etnias y colores, repartidos en varios archivos por tema; los ayudantes `A`, `E` y `P` y las paletas compartidas están en `constructores.js`.
+- **Las opciones y las prendas se validan** antes de dibujar (`src/generador/validacion.js` y `src/ropa/tipos.js`) y lanzan un error claro si algo no vale.
 - **El SVG reutiliza cada forma con `<use>`** y todos los `id` de una figura llevan un prefijo propio, así que se pueden poner varias figuras en una misma página sin que choquen. No lleva scripts, imágenes ni enlaces externos.
+
+### Estructura de carpetas
+
+Cada tipo de archivo vive en su carpeta:
+
+| Carpeta | Qué hay | ¿Se edita a mano? |
+|---|---|---|
+| `src/` | el código: `nucleo/` (azar, color, trazos, números, texto, patrones), `figura/` (cuerpo, cabeza y espalda), `ropa/` (plantillas de prendas y sus tipos), `dibujo/` (el SVG), `generador/` (de las opciones a la persona), `familia/` y `cobertura.js` | sí |
+| `datos/catalogo/` | datos estáticos en JavaScript: `atuendos/`, `prendas/`, `etnias/` y `colores/` (tintes, pieles, cabellos y perfiles), más los ayudantes `constructores.js` | sí |
+| `datos/*.json` | datos estáticos en JSON: `paises-regiones.json` (cobertura por país) y `ejemplos.json` (la lista de ejemplos) | sí |
+| `dist/`, `ejemplos/` | lo generado por `bin/construir.js` (el paquete de un solo archivo y los SVG de ejemplo) | no: se regenera |
+| `bin/` | los programas de línea de comandos | sí |
+| `pruebas/` | las pruebas (`node --test`) | sí |
+| `docs/` | guías y propuestas | sí |
+| `galeria.html`, `prendas.html` | las páginas, que cargan `dist/` desde el disco | sí |
+| `manifiesto.tsv` | el inventario de archivos, que escribe el script común del repo | no: se regenera |
 
 ### Manifiesto de archivos
 
@@ -193,7 +209,7 @@ El inventario archivo por archivo (qué hace cada uno, lenguaje y versión, lín
 | `comentarios`, `datos_en_duro`, `emojis` | si tiene comentarios, si trae datos escritos en duro y los emojis que contiene |
 | `pruebas` | qué prueba lo nombra |
 
-No se engancha a la CI (cualquier cambio de código cambia un número): al cambiar archivos, regenéralo y commitea lo que cambie.
+La CI lo comprueba con `--comprobar`: al cambiar archivos, regenéralo y commitea lo que cambie.
 
 ### Catálogo de colores por prenda y probabilidad de cada color
 
@@ -214,7 +230,7 @@ generarPersona({ atuendo: 'eeuu-vaquero' }).coloresPrendas;            // qué c
 
 De dónde salen los porcentajes:
 
-- **Perfil propio** (`origen: "perfil …"`): la prenda tiene colores y pesos propios (`src/datos/colores-prendas.js`: `PERFILES` y las asignaciones por prenda). Es el caso de la ropa moderna y de las prendas universales (camisas, calzado, joyas, uniformes…). Los pesos son una **estimación razonada, no una estadística medida**: sirven para que la ropa se vea verosímil y para poder ver y cambiar con qué frecuencia sale cada color.
+- **Perfil propio** (`origen: "perfil …"`): la prenda tiene colores y pesos propios (`datos/catalogo/colores/perfiles.js`: `PERFILES` y las asignaciones por prenda). Es el caso de la ropa moderna y de las prendas universales (camisas, calzado, joyas, uniformes…). Los pesos son una **estimación razonada, no una estadística medida**: sirven para que la ropa se vea verosímil y para poder ver y cambiar con qué frecuencia sale cada color.
 - **Atuendo** (`origen: "atuendo"`): las prendas propias de una cultura (el chamal mapuche, el kimono…) toman el color de la paleta del atuendo donde aparecen; su porcentaje se calcula con lo que el generador hace de verdad (el reparto entre los atuendos que la llevan y, dentro de cada uno, entre los tintes de su letra de la paleta).
 - **Época:** con `anio` se descartan los tintes que no existían (el denim es posterior a 1873; las anilinas, a 1856).
 - **Coherencia con el atuendo:** al elegir, los tintes que la paleta del atuendo ya usa pesan 2,5 veces más; el `pct` informado es el del catálogo, sin ese refuerzo.
@@ -222,7 +238,7 @@ De dónde salen los porcentajes:
 
 ### Cómo se estima a partir de la etnia
 
-`src/datos/etnias.js` guarda, por pueblo o cultura: de qué regiones salen sus atuendos, el rango de tonos de piel, la distribución de colores de cabello, peinados habituales, frecuencia de barba, estatura media (mujer y hombre) y complexión. Con `etnia`:
+`datos/catalogo/etnias/index.js` guarda, por pueblo o cultura: de qué regiones salen sus atuendos, el rango de tonos de piel, la distribución de colores de cabello, peinados habituales, frecuencia de barba, estatura media (mujer y hombre) y complexión. Con `etnia`:
 
 - **Atuendo:** se busca en las regiones de esa etnia, para el `anio`, el `sexo` y la `clase`. Si no hay uno exacto se afloja un filtro a la vez (clase, año, pueblo, región) y **se avisa** en `persona.avisos`.
 - **Piel y cabello:** se sortea dentro del rango de la etnia, con variación individual, y el cabello encanece con la edad.
@@ -234,9 +250,9 @@ Son **promedios aproximados de poblaciones, no reglas sobre una persona**, y «e
 
 ### Agregar ropa
 
-1. Una prenda nueva: una línea en `src/datos/prendas*.js` con la plantilla, sus parámetros y los papeles de color (`A` principal, `B` secundario, `C` ribete, `D` detalle). Para darle colores y porcentajes propios, agrégala a un grupo de `src/datos/colores-prendas.js` (o crea un perfil nuevo); si no, tomará el color del atuendo.
-2. Un atuendo nuevo: una entrada en `src/datos/atuendos.js` con región, años, sexo, clase, prendas y los tintes posibles de cada letra de la paleta.
-3. Una plantilla nueva (otra forma de prenda): un archivo en `src/prendas/` con una función que devuelva `{ atras, partes, detalles }`, agregada a `PLANTILLAS` en `src/prendas.js`.
+1. Una prenda nueva: una línea en `datos/catalogo/prendas/*.js` con la plantilla, sus parámetros y los papeles de color (`A` principal, `B` secundario, `C` ribete, `D` detalle). Para darle colores y porcentajes propios, agrégala a un grupo de `datos/catalogo/colores/perfiles.js` (o crea un perfil nuevo); si no, tomará el color del atuendo.
+2. Un atuendo nuevo: una entrada en `datos/catalogo/atuendos/` (un archivo nuevo sumado a la lista de `index.js`, o `base.js`) con región, años, sexo, clase, prendas y los tintes posibles de cada letra de la paleta.
+3. Una plantilla nueva (otra forma de prenda): un archivo en `src/ropa/plantillas/` con una función que devuelva `{ atras, partes, detalles }`, agregada a `PLANTILLAS` en `src/ropa/plantillas/index.js`.
 
 Después corre las pruebas y `node bin/construir.js`. La guía paso a paso, con ejemplos de cada tipo de dato y la lista de errores frecuentes, está en [`docs/agregar-datos.md`](docs/agregar-datos.md).
 
