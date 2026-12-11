@@ -153,7 +153,7 @@ Todo corre en CI (`.github/workflows/pruebas-signos-zodiacales.yml`) cuando camb
 
 ### PHP
 
-`php/src/Zodiaco.php` es la misma biblioteca en PHP (8.1 o más), sin Composer ni dependencias: `require 'php/src/Zodiaco.php';` y `SignosZodiacales\Zodiaco::…`. Lee los mismos `datos/*.json` y devuelve los mismos arrays.
+`php/src/Zodiaco.php` es la misma biblioteca en PHP (8.1 o más), sin Composer, pero **necesita la extensión `mbstring`** (en Ubuntu, el paquete `php-mbstring`: no viene con `php-cli`); la extensión `intl` es opcional y solo sirve para que `espirituPorNombre()` ignore los acentos: `require 'php/src/Zodiaco.php';` y `SignosZodiacales\Zodiaco::…`. Lee los mismos `datos/*.json` y devuelve los mismos arrays.
 
 ```php
 use SignosZodiacales\Zodiaco;
