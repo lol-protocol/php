@@ -2,30 +2,19 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Apoyo\Archivos;
+use PortadasSvg\Apoyo\Rutas;
+use PortadasSvg\Cli\Cli;
+use PortadasSvg\Dibujo\Adornos\Adorno;
+use PortadasSvg\Dibujo\Adornos\Motivo;
+use PortadasSvg\Dibujo\Disposicion;
+use PortadasSvg\Dibujo\Plantilla;
+use PortadasSvg\Dibujo\Rectangulo;
+use PortadasSvg\Libro\Catalogo;
+use PortadasSvg\Libro\Libro;
+
 /** Funciones auxiliares de las pruebas: aserciones, libros de ejemplo, geometría de la maqueta y huellas de los dibujos. */
 
-use PortadasSvg\Adornos\Adorno;
-use PortadasSvg\Adornos\Generico;
-use PortadasSvg\Adornos\Motivo;
-use PortadasSvg\Anchos;
-use PortadasSvg\Archivos;
-use PortadasSvg\Catalogo;
-use PortadasSvg\Cli;
-use PortadasSvg\Color;
-use PortadasSvg\Degradado;
-use PortadasSvg\FactorFijo;
-use PortadasSvg\Fuentes;
-use PortadasSvg\Generador;
-use PortadasSvg\Libro;
-use PortadasSvg\Lista;
-use PortadasSvg\Medidas;
-use PortadasSvg\Nombres;
-use PortadasSvg\Numeros;
-use PortadasSvg\Plantilla;
-use PortadasSvg\Rectangulo;
-use PortadasSvg\Rutas;
-use PortadasSvg\Svg;
-use PortadasSvg\Texto;
 
 function igual(mixed $esperado, mixed $obtenido): void
 {
@@ -95,7 +84,7 @@ function huellasDeDibujos(): array
             ] + ($tradicion === null ? [] : ['tradicion' => $tradicion]));
             $objeto = Plantilla::crear($plantilla);
             foreach (['portada', 'contratapa', 'lomo'] as $vista) {
-                $huellas["$plantilla " . ($tradicion ?? 'sin tradición') . " $vista"] = huella($objeto->dibujar($libro, new Medidas($libro), $vista));
+                $huellas["$plantilla " . ($tradicion ?? 'sin tradición') . " $vista"] = huella($objeto->dibujar($libro, new Disposicion($libro), $vista));
             }
         }
     }
@@ -309,7 +298,7 @@ function cajasDeTexto(string $cuerpo, Plantilla $plantilla): array
  *
  * @param array{x0: float, x1: float, y0: float, y1: float} $caja
  */
-function panelDe(Medidas $medidas, array $caja, Libro $libro): ?Rectangulo
+function panelDe(Disposicion $medidas, array $caja, Libro $libro): ?Rectangulo
 {
     $centro = ($caja['x0'] + $caja['x1']) / 2;
     $nombres = ['contratapa', 'lomo', 'portada'];

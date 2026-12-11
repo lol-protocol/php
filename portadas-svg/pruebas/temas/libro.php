@@ -2,34 +2,20 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Apoyo\Nombres;
+use PortadasSvg\Apoyo\Rutas;
+use PortadasSvg\Dibujo\Disposicion;
+use PortadasSvg\Dibujo\Plantilla;
+use PortadasSvg\Libro\Catalogo;
+use PortadasSvg\Libro\Libro;
+use PortadasSvg\Salida\Generador;
+
 /** Pruebas de el libro, sus medidas, la ficha, el catálogo y la salida de las piezas. Las funciones auxiliares están en ../ayudas.php. */
 
-use PortadasSvg\Adornos\Adorno;
-use PortadasSvg\Adornos\Generico;
-use PortadasSvg\Adornos\Motivo;
-use PortadasSvg\Anchos;
-use PortadasSvg\Archivos;
-use PortadasSvg\Catalogo;
-use PortadasSvg\Cli;
-use PortadasSvg\Color;
-use PortadasSvg\Degradado;
-use PortadasSvg\FactorFijo;
-use PortadasSvg\Fuentes;
-use PortadasSvg\Generador;
-use PortadasSvg\Libro;
-use PortadasSvg\Lista;
-use PortadasSvg\Medidas;
-use PortadasSvg\Nombres;
-use PortadasSvg\Numeros;
-use PortadasSvg\Plantilla;
-use PortadasSvg\Rectangulo;
-use PortadasSvg\Rutas;
-use PortadasSvg\Svg;
-use PortadasSvg\Texto;
 
 return [
     'Medidas de cubierta con solapas (sobrelomo)' => function (): void {
-        $medidas = new Medidas(libroDeEjemplo(['solapas_mm' => 90]));
+        $medidas = new Disposicion(libroDeEjemplo(['solapas_mm' => 90]));
         aproximado(461.6, $medidas->anchoTotal); // 2·3 + 2·90 + 2·135 + 5,6
         aproximado(216.0, $medidas->altoTotal);
         aproximado(233.6, $medidas->pieza('portada')->x); // 3 + 90 + 135 + 5,6
@@ -38,7 +24,7 @@ return [
     },
 
     'Medidas sin solapas: el sangrado queda en el borde exterior' => function (): void {
-        $medidas = new Medidas(libroDeEjemplo(['paginas' => 96]));
+        $medidas = new Disposicion(libroDeEjemplo(['paginas' => 96]));
         aproximado(280.8, $medidas->anchoTotal); // 2·3 + 2·135 + 4,8
         aproximado(0.0, $medidas->vista('contratapa')->x);
         aproximado(138.0, $medidas->vista('contratapa')->ancho); // 3 de sangrado + 135
@@ -47,7 +33,7 @@ return [
     },
 
     'El lomo se puede fijar a mano' => function (): void {
-        $medidas = new Medidas(libroDeEjemplo(['lomo_mm' => 7]));
+        $medidas = new Disposicion(libroDeEjemplo(['lomo_mm' => 7]));
         aproximado(283.0, $medidas->anchoTotal);
     },
 
@@ -145,10 +131,10 @@ return [
     },
 
     'Los paneles de cada vista' => function (): void {
-        $con = new Medidas(libroDeEjemplo(['solapas_mm' => 90]));
+        $con = new Disposicion(libroDeEjemplo(['solapas_mm' => 90]));
         igual(['contratapa', 'lomo', 'portada'], $con->paneles('cubierta'));
         igual(['solapa-contratapa', 'contratapa', 'lomo', 'portada', 'solapa-portada'], $con->paneles('sobrelomo'));
-        igual(['contratapa', 'lomo', 'portada'], (new Medidas(libroDeEjemplo()))->paneles('sobrelomo'));
+        igual(['contratapa', 'lomo', 'portada'], (new Disposicion(libroDeEjemplo()))->paneles('sobrelomo'));
         lanza(InvalidArgumentException::class, fn () => $con->paneles('inexistente'));
     },
 

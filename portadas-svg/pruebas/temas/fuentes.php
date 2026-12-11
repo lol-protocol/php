@@ -2,30 +2,15 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Apoyo\Rutas;
+use PortadasSvg\Dibujo\Disposicion;
+use PortadasSvg\Dibujo\Plantilla;
+use PortadasSvg\Salida\Generador;
+use PortadasSvg\Texto\Anchos;
+use PortadasSvg\Texto\Fuentes;
+
 /** Pruebas de las fuentes, el ancho del texto, el texto a trazos y los otros alfabetos. Las funciones auxiliares están en ../ayudas.php. */
 
-use PortadasSvg\Adornos\Adorno;
-use PortadasSvg\Adornos\Generico;
-use PortadasSvg\Adornos\Motivo;
-use PortadasSvg\Anchos;
-use PortadasSvg\Archivos;
-use PortadasSvg\Catalogo;
-use PortadasSvg\Cli;
-use PortadasSvg\Color;
-use PortadasSvg\Degradado;
-use PortadasSvg\FactorFijo;
-use PortadasSvg\Fuentes;
-use PortadasSvg\Generador;
-use PortadasSvg\Libro;
-use PortadasSvg\Lista;
-use PortadasSvg\Medidas;
-use PortadasSvg\Nombres;
-use PortadasSvg\Numeros;
-use PortadasSvg\Plantilla;
-use PortadasSvg\Rectangulo;
-use PortadasSvg\Rutas;
-use PortadasSvg\Svg;
-use PortadasSvg\Texto;
 
 return [
     'La tabla de anchos coincide con las medidas de un navegador' => function (): void {
@@ -172,7 +157,7 @@ return [
             verdadero(filesize("$dir/trazos/lomo.svg") < filesize("$dir/fuente/lomo.svg"), 'el lomo a trazos no pesa menos que con la fuente');
 
             // El grupo de una línea empieza donde la empezaría el texto: el título centrado queda centrado en la portada.
-            $medidas = new Medidas($libro);
+            $medidas = new Disposicion($libro);
             $zona = $medidas->pieza('portada');
             $centro = $zona->x + $zona->ancho / 2;
             $titulo = null; // la línea de letra más grande

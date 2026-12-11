@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Apoyo\Archivos;
+use PortadasSvg\Apoyo\Numeros;
+use PortadasSvg\Cli\Opciones;
+use PortadasSvg\Cli\UsoIncorrecto;
+use PortadasSvg\Salida\Generador;
+
 /** Pruebas de la lectura de las opciones del CLI y de los ayudantes de archivos y números. Las funciones auxiliares están en ../ayudas.php. */
 
-use PortadasSvg\Archivos;
-use PortadasSvg\Generador;
-use PortadasSvg\Numeros;
-use PortadasSvg\Opciones;
-use PortadasSvg\UsoIncorrecto;
 
 /**
  * El mensaje con que Opciones rechaza estos argumentos, o '' si los acepta.

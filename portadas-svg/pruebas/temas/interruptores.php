@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use PortadasSvg\Cli;
-use PortadasSvg\Generador;
-use PortadasSvg\PiezasSegunInterruptores;
-use PortadasSvg\Rutas;
+use PortadasSvg\Apoyo\Rutas;
+use PortadasSvg\Cli\Cli;
+use PortadasSvg\Cli\PiezasSegunInterruptores;
+use PortadasSvg\Salida\Generador;
 
 /**
  * Piezas ocultas por interruptor (interruptores/, función pos.portadas). Sin --interruptores, nada cambia.

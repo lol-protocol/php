@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Apoyo\Rutas;
+use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\Plantilla;
+use PortadasSvg\Libro\Libro;
+use PortadasSvg\Libro\Lista;
+use PortadasSvg\Salida\Generador;
+use PortadasSvg\Texto\Fuentes;
+use PortadasSvg\Texto\TextoATrazos;
+
 /** Pruebas del diseño: formatos con nombre, tema, volumen, imagen, logo y las plantillas ilustrada y cartel. Las funciones auxiliares están en ../ayudas.php. */
 
-use PortadasSvg\Color;
-use PortadasSvg\Fuentes;
-use PortadasSvg\Generador;
-use PortadasSvg\Libro;
-use PortadasSvg\Lista;
-use PortadasSvg\Plantilla;
-use PortadasSvg\Rutas;
-use PortadasSvg\TextoATrazos;
 
 /** Un PNG de 1×1, para probar la incrustación sin depender de ningún archivo del repositorio. */
 function pngDePrueba(string $ruta): string

@@ -2,36 +2,23 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Apoyo\Mayusculas;
+use PortadasSvg\Apoyo\Nombres;
+use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Libro\Catalogo;
+use PortadasSvg\Libro\Frases;
+use PortadasSvg\Libro\Isbn;
+use PortadasSvg\Libro\Libro;
+use PortadasSvg\Salida\Generador;
+use PortadasSvg\Texto\MedidorFijo;
+use PortadasSvg\Texto\Texto;
+
 /** Pruebas de los avisos, el idioma de la ficha y los datos que se validan (ISBN, largos, contraste). Las funciones auxiliares están en ../ayudas.php. */
 
-use PortadasSvg\Adornos\Adorno;
-use PortadasSvg\Adornos\Generico;
-use PortadasSvg\Adornos\Motivo;
-use PortadasSvg\Anchos;
-use PortadasSvg\Archivos;
-use PortadasSvg\Catalogo;
-use PortadasSvg\Cli;
-use PortadasSvg\Color;
-use PortadasSvg\Degradado;
-use PortadasSvg\FactorFijo;
-use PortadasSvg\Frases;
-use PortadasSvg\Fuentes;
-use PortadasSvg\Generador;
-use PortadasSvg\Isbn;
-use PortadasSvg\Libro;
-use PortadasSvg\Lista;
-use PortadasSvg\Mayusculas;
-use PortadasSvg\Medidas;
-use PortadasSvg\Nombres;
-use PortadasSvg\Numeros;
-use PortadasSvg\Plantilla;
-use PortadasSvg\Rectangulo;
-use PortadasSvg\Svg;
-use PortadasSvg\Texto;
 
 return [
     'Un espacio de no ruptura une lo que tiene a los lados' => function (): void {
-        $medida = new FactorFijo(1.0);
+        $medida = new MedidorFijo(1.0);
         // Con un espacio normal, «siglo II» se parte; con uno de no ruptura, no.
         igual(['Obra del siglo', 'II a. C. y más'], Texto::envolver('Obra del siglo II a. C. y más', 14.0, 1.0, $medida));
         igual(['Obra del', "siglo\u{00A0}II a. C.", 'y más'], Texto::envolver("Obra del siglo\u{00A0}II a. C. y más", 14.0, 1.0, $medida));

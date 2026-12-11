@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use PortadasSvg\Rutas;
+use PortadasSvg\Apoyo\Rutas;
 
 /** Pruebas de las licencias de las fuentes incrustadas. Las funciones auxiliares están en ../ayudas.php. */
 
@@ -26,7 +26,7 @@ return [
     },
 
     'El kerning acerca los pares que lo piden, dentro de una palabra' => function (): void {
-        $medida = PortadasSvg\Anchos::de('serif', 'normal', 400);
+        $medida = PortadasSvg\Texto\Anchos::de('serif', 'normal', 400);
         verdadero($medida->em('AV') < $medida->em('A') + $medida->em('V') - 0.05, '«AV» se acerca');
         aproximado($medida->em('A') + $medida->em('B') + $medida->ajuste('A', 'B') / 1000, $medida->em('AB'));
         igual($medida->em('A V'), $medida->em('A') + $medida->em(' ') + $medida->em('V'));
@@ -35,7 +35,7 @@ return [
         // Una letra con acento se ajusta como su base, y el griego y el cirílico también tienen kerning.
         igual($medida->ajuste('A', 'V'), $medida->ajuste('Á', 'V'));
         verdadero($medida->em('ÁV') < $medida->em('Á') + $medida->em('V') - 0.05, '«ÁV» se acerca');
-        $sans = PortadasSvg\Anchos::de('sans', 'normal', 400);
+        $sans = PortadasSvg\Texto\Anchos::de('sans', 'normal', 400);
         verdadero($sans->ajuste('Т', 'о') < 0 || $sans->ajuste('Λ', 'Υ') < 0 || $sans->ajuste('Д', 'А') !== 0, 'el cirílico o el griego tienen algún par ajustado');
         igual(0, $sans->ajuste('A', 'Я'));
     },

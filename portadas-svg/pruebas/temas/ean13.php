@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Dibujo\Ean13;
+use PortadasSvg\Salida\Generador;
+
 /** Pruebas del código de barras EAN-13 del ISBN. Las funciones auxiliares están en ../ayudas.php. */
 
-use PortadasSvg\Ean13;
-use PortadasSvg\Generador;
 
 /** Lee los dígitos de unos módulos con las tablas inversas (L, G y R), para comprobar la codificación sin repetirla. */
 function decodificarEan(string $modulos): string

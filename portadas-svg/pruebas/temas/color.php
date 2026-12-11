@@ -2,30 +2,15 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Apoyo\Numeros;
+use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\Degradado;
+use PortadasSvg\Dibujo\Ean13;
+use PortadasSvg\Dibujo\Rectangulo;
+use PortadasSvg\Salida\Generador;
+
 /** Pruebas de los colores y los degradados. Las funciones auxiliares están en ../ayudas.php. */
 
-use PortadasSvg\Adornos\Adorno;
-use PortadasSvg\Adornos\Generico;
-use PortadasSvg\Adornos\Motivo;
-use PortadasSvg\Anchos;
-use PortadasSvg\Archivos;
-use PortadasSvg\Catalogo;
-use PortadasSvg\Cli;
-use PortadasSvg\Color;
-use PortadasSvg\Degradado;
-use PortadasSvg\Ean13;
-use PortadasSvg\FactorFijo;
-use PortadasSvg\Fuentes;
-use PortadasSvg\Generador;
-use PortadasSvg\Libro;
-use PortadasSvg\Lista;
-use PortadasSvg\Medidas;
-use PortadasSvg\Nombres;
-use PortadasSvg\Numeros;
-use PortadasSvg\Plantilla;
-use PortadasSvg\Rectangulo;
-use PortadasSvg\Svg;
-use PortadasSvg\Texto;
 
 return [
     'Color mezcla y decide si un color es claro' => function (): void {

@@ -2,29 +2,19 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Dibujo\Adornos\Adorno;
+use PortadasSvg\Dibujo\Adornos\Generico;
+use PortadasSvg\Dibujo\Adornos\Motivo;
+use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\Degradado;
+use PortadasSvg\Dibujo\Disposicion;
+use PortadasSvg\Dibujo\Plantilla;
+use PortadasSvg\Dibujo\Rectangulo;
+use PortadasSvg\Libro\Catalogo;
+use PortadasSvg\Salida\Generador;
+
 /** Pruebas de los adornos, los motivos, los colores por categoría y las huellas de los dibujos. Las funciones auxiliares están en ../ayudas.php. */
 
-use PortadasSvg\Adornos\Adorno;
-use PortadasSvg\Adornos\Generico;
-use PortadasSvg\Adornos\Motivo;
-use PortadasSvg\Anchos;
-use PortadasSvg\Archivos;
-use PortadasSvg\Catalogo;
-use PortadasSvg\Cli;
-use PortadasSvg\Color;
-use PortadasSvg\Degradado;
-use PortadasSvg\FactorFijo;
-use PortadasSvg\Fuentes;
-use PortadasSvg\Generador;
-use PortadasSvg\Libro;
-use PortadasSvg\Lista;
-use PortadasSvg\Medidas;
-use PortadasSvg\Nombres;
-use PortadasSvg\Numeros;
-use PortadasSvg\Plantilla;
-use PortadasSvg\Rectangulo;
-use PortadasSvg\Svg;
-use PortadasSvg\Texto;
 
 return [
     'Degradado rechaza tipo, ángulo y colores no válidos' => function (): void {
@@ -39,7 +29,7 @@ return [
         $pisan = [];
         foreach (librosParaGeometria() as $libro) {
             $plantilla = Plantilla::crear($libro->plantilla);
-            $cuerpo = $plantilla->dibujar($libro, new Medidas($libro));
+            $cuerpo = $plantilla->dibujar($libro, new Disposicion($libro));
             $cajas = cajasDeTexto($cuerpo, $plantilla);
             $adornos = adornos($cuerpo);
             foreach ($cajas as $indice => $caja) {

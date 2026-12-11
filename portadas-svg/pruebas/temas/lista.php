@@ -2,30 +2,14 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Apoyo\Numeros;
+use PortadasSvg\Apoyo\Rutas;
+use PortadasSvg\Cli\Cli;
+use PortadasSvg\Libro\Libro;
+use PortadasSvg\Libro\Lista;
+
 /** Pruebas de la lista CSV y la línea de comandos. Las funciones auxiliares están en ../ayudas.php. */
 
-use PortadasSvg\Adornos\Adorno;
-use PortadasSvg\Adornos\Generico;
-use PortadasSvg\Adornos\Motivo;
-use PortadasSvg\Anchos;
-use PortadasSvg\Archivos;
-use PortadasSvg\Catalogo;
-use PortadasSvg\Cli;
-use PortadasSvg\Color;
-use PortadasSvg\Degradado;
-use PortadasSvg\FactorFijo;
-use PortadasSvg\Fuentes;
-use PortadasSvg\Generador;
-use PortadasSvg\Libro;
-use PortadasSvg\Lista;
-use PortadasSvg\Medidas;
-use PortadasSvg\Nombres;
-use PortadasSvg\Numeros;
-use PortadasSvg\Plantilla;
-use PortadasSvg\Rectangulo;
-use PortadasSvg\Rutas;
-use PortadasSvg\Svg;
-use PortadasSvg\Texto;
 
 return [
     'Un JSON que es una lista o un valor suelto no se acepta como libro' => function (): void {
