@@ -30,28 +30,11 @@ final class Epub
     /** Entradas del zip que se aceptan. */
     public const MAX_ENTRADAS = 5000;
 
-    /** Un párrafo de menos de tantos caracteres se une con el siguiente del mismo capítulo. */
-    public const PASAJE_MINIMO = 200;
-
-    /** Una unión no pasa de tantos caracteres. */
-    public const PASAJE_MAXIMO = 900;
-
-    /** Un encabezado más largo que esto no se toma como título de capítulo. */
-    private const TITULO_MAXIMO = 120;
-
     /** Algoritmos de «encryption.xml» que solo ofuscan las fuentes: no impiden leer el texto. */
     private const OFUSCACION_DE_FUENTES = [
         'http://www.idpf.org/2008/embedding',
         'http://ns.adobe.com/pdf/enc#RC',
     ];
-
-    private const BLOQUES = [
-        'p', 'div', 'section', 'article', 'body', 'blockquote', 'ul', 'ol', 'li', 'dl', 'dt', 'dd',
-        'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'caption', 'pre', 'figure', 'figcaption',
-        'header', 'footer', 'aside', 'main', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr',
-    ];
-
-    private const OMITIR = ['script', 'style', 'head', 'nav', 'svg', 'math', 'noscript', 'template'];
 
     private int $leido = 0;
 
@@ -100,10 +83,10 @@ final class Epub
         }
         $base = self::carpetaDe($rutaOpf);
 
-        $titulo = self::limpiar((string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='title'][1])"));
+        $titulo = XhtmlAPasajes::limpiar((string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='title'][1])"));
         $autores = [];
         foreach ($opf->query("//*[local-name()='metadata']/*[local-name()='creator']") ?: [] as $nodo) {
-            $autor = self::limpiar((string) $nodo->nodeValue);
+            $autor = XhtmlAPasajes::limpiar((string) $nodo->nodeValue);
             if ($autor !== '' && !in_array($autor, $autores, true)) {
                 $autores[] = $autor;
             }
@@ -135,18 +118,18 @@ final class Epub
                 continue;
             }
             $n++;
-            array_push($pasajes, ...self::pasajesDeHtml($html, $titulos[$item['ruta']] ?? null, $n));
+            array_push($pasajes, ...XhtmlAPasajes::pasajes($html, $titulos[$item['ruta']] ?? null, $n));
         }
 
         // El idioma que dice el EPUB (dc:language, «es» o «en-GB»); si no hay un perfil de él, se detecta por el texto.
-        $idioma = strtolower((string) preg_replace('/[-_].*$/', '', self::limpiar(
+        $idioma = strtolower((string) preg_replace('/[-_].*$/', '', XhtmlAPasajes::limpiar(
             (string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='language'][1])"),
         )));
         $sinTitulo = Libro::nombreLegible((string) preg_replace('/\.epub$/i', '', $nombreDeArchivo), '');
         return Libro::armar(
             $titulo !== '' ? $titulo : $sinTitulo,
             implode(', ', $autores),
-            self::unirCortos($pasajes),
+            XhtmlAPasajes::unirCortos($pasajes),
             $idioma,
         );
     }
@@ -163,12 +146,12 @@ final class Epub
         $titulos = [];
         foreach ($manifiesto as $item) {
             if ($item['ruta'] !== null && str_contains($item['propiedades'], ' nav ')) {
-                $doc = self::htmlADom($this->entrada($item['ruta']) ?? '');
+                $doc = XhtmlAPasajes::htmlADom($this->entrada($item['ruta']) ?? '');
                 $carpeta = self::carpetaDe($item['ruta']);
                 foreach ((new \DOMXPath($doc))->query('//nav//a[@href]') ?: [] as $a) {
                     /** @var \DOMElement $a */
                     $ruta = self::resolver($carpeta, $a->getAttribute('href'));
-                    $texto = self::limpiar($a->textContent);
+                    $texto = XhtmlAPasajes::limpiar($a->textContent);
                     if ($ruta !== null && $texto !== '' && !isset($titulos[$ruta])) {
                         $titulos[$ruta] = $texto;
                     }
@@ -188,7 +171,7 @@ final class Epub
                 if (!$punto instanceof \DOMElement) {
                     continue;
                 }
-                $texto = self::limpiar((string) $xp->evaluate("string(*[local-name()='navLabel']/*[local-name()='text'])", $punto));
+                $texto = XhtmlAPasajes::limpiar((string) $xp->evaluate("string(*[local-name()='navLabel']/*[local-name()='text'])", $punto));
                 $ruta = self::resolver($carpeta, (string) $xp->evaluate("string(*[local-name()='content']/@src)", $punto));
                 if ($ruta !== null && $texto !== '' && !isset($titulos[$ruta])) {
                     $titulos[$ruta] = $texto;
@@ -196,119 +179,6 @@ final class Epub
             }
         }
         return $titulos;
-    }
-
-    /**
-     * Los párrafos de un archivo XHTML, cada uno con el capítulo en que está. Un encabezado h1–h3 abre
-     * capítulo (y no es un pasaje); el título de la tabla de contenido manda sobre el primer
-     * encabezado si lo incluye («Capítulo 1: El relojero» sobre «Capítulo 1»).
-     *
-     * @return list<Pasaje>
-     */
-    private static function pasajesDeHtml(string $html, ?string $tituloToc, int $n): array
-    {
-        $cuerpo = self::htmlADom($html)->getElementsByTagName('body')->item(0);
-        if ($cuerpo === null) {
-            return [];
-        }
-        $bloques = [];
-        self::recorrer($cuerpo, $bloques);
-
-        $capitulo = $tituloToc ?? 'Sección ' . $n;
-        $vistoEncabezado = false;
-        $pasajes = [];
-        foreach ($bloques as [$tipo, $texto]) {
-            if ($tipo === 'encabezado') {
-                $valido = $texto !== '' && mb_strlen($texto) <= self::TITULO_MAXIMO;
-                $contenido = $tituloToc !== null && !$vistoEncabezado
-                    && mb_stripos($tituloToc, $texto) !== false;
-                if ($valido && !$contenido) {
-                    $capitulo = $texto;
-                }
-                $vistoEncabezado = true;
-            } elseif ($texto !== '' && !preg_match('/^\d{1,4}$/', $texto)) {
-                $pasajes[] = ['capitulo' => $capitulo, 'texto' => $texto];
-            }
-        }
-        return $pasajes;
-    }
-
-    /**
-     * @param list<array{0:string, 1:string}> $bloques
-     */
-    private static function recorrer(\DOMNode $nodo, array &$bloques): void
-    {
-        $enLinea = '';
-        foreach ($nodo->childNodes as $hijo) {
-            if ($hijo instanceof \DOMText) {
-                $enLinea .= $hijo->nodeValue;
-                continue;
-            }
-            if (!$hijo instanceof \DOMElement) {
-                continue;
-            }
-            $etiqueta = strtolower($hijo->nodeName);
-            if (in_array($etiqueta, self::OMITIR, true)) {
-                continue;
-            }
-            if (!in_array($etiqueta, self::BLOQUES, true)) {
-                $enLinea .= $etiqueta === 'br' ? ' ' : $hijo->textContent;
-                continue;
-            }
-            self::vaciar($enLinea, $bloques);
-            if (preg_match('/^h[1-3]$/', $etiqueta)) {
-                $bloques[] = ['encabezado', self::limpiar($hijo->textContent)];
-            } elseif (self::tieneBloques($hijo)) {
-                self::recorrer($hijo, $bloques);
-            } else {
-                $bloques[] = ['parrafo', self::limpiar($hijo->textContent)];
-            }
-        }
-        self::vaciar($enLinea, $bloques);
-    }
-
-    /** @param list<array{0:string, 1:string}> $bloques */
-    private static function vaciar(string &$enLinea, array &$bloques): void
-    {
-        $texto = self::limpiar($enLinea);
-        if ($texto !== '') {
-            $bloques[] = ['parrafo', $texto];
-        }
-        $enLinea = '';
-    }
-
-    private static function tieneBloques(\DOMElement $nodo): bool
-    {
-        foreach ($nodo->getElementsByTagName('*') as $descendiente) {
-            if (in_array(strtolower($descendiente->nodeName), self::BLOQUES, true)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Une los párrafos cortos con los que siguen (en el mismo capítulo) hasta llegar a
-     * PASAJE_MINIMO, sin pasar de PASAJE_MAXIMO: un diálogo de frases de tres palabras no se
-     * puede buscar de una en una.
-     *
-     * @param list<Pasaje> $pasajes
-     * @return list<Pasaje>
-     */
-    private static function unirCortos(array $pasajes): array
-    {
-        $unidos = [];
-        foreach ($pasajes as $pasaje) {
-            $ultimo = array_key_last($unidos);
-            if ($ultimo !== null && $unidos[$ultimo]['capitulo'] === $pasaje['capitulo']
-                && mb_strlen($unidos[$ultimo]['texto']) < self::PASAJE_MINIMO
-                && mb_strlen($unidos[$ultimo]['texto']) + 1 + mb_strlen($pasaje['texto']) <= self::PASAJE_MAXIMO) {
-                $unidos[$ultimo]['texto'] .= ' ' . $pasaje['texto'];
-            } else {
-                $unidos[] = $pasaje;
-            }
-        }
-        return $unidos;
     }
 
     private function rechazarSiTieneDrm(): void
@@ -393,22 +263,5 @@ final class Epub
         libxml_clear_errors();
         libxml_use_internal_errors($anterior);
         return $ok ? new \DOMXPath($doc) : null;
-    }
-
-    /** El XHTML real trae entidades de HTML (&nbsp;, &aacute;) que el analizador de XML no conoce. */
-    private static function htmlADom(string $html): \DOMDocument
-    {
-        $doc = new \DOMDocument();
-        $anterior = libxml_use_internal_errors(true);
-        $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT);
-        libxml_clear_errors();
-        libxml_use_internal_errors($anterior);
-        return $doc;
-    }
-
-    /** Espacios (también el que no parte) y saltos de línea a un solo espacio. */
-    private static function limpiar(string $texto): string
-    {
-        return trim((string) preg_replace('/\s+/u', ' ', $texto));
     }
 }
