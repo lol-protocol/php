@@ -1,5 +1,5 @@
 /*
- * citas-pos: «Adivina la categoría». Fuente a mano de salida/citas-pos-juego.js. Sin dependencias.
+ * citas-pos: «Adivina la categoría». Fuente a mano de generado/piezas/citas-pos-juego.js. Sin dependencias.
  * Se carga con `defer`, junto con citas-pos.css y citas-pos-juego.css.
  *
  * Convierte cada palabra etiquetada (.jw) en un botón que se pulsa para descubrir su categoría y su color, y va

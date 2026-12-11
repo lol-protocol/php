@@ -85,7 +85,7 @@ $pruebas['juego: la ayuda, la leyenda y los controles van en español y la frase
         }
     }
 };
-$pruebas['juego: salida/ lleva la hoja y el script, iguales a las fuentes de juego/, y el demo no carga nada externo'] = function (): void {
+$pruebas['juego: generado/piezas/ lleva la hoja y el script, iguales a las fuentes de web/, y el demo no carga nada externo'] = function (): void {
     igual(file_get_contents(RAIZ . '/web/juego.css'), file_get_contents(RAIZ . '/generado/piezas/citas-pos-juego.css'));
     igual(file_get_contents(RAIZ . '/web/juego.js'), file_get_contents(RAIZ . '/generado/piezas/citas-pos-juego.js'));
     $demo = (string) file_get_contents(RAIZ . '/generado/piezas/demo-juego.html');

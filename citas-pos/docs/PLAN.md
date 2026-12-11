@@ -17,7 +17,7 @@ Cada fase va en su propio PR, en borrador, y se fusiona solo cuando la persona l
 | Piloto | **1 idioma, `spa`, con 6 citas = 6 fichas**, revisadas por la persona | No habrá revisores nativos de otros idiomas por ahora. Antes era de 3 idiomas (`spa`, `eng`, `deu`, 18 fichas); bajó porque solo hay quien revise español. |
 | Otros idiomas | Borrador interno, sin publicar, hasta que haya revisores | Los 30 siguen siendo el alcance a largo plazo, pero **solo se publica lo que una persona que habla el idioma haya revisado**. Hoy eso es solo `spa`. |
 | Cobertura de los 30 | Una cita original por idioma primero; una «cita ancla» traducida a los 30 después | Criterios de la cita ancla en `CRITERIOS.md`. |
-| Registro de revisiones | El formato de `Listado-colores/` | [`REVISIONES.md`](REVISIONES.md) y `revisiones.csv`, validado por la CI. |
+| Registro de revisiones | El formato de `Listado-colores/` | [`REVISIONES.md`](REVISIONES.md) y `datos/dinamicos/revisiones.csv`, validado por la CI. |
 
 El piloto de 3 idiomas, la cobertura de los 30 y el registro los propuso Claude el 25 de octubre de 2026 y los aprobó la persona; el resto son decisiones de la persona del 24 de octubre. **Después**, al responder las preguntas abiertas de este plan, la persona decidió que no habrá revisores nativos por ahora: el piloto bajó a `spa` (revisado por ella), los demás idiomas quedan como borrador interno y la prueba de medición se pospone.
 
@@ -26,11 +26,11 @@ El piloto de 3 idiomas, la cobertura de los 30 y el registro los propuso Claude 
 | Fase | Qué se entrega | Estado |
 |---|---|---|
 | 0. Decisiones | Las de arriba | Hecha |
-| 1. Corpus | Las 6 fichas del piloto (6 citas en `spa`), cada una con la ficha de [`CRITERIOS.md`](CRITERIOS.md) y su estado de verificación | **En curso, bloqueada por las fuentes.** Las 6 candidatas están en [`datos/citas.json`](datos/citas.json) con su autor, obra y qué falta comprobar, y un validador impide darlas por verificadas sin dos fuentes. **Ninguna tiene texto**: falta fijar la edición base de cada una y una segunda fuente de otro sitio (Cervantes Virtual bloquea a los clientes automáticos). Ver «Para desbloquear la verificación» |
-| 2. Paleta y datos | La paleta de las 17 categorías (con variante para daltonismo) y `datos/citas.json` con un esquema que usa códigos de 3 letras | **Paleta hecha, provisional**: [`datos/paleta.json`](datos/paleta.json), su comprobador y un [prototipo web](prototipo/index.html). [`datos/citas.json`](datos/citas.json) existe con las 6 candidatas, aún sin texto. Falta probar la paleta con personas |
-| 3. Traducciones y etiquetas | Etiquetas de categoría de las citas en `spa`; traducciones a otros idiomas solo como borrador interno | Pendiente. Una persona que hable el idioma revisa y firma cada idioma en [`revisiones.csv`](revisiones.csv). **Con solo `spa` revisable, esta fase se limita a ese idioma** hasta que haya revisores de otros. Para `spa` **ya hay una guía de revisión**: [`GUIA-REVISION.md`](GUIA-REVISION.md); para cada otro idioma hará falta una como la de `marketing/idiomas/GUIA-REVISION.md` |
-| 4. Render | Un script PHP sin dependencias que genera la pieza del sitio y el texto HTML del correo, con `--comprobar` | **Hecha en lo que no depende de las citas**: [`bin/render.php`](bin/render.php) genera [`salida/`](salida/) (hoja del sitio y, por frase, un fragmento de correo y otro de sitio) y no publica ninguna cita sin texto verificado y revisión `correcta` de su texto y sus etiquetas. También genera el juego «Adivina la categoría» (fragmento, hoja, script y una página de demostración): sin JavaScript sale coloreado y explicado; con JavaScript se descubre palabra a palabra. Hoy genera solo las frases de prueba. Falta probar el correo en clientes reales y el juego con un lector de pantalla y en más navegadores (en Chromium ya lo prueba la CI) y adaptarlo a la herramienta de correo cuando exista |
-| 5. CI | `.github/workflows/pruebas-citas-pos.yml` con filtro de rutas y su viñeta en «CI/CD» del README raíz | **Creado y al día**, con dos jobs: uno corre las pruebas de los validadores y del generador, la paleta, que el prototipo y `salida/` coincidan con lo que genera el código, las citas y el registro de revisiones; el otro abre el juego en Chromium (comportamiento y auditoría de accesibilidad con axe-core). Crece con cada fase |
+| 1. Corpus | Las 6 fichas del piloto (6 citas en `spa`), cada una con la ficha de [`CRITERIOS.md`](CRITERIOS.md) y su estado de verificación | **En curso, bloqueada por las fuentes.** Las 6 candidatas están en [`datos/dinamicos/citas.json`](../datos/dinamicos/citas.json) con su autor, obra y qué falta comprobar, y un validador impide darlas por verificadas sin dos fuentes. **Ninguna tiene texto**: falta fijar la edición base de cada una y una segunda fuente de otro sitio (Cervantes Virtual bloquea a los clientes automáticos). Ver «Para desbloquear la verificación» |
+| 2. Paleta y datos | La paleta de las 17 categorías (con variante para daltonismo) y `datos/dinamicos/citas.json` con un esquema que usa códigos de 3 letras | **Paleta hecha, provisional**: [`datos/estaticos/paleta.json`](../datos/estaticos/paleta.json), su comprobador y un [prototipo web](../generado/prototipo.html). [`datos/dinamicos/citas.json`](../datos/dinamicos/citas.json) existe con las 6 candidatas, aún sin texto. Falta probar la paleta con personas |
+| 3. Traducciones y etiquetas | Etiquetas de categoría de las citas en `spa`; traducciones a otros idiomas solo como borrador interno | Pendiente. Una persona que hable el idioma revisa y firma cada idioma en [`revisiones.csv`](../datos/dinamicos/revisiones.csv). **Con solo `spa` revisable, esta fase se limita a ese idioma** hasta que haya revisores de otros. Para `spa` **ya hay una guía de revisión**: [`GUIA-REVISION.md`](GUIA-REVISION.md); para cada otro idioma hará falta una como la de `marketing/idiomas/GUIA-REVISION.md` |
+| 4. Render | Un script PHP sin dependencias que genera la pieza del sitio y el texto HTML del correo, con `--comprobar` | **Hecha en lo que no depende de las citas**: [`bin/render.php`](../bin/render.php) genera [`generado/piezas/`](../generado/piezas/) (hoja del sitio y, por frase, un fragmento de correo y otro de sitio) y no publica ninguna cita sin texto verificado y revisión `correcta` de su texto y sus etiquetas. También genera el juego «Adivina la categoría» (fragmento, hoja, script y una página de demostración): sin JavaScript sale coloreado y explicado; con JavaScript se descubre palabra a palabra. Hoy genera solo las frases de prueba. Falta probar el correo en clientes reales y el juego con un lector de pantalla y en más navegadores (en Chromium ya lo prueba la CI) y adaptarlo a la herramienta de correo cuando exista |
+| 5. CI | `.github/workflows/pruebas-citas-pos.yml` con filtro de rutas y su viñeta en «CI/CD» del README raíz | **Creado y al día**, con dos jobs: uno corre las pruebas de los validadores y del generador, la paleta, que el prototipo y `generado/piezas/` coincidan con lo que genera el código, las citas y el registro de revisiones; el otro abre el juego en Chromium (comportamiento y auditoría de accesibilidad con axe-core). Crece con cada fase |
 
 La fase 1 no necesita código, y es la que más valor tiene y más riesgo quita.
 
@@ -55,9 +55,9 @@ Dos caminos, y sirve cualquiera:
 ```bash
 php citas-pos/pruebas/ejecutar.php              # las pruebas de los validadores y del generador
 php citas-pos/bin/comprobar-paleta.php          # las 17 categorías, contraste, colores confundibles (--lista para verlos)
-php citas-pos/bin/prototipo.php --comprobar     # prototipo/index.html al día con datos/ (sin --comprobar, lo regenera)
-php citas-pos/bin/render.php --comprobar        # salida/ al día con datos/ (sin --comprobar, la regenera)
-php citas-pos/bin/comprobar-citas.php           # datos/citas.json: fichas completas y nada verificado sin fuentes
+php citas-pos/bin/prototipo.php --comprobar     # generado/prototipo.html al día con datos/ (sin --comprobar, lo regenera)
+php citas-pos/bin/render.php --comprobar        # generado/piezas/ al día con datos/ (sin --comprobar, la regenera)
+php citas-pos/bin/comprobar-citas.php           # datos/dinamicos/citas.json: fichas completas y nada verificado sin fuentes
 php citas-pos/bin/bajar-fuente.php <url> --destino=<archivo>   # baja una fuente con reintentos y da su SHA-256 (no esquiva bloqueos anti-bots)
 php citas-pos/bin/revisar-auto.php              # el revisor automático: qué filas pondría en revisiones.csv
 php citas-pos/bin/comprobar-revisiones.php      # revisiones.csv válido
@@ -102,7 +102,7 @@ Antes de producir mucho contenido, una prueba pequeña:
 - Se reparten al azar entre quienes reciben el correo y entre quienes visitan el sitio, y se comparan **clics y aperturas**.
 - Los **clics pesan más que las aperturas**: algunos clientes de correo protegen la privacidad de tal forma que inflan las aperturas.
 - **Si la versión coloreada no gana de forma clara, se replantea la estrategia** antes de seguir con la fase 3 en adelante.
-- La medición es **agregada, sin perfilar a nadie**, y respeta [`PRIVACIDAD-Y-HONRA.md`](../PRIVACIDAD-Y-HONRA.md).
+- La medición es **agregada, sin perfilar a nadie**, y respeta [`PRIVACIDAD-Y-HONRA.md`](../../PRIVACIDAD-Y-HONRA.md).
 - Con una audiencia pequeña, un A/B de clics no dará señal clara: se completa con una prueba cualitativa con 10 o 20 lectores a quienes se enseñan las dos versiones y se les pregunta cuál entienden mejor.
 
 ## Riesgos
@@ -116,7 +116,7 @@ Antes de producir mucho contenido, una prueba pequeña:
 | No haber audiencia ni correo | La medición se pospone; se prepara el material para cuando existan. Sin esa medición, la estrategia coloreada se apoya en una intuición no comprobada. |
 | Idiomas difíciles | Escrituras sin espacios (`zho`, `jpn`, `tha`), de derecha a izquierda (`ara`, `heb`, `fas`) y con morfología rica exigen herramientas y revisión específicas. |
 | 17 colores difíciles de distinguir | Una marca por grupo, etiqueta visible opcional, y probar la paleta con personas antes de aprobarla. |
-| La paleta provisional se toma por definitiva | Está marcada como provisional en `datos/paleta.json` y aquí; se cambia con la prueba con personas. |
+| La paleta provisional se toma por definitiva | Está marcada como provisional en `datos/estaticos/paleta.json` y aquí; se cambia con la prueba con personas. |
 | Traducciones con errores | Borrador hasta la revisión nativa. |
 | Tono lúdico que derive en afirmaciones | El juego va en el acompañamiento; la cita y los hechos no se tocan. |
 | Cambio de nombre de la marca | La pregunta 30 sigue abierta; las piezas llevan el nombre directamente y habría que reescribirlas. |

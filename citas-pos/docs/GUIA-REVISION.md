@@ -1,8 +1,8 @@
 # Guía de revisión en español
 
-Para quien revisa las citas en `spa`: hoy, la persona que encarga el trabajo. Dice qué se revisa, cómo se decide cada etiqueta gramatical y cómo dejar la revisión en [`revisiones.csv`](revisiones.csv) (el formato y las reglas del registro están en [`REVISIONES.md`](REVISIONES.md)).
+Para quien revisa las citas en `spa`: hoy, la persona que encarga el trabajo. Dice qué se revisa, cómo se decide cada etiqueta gramatical y cómo dejar la revisión en [`revisiones.csv`](../datos/dinamicos/revisiones.csv) (el formato y las reglas del registro están en [`REVISIONES.md`](REVISIONES.md)).
 
-**Por qué importa:** [`bin/render.php`](bin/render.php) solo genera la pieza de una cita si su texto **y** sus etiquetas tienen una revisión `correcto` o `corregido` tuya. Tu revisión es la puerta de la publicación (el [revisor automático](REVISIONES.md) puede dar la suya mientras no haya revisión manual, pero nunca levanta un «corregir» o un «dudoso» tuyo).
+**Por qué importa:** [`bin/render.php`](../bin/render.php) solo genera la pieza de una cita si su texto **y** sus etiquetas tienen una revisión `correcto` o `corregido` tuya. Tu revisión es la puerta de la publicación (el [revisor automático](REVISIONES.md) puede dar la suya mientras no haya revisión manual, pero nunca levanta un «corregir» o un «dudoso» tuyo).
 
 **Estado hoy:** ninguna cita tiene texto todavía (la verificación está bloqueada; ver `PLAN.md`), así que lo único revisable son las **etiquetas de las dos frases de prueba en español**, `spa-1` y `spa-2`. Sirven para practicar el criterio antes de que lleguen las citas.
 
@@ -31,7 +31,7 @@ El validador no comprueba que el texto coincida con la fuente: lo haces tú.
 - **Solo la categoría** (las 17 de UPOS, ver [`CRITERIOS.md`](CRITERIOS.md)): sin género, número ni tiempo.
 - **Cada palabra y cada signo de puntuación es una pieza**, también `¡`, `!`, `,` y `.`.
 - **Contracciones y clíticos pegados** (*al*, *del*, *dímelo*) necesitan partir la palabra en dos y van en una serie aparte: en el piloto se evitan. Si aparece uno, marca la cita `dudoso`.
-- **Palabras de color:** sigue lo que dice [`Listado-colores/categorias.csv`](../Listado-colores/categorias.csv) (en «el libro rojo» es adjetivo, en «el rojo es mi favorito» es sustantivo).
+- **Palabras de color:** sigue lo que dice [`Listado-colores/categorias.csv`](../../Listado-colores/categorias.csv) (en «el libro rojo» es adjetivo, en «el rojo es mi favorito» es sustantivo).
 
 ### Convenciones para el español
 
@@ -66,7 +66,7 @@ Son las de este proyecto. Siguen en general las de los corpus de Universal Depen
 
 ## Las frases de prueba, para practicar
 
-Con la opción «Categoría junto a cada palabra» del [prototipo](prototipo/index.html) ves las etiquetas. Los casos que más merecen tu ojo:
+Con la opción «Categoría junto a cada palabra» del [prototipo](../generado/prototipo.html) ves las etiquetas. Los casos que más merecen tu ojo:
 
 | Frase | Palabra | Etiqueta puesta | Por qué mirarla |
 |---|---|---|---|
@@ -84,7 +84,7 @@ Estas etiquetas las puso a mano quien armó el prototipo, sin revisión de nadie
 
 ## Cómo dejar tu revisión
 
-1. Añade tus filas al final de `revisiones.csv`. Una por cada frase o cita y cada alcance. Estas filas **solo muestran el formato**, no son correcciones reales (`palabra`, `ETIQUETA` y la razón los pones tú):
+1. Añade tus filas al final de `datos/dinamicos/revisiones.csv`. Una por cada frase o cita y cada alcance. Estas filas **solo muestran el formato**, no son correcciones reales (`palabra`, `ETIQUETA` y la razón los pones tú):
 
    ```csv
    spa,etiquetas,spa-1,correcto,TuAlias,2026-10-27,

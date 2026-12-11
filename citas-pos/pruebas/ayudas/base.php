@@ -120,7 +120,7 @@ function rechaza(array $r, string $trozo): void
 }
 
 /**
- * Rompe la primera frase de datos/ejemplos.json de una copia del proyecto con $cambio y comprueba que $script la
+ * Rompe la primera frase de datos/estaticos/ejemplos.json de una copia del proyecto con $cambio y comprueba que $script la
  * rechaza con un mensaje que contenga $trozo.
  *
  * @param callable(array<string, mixed>): array<string, mixed> $cambio recibe la primera frase y devuelve la rota

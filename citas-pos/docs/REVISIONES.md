@@ -1,6 +1,6 @@
 # Registro de revisiones
 
-[`revisiones.csv`](revisiones.csv) anota quién ha revisado qué. Es el mismo formato que el de [`Listado-colores/`](../Listado-colores/README.md) (sección «Revisión por hablantes nativos»), para que quien ya revisó allí sepa cómo hacerlo aquí, con las citas en lugar de los colores. **Empieza vacío: nadie ha revisado nada todavía.** Hoy el único revisor previsto es la persona que encarga el trabajo, y solo para `spa`; no habrá revisores nativos de otros idiomas por ahora.
+[`revisiones.csv`](../datos/dinamicos/revisiones.csv) anota quién ha revisado qué. Es el mismo formato que el de [`Listado-colores/`](../../Listado-colores/README.md) (sección «Revisión por hablantes nativos»), para que quien ya revisó allí sepa cómo hacerlo aquí, con las citas en lugar de los colores. **Empieza vacío: nadie ha revisado nada todavía.** Hoy el único revisor previsto es la persona que encarga el trabajo, y solo para `spa`; no habrá revisores nativos de otros idiomas por ahora.
 
 Para revisar en español, sigue la [guía de revisión](GUIA-REVISION.md): qué se mira, las convenciones de etiquetado y cómo dejar tus filas.
 
@@ -10,7 +10,7 @@ Una cita no se publica en un idioma hasta que su traducción y sus etiquetas ten
 
 | Columna | Qué es |
 |---|---|
-| `idioma` | Código de 3 letras, de [`datos/idiomas.json`](datos/idiomas.json) (`spa`, `eng`, `deu`…). |
+| `idioma` | Código de 3 letras, de [`datos/estaticos/idiomas.json`](../datos/estaticos/idiomas.json) (`spa`, `eng`, `deu`…). |
 | `alcance` | Qué se revisa: `cita` (que el texto coincida con la fuente y la edición citadas), `traduccion` (la traducción de la cita) o `etiquetas` (la categoría de cada palabra). |
 | `elemento` | El id de la cita (o de la frase de prueba del prototipo). Empieza por el código del idioma, por ejemplo `spa-1`. |
 | `veredicto` | `correcto` (no hay nada que cambiar), `corregir` (hay un cambio; va en la nota), `corregido` (ya aplicado por quien mantiene el proyecto) o `dudoso` (hay una duda; va en la nota). |
@@ -29,10 +29,10 @@ Una cita no se publica en un idioma hasta que su traducción y sus etiquetas ten
 
 ## Revisor automático
 
-[`bin/revisar-auto.php`](bin/revisar-auto.php) deja en este mismo registro lo que una máquina puede comprobar, con el revisor `auto:revisar-auto` y la fecha, y la herramienta en la nota. No sustituye el juicio de una persona sobre el sentido ni sobre una traducción: comprueba lo mecánico.
+[`bin/revisar-auto.php`](../bin/revisar-auto.php) deja en este mismo registro lo que una máquina puede comprobar, con el revisor `auto:revisar-auto` y la fecha, y la herramienta en la nota. No sustituye el juicio de una persona sobre el sentido ni sobre una traducción: comprueba lo mecánico.
 
-- **Alcance `cita`** (solo en citas `verificada`): `correcto` si al menos dos fuentes de **dominios distintos** traen un `extracto` (una ruta bajo `datos/` con el texto bajado por [`bin/bajar-fuente.php`](bin/bajar-fuente.php)) que contiene el texto exacto de la cita. Solo se ignoran los saltos de línea y los espacios repetidos: la puntuación y las tildes cuentan. Si no, `dudoso`, con lo que falló.
-- **Alcance `etiquetas`**: las etiquetas deben reconstruir el texto y coincidir, palabra por palabra y en su lugar, con las de un **segundo etiquetador independiente** (`datos/segundo-etiquetador.json`, con su `herramienta` y las `etiquetas` por id). Con el acuerdo mínimo (90 % por defecto, `--min-acuerdo=`) es `correcto`; con menos, `dudoso` y la nota nombra las palabras que difieren. Sin ese archivo no pone fila de etiquetas.
+- **Alcance `cita`** (solo en citas `verificada`): `correcto` si al menos dos fuentes de **dominios distintos** traen un `extracto` (una ruta bajo `datos/` con el texto bajado por [`bin/bajar-fuente.php`](../bin/bajar-fuente.php)) que contiene el texto exacto de la cita. Solo se ignoran los saltos de línea y los espacios repetidos: la puntuación y las tildes cuentan. Si no, `dudoso`, con lo que falló.
+- **Alcance `etiquetas`**: las etiquetas deben reconstruir el texto y coincidir, palabra por palabra y en su lugar, con las de un **segundo etiquetador independiente** (`datos/dinamicos/segundo-etiquetador.json`, con su `herramienta` y las `etiquetas` por id). Con el acuerdo mínimo (90 % por defecto, `--min-acuerdo=`) es `correcto`; con menos, `dudoso` y la nota nombra las palabras que difieren. Sin ese archivo no pone fila de etiquetas.
 - **Nunca levanta el bloqueo de una persona.** Si alguien dejó un elemento en `corregir` o `dudoso`, el revisor automático no escribe nada sobre él, y solo edita su propia fila (una por alcance y elemento). Un `dudoso` suyo bloquea como cualquier otro hasta que lo resuelva quien mantiene el proyecto, o hasta que el propio revisor, tras corregirse los datos, lo cambie a `correcto`.
 
 ```bash
@@ -47,7 +47,7 @@ Hoy no hay ninguna cita verificada, así que no escribe nada.
 
 ## Cómo añadir una revisión
 
-1. Añade tus filas al final de `revisiones.csv`, en un PR o pasándoselas a quien mantiene el proyecto.
+1. Añade tus filas al final de `datos/dinamicos/revisiones.csv`, en un PR o pasándoselas a quien mantiene el proyecto.
 2. Comprueba el registro:
 
    ```bash
@@ -56,7 +56,7 @@ Hoy no hay ninguna cita verificada, así que no escribe nada.
 
    La CI lo corre en cada PR que toque esta carpeta.
 
-Hoy lo único revisable son las **etiquetas de las frases de prueba** del prototipo (`spa-1`, `spa-2`, `eng-1`, `eng-2`, `deu-1`, `deu-2`, con alcance `etiquetas`). Sin revisores de otros idiomas, solo tienen quién las revise las de `spa`; las de `eng` y `deu` esperan a que aparezca alguien. Las 6 citas candidatas (`spa-c1` a `spa-c6`, en `datos/citas.json`) ya tienen id, pero **todavía no tienen texto**, así que no hay nada que revisar en ellas; con alcance `cita` se podrán revisar cuando estén verificadas.
+Hoy lo único revisable son las **etiquetas de las frases de prueba** del prototipo (`spa-1`, `spa-2`, `eng-1`, `eng-2`, `deu-1`, `deu-2`, con alcance `etiquetas`). Sin revisores de otros idiomas, solo tienen quién las revise las de `spa`; las de `eng` y `deu` esperan a que aparezca alguien. Las 6 citas candidatas (`spa-c1` a `spa-c6`, en `datos/dinamicos/citas.json`) ya tienen id, pero **todavía no tienen texto**, así que no hay nada que revisar en ellas; con alcance `cita` se podrán revisar cuando estén verificadas.
 
 ## Qué no hace
 

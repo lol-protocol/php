@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Las reglas de revisiones.csv: columnas, alcances, veredictos y que cada fila nombre algo que existe y se pueda
+ * Las reglas de datos/dinamicos/revisiones.csv: columnas, alcances, veredictos y que cada fila nombre algo que existe y se pueda
  * revisar. El registro es el mismo formato que el de Listado-colores/, con las citas en lugar de los colores.
  */
 

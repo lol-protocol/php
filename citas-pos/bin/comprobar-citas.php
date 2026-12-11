@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Valida datos/dinamicos/citas.json: que cada cita tenga la ficha completa de CRITERIOS.md y que ninguna
+ * Valida datos/dinamicos/citas.json: que cada cita tenga la ficha completa de docs/CRITERIOS.md y que ninguna
  * figure como «verificada» sin texto exacto, edición y dos fuentes independientes.
  *
  *   php citas-pos/bin/comprobar-citas.php            # valida citas-pos/datos/dinamicos/citas.json

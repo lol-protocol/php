@@ -12,7 +12,7 @@ const VEREDICTOS_QUE_APRUEBAN = ['correcto', 'corregido'];
 const VEREDICTOS_QUE_BLOQUEAN = ['corregir', 'dudoso'];
 
 /**
- * Lee revisiones.csv: la cabecera y cada fila con su número de línea (la cabecera es la 1; las vacías se saltan).
+ * Lee datos/dinamicos/revisiones.csv: la cabecera y cada fila con su número de línea (la cabecera es la 1; las vacías se saltan).
  *
  * @return array{cabecera: list<string|null>, filas: list<array{int, list<string|null>}>}
  */

@@ -71,7 +71,7 @@ function main(array $argv): int
             fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
             return 1;
         }
-        echo "$pendientes fila(s) escrita(s) en revisiones.csv.\n";
+        echo "$pendientes fila(s) escrita(s) en datos/dinamicos/revisiones.csv.\n";
         return 0;
     }
     echo "$pendientes fila(s) por poner o cambiar" . ($modo === 'comprobar' ? ".\n" : " (con --escribir se escriben).\n");

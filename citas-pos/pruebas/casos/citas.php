@@ -12,7 +12,7 @@ $pruebas['Los datos del repositorio pasan todos los comprobadores'] = function (
     pasa(correr(RAIZ . '/bin/comprobar-revisiones.php'), 'Registro correcto');
 };
 
-$pruebas['datos/idiomas.json tiene 30 idiomas, con códigos de 3 y de 2 letras únicos'] = function (): void {
+$pruebas['datos/estaticos/idiomas.json tiene 30 idiomas, con códigos de 3 y de 2 letras únicos'] = function (): void {
     $idiomas = leerJson(RAIZ . '/datos/estaticos/idiomas.json')['idiomas'];
     igual(30, count($idiomas));
     foreach (['codigo' => '/^[a-z]{3}$/', 'codigo2' => '/^[a-z]{2}$/'] as $campo => $patron) {
@@ -106,7 +106,7 @@ $pruebas['comprobar-citas: un signo suelto («—») no cuenta como palabra'] = 
 $pruebas['comprobar-citas: el mensaje dice «1 palabra» en singular'] = function (): void {
     rechaza(correrComprobarCitas([verificada('spa-p3', ['texto' => 'Hola'])]), 'el texto tiene 1 palabra;');
 };
-$pruebas['datos/idiomas.json: solo el chino, el japonés y el tailandés van sin espacios'] = function (): void {
+$pruebas['datos/estaticos/idiomas.json: solo el chino, el japonés y el tailandés van sin espacios'] = function (): void {
     $sin = array_column(array_filter(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], static fn (array $i): bool => !empty($i['sin_espacios'])), 'codigo');
     sort($sin);
     igual(['jpn', 'tha', 'zho'], $sin);

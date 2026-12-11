@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Genera generado/prototipo.html (un solo archivo, sin servidor ni conexión) a partir de
- * datos/paleta.json y datos/ejemplos.json.
+ * datos/estaticos/paleta.json y datos/estaticos/ejemplos.json.
  *
  *   php citas-pos/bin/prototipo.php              # escribe generado/prototipo.html
  *   php citas-pos/bin/prototipo.php --comprobar  # falla si lo guardado no coincide con lo que se generaría

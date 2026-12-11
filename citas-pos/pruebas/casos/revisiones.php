@@ -61,7 +61,7 @@ $pruebas['comprobar-revisiones rechaza una cabecera incorrecta'] = function (): 
 };
 
 // Los documentos repiten datos y reglas del código: que no se desalineen sin que nada falle.
-$pruebas['CRITERIOS.md: la tabla de idiomas coincide con datos/idiomas.json'] = function (): void {
+$pruebas['CRITERIOS.md: la tabla de idiomas coincide con datos/estaticos/idiomas.json'] = function (): void {
     $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
     preg_match_all('/`([a-z]{3})` · `([a-z]{2})` \| ([^|]+?) \|/u', $doc . ' |', $m, PREG_SET_ORDER);
     $enDoc = [];
@@ -79,7 +79,7 @@ $pruebas['CRITERIOS.md: la tabla de idiomas coincide con datos/idiomas.json'] = 
     }
     ksort($enDoc);
     ksort($enDatos);
-    igual($enDatos, $enDoc, 'la tabla de idiomas de CRITERIOS.md no coincide con datos/idiomas.json');
+    igual($enDatos, $enDoc, 'la tabla de idiomas de CRITERIOS.md no coincide con datos/estaticos/idiomas.json');
 };
 $pruebas['CRITERIOS.md: las 17 categorías UPOS figuran en la tabla'] = function (): void {
     $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');

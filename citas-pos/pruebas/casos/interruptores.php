@@ -84,7 +84,7 @@ $pruebas['render --interruptores: lo que quedó de un canal ya apagado se quita'
     igual([], array_values(array_filter(archivosBajo($out), fn (string $a): bool => str_ends_with($a, '.correo.html'))));
 };
 
-$pruebas['render --interruptores exige otra carpeta de salida y no toca salida/'] = function (): void {
+$pruebas['render --interruptores exige otra carpeta de salida y no toca generado/piezas/'] = function (): void {
     $dir = proyecto();
     $antes = archivosBajo($dir . '/generado/piezas');
     $int = interruptoresDePrueba(['pos.citas' => true]);
