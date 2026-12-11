@@ -11,11 +11,13 @@ use PortadasSvg\Dibujo\Plantillas\Ilustrada;
 use PortadasSvg\Dibujo\Plantillas\Sobria;
 use PortadasSvg\Dibujo\Plantillas\Tipografica;
 use PortadasSvg\Dibujo\Rasgos\Contratapa;
+use PortadasSvg\Dibujo\Rasgos\Escritura;
 use PortadasSvg\Dibujo\Rasgos\Imagenes;
 use PortadasSvg\Dibujo\Rasgos\Lomo;
 use PortadasSvg\Dibujo\Rasgos\Paletas;
 use PortadasSvg\Dibujo\Rasgos\Rotulos;
 use PortadasSvg\Dibujo\Rasgos\Solapas;
+use PortadasSvg\Dibujo\Rasgos\Titulos;
 use PortadasSvg\Libro\Libro;
 use PortadasSvg\Texto\Anchos;
 use PortadasSvg\Texto\Fuentes;
@@ -42,8 +44,10 @@ abstract class Plantilla
     use Imagenes;
     use Lomo;
     use Paletas;
+    use Escritura;
     use Rotulos;
     use Solapas;
+    use Titulos;
 
     /** Espacio entre el borde del corte y el texto. */
     protected const MARGEN = 16.0;
