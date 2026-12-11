@@ -2,7 +2,7 @@
 import re
 import subprocess
 
-from rutas import RAIZ
+from nucleo.rutas import RAIZ
 
 from .calidad import evaluar
 from .descripcion import describir
@@ -17,7 +17,7 @@ LENGUAJES = {".py": "Python", ".yaml": "YAML", ".json": "JSON", ".md": "Markdown
              ".html": "HTML", ".txt": "Texto", ".ini": "INI", ".tsv": "TSV", ".ttf": "Fuente", ".otf": "Fuente",
              ".png": "PNG", ".jpg": "JPG", ".gitignore": "Texto"}
 BINARIOS = (".ttf", ".otf", ".png", ".jpg")
-GENERADOS = ("catalog/muestras/", "catalog/manifest.json", "marca/", "tests/hashes_referencia.json", "manifiesto.tsv")
+GENERADOS = ("catalog/muestras/", "catalog/manifest.json", "marca/", "tests/catalogo/hashes_referencia.json", "manifiesto.tsv")
 NO_APLICA = "—"
 
 

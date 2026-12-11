@@ -1,5 +1,5 @@
 """El manifiesto como TSV: se arma desde los archivos y se compara con el guardado."""
-from rutas import RAIZ
+from nucleo.rutas import RAIZ
 
 from .filas import COLUMNAS, archivos, fila
 

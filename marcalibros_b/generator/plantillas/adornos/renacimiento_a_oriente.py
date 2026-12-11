@@ -1,6 +1,6 @@
 """Adornos de Renacimiento, Ilustración, Expresionismo, Surrealismo y Literaturas de Oriente."""
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 from ..geometria import _arco_grueso, _borde, _p
 
 

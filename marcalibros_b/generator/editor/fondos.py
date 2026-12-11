@@ -4,7 +4,7 @@ from functools import lru_cache
 from PIL import Image
 
 from plantillas import CONSTRUCTORES, NOMBRES_ARQUETIPOS, PALETAS
-from rutas import del_catalogo
+from nucleo.rutas import del_catalogo
 
 from .subidas import ErrorEditor
 

@@ -1,7 +1,7 @@
 """Biblioteca de motivos: la muerte, el tiempo y el poder."""
 import math
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 from ..geometria import _suelo
 
 

@@ -1,7 +1,7 @@
 """El CSV prellenado con los ids que Gutendex da sin ambigüedad."""
 import csv
 
-import gutenberg_manual
+from csv_gutenberg.lista import CAMPOS, filas as filas_de_lista
 from modelo import anios_de_vida, autor_del_libro, obra_base, obras_del_libro
 
 from .consulta import consultar
@@ -25,7 +25,7 @@ def prellenar(config, buscar=consultar, movimiento=None):
       mismo título: se toma la más descargada); sin candidatos o con títulos distintos, se deja en blanco;
     - tema «de» otra obra: el id de esa obra, solo si ella quedó verificada;
     - autor sin ningún libro y muerto después de 1955: `no_disponible`. Gutendex no da ids de autor: los demás quedan en blanco."""
-    filas = {f["pieza"] or f["autor"]: f for f in gutenberg_manual.filas(config)}
+    filas = {f["pieza"] or f["autor"]: f for f in filas_de_lista(config)}
     for mov in config["movimientos"]:
         if movimiento and mov["id"] != movimiento:
             continue
@@ -62,6 +62,6 @@ def prellenar(config, buscar=consultar, movimiento=None):
 def escribir_csv(filas, ruta):
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with open(ruta, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, gutenberg_manual.CAMPOS)
+        w = csv.DictWriter(f, CAMPOS)
         w.writeheader()
         w.writerows(filas)

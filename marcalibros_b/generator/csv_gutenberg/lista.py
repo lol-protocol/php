@@ -1,6 +1,6 @@
 """El CSV de revisión: una fila por autor y por obra."""
 import urllib.parse
-from rutas import RAIZ, CATALOGO
+from nucleo.rutas import RAIZ, CATALOGO
 
 
 

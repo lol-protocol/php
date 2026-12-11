@@ -5,9 +5,9 @@ import editor
 import modelo
 import plantillas
 import qa
-import regiones as regiones_mod
-from scene import ALTO, ANCHO, CELDA_REVISION, FRANJA_CENTRAL
-from rutas import CATALOGO, RAIZ, cargar_json, cargar_yaml, entradas_del_manifest, taxonomia  # noqa: F401  (RAIZ lo importan sus vecinos)
+from nucleo import regiones as regiones_mod
+from nucleo.escena import ALTO, ANCHO, CELDA_REVISION, FRANJA_CENTRAL
+from nucleo.rutas import CATALOGO, RAIZ, cargar_json, cargar_yaml, entradas_del_manifest, taxonomia  # noqa: F401  (RAIZ lo importan sus vecinos)
 
 
 

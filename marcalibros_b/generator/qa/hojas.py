@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 
 
 def _fuente(tam):

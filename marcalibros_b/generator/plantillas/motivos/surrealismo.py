@@ -1,6 +1,6 @@
 """Motivos del Surrealismo."""
 
-from scene import ALTO, suave
+from nucleo.escena import ALTO, suave
 from ..geometria import _p, _suelo, _x
 
 

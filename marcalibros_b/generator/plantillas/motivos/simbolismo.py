@@ -1,7 +1,7 @@
 """Motivos del Simbolismo."""
 import math
 
-from scene import ALTO, mover, suave
+from nucleo.escena import ALTO, mover, suave
 from ..geometria import _suelo, _x
 
 

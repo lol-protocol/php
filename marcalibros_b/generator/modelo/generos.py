@@ -1,7 +1,7 @@
 """Géneros como eje del catálogo: a qué género pertenece una obra."""
 from functools import lru_cache
 
-from rutas import del_catalogo
+from nucleo.rutas import del_catalogo
 
 from .libros import obra_base
 

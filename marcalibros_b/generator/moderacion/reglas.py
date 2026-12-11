@@ -3,7 +3,7 @@ import re
 from datetime import datetime, timezone
 from functools import lru_cache
 
-from rutas import del_catalogo
+from nucleo.rutas import del_catalogo
 
 
 

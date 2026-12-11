@@ -1,6 +1,6 @@
 """Motivos de Romanticismo (2/2): velero, castillo, árbol, catedral, rayo, cruz y estrellas."""
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 
 
 def _velero(esc, rng, p, altura):

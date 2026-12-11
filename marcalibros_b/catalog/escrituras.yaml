@@ -1,6 +1,6 @@
 # Escrituras no latinas: qué fuente libre (Noto, SIL OFL) dibuja cada idioma y cómo se parte el texto.
 # `muestra` es un verso conocido de dominio público: se usa en las pruebas y siempre entra en el
-# subconjunto de la fuente (generator/subconjuntos.py añade además las frases de ese idioma).
+# subconjunto de la fuente (generator/bin/subconjuntos.py añade además las frases de ese idioma).
 # `corte`: «palabra» parte por espacios; «caracter» parte entre cualquier par de caracteres (CJK).
 # `tam` (opcional): tamaño de la frase en px; sin él, 15 como el latín. El CJK va a 17 porque a 15 se lee peor.
 fuentes:

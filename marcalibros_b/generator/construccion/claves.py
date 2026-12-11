@@ -10,13 +10,13 @@ from .asignacion import combinacion
 
 
 # Módulos que dibujan las piezas. Los demás (editor, modelo, marca, revisión, Gutenberg) no cambian el
-# catálogo: tocarlos no debe invalidar la caché de las 2000 piezas. tests/test_hash_cache.py comprueba
-# que esta lista cubre todo lo que build.py importa.
-MODULOS_DE_RENDER = ("build", "color", "construccion", "muestreo", "plantillas", "qa", "regiones", "render_raster", "render_svg", "rutas", "scene", "texto")
+# catálogo: tocarlos no debe invalidar la caché de las 2000 piezas. tests/catalogo/test_hash_cache.py comprueba
+# que esta lista cubre todo lo que bin/construir.py importa.
+MODULOS_DE_RENDER = ("bin/construir", "construccion", "nucleo", "plantillas", "qa", "texto")
 
 
 def archivos_de_modulo(modulo):
-    """Los .py de un módulo de render: su archivo o, si es un paquete (plantillas/), todos los suyos."""
+    """Los .py de un módulo de render: su archivo (bin/construir) o, si es un paquete (plantillas/), todos los suyos."""
     base = ajustes.RAIZ / "generator"
     if (base / f"{modulo}.py").exists():
         return [base / f"{modulo}.py"]

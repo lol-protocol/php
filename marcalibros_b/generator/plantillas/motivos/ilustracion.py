@@ -1,7 +1,7 @@
 """Motivos de la Ilustración."""
 import math
 
-from scene import ALTO
+from nucleo.escena import ALTO
 from ..geometria import _p, _suelo, _x
 
 

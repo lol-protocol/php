@@ -1,7 +1,7 @@
 """Motivos del Barroco."""
 import math
 
-from scene import ANCHO
+from nucleo.escena import ANCHO
 from ..geometria import _suelo, _x
 
 
