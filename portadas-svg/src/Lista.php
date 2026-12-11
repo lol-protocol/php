@@ -39,8 +39,8 @@ final class Lista
      */
     public static function leer(string $ruta, bool $omitirErrores = false, ?callable $aviso = null): array
     {
-        $contenido = is_file($ruta) && is_readable($ruta) ? file_get_contents($ruta) : false;
-        if ($contenido === false) {
+        $contenido = Archivos::leerONulo($ruta);
+        if ($contenido === null) {
             throw new \InvalidArgumentException("$ruta: no existe o no se puede leer.");
         }
         if (str_starts_with($contenido, "\xEF\xBB\xBF")) {
