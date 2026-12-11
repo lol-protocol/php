@@ -1,4 +1,4 @@
-// GENERADO por generar.js desde datos/modelo.json: no lo edites a mano.
+// GENERADO por herramientas/generar.js desde datos/estatico/modelo.json: no lo edites a mano.
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica();
   else raiz.EfemeridesDatos = fabrica();

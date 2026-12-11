@@ -1,7 +1,7 @@
-"""Pruebas de herramientas/tablas-jpl.py sin red: se arma una página como la de JPL a partir de datos/modelo.json y se
+"""Pruebas de herramientas/tablas-jpl.py sin red: se arma una página como la de JPL a partir de datos/estatico/modelo.json y se
 comprueba que el script la lee de vuelta idéntica, que detecta un cambio y que falla con claridad ante lo que no entiende.
 
-    python3 -I -m unittest discover -s pruebas -p 'test_*.py'
+    python3 -I -m unittest discover -s pruebas/herramientas -p 'test_*.py'
 """
 import importlib.util
 import json
@@ -12,9 +12,9 @@ import unittest
 from decimal import Decimal
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
+RAIZ = Path(__file__).resolve().parent.parent.parent
 SCRIPT = RAIZ / "herramientas" / "tablas-jpl.py"
-MODELO = json.loads((RAIZ / "datos" / "modelo.json").read_text(encoding="utf-8"))
+MODELO = json.loads((RAIZ / "datos" / "estatico" / "modelo.json").read_text(encoding="utf-8"))
 INGLES = {"mercurio": "Mercury", "venus": "Venus", "tierra_luna": "EM Bary", "marte": "Mars", "jupiter": "Jupiter",
           "saturno": "Saturn", "urano": "Uranus", "neptuno": "Neptune"}
 
@@ -118,11 +118,11 @@ class TablasJpl(unittest.TestCase):
             self.assertNotIn("Traceback", r.stderr)
 
     def test_argumento_desconocido_sale_con_2_sin_tocar_el_modelo(self):
-        antes = (RAIZ / "datos" / "modelo.json").read_bytes()
+        antes = (RAIZ / "datos" / "estatico" / "modelo.json").read_bytes()
         r = subprocess.run([sys.executable, "-I", str(SCRIPT), "--comprobr"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
         self.assertIn("Argumento desconocido", r.stderr)
-        self.assertEqual((RAIZ / "datos" / "modelo.json").read_bytes(), antes)
+        self.assertEqual((RAIZ / "datos" / "estatico" / "modelo.json").read_bytes(), antes)
 
 
 if __name__ == "__main__":
