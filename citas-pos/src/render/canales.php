@@ -5,8 +5,8 @@ declare(strict_types=1);
 /**
  * Qué canales de citas se generan según los interruptores del repositorio (`interruptores/`, función `pos.citas`).
  *
- * Solo lo usa `render.php --interruptores=<carpeta> --salida=<carpeta>`: sin esas opciones, citas-pos no lee nada de fuera.
- * Un canal se genera si la función `pos.citas` y su opción (`sitio`, `correo` o `juego`) están encendidas.
+ * Solo lo usa `render.php --interruptores=<carpeta> --destino=<carpeta>`: sin esas opciones, citas-pos no lee nada de
+ * fuera. Un canal se genera si la función `pos.citas` y su opción (`sitio`, `correo` o `juego`) están encendidas.
  */
 
 /** Los canales de `pos.citas`, que son también las opciones de la función. */
@@ -28,11 +28,11 @@ function canalesActivosDeInterruptores(string $carpeta): array
     if (!class_exists(\LolProtocol\Interruptores\Interruptores::class, false)) {
         require_once $fuente;
     }
-    $cat = new \LolProtocol\Interruptores\Interruptores("$carpeta/catalogo.json", "$carpeta/var/estado.json");
+    $interruptores = new \LolProtocol\Interruptores\Interruptores("$carpeta/catalogo.json", "$carpeta/var/estado.json");
 
     $activos = [];
     foreach (CANALES_DE_CITAS as $canal) {
-        if ($cat->activo('pos.citas') && $cat->activo("pos.citas:{$canal}")) {
+        if ($interruptores->activo('pos.citas') && $interruptores->activo("pos.citas:{$canal}")) {
             $activos[] = $canal;
         }
     }
@@ -42,14 +42,14 @@ function canalesActivosDeInterruptores(string $carpeta): array
 /**
  * Deja solo los archivos de los canales encendidos. La hoja del sitio (`citas-pos.css`) la usan el sitio y el juego.
  *
- * @param array<string, string> $archivos ruta relativa a salida/ => contenido
+ * @param array<string, string> $archivos ruta relativa a la carpeta de piezas => contenido
  * @param list<string> $canales los canales encendidos
  * @return array<string, string>
  * @throws RuntimeException si un archivo no es de ningún canal conocido: mejor parar que publicar algo sin saber de quién es
  */
 function filtrarPorCanales(array $archivos, array $canales): array
 {
-    $salida = [];
+    $filtrados = [];
     foreach ($archivos as $ruta => $contenido) {
         if (str_ends_with($ruta, '.correo.html')) {
             $necesita = ['correo'];
@@ -63,8 +63,8 @@ function filtrarPorCanales(array $archivos, array $canales): array
             throw new RuntimeException("«{$ruta}» no es de ningún canal conocido (sitio, correo o juego): agrégalo a filtrarPorCanales().");
         }
         if (array_intersect($necesita, $canales) !== []) {
-            $salida[$ruta] = $contenido;
+            $filtrados[$ruta] = $contenido;
         }
     }
-    return $salida;
+    return $filtrados;
 }

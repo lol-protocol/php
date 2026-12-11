@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 const RAIZ = __DIR__ . '/..';
 
-require_once RAIZ . '/bin/lib/comun.php';
+require_once RAIZ . '/src/cargar.php';
 
 /** El «hoy» con el que corren los scripts en las pruebas, para que no dependan del reloj (ver CITAS_POS_HOY). */
 const HOY_EN_PRUEBAS = '2026-11-06';
@@ -182,7 +182,7 @@ function palabrasDe(int $n): string
 }
 
 /** @param list<array<string, mixed>> $citas */
-function validarCitas(array $citas, ?string $hoy = null): array
+function correrComprobarCitas(array $citas, ?string $hoy = null): array
 {
     $archivo = temporal() . '/citas.json';
     escribirJson($archivo, ['citas' => $citas]);
@@ -191,7 +191,7 @@ function validarCitas(array $citas, ?string $hoy = null): array
 
 // --- revisiones --------------------------------------------------------------------------------
 
-function validarRevisiones(string $filas, string $cabecera = 'idioma,alcance,elemento,veredicto,revisor,fecha,nota', ?string $hoy = null, ?string $proyecto = null): array
+function correrComprobarRevisiones(string $filas, string $cabecera = 'idioma,alcance,elemento,veredicto,revisor,fecha,nota', ?string $hoy = null, ?string $proyecto = null): array
 {
     $archivo = temporal() . '/revisiones.csv';
     file_put_contents($archivo, $cabecera . "\n" . $filas);
@@ -240,7 +240,7 @@ function verificadaEnChino(array $cambios = []): array
 $pasan['una verificada en chino de 7 palabras (la coma no cuenta)'] = [verificadaEnChino()];
 foreach ($pasan as $nombre => $citas) {
     $pruebas["comprobar-citas acepta $nombre"] = function () use ($citas): void {
-        pasa(validarCitas($citas), 'Citas correctas');
+        pasa(correrComprobarCitas($citas), 'Citas correctas');
     };
 }
 
@@ -277,15 +277,15 @@ $rechazan = [
 $rechazan['una verificada en chino con 3 palabras'] = [[verificadaEnChino(['texto' => '春眠不', 'etiquetas' => [['春眠', 'NOUN'], ['不', 'ADV']]])], 'el texto tiene 2 palabras'];
 foreach ($rechazan as $nombre => [$citas, $mensaje]) {
     $pruebas["comprobar-citas rechaza $nombre"] = function () use ($citas, $mensaje): void {
-        rechaza(validarCitas($citas), $mensaje);
+        rechaza(correrComprobarCitas($citas), $mensaje);
     };
 }
 
-// aprobadas(): lo que cuenta como revisado para el generador.
+// elementosAprobados(): lo que cuenta como revisado para el generador.
 $pruebas['aprobadas: correcto y corregido aprueban'] = function (): void {
     $archivo = temporal() . '/r.csv';
     file_put_contents($archivo, "idioma,alcance,elemento,veredicto,revisor,fecha,nota\nspa,cita,spa-1,correcto,Ana,2026-10-26,\nspa,cita,spa-2,corregido,Ana,2026-10-26,\n");
-    igual(['spa|cita|spa-1' => true, 'spa|cita|spa-2' => true], aprobadas($archivo));
+    igual(['spa|cita|spa-1' => true, 'spa|cita|spa-2' => true], elementosAprobados($archivo));
 };
 $pruebas['aprobadas: un «corregir» o «dudoso» de otro revisor bloquea aunque haya un «correcto»'] = function (): void {
     $archivo = temporal() . '/r.csv';
@@ -293,16 +293,16 @@ $pruebas['aprobadas: un «corregir» o «dudoso» de otro revisor bloquea aunque
         . "spa,cita,spa-1,correcto,Ana,2026-10-26,\nspa,cita,spa-1,corregir,Bob,2026-10-26,cambia una coma\n"
         . "spa,cita,spa-2,dudoso,Bob,2026-10-26,no sé\nspa,cita,spa-2,correcto,Ana,2026-10-26,\n"
         . "spa,cita,spa-3,correcto,Ana,2026-10-26,\n");
-    igual(['spa|cita|spa-3' => true], aprobadas($archivo));
+    igual(['spa|cita|spa-3' => true], elementosAprobados($archivo));
 };
 
 // El largo del texto: un signo suelto no es una palabra, y en singular se dice «palabra».
 $pruebas['comprobar-citas: un signo suelto («—») no cuenta como palabra'] = function (): void {
-    rechaza(validarCitas([verificada('spa-p1', ['texto' => 'Una — frase — de — prueba — con'])]), 'el texto tiene 5 palabras');
-    pasa(validarCitas([verificada('spa-p2', ['texto' => 'Una — frase — de — prueba con seis'])]), 'Citas correctas');
+    rechaza(correrComprobarCitas([verificada('spa-p1', ['texto' => 'Una — frase — de — prueba — con'])]), 'el texto tiene 5 palabras');
+    pasa(correrComprobarCitas([verificada('spa-p2', ['texto' => 'Una — frase — de — prueba con seis'])]), 'Citas correctas');
 };
 $pruebas['comprobar-citas: el mensaje dice «1 palabra» en singular'] = function (): void {
-    rechaza(validarCitas([verificada('spa-p3', ['texto' => 'Hola'])]), 'el texto tiene 1 palabra;');
+    rechaza(correrComprobarCitas([verificada('spa-p3', ['texto' => 'Hola'])]), 'el texto tiene 1 palabra;');
 };
 $pruebas['datos/idiomas.json: solo el chino, el japonés y el tailandés van sin espacios'] = function (): void {
     $sin = array_column(array_filter(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], static fn (array $i): bool => !empty($i['sin_espacios'])), 'codigo');
@@ -312,9 +312,9 @@ $pruebas['datos/idiomas.json: solo el chino, el japonés y el tailandés van sin
 $pruebas['comprobar-citas: un japonés sin etiquetas se cuenta con intl (o avisa de que hacen falta las etiquetas)'] = function (): void {
     $japones = verificada('jpn-i1', ['idioma' => 'jpn', 'texto' => '今日は天気がいいので散歩に行きます']);
     if (class_exists('IntlBreakIterator')) {
-        pasa(validarCitas([$japones]), 'Citas correctas');
+        pasa(correrComprobarCitas([$japones]), 'Citas correctas');
     } else {
-        rechaza(validarCitas([$japones]), 'hacen falta las etiquetas');
+        rechaza(correrComprobarCitas([$japones]), 'hacen falta las etiquetas');
     }
 };
 
@@ -343,24 +343,24 @@ foreach ([
     'gutenberg.org y www.gutenberg.org' => ['gutenberg.org', 'www.gutenberg.org'],
 ] as $nombre => [$a, $b]) {
     $pruebas["comprobar-citas rechaza dos fuentes que son del mismo sitio: $nombre"] = function () use ($a, $b): void {
-        rechaza(validarCitas([verificada('spa-m1', ['fuentes' => [fuente($a), fuente($b)]])]), 'al menos dos fuentes de sitios distintos');
+        rechaza(correrComprobarCitas([verificada('spa-m1', ['fuentes' => [fuente($a), fuente($b)]])]), 'al menos dos fuentes de sitios distintos');
     };
 }
 $pruebas['comprobar-citas acepta dos fuentes de sitios distintos'] = function (): void {
-    pasa(validarCitas([verificada('spa-m1', ['fuentes' => [fuente('www.gutenberg.org'), fuente('www.cervantesvirtual.com')]])]), 'Citas correctas');
+    pasa(correrComprobarCitas([verificada('spa-m1', ['fuentes' => [fuente('www.gutenberg.org'), fuente('www.cervantesvirtual.com')]])]), 'Citas correctas');
 };
 $pruebas['comprobar-citas rechaza una fuente cuya url no tiene dominio'] = function (): void {
-    rechaza(validarCitas([verificada('spa-m1', ['fuentes' => [array_merge(fuente('a.org'), ['url' => 'https:///x']), fuente('b.org')]])]), 'necesita una url con dominio');
+    rechaza(correrComprobarCitas([verificada('spa-m1', ['fuentes' => [array_merge(fuente('a.org'), ['url' => 'https:///x']), fuente('b.org')]])]), 'necesita una url con dominio');
 };
 
 // Las fechas y el año de corte salen de «hoy», que se fija para que las pruebas no dependan del reloj.
 $pruebas['comprobar-citas: el último año de fallecimiento avanza con el año (vida+100: el de hoy menos 101)'] = function (): void {
     $de = static fn (int $anio): array => [cita('spa-a1', ['fallecimiento' => $anio])];
-    pasa(validarCitas($de(1925), '2026-11-06'), 'Citas correctas');
-    rechaza(validarCitas($de(1926), '2026-11-06'), 'solo entran fallecidos hasta 1925');
-    rechaza(validarCitas($de(1926), '2026-12-31'), 'solo entran fallecidos hasta 1925');
-    pasa(validarCitas($de(1926), '2027-01-01'), 'Citas correctas');
-    rechaza(validarCitas($de(1927), '2027-01-01'), 'solo entran fallecidos hasta 1926');
+    pasa(correrComprobarCitas($de(1925), '2026-11-06'), 'Citas correctas');
+    rechaza(correrComprobarCitas($de(1926), '2026-11-06'), 'solo entran fallecidos hasta 1925');
+    rechaza(correrComprobarCitas($de(1926), '2026-12-31'), 'solo entran fallecidos hasta 1925');
+    pasa(correrComprobarCitas($de(1926), '2027-01-01'), 'Citas correctas');
+    rechaza(correrComprobarCitas($de(1927), '2027-01-01'), 'solo entran fallecidos hasta 1926');
 };
 $pruebas['ultimoAnioDeFallecimiento() sale del año de hoy'] = function (): void {
     foreach (['2026-11-06' => 1925, '2026-12-31' => 1925, '2027-01-01' => 1926, '2030-06-15' => 1929] as $hoy => $esperado) {
@@ -372,14 +372,14 @@ $pruebas['ultimoAnioDeFallecimiento() sale del año de hoy'] = function (): void
 };
 $pruebas['comprobar-citas: una fuente consultada después de hoy se rechaza, y la de hoy se acepta'] = function (): void {
     $con = static fn (string $fecha): array => [verificada('spa-f1', ['fuentes' => [array_merge(fuente('a.org'), ['consultada' => $fecha]), fuente('b.org')]])];
-    pasa(validarCitas($con('2026-11-06')), 'Citas correctas');
-    rechaza(validarCitas($con('2026-11-07')), 'la fuente 1 necesita');
-    rechaza(validarCitas($con('2099-01-01')), 'no posterior a hoy');
+    pasa(correrComprobarCitas($con('2026-11-06')), 'Citas correctas');
+    rechaza(correrComprobarCitas($con('2026-11-07')), 'la fuente 1 necesita');
+    rechaza(correrComprobarCitas($con('2099-01-01')), 'no posterior a hoy');
 };
 $pruebas['comprobar-revisiones: una revisión fechada después de hoy se rechaza, y la de hoy se acepta'] = function (): void {
-    pasa(validarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-11-06,\n"), '1 fila(s)');
-    rechaza(validarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-11-07,\n"), 'es posterior a hoy');
-    rechaza(validarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2099-01-01,\n"), 'es posterior a hoy');
+    pasa(correrComprobarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-11-06,\n"), '1 fila(s)');
+    rechaza(correrComprobarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-11-07,\n"), 'es posterior a hoy');
+    rechaza(correrComprobarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2099-01-01,\n"), 'es posterior a hoy');
 };
 $pruebas['una CITAS_POS_HOY que no es una fecha la avisan los dos validadores'] = function (): void {
     rechaza(correr(RAIZ . '/bin/comprobar-citas.php', [], 'ayer'), 'CITAS_POS_HOY');
@@ -389,24 +389,24 @@ $pruebas['una CITAS_POS_HOY que no es una fecha la avisan los dos validadores'] 
 // lang y escritura: lo que acaba en un atributo HTML.
 $pruebas['langValido y escrituraValida'] = function (): void {
     foreach (['es', 'eng', 'zh-Hans', 'sr-Latn'] as $bien) {
-        verdadero(langValido($bien), "lang $bien debía valer");
+        verdadero(esLangValido($bien), "lang $bien debía valer");
     }
     foreach (['', 'E', 'español', 'es"', 'es" onfocus="x', 'zh-hans', 'zh-Han', 'es-', ' es', "es\n"] as $mal) {
-        verdadero(!langValido($mal), 'lang «' . $mal . '» no debía valer');
+        verdadero(!esLangValido($mal), 'lang «' . $mal . '» no debía valer');
     }
     foreach (['Hans', 'Latn', 'Arab'] as $bien) {
-        verdadero(escrituraValida($bien), "escritura $bien debía valer");
+        verdadero(esEscrituraValida($bien), "escritura $bien debía valer");
     }
     foreach (['hans', 'HANS', 'Han', 'Hanss', '<script>', 'Han"', '', null, 5] as $mal) {
-        verdadero(!escrituraValida($mal), 'escritura ' . var_export($mal, true) . ' no debía valer');
+        verdadero(!esEscrituraValida($mal), 'escritura ' . var_export($mal, true) . ' no debía valer');
     }
 };
 $pruebas['comprobar-citas rechaza una escritura que no es un código ISO 15924, y acepta Hans'] = function (): void {
     foreach (['<script>x</script>', 'hans', 'Han', 'x" onfocus="y'] as $mala) {
-        rechaza(validarCitas([cita('spa-e1', ['escritura' => $mala])]), 'escritura debe ser un código ISO 15924');
+        rechaza(correrComprobarCitas([cita('spa-e1', ['escritura' => $mala])]), 'escritura debe ser un código ISO 15924');
     }
-    pasa(validarCitas([cita('spa-e1', ['escritura' => 'Latn'])]), 'Citas correctas');
-    pasa(validarCitas([cita('spa-e1', ['escritura' => null])]), 'Citas correctas');
+    pasa(correrComprobarCitas([cita('spa-e1', ['escritura' => 'Latn'])]), 'Citas correctas');
+    pasa(correrComprobarCitas([cita('spa-e1', ['escritura' => null])]), 'Citas correctas');
 };
 $pruebas['render y prototipo rechazan un lang que cerraría el atributo (en las frases de prueba)'] = function (): void {
     $dir = proyecto();
@@ -427,22 +427,22 @@ $pruebas['render rechaza una cita aprobada con una escritura que inyectaría atr
 
 // El registro solo admite revisar lo que ya existe.
 $pruebas['comprobar-revisiones rechaza revisar el texto o las etiquetas de una cita que aún no los tiene'] = function (): void {
-    rechaza(validarRevisiones("spa,cita,spa-c1,correcto,Ana,2026-10-26,\n"), 'aún no tiene texto que revisar con el alcance cita');
-    rechaza(validarRevisiones("spa,traduccion,spa-c1,correcto,Ana,2026-10-26,\n"), 'aún no tiene texto que revisar con el alcance traduccion');
-    rechaza(validarRevisiones("spa,etiquetas,spa-c1,correcto,Ana,2026-10-26,\n"), 'aún no tiene etiquetas que revisar con el alcance etiquetas');
+    rechaza(correrComprobarRevisiones("spa,cita,spa-c1,correcto,Ana,2026-10-26,\n"), 'aún no tiene texto que revisar con el alcance cita');
+    rechaza(correrComprobarRevisiones("spa,traduccion,spa-c1,correcto,Ana,2026-10-26,\n"), 'aún no tiene texto que revisar con el alcance traduccion');
+    rechaza(correrComprobarRevisiones("spa,etiquetas,spa-c1,correcto,Ana,2026-10-26,\n"), 'aún no tiene etiquetas que revisar con el alcance etiquetas');
 };
 $pruebas['comprobar-revisiones: una cita con texto admite revisar el texto, y sin etiquetas aún no admite revisar las etiquetas'] = function (): void {
     $dir = proyecto();
     $c = leerJson($dir . '/datos/dinamicos/citas.json');
     $c['citas'][] = verificada('spa-v2', ['texto' => 'Una frase de prueba con seis palabras']);
     escribirJson($dir . '/datos/dinamicos/citas.json', $c);
-    pasa(validarRevisiones("spa,cita,spa-v2,correcto,Ana,2026-10-26,\n", proyecto: $dir), '1 fila(s)');
-    rechaza(validarRevisiones("spa,etiquetas,spa-v2,correcto,Ana,2026-10-26,\n", proyecto: $dir), 'aún no tiene etiquetas que revisar');
+    pasa(correrComprobarRevisiones("spa,cita,spa-v2,correcto,Ana,2026-10-26,\n", proyecto: $dir), '1 fila(s)');
+    rechaza(correrComprobarRevisiones("spa,etiquetas,spa-v2,correcto,Ana,2026-10-26,\n", proyecto: $dir), 'aún no tiene etiquetas que revisar');
 };
 
 // Revisiones.
 $pruebas['comprobar-revisiones acepta filas correctas, con comillas y comas en la nota'] = function (): void {
-    pasa(validarRevisiones(
+    pasa(correrComprobarRevisiones(
         "spa,etiquetas,spa-1,correcto,Ana,2026-10-26,\n"
         . "spa,etiquetas,spa-2,corregir,Ana,2026-10-26,\"«no» aquí es ADV, no PART\"\n"
         . "eng,etiquetas,eng-1,dudoso,Bob,2026-10-26,\"¿\"\"small\"\" ADJ o NOUN?\"\n"
@@ -452,7 +452,7 @@ $pruebas['comprobar-revisiones acepta filas correctas, con comillas y comas en l
     ), '5 fila(s)');
 };
 $pruebas['comprobar-revisiones acepta una fecha de año bisiesto'] = function (): void {
-    pasa(validarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2024-02-29,\n"), '1 fila(s)');
+    pasa(correrComprobarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2024-02-29,\n"), '1 fila(s)');
 };
 
 $filasMalas = [
@@ -472,14 +472,14 @@ $filasMalas = [
 ];
 foreach ($filasMalas as $nombre => [$filas, $mensaje]) {
     $pruebas["comprobar-revisiones rechaza $nombre"] = function () use ($filas, $mensaje): void {
-        rechaza(validarRevisiones($filas), $mensaje);
+        rechaza(correrComprobarRevisiones($filas), $mensaje);
     };
 }
 $pruebas['comprobar-revisiones acepta que dos revisores revisen lo mismo'] = function (): void {
-    pasa(validarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-10-26,\nspa,etiquetas,spa-1,correcto,Bob,2026-10-26,\n"), '2 fila(s)');
+    pasa(correrComprobarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-10-26,\nspa,etiquetas,spa-1,correcto,Bob,2026-10-26,\n"), '2 fila(s)');
 };
 $pruebas['comprobar-revisiones rechaza una cabecera incorrecta'] = function (): void {
-    rechaza(validarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-10-26,\n", 'idioma,alcance,elemento'), 'Cabecera incorrecta');
+    rechaza(correrComprobarRevisiones("spa,etiquetas,spa-1,correcto,Ana,2026-10-26,\n", 'idioma,alcance,elemento'), 'Cabecera incorrecta');
 };
 
 // Los documentos repiten datos y reglas del código: que no se desalineen sin que nada falle.
@@ -531,7 +531,7 @@ $pruebas['GUIA-REVISION.md: las filas de ejemplo del CSV pasan el validador del 
     $guia = (string) file_get_contents(RAIZ . '/docs/GUIA-REVISION.md');
     verdadero(preg_match('/```csv\n(.+?)```/s', $guia, $m) === 1, 'no encuentra el bloque csv de la guía');
     $filas = preg_replace('/^[ \t]+/m', '', $m[1]);
-    pasa(validarRevisiones((string) $filas), '2 fila(s)');
+    pasa(correrComprobarRevisiones((string) $filas), '2 fila(s)');
 };
 
 // Paleta, sobre una copia.
@@ -750,7 +750,7 @@ foreach ($casosDePuerta as $nombre => [$filas, $sale]) {
             verdadero(!str_contains($r[1], 'falta su revisión'), 'no debía avisar de revisión pendiente');
         } else {
             verdadero(!$hay, 'generó una cita sin revisión completa');
-            verdadero(str_contains($r[1], 'falta su revisión en revisiones.csv: spa-v1'), 'no avisó de la revisión pendiente: ' . $r[1]);
+            verdadero(str_contains($r[1], 'falta su revisión en datos/dinamicos/revisiones.csv: spa-v1'), 'no avisó de la revisión pendiente: ' . $r[1]);
         }
     };
 }
@@ -767,7 +767,6 @@ $pruebas['render no genera una cita sin verificar aunque tenga todas las revisio
 
 // --- render.php --interruptores: solo los canales que el interruptor pos.citas tiene encendidos -----------------
 
-require_once RAIZ . '/bin/lib/interruptores.php';
 
 /**
  * Una carpeta de interruptores de prueba: el código y el catálogo copiados, con el estado que se pida.
@@ -808,7 +807,7 @@ function archivosBajo(string $dir): array
 $pruebas['render --interruptores: solo escribe los canales encendidos'] = function (): void {
     $int = interruptoresDePrueba(['pos.citas' => true, 'pos.citas:sitio' => true]);
     $out = temporal() . '/generado/piezas';
-    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $int, '--salida=' . $out]), 'canales: sitio');
+    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $int, '--destino=' . $out]), 'canales: sitio');
     $archivos = archivosBajo($out);
     verdadero($archivos !== [], 'tenía que escribir las piezas del sitio');
     foreach ($archivos as $a) {
@@ -819,7 +818,7 @@ $pruebas['render --interruptores: solo escribe los canales encendidos'] = functi
 $pruebas['render --interruptores: el juego se lleva sus archivos y la hoja del sitio'] = function (): void {
     $int = interruptoresDePrueba(['pos.citas' => true, 'pos.citas:juego' => true]);
     $out = temporal() . '/generado/piezas';
-    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $int, '--salida=' . $out]), 'canales: juego');
+    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $int, '--destino=' . $out]), 'canales: juego');
     $archivos = archivosBajo($out);
     foreach (['citas-pos.css', 'citas-pos-juego.css', 'citas-pos-juego.js', 'demo-juego.html'] as $esperado) {
         verdadero(in_array($esperado, $archivos, true), "falta $esperado");
@@ -832,17 +831,17 @@ $pruebas['render --interruptores: el juego se lleva sus archivos y la hoja del s
 $pruebas['render --interruptores: con el interruptor de fábrica (pos.citas apagada) no sale nada'] = function (): void {
     $int = interruptoresDePrueba([]);
     $out = temporal() . '/generado/piezas';
-    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $int, '--salida=' . $out]), 'ninguno');
+    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $int, '--destino=' . $out]), 'ninguno');
     igual([], archivosBajo($out));
 };
 
 $pruebas['render --interruptores: lo que quedó de un canal ya apagado se quita'] = function (): void {
     $out = temporal() . '/generado/piezas';
     $dosCanales = interruptoresDePrueba(['pos.citas' => true, 'pos.citas:sitio' => true, 'pos.citas:correo' => true]);
-    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $dosCanales, '--salida=' . $out]));
+    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $dosCanales, '--destino=' . $out]));
     verdadero(count(array_filter(archivosBajo($out), fn (string $a): bool => str_ends_with($a, '.correo.html'))) > 0, 'primero tenía que haber correo');
     $soloSitio = interruptoresDePrueba(['pos.citas' => true, 'pos.citas:sitio' => true]);
-    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $soloSitio, '--salida=' . $out]));
+    pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $soloSitio, '--destino=' . $out]));
     igual([], array_values(array_filter(archivosBajo($out), fn (string $a): bool => str_ends_with($a, '.correo.html'))));
 };
 
@@ -852,24 +851,24 @@ $pruebas['render --interruptores exige otra carpeta de salida y no toca salida/'
     $int = interruptoresDePrueba(['pos.citas' => true]);
     [$codigo, $texto] = correr($dir . '/bin/render.php', ['--interruptores=' . $int]);
     igual(2, $codigo);
-    verdadero(str_contains($texto, '--salida'), 'no dice que falta --salida: ' . $texto);
-    [$codigo] = correr($dir . '/bin/render.php', ['--interruptores=' . $int, '--salida=' . $dir . '/generado/piezas']);
+    verdadero(str_contains($texto, '--destino'), 'no dice que falta --destino: ' . $texto);
+    [$codigo] = correr($dir . '/bin/render.php', ['--interruptores=' . $int, '--destino=' . $dir . '/generado/piezas']);
     igual(2, $codigo);
     igual($antes, archivosBajo($dir . '/generado/piezas'));
 };
 
-$pruebas['render --interruptores no se combina con --comprobar ni con --salida en --comprobar'] = function (): void {
+$pruebas['render --interruptores no se combina con --comprobar ni con --destino en --comprobar'] = function (): void {
     $int = interruptoresDePrueba([]);
-    [$codigo, $texto] = correr(RAIZ . '/bin/render.php', ['--comprobar', '--interruptores=' . $int, '--salida=' . temporal()]);
+    [$codigo, $texto] = correr(RAIZ . '/bin/render.php', ['--comprobar', '--interruptores=' . $int, '--destino=' . temporal()]);
     igual(2, $codigo);
     verdadero(str_contains($texto, '--comprobar'), $texto);
-    [$codigo] = correr(RAIZ . '/bin/render.php', ['--comprobar', '--salida=' . temporal()]);
+    [$codigo] = correr(RAIZ . '/bin/render.php', ['--comprobar', '--destino=' . temporal()]);
     igual(2, $codigo);
 };
 
 $pruebas['render --interruptores: un interruptor que no se puede leer corta antes de escribir'] = function (): void {
     $out = temporal() . '/generado/piezas';
-    [$codigo, $texto] = correr(RAIZ . '/bin/render.php', ['--interruptores=/no/existe', '--salida=' . $out]);
+    [$codigo, $texto] = correr(RAIZ . '/bin/render.php', ['--interruptores=/no/existe', '--destino=' . $out]);
     igual(2, $codigo);
     verdadero(str_contains($texto, 'interruptores'), $texto);
     verdadero(!is_dir($out), 'no tenía que crear la salida');
@@ -938,7 +937,7 @@ $pruebas['revisar-auto: dos extractos de sitios distintos con el texto exacto da
     igual(['spa', 'cita', 'spa-t1', 'correcto', 'auto:revisar-auto', HOY_EN_PRUEBAS], array_slice($filas[0][1], 0, 6));
     pasa(correr($dir . '/bin/comprobar-revisiones.php'), 'Registro correcto');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--comprobar']), 'no tiene nada que poner');
-    verdadero(isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'el «correcto» automático tenía que aprobar la cita');
+    verdadero(isset(elementosAprobados($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'el «correcto» automático tenía que aprobar la cita');
 };
 
 foreach ([
@@ -949,7 +948,7 @@ foreach ([
         $dir = proyectoConCitas([citaConExtractos()], $extractos);
         pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), $motivo);
         igual('dudoso', leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas'][0][1][3]);
-        verdadero(!isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'un «dudoso» no aprueba');
+        verdadero(!isset(elementosAprobados($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'un «dudoso» no aprueba');
     };
 }
 
@@ -1031,15 +1030,15 @@ $pruebas['revisar-auto: un «correcto» que ya no se puede comprobar pasa a «du
     $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
     $segundo = segundoEtiquetador(['spa-t1' => ETIQUETAS_DE_PRUEBA]);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . $segundo]), '2 fila(s)');
-    verdadero(isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'antes tenía que aprobar');
+    verdadero(isset(elementosAprobados($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'antes tenía que aprobar');
     rechaza(correr($dir . '/bin/revisar-auto.php', ['--comprobar', '--segundo=/no/existe.json']), 'OBSOLETA');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=/no/existe.json']), '1 fila(s)');
-    verdadero(!isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'ya no tenía que aprobar');
-    verdadero(isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'la cita sigue comprobable');
+    verdadero(!isset(elementosAprobados($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'ya no tenía que aprobar');
+    verdadero(isset(elementosAprobados($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'la cita sigue comprobable');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--comprobar', '--segundo=/no/existe.json']), 'no tiene nada que poner');
     pasa(correr($dir . '/bin/comprobar-revisiones.php'), 'Registro correcto');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . $segundo]), 'CAMBIAR'); // vuelve el segundo etiquetador: se recupera
-    verdadero(isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'recuperada');
+    verdadero(isset(elementosAprobados($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'recuperada');
 };
 
 $pruebas['revisar-auto: si la cita deja de estar verificada, su «correcto» pasa a «dudoso»'] = function (): void {
@@ -1047,7 +1046,7 @@ $pruebas['revisar-auto: si la cita deja de estar verificada, su «correcto» pas
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), '1 fila(s)');
     escribirJson($dir . '/datos/dinamicos/citas.json', ['citas' => [citaConExtractos(['estado' => 'sin-verificar'])]]);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'OBSOLETA');
-    verdadero(!isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'ya no tenía que aprobar');
+    verdadero(!isset(elementosAprobados($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'ya no tenía que aprobar');
 };
 
 $pruebas['revisar-auto: una ficha con fuentes mal formadas no rompe el script, da «dudoso»'] = function (): void {
@@ -1060,12 +1059,10 @@ $pruebas['revisar-auto: una ficha con fuentes mal formadas no rompe el script, d
 };
 
 $pruebas['fuentes: leerCabeceras toma la última respuesta y pasa los nombres a minúsculas'] = function (): void {
-    require_once RAIZ . '/bin/lib/fuentes.php';
     igual([200, ['retry-after' => '5']], leerCabeceras(['HTTP/1.1 301 Moved', 'Location: x', 'HTTP/1.1 200 OK', 'Retry-After: 5']));
 };
 
 $pruebas['fuentes: un 403 de Cloudflare es un bloqueo y no se reintenta; un 429, un 503 y un corte sí'] = function (): void {
-    require_once RAIZ . '/bin/lib/fuentes.php';
     verdadero(esBloqueoAntibots(403, ['server' => 'cloudflare']), 'server: cloudflare');
     verdadero(esBloqueoAntibots(403, ['cf-ray' => 'x']), 'cf-ray');
     verdadero(esBloqueoAntibots(200, ['cf-mitigated' => 'challenge']), 'cf-mitigated');
@@ -1080,7 +1077,6 @@ $pruebas['fuentes: un 403 de Cloudflare es un bloqueo y no se reintenta; un 429,
 };
 
 $pruebas['fuentes: contieneTexto ignora saltos de línea y espacios repetidos, pero no la puntuación ni las tildes'] = function (): void {
-    require_once RAIZ . '/bin/lib/fuentes.php';
     verdadero(contieneTexto("¿Qué es poesía?\n  dices, mientras clavas", '¿Qué es poesía? dices, mientras clavas'), 'el verso partido');
     verdadero(!contieneTexto('¿Qué es poesía? dices mientras clavas', '¿Qué es poesía? dices, mientras clavas'), 'falta una coma');
     verdadero(!contieneTexto('Que es poesia', 'Qué es poesía'), 'sin tildes');

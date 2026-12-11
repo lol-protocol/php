@@ -16,7 +16,9 @@ foreach ([
     'fuentes/dominios', 'fuentes/descarga',
     'revisiones/registro', 'revisiones/validacion',
     'revisiones/extractos', 'revisiones/etiquetas', 'revisiones/automatica',
-    'paleta/categorias', 'paleta/css', 'paleta/colorimetria', 'frases/palabras',
+    'paleta/categorias', 'paleta/css', 'paleta/colorimetria', 'paleta/validacion', 'frases/palabras',
+    'render/frases', 'render/hoja', 'render/piezas', 'render/juego', 'render/canales', 'render/generar', 'render/archivos',
+    'prototipo/plantilla', 'prototipo/pagina',
     'citas/reglas', 'citas/validacion', 'citas/lista',
 ] as $modulo) {
     require_once __DIR__ . '/' . $modulo . '.php';
