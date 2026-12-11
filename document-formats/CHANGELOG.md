@@ -5,6 +5,10 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Refactor: `LocalizationManager` (215 lines) and `DocumentGenerator` (151) are shorter (164 and 129): the language
+  list and the saved language moved to `src/language-settings.js`, reading a translation file (fetching it, a key, a
+  plural form, `data-translate`) to `src/translation-tree.js`, and the margins of a format to `src/page-margins.js`.
+  The classes keep their static members and methods, delegating to those functions, so no call changes. (#914)
 - Refactor: the library (1,498 lines in one file) is now 17 modules in `src/`, one per class or concern, and
   `app/document-formats.js` is built from them by `tools/build_library.js`; the page, the docs and `require()` load
   the same file with the same names, and a test fails if the built file is out of date. The `EXAMPLE n` banners that

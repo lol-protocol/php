@@ -56,29 +56,7 @@ class DocumentGenerator {
     }
 
     getRecommendedMargins(format) {
-        const book = this.bookMargins?.get(format.format_name);
-        if (book) {
-            return {top: book.top_mm, bottom: book.bottom_mm, left: book.inner_mm, right: book.outer_mm};
-        }
-
-        const margins = {
-            top: 20,
-            bottom: 20,
-            left: 20,
-            right: 20
-        };
-
-        // Adjust for different formats. No shipped catalog has the category 'Business' today; the
-        // branch stays for catalogs that do (a test covers it).
-        if (format.category === 'Business') {
-            margins.top = 25;
-            margins.bottom = 25;
-        } else if (format.category === 'Legal') {
-            margins.left = 25;
-            margins.right = 25;
-        }
-
-        return margins;
+        return recommendedMargins(format, this.bookMargins);
     }
 
     // The page size and margins both print outputs use: the margins are the recommended ones for
