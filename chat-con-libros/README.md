@@ -352,7 +352,7 @@ lo que se aprendió, en [`docs/medicion.md`](docs/medicion.md).
 
 ## Cómo funciona
 
-1. **Idioma** (`src/Libros/Libro.php`, `src/Texto/Idioma.php`): el libro dice su idioma o se detecta (ver
+1. **Idioma** (`src/Libros/Libro.php`, `src/Texto/DetectorDeIdioma.php`, `src/Texto/Idioma.php`): el libro dice su idioma o se detecta (ver
    «Idiomas»), y con su perfil se normaliza y se divide el texto en palabras.
 2. **Normalizar** (`src/Texto/Idioma.php`, `src/Texto/Plegado.php`): minúsculas, sin acentos, sin palabras
    vacías («de», «la», «que»…) y con una raíz simple: quita el plural («relojeros» → «relojero») y
@@ -459,6 +459,23 @@ El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vec
 - **El código que queda sin uso se marca `@deprecated`** y se deja donde está (regla del repo), como `lineas_de` en las pruebas.
 - **Una variable pegada a un carácter no ASCII se escribe `{$variable}`** (`"«{$titulo}»"`, no `"«$titulo»"`: PHP lee la
   segunda como una variable llamada `titulo»`). Una prueba revisa todo el código.
+
+## Carpetas
+
+Cada cosa está donde se espera, separada por lo que es:
+
+| Carpeta | Qué hay | Cambia con el uso |
+|---|---|---|
+| `src/` | El código PHP, un módulo por carpeta: `Texto/` (idiomas, plegado, sinónimos, equivalencias, chino y japonés), `Libros/` (libro, texto plano, EPUB, Gutenberg, biblioteca, ventanas), `Busqueda/` (índice, ajustes, términos y su caché), `Chat/` (conversador, diálogo, respuestas de reglas), `Estilo/` (paráfrasis y modernización), `Ia/` (el modo con IA), `Web/` (la API y sus defensas) y `Consola/`. `Rutas.php` dice dónde están los datos | no |
+| `java/` | El port a Java de la búsqueda (un solo paquete, `chatlibros`) y sus pruebas | no |
+| `bin/` | Los programas de la línea de comandos | no |
+| `web/` | La página y su `api.php` | no |
+| `datos/estaticos/` | Lo que hace falta para que funcione: perfiles de idioma, sinónimos, plegado, equivalencias y los libros de ejemplo | no |
+| `datos/dinamicos/` | Lo tuyo: tus libros (`mis-libros/`). Está en `.gitignore` | sí |
+| `pruebas/` | Las pruebas (`secciones/`) y sus datos (`datos/`: vectores, evaluaciones, consultas, libros reales) | no |
+| `docs/` | Diagramas y notas | no |
+
+La caché de términos no está en la carpeta: va al directorio temporal del sistema. Ver `datos/README.md`.
 
 ## Manifiesto
 
