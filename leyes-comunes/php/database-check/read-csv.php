@@ -24,7 +24,7 @@ function readMasterCsv(string $path): array
 /** The rows of a side file (field_sources.csv…); a missing file is no rows. */
 function readSideCsv(array $settings, string $file): array
 {
-    $path = LEYES_MODULO . '/' . dirname($settings['csv']) . '/' . $file;
+    $path = MODULE_DIR . '/' . dirname($settings['csv']) . '/' . $file;
     if (!file_exists($path)) {
         return [];
     }

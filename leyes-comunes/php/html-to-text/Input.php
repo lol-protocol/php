@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // The two ways in: convert an HTML string, and bring bytes to UTF-8.
 
-trait Entrada
+trait Input
 {
     /**
      * Expects UTF-8 (see toUtf8). Charset declarations are removed first: libxml would

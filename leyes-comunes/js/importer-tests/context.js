@@ -21,7 +21,7 @@ export function readContext({ root, columns }) {
     assert.ok(m, `no encuentro '${clave}' en import_database.php`);
     return [...m[1].matchAll(/'(\w+)'/g)].map((x) => x[1]);
   };
-  const tabla = wrapper.match(/'ley' => '(\w+)'/)[1];
+  const tabla = wrapper.match(/'law' => '(\w+)'/)[1];
   const tablaSql = schema.match(new RegExp(`CREATE TABLE ${tabla} \\(([\\s\\S]*?)\\n\\) ENGINE`))[1];
   return { root, columns, wrapper, core, schema, lista, tabla, tablaSql };
 }

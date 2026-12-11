@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // Blocks of text and their inline content.
 
-trait Bloques
+trait Blocks
 {
     /** @return list<string> */
     private function blocks(DOMNode $node): array

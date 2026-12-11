@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // Whitespace: collapsing and tidying the final text.
 
-trait Texto
+trait Text
 {
     private static function collapse(string $text): string
     {

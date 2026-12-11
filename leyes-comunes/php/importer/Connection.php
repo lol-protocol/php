@@ -1,9 +1,9 @@
 <?php
 // La conexión a MySQL / MariaDB y el esquema.
 
-trait Conexion
+trait Connection
 {
-    private function conectar(): PDO
+    private function connect(): PDO
     {
         if ($this->pdo !== null) {
             return $this->pdo;
@@ -26,21 +26,21 @@ trait Conexion
         return $this->pdo;
     }
 
-    public function crearEsquema(): bool
+    public function createSchema(): bool
     {
         $c = $this->config;
-        if (!file_exists($c['esquema'])) {
-            $this->error("Schema file not found: {$c['esquema']}");
+        if (!file_exists($c['schema'])) {
+            $this->error("Schema file not found: {$c['schema']}");
         }
         $this->log('📋 Creating database schema...');
         try {
-            $pdo = $this->conectar();
+            $pdo = $this->connect();
             $pdo->exec("DROP DATABASE IF EXISTS {$c['db']}");
             $this->log('  ✓ Dropped existing database');
-            foreach (preg_split('/;(?=\s*$)/m', file_get_contents($c['esquema'])) as $sentencia) {
-                $sentencia = trim($sentencia);
-                if ($sentencia !== '') {
-                    $pdo->exec($sentencia);
+            foreach (preg_split('/;(?=\s*$)/m', file_get_contents($c['schema'])) as $statement) {
+                $statement = trim($statement);
+                if ($statement !== '') {
+                    $pdo->exec($statement);
                 }
             }
             $this->log('  ✓ Schema created successfully');

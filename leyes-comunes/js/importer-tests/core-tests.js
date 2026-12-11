@@ -25,7 +25,7 @@ export function defineCoreTests({ core, schema }) {
   });
 
   test("--import es todo o nada y se puede repetir", () => {
-    for (const parte of [/beginTransaction\(\)/, /commit\(\)/, /rollBack\(\)/, /DELETE FROM \{\$c\['ley'\]\}/]) {
+    for (const parte of [/beginTransaction\(\)/, /commit\(\)/, /rollBack\(\)/, /DELETE FROM \{\$c\['law'\]\}/]) {
       assert.match(core, parte);
     }
   });

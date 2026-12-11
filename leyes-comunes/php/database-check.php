@@ -3,7 +3,7 @@
  * Compara la base que llenó import_database.php con el CSV maestro, fila por fila y columna por columna
  * (acentos incluidos), y falla con la primera diferencia que encuentre. Lo comparten privacy-laws/ y
  * copyright-laws/: cada uno tiene `tests/database_check.php`, un envoltorio de dos líneas que define
- * LEYES_MODULO (su carpeta) y hace require de este archivo.
+ * MODULE_DIR (su carpeta) y hace require de este archivo.
  *
  *   php import_database.php --all --yes
  *   php tests/database_check.php          # desde la carpeta del módulo
@@ -15,10 +15,10 @@ require __DIR__ . '/database-check/read-csv.php';
 require __DIR__ . '/database-check/compare-master.php';
 require __DIR__ . '/database-check/compare-side.php';
 
-$module = basename(LEYES_MODULO);
+$module = basename(MODULE_DIR);
 $settings = checkSettings($module);
 $pdo = checkConnect($settings);
-['headers' => $headers, 'expected' => $expected, 'codes' => $codes] = readMasterCsv(LEYES_MODULO . '/' . $settings['csv']);
+['headers' => $headers, 'expected' => $expected, 'codes' => $codes] = readMasterCsv(MODULE_DIR . '/' . $settings['csv']);
 
 $problems = [];
 $fail = function (string $message) use (&$problems) {

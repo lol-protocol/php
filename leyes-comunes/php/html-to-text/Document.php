@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // The page as a document: title, main content, what is skipped.
 
-trait Documento
+trait Document
 {
     private function title(DOMDocument $dom): string
     {

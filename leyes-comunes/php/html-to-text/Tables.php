@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // Lists and tables as Markdown.
 
-trait Tablas
+trait Tables
 {
     private function listBlock(DOMElement $list, bool $ordered): string
     {

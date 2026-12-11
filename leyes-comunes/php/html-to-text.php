@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/html-to-text/Entrada.php';
-require_once __DIR__ . '/html-to-text/Documento.php';
-require_once __DIR__ . '/html-to-text/Bloques.php';
-require_once __DIR__ . '/html-to-text/Tablas.php';
-require_once __DIR__ . '/html-to-text/Texto.php';
+require_once __DIR__ . '/html-to-text/Input.php';
+require_once __DIR__ . '/html-to-text/Document.php';
+require_once __DIR__ . '/html-to-text/Blocks.php';
+require_once __DIR__ . '/html-to-text/Tables.php';
+require_once __DIR__ . '/html-to-text/Text.php';
 
 /**
  * Reduces an HTML page to its essential text, as Markdown: headings, paragraphs,
@@ -15,7 +15,7 @@ require_once __DIR__ . '/html-to-text/Texto.php';
  */
 final class HtmlToText
 {
-    use Entrada, Documento, Bloques, Tablas, Texto;
+    use Input, Document, Blocks, Tables, Text;
 
     private const SKIP_TAGS = [
         'script', 'style', 'noscript', 'template', 'svg', 'canvas', 'iframe', 'object', 'embed',

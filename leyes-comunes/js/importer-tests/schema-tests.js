@@ -5,16 +5,16 @@ import { PADRE } from "./context.js";
 
 export function defineSchemaTests({ columns, lista, tabla, tablaSql }, { loadMaster, masterCsv }) {
   test("el importador inserta todas las columnas del CSV, y todas existen en el esquema", () => {
-    const insertadas = lista("columnas");
+    const insertadas = lista("columns");
     const delCsv = columns.filter((c) => !PADRE.includes(c));
     assert.deepEqual([...insertadas].sort(), [...delCsv].sort());
     for (const columna of insertadas) {
       assert.match(tablaSql, new RegExp(`\\n\\s+${columna}\\s`), `${columna} falta en ${tabla} de database_schema.sql`);
     }
-    for (const obligatoria of lista("obligatorias")) {
+    for (const obligatoria of lista("required")) {
       assert.ok(columns.includes(obligatoria), `${obligatoria} es obligatoria pero no es una columna del CSV`);
     }
-    for (const fecha of lista("fechas")) assert.ok(insertadas.includes(fecha), `${fecha} no se inserta`);
+    for (const fecha of lista("dates")) assert.ok(insertadas.includes(fecha), `${fecha} no se inserta`);
   });
 
   test("cada VARCHAR de la tabla de leyes aguanta el valor más largo del CSV", () => {

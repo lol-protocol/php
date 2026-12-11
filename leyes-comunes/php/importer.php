@@ -3,7 +3,7 @@
  * Importador de CSV a MySQL / MariaDB, compartido por privacy-laws/ y copyright-laws/.
  *
  * Cada módulo conserva su `import_database.php` como envoltorio: dice solo lo suyo (nombres de la base y
- * de las tablas, columnas, y su validación propia) y llama a `ImportadorLeyes::ejecutar()`. Lo que los
+ * de las tablas, columnas, y su validación propia) y llama a `LawsImporter::run()`. Lo que los
  * dos hacían igual vive aquí una vez: la conexión, el esquema, la lectura del CSV, la transacción, los
  * avisos y los comandos.
  *
@@ -16,28 +16,28 @@
  *   --all --yes             las tres cosas
  *
  * Configuración ($config):
- *   titulo, db, csv, esquema   nombre para mostrar, base, ruta del CSV y del esquema SQL
- *   padre, clavePadre, unidad  tabla de países/jurisdicciones, su clave, y cómo llamarlas en los mensajes
- *   ley, leyes                 tabla de leyes y cómo llamarlas en los mensajes
- *   columnas                   columnas del CSV que se insertan en la tabla de leyes, en orden
- *   obligatorias               las que tienen que estar en la cabecera del CSV (el resto puede faltar)
- *   fechas                     columnas de fecha: vacío o N/A es NULL; otra cosa que no sea AAAA-MM-DD, un error
- *   porDefecto                 valor de una columna que falta en la cabecera del CSV (data_status => curated)
- *   campoNoVacio               columna que se avisa si queda vacía en la validación
- *   validacionExtra            función opcional (PDO, callable $log): lo que valida solo ese módulo
+ *   title, db, csv, schema    nombre para mostrar, base, ruta del CSV y del esquema SQL
+ *   parent, parentKey, unit   tabla de países/jurisdicciones, su clave, y cómo llamarlas en los mensajes
+ *   law, laws                 tabla de leyes y cómo llamarlas en los mensajes
+ *   columns                    columnas del CSV que se insertan en la tabla de leyes, en orden
+ *   required                   las que tienen que estar en la cabecera del CSV (el resto puede faltar)
+ *   dates                      columnas de fecha: vacío o N/A es NULL; otra cosa que no sea AAAA-MM-DD, un error
+ *   defaults                   valor de una columna que falta en la cabecera del CSV (data_status => curated)
+ *   nonEmptyField              columna que se avisa si queda vacía en la validación
+ *   extraValidation            función opcional (PDO, callable $log): lo que valida solo ese módulo
  */
-require_once __DIR__ . '/importer/Mensajes.php';
-require_once __DIR__ . '/importer/Fechas.php';
-require_once __DIR__ . '/importer/Comandos.php';
-require_once __DIR__ . '/importer/Conexion.php';
-require_once __DIR__ . '/importer/Laterales.php';
-require_once __DIR__ . '/importer/FilasDeLeyes.php';
-require_once __DIR__ . '/importer/Importacion.php';
-require_once __DIR__ . '/importer/Validacion.php';
+require_once __DIR__ . '/importer/Messages.php';
+require_once __DIR__ . '/importer/Dates.php';
+require_once __DIR__ . '/importer/Commands.php';
+require_once __DIR__ . '/importer/Connection.php';
+require_once __DIR__ . '/importer/SideTables.php';
+require_once __DIR__ . '/importer/LawRows.php';
+require_once __DIR__ . '/importer/ImportRun.php';
+require_once __DIR__ . '/importer/Validation.php';
 
-class ImportadorLeyes
+class LawsImporter
 {
-    use Comandos, Conexion, Fechas, FilasDeLeyes, Importacion, Laterales, Mensajes, Validacion;
+    use Commands, Connection, Dates, LawRows, ImportRun, SideTables, Messages, Validation;
 
     private ?PDO $pdo = null;
     private array $config;

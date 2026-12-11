@@ -1,45 +1,45 @@
 <?php
 // Punto de entrada del envoltorio: las acciones de la línea de comandos.
 
-trait Comandos
+trait Commands
 {
     /**
-     * Punto de entrada del envoltorio: `ImportadorLeyes::ejecutar($config, $argv);`
+     * Punto de entrada del envoltorio: `LawsImporter::run($config, $argv);`
      */
-    public static function ejecutar(array $config, array $argv): void
+    public static function run(array $config, array $argv): void
     {
-        $importador = new self($config);
+        $importer = new self($config);
         $args = array_slice($argv, 1);
-        $confirmado = in_array('--yes', $args, true);
+        $confirmed = in_array('--yes', $args, true);
         $args = array_values(array_filter($args, fn ($a) => $a !== '--yes'));
-        $accion = $args[0] ?? 'help';
+        $action = $args[0] ?? 'help';
 
-        if (in_array($accion, ['--create-schema', '--all'], true) && !$confirmado) {
-            $importador->error(
-                "$accion borra y vuelve a crear la base {$config['db']} en "
+        if (in_array($action, ['--create-schema', '--all'], true) && !$confirmed) {
+            $importer->error(
+                "$action borra y vuelve a crear la base {$config['db']} en "
                 . (getenv('DB_HOST') ?: 'localhost') . ':' . (getenv('DB_PORT') ?: '3306')
                 . ". Si es lo que quieres, repítelo con --yes.",
                 2
             );
         }
 
-        switch ($accion) {
+        switch ($action) {
             case '--create-schema':
-                $importador->crearEsquema();
+                $importer->createSchema();
                 break;
             case '--import':
-                $importador->importar();
+                $importer->import();
                 break;
             case '--validate':
-                $importador->validar();
+                $importer->validate();
                 break;
             case '--all':
-                $importador->crearEsquema();
-                $importador->importar();
-                $importador->validar();
+                $importer->createSchema();
+                $importer->import();
+                $importer->validate();
                 break;
             default:
-                echo "{$config['titulo']} Database Importer\n\n";
+                echo "{$config['title']} Database Importer\n\n";
                 echo "Usage:\n";
                 echo "  php import_database.php --create-schema --yes   Drop and recreate the database schema\n";
                 echo "  php import_database.php --import                Replace the tables' contents with the CSV\n";
