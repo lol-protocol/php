@@ -499,7 +499,7 @@ localStorage.removeItem('preferredLanguage');
 For additional help with the localization system:
 
 1. Check the translation files in `translations/` directory
-2. Review the `LocalizationManager` class in `document-formats.js`
+2. Review the `LocalizationManager` class in `src/localization.js`
 3. See the `Tutorials.md` for practical examples
 4. Refer to the `frontend_implementation_guide.md` for integration patterns
 

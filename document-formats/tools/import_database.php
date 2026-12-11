@@ -5,7 +5,7 @@
  * MariaDB 10.6+).
  *
  *   DB_DSN='mysql:host=127.0.0.1;dbname=formats;charset=utf8mb4' \
- *   DB_USER=... DB_PASSWORD=... php import_database.php [--create-schema]
+ *   DB_USER=... DB_PASSWORD=... php tools/import_database.php [--create-schema]
  *
  * --create-schema runs database_schema.sql first, on an empty database.
  * The import itself can be re-run: it replaces the rows it owns.
@@ -17,7 +17,7 @@
  * feeds the supplier, price or variant tables, so they stay empty.
  */
 
-const DATA = __DIR__;
+const DATA = __DIR__ . '/..';
 
 // Every file listing sheet sizes. Same list as FORMAT_CATALOG_FILES in
 // app/document-formats.js; a format named in several countries resolves to
