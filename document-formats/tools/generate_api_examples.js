@@ -2,18 +2,19 @@
 /**
  * Keeps the examples of api_reference.json that come from CSV rows equal to those rows.
  *
- *   node generate_api_examples.js          rewrites api_reference.json
- *   node generate_api_examples.js --check  exits 1 if the file is out of date (the tests run this)
+ *   node tools/generate_api_examples.js          rewrites api_reference.json
+ *   node tools/generate_api_examples.js --check  exits 1 if the file is out of date (the tests run this)
  *
  * Each example names its row (type_name, finish_name, weight_name); every field the example
  * has and the row also has is copied from the CSV. Ids, pagination and the rest are left as written.
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseCSV } = require('./app/document-formats.js');
+const { parseCSV } = require('../app/document-formats.js');
 
-const API_FILE = path.join(__dirname, 'api_reference.json');
-const rows = (file) => parseCSV(fs.readFileSync(path.join(__dirname, file), 'utf8'));
+const ROOT = path.join(__dirname, '..');
+const API_FILE = path.join(ROOT, 'api_reference.json');
+const rows = (file) => parseCSV(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 
 // "60-300" -> weight_gsm_min 60, weight_gsm_max 300 (a single number is both).
 const withRange = (row) => {

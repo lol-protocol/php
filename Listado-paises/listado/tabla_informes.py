@@ -1,10 +1,10 @@
 """Escenarios de ranking, resumen del README y puestos."""
-from pathlib import Path
+from listado.rutas import RUTAS
 import statistics
 import sys
 from collections import Counter
-from tabla_datos import UMBRAL_GENEALOGIA, UMBRAL_POS
-from tabla_formato import clave_nombre
+from listado.tabla_datos import UMBRAL_GENEALOGIA, UMBRAL_POS
+from listado.tabla_formato import clave_nombre
 
 
 # Escenarios de ranking: (nombre, puntaje, excluido). El primero de cada grupo es la regla vigente.
@@ -29,7 +29,6 @@ ESCENARIOS_POS = [
 PUESTOS_MOSTRADOS = 25
 
 
-README = Path(__file__).resolve().parent / "README.md"
 
 
 INICIO_RESUMEN = "<!-- resumen: lo escribe generar_tabla.py; no editar a mano -->"
@@ -103,8 +102,8 @@ def resumen_md(registros, niveles):
     return "\n".join(lineas)
 
 
-def readme_con_resumen(resumen):
-    texto = README.read_text(encoding="utf-8")
+def readme_con_resumen(resumen, ruta=RUTAS.readme):
+    texto = ruta.read_text(encoding="utf-8")
     if INICIO_RESUMEN not in texto or FIN_RESUMEN not in texto:
         sys.exit(f"README.md no tiene las marcas del resumen: {INICIO_RESUMEN} y {FIN_RESUMEN}")
     antes, resto = texto.split(INICIO_RESUMEN, 1)

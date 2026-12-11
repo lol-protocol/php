@@ -1,9 +1,9 @@
 """Lectores de fuentes, natalidad y PIB."""
 import json
 from pathlib import Path
-from comun import ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO, filas_csv, serie_por_clave
+from listado.comun import ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO, filas_csv, serie_por_clave
 from historia_poblacion import ANIO_FIN
-from preparar_constantes import ANIO_MAXIMO_GAPMINDER, FACTOR_NATALIDAD
+from listado.preparar_constantes import ANIO_MAXIMO_GAPMINDER, FACTOR_NATALIDAD
 
 
 def codigo_bm(clave):

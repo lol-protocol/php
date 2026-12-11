@@ -5,6 +5,11 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Refactor: the library (1,498 lines in one file) is now 17 modules in `src/`, one per class or concern, and
+  `app/document-formats.js` is built from them by `tools/build_library.js`; the page, the docs and `require()` load
+  the same file with the same names, and a test fails if the built file is out of date. The `EXAMPLE n` banners that
+  named the sections are gone. The importer and `generate_api_examples.js` moved to `tools/`
+  (`php document-formats/tools/import_database.php`). No behaviour changes. (#906)
 - Fixed: the tutorial's search example read `common_use` from `all_formats_master.csv`, which has `description`
   (the JavaScript one threw on every search, the PHP one printed a warning into its JSON), and the PHP endpoint
   warned about the `action`, `q`, `code` and `name` parameters when missing. Both examples are fixed, the
