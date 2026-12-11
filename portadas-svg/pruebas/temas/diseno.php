@@ -9,7 +9,7 @@ use PortadasSvg\Libro\Libro;
 use PortadasSvg\Libro\Lista;
 use PortadasSvg\Salida\Generador;
 use PortadasSvg\Texto\Fuentes;
-use PortadasSvg\Texto\TextoATrazos;
+use PortadasSvg\Texto\OrdenVisual;
 
 /** Pruebas del diseño: formatos con nombre, tema, volumen, imagen, logo y las plantillas ilustrada y cartel. Las funciones auxiliares están en ../ayudas.php. */
 
@@ -147,11 +147,11 @@ return [
             ], JSON_UNESCAPED_UNICODE));
             try {
                 Fuentes::usarExtras("$dir/extra");
-                verdadero(TextoATrazos::esDerechaAIzquierda('אב גד'), 'dos palabras de derecha a izquierda');
-                verdadero(TextoATrazos::esDerechaAIzquierda('אב Hola'), 'manda la primera palabra con dirección');
-                verdadero(!TextoATrazos::esDerechaAIzquierda('Hola אב'), 'empieza en izquierda a derecha');
-                verdadero(!TextoATrazos::esDerechaAIzquierda('12 (3)'), 'sin palabras no hay dirección');
-                verdadero(!TextoATrazos::esDerechaAIzquierda(''), 'vacío no cuenta');
+                verdadero(OrdenVisual::esDerechaAIzquierda('אב גד'), 'dos palabras de derecha a izquierda');
+                verdadero(OrdenVisual::esDerechaAIzquierda('אב Hola'), 'manda la primera palabra con dirección');
+                verdadero(!OrdenVisual::esDerechaAIzquierda('Hola אב'), 'empieza en izquierda a derecha');
+                verdadero(!OrdenVisual::esDerechaAIzquierda('12 (3)'), 'sin palabras no hay dirección');
+                verdadero(!OrdenVisual::esDerechaAIzquierda(''), 'vacío no cuenta');
                 Generador::escribir(libroDeEjemplo(['contratapa' => 'אב גד', 'cita' => '']), "$dir/rtl", true);
                 Generador::escribir(libroDeEjemplo(['contratapa' => 'Hola mundo']), "$dir/ltr", true);
                 $traslado = static function (string $ruta): float {
@@ -277,13 +277,8 @@ return [
 
     'El bidi ordena números, espacios y paréntesis entre palabras de derecha a izquierda' => function (): void {
         $formas = ['אב' => [1, true, []], 'גד' => [1, true, []]];
-        $orden = static function (array $trozos) use ($formas): array {
-            $metodo = new ReflectionMethod(TextoATrazos::class, 'enOrdenVisual');
-
-            $resultado = $metodo->invoke(new TextoATrazos(), $trozos, $formas);
-
-            return is_array($resultado) ? array_values($resultado) : [];
-        };
+        /** @param list<string> $trozos */
+        $orden = static fn (array $trozos): array => OrdenVisual::ordenar($trozos, $formas);
         // Un número entre dos palabras se queda entre ellas, y el orden de lectura es de derecha a izquierda.
         igual(['גד', ' ', '12', ' ', 'אב'], $orden(['אב', ' ', '12', ' ', 'גד']));
         // Una palabra de izquierda a derecha en medio de un párrafo de derecha a izquierda ocupa su sitio de lectura.

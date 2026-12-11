@@ -10,7 +10,7 @@ use PortadasSvg\Libro\Frases;
 use PortadasSvg\Libro\Libro;
 use PortadasSvg\Texto\Fuentes;
 use PortadasSvg\Texto\Texto;
-use PortadasSvg\Texto\TextoATrazos;
+use PortadasSvg\Texto\OrdenVisual;
 
 /**
  * Rótulos y párrafos de una plantilla: una línea que cabe en su ancho, varias líneas, el autor, el traductor y el volumen.
@@ -98,7 +98,7 @@ trait Rotulos
     protected function parrafo(array $lineas, float $x, float $y, float $tamano, string $anclaje, string $color, array $extra = [], float $caja = 0.0): string
     {
         // Un párrafo que se lee de derecha a izquierda se alinea al borde derecho de su caja, no al izquierdo.
-        if ($caja > 0.0 && $anclaje === 'start' && TextoATrazos::esDerechaAIzquierda(implode(' ', $lineas))) {
+        if ($caja > 0.0 && $anclaje === 'start' && OrdenVisual::esDerechaAIzquierda(implode(' ', $lineas))) {
             $x += $caja;
             $anclaje = 'end';
         }
