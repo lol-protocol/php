@@ -1,6 +1,6 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Lo que git no versiona en esta carpeta	3	3	Otro			no	no		n/a	📄
-CHANGELOG.md	Changelog	1670	1473	Markdown			no	no	🙂	n/a	📄🔣
+CHANGELOG.md	Changelog	1676	1479	Markdown			no	no	🙂	n/a	📄🔣
 CONTRIBUTING.md	Contribuir	171	144	Markdown			no	no		n/a	📄
 README.md	Módulo de Revisión de Contenido Difamatorio	1268	1050	Markdown			no	no	🙂	n/a	📄🔣
 bin/apply-review.php	Aplica a config/ una planilla de review/ llenada por un hablante nativo (ver	47	34	PHP	PHP >=8.1	75	sí	no		no	💬
