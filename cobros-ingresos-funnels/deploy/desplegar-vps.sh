@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Copia este proyecto a su carpeta en el VPS, con respaldo previo. Sin --aplicar SOLO SIMULA.
+# Uso:    ./deploy/desplegar-vps.sh [--destino=RUTA] [--respaldos=RUTA] [--aplicar]
+#   --destino    carpeta del proyecto en el VPS (por omisión /var/www/cobros; con --aplicar es obligatoria)
+#   --respaldos  donde queda el .tar.gz de lo que había antes (por omisión /var/backups/cobros-despliegue)
+#   --aplicar    ejecuta: respalda el destino y copia. Sin esto solo muestra qué haría
+# Nunca borra nada del destino (no usa rsync --delete) ni toca .env, vendor/ ni respaldos/.
+# No corre composer ni migraciones: al terminar imprime los pasos que siguen (docs/DESPLIEGUE.md).
+set -euo pipefail
+
+# Muestra el encabezado de este archivo como ayuda.
+_uso() { sed -n '2,8p' "$0"; }
+
+# Imprime un error y sale.
+_fallar() { echo "❌ $*" >&2; exit 1; }
+
+# Exige que un programa exista, y dice cómo instalarlo en Ubuntu.
+_exigir() { command -v "$1" >/dev/null 2>&1 || _fallar "Falta '$1': sudo apt install $2"; }
+
+APLICAR=0
+DESTINO=""
+RESPALDOS="/var/backups/cobros-despliegue"
+for _arg in "$@"; do
+	case "$_arg" in
+		--aplicar) APLICAR=1 ;;
+		--destino=*) DESTINO="${_arg#--destino=}" ;;
+		--respaldos=*) RESPALDOS="${_arg#--respaldos=}" ;;
+		-h | --help) _uso; exit 0 ;;
+		*) _fallar "Argumento desconocido: $_arg (usá --help)" ;;
+	esac
+done
+
+ORIGEN="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ -f "$ORIGEN/public/index.php" ] || _fallar "No parece el proyecto de cobros: falta $ORIGEN/public/index.php"
+if [ "$APLICAR" = 1 ] && [ -z "$DESTINO" ]; then
+	_fallar "Con --aplicar hay que decir --destino=RUTA (no se adivina dónde copiar)"
+fi
+DESTINO="${DESTINO:-/var/www/cobros}"
+_exigir rsync rsync
+_exigir tar tar
+
+# Lo que nunca se copia: el .env y los respaldos del destino son del servidor, y vendor/ se arma allí con composer.
+EXCLUIR=(--exclude=.git --exclude=/vendor --exclude=/.env --exclude=/respaldos --exclude=.phpunit.result.cache)
+
+if [ "$APLICAR" = 0 ]; then
+	echo "🔎 SIMULACIÓN (no se escribe nada): $ORIGEN -> $DESTINO"
+	# rsync dice «created directory» en la simulación aunque no cree nada: se quita para no confundir.
+	rsync -a --dry-run --itemize-changes "${EXCLUIR[@]}" "$ORIGEN/" "$DESTINO/" | sed '/^created directory /d'
+	echo "👉 Para ejecutar: $0 --destino=$DESTINO --aplicar"
+	exit 0
+fi
+
+# Respaldo de lo que hay en el destino, antes de copiar encima (sin vendor/, que se rehace).
+if [ -d "$DESTINO" ] && [ -n "$(ls -A "$DESTINO")" ]; then
+	mkdir -p "$RESPALDOS"
+	ARCHIVO="$RESPALDOS/cobros-$(date +%Y%m%d-%H%M%S).tar.gz"
+	tar -czf "$ARCHIVO" --exclude=./vendor -C "$DESTINO" .
+	tar -tzf "$ARCHIVO" >/dev/null || _fallar "El respaldo $ARCHIVO no se puede leer: no copio nada"
+	echo "💾 Respaldo: $ARCHIVO"
+else
+	echo "ℹ️  El destino está vacío o no existe: no hay nada que respaldar"
+fi
+
+mkdir -p "$DESTINO"
+rsync -a --itemize-changes "${EXCLUIR[@]}" "$ORIGEN/" "$DESTINO/"
+echo "✅ Copiado a $DESTINO"
+echo "Siguen (docs/DESPLIEGUE.md), en la carpeta del proyecto y como el usuario de la app:"
+echo "  1. composer install --no-dev --optimize-autoloader"
+echo "  2. php bin/respaldar.php --carpeta=<carpeta de respaldos de la base>   # antes de migrar"
+echo "  3. php bin/migrar.php"
+echo "  4. php bin/estado.php"
