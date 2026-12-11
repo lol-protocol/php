@@ -35,22 +35,52 @@ están al día, así que el resto del README las remite aquí en vez de repetirl
 
 ## Archivos
 
+```
+Listado-paises/
+├── README.md, vista.html           la documentación y la vista web (salida generada)
+├── paises.csv                      los datos de cada país y los índices IG e IO (fuente de verdad)
+├── codigos_iso.csv                 código alfa-2 de cada país y su alfa-3
+├── priorizacion.csv                una fila por país con las dos prioridades (para otros programas)
+├── generar_tabla.py, preparar_*.py, historia_poblacion.py, descargar_fuentes.py
+│                                   los scripts que se corren (ver abajo)
+├── pruebas.py, pruebas_navegador.py    las pruebas
+├── listado/                        lo que comparten los scripts (módulos, rutas, constantes)
+├── datos/
+│   ├── estaticos/                  lo que se decide a mano o casi no cambia
+│   │                               (paises_pos.csv, niveles_lenguas.csv, fuentes.sha256)
+│   └── generados/                  lo que escriben los scripts y se rehace
+│                                   (poblacion_larga.csv, natalidad.csv, ajuste_america.csv,
+│                                   datos_detalle.csv, poblacion_historica_detalle.csv, mapa_paises.csv)
+├── plantillas/vista_plantilla.html la plantilla de la vista
+├── informes/                       tablas y resúmenes en Markdown, generados
+│                                   (tabla_genealogia.md, tabla_pos.md, escenarios.md,
+│                                   sugerencias_indices.md)
+└── exportes/                       paises.json y paises.sql, para otros proyectos
+```
+
+Quedan en la raíz `paises.csv`, `codigos_iso.csv` y `priorizacion.csv` porque otros proyectos los leen por
+esa ruta (`siluetas-ancestrales/` y `mortalidad-historica/`). Todas las rutas del código salen de
+`listado/rutas.py`: para mover un archivo, se cambia ahí.
+
+Qué hace cada cosa:
+
 - `paises.csv`: datos generales, una fila por país. Es la fuente de verdad de genealogía.
-- `paises_pos.csv`: campos del etiquetador POS, unidos a `paises.csv` por `codigo`.
-- `niveles_lenguas.csv`: cada lengua con sus códigos ISO 639-3, sus palabras anotadas, su texto
-  web y su nivel (1 a 5). De ahí salen IP (el máximo de las lenguas de un país) e IP local (la
-  primera lengua).
-- `generar_tabla.py` (con `tabla_datos.py`, `tabla_formato.py` y `tabla_informes.py`): valida los CSV y genera `tabla_genealogia.md`, `tabla_pos.md`,
-  `priorizacion.csv` y `vista.html`.
+- `datos/estaticos/paises_pos.csv`: campos del etiquetador POS, unidos a `paises.csv` por `codigo`.
+- `datos/estaticos/niveles_lenguas.csv`: cada lengua con sus códigos ISO 639-3, sus palabras
+  anotadas, su texto web y su nivel (1 a 5). De ahí salen IP (el máximo de las lenguas de un país) e
+  IP local (la primera lengua).
+- `generar_tabla.py` (con `listado/tabla_datos.py`, `tabla_formato.py` y `tabla_informes.py`): valida
+  los CSV y genera las tablas de `informes/`, `priorizacion.csv`, `vista.html` y `exportes/`.
 - `priorizacion.csv`: una fila por país con las dos prioridades, si está excluido y por qué.
   Pensado para usarlo desde otro programa.
-- `vista.html`: la vista web, generada desde `vista_plantilla.html` con los datos y el mapa
-  incrustados. Funciona sin servidor; solo las fuentes tipográficas vienen de internet.
+- `vista.html`: la vista web, generada desde `plantillas/vista_plantilla.html` con los datos y el
+  mapa incrustados. Funciona sin servidor; solo las fuentes tipográficas vienen de internet.
 - `preparar_lenguas.py`: mide los recursos de cada lengua (ver «Fuentes») y escribe las columnas
   medidas de `niveles_lenguas.csv` y los IP de `paises_pos.csv`.
 - `preparar_mapa.py`: proyecta las fronteras de Natural Earth y escribe `mapa_paises.csv`, los
   trazados que usa la vista.
-- `preparar_datos.py` (con `preparar_constantes.py`, `preparar_serie.py` y `preparar_fuentes.py`): lee las fuentes de Our World in Data, Gapminder y el Banco Mundial (ver
+- `preparar_datos.py` (con `listado/preparar_constantes.py`, `preparar_serie.py` y
+  `preparar_fuentes.py`): lee las fuentes de Our World in Data, Gapminder y el Banco Mundial (ver
   «Fuentes») y escribe `poblacion_larga.csv`, `natalidad.csv` y las columnas de datos de
   `paises.csv`.
 - `codigos_iso.csv`: código ISO alfa-2 del repositorio y su alfa-3, con el que se cruzan Our World
@@ -59,27 +89,28 @@ están al día, así que el resto del README las remite aquí en vez de repetirl
 - `poblacion_larga.csv`, `natalidad.csv` y `ajuste_america.csv`: datos de entrada de la población
   histórica, generados por `preparar_datos.py` (el último, el factor de Denevan de cada país de
   América, sirve para el escenario sin ajuste de la banda).
-- `comun.py`: lectura y escritura de CSV y años de los datos, compartidos por todos los scripts.
+- `listado/comun.py`: lectura y escritura de CSV y años de los datos, compartidos por todos los
+  scripts. `listado/rutas.py`: dónde está cada archivo.
 - `historia_poblacion.py`: calcula los nacidos en la historia de cada país a partir de esos dos
   archivos, y escribe la columna de `paises.csv` y `poblacion_historica_detalle.csv` (cada
   escenario y la banda de incertidumbre).
-- `sugerencias.py` y `sugerencias_indices.md`: IG, IO e IL estimados desde los datos con una
-  regresión lineal, y la lista de los países cuyo puntaje se aparta mucho de lo estimado. Ver
-  «Sugerencias desde los datos».
-- `escenarios.md`: el puesto de cada país con la regla vigente y con alternativas (otro umbral de
-  exclusión, más peso a un índice), para ver cuánto depende el ranking de esas decisiones.
+- `listado/sugerencias.py` y `informes/sugerencias_indices.md`: IG, IO e IL estimados desde los
+  datos con una regresión lineal, y la lista de los países cuyo puntaje se aparta mucho de lo
+  estimado. Ver «Sugerencias desde los datos».
+- `informes/escenarios.md`: el puesto de cada país con la regla vigente y con alternativas (otro
+  umbral de exclusión, más peso a un índice), para ver cuánto depende el ranking de esas decisiones.
 - `datos_detalle.csv`: año y fuente de cada dato de `paises.csv` (lo escribe `preparar_datos.py`).
   Sirve para los datos que no son del mismo año en todos los países: alfabetización, internet,
   PIB nominal, libertad, democracia y corrupción.
-- `descargar_fuentes.py` y `fuentes.sha256`: bajan todas las fuentes, fijadas por commit, y
-  comprueban su SHA-256; con `--rehacer` corren todos los scripts. Ver «Fuentes».
-- `exportes/paises.json` y `exportes/paises.sql` (los escribe `generar_tabla.py` con `exportes.py`,
-  y `--comprobar` los verifica): la tabla completa para usarla desde otros proyectos. Cada país trae
-  sus datos, sus índices, la prioridad y la exclusión de la regla vigente, sus idiomas y la banda de
-  nacidos. El JSON es `{"paises": [...]}`, con números como números, vacíos como `null` y las
-  exclusiones como booleanos. El SQL es para PostgreSQL: recrea la tabla `listado_paises` en una
-  transacción, así que se puede cargar de nuevo (`psql -f exportes/paises.sql`). La CI lo carga dos
-  veces en el job `postgresql`.
+- `descargar_fuentes.py` y `datos/estaticos/fuentes.sha256`: bajan todas las fuentes, fijadas por
+  commit, y comprueban su SHA-256; con `--rehacer` corren todos los scripts. Ver «Fuentes».
+- `exportes/paises.json` y `exportes/paises.sql` (los escribe `generar_tabla.py` con
+  `listado/exportes.py`, y `--comprobar` los verifica): la tabla completa para usarla desde otros
+  proyectos. Cada país trae sus datos, sus índices, la prioridad y la exclusión de la regla vigente,
+  sus idiomas y la banda de nacidos. El JSON es `{"paises": [...]}`, con números como números,
+  vacíos como `null` y las exclusiones como booleanos. El SQL es para PostgreSQL: recrea la tabla
+  `listado_paises` en una transacción, así que se puede cargar de nuevo
+  (`psql -f exportes/paises.sql`). La CI lo carga dos veces en el job `postgresql`.
 - `pruebas_navegador.py`: abre `vista.html` en Chromium, en escritorio y en móvil, y prueba el
   mapa, la tabla, los filtros, el orden, la búsqueda sin acentos, los escenarios, las marcas
   «≠ datos» y el tooltip. Las cifras esperadas salen de los CSV. Necesita
@@ -88,7 +119,9 @@ están al día, así que el resto del README las remite aquí en vez de repetirl
 - `pruebas.py`: pruebas del proyecto. La CI las corre junto con `generar_tabla.py --comprobar`
   (`.github/workflows/pruebas-listado-paises.yml`).
 
-`tabla_genealogia.md`, `tabla_pos.md`, `priorizacion.csv`, `vista.html`, `escenarios.md` y el bloque «Resumen» de este README son salida generada — no se editan a mano. Se regeneran con `python3 generar_tabla.py` (`--comprobar` solo valida que estén al día).
+Los archivos de `informes/`, `priorizacion.csv`, `vista.html`, `exportes/` y el bloque «Resumen» de
+este README son salida generada — no se editan a mano. Se regeneran con `python3 generar_tabla.py`
+(`--comprobar` solo valida que estén al día).
 
 ```bash
 python3 generar_tabla.py              # valida y regenera las tablas, priorizacion.csv y vista.html

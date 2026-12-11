@@ -26,10 +26,10 @@ import argparse
 import re
 from pathlib import Path
 
-from comun import escribir_dicts, filas_csv, leer_csv
-from generar_tabla import nivel_por_palabras, prefijo_ip
+from listado.comun import escribir_dicts, filas_csv, leer_csv
+from listado.rutas import RUTAS
+from listado.tabla_datos import nivel_por_palabras, prefijo_ip
 
-AQUI = Path(__file__).resolve().parent
 UD_VERSION = "2.18"
 CRAWL = "CC-MAIN-2026-39"
 PREFIJO = re.compile(r"^IP por .*? \(mejor recurso listado\)\.\s*")
@@ -90,7 +90,7 @@ def escribir(ruta, columnas, filas):
     escribir_dicts(ruta, columnas, filas)
 
 
-def main(argv=None, carpeta=AQUI):
+def main(argv=None, rutas=RUTAS):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     for nombre in ("ud-stats", "ud-codigos", "masakhapos", "common-crawl"):
         ap.add_argument(f"--{nombre}", required=True)
@@ -102,7 +102,7 @@ def main(argv=None, carpeta=AQUI):
     if not web:
         raise SystemExit(f"{args.common_crawl} no tiene el rastreo {CRAWL}")
 
-    ruta = carpeta / "niveles_lenguas.csv"
+    ruta = rutas.niveles_lenguas
     columnas, lenguas = leer_csv(ruta)
     niveles = {}
     for fila in lenguas:
@@ -116,7 +116,7 @@ def main(argv=None, carpeta=AQUI):
         niveles[fila["lengua"]] = int(fila["nivel"])
     escribir_dicts(ruta, columnas, lenguas)
 
-    ruta = carpeta / "paises_pos.csv"
+    ruta = rutas.paises_pos
     columnas, paises = leer_csv(ruta)
     for fila in paises:
         lenguas_pais = [l.strip() for l in fila["idioma_principal"].split(";")]

@@ -1,12 +1,11 @@
 """Constantes, lectura y validación de los CSV."""
-from pathlib import Path
 import math
 import sys
 from collections import Counter
-from comun import filas_csv, leer_csv
+from listado.comun import filas_csv, leer_csv
+from listado.rutas import RUTAS
 
 
-DETALLE = Path(__file__).resolve().parent / "datos_detalle.csv"
 COLUMNAS_FINAL = [
     "codigo", "pais", "tipo", "region",
     "indice_genealogia", "indice_operabilidad", "prioridad_genealogia", "excluido_genealogia",
@@ -96,13 +95,13 @@ def leer(ruta, columnas):
     return list(enumerate(filas, start=2))
 
 
-def anios_tipicos():
+def anios_tipicos(ruta=RUTAS.datos_detalle):
     """columna -> año más frecuente en datos_detalle.csv: el que vale para casi todos los países.
 
     Los encabezados lo usan en vez de repetir los años de preparar_datos.py.
     """
     por_columna = {}
-    for f in filas_csv(DETALLE):
+    for f in filas_csv(ruta):
         por_columna.setdefault(f["columna"], Counter())[f["anio"]] += 1
     return {columna: int(cuenta.most_common(1)[0][0]) for columna, cuenta in por_columna.items()}
 

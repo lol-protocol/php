@@ -98,10 +98,10 @@ test('api_reference.json: endpoints are well formed and its paper examples are r
     }
 });
 
-test('api_reference.json: the examples taken from CSV rows are those rows (generate_api_examples.js)', () => {
+test('api_reference.json: the examples taken from CSV rows are those rows (tools/generate_api_examples.js)', () => {
     // Exits 1 with a message if a CSV changed and the file was not regenerated.
-    assert.doesNotThrow(() => execFileSync(process.execPath, ['generate_api_examples.js', '--check'], { cwd: ROOT, stdio: 'pipe' }),
-        'api_reference.json is out of date: run `node generate_api_examples.js`');
+    assert.doesNotThrow(() => execFileSync(process.execPath, ['tools/generate_api_examples.js', '--check'], { cwd: ROOT, stdio: 'pipe' }),
+        'api_reference.json is out of date: run `node tools/generate_api_examples.js`');
 });
 
 test('no file of the project is named in capitals only, except the usual convention names', () => {
@@ -119,6 +119,11 @@ test('no file of the project is named in capitals only, except the usual convent
     };
     walk(ROOT);
     assert.deepEqual(offenders, [], 'rename these (see the note on file names in README.md)');
+});
+
+test('app/document-formats.js is what the modules of src/ build (tools/build_library.js)', () => {
+    assert.doesNotThrow(() => execFileSync(process.execPath, ['tools/build_library.js', '--check'], { cwd: ROOT, stdio: 'pipe' }),
+        'app/document-formats.js is out of date: run `node tools/build_library.js` and commit what changes');
 });
 
 test('manifiesto.tsv has a row, with its description, for every file of the module', () => {
@@ -159,8 +164,8 @@ const NOT_IMPORTED = {
     'specs/technical_specifications.csv': ['format_size_mm'], // the size comes from the catalog row of the same format
 };
 
-test('import_database.php reads every column of every CSV it loads, except the ones listed here with a reason', () => {
-    const php = read('import_database.php');
+test('tools/import_database.php reads every column of every CSV it loads, except the ones listed here with a reason', () => {
+    const php = read('tools/import_database.php');
     const files = [...new Set([...php.matchAll(/'((?:specs|countries|formats)\/[a-z0-9_]+\.csv)'/g)].map(m => m[1]))];
     assert.ok(files.length >= 20, `only ${files.length} CSV files found in the importer`);
 
@@ -172,8 +177,8 @@ test('import_database.php reads every column of every CSV it loads, except the o
     }
 });
 
-test('every INSERT of import_database.php names columns that exist in database_schema.sql', () => {
-    const php = read('import_database.php');
+test('every INSERT of tools/import_database.php names columns that exist in database_schema.sql', () => {
+    const php = read('tools/import_database.php');
     const schema = read('database_schema.sql');
     const tables = new Map([...schema.matchAll(/CREATE TABLE (?:IF NOT EXISTS )?(\w+)\s*\(([\s\S]*?)\n\)/g)]
         .map(m => [m[1], new Set(m[2].split('\n').map(line => line.trim().match(/^(\w+)\s+[A-Z]/)?.[1]).filter(Boolean))]));
@@ -189,17 +194,17 @@ test('every INSERT of import_database.php names columns that exist in database_s
 });
 
 test('the PHP importer and the JavaScript library load the same catalog files, in the same order', () => {
-    const php = read('import_database.php');
+    const php = read('tools/import_database.php');
     const list = php.match(/const CATALOGS = \[([\s\S]*?)\];/)[1];
     const importer = [...list.matchAll(/'([^']+\.csv)'/g)].map(m => m[1]);
     const library = FORMAT_CATALOG_FILES.map(file => file.replace(/^\.\.\//, ''));
     assert.ok(importer.length >= 15);
-    assert.deepEqual(importer, library, 'CATALOGS (import_database.php) and FORMAT_CATALOG_FILES (app/document-formats.js) differ');
+    assert.deepEqual(importer, library, 'CATALOGS (tools/import_database.php) and FORMAT_CATALOG_FILES (app/document-formats.js) differ');
 });
 
 test('the PHP importer reads the same countries file as the JavaScript library', () => {
     const file = COUNTRIES_FILE.replace(/^\.\.\//, '');
-    assert.ok(read('import_database.php').includes(`'${file}'`), `${file} is not read by import_database.php`);
+    assert.ok(read('tools/import_database.php').includes(`'${file}'`), `${file} is not read by tools/import_database.php`);
     assert.ok(fs.existsSync(path.join(ROOT, file)));
 });
 
@@ -211,7 +216,7 @@ test('.nvmrc names the Node version the CI workflow uses', () => {
 });
 
 test('the library and the importer derive the format type from the category in the same way', () => {
-    const php = read('import_database.php').match(/const TYPE_BY_CATEGORY = \[([\s\S]*?)\];/)[1];
+    const php = read('tools/import_database.php').match(/const TYPE_BY_CATEGORY = \[([\s\S]*?)\];/)[1];
     const importer = Object.fromEntries([...php.matchAll(/'([^']+)'\s*=>\s*'([^']+)'/g)].map(m => [m[1], m[2]]));
     assert.deepEqual(TYPE_BY_CATEGORY, importer);
 });

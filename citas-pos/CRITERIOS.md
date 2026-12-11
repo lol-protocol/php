@@ -70,7 +70,7 @@ El alcance son los 30 idiomas de [`Listado-colores/`](../Listado-colores/), con 
 
 ### Orden de entrada
 
-Con 30 idiomas, las oleadas ya no dicen *qué* se hace sino *en qué orden* entra cada idioma al corpus y a la publicación. El criterio mezcla tres cosas: las palabras anotadas de cada lengua (de [`Listado-paises/tabla_pos.md`](../Listado-paises/tabla_pos.md); esta tabla da, en las filas que revisé, checo 4,16 M, alemán 3,81 M, ruso ~3,46 M, japonés 2,65 M, portugués 1,55 M, inglés 1,13 M, español 1,02 M, italiano 1,02 M, francés 0,71 M), el tamaño de la audiencia, y si hay un revisor nativo.
+Con 30 idiomas, las oleadas ya no dicen *qué* se hace sino *en qué orden* entra cada idioma al corpus y a la publicación. El criterio mezcla tres cosas: las palabras anotadas de cada lengua (de [`Listado-paises/informes/tabla_pos.md`](../Listado-paises/informes/tabla_pos.md); esta tabla da, en las filas que revisé, checo 4,16 M, alemán 3,81 M, ruso ~3,46 M, japonés 2,65 M, portugués 1,55 M, inglés 1,13 M, español 1,02 M, italiano 1,02 M, francés 0,71 M), el tamaño de la audiencia, y si hay un revisor nativo.
 
 | Oleada | Idiomas | Notas |
 |---|---|---|
