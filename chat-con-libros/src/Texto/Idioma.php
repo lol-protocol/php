@@ -27,13 +27,6 @@ final class Idioma
     /** Orden en que se prueban los idiomas al detectar; el primero gana los empates. */
     public const CODIGOS = ['es', 'en', 'fr', 'pt', 'it', 'de', 'ru', 'zh', 'ja'];
 
-    /** Con cuántos términos se detecta el idioma de un texto, y qué parte de ellos tiene que ser palabras vacías. */
-    private const TERMINOS_PARA_DETECTAR = 3000;
-    private const MINIMO_VACIAS_POR_CIEN = 12;
-
-    /** Desde cuántos idiomas se traduce una pregunta: los de alfabeto latino se parecen (es, pt, it empatan a menudo). */
-    private const CANDIDATAS = 3;
-
     /** @var array<string,self> */
     private static array $cache = [];
 
@@ -160,9 +153,9 @@ final class Idioma
         foreach ($m[0] as $escrita) {
             $corrida = $this->normalizar($escrita);
             if ($this->escritura === 'cjk') {
-                foreach (self::partirPorEscritura($corrida) as [$esCjk, $trozo]) {
+                foreach (Cjk::partirPorEscritura($corrida) as [$esCjk, $trozo]) {
                     if ($esCjk) {
-                        foreach ($this->terminosCjk($trozo) as $t) {
+                        foreach (Cjk::terminos($trozo, fn (string $c): bool => $this->corta($c)) as $t) {
                             $formas[] = [$t, $t];
                         }
                     } elseif (mb_strlen($trozo) >= 2 && !isset($this->vacias[$trozo])) {
@@ -221,76 +214,6 @@ final class Idioma
             return substr($raiz, 0, -1);
         }
         return $raiz;
-    }
-
-    // ---- chino y japonés ----------------------------------------------------------------------
-
-    /** Si el carácter es del tipo que se indexa por caracteres: ideogramas Han, hiragana y katakana. */
-    public static function esCjk(int $cp): bool
-    {
-        return ($cp >= 0x3400 && $cp <= 0x4DBF) || ($cp >= 0x4E00 && $cp <= 0x9FFF) || ($cp >= 0xF900 && $cp <= 0xFAFF)
-            || ($cp >= 0x20000 && $cp <= 0x2FA1F) || ($cp >= 0x3040 && $cp <= 0x30FF) || ($cp >= 0x31F0 && $cp <= 0x31FF);
-    }
-
-    public static function esHiragana(int $cp): bool
-    {
-        return $cp >= 0x3040 && $cp <= 0x309F;
-    }
-
-    /**
-     * Parte una corrida de letras en trozos que son todos CJK o todos de otra escritura.
-     *
-     * @return list<array{bool,string}>
-     */
-    private static function partirPorEscritura(string $corrida): array
-    {
-        $trozos = [];
-        $actual = '';
-        $tipo = null;
-        foreach (mb_str_split($corrida) as $c) {
-            $esCjk = self::esCjk(mb_ord($c));
-            if ($tipo !== null && $esCjk !== $tipo) {
-                $trozos[] = [$tipo, $actual];
-                $actual = '';
-            }
-            $tipo = $esCjk;
-            $actual .= $c;
-        }
-        if ($tipo !== null) {
-            $trozos[] = [$tipo, $actual];
-        }
-        return $trozos;
-    }
-
-    /**
-     * Los caracteres de vacias (y el hiragana, en japonés) cortan el texto; de cada trozo que
-     * queda, por cada carácter: el carácter y, si hay otro detrás en el mismo trozo, el par.
-     *
-     * @return list<string>
-     */
-    private function terminosCjk(string $trozo): array
-    {
-        $terminos = [];
-        $segmento = [];
-        $cerrar = function () use (&$segmento, &$terminos): void {
-            $n = count($segmento);
-            for ($i = 0; $i < $n; $i++) {
-                $terminos[] = $segmento[$i];
-                if ($i + 1 < $n) {
-                    $terminos[] = $segmento[$i] . $segmento[$i + 1];
-                }
-            }
-            $segmento = [];
-        };
-        foreach (mb_str_split($trozo) as $c) {
-            if (isset($this->vacias[$c]) || ($this->cortarHiragana && self::esHiragana(mb_ord($c)))) {
-                $cerrar();
-            } else {
-                $segmento[] = $c;
-            }
-        }
-        $cerrar();
-        return $terminos;
     }
 
     // ---- preguntas y respuestas ---------------------------------------------------------------
@@ -408,136 +331,10 @@ final class Idioma
         return isset($this->vacias[$palabra]);
     }
 
-    // ---- detección ----------------------------------------------------------------------------
-
-    /**
-     * El idioma en que está escrito un texto. Primero por la escritura (kana → japonés, ideogramas → chino, cirílico
-     * → ruso) y, en alfabeto latino, por cuál de los idiomas tiene más palabras vacías entre las primeras palabras;
-     * si ninguno llega al 12 %, es «und». Con $preferido (el idioma del libro, para detectar el de una pregunta), un
-     * empate lo gana ese: «o que dizia a carta» es igual de español que de portugués.
-     */
-    public static function detectar(string $texto, ?self $preferido = null): self
+    /** Si el carácter (de chino o japonés) corta el texto en vez de ser un término: las vacías y, en japonés, el hiragana. */
+    private function corta(string $caracter): bool
     {
-        $a = self::analizar($texto);
-        if ($a['letras'] === 0) {
-            return self::generico();
-        }
-        if ($a['kana'] * 20 >= $a['letras']) {
-            return self::cargar('ja');
-        }
-        if ($a['han'] * 5 >= $a['letras']) {
-            // Un texto de solo ideogramas es igual de chino que de japonés: gana el idioma preferido si es uno de los dos.
-            return $preferido !== null && $preferido->escritura === 'cjk' ? $preferido : self::cargar('zh');
-        }
-        if ($a['cirilico'] * 5 >= $a['letras'] * 2) {
-            return self::cargar('ru');
-        }
-
-        $puntajes = self::puntajesLatinos($a['muestra']);
-        $mejor = null;
-        $mejorAciertos = 0;
-        foreach ($puntajes['aciertos'] as $codigo => $aciertos) {
-            if ($aciertos > $mejorAciertos) {
-                [$mejor, $mejorAciertos] = [self::cargar($codigo), $aciertos];
-            }
-        }
-        if ($preferido !== null && $mejorAciertos > 0 && ($puntajes['aciertos'][$preferido->codigo] ?? -1) === $mejorAciertos) {
-            $mejor = $preferido;
-        }
-        if ($mejor === null || $puntajes['terminos'] === 0 || $mejorAciertos * 100 < $puntajes['terminos'] * self::MINIMO_VACIAS_POR_CIEN) {
-            return self::generico();
-        }
-        return $mejor;
-    }
-
-    /**
-     * Los idiomas, distintos del del libro, en que podría estar escrita una pregunta, para traducirla con el diccionario
-     * de equivalencias desde cada uno: no solo el más probable, porque una pregunta corta se confunde con un idioma
-     * parecido (el portugués con el español) y, si solo tiene ideogramas, es igual de china que de japonesa. En
-     * alfabeto latino, los que tienen al menos tantas palabras vacías como el del libro (y el 12 % del texto), los
-     * tres mejores. Vacía si la pregunta parece estar en el idioma del libro.
-     *
-     * @return list<self>
-     */
-    public static function candidatas(string $texto, self $libro): array
-    {
-        $a = self::analizar($texto);
-        if ($a['letras'] === 0) {
-            return [];
-        }
-        if ($a['kana'] * 20 >= $a['letras']) {
-            return $libro->codigo === 'ja' ? [] : [self::cargar('ja')];
-        }
-        if ($a['han'] * 5 >= $a['letras']) {
-            return array_values(array_filter(
-                [self::cargar('zh'), self::cargar('ja')],
-                static fn (self $i): bool => $i->codigo !== $libro->codigo,
-            ));
-        }
-        if ($a['cirilico'] * 5 >= $a['letras'] * 2) {
-            return $libro->codigo === 'ru' ? [] : [self::cargar('ru')];
-        }
-
-        $puntajes = self::puntajesLatinos($a['muestra']);
-        $delLibro = $puntajes['aciertos'][$libro->codigo] ?? 0;
-        $candidatas = [];
-        foreach ($puntajes['aciertos'] as $codigo => $aciertos) {
-            if ($codigo !== $libro->codigo && $aciertos > 0 && $aciertos >= $delLibro
-                && $aciertos * 100 >= $puntajes['terminos'] * self::MINIMO_VACIAS_POR_CIEN) {
-                $candidatas[$codigo] = $aciertos;
-            }
-        }
-        arsort($candidatas); // estable: a igual puntaje, el orden de CODIGOS
-        return array_map([self::class, 'cargar'], array_slice(array_keys($candidatas), 0, self::CANDIDATAS));
-    }
-
-    /**
-     * Cuántas letras de cada escritura tiene el principio de un texto.
-     *
-     * @return array{letras:int, kana:int, han:int, cirilico:int, muestra:string}
-     */
-    private static function analizar(string $texto): array
-    {
-        $muestra = mb_substr($texto, 0, 30000);
-        $letras = $kana = $han = $cirilico = 0;
-        foreach (mb_str_split($muestra) as $c) {
-            if (preg_match('/^\p{L}$/u', $c) !== 1) {
-                continue;
-            }
-            $letras++;
-            $cp = mb_ord($c);
-            if ($cp >= 0x3040 && $cp <= 0x30FF) {
-                $kana++;
-            } elseif (self::esCjk($cp)) {
-                $han++;
-            } elseif ($cp >= 0x0400 && $cp <= 0x052F) {
-                $cirilico++;
-            }
-        }
-        return ['letras' => $letras, 'kana' => $kana, 'han' => $han, 'cirilico' => $cirilico, 'muestra' => $muestra];
-    }
-
-    /**
-     * De cada idioma de alfabeto latino, cuántas de las primeras palabras del texto son palabras vacías suyas.
-     *
-     * @return array{aciertos:array<string,int>, terminos:int}
-     */
-    private static function puntajesLatinos(string $muestra): array
-    {
-        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', self::generico()->normalizar($muestra), $m);
-        $terminos = array_slice($m[0], 0, self::TERMINOS_PARA_DETECTAR);
-        $aciertos = [];
-        foreach (self::todos() as $idioma) {
-            if ($idioma->escritura !== 'latina') {
-                continue;
-            }
-            $n = 0;
-            foreach ($terminos as $t) {
-                $n += isset($idioma->vacias[$t]) ? 1 : 0;
-            }
-            $aciertos[$idioma->codigo] = $n;
-        }
-        return ['aciertos' => $aciertos, 'terminos' => count($terminos)];
+        return isset($this->vacias[$caracter]) || ($this->cortarHiragana && Cjk::esHiragana(mb_ord($caracter)));
     }
 
     /** @return list<string> */

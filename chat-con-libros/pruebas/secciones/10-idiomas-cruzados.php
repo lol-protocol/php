@@ -9,6 +9,7 @@ declare(strict_types=1);
 use ChatLibros\Chat\Conversador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Texto\Equivalencias;
+use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Sinonimos;
@@ -31,7 +32,7 @@ comprobar('un diccionario vacío o que no existe no traduce nada ni falla', Equi
     && Equivalencias::desdeTexto("# nada\n\n")->traducir(['carta'], 'es', 'en') === []);
 comprobar('las líneas con un código de idioma desconocido se saltan', Equivalencias::desdeTexto("es:carta\tzz:xx\ten:letter\n")->traducir(['carta'], 'es', 'en') === ['let']);
 
-$candidatas = static fn (string $texto, string $libroIdioma): array => array_map(static fn (Idioma $i): string => $i->codigo, Idioma::candidatas($texto, Idioma::cargar($libroIdioma)));
+$candidatas = static fn (string $texto, string $libroIdioma): array => array_map(static fn (Idioma $i): string => $i->codigo, DetectorDeIdioma::candidatas($texto, Idioma::cargar($libroIdioma)));
 comprobar('una pregunta en el idioma del libro no tiene idiomas candidatos', $candidatas('¿Qué decía la carta?', 'es') === [] && $candidatas('Where was the quay?', 'en') === []);
 comprobar('una pregunta en inglés sobre un libro en español tiene a «en» como candidato', in_array('en', $candidatas('What did the letter say?', 'es'), true));
 comprobar('una pregunta en portugués sobre un libro en español sale de «pt» cuando no es más española que portuguesa', in_array('pt', $candidatas('Como era a chuva?', 'es'), true));
@@ -40,7 +41,7 @@ comprobar('kana es japonés y cirílico es ruso, salvo que el libro ya lo sea', 
     && $candidatas('Что говорилось в письме?', 'fr') === ['ru'] && $candidatas('Что говорилось в письме?', 'ru') === []);
 comprobar('un nombre o una palabra suelta no tiene idioma: no se traduce', $candidatas('Lucía', 'en') === [] && $candidatas('', 'en') === [] && $candidatas('???', 'en') === []);
 comprobar('con un idioma preferido, un empate lo gana ese («o que dizia a carta» es igual de es que de pt)',
-    Idioma::detectar('o que dizia a carta', Idioma::cargar('pt'))->codigo === 'pt' && Idioma::detectar('o que dizia a carta', Idioma::cargar('es'))->codigo === 'es');
+    DetectorDeIdioma::detectar('o que dizia a carta', Idioma::cargar('pt'))->codigo === 'pt' && DetectorDeIdioma::detectar('o que dizia a carta', Idioma::cargar('es'))->codigo === 'es');
 
 $libroEs = $muestras['es'];
 $conEs = $conversadores['es'];

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Libros;
 
+use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -58,7 +59,7 @@ final class Libro
         $idioma = Idioma::porCodigo(strtolower($codigoDeclarado));
         if ($idioma === null) {
             $muestra = implode(' ', array_column(array_slice($pasajes, 0, 60), 'texto'));
-            $idioma = Idioma::detectar($muestra);
+            $idioma = DetectorDeIdioma::detectar($muestra);
         }
         return new self(
             $titulo !== '' ? $titulo : $idioma->mensaje('sin-titulo'),

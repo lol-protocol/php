@@ -10,6 +10,7 @@ use ChatLibros\Busqueda\Indice;
 use ChatLibros\Chat\Conversador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -35,16 +36,16 @@ comprobar('zh: las palabras latinas y las cifras dentro del texto se conservan',
 comprobar('ja: el hiragana corta el texto y el katakana se indexa', $por('ja', '手紙の内容') === ['手', '手紙', '紙', '内', '内容', '容'] && in_array('コン', $por('ja', 'コンピューター'), true));
 comprobar('un idioma sin perfil (und) tokeniza letras Unicode y no quita nada más', $por('und', 'Ukkoset kävelivät hiljaa') === ['ukkoset', 'kavelivat', 'hiljaa']);
 comprobar('tokeniza el cirílico y el griego (letras Unicode), no solo a-z', Idioma::generico()->palabras('Привет, мир! Γεια σου') === ['привет', 'мир', 'γεια', 'σου']);
-$detectar = static fn (string $f): string => Idioma::detectar((string) file_get_contents("$raiz/datos/estaticos/ejemplos/$f"))->codigo;
+$detectar = static fn (string $f): string => DetectorDeIdioma::detectar((string) file_get_contents("$raiz/datos/estaticos/ejemplos/$f"))->codigo;
 $detectados = [];
 foreach (Idioma::CODIGOS as $c) {
     $detectados[$c] = $detectar($c === 'es' ? 'muestra.txt' : "muestra-$c.txt");
 }
 comprobar('detecta el idioma de cada cuento de ejemplo', $detectados === array_combine(Idioma::CODIGOS, Idioma::CODIGOS), json_encode($detectados) ?: '');
-comprobar('un texto en un idioma sin perfil, o vacío, es «und»', Idioma::detectar('Ukkoset kävelivät hiljaa satamaan, ja lapset nauroivat kelloseppä Tomásille.')->codigo === 'und'
-    && Idioma::detectar('')->codigo === 'und' && Idioma::detectar('1234 5678 --- !!!')->codigo === 'und');
-comprobar('detecta aunque el texto sea corto', Idioma::detectar('Where was the sister and what did she write in her letter?')->codigo === 'en'
-    && Idioma::detectar('Où était la sœur et que disait-elle dans sa lettre ?')->codigo === 'fr');
+comprobar('un texto en un idioma sin perfil, o vacío, es «und»', DetectorDeIdioma::detectar('Ukkoset kävelivät hiljaa satamaan, ja lapset nauroivat kelloseppä Tomásille.')->codigo === 'und'
+    && DetectorDeIdioma::detectar('')->codigo === 'und' && DetectorDeIdioma::detectar('1234 5678 --- !!!')->codigo === 'und');
+comprobar('detecta aunque el texto sea corto', DetectorDeIdioma::detectar('Where was the sister and what did she write in her letter?')->codigo === 'en'
+    && DetectorDeIdioma::detectar('Où était la sœur et que disait-elle dans sa lettre ?')->codigo === 'fr');
 
 echo "Libro en cada idioma\n";
 $libroEn = Libro::desdeTexto("Title: A\nAuthor: B\n\n# Chapter 1: One\n\nThe old man walked slowly to the harbour and the children laughed at him.\n\nChapter 2\n\nShe was ill and did not want to come back to the village.");

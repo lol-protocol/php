@@ -11,6 +11,7 @@ use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Libros\Ventanas;
 use ChatLibros\Texto\Equivalencias;
+use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Sinonimos;
 
@@ -256,7 +257,7 @@ final class Conversador
     private function idiomaDeLaPregunta(string $pregunta): Idioma
     {
         if ($this->ultimaPregunta !== $pregunta) {
-            $detectado = Idioma::detectar($pregunta, $this->idioma);
+            $detectado = DetectorDeIdioma::detectar($pregunta, $this->idioma);
             $this->idiomaUltimaPregunta = $detectado->codigo === Idioma::GENERICO ? $this->idioma : $detectado;
             $this->ultimaPregunta = $pregunta;
         }
@@ -352,7 +353,7 @@ final class Conversador
         // Las palabras de la pregunta tal como las lee el idioma del libro (sirven para los nombres propios) y, si la
         // pregunta puede estar en otro idioma, lo que el diccionario de equivalencias dice de las suyas.
         $terminos = $this->idioma->terminos($pregunta);
-        foreach (Idioma::candidatas($pregunta, $this->idioma) as $de) {
+        foreach (DetectorDeIdioma::candidatas($pregunta, $this->idioma) as $de) {
             foreach (Equivalencias::estandar()->traducir($de->terminos($pregunta), $de->codigo, $this->idioma->codigo) as $t) {
                 if (!in_array($t, $terminos, true)) {
                     $terminos[] = $t;

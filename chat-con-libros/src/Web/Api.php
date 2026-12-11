@@ -8,6 +8,7 @@ use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Ia\Generador;
 use ChatLibros\Ia\GeneradorClaude;
 use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
 
 /**
@@ -223,7 +224,7 @@ final class Api
         if (!is_string($pregunta) || trim($pregunta) === '') {
             return $porDefecto;
         }
-        $detectado = Idioma::detectar($pregunta, $preferido);
+        $detectado = DetectorDeIdioma::detectar($pregunta, $preferido);
         return $detectado->codigo === Idioma::GENERICO ? $porDefecto : $detectado;
     }
 
