@@ -23,6 +23,7 @@ use PortadasSvg\Nombres;
 use PortadasSvg\Numeros;
 use PortadasSvg\Plantilla;
 use PortadasSvg\Rectangulo;
+use PortadasSvg\Rutas;
 use PortadasSvg\Svg;
 use PortadasSvg\Texto;
 
@@ -96,7 +97,7 @@ return [
     },
 
     'La lista de ejemplo se lee y cada fila sale con su ficha' => function (): void {
-        $libros = Lista::leer(__DIR__ . '/../../ejemplos/lista.csv');
+        $libros = Lista::leer(Rutas::ejemplos(dirname(__DIR__, 2)) . '/lista.csv');
         igual(
             ['marco-aurelio-meditaciones', 'lao-tse-tao-te-king', 'anonimo-cantar-de-mio-cid', 'anonimo-las-mil-y-una-noches', 'gustavo-adolfo-becquer-rimas-y-leyendas'],
             array_map(static fn (Libro $libro): string => $libro->id, $libros),

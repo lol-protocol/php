@@ -23,6 +23,7 @@ use PortadasSvg\Nombres;
 use PortadasSvg\Numeros;
 use PortadasSvg\Plantilla;
 use PortadasSvg\Rectangulo;
+use PortadasSvg\Rutas;
 use PortadasSvg\Svg;
 use PortadasSvg\Texto;
 
@@ -283,7 +284,7 @@ return [
     },
 
     'Los libros de ejemplo se cargan' => function (): void {
-        $ejemplos = glob(__DIR__ . '/../../ejemplos/*.json') ?: [];
+        $ejemplos = glob(Rutas::ejemplos(dirname(__DIR__, 2)) . '/*.json') ?: [];
         verdadero(count($ejemplos) >= 2, 'faltan ejemplos');
         foreach ($ejemplos as $ruta) {
             Libro::desdeArchivo($ruta);

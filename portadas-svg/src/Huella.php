@@ -58,9 +58,9 @@ final class Huella
         if (self::$version === null) {
             $partes = [];
             foreach (['src', 'datos', 'fuentes'] as $carpeta) {
-                $iterador = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(__DIR__ . '/../' . $carpeta, \FilesystemIterator::SKIP_DOTS));
+                $iterador = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Rutas::raiz() . "/$carpeta", \FilesystemIterator::SKIP_DOTS));
                 foreach ($iterador as $archivo) {
-                    if ($archivo instanceof \SplFileInfo && $archivo->isFile() && !str_contains($archivo->getPathname(), '/fuentes/extra/')) {
+                    if ($archivo instanceof \SplFileInfo && $archivo->isFile() && !str_contains($archivo->getPathname(), '/datos/extra/')) {
                         $partes[$archivo->getPathname()] = md5_file($archivo->getPathname());
                     }
                 }

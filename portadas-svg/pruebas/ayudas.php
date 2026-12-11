@@ -23,6 +23,7 @@ use PortadasSvg\Nombres;
 use PortadasSvg\Numeros;
 use PortadasSvg\Plantilla;
 use PortadasSvg\Rectangulo;
+use PortadasSvg\Rutas;
 use PortadasSvg\Svg;
 use PortadasSvg\Texto;
 
@@ -360,7 +361,7 @@ function librosParaGeometria(): array
             }
         }
     }
-    foreach (glob(__DIR__ . '/../ejemplos/*.json') ?: [] as $ruta) {
+    foreach (glob(Rutas::ejemplos(dirname(__DIR__)) . '/*.json') ?: [] as $ruta) {
         $libros[] = Libro::desdeArchivo($ruta);
     }
 

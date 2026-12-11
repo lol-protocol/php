@@ -8,6 +8,11 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 RAIZ = Path(__file__).resolve().parent.parent
+# Dónde está cada cosa (ver `src/Rutas.php`, que lleva la misma distribución).
+CATALOGOS = RAIZ / "datos" / "catalogos"
+TABLAS = RAIZ / "datos" / "tablas"
+FUENTES_WOFF2 = RAIZ / "fuentes" / "woff2"
+FUENTES_CONTORNOS = RAIZ / "fuentes" / "contornos"
 # Las medidas de las letras van en milésimas de em.
 UNIDADES = 1000
 
@@ -23,5 +28,5 @@ def contorno_svg(glifos, nombre: str, escala: float) -> str:
 
 
 def anchos() -> dict:
-    """El contenido de `datos/anchos.json`: el ancho de cada letra de cada cara."""
-    return json.loads((RAIZ / "datos" / "anchos.json").read_text(encoding="utf-8"))
+    """El contenido de `datos/tablas/anchos.json`: el ancho de cada letra de cada cara."""
+    return json.loads((TABLAS / "anchos.json").read_text(encoding="utf-8"))

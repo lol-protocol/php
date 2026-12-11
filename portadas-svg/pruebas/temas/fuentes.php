@@ -23,13 +23,14 @@ use PortadasSvg\Nombres;
 use PortadasSvg\Numeros;
 use PortadasSvg\Plantilla;
 use PortadasSvg\Rectangulo;
+use PortadasSvg\Rutas;
 use PortadasSvg\Svg;
 use PortadasSvg\Texto;
 
 return [
     'La tabla de anchos coincide con las medidas de un navegador' => function (): void {
         // Anchos en em medidos con Chromium (canvas.measureText a 1000 px, con kerning) usando los mismos
-        // archivos de fuentes/. Son la referencia independiente de la tabla. La tabla ignora el kerning, que solo
+        // archivos de fuentes/woff2/. Son la referencia independiente de la tabla. La tabla ignora el kerning, que solo
         // acorta, así que nunca debe quedar por debajo de lo medido y se pasa como mucho un 4,5 %.
         $medidos = [
             ['serif', 'normal', 400, 'Apología de Sócrates', 9.806],
@@ -186,7 +187,7 @@ return [
             // Centrado: empieza a la izquierda del centro de la portada, y no tan a la izquierda como el margen.
             verdadero($titulo < $centro && $titulo > $zona->x + 10, "el título empieza en x = $titulo y el centro está en $centro");
 
-            [$codigo] = correrCli(['ejemplos/platon-apologia.json', '--trazos', "--salida=$dir/cli"]);
+            [$codigo] = correrCli(['ejemplos/entradas/platon-apologia.json', '--trazos', "--salida=$dir/cli"]);
             igual(0, $codigo);
             verdadero(!str_contains(leer("$dir/cli/platon-apologia/contratapa.svg"), '<text'), 'la salida con --trazos lleva <text>');
         });
@@ -226,12 +227,12 @@ return [
                 Generador::escribir(libroDeEjemplo(), "$dir/normal");
                 verdadero(str_contains(leer("$dir/normal/portada.svg"), '@font-face'), 'un libro sin letras extra dejó de llevar fuentes');
 
-                [$codigo] = correrCli(['ejemplos/platon-apologia.json', '--trazos', "--extra=$dir/extra", "--salida=$dir/cli"]);
+                [$codigo] = correrCli(['ejemplos/entradas/platon-apologia.json', '--trazos', "--extra=$dir/extra", "--salida=$dir/cli"]);
                 igual(0, $codigo);
-                [$codigo] = correrCli(['ejemplos/platon-apologia.json', "--extra=$dir/no-existe"]);
+                [$codigo] = correrCli(['ejemplos/entradas/platon-apologia.json', "--extra=$dir/no-existe"]);
                 igual(2, $codigo);
             } finally {
-                Fuentes::usarExtras(__DIR__ . '/../../fuentes/extra');
+                Fuentes::usarExtras(Rutas::extras());
             }
             igual(null, Fuentes::contorno('serif', 'normal', 400, 36947)); // y deja todo como estaba
         });
@@ -282,7 +283,7 @@ return [
                 $guimel = $x($portada, $tercera);
                 verdadero($alef !== null && $guimel !== null && $guimel < $alef, 'el autor, de derecha a izquierda, no se invirtió entero');
             } finally {
-                Fuentes::usarExtras(__DIR__ . '/../../fuentes/extra');
+                Fuentes::usarExtras(Rutas::extras());
             }
             igual([], Fuentes::formas());
         });

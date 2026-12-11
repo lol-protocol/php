@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace PortadasSvg;
 
 /**
- * `--comprobar`: regenera los libros de `ejemplos/*.json` en una carpeta temporal y los compara con lo guardado en
- * `ejemplos/salida/` (con la fuente incrustada) y, si existe la carpeta del libro, en `ejemplos/salida-trazos/` (a trazos).
+ * `--comprobar`: regenera los libros de `ejemplos/entradas/*.json` en una carpeta temporal y los compara con lo guardado en
+ * `ejemplos/salidas/normal/` (con la fuente incrustada) y, si existe la carpeta del libro, en `ejemplos/salidas/a-trazos/`.
  */
 final class ComprobarEjemplos
 {
-    /** Carpeta guardada => si esa salida lleva el texto a trazos. */
-    private const MODOS = ['salida' => false, 'salida-trazos' => true];
+    /** Modo de la salida guardada (su carpeta en `ejemplos/salidas/`) => si lleva el texto a trazos. */
+    private const MODOS = ['normal' => false, 'a-trazos' => true];
 
     /**
      * @param callable(string): void $salida
@@ -24,10 +24,10 @@ final class ComprobarEjemplos
         $diferencias = [];
 
         try {
-            foreach (glob("$raiz/ejemplos/*.json") ?: [] as $ruta) {
+            foreach (glob(Rutas::ejemplos($raiz) . '/*.json') ?: [] as $ruta) {
                 $libro = Libro::desdeArchivo($ruta);
                 foreach (self::MODOS as $guardada => $trazos) {
-                    $esperada = "$raiz/ejemplos/$guardada/{$libro->id}";
+                    $esperada = Rutas::salidaDeEjemplos($raiz, $guardada) . "/{$libro->id}";
                     // Cada ejemplo con la fuente incrustada, y con el texto a trazos solo si hay carpeta guardada de ese modo.
                     if ($trazos && !is_dir($esperada)) {
                         continue;
@@ -46,14 +46,14 @@ final class ComprobarEjemplos
         }
 
         if ($diferencias !== []) {
-            $errores("ejemplos/salida no coincide con el generador. Para regenerarlo:\n"
-                . "  php bin/generar.php ejemplos/*.json --salida=ejemplos/salida\n"
-                . "  php bin/generar.php ejemplos/*.json --trazos --salida=ejemplos/salida-trazos   (si cambió esa carpeta)\n"
+            $errores("ejemplos/salidas no coincide con el generador. Para regenerarlo:\n"
+                . "  php bin/generar.php ejemplos/entradas/*.json --salida=ejemplos/salidas/normal\n"
+                . "  php bin/generar.php ejemplos/entradas/*.json --trazos --salida=ejemplos/salidas/a-trazos   (si cambió esa carpeta)\n"
                 . "Diferencias:\n  " . implode("\n  ", $diferencias) . "\n");
 
             return 1;
         }
-        $salida("ejemplos/salida al día.\n");
+        $salida("ejemplos/salidas al día.\n");
 
         return 0;
     }

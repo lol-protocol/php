@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg;
 
 /**
- * Medida con la tabla de anchos de una fuente (ver datos/anchos.json) y su kerning (ver datos/kerning.json): el
+ * Medida con la tabla de anchos de una fuente (ver datos/tablas/anchos.json) y su kerning (ver datos/tablas/kerning.json.gz): el
  * ajuste de los pares de letras (latinas, griegas y cirílicas) dentro de una palabra, que casi siempre acorta la línea.
  * Lo que no está en la tabla (otras escrituras) no se ajusta, así que ahí la medida sale igual o algo mayor que la real.
  */

@@ -26,7 +26,7 @@ final class Cli
         --trazos escribe el texto como contornos en vez de con la fuente incrustada: se ve igual en cualquier
         visor, pero el texto ya no se puede seleccionar ni buscar.
         --extra=carpeta usa los .json de esa carpeta (ver herramientas/glifos-extra.py) para las letras que las
-        fuentes del proyecto no tienen; solo se dibujan con --trazos. Sin la opción, se buscan en fuentes/extra/.
+        fuentes del proyecto no tienen; solo se dibujan con --trazos. Sin la opción, se buscan en datos/extra/.
         --incremental no vuelve a escribir los libros que no cambiaron desde la última vez (sus datos, el modo y el
         generador); sirve para editar una lista de cientos de libros por tandas.
         --manifiesto escribe <salida>/manifiesto.json con cada libro, sus archivos, tamaños y avisos.
@@ -35,7 +35,7 @@ final class Cli
         generador desde otro programa. Los avisos y los errores siguen saliendo como texto por la salida de errores.
         --interruptores=carpeta no escribe las piezas que el interruptor pos.portadas (de interruptores/) tiene apagadas.
         Sin esta opción no se lee nada de fuera; con ella, un error al leer el interruptor corta antes de escribir.
-        --comprobar regenera ejemplos/*.json y falla si no coincide con ejemplos/salida/ (y con ejemplos/salida-trazos/).
+        --comprobar regenera ejemplos/entradas/*.json y falla si no coincide con ejemplos/salidas/normal/ (y con ejemplos/salidas/a-trazos/).
 
         Códigos de salida: 0 bien; 1 error al escribir; 2 uso incorrecto; 3 datos no válidos (un libro o una lista).
         TXT;
@@ -55,7 +55,7 @@ final class Cli
 
                 return 0;
             }
-            Fuentes::usarExtras($opciones->extra ?? $raiz . '/fuentes/extra');
+            Fuentes::usarExtras($opciones->extra ?? Rutas::extras());
             if ($opciones->comprobar) {
                 return ComprobarEjemplos::ejecutar($raiz, $salida, $errores);
             }

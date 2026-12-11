@@ -15,7 +15,7 @@ copyright y la licencia. El texto completo de cada una está al lado.
 
 - fija el eje de peso en el peso que usan las plantillas (400 y 700 en Inter, 400 en redonda y cursiva en Source Serif 4);
 - las parte en trozos por alfabeto (`basico`, `latin`, `latin-ext`, `vietnamita`, `griego`, `cirilico`…), cada uno en `woff2`;
-- extrae el contorno de cada letra a `fuentes/trazos/*.json.gz`, para la salida con el texto a trazos.
+- extrae el contorno de cada letra a `fuentes/contornos/*.json.gz`, para la salida con el texto a trazos.
 
 Eso es una modificación en el sentido de la OFL. La OFL prohíbe llamar a una versión modificada con un nombre
 reservado; aquí el nombre «Source Serif 4» del `@font-face` es solo una etiqueta CSS dentro de cada SVG, y las
@@ -24,13 +24,13 @@ hay que renombrarlos.
 
 ## El kerning
 
-`datos/kerning.json.gz` se calcula con las instancias estáticas de Google Fonts de `@expo-google-fonts/inter@0.4.2` y `@expo-google-fonts/source-serif-4@0.4.2` (las mismas fuentes, con la misma licencia OFL): solo se leen sus tablas de ajuste, no se redistribuyen sus contornos.
+`datos/tablas/kerning.json.gz` se calcula con las instancias estáticas de Google Fonts de `@expo-google-fonts/inter@0.4.2` y `@expo-google-fonts/source-serif-4@0.4.2` (las mismas fuentes, con la misma licencia OFL): solo se leen sus tablas de ajuste, no se redistribuyen sus contornos.
 
 ## Al añadir una fuente
 
 1. Que su licencia permita incrustarla y redistribuirla (OFL, Apache 2.0…). Una fuente «gratis» no basta.
-2. Copiar el texto de la licencia a `fuentes/LICENCIA-<nombre>.txt`.
+2. Copiar el texto de la licencia a `fuentes/licencias/LICENCIA-<nombre>.txt`.
 3. Añadir una fila a la tabla de arriba con el paquete y la versión de origen.
 
-Una prueba (`pruebas/temas/licencias.php`) falla si alguna familia de `datos/fuentes.json` no tiene su archivo de
+Una prueba (`pruebas/temas/licencias.php`) falla si alguna familia de `datos/tablas/indice-de-fuentes.json` no tiene su archivo de
 licencia o su fila aquí.

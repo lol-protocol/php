@@ -9,7 +9,7 @@ namespace PortadasSvg;
  * igual en cualquier máquina sin tenerlas instaladas. Van como @font-face con los datos en base64
  * dentro de un bloque de estilo del propio SVG: no hay HTML ni JS.
  *
- * Cada cara (familia, estilo y peso) está cortada en trozos por alfabeto (ver datos/fuentes.json y
+ * Cada cara (familia, estilo y peso) está cortada en trozos por alfabeto (ver datos/tablas/indice-de-fuentes.json y
  * herramientas/preparar-fuentes.py), y cada trozo lleva su `unicode-range`. Una pieza incrusta solo los
  * trozos que los textos que dibuja necesitan: un texto en español lleva dos trozos de cada cara, no la
  * fuente entera.
@@ -27,7 +27,7 @@ final class Fuentes
     /** @var array<string, array<int, array{int, string}>> */
     private static array $contornos = [];
     /** Carpeta de las fuentes extra: contornos de letras que las fuentes del proyecto no tienen (ver herramientas/glifos-extra.py). */
-    private static string $carpetaExtra = __DIR__ . '/../fuentes/extra';
+    private static ?string $carpetaExtra = null;
     /** @var array<int, array{int, string}>|null */
     private static ?array $extras = null;
     /** @var array<string, array{int, bool, list<array{int, int, string}>}>|null */
@@ -55,7 +55,7 @@ final class Fuentes
         foreach ($caras as $cara) {
             $nombre = self::familia($cara['familia'])['nombre'];
             $trozos = self::indice()[$cara['familia']][$cara['estilo']][$cara['peso']]
-                ?? throw new \InvalidArgumentException("La familia '{$cara['familia']}' no tiene la cara {$cara['estilo']} {$cara['peso']} en fuentes/.");
+                ?? throw new \InvalidArgumentException("La familia '{$cara['familia']}' no tiene la cara {$cara['estilo']} {$cara['peso']} en fuentes/woff2/.");
 
             $codigos = array_values(array_map(static fn (string $letra): int => mb_ord($letra), array_unique(mb_str_split($cara['texto']))));
             foreach ($trozos as $trozo) {
@@ -77,9 +77,15 @@ final class Fuentes
         return $reglas === [] ? '' : "<style>\n" . implode("\n", $reglas) . "\n</style>\n";
     }
 
+    /** La carpeta de contornos extra en uso: la que se pidió con `usarExtras` o, si no, la del proyecto. */
+    private static function carpetaExtra(): string
+    {
+        return self::$carpetaExtra ?? Rutas::extras();
+    }
+
     /**
-     * Usa otra carpeta de fuentes extra (por defecto `fuentes/extra/`). Cada `.json` de la carpeta es un
-     * `{"código": [avance, "trazado"]}` como los de `fuentes/trazos/`. Sirven para letras que las fuentes del
+     * Usa otra carpeta de fuentes extra (por defecto `datos/extra/`). Cada `.json` de la carpeta es un
+     * `{"código": [avance, "trazado"]}` como los de `fuentes/contornos/`. Sirven para letras que las fuentes del
      * proyecto no tienen: solo se dibujan con el texto a trazos, y con ellas se mide el texto.
      */
     public static function usarExtras(string $carpeta): void
@@ -101,7 +107,7 @@ final class Fuentes
             return self::$extras;
         }
         $extras = [];
-        $archivos = array_filter(glob(self::$carpetaExtra . '/*.json') ?: [], static fn (string $archivo): bool => !str_ends_with($archivo, '.formas.json'));
+        $archivos = array_filter(glob(self::carpetaExtra() . '/*.json') ?: [], static fn (string $archivo): bool => !str_ends_with($archivo, '.formas.json'));
         sort($archivos);
         foreach ($archivos as $archivo) {
             $datos = json_decode((string) file_get_contents($archivo), true, 4);
@@ -121,7 +127,7 @@ final class Fuentes
     /** Una huella del contenido de la carpeta de fuentes extra, para saber si cambió desde la última vez que se escribió un libro. */
     public static function huellaExtras(): string
     {
-        $archivos = glob(self::$carpetaExtra . '/*.json') ?: [];
+        $archivos = glob(self::carpetaExtra() . '/*.json') ?: [];
         sort($archivos);
 
         return md5(implode('|', array_map(static fn (string $archivo): string => basename($archivo) . ':' . md5_file($archivo), $archivos)));
@@ -140,7 +146,7 @@ final class Fuentes
             return self::$formas;
         }
         $formas = [];
-        $archivos = glob(self::$carpetaExtra . '/*.formas.json') ?: [];
+        $archivos = glob(self::carpetaExtra() . '/*.formas.json') ?: [];
         sort($archivos);
         foreach ($archivos as $archivo) {
             $datos = json_decode((string) file_get_contents($archivo), true, 6);
@@ -201,14 +207,14 @@ final class Fuentes
      */
     public static function contorno(string $familia, string $estilo, int $peso, int $codigo): ?array
     {
-        $trozos = self::indice()[$familia][$estilo][$peso] ?? throw new \InvalidArgumentException("La familia '$familia' no tiene la cara $estilo $peso en fuentes/.");
+        $trozos = self::indice()[$familia][$estilo][$peso] ?? throw new \InvalidArgumentException("La familia '$familia' no tiene la cara $estilo $peso en fuentes/woff2/.");
         foreach ($trozos as $trozo) {
             if (!self::cubreAlguna($trozo['rangos'], [$codigo])) {
                 continue;
             }
             $archivo = $trozo['archivo'];
             if (!isset(self::$contornos[$archivo])) {
-                $ruta = __DIR__ . '/../fuentes/trazos/' . preg_replace('/\.woff2$/', '.json.gz', $archivo);
+                $ruta = Rutas::contornos($archivo);
                 $comprimido = file_get_contents($ruta);
                 $contenido = $comprimido === false ? false : gzdecode($comprimido);
                 $datos = $contenido === false ? null : json_decode($contenido, true, 4);
@@ -259,10 +265,10 @@ final class Fuentes
         if (self::$indice !== null) {
             return self::$indice;
         }
-        $contenido = file_get_contents(__DIR__ . '/../datos/fuentes.json');
+        $contenido = file_get_contents(Rutas::tabla('indice-de-fuentes.json'));
         $datos = $contenido === false ? null : json_decode($contenido, true, 16);
         if (!is_array($datos) || !is_array($datos['caras'] ?? null)) {
-            throw new \RuntimeException('datos/fuentes.json no se puede leer o no trae las caras. Se genera con herramientas/preparar-fuentes.py.');
+            throw new \RuntimeException('datos/tablas/indice-de-fuentes.json no se puede leer o no trae las caras. Se genera con herramientas/preparar-fuentes.py.');
         }
 
         $indice = [];
@@ -271,7 +277,7 @@ final class Fuentes
                 foreach (is_array($pesos) ? $pesos : [] as $peso => $trozos) {
                     foreach (is_array($trozos) ? $trozos : [] as $trozo) {
                         if (!is_array($trozo) || !is_string($trozo['archivo'] ?? null) || !is_string($trozo['rangos'] ?? null)) {
-                            throw new \RuntimeException("datos/fuentes.json: un trozo de $familia/$estilo/$peso no tiene archivo y rangos.");
+                            throw new \RuntimeException("datos/tablas/indice-de-fuentes.json: un trozo de $familia/$estilo/$peso no tiene archivo y rangos.");
                         }
                         $indice[(string) $familia][(string) $estilo][(int) $peso][] = [
                             'archivo' => $trozo['archivo'],
@@ -296,7 +302,7 @@ final class Fuentes
         $rangos = [];
         foreach (explode(',', $texto) as $parte) {
             if (preg_match('/^U\+([0-9A-F]+)(?:-([0-9A-F]+))?$/', trim($parte), $m) !== 1) {
-                throw new \RuntimeException("datos/fuentes.json: rango no válido «{$parte}».");
+                throw new \RuntimeException("datos/tablas/indice-de-fuentes.json: rango no válido «{$parte}».");
             }
             $desde = (int) hexdec($m[1]);
             $rangos[] = [$desde, isset($m[2]) ? (int) hexdec($m[2]) : $desde];
@@ -308,9 +314,9 @@ final class Fuentes
     private static function base64(string $archivo): string
     {
         if (!isset(self::$base64[$archivo])) {
-            $contenido = file_get_contents(__DIR__ . '/../fuentes/' . $archivo);
+            $contenido = file_get_contents(Rutas::fuente($archivo));
             if ($contenido === false) {
-                throw new \RuntimeException("No se pudo leer fuentes/$archivo.");
+                throw new \RuntimeException("No se pudo leer fuentes/woff2/$archivo.");
             }
             self::$base64[$archivo] = base64_encode($contenido);
         }

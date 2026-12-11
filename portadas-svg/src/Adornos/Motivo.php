@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Adornos;
 
 /**
- * Un dibujo pequeño por categoría de Marcalibros (ver datos/categorias.json), de líneas finas en el color de
+ * Un dibujo pequeño por categoría de Marcalibros (ver datos/catalogos/categorias.json), de líneas finas en el color de
  * acento: una lira para la poesía, una balanza para las leyes, un faro para el modernismo anglosajón. Va en
  * la contratapa. Cada dibujo cabe en un cuadrado de `2 × radio` mm de lado centrado en el punto dado.
  *
@@ -13,7 +13,7 @@ namespace PortadasSvg\Adornos;
  */
 final class Motivo extends Trazos
 {
-    /** Categorías que tienen dibujo: las 27 de datos/categorias.json. */
+    /** Categorías que tienen dibujo: las 27 de datos/catalogos/categorias.json. */
     public const CATEGORIAS = [
         'romanticismo', 'realismo', 'naturalismo', 'modernismo', 'modernismo-anglosajon', 'vanguardias', 'gotico',
         'barroco', 'clasicismo', 'simbolismo', 'realismo-magico', 'manuales', 'libros-sagrados', 'leyes', 'cartas',

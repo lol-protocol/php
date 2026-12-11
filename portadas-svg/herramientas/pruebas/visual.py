@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regresión visual: dibuja con resvg las piezas a trazos de ejemplos/salida-trazos/ y las compara con los PNG guardados.
+"""Regresión visual: dibuja con resvg las piezas a trazos de ejemplos/salidas/a-trazos/ y las compara con los PNG guardados.
 
 Las piezas a trazos no dependen de ninguna fuente, así que el dibujo es el mismo en cualquier máquina. Las huellas
 de `pruebas/dibujos.json` ya avisan de que el SVG cambió; esto avisa de que **lo que se ve** cambió, y deja ver cuánto.
@@ -20,7 +20,7 @@ import resvg_py
 from PIL import Image, ImageChops
 
 RAIZ = Path(__file__).resolve().parent.parent.parent
-ORIGEN = RAIZ / "ejemplos" / "salida-trazos"
+ORIGEN = RAIZ / "ejemplos" / "salidas" / "a-trazos"
 BASE = RAIZ / "pruebas" / "visual"
 ANCHO = 360
 CANAL = 24
@@ -67,7 +67,7 @@ def main(argumentos: list[str]) -> int:
     for sobra in sorted(p.name for p in BASE.glob("*.png") if not p.name.endswith(".nuevo.png")):
         if sobra not in esperadas:
             fallos.append(sobra)
-            print(f"FALLO  {sobra}: no corresponde a ninguna pieza de ejemplos/salida-trazos/")
+            print(f"FALLO  {sobra}: no corresponde a ninguna pieza de ejemplos/salidas/a-trazos/")
     if fallos:
         print(f"\n{len(fallos)} piezas distintas. Si es a propósito: python3 herramientas/pruebas/visual.py --actualizar", file=sys.stderr)
         return 1

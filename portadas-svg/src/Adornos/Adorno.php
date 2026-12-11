@@ -13,7 +13,7 @@ use PortadasSvg\Rectangulo;
  */
 abstract class Adorno extends Trazos
 {
-    /** El adorno de una tradición (ver datos/tradiciones.json), o el genérico si no tiene o aún no hay uno. */
+    /** El adorno de una tradición (ver datos/catalogos/tradiciones.json), o el genérico si no tiene o aún no hay uno. */
     public static function de(?string $tradicion): self
     {
         return match ($tradicion) {

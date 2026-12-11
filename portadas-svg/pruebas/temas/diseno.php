@@ -5,11 +5,12 @@ declare(strict_types=1);
 /** Pruebas del diseño: formatos con nombre, tema, volumen, imagen, logo y las plantillas ilustrada y cartel. Las funciones auxiliares están en ../ayudas.php. */
 
 use PortadasSvg\Color;
+use PortadasSvg\Fuentes;
 use PortadasSvg\Generador;
 use PortadasSvg\Libro;
 use PortadasSvg\Lista;
-use PortadasSvg\Fuentes;
 use PortadasSvg\Plantilla;
+use PortadasSvg\Rutas;
 use PortadasSvg\TextoATrazos;
 
 /** Un PNG de 1×1, para probar la incrustación sin depender de ningún archivo del repositorio. */
@@ -160,7 +161,7 @@ return [
                 // En la contratapa, el párrafo de derecha a izquierda empieza (en x) más a la derecha que el de izquierda a derecha.
                 verdadero($traslado("$dir/rtl/contratapa.svg") > $traslado("$dir/ltr/contratapa.svg"), 'el texto hebreo no se alineó a la derecha');
             } finally {
-                Fuentes::usarExtras(__DIR__ . '/../../fuentes/extra');
+                Fuentes::usarExtras(Rutas::extras());
             }
         });
     },
@@ -188,7 +189,7 @@ return [
 
     'Si no se puede escribir la hoja, el manifiesto o la carpeta de salida, el CLI sale con 1 y lo dice, sin avisos de PHP' => function (): void {
         conCarpeta(static function (string $dir): void {
-            $libro = dirname(__DIR__, 2) . '/ejemplos/platon-apologia.json';
+            $libro = Rutas::ejemplos(dirname(__DIR__, 2)) . '/platon-apologia.json';
             // Un directorio donde iría el archivo: file_put_contents falla, y eso no puede pasar por escrito.
             foreach (['indice.svg' => '--indice', 'manifiesto.json' => '--manifiesto'] as $archivo => $opcion) {
                 mkdir("$dir/salida-$archivo/$archivo", 0777, true);
@@ -207,7 +208,7 @@ return [
 
     'Una opción con valor escrita sin su «=» dice qué le falta, no que no existe' => function (): void {
         foreach (['--salida', '--lista', '--extra', '--interruptores'] as $opcion) {
-            [$codigo, , $errores] = correrCli(['ejemplos/platon-apologia.json', $opcion]);
+            [$codigo, , $errores] = correrCli(['ejemplos/entradas/platon-apologia.json', $opcion]);
             igual(2, $codigo);
             verdadero(str_contains($errores, "$opcion necesita su valor") && !str_contains($errores, 'desconocida'), "$opcion: dice que falta el valor");
         }

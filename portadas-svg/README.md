@@ -17,7 +17,7 @@ Cada libro es un JSON con sus datos. El generador escribe un SVG por pieza, con 
 
 ```bash
 cd portadas-svg
-php bin/generar.php ejemplos/platon-apologia.json
+php bin/generar.php ejemplos/entradas/platon-apologia.json
 ```
 
 Escribe en `salida/platon-apologia/`:
@@ -44,7 +44,7 @@ Cada libro escribe en una carpeta con el nombre de su archivo JSON, así que dos
 Para cientos de libros, una lista en CSV (ver [Lista de libros](docs/lista-de-libros.md)):
 
 ```bash
-php bin/generar.php --lista=ejemplos/lista.csv --salida=/ruta/de/salida
+php bin/generar.php --lista=ejemplos/entradas/lista.csv --salida=/ruta/de/salida
 ```
 
 Cada pieza usa las coordenadas de la cubierta completa, pero lleva solo su parte del dibujo: una pieza suelta coincide exactamente con su parte de la cubierta y no arrastra los otros paneles.
@@ -73,7 +73,7 @@ Solo `titulo`, `autor` y las páginas (o `lomo_mm`) son obligatorios. Lo demás 
 | `volumen` | vacío | Número de volumen de una serie: va en el lomo y en el pie. |
 | `imagen_opacidad` | `0.25` | Opacidad de la imagen cuando es marca de agua, de 0 a 1. |
 | `imagen`, `logo` | vacío | Ilustración de la portada (en `ilustrada`; marca de agua en las demás, salvo `cartel`) y logo de la editorial (contratapa). SVG, PNG, JPG, GIF o WebP de hasta 2 MB. |
-| `idioma` | `es` | Idioma del texto de la cubierta (`es`, `en`, `pt-BR`…). Va en cada SVG para los lectores de pantalla, y decide el idioma de las frases de la ficha (`es`, `en`, `pt`, `fr`, `de`, `it` y `ca`; otros caen al español, editables en `datos/frases.json`) y las mayúsculas del autor (turco, azerí). |
+| `idioma` | `es` | Idioma del texto de la cubierta (`es`, `en`, `pt-BR`…). Va en cada SVG para los lectores de pantalla, y decide el idioma de las frases de la ficha (`es`, `en`, `pt`, `fr`, `de`, `it` y `ca`; otros caen al español, editables en `datos/catalogos/frases.json`) y las mayúsculas del autor (turco, azerí). |
 | `colores.fondo`, `colores.texto`, `colores.acento` | los de la plantilla | Colores en `#rrggbb`. |
 | `degradado` | sin degradado | Degradado del fondo de toda la cubierta. Ver [Medidas y degradados](docs/medidas-y-degradados.md). |
 | `lomo_direccion` | `arriba-abajo` | Sentido del texto del lomo: `arriba-abajo` o `abajo-arriba`. |
@@ -85,7 +85,7 @@ Solo `titulo`, `autor` y las páginas (o `lomo_mm`) son obligatorios. Lo demás 
 | `solapa_contratapa` | la ficha | Texto de la solapa interior de la contratapa (solo con solapas). |
 | `solapa_portada` | la ficha | Texto de la solapa interior de la portada (solo con solapas). |
 
-El de `ejemplos/platon-apologia.json` usa casi todos los campos; el de Sun Tzu, solo los básicos y la clasificación. Los otros tres enseñan lo más nuevo: `cervantes-quijote.json` (plantilla `ilustrada` con `imagen`, `logo`, `volumen`, `tema`, formato con nombre e ISBN con código de barras), `goethe-faust.json` (plantilla `cartel`, ficha en alemán, tema oscuro) y `dante-divina-commedia.json` (marca de agua con `imagen_opacidad`, ficha en italiano).
+El de `ejemplos/entradas/platon-apologia.json` usa casi todos los campos; el de Sun Tzu, solo los básicos y la clasificación. Los otros tres enseñan lo más nuevo: `cervantes-quijote.json` (plantilla `ilustrada` con `imagen`, `logo`, `volumen`, `tema`, formato con nombre e ISBN con código de barras), `goethe-faust.json` (plantilla `cartel`, ficha en alemán, tema oscuro) y `dante-divina-commedia.json` (marca de agua con `imagen_opacidad`, ficha en italiano).
 
 Las medidas fuera de esos límites se rechazan con un error que nombra el campo: casi siempre es un error de unidades (centímetros o pulgadas en vez de milímetros).
 
@@ -102,7 +102,7 @@ Las medidas fuera de esos límites y los textos demasiado largos (título de má
 | [Lista de libros](docs/lista-de-libros.md) | El CSV, columna por columna. |
 | [Medidas y degradados](docs/medidas-y-degradados.md) | Cómo se calcula la cubierta y sus degradados. |
 | [Plantillas](docs/plantillas.md) | Las cinco plantillas, temas, formatos, volumen, imagen y logo. |
-| [Fuentes](docs/fuentes.md) | Fuentes incrustadas, texto a trazos, alfabetos sin fuente, kerning. Licencias en [`fuentes/ORIGEN.md`](fuentes/ORIGEN.md). |
+| [Fuentes](docs/fuentes.md) | Fuentes incrustadas, texto a trazos, alfabetos sin fuente, kerning. Licencias en [`fuentes/licencias/ORIGEN.md`](fuentes/licencias/ORIGEN.md). |
 | [Imágenes PNG o JPG](docs/imagenes-png-jpg.md) | Convertir los SVG para las tiendas de ebooks. |
 | [Imprenta, accesibilidad y derechos](docs/imprenta-y-accesibilidad.md) | Antes de imprimir, lectores de pantalla y dominio público. |
 
@@ -112,17 +112,17 @@ Las medidas fuera de esos límites y los textos demasiado largos (título de má
 ```bash
 php pruebas/ejecutar.php          # pruebas unitarias
 python3 -m unittest discover -s herramientas/pruebas   # herramientas de Python (fuente mínima generada)
-python3 herramientas/kerning.py carpeta --comprobar    # datos/kerning.json.gz al día (ver docs/fuentes.md)
+python3 herramientas/kerning.py carpeta --comprobar    # datos/tablas/kerning.json.gz al día (ver docs/fuentes.md)
 python3 herramientas/pruebas/visual.py                 # regresión visual (resvg-py y Pillow)
-php bin/generar.php --comprobar   # ejemplos/salida/ coincide con lo que genera el código
+php bin/generar.php --comprobar   # ejemplos/salidas/normal/ coincide con lo que genera el código
 phpstan analyse --no-progress     # análisis estático, nivel máximo (phpstan.neon.dist)
 ```
 
 Las pruebas de geometría comprueban, con textos largos y cortos, en las tres plantillas, con las 16 tradiciones y los 27 motivos, que ningún texto se salga de su panel, que no se pise con otro texto ni con los adornos (rombo, reglas, hueco del código de barras), y que el subtítulo deje bajo el título un espacio proporcional a su tamaño. Miden con la misma tabla de anchos y de kerning que las plantillas: la vista previa en un navegador es la prueba final.
 
-Con el repositorio completo, otra prueba comprueba que `datos/categorias.json` siga igual que las categorías de `marcalibros-plataforma-pos-brand-identity/catalog/manifest.json` (si allí cambian, hay que actualizar el archivo a mano; el workflow de este proyecto no corre al cambiar esa carpeta, así que se nota la próxima vez que se corren las pruebas). Otra guarda una huella de cada dibujo (`pruebas/dibujos.json`: cada adorno, cada motivo y cada plantilla con cada tradición) y falla si alguno cambia sin que lo hayas querido. Si lo cambiaste a propósito, `php pruebas/ejecutar.php --actualizar-dibujos` regenera el archivo y el diff muestra qué dibujos cambiaron. Las huellas se calculan con los números redondeados a dos decimales (una milésima de más o de menos en una curva, por la aritmética de cada plataforma, no las cambia); aun así, están hechas con PHP 8.3, el de la CI.
+Con el repositorio completo, otra prueba comprueba que `datos/catalogos/categorias.json` siga igual que las categorías de `marcalibros-plataforma-pos-brand-identity/catalog/manifest.json` (si allí cambian, hay que actualizar el archivo a mano; el workflow de este proyecto no corre al cambiar esa carpeta, así que se nota la próxima vez que se corren las pruebas). Otra guarda una huella de cada dibujo (`pruebas/dibujos.json`: cada adorno, cada motivo y cada plantilla con cada tradición) y falla si alguno cambia sin que lo hayas querido. Si lo cambiaste a propósito, `php pruebas/ejecutar.php --actualizar-dibujos` regenera el archivo y el diff muestra qué dibujos cambiaron. Las huellas se calculan con los números redondeados a dos decimales (una milésima de más o de menos en una curva, por la aritmética de cada plataforma, no las cambia); aun así, están hechas con PHP 8.3, el de la CI.
 
-La regresión visual dibuja con resvg las piezas a trazos de `ejemplos/salida-trazos/` y las compara con los PNG de `pruebas/visual/` (tolerancia: un 0,2 % de píxeles distintos); con `--actualizar` se guardan los nuevos. Si cambias el generador, regenera los ejemplos con `php bin/generar.php ejemplos/*.json --salida=ejemplos/salida` y `php bin/generar.php ejemplos/*.json --trazos --salida=ejemplos/salida-trazos`, y los PNG. El workflow `pruebas-portadas-svg.yml` corre las pruebas, la comprobación de los ejemplos, las pruebas de las herramientas de Python (con el kerning y la regresión visual), PHPStan 2.1 y `composer validate` cuando cambia esta carpeta.
+La regresión visual dibuja con resvg las piezas a trazos de `ejemplos/salidas/a-trazos/` y las compara con los PNG de `pruebas/visual/` (tolerancia: un 0,2 % de píxeles distintos); con `--actualizar` se guardan los nuevos. Si cambias el generador, regenera los ejemplos con `php bin/generar.php ejemplos/entradas/*.json --salida=ejemplos/salidas/normal` y `php bin/generar.php ejemplos/entradas/*.json --trazos --salida=ejemplos/salidas/a-trazos`, y los PNG. El workflow `pruebas-portadas-svg.yml` corre las pruebas, la comprobación de los ejemplos, las pruebas de las herramientas de Python (con el kerning y la regresión visual), PHPStan 2.1 y `composer validate` cuando cambia esta carpeta.
 
 ## Estructura
 
@@ -131,21 +131,21 @@ bin/generar.php          línea de comandos
 src/Adornos/             un adorno por tradición, el Generico, los 27 Motivo de las categorías y los Trazos que comparten
 src/                     Libro (con Formato, Textos, Campos y RutaDeImagen), Lista (CSV), Opciones y Cli, Generador (con Avisos, Huella y ResumenDeMedidas), ComprobarEjemplos, Catalogo, Ficha, Frases, Isbn, Mayusculas, Indice, Nombres, Numeros, TextoATrazos, Medidas, Texto, Medida (con FactorFijo y MedidaFuente), Anchos, Fuentes, Color, Degradado, Svg, Generador, Cli, Archivos y las plantillas
 fuentes/                 las fuentes en trozos woff2 que se incrustan en los SVG, con sus licencias
-fuentes/trazos/          el contorno de cada letra de esos trozos (comprimido), para --trazos
-fuentes/extra/           los contornos de otras letras, de una fuente tuya (ver [Fuentes](docs/fuentes.md))
-datos/fuentes.json       qué letras trae cada trozo (su unicode-range)
-datos/anchos.json        ancho de cada letra de esas fuentes, para ajustar el texto
-datos/kerning.json.gz    ajuste de los pares de letras latinas, griegas y cirílicas
-datos/frases.json        las frases de la ficha, por idioma
-datos/categorias.json    las 27 categorías de Marcalibros
-datos/tradiciones.json   las tradiciones culturales
+fuentes/contornos/          el contorno de cada letra de esos trozos (comprimido), para --trazos
+datos/extra/           los contornos de otras letras, de una fuente tuya (ver [Fuentes](docs/fuentes.md))
+datos/tablas/indice-de-fuentes.json       qué letras trae cada trozo (su unicode-range)
+datos/tablas/anchos.json        ancho de cada letra de esas fuentes, para ajustar el texto
+datos/tablas/kerning.json.gz    ajuste de los pares de letras latinas, griegas y cirílicas
+datos/catalogos/frases.json        las frases de la ficha, por idioma
+datos/catalogos/categorias.json    las 27 categorías de Marcalibros
+datos/catalogos/tradiciones.json   las tradiciones culturales
 herramientas/pruebas/     pruebas de las herramientas y regresión visual (pruebas/visual/ guarda los PNG)
-herramientas/            comun.py (lo que comparten los scripts), kerning.py, preparar-fuentes.py (genera fuentes/, datos/fuentes.json y datos/anchos.json), glifos-extra.py (contornos y palabras compuestas de una fuente tuya) y a-png.sh (SVG a PNG o JPG)
-ejemplos/*.json          libros de ejemplo
-ejemplos/lista.csv       lista de ejemplo, con la ficha armada a partir de los datos
-ejemplos/salida/         SVG de los ejemplos, versionados y comprobados por CI
-ejemplos/salida-trazos/  los mismos, con el texto a trazos
-ejemplos/imagenes/      las imágenes y el logo de los ejemplos (ilustración, marca de agua y logo)
+herramientas/            comun.py (lo que comparten los scripts), kerning.py, preparar-fuentes.py (genera fuentes/, datos/tablas/indice-de-fuentes.json y datos/tablas/anchos.json), glifos-extra.py (contornos y palabras compuestas de una fuente tuya) y a-png.sh (SVG a PNG o JPG)
+ejemplos/entradas/*.json          libros de ejemplo
+ejemplos/entradas/lista.csv       lista de ejemplo, con la ficha armada a partir de los datos
+ejemplos/salidas/normal/         SVG de los ejemplos, versionados y comprobados por CI
+ejemplos/salidas/a-trazos/  los mismos, con el texto a trazos
+ejemplos/entradas/imagenes/      las imágenes y el logo de los ejemplos (ilustración, marca de agua y logo)
 docs/                    la documentación por temas
 pruebas/ejecutar.php     corre las pruebas, sin dependencias
 pruebas/temas/           las pruebas, por temas (libro, lista, fuentes, dibujos, color, texto)

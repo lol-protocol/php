@@ -18,7 +18,7 @@ Para añadir una plantilla, crea `src/Plantillas/Nombre.php` que extienda `Plant
 
 ## Serie y volumen
 
-`volumen` (`3`, `III`) se escribe en el lomo después del autor («Título · Autor · Vol. 3») y en el pie, tras la colección. En un lomo de 5 mm o más el número va arriba en grande, sin la palabra, y el texto girado no lo repite; en uno más estrecho va dentro del texto girado. La palabra sale en el idioma del libro (`Vol.`, o `T.` en francés; ver `datos/frases.json`).
+`volumen` (`3`, `III`) se escribe en el lomo después del autor («Título · Autor · Vol. 3») y en el pie, tras la colección. En un lomo de 5 mm o más el número va arriba en grande, sin la palabra, y el texto girado no lo repite; en uno más estrecho va dentro del texto girado. La palabra sale en el idioma del libro (`Vol.`, o `T.` en francés; ver `datos/catalogos/frases.json`).
 
 ## Imagen y logo
 

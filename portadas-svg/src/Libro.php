@@ -53,9 +53,9 @@ final class Libro
         public readonly string $lomoDireccion,
         /** Idioma del texto de la cubierta, como código BCP 47 (`es`, `pt-BR`): para los lectores de pantalla. */
         public readonly string $idioma,
-        /** Tradición cultural (slug de datos/tradiciones.json), o null si no se dio. */
+        /** Tradición cultural (slug de datos/catalogos/tradiciones.json), o null si no se dio. */
         public readonly ?string $tradicion,
-        /** Categoría de Marcalibros (slug de datos/categorias.json), o null si no se dio. */
+        /** Categoría de Marcalibros (slug de datos/catalogos/categorias.json), o null si no se dio. */
         public readonly ?string $categoria,
         /** Ilustración de la portada (ruta absoluta de un SVG, PNG, JPG, GIF o WebP), o null. */
         public readonly ?string $imagen = null,

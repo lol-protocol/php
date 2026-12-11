@@ -36,7 +36,7 @@ final class Opciones
     {
         $rutas = [];
         $listas = [];
-        $carpeta = $raiz . '/salida';
+        $carpeta = Rutas::salidaPorDefecto($raiz);
         $extra = null;
         $interruptores = null;
         $marcas = ['--help' => false, '--comprobar' => false, '--omitir-errores' => false, '--trazos' => false, '--incremental' => false, '--manifiesto' => false, '--json' => false, '--indice' => false];

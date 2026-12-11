@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg;
 
 /**
- * Las dos clasificaciones de un libro, leídas de datos/:
+ * Las dos clasificaciones de un libro, leídas de datos/catalogos/:
  *
  * - la categoría de Marcalibros (movimiento literario o tipo de texto), copiada de su catálogo para que
  *   este proyecto no dependa de esa carpeta;
@@ -32,8 +32,8 @@ final class Catalogo
             static fn (array $fila): array => [
                 'slug' => $fila['slug'],
                 'nombre' => $fila['nombre'],
-                'familia' => $fila['familia'] ?? throw new \RuntimeException('datos/categorias.json: falta la familia de ' . $fila['slug'] . '.'),
-                'tono' => $fila['tono'] ?? throw new \RuntimeException('datos/categorias.json: falta el tono (0 a 360) de ' . $fila['slug'] . '.'),
+                'familia' => $fila['familia'] ?? throw new \RuntimeException('datos/catalogos/categorias.json: falta la familia de ' . $fila['slug'] . '.'),
+                'tono' => $fila['tono'] ?? throw new \RuntimeException('datos/catalogos/categorias.json: falta el tono (0 a 360) de ' . $fila['slug'] . '.'),
             ],
             self::leer('categorias'),
         );
@@ -80,14 +80,14 @@ final class Catalogo
     /** @return list<array{slug: string, nombre: string, familia?: string, tono?: int}> */
     private static function leer(string $nombre): array
     {
-        $ruta = __DIR__ . "/../datos/$nombre.json";
+        $ruta = Rutas::catalogo($nombre);
         $contenido = file_get_contents($ruta);
         if ($contenido === false) {
-            throw new \RuntimeException("No se pudo leer datos/$nombre.json.");
+            throw new \RuntimeException("No se pudo leer datos/catalogos/$nombre.json.");
         }
         $filas = json_decode($contenido, true, 8, JSON_THROW_ON_ERROR);
         if (!is_array($filas) || $filas === [] || !array_is_list($filas)) {
-            throw new \RuntimeException("datos/$nombre.json debe ser una lista con algún elemento.");
+            throw new \RuntimeException("datos/catalogos/$nombre.json debe ser una lista con algún elemento.");
         }
 
         $resultado = [];
@@ -95,12 +95,12 @@ final class Catalogo
         foreach ($filas as $fila) {
             if (!is_array($fila) || !is_string($fila['slug'] ?? null) || !is_string($fila['nombre'] ?? null)
                 || !preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/D', $fila['slug']) || isset($vistos[$fila['slug']])) {
-                throw new \RuntimeException("datos/$nombre.json: cada elemento necesita un 'slug' único (a-z, cifras y guiones) y un 'nombre'.");
+                throw new \RuntimeException("datos/catalogos/$nombre.json: cada elemento necesita un 'slug' único (a-z, cifras y guiones) y un 'nombre'.");
             }
             $vistos[$fila['slug']] = true;
             $tono = $fila['tono'] ?? null;
             if ($tono !== null && (!is_int($tono) || $tono < 0 || $tono > 360)) {
-                throw new \RuntimeException("datos/$nombre.json: el tono de '{$fila['slug']}' debe ser un entero de 0 a 360.");
+                throw new \RuntimeException("datos/catalogos/$nombre.json: el tono de '{$fila['slug']}' debe ser un entero de 0 a 360.");
             }
             $resultado[] = ['slug' => $fila['slug'], 'nombre' => $fila['nombre']]
                 + (is_string($fila['familia'] ?? null) ? ['familia' => $fila['familia']] : [])

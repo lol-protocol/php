@@ -1,11 +1,11 @@
-# fuentes/extra
+# datos/extra
 
 Aquí van, si hacen falta, los contornos de las letras que las fuentes del proyecto no tienen (chino, japonés,
 coreano, hebreo…). Cada `.json` de esta carpeta es un `{"código": [avance, "trazado"]}` como los de
 `../trazos/`, y se genera con `herramientas/glifos-extra.py` a partir de una fuente que ya tengas:
 
 ```bash
-python3 herramientas/glifos-extra.py NotoSansTC-Regular.otf fuentes/extra/chino.json --lista libros.csv
+python3 herramientas/glifos-extra.py NotoSansTC-Regular.otf datos/extra/chino.json --lista libros.csv
 php bin/generar.php --lista=libros.csv --trazos
 ```
 
