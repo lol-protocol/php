@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PortadasSvg\Dibujo\Adornos;
+namespace PortadasSvg\Dibujo\Adornos\Tradiciones;
 
+use PortadasSvg\Dibujo\Adornos\Adorno;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /** Tradición egipcia: flores de loto en el friso, y el disco solar con alas en el emblema. */

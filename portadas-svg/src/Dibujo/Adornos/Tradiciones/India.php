@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PortadasSvg\Dibujo\Adornos;
+namespace PortadasSvg\Dibujo\Adornos\Tradiciones;
 
+use PortadasSvg\Dibujo\Adornos\Adorno;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /** Tradición india: una fila de pétalos de loto en el friso, y el mandala de pétalos en el emblema. */

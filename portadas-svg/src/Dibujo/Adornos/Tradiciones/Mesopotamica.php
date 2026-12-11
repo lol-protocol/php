@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PortadasSvg\Dibujo\Adornos;
+namespace PortadasSvg\Dibujo\Adornos\Tradiciones;
 
+use PortadasSvg\Dibujo\Adornos\Adorno;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /** Tradición mesopotámica: la pirámide escalonada (zigurat) en el friso, y la roseta asiria en el emblema. */

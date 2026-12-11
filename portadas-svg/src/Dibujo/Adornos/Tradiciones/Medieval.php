@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PortadasSvg\Dibujo\Adornos;
+namespace PortadasSvg\Dibujo\Adornos\Tradiciones;
 
+use PortadasSvg\Dibujo\Adornos\Adorno;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /** Tradición medieval europea: el entrelazado de las iniciales y las orlas, y el cuadrilóbulo gótico. */

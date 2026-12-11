@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PortadasSvg\Dibujo\Adornos;
+namespace PortadasSvg\Dibujo\Adornos\Tradiciones;
 
+use PortadasSvg\Dibujo\Adornos\Adorno;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /** Tradición china: nubes en espiral (yun wen) en el friso, y un disco bi con su cuadrado en el emblema. */

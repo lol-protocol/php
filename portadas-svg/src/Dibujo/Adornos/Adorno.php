@@ -4,6 +4,22 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Adornos;
 
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Arabe;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Celta;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\China;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Egipcia;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Griega;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Hebrea;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\India;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Japonesa;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Medieval;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Mesopotamica;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Moderna;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Nordica;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Persa;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Precolombina;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Renacentista;
+use PortadasSvg\Dibujo\Adornos\Tradiciones\Romana;
 use PortadasSvg\Dibujo\Rectangulo;
 
 /**
