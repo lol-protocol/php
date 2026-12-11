@@ -13,9 +13,20 @@ from pathlib import Path
 from unittest import mock
 
 import generar_tabla
+from listado.rutas import Rutas
 import historia_poblacion as hp
 
 AQUI = Path(__file__).resolve().parent
+RUTAS = Rutas()
+
+
+def rutas_temporales(prueba):
+    """Rutas de un proyecto vacío con la misma estructura de carpetas, que se borra al terminar la prueba."""
+    carpeta = Path(tempfile.mkdtemp())
+    prueba.addCleanup(shutil.rmtree, carpeta)
+    rutas = Rutas(carpeta)
+    rutas.crear_carpetas()
+    return rutas
 
 
 def leer_csv(ruta):
@@ -60,8 +71,8 @@ class InterpolacionYNacimientos(unittest.TestCase):
 
 class CargaYCalculo(unittest.TestCase):
     def setUp(self):
-        self.carpeta = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.carpeta)
+        self.rutas = rutas_temporales(self)
+        self.carpeta = self.rutas.raiz
 
     def test_un_anio_repetido_detiene_el_calculo(self):
         escribir_serie(self.carpeta / "s.csv", [("AA", 1000, 100), ("AA", 1000, 200), ("AA", 2000, 300)])
@@ -73,32 +84,32 @@ class CargaYCalculo(unittest.TestCase):
         self.assertEqual(hp.cargar_puntos(self.carpeta / "s.csv")["AA"], [(1000, 100.0), (2000, 300.0)])
 
     def test_sin_serie_larga_no_cambia_paises_csv(self):
-        shutil.copy(AQUI / "paises.csv", self.carpeta / "paises.csv")
-        antes = (self.carpeta / "paises.csv").read_bytes()
-        hp.main(self.carpeta)
-        self.assertEqual((self.carpeta / "paises.csv").read_bytes(), antes)
+        shutil.copy(RUTAS.paises, self.rutas.paises)
+        antes = self.rutas.paises.read_bytes()
+        hp.main(self.rutas)
+        self.assertEqual(self.rutas.paises.read_bytes(), antes)
 
     def test_serie_que_termina_antes_de_2000_se_salta_y_otra_se_calcula(self):
-        shutil.copy(AQUI / "paises.csv", self.carpeta / "paises.csv")
-        escribir_serie(self.carpeta / "poblacion_larga.csv", [
+        shutil.copy(RUTAS.paises, self.rutas.paises)
+        escribir_serie(self.rutas.poblacion_larga, [
             ("BB", 1000, 100), ("BB", 1800, 100),  # Barbados: termina en 1800, se salta
             ("CU", 1000, 100), ("CU", 2023, 100),  # Cuba: completa
         ])
-        hp.main(self.carpeta)
-        filas = {f["codigo"]: f for f in leer_csv(self.carpeta / "paises.csv")}
+        hp.main(self.rutas)
+        filas = {f["codigo"]: f for f in leer_csv(self.rutas.paises)}
         self.assertEqual(filas["BB"]["poblacion_historica_acumulada"], "")
         self.assertNotEqual(filas["CU"]["poblacion_historica_acumulada"], "")
 
 
     def test_banda_va_del_menor_al_mayor_escenario_y_deshace_el_ajuste_de_america(self):
-        shutil.copy(AQUI / "paises.csv", self.carpeta / "paises.csv")
-        escribir_serie(self.carpeta / "poblacion_larga.csv", [
+        shutil.copy(RUTAS.paises, self.rutas.paises)
+        escribir_serie(self.rutas.poblacion_larga, [
             ("MX", 1000, 2e6), ("MX", 1500, 2e6), ("MX", 2023, 2e6),
             ("CU", 1900, 1e6), ("CU", 2023, 1e6)])
-        escribir_serie(self.carpeta / "ajuste_america.csv", [("MX", 1500, 2.0)], ("codigo", "hasta", "factor"))
-        hp.main(self.carpeta)
+        escribir_serie(self.rutas.ajuste_america, [("MX", 1500, 2.0)], ("codigo", "hasta", "factor"))
+        hp.main(self.rutas)
         detalle = {f["codigo"]: {k: float(v) for k, v in f.items() if k != "codigo"}
-                   for f in leer_csv(self.carpeta / "poblacion_historica_detalle.csv")}
+                   for f in leer_csv(self.rutas.banda_nacidos)}
         mx, cu = detalle["MX"], detalle["CU"]
         escenarios = [v for k, v in mx.items() if k not in ("minimo_millones", "maximo_millones")]
         self.assertEqual((mx["minimo_millones"], mx["maximo_millones"]), (min(escenarios), max(escenarios)))
@@ -126,14 +137,14 @@ class NatalidadRegional(unittest.TestCase):
 
 class Sugerencias(unittest.TestCase):
     def test_minimos_cuadrados_recupera_coeficientes_exactos(self):
-        import sugerencias as sg
+        from listado import sugerencias as sg
         filas = [(a, b) for a in range(4) for b in range(3)]
         y = [1 + 2 * a - 3 * b for a, b in filas]
         for c, esperado in zip(sg.minimos_cuadrados(filas, y), (1, 2, -3)):
             self.assertAlmostEqual(c, esperado, places=4)
 
     def test_marca_solo_los_que_se_apartan_y_deja_fuera_a_los_sin_datos(self):
-        import sugerencias as sg
+        from listado import sugerencias as sg
         base = {"emi": None, "idh": None, "net": None, "alf": None, "fh": "", "cpi": None, "eiu": None,
                 "cg": "", "cp": ""}
         registros = [{**base, "c": f"P{i}", "n": f"País {i}", "idh": i / 10, "net": 50.0, "il": 1 + i // 2}
@@ -148,7 +159,7 @@ class Sugerencias(unittest.TestCase):
 
 
     def test_las_marcas_de_la_vista_son_los_paises_del_informe(self):
-        import sugerencias as sg
+        from listado import sugerencias as sg
         base = {"emi": None, "idh": None, "net": 50.0, "alf": None, "fh": "", "cpi": None, "eiu": None,
                 "cg": "", "cp": "", "ig": 3, "io": 3}
         registros = [{**base, "c": f"P{i}", "n": f"País {i}", "idh": i / 10, "il": 1 + i // 2} for i in range(10)]
@@ -159,7 +170,7 @@ class Sugerencias(unittest.TestCase):
 
 class AyudantesComunes(unittest.TestCase):
     def test_serie_por_clave_salta_claves_y_valores_vacios_y_convierte(self):
-        import comun
+        from listado import comun
         filas = [{"c": "AA", "a": "2000", "v": "1.5"}, {"c": "AA", "a": "2001", "v": ""},
                  {"c": "", "a": "2000", "v": "9"}, {"c": "BB", "a": "1999", "v": "0"}]
         self.assertEqual(comun.serie_por_clave(filas, lambda f: f["c"], lambda f: f["a"], lambda f: f["v"]),
@@ -170,13 +181,13 @@ class AyudantesComunes(unittest.TestCase):
                                                lambda f: f["v"], convertir=str), {"A": {1: "x"}})
 
     def test_lista_une_o_dice_que_no_hay(self):
-        import comun
+        from listado import comun
         self.assertEqual(comun.lista(["AA", "BB"]), "AA, BB")
         self.assertEqual(comun.lista([]), "ninguno")
         self.assertEqual(comun.lista([], "ninguna"), "ninguna")
 
     def test_poner_dato_escribe_y_anota_o_deja_vacio_y_anota_la_falta(self):
-        import preparar_fuentes as pf
+        from listado import preparar_fuentes as pf
         fila, faltan, detalle = {"codigo": "AA", "idh": "x"}, [], []
         pf.poner_dato(fila, "idh", (2023, 0.5), "{:.3f}".format, "PNUD", faltan, detalle)
         self.assertEqual((fila["idh"], faltan, detalle), ("0.500", [], [("AA", "idh", 2023, "PNUD")]))
@@ -188,7 +199,7 @@ class AyudantesComunes(unittest.TestCase):
 
 class Exportes(unittest.TestCase):
     def test_literales_de_postgresql(self):
-        import exportes as ex
+        from listado import exportes as ex
         self.assertEqual(ex.literal(None), "NULL")
         self.assertEqual(ex.literal(True), "TRUE")
         self.assertEqual(ex.literal(0.5), "0.5")
@@ -197,9 +208,9 @@ class Exportes(unittest.TestCase):
 
     def test_filas_traen_tipos_y_los_exportes_cuadran_con_los_csv(self):
         import json
-        import exportes as ex
-        lista = json.loads((AQUI / "exportes" / "paises.json").read_text(encoding="utf-8"))["paises"]
-        paises = leer_csv(AQUI / "paises.csv")
+        from listado import exportes as ex
+        lista = json.loads(RUTAS.exporte_json.read_text(encoding="utf-8"))["paises"]
+        paises = leer_csv(RUTAS.paises)
         self.assertEqual([f["codigo"] for f in lista], [f["codigo"] for f in paises])
         for fila, f in zip(lista, paises):
             self.assertEqual(list(fila), [k for k, _ in ex.COLUMNAS])
@@ -207,7 +218,7 @@ class Exportes(unittest.TestCase):
             self.assertIsInstance(fila["excluido_genealogia"], bool)
             self.assertIsInstance(fila["idiomas"], list)
             self.assertLessEqual(fila["nacidos_minimo_millones"], fila["poblacion_historica_acumulada"] + 0.01)
-        sql = (AQUI / "exportes" / "paises.sql").read_text(encoding="utf-8")
+        sql = RUTAS.exporte_sql.read_text(encoding="utf-8")
         self.assertEqual(sql.count("\n  ('"), len(lista))
         self.assertTrue(sql.startswith("-- Generado por") and sql.rstrip().endswith("COMMIT;"))
 
@@ -316,13 +327,13 @@ class DatosPreparados(unittest.TestCase):
         self.assertIsNone(pd.pib_nominal({pd.ANIO_PIB_NOMINAL_MINIMO - 1: 100.0}))
 
     def test_la_columna_de_nacidos_coincide_con_el_calculo_sobre_los_archivos_de_entrada(self):
-        carpeta = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, carpeta)
-        for nombre in ("paises.csv", "poblacion_larga.csv", "natalidad.csv"):
-            shutil.copy(AQUI / nombre, carpeta / nombre)
-        hp.main(carpeta)
-        guardado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in leer_csv(AQUI / "paises.csv")}
-        calculado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in leer_csv(carpeta / "paises.csv")}
+        rutas = rutas_temporales(self)
+        for origen, destino in ((RUTAS.paises, rutas.paises), (RUTAS.poblacion_larga, rutas.poblacion_larga),
+                                (RUTAS.natalidad, rutas.natalidad)):
+            shutil.copy(origen, destino)
+        hp.main(rutas)
+        guardado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in leer_csv(RUTAS.paises)}
+        calculado = {f["codigo"]: f["poblacion_historica_acumulada"] for f in leer_csv(rutas.paises)}
         self.assertEqual(guardado, calculado)
 
 
@@ -336,8 +347,8 @@ class GeneradorDeTablas(unittest.TestCase):
         self.assertEqual(puestos, {"A": 1, "B": 1, "C": 3, "D": None})
 
     def test_ip_es_el_maximo_de_las_lenguas_y_ip_local_el_de_la_primera(self):
-        niveles = {f["lengua"]: int(f["nivel"]) for f in leer_csv(AQUI / "niveles_lenguas.csv")}
-        for f in leer_csv(AQUI / "paises_pos.csv"):
+        niveles = {f["lengua"]: int(f["nivel"]) for f in leer_csv(RUTAS.niveles_lenguas)}
+        for f in leer_csv(RUTAS.paises_pos):
             lenguas = [l.strip() for l in f["idioma_principal"].split(";")]
             self.assertEqual(int(f["indice_pos"]), max(niveles[l] for l in lenguas), f["codigo"])
             self.assertEqual(int(f["indice_pos_local"]), niveles[lenguas[0]], f["codigo"])
@@ -347,7 +358,7 @@ class GeneradorDeTablas(unittest.TestCase):
         desincronizarse de la etiquetada «Vigente» en escenarios.md."""
         _, puntaje_gen, excluido_gen = generar_tabla.ESCENARIOS_GEN[0]
         _, puntaje_pos, excluido_pos = generar_tabla.ESCENARIOS_POS[0]
-        for f in leer_csv(AQUI / "priorizacion.csv"):
+        for f in leer_csv(RUTAS.priorizacion):
             d = {"ig": int(f["indice_genealogia"]), "io": int(f["indice_operabilidad"]),
                  "il": int(f["indice_lectura"]), "ipl": int(f["indice_pos_local"])}
             self.assertEqual(int(f["prioridad_genealogia"]), puntaje_gen(d), f["codigo"])
@@ -358,7 +369,7 @@ class GeneradorDeTablas(unittest.TestCase):
 
 class ValidacionYOrden(unittest.TestCase):
     def fila_de_ejemplo(self, **cambios):
-        return {**leer_csv(AQUI / "paises.csv")[0], **cambios}
+        return {**leer_csv(RUTAS.paises)[0], **cambios}
 
     def errores(self, fila):
         return generar_tabla.errores_de("x", 2, fila, generar_tabla.ESCALAS_PAISES, generar_tabla.NUMERICAS_PAISES)
@@ -383,7 +394,7 @@ class ValidacionYOrden(unittest.TestCase):
         """Una copia de paises.csv con la primera fila cambiada."""
         carpeta = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, carpeta)
-        filas = leer_csv(AQUI / "paises.csv")
+        filas = leer_csv(RUTAS.paises)
         filas[0].update(cambios)
         with (carpeta / "paises.csv").open("w", encoding="utf-8", newline="") as f:
             escritor = csv.DictWriter(f, fieldnames=generar_tabla.COLUMNAS_PAISES)
@@ -428,10 +439,10 @@ class ValidacionYOrden(unittest.TestCase):
         self.assertEqual(generar_tabla.si_no(True, ascii=True), "si")
 
     def test_la_vista_busca_sin_acentos(self):
-        for archivo in ("vista_plantilla.html", "vista.html"):
-            texto = (AQUI / archivo).read_text(encoding="utf-8")
-            self.assertIn('normalize("NFD")', texto, archivo)
-            self.assertNotIn(".toLowerCase().includes(texto)", texto, archivo)
+        for ruta in (RUTAS.plantilla_vista, RUTAS.vista):
+            texto = ruta.read_text(encoding="utf-8")
+            self.assertIn('normalize("NFD")', texto, ruta.name)
+            self.assertNotIn(".toLowerCase().includes(texto)", texto, ruta.name)
 
 
 class PreparacionDePuntaAPunta(unittest.TestCase):
@@ -442,8 +453,8 @@ class PreparacionDePuntaAPunta(unittest.TestCase):
     """
 
     def setUp(self):
-        self.d = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.d)
+        self.rutas = rutas_temporales(self)
+        self.d = self.rutas.raiz
 
     def csv(self, nombre, columnas, filas):
         escribir_serie(self.d / nombre, filas, columnas)
@@ -505,7 +516,7 @@ class PreparacionDePuntaAPunta(unittest.TestCase):
             {"countryiso3code": "EEE", "date": "2020", "value": 12.0},
             {"countryiso3code": "", "date": "2020", "value": 5.0}]]), encoding="utf-8")
         a["--natalidad-bm"] = str(bm)
-        pd.main([x for par in a.items() for x in par], self.d)
+        pd.main([x for par in a.items() for x in par], self.rutas)
 
         paises = {f["codigo"]: f for f in leer_csv(self.d / "paises.csv")}
         aa, bb, cc = paises["AA"], paises["BB"], paises["CC"]
@@ -527,7 +538,7 @@ class PreparacionDePuntaAPunta(unittest.TestCase):
         # Un 0 de la fuente es un dato, no un dato que falta.
         ff = paises["FF"]
         self.assertEqual((ff["idh"], ff["pib_per_capita_ppa_usd"], ff["emigrantes_pct"]), ("0.000", "0", "0.0"))
-        detalle = {(f["codigo"], f["columna"]): (f["anio"], f["fuente"]) for f in leer_csv(self.d / "datos_detalle.csv")}
+        detalle = {(f["codigo"], f["columna"]): (f["anio"], f["fuente"]) for f in leer_csv(self.rutas.datos_detalle)}
         self.assertEqual(detalle[("BB", "poblacion_millones")], ("2024", "Banco Mundial"))
         self.assertEqual(detalle[("BB", "pib_per_capita_usd")], (str(pd.ANIO_PIB_NOMINAL - 2), "Banco Mundial"))
         self.assertEqual(detalle[("BB", "alfabetizacion_adultos")], ("2020", "UNESCO vía Gapminder"))
@@ -535,7 +546,7 @@ class PreparacionDePuntaAPunta(unittest.TestCase):
         self.assertEqual(detalle[("DD", "poblacion_millones")], ("2023", "Our World in Data (serie histórica)"))
 
         larga = {}
-        for f in leer_csv(self.d / "poblacion_larga.csv"):
+        for f in leer_csv(self.rutas.poblacion_larga):
             larga.setdefault(f["codigo"], {})[int(f["anio"])] = int(f["poblacion"])
         # AA: Clio 1500 empalmado con Maddison 1700 (factor 800 000 / 640 000 = 1,25), y antes HYDE
         # con la cuota de 1500.
@@ -550,7 +561,7 @@ class PreparacionDePuntaAPunta(unittest.TestCase):
         self.assertEqual(min(larga["EE"]), -10000)  # empieza en 1800: HYDE completa hacia atrás
 
         natalidad = {(f["codigo"], int(f["anio"])): float(f["tasa_por_mil"])
-                     for f in leer_csv(self.d / "natalidad.csv")}
+                     for f in leer_csv(self.rutas.natalidad)}
         self.assertEqual(natalidad[("AA", 2015)], 30.0)
         self.assertEqual(natalidad[("AA", 2016)], 20.0)  # entre Gapminder 2015 (30) y Banco Mundial 2017 (10)
         self.assertEqual(natalidad[("AA", 2017)], 10.0)  # Banco Mundial
@@ -569,21 +580,21 @@ class PreparacionDePuntaAPunta(unittest.TestCase):
         (masakha / "train.txt").write_text("palabra NOUN\n" * 20000, encoding="utf-8")
         self.csv("cc.csv", ("crawl", "primary_language", "pages", "urls", "%pages/crawl"),
                  [(pl.CRAWL, "ala", 1, 1, "1.5"), ("CC-VIEJO", "blb", 1, 1, "9")])
-        self.csv("niveles_lenguas.csv", generar_tabla.COLUMNAS_NIVELES,
-                 [("alandés", "ala", "", "", "", ""), ("bolo", "blb", "", "", "", ""), ("nada", "zzz", "", "", "", "")])
-        self.csv("paises_pos.csv", generar_tabla.COLUMNAS_POS,
-                 [("BB", "bolo; alandés", "3", "", "", "IP por x (mejor recurso listado). Alfabetización baja"),
-                  ("AA", "alandés", "4", "", "", "")])
+        escribir_serie(self.rutas.niveles_lenguas, [("alandés", "ala", "", "", "", ""), ("bolo", "blb", "", "", "", ""),
+                                                    ("nada", "zzz", "", "", "", "")], generar_tabla.COLUMNAS_NIVELES)
+        escribir_serie(self.rutas.paises_pos,
+                       [("BB", "bolo; alandés", "3", "", "", "IP por x (mejor recurso listado). Alfabetización baja"),
+                        ("AA", "alandés", "4", "", "", "")], generar_tabla.COLUMNAS_POS)
         pl.main(["--ud-stats", str(ud), "--ud-codigos", str(self.d / "codes.yaml"),
-                 "--masakhapos", str(self.d / "masakha"), "--common-crawl", str(self.d / "cc.csv")], self.d)
+                 "--masakhapos", str(self.d / "masakha"), "--common-crawl", str(self.d / "cc.csv")], self.rutas)
 
-        lenguas = {f["lengua"]: f for f in leer_csv(self.d / "niveles_lenguas.csv")}
+        lenguas = {f["lengua"]: f for f in leer_csv(self.rutas.niveles_lenguas)}
         self.assertEqual((lenguas["alandés"]["palabras_anotadas"], lenguas["alandés"]["nivel"]), ("600000", "5"))
         self.assertEqual(lenguas["alandés"]["paginas_web_pct"], "1.5000")
         self.assertEqual((lenguas["bolo"]["palabras_anotadas"], lenguas["bolo"]["nivel"]), ("20000", "3"))
         self.assertEqual(lenguas["bolo"]["paginas_web_pct"], "")  # solo está en otro rastreo
         self.assertEqual(lenguas["nada"]["nivel"], "1")
-        pos = {f["codigo"]: f for f in leer_csv(self.d / "paises_pos.csv")}
+        pos = {f["codigo"]: f for f in leer_csv(self.rutas.paises_pos)}
         self.assertEqual((pos["BB"]["indice_pos"], pos["BB"]["indice_pos_local"]), ("5", "3"))
         self.assertEqual(pos["BB"]["comentarios_pos"], "IP por alandés (mejor recurso listado). Alfabetización baja")
         self.assertEqual(pos["AA"]["comentarios_pos"], "")
@@ -602,15 +613,15 @@ class PreparacionDePuntaAPunta(unittest.TestCase):
             pl.palabras_ud(ud, {"Aland": "ala"})
         self.assertIn("<words> ni <tokens>", str(error.exception))
 
-        self.csv("niveles_lenguas.csv", generar_tabla.COLUMNAS_NIVELES, [("alandés", "ala", "", "", "", "")])
-        self.csv("paises_pos.csv", generar_tabla.COLUMNAS_POS, [("AA", "alandés; inventada", "3", "", "", "")])
+        escribir_serie(self.rutas.niveles_lenguas, [("alandés", "ala", "", "", "", "")], generar_tabla.COLUMNAS_NIVELES)
+        escribir_serie(self.rutas.paises_pos, [("AA", "alandés; inventada", "3", "", "", "")], generar_tabla.COLUMNAS_POS)
         self.csv("cc.csv", ("crawl", "primary_language", "pages", "urls", "%pages/crawl"), [(pl.CRAWL, "ala", 1, 1, "1")])
         (ud / "UD_Aland-Uno.xml").write_text("<total><words>10</words></total>", encoding="utf-8")
         (self.d / "codes.yaml").write_text("Aland:\n  iso3: ala\n", encoding="utf-8")
         (self.d / "masakha").mkdir()
         with self.assertRaises(SystemExit) as error:
             pl.main(["--ud-stats", str(ud), "--ud-codigos", str(self.d / "codes.yaml"),
-                     "--masakhapos", str(self.d / "masakha"), "--common-crawl", str(self.d / "cc.csv")], self.d)
+                     "--masakhapos", str(self.d / "masakha"), "--common-crawl", str(self.d / "cc.csv")], self.rutas)
         self.assertIn("inventada", str(error.exception))
 
 

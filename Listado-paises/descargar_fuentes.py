@@ -7,7 +7,7 @@ Uso (desde esta carpeta):
     python3 descargar_fuentes.py --destino /tmp/fuentes --rehacer  # además rehace los datos
     python3 descargar_fuentes.py --destino /tmp/fuentes --escribir-manifiesto
 
-Cada archivo se compara con fuentes.sha256; si alguno no coincide, el script se detiene. Con
+Cada archivo se compara con datos/estaticos/fuentes.sha256; si alguno no coincide, el script se detiene. Con
 --rehacer corre preparar_datos.py, historia_poblacion.py, preparar_lenguas.py, preparar_mapa.py
 y generar_tabla.py sobre lo bajado: si las fuentes son las mismas, los archivos del proyecto
 deben quedar idénticos (la CI lo comprueba con git diff). --escribir-manifiesto rehace
@@ -26,8 +26,10 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-AQUI = Path(__file__).resolve().parent
-MANIFIESTO = AQUI / "fuentes.sha256"
+from listado.rutas import CARPETA_PROYECTO, RUTAS
+
+AQUI = CARPETA_PROYECTO
+MANIFIESTO = RUTAS.fuentes_sha256
 RAW = "https://raw.githubusercontent.com"
 CO2 = f"{RAW}/owid/co2-data/382ee6c662b0ece26e111f263b44c029afad7787"
 OWID = f"{RAW}/owid/owid-datasets/6155d4ca1ea14ef30e753010a25521eeb416e8a2/datasets"
