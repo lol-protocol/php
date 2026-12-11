@@ -270,8 +270,14 @@ Límites conocidos (decisiones de diseño, no bugs):
   propia. Lo que sigue compartido: Nginx (`www-data`) y el servidor PostgreSQL (un rol por app).
 - `remote-run.sh` usa `StrictHostKeyChecking=accept-new`: confía en la huella del VPS en la primera conexión. Verifícala
   con la consola del proveedor si te preocupa un MITM en esa primera vez.
-- Webmin (02_J) escucha solo en localhost; el instalador `setup-repos.sh` y el propio paquete se descargan de `raw.githubusercontent.com/.../master` sin verificar
-  firma ni checksum (es el método oficial de Webmin); las librerías de `02_I`/`06_B` se instalan con `pip` sin fijar versiones.
+- Webmin (02_J) escucha solo en localhost. Para agregar su repositorio se ejecuta como root `setup-repos.sh`, que descarga
+  de `raw.githubusercontent.com/.../master` **otro** script (`webmin-setup-repo.sh`) y lo ejecuta, sin checksum: es el método
+  oficial de Webmin. No lo fijo a un commit porque no serviría (el envoltorio vuelve a bajar `master`) y el paquete `webmin`
+  que se instala después corre como root desde el repositorio del propio proyecto: instalar Webmin es confiar en Webmin
+  (el paquete sí lo verifica `apt` con la firma del repositorio). Las librerías de `02_I`/`06_B` se instalan con `pip` sin fijar versiones.
+- Las apps ven los procesos de las demás (`/proc` sin `hidepid`): por eso ningún script pasa secretos por la línea de comandos
+  (contraseñas de bases por stdin, la URL del webhook del monitor por stdin de curl). Un `hidepid=2` en `/proc` lo cerraría del todo,
+  pero no está probado en Ubuntu 24.04 y puede afectar a systemd, así que no se activa por defecto.
 - Los certificados y la zona DNS no se eliminan al quitar un dominio con `10_B` (se indican los comandos).
 
 ## 🛡️ Validación de entradas
