@@ -1,7 +1,7 @@
 // Cuerpo de la persona: pose, complexión, estatura y saludo, según la etnia, la edad, el sexo y el año.
 
 import { POSTURAS, POSE_FIRME, SALUDOS_ESTILO, poseAleatoria } from '../figura/cuerpo/cuerpo.js';
-import { ESTATURA_REF, ajusteEstaturaAnio, sumaPesos } from './rasgos-persona.js';
+import { ESTATURA_REF, ajusteEstaturaAnio, sumaPesos } from './etnia-persona.js';
 
 /** Devuelve la descripción del cuerpo que `renderizar` dibuja. */
 export function armarCuerpo(opc, azar, { etnia, sexo, edad, anio }) {

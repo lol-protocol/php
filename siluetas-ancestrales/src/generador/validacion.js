@@ -8,7 +8,7 @@ import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { PEINADOS_ID, TOCADOS_ID } from '../figura/cabeza/cabeza.js';
 import { CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
 import { esHex } from '../nucleo/color.js';
-import { BARBAS_ID } from '../figura/cabeza/peinados.js';
+import { BARBAS_ID } from '../figura/cabeza/barbas.js';
 
 const lista = (v) => v.join(', ');
 // El adjetivo concuerda con el campo: «Edad no válida», «Sexo no válido», «pose.manos no válidas», «Colores no válidos».

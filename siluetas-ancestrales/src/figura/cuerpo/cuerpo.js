@@ -2,8 +2,10 @@
 // Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
 
 import { limitar, lerp } from '../../nucleo/numeros.js';
-import { A, ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS, Y, normalizarPose, porTabla } from './pose.js';
-export { ALTURA_MAX, ALTURA_MIN, CORPULENCIAS, CORPULENCIA_MAX, CORPULENCIA_MIN, EDAD_MAX, EDAD_MIN, LIENZO, POSE_FIRME, POSTURAS, SALUDOS_ESTILO, normalizarPose, poseAleatoria } from './pose.js';
+import { A, ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS, Y, porTabla } from './medidas-base.js';
+import { normalizarPose } from './pose.js';
+export { ALTURA_MAX, ALTURA_MIN, CORPULENCIAS, CORPULENCIA_MAX, CORPULENCIA_MIN, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS } from './medidas-base.js';
+export { POSE_FIRME, SALUDOS_ESTILO, normalizarPose, poseAleatoria } from './pose.js';
 export { brazoEnU, brazoLado, deformar, lineaEnY, perfilTorso, piernaLado, trazoBrazo, trazoCuello, trazoPie, trazoPierna, trazoTorso } from './miembros.js';
 export { trazoAntebrazo, trazoMano } from './manos.js';
 

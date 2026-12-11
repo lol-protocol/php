@@ -2314,10 +2314,11 @@ Object.assign(__e, { limitar, lerp, num });
 return __e;
 })();
 
-__m['src/figura/cuerpo/pose'] = (() => {
+__m['src/figura/cuerpo/medidas-base'] = (() => {
 const __e = {};
-// Constantes, tablas y poses del cuerpo.
-const { lerp, limitar } = __m['src/nucleo/numeros'];
+// Constantes y tablas del cuerpo: el lienzo, la altura por edad, las proporciones y los rangos que se aceptan.
+
+const { lerp } = __m['src/nucleo/numeros'];
 
 const LIENZO = { ancho: 600, alto: 1000, cx: 300, suelo: 980 };
 
@@ -2367,6 +2368,16 @@ const CORPULENCIA_MAX = 1.6; // si se da como número
 const CORPULENCIAS = { delgada: 0.86, media: 1, robusta: 1.2, corpulenta: 1.34 };
 
 const POSTURAS = { firme: 7, relajada: 11, abierta: 22 };
+
+Object.assign(__e, { LIENZO, ALTURA, CABEZAS, porTabla, Y, A, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX, CORPULENCIAS, POSTURAS });
+return __e;
+})();
+
+__m['src/figura/cuerpo/pose'] = (() => {
+const __e = {};
+// Poses del cuerpo: la rígida, la casual (distinta con cada semilla), las infantiles y de mayores, y su normalización.
+
+const { limitar } = __m['src/nucleo/numeros'];
 
 /** Estilos de saludo: cuánto baja el codo bajo la horizontal (menos grados = el codo más arriba), cuánto se inclina el antebrazo hacia afuera y cuánto gira la mano (grados). */
 const SALUDOS_ESTILO = Object.freeze({
@@ -2457,7 +2468,7 @@ function normalizarPose(spec) {
   };
 }
 
-Object.assign(__e, { LIENZO, ALTURA, CABEZAS, porTabla, Y, A, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, POSE_FIRME, poseAleatoria, normalizarPose });
+Object.assign(__e, { SALUDOS_ESTILO, POSE_FIRME, poseAleatoria, normalizarPose });
 return __e;
 })();
 
@@ -2775,7 +2786,9 @@ const __e = {};
 // Todo se mide en píxeles del lienzo (600 × 1000), con el eje en x = 300 y los pies en y = 980.
 
 const { limitar, lerp } = __m['src/nucleo/numeros'];
-const { A, ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS, Y, normalizarPose, porTabla } = __m['src/figura/cuerpo/pose'];
+const { A, ALTURA, ALTURA_MAX, ALTURA_MIN, CABEZAS, CORPULENCIAS, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS, Y, porTabla } = __m['src/figura/cuerpo/medidas-base'];
+const { normalizarPose } = __m['src/figura/cuerpo/pose'];
+
 
 
 
@@ -2942,16 +2955,16 @@ function medidas(opc = {}) {
 
 
 Object.assign(__e, { medidas });
-__e.ALTURA_MAX = __m['src/figura/cuerpo/pose'].ALTURA_MAX;
-__e.ALTURA_MIN = __m['src/figura/cuerpo/pose'].ALTURA_MIN;
-__e.CORPULENCIAS = __m['src/figura/cuerpo/pose'].CORPULENCIAS;
-__e.CORPULENCIA_MAX = __m['src/figura/cuerpo/pose'].CORPULENCIA_MAX;
-__e.CORPULENCIA_MIN = __m['src/figura/cuerpo/pose'].CORPULENCIA_MIN;
-__e.EDAD_MAX = __m['src/figura/cuerpo/pose'].EDAD_MAX;
-__e.EDAD_MIN = __m['src/figura/cuerpo/pose'].EDAD_MIN;
-__e.LIENZO = __m['src/figura/cuerpo/pose'].LIENZO;
+__e.ALTURA_MAX = __m['src/figura/cuerpo/medidas-base'].ALTURA_MAX;
+__e.ALTURA_MIN = __m['src/figura/cuerpo/medidas-base'].ALTURA_MIN;
+__e.CORPULENCIAS = __m['src/figura/cuerpo/medidas-base'].CORPULENCIAS;
+__e.CORPULENCIA_MAX = __m['src/figura/cuerpo/medidas-base'].CORPULENCIA_MAX;
+__e.CORPULENCIA_MIN = __m['src/figura/cuerpo/medidas-base'].CORPULENCIA_MIN;
+__e.EDAD_MAX = __m['src/figura/cuerpo/medidas-base'].EDAD_MAX;
+__e.EDAD_MIN = __m['src/figura/cuerpo/medidas-base'].EDAD_MIN;
+__e.LIENZO = __m['src/figura/cuerpo/medidas-base'].LIENZO;
+__e.POSTURAS = __m['src/figura/cuerpo/medidas-base'].POSTURAS;
 __e.POSE_FIRME = __m['src/figura/cuerpo/pose'].POSE_FIRME;
-__e.POSTURAS = __m['src/figura/cuerpo/pose'].POSTURAS;
 __e.SALUDOS_ESTILO = __m['src/figura/cuerpo/pose'].SALUDOS_ESTILO;
 __e.normalizarPose = __m['src/figura/cuerpo/pose'].normalizarPose;
 __e.poseAleatoria = __m['src/figura/cuerpo/pose'].poseAleatoria;
@@ -3034,6 +3047,7 @@ return __e;
 __m['src/figura/cabeza/peinados'] = (() => {
 const __e = {};
 // Peinados y barbas.
+
 const { oscurecer } = __m['src/nucleo/color'];
 const { suavizar } = __m['src/nucleo/trazos'];
 
@@ -3188,7 +3202,17 @@ const PEINADOS = {
 
 const PEINADOS_ID = Object.keys(PEINADOS);
 
-// ---------- Barbas ----------
+Object.assign(__e, { S, casquete, PEINADOS, PEINADOS_ID });
+return __e;
+})();
+
+__m['src/figura/cabeza/barbas'] = (() => {
+const __e = {};
+// Barbas y bigotes: funciones (geometría de la cabeza, color) → formas.
+
+const { oscurecer } = __m['src/nucleo/color'];
+const { suavizar } = __m['src/nucleo/trazos'];
+const { S } = __m['src/figura/cabeza/peinados'];
 
 const BARBAS = {
   ninguna: () => [],
@@ -3204,12 +3228,7 @@ const BARBAS = {
 
 const BARBAS_ID = Object.keys(BARBAS);
 
-// ---------- Tocados ----------
-// colores: { principal, secundario, detalle }
-
-
-
-Object.assign(__e, { S, casquete, PEINADOS, PEINADOS_ID, BARBAS, BARBAS_ID });
+Object.assign(__e, { BARBAS, BARBAS_ID });
 return __e;
 })();
 
@@ -3415,6 +3434,7 @@ const { S } = __m['src/figura/cabeza/peinados'];
 
 
 
+
 function geometriaCabeza(M, rostro = {}) {
   const headH = M.y.menton - M.y.cabeza;
   const ancho = limitar(rostro.ancho ?? 1, 0.85, 1.2);
@@ -3475,8 +3495,8 @@ const brilloCabello = (c) => aclarar(c, 0.18);
 
 
 Object.assign(__e, { mezclar, lerp, geometriaCabeza, MANDIBULAS_ID, trazoCabeza, trazoOrejas, rasgosRostro, brilloCabello });
-__e.BARBAS = __m['src/figura/cabeza/peinados'].BARBAS;
-__e.BARBAS_ID = __m['src/figura/cabeza/peinados'].BARBAS_ID;
+__e.BARBAS = __m['src/figura/cabeza/barbas'].BARBAS;
+__e.BARBAS_ID = __m['src/figura/cabeza/barbas'].BARBAS_ID;
 __e.PEINADOS = __m['src/figura/cabeza/peinados'].PEINADOS;
 __e.PEINADOS_ID = __m['src/figura/cabeza/peinados'].PEINADOS_ID;
 __e.TOCADOS = __m['src/figura/cabeza/tocados'].TOCADOS;
@@ -5270,7 +5290,7 @@ const { REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
 const { CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
 const { esHex } = __m['src/nucleo/color'];
-const { BARBAS_ID } = __m['src/figura/cabeza/peinados'];
+const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
 
 const lista = (v) => v.join(', ');
 // El adjetivo concuerda con el campo: «Edad no válida», «Sexo no válido», «pose.manos no válidas», «Colores no válidos».
@@ -5401,13 +5421,71 @@ Object.assign(__e, { edadesDe, buscarAtuendos, listarRegiones, listarCatalogo, d
 return __e;
 })();
 
+__m['src/generador/etnia-persona'] = (() => {
+const __e = {};
+// Etnia de la persona: normalización de lo pedido, pesos, estatura por época y confianza.
+
+const { ETNIAS, ETNIAS_POR_ID } = __m['datos/catalogo/etnias/index'];
+
+/** Etnia como texto, lista o {id: peso}: devuelve [{ e, peso }] con los pesos sumando 1. La primera manda en la ropa. */
+function normalizarEtnia(spec) {
+  if (spec === undefined || spec === null || spec === '') return null;
+  let pares;
+  if (typeof spec === 'string') pares = spec.split(',').map((x) => [x.trim(), 1]);
+  else if (Array.isArray(spec)) pares = spec.map((x) => [x, 1]);
+  else pares = Object.entries(spec);
+  const lista = pares.filter(([id]) => id).map(([id, peso]) => {
+    const e = ETNIAS_POR_ID[id];
+    if (!e) throw new Error(`Etnia desconocida: ${id}. Disponibles: ${ETNIAS.map((x) => x.id).join(', ')}`);
+    const w = Number(peso);
+    if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${JSON.stringify(peso)}. Debe ser un número mayor o igual que 0.`);
+    return { e, peso: w };
+  }).filter((x) => x.peso > 0); // peso 0: esa etnia no cuenta
+  if (!lista.length) {
+    if (pares.some(([id]) => id)) throw new Error('Todas las etnias tienen peso 0: al menos una debe pesar más que 0.');
+    return null;
+  }
+  const total = lista.reduce((t, x) => t + x.peso, 0);
+  return lista.map((x) => ({ e: x.e, peso: x.peso / total }));
+}
+
+const sumaPesos = (lista, fn) => {
+  const m = new Map();
+  for (const { e, peso } of lista) for (const [id, w] of fn(e)) m.set(id, (m.get(id) ?? 0) + w * peso);
+  return [...m.entries()];
+};
+
+/** Ajuste de estatura por época (poblaciones más bajas antes del siglo XX), aproximado. */
+function ajusteEstaturaAnio(anio) {
+  if (anio === undefined || anio === null) return 0;
+  if (anio < 1000) return -0.02;
+  if (anio < 1800) return -0.015;
+  if (anio < 1950) return -0.005;
+  return 0.01;
+}
+
+const RANGO_CONFIANZA = { baja: 0, media: 1, alta: 2 };
+
+/** La menor confianza de las que se combinan: una representación es tan sólida como su parte más débil. */
+function menorConfianza(lista) {
+  return lista.reduce((m, c) => (RANGO_CONFIANZA[c] < RANGO_CONFIANZA[m] ? c : m), 'alta');
+}
+
+const ESTATURA_REF = { f: 161, m: 174 }; // los promedios con los que medidas() calcula la altura por edad
+
+Object.assign(__e, { normalizarEtnia, sumaPesos, ajusteEstaturaAnio, menorConfianza, ESTATURA_REF });
+return __e;
+})();
+
 __m['src/generador/rasgos-persona'] = (() => {
 const __e = {};
-// Piel, cabello, etnia y estatura.
+// Rasgos de la persona: sexo, edad, piel y cabello.
+
 const { esHex, luminancia, mezclar, variar } = __m['src/nucleo/color'];
 const { limitar } = __m['src/nucleo/numeros'];
 const { CABELLOS, PIELES } = __m['datos/catalogo/colores/pieles-cabellos'];
-const { ETNIAS, ETNIAS_POR_ID } = __m['datos/catalogo/etnias/index'];
+const { ETNIAS } = __m['datos/catalogo/etnias/index'];
+const { sumaPesos } = __m['src/generador/etnia-persona'];
 
 const SEXOS = { f: 'mujer', m: 'hombre' };
 
@@ -5458,57 +5536,7 @@ function elegirCabello(azar, piel, edad, opc, etnia) {
   return variar(base, azar, { tono: 3, sat: 0.03, luz: 0.03 });
 }
 
-// ---------- Etnia ----------
-
-/** Etnia como texto, lista o {id: peso}: devuelve [{ e, peso }] con los pesos sumando 1. La primera manda en la ropa. */
-function normalizarEtnia(spec) {
-  if (spec === undefined || spec === null || spec === '') return null;
-  let pares;
-  if (typeof spec === 'string') pares = spec.split(',').map((x) => [x.trim(), 1]);
-  else if (Array.isArray(spec)) pares = spec.map((x) => [x, 1]);
-  else pares = Object.entries(spec);
-  const lista = pares.filter(([id]) => id).map(([id, peso]) => {
-    const e = ETNIAS_POR_ID[id];
-    if (!e) throw new Error(`Etnia desconocida: ${id}. Disponibles: ${ETNIAS.map((x) => x.id).join(', ')}`);
-    const w = Number(peso);
-    if (!Number.isFinite(w) || w < 0) throw new Error(`Peso no válido para la etnia ${id}: ${JSON.stringify(peso)}. Debe ser un número mayor o igual que 0.`);
-    return { e, peso: w };
-  }).filter((x) => x.peso > 0); // peso 0: esa etnia no cuenta
-  if (!lista.length) {
-    if (pares.some(([id]) => id)) throw new Error('Todas las etnias tienen peso 0: al menos una debe pesar más que 0.');
-    return null;
-  }
-  const total = lista.reduce((t, x) => t + x.peso, 0);
-  return lista.map((x) => ({ e: x.e, peso: x.peso / total }));
-}
-
-const sumaPesos = (lista, fn) => {
-  const m = new Map();
-  for (const { e, peso } of lista) for (const [id, w] of fn(e)) m.set(id, (m.get(id) ?? 0) + w * peso);
-  return [...m.entries()];
-};
-
-/** Ajuste de estatura por época (poblaciones más bajas antes del siglo XX), aproximado. */
-function ajusteEstaturaAnio(anio) {
-  if (anio === undefined || anio === null) return 0;
-  if (anio < 1000) return -0.02;
-  if (anio < 1800) return -0.015;
-  if (anio < 1950) return -0.005;
-  return 0.01;
-}
-
-const RANGO_CONFIANZA = { baja: 0, media: 1, alta: 2 };
-
-/** La menor confianza de las que se combinan: una representación es tan sólida como su parte más débil. */
-function menorConfianza(lista) {
-  return lista.reduce((m, c) => (RANGO_CONFIANZA[c] < RANGO_CONFIANZA[m] ? c : m), 'alta');
-}
-
-const ESTATURA_REF = { f: 161, m: 174 }; // los promedios con los que medidas() calcula la altura por edad
-
-// ---------- Persona ----------
-
-Object.assign(__e, { SEXOS, PREFIJOS_AJENOS, edadAleatoria, elegirPiel, elegirCabello, normalizarEtnia, sumaPesos, ajusteEstaturaAnio, menorConfianza, ESTATURA_REF });
+Object.assign(__e, { SEXOS, PREFIJOS_AJENOS, edadAleatoria, elegirPiel, elegirCabello });
 return __e;
 })();
 
@@ -5570,74 +5598,14 @@ Object.assign(__e, { elegirAtuendo });
 return __e;
 })();
 
-__m['src/generador/paleta'] = (() => {
+__m['src/generador/colores-de-prenda'] = (() => {
 const __e = {};
-// Paletas y colores de las prendas.
-const { aclarar, hexAHsl, hexARgb, hslAHex, luminancia, mezclar, oscurecer, variar } = __m['src/nucleo/color'];
-const { crearAzar } = __m['src/nucleo/azar'];
-const { limitar } = __m['src/nucleo/numeros'];
-const { TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
+// Colores de cada prenda de una persona: los de su perfil o los de la paleta del atuendo, los conjuntos que van
+// del mismo color, la distinción entre capas y la variación de los parámetros.
+
+const { aclarar, luminancia, mezclar, oscurecer, variar } = __m['src/nucleo/color'];
+const { TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
 const { distribucionColor, muestrearColor, muestrearColorLibre } = __m['datos/catalogo/colores/distribucion'];
-const { disponible } = __m['src/generador/consulta-catalogo'];
-
-const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2] = hexARgb(b); return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2; };
-
-/**
- * Los tintes de `ids` que existían en el año dado. Si ninguno (un traje de 1900 con un tinte que dejó de usarse en 1870),
- * se buscan los más parecidos de la misma familia de color que sí existían, para no dibujar un tinte de otra época.
- * Devuelve { ok, sustituye }: `sustituye` es el tinte pedido al que reemplazan, o null.
- */
-function tintesDelAnio(ids, anio) {
-  const ok = ids.filter((id) => { const t = TINTES_POR_ID[id]; return t && disponible(t, anio); });
-  if (ok.length || anio === undefined) return { ok: ok.length ? ok : ids, sustituye: null };
-  const original = TINTES_POR_ID[ids[0]];
-  if (!original) return { ok: ids, sustituye: null };
-  const mismos = (soloFamilia) => TINTES.filter((t) => disponible(t, anio) && (!soloFamilia || t.familia === original.familia));
-  const candidatos = mismos(true).length ? mismos(true) : mismos(false);
-  const cerca = candidatos.sort((x, y) => distanciaColor(x.hex, original.hex) - distanciaColor(y.hex, original.hex)).slice(0, 3).map((t) => t.id);
-  return cerca.length ? { ok: cerca, sustituye: original } : { ok: ids, sustituye: null };
-}
-
-/** Un tinte disponible en el año dado (si hay uno en la lista), con una pequeña variación. */
-function tinteDe(ids, azar, anio) {
-  const { ok, sustituye } = tintesDelAnio(ids, anio);
-  const id = azar.elegir(ok);
-  const t = TINTES_POR_ID[id];
-  if (!t) throw new Error(`Tinte desconocido: ${id}`);
-  return { id, nombre: t.nombre, hex: variar(t.hex, azar, { tono: 4, sat: 0.04, luz: 0.04 }), sustituye };
-}
-
-/**
- * Paleta de cuatro colores {A, B, C, D} (principal, secundario, ribete, detalle).
- * esquema: 'analogo' | 'complementario' | 'triada' | 'monocromo' | 'tierra' | 'festivo'.
- */
-function generarPaleta({ esquema = 'analogo', semilla = 1, base } = {}) {
-  const azar = crearAzar(`paleta:${semilla}`);
-  const h0 = base ? hexAHsl(base)[0] : azar.entre(0, 360);
-  const s0 = azar.entre(0.35, 0.7), l0 = azar.entre(0.28, 0.5);
-  const c = (h, s, l) => hslAHex(h, limitar(s, 0.05, 0.95), limitar(l, 0.08, 0.92));
-  let A, B, C, D;
-  switch (esquema) {
-    case 'complementario': A = c(h0, s0, l0); B = c(h0 + 180, s0 * 0.9, l0 + 0.08); C = c(h0 + 180, s0, l0 - 0.1); D = c(h0 + 40, 0.7, 0.55); break;
-    case 'triada': A = c(h0, s0, l0); B = c(h0 + 120, s0 * 0.85, l0 + 0.05); C = c(h0 + 240, s0 * 0.85, l0); D = c(h0 + 60, 0.75, 0.55); break;
-    case 'monocromo': A = c(h0, s0, l0); B = c(h0, s0 * 0.8, l0 + 0.18); C = c(h0, s0, l0 - 0.14); D = c(h0, s0 * 0.6, l0 + 0.32); break;
-    case 'tierra': { const h = azar.entre(18, 48); A = c(h, azar.entre(0.3, 0.55), azar.entre(0.28, 0.45)); B = c(h + 10, 0.3, 0.6); C = c(h - 8, 0.45, 0.22); D = c(h + 5, 0.6, 0.5); break; }
-    case 'festivo': A = c(h0, 0.5, 0.36); B = c(h0 + 150, 0.45, 0.5); C = c(h0 + 210, 0.5, 0.38); D = c(h0 + 45, 0.62, 0.55); break;
-    default: A = c(h0, s0, l0); B = c(h0 + 28, s0 * 0.9, l0 + 0.1); C = c(h0 - 28, s0, l0 - 0.1); D = c(h0 + 60, 0.7, 0.55);
-  }
-  return { A, B, C, D };
-}
-
-/** Paleta histórica: un tinte por letra, de las listas del atuendo, respetando la época. */
-function paletaDeAtuendo(a, azar, anio) {
-  const p = {}, nombres = {}, ids = {}, avisos = [];
-  for (const [letra, lista] of Object.entries(a.paleta)) {
-    const t = tinteDe(lista, azar, anio);
-    p[letra] = t.hex; nombres[letra] = t.nombre; ids[letra] = t.id;
-    if (t.sustituye) avisos.push(`El tinte «${t.sustituye.nombre}» no existía en el año ${anio}: se usó «${t.nombre}», el más parecido de su época.`);
-  }
-  return { colores: p, nombres, ids, avisos };
-}
 
 /**
  * Colores de una prenda. Si tiene perfil propio para un rol se elige según su %, con los tintes que el atuendo ya usa
@@ -5703,8 +5671,6 @@ function distinguirCapas(prendas, pal) {
   }
 }
 
-// ---------- Variación de parámetros ----------
-
 function variarParams(params, azar, fuerza) {
   const p = { ...params };
   if (typeof p.holgura === 'number') p.holgura = Math.max(0.002, p.holgura * azar.entre(1 - 0.25 * fuerza, 1 + 0.3 * fuerza));
@@ -5714,9 +5680,80 @@ function variarParams(params, azar, fuerza) {
   return p;
 }
 
-// ---------- Rasgos de la persona ----------
+Object.assign(__e, { coloresDePrenda, enlazarConjuntos, distinguirCapas, variarParams });
+return __e;
+})();
 
-Object.assign(__e, { tintesDelAnio, generarPaleta, paletaDeAtuendo, coloresDePrenda, enlazarConjuntos, distinguirCapas, variarParams });
+__m['src/generador/paleta'] = (() => {
+const __e = {};
+// Paletas y colores de las prendas.
+
+const { hexAHsl, hexARgb, hslAHex, variar } = __m['src/nucleo/color'];
+const { crearAzar } = __m['src/nucleo/azar'];
+const { limitar } = __m['src/nucleo/numeros'];
+const { TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
+const { disponible } = __m['src/generador/consulta-catalogo'];
+
+const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2] = hexARgb(b); return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2; };
+
+/**
+ * Los tintes de `ids` que existían en el año dado. Si ninguno (un traje de 1900 con un tinte que dejó de usarse en 1870),
+ * se buscan los más parecidos de la misma familia de color que sí existían, para no dibujar un tinte de otra época.
+ * Devuelve { ok, sustituye }: `sustituye` es el tinte pedido al que reemplazan, o null.
+ */
+function tintesDelAnio(ids, anio) {
+  const ok = ids.filter((id) => { const t = TINTES_POR_ID[id]; return t && disponible(t, anio); });
+  if (ok.length || anio === undefined) return { ok: ok.length ? ok : ids, sustituye: null };
+  const original = TINTES_POR_ID[ids[0]];
+  if (!original) return { ok: ids, sustituye: null };
+  const mismos = (soloFamilia) => TINTES.filter((t) => disponible(t, anio) && (!soloFamilia || t.familia === original.familia));
+  const candidatos = mismos(true).length ? mismos(true) : mismos(false);
+  const cerca = candidatos.sort((x, y) => distanciaColor(x.hex, original.hex) - distanciaColor(y.hex, original.hex)).slice(0, 3).map((t) => t.id);
+  return cerca.length ? { ok: cerca, sustituye: original } : { ok: ids, sustituye: null };
+}
+
+/** Un tinte disponible en el año dado (si hay uno en la lista), con una pequeña variación. */
+function tinteDe(ids, azar, anio) {
+  const { ok, sustituye } = tintesDelAnio(ids, anio);
+  const id = azar.elegir(ok);
+  const t = TINTES_POR_ID[id];
+  if (!t) throw new Error(`Tinte desconocido: ${id}`);
+  return { id, nombre: t.nombre, hex: variar(t.hex, azar, { tono: 4, sat: 0.04, luz: 0.04 }), sustituye };
+}
+
+/**
+ * Paleta de cuatro colores {A, B, C, D} (principal, secundario, ribete, detalle).
+ * esquema: 'analogo' | 'complementario' | 'triada' | 'monocromo' | 'tierra' | 'festivo'.
+ */
+function generarPaleta({ esquema = 'analogo', semilla = 1, base } = {}) {
+  const azar = crearAzar(`paleta:${semilla}`);
+  const h0 = base ? hexAHsl(base)[0] : azar.entre(0, 360);
+  const s0 = azar.entre(0.35, 0.7), l0 = azar.entre(0.28, 0.5);
+  const c = (h, s, l) => hslAHex(h, limitar(s, 0.05, 0.95), limitar(l, 0.08, 0.92));
+  let A, B, C, D;
+  switch (esquema) {
+    case 'complementario': A = c(h0, s0, l0); B = c(h0 + 180, s0 * 0.9, l0 + 0.08); C = c(h0 + 180, s0, l0 - 0.1); D = c(h0 + 40, 0.7, 0.55); break;
+    case 'triada': A = c(h0, s0, l0); B = c(h0 + 120, s0 * 0.85, l0 + 0.05); C = c(h0 + 240, s0 * 0.85, l0); D = c(h0 + 60, 0.75, 0.55); break;
+    case 'monocromo': A = c(h0, s0, l0); B = c(h0, s0 * 0.8, l0 + 0.18); C = c(h0, s0, l0 - 0.14); D = c(h0, s0 * 0.6, l0 + 0.32); break;
+    case 'tierra': { const h = azar.entre(18, 48); A = c(h, azar.entre(0.3, 0.55), azar.entre(0.28, 0.45)); B = c(h + 10, 0.3, 0.6); C = c(h - 8, 0.45, 0.22); D = c(h + 5, 0.6, 0.5); break; }
+    case 'festivo': A = c(h0, 0.5, 0.36); B = c(h0 + 150, 0.45, 0.5); C = c(h0 + 210, 0.5, 0.38); D = c(h0 + 45, 0.62, 0.55); break;
+    default: A = c(h0, s0, l0); B = c(h0 + 28, s0 * 0.9, l0 + 0.1); C = c(h0 - 28, s0, l0 - 0.1); D = c(h0 + 60, 0.7, 0.55);
+  }
+  return { A, B, C, D };
+}
+
+/** Paleta histórica: un tinte por letra, de las listas del atuendo, respetando la época. */
+function paletaDeAtuendo(a, azar, anio) {
+  const p = {}, nombres = {}, ids = {}, avisos = [];
+  for (const [letra, lista] of Object.entries(a.paleta)) {
+    const t = tinteDe(lista, azar, anio);
+    p[letra] = t.hex; nombres[letra] = t.nombre; ids[letra] = t.id;
+    if (t.sustituye) avisos.push(`El tinte «${t.sustituye.nombre}» no existía en el año ${anio}: se usó «${t.nombre}», el más parecido de su época.`);
+  }
+  return { colores: p, nombres, ids, avisos };
+}
+
+Object.assign(__e, { tintesDelAnio, generarPaleta, paletaDeAtuendo });
 return __e;
 })();
 
@@ -5726,7 +5763,8 @@ const __e = {};
 // se eligen una por una; con `prendas` se usan tal cual.
 
 const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
-const { coloresDePrenda, distinguirCapas, enlazarConjuntos, paletaDeAtuendo, variarParams } = __m['src/generador/paleta'];
+const { coloresDePrenda, distinguirCapas, enlazarConjuntos, variarParams } = __m['src/generador/colores-de-prenda'];
+const { paletaDeAtuendo } = __m['src/generador/paleta'];
 
 /** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, avisos }. `anio` es el año pedido (puede faltar). */
 function armarVestuario(opc, atuendo, azar, anio) {
@@ -5818,7 +5856,7 @@ const __e = {};
 // Cuerpo de la persona: pose, complexión, estatura y saludo, según la etnia, la edad, el sexo y el año.
 
 const { POSTURAS, POSE_FIRME, SALUDOS_ESTILO, poseAleatoria } = __m['src/figura/cuerpo/cuerpo'];
-const { ESTATURA_REF, ajusteEstaturaAnio, sumaPesos } = __m['src/generador/rasgos-persona'];
+const { ESTATURA_REF, ajusteEstaturaAnio, sumaPesos } = __m['src/generador/etnia-persona'];
 
 /** Devuelve la descripción del cuerpo que `renderizar` dibuja. */
 function armarCuerpo(opc, azar, { etnia, sexo, edad, anio }) {
@@ -5971,7 +6009,8 @@ const { elegirAtuendo } = __m['src/generador/seleccion-atuendo'];
 const { armarVestuario } = __m['src/generador/vestuario'];
 const { armarCabeza } = __m['src/generador/cabeza-persona'];
 const { armarCuerpo } = __m['src/generador/cuerpo-persona'];
-const { SEXOS, edadAleatoria, elegirCabello, elegirPiel, menorConfianza, normalizarEtnia } = __m['src/generador/rasgos-persona'];
+const { SEXOS, edadAleatoria, elegirCabello, elegirPiel } = __m['src/generador/rasgos-persona'];
+const { menorConfianza, normalizarEtnia } = __m['src/generador/etnia-persona'];
 const { generarRopaNueva } = __m['src/generador/ropa-nueva'];
 
 
@@ -6074,25 +6113,16 @@ __e.PATRONES_ID = __m['src/nucleo/patrones'].PATRONES_ID;
 return __e;
 })();
 
-__m['src/familia'] = (() => {
+__m['src/familia/linaje'] = (() => {
 const __e = {};
-// Árbol de ascendencia en un solo SVG: la persona abajo y, encima, sus padres, abuelos y bisabuelos, cada uno con la ropa
-// y los rasgos de su pueblo y de su época. Los nacimientos son coherentes entre generaciones (el padre unos 30 años mayor
-// que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
-
-const { generarPersona, renderizar } = __m['src/generador/generador'];
-const { crearAzar } = __m['src/nucleo/azar'];
-const { escapar } = __m['src/nucleo/texto'];
+// Linaje de la familia: nombres de cada lugar del árbol (padre, madre, abuelos…) y validación de la forma del linaje.
 
 const GENERACIONES_MIN = 1, GENERACIONES_MAX = 4;
-const EDAD_RETRATO = 35; // edad con la que se dibuja a cada ancestro
-const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en promedio
 
 const NOMBRES = {
   '': 'Persona', p: 'Padre', m: 'Madre',
   pp: 'Abuelo paterno', pm: 'Abuela paterna', mp: 'Abuelo materno', mm: 'Abuela materna',
 };
-const GENERACION = ['Persona', 'Padres', 'Abuelos', 'Bisabuelos'];
 
 /** Nombre del lugar de la persona en el árbol. `ruta` es la cadena de p (padre) y m (madre) desde la persona. */
 function nombreDeRuta(ruta) {
@@ -6115,6 +6145,83 @@ function validarLinaje(nodo, ruta = '', profundidad = 0, maxima = GENERACIONES_M
   validarLinaje(nodo.padre, `${ruta}p`, profundidad + 1, maxima);
   validarLinaje(nodo.madre, `${ruta}m`, profundidad + 1, maxima);
 }
+
+Object.assign(__e, { GENERACIONES_MIN, nombreDeRuta, validarLinaje });
+return __e;
+})();
+
+__m['src/familia/arbol'] = (() => {
+const __e = {};
+// Dibujo del árbol de ascendencia: una figura por persona, con su rol y su generación, en un solo SVG.
+
+const { renderizar } = __m['src/generador/generador'];
+const { escapar } = __m['src/nucleo/texto'];
+
+const GENERACION = ['Persona', 'Padres', 'Abuelos', 'Bisabuelos'];
+const ANCHO_HUECO = 150; // ancho de cada lugar de la última generación
+const ANCHO_FIGURA = 130, ALTO_FIGURA = Math.round((ANCHO_FIGURA * 1000) / 600);
+const ALTO_PIE = 40, ALTO_ESPACIO = 34, ALTO_TITULO = 44;
+const TINTA = '#2b2620', LINEA = '#8a7f6e';
+
+/** El <svg> de una persona como figura anidada en (x, y). */
+function figuraAnidada(persona, x, y, detalle) {
+  const svg = renderizar(persona, { detalle });
+  return svg.replace(/^<svg [^>]*>/, `<svg x="${x}" y="${y}" width="${ANCHO_FIGURA}" height="${ALTO_FIGURA}" viewBox="0 0 600 1000" role="img">`);
+}
+
+function dibujarArbol(personas, generaciones, detalle) {
+  const W = 2 ** (generaciones - 1) * ANCHO_HUECO;
+  const altoFila = ALTO_FIGURA + ALTO_PIE + ALTO_ESPACIO;
+  const H = ALTO_TITULO + generaciones * altoFila;
+  const yFila = (g) => ALTO_TITULO + (generaciones - 1 - g) * altoFila;
+  const cx = (p) => { const i = parseInt(p.ruta.split('').map((c) => (c === 'p' ? 0 : 1)).join('') || '0', 2); return ((i + 0.5) * W) / 2 ** p.generacion; };
+  const lugar = Object.fromEntries(personas.map((p) => [p.ruta, { x: cx(p), y: yFila(p.generacion) }]));
+  let lineas = '', figuras = '', pies = '';
+
+  for (const p of personas) {
+    const { x, y } = lugar[p.ruta];
+    figuras += figuraAnidada(p.persona, x - ANCHO_FIGURA / 2, y, detalle);
+    const yTexto = y + ALTO_FIGURA + 14;
+    const etnia = p.etnia ? p.etnia.map((e) => e.nombre).join(' y ') : '';
+    const lema = `${etnia}${etnia ? ' · ' : ''}${p.anio < 0 ? `${-Math.round(p.anio)} a. C.` : Math.round(p.anio)}`;
+    pies += `<text x="${x}" y="${yTexto}" text-anchor="middle" font-size="12" font-weight="600" fill="${TINTA}">${escapar(p.rol)}</text>`
+      + `<text x="${x}" y="${yTexto + 14}" text-anchor="middle" font-size="10.5" fill="${LINEA}">${escapar(lema)}</text>`;
+    // Conector con sus padres: una barra entre los dos y un tronco hasta la persona.
+    const padre = lugar[`${p.ruta}p`], madre = lugar[`${p.ruta}m`];
+    if (padre && madre) {
+      const yBarra = y - ALTO_ESPACIO / 2;
+      const yPies = padre.y + ALTO_FIGURA + ALTO_PIE - 8;
+      lineas += `<path d="M${padre.x} ${yPies}V${yBarra}H${madre.x}V${yPies}M${x} ${yBarra}V${y - 2}" fill="none" stroke="${LINEA}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+  }
+  const nombresGen = Array.from({ length: generaciones }, (_, g) => GENERACION[g]).reverse();
+  const etiquetas = nombresGen.map((n, i) => `<text x="8" y="${ALTO_TITULO + i * altoFila + 14}" font-size="11" fill="${LINEA}" font-weight="600">${escapar(n)}</text>`).join('');
+  const titulo = `Árbol de ascendencia de ${generaciones} generaciones`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" font-family="system-ui, -apple-system, sans-serif"><title>${escapar(titulo)}</title>`
+    + `<text x="${W / 2}" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="${TINTA}">${escapar(titulo)}</text>`
+    + `${lineas}${etiquetas}${figuras}${pies}</svg>`;
+}
+
+Object.assign(__e, { dibujarArbol });
+return __e;
+})();
+
+__m['src/familia/familia'] = (() => {
+const __e = {};
+// Árbol de ascendencia en un solo SVG: la persona abajo y, encima, sus padres, abuelos y bisabuelos, cada uno con la ropa
+// y los rasgos de su pueblo y de su época. Los nacimientos son coherentes entre generaciones (el padre unos 30 años mayor
+// que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
+
+const { generarPersona } = __m['src/generador/generador'];
+const { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } = __m['src/familia/linaje'];
+const { dibujarArbol } = __m['src/familia/arbol'];
+const { crearAzar } = __m['src/nucleo/azar'];
+
+
+
+/* Edad con la que se retrata a cada ancestro, y años de diferencia con el hijo (en promedio). */
+const EDAD_RETRATO = 35; // edad con la que se dibuja a cada ancestro
+const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en promedio
 
 /**
  * Construye el árbol de ascendencia.
@@ -6161,60 +6268,14 @@ function generarFamilia(opc = {}) {
   return { svg: dibujarArbol(personas, generaciones, detalle), personas, titulo: `Árbol de ascendencia de ${generaciones} generaciones` };
 }
 
-// ---------- Dibujo ----------
-
-const ANCHO_HUECO = 150; // ancho de cada lugar de la última generación
-const ANCHO_FIGURA = 130, ALTO_FIGURA = Math.round((ANCHO_FIGURA * 1000) / 600);
-const ALTO_PIE = 40, ALTO_ESPACIO = 34, ALTO_TITULO = 44;
-const TINTA = '#2b2620', LINEA = '#8a7f6e';
-
-/** El <svg> de una persona como figura anidada en (x, y). */
-function figuraAnidada(persona, x, y, detalle) {
-  const svg = renderizar(persona, { detalle });
-  return svg.replace(/^<svg [^>]*>/, `<svg x="${x}" y="${y}" width="${ANCHO_FIGURA}" height="${ALTO_FIGURA}" viewBox="0 0 600 1000" role="img">`);
-}
-
-function dibujarArbol(personas, generaciones, detalle) {
-  const W = 2 ** (generaciones - 1) * ANCHO_HUECO;
-  const altoFila = ALTO_FIGURA + ALTO_PIE + ALTO_ESPACIO;
-  const H = ALTO_TITULO + generaciones * altoFila;
-  const yFila = (g) => ALTO_TITULO + (generaciones - 1 - g) * altoFila;
-  const cx = (p) => { const i = parseInt(p.ruta.split('').map((c) => (c === 'p' ? 0 : 1)).join('') || '0', 2); return ((i + 0.5) * W) / 2 ** p.generacion; };
-  const lugar = Object.fromEntries(personas.map((p) => [p.ruta, { x: cx(p), y: yFila(p.generacion) }]));
-  let lineas = '', figuras = '', pies = '';
-
-  for (const p of personas) {
-    const { x, y } = lugar[p.ruta];
-    figuras += figuraAnidada(p.persona, x - ANCHO_FIGURA / 2, y, detalle);
-    const yTexto = y + ALTO_FIGURA + 14;
-    const etnia = p.etnia ? p.etnia.map((e) => e.nombre).join(' y ') : '';
-    const lema = `${etnia}${etnia ? ' · ' : ''}${p.anio < 0 ? `${-Math.round(p.anio)} a. C.` : Math.round(p.anio)}`;
-    pies += `<text x="${x}" y="${yTexto}" text-anchor="middle" font-size="12" font-weight="600" fill="${TINTA}">${escapar(p.rol)}</text>`
-      + `<text x="${x}" y="${yTexto + 14}" text-anchor="middle" font-size="10.5" fill="${LINEA}">${escapar(lema)}</text>`;
-    // Conector con sus padres: una barra entre los dos y un tronco hasta la persona.
-    const padre = lugar[`${p.ruta}p`], madre = lugar[`${p.ruta}m`];
-    if (padre && madre) {
-      const yBarra = y - ALTO_ESPACIO / 2;
-      const yPies = padre.y + ALTO_FIGURA + ALTO_PIE - 8;
-      lineas += `<path d="M${padre.x} ${yPies}V${yBarra}H${madre.x}V${yPies}M${x} ${yBarra}V${y - 2}" fill="none" stroke="${LINEA}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-    }
-  }
-  const nombresGen = Array.from({ length: generaciones }, (_, g) => GENERACION[g]).reverse();
-  const etiquetas = nombresGen.map((n, i) => `<text x="8" y="${ALTO_TITULO + i * altoFila + 14}" font-size="11" fill="${LINEA}" font-weight="600">${escapar(n)}</text>`).join('');
-  const titulo = `Árbol de ascendencia de ${generaciones} generaciones`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" font-family="system-ui, -apple-system, sans-serif"><title>${escapar(titulo)}</title>`
-    + `<text x="${W / 2}" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="${TINTA}">${escapar(titulo)}</text>`
-    + `${lineas}${etiquetas}${figuras}${pies}</svg>`;
-}
-
-Object.assign(__e, { GENERACIONES_MIN, nombreDeRuta, generarFamilia });
+Object.assign(__e, { GENERACIONES_MIN, GENERACIONES_MAX, nombreDeRuta, generarFamilia });
 return __e;
 })();
 
 __m['src/index'] = (() => {
 const __e = {};
 Object.assign(__e, __m['src/generador/generador']);
-Object.assign(__e, __m['src/familia']);
+Object.assign(__e, __m['src/familia/familia']);
 return __e;
 })();
 

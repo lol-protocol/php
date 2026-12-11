@@ -2,7 +2,8 @@
 // se eligen una por una; con `prendas` se usan tal cual.
 
 import { PRENDAS_POR_ID } from '../../datos/catalogo/prendas/index.js';
-import { coloresDePrenda, distinguirCapas, enlazarConjuntos, paletaDeAtuendo, variarParams } from './paleta.js';
+import { coloresDePrenda, distinguirCapas, enlazarConjuntos, variarParams } from './colores-de-prenda.js';
+import { paletaDeAtuendo } from './paleta.js';
 
 /** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, avisos }. `anio` es el año pedido (puede faltar). */
 export function armarVestuario(opc, atuendo, azar, anio) {

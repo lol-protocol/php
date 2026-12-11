@@ -5,7 +5,8 @@ import { suavizar, espejo } from '../../nucleo/trazos.js';
 import { oscurecer, aclarar, mezclar } from '../../nucleo/color.js';
 import { limitar, lerp } from '../../nucleo/numeros.js';
 import { S } from './peinados.js';
-export { BARBAS, BARBAS_ID, PEINADOS, PEINADOS_ID } from './peinados.js';
+export { BARBAS, BARBAS_ID } from './barbas.js';
+export { PEINADOS, PEINADOS_ID } from './peinados.js';
 export { TOCADOS, TOCADOS_ID } from './tocados.js';
 
 export function geometriaCabeza(M, rostro = {}) {
