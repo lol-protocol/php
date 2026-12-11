@@ -102,12 +102,6 @@ final class Cli
         }
     }
 
-    /** @param array<string, mixed> $datos */
-    private static function json(array $datos): string
-    {
-        return json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n";
-    }
-
     /** @param callable(string): void $errores */
     private static function uso(callable $errores, string $motivo): int
     {
@@ -123,38 +117,19 @@ final class Cli
      */
     private static function generar(Opciones $opciones, array $ocultas, callable $salida, callable $errores): int
     {
-        $inicio = microtime(true);
         // Se leen todos antes de escribir: un libro roto o repetido no deja la salida a medias.
         $omitidas = [];
         $libros = self::leerLibros($opciones, $errores, $omitidas);
+        $avisos = self::avisar($libros, $opciones->trazos, $errores);
 
-        $avisosPorLibro = [];
+        $manifiesto = new Manifiesto($omitidas);
         foreach ($libros as $libro) {
-            $avisosPorLibro[$libro->id] = Generador::avisos($libro, $opciones->trazos);
-            foreach ($avisosPorLibro[$libro->id] as $aviso) {
-                $errores("Aviso, {$libro->id}: $aviso\n");
-            }
-        }
-
-        $entradas = [];
-        $escritos = 0;
-        $bytes = 0;
-        foreach ($libros as $libro) {
-            $directorio = "{$opciones->carpeta}/{$libro->id}";
-            $igual = $opciones->incremental && Generador::sinCambios($libro, $directorio, $opciones->trazos, $ocultas);
-            $archivos = $igual ? array_map('basename', glob("$directorio/*.{svg,txt}", GLOB_BRACE) ?: []) : Generador::escribir($libro, $directorio, $opciones->trazos, $ocultas);
-            $escritos += $igual ? 0 : 1;
-            $tamanos = [];
-            foreach ($archivos as $archivo) {
-                $tamanos[$archivo] = (int) filesize("$directorio/$archivo");
-                $bytes += $tamanos[$archivo];
-            }
-            $entradas[] = [
-                'id' => $libro->id, 'titulo' => $libro->textos->titulo, 'autor' => $libro->textos->autor, 'carpeta' => $directorio,
-                'estado' => $igual ? 'sin cambios' : 'escrito', 'archivos' => $tamanos, 'avisos' => $avisosPorLibro[$libro->id],
-            ];
+            $carpeta = "{$opciones->carpeta}/{$libro->id}";
+            $alDia = $opciones->incremental && Generador::sinCambios($libro, $carpeta, $opciones->trazos, $ocultas);
+            $archivos = $alDia ? array_map('basename', glob("$carpeta/*.{svg,txt}", GLOB_BRACE) ?: []) : Generador::escribir($libro, $carpeta, $opciones->trazos, $ocultas);
+            $manifiesto->agregar($libro, $carpeta, $alDia, self::tamanos($carpeta, $archivos), $avisos[$libro->id]);
             if (!$opciones->json) {
-                $salida("$directorio: " . ($igual ? 'sin cambios' : implode(', ', $archivos)) . "\n");
+                $salida("$carpeta: " . ($alDia ? 'sin cambios' : implode(', ', $archivos)) . "\n");
             }
         }
 
@@ -162,22 +137,52 @@ final class Cli
             Archivos::crearCarpeta($opciones->carpeta);
             Archivos::guardar("{$opciones->carpeta}/indice.svg", HojaDeContactos::svg(array_values($libros)));
         }
-
-        $manifiesto = [
-            'libros' => $entradas, 'total' => count($entradas), 'escritos' => $escritos, 'sin_cambios' => count($entradas) - $escritos,
-            'avisos' => array_sum(array_map('count', $avisosPorLibro)), 'filas_omitidas' => $omitidas, 'bytes' => $bytes,
-            'segundos' => round(microtime(true) - $inicio, 2),
-        ];
         if ($opciones->manifiesto) {
-            Archivos::guardar("{$opciones->carpeta}/manifiesto.json", self::json($manifiesto));
+            Archivos::guardar("{$opciones->carpeta}/manifiesto.json", $manifiesto->json());
         }
         if ($opciones->json) {
-            $salida(self::json($manifiesto));
-        } elseif (count($entradas) > 1 || $opciones->incremental) {
-            $salida(sprintf("%d libros (%d escritos, %d sin cambios), %d avisos, %s MB, %s s\n", count($entradas), $escritos, count($entradas) - $escritos, $manifiesto['avisos'], number_format($bytes / 1048576, 1, ',', ''), number_format($manifiesto['segundos'], 1, ',', '')));
+            $salida($manifiesto->json());
+        } elseif ($manifiesto->cuantos() > 1 || $opciones->incremental) {
+            $salida($manifiesto->resumen());
         }
 
         return 0;
+    }
+
+    /**
+     * Los avisos de cada libro, que también salen por la salida de errores.
+     *
+     * @param array<string, Libro> $libros
+     * @param callable(string): void $errores
+     * @return array<string, list<string>> por id de libro
+     */
+    private static function avisar(array $libros, bool $trazos, callable $errores): array
+    {
+        $avisos = [];
+        foreach ($libros as $libro) {
+            $avisos[$libro->id] = Generador::avisos($libro, $trazos);
+            foreach ($avisos[$libro->id] as $aviso) {
+                $errores("Aviso, {$libro->id}: $aviso\n");
+            }
+        }
+
+        return $avisos;
+    }
+
+    /**
+     * El tamaño en bytes de cada archivo de la carpeta.
+     *
+     * @param list<string> $archivos
+     * @return array<string, int>
+     */
+    private static function tamanos(string $carpeta, array $archivos): array
+    {
+        $tamanos = [];
+        foreach ($archivos as $archivo) {
+            $tamanos[$archivo] = (int) filesize("$carpeta/$archivo");
+        }
+
+        return $tamanos;
     }
 
     /**
