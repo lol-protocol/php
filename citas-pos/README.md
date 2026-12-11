@@ -2,7 +2,7 @@
 
 Apoyo de marketing para el etiquetador POS **Contrastocolor** (el proyecto de etiquetado *part-of-speech* de [`Listado-colores/`](../Listado-colores/)): citas de personas célebres, en varios idiomas, en las que **cada palabra va en el color de su categoría gramatical**. La cita en color enseña lo que hace el etiquetador sin tener que explicarlo.
 
-**Estado: documentación, una paleta provisional con su prototipo, el registro de revisiones y 6 citas candidatas sin verificar; todavía no hay ninguna cita con texto.** Las decisiones de diseño se tomaron el 24 y el 25 de octubre de 2026. Las candidatas de [`datos/citas.json`](datos/citas.json) no tienen texto porque aún no se pudo abrir una edición de dominio público para comprobarlas (ver «Para desbloquear la verificación» en [`PLAN.md`](PLAN.md)), y las frases del prototipo son frases de prueba, no citas.
+**Estado: documentación, una paleta provisional con su prototipo, el registro de revisiones y 6 citas candidatas sin verificar; todavía no hay ninguna cita con texto.** Las decisiones de diseño se tomaron el 24 y el 25 de octubre de 2026. Las candidatas de [`datos/dinamicos/citas.json`](datos/dinamicos/citas.json) no tienen texto porque aún no se pudo abrir una edición de dominio público para comprobarlas (ver «Para desbloquear la verificación» en [`PLAN.md`](docs/PLAN.md)), y las frases del prototipo son frases de prueba, no citas.
 
 ## Decisiones tomadas
 
@@ -12,34 +12,37 @@ Apoyo de marketing para el etiquetador POS **Contrastocolor** (el proyecto de et
 | Canal | El sitio de Contrastocolor y el correo. Sin redes sociales ni impreso por ahora |
 | Tono | Cercano y lúdico, con los límites de abajo |
 | Idiomas | Los 30 de `Listado-colores/`, con **códigos de 3 letras** (ISO 639-3), como alcance a largo plazo. Hoy solo se publica lo que una persona que habla el idioma haya revisado, y eso es `spa` |
-| Etiquetas | Manuales, revisadas por una persona que hable el idioma o, mientras no haya revisión manual, por el [revisor automático](REVISIONES.md) (texto reconstruido y acuerdo con un segundo etiquetador) |
+| Etiquetas | Manuales, revisadas por una persona que hable el idioma o, mientras no haya revisión manual, por el [revisor automático](docs/REVISIONES.md) (texto reconstruido y acuerdo con un segundo etiquetador) |
 | Script | PHP sin dependencias |
 | Marca | «Contrastocolor» directamente, sin marcador |
 | Piloto | **1 idioma (`spa`) × 6 citas = 6 fichas**, revisadas por la persona. No habrá revisores nativos de otros idiomas por ahora; los demás idiomas quedan como borrador interno hasta que los haya |
 | Medición | Clics y aperturas, **pospuesta**: todavía no hay audiencia ni herramienta de correo. Se prepara el material y la prueba queda pendiente. **Sin ella no sabemos si la cita coloreada sirve más que la plana** |
 | Cobertura de los 30 | Una cita original por idioma primero; una «cita ancla» traducida a los 30 después |
-| Registro de revisiones | El formato de `Listado-colores/` ([`REVISIONES.md`](REVISIONES.md)) |
+| Registro de revisiones | El formato de `Listado-colores/` ([`REVISIONES.md`](docs/REVISIONES.md)) |
 
 **Límites del tono lúdico.** El juego va en el acompañamiento de la pieza (la pregunta, el reto, la pista), nunca en la cita ni en los hechos. Sin burlas a los autores, a un idioma o a quien se equivoque en el juego, y sin prometer nada del producto.
 
 ## Qué hay en esta carpeta
 
+Las carpetas separan por tipo de contenido: `datos/estaticos/` (lo que se escribe a mano y casi no cambia: paleta, idiomas, frases de prueba), `datos/dinamicos/` (lo que crece con el trabajo: citas y revisiones), `src/` y `bin/` (código), `web/` (las fuentes del juego), `generado/` (todo lo que producen los scripts: no se edita a mano), `docs/` y `pruebas/`.
+
 | Archivo | Para qué |
 |---|---|
-| [`IDEAS.md`](IDEAS.md) | Las ideas de contenido y formato, justificadas, con su utilidad, su esfuerzo y de qué dependen. Marca las dos elegidas. |
-| [`CRITERIOS.md`](CRITERIOS.md) | Qué citas usar: largo, idiomas, autores, derechos y cómo se verifica cada una. |
-| [`PLAN.md`](PLAN.md) | Las fases de trabajo, las preguntas abiertas, cómo se mide si sirve y los riesgos. |
-| [`REVISIONES.md`](REVISIONES.md) y [`revisiones.csv`](revisiones.csv) | Quién ha revisado qué, con el formato del registro de `Listado-colores/`. Empieza vacío. |
-| [`GUIA-REVISION.md`](GUIA-REVISION.md) | Guía para quien revisa en español: qué se mira en una cita, las convenciones de etiquetado de este proyecto, las frases de prueba para practicar y cómo dejar las filas en `revisiones.csv`. |
+| [`IDEAS.md`](docs/IDEAS.md) | Las ideas de contenido y formato, justificadas, con su utilidad, su esfuerzo y de qué dependen. Marca las dos elegidas. |
+| [`CRITERIOS.md`](docs/CRITERIOS.md) | Qué citas usar: largo, idiomas, autores, derechos y cómo se verifica cada una. |
+| [`PLAN.md`](docs/PLAN.md) | Las fases de trabajo, las preguntas abiertas, cómo se mide si sirve y los riesgos. |
+| [`REVISIONES.md`](docs/REVISIONES.md) y [`datos/dinamicos/revisiones.csv`](datos/dinamicos/revisiones.csv) | Quién ha revisado qué, con el formato del registro de `Listado-colores/`. Empieza vacío. |
+| [`GUIA-REVISION.md`](docs/GUIA-REVISION.md) | Guía para quien revisa en español: qué se mira en una cita, las convenciones de etiquetado de este proyecto, las frases de prueba para practicar y cómo dejar las filas en `datos/dinamicos/revisiones.csv`. |
 | [`pruebas/`](pruebas/) | `ejecutar.php`: las pruebas de los validadores, de la paleta, del prototipo y del generador, incluida la puerta que impide generar una cita sin revisar (PHP sin dependencias). `navegador/`: las pruebas en Chromium con Playwright, del comportamiento del juego y de su accesibilidad con axe-core (Node; ver «Accesibilidad»). |
-| [`datos/paleta.json`](datos/paleta.json) | Un color por categoría UPOS, en modo claro y oscuro, y la marca (estilo de subrayado) de cada grupo. **Provisional.** |
-| [`datos/citas.json`](datos/citas.json) | Las 6 citas candidatas del piloto en español (Bécquer, Martí, Sor Juana, Darío, Quevedo y Calderón), con qué falta comprobar de cada una. **Todas `sin-verificar` y sin texto**: no se pudo abrir ninguna edición de dominio público desde el entorno donde se armó. |
-| [`datos/ejemplos.json`](datos/ejemplos.json) | Seis frases de prueba (no son citas) en `spa`, `eng` y `deu`, con sus etiquetas puestas a mano y sin revisión nativa. |
-| [`datos/idiomas.json`](datos/idiomas.json) | Los 30 idiomas con su código de 3 letras y el de 2 de `Listado-colores/`. |
-| [`prototipo/index.html`](prototipo/index.html) | La paleta en una sola página, sin servidor: leyenda, frases de prueba, tema claro y oscuro, simulación de daltonismo y marcas. Generado: no se edita a mano. |
-| [`salida/`](salida/) | Las piezas de cita coloreada: `citas-pos.css` (la hoja del sitio) y, por cada frase, un fragmento para el **correo** (`*.correo.html`, estilos en línea, fondo propio, sin imágenes), otro para el **sitio** (`*.sitio.html`, con las clases de la hoja) y otro del juego **«Adivina la categoría»** (`*.juego.html`, que además necesita `citas-pos-juego.css` y `citas-pos-juego.js`). `demo-juego.html` es una página autónoma para probar el juego. Hoy solo hay las de `ejemplos/`, que son frases de prueba y **no son citas**; las de `citas/` aparecerán cuando una cita esté verificada y revisada. Generado: no se edita a mano. |
-| [`juego/`](juego/) | `juego.css` y `juego.js`: las fuentes, escritas a mano, de «Adivina la categoría». `render.php` las copia a `salida/` (CSS sin dependencias, JavaScript sin dependencias). |
-| [`bin/`](bin/) | `comprobar-paleta.php`, `prototipo.php`, `render.php`, `comprobar-citas.php`, `comprobar-revisiones.php`, `revisar-auto.php` (el [revisor automático](REVISIONES.md)) y `bajar-fuente.php` (baja el texto de una fuente con reintentos y deja su SHA-256), y `lib/` con lo que comparten: `comun.php` (JSON, fechas, dominios, registro de revisiones), `fuentes.php` (reintentos, bloqueos anti-bots y comparación de extractos) y `paleta.php` (categorías UPOS, daltonismo, CSS de colores y marcas, piezas de una frase). PHP sin dependencias. |
+| [`datos/estaticos/paleta.json`](datos/estaticos/paleta.json) | Un color por categoría UPOS, en modo claro y oscuro, y la marca (estilo de subrayado) de cada grupo. **Provisional.** |
+| [`datos/dinamicos/citas.json`](datos/dinamicos/citas.json) | Las 6 citas candidatas del piloto en español (Bécquer, Martí, Sor Juana, Darío, Quevedo y Calderón), con qué falta comprobar de cada una. **Todas `sin-verificar` y sin texto**: no se pudo abrir ninguna edición de dominio público desde el entorno donde se armó. |
+| [`datos/estaticos/ejemplos.json`](datos/estaticos/ejemplos.json) | Seis frases de prueba (no son citas) en `spa`, `eng` y `deu`, con sus etiquetas puestas a mano y sin revisión nativa. |
+| [`datos/estaticos/idiomas.json`](datos/estaticos/idiomas.json) | Los 30 idiomas con su código de 3 letras y el de 2 de `Listado-colores/`. |
+| [`generado/prototipo.html`](generado/prototipo.html) | La paleta en una sola página, sin servidor: leyenda, frases de prueba, tema claro y oscuro, simulación de daltonismo y marcas. Generado: no se edita a mano. |
+| [`generado/piezas/`](generado/piezas/) | Las piezas de cita coloreada: `citas-pos.css` (la hoja del sitio) y, por cada frase, un fragmento para el **correo** (`*.correo.html`, estilos en línea, fondo propio, sin imágenes), otro para el **sitio** (`*.sitio.html`, con las clases de la hoja) y otro del juego **«Adivina la categoría»** (`*.juego.html`, que además necesita `citas-pos-juego.css` y `citas-pos-juego.js`). `demo-juego.html` es una página autónoma para probar el juego. Hoy solo hay las de `ejemplos/`, que son frases de prueba y **no son citas**; las de `citas/` aparecerán cuando una cita esté verificada y revisada. Generado: no se edita a mano. |
+| [`web/`](web/) | `juego.css` y `juego.js`: las fuentes, escritas a mano, de «Adivina la categoría». `render.php` las copia a `generado/piezas/` (CSS sin dependencias, JavaScript sin dependencias). |
+| [`bin/`](bin/) | Los scripts, delgados: `comprobar-paleta.php`, `prototipo.php`, `render.php`, `comprobar-citas.php`, `comprobar-revisiones.php`, `revisar-auto.php` (el [revisor automático](docs/REVISIONES.md)) y `bajar-fuente.php` (baja el texto de una fuente con reintentos y deja su SHA-256). PHP sin dependencias. |
+| [`src/`](src/) | La lógica, en módulos chicos por tema: `base/` (JSON, texto, fechas, idiomas), `citas/`, `revisiones/` (registro, validación y revisor automático), `fuentes/` (descarga y dominios), `paleta/` (categorías, CSS, colorimetría y su validación), `frases/`, `render/` (piezas, juego, canales) y `prototipo/`. `rutas.php` guarda las carpetas; `cargar.php` los carga en orden. |
 
 ## Idea central
 
@@ -82,10 +85,10 @@ No depende de ningún proyecto en tiempo de ejecución.
 
 ## Interruptores (opcional)
 
-`php bin/render.php --interruptores=../interruptores --salida=/ruta/otra` genera solo los canales que el interruptor `pos.citas` (de `interruptores/`) tiene encendidos: `sitio`, `correo` y `juego`. El juego incluye `citas-pos-juego.css`, `citas-pos-juego.js` y `demo-juego.html`; la hoja `citas-pos.css` sale si está el sitio o el juego.
+`php bin/render.php --interruptores=../interruptores --destino=/ruta/otra` genera solo los canales que el interruptor `pos.citas` (de `interruptores/`) tiene encendidos: `sitio`, `correo` y `juego`. El juego incluye `citas-pos-juego.css`, `citas-pos-juego.js` y `demo-juego.html`; la hoja `citas-pos.css` sale si está el sitio o el juego.
 
-- Exige una carpeta de salida distinta de `salida/`: con el interruptor de fábrica (`pos.citas` apagada) no sale nada, y filtrar sobre `salida/` borraría las piezas guardadas.
-- No se combina con `--comprobar`, que compara `salida/` con lo que se genera sin filtrar.
+- Exige una carpeta de salida distinta de `generado/piezas/`: con el interruptor de fábrica (`pos.citas` apagada) no sale nada, y filtrar sobre `generado/piezas/` borraría las piezas guardadas.
+- No se combina con `--comprobar`, que compara `generado/piezas/` con lo que se genera sin filtrar.
 - Si el interruptor no se puede leer, sale con código 2 antes de escribir nada. Sin estas opciones, `citas-pos/` no lee nada de fuera.
 - Una pieza de un canal apagado se quita de la carpeta de salida si ya estaba.
 
@@ -97,16 +100,16 @@ Desde la raíz del repositorio, con PHP 8.3 y sin instalar nada:
 php citas-pos/pruebas/ejecutar.php            # las pruebas: lo que cada comprobador debe aceptar y, sobre todo, rechazar (unos 3 s; fijan «hoy» con `CITAS_POS_HOY=AAAA-MM-DD`, que también sirve para probar a mano las fechas y el año de corte de los derechos)
 (cd citas-pos/pruebas/navegador && npm ci && npx playwright install chromium && npm test)   # el juego en Chromium y axe-core (unos 25 s)
 php citas-pos/bin/comprobar-paleta.php        # las 17 categorías, contraste de 4,5:1 en claro y oscuro, colores confundibles (--lista para verlos)
-php citas-pos/bin/prototipo.php --comprobar   # prototipo/index.html al día con datos/ (sin --comprobar, lo regenera)
-php citas-pos/bin/render.php --comprobar      # salida/ al día (sin --comprobar, la regenera). Una cita solo sale si está verificada y revisada
-php citas-pos/bin/comprobar-citas.php         # datos/citas.json: fichas completas y ninguna verificada sin texto, edición y dos fuentes
+php citas-pos/bin/prototipo.php --comprobar   # generado/prototipo.html al día con datos/ (sin --comprobar, lo regenera)
+php citas-pos/bin/render.php --comprobar      # generado/piezas/ al día (sin --comprobar, la regenera). Una cita solo sale si está verificada y revisada
+php citas-pos/bin/comprobar-citas.php         # datos/dinamicos/citas.json: fichas completas y ninguna verificada sin texto, edición y dos fuentes
 php citas-pos/bin/comprobar-revisiones.php    # revisiones.csv válido
 php citas-pos/bin/revisar-auto.php              # qué pondría el revisor automático (--escribir lo escribe, --comprobar sale con 1 si hay algo por poner)
 ```
 
 El workflow [`pruebas-citas-pos.yml`](../.github/workflows/pruebas-citas-pos.yml) corre las pruebas y los cinco comprobadores, con filtro de rutas, en cada PR que toque esta carpeta.
 
-Para ver el prototipo, abre `citas-pos/prototipo/index.html` en un navegador: no necesita servidor ni conexión. Para jugar a «Adivina la categoría», abre `citas-pos/salida/demo-juego.html`.
+Para ver el prototipo, abre `citas-pos/generado/prototipo.html` en un navegador: no necesita servidor ni conexión. Para jugar a «Adivina la categoría», abre `citas-pos/salida/demo-juego.html`.
 
 **Usar el juego en una página.** Carga `citas-pos.css` y `citas-pos-juego.css` en el `<head>`, `citas-pos-juego.js` con `defer`, y pega el contenido de un `*.juego.html`. Sin el script la frase sale coloreada y con su leyenda completa, así que se puede leer aunque falle; con el script, las palabras empiezan en gris y se descubren al tocarlas (con el ratón, el dedo o el teclado: Tab entra en la frase, las flechas, Inicio y Fin pasan de una palabra a otra, e Intro o Espacio la descubren), y la leyenda se va llenando.
 
