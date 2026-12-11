@@ -19,6 +19,7 @@ vive aquí una sola vez. Cada script del proyecto queda como un envoltorio que d
 | `database-check-core.php` | `tests/database_check.php` | Compara la base con el CSV maestro, columna por columna. Lo corre el job `database` de `laws-modules.yml`. |
 | `importer-tests-core.js` | `tests/importer.test.js` | Pruebas del importador que no necesitan servidor: columnas, anchos de `VARCHAR`, `--yes` y fechas. |
 | `comprobar-copias.js` | el job `copias` de `laws-modules.yml` | Comprueba que las copias que se mantienen idénticas a propósito (ver abajo) lo siguen siendo. Sus pruebas son `comprobar-copias.test.js` (`node --test 'leyes-comunes/*.test.js'`). |
+| `run-main.js` | el final de cada `scripts/*.js` | `runMain(import.meta.url, main)`: corre `main` solo si el archivo es el que arrancó Node, y convierte un error en «Error: …» con código 2. |
 
 ## Qué vive aquí y qué no
 
@@ -50,7 +51,7 @@ Vive acá todo lo que no depende de qué módulo lo llama. Lo que sí depende de
 Cada envoltorio conserva además el comentario de uso de su script y, en `record-changes.js` y `translations.js`,
 reexporta las funciones que usan las pruebas, para que los `import` de las pruebas no cambien.
 
-Ninguno tiene pruebas propias: los prueban las de `privacy-laws/tests/` y `copyright-laws/tests/`, que siguen
+Casi ninguno tiene pruebas propias (la excepción es `robots-parse.test.js`, del analizador de `robots.txt`, que corre con `node --test 'leyes-comunes/*.test.js'`): los prueban las de `privacy-laws/tests/` y `copyright-laws/tests/`, que siguen
 corriendo contra el script de su propio proyecto.
 
 ## Lo que sigue duplicado, y por qué
