@@ -1,0 +1,36 @@
+# 📝 Cambios del pulido · cobros-ingresos-funnels
+
+Pasada de revisión del 11-dic-2026 sobre `master` (commit `9f2c3b5`). Antes: 958 pruebas OK, PHPStan nivel 8 sin
+errores y `php -l` limpio en todos los archivos. Se encontró **un** error (C1) y se agregaron los cuatro opcionales.
+
+## Hallazgo corregido
+- ✅ **C1** · `README.md` (árbol de `src/`) · decía «las cuatro comprobaciones de `bin/estado.php`»; son **cinco**
+	(base, migraciones, tasas, respaldos y anonimizados). Una palabra cambiada.
+
+## Archivos nuevos
+- ✅ **D1** · `00-LEEME.md` · pasos de Windows al VPS, con los datos que faltan marcados `<COMPLETAR_...>`.
+- ✅ **D2** · `00-CONTEXTO_IA.md` · stack, arquitectura, decisiones, dependencias y comandos, para otra IA.
+- ✅ **D3** · `deploy/desplegar-vps.sh` · copia el proyecto al VPS. Sin `--aplicar` solo simula; con él respalda el
+	destino (`.tar.gz` comprobado) y copia con `rsync`, sin `--delete`; no toca `.env`, `vendor/` ni `respaldos/`.
+- ✅ **D4** · `02-PENDIENTES.md` · lo que queda, con prioridad.
+
+## Cómo se comprobó
+- Script: `bash -n` y `shellcheck -S warning` sin avisos, y probado con `rsync` real contra carpetas temporales:
+	sin argumentos simula y no crea nada; `--aplicar` sin `--destino` se niega; la segunda corrida respalda,
+	deja intacto un archivo ajeno y el `.env` del servidor, y el respaldo se puede leer.
+- Documentos: cada dato (versiones, rutas, comandos, variables) se contrastó con el repositorio.
+
+## Dónde me aparté del prompt, y por qué
+- 📍 **`deploy/` y no `despliegue/`**: el proyecto ya tiene `deploy/` (con `cobros.cron`); una segunda carpeta
+	sería otra inconsistencia.
+- 🔤 **Voseo y no tuteo** en los documentos, como el resto de la documentación del proyecto.
+- 📄 **C1 va como cambio de git** y no como archivo completo en el chat: el `README.md` tiene más de mil líneas,
+	más que el tope de 250 por respuesta. El archivo completo está en la rama.
+- 🔒 **No hay `.env.ejemplo`**: no hay secretos reales en el proyecto, y la configuración va por variables de
+	entorno (README, «Configuración»).
+
+## Lo que NO se pudo comprobar
+- Ubuntu 26.04 y PHP 8.5: esta sesión corre Ubuntu 24.04 con PHP 8.3.
+- Un despliegue en un VPS real (el script solo se probó contra carpetas locales).
+- Aparte: `../CLAUDE.md` dice que cobros fija PHPStan 2.3.1, pero `composer.lock` trae 2.4.0. Es un archivo
+	compartido de la raíz y va en un PR chico y aparte: no se tocó aquí.
