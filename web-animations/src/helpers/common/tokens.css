@@ -1,0 +1,29 @@
+/* Variables CSS Compartidas */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --color-1: #ff6b6b;
+    --color-2: #ee5a6f;
+    --color-3: #4ecdc4;
+    --color-4: #44a0a0;
+    --color-5: #ffd93d;
+    --color-6: #6bcf7f;
+    --color-7: #ff8e72;
+    --color-8: #ff4444;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
+    --radius: 8px;
+    --transition: all 0.3s ease;
+
+    /* Tiempos de Animación Estándar */
+    --duration-fast: 0.5s;
+    --duration-normal: 2s;
+    --duration-slow: 4s;
+    --duration-very-slow: 6s;
+
+    /* Easing Functions */
+    --ease-in: ease-in;
+    --ease-out: ease-out;
+    --ease-in-out: ease-in-out;
+    --ease-linear: linear;
+}

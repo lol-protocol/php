@@ -1,6 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
-README.md	Animaciones Web	159	139	Markdown			no	no		n/a	📄
+README.md	Animaciones Web	172	151	Markdown			no	no		n/a	📄
+bin/build-common-css.js	Arma src/helpers/common.css (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	48	30	JavaScript	Node >=22	75	sí	no		no	💬
 docs/analysis/errors_found.md	Errores encontrados y su estado	32	25	Markdown			no	no		n/a	📄
 docs/guides/dry-guide.md	📐 Guía DRY - Reduciendo Duplicación de Código	361	278	Markdown			no	no	📐	n/a	📄🔣
 docs/guides/modulos.md	📦 Guía de Módulos - Arquitectura Refactorizada	269	215	Markdown			no	no	📦📝🔄🎯📋📂	n/a	📄🔣
@@ -118,6 +119,12 @@ src/animations/index.html	Galería interactiva de las 36 animaciones: búsqueda,
 src/helpers/animation-templates.js	Plantillas para generar animaciones nuevas	137	105	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/helpers/common.css	Variables, clases base y keyframes compartidos	218	174	CSS		80	sí	no		sí	💬🧪📏
 src/helpers/common.js	AnimationToggle, AnimationManager, helpers	440	360	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/helpers/common/accessibility.css	prefers-reduced-motion: reduce toda animación/transición a un ciclo casi instantáneo	9	7	CSS		65	sí	no		no	💬📏
+src/helpers/common/animations.css	Las clases animate-* y sus @keyframes compartidos (fade, pulse, bounce, scale, glow, rotate, spin, sway)	76	60	CSS		100	sí	no		sí	💬🧪
+src/helpers/common/base.css	Reset universal (margin/padding/box-sizing) y estilos base de body	11	9	CSS		90	sí	no		sí	💬🧪📏
+src/helpers/common/chrome.css	El panel de info, el botón de pausar/reanudar (con sus estados de foco) y los dos layouts (pantalla completa, escena 3D) que usa cada página	76	65	CSS		75	sí	no		no	💬
+src/helpers/common/gradients.css	Las 3 clases de gradiente radial 3D (cálido, frío, rojo) que reutilizan varias animaciones	12	9	CSS		65	sí	no		no	💬📏
+src/helpers/common/tokens.css	Variables CSS compartidas: paleta de colores, sombras, radio, transición y tiempos/easing estándar	29	24	CSS		65	sí	no		no	💬📏
 tests/README.md	🧪 Test Suite - Animaciones Web	264	193	Markdown			no	no	🧪📂🚀️📄📋📊✅⚠📈❌🔍❏🛠🚨🔄💡📞	n/a	📄🔣
 tests/accessibility-tests.js	Test Suite para Validación de Accesibilidad	342	274	JavaScript	Node >=22	70	sí	no	✅❌⚠️🎯📈	es prueba	💬🧪📏🔣
 tests/animation-validation.js	Test Suite para Validación de Animaciones	396	328	JavaScript	Node >=22	70	sí	no	✅❌⚠️🧪📊📈🎯✨🎉	es prueba	💬🧪📏🔣

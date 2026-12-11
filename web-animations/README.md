@@ -24,9 +24,14 @@ web-animations/
 │   │   ├── data.js                    Metadatos de las 36 animaciones
 │   │   └── animacion-<id>.{html,css,js}
 │   └── helpers/
-│       ├── common.css                 Variables, clases base y keyframes compartidos
+│       ├── common.css                 GENERADO (bin/build-common-css.js) — variables, clases base y keyframes
 │       ├── common.js                  AnimationToggle, AnimationManager, helpers
+│       ├── common/                    Fuente de common.css, partida por responsabilidad:
+│       │                              tokens.css, accessibility.css, base.css, chrome.css,
+│       │                              gradients.css, animations.css
 │       └── animation-templates.js     Plantillas para generar animaciones nuevas
+├── bin/
+│   └── build-common-css.js            Arma common.css desde src/helpers/common/*.css (--comprobar valida)
 ├── tests/
 │   ├── gallery-metadata.mjs           Test automático: la galería, las páginas y esta tabla cuentan lo mismo
 │   ├── smoke.mjs                      Test automático (corre en CI)
@@ -53,6 +58,12 @@ web-animations/
 `manifiesto.tsv` detalla cada `animacion-<id>.{html,css,js}` uno por uno (no solo el patrón de
 arriba). Lo escribe `python3 .github/scripts/manifiesto.py web-animations` (desde la raíz del
 repo); `--comprobar` dice si quedó desactualizado. Las descripciones se conservan entre corridas.
+
+`src/helpers/common.css` es el único CSS que las 36 animaciones cargan
+(`<link rel="stylesheet" href="../helpers/common.css">`): no cambies su nombre ni su ruta. Su
+contenido se escribe desde `src/helpers/common/`; tras tocar algo ahí, `node
+bin/build-common-css.js` (desde `web-animations/`) lo regenera, y `--comprobar` dice si quedó
+desactualizado.
 
 ## Crear una animación
 
@@ -88,7 +99,9 @@ npm ci
 npm test
 ```
 
-`npm test` corre cuatro chequeos y falla si alguno falla. Primero
+`npm test` corre siete chequeos y falla si alguno falla. Primero `node
+bin/build-common-css.js --comprobar` (sin navegador): que `common.css` esté al
+día con sus módulos en `src/helpers/common/`. Después
 `tests/gallery-metadata.mjs` (sin navegador): cada animación se nombra en tres
 lugares, la tarjeta de la galería (`data.js`), la propia página (su `<title>`,
 su encabezado y su descripción) y la tabla de más abajo, y los tres tienen que
