@@ -68,7 +68,7 @@ def comprobar_o_escribir(archivos, comprobar):
                     desactualizadas.append(ruta.name)
         return desactualizadas
     for ruta, texto in archivos:
-        ruta.parent.mkdir(exist_ok=True)
+        ruta.parent.mkdir(parents=True, exist_ok=True)
         with ruta.open("w", encoding="utf-8", newline="") as f:
             f.write(texto)
     return []

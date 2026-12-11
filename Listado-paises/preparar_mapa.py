@@ -19,9 +19,9 @@ import json
 import math
 from pathlib import Path
 
-from comun import escribir_filas, filas_csv
+from listado.comun import escribir_filas, filas_csv
+from listado.rutas import RUTAS
 
-AQUI = Path(__file__).resolve().parent
 ANCHO = 1000
 TOLERANCIA = 0.35
 A1, A2, A3, A4 = 1.340264, -0.081106, 0.000893, 0.003796
@@ -75,12 +75,12 @@ def centro(anillo):
     return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
 
 
-def main(argv=None, carpeta=AQUI):
+def main(argv=None, rutas=RUTAS):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--natural-earth", required=True)
     args = ap.parse_args(argv)
 
-    nuestros = {fila["codigo"] for fila in filas_csv(carpeta / "codigos_iso.csv")}
+    nuestros = {fila["codigo"] for fila in filas_csv(rutas.codigos_iso)}
     datos = json.loads(Path(args.natural_earth).read_text(encoding="utf-8"))
 
     anillos = {}  # codigo -> lista de anillos proyectados
@@ -109,7 +109,7 @@ def main(argv=None, carpeta=AQUI):
         x, y = proyectar(lon, lat)
         filas.append([codigo, "", f"{x:.1f}", f"{y:.1f}"])
 
-    escribir_filas(carpeta / "mapa_paises.csv", ["codigo", "trazado", "x", "y"], sorted(filas))
+    escribir_filas(rutas.mapa, ["codigo", "trazado", "x", "y"], sorted(filas))
     faltan = sorted(nuestros - {fila[0] for fila in filas})
     print(f"mapa_paises.csv: {len(filas)} filas; países de la tabla sin mapa: {', '.join(faltan) or 'ninguno'}")
 

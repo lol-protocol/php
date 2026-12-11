@@ -1,8 +1,6 @@
 """Constantes de la preparación de datos."""
-from pathlib import Path
 
 
-AQUI = Path(__file__).resolve().parent
 
 
 ANIO_MINIMO_ALFABETIZACION = 2010  # la UNESCO no publica todos los años, y casi nunca en países ricos
