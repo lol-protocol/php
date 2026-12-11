@@ -9,7 +9,7 @@ use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Catalogo;
 
-/** Las huellas de los dibujos (`pruebas/dibujos.json`), para que no cambien sin querer. */
+/** Las huellas de los dibujos (`pruebas/referencias/dibujos.json`), para que no cambien sin querer. */
 
 /**
  * Huella de un dibujo: el md5 de su SVG con los números redondeados a dos decimales, para que una diferencia de

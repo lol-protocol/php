@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Pruebas de portadas-svg, sin dependencias. Uso: php pruebas/ejecutar.php
  *
  * Las pruebas están en pruebas/temas/*.php (cada archivo devuelve un arreglo nombre => función) y las funciones que
- * comparten, en pruebas/ayudas/. Con --actualizar-dibujos se regenera pruebas/dibujos.json.
+ * comparten, en pruebas/ayudas/. Con --actualizar-dibujos se regenera pruebas/referencias/dibujos.json.
  */
 
 require __DIR__ . '/../src/autocarga.php';
@@ -35,8 +35,8 @@ foreach (glob(__DIR__ . '/temas/*.php') ?: [] as $tema) {
 if (in_array('--actualizar-dibujos', $argv, true)) {
     $huellas = huellasDeDibujos();
     ksort($huellas);
-    file_put_contents(__DIR__ . '/dibujos.json', json_encode($huellas, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n");
-    echo count($huellas) . " huellas escritas en pruebas/dibujos.json.\n";
+    file_put_contents(__DIR__ . '/referencias/dibujos.json', json_encode($huellas, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n");
+    echo count($huellas) . " huellas escritas en pruebas/referencias/dibujos.json.\n";
     exit(0);
 }
 

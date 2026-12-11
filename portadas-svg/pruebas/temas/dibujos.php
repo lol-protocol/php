@@ -188,11 +188,11 @@ return [
     },
 
     'Los dibujos no cambian sin querer' => function (): void {
-        $ruta = __DIR__ . '/../dibujos.json';
+        $ruta = __DIR__ . '/../referencias/dibujos.json';
         $ahora = huellasDeDibujos();
         $leidas = is_file($ruta) ? json_decode(leer($ruta), true) : null;
         if (!is_array($leidas)) {
-            throw new RuntimeException('falta pruebas/dibujos.json: se crea con `php pruebas/ejecutar.php --actualizar-dibujos`');
+            throw new RuntimeException('falta pruebas/referencias/dibujos.json: se crea con `php pruebas/ejecutar.php --actualizar-dibujos`');
         }
         /** @var array<string, string> $guardadas */
         $guardadas = $leidas;

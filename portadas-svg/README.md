@@ -113,16 +113,16 @@ Las medidas fuera de esos límites y los textos demasiado largos (título de má
 php pruebas/ejecutar.php          # pruebas unitarias
 python3 -m unittest discover -s herramientas/pruebas   # herramientas de Python (fuente mínima generada)
 python3 herramientas/kerning.py carpeta --comprobar    # datos/tablas/kerning.json.gz al día (ver docs/fuentes.md)
-python3 herramientas/pruebas/visual.py                 # regresión visual (resvg-py y Pillow)
+python3 herramientas/pruebas/referencias/visual.py                 # regresión visual (resvg-py y Pillow)
 php bin/generar.php --comprobar   # ejemplos/salidas/normal/ coincide con lo que genera el código
 phpstan analyse --no-progress     # análisis estático, nivel máximo (phpstan.neon.dist)
 ```
 
 Las pruebas de geometría comprueban, con textos largos y cortos, en las tres plantillas, con las 16 tradiciones y los 27 motivos, que ningún texto se salga de su panel, que no se pise con otro texto ni con los adornos (rombo, reglas, hueco del código de barras), y que el subtítulo deje bajo el título un espacio proporcional a su tamaño. Miden con la misma tabla de anchos y de kerning que las plantillas: la vista previa en un navegador es la prueba final.
 
-Con el repositorio completo, otra prueba comprueba que `datos/catalogos/categorias.json` siga igual que las categorías de `marcalibros-plataforma-pos-brand-identity/catalog/manifest.json` (si allí cambian, hay que actualizar el archivo a mano; el workflow de este proyecto no corre al cambiar esa carpeta, así que se nota la próxima vez que se corren las pruebas). Otra guarda una huella de cada dibujo (`pruebas/dibujos.json`: cada adorno, cada motivo y cada plantilla con cada tradición) y falla si alguno cambia sin que lo hayas querido. Si lo cambiaste a propósito, `php pruebas/ejecutar.php --actualizar-dibujos` regenera el archivo y el diff muestra qué dibujos cambiaron. Las huellas se calculan con los números redondeados a dos decimales (una milésima de más o de menos en una curva, por la aritmética de cada plataforma, no las cambia); aun así, están hechas con PHP 8.3, el de la CI.
+Con el repositorio completo, otra prueba comprueba que `datos/catalogos/categorias.json` siga igual que las categorías de `marcalibros-plataforma-pos-brand-identity/catalog/manifest.json` (si allí cambian, hay que actualizar el archivo a mano; el workflow de este proyecto no corre al cambiar esa carpeta, así que se nota la próxima vez que se corren las pruebas). Otra guarda una huella de cada dibujo (`pruebas/referencias/dibujos.json`: cada adorno, cada motivo y cada plantilla con cada tradición) y falla si alguno cambia sin que lo hayas querido. Si lo cambiaste a propósito, `php pruebas/ejecutar.php --actualizar-dibujos` regenera el archivo y el diff muestra qué dibujos cambiaron. Las huellas se calculan con los números redondeados a dos decimales (una milésima de más o de menos en una curva, por la aritmética de cada plataforma, no las cambia); aun así, están hechas con PHP 8.3, el de la CI.
 
-La regresión visual dibuja con resvg las piezas a trazos de `ejemplos/salidas/a-trazos/` y las compara con los PNG de `pruebas/visual/` (tolerancia: un 0,2 % de píxeles distintos); con `--actualizar` se guardan los nuevos. Si cambias el generador, regenera los ejemplos con `php bin/generar.php ejemplos/entradas/*.json --salida=ejemplos/salidas/normal` y `php bin/generar.php ejemplos/entradas/*.json --trazos --salida=ejemplos/salidas/a-trazos`, y los PNG. El workflow `pruebas-portadas-svg.yml` corre las pruebas, la comprobación de los ejemplos, las pruebas de las herramientas de Python (con el kerning y la regresión visual), PHPStan 2.1 y `composer validate` cuando cambia esta carpeta.
+La regresión visual dibuja con resvg las piezas a trazos de `ejemplos/salidas/a-trazos/` y las compara con los PNG de `pruebas/referencias/visual/` (tolerancia: un 0,2 % de píxeles distintos); con `--actualizar` se guardan los nuevos. Si cambias el generador, regenera los ejemplos con `php bin/generar.php ejemplos/entradas/*.json --salida=ejemplos/salidas/normal` y `php bin/generar.php ejemplos/entradas/*.json --trazos --salida=ejemplos/salidas/a-trazos`, y los PNG. El workflow `pruebas-portadas-svg.yml` corre las pruebas, la comprobación de los ejemplos, las pruebas de las herramientas de Python (con el kerning y la regresión visual), PHPStan 2.1 y `composer validate` cuando cambia esta carpeta.
 
 ## Estructura
 
@@ -139,7 +139,7 @@ datos/tablas/kerning.json.gz    ajuste de los pares de letras latinas, griegas y
 datos/catalogos/frases.json        las frases de la ficha, por idioma
 datos/catalogos/categorias.json    las 27 categorías de Marcalibros
 datos/catalogos/tradiciones.json   las tradiciones culturales
-herramientas/pruebas/     pruebas de las herramientas y regresión visual (pruebas/visual/ guarda los PNG)
+herramientas/pruebas/     pruebas de las herramientas y regresión visual (pruebas/referencias/visual/ guarda los PNG)
 herramientas/            comun.py (lo que comparten los scripts), kerning.py, preparar-fuentes.py (genera fuentes/, datos/tablas/indice-de-fuentes.json y datos/tablas/anchos.json), glifos-extra.py (contornos y palabras compuestas de una fuente tuya) y a-png.sh (SVG a PNG o JPG)
 ejemplos/entradas/*.json          libros de ejemplo
 ejemplos/entradas/lista.csv       lista de ejemplo, con la ficha armada a partir de los datos
@@ -150,7 +150,7 @@ docs/                    la documentación por temas
 pruebas/ejecutar.php     corre las pruebas, sin dependencias
 pruebas/temas/           las pruebas, por temas (libro, lista, fuentes, dibujos, color, texto)
 pruebas/ayudas/          aserciones, libros de ejemplo, geometría y huellas que comparten las pruebas
-pruebas/dibujos.json     huellas de los dibujos, para que no cambien sin querer
+pruebas/referencias/dibujos.json     huellas de los dibujos, para que no cambien sin querer
 ```
 
 ## Limitaciones
