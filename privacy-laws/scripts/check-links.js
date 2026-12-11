@@ -7,11 +7,11 @@
 //   npm run check:links -- --no-sources       only each law's reference page, not the per-value sources
 //
 // The checking, classification and reporting logic is shared with copyright-laws/scripts/check-links.js;
-// see ../../leyes-comunes/check-links-core.js for what it does and why it lives there. This file supplies
+// see ../../leyes-comunes/js/check-links.js for what it does and why it lives there. This file supplies
 // only what is specific to privacy-laws: the URL column, the unit label and the User-Agent.
 import * as dataset from "./lib/dataset.js";
-import { classify, mapLimit, createCheckLinks } from "../../leyes-comunes/check-links-core.js";
-import { runMain } from "../../leyes-comunes/run-main.js";
+import { classify, mapLimit, createCheckLinks } from "../../leyes-comunes/js/check-links.js";
+import { runMain } from "../../leyes-comunes/js/run-main.js";
 
 export { classify, mapLimit };
 

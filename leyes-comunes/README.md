@@ -5,21 +5,21 @@ vive aquí una sola vez. Cada script del proyecto queda como un envoltorio que d
 
 | Núcleo | Lo usan | Qué hace |
 |---|---|---|
-| `check-links-core.js` | `scripts/check-links.js` | Comprueba que los enlaces de referencia siguen respondiendo. |
-| `cache-texts-core.php` y `html_to_text.php` | `scripts/cache-texts.php` | Guarda el texto de la página de cada ley (robots.txt, un pedido por URL, HTML a Markdown). |
-| `record-changes-core.js` | `scripts/record-changes.js` | Anota en `changes.csv` lo que cambió en el CSV maestro, o con `--check` falla si algo cambió sin anotarse. |
-| `replace-url-core.js` | `scripts/replace-url.js` | Cambia una URL de referencia muerta por otra en el CSV maestro y en `source_urls.csv` (donde cada URL vive una vez) de una vez (`npm run replace-url -- <vieja> <nueva>`). |
-| `apply-research-core.js` | `scripts/apply-research.js` | Convierte un CSV de hallazgos (`code,field,value,conf,source`) en filas nuevas y celdas corregidas, cada una con su fuente en `field_sources.csv`; marca `(unconfirmed)` lo de confianza baja y no escribe nada que la validación del proyecto rechace. |
-| `sources-core.js` | `scripts/sources.js` | Edita los dos archivos de fuentes sin calcular ningún hash a mano: `npm run sources -- add <CÓDIGO> <campo> <url>` y `npm run sources -- fix` (recalcula los ids de las URL editadas a mano, ordena y quita las que nadie usa). |
-| `verify-core.js` | `scripts/verify.js` | La parte repetible de contrastar los valores marcados `(unconfirmed)` con el texto de sus fuentes (`npm run verify`): `plan` lista los países con valores sin confirmar (con `--curated`, también los de las filas que nunca se contrastaron) y escribe una tarea por país; `apply` aplica los hallazgos de `out/<código>.csv` una ley a la vez, con `apply-research-core.js`. |
-| `translations-core.js` | `scripts/translations.js` | Cobertura de las traducciones automáticas, lo que falta por idioma, importación de las hechas y `--prune` (quita las traducciones de textos que ya cambiaron). |
-| `dataset-core.js` | `scripts/lib/dataset.js` (los dos re-exportan lo suyo) | Nombres de los archivos de datos, niveles de confianza, `isRealDate`, `isHttpUrl`, `isPrivateHost`, los avisos de fuentes más nuevas o viejas que su fila, `toCsv`/`writeCsv`, `findLaw` y `withSideData`. Solo usa módulos de Node, sin paquetes. Además trae `createDataset({ masterCsv, dataDir, columns, metaFields, translatedFields, parseMaster, validateRecords, validateSources })`, que arma lo que es igual pero necesita algo de cada módulo (`loadMaster`, `loadSide`, `loadAndValidate`, `diffRecords`, `validateTranslations`, `validateChanges`, `translationDictionaries`, `translatableValues`, `applyWrites`); cada `dataset.js` lo llama una vez y re-exporta el resultado. Lo que sí cambia entre módulos (columnas, regiones, reglas de cada fila y de las fuentes, `parseMaster`, que usa `csv-parse`) se queda en cada `dataset.js`. |
-| `validate-csv-core.js` | `scripts/validate-csv.js` | Corre la validación del proyecto, imprime los problemas y escribe el resumen de GitHub Actions. |
-| `importador-core.php` | `import_database.php` | Importa el CSV a MySQL / MariaDB: conexión por `DB_*`, esquema, transacción (`--import` reemplaza y se puede repetir), fechas estrictas y los comandos. `--create-schema` y `--all` piden `--yes`, porque borran la base. |
-| `database-check-core.php` | `tests/database_check.php` | Compara la base con el CSV maestro, columna por columna. Lo corre el job `database` de `laws-modules.yml`. |
-| `importer-tests-core.js` | `tests/importer.test.js` | Pruebas del importador que no necesitan servidor: columnas, anchos de `VARCHAR`, `--yes` y fechas. |
+| `js/check-links.js` | `scripts/check-links.js` | Comprueba que los enlaces de referencia siguen respondiendo. |
+| `php/cache-texts.php` y `php/html-to-text.php` | `scripts/cache-texts.php` | Guarda el texto de la página de cada ley (robots.txt, un pedido por URL, HTML a Markdown). |
+| `js/record-changes.js` | `scripts/record-changes.js` | Anota en `changes.csv` lo que cambió en el CSV maestro, o con `--check` falla si algo cambió sin anotarse. |
+| `js/replace-url.js` | `scripts/replace-url.js` | Cambia una URL de referencia muerta por otra en el CSV maestro y en `source_urls.csv` (donde cada URL vive una vez) de una vez (`npm run replace-url -- <vieja> <nueva>`). |
+| `js/apply-research.js` | `scripts/apply-research.js` | Convierte un CSV de hallazgos (`code,field,value,conf,source`) en filas nuevas y celdas corregidas, cada una con su fuente en `field_sources.csv`; marca `(unconfirmed)` lo de confianza baja y no escribe nada que la validación del proyecto rechace. |
+| `js/sources.js` | `scripts/sources.js` | Edita los dos archivos de fuentes sin calcular ningún hash a mano: `npm run sources -- add <CÓDIGO> <campo> <url>` y `npm run sources -- fix` (recalcula los ids de las URL editadas a mano, ordena y quita las que nadie usa). |
+| `js/verify.js` | `scripts/verify.js` | La parte repetible de contrastar los valores marcados `(unconfirmed)` con el texto de sus fuentes (`npm run verify`): `plan` lista los países con valores sin confirmar (con `--curated`, también los de las filas que nunca se contrastaron) y escribe una tarea por país; `apply` aplica los hallazgos de `out/<código>.csv` una ley a la vez, con `apply-research-core.js`. |
+| `js/translations.js` | `scripts/translations.js` | Cobertura de las traducciones automáticas, lo que falta por idioma, importación de las hechas y `--prune` (quita las traducciones de textos que ya cambiaron). |
+| `js/dataset.js` | `scripts/lib/dataset.js` (los dos re-exportan lo suyo) | Nombres de los archivos de datos, niveles de confianza, `isRealDate`, `isHttpUrl`, `isPrivateHost`, los avisos de fuentes más nuevas o viejas que su fila, `toCsv`/`writeCsv`, `findLaw` y `withSideData`. Solo usa módulos de Node, sin paquetes. Además trae `createDataset({ masterCsv, dataDir, columns, metaFields, translatedFields, parseMaster, validateRecords, validateSources })`, que arma lo que es igual pero necesita algo de cada módulo (`loadMaster`, `loadSide`, `loadAndValidate`, `diffRecords`, `validateTranslations`, `validateChanges`, `translationDictionaries`, `translatableValues`, `applyWrites`); cada `dataset.js` lo llama una vez y re-exporta el resultado. Lo que sí cambia entre módulos (columnas, regiones, reglas de cada fila y de las fuentes, `parseMaster`, que usa `csv-parse`) se queda en cada `dataset.js`. |
+| `js/validate-csv.js` | `scripts/validate-csv.js` | Corre la validación del proyecto, imprime los problemas y escribe el resumen de GitHub Actions. |
+| `php/importer.php` | `import_database.php` | Importa el CSV a MySQL / MariaDB: conexión por `DB_*`, esquema, transacción (`--import` reemplaza y se puede repetir), fechas estrictas y los comandos. `--create-schema` y `--all` piden `--yes`, porque borran la base. |
+| `php/database-check.php` | `tests/database_check.php` | Compara la base con el CSV maestro, columna por columna. Lo corre el job `database` de `laws-modules.yml`. |
+| `js/importer-tests.js` | `tests/importer.test.js` | Pruebas del importador que no necesitan servidor: columnas, anchos de `VARCHAR`, `--yes` y fechas. |
 | `comprobar-copias.js` | el job `copias` de `laws-modules.yml` | Comprueba que las copias que se mantienen idénticas a propósito (ver abajo) lo siguen siendo. Sus pruebas son `comprobar-copias.test.js` (`node --test 'leyes-comunes/*.test.js'`). |
-| `run-main.js` | el final de cada `scripts/*.js` | `runMain(import.meta.url, main)`: corre `main` solo si el archivo es el que arrancó Node, y convierte un error en «Error: …» con código 2. |
+| `js/run-main.js` | el final de cada `scripts/*.js` | `runMain(import.meta.url, main)`: corre `main` solo si el archivo es el que arrancó Node, y convierte un error en «Error: …» con código 2. |
 
 ## Qué vive aquí y qué no
 
@@ -34,7 +34,7 @@ Vive acá todo lo que no depende de qué módulo lo llama. Lo que sí depende de
   `validateCsv({ loadAndValidate, title })`.
 - `cache-texts.php`: seis constantes que define el envoltorio antes de hacer `require` del núcleo (`BUNDLE_KEY`,
   `URL_FIELD`, `USER_AGENT`, `UNIT`, `DATA_DIR` y `SCRIPT_FILE`; las explica el encabezado de
-  `cache-texts-core.php`). La ayuda que imprime el script sale del comentario del envoltorio, así que cada proyecto
+  `php/cache-texts.php`). La ayuda que imprime el script sale del comentario del envoltorio, así que cada proyecto
   conserva la suya.
   Con `--field-sources` el núcleo baja además las URL que `field_sources.csv` cita (por `source_id`, resueltas con `source_urls.csv`) para cada campo (plazo, sanciones…)
   cuando no son la URL de referencia de la ley: una descarga por URL distinta, guardada como `<ley>--<8 hex del sha1>.md`.
@@ -76,7 +76,7 @@ No se pueden compartir, pero sí vigilar: `comprobar-copias.js` falla en CI si u
 
 ## Sitios que rechazan a los runners
 
-`hosts-que-rechazan-runners.txt` lista los hosts que están vivos pero rechazan la conexión
+`data/hosts-that-refuse-runners.txt` lista los hosts que están vivos pero rechazan la conexión
 (`ECONNREFUSED`) de los servidores de GitHub Actions. En ellos, ese error es un aviso y no un enlace
 roto: sin la lista, cada corrida los marcaba en rojo y la issue automática de los enlaces rotos no se
 cerraba nunca. Entran solo después de verlos rechazar al runner más de una vez, y con el motivo al
@@ -93,13 +93,19 @@ no cambia.
 
 ## Las fuentes: `source_urls.csv` y `field_sources.csv`
 
-Cada URL de referencia vive una sola vez en `source_urls.csv` (`source_id,url`), y `field_sources.csv` (`country_code,law_name,field,source_id,confidence,checked`) apunta a ella. El `source_id` son los primeros 10 dígitos hexadecimales del SHA-1 de la URL: dos personas que añaden fuentes a la vez no eligen nunca el mismo id para URL distintas (no hay contador que choque al fusionar), y un enlace muerto se arregla en una fila. En memoria una fuente sigue teniendo `url`: `loadSources()` y `writeSources()` de `dataset-core.js` traducen entre los dos archivos, y la validación falla si un id no es el de su URL, si una URL está dos veces o si nadie la usa. Los módulos PHP (`cache-texts-core.php`, `importador-core.php`, `database-check-core.php`) resuelven el id con `source_urls.csv`.
+Cada URL de referencia vive una sola vez en `source_urls.csv` (`source_id,url`), y `field_sources.csv` (`country_code,law_name,field,source_id,confidence,checked`) apunta a ella. El `source_id` son los primeros 10 dígitos hexadecimales del SHA-1 de la URL: dos personas que añaden fuentes a la vez no eligen nunca el mismo id para URL distintas (no hay contador que choque al fusionar), y un enlace muerto se arregla en una fila. En memoria una fuente sigue teniendo `url`: `loadSources()` y `writeSources()` de `js/dataset.js` traducen entre los dos archivos, y la validación falla si un id no es el de su URL, si una URL está dos veces o si nadie la usa. Los módulos PHP (`php/cache-texts.php`, `php/importer.php`, `php/database-check.php`) resuelven el id con `source_urls.csv`.
 
 ## Tamaño y estructura del código
 
-Los archivos de código se mantienen en unas 100 líneas o menos. Cada `*-core.js` / `*-core.php` de esta carpeta es
-un punto de entrada chico que reúne lo que vive en su carpeta (`dataset/`, `verify/`, `check-links/`,
-`apply-research/`, `record-changes/`, `importer-tests/`, `cache-texts/`, `html-to-text/`, `database-check/` e
-`importador/`, esta última con traits de PHP). Quien lo usa sigue importando el mismo archivo de siempre. Las pruebas
-se parten por tema, con lo que comparten en `tests/helpers/`; los archivos que deben ser idénticos en los dos módulos
-están en la lista de `comprobar-copias.js`.
+Los archivos de código se mantienen en unas 100 líneas o menos. La carpeta se reparte así:
+
+- `js/`: los núcleos de JavaScript. Cada `js/<nombre>.js` es un punto de entrada chico que reúne lo que vive en
+  `js/<nombre>/` (`dataset/`, `verify/`, `check-links/`, `apply-research/`, `record-changes/`, `importer-tests/`).
+- `php/`: los núcleos de PHP (`cache-texts/`, `html-to-text/`, `database-check/` e `importer/`, esta última con
+  traits). Mismo patrón: `php/<nombre>.php` reúne lo de `php/<nombre>/`.
+- `data/`: datos estáticos (`hosts-that-refuse-runners.txt`).
+- `tests/`: las pruebas compartidas y sus ayudas (`tests/helpers/`).
+- En la raíz quedan `comprobar-copias.js` (y su prueba) y `robots-parse.test.js`, para que el glob
+  `leyes-comunes/*.test.js` de la CI los encuentre.
+
+Los archivos que deben ser idénticos en los dos módulos están en la lista de `comprobar-copias.js`.

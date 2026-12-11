@@ -8,10 +8,10 @@
 // Afterwards: npm run build && npm run changes
 import { parse } from "csv-parse/sync";
 import * as dataset from "./lib/dataset.js";
-import { createApplyResearch } from "../../leyes-comunes/apply-research-core.js";
-import { runMain } from "../../leyes-comunes/run-main.js";
+import { createApplyResearch } from "../../leyes-comunes/js/apply-research.js";
+import { runMain } from "../../leyes-comunes/js/run-main.js";
 
-// The engine is shared with the other laws module; see ../../leyes-comunes/apply-research-core.js.
+// The engine is shared with the other laws module; see ../../leyes-comunes/js/apply-research.js.
 export const { applyResearch, main } = createApplyResearch({ dataset, parse });
 
 runMain(import.meta.url, main);

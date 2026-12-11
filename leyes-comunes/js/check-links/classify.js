@@ -1,8 +1,8 @@
 // Deciding what an HTTP result or a network error means: ok, a warning, or a broken link.
 import { readFileSync } from "node:fs";
 
-// Hosts that are alive but refuse GitHub's runners (see hosts-que-rechazan-runners.txt).
-const REFUSING_HOSTS = readFileSync(new URL("../hosts-que-rechazan-runners.txt", import.meta.url), "utf-8")
+// Hosts that are alive but refuse GitHub's runners (see data/hosts-that-refuse-runners.txt).
+const REFUSING_HOSTS = readFileSync(new URL("../../data/hosts-that-refuse-runners.txt", import.meta.url), "utf-8")
   .split("\n")
   .map((line) => line.replace(/#.*/, "").trim().toLowerCase())
   .filter(Boolean);

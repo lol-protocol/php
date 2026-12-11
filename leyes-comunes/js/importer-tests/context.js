@@ -10,8 +10,8 @@ export const hayPhp = spawnSync("php", ["-v"]).status === 0;
 export function readContext({ root, columns }) {
   const wrapper = readFileSync(join(root, "import_database.php"), "utf-8");
   const comunes = join(root, "..", "leyes-comunes");
-  // El importador es una clase repartida en rasgos (importador/*.php): las pruebas leen el conjunto.
-  const core = [join(comunes, "importador-core.php"), ...readdirSync(join(comunes, "importador")).sort().map((f) => join(comunes, "importador", f))]
+  // El importador es una clase repartida en rasgos (php/importer/*.php): las pruebas leen el conjunto.
+  const core = [join(comunes, "php", "importer.php"), ...readdirSync(join(comunes, "php", "importer")).sort().map((f) => join(comunes, "php", "importer", f))]
     .map((f) => readFileSync(f, "utf-8"))
     .join("\n");
   const schema = readFileSync(join(root, "database_schema.sql"), "utf-8");

@@ -7,10 +7,10 @@
 //
 // Afterwards: npm run build && npm run changes
 import * as dataset from "./lib/dataset.js";
-import { createReplaceUrl } from "../../leyes-comunes/replace-url-core.js";
-import { runMain } from "../../leyes-comunes/run-main.js";
+import { createReplaceUrl } from "../../leyes-comunes/js/replace-url.js";
+import { runMain } from "../../leyes-comunes/js/run-main.js";
 
-// The replacement is shared with the other laws module; see ../../leyes-comunes/replace-url-core.js.
+// The replacement is shared with the other laws module; see ../../leyes-comunes/js/replace-url.js.
 export const { replaceUrl, main } = createReplaceUrl({ dataset, urlField: "website_url" });
 
 runMain(import.meta.url, main);

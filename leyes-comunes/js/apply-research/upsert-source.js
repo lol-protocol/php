@@ -1,5 +1,5 @@
 // Records where a value came from in the sources table (a new entry, or replacing the one of that field).
-import { isHttpUrl } from "../dataset-core.js";
+import { isHttpUrl } from "../dataset.js";
 
 export function makeUpsertSource({ records, side, today }) {
   return (law, field, fact) => {

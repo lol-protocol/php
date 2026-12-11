@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { splitByLaw } from "../verify-core.js";
+import { splitByLaw } from "../js/verify.js";
 
 /** ctx: what is each module's own (sandbox, csv). */
 export function defineVerify2({ sandbox, csv }) {

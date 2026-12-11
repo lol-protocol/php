@@ -1,5 +1,5 @@
 // createVerify({ dataset, parse }): plan(), apply() and main() bound to one project.
-import { createApplyResearch } from "../apply-research-core.js";
+import { createApplyResearch } from "../apply-research.js";
 import { makeApply } from "./apply.js";
 import { makeMain } from "./cli.js";
 import { planVerification } from "./plan.js";

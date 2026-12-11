@@ -25,7 +25,7 @@ foreach (['BUNDLE_KEY', 'URL_FIELD', 'USER_AGENT', 'UNIT', 'DATA_DIR', 'SCRIPT_F
     }
 }
 
-require __DIR__ . '/html_to_text.php';
+require __DIR__ . '/html-to-text.php';
 
 foreach (['curl', 'dom', 'mbstring', 'intl'] as $extension) {
     if (!extension_loaded($extension)) {

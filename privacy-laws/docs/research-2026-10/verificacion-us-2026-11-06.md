@@ -56,5 +56,5 @@ a esas páginas.
 ## Qué sirve para la próxima pasada
 
 - Sitios oficiales que rechazan al runner (`ftc.gov`, `oag.ca.gov`, `dojmt.gov`, `tnsosfiles.com`, `ilga.gov`): si se
-  repite en otras corridas, candidatos a `leyes-comunes/hosts-que-rechazan-runners.txt`.
+  repite en otras corridas, candidatos a `leyes-comunes/data/hosts-that-refuse-runners.txt`.
 - PDF y páginas con JavaScript: lo cubriría una mejora de `cache-texts.php` (conversión de PDF, o un navegador).

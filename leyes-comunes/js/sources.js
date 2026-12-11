@@ -6,7 +6,7 @@
 //       sets the source of one value (replaces the one it had; --law is needed when the country has several laws)
 //   fix  rewrites both files in their canonical form: ids recomputed from the URLs (so a URL edited by hand in
 //        source_urls.csv keeps its sources), URLs sorted, URLs nobody uses dropped
-import { isHttpUrl, isPrivateHost } from "./dataset-core.js";
+import { isHttpUrl, isPrivateHost } from "./dataset.js";
 
 /** The `add` command: returns the stored source. Throws on anything the validation would reject. */
 export function addSource({ dataset, code, field, url, confidence = "medium", law = "", checked, write = true }) {

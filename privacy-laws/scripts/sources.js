@@ -7,10 +7,10 @@
 //
 // Afterwards: npm run build && npm run changes
 import * as dataset from "./lib/dataset.js";
-import { createSources } from "../../leyes-comunes/sources-core.js";
-import { runMain } from "../../leyes-comunes/run-main.js";
+import { createSources } from "../../leyes-comunes/js/sources.js";
+import { runMain } from "../../leyes-comunes/js/run-main.js";
 
-// The engine is shared with the other laws module; see ../../leyes-comunes/sources-core.js.
+// The engine is shared with the other laws module; see ../../leyes-comunes/js/sources.js.
 export const { addSource, fixSources, main } = createSources({ dataset });
 
 runMain(import.meta.url, main);

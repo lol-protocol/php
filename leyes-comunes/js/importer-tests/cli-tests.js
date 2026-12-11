@@ -23,7 +23,7 @@ export function defineCliTests({ root }) {
     const probar = (valor) =>
       spawnSync(
         "php",
-        ["-r", `require 'leyes-comunes/importador-core.php'; try { var_export(ImportadorLeyes::parseFecha(${JSON.stringify(valor)})); } catch (InvalidArgumentException $e) { echo 'ERROR'; }`],
+        ["-r", `require 'leyes-comunes/php/importer.php'; try { var_export(ImportadorLeyes::parseFecha(${JSON.stringify(valor)})); } catch (InvalidArgumentException $e) { echo 'ERROR'; }`],
         { cwd: join(root, ".."), encoding: "utf-8" }
       ).stdout;
     assert.equal(probar("2018-05-25"), "'2018-05-25'");
@@ -38,7 +38,7 @@ export function defineCliTests({ root }) {
   test("parseFecha: el mensaje de error nombra la fecha mala, sin avisos de PHP", { skip: !hayPhp }, () => {
     const r = spawnSync(
       "php",
-      ["-d", "display_errors=1", "-r", "require 'leyes-comunes/importador-core.php'; try { ImportadorLeyes::parseFecha('2018-02-30'); } catch (InvalidArgumentException $e) { echo $e->getMessage(); }"],
+      ["-d", "display_errors=1", "-r", "require 'leyes-comunes/php/importer.php'; try { ImportadorLeyes::parseFecha('2018-02-30'); } catch (InvalidArgumentException $e) { echo $e->getMessage(); }"],
       { cwd: join(root, ".."), encoding: "utf-8" }
     );
     assert.equal(r.stdout, "fecha no válida «2018-02-30» (se espera AAAA-MM-DD)");

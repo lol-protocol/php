@@ -3,7 +3,7 @@
 // sources (source_urls.csv, where each URL is stored once). A dead link used to mean editing the same URL by hand in several rows of two files.
 // What differs between the two projects, their own ./lib/dataset.js and the name of the URL column, is passed in.
 
-import { isHttpUrl, isPrivateHost } from "./dataset-core.js";
+import { isHttpUrl, isPrivateHost } from "./dataset.js";
 
 /** Replaces `from` by `to` in the URL column of the master and in the url column of the field sources. */
 export function replaceUrl({ dataset, urlField, from, to, write = true }) {

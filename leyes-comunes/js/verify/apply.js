@@ -1,7 +1,7 @@
 // Applies every out/*.csv of a plan folder, one law at a time.
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { readResearch } from "../apply-research-core.js";
+import { readResearch } from "../apply-research.js";
 import { splitByLaw } from "./split.js";
 
 export function makeApply({ applier, parse }) {

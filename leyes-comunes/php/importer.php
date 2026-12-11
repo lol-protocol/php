@@ -26,14 +26,14 @@
  *   campoNoVacio               columna que se avisa si queda vacía en la validación
  *   validacionExtra            función opcional (PDO, callable $log): lo que valida solo ese módulo
  */
-require_once __DIR__ . '/importador/Mensajes.php';
-require_once __DIR__ . '/importador/Fechas.php';
-require_once __DIR__ . '/importador/Comandos.php';
-require_once __DIR__ . '/importador/Conexion.php';
-require_once __DIR__ . '/importador/Laterales.php';
-require_once __DIR__ . '/importador/FilasDeLeyes.php';
-require_once __DIR__ . '/importador/Importacion.php';
-require_once __DIR__ . '/importador/Validacion.php';
+require_once __DIR__ . '/importer/Mensajes.php';
+require_once __DIR__ . '/importer/Fechas.php';
+require_once __DIR__ . '/importer/Comandos.php';
+require_once __DIR__ . '/importer/Conexion.php';
+require_once __DIR__ . '/importer/Laterales.php';
+require_once __DIR__ . '/importer/FilasDeLeyes.php';
+require_once __DIR__ . '/importer/Importacion.php';
+require_once __DIR__ . '/importer/Validacion.php';
 
 class ImportadorLeyes
 {

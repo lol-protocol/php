@@ -10,10 +10,10 @@
  *   php import_database.php --all --yes             # All of the above
  *
  * Connection: DB_HOST (localhost), DB_PORT (3306), DB_USER (root), DB_PASSWORD (empty).
- * The importer itself is shared with copyright-laws/: leyes-comunes/importador-core.php.
+ * The importer itself is shared with copyright-laws/: leyes-comunes/php/importer.php.
  */
 
-require __DIR__ . '/../leyes-comunes/importador-core.php';
+require __DIR__ . '/../leyes-comunes/php/importer.php';
 
 ImportadorLeyes::ejecutar([
     'titulo' => 'Privacy Laws',

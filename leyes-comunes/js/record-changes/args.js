@@ -1,5 +1,5 @@
 // The options of record-changes.
-import { todayIso } from "../dataset-core.js";
+import { todayIso } from "../dataset.js";
 
 export function parseArgs(argv) {
   const options = { since: "HEAD", date: todayIso(), check: false };

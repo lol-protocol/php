@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { startPhpServer } from "../tests/helpers/php-server.js";
+import { startPhpServer } from "./helpers/php-server.js";
 
 /** ctx: what is each module's own (get, root, skip, live, P). */
 export function defineApiHttp({ get, root, skip, live, P }) {
