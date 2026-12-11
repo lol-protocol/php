@@ -63,19 +63,20 @@ Emigrantes: los de ANIO_EMIGRANTES (ONU, vía Gapminder), en porcentaje de la po
 Solo biblioteca estándar.
 """
 import argparse
-from comun import (ANIO_EMIGRANTES, ANIO_IDH, ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO, ANIO_PIB_PPA,
+from listado.comun import (ANIO_EMIGRANTES, ANIO_IDH, ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO, ANIO_PIB_PPA,
                    lista, serie_por_clave,
                    ANIO_POBLACION, escribir_dicts, escribir_filas, filas_csv, leer_csv)
-from preparar_constantes import ALIAS, ANIO_CONTACTO, ANIO_MAXIMO_GAPMINDER, ANIO_MINIMO_ALFABETIZACION, ANIO_MINIMO_GOBERNANZA, ANIO_MINIMO_INTERNET, AQUI, DENEVAN, LIBERTAD, REGION_HYDE, REGION_OWID, SIN_GENTE_ANTES
-from preparar_fuentes import (codigo_bm, en_anio, formato_millones, leer_bm, leer_bm_api, leer_gapminder, leer_owid,
+from listado.preparar_constantes import ALIAS, ANIO_CONTACTO, ANIO_MAXIMO_GAPMINDER, ANIO_MINIMO_ALFABETIZACION, ANIO_MINIMO_GOBERNANZA, ANIO_MINIMO_INTERNET, DENEVAN, LIBERTAD, REGION_HYDE, REGION_OWID, SIN_GENTE_ANTES
+from listado.rutas import RUTAS
+from listado.preparar_fuentes import (codigo_bm, en_anio, formato_millones, leer_bm, leer_bm_api, leer_gapminder, leer_owid,
                               natalidad_pais, pib_nominal, poner_dato, ultimo_dato)
-from preparar_serie import ajustar_america, empalmar, empieza_poblado, extender, region_hyde, retroproyectar
-from preparar_constantes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from preparar_serie import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from preparar_fuentes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
+from listado.preparar_serie import ajustar_america, empalmar, empieza_poblado, extender, region_hyde, retroproyectar
+from listado.preparar_constantes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
+from listado.preparar_serie import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
+from listado.preparar_fuentes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
 
 
-def main(argv=None, carpeta=AQUI):
+def main(argv=None, rutas=RUTAS):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     for nombre in ("co2", "maddison", "hyde", "clio", "natalidad-gapminder", "fecundidad-gapminder", "idh",
                    "alfabetizacion", "internet", "emigrantes", "poblacion-gapminder", "poblacion-owid", "libertad", "democracia", "corrupcion",
@@ -83,8 +84,8 @@ def main(argv=None, carpeta=AQUI):
         ap.add_argument(f"--{nombre}", required=True)
     args = ap.parse_args(argv)
 
-    columnas, paises = leer_csv(carpeta / "paises.csv")
-    owid = {f["codigo"]: f["codigo_owid"] for f in filas_csv(carpeta / "codigos_iso.csv")}
+    columnas, paises = leer_csv(rutas.paises)
+    owid = {f["codigo"]: f["codigo_owid"] for f in filas_csv(rutas.codigos_iso)}
 
     # co2-data: población hasta 2024.
     poblacion, regiones = {}, {}
@@ -231,15 +232,15 @@ def main(argv=None, carpeta=AQUI):
 
     factores_america = ajustar_america(series)
     filas_larga = [(codigo, a, round(p)) for codigo, serie in series.items() for a, p in serie]
-    escribir_filas(carpeta / "poblacion_larga.csv", ["codigo", "anio", "poblacion"], filas_larga)
+    escribir_filas(rutas.poblacion_larga, ["codigo", "anio", "poblacion"], filas_larga)
     # Para que historia_poblacion pueda calcular el escenario sin el ajuste (banda de incertidumbre).
-    escribir_filas(carpeta / "ajuste_america.csv", ["codigo", "hasta", "factor"],
+    escribir_filas(rutas.ajuste_america, ["codigo", "hasta", "factor"],
                    sorted([c, ANIO_CONTACTO, f"{factores_america[region]:.6f}"]
                           for region, (_, codigos) in DENEVAN.items() if region in factores_america
                           for c in codigos if c in series))
-    escribir_filas(carpeta / "natalidad.csv", ["codigo", "anio", "tasa_por_mil"], filas_natalidad)
-    escribir_dicts(carpeta / "paises.csv", columnas, paises)
-    escribir_filas(carpeta / "datos_detalle.csv", ["codigo", "columna", "anio", "fuente"], detalle)
+    escribir_filas(rutas.natalidad, ["codigo", "anio", "tasa_por_mil"], filas_natalidad)
+    escribir_dicts(rutas.paises, columnas, paises)
+    escribir_filas(rutas.datos_detalle, ["codigo", "columna", "anio", "fuente"], detalle)
 
     print(f"poblacion_larga.csv: {len(filas_larga)} filas; sin serie: {lista(sin_serie)}; "
           f"con puntos de Clio-Infra: {len(con_clio)}; Clio-Infra descartada en el empalme: "

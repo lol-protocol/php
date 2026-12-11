@@ -16,70 +16,37 @@ de internet (TOPE_IO_INTERNET).
 import json
 import sys
 from collections import Counter
-from pathlib import Path
-from comun import filas_csv
-import exportes
-from sugerencias import desvios_por_pais, sugerencias_md
-from tabla_datos import COLUMNAS_FINAL, COLUMNAS_NIVELES, COLUMNAS_PAISES, COLUMNAS_POS, ESCALA, ESCALAS_PAISES, ESCALAS_POS, LIBERTADES, NUMERICAS_PAISES, RANGOS, TIPOS, UMBRAL_GENEALOGIA, UMBRAL_POS, anios_tipicos, errores_de, leer, nivel_por_palabras, prefijo_ip, tope_il
-from tabla_formato import celda, clave_nombre, comprobar_o_escribir, numero, si_no, tabla_md, texto_csv
-from tabla_informes import ESCENARIOS_GEN, ESCENARIOS_POS, README, escenarios_md, readme_con_resumen, resumen_md
-from tabla_datos import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from tabla_formato import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from tabla_informes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
+from listado.comun import filas_csv
+from listado import exportes
+from listado.rutas import RUTAS
+from listado.sugerencias import desvios_por_pais, sugerencias_md
+from listado.tabla_datos import COLUMNAS_FINAL, COLUMNAS_NIVELES, COLUMNAS_PAISES, COLUMNAS_POS, ESCALA, ESCALAS_PAISES, ESCALAS_POS, LIBERTADES, NUMERICAS_PAISES, RANGOS, TIPOS, UMBRAL_GENEALOGIA, UMBRAL_POS, anios_tipicos, errores_de, leer, nivel_por_palabras, prefijo_ip, tope_il
+from listado.tabla_formato import celda, clave_nombre, comprobar_o_escribir, numero, si_no, tabla_md, texto_csv
+from listado.tabla_informes import ESCENARIOS_GEN, ESCENARIOS_POS, escenarios_md, readme_con_resumen, resumen_md
+from listado.tabla_datos import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
+from listado.tabla_formato import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
+from listado.tabla_informes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
 
 
-AQUI = Path(__file__).resolve().parent
-
-
-PAISES = AQUI / "paises.csv"
-
-
-POS = AQUI / "paises_pos.csv"
-
-
-NIVELES = AQUI / "niveles_lenguas.csv"
-
-
-SALIDA_GENEALOGIA = AQUI / "tabla_genealogia.md"
-
-
-SALIDA_POS = AQUI / "tabla_pos.md"
-
-
-SALIDA_FINAL = AQUI / "priorizacion.csv"
-
-
-SALIDA_VISTA = AQUI / "vista.html"
-
-
-SALIDA_ESCENARIOS = AQUI / "escenarios.md"
-
-
-SALIDA_SUGERENCIAS = AQUI / "sugerencias_indices.md"
-
-
-SALIDA_JSON = AQUI / "exportes" / "paises.json"
-
-
-SALIDA_SQL = AQUI / "exportes" / "paises.sql"
-
-
-PLANTILLA_VISTA = AQUI / "vista_plantilla.html"
-
+PAISES = RUTAS.paises
+POS = RUTAS.paises_pos
+NIVELES = RUTAS.niveles_lenguas
+SALIDA_GENEALOGIA = RUTAS.tabla_genealogia
+SALIDA_POS = RUTAS.tabla_pos
+SALIDA_FINAL = RUTAS.priorizacion
+SALIDA_VISTA = RUTAS.vista
+SALIDA_ESCENARIOS = RUTAS.escenarios
+SALIDA_SUGERENCIAS = RUTAS.sugerencias
+SALIDA_JSON = RUTAS.exporte_json
+SALIDA_SQL = RUTAS.exporte_sql
+PLANTILLA_VISTA = RUTAS.plantilla_vista
+MAPA = RUTAS.mapa
+BANDA = RUTAS.banda_nacidos
+README = RUTAS.readme
 
 # Donde vista_html() pone los datos, y donde empieza el cuerpo de la página en la plantilla.
 MARCAS_PLANTILLA = ("/*DATOS*/null", "/*MAPA*/null", "/*ANIOS*/null", "/*ESCENARIOS*/null")
-
-
 MARCA_PAGINA = '\n<div class="pagina">'
-
-
-MAPA = AQUI / "mapa_paises.csv"
-
-
-
-
-BANDA = AQUI / "poblacion_historica_detalle.csv"
 
 
 TOPE_IO_INTERNET = (60, 3)  # con menos del 60 % de usuarios de internet, IO como máximo 3
@@ -300,7 +267,7 @@ def main(comprobar=False):
                (SALIDA_ESCENARIOS, escenarios_md(registros)),
                (SALIDA_SUGERENCIAS, sugerencias_md(registros)),
                (SALIDA_JSON, exportes.json_texto(exportadas)), (SALIDA_SQL, exportes.sql_texto(exportadas)),
-               (README, readme_con_resumen(resumen_md(registros, niveles)))]
+               (README, readme_con_resumen(resumen_md(registros, niveles), README))]
     desactualizadas = comprobar_o_escribir(salidas, comprobar)
     if comprobar and desactualizadas:
         sys.exit(f"No están al día: {', '.join(desactualizadas)}. "

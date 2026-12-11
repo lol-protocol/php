@@ -723,7 +723,7 @@ src/
   Migrador.php          aplica database/migraciones/ y recuerda cuales corrieron
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
                         (bin/respaldar.php), testeado con pg_dump de verdad
-  Estado/               EstadoDelSistema: las cuatro comprobaciones de bin/estado.php
+  Estado/               EstadoDelSistema: las cinco comprobaciones de bin/estado.php
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
                         el servidor web lo protege (bin/comprobar_acceso.php),
                         testeado con un php -S que hace de panel

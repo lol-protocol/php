@@ -19,12 +19,12 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from comun import filas_csv
+from listado.comun import filas_csv
 from generar_tabla import ESCENARIOS_GEN, ESCENARIOS_POS
-from sugerencias import desvios_por_pais
+from listado.rutas import RUTAS
+from listado.sugerencias import desvios_por_pais
 
-AQUI = Path(__file__).resolve().parent
-VISTA = AQUI / "vista.html"
+VISTA = RUTAS.vista
 CANDIDATOS = ("/opt/pw-browsers/chromium", "google-chrome", "chromium", "chromium-browser")
 TAMANIOS = {"escritorio": (1280, 900), "móvil": (390, 844)}
 
@@ -45,9 +45,9 @@ def plano(texto):
 
 def esperados():
     """Lo que la página debería mostrar, calculado desde los CSV."""
-    paises = {f["codigo"]: f for f in filas_csv(AQUI / "paises.csv")}
-    pos = {f["codigo"]: f for f in filas_csv(AQUI / "paises_pos.csv")}
-    niveles = {f["lengua"]: f for f in filas_csv(AQUI / "niveles_lenguas.csv")}
+    paises = {f["codigo"]: f for f in filas_csv(RUTAS.paises)}
+    pos = {f["codigo"]: f for f in filas_csv(RUTAS.paises_pos)}
+    niveles = {f["lengua"]: f for f in filas_csv(RUTAS.niveles_lenguas)}
     registros = []
     for c, f in paises.items():
         p = pos[c]
@@ -69,7 +69,7 @@ def esperados():
         "excluidos_pos": [sum(1 for d in registros if x(d)) for _, _, x in ESCENARIOS_POS],
         "desvios_gen": sum(1 for m in marcas.values() if "ig" in m or "io" in m),
         "desvios_pos": sum(1 for m in marcas.values() if "il" in m),
-        "en_mapa": sum(1 for f in filas_csv(AQUI / "mapa_paises.csv") if f["codigo"]),
+        "en_mapa": sum(1 for f in filas_csv(RUTAS.mapa) if f["codigo"]),
     }
 
 

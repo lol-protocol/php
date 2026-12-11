@@ -1,11 +1,11 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .nvmrc	Pins Node 22, the version CI uses.	1	1	Otro			no	no		n/a	📄
-CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	146	121	Markdown			no	no		n/a	📄
-README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	413	343	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
+CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	151	126	Markdown			no	no		n/a	📄
+README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	423	351	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
 api_reference.json	Specification of a REST API over the schema (/formats, /formats/search, /countries/{code}/formats…). No server is included.	407	407	JSON			no	no		n/a	📄
 app/demo.css	Styles of the demo: light and dark colors, responsive grids (down to 320 px), right-to-left, print and reduced motion.	627	531	CSS		80	sí	no		sí	💬🧪📏
 app/demo.js	The demo page: its tabs, lists, filters, comparison, converter, language switch, copy-link button and address state.	791	647	JavaScript	Node 22	70	sí	no	🔍	sí	💬🧪📏🔣
-app/document-formats.js	The library: CSV loader and parser, FormatConverter, FormatSearcher, FormatValidator, FormatStatistics, DocumentGenerator, FormatBatchProcessor, LocalizationManager, BookMarginManager, ScreenDeviceManager and SpecificationManager.	1498	1088	JavaScript	Node 22	80	sí	no		sí	💬🧪📏
+app/document-formats.js	The library: CSV loader and parser, FormatConverter, FormatSearcher, FormatValidator, FormatStatistics, DocumentGenerator, FormatBatchProcessor, LocalizationManager, BookMarginManager, ScreenDeviceManager and SpecificationManager.	1499	1088	JavaScript	Node 22	80	sí	no		sí	💬🧪📏
 app/index.html	The demo page: landmarks, five tabs, labelled fields and the script and style tags. No inline CSS or JavaScript.	235	211	HTML		70	sí	no	📄	sí	💬🧪📏🔣
 app/tabs.js	The Tabs class: the WAI-ARIA tabs pattern (arrow keys, Home, End, reversed in right-to-left pages).	70	50	JavaScript	Node 22	100	sí	no		sí	💬🧪
 app/translations/ar.json	All the interface strings of the demo in Arabic, with the plural forms Arabic uses.	228	228	JSON			no	no		n/a	📄
@@ -68,8 +68,6 @@ formats/labels_stickers_formats.csv	Rectangular, round and barcode labels, bumpe
 formats/legal_documents.csv	Pleading paper, deeds, contracts, wills, affidavits, powers of attorney. Loaded by FORMAT_CATALOG_FILES.	13	13	CSV			no	no		n/a	📄
 formats/photo_print_formats.csv	Photo prints from 4x6 to large, instant film, slides. Loaded by FORMAT_CATALOG_FILES.	23	23	CSV			no	no		n/a	📄
 formats/specialty_papers.csv	Cards, booklets, brochures, flyers, posters, banners. Loaded by FORMAT_CATALOG_FILES.	18	18	CSV			no	no		n/a	📄
-generate_api_examples.js	Keeps the CSV-based examples of api_reference.json equal to their CSV rows (`--check` fails when stale).	63	44	JavaScript	Node 22	100	sí	no		sí	💬🧪
-import_database.php	Creates the schema and imports every CSV into MySQL or MariaDB; safe to run again (no duplicate rows).	344	270	PHP		80	sí	no		sí	💬🧪📏
 specs/binding_styles.csv	Binding methods with cost factor, durability and page range.	16	16	CSV			no	no		n/a	📄
 specs/color_spaces.csv	sRGB, Adobe RGB, DCI-P3, Rec. 2020, CMYK… with gamut coverage.	21	21	CSV			no	no		n/a	📄
 specs/finish_types.csv	The finish vocabulary (Uncoated, Matte, Glossy, Thermal…) that every finish and finish_type column draws from.	14	14	CSV			no	no		n/a	📄
@@ -85,7 +83,24 @@ specs/regional_compatibility.csv	Primary, secondary and legal standards per regi
 specs/standards_reference.csv	ISO, ANSI, JIS, GB/T and DIN standard numbers per format.	34	34	CSV			no	no		n/a	📄
 specs/technical_specifications.csv	Paper weight (gsm), recommended DPI and finish for each sheet size that has one.	12	12	CSV			no	no		n/a	📄
 specs/wcag_contrast.csv	WCAG A/AA/AAA contrast ratios per UI element, with an example color pair for each.	30	30	CSV			no	no		n/a	📄
-tests/coherence.test.js	Checks the pieces agree: importer and schema, importer and library, API examples, file names, .nvmrc, taglines, the manifest.	235	201	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
+src/batch.js	FormatBatchProcessor: filter formats and export them as CSV, HTML or JSON.	65	47	JavaScript	Node 22	75	sí	no		no	💬
+src/catalog.js	"Helpers over a list of formats: size similarity, one entry per sheet, format type, ""did you mean"" names and the not-found error."	75	53	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/converter.js	FormatConverter: compare two formats, find the closest ones and the equivalents of one.	105	79	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/csv.js	The CSV reader: splits lines and records (quotes, line breaks), converts numeric columns and fetches a file.	106	85	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/devices.js	ScreenDeviceManager: monitors, phones, tablets and e-readers.	103	78	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/exports.js	What `require()` gives in Node. In the browser the library is a set of globals, and this is skipped.	39	37	JavaScript	Node 22	75	sí	no		no	💬
+src/facade.js	DocumentFormats: loads the catalogs and wires every manager in one call.	38	29	JavaScript	Node 22	65	sí	no		no	💬📏
+src/generator.js	DocumentGenerator: HTML and print CSS for a given page size.	151	118	JavaScript	Node 22	80	sí	no		sí	💬🧪📏
+src/loader.js	FormatLoader, the list of catalog files and loadFormatCatalogs(), which loads them all and adds the region of each row.	93	61	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/localization.js	LocalizationManager: the interface language, its strings, plural forms, numbers and units.	214	158	JavaScript	Node 22	55	sí	no		no	💬📏
+src/margins.js	BookMarginManager: typical margins per book format.	52	38	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/messages.js	Paper type names and message templates for the interface.	16	7	JavaScript	Node 22	90	sí	no		sí	💬🧪📏
+src/searcher.js	FormatSearcher: search by name, country, category and region, with translated words.	92	71	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/specifications.js	SpecificationManager: the specs/ CSV files (bindings, folds, color spaces, paper types…).	105	83	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/statistics.js	FormatStatistics: counts and extremes by category and country.	61	45	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/utils.js	Small helpers every other module uses: memoization, grouping, units, text normalisation and HTML escaping.	49	30	JavaScript	Node 22	75	sí	no		no	💬
+src/validator.js	FormatValidator: does a width and height match a catalog format.	94	69	JavaScript	Node 22	100	sí	no		sí	💬🧪
+tests/coherence.test.js	Checks the pieces agree: importer and schema, importer and library, API examples, file names, .nvmrc, taglines, the manifest.	240	205	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/data.test.js	Checks every CSV: fields per row, duplicates, mm against inches, device arithmetic, folds, equivalences, standards.	324	270	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/database_check.php	Checks the imported database against the CSV files: every catalog row is there with its size and nothing else, the views keep every row, and technical and product specifications are complete.	99	73	PHP		100	sí	no		es prueba	💬🧪
 tests/demo.test.js	Checks the demo without a browser: labels, tabs, translation keys, plural forms, numbers and units, the Localization.md statistics.	288	246	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
@@ -93,3 +108,6 @@ tests/docs.test.js	Checks that every JavaScript example in the README and docs/ 
 tests/library.test.js	Tests of the library: parsing, loading, converting, searching, validating, statistics, plurals, margins, devices and specifications.	700	599	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
 tests/pruebas_navegador.py	Opens the demo in Chromium and checks the 30 languages, Copy link, translated search, the converter's arrow in Arabic, the two Half Letter sheets and 320 px.	184	155	Python		55	no	no	✗✓	es prueba	🧪📏🔣
 tests/tabs.test.js	Tests of the Tabs class (keys, Home, End, right-to-left) and of the address state.	112	97	JavaScript	Node 22	100	sí	no		es prueba	💬🧪
+tools/build_library.js	Builds app/document-formats.js, the library the page and Node load, from the modules of src/.	52	29	JavaScript	Node 22	90	sí	no		sí	💬🧪📏
+tools/generate_api_examples.js	Keeps the examples of api_reference.json that come from CSV rows equal to those rows.	64	45	JavaScript	Node 22	100	sí	no		sí	💬🧪
+tools/import_database.php	Loads the CSV files into the tables of database_schema.sql (MySQL 8	344	270	PHP		80	sí	no		sí	💬🧪📏

@@ -29,7 +29,8 @@ import bisect
 from collections import Counter
 from pathlib import Path
 
-from comun import escribir_dicts, escribir_filas, filas_csv, leer_csv
+from listado.comun import escribir_dicts, escribir_filas, filas_csv, leer_csv
+from listado.rutas import RUTAS
 
 AQUI = Path(__file__).resolve().parent
 ANIO_FIN = 2025
@@ -151,16 +152,16 @@ def nacimientos(puntos, natal, epoca=natalidad_por_epoca):
     return total
 
 
-def main(carpeta=AQUI):
-    ruta_larga = carpeta / "poblacion_larga.csv"
+def main(rutas=RUTAS):
+    ruta_larga = rutas.poblacion_larga
     if not ruta_larga.exists():
         print("Falta poblacion_larga.csv: no hay datos para calcular. paises.csv no cambia.")
         return
     puntos = cargar_puntos(ruta_larga)
-    natal = cargar_natalidad(carpeta / "natalidad.csv")
-    ajustes = cargar_ajuste(carpeta / "ajuste_america.csv")
+    natal = cargar_natalidad(rutas.natalidad)
+    ajustes = cargar_ajuste(rutas.ajuste_america)
 
-    columnas, filas = leer_csv(carpeta / "paises.csv")
+    columnas, filas = leer_csv(rutas.paises)
 
     detalle, sin_datos, incompletas = [], [], []
     for fila in filas:
@@ -181,8 +182,8 @@ def main(carpeta=AQUI):
         todos = [central, *variantes]
         detalle.append([codigo, *(f"{v / 1e6:.2f}" for v in [*todos, min(todos), max(todos)])])
 
-    escribir_dicts(carpeta / "paises.csv", columnas, filas)
-    escribir_filas(carpeta / "poblacion_historica_detalle.csv",
+    escribir_dicts(rutas.paises, columnas, filas)
+    escribir_filas(rutas.banda_nacidos,
                    ["codigo", "central_millones", *(f"{nombre}_millones" for nombre, _ in ESCENARIOS),
                     "minimo_millones", "maximo_millones"],
                    detalle)
