@@ -12,10 +12,10 @@ use ChatLibros\Lineas;
 use ChatLibros\Normaliza;
 use ChatLibros\Sinonimos;
 
-echo "Vectores (pruebas/vectores.tsv)\n";
+echo "Vectores (pruebas/datos/vectores.tsv)\n";
 $indiceLibro = new Indice(array_map(static fn (array $p): array => Normaliza::terminos($p['texto']), $libro->pasajes));
 $filas = 0;
-foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores.tsv") as [$consulta, $pasaje, $puntaje]) {
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores.tsv") as [$consulta, $pasaje, $puntaje]) {
     $mejor = $indiceLibro->buscar($sinonimos->expandir(Normaliza::terminos($consulta)), 1)[0];
     $filas++;
     comprobar(
@@ -26,11 +26,11 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores.tsv") as [$consulta, $p
 }
 comprobar('el archivo tiene consultas', $filas > 0);
 
-echo "Evaluación de la búsqueda (pruebas/evaluacion.tsv)\n";
+echo "Evaluación de la búsqueda (pruebas/datos/evaluacion.tsv)\n";
 $acierta = static function (?Sinonimos $sinonimos) use ($indiceLibro): array {
     $aciertos = 0;
     $filas = 0;
-    foreach (Lineas::filasDelArchivo(dirname(__DIR__, 2) . '/pruebas/evaluacion.tsv') as [$pregunta, $aceptables]) {
+    foreach (Lineas::filasDelArchivo(dirname(__DIR__, 2) . '/pruebas/datos/evaluacion.tsv') as [$pregunta, $aceptables]) {
         $terminos = Normaliza::terminos($pregunta);
         if ($sinonimos !== null) {
             $terminos = $sinonimos->expandir($terminos);

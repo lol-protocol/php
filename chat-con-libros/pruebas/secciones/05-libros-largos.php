@@ -148,7 +148,7 @@ comprobar('presentacion: una etiqueta sin dos puntos va entera, y una muy larga 
 $sinTabla = $pf->responder(Normaliza::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Sancho— que son molinos de viento.', Parafrasea::MODERNO);
 comprobar('sin tabla de modernización el texto queda tal como está, entre comillas', !$pf->tieneEstilos() && !$sinTabla['parafraseado'] && str_contains($sinTabla['texto'], '«— Mire vuestra merced —respondió Sancho— que son molinos de viento.»'), $sinTabla['texto']);
 
-$mod = new Modernizador("$raiz/pruebas/modernizar-ejemplo.json");
+$mod = new Modernizador("$raiz/pruebas/datos/modernizar-ejemplo.json");
 comprobar('modernizar cambia «vuestra merced» y respeta la mayúscula', $mod->modernizar('Vuestra merced mande, y vuestras mercedes callen.') === 'Usted mande, y ustedes callen.');
 comprobar('modernizar actualiza la ortografía de la época', $mod->modernizar('Agora lo mesmo, ansí lo vido della.') === 'Ahora lo mismo, así lo vio de ella.');
 comprobar('modernizar no toca una palabra que contiene la vieja', $mod->modernizar('Mesmerizar la agorafobia.') === 'Mesmerizar la agorafobia.');
@@ -162,8 +162,8 @@ comprobar('dialogo entiende un nombre de dos palabras («Sancho Panza», «don Q
     && $mod->dialogo('—Calla —dijo don Quijote.') === 'Don Quijote dijo: «Calla»');
 comprobar('dialogo deja la narración fuera de las comillas y no toca lo que no empieza con raya', $mod->dialogo('—Vamos —dijo Pedro. Y se fueron.') === 'Pedro dijo: «Vamos» Y se fueron.'
     && $mod->dialogo('Llegó Pedro y dijo algo.') === 'Llegó Pedro y dijo algo.');
-comprobar('una tabla que no existe da null, y una que sí, un Modernizador', Modernizador::paraRuta("$raiz/ejemplos/muestra.txt") === null
-    && Modernizador::paraRuta("$raiz/pruebas/modernizar-ejemplo.txt") instanceof Modernizador === false);
+comprobar('una tabla que no existe da null, y una que sí, un Modernizador', Modernizador::paraRuta("$raiz/datos/estaticos/ejemplos/muestra.txt") === null
+    && Modernizador::paraRuta("$raiz/pruebas/datos/modernizar-ejemplo.txt") instanceof Modernizador === false);
 
 $pm = new Parafrasea($es, [], $mod);
 comprobar('comprobar acepta lo que sale del pasaje y de la tabla', $pm->comprobar('ahora usted', 'agora vuestra merced') === true || $pm->comprobar('Ahora usted lo vio.', 'Agora vuestra merced lo vido.') === false);

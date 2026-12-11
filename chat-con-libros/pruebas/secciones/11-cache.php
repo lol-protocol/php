@@ -38,7 +38,7 @@ comprobar('otro texto no reutiliza la copia: usa otra clave',
     $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $otrosPasajes)
     && $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), Ajustes::parrafos(), $largoCache->pasajes)
     && $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('en'), Ajustes::largo(), $largoCache->pasajes));
-new Conversador(Libro::desdeArchivo("$raiz/ejemplos/muestra.txt"), null, null, null, null, $cache);
+new Conversador(Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt"), null, null, null, null, $cache);
 comprobar('un libro corto no guarda nada (no vale la pena)', count(glob("$cacheCarpeta/*.json") ?: []) === 1);
 chmod($cacheCarpeta, 0777);
 clearstatcache();

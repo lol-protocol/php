@@ -4,12 +4,12 @@ declare(strict_types=1);
 namespace ChatLibros;
 
 /**
- * Un idioma: lo que sabe el chat de él, leído de datos/idiomas/<código>.tsv (ver el encabezado
+ * Un idioma: lo que sabe el chat de él, leído de datos/estaticos/idiomas/<código>.tsv (ver el encabezado
  * de cada archivo). Con él se normaliza y se divide en palabras un texto, se saca la raíz de las
  * palabras, se reconocen las preguntas por el saludo, la ayuda, el autor, el título o el resumen
  * y se responde en ese idioma. Un idioma sin perfil se trata con «und» (sin palabras vacías ni
  * raíz, pero con las letras Unicode bien). La versión en Java (Idioma.java) hace exactamente lo
- * mismo con los mismos archivos; pruebas/vectores-idiomas.tsv comprueba que den lo mismo.
+ * mismo con los mismos archivos; pruebas/datos/vectores-idiomas.tsv comprueba que den lo mismo.
  *
  * Latino y cirílico: se parte en palabras de letras y cifras. Chino y japonés (escritura «cjk»):
  * no hay espacios, así que cada carácter y cada par de caracteres seguidos es un término, y los
@@ -77,7 +77,7 @@ final class Idioma
         if (!preg_match('/^[a-z]{2,3}$/', $codigo)) {
             return null;
         }
-        $ruta = dirname(__DIR__) . "/datos/idiomas/$codigo.tsv";
+        $ruta = dirname(__DIR__) . "/datos/estaticos/idiomas/$codigo.tsv";
         if (!is_file($ruta)) {
             return null;
         }
@@ -110,7 +110,7 @@ final class Idioma
 
     public static function generico(): self
     {
-        return self::porCodigo(self::GENERICO) ?? throw new \RuntimeException('Falta datos/idiomas/und.tsv');
+        return self::porCodigo(self::GENERICO) ?? throw new \RuntimeException('Falta datos/estaticos/idiomas/und.tsv');
     }
 
     /** @return list<self> los idiomas con perfil, en el orden de CODIGOS */

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /*
- * Mide cuánto acierta la búsqueda con libros reales (no con el cuento inventado de ejemplos/).
+ * Mide cuánto acierta la búsqueda con libros reales (no con el cuento inventado de datos/estaticos/ejemplos/).
  *
  *   php bin/medir.php libro.txt preguntas.tsv [libro2.txt preguntas2.tsv …] [--modo=parrafos|largo|auto] [--detalle]
  *

@@ -1,6 +1,6 @@
 # Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
 # un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
-# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/estaticos/plegado.tsv).
 #   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
 #   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
 #   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
@@ -73,7 +73,7 @@ mensaje.web.saludo	Ciao. Stai parlando con «{titulo}». Chiedimi quello che vuo
 mensaje.web.pasajes	Passi usati ({n})
 mensaje.web.coleccion	raccolta di {n} libri
 mensaje.web.ilegible	impossibile leggere: {motivo}
-mensaje.web.sin-libros	Non ci sono libri: metti un .txt o un .epub in ejemplos/ o in mis-libros/ (o una cartella con più libri).
+mensaje.web.sin-libros	Non ci sono libri: metti un .txt o un .epub in datos/estaticos/ejemplos/ o in datos/dinamicos/mis-libros/ (o una cartella con più libri).
 mensaje.web.error	Qualcosa è andato storto.
 mensaje.web.error-carga	Non sono riuscito a caricare i libri.
 mensaje.web.etiqueta.reglas	Risposta per regole

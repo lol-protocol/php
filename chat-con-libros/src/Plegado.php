@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace ChatLibros;
 
 /**
- * La tabla de datos/plegado.tsv: cada letra con su forma sin marcas (é → e, ñ → n, ß → ss, ё → е).
+ * La tabla de datos/estaticos/plegado.tsv: cada letra con su forma sin marcas (é → e, ñ → n, ß → ss, ё → е).
  * La leen PHP y Java, así que los dos pliegan igual y ninguno depende de la extensión intl.
  */
 final class Plegado
@@ -17,7 +17,7 @@ final class Plegado
     {
         if (self::$tabla === null) {
             self::$tabla = [];
-            foreach (Lineas::filasDelArchivo(dirname(__DIR__) . '/datos/plegado.tsv', 2) as [$letra, $reemplazo]) {
+            foreach (Lineas::filasDelArchivo(dirname(__DIR__) . '/datos/estaticos/plegado.tsv', 2) as [$letra, $reemplazo]) {
                 self::$tabla[$letra] = $reemplazo;
             }
         }

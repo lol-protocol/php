@@ -10,7 +10,7 @@ namespace ChatLibros;
  *
  *   composer require anthropic-ai/sdk guzzlehttp/guzzle     # Guzzle: el SDK necesita un cliente HTTP PSR-18
  *   export ANTHROPIC_API_KEY=...
- *   php bin/chat.php --ia mis-libros/mi.txt
+ *   php bin/chat.php --ia datos/dinamicos/mis-libros/mi.txt
  *
  * Al modelo solo le llegan la pregunta, los últimos turnos y los pasajes que encontró la búsqueda,
  * nunca el libro entero. Los pasajes van dentro de <pasajes> y el prompt de sistema le dice que es

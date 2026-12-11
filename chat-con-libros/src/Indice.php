@@ -9,7 +9,7 @@ namespace ChatLibros;
  * idf(t) = ln((N + 1) / (df(t) + 1)) + 1, y cada pasaje y cada consulta se normalizan a
  * longitud 1. Los empates se resuelven por el número de pasaje (el primero gana).
  * La versión en Java (java/src/chatlibros/Indice.java) suma en el mismo orden, para que
- * los puntajes coincidan con `pruebas/vectores.tsv`.
+ * los puntajes coincidan con `pruebas/datos/vectores.tsv`.
  */
 final class Indice
 {

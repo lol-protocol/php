@@ -38,12 +38,12 @@ foreach (array_merge(["$raiz/README.md"], glob("$raiz/docs/*.mmd") ?: []) as $do
 comprobar('el README y los diagramas no llevan cifras de pruebas escritas a mano (se desactualizan)', $conCifra === [], implode(', ', $conCifra));
 
 // Las palabras vacías, las terminaciones y los acentos ya no están escritos en el código de PHP ni en el de Java: los dos
-// leen los mismos archivos (datos/idiomas/*.tsv y datos/plegado.tsv), así que no se pueden desincronizar.
+// leen los mismos archivos (datos/estaticos/idiomas/*.tsv y datos/estaticos/plegado.tsv), así que no se pueden desincronizar.
 $fuentesIdioma = (string) file_get_contents("$raiz/java/src/chatlibros/Normaliza.java") . (string) file_get_contents("$raiz/java/src/chatlibros/Idioma.java")
     . (string) file_get_contents("$raiz/src/Normaliza.php") . (string) file_get_contents("$raiz/src/Idioma.php");
 comprobar('ni PHP ni Java llevan palabras vacías, terminaciones ni tablas de acentos escritas en el código: salen de datos/', preg_match('/\b(VACIAS|SUFIJOS|ACENTOS|ORIGEN|DESTINO)\b\s*=/', $fuentesIdioma) !== 1);
-comprobar('los dos leen datos/plegado.tsv y datos/idiomas/', str_contains((string) file_get_contents("$raiz/src/Plegado.php"), 'datos/plegado.tsv') && str_contains((string) file_get_contents("$raiz/java/src/chatlibros/Plegado.java"), '"plegado.tsv"')
-    && str_contains((string) file_get_contents("$raiz/src/Idioma.php"), '/datos/idiomas/') && str_contains((string) file_get_contents("$raiz/java/src/chatlibros/Idioma.java"), '"idiomas"'));
+comprobar('los dos leen datos/estaticos/plegado.tsv y datos/estaticos/idiomas/', str_contains((string) file_get_contents("$raiz/src/Plegado.php"), 'datos/estaticos/plegado.tsv') && str_contains((string) file_get_contents("$raiz/java/src/chatlibros/Plegado.java"), '"plegado.tsv"')
+    && str_contains((string) file_get_contents("$raiz/src/Idioma.php"), '/datos/estaticos/idiomas/') && str_contains((string) file_get_contents("$raiz/java/src/chatlibros/Idioma.java"), '"idiomas"'));
 preg_match('/double UMBRAL = ([0-9.]+);/', (string) file_get_contents("$raiz/java/src/chatlibros/Conversador.java"), $umbralJava);
 preg_match('/int MAX_CITAS = (\d+);/', (string) file_get_contents("$raiz/java/src/chatlibros/Conversador.java"), $citasJava);
 comprobar('el umbral y el máximo de citas de PHP y de Java son los mismos', (float) ($umbralJava[1] ?? -1) === Conversador::UMBRAL && (int) ($citasJava[1] ?? -1) === Conversador::MAX_CITAS);

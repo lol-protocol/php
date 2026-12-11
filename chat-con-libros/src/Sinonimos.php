@@ -7,7 +7,7 @@ namespace ChatLibros;
  * Grupos de sinónimos para ampliar la pregunta: quien pregunta por «el mensaje» encuentra
  * «la carta» aunque el libro nunca diga «mensaje».
  *
- * Formato (datos/sinonimos/<código>.tsv): una línea por grupo, palabras separadas por comas; las
+ * Formato (datos/estaticos/sinonimos/<código>.tsv): una línea por grupo, palabras separadas por comas; las
  * líneas que empiezan con «#» son comentarios. Las palabras pasan por Normaliza::terminos,
  * así que valen con o sin acento y en singular o plural.
  *

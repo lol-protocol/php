@@ -1,6 +1,6 @@
 # Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
 # un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
-# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/estaticos/plegado.tsv).
 #   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
 #   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
 #   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
@@ -73,7 +73,7 @@ mensaje.web.saludo	こんにちは。『{titulo}』と話しています。本�
 mensaje.web.pasajes	使った一節（{n}）
 mensaje.web.coleccion	{n} 冊のコレクション
 mensaje.web.ilegible	読み込めませんでした：{motivo}
-mensaje.web.sin-libros	本がありません。.txt か .epub を ejemplos/ または mis-libros/ に置いてください（複数の本を入れたフォルダも可）。
+mensaje.web.sin-libros	本がありません。.txt か .epub を datos/estaticos/ejemplos/ または datos/dinamicos/mis-libros/ に置いてください（複数の本を入れたフォルダも可）。
 mensaje.web.error	問題が起きました。
 mensaje.web.error-carga	本を読み込めませんでした。
 mensaje.web.etiqueta.reglas	ルールによる回答

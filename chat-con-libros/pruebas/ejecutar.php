@@ -98,8 +98,8 @@ function crear_arbol(string $base, array $archivos): void
     }
 }
 
-$libro = Libro::desdeArchivo("$raiz/ejemplos/muestra.txt");
-$sinonimos = Sinonimos::desdeArchivos("$raiz/datos/sinonimos/es.tsv");
+$libro = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt");
+$sinonimos = Sinonimos::desdeArchivos("$raiz/datos/estaticos/sinonimos/es.tsv");
 $conversador = new Conversador($libro, $sinonimos);
 
 // Las pruebas, por tema, en pruebas/secciones/. Se cargan aquí, en este orden, y comparten las variables de arriba.

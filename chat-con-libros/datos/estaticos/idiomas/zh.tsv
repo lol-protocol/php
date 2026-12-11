@@ -1,6 +1,6 @@
 # Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
 # un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
-# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/plegado.tsv).
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/estaticos/plegado.tsv).
 #   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
 #   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
 #   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
@@ -72,7 +72,7 @@ mensaje.web.saludo	你好。你正在与《{titulo}》对话。随便问关于�
 mensaje.web.pasajes	引用的段落（{n}）
 mensaje.web.coleccion	{n} 本书的合集
 mensaje.web.ilegible	无法读取：{motivo}
-mensaje.web.sin-libros	没有书：请把 .txt 或 .epub 放进 ejemplos/ 或 mis-libros/（或放入含多本书的文件夹）。
+mensaje.web.sin-libros	没有书：请把 .txt 或 .epub 放进 datos/estaticos/ejemplos/ 或 datos/dinamicos/mis-libros/（或放入含多本书的文件夹）。
 mensaje.web.error	出了点问题。
 mensaje.web.error-carga	无法加载书籍。
 mensaje.web.etiqueta.reglas	规则回答

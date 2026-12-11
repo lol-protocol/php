@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /*
  * Prueba el modo con IA contra la API real de Anthropic, con UNA sola pregunta sobre el cuento de
- * ejemplos/muestra.txt. Sirve para comprobar que la clave, el SDK y el modelo funcionan antes de
+ * datos/estaticos/ejemplos/muestra.txt. Sirve para comprobar que la clave, el SDK y el modelo funcionan antes de
  * usar --ia con tus libros.
  *
  *   composer require anthropic-ai/sdk guzzlehttp/guzzle
@@ -26,7 +26,7 @@ if (($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
 }
 
 $raiz = dirname(__DIR__);
-$ruta = $raiz . '/ejemplos/muestra.txt';
+$ruta = $raiz . '/datos/estaticos/ejemplos/muestra.txt';
 $generador = new GeneradorClaude();
 $dialogo = new Dialogo(Biblioteca::conversadorDeRuta($raiz, $ruta), $generador);
 

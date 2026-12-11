@@ -4,10 +4,10 @@ declare(strict_types=1);
 /*
  * Chat en la terminal con un libro:
  *
- *   php bin/chat.php                          # usa ejemplos/muestra.txt, sin IA
+ *   php bin/chat.php                          # usa datos/estaticos/ejemplos/muestra.txt, sin IA
  *   php bin/chat.php ruta/al/libro.txt        # cualquier .txt con el formato del README
  *   php bin/chat.php ruta/al/libro.epub       # un EPUB
- *   php bin/chat.php mis-libros/Un-autor      # una carpeta con varios libros: se consulta como uno solo
+ *   php bin/chat.php datos/dinamicos/mis-libros/Un-autor      # una carpeta con varios libros: se consulta como uno solo
  *   php bin/chat.php --ia ruta/al/libro.txt   # además redacta con Claude (ver README: modo con IA)
  *   php bin/chat.php --ayuda                  # todas las opciones
  *   php bin/chat.php --estilo=original libro.txt   # solo con <libro>.modernizar.json: el texto tal como está
@@ -30,7 +30,7 @@ function uso(): string
     return <<<'TXT'
 Uso: php bin/chat.php [opciones] [libro.txt | libro.epub | carpeta]
 
-Sin argumento usa ejemplos/muestra.txt. Una carpeta con varios libros se consulta como uno solo.
+Sin argumento usa datos/estaticos/ejemplos/muestra.txt. Una carpeta con varios libros se consulta como uno solo.
 
 Opciones:
   --ia                 además redacta la respuesta con Claude (ver «Modo con IA» en el README)
@@ -71,7 +71,7 @@ foreach (array_slice($argv, 1) as $argumento) {
         Terminal::fallar("Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).");
     }
 }
-$ruta ??= __DIR__ . '/../ejemplos/muestra.txt';
+$ruta ??= __DIR__ . '/../datos/estaticos/ejemplos/muestra.txt';
 
 if (!is_file($ruta) && !is_dir($ruta)) {
     Terminal::fallar("No encuentro el libro ni la carpeta de libros: $ruta");

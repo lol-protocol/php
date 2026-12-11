@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Port de src/Equivalencias.php: un diccionario pequeño de términos comunes entre idiomas (datos/equivalencias.tsv), para
- * preguntar en un idioma distinto al del libro. No traduce: junta lo más común. pruebas/vectores-cruzados.tsv comprueba que
+ * Port de src/Equivalencias.php: un diccionario pequeño de términos comunes entre idiomas (datos/estaticos/equivalencias.tsv), para
+ * preguntar en un idioma distinto al del libro. No traduce: junta lo más común. pruebas/datos/vectores-cruzados.tsv comprueba que
  * dé lo mismo que PHP.
  */
 public final class Equivalencias {
@@ -21,7 +21,7 @@ public final class Equivalencias {
 
     private static Equivalencias estandar;
 
-    /** El diccionario de datos/equivalencias.tsv. */
+    /** El diccionario de datos/estaticos/equivalencias.tsv. */
     public static synchronized Equivalencias estandar() {
         if (estandar == null) {
             estandar = desdeArchivo(Datos.carpeta().resolve("equivalencias.tsv"));

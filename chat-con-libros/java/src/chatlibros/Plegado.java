@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Port de src/Plegado.php: la tabla de datos/plegado.tsv (cada letra con su forma sin marcas: é → e, ñ → n,
+ * Port de src/Plegado.php: la tabla de datos/estaticos/plegado.tsv (cada letra con su forma sin marcas: é → e, ñ → n,
  * ß → ss, ё → е), que lee también PHP, así que los dos pliegan igual.
  */
 public final class Plegado {

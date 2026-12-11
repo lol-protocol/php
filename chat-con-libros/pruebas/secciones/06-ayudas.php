@@ -32,14 +32,14 @@ comprobar('Parafrasea::esEstilo acepta solo los dos estilos, de cualquier tipo',
     && !Parafrasea::esEstilo('otro') && !Parafrasea::esEstilo(5) && !Parafrasea::esEstilo(null) && !Parafrasea::esEstilo(['moderno']));
 $sale = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg('require "' . $raiz . '/src/cargar.php"; ChatLibros\Terminal::fallar("uno\n\n", 3);') . ' 2>&1 >/dev/null; echo "codigo=$?"');
 comprobar('Terminal::fallar escribe el mensaje en STDERR con un solo salto de línea y sale con el código dado', $sale === "uno\ncodigo=3\n", $sale);
-$cvDeRuta = Biblioteca::conversadorDeRuta($raiz, "$raiz/ejemplos/muestra.txt");
+$cvDeRuta = Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/muestra.txt");
 comprobar('Biblioteca::conversadorDeRuta arma el conversador con su libro y sus sinónimos (mensaje → carta), también para una carpeta',
     $cvDeRuta->libro()->titulo === 'Las horas de Tomás' && str_contains($cvDeRuta->responder('¿qué decía el mensaje?'), '[Capítulo 2: La carta]')
-    && count(Biblioteca::conversadorDeRuta($raiz, "$raiz/ejemplos/Obra de Elena Varela")->libro()->obras) === 2);
+    && count(Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/Obra de Elena Varela")->libro()->obras) === 2);
 comprobar('Biblioteca::junto: «<libro>.<nombre>» junto a un archivo y «<nombre>» dentro de una carpeta',
-    Biblioteca::junto('mis-libros/Un libro.TXT', 'sinonimos.tsv') === 'mis-libros/Un libro.sinonimos.tsv'
-    && Biblioteca::junto('mis-libros/otro.epub', 'modernizar.json') === 'mis-libros/otro.modernizar.json'
-    && Biblioteca::junto("$raiz/ejemplos/Obra de Elena Varela/", 'sinonimos.tsv') === "$raiz/ejemplos/Obra de Elena Varela/sinonimos.tsv");
+    Biblioteca::junto('datos/dinamicos/mis-libros/Un libro.TXT', 'sinonimos.tsv') === 'datos/dinamicos/mis-libros/Un libro.sinonimos.tsv'
+    && Biblioteca::junto('datos/dinamicos/mis-libros/otro.epub', 'modernizar.json') === 'datos/dinamicos/mis-libros/otro.modernizar.json'
+    && Biblioteca::junto("$raiz/datos/estaticos/ejemplos/Obra de Elena Varela/", 'sinonimos.tsv') === "$raiz/datos/estaticos/ejemplos/Obra de Elena Varela/sinonimos.tsv");
 comprobar('Idioma::citar usa las comillas del idioma y Idioma::coma no deja espacio en chino y japonés',
     Idioma::cargar('es')->citar('x') === '«x»' && Idioma::cargar('en')->citar('x') === '“x”'
     && str_ends_with(Idioma::cargar('es')->coma(), ' ') && !str_ends_with(Idioma::cargar('zh')->coma(), ' ') && !str_ends_with(Idioma::cargar('ja')->coma(), ' '));

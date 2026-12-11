@@ -50,7 +50,7 @@ public final class Sinonimos {
     }
 
     /**
-     * Los sinónimos de un libro: los de su idioma (datos/sinonimos/&lt;código&gt;.tsv, si hay) y los del libro
+     * Los sinónimos de un libro: los de su idioma (datos/estaticos/sinonimos/&lt;código&gt;.tsv, si hay) y los del libro
      * (&lt;libro&gt;.sinonimos.tsv junto al .txt, si hay).
      */
     public static Sinonimos paraLibro(Libro libro, Path rutaLibro) throws IOException {

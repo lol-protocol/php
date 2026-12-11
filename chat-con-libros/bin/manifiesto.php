@@ -46,7 +46,7 @@ function tipoDe(string $ruta): string
         str_starts_with($ruta, '_Garbage/') && !in_array($ext, ['php'], true) => 'archivo',
         str_starts_with($ruta, 'pruebas/') && in_array($ext, ['php'], true),
         str_starts_with($ruta, 'java/pruebas/') => 'prueba',
-        str_starts_with($ruta, 'ejemplos/') => 'ejemplo',
+        str_starts_with($ruta, 'datos/estaticos/ejemplos/') => 'ejemplo',
         str_starts_with($ruta, 'docs/'), $ext === 'mmd' => 'diagrama',
         str_starts_with($ruta, 'web/') => 'web',
         $ext === 'md' => 'documento',

@@ -13,10 +13,10 @@ use ChatLibros\Idioma;
 use ChatLibros\Lineas;
 use ChatLibros\Sinonimos;
 
-echo "Preguntas en otro idioma (datos/equivalencias.tsv)\n";
+echo "Preguntas en otro idioma (datos/estaticos/equivalencias.tsv)\n";
 $eq = Equivalencias::estandar();
 comprobar('el diccionario tiene unos 100 conceptos y una fila por concepto, con los 9 idiomas', $eq->cantidad() >= 90
-    && count(array_filter(Lineas::filasDelArchivo("$raiz/datos/equivalencias.tsv"), static fn (array $f): bool => count($f) === 9)) === $eq->cantidad());
+    && count(array_filter(Lineas::filasDelArchivo("$raiz/datos/estaticos/equivalencias.tsv"), static fn (array $f): bool => count($f) === 9)) === $eq->cantidad());
 $traducir = static fn (string $de, string $a, string $texto): array => $eq->traducir(Idioma::cargar($de)->terminos($texto), $de, $a);
 comprobar('traduce una palabra común entre idiomas (letter → carta)', in_array('carta', $traducir('en', 'es', 'the letter'), true)
     && in_array('lettr', $traducir('fr', 'en', 'la lettre'), true) === false && in_array('let', $traducir('fr', 'en', 'la lettre'), true));
@@ -45,7 +45,7 @@ comprobar('con un idioma preferido, un empate lo gana ese («o que dizia a carta
 $libroEs = $muestras['es'];
 $conEs = $conversadores['es'];
 comprobar('los términos de una pregunta en inglés incluyen su traducción al español', in_array('carta', $conEs->terminosParaBuscar('What did the letter say?'), true));
-comprobar('una pregunta en el idioma del libro busca igual que antes, sin términos extra de otros idiomas', $conEs->terminosParaBuscar('¿Qué decía la carta?') === Sinonimos::desdeArchivos("$raiz/datos/sinonimos/es.tsv")->expandir(Idioma::cargar('es')->terminos('¿Qué decía la carta?')));
+comprobar('una pregunta en el idioma del libro busca igual que antes, sin términos extra de otros idiomas', $conEs->terminosParaBuscar('¿Qué decía la carta?') === Sinonimos::desdeArchivos("$raiz/datos/estaticos/sinonimos/es.tsv")->expandir(Idioma::cargar('es')->terminos('¿Qué decía la carta?')));
 comprobar('«What did the letter say?» sobre el libro en español cita el pasaje de la carta, con la cabecera en inglés', str_starts_with($conEs->responder('What did the letter say?'), 'This is what the book says:')
     && str_contains($conEs->responder('What did the letter say?'), 'La carta decía solo tres líneas'));
 comprobar('lo que el libro no dice se contesta en el idioma de la pregunta', $conEs->responder('Where are the dragons in the book?') === Idioma::cargar('en')->mensaje('no-encuentro', ['titulo' => $libroEs->titulo]));
@@ -58,7 +58,7 @@ comprobar('la pregunta de seguimiento «¿y la hermana?» sigue contando términ
 $porPar = [];
 $preguntasCruzadas = $aciertosCruzados = 0;
 $fallosCruzados = [];
-foreach (Lineas::filasDelArchivo("$raiz/pruebas/evaluacion-cruzada.tsv") as [$deIdioma, $ruta, $pregunta, $aceptables]) {
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-cruzada.tsv") as [$deIdioma, $ruta, $pregunta, $aceptables]) {
     $cv = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
     $libroC = $cv->libro();
     $textosC = array_column($libroC->pasajes, 'texto');
@@ -82,7 +82,7 @@ comprobar('la evaluación cruzada acierta al menos 66 de las 72 preguntas', $pre
 comprobar('y al menos 6 de 8 en cada pareja de idiomas', count($porPar) === 9 && min($porPar) >= 6, json_encode($porPar, JSON_UNESCAPED_UNICODE) ?: '');
 
 $filasCruzadas = 0;
-foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-cruzados.tsv") as [$ruta, $pregunta, $terminosEsperados, $pasajeEsperado, $puntajeEsperado]) {
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-cruzados.tsv") as [$ruta, $pregunta, $terminosEsperados, $pasajeEsperado, $puntajeEsperado]) {
     $cv = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
     $libroC = $cv->libro();
     $primero = $cv->pasajesPara($pregunta, 1)[0] ?? null;
@@ -92,4 +92,4 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-cruzados.tsv") as [$rut
         comprobar("$ruta «{$pregunta}»: términos, pasaje y puntaje", false, "obtuve «" . implode(' ', $cv->terminosParaBuscar($pregunta)) . "», pasaje $pasaje");
     }
 }
-comprobar("las $filasCruzadas preguntas de pruebas/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", $filasCruzadas === 72, (string) $filasCruzadas);
+comprobar("las $filasCruzadas preguntas de pruebas/datos/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", $filasCruzadas === 72, (string) $filasCruzadas);

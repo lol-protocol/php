@@ -26,7 +26,7 @@ final class CachePreparacion
     /** Lo que decide cómo se normaliza un texto: si cambia, la copia ya no vale. */
     private const FUENTES = [
         'src/Idioma.php', 'src/Plegado.php', 'src/Normaliza.php', 'src/Ventanas.php', 'src/Conversador.php',
-        'datos/plegado.tsv', 'datos/equivalencias.tsv',
+        'datos/estaticos/plegado.tsv', 'datos/estaticos/equivalencias.tsv',
     ];
 
     public function __construct(private readonly string $carpeta)
@@ -48,7 +48,7 @@ final class CachePreparacion
         hash_update($h, self::VERSION . '|' . $idioma->codigo . '|' . $ajustes->ventana . '|' . $ajustes->solape . '|' . $ajustes->corto
             . '|' . (int) $ajustes->titulo . '|' . (int) $ajustes->dosPasos . '|' . PHP_VERSION_ID . "\n");
         $proyecto = dirname(__DIR__);
-        foreach (array_merge(self::FUENTES, ["datos/idiomas/{$idioma->codigo}.tsv"]) as $fuente) {
+        foreach (array_merge(self::FUENTES, ["datos/estaticos/idiomas/{$idioma->codigo}.tsv"]) as $fuente) {
             hash_update($h, $fuente . ':' . (is_file("$proyecto/$fuente") ? (string) hash_file('sha256', "$proyecto/$fuente") : '-') . "\n");
         }
         foreach ($unidades as $unidad) {

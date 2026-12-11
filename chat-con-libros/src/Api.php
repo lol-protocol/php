@@ -16,7 +16,7 @@ namespace ChatLibros;
  *    traen Origin, que sea el mismo sitio (contra páginas ajenas que le escriban a tu servidor).
  *  - El POST exige application/json: un formulario de otra página no puede mandarlo sin pasar por
  *    CORS, y esta API no manda cabeceras CORS.
- *  - El libro (o la colección) se elige de una lista (ejemplos/ y mis-libros/), nunca por una ruta que mande el cliente.
+ *  - El libro (o la colección) se elige de una lista (datos/estaticos/ejemplos/ y datos/dinamicos/mis-libros/), nunca por una ruta que mande el cliente.
  *  - Todo tiene tope de tamaño: el modo con IA gasta saldo de tu clave.
  *
  * @phpstan-import-type Turno from Dialogo
@@ -29,7 +29,7 @@ final class Api
     public const MAX_TURNO = 2000;
 
     /**
-     * @param string $raiz carpeta del proyecto (la que tiene ejemplos/, mis-libros/ y datos/)
+     * @param string $raiz carpeta del proyecto (la que tiene datos/estaticos/ejemplos/, datos/dinamicos/mis-libros/ y datos/)
      * @param Generador|null $generador lo que redacta en modo IA; null usa GeneradorClaude si está disponible (las pruebas pasan uno falso)
      */
     public function __construct(private readonly string $raiz, private readonly ?Generador $generador = null)
@@ -60,7 +60,7 @@ final class Api
         return new Biblioteca($this->raiz);
     }
 
-    /** @return list<string> ids de libro: rutas relativas a la raíz, como «ejemplos/muestra.txt» o «mis-libros/Elena Varela» (una colección) */
+    /** @return list<string> ids de libro: rutas relativas a la raíz, como «datos/estaticos/ejemplos/muestra.txt» o «datos/dinamicos/mis-libros/Elena Varela» (una colección) */
     public function idsDeLibros(): array
     {
         return $this->biblioteca()->ids();

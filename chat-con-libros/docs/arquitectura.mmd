@@ -1,5 +1,5 @@
 %% Arquitectura por capas. La búsqueda es equivalente en PHP y Java y se comprueba con
-%% pruebas/vectores.tsv. Los EPUB, las colecciones, el modo largo, la paráfrasis, la web y el modo con IA son solo PHP.
+%% pruebas/datos/vectores.tsv. Los EPUB, las colecciones, el modo largo, la paráfrasis, la web y el modo con IA son solo PHP.
 flowchart TB
     subgraph interfaz["Capa de interfaz"]
         paginaweb["web/index.html + app.js<br/>(sin scripts en línea, CSP estricta)"]
@@ -84,21 +84,21 @@ flowchart TB
     anthropic{{"API de Anthropic"}}
     claude -- "HTTPS" --> anthropic
 
-    sinonimos[("datos/sinonimos/&lt;código&gt;.tsv")]
+    sinonimos[("datos/estaticos/sinonimos/&lt;código&gt;.tsv")]
     sinonimos -.-> sin_php
     sinonimos -.-> sin_java
 
-    equivalencias[("datos/equivalencias.tsv<br/>unos 100 conceptos en 9 idiomas")]
+    equivalencias[("datos/estaticos/equivalencias.tsv<br/>unos 100 conceptos en 9 idiomas")]
     equivalencias -.-> eq_php
     equivalencias -.-> eq_java
 
-    idiomas[("datos/idiomas/*.tsv<br/>datos/plegado.tsv<br/>9 idiomas + genérico")]
+    idiomas[("datos/estaticos/idiomas/*.tsv<br/>datos/estaticos/plegado.tsv<br/>9 idiomas + genérico")]
     idiomas -.-> idioma_php
     idiomas -.-> idioma_java
 
-    vectores[("pruebas/vectores*.tsv<br/>términos, pasaje, puntaje<br/>por idioma, cuento y pregunta cruzada")]
-    evaluacion[("pruebas/evaluacion.tsv")]
-    consultas[("pruebas/consultas.txt")]
+    vectores[("pruebas/datos/vectores*.tsv<br/>términos, pasaje, puntaje<br/>por idioma, cuento y pregunta cruzada")]
+    evaluacion[("pruebas/datos/evaluacion.tsv")]
+    consultas[("pruebas/datos/consultas.txt")]
     genvec["bin/vectores.php<br/>(genera o --comprobar)"]
 
     consultas --> genvec

@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace ChatLibros;
 
 /**
- * Los libros que se pueden elegir: los .txt y .epub de ejemplos/ y mis-libros/, y cada subcarpeta
+ * Los libros que se pueden elegir: los .txt y .epub de datos/estaticos/ejemplos/ y datos/dinamicos/mis-libros/, y cada subcarpeta
  * de ellas que tenga libros, que se consulta como una colección (la obra de un autor, una saga…).
  *
- * El id de un libro es su ruta relativa a la raíz del proyecto («ejemplos/muestra.txt»,
- * «mis-libros/Elena Varela»). La web solo acepta ids de esta lista, nunca una ruta del cliente.
+ * El id de un libro es su ruta relativa a la raíz del proyecto («datos/estaticos/ejemplos/muestra.txt»,
+ * «datos/dinamicos/mis-libros/Elena Varela»). La web solo acepta ids de esta lista, nunca una ruta del cliente.
  *
- * Sinónimos: los de su idioma (datos/sinonimos/<código>.tsv) más, si existen, los del libro
+ * Sinónimos: los de su idioma (datos/estaticos/sinonimos/<código>.tsv) más, si existen, los del libro
  * («<libro>.sinonimos.tsv» junto al archivo) o los de la colección («sinonimos.tsv» dentro de su carpeta).
  */
 final class Biblioteca
@@ -20,7 +20,7 @@ final class Biblioteca
     /** @param list<string> $carpetas subcarpetas de la raíz donde se buscan libros */
     public function __construct(
         private readonly string $raiz,
-        private readonly array $carpetas = ['ejemplos', 'mis-libros'],
+        private readonly array $carpetas = ['datos/estaticos/ejemplos', 'datos/dinamicos/mis-libros'],
     ) {
     }
 
@@ -95,11 +95,11 @@ final class Biblioteca
         return Libro::coleccion(Libro::nombreLegible(basename(rtrim($ruta, '/')), 'Colección'), $libros);
     }
 
-    /** Los sinónimos del idioma del libro (de $raiz/datos/sinonimos/) y los del libro o de la colección en $ruta. */
+    /** Los sinónimos del idioma del libro (de $raiz/datos/estaticos/sinonimos/) y los del libro o de la colección en $ruta. */
     public static function sinonimosDeRuta(string $raiz, string $ruta, Libro $libro): Sinonimos
     {
         return Sinonimos::desdeArchivos([
-            "$raiz/datos/sinonimos/{$libro->idioma}.tsv",
+            "$raiz/datos/estaticos/sinonimos/{$libro->idioma}.tsv",
             self::junto($ruta, 'sinonimos.tsv'),
         ], Idioma::cargar($libro->idioma));
     }
@@ -146,7 +146,7 @@ final class Biblioteca
 
     /**
      * Los nombres de una carpeta sin los ocultos, en orden alfabético; vacío si la carpeta no existe (p. ej.
-     * mis-libros/, que no existe hasta que pones algo ahí).
+     * datos/dinamicos/mis-libros/, que no existe hasta que pones algo ahí).
      *
      * @return list<string>
      */

@@ -40,7 +40,7 @@ final class PruebasIdiomas {
         comprobar("tokeniza el cirílico y el griego (letras Unicode), no solo a-z", Idioma.generico().palabras("Привет, мир! Γεια σου").equals(List.of("привет", "мир", "γεια", "σου")));
         Map<String, String> detectados = new LinkedHashMap<>();
         for (String c : Idioma.CODIGOS) {
-            detectados.put(c, Idioma.detectar(Files.readString(raiz.resolve("ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt")), StandardCharsets.UTF_8)).codigo());
+            detectados.put(c, Idioma.detectar(Files.readString(raiz.resolve("datos/estaticos/ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt")), StandardCharsets.UTF_8)).codigo());
     }
     comprobar("detecta el idioma de cada cuento de ejemplo", detectados.entrySet().stream().allMatch(e -> e.getKey().equals(e.getValue())), detectados.toString());
     comprobar("un texto en un idioma sin perfil, o vacío, es «und»",
@@ -74,7 +74,7 @@ final class PruebasIdiomas {
         muestras = new LinkedHashMap<>();
         conversadores = new LinkedHashMap<>();
         for (String c : Idioma.CODIGOS) {
-            Path ruta = raiz.resolve("ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt"));
+            Path ruta = raiz.resolve("datos/estaticos/ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt"));
             Libro l = Libro.desdeArchivo(ruta);
             muestras.put(c, l);
             conversadores.put(c, new Conversador(l, Sinonimos.paraLibro(l, ruta)));
@@ -119,7 +119,7 @@ final class PruebasIdiomas {
 
     static void evaluacionPorIdioma() throws Exception {
         Map<String, List<String[]>> porLibro = new LinkedHashMap<>();
-        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/evaluacion-idiomas.tsv"))) {
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion-idiomas.tsv"))) {
             porLibro.computeIfAbsent(campos[0], k -> new ArrayList<>()).add(new String[] {campos[1], campos[2]});
     }
     int peor = 8;
@@ -148,7 +148,7 @@ final class PruebasIdiomas {
 
     static void vectoresEntreIdiomas() throws Exception {
         int frases = 0;
-        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores-idiomas.tsv"))) {
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores-idiomas.tsv"))) {
             frases++;
             String obtenidos = String.join(" ", Idioma.cargar(campos[0]).terminos(campos[1]));
             comprobar(campos[0] + ": «" + campos[1].substring(0, Math.min(30, campos[1].length())) + "…»", obtenidos.equals(campos[2]), "obtuve «" + obtenidos + "»");
@@ -156,7 +156,7 @@ final class PruebasIdiomas {
     comprobar("el archivo de frases tiene 28 filas", frases == 28, String.valueOf(frases));
     int preguntasLibros = 0;
     Map<String, Libro> librosVectores = new LinkedHashMap<>();
-    for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores-libros.tsv"))) {
+    for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores-libros.tsv"))) {
         if (c[0].equals("@libro")) {
             Libro l = Libro.desdeArchivo(raiz.resolve(c[1]));
             librosVectores.put(c[1], l);
@@ -174,7 +174,7 @@ final class PruebasIdiomas {
             comprobar(c[1] + " «" + c[2] + "» → pasaje " + c[3] + ", puntaje " + c[4], false, "obtuve " + mejor.pasaje() + ", " + puntaje);
         }
     }
-    comprobar("las " + preguntasLibros + " preguntas de pruebas/vectores-libros.tsv dan el mismo pasaje y puntaje", preguntasLibros == 64, String.valueOf(preguntasLibros));
+    comprobar("las " + preguntasLibros + " preguntas de pruebas/datos/vectores-libros.tsv dan el mismo pasaje y puntaje", preguntasLibros == 64, String.valueOf(preguntasLibros));
     }
 
     static void preguntasEnOtroIdioma() throws Exception {
@@ -221,7 +221,7 @@ final class PruebasIdiomas {
         int preguntasCruzadas = 0;
         int aciertosCruzados = 0;
         Map<String, Integer> porPar = new LinkedHashMap<>();
-        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/evaluacion-cruzada.tsv"))) {
+        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion-cruzada.tsv"))) {
             Path ruta = raiz.resolve(c[1]);
             Libro l = Libro.desdeArchivo(ruta);
             Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
@@ -243,7 +243,7 @@ final class PruebasIdiomas {
     comprobar("y al menos 6 de 8 en cada pareja de idiomas", porPar.size() == 9 && porPar.values().stream().allMatch(v -> v >= 6), porPar.toString());
 
     int filasCruzadas = 0;
-    for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores-cruzados.tsv"))) {
+    for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores-cruzados.tsv"))) {
         Path ruta = raiz.resolve(c[0]);
         Libro l = Libro.desdeArchivo(ruta);
         Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
@@ -256,6 +256,6 @@ final class PruebasIdiomas {
             comprobar(c[0] + " «" + c[1] + "»: términos, pasaje y puntaje", false, "obtuve «" + terminos + "», pasaje " + pasaje);
         }
     }
-    comprobar("las " + filasCruzadas + " preguntas de pruebas/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", filasCruzadas == 72, String.valueOf(filasCruzadas));
+    comprobar("las " + filasCruzadas + " preguntas de pruebas/datos/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", filasCruzadas == 72, String.valueOf(filasCruzadas));
     }
 }

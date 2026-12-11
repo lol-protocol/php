@@ -14,7 +14,7 @@ namespace ChatLibros;
  * una forma «pronombre + verbo» o del verbo que dice quién habla; Parafrasea descarta la paráfrasis si sale otra
  * cosa. Es solo para español: en otro idioma no hace nada. Solo PHP.
  *
- * Formato de la tabla (ver pruebas/modernizar-ejemplo.json): «frases» (se aplican antes), «palabras», «infinitivos»
+ * Formato de la tabla (ver pruebas/datos/modernizar-ejemplo.json): «frases» (se aplican antes), «palabras», «infinitivos»
  * («decille» → «decirle») y «sinonimos» (palabras que ya no se usan por otras de hoy con la misma concordancia).
  */
 final class Modernizador

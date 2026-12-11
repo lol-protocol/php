@@ -1,12 +1,12 @@
 # Medición con libros reales
 
-Hasta ahora la búsqueda solo se había medido con el cuento inventado de `ejemplos/` (en los 9 idiomas) y con el *Quijote*. Esta es la primera medición con libros reales de varios idiomas, hecha con `bin/medir.php` y las preguntas de `pruebas/real/`. Los libros no están en el repositorio (`mis-libros/` está en `.gitignore`): se bajan de Project Gutenberg y se preparan con `bin/preparar-gutenberg.php`.
+Hasta ahora la búsqueda solo se había medido con el cuento inventado de `datos/estaticos/ejemplos/` (en los 9 idiomas) y con el *Quijote*. Esta es la primera medición con libros reales de varios idiomas, hecha con `bin/medir.php` y las preguntas de `pruebas/datos/real/`. Los libros no están en el repositorio (`datos/dinamicos/mis-libros/` está en `.gitignore`): se bajan de Project Gutenberg y se preparan con `bin/preparar-gutenberg.php`.
 
 ## Cómo se mide
 
 ```bash
-php bin/preparar-gutenberg.php pg1342.txt mis-libros/medicion/en-1342.txt        # y los demás
-php bin/medir.php mis-libros/medicion/en-1342.txt pruebas/real/en-1342.tsv [más pares…] [--modo=auto|parrafos|largo] [--detalle]
+php bin/preparar-gutenberg.php pg1342.txt datos/dinamicos/mis-libros/medicion/en-1342.txt        # y los demás
+php bin/medir.php datos/dinamicos/mis-libros/medicion/en-1342.txt pruebas/datos/real/en-1342.tsv [más pares…] [--modo=auto|parrafos|largo] [--detalle]
 ```
 
 Cada pregunta trae **claves**: palabras que solo salen en el pasaje que la responde (`pregunta<TAB>clave|clave`). De las claves sale la respuesta correcta: los capítulos donde aparece alguna. Si son 1, 2 o 3, la pregunta es válida; si no aparece o está en más de 3, no distingue nada y se descarta (el script lo dice). Las claves casi nunca están en la pregunta, así que no se mide una coincidencia de palabras sino si la búsqueda llega al pasaje por lo que la pregunta describe. Se cuenta:
@@ -54,9 +54,9 @@ Son muestras chicas (4 a 12 preguntas por libro, escritas por quien programó la
 1. **La búsqueda para libros largos ayuda, pero no donde más hace falta.** Mejora 12 puntos el capítulo a la primera. Pero el umbral de «libro largo» cuenta pasajes (1.000), y *紅樓夢* tiene 2,5 MB en solo 383 párrafos (de unos 6 KB cada uno): el chat lo trata como libro corto y acierta 3 de 8. Forzando el modo largo acierta 7 de 8 (con 53 ms por pregunta). **Arreglado:** `Ajustes::esLargo` mira también el tamaño (200.000 caracteres); con eso *紅樓夢* acierta 7 de 8.
 2. **Los números de capítulo que se repiten por partes se mezclan.** En *Madame Bovary* y *Buddenbrooks* cada parte empieza otra vez en «Capítulo I»: el libro tiene 35 y 97 capítulos y el chat ve 15 y 15, porque identifica los capítulos por su etiqueta. Lo mismo pasa con el *Quijote*. La cita sale con un capítulo equivocado y el voto por capítulo suma pasajes de partes distintas. **Arreglado:** una etiqueta repetida se numera («Chapter I · 2»); ahora se ven 35 y 97 capítulos.
 3. **El chino pone mal los títulos.** En *紅樓夢* los capítulos tienen el título pegado al texto sin línea en blanco, y `Gutenberg::convertir` pega hasta 4 líneas al título: en el archivo, el «título» del capítulo 4 es el primer párrafo entero. Se leen 43 capítulos y el libro tiene unos 120. **Mejorado, no resuelto:** un encabezado chino que ya trae su título no se come las líneas de abajo, el separador de guiones se ignora y «第三回» pegado a la línea de arriba abre capítulo; se leen 51. Esa edición tiene además encabezados partidos a mitad de oración («…第四回» al final de una línea), que se toman por capítulo: hace falta preparar ese libro a mano.
-4. **La ortografía anterior a 1918 en ruso no se encuentra con una pregunta moderna.** «Герберштейн» no está en el libro; sí «Герберштейнъ». **Arreglado:** `datos/plegado.tsv` pliega ѣ, ѳ, ѵ e і, y la terminación «ъ» se quita como un sufijo; con eso el capítulo a la primera pasa de 2/4 a 3/4 y entre los tres primeros de 3/4 a 4/4.
+4. **La ortografía anterior a 1918 en ruso no se encuentra con una pregunta moderna.** «Герберштейн» no está en el libro; sí «Герберштейнъ». **Arreglado:** `datos/estaticos/plegado.tsv` pliega ѣ, ѳ, ѵ e і, y la terminación «ъ» se quita como un sufijo; con eso el capítulo a la primera pasa de 2/4 a 3/4 y entre los tres primeros de 3/4 a 4/4.
 5. **El inglés va mal con nombres propios que están en todas partes.** En *Pride and Prejudice* (`cap 1°` 2/12) casi todas las preguntas mencionan a Elizabeth, Darcy o Mr. Bennet, que aparecen en los 61 capítulos: no distinguen nada y gana lo demás. Se probó pesar cada término de la pregunta por cuántos capítulos lo tienen (1 + ln((capítulos + 1) / (capítulos con el término + 1)), también con exponentes 0,5, 2 y 3) al elegir el capítulo: en los ocho libros el capítulo a la primera quedó entre −3 y +1 preguntas de las 66, y el capítulo entre los tres primeros bajó en varios (hasta 8 de 10 a 7 de 10 en francés y de 8/8 a 6/8 en italiano). No se incorporó: con tan pocas preguntas no se distingue de ruido y empeora más libros de los que mejora.
-6. **Arreglado en este cambio:** el alemán de Gutenberg escribe «Erstes Kapitel» (la palabra va antes de «Kapitel»): no se detectaba ningún capítulo (0 de 97). Ahora `datos/idiomas/de.tsv` trae un `capitulo-regex` para eso.
+6. **Arreglado en este cambio:** el alemán de Gutenberg escribe «Erstes Kapitel» (la palabra va antes de «Kapitel»): no se detectaba ningún capítulo (0 de 97). Ahora `datos/estaticos/idiomas/de.tsv` trae un `capitulo-regex` para eso.
 
 ## Qué sigue
 

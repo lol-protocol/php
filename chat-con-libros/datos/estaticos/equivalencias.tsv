@@ -1,7 +1,7 @@
 # Equivalencias entre idiomas: términos comunes de un libro (personas, lugares, objetos, naturaleza, ideas y unos pocos verbos).
 # Sirven para preguntar en un idioma distinto al del libro: «What did the letter say?» sobre un libro en español busca «carta».
 # Una línea por concepto; cada campo es «código:palabra|otra palabra» y los campos van separados por un tabulador. Las palabras
-# pasan por el perfil de su idioma (datos/idiomas/<código>.tsv), así que valen con o sin acentos y en singular o plural; de los
+# pasan por el perfil de su idioma (datos/estaticos/idiomas/<código>.tsv), así que valen con o sin acentos y en singular o plural; de los
 # verbos van las formas más comunes, porque la raíz sencilla de cada idioma no junta todas. En chino y japonés, una palabra de
 # dos o más caracteres se busca por sus pares de caracteres y una de uno, por su carácter.
 # Es un diccionario pequeño a propósito: no traduce, solo junta lo más común. Para un libro concreto no hace falta tocarlo:

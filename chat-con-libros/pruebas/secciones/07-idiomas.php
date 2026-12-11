@@ -14,7 +14,7 @@ use ChatLibros\Libro;
 use ChatLibros\Lineas;
 use ChatLibros\Normaliza;
 
-echo "Idiomas (perfiles, plegado, detección: datos/idiomas/*.tsv)\n";
+echo "Idiomas (perfiles, plegado, detección: datos/estaticos/idiomas/*.tsv)\n";
 comprobar('hay un perfil para cada uno de los 9 idiomas y uno genérico', count(Idioma::todos()) === 9 && Idioma::porCodigo('und') !== null
     && array_map(static fn (Idioma $i): string => $i->codigo, Idioma::todos()) === Idioma::CODIGOS);
 comprobar('un código sin perfil da el genérico, y uno que no es un código, null', Idioma::cargar('fi')->codigo === 'und' && Idioma::porCodigo('../etc') === null && Idioma::porCodigo('') === null);
@@ -35,7 +35,7 @@ comprobar('zh: las palabras latinas y las cifras dentro del texto se conservan',
 comprobar('ja: el hiragana corta el texto y el katakana se indexa', $por('ja', '手紙の内容') === ['手', '手紙', '紙', '内', '内容', '容'] && in_array('コン', $por('ja', 'コンピューター'), true));
 comprobar('un idioma sin perfil (und) tokeniza letras Unicode y no quita nada más', $por('und', 'Ukkoset kävelivät hiljaa') === ['ukkoset', 'kavelivat', 'hiljaa']);
 comprobar('tokeniza el cirílico y el griego (letras Unicode), no solo a-z', Idioma::generico()->palabras('Привет, мир! Γεια σου') === ['привет', 'мир', 'γεια', 'σου']);
-$detectar = static fn (string $f): string => Idioma::detectar((string) file_get_contents("$raiz/ejemplos/$f"))->codigo;
+$detectar = static fn (string $f): string => Idioma::detectar((string) file_get_contents("$raiz/datos/estaticos/ejemplos/$f"))->codigo;
 $detectados = [];
 foreach (Idioma::CODIGOS as $c) {
     $detectados[$c] = $detectar($c === 'es' ? 'muestra.txt' : "muestra-$c.txt");
@@ -63,7 +63,7 @@ comprobar('una frase que empieza como «Capítulo.» o «Chapters» no abre un c
     && Libro::desdeTexto("Capítulo. Y así se hizo.")->pasajes[0]['capitulo'] === 'Inicio');
 $muestras = [];
 foreach (Idioma::CODIGOS as $c) {
-    $muestras[$c] = Libro::desdeArchivo("$raiz/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt"));
+    $muestras[$c] = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt"));
 }
 comprobar('cada cuento tiene 10 pasajes en 3 capítulos y su idioma', count(array_filter($muestras, static fn (Libro $l, string $c): bool => count($l->pasajes) === 10
     && count(array_unique(array_column($l->pasajes, 'capitulo'))) === 3 && $l->idioma === $c, ARRAY_FILTER_USE_BOTH)) === 9);
@@ -72,7 +72,7 @@ comprobar('cada cuento tiene su título y su autor (fictícia en todos)', count(
 echo "Preguntas y respuestas en cada idioma\n";
 $conversadores = [];
 foreach (array_keys($muestras) as $c) {
-    $conversadores[$c] = Biblioteca::conversadorDeRuta($raiz, "$raiz/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt"));
+    $conversadores[$c] = Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt"));
 }
 $reglas = [
     'es' => ['hola', '¿Quién escribió este libro?', '¿Cómo se llama el libro?', '¿De qué trata?'],
@@ -111,9 +111,9 @@ comprobar('un libro en otro idioma no usa la paráfrasis, y «/original» lo exp
     && $conversadores['en']->responder('/original') === Idioma::cargar('en')->mensaje('estilo.no-disponible'));
 comprobar('los temas del resumen de un libro en chino son pares de caracteres', preg_match('/^《托马斯的时光》.*：(\S+?、){4}\S+?。/u', $conversadores['zh']->responder('这本书讲什么？')) === 1, $conversadores['zh']->responder('这本书讲什么？'));
 
-echo "Evaluación en cada idioma (pruebas/evaluacion-idiomas.tsv)\n";
+echo "Evaluación en cada idioma (pruebas/datos/evaluacion-idiomas.tsv)\n";
 $porLibro = [];
-foreach (Lineas::filasDelArchivo("$raiz/pruebas/evaluacion-idiomas.tsv") as [$ruta, $pregunta, $aceptables]) {
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv") as [$ruta, $pregunta, $aceptables]) {
     $porLibro[$ruta][] = [$pregunta, explode(',', $aceptables)];
 }
 $resumenEval = [];
@@ -137,9 +137,9 @@ foreach ($porLibro as $ruta => $preguntas) {
 echo '  ' . implode(', ', array_map(static fn (string $c, string $v): string => "$c $v", array_keys($resumenEval), $resumenEval)) . "\n";
 comprobar('la evaluación acierta al menos 7 de 8 preguntas en cada uno de los 8 idiomas', count($resumenEval) === 8 && $peor >= 7, json_encode($resumenEval) ?: '');
 
-echo "Vectores entre idiomas (pruebas/vectores-idiomas.tsv y vectores-libros.tsv)\n";
+echo "Vectores entre idiomas (pruebas/datos/vectores-idiomas.tsv y vectores-libros.tsv)\n";
 $filas = 0;
-foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-idiomas.tsv", 3) as [$codigo, $frase, $esperados]) {
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-idiomas.tsv", 3) as [$codigo, $frase, $esperados]) {
     $filas++;
     $obtenidos = implode(' ', Idioma::cargar($codigo)->terminos($frase));
     comprobar("$codigo: «" . mb_substr($frase, 0, 30) . '…»', $obtenidos === $esperados, "obtuve «{$obtenidos}»");
@@ -147,7 +147,7 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-idiomas.tsv", 3) as [$c
 comprobar('el archivo de frases tiene 28 filas', $filas === 28, (string) $filas);
 $filasLibros = 0;
 $libros = [];
-foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-libros.tsv") as $partes) {
+foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-libros.tsv") as $partes) {
     if ($partes[0] === '@libro') {
         [, $ruta, $codigo, $titulo, $autor, $n] = $partes;
         $libros[$ruta] = Libro::desdeArchivo("$raiz/$ruta");
@@ -165,4 +165,4 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/vectores-libros.tsv") as $partes
         comprobar("$ruta «{$pregunta}» → pasaje $pasaje, puntaje $puntaje", false, sprintf('obtuve %d, %.6f', $mejor['pasaje'], $mejor['puntaje']));
     }
 }
-comprobar("las $filasLibros preguntas de pruebas/vectores-libros.tsv dan el mismo pasaje y puntaje", $filasLibros === 64, (string) $filasLibros);
+comprobar("las $filasLibros preguntas de pruebas/datos/vectores-libros.tsv dan el mismo pasaje y puntaje", $filasLibros === 64, (string) $filasLibros);

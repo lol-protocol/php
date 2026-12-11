@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace ChatLibros;
 
 /**
- * Un diccionario pequeño de términos comunes entre idiomas (datos/equivalencias.tsv), para preguntar en un
+ * Un diccionario pequeño de términos comunes entre idiomas (datos/estaticos/equivalencias.tsv), para preguntar en un
  * idioma distinto al del libro: «What did the letter say?» sobre un libro en español busca «carta».
  *
  * No traduce: junta lo más común (personas, lugares, objetos, naturaleza, ideas y unos pocos verbos). Una palabra
  * que no está —el nombre de un personaje, por ejemplo— no se traduce, y la pregunta la busca tal cual. Cada palabra
  * del archivo pasa por el perfil de su idioma, así que se compara por su raíz. Una entrada que da más de un término
  * («old man», «come back») sirve solo para llegar a ella, no para salir de ella. Java hace lo mismo
- * (Equivalencias.java); pruebas/vectores-cruzados.tsv comprueba que den lo mismo.
+ * (Equivalencias.java); pruebas/datos/vectores-cruzados.tsv comprueba que den lo mismo.
  */
 final class Equivalencias
 {
@@ -23,10 +23,10 @@ final class Equivalencias
 
     private static ?self $estandar = null;
 
-    /** El diccionario de datos/equivalencias.tsv. */
+    /** El diccionario de datos/estaticos/equivalencias.tsv. */
     public static function estandar(): self
     {
-        return self::$estandar ??= self::desdeArchivo(dirname(__DIR__) . '/datos/equivalencias.tsv');
+        return self::$estandar ??= self::desdeArchivo(dirname(__DIR__) . '/datos/estaticos/equivalencias.tsv');
     }
 
     public static function desdeArchivo(string $ruta): self

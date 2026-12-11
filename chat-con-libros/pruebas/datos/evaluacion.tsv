@@ -1,5 +1,5 @@
 # pregunta	pasajes aceptables (números de pasaje, separados por comas; el primero es el 0)
-# Cada fila es una pregunta que una persona haría y los pasajes de ejemplos/muestra.txt que la responden.
+# Cada fila es una pregunta que una persona haría y los pasajes de datos/estaticos/ejemplos/muestra.txt que la responden.
 # Las pruebas miden en cuántas el primer o el segundo resultado es uno de los aceptables, con y sin sinónimos.
 ¿Qué decía el mensaje que recibió Tomás?	3,4
 ¿Por qué se detenía el reloj?	1

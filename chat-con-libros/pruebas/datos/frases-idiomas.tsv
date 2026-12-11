@@ -1,4 +1,4 @@
-# código	frase. Para cada una, pruebas/vectores-idiomas.tsv guarda los términos de búsqueda que salen (palabras normalizadas, sin las vacías y con la raíz). PHP y Java tienen que dar lo mismo.
+# código	frase. Para cada una, pruebas/datos/vectores-idiomas.tsv guarda los términos de búsqueda que salen (palabras normalizadas, sin las vacías y con la raíz). PHP y Java tienen que dar lo mismo.
 es	Los niños se burlaban del relojero, pero los viejos le llevaban sus relojes de bolsillo.
 es	¿Qué sintió Tomás al mirar el agua gris del puerto?
 es	El señor Núñez esperaba tranquilamente la llegada de los pingüinos.

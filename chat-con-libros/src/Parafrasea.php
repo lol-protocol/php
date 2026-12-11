@@ -9,7 +9,7 @@ namespace ChatLibros;
  *
  * Pasos: (1) elige la oración del pasaje que más tiene que ver con la pregunta (las palabras raras pesan más, una
  * pregunta vale la mitad) y recorta las muy largas a su cláusula principal; (2) la presenta con una frase según qué
- * se pregunta (por qué, quién, dónde: datos/idiomas/<código>.tsv), en el idioma de la pregunta; (3) si el libro trae
+ * se pregunta (por qué, quién, dónde: datos/estaticos/idiomas/<código>.tsv), en el idioma de la pregunta; (3) si el libro trae
  * una tabla de modernización (Modernizador), en el estilo «moderno» pone el texto en lenguaje actual y deja el original
  * debajo; en el «original» y en un libro sin tabla, lo muestra tal como está.
  *

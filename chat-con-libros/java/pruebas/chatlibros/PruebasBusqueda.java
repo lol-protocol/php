@@ -20,7 +20,7 @@ final class PruebasBusqueda {
         indiceLibro = new Indice(libro.pasajes().stream()
                 .map(p -> Normaliza.terminos(p.texto())).toList());
         int filas = 0;
-        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores.tsv"))) {
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores.tsv"))) {
             Indice.Resultado mejor = indiceLibro.buscar(sinonimos.expandir(Normaliza.terminos(campos[0])), 1).get(0);
             filas++;
             String obtenido = String.format(Locale.ROOT, "%.6f", mejor.puntaje());
