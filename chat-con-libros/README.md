@@ -93,7 +93,7 @@ repositorio, porque la mayoría tiene derechos de autor.
   para la raíz, cómo se escriben «Título», «Autor» y «Capítulo», las frases con que se pregunta
   por el saludo, la ayuda, el autor, el título o el resumen, y los mensajes de respuesta. PHP y
   Java leen los mismos archivos.
-- **Letras:** `datos/plegado.tsv` dice cómo se pliega cada letra (é → e, ñ → n, ß → ss, ё → е), sin
+- **Letras:** `datos/plegado.tsv` dice cómo se pliega cada letra (é → e, ñ → n, ß → ss, ё → е, y ѣ → е, ѳ → ф, ѵ e і → и de la ortografía rusa anterior a 1918), sin
   depender de la extensión `intl` de PHP. Todo lo que sea letra o cifra Unicode se indexa, así que
   el cirílico, el griego o el hangul también (sin perfil, pero con sus palabras enteras).
 - **Detección:** por la escritura (kana → japonés, ideogramas → chino, cirílico → ruso) y, en
