@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controllers\Concerns;
 
-use App\Support\ErrorPage;
-use App\Support\Textos;
+use App\Support\Web\ErrorPage;
+use App\Support\Nucleo\Textos;
 
 /** The answers a controller gives: the standard read action, the error pages and the redirect. */
 trait ConRespuestas

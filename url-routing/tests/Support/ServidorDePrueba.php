@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Support;
 
-use App\Support\Database;
-use App\Support\Migrator;
+use App\Support\Datos\Database;
+use App\Support\Datos\Migrator;
 
 /**
  * A real HTTP server for a test class: both sites on seeded SQLite files, served by PHP's built-in server, so

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Routing;
 
-use App\Support\Retiros;
-use App\Support\ResumenDeError;
+use App\Support\Dominio\Retiros;
+use App\Support\Nucleo\ResumenDeError;
 
 /** Calls the controller a route resolved to, and turns whatever goes wrong into the response of the error callback. */
 final class Controlador

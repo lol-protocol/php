@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\AccessPolicy;
-use App\Support\Config;
+use App\Support\Seguridad\AccessPolicy;
+use App\Support\Nucleo\Config;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -177,7 +177,7 @@ class AccessPolicyTest extends TestCase
         $cuerpo = AccessPolicy::ocultar();
 
         $this->assertSame(404, http_response_code());
-        $this->assertSame(\App\Support\ErrorPage::page(404, \App\Support\ErrorPage::NOT_FOUND), $cuerpo);
+        $this->assertSame(\App\Support\Web\ErrorPage::page(404, \App\Support\Web\ErrorPage::NOT_FOUND), $cuerpo);
     }
 
     public function testAskingForCredentialsWithATokenIsA401(): void
@@ -197,7 +197,7 @@ class AccessPolicyTest extends TestCase
         $cuerpo = AccessPolicy::pedirCredenciales();
 
         $this->assertSame(404, http_response_code());
-        $this->assertSame(\App\Support\ErrorPage::page(404, \App\Support\ErrorPage::NOT_FOUND), $cuerpo);
+        $this->assertSame(\App\Support\Web\ErrorPage::page(404, \App\Support\Web\ErrorPage::NOT_FOUND), $cuerpo);
     }
 
     /** The 404 of a hidden page is the one BaseController sends for a missing one, byte for byte. */

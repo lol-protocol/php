@@ -7,7 +7,7 @@ namespace App\Controllers\Genealogy;
 use App\Controllers\BaseController;
 use App\Repositories\Genealogy\PersonaRepository;
 use App\Support\Privacidad;
-use App\Support\ServiceLocator;
+use App\Support\Nucleo\ServiceLocator;
 
 /**
  * Persona — 10-digit id. A living persona is hidden from anyone but the owner

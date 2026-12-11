@@ -1,4 +1,4 @@
-<?php use App\Support\Etiquetas; ob_start(); ?>
+<?php use App\Support\Dominio\Etiquetas; ob_start(); ?>
 <h1>Mis órdenes</h1>
 <?php $activa = 2; include __DIR__ . '/_nav.php'; ?>
 <?php if ($ordenes === []): ?>

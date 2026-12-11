@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\Router;
-use App\Support\UrlHelper;
+use App\Support\Rutas\Router;
+use App\Support\Web\UrlHelper;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

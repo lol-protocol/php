@@ -6,7 +6,7 @@ namespace App\Controllers\POS;
 
 use App\Controllers\BaseController;
 use App\Repositories\POS\OrdenRepository;
-use App\Support\AccessPolicy;
+use App\Support\Seguridad\AccessPolicy;
 
 /**
  * /{codigo}/ — 16 random digits (ordenes.codigo), never the order's row id.

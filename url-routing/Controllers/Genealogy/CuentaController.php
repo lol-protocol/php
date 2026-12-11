@@ -166,7 +166,7 @@ class CuentaController extends BaseController
                     throw new \DomainException('La vigencia es un número de días, de 1 a 90.');
                 }
                 $entrega = (new EntregaRepository($this->db()))->crear($persona, (int)$dias);
-                $base = rtrim((string)\App\Support\Config::get('SITE_URL_GENEALOGY', ''), '/');
+                $base = rtrim((string)\App\Support\Nucleo\Config::get('SITE_URL_GENEALOGY', ''), '/');
                 if ($base === '') {
                     $base = (($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://') . (string)($_SERVER['HTTP_HOST'] ?? 'localhost');
                 }

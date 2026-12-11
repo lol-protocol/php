@@ -6,7 +6,7 @@ namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
 use App\Repositories\Genealogy\ColeccionRepository;
-use App\Support\GedcomExporter;
+use App\Support\Dominio\GedcomExporter;
 
 /**
  * Coleccion (family tree) — 7-digit id. A public tree is open to anyone; a

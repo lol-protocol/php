@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Routing;
 
-use App\Support\ErrorPage;
-use App\Support\Logger;
-use App\Support\Textos;
+use App\Support\Web\ErrorPage;
+use App\Support\Nucleo\Logger;
+use App\Support\Nucleo\Textos;
 
 /** The pages the router answers with when nothing matches or something fails. */
 final class Respuestas

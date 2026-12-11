@@ -1,4 +1,4 @@
-<?php use App\Support\Etiquetas; ob_start(); $activa = 0; include __DIR__ . '/_cabecera.php'; ?>
+<?php use App\Support\Dominio\Etiquetas; ob_start(); $activa = 0; include __DIR__ . '/_cabecera.php'; ?>
 <h2>Sucesos que documenta</h2>
 <?php if ($sucesos === []): ?>
 <p class="vacio">No se ha vinculado a ningún suceso.</p>

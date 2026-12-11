@@ -2,7 +2,7 @@
 
 El proyecto no tiene cuentas de usuario (es un addon de un solo operador), así que hay **una sola identidad con privilegios: el propietario**. Se identifica con un secreto compartido, `OWNER_TOKEN`. Todo lo que es privado exige ser el propietario; el resto es público.
 
-La lógica está en [`Support/AccessPolicy.php`](../Support/AccessPolicy.php) y los controladores la usan a través de tres métodos de `BaseController`: `soloPropietario()`, `pedirPropietario()` y `exigirPropietario()`.
+La lógica está en [`Support/Seguridad/AccessPolicy.php`](../Support/Seguridad/AccessPolicy.php) y los controladores la usan a través de tres métodos de `BaseController`: `soloPropietario()`, `pedirPropietario()` y `exigirPropietario()`.
 
 ## Qué es privado y cómo responde
 
@@ -129,7 +129,7 @@ que prometen las secciones 5 y 6 del borrador de
   así no está entero a la vista en una captura ni a espaldas de quien mira la pantalla.
   Las dos primeras dejan la página en 410 para quien no es el propietario, con
   todas sus acciones (el chequeo está en el router, antes del controlador:
-  `Support/Retiros.php`), y la sacan del sitemap y de la búsqueda (`/b/`) de los
+  `Support/Dominio/Retiros.php`), y la sacan del sitemap y de la búsqueda (`/b/`) de los
   visitantes. La cola dice cuántos días lleva esperando cada pedido pendiente. Rechazar la vuelve a mostrar,
   salvo que otro pedido la mantenga oculta.
 - **Sólo se pide sobre lo que un visitante ve.** Un suceso o un registro que
@@ -150,7 +150,7 @@ que prometen las secciones 5 y 6 del borrador de
   responde 429 con `Retry-After`) y un campo trampa (`sitio_web`, invisible) que
   descarta al bot dándole la misma respuesta que a una persona.
 - **El filtro marca el texto, nunca lo bloquea.** Al recibir un pedido, el texto
-  pasa por `defamatory-content-review` (`Support/FiltroPedidos.php`, que carga la
+  pasa por `defamatory-content-review` (`Support/Dominio/FiltroPedidos.php`, que carga la
   librería de la carpeta hermana o de `FILTRO_DIFAMACION_DIR`, sin Composer) y lo que
   encuentra («insulto», «acusación de delito», «dato personal (RUT)»…) queda en
   `pedidos_retiro.marcas` y se muestra en `/0/3/` como «El filtro encontró». Es un

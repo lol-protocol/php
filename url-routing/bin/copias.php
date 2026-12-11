@@ -41,8 +41,8 @@ declare(strict_types=1);
  * check or a restoration failed (what failed goes to stderr, and the other sites are still copied), 2 usage error.
  */
 
-use App\Support\Config;
-use App\Support\Copias;
+use App\Support\Nucleo\Config;
+use App\Support\Operacion\Copias;
 
 require __DIR__ . '/../vendor/autoload.php';
 

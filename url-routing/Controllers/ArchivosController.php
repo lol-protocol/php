@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Repositories\SitemapRepository;
-use App\Support\Config;
-use App\Support\HostParser;
-use App\Support\RespuestaCondicional;
-use App\Support\ServiceLocator;
-use App\Support\SitemapEstado;
+use App\Support\Nucleo\Config;
+use App\Support\Web\HostParser;
+use App\Support\Web\RespuestaCondicional;
+use App\Support\Nucleo\ServiceLocator;
+use App\Support\Rutas\SitemapEstado;
 
 /**
  * /robots.txt, /sitemap.xml (an index) and /sitemap/{tipo}/{n}.xml, where

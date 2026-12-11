@@ -1,4 +1,4 @@
-<?php use App\Support\Etiquetas; ob_start(); $activa = 0; include __DIR__ . '/_cabecera.php'; ?>
+<?php use App\Support\Dominio\Etiquetas; ob_start(); $activa = 0; include __DIR__ . '/_cabecera.php'; ?>
 <dl class="ficha">
     <dt>Nacimiento</dt>
     <dd>

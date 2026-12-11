@@ -1,5 +1,5 @@
 <?php
-use App\Support\Cart;
+use App\Support\Dominio\Cart;
 
 $sitio = 'Contrastocolor';
 $tiposBusqueda = [8 => t('tipo.productos'), 4 => t('tipo.categorias'), 7 => t('tipo.colecciones'), 6 => t('tipo.etiquetas'), 5 => t('tipo.atributos')];

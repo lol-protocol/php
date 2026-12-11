@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controllers\Concerns;
 
-use App\Support\ErrorPage;
-use App\Support\Flash;
-use App\Support\ServiceLocator;
-use App\Support\Textos;
+use App\Support\Web\ErrorPage;
+use App\Support\Web\Flash;
+use App\Support\Nucleo\ServiceLocator;
+use App\Support\Nucleo\Textos;
 
 /** What a request carries and must prove: CSRF token, ids, POST fields, the HTTP method, flash messages. */
 trait ConPeticion

@@ -8,7 +8,7 @@ use App\Repositories\Repository;
 
 /**
  * Pedidos de retiro (/r/{id}/) and what the owner decided about each one (/0/3/). A page with a
- * pedido 'oculto' or 'retirado' is withheld from visitors (Support/Retiros.php) and left out of the
+ * pedido 'oculto' or 'retirado' is withheld from visitors (Support/Dominio/Retiros.php) and left out of the
  * sitemap. Every change of state is appended to pedido_retiro_eventos, which is never updated: it is
  * the record to answer a complaint with.
  */
@@ -93,7 +93,7 @@ final class RetiroRepository extends Repository
 
     /**
      * Stores a new pedido ('pendiente', with its 'recibido' event) and returns its number. $marcas is what the
-     * filter found in $detalle (see Support/FiltroPedidos.php), for whoever reviews it.
+     * filter found in $detalle (see Support/Dominio/FiltroPedidos.php), for whoever reviews it.
      *
      * The number is MAX(id) + 1, and two people asking at the same moment read the same maximum: the second
      * INSERT then breaks the primary key. That person must not get an error page, because the complaint would

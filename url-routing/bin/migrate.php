@@ -13,9 +13,9 @@ declare(strict_types=1);
  * deliberately no shared DB_DSN — see docs/DATABASE.md.
  */
 
-use App\Support\Config;
-use App\Support\Database;
-use App\Support\Migrator;
+use App\Support\Nucleo\Config;
+use App\Support\Datos\Database;
+use App\Support\Datos\Migrator;
 
 require __DIR__ . '/../vendor/autoload.php';
 

@@ -1,4 +1,4 @@
-<?php use App\Support\Etiquetas; ob_start(); $activa = 3; include __DIR__ . '/_cabecera.php'; ?>
+<?php use App\Support\Dominio\Etiquetas; ob_start(); $activa = 3; include __DIR__ . '/_cabecera.php'; ?>
 <?php if ($vinculos === []): ?>
 <p class="vacio">Sin vínculos registrados.</p>
 <?php else: ?>

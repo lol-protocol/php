@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Support;
 
-use App\Support\Database;
-use App\Support\Migrator;
+use App\Support\Datos\Database;
+use App\Support\Datos\Migrator;
 
 /**
  * Migrated + seeded databases for tests, on every engine available:

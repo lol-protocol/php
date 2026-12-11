@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Concerns;
 
-use App\Support\ServiceLocator;
+use App\Support\Nucleo\ServiceLocator;
 
 /** The listing/search page of either site, and the fragment a listing can answer with. */
 trait ConListado

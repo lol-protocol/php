@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\Textos;
+use App\Support\Nucleo\Textos;
 use PHPUnit\Framework\TestCase;
 
 /** The texts in each language (lang/{código}.php): what t() says, and that no table drifts from Spanish, the source. */

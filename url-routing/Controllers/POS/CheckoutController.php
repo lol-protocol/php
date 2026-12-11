@@ -8,8 +8,8 @@ use App\Controllers\BaseController;
 use App\Repositories\POS\OrdenRepository;
 use App\Repositories\POS\ProductoRepository;
 use App\Repositories\POS\SinStock;
-use App\Support\Cart;
-use App\Support\SessionManager;
+use App\Support\Dominio\Cart;
+use App\Support\Seguridad\SessionManager;
 
 /**
  * /p/ — the purchase: summary (/p/), shipping address (/p/1/), payment

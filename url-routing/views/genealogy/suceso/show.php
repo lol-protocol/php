@@ -1,4 +1,4 @@
-<?php use App\Support\Etiquetas; ob_start(); ?>
+<?php use App\Support\Dominio\Etiquetas; ob_start(); ?>
 <h1><?= esc(Etiquetas::suceso($suceso['tipo'])) ?></h1>
 <p class="sub"><?= esc(fecha($suceso['fecha'])) ?>
 <?php if ($suceso['lugar_ruta'] !== null): ?>

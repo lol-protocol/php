@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Concerns;
 
-use App\Support\AccessPolicy;
+use App\Support\Seguridad\AccessPolicy;
 use App\Support\Privacidad;
 
 /** Who is asking: the owner (see AccessPolicy) or a visitor, and what each may see. */

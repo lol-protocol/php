@@ -1,4 +1,4 @@
-<?php use App\Support\Etiquetas; /* Expects $eventos. */ ?>
+<?php use App\Support\Dominio\Etiquetas; /* Expects $eventos. */ ?>
 <?php if ($eventos === []): ?>
 <p class="vacio">Sin movimientos todavía.</p>
 <?php else: ?>

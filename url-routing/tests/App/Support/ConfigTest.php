@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\Config;
+use App\Support\Nucleo\Config;
 use PHPUnit\Framework\TestCase;
 
 class ConfigTest extends TestCase

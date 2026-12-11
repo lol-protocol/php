@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\RateLimiter;
+use App\Support\Seguridad\RateLimiter;
 use PHPUnit\Framework\TestCase;
 
 class RateLimiterTest extends TestCase

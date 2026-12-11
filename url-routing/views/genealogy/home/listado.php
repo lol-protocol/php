@@ -1,4 +1,4 @@
-<?php use App\Support\Etiquetas; ob_start(); ?>
+<?php use App\Support\Dominio\Etiquetas; ob_start(); ?>
 <?php
 $nombres = ['persona' => 'Personas', 'suceso' => 'Sucesos', 'registro' => 'Registros', 'coleccion' => 'Colecciones',
     'grupo' => 'Apellidos', 'organizacion' => 'Organizaciones'];

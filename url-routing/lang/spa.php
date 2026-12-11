@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Los textos en español: la fuente. Cada idioma activo con traducción tiene su lang/{código}.php con las mismas claves
- * y las mismas {marcas} (TextosTest lo comprueba). Ver Support/Textos.php.
+ * y las mismas {marcas} (TextosTest lo comprueba). Ver Support/Nucleo/Textos.php.
  */
 return [
     // Encabezado y pie de todas las páginas

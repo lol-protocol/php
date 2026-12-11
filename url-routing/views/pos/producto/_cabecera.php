@@ -10,7 +10,7 @@ if ($activa === 0) {
     $estructurado = [
         '@type' => 'Product',
         'name' => $producto['nombre'],
-        'url' => \App\Support\HostParser::origen() . enlace('producto', $producto['id']),
+        'url' => \App\Support\Web\HostParser::origen() . enlace('producto', $producto['id']),
         'offers' => [
             '@type' => 'Offer',
             'price' => number_format($producto['precio_centavos'] / 100, 2, '.', ''),

@@ -6,9 +6,9 @@ namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
 use App\Repositories\Genealogy\EntregaRepository;
-use App\Support\Config;
-use App\Support\ErrorPage;
-use App\Support\RateLimiter;
+use App\Support\Nucleo\Config;
+use App\Support\Web\ErrorPage;
+use App\Support\Seguridad\RateLimiter;
 
 /**
  * /e/{token}/ — where a persona reads, with a key, what the site holds about her, including what it hides from a

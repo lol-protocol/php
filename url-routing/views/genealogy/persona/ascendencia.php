@@ -1,4 +1,4 @@
-<?php use App\Support\Etiquetas; ob_start(); $activa = 1; include __DIR__ . '/_cabecera.php'; ?>
+<?php use App\Support\Dominio\Etiquetas; ob_start(); $activa = 1; include __DIR__ . '/_cabecera.php'; ?>
 <?php if ($ancestros === []): ?>
 <p class="vacio">Sin antepasados registrados.</p>
 <?php else: ?>
