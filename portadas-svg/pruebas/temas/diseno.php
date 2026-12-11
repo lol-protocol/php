@@ -5,6 +5,7 @@ declare(strict_types=1);
 use PortadasSvg\Apoyo\Rutas;
 use PortadasSvg\Dibujo\Color;
 use PortadasSvg\Dibujo\Plantilla;
+use PortadasSvg\Libro\Lectura\LectorDeFormato;
 use PortadasSvg\Libro\Libro;
 use PortadasSvg\Libro\Lista;
 use PortadasSvg\Salida\Generador;
@@ -38,7 +39,7 @@ return [
         $libro = libroDeEjemplo(['formato' => 'Bolsillo']);
         aproximado(110.0, $libro->formato->ancho);
         aproximado(178.0, $libro->formato->alto);
-        foreach (Libro::FORMATOS as $nombre => [$ancho, $alto]) {
+        foreach (LectorDeFormato::FORMATOS as $nombre => [$ancho, $alto]) {
             aproximado($ancho, libroDeEjemplo(['formato' => $nombre])->formato->ancho);
             aproximado($alto, libroDeEjemplo(['formato' => $nombre])->formato->alto);
         }
