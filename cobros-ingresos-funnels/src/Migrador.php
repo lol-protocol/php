@@ -9,7 +9,7 @@ use RuntimeException;
 
 /**
  * Migraciones versionadas: cada archivo NNN_descripcion.sql de
- * database/migraciones es un cambio de esquema, y la tabla
+ * datos/estaticos/migraciones es un cambio de esquema, y la tabla
  * migraciones_aplicadas recuerda cuales ya corrieron en esta base.
  *
  * Antes la unica forma de tener el esquema era bin/recrear_con_datos_de_ejemplo.php, que
@@ -30,7 +30,7 @@ final class Migrador
     private const CANDADO = 20240601;
 
     public function __construct(
-        private readonly string $directorio = __DIR__ . '/../database/migraciones'
+        private readonly string $directorio = __DIR__ . '/../datos/estaticos/migraciones'
     ) {
     }
 
