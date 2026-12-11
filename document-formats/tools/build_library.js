@@ -15,8 +15,8 @@ const ROOT = path.join(__dirname, '..');
 const OUTPUT = path.join(ROOT, 'app', 'document-formats.js');
 
 // Order matters: a file may use at load time only what an earlier one defines.
-const MODULES = ['utils', 'csv', 'catalog', 'loader', 'searcher', 'converter', 'generator', 'validator', 'statistics',
-    'batch', 'localization', 'margins', 'devices', 'specifications', 'facade', 'messages', 'exports'];
+const MODULES = ['utils', 'csv', 'catalog', 'loader', 'searcher', 'converter', 'page-margins', 'generator', 'validator', 'statistics',
+    'batch', 'language-settings', 'translation-tree', 'localization', 'margins', 'devices', 'specifications', 'facade', 'messages', 'exports'];
 
 const HEADER = `/**
  * Document Formats Database - JavaScript library

@@ -1,11 +1,11 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .nvmrc	Pins Node 22, the version CI uses.	1	1	Otro			no	no		n/a	📄
-CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	151	126	Markdown			no	no		n/a	📄
+CHANGELOG.md	What changed, newest first, with the pull request that carries the details.	155	130	Markdown			no	no		n/a	📄
 README.md	What the module is, how to load the data from JavaScript or SQL, run the demo and the tests, the columns, the standards and the accessibility notes.	423	351	Markdown			no	no	💬🗃️🧪📏🔣⚠📄	n/a	📄🔣
 api_reference.json	Specification of a REST API over the schema (/formats, /formats/search, /countries/{code}/formats…). No server is included.	407	407	JSON			no	no		n/a	📄
 app/demo.css	Styles of the demo: light and dark colors, responsive grids (down to 320 px), right-to-left, print and reduced motion.	627	531	CSS		80	sí	no		sí	💬🧪📏
 app/demo.js	The demo page: its tabs, lists, filters, comparison, converter, language switch, copy-link button and address state.	791	647	JavaScript	Node 22	70	sí	no	🔍	sí	💬🧪📏🔣
-app/document-formats.js	The library: CSV loader and parser, FormatConverter, FormatSearcher, FormatValidator, FormatStatistics, DocumentGenerator, FormatBatchProcessor, LocalizationManager, BookMarginManager, ScreenDeviceManager and SpecificationManager.	1499	1088	JavaScript	Node 22	80	sí	no		sí	💬🧪📏
+app/document-formats.js	The library: CSV loader and parser, FormatConverter, FormatSearcher, FormatValidator, FormatStatistics, DocumentGenerator, FormatBatchProcessor, LocalizationManager, BookMarginManager, ScreenDeviceManager and SpecificationManager.	1535	1102	JavaScript	Node 22	80	sí	no		sí	💬🧪📏
 app/index.html	The demo page: landmarks, five tabs, labelled fields and the script and style tags. No inline CSS or JavaScript.	235	211	HTML		70	sí	no	📄	sí	💬🧪📏🔣
 app/tabs.js	The Tabs class: the WAI-ARIA tabs pattern (arrow keys, Home, End, reversed in right-to-left pages).	70	50	JavaScript	Node 22	100	sí	no		sí	💬🧪
 app/translations/ar.json	All the interface strings of the demo in Arabic, with the plural forms Arabic uses.	228	228	JSON			no	no		n/a	📄
@@ -90,9 +90,9 @@ src/csv.js	The CSV reader: splits lines and records (quotes, line breaks), conve
 src/devices.js	ScreenDeviceManager: monitors, phones, tablets and e-readers.	103	78	JavaScript	Node 22	100	sí	no		sí	💬🧪
 src/exports.js	What `require()` gives in Node. In the browser the library is a set of globals, and this is skipped.	39	37	JavaScript	Node 22	75	sí	no		no	💬
 src/facade.js	DocumentFormats: loads the catalogs and wires every manager in one call.	38	29	JavaScript	Node 22	65	sí	no		no	💬📏
-src/generator.js	DocumentGenerator: HTML and print CSS for a given page size.	151	118	JavaScript	Node 22	80	sí	no		sí	💬🧪📏
+src/generator.js	DocumentGenerator: HTML and print CSS for a given page size.	129	101	JavaScript	Node 22	80	sí	no		sí	💬🧪📏
 src/loader.js	FormatLoader, the list of catalog files and loadFormatCatalogs(), which loads them all and adds the region of each row.	93	61	JavaScript	Node 22	100	sí	no		sí	💬🧪
-src/localization.js	LocalizationManager: the interface language, its strings, plural forms, numbers and units.	214	158	JavaScript	Node 22	55	sí	no		no	💬📏
+src/localization.js	LocalizationManager: the interface language, its strings, plural forms, numbers and units.	164	120	JavaScript	Node 22	55	sí	no		no	💬📏
 src/margins.js	BookMarginManager: typical margins per book format.	52	38	JavaScript	Node 22	100	sí	no		sí	💬🧪
 src/messages.js	Paper type names and message templates for the interface.	16	7	JavaScript	Node 22	90	sí	no		sí	💬🧪📏
 src/searcher.js	FormatSearcher: search by name, country, category and region, with translated words.	92	71	JavaScript	Node 22	100	sí	no		sí	💬🧪
