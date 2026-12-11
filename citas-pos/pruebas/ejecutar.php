@@ -81,14 +81,13 @@ function temporal(): string
     return $dir;
 }
 
-/** Una copia del proyecto para romperla: bin/, datos/, juego/, prototipo/, salida/ y revisiones.csv. */
+/** Una copia del proyecto para romperla: bin/, datos/, web/ y generado/. */
 function proyecto(): string
 {
     $dir = temporal();
-    foreach (['bin', 'datos', 'juego', 'prototipo', 'salida'] as $carpeta) {
+    foreach (['bin', 'datos', 'web', 'generado'] as $carpeta) {
         copiar(RAIZ . '/' . $carpeta, $dir . '/' . $carpeta);
     }
-    copy(RAIZ . '/revisiones.csv', $dir . '/revisiones.csv');
     return $dir;
 }
 
@@ -136,9 +135,9 @@ function rechaza(array $r, string $trozo): void
 function romperFrase(string $script, callable $cambio, string $trozo): void
 {
     $dir = proyecto();
-    $e = leerJson($dir . '/datos/ejemplos.json');
+    $e = leerJson($dir . '/datos/estaticos/ejemplos.json');
     $e['ejemplos'][0]['frases'][0] = $cambio($e['ejemplos'][0]['frases'][0]);
-    escribirJson($dir . '/datos/ejemplos.json', $e);
+    escribirJson($dir . '/datos/estaticos/ejemplos.json', $e);
     rechaza(correr($dir . '/bin/' . $script), $trozo);
 }
 
@@ -212,7 +211,7 @@ $pruebas['Los datos del repositorio pasan todos los comprobadores'] = function (
 };
 
 $pruebas['datos/idiomas.json tiene 30 idiomas, con códigos de 3 y de 2 letras únicos'] = function (): void {
-    $idiomas = leerJson(RAIZ . '/datos/idiomas.json')['idiomas'];
+    $idiomas = leerJson(RAIZ . '/datos/estaticos/idiomas.json')['idiomas'];
     igual(30, count($idiomas));
     foreach (['codigo' => '/^[a-z]{3}$/', 'codigo2' => '/^[a-z]{2}$/'] as $campo => $patron) {
         $valores = array_column($idiomas, $campo);
@@ -306,7 +305,7 @@ $pruebas['comprobar-citas: el mensaje dice «1 palabra» en singular'] = functio
     rechaza(validarCitas([verificada('spa-p3', ['texto' => 'Hola'])]), 'el texto tiene 1 palabra;');
 };
 $pruebas['datos/idiomas.json: solo el chino, el japonés y el tailandés van sin espacios'] = function (): void {
-    $sin = array_column(array_filter(leerJson(DATOS . '/idiomas.json')['idiomas'], static fn (array $i): bool => !empty($i['sin_espacios'])), 'codigo');
+    $sin = array_column(array_filter(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], static fn (array $i): bool => !empty($i['sin_espacios'])), 'codigo');
     sort($sin);
     igual(['jpn', 'tha', 'zho'], $sin);
 };
@@ -411,18 +410,18 @@ $pruebas['comprobar-citas rechaza una escritura que no es un código ISO 15924, 
 };
 $pruebas['render y prototipo rechazan un lang que cerraría el atributo (en las frases de prueba)'] = function (): void {
     $dir = proyecto();
-    $e = leerJson($dir . '/datos/ejemplos.json');
+    $e = leerJson($dir . '/datos/estaticos/ejemplos.json');
     $e['ejemplos'][0]['html'] = 'es" onfocus="alert(1)" x="';
-    escribirJson($dir . '/datos/ejemplos.json', $e);
+    escribirJson($dir . '/datos/estaticos/ejemplos.json', $e);
     rechaza(correr($dir . '/bin/render.php'), 'no es un valor válido para lang');
     rechaza(correr($dir . '/bin/prototipo.php'), 'no es un valor válido para lang');
 };
 $pruebas['render rechaza una cita aprobada con una escritura que inyectaría atributos, aunque el validador no la haya visto'] = function (): void {
     $dir = proyecto();
-    $c = leerJson($dir . '/datos/citas.json');
+    $c = leerJson($dir . '/datos/dinamicos/citas.json');
     $c['citas'][] = verificadaEnChino(['escritura' => 'x" onfocus="y']);
-    escribirJson($dir . '/datos/citas.json', $c);
-    file_put_contents($dir . '/revisiones.csv', "zho,cita,zho-v1,correcto,Ana,2026-10-26,\nzho,etiquetas,zho-v1,correcto,Ana,2026-10-26,\n", FILE_APPEND);
+    escribirJson($dir . '/datos/dinamicos/citas.json', $c);
+    file_put_contents($dir . '/datos/dinamicos/revisiones.csv', "zho,cita,zho-v1,correcto,Ana,2026-10-26,\nzho,etiquetas,zho-v1,correcto,Ana,2026-10-26,\n", FILE_APPEND);
     rechaza(correr($dir . '/bin/render.php'), 'no es un valor válido para lang');
 };
 
@@ -434,9 +433,9 @@ $pruebas['comprobar-revisiones rechaza revisar el texto o las etiquetas de una c
 };
 $pruebas['comprobar-revisiones: una cita con texto admite revisar el texto, y sin etiquetas aún no admite revisar las etiquetas'] = function (): void {
     $dir = proyecto();
-    $c = leerJson($dir . '/datos/citas.json');
+    $c = leerJson($dir . '/datos/dinamicos/citas.json');
     $c['citas'][] = verificada('spa-v2', ['texto' => 'Una frase de prueba con seis palabras']);
-    escribirJson($dir . '/datos/citas.json', $c);
+    escribirJson($dir . '/datos/dinamicos/citas.json', $c);
     pasa(validarRevisiones("spa,cita,spa-v2,correcto,Ana,2026-10-26,\n", proyecto: $dir), '1 fila(s)');
     rechaza(validarRevisiones("spa,etiquetas,spa-v2,correcto,Ana,2026-10-26,\n", proyecto: $dir), 'aún no tiene etiquetas que revisar');
 };
@@ -485,7 +484,7 @@ $pruebas['comprobar-revisiones rechaza una cabecera incorrecta'] = function (): 
 
 // Los documentos repiten datos y reglas del código: que no se desalineen sin que nada falle.
 $pruebas['CRITERIOS.md: la tabla de idiomas coincide con datos/idiomas.json'] = function (): void {
-    $doc = (string) file_get_contents(RAIZ . '/CRITERIOS.md');
+    $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
     preg_match_all('/`([a-z]{3})` · `([a-z]{2})` \| ([^|]+?) \|/u', $doc . ' |', $m, PREG_SET_ORDER);
     $enDoc = [];
     foreach ($m as [, $c3, $c2, $nombre]) {
@@ -497,7 +496,7 @@ $pruebas['CRITERIOS.md: la tabla de idiomas coincide con datos/idiomas.json'] = 
         $enDoc[$c3] = [$c2, trim($nombre)];
     }
     $enDatos = [];
-    foreach (leerJson(RAIZ . '/datos/idiomas.json')['idiomas'] as $i) {
+    foreach (leerJson(RAIZ . '/datos/estaticos/idiomas.json')['idiomas'] as $i) {
         $enDatos[$i['codigo']] = [$i['codigo2'], $i['nombre']];
     }
     ksort($enDoc);
@@ -505,8 +504,8 @@ $pruebas['CRITERIOS.md: la tabla de idiomas coincide con datos/idiomas.json'] = 
     igual($enDatos, $enDoc, 'la tabla de idiomas de CRITERIOS.md no coincide con datos/idiomas.json');
 };
 $pruebas['CRITERIOS.md: las 17 categorías UPOS figuran en la tabla'] = function (): void {
-    $doc = (string) file_get_contents(RAIZ . '/CRITERIOS.md');
-    $paleta = leerJson(RAIZ . '/datos/paleta.json');
+    $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
+    $paleta = leerJson(RAIZ . '/datos/estaticos/paleta.json');
     foreach (array_column($paleta['categorias'], 'codigo') as $codigo) {
         verdadero(str_contains($doc, "`$codigo`"), "CRITERIOS.md no menciona la categoría $codigo");
     }
@@ -516,12 +515,12 @@ $pruebas['CRITERIOS.md: el largo de 6 a 20 palabras es el del validador'] = func
     preg_match('/const PALABRAS_MIN = (\d+);/', $codigo, $min);
     preg_match('/const PALABRAS_MAX = (\d+);/', $codigo, $max);
     verdadero(isset($min[1], $max[1]), 'no se encuentran PALABRAS_MIN y PALABRAS_MAX');
-    $doc = (string) file_get_contents(RAIZ . '/CRITERIOS.md');
+    $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
     verdadero(str_contains($doc, "De {$min[1]} a {$max[1]} palabras"), 'el resumen de CRITERIOS.md no dice «De N a M palabras» con los valores del validador');
     verdadero(str_contains($doc, "entre {$min[1]} y {$max[1]} palabras"), 'las reglas de CRITERIOS.md no dicen «entre N y M palabras» con los valores del validador');
 };
 $pruebas['CRITERIOS.md: el año de corte de los derechos es el que calcula el validador'] = function (): void {
-    $doc = (string) file_get_contents(RAIZ . '/CRITERIOS.md');
+    $doc = (string) file_get_contents(RAIZ . '/docs/CRITERIOS.md');
     $limite = ultimoAnioDeFallecimiento(); // con «hoy» fijado en las pruebas
     $anio = substr(HOY_EN_PRUEBAS, 0, 4);
     verdadero(str_contains($doc, "hasta $limite (en $anio"), "CRITERIOS.md no dice «hasta $limite (en {$anio}…»");
@@ -529,7 +528,7 @@ $pruebas['CRITERIOS.md: el año de corte de los derechos es el que calcula el va
 };
 
 $pruebas['GUIA-REVISION.md: las filas de ejemplo del CSV pasan el validador del registro'] = function (): void {
-    $guia = (string) file_get_contents(RAIZ . '/GUIA-REVISION.md');
+    $guia = (string) file_get_contents(RAIZ . '/docs/GUIA-REVISION.md');
     verdadero(preg_match('/```csv\n(.+?)```/s', $guia, $m) === 1, 'no encuentra el bloque csv de la guía');
     $filas = preg_replace('/^[ \t]+/m', '', $m[1]);
     pasa(validarRevisiones((string) $filas), '2 fila(s)');
@@ -575,9 +574,9 @@ $cambiosDePaleta = [
 foreach ($cambiosDePaleta as $nombre => [$cambio, $mensaje]) {
     $pruebas["comprobar-paleta rechaza $nombre"] = function () use ($cambio, $mensaje): void {
         $dir = proyecto();
-        $paleta = leerJson($dir . '/datos/paleta.json');
+        $paleta = leerJson($dir . '/datos/estaticos/paleta.json');
         $cambio($paleta);
-        escribirJson($dir . '/datos/paleta.json', $paleta);
+        escribirJson($dir . '/datos/estaticos/paleta.json', $paleta);
         rechaza(correr($dir . '/bin/comprobar-paleta.php'), $mensaje);
     };
 }
@@ -603,7 +602,7 @@ $pruebas['prototipo rechaza una categoría desconocida'] = function (): void {
 };
 $pruebas['prototipo --comprobar falla si el HTML guardado no está al día'] = function (): void {
     $dir = proyecto();
-    file_put_contents($dir . '/prototipo/index.html', 'x', FILE_APPEND);
+    file_put_contents($dir . '/generado/prototipo.html', 'x', FILE_APPEND);
     rechaza(correr($dir . '/bin/prototipo.php', ['--comprobar']), 'no está al día');
     pasa(correr($dir . '/bin/prototipo.php'), 'Escrito');
     pasa(correr($dir . '/bin/prototipo.php', ['--comprobar']), 'al día');
@@ -612,17 +611,17 @@ $pruebas['prototipo --comprobar falla si el HTML guardado no está al día'] = f
 // Generador, sobre una copia.
 $pruebas['render --comprobar falla si un archivo cambia o sobra, y pasa tras regenerar'] = function (): void {
     $dir = proyecto();
-    file_put_contents($dir . '/salida/ejemplos/spa-1.correo.html', 'x', FILE_APPEND);
-    file_put_contents($dir . '/salida/ejemplos/suelto.html', 'x');
+    file_put_contents($dir . '/generado/piezas/ejemplos/spa-1.correo.html', 'x', FILE_APPEND);
+    file_put_contents($dir . '/generado/piezas/ejemplos/suelto.html', 'x');
     $r = correr($dir . '/bin/render.php', ['--comprobar']);
     rechaza($r, 'spa-1.correo.html no está al día');
     verdadero(str_contains($r[1], 'suelto.html sobra'), 'no avisa del archivo sobrante: ' . $r[1]);
     pasa(correr($dir . '/bin/render.php'), 'Escritos');
-    verdadero(!is_file($dir . '/salida/ejemplos/suelto.html'), 'no borró el archivo sobrante');
+    verdadero(!is_file($dir . '/generado/piezas/ejemplos/suelto.html'), 'no borró el archivo sobrante');
     pasa(correr($dir . '/bin/render.php', ['--comprobar']), 'al día');
 };
 $pruebas['render: el fragmento del correo no lleva estilos ni clases, enlaces, imágenes ni scripts'] = function (): void {
-    $archivos = glob(RAIZ . '/salida/*/*.correo.html') ?: [];
+    $archivos = glob(RAIZ . '/generado/piezas/*/*.correo.html') ?: [];
     verdadero(count($archivos) >= 6, 'debía haber al menos 6 fragmentos de correo');
     foreach ($archivos as $ruta) {
         $html = (string) file_get_contents($ruta);
@@ -639,7 +638,7 @@ $pruebas['render rechaza una palabra etiquetada que no está en el texto'] = fun
     }, 'no aparece en el texto');
 };
 $pruebas['render: los fragmentos del sitio llevan lang y la categoría de cada palabra'] = function (): void {
-    $html = (string) file_get_contents(RAIZ . '/salida/ejemplos/spa-1.sitio.html');
+    $html = (string) file_get_contents(RAIZ . '/generado/piezas/ejemplos/spa-1.sitio.html');
     verdadero(str_contains($html, 'lang="es"'), 'falta lang="es"');
     verdadero(str_contains($html, 'data-c="NOUN"') && str_contains($html, 'data-c="VERB"'), 'faltan las categorías');
     verdadero(str_contains($html, 'Frase de prueba; no es una cita.'), 'falta el aviso de que no es una cita');
@@ -649,11 +648,11 @@ $pruebas['render: los fragmentos del sitio llevan lang y la categoría de cada p
 // que se llena) se probó a mano en Chromium; ver README.md.
 function fragmentoDeJuego(string $id = 'spa-2'): string
 {
-    return (string) file_get_contents(RAIZ . "/salida/ejemplos/$id.juego.html");
+    return (string) file_get_contents(RAIZ . "/generado/piezas/ejemplos/$id.juego.html");
 }
 
 $pruebas['juego: hay una palabra .jw por cada palabra etiquetada (sin la puntuación) y una entrada de leyenda por categoría'] = function (): void {
-    $ejemplos = leerJson(RAIZ . '/datos/ejemplos.json');
+    $ejemplos = leerJson(RAIZ . '/datos/estaticos/ejemplos.json');
     $n = 0;
     foreach ($ejemplos['ejemplos'] as $e) {
         foreach ($e['frases'] as $f) {
@@ -692,9 +691,9 @@ $pruebas['juego: la ayuda, la leyenda y los controles van en español y la frase
     }
 };
 $pruebas['juego: salida/ lleva la hoja y el script, iguales a las fuentes de juego/, y el demo no carga nada externo'] = function (): void {
-    igual(file_get_contents(RAIZ . '/juego/juego.css'), file_get_contents(RAIZ . '/salida/citas-pos-juego.css'));
-    igual(file_get_contents(RAIZ . '/juego/juego.js'), file_get_contents(RAIZ . '/salida/citas-pos-juego.js'));
-    $demo = (string) file_get_contents(RAIZ . '/salida/demo-juego.html');
+    igual(file_get_contents(RAIZ . '/web/juego.css'), file_get_contents(RAIZ . '/generado/piezas/citas-pos-juego.css'));
+    igual(file_get_contents(RAIZ . '/web/juego.js'), file_get_contents(RAIZ . '/generado/piezas/citas-pos-juego.js'));
+    $demo = (string) file_get_contents(RAIZ . '/generado/piezas/demo-juego.html');
     foreach (['src=', 'href=', 'http', '@import', 'url('] as $externo) {
         verdadero(!str_contains($demo, $externo), "el demo no debe llevar $externo");
     }
@@ -705,12 +704,12 @@ $pruebas['juego: el JavaScript es válido (si hay node)'] = function (): void {
     if ($codigo !== 0) {
         return;
     }
-    $r = correr_node(RAIZ . '/juego/juego.js');
+    $r = correr_node(RAIZ . '/web/juego.js');
     verdadero($r[0] === 0, 'node --check falló: ' . $r[1]);
 };
 $pruebas['render rechaza un juego.js que cierre el script del demo'] = function (): void {
     $dir = proyecto();
-    file_put_contents($dir . '/juego/juego.js', "\n// </script>\n", FILE_APPEND);
+    file_put_contents($dir . '/web/juego.js', "\n// </script>\n", FILE_APPEND);
     rechaza(correr($dir . '/bin/render.php'), 'no puede contener');
 };
 
@@ -719,9 +718,9 @@ $pruebas['render rechaza un juego.js que cierre el script del demo'] = function 
 function proyectoConCita(): array
 {
     $dir = proyecto();
-    $c = leerJson($dir . '/datos/citas.json');
+    $c = leerJson($dir . '/datos/dinamicos/citas.json');
     $c['citas'][] = verificada('spa-v1', ['texto' => "Una frase de prueba con\nseis palabras", 'etiquetas' => ETIQUETAS_DE_PRUEBA]);
-    escribirJson($dir . '/datos/citas.json', $c);
+    escribirJson($dir . '/datos/dinamicos/citas.json', $c);
     return [$dir, $c];
 }
 
@@ -739,13 +738,13 @@ $casosDePuerta = [
 foreach ($casosDePuerta as $nombre => [$filas, $sale]) {
     $pruebas["render " . ($sale ? 'genera' : 'no genera') . " una cita verificada $nombre"] = function () use ($filas, $sale): void {
         [$dir] = proyectoConCita();
-        file_put_contents($dir . '/revisiones.csv', $filas, FILE_APPEND);
+        file_put_contents($dir . '/datos/dinamicos/revisiones.csv', $filas, FILE_APPEND);
         $r = correr($dir . '/bin/render.php');
         pasa($r);
-        $hay = is_file($dir . '/salida/citas/spa-v1.sitio.html') && is_file($dir . '/salida/citas/spa-v1.correo.html') && is_file($dir . '/salida/citas/spa-v1.juego.html');
+        $hay = is_file($dir . '/generado/piezas/citas/spa-v1.sitio.html') && is_file($dir . '/generado/piezas/citas/spa-v1.correo.html') && is_file($dir . '/generado/piezas/citas/spa-v1.juego.html');
         if ($sale) {
             verdadero($hay, 'debía generar la cita y no lo hizo: ' . $r[1]);
-            $sitio = (string) file_get_contents($dir . '/salida/citas/spa-v1.sitio.html');
+            $sitio = (string) file_get_contents($dir . '/generado/piezas/citas/spa-v1.sitio.html');
             verdadero(str_contains($sitio, '— Autora de Prueba, <i>Obra de Prueba</i>'), 'falta el autor y la obra: ' . $sitio);
             verdadero(str_contains($sitio, '<br>'), 'el salto de verso no pasó a <br>');
             verdadero(!str_contains($r[1], 'falta su revisión'), 'no debía avisar de revisión pendiente');
@@ -757,13 +756,13 @@ foreach ($casosDePuerta as $nombre => [$filas, $sale]) {
 }
 $pruebas['render no genera una cita sin verificar aunque tenga todas las revisiones'] = function (): void {
     $dir = proyecto();
-    $c = leerJson($dir . '/datos/citas.json');
+    $c = leerJson($dir . '/datos/dinamicos/citas.json');
     $c['citas'][] = cita('spa-s9', ['texto' => 'Una frase de prueba con seis palabras', 'etiquetas' => ETIQUETAS_DE_PRUEBA]);
-    escribirJson($dir . '/datos/citas.json', $c);
-    file_put_contents($dir . '/revisiones.csv', "spa,cita,spa-s9,correcto,Ana,2026-10-26,\nspa,etiquetas,spa-s9,correcto,Ana,2026-10-26,\n", FILE_APPEND);
+    escribirJson($dir . '/datos/dinamicos/citas.json', $c);
+    file_put_contents($dir . '/datos/dinamicos/revisiones.csv', "spa,cita,spa-s9,correcto,Ana,2026-10-26,\nspa,etiquetas,spa-s9,correcto,Ana,2026-10-26,\n", FILE_APPEND);
     pasa(correr($dir . '/bin/render.php'));
-    verdadero(!is_file($dir . '/salida/citas/spa-s9.sitio.html'), 'generó una cita que no está verificada');
-    verdadero(!is_file($dir . '/salida/citas/spa-s9.juego.html'), 'generó el juego de una cita que no está verificada');
+    verdadero(!is_file($dir . '/generado/piezas/citas/spa-s9.sitio.html'), 'generó una cita que no está verificada');
+    verdadero(!is_file($dir . '/generado/piezas/citas/spa-s9.juego.html'), 'generó el juego de una cita que no está verificada');
 };
 
 // --- render.php --interruptores: solo los canales que el interruptor pos.citas tiene encendidos -----------------
@@ -808,7 +807,7 @@ function archivosBajo(string $dir): array
 
 $pruebas['render --interruptores: solo escribe los canales encendidos'] = function (): void {
     $int = interruptoresDePrueba(['pos.citas' => true, 'pos.citas:sitio' => true]);
-    $out = temporal() . '/salida';
+    $out = temporal() . '/generado/piezas';
     pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $int, '--salida=' . $out]), 'canales: sitio');
     $archivos = archivosBajo($out);
     verdadero($archivos !== [], 'tenía que escribir las piezas del sitio');
@@ -819,7 +818,7 @@ $pruebas['render --interruptores: solo escribe los canales encendidos'] = functi
 
 $pruebas['render --interruptores: el juego se lleva sus archivos y la hoja del sitio'] = function (): void {
     $int = interruptoresDePrueba(['pos.citas' => true, 'pos.citas:juego' => true]);
-    $out = temporal() . '/salida';
+    $out = temporal() . '/generado/piezas';
     pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $int, '--salida=' . $out]), 'canales: juego');
     $archivos = archivosBajo($out);
     foreach (['citas-pos.css', 'citas-pos-juego.css', 'citas-pos-juego.js', 'demo-juego.html'] as $esperado) {
@@ -832,13 +831,13 @@ $pruebas['render --interruptores: el juego se lleva sus archivos y la hoja del s
 
 $pruebas['render --interruptores: con el interruptor de fábrica (pos.citas apagada) no sale nada'] = function (): void {
     $int = interruptoresDePrueba([]);
-    $out = temporal() . '/salida';
+    $out = temporal() . '/generado/piezas';
     pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $int, '--salida=' . $out]), 'ninguno');
     igual([], archivosBajo($out));
 };
 
 $pruebas['render --interruptores: lo que quedó de un canal ya apagado se quita'] = function (): void {
-    $out = temporal() . '/salida';
+    $out = temporal() . '/generado/piezas';
     $dosCanales = interruptoresDePrueba(['pos.citas' => true, 'pos.citas:sitio' => true, 'pos.citas:correo' => true]);
     pasa(correr(RAIZ . '/bin/render.php', ['--interruptores=' . $dosCanales, '--salida=' . $out]));
     verdadero(count(array_filter(archivosBajo($out), fn (string $a): bool => str_ends_with($a, '.correo.html'))) > 0, 'primero tenía que haber correo');
@@ -849,14 +848,14 @@ $pruebas['render --interruptores: lo que quedó de un canal ya apagado se quita'
 
 $pruebas['render --interruptores exige otra carpeta de salida y no toca salida/'] = function (): void {
     $dir = proyecto();
-    $antes = archivosBajo($dir . '/salida');
+    $antes = archivosBajo($dir . '/generado/piezas');
     $int = interruptoresDePrueba(['pos.citas' => true]);
     [$codigo, $texto] = correr($dir . '/bin/render.php', ['--interruptores=' . $int]);
     igual(2, $codigo);
     verdadero(str_contains($texto, '--salida'), 'no dice que falta --salida: ' . $texto);
-    [$codigo] = correr($dir . '/bin/render.php', ['--interruptores=' . $int, '--salida=' . $dir . '/salida']);
+    [$codigo] = correr($dir . '/bin/render.php', ['--interruptores=' . $int, '--salida=' . $dir . '/generado/piezas']);
     igual(2, $codigo);
-    igual($antes, archivosBajo($dir . '/salida'));
+    igual($antes, archivosBajo($dir . '/generado/piezas'));
 };
 
 $pruebas['render --interruptores no se combina con --comprobar ni con --salida en --comprobar'] = function (): void {
@@ -869,7 +868,7 @@ $pruebas['render --interruptores no se combina con --comprobar ni con --salida e
 };
 
 $pruebas['render --interruptores: un interruptor que no se puede leer corta antes de escribir'] = function (): void {
-    $out = temporal() . '/salida';
+    $out = temporal() . '/generado/piezas';
     [$codigo, $texto] = correr(RAIZ . '/bin/render.php', ['--interruptores=/no/existe', '--salida=' . $out]);
     igual(2, $codigo);
     verdadero(str_contains($texto, 'interruptores'), $texto);
@@ -898,10 +897,10 @@ $pruebas['filtrarPorCanales: un archivo que no es de ningún canal es un error']
 function proyectoConCitas(array $citas, array $extractos = []): string
 {
     $dir = proyecto();
-    escribirJson($dir . '/datos/citas.json', ['citas' => $citas]);
+    escribirJson($dir . '/datos/dinamicos/citas.json', ['citas' => $citas]);
     foreach ($extractos as $ruta => $contenido) {
-        @mkdir(dirname($dir . '/datos/' . $ruta), 0775, true);
-        file_put_contents($dir . '/datos/' . $ruta, $contenido);
+        @mkdir(dirname($dir . '/datos/dinamicos/' . $ruta), 0775, true);
+        file_put_contents($dir . '/datos/dinamicos/' . $ruta, $contenido);
     }
     return $dir;
 }
@@ -932,14 +931,14 @@ $pruebas['revisar-auto: sin citas verificadas no hace nada, y --comprobar sale c
 $pruebas['revisar-auto: dos extractos de sitios distintos con el texto exacto dan «correcto», y el registro sigue válido'] = function (): void {
     $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
     pasa(correr($dir . '/bin/revisar-auto.php'), 'PONER');
-    igual(1, count(leerRevisiones($dir . '/revisiones.csv')['filas']) + 1); // en seco no escribió nada
+    igual(1, count(leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas']) + 1); // en seco no escribió nada
     rechaza(correr($dir . '/bin/revisar-auto.php', ['--comprobar']), 'por poner o cambiar');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), '1 fila(s) escrita(s)');
-    $filas = leerRevisiones($dir . '/revisiones.csv')['filas'];
+    $filas = leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas'];
     igual(['spa', 'cita', 'spa-t1', 'correcto', 'auto:revisar-auto', HOY_EN_PRUEBAS], array_slice($filas[0][1], 0, 6));
     pasa(correr($dir . '/bin/comprobar-revisiones.php'), 'Registro correcto');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--comprobar']), 'no tiene nada que poner');
-    verdadero(isset(aprobadas($dir . '/revisiones.csv')['spa|cita|spa-t1']), 'el «correcto» automático tenía que aprobar la cita');
+    verdadero(isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'el «correcto» automático tenía que aprobar la cita');
 };
 
 foreach ([
@@ -949,8 +948,8 @@ foreach ([
     $pruebas["revisar-auto: $nombre da «dudoso»"] = function () use ($extractos, $motivo): void {
         $dir = proyectoConCitas([citaConExtractos()], $extractos);
         pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), $motivo);
-        igual('dudoso', leerRevisiones($dir . '/revisiones.csv')['filas'][0][1][3]);
-        verdadero(!isset(aprobadas($dir . '/revisiones.csv')['spa|cita|spa-t1']), 'un «dudoso» no aprueba');
+        igual('dudoso', leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas'][0][1][3]);
+        verdadero(!isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'un «dudoso» no aprueba');
     };
 }
 
@@ -959,25 +958,25 @@ $pruebas['revisar-auto: dos extractos del mismo sitio cuentan como uno'] = funct
     pasa(correr($dir . '/bin/revisar-auto.php'), 'hay 1');
 };
 
-$pruebas['revisar-auto: un extracto fuera de datos/ no se lee'] = function (): void {
-    $dir = proyectoConCitas([citaConExtractos(['fuentes' => [fuenteConExtracto('a.org', '../revisiones.csv'), fuenteConExtracto('b.org', 'extractos/b.txt')]])], EXTRACTOS_BUENOS);
-    file_put_contents($dir . '/revisiones.csv', "idioma,alcance,elemento,veredicto,revisor,fecha,nota\n" . TEXTO_DE_PRUEBA . "\n");
+$pruebas['revisar-auto: un extracto fuera de datos/dinamicos/ no se lee'] = function (): void {
+    $dir = proyectoConCitas([citaConExtractos(['fuentes' => [fuenteConExtracto('a.org', '../fuera.txt'), fuenteConExtracto('b.org', 'extractos/b.txt')]])], EXTRACTOS_BUENOS);
+    file_put_contents($dir . '/datos/fuera.txt', TEXTO_DE_PRUEBA); // fuera de datos/dinamicos/: no se puede leer aunque exista
     pasa(correr($dir . '/bin/revisar-auto.php'), 'la fuente 1 no tiene un extracto guardado');
 };
 
 $pruebas['revisar-auto: no toca un elemento que una persona dejó en «corregir» ni su fila'] = function (): void {
     $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
     $antes = "idioma,alcance,elemento,veredicto,revisor,fecha,nota\nspa,cita,spa-t1,corregir,Ana,2026-11-01,Falta una coma\n";
-    file_put_contents($dir . '/revisiones.csv', $antes);
+    file_put_contents($dir . '/datos/dinamicos/revisiones.csv', $antes);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'BLOQUEADA');
-    igual($antes, file_get_contents($dir . '/revisiones.csv'));
+    igual($antes, file_get_contents($dir . '/datos/dinamicos/revisiones.csv'));
 };
 
 $pruebas['revisar-auto: cambia su fila en lugar de repetirla y deja intactas las de otros'] = function (): void {
     $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
-    file_put_contents($dir . '/revisiones.csv', "idioma,alcance,elemento,veredicto,revisor,fecha,nota\nspa,cita,spa-t1,correcto,Ana,2026-11-01,\nspa,cita,spa-t1,dudoso,auto:revisar-auto,2026-11-02,vieja\n");
+    file_put_contents($dir . '/datos/dinamicos/revisiones.csv', "idioma,alcance,elemento,veredicto,revisor,fecha,nota\nspa,cita,spa-t1,correcto,Ana,2026-11-01,\nspa,cita,spa-t1,dudoso,auto:revisar-auto,2026-11-02,vieja\n");
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'CAMBIAR');
-    $filas = leerRevisiones($dir . '/revisiones.csv')['filas'];
+    $filas = leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas'];
     igual(2, count($filas));
     igual('Ana', $filas[0][1][4]);
     igual(['correcto', 'auto:revisar-auto', HOY_EN_PRUEBAS], [$filas[1][1][3], $filas[1][1][4], $filas[1][1][5]]);
@@ -995,7 +994,7 @@ function segundoEtiquetador(array $etiquetas): string
 $pruebas['revisar-auto: etiquetas iguales a las del segundo etiquetador dan «correcto» y dejan la herramienta en la nota'] = function (): void {
     $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . segundoEtiquetador(['spa-t1' => ETIQUETAS_DE_PRUEBA])]), '2 fila(s)');
-    $filas = array_column(array_map(static fn (array $p): array => $p[1], leerRevisiones($dir . '/revisiones.csv')['filas']), null, 1);
+    $filas = array_column(array_map(static fn (array $p): array => $p[1], leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas']), null, 1);
     igual('correcto', $filas['etiquetas'][3]);
     verdadero(str_contains($filas['etiquetas'][6], '100.0 % de acuerdo con Stanza de prueba'), $filas['etiquetas'][6]);
     pasa(correr($dir . '/bin/comprobar-revisiones.php'), 'Registro correcto');
@@ -1015,7 +1014,7 @@ $pruebas['revisar-auto: etiquetas que discrepan por debajo del mínimo dan «dud
 $pruebas['revisar-auto: sin segundo etiquetador no pone fila de etiquetas y lo avisa'] = function (): void {
     $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'SIN COMPARAR');
-    igual(1, count(leerRevisiones($dir . '/revisiones.csv')['filas']));
+    igual(1, count(leerRevisiones($dir . '/datos/dinamicos/revisiones.csv')['filas']));
 };
 
 $pruebas['revisar-auto: etiquetas que no reconstruyen el texto dan «dudoso» aunque no haya segundo etiquetador'] = function (): void {
@@ -1032,23 +1031,23 @@ $pruebas['revisar-auto: un «correcto» que ya no se puede comprobar pasa a «du
     $dir = proyectoConCitas([citaConExtractos(['etiquetas' => ETIQUETAS_DE_PRUEBA])], EXTRACTOS_BUENOS);
     $segundo = segundoEtiquetador(['spa-t1' => ETIQUETAS_DE_PRUEBA]);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . $segundo]), '2 fila(s)');
-    verdadero(isset(aprobadas($dir . '/revisiones.csv')['spa|etiquetas|spa-t1']), 'antes tenía que aprobar');
+    verdadero(isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'antes tenía que aprobar');
     rechaza(correr($dir . '/bin/revisar-auto.php', ['--comprobar', '--segundo=/no/existe.json']), 'OBSOLETA');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=/no/existe.json']), '1 fila(s)');
-    verdadero(!isset(aprobadas($dir . '/revisiones.csv')['spa|etiquetas|spa-t1']), 'ya no tenía que aprobar');
-    verdadero(isset(aprobadas($dir . '/revisiones.csv')['spa|cita|spa-t1']), 'la cita sigue comprobable');
+    verdadero(!isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'ya no tenía que aprobar');
+    verdadero(isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'la cita sigue comprobable');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--comprobar', '--segundo=/no/existe.json']), 'no tiene nada que poner');
     pasa(correr($dir . '/bin/comprobar-revisiones.php'), 'Registro correcto');
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir', '--segundo=' . $segundo]), 'CAMBIAR'); // vuelve el segundo etiquetador: se recupera
-    verdadero(isset(aprobadas($dir . '/revisiones.csv')['spa|etiquetas|spa-t1']), 'recuperada');
+    verdadero(isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|etiquetas|spa-t1']), 'recuperada');
 };
 
 $pruebas['revisar-auto: si la cita deja de estar verificada, su «correcto» pasa a «dudoso»'] = function (): void {
     $dir = proyectoConCitas([citaConExtractos()], EXTRACTOS_BUENOS);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), '1 fila(s)');
-    escribirJson($dir . '/datos/citas.json', ['citas' => [citaConExtractos(['estado' => 'sin-verificar'])]]);
+    escribirJson($dir . '/datos/dinamicos/citas.json', ['citas' => [citaConExtractos(['estado' => 'sin-verificar'])]]);
     pasa(correr($dir . '/bin/revisar-auto.php', ['--escribir']), 'OBSOLETA');
-    verdadero(!isset(aprobadas($dir . '/revisiones.csv')['spa|cita|spa-t1']), 'ya no tenía que aprobar');
+    verdadero(!isset(aprobadas($dir . '/datos/dinamicos/revisiones.csv')['spa|cita|spa-t1']), 'ya no tenía que aprobar');
 };
 
 $pruebas['revisar-auto: una ficha con fuentes mal formadas no rompe el script, da «dudoso»'] = function (): void {

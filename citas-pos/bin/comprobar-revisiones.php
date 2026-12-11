@@ -28,7 +28,7 @@ const VEREDICTOS = ['correcto', 'corregir', 'corregido', 'dudoso'];
  */
 function elementos(): array
 {
-    $citas = is_file(DATOS . '/citas.json') ? (leerJson(DATOS . '/citas.json')['citas'] ?? []) : [];
+    $citas = is_file(DATOS_DINAMICOS . '/citas.json') ? (leerJson(DATOS_DINAMICOS . '/citas.json')['citas'] ?? []) : [];
     $existenCitas = $conTexto = $conEtiquetas = [];
     foreach ($citas as $c) {
         $id = (string) $c['id'];
@@ -41,7 +41,7 @@ function elementos(): array
         }
     }
     $frases = [];
-    foreach (leerJson(DATOS . '/ejemplos.json')['ejemplos'] as $e) {
+    foreach (leerJson(DATOS_ESTATICOS . '/ejemplos.json')['ejemplos'] as $e) {
         foreach ($e['frases'] as $f) {
             $frases[(string) $f['id']] = true;
         }
@@ -56,9 +56,9 @@ function main(array $argv): int
 {
     try {
         hoy(); // una CITAS_POS_HOY inválida se avisa aunque no haya ninguna fecha que comprobar
-        $idiomas = array_column(leerJson(DATOS . '/idiomas.json')['idiomas'], 'codigo');
+        $idiomas = array_column(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], 'codigo');
         $elementos = elementos();
-        $registro = leerRevisiones($argv[1] ?? __DIR__ . '/../revisiones.csv');
+        $registro = leerRevisiones($argv[1] ?? DATOS_DINAMICOS . '/revisiones.csv');
     } catch (RuntimeException $error) {
         fwrite(STDERR, $error->getMessage() . "\n");
         return 1;

@@ -12,8 +12,9 @@ const VEREDICTOS_QUE_APRUEBAN = ['correcto', 'corregido'];
 /** Mientras una fila diga esto, el elemento no se da por bueno aunque otro revisor haya puesto «correcto». */
 const VEREDICTOS_QUE_BLOQUEAN = ['corregir', 'dudoso'];
 
-/** La carpeta datos/ del proyecto, junto a bin/: también en la copia temporal de las pruebas. */
-const DATOS = __DIR__ . '/../../datos';
+/** Las carpetas de datos del proyecto, junto a bin/: también en la copia temporal de las pruebas. */
+const DATOS_ESTATICOS = __DIR__ . '/../../datos/estaticos';
+const DATOS_DINAMICOS = __DIR__ . '/../../datos/dinamicos';
 
 function h(string $s): string
 {

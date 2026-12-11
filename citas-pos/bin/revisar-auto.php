@@ -31,8 +31,8 @@ const MIN_ACUERDO_POR_DEFECTO = 90.0;
  */
 function leerExtracto(string $ruta): ?string
 {
-    $base = realpath(DATOS);
-    $real = realpath(DATOS . '/' . $ruta);
+    $base = realpath(DATOS_DINAMICOS);
+    $real = realpath(DATOS_DINAMICOS . '/' . $ruta);
     if ($base === false || $real === false || !str_starts_with($real, $base . DIRECTORY_SEPARATOR) || !is_file($real)) {
         return null;
     }
@@ -124,7 +124,7 @@ function revisarEtiquetas(array $c, ?array $segundo, float $minimo): ?array
 function main(array $argv): int
 {
     $modo = 'ver';
-    $ruta2 = DATOS . '/segundo-etiquetador.json';
+    $ruta2 = DATOS_DINAMICOS . '/segundo-etiquetador.json';
     $minimo = MIN_ACUERDO_POR_DEFECTO;
     foreach (array_slice($argv, 1) as $a) {
         if ($a === '--escribir' || $a === '--comprobar') {
@@ -141,12 +141,12 @@ function main(array $argv): int
 
     try {
         $hoy = hoy()->format('Y-m-d');
-        $citas = leerJson(DATOS . '/citas.json')['citas'] ?? [];
+        $citas = leerJson(DATOS_DINAMICOS . '/citas.json')['citas'] ?? [];
         $segundo = is_file($ruta2) ? leerJson($ruta2) : null;
         if ($segundo !== null && (!textoNoVacio($segundo['herramienta'] ?? null) || !is_array($segundo['etiquetas'] ?? null))) {
             throw new RuntimeException("$ruta2 debe tener «herramienta» y «etiquetas».");
         }
-        $archivo = __DIR__ . '/../revisiones.csv';
+        $archivo = DATOS_DINAMICOS . '/revisiones.csv';
         $registro = leerRevisiones($archivo);
     } catch (RuntimeException | JsonException $e) {
         fwrite(STDERR, 'ERROR ' . $e->getMessage() . "\n");

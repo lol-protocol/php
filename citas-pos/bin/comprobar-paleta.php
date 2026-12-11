@@ -92,7 +92,7 @@ function deltaE(array $a, array $b): float
 
 function main(array $argv): int
 {
-    $paleta = leerJson(DATOS . '/paleta.json');
+    $paleta = leerJson(DATOS_ESTATICOS . '/paleta.json');
     $errores = [];
     $avisos = [];
     $lista = in_array('--lista', $argv, true);

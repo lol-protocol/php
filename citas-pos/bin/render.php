@@ -33,8 +33,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/lib/paleta.php';
 require_once __DIR__ . '/lib/interruptores.php';
 
-const SALIDA = __DIR__ . '/../salida';
-const JUEGO = __DIR__ . '/../juego';
+const SALIDA = __DIR__ . '/../generado/piezas';
+const JUEGO = __DIR__ . '/../web';
 /**
  * @param array<string, mixed> $ejemplos
  * @param array<string, mixed> $citas
@@ -260,9 +260,9 @@ HTML;
 /** @return array<string, string> ruta relativa a SALIDA => contenido */
 function generar(array &$pendientes): array
 {
-    $paleta = leerJson(DATOS . '/paleta.json');
+    $paleta = leerJson(DATOS_ESTATICOS . '/paleta.json');
     $cats = categoriasPorCodigo($paleta);
-    $lista = frases(leerJson(DATOS . '/ejemplos.json'), leerJson(DATOS . '/citas.json'), leerJson(DATOS . '/idiomas.json'), aprobadas(__DIR__ . '/../revisiones.csv'), $pendientes);
+    $lista = frases(leerJson(DATOS_ESTATICOS . '/ejemplos.json'), leerJson(DATOS_DINAMICOS . '/citas.json'), leerJson(DATOS_ESTATICOS . '/idiomas.json'), aprobadas(DATOS_DINAMICOS . '/revisiones.csv'), $pendientes);
 
     $juegoCss = (string) file_get_contents(JUEGO . '/juego.css');
     $juegoJs = (string) file_get_contents(JUEGO . '/juego.js');

@@ -16,8 +16,8 @@ require_once __DIR__ . '/lib/paleta.php';
 
 function generar(): string
 {
-    $paleta = leerJson(DATOS . '/paleta.json');
-    $ejemplos = leerJson(DATOS . '/ejemplos.json');
+    $paleta = leerJson(DATOS_ESTATICOS . '/paleta.json');
+    $ejemplos = leerJson(DATOS_ESTATICOS . '/ejemplos.json');
     $cats = categoriasPorCodigo($paleta);
 
     $vars = ['claro' => variablesCss($paleta, 'claro', 'c', '    '), 'oscuro' => variablesCss($paleta, 'oscuro', 'c', '    ')];
@@ -188,7 +188,7 @@ HTML;
 
 function main(array $argv): int
 {
-    $destino = __DIR__ . '/../prototipo/index.html';
+    $destino = __DIR__ . '/../generado/prototipo.html';
     try {
         $html = generar();
     } catch (RuntimeException $e) {

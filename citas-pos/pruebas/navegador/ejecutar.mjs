@@ -15,8 +15,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
-const salida = path.resolve(aqui, '../../salida');
-const prototipo = path.resolve(aqui, '../../prototipo/index.html');
+const salida = path.resolve(aqui, '../../generado/piezas');
+const prototipo = path.resolve(aqui, '../../generado/prototipo.html');
 const axeRuta = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
 const URL_JUEGO = pathToFileURL(path.join(salida, 'demo-juego.html')).href;

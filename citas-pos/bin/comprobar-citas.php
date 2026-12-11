@@ -172,8 +172,8 @@ function main(array $argv): int
 {
     try {
         hoy(); // una CITAS_POS_HOY inválida se avisa aunque no haya ninguna fecha que comprobar
-        $idiomas = array_column(leerJson(DATOS . '/idiomas.json')['idiomas'], null, 'codigo');
-        $datos = leerJson($argv[1] ?? DATOS . '/citas.json');
+        $idiomas = array_column(leerJson(DATOS_ESTATICOS . '/idiomas.json')['idiomas'], null, 'codigo');
+        $datos = leerJson($argv[1] ?? DATOS_DINAMICOS . '/citas.json');
 
         $errores = [];
         $ids = [];
