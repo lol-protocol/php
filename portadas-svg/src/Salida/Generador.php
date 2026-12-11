@@ -121,8 +121,8 @@ final class Generador
     public static function necesitaTrazos(Libro $libro): bool
     {
         $medida = Plantilla::crear($libro->plantilla)->medidaDe();
-        $t = $libro->textos;
-        foreach ([$t->titulo, $t->subtitulo, $t->autor, Mayusculas::de($t->autor, $libro->idioma), $t->traductor, $t->editorial, $t->coleccion, $t->cita, $t->contratapa, $t->solapaContratapa, $t->solapaPortada] as $texto) {
+        $textos = [...$libro->textos->todos(), Mayusculas::de($libro->textos->autor, $libro->idioma)];
+        foreach ($textos as $texto) {
             if ($medida->noCubiertas($texto) !== $medida->sinContorno($texto)) {
                 return true;
             }
@@ -137,10 +137,10 @@ final class Generador
      */
     private static function descripcion(Libro $libro, string $vista, string $nombre): string
     {
-        $t = $libro->textos;
-        $libroDe = '«' . $t->titulo . '»' . ($t->subtitulo === '' ? '' : ": {$t->subtitulo}") . ', de ' . $t->autor . '.';
+        $textos = $libro->textos;
+        $libroDe = '«' . $textos->titulo . '»' . ($textos->subtitulo === '' ? '' : ": {$textos->subtitulo}") . ', de ' . $textos->autor . '.';
         $texto = match ($vista) {
-            'contratapa', 'cubierta', 'sobrelomo' => ($t->cita === '' ? '' : "«{$t->cita}» ") . $t->contratapa,
+            'contratapa', 'cubierta', 'sobrelomo' => ($textos->cita === '' ? '' : "«{$textos->cita}» ") . $textos->contratapa,
             default => '',
         };
         $texto = trim((string) preg_replace('/\s+/u', ' ', $texto));

@@ -34,19 +34,20 @@ final class Disposicion
     /** Área de corte de un panel, sin sangrado. */
     public function pieza(string $nombre): Rectangulo
     {
-        $libro = $this->libro;
-        $b = $libro->formato->sangrado;
-        $f = $libro->formato->solapas;
-        $a = $libro->formato->ancho;
-        $s = $libro->formato->lomo;
-        $alto = $libro->formato->alto;
+        $formato = $this->libro->formato;
+        $sangrado = $formato->sangrado;
+        $solapa = $formato->solapas;
+        $ancho = $formato->ancho;
+        $lomo = $formato->lomo;
+        $alto = $formato->alto;
 
+        // De izquierda a derecha: solapa de la contratapa, contratapa, lomo, portada y solapa de la portada.
         return match ($nombre) {
-            'solapa-contratapa' => new Rectangulo($b, $b, $f, $alto),
-            'contratapa' => new Rectangulo($b + $f, $b, $a, $alto),
-            'lomo' => new Rectangulo($b + $f + $a, $b, $s, $alto),
-            'portada' => new Rectangulo($b + $f + $a + $s, $b, $a, $alto),
-            'solapa-portada' => new Rectangulo($b + $f + 2 * $a + $s, $b, $f, $alto),
+            'solapa-contratapa' => new Rectangulo($sangrado, $sangrado, $solapa, $alto),
+            'contratapa' => new Rectangulo($sangrado + $solapa, $sangrado, $ancho, $alto),
+            'lomo' => new Rectangulo($sangrado + $solapa + $ancho, $sangrado, $lomo, $alto),
+            'portada' => new Rectangulo($sangrado + $solapa + $ancho + $lomo, $sangrado, $ancho, $alto),
+            'solapa-portada' => new Rectangulo($sangrado + $solapa + 2 * $ancho + $lomo, $sangrado, $solapa, $alto),
             default => throw new \InvalidArgumentException("Pieza desconocida: '$nombre'."),
         };
     }
@@ -77,17 +78,17 @@ final class Disposicion
     public function vista(string $nombre): Rectangulo
     {
         $sinSolapas = $this->libro->formato->solapas === 0.0;
-        $b = $this->libro->formato->sangrado;
-        $a = $this->libro->formato->ancho;
+        $sangrado = $this->libro->formato->sangrado;
+        $ancho = $this->libro->formato->ancho;
         $contratapa = $this->pieza('contratapa')->x;
         $lomo = $this->pieza('lomo')->x;
         $portada = $this->pieza('portada')->x;
 
         [$desde, $hasta] = match ($nombre) {
-            'portada' => [$portada, $portada + $a + ($sinSolapas ? $b : 0.0)],
+            'portada' => [$portada, $portada + $ancho + ($sinSolapas ? $sangrado : 0.0)],
             'contratapa' => [$sinSolapas ? 0.0 : $contratapa, $lomo],
             'lomo' => [$lomo, $portada],
-            'cubierta' => [$sinSolapas ? 0.0 : $contratapa, $sinSolapas ? $this->anchoTotal : $portada + $a],
+            'cubierta' => [$sinSolapas ? 0.0 : $contratapa, $sinSolapas ? $this->anchoTotal : $portada + $ancho],
             'sobrelomo' => [0.0, $this->anchoTotal],
             default => throw new \InvalidArgumentException("Vista desconocida: '$nombre'."),
         };

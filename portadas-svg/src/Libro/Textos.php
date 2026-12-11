@@ -24,4 +24,14 @@ final class Textos
         public readonly string $volumen = '',
     ) {
     }
+
+    /**
+     * Todos los textos que se escriben en la cubierta (el ISBN no: va en su hueco), para revisarlos de una vez.
+     *
+     * @return list<string>
+     */
+    public function todos(): array
+    {
+        return [$this->titulo, $this->subtitulo, $this->autor, $this->traductor, $this->editorial, $this->coleccion, $this->cita, $this->contratapa, $this->solapaContratapa, $this->solapaPortada, $this->volumen];
+    }
 }

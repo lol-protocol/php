@@ -23,11 +23,11 @@ final class AvisosDeTexto
     public static function letrasSinContorno(Libro $libro, Plantilla $plantilla, bool $textoATrazos): array
     {
         $medida = $plantilla->medidaDe();
-        $t = $libro->textos;
+        $textos = $libro->textos;
         $textos = [
-            'El título' => $t->titulo, 'El subtítulo' => $t->subtitulo, 'El autor' => Mayusculas::de($t->autor, $libro->idioma), 'El traductor' => $t->traductor,
-            'La editorial' => $t->editorial, 'La colección' => $t->coleccion, 'La contratapa' => $t->contratapa,
-            'La solapa de la contratapa' => $t->solapaContratapa, 'La solapa de la portada' => $t->solapaPortada,
+            'El título' => $textos->titulo, 'El subtítulo' => $textos->subtitulo, 'El autor' => Mayusculas::de($textos->autor, $libro->idioma), 'El traductor' => $textos->traductor,
+            'La editorial' => $textos->editorial, 'La colección' => $textos->coleccion, 'La contratapa' => $textos->contratapa,
+            'La solapa de la contratapa' => $textos->solapaContratapa, 'La solapa de la portada' => $textos->solapaPortada,
         ];
         $aTrazos = $textoATrazos || Generador::necesitaTrazos($libro);
         $avisos = [];
@@ -49,8 +49,7 @@ final class AvisosDeTexto
      */
     public static function textosRecortados(Libro $libro): array
     {
-        $t = $libro->textos;
-        $propios = mb_substr_count(implode(' ', [$t->titulo, $t->subtitulo, $t->autor, $t->traductor, $t->editorial, $t->coleccion, $t->cita, $t->contratapa, $t->solapaContratapa, $t->solapaPortada]), '…');
+        $propios = mb_substr_count(implode(' ', $libro->textos->todos()), '…');
         $medidas = new Disposicion($libro);
         $plantilla = Plantilla::crear($libro->plantilla);
         $avisos = [];
