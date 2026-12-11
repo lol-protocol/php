@@ -1,6 +1,6 @@
 # 📝 Pendientes · cobros-ingresos-funnels
 
-Ordenados por prioridad. «Probado» quiere decir que lo ejecuté; lo demás no.
+Ordenados por prioridad. Los LOC son estimaciones gruesas, no medidas sobre el código.
 
 ## 🔴 Alta
 1. 🐧 **Probar en Ubuntu 26.04 y con PHP 8.5.** Todo se probó en Ubuntu 24.04 con PHP 8.3. `composer.json` permite
