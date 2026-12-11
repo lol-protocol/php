@@ -38,7 +38,7 @@ Si la contratapa tiene poco texto, el emblema de la tradición aparece en grande
 
 ## Un motivo por categoría
 
-Cada una de las 27 categorías tiene un dibujo pequeño (`src/Adornos/Motivo.php`): un amanecer para el romanticismo, una balanza para las leyes, una lira para la poesía, un faro para el modernismo anglosajón, una brújula para los viajes… Es de líneas finas en el color de acento y va en tres sitios:
+Cada una de las 27 categorías tiene un dibujo pequeño (`src/Dibujo/Adornos/Motivo.php`): un amanecer para el romanticismo, una balanza para las leyes, una lira para la poesía, un faro para el modernismo anglosajón, una brújula para los viajes… Es de líneas finas en el color de acento y va en tres sitios:
 
 - **Contratapa** (las tres plantillas): abajo a la izquierda, sobre el pie.
 - **Lomo**: abajo, en el color del texto del lomo, si el lomo mide 5 mm o más; el título se acorta lo justo, con el mismo margen arriba y abajo. En un lomo más estrecho no se pone.

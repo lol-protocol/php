@@ -126,31 +126,40 @@ La regresión visual dibuja con resvg las piezas a trazos de `ejemplos/salidas/a
 
 ## Estructura
 
+Cada carpeta guarda una sola naturaleza de cosas: código, datos estáticos, datos dinámicos, binarios, ejemplos y pruebas.
+
 ```
-bin/generar.php          línea de comandos
-src/Adornos/             un adorno por tradición, el Generico, los 27 Motivo de las categorías y los Trazos que comparten
-src/                     Libro (con Formato, Textos, Campos y RutaDeImagen), Lista (CSV), Opciones y Cli, Generador (con Avisos, Huella y ResumenDeMedidas), ComprobarEjemplos, Catalogo, Ficha, Frases, Isbn, Mayusculas, Indice, Nombres, Numeros, TextoATrazos, Medidas, Texto, Medida (con FactorFijo y MedidaFuente), Anchos, Fuentes, Color, Degradado, Svg, Generador, Cli, Archivos y las plantillas
-fuentes/                 las fuentes en trozos woff2 que se incrustan en los SVG, con sus licencias
-fuentes/contornos/          el contorno de cada letra de esos trozos (comprimido), para --trazos
-datos/extra/           los contornos de otras letras, de una fuente tuya (ver [Fuentes](docs/fuentes.md))
-datos/tablas/indice-de-fuentes.json       qué letras trae cada trozo (su unicode-range)
-datos/tablas/anchos.json        ancho de cada letra de esas fuentes, para ajustar el texto
-datos/tablas/kerning.json.gz    ajuste de los pares de letras latinas, griegas y cirílicas
-datos/catalogos/frases.json        las frases de la ficha, por idioma
-datos/catalogos/categorias.json    las 27 categorías de Marcalibros
-datos/catalogos/tradiciones.json   las tradiciones culturales
-herramientas/pruebas/     pruebas de las herramientas y regresión visual (pruebas/referencias/visual/ guarda los PNG)
-herramientas/            comun.py (lo que comparten los scripts), kerning.py, preparar-fuentes.py (genera fuentes/, datos/tablas/indice-de-fuentes.json y datos/tablas/anchos.json), glifos-extra.py (contornos y palabras compuestas de una fuente tuya) y a-png.sh (SVG a PNG o JPG)
-ejemplos/entradas/*.json          libros de ejemplo
-ejemplos/entradas/lista.csv       lista de ejemplo, con la ficha armada a partir de los datos
-ejemplos/salidas/normal/         SVG de los ejemplos, versionados y comprobados por CI
-ejemplos/salidas/a-trazos/  los mismos, con el texto a trazos
-ejemplos/entradas/imagenes/      las imágenes y el logo de los ejemplos (ilustración, marca de agua y logo)
-docs/                    la documentación por temas
-pruebas/ejecutar.php     corre las pruebas, sin dependencias
-pruebas/temas/           las pruebas, por temas (libro, lista, fuentes, dibujos, color, texto)
-pruebas/ayudas/          aserciones, libros de ejemplo, geometría y huellas que comparten las pruebas
-pruebas/referencias/dibujos.json     huellas de los dibujos, para que no cambien sin querer
+bin/generar.php               la línea de comandos (solo llama a src/Cli/Cli.php)
+src/                          el código (PHP), por responsabilidad; `Rutas` es el único que conoce las carpetas
+  Apoyo/                      ayudantes sin dominio: Archivos, Nombres, Numeros, Mayusculas, Rutas
+  Libro/                      lo que es un libro: Libro, Textos, Formato, Ficha, Catalogo, Frases, Isbn, RutaDeImagen,
+                              Campos (leer un campo con su id), Lista/ (el CSV) y Lectura/ (colores, formato y textos)
+  Texto/                      medir y escribir texto: Texto, PartidorDeLineas, Anchos, TablaDeKerning, Medidor*, TextoATrazos,
+                              OrdenVisual, Fuentes (con Fuentes/: índice, fuentes incrustadas, contornos y contornos extra)
+  Dibujo/                     dibujar la cubierta: Plantilla (con Rasgos/ y Plantillas/), Disposicion, Svg, Color, Degradado,
+                              Ean13 y Adornos/ (Tradiciones/, Motivos/ y los Trazos que comparten)
+  Salida/                     escribir un libro: Generador, Avisos (con Avisos/), Huella, ResumenDeMedidas, HojaDeContactos
+  Cli/                        el CLI: Cli, Opciones, Ayuda, LibrosPedidos, Manifiesto, ComprobarEjemplos y UsoIncorrecto
+datos/                        datos que lee el generador
+  catalogos/                  estáticos, escritos a mano: categorias.json, tradiciones.json, frases.json
+  tablas/                     estáticos, generados por herramientas/: anchos.json, indice-de-fuentes.json, kerning.json.gz
+  extra/                      dinámicos, de quien usa el generador: contornos de letras que las fuentes no tienen
+fuentes/                      binarios estáticos
+  woff2/                      las fuentes en trozos que se incrustan en los SVG
+  contornos/                  el contorno de cada letra de esos trozos (comprimido), para --trazos
+  licencias/                  las licencias de las fuentes y de dónde salen (ORIGEN.md)
+ejemplos/
+  entradas/                   libros de ejemplo (*.json), lista.csv e imagenes/
+  salidas/normal/             lo que generan, versionado y comprobado por CI
+  salidas/a-trazos/           lo mismo con el texto a trazos
+salida/                       dinámico: lo que escribe el generador por defecto (fuera de git)
+herramientas/                 scripts de desarrollo en Python (kerning, fuentes, glifos extra) y sus pruebas
+docs/                         la documentación por temas
+pruebas/
+  ejecutar.php                corre las pruebas, sin dependencias
+  temas/                      las pruebas, un archivo por tema
+  ayudas/                     aserciones, libros de ejemplo, geometría y huellas que comparten
+  referencias/                lo que se compara en las pruebas: huellas (dibujos.json) y PNG de la regresión visual
 ```
 
 ## Limitaciones

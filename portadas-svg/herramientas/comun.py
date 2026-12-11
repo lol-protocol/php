@@ -8,7 +8,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 RAIZ = Path(__file__).resolve().parent.parent
-# Dónde está cada cosa (ver `src/Rutas.php`, que lleva la misma distribución).
+# Dónde está cada cosa (ver `src/Apoyo/Rutas.php`, que lleva la misma distribución).
 CATALOGOS = RAIZ / "datos" / "catalogos"
 TABLAS = RAIZ / "datos" / "tablas"
 FUENTES_WOFF2 = RAIZ / "fuentes" / "woff2"
