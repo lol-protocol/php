@@ -2,7 +2,7 @@
 import threading
 from construccion.cache import cargar_cache, guardar_cache
 
-from apoyo_paralelo import _pieza, catalogo
+from apoyo_paralelo import _pieza, catalogo  # noqa: F401  (fixture de pytest)
 
 
 def test_leer_la_cache_mientras_otro_proceso_la_escribe_nunca_falla(catalogo):
