@@ -91,13 +91,16 @@ src/devices.js	ScreenDeviceManager: monitors, phones, tablets and e-readers.	103
 src/exports.js	What `require()` gives in Node. In the browser the library is a set of globals, and this is skipped.	39	37	JavaScript	Node 22	75	sí	no		no	💬
 src/facade.js	DocumentFormats: loads the catalogs and wires every manager in one call.	38	29	JavaScript	Node 22	65	sí	no		no	💬📏
 src/generator.js	DocumentGenerator: HTML and print CSS for a given page size.	129	101	JavaScript	Node 22	80	sí	no		sí	💬🧪📏
+src/language-settings.js	The languages of the interface, which of them are written right to left, and the one the person chose last time.	34	23	JavaScript	Node 22	65	sí	no		no	💬📏
 src/loader.js	FormatLoader, the list of catalog files and loadFormatCatalogs(), which loads them all and adds the region of each row.	93	61	JavaScript	Node 22	100	sí	no		sí	💬🧪
 src/localization.js	LocalizationManager: the interface language, its strings, plural forms, numbers and units.	164	120	JavaScript	Node 22	55	sí	no		no	💬📏
 src/margins.js	BookMarginManager: typical margins per book format.	52	38	JavaScript	Node 22	100	sí	no		sí	💬🧪
 src/messages.js	Paper type names and message templates for the interface.	16	7	JavaScript	Node 22	90	sí	no		sí	💬🧪📏
+src/page-margins.js	The margins, in mm, a format is printed with: its own row of book_margins.csv when it has one, else general ones.	23	15	JavaScript	Node 22	65	sí	no		no	💬📏
 src/searcher.js	FormatSearcher: search by name, country, category and region, with translated words.	92	71	JavaScript	Node 22	100	sí	no		sí	💬🧪
 src/specifications.js	SpecificationManager: the specs/ CSV files (bindings, folds, color spaces, paper types…).	105	83	JavaScript	Node 22	100	sí	no		sí	💬🧪
 src/statistics.js	FormatStatistics: counts and extremes by category and country.	61	45	JavaScript	Node 22	100	sí	no		sí	💬🧪
+src/translation-tree.js	Reading a translation file: fetching it, finding a key in it, picking a plural form, parsing data-translate.	45	31	JavaScript	Node 22	75	sí	no		no	💬
 src/utils.js	Small helpers every other module uses: memoization, grouping, units, text normalisation and HTML escaping.	49	30	JavaScript	Node 22	75	sí	no		no	💬
 src/validator.js	FormatValidator: does a width and height match a catalog format.	94	69	JavaScript	Node 22	100	sí	no		sí	💬🧪
 tests/coherence.test.js	Checks the pieces agree: importer and schema, importer and library, API examples, file names, .nvmrc, taglines, the manifest.	240	205	JavaScript	Node 22	80	sí	no		es prueba	💬🧪📏
