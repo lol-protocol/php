@@ -1,7 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Chat;
+
+use ChatLibros\Busqueda\AjustesDeBusqueda;
+use ChatLibros\Busqueda\CacheDeTerminos;
+use ChatLibros\Busqueda\Indice;
+use ChatLibros\Estilo\Modernizador;
+use ChatLibros\Estilo\Parafraseador;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Libros\Ventanas;
+use ChatLibros\Texto\Equivalencias;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Sinonimos;
 
 /**
  * Responde preguntas sobre un libro citando sus pasajes.
@@ -9,7 +20,7 @@ namespace ChatLibros;
  * No inventa nada: o saluda, o da el autor, el título o un resumen armado con las palabras más
  * repetidas (intencion), o busca en el libro los pasajes más parecidos a la pregunta y los cita
  * con su capítulo (pasajesPara). En un libro largo, en vez de citar el pasaje tal cual, lo dice
- * con otras palabras con reglas y tablas (Parafrasea, que descarta lo que no salga del pasaje).
+ * con otras palabras con reglas y tablas (Parafraseador, que descarta lo que no salga del pasaje).
  * Si nada pasa el umbral, lo dice.
  *
  * @phpstan-import-type Pasaje from Libro
@@ -35,13 +46,13 @@ final class Conversador
     /** @var list<Pasaje> lo que se busca: párrafos o ventanas de oraciones */
     private array $unidades;
 
-    private Ajustes $ajustes;
+    private AjustesDeBusqueda $ajustes;
 
     /** Solo en un libro largo: dice con otras palabras el mejor pasaje en vez de citarlo tal cual. */
-    private ?Parafrasea $parafrasea;
+    private ?Parafraseador $parafrasea;
 
-    /** Parafrasea::MODERNO u ORIGINAL; cambia con «/original» y «/moderno» o con estilo(). */
-    private string $estilo = Parafrasea::MODERNO;
+    /** Parafraseador::MODERNO u ORIGINAL; cambia con «/original» y «/moderno» o con estilo(). */
+    private string $estilo = Parafraseador::MODERNO;
 
     /** @var list<string> las palabras más repetidas del libro */
     private array $temas;
@@ -56,14 +67,14 @@ final class Conversador
     public function __construct(
         private readonly Libro $libro,
         private readonly ?Sinonimos $sinonimos = null,
-        ?Ajustes $ajustes = null,
+        ?AjustesDeBusqueda $ajustes = null,
         ?Modernizador $modernizador = null,
-        ?Parafrasea $parafrasea = null,
-        ?CachePreparacion $cache = null,
+        ?Parafraseador $parafrasea = null,
+        ?CacheDeTerminos $cache = null,
     ) {
         $this->idioma = Idioma::cargar($libro->idioma);
         $this->idiomaUltimaPregunta = $this->idioma;
-        $this->ajustes = $ajustes ?? Ajustes::paraLibro($libro);
+        $this->ajustes = $ajustes ?? AjustesDeBusqueda::paraLibro($libro);
         $this->unidades = $this->ajustes->ventana > 0
             ? Ventanas::partir($libro->pasajes, $this->ajustes->ventana, $this->ajustes->solape, $this->ajustes->corto)
             : $libro->pasajes;
@@ -79,7 +90,7 @@ final class Conversador
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
         // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
         $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
-            ? new Parafrasea($this->idioma, $this->indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
+            ? new Parafraseador($this->idioma, $this->indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
             : null);
     }
 
@@ -89,9 +100,9 @@ final class Conversador
      *
      * @return array{temas:list<string>, texto:list<list<string>>, indice:list<list<string>>}
      */
-    private function prepararTerminos(?CachePreparacion $cache): array
+    private function prepararTerminos(?CacheDeTerminos $cache): array
     {
-        $clave = $cache !== null && count($this->unidades) >= CachePreparacion::MIN_UNIDADES
+        $clave = $cache !== null && count($this->unidades) >= CacheDeTerminos::MIN_UNIDADES
             ? $cache->clave($this->idioma, $this->ajustes, $this->unidades)
             : null;
         if ($cache !== null && $clave !== null) {
@@ -167,7 +178,7 @@ final class Conversador
 
     public function conEstilo(string $estilo): void
     {
-        if (!Parafrasea::esEstilo($estilo)) {
+        if (!Parafraseador::esEstilo($estilo)) {
             throw new \InvalidArgumentException("Estilo desconocido: $estilo");
         }
         $this->estilo = $estilo;

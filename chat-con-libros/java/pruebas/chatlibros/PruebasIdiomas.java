@@ -21,11 +21,11 @@ final class PruebasIdiomas {
                 && Idioma.porCodigo("und") != null && Idioma.todos().stream().map(Idioma::codigo).toList().equals(Idioma.CODIGOS));
         comprobar("un código sin perfil da el genérico, y uno que no es un código, null", Idioma.cargar("fi").codigo().equals("und")
                 && Idioma.porCodigo("../etc") == null && Idioma.porCodigo("") == null);
-        comprobar("plegar quita las marcas de las lenguas con alfabeto latino", Normaliza.texto("Ñandú, Straße, Łódź, ångström, ø, œuvre").equals("nandu, strasse, lodz, angstrom, o, oeuvre"));
+        comprobar("plegar quita las marcas de las lenguas con alfabeto latino", Normalizador.texto("Ñandú, Straße, Łódź, ångström, ø, œuvre").equals("nandu, strasse, lodz, angstrom, o, oeuvre"));
         comprobar("plegar une la forma compuesta y la descompuesta de una letra",
-                Normaliza.texto("café").equals(Normaliza.texto("café")) && Normaliza.texto("café").equals("cafe"));
-        comprobar("plegar pliega la ё rusa a е y deja la й", Normaliza.texto("Ёлка и ЙОГУРТ").equals("елка и йогурт"));
-        comprobar("plegar no toca el chino ni el japonés", Normaliza.texto("钟表匠 トマス").equals("钟表匠 トマス"));
+                Normalizador.texto("café").equals(Normalizador.texto("café")) && Normalizador.texto("café").equals("cafe"));
+        comprobar("plegar pliega la ё rusa a е y deja la й", Normalizador.texto("Ёлка и ЙОГУРТ").equals("елка и йогурт"));
+        comprobar("plegar no toca el chino ni el japonés", Normalizador.texto("钟表匠 トマス").equals("钟表匠 トマス"));
         comprobar("es: plural y terminaciones, como siempre", terminos("es", "los relojeros esperaban claramente").equals(List.of("relojero", "esper", "clara")));
         comprobar("en: plural, -ed, -ing, -ies y consonante doble", terminos("en", "stopped running stories walking boxes").equals(List.of("stop", "run", "story", "walk", "box")));
         comprobar("fr: la elisión y las palabras vacías", terminos("fr", "l'horloger et les horloges").equals(List.of("horlog", "horlog")));

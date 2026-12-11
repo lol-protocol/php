@@ -1,7 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Libros;
+
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
+use ChatLibros\Texto\Plegado;
 
 /**
  * Un libro en texto plano (o EPUB), dividido en pasajes (párrafos) con el capítulo en que están y con
@@ -9,7 +14,7 @@ namespace ChatLibros;
  * que se consulta como uno solo.
  *
  * Formato que se espera (ver README.md); el archivo puede estar en UTF-8, Windows-1252 o UTF-16
- * (ver Normaliza::aUtf8):
+ * (ver Normalizador::aUtf8):
  *   - «Título:» y «Autor:» (o «Title:», «Titre:», «Titel:», «标题：»…, en cualquier idioma con perfil) en
  *     cualquier línea; si faltan, se usan valores genéricos en el idioma del libro.
  *   - «Idioma: fr» (opcional) dice el idioma; si falta, se detecta por el texto.
@@ -172,7 +177,7 @@ final class Libro
         if (preg_match('/\.epub$/i', $ruta)) {
             return Epub::desdeArchivo($ruta);
         }
-        return self::desdeTexto(Normaliza::leer($ruta) ?? throw new \RuntimeException("No se pudo leer el libro: $ruta"));
+        return self::desdeTexto(Normalizador::leer($ruta) ?? throw new \RuntimeException("No se pudo leer el libro: $ruta"));
     }
 
     /**

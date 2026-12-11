@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Ia;
+
+use ChatLibros\Chat\Dialogo;
+use ChatLibros\Libros\Libro;
 
 /**
  * Algo que redacta una respuesta en lenguaje natural a partir de los pasajes que encontró

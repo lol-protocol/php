@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Port de src/Equivalencias.php: un diccionario pequeño de términos comunes entre idiomas (datos/estaticos/equivalencias.tsv), para
+ * Port de src/Texto/Equivalencias.php: un diccionario pequeño de términos comunes entre idiomas (datos/estaticos/equivalencias.tsv), para
  * preguntar en un idioma distinto al del libro. No traduce: junta lo más común. pruebas/datos/vectores-cruzados.tsv comprueba que
  * dé lo mismo que PHP.
  */
@@ -31,7 +31,7 @@ public final class Equivalencias {
 
     public static Equivalencias desdeArchivo(Path ruta) {
         try {
-            String texto = Normaliza.leer(ruta);
+            String texto = Normalizador.leer(ruta);
             return desdeTexto(texto == null ? "" : texto);
         } catch (IOException e) {
             throw new UncheckedIOException(e);

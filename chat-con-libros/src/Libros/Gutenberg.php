@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Libros;
+
+use ChatLibros\Texto\Normalizador;
 
 /**
  * Pasa el texto de un libro de Project Gutenberg (el «Plain Text UTF-8» de cualquier idioma) al formato de este proyecto:
@@ -34,7 +36,7 @@ final class Gutenberg
     public static function convertir(string $bytes): array
     {
         $avisos = [];
-        $texto = str_replace(["\r\n", "\r"], "\n", Normaliza::aUtf8($bytes));
+        $texto = str_replace(["\r\n", "\r"], "\n", Normalizador::aUtf8($bytes));
         $titulo = $autor = $codigo = '';
 
         $inicio = preg_match('/^\*{3}\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK.*?\*{3}[ \t]*$/mi', $texto, $m, PREG_OFFSET_CAPTURE);

@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Busqueda;
+
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Idioma;
 
 /**
  * Cómo se busca en un libro: por párrafos (lo de siempre, igual que la versión en Java) o, en un
@@ -11,7 +14,7 @@ namespace ChatLibros;
  * Los dos modos dan resultados distintos: el de párrafos es el que comprueban los vectores y la
  * evaluación de la muestra; el largo, el de un libro de más de 1.000 pasajes.
  */
-final class Ajustes
+final class AjustesDeBusqueda
 {
     /** Desde cuántos pasajes se considera largo un libro (el cuento de ejemplo tiene 10; una novela larga, unos miles). */
     public const PASAJES_LIBRO_LARGO = 1000;

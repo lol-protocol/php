@@ -1,4 +1,4 @@
-# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Texto/Idioma.php) y Java (Idioma.java): cada línea es una clave,
 # un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
 # Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/estaticos/plegado.tsv).
 #   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)

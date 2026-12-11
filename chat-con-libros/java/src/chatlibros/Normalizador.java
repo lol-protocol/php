@@ -11,15 +11,15 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * Port de src/Normaliza.php: atajos para normalizar un texto sin tener a mano un Idioma. Lo que depende del idioma
+ * Port de src/Texto/Normalizador.php: atajos para normalizar un texto sin tener a mano un Idioma. Lo que depende del idioma
  * lo hace Idioma (por defecto, el español); lo que no —minúsculas y letras sin marcas— es Plegado.
  */
-public final class Normaliza {
-    private Normaliza() {
+public final class Normalizador {
+    private Normalizador() {
     }
 
     /**
-     * Port de Normaliza::aUtf8: el contenido de un archivo de texto como String, sea UTF-16 (con su
+     * Port de Normalizador::aUtf8: el contenido de un archivo de texto como String, sea UTF-16 (con su
      * marca de orden de bytes), UTF-8 con o sin marca o, si los bytes no son UTF-8 válido,
      * Windows-1252. Sin esto, un .txt que no era UTF-8 hacía fallar a Java con MalformedInputException.
      */
@@ -43,7 +43,7 @@ public final class Normaliza {
     }
 
     /**
-     * Port de Normaliza::leer: el texto de un archivo como String (ver aUtf8); null si no es un archivo. Lo repetían
+     * Port de Normalizador::leer: el texto de un archivo como String (ver aUtf8); null si no es un archivo. Lo repetían
      * Libro, Sinonimos y Equivalencias.
      */
     public static String leer(Path ruta) throws IOException {

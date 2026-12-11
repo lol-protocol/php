@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Texto;
 
 /** Lo que se repetía en cada lector de archivos de texto de datos/: partir en líneas y saltar las vacías y los comentarios. */
 final class Lineas
@@ -35,12 +35,12 @@ final class Lineas
     /** @return list<string> las líneas útiles de un archivo (ninguna si no se puede leer) */
     public static function delArchivo(string $ruta): array
     {
-        return self::utiles(Normaliza::leer($ruta) ?? '');
+        return self::utiles(Normalizador::leer($ruta) ?? '');
     }
 
     /** @return list<list<string>> las filas de un archivo de datos con tabuladores (ninguna si no se puede leer) */
     public static function filasDelArchivo(string $ruta, int $campos = PHP_INT_MAX): array
     {
-        return self::filas(Normaliza::leer($ruta) ?? '', $campos);
+        return self::filas(Normalizador::leer($ruta) ?? '', $campos);
     }
 }

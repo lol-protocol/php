@@ -1,7 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Libros;
+
+use ChatLibros\Busqueda\CacheDeTerminos;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Estilo\Modernizador;
+use ChatLibros\Rutas;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Normalizador;
+use ChatLibros\Texto\Sinonimos;
 
 /**
  * Los libros que se pueden elegir: los .txt y .epub de datos/estaticos/ejemplos/ y datos/dinamicos/mis-libros/, y cada subcarpeta
@@ -20,7 +28,7 @@ final class Biblioteca
     /** @param list<string> $carpetas subcarpetas de la raíz donde se buscan libros */
     public function __construct(
         private readonly string $raiz,
-        private readonly array $carpetas = ['datos/estaticos/ejemplos', 'datos/dinamicos/mis-libros'],
+        private readonly array $carpetas = Rutas::CARPETAS_DE_LIBROS,
     ) {
     }
 
@@ -64,11 +72,11 @@ final class Biblioteca
 
     /**
      * El conversador de un libro o colección de la lista (ver conversadorDeRuta). Como la web arranca un proceso por pedido,
-     * guarda en disco lo que cuesta armar en un libro largo (ver CachePreparacion).
+     * guarda en disco lo que cuesta armar en un libro largo (ver CacheDeTerminos).
      */
     public function conversador(string $id): Conversador
     {
-        return self::conversadorDeRuta($this->raiz, $this->ruta($id), CachePreparacion::paraRaiz($this->raiz));
+        return self::conversadorDeRuta($this->raiz, $this->ruta($id), CacheDeTerminos::paraRaiz($this->raiz));
     }
 
     public function sinonimos(string $id, Libro $libro): Sinonimos
@@ -109,7 +117,7 @@ final class Biblioteca
      * suyos) y su tabla de modernización, si la tiene. Es lo que armaban a mano la terminal, la web, los scripts de
      * bin/ y las pruebas.
      */
-    public static function conversadorDeRuta(string $raiz, string $ruta, ?CachePreparacion $cache = null): Conversador
+    public static function conversadorDeRuta(string $raiz, string $ruta, ?CacheDeTerminos $cache = null): Conversador
     {
         $libro = self::cargarRuta($ruta);
         return new Conversador($libro, self::sinonimosDeRuta($raiz, $ruta, $libro), null, self::modernizadorDeRuta($ruta), null, $cache);
@@ -170,7 +178,7 @@ final class Biblioteca
      */
     private static function ordenar(array $nombres): array
     {
-        usort($nombres, static fn (string $a, string $b): int => strnatcmp(Normaliza::texto($a), Normaliza::texto($b)) ?: strcmp($a, $b));
+        usort($nombres, static fn (string $a, string $b): int => strnatcmp(Normalizador::texto($a), Normalizador::texto($b)) ?: strcmp($a, $b));
         return $nombres;
     }
 

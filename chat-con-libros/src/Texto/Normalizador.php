@@ -1,21 +1,21 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Texto;
 
 /**
  * Atajos para normalizar un texto sin tener a mano un Idioma: lo que depende del idioma
  * (palabras vacías, raíz) lo hace Idioma, y aquí se usa el español si no se dice otro.
  * Lo que no depende de él —minúsculas y letras sin marcas— es Plegado.
  */
-final class Normaliza
+final class Normalizador
 {
     /**
      * El contenido de un archivo de texto como UTF-8, sea cual sea su codificación: UTF-16 (el
      * «Unicode» del Bloc de notas, que empieza con una marca de orden de bytes), UTF-8 con o sin
      * marca, y, si los bytes no son UTF-8 válido, Windows-1252 (que cubre Latin-1, lo más común en
      * libros viejos). Sin esto, un .txt en Windows-1252 se leía como basura sin avisar.
-     * Java hace lo mismo (Normaliza.aUtf8).
+     * Java hace lo mismo (Normalizador.aUtf8).
      */
     public static function aUtf8(string $bytes): string
     {
@@ -33,7 +33,7 @@ final class Normaliza
 
     /**
      * El texto de un archivo, ya como UTF-8 (ver aUtf8); null si no es un archivo que se pueda leer.
-     * Lo repetían Libro, Sinonimos y Equivalencias. Java: Normaliza.leer.
+     * Lo repetían Libro, Sinonimos y Equivalencias. Java: Normalizador.leer.
      */
     public static function leer(string $ruta): ?string
     {

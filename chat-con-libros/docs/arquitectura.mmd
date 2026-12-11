@@ -20,14 +20,14 @@ flowchart TB
         libro_php["Libro<br/>título, autor, capítulos, pasajes,<br/>idioma (declarado o detectado)"]
         idioma_php["Idioma<br/>palabras, raíz, preguntas,<br/>mensajes y detección"]
         eq_php["Equivalencias<br/>términos comunes entre idiomas"]
-        norm_php["Normaliza / Plegado<br/>minúsculas y letras sin marcas"]
+        norm_php["Normalizador / Plegado<br/>minúsculas y letras sin marcas"]
         bib["Biblioteca<br/>.txt, .epub y carpetas (colecciones);<br/>conversadorDeRuta lo arma todo"]
-        cache["CachePreparacion<br/>términos de un libro largo, en JSON,<br/>entre pedidos de la web"]
+        cache["CacheDeTerminos<br/>términos de un libro largo, en JSON,<br/>entre pedidos de la web"]
         lineas["Lineas<br/>líneas y filas TSV de datos/"]
         epub["Epub<br/>zip + DOM, con topes y sin red"]
-        ajustes["Ajustes<br/>párrafos, o libro largo (1000+ pasajes)"]
+        ajustes["AjustesDeBusqueda<br/>párrafos, o libro largo (1000+ pasajes)"]
         ventanas["Ventanas<br/>de 3 oraciones, con solape"]
-        parafrasea["Parafrasea<br/>moderno u original, sin inventar"]
+        parafrasea["Parafraseador<br/>moderno u original, sin inventar"]
         gen["Generador (interfaz)"]
         claude["GeneradorClaude<br/>SDK de Anthropic (opcional)"]
         api --> bib
@@ -63,7 +63,7 @@ flowchart TB
         libro_java["Libro + Pasaje"]
         idioma_java["Idioma + Plegado"]
         eq_java["Equivalencias"]
-        norm_java["Normaliza"]
+        norm_java["Normalizador"]
         conv_java --> ind_java
         conv_java --> libro_java
         conv_java --> sin_java

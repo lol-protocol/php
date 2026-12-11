@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Ia;
+
+use ChatLibros\Chat\Dialogo;
+use ChatLibros\Libros\Libro;
 
 /**
  * Redacta la respuesta con Claude, usando el SDK oficial de Anthropic para PHP.

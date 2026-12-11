@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Estilo;
+
+use ChatLibros\Libros\Ventanas;
+use ChatLibros\Texto\Idioma;
 
 /**
  * Dice con otras palabras —las del propio libro— el pasaje que responde, solo con reglas: no inventa nada. Funciona
@@ -16,7 +19,7 @@ namespace ChatLibros;
  * Garantía (comprobar): cada palabra de la respuesta sale del pasaje, de la modernización o de la frase de
  * presentación. Si no, se descarta la paráfrasis y se devuelve la cita tal cual. Solo PHP.
  */
-final class Parafrasea
+final class Parafraseador
 {
     /** Con tabla de modernización: el texto en lenguaje actual, con el original debajo. */
     public const MODERNO = 'moderno';

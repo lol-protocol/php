@@ -6,17 +6,17 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Conversador;
-use ChatLibros\Indice;
-use ChatLibros\Lineas;
-use ChatLibros\Normaliza;
-use ChatLibros\Sinonimos;
+use ChatLibros\Busqueda\Indice;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
+use ChatLibros\Texto\Sinonimos;
 
 echo "Vectores (pruebas/datos/vectores.tsv)\n";
-$indiceLibro = new Indice(array_map(static fn (array $p): array => Normaliza::terminos($p['texto']), $libro->pasajes));
+$indiceLibro = new Indice(array_map(static fn (array $p): array => Normalizador::terminos($p['texto']), $libro->pasajes));
 $filas = 0;
 foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores.tsv") as [$consulta, $pasaje, $puntaje]) {
-    $mejor = $indiceLibro->buscar($sinonimos->expandir(Normaliza::terminos($consulta)), 1)[0];
+    $mejor = $indiceLibro->buscar($sinonimos->expandir(Normalizador::terminos($consulta)), 1)[0];
     $filas++;
     comprobar(
         "«{$consulta}» → pasaje {$pasaje}, puntaje {$puntaje}",
@@ -31,7 +31,7 @@ $acierta = static function (?Sinonimos $sinonimos) use ($indiceLibro): array {
     $aciertos = 0;
     $filas = 0;
     foreach (Lineas::filasDelArchivo(dirname(__DIR__, 2) . '/pruebas/datos/evaluacion.tsv') as [$pregunta, $aceptables]) {
-        $terminos = Normaliza::terminos($pregunta);
+        $terminos = Normalizador::terminos($pregunta);
         if ($sinonimos !== null) {
             $terminos = $sinonimos->expandir($terminos);
         }

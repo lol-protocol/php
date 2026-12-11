@@ -6,15 +6,15 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Api;
-use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
-use ChatLibros\Epub;
-use ChatLibros\Idioma;
-use ChatLibros\Libro;
-use ChatLibros\Normaliza;
-use ChatLibros\Parafrasea;
-use ChatLibros\Sinonimos;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Estilo\Parafraseador;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\Epub;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Normalizador;
+use ChatLibros\Texto\Sinonimos;
+use ChatLibros\Web\Api;
 
 echo "EPUB (archivos de prueba armados al vuelo: no hay ningún libro real en el repo)\n";
 
@@ -154,7 +154,6 @@ crear_arbol($raizTmp, [
     'datos/estaticos/ejemplos/.oculto.txt' => 'oculto',
     'datos/estaticos/ejemplos/Vacia/nota.md' => 'sin libros',
     'datos/estaticos/ejemplos/.oculta/' => '',
-    'datos/' => '',
 ]);
 $biblio = new Biblioteca($raizTmp);
 comprobar('la biblioteca lista archivos y colecciones (primero archivos), sin ocultos ni carpetas sin libros, y sin avisos si falta datos/dinamicos/mis-libros/',
@@ -177,9 +176,9 @@ $sinCarpeta = new Biblioteca("$tmp/no-hay-nada");
 comprobar('una raíz sin datos/estaticos/ejemplos/ ni datos/dinamicos/mis-libros/ da una lista vacía, sin avisos', $sinCarpeta->ids() === []);
 
 echo "Molde de pregunta y etiquetas de colección\n";
-comprobar('«pasó», «sucedió», «hizo»… (el molde de la pregunta) no cuentan como palabras de búsqueda', Normaliza::palabras('¿Qué pasó, sucedió u ocurrió? ¿Qué hizo? Lo que pasa y hace.') === []
-    && Normaliza::palabras('¿Qué pasó con el naranjo?') === ['naranjo']);
-comprobar('la presentación de una cita de una colección lleva el libro y el capítulo entre comillas', (new Parafrasea(Idioma::cargar('es')))
+comprobar('«pasó», «sucedió», «hizo»… (el molde de la pregunta) no cuentan como palabras de búsqueda', Normalizador::palabras('¿Qué pasó, sucedió u ocurrió? ¿Qué hizo? Lo que pasa y hace.') === []
+    && Normalizador::palabras('¿Qué pasó con el naranjo?') === ['naranjo']);
+comprobar('la presentación de una cita de una colección lleva el libro y el capítulo entre comillas', (new Parafraseador(Idioma::cargar('es')))
     ->presentacion('¿Quién es?', 'La balsa — Capítulo 2: El pescador', Idioma::cargar('es')) === 'De eso habla «La balsa — Capítulo 2»:');
 
 echo "La obra de ejemplo (datos/estaticos/ejemplos/Obra de Elena Varela) por la API y la terminal\n";
@@ -235,7 +234,7 @@ foreach ($codificaciones as $nombre => $bytes) {
     comprobar("un .txt en $nombre se lee bien (título, autor y texto con ñ y acentos)", $leido->titulo === 'El año del señor' && $leido->autor === 'José Ñandú'
         && count($leido->pasajes) === 1 && str_contains($leido->pasajes[0]['texto'], 'La señora cantó una canción en la montaña'), $leido->titulo . ' | ' . $leido->autor);
 }
-comprobar('Normaliza::aUtf8 no convierte dos veces un UTF-8 válido', Normaliza::aUtf8('año señor') === 'año señor' && Normaliza::aUtf8('') === '');
+comprobar('Normalizador::aUtf8 no convierte dos veces un UTF-8 válido', Normalizador::aUtf8('año señor') === 'año señor' && Normalizador::aUtf8('') === '');
 file_put_contents("$tmp3/sin.tsv", mb_convert_encoding("épocas, tiempos\n", 'Windows-1252', 'UTF-8'));
 comprobar('un archivo de sinónimos en Windows-1252 también se lee', Sinonimos::desdeArchivos("$tmp3/sin.tsv")->expandir(['epoca']) === ['epoca', 'tiempo']);
 

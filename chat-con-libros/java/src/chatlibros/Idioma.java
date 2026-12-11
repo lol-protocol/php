@@ -17,8 +17,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Port de src/Idioma.php: lo que sabe el chat de un idioma, leído de datos/estaticos/idiomas/&lt;código&gt;.tsv (los mismos
- * archivos que lee PHP). Normaliza y divide en palabras un texto, saca la raíz, reconoce las preguntas, responde
+ * Port de src/Texto/Idioma.php: lo que sabe el chat de un idioma, leído de datos/estaticos/idiomas/&lt;código&gt;.tsv (los mismos
+ * archivos que lee PHP). Normalizador y divide en palabras un texto, saca la raíz, reconoce las preguntas, responde
  * en ese idioma y detecta el idioma de un texto. pruebas/datos/vectores-idiomas.tsv comprueba que dé lo mismo que PHP.
  */
 public final class Idioma {

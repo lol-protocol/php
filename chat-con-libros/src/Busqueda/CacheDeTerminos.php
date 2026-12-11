@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Busqueda;
+
+use ChatLibros\Rutas;
+use ChatLibros\Texto\Idioma;
 
 /**
  * Guarda en disco los términos de un libro largo ya normalizados, para que la web (que arranca un proceso por pedido) no los
@@ -13,7 +16,7 @@ namespace ChatLibros;
  *
  * @phpstan-type Preparado array{temas:list<string>, texto:list<list<string>>, indice:list<list<string>>}
  */
-final class CachePreparacion
+final class CacheDeTerminos
 {
     /** Debajo de esto el cálculo es tan rápido que no vale la pena guardar nada. */
     public const MIN_UNIDADES = 500;
@@ -25,7 +28,7 @@ final class CachePreparacion
 
     /** Lo que decide cómo se normaliza un texto: si cambia, la copia ya no vale. */
     private const FUENTES = [
-        'src/Idioma.php', 'src/Plegado.php', 'src/Normaliza.php', 'src/Ventanas.php', 'src/Conversador.php',
+        'src/Texto/Idioma.php', 'src/Texto/Plegado.php', 'src/Texto/Normalizador.php', 'src/Libros/Ventanas.php', 'src/Chat/Conversador.php',
         'datos/estaticos/plegado.tsv', 'datos/estaticos/equivalencias.tsv',
     ];
 
@@ -42,12 +45,12 @@ final class CachePreparacion
     /**
      * @param list<array{texto:string, capitulo:string}> $unidades
      */
-    public function clave(Idioma $idioma, Ajustes $ajustes, array $unidades): string
+    public function clave(Idioma $idioma, AjustesDeBusqueda $ajustes, array $unidades): string
     {
         $h = hash_init('sha256');
         hash_update($h, self::VERSION . '|' . $idioma->codigo . '|' . $ajustes->ventana . '|' . $ajustes->solape . '|' . $ajustes->corto
             . '|' . (int) $ajustes->titulo . '|' . (int) $ajustes->dosPasos . '|' . PHP_VERSION_ID . "\n");
-        $proyecto = dirname(__DIR__);
+        $proyecto = Rutas::raiz();
         foreach (array_merge(self::FUENTES, ["datos/estaticos/idiomas/{$idioma->codigo}.tsv"]) as $fuente) {
             hash_update($h, $fuente . ':' . (is_file("$proyecto/$fuente") ? (string) hash_file('sha256', "$proyecto/$fuente") : '-') . "\n");
         }

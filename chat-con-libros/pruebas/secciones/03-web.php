@@ -6,10 +6,10 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Api;
-use ChatLibros\Dialogo;
-use ChatLibros\GeneradorClaude;
-use ChatLibros\Idioma;
+use ChatLibros\Chat\Dialogo;
+use ChatLibros\Ia\GeneradorClaude;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Web\Api;
 
 echo "Api (la página web, sin servidor)\n";
 $buenas = ['host' => '127.0.0.1:8080', 'content-type' => 'application/json'];

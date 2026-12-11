@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Texto;
+
+use ChatLibros\Rutas;
 
 /**
  * La tabla de datos/estaticos/plegado.tsv: cada letra con su forma sin marcas (é → e, ñ → n, ß → ss, ё → е).
@@ -17,7 +19,7 @@ final class Plegado
     {
         if (self::$tabla === null) {
             self::$tabla = [];
-            foreach (Lineas::filasDelArchivo(dirname(__DIR__) . '/datos/estaticos/plegado.tsv', 2) as [$letra, $reemplazo]) {
+            foreach (Lineas::filasDelArchivo(Rutas::datoEstatico('plegado.tsv'), 2) as [$letra, $reemplazo]) {
                 self::$tabla[$letra] = $reemplazo;
             }
         }

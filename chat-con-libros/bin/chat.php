@@ -18,12 +18,12 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
-use ChatLibros\Biblioteca;
-use ChatLibros\Dialogo;
-use ChatLibros\GeneradorClaude;
-use ChatLibros\Idioma;
-use ChatLibros\Parafrasea;
-use ChatLibros\Terminal;
+use ChatLibros\Chat\Dialogo;
+use ChatLibros\Consola\Consola;
+use ChatLibros\Estilo\Parafraseador;
+use ChatLibros\Ia\GeneradorClaude;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Texto\Idioma;
 
 function uso(): string
 {
@@ -45,7 +45,7 @@ TXT;
 }
 
 $usarIa = false;
-$estilo = Parafrasea::MODERNO;
+$estilo = Parafraseador::MODERNO;
 $ruta = null;
 $soloRutas = false;
 foreach (array_slice($argv, 1) as $argumento) {
@@ -57,27 +57,27 @@ foreach (array_slice($argv, 1) as $argumento) {
     } elseif (!$soloRutas && $argumento === '--ia') {
         $usarIa = true;
     } elseif (!$soloRutas && $argumento === '--estilo') {
-        Terminal::fallar('--estilo necesita un valor: --estilo=moderno o --estilo=original.');
+        Consola::fallar('--estilo necesita un valor: --estilo=moderno o --estilo=original.');
     } elseif (!$soloRutas && str_starts_with($argumento, '--estilo=')) {
         $estilo = substr($argumento, strlen('--estilo='));
-        if (!Parafrasea::esEstilo($estilo)) {
-            Terminal::fallar('--estilo debe ser «moderno» o «original».');
+        if (!Parafraseador::esEstilo($estilo)) {
+            Consola::fallar('--estilo debe ser «moderno» o «original».');
         }
     } elseif (!$soloRutas && str_starts_with($argumento, '-')) {
-        Terminal::fallar("Opción desconocida: $argumento\n\n" . uso());
+        Consola::fallar("Opción desconocida: $argumento\n\n" . uso());
     } elseif ($ruta === null) {
         $ruta = $argumento;
     } else {
-        Terminal::fallar("Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).");
+        Consola::fallar("Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).");
     }
 }
 $ruta ??= __DIR__ . '/../datos/estaticos/ejemplos/muestra.txt';
 
 if (!is_file($ruta) && !is_dir($ruta)) {
-    Terminal::fallar("No encuentro el libro ni la carpeta de libros: $ruta");
+    Consola::fallar("No encuentro el libro ni la carpeta de libros: $ruta");
 }
 if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
-    Terminal::fallar("No se puede usar --ia. $motivo");
+    Consola::fallar("No se puede usar --ia. $motivo");
 }
 
 try {
@@ -85,11 +85,11 @@ try {
     // los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
     $conversador = Biblioteca::conversadorDeRuta(dirname(__DIR__), $ruta);
 } catch (\RuntimeException $e) {
-    Terminal::fallar($e->getMessage());
+    Consola::fallar($e->getMessage());
 }
 $libro = $conversador->libro();
 if ($libro->pasajes === []) {
-    Terminal::fallar("No hay texto que leer en: $ruta");
+    Consola::fallar("No hay texto que leer en: $ruta");
 }
 $conversador->conEstilo($estilo);
 $dialogo = new Dialogo($conversador, $usarIa ? new GeneradorClaude() : null);

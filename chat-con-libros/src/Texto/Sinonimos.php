@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Texto;
 
 /**
  * Grupos de sinónimos para ampliar la pregunta: quien pregunta por «el mensaje» encuentra
  * «la carta» aunque el libro nunca diga «mensaje».
  *
  * Formato (datos/estaticos/sinonimos/<código>.tsv): una línea por grupo, palabras separadas por comas; las
- * líneas que empiezan con «#» son comentarios. Las palabras pasan por Normaliza::terminos,
+ * líneas que empiezan con «#» son comentarios. Las palabras pasan por Normalizador::terminos,
  * así que valen con o sin acento y en singular o plural.
  *
  * Las palabras que agrega son las de los demás miembros del grupo, después de las que
@@ -36,7 +36,7 @@ final class Sinonimos
     {
         $sinonimos = new self($idioma);
         foreach ((array) $rutas as $ruta) {
-            $sinonimos->agregarTexto(Normaliza::leer($ruta) ?? '');
+            $sinonimos->agregarTexto(Normalizador::leer($ruta) ?? '');
         }
         return $sinonimos;
     }
@@ -46,7 +46,7 @@ final class Sinonimos
         foreach (Lineas::utiles($texto) as $linea) {
             $grupo = [];
             foreach (explode(',', $linea) as $palabra) {
-                foreach (Normaliza::terminos($palabra, $this->idioma) as $t) {
+                foreach (Normalizador::terminos($palabra, $this->idioma) as $t) {
                     if (!in_array($t, $grupo, true)) {
                         $grupo[] = $t;
                     }

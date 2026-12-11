@@ -1,7 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Web;
+
+use ChatLibros\Chat\Dialogo;
+use ChatLibros\Estilo\Parafraseador;
+use ChatLibros\Ia\Generador;
+use ChatLibros\Ia\GeneradorClaude;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Texto\Idioma;
 
 /**
  * La API JSON de la página web (web/api.php es una envoltura fina de esta clase, para poder
@@ -130,8 +137,8 @@ final class Api
         if ($modo !== 'sin-ia' && $modo !== 'ia') {
             return self::error(400, 'El modo debe ser «sin-ia» o «ia».');
         }
-        $estilo = $datos['estilo'] ?? Parafrasea::MODERNO;
-        if (!Parafrasea::esEstilo($estilo)) {
+        $estilo = $datos['estilo'] ?? Parafraseador::MODERNO;
+        if (!Parafraseador::esEstilo($estilo)) {
             return self::error(400, 'El estilo debe ser «moderno» o «original».');
         }
         $historial = self::historial($datos['historial'] ?? []);

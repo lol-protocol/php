@@ -6,23 +6,23 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
-use ChatLibros\Idioma;
-use ChatLibros\Indice;
-use ChatLibros\Libro;
-use ChatLibros\Lineas;
-use ChatLibros\Normaliza;
+use ChatLibros\Busqueda\Indice;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
 
 echo "Idiomas (perfiles, plegado, detección: datos/estaticos/idiomas/*.tsv)\n";
 comprobar('hay un perfil para cada uno de los 9 idiomas y uno genérico', count(Idioma::todos()) === 9 && Idioma::porCodigo('und') !== null
     && array_map(static fn (Idioma $i): string => $i->codigo, Idioma::todos()) === Idioma::CODIGOS);
 comprobar('un código sin perfil da el genérico, y uno que no es un código, null', Idioma::cargar('fi')->codigo === 'und' && Idioma::porCodigo('../etc') === null && Idioma::porCodigo('') === null);
-comprobar('plegar quita las marcas de todas las lenguas con alfabeto latino', Normaliza::texto('Ñandú, Straße, Łódź, ångström, ø, œuvre, İ') === 'nandu, strasse, lodz, angstrom, o, oeuvre, i̇'
-    || Normaliza::texto('Ñandú, Straße, Łódź, ångström, ø, œuvre') === 'nandu, strasse, lodz, angstrom, o, oeuvre');
-comprobar('plegar une la forma compuesta y la descompuesta de una letra', Normaliza::texto("cafe\u{0301}") === Normaliza::texto("caf\u{00E9}") && Normaliza::texto("caf\u{00E9}") === 'cafe');
-comprobar('plegar pliega la ё rusa a е y deja la й', Normaliza::texto('Ёлка и ЙОГУРТ') === 'елка и йогурт');
-comprobar('plegar no toca el chino ni el japonés', Normaliza::texto('钟表匠 トマス') === '钟表匠 トマス');
+comprobar('plegar quita las marcas de todas las lenguas con alfabeto latino', Normalizador::texto('Ñandú, Straße, Łódź, ångström, ø, œuvre, İ') === 'nandu, strasse, lodz, angstrom, o, oeuvre, i̇'
+    || Normalizador::texto('Ñandú, Straße, Łódź, ångström, ø, œuvre') === 'nandu, strasse, lodz, angstrom, o, oeuvre');
+comprobar('plegar une la forma compuesta y la descompuesta de una letra', Normalizador::texto("cafe\u{0301}") === Normalizador::texto("caf\u{00E9}") && Normalizador::texto("caf\u{00E9}") === 'cafe');
+comprobar('plegar pliega la ё rusa a е y deja la й', Normalizador::texto('Ёлка и ЙОГУРТ') === 'елка и йогурт');
+comprobar('plegar no toca el chino ni el japonés', Normalizador::texto('钟表匠 トマス') === '钟表匠 トマス');
 $por = static fn (string $codigo, string $texto): array => Idioma::cargar($codigo)->terminos($texto);
 comprobar('es: plural y terminaciones, como siempre', $por('es', 'los relojeros esperaban claramente') === ['relojero', 'esper', 'clara']);
 comprobar('en: plural, -ed, -ing, -ies y consonante doble', $por('en', 'stopped running stories walking boxes') === ['stop', 'run', 'story', 'walk', 'box'], json_encode($por('en', 'stopped running stories walking boxes')) ?: '');

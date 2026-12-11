@@ -1,4 +1,4 @@
-%% Modelo de clases (PHP). Java tiene Plegado, Idioma, Normaliza, Sinonimos, Libro, Pasaje, Indice y Conversador (sin EPUB, colecciones ni modo largo).
+%% Modelo de clases (PHP). Java tiene Plegado, Idioma, Normalizador, Sinonimos, Libro, Pasaje, Indice y Conversador (sin EPUB, colecciones ni modo largo).
 classDiagram
     class Libro {
         +string titulo
@@ -29,27 +29,27 @@ classDiagram
         +delArchivo(ruta) list~string~
         +filasDelArchivo(ruta, campos) list~list~string~~
     }
-    class CachePreparacion {
+    class CacheDeTerminos {
         +MIN_UNIDADES = 500
         +MAX_COPIAS = 16
-        +paraRaiz(raiz) CachePreparacion
+        +paraRaiz(raiz) CacheDeTerminos
         +clave(idioma, ajustes, unidades) string
         +leer(clave, unidades) Preparado
         +guardar(clave, preparado) void
     }
-    class Terminal {
+    class Consola {
         +fallar(mensaje, codigo) never
     }
-    class Ajustes {
+    class AjustesDeBusqueda {
         +PASAJES_LIBRO_LARGO = 1000
         +CARACTERES_LIBRO_LARGO = 200000
         +esLargo(libro) bool
-        +paraLibro(libro) Ajustes
+        +paraLibro(libro) AjustesDeBusqueda
     }
     class Ventanas {
         +partir(pasajes, ventana, solape, corto) list
     }
-    class Parafrasea {
+    class Parafraseador {
         +MODERNO
         +ORIGINAL
         +responder(terminos, pregunta, capitulo, pasaje, estilo) array
@@ -72,7 +72,7 @@ classDiagram
         +intencion(pregunta) string
         +mensaje(clave, datos) string
     }
-    class Normaliza {
+    class Normalizador {
         +texto(s) string
         +terminos(s, idioma) list~string~
     }
@@ -121,14 +121,14 @@ classDiagram
     Libro ..> Epub : si es .epub
     Biblioteca --> Libro : arma libros y colecciones
     Biblioteca --> Conversador : lo arma con sus sinónimos
-    Biblioteca --> CachePreparacion : la web guarda los términos de un libro largo
-    Conversador --> CachePreparacion : lee y guarda sus términos
-    Lineas ..> Normaliza : leer el archivo
+    Biblioteca --> CacheDeTerminos : la web guarda los términos de un libro largo
+    Conversador --> CacheDeTerminos : lee y guarda sus términos
+    Lineas ..> Normalizador : leer el archivo
     Idioma ..> Lineas : lee su perfil
     Sinonimos ..> Lineas : lee sus grupos
-    Conversador --> Ajustes : cómo se busca
+    Conversador --> AjustesDeBusqueda : cómo se busca
     Conversador ..> Ventanas : libro largo
-    Conversador ..> Parafrasea : libro largo
+    Conversador ..> Parafraseador : libro largo
     Conversador --> Libro : lee
     Conversador --> Indice : consulta
     Conversador --> Sinonimos : amplía la pregunta
@@ -136,7 +136,7 @@ classDiagram
     Libro ..> Idioma : lo declara o lo detecta
     Sinonimos --> Idioma : normaliza con él
     Idioma ..> Plegado : usa
-    Normaliza ..> Idioma : atajo (español por defecto)
+    Normalizador ..> Idioma : atajo (español por defecto)
     Indice "1" --> "many" Resultado : devuelve
     Dialogo --> Conversador
     Dialogo --> Generador : opcional

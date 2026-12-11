@@ -6,12 +6,12 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
-use ChatLibros\Equivalencias;
-use ChatLibros\Idioma;
-use ChatLibros\Lineas;
-use ChatLibros\Sinonimos;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Texto\Equivalencias;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Sinonimos;
 
 echo "Preguntas en otro idioma (datos/estaticos/equivalencias.tsv)\n";
 $eq = Equivalencias::estandar();

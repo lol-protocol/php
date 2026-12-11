@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Libros;
 
 /**
  * Lee un libro EPUB (2 o 3) y lo convierte en un Libro: título y autor de sus metadatos, los

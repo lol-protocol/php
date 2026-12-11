@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Busqueda;
+
+use ChatLibros\Texto\Normalizador;
 
 /**
  * Índice TF-IDF con similitud coseno sobre los pasajes de un libro.
@@ -40,7 +42,7 @@ final class Indice
     }
 
     /**
-     * El idf de cada término sobre los pasajes (para pesar las palabras raras al elegir una oración: ver Parafrasea).
+     * El idf de cada término sobre los pasajes (para pesar las palabras raras al elegir una oración: ver Parafraseador).
      *
      * @return array<string,float>
      */
@@ -52,7 +54,7 @@ final class Indice
     /**
      * Pasajes más parecidos a la consulta, del más parecido al menos parecido.
      *
-     * @param list<string> $terminos términos ya normalizados (Normaliza::terminos)
+     * @param list<string> $terminos términos ya normalizados (Normalizador::terminos)
      * @return list<array{pasaje:int, puntaje:float}>
      */
     public function buscar(array $terminos, int $k = 3): array

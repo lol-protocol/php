@@ -62,7 +62,7 @@ public final class EjecutarPruebas {
         int aciertos = 0;
         int filas = 0;
         for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion.tsv"))) {
-            List<String> terminos = Normaliza.terminos(campos[0]);
+            List<String> terminos = Normalizador.terminos(campos[0]);
             if (sinonimos != null) {
                 terminos = sinonimos.expandir(terminos);
             }
@@ -109,7 +109,7 @@ public final class EjecutarPruebas {
         sinonimos = Sinonimos.desdeArchivos(raiz.resolve("datos/estaticos/sinonimos/es.tsv"));
         conversador = new Conversador(libro, sinonimos);
 
-        seccion("Normaliza", PruebasNucleo::normaliza);
+        seccion("Normalizador", PruebasNucleo::normaliza);
         seccion("Libro", PruebasNucleo::libro);
         seccion("Sinonimos", PruebasNucleo::sinonimos);
         seccion("Indice", PruebasNucleo::indice);

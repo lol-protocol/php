@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Estilo;
+
+use ChatLibros\Libros\Biblioteca;
 
 /**
  * Pone en español de hoy un texto en español antiguo, solo con reglas y tablas: es opcional y va por libro
@@ -11,7 +13,7 @@ namespace ChatLibros;
  * Qué hace: cambia ortografía y palabras antiguas con las tablas («vuestra merced» → «usted», «mesmo» → «mismo»,
  * «decille» → «decirle»), pasa los pronombres pegados al verbo a su lugar («díjole» → «le dijo») y convierte el diálogo
  * con raya en «Sancho respondió: «…»». Lo único que puede agregar al texto del libro es lo que sale de la tabla, de
- * una forma «pronombre + verbo» o del verbo que dice quién habla; Parafrasea descarta la paráfrasis si sale otra
+ * una forma «pronombre + verbo» o del verbo que dice quién habla; Parafraseador descarta la paráfrasis si sale otra
  * cosa. Es solo para español: en otro idioma no hace nada. Solo PHP.
  *
  * Formato de la tabla (ver pruebas/datos/modernizar-ejemplo.json): «frases» (se aplican antes), «palabras», «infinitivos»
@@ -59,7 +61,7 @@ final class Modernizador
         return is_file($tabla) ? new self($tabla) : null;
     }
 
-    /** Las palabras que la modernización puede haber agregado (para la garantía de Parafrasea). */
+    /** Las palabras que la modernización puede haber agregado (para la garantía de Parafraseador). */
     public function permitidas(): array
     {
         return $this->permitidas;
@@ -103,7 +105,7 @@ final class Modernizador
         }, $texto) ?? $texto;
     }
 
-    /** Dialogo y tablas, en ese orden: lo que Parafrasea muestra en el estilo «moderno». */
+    /** Dialogo y tablas, en ese orden: lo que Parafraseador muestra en el estilo «moderno». */
     public function aplicar(string $texto): string
     {
         return $this->modernizar($this->dialogo($texto));

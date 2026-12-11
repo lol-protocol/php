@@ -107,13 +107,13 @@ repositorio, porque la mayoría tiene derechos de autor.
   libro (`<libro>.sinonimos.tsv`).
 - **La pregunta puede ir en otro idioma que el del libro:** ver «Preguntar en otro idioma».
 - **Para agregar un idioma:** copia un perfil de `datos/estaticos/idiomas/`, tradúcelo, agrega su código a
-  `CODIGOS` en `src/Idioma.php` y en `Idioma.java`, y escribe el cuento y las preguntas de ejemplo
+  `CODIGOS` en `src/Texto/Idioma.php` y en `Idioma.java`, y escribe el cuento y las preguntas de ejemplo
   (`datos/estaticos/ejemplos/muestra-<código>.txt` y `pruebas/datos/evaluacion-idiomas.tsv`), `pruebas/datos/frases-idiomas.tsv` y
   regenera `php bin/vectores.php --escribir`.
 
 ### EPUB
 
-`php bin/chat.php datos/dinamicos/mis-libros/mi.epub` (o elígelo en la web). `src/Epub.php` lee EPUB 2 y 3: el
+`php bin/chat.php datos/dinamicos/mis-libros/mi.epub` (o elígelo en la web). `src/Libros/Epub.php` lee EPUB 2 y 3: el
 título y el autor salen de sus metadatos, los capítulos de su tabla de contenido (si no la tiene,
 del primer encabezado, y si no, «Sección N»), y cada párrafo es un pasaje; los muy cortos (un
 diálogo de frases de tres palabras) se unen con el siguiente para poder buscarlos. Necesita las
@@ -190,7 +190,7 @@ estilo), en el del libro. Lo que no se traduce: los errores técnicos del protoc
 es JSON, método incorrecto…), el motivo que da el SDK de Anthropic y el texto de `--ayuda` y de las opciones de la terminal.
 
 Está pensada para tu propio computador, no para publicarla en internet: no tiene cuentas ni
-límites de uso, y el modo con IA gasta el saldo de tu clave. Por eso, la API (`src/Api.php`):
+límites de uso, y el modo con IA gasta el saldo de tu clave. Por eso, la API (`src/Web/Api.php`):
 
 - solo atiende si el `Host` es `localhost`, `127.0.0.1` o `[::1]`, y si el pedido trae `Origin`,
   que sea el mismo sitio (para que otra página abierta en tu navegador no pueda usar tu servidor);
@@ -204,7 +204,7 @@ Si necesitas abrirla desde otra máquina, ponle delante un proxy con autenticaci
 tal cual.
 
 **Libros largos y velocidad.** El servidor de PHP arranca un proceso por pedido, así que sin ayuda cada pregunta volvía a
-normalizar todo el libro (en uno de unos 2.500 pasajes, 0,6 s de los que 0,5 s eran eso). `src/CachePreparacion.php` guarda
+normalizar todo el libro (en uno de unos 2.500 pasajes, 0,6 s de los que 0,5 s eran eso). `src/Busqueda/CacheDeTerminos.php` guarda
 en la carpeta temporal del sistema (`chat-con-libros-<resumen de la ruta>/`, con permisos `0700`) los términos de los libros de
 500 unidades o más, como JSON y nunca como objetos serializados: la pregunta baja a 0,1 s. La copia se identifica por un
 resumen del texto, de los ajustes y del código y los datos que lo normalizan, así que cambiar el libro, un perfil de idioma o la
@@ -270,19 +270,19 @@ las suyas.
 
 ## Libros largos
 
-Un libro de 1.000 pasajes o más (`Ajustes::PASAJES_LIBRO_LARGO`) o de 200.000 caracteres o más
-(`Ajustes::CARACTERES_LIBRO_LARGO`, para el de pocos párrafos enormes; 50 caracteres en vez de 150 en chino
+Un libro de 1.000 pasajes o más (`AjustesDeBusqueda::PASAJES_LIBRO_LARGO`) o de 200.000 caracteres o más
+(`AjustesDeBusqueda::CARACTERES_LIBRO_LARGO`, para el de pocos párrafos enormes; 50 caracteres en vez de 150 en chino
 y japonés, que escriben más por carácter) se busca distinto, porque en una novela un párrafo ocupa una
 página y un párrafo largo gana solo por tener muchas palabras. Vale para cualquier idioma:
 
-1. **Ventanas** (`src/Ventanas.php`): cada párrafo largo se parte en ventanas de tres oraciones que
+1. **Ventanas** (`src/Libros/Ventanas.php`): cada párrafo largo se parte en ventanas de tres oraciones que
    se solapan en una, y un párrafo corto («Y dijo él:») se une con el siguiente.
 2. **Título del capítulo**: sus palabras se suman a cada ventana (en muchas novelas el título resume
    el capítulo).
 3. **Dos pasos**: primero el capítulo (por los 5 pasajes que más se parecen, con el título), y
    después, dentro de él, el pasaje que más se parece por su texto solo.
 
-En un libro largo la respuesta no es solo la cita: `src/Parafrasea.php` elige la oración que
+En un libro largo la respuesta no es solo la cita: `src/Estilo/Parafraseador.php` elige la oración que
 responde (la que más palabras raras de la pregunta tiene; una pregunta vale la mitad, y si se elige
 una se le suma la respuesta que sigue) y la presenta con una frase según el tipo de pregunta
 («por qué», «quién», «dónde» u otra), en el idioma de la pregunta: «Según «Capítulo 3»:»,
@@ -290,14 +290,14 @@ una se le suma la respuesta que sigue) y la presenta con una frase según el tip
 
 **No inventa nada.** Cada palabra de la respuesta tiene que salir del pasaje o de la frase de
 presentación; si una regla produce otra, se descarta la paráfrasis y se muestra la cita tal cual
-(`Parafrasea::comprobar`). Lo que **no** hace: pasar el diálogo a estilo indirecto, juntar ideas de
+(`Parafraseador::comprobar`). Lo que **no** hace: pasar el diálogo a estilo indirecto, juntar ideas de
 varios capítulos ni responder preguntas globales («¿cómo cambia el protagonista?»): ante esas,
 responde con los pasajes más cercanos.
 
 > **Solo PHP.** El port a Java busca por párrafos, así que no da lo mismo que PHP con un libro
 > largo. Con cualquier libro de menos de 1.000 pasajes, las dos dan lo mismo.
 > Si quieres la búsqueda por párrafos también en un libro largo:
-> `new Conversador($libro, $sinonimos, Ajustes::parrafos())`.
+> `new Conversador($libro, $sinonimos, AjustesDeBusqueda::parrafos())`.
 
 ### Moderno y original (opcional, para libros en español antiguo)
 
@@ -313,7 +313,7 @@ colección), el libro tiene dos estilos y se cambia de uno a otro en medio de la
 
 Sin ese archivo no hay estilos: `/original` y `/moderno` lo explican y la respuesta es la cita. En la
 web, la casilla del estilo original solo cambia algo en un libro con tabla. Las reglas de
-`src/Modernizador.php` no inventan palabras: las tablas definen las que pueden salir
+`src/Estilo/Modernizador.php` no inventan palabras: las tablas definen las que pueden salir
 (`Modernizador::permitidas`), y `pruebas/datos/modernizar-ejemplo.json` es una tabla chica para probar.
 Una tabla completa para el *Quijote*, su lista de sinónimos y una evaluación están en
 [`_Garbage/quijote/`](_Garbage/quijote/README.md).
@@ -352,29 +352,29 @@ lo que se aprendió, en [`docs/medicion.md`](docs/medicion.md).
 
 ## Cómo funciona
 
-1. **Idioma** (`src/Libro.php`, `src/Idioma.php`): el libro dice su idioma o se detecta (ver
+1. **Idioma** (`src/Libros/Libro.php`, `src/Texto/Idioma.php`): el libro dice su idioma o se detecta (ver
    «Idiomas»), y con su perfil se normaliza y se divide el texto en palabras.
-2. **Normalizar** (`src/Idioma.php`, `src/Plegado.php`): minúsculas, sin acentos, sin palabras
+2. **Normalizar** (`src/Texto/Idioma.php`, `src/Texto/Plegado.php`): minúsculas, sin acentos, sin palabras
    vacías («de», «la», «que»…) y con una raíz simple: quita el plural («relojeros» → «relojero») y
    terminaciones frecuentes («esperaban» → «esper», «claramente» → «clara»). No es un
    lematizador: junta las formas comunes, no todas. Tampoco cuentan los verbos del molde de las
    preguntas («¿qué pasó con…?», «¿qué hizo…?»): «pasó» no dice de qué se pregunta (en español).
-3. **Otro idioma** (`src/Equivalencias.php`, `datos/estaticos/equivalencias.tsv`): si la pregunta parece estar en otro idioma, se le
+3. **Otro idioma** (`src/Texto/Equivalencias.php`, `datos/estaticos/equivalencias.tsv`): si la pregunta parece estar en otro idioma, se le
    suman los términos que el diccionario da en el del libro (ver «Preguntar en otro idioma»).
-4. **Sinónimos** (`src/Sinonimos.php`, `datos/estaticos/sinonimos/<código>.tsv`): grupos como «carta, mensaje,
+4. **Sinónimos** (`src/Texto/Sinonimos.php`, `datos/estaticos/sinonimos/<código>.tsv`): grupos como «carta, mensaje,
    misiva». La pregunta se amplía con los demás miembros del grupo, así «¿qué decía el mensaje?»
    encuentra la carta aunque el libro nunca diga «mensaje». Para un libro concreto, pon un
    `<libro>.sinonimos.tsv` junto al `.txt`: se suma al de su idioma.
-5. **Índice** (`src/Indice.php`): cada pasaje es un vector de pesos TF-IDF normalizado. Una
+5. **Índice** (`src/Busqueda/Indice.php`): cada pasaje es un vector de pesos TF-IDF normalizado. Una
    pregunta se convierte al mismo espacio, y el puntaje es el coseno entre los dos.
-6. **Libros largos** (`src/Ajustes.php`, `src/Ventanas.php`): ver «Libros largos».
-7. **Respuesta** (`src/Conversador.php`, `src/Dialogo.php`): si el puntaje de un pasaje pasa el
+6. **Libros largos** (`src/Busqueda/AjustesDeBusqueda.php`, `src/Libros/Ventanas.php`): ver «Libros largos».
+7. **Respuesta** (`src/Chat/Conversador.php`, `src/Chat/Dialogo.php`): si el puntaje de un pasaje pasa el
    umbral de 0,10, se cita (hasta dos; con IA, hasta cuatro se le dan al modelo). Si ninguno lo
    pasa, se dice que el libro no habla de eso.
-8. **Redacción con IA** (`src/GeneradorClaude.php`): solo en el modo con IA.
+8. **Redacción con IA** (`src/Ia/GeneradorClaude.php`): solo en el modo con IA.
 
-Antes de todo eso, `src/Biblioteca.php` decide qué libros hay (los `.txt` y `.epub` de `datos/estaticos/ejemplos/`
-y `datos/dinamicos/mis-libros/`, y cada subcarpeta con libros como una colección) y `src/Epub.php` lee los EPUB.
+Antes de todo eso, `src/Libros/Biblioteca.php` decide qué libros hay (los `.txt` y `.epub` de `datos/estaticos/ejemplos/`
+y `datos/dinamicos/mis-libros/`, y cada subcarpeta con libros como una colección) y `src/Libros/Epub.php` lee los EPUB.
 Las colecciones, los EPUB y la web son solo PHP: el port a Java lee `.txt` de a uno.
 
 ## Documentación de arquitectura
@@ -448,9 +448,9 @@ El workflow `pruebas-chat-con-libros.yml` corre las dos y comprueba que los `vec
 ## Convenciones de código
 
 - **Lo que se repite 3 o más veces va a un ayudante** (DRY). Los que ya hay: `Lineas` (partir un texto en líneas y en
-  filas con tabuladores, de un texto o de un archivo), `Normaliza::leer` (un archivo como UTF-8), `Biblioteca::conversadorDeRuta`
-  (el conversador de un libro o carpeta, con sus sinónimos y su modernización), `Parafrasea::esEstilo`, `Terminal::fallar`
-  (decirlo por STDERR y salir, en `bin/chat.php` y `bin/probar-ia.php`) y, en Java, los mismos `Lineas`, `Normaliza.leer` y `Chat.fallar`.
+  filas con tabuladores, de un texto o de un archivo), `Normalizador::leer` (un archivo como UTF-8), `Biblioteca::conversadorDeRuta`
+  (el conversador de un libro o carpeta, con sus sinónimos y su modernización), `Parafraseador::esEstilo`, `Consola::fallar`
+  (decirlo por STDERR y salir, en `bin/chat.php` y `bin/probar-ia.php`) y, en Java, los mismos `Lineas`, `Normalizador.leer` y `Chat.fallar`.
   Las formas de datos que se repiten en los docblocks son tipos compartidos: `Pasaje` (en `Libro`), `Turno` y
   `Respuesta` (en `Dialogo`), `Cita` (en `Conversador`) y `RespuestaHttp` (en `Api`), que se traen con
   `@phpstan-import-type`. Dos repeticiones no se unifican: casi siempre cuesta más leer el ayudante que la copia.

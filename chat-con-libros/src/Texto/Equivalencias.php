@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Texto;
+
+use ChatLibros\Rutas;
 
 /**
  * Un diccionario pequeño de términos comunes entre idiomas (datos/estaticos/equivalencias.tsv), para preguntar en un
@@ -26,12 +28,12 @@ final class Equivalencias
     /** El diccionario de datos/estaticos/equivalencias.tsv. */
     public static function estandar(): self
     {
-        return self::$estandar ??= self::desdeArchivo(dirname(__DIR__) . '/datos/estaticos/equivalencias.tsv');
+        return self::$estandar ??= self::desdeArchivo(Rutas::datoEstatico('equivalencias.tsv'));
     }
 
     public static function desdeArchivo(string $ruta): self
     {
-        return self::desdeTexto(Normaliza::leer($ruta) ?? '');
+        return self::desdeTexto(Normalizador::leer($ruta) ?? '');
     }
 
     public static function desdeTexto(string $texto): self

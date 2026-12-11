@@ -6,15 +6,15 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Ajustes;
-use ChatLibros\CachePreparacion;
-use ChatLibros\Conversador;
-use ChatLibros\Idioma;
-use ChatLibros\Libro;
+use ChatLibros\Busqueda\AjustesDeBusqueda;
+use ChatLibros\Busqueda\CacheDeTerminos;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Idioma;
 
-echo "CachePreparacion (los términos de un libro largo, guardados entre pedidos de la web)\n";
+echo "CacheDeTerminos (los términos de un libro largo, guardados entre pedidos de la web)\n";
 $cacheCarpeta = carpeta_temporal('cache') . '/copias';
-$cache = new CachePreparacion($cacheCarpeta);
+$cache = new CacheDeTerminos($cacheCarpeta);
 $largoCache = libro_largo_sintetico('es')['libro'];
 $preguntaCache = '¿Qué había en el molino?';
 $sinCache = new Conversador($largoCache);
@@ -35,9 +35,9 @@ comprobar('una copia dañada se ignora, se vuelve a calcular y se reemplaza por 
 $otrosPasajes = $largoCache->pasajes;
 $otrosPasajes[0]['texto'] .= ' Un cambio.';
 comprobar('otro texto no reutiliza la copia: usa otra clave',
-    $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $otrosPasajes)
-    && $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), Ajustes::parrafos(), $largoCache->pasajes)
-    && $cache->clave(Idioma::cargar('es'), Ajustes::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('en'), Ajustes::largo(), $largoCache->pasajes));
+    $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::largo(), $otrosPasajes)
+    && $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::parrafos(), $largoCache->pasajes)
+    && $cache->clave(Idioma::cargar('es'), AjustesDeBusqueda::largo(), $largoCache->pasajes) !== $cache->clave(Idioma::cargar('en'), AjustesDeBusqueda::largo(), $largoCache->pasajes));
 new Conversador(Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt"), null, null, null, null, $cache);
 comprobar('un libro corto no guarda nada (no vale la pena)', count(glob("$cacheCarpeta/*.json") ?: []) === 1);
 chmod($cacheCarpeta, 0777);
@@ -49,7 +49,7 @@ comprobar('una carpeta que otras cuentas pueden escribir no se usa: ni se lee ni
     && (string) file_get_contents($copias[0]) === '{"temas": 1}');
 chmod($cacheCarpeta, 0700);
 clearstatcache();
-for ($i = 0; $i < CachePreparacion::MAX_COPIAS + 4; $i++) {
+for ($i = 0; $i < CacheDeTerminos::MAX_COPIAS + 4; $i++) {
     $cache->guardar(hash('sha256', "otra-$i"), ['temas' => [], 'texto' => [], 'indice' => []]);
 }
-comprobar('guarda como máximo ' . CachePreparacion::MAX_COPIAS . ' copias', count(glob("$cacheCarpeta/*.json") ?: []) === CachePreparacion::MAX_COPIAS, (string) count(glob("$cacheCarpeta/*.json") ?: []));
+comprobar('guarda como máximo ' . CacheDeTerminos::MAX_COPIAS . ' copias', count(glob("$cacheCarpeta/*.json") ?: []) === CacheDeTerminos::MAX_COPIAS, (string) count(glob("$cacheCarpeta/*.json") ?: []));

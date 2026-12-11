@@ -1,7 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Chat;
+
+use ChatLibros\Ia\Generador;
+use ChatLibros\Ia\GeneradorError;
+use ChatLibros\Libros\Libro;
 
 /**
  * Una conversación: decide, para cada pregunta, si responde por reglas, buscando en el libro o

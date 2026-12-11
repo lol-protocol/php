@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Texto;
+
+use ChatLibros\Rutas;
 
 /**
  * Un idioma: lo que sabe el chat de él, leído de datos/estaticos/idiomas/<código>.tsv (ver el encabezado
@@ -77,7 +79,7 @@ final class Idioma
         if (!preg_match('/^[a-z]{2,3}$/', $codigo)) {
             return null;
         }
-        $ruta = dirname(__DIR__) . "/datos/estaticos/idiomas/$codigo.tsv";
+        $ruta = Rutas::datoEstatico("idiomas/$codigo.tsv");
         if (!is_file($ruta)) {
             return null;
         }

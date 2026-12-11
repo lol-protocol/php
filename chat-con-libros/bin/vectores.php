@@ -19,14 +19,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
-use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
-use ChatLibros\Idioma;
-use ChatLibros\Indice;
-use ChatLibros\Libro;
-use ChatLibros\Lineas;
-use ChatLibros\Normaliza;
-use ChatLibros\Sinonimos;
+use ChatLibros\Busqueda\Indice;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
+use ChatLibros\Texto\Sinonimos;
 
 $raiz = __DIR__ . '/..';
 
@@ -47,14 +47,14 @@ function vectoresEspanol(string $raiz): string
     $libro = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt");
     $terminos = [];
     foreach ($libro->pasajes as $pasaje) {
-        $terminos[] = Normaliza::terminos($pasaje['texto']);
+        $terminos[] = Normalizador::terminos($pasaje['texto']);
     }
     $indice = new Indice($terminos);
     $sinonimos = Sinonimos::desdeArchivos("$raiz/datos/estaticos/sinonimos/es.tsv");
 
     $salida = ["# consulta\tpasaje_primero\tpuntaje"];
     foreach (lineas("$raiz/pruebas/datos/consultas.txt") as $consulta) {
-        $mejor = $indice->buscar($sinonimos->expandir(Normaliza::terminos($consulta)), 1)[0];
+        $mejor = $indice->buscar($sinonimos->expandir(Normalizador::terminos($consulta)), 1)[0];
         $salida[] = sprintf("%s\t%d\t%.6f", $consulta, $mejor['pasaje'], $mejor['puntaje']);
     }
     return tsv($salida);

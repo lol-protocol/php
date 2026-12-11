@@ -1,5 +1,5 @@
 {
-    "_nota": "Una tabla de modernización de ejemplo, chica, para las pruebas (formato de <libro>.modernizar.json; ver src/Modernizador.php). «frases» se aplica antes que «palabras»; solo palabras enteras, respetando la mayúscula inicial. «infinitivos»: «decille» → «decirle». «sinonimos»: palabras que ya no se usan por otras de hoy con la misma concordancia.",
+    "_nota": "Una tabla de modernización de ejemplo, chica, para las pruebas (formato de <libro>.modernizar.json; ver src/Estilo/Modernizador.php). «frases» se aplica antes que «palabras»; solo palabras enteras, respetando la mayúscula inicial. «infinitivos»: «decille» → «decirle». «sinonimos»: palabras que ya no se usan por otras de hoy con la misma concordancia.",
     "frases": {
         "vuestra merced": "usted",
         "vuestras mercedes": "ustedes",

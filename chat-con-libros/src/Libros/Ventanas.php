@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace ChatLibros;
+namespace ChatLibros\Libros;
 
 /**
  * Parte los párrafos de un libro largo en ventanas de unas pocas oraciones que se solapan.

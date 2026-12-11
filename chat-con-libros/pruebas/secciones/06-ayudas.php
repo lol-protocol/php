@@ -6,14 +6,14 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Biblioteca;
-use ChatLibros\Gutenberg;
-use ChatLibros\Idioma;
-use ChatLibros\Indice;
-use ChatLibros\Libro;
-use ChatLibros\Lineas;
-use ChatLibros\Normaliza;
-use ChatLibros\Parafrasea;
+use ChatLibros\Busqueda\Indice;
+use ChatLibros\Estilo\Parafraseador;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\Gutenberg;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
 
 echo "Ayudas compartidas (Lineas, Biblioteca::junto, Idioma::citar y coma, Indice::pesos)\n";
 comprobar('Lineas::utiles salta las líneas vacías, las de solo espacios y los comentarios, con cualquier salto de línea',
@@ -26,12 +26,12 @@ file_put_contents($tsvTemporal, mb_convert_encoding("# comentario\nñandú\tvalo
 comprobar('Lineas::delArchivo y filasDelArchivo leen un archivo en cualquier codificación, y no dan nada si no se puede leer',
     Lineas::delArchivo($tsvTemporal) === ["ñandú\tvalor"] && Lineas::filasDelArchivo($tsvTemporal) === [['ñandú', 'valor']]
     && Lineas::delArchivo("$tsvTemporal.no") === [] && Lineas::filasDelArchivo("$tsvTemporal.no") === []);
-comprobar('Normaliza::leer da el texto en UTF-8, y null si no hay archivo o es una carpeta', Normaliza::leer($tsvTemporal) === "# comentario\nñandú\tvalor\n"
-    && Normaliza::leer("$tsvTemporal.no") === null && Normaliza::leer(dirname($tsvTemporal)) === null);
-comprobar('Parafrasea::esEstilo acepta solo los dos estilos, de cualquier tipo', Parafrasea::esEstilo('moderno') && Parafrasea::esEstilo('original')
-    && !Parafrasea::esEstilo('otro') && !Parafrasea::esEstilo(5) && !Parafrasea::esEstilo(null) && !Parafrasea::esEstilo(['moderno']));
-$sale = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg('require "' . $raiz . '/src/cargar.php"; ChatLibros\Terminal::fallar("uno\n\n", 3);') . ' 2>&1 >/dev/null; echo "codigo=$?"');
-comprobar('Terminal::fallar escribe el mensaje en STDERR con un solo salto de línea y sale con el código dado', $sale === "uno\ncodigo=3\n", $sale);
+comprobar('Normalizador::leer da el texto en UTF-8, y null si no hay archivo o es una carpeta', Normalizador::leer($tsvTemporal) === "# comentario\nñandú\tvalor\n"
+    && Normalizador::leer("$tsvTemporal.no") === null && Normalizador::leer(dirname($tsvTemporal)) === null);
+comprobar('Parafraseador::esEstilo acepta solo los dos estilos, de cualquier tipo', Parafraseador::esEstilo('moderno') && Parafraseador::esEstilo('original')
+    && !Parafraseador::esEstilo('otro') && !Parafraseador::esEstilo(5) && !Parafraseador::esEstilo(null) && !Parafraseador::esEstilo(['moderno']));
+$sale = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg('require "' . $raiz . '/src/cargar.php"; ChatLibros\Consola\Consola::fallar("uno\n\n", 3);') . ' 2>&1 >/dev/null; echo "codigo=$?"');
+comprobar('Consola::fallar escribe el mensaje en STDERR con un solo salto de línea y sale con el código dado', $sale === "uno\ncodigo=3\n", $sale);
 $cvDeRuta = Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/muestra.txt");
 comprobar('Biblioteca::conversadorDeRuta arma el conversador con su libro y sus sinónimos (mensaje → carta), también para una carpeta',
     $cvDeRuta->libro()->titulo === 'Las horas de Tomás' && str_contains($cvDeRuta->responder('¿qué decía el mensaje?'), '[Capítulo 2: La carta]')
@@ -48,7 +48,7 @@ comprobar('Indice::pesos da el idf de cada término: lo raro pesa más que lo co
     $indicePesos->pesos()['raton'] > $indicePesos->pesos()['gato'] && abs($indicePesos->pesos()['gato'] - 1.0) < 1e-9
     && abs($indicePesos->pesos()['perro'] - (log(4 / 2) + 1.0)) < 1e-9);
 
-echo "Libros de Project Gutenberg (src/Gutenberg.php, bin/preparar-gutenberg.php)\n";
+echo "Libros de Project Gutenberg (src/Libros/Gutenberg.php, bin/preparar-gutenberg.php)\n";
 $gutEn = "\xEF\xBB\xBFThe Project Gutenberg eBook of A Small Story\r\n\r\nTitle: A Small Story\r\nAuthor: Jane Doe\r\nLanguage: English\r\n\r\n*** START OF THE PROJECT GUTENBERG EBOOK A SMALL STORY ***\r\n\r\n"
     . "A SMALL STORY\r\n\r\nby Jane Doe\r\n\r\nCONTENTS\r\n\r\nCHAPTER I.   The Start\r\nCHAPTER II.  The Middle\r\nCHAPTER III. The End\r\n\r\n\r\n"
     . "CHAPTER I.\r\nThe Start\r\n\r\nThe old clockmaker opened his shop every morning at six.\r\nThe children laughed at him.\r\n\r\nHe did not mind at all.\r\n\r\n"
