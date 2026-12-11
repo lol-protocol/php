@@ -10,6 +10,22 @@ use PortadasSvg\Numeros;
 use PortadasSvg\Opciones;
 use PortadasSvg\UsoIncorrecto;
 
+/**
+ * El mensaje con que Opciones rechaza estos argumentos, o '' si los acepta.
+ *
+ * @param list<string> $argumentos
+ */
+function mensajeDeUso(array $argumentos): string
+{
+    try {
+        Opciones::desdeArgumentos($argumentos, '/raiz');
+    } catch (UsoIncorrecto $error) {
+        return $error->getMessage();
+    }
+
+    return '';
+}
+
 return [
     'Opciones lee libros, listas, banderas y valores, con la salida por defecto' => function (): void {
         $o = Opciones::desdeArgumentos(['uno.json', '--lista=a.csv', '--lista=b.csv', '--trazos', '--incremental', '--json', 'dos.json', '--salida=fuera'], '/raiz');
@@ -28,24 +44,14 @@ return [
     },
 
     'Opciones dice qué está mal: sin libros, desconocida, sin valor, combinaciones y carpetas que no existen' => function (): void {
-        /** @param list<string> $argumentos */
-        $mensaje = static function (array $argumentos): string {
-            try {
-                Opciones::desdeArgumentos($argumentos, '/raiz');
-            } catch (UsoIncorrecto $error) {
-                return $error->getMessage();
-            }
-
-            return '';
-        };
-        verdadero(str_contains($mensaje([]), 'Falta el archivo JSON'), 'sin libros');
-        verdadero(str_contains($mensaje(['--rara', 'x.json']), 'Opción desconocida: --rara'), 'desconocida');
-        verdadero(str_contains($mensaje(['--salida']), '--salida necesita su valor pegado con «=»'), 'sin el «=»');
-        verdadero(str_contains($mensaje(['--lista=']), '--lista necesita un archivo'), 'valor vacío');
-        verdadero(str_contains($mensaje(['--salida=', 'x.json']), '--salida necesita una carpeta'), 'salida vacía');
-        verdadero(str_contains($mensaje(['--comprobar', 'x.json']), '--comprobar no admite archivos'), 'comprobar con libros');
-        verdadero(str_contains($mensaje(['--comprobar', '--interruptores=../i']), '--comprobar no admite --interruptores'), 'comprobar con interruptores');
-        verdadero(str_contains($mensaje(['--extra=/no/existe', 'x.json']), 'que exista'), 'extra que no existe');
+        verdadero(str_contains(mensajeDeUso([]), 'Falta el archivo JSON'), 'sin libros');
+        verdadero(str_contains(mensajeDeUso(['--rara', 'x.json']), 'Opción desconocida: --rara'), 'desconocida');
+        verdadero(str_contains(mensajeDeUso(['--salida']), '--salida necesita su valor pegado con «=»'), 'sin el «=»');
+        verdadero(str_contains(mensajeDeUso(['--lista=']), '--lista necesita un archivo'), 'valor vacío');
+        verdadero(str_contains(mensajeDeUso(['--salida=', 'x.json']), '--salida necesita una carpeta'), 'salida vacía');
+        verdadero(str_contains(mensajeDeUso(['--comprobar', 'x.json']), '--comprobar no admite archivos'), 'comprobar con libros');
+        verdadero(str_contains(mensajeDeUso(['--comprobar', '--interruptores=../i']), '--comprobar no admite --interruptores'), 'comprobar con interruptores');
+        verdadero(str_contains(mensajeDeUso(['--extra=/no/existe', 'x.json']), 'que exista'), 'extra que no existe');
         lanza(InvalidArgumentException::class, static fn () => Opciones::desdeArgumentos([], '/raiz'));
     },
 
@@ -88,6 +94,44 @@ return [
             verdadero(!is_dir("$dir/nuevo"), 'no se creó la carpeta');
             lanza(RuntimeException::class, static fn () => Generador::escribir($libro, "$dir/escrito"));
             igual($antes, (string) file_get_contents("$dir/escrito/portada.svg"));
+        });
+    },
+
+    'Libro rechaza un formato que no es objeto ni nombre, y todo error dice de qué libro habla' => function (): void {
+        foreach ([[1, 2], 5, true] as $malo) {
+            lanza(InvalidArgumentException::class, static fn () => libroDeEjemplo(['formato' => $malo]));
+        }
+        foreach ([['titulo' => ['a']], ['paginas' => 'x'], ['sangrado_mm' => -1], ['formato' => 'gigante'], ['idioma' => 'Español'], ['colores' => ['fondo' => 'rojo']]] as $cambios) {
+            try {
+                libroDeEjemplo($cambios);
+                verdadero(false, 'debía fallar: ' . json_encode($cambios));
+            } catch (InvalidArgumentException $error) {
+                verdadero(str_starts_with($error->getMessage(), 'prueba: '), 'el error no empieza por el id del libro: ' . $error->getMessage());
+            }
+        }
+        // Un objeto vacío de formato sigue valiendo: son las medidas por defecto.
+        aproximado(135.0, libroDeEjemplo(['formato' => []])->formato->ancho);
+    },
+
+    'Un SVG no se incrusta si carga algo de fuera o trae scripts, de cualquier forma' => function (): void {
+        conCarpeta(static function (string $dir): void {
+            $svg = static fn (string $dentro): string => '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10">' . $dentro . '</svg>';
+            $malos = [
+                'script' => '<script>alert(1)</script>',
+                'manejador' => '<rect width="1" height="1" onload="alert(1)"/>',
+                'enlace' => '<image xlink:href="http://example.com/x.png"/>',
+                'url en el estilo' => '<rect width="1" height="1" style="fill:url(http://example.com/x.svg#a)"/>',
+                'import' => '<style>@import "http://example.com/x.css";</style>',
+                'entidad' => '<!ENTITY x SYSTEM "file:///etc/passwd">',
+                'javascript' => '<a xlink:href="javascript:alert(1)"><rect width="1" height="1"/></a>',
+            ];
+            foreach ($malos as $nombre => $dentro) {
+                file_put_contents("$dir/$nombre.svg", $svg($dentro));
+                lanza(InvalidArgumentException::class, static fn () => libroDeEjemplo(['imagen' => "$dir/$nombre.svg"]));
+            }
+            // Lo que no carga nada de fuera sí vale: referencias internas y datos incrustados.
+            file_put_contents("$dir/bien.svg", $svg('<defs><linearGradient id="g"><stop offset="0"/></linearGradient></defs><rect width="10" height="10" fill="url(#g)"/><use xlink:href="#g"/>'));
+            verdadero(libroDeEjemplo(['imagen' => "$dir/bien.svg"])->imagen !== null, 'un SVG con referencias internas vale');
         });
     },
 ];
