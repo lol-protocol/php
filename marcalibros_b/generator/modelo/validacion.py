@@ -2,7 +2,7 @@
 from functools import lru_cache
 
 from jsonschema import Draft202012Validator, FormatChecker
-from rutas import DATOS, cargar_json
+from nucleo.rutas import DATOS, cargar_json
 
 
 

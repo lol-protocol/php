@@ -2,10 +2,10 @@
 import hashlib
 
 from plantillas import CONSTRUCTORES
-from regiones import lengua_de_autor, zona_de_autor
-from render_raster import a_imagen
-from render_svg import a_svg
-from scene import ALTO, ANCHO
+from nucleo.regiones import lengua_de_autor, zona_de_autor
+from nucleo.render_raster import a_imagen
+from nucleo.render_svg import a_svg
+from nucleo.escena import ALTO, ANCHO
 
 from . import ajustes
 from .ajustes import DENSIDAD_ALTA, GRANO_JPG, VERSION_GENERADOR

@@ -12,16 +12,17 @@ Marcalibros son los marcadores de lectura con diseño propio (libros en SVG y pa
 - Hoy: 15 movimientos, 2000 marcalibros (200 JPG y 1800 SVG): 10 movimientos con 15 autores y 5 (Renacimiento, Ilustración, Expresionismo, Surrealismo y Literaturas de Oriente) con 10, todos con 10 obras.
 - `catalog/svg/`, `catalog/jpg/`, `catalog/jpg2x/` (los JPG a 400×2800; los SVG son vectoriales y escalan solos), `catalog/revision/`: **catálogo completo, salida del generador. No está en git**: lo publica el flujo de CI como artefacto `marcalibros-catalogo` (`.github/workflows/marcalibros-b.yml`, en la raíz del repo).
 - `generator/`: generador reproducible. Misma entrada, misma salida. **Incremental**: solo rehace las piezas cuya configuración, o cuyo código, haya cambiado (caché en `catalog/.cache`, fuera de git).
-- `tests/`: pruebas y hashes de referencia.
-- `manifiesto.tsv`: el inventario por archivo (qué es, líneas y LOC, lenguaje y versión de Python, calidad y banderas: comentarios, datos en duro, emoji, generado). Lo genera `python generator/manifiesto_tsv.py` y una prueba comprueba que esté al día.
+- `generator/bin/`: los scripts (`construir.py`, `construir_paralelo.py`, `marca.py`, `editor_datos.py`…); `generator/nucleo/`: escena, color, renderers, muestreo, regiones y rutas; el resto de `generator/` son paquetes por tema.
+- `tests/`: pruebas por tema (`catalogo/`, `editor_web/`, `libros_gutenberg/`, `identidad_marca/`), sus módulos de apoyo en `tests/apoyo/` y los hashes de referencia en `tests/catalogo/`.
+- `manifiesto.tsv`: el inventario por archivo (qué es, líneas y LOC, lenguaje y versión de Python, calidad y banderas: comentarios, datos en duro, emoji, generado). Lo genera `python generator/bin/manifiesto_tsv.py` y una prueba comprueba que esté al día.
 
 ## Generar en local
 
     pip install -r generator/requirements.txt -r generator/requirements-dev.txt
-    python generator/build.py --movimiento romanticismo     # o --all
-    python generator/build_paralelo.py                      # todo, un proceso por movimiento (lo que usa la CI)
+    python generator/bin/construir.py --movimiento romanticismo     # o --all
+    python generator/bin/construir_paralelo.py                      # todo, un proceso por movimiento (lo que usa la CI)
     python -m pytest -q tests
-    python generator/build.py --all --forzar              # ignora la caché y lo rehace todo
+    python generator/bin/construir.py --all --forzar              # ignora la caché y lo rehace todo
 
 Requiere Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`): el QA rasteriza cada SVG con un navegador real. Python 3.13.
 

@@ -1,6 +1,6 @@
 """Motivos del Realismo mágico (2/2): maíz, pez dorado, gallo, lluvia, fantasma y alas."""
 
-from scene import ALTO, ANCHO, suave
+from nucleo.escena import ALTO, ANCHO, suave
 from ..geometria import _suelo
 from .realismo_magico_a import color_oro
 

@@ -1,7 +1,7 @@
 """Los logos: símbolo, horizontal y el paisaje de la marca."""
 import random
 
-from color import mezclar as _mezcla
+from nucleo.color import mezclar as _mezcla
 from plantillas import PALETAS
 
 from .colores import PAPEL, TINTA

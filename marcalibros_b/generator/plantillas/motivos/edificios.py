@@ -1,7 +1,7 @@
 """Biblioteca de motivos: edificios y construcciones."""
 import math
 
-from scene import ANCHO
+from nucleo.escena import ANCHO
 from ..geometria import _suelo
 
 

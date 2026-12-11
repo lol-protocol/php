@@ -1,7 +1,7 @@
 """Adornos del Gótico y del Realismo mágico."""
 import math
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 from ..motivos.realismo_magico_a import _mariposa, color_oro
 
 

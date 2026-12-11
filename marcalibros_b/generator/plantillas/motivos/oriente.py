@@ -1,7 +1,7 @@
 """Motivos de las Literaturas de Oriente."""
 import math
 
-from scene import ALTO
+from nucleo.escena import ALTO
 from ..geometria import _p, _suelo, _x
 
 

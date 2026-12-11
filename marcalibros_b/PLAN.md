@@ -46,15 +46,15 @@ catalog/svg/             salida del generador (SVG)
 catalog/jpg/             salida del generador (JPG con grano)
 catalog/manifest.json    índice generado
 catalog/revision/        hojas de contacto para revisión humana
-generator/scene.py       modelo de escena compartido (degradado, círculo, polígono)
+generator/nucleo/escena.py       modelo de escena compartido (degradado, círculo, polígono)
 generator/plantillas/    paquete: paletas, motivos, adornos, arquetipos y paisaje por movimiento
-generator/render_svg.py  escena → SVG determinista
-generator/render_raster.py  escena → imagen (2× supersampling, grano opcional)
+generator/nucleo/render_svg.py  escena → SVG determinista
+generator/nucleo/render_raster.py  escena → imagen (2× supersampling, grano opcional)
 generator/qa/           paquete: validaciones, legibilidad del texto, duplicados y hojas de contacto
-generator/build.py       orquestador
+generator/bin/construir.py       orquestador
 ```
 
-Generar: `pip install -r generator/requirements.txt` y luego `python generator/build.py --movimiento romanticismo` (o `--all`).
+Generar: `pip install -r generator/requirements.txt` y luego `python generator/bin/construir.py --movimiento romanticismo` (o `--all`).
 
 Verificado:
 - El build es determinista (hashes idénticos al regenerar).
@@ -66,7 +66,7 @@ Verificado:
 - **Variedad:** 5 arquetipos de composición (colinas, montañas, llanura, marina, bosque), 8 paletas, desplazamiento aleatorio del horizonte y cielo invertido. Cada autor recorre su propia ordenación de los 40 pares arquetipo×paleta, sin repetir par entre sus 10 variantes.
 - **Duplicados bloquean el build:** si una pieza queda casi idéntica a otra del mismo movimiento, se cambia la semilla (hasta 30 reintentos; el nº de reintento queda en el manifest como `intento`). Si no se resuelve, el build falla. Simulación de 100 piezas de un movimiento con autores de motivos idénticos: 17 reintentos, 0 fallos.
 - **QA con Chromium:** los SVG se rasterizan con Chromium headless (variable `CHROMIUM` o `/opt/pw-browsers/chromium`) y se comparan con el renderer raster (tolerancia 3/255; hoy 0,5–1,5). Sin Chromium el build falla; ya no hay respaldo silencioso.
-- **Tests:** `python -m pytest tests` (determinismo, hashes de referencia, duplicados, pares únicos, archivos del catálogo). Tras un cambio intencional de plantillas: `python tests/test_generador.py --actualizar`.
+- **Tests:** `python -m pytest tests` (determinismo, hashes de referencia, duplicados, pares únicos, archivos del catálogo). Tras un cambio intencional de plantillas: `python tests/catalogo/test_generador.py --actualizar`.
 - Pendiente de este paso: fijar la versión de Python en CI y compilación incremental. Hay que ajustar con datos reales la métrica de duplicados cuando haya más autores.
 
 ## Paso 2 en curso (generador 0.3.0)
@@ -85,7 +85,7 @@ Verificado:
   - Limitación: el velo es un recuadro de bordes redondeados duros; se nota como «caja» en las paletas medias. Mejora posible: bordes difuminados o ajustar el degradado de la propia escena en esa zona.
 - **Variantes claro/oscuro: no hechas.** Falta definir qué son (¿adaptar el marcalibros al tema de la interfaz o recolorearlo?). Lo cubre en parte `texto_recomendado`.
 - Limitaciones: en bosque los árboles tapan parte del motivo (la fuente de *Los ojos verdes*); ~25 obras siguen en «ninguno» o con motivo genérico. Sin ilustrar: motivos para los otros 9 movimientos.
-- **Ids de Gutenberg: sin verificar.** El entorno bloqueó gutenberg.org y gutendex.com. Cuando haya red: `python generator/verificar_gutenberg.py` genera `catalog/revision/gutenberg-candidatos.md` (probado solo con respuesta simulada, no contra la API real).
+- **Ids de Gutenberg: sin verificar.** El entorno bloqueó gutenberg.org y gutendex.com. Cuando haya red: `python generator/bin/verificar_gutenberg.py` genera `catalog/revision/gutenberg-candidatos.md` (probado solo con respuesta simulada, no contra la API real).
 - Biblioteca de motivos: 4 motivos + `ninguno`; el objetivo (~40) sigue pendiente.
 
 ## Mejoras pendientes (de la revisión del plan)
@@ -130,7 +130,7 @@ Hecha por Claude sin marcas de la página de revisión (no había ninguna guarda
 
 ## Página de revisión
 
-- `generator/revision_web.py` genera `catalog/revision/web/` (una hoja de miniaturas por movimiento y la página) y se publica como Artifact: https://claude.ai/artifact/RmfFcDftrNTVdqBG7oTTy9 (privado).
+- `generator/bin/revision_web.py` genera `catalog/revision/web/` (una hoja de miniaturas por movimiento y la página) y se publica como Artifact: https://claude.ai/artifact/RmfFcDftrNTVdqBG7oTTy9 (privado).
 - Permite marcar cada obra y cada autor como «bien» o «corregir» con una nota. Las marcas viven en la base de datos del Artifact (colecciones `revision`, id = id de la pieza, y `autores`, id = `movimiento~autor`) y Claude las lee para aplicar las correcciones a la taxonomía.
 
 ## Paso 3 hecho: los 10 movimientos (generador 0.8)
@@ -199,14 +199,14 @@ Hecha por Claude sin marcas de la página de revisión (no había ninguna guarda
 
 ## Línea de marca (hecha, primera versión)
 
-`python generator/marca.py [--png]` genera `marca/` (todo versionado, pesa poco):
+`python generator/bin/marca.py [--png]` genera `marca/` (todo versionado, pesa poco):
 - `brand-tokens.yaml`: tinta, papel, acento y un acento por movimiento sacado de su paleta, con contraste ≥4,5 sobre papel (validado en tests).
 - `logos/`: símbolo de Marcalibros (tira 1:7 con paisaje), símbolo de Plataforma POS (libro abierto con la tira como cinta del lomo) y lockups horizontales claro/oscuro; cada uno nombra a los dos.
 - `iconos/`: 15 iconos 24×24 de trazo (`currentColor`, 1,5 px) más `sprite.svg`.
 - `estados-vacios/`: biblioteca vacía, sin resultados, sin conexión, sin marcas (480×320).
 - `cabeceras/`: inicio, biblioteca, lector, editor (1920×1080, sin texto).
 - `previews/`: marcalibros, plataforma-pos, lector (1200×630, SVG y PNG con Chromium).
-Texto como vectores con el paquete `texto/` (Liberation Serif Italic). Tests en `tests/test_marca.py`.
+Texto como vectores con el paquete `texto/` (Liberation Serif Italic). Tests en `tests/identidad_marca/test_marca.py`.
 Pendiente de revisión del usuario: ajustar paisaje del símbolo, tipografía del logo y paletas de cabeceras.
 
 
@@ -217,7 +217,7 @@ Rediseñadas alas (siete plumas de punta redondeada), lobo (sentado, aullando, c
 Los 100 JPG se generan también a 400×2800 en `catalog/jpg2x/` (misma escena, `a_imagen(esc, 2)`, grano incluido; ~160 KB, límite 600 KB). El manifest lleva `archivo_2x`, `sha256_2x`, `ancho_2x`, `alto_2x` solo en las piezas JPG. Los SVG son vectoriales: se escalan sin versión aparte. La salida a 1× no cambió (hashes de referencia idénticos). CI: `jpg2x` va en la caché y en el artefacto.
 
 ## Modelo de datos del lector (hecho)
-`datos/` (JSON Schema 2020-12) y paquete `generator/modelo/` (validación con `jsonschema`, dependencia de desarrollo). Tests: `tests/test_disenos.py`, `test_sugerencias.py` y `test_prellenado.py`.
+`datos/` (JSON Schema 2020-12) y paquete `generator/modelo/` (validación con `jsonschema`, dependencia de desarrollo). Tests: `tests/editor_web/test_disenos.py`, `test_sugerencias.py` y `test_prellenado.py`.
 - **Diseño** (`diseno.schema.json`): `cat:<id de pieza>` (referencia al manifest, con `sha256` opcional) o `usr:<uuid>` (receta declarativa: fondo = plantilla | generado | imagen subida con recorte 1:7, y texto opcional; propietario, visibilidad privado/compartido; compartido exige moderación aprobada). Nunca guarda SVG, HTML ni URLs: las imágenes son ids de archivos ya recodificados.
 - **Marca** (`marca.schema.json`): usuario, texto (`gutenberg`|`subido`, id, huella sha256 del texto normalizado), rango en puntos de código (`inicio`/`fin`, `inicio = fin` para un punto) con ancla de contexto opcional para recolocar si cambia la edición, etiqueta (texto plano ≤80) y `diseno` (solo el id). Cambiar o borrar un diseño no toca las marcas.
 - `sugerencias_por_gutenberg(manifest)`: id de Gutenberg → diseños sugeribles; solo cuenta `verificado`. Hoy devuelve vacío porque ningún id está verificado.
@@ -225,7 +225,7 @@ Los 100 JPG se generan también a 400×2800 en `catalog/jpg2x/` (misma escena, `
 - Siguiente: editor de marcalibros de usuario y subidas seguras (renderizado de recetas en el servidor, recodificación, cuotas, moderación).
 
 ## Editor de usuario y subidas seguras (hecho: lado servidor)
-paquete `generator/editor/` (tests en `tests/test_subidas.py`, `test_almacen_subidas.py` y `test_recetas.py`). No hay interfaz ni servidor HTTP en este repo: es la lógica que el servidor debe llamar.
+paquete `generator/editor/` (tests en `tests/editor_web/test_subidas.py`, `test_almacen_subidas.py` y `test_recetas.py`). No hay interfaz ni servidor HTTP en este repo: es la lógica que el servidor debe llamar.
 - **Subidas** (`recodificar`, `AlmacenSubidas`): solo JPG, PNG y WebP, detectados por firma del contenido (no por nombre ni tipo declarado); ≤5 MB, ≤24 MP y ≤8000 px por lado, comprobados antes de decodificar; mínimo 50×350; sin animación; aplica orientación EXIF y descarta todo metadato; PNG con transparencia se aplana sobre blanco; **siempre se recodifica a JPEG** (máx. 4000 px) y no se guarda el original. SVG, GIF, PDF y demás se rechazan. Nombre aleatorio (`secrets.token_hex(16)`), nunca derivado del original; las rutas solo se componen con ids hexadecimales de 32 caracteres y se comprueba el propietario.
 - **Cuotas por usuario:** 50 imágenes y 100 MB (constantes `CUOTA_*`, ajustables).
 - **Recetas** (`renderizar_receta`): fondo `plantilla` (reconstruye el paisaje de una pieza del manifest con su semilla), `generado` (paleta, arquetipo, motivo y semilla del catálogo; usa los adornos de Romanticismo) o `imagen` (recorte 1:7 reescalado a 200×1400 o 400×2800). El texto usa la fuente vectorial de las frases y su tono se elige/valida a ≥4,5:1; si la imagen no lo permite, se añade un velo del color contrario en la franja. Todo valor desconocido (paleta, arquetipo, motivo, pieza, recorte fuera de la imagen o no 1:7) lanza `ErrorEditor`.
@@ -244,7 +244,7 @@ Hallazgos tratados: fotos de móvil MPO ya se aceptan (primera imagen); si ning�
 - **Contenido de memoria:** revisión solo de lo dudoso: ver `REVISION-DUDAS.md`.
 
 ## Gutenberg a mano (hecho, a la espera de que se rellene)
-Sin red desde el entorno, la verificación la hace una persona: `python generator/gutenberg_manual.py lista` escribe `REVISION-GUTENBERG.csv` (100 filas de autor y 1000 de obra, con enlace de búsqueda a gutenberg.org); se rellenan `estado` (`verificado` | `no_disponible`) e `id`; `python generator/gutenberg_manual.py aplicar REVISION-GUTENBERG.csv` valida las filas y edita solo esos bloques de `taxonomia.yaml`. Después reconstruir (`build.py --all`). Probable `no_disponible`: los autores del Realismo mágico.
+Sin red desde el entorno, la verificación la hace una persona: `python generator/bin/gutenberg_manual.py lista` escribe `REVISION-GUTENBERG.csv` (100 filas de autor y 1000 de obra, con enlace de búsqueda a gutenberg.org); se rellenan `estado` (`verificado` | `no_disponible`) e `id`; `python generator/bin/gutenberg_manual.py aplicar REVISION-GUTENBERG.csv` valida las filas y edita solo esos bloques de `taxonomia.yaml`. Después reconstruir (`construir.py --all`). Probable `no_disponible`: los autores del Realismo mágico.
 
 ## Interfaz del editor (hecha, prototipo)
 `editor/index.html`: página estática de un solo archivo, publicada también como Artifact (https://claude.ai/artifact/Y7pFRFCB5RY94vSxyC4nck). Fondo «paisaje generado» (12 paletas del catálogo, composición, motivo, semilla; vista aproximada en JS) o «tu imagen» (recorte 1:7 con zoom y posición, sin salir del navegador; valida tipo, 5 MB y 24 MP). Texto con elección automática del tono y velo hasta 4,5:1, como `editor.py`; miniatura 50×350. Genera el documento de diseño `usr:` y lo valida (frase 1–200, autoría ≤60, recorte 1:7, semilla 0–4294967295); el `id` de imagen es un marcador de posición. No sube nada y no tiene servidor: la receta se copia. Pendiente: pestaña «plantilla del catálogo» (necesita el manifest), vista exacta con el motor del servidor y envío real.
@@ -257,19 +257,19 @@ Verificar a mano 1000 ids de obra bloquea el lector. `modelo.sugerencias_por_met
 
 ## Revisión de errores y DRY (hecha)
 Nueve mejoras, sin cambiar ni una pieza del catálogo (las 1000 salen byte a byte iguales, incluidos los JPG a 400×2800):
-1. **Caché:** `hash_generador()` solo mira `MODULOS_DE_RENDER` (build, color, plantillas —un paquete: se hashean todos sus archivos—, qa, render_*, scene, texto…) más fuentes y yaml. Cambiar editor, modelo, marca, revisión o Gutenberg ya no rehace las 1000 piezas. La clave de caché de la CI usa los mismos archivos. `tests/test_hash_cache.py` comprueba que la lista cubre todo lo que importa `build.py`.
-2. **Versiones:** `tests/test_versiones.py` falla con un mensaje claro si Pillow, numpy, PyYAML o fonttools instalados no son los fijados en `requirements.txt` (de ellos depende qué semilla sale). No se ignora a dependabot: la CI ya detecta si una subida cambia los hashes (la de fonttools del PR #351 pasó).
+1. **Caché:** `hash_generador()` solo mira `MODULOS_DE_RENDER` (build, color, plantillas —un paquete: se hashean todos sus archivos—, qa, render_*, scene, texto…) más fuentes y yaml. Cambiar editor, modelo, marca, revisión o Gutenberg ya no rehace las 1000 piezas. La clave de caché de la CI usa los mismos archivos. `tests/catalogo/test_hash_cache.py` comprueba que la lista cubre todo lo que importa `construir.py`.
+2. **Versiones:** `tests/catalogo/test_versiones.py` falla con un mensaje claro si Pillow, numpy, PyYAML o fonttools instalados no son los fijados en `requirements.txt` (de ellos depende qué semilla sale). No se ignora a dependabot: la CI ya detecta si una subida cambia los hashes (la de fonttools del PR #351 pasó).
 3. **Sugerencias por obra:** `catalog/titulos-originales.yaml` (67 obras de Poe, Byron, M. Shelley, Stoker, Dickens, Zola, Baudelaire, Homero y Virgilio; de memoria, sin verificar) permite reconocer «The Raven» como «El cuervo». Una sola regla de coincidencia (≥60 % de las palabras) y los temas «de» una obra heredan sus títulos.
 4. **Windows:** `editor.py` ya no importa `fcntl` a ciegas: usa `msvcrt` o, sin ninguno, un candado entre hilos.
-5. **Página del editor:** `generator/editor_datos.py` escribe en `editor/index.html` las paletas (las «legibles», como las dibuja el catálogo), la franja, los tonos, el contraste y los límites; `--comprobar` lo verifica y una prueba lo exige.
-6. **Color:** `generator/color.py` (rgb, luminancia, razón de contraste, mezcla) sustituye a cuatro copias.
+5. **Página del editor:** `generator/bin/editor_datos.py` escribe en `editor/index.html` las paletas (las «legibles», como las dibuja el catálogo), la franja, los tonos, el contraste y los límites; `--comprobar` lo verifica y una prueba lo exige.
+6. **Color:** `generator/nucleo/color.py` (rgb, luminancia, razón de contraste, mezcla) sustituye a cuatro copias.
 7. **Medidas:** la franja de texto y la celda de revisión se definen solo en `scene.py`.
 8. **Gutenberg:** `verificar_gutenberg.py` reutiliza `modelo` (descarta resultados de otros autores y marca las obras que coinciden).
 9. **Pruebas rápidas:** `pytest -m "not lento"` (~45 s); la CI corre todo.
 Pendiente de la sugerencia 2: decidir los reintentos de semilla con rasgos vectoriales en vez de píxeles (cambio grande, regenera el catálogo).
 
 ## Decisiones de semilla por muestreo (hecho, versión 0.9.0)
-Qué semilla sale en cada pieza (parecido a otra, motivo visible en miniatura, texto legible) se decidía con píxeles de Pillow, y cualquier cambio de Pillow o numpy podía cambiarla. Ahora lo decide `generator/muestreo.py`, que calcula el color de la escena en puntos concretos (degradado con paradas, círculos, polígonos par-impar y velos) sin importar Pillow:
+Qué semilla sale en cada pieza (parecido a otra, motivo visible en miniatura, texto legible) se decidía con píxeles de Pillow, y cualquier cambio de Pillow o numpy podía cambiarla. Ahora lo decide `generator/nucleo/muestreo.py`, que calcula el color de la escena en puntos concretos (degradado con paradas, círculos, polígonos par-impar y velos) sin importar Pillow:
 - `muestreo.huella(esc)` (8×56, 5×5 muestras por celda), `muestreo.pixeles_de_motivo(esc, sin, umbral)` (rejilla 50×350) y `muestreo.franja_colores(esc)` (para el contraste del texto y la calma del cielo).
 - Los colores muestreados coinciden con el raster (test: diferencia media < 4/255 y >97 % de los puntos a menos de 30); los umbrales no se tocaron. Resultado: 121 piezas con reintentos (antes 83), máximo 12 de 30, 0 problemas, 765 piezas con texto tal cual y 235 con cielo calmado (antes 767/233), 0 velos.
 - La selección de las 1000 piezas tarda unos 15 s (antes, minutos): los tests pasan de ~3 min a ~1 min.
@@ -279,13 +279,13 @@ Qué semilla sale en cada pieza (parecido a otra, motivo visible en miniatura, t
 
 ## Pestaña de plantillas en el editor (hecha)
 `editor/index.html` tiene ahora tres fondos: paisaje generado, **plantilla del catálogo** y tu imagen. La plantilla es el paisaje de una pieza (sin su frase), que el servidor reconstruye con `editor.renderizar_receta` (`fondo: {tipo: "plantilla", pieza: <id>}`):
-- Datos en la página: las 1000 piezas (autor, obra, paleta, composición, motivo) y las paletas del catálogo, escritos por `generator/editor_datos.py` (`--comprobar` los verifica). Filtro por movimiento y autor, búsqueda por obra y «Ver más» de 60 en 60.
-- Vista exacta: `python generator/editor_datos.py --sprites` escribe por movimiento `editor/plantillas/<movimiento>.jpg` (miniaturas 80×560, 20 por fila, para la rejilla) y `<movimiento>.json` (las escenas en vectores: degradado, círculos, polígonos y velos, ~300 KB por movimiento), con el mismo fondo que la receta. La página dibuja el vector (nítido y exacto, lo pide con `fetch` la primera vez); un test comprueba que el vector dibuja lo mismo que la receta. No se versionan (`.gitignore`); la CI los genera y los sube en el artefacto. Sin sprites, o si la página se abre como archivo (el lienzo queda «manchado»), usa una vista aproximada con el dibujo del editor (solo luna, cipreses y árbol) y lo avisa.
+- Datos en la página: las 1000 piezas (autor, obra, paleta, composición, motivo) y las paletas del catálogo, escritos por `generator/bin/editor_datos.py` (`--comprobar` los verifica). Filtro por movimiento y autor, búsqueda por obra y «Ver más» de 60 en 60.
+- Vista exacta: `python generator/bin/editor_datos.py --sprites` escribe por movimiento `editor/plantillas/<movimiento>.jpg` (miniaturas 80×560, 20 por fila, para la rejilla) y `<movimiento>.json` (las escenas en vectores: degradado, círculos, polígonos y velos, ~300 KB por movimiento), con el mismo fondo que la receta. La página dibuja el vector (nítido y exacto, lo pide con `fetch` la primera vez); un test comprueba que el vector dibuja lo mismo que la receta. No se versionan (`.gitignore`); la CI los genera y los sube en el artefacto. Sin sprites, o si la página se abre como archivo (el lienzo queda «manchado»), usa una vista aproximada con el dibujo del editor (solo luna, cipreses y árbol) y lo avisa.
 - El tono y el velo del texto se calculan sobre la miniatura, como con las demás fondos.
 - Orden de vistas: vector (exacto) → sprite (exacto, borroso al ampliar) → aproximada del editor (solo luna, cipreses y árbol), que ahora solo sale si la página se abre como archivo o sin los archivos generados.
 
 ## Moderación y borrado de imágenes en cascada (hecho)
-paquete `generator/moderacion/` (reglas en `catalog/moderacion.yaml`) y `generator/almacen.py` (JSON atómico con bloqueo por archivo, reentrante, que ahora usa también `AlmacenSubidas`). Tests: `tests/test_moderacion.py`.
+paquete `generator/moderacion/` (reglas en `catalog/moderacion.yaml`) y `generator/modelo/almacen.py` (JSON atómico con bloqueo por archivo, reentrante, que ahora usa también `AlmacenSubidas`). Tests: `tests/test_moderacion.py`.
 - **Flujo:** un diseño nace `privado`. `pedir_publicacion` aplica las reglas (`evaluar`): *duras* (enlace, correo, teléfono, suplantación de «Marcalibros»/«Plataforma POS», palabras bloqueadas) lo rechazan con los motivos; *blandas* (todo en mayúsculas, caracteres repetidos, imagen propia o lo que devuelva un clasificador opcional) lo mandan a la cola de revisión humana (`cola`, `aprobar`, `rechazar` con motivo); sin banderas y sin imagen propia se aprueba solo. Solo `aprobar` deja un diseño `compartido`; rechazar lo devuelve a `privado`.
 - **Esquema:** `moderacion_motivo` y `revisado` (solo diseños de usuario); un diseño rechazado es privado y lleva motivo.
 - **Cascada:** `usos_de_imagen` lista los diseños que usan una imagen; `borrar_imagen` avisa de cuáles (y cuántos están compartidos) y no borra; con `forzar` los borra también. Las marcas no se tocan: `resolver_diseno` devuelve el diseño, la pieza del catálogo o `None` si se borró.
@@ -293,17 +293,17 @@ paquete `generator/moderacion/` (reglas en `catalog/moderacion.yaml`) y `generat
 - Corregido al probar: un correo contaba también como enlace, y «Yo» como autoría disimulaba una frase en mayúsculas.
 
 ## Gutenberg: prellenado listo para una sesión con red (hecho)
-`python generator/verificar_gutenberg.py --csv` (necesita gutendex.com) escribe `catalog/revision/gutenberg-prellenado.csv` con lo que Gutendex permite afirmar, listo para `gutenberg_manual.py aplicar`:
+`python generator/bin/verificar_gutenberg.py --csv` (necesita gutendex.com) escribe `catalog/revision/gutenberg-prellenado.csv` con lo que Gutendex permite afirmar, listo para `gutenberg_manual.py aplicar`:
 - obra: `verificado` con el id del libro si autor (nombre y años) y título (español u original) coinciden con una sola edición, o con varias del mismo título (se toma la más descargada); con títulos distintos queda en blanco y la nota dice `ambiguo`;
 - tema «de» otra obra: hereda el id de la obra base si esta quedó verificada (`modelo.obra_base`; «Frankenstein» → «Frankenstein o el moderno Prometeo»);
 - autor sin libros y muerto después de 1955: `no_disponible` (Realismo mágico); Gutendex no da ids de autor, así que los demás quedan en blanco.
-La columna `nota` dice de dónde sale cada fila. Probado solo con respuestas simuladas. Pasos en una sesión con red: ejecutar el prellenado, mirar el CSV, aplicarlo y reconstruir (`build.py --all`).
+La columna `nota` dice de dónde sale cada fila. Probado solo con respuestas simuladas. Pasos en una sesión con red: ejecutar el prellenado, mirar el CSV, aplicarlo y reconstruir (`construir.py --all`).
 
 ## Ampliación del catálogo: decisiones y fases (en curso)
 Decidido con el usuario: ampliar movimientos, géneros (como eje), autores por movimiento e idiomas/literaturas, hasta ~2000 piezas; escrituras no latinas con fuentes libres (Noto, OFL); contenido nuevo **solo del canon, obras muy conocidas y seguras** (de memoria, marcado borrador, sin verificar).
 - **Fase 1 (hecha): géneros como eje.** `catalog/generos.yaml` agrupa los ~60 `tipo` en cinco géneros (poesía, épica, narrativa, teatro, ensayo y no ficción); `modelo.genero_de_obra` los deriva (un tema hereda el de su obra base; `temas_de_colecciones` y `temas_sueltos` cubren los que no tienen). Una prueba falla si una obra tiene un `tipo` sin género. El editor filtra las plantillas por género. No cambia el generador ni las piezas.
 - **Fase 2: +5 autores por movimiento** (+500 piezas) de literaturas hoy poco presentes (italiana, rusa, alemana, polaca, portuguesa, nórdica…), con sus obras, motivos y ánimos.
-- **Fase 3: escrituras no latinas.** Fuentes Noto (subconjunto de glifos, OFL) para CJK, árabe/persa y devanagari; el árabe, el persa y el hindi necesitan *shaping* (formas contextuales y ligaduras), así que `texto.py` usaría HarfBuzz solo para esas escrituras y no cambiaría las piezas latinas. **Hecha:** `catalog/escrituras.yaml` declara fuente, sentido y corte por idioma (ja, zh, ar/fa, hi) y una muestra de dominio público por escritura; `generator/subconjuntos.py` rehace los subconjuntos de `generator/fuentes/` (10–40 KB, licencia en `LICENCIA-Noto-OFL.txt`) desde las fuentes completas y las frases; `texto.py` identifica cada glifo con una clave (el carácter en latín, `(fuente, glifo)` en las demás), compone con `uharfbuzz` (fijado en `requirements.txt`) y `componer(..., idioma=)`; la autoría sigue en la fuente latina. Las piezas latinas no cambian (hashes de referencia intactos). Aún no hay frases en estos idiomas: llegan con los movimientos de la fase 4.
+- **Fase 3: escrituras no latinas.** Fuentes Noto (subconjunto de glifos, OFL) para CJK, árabe/persa y devanagari; el árabe, el persa y el hindi necesitan *shaping* (formas contextuales y ligaduras), así que `texto.py` usaría HarfBuzz solo para esas escrituras y no cambiaría las piezas latinas. **Hecha:** `catalog/escrituras.yaml` declara fuente, sentido y corte por idioma (ja, zh, ar/fa, hi) y una muestra de dominio público por escritura; `generator/bin/subconjuntos.py` rehace los subconjuntos de `generator/fuentes/` (10–40 KB, licencia en `LICENCIA-Noto-OFL.txt`) desde las fuentes completas y las frases; `texto.py` identifica cada glifo con una clave (el carácter en latín, `(fuente, glifo)` en las demás), compone con `uharfbuzz` (fijado en `requirements.txt`) y `componer(..., idioma=)`; la autoría sigue en la fuente latina. Las piezas latinas no cambian (hashes de referencia intactos). Aún no hay frases en estos idiomas: llegan con los movimientos de la fase 4.
 - **Fase 4: +5 movimientos** (+500 piezas). **Hecha:** Renacimiento, Ilustración, Expresionismo, Surrealismo y Literaturas de Oriente, con 10 autores × 10 obras cada uno (de memoria, `sin_verificar`; lista en `REVISION-DUDAS.md`, sección 7). Código en `generator/plantillas/` (16 paletas, 17 motivos nuevos —cúpula, compás, hombre de Vitruvio, globo, balanza, telescopio, grito, casas torcidas, reloj blando, puerta, sombrero hongo, pagoda, grulla, farolillo, bambú, minarete y torii— y un adorno por movimiento), 14 ánimos nuevos en `animos.yaml`, tipos `capítulo` y `cuartetas` en `generos.yaml`. Frases: 10 del Renacimiento, 7 de la Ilustración, 7 del Expresionismo, 10 originales sin firma del Surrealismo (sus autores tienen derechos vigentes, como en Realismo mágico) y 11 de Oriente en japonés, chino, árabe, persa, hindi e inglés; los subconjuntos Noto se rehicieron con ellas. Los motivos con requisitos (`luna`, `estrellas`, `rayo`, `velero`…) llevan el ánimo o la escena que piden. Total: 10 movimientos × 15 autores + 5 movimientos × 10 autores, todos con 10 obras = **2000 piezas**.
 - Cada fase es un PR aparte; el catálogo solo se regenera en las fases 2 y 4.
 
@@ -311,25 +311,25 @@ Decidido con el usuario: ampliar movimientos, géneros (como eje), autores por m
 Cinco autores nuevos por movimiento (lista en `REVISION-DUDAS.md`, sección 6), con 10 obras cada uno (motivo, ánimo, escena y tipo; los temas «de» heredan género), 33 frases nuevas y los tipos `fábula` y `sermón` en `generos.yaml`. Selección: 0 problemas, máximo 12 reintentos; 1119 piezas con texto tal cual y 381 con cielo calmado, 0 velos. Se evitó el motivo `nenufar` (demasiado pequeño en miniatura: 12-16 px). 113 tests pasan. `REVISION-GUTENBERG.csv` se regeneró (1500 obras, 150 autores). Pendiente para las demás fases: el README raíz sigue diciendo «1000 piezas» (se cambia en un PR aparte al terminar la fase 4); el catálogo se compone ahora de 10 movimientos × 15 autores × 10 obras.
 
 ## Región y lengua como eje
-Tras la fase 4 se añade el eje «región / lengua» (sugerencia aceptada en la ampliación del catálogo). `catalog/regiones.yaml` agrupa las 38 regiones de los autores en 6 zonas (Europa, América Latina, Norteamérica, Antigüedad clásica, Asia, Oriente Medio) y da la lengua en que escribe cada autor: la de su región, salvo `lengua_por_autor` (Rushdie en inglés, Tagore en bengalí, Tzara en francés, Erasmo en latín). `generator/regiones.py` (solo PyYAML) lo resuelve y `build.py` pone `zona` y `lengua` en cada entrada del manifest; el editor tiene dos filtros nuevos («Región» y «Lengua») junto a movimiento, género y autor. Una prueba (`tests/test_regiones.py`) falla si un autor queda sin zona o sin lengua, si una región está en dos zonas o si `regiones.yaml` lista una que nadie usa. Como `build.py` es módulo de render, el cambio rehízo el catálogo entero (las piezas salen idénticas; solo cambia el manifest).
+Tras la fase 4 se añade el eje «región / lengua» (sugerencia aceptada en la ampliación del catálogo). `catalog/regiones.yaml` agrupa las 38 regiones de los autores en 6 zonas (Europa, América Latina, Norteamérica, Antigüedad clásica, Asia, Oriente Medio) y da la lengua en que escribe cada autor: la de su región, salvo `lengua_por_autor` (Rushdie en inglés, Tagore en bengalí, Tzara en francés, Erasmo en latín). `generator/nucleo/regiones.py` (solo PyYAML) lo resuelve y `construir.py` pone `zona` y `lengua` en cada entrada del manifest; el editor tiene dos filtros nuevos («Región» y «Lengua») junto a movimiento, género y autor. Una prueba (`tests/catalogo/test_regiones.py`) falla si un autor queda sin zona o sin lengua, si una región está en dos zonas o si `regiones.yaml` lista una que nadie usa. Como `construir.py` es módulo de render, el cambio rehízo el catálogo entero (las piezas salen idénticas; solo cambia el manifest).
 
 ## Ajustes tras la revisión de la fase 4
 - Frases de Oriente: solo quedan las de Bashō, Li Bai, Du Fu y Tagore (se retiraron las de Genji, Lu Xun, Al-Mutanabbi, Rumi y Kabir, no verificadas). Las fuentes árabe y devanagari y su composición se conservan.
 - El CJK (japonés y chino) se dibuja a 17 px (`tam` en `catalog/escrituras.yaml`); el resto, a 15.
-- Editor: la lista de autores se acota también por región y lengua, y arranca con todos los autores (antes quedaba vacía hasta elegir un movimiento). Prueba de navegador en `tests/test_regiones.py`.
+- Editor: la lista de autores se acota también por región y lengua, y arranca con todos los autores (antes quedaba vacía hasta elegir un movimiento). Prueba de navegador en `tests/catalogo/test_regiones.py`.
 - Sprites del editor: `editor/plantillas/` estaba versionado por error desde #510 (20 archivos, 5 MB, ya desfasados: 10 movimientos de 100 piezas), contra lo que dice la sección «Pestaña de plantillas». Se dejan de versionar (`git rm --cached` y entrada en `.gitignore`); la CI los genera.
 
 ## Build en paralelo (CI)
-El check del catálogo llegó a tardar 21–30 min (casi todo, el build de las 2000 piezas). En vez de partirlo en varios jobs (habría que unir artefactos, manifest y caché, y el ahorro sería pequeño frente al arranque de cada job), `generator/build_paralelo.py` lanza un `build.py --movimiento <id>` por movimiento, tantos a la vez como núcleos. Cada movimiento es independiente (semillas y duplicados no cruzan movimientos); el manifest y la caché, los únicos archivos compartidos, se escriben bajo un bloqueo (`build._bloqueo`, un archivo con `O_EXCL`; `guardar_cache_mezclando` relee y conserva lo ajeno). Comprobado: con `--forzar` salen los mismos bytes que en serie (SVG, JPG, JPG 2x y manifest). `build.py --all` sigue valiendo y es lo que usan los tests. Pruebas: `tests/test_paralelo.py`.
+El check del catálogo llegó a tardar 21–30 min (casi todo, el build de las 2000 piezas). En vez de partirlo en varios jobs (habría que unir artefactos, manifest y caché, y el ahorro sería pequeño frente al arranque de cada job), `generator/bin/construir_paralelo.py` lanza un `construir.py --movimiento <id>` por movimiento, tantos a la vez como núcleos. Cada movimiento es independiente (semillas y duplicados no cruzan movimientos); el manifest y la caché, los únicos archivos compartidos, se escriben bajo un bloqueo (`build._bloqueo`, un archivo con `O_EXCL`; `guardar_cache_mezclando` relee y conserva lo ajeno). Comprobado: con `--forzar` salen los mismos bytes que en serie (SVG, JPG, JPG 2x y manifest). `construir.py --all` sigue valiendo y es lo que usan los tests. Pruebas: `tests/catalogo/test_paralelo.py`.
 
 ## Cierre de la etapa de ampliación (estado y pendientes)
 
 **Hecho y fusionado** (todo en `master`, CI en verde): catálogo de **2000 piezas** (15 movimientos, 200 autores, 2000 obras) con géneros y región/lengua como ejes; escrituras no latinas (japonés, chino, árabe, persa, hindi) con fuentes Noto en subconjunto y HarfBuzz; 5 movimientos nuevos (Renacimiento, Ilustración, Expresionismo, Surrealismo, Literaturas de Oriente) con 17 motivos y 16 paletas propios; editor con filtros de movimiento, género, región, lengua y autor (republicado como artefacto); build paralelo por movimiento en la CI. No hay PR abiertos de esta carpeta.
 
 **Pendiente, bloqueado por red** (hay que correrlo desde una IP con acceso a `gutendex.com` y `gutenberg.org`: la sesión en la nube no lo tiene, y la persona lo hará desde la suya o desde el VPS):
-1. `python generator/verificar_gutenberg.py --csv` escribe `catalog/revision/gutenberg-prellenado.csv` (con los ids que Gutendex da sin ambigüedad y una `nota` de dónde sale cada fila).
-2. Revisar ese CSV a mano (las filas con duda) y aplicarlo: `python generator/gutenberg_manual.py aplicar catalog/revision/gutenberg-prellenado.csv`. Edita solo los bloques `gutenberg` de `taxonomia.yaml` y la valida antes de escribir.
-3. Regenerar y probar: `python generator/build_paralelo.py` (o `build.py --all`) y `python -m pytest -q tests`; commitear taxonomía y manifest. El `gutenberg` no entra en el hash de las piezas, así que no deberían cambiar los hashes de referencia.
+1. `python generator/bin/verificar_gutenberg.py --csv` escribe `catalog/revision/gutenberg-prellenado.csv` (con los ids que Gutendex da sin ambigüedad y una `nota` de dónde sale cada fila).
+2. Revisar ese CSV a mano (las filas con duda) y aplicarlo: `python generator/bin/gutenberg_manual.py aplicar catalog/revision/gutenberg-prellenado.csv`. Edita solo los bloques `gutenberg` de `taxonomia.yaml` y la valida antes de escribir.
+3. Regenerar y probar: `python generator/bin/construir_paralelo.py` (o `construir.py --all`) y `python -m pytest -q tests`; commitear taxonomía y manifest. El `gutenberg` no entra en el hash de las piezas, así que no deberían cambiar los hashes de referencia.
 4. `REVISION-GUTENBERG.csv` (raíz de la carpeta) es la alternativa a mano: 2200 filas, todas sin rellenar.
 
 **Pendiente, contenido sin verificar** (no depende de red, sí de una persona que lo lea): títulos, tipos y atribuciones de las obras de las fases 2 y 4 y las frases de memoria (`REVISION-DUDAS.md`, secciones 3, 6 y 7; todo marcado `sin_verificar`), los títulos originales de `catalog/titulos-originales.yaml` (67 obras) y la fecha de muerte de Murasaki Shikibu en su frase retirada. Las frases en árabe, persa, hindi, de *Genji* y de Lu Xun se retiraron hasta tener texto verificado; la composición de esas escrituras sigue lista (muestras en `catalog/escrituras.yaml`).
@@ -337,7 +337,7 @@ El check del catálogo llegó a tardar 21–30 min (casi todo, el build de las 2
 **Deuda técnica conocida** (sin errores, pero a tener presente):
 - El id de autor `eliot` está repetido (George Eliot en Realismo, T. S. Eliot en Vanguardias). Las tablas indexadas por id de autor (`titulos-originales.yaml`, `lengua_por_autor`) compartirían entradas; hoy no tienen ninguna para `eliot` y ambos escriben en inglés. Renombrar uno cambiaría el id y los hashes de sus 10 piezas, así que no se hizo; `test_los_ids_de_autor_repetidos_son_solo_los_conocidos` impide que aparezca otro repetido sin querer.
 - Tiempo de la CI: el check del catálogo tarda 16–23 min con el build paralelo (21–25 en serie). Cada SVG abre su propio Chromium para el QA; reutilizar uno por proceso sería la mejora siguiente (cambia la parte que dibuja, así que se haría en un PR aparte, midiendo antes).
-- El artefacto del editor publicado se subió a mano con un `<!DOCTYPE html>` añadido a la copia publicada (el servidor rechazó el archivo sin él); `editor/index.html` del repo no lo lleva. Republicar se hace igual: `python generator/editor_datos.py --sprites` y publicar `editor/index.html` con `editor/plantillas/`.
+- El artefacto del editor publicado se subió a mano con un `<!DOCTYPE html>` añadido a la copia publicada (el servidor rechazó el archivo sin él); `editor/index.html` del repo no lo lleva. Republicar se hace igual: `python generator/bin/editor_datos.py --sprites` y publicar `editor/index.html` con `editor/plantillas/`.
 - 19 ramas `marcalibros_b*` ya fusionadas siguen en `origin`; se limpian con el workflow manual `borrar-ramas-fusionadas.yml` (lo decide la persona).
 - Las listas de autores y obras son canon conocido y no exhaustivo; ampliar es repetir el procedimiento de las fases 2 y 4 (DSL por movimiento, `validar_taxonomia`, `build`, `--actualizar` de hashes).
 
@@ -353,11 +353,11 @@ Ningún archivo de `generator/` ni de `tests/` pasa de 100 líneas (ni baja de ~
 | Antes | Ahora |
 |---|---|
 | `plantillas.py`, `movimientos.py`, `movimientos4.py` | `plantillas/`: `paletas/`, `motivos/` (uno por tema o movimiento), `adornos/`, `geometria.py`, `arquetipos.py`, `colocacion.py`, `paisaje.py` |
-| `build.py` (642 líneas) | `build.py` (orquesta) + `construccion/` (asignación, pieza, navegador, franja de texto, frases, selección, claves, caché, proceso, catálogo, informes, ajustes) |
+| `construir.py` (642 líneas) | `construir.py` (orquesta) + `construccion/` (asignación, pieza, navegador, franja de texto, frases, selección, claves, caché, proceso, catálogo, informes, ajustes) |
 | `qa.py`, `texto.py` | `qa/` (archivos, datos, legibilidad, duplicados, hojas) y `texto/` (fuentes, glifos, composición) |
 | `editor.py`, `modelo.py`, `moderacion.py` | paquetes con el mismo nombre; los límites y cuotas del editor viven en `editor/subidas.py` |
 | `marca.py`, `editor_datos.py`, `verificar_gutenberg.py`, `gutenberg_manual.py` | siguen siendo los scripts (42–83 líneas) y su lógica está en `identidad/`, `datos_editor/`, `busqueda_gutenberg/` y `csv_gutenberg/` |
-| `tests/test_generador.py` y otros 6 | 7 archivos partidos por tema, con los módulos de apoyo `tests/apoyo_*.py` y un `tests/conftest.py` que pone el generador en `sys.path`; se recogen los mismos 145 tests |
+| `tests/catalogo/test_generador.py` y otros 6 | 7 archivos partidos por tema, con los módulos de apoyo `tests/apoyo_*.py` y un `tests/conftest.py` que pone el generador en `sys.path`; se recogen los mismos 145 tests |
 
 Cosas a tener en cuenta:
 - `from plantillas import …`, `import texto as tx`, `import qa`… siguen funcionando: cada paquete reexporta lo que usaba el resto del código.
@@ -366,11 +366,25 @@ Cosas a tener en cuenta:
 - Un paquete no debe tener un archivo con el mismo nombre que una función que reexporta (por ejemplo `datos_editor/catalogo.py` y `catalogo()`): el nombre del paquete apuntaría a la función.
 
 ### Ronda DRY (diciembre)
-- `generator/rutas.py` es el único sitio de `RAIZ`, `CATALOGO`, `DATOS` y `FUENTES`, y de `cargar_yaml()` / `cargar_json()` (UTF-8). Antes había ~25 definiciones de `RAIZ` y 33 lecturas `yaml.safe_load(….read_text(encoding="utf-8"))`. `construccion/ajustes.py` las reexporta: las pruebas siguen parcheando `ajustes.RAIZ` / `ajustes.CATALOGO`. `rutas` está en `MODULOS_DE_RENDER` y en la clave de caché del workflow.
+- `generator/nucleo/rutas.py` es el único sitio de `RAIZ`, `CATALOGO`, `DATOS` y `FUENTES`, y de `cargar_yaml()` / `cargar_json()` (UTF-8). Antes había ~25 definiciones de `RAIZ` y 33 lecturas `yaml.safe_load(….read_text(encoding="utf-8"))`. `construccion/ajustes.py` las reexporta: las pruebas siguen parcheando `ajustes.RAIZ` / `ajustes.CATALOGO`. `rutas` está en `MODULOS_DE_RENDER` y en la clave de caché del workflow.
 - Las pruebas importan `RAIZ`, `CATALOGO`, `cargar_yaml` y `cargar_json` de `rutas` (se acabaron los `__import__("yaml")…`).
 - `marca.a_png` usa `construccion.navegador.rasterizar_svg(ruta, ancho, alto)` en vez de repetir la lógica de Chromium.
 - `qa/hojas.py`: `_fuente()` y `_guardar()` comunes a las dos hojas.
 - Descartado a propósito: un helper de rectángulo para los polígonos de `plantillas/motivos/` (cualquier cambio arriesga coordenadas, orden de primitivas o consumo de rng; el beneficio es pequeño).
 
 ### Manifiesto por archivo (diciembre)
-`manifiesto.tsv` (18 columnas, una fila por archivo versionado, `generator/inventario/` + `generator/manifiesto_tsv.py`): qué es (docstring o cabecera; si no, una tabla por carpeta o por archivo), líneas, LOC, bytes, lenguaje, versión de Python probada (3.13, la de CI) y mínima detectada por sintaxis, líneas de comentario, y banderas (comentarios, datos en duro, emoji, generado, se edita a mano). La calidad es una regla automática (sin descripción, más de 100 LOC, sin comentarios o TODO/FIXME: ninguno = 🟢, uno = 🟡, dos o más = 🔴), no una revisión de código; los binarios y lo generado van con «—». El README no tenía un análisis por archivo, así que no se movió nada de él; solo lo enlaza.
+`manifiesto.tsv` (18 columnas, una fila por archivo versionado, `generator/inventario/` + `generator/bin/manifiesto_tsv.py`): qué es (docstring o cabecera; si no, una tabla por carpeta o por archivo), líneas, LOC, bytes, lenguaje, versión de Python probada (3.13, la de CI) y mínima detectada por sintaxis, líneas de comentario, y banderas (comentarios, datos en duro, emoji, generado, se edita a mano). La calidad es una regla automática (sin descripción, más de 100 LOC, sin comentarios o TODO/FIXME: ninguno = 🟢, uno = 🟡, dos o más = 🔴), no una revisión de código; los binarios y lo generado van con «—». El README no tenía un análisis por archivo, así que no se movió nada de él; solo lo enlaza.
+
+### Segunda pasada DRY (diciembre)
+- `rutas.py` suma `del_catalogo(nombre, base=None)` (YAML o JSON de `catalog/`, según la extensión), `taxonomia(base=None)` y `entradas_del_manifest(base=None)`. Los módulos de `construccion/` pasan `ajustes.CATALOGO` como `base`, para que las pruebas sigan cambiándolo en un solo sitio; el resto usa el valor por defecto. Se acabaron las ~15 construcciones `cargar_yaml(CATALOGO / "….yaml")`.
+- `tests/apoyo_comun.py` tiene `MANIFIESTO` y `PIEZAS`, que antes se definían igual en `apoyo_editor.py`, `apoyo_modelo.py` y `apoyo_moderacion.py`.
+- Revisión de errores: `ruff` (F, E7, B, PLE, PLW) no encuentra fallos reales; los `zip()` sin `strict=` son pares desplazados a propósito (`zip(puntos, puntos[1:])`) y no deben llevarlo. Ningún archivo de `generator/` ni de `tests/` pasa de 100 líneas.
+
+### Reordenación de carpetas y nombres (diciembre)
+- `generator/` ya no tiene archivos sueltos: los **scripts** de línea de comandos viven en `generator/bin/` (`construir.py`, `construir_paralelo.py`, `marca.py`, `editor_datos.py`, `verificar_gutenberg.py`, `gutenberg_manual.py`, `subconjuntos.py`, `revision_web.py` y su `.html`, `manifiesto_tsv.py`) y el **núcleo que dibuja las piezas** en `generator/nucleo/` (`escena`, `color`, `render_svg`, `render_raster`, `muestreo`, `regiones`, `rutas`). `almacen.py` pasó a `modelo/` (lo usan el editor y la moderación, no el render).
+- Nombres en español: `scene` → `escena`, `build` → `construir`, `build_paralelo` → `construir_paralelo`.
+- Cada script empieza con `import _arranque` (`bin/_arranque.py`), que pone `generator/` en `sys.path`; los comandos son `python generator/bin/construir.py --all`, etc.
+- `MODULOS_DE_RENDER` (y la clave de caché del workflow) pasan a `bin/construir`, `construccion`, `nucleo`, `plantillas`, `qa` y `texto`.
+- `tests/` por tema: `catalogo/` (generador, caché, taxonomía, regiones, manifiesto, `hashes_referencia.json`), `editor_web/` (subidas, recetas, página del editor, moderación), `libros_gutenberg/` (verificación manual, prellenado, sugerencias), `identidad_marca/` y `apoyo/` (los módulos `apoyo_*.py`). `tests/conftest.py` pone `generator/`, `generator/bin/` y `tests/apoyo/` en `sys.path`. Regenerar los hashes: `python tests/catalogo/test_generador.py --actualizar`.
+- `busqueda_gutenberg/prellenado.py` ya no importa el script `gutenberg_manual`: toma `CAMPOS` y `filas` de `csv_gutenberg.lista`.
+- Un archivo de `tests/` no debe llamarse como una carpeta o módulo de `generator/` que se importe por nombre (`editor`, `marca`…): por eso las carpetas de pruebas son `editor_web/` e `identidad_marca/`.

@@ -5,7 +5,7 @@ import os
 import time
 from contextlib import contextmanager
 
-from rutas import cargar_json
+from nucleo.rutas import cargar_json
 
 from . import ajustes
 
@@ -35,7 +35,7 @@ def guardar_cache(cache):
 @contextmanager
 def _bloqueo(espera=0.05, caduca=120):
     """Exclusión mutua entre procesos sobre los archivos compartidos (manifest y caché), para poder generar
-    varios movimientos a la vez (generator/build_paralelo.py). Portátil: un archivo creado con O_EXCL; uno
+    varios movimientos a la vez (generator/bin/construir_paralelo.py). Portátil: un archivo creado con O_EXCL; uno
     de más de `caduca` segundos es de un proceso caído y se retira."""
     ruta = ajustes.CATALOGO / ".cache" / "catalogo.lock"
     ruta.parent.mkdir(parents=True, exist_ok=True)

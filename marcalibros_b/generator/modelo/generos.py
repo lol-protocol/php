@@ -1,14 +1,14 @@
 """Géneros como eje del catálogo: a qué género pertenece una obra."""
 from functools import lru_cache
 
-from rutas import CATALOGO, cargar_yaml
+from nucleo.rutas import del_catalogo
 
 from .libros import obra_base
 
 
 @lru_cache(maxsize=1)
 def cargar_generos():
-    return cargar_yaml(CATALOGO / "generos.yaml")
+    return del_catalogo("generos.yaml")
 
 
 def genero_de_obra(obra, autor, generos=None):

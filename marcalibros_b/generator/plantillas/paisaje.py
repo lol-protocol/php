@@ -1,7 +1,7 @@
 """El paisaje de cada movimiento: cielo, sol, capas, motivo, franja de texto y adorno."""
 import random
 
-from scene import ALTO, ANCHO, Escena, FRANJAS_Y, FRANJA_ALTO, FRANJA_X, MARGEN_FRANJA
+from nucleo.escena import ALTO, ANCHO, Escena, FRANJAS_Y, FRANJA_ALTO, FRANJA_X, MARGEN_FRANJA
 from .adornos import ADORNOS
 from .arquetipos import ARQUETIPOS
 from .colocacion import _poner_motivo

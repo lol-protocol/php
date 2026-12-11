@@ -29,7 +29,7 @@ def _fila(libro, autor):
 
 def informe(config, movimiento=None, buscar=consultar):
     lineas = ["# Candidatos de Gutenberg (sin verificar)", "",
-              "Generado por `generator/verificar_gutenberg.py`. Marcar `verificado` en la taxonomía "
+              "Generado por `generator/bin/verificar_gutenberg.py`. Marcar `verificado` en la taxonomía "
               "solo con id comprobado a mano contra gutenberg.org/ebooks/<id>.", ""]
     for mov in config["movimientos"]:
         if movimiento and mov["id"] != movimiento:

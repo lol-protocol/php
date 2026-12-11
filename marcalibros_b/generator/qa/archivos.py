@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 import xml.etree.ElementTree as ET
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 
 
 MAX_SVG_BYTES = 24 * 1024  # 10 KB sin frase; con frase, los contornos de los glifos añaden unos 5 KB (hasta 11 KB con escrituras no latinas)

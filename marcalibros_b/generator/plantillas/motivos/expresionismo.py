@@ -1,6 +1,6 @@
 """Motivos del Expresionismo."""
 
-from scene import suave
+from nucleo.escena import suave
 from ..geometria import _p, _suelo, _x
 
 

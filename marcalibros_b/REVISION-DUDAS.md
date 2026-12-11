@@ -52,7 +52,7 @@ Son textos propios, firmados «Marcalibros»; no citan a ningún autor real. Con
 - La memoria tenía puerta propia y la dejaban abierta
 
 ## 5. Gutenberg
-Todos los ids están `sin_verificar`. Hace falta acceso a `gutenberg.org` y `gutendex.com` para ejecutar `generator/verificar_gutenberg.py`.
+Todos los ids están `sin_verificar`. Hace falta acceso a `gutenberg.org` y `gutendex.com` para ejecutar `generator/bin/verificar_gutenberg.py`.
 
 ## 6. Fase 2 de la ampliación: 50 autores y 500 obras nuevos (de memoria, solo canon)
 Cinco autores más por movimiento, de literaturas poco presentes (rusa, italiana, alemana, polaca, neerlandesa, noruega, japonesa, india, portuguesa, griega y latina). Obras muy conocidas, pero todas escritas de memoria y sin verificar; los títulos de las obras de autores vivos o muertos después de 1955 (Cortázar, Fuentes, Rushdie, Murakami, Eliot, Alberti, Ungaretti, Jiménez, Bulgákov…) se usan solo como metadato, sin frases.
