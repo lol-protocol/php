@@ -60,10 +60,9 @@ Object.assign(__e, { crearAzar });
 return __e;
 })();
 
-__m['datos/catalogo/colores/tintes'] = (() => {
+__m['datos/catalogo/colores/pieles-cabellos'] = (() => {
 const __e = {};
-// Pieles, cabellos y tintes con nombre. Los tintes traen época y costo aproximados para que el
-// generador no vista a un campesino medieval con púrpura de Tiro: es una guía, no una tesis.
+// Tonos de piel y colores de cabello: los ids que usan las etnias y los atuendos.
 
 const PIELES = [
   { id: 'porcelana', nombre: 'Muy clara', hex: '#f0cdb4' },
@@ -95,6 +94,15 @@ const CABELLOS = [
   { id: 'gris', nombre: 'Gris', hex: '#b5b3b0' },
   { id: 'blanco', nombre: 'Blanco', hex: '#e2e0dc' },
 ];
+
+Object.assign(__e, { PIELES, CABELLOS });
+return __e;
+})();
+
+__m['datos/catalogo/colores/tintes'] = (() => {
+const __e = {};
+// Tintes con nombre. Traen época y costo aproximados para que el generador no vista a un campesino medieval
+// con púrpura de Tiro: es una guía, no una tesis.
 
 // [id, nombre, hex, familia, origen, costo 1-5, desde (año), hasta (año)]
 const T = (id, nombre, hex, familia, origen, costo, desde = -10000, hasta = 3000) => ({ id, nombre, hex, familia, origen, costo, desde, hasta });
@@ -222,7 +230,7 @@ const TINTES = [
 
 const TINTES_POR_ID = Object.fromEntries(TINTES.map((t) => [t.id, t]));
 
-Object.assign(__e, { PIELES, CABELLOS, TINTES, TINTES_POR_ID });
+Object.assign(__e, { TINTES, TINTES_POR_ID });
 return __e;
 })();
 
@@ -292,6 +300,245 @@ const F = (id, n, region, ep, clase, prendas, paleta, extra) => A(id, n, region,
 const M = (id, n, region, ep, clase, prendas, paleta, extra) => A(id, n, region, ep, 'm', clase, prendas, paleta, extra);
 
 Object.assign(__e, { L, NOTA_BAJA_ATUENDO, NOTA_BAJA_ETNIA, P, A, E, OSC, MORENO, CLARO, MED, MESTIZO, BL, CLAROS, MEST, OLIVA, OSCURA, EBANO, CIUDAD, TRAB, VEST, GALA, TIERRA, F, M });
+return __e;
+})();
+
+__m['datos/catalogo/prendas/base'] = (() => {
+const __e = {};
+// Prendas base: Egipto y Mesopotamia, el mundo clásico, la Edad Media, los pueblos americanos y la ropa de uso corriente.
+// Misma forma que las demás (ver constructores.js: P).
+
+const { P } = __m['datos/catalogo/constructores'];
+
+const PRENDAS_BASE = [
+  // ===== Egipto y Mesopotamia =====
+  P('kalasiris', 'Kalasiris: vestido de lino ceñido con tirantes', 'torso', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'v', prof: 1.4, cintura: 0, holgura: 0.002, vuelo: 0, ribete: false }),
+  P('kalasiris-plisada', 'Túnica de lino plisado de mangas amplias', 'torso', 'tunica', { largo: 'tobillo', manga: 'campana', escote: 'v', prof: 1.0, cintura: 0.4, holgura: 0.012, pliegues: 7, vuelo: 0.05 }),
+  P('shenti', 'Shenti: falda corta de lino', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.025, cintura: 'baja', pliegues: 4, bajo: 'curvo' }),
+  P('shenti-plisado', 'Shenti plisado de gala', 'inferior', 'falda', { largo: 'bajo-rodilla', vuelo: 0.07, cintura: 'baja', pliegues: 8, bajo: 'curvo', ribeteBajo: 0.02 }),
+  P('collar-usej', 'Collar ancho usej', 'cuello', 'cuello', { tipo: 'pectoral' }),
+  P('kaunakes', 'Falda de lana con flecos (kaunakes)', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.06, cintura: 'baja', pliegues: 3, flecos: true, bajo: 'ondulado', patron: { tipo: 'piel', escala: 0.9, rol: 'secundario' } }),
+  P('manto-asirio', 'Manto de borlas asirio', 'capa', 'drapeado', { largo: 'tobillo', lado: 'izq', pliegues: 4 }),
+  P('tunica-sumeria', 'Túnica de lana de un hombro', 'torso', 'tunica', { largo: 'rodilla', manga: 'corta', escote: 'barco', holgura: 0.014, ribeteBajo: 0.025, bajo: 'ondulado' }),
+  // ===== Grecia, Roma, Bizancio =====
+  P('peplos', 'Peplo dórico', 'torso', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'ojal', cintura: 0.7, holgura: 0.018, vuelo: 0.05, pliegues: 6, ribeteBajo: 0.02, ribete: true }),
+  P('quiton-jonico', 'Quitón jónico plisado', 'torso', 'tunica', { largo: 'tobillo', manga: 'ancha', escote: 'barco', cintura: 0.4, holgura: 0.012, pliegues: 8, vuelo: 0.05, ribete: false }),
+  P('quiton-corto', 'Quitón corto de hombre', 'torso', 'tunica', { largo: 'muslo-alto', manga: 'sin', escote: 'redondo', holgura: 0.014, cintura: 0.8, pliegues: 3, ribeteBajo: 0.015 }),
+  P('himation', 'Himatión', 'capa', 'drapeado', { largo: 'tobillo', lado: 'izq', pliegues: 6, orla: true }),
+  P('himation-corto', 'Himatión corto', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'der', pliegues: 4, orla: false }),
+  P('clamide', 'Clámide: capa corta de jinete', 'capa', 'capa', { largo: 'muslo', ancho: 0.8, cierre: 'broche', ribete: false }),
+  P('tunica-romana', 'Túnica romana con clavus', 'torso', 'tunica', { largo: 'rodilla', manga: 'corta', escote: 'redondo', cintura: 0.9, holgura: 0.015, bandas: 'lateral', bandasAncho: 0.012, ribete: false }),
+  P('tunica-plebeya', 'Túnica corta de trabajo', 'torso', 'tunica', { largo: 'muslo-alto', manga: 'corta', escote: 'ojal', cintura: 1, holgura: 0.02, ribete: false, bajo: 'dentado' }),
+  P('toga', 'Toga', 'capa', 'drapeado', { largo: 'suelo', lado: 'izq', pliegues: 7, orla: false }),
+  P('toga-praetexta', 'Toga con orla púrpura', 'capa', 'drapeado', { largo: 'suelo', lado: 'izq', pliegues: 7, orla: true }),
+  P('stola', 'Estola matronal', 'torso', 'tunica', { largo: 'suelo', manga: 'corta', escote: 'redondo', cintura: 0.5, vuelo: 0.06, holgura: 0.014, pliegues: 5, ribeteBajo: 0.025 }),
+  P('palla', 'Palla: manto de mujer', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'der', pliegues: 5, orla: true }),
+  P('cinturon-cuerda', 'Cuerda al talle', 'faja', 'faja', { y: 'cintura', ancho: 0.008 }),
+  P('cinta-pecho', 'Cinta bajo el pecho', 'faja', 'faja', { y: 'pecho', ancho: 0.012 }),
+  P('bragae', 'Bragas (pantalón de lana)', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'recto', cordon: true }),
+  P('sandalia-romana', 'Sandalia romana atada', 'calzado', 'calzado', { tipo: 'sandalia-romana' }),
+  P('caliga', 'Caliga militar', 'calzado', 'calzado', { tipo: 'sandalia-romana' }),
+  P('lorica-segmentata', 'Coraza segmentada', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'corta', botones: 0, cintura: 0.6, abertura: 0.008, aberturaBajo: 0.012, ribete: true, patron: { tipo: 'bandas', escala: 0.45, rol: 'secundario' } }),
+  P('lorica-escamas', 'Coraza de escamas', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'corta', cintura: 0.6, abertura: 0.006, aberturaBajo: 0.01, patron: { tipo: 'escamas', escala: 0.6, rol: 'secundario' } }),
+  P('pteruges', 'Faldellín de tiras de cuero', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.03, cintura: 'baja', bajo: 'dentado', pliegues: 9 }),
+  P('tunica-bizantina', 'Túnica bizantina con tablion', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'redondo', prof: 0.5, cintura: 0.7, holgura: 0.016, bandas: 'lateral', ribeteBajo: 0.03, bandaPatron: 'rombos', puños: true, ribete: true }),
+  P('dalmatica', 'Dalmática', 'sobre', 'tunica', { largo: 'pantorrilla', manga: 'ancha', escote: 'redondo', holgura: 0.03, bandas: 'lateral', bandasAncho: 0.016, ribeteBajo: 0.02, puños: true }),
+  P('clamide-bizantina', 'Clámide imperial con tablion', 'capa', 'capa', { largo: 'pantorrilla', ancho: 1, cierre: 'broche', ribete: true, ribeteBajo: true }),
+  P('collar-imperial', 'Collar de gemas', 'cuello', 'cuello', { tipo: 'pectoral' }),
+  // ===== Europa medieval =====
+  P('camisa-medieval', 'Camisa de lino con escote atado', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.016, puños: false, ribete: false }),
+  P('cota-campesina', 'Cota de lana de campesino', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'redondo', cintura: 1, holgura: 0.02, ribete: false, bajo: 'curvo' }),
+  P('bliaut', 'Bliaut de manga de campana', 'torso', 'tunica', { largo: 'suelo', manga: 'campana', escote: 'redondo', prof: 1.2, cintura: 0.1, holgura: 0.004, vuelo: 0.09, pliegues: 4, ribeteBajo: 0.03 }),
+  P('sobreveste', 'Sobrevesta sin mangas', 'sobre', 'tunica', { largo: 'pantorrilla', manga: 'sin', escote: 'redondo', cintura: 0.8, holgura: 0.03, vuelo: 0.05, ribeteBajo: 0.015 }),
+  P('surcote', 'Sobrecota de damas con aberturas', 'sobre', 'tunica', { largo: 'suelo', manga: 'sin', escote: 'redondo', prof: 1.4, cintura: 0.2, holgura: 0.03, vuelo: 0.08, ribete: true }),
+  P('jubon-medieval', 'Jubón acolchado', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'larga', botones: 6, cintura: 0.5, solapa: false, abertura: 0.004, aberturaBajo: 0.006 }),
+  P('calzas', 'Calzas ajustadas', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado', holgura: 0.001 }),
+  P('calzones-medievales', 'Calzones de lino hasta la rodilla', 'inferior', 'pantalon', { largo: 'rodilla', ancho: 'recto' }),
+  P('bragas-holgadas', 'Pantalón holgado de campesino', 'inferior', 'pantalon', { largo: 'pantorrilla', ancho: 'amplio', cordon: true }),
+  P('capa-medieval', 'Capa con broche', 'capa', 'capa', { largo: 'pantorrilla', ancho: 1, cierre: 'broche', ribete: true }),
+  P('capa-corta-ribete', 'Capa corta con ribete', 'capa', 'capa', { largo: 'cadera', ancho: 0.7, cierre: 'broche', ribete: true }),
+  P('manto-largo', 'Manto largo de nobles', 'capa', 'capa', { largo: 'suelo', ancho: 1.2, cierre: 'broche', ribete: true, ribeteBajo: true }),
+  P('habito-monje', 'Hábito de monje', 'torso', 'tunica', { largo: 'suelo', manga: 'ancha', escote: 'redondo', prof: 0.5, cintura: 1, holgura: 0.03, ribete: false, pliegues: 4 }),
+  P('escapulario', 'Escapulario', 'sobre', 'delantal', { largo: 'tobillo', peto: true, vuelo: 0.01 }),
+  P('cuerda-franciscana', 'Cordón franciscano', 'faja', 'faja', { y: 'cintura', ancho: 0.01, cuelga: 'der' }),
+  P('sotana', 'Sotana', 'torso', 'tunica', { largo: 'suelo', manga: 'larga', escote: 'alto', cintura: 1, holgura: 0.014, botones: 12, puños: false, ribete: false }),
+  P('sobrepelliz', 'Sobrepelliz', 'sobre', 'tunica', { largo: 'pantorrilla', manga: 'ancha', escote: 'redondo', holgura: 0.03, bajo: 'curvo', ribete: false }),
+  P('delantal-campesino', 'Delantal de trabajo', 'sobre', 'delantal', { largo: 'pantorrilla', peto: false, vuelo: 0.02 }),
+  P('delantal-peto', 'Delantal con peto', 'sobre', 'delantal', { largo: 'rodilla', peto: true }),
+  P('faldon-campesina', 'Falda de lana con orla', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.08, pliegues: 6, ribeteBajo: 0.02 }),
+  P('cinturon-cuero', 'Cinturón de cuero con hebilla', 'faja', 'faja', { y: 'cintura', ancho: 0.016, hebilla: true }),
+  P('cinturon-bolsa', 'Cinturón con bolsa', 'faja', 'faja', { y: 'cadera', ancho: 0.014, hebilla: true, cuelga: 'izq' }),
+  P('bolso-cuero', 'Bolsa de cuero cruzada', 'accesorio', 'accesorio', { tipo: 'bolso', lado: 'izq' }),
+  P('botas-cuero', 'Botas de cuero', 'calzado', 'calzado', { tipo: 'botas' }),
+  P('botas-altas', 'Botas altas', 'calzado', 'calzado', { tipo: 'botas-altas' }),
+  P('zapatos-cuero', 'Zapatos de cuero', 'calzado', 'calzado', { tipo: 'zapatos' }),
+  P('zapatos-hebilla', 'Zapatos de hebilla', 'calzado', 'calzado', { tipo: 'zapatos', hebilla: true }),
+  P('zuecos', 'Zuecos de madera', 'calzado', 'calzado', { tipo: 'zuecos' }),
+  P('polainas-lana', 'Polainas de lana', 'calzado', 'calzado', { tipo: 'polainas' }),
+  P('sandalias-cuero', 'Sandalias de cuero', 'calzado', 'calzado', { tipo: 'sandalias' }),
+  P('descalzo', 'Descalzo', 'calzado', 'calzado', { tipo: 'descalzo' }),
+  P('mocasines', 'Mocasines', 'calzado', 'calzado', { tipo: 'mocasines' }),
+  P('gorguera', 'Gorguera de lino', 'cuello', 'cuello', { tipo: 'gorguera' }),
+  P('cuello-alto', 'Cuello alto', 'cuello', 'cuello', { tipo: 'alto' }),
+  P('bufanda-lana', 'Bufanda de lana', 'cuello', 'cuello', { tipo: 'bufanda' }),
+  P('collar-cuentas', 'Collar de cuentas', 'cuello', 'cuello', { tipo: 'collar' }),
+  P('collar-colgante', 'Collar con colgante', 'cuello', 'cuello', { tipo: 'collar', colgante: true }),
+  P('cuentas-largas', 'Cuentas largas', 'cuello', 'cuello', { tipo: 'cuentas-largas' }),
+  P('gargantilla', 'Gargantilla', 'cuello', 'cuello', { tipo: 'gargantilla' }),
+  P('lazo-cuello', 'Lazo al cuello', 'cuello', 'cuello', { tipo: 'lazo' }),
+  P('brazaletes', 'Brazaletes', 'accesorio', 'accesorio', { tipo: 'brazaletes' }),
+  P('brazaletes-altos', 'Brazaletes sobre el codo', 'accesorio', 'accesorio', { tipo: 'brazaletes', alto: true }),
+  // ===== Europa: Renacimiento a siglo XIX =====
+  P('camisa-globo', 'Camisa de mangas abullonadas', 'torso', 'tunica', { largo: 'muslo', manga: 'globo', escote: 'cuadrado', cintura: 0.8, holgura: 0.014, puños: true, ribete: true }),
+  P('jubon-renacentista', 'Jubón con botonadura', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'larga', botones: 8, cintura: 0.3, solapa: false, abertura: 0.004, aberturaBajo: 0.006, puños: true, bajo: 'dentado' }),
+  P('gregueescos', 'Gregüescos abullonados', 'inferior', 'pantalon', { largo: 'muslo', ancho: 'bombacho' }),
+  P('calzas-largas', 'Medias largas', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado' }),
+  P('vestido-renacentista', 'Vestido de corpiño y falda amplia', 'torso', 'tunica', { largo: 'suelo', manga: 'abullonada', escote: 'cuadrado', prof: 1.2, cintura: 0, holgura: 0.002, vuelo: 0.14, pliegues: 5, ribeteBajo: 0.03, puños: true }),
+  P('vestido-barroco', 'Vestido de corte barroco', 'torso', 'tunica', { largo: 'suelo', manga: 'codo', escote: 'barco', cintura: 0, holgura: 0.002, vuelo: 0.17, pliegues: 6, ribeteBajo: 0.025, puños: true, volantes: 1 }),
+  P('vestido-imperio', 'Vestido de talle imperio', 'torso', 'tunica', { largo: 'suelo', manga: 'corta', escote: 'cuadrado', prof: 1.1, cintura: 1, holgura: 0.008, vuelo: 0.05, pliegues: 6, ribeteBajo: 0.02 }),
+  P('vestido-victoriano', 'Vestido victoriano ceñido', 'torso', 'tunica', { largo: 'suelo', manga: 'larga', escote: 'alto', cintura: 0, holgura: 0.002, vuelo: 0.19, pliegues: 7, volantes: 2, puños: true, botones: 9 }),
+  P('vestido-sencillo', 'Vestido sencillo de lana', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'redondo', cintura: 0.5, holgura: 0.012, vuelo: 0.07, ribete: false, pliegues: 3 }),
+  P('vestido-sencillo-corto', 'Vestido sencillo hasta la pantorrilla', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'tres-cuartos', escote: 'v', cintura: 0.5, holgura: 0.012, vuelo: 0.06, ribete: true }),
+  P('blusa-campesina', 'Blusa de campesina', 'torso', 'tunica', { largo: 'cadera', manga: 'tres-cuartos', escote: 'barco', cintura: 0.9, holgura: 0.016, puños: true, ribete: true }),
+  P('corpino', 'Corpiño', 'sobre', 'chaqueta', { largo: 'cintura', manga: 'sin', botones: 6, cintura: 0, abertura: 0.006, aberturaBajo: 0.008, ribete: true }),
+  P('chaleco-corto', 'Chaleco corto', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'sin', botones: 6, cintura: 0.4, solapa: true, abertura: 0.01, aberturaBajo: 0.014 }),
+  P('chaleco-largo', 'Chaleco largo bordado', 'sobre', 'chaqueta', { largo: 'muslo-alto', manga: 'sin', botones: 10, cintura: 0.6, abertura: 0.008, aberturaBajo: 0.016, bordadoBorde: true }),
+  P('levita', 'Levita', 'sobre', 'chaqueta', { largo: 'rodilla', manga: 'larga', botones: 6, solapa: true, cintura: 0.3, vuelo: 0.05, abertura: 0.012, aberturaBajo: 0.04, puños: true, ribete: true }),
+  P('casaca', 'Casaca del siglo XVIII', 'sobre', 'chaqueta', { largo: 'muslo', manga: 'codo', botones: 10, solapa: false, cintura: 0.5, vuelo: 0.07, abertura: 0.012, aberturaBajo: 0.05, puños: true, bordadoBorde: true }),
+  P('frac', 'Frac', 'sobre', 'chaqueta', { largo: 'muslo-alto', manga: 'larga', botones: 4, solapa: true, solapaColor: 'ribete', cintura: 0.2, abertura: 0.02, aberturaBajo: 0.06, vuelo: 0.03, puños: true }),
+  P('abrigo-largo', 'Abrigo largo', 'sobre', 'chaqueta', { largo: 'pantorrilla', manga: 'larga', botones: 6, solapa: true, cintura: 0.7, vuelo: 0.07, abertura: 0.012, aberturaBajo: 0.02, holgura: 0.02 }),
+  P('chaqueta-corta', 'Chaqueta corta', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'larga', botones: 5, solapa: true, cintura: 0.6, abertura: 0.01, aberturaBajo: 0.014, puños: false }),
+  P('camisa-blanca', 'Camisa blanca de cuello', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'alto', botones: 6, cintura: 0.9, holgura: 0.012, puños: true, ribete: false }),
+  P('pantalon-recto', 'Pantalón recto', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'recto', cintura: 'natural' }),
+  P('pantalon-ajustado', 'Pantalón ajustado', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado' }),
+  P('pantalon-corte-alto', 'Pantalón de cintura alta', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'recto', puños: true }),
+  P('calzones-rodilla', 'Calzones a la rodilla', 'inferior', 'pantalon', { largo: 'bajo-rodilla', ancho: 'ajustado' }),
+  P('falda-larga', 'Falda larga', 'inferior', 'falda', { largo: 'suelo', vuelo: 0.12, pliegues: 6, ribeteBajo: 0.015 }),
+  P('falda-volantes', 'Falda de volantes', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.14, pliegues: 4, volantes: 3 }),
+  P('enaguas', 'Enaguas', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.16, pliegues: 3, volantes: 1 }),
+  P('delantal-blanco', 'Delantal blanco', 'sobre', 'delantal', { largo: 'tobillo', peto: false, vuelo: 0.03 }),
+  P('chal-lana', 'Chal de lana', 'capa', 'chal', { largo: 'cadera', flecos: true }),
+  P('chal-corto', 'Chal corto sobre los hombros', 'capa', 'chal', { largo: 'pecho', flecos: false }),
+  P('capa-viaje', 'Capa de viaje', 'capa', 'capa', { largo: 'pantorrilla', ancho: 0.9, cierre: 'broche', ribete: false }),
+  P('capa-ceremonial', 'Capa ceremonial', 'capa', 'capa', { largo: 'suelo', ancho: 1.3, cierre: 'broche', ribete: true, ribeteBajo: true }),
+  P('zapatillas', 'Zapatillas de tela', 'calzado', 'calzado', { tipo: 'zapatillas' }),
+  // ===== Eslavo, celta, vikingo =====
+  P('rubakha', 'Rubajá bordada', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.016, puños: true, bordadoPecho: 'cruces', ribete: true, bajo: 'recto' }),
+  P('sarafan', 'Sarafán', 'sobre', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'cuadrado', cintura: 0.7, vuelo: 0.1, holgura: 0.012, ribeteBajo: 0.02, botones: 7 }),
+  P('rubakha-larga', 'Camisa larga de mujer eslava', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.014, puños: true, bordadoPecho: 'cruces', ribete: true }),
+  P('kaftan-eslavo', 'Cafetán', 'sobre', 'chaqueta', { largo: 'pantorrilla', manga: 'larga', botones: 9, cintura: 0.6, abertura: 0.006, aberturaBajo: 0.012, puños: true, ribete: true }),
+  P('tunica-vikinga', 'Túnica vikinga con cenefa', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', cintura: 0.9, holgura: 0.016, ribeteBajo: 0.02, puños: true, bandaPatron: 'grecas' }),
+  P('vestido-delantal-vikingo', 'Vestido con tirantes (hangerok)', 'sobre', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'cuadrado', cintura: 0.8, holgura: 0.012, vuelo: 0.04, ribeteBajo: 0.02 }),
+  P('broche-ovalado', 'Fíbulas ovaladas y cuentas', 'cuello', 'cuello', { tipo: 'cuentas-largas' }),
+  P('kilt-plaid', 'Falda escocesa de tartán', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.045, cintura: 'natural', pliegues: 9, bajo: 'recto', patron: { tipo: 'tartan', escala: 1.1, rol: 'secundario' } }),
+  P('plaid-escoces', 'Plaid sobre el hombro', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'izq', pliegues: 4, orla: false, patron: { tipo: 'tartan', escala: 1.1, rol: 'secundario' } }),
+  P('bratt-celta', 'Manto celta con broche', 'capa', 'capa', { largo: 'pantorrilla', ancho: 0.9, cierre: 'broche', ribete: true, patron: { tipo: 'cuadros', escala: 1.1, rol: 'secundario' } }),
+  P('pantalones-celtas', 'Pantalones de lana a cuadros', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'recto', patron: { tipo: 'cuadros', escala: 0.9, rol: 'secundario' } }),
+  // ===== Judío, mediterráneo =====
+  P('caftan-askenazi', 'Cafetán largo', 'sobre', 'chaqueta', { largo: 'tobillo', manga: 'larga', botones: 9, cintura: 0.7, abertura: 0.006, aberturaBajo: 0.012, puños: false, holgura: 0.02, solapa: false }),
+  P('tallit', 'Manto de oración (talit)', 'capa', 'drapeado', { largo: 'rodilla', lado: 'izq', pliegues: 3, orla: true }),
+  P('tunica-hebrea', 'Túnica larga con bandas', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'redondo', cintura: 0.8, holgura: 0.02, bandas: 'lateral', ribeteBajo: 0.02, puños: true }),
+  P('manto-hebreo', 'Manto de lana a rayas', 'capa', 'drapeado', { largo: 'tobillo', lado: 'der', pliegues: 5, orla: false, patron: { tipo: 'rayas', escala: 1.2, rol: 'secundario' } }),
+  // ===== Medio Oriente =====
+  P('thobe', 'Zobe: túnica larga', 'torso', 'tunica', { largo: 'suelo', manga: 'larga', escote: 'alto', botones: 4, cintura: 1, holgura: 0.02, puños: false, ribete: false }),
+  P('dishdasha', 'Dishdasha', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.018, botones: 3, puños: true, ribete: false }),
+  P('abaya', 'Abaya', 'torso', 'tunica', { largo: 'suelo', manga: 'ancha', escote: 'redondo', prof: 0.5, cintura: 1, holgura: 0.03, pliegues: 4, ribete: false }),
+  P('bisht', 'Bisht (manto con orla)', 'capa', 'capa', { largo: 'tobillo', ancho: 0.9, cierre: 'broche', ribete: true, ribeteBajo: true }),
+  P('chaleco-beduino', 'Chaleco bordado', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'sin', botones: 5, cintura: 0.5, bordadoBorde: true, abertura: 0.01, aberturaBajo: 0.012 }),
+  P('sirwal', 'Sirwal (pantalón bombacho)', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'bombacho' }),
+  P('caftan-otomano', 'Caftán otomano', 'sobre', 'chaqueta', { largo: 'tobillo', manga: 'codo', botones: 0, cintura: 0.8, abertura: 0.01, aberturaBajo: 0.05, holgura: 0.025, ribete: true, bordadoBorde: true }),
+  P('faja-turbante', 'Faja ancha', 'faja', 'faja', { y: 'cintura', ancho: 0.04, doble: true }),
+  P('chilaba', 'Chilaba con capucha', 'torso', 'tunica', { largo: 'tobillo', manga: 'ancha', escote: 'v', prof: 0.7, cintura: 1, holgura: 0.035, bordadoPecho: 'rombos', ribete: true, puños: false, pliegues: 4 }),
+  // ===== Asia =====
+  P('kurta', 'Kurta', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', botones: 4, cintura: 1, holgura: 0.016, puños: false, ribete: true }),
+  P('sherwani', 'Sherwani', 'sobre', 'chaqueta', { largo: 'rodilla', manga: 'larga', botones: 8, cintura: 0.4, abertura: 0.006, aberturaBajo: 0.01, puños: true, bordadoBorde: true }),
+  P('pyjama-indio', 'Pantalón ajustado a la pantorrilla (churidar)', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado', cordon: true }),
+  P('dhoti', 'Dhoti', 'inferior', 'pantalon', { largo: 'pantorrilla', ancho: 'bombacho', puños: true }),
+  P('lungi', 'Lungi', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.01, cintura: 'natural', pliegues: 2, patron: { tipo: 'cuadros', escala: 0.9, rol: 'secundario' } }),
+  P('sari-falda', 'Falda plisada del sari', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.05, pliegues: 9, ribeteBajo: 0.03, bandaPatron: 'rombos' }),
+  P('sari-pallu', 'Pallu del sari', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'izq', pliegues: 4, orla: true }),
+  P('choli', 'Choli (blusa corta)', 'torso', 'tunica', { largo: 'pecho', manga: 'corta', escote: 'v', prof: 1.2, cintura: 0, holgura: 0.002, ribete: true }),
+  P('dupatta', 'Dupatta', 'capa', 'chal', { largo: 'cintura', flecos: false }),
+  P('kimono', 'Kimono', 'torso', 'tunica', { largo: 'tobillo', manga: 'kimono', escote: 'v', prof: 0.9, cruzada: 'izq', cintura: 0.6, holgura: 0.02, ribete: true, vuelo: 0.01 }),
+  P('hakama', 'Hakama', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'amplio', cintura: 'baja', puños: false }),
+  P('haori', 'Haori', 'sobre', 'chaqueta', { largo: 'muslo', manga: 'ancha', botones: 0, cintura: 0.9, abertura: 0.01, aberturaBajo: 0.012, ribete: true, holgura: 0.025 }),
+  P('obi', 'Obi', 'faja', 'faja', { y: 'cintura', ancho: 0.07, doble: true }),
+  P('obijime', 'Cordón obijime', 'faja', 'faja', { y: 'cintura', ancho: 0.008, cuelga: 'izq' }),
+  P('geta', 'Geta de madera', 'calzado', 'calzado', { tipo: 'zuecos' }),
+  P('hanbok-jeogori', 'Jeogori (chaqueta corta)', 'torso', 'tunica', { largo: 'pecho', manga: 'ancha', escote: 'v', prof: 0.8, cruzada: 'izq', cintura: 0.5, holgura: 0.012, puños: true, ribete: true }),
+  P('hanbok-chima', 'Chima (falda de talle alto)', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.13, cintura: 'alta', pliegues: 6 }),
+  P('hanbok-baji', 'Baji (pantalón holgado)', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'amplio', puños: true }),
+  P('hanfu-ruqun', 'Hanfu con falda (ruqun)', 'torso', 'tunica', { largo: 'tobillo', manga: 'campana', escote: 'v', prof: 0.8, cruzada: 'der', cintura: 0.5, holgura: 0.012, vuelo: 0.08, ribeteBajo: 0.03, bandaPatron: 'ondas', ribete: true }),
+  P('hanfu-pao', 'Túnica larga (pao) de hombre', 'torso', 'tunica', { largo: 'tobillo', manga: 'ancha', escote: 'v', prof: 0.9, cruzada: 'der', cintura: 0.8, holgura: 0.02, ribete: true, ribeteBajo: 0.02 }),
+  P('cheongsam', 'Qipao', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'corta', escote: 'alto', cintura: 0, holgura: 0.002, vuelo: 0.01, cruzada: 'der', ribete: true, patron: { tipo: 'flores', escala: 0.8, rol: 'secundario' } }),
+  P('pantalon-chino', 'Pantalón chino de algodón', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'amplio', cintura: 'natural' }),
+  P('chaqueta-mao', 'Chaqueta de cuello mao', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'alto', botones: 5, cintura: 0.9, holgura: 0.014, puños: false, ribete: false }),
+  P('zapatos-tela', 'Zapatos de tela', 'calzado', 'calzado', { tipo: 'zapatillas' }),
+  P('sarong', 'Sarong', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.0, cintura: 'natural', pliegues: 2, patron: { tipo: 'ondas', escala: 0.9, rol: 'secundario' } }),
+  P('baju-kurung', 'Baju kurung', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.02, puños: true, ribete: true }),
+  P('kebaya', 'Kebaya', 'torso', 'tunica', { largo: 'cadera', manga: 'larga', escote: 'v', prof: 1.1, cintura: 0.2, holgura: 0.004, puños: true, ribete: true, bandaPatron: 'flores' }),
+  // ===== África =====
+  P('boubou', 'Boubou', 'torso', 'tunica', { largo: 'tobillo', manga: 'kimono', escote: 'ojal', cintura: 1, holgura: 0.05, bordadoPecho: 'rombos', pliegues: 4, ribete: true }),
+  P('agbada', 'Agbada', 'sobre', 'tunica', { largo: 'pantorrilla', manga: 'kimono', escote: 'redondo', prof: 0.8, cintura: 1, holgura: 0.045, bordadoPecho: 'zigzag', ribete: true }),
+  P('dashiki', 'Dashiki', 'torso', 'tunica', { largo: 'cadera', manga: 'corta', escote: 'v', prof: 0.9, cintura: 1, holgura: 0.02, bordadoPecho: 'rombos', ribete: true, patron: { tipo: 'rombos', escala: 1.2, rol: 'secundario' } }),
+  P('kente', 'Kente', 'capa', 'drapeado', { largo: 'tobillo', lado: 'izq', pliegues: 4, orla: false, patron: { tipo: 'bandas', escala: 0.9, rol: 'secundario' } }),
+  P('kente-falda', 'Falda de kente', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.03, pliegues: 3, patron: { tipo: 'bandas', escala: 0.8, rol: 'secundario' } }),
+  P('shuka', 'Shuka maasái', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'der', pliegues: 3, orla: false, patron: { tipo: 'tartan', escala: 1.2, rol: 'secundario' } }),
+  P('kanga', 'Kanga estampada', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.01, pliegues: 2, patron: { tipo: 'flores', escala: 1.2, rol: 'secundario' } }),
+  P('wrap-top', 'Blusa amarrada', 'torso', 'tunica', { largo: 'pecho', manga: 'corta', escote: 'barco', cintura: 0, holgura: 0.002, ribete: false }),
+  P('taparrabo-zulu', 'Faldellín de pieles (umutsha)', 'inferior', 'taparrabo', { largo: 'muslo', ancho: 0.05, punta: 0.02, ribeteBajo: true, patron: { tipo: 'piel', escala: 1, rol: 'secundario' } }),
+  P('collares-zulu', 'Collares de cuentas anchos', 'cuello', 'cuello', { tipo: 'pectoral' }),
+  P('falda-rafia', 'Falda de rafia', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.05, flecos: true, bajo: 'dentado', pliegues: 8 }),
+  P('djellaba', 'Chilaba larga', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'v', prof: 0.9, cintura: 1, holgura: 0.03, ribete: true, pliegues: 4 }),
+  // ===== Américas =====
+  P('unku', 'Unku inca', 'torso', 'tunica', { largo: 'rodilla', manga: 'sin', escote: 'ojal', cintura: 1, holgura: 0.01, ribeteBajo: 0.02, bandaPatron: 'escalonado', bordadoPecho: 'escalonado', bajo: 'recto', patron: { tipo: 'escalonado', escala: 1.3, rol: 'secundario' } }),
+  P('unku-liso', 'Unku de lana lisa', 'torso', 'tunica', { largo: 'rodilla', manga: 'sin', escote: 'ojal', cintura: 1, holgura: 0.012, ribeteBajo: 0.015 }),
+  P('aqsu', 'Aqsu (vestido de lana andino)', 'torso', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'cuadrado', cintura: 0.4, holgura: 0.01, vuelo: 0.03, ribeteBajo: 0.03, bandaPatron: 'grecas' }),
+  P('lliclla', 'Lliclla (manto de hombros)', 'capa', 'chal', { largo: 'cadera', flecos: false, patron: { tipo: 'rayas', escala: 1.1, rol: 'secundario' } }),
+  P('chumpi', 'Chumpi (faja tejida)', 'faja', 'faja', { y: 'cintura', ancho: 0.028, patron: { tipo: 'grecas', escala: 0.8, rol: 'secundario' } }),
+  P('pollera', 'Pollera de volantes', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.14, pliegues: 4, volantes: 3, cintura: 'natural' }),
+  P('poncho-andino', 'Poncho andino a listas', 'capa', 'poncho', { largo: 'cadera', ancho: 1, listas: 4, punta: 0.04, patron: { tipo: 'rayas', escala: 1.2, rol: 'secundario' } }),
+  P('poncho-liso', 'Poncho de lana lisa', 'capa', 'poncho', { largo: 'muslo-alto', ancho: 1.05, listas: 2, punta: 0.07 }),
+  P('manta-huasa', 'Manta de Castilla (poncho huaso)', 'capa', 'poncho', { largo: 'muslo', ancho: 1.1, listas: 3, punta: 0.08 }),
+  P('chaqueta-huasa', 'Chaqueta corta huasa', 'sobre', 'chaqueta', { largo: 'cintura', manga: 'larga', botones: 5, cintura: 0.5, abertura: 0.008, aberturaBajo: 0.01, solapa: false, puños: true }),
+  P('faja-huasa', 'Faja de lana', 'faja', 'faja', { y: 'cintura', ancho: 0.034, cuelga: 'der', doble: true }),
+  P('bombachas', 'Bombachas de campo', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'bombacho', puños: true }),
+  P('chiripa', 'Chiripá', 'inferior', 'pantalon', { largo: 'pantorrilla', ancho: 'bombacho', cintura: 'baja' }),
+  P('chamal', 'Chamal mapuche', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'sin', escote: 'cuadrado', prof: 0.9, cintura: 0.7, holgura: 0.012, vuelo: 0.03, ribeteBajo: 0.02, bajo: 'recto' }),
+  P('ukulla', 'Ükülla (manto)', 'capa', 'chal', { largo: 'muslo', flecos: true }),
+  P('trariwe', 'Trarüwe (faja mapuche)', 'faja', 'faja', { y: 'cintura', ancho: 0.03, patron: { tipo: 'grecas', escala: 0.8, rol: 'secundario' } }),
+  P('trapelacucha', 'Trapelacucha (pectoral de plata)', 'cuello', 'cuello', { tipo: 'trapelacucha' }),
+  P('kepam', 'Küpam (vestido de una pieza)', 'torso', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'cuadrado', cintura: 0.6, holgura: 0.01, vuelo: 0.02, ribeteBajo: 0.03, bandaPatron: 'escalonado' }),
+  P('makun', 'Makuñ (poncho mapuche)', 'capa', 'poncho', { largo: 'cadera', ancho: 0.9, listas: 3, punta: 0.03, patron: { tipo: 'grecas', escala: 1, rol: 'secundario' } }),
+  P('huipil', 'Huipil bordado', 'torso', 'tunica', { largo: 'muslo', manga: 'corta', escote: 'ojal', cintura: 1, holgura: 0.02, bordadoPecho: 'flores', bandaPatron: 'flores', ribeteBajo: 0.03, ribete: true }),
+  P('huipil-largo', 'Huipil largo', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'corta', escote: 'ojal', cintura: 1, holgura: 0.02, bordadoPecho: 'rombos', ribeteBajo: 0.03, bandaPatron: 'rombos', ribete: true }),
+  P('enagua-maya', 'Enagua de tela envuelta', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.02, pliegues: 3, ribeteBajo: 0.02, patron: { tipo: 'rayas', escala: 1, rol: 'secundario' } }),
+  P('maxtlatl', 'Maxtlatl (braguero)', 'inferior', 'taparrabo', { largo: 'muslo', ancho: 0.04, punta: 0.04, ribeteBajo: true }),
+  P('tilmatli', 'Tilmatli (manto anudado)', 'capa', 'capa', { largo: 'pantorrilla', ancho: 0.8, cierre: 'broche', ribete: true, patron: { tipo: 'rombos', escala: 1, rol: 'secundario' } }),
+  P('cueitl', 'Cueitl (falda envuelta)', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.02, pliegues: 4, ribeteBajo: 0.025, bandaPatron: 'escalonado' }),
+  P('quillango', 'Quillango de piel de guanaco', 'capa', 'capa', { largo: 'pantorrilla', ancho: 0.8, cierre: 'abierta', ribete: false, patron: { tipo: 'piel', escala: 1.1, rol: 'secundario' } }),
+  P('taparrabo-cuero', 'Taparrabo de cuero', 'inferior', 'taparrabo', { largo: 'muslo-alto', ancho: 0.04, punta: 0.01 }),
+  P('vestido-cuero-flecos', 'Vestido de gamuza con flecos', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'ancha', escote: 'v', prof: 0.5, cintura: 0.7, holgura: 0.02, flecos: true, ribeteBajo: 0.02, bordadoPecho: 'rombos', bandaPatron: 'rombos', bajo: 'dentado' }),
+  P('camisa-gamuza', 'Camisa de gamuza con flecos', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'v', prof: 0.5, cintura: 0.9, holgura: 0.02, flecos: true, bajo: 'dentado', puños: true }),
+  P('leggings-gamuza', 'Mitasas de gamuza', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado', puños: true }),
+  P('manta-pueblo', 'Manta tejida', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'izq', pliegues: 4, orla: true, patron: { tipo: 'bandas', escala: 0.9, rol: 'secundario' } }),
+  P('parka', 'Parka de piel con ribete', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'redondo', cintura: 1, holgura: 0.04, patron: { tipo: 'piel', escala: 1.2, rol: 'secundario' }, puños: true, ribeteBajo: 0.03, bajo: 'curvo' }),
+  P('pantalon-piel', 'Pantalón de piel', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'amplio', puños: true }),
+  P('botas-piel', 'Botas de piel', 'calzado', 'calzado', { tipo: 'botas' }),
+  P('pollera-huacha', 'Pollera de baile', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.17, pliegues: 7, volantes: 2, ribeteBajo: 0.03 }),
+  P('rebozo', 'Rebozo', 'capa', 'chal', { largo: 'cadera', flecos: true, patron: { tipo: 'rayas-finas', escala: 1.2, rol: 'secundario' } }),
+  P('camisa-rotos', 'Camisa de algodón del siglo XIX', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'ojal', botones: 3, cintura: 0.9, holgura: 0.016, puños: false, ribete: false }),
+  P('mantilla', 'Mantilla de encaje', 'capa', 'chal', { largo: 'pecho', flecos: false }),
+  // ===== Oceanía =====
+  P('lava-lava', 'Lava-lava', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.01, pliegues: 2, cintura: 'baja', patron: { tipo: 'ondas', escala: 0.9, rol: 'secundario' } }),
+  P('tapa-pareo', 'Pareo de tapa', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.01, pliegues: 2, patron: { tipo: 'rombos', escala: 1.1, rol: 'secundario' } }),
+  P('tapa-manto', 'Manto de tapa', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'izq', pliegues: 3, orla: false, patron: { tipo: 'zigzag', escala: 1, rol: 'secundario' } }),
+  P('top-fibra', 'Corpiño de fibra', 'torso', 'tunica', { largo: 'pecho', manga: 'sin', escote: 'barco', cintura: 0, holgura: 0.002, ribete: false }),
+  P('guirnalda', 'Collar de flores (lei)', 'cuello', 'cuello', { tipo: 'cuentas-largas' }),
+  P('maro', 'Maro (taparrabo de tapa)', 'inferior', 'taparrabo', { largo: 'muslo', ancho: 0.035, punta: 0.01 }),
+];
+
+Object.assign(__e, { PRENDAS_BASE });
 return __e;
 })();
 
@@ -668,11 +915,11 @@ return __e;
 
 __m['datos/catalogo/prendas/index'] = (() => {
 const __e = {};
-// Catálogo de prendas. Cada una es una plantilla (src/prendas.js) con sus parámetros, la ranura donde se
+// Catálogo de prendas. Cada una es una plantilla (src/ropa/plantillas/) con sus parámetros, la ranura donde se
 // pone y qué color de la paleta del atuendo usa en cada papel: A = principal, B = secundario, C = ribete,
-// D = detalle. Las fechas y regiones viven en los atuendos (atuendos.js), no aquí.
+// D = detalle. Las fechas y regiones viven en los atuendos (atuendos/), no aquí.
 
-const { P } = __m['datos/catalogo/constructores'];
+const { PRENDAS_BASE } = __m['datos/catalogo/prendas/base'];
 const { PRENDAS_AMPLIADAS } = __m['datos/catalogo/prendas/ampliacion'];
 const { PRENDAS_SIGLO20 } = __m['datos/catalogo/prendas/siglo20'];
 const { PRENDAS_REGIONALES_2 } = __m['datos/catalogo/prendas/asia-africa-oceania'];
@@ -680,231 +927,7 @@ const { PRENDAS_MODA } = __m['datos/catalogo/prendas/moda'];
 const { PRENDAS_PUEBLOS } = __m['datos/catalogo/prendas/pueblos'];
 
 const PRENDAS = [
-  // ===== Egipto y Mesopotamia =====
-  P('kalasiris', 'Kalasiris: vestido de lino ceñido con tirantes', 'torso', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'v', prof: 1.4, cintura: 0, holgura: 0.002, vuelo: 0, ribete: false }),
-  P('kalasiris-plisada', 'Túnica de lino plisado de mangas amplias', 'torso', 'tunica', { largo: 'tobillo', manga: 'campana', escote: 'v', prof: 1.0, cintura: 0.4, holgura: 0.012, pliegues: 7, vuelo: 0.05 }),
-  P('shenti', 'Shenti: falda corta de lino', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.025, cintura: 'baja', pliegues: 4, bajo: 'curvo' }),
-  P('shenti-plisado', 'Shenti plisado de gala', 'inferior', 'falda', { largo: 'bajo-rodilla', vuelo: 0.07, cintura: 'baja', pliegues: 8, bajo: 'curvo', ribeteBajo: 0.02 }),
-  P('collar-usej', 'Collar ancho usej', 'cuello', 'cuello', { tipo: 'pectoral' }),
-  P('kaunakes', 'Falda de lana con flecos (kaunakes)', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.06, cintura: 'baja', pliegues: 3, flecos: true, bajo: 'ondulado', patron: { tipo: 'piel', escala: 0.9, rol: 'secundario' } }),
-  P('manto-asirio', 'Manto de borlas asirio', 'capa', 'drapeado', { largo: 'tobillo', lado: 'izq', pliegues: 4 }),
-  P('tunica-sumeria', 'Túnica de lana de un hombro', 'torso', 'tunica', { largo: 'rodilla', manga: 'corta', escote: 'barco', holgura: 0.014, ribeteBajo: 0.025, bajo: 'ondulado' }),
-  // ===== Grecia, Roma, Bizancio =====
-  P('peplos', 'Peplo dórico', 'torso', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'ojal', cintura: 0.7, holgura: 0.018, vuelo: 0.05, pliegues: 6, ribeteBajo: 0.02, ribete: true }),
-  P('quiton-jonico', 'Quitón jónico plisado', 'torso', 'tunica', { largo: 'tobillo', manga: 'ancha', escote: 'barco', cintura: 0.4, holgura: 0.012, pliegues: 8, vuelo: 0.05, ribete: false }),
-  P('quiton-corto', 'Quitón corto de hombre', 'torso', 'tunica', { largo: 'muslo-alto', manga: 'sin', escote: 'redondo', holgura: 0.014, cintura: 0.8, pliegues: 3, ribeteBajo: 0.015 }),
-  P('himation', 'Himatión', 'capa', 'drapeado', { largo: 'tobillo', lado: 'izq', pliegues: 6, orla: true }),
-  P('himation-corto', 'Himatión corto', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'der', pliegues: 4, orla: false }),
-  P('clamide', 'Clámide: capa corta de jinete', 'capa', 'capa', { largo: 'muslo', ancho: 0.8, cierre: 'broche', ribete: false }),
-  P('tunica-romana', 'Túnica romana con clavus', 'torso', 'tunica', { largo: 'rodilla', manga: 'corta', escote: 'redondo', cintura: 0.9, holgura: 0.015, bandas: 'lateral', bandasAncho: 0.012, ribete: false }),
-  P('tunica-plebeya', 'Túnica corta de trabajo', 'torso', 'tunica', { largo: 'muslo-alto', manga: 'corta', escote: 'ojal', cintura: 1, holgura: 0.02, ribete: false, bajo: 'dentado' }),
-  P('toga', 'Toga', 'capa', 'drapeado', { largo: 'suelo', lado: 'izq', pliegues: 7, orla: false }),
-  P('toga-praetexta', 'Toga con orla púrpura', 'capa', 'drapeado', { largo: 'suelo', lado: 'izq', pliegues: 7, orla: true }),
-  P('stola', 'Estola matronal', 'torso', 'tunica', { largo: 'suelo', manga: 'corta', escote: 'redondo', cintura: 0.5, vuelo: 0.06, holgura: 0.014, pliegues: 5, ribeteBajo: 0.025 }),
-  P('palla', 'Palla: manto de mujer', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'der', pliegues: 5, orla: true }),
-  P('cinturon-cuerda', 'Cuerda al talle', 'faja', 'faja', { y: 'cintura', ancho: 0.008 }),
-  P('cinta-pecho', 'Cinta bajo el pecho', 'faja', 'faja', { y: 'pecho', ancho: 0.012 }),
-  P('bragae', 'Bragas (pantalón de lana)', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'recto', cordon: true }),
-  P('sandalia-romana', 'Sandalia romana atada', 'calzado', 'calzado', { tipo: 'sandalia-romana' }),
-  P('caliga', 'Caliga militar', 'calzado', 'calzado', { tipo: 'sandalia-romana' }),
-  P('lorica-segmentata', 'Coraza segmentada', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'corta', botones: 0, cintura: 0.6, abertura: 0.008, aberturaBajo: 0.012, ribete: true, patron: { tipo: 'bandas', escala: 0.45, rol: 'secundario' } }),
-  P('lorica-escamas', 'Coraza de escamas', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'corta', cintura: 0.6, abertura: 0.006, aberturaBajo: 0.01, patron: { tipo: 'escamas', escala: 0.6, rol: 'secundario' } }),
-  P('pteruges', 'Faldellín de tiras de cuero', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.03, cintura: 'baja', bajo: 'dentado', pliegues: 9 }),
-  P('tunica-bizantina', 'Túnica bizantina con tablion', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'redondo', prof: 0.5, cintura: 0.7, holgura: 0.016, bandas: 'lateral', ribeteBajo: 0.03, bandaPatron: 'rombos', puños: true, ribete: true }),
-  P('dalmatica', 'Dalmática', 'sobre', 'tunica', { largo: 'pantorrilla', manga: 'ancha', escote: 'redondo', holgura: 0.03, bandas: 'lateral', bandasAncho: 0.016, ribeteBajo: 0.02, puños: true }),
-  P('clamide-bizantina', 'Clámide imperial con tablion', 'capa', 'capa', { largo: 'pantorrilla', ancho: 1, cierre: 'broche', ribete: true, ribeteBajo: true }),
-  P('collar-imperial', 'Collar de gemas', 'cuello', 'cuello', { tipo: 'pectoral' }),
-  // ===== Europa medieval =====
-  P('camisa-medieval', 'Camisa de lino con escote atado', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.016, puños: false, ribete: false }),
-  P('cota-campesina', 'Cota de lana de campesino', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'redondo', cintura: 1, holgura: 0.02, ribete: false, bajo: 'curvo' }),
-  P('bliaut', 'Bliaut de manga de campana', 'torso', 'tunica', { largo: 'suelo', manga: 'campana', escote: 'redondo', prof: 1.2, cintura: 0.1, holgura: 0.004, vuelo: 0.09, pliegues: 4, ribeteBajo: 0.03 }),
-  P('sobreveste', 'Sobrevesta sin mangas', 'sobre', 'tunica', { largo: 'pantorrilla', manga: 'sin', escote: 'redondo', cintura: 0.8, holgura: 0.03, vuelo: 0.05, ribeteBajo: 0.015 }),
-  P('surcote', 'Sobrecota de damas con aberturas', 'sobre', 'tunica', { largo: 'suelo', manga: 'sin', escote: 'redondo', prof: 1.4, cintura: 0.2, holgura: 0.03, vuelo: 0.08, ribete: true }),
-  P('jubon-medieval', 'Jubón acolchado', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'larga', botones: 6, cintura: 0.5, solapa: false, abertura: 0.004, aberturaBajo: 0.006 }),
-  P('calzas', 'Calzas ajustadas', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado', holgura: 0.001 }),
-  P('calzones-medievales', 'Calzones de lino hasta la rodilla', 'inferior', 'pantalon', { largo: 'rodilla', ancho: 'recto' }),
-  P('bragas-holgadas', 'Pantalón holgado de campesino', 'inferior', 'pantalon', { largo: 'pantorrilla', ancho: 'amplio', cordon: true }),
-  P('capa-medieval', 'Capa con broche', 'capa', 'capa', { largo: 'pantorrilla', ancho: 1, cierre: 'broche', ribete: true }),
-  P('capa-corta-ribete', 'Capa corta con ribete', 'capa', 'capa', { largo: 'cadera', ancho: 0.7, cierre: 'broche', ribete: true }),
-  P('manto-largo', 'Manto largo de nobles', 'capa', 'capa', { largo: 'suelo', ancho: 1.2, cierre: 'broche', ribete: true, ribeteBajo: true }),
-  P('habito-monje', 'Hábito de monje', 'torso', 'tunica', { largo: 'suelo', manga: 'ancha', escote: 'redondo', prof: 0.5, cintura: 1, holgura: 0.03, ribete: false, pliegues: 4 }),
-  P('escapulario', 'Escapulario', 'sobre', 'delantal', { largo: 'tobillo', peto: true, vuelo: 0.01 }),
-  P('cuerda-franciscana', 'Cordón franciscano', 'faja', 'faja', { y: 'cintura', ancho: 0.01, cuelga: 'der' }),
-  P('sotana', 'Sotana', 'torso', 'tunica', { largo: 'suelo', manga: 'larga', escote: 'alto', cintura: 1, holgura: 0.014, botones: 12, puños: false, ribete: false }),
-  P('sobrepelliz', 'Sobrepelliz', 'sobre', 'tunica', { largo: 'pantorrilla', manga: 'ancha', escote: 'redondo', holgura: 0.03, bajo: 'curvo', ribete: false }),
-  P('delantal-campesino', 'Delantal de trabajo', 'sobre', 'delantal', { largo: 'pantorrilla', peto: false, vuelo: 0.02 }),
-  P('delantal-peto', 'Delantal con peto', 'sobre', 'delantal', { largo: 'rodilla', peto: true }),
-  P('faldon-campesina', 'Falda de lana con orla', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.08, pliegues: 6, ribeteBajo: 0.02 }),
-  P('cinturon-cuero', 'Cinturón de cuero con hebilla', 'faja', 'faja', { y: 'cintura', ancho: 0.016, hebilla: true }),
-  P('cinturon-bolsa', 'Cinturón con bolsa', 'faja', 'faja', { y: 'cadera', ancho: 0.014, hebilla: true, cuelga: 'izq' }),
-  P('bolso-cuero', 'Bolsa de cuero cruzada', 'accesorio', 'accesorio', { tipo: 'bolso', lado: 'izq' }),
-  P('botas-cuero', 'Botas de cuero', 'calzado', 'calzado', { tipo: 'botas' }),
-  P('botas-altas', 'Botas altas', 'calzado', 'calzado', { tipo: 'botas-altas' }),
-  P('zapatos-cuero', 'Zapatos de cuero', 'calzado', 'calzado', { tipo: 'zapatos' }),
-  P('zapatos-hebilla', 'Zapatos de hebilla', 'calzado', 'calzado', { tipo: 'zapatos', hebilla: true }),
-  P('zuecos', 'Zuecos de madera', 'calzado', 'calzado', { tipo: 'zuecos' }),
-  P('polainas-lana', 'Polainas de lana', 'calzado', 'calzado', { tipo: 'polainas' }),
-  P('sandalias-cuero', 'Sandalias de cuero', 'calzado', 'calzado', { tipo: 'sandalias' }),
-  P('descalzo', 'Descalzo', 'calzado', 'calzado', { tipo: 'descalzo' }),
-  P('mocasines', 'Mocasines', 'calzado', 'calzado', { tipo: 'mocasines' }),
-  P('gorguera', 'Gorguera de lino', 'cuello', 'cuello', { tipo: 'gorguera' }),
-  P('cuello-alto', 'Cuello alto', 'cuello', 'cuello', { tipo: 'alto' }),
-  P('bufanda-lana', 'Bufanda de lana', 'cuello', 'cuello', { tipo: 'bufanda' }),
-  P('collar-cuentas', 'Collar de cuentas', 'cuello', 'cuello', { tipo: 'collar' }),
-  P('collar-colgante', 'Collar con colgante', 'cuello', 'cuello', { tipo: 'collar', colgante: true }),
-  P('cuentas-largas', 'Cuentas largas', 'cuello', 'cuello', { tipo: 'cuentas-largas' }),
-  P('gargantilla', 'Gargantilla', 'cuello', 'cuello', { tipo: 'gargantilla' }),
-  P('lazo-cuello', 'Lazo al cuello', 'cuello', 'cuello', { tipo: 'lazo' }),
-  P('brazaletes', 'Brazaletes', 'accesorio', 'accesorio', { tipo: 'brazaletes' }),
-  P('brazaletes-altos', 'Brazaletes sobre el codo', 'accesorio', 'accesorio', { tipo: 'brazaletes', alto: true }),
-  // ===== Europa: Renacimiento a siglo XIX =====
-  P('camisa-globo', 'Camisa de mangas abullonadas', 'torso', 'tunica', { largo: 'muslo', manga: 'globo', escote: 'cuadrado', cintura: 0.8, holgura: 0.014, puños: true, ribete: true }),
-  P('jubon-renacentista', 'Jubón con botonadura', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'larga', botones: 8, cintura: 0.3, solapa: false, abertura: 0.004, aberturaBajo: 0.006, puños: true, bajo: 'dentado' }),
-  P('gregueescos', 'Gregüescos abullonados', 'inferior', 'pantalon', { largo: 'muslo', ancho: 'bombacho' }),
-  P('calzas-largas', 'Medias largas', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado' }),
-  P('vestido-renacentista', 'Vestido de corpiño y falda amplia', 'torso', 'tunica', { largo: 'suelo', manga: 'abullonada', escote: 'cuadrado', prof: 1.2, cintura: 0, holgura: 0.002, vuelo: 0.14, pliegues: 5, ribeteBajo: 0.03, puños: true }),
-  P('vestido-barroco', 'Vestido de corte barroco', 'torso', 'tunica', { largo: 'suelo', manga: 'codo', escote: 'barco', cintura: 0, holgura: 0.002, vuelo: 0.17, pliegues: 6, ribeteBajo: 0.025, puños: true, volantes: 1 }),
-  P('vestido-imperio', 'Vestido de talle imperio', 'torso', 'tunica', { largo: 'suelo', manga: 'corta', escote: 'cuadrado', prof: 1.1, cintura: 1, holgura: 0.008, vuelo: 0.05, pliegues: 6, ribeteBajo: 0.02 }),
-  P('vestido-victoriano', 'Vestido victoriano ceñido', 'torso', 'tunica', { largo: 'suelo', manga: 'larga', escote: 'alto', cintura: 0, holgura: 0.002, vuelo: 0.19, pliegues: 7, volantes: 2, puños: true, botones: 9 }),
-  P('vestido-sencillo', 'Vestido sencillo de lana', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'redondo', cintura: 0.5, holgura: 0.012, vuelo: 0.07, ribete: false, pliegues: 3 }),
-  P('vestido-sencillo-corto', 'Vestido sencillo hasta la pantorrilla', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'tres-cuartos', escote: 'v', cintura: 0.5, holgura: 0.012, vuelo: 0.06, ribete: true }),
-  P('blusa-campesina', 'Blusa de campesina', 'torso', 'tunica', { largo: 'cadera', manga: 'tres-cuartos', escote: 'barco', cintura: 0.9, holgura: 0.016, puños: true, ribete: true }),
-  P('corpino', 'Corpiño', 'sobre', 'chaqueta', { largo: 'cintura', manga: 'sin', botones: 6, cintura: 0, abertura: 0.006, aberturaBajo: 0.008, ribete: true }),
-  P('chaleco-corto', 'Chaleco corto', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'sin', botones: 6, cintura: 0.4, solapa: true, abertura: 0.01, aberturaBajo: 0.014 }),
-  P('chaleco-largo', 'Chaleco largo bordado', 'sobre', 'chaqueta', { largo: 'muslo-alto', manga: 'sin', botones: 10, cintura: 0.6, abertura: 0.008, aberturaBajo: 0.016, bordadoBorde: true }),
-  P('levita', 'Levita', 'sobre', 'chaqueta', { largo: 'rodilla', manga: 'larga', botones: 6, solapa: true, cintura: 0.3, vuelo: 0.05, abertura: 0.012, aberturaBajo: 0.04, puños: true, ribete: true }),
-  P('casaca', 'Casaca del siglo XVIII', 'sobre', 'chaqueta', { largo: 'muslo', manga: 'codo', botones: 10, solapa: false, cintura: 0.5, vuelo: 0.07, abertura: 0.012, aberturaBajo: 0.05, puños: true, bordadoBorde: true }),
-  P('frac', 'Frac', 'sobre', 'chaqueta', { largo: 'muslo-alto', manga: 'larga', botones: 4, solapa: true, solapaColor: 'ribete', cintura: 0.2, abertura: 0.02, aberturaBajo: 0.06, vuelo: 0.03, puños: true }),
-  P('abrigo-largo', 'Abrigo largo', 'sobre', 'chaqueta', { largo: 'pantorrilla', manga: 'larga', botones: 6, solapa: true, cintura: 0.7, vuelo: 0.07, abertura: 0.012, aberturaBajo: 0.02, holgura: 0.02 }),
-  P('chaqueta-corta', 'Chaqueta corta', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'larga', botones: 5, solapa: true, cintura: 0.6, abertura: 0.01, aberturaBajo: 0.014, puños: false }),
-  P('camisa-blanca', 'Camisa blanca de cuello', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'alto', botones: 6, cintura: 0.9, holgura: 0.012, puños: true, ribete: false }),
-  P('pantalon-recto', 'Pantalón recto', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'recto', cintura: 'natural' }),
-  P('pantalon-ajustado', 'Pantalón ajustado', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado' }),
-  P('pantalon-corte-alto', 'Pantalón de cintura alta', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'recto', puños: true }),
-  P('calzones-rodilla', 'Calzones a la rodilla', 'inferior', 'pantalon', { largo: 'bajo-rodilla', ancho: 'ajustado' }),
-  P('falda-larga', 'Falda larga', 'inferior', 'falda', { largo: 'suelo', vuelo: 0.12, pliegues: 6, ribeteBajo: 0.015 }),
-  P('falda-volantes', 'Falda de volantes', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.14, pliegues: 4, volantes: 3 }),
-  P('enaguas', 'Enaguas', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.16, pliegues: 3, volantes: 1 }),
-  P('delantal-blanco', 'Delantal blanco', 'sobre', 'delantal', { largo: 'tobillo', peto: false, vuelo: 0.03 }),
-  P('chal-lana', 'Chal de lana', 'capa', 'chal', { largo: 'cadera', flecos: true }),
-  P('chal-corto', 'Chal corto sobre los hombros', 'capa', 'chal', { largo: 'pecho', flecos: false }),
-  P('capa-viaje', 'Capa de viaje', 'capa', 'capa', { largo: 'pantorrilla', ancho: 0.9, cierre: 'broche', ribete: false }),
-  P('capa-ceremonial', 'Capa ceremonial', 'capa', 'capa', { largo: 'suelo', ancho: 1.3, cierre: 'broche', ribete: true, ribeteBajo: true }),
-  P('zapatillas', 'Zapatillas de tela', 'calzado', 'calzado', { tipo: 'zapatillas' }),
-  // ===== Eslavo, celta, vikingo =====
-  P('rubakha', 'Rubajá bordada', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.016, puños: true, bordadoPecho: 'cruces', ribete: true, bajo: 'recto' }),
-  P('sarafan', 'Sarafán', 'sobre', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'cuadrado', cintura: 0.7, vuelo: 0.1, holgura: 0.012, ribeteBajo: 0.02, botones: 7 }),
-  P('rubakha-larga', 'Camisa larga de mujer eslava', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.014, puños: true, bordadoPecho: 'cruces', ribete: true }),
-  P('kaftan-eslavo', 'Cafetán', 'sobre', 'chaqueta', { largo: 'pantorrilla', manga: 'larga', botones: 9, cintura: 0.6, abertura: 0.006, aberturaBajo: 0.012, puños: true, ribete: true }),
-  P('tunica-vikinga', 'Túnica vikinga con cenefa', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', cintura: 0.9, holgura: 0.016, ribeteBajo: 0.02, puños: true, bandaPatron: 'grecas' }),
-  P('vestido-delantal-vikingo', 'Vestido con tirantes (hangerok)', 'sobre', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'cuadrado', cintura: 0.8, holgura: 0.012, vuelo: 0.04, ribeteBajo: 0.02 }),
-  P('broche-ovalado', 'Fíbulas ovaladas y cuentas', 'cuello', 'cuello', { tipo: 'cuentas-largas' }),
-  P('kilt-plaid', 'Falda escocesa de tartán', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.045, cintura: 'natural', pliegues: 9, bajo: 'recto', patron: { tipo: 'tartan', escala: 1.1, rol: 'secundario' } }),
-  P('plaid-escoces', 'Plaid sobre el hombro', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'izq', pliegues: 4, orla: false, patron: { tipo: 'tartan', escala: 1.1, rol: 'secundario' } }),
-  P('bratt-celta', 'Manto celta con broche', 'capa', 'capa', { largo: 'pantorrilla', ancho: 0.9, cierre: 'broche', ribete: true, patron: { tipo: 'cuadros', escala: 1.1, rol: 'secundario' } }),
-  P('pantalones-celtas', 'Pantalones de lana a cuadros', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'recto', patron: { tipo: 'cuadros', escala: 0.9, rol: 'secundario' } }),
-  // ===== Judío, mediterráneo =====
-  P('caftan-askenazi', 'Cafetán largo', 'sobre', 'chaqueta', { largo: 'tobillo', manga: 'larga', botones: 9, cintura: 0.7, abertura: 0.006, aberturaBajo: 0.012, puños: false, holgura: 0.02, solapa: false }),
-  P('tallit', 'Manto de oración (talit)', 'capa', 'drapeado', { largo: 'rodilla', lado: 'izq', pliegues: 3, orla: true }),
-  P('tunica-hebrea', 'Túnica larga con bandas', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'redondo', cintura: 0.8, holgura: 0.02, bandas: 'lateral', ribeteBajo: 0.02, puños: true }),
-  P('manto-hebreo', 'Manto de lana a rayas', 'capa', 'drapeado', { largo: 'tobillo', lado: 'der', pliegues: 5, orla: false, patron: { tipo: 'rayas', escala: 1.2, rol: 'secundario' } }),
-  // ===== Medio Oriente =====
-  P('thobe', 'Zobe: túnica larga', 'torso', 'tunica', { largo: 'suelo', manga: 'larga', escote: 'alto', botones: 4, cintura: 1, holgura: 0.02, puños: false, ribete: false }),
-  P('dishdasha', 'Dishdasha', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.018, botones: 3, puños: true, ribete: false }),
-  P('abaya', 'Abaya', 'torso', 'tunica', { largo: 'suelo', manga: 'ancha', escote: 'redondo', prof: 0.5, cintura: 1, holgura: 0.03, pliegues: 4, ribete: false }),
-  P('bisht', 'Bisht (manto con orla)', 'capa', 'capa', { largo: 'tobillo', ancho: 0.9, cierre: 'broche', ribete: true, ribeteBajo: true }),
-  P('chaleco-beduino', 'Chaleco bordado', 'sobre', 'chaqueta', { largo: 'cadera', manga: 'sin', botones: 5, cintura: 0.5, bordadoBorde: true, abertura: 0.01, aberturaBajo: 0.012 }),
-  P('sirwal', 'Sirwal (pantalón bombacho)', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'bombacho' }),
-  P('caftan-otomano', 'Caftán otomano', 'sobre', 'chaqueta', { largo: 'tobillo', manga: 'codo', botones: 0, cintura: 0.8, abertura: 0.01, aberturaBajo: 0.05, holgura: 0.025, ribete: true, bordadoBorde: true }),
-  P('faja-turbante', 'Faja ancha', 'faja', 'faja', { y: 'cintura', ancho: 0.04, doble: true }),
-  P('chilaba', 'Chilaba con capucha', 'torso', 'tunica', { largo: 'tobillo', manga: 'ancha', escote: 'v', prof: 0.7, cintura: 1, holgura: 0.035, bordadoPecho: 'rombos', ribete: true, puños: false, pliegues: 4 }),
-  // ===== Asia =====
-  P('kurta', 'Kurta', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', botones: 4, cintura: 1, holgura: 0.016, puños: false, ribete: true }),
-  P('sherwani', 'Sherwani', 'sobre', 'chaqueta', { largo: 'rodilla', manga: 'larga', botones: 8, cintura: 0.4, abertura: 0.006, aberturaBajo: 0.01, puños: true, bordadoBorde: true }),
-  P('pyjama-indio', 'Pantalón ajustado a la pantorrilla (churidar)', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado', cordon: true }),
-  P('dhoti', 'Dhoti', 'inferior', 'pantalon', { largo: 'pantorrilla', ancho: 'bombacho', puños: true }),
-  P('lungi', 'Lungi', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.01, cintura: 'natural', pliegues: 2, patron: { tipo: 'cuadros', escala: 0.9, rol: 'secundario' } }),
-  P('sari-falda', 'Falda plisada del sari', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.05, pliegues: 9, ribeteBajo: 0.03, bandaPatron: 'rombos' }),
-  P('sari-pallu', 'Pallu del sari', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'izq', pliegues: 4, orla: true }),
-  P('choli', 'Choli (blusa corta)', 'torso', 'tunica', { largo: 'pecho', manga: 'corta', escote: 'v', prof: 1.2, cintura: 0, holgura: 0.002, ribete: true }),
-  P('dupatta', 'Dupatta', 'capa', 'chal', { largo: 'cintura', flecos: false }),
-  P('kimono', 'Kimono', 'torso', 'tunica', { largo: 'tobillo', manga: 'kimono', escote: 'v', prof: 0.9, cruzada: 'izq', cintura: 0.6, holgura: 0.02, ribete: true, vuelo: 0.01 }),
-  P('hakama', 'Hakama', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'amplio', cintura: 'baja', puños: false }),
-  P('haori', 'Haori', 'sobre', 'chaqueta', { largo: 'muslo', manga: 'ancha', botones: 0, cintura: 0.9, abertura: 0.01, aberturaBajo: 0.012, ribete: true, holgura: 0.025 }),
-  P('obi', 'Obi', 'faja', 'faja', { y: 'cintura', ancho: 0.07, doble: true }),
-  P('obijime', 'Cordón obijime', 'faja', 'faja', { y: 'cintura', ancho: 0.008, cuelga: 'izq' }),
-  P('geta', 'Geta de madera', 'calzado', 'calzado', { tipo: 'zuecos' }),
-  P('hanbok-jeogori', 'Jeogori (chaqueta corta)', 'torso', 'tunica', { largo: 'pecho', manga: 'ancha', escote: 'v', prof: 0.8, cruzada: 'izq', cintura: 0.5, holgura: 0.012, puños: true, ribete: true }),
-  P('hanbok-chima', 'Chima (falda de talle alto)', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.13, cintura: 'alta', pliegues: 6 }),
-  P('hanbok-baji', 'Baji (pantalón holgado)', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'amplio', puños: true }),
-  P('hanfu-ruqun', 'Hanfu con falda (ruqun)', 'torso', 'tunica', { largo: 'tobillo', manga: 'campana', escote: 'v', prof: 0.8, cruzada: 'der', cintura: 0.5, holgura: 0.012, vuelo: 0.08, ribeteBajo: 0.03, bandaPatron: 'ondas', ribete: true }),
-  P('hanfu-pao', 'Túnica larga (pao) de hombre', 'torso', 'tunica', { largo: 'tobillo', manga: 'ancha', escote: 'v', prof: 0.9, cruzada: 'der', cintura: 0.8, holgura: 0.02, ribete: true, ribeteBajo: 0.02 }),
-  P('cheongsam', 'Qipao', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'corta', escote: 'alto', cintura: 0, holgura: 0.002, vuelo: 0.01, cruzada: 'der', ribete: true, patron: { tipo: 'flores', escala: 0.8, rol: 'secundario' } }),
-  P('pantalon-chino', 'Pantalón chino de algodón', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'amplio', cintura: 'natural' }),
-  P('chaqueta-mao', 'Chaqueta de cuello mao', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'alto', botones: 5, cintura: 0.9, holgura: 0.014, puños: false, ribete: false }),
-  P('zapatos-tela', 'Zapatos de tela', 'calzado', 'calzado', { tipo: 'zapatillas' }),
-  P('sarong', 'Sarong', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.0, cintura: 'natural', pliegues: 2, patron: { tipo: 'ondas', escala: 0.9, rol: 'secundario' } }),
-  P('baju-kurung', 'Baju kurung', 'torso', 'tunica', { largo: 'rodilla', manga: 'larga', escote: 'ojal', cintura: 1, holgura: 0.02, puños: true, ribete: true }),
-  P('kebaya', 'Kebaya', 'torso', 'tunica', { largo: 'cadera', manga: 'larga', escote: 'v', prof: 1.1, cintura: 0.2, holgura: 0.004, puños: true, ribete: true, bandaPatron: 'flores' }),
-  // ===== África =====
-  P('boubou', 'Boubou', 'torso', 'tunica', { largo: 'tobillo', manga: 'kimono', escote: 'ojal', cintura: 1, holgura: 0.05, bordadoPecho: 'rombos', pliegues: 4, ribete: true }),
-  P('agbada', 'Agbada', 'sobre', 'tunica', { largo: 'pantorrilla', manga: 'kimono', escote: 'redondo', prof: 0.8, cintura: 1, holgura: 0.045, bordadoPecho: 'zigzag', ribete: true }),
-  P('dashiki', 'Dashiki', 'torso', 'tunica', { largo: 'cadera', manga: 'corta', escote: 'v', prof: 0.9, cintura: 1, holgura: 0.02, bordadoPecho: 'rombos', ribete: true, patron: { tipo: 'rombos', escala: 1.2, rol: 'secundario' } }),
-  P('kente', 'Kente', 'capa', 'drapeado', { largo: 'tobillo', lado: 'izq', pliegues: 4, orla: false, patron: { tipo: 'bandas', escala: 0.9, rol: 'secundario' } }),
-  P('kente-falda', 'Falda de kente', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.03, pliegues: 3, patron: { tipo: 'bandas', escala: 0.8, rol: 'secundario' } }),
-  P('shuka', 'Shuka maasái', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'der', pliegues: 3, orla: false, patron: { tipo: 'tartan', escala: 1.2, rol: 'secundario' } }),
-  P('kanga', 'Kanga estampada', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.01, pliegues: 2, patron: { tipo: 'flores', escala: 1.2, rol: 'secundario' } }),
-  P('wrap-top', 'Blusa amarrada', 'torso', 'tunica', { largo: 'pecho', manga: 'corta', escote: 'barco', cintura: 0, holgura: 0.002, ribete: false }),
-  P('taparrabo-zulu', 'Faldellín de pieles (umutsha)', 'inferior', 'taparrabo', { largo: 'muslo', ancho: 0.05, punta: 0.02, ribeteBajo: true, patron: { tipo: 'piel', escala: 1, rol: 'secundario' } }),
-  P('collares-zulu', 'Collares de cuentas anchos', 'cuello', 'cuello', { tipo: 'pectoral' }),
-  P('falda-rafia', 'Falda de rafia', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.05, flecos: true, bajo: 'dentado', pliegues: 8 }),
-  P('djellaba', 'Chilaba larga', 'torso', 'tunica', { largo: 'tobillo', manga: 'larga', escote: 'v', prof: 0.9, cintura: 1, holgura: 0.03, ribete: true, pliegues: 4 }),
-  // ===== Américas =====
-  P('unku', 'Unku inca', 'torso', 'tunica', { largo: 'rodilla', manga: 'sin', escote: 'ojal', cintura: 1, holgura: 0.01, ribeteBajo: 0.02, bandaPatron: 'escalonado', bordadoPecho: 'escalonado', bajo: 'recto', patron: { tipo: 'escalonado', escala: 1.3, rol: 'secundario' } }),
-  P('unku-liso', 'Unku de lana lisa', 'torso', 'tunica', { largo: 'rodilla', manga: 'sin', escote: 'ojal', cintura: 1, holgura: 0.012, ribeteBajo: 0.015 }),
-  P('aqsu', 'Aqsu (vestido de lana andino)', 'torso', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'cuadrado', cintura: 0.4, holgura: 0.01, vuelo: 0.03, ribeteBajo: 0.03, bandaPatron: 'grecas' }),
-  P('lliclla', 'Lliclla (manto de hombros)', 'capa', 'chal', { largo: 'cadera', flecos: false, patron: { tipo: 'rayas', escala: 1.1, rol: 'secundario' } }),
-  P('chumpi', 'Chumpi (faja tejida)', 'faja', 'faja', { y: 'cintura', ancho: 0.028, patron: { tipo: 'grecas', escala: 0.8, rol: 'secundario' } }),
-  P('pollera', 'Pollera de volantes', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.14, pliegues: 4, volantes: 3, cintura: 'natural' }),
-  P('poncho-andino', 'Poncho andino a listas', 'capa', 'poncho', { largo: 'cadera', ancho: 1, listas: 4, punta: 0.04, patron: { tipo: 'rayas', escala: 1.2, rol: 'secundario' } }),
-  P('poncho-liso', 'Poncho de lana lisa', 'capa', 'poncho', { largo: 'muslo-alto', ancho: 1.05, listas: 2, punta: 0.07 }),
-  P('manta-huasa', 'Manta de Castilla (poncho huaso)', 'capa', 'poncho', { largo: 'muslo', ancho: 1.1, listas: 3, punta: 0.08 }),
-  P('chaqueta-huasa', 'Chaqueta corta huasa', 'sobre', 'chaqueta', { largo: 'cintura', manga: 'larga', botones: 5, cintura: 0.5, abertura: 0.008, aberturaBajo: 0.01, solapa: false, puños: true }),
-  P('faja-huasa', 'Faja de lana', 'faja', 'faja', { y: 'cintura', ancho: 0.034, cuelga: 'der', doble: true }),
-  P('bombachas', 'Bombachas de campo', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'bombacho', puños: true }),
-  P('chiripa', 'Chiripá', 'inferior', 'pantalon', { largo: 'pantorrilla', ancho: 'bombacho', cintura: 'baja' }),
-  P('chamal', 'Chamal mapuche', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'sin', escote: 'cuadrado', prof: 0.9, cintura: 0.7, holgura: 0.012, vuelo: 0.03, ribeteBajo: 0.02, bajo: 'recto' }),
-  P('ukulla', 'Ükülla (manto)', 'capa', 'chal', { largo: 'muslo', flecos: true }),
-  P('trariwe', 'Trarüwe (faja mapuche)', 'faja', 'faja', { y: 'cintura', ancho: 0.03, patron: { tipo: 'grecas', escala: 0.8, rol: 'secundario' } }),
-  P('trapelacucha', 'Trapelacucha (pectoral de plata)', 'cuello', 'cuello', { tipo: 'trapelacucha' }),
-  P('kepam', 'Küpam (vestido de una pieza)', 'torso', 'tunica', { largo: 'tobillo', manga: 'sin', escote: 'cuadrado', cintura: 0.6, holgura: 0.01, vuelo: 0.02, ribeteBajo: 0.03, bandaPatron: 'escalonado' }),
-  P('makun', 'Makuñ (poncho mapuche)', 'capa', 'poncho', { largo: 'cadera', ancho: 0.9, listas: 3, punta: 0.03, patron: { tipo: 'grecas', escala: 1, rol: 'secundario' } }),
-  P('huipil', 'Huipil bordado', 'torso', 'tunica', { largo: 'muslo', manga: 'corta', escote: 'ojal', cintura: 1, holgura: 0.02, bordadoPecho: 'flores', bandaPatron: 'flores', ribeteBajo: 0.03, ribete: true }),
-  P('huipil-largo', 'Huipil largo', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'corta', escote: 'ojal', cintura: 1, holgura: 0.02, bordadoPecho: 'rombos', ribeteBajo: 0.03, bandaPatron: 'rombos', ribete: true }),
-  P('enagua-maya', 'Enagua de tela envuelta', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.02, pliegues: 3, ribeteBajo: 0.02, patron: { tipo: 'rayas', escala: 1, rol: 'secundario' } }),
-  P('maxtlatl', 'Maxtlatl (braguero)', 'inferior', 'taparrabo', { largo: 'muslo', ancho: 0.04, punta: 0.04, ribeteBajo: true }),
-  P('tilmatli', 'Tilmatli (manto anudado)', 'capa', 'capa', { largo: 'pantorrilla', ancho: 0.8, cierre: 'broche', ribete: true, patron: { tipo: 'rombos', escala: 1, rol: 'secundario' } }),
-  P('cueitl', 'Cueitl (falda envuelta)', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.02, pliegues: 4, ribeteBajo: 0.025, bandaPatron: 'escalonado' }),
-  P('quillango', 'Quillango de piel de guanaco', 'capa', 'capa', { largo: 'pantorrilla', ancho: 0.8, cierre: 'abierta', ribete: false, patron: { tipo: 'piel', escala: 1.1, rol: 'secundario' } }),
-  P('taparrabo-cuero', 'Taparrabo de cuero', 'inferior', 'taparrabo', { largo: 'muslo-alto', ancho: 0.04, punta: 0.01 }),
-  P('vestido-cuero-flecos', 'Vestido de gamuza con flecos', 'torso', 'tunica', { largo: 'pantorrilla', manga: 'ancha', escote: 'v', prof: 0.5, cintura: 0.7, holgura: 0.02, flecos: true, ribeteBajo: 0.02, bordadoPecho: 'rombos', bandaPatron: 'rombos', bajo: 'dentado' }),
-  P('camisa-gamuza', 'Camisa de gamuza con flecos', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'v', prof: 0.5, cintura: 0.9, holgura: 0.02, flecos: true, bajo: 'dentado', puños: true }),
-  P('leggings-gamuza', 'Mitasas de gamuza', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'ajustado', puños: true }),
-  P('manta-pueblo', 'Manta tejida', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'izq', pliegues: 4, orla: true, patron: { tipo: 'bandas', escala: 0.9, rol: 'secundario' } }),
-  P('parka', 'Parka de piel con ribete', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'redondo', cintura: 1, holgura: 0.04, patron: { tipo: 'piel', escala: 1.2, rol: 'secundario' }, puños: true, ribeteBajo: 0.03, bajo: 'curvo' }),
-  P('pantalon-piel', 'Pantalón de piel', 'inferior', 'pantalon', { largo: 'tobillo', ancho: 'amplio', puños: true }),
-  P('botas-piel', 'Botas de piel', 'calzado', 'calzado', { tipo: 'botas' }),
-  P('pollera-huacha', 'Pollera de baile', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.17, pliegues: 7, volantes: 2, ribeteBajo: 0.03 }),
-  P('rebozo', 'Rebozo', 'capa', 'chal', { largo: 'cadera', flecos: true, patron: { tipo: 'rayas-finas', escala: 1.2, rol: 'secundario' } }),
-  P('camisa-rotos', 'Camisa de algodón del siglo XIX', 'torso', 'tunica', { largo: 'muslo', manga: 'larga', escote: 'ojal', botones: 3, cintura: 0.9, holgura: 0.016, puños: false, ribete: false }),
-  P('mantilla', 'Mantilla de encaje', 'capa', 'chal', { largo: 'pecho', flecos: false }),
-  // ===== Oceanía =====
-  P('lava-lava', 'Lava-lava', 'inferior', 'falda', { largo: 'rodilla', vuelo: 0.01, pliegues: 2, cintura: 'baja', patron: { tipo: 'ondas', escala: 0.9, rol: 'secundario' } }),
-  P('tapa-pareo', 'Pareo de tapa', 'inferior', 'falda', { largo: 'pantorrilla', vuelo: 0.01, pliegues: 2, patron: { tipo: 'rombos', escala: 1.1, rol: 'secundario' } }),
-  P('tapa-manto', 'Manto de tapa', 'capa', 'drapeado', { largo: 'pantorrilla', lado: 'izq', pliegues: 3, orla: false, patron: { tipo: 'zigzag', escala: 1, rol: 'secundario' } }),
-  P('top-fibra', 'Corpiño de fibra', 'torso', 'tunica', { largo: 'pecho', manga: 'sin', escote: 'barco', cintura: 0, holgura: 0.002, ribete: false }),
-  P('guirnalda', 'Collar de flores (lei)', 'cuello', 'cuello', { tipo: 'cuentas-largas' }),
-  P('maro', 'Maro (taparrabo de tapa)', 'inferior', 'taparrabo', { largo: 'muslo', ancho: 0.035, punta: 0.01 }),
+  ...PRENDAS_BASE,
   ...PRENDAS_AMPLIADAS,
   ...PRENDAS_SIGLO20,
   ...PRENDAS_REGIONALES_2,
@@ -915,6 +938,165 @@ const PRENDAS = [
 const PRENDAS_POR_ID = Object.fromEntries(PRENDAS.map((p) => [p.id, p]));
 
 Object.assign(__e, { PRENDAS, PRENDAS_POR_ID });
+return __e;
+})();
+
+__m['datos/catalogo/atuendos/base'] = (() => {
+const __e = {};
+// Atuendos base: Egipto, Mesopotamia, el mundo clásico, la Edad Media y los pueblos de América, Asia y África.
+// Misma forma que las demás (ver constructores.js: A).
+
+const { A } = __m['datos/catalogo/constructores'];
+
+const ATUENDOS_BASE = [
+  // ===== Egipto =====
+  A('egipto-mujer-comun', 'Egipcia del pueblo', 'egipto', [-3000, -300], 'f', 'baja', 'kalasiris descalzo collar-cuentas', { A: 'blanco-lino crudo', B: 'rojo-ocre azul-celeste', C: 'azul-egipcio rojo-ocre', D: 'cobre' }, { peinados: 'bob largo-liso', pieles: 'oliva canela bronce' }),
+  A('egipto-mujer-noble', 'Dama egipcia', 'egipto', [-2600, -300], 'f', 'alta', 'kalasiris-plisada collar-usej sandalias-cuero brazaletes', { A: 'blanco-lino marfil', B: 'azul-egipcio verde-malaquita', C: 'azul-egipcio rojo-cartamo', D: 'oro' }, { peinados: 'peluca-egipcia bob', tocados: 'diadema nemes', pieles: 'oliva-clara oliva canela' }),
+  A('egipto-hombre-obrero', 'Egipcio del pueblo', 'egipto', [-3000, -300], 'm', 'baja', 'shenti descalzo', { A: 'blanco-lino crudo', B: 'crudo', C: 'crudo', D: 'cobre' }, { peinados: 'rapado corto', pieles: 'canela bronce cobre' }),
+  A('egipto-hombre-noble', 'Noble egipcio', 'egipto', [-2600, -300], 'm', 'alta', 'shenti-plisado collar-usej sandalias-cuero brazaletes', { A: 'blanco-lino marfil', B: 'azul-egipcio', C: 'oro rojo-cartamo', D: 'oro' }, { peinados: 'peluca-egipcia calvo', tocados: 'nemes ninguno', pieles: 'oliva canela bronce' }),
+  // ===== Mesopotamia =====
+  A('mesopotamia-hombre', 'Hombre sumerio', 'mesopotamia', [-3000, -500], 'm', 'media', 'kaunakes sandalias-cuero cuerda-franciscana', { A: 'lana-clara crudo', B: 'lana-parda', C: 'rojo-ocre', D: 'bronce' }, { peinados: 'rizos corto', barbas: 'barba-larga barba-completa', pieles: 'oliva oliva-clara canela' }),
+  A('mesopotamia-mujer', 'Mujer sumeria', 'mesopotamia', [-3000, -500], 'f', 'media', 'tunica-sumeria collar-cuentas sandalias-cuero', { A: 'lana-clara crudo azafran', B: 'indigo-claro', C: 'rojo-ocre indigo', D: 'oro bronce' }, { peinados: 'recogido largo-ondulado', tocados: 'diadema ninguno', pieles: 'oliva oliva-clara canela' }),
+  A('asiria-noble', 'Noble asirio', 'mesopotamia', [-900, -600], 'm', 'alta', 'tunica-sumeria manto-asirio sandalias-cuero brazaletes cinturon-cuero', { A: 'purpura-tiro lana-clara', B: 'azafran', C: 'azafran oro', D: 'oro' }, { peinados: 'rizos', barbas: 'barba-larga', tocados: 'diadema ninguno', pieles: 'oliva canela' }),
+  // ===== Grecia =====
+  A('grecia-mujer-peplos', 'Griega con peplo', 'grecia', [-800, -30], 'f', 'media', 'peplos cinta-pecho sandalias-cuero collar-cuentas', { A: 'blanco-lino crudo rojo-granza indigo-claro', B: 'azafran', C: 'azul-celeste rojo-granza', D: 'oro' }, { peinados: 'recogido corona-trenzas bob', tocados: 'diadema ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  A('grecia-mujer-quiton', 'Griega con quitón y manto', 'grecia', [-600, -30], 'f', 'alta', 'quiton-jonico himation-corto cinta-pecho sandalias-cuero collar-colgante brazaletes', { A: 'blanco-lino azafran verde-hoja', B: 'rojo-granza', C: 'indigo rojo-granza', D: 'oro' }, { peinados: 'recogido corona-trenzas', tocados: 'diadema ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  A('grecia-hombre-comun', 'Griego con quitón corto', 'grecia', [-800, -30], 'm', 'baja', 'quiton-corto cinturon-cuerda sandalias-cuero', { A: 'crudo lana-clara', B: 'lana-parda', C: 'rojo-ocre', D: 'bronce' }, { peinados: 'corto rizos', barbas: 'barba-corta barba-completa ninguna', pieles: 'oliva-clara oliva canela' }),
+  A('grecia-hombre-himation', 'Ciudadano griego', 'grecia', [-600, -30], 'm', 'media', 'himation sandalias-cuero', { A: 'blanco-lino crudo lana-clara indigo-claro', B: 'rojo-granza', C: 'indigo', D: 'oro' }, { peinados: 'corto rizos romano', barbas: 'barba-completa barba-corta', pieles: 'oliva-clara oliva canela' }),
+  A('grecia-hoplita', 'Hoplita', 'grecia', [-700, -150], 'm', 'media', 'quiton-corto lorica-escamas clamide sandalias-cuero cinturon-cuero', { A: 'rojo-granza lana-clara', B: 'bronce', C: 'bronce', D: 'bronce' }, { peinados: 'corto', barbas: 'barba-corta ninguna', tocados: 'casco-nasal', pieles: 'oliva oliva-clara' }),
+  // ===== Roma =====
+  A('roma-ciudadano', 'Ciudadano romano', 'roma', [-300, 400], 'm', 'media', 'tunica-romana toga caliga', { A: 'blanco-lino crudo', B: 'purpura-tiro rojo-granza', C: 'rojo-granza', D: 'oro' }, { peinados: 'romano corto', barbas: 'ninguna', pieles: 'oliva-clara oliva canela' }),
+  A('roma-senador', 'Senador romano', 'roma', [-100, 400], 'm', 'alta', 'tunica-romana toga-praetexta caliga', { A: 'blanco-lino marfil', B: 'purpura-tiro', C: 'purpura-tiro', D: 'oro' }, { peinados: 'romano corto', barbas: 'ninguna', pieles: 'oliva-clara oliva canela' }),
+  A('roma-plebeyo', 'Plebeyo romano', 'roma', [-300, 400], 'm', 'baja', 'tunica-plebeya cinturon-cuerda sandalias-cuero', { A: 'crudo lana-parda rojo-ocre', B: 'lana-parda', C: 'rojo-ocre', D: 'cobre' }, { peinados: 'rapado corto', barbas: 'ninguna barba-corta', pieles: 'oliva canela bronce' }),
+  A('roma-matrona', 'Matrona romana', 'roma', [-300, 400], 'f', 'alta', 'stola palla sandalias-cuero collar-colgante', { A: 'azafran rojo-granza verde-hoja blanco-lino', B: 'purpura-tiro', C: 'oro', D: 'oro' }, { peinados: 'recogido corona-trenzas', pieles: 'clara-calida oliva-clara oliva' }),
+  A('roma-mujer-comun', 'Romana del pueblo', 'roma', [-300, 400], 'f', 'baja', 'vestido-sencillo cinturon-cuerda sandalias-cuero', { A: 'crudo lana-parda rojo-ocre', B: 'crudo', C: 'rojo-ocre', D: 'cobre' }, { peinados: 'recogido bob', tocados: 'panuelo ninguno', pieles: 'oliva oliva-clara canela' }),
+  A('roma-legionario', 'Legionario', 'roma', [-100, 300], 'm', 'media', 'tunica-romana lorica-segmentata pteruges cinturon-cuero caliga', { A: 'rojo-granza', B: 'hierro', C: 'hierro', D: 'bronce' }, { peinados: 'rapado corto', tocados: 'casco-romano', pieles: 'oliva oliva-clara canela' }),
+  // ===== Bizancio =====
+  A('bizancio-noble', 'Noble bizantino', 'bizancio', [330, 1453], 'm', 'alta', 'tunica-bizantina clamide-bizantina zapatos-hebilla', { A: 'purpura-tiro azul-ultramar borravino', B: 'oro', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'barba-corta candado', tocados: 'diadema corona', pieles: 'oliva-clara oliva' }),
+  A('bizancio-dama', 'Dama bizantina', 'bizancio', [330, 1453], 'f', 'alta', 'tunica-bizantina dalmatica collar-imperial zapatos-hebilla', { A: 'purpura-tiro azul-ultramar', B: 'oro', C: 'oro', D: 'oro' }, { peinados: 'recogido', tocados: 'velo diadema', pieles: 'oliva-clara oliva' }),
+  // ===== Europa medieval =====
+  A('medieval-campesino', 'Campesino medieval', 'europa-medieval', [500, 1500], 'm', 'baja', 'camisa-medieval calzones-medievales polainas-lana zapatos-cuero cinturon-cuerda', { A: 'crudo lana-parda lana-clara verde-musgo', B: 'lana-parda', C: 'lana-parda', D: 'cobre' }, { peinados: 'flequillo corto rapado', barbas: 'ninguna barba-corta', tocados: 'capucha gorro-lana ninguno', pieles: 'porcelana clara clara-calida' }),
+  A('medieval-campesina', 'Campesina medieval', 'europa-medieval', [500, 1500], 'f', 'baja', 'cota-campesina delantal-campesino zuecos', { A: 'crudo lana-parda verde-musgo rojo-ocre', B: 'lana-clara', C: 'rojo-ocre', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo velo', pieles: 'porcelana clara clara-calida' }),
+  A('medieval-noble', 'Noble medieval', 'europa-medieval', [900, 1450], 'm', 'alta', 'camisa-medieval sobreveste calzas botas-cuero cinturon-cuero capa-medieval', { A: 'azul-ultramar rojo-cochinilla verde-botella borravino', B: 'indigo', C: 'oro plata', D: 'oro' }, { peinados: 'bob flequillo corto-raya', barbas: 'ninguna barba-corta', tocados: 'birrete boina ninguno', pieles: 'porcelana clara' }),
+  A('medieval-dama', 'Dama medieval', 'europa-medieval', [1000, 1450], 'f', 'alta', 'bliaut surcote cinturon-cuerda manto-largo zapatillas collar-colgante', { A: 'azul-ultramar rojo-cochinilla verde-botella purpura-lichen', B: 'blanco-lino', C: 'oro plata', D: 'oro' }, { peinados: 'trenzas-dos recogido largo-liso', tocados: 'velo diadema', pieles: 'porcelana clara' }),
+  A('medieval-burgues', 'Burgués medieval', 'europa-medieval', [1100, 1500], 'm', 'media', 'camisa-medieval jubon-medieval calzas zapatos-cuero cinturon-bolsa', { A: 'indigo verde-musgo rojo-granza lana-parda', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { peinados: 'bob flequillo', barbas: 'ninguna barba-corta', tocados: 'gorro-lana boina capucha', pieles: 'porcelana clara clara-calida' }),
+  A('monje-benedictino', 'Monje', 'europa-medieval', [500, 1600], 'm', 'baja', 'habito-monje cuerda-franciscana sandalias-cuero', { A: 'lana-negra lana-parda', B: 'lana-negra', C: 'lana-parda', D: 'cobre' }, { peinados: 'tonsura', barbas: 'ninguna barba-corta', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('monje-franciscano', 'Fraile franciscano', 'europa-medieval', [1210, 1900], 'm', 'baja', 'habito-monje cuerda-franciscana sandalias-cuero', { A: 'lana-parda tabaco', B: 'lana-parda', C: 'crudo', D: 'crudo' }, { peinados: 'tonsura', barbas: 'barba-completa ninguna', tocados: 'capucha ninguno', pieles: 'clara clara-calida oliva-clara oliva' }),
+  A('monja', 'Monja', 'europa-medieval', [500, 1900], 'f', 'baja', 'habito-monje cuerda-franciscana sandalias-cuero', { A: 'lana-negra lana-parda', B: 'blanco-lino', C: 'blanco-lino', D: 'crudo' }, { peinados: 'recogido', tocados: 'velo', pieles: 'porcelana clara clara-calida' }),
+  A('clerigo', 'Clérigo', 'europa-medieval', [1000, 1950], 'm', 'media', 'sotana sobrepelliz zapatos-cuero', { A: 'negro-agalla lana-negra', B: 'blanco-lino', C: 'blanco-lino', D: 'plata' }, { peinados: 'corto tonsura', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('caballero-medieval', 'Caballero', 'europa-medieval', [1000, 1450], 'm', 'alta', 'camisa-medieval lorica-escamas sobreveste calzas botas-cuero capa-medieval cinturon-cuero', { A: 'rojo-cochinilla azul-ultramar blanco-lino', B: 'hierro', C: 'plata', D: 'oro' }, { peinados: 'corto bob', barbas: 'ninguna barba-corta', tocados: 'casco-nasal ninguno', pieles: 'porcelana clara' }),
+  // ===== Germanos, celtas, vikingos =====
+  A('vikingo-hombre', 'Vikingo', 'germano', [750, 1100], 'm', 'media', 'tunica-vikinga bragas-holgadas cinturon-cuero capa-medieval botas-cuero', { A: 'rojo-granza indigo verde-musgo lana-parda', B: 'lana-parda', C: 'rojo-granza', D: 'bronce' }, { peinados: 'corto trenza-una', barbas: 'barba-larga barba-completa', tocados: 'casco-nasal ninguno', pieles: 'porcelana clara' }),
+  A('vikinga-mujer', 'Mujer vikinga', 'germano', [750, 1100], 'f', 'media', 'tunica-vikinga vestido-delantal-vikingo broche-ovalado zapatos-cuero', { A: 'indigo-claro crudo rojo-granza', B: 'verde-musgo rojo-granza', C: 'azul-celeste', D: 'bronce plata' }, { peinados: 'trenza-una recogido largo-liso', tocados: 'panuelo ninguno', pieles: 'porcelana clara' }),
+  A('celta-hombre', 'Celta', 'germano', [-500, 600], 'm', 'media', 'tunica-plebeya pantalones-celtas bratt-celta botas-cuero cinturon-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce oro' }, { peinados: 'largo-liso corto', barbas: 'bigote barba-corta', pieles: 'porcelana clara' }),
+  A('escoces-highlander', 'Highlander', 'germano', [1500, 1850], 'm', 'media', 'camisa-medieval kilt-plaid plaid-escoces zapatos-cuero cinturon-cuero', { A: 'rojo-granza verde-botella azul-prusia', B: 'verde-botella lana-negra', C: 'plata', D: 'plata' }, { peinados: 'corto largo-ondulado', barbas: 'ninguna bigote barba-corta', tocados: 'boina', pieles: 'porcelana clara' }),
+  // ===== Eslavo =====
+  A('eslavo-campesino', 'Campesino eslavo', 'eslavo', [900, 1920], 'm', 'baja', 'rubakha bragas-holgadas faja-huasa botas-cuero', { A: 'crudo blanco-lino rojo-ocre', B: 'rojo-granza', C: 'rojo-granza', D: 'rojo-granza' }, { peinados: 'bob flequillo corto', barbas: 'barba-completa barba-corta', tocados: 'ushanka gorra-plana ninguno', pieles: 'porcelana clara' }),
+  A('eslava-campesina', 'Campesina eslava', 'eslavo', [900, 1920], 'f', 'baja', 'rubakha-larga sarafan collar-cuentas botas-cuero', { A: 'rojo-granza indigo verde-hoja', B: 'blanco-lino', C: 'azafran', D: 'oro' }, { peinados: 'trenza-una coletas', tocados: 'kokoshnik panuelo', pieles: 'porcelana clara' }),
+  A('eslavo-boyardo', 'Boyardo', 'eslavo', [1000, 1700], 'm', 'alta', 'rubakha kaftan-eslavo faja-turbante botas-altas', { A: 'rojo-cochinilla azul-ultramar verde-botella', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'bob', barbas: 'barba-larga barba-completa', tocados: 'ushanka', pieles: 'porcelana clara' }),
+  // ===== Europa moderna =====
+  A('renacimiento-noble', 'Caballero renacentista', 'europa-moderna', [1480, 1620], 'm', 'alta', 'camisa-globo jubon-renacentista gregueescos calzas-largas zapatos-cuero gorguera capa-corta-ribete', { A: 'lana-negra borravino azul-plomo', B: 'carmin', C: 'oro', D: 'oro' }, { peinados: 'corto flequillo', barbas: 'barba-corta candado bigote', tocados: 'boina sombrero-ala-ancha', pieles: 'porcelana clara' }),
+  A('renacimiento-dama', 'Dama renacentista', 'europa-moderna', [1480, 1620], 'f', 'alta', 'vestido-renacentista gorguera collar-colgante zapatillas', { A: 'verde-botella azul-ultramar carmin borravino', B: 'oro', C: 'oro plata', D: 'oro' }, { peinados: 'recogido corona-trenzas', tocados: 'diadema velo ninguno', pieles: 'porcelana clara' }),
+  A('renacimiento-artesano', 'Artesano renacentista', 'europa-moderna', [1450, 1650], 'm', 'media', 'camisa-medieval chaleco-corto calzones-rodilla calzas-largas zapatos-cuero delantal-campesino', { A: 'lana-parda nogal verde-musgo indigo', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto flequillo', barbas: 'barba-corta bigote', tocados: 'boina gorra-plana', pieles: 'porcelana clara clara-calida' }),
+  A('renacimiento-campesina', 'Campesina europea', 'europa-moderna', [1450, 1800], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-blanco zuecos', { A: 'rojo-granza indigo verde-musgo', B: 'crudo', C: 'crudo', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: 'porcelana clara clara-calida' }),
+  A('barroco-caballero', 'Caballero barroco', 'europa-moderna', [1600, 1715], 'm', 'alta', 'camisa-blanca lazo-cuello casaca calzones-rodilla calzas-largas zapatos-hebilla capa-corta-ribete', { A: 'azul-ultramar rojo-cochinilla verde-botella lana-negra', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'peluca-barroca largo-ondulado', barbas: 'candado bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'porcelana clara' }),
+  A('barroca-dama', 'Dama barroca', 'europa-moderna', [1600, 1715], 'f', 'alta', 'vestido-barroco collar-colgante zapatos-hebilla chal-corto', { A: 'azul-plomo borravino verde-botella rosa-antiguo', B: 'blanco-lino', C: 'plata oro', D: 'plata' }, { peinados: 'rizos largo-ondulado recogido', pieles: 'porcelana clara clara' }),
+  A('siglo18-caballero', 'Caballero del siglo XVIII', 'europa-moderna', [1715, 1795], 'm', 'alta', 'camisa-blanca lazo-cuello chaleco-largo casaca calzones-rodilla calzas-largas zapatos-hebilla', { A: 'azul-prusia rosa-antiguo verde-agua borravino', B: 'marfil', C: 'plata oro', D: 'oro' }, { peinados: 'peluca-barroca', barbas: 'ninguna', tocados: 'tricornio bicornio ninguno', pieles: 'porcelana clara' }),
+  A('siglo18-dama', 'Dama del siglo XVIII', 'europa-moderna', [1715, 1795], 'f', 'alta', 'vestido-barroco chal-corto collar-colgante zapatos-hebilla', { A: 'rosa-antiguo azul-celeste verde-agua azafran', B: 'marfil', C: 'plata', D: 'plata' }, { peinados: 'peluca-barroca rizos recogido', pieles: 'porcelana clara' }),
+  A('siglo18-aldeano', 'Aldeano del siglo XVIII', 'europa-moderna', [1700, 1800], 'm', 'baja', 'camisa-medieval chaleco-corto calzones-rodilla calzas-largas zapatos-hebilla', { A: 'lana-parda nogal indigo', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto flequillo', barbas: 'ninguna bigote', tocados: 'tricornio gorra-plana', pieles: 'porcelana clara clara-calida' }),
+  // ===== Europa XIX–XX =====
+  A('xix-caballero', 'Caballero decimonónico', 'europa-xix', [1820, 1910], 'm', 'alta', 'camisa-blanca lazo-cuello chaleco-corto levita pantalon-recto zapatos-cuero', { A: 'lana-negra gris-pizarra azul-prusia', B: 'gris-ceniza', C: 'lana-negra', D: 'oro' }, { peinados: 'corto-raya corto', barbas: 'barba-completa patillas bigote ninguna', tocados: 'sombrero-copa bombin', pieles: 'porcelana clara' }),
+  A('xix-dama-imperio', 'Dama de talle imperio', 'europa-xix', [1795, 1825], 'f', 'alta', 'vestido-imperio chal-lana cinta-pecho zapatillas', { A: 'blanco-lino marfil rosa-palido', B: 'blanco-lino', C: 'azul-celeste', D: 'oro' }, { peinados: 'recogido rizos', pieles: 'porcelana clara' }),
+  A('xix-dama-victoriana', 'Dama victoriana', 'europa-xix', [1840, 1900], 'f', 'alta', 'vestido-victoriano collar-colgante zapatos-cuero', { A: 'borravino verde-botella azul-prusia lana-negra', B: 'blanco-lino', C: 'lana-negra', D: 'oro' }, { peinados: 'recogido', tocados: 'ninguno velo', pieles: 'porcelana clara' }),
+  A('xix-obrero', 'Obrero', 'europa-xix', [1820, 1930], 'm', 'baja', 'camisa-rotos chaleco-corto pantalon-recto botas-cuero cinturon-cuero', { A: 'lana-parda gris-pizarra azul-plomo', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto rapado', barbas: 'bigote barba-corta ninguna', tocados: 'gorra-plana bombin', pieles: 'porcelana clara clara-calida' }),
+  A('xix-campesina', 'Campesina del siglo XIX', 'europa-xix', [1800, 1930], 'f', 'baja', 'vestido-sencillo delantal-blanco chal-lana zapatos-cuero', { A: 'lana-parda azul-plomo verde-musgo rojo-ocre', B: 'blanco-lino', C: 'blanco-lino', D: 'cobre' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'porcelana clara clara-calida' }),
+  A('xix-burgues', 'Burgués de 1900', 'europa-xix', [1880, 1925], 'm', 'media', 'camisa-blanca lazo-cuello chaleco-corto chaqueta-corta pantalon-recto zapatos-cuero', { A: 'gris-pizarra lana-parda azul-plomo', B: 'marfil', C: 'lana-negra', D: 'plata' }, { peinados: 'corto-raya', barbas: 'bigote ninguna', tocados: 'bombin sombrero-copa', pieles: 'porcelana clara' }),
+  A('xix-mujer-trabajadora', 'Mujer de ciudad, 1900', 'europa-xix', [1880, 1930], 'f', 'media', 'blusa-campesina falda-larga delantal-blanco zapatos-cuero', { A: 'azul-plomo lana-parda borravino', B: 'blanco-lino', C: 'blanco-lino', D: 'cobre' }, { peinados: 'recogido', pieles: 'porcelana clara clara' }),
+  A('xix-marinero', 'Marinero', 'europa-xix', [1750, 1900], 'm', 'baja', 'camisa-rotos chaqueta-corta pantalon-recto bufanda-lana botas-cuero', { A: 'azul-prusia lana-parda crudo', B: 'blanco-lino', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'barba-corta barba-completa', tocados: 'boina gorra-plana ninguno', pieles: 'clara clara-calida oliva-clara' }),
+  // ===== Judío =====
+  A('askenazi-hombre', 'Judío askenazi', 'judio', [1600, 1940], 'm', 'media', 'camisa-blanca caftan-askenazi pantalon-recto botas-cuero', { A: 'lana-negra gris-pizarra', B: 'marfil', C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'barba-larga patillas barba-completa', tocados: 'gorra-plana kufi sombrero-copa', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('hebreo-antiguo', 'Hebreo antiguo', 'judio', [-1200, 100], 'm', 'baja', 'tunica-hebrea manto-hebreo cinturon-cuerda sandalias-cuero', { A: 'crudo lana-clara lana-parda', B: 'indigo', C: 'indigo', D: 'cobre' }, { peinados: 'corto largo-ondulado', barbas: 'barba-completa barba-larga', tocados: 'panuelo ninguno', pieles: 'oliva-clara oliva canela' }),
+  A('hebrea-antigua', 'Hebrea antigua', 'judio', [-1200, 100], 'f', 'baja', 'tunica-hebrea manto-hebreo cinturon-cuerda sandalias-cuero collar-cuentas', { A: 'indigo-claro rojo-granza crudo', B: 'crudo', C: 'indigo', D: 'cobre' }, { peinados: 'trenzas-dos recogido', tocados: 'velo panuelo', pieles: 'oliva-clara oliva canela' }),
+  // ===== Medio Oriente =====
+  A('beduino', 'Beduino', 'medio-oriente', [600, 1950], 'm', 'media', 'thobe bisht faja-turbante sandalias-cuero', { A: 'blanco-lino crudo', B: 'lana-parda', C: 'oro lana-negra', D: 'oro' }, { peinados: 'corto', barbas: 'barba-corta bigote barba-completa', tocados: 'turbante', pieles: 'oliva canela bronce' }),
+  A('mujer-arabe', 'Mujer árabe', 'medio-oriente', [600, 1950], 'f', 'media', 'abaya zapatillas collar-colgante', { A: 'lana-negra indigo-profundo borravino', B: 'lana-negra', C: 'plata oro', D: 'plata' }, { peinados: 'recogido', tocados: 'velo panuelo', pieles: 'oliva-clara oliva canela' }),
+  A('otomano-noble', 'Noble otomano', 'medio-oriente', [1300, 1850], 'm', 'alta', 'camisa-medieval caftan-otomano sirwal faja-turbante zapatillas', { A: 'rojo-cochinilla azul-ultramar verde-esmeralda purpura-lichen', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'barba-completa bigote', tocados: 'turbante fez', pieles: 'oliva-clara oliva' }),
+  A('persa-comerciante', 'Comerciante persa', 'medio-oriente', [1000, 1900], 'm', 'media', 'camisa-medieval chaleco-beduino sirwal faja-turbante zapatillas', { A: 'indigo verde-hoja rojo-granza azafran', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'barba-corta barba-completa', tocados: 'turbante fez kufi', pieles: 'oliva oliva-clara canela' }),
+  A('otomana-dama', 'Dama otomana', 'medio-oriente', [1400, 1900], 'f', 'alta', 'caftan-otomano sirwal faja-turbante collar-colgante zapatillas', { A: 'rojo-cochinilla verde-esmeralda purpura-lichen azul-ultramar', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'largo-liso trenzas-dos', tocados: 'velo diadema', pieles: 'oliva-clara oliva' }),
+  // ===== África del norte =====
+  A('maghreb-hombre', 'Hombre del Magreb', 'africa-norte', [700, 1950], 'm', 'media', 'djellaba sirwal zapatillas', { A: 'crudo lana-parda indigo-claro gris-ceniza', B: 'crudo', C: 'indigo rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'barba-corta bigote', tocados: 'capucha fez turbante', pieles: 'oliva canela bronce' }),
+  A('maghreb-mujer', 'Mujer del Magreb', 'africa-norte', [700, 1950], 'f', 'media', 'chilaba zapatillas collar-colgante brazaletes', { A: 'indigo rojo-granza verde-hoja azafran', B: 'blanco-lino', C: 'oro plata', D: 'plata' }, { peinados: 'trenzas-dos recogido', tocados: 'velo panuelo', pieles: 'oliva canela bronce' }),
+  // ===== África occidental, oriental y austral =====
+  A('africa-oeste-hombre', 'Hombre de África occidental', 'africa-oeste', [900, 2000], 'm', 'media', 'boubou sirwal sandalias-cuero', { A: 'indigo azul-celeste blanco-lino azafran', B: 'blanco-lino', C: 'oro azafran', D: 'oro' }, { peinados: 'rapado corto', barbas: 'ninguna bigote', tocados: 'kufi ninguno', pieles: 'castana ebano-claro ebano' }),
+  A('africa-oeste-mujer', 'Mujer de África occidental', 'africa-oeste', [900, 2000], 'f', 'media', 'wrap-top kanga collar-cuentas sandalias-cuero', { A: 'indigo rojo-cartamo azafran verde-hoja', B: 'blanco-lino azafran', C: 'rojo-cartamo', D: 'oro' }, { peinados: 'trenzas-dos rizos', tocados: 'panuelo ninguno', pieles: 'castana ebano-claro ebano ebano-profundo' }),
+  A('ashanti-rey', 'Jefe ashanti', 'africa-oeste', [1500, 2000], 'm', 'alta', 'kente collares-zulu brazaletes sandalias-cuero', { A: 'azafran rojo-cartamo verde-hoja', B: 'indigo-profundo', C: 'oro', D: 'oro' }, { peinados: 'rapado corto', tocados: 'corona ninguno', pieles: 'ebano-claro ebano' }),
+  A('africa-mujer-kente', 'Mujer con kente', 'africa-oeste', [1500, 2000], 'f', 'alta', 'wrap-top kente-falda collar-cuentas sandalias-cuero', { A: 'azafran rojo-cartamo verde-hoja', B: 'indigo-profundo', C: 'oro', D: 'oro' }, { peinados: 'trenzas-dos rizos', tocados: 'panuelo ninguno', pieles: 'ebano-claro ebano ebano-profundo' }),
+  A('maasai', 'Maasái', 'africa-este-sur', [1600, 2000], 'm', 'media', 'shuka collares-zulu brazaletes-altos sandalias-cuero', { A: 'rojo-cartamo escarlata azul-ultramar', B: 'azul-ultramar lana-negra', C: 'rojo-cartamo', D: 'plata' }, { peinados: 'rapado rastas', pieles: 'ebano-claro ebano' }),
+  A('maasai-mujer', 'Mujer maasái', 'africa-este-sur', [1600, 2000], 'f', 'media', 'shuka collares-zulu brazaletes-altos sandalias-cuero', { A: 'rojo-cartamo azul-ultramar escarlata', B: 'azul-ultramar lana-negra', C: 'rojo-cartamo', D: 'plata' }, { peinados: 'rapado', pieles: 'ebano-claro ebano' }),
+  A('zulu-guerrero', 'Guerrero zulú', 'africa-este-sur', [1700, 1900], 'm', 'media', 'taparrabo-zulu collares-zulu brazaletes-altos descalzo', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'rapado corto', tocados: 'tocado-plumas ninguno', pieles: 'ebano-claro ebano' }),
+  A('zulu-mujer', 'Mujer zulú (representación genérica)', 'africa-este-sur', [1700, 1950], 'f', 'media', 'falda-cuero collar-ancho-cuentas brazaletes-altos descalzo', { A: 'cuero-claro rojo-ocre piel-guanaco', B: 'cuero', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'rapado corto', tocados: 'ninguno', pieles: 'ebano-claro ebano', conf: 'baja', nota: 'Representación genérica: no reproduce el isidwaba, el tocado isicholo ni los códigos de color de las cuentas, que cambian con la edad, el estado civil y la región.' }),
+  A('africa-dashiki', 'Dashiki', 'africa-oeste', [1960, 2000], 'm', 'media', 'dashiki pantalon-recto sandalias-cuero', { A: 'naranja-achiote verde-hoja azafran rojo-cartamo', B: 'lana-negra', C: 'lana-negra', D: 'oro' }, { peinados: 'afro rapado', barbas: 'bigote ninguna', tocados: 'kufi ninguno', pieles: 'castana ebano-claro ebano' }),
+  A('rafia-ceremonial', 'Danzante con falda de rafia', 'africa-oeste', [1000, 2000], 'm', 'media', 'falda-rafia collares-zulu brazaletes descalzo', { A: 'crudo barro', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'rapado', tocados: 'tocado-plumas ninguno', pieles: 'ebano-claro ebano' }),
+  // ===== Asia del Sur =====
+  A('india-hombre', 'Hombre de la India', 'asia-sur', [-500, 1950], 'm', 'baja', 'kurta dhoti sandalias-cuero', { A: 'blanco-lino crudo azafran', B: 'crudo', C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto rapado', barbas: 'bigote barba-corta ninguna', tocados: 'turbante ninguno', pieles: 'oliva canela bronce cobre' }),
+  A('india-mujer', 'Mujer de la India con sari', 'asia-sur', [-500, 2000], 'f', 'media', 'sari-falda choli sari-pallu brazaletes collar-colgante sandalias-cuero', { A: 'rojo-cartamo azafran verde-esmeralda azul-ultramar malva', B: 'azafran', C: 'oro', D: 'oro' }, { peinados: 'trenza-una recogido', pieles: 'oliva canela bronce cobre' }),
+  A('mogol-noble', 'Noble mogol', 'asia-sur', [1526, 1857], 'm', 'alta', 'kurta sherwani pyjama-indio faja-turbante zapatillas collar-imperial', { A: 'verde-esmeralda azul-ultramar rojo-cochinilla marfil', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'barba-corta bigote', tocados: 'turbante', pieles: 'oliva canela' }),
+  A('india-campesino-lungi', 'Campesino con lungi', 'asia-sur', [1000, 2000], 'm', 'baja', 'lungi camisa-rotos sandalias-cuero', { A: 'indigo rojo-granza verde-hoja', B: 'blanco-lino', C: 'blanco-lino', D: 'cobre' }, { peinados: 'rapado corto', barbas: 'bigote barba-corta', tocados: 'turbante ninguno', pieles: 'canela bronce cobre' }),
+  // ===== Asia oriental =====
+  A('japon-samurai', 'Samurái', 'asia-este', [1200, 1870], 'm', 'alta', 'kimono hakama haori obi geta', { A: 'indigo-profundo lana-negra gris-pizarra', B: 'lana-negra', C: 'blanco-lino', D: 'oro' }, { peinados: 'mono-chonmage', barbas: 'ninguna bigote', pieles: 'porcelana clara clara-calida' }),
+  A('japon-mujer-kimono', 'Mujer con kimono', 'asia-este', [1200, 1950], 'f', 'alta', 'kimono obi geta', { A: 'rojo-cartamo indigo verde-hoja malva rosa-cochinilla', B: 'blanco-lino', C: 'oro azafran', D: 'oro' }, { peinados: 'recogido mono-alto', pieles: 'porcelana clara clara-calida' }),
+  A('japon-campesino', 'Campesino japonés', 'asia-este', [1200, 1950], 'm', 'baja', 'tunica-plebeya pantalon-chino cinturon-cuerda geta', { A: 'indigo indigo-claro crudo', B: 'indigo-claro', C: 'crudo', D: 'cobre' }, { peinados: 'rapado mono-chonmage', tocados: 'sombrero-conico ninguno', pieles: 'clara clara-calida' }),
+  A('corea-mujer', 'Mujer coreana con hanbok', 'asia-este', [1400, 1950], 'f', 'media', 'hanbok-jeogori hanbok-chima zapatos-tela', { A: 'rosa-cochinilla verde-agua azul-celeste azafran', B: 'rojo-cartamo indigo', C: 'rojo-cartamo', D: 'oro' }, { peinados: 'recogido trenza-una', pieles: 'porcelana clara clara-calida' }),
+  A('corea-hombre', 'Hombre coreano con hanbok', 'asia-este', [1400, 1950], 'm', 'media', 'hanbok-jeogori hanbok-baji zapatos-tela', { A: 'blanco-lino azul-celeste crudo', B: 'indigo', C: 'indigo', D: 'plata' }, { peinados: 'mono-chonmage', barbas: 'bigote barba-corta ninguna', tocados: 'ninguno', pieles: 'porcelana clara clara-calida' }),
+  A('china-hanfu-hombre', 'Letrado chino', 'asia-este', [-200, 1640], 'm', 'alta', 'hanfu-pao faja-turbante zapatos-tela', { A: 'azul-celeste verde-jade rojo-cochinilla', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'mono-alto', barbas: 'barba-corta candado', pieles: 'clara clara-calida' }),
+  A('china-hanfu-mujer', 'Dama china con hanfu', 'asia-este', [-200, 1640], 'f', 'alta', 'hanfu-ruqun faja-turbante zapatos-tela', { A: 'rosa-cochinilla verde-jade azul-celeste rojo-cartamo', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'recogido mono-alto', pieles: 'porcelana clara clara-calida' }),
+  A('china-qing-campesino', 'Campesino chino', 'asia-este', [1640, 1930], 'm', 'baja', 'chaqueta-mao pantalon-chino zapatos-tela', { A: 'indigo crudo lana-negra', B: 'crudo', C: 'indigo', D: 'cobre' }, { peinados: 'trenza-una rapado', tocados: 'sombrero-conico ninguno', pieles: 'clara clara-calida oliva-clara' }),
+  A('china-cheongsam', 'Mujer con qipao', 'asia-este', [1920, 1960], 'f', 'media', 'cheongsam zapatos-tela', { A: 'rojo-cartamo verde-jade azul-celeste malva', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'bob recogido', pieles: 'porcelana clara clara-calida' }),
+  // ===== Sudeste asiático y Polinesia =====
+  A('sudeste-mujer-kebaya', 'Mujer con kebaya y sarong', 'sudeste-asiatico', [1400, 1980], 'f', 'media', 'kebaya sarong sandalias-cuero collar-colgante', { A: 'verde-jade rojo-cartamo azul-celeste malva', B: 'indigo-profundo rojo-granza', C: 'oro', D: 'oro' }, { peinados: 'recogido mono-alto', pieles: 'oliva canela bronce' }),
+  A('sudeste-hombre-sarong', 'Hombre con baju y sarong', 'sudeste-asiatico', [1400, 1980], 'm', 'media', 'baju-kurung sarong sandalias-cuero', { A: 'indigo verde-hoja rojo-granza', B: 'rojo-granza azafran', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'kufi ninguno', pieles: 'oliva canela bronce' }),
+  A('polinesia-hombre', 'Hombre polinesio', 'polinesia', [-1000, 1900], 'm', 'media', 'lava-lava tapa-manto guirnalda descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre lana-negra', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'corto mono-alto', tocados: 'tocado-plumas ninguno', pieles: 'canela bronce cobre' }),
+  A('polinesia-mujer', 'Mujer polinesia', 'polinesia', [-1000, 1900], 'f', 'media', 'top-fibra tapa-pareo guirnalda descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre lana-negra', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'largo-ondulado trenza-una', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
+  A('rapa-nui-hombre', 'Hombre rapanui', 'rapa-nui', [800, 1900], 'm', 'media', 'maro tapa-manto guirnalda descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'corto mono-alto', barbas: 'barba-corta ninguna', tocados: 'tocado-plumas ninguno', pieles: 'canela bronce cobre' }),
+  A('rapa-nui-mujer', 'Mujer rapanui', 'rapa-nui', [800, 1900], 'f', 'media', 'top-fibra tapa-pareo guirnalda descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'largo-ondulado trenza-una', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
+  // ===== Andes =====
+  A('inca-hombre', 'Hombre inca', 'andes', [1200, 1560], 'm', 'media', 'unku chumpi sandalias-cuero brazaletes', { A: 'rojo-cochinilla indigo crudo lana-parda', B: 'azafran crudo', C: 'azafran', D: 'oro' }, { peinados: 'flequillo corto', tocados: 'gorro-lana ninguno', pieles: 'canela bronce cobre' }),
+  A('inca-noble', 'Noble inca', 'andes', [1300, 1560], 'm', 'alta', 'unku chumpi tilmatli sandalias-cuero brazaletes-altos collar-colgante', { A: 'rojo-cochinilla azul-andino crudo', B: 'azafran', C: 'oro', D: 'oro' }, { peinados: 'flequillo', tocados: 'tocado-plumas diadema', pieles: 'canela bronce cobre' }),
+  A('inca-mujer', 'Mujer inca', 'andes', [1200, 1560], 'f', 'media', 'aqsu lliclla chumpi sandalias-cuero collar-cuentas', { A: 'rojo-cochinilla azul-andino lana-parda verde-andino', B: 'azafran crudo', C: 'azafran rojo-cochinilla', D: 'plata oro' }, { peinados: 'largo-liso trenzas-dos', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
+  A('andino-hombre', 'Campesino andino', 'andes', [1550, 2000], 'm', 'baja', 'camisa-rotos pantalon-recto poncho-andino sandalias-cuero', { A: 'rojo-cochinilla azul-andino lana-parda alpaca-cafe', B: 'azafran verde-andino', C: 'crudo', D: 'cobre' }, { peinados: 'corto flequillo', tocados: 'gorro-lana sombrero-bombin-andino', pieles: 'canela bronce cobre' }),
+  A('andina-mujer', 'Mujer andina con pollera', 'andes', [1550, 2000], 'f', 'baja', 'blusa-campesina pollera lliclla sandalias-cuero collar-cuentas', { A: 'rojo-cochinilla azul-andino verde-andino malva', B: 'azafran rosa-cochinilla', C: 'azafran', D: 'oro' }, { peinados: 'trenzas-dos', tocados: 'sombrero-bombin-andino ninguno', pieles: 'canela bronce cobre' }),
+  // ===== Mesoamérica =====
+  A('maya-mujer', 'Mujer maya', 'mesoamerica', [-500, 2000], 'f', 'media', 'huipil enagua-maya collar-cuentas descalzo', { A: 'blanco-lino algodon-crudo rojo-cochinilla', B: 'azul-egipcio rojo-cochinilla', C: 'azul-egipcio azafran', D: 'verde-jade' }, { peinados: 'trenzas-dos largo-liso', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
+  A('maya-noble', 'Noble maya', 'mesoamerica', [-300, 900], 'm', 'alta', 'maxtlatl tilmatli sandalias-cuero brazaletes-altos collar-usej', { A: 'azul-egipcio blanco-lino', B: 'verde-jade', C: 'verde-jade', D: 'verde-jade' }, { peinados: 'largo-liso', tocados: 'tocado-plumas diadema', pieles: 'canela bronce cobre' }),
+  A('azteca-hombre', 'Hombre azteca', 'mesoamerica', [1300, 1521], 'm', 'media', 'maxtlatl tilmatli sandalias-cuero', { A: 'blanco-lino algodon-crudo', B: 'rojo-cochinilla', C: 'rojo-cochinilla', D: 'verde-jade' }, { peinados: 'flequillo corto', tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('azteca-guerrero', 'Guerrero azteca', 'mesoamerica', [1300, 1521], 'm', 'alta', 'maxtlatl tilmatli sandalias-cuero brazaletes-altos collar-usej', { A: 'naranja-achiote rojo-cochinilla', B: 'verde-jade', C: 'verde-jade', D: 'oro' }, { peinados: 'flequillo', tocados: 'tocado-plumas', pieles: 'canela bronce cobre' }),
+  A('azteca-mujer', 'Mujer azteca', 'mesoamerica', [1300, 1521], 'f', 'media', 'huipil-largo cueitl collar-cuentas descalzo', { A: 'blanco-lino algodon-crudo', B: 'rojo-cochinilla', C: 'rojo-cochinilla', D: 'verde-jade' }, { peinados: 'coletas corona-trenzas', tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  // ===== Norteamérica y Ártico =====
+  A('llanuras-hombre', 'Hombre de las llanuras', 'norteamerica', [1500, 1900], 'm', 'media', 'camisa-gamuza leggings-gamuza mocasines cinturon-cuero collar-cuentas', { A: 'cuero-claro piel-guanaco', B: 'rojo-cartamo azul-ultramar', C: 'rojo-cartamo', D: 'azul-ultramar' }, { peinados: 'trenzas-dos largo-liso', tocados: 'tocado-plumas diadema ninguno', pieles: 'canela bronce cobre' }),
+  A('llanuras-mujer', 'Mujer de las llanuras', 'norteamerica', [1500, 1900], 'f', 'media', 'vestido-cuero-flecos leggings-gamuza mocasines collar-cuentas', { A: 'cuero-claro piel-guanaco', B: 'rojo-cartamo azul-ultramar', C: 'rojo-cartamo', D: 'azul-ultramar' }, { peinados: 'trenzas-dos largo-liso', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
+  A('pueblo-hombre', 'Hombre pueblo', 'norteamerica', [1000, 1900], 'm', 'media', 'tunica-plebeya pantalon-recto manta-pueblo mocasines collar-cuentas', { A: 'algodon-crudo blanco-lino', B: 'rojo-cartamo indigo', C: 'indigo', D: 'turquesa' }, { peinados: 'largo-liso corto', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
+  A('inuit', 'Inuit con parka', 'artico', [-1000, 1950], 'm', 'baja', 'parka pantalon-piel botas-piel', { A: 'piel-guanaco cuero lana-parda', B: 'piel-nutria', C: 'piel-nutria', D: 'crudo' }, { peinados: 'corto largo-liso', tocados: 'capucha ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  A('inuit-mujer', 'Mujer inuit con parka', 'artico', [-1000, 1950], 'f', 'baja', 'parka pantalon-piel botas-piel', { A: 'piel-guanaco cuero lana-parda', B: 'piel-nutria', C: 'piel-nutria', D: 'crudo' }, { peinados: 'trenzas-dos largo-liso', tocados: 'capucha ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  // ===== Chile y el cono sur =====
+  A('mapuche-mujer', 'Mujer mapuche', 'mapuche', [1500, 1950], 'f', 'media', 'chamal trariwe ukulla trapelacucha collar-cuentas descalzo', { A: 'lana-negra azul-andino', B: 'rojo-mapuche', C: 'rojo-mapuche', D: 'plata' }, { peinados: 'trenzas-dos', tocados: 'trarilonko', pieles: 'canela bronce cobre' }),
+  A('mapuche-hombre', 'Hombre mapuche', 'mapuche', [1500, 1950], 'm', 'media', 'camisa-rotos chiripa makun trariwe descalzo', { A: 'lana-negra alpaca-cafe lana-parda', B: 'rojo-mapuche', C: 'rojo-mapuche', D: 'plata' }, { peinados: 'largo-liso flequillo', tocados: 'trarilonko ninguno', pieles: 'canela bronce cobre' }),
+  A('huaso', 'Huaso chileno', 'chile-rural', [1750, 1990], 'm', 'media', 'camisa-rotos chaqueta-huasa manta-huasa pantalon-ajustado faja-huasa botas-cuero', { A: 'rojo-tierra lana-negra azul-plomo tabaco', B: 'blanco-lino rojo-granza', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'chupalla', pieles: 'clara-calida oliva-clara oliva' }),
+  A('huasa', 'Huasa chilena', 'chile-rural', [1750, 1990], 'f', 'media', 'blusa-campesina pollera-huacha chal-lana zapatos-cuero', { A: 'rojo-granza azul-prusia verde-hoja', B: 'blanco-lino', C: 'blanco-lino', D: 'plata' }, { peinados: 'trenzas-dos recogido', tocados: 'chupalla ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  A('roto-chileno', 'Roto chileno del siglo XIX', 'chile-rural', [1800, 1920], 'm', 'baja', 'camisa-rotos chaleco-corto pantalon-recto faja-huasa descalzo', { A: 'lana-parda umbra gris-pizarra', B: 'crudo', C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha gorra-plana', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('chilote', 'Campesino chilote', 'chile-rural', [1750, 1980], 'm', 'baja', 'camisa-rotos poncho-liso pantalon-recto botas-cuero', { A: 'lana-parda alpaca-cafe lana-negra', B: 'crudo', C: 'rojo-tierra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'gorro-lana boina', pieles: 'clara clara-calida oliva-clara' }),
+  A('chilota', 'Campesina chilota', 'chile-rural', [1750, 1980], 'f', 'baja', 'vestido-sencillo chal-lana delantal-blanco zuecos', { A: 'lana-parda alpaca-gris indigo', B: 'crudo', C: 'rojo-tierra', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: 'clara clara-calida oliva-clara' }),
+  A('selknam-cazador', 'Cazador selk\'nam', 'patagonia-fueguina', [-6000, 1930], 'm', 'media', 'quillango taparrabo-cuero botas-piel', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { peinados: 'largo-liso corto', tocados: 'sombrero-conico ninguno', pieles: 'canela bronce cobre' }),
+  A('selknam-mujer', 'Mujer selk\'nam', 'patagonia-fueguina', [-6000, 1930], 'f', 'media', 'quillango botas-piel cuentas-largas', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { peinados: 'largo-liso', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
+  A('gaucho', 'Gaucho', 'rio-de-la-plata', [1750, 1950], 'm', 'baja', 'camisa-rotos chiripa poncho-liso faja-huasa botas-cuero', { A: 'lana-parda rojo-tierra azul-plomo alpaca-cafe', B: 'rojo-granza crudo', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto largo-liso', barbas: 'bigote barba-corta', tocados: 'sombrero-ala-ancha boina', pieles: 'clara-calida oliva-clara oliva' }),
+  A('gaucho-bombacha', 'Paisano con bombacha', 'rio-de-la-plata', [1850, 1990], 'm', 'media', 'camisa-blanca chaqueta-huasa bombachas faja-huasa botas-cuero', { A: 'lana-negra gris-pizarra tabaco kaki', B: 'blanco-lino', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'boina sombrero-ala-ancha', pieles: 'clara-calida oliva-clara oliva' }),
+  // ===== Hispanoamérica colonial =====
+  A('colonial-caballero', 'Caballero colonial', 'hispanoamerica-colonial', [1520, 1810], 'm', 'alta', 'camisa-blanca lazo-cuello chaleco-largo jubon-renacentista calzones-rodilla calzas-largas zapatos-hebilla capa-corta-ribete', { A: 'lana-negra borravino azul-plomo', B: 'blanco-lino', C: 'oro plata', D: 'plata' }, { peinados: 'corto flequillo', barbas: 'candado bigote barba-corta', tocados: 'sombrero-ala-ancha', pieles: 'porcelana clara clara-calida' }),
+  A('colonial-dama', 'Dama colonial', 'hispanoamerica-colonial', [1520, 1810], 'f', 'alta', 'vestido-barroco mantilla collar-colgante zapatos-hebilla', { A: 'lana-negra borravino verde-botella azul-prusia', B: 'blanco-lino', C: 'oro plata', D: 'oro' }, { peinados: 'recogido', tocados: 'velo ninguno', pieles: 'porcelana clara clara clara-calida' }),
+  A('colonial-mestizo', 'Artesano mestizo colonial', 'hispanoamerica-colonial', [1550, 1820], 'm', 'baja', 'camisa-rotos chaleco-corto calzones-rodilla poncho-liso sandalias-cuero', { A: 'lana-parda nogal indigo alpaca-cafe', B: 'crudo', C: 'rojo-tierra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha gorro-lana', pieles: 'oliva oliva-clara canela bronce' }),
+  A('colonial-mujer-mestiza', 'Mujer mestiza colonial', 'hispanoamerica-colonial', [1550, 1820], 'f', 'baja', 'blusa-campesina falda-larga rebozo delantal-blanco zapatos-cuero', { A: 'azul-andino rojo-granza verde-musgo lana-parda', B: 'blanco-lino', C: 'blanco-lino', D: 'cobre' }, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: 'oliva oliva-clara canela bronce' }),
+];
+
+Object.assign(__e, { ATUENDOS_BASE });
 return __e;
 })();
 
@@ -1518,21 +1700,9 @@ Object.assign(__e, { ATUENDOS_COBERTURA });
 return __e;
 })();
 
-__m['datos/catalogo/atuendos/index'] = (() => {
+__m['datos/catalogo/atuendos/regiones'] = (() => {
 const __e = {};
-// Atuendos completos: una combinación de prendas del catálogo (prendas.js) típica de una región, una época,
-// un sexo y una clase social. Las épocas son años (negativos = antes de nuestra era) y aproximadas: los trajes
-// duraron más que sus reglas. La paleta nombra tintes de colores.js; el generador elige uno por letra.
-
-const { A } = __m['datos/catalogo/constructores'];
-const { ATUENDOS_AMPLIADOS } = __m['datos/catalogo/atuendos/ampliacion'];
-const { ATUENDOS_SIGLO20 } = __m['datos/catalogo/atuendos/siglo20'];
-const { ATUENDOS_MAS } = __m['datos/catalogo/atuendos/abrigo-gala-oficios'];
-const { ATUENDOS_MODA } = __m['datos/catalogo/atuendos/moda'];
-const { ATUENDOS_PUEBLOS } = __m['datos/catalogo/atuendos/pueblos'];
-const { ATUENDOS_INFANTILES } = __m['datos/catalogo/atuendos/infantiles'];
-const { ATUENDOS_EPOCAS } = __m['datos/catalogo/atuendos/epocas'];
-const { ATUENDOS_COBERTURA } = __m['datos/catalogo/atuendos/cobertura'];
+// Regiones de los atuendos: id → nombre para mostrar.
 
 const REGIONES = {
   egipto: 'Egipto antiguo', mesopotamia: 'Mesopotamia', grecia: 'Grecia antigua', roma: 'Roma', bizancio: 'Bizancio',
@@ -1547,152 +1717,30 @@ const REGIONES = {
   oceania: 'Oceanía (Australia, Nueva Zelanda y Melanesia)', 'mexico-regional': 'México regional', 'latinoamerica-moderna': 'Latinoamérica, 1850 a 1980', 'norteamerica-moderna': 'Estados Unidos y Canadá, 1840 a 1980', 'asia-sur-regional': 'India: trajes regionales', 'sudeste-regional': 'Sudeste asiático: trajes regionales',
 };
 
+Object.assign(__e, { REGIONES });
+return __e;
+})();
+
+__m['datos/catalogo/atuendos/index'] = (() => {
+const __e = {};
+// Atuendos completos: una combinación de prendas del catálogo (prendas.js) típica de una región, una época,
+// un sexo y una clase social. Las épocas son años (negativos = antes de nuestra era) y aproximadas: los trajes
+// duraron más que sus reglas. La paleta nombra tintes de colores.js; el generador elige uno por letra.
+
+const { ATUENDOS_BASE } = __m['datos/catalogo/atuendos/base'];
+const { ATUENDOS_AMPLIADOS } = __m['datos/catalogo/atuendos/ampliacion'];
+const { ATUENDOS_SIGLO20 } = __m['datos/catalogo/atuendos/siglo20'];
+const { ATUENDOS_MAS } = __m['datos/catalogo/atuendos/abrigo-gala-oficios'];
+const { ATUENDOS_MODA } = __m['datos/catalogo/atuendos/moda'];
+const { ATUENDOS_PUEBLOS } = __m['datos/catalogo/atuendos/pueblos'];
+const { ATUENDOS_INFANTILES } = __m['datos/catalogo/atuendos/infantiles'];
+const { ATUENDOS_EPOCAS } = __m['datos/catalogo/atuendos/epocas'];
+const { ATUENDOS_COBERTURA } = __m['datos/catalogo/atuendos/cobertura'];
+
+
+
 const ATUENDOS = [
-  // ===== Egipto =====
-  A('egipto-mujer-comun', 'Egipcia del pueblo', 'egipto', [-3000, -300], 'f', 'baja', 'kalasiris descalzo collar-cuentas', { A: 'blanco-lino crudo', B: 'rojo-ocre azul-celeste', C: 'azul-egipcio rojo-ocre', D: 'cobre' }, { peinados: 'bob largo-liso', pieles: 'oliva canela bronce' }),
-  A('egipto-mujer-noble', 'Dama egipcia', 'egipto', [-2600, -300], 'f', 'alta', 'kalasiris-plisada collar-usej sandalias-cuero brazaletes', { A: 'blanco-lino marfil', B: 'azul-egipcio verde-malaquita', C: 'azul-egipcio rojo-cartamo', D: 'oro' }, { peinados: 'peluca-egipcia bob', tocados: 'diadema nemes', pieles: 'oliva-clara oliva canela' }),
-  A('egipto-hombre-obrero', 'Egipcio del pueblo', 'egipto', [-3000, -300], 'm', 'baja', 'shenti descalzo', { A: 'blanco-lino crudo', B: 'crudo', C: 'crudo', D: 'cobre' }, { peinados: 'rapado corto', pieles: 'canela bronce cobre' }),
-  A('egipto-hombre-noble', 'Noble egipcio', 'egipto', [-2600, -300], 'm', 'alta', 'shenti-plisado collar-usej sandalias-cuero brazaletes', { A: 'blanco-lino marfil', B: 'azul-egipcio', C: 'oro rojo-cartamo', D: 'oro' }, { peinados: 'peluca-egipcia calvo', tocados: 'nemes ninguno', pieles: 'oliva canela bronce' }),
-  // ===== Mesopotamia =====
-  A('mesopotamia-hombre', 'Hombre sumerio', 'mesopotamia', [-3000, -500], 'm', 'media', 'kaunakes sandalias-cuero cuerda-franciscana', { A: 'lana-clara crudo', B: 'lana-parda', C: 'rojo-ocre', D: 'bronce' }, { peinados: 'rizos corto', barbas: 'barba-larga barba-completa', pieles: 'oliva oliva-clara canela' }),
-  A('mesopotamia-mujer', 'Mujer sumeria', 'mesopotamia', [-3000, -500], 'f', 'media', 'tunica-sumeria collar-cuentas sandalias-cuero', { A: 'lana-clara crudo azafran', B: 'indigo-claro', C: 'rojo-ocre indigo', D: 'oro bronce' }, { peinados: 'recogido largo-ondulado', tocados: 'diadema ninguno', pieles: 'oliva oliva-clara canela' }),
-  A('asiria-noble', 'Noble asirio', 'mesopotamia', [-900, -600], 'm', 'alta', 'tunica-sumeria manto-asirio sandalias-cuero brazaletes cinturon-cuero', { A: 'purpura-tiro lana-clara', B: 'azafran', C: 'azafran oro', D: 'oro' }, { peinados: 'rizos', barbas: 'barba-larga', tocados: 'diadema ninguno', pieles: 'oliva canela' }),
-  // ===== Grecia =====
-  A('grecia-mujer-peplos', 'Griega con peplo', 'grecia', [-800, -30], 'f', 'media', 'peplos cinta-pecho sandalias-cuero collar-cuentas', { A: 'blanco-lino crudo rojo-granza indigo-claro', B: 'azafran', C: 'azul-celeste rojo-granza', D: 'oro' }, { peinados: 'recogido corona-trenzas bob', tocados: 'diadema ninguno', pieles: 'clara-calida oliva-clara oliva' }),
-  A('grecia-mujer-quiton', 'Griega con quitón y manto', 'grecia', [-600, -30], 'f', 'alta', 'quiton-jonico himation-corto cinta-pecho sandalias-cuero collar-colgante brazaletes', { A: 'blanco-lino azafran verde-hoja', B: 'rojo-granza', C: 'indigo rojo-granza', D: 'oro' }, { peinados: 'recogido corona-trenzas', tocados: 'diadema ninguno', pieles: 'clara-calida oliva-clara oliva' }),
-  A('grecia-hombre-comun', 'Griego con quitón corto', 'grecia', [-800, -30], 'm', 'baja', 'quiton-corto cinturon-cuerda sandalias-cuero', { A: 'crudo lana-clara', B: 'lana-parda', C: 'rojo-ocre', D: 'bronce' }, { peinados: 'corto rizos', barbas: 'barba-corta barba-completa ninguna', pieles: 'oliva-clara oliva canela' }),
-  A('grecia-hombre-himation', 'Ciudadano griego', 'grecia', [-600, -30], 'm', 'media', 'himation sandalias-cuero', { A: 'blanco-lino crudo lana-clara indigo-claro', B: 'rojo-granza', C: 'indigo', D: 'oro' }, { peinados: 'corto rizos romano', barbas: 'barba-completa barba-corta', pieles: 'oliva-clara oliva canela' }),
-  A('grecia-hoplita', 'Hoplita', 'grecia', [-700, -150], 'm', 'media', 'quiton-corto lorica-escamas clamide sandalias-cuero cinturon-cuero', { A: 'rojo-granza lana-clara', B: 'bronce', C: 'bronce', D: 'bronce' }, { peinados: 'corto', barbas: 'barba-corta ninguna', tocados: 'casco-nasal', pieles: 'oliva oliva-clara' }),
-  // ===== Roma =====
-  A('roma-ciudadano', 'Ciudadano romano', 'roma', [-300, 400], 'm', 'media', 'tunica-romana toga caliga', { A: 'blanco-lino crudo', B: 'purpura-tiro rojo-granza', C: 'rojo-granza', D: 'oro' }, { peinados: 'romano corto', barbas: 'ninguna', pieles: 'oliva-clara oliva canela' }),
-  A('roma-senador', 'Senador romano', 'roma', [-100, 400], 'm', 'alta', 'tunica-romana toga-praetexta caliga', { A: 'blanco-lino marfil', B: 'purpura-tiro', C: 'purpura-tiro', D: 'oro' }, { peinados: 'romano corto', barbas: 'ninguna', pieles: 'oliva-clara oliva canela' }),
-  A('roma-plebeyo', 'Plebeyo romano', 'roma', [-300, 400], 'm', 'baja', 'tunica-plebeya cinturon-cuerda sandalias-cuero', { A: 'crudo lana-parda rojo-ocre', B: 'lana-parda', C: 'rojo-ocre', D: 'cobre' }, { peinados: 'rapado corto', barbas: 'ninguna barba-corta', pieles: 'oliva canela bronce' }),
-  A('roma-matrona', 'Matrona romana', 'roma', [-300, 400], 'f', 'alta', 'stola palla sandalias-cuero collar-colgante', { A: 'azafran rojo-granza verde-hoja blanco-lino', B: 'purpura-tiro', C: 'oro', D: 'oro' }, { peinados: 'recogido corona-trenzas', pieles: 'clara-calida oliva-clara oliva' }),
-  A('roma-mujer-comun', 'Romana del pueblo', 'roma', [-300, 400], 'f', 'baja', 'vestido-sencillo cinturon-cuerda sandalias-cuero', { A: 'crudo lana-parda rojo-ocre', B: 'crudo', C: 'rojo-ocre', D: 'cobre' }, { peinados: 'recogido bob', tocados: 'panuelo ninguno', pieles: 'oliva oliva-clara canela' }),
-  A('roma-legionario', 'Legionario', 'roma', [-100, 300], 'm', 'media', 'tunica-romana lorica-segmentata pteruges cinturon-cuero caliga', { A: 'rojo-granza', B: 'hierro', C: 'hierro', D: 'bronce' }, { peinados: 'rapado corto', tocados: 'casco-romano', pieles: 'oliva oliva-clara canela' }),
-  // ===== Bizancio =====
-  A('bizancio-noble', 'Noble bizantino', 'bizancio', [330, 1453], 'm', 'alta', 'tunica-bizantina clamide-bizantina zapatos-hebilla', { A: 'purpura-tiro azul-ultramar borravino', B: 'oro', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'barba-corta candado', tocados: 'diadema corona', pieles: 'oliva-clara oliva' }),
-  A('bizancio-dama', 'Dama bizantina', 'bizancio', [330, 1453], 'f', 'alta', 'tunica-bizantina dalmatica collar-imperial zapatos-hebilla', { A: 'purpura-tiro azul-ultramar', B: 'oro', C: 'oro', D: 'oro' }, { peinados: 'recogido', tocados: 'velo diadema', pieles: 'oliva-clara oliva' }),
-  // ===== Europa medieval =====
-  A('medieval-campesino', 'Campesino medieval', 'europa-medieval', [500, 1500], 'm', 'baja', 'camisa-medieval calzones-medievales polainas-lana zapatos-cuero cinturon-cuerda', { A: 'crudo lana-parda lana-clara verde-musgo', B: 'lana-parda', C: 'lana-parda', D: 'cobre' }, { peinados: 'flequillo corto rapado', barbas: 'ninguna barba-corta', tocados: 'capucha gorro-lana ninguno', pieles: 'porcelana clara clara-calida' }),
-  A('medieval-campesina', 'Campesina medieval', 'europa-medieval', [500, 1500], 'f', 'baja', 'cota-campesina delantal-campesino zuecos', { A: 'crudo lana-parda verde-musgo rojo-ocre', B: 'lana-clara', C: 'rojo-ocre', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo velo', pieles: 'porcelana clara clara-calida' }),
-  A('medieval-noble', 'Noble medieval', 'europa-medieval', [900, 1450], 'm', 'alta', 'camisa-medieval sobreveste calzas botas-cuero cinturon-cuero capa-medieval', { A: 'azul-ultramar rojo-cochinilla verde-botella borravino', B: 'indigo', C: 'oro plata', D: 'oro' }, { peinados: 'bob flequillo corto-raya', barbas: 'ninguna barba-corta', tocados: 'birrete boina ninguno', pieles: 'porcelana clara' }),
-  A('medieval-dama', 'Dama medieval', 'europa-medieval', [1000, 1450], 'f', 'alta', 'bliaut surcote cinturon-cuerda manto-largo zapatillas collar-colgante', { A: 'azul-ultramar rojo-cochinilla verde-botella purpura-lichen', B: 'blanco-lino', C: 'oro plata', D: 'oro' }, { peinados: 'trenzas-dos recogido largo-liso', tocados: 'velo diadema', pieles: 'porcelana clara' }),
-  A('medieval-burgues', 'Burgués medieval', 'europa-medieval', [1100, 1500], 'm', 'media', 'camisa-medieval jubon-medieval calzas zapatos-cuero cinturon-bolsa', { A: 'indigo verde-musgo rojo-granza lana-parda', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { peinados: 'bob flequillo', barbas: 'ninguna barba-corta', tocados: 'gorro-lana boina capucha', pieles: 'porcelana clara clara-calida' }),
-  A('monje-benedictino', 'Monje', 'europa-medieval', [500, 1600], 'm', 'baja', 'habito-monje cuerda-franciscana sandalias-cuero', { A: 'lana-negra lana-parda', B: 'lana-negra', C: 'lana-parda', D: 'cobre' }, { peinados: 'tonsura', barbas: 'ninguna barba-corta', pieles: 'porcelana clara clara-calida oliva-clara' }),
-  A('monje-franciscano', 'Fraile franciscano', 'europa-medieval', [1210, 1900], 'm', 'baja', 'habito-monje cuerda-franciscana sandalias-cuero', { A: 'lana-parda tabaco', B: 'lana-parda', C: 'crudo', D: 'crudo' }, { peinados: 'tonsura', barbas: 'barba-completa ninguna', tocados: 'capucha ninguno', pieles: 'clara clara-calida oliva-clara oliva' }),
-  A('monja', 'Monja', 'europa-medieval', [500, 1900], 'f', 'baja', 'habito-monje cuerda-franciscana sandalias-cuero', { A: 'lana-negra lana-parda', B: 'blanco-lino', C: 'blanco-lino', D: 'crudo' }, { peinados: 'recogido', tocados: 'velo', pieles: 'porcelana clara clara-calida' }),
-  A('clerigo', 'Clérigo', 'europa-medieval', [1000, 1950], 'm', 'media', 'sotana sobrepelliz zapatos-cuero', { A: 'negro-agalla lana-negra', B: 'blanco-lino', C: 'blanco-lino', D: 'plata' }, { peinados: 'corto tonsura', pieles: 'porcelana clara clara-calida oliva-clara' }),
-  A('caballero-medieval', 'Caballero', 'europa-medieval', [1000, 1450], 'm', 'alta', 'camisa-medieval lorica-escamas sobreveste calzas botas-cuero capa-medieval cinturon-cuero', { A: 'rojo-cochinilla azul-ultramar blanco-lino', B: 'hierro', C: 'plata', D: 'oro' }, { peinados: 'corto bob', barbas: 'ninguna barba-corta', tocados: 'casco-nasal ninguno', pieles: 'porcelana clara' }),
-  // ===== Germanos, celtas, vikingos =====
-  A('vikingo-hombre', 'Vikingo', 'germano', [750, 1100], 'm', 'media', 'tunica-vikinga bragas-holgadas cinturon-cuero capa-medieval botas-cuero', { A: 'rojo-granza indigo verde-musgo lana-parda', B: 'lana-parda', C: 'rojo-granza', D: 'bronce' }, { peinados: 'corto trenza-una', barbas: 'barba-larga barba-completa', tocados: 'casco-nasal ninguno', pieles: 'porcelana clara' }),
-  A('vikinga-mujer', 'Mujer vikinga', 'germano', [750, 1100], 'f', 'media', 'tunica-vikinga vestido-delantal-vikingo broche-ovalado zapatos-cuero', { A: 'indigo-claro crudo rojo-granza', B: 'verde-musgo rojo-granza', C: 'azul-celeste', D: 'bronce plata' }, { peinados: 'trenza-una recogido largo-liso', tocados: 'panuelo ninguno', pieles: 'porcelana clara' }),
-  A('celta-hombre', 'Celta', 'germano', [-500, 600], 'm', 'media', 'tunica-plebeya pantalones-celtas bratt-celta botas-cuero cinturon-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce oro' }, { peinados: 'largo-liso corto', barbas: 'bigote barba-corta', pieles: 'porcelana clara' }),
-  A('escoces-highlander', 'Highlander', 'germano', [1500, 1850], 'm', 'media', 'camisa-medieval kilt-plaid plaid-escoces zapatos-cuero cinturon-cuero', { A: 'rojo-granza verde-botella azul-prusia', B: 'verde-botella lana-negra', C: 'plata', D: 'plata' }, { peinados: 'corto largo-ondulado', barbas: 'ninguna bigote barba-corta', tocados: 'boina', pieles: 'porcelana clara' }),
-  // ===== Eslavo =====
-  A('eslavo-campesino', 'Campesino eslavo', 'eslavo', [900, 1920], 'm', 'baja', 'rubakha bragas-holgadas faja-huasa botas-cuero', { A: 'crudo blanco-lino rojo-ocre', B: 'rojo-granza', C: 'rojo-granza', D: 'rojo-granza' }, { peinados: 'bob flequillo corto', barbas: 'barba-completa barba-corta', tocados: 'ushanka gorra-plana ninguno', pieles: 'porcelana clara' }),
-  A('eslava-campesina', 'Campesina eslava', 'eslavo', [900, 1920], 'f', 'baja', 'rubakha-larga sarafan collar-cuentas botas-cuero', { A: 'rojo-granza indigo verde-hoja', B: 'blanco-lino', C: 'azafran', D: 'oro' }, { peinados: 'trenza-una coletas', tocados: 'kokoshnik panuelo', pieles: 'porcelana clara' }),
-  A('eslavo-boyardo', 'Boyardo', 'eslavo', [1000, 1700], 'm', 'alta', 'rubakha kaftan-eslavo faja-turbante botas-altas', { A: 'rojo-cochinilla azul-ultramar verde-botella', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'bob', barbas: 'barba-larga barba-completa', tocados: 'ushanka', pieles: 'porcelana clara' }),
-  // ===== Europa moderna =====
-  A('renacimiento-noble', 'Caballero renacentista', 'europa-moderna', [1480, 1620], 'm', 'alta', 'camisa-globo jubon-renacentista gregueescos calzas-largas zapatos-cuero gorguera capa-corta-ribete', { A: 'lana-negra borravino azul-plomo', B: 'carmin', C: 'oro', D: 'oro' }, { peinados: 'corto flequillo', barbas: 'barba-corta candado bigote', tocados: 'boina sombrero-ala-ancha', pieles: 'porcelana clara' }),
-  A('renacimiento-dama', 'Dama renacentista', 'europa-moderna', [1480, 1620], 'f', 'alta', 'vestido-renacentista gorguera collar-colgante zapatillas', { A: 'verde-botella azul-ultramar carmin borravino', B: 'oro', C: 'oro plata', D: 'oro' }, { peinados: 'recogido corona-trenzas', tocados: 'diadema velo ninguno', pieles: 'porcelana clara' }),
-  A('renacimiento-artesano', 'Artesano renacentista', 'europa-moderna', [1450, 1650], 'm', 'media', 'camisa-medieval chaleco-corto calzones-rodilla calzas-largas zapatos-cuero delantal-campesino', { A: 'lana-parda nogal verde-musgo indigo', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto flequillo', barbas: 'barba-corta bigote', tocados: 'boina gorra-plana', pieles: 'porcelana clara clara-calida' }),
-  A('renacimiento-campesina', 'Campesina europea', 'europa-moderna', [1450, 1800], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-blanco zuecos', { A: 'rojo-granza indigo verde-musgo', B: 'crudo', C: 'crudo', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: 'porcelana clara clara-calida' }),
-  A('barroco-caballero', 'Caballero barroco', 'europa-moderna', [1600, 1715], 'm', 'alta', 'camisa-blanca lazo-cuello casaca calzones-rodilla calzas-largas zapatos-hebilla capa-corta-ribete', { A: 'azul-ultramar rojo-cochinilla verde-botella lana-negra', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'peluca-barroca largo-ondulado', barbas: 'candado bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'porcelana clara' }),
-  A('barroca-dama', 'Dama barroca', 'europa-moderna', [1600, 1715], 'f', 'alta', 'vestido-barroco collar-colgante zapatos-hebilla chal-corto', { A: 'azul-plomo borravino verde-botella rosa-antiguo', B: 'blanco-lino', C: 'plata oro', D: 'plata' }, { peinados: 'rizos largo-ondulado recogido', pieles: 'porcelana clara clara' }),
-  A('siglo18-caballero', 'Caballero del siglo XVIII', 'europa-moderna', [1715, 1795], 'm', 'alta', 'camisa-blanca lazo-cuello chaleco-largo casaca calzones-rodilla calzas-largas zapatos-hebilla', { A: 'azul-prusia rosa-antiguo verde-agua borravino', B: 'marfil', C: 'plata oro', D: 'oro' }, { peinados: 'peluca-barroca', barbas: 'ninguna', tocados: 'tricornio bicornio ninguno', pieles: 'porcelana clara' }),
-  A('siglo18-dama', 'Dama del siglo XVIII', 'europa-moderna', [1715, 1795], 'f', 'alta', 'vestido-barroco chal-corto collar-colgante zapatos-hebilla', { A: 'rosa-antiguo azul-celeste verde-agua azafran', B: 'marfil', C: 'plata', D: 'plata' }, { peinados: 'peluca-barroca rizos recogido', pieles: 'porcelana clara' }),
-  A('siglo18-aldeano', 'Aldeano del siglo XVIII', 'europa-moderna', [1700, 1800], 'm', 'baja', 'camisa-medieval chaleco-corto calzones-rodilla calzas-largas zapatos-hebilla', { A: 'lana-parda nogal indigo', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto flequillo', barbas: 'ninguna bigote', tocados: 'tricornio gorra-plana', pieles: 'porcelana clara clara-calida' }),
-  // ===== Europa XIX–XX =====
-  A('xix-caballero', 'Caballero decimonónico', 'europa-xix', [1820, 1910], 'm', 'alta', 'camisa-blanca lazo-cuello chaleco-corto levita pantalon-recto zapatos-cuero', { A: 'lana-negra gris-pizarra azul-prusia', B: 'gris-ceniza', C: 'lana-negra', D: 'oro' }, { peinados: 'corto-raya corto', barbas: 'barba-completa patillas bigote ninguna', tocados: 'sombrero-copa bombin', pieles: 'porcelana clara' }),
-  A('xix-dama-imperio', 'Dama de talle imperio', 'europa-xix', [1795, 1825], 'f', 'alta', 'vestido-imperio chal-lana cinta-pecho zapatillas', { A: 'blanco-lino marfil rosa-palido', B: 'blanco-lino', C: 'azul-celeste', D: 'oro' }, { peinados: 'recogido rizos', pieles: 'porcelana clara' }),
-  A('xix-dama-victoriana', 'Dama victoriana', 'europa-xix', [1840, 1900], 'f', 'alta', 'vestido-victoriano collar-colgante zapatos-cuero', { A: 'borravino verde-botella azul-prusia lana-negra', B: 'blanco-lino', C: 'lana-negra', D: 'oro' }, { peinados: 'recogido', tocados: 'ninguno velo', pieles: 'porcelana clara' }),
-  A('xix-obrero', 'Obrero', 'europa-xix', [1820, 1930], 'm', 'baja', 'camisa-rotos chaleco-corto pantalon-recto botas-cuero cinturon-cuero', { A: 'lana-parda gris-pizarra azul-plomo', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto rapado', barbas: 'bigote barba-corta ninguna', tocados: 'gorra-plana bombin', pieles: 'porcelana clara clara-calida' }),
-  A('xix-campesina', 'Campesina del siglo XIX', 'europa-xix', [1800, 1930], 'f', 'baja', 'vestido-sencillo delantal-blanco chal-lana zapatos-cuero', { A: 'lana-parda azul-plomo verde-musgo rojo-ocre', B: 'blanco-lino', C: 'blanco-lino', D: 'cobre' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'porcelana clara clara-calida' }),
-  A('xix-burgues', 'Burgués de 1900', 'europa-xix', [1880, 1925], 'm', 'media', 'camisa-blanca lazo-cuello chaleco-corto chaqueta-corta pantalon-recto zapatos-cuero', { A: 'gris-pizarra lana-parda azul-plomo', B: 'marfil', C: 'lana-negra', D: 'plata' }, { peinados: 'corto-raya', barbas: 'bigote ninguna', tocados: 'bombin sombrero-copa', pieles: 'porcelana clara' }),
-  A('xix-mujer-trabajadora', 'Mujer de ciudad, 1900', 'europa-xix', [1880, 1930], 'f', 'media', 'blusa-campesina falda-larga delantal-blanco zapatos-cuero', { A: 'azul-plomo lana-parda borravino', B: 'blanco-lino', C: 'blanco-lino', D: 'cobre' }, { peinados: 'recogido', pieles: 'porcelana clara clara' }),
-  A('xix-marinero', 'Marinero', 'europa-xix', [1750, 1900], 'm', 'baja', 'camisa-rotos chaqueta-corta pantalon-recto bufanda-lana botas-cuero', { A: 'azul-prusia lana-parda crudo', B: 'blanco-lino', C: 'lana-negra', D: 'cobre' }, { peinados: 'corto', barbas: 'barba-corta barba-completa', tocados: 'boina gorra-plana ninguno', pieles: 'clara clara-calida oliva-clara' }),
-  // ===== Judío =====
-  A('askenazi-hombre', 'Judío askenazi', 'judio', [1600, 1940], 'm', 'media', 'camisa-blanca caftan-askenazi pantalon-recto botas-cuero', { A: 'lana-negra gris-pizarra', B: 'marfil', C: 'lana-negra', D: 'plata' }, { peinados: 'corto', barbas: 'barba-larga patillas barba-completa', tocados: 'gorra-plana kufi sombrero-copa', pieles: 'porcelana clara clara-calida oliva-clara' }),
-  A('hebreo-antiguo', 'Hebreo antiguo', 'judio', [-1200, 100], 'm', 'baja', 'tunica-hebrea manto-hebreo cinturon-cuerda sandalias-cuero', { A: 'crudo lana-clara lana-parda', B: 'indigo', C: 'indigo', D: 'cobre' }, { peinados: 'corto largo-ondulado', barbas: 'barba-completa barba-larga', tocados: 'panuelo ninguno', pieles: 'oliva-clara oliva canela' }),
-  A('hebrea-antigua', 'Hebrea antigua', 'judio', [-1200, 100], 'f', 'baja', 'tunica-hebrea manto-hebreo cinturon-cuerda sandalias-cuero collar-cuentas', { A: 'indigo-claro rojo-granza crudo', B: 'crudo', C: 'indigo', D: 'cobre' }, { peinados: 'trenzas-dos recogido', tocados: 'velo panuelo', pieles: 'oliva-clara oliva canela' }),
-  // ===== Medio Oriente =====
-  A('beduino', 'Beduino', 'medio-oriente', [600, 1950], 'm', 'media', 'thobe bisht faja-turbante sandalias-cuero', { A: 'blanco-lino crudo', B: 'lana-parda', C: 'oro lana-negra', D: 'oro' }, { peinados: 'corto', barbas: 'barba-corta bigote barba-completa', tocados: 'turbante', pieles: 'oliva canela bronce' }),
-  A('mujer-arabe', 'Mujer árabe', 'medio-oriente', [600, 1950], 'f', 'media', 'abaya zapatillas collar-colgante', { A: 'lana-negra indigo-profundo borravino', B: 'lana-negra', C: 'plata oro', D: 'plata' }, { peinados: 'recogido', tocados: 'velo panuelo', pieles: 'oliva-clara oliva canela' }),
-  A('otomano-noble', 'Noble otomano', 'medio-oriente', [1300, 1850], 'm', 'alta', 'camisa-medieval caftan-otomano sirwal faja-turbante zapatillas', { A: 'rojo-cochinilla azul-ultramar verde-esmeralda purpura-lichen', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'barba-completa bigote', tocados: 'turbante fez', pieles: 'oliva-clara oliva' }),
-  A('persa-comerciante', 'Comerciante persa', 'medio-oriente', [1000, 1900], 'm', 'media', 'camisa-medieval chaleco-beduino sirwal faja-turbante zapatillas', { A: 'indigo verde-hoja rojo-granza azafran', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'barba-corta barba-completa', tocados: 'turbante fez kufi', pieles: 'oliva oliva-clara canela' }),
-  A('otomana-dama', 'Dama otomana', 'medio-oriente', [1400, 1900], 'f', 'alta', 'caftan-otomano sirwal faja-turbante collar-colgante zapatillas', { A: 'rojo-cochinilla verde-esmeralda purpura-lichen azul-ultramar', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'largo-liso trenzas-dos', tocados: 'velo diadema', pieles: 'oliva-clara oliva' }),
-  // ===== África del norte =====
-  A('maghreb-hombre', 'Hombre del Magreb', 'africa-norte', [700, 1950], 'm', 'media', 'djellaba sirwal zapatillas', { A: 'crudo lana-parda indigo-claro gris-ceniza', B: 'crudo', C: 'indigo rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'barba-corta bigote', tocados: 'capucha fez turbante', pieles: 'oliva canela bronce' }),
-  A('maghreb-mujer', 'Mujer del Magreb', 'africa-norte', [700, 1950], 'f', 'media', 'chilaba zapatillas collar-colgante brazaletes', { A: 'indigo rojo-granza verde-hoja azafran', B: 'blanco-lino', C: 'oro plata', D: 'plata' }, { peinados: 'trenzas-dos recogido', tocados: 'velo panuelo', pieles: 'oliva canela bronce' }),
-  // ===== África occidental, oriental y austral =====
-  A('africa-oeste-hombre', 'Hombre de África occidental', 'africa-oeste', [900, 2000], 'm', 'media', 'boubou sirwal sandalias-cuero', { A: 'indigo azul-celeste blanco-lino azafran', B: 'blanco-lino', C: 'oro azafran', D: 'oro' }, { peinados: 'rapado corto', barbas: 'ninguna bigote', tocados: 'kufi ninguno', pieles: 'castana ebano-claro ebano' }),
-  A('africa-oeste-mujer', 'Mujer de África occidental', 'africa-oeste', [900, 2000], 'f', 'media', 'wrap-top kanga collar-cuentas sandalias-cuero', { A: 'indigo rojo-cartamo azafran verde-hoja', B: 'blanco-lino azafran', C: 'rojo-cartamo', D: 'oro' }, { peinados: 'trenzas-dos rizos', tocados: 'panuelo ninguno', pieles: 'castana ebano-claro ebano ebano-profundo' }),
-  A('ashanti-rey', 'Jefe ashanti', 'africa-oeste', [1500, 2000], 'm', 'alta', 'kente collares-zulu brazaletes sandalias-cuero', { A: 'azafran rojo-cartamo verde-hoja', B: 'indigo-profundo', C: 'oro', D: 'oro' }, { peinados: 'rapado corto', tocados: 'corona ninguno', pieles: 'ebano-claro ebano' }),
-  A('africa-mujer-kente', 'Mujer con kente', 'africa-oeste', [1500, 2000], 'f', 'alta', 'wrap-top kente-falda collar-cuentas sandalias-cuero', { A: 'azafran rojo-cartamo verde-hoja', B: 'indigo-profundo', C: 'oro', D: 'oro' }, { peinados: 'trenzas-dos rizos', tocados: 'panuelo ninguno', pieles: 'ebano-claro ebano ebano-profundo' }),
-  A('maasai', 'Maasái', 'africa-este-sur', [1600, 2000], 'm', 'media', 'shuka collares-zulu brazaletes-altos sandalias-cuero', { A: 'rojo-cartamo escarlata azul-ultramar', B: 'azul-ultramar lana-negra', C: 'rojo-cartamo', D: 'plata' }, { peinados: 'rapado rastas', pieles: 'ebano-claro ebano' }),
-  A('maasai-mujer', 'Mujer maasái', 'africa-este-sur', [1600, 2000], 'f', 'media', 'shuka collares-zulu brazaletes-altos sandalias-cuero', { A: 'rojo-cartamo azul-ultramar escarlata', B: 'azul-ultramar lana-negra', C: 'rojo-cartamo', D: 'plata' }, { peinados: 'rapado', pieles: 'ebano-claro ebano' }),
-  A('zulu-guerrero', 'Guerrero zulú', 'africa-este-sur', [1700, 1900], 'm', 'media', 'taparrabo-zulu collares-zulu brazaletes-altos descalzo', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'rapado corto', tocados: 'tocado-plumas ninguno', pieles: 'ebano-claro ebano' }),
-  A('zulu-mujer', 'Mujer zulú (representación genérica)', 'africa-este-sur', [1700, 1950], 'f', 'media', 'falda-cuero collar-ancho-cuentas brazaletes-altos descalzo', { A: 'cuero-claro rojo-ocre piel-guanaco', B: 'cuero', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'rapado corto', tocados: 'ninguno', pieles: 'ebano-claro ebano', conf: 'baja', nota: 'Representación genérica: no reproduce el isidwaba, el tocado isicholo ni los códigos de color de las cuentas, que cambian con la edad, el estado civil y la región.' }),
-  A('africa-dashiki', 'Dashiki', 'africa-oeste', [1960, 2000], 'm', 'media', 'dashiki pantalon-recto sandalias-cuero', { A: 'naranja-achiote verde-hoja azafran rojo-cartamo', B: 'lana-negra', C: 'lana-negra', D: 'oro' }, { peinados: 'afro rapado', barbas: 'bigote ninguna', tocados: 'kufi ninguno', pieles: 'castana ebano-claro ebano' }),
-  A('rafia-ceremonial', 'Danzante con falda de rafia', 'africa-oeste', [1000, 2000], 'm', 'media', 'falda-rafia collares-zulu brazaletes descalzo', { A: 'crudo barro', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'rapado', tocados: 'tocado-plumas ninguno', pieles: 'ebano-claro ebano' }),
-  // ===== Asia del Sur =====
-  A('india-hombre', 'Hombre de la India', 'asia-sur', [-500, 1950], 'm', 'baja', 'kurta dhoti sandalias-cuero', { A: 'blanco-lino crudo azafran', B: 'crudo', C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto rapado', barbas: 'bigote barba-corta ninguna', tocados: 'turbante ninguno', pieles: 'oliva canela bronce cobre' }),
-  A('india-mujer', 'Mujer de la India con sari', 'asia-sur', [-500, 2000], 'f', 'media', 'sari-falda choli sari-pallu brazaletes collar-colgante sandalias-cuero', { A: 'rojo-cartamo azafran verde-esmeralda azul-ultramar malva', B: 'azafran', C: 'oro', D: 'oro' }, { peinados: 'trenza-una recogido', pieles: 'oliva canela bronce cobre' }),
-  A('mogol-noble', 'Noble mogol', 'asia-sur', [1526, 1857], 'm', 'alta', 'kurta sherwani pyjama-indio faja-turbante zapatillas collar-imperial', { A: 'verde-esmeralda azul-ultramar rojo-cochinilla marfil', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'barba-corta bigote', tocados: 'turbante', pieles: 'oliva canela' }),
-  A('india-campesino-lungi', 'Campesino con lungi', 'asia-sur', [1000, 2000], 'm', 'baja', 'lungi camisa-rotos sandalias-cuero', { A: 'indigo rojo-granza verde-hoja', B: 'blanco-lino', C: 'blanco-lino', D: 'cobre' }, { peinados: 'rapado corto', barbas: 'bigote barba-corta', tocados: 'turbante ninguno', pieles: 'canela bronce cobre' }),
-  // ===== Asia oriental =====
-  A('japon-samurai', 'Samurái', 'asia-este', [1200, 1870], 'm', 'alta', 'kimono hakama haori obi geta', { A: 'indigo-profundo lana-negra gris-pizarra', B: 'lana-negra', C: 'blanco-lino', D: 'oro' }, { peinados: 'mono-chonmage', barbas: 'ninguna bigote', pieles: 'porcelana clara clara-calida' }),
-  A('japon-mujer-kimono', 'Mujer con kimono', 'asia-este', [1200, 1950], 'f', 'alta', 'kimono obi geta', { A: 'rojo-cartamo indigo verde-hoja malva rosa-cochinilla', B: 'blanco-lino', C: 'oro azafran', D: 'oro' }, { peinados: 'recogido mono-alto', pieles: 'porcelana clara clara-calida' }),
-  A('japon-campesino', 'Campesino japonés', 'asia-este', [1200, 1950], 'm', 'baja', 'tunica-plebeya pantalon-chino cinturon-cuerda geta', { A: 'indigo indigo-claro crudo', B: 'indigo-claro', C: 'crudo', D: 'cobre' }, { peinados: 'rapado mono-chonmage', tocados: 'sombrero-conico ninguno', pieles: 'clara clara-calida' }),
-  A('corea-mujer', 'Mujer coreana con hanbok', 'asia-este', [1400, 1950], 'f', 'media', 'hanbok-jeogori hanbok-chima zapatos-tela', { A: 'rosa-cochinilla verde-agua azul-celeste azafran', B: 'rojo-cartamo indigo', C: 'rojo-cartamo', D: 'oro' }, { peinados: 'recogido trenza-una', pieles: 'porcelana clara clara-calida' }),
-  A('corea-hombre', 'Hombre coreano con hanbok', 'asia-este', [1400, 1950], 'm', 'media', 'hanbok-jeogori hanbok-baji zapatos-tela', { A: 'blanco-lino azul-celeste crudo', B: 'indigo', C: 'indigo', D: 'plata' }, { peinados: 'mono-chonmage', barbas: 'bigote barba-corta ninguna', tocados: 'ninguno', pieles: 'porcelana clara clara-calida' }),
-  A('china-hanfu-hombre', 'Letrado chino', 'asia-este', [-200, 1640], 'm', 'alta', 'hanfu-pao faja-turbante zapatos-tela', { A: 'azul-celeste verde-jade rojo-cochinilla', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'mono-alto', barbas: 'barba-corta candado', pieles: 'clara clara-calida' }),
-  A('china-hanfu-mujer', 'Dama china con hanfu', 'asia-este', [-200, 1640], 'f', 'alta', 'hanfu-ruqun faja-turbante zapatos-tela', { A: 'rosa-cochinilla verde-jade azul-celeste rojo-cartamo', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'recogido mono-alto', pieles: 'porcelana clara clara-calida' }),
-  A('china-qing-campesino', 'Campesino chino', 'asia-este', [1640, 1930], 'm', 'baja', 'chaqueta-mao pantalon-chino zapatos-tela', { A: 'indigo crudo lana-negra', B: 'crudo', C: 'indigo', D: 'cobre' }, { peinados: 'trenza-una rapado', tocados: 'sombrero-conico ninguno', pieles: 'clara clara-calida oliva-clara' }),
-  A('china-cheongsam', 'Mujer con qipao', 'asia-este', [1920, 1960], 'f', 'media', 'cheongsam zapatos-tela', { A: 'rojo-cartamo verde-jade azul-celeste malva', B: 'blanco-lino', C: 'oro', D: 'oro' }, { peinados: 'bob recogido', pieles: 'porcelana clara clara-calida' }),
-  // ===== Sudeste asiático y Polinesia =====
-  A('sudeste-mujer-kebaya', 'Mujer con kebaya y sarong', 'sudeste-asiatico', [1400, 1980], 'f', 'media', 'kebaya sarong sandalias-cuero collar-colgante', { A: 'verde-jade rojo-cartamo azul-celeste malva', B: 'indigo-profundo rojo-granza', C: 'oro', D: 'oro' }, { peinados: 'recogido mono-alto', pieles: 'oliva canela bronce' }),
-  A('sudeste-hombre-sarong', 'Hombre con baju y sarong', 'sudeste-asiatico', [1400, 1980], 'm', 'media', 'baju-kurung sarong sandalias-cuero', { A: 'indigo verde-hoja rojo-granza', B: 'rojo-granza azafran', C: 'oro', D: 'oro' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'kufi ninguno', pieles: 'oliva canela bronce' }),
-  A('polinesia-hombre', 'Hombre polinesio', 'polinesia', [-1000, 1900], 'm', 'media', 'lava-lava tapa-manto guirnalda descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre lana-negra', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'corto mono-alto', tocados: 'tocado-plumas ninguno', pieles: 'canela bronce cobre' }),
-  A('polinesia-mujer', 'Mujer polinesia', 'polinesia', [-1000, 1900], 'f', 'media', 'top-fibra tapa-pareo guirnalda descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre lana-negra', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'largo-ondulado trenza-una', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
-  A('rapa-nui-hombre', 'Hombre rapanui', 'rapa-nui', [800, 1900], 'm', 'media', 'maro tapa-manto guirnalda descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'corto mono-alto', barbas: 'barba-corta ninguna', tocados: 'tocado-plumas ninguno', pieles: 'canela bronce cobre' }),
-  A('rapa-nui-mujer', 'Mujer rapanui', 'rapa-nui', [800, 1900], 'f', 'media', 'top-fibra tapa-pareo guirnalda descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { peinados: 'largo-ondulado trenza-una', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
-  // ===== Andes =====
-  A('inca-hombre', 'Hombre inca', 'andes', [1200, 1560], 'm', 'media', 'unku chumpi sandalias-cuero brazaletes', { A: 'rojo-cochinilla indigo crudo lana-parda', B: 'azafran crudo', C: 'azafran', D: 'oro' }, { peinados: 'flequillo corto', tocados: 'gorro-lana ninguno', pieles: 'canela bronce cobre' }),
-  A('inca-noble', 'Noble inca', 'andes', [1300, 1560], 'm', 'alta', 'unku chumpi tilmatli sandalias-cuero brazaletes-altos collar-colgante', { A: 'rojo-cochinilla azul-andino crudo', B: 'azafran', C: 'oro', D: 'oro' }, { peinados: 'flequillo', tocados: 'tocado-plumas diadema', pieles: 'canela bronce cobre' }),
-  A('inca-mujer', 'Mujer inca', 'andes', [1200, 1560], 'f', 'media', 'aqsu lliclla chumpi sandalias-cuero collar-cuentas', { A: 'rojo-cochinilla azul-andino lana-parda verde-andino', B: 'azafran crudo', C: 'azafran rojo-cochinilla', D: 'plata oro' }, { peinados: 'largo-liso trenzas-dos', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
-  A('andino-hombre', 'Campesino andino', 'andes', [1550, 2000], 'm', 'baja', 'camisa-rotos pantalon-recto poncho-andino sandalias-cuero', { A: 'rojo-cochinilla azul-andino lana-parda alpaca-cafe', B: 'azafran verde-andino', C: 'crudo', D: 'cobre' }, { peinados: 'corto flequillo', tocados: 'gorro-lana sombrero-bombin-andino', pieles: 'canela bronce cobre' }),
-  A('andina-mujer', 'Mujer andina con pollera', 'andes', [1550, 2000], 'f', 'baja', 'blusa-campesina pollera lliclla sandalias-cuero collar-cuentas', { A: 'rojo-cochinilla azul-andino verde-andino malva', B: 'azafran rosa-cochinilla', C: 'azafran', D: 'oro' }, { peinados: 'trenzas-dos', tocados: 'sombrero-bombin-andino ninguno', pieles: 'canela bronce cobre' }),
-  // ===== Mesoamérica =====
-  A('maya-mujer', 'Mujer maya', 'mesoamerica', [-500, 2000], 'f', 'media', 'huipil enagua-maya collar-cuentas descalzo', { A: 'blanco-lino algodon-crudo rojo-cochinilla', B: 'azul-egipcio rojo-cochinilla', C: 'azul-egipcio azafran', D: 'verde-jade' }, { peinados: 'trenzas-dos largo-liso', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
-  A('maya-noble', 'Noble maya', 'mesoamerica', [-300, 900], 'm', 'alta', 'maxtlatl tilmatli sandalias-cuero brazaletes-altos collar-usej', { A: 'azul-egipcio blanco-lino', B: 'verde-jade', C: 'verde-jade', D: 'verde-jade' }, { peinados: 'largo-liso', tocados: 'tocado-plumas diadema', pieles: 'canela bronce cobre' }),
-  A('azteca-hombre', 'Hombre azteca', 'mesoamerica', [1300, 1521], 'm', 'media', 'maxtlatl tilmatli sandalias-cuero', { A: 'blanco-lino algodon-crudo', B: 'rojo-cochinilla', C: 'rojo-cochinilla', D: 'verde-jade' }, { peinados: 'flequillo corto', tocados: 'ninguno', pieles: 'canela bronce cobre' }),
-  A('azteca-guerrero', 'Guerrero azteca', 'mesoamerica', [1300, 1521], 'm', 'alta', 'maxtlatl tilmatli sandalias-cuero brazaletes-altos collar-usej', { A: 'naranja-achiote rojo-cochinilla', B: 'verde-jade', C: 'verde-jade', D: 'oro' }, { peinados: 'flequillo', tocados: 'tocado-plumas', pieles: 'canela bronce cobre' }),
-  A('azteca-mujer', 'Mujer azteca', 'mesoamerica', [1300, 1521], 'f', 'media', 'huipil-largo cueitl collar-cuentas descalzo', { A: 'blanco-lino algodon-crudo', B: 'rojo-cochinilla', C: 'rojo-cochinilla', D: 'verde-jade' }, { peinados: 'coletas corona-trenzas', tocados: 'ninguno', pieles: 'canela bronce cobre' }),
-  // ===== Norteamérica y Ártico =====
-  A('llanuras-hombre', 'Hombre de las llanuras', 'norteamerica', [1500, 1900], 'm', 'media', 'camisa-gamuza leggings-gamuza mocasines cinturon-cuero collar-cuentas', { A: 'cuero-claro piel-guanaco', B: 'rojo-cartamo azul-ultramar', C: 'rojo-cartamo', D: 'azul-ultramar' }, { peinados: 'trenzas-dos largo-liso', tocados: 'tocado-plumas diadema ninguno', pieles: 'canela bronce cobre' }),
-  A('llanuras-mujer', 'Mujer de las llanuras', 'norteamerica', [1500, 1900], 'f', 'media', 'vestido-cuero-flecos leggings-gamuza mocasines collar-cuentas', { A: 'cuero-claro piel-guanaco', B: 'rojo-cartamo azul-ultramar', C: 'rojo-cartamo', D: 'azul-ultramar' }, { peinados: 'trenzas-dos largo-liso', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
-  A('pueblo-hombre', 'Hombre pueblo', 'norteamerica', [1000, 1900], 'm', 'media', 'tunica-plebeya pantalon-recto manta-pueblo mocasines collar-cuentas', { A: 'algodon-crudo blanco-lino', B: 'rojo-cartamo indigo', C: 'indigo', D: 'turquesa' }, { peinados: 'largo-liso corto', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
-  A('inuit', 'Inuit con parka', 'artico', [-1000, 1950], 'm', 'baja', 'parka pantalon-piel botas-piel', { A: 'piel-guanaco cuero lana-parda', B: 'piel-nutria', C: 'piel-nutria', D: 'crudo' }, { peinados: 'corto largo-liso', tocados: 'capucha ninguno', pieles: 'clara-calida oliva-clara oliva' }),
-  A('inuit-mujer', 'Mujer inuit con parka', 'artico', [-1000, 1950], 'f', 'baja', 'parka pantalon-piel botas-piel', { A: 'piel-guanaco cuero lana-parda', B: 'piel-nutria', C: 'piel-nutria', D: 'crudo' }, { peinados: 'trenzas-dos largo-liso', tocados: 'capucha ninguno', pieles: 'clara-calida oliva-clara oliva' }),
-  // ===== Chile y el cono sur =====
-  A('mapuche-mujer', 'Mujer mapuche', 'mapuche', [1500, 1950], 'f', 'media', 'chamal trariwe ukulla trapelacucha collar-cuentas descalzo', { A: 'lana-negra azul-andino', B: 'rojo-mapuche', C: 'rojo-mapuche', D: 'plata' }, { peinados: 'trenzas-dos', tocados: 'trarilonko', pieles: 'canela bronce cobre' }),
-  A('mapuche-hombre', 'Hombre mapuche', 'mapuche', [1500, 1950], 'm', 'media', 'camisa-rotos chiripa makun trariwe descalzo', { A: 'lana-negra alpaca-cafe lana-parda', B: 'rojo-mapuche', C: 'rojo-mapuche', D: 'plata' }, { peinados: 'largo-liso flequillo', tocados: 'trarilonko ninguno', pieles: 'canela bronce cobre' }),
-  A('huaso', 'Huaso chileno', 'chile-rural', [1750, 1990], 'm', 'media', 'camisa-rotos chaqueta-huasa manta-huasa pantalon-ajustado faja-huasa botas-cuero', { A: 'rojo-tierra lana-negra azul-plomo tabaco', B: 'blanco-lino rojo-granza', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'chupalla', pieles: 'clara-calida oliva-clara oliva' }),
-  A('huasa', 'Huasa chilena', 'chile-rural', [1750, 1990], 'f', 'media', 'blusa-campesina pollera-huacha chal-lana zapatos-cuero', { A: 'rojo-granza azul-prusia verde-hoja', B: 'blanco-lino', C: 'blanco-lino', D: 'plata' }, { peinados: 'trenzas-dos recogido', tocados: 'chupalla ninguno', pieles: 'clara-calida oliva-clara oliva' }),
-  A('roto-chileno', 'Roto chileno del siglo XIX', 'chile-rural', [1800, 1920], 'm', 'baja', 'camisa-rotos chaleco-corto pantalon-recto faja-huasa descalzo', { A: 'lana-parda umbra gris-pizarra', B: 'crudo', C: 'rojo-granza', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha gorra-plana', pieles: 'clara-calida oliva-clara oliva canela' }),
-  A('chilote', 'Campesino chilote', 'chile-rural', [1750, 1980], 'm', 'baja', 'camisa-rotos poncho-liso pantalon-recto botas-cuero', { A: 'lana-parda alpaca-cafe lana-negra', B: 'crudo', C: 'rojo-tierra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'gorro-lana boina', pieles: 'clara clara-calida oliva-clara' }),
-  A('chilota', 'Campesina chilota', 'chile-rural', [1750, 1980], 'f', 'baja', 'vestido-sencillo chal-lana delantal-blanco zuecos', { A: 'lana-parda alpaca-gris indigo', B: 'crudo', C: 'rojo-tierra', D: 'cobre' }, { peinados: 'trenza-una recogido', tocados: 'panuelo ninguno', pieles: 'clara clara-calida oliva-clara' }),
-  A('selknam-cazador', 'Cazador selk\'nam', 'patagonia-fueguina', [-6000, 1930], 'm', 'media', 'quillango taparrabo-cuero botas-piel', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { peinados: 'largo-liso corto', tocados: 'sombrero-conico ninguno', pieles: 'canela bronce cobre' }),
-  A('selknam-mujer', 'Mujer selk\'nam', 'patagonia-fueguina', [-6000, 1930], 'f', 'media', 'quillango botas-piel cuentas-largas', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { peinados: 'largo-liso', tocados: 'diadema ninguno', pieles: 'canela bronce cobre' }),
-  A('gaucho', 'Gaucho', 'rio-de-la-plata', [1750, 1950], 'm', 'baja', 'camisa-rotos chiripa poncho-liso faja-huasa botas-cuero', { A: 'lana-parda rojo-tierra azul-plomo alpaca-cafe', B: 'rojo-granza crudo', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto largo-liso', barbas: 'bigote barba-corta', tocados: 'sombrero-ala-ancha boina', pieles: 'clara-calida oliva-clara oliva' }),
-  A('gaucho-bombacha', 'Paisano con bombacha', 'rio-de-la-plata', [1850, 1990], 'm', 'media', 'camisa-blanca chaqueta-huasa bombachas faja-huasa botas-cuero', { A: 'lana-negra gris-pizarra tabaco kaki', B: 'blanco-lino', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'boina sombrero-ala-ancha', pieles: 'clara-calida oliva-clara oliva' }),
-  // ===== Hispanoamérica colonial =====
-  A('colonial-caballero', 'Caballero colonial', 'hispanoamerica-colonial', [1520, 1810], 'm', 'alta', 'camisa-blanca lazo-cuello chaleco-largo jubon-renacentista calzones-rodilla calzas-largas zapatos-hebilla capa-corta-ribete', { A: 'lana-negra borravino azul-plomo', B: 'blanco-lino', C: 'oro plata', D: 'plata' }, { peinados: 'corto flequillo', barbas: 'candado bigote barba-corta', tocados: 'sombrero-ala-ancha', pieles: 'porcelana clara clara-calida' }),
-  A('colonial-dama', 'Dama colonial', 'hispanoamerica-colonial', [1520, 1810], 'f', 'alta', 'vestido-barroco mantilla collar-colgante zapatos-hebilla', { A: 'lana-negra borravino verde-botella azul-prusia', B: 'blanco-lino', C: 'oro plata', D: 'oro' }, { peinados: 'recogido', tocados: 'velo ninguno', pieles: 'porcelana clara clara clara-calida' }),
-  A('colonial-mestizo', 'Artesano mestizo colonial', 'hispanoamerica-colonial', [1550, 1820], 'm', 'baja', 'camisa-rotos chaleco-corto calzones-rodilla poncho-liso sandalias-cuero', { A: 'lana-parda nogal indigo alpaca-cafe', B: 'crudo', C: 'rojo-tierra', D: 'cobre' }, { peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha gorro-lana', pieles: 'oliva oliva-clara canela bronce' }),
-  A('colonial-mujer-mestiza', 'Mujer mestiza colonial', 'hispanoamerica-colonial', [1550, 1820], 'f', 'baja', 'blusa-campesina falda-larga rebozo delantal-blanco zapatos-cuero', { A: 'azul-andino rojo-granza verde-musgo lana-parda', B: 'blanco-lino', C: 'blanco-lino', D: 'cobre' }, { peinados: 'trenzas-dos recogido', tocados: 'panuelo ninguno', pieles: 'oliva oliva-clara canela bronce' }),
+  ...ATUENDOS_BASE,
   ...ATUENDOS_AMPLIADOS,
   ...ATUENDOS_SIGLO20,
   ...ATUENDOS_MAS,
@@ -1705,7 +1753,8 @@ const ATUENDOS = [
 
 const ATUENDOS_POR_ID = Object.fromEntries(ATUENDOS.map((a) => [a.id, a]));
 
-Object.assign(__e, { REGIONES, ATUENDOS, ATUENDOS_POR_ID });
+Object.assign(__e, { ATUENDOS, ATUENDOS_POR_ID });
+__e.REGIONES = __m['datos/catalogo/atuendos/regiones'].REGIONES;
 return __e;
 })();
 
@@ -1938,23 +1987,12 @@ Object.assign(__e, { ETNIAS, ETNIAS_POR_ID });
 return __e;
 })();
 
-__m['datos/catalogo/colores/por-prenda'] = (() => {
+__m['datos/catalogo/colores/perfiles'] = (() => {
 const __e = {};
-// Catálogo de colores por prenda, con la probabilidad de cada color.
-//
-// Hay dos orígenes:
-//  1. PERFIL: la prenda tiene sus propios colores y pesos (los jeans solo en azules y grises; la camisa blanca casi
-//     siempre blanca; el calzado en cueros y negros). Los pesos son relativos: se normalizan a 100 %.
-//  2. ATUENDO: la prenda no tiene perfil propio y toma el color de la paleta del atuendo donde aparece (el chamal
-//     mapuche, el kimono…). Su probabilidad se calcula con lo que el generador hace de verdad: el reparto
-//     entre los atuendos que la llevan y, dentro de cada uno, entre los tintes de su letra de la paleta.
-// En los dos casos se descartan los tintes que no existían en el año pedido (el denim es posterior a 1873).
-//
-// Los pesos son una estimación razonada, no una estadística medida: sirven para que la ropa se vea verosímil y
-// para que se pueda ver y cambiar con qué frecuencia sale cada color.
+// Perfiles de color de las prendas: qué colores (con qué pesos) puede tener cada prenda en cada papel.
+// Un perfil es una lista [tinte, peso]; los grupos asignan perfiles a prendas por rol. Los pesos son una estimación
+// razonada, no una estadística medida.
 
-const { TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
-const { ATUENDOS } = __m['datos/catalogo/atuendos/index'];
 const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
 
 /** Perfiles reutilizables: nombre → [tinte, peso]. */
@@ -2150,6 +2188,30 @@ function perfilDe(prendaId, rol = 'principal') {
   return null;
 }
 
+Object.assign(__e, { PERFILES, IDS_DE_GRUPOS, perfilDe });
+return __e;
+})();
+
+__m['datos/catalogo/colores/distribucion'] = (() => {
+const __e = {};
+// Catálogo de colores por prenda, con la probabilidad de cada color.
+//
+// Hay dos orígenes:
+//  1. PERFIL: la prenda tiene sus propios colores y pesos (los jeans solo en azules y grises; la camisa blanca casi
+//     siempre blanca; el calzado en cueros y negros). Los pesos son relativos: se normalizan a 100 %.
+//  2. ATUENDO: la prenda no tiene perfil propio y toma el color de la paleta del atuendo donde aparece (el chamal
+//     mapuche, el kimono…). Su probabilidad se calcula con lo que el generador hace de verdad: el reparto
+//     entre los atuendos que la llevan y, dentro de cada uno, entre los tintes de su letra de la paleta.
+// En los dos casos se descartan los tintes que no existían en el año pedido (el denim es posterior a 1873).
+//
+// Los pesos son una estimación razonada, no una estadística medida: sirven para que la ropa se vea verosímil y
+// para que se pueda ver y cambiar con qué frecuencia sale cada color.
+
+const { TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
+const { ATUENDOS } = __m['datos/catalogo/atuendos/index'];
+const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
+const { perfilDe } = __m['datos/catalogo/colores/perfiles'];
+
 const disponible = (tinteId, anio) => {
   const t = TINTES_POR_ID[tinteId];
   return !!t && (anio === undefined || anio === null || (anio >= t.desde && anio <= t.hasta));
@@ -2231,7 +2293,7 @@ function muestrearColorLibre(prendaId, rol, azar, { anio, preferidos = [], refue
   return { id: elegido.id, nombre: elegido.nombre, hex: elegido.hex, pct: elegido.pct, origen: elegido.origen };
 }
 
-Object.assign(__e, { PERFILES, IDS_DE_GRUPOS, perfilDe, distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre });
+Object.assign(__e, { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre });
 return __e;
 })();
 
@@ -5202,7 +5264,7 @@ const __e = {};
 // `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
 // fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
 
-const { PIELES, CABELLOS } = __m['datos/catalogo/colores/tintes'];
+const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
 const { PRENDAS } = __m['datos/catalogo/prendas/index'];
 const { REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
@@ -5283,13 +5345,14 @@ return __e;
 __m['src/generador/consulta-catalogo'] = (() => {
 const __e = {};
 // Consulta del catálogo de atuendos.
-const { CABELLOS, PIELES, TINTES } = __m['datos/catalogo/colores/tintes'];
+const { CABELLOS, PIELES } = __m['datos/catalogo/colores/pieles-cabellos'];
+const { TINTES } = __m['datos/catalogo/colores/tintes'];
 const { PRENDAS } = __m['datos/catalogo/prendas/index'];
 const { ATUENDOS } = __m['datos/catalogo/atuendos/index'];
 const { BARBAS, PEINADOS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
 const { PATRONES_ID } = __m['src/nucleo/patrones'];
 const { ETNIAS } = __m['datos/catalogo/etnias/index'];
-const { PERFILES } = __m['datos/catalogo/colores/por-prenda'];
+const { PERFILES } = __m['datos/catalogo/colores/perfiles'];
 const { REGIONES } = __m['datos/catalogo/atuendos/index'];
 
 const contiene = (epoca, anio) => anio === undefined || anio === null || (anio >= epoca[0] && anio <= epoca[1]);
@@ -5343,7 +5406,7 @@ const __e = {};
 // Piel, cabello, etnia y estatura.
 const { esHex, luminancia, mezclar, variar } = __m['src/nucleo/color'];
 const { limitar } = __m['src/nucleo/numeros'];
-const { CABELLOS, PIELES } = __m['datos/catalogo/colores/tintes'];
+const { CABELLOS, PIELES } = __m['datos/catalogo/colores/pieles-cabellos'];
 const { ETNIAS, ETNIAS_POR_ID } = __m['datos/catalogo/etnias/index'];
 
 const SEXOS = { f: 'mujer', m: 'hombre' };
@@ -5514,7 +5577,7 @@ const { aclarar, hexAHsl, hexARgb, hslAHex, luminancia, mezclar, oscurecer, vari
 const { crearAzar } = __m['src/nucleo/azar'];
 const { limitar } = __m['src/nucleo/numeros'];
 const { TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
-const { distribucionColor, muestrearColor, muestrearColorLibre } = __m['datos/catalogo/colores/por-prenda'];
+const { distribucionColor, muestrearColor, muestrearColorLibre } = __m['datos/catalogo/colores/distribucion'];
 const { disponible } = __m['src/generador/consulta-catalogo'];
 
 const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2] = hexARgb(b); return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2; };
@@ -5894,11 +5957,13 @@ const __e = {};
 // descripción que `renderizar` dibuja. Con la misma semilla y las mismas opciones sale siempre lo mismo.
 
 const { crearAzar } = __m['src/nucleo/azar'];
-const { PIELES, CABELLOS, TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
+const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
+const { TINTES, TINTES_POR_ID } = __m['datos/catalogo/colores/tintes'];
 const { PRENDAS, PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
 const { ATUENDOS, REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { ETNIAS } = __m['datos/catalogo/etnias/index'];
-const { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre, perfilDe, PERFILES } = __m['datos/catalogo/colores/por-prenda'];
+const { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre } = __m['datos/catalogo/colores/distribucion'];
+const { perfilDe, PERFILES } = __m['datos/catalogo/colores/perfiles'];
 const { CORPULENCIAS, POSTURAS, POSE_FIRME, poseAleatoria, medidas } = __m['src/figura/cuerpo/cuerpo'];
 const { renderizar } = __m['src/dibujo/renderizar'];
 const { validarOpciones } = __m['src/generador/validacion'];

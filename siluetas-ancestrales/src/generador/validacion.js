@@ -2,7 +2,7 @@
 // `edad: 150`) lanza un Error que dice qué valores hay, en vez de caer en silencio en uno por defecto o
 // fallar más adelante con un mensaje que no ayuda. Es la misma forma que ya usan `etnia` y `atuendo`.
 
-import { PIELES, CABELLOS } from '../../datos/catalogo/colores/tintes.js';
+import { PIELES, CABELLOS } from '../../datos/catalogo/colores/pieles-cabellos.js';
 import { PRENDAS } from '../../datos/catalogo/prendas/index.js';
 import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { PEINADOS_ID, TOCADOS_ID } from '../figura/cabeza/cabeza.js';

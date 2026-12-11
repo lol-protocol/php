@@ -5,7 +5,7 @@ import { medidas } from '../src/figura/cuerpo/cuerpo.js';
 import { PRENDAS } from '../datos/catalogo/prendas/index.js';
 import { PRENDAS_MODA } from '../datos/catalogo/prendas/moda.js';
 import { generarPersona, generarSVG, renderizar, TOCADOS, PEINADOS, BARBAS } from '../src/index.js';
-import { distribucionColor } from '../datos/catalogo/colores/por-prenda.js';
+import { distribucionColor } from '../datos/catalogo/colores/distribucion.js';
 import { puntosDeRuta } from './ayuda.js';
 
 const K = { principal: '#5f7f9f', secundario: '#e6d8b0', ribete: '#8a3a2a', detalle: '#caa24a' };

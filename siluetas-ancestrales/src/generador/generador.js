@@ -2,11 +2,13 @@
 // descripción que `renderizar` dibuja. Con la misma semilla y las mismas opciones sale siempre lo mismo.
 
 import { crearAzar } from '../nucleo/azar.js';
-import { PIELES, CABELLOS, TINTES, TINTES_POR_ID } from '../../datos/catalogo/colores/tintes.js';
+import { PIELES, CABELLOS } from '../../datos/catalogo/colores/pieles-cabellos.js';
+import { TINTES, TINTES_POR_ID } from '../../datos/catalogo/colores/tintes.js';
 import { PRENDAS, PRENDAS_POR_ID } from '../../datos/catalogo/prendas/index.js';
 import { ATUENDOS, REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { ETNIAS } from '../../datos/catalogo/etnias/index.js';
-import { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre, perfilDe, PERFILES } from '../../datos/catalogo/colores/por-prenda.js';
+import { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre } from '../../datos/catalogo/colores/distribucion.js';
+import { perfilDe, PERFILES } from '../../datos/catalogo/colores/perfiles.js';
 import { CORPULENCIAS, POSTURAS, POSE_FIRME, poseAleatoria, medidas } from '../figura/cuerpo/cuerpo.js';
 import { renderizar } from '../dibujo/renderizar.js';
 import { validarOpciones } from './validacion.js';

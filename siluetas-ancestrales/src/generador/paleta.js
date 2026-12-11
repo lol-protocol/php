@@ -3,7 +3,7 @@ import { aclarar, hexAHsl, hexARgb, hslAHex, luminancia, mezclar, oscurecer, var
 import { crearAzar } from '../nucleo/azar.js';
 import { limitar } from '../nucleo/numeros.js';
 import { TINTES, TINTES_POR_ID } from '../../datos/catalogo/colores/tintes.js';
-import { distribucionColor, muestrearColor, muestrearColorLibre } from '../../datos/catalogo/colores/por-prenda.js';
+import { distribucionColor, muestrearColor, muestrearColorLibre } from '../../datos/catalogo/colores/distribucion.js';
 import { disponible } from './consulta-catalogo.js';
 
 const distanciaColor = (a, b) => { const [r1, g1, b1] = hexARgb(a), [r2, g2, b2] = hexARgb(b); return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2; };

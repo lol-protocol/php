@@ -1,11 +1,12 @@
 // Consulta del catálogo de atuendos.
-import { CABELLOS, PIELES, TINTES } from '../../datos/catalogo/colores/tintes.js';
+import { CABELLOS, PIELES } from '../../datos/catalogo/colores/pieles-cabellos.js';
+import { TINTES } from '../../datos/catalogo/colores/tintes.js';
 import { PRENDAS } from '../../datos/catalogo/prendas/index.js';
 import { ATUENDOS } from '../../datos/catalogo/atuendos/index.js';
 import { BARBAS, PEINADOS, TOCADOS } from '../figura/cabeza/cabeza.js';
 import { PATRONES_ID } from '../nucleo/patrones.js';
 import { ETNIAS } from '../../datos/catalogo/etnias/index.js';
-import { PERFILES } from '../../datos/catalogo/colores/por-prenda.js';
+import { PERFILES } from '../../datos/catalogo/colores/perfiles.js';
 import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
 
 const contiene = (epoca, anio) => anio === undefined || anio === null || (anio >= epoca[0] && anio <= epoca[1]);

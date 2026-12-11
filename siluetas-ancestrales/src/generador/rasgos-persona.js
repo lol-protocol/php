@@ -1,7 +1,7 @@
 // Piel, cabello, etnia y estatura.
 import { esHex, luminancia, mezclar, variar } from '../nucleo/color.js';
 import { limitar } from '../nucleo/numeros.js';
-import { CABELLOS, PIELES } from '../../datos/catalogo/colores/tintes.js';
+import { CABELLOS, PIELES } from '../../datos/catalogo/colores/pieles-cabellos.js';
 import { ETNIAS, ETNIAS_POR_ID } from '../../datos/catalogo/etnias/index.js';
 
 export const SEXOS = { f: 'mujer', m: 'hombre' };

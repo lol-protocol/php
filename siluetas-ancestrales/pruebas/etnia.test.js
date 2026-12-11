@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generarPersona, generarSVG, ETNIAS, buscarAtuendos, PIELES } from '../src/index.js';
 import { REGIONES, ATUENDOS_POR_ID } from '../datos/catalogo/atuendos/index.js';
-import { CABELLOS } from '../datos/catalogo/colores/tintes.js';
+import { CABELLOS } from '../datos/catalogo/colores/pieles-cabellos.js';
 import { PEINADOS } from '../src/figura/cabeza/cabeza.js';
 import { medidas } from '../src/figura/cuerpo/cuerpo.js';
 import { luminancia } from '../src/nucleo/color.js';
