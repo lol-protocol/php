@@ -14,7 +14,7 @@ Aplicación web estática que compone música infinita a partir de MIDI analizad
 
 ## Arquitectura (`js/`)
 - Música: `teoria.js` (notas, escalas), `analisis.js` (MIDI a frases, acordes y tonalidad), `midi.js` (leer y escribir MIDI).
-- Compositor: `generador.js` (clase `Generador` y API pública), con datos y piezas en `azar.js` (semilla), `estilos.js`, `baterias.js`, `progresiones.js`, `patrones.js` y `voces.js`. `VERSION` sube cuando una misma semilla pasa a sonar distinta.
+- Compositor: `generador.js` (clase `Generador`: estado, configuración, avance en el tiempo y API pública). Sus métodos están en `secciones.js`, `frases.js`, `melodia.js`, `variacion.js` y `arreglo.js` (cada uno exporta `{ metodos }`, que `generador.js` enchufa al prototipo), y las cadenas de Markov en `modelo.js`. Datos y piezas: `azar.js` (semilla), `estilos.js`, `baterias.js`, `progresiones.js`, `patrones.js` y `voces.js`. `VERSION` sube cuando una misma semilla pasa a sonar distinta.
 - Sonido: `sintetizador.js`, `sf2.js` (SoundFont), `dsp.js` (mezcla, reverb, nivelador), `planificador.js`, `flac.js`, `exportar.js`.
 - Interfaz: `app.js` (arranque), `visualizador.js` y `visual-puro.js` (diez visualizaciones), `panel-visual.js`, `panel-sesiones.js`, `sesiones.js`, `almacen.js` (guardado en el navegador), `ejemplos.js` (melodías de dominio público).
 

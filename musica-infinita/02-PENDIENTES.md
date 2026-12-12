@@ -19,8 +19,7 @@ Medidas con la rama `master`. Hay que partirlos donde tenga sentido, sin mover n
 | `js/dsp.js` | 368 |
 | `js/analisis.js` | 362 |
 
-- 🟡 `js/generador.js` (clase `Generador`): el PR de partirla en métodos por tema puede estar abierto o ya fusionado; mira `gh api repos/lol-protocol/php/pulls?state=all` antes de empezar. Si se fusionó, actualiza `00-CONTEXTO_IA.md`.
-- 🟢 Los módulos que salgan de ahí (`secciones`, `frases`, `melodia`, `arreglo`) siguen sobre 100 líneas: partirlos exige tocar la lógica de métodos largos.
+- 🟢 La clase `Generador` ya se repartió en módulos de métodos (#932), pero `secciones.js`, `frases.js`, `melodia.js` y `arreglo.js` (144 a 154 líneas) siguen sobre 100: partirlos exige tocar la lógica de métodos largos.
 
 ## 🟡 Despliegue
 - 🟡 `despliegue/desplegar-vps.sh` no se probó contra un VPS real: no sé el servidor ni la ruta. Prueba primero la simulación (sin argumentos) en el servidor.
