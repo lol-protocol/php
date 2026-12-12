@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Aplica las migraciones pendientes de database/migraciones/, en orden.
+ * Aplica las migraciones pendientes de datos/estaticos/migraciones/, en orden.
  *
  * Uso:
  *   php bin/migrar.php              en cada despliegue; si la base esta al dia no hace nada

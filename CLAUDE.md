@@ -24,7 +24,7 @@ Varias sesiones trabajan a la vez, y ya pasó que dos hicieron lo mismo o que do
 - **Abre los PR en borrador, y no los fusiones por tu cuenta:** fusionar lo decide la persona.
 - **No apiles un PR sobre la rama de otro que siga abierto.** Al fusionar el primero con squash, el segundo queda con conflicto en todo lo que los dos cambiaron (pasó con #223 y #224). Abre el segundo cuando el primero esté en `master`. Si no puedes esperar, déjalo en borrador con la base en `master`, y cuando el primero se fusione, trae `master` a su rama con un merge y resuelve los conflictos antes de pedir que lo fusionen.
 - **Si ya hay un PR que hace lo mismo,** no abras otro en paralelo: aporta ahí, o cierra el tuyo diciendo por qué.
-- **Migraciones numeradas** (`cobros-ingresos-funnels/database/migraciones/NNN_*.sql`): antes de crear una, mira el último número en `master` y en los PR y ramas abiertos.
+- **Migraciones numeradas** (`cobros-ingresos-funnels/datos/estaticos/migraciones/NNN_*.sql`): antes de crear una, mira el último número en `master` y en los PR y ramas abiertos.
 
 ## Decisiones de la persona (no las cambies sin preguntar)
 
