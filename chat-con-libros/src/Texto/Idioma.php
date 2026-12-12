@@ -218,54 +218,26 @@ final class Idioma
 
     // ---- preguntas y respuestas ---------------------------------------------------------------
 
-    /**
-     * Qué se está preguntando, si es de las preguntas que se contestan con reglas: «saludo»,
-     * «ayuda», «autor», «titulo» o «resumen»; null si hay que buscar en el libro.
-     */
+    /** Qué se está preguntando si se contesta con reglas («saludo», «ayuda»…), o null (ver Intenciones). */
     public function intencion(string $pregunta): ?string
     {
-        $q = trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', ' ', $this->normalizar($pregunta)));
-        if ($q === '') {
-            return null;
-        }
-        $cjk = $this->escritura === 'cjk';
-        $texto = $cjk ? str_replace(' ', '', $q) : " $q ";
-        $coincide = function (string $clave, bool $alInicio) use ($texto, $cjk): bool {
-            foreach (self::lista($this->datos[$clave] ?? '') as $frase) {
-                $f = $cjk ? str_replace(' ', '', $frase) : " $frase ";
-                if ($alInicio ? str_starts_with($texto, $f) : str_contains($texto, $f)) {
-                    return true;
-                }
-            }
-            return false;
-        };
-        return match (true) {
-            $coincide('intencion.saludo.inicio', true) => 'saludo',
-            $coincide('intencion.ayuda.contiene', false) => 'ayuda',
-            $coincide('intencion.autor.contiene', false) => 'autor',
-            $coincide('intencion.titulo.contiene', false) => 'titulo',
-            $coincide('intencion.resumen.inicio', true), $coincide('intencion.resumen.contiene', false) => 'resumen',
-            default => null,
-        };
+        return Intenciones::de($this, $pregunta);
+    }
+
+    /** «por-que», «quien», «donde» o «defecto» (ver Intenciones). */
+    public function tipoDePregunta(string $pregunta): string
+    {
+        return Intenciones::tipo($this, $pregunta);
     }
 
     /**
-     * Qué se pregunta, para presentar la respuesta: «por-que», «quien», «donde» o «defecto» (otra cosa). Compara con las frases
-     * de intencion.por-que.contiene, intencion.quien.contiene e intencion.donde.contiene del perfil.
+     * Las frases de una clave del perfil («intencion.saludo.inicio»…), ya normalizadas.
+     *
+     * @return list<string>
      */
-    public function tipoDePregunta(string $pregunta): string
+    public function frases(string $clave): array
     {
-        $q = trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', ' ', $this->normalizar($pregunta)));
-        $cjk = $this->escritura === 'cjk';
-        $texto = $cjk ? str_replace(' ', '', $q) : " $q ";
-        foreach (['por-que', 'quien', 'donde'] as $tipo) {
-            foreach (self::lista($this->datos["intencion.$tipo.contiene"] ?? '') as $frase) {
-                if (str_contains($texto, $cjk ? str_replace(' ', '', $frase) : " $frase ")) {
-                    return $tipo;
-                }
-            }
-        }
-        return 'defecto';
+        return self::lista($this->datos[$clave] ?? '');
     }
 
     /**
