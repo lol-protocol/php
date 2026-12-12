@@ -1,8 +1,7 @@
 <?php
 /* Expects $tipo, $id, $motivos (key => label), $errores (field => message) and $valores (what was sent, to fill the form again). */
 $valor = static fn(string $campo): string => (string)($valores[$campo] ?? '');
-$error = static fn(string $campo): string => isset($errores[$campo])
-    ? '<p class="meta" id="error-' . esc($campo) . '" role="alert">' . esc($errores[$campo]) . '</p>' : '';
+include __DIR__ . '/../_partials/error-de-campo.php';
 ?>
 <?php ob_start(); ?>
 <h1><?= esc(t('retiro.titulo')) ?></h1>
