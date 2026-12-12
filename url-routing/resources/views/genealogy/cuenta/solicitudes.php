@@ -24,9 +24,7 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
 <?php endif; ?>
 <?php foreach ($solicitudes as $s): ?>
 <section>
-<?php $dias = intdiv(time() - (int)strtotime((string)$s['creado_en']), 86400); ?>
-    <h2>Solicitud n.º <?= esc($s['id']) ?> · <?= esc($estados[$s['estado']] ?? $s['estado']) ?><?php if ($s['estado'] === 'pendiente'): ?>
-        <span class="meta">· <?= $dias === 0 ? 'llegó hoy' : ($dias === 1 ? 'espera hace 1 día' : 'espera hace ' . $dias . ' días') ?></span><?php endif; ?></h2>
+    <h2>Solicitud n.º <?= esc($s['id']) ?> · <?= esc($estados[$s['estado']] ?? $s['estado']) ?><?php if ($s['estado'] === 'pendiente'): $creadoEn = $s['creado_en']; include __DIR__ . '/../_partials/espera.php'; endif; ?></h2>
     <dl class="ficha">
         <dt>Persona</dt><dd><a href="<?= esc(enlace('persona', $s['persona_id'])) ?>"><?= esc(enlace('persona', $s['persona_id'])) ?></a></dd>
         <dt>Pide</dt><dd><?= esc(SolicitudRepository::DERECHOS[$s['derecho']] ?? $s['derecho']) ?></dd>
