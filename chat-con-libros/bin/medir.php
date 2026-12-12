@@ -25,11 +25,11 @@ use ChatLibros\Busqueda\AjustesDeBusqueda;
 use ChatLibros\Chat\Conversador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
+use ChatLibros\Medicion\Aciertos;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
 
-const MAX_CAPITULOS_CORRECTOS = 3;
 
 /** @return array{0:list<string>, 1:string, 2:bool} los pares libro/preguntas, el modo y si se pide el detalle */
 function leerArgumentos(array $argv): array
@@ -53,39 +53,8 @@ function leerArgumentos(array $argv): array
     return [$archivos, $modo, $detalle];
 }
 
-/** El texto plegado y rodeado de espacios, para buscar palabras enteras (en chino y japonés, para buscar la secuencia). */
-function plano(string $texto, Idioma $idioma): string
-{
-    $plegado = Normalizador::texto($texto);
-    return $idioma->escritura === 'cjk'
-        ? (string) preg_replace('/\s+/u', '', $plegado)
-        : ' ' . trim((string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', $plegado)) . ' ';
-}
 
-function contiene(string $textoPlano, string $clave, Idioma $idioma): bool
-{
-    $c = plano($clave, $idioma);
-    return trim($c) !== '' && str_contains($textoPlano, $c);
-}
 
-/**
- * @param list<string> $claves
- * @return list<string> los capítulos del libro en que aparece alguna de las claves
- */
-function capitulosCorrectos(Libro $libro, array $claves, Idioma $idioma): array
-{
-    $capitulos = [];
-    foreach ($libro->pasajes as $pasaje) {
-        $t = plano($pasaje['texto'], $idioma);
-        foreach ($claves as $clave) {
-            if (contiene($t, $clave, $idioma)) {
-                $capitulos[$pasaje['capitulo']] = true;
-                break;
-            }
-        }
-    }
-    return array_keys($capitulos);
-}
 
 [$archivos, $modo, $detalle] = leerArgumentos($argv);
 $filas = [];
@@ -109,8 +78,8 @@ for ($i = 0; $i < count($archivos); $i += 2) {
     foreach (Lineas::utiles((string) file_get_contents($archivos[$i + 1])) as $linea) {
         [$pregunta, $claves] = array_pad(explode("\t", $linea, 2), 2, '');
         $claves = array_values(array_filter(array_map('trim', explode('|', $claves)), static fn (string $c): bool => $c !== ''));
-        $correctos = capitulosCorrectos($libro, $claves, $idioma);
-        if ($claves === [] || $correctos === [] || count($correctos) > MAX_CAPITULOS_CORRECTOS) {
+        $correctos = Aciertos::capitulosCorrectos($libro, $claves, $idioma);
+        if ($claves === [] || $correctos === [] || count($correctos) > Aciertos::MAX_CAPITULOS_CORRECTOS) {
             $descartadas++;
             fwrite(STDERR, "  descartada ($nombre): " . count($correctos) . " capítulos con la clave — $pregunta\n");
             continue;
@@ -124,9 +93,9 @@ for ($i = 0; $i < count($archivos); $i += 2) {
         $ok3 = array_intersect(array_column($resultados, 'capitulo'), $correctos) !== [];
         $okClave = false;
         if ($primero !== null) {
-            $t = plano($primero['texto'], $idioma);
+            $t = Aciertos::plano($primero['texto'], $idioma);
             foreach ($claves as $clave) {
-                $okClave = $okClave || contiene($t, $clave, $idioma);
+                $okClave = $okClave || Aciertos::contiene($t, $clave, $idioma);
             }
         }
         $cap1 += (int) $ok1;
