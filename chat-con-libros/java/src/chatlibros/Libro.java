@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Port de src/Libro.php: un libro en texto plano, dividido en pasajes con su capítulo y con el idioma en que está
+ * Port de src/Libros/Libro.php: un libro en texto plano, dividido en pasajes con su capítulo y con el idioma en que está
  * escrito (el que dice «Idioma: fr», o el que se detecta por el texto). Entiende «Título:», «Autor:» y «Capítulo»
  * en el idioma de cualquier perfil.
  */
@@ -124,7 +124,7 @@ public record Libro(String titulo, String autor, List<Pasaje> pasajes, String id
     }
 
     public static Libro desdeArchivo(Path ruta) throws IOException {
-        String texto = Normaliza.leer(ruta);
+        String texto = Normalizador.leer(ruta);
         if (texto == null) {
             throw new NoSuchFileException(ruta.toString());
         }

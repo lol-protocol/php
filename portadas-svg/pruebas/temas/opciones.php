@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-/** Pruebas de la lectura de las opciones del CLI y de los ayudantes de archivos y números. Las funciones auxiliares están en ../ayudas.php. */
+use PortadasSvg\Apoyo\Archivos;
+use PortadasSvg\Apoyo\Numeros;
+use PortadasSvg\Cli\Opciones;
+use PortadasSvg\Cli\UsoIncorrecto;
+use PortadasSvg\Salida\Generador;
 
-use PortadasSvg\Archivos;
-use PortadasSvg\Generador;
-use PortadasSvg\Numeros;
-use PortadasSvg\Opciones;
-use PortadasSvg\UsoIncorrecto;
+/** Pruebas de la lectura de las opciones del CLI y de los ayudantes de archivos y números. Las funciones auxiliares están en ../ayudas/. */
+
 
 /**
  * El mensaje con que Opciones rechaza estos argumentos, o '' si los acepta.
@@ -133,5 +134,16 @@ return [
             file_put_contents("$dir/bien.svg", $svg('<defs><linearGradient id="g"><stop offset="0"/></linearGradient></defs><rect width="10" height="10" fill="url(#g)"/><use xlink:href="#g"/>'));
             verdadero(libroDeEjemplo(['imagen' => "$dir/bien.svg"])->imagen !== null, 'un SVG con referencias internas vale');
         });
+    },
+
+    'Numeros lee decimales con punto o coma y rechaza todo lo demás' => function (): void {
+        igual(5.6, Numeros::decimal('5,6'));
+        igual(5.6, Numeros::decimal('5.6'));
+        igual(0.0, Numeros::decimal('0'));
+        igual(null, Numeros::decimal('-5')); // sin signo, salvo que se pida
+        igual(-45.5, Numeros::decimal('-45,5', true));
+        foreach (['', 'abc', '1.000,5', '1e3', ' 5', '5 ', '5,', ',5', '--5'] as $malo) {
+            igual(null, Numeros::decimal($malo, true));
+        }
     },
 ];

@@ -19,7 +19,7 @@ class RetiroRendimientoTest extends TestCase
     private const PERSONAS = 3000;
     private const PEDIDOS = 400;
 
-    private function catalogo(): \App\Support\Database
+    private function catalogo(): \App\Support\Datos\Database
     {
         $db = TestDatabases::fresh('sqlite', 'genealogy');
         $pdo = $db->pdo();
@@ -62,7 +62,7 @@ class RetiroRendimientoTest extends TestCase
         $pdo->sqliteCreateFunction('octet_length', static function (?string $texto) use (&$llamadas): ?int {
             $llamadas++;
 
-            return \App\Support\Database::bytes($texto);
+            return \App\Support\Datos\Database::bytes($texto);
         }, 1);
 
         $filas = (new PersonaRepository($db, Privacidad::publica()))->buscar('', 50);

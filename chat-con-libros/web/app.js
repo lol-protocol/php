@@ -4,7 +4,7 @@
 const MAX_TURNOS = 3;
 const API = 'api.php';
 
-// Los textos de la página vienen del servidor, en el idioma del libro elegido (datos/idiomas/<código>.tsv).
+// Los textos de la página vienen del servidor, en el idioma del libro elegido (datos/estaticos/idiomas/<código>.tsv).
 let textos = {};
 let idiomaActual = 'es';
 

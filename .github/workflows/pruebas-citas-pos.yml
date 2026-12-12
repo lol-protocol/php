@@ -36,7 +36,7 @@ jobs:
 
       - name: Los scripts compilan
         run: |
-          for f in citas-pos/bin/*.php citas-pos/bin/lib/*.php citas-pos/pruebas/*.php; do php -l "$f"; done
+          find citas-pos/bin citas-pos/src citas-pos/pruebas -name "*.php" -not -path "*/node_modules/*" | sort | while read -r f; do php -l "$f" || exit 1; done
 
       - name: Pruebas de los validadores y del generador
         run: php citas-pos/pruebas/ejecutar.php
@@ -44,10 +44,10 @@ jobs:
       - name: Paleta (categorías, contraste y colores confundibles)
         run: php citas-pos/bin/comprobar-paleta.php
 
-      - name: prototipo/index.html al día con el generador
+      - name: generado/prototipo.html al día con el generador
         run: php citas-pos/bin/prototipo.php --comprobar
 
-      - name: salida/ (piezas del correo y del sitio) al día con el generador
+      - name: generado/piezas/ (piezas del correo y del sitio) al día con el generador
         run: php citas-pos/bin/render.php --comprobar
 
       - name: Citas con ficha completa y ninguna verificada sin fuentes
@@ -57,7 +57,7 @@ jobs:
         run: php citas-pos/bin/comprobar-revisiones.php
 
   # El comportamiento de «Adivina la categoría» y una auditoría de accesibilidad con axe-core, en Chromium.
-  # Lee salida/, que el job de arriba comprueba que esté al día.
+  # Lee generado/, que el job de arriba comprueba que esté al día.
   navegador:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

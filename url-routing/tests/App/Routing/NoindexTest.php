@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tests\App\Routing;
 
 use App\Routing\ConfigValidator;
-use App\Support\Router;
+use App\Support\Rutas\Router;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

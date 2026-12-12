@@ -1,49 +1,28 @@
 // LocalizationManager: the interface language, its strings, plural forms, numbers and units.
 
 class LocalizationManager {
-    static LANGUAGE_NAMES = {
-        'en': 'English', 'es': 'Español', 'fr': 'Français', 'de': 'Deutsch',
-        'zh': '中文', 'ja': '日本語', 'pt': 'Português', 'ru': 'Русский',
-        'ar': 'العربية', 'ko': '한국어', 'it': 'Italiano', 'nl': 'Nederlands',
-        'tr': 'Türkçe', 'hi': 'हिन्दी', 'th': 'ไทย', 'vi': 'Tiếng Việt',
-        'pl': 'Polski', 'sv': 'Svenska', 'no': 'Norsk', 'da': 'Dansk',
-        'fi': 'Suomi', 'el': 'Ελληνικά', 'cs': 'Čeština', 'hu': 'Magyar',
-        'ro': 'Română', 'bg': 'Български', 'sr': 'Српски', 'hr': 'Hrvatski',
-        'sk': 'Slovenčina', 'uk': 'Українська'
-    };
-
-    // Languages written right to left. Only Arabic has a translation file today; the others
-    // are listed so that adding one needs no change here.
-    static RTL_LANGUAGES = new Set(['ar', 'he', 'fa', 'ur']);
+    static LANGUAGE_NAMES = LANGUAGE_NAMES;
+    static RTL_LANGUAGES = RTL_LANGUAGES;
 
     static isRtl(langCode) {
-        return LocalizationManager.RTL_LANGUAGES.has(langCode);
+        return RTL_LANGUAGES.has(langCode);
     }
 
-    // The language the person chose last time. Reading or writing it can throw when the browser
-    // blocks storage (some private modes, sandboxed frames, cookies blocked): then the page still
-    // works and switches languages; it only doesn't remember the choice.
     static savedLanguage() {
-        try {
-            return localStorage.getItem('preferredLanguage');
-        } catch (error) {
-            return null;
-        }
+        return readSavedLanguage();
     }
 
     static saveLanguage(langCode) {
-        try {
-            localStorage.setItem('preferredLanguage', langCode);
-        } catch (error) { /* not remembered, see savedLanguage() */ }
+        writeSavedLanguage(langCode);
     }
 
     constructor(translationsPath = 'translations') {
         this.translationsPath = translationsPath;
-        this.currentLanguage = LocalizationManager.savedLanguage() || 'en';
+        this.currentLanguage = readSavedLanguage() || 'en';
         this.translations = {};
         // English text, used for any string the current language leaves empty or lacks.
         this.english = null;
-        this.supportedLanguagesSet = new Set(Object.keys(LocalizationManager.LANGUAGE_NAMES));
+        this.supportedLanguagesSet = new Set(Object.keys(LANGUAGE_NAMES));
         this.listeners = new Map();
         this.listenerIdCounter = 0;
     }
@@ -68,7 +47,7 @@ class LocalizationManager {
             this.translations = translations;
             if (langCode === 'en') this.english = translations;
             this.currentLanguage = langCode;
-            LocalizationManager.saveLanguage(langCode);
+            writeSavedLanguage(langCode);
             this.notifyListeners();
         } catch (error) {
             if (request !== this.lastRequest) return;
@@ -79,15 +58,8 @@ class LocalizationManager {
         }
     }
 
-    async _fetchTranslations(langCode, timeout) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), timeout);
-        try {
-            const response = await fetchOk(`${this.translationsPath}/${langCode}.json`, {signal: controller.signal});
-            return await response.json();
-        } finally {
-            clearTimeout(timeoutId);
-        }
+    _fetchTranslations(langCode, timeout) {
+        return fetchTranslationFile(`${this.translationsPath}/${langCode}.json`, timeout);
     }
 
     // The English file is only a fallback: if it can't be read, the page still works,
@@ -114,22 +86,14 @@ class LocalizationManager {
     }
 
     static lookup(tree, key) {
-        let value = tree;
-        for (const k of key.split('.')) {
-            if (typeof value === 'object' && value !== null && k in value) {
-                value = value[k];
-            } else {
-                return null;
-            }
-        }
-        return typeof value === 'string' && value !== '' ? value : null;
+        return lookupTranslation(tree, key);
     }
 
     // Order: the current language, then English, then defaultValue. An empty string
     // counts as missing, so a partly translated file never leaves a blank label.
     translate(key, defaultValue = key) {
-        return LocalizationManager.lookup(this.translations, key)
-            ?? LocalizationManager.lookup(this.english, key)
+        return lookupTranslation(this.translations, key)
+            ?? lookupTranslation(this.english, key)
             ?? defaultValue;
     }
 
@@ -137,34 +101,20 @@ class LocalizationManager {
         return this.translate(key, defaultValue);
     }
 
-    // A text that says a number: "1 format found", "2 formats found". The plural forms of a key live
-    // next to it as key_zero, key_one, key_two, key_few, key_many (the categories of
-    // Intl.PluralRules); key itself is the "other" form, and the only one a language must have.
-    // A language uses its own forms; only when it lacks the key altogether does English answer.
-    static PLURAL_SUFFIX = /_(zero|one|two|few|many)$/;
+    static PLURAL_SUFFIX = PLURAL_SUFFIX;
 
     translateCount(key, count) {
-        const pick = (tree, lang) => {
-            let category = 'other';
-            try { category = new Intl.PluralRules(lang).select(count); } catch (error) { /* unknown locale */ }
-            return (category !== 'other' && LocalizationManager.lookup(tree, `${key}_${category}`)) ||
-                LocalizationManager.lookup(tree, key);
-        };
-        return pick(this.translations, this.currentLanguage) ?? pick(this.english, 'en') ?? key;
+        return pickPlural(this.translations, this.currentLanguage, key, count)
+            ?? pickPlural(this.english, 'en', key, count) ?? key;
     }
 
-    // "header.title|search.placeholder:placeholder" -> [{key: 'header.title', attr: null},
-    // {key: 'search.placeholder', attr: 'placeholder'}]. No attr means the element's text.
     static parseTranslateAttr(value) {
-        return String(value ?? '').split('|').filter(part => part.trim()).map(part => {
-            const [key, attr] = part.split(':');
-            return {key: key.trim(), attr: attr?.trim() || null};
-        });
+        return parseTranslateAttr(value);
     }
 
     // Sets the text or attribute of one element for each key it names.
     _apply(element, value) {
-        for (const {key, attr} of LocalizationManager.parseTranslateAttr(value)) {
+        for (const {key, attr} of parseTranslateAttr(value)) {
             const translated = this.translate(key);
             if (attr) element.setAttribute(attr, translated);
             else element.textContent = translated;
@@ -203,7 +153,7 @@ class LocalizationManager {
     }
 
     getLanguageName(langCode) {
-        return LocalizationManager.LANGUAGE_NAMES[langCode] || langCode;
+        return LANGUAGE_NAMES[langCode] || langCode;
     }
 }
 

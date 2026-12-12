@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\Vista;
+use App\Support\Nucleo\Vista;
 use PHPUnit\Framework\TestCase;
 
 class VistaTest extends TestCase

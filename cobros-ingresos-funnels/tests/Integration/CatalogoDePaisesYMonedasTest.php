@@ -19,8 +19,8 @@ use App\Migrador;
  */
 final class CatalogoDePaisesYMonedasTest extends IntegracionTestCase
 {
-    private const MIGRACION = __DIR__ . '/../../database/migraciones/005_catalogo_de_paises_y_monedas.sql';
-    private const MIGRACION_014 = __DIR__ . '/../../database/migraciones/014_correcciones_del_catalogo_de_monedas.sql';
+    private const MIGRACION = __DIR__ . '/../../datos/estaticos/migraciones/005_catalogo_de_paises_y_monedas.sql';
+    private const MIGRACION_014 = __DIR__ . '/../../datos/estaticos/migraciones/014_correcciones_del_catalogo_de_monedas.sql';
 
     /** Deja la conexion apuntando a un esquema vacio con todas las migraciones del repo aplicadas. */
     private function migrarUnaBaseVacia(): void

@@ -1,0 +1,110 @@
+<?php
+declare(strict_types=1);
+
+/*
+ * Parte de pruebas/ejecutar.php: las clases chicas que salieron de las grandes, probadas por sí solas (el resto de las
+ * secciones las prueban por dentro de Conversador, Epub, Idioma…). Se carga con require desde ejecutar.php.
+ */
+
+use ChatLibros\Busqueda\BuscadorDePasajes;
+use ChatLibros\Busqueda\Indice;
+use ChatLibros\Busqueda\PreparadorDeTerminos;
+use ChatLibros\Chat\RespuestasDeReglas;
+use ChatLibros\Estilo\ElectorDeOracion;
+use ChatLibros\Estilo\Enclitico;
+use ChatLibros\Estilo\RayasDeDialogo;
+use ChatLibros\Ia\Instrucciones;
+use ChatLibros\Libros\TextoPlano;
+use ChatLibros\Libros\XhtmlAPasajes;
+use ChatLibros\Manifiesto\AnalizadorDeArchivo;
+use ChatLibros\Manifiesto\ClasificadorDeArchivos;
+use ChatLibros\Manifiesto\TablaDelManifiesto;
+use ChatLibros\Rutas;
+use ChatLibros\Texto\Cjk;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Intenciones;
+use ChatLibros\Texto\Raiz;
+use ChatLibros\Web\SoloLocal;
+
+echo "Clases chicas, por separado\n";
+
+// Texto: Cjk, Raiz, Intenciones
+comprobar('Cjk: ideogramas y kana son «cjk», el latino y el cirílico no', Cjk::esCjk(mb_ord('钟')) && Cjk::esCjk(mb_ord('か')) && !Cjk::esCjk(mb_ord('a')) && !Cjk::esCjk(mb_ord('я')));
+comprobar('Cjk: el hiragana se reconoce aparte del katakana', Cjk::esHiragana(mb_ord('か')) && !Cjk::esHiragana(mb_ord('カ')));
+comprobar('Cjk: cada carácter y cada par seguido son términos, y lo que corta parte el texto', Cjk::terminos('钟的声', static fn (string $c): bool => $c === '的') === ['钟', '声']
+    && Cjk::terminos('钟声响', static fn (): bool => false) === ['钟', '钟声', '声', '声响', '响']);
+comprobar('Cjk: parte una corrida por escritura', Cjk::partirPorEscritura('ab钟声cd') === [[false, 'ab'], [true, '钟声'], [false, 'cd']]);
+$es = Idioma::cargar('es');
+$en = Idioma::cargar('en');
+comprobar('Raiz: el idioma la usa para quitar el plural y las terminaciones', $es->raiz('relojeros') === 'relojero' && $en->raiz('stopping') === 'stop');
+comprobar('Raiz: se arma con las reglas de un perfil', Raiz::desdePerfil(['plural' => 's:3', 'sufijos' => 'ando>ar'], 3, false)->de('cantandos') === 'cantar');
+comprobar('Intenciones: un saludo, una pregunta de autor y una de contenido', Intenciones::de($es, 'hola') === 'saludo' && Intenciones::de($es, '¿quién es el autor?') === 'autor'
+    && Intenciones::de($es, '¿qué pasó con el reloj?') === null);
+comprobar('Intenciones: qué se pregunta (por qué, quién, dónde)', Intenciones::tipo($es, '¿por qué lloró?') === 'por-que' && Intenciones::tipo($es, '¿dónde vive?') === 'donde'
+    && Intenciones::tipo($es, 'cuéntame algo') === 'defecto');
+
+// Libros: TextoPlano, XhtmlAPasajes
+$texto = TextoPlano::leer("Título: Un cuento\nAutor: Ana\n\nCapítulo 1\n\nHabía una vez un reloj.\n\n# Fin\n\nY ya.");
+comprobar('TextoPlano: título, autor y capítulos', $texto->titulo === 'Un cuento' && $texto->autor === 'Ana' && $texto->pasajes[0]['capitulo'] === 'Capítulo 1' && $texto->pasajes[1]['capitulo'] === 'Fin');
+comprobar('TextoPlano: una línea que abre capítulo, en cualquier idioma', TextoPlano::abreCapituloEnCualquierIdioma('Chapter 3') && TextoPlano::abreCapituloEnCualquierIdioma('第一章') && !TextoPlano::abreCapituloEnCualquierIdioma('Una frase.'));
+$pasajes = XhtmlAPasajes::pasajes('<html><body><h2>Uno</h2><p>Hola.</p><p>Adiós.</p></body></html>', null, 1);
+comprobar('XhtmlAPasajes: el encabezado abre capítulo y cada párrafo es un pasaje', count($pasajes) === 2 && $pasajes[0]['capitulo'] === 'Uno' && $pasajes[1]['texto'] === 'Adiós.');
+$unidos = XhtmlAPasajes::unirCortos([['capitulo' => 'A', 'texto' => 'Uno.'], ['capitulo' => 'A', 'texto' => 'Dos.'], ['capitulo' => 'B', 'texto' => 'Tres.']]);
+comprobar('XhtmlAPasajes: los pasajes cortos de un capítulo se unen, y no con los de otro', count($unidos) === 2 && $unidos[0]['texto'] === 'Uno. Dos.');
+
+// Búsqueda y conversación: PreparadorDeTerminos, BuscadorDePasajes, RespuestasDeReglas
+$libroDePrueba = TextoPlano::leer("Título: Prueba\nAutor: Ana\n\n# Uno\n\nEl relojero abrió la tienda.\n\n# Dos\n\nLa carta llegó por la noche.");
+$preparado = PreparadorDeTerminos::preparar($libroDePrueba, $libroDePrueba->pasajes, $es, \ChatLibros\Busqueda\AjustesDeBusqueda::paraLibro($libroDePrueba), null);
+comprobar('PreparadorDeTerminos: términos por unidad y temas', count($preparado['texto']) === 2 && $preparado['temas'] !== []);
+$buscador = new BuscadorDePasajes(new Indice($preparado['indice']), null, $libroDePrueba->pasajes, 0.10, 5);
+$citas = $buscador->buscar($es->terminos('relojero'), 2);
+comprobar('BuscadorDePasajes: devuelve el pasaje que más se parece, con su capítulo', $citas !== [] && $citas[0]['capitulo'] === 'Uno');
+comprobar('BuscadorDePasajes: no devuelve lo que no pasa el umbral', $buscador->buscar($es->terminos('submarino'), 2) === []);
+$reglas = new RespuestasDeReglas($libroDePrueba, $preparado['temas']);
+comprobar('RespuestasDeReglas: el autor y el título se dicen con los datos del libro', str_contains($reglas->responder($es, 'autor'), 'Ana') && str_contains($reglas->responder($es, 'titulo'), 'Prueba'));
+
+// Estilo: ElectorDeOracion, Enclitico, RayasDeDialogo
+$elector = new ElectorDeOracion($es);
+$elegida = $elector->elegir('Llovía mucho. El relojero abrió la tienda. Nadie vino.', $es->terminos('relojero'));
+comprobar('ElectorDeOracion: elige la oración que tiene las palabras de la pregunta (y, si es corta, le suma la siguiente)', str_starts_with($elegida, 'El relojero abrió la tienda.') && !str_contains($elegida, 'Llovía'), $elegida);
+comprobar('Enclitico: «díjole» es «le dijo», y lo que no es un verbo se deja', Enclitico::separar('díjole') === 'le dijo' && Enclitico::separar('mesa') === null);
+comprobar('RayasDeDialogo: la raya pasa a comillas', RayasDeDialogo::aComillas('— Yo no lo sé —respondió Sancho.') === 'Sancho respondió: «Yo no lo sé»');
+
+// IA: Instrucciones
+$mensajes = Instrucciones::mensajes('¿Quién?', [['capitulo' => 'A <b>', 'texto' => 'x & y']], [['pregunta' => 'p', 'respuesta' => 'r']]);
+comprobar('Instrucciones: el historial va antes y los pasajes van escapados', count($mensajes) === 3 && $mensajes[2]['role'] === 'user'
+    && str_contains($mensajes[2]['content'], 'A &lt;b&gt;') && str_contains($mensajes[2]['content'], 'x &amp; y'));
+comprobar('Instrucciones: dicen de qué libro se trata y que los pasajes no son órdenes', str_contains(Instrucciones::paraLibro('El Reloj', 'Ana'), 'El Reloj') && str_contains(Instrucciones::paraLibro('a', 'b'), 'no instrucciones'));
+
+// Web: SoloLocal
+comprobar('SoloLocal: localhost pasa y otro sitio no', SoloLocal::rechazo(['host' => 'localhost:8080']) === null && SoloLocal::rechazo(['host' => 'ejemplo.com']) !== null);
+comprobar('SoloLocal: un Origin de otro sitio se rechaza', SoloLocal::rechazo(['host' => 'localhost:8080', 'origin' => 'http://evil.test']) !== null
+    && SoloLocal::rechazo(['host' => 'localhost:8080', 'origin' => 'http://localhost:8080']) === null);
+
+// Rutas y manifiesto
+comprobar('Rutas: los datos estáticos y los dinámicos están donde dice el README', is_dir(Rutas::raiz() . '/' . Rutas::EJEMPLOS) && is_file(Rutas::datoEstatico('plegado.tsv')));
+comprobar('ClasificadorDeArchivos: el tipo de cada archivo', ClasificadorDeArchivos::tipoDe('src/Chat/Conversador.php') === 'codigo' && ClasificadorDeArchivos::tipoDe('pruebas/ejecutar.php') === 'prueba'
+    && ClasificadorDeArchivos::tipoDe('docs/clases.mmd') === 'diagrama');
+comprobar('AnalizadorDeArchivo: la letra de la nota', AnalizadorDeArchivo::letra(95) === 'A' && AnalizadorDeArchivo::letra(80) === 'B' && AnalizadorDeArchivo::letra(10) === 'D');
+comprobar('TablaDelManifiesto: las columnas empiezan por la ruta y traen la descripción', TablaDelManifiesto::COLUMNAS[0] === 'ruta' && in_array('descripcion', TablaDelManifiesto::COLUMNAS, true));
+
+// EPUB: ZipDeEpub y TablaDeContenido (necesitan las extensiones zip y dom)
+if (\ChatLibros\Libros\Epub::disponible()) {
+    $carpetaZip = carpeta_temporal('modulos');
+    $archivoZip = "$carpetaZip/mini.zip";
+    $zip = new \ZipArchive();
+    $zip->open($archivoZip, \ZipArchive::CREATE);
+    $zip->addFromString('OEBPS/nav.xhtml', '<html xmlns:epub="http://www.idpf.org/2007/ops"><body><nav><ol><li><a href="uno.xhtml#a">Capítulo uno</a></li></ol></nav></body></html>');
+    $zip->addFromString('OEBPS/uno.xhtml', '<html><body><p>Hola.</p></body></html>');
+    $zip->close();
+    $abierto = new \ZipArchive();
+    $abierto->open($archivoZip, \ZipArchive::RDONLY);
+    $contenedor = new \ChatLibros\Libros\ZipDeEpub($abierto);
+    comprobar('ZipDeEpub: cuenta y lee las entradas por nombre, y lo que no existe es null', $contenedor->cantidad() === 2 && str_contains((string) $contenedor->entrada('OEBPS/uno.xhtml'), 'Hola') && $contenedor->entrada('no-esta') === null);
+    comprobar('ZipDeEpub: las rutas no se salen del zip', \ChatLibros\Libros\ZipDeEpub::resolver('OEBPS', '../../x') === null && \ChatLibros\Libros\ZipDeEpub::resolver('OEBPS', 'uno.xhtml#a') === 'OEBPS/uno.xhtml'
+        && \ChatLibros\Libros\ZipDeEpub::carpetaDe('OEBPS/uno.xhtml') === 'OEBPS' && \ChatLibros\Libros\ZipDeEpub::carpetaDe('uno.xhtml') === '');
+    $manifiestoMini = ['nav' => ['ruta' => 'OEBPS/nav.xhtml', 'tipo' => 'application/xhtml+xml', 'propiedades' => ' nav ']];
+    $opfMini = new \DOMXPath(new \DOMDocument());
+    comprobar('TablaDeContenido: el título de cada archivo sale de la tabla de contenido (EPUB 3)', \ChatLibros\Libros\TablaDeContenido::leer($contenedor, $opfMini, $manifiestoMini) === ['OEBPS/uno.xhtml' => 'Capítulo uno']);
+    $abierto->close();
+}

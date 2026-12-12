@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Hace un respaldo de la base con pg_dump y borra los viejos. Pensado para cron, una vez por dia.
  *
  * Uso:
- *   php bin/respaldar.php                        respalda en RESPALDOS_CARPETA (por defecto, respaldos/ del proyecto)
+ *   php bin/respaldar.php                        respalda en RESPALDOS_CARPETA (por defecto, datos/dinamicos/respaldos/ del proyecto)
  *   php bin/respaldar.php --carpeta=/var/backups/cobros
  *   php bin/respaldar.php --dias=30              cuantos dias conservar los respaldos (14 por defecto)
  *   php bin/respaldar.php --ayuda
@@ -28,7 +28,7 @@ use App\Respaldo\RespaldoFallido;
 
 const USO = <<<'TEXTO'
 Uso:
-  php bin/respaldar.php                        respalda en RESPALDOS_CARPETA (por defecto, respaldos/ del proyecto)
+  php bin/respaldar.php                        respalda en RESPALDOS_CARPETA (por defecto, datos/dinamicos/respaldos/ del proyecto)
   php bin/respaldar.php --carpeta=/var/backups/cobros
   php bin/respaldar.php --dias=30              cuantos dias conservar los respaldos (14 por defecto)
   php bin/respaldar.php --ayuda
@@ -50,7 +50,7 @@ foreach (array_slice($argv, 1) as $argumento) {
     $valores[$m[1]] = $m[2];
 }
 
-$carpeta = $valores['carpeta'] ?? Config::variable('RESPALDOS_CARPETA', dirname(__DIR__) . '/respaldos');
+$carpeta = $valores['carpeta'] ?? Config::variable('RESPALDOS_CARPETA', dirname(__DIR__) . '/datos/dinamicos/respaldos');
 $dias = $valores['dias'] ?? (string) RespaldoDeLaBase::DIAS_POR_DEFECTO;
 if (preg_match('/^[1-9]\d{0,3}$/', $dias) !== 1) {
     fwrite(STDERR, "--dias es un número de días de 1 en adelante.\n\n" . USO);

@@ -1,11 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PRENDAS } from '../src/datos/prendas.js';
-import { ATUENDOS } from '../src/datos/atuendos.js';
-import { TINTES_POR_ID } from '../src/datos/colores.js';
-import { PERFILES, IDS_DE_GRUPOS, distribucionColor, catalogoColores, muestrearColor, perfilDe } from '../src/datos/colores-prendas.js';
+import { PRENDAS } from '../datos/catalogo/prendas/index.js';
+import { ATUENDOS } from '../datos/catalogo/atuendos/index.js';
+import { TINTES_POR_ID } from '../datos/catalogo/colores/tintes.js';
+import { PERFILES, IDS_DE_GRUPOS, perfilDe } from '../datos/catalogo/colores/perfiles.js';
+import { distribucionColor, catalogoColores, muestrearColor } from '../datos/catalogo/colores/distribucion.js';
 import { generarPersona, generarSVG } from '../src/index.js';
-import { crearAzar, esHex } from '../src/util.js';
+import { crearAzar } from '../src/nucleo/azar.js';
+import { esHex } from '../src/nucleo/color.js';
 
 const suma = (d) => d.reduce((t, x) => t + x.pct, 0);
 

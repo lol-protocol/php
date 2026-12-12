@@ -1,0 +1,73 @@
+<?php
+declare(strict_types=1);
+
+namespace ChatLibros\Libros;
+
+use ChatLibros\Texto\Normalizador;
+
+/**
+ * Lo que se sabe de una carpeta de libros sin abrir ninguno: cuáles son (.txt y .epub, en orden alfabético de verdad,
+ * sin ocultos) y dónde van los archivos de datos de un libro o de una colección.
+ */
+final class CarpetaDeLibros
+{
+    public const EXTENSIONES = ['txt', 'epub'];
+
+    /**
+     * Donde se guarda un archivo de datos de un libro o de una colección: «<libro>.<nombre>» junto al libro (sin su
+     * extensión) o «<nombre>» dentro de la carpeta de la colección. No comprueba que exista.
+     */
+    public static function junto(string $ruta, string $nombre): string
+    {
+        return is_dir($ruta)
+            ? rtrim($ruta, '/') . '/' . $nombre
+            : (string) preg_replace('/\.(txt|epub)$/i', '', $ruta) . '.' . $nombre;
+    }
+
+    /** @return list<string> las rutas de los libros de una carpeta, en orden alfabético */
+    public static function librosDe(string $carpeta): array
+    {
+        $libros = [];
+        foreach (self::entradasDe($carpeta) as $entrada) {
+            if (self::esLibro($entrada) && is_file($carpeta . '/' . $entrada)) {
+                $libros[] = rtrim($carpeta, '/') . '/' . $entrada;
+            }
+        }
+        return $libros;
+    }
+
+    /**
+     * Los nombres de una carpeta sin los ocultos, en orden alfabético; vacío si la carpeta no existe (p. ej.
+     * datos/dinamicos/mis-libros/, que no existe hasta que pones algo ahí).
+     *
+     * @return list<string>
+     */
+    public static function entradasDe(string $carpeta): array
+    {
+        if (!is_dir($carpeta)) {
+            return [];
+        }
+        return array_values(array_filter(
+            self::ordenar(scandir($carpeta) ?: []),
+            static fn (string $nombre): bool => $nombre !== '' && $nombre[0] !== '.',
+        ));
+    }
+
+    /**
+     * Orden alfabético de verdad: sin distinguir mayúsculas ni acentos y con los números por su
+     * valor («libro 2» antes que «libro 10»). Con sort() salía «Mango, Zorro, apple, banana, Árbol».
+     *
+     * @param list<string> $nombres
+     * @return list<string>
+     */
+    private static function ordenar(array $nombres): array
+    {
+        usort($nombres, static fn (string $a, string $b): int => strnatcmp(Normalizador::texto($a), Normalizador::texto($b)) ?: strcmp($a, $b));
+        return $nombres;
+    }
+
+    public static function esLibro(string $nombre): bool
+    {
+        return in_array(strtolower(pathinfo($nombre, PATHINFO_EXTENSION)), self::EXTENSIONES, true);
+    }
+}

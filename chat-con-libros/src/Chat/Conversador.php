@@ -1,0 +1,283 @@
+<?php
+declare(strict_types=1);
+
+namespace ChatLibros\Chat;
+
+use ChatLibros\Busqueda\AjustesDeBusqueda;
+use ChatLibros\Busqueda\BuscadorDePasajes;
+use ChatLibros\Busqueda\CacheDeTerminos;
+use ChatLibros\Busqueda\Indice;
+use ChatLibros\Busqueda\PreparadorDeTerminos;
+use ChatLibros\Estilo\Modernizador;
+use ChatLibros\Estilo\Parafraseador;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Libros\Ventanas;
+use ChatLibros\Texto\DetectorDeIdioma;
+use ChatLibros\Texto\Equivalencias;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Sinonimos;
+
+/**
+ * Responde preguntas sobre un libro citando sus pasajes.
+ *
+ * No inventa nada: o saluda, o da el autor, el título o un resumen armado con las palabras más
+ * repetidas (intencion), o busca en el libro los pasajes más parecidos a la pregunta y los cita
+ * con su capítulo (pasajesPara). En un libro largo, en vez de citar el pasaje tal cual, lo dice
+ * con otras palabras con reglas y tablas (Parafraseador, que descarta lo que no salga del pasaje).
+ * Si nada pasa el umbral, lo dice.
+ *
+ * @phpstan-import-type Pasaje from Libro
+ * @phpstan-type Cita array{capitulo:string, texto:string, puntaje:float}
+ */
+final class Conversador
+{
+    /** Puntaje coseno mínimo para citar un pasaje. Con menos, el libro «no habla de eso». */
+    public const UMBRAL = 0.10;
+
+    /** Cuántos pasajes se citan como mucho en una respuesta. */
+    public const MAX_CITAS = 2;
+
+    /** En la búsqueda en dos pasos: cuántos pasajes de los mejores votan por su capítulo. */
+    public const PASAJES_PARA_CAPITULO = 5;
+
+    /** Índice de los pasajes; en un libro largo, con el título del capítulo sumado a cada uno. */
+    private Indice $indice;
+
+    /** Solo en la búsqueda en dos pasos: índice del texto de los pasajes, sin el título. */
+    private ?Indice $indiceTexto = null;
+
+    /** @var list<Pasaje> lo que se busca: párrafos o ventanas de oraciones */
+    private array $unidades;
+
+    private AjustesDeBusqueda $ajustes;
+
+    /** Busca en los índices los pasajes que se citan. */
+    private BuscadorDePasajes $buscador;
+
+    /** Las respuestas que no buscan en el libro: saludo, ayuda, autor, título y resumen. */
+    private RespuestasDeReglas $reglas;
+
+    /** Solo en un libro largo: dice con otras palabras el mejor pasaje en vez de citarlo tal cual. */
+    private ?Parafraseador $parafrasea;
+
+    /** Parafraseador::MODERNO u ORIGINAL; cambia con «/original» y «/moderno» o con estilo(). */
+    private string $estilo = Parafraseador::MODERNO;
+
+    /** @var list<string> las palabras más repetidas del libro */
+    private array $temas;
+
+    /** El idioma del libro: con él se normaliza y se busca. */
+    private Idioma $idioma;
+
+    /** La última pregunta y su idioma, para no detectarlo dos veces en el mismo turno. */
+    private string $ultimaPregunta = "\0";
+    private Idioma $idiomaUltimaPregunta;
+
+    public function __construct(
+        private readonly Libro $libro,
+        private readonly ?Sinonimos $sinonimos = null,
+        ?AjustesDeBusqueda $ajustes = null,
+        ?Modernizador $modernizador = null,
+        ?Parafraseador $parafrasea = null,
+        ?CacheDeTerminos $cache = null,
+    ) {
+        $this->idioma = Idioma::cargar($libro->idioma);
+        $this->idiomaUltimaPregunta = $this->idioma;
+        $this->ajustes = $ajustes ?? AjustesDeBusqueda::paraLibro($libro);
+        $this->unidades = $this->ajustes->ventana > 0
+            ? Ventanas::partir($libro->pasajes, $this->ajustes->ventana, $this->ajustes->solape, $this->ajustes->corto)
+            : $libro->pasajes;
+
+        $preparado = PreparadorDeTerminos::preparar($libro, $this->unidades, $this->idioma, $this->ajustes, $cache);
+        $terminosTexto = $preparado['texto'];
+        $terminosIndice = $preparado['indice'];
+        $this->temas = $preparado['temas'];
+        $this->reglas = new RespuestasDeReglas($libro, $this->temas);
+        $this->indice = new Indice($terminosIndice);
+        if ($this->ajustes->dosPasos) {
+            $this->indiceTexto = new Indice($terminosTexto);
+        }
+        $this->buscador = new BuscadorDePasajes($this->indice, $this->indiceTexto, $this->unidades, self::UMBRAL, self::PASAJES_PARA_CAPITULO);
+        // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
+        // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
+        $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
+            ? new Parafraseador($this->idioma, $this->indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
+            : null);
+    }
+
+    public function libro(): Libro
+    {
+        return $this->libro;
+    }
+
+    /** Si este libro se responde presentando la oración que responde (los libros largos), y no solo citándolo. */
+    public function parafrasea(): bool
+    {
+        return $this->parafrasea !== null;
+    }
+
+    /** Si este libro tiene los estilos «moderno» y «original» (los que traen una tabla de modernización). */
+    public function tieneEstilos(): bool
+    {
+        return $this->parafrasea?->tieneEstilos() ?? false;
+    }
+
+    public function estilo(): string
+    {
+        return $this->estilo;
+    }
+
+    public function conEstilo(string $estilo): void
+    {
+        if (!Parafraseador::esEstilo($estilo)) {
+            throw new \InvalidArgumentException("Estilo desconocido: $estilo");
+        }
+        $this->estilo = $estilo;
+    }
+
+    public function responder(string $pregunta): string
+    {
+        return $this->intencion($pregunta) ?? $this->citar($pregunta);
+    }
+
+    /**
+     * La respuesta si la pregunta es de las que se contestan con reglas (vacía, saludo, ayuda,
+     * autor, título o resumen), en el idioma del libro; null si hay que buscar en el contenido.
+     */
+    public function intencion(string $pregunta): ?string
+    {
+        $i = $this->idioma;
+        if (trim($pregunta) === '') {
+            return $i->mensaje('vacia');
+        }
+        if (preg_match('/^\/(original|moderno)$/i', trim($pregunta), $m) === 1) {
+            if (!$this->tieneEstilos()) {
+                return $i->mensaje('estilo.no-disponible');
+            }
+            $this->estilo = strtolower($m[1]);
+            return $i->mensaje('estilo.' . $this->estilo);
+        }
+        // Se entiende en el idioma del libro; si no, en el de la pregunta y, si no, en cualquiera de los 9
+        // («hola» a un libro en inglés es un saludo) y se responde en el idioma en que se entendió.
+        foreach ($this->idiomasParaEntender($pregunta) as $idioma) {
+            $clave = $idioma->intencion($pregunta);
+            if ($clave !== null) {
+                return $this->reglas->responder($idioma, $clave);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * El idioma del libro, el de la pregunta (si se reconoce y es otro) y los demás, en ese orden.
+     *
+     * @return list<Idioma>
+     */
+    private function idiomasParaEntender(string $pregunta): array
+    {
+        $orden = [$this->idioma];
+        $de = $this->idiomaDeLaPregunta($pregunta);
+        if ($de->codigo !== $this->idioma->codigo) {
+            $orden[] = $de;
+        }
+        foreach (Idioma::todos() as $idioma) {
+            if (!in_array($idioma, $orden, true)) {
+                $orden[] = $idioma;
+            }
+        }
+        return $orden;
+    }
+
+    /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */
+    private function idiomaDeLaPregunta(string $pregunta): Idioma
+    {
+        if ($this->ultimaPregunta !== $pregunta) {
+            $detectado = DetectorDeIdioma::detectar($pregunta, $this->idioma);
+            $this->idiomaUltimaPregunta = $detectado->codigo === Idioma::GENERICO ? $this->idioma : $detectado;
+            $this->ultimaPregunta = $pregunta;
+        }
+        return $this->idiomaUltimaPregunta;
+    }
+
+    /**
+     * Los pasajes del libro que más se parecen a la pregunta (con sus sinónimos), del más
+     * parecido al menos, y solo los que pasan el umbral.
+     *
+     * @return list<Cita>
+     */
+    public function pasajesPara(string $pregunta, int $max = self::MAX_CITAS): array
+    {
+        return $this->buscador->buscar($this->terminosParaBuscar($pregunta), $max);
+    }
+
+    /**
+     * Los términos con que se busca una pregunta: los suyos en el idioma del libro, los que el diccionario de equivalencias
+     * da si está en otro idioma, y los sinónimos de unos y otros.
+     *
+     * @return list<string>
+     */
+    public function terminosParaBuscar(string $pregunta): array
+    {
+        // Las palabras de la pregunta tal como las lee el idioma del libro (sirven para los nombres propios) y, si la
+        // pregunta puede estar en otro idioma, lo que el diccionario de equivalencias dice de las suyas.
+        $terminos = $this->idioma->terminos($pregunta);
+        foreach (DetectorDeIdioma::candidatas($pregunta, $this->idioma) as $de) {
+            foreach (Equivalencias::estandar()->traducir($de->terminos($pregunta), $de->codigo, $this->idioma->codigo) as $t) {
+                if (!in_array($t, $terminos, true)) {
+                    $terminos[] = $t;
+                }
+            }
+        }
+        return $this->sinonimos !== null ? $this->sinonimos->expandir($terminos) : $terminos;
+    }
+
+    /** Cuántos términos de búsqueda tiene una pregunta (una muy corta se completa con la anterior: ver Dialogo). */
+    public function cantidadDeTerminos(string $pregunta): int
+    {
+        return count($this->idioma->terminos($pregunta));
+    }
+
+    /** El mensaje de «no encuentro eso», que también usan el modo con IA y la web. */
+    public function noEncuentro(string $pregunta = ''): string
+    {
+        $i = $pregunta === '' ? $this->idioma : $this->idiomaDeLaPregunta($pregunta);
+        return $i->mensaje('no-encuentro', ['titulo' => $this->libro->titulo]);
+    }
+
+    private function citar(string $pregunta): string
+    {
+        $pasajes = $this->pasajesPara($pregunta);
+        if ($pasajes === []) {
+            return $this->noEncuentro($pregunta);
+        }
+        if ($this->parafrasea !== null) {
+            $iq = $this->idiomaDeLaPregunta($pregunta);
+            $r = $this->parafrasea->responder($this->terminosParaBuscar($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo, $iq);
+            $lineas = [$r['texto']];
+            if (isset($pasajes[1])) {
+                $lineas[] = $iq->mensaje('tambien') . ' [' . $pasajes[1]['capitulo'] . '] ' . $this->idioma->citar(self::extracto($pasajes[1]['texto']));
+            }
+            return implode("\n\n", $lineas);
+        }
+
+        $lineas = [$this->idiomaDeLaPregunta($pregunta)->mensaje('cita.cabecera')];
+        foreach ($pasajes as $pasaje) {
+            $lineas[] = '— [' . $pasaje['capitulo'] . '] «' . self::extracto($pasaje['texto']) . '»';
+        }
+        return implode("\n\n", $lineas);
+    }
+
+    /** Corta un texto en el último espacio antes de $max caracteres y agrega «…». */
+    public static function extracto(string $texto, int $max = 350): string
+    {
+        if (mb_strlen($texto) <= $max) {
+            return $texto;
+        }
+        $corte = mb_substr($texto, 0, $max);
+        $espacio = mb_strrpos($corte, ' ');
+        if ($espacio !== false && $espacio > $max * 0.6) {
+            $corte = mb_substr($corte, 0, $espacio);
+        }
+        return rtrim($corte, ' ,;:') . '…';
+    }
+}

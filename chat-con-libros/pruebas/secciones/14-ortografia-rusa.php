@@ -6,9 +6,9 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes.
  */
 
-use ChatLibros\Conversador;
-use ChatLibros\Libro;
-use ChatLibros\Plegado;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Plegado;
 
 echo "Ortografía rusa anterior a 1918\n";
 comprobar('el plegado lleva ѣ, ѳ, ѵ e і a sus letras de hoy', Plegado::plegar('ѣѳѵі') === 'ефии', Plegado::plegar('ѣѳѵі'));

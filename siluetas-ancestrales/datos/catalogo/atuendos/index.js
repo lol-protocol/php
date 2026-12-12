@@ -1,0 +1,29 @@
+// Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,
+// un sexo y una clase social. Las épocas son años (negativos = antes de nuestra era) y aproximadas: los trajes
+// duraron más que sus reglas. La paleta nombra tintes de colores/tintes.js; el generador elige uno por letra.
+
+import { ATUENDOS_BASE } from './base.js';
+import { ATUENDOS_AMPLIADOS } from './ampliacion.js';
+import { ATUENDOS_SIGLO20 } from './siglo20.js';
+import { ATUENDOS_MAS } from './abrigo-gala-oficios.js';
+import { ATUENDOS_MODA } from './moda.js';
+import { ATUENDOS_PUEBLOS } from './pueblos.js';
+import { ATUENDOS_INFANTILES } from './infantiles.js';
+import { ATUENDOS_EPOCAS } from './epocas.js';
+import { ATUENDOS_COBERTURA } from './cobertura.js';
+
+export { REGIONES } from './regiones.js';
+
+export const ATUENDOS = [
+  ...ATUENDOS_BASE,
+  ...ATUENDOS_AMPLIADOS,
+  ...ATUENDOS_SIGLO20,
+  ...ATUENDOS_MAS,
+  ...ATUENDOS_MODA,
+  ...ATUENDOS_PUEBLOS,
+  ...ATUENDOS_INFANTILES,
+  ...ATUENDOS_EPOCAS,
+  ...ATUENDOS_COBERTURA,
+];
+
+export const ATUENDOS_POR_ID = Object.fromEntries(ATUENDOS.map((a) => [a.id, a]));

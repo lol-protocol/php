@@ -3,211 +3,39 @@
 declare(strict_types=1);
 
 /**
- * Genera prototipo/index.html (un solo archivo, sin servidor ni conexión) a partir de
- * datos/paleta.json y datos/ejemplos.json.
+ * Genera generado/prototipo.html (un solo archivo, sin servidor ni conexión) a partir de
+ * datos/estaticos/paleta.json y datos/estaticos/ejemplos.json.
  *
- *   php citas-pos/bin/prototipo.php              # escribe prototipo/index.html
+ *   php citas-pos/bin/prototipo.php              # escribe generado/prototipo.html
  *   php citas-pos/bin/prototipo.php --comprobar  # falla si lo guardado no coincide con lo que se generaría
  *
  * Es un prototipo para ver la paleta, no una pieza final: las frases no son citas.
  */
 
-require_once __DIR__ . '/lib/paleta.php';
+require_once __DIR__ . '/../src/cargar.php';
 
-function generar(): string
-{
-    $paleta = leerJson(DATOS . '/paleta.json');
-    $ejemplos = leerJson(DATOS . '/ejemplos.json');
-    $cats = categoriasPorCodigo($paleta);
-
-    $vars = ['claro' => variablesCss($paleta, 'claro', 'c', '    '), 'oscuro' => variablesCss($paleta, 'oscuro', 'c', '    ')];
-    $colores = reglasDeColor($paleta, '.w', 'c', '  ');
-    $marcas = reglasDeMarca($paleta, '.w', '  ');
-
-    $filtros = '';
-    foreach (DALTONISMO as $id => $d) {
-        $v = [];
-        foreach ($d['matriz'] as $fila) {
-            $v[] = implode(' ', array_map(static fn (float $x): string => (string) $x, $fila)) . ' 0 0';
-        }
-        $v[] = '0 0 0 1 0';
-        $filtros .= "    <filter id=\"f-$id\" color-interpolation-filters=\"linearRGB\"><feColorMatrix type=\"matrix\" values=\"" . implode(' ', $v) . "\"/></filter>\n";
-    }
-
-    // Leyenda, por grupos.
-    $leyenda = '';
-    foreach ($paleta['grupos'] as $idGrupo => $g) {
-        $leyenda .= '<section class="grupo"><h3>' . h($g['nombre']) . ' <small>· marca: ' . h($g['marca']) . "</small></h3>\n<ul>\n";
-        foreach ($cats as $c) {
-            if ($c['grupo'] !== $idGrupo) {
-                continue;
-            }
-            $leyenda .= sprintf(
-                "  <li><span class=\"w muestra\" data-c=\"%s\" data-g=\"%s\">Aa</span> <code>%s</code> %s</li>\n",
-                h($c['codigo']),
-                h($c['grupo']),
-                h($c['codigo']),
-                h($c['nombre'])
-            );
-        }
-        $leyenda .= "</ul></section>\n";
-    }
-
-    // Frases.
-    $frases = '';
-    foreach ($ejemplos['ejemplos'] as $e) {
-        if (!langValido((string) $e['html'])) {
-            throw new RuntimeException('datos/ejemplos.json: «' . $e['html'] . '» no es un valor válido para lang (por ejemplo es, o zh-Hans).');
-        }
-        $frases .= '<section class="idioma" lang="' . h($e['html']) . '"><h3 lang="es">' . h($e['nombre']) . ' <small>· <code>' . h($e['idioma']) . "</code></small></h3>\n";
-        foreach ($e['frases'] as $f) {
-            $frases .= '<p class="frase" id="' . h($f['id']) . '">';
-            foreach (piezas($cats, $f['id'], $f['texto'], $f['palabras']) as $p) {
-                if ($p['c'] === null) {
-                    $frases .= h($p['texto']);
-                    continue;
-                }
-                $frases .= sprintf(
-                    '<span class="w" data-c="%s" data-g="%s" title="%s · %s">%s</span>',
-                    h($p['cat']),
-                    h($p['c']['grupo']),
-                    h($p['cat']),
-                    h($p['c']['nombre']),
-                    h($p['texto'])
-                );
-            }
-            $frases .= "</p>\n";
-        }
-        $frases .= "</section>\n";
-    }
-
-    $fondoClaro = $paleta['fondo']['claro'];
-    $fondoOscuro = $paleta['fondo']['oscuro'];
-    $aviso = h($ejemplos['aviso']);
-
-    return <<<HTML
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Prototipo de la paleta</title>
-<!-- Generado por citas-pos/bin/prototipo.php desde datos/paleta.json y datos/ejemplos.json. No editar a mano. -->
-<style>
-  :root {
-    --fondo: $fondoClaro; --tinta: #1d1d22; --suave: #55555e; --borde: #d9d6cf; --panel: #f3f1ec;
-{$vars['claro']}  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-tema="claro"]) {
-      --fondo: $fondoOscuro; --tinta: #ececf1; --suave: #a4a4b0; --borde: #34353f; --panel: #1d1e25;
-{$vars['oscuro']}    }
-  }
-  :root[data-tema="oscuro"] {
-    --fondo: $fondoOscuro; --tinta: #ececf1; --suave: #a4a4b0; --borde: #34353f; --panel: #1d1e25;
-{$vars['oscuro']}  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 52rem; margin: 0 auto; padding: 24px 16px 64px; }
-  h1 { font-size: 1.5rem; margin: 0 0 4px; }
-  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
-  h3 { font-size: 1rem; margin: 16px 0 6px; }
-  small { color: var(--suave); font-weight: 400; }
-  code { font: 0.85em ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .aviso { background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 14px; color: var(--suave); }
-  .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 10px; margin: 16px 0; }
-  .controles label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--suave); }
-  .controles select { font: inherit; padding: 6px 8px; color: var(--tinta); background: var(--panel); border: 1px solid var(--borde); border-radius: 6px; }
-  .w { color: var(--color); text-decoration: var(--marca, none); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-{$colores}{$marcas}  [data-marcas="color"] .w { text-decoration: none; }
-  [data-marcas="marca"] .w { color: var(--tinta); }
-  [data-etiquetas="si"] .w:not(.muestra):not([data-c="PUNCT"])::after { content: attr(data-c); display: inline-block; font: 600 0.5em ui-monospace, Menlo, monospace; letter-spacing: 0.03em; margin-left: 0.2em; vertical-align: sub; color: var(--suave); }
-  .frase { font-size: 1.5rem; line-height: 2.1; margin: 4px 0 10px; }
-  .grupo ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 4px 16px; }
-  .grupo li { font-size: 0.95rem; }
-  .muestra { font-size: 1.25rem; font-weight: 700; display: inline-block; min-width: 1.8rem; }
-  [data-vision="protanopia"] #demo { filter: url(#f-protanopia); }
-  [data-vision="deuteranopia"] #demo { filter: url(#f-deuteranopia); }
-  [data-vision="tritanopia"] #demo { filter: url(#f-tritanopia); }
-  footer { margin-top: 32px; color: var(--suave); font-size: 0.85rem; }
-</style>
-</head>
-<body data-vision="normal" data-marcas="ambas" data-etiquetas="no">
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-  <defs>
-{$filtros}  </defs>
-</svg>
-<main>
-  <h1>Prototipo de la paleta</h1>
-  <p class="aviso">$aviso</p>
-
-  <div class="controles">
-    <label>Tema
-      <select id="tema"><option value="auto">Según el sistema</option><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select>
-    </label>
-    <label>Visión
-      <select id="vision"><option value="normal">Normal</option><option value="protanopia">Protanopía</option><option value="deuteranopia">Deuteranopía</option><option value="tritanopia">Tritanopía</option></select>
-    </label>
-    <label>Cómo se distinguen
-      <select id="marcas"><option value="ambas">Color y marca</option><option value="color">Solo color</option><option value="marca">Solo marca</option></select>
-    </label>
-    <label>Categoría junto a cada palabra
-      <select id="etiquetas"><option value="no">No</option><option value="si">Sí</option></select>
-    </label>
-  </div>
-
-  <div id="demo">
-    <h2>Leyenda</h2>
-    $leyenda
-    <h2>Frases de prueba</h2>
-    $frases
-  </div>
-
-  <footer>
-    La «marca» es el estilo del subrayado, que cambia por grupo: así una persona que no distingue ciertos colores aún separa los grupos. Dentro de un grupo, hay pares que algunas visiones confunden; ahí ayuda activar la categoría junto a cada palabra. La simulación de daltonismo es aproximada y no sustituye a probar con personas.
-  </footer>
-</main>
-<script>
-  (function () {
-    var raiz = document.documentElement, cuerpo = document.body;
-    function enlazar(id, aplicar) {
-      var el = document.getElementById(id);
-      el.addEventListener('change', function () { aplicar(el.value); });
-    }
-    enlazar('tema', function (v) { if (v === 'auto') { raiz.removeAttribute('data-tema'); } else { raiz.setAttribute('data-tema', v); } });
-    enlazar('vision', function (v) { cuerpo.setAttribute('data-vision', v); });
-    enlazar('marcas', function (v) { cuerpo.setAttribute('data-marcas', v); });
-    enlazar('etiquetas', function (v) { cuerpo.setAttribute('data-etiquetas', v); });
-  })();
-</script>
-</body>
-</html>
-
-HTML;
-}
-
+/** @param list<string> $argv */
 function main(array $argv): int
 {
-    $destino = __DIR__ . '/../prototipo/index.html';
     try {
-        $html = generar();
-    } catch (RuntimeException $e) {
-        fwrite(STDERR, 'ERROR ' . $e->getMessage() . "\n");
+        $html = generarPrototipo();
+    } catch (RuntimeException $error) {
+        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
         return 1;
     }
     if (in_array('--comprobar', $argv, true)) {
-        if (!is_file($destino) || file_get_contents($destino) !== $html) {
-            fwrite(STDERR, "prototipo/index.html no está al día: corre php citas-pos/bin/prototipo.php\n");
+        if (!is_file(ARCHIVO_PROTOTIPO) || file_get_contents(ARCHIVO_PROTOTIPO) !== $html) {
+            fwrite(STDERR, "generado/prototipo.html no está al día: corre php citas-pos/bin/prototipo.php\n");
             return 1;
         }
-        echo "prototipo/index.html está al día.\n";
+        echo "generado/prototipo.html está al día.\n";
         return 0;
     }
-    if (!is_dir(dirname($destino))) {
-        mkdir(dirname($destino), 0775, true);
+    if (!is_dir(dirname(ARCHIVO_PROTOTIPO))) {
+        mkdir(dirname(ARCHIVO_PROTOTIPO), 0775, true);
     }
-    file_put_contents($destino, $html);
-    echo 'Escrito ' . realpath($destino) . ' (' . strlen($html) . " bytes)\n";
+    file_put_contents(ARCHIVO_PROTOTIPO, $html);
+    echo 'Escrito ' . realpath(ARCHIVO_PROTOTIPO) . ' (' . strlen($html) . " bytes)\n";
     return 0;
 }
 

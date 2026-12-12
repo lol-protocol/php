@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\Textos;
+use App\Support\Nucleo\Textos;
 use PHPUnit\Framework\TestCase;
 
 /** The texts in each language (lang/{código}.php): what t() says, and that no table drifts from Spanish, the source. */
@@ -31,7 +31,7 @@ class TextosTest extends TestCase
     public function testALanguageWithoutATableSaysItInSpanish(): void
     {
         $this->assertSame('Página no encontrada', Textos::t('error.404', [], 'fra'), 'a language that is active but not translated yet');
-        $this->assertSame('Página no encontrada', Textos::t('error.404', [], '../lang/eng'), 'a code that is not three letters never reaches the path');
+        $this->assertSame('Página no encontrada', Textos::t('error.404', [], '../resources/lang/eng'), 'a code that is not three letters never reaches the path');
     }
 
     public function testWhichLanguagesHaveTheirTexts(): void
@@ -39,7 +39,7 @@ class TextosTest extends TestCase
         $this->assertTrue(Textos::traducido('spa'), 'the source always does');
         $this->assertTrue(Textos::traducido('eng'));
         $this->assertFalse(Textos::traducido('fra'), 'no lang/fra.php yet');
-        $this->assertFalse(Textos::traducido('../lang/eng'), 'a code that is not three letters never reaches the path');
+        $this->assertFalse(Textos::traducido('../resources/lang/eng'), 'a code that is not three letters never reaches the path');
     }
 
     public function testAKeyNobodyWroteIsShownAsItself(): void
@@ -76,7 +76,7 @@ class TextosTest extends TestCase
         $raiz = dirname(__DIR__, 3);
         $existentes = array_flip(Textos::claves('spa'));
         $pedidas = [];
-        foreach (['Controllers', 'Support', 'views', 'public'] as $carpeta) {
+        foreach (['src', 'resources/views', 'public'] as $carpeta) {
             foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("{$raiz}/{$carpeta}", \FilesystemIterator::SKIP_DOTS)) as $archivo) {
                 if ($archivo->getExtension() !== 'php') {
                     continue;

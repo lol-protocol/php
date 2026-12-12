@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baja de JPL Horizons las longitudes eclípticas geocéntricas que usan las pruebas como referencia independiente.
 
-Escribe datos/referencia-horizons.json: para 157 días julianos entre 3000 a. C. y 3000 d. C. (más de la mitad entre
+Escribe datos/estatico/referencia-horizons.json: para 157 días julianos entre 3000 a. C. y 3000 d. C. (más de la mitad entre
 1800 y 2050, el resto repartido por todo el rango), la longitud aparente de cada cuerpo vista desde el centro de la
 Tierra, dos veces:
 
@@ -24,7 +24,7 @@ import sys
 import urllib.parse
 from pathlib import Path
 
-SALIDA = Path(__file__).resolve().parent.parent / "datos" / "referencia-horizons.json"
+SALIDA = Path(__file__).resolve().parent.parent / "datos" / "estatico" / "referencia-horizons.json"
 CUERPOS = {"sol": "10", "luna": "301", "mercurio": "199", "venus": "299", "marte": "4",
            "jupiter": "5", "saturno": "6", "urano": "7", "neptuno": "8"}
 J2000 = 2451545.0
