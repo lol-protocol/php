@@ -2,7 +2,7 @@
 
 Routing de URLs para los sitios de **genealogía** y **POS** (Contrastocolor), que son la misma aplicación PHP: el `Host` de cada petición decide cuál se sirve. El tipo de recurso se infiere de la **forma** del primer segmento de la URL (cantidad de dígitos, letras), no de palabras.
 
-Este archivo solo orienta. La documentación vive en [`docs/`](docs/); el esquema de URLs, que es lo que más se consulta, está en [`docs/README_URLS.md`](docs/README_URLS.md).
+Este archivo solo orienta. La documentación vive en [`docs/`](docs/); el esquema de URLs, que es lo que más se consulta, está en [`docs/README_URLS.md`](docs/README_URLS.md). Para empezar rápido: [`00-LEEME.md`](00-LEEME.md); para otra IA: [`00-CONTEXTO_IA.md`](00-CONTEXTO_IA.md); lo que falta: [`02-PENDIENTES.md`](02-PENDIENTES.md).
 
 ## Qué carpeta se publica
 
@@ -51,7 +51,7 @@ La suite corre siempre contra SQLite en memoria y, si defines `TEST_PG_DSN`, de 
 | `src/Support/Privacidad.php` | Se queda en la raíz de `src/Support/`: `tests/App/Support/PrivacidadSinAtajosTest.php` lo nombra por ruta. |
 | `config/`, `lang/`, `database/` | Datos estáticos: rutas, textos por idioma y migraciones. |
 | `var/` | Datos dinámicos (bases SQLite, estado, registros). No se versiona. |
-| `deploy/`, `docs/` | Artefactos: configuración de nginx, prueba de humo y documentación. |
+| `deploy/`, `docs/` | Artefactos: configuración de nginx, prueba de humo, `desplegar-vps.sh` (simula por omisión) y documentación. |
 
 Cada clase vive en el namespace de su carpeta (`App\Support\Datos\Database`).
 
