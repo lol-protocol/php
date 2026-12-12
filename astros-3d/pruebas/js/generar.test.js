@@ -1,6 +1,6 @@
 'use strict';
 
-// Valores derivados y formatos de generar.js, y que lo committeado esté al día con el JSON.
+// Valores derivados y formatos de herramientas/generar.js, y que lo committeado esté al día con el JSON.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -8,9 +8,9 @@ const fs = require('node:fs');
 const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 
-const RAIZ = path.join(__dirname, '..');
-const G = require(path.join(RAIZ, 'generar.js'));
-const DATOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'astros.json'), 'utf8'));
+const RAIZ = path.join(__dirname, '..', '..');
+const G = require(path.join(RAIZ, 'herramientas', 'generar.js'));
+const DATOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'estatico', 'astros.json'), 'utf8'));
 
 const porId = id => G.ajustarDerivados(DATOS.astros.find(a => a.id === id));
 
@@ -69,25 +69,25 @@ test('la tabla de planetas trae una fila por planeta, y la de soles por sol', ()
   assert.match(md, /\| Eris \| Planeta enano[^|]*\|[^|]*\|[^|]*\|[^|]*\|[^|]*\|[^|]*\| — \|/, 'la inclinación desconocida de Eris debe salir como —');
 });
 
-test('lo committeado (js/datos.js y caracteristicas.md) está al día con el JSON', () => {
-  const js = fs.readFileSync(path.join(RAIZ, 'js', 'datos.js'), 'utf8');
-  const md = fs.readFileSync(path.join(RAIZ, 'caracteristicas.md'), 'utf8');
-  assert.equal(js, G.generarJs(DATOS), 'js/datos.js desactualizado: corre node generar.js');
-  assert.equal(md, G.generarMarkdown(DATOS), 'caracteristicas.md desactualizado: corre node generar.js');
+test('lo committeado (datos/generado/astros.js y caracteristicas.md) está al día con el JSON', () => {
+  const js = fs.readFileSync(path.join(RAIZ, 'datos', 'generado', 'astros.js'), 'utf8');
+  const md = fs.readFileSync(path.join(RAIZ, 'datos', 'generado', 'caracteristicas.md'), 'utf8');
+  assert.equal(js, G.generarJs(DATOS), 'datos/generado/astros.js desactualizado: corre node herramientas/generar.js');
+  assert.equal(md, G.generarMarkdown(DATOS), 'datos/generado/caracteristicas.md desactualizado: corre node herramientas/generar.js');
 });
 
 function correr(...args) {
-  return spawnSync(process.execPath, [path.join(RAIZ, 'generar.js'), ...args], { encoding: 'utf8' });
+  return spawnSync(process.execPath, [path.join(RAIZ, 'herramientas', 'generar.js'), ...args], { encoding: 'utf8' });
 }
 
 test('un argumento desconocido falla sin escribir nada (un flag mal escrito no debe pasar por «escribir»)', () => {
-  const antesJs = fs.readFileSync(path.join(RAIZ, 'js', 'datos.js'), 'utf8');
-  const antesMd = fs.readFileSync(path.join(RAIZ, 'caracteristicas.md'), 'utf8');
+  const antesJs = fs.readFileSync(path.join(RAIZ, 'datos', 'generado', 'astros.js'), 'utf8');
+  const antesMd = fs.readFileSync(path.join(RAIZ, 'datos', 'generado', 'caracteristicas.md'), 'utf8');
   const r = correr('--comprobr');
   assert.equal(r.status, 2, r.stderr);
   assert.match(r.stderr, /Argumento desconocido: --comprobr/);
-  assert.equal(fs.readFileSync(path.join(RAIZ, 'js', 'datos.js'), 'utf8'), antesJs);
-  assert.equal(fs.readFileSync(path.join(RAIZ, 'caracteristicas.md'), 'utf8'), antesMd);
+  assert.equal(fs.readFileSync(path.join(RAIZ, 'datos', 'generado', 'astros.js'), 'utf8'), antesJs);
+  assert.equal(fs.readFileSync(path.join(RAIZ, 'datos', 'generado', 'caracteristicas.md'), 'utf8'), antesMd);
 });
 
 test('--comprobar sale con 0 cuando lo generado está al día', () => {

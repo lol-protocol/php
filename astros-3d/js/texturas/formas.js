@@ -6,7 +6,7 @@
   'use strict';
 
   const RUIDO = typeof module !== 'undefined' && module.exports
-    ? require('./texturas-ruido.js') : raiz.AstrosTexturasRuido;
+    ? require('./ruido.js') : raiz.AstrosTexturasRuido;
   const { crearRng, semillaDe } = RUIDO;
 
   // Estampa un cráter o una marca circular en un mapa, con wrap horizontal (la textura da la vuelta).

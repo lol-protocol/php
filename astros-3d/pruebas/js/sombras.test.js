@@ -5,7 +5,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const S = require('../js/sombras.js');
+const S = require('../../js/nucleo/sombras.js');
 
 const cerca = (a, b, tol = 1e-9) => Math.abs(a - b) < tol;
 const unitario = v => { const n = Math.hypot(...v); return v.map(c => c / n); };

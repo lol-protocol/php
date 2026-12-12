@@ -6,7 +6,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const A = require('../js/ajustes.js');
+const A = require('../../js/nucleo/ajustes.js');
 
 test('por defecto el astro empieza quieto y lento', () => {
   const a = A.ajustesIniciales(null, false);
