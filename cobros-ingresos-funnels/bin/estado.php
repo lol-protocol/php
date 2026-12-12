@@ -9,7 +9,7 @@ declare(strict_types=1);
  *
  * Uso:
  *   php bin/estado.php
- *   php bin/estado.php --carpeta=/var/backups/cobros   donde buscar los respaldos (RESPALDOS_CARPETA, o respaldos/ del proyecto)
+ *   php bin/estado.php --carpeta=/var/backups/cobros   donde buscar los respaldos (RESPALDOS_CARPETA, o datos/dinamicos/respaldos/ del proyecto)
  *   php bin/estado.php --ayuda
  *
  * Variables: las DB_* de la app, RESPALDOS_CARPETA y PG_DUMP/PG_RESTORE (como bin/respaldar.php).
@@ -29,7 +29,7 @@ use App\Respaldo\RespaldoDeLaBase;
 const USO = <<<'TEXTO'
 Uso:
   php bin/estado.php
-  php bin/estado.php --carpeta=/var/backups/cobros   donde buscar los respaldos (RESPALDOS_CARPETA, o respaldos/ del proyecto)
+  php bin/estado.php --carpeta=/var/backups/cobros   donde buscar los respaldos (RESPALDOS_CARPETA, o datos/dinamicos/respaldos/ del proyecto)
   php bin/estado.php --ayuda
 
 TEXTO;
@@ -51,7 +51,7 @@ foreach (array_slice($argv, 1) as $argumento) {
 try {
     $estado = new EstadoDelSistema(
         new Migrador(),
-        RespaldoDeLaBase::desdeElEntorno($carpeta ?? Config::variable('RESPALDOS_CARPETA', dirname(__DIR__) . '/respaldos'))
+        RespaldoDeLaBase::desdeElEntorno($carpeta ?? Config::variable('RESPALDOS_CARPETA', dirname(__DIR__) . '/datos/dinamicos/respaldos'))
     );
     $filas = $estado->comprobar();
 } catch (Throwable $e) {

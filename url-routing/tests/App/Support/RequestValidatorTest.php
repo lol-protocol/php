@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\RequestValidator;
+use App\Support\Seguridad\RequestValidator;
 use PHPUnit\Framework\TestCase;
 
 class RequestValidatorTest extends TestCase

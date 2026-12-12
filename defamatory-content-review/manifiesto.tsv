@@ -1,6 +1,6 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Lo que git no versiona en esta carpeta	3	3	Otro			no	no		n/a	📄
-CHANGELOG.md	Changelog	1676	1479	Markdown			no	no	🙂	n/a	📄🔣
+CHANGELOG.md	Changelog	1680	1483	Markdown			no	no	🙂	n/a	📄🔣
 CONTRIBUTING.md	Contribuir	171	144	Markdown			no	no		n/a	📄
 README.md	Módulo de Revisión de Contenido Difamatorio	1268	1050	Markdown			no	no	🙂	n/a	📄🔣
 bin/apply-review.php	Aplica a config/ una planilla de review/ llenada por un hablante nativo (ver	47	34	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -127,7 +127,9 @@ examples/09-scoring-policy.php	9. Ajustar la política de puntuación (ScoringPo
 examples/10-chat-lines.php	10. Revisar mensajes de chat (ChatLineReviewer): insultos, burlas, contenido sexual y bélico.	42	29	PHP	PHP >=8.1	65	sí	no		no	💬📏
 js/example.html	Página de prueba	25	22	HTML		65	sí	no		no	💬📏
 js/limit-repeated-letters.js	Tope de letras iguales seguidas para el front (máx. 2) — sin dependencias	132	89	JavaScript		100	sí	no		sí	💬🧪
-js/tests/limit-repeated-letters.test.js	(auto) define FakeInput	156	131	JavaScript		70	sí	no	😀	es prueba	💬🧪📏🔣
+js/tests/attach.test.js	Pruebas de attach()/attachAll(): recortar lo que se escribe en un campo sin perder el cursor	78	64	JavaScript		100	sí	no		es prueba	💬🧪
+js/tests/limit-repeated-letters.test.js	Pruebas del recorte de letras repetidas, sin campo de texto	69	56	JavaScript		90	sí	no	😀	es prueba	💬🧪🔣
+js/tests/support/fake-input.js	El mínimo de un campo de texto que usa attach(): valor, cursor y eventos.	18	16	JavaScript		90	sí	no		es prueba	💬🧪📏
 phpstan.neon.dist	Configuración del análisis estático (PHPStan)	4	4	Otro			no	no		n/a	📄
 phpunit.xml	Configuración de las pruebas (PHPUnit)	23	21	Otro			no	no		n/a	📄
 public/demo.html	Chat de prueba: tope de letras del front + decisión del servidor	174	165	HTML		40	no	no		no	📏

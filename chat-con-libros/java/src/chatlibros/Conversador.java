@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * Port de src/Conversador.php: responde citando pasajes del libro, sin generar texto nuevo, en el idioma del libro.
+ * Port de src/Chat/Conversador.php: responde citando pasajes del libro, sin generar texto nuevo, en el idioma del libro.
  * La búsqueda para libros largos (ventanas, título del capítulo, dos pasos) y la paráfrasis son solo de PHP.
  */
 public final class Conversador {

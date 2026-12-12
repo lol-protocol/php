@@ -1,0 +1,51 @@
+// Elige el atuendo de una persona: el pedido por id, o uno del catálogo que cumpla los filtros. Si no hay ninguno
+// se afloja un filtro a la vez (clase, año, pueblo, región, edad) y se avisa de cuáles.
+
+import { ATUENDOS_POR_ID, REGIONES } from '../../datos/catalogo/atuendos/index.js';
+import { buscarAtuendos } from './consulta-catalogo.js';
+import { PREFIJOS_AJENOS } from './rasgos-persona.js';
+
+/** Devuelve { atuendo, estimaciones, avisos }. `etnia` es la lista normalizada de `normalizarEtnia` (o null). */
+export function elegirAtuendo(opc, azar, { sexo, edad, anio, etnia }) {
+  const estimaciones = [], avisos = [];
+  let atuendo;
+  if (opc.atuendo) {
+    atuendo = ATUENDOS_POR_ID[opc.atuendo];
+    if (!atuendo) throw new Error(`Atuendo desconocido: ${opc.atuendo}`);
+  } else {
+    const regiones = opc.region ? [opc.region] : (etnia ? etnia[0].e.regiones : null);
+    const prefijos = opc.region ? null : (etnia ? etnia[0].e.prefijos : null);
+    // Una etnia sin trajes con su nombre usa los de su región, pero no los que otro pueblo ya reclamó con su prefijo
+    // (un inuit no se viste de sami, ni un mestizo latinoamericano de criollo de las islas).
+    const excluirPrefijos = !opc.region && etnia && !prefijos ? PREFIJOS_AJENOS(etnia[0].e.id) : null;
+    const f = (extra) => ({ regiones, prefijos, excluirPrefijos, anio, sexo, clase: opc.clase, edad, ...extra });
+    const intentos = [
+      [f({}), null],
+      [f({ clase: undefined }), 'la clase social'],
+      [f({ anio: undefined }), 'el año'],
+      [f({ clase: undefined, anio: undefined }), 'el año y la clase social'],
+      [f({ prefijos: null, excluirPrefijos: null, clase: undefined, anio: undefined }), 'el año, la clase social ni el pueblo concreto: es un atuendo de otro pueblo de la misma región'],
+      [{ anio, sexo, clase: opc.clase, edad }, 'la región'],
+      [{ anio, sexo, edad }, 'la región y la clase social'],
+      [{ sexo, edad }, 'la región, el año y la clase social'],
+      [{ sexo }, 'la edad, la región, el año ni la clase social: no hay atuendo para esa edad'],
+    ].filter(([filtro], i, todos) => i === 0 || JSON.stringify(filtro) !== JSON.stringify(todos[i - 1][0]));
+    for (const [filtro, relajado] of intentos) {
+      let r = buscarAtuendos(filtro);
+      if (r.length) {
+        // Si se aflojó el año, se prefieren los atuendos de la época más cercana (un maya del 1000 se viste como el
+        // noble que termina en 900 y no como el campesino que empieza en 1700).
+        if (relajado && anio !== undefined && filtro.anio === undefined) {
+          const lejania = (a) => (anio < a.epoca[0] ? a.epoca[0] - anio : anio > a.epoca[1] ? anio - a.epoca[1] : 0);
+          const cerca = Math.min(...r.map(lejania));
+          r = r.filter((a) => lejania(a) === cerca);
+        }
+        atuendo = azar.elegir(r);
+        if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${atuendo.epoca[0]} a ${atuendo.epoca[1]}).`);
+        break;
+      }
+    }
+    if (etnia && !opc.region) estimaciones.push(`Atuendo: «${atuendo.nombre}» (${REGIONES[atuendo.region]}), elegido por ser ${etnia.map((x) => x.e.nombre).join(' y ')}.`);
+  }
+  return { atuendo, estimaciones, avisos };
+}

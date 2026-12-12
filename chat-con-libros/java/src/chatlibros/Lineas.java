@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Port de src/Lineas.php: lo que se repetía en cada lector de archivos de texto de datos/: partir en líneas, saltar
+ * Port de src/Texto/Lineas.php: lo que se repetía en cada lector de archivos de texto de datos/: partir en líneas, saltar
  * las vacías y los comentarios, y partir cada línea en campos por tabuladores.
  */
 public final class Lineas {
@@ -45,7 +45,7 @@ public final class Lineas {
 
     /** Las filas de un archivo de datos con tabuladores (ninguna si no es un archivo que se pueda leer). */
     public static List<String[]> filasDelArchivo(Path ruta, int campos) throws IOException {
-        String texto = Normaliza.leer(ruta);
+        String texto = Normalizador.leer(ruta);
         return filas(texto == null ? "" : texto, campos);
     }
 

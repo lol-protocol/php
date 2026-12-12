@@ -18,6 +18,9 @@ use RuntimeException;
  *
  * Las respuestas coinciden con las de Python: lo comprueba pruebas/ejecutar.php con datos/vectores.json.
  *
+ * Sin Composer, pero necesita la extensión mbstring (mb_strtolower, mb_substr y mb_strtoupper); intl es
+ * opcional y solo la usa claveDeNombre() para quitar acentos. En Ubuntu, mbstring es el paquete php-mbstring.
+ *
  * Las fechas son DateTimeInterface y se toman por su día en su propio huso (la hora no cuenta), salvo en
  * animalChinoDeInstante(), que las pasa a la hora de China. PHP no distingue una fecha «sin huso» de otra
  * con huso, como sí hace Python con date y datetime; por eso son dos funciones.

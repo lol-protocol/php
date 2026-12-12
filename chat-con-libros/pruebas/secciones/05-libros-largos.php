@@ -6,16 +6,16 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Ajustes;
-use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
-use ChatLibros\Idioma;
-use ChatLibros\Libro;
-use ChatLibros\Lineas;
-use ChatLibros\Modernizador;
-use ChatLibros\Normaliza;
-use ChatLibros\Parafrasea;
-use ChatLibros\Ventanas;
+use ChatLibros\Busqueda\AjustesDeBusqueda;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Estilo\Modernizador;
+use ChatLibros\Estilo\Parafraseador;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Libros\Ventanas;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
 
 echo "Ventanas (libros largos)\n";
 $o = Ventanas::oraciones('Llegó. «¿Quién es?», dijo él. — Yo —respondió. Y se fue... luego volvió.');
@@ -35,8 +35,8 @@ comprobar('partir hace ventanas de 3 oraciones que se solapan en 1', count($v) =
     && $v[0]['texto'] === 'Uno dos tres. Cuatro cinco seis. Siete ocho nueve.'
     && $v[1]['texto'] === 'Siete ocho nueve. Diez once doce. Trece catorce quince.', json_encode($v, JSON_UNESCAPED_UNICODE) ?: '');
 comprobar('partir deja igual un párrafo corto', Ventanas::partir([$parrafos[1]], 3, 1) === [$parrafos[1]]);
-comprobar('un libro corto se busca por párrafos y uno largo, no', Ajustes::paraLibro($libro) == Ajustes::parrafos()
-    && Ajustes::largo()->dosPasos && Ajustes::largo()->titulo);
+comprobar('un libro corto se busca por párrafos y uno largo, no', AjustesDeBusqueda::paraLibro($libro) == AjustesDeBusqueda::parrafos()
+    && AjustesDeBusqueda::largo()->dosPasos && AjustesDeBusqueda::largo()->titulo);
 
 echo "Libros largos (búsqueda en dos pasos, sobre un libro inventado de 1.200 pasajes)\n";
 
@@ -94,11 +94,11 @@ function libro_largo_sintetico(string $idioma): array
 $t0 = microtime(true);
 ['libro' => $largoEs, 'claves' => $clavesEs] = libro_largo_sintetico('es');
 ['libro' => $largoEn, 'claves' => $clavesEn] = libro_largo_sintetico('en');
-comprobar('el libro inventado tiene 1.200 pasajes y se busca como libro largo', count($largoEs->pasajes) === 1200 && Ajustes::paraLibro($largoEs) == Ajustes::largo()
-    && Ajustes::paraLibro($largoEs) != Ajustes::parrafos());
-comprobar('chino y japonés usan párrafos «cortos» de menos caracteres', Ajustes::largo(true)->corto < Ajustes::largo()->corto);
+comprobar('el libro inventado tiene 1.200 pasajes y se busca como libro largo', count($largoEs->pasajes) === 1200 && AjustesDeBusqueda::paraLibro($largoEs) == AjustesDeBusqueda::largo()
+    && AjustesDeBusqueda::paraLibro($largoEs) != AjustesDeBusqueda::parrafos());
+comprobar('chino y japonés usan párrafos «cortos» de menos caracteres', AjustesDeBusqueda::largo(true)->corto < AjustesDeBusqueda::largo()->corto);
 $cvLargo = new Conversador($largoEs);
-$cvParrafos = new Conversador($largoEs, null, Ajustes::parrafos());
+$cvParrafos = new Conversador($largoEs, null, AjustesDeBusqueda::parrafos());
 $segundosIndice = microtime(true) - $t0;
 comprobar('armar los índices de un libro de 1.200 pasajes tarda menos de 10 s', $segundosIndice < 10.0, sprintf('%.1f s', $segundosIndice));
 
@@ -129,13 +129,13 @@ comprobar('lo que el libro no dice se contesta «no encuentro»', $cvLargo->resp
 comprobar('sin tabla de modernización no hay estilos: «/original» y «/moderno» lo explican', !$cvLargo->tieneEstilos()
     && $cvLargo->responder('/original') === Idioma::cargar('es')->mensaje('estilo.no-disponible') && $cvLargo->responder('/moderno') === Idioma::cargar('es')->mensaje('estilo.no-disponible'));
 
-echo "Parafrasea (genérica) y Modernizador (opcional, español antiguo)\n";
-$pf = new Parafrasea(Idioma::cargar('es'));
+echo "Parafraseador (genérica) y Modernizador (opcional, español antiguo)\n";
+$pf = new Parafraseador(Idioma::cargar('es'));
 $pasaje = 'Era un día de calor. Don Quijote vio unos molinos de viento en el campo, y dijo que eran gigantes. Sancho calló.';
-comprobar('elegir se queda con la oración que más tiene de la pregunta', str_contains($pf->elegir($pasaje, Normaliza::terminos('molinos de viento')), 'molinos de viento'));
-comprobar('elegir no se queda con una pregunta si hay otra oración igual de buena', !str_starts_with($pf->elegir('¿Dónde están los molinos? Los molinos están allí, muy cerca de la venta del camino real.', Normaliza::terminos('molinos')), '¿'));
-comprobar('elegir le suma la respuesta a una pregunta', str_contains($pf->elegir('¿Dónde están los molinos? Allí.', Normaliza::terminos('molinos')), 'Allí.'));
-comprobar('elegir entiende las preguntas del chino y del japonés (？): le suma la respuesta', str_contains((new Parafrasea(Idioma::cargar('zh')))->elegir('钟到底在哪里呢，是在村子的广场上，还是在很远很远的塔楼里，没有人能够说得清楚？它在广场上，每个小时都会敲响。', Idioma::cargar('zh')->terminos('钟')), '每个小时'));
+comprobar('elegir se queda con la oración que más tiene de la pregunta', str_contains($pf->elegir($pasaje, Normalizador::terminos('molinos de viento')), 'molinos de viento'));
+comprobar('elegir no se queda con una pregunta si hay otra oración igual de buena', !str_starts_with($pf->elegir('¿Dónde están los molinos? Los molinos están allí, muy cerca de la venta del camino real.', Normalizador::terminos('molinos')), '¿'));
+comprobar('elegir le suma la respuesta a una pregunta', str_contains($pf->elegir('¿Dónde están los molinos? Allí.', Normalizador::terminos('molinos')), 'Allí.'));
+comprobar('elegir entiende las preguntas del chino y del japonés (？): le suma la respuesta', str_contains((new Parafraseador(Idioma::cargar('zh')))->elegir('钟到底在哪里呢，是在村子的广场上，还是在很远很远的塔楼里，没有人能够说得清楚？它在广场上，每个小时都会敲响。', Idioma::cargar('zh')->terminos('钟')), '每个小时'));
 $es = Idioma::cargar('es');
 comprobar('presentacion según la pregunta, en el idioma de la pregunta', $pf->presentacion('¿Quién es Sancho?', 'Parte II, cap. V: x', $es) === 'De eso habla «Parte II, cap. V»:'
     && $pf->presentacion('¿Por qué lloró?', 'Capítulo 1', $es) === 'La razón está en «Capítulo 1»:'
@@ -145,10 +145,10 @@ comprobar('presentacion según la pregunta, en el idioma de la pregunta', $pf->p
     && $pf->presentacion('谁写的？', '第一章：商店', Idioma::cargar('zh')) === '这在«第一章»中提到：');
 comprobar('presentacion: una etiqueta sin dos puntos va entera, y una muy larga se corta', $pf->presentacion('?', 'La balsa — Capítulo 2: El pescador', $es) === 'Según «La balsa — Capítulo 2»:'
     && mb_strlen($pf->presentacion('?', str_repeat('x', 100), $es)) < 80);
-$sinTabla = $pf->responder(Normaliza::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Sancho— que son molinos de viento.', Parafrasea::MODERNO);
+$sinTabla = $pf->responder(Normalizador::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Sancho— que son molinos de viento.', Parafraseador::MODERNO);
 comprobar('sin tabla de modernización el texto queda tal como está, entre comillas', !$pf->tieneEstilos() && !$sinTabla['parafraseado'] && str_contains($sinTabla['texto'], '«— Mire vuestra merced —respondió Sancho— que son molinos de viento.»'), $sinTabla['texto']);
 
-$mod = new Modernizador("$raiz/pruebas/modernizar-ejemplo.json");
+$mod = new Modernizador("$raiz/pruebas/datos/modernizar-ejemplo.json");
 comprobar('modernizar cambia «vuestra merced» y respeta la mayúscula', $mod->modernizar('Vuestra merced mande, y vuestras mercedes callen.') === 'Usted mande, y ustedes callen.');
 comprobar('modernizar actualiza la ortografía de la época', $mod->modernizar('Agora lo mesmo, ansí lo vido della.') === 'Ahora lo mismo, así lo vio de ella.');
 comprobar('modernizar no toca una palabra que contiene la vieja', $mod->modernizar('Mesmerizar la agorafobia.') === 'Mesmerizar la agorafobia.');
@@ -162,21 +162,21 @@ comprobar('dialogo entiende un nombre de dos palabras («Sancho Panza», «don Q
     && $mod->dialogo('—Calla —dijo don Quijote.') === 'Don Quijote dijo: «Calla»');
 comprobar('dialogo deja la narración fuera de las comillas y no toca lo que no empieza con raya', $mod->dialogo('—Vamos —dijo Pedro. Y se fueron.') === 'Pedro dijo: «Vamos» Y se fueron.'
     && $mod->dialogo('Llegó Pedro y dijo algo.') === 'Llegó Pedro y dijo algo.');
-comprobar('una tabla que no existe da null, y una que sí, un Modernizador', Modernizador::paraRuta("$raiz/ejemplos/muestra.txt") === null
-    && Modernizador::paraRuta("$raiz/pruebas/modernizar-ejemplo.txt") instanceof Modernizador === false);
+comprobar('una tabla que no existe da null, y una que sí, un Modernizador', Modernizador::paraRuta("$raiz/datos/estaticos/ejemplos/muestra.txt") === null
+    && Modernizador::paraRuta("$raiz/pruebas/datos/modernizar-ejemplo.txt") instanceof Modernizador === false);
 
-$pm = new Parafrasea($es, [], $mod);
+$pm = new Parafraseador($es, [], $mod);
 comprobar('comprobar acepta lo que sale del pasaje y de la tabla', $pm->comprobar('ahora usted', 'agora vuestra merced') === true || $pm->comprobar('Ahora usted lo vio.', 'Agora vuestra merced lo vido.') === false);
 comprobar('comprobar rechaza una palabra que no sale de ningún lado', $pm->comprobar('Pedro se fue volando', 'Pedro se fue') === false);
 comprobar('comprobar rechaza un texto que no es UTF-8 válido', $pm->comprobar("Pedro \xC3", 'Pedro') === false);
-$lleno = $pm->responder(Normaliza::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafrasea::MODERNO);
+$lleno = $pm->responder(Normalizador::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafraseador::MODERNO);
 comprobar('con tabla, el estilo moderno pone el lenguaje actual y el texto original debajo', $pm->tieneEstilos() && $lleno['parafraseado'] && str_contains($lleno['texto'], 'Pedro respondió: «Mire usted')
     && str_contains($lleno['texto'], "Texto original: «— Mire vuestra merced"), $lleno['texto']);
-$crudo = $pm->responder(Normaliza::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafrasea::ORIGINAL);
+$crudo = $pm->responder(Normalizador::terminos('molinos'), '¿qué pasó con los molinos?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafraseador::ORIGINAL);
 comprobar('con tabla, el estilo original no cambia ni una palabra', !$crudo['parafraseado'] && str_contains($crudo['texto'], 'vuestra merced') && !str_contains($crudo['texto'], 'usted'), $crudo['texto']);
-$yaActual = $pm->responder(Normaliza::terminos('calor'), '¿qué pasó?', 'Parte I, cap. I: x', 'Era un día de calor.', Parafrasea::MODERNO);
+$yaActual = $pm->responder(Normalizador::terminos('calor'), '¿qué pasó?', 'Parte I, cap. I: x', 'Era un día de calor.', Parafraseador::MODERNO);
 comprobar('si el texto ya está en lenguaje actual no repite el original', !$yaActual['parafraseado'] && !str_contains($yaActual['texto'], 'Texto original'));
-$enIngles = $pm->responder(Normaliza::terminos('molinos'), 'Who saw the mills?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafrasea::MODERNO, Idioma::cargar('en'));
+$enIngles = $pm->responder(Normalizador::terminos('molinos'), 'Who saw the mills?', 'Parte I, cap. VIII: x', '— Mire vuestra merced —respondió Pedro— que son molinos de viento.', Parafraseador::MODERNO, Idioma::cargar('en'));
 comprobar('la frase de presentación y «Texto original» van en el idioma de la pregunta', str_starts_with($enIngles['texto'], 'It is covered in «Parte I, cap. VIII»: Pedro respondió') && str_contains($enIngles['texto'], 'Original text:'), $enIngles['texto']);
 
 // Un libro largo en español antiguo con tabla de modernización: «/original» y «/moderno» cambian el estilo.
@@ -184,12 +184,12 @@ $antiguo = $largoEs->pasajes;
 $antiguo[10] = ['capitulo' => $antiguo[10]['capitulo'], 'texto' => '— Mire vuestra merced —respondió Pedro— que aquello es el molino de la plaza. Agora lo vido todo.'];
 $libroAntiguo = new Libro('El libro antiguo', 'N. N.', $antiguo, [], 'es');
 $cvAntiguo = new Conversador($libroAntiguo, null, null, $mod);
-comprobar('un libro largo con tabla tiene estilos, y «/original» y «/moderno» los cambian y lo dicen', $cvAntiguo->tieneEstilos() && $cvAntiguo->estilo() === Parafrasea::MODERNO
-    && $cvAntiguo->responder('/original') === $es->mensaje('estilo.original') && $cvAntiguo->estilo() === Parafrasea::ORIGINAL
-    && $cvAntiguo->responder('/moderno') === $es->mensaje('estilo.moderno') && $cvAntiguo->estilo() === Parafrasea::MODERNO);
-$cvAntiguo->conEstilo(Parafrasea::MODERNO);
+comprobar('un libro largo con tabla tiene estilos, y «/original» y «/moderno» los cambian y lo dicen', $cvAntiguo->tieneEstilos() && $cvAntiguo->estilo() === Parafraseador::MODERNO
+    && $cvAntiguo->responder('/original') === $es->mensaje('estilo.original') && $cvAntiguo->estilo() === Parafraseador::ORIGINAL
+    && $cvAntiguo->responder('/moderno') === $es->mensaje('estilo.moderno') && $cvAntiguo->estilo() === Parafraseador::MODERNO);
+$cvAntiguo->conEstilo(Parafraseador::MODERNO);
 $moderno = $cvAntiguo->responder('¿Qué dijo Pedro sobre el molino de la plaza?');
-$cvAntiguo->conEstilo(Parafrasea::ORIGINAL);
+$cvAntiguo->conEstilo(Parafraseador::ORIGINAL);
 $original = $cvAntiguo->responder('¿Qué dijo Pedro sobre el molino de la plaza?');
 comprobar('moderno: «Mire usted» y el original debajo; original: el texto del libro, sin «Texto original»', str_contains($moderno, 'Mire usted') && str_contains($moderno, 'Texto original: «— Mire vuestra merced')
     && str_contains($original, 'vuestra merced') && !str_contains($original, 'Mire usted') && !str_contains($original, 'Texto original'), $moderno . ' | ' . $original);
@@ -203,12 +203,12 @@ comprobar('un estilo desconocido es un error', (static function () use ($cvAntig
     }
 })());
 comprobar('en el cuento corto no hay paráfrasis y «/original» lo explica', !$conversador->parafrasea() && $conversador->responder('/original') === $es->mensaje('estilo.no-disponible')
-    && $conversador->estilo() === Parafrasea::MODERNO);
+    && $conversador->estilo() === Parafraseador::MODERNO);
 
 // La garantía sobre un libro entero: ninguna paráfrasis de ningún pasaje inventa una palabra.
 $rechazadas = 0;
 foreach (Ventanas::partir($antiguo, 3, 1, 150) as $v) {
-    $elegido = $pm->elegir($v['texto'], Normaliza::terminos('¿qué pasó?'));
+    $elegido = $pm->elegir($v['texto'], Normalizador::terminos('¿qué pasó?'));
     $intro = $pm->presentacion('¿qué pasó?', $v['capitulo'], $es);
     $nuevo = $mod->aplicar($elegido);
     if ($nuevo !== $elegido && !$pm->comprobar("$intro $nuevo", $v['texto'] . " $intro")) {
@@ -236,9 +236,9 @@ if ($rutaReal === '' || !is_file($rutaReal) || !is_file($rutaPreguntas)) {
             }
         }
         $respuesta = explode("\n\n", $cvReal->responder($pregunta))[0];
-        $plano = ' ' . trim((string) preg_replace('/[^a-z0-9]+/', ' ', Normaliza::texto($respuesta))) . ' ';
+        $plano = ' ' . trim((string) preg_replace('/[^a-z0-9]+/', ' ', Normalizador::texto($respuesta))) . ' ';
         foreach (explode('|', $claves) as $clave) {
-            if (str_contains($plano, ' ' . trim((string) preg_replace('/[^a-z0-9]+/', ' ', Normaliza::texto($clave))) . ' ')) {
+            if (str_contains($plano, ' ' . trim((string) preg_replace('/[^a-z0-9]+/', ' ', Normalizador::texto($clave))) . ' ')) {
                 $claveBien++;
                 break;
             }

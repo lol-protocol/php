@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Port de src/Indice.php: TF-IDF con similitud coseno. Suma en el mismo orden que la versión
+ * Port de src/Busqueda/Indice.php: TF-IDF con similitud coseno. Suma en el mismo orden que la versión
  * PHP (orden de aparición de los términos) para que los puntajes coincidan.
  */
 public final class Indice {

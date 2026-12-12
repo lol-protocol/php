@@ -1,2 +1,2 @@
-export * from './generador.js';
-export * from './familia.js';
+export * from './generador/generador.js';
+export * from './familia/familia.js';

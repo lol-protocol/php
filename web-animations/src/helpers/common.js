@@ -1,4 +1,9 @@
 // Utilidades Compartidas
+// GENERADO por bin/build-common.js a partir de src/helpers/common/*.js — no editar a mano.
+
+// Alternadores de pausa/reanudación: AnimationToggle y sus dos variantes (secuencias repetidas, emisores de
+// partículas). Las tres comparten el mismo botón y el mismo estado isAnimating; lo que cambia es qué más
+// hay que detener o arrancar además del CSS.
 
 class AnimationToggle {
     constructor(selector = null, animationState = true) {
@@ -104,14 +109,24 @@ class ParticleEmitterToggle extends AnimationToggle {
     }
 }
 
-// Utilidades para manejo de colores
-const Colors = {
-    RED: { main: '#ff6b6b', accent: '#ee5a6f' },
-    TEAL: { main: '#4ecdc4', accent: '#44a0a0' },
-    YELLOW: { main: '#ffd93d', dark: '#f8b500' },
-    GREEN: { main: '#6bcf7f', dark: '#00aa88' },
-    PURPLE: { main: '#c44569', dark: '#667eea' }
-};
+// Helpers genéricos de DOM y de ventana: crear elementos (simples o SVG), poblar un contenedor con varios
+// de una vez, el delay de una cascada, el click del botón único de cada página, y el tamaño de la ventana.
+
+// Crear elementos simples
+function createDiv(className, innerHTML = '') {
+    const div = document.createElement('div');
+    if (className) div.className = className;
+    if (innerHTML) div.innerHTML = innerHTML;
+    return div;
+}
+
+function createSVGElement(tag, attributes = {}) {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attributes).forEach(([key, value]) => {
+        element.setAttribute(key, value);
+    });
+    return element;
+}
 
 // Animación rápida para crear múltiples elementos
 function createAnimatedElements(count, className, parentSelector, position = 'absolute') {
@@ -135,22 +150,6 @@ function generateCascadeDelay(index, maxIndex, baseDelay = 0.1) {
     return (index * baseDelay) + 's';
 }
 
-// Crear elementos simples
-function createDiv(className, innerHTML = '') {
-    const div = document.createElement('div');
-    if (className) div.className = className;
-    if (innerHTML) div.innerHTML = innerHTML;
-    return div;
-}
-
-function createSVGElement(tag, attributes = {}) {
-    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    Object.entries(attributes).forEach(([key, value]) => {
-        element.setAttribute(key, value);
-    });
-    return element;
-}
-
 // Gestión de eventos
 function onButtonClick(callback) {
     const button = document.querySelector('button');
@@ -168,6 +167,10 @@ const ViewportSize = {
         y: window.innerHeight / 2
     })
 };
+
+// Motor de física compartido: gravedad y rebote como funciones puras (Physics), el tamaño de la ventana
+// para los objetos que no traen sus propios bordes, y PhysicsObject, la clase base de los elementos que
+// caen/rebotan (bolas, partículas, arena) con sus dos modos de rebote.
 
 // Reutilizable para animaciones basadas en física
 class Physics {
@@ -205,66 +208,6 @@ class Physics {
         return Physics._viewport;
     }
 }
-
-// Helpers para posicionamiento y transformaciones
-const Transform = {
-    rotate: (angle) => `rotate(${angle}deg)`,
-    scale: (factor) => `scale(${factor})`,
-    translate: (x, y) => `translate(${x}px, ${y}px)`,
-    rotateX: (angle) => `rotateX(${angle}deg)`,
-    rotateY: (angle) => `rotateY(${angle}deg)`,
-    rotateZ: (angle) => `rotateZ(${angle}deg)`,
-    skew: (x, y) => `skew(${x}deg, ${y}deg)`,
-    matrix3d: (...values) => `matrix3d(${values.join(',')})`,
-    perspective: (value) => `perspective(${value}px)`
-};
-
-// Helpers para crear efectos comunes
-const Effects = {
-    randomPosition: (maxX, maxY) => ({
-        x: Math.random() * maxX,
-        y: Math.random() * maxY
-    }),
-    randomDelay: (min = 0, max = 1) => Math.random() * (max - min) + min,
-    randomDuration: (min = 1, max = 3) => Math.random() * (max - min) + min,
-    polarToCartesian: (radius, angle) => ({
-        x: Math.cos(angle) * radius,
-        y: Math.sin(angle) * radius
-    })
-};
-
-// Helpers para crear grillas y patrones
-const Patterns = {
-    createGrid: (rows, cols, width, height) => {
-        const cells = [];
-        const cellWidth = width / cols;
-        const cellHeight = height / rows;
-        for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-                cells.push({
-                    x: c * cellWidth,
-                    y: r * cellHeight,
-                    width: cellWidth,
-                    height: cellHeight
-                });
-            }
-        }
-        return cells;
-    },
-
-    createRadial: (count, radius) => {
-        const points = [];
-        for (let i = 0; i < count; i++) {
-            const angle = (i / count) * Math.PI * 2;
-            points.push({
-                angle,
-                x: Math.cos(angle) * radius,
-                y: Math.sin(angle) * radius
-            });
-        }
-        return points;
-    }
-};
 
 // Base class for physics-based objects
 class PhysicsObject {
@@ -312,6 +255,9 @@ class PhysicsObject {
         this.element.style.top = (this.y - this.radius) + 'px';
     }
 }
+
+// Ciclo de animación (requestAnimationFrame) para animaciones con varios objetos de física (B, G): un solo
+// bucle que actualiza todos los objetos en cada cuadro, y que en pausa no sigue pidiendo cuadros.
 
 // Animation manager for objects with animation loop
 class AnimationManager {
@@ -364,6 +310,84 @@ class AnimationManager {
         if (this.isStarted) this._loop();
     }
 }
+
+// Paleta de colores compartida, generadores de transform CSS y helpers de azar para efectos (posición,
+// delay y duración al azar, coordenadas polares).
+
+// Utilidades para manejo de colores
+const Colors = {
+    RED: { main: '#ff6b6b', accent: '#ee5a6f' },
+    TEAL: { main: '#4ecdc4', accent: '#44a0a0' },
+    YELLOW: { main: '#ffd93d', dark: '#f8b500' },
+    GREEN: { main: '#6bcf7f', dark: '#00aa88' },
+    PURPLE: { main: '#c44569', dark: '#667eea' }
+};
+
+// Helpers para posicionamiento y transformaciones
+const Transform = {
+    rotate: (angle) => `rotate(${angle}deg)`,
+    scale: (factor) => `scale(${factor})`,
+    translate: (x, y) => `translate(${x}px, ${y}px)`,
+    rotateX: (angle) => `rotateX(${angle}deg)`,
+    rotateY: (angle) => `rotateY(${angle}deg)`,
+    rotateZ: (angle) => `rotateZ(${angle}deg)`,
+    skew: (x, y) => `skew(${x}deg, ${y}deg)`,
+    matrix3d: (...values) => `matrix3d(${values.join(',')})`,
+    perspective: (value) => `perspective(${value}px)`
+};
+
+// Helpers para crear efectos comunes
+const Effects = {
+    randomPosition: (maxX, maxY) => ({
+        x: Math.random() * maxX,
+        y: Math.random() * maxY
+    }),
+    randomDelay: (min = 0, max = 1) => Math.random() * (max - min) + min,
+    randomDuration: (min = 1, max = 3) => Math.random() * (max - min) + min,
+    polarToCartesian: (radius, angle) => ({
+        x: Math.cos(angle) * radius,
+        y: Math.sin(angle) * radius
+    })
+};
+
+// Geometría pura de patrones (sin tocar el DOM): puntos de una grilla y puntos distribuidos en círculo.
+// Quien dibuja esos puntos (divs o SVG) vive en dom.js / svg-patterns.js.
+
+// Helpers para crear grillas y patrones
+const Patterns = {
+    createGrid: (rows, cols, width, height) => {
+        const cells = [];
+        const cellWidth = width / cols;
+        const cellHeight = height / rows;
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                cells.push({
+                    x: c * cellWidth,
+                    y: r * cellHeight,
+                    width: cellWidth,
+                    height: cellHeight
+                });
+            }
+        }
+        return cells;
+    },
+
+    createRadial: (count, radius) => {
+        const points = [];
+        for (let i = 0; i < count; i++) {
+            const angle = (i / count) * Math.PI * 2;
+            points.push({
+                angle,
+                x: Math.cos(angle) * radius,
+                y: Math.sin(angle) * radius
+            });
+        }
+        return points;
+    }
+};
+
+// Dibuja patrones de Patterns (y variantes propias) como elementos SVG: la telaraña radial (AI) y una
+// constelación de puntos (sin uso hoy, se conserva por si una animación nueva la necesita).
 
 // SVG pattern generator
 const SVGPatterns = {

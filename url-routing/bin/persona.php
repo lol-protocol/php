@@ -33,8 +33,8 @@ use App\Repositories\Genealogy\EntregaRepository;
 use App\Repositories\Genealogy\RectificacionRepository;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SupresionRepository;
-use App\Support\Config;
-use App\Support\Database;
+use App\Support\Nucleo\Config;
+use App\Support\Datos\Database;
 
 require __DIR__ . '/../vendor/autoload.php';
 

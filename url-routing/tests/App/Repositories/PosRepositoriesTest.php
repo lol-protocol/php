@@ -10,7 +10,7 @@ use App\Repositories\POS\SitemapRepository;
 use App\Repositories\POS\SinStock;
 use App\Repositories\POS\ProductoRepository;
 use App\Repositories\UsuarioRepository;
-use App\Support\Database;
+use App\Support\Datos\Database;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\TestDatabases;

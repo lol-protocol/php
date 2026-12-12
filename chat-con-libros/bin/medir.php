@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /*
- * Mide cuánto acierta la búsqueda con libros reales (no con el cuento inventado de ejemplos/).
+ * Mide cuánto acierta la búsqueda con libros reales (no con el cuento inventado de datos/estaticos/ejemplos/).
  *
  *   php bin/medir.php libro.txt preguntas.tsv [libro2.txt preguntas2.tsv …] [--modo=parrafos|largo|auto] [--detalle]
  *
@@ -15,19 +15,19 @@ declare(strict_types=1);
  *   capítulo 3°  alguno de los tres primeros resultados lo es
  *   clave        el primer resultado trae una clave en su texto (es decir, el pasaje es el que responde)
  *
- * --modo=auto (por defecto) usa lo que usaría el chat para ese libro (Ajustes::paraLibro); parrafos y largo lo fuerzan,
+ * --modo=auto (por defecto) usa lo que usaría el chat para ese libro (AjustesDeBusqueda::paraLibro); parrafos y largo lo fuerzan,
  * para comparar. Los libros se preparan con bin/preparar-gutenberg.php; no se suben al repositorio.
  */
 
 require __DIR__ . '/../src/cargar.php';
 
-use ChatLibros\Ajustes;
-use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
-use ChatLibros\Idioma;
-use ChatLibros\Libro;
-use ChatLibros\Lineas;
-use ChatLibros\Normaliza;
+use ChatLibros\Busqueda\AjustesDeBusqueda;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
 
 const MAX_CAPITULOS_CORRECTOS = 3;
 
@@ -56,7 +56,7 @@ function leerArgumentos(array $argv): array
 /** El texto plegado y rodeado de espacios, para buscar palabras enteras (en chino y japonés, para buscar la secuencia). */
 function plano(string $texto, Idioma $idioma): string
 {
-    $plegado = Normaliza::texto($texto);
+    $plegado = Normalizador::texto($texto);
     return $idioma->escritura === 'cjk'
         ? (string) preg_replace('/\s+/u', '', $plegado)
         : ' ' . trim((string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', $plegado)) . ' ';
@@ -93,9 +93,9 @@ for ($i = 0; $i < count($archivos); $i += 2) {
     $libro = Libro::desdeArchivo($archivos[$i]);
     $idioma = Idioma::cargar($libro->idioma);
     $ajustes = match ($modo) {
-        'parrafos' => Ajustes::parrafos(),
-        'largo' => Ajustes::largo($idioma->escritura === 'cjk'),
-        default => Ajustes::paraLibro($libro),
+        'parrafos' => AjustesDeBusqueda::parrafos(),
+        'largo' => AjustesDeBusqueda::largo($idioma->escritura === 'cjk'),
+        default => AjustesDeBusqueda::paraLibro($libro),
     };
     $t0 = hrtime(true);
     $sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $archivos[$i], $libro);

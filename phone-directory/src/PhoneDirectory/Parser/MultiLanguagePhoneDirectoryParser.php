@@ -19,55 +19,16 @@ class MultiLanguagePhoneDirectoryParser
 {
     use InputValidator;
     use ParserSource;
-    // Subset of StreetRules' street words used only to detect the language, deliberately excluding words
-    // that are also ordinary English words or English street types ("plaza", "avenue", "boulevard",
-    // "square", "via", "ring"): one of those appearing in an otherwise-English directory would otherwise
-    // outscore English's own (zero) count and misdetect the whole file. English is this project's
-    // baseline language, so detection only overrides it on genuinely distinctive vocabulary. Street
-    // *extraction* for an already-known language still uses all of StreetRules' words.
-    // BEGIN generated: palabras/deteccion (de data/palabras.json: no se edita aquí, ver bin/generar-palabras.php)
-    private const LANGUAGE_DETECTION_MARKERS = [
-        'es' => ['calle', 'avenida', 'pasaje', 'camino', 'ruta', 'carrera'],
-        'fr' => ['rue', 'allée', 'cours'],
-        'pt' => ['rua', 'avenida', 'praça', 'alameda', 'estrada', 'largo'],
-        'de' => [], // no words of its own: detected via StreetRules::SUFFIXES only; its marker words are too ambiguous
-        'it' => ['viale', 'corso', 'piazza', 'largo', 'strada'],
-    ];
-    // END generated: palabras/deteccion
-
-    // Words left out of LANGUAGE_DETECTION_MARKERS because they are also English, still counted where the
-    // line has a shape English doesn't use: "Via Roma 10" or "Via Roma, 10" opens the line and ends with
-    // the house number, while English writes "12 Via Lane" or uses "via" mid-sentence.
-    private const LANGUAGE_DETECTION_LINES = [
-        'it' => "/^[ \\t]*via\\s+\\p{L}[\\p{L}\\p{M}'’.\\-]*(?:\\s+\\p{L}[\\p{L}\\p{M}'’.\\-]*)*,?\\s+\\d{1,5}[a-z]?\\b/imu",
-    ];
-
-    // Words that name a kind of business, or a family firm ("Smith & Sons", "Hermanos García", "Hnos."), and
-    // that almost nobody has for a surname. A word many people carry as a surname (Baker, Miller, Bank...)
-    // does not belong in these lists: it would take them out from under Privacy, which only covers persons.
-    // BEGIN generated: palabras/empresas (de data/palabras.json: no se edita aquí, ver bin/generar-palabras.php)
-    private const ENTITY_TYPE_MARKERS = [
-        'es' => ['spa', 'srl', 'sl', 'sa', 'ltda', 'inc', 'comercial', 'empresa', 'negocio', 'tienda', 'restaurante', 'hotel', 'banco', 'farmacia', 'hospital', 'hnos', 'hermanos', 'hijos', 'sucesores', 'taller', 'ferretería', 'clínica', 'panadería', 'carnicería', 'librería', 'zapatería'],
-        'en' => ['corp', 'inc', 'ltd', 'llc', 'company', 'store', 'shop', 'restaurant', 'hotel', 'bank', 'pharmacy', 'hospital', 'sons', 'bros', 'associates', 'enterprises', 'industries', 'services', 'plumbing', 'garage', 'bakery', 'hardware', 'clinic', 'pub', 'motel'],
-        'fr' => ['sarl', 'sas', 'eirl', 'eurl', 'magasin', 'restaurant', 'hôtel', 'banque', 'pharmacie', 'hôpital', 'frères', 'boulangerie', 'boucherie', 'garage', 'clinique', 'quincaillerie', 'cabinet'],
-        'pt' => ['ltda', 'lda', 'eireli', 'empresa', 'comercial', 'loja', 'padaria', 'restaurante', 'hotel', 'banco', 'farmácia', 'hospital', 'irmãos', 'filhos', 'oficina', 'clínica', 'mercearia', 'ferragens', 'sapataria'],
-        'de' => ['gmbh', 'ag', 'kg', 'ohg', 'apotheke', 'bäckerei', 'gasthaus', 'restaurant', 'hotel', 'bank', 'krankenhaus', 'gebrüder', 'söhne', 'werkstatt', 'metzgerei', 'tischlerei', 'klinik'],
-        'it' => ['srl', 'spa', 'snc', 'sas', 'negozio', 'panificio', 'trattoria', 'ristorante', 'albergo', 'hotel', 'banca', 'farmacia', 'ospedale', 'fratelli', 'figli', 'officina', 'macelleria', 'ferramenta', 'pasticceria', 'pizzeria', 'clinica'],
-    ];
-    // END generated: palabras/empresas
-
     private const SUPPORTED_LANGUAGES = StreetRules::SUPPORTED_LANGUAGES;
 
+    private LanguageDetector $languages;
+    private BusinessTypeDetector $businessTypes;
     private string $detectedLanguage = 'en';
     /** @var list<ParsedEntry> */
     private array $entries = [];
     /** @var list<ParseError> */
     private array $parseErrors = [];
 
-    /** @var array<string, string|null> */
-    private array $entityTypePatternCache = [];
-    /** @var array<string, string|null> */
-    private array $detectionPatternCache = [];
 
     /**
      * @param string $countryCode Two-letter ISO 3166-1 alpha-2 country code
@@ -81,6 +42,8 @@ class MultiLanguagePhoneDirectoryParser
 
         $this->countryCode = strtoupper($countryCode);
         $this->sourceDirectoryId = $sourceDirectoryId;
+        $this->languages = new LanguageDetector();
+        $this->businessTypes = new BusinessTypeDetector();
     }
 
     /** @return list<ParsedEntry> */
@@ -91,7 +54,7 @@ class MultiLanguagePhoneDirectoryParser
         }
 
         // Two streaming passes (detect, then parse) instead of holding the whole file in memory.
-        $language ??= $this->detectLanguage(LineReader::read($filePath));
+        $language ??= $this->languages->detect(LineReader::read($filePath));
 
         return $this->parseLines(LineReader::read($filePath), $language);
     }
@@ -117,7 +80,7 @@ class MultiLanguagePhoneDirectoryParser
             throw new \RuntimeException("File not found: {$filePath}");
         }
 
-        $language ??= $this->detectLanguage(LineReader::read($filePath));
+        $language ??= $this->languages->detect(LineReader::read($filePath));
         $this->assertSupported($language);
 
         return $this->batches(LineReader::read($filePath), $language, $batchSize);
@@ -153,7 +116,7 @@ class MultiLanguagePhoneDirectoryParser
      */
     public function parseContent(string $content, ?string $language = null): array
     {
-        $language ??= $this->detectLanguage([$content]);
+        $language ??= $this->languages->detect([$content]);
 
         return $this->parseLines(explode("\n", $content), $language);
     }
@@ -248,7 +211,7 @@ class MultiLanguagePhoneDirectoryParser
                     $buffer = [];
                 }
                 $this->finalizeEntry(
-                    ['name' => $single['name'], 'phone' => $single['phone'], 'street' => $single['street'], 'type' => $this->businessTypeOfName($single['name'], $language)],
+                    ['name' => $single['name'], 'phone' => $single['phone'], 'street' => $single['street'], 'type' => $this->businessTypes->ofName($single['name'], $language)],
                     $lineNumber,
                     $language
                 );
@@ -269,59 +232,6 @@ class MultiLanguagePhoneDirectoryParser
         yield from $this->entriesSoFar();
     }
 
-    /**
-     * @param iterable<string> $chunks The whole content as one chunk, or a file line by line
-     */
-    private function detectLanguage(iterable $chunks): string
-    {
-        $scores = ['en' => 0];
-        $patterns = [];
-        foreach (self::LANGUAGE_DETECTION_MARKERS as $lang => $words) {
-            $scores[$lang] = 0;
-            $patterns[$lang] = $this->getDetectionPattern($lang, $words);
-        }
-
-        foreach ($chunks as $chunk) {
-            foreach ($patterns as $lang => $pattern) {
-                if ($pattern !== null) {
-                    $scores[$lang] += (int) preg_match_all($pattern, $chunk);
-                }
-                if (isset(self::LANGUAGE_DETECTION_LINES[$lang])) {
-                    $scores[$lang] += (int) preg_match_all(self::LANGUAGE_DETECTION_LINES[$lang], $chunk);
-                }
-            }
-        }
-
-        arsort($scores);
-        $best = array_key_first($scores);
-
-        return $scores[$best] > 0 ? $best : 'en';
-    }
-
-    /** @param list<string> $words */
-    private function getDetectionPattern(string $language, array $words): ?string
-    {
-        if (!isset($this->detectionPatternCache[$language])) {
-            $suffixes = StreetRules::SUFFIXES[$language] ?? [];
-            if ($words === [] && $suffixes === []) {
-                $this->detectionPatternCache[$language] = null;
-                return null;
-            }
-
-            $parts = [];
-            if ($words !== []) {
-                $parts[] = '\\b(?:' . implode('|', array_map(fn($m) => preg_quote($m, '/'), $words)) . ')\\b';
-            }
-            foreach ($suffixes as $suffix) {
-                $parts[] = preg_quote($suffix, '/') . '\\b';
-            }
-
-            $this->detectionPatternCache[$language] = '/' . implode('|', $parts) . '/iu';
-        }
-
-        return $this->detectionPatternCache[$language];
-    }
-
     /** @param list<string> $lines */
     private function processBuffer(array $lines, int $startLine, string $language, string $phoneRegex): void
     {
@@ -329,9 +239,9 @@ class MultiLanguagePhoneDirectoryParser
         foreach ($records as $record) {
             // Only the name and the notes can say it is a business: "12 Bank Street" or "Calle del Banco 4"
             // say where someone lives, not what they are.
-            $type = $record['name'] !== null ? $this->businessTypeOfName($record['name'], $language) : null;
+            $type = $record['name'] !== null ? $this->businessTypes->ofName($record['name'], $language) : null;
             foreach ($record['notes'] as $note) {
-                $type ??= $this->extractBusinessType($note, $language);
+                $type ??= $this->businessTypes->extract($note, $language);
             }
 
             $this->finalizeEntry(
@@ -408,63 +318,6 @@ class MultiLanguagePhoneDirectoryParser
         }
     }
 
-    private function extractBusinessType(string $line, string $language): ?string
-    {
-        $markers = self::ENTITY_TYPE_MARKERS[$language] ?? [];
-        if (empty($markers)) {
-            return null;
-        }
-
-        // "S.L." and "G.m.b.H." are written with their dots: read them as "SL" and "GmbH", the words of the lists.
-        $line = preg_replace('/\b(\p{L})\.(?=\p{L}\b)/u', '$1', $line) ?? $line;
-
-        $pattern = $this->getEntityTypePattern($language);
-        if (preg_match($pattern, $line, $matches)) {
-            return mb_strtolower($matches[1], 'UTF-8');
-        }
-
-        return null;
-    }
-
-    /**
-     * The business word in a name, unless the name is a surname followed by a given name: "BANK, Henry" is a
-     * person whose surname happens to be a business word (Bank, Store, Hospital, Albergo...), and treating them
-     * as a business would also take them out from under Privacy, which only covers persons. Only the exact
-     * shape "<one word>, <given name>" is spared, with no business word in the given-name part: "BANK OF
-     * AMERICA, N.A." and "HOTEL REINA, S.A." stay businesses.
-     */
-    private function businessTypeOfName(string $name, string $language): ?string
-    {
-        $type = $this->extractBusinessType($name, $language);
-        if ($type === null) {
-            return null;
-        }
-
-        $parts = array_map('trim', explode(',', $name));
-        $isSurnameAndGivenName = count($parts) === 2
-            && mb_strtolower($parts[0], 'UTF-8') === $type
-            && preg_match('/^\p{L}[\p{L}\'. -]*$/u', $parts[1]) === 1
-            && $this->extractBusinessType($parts[1], $language) === null;
-
-        return $isSurnameAndGivenName ? null : $type;
-    }
-
-    private function getEntityTypePattern(string $language): ?string
-    {
-        if (!isset($this->entityTypePatternCache[$language])) {
-            $markers = self::ENTITY_TYPE_MARKERS[$language] ?? [];
-
-            if (empty($markers)) {
-                $this->entityTypePatternCache[$language] = null;
-            } else {
-                $pattern = '\\b(' . implode('|', array_map(fn($m) => preg_quote($m, '/'), $markers)) . ')\\b';
-                $this->entityTypePatternCache[$language] = '/' . $pattern . '/iu';
-            }
-        }
-
-        return $this->entityTypePatternCache[$language];
-    }
-
     /** @param RawEntry $data */
     private function isJuridicalEntity(array $data, string $language): bool
     {
@@ -472,7 +325,7 @@ class MultiLanguagePhoneDirectoryParser
             return true;
         }
 
-        return $this->businessTypeOfName($data['name'] ?? '', $language) !== null;
+        return $this->businessTypes->ofName($data['name'] ?? '', $language) !== null;
     }
 
     /** @param array<string, string|null> $data */

@@ -134,7 +134,7 @@ php -S localhost:8000 -t public   # solo para desarrollo, ver "Despliegue en pro
 Abrí `http://localhost:8000` — te va a mostrar el Dashboard directo, sin login.
 
 Volver a correr `php bin/recrear_con_datos_de_ejemplo.php` en cualquier momento borra la base, la
-reconstruye con las migraciones de `database/migraciones/` y regenera los datos de
+reconstruye con las migraciones de `datos/estaticos/migraciones/` y regenera los datos de
 ejemplo desde cero (es reproducible: usa una semilla fija, así que el mismo día da
 siempre los mismos datos; las fechas son relativas a hoy). Por eso solo corre con
 `APP_ENV=dev`. Las mismas variables tienen que estar exportadas cuando corrés el
@@ -389,7 +389,7 @@ php bin/respaldar.php --carpeta=/var/backups/cobros --dias=30
 
 (`>/dev/null` deja pasar solo la salida de errores, que es la que cron manda por mail.) Hace un
 `pg_dump -Fc` (el formato propio de Postgres, comprimido) en `RESPALDOS_CARPETA` (por defecto,
-`respaldos/` del proyecto, que git ignora; conviene una carpeta fuera del proyecto) con el
+`datos/dinamicos/respaldos/` del proyecto, que git ignora; conviene una carpeta fuera del proyecto) con el
 nombre `base-AAAAMMDD-HHMMSS.dump` (hora UTC). Usa las mismas `DB_*` que la app, y necesita el
 cliente de PostgreSQL (`pg_dump` y `pg_restore`, de una versión igual o mayor que la del
 servidor; si no están en el `PATH`, `PG_DUMP` y `PG_RESTORE` dicen dónde).
@@ -431,7 +431,7 @@ de quien restaura.
 ### Esquema de la base
 
 En cada despliegue: `php bin/migrar.php` (o `composer migrar`). Aplica en orden
-las migraciones de `database/migraciones/` que la base todavía no tenga (quedan
+las migraciones de `datos/estaticos/migraciones/` que la base todavía no tenga (quedan
 anotadas en `migraciones_aplicadas`) y no hace nada si ya está al día. Nunca borra
 datos. `recrear_con_datos_de_ejemplo.php`, en cambio, es solo para desarrollo: borra todo, y sin
 `APP_ENV=dev` se niega a correr.
@@ -599,7 +599,7 @@ de monitoreo. Qué considera «atención»:
 - **Tasas de cambio**: todas son de ejemplo; o la cotización más reciente tiene más de 7 días (la
   actualización diaria dejó de correr); o una moneda con boletas o pagos tiene una tasa de ejemplo o
   de más de 7 días (las mismas que avisan las pantallas).
-- **Respaldos**: no hay ninguno en la carpeta (`RESPALDOS_CARPETA`, o `respaldos/` del proyecto) o el último es
+- **Respaldos**: no hay ninguno en la carpeta (`RESPALDOS_CARPETA`, o `datos/dinamicos/respaldos/` del proyecto) o el último es
   de hace más de 36 horas: con el cron diario, un día entero sin respaldar. Mide por el nombre del archivo
   (la hora en que se hizo), no por su fecha, que cambia al copiarlo.
 - **Anonimizados**: hay clientes anonimizados cuyo plazo para deshacer venció y cuyos datos originales siguen
@@ -720,10 +720,10 @@ src/
                         horaria para PHP y Postgres) y transaccion(), anidable
   Config.php           variables de entorno: obligatorias fuera de desarrollo,
                         zona horaria IANA validada, testeado
-  Migrador.php          aplica database/migraciones/ y recuerda cuales corrieron
+  Migrador.php          aplica datos/estaticos/migraciones/ y recuerda cuales corrieron
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
                         (bin/respaldar.php), testeado con pg_dump de verdad
-  Estado/               EstadoDelSistema: las cuatro comprobaciones de bin/estado.php
+  Estado/               EstadoDelSistema: las cinco comprobaciones de bin/estado.php
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
                         el servidor web lo protege (bin/comprobar_acceso.php),
                         testeado con un php -S que hace de panel
@@ -818,8 +818,9 @@ src/
   Router.php, View.php, funciones_de_vista.php   (los helpers que usan las vistas,
                         entre ellos e(), la única forma de escapar HTML en una vista:
                         EscapadoDeLasVistasTest falla si vuelve htmlspecialchars())
-database/
-  migraciones/          el esquema, el catálogo de ~240 países y sus monedas
+datos/
+  estaticos/            (no cambia sola: va con el código y con git)
+    migraciones/        el esquema, el catálogo de ~240 países y sus monedas
                         (ISO 4217), los índices y la regla de mayoría de edad,
                         en cambios numerados (001 = esquema inicial, 002 =
                         el envío único de los formularios, 003 = la vista
@@ -836,6 +837,8 @@ database/
                         la fecha de cada fila nueva, 021 = solo el rango de edad, 022 = anonimizar
                         clientes, 023 = la fecha del rango de edad, 024 = la auditoría de lo cargado a un cliente
                         anonimizado)
+  dinamicos/            (lo que genera la propia app; git lo ignora)
+    respaldos/          donde bin/respaldar.php deja los pg_dump si no se fija RESPALDOS_CARPETA
 bin/                    los comandos, todos con `php bin/<comando>.php`:
   migrar.php             aplica las migraciones pendientes (en cada despliegue)
   respaldar.php          respalda la base con pg_dump y borra los viejos (cron, una vez
@@ -965,7 +968,7 @@ phpstan.neon            configuracion del analisis estatico
   formulario lo encuentra y recibe la misma redirección, sin crear nada. Se
   purgan a los 7 días.
 - `usuarios_sistema` e `intentos_login`: lo que quedó del login que se retiró (ver `_Garbage/README.md`). Siguen en el esquema (la migración `001`), vacías y sin uso, salvo que `auditoria.usuario_id` apunta a `usuarios_sistema` (`NULL` en todo lo nuevo, porque nadie inicia sesión; las filas de antes de retirar el login conservan el suyo) y `AuditoriaRepository` la une para mostrar el nombre de esas filas. Se conservan, como todo lo de `_Garbage/`.
-- `migraciones_aplicadas`: qué migraciones de `database/migraciones/` ya corrieron
+- `migraciones_aplicadas`: qué migraciones de `datos/estaticos/migraciones/` ya corrieron
   en esta base.
 
 El estado de cada boleta (pagada / parcial / pendiente / vencida / **anulada**) se

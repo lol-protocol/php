@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\FiltroPedidos;
+use App\Support\Dominio\FiltroPedidos;
 use PHPUnit\Framework\TestCase;
 
 /** The marks the defamation filter leaves on the text of a pedido de retiro, in Spanish and in English. */

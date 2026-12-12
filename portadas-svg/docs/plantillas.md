@@ -6,7 +6,7 @@
 - **`cartel`**: sans en negrita, con el título enorme sobre una banda del color de acento que llega al borde del papel, y el autor en mayúsculas espaciadas. Arriba lleva la colección y el volumen en mayúsculas espaciadas, con una regla fina, y abajo solo la editorial. La contratapa repite la franja de acento, arriba y a sangre. Solo letra: no dibuja adornos ni motivos en la portada.
 - **`tipografica`**: fondo claro sin marco, el autor en mayúsculas espaciadas sobre un título grande en serif, a la izquierda, y el emblema de la tradición en grande, de línea fina, ocupando la parte de abajo.
 
-Para añadir una plantilla, crea `src/Plantillas/Nombre.php` que extienda `Plantilla`. Tiene que implementar `coloresPorDefecto()`, `paleta()` (sus colores teñidos de un tono) y `portada()`, y puede redefinir `familia()` (`serif` por defecto, o `sans`) y `coloresLomo()`. Para medir un texto antes de colocarlo, usa `$this->medidaDe()`, con los atributos de estilo del texto si no es el normal (`['font-style' => 'italic']`, `['font-weight' => 'bold']`). Después regístrala en `Plantilla::disponibles()`. La contratapa, el lomo y las solapas se heredan.
+Para añadir una plantilla, crea `src/Dibujo/Plantillas/Nombre.php` que extienda `Plantilla`. Tiene que declarar las constantes `COLORES` (sus colores sin categoría) y `PALETA` (la saturación y la luminosidad de cada color cuando el libro tiene categoría, que pone el tono) e implementar `portada()`, y puede redefinir `familia()` (`serif` por defecto, o `sans`) y `coloresLomo()`. Para medir un texto antes de colocarlo, usa `$this->medidaDe()`, con los atributos de estilo del texto si no es el normal (`['font-style' => 'italic']`, `['font-weight' => 'bold']`). Después regístrala en `Plantilla::disponibles()`. La contratapa, el lomo y las solapas se heredan.
 
 ## Temas claro y oscuro
 
@@ -18,7 +18,7 @@ Para añadir una plantilla, crea `src/Plantillas/Nombre.php` que extienda `Plant
 
 ## Serie y volumen
 
-`volumen` (`3`, `III`) se escribe en el lomo después del autor («Título · Autor · Vol. 3») y en el pie, tras la colección. En un lomo de 5 mm o más el número va arriba en grande, sin la palabra, y el texto girado no lo repite; en uno más estrecho va dentro del texto girado. La palabra sale en el idioma del libro (`Vol.`, o `T.` en francés; ver `datos/frases.json`).
+`volumen` (`3`, `III`) se escribe en el lomo después del autor («Título · Autor · Vol. 3») y en el pie, tras la colección. En un lomo de 5 mm o más el número va arriba en grande, sin la palabra, y el texto girado no lo repite; en uno más estrecho va dentro del texto girado. La palabra sale en el idioma del libro (`Vol.`, o `T.` en francés; ver `datos/catalogos/frases.json`).
 
 ## Imagen y logo
 

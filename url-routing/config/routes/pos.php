@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Support\Router;
+use App\Support\Rutas\Router;
 
 /**
  * POS site (Contrastocolor) — same dispatch principle as genealogy:
@@ -23,7 +23,7 @@ return [
             'controller' => 'POS\OrderController',
             // Never offered as a "did you mean" for a short id: a code is random, not a padded number.
             'sugerir' => false,
-            // Its own random code is its protection: no check digit (see Support/DigitoVerificador.php).
+            // Its own random code is its protection: no check digit (see Support/Dominio/DigitoVerificador.php).
             'verificador' => false,
             'actions' => [
                 1 => 'invoice',

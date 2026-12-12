@@ -1,0 +1,148 @@
+<?php
+declare(strict_types=1);
+
+namespace ChatLibros\Libros;
+
+/**
+ * Lee un libro EPUB (2 o 3) y lo convierte en un Libro: título y autor de sus metadatos, los
+ * capítulos de su tabla de contenido y un pasaje por cada párrafo (los muy cortos se unen).
+ *
+ * Es un EPUB, o sea un zip: el archivo es una entrada de otra persona, así que se lee con cuidado.
+ *  - No extrae nada a disco: lee entradas por nombre con ZipArchive, y las rutas que trae el propio
+ *    EPUB (href de la tabla de contenido y del spine) se resuelven dentro del zip, sin salirse.
+ *  - Tope de tamaño por entrada descomprimida, de total leído y de cantidad de entradas.
+ *  - El XML se lee sin entidades externas, sin DTD y sin red (LIBXML_NONET, sin LIBXML_NOENT).
+ *  - Un EPUB con DRM no se puede leer: se dice, en vez de devolver texto cifrado.
+ *
+ * Necesita las extensiones zip y dom de PHP. Solo PHP: el port a Java no lee EPUB.
+ * Lo que no hace: imágenes, notas al pie enlazadas ni fórmulas (solo el texto), ni PDF.
+ *
+ * @phpstan-import-type Pasaje from Libro
+ */
+final class Epub
+{
+    /** Algoritmos de «encryption.xml» que solo ofuscan las fuentes: no impiden leer el texto. */
+    private const OFUSCACION_DE_FUENTES = [
+        'http://www.idpf.org/2008/embedding',
+        'http://ns.adobe.com/pdf/enc#RC',
+    ];
+
+    private function __construct(private readonly ZipDeEpub $zip)
+    {
+    }
+
+    public static function disponible(): bool
+    {
+        return class_exists(\ZipArchive::class) && class_exists(\DOMDocument::class);
+    }
+
+    /** @throws \RuntimeException si no se puede leer (no es un EPUB, tiene DRM, es enorme…) */
+    public static function desdeArchivo(string $ruta): Libro
+    {
+        if (!self::disponible()) {
+            throw new \RuntimeException('Leer EPUB necesita las extensiones zip y dom de PHP.');
+        }
+        $zip = new \ZipArchive();
+        if ($zip->open($ruta, \ZipArchive::RDONLY) !== true) {
+            throw new \RuntimeException('No se pudo abrir el EPUB (¿es un archivo .epub válido?): ' . basename($ruta));
+        }
+        try {
+            return (new self(new ZipDeEpub($zip)))->leer(basename($ruta));
+        } finally {
+            $zip->close();
+        }
+    }
+
+    private function leer(string $nombreDeArchivo): Libro
+    {
+        if ($this->zip->cantidad() > ZipDeEpub::MAX_ENTRADAS) {
+            throw new \RuntimeException('El EPUB tiene demasiadas entradas.');
+        }
+        $this->rechazarSiTieneDrm();
+
+        $contenedor = $this->zip->xpathDe('META-INF/container.xml');
+        $rutaOpf = $contenedor?->evaluate("string(//*[local-name()='rootfile']/@full-path)");
+        if (!is_string($rutaOpf) || $rutaOpf === '') {
+            throw new \RuntimeException('El EPUB no tiene META-INF/container.xml con su libro de paquete (.opf).');
+        }
+        $rutaOpf = ZipDeEpub::resolver('', $rutaOpf) ?? '';
+        $opf = $this->zip->xpathDe($rutaOpf);
+        if ($opf === null) {
+            throw new \RuntimeException('No se pudo leer el paquete .opf del EPUB.');
+        }
+        $base = ZipDeEpub::carpetaDe($rutaOpf);
+
+        $titulo = XhtmlAPasajes::limpiar((string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='title'][1])"));
+        $autores = [];
+        foreach ($opf->query("//*[local-name()='metadata']/*[local-name()='creator']") ?: [] as $nodo) {
+            $autor = XhtmlAPasajes::limpiar((string) $nodo->nodeValue);
+            if ($autor !== '' && !in_array($autor, $autores, true)) {
+                $autores[] = $autor;
+            }
+        }
+
+        $manifiesto = [];
+        foreach ($opf->query("//*[local-name()='manifest']/*[local-name()='item']") ?: [] as $item) {
+            /** @var \DOMElement $item */
+            $manifiesto[$item->getAttribute('id')] = [
+                'ruta' => ZipDeEpub::resolver($base, $item->getAttribute('href')),
+                'tipo' => strtolower($item->getAttribute('media-type')),
+                'propiedades' => ' ' . $item->getAttribute('properties') . ' ',
+            ];
+        }
+        $titulos = TablaDeContenido::leer($this->zip, $opf, $manifiesto);
+
+        $pasajes = [];
+        $n = 0;
+        foreach ($opf->query("//*[local-name()='spine']/*[local-name()='itemref']") ?: [] as $ref) {
+            /** @var \DOMElement $ref */
+            $item = $manifiesto[$ref->getAttribute('idref')] ?? null;
+            if ($item === null || $item['ruta'] === null || $ref->getAttribute('linear') === 'no'
+                || !in_array($item['tipo'], ['application/xhtml+xml', 'text/html'], true)
+                || str_contains($item['propiedades'], ' nav ')) {
+                continue;
+            }
+            $html = $this->zip->entrada($item['ruta']);
+            if ($html === null) {
+                continue;
+            }
+            $n++;
+            array_push($pasajes, ...XhtmlAPasajes::pasajes($html, $titulos[$item['ruta']] ?? null, $n));
+        }
+
+        // El idioma que dice el EPUB (dc:language, «es» o «en-GB»); si no hay un perfil de él, se detecta por el texto.
+        $idioma = strtolower((string) preg_replace('/[-_].*$/', '', XhtmlAPasajes::limpiar(
+            (string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='language'][1])"),
+        )));
+        $sinTitulo = Libro::nombreLegible((string) preg_replace('/\.epub$/i', '', $nombreDeArchivo), '');
+        return Libro::armar(
+            $titulo !== '' ? $titulo : $sinTitulo,
+            implode(', ', $autores),
+            XhtmlAPasajes::unirCortos($pasajes),
+            $idioma,
+        );
+    }
+
+    /** Resuelve un href dentro del zip (ver ZipDeEpub::resolver). */
+    public static function resolver(string $carpeta, string $href): ?string
+    {
+        return ZipDeEpub::resolver($carpeta, $href);
+    }
+
+    /** Topes del zip (ver ZipDeEpub). */
+    public const MAX_ENTRADA = ZipDeEpub::MAX_ENTRADA;
+
+    private function rechazarSiTieneDrm(): void
+    {
+        $xml = $this->zip->entrada('META-INF/encryption.xml');
+        if ($xml === null) {
+            return;
+        }
+        $xp = $this->zip->xpath($xml);
+        foreach ($xp?->query('//@Algorithm') ?: [] as $algoritmo) {
+            if (!in_array($algoritmo->nodeValue, self::OFUSCACION_DE_FUENTES, true)) {
+                throw new \RuntimeException('El EPUB tiene DRM (está cifrado): no se puede leer su texto.');
+            }
+        }
+    }
+}

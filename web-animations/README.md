@@ -25,12 +25,15 @@ web-animations/
 │   │   └── animacion-<id>.{html,css,js}
 │   └── helpers/
 │       ├── common.css                 GENERADO (bin/build-common-css.js) — variables, clases base y keyframes
-│       ├── common.js                  AnimationToggle, AnimationManager, helpers
-│       ├── common/                    Fuente de common.css, partida por responsabilidad:
+│       ├── common.js                  GENERADO (bin/build-common.js) — AnimationToggle, AnimationManager, helpers
+│       ├── common/                    Fuente de los dos de arriba, partida por responsabilidad:
+│       │                              toggles.js, dom.js, physics.js, animation-manager.js,
+│       │                              visuals.js, patterns.js, svg-patterns.js (common.js) y
 │       │                              tokens.css, accessibility.css, base.css, chrome.css,
-│       │                              gradients.css, animations.css
+│       │                              gradients.css, animations.css (common.css)
 │       └── animation-templates.js     Plantillas para generar animaciones nuevas
 ├── bin/
+│   ├── build-common.js                Arma common.js desde src/helpers/common/*.js (--comprobar valida)
 │   └── build-common-css.js            Arma common.css desde src/helpers/common/*.css (--comprobar valida)
 ├── tests/
 │   ├── gallery-metadata.mjs           Test automático: la galería, las páginas y esta tabla cuentan lo mismo
@@ -59,11 +62,11 @@ web-animations/
 arriba). Lo escribe `python3 .github/scripts/manifiesto.py web-animations` (desde la raíz del
 repo); `--comprobar` dice si quedó desactualizado. Las descripciones se conservan entre corridas.
 
-`src/helpers/common.css` es el único CSS que las 36 animaciones cargan
-(`<link rel="stylesheet" href="../helpers/common.css">`): no cambies su nombre ni su ruta. Su
-contenido se escribe desde `src/helpers/common/`; tras tocar algo ahí, `node
-bin/build-common-css.js` (desde `web-animations/`) lo regenera, y `--comprobar` dice si quedó
-desactualizado.
+`src/helpers/common.js` y `common.css` son los únicos archivos que las 36 animaciones cargan
+(`<script src="../helpers/common.js">`, `<link href="../helpers/common.css">`): no cambies su
+nombre ni su ruta. Su contenido se escribe desde `src/helpers/common/`; tras tocar algo ahí, `node
+bin/build-common.js` regenera `common.js` y `node bin/build-common-css.js` regenera `common.css`
+(ambos desde `web-animations/`), y `--comprobar` en cada uno dice si quedó desactualizado.
 
 ## Crear una animación
 
@@ -99,9 +102,9 @@ npm ci
 npm test
 ```
 
-`npm test` corre siete chequeos y falla si alguno falla. Primero `node
-bin/build-common-css.js --comprobar` (sin navegador): que `common.css` esté al
-día con sus módulos en `src/helpers/common/`. Después
+`npm test` corre ocho chequeos y falla si alguno falla. Primero `node
+bin/build-common.js --comprobar` y `node bin/build-common-css.js --comprobar` (sin navegador):
+que `common.js` y `common.css` estén al día con sus módulos en `src/helpers/common/`. Después
 `tests/gallery-metadata.mjs` (sin navegador): cada animación se nombra en tres
 lugares, la tarjeta de la galería (`data.js`), la propia página (su `<title>`,
 su encabezado y su descripción) y la tabla de más abajo, y los tres tienen que

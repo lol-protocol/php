@@ -12,10 +12,7 @@
 
     <source>
         <include>
-            <directory suffix=".php">Support</directory>
-            <directory suffix=".php">Routing</directory>
-            <directory suffix=".php">Controllers</directory>
-            <directory suffix=".php">Repositories</directory>
+            <directory suffix=".php">src</directory>
         </include>
     </source>
 

@@ -31,7 +31,7 @@
 
 - **A un visitante no se le muestra a nadie que pueda estar vivo.** Se oculta a
   quien nació hace menos de 110 años y no tiene defunción, y a quien el
-  propietario marca como vivo (`url-routing/Support/Privacidad.php`).
+  propietario marca como vivo (`url-routing/src/Support/Privacidad.php`).
 - **Hay una salida para quien reclama**: el formulario `/r/{id}/`, una cola con
   historial que solo se agrega, y ocultamiento automático a las 24 horas
   ([`RECLAMOS.md`](RECLAMOS.md), [`url-routing/docs/ACCESO.md`](url-routing/docs/ACCESO.md));

@@ -264,7 +264,7 @@ To update or add translations:
 
 1. Create a new JSON file: `translations/[langCode].json`
 2. Copy the structure from `en.json`
-3. Add the language code and its name to `LocalizationManager.LANGUAGE_NAMES`
+3. Add the language code and its name to `LANGUAGE_NAMES` (`src/language-settings.js`, then run `node tools/build_library.js`; `LocalizationManager.LANGUAGE_NAMES` is the same object)
 4. Translate the strings. Keep every key (a test checks that each file has exactly the keys of
    `en.json`); leave a string as `""` if you can't translate it yet and the page will show the
    English text
