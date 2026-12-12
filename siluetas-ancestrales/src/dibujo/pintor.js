@@ -6,6 +6,19 @@ import { mezclar } from '../nucleo/color.js';
 import { deformar } from '../figura/cuerpo/cuerpo.js';
 import { attr, deformarRuta, trazoDe } from './ayudas.js';
 
+const TONOS = {
+  piel: { sombra: '#5a1c10', luz: '#ffe6c4' },
+  pelo: { sombra: '#0c0710', luz: '#eadfcf' },
+  tela: { sombra: '#1a1230', luz: '#fff3da' },
+};
+
+/** Degradado de un color: luz a la izquierda, terminador y sombra cálida a la derecha (invertido de espaldas). */
+function degradadoDe({ id, hex, tipo, alto, espalda }) {
+  const t = TONOS[tipo] ?? TONOS.tela, e = alto ? 1.2 : 1;
+  const st = (o, c) => `<stop offset="${o}" stop-color="${c}"/>`;
+  return `<linearGradient id="${id}" x1="${espalda ? 1 : 0}" y1="0" x2="${espalda ? 0 : 1}" y2="0.22">${st(0, mezclar(hex, t.sombra, 0.12 * e))}${st(0.13, mezclar(hex, t.luz, 0.14))}${st(0.33, mezclar(hex, t.luz, 0.28 * e))}${st(0.58, hex)}${st(0.82, mezclar(hex, t.sombra, 0.3 * e))}${st(1, mezclar(hex, t.sombra, 0.52 * e))}</linearGradient>`;
+}
+
 /** `M`: medidas del cuerpo; `pref`: prefijo de ids de esta figura; `nivel`: 'minimo' | 'medio' | 'alto'; `contorno`: 'ninguno' | 'suave'. */
 export function crearPintor({ M, pref, espalda, nivel, contorno }) {
   const alto = nivel === 'alto';
@@ -16,19 +29,10 @@ export function crearPintor({ M, pref, espalda, nivel, contorno }) {
   const W = def ? (d) => deformarRuta(d, def) : (d) => d;
   const reg = (d0) => { const d = W(d0); const id = `${pref}f${nForma++}`; caminos.push(`<path id="${id}" d="${d}"/>`); idsSilueta.push(id); return id; };
 
-  const TONOS = {
-    piel: { sombra: '#5a1c10', luz: '#ffe6c4' },
-    pelo: { sombra: '#0c0710', luz: '#eadfcf' },
-    tela: { sombra: '#1a1230', luz: '#fff3da' },
-  };
-  /** Degradado propio de un color: luz a la izquierda, terminador y sombra cálida a la derecha. */
+  /** Degradado propio de un color (se registra una sola vez por id). */
   const grad = (hex, tipo) => {
     const id = `${pref}-g-${alto ? 'a' : 'm'}-${tipo}-${hex.slice(1)}`;
-    if (!degradados.has(id)) {
-      const t = TONOS[tipo] ?? TONOS.tela, e = alto ? 1.2 : 1;
-      const st = (o, c) => `<stop offset="${o}" stop-color="${c}"/>`;
-      degradados.set(id, `<linearGradient id="${id}" x1="${espalda ? 1 : 0}" y1="0" x2="${espalda ? 0 : 1}" y2="0.22">${st(0, mezclar(hex, t.sombra, 0.12 * e))}${st(0.13, mezclar(hex, t.luz, 0.14))}${st(0.33, mezclar(hex, t.luz, 0.28 * e))}${st(0.58, hex)}${st(0.82, mezclar(hex, t.sombra, 0.3 * e))}${st(1, mezclar(hex, t.sombra, 0.52 * e))}</linearGradient>`);
-    }
+    if (!degradados.has(id)) degradados.set(id, degradadoDe({ id, hex, tipo, alto, espalda }));
     return `url(#${id})`;
   };
 

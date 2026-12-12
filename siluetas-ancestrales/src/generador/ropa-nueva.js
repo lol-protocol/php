@@ -20,23 +20,8 @@ function patronAzar(azar, prob) {
   return azar.bool(prob) ? { tipo: azar.elegir(ROLES_PATRON), escala: Math.round(azar.entre(0.7, 1.4) * 10) / 10, rol: 'secundario' } : undefined;
 }
 
-/**
- * Inventa una ropa que no está en el catálogo: combina plantillas con parámetros al azar.
- * estilo: 'sobrio' | 'trabajo' | 'festivo' | 'ceremonial'. Devuelve { prendas, paleta, nombre }.
- */
-export function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', esquema, paleta } = {}) {
-  validarOpciones({ sexo, estilo, esquema, paleta });
-  const azar = crearAzar(`ropa:${semilla}:${sexo}:${estilo}`);
-  const festivo = estilo === 'festivo' || estilo === 'ceremonial';
-  const pal = paleta ?? generarPaleta({ semilla, esquema: esquema ?? (estilo === 'trabajo' ? 'tierra' : festivo ? 'festivo' : azar.elegir(['analogo', 'monocromo', 'complementario'])) });
-  const col = (r = {}) => ({ principal: pal.A, secundario: pal.B, ribete: pal.C, detalle: pal.D, ...r });
-  const out = [];
-  const add = (ranura, plantilla, params, colores, nombre) => out.push({ id: `nueva-${plantilla}-${out.length}`, nombre, ranura, plantilla, params, colores: colores ?? col() });
-  const largoLargo = sexo === 'f' ? azar.bool(0.6) : azar.bool(0.25);
-  const ornato = festivo ? 0.8 : estilo === 'trabajo' ? 0.1 : 0.4;
-
-  // Torso (y a veces falda)
-  const vestido = largoLargo && azar.bool(0.55);
+/** Parámetros de la túnica o vestido. El azar de `extra` es propio: no altera los valores de arriba. */
+function paramsTorso(azar, { sexo, estilo, vestido, festivo, ornato }) {
   const torso = {
     largo: vestido ? azar.elegir(['pantorrilla', 'tobillo', 'suelo']) : azar.elegir(['cadera', 'muslo-alto', 'muslo', 'rodilla']),
     manga: estilo === 'trabajo' ? azar.elegir(['corta', 'tres-cuartos', 'larga']) : azar.elegir(MANGAS.filter((m) => m !== 'sin' || azar.bool(0.5))),
@@ -61,6 +46,36 @@ export function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', e
   if (extra.bool(0.15)) torso.cuelloCamisa = true;
   if (extra.bool(0.15)) torso.cinturon = true;
   if (extra.bool(0.1)) torso.pieles = extra.elegir(TIPOS.pieles);
+  return torso;
+}
+
+/** Parámetros de un manto: capa, poncho, drapeado o chal (el tipo se elige primero, igual que antes). */
+function paramsManto(azar, ornato) {
+  const tipo = azar.elegir(['capa', 'poncho', 'drapeado', 'chal']);
+  const params = { capa: { largo: azar.elegir(['cadera', 'muslo', 'pantorrilla', 'tobillo', 'suelo']), ancho: Math.round(azar.entre(0.6, 1.3) * 10) / 10, cierre: 'broche', ribete: azar.bool(0.6), ribeteBajo: azar.bool(ornato) },
+      poncho: { largo: azar.elegir(['cadera', 'muslo-alto', 'muslo']), ancho: Math.round(azar.entre(0.8, 1.2) * 10) / 10, listas: azar.int(0, 4), punta: Math.round(azar.entre(0.02, 0.09) * 100) / 100, patron: patronAzar(azar, 0.35) },
+      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(['izq', 'der']), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
+      chal: { largo: azar.elegir(['pecho', 'cintura', 'cadera']), flecos: azar.bool(0.5), patron: patronAzar(azar, 0.3) } }[tipo];
+  return { tipo, params };
+}
+
+/**
+ * Inventa una ropa que no está en el catálogo: combina plantillas con parámetros al azar.
+ * estilo: 'sobrio' | 'trabajo' | 'festivo' | 'ceremonial'. Devuelve { prendas, paleta, nombre }.
+ */
+export function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', esquema, paleta } = {}) {
+  validarOpciones({ sexo, estilo, esquema, paleta });
+  const azar = crearAzar(`ropa:${semilla}:${sexo}:${estilo}`);
+  const festivo = estilo === 'festivo' || estilo === 'ceremonial';
+  const pal = paleta ?? generarPaleta({ semilla, esquema: esquema ?? (estilo === 'trabajo' ? 'tierra' : festivo ? 'festivo' : azar.elegir(['analogo', 'monocromo', 'complementario'])) });
+  const col = (r = {}) => ({ principal: pal.A, secundario: pal.B, ribete: pal.C, detalle: pal.D, ...r });
+  const out = [];
+  const add = (ranura, plantilla, params, colores, nombre) => out.push({ id: `nueva-${plantilla}-${out.length}`, nombre, ranura, plantilla, params, colores: colores ?? col() });
+  const largoLargo = sexo === 'f' ? azar.bool(0.6) : azar.bool(0.25);
+  const ornato = festivo ? 0.8 : estilo === 'trabajo' ? 0.1 : 0.4;
+
+  const vestido = largoLargo && azar.bool(0.55);
+  const torso = paramsTorso(azar, { sexo, estilo, vestido, festivo, ornato });
   add('torso', 'tunica', torso, col(), vestido ? 'Vestido nuevo' : 'Túnica nueva');
 
   if (!vestido) {
@@ -76,11 +91,7 @@ export function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', e
   }
   // Capa o manto
   if (azar.bool(festivo ? 0.5 : 0.3)) {
-    const tipo = azar.elegir(['capa', 'poncho', 'drapeado', 'chal']);
-    const params = { capa: { largo: azar.elegir(['cadera', 'muslo', 'pantorrilla', 'tobillo', 'suelo']), ancho: Math.round(azar.entre(0.6, 1.3) * 10) / 10, cierre: 'broche', ribete: azar.bool(0.6), ribeteBajo: azar.bool(ornato) },
-      poncho: { largo: azar.elegir(['cadera', 'muslo-alto', 'muslo']), ancho: Math.round(azar.entre(0.8, 1.2) * 10) / 10, listas: azar.int(0, 4), punta: Math.round(azar.entre(0.02, 0.09) * 100) / 100, patron: patronAzar(azar, 0.35) },
-      drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(['izq', 'der']), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
-      chal: { largo: azar.elegir(['pecho', 'cintura', 'cadera']), flecos: azar.bool(0.5), patron: patronAzar(azar, 0.3) } }[tipo];
+    const { tipo, params } = paramsManto(azar, ornato);
     add('capa', tipo, params, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Manto nuevo');
   }
   // Faja, cuello, calzado, accesorios
