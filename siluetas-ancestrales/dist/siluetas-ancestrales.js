@@ -5553,10 +5553,8 @@ const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna']
 const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho'];
 const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras'];
 
-/** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
-function validarOpciones(opc = {}) {
-  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
-  const dado = (k) => opc[k] !== undefined && opc[k] !== null;
+/** Sexo, edad, medidas, postura, saludo y pose. */
+function validarCuerpo(opc) {
   if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, ['f', 'm']);
   if (opc.edad !== undefined) numero('Edad', opc.edad, EDAD_MIN, EDAD_MAX, ' años');
   if (opc.altura !== undefined) numero('Altura', opc.altura, ALTURA_MIN, ALTURA_MAX, ' cm');
@@ -5573,18 +5571,31 @@ function validarOpciones(opc = {}) {
     if (opc.pose.manos !== undefined) enLista('pose.manos', opc.pose.manos, MANOS);
     if (opc.pose.carga !== undefined) enLista('pose.carga', opc.pose.carga, [-1, 0, 1]);
   }
+}
+
+/** Detalle, vista, contorno, clase, año y región. */
+function validarEscena(opc) {
   if (opc.detalle !== undefined) enLista('Detalle', opc.detalle, ['minimo', 'medio', 'alto']);
   if (opc.vista !== undefined) enLista('Vista', opc.vista, ['frente', 'espalda']);
   if (opc.contorno !== undefined) enLista('Contorno', opc.contorno, ['ninguno', 'suave']);
   if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
   if (opc.anio !== undefined) numero('Año', opc.anio, -100000, 3000);
   if (opc.region !== undefined) enLista('Región', opc.region, Object.keys(REGIONES));
+}
+
+/** Piel, cabello, peinado, barba, tocado y calzado. */
+function validarAspecto(opc) {
+  const dado = (k) => opc[k] !== undefined && opc[k] !== null;
   if (dado('piel')) hexOId('Piel', opc.piel, PIELES.map((p) => p.id));
   if (dado('cabello')) hexOId('Cabello', opc.cabello, CABELLOS.map((c) => c.id));
   if (dado('peinado')) enLista('Peinado', opc.peinado, PEINADOS_ID);
   if (opc.barba !== undefined && typeof opc.barba !== 'boolean') enLista('Barba', opc.barba, [...BARBAS_ID, true, false]);
   if (dado('tocado')) enLista('Tocado', opc.tocado, TOCADOS_ID);
   if (dado('calzado')) enLista('Calzado', opc.calzado, PRENDAS.filter((p) => p.ranura === 'calzado').map((p) => p.id));
+}
+
+/** Modo de color, variación, estilo, esquema y paleta. */
+function validarColor(opc) {
   if (opc.colores !== undefined) enLista('Colores', opc.colores, ['atuendo', 'prenda']);
   if (opc.variacion !== undefined) numero('Variación', opc.variacion, 0, 1);
   if (opc.estilo !== undefined) enLista('Estilo', opc.estilo, ESTILOS_ROPA_NUEVA);
@@ -5593,10 +5604,25 @@ function validarOpciones(opc = {}) {
     if (opc.paleta === null || typeof opc.paleta !== 'object') throw new Error('La paleta debe ser un objeto {A, B, C, D} con colores #rrggbb.');
     for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${JSON.stringify(v)}. Debe ser #rrggbb.`);
   }
+}
+
+/** `vestir`: lista de ids o un objeto { ranura: id }. */
+function validarVestir(opc) {
   if (opc.vestir !== undefined && opc.vestir !== null) {
     const v = Array.isArray(opc.vestir) ? opc.vestir : (typeof opc.vestir === 'object' ? Object.values(opc.vestir) : null);
     if (!v) throw new Error('`vestir` debe ser una lista de ids de prenda o un objeto { ranura: id }.');
   }
+}
+
+
+/** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
+function validarOpciones(opc = {}) {
+  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+  validarCuerpo(opc);
+  validarEscena(opc);
+  validarAspecto(opc);
+  validarColor(opc);
+  validarVestir(opc);
 }
 
 Object.assign(__e, { noValido, ESTILOS_ROPA_NUEVA, ESQUEMAS, SALUDOS, validarOpciones });
