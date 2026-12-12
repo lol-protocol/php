@@ -6,11 +6,11 @@
   'use strict';
 
   const RUIDO = typeof module !== 'undefined' && module.exports
-    ? require('./texturas-ruido.js') : raiz.AstrosTexturasRuido;
+    ? require('./ruido.js') : raiz.AstrosTexturasRuido;
   const { clamp, suavizar, semillaDe, fbm, muestraEsfera, hexARgb, rampa } = RUIDO;
 
   const FORMAS = typeof module !== 'undefined' && module.exports
-    ? require('./texturas-formas.js') : raiz.AstrosTexturasFormas;
+    ? require('./formas.js') : raiz.AstrosTexturasFormas;
   const { formaCrater, mapaCrateres } = FORMAS;
 
   // Relieve: la misma forma que el color, con más ganancia para que se note al sombrearla con la luz.

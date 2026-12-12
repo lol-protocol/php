@@ -5,7 +5,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { crearCacheLru } = require('../js/cache.js');
+const { crearCacheLru } = require('../../js/nucleo/cache.js');
 
 test('guarda y devuelve valores; lo que no está da undefined', () => {
   const c = crearCacheLru(3);

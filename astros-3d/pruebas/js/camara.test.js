@@ -5,7 +5,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const C = require('../js/camara.js');
+const C = require('../../js/nucleo/camara.js');
 
 const cerca = (a, b, tol = 1e-9) => Math.abs(a - b) < tol;
 

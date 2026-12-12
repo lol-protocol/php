@@ -1,6 +1,6 @@
 'use strict';
 
-// Contraste de los colores de index.html (WCAG 2.1 AA): texto normal 4,5:1 y componentes de interfaz 3:1.
+// Contraste de los colores de css/visor.css (WCAG 2.1 AA): texto normal 4,5:1 y componentes de interfaz 3:1.
 // Lo cazó el auditor de accesibilidad: en el tema oscuro, el botón del astro seleccionado llevaba texto blanco
 // sobre azul claro, con 2,4:1.
 
@@ -9,8 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const HTML = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const CSS = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [])[1].replace(/\/\*[\s\S]*?\*\//g, '');
+const CSS = fs.readFileSync(path.join(__dirname, '..', '..', 'css', 'visor.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 // Variables CSS (--nombre: #rrggbb) de un bloque.
 function variables(bloque) {
