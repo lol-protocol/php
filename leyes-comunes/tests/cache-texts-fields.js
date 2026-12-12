@@ -93,5 +93,5 @@ export function defineCacheTextsFields({ index, index_of, php, run, skip, live, 
     }
   });
 
-  // The same search as findBrowser() in leyes-comunes/cache-texts-core.php; with none installed the test is skipped.
+  // The same search as findBrowser() in leyes-comunes/php/cache-texts.php; with none installed the test is skipped.
 }

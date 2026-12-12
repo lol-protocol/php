@@ -10,37 +10,37 @@
  *   php import_database.php --all --yes             # All of the above
  *
  * Connection: DB_HOST (localhost), DB_PORT (3306), DB_USER (root), DB_PASSWORD (empty).
- * The importer itself is shared with privacy-laws/: leyes-comunes/importador-core.php.
+ * The importer itself is shared with privacy-laws/: leyes-comunes/php/importer.php.
  */
 
-require __DIR__ . '/../leyes-comunes/importador-core.php';
+require __DIR__ . '/../leyes-comunes/php/importer.php';
 
-ImportadorLeyes::ejecutar([
-    'titulo' => 'Copyright Laws',
+LawsImporter::run([
+    'title' => 'Copyright Laws',
     'db' => 'copyright_laws_db',
     'csv' => './jurisdictions/copyright_laws_master.csv',
-    'esquema' => './database_schema.sql',
-    'padre' => 'jurisdictions',
-    'clavePadre' => 'jurisdiction_id',
-    'unidad' => 'jurisdictions',
-    'ley' => 'copyright_laws',
-    'leyes' => 'copyright laws',
-    'columnas' => [
+    'schema' => './database_schema.sql',
+    'parent' => 'jurisdictions',
+    'parentKey' => 'jurisdiction_id',
+    'unit' => 'jurisdictions',
+    'law' => 'copyright_laws',
+    'laws' => 'copyright laws',
+    'columns' => [
         'law_name', 'protection_type', 'term_of_protection', 'author_rights', 'moral_rights',
         'orphan_works', 'digital_protection', 'fair_use_exceptions', 'registration_required',
         'enforcement_body', 'treaties_signatory', 'treaties_not_party', 'linked_resources', 'notes',
         'pending_change', 'pending_date', 'data_status', 'confidence', 'last_checked',
     ],
-    'obligatorias' => [
+    'required' => [
         'country_code', 'country_name', 'region', 'law_name', 'protection_type', 'term_of_protection',
         'author_rights', 'moral_rights', 'orphan_works', 'digital_protection', 'fair_use_exceptions',
         'registration_required', 'enforcement_body', 'treaties_signatory', 'linked_resources',
     ],
-    'fechas' => ['pending_date', 'last_checked'],
-    'porDefecto' => ['data_status' => 'curated'],
-    'campoNoVacio' => 'enforcement_body',
+    'dates' => ['pending_date', 'last_checked'],
+    'defaults' => ['data_status' => 'curated'],
+    'nonEmptyField' => 'enforcement_body',
     // Lo que solo valida este módulo: tipos de protección y pertenencia a tratados.
-    'validacionExtra' => function (PDO $pdo, callable $log): void {
+    'extraValidation' => function (PDO $pdo, callable $log): void {
         foreach ($pdo->query(
             'SELECT protection_type, COUNT(*) AS count FROM copyright_laws GROUP BY protection_type ORDER BY count DESC'
         )->fetchAll() as $t) {

@@ -2,7 +2,7 @@
 import { parse } from "csv-parse/sync";
 import * as real from "../../scripts/lib/dataset.js";
 import { makeSandbox } from "../../../leyes-comunes/tests/helpers/sandbox.js";
-import { createApplyResearch } from "../../../leyes-comunes/apply-research-core.js";
+import { createApplyResearch } from "../../../leyes-comunes/js/apply-research.js";
 
 /** A copy of the data in a temporary folder, so the test never touches the real CSVs. */
 export function sandbox() {

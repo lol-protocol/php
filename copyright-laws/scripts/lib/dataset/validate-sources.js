@@ -1,5 +1,5 @@
 // Checks of field_sources.csv against the master CSV.
-import { CONFIDENCE_LEVELS, COUNTRY_FIELDS, SOURCES_FILE, SOURCE_COLUMNS, findLaw, isHttpUrl, isPrivateHost, isRealDate, todayIso } from "../../../../leyes-comunes/dataset-core.js";
+import { CONFIDENCE_LEVELS, COUNTRY_FIELDS, SOURCES_FILE, SOURCE_COLUMNS, findLaw, isHttpUrl, isPrivateHost, isRealDate, todayIso } from "../../../../leyes-comunes/js/dataset.js";
 import { COLUMNS, META_FIELDS } from "./constants.js";
 
 export function validateSources(sources, records, header = SOURCE_COLUMNS) {
