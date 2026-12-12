@@ -57,12 +57,12 @@ public final class EjecutarPruebas {
         return Idioma.cargar(codigo).terminos(texto);
     }
 
-    /** Aciertos y total de pruebas/evaluacion.tsv: el primer o segundo resultado es un pasaje aceptable. */
+    /** Aciertos y total de pruebas/datos/evaluacion.tsv: el primer o segundo resultado es un pasaje aceptable. */
     static int[] evaluar(Path raiz, Indice indice, Sinonimos sinonimos) throws IOException {
         int aciertos = 0;
         int filas = 0;
-        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/evaluacion.tsv"))) {
-            List<String> terminos = Normaliza.terminos(campos[0]);
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion.tsv"))) {
+            List<String> terminos = Normalizador.terminos(campos[0]);
             if (sinonimos != null) {
                 terminos = sinonimos.expandir(terminos);
             }
@@ -105,24 +105,24 @@ public final class EjecutarPruebas {
         // La salida va en UTF-8 aunque la configuración regional de la JVM no lo sea.
         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
         raiz = Path.of(".");
-        libro = Libro.desdeArchivo(raiz.resolve("ejemplos/muestra.txt"));
-        sinonimos = Sinonimos.desdeArchivos(raiz.resolve("datos/sinonimos/es.tsv"));
+        libro = Libro.desdeArchivo(raiz.resolve("datos/estaticos/ejemplos/muestra.txt"));
+        sinonimos = Sinonimos.desdeArchivos(raiz.resolve("datos/estaticos/sinonimos/es.tsv"));
         conversador = new Conversador(libro, sinonimos);
 
-        seccion("Normaliza", PruebasNucleo::normaliza);
+        seccion("Normalizador", PruebasNucleo::normaliza);
         seccion("Libro", PruebasNucleo::libro);
         seccion("Sinonimos", PruebasNucleo::sinonimos);
         seccion("Indice", PruebasNucleo::indice);
         seccion("Conversador", PruebasNucleo::conversador);
-        seccion("Vectores (pruebas/vectores.tsv)", PruebasBusqueda::vectores);
+        seccion("Vectores (pruebas/datos/vectores.tsv)", PruebasBusqueda::vectores);
         seccion("Codificación del archivo", PruebasBusqueda::codificacion);
-        seccion("Evaluación de la búsqueda (pruebas/evaluacion.tsv)", PruebasBusqueda::evaluacion);
-        seccion("Idiomas (perfiles, plegado, detección: datos/idiomas/*.tsv)", PruebasIdiomas::idiomas);
+        seccion("Evaluación de la búsqueda (pruebas/datos/evaluacion.tsv)", PruebasBusqueda::evaluacion);
+        seccion("Idiomas (perfiles, plegado, detección: datos/estaticos/idiomas/*.tsv)", PruebasIdiomas::idiomas);
         seccion("Libro en cada idioma", PruebasIdiomas::libroPorIdioma);
         seccion("Preguntas y respuestas en cada idioma", PruebasIdiomas::respuestasPorIdioma);
-        seccion("Evaluación en cada idioma (pruebas/evaluacion-idiomas.tsv)", PruebasIdiomas::evaluacionPorIdioma);
-        seccion("Vectores entre idiomas (pruebas/vectores-idiomas.tsv y vectores-libros.tsv)", PruebasIdiomas::vectoresEntreIdiomas);
-        seccion("Preguntas en otro idioma (datos/equivalencias.tsv)", PruebasIdiomas::preguntasEnOtroIdioma);
+        seccion("Evaluación en cada idioma (pruebas/datos/evaluacion-idiomas.tsv)", PruebasIdiomas::evaluacionPorIdioma);
+        seccion("Vectores entre idiomas (pruebas/datos/vectores-idiomas.tsv y vectores-libros.tsv)", PruebasIdiomas::vectoresEntreIdiomas);
+        seccion("Preguntas en otro idioma (datos/estaticos/equivalencias.tsv)", PruebasIdiomas::preguntasEnOtroIdioma);
         seccion("Terminal (Chat en otro proceso) y carpeta de datos", PruebasTerminal::datos);
         seccion("Terminal: argumentos, errores y conversación", PruebasTerminal::chat);
         System.out.println("\n" + total + " pruebas, " + fallos + " fallos");

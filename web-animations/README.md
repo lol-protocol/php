@@ -26,9 +26,14 @@ web-animations/
 │   │   ├── data.js                    Metadatos de las 36 animaciones
 │   │   └── animacion-<id>.{html,css,js}
 │   └── helpers/
-│       ├── common.css                 Variables, clases base y keyframes compartidos
-│       ├── common.js                  AnimationToggle, AnimationManager, helpers
+│       ├── common.css                 GENERADO (bin/build-common.js) — variables, clases base y keyframes
+│       ├── common.js                  GENERADO (bin/build-common.js) — AnimationToggle, AnimationManager, helpers
+│       ├── common/                    Fuente de los dos de arriba, partida por responsabilidad:
+│       │                              toggles.js, dom.js, physics.js, animation-manager.js,
+│       │                              visuals.js, patterns.js, svg-patterns.js
 │       └── animation-templates.js     Plantillas para generar animaciones nuevas
+├── bin/
+│   └── build-common.js                Arma common.js desde src/helpers/common/*.js (--comprobar valida)
 ├── tests/
 │   ├── gallery-metadata.mjs           Test automático: la galería, las páginas y esta tabla cuentan lo mismo
 │   ├── smoke.mjs                      Test automático (corre en CI)
@@ -58,6 +63,12 @@ repo); `--comprobar` dice si quedó desactualizado. Las descripciones se conserv
 
 `gallery.css` y `gallery-controller.js` son exclusivos de `index.html` (la galería): ninguna
 `animacion-<id>.*` los carga. No confundirlos con `common.css`/`common.js`, que sí cargan las 36.
+
+`src/helpers/common.js` y `common.css` son los únicos archivos que las 36 animaciones cargan
+(`<script src="../helpers/common.js">`, `<link href="../helpers/common.css">`): no cambies su
+nombre ni su ruta. Su contenido se escribe desde `src/helpers/common/`; tras tocar algo ahí, `node
+bin/build-common.js` (desde `web-animations/`) regenera `common.js`, y `--comprobar` dice si quedó
+desactualizado.
 
 ## Crear una animación
 
@@ -93,7 +104,9 @@ npm ci
 npm test
 ```
 
-`npm test` corre cuatro chequeos y falla si alguno falla. Primero
+`npm test` corre siete chequeos y falla si alguno falla. Primero `node
+bin/build-common.js --comprobar` (sin navegador): que `common.js` esté al día
+con sus módulos en `src/helpers/common/`. Después
 `tests/gallery-metadata.mjs` (sin navegador): cada animación se nombra en tres
 lugares, la tarjeta de la galería (`data.js`), la propia página (su `<title>`,
 su encabezado y su descripción) y la tabla de más abajo, y los tres tienen que

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Routing;
 
-use App\Support\TablaDeRutas;
+use App\Support\Rutas\TablaDeRutas;
 use PHPUnit\Framework\TestCase;
 
 /** docs/RUTAS.md must be exactly what the route config says. */

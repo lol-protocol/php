@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generarPersona, buscarAtuendos, ATUENDOS } from '../src/index.js';
-import { edadesDe } from '../src/generador.js';
+import { edadesDe } from '../src/generador/generador.js';
 
 const infantiles = ATUENDOS.filter((a) => a.edades && a.edades[1] <= 12);
 

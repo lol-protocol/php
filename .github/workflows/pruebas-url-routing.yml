@@ -8,14 +8,14 @@ on:
     branches: [master]
     paths:
       - "url-routing/**"
-      # los pedidos de retiro pasan por su filtro (url-routing/Support/FiltroPedidos.php)
+      # los pedidos de retiro pasan por su filtro (url-routing/src/Support/FiltroPedidos.php)
       - "defamatory-content-review/src/**"
       - "defamatory-content-review/config/**"
       - ".github/workflows/pruebas-url-routing.yml"
   pull_request:
     paths:
       - "url-routing/**"
-      # los pedidos de retiro pasan por su filtro (url-routing/Support/FiltroPedidos.php)
+      # los pedidos de retiro pasan por su filtro (url-routing/src/Support/FiltroPedidos.php)
       - "defamatory-content-review/src/**"
       - "defamatory-content-review/config/**"
       - ".github/workflows/pruebas-url-routing.yml"

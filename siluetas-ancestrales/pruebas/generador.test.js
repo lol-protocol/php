@@ -4,7 +4,7 @@ import {
   generarPersona, generarSVG, generarPaleta, generarRopaNueva, generarPersonaConRopaNueva, buscarAtuendos, listarCatalogo,
   ATUENDOS, renderizar,
 } from '../src/index.js';
-import { esHex } from '../src/util.js';
+import { esHex } from '../src/nucleo/color.js';
 
 test('misma semilla, mismo resultado; semillas distintas, personas distintas', () => {
   assert.equal(generarSVG({ semilla: 7 }), generarSVG({ semilla: 7 }));
@@ -32,14 +32,14 @@ test('si los filtros no encuentran nada se aflojan, y un atuendo desconocido fal
 });
 
 test('la edad cambia las proporciones: un niño es más bajo y de cabeza proporcionalmente mayor', async () => {
-  const { medidas } = await import('../src/cuerpo.js');
+  const { medidas } = await import('../src/figura/cuerpo/cuerpo.js');
   const nino = medidas({ sexo: 'm', edad: 5 }), adulto = medidas({ sexo: 'm', edad: 30 });
   assert.ok(nino.H < adulto.H * 0.7);
   assert.ok((nino.y.menton - nino.top) / nino.H > (adulto.y.menton - adulto.top) / adulto.H * 1.2);
 });
 
 test('las medidas están ordenadas de arriba abajo y son positivas', async () => {
-  const { medidas } = await import('../src/cuerpo.js');
+  const { medidas } = await import('../src/figura/cuerpo/cuerpo.js');
   for (const sexo of ['f', 'm']) for (const edad of [2, 6, 12, 18, 40, 85]) for (const corpulencia of ['delgada', 'media', 'robusta', 'corpulenta']) {
     const M = medidas({ sexo, edad, corpulencia });
     const orden = ['cabeza', 'menton', 'hombro', 'axila', 'cintura', 'cadera', 'entrepierna', 'rodilla', 'tobillo', 'suela'];

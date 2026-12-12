@@ -1,10 +1,10 @@
 # Plan: vista lateral (de perfil)
 
-Estado: **propuesta, sin código**. Es la única vista que falta (hoy hay de frente y de espalda). Este documento dice qué hay que construir, en qué orden, cuánto es y qué hay que decidir antes de empezar. Las líneas son **estimaciones** hechas a partir del tamaño del código actual (`src/cuerpo.js` 496 líneas, `src/cabeza.js` 407, `src/svg.js` 285, `src/prendas/` unas 900 en 17 archivos).
+Estado: **propuesta, sin código**. Es la única vista que falta (hoy hay de frente y de espalda). Este documento dice qué hay que construir, en qué orden, cuánto es y qué hay que decidir antes de empezar. Las líneas son **estimaciones** hechas a partir del tamaño del código actual (`src/cuerpo.js` 496 líneas, `src/figura/cabeza/cabeza.js` 407, `src/dibujo/renderizar.js` 285, `src/ropa/plantillas/` unas 900 en 17 archivos).
 
 ## Por qué no sale gratis
 
-La **espalda** fue barata (`src/espalda.js` tiene 30 líneas) porque la silueta de un cuerpo visto por detrás es la del frente reflejada: bastó reflejar la figura y quitar lo que solo se ve por delante. De perfil **no hay nada que reflejar**: todo el modelo está pensado en anchos (qué tan ancho es el cuerpo a cada altura) y la vista lateral necesita **profundidades** (qué tan grueso es de adelante hacia atrás) y una dirección hacia la que mira.
+La **espalda** fue barata (`src/figura/espalda.js` tiene 30 líneas) porque la silueta de un cuerpo visto por detrás es la del frente reflejada: bastó reflejar la figura y quitar lo que solo se ve por delante. De perfil **no hay nada que reflejar**: todo el modelo está pensado en anchos (qué tan ancho es el cuerpo a cada altura) y la vista lateral necesita **profundidades** (qué tan grueso es de adelante hacia atrás) y una dirección hacia la que mira.
 
 | Pieza | Hoy (de frente) | De perfil |
 |---|---|---|
@@ -17,10 +17,10 @@ La **espalda** fue barata (`src/espalda.js` tiene 30 líneas) porque la silueta 
 
 ## Qué se reutiliza
 
-- La **estructura de capas** de `src/svg.js` (piel, ropa por ranura, pelo, sombras con `<use>`), el degradado con la luz desde la izquierda, la deformación por pose y el prefijo de ids por figura.
+- La **estructura de capas** de `src/dibujo/renderizar.js` (piel, ropa por ranura, pelo, sombras con `<use>`), el degradado con la luz desde la izquierda, la deformación por pose y el prefijo de ids por figura.
 - El **catálogo** de prendas, atuendos, colores y etnias, sin cambios: la vista no cambia *qué* viste una persona sino *cómo se ve*.
-- El patrón que ya probó la espalda: una opción `vista`, validación en `src/validacion.js`, reflejo con `transform`, un módulo propio (`src/lateral.js`) que adapta las prendas, y pruebas que recorren las 485 prendas.
-- Las **medidas por edad, sexo y complexión** de `cuerpo.js` (altura, anchos): la profundidad se deriva de ellas con una razón profundidad/ancho por zona.
+- El patrón que ya probó la espalda: una opción `vista`, validación en `src/generador/validacion.js`, reflejo con `transform`, un módulo propio (`src/lateral.js`) que adapta las prendas, y pruebas que recorren las 485 prendas.
+- Las **medidas por edad, sexo y complexión** de `figura/cuerpo/cuerpo.js` (altura, anchos): la profundidad se deriva de ellas con una razón profundidad/ancho por zona.
 
 ## Etapas
 

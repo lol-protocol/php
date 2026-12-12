@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calcula el kerning (el ajuste entre pares de letras) de las fuentes del proyecto y lo guarda en datos/kerning.json.gz.
+"""Calcula el kerning (el ajuste entre pares de letras) de las fuentes del proyecto y lo guarda en datos/tablas/kerning.json.gz.
 
 Es una herramienta de desarrollo: el generador en PHP solo lee el resultado. Para cada cara (familia, estilo y peso)
 compone con HarfBuzz cada par de caracteres de la misma escritura y guarda, en milésimas de em, lo que el par se aleja
@@ -7,16 +7,16 @@ de la suma de los avances sueltos. Solo se guardan los pares que se ajustan al m
 latín extendido y vietnamita), griega y cirílica; cada una se mezcla con la puntuación y las cifras de ASCII, pero
 no con las otras (un par latín-griego nunca se junta en una palabra).
 
-Hace falta la fuente completa, no los trozos de `fuentes/` (un trozo no trae sus pares con las letras de los otros).
+Hace falta la fuente completa, no los trozos de `fuentes/woff2/` (un trozo no trae sus pares con las letras de los otros).
 Se usan las instancias estáticas de Google Fonts, de un paquete de npm de versión fija:
 
     pip install -r herramientas/requirements.txt
     npm pack @expo-google-fonts/inter@0.4.2 @expo-google-fonts/source-serif-4@0.4.2
     # cada .tgz se extrae en una carpeta con su nombre: for f in *.tgz; do d=${f%.tgz}; mkdir $d; tar xzf $f -C $d; done
-    python3 herramientas/kerning.py carpeta/con/los/dos/paquetes             # escribe datos/kerning.json.gz
+    python3 herramientas/kerning.py carpeta/con/los/dos/paquetes             # escribe datos/tablas/kerning.json.gz
     python3 herramientas/kerning.py carpeta/con/los/dos/paquetes --comprobar  # falla si no está al día
 
-Solo se calculan las letras que las fuentes del proyecto tienen (datos/anchos.json). Las ligaduras (fi, fl) se dejan
+Solo se calculan las letras que las fuentes del proyecto tienen (datos/tablas/anchos.json). Las ligaduras (fi, fl) se dejan
 fuera a propósito: con `letter-spacing` los navegadores las desactivan, y el generador mide letra a letra.
 """
 
@@ -28,7 +28,7 @@ import unicodedata
 from pathlib import Path
 
 import uharfbuzz as hb
-from comun import RAIZ, UNIDADES, anchos
+from comun import RAIZ, TABLAS, UNIDADES, anchos
 from fontTools.ttLib import TTFont
 
 # Los ajustes menores que esto (en milésimas de em: a 20 mm de letra, 0,1 mm) no se ven y harían el archivo enorme.
@@ -61,7 +61,7 @@ def escritura(codigo: int) -> str:
 
 
 def codigos_del_proyecto(familia: str, estilo: str, peso: int) -> list[int]:
-    """Las letras que tiene la cara en datos/anchos.json, sin espacios ni controles."""
+    """Las letras que tiene la cara en datos/tablas/anchos.json, sin espacios ni controles."""
     datos = anchos()
     cara = datos["caras"][familia][estilo][str(peso)]["anchos"]
     return sorted(c for c in map(int, cara) if c > 0x20 and not chr(c).isspace())
@@ -143,11 +143,11 @@ def main(argumentos: list[str]) -> int:
         return 2
     datos = calcular(Path(carpetas[0]))
     texto = (json.dumps(datos, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n").encode("utf-8")
-    destino = RAIZ / "datos" / "kerning.json.gz"
+    destino = TABLAS / "kerning.json.gz"
     comprimido = gzip.compress(texto, compresslevel=9, mtime=0)
     if "--comprobar" in argumentos:
         if not destino.is_file() or gzip.decompress(destino.read_bytes()) != texto:
-            print("datos/kerning.json.gz no está al día: python3 herramientas/kerning.py carpeta", file=sys.stderr)
+            print("datos/tablas/kerning.json.gz no está al día: python3 herramientas/kerning.py carpeta", file=sys.stderr)
             return 1
         return 0
     destino.write_bytes(comprimido)

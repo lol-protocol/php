@@ -1,6 +1,6 @@
 # Fuentes
 
-Los SVG llevan sus fuentes dentro, como `@font-face` con archivos `woff2` en base64, así que no dependen de lo que tenga instalado quien los abra. Son libres (licencia OFL, con su texto en `fuentes/`; el origen, la versión y lo que se les hizo están en [`fuentes/ORIGEN.md`](../fuentes/ORIGEN.md)):
+Los SVG llevan sus fuentes dentro, como `@font-face` con archivos `woff2` en base64, así que no dependen de lo que tenga instalado quien los abra. Son libres (licencia OFL, con su texto en `fuentes/`; el origen, la versión y lo que se les hizo están en [`fuentes/licencias/ORIGEN.md`](../fuentes/licencias/ORIGEN.md)):
 
 | Familia | Quién la usa | Caras |
 |---|---|---|
@@ -16,10 +16,10 @@ Lo que ninguna de las dos fuentes tiene (chino, japonés, coreano, hebreo, árab
 Algunos programas ignoran las fuentes incrustadas en un SVG: CairoSVG, por ejemplo, las cambia por otras, y lo mismo pueden hacer Inkscape y algunos lectores de ebook. Con `--trazos` el texto no se escribe con la fuente sino como contornos, y la pieza no depende de ninguna:
 
 ```bash
-php bin/generar.php ejemplos/platon-apologia.json --trazos
+php bin/generar.php ejemplos/entradas/platon-apologia.json --trazos
 ```
 
-Cada letra es un trazado definido una sola vez en `<defs>` (con `fuentes/trazos/*.json.gz`, generados por `herramientas/preparar-fuentes.py`) y colocado con `<use>`. Se ve igual que con la fuente en Chromium y en CairoSVG, y una imprenta que pide el texto convertido a trazos lo recibe ya hecho. A cambio, el texto no se puede seleccionar ni buscar (la descripción accesible de cada SVG sigue teniéndolo) y aplica el mismo kerning que la medida del texto. Sirve para los mismos alfabetos que las fuentes.
+Cada letra es un trazado definido una sola vez en `<defs>` (con `fuentes/contornos/*.json.gz`, generados por `herramientas/preparar-fuentes.py`) y colocado con `<use>`. Se ve igual que con la fuente en Chromium y en CairoSVG, y una imprenta que pide el texto convertido a trazos lo recibe ya hecho. A cambio, el texto no se puede seleccionar ni buscar (la descripción accesible de cada SVG sigue teniéndolo) y aplica el mismo kerning que la medida del texto. Sirve para los mismos alfabetos que las fuentes.
 
 ## Alfabetos sin fuente
 
@@ -27,11 +27,11 @@ Meter en el repositorio una fuente de chino o de japonés pesaría decenas de me
 
 ```bash
 pip install -r herramientas/requirements.txt
-python3 herramientas/glifos-extra.py NotoSansTC-Regular.otf fuentes/extra/chino.json --lista libros.csv
+python3 herramientas/glifos-extra.py NotoSansTC-Regular.otf datos/extra/chino.json --lista libros.csv
 php bin/generar.php --lista=libros.csv --trazos
 ```
 
-`--lista` toma del CSV (o del JSON) las letras que las fuentes del proyecto no tienen; también vale `--texto "道德經"`. Con esos contornos el generador dibuja las letras (solo con `--trazos`: una fuente incrustada no se puede componer con ellas) y **mide el texto con su ancho real**, así que un título en chino no se sale de la portada. Los `.json` van en `fuentes/extra/` o en otra carpeta que pases con `--extra=carpeta` (útil si la licencia de tu fuente no permite redistribuir sus contornos). Sin ellos el generador avisa de las letras y las deja en blanco.
+`--lista` toma del CSV (o del JSON) las letras que las fuentes del proyecto no tienen; también vale `--texto "道德經"`. Con esos contornos el generador dibuja las letras (solo con `--trazos`: una fuente incrustada no se puede componer con ellas) y **mide el texto con su ancho real**, así que un título en chino no se sale de la portada. Los `.json` van en `datos/extra/` o en otra carpeta que pases con `--extra=carpeta` (útil si la licencia de tu fuente no permite redistribuir sus contornos). Sin ellos el generador avisa de las letras y las deja en blanco.
 
 Sirve para los alfabetos que se escriben letra a letra y de izquierda a derecha (chino, japonés, coreano). Esto sirve para los alfabetos que se escriben letra a letra y de izquierda a derecha (chino, japonés, coreano). Para los demás, ver abajo.
 
@@ -41,9 +41,9 @@ En esos alfabetos una letra cambia de forma según las vecinas (árabe, devanaga
 
 ```bash
 pip install -r herramientas/requirements.txt
-python3 herramientas/glifos-extra.py NotoSansArabic-Regular.otf fuentes/extra/arabe.formas.json --formas --lista libros.csv
-python3 herramientas/glifos-extra.py NotoSansHebrew-Regular.otf fuentes/extra/hebreo.formas.json --formas --lista libros.csv
-python3 herramientas/glifos-extra.py NotoSansDevanagari-Regular.otf fuentes/extra/hindi.formas.json --formas --lista libros.csv
+python3 herramientas/glifos-extra.py NotoSansArabic-Regular.otf datos/extra/arabe.formas.json --formas --lista libros.csv
+python3 herramientas/glifos-extra.py NotoSansHebrew-Regular.otf datos/extra/hebreo.formas.json --formas --lista libros.csv
+python3 herramientas/glifos-extra.py NotoSansDevanagari-Regular.otf datos/extra/hindi.formas.json --formas --lista libros.csv
 php bin/generar.php --lista=libros.csv --trazos
 ```
 
@@ -57,11 +57,11 @@ El orden sigue un bidi reducido (UAX nº 9 sin niveles de incrustación): la dir
 
 ## El ancho del texto
 
-El ajuste de títulos, subtítulos, rótulos y párrafos mide el texto con los anchos reales de cada letra, que están en `datos/anchos.json`. Suma además el kerning de los pares latinos, griegos y cirílicos (ver [Kerning](#kerning)); lo que no ajusta (los alfabetos sin fuente) hace que mida igual o algo más que un navegador, y un texto que cabe en la estimación cabe también al dibujarlo. Los títulos se reparten en líneas parejas, sin dejar una palabra suelta en la última.
+El ajuste de títulos, subtítulos, rótulos y párrafos mide el texto con los anchos reales de cada letra, que están en `datos/tablas/anchos.json`. Suma además el kerning de los pares latinos, griegos y cirílicos (ver [Kerning](#kerning)); lo que no ajusta (los alfabetos sin fuente) hace que mida igual o algo más que un navegador, y un texto que cabe en la estimación cabe también al dibujarlo. Los títulos se reparten en líneas parejas, sin dejar una palabra suelta en la última.
 
 ## Volver a preparar las fuentes
 
-`fuentes/*.woff2`, `datos/fuentes.json` (qué letras trae cada trozo) y `datos/anchos.json` los genera `herramientas/preparar-fuentes.py` a partir de las fuentes variables de Fontsource. Solo hay que correrla si cambian las fuentes o los pesos que usan las plantillas:
+`fuentes/*.woff2`, `datos/tablas/indice-de-fuentes.json` (qué letras trae cada trozo) y `datos/tablas/anchos.json` los genera `herramientas/preparar-fuentes.py` a partir de las fuentes variables de Fontsource. Solo hay que correrla si cambian las fuentes o los pesos que usan las plantillas:
 
 ```bash
 pip install -r herramientas/requirements.txt
@@ -74,7 +74,7 @@ Una prueba compara la tabla de anchos con las medidas de un navegador.
 
 ## Kerning
 
-`datos/kerning.json.gz` guarda el ajuste de los pares de letras latinas (con acentos, latín extendido y vietnamita), griegas y cirílicas dentro de una palabra («AV» se acerca, por ejemplo), calculado con HarfBuzz. Lo usan la medida del texto y el texto a trazos. Una letra con acento se ajusta como su base cuando la fuente lo hace así (el archivo no repite «á» y «a»), y los ajustes menores de 0,005 em no se guardan. No hay kerning entre escrituras distintas ni en los alfabetos sin fuente (ahí la medida sale igual o algo mayor que la real).
+`datos/tablas/kerning.json.gz` guarda el ajuste de los pares de letras latinas (con acentos, latín extendido y vietnamita), griegas y cirílicas dentro de una palabra («AV» se acerca, por ejemplo), calculado con HarfBuzz. Lo usan la medida del texto y el texto a trazos. Una letra con acento se ajusta como su base cuando la fuente lo hace así (el archivo no repite «á» y «a»), y los ajustes menores de 0,005 em no se guardan. No hay kerning entre escrituras distintas ni en los alfabetos sin fuente (ahí la medida sale igual o algo mayor que la real).
 
 Se calcula con la fuente completa (no con los trozos de `fuentes/`, que no traen los pares entre trozos), de las instancias estáticas de `@expo-google-fonts/inter@0.4.2` y `@expo-google-fonts/source-serif-4@0.4.2`:
 
@@ -82,6 +82,6 @@ Se calcula con la fuente completa (no con los trozos de `fuentes/`, que no traen
 pip install -r herramientas/requirements.txt
 npm pack @expo-google-fonts/inter@0.4.2 @expo-google-fonts/source-serif-4@0.4.2
 for f in *.tgz; do d=${f%.tgz}; mkdir $d; tar xzf $f -C $d; done
-python3 herramientas/kerning.py .                # escribe datos/kerning.json.gz
+python3 herramientas/kerning.py .                # escribe datos/tablas/kerning.json.gz
 python3 herramientas/kerning.py . --comprobar    # falla si no está al día
 ```

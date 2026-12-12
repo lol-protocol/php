@@ -14,6 +14,10 @@
 
 ### Cambiado
 
+- **El límite de 100 líneas de código también vigila `js/` y `public/`**: `FileSizeLimitTest` sólo miraba los
+  `.php` de `src/`, `tests/`, `examples/` y `bin/`, y `js/tests/limit-repeated-letters.test.js` tenía 131. Se parte
+  en `limit-repeated-letters.test.js` (el recorte, sin campo de texto) y `attach.test.js` (el enganche al campo), con
+  el campo falso compartido en `js/tests/support/fake-input.js`. Mismas 18 pruebas de JS.
 - **Pruebas ordenadas**: `tests/Support/Paths.php` da las rutas de `config/` y de `tests/fixtures/` (82 archivos de prueba
   armaban cada uno la suya con `__DIR__ . '/../../config'`); `tests/Chat/` (32 archivos sueltos) se reparte en `Topics/`,
   `Patterns/`, `Evasion/` y `Vocabulary/`, además de `Inflection/`; y cinco pruebas de flexión con nombre por

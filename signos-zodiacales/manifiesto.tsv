@@ -1,4 +1,8 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
+00-CONTEXTO_IA.md	Contexto para otra IA: stack, arquitectura, decisiones, comandos y reglas del repo.	43	35	Markdown			no	no	🤖	n/a	📄🔣
+00-LEEME.md	Léeme corto con emojis: qué necesitas, los pasos para comprobar y regenerar, y qué falta (el despliegue a un VPS).	31	25	Markdown			no	no	🔭🌙🧰🐍🐘🌐️✅🧪📖🖼✏📚🤖📝🗂🚧🖥	n/a	📄🔣
+01-CAMBIOS.md	Qué cambió en el pulido: el hallazgo C1, los opcionales aplicados y lo que no se pudo verificar.	24	18	Markdown			no	no	🧾🐞✅📝️🗂🧪🚧	n/a	📄🔣
+02-PENDIENTES.md	Lo que queda por hacer, con prioridad: contrastes sin fuente, verificaciones y faltantes.	23	18	Markdown			no	no	📝🔴🌙🌳🗣️🟡🗂🔢🧪🐧🏷📌⚪🖥🧹🌿🧾	n/a	📄🔣
 CHANGELOG.md	Historial de cambios de los datos; su primera entrada coincide con la versión de signos.json.	98	70	Markdown			no	no		n/a	📄
 README.md	Instalación, uso, esquemas de los datos y decisiones del proyecto.	388	285	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 constelaciones-sin-fondo/acuario.svg	Las mismas ilustraciones, transparentes y en currentColor.	31	31	SVG			no	no		n/a	📄
@@ -74,7 +78,7 @@ generar_validar_espiritus.py	Validación de los 72, la numerología y el Año Nu
 generar_vectores.py	Arma datos/vectores.json: las respuestas que comparten Python y PHP.	134	126	Python		55	sí	no		no	💬📏
 generar_vectores_casos.py	Las entradas fijas de los vectores: fechas, instantes, nombres y casos de error.	100	74	Python		75	sí	no		no	💬
 php/pruebas/ejecutar.php	Pruebas del port a PHP contra los vectores, los ejemplos del README y los casos de error.	307	239	PHP		80	sí	no		es prueba	💬🧪📏
-php/src/Zodiaco.php	El port a PHP de zodiaco.py, sin dependencias.	963	610	PHP		80	sí	no		sí	💬🧪📏
+php/src/Zodiaco.php	El port a PHP de zodiaco.py: sin Composer, con la extensión mbstring (intl es opcional).	966	610	PHP		80	sí	no		sí	💬🧪📏
 por-idioma/README.md	Una ficha por idioma y un índice.	38	35	Markdown			no	no		n/a	📄
 por-idioma/ar.md	Una ficha por idioma y un índice.	516	370	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 por-idioma/bn.md	Una ficha por idioma y un índice.	512	368	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣

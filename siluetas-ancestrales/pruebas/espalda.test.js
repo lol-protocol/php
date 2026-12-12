@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generarPersona, generarSVG, renderizar, PRENDAS } from '../src/index.js';
-import { prendaDeEspalda, prendasDeEspalda } from '../src/espalda.js';
+import { prendaDeEspalda, prendasDeEspalda } from '../src/figura/espalda.js';
 import { puntosDeRuta } from './ayuda.js';
 
 const caminos = (svg) => (svg.match(/<path /g) ?? []).length;
