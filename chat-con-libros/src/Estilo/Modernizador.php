@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Estilo;
 
-use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\CarpetaDeLibros;
 
 /**
  * Pone en español de hoy un texto en español antiguo, solo con reglas y tablas: es opcional y va por libro
@@ -57,7 +57,7 @@ final class Modernizador
     /** La tabla de un libro o de una colección si existe junto a él; null si no. */
     public static function paraRuta(string $ruta): ?self
     {
-        $tabla = Biblioteca::junto($ruta, 'modernizar.json');
+        $tabla = CarpetaDeLibros::junto($ruta, 'modernizar.json');
         return is_file($tabla) ? new self($tabla) : null;
     }
 

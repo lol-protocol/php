@@ -9,13 +9,14 @@ declare(strict_types=1);
 use ChatLibros\Busqueda\Indice;
 use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\CarpetaDeLibros;
 use ChatLibros\Libros\Gutenberg;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
 
-echo "Ayudas compartidas (Lineas, Biblioteca::junto, Idioma::citar y coma, Indice::pesos)\n";
+echo "Ayudas compartidas (Lineas, CarpetaDeLibros::junto, Idioma::citar y coma, Indice::pesos)\n";
 comprobar('Lineas::utiles salta las líneas vacías, las de solo espacios y los comentarios, con cualquier salto de línea',
     Lineas::utiles("a\tb\r\n\r\n# nota\n   # otra\n  \nc\rd") === ["a\tb", 'c', 'd']);
 comprobar('Lineas::de parte con \r\n, \n y \r', Lineas::de("a\r\nb\nc\rd") === ['a', 'b', 'c', 'd']);
@@ -36,10 +37,10 @@ $cvDeRuta = Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos
 comprobar('Biblioteca::conversadorDeRuta arma el conversador con su libro y sus sinónimos (mensaje → carta), también para una carpeta',
     $cvDeRuta->libro()->titulo === 'Las horas de Tomás' && str_contains($cvDeRuta->responder('¿qué decía el mensaje?'), '[Capítulo 2: La carta]')
     && count(Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/Obra de Elena Varela")->libro()->obras) === 2);
-comprobar('Biblioteca::junto: «<libro>.<nombre>» junto a un archivo y «<nombre>» dentro de una carpeta',
-    Biblioteca::junto('datos/dinamicos/mis-libros/Un libro.TXT', 'sinonimos.tsv') === 'datos/dinamicos/mis-libros/Un libro.sinonimos.tsv'
-    && Biblioteca::junto('datos/dinamicos/mis-libros/otro.epub', 'modernizar.json') === 'datos/dinamicos/mis-libros/otro.modernizar.json'
-    && Biblioteca::junto("$raiz/datos/estaticos/ejemplos/Obra de Elena Varela/", 'sinonimos.tsv') === "$raiz/datos/estaticos/ejemplos/Obra de Elena Varela/sinonimos.tsv");
+comprobar('CarpetaDeLibros::junto: «<libro>.<nombre>» junto a un archivo y «<nombre>» dentro de una carpeta',
+    CarpetaDeLibros::junto('datos/dinamicos/mis-libros/Un libro.TXT', 'sinonimos.tsv') === 'datos/dinamicos/mis-libros/Un libro.sinonimos.tsv'
+    && CarpetaDeLibros::junto('datos/dinamicos/mis-libros/otro.epub', 'modernizar.json') === 'datos/dinamicos/mis-libros/otro.modernizar.json'
+    && CarpetaDeLibros::junto("$raiz/datos/estaticos/ejemplos/Obra de Elena Varela/", 'sinonimos.tsv') === "$raiz/datos/estaticos/ejemplos/Obra de Elena Varela/sinonimos.tsv");
 comprobar('Idioma::citar usa las comillas del idioma y Idioma::coma no deja espacio en chino y japonés',
     Idioma::cargar('es')->citar('x') === '«x»' && Idioma::cargar('en')->citar('x') === '“x”'
     && str_ends_with(Idioma::cargar('es')->coma(), ' ') && !str_ends_with(Idioma::cargar('zh')->coma(), ' ') && !str_ends_with(Idioma::cargar('ja')->coma(), ' '));
