@@ -33,34 +33,25 @@ final class Idioma
     /** @var array<string,true> */
     private array $vacias = [];
 
-    /** @var list<array{string,int}> terminación del plural y desde cuántas letras se quita */
-    private array $plural = [];
-
-    /** @var list<array{string,string}> terminación y por qué se cambia */
-    private array $sufijos = [];
+    /** Cómo se saca la raíz de una palabra (no se usa en chino ni japonés). */
+    private Raiz $raiz;
 
     /** @param array<string,string> $datos clave → valor del .tsv */
     private function __construct(
         public readonly string $codigo,
         public readonly string $nombre,
         public readonly string $escritura,
-        private readonly int $raizMinima,
         private readonly bool $cortarHiragana,
-        private readonly bool $dobleConsonante,
         private readonly array $datos,
     ) {
         foreach (self::lista($datos['vacias'] ?? '') as $v) {
             $this->vacias[$v] = true;
         }
-        foreach (self::lista($datos['plural'] ?? '') as $par) {
-            [$sufijo, $desde] = explode(':', $par, 2);
-            $this->plural[] = [$sufijo, (int) $desde];
-        }
-        foreach (self::lista($datos['sufijos'] ?? '') as $s) {
-            $this->sufijos[] = str_contains($s, '>') ? explode('>', $s, 2) : [$s, ''];
-        }
-        // De la terminación más larga a la más corta (estable: a igual largo, el orden del archivo).
-        usort($this->sufijos, static fn (array $a, array $b): int => mb_strlen($b[0]) <=> mb_strlen($a[0]));
+        $this->raiz = Raiz::desdePerfil(
+            $datos,
+            (int) ($datos['raiz-minima'] ?? 3),
+            ($datos['doble-consonante'] ?? '') === 'si',
+        );
     }
 
     /** El perfil de un código («es», «zh»…); null si no hay uno. */
@@ -84,9 +75,7 @@ final class Idioma
             $datos['codigo'] ?? $codigo,
             $datos['nombre'] ?? $codigo,
             $datos['escritura'] ?? 'latina',
-            (int) ($datos['raiz-minima'] ?? 3),
             ($datos['cortar-hiragana'] ?? '') === 'si',
-            ($datos['doble-consonante'] ?? '') === 'si',
             $datos,
         );
     }
@@ -186,34 +175,7 @@ final class Idioma
      */
     public function raiz(string $palabra): string
     {
-        if ($this->escritura === 'cjk') {
-            return $palabra;
-        }
-        $p = $palabra;
-        foreach ($this->plural as [$sufijo, $desde]) {
-            if (mb_strlen($p) > $desde && str_ends_with($p, $sufijo)) {
-                $p = substr($p, 0, -strlen($sufijo));
-                break;
-            }
-        }
-        foreach ($this->sufijos as [$sufijo, $por]) {
-            if (str_ends_with($p, $sufijo) && mb_strlen($p) - mb_strlen($sufijo) >= $this->raizMinima) {
-                $raiz = substr($p, 0, -strlen($sufijo)) . $por;
-                return $this->dobleConsonante ? self::sinConsonanteDoble($raiz) : $raiz;
-            }
-        }
-        return $p;
-    }
-
-    /** «stopp» → «stop», pero «ball» y «pass» se quedan como están (ll, ss y zz son normales). */
-    private static function sinConsonanteDoble(string $raiz): string
-    {
-        $n = strlen($raiz);
-        if ($n >= 2 && $raiz[$n - 1] === $raiz[$n - 2] && preg_match('/^[b-df-hj-km-np-tv-z]$/', $raiz[$n - 1]) === 1
-            && !in_array($raiz[$n - 1], ['l', 's', 'z'], true)) {
-            return substr($raiz, 0, -1);
-        }
-        return $raiz;
+        return $this->escritura === 'cjk' ? $palabra : $this->raiz->de($palabra);
     }
 
     // ---- preguntas y respuestas ---------------------------------------------------------------
