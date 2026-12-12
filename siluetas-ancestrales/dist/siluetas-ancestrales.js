@@ -5156,6 +5156,127 @@ Object.assign(__e, { crearPintor });
 return __e;
 })();
 
+__m['src/dibujo/capas'] = (() => {
+const __e = {};
+// Las capas de la figura, de atrás hacia adelante. Cada función recibe la escena `E` que arma `renderizar`
+// ({ M, G, persona, piel, espalda, prendas, peinado, barba, toc, girar, giraLista, sp, capa, detalles, figuras, colorPelo }) y devuelve el
+// texto SVG de su capa.
+
+const { trazoTorso, trazoBrazo, trazoPierna, trazoMano, trazoPie, trazoCuello, trazoAntebrazo } = __m['src/figura/cuerpo/cuerpo'];
+const { trazoCabeza, trazoOrejas, rasgosRostro } = __m['src/figura/cabeza/cabeza'];
+const { ORDEN_RANURAS, finManga } = __m['src/ropa/plantillas/index'];
+const { escapar } = __m['src/nucleo/texto'];
+
+/** Detrás: capas, cabello largo y tocado trasero. */
+function capasDetras(E) {
+  const { espalda, prendas, peinado, toc, girar, capa, detalles, figuras } = E;
+  let cuerpo = '';
+  // 1. Detrás: capas, cabello largo, tocado trasero
+  for (const p of prendas.filter((q) => q.r.atras?.length)) {
+    cuerpo += capa(p.r.atras.filter((s) => !s.atras));
+    cuerpo += detalles(p.r.atras.filter((s) => s.atras));
+  }
+  cuerpo += figuras(toc.atras, 'tela', girar);
+  if (!espalda) cuerpo += figuras(peinado.atras, 'pelo', girar);
+  return cuerpo;
+}
+
+/** Piel: piernas y pies, torso, brazos, manos y cuello, cada uno proyectando su sombra sobre lo anterior. */
+function capasPiel(E) {
+  const { M, capa, sp } = E;
+  let cuerpo = '';
+  // 2. Piel: piernas y pies, torso, brazos, manos y cuello, cada uno proyectando su sombra sobre lo anterior
+  const brazosPiel = [1, -1].map((s) => ({ d: trazoBrazo(M, s), ...sp }));
+  const manosPiel = [1, -1].filter((s) => !M.saludoLados.includes(s)).flatMap((s) => trazoMano(M, s).map((d) => ({ d, ...sp })));
+  cuerpo += capa([...[1, -1].map((s) => ({ d: trazoPierna(M, s), ...sp })), ...[1, -1].map((s) => ({ d: trazoPie(M, s), ...sp }))], 'piel');
+  cuerpo += capa([{ d: trazoTorso(M), ...sp }], 'piel');
+  for (const b of brazosPiel) cuerpo += capa([b], 'piel');
+  cuerpo += capa(manosPiel, 'piel');
+  cuerpo += capa([{ d: trazoCuello(M), ...sp }], 'piel');
+  return cuerpo;
+}
+
+/** Ropa por ranura; las mangas proyectan su propia sombra sobre el torso. */
+function capasRopa(E) {
+  const { prendas, capa, detalles } = E;
+  let cuerpo = '';
+  // 3. Ropa por ranura; las mangas proyectan su propia sombra sobre el torso
+  const ordenadas = prendas.slice().sort((a, b) => (ORDEN_RANURAS[a.ranura] ?? 50) - (ORDEN_RANURAS[b.ranura] ?? 50));
+  for (const p of ordenadas) {
+    cuerpo += `<g data-prenda="${escapar(p.id)}">`;
+    let lote = [];
+    for (const pieza of p.r.partes) {
+      if (pieza.proyecta) { cuerpo += capa(lote); lote = []; cuerpo += capa([pieza]); } else lote.push(pieza);
+    }
+    cuerpo += capa(lote);
+    cuerpo += detalles(p.r.detalles);
+    cuerpo += '</g>';
+  }
+  return cuerpo;
+}
+
+/** Mano en saludo: encima de la ropa para que ni mangas ni mantos la tapen. */
+function capaSaludo(E) {
+  const { M, prendas, capa, sp } = E;
+  let cuerpo = '';
+  // 3b. Mano en saludo: encima de la ropa para que ni mangas ni mantos la tapen.
+  for (const lado of M.saludoLados) {
+    const piezas = [];
+    if (prendas.some((p) => p.ranura === 'capa')) {
+      const finMax = Math.max(M.y.codo, ...prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga)));
+      if (finMax < M.y.muneca - 2) piezas.push({ d: trazoAntebrazo(M, lado, finMax), ...sp });
+    }
+    for (const d of trazoMano(M, lado)) piezas.push({ d, ...sp });
+    cuerpo += `<g data-saludo="${lado === -1 ? 'derecha' : 'izquierda'}">${capa(piezas, 'piel')}</g>`;
+  }
+  return cuerpo;
+}
+
+/** Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía. */
+function capaBrazosAlFrente(E) {
+  const { M, prendas, capa, sp } = E;
+  let cuerpo = '';
+  // 3c. Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía.
+  const alFrente = [1, -1].filter((s) => ['pecho', 'juntas', 'cruzado'].includes(M.brazos[s].tipo));
+  if (alFrente.length) {
+    const finMangas = prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga));
+    const piezas = [];
+    for (const s of alFrente) {
+      const desde = finMangas.length ? Math.max(M.y.codo, ...finMangas) : M.brazos[s].u[0];
+      if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
+      for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
+    }
+    cuerpo += `<g data-brazos-frente="true">${capa(piezas, 'piel')}</g>`;
+  }
+  return cuerpo;
+}
+
+/** Cabeza: orejas, cabeza, rasgos, barba, peinado y tocado. */
+function capasCabeza(E) {
+  const { colorPelo, G, persona, piel, espalda, peinado, barba, toc, girar, giraLista, capa, detalles, figuras, sp } = E;
+  let cuerpo = '';
+  // 4. Cabeza
+  const cabezaPieza = { d: trazoCabeza(G), ...sp };
+  const orejas = trazoOrejas(G).map((d) => ({ d, ...sp }));
+  cuerpo += capa(giraLista([...orejas, cabezaPieza]), 'piel');
+  if (espalda) {
+    // Por detrás no hay rostro ni barba: el pelo cubre toda la cabeza (la calva deja ver la piel) y el pelo largo cae sobre la ropa.
+    const calvo = persona.cabello?.estilo === 'calvo';
+    cuerpo += capa(giraLista([{ d: trazoCabeza(G), fill: calvo ? piel : colorPelo }]), calvo ? 'piel' : 'pelo');
+    cuerpo += figuras(peinado.atras, 'pelo', girar);
+  } else {
+    if (persona.rostro?.rasgos) cuerpo += detalles(giraLista(rasgosRostro(G, piel)));
+    cuerpo += figuras(barba, 'pelo', girar);
+  }
+  cuerpo += figuras(peinado.frente, 'pelo', girar);
+  cuerpo += figuras(toc.frente, 'tela', girar);
+  return cuerpo;
+}
+
+Object.assign(__e, { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza });
+return __e;
+})();
+
 __m['src/dibujo/definiciones'] = (() => {
 const __e = {};
 // Definiciones fijas de cada figura: degradados de volumen, sombra del suelo y filtros de desenfoque.
@@ -5183,13 +5304,14 @@ const __e = {};
 // en el lado opuesto) y de sombras suaves que cada capa proyecta sobre las de abajo (la manga sobre el torso, la
 // cabeza sobre el cuello, el pelo sobre la frente). Cada forma se define una vez y se reutiliza con <use>.
 
-const { LIENZO, medidas, trazoTorso, trazoBrazo, trazoPierna, trazoMano, trazoPie, trazoCuello, trazoAntebrazo } = __m['src/figura/cuerpo/cuerpo'];
-const { geometriaCabeza, trazoCabeza, trazoOrejas, rasgosRostro, PEINADOS, BARBAS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
-const { PLANTILLAS, ORDEN_RANURAS, finManga } = __m['src/ropa/plantillas/index'];
+const { LIENZO, medidas } = __m['src/figura/cuerpo/cuerpo'];
+const { geometriaCabeza, PEINADOS, BARBAS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
+const { PLANTILLAS } = __m['src/ropa/plantillas/index'];
 const { prendasDeEspalda } = __m['src/figura/espalda'];
 const { num } = __m['src/nucleo/numeros'];
 const { escapar } = __m['src/nucleo/texto'];
 const { crearPintor } = __m['src/dibujo/pintor'];
+const { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza } = __m['src/dibujo/capas'];
 const { definicionesBase } = __m['src/dibujo/definiciones'];
 const { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto, rotarRuta, validarPersona } = __m['src/dibujo/ayudas'];
 
@@ -5232,77 +5354,9 @@ function renderizar(persona, opciones = {}) {
   const barba = (BARBAS[persona.barba?.estilo] ?? BARBAS.ninguna)(G, persona.barba?.color ?? colorPelo).flat();
   const toc = persona.tocado ? (TOCADOS[persona.tocado.id] ?? TOCADOS.ninguno)(G, persona.tocado.colores) : { atras: [], frente: [] };
 
-  let cuerpo = '';
-  // 1. Detrás: capas, cabello largo, tocado trasero
-  for (const p of prendas.filter((q) => q.r.atras?.length)) {
-    cuerpo += capa(p.r.atras.filter((s) => !s.atras));
-    cuerpo += detalles(p.r.atras.filter((s) => s.atras));
-  }
-  cuerpo += figuras(toc.atras, 'tela', girar);
-  if (!espalda) cuerpo += figuras(peinado.atras, 'pelo', girar);
-
-  // 2. Piel: piernas y pies, torso, brazos, manos y cuello, cada uno proyectando su sombra sobre lo anterior
   const sp = { fill: piel };
-  const brazosPiel = [1, -1].map((s) => ({ d: trazoBrazo(M, s), ...sp }));
-  const manosPiel = [1, -1].filter((s) => !M.saludoLados.includes(s)).flatMap((s) => trazoMano(M, s).map((d) => ({ d, ...sp })));
-  cuerpo += capa([...[1, -1].map((s) => ({ d: trazoPierna(M, s), ...sp })), ...[1, -1].map((s) => ({ d: trazoPie(M, s), ...sp }))], 'piel');
-  cuerpo += capa([{ d: trazoTorso(M), ...sp }], 'piel');
-  for (const b of brazosPiel) cuerpo += capa([b], 'piel');
-  cuerpo += capa(manosPiel, 'piel');
-  cuerpo += capa([{ d: trazoCuello(M), ...sp }], 'piel');
-
-  // 3. Ropa por ranura; las mangas proyectan su propia sombra sobre el torso
-  const ordenadas = prendas.slice().sort((a, b) => (ORDEN_RANURAS[a.ranura] ?? 50) - (ORDEN_RANURAS[b.ranura] ?? 50));
-  for (const p of ordenadas) {
-    cuerpo += `<g data-prenda="${escapar(p.id)}">`;
-    let lote = [];
-    for (const pieza of p.r.partes) {
-      if (pieza.proyecta) { cuerpo += capa(lote); lote = []; cuerpo += capa([pieza]); } else lote.push(pieza);
-    }
-    cuerpo += capa(lote);
-    cuerpo += detalles(p.r.detalles);
-    cuerpo += '</g>';
-  }
-
-  // 3b. Mano en saludo: encima de la ropa para que ni mangas ni mantos la tapen.
-  for (const lado of M.saludoLados) {
-    const piezas = [];
-    if (prendas.some((p) => p.ranura === 'capa')) {
-      const finMax = Math.max(M.y.codo, ...prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga)));
-      if (finMax < M.y.muneca - 2) piezas.push({ d: trazoAntebrazo(M, lado, finMax), ...sp });
-    }
-    for (const d of trazoMano(M, lado)) piezas.push({ d, ...sp });
-    cuerpo += `<g data-saludo="${lado === -1 ? 'derecha' : 'izquierda'}">${capa(piezas, 'piel')}</g>`;
-  }
-
-  // 3c. Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía.
-  const alFrente = [1, -1].filter((s) => ['pecho', 'juntas', 'cruzado'].includes(M.brazos[s].tipo));
-  if (alFrente.length) {
-    const finMangas = prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga));
-    const piezas = [];
-    for (const s of alFrente) {
-      const desde = finMangas.length ? Math.max(M.y.codo, ...finMangas) : M.brazos[s].u[0];
-      if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
-      for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
-    }
-    cuerpo += `<g data-brazos-frente="true">${capa(piezas, 'piel')}</g>`;
-  }
-
-  // 4. Cabeza
-  const cabezaPieza = { d: trazoCabeza(G), ...sp };
-  const orejas = trazoOrejas(G).map((d) => ({ d, ...sp }));
-  cuerpo += capa(giraLista([...orejas, cabezaPieza]), 'piel');
-  if (espalda) {
-    // Por detrás no hay rostro ni barba: el pelo cubre toda la cabeza (la calva deja ver la piel) y el pelo largo cae sobre la ropa.
-    const calvo = persona.cabello?.estilo === 'calvo';
-    cuerpo += capa(giraLista([{ d: trazoCabeza(G), fill: calvo ? piel : colorPelo }]), calvo ? 'piel' : 'pelo');
-    cuerpo += figuras(peinado.atras, 'pelo', girar);
-  } else {
-    if (persona.rostro?.rasgos) cuerpo += detalles(giraLista(rasgosRostro(G, piel)));
-    cuerpo += figuras(barba, 'pelo', girar);
-  }
-  cuerpo += figuras(peinado.frente, 'pelo', girar);
-  cuerpo += figuras(toc.frente, 'tela', girar);
+  const E = { M, G, persona, piel, espalda, prendas, peinado, barba, toc, girar, giraLista, sp, capa, detalles, figuras, colorPelo };
+  const cuerpo = capasDetras(E) + capasPiel(E) + capasRopa(E) + capaSaludo(E) + capaBrazosAlFrente(E) + capasCabeza(E);
 
   // --- Sombra en el suelo ---
   const suelo = plano ? '' : `<ellipse cx="${cx}" cy="${LIENZO.suelo + 1}" rx="${num(M.H * 0.2)}" ry="${num(M.H * 0.017)}" fill="url(#${pref}-su)"/>`;
