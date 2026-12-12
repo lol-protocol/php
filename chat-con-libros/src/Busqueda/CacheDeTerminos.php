@@ -24,6 +24,8 @@ final class CacheDeTerminos
     /** Cuántas copias se guardan como máximo (se borran las más viejas). */
     public const MAX_COPIAS = 16;
 
+    private CarpetaDeCopias $copias;
+
     private const VERSION = 1;
 
     /** Lo que decide cómo se normaliza un texto: si cambia, la copia ya no vale. */
@@ -32,8 +34,9 @@ final class CacheDeTerminos
         'datos/estaticos/plegado.tsv', 'datos/estaticos/equivalencias.tsv',
     ];
 
-    public function __construct(private readonly string $carpeta)
+    public function __construct(string $carpeta)
     {
+        $this->copias = new CarpetaDeCopias($carpeta, self::MAX_COPIAS);
     }
 
     /** La carpeta de la caché de este proyecto: una por raíz, dentro de la temporal del sistema. */
@@ -65,12 +68,8 @@ final class CacheDeTerminos
      */
     public function leer(string $clave, int $unidades): ?array
     {
-        $ruta = $this->ruta($clave);
-        if (!$this->carpetaSegura() || !is_file($ruta)) {
-            return null;
-        }
-        $json = @file_get_contents($ruta);
-        $datos = $json === false ? null : json_decode($json, true);
+        $json = $this->copias->leer($clave);
+        $datos = $json === null ? null : json_decode($json, true);
         if (!is_array($datos) || !isset($datos['temas'], $datos['texto'], $datos['indice'])
             || !self::listaDeListas($datos['texto'], $unidades) || !self::listaDeListas($datos['indice'], $unidades)
             || !is_array($datos['temas']) || !array_is_list($datos['temas']) || array_filter($datos['temas'], 'is_string') !== $datos['temas']) {
@@ -82,53 +81,9 @@ final class CacheDeTerminos
     /** @param Preparado $preparado */
     public function guardar(string $clave, array $preparado): void
     {
-        if (!$this->carpetaSegura(true)) {
-            return;
-        }
         $json = json_encode($preparado, JSON_UNESCAPED_UNICODE);
-        $temporal = tempnam($this->carpeta, 'tmp');
-        if ($json === false || $temporal === false) {
-            return;
-        }
-        // Se escribe aparte y se renombra, para que otro pedido nunca lea un archivo a medias.
-        if (@file_put_contents($temporal, $json) === false || !@rename($temporal, $this->ruta($clave))) {
-            @unlink($temporal);
-            return;
-        }
-        $this->podar($this->ruta($clave));
-    }
-
-    private function ruta(string $clave): string
-    {
-        return $this->carpeta . '/' . $clave . '.json';
-    }
-
-    /** La carpeta es de esta persona, no es un enlace y no la puede escribir nadie más (otra cuenta podría dejar ahí una copia falsa). */
-    private function carpetaSegura(bool $crear = false): bool
-    {
-        if ($crear && !is_dir($this->carpeta)) {
-            @mkdir($this->carpeta, 0700, true);
-        }
-        if (!is_dir($this->carpeta) || is_link($this->carpeta)) {
-            return false;
-        }
-        if (function_exists('posix_geteuid') && fileowner($this->carpeta) !== posix_geteuid()) {
-            return false;
-        }
-        $permisos = fileperms($this->carpeta);
-        return $permisos !== false && ($permisos & 0022) === 0;
-    }
-
-    /** Borra las copias más viejas hasta dejar MAX_COPIAS; nunca la que se acaba de guardar. */
-    private function podar(string $conservar): void
-    {
-        $archivos = array_values(array_filter(glob($this->carpeta . '/*.json') ?: [], static fn (string $a): bool => $a !== $conservar));
-        if (count($archivos) < self::MAX_COPIAS) {
-            return;
-        }
-        usort($archivos, static fn (string $a, string $b): int => (int) filemtime($a) <=> (int) filemtime($b));
-        foreach (array_slice($archivos, 0, count($archivos) - self::MAX_COPIAS + 1) as $viejo) {
-            @unlink($viejo);
+        if ($json !== false) {
+            $this->copias->guardar($clave, $json);
         }
     }
 
