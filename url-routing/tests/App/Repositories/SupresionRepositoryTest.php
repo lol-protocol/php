@@ -6,7 +6,7 @@ namespace Tests\App\Repositories;
 
 use App\Repositories\Genealogy\EntregaRepository;
 use App\Repositories\Genealogy\SupresionRepository;
-use App\Support\Database;
+use App\Support\Datos\Database;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\TestDatabases;

@@ -54,11 +54,11 @@ final class Tipos
      */
     public static function digitoNoCoincide(array $config, string $id): bool
     {
-        if (!ctype_digit($id) || !\App\Support\DigitoVerificador::activo()) {
+        if (!ctype_digit($id) || !\App\Support\Dominio\DigitoVerificador::activo()) {
             return false;
         }
         $entrada = $config['by_length'][strlen($id)] ?? null;
 
-        return $entrada !== null && ($entrada['verificador'] ?? true) !== false && !\App\Support\DigitoVerificador::esValido($id);
+        return $entrada !== null && ($entrada['verificador'] ?? true) !== false && !\App\Support\Dominio\DigitoVerificador::esValido($id);
     }
 }

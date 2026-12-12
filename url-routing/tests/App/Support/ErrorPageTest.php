@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\AccessPolicy;
-use App\Support\ErrorPage;
+use App\Support\Seguridad\AccessPolicy;
+use App\Support\Web\ErrorPage;
 use PHPUnit\Framework\TestCase;
 
 /** The one place that writes the body of an error response, and the guard that keeps it the only one. */
@@ -38,7 +38,7 @@ class ErrorPageTest extends TestCase
         $archivos = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($raiz, \FilesystemIterator::SKIP_DOTS));
         foreach ($archivos as $archivo) {
             $ruta = substr($archivo->getPathname(), strlen($raiz) + 1);
-            if ($archivo->getExtension() !== 'php' || preg_match('#^(vendor|tests|views|var)/#', $ruta) || $ruta === 'Support/ErrorPage.php') {
+            if ($archivo->getExtension() !== 'php' || preg_match('#^(vendor|tests|views|var)/#', $ruta) || $ruta === 'Support/Web/ErrorPage.php') {
                 continue;
             }
             if (preg_match('#<h1>[1-5]\d\d\b#', (string)file_get_contents($archivo->getPathname()))) {
@@ -47,7 +47,7 @@ class ErrorPageTest extends TestCase
         }
 
         $this->assertSame(
-            ['Support/AccessPolicy.php'],
+            ['Support/Seguridad/AccessPolicy.php'],
             $a_mano,
             'build it with ErrorPage::page() (or body()): only the deprecated CUERPO_404 constant writes the tag'
         );

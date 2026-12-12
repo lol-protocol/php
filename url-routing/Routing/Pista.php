@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Routing;
 
-use App\Support\DigitoVerificador;
+use App\Support\Dominio\DigitoVerificador;
 
 /**
  * Why a path matches nothing, read from its shape and the route config alone (HTML, already escaped). It never looks at

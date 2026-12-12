@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
-use App\Support\Database;
+use App\Support\Datos\Database;
 use App\Support\Privacidad;
 
 abstract class Repository

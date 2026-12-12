@@ -435,8 +435,8 @@ no_contiene "ni lo que escribió" 'Calle Falsa' "$CRON_SALIDA"
 # Para no esperar 24 horas: el pedido llegó hace 30.
 (cd "$APP" && como_web php -r '
     require "vendor/autoload.php";
-    App\Support\Config::load();
-    App\Support\Database::forSite("genealogy")->execute("UPDATE pedidos_retiro SET creado_en = ?", [date("Y-m-d H:i:s", time() - 30 * 3600)]);
+    App\Support\Nucleo\Config::load();
+    App\Support\Datos\Database::forSite("genealogy")->execute("UPDATE pedidos_retiro SET creado_en = ?", [date("Y-m-d H:i:s", time() - 30 * 3600)]);
 ')
 cron_retiros
 ok "vencido: cron sale con 1" 1 "$CRON_CODIGO"

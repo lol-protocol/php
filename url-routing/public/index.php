@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-use App\Support\AccessPolicy;
-use App\Support\Config;
-use App\Support\Container;
-use App\Support\Database;
-use App\Support\ErrorPage;
-use App\Support\Format;
-use App\Support\HealthCheck;
-use App\Support\HostParser;
-use App\Support\Migrator;
-use App\Support\Router;
-use App\Support\UrlHelper;
-use App\Support\ServiceLocator;
-use App\Support\SessionManager;
-use App\Support\Textos;
-use App\Support\HttpSecurityHeaders;
-use App\Support\RateLimiter;
-use App\Support\RegistroDeUrls;
-use App\Support\ResumenDeError;
-use App\Support\Vista;
+use App\Support\Seguridad\AccessPolicy;
+use App\Support\Nucleo\Config;
+use App\Support\Nucleo\Container;
+use App\Support\Datos\Database;
+use App\Support\Web\ErrorPage;
+use App\Support\Dominio\Format;
+use App\Support\Operacion\HealthCheck;
+use App\Support\Web\HostParser;
+use App\Support\Datos\Migrator;
+use App\Support\Rutas\Router;
+use App\Support\Web\UrlHelper;
+use App\Support\Nucleo\ServiceLocator;
+use App\Support\Seguridad\SessionManager;
+use App\Support\Nucleo\Textos;
+use App\Support\Seguridad\HttpSecurityHeaders;
+use App\Support\Seguridad\RateLimiter;
+use App\Support\Rutas\RegistroDeUrls;
+use App\Support\Nucleo\ResumenDeError;
+use App\Support\Nucleo\Vista;
 
 /**
  * Main Application Entry Point

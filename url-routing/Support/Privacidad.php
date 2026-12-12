@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use App\Support\Seguridad\AccessPolicy;
+
 /**
  * What a request may see about people who may still be alive, or who belong
  * only to private collections.

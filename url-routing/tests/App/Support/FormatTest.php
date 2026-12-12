@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\Format;
+use App\Support\Dominio\Format;
 use PHPUnit\Framework\TestCase;
 
 class FormatTest extends TestCase

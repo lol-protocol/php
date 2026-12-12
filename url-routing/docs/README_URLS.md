@@ -8,7 +8,7 @@ URLs sin palabras de dominio, sin guiones ni guiones bajos. El tipo de recurso s
 |---|---|
 | `public/` | La única carpeta que expone el servidor web: `index.php` (detecta sitio e idioma) y `.htaccess` |
 | `config/routes/` | `genealogy.php` y `pos.php`: el registro de tipos por largo de dígitos y sus acciones |
-| `Support/Router.php`, `Routing/` | El despacho por forma del segmento y sus estrategias de coincidencia |
+| `Support/Rutas/Router.php`, `Routing/` | El despacho por forma del segmento y sus estrategias de coincidencia |
 | `Controllers/`, `Repositories/`, `views/` | Un controlador, un repositorio y vistas por tipo, separados por sitio (`Genealogy/`, `POS/`) |
 | `database/<sitio>/` | Migraciones SQL y datos de demostración de cada sitio |
 | `bin/` | Los scripts de línea de comandos (ver el [README](../README.md)) |

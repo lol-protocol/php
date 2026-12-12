@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\APM;
+use App\Support\Operacion\APM;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 

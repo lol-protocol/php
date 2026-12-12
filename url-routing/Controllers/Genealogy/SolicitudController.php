@@ -7,10 +7,10 @@ namespace App\Controllers\Genealogy;
 use App\Controllers\BaseController;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
-use App\Support\Config;
-use App\Support\ErrorPage;
-use App\Support\RateLimiter;
-use App\Support\ServiceLocator;
+use App\Support\Nucleo\Config;
+use App\Support\Web\ErrorPage;
+use App\Support\Seguridad\RateLimiter;
+use App\Support\Nucleo\ServiceLocator;
 
 /**
  * /s/{id}/ — anyone, with an account or without one, can ask what the site holds about a persona, to correct it or to

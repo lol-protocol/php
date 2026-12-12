@@ -165,8 +165,8 @@ class SolicitudRepositoryTest extends TestCase
                 copy($archivo, $dir . '/' . basename($archivo));
             }
         }
-        $db = new \App\Support\Database('sqlite::memory:');
-        $migrar = fn() => (new \App\Support\Migrator($db, $sitio, 'genealogy'))->migrate();
+        $db = new \App\Support\Datos\Database('sqlite::memory:');
+        $migrar = fn() => (new \App\Support\Datos\Migrator($db, $sitio, 'genealogy'))->migrate();
         try {
             $migrar();
             $db->execute("INSERT INTO solicitudes_persona (id, persona_id, derecho, detalle, contacto, creado_en) VALUES (1, 6128479601, 'acceso', 'x', 'a@example.com', '2026-01-02 03:04:05')");

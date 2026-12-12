@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\GedcomExporter;
+use App\Support\Dominio\GedcomExporter;
 use PHPUnit\Framework\TestCase;
 
 class GedcomExporterTest extends TestCase

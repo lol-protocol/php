@@ -1,4 +1,4 @@
-<?php use App\Support\Etiquetas; ob_start(); $activa = 2; include __DIR__ . '/_cabecera.php'; ?>
+<?php use App\Support\Dominio\Etiquetas; ob_start(); $activa = 2; include __DIR__ . '/_cabecera.php'; ?>
 <?php if ($sucesos === []): ?>
 <p class="vacio">No hay sucesos registrados en este lugar.</p>
 <?php else: ?>

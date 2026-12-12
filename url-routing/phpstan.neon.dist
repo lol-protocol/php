@@ -22,15 +22,15 @@ parameters:
         - Repositories
         - public
         - bin
-    # Support/FiltroPedidos.php carga defamatory-content-review en tiempo de ejecucion (la carpeta
+    # Support/Dominio/FiltroPedidos.php carga defamatory-content-review en tiempo de ejecucion (la carpeta
     # hermana, o FILTRO_DIFAMACION_DIR) y, si no esta, sigue sin ella: no es una dependencia de
     # composer, asi que PHPStan no la ve. Se la damos para que sus clases existan.
     scanDirectories:
         - ../defamatory-content-review/src
     ignoreErrors:
-        # Support/AssetOptimizer.php no lo usa nadie en el repositorio y su cache nunca se lee. Esta marcada
+        # Support/Operacion/AssetOptimizer.php no lo usa nadie en el repositorio y su cache nunca se lee. Esta marcada
         # @deprecated y se conserva a proposito (CLAUDE.md: el codigo sin uso no se borra), asi que su
         # aviso no es un error de quien lo llame.
         -
             identifier: property.onlyWritten
-            path: Support/AssetOptimizer.php
+            path: Support/Operacion/AssetOptimizer.php

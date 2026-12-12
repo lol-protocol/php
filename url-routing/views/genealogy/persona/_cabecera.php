@@ -13,7 +13,7 @@ if ($activa === 0 && !$persona['oculta']) {
     $estructurado = array_filter([
         '@type' => 'Person',
         'name' => $nombreCompleto,
-        'url' => \App\Support\HostParser::origen() . enlace('persona', $persona['id']),
+        'url' => \App\Support\Web\HostParser::origen() . enlace('persona', $persona['id']),
         'birthDate' => $fecha($persona['nacimiento']),
         'deathDate' => $fecha($persona['defuncion']),
     ], static fn($v): bool => $v !== null);

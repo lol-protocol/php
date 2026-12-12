@@ -7,7 +7,7 @@ namespace Tests\App\Repositories;
 use App\Repositories\Genealogy\FusionGrupoRepository;
 use App\Repositories\Genealogy\GrupoRepository;
 use App\Repositories\Genealogy\RetiroRepository;
-use App\Support\Database;
+use App\Support\Datos\Database;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

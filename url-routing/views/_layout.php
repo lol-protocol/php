@@ -1,8 +1,8 @@
 <?php
 
-use App\Support\Flash;
-use App\Support\HostParser;
-use App\Support\Textos;
+use App\Support\Web\Flash;
+use App\Support\Web\HostParser;
+use App\Support\Nucleo\Textos;
 
 /**
  * Page shell shared by both sites. Each view renders its body into $content

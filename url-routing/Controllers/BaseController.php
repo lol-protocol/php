@@ -9,8 +9,8 @@ use App\Controllers\Concerns\ConListado;
 use App\Controllers\Concerns\ConPeticion;
 use App\Controllers\Concerns\ConPropietario;
 use App\Controllers\Concerns\ConRespuestas;
-use App\Support\Database;
-use App\Support\ServiceLocator;
+use App\Support\Datos\Database;
+use App\Support\Nucleo\ServiceLocator;
 
 /**
  * What every controller shares. The behaviour is in the traits of Controllers/Concerns/, one per job: who is asking

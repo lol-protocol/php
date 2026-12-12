@@ -6,12 +6,12 @@ namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
 use App\Repositories\Genealogy\RetiroRepository;
-use App\Support\Config;
-use App\Support\ErrorPage;
-use App\Support\FiltroPedidos;
-use App\Support\RateLimiter;
-use App\Support\ServiceLocator;
-use App\Support\Textos;
+use App\Support\Nucleo\Config;
+use App\Support\Web\ErrorPage;
+use App\Support\Dominio\FiltroPedidos;
+use App\Support\Seguridad\RateLimiter;
+use App\Support\Nucleo\ServiceLocator;
+use App\Support\Nucleo\Textos;
 
 /**
  * /r/{id}/ — anyone, with an account or without one, can ask for a page to be withdrawn: the

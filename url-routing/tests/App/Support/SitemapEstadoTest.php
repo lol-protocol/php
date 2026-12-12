@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\SitemapEstado;
+use App\Support\Rutas\SitemapEstado;
 use PHPUnit\Framework\TestCase;
 
 class SitemapEstadoTest extends TestCase

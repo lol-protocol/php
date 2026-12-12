@@ -6,7 +6,7 @@ namespace App\Controllers\POS;
 
 use App\Controllers\BaseController;
 use App\Repositories\POS\ProductoRepository;
-use App\Support\Cart;
+use App\Support\Dominio\Cart;
 
 /** /c/ — the cart lives in the session: there are no user accounts, so it's tied to the browser, not an account. */
 class CartController extends BaseController
