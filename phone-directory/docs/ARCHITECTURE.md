@@ -444,7 +444,7 @@ CREATE INDEX idx_juridical_entities_street_folded ON juridical_entities(street_f
 ## Extensibilidad
 
 El diseño modular permite:
-- Agregar nuevos idiomas en `MultiLanguagePhoneDirectoryParser` (marcadores de calle, tipo de entidad y conteo de apellidos)
+- Agregar nuevos idiomas en `LanguageDetector` (marcadores del idioma), `BusinessTypeDetector` (tipo de entidad) y `StreetRules` (calles); los marcadores salen de `data/palabras.json` con `bin/generar-palabras.php`
 - Implementar nuevas bases de datos heredando de las interfaces, o agregando un nuevo motor a `SqlDialect`
 - Personalizar el parsing según formato específico
 - Agregar búsquedas avanzadas en el Manager
