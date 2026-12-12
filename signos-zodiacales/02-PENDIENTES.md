@@ -9,15 +9,13 @@ Lo que queda, de más a menos importante. Nada de esto rompe hoy: las pruebas y 
 
 ## 🟡 Prioridad baja
 4. 🗂️ **Columna `version` de `manifiesto.tsv` vacía:** el proyecto no declara versión de Python ni de PHP y el script común la lee de lo que declara el proyecto.
-5. 🔢 **Cifra del README «unas 3 700 entradas»** de los vectores: no pude reproducirla; `datos/vectores.json` tiene hoy más de 5 000 elementos entre listas y claves. Revisar cómo se cuenta y corregirla.
-6. 🧪 **Prueba del navegador (`pruebas_navegador.py`)**: solo la corre la CI; en el contenedor de trabajo no está instalado `playwright` para Python.
-7. 🐧 **Ubuntu 26.04 y versiones nuevas de Python o PHP:** sin verificar. Lo probado es Python 3.11, 3.12 y 3.13, y PHP 8.3 (más 8.1 y 8.4 en la CI).
-8. 🏷️ **Alias de nombres** de los ángeles y demonios: son los 28 y 12 que difieren en la tabla de Reuchlin de Wikipedia, no una lista completa de grafías.
-9. 📌 **Sugerencias sin hacer:** fijar versiones del workflow (la 6 de la lista) y publicar el paquete como librería (la 9).
+5. 🧪 **Prueba del navegador (`pruebas_navegador.py`)**: solo la corre la CI; en el contenedor de trabajo no está instalado `playwright` para Python.
+6. 🐧 **Ubuntu 26.04 y versiones nuevas de Python o PHP:** sin verificar. Lo probado es Python 3.11, 3.12 y 3.13, y PHP 8.3 (más 8.1 y 8.4 en la CI).
+7. 🏷️ **Alias de nombres** de los ángeles y demonios: son los 28 y 12 que difieren en la tabla de Reuchlin de Wikipedia, no una lista completa de grafías.
+8. 📌 **Sugerencias sin hacer:** fijar versiones del workflow (la 6 de la lista) y publicar el paquete como librería (la 9).
 
 ## ⚪ Faltante (no hay datos en la conversación)
-10. 🖥️ **Despliegue a un VPS desde Windows** (`despliegue/desplegar-vps.sh` y los pasos del LÉEME): faltan servidor, usuario, ruta y servidor web. Este proyecto no se sirve solo: es una biblioteca de datos con scripts.
+9. 🖥️ **Despliegue a un VPS desde Windows** (`despliegue/desplegar-vps.sh` y los pasos del LÉEME): faltan servidor, usuario, ruta y servidor web. Este proyecto no se sirve solo: es una biblioteca de datos con scripts.
 
 ## 🧹 Fuera de la carpeta
-11. 🌿 **Ramas sobrantes del remoto** `ccr-8804f7dd-pba2rj-readme-raiz` y, si sigue, `ccr-8804f7dd-pba2rj-revision`: el proxy no deja borrarlas desde la sesión; hay que quitarlas a mano en GitHub.
-12. 🧾 **`CLAUDE.md` y el `README.md` raíz** no mencionan los archivos `00-LEEME.md`, `00-CONTEXTO_IA.md`, `01-CAMBIOS.md` ni `02-PENDIENTES.md`. Son archivos compartidos: van en un PR aparte, si se quiere.
+10. 🌿 **Ramas sobrantes del remoto** `ccr-8804f7dd-pba2rj-readme-raiz` y, si sigue, `ccr-8804f7dd-pba2rj-revision`: el proxy no deja borrarlas desde la sesión; hay que quitarlas a mano en GitHub.
