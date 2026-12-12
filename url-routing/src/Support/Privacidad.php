@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use App\Support\Privacidad\Causas;
+use App\Support\Privacidad\Eventos;
+use App\Support\Privacidad\Vistas;
 use App\Support\Seguridad\AccessPolicy;
 
 /**
@@ -52,6 +55,10 @@ use App\Support\Seguridad\AccessPolicy;
  */
 final class Privacidad
 {
+    use Causas;
+    use Vistas;
+    use Eventos;
+
     /** A persona born less than this many years ago, with no death recorded, is presumed alive. */
     public const ANIOS_VIVA = 110;
 
@@ -113,257 +120,6 @@ final class Privacidad
     public function umbral(): string
     {
         return $this->umbral;
-    }
-
-    /**
-     * SQL boolean: the persona aliased $q is presumed alive. Every inner alias
-     * derives from $q, so it can sit anywhere in a query without clashing.
-     *
-     * Only her own death counts as one (she is its ROL_PRINCIPAL): a living
-     * declarant at someone else's death used to read as dead, and so as safe to
-     * show. Her birth is still the earliest of any birth she is in, her own or
-     * a child's, on purpose: a parent with no birth of her own recorded is taken
-     * to be no younger than her child, so she stays hidden while the child is.
-     */
-    public function sqlViva(string $q): string
-    {
-        self::alias($q);
-
-        return "COALESCE({$q}.viva, (("
-            . $this->existePersona($q, 'dp', 'suceso_participantes',
-                join: " JOIN sucesos {$q}_ds ON {$q}_ds.id = {$q}_dp.suceso_id",
-                extra: "{$q}_dp.rol = '" . self::ROL_PRINCIPAL . "' AND {$q}_ds.tipo = 'defuncion'",
-                negado: true,
-            )
-            . " AND (SELECT MIN({$q}_ns.fecha) FROM suceso_participantes {$q}_np JOIN sucesos {$q}_ns ON {$q}_ns.id = {$q}_np.suceso_id"
-            . " WHERE {$q}_np.persona_id = {$q}.id AND {$q}_ns.tipo = 'nacimiento') > '{$this->umbral}'"
-            . ') IS TRUE))';
-    }
-
-    /**
-     * SQL boolean: the persona aliased $q is in some colección and in none that
-     * is public. Same alias rule as sqlViva().
-     */
-    public function sqlPrivada(string $q): string
-    {
-        self::alias($q);
-
-        return '(' . $this->existePersona($q, 'mp', 'coleccion_personas')
-            . ' AND ' . $this->existePersona($q, 'pp', 'coleccion_personas',
-                join: " JOIN colecciones {$q}_pc ON {$q}_pc.id = {$q}_pp.coleccion_id",
-                extra: "{$q}_pc.publica",
-                negado: true,
-            ) . ')';
-    }
-
-    /**
-     * SQL boolean: the persona aliased $q is hidden from a visitor, whether she may be alive, is only
-     * private, was withdrawn after a pedido de retiro (see sqlRetirada()), or has an active exclusion (see sqlExcluida()).
-     */
-    public function sqlOculta(string $q): string
-    {
-        return '(' . $this->sqlViva($q) . ' OR ' . $this->sqlPrivada($q) . ' OR ' . self::sqlRetirada($q) . ' OR ' . self::sqlExcluida($q) . ')';
-    }
-
-    /**
-     * SQL boolean: the persona aliased $q has an active exclusion. Only 'activa' counts: the request is not
-     * decided while it is pendiente, and a rechazada or revocada one no longer applies. It reads no other
-     * column, so nothing about why she asked, or who did, can reach a query that uses it.
-     */
-    public static function sqlExcluida(string $q): string
-    {
-        self::alias($q);
-
-        return "EXISTS (SELECT 1 FROM exclusion {$q}_ex WHERE {$q}_ex.persona_id = {$q}.id AND {$q}_ex.estado = 'activa')";
-    }
-
-    /** SQL boolean: the persona aliased $q has a pedido de retiro that hides or withdraws her. */
-    public static function sqlRetirada(string $q): string
-    {
-        self::alias($q);
-
-        return \App\Repositories\Genealogy\RetiroRepository::sqlRetirado('persona', "{$q}.id");
-    }
-
-    /**
-     * SQL boolean: the persona aliased $q may be seen by this request, which is exactly `NOT oculta` of
-     * personas(). For the owner nobody is hidden and it is a plain TRUE. It is meant to be asked of the
-     * real table (personas q), to pick which rows a query returns before personas() masks them: a query
-     * that asks it of the real table and then reads personas() for those rows cannot show more than
-     * personas() allows, and it computes `oculta` for the rows it looks at instead of for the whole table.
-     */
-    public function sqlVisible(string $q): string
-    {
-        return $this->ocultaVivas ? 'NOT ' . $this->sqlOculta($q) : 'TRUE';
-    }
-
-    /**
-     * personas, as this request may see them: same columns plus `oculta`
-     * (true when the persona is hidden: she may be alive, or is only in private
-     * collections). Hidden rows keep id, padre_id and madre_id so trees keep
-     * their shape; their name, sex, surname group and contributor are replaced.
-     */
-    public function personas(): string
-    {
-        if (!$this->ocultaVivas) {
-            return '(SELECT q.*, FALSE AS oculta FROM personas q)';
-        }
-
-        $viva = $this->sqlViva('q');
-        $privada = $this->sqlPrivada('q');
-        $retirada = self::sqlRetirada('q');
-        $excluida = self::sqlExcluida('q');
-
-        return "(SELECT b.id,
-                CASE WHEN b.oculta THEN CASE WHEN b.viva_presunta THEN '" . self::NOMBRE_OCULTO . "' ELSE '" . self::NOMBRE_PRIVADO . "' END
-                     ELSE b.nombres END AS nombres,
-                CASE WHEN b.oculta THEN '' ELSE b.apellidos END AS apellidos,
-                CASE WHEN b.oculta THEN NULL ELSE b.sexo END AS sexo,
-                b.padre_id, b.madre_id,
-                CASE WHEN b.oculta THEN NULL ELSE b.grupo_id END AS grupo_id,
-                CASE WHEN b.oculta THEN NULL ELSE b.aportado_por END AS aportado_por,
-                CASE WHEN b.oculta THEN NULL ELSE b.creado_en END AS creado_en,
-                b.oculta
-           FROM (SELECT x.*, (x.viva_presunta OR x.privada OR x.retirada OR x.excluida) AS oculta
-                   FROM (SELECT q.*, {$viva} AS viva_presunta, {$privada} AS privada, {$retirada} AS retirada, {$excluida} AS excluida FROM personas q) x) b)";
-    }
-
-    /** sucesos, without any event that has a hidden participant. */
-    public function sucesos(): string
-    {
-        if (!$this->ocultaVivas) {
-            return 'sucesos';
-        }
-
-        return '(SELECT e.* FROM sucesos e WHERE ' . $this->sqlSucesoVisible('e') . ' AND NOT '
-            . \App\Repositories\Genealogy\RetiroRepository::sqlRetirado('suceso', 'e.id') . ')';
-    }
-
-    /**
-     * SQL boolean: the event aliased $q has no hidden participant, so all of it
-     * may be seen. sucesos() is exactly the events for which this holds.
-     */
-    public function sqlSucesoVisible(string $q): string
-    {
-        self::alias($q);
-
-        if (!$this->ocultaVivas) {
-            return 'TRUE';
-        }
-
-        return "NOT EXISTS (SELECT 1 FROM suceso_participantes {$q}_vp JOIN personas {$q}_vq ON {$q}_vq.id = {$q}_vp.persona_id"
-            . " WHERE {$q}_vp.suceso_id = {$q}.id AND " . $this->sqlOculta("{$q}_vq") . ')';
-    }
-
-    /** registros, without any record that documents an event with a hidden participant. */
-    public function registros(): string
-    {
-        if (!$this->ocultaVivas) {
-            return 'registros';
-        }
-
-        return '(SELECT g.* FROM registros g WHERE ' . $this->sqlRegistroVisible('g') . ' AND NOT '
-            . \App\Repositories\Genealogy\RetiroRepository::sqlRetirado('registro', 'g.id') . ')';
-    }
-
-    /**
-     * SQL boolean: the record aliased $q documents no event with a hidden participant (registros() is
-     * those that also have no pedido de retiro of their own).
-     */
-    public function sqlRegistroVisible(string $q): string
-    {
-        self::alias($q);
-
-        if (!$this->ocultaVivas) {
-            return 'TRUE';
-        }
-
-        return 'NOT EXISTS ('
-            . "SELECT 1 FROM registro_sucesos {$q}_rs JOIN suceso_participantes {$q}_rp ON {$q}_rp.suceso_id = {$q}_rs.suceso_id"
-            . " JOIN personas {$q}_rq ON {$q}_rq.id = {$q}_rp.persona_id"
-            . " WHERE {$q}_rs.registro_id = {$q}.id AND " . $this->sqlOculta("{$q}_rq") . ')';
-    }
-
-    /**
-     * $expresion (a scalar subquery about the persona aliased $alias, built on
-     * personas()) when it may be seen, NULL when the persona is hidden.
-     */
-    public function siVisible(string $expresion, string $alias = 'p'): string
-    {
-        self::alias($alias);
-
-        return $this->ocultaVivas
-            ? "CASE WHEN {$alias}.oculta THEN NULL ELSE ({$expresion}) END"
-            : "({$expresion})";
-    }
-
-    /**
-     * Scalar subquery: $campo of the earliest $tipo event ('nacimiento',
-     * 'defuncion') of the persona aliased $alias. $campo is 'fecha',
-     * 'lugar_ruta' or 'lugar_nombre' (the place's name).
-     *
-     * Only an event she is the ROL_PRINCIPAL of counts, so a persona's summary
-     * shows her own birth and death and never one she merely took part in. If
-     * the event has a hidden participant (see sucesos()) the date comes back as
-     * its year alone and the place as NULL. Wrap it in siVisible(): a persona
-     * who is herself hidden gets NULL.
-     */
-    public function sqlEventoDe(string $alias, string $tipo, string $campo): string
-    {
-        self::alias($alias);
-        self::palabra($tipo, 'tipo de suceso');
-        [$valor, $unir] = match ($campo) {
-            'fecha' => [$this->fechaVisible('s'), ''],
-            'lugar_ruta' => [$this->soloSiVisible('s', 's.lugar_ruta'), ''],
-            'lugar_nombre' => [$this->soloSiVisible('s', 'l.nombre'), ' LEFT JOIN lugares l ON l.ruta = s.lugar_ruta'],
-            default => throw new \InvalidArgumentException("Campo de suceso inválido: {$campo}"),
-        };
-
-        return "SELECT {$valor} FROM sucesos s JOIN suceso_participantes sp ON sp.suceso_id = s.id{$unir}"
-            . " WHERE sp.persona_id = {$alias}.id AND sp.rol = '" . self::ROL_PRINCIPAL . "' AND s.tipo = '{$tipo}'"
-            . ' ORDER BY s.fecha LIMIT 1';
-    }
-
-    /**
-     * The date of the event aliased $q: whole when the event may be seen, only
-     * its year (as text) when a hidden participant hides it. Cast to text on
-     * both sides so PostgreSQL, which will not mix a date and a text in one
-     * CASE, and SQLite agree.
-     */
-    private function fechaVisible(string $q): string
-    {
-        if (!$this->ocultaVivas) {
-            return "{$q}.fecha";
-        }
-
-        return 'CASE WHEN ' . $this->sqlSucesoVisible($q) . " THEN CAST({$q}.fecha AS TEXT)"
-            . " ELSE SUBSTR(CAST({$q}.fecha AS TEXT), 1, 4) END";
-    }
-
-    /** $expresion when the event aliased $q may be seen, NULL when a hidden participant hides it. */
-    private function soloSiVisible(string $q, string $expresion): string
-    {
-        return $this->ocultaVivas
-            ? 'CASE WHEN ' . $this->sqlSucesoVisible($q) . " THEN {$expresion} END"
-            : $expresion;
-    }
-
-    /**
-     * `[NOT ]EXISTS (SELECT 1 FROM $tabla {$q}_$sufijo[$join] WHERE {$q}_$sufijo.persona_id = {$q}.id[ AND $extra])`
-     * — the shape sqlViva()'s own-death check and both of sqlPrivada()'s checks repeat (or, in
-     * porFila() mode, the same test as a one-row lookup). $join and $extra are written as given,
-     * already built from constants here, never from a request.
-     */
-    private function existePersona(string $q, string $sufijo, string $tabla, string $join = '', string $extra = '', bool $negado = false): string
-    {
-        $alias = "{$q}_{$sufijo}";
-        $condicion = "{$alias}.persona_id = {$q}.id" . ($extra === '' ? '' : " AND {$extra}");
-
-        if ($this->porFila) {
-            return "((SELECT 1 FROM {$tabla} {$alias}{$join} WHERE {$condicion} LIMIT 1) IS " . ($negado ? '' : 'NOT ') . 'NULL)';
-        }
-
-        return ($negado ? 'NOT ' : '') . "EXISTS (SELECT 1 FROM {$tabla} {$alias}{$join} WHERE {$condicion})";
     }
 
     private static function alias(string $alias): void
