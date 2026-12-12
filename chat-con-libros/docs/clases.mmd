@@ -103,6 +103,43 @@ classDiagram
         +MAX_TURNO = 2000
         +validar(crudo) list~Turno~?
     }
+    class CarpetaDeLibros {
+        +EXTENSIONES
+        +librosDe(carpeta) list~string~
+        +junto(ruta, nombre) string
+    }
+    class ZipDeEpub {
+        +MAX_ENTRADA
+        +entrada(nombre) string?
+        +resolver(carpeta, href) string?
+    }
+    class TablaDeContenido {
+        +leer(zip, opf, manifiesto) array
+    }
+    class Raiz {
+        +desdePerfil(datos, minima, doble) Raiz
+        +de(palabra) string
+    }
+    class Intenciones {
+        +de(idioma, pregunta) string?
+        +tipo(idioma, pregunta) string
+    }
+    class BuscadorDePasajes {
+        +buscar(terminos, max) list~Cita~
+    }
+    class ElectorDeOracion {
+        +elegir(pasaje, terminos) string
+    }
+    class Enclitico {
+        +separar(palabra) string?
+    }
+    class RayasDeDialogo {
+        +aComillas(texto) string
+    }
+    class Instrucciones {
+        +paraLibro(titulo, autor) string
+        +mensajes(pregunta, pasajes, historial) list
+    }
     class Normalizador {
         +texto(s) string
         +terminos(s, idioma) list~string~
@@ -152,6 +189,16 @@ classDiagram
     Libro ..> Epub : si es .epub
     Libro ..> TextoPlano : si es texto
     Epub ..> XhtmlAPasajes : lee cada capítulo
+    Epub ..> ZipDeEpub : lee el zip con topes
+    Epub ..> TablaDeContenido : títulos de capítulo
+    Biblioteca ..> CarpetaDeLibros : qué libros hay
+    Idioma ..> Raiz : raíz de las palabras
+    Idioma ..> Intenciones : saludo, ayuda, autor…
+    Conversador --> BuscadorDePasajes : busca los pasajes
+    Parafraseador --> ElectorDeOracion : elige la oración
+    Modernizador ..> Enclitico : díjole → le dijo
+    Modernizador ..> RayasDeDialogo : rayas a comillas
+    GeneradorClaude ..> Instrucciones : lo que se le dice al modelo
     Conversador --> RespuestasDeReglas : saludo, autor, resumen
     Conversador ..> PreparadorDeTerminos : términos y temas
     PreparadorDeTerminos ..> CacheDeTerminos : opcional

@@ -466,7 +466,7 @@ Cada cosa está donde se espera, separada por lo que es:
 
 | Carpeta | Qué hay | Cambia con el uso |
 |---|---|---|
-| `src/` | El código PHP, un módulo por carpeta: `Texto/` (idiomas, plegado, sinónimos, equivalencias, chino y japonés), `Libros/` (libro, texto plano, EPUB, Gutenberg, biblioteca, ventanas), `Busqueda/` (índice, ajustes, términos y su caché), `Chat/` (conversador, diálogo, respuestas de reglas), `Estilo/` (paráfrasis y modernización), `Ia/` (el modo con IA), `Web/` (la API y sus defensas) y `Consola/`. `Rutas.php` dice dónde están los datos | no |
+| `src/` | El código PHP, un módulo por carpeta: `Texto/` (idiomas y su raíz, intenciones, plegado, sinónimos, equivalencias, chino y japonés), `Libros/` (libro, texto plano, EPUB y su zip, Gutenberg, biblioteca y su carpeta, ventanas), `Busqueda/` (índice, buscador, ajustes, términos y su caché), `Chat/` (conversador, diálogo, respuestas de reglas), `Estilo/` (paráfrasis, elección de la oración, modernización), `Ia/` (el modo con IA y sus instrucciones), `Web/` (la API y sus defensas), `Consola/` y `Manifiesto/` (lo que arma `manifiesto.tsv`). `Rutas.php` dice dónde están los datos | no |
 | `java/` | El port a Java de la búsqueda (un solo paquete, `chatlibros`) y sus pruebas | no |
 | `bin/` | Los programas de la línea de comandos | no |
 | `web/` | La página y su `api.php` | no |
