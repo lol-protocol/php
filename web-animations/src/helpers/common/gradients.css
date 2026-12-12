@@ -1,0 +1,12 @@
+/* Gradientes 3D Comunes */
+.radial-gradient-3d-warm {
+    background: radial-gradient(circle at 35% 35%, rgba(255, 200, 100, 0.8), rgba(255, 100, 100, 0.4) 40%, #ff4444 100%);
+}
+
+.radial-gradient-3d-cool {
+    background: radial-gradient(circle at 32% 32%, rgba(150, 255, 220, 0.9), rgba(100, 200, 200, 0.4) 45%, #00aa88 100%);
+}
+
+.radial-gradient-3d-red {
+    background: radial-gradient(circle at 35% 35%, #ff8e72, #ff4444);
+}
