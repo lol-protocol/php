@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace ChatLibros\Estilo;
 
-use ChatLibros\Libros\Ventanas;
 use ChatLibros\Texto\Idioma;
 
 /**
@@ -33,12 +32,10 @@ final class Parafraseador
         return in_array($estilo, [self::MODERNO, self::ORIGINAL], true);
     }
 
-    /** Largo (en caracteres) desde el que una oración se recorta a su cláusula principal, y debajo del cual no se entiende sola. */
-    private const ORACION_LARGA = 320;
-    private const ORACION_CORTA = 90;
-
     /** @var array<string,true> palabras de las frases de presentación, que pueden salir sin estar en el pasaje */
     private array $permitidas = [];
+
+    private ElectorDeOracion $elector;
 
     /**
      * @param Idioma $idioma el idioma del libro (sus comillas y su escritura)
@@ -47,10 +44,11 @@ final class Parafraseador
      */
     public function __construct(
         private readonly Idioma $idioma,
-        private readonly array $pesos = [],
+        array $pesos = [],
         private readonly ?Modernizador $modernizador = null,
-        private readonly float $castigoPregunta = 0.5,
+        float $castigoPregunta = 0.5,
     ) {
+        $this->elector = new ElectorDeOracion($idioma, $pesos, $castigoPregunta);
     }
 
     /** Si el libro tiene tabla de modernización, y por tanto dos estilos. */
@@ -67,7 +65,7 @@ final class Parafraseador
     public function responder(array $terminos, string $pregunta, string $capitulo, string $pasaje, string $estilo = self::MODERNO, ?Idioma $deLaPregunta = null): array
     {
         $i = $deLaPregunta ?? $this->idioma;
-        $elegido = $this->elegir($pasaje, $terminos);
+        $elegido = $this->elector->elegir($pasaje, $terminos);
         $intro = $this->presentacion($pregunta, $capitulo, $i);
         $tal = "$intro " . $this->idioma->citar($elegido);
 
@@ -84,83 +82,14 @@ final class Parafraseador
         ];
     }
 
-    /** En chino y japonés una oración es mucho más corta en caracteres que en una lengua con espacios. */
-    private function escala(): int
-    {
-        return $this->idioma->escritura === 'cjk' ? 3 : 1;
-    }
-
-    // ---- (1) elegir -----------------------------------------------------------------------
-
     /**
-     * La oración del pasaje con más palabras de la pregunta (las raras pesan más; una oración que
-     * es una pregunta, la mitad). Si es corta, o es una pregunta, se le suma la siguiente: sola no
-     * se entiende, o no trae la respuesta.
+     * La oración del pasaje que responde a la pregunta (ver ElectorDeOracion).
      *
      * @param list<string> $terminos
      */
     public function elegir(string $pasaje, array $terminos): string
     {
-        $oraciones = Ventanas::oraciones($pasaje);
-        if ($oraciones === []) {
-            return trim($pasaje);
-        }
-        $mejor = 0;
-        $mejorPuntaje = -1.0;
-        foreach ($oraciones as $i => $o) {
-            $p = $this->coincidencias($o, $terminos) * (self::esPregunta($o) ? $this->castigoPregunta : 1.0);
-            if ($p > $mejorPuntaje) {
-                [$mejor, $mejorPuntaje] = [$i, $p];
-            }
-        }
-        $texto = $this->recortar($oraciones[$mejor], $terminos);
-        if ((mb_strlen($texto) < intdiv(self::ORACION_CORTA, $this->escala()) || self::esPregunta($oraciones[$mejor])) && isset($oraciones[$mejor + 1])) {
-            $texto .= ($this->idioma->escritura === 'cjk' ? '' : ' ') . $this->recortar($oraciones[$mejor + 1], $terminos);
-        }
-        return $texto;
-    }
-
-    private static function esPregunta(string $oracion): bool
-    {
-        return str_contains($oracion, '?') || str_contains($oracion, '？');
-    }
-
-    /** @param list<string> $terminos */
-    private function coincidencias(string $texto, array $terminos): float
-    {
-        $p = 0.0;
-        foreach (array_intersect(array_unique($this->idioma->terminos($texto)), $terminos) as $t) {
-            $p += $this->pesos[$t] ?? 1.0;
-        }
-        return $p;
-    }
-
-    /**
-     * Una oración larga se queda con su primera cláusula (separada por «;» o «:») y con la que más
-     * coincide con la pregunta, marcando los cortes con «(…)».
-     *
-     * @param list<string> $terminos
-     */
-    private function recortar(string $oracion, array $terminos): string
-    {
-        if (mb_strlen($oracion) <= intdiv(self::ORACION_LARGA, $this->escala())) {
-            return $oracion;
-        }
-        $clausulas = preg_split('/(?<=[;:；：])\s*/u', $oracion, -1, PREG_SPLIT_NO_EMPTY) ?: [$oracion];
-        if (count($clausulas) < 2) {
-            return $oracion;
-        }
-        $mejor = 0;
-        $mejorPuntaje = -1.0;
-        foreach ($clausulas as $i => $c) {
-            $p = $this->coincidencias($c, $terminos);
-            if ($p > $mejorPuntaje) {
-                [$mejor, $mejorPuntaje] = [$i, $p];
-            }
-        }
-        $partes = $mejor === 0 ? [$clausulas[0]] : [$clausulas[0], '(…)', $clausulas[$mejor]];
-        $texto = rtrim(implode(' ', $partes), ';:,；：， ');
-        return $mejor < count($clausulas) - 1 ? "$texto (…)" : $texto;
+        return $this->elector->elegir($pasaje, $terminos);
     }
 
     // ---- (2) presentar --------------------------------------------------------------------
