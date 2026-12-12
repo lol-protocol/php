@@ -23,7 +23,10 @@ class PrivacidadSinAtajosTest extends TestCase
         'Repositories/Genealogy/EntregaRepository.php' => [1, 'asks whether the persona exists before making her a delivery (bin/persona.php entrega, the owner\'s tool); what the page shows comes through SupresionRepository::acceso(), already listed'],
         'Repositories/Genealogy/GrupoRepository.php' => [1, 'delGrupo() only picks which ids to look at; every row the queries return is read from personas() (masked), and each keeps asking the masked grupo_id too, which leaves the hidden ones out'],
         'Repositories/Genealogy/SitemapRepository.php' => [1, 'asks NOT sqlOculta() of the real table'],
-        'Repositories/Genealogy/SupresionRepository.php' => [11, 'the owner\'s tool to answer and erase one persona by id (bin/persona.php): it needs the real rows, and it never serves a page'],
+        'Repositories/Genealogy/Supresion/AccesoPersona.php' => [5, 'the owner\'s tool to answer one persona by id (bin/persona.php acceso): it needs her real rows, and it never serves a page'],
+        'Repositories/Genealogy/Supresion/Borrado.php' => [3, 'the owner\'s tool to erase one persona by id (bin/persona.php suprimir): it counts and deletes the real rows, and it never serves a page'],
+        'Repositories/Genealogy/Supresion/Reaplicacion.php' => [1, 'the owner\'s tool to find the personas a restored backup brought back (bin/persona.php reaplicar): it never serves a page'],
+        'Repositories/Genealogy/Supresion/Requisitos.php' => [1, 'asks whether the persona exists before the owner\'s tool erases or corrects her (bin/persona.php): it only answers yes or no and never serves a page'],
         'Repositories/Genealogy/FusionGrupoRepository.php' => [1, 'the owner\'s grupo merge tool (bin/fusionar.php grupo): it counts personas to say what would move and never serves a page'],
         'Repositories/Genealogy/FusionRepository.php' => [7, 'the owner\'s merge tool (bin/fusionar.php): it never serves a page'],
     ];
