@@ -116,6 +116,12 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/analisis.js` | Melodía, frases y acordes de una canción. |
 | `js/ejemplos.js` | Las siete melodías de dominio público y su conversión a MIDI. |
 | `js/generador.js` | El compositor infinito: modelos, secciones, modos, cadencias, contramelodía, citas, variaciones y arreglo. |
+| `js/azar.js` | Azar con semilla: la misma semilla da siempre la misma secuencia. Lo usa `generador.js`. |
+| `js/estilos.js` | Los estilos musicales (instrumentos, patrones, tempo y color). Solo datos. |
+| `js/baterias.js` | Patrones de batería y su volumen por juego. Solo datos. |
+| `js/progresiones.js` | Progresiones, cadencias, modos de color y rango de la melodía. Solo datos. |
+| `js/patrones.js` | Cómo se tocan los acordes, el bajo y el arpegio de cada bloque. |
+| `js/voces.js` | Conducción de voces y eventos de un MIDI «tal cual». |
 | `js/sf2.js` | Lector de SoundFont 2 y 3: zonas, moduladores, LFO, envolventes y muestras Ogg. |
 | `js/flac.js` | Codificador FLAC, MD5 y WAV. |
 | `js/dsp.js` | Los instrumentos propios: filtros, síntesis aditiva, Karplus-Strong, recetas de cada instrumento y de la batería, y la respuesta al impulso de la reverberación. |
