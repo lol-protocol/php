@@ -75,7 +75,7 @@ otro. Cuatro proyectos usan `defamatory-content-review/` y necesitan esa carpeta
   `../defamatory-content-review` o en la carpeta de `FILTRO_DIFAMACION_DIR`.
 - **`marcalibros-plataforma-pos-brand-identity/`** revisa con su filtro el texto que cada persona
   escribe en su marcalibro; su aplicación carga las clases desde `../defamatory-content-review/src/`.
-- **`url-routing/`** pasa por su filtro los pedidos de retiro (`url-routing/Support/FiltroPedidos.php`).
+- **`url-routing/`** pasa por su filtro los pedidos de retiro (`url-routing/src/Support/Dominio/FiltroPedidos.php`).
 
 Por eso los workflows de esos cuatro corren también cuando cambia `defamatory-content-review/`
 (`pruebas-url-routing.yml` solo mira su `src/` y su `config/`). El

@@ -69,7 +69,7 @@ este módulo (PHP, persona por persona) no encaja tal cual: la integración es u
    es directa y con índice, sin un `CAST` en cada consulta. Costo aceptado: el módulo queda atado a ids numéricos.
    En el sitio, la columna **no** lleva `REFERENCES personas (id)`, como `pedidos_retiro`: así borrar o fusionar
    una persona no falla por una exclusión (la fusión se encarga de ellas, ver arriba).
-3. **Dos migradores y dos esquemas.** `url-routing/Support/Migrator.php` anota en `schema_migrations`
+3. **Dos migradores y dos esquemas.** `url-routing/src/Support/Datos/Migrator.php` anota en `schema_migrations`
    (`<sitio>/NNN_nombre`); este módulo, en `schema_migraciones`. **Decidido:** manda la migración del sitio
    (016). El esquema queda definido en dos lugares y **ninguna prueba los compara** (cada proyecto tiene su CI
    y su filtro de rutas): quien cambie una columna o un valor permitido en uno debe cambiarlo en el otro, y el
