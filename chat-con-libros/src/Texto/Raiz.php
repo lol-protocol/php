@@ -32,7 +32,8 @@ final class Raiz
         }
         $sufijos = [];
         foreach (self::lista($datos['sufijos'] ?? '') as $s) {
-            $sufijos[] = str_contains($s, '>') ? explode('>', $s, 2) : [$s, ''];
+            $corte = strpos($s, '>');
+            $sufijos[] = $corte === false ? [$s, ''] : [substr($s, 0, $corte), substr($s, $corte + 1)];
         }
         // De la terminación más larga a la más corta (estable: a igual largo, el orden del archivo).
         usort($sufijos, static fn (array $a, array $b): int => mb_strlen($b[0]) <=> mb_strlen($a[0]));
