@@ -1175,7 +1175,7 @@ quedó desactualizado) y conserva las descripciones, que son de una persona. A g
 | `docs/` | Por qué existe la librería (`ORIGEN.md`) y qué protege, qué no y qué tiene que hacer la plataforma (`RIESGOS.md`) |
 | `_Garbage/` | Obsoleto, conservado sin borrar (ver su README) |
 
-Ningún archivo de `src/`, `tests/`, `examples/` o `bin/` supera 100 líneas de código
+Ningún archivo de `src/`, `tests/`, `examples/`, `bin/`, `public/` o `js/` (PHP o JS) supera 100 líneas de código
 —sin contar las vacías ni las de comentario— (lo verifica `FileSizeLimitTest`) — cuando una clase
 crece más allá de eso, se descompone en colaboradores internos (mismo
 patrón en todo el proyecto: `ScoringPolicy`/`WordList`/`ValidationResult`/
