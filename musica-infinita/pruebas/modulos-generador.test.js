@@ -14,6 +14,12 @@ const Baterias = require('../js/baterias.js');
 const Progresiones = require('../js/progresiones.js');
 const Patrones = require('../js/patrones.js');
 const Voces = require('../js/voces.js');
+const Modelo = require('../js/modelo.js');
+const Secciones = require('../js/secciones.js');
+const Frases = require('../js/frases.js');
+const Melodia = require('../js/melodia.js');
+const Variacion = require('../js/variacion.js');
+const Arreglo = require('../js/arreglo.js');
 
 test('cada módulo exporta lo que dice su cabecera', () => {
   assert.deepEqual(Object.keys(Azar).sort(), ['crearAzar', 'semillaDeTexto']);
@@ -54,4 +60,19 @@ test('el azar con semilla es determinista y no se repite con otra semilla', () =
   assert.notDeepEqual(sa, [c.num(), c.num(), c.num()]);
   assert.equal(Azar.semillaDeTexto('mismo'), Azar.semillaDeTexto('mismo'));
   assert.notEqual(Azar.semillaDeTexto('uno'), Azar.semillaDeTexto('otro'));
+});
+
+test('los métodos de Generador salen de cinco módulos y no falta ninguno', () => {
+  const esperados = {
+    secciones: [Secciones, ['elegirCancion', 'generarBloque', 'nuevaSeccion']],
+    frases: [Frases, ['cerrar', 'cita', 'fraseLibre', 'progresion']],
+    melodia: [Melodia, ['contramelodia', 'melodiaMarkov']],
+    variacion: [Variacion, ['variar']],
+    arreglo: [Arreglo, ['realizar']],
+  };
+  for (const [nombre, [modulo, metodos]] of Object.entries(esperados)) {
+    assert.deepEqual(Object.keys(modulo.metodos).sort(), metodos, nombre);
+    for (const m of metodos) assert.equal(G.Generador.prototype[m], modulo.metodos[m], m);
+  }
+  assert.deepEqual(Object.keys(Modelo).sort(), ['claveToken', 'entrenar', 'leerToken', 'simplificarTipo']);
 });

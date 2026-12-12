@@ -115,7 +115,13 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/teoria.js` | Escalas, grados, tonalidad, acordes y cifrado romano. |
 | `js/analisis.js` | Melodía, frases y acordes de una canción. |
 | `js/ejemplos.js` | Las siete melodías de dominio público y su conversión a MIDI. |
-| `js/generador.js` | El compositor infinito: modelos, secciones, modos, cadencias, contramelodía, citas, variaciones y arreglo. |
+| `js/generador.js` | El compositor infinito: la clase `Generador` (estado, configuración y avance en el tiempo) y la API pública; enchufa los métodos de los módulos siguientes. |
+| `js/modelo.js` | Modelos aprendidos: las cadenas de Markov de la melodía y de los acordes. |
+| `js/secciones.js` | Métodos de `Generador`: secciones (tonalidad, modos, tempo, estilo, compás) y bloques. |
+| `js/frases.js` | Métodos de `Generador`: citas, frases libres, progresiones y cadencias. |
+| `js/melodia.js` | Métodos de `Generador`: melodía de Markov y contramelodía. |
+| `js/variacion.js` | Método de `Generador`: variaciones de un material. |
+| `js/arreglo.js` | Método de `Generador`: arreglo a las cinco voces y la batería. |
 | `js/azar.js` | Azar con semilla: la misma semilla da siempre la misma secuencia. Lo usa `generador.js`. |
 | `js/estilos.js` | Los estilos musicales (instrumentos, patrones, tempo y color). Solo datos. |
 | `js/baterias.js` | Patrones de batería y su volumen por juego. Solo datos. |
