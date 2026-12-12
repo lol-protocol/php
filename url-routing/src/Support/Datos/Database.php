@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Datos;
 
+use App\Support\Nucleo\Carpetas;
 use App\Support\Datos\Database\Conexion;
 use App\Support\Datos\Database\FuncionesSqlite;
 use App\Support\Datos\Database\Reintento;
@@ -46,7 +47,7 @@ final class Database
         $suffix = strtoupper($site);
         $env = static fn(string $name): string => (string)(getenv("{$name}_{$suffix}") ?: '');
 
-        $dsn = $env('DB_DSN') ?: 'sqlite:' . dirname(__DIR__, 2) . "/var/{$site}.sqlite";
+        $dsn = $env('DB_DSN') ?: 'sqlite:' . Carpetas::datos() . "/{$site}.sqlite";
 
         return new self($dsn, $env('DB_USER'), $env('DB_PASSWORD'));
     }

@@ -38,7 +38,7 @@ class ErrorPageTest extends TestCase
         $archivos = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($raiz, \FilesystemIterator::SKIP_DOTS));
         foreach ($archivos as $archivo) {
             $ruta = substr($archivo->getPathname(), strlen($raiz) + 1);
-            if ($archivo->getExtension() !== 'php' || preg_match('#^(vendor|tests|views|var)/#', $ruta) || $ruta === 'Support/Web/ErrorPage.php') {
+            if ($archivo->getExtension() !== 'php' || preg_match('#^(vendor|tests|resources|var)/#', $ruta) || $ruta === 'src/Support/Web/ErrorPage.php') {
                 continue;
             }
             if (preg_match('#<h1>[1-5]\d\d\b#', (string)file_get_contents($archivo->getPathname()))) {
@@ -47,7 +47,7 @@ class ErrorPageTest extends TestCase
         }
 
         $this->assertSame(
-            ['Support/Seguridad/AccessPolicy.php'],
+            ['src/Support/Seguridad/AccessPolicy.php'],
             $a_mano,
             'build it with ErrorPage::page() (or body()): only the deprecated CUERPO_404 constant writes the tag'
         );

@@ -137,7 +137,7 @@ function view(string $name, array $data = []): string
 {
     // Prevent path traversal attacks
     $safeName = preg_replace('/\.\./', '', $name);
-    $file = APP_ROOT . '/views/' . $safeName . '.php';
+    $file = \App\Support\Nucleo\Carpetas::vistas() . '/' . $safeName . '.php';
 
     // A page that cannot be drawn is a 500, not a 200 with a line of text: a crawler would index it and the
     // monitoring would see nothing wrong.

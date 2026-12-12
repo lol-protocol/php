@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Web;
 
+use App\Support\Nucleo\Carpetas;
 use App\Support\Nucleo\Logger;
 use App\Support\Nucleo\ResumenDeError;
 use App\Support\Nucleo\Vista;
@@ -34,7 +35,7 @@ final class ErrorPage
         try {
             $sitio = HostParser::sitio($_SERVER['HTTP_HOST'] ?? 'localhost');
 
-            return Vista::dibujar(dirname(__DIR__, 2) . "/views/{$sitio}/error.php", ['estado' => $status, 'titulo' => $title, 'detalleHtml' => $detailHtml]);
+            return Vista::dibujar(Carpetas::vistas() . "/{$sitio}/error.php", ['estado' => $status, 'titulo' => $title, 'detalleHtml' => $detailHtml]);
         } catch (\Throwable $e) {
             Logger::getInstance()->warning('Página de error sin diseño', ['estado' => $status, 'error' => ResumenDeError::de($e)]);
 

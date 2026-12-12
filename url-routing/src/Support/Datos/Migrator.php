@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Datos;
 
+use App\Support\Nucleo\Carpetas;
 /**
  * Applies database/<site>/migrations/NNN_*.sql in order, once each, tracking
  * them in schema_migrations as "<site>/NNN_name". Each file runs inside a
@@ -25,7 +26,7 @@ final class Migrator
 
     public static function forSite(Database $db, string $site): self
     {
-        return new self($db, dirname(__DIR__, 2) . "/database/{$site}", $site);
+        return new self($db, Carpetas::migraciones($site), $site);
     }
 
     /** @return list<string> versions applied by this call */

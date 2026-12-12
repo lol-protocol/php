@@ -65,7 +65,7 @@ final class Textos
     {
         if (!isset(self::$tablas[$idioma])) {
             // $idioma comes from a list of known codes, but a path is built from it: only three letters get through.
-            $archivo = dirname(__DIR__, 2) . '/lang/' . $idioma . '.php';
+            $archivo = Carpetas::idiomas() . '/' . $idioma . '.php';
             self::$tablas[$idioma] = preg_match('/^[a-z]{3}$/', $idioma) === 1 && is_file($archivo) ? (array)require $archivo : [];
         }
 
