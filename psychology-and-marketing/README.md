@@ -1,6 +1,6 @@
 # Psicología Humana & Neuromarketing Ético para Plataformas
 
-**Última actualización:** 2026-09-24
+**Última actualización:** 2026-12-12
 
 Una guía completa sobre cómo entender y diseñar productos que respeten la privacidad del usuario mientras logran objetivos de negocio legítimos.
 
