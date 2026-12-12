@@ -17,6 +17,7 @@ Visor WebGL de 52 astros: 12 planetas (8 planetas y 4 planetas enanos: Plutón, 
 | `datos/estatico/astros.json` | La fuente de verdad: nombre, tipo, radio, masa, rotación, órbita, temperatura, atmósfera, anillos y la textura de cada astro. |
 | `datos/generado/` | Lo que sale del JSON, **generado**, no se edita a mano: `astros.js` (el catálogo con los valores derivados, para el visor) y `caracteristicas.md` (la tabla de características, por categoría). |
 | `herramientas/generar.js` | Lee `datos/estatico/astros.json` y genera `datos/generado/`. Solo usa Node. Sus piezas están en `herramientas/generar/`: `derivados.js`, `formato.js`, `filas-de-tabla.js`, `markdown.js` y `modulo-js.js`. |
+| `pruebas/navegador/` | `visor.js` abre `index.html` en Chromium (Playwright y axe-core, con WebGL por software) y corre los escenarios de `escenarios/`: carga y recorrido de los 52 astros, gestos y teclado, pérdida del contexto WebGL y accesibilidad (claro y oscuro, a 1200 y 320 px). No compara píxeles exactos: mide que el lienzo tenga un astro y que cada acción cambie la imagen. `ayudas.js` abre la página y mide la imagen. |
 | `pruebas/js/` | `datos-estructura`, `datos-fisica` y `datos-texturas-y-estrellas` (coherencia del catálogo, incluida la tercera ley de Kepler para cada planeta y cada luna, y la luminosidad de cada estrella con su masa), `texturas-*` (colores, generación, capas, normales, cráteres y volcanes), `visor-geometria` y `visor-ficha` (lo puro de `js/visor/`), `ajustes`, `camara`, `cache`, `orientacion` y `sombras` (los de `js/nucleo/`), `contraste` (contraste WCAG de los colores de `css/visor.css`, en los dos temas) y `generar` (valores derivados, que lo generado esté al día y la línea de comandos). Las ayudas compartidas son `ayudas-datos.js` y `ayudas-texturas.js`. |
 
 ## Uso
@@ -46,7 +47,14 @@ node herramientas/generar.js --comprobar
 
 La CI corre las dos. `--comprobar` falla si `datos/generado/astros.js` o `datos/generado/caracteristicas.md` no coinciden con el JSON. Cualquier otro argumento (por ejemplo, un `--comprobr` mal escrito) falla con código 2 en vez de escribir los archivos sin avisar.
 
-La revisión en navegador (que el visor compile y pinte, los gestos, la memoria de la GPU, la pérdida de contexto y la accesibilidad) se hizo a mano con Chromium headless y WebGL por software, con ESLint y con el auditor axe-core: **no está en la CI** y esas herramientas no están en el repo. Si cambias un shader, una textura o los gestos, abre `index.html` y recorre los 52 astros, también con un tema oscuro y con el teclado.
+La prueba del navegador (que el visor compile y pinte los 52 astros, los gestos, la pérdida de contexto y la accesibilidad) necesita Playwright y axe-core, que no son dependencias del proyecto:
+
+```
+npm install --no-save --no-package-lock playwright axe-core   # y Chromium: npx playwright install chromium
+node pruebas/navegador/visor.js
+```
+
+La CI la corre en su propio job (`navegador`). En las sesiones en la nube: `NODE_PATH=$(npm root -g) node pruebas/navegador/visor.js`. Si cambias un shader, una textura o los gestos, además abre `index.html` y míralo con tus ojos, también con un tema oscuro y con el teclado: la prueba comprueba que se dibuje un astro, no que se vea bien.
 
 ## Decisiones
 
