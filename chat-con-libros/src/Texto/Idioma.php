@@ -33,34 +33,25 @@ final class Idioma
     /** @var array<string,true> */
     private array $vacias = [];
 
-    /** @var list<array{string,int}> terminación del plural y desde cuántas letras se quita */
-    private array $plural = [];
-
-    /** @var list<array{string,string}> terminación y por qué se cambia */
-    private array $sufijos = [];
+    /** Cómo se saca la raíz de una palabra (no se usa en chino ni japonés). */
+    private Raiz $raiz;
 
     /** @param array<string,string> $datos clave → valor del .tsv */
     private function __construct(
         public readonly string $codigo,
         public readonly string $nombre,
         public readonly string $escritura,
-        private readonly int $raizMinima,
         private readonly bool $cortarHiragana,
-        private readonly bool $dobleConsonante,
         private readonly array $datos,
     ) {
         foreach (self::lista($datos['vacias'] ?? '') as $v) {
             $this->vacias[$v] = true;
         }
-        foreach (self::lista($datos['plural'] ?? '') as $par) {
-            [$sufijo, $desde] = explode(':', $par, 2);
-            $this->plural[] = [$sufijo, (int) $desde];
-        }
-        foreach (self::lista($datos['sufijos'] ?? '') as $s) {
-            $this->sufijos[] = str_contains($s, '>') ? explode('>', $s, 2) : [$s, ''];
-        }
-        // De la terminación más larga a la más corta (estable: a igual largo, el orden del archivo).
-        usort($this->sufijos, static fn (array $a, array $b): int => mb_strlen($b[0]) <=> mb_strlen($a[0]));
+        $this->raiz = Raiz::desdePerfil(
+            $datos,
+            (int) ($datos['raiz-minima'] ?? 3),
+            ($datos['doble-consonante'] ?? '') === 'si',
+        );
     }
 
     /** El perfil de un código («es», «zh»…); null si no hay uno. */
@@ -84,9 +75,7 @@ final class Idioma
             $datos['codigo'] ?? $codigo,
             $datos['nombre'] ?? $codigo,
             $datos['escritura'] ?? 'latina',
-            (int) ($datos['raiz-minima'] ?? 3),
             ($datos['cortar-hiragana'] ?? '') === 'si',
-            ($datos['doble-consonante'] ?? '') === 'si',
             $datos,
         );
     }
@@ -186,86 +175,31 @@ final class Idioma
      */
     public function raiz(string $palabra): string
     {
-        if ($this->escritura === 'cjk') {
-            return $palabra;
-        }
-        $p = $palabra;
-        foreach ($this->plural as [$sufijo, $desde]) {
-            if (mb_strlen($p) > $desde && str_ends_with($p, $sufijo)) {
-                $p = substr($p, 0, -strlen($sufijo));
-                break;
-            }
-        }
-        foreach ($this->sufijos as [$sufijo, $por]) {
-            if (str_ends_with($p, $sufijo) && mb_strlen($p) - mb_strlen($sufijo) >= $this->raizMinima) {
-                $raiz = substr($p, 0, -strlen($sufijo)) . $por;
-                return $this->dobleConsonante ? self::sinConsonanteDoble($raiz) : $raiz;
-            }
-        }
-        return $p;
-    }
-
-    /** «stopp» → «stop», pero «ball» y «pass» se quedan como están (ll, ss y zz son normales). */
-    private static function sinConsonanteDoble(string $raiz): string
-    {
-        $n = strlen($raiz);
-        if ($n >= 2 && $raiz[$n - 1] === $raiz[$n - 2] && preg_match('/^[b-df-hj-km-np-tv-z]$/', $raiz[$n - 1]) === 1
-            && !in_array($raiz[$n - 1], ['l', 's', 'z'], true)) {
-            return substr($raiz, 0, -1);
-        }
-        return $raiz;
+        return $this->escritura === 'cjk' ? $palabra : $this->raiz->de($palabra);
     }
 
     // ---- preguntas y respuestas ---------------------------------------------------------------
 
-    /**
-     * Qué se está preguntando, si es de las preguntas que se contestan con reglas: «saludo»,
-     * «ayuda», «autor», «titulo» o «resumen»; null si hay que buscar en el libro.
-     */
+    /** Qué se está preguntando si se contesta con reglas («saludo», «ayuda»…), o null (ver Intenciones). */
     public function intencion(string $pregunta): ?string
     {
-        $q = trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', ' ', $this->normalizar($pregunta)));
-        if ($q === '') {
-            return null;
-        }
-        $cjk = $this->escritura === 'cjk';
-        $texto = $cjk ? str_replace(' ', '', $q) : " $q ";
-        $coincide = function (string $clave, bool $alInicio) use ($texto, $cjk): bool {
-            foreach (self::lista($this->datos[$clave] ?? '') as $frase) {
-                $f = $cjk ? str_replace(' ', '', $frase) : " $frase ";
-                if ($alInicio ? str_starts_with($texto, $f) : str_contains($texto, $f)) {
-                    return true;
-                }
-            }
-            return false;
-        };
-        return match (true) {
-            $coincide('intencion.saludo.inicio', true) => 'saludo',
-            $coincide('intencion.ayuda.contiene', false) => 'ayuda',
-            $coincide('intencion.autor.contiene', false) => 'autor',
-            $coincide('intencion.titulo.contiene', false) => 'titulo',
-            $coincide('intencion.resumen.inicio', true), $coincide('intencion.resumen.contiene', false) => 'resumen',
-            default => null,
-        };
+        return Intenciones::de($this, $pregunta);
+    }
+
+    /** «por-que», «quien», «donde» o «defecto» (ver Intenciones). */
+    public function tipoDePregunta(string $pregunta): string
+    {
+        return Intenciones::tipo($this, $pregunta);
     }
 
     /**
-     * Qué se pregunta, para presentar la respuesta: «por-que», «quien», «donde» o «defecto» (otra cosa). Compara con las frases
-     * de intencion.por-que.contiene, intencion.quien.contiene e intencion.donde.contiene del perfil.
+     * Las frases de una clave del perfil («intencion.saludo.inicio»…), ya normalizadas.
+     *
+     * @return list<string>
      */
-    public function tipoDePregunta(string $pregunta): string
+    public function frases(string $clave): array
     {
-        $q = trim((string) preg_replace('/[^\p{L}\p{M}\p{N}]+/u', ' ', $this->normalizar($pregunta)));
-        $cjk = $this->escritura === 'cjk';
-        $texto = $cjk ? str_replace(' ', '', $q) : " $q ";
-        foreach (['por-que', 'quien', 'donde'] as $tipo) {
-            foreach (self::lista($this->datos["intencion.$tipo.contiene"] ?? '') as $frase) {
-                if (str_contains($texto, $cjk ? str_replace(' ', '', $frase) : " $frase ")) {
-                    return $tipo;
-                }
-            }
-        }
-        return 'defecto';
+        return self::lista($this->datos[$clave] ?? '');
     }
 
     /**

@@ -21,24 +21,13 @@ namespace ChatLibros\Libros;
  */
 final class Epub
 {
-    /** Bytes descomprimidos que se aceptan de una sola entrada. */
-    public const MAX_ENTRADA = 20 * 1024 * 1024;
-
-    /** Bytes descomprimidos que se leen en total de un EPUB (los capítulos, no las imágenes). */
-    public const MAX_TOTAL = 150 * 1024 * 1024;
-
-    /** Entradas del zip que se aceptan. */
-    public const MAX_ENTRADAS = 5000;
-
     /** Algoritmos de «encryption.xml» que solo ofuscan las fuentes: no impiden leer el texto. */
     private const OFUSCACION_DE_FUENTES = [
         'http://www.idpf.org/2008/embedding',
         'http://ns.adobe.com/pdf/enc#RC',
     ];
 
-    private int $leido = 0;
-
-    private function __construct(private readonly \ZipArchive $zip)
+    private function __construct(private readonly ZipDeEpub $zip)
     {
     }
 
@@ -58,7 +47,7 @@ final class Epub
             throw new \RuntimeException('No se pudo abrir el EPUB (¿es un archivo .epub válido?): ' . basename($ruta));
         }
         try {
-            return (new self($zip))->leer(basename($ruta));
+            return (new self(new ZipDeEpub($zip)))->leer(basename($ruta));
         } finally {
             $zip->close();
         }
@@ -66,22 +55,22 @@ final class Epub
 
     private function leer(string $nombreDeArchivo): Libro
     {
-        if ($this->zip->numFiles > self::MAX_ENTRADAS) {
+        if ($this->zip->cantidad() > ZipDeEpub::MAX_ENTRADAS) {
             throw new \RuntimeException('El EPUB tiene demasiadas entradas.');
         }
         $this->rechazarSiTieneDrm();
 
-        $contenedor = $this->xpathDe('META-INF/container.xml');
+        $contenedor = $this->zip->xpathDe('META-INF/container.xml');
         $rutaOpf = $contenedor?->evaluate("string(//*[local-name()='rootfile']/@full-path)");
         if (!is_string($rutaOpf) || $rutaOpf === '') {
             throw new \RuntimeException('El EPUB no tiene META-INF/container.xml con su libro de paquete (.opf).');
         }
-        $rutaOpf = self::resolver('', $rutaOpf) ?? '';
-        $opf = $this->xpathDe($rutaOpf);
+        $rutaOpf = ZipDeEpub::resolver('', $rutaOpf) ?? '';
+        $opf = $this->zip->xpathDe($rutaOpf);
         if ($opf === null) {
             throw new \RuntimeException('No se pudo leer el paquete .opf del EPUB.');
         }
-        $base = self::carpetaDe($rutaOpf);
+        $base = ZipDeEpub::carpetaDe($rutaOpf);
 
         $titulo = XhtmlAPasajes::limpiar((string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='title'][1])"));
         $autores = [];
@@ -96,12 +85,12 @@ final class Epub
         foreach ($opf->query("//*[local-name()='manifest']/*[local-name()='item']") ?: [] as $item) {
             /** @var \DOMElement $item */
             $manifiesto[$item->getAttribute('id')] = [
-                'ruta' => self::resolver($base, $item->getAttribute('href')),
+                'ruta' => ZipDeEpub::resolver($base, $item->getAttribute('href')),
                 'tipo' => strtolower($item->getAttribute('media-type')),
                 'propiedades' => ' ' . $item->getAttribute('properties') . ' ',
             ];
         }
-        $titulos = $this->tablaDeContenido($opf, $manifiesto, $base);
+        $titulos = TablaDeContenido::leer($this->zip, $opf, $manifiesto);
 
         $pasajes = [];
         $n = 0;
@@ -113,7 +102,7 @@ final class Epub
                 || str_contains($item['propiedades'], ' nav ')) {
                 continue;
             }
-            $html = $this->entrada($item['ruta']);
+            $html = $this->zip->entrada($item['ruta']);
             if ($html === null) {
                 continue;
             }
@@ -134,134 +123,26 @@ final class Epub
         );
     }
 
-    /**
-     * El título de cada archivo según la tabla de contenido: la de EPUB 3 («nav») o, si no hay, la
-     * NCX de EPUB 2. Solo se guarda el primer título de cada archivo.
-     *
-     * @param array<string,array{ruta:?string, tipo:string, propiedades:string}> $manifiesto
-     * @return array<string,string> ruta del archivo dentro del zip → título
-     */
-    private function tablaDeContenido(\DOMXPath $opf, array $manifiesto, string $base): array
+    /** Resuelve un href dentro del zip (ver ZipDeEpub::resolver). */
+    public static function resolver(string $carpeta, string $href): ?string
     {
-        $titulos = [];
-        foreach ($manifiesto as $item) {
-            if ($item['ruta'] !== null && str_contains($item['propiedades'], ' nav ')) {
-                $doc = XhtmlAPasajes::htmlADom($this->entrada($item['ruta']) ?? '');
-                $carpeta = self::carpetaDe($item['ruta']);
-                foreach ((new \DOMXPath($doc))->query('//nav//a[@href]') ?: [] as $a) {
-                    /** @var \DOMElement $a */
-                    $ruta = self::resolver($carpeta, $a->getAttribute('href'));
-                    $texto = XhtmlAPasajes::limpiar($a->textContent);
-                    if ($ruta !== null && $texto !== '' && !isset($titulos[$ruta])) {
-                        $titulos[$ruta] = $texto;
-                    }
-                }
-            }
-        }
-        if ($titulos !== []) {
-            return $titulos;
-        }
-
-        $idNcx = (string) $opf->evaluate("string(//*[local-name()='spine']/@toc)");
-        $ncx = $manifiesto[$idNcx] ?? null;
-        $xp = $ncx !== null && $ncx['ruta'] !== null ? $this->xpathDe($ncx['ruta']) : null;
-        if ($ncx !== null && $ncx['ruta'] !== null && $xp !== null) {
-            $carpeta = self::carpetaDe($ncx['ruta']);
-            foreach ($xp->query("//*[local-name()='navPoint']") ?: [] as $punto) {
-                if (!$punto instanceof \DOMElement) {
-                    continue;
-                }
-                $texto = XhtmlAPasajes::limpiar((string) $xp->evaluate("string(*[local-name()='navLabel']/*[local-name()='text'])", $punto));
-                $ruta = self::resolver($carpeta, (string) $xp->evaluate("string(*[local-name()='content']/@src)", $punto));
-                if ($ruta !== null && $texto !== '' && !isset($titulos[$ruta])) {
-                    $titulos[$ruta] = $texto;
-                }
-            }
-        }
-        return $titulos;
+        return ZipDeEpub::resolver($carpeta, $href);
     }
+
+    /** Topes del zip (ver ZipDeEpub). */
+    public const MAX_ENTRADA = ZipDeEpub::MAX_ENTRADA;
 
     private function rechazarSiTieneDrm(): void
     {
-        $xml = $this->entrada('META-INF/encryption.xml');
+        $xml = $this->zip->entrada('META-INF/encryption.xml');
         if ($xml === null) {
             return;
         }
-        $xp = $this->xpath($xml);
+        $xp = $this->zip->xpath($xml);
         foreach ($xp?->query('//@Algorithm') ?: [] as $algoritmo) {
             if (!in_array($algoritmo->nodeValue, self::OFUSCACION_DE_FUENTES, true)) {
                 throw new \RuntimeException('El EPUB tiene DRM (está cifrado): no se puede leer su texto.');
             }
         }
-    }
-
-    /** Lee una entrada del zip por su nombre, con tope de tamaño; null si no existe o es enorme. */
-    private function entrada(string $nombre): ?string
-    {
-        if ($nombre === '') {
-            return null;
-        }
-        $datos = $this->zip->getFromName($nombre, self::MAX_ENTRADA + 1);
-        if ($datos === false || strlen($datos) > self::MAX_ENTRADA) {
-            return null;
-        }
-        $this->leido += strlen($datos);
-        if ($this->leido > self::MAX_TOTAL) {
-            throw new \RuntimeException('El EPUB descomprimido es demasiado grande.');
-        }
-        return $datos;
-    }
-
-    /**
-     * Resuelve un href relativo a una carpeta del zip, sin salirse de él: «../x» desde la raíz es
-     * null. Quita el #fragmento y decodifica %20.
-     */
-    public static function resolver(string $carpeta, string $href): ?string
-    {
-        $href = rawurldecode((string) strtok($href, '#'));
-        if ($href === '' || preg_match('#^[a-z][a-z0-9+.-]*:#i', $href) || str_contains($href, "\0")) {
-            return null;
-        }
-        $partes = [];
-        foreach (explode('/', ($href[0] === '/' ? '' : $carpeta . '/') . $href) as $parte) {
-            if ($parte === '' || $parte === '.') {
-                continue;
-            }
-            if ($parte === '..') {
-                if ($partes === []) {
-                    return null;
-                }
-                array_pop($partes);
-                continue;
-            }
-            $partes[] = $parte;
-        }
-        return $partes === [] ? null : implode('/', $partes);
-    }
-
-    /** El XML de una entrada del zip, listo para consultar con XPath; null si falta o no es XML. */
-    private function xpathDe(string $nombre): ?\DOMXPath
-    {
-        return $this->xpath($this->entrada($nombre) ?? '');
-    }
-
-    /** La carpeta de una ruta del zip, o «» si está en la raíz. */
-    private static function carpetaDe(string $ruta): string
-    {
-        $carpeta = dirname($ruta);
-        return $carpeta === '.' ? '' : $carpeta;
-    }
-
-    private function xpath(string $xml): ?\DOMXPath
-    {
-        if (trim($xml) === '') {
-            return null;
-        }
-        $doc = new \DOMDocument();
-        $anterior = libxml_use_internal_errors(true);
-        $ok = $doc->loadXML($xml, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
-        libxml_clear_errors();
-        libxml_use_internal_errors($anterior);
-        return $ok ? new \DOMXPath($doc) : null;
     }
 }

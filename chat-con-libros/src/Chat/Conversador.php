@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace ChatLibros\Chat;
 
 use ChatLibros\Busqueda\AjustesDeBusqueda;
+use ChatLibros\Busqueda\BuscadorDePasajes;
 use ChatLibros\Busqueda\CacheDeTerminos;
 use ChatLibros\Busqueda\Indice;
 use ChatLibros\Busqueda\PreparadorDeTerminos;
@@ -50,6 +51,9 @@ final class Conversador
 
     private AjustesDeBusqueda $ajustes;
 
+    /** Busca en los índices los pasajes que se citan. */
+    private BuscadorDePasajes $buscador;
+
     /** Las respuestas que no buscan en el libro: saludo, ayuda, autor, título y resumen. */
     private RespuestasDeReglas $reglas;
 
@@ -93,6 +97,7 @@ final class Conversador
         if ($this->ajustes->dosPasos) {
             $this->indiceTexto = new Indice($terminosTexto);
         }
+        $this->buscador = new BuscadorDePasajes($this->indice, $this->indiceTexto, $this->unidades, self::UMBRAL, self::PASAJES_PARA_CAPITULO);
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
         // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
         $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
@@ -202,74 +207,7 @@ final class Conversador
      */
     public function pasajesPara(string $pregunta, int $max = self::MAX_CITAS): array
     {
-        $terminos = $this->terminosParaBuscar($pregunta);
-        if ($this->indiceTexto !== null) {
-            return $this->enDosPasos($terminos, $max);
-        }
-        $pasajes = [];
-        foreach ($this->indice->buscar($terminos, $max) as $r) {
-            if ($r['puntaje'] < self::UMBRAL) {
-                continue;
-            }
-            $pasajes[] = $this->resultado($r['pasaje'], $r['puntaje']);
-        }
-        return $pasajes;
-    }
-
-    /**
-     * Búsqueda en dos pasos para un libro largo: (1) los capítulos con más puntaje entre los 5
-     * mejores pasajes (con el título sumado); (2) en cada uno de los $max primeros, el pasaje que
-     * más se parece a la pregunta por su texto solo. Los títulos de capítulo suelen resumirlo,
-     * así que sirven para elegirlo, pero no para elegir una frase dentro de él.
-     *
-     * @param list<string> $terminos
-     * @return list<Cita>
-     */
-    private function enDosPasos(array $terminos, int $max): array
-    {
-        $mejores = $this->indice->buscar($terminos, self::PASAJES_PARA_CAPITULO);
-        if ($mejores === [] || $mejores[0]['puntaje'] < self::UMBRAL) {
-            return [];
-        }
-        $porCapitulo = [];
-        foreach ($mejores as $r) {
-            $capitulo = $this->unidades[$r['pasaje']]['capitulo'];
-            $porCapitulo[$capitulo] = ($porCapitulo[$capitulo] ?? 0.0) + $r['puntaje'];
-        }
-        arsort($porCapitulo);
-
-        $porTexto = $this->indiceTexto?->buscar($terminos, count($this->unidades)) ?? [];
-        $pasajes = [];
-        foreach (array_slice($porCapitulo, 0, max(0, $max), true) as $capitulo => $puntaje) {
-            // Ninguna palabra de la pregunta puede estar en el texto del capítulo y sí en su título: se cae a los mejores.
-            $elegido = $this->primeroDelCapitulo($porTexto, (string) $capitulo, true) ?? $this->primeroDelCapitulo($mejores, (string) $capitulo, false);
-            if ($elegido !== null) {
-                $pasajes[] = $this->resultado($elegido, $puntaje);
-            }
-        }
-        return $pasajes;
-    }
-
-    /**
-     * El primero de los resultados (ya ordenados) que es del capítulo dado.
-     *
-     * @param list<array{pasaje:int, puntaje:float}> $resultados
-     * @param bool $conPuntaje si solo valen los que tienen alguna palabra en común con la pregunta
-     */
-    private function primeroDelCapitulo(array $resultados, string $capitulo, bool $conPuntaje): ?int
-    {
-        foreach ($resultados as $r) {
-            if (($r['puntaje'] > 0.0 || !$conPuntaje) && $this->unidades[$r['pasaje']]['capitulo'] === $capitulo) {
-                return $r['pasaje'];
-            }
-        }
-        return null;
-    }
-
-    /** @return Cita la unidad de búsqueda $i con el puntaje dado */
-    private function resultado(int $i, float $puntaje): array
-    {
-        return ['capitulo' => $this->unidades[$i]['capitulo'], 'texto' => $this->unidades[$i]['texto'], 'puntaje' => $puntaje];
+        return $this->buscador->buscar($this->terminosParaBuscar($pregunta), $max);
     }
 
     /**
