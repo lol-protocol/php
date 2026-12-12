@@ -17,18 +17,18 @@ class PrivacidadSinAtajosTest extends TestCase
 {
     /** Where the real tables are read, and why that cannot leak (file => [how many, why]). */
     private const PERMITIDAS = [
-        'Support/Privacidad.php' => [9, 'builds the masked views and the hidden/visible conditions everything else uses'],
-        'Repositories/Genealogy/PersonaRepository.php' => [13, 'walks parent/child ids; every row it returns is joined to personas() (masked) before it is shown, and buscar() asks sqlVisible() of the real table'],
-        'Repositories/Genealogy/RectificacionRepository.php' => [2, 'the owner\'s tool to correct one field of a persona by id (bin/persona.php rectificar): it reads her real row to change it and to say whether the change hides her, and never serves a page'],
-        'Repositories/Genealogy/EntregaRepository.php' => [1, 'asks whether the persona exists before making her a delivery (bin/persona.php entrega, the owner\'s tool); what the page shows comes through SupresionRepository::acceso(), already listed'],
-        'Repositories/Genealogy/GrupoRepository.php' => [1, 'delGrupo() only picks which ids to look at; every row the queries return is read from personas() (masked), and each keeps asking the masked grupo_id too, which leaves the hidden ones out'],
-        'Repositories/Genealogy/SitemapRepository.php' => [1, 'asks NOT sqlOculta() of the real table'],
-        'Repositories/Genealogy/Supresion/AccesoPersona.php' => [5, 'the owner\'s tool to answer one persona by id (bin/persona.php acceso): it needs her real rows, and it never serves a page'],
-        'Repositories/Genealogy/Supresion/Borrado.php' => [3, 'the owner\'s tool to erase one persona by id (bin/persona.php suprimir): it counts and deletes the real rows, and it never serves a page'],
-        'Repositories/Genealogy/Supresion/Reaplicacion.php' => [1, 'the owner\'s tool to find the personas a restored backup brought back (bin/persona.php reaplicar): it never serves a page'],
-        'Repositories/Genealogy/Supresion/Requisitos.php' => [1, 'asks whether the persona exists before the owner\'s tool erases or corrects her (bin/persona.php): it only answers yes or no and never serves a page'],
-        'Repositories/Genealogy/FusionGrupoRepository.php' => [1, 'the owner\'s grupo merge tool (bin/fusionar.php grupo): it counts personas to say what would move and never serves a page'],
-        'Repositories/Genealogy/FusionRepository.php' => [7, 'the owner\'s merge tool (bin/fusionar.php): it never serves a page'],
+        'src/Support/Privacidad.php' => [9, 'builds the masked views and the hidden/visible conditions everything else uses'],
+        'src/Repositories/Genealogy/PersonaRepository.php' => [13, 'walks parent/child ids; every row it returns is joined to personas() (masked) before it is shown, and buscar() asks sqlVisible() of the real table'],
+        'src/Repositories/Genealogy/RectificacionRepository.php' => [2, 'the owner\'s tool to correct one field of a persona by id (bin/persona.php rectificar): it reads her real row to change it and to say whether the change hides her, and never serves a page'],
+        'src/Repositories/Genealogy/EntregaRepository.php' => [1, 'asks whether the persona exists before making her a delivery (bin/persona.php entrega, the owner\'s tool); what the page shows comes through SupresionRepository::acceso(), already listed'],
+        'src/Repositories/Genealogy/GrupoRepository.php' => [1, 'delGrupo() only picks which ids to look at; every row the queries return is read from personas() (masked), and each keeps asking the masked grupo_id too, which leaves the hidden ones out'],
+        'src/Repositories/Genealogy/SitemapRepository.php' => [1, 'asks NOT sqlOculta() of the real table'],
+        'src/Repositories/Genealogy/Supresion/AccesoPersona.php' => [5, 'the owner\'s tool to answer one persona by id (bin/persona.php acceso): it needs her real rows, and it never serves a page'],
+        'src/Repositories/Genealogy/Supresion/Borrado.php' => [3, 'the owner\'s tool to erase one persona by id (bin/persona.php suprimir): it counts and deletes the real rows, and it never serves a page'],
+        'src/Repositories/Genealogy/Supresion/Reaplicacion.php' => [1, 'the owner\'s tool to find the personas a restored backup brought back (bin/persona.php reaplicar): it never serves a page'],
+        'src/Repositories/Genealogy/Supresion/Requisitos.php' => [1, 'asks whether the persona exists before the owner\'s tool erases or corrects her (bin/persona.php): it only answers yes or no and never serves a page'],
+        'src/Repositories/Genealogy/FusionGrupoRepository.php' => [1, 'the owner\'s grupo merge tool (bin/fusionar.php grupo): it counts personas to say what would move and never serves a page'],
+        'src/Repositories/Genealogy/FusionRepository.php' => [7, 'the owner\'s merge tool (bin/fusionar.php): it never serves a page'],
     ];
 
     /** @return array<string, int> file (relative to url-routing/) => how many FROM/JOIN personas|sucesos|registros it has */
@@ -39,7 +39,7 @@ class PrivacidadSinAtajosTest extends TestCase
         $archivos = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($raiz, \FilesystemIterator::SKIP_DOTS));
         foreach ($archivos as $archivo) {
             $ruta = substr($archivo->getPathname(), strlen($raiz) + 1);
-            if ($archivo->getExtension() !== 'php' || preg_match('#^(vendor|tests|database|docs)/#', $ruta) === 1) {
+            if ($archivo->getExtension() !== 'php' || preg_match('#^(vendor|tests|database|docs|resources)/#', $ruta) === 1) {
                 continue;
             }
             $n = preg_match_all('/\b(?:FROM|JOIN)\s+(?:personas|sucesos|registros)\b/', (string)file_get_contents($archivo->getPathname()));

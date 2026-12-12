@@ -40,15 +40,15 @@ La suite corre siempre contra SQLite en memoria y, si defines `TEST_PG_DSN`, de 
 
 | Carpeta | Qué hay |
 |---|---|
-| `Controllers/`, `Repositories/`, `Routing/` | Una petición: el controlador la atiende, el repositorio habla con la base y `Routing/` decide qué controlador. |
-| `Support/Nucleo/` | Lo que todo usa: `Config`, `Container`, `ServiceLocator`, `Logger`, `Textos` y `Vista`. |
-| `Support/Datos/` | La base: `Database`, `Migrator` y `QueryCache`. |
-| `Support/Seguridad/` | Quién puede qué: `AccessPolicy`, `RateLimiter`, `SessionManager`, `RequestValidator` y las cabeceras de seguridad. |
-| `Support/Web/` | Lo que toca la respuesta HTTP: páginas de error, `Flash`, `HostParser`, `UrlHelper` y las respuestas condicionales. |
-| `Support/Rutas/` | `Router`, la tabla de rutas y el registro de URLs que dieron 404 o 301. |
-| `Support/Dominio/` | Reglas del sitio: carrito, etiquetas, formatos, exportación GEDCOM, dígito verificador y retiros. |
-| `Support/Operacion/` | Lo que usa quien administra: copias, `HealthCheck`, APM, `Benchmark` y `AssetOptimizer`. |
-| `Support/Privacidad.php` | Se queda en la raíz de `Support/`: `tests/App/Support/PrivacidadSinAtajosTest.php` lo nombra por ruta. |
+| `src/Controllers/`, `src/Repositories/`, `src/Routing/` | Una petición: el controlador la atiende, el repositorio habla con la base y `src/Routing/` decide qué controlador. |
+| `src/Support/Nucleo/` | Lo que todo usa: `Config`, `Container`, `ServiceLocator`, `Logger`, `Textos` y `Vista`. |
+| `src/Support/Datos/` | La base: `Database`, `Migrator` y `QueryCache`. |
+| `src/Support/Seguridad/` | Quién puede qué: `AccessPolicy`, `RateLimiter`, `SessionManager`, `RequestValidator` y las cabeceras de seguridad. |
+| `src/Support/Web/` | Lo que toca la respuesta HTTP: páginas de error, `Flash`, `HostParser`, `UrlHelper` y las respuestas condicionales. |
+| `src/Support/Rutas/` | `Router`, la tabla de rutas y el registro de URLs que dieron 404 o 301. |
+| `src/Support/Dominio/` | Reglas del sitio: carrito, etiquetas, formatos, exportación GEDCOM, dígito verificador y retiros. |
+| `src/Support/Operacion/` | Lo que usa quien administra: copias, `HealthCheck`, APM, `Benchmark` y `AssetOptimizer`. |
+| `src/Support/Privacidad.php` | Se queda en la raíz de `src/Support/`: `tests/App/Support/PrivacidadSinAtajosTest.php` lo nombra por ruta. |
 | `config/`, `lang/`, `database/` | Datos estáticos: rutas, textos por idioma y migraciones. |
 | `var/` | Datos dinámicos (bases SQLite, estado, registros). No se versiona. |
 | `deploy/`, `docs/` | Artefactos: configuración de nginx, prueba de humo y documentación. |

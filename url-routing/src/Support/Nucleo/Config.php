@@ -16,7 +16,7 @@ class Config
     {
         self::$config = $defaults;
 
-        $envFile ??= dirname(__DIR__, 2) . '/.env';
+        $envFile ??= Carpetas::env();
         if (file_exists($envFile)) {
             // An unreadable .env must stop the request: running without it silently drops OWNER_TOKEN and falls back
             // to an empty SQLite file under var/, which looks like a working site with no data.

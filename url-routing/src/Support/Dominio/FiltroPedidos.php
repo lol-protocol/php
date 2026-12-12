@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Dominio;
 
+use App\Support\Nucleo\Carpetas;
 use DefamatoryContentReview\Http\TextMarks;
 use DefamatoryContentReview\Loader;
 
@@ -22,7 +23,7 @@ final class FiltroPedidos
     /** @return string|null the marks, comma-separated, or null when there are none or the filter is not available */
     public static function marcas(string $texto): ?string
     {
-        $dir = getenv('FILTRO_DIFAMACION_DIR') ?: dirname(__DIR__, 3) . '/defamatory-content-review';
+        $dir = getenv('FILTRO_DIFAMACION_DIR') ?: dirname(Carpetas::raiz()) . '/defamatory-content-review';
         if (!is_file("{$dir}/src/Loader.php") || !is_file("{$dir}/src/Chat/ChatLineReviewer.php")) {
             log_info('filtro de difamación no disponible: el pedido de retiro se guarda sin marcas', ['dir' => basename($dir)]);
             return null;

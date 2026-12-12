@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Repositories\Genealogy\Supresion;
 
 use App\Repositories\Repository;
-use App\Support\Database;
+use App\Support\Datos\Database;
 use App\Support\Privacidad;
 
 /**

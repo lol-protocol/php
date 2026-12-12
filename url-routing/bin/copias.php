@@ -41,6 +41,7 @@ declare(strict_types=1);
  * check or a restoration failed (what failed goes to stderr, and the other sites are still copied), 2 usage error.
  */
 
+use App\Support\Nucleo\Carpetas;
 use App\Support\Nucleo\Config;
 use App\Support\Operacion\Copias;
 
@@ -155,7 +156,7 @@ $fallos = 0;
 foreach ($sitios as $sitio) {
     $sufijo = strtoupper($sitio);
     // The same variables Database::forSite() reads; the default of a site with none is its SQLite file under var/.
-    $dsn = (string)(getenv("DB_DSN_{$sufijo}") ?: 'sqlite:' . dirname(__DIR__) . "/var/{$sitio}.sqlite");
+    $dsn = (string)(getenv("DB_DSN_{$sufijo}") ?: 'sqlite:' . Carpetas::datos() . "/{$sitio}.sqlite");
     try {
         $archivo = $copias->respaldar($sitio, $dsn, (string)(getenv("DB_USER_{$sufijo}") ?: ''), (string)(getenv("DB_PASSWORD_{$sufijo}") ?: ''));
         $copias->rotar($sitio);

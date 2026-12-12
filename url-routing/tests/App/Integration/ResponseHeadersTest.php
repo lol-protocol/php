@@ -341,7 +341,7 @@ class ResponseHeadersTest extends TestCase
 
         $this->assertSame(404, $this->pedirAlServidor(self::GENEALOGIA, '/.htaccess')['status'], 'a dotfile');
         $this->assertSame(404, $this->pedirAlServidor(self::GENEALOGIA, '/index.php')['status'], 'the front controller is not a file to read');
-        foreach (['/../Support/Rutas/Router.php', '/..%2fSupport%2fRouter.php', '/../.env.example'] as $fuera) {
+        foreach (['/../src/Support/Rutas/Router.php', '/..%2fsrc%2fSupport%2fRutas%2fRouter.php', '/../.env.example'] as $fuera) {
             $respuesta = $this->pedirAlServidor(self::GENEALOGIA, $fuera);
             $this->assertStringNotContainsString('<?php', $respuesta['body'], $fuera);
             $this->assertStringNotContainsString('IDS_DIGITO_VERIFICADOR', $respuesta['body'], $fuera);

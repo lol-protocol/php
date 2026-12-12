@@ -11,7 +11,7 @@ use App\Repositories\Genealogy\Supresion\Menciones;
 use App\Repositories\Genealogy\Supresion\Reaplicacion;
 use App\Repositories\Genealogy\Supresion\ResumenLegible;
 use App\Repositories\Repository;
-use App\Support\Database;
+use App\Support\Datos\Database;
 use App\Support\Privacidad;
 
 /**
