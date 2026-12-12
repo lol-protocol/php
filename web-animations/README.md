@@ -19,8 +19,10 @@ Cada animación también se puede abrir sola, por ejemplo
 web-animations/
 ├── src/
 │   ├── animations/
-│   │   ├── index.html                 Galería
-│   │   ├── dashboard-interactive.js   Copiar código y modal de detalles
+│   │   ├── index.html                 Galería (marcado nada más: ~80 líneas)
+│   │   ├── gallery.css                Estilos exclusivos de la galería
+│   │   ├── gallery-controller.js      Busca/filtra las 36 animaciones y arma las tarjetas
+│   │   ├── dashboard-interactive.js   Modal de detalles y «Copiar iframe»
 │   │   ├── data.js                    Metadatos de las 36 animaciones
 │   │   └── animacion-<id>.{html,css,js}
 │   └── helpers/
@@ -58,6 +60,9 @@ web-animations/
 `manifiesto.tsv` detalla cada `animacion-<id>.{html,css,js}` uno por uno (no solo el patrón de
 arriba). Lo escribe `python3 .github/scripts/manifiesto.py web-animations` (desde la raíz del
 repo); `--comprobar` dice si quedó desactualizado. Las descripciones se conservan entre corridas.
+
+`gallery.css` y `gallery-controller.js` son exclusivos de `index.html` (la galería): ninguna
+`animacion-<id>.*` los carga. No confundirlos con `common.css`/`common.js`, que sí cargan las 36.
 
 `src/helpers/common.js` y `common.css` son los únicos archivos que las 36 animaciones cargan
 (`<script src="../helpers/common.js">`, `<link href="../helpers/common.css">`): no cambies su
