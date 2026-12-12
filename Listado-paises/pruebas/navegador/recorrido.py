@@ -1,0 +1,21 @@
+"""El recorrido completo de vista.html en una ventana: junta las comprobaciones y devuelve los problemas."""
+from pruebas.navegador.comprobaciones import (
+    comprobar_busqueda_y_region, comprobar_carga, comprobar_escenarios, comprobar_orden, comprobar_tooltip)
+from pruebas.navegador.pagina import Pagina
+
+COMPROBACIONES = (comprobar_carga, comprobar_orden, comprobar_busqueda_y_region, comprobar_escenarios,
+                  comprobar_tooltip)
+
+
+def recorrer(pagina, esperado, tamanio):
+    """Lista de problemas encontrados (vacía si está bien)."""
+    problemas = []
+
+    def exigir(condicion, mensaje):
+        if not condicion:
+            problemas.append(f"[{tamanio}] {mensaje}")
+
+    manejador = Pagina(pagina)
+    for comprobar in COMPROBACIONES:
+        comprobar(pagina, manejador, esperado, exigir)
+    return problemas

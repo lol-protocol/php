@@ -63,207 +63,47 @@ Emigrantes: los de ANIO_EMIGRANTES (ONU, vía Gapminder), en porcentaje de la po
 Solo biblioteca estándar.
 """
 import argparse
-from listado.comun import (ANIO_EMIGRANTES, ANIO_IDH, ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO, ANIO_PIB_PPA,
-                   lista, serie_por_clave,
-                   ANIO_POBLACION, escribir_dicts, escribir_filas, filas_csv, leer_csv)
-from listado.preparar_constantes import ALIAS, ANIO_CONTACTO, ANIO_MAXIMO_GAPMINDER, ANIO_MINIMO_ALFABETIZACION, ANIO_MINIMO_GOBERNANZA, ANIO_MINIMO_INTERNET, DENEVAN, LIBERTAD, REGION_HYDE, REGION_OWID, SIN_GENTE_ANTES
+from collections import defaultdict
+
+from listado.comun import filas_csv, leer_csv
+from listado.preparacion.entrada import leer_fuentes
+from listado.preparacion.fila import completar_fila, natalidad_del_pais
+from listado.preparacion.pais import serie_del_pais
+from listado.preparacion.salida import escribir_resultados, imprimir_resumen
+from listado.preparacion.serie import ajustar_america
 from listado.rutas import RUTAS
-from listado.preparar_fuentes import (codigo_bm, en_anio, formato_millones, leer_bm, leer_bm_api, leer_gapminder, leer_owid,
-                              natalidad_pais, pib_nominal, poner_dato, ultimo_dato)
-from listado.preparar_serie import ajustar_america, empalmar, empieza_poblado, extender, region_hyde, retroproyectar
-from listado.preparar_constantes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from listado.preparar_serie import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from listado.preparar_fuentes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
+
+FUENTES = ("co2", "maddison", "hyde", "clio", "natalidad-gapminder", "fecundidad-gapminder", "idh", "alfabetizacion",
+           "internet", "emigrantes", "poblacion-gapminder", "poblacion-owid", "libertad", "democracia", "corrupcion",
+           "pib-ppa", "pib-pc-bm", "poblacion-bm", "natalidad-bm")
+
+
+def leer_argumentos(argv):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    for nombre in FUENTES:
+        ap.add_argument(f"--{nombre}", required=True)
+    return ap.parse_args(argv)
 
 
 def main(argv=None, rutas=RUTAS):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    for nombre in ("co2", "maddison", "hyde", "clio", "natalidad-gapminder", "fecundidad-gapminder", "idh",
-                   "alfabetizacion", "internet", "emigrantes", "poblacion-gapminder", "poblacion-owid", "libertad", "democracia", "corrupcion",
-                   "pib-ppa", "pib-pc-bm", "poblacion-bm", "natalidad-bm"):
-        ap.add_argument(f"--{nombre}", required=True)
-    args = ap.parse_args(argv)
-
+    args = leer_argumentos(argv)
     columnas, paises = leer_csv(rutas.paises)
     owid = {f["codigo"]: f["codigo_owid"] for f in filas_csv(rutas.codigos_iso)}
+    fuentes = leer_fuentes(args, owid.values())
 
-    # co2-data: población hasta 2024.
-    poblacion, regiones = {}, {}
-    nombre_a_codigo = dict(ALIAS)
-    for f in filas_csv(args.co2):
-        clave = f["iso_code"] or ("OWID_KOS" if f["country"] == "Kosovo" else "")
-        if not clave:
-            if f["population"] and f["country"] in set(REGION_HYDE.values()) | {"North America", "South America"}:
-                regiones.setdefault(f["country"], []).append((int(f["year"]), float(f["population"])))
-            continue
-        nombre_a_codigo.setdefault(f["country"], clave)
-        if f["population"]:
-            poblacion.setdefault(clave, {})[int(f["year"])] = float(f["population"])
-
-    maddison = serie_por_clave(filas_csv(args.maddison), lambda f: nombre_a_codigo.get(f["Entity"]),
-                               lambda f: f["Year"], lambda f: f["Population"])
-
-    clio = {}
-    for f in filas_csv(args.clio):
-        clave = nombre_a_codigo.get(f["Entity"])
-        valor = next(v for k, v in f.items() if k.startswith("Population"))
-        if clave and valor:
-            clio.setdefault(clave, []).append((int(f["Year"]), float(valor)))
-
-    columna_hyde = "Global Population by Region (HYDE (2016) and UN (2017))"
-    hyde = {}
-    for f in filas_csv(args.hyde):
-        if f[columna_hyde]:
-            hyde.setdefault(f["Entity"], []).append((int(f["Year"]), float(f[columna_hyde])))
-    for serie in hyde.values():
-        serie.sort()
-
-    tasas = leer_gapminder(args.natalidad_gapminder)
-    natalidad_bm = leer_bm_api(args.natalidad_bm)
-    fecundidad = leer_gapminder(args.fecundidad_gapminder)
-    idh = leer_gapminder(args.idh)
-    alfabetizacion = leer_gapminder(args.alfabetizacion)
-    internet = leer_gapminder(args.internet)
-    pib_ppa = leer_gapminder(args.pib_ppa)
-    emigrantes = leer_gapminder(args.emigrantes)
-    gobernanza = (("libertad_fh", leer_gapminder(args.libertad, lambda v: LIBERTAD[v])),
-                  ("democracia_eiu", leer_gapminder(args.democracia)),
-                  ("corrupcion_cpi", leer_owid(args.corrupcion)))
-
-    pib_pc_bm, poblacion_bm = leer_bm(args.pib_pc_bm), leer_bm(args.poblacion_bm)
-    # Sin población de OWID, la del Banco Mundial hasta el mismo año. Sin esa, la de Gapminder hasta
-    # ANIO_MAXIMO_GAPMINDER, que solo sirve para la serie larga (no tiene ANIO_POBLACION).
-    poblacion_gapminder = leer_gapminder(args.poblacion_gapminder)
-    # Serie histórica por país de Our World in Data (HYDE 2023, Gapminder y ONU), desde el
-    # 10 000 a. C. en la mayoría. Es la base de la serie larga.
-    historica = serie_por_clave(filas_csv(args.poblacion_owid), lambda f: f["code"], lambda f: f["year"],
-                                lambda f: f["population_historical"])
-    con_poblacion_bm, con_poblacion_gapminder = [], []
-    for clave in owid.values():
-        if clave not in poblacion and codigo_bm(clave) in poblacion_bm:
-            poblacion[clave] = {a: p for a, p in poblacion_bm[codigo_bm(clave)].items()
-                                if a <= ANIO_POBLACION}
-            con_poblacion_bm.append(clave)
-        elif clave not in poblacion and clave in poblacion_gapminder:
-            poblacion[clave] = {a: p for a, p in poblacion_gapminder[clave].items()
-                                if a <= ANIO_MAXIMO_GAPMINDER}
-            con_poblacion_gapminder.append(clave)
-
-    con_clio, clio_descartada, extendidas, poblados = [], [], [], []
-    series = {}  # codigo -> [(anio, poblacion)]
-    filas_larga, filas_natalidad, sin_serie, sin_pob, sin_pib, sin_natalidad = [], [], [], [], [], []
-    sin_idh, sin_nominal, nominal_anterior, sin_alfabetizacion, sin_internet = [], [], [], [], []
-    sin_emigrantes, sin_gobernanza = [], {columna: [] for columna, _ in gobernanza}
-    detalle = []  # (codigo, columna, anio, fuente) de cada dato con valor
-    entero = lambda v: str(round(v))
-    fuente_gobernanza = {"libertad_fh": "Freedom House vía Gapminder", "democracia_eiu": "EIU vía Gapminder",
-                         "corrupcion_cpi": "Transparencia Internacional vía Our World in Data"}
+    avisos, faltan = defaultdict(list), defaultdict(list)  # nombre -> países de los que hay que avisar
+    series, filas_natalidad, detalle = {}, [], []  # detalle: (código, columna, año, fuente) de cada dato con valor
     for fila in paises:
         codigo, clave = fila["codigo"], owid[fila["codigo"]]
-        modernos = sorted(historica.get(clave, {}).items())
-        # La serie histórica termina un año antes que la población actual: se completa con ella.
-        modernos += [(a, p) for a, p in sorted(poblacion.get(clave, {}).items())
-                     if not modernos or a > modernos[-1][0]]
-        poblado = empieza_poblado(modernos) or (codigo in SIN_GENTE_ANTES and bool(modernos))
-        if poblado:
-            poblados.append(f"{codigo} ({modernos[0][0]})")
-        antiguos = [] if poblado else sorted((a, p) for a, p in maddison.get(clave, {}).items()
-                                             if not modernos or a < modernos[0][0])
-        conocidos = antiguos + modernos
-        if conocidos and clave in clio and not poblado:
-            de_clio = empalmar(sorted(clio[clave]), conocidos)
-            if de_clio:
-                con_clio.append(codigo)
-            elif min(clio[clave])[0] < conocidos[0][0]:
-                clio_descartada.append(codigo)
-            conocidos = de_clio + conocidos
-        if conocidos:
-            region = region_hyde(fila)
-            despues = []
-            if conocidos[-1][0] < ANIO_POBLACION:
-                despues = extender(conocidos, sorted(regiones[REGION_OWID.get(region, region)]))
-            if despues:
-                extendidas.append(f"{codigo} desde {conocidos[-1][0]}")
-            antes = [] if poblado else retroproyectar(conocidos, hyde[region])
-            serie = antes + conocidos + despues
+        serie = serie_del_pais(fila, clave, fuentes, avisos)
+        if serie:
             series[codigo] = serie
-        else:
-            sin_serie.append(codigo)
-
-        poblacion_actual = en_anio(poblacion.get(clave, {}), ANIO_POBLACION)
-        fuente = "Banco Mundial" if clave in con_poblacion_bm else "Our World in Data"
-        if poblacion_actual is None:
-            # Sin población de ANIO_POBLACION (Guernsey, Jersey, Reunión): la del último año de la
-            # serie histórica de OWID, si es del año anterior.
-            poblacion_actual = ultimo_dato(historica.get(clave, {}), ANIO_POBLACION - 1)
-            fuente = "Our World in Data (serie histórica)"
-        poner_dato(fila, "poblacion_millones", poblacion_actual, formato_millones, fuente, sin_pob, detalle)
-        emigrados = en_anio(emigrantes.get(clave, {}), ANIO_EMIGRANTES)
-        porcentaje = None  # emigrantes sobre la población actual: sin ella (o en 0), sin dato
-        if emigrados and poblacion_actual and poblacion_actual[1]:
-            porcentaje = (ANIO_EMIGRANTES, 100 * emigrados[1] / poblacion_actual[1])
-        poner_dato(fila, "emigrantes_pct", porcentaje, "{:.1f}".format, "ONU vía Gapminder", sin_emigrantes,
-                   detalle)
-        for columna, datos in gobernanza:
-            # El estatus de libertad es texto; los índices, números.
-            poner_dato(fila, columna, ultimo_dato(datos.get(clave, {}), ANIO_MINIMO_GOBERNANZA),
-                       lambda v: v if isinstance(v, str) else f"{v:g}", fuente_gobernanza[columna],
-                       sin_gobernanza[columna], detalle)
-        poner_dato(fila, "pib_per_capita_ppa_usd", en_anio(pib_ppa.get(clave, {}), ANIO_PIB_PPA), entero,
-                   "Gapminder (Banco Mundial)", sin_pib, detalle)
-        nominal = pib_nominal(pib_pc_bm.get(codigo_bm(clave), {}))
-        poner_dato(fila, "pib_per_capita_usd", nominal, entero, "Banco Mundial", sin_nominal, detalle)
-        if nominal and nominal[0] != ANIO_PIB_NOMINAL:
-            nominal_anterior.append(f"{codigo} {nominal[0]}")
-        poner_dato(fila, "idh", en_anio(idh.get(clave, {}), ANIO_IDH), "{:.3f}".format, "PNUD vía Gapminder",
-                   sin_idh, detalle)
-        for columna, datos, minimo, faltan, fuente in (
-                ("alfabetizacion_adultos", alfabetizacion, ANIO_MINIMO_ALFABETIZACION, sin_alfabetizacion,
-                 "UNESCO vía Gapminder"),
-                ("usuarios_internet", internet, ANIO_MINIMO_INTERNET, sin_internet, "Banco Mundial vía Gapminder")):
-            poner_dato(fila, columna, ultimo_dato(datos.get(clave, {}), minimo), "{:.1f}".format, fuente, faltan,
-                       detalle)
-
-        natal = natalidad_pais(tasas.get(clave, {}), fecundidad.get(clave, {}),
-                               natalidad_bm.get(codigo_bm(clave), {}))
-        filas_natalidad += [(codigo, a, f"{v:.2f}") for a, v in sorted(natal.items())]
-        if clave not in tasas and codigo_bm(clave) not in natalidad_bm:
-            sin_natalidad.append(f"{codigo} ({'fecundidad' if natal else 'la de su época'})")
+        completar_fila(fila, clave, fuentes, faltan, detalle)
+        filas_natalidad += natalidad_del_pais(codigo, clave, fuentes, faltan)
 
     factores_america = ajustar_america(series)
-    filas_larga = [(codigo, a, round(p)) for codigo, serie in series.items() for a, p in serie]
-    escribir_filas(rutas.poblacion_larga, ["codigo", "anio", "poblacion"], filas_larga)
-    # Para que historia_poblacion pueda calcular el escenario sin el ajuste (banda de incertidumbre).
-    escribir_filas(rutas.ajuste_america, ["codigo", "hasta", "factor"],
-                   sorted([c, ANIO_CONTACTO, f"{factores_america[region]:.6f}"]
-                          for region, (_, codigos) in DENEVAN.items() if region in factores_america
-                          for c in codigos if c in series))
-    escribir_filas(rutas.natalidad, ["codigo", "anio", "tasa_por_mil"], filas_natalidad)
-    escribir_dicts(rutas.paises, columnas, paises)
-    escribir_filas(rutas.datos_detalle, ["codigo", "columna", "anio", "fuente"], detalle)
-
-    print(f"poblacion_larga.csv: {len(filas_larga)} filas; sin serie: {lista(sin_serie)}; "
-          f"con puntos de Clio-Infra: {len(con_clio)}; Clio-Infra descartada en el empalme: "
-          f"{lista(clio_descartada)}; extendidas con su región hasta {ANIO_POBLACION}: "
-          f"{lista(extendidas, 'ninguna')}; desde su poblamiento, sin nada antes: "
-          f"{lista(poblados)}; América hasta {ANIO_CONTACTO} ajustada a Denevan: "
-          + ", ".join(f"{r} x{f:.2f}" for r, f in factores_america.items()))
-    print(f"natalidad.csv: {len(filas_natalidad)} filas; sin tasa de Gapminder (qué usan): "
-          f"{lista(sin_natalidad)}")
-    print(f"paises.csv: población {ANIO_POBLACION} sin dato (vacía): {lista(sin_pob)}")
-    print(f"población del Banco Mundial (sin dato en OWID): {lista(con_poblacion_bm)}; "
-          f"de Gapminder, solo para la serie larga: {lista(con_poblacion_gapminder)}")
-    print(f"paises.csv: emigrantes {ANIO_EMIGRANTES} sin dato (vacío): {lista(sin_emigrantes)}")
-    print("paises.csv: sin dato desde " + str(ANIO_MINIMO_GOBERNANZA) + " (vacío): "
-          + "; ".join(f"{columna} {len(faltan)}" for columna, faltan in sin_gobernanza.items()))
-    print(f"paises.csv: PIB PPA {ANIO_PIB_PPA} sin dato (vacío): {lista(sin_pib)}")
-    print(f"paises.csv: PIB nominal sin dato desde {ANIO_PIB_NOMINAL_MINIMO} (vacío): "
-          f"{lista(sin_nominal)}; de un año anterior a {ANIO_PIB_NOMINAL}: "
-          f"{lista(nominal_anterior)}")
-    print(f"paises.csv: IDH sin dato (vacío): {lista(sin_idh)}")
-    print(f"paises.csv: alfabetización sin dato desde {ANIO_MINIMO_ALFABETIZACION} (vacío): "
-          f"{len(sin_alfabetizacion)} países; internet sin dato desde {ANIO_MINIMO_INTERNET}: "
-          f"{lista(sin_internet)}")
+    filas_larga = escribir_resultados(rutas, columnas, paises, series, factores_america, filas_natalidad, detalle)
+    imprimir_resumen(filas_larga, filas_natalidad, factores_america, avisos, faltan, fuentes)
 
 
 if __name__ == "__main__":
