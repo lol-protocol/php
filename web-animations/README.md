@@ -17,11 +17,13 @@ Cada animación también se puede abrir sola, por ejemplo
 
 ```
 web-animations/
+├── data/
+│   └── catalog.js                     Metadatos de las 36 animaciones (data estática, sin lógica propia
+│                                      más allá de 2 getters)
 ├── src/
 │   ├── animations/
 │   │   ├── index.html                 Galería
 │   │   ├── dashboard-interactive.js   Copiar código y modal de detalles
-│   │   ├── data.js                    Metadatos de las 36 animaciones
 │   │   └── animacion-<id>.{html,css,js}
 │   └── helpers/
 │       ├── common.css                 GENERADO (bin/build-common.js) — variables, clases base y keyframes
@@ -59,6 +61,10 @@ web-animations/
 arriba). Lo escribe `python3 .github/scripts/manifiesto.py web-animations` (desde la raíz del
 repo); `--comprobar` dice si quedó desactualizado. Las descripciones se conservan entre corridas.
 
+`data/` separa la data estática del proyecto (hoy solo `catalog.js`, los metadatos de las 36
+animaciones) del código en `src/`: no tiene lógica propia más allá de dos getters chicos
+(`getAllAnimations`, `getAnimationById`) que leen ese catálogo.
+
 `src/helpers/common.js` y `common.css` son los únicos archivos que las 36 animaciones cargan
 (`<script src="../helpers/common.js">`, `<link href="../helpers/common.css">`): no cambies su
 nombre ni su ruta. Su contenido se escribe desde `src/helpers/common/`; tras tocar algo ahí, `node
@@ -89,8 +95,8 @@ const toggle = new AnimationToggle('.mi-elemento');
 Para animaciones que no se pausan por CSS (loops de física, emisores de
 partículas, secuencias) hay subclases en `common.js`: `ParticleEmitterToggle`
 y `SequenceToggle`, o `AnimationToggle()` sin selector combinado con un
-`AnimationManager`. Después, agregar la entrada en `data.js` para que aparezca
-en la galería.
+`AnimationManager`. Después, agregar la entrada en `data/catalog.js` para que
+aparezca en la galería.
 
 ## Tests
 
@@ -103,7 +109,7 @@ npm test
 bin/build-common.js --comprobar` (sin navegador): que `common.js` esté al día
 con sus módulos en `src/helpers/common/`. Después
 `tests/gallery-metadata.mjs` (sin navegador): cada animación se nombra en tres
-lugares, la tarjeta de la galería (`data.js`), la propia página (su `<title>`,
+lugares, la tarjeta de la galería (`data/catalog.js`), la propia página (su `<title>`,
 su encabezado y su descripción) y la tabla de más abajo, y los tres tienen que
 hablar de la misma animación; además, la dificultad de cada tarjeta tiene que
 tener color en el modal de detalles. Después `tests/smoke.mjs` abre las 37

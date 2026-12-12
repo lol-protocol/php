@@ -1,4 +1,4 @@
-// Cada animación se nombra en tres lugares que tienen que hablar de lo mismo: la tarjeta de la galería (src/animations/data.js,
+// Cada animación se nombra en tres lugares que tienen que hablar de lo mismo: la tarjeta de la galería (data/catalog.js,
 // la que abre la página), la propia página (su <title>, su encabezado y su descripción) y la tabla del README. Una tarjeta que
 // describe otra animación que la que abre es un error que ninguna otra prueba ve: las páginas cargan bien y los botones andan.
 //
@@ -13,8 +13,8 @@ const dirAnimaciones = join(raiz, 'src', 'animations');
 const problemas = [];
 const falla = (msg) => problemas.push(msg);
 
-// ---- data.js: es un script con `const animationsData = {...}`, no un módulo; se evalúa aparte.
-const datos = vm.runInNewContext(`${readFileSync(join(dirAnimaciones, 'data.js'), 'utf8')}\nanimationsData;`);
+// ---- data/catalog.js: es un script con `const animationsData = {...}`, no un módulo; se evalúa aparte.
+const datos = vm.runInNewContext(`${readFileSync(join(raiz, 'data', 'catalog.js'), 'utf8')}\nanimationsData;`);
 const grupos = Object.entries(datos);
 const entradas = grupos.flatMap(([grupo, g]) => g.animations.map(a => ({ ...a, grupo })));
 
@@ -31,9 +31,9 @@ const paginas = readdirSync(dirAnimaciones).filter(f => /^animacion-[a-z]+\.html
     .map(f => f.replace(/^animacion-|\.html$/g, ''));
 const idsDeDatos = entradas.map(a => a.id);
 const repetidos = idsDeDatos.filter((id, i) => idsDeDatos.indexOf(id) !== i);
-if (repetidos.length) falla(`data.js: ids repetidos: ${repetidos.join(', ')}`);
-for (const id of paginas.filter(id => !idsDeDatos.includes(id))) falla(`animacion-${id}.html no tiene tarjeta en data.js`);
-for (const id of idsDeDatos.filter(id => !paginas.includes(id))) falla(`data.js tiene la tarjeta «${id}» pero no existe animacion-${id}.html`);
+if (repetidos.length) falla(`catalog.js: ids repetidos: ${repetidos.join(', ')}`);
+for (const id of paginas.filter(id => !idsDeDatos.includes(id))) falla(`animacion-${id}.html no tiene tarjeta en catalog.js`);
+for (const id of idsDeDatos.filter(id => !paginas.includes(id))) falla(`catalog.js tiene la tarjeta «${id}» pero no existe animacion-${id}.html`);
 
 const MINIMO_DESCRIPCION = 2; // palabras en común entre la descripción de la tarjeta y la de la página
 for (const a of entradas.filter(a => paginas.includes(a.id))) {
@@ -63,12 +63,12 @@ const filasDeTabla = tabla.split('\n').filter(l => l.startsWith('|')).slice(2); 
 const filas = filasDeTabla.map(l => l.match(/^\|[^|]*\|\s*([A-Z]{1,2})\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|$/))
     .filter(Boolean).map(m => ({ id: m[1].toLowerCase(), titulo: m[2], categoria: m[3] }));
 if (filas.length !== filasDeTabla.length) falla(`README: ${filasDeTabla.length - filas.length} fila(s) de la tabla de animaciones no tienen el formato | grupo | ID | título | categoría |`);
-if (filas.length !== entradas.length) falla(`README: la tabla de animaciones tiene ${filas.length} filas y data.js ${entradas.length} animaciones`);
+if (filas.length !== entradas.length) falla(`README: la tabla de animaciones tiene ${filas.length} filas y catalog.js ${entradas.length} animaciones`);
 for (const f of filas) {
     const a = entradas.find(e => e.id === f.id);
-    if (!a) { falla(`README: la fila «${f.id.toUpperCase()}» no existe en data.js`); continue; }
+    if (!a) { falla(`README: la fila «${f.id.toUpperCase()}» no existe en catalog.js`); continue; }
     if (a.title !== f.titulo || a.category !== f.categoria) {
-        falla(`README: «${f.id.toUpperCase()}» dice «${f.titulo}» (${f.categoria}) y data.js «${a.title}» (${a.category})`);
+        falla(`README: «${f.id.toUpperCase()}» dice «${f.titulo}» (${f.categoria}) y catalog.js «${a.title}» (${a.category})`);
     }
 }
 

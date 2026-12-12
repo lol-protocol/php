@@ -60,7 +60,7 @@ Valida los 36 archivos de animaciones:
 | Index Test | Página de galería | ✅ |
 | Resources Test | Archivos CSS/JS | ✅ |
 | CSS Test | Validación de CSS | ✅ |
-| Data Test | Archivo data.js | ✅ |
+| Data Test | Archivo catalog.js | ✅ |
 | Documentation Test | Documentos | ✅ |
 
 **Archivo**: `animation-validation.js`  

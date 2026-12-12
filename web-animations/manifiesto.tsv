@@ -1,7 +1,8 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
-README.md	Animaciones Web	172	151	Markdown			no	no		n/a	📄
+README.md	Animaciones Web	178	156	Markdown			no	no		n/a	📄
 bin/build-common.js	Arma src/helpers/common.js (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	49	33	JavaScript	Node >=22	75	sí	no		no	💬
+data/catalog.js	Datos de todas las 36 animaciones	362	357	JavaScript	Node >=22	70	sí	no	🎬🚀⚡	sí	💬🧪📏🔣
 docs/analysis/errors_found.md	Errores encontrados y su estado	32	25	Markdown			no	no		n/a	📄
 docs/guides/dry-guide.md	📐 Guía DRY - Reduciendo Duplicación de Código	361	278	Markdown			no	no	📐	n/a	📄🔣
 docs/guides/modulos.md	📦 Guía de Módulos - Arquitectura Refactorizada	269	215	Markdown			no	no	📦📝🔄🎯📋📂	n/a	📄🔣
@@ -114,7 +115,6 @@ src/animations/animacion-z.css	Estilos y @keyframes de «Zoom Infinito»	61	54	C
 src/animations/animacion-z.html	Página de la animación Z) Zoom Infinito: Efecto de zoom infinito con capas anidadas	28	26	HTML		65	no	no		no	📏
 src/animations/animacion-z.js	AnimationToggle para `.zoom-layer` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
 src/animations/dashboard-interactive.js	Copiar código y modal de detalles	187	156	JavaScript	Node >=22	70	sí	no	✅❌📝📊🏷️⚙📋💻🔗	sí	💬🧪📏🔣
-src/animations/data.js	Metadatos de las 36 animaciones	362	357	JavaScript	Node >=22	70	sí	no	🎬🚀⚡	sí	💬🧪📏🔣
 src/animations/index.html	Galería interactiva de las 36 animaciones: búsqueda, filtros por grupo/categoría, tarjetas con 'Copiar iframe' y modal de detalles	689	598	HTML		70	sí	no	🎬📁🎯⚙️✅🔍🚀⚡🎨📚📦📖📋	sí	💬🧪📏🔣
 src/helpers/animation-templates.js	Plantillas para generar animaciones nuevas	137	105	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/helpers/common.css	Variables, clases base y keyframes compartidos	218	174	CSS		80	sí	no		sí	💬🧪📏
