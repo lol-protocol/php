@@ -17,7 +17,9 @@ class PrivacidadSinAtajosTest extends TestCase
 {
     /** Where the real tables are read, and why that cannot leak (file => [how many, why]). */
     private const PERMITIDAS = [
-        'src/Support/Privacidad.php' => [9, 'builds the masked views and the hidden/visible conditions everything else uses'],
+        'src/Support/Privacidad/Presuncion.php' => [2, 'builds the hidden/visible conditions everything else uses: it asks of the real tables whether she has her own death or belongs to a public colección'],
+        'src/Support/Privacidad/VistasEnmascaradas.php' => [6, 'builds the masked views that REPLACE personas, sucesos and registros, so it has to read the real tables to mask them'],
+        'src/Support/Privacidad/EventosVisibles.php' => [1, 'the subquery of a visible persona\'s own birth or death: it reads the event and returns only its year when a hidden participant is in it'],
         'src/Repositories/Genealogy/PersonaRepository.php' => [13, 'walks parent/child ids; every row it returns is joined to personas() (masked) before it is shown, and buscar() asks sqlVisible() of the real table'],
         'src/Repositories/Genealogy/RectificacionRepository.php' => [2, 'the owner\'s tool to correct one field of a persona by id (bin/persona.php rectificar): it reads her real row to change it and to say whether the change hides her, and never serves a page'],
         'src/Repositories/Genealogy/EntregaRepository.php' => [1, 'asks whether the persona exists before making her a delivery (bin/persona.php entrega, the owner\'s tool); what the page shows comes through SupresionRepository::acceso(), already listed'],
