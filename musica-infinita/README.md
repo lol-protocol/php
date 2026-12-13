@@ -133,7 +133,14 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/dsp.js` | Los instrumentos propios: filtros, síntesis aditiva, Karplus-Strong, recetas de cada instrumento y de la batería, y la respuesta al impulso de la reverberación. |
 | `js/sintetizador.js` | Motor de Web Audio: toca los instrumentos propios y la SoundFont, y la mezcla. Solo navegador. |
 | `js/visual-puro.js` | Lo que las visualizaciones calculan sin dibujar: ajustes de la MilkDrop (validación, importación, estilos), partículas, proyección 3D, barras del espectro y lluvia de notas. |
-| `js/visualizador.js` | Las diez visualizaciones. Solo navegador. |
+| `js/visualizador.js` | Las diez visualizaciones: la clase (estado, ajustes, bucle y elección de modo). Solo navegador. |
+| `js/visual-analizador.js` | Dibujo del espectro clásico, el osciloscopio y la cascada. |
+| `js/visual-notas.js` | Dibujo de la lluvia de notas y las partículas. |
+| `js/visual-radial.js` | Dibujo del espectro circular y el caleidoscopio de ondas. |
+| `js/visual-3d.js` | Dibujo del Lissajous 3D y el túnel de anillos. |
+| `js/visual-milkdrop.js` | MilkDrop en canvas 2D (respaldo), paso entre ajustes y forma de la onda. |
+| `js/visual-shaders.js` | Shaders de la MilkDrop en WebGL2 y el compilador de programas. |
+| `js/visual-milkdrop-gl.js` | MilkDrop en WebGL2: programas, texturas y cada cuadro. |
 | `js/panel-visual.js` | El panel de ajustes de la MilkDrop. Solo navegador. |
 | `js/sesiones.js` | Favoritos, historial, listas de reproducción y la exportación e importación de la sesión: validación, topes, fusión y elección del siguiente elemento. Funciones puras. |
 | `js/panel-sesiones.js` | El panel de sesiones y el reproductor de listas. Solo navegador. |
