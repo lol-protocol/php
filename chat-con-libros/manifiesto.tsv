@@ -57,28 +57,36 @@ docs/flujo-carga-e-indexado.mmd	🧭	diagrama	flujo-carga-e-indexado.mmd	Cómo s
 docs/flujo-pregunta.mmd	🧭	diagrama	flujo-pregunta.mmd	El camino de una pregunta hasta su respuesta con citas.	Mermaid	-	50	47	1	1999	A	100	-	-	-	-	-	-	no	-	113	🏆
 docs/medicion.md	🧭	diagrama	medicion.md	Medición con libros reales.	Markdown	-	63	46	0	6976	A	100	-	-	-	-	-	-	no	-	750	🏆
 docs/pruebas-y-ci.mmd	🧭	diagrama	pruebas-y-ci.mmd	Pruebas, vectores compartidos y workflow de CI.	Mermaid	-	28	23	1	923	A	100	-	-	-	-	-	-	no	-	120	🏆
-java/	📁	carpeta	java	Port a Java de la búsqueda, con su terminal y sus pruebas (solo la biblioteca estándar).	Java	-	2109	1762	161	103334	A	98	-	-	-	-	-	-	-	-	235	
-java/pruebas/	📁	carpeta	pruebas	Pruebas del port a Java.	Java	-	685	618	19	46919	A	92	-	-	-	-	-	-	-	-	235	
-java/pruebas/chatlibros/	📁	carpeta	chatlibros	Paquete de las pruebas del port a Java.	Java	-	685	618	19	46919	A	92	-	-	-	-	-	-	-	-	235	
-java/pruebas/chatlibros/EjecutarPruebas.java	🧪	prueba	EjecutarPruebas.java	Corre las pruebas del port a Java: contadores, ayudantes y secciones que atrapan excepciones como FALLA.	Java	16	131	107	10	5480	A	100	si	no	no	no	no	-	no	0	139	🏆💬
+java/	📁	carpeta	java	Port a Java de la búsqueda, con su terminal y sus pruebas (solo la biblioteca estándar).	Java	-	2308	1895	193	111480	A	97	-	-	-	-	-	-	-	-	235	
+java/pruebas/	📁	carpeta	pruebas	Pruebas del port a Java.	Java	-	724	649	20	49531	A	92	-	-	-	-	-	-	-	-	235	
+java/pruebas/chatlibros/	📁	carpeta	chatlibros	Paquete de las pruebas del port a Java.	Java	-	724	649	20	49531	A	92	-	-	-	-	-	-	-	-	235	
+java/pruebas/chatlibros/EjecutarPruebas.java	🧪	prueba	EjecutarPruebas.java	Corre las pruebas del port a Java: contadores, ayudantes y secciones que atrapan excepciones como FALLA.	Java	16	132	108	10	5628	A	92	si	no	no	no	no	-	no	0	146	🏆💬
 java/pruebas/chatlibros/PruebasBusqueda.java	🧪	prueba	PruebasBusqueda.java	Pruebas de los vectores, la codificación de los archivos y la evaluación de la búsqueda en Java.	Java	16	86	79	1	5768	A	92	si	no	no	no	no	-	no	0	181	🏆💬
-java/pruebas/chatlibros/PruebasIdiomas.java	🧪	prueba	PruebasIdiomas.java	Pruebas de idiomas, libros y respuestas por idioma y preguntas en otro idioma en Java.	Java	16	261	249	1	22291	B	85	si	no	no	no	si	-	no	0	235	💬📂
+java/pruebas/chatlibros/PruebasIdiomas.java	🧪	prueba	PruebasIdiomas.java	Pruebas de idiomas, libros y respuestas por idioma y preguntas en otro idioma en Java.	Java	16	261	249	1	22501	B	85	si	no	no	no	si	-	no	0	235	💬📂
+java/pruebas/chatlibros/PruebasModulos.java	🧪	prueba	PruebasModulos.java	Parte de EjecutarPruebas: las clases que salieron de Idioma, Libro y Conversador, probadas una por una.	Java	9	38	30	1	2254	A	100	si	no	no	no	no	-	no	0	131	🏆💬
 java/pruebas/chatlibros/PruebasNucleo.java	🧪	prueba	PruebasNucleo.java	Pruebas de normalización, libro, sinónimos, índice y conversador en Java.	Java	11	103	94	1	7753	A	92	si	no	no	no	no	-	no	0	158	🏆💬
 java/pruebas/chatlibros/PruebasTerminal.java	🧪	prueba	PruebasTerminal.java	Prueba Chat (en otro proceso, por su System.exit) y Datos: argumentos, errores, acentos y una conversación.	Java	16	104	89	6	5627	A	92	si	no	no	no	si	-	no	0	153	🏆💬📂
-java/src/	📁	carpeta	src	Fuentes del port a Java.	Java	-	1424	1144	142	56415	A	100	-	-	-	-	-	-	-	-	138	
-java/src/chatlibros/	📁	carpeta	chatlibros	Paquete chatlibros del port a Java.	Java	-	1424	1144	142	56415	A	100	-	-	-	-	-	-	-	-	138	
+java/src/	📁	carpeta	src	Fuentes del port a Java.	Java	-	1584	1246	173	61949	A	99	-	-	-	-	-	-	-	-	146	
+java/src/chatlibros/	📁	carpeta	chatlibros	Paquete chatlibros del port a Java.	Java	-	1584	1246	173	61949	A	99	-	-	-	-	-	-	-	-	146	
+java/src/chatlibros/BuscadorDePasajes.java	☕	codigo	BuscadorDePasajes.java	Port de src/Busqueda/BuscadorDePasajes.php (la parte simple): qué pasajes del libro se parecen a una pregunta, con sus sinónimos y las equivalencias entre idiomas.	Java	7	60	41	13	2254	A	100	si	no	no	no	no	si	no	0	124	🏆💬🧪
 java/src/chatlibros/Chat.java	☕	codigo	Chat.java	Chat en la terminal con un libro (equivale a bin/chat.php, sin IA).	Java	11	81	66	9	3699	A	100	si	no	no	no	no	si	no	0	136	🏆💬🧪
-java/src/chatlibros/Conversador.java	☕	codigo	Conversador.java	Responde citando pasajes del libro, en el idioma del libro (port de Conversador.php).	Java	16	221	169	31	9414	A	100	si	no	no	no	no	si	no	0	125	🏆💬🧪
+java/src/chatlibros/Cjk.java	☕	codigo	Cjk.java	Port de src/Texto/Cjk.php: chino y japonés no tienen espacios, así que cada carácter y cada par seguido es un término.	Java	16	69	60	1	2264	A	100	si	no	no	no	no	si	no	0	125	🏆💬🧪
+java/src/chatlibros/Conversador.java	☕	codigo	Conversador.java	Responde citando pasajes del libro, en el idioma del libro (port de Conversador.php).	Java	16	142	104	22	5783	A	100	si	no	no	no	no	si	no	0	121	🏆💬🧪
 java/src/chatlibros/Datos.java	☕	codigo	Datos.java	Ubica la carpeta datos/ del proyecto.	Java	11	14	9	2	466	A	100	si	no	no	no	no	si	no	0	130	🏆💬🧪
+java/src/chatlibros/DetectorDeIdioma.java	☕	codigo	DetectorDeIdioma.java	Port de src/Texto/DetectorDeIdioma.php: qué idioma tiene un texto, por su escritura y, en alfabeto latino, por sus palabras vacías.	Java	16	148	128	9	5914	A	100	si	no	no	no	no	si	no	0	138	🏆💬🧪
 java/src/chatlibros/Equivalencias.java	☕	codigo	Equivalencias.java	Port de Equivalencias.php: términos comunes entre idiomas.	Java	9	111	91	11	4432	A	100	si	no	no	no	no	si	no	0	138	🏆💬🧪
-java/src/chatlibros/Idioma.java	☕	codigo	Idioma.java	Port de Idioma.php: perfil de un idioma leído de datos/idiomas/.	Java	16	468	394	31	18439	A	100	si	no	no	no	no	si	no	0	130	🏆💬🧪
+java/src/chatlibros/Idioma.java	☕	codigo	Idioma.java	Port de Idioma.php: perfil de un idioma leído de datos/idiomas/.	Java	9	215	166	21	8253	A	92	si	no	no	no	no	si	no	0	146	🏆💬🧪
 java/src/chatlibros/Indice.java	☕	codigo	Indice.java	Port de Indice.php: TF-IDF con similitud coseno.	Java	16	81	68	7	3034	A	100	si	no	no	no	no	si	no	0	102	🏆💬🧪
-java/src/chatlibros/Libro.java	☕	codigo	Libro.java	Port de Libro.php: libro dividido en pasajes con capítulo e idioma.	Java	16	163	139	8	6419	A	100	si	no	si	no	no	si	no	0	132	🏆💬⚠️🧪
+java/src/chatlibros/Intenciones.java	☕	codigo	Intenciones.java	Port de src/Texto/Intenciones.php: qué se le está diciendo al libro, según las frases del perfil del idioma.	Java	7	47	40	2	1847	A	92	si	no	no	no	no	si	no	0	146	🏆💬🧪
+java/src/chatlibros/Libro.java	☕	codigo	Libro.java	Port de Libro.php: libro dividido en pasajes con capítulo e idioma.	Java	16	36	24	7	1360	A	100	si	no	si	no	no	si	no	0	121	🏆💬⚠️🧪
 java/src/chatlibros/Lineas.java	☕	codigo	Lineas.java	Port de Lineas.php: partir texto en líneas útiles y en campos por tabuladores.	Java	11	55	39	8	1960	A	100	si	no	no	no	no	si	no	0	126	🏆💬🧪
 java/src/chatlibros/Normalizador.java	☕	codigo	Normalizador.java	Port de src/Texto/Normalizador.php: atajos para normalizar un texto sin tener a mano un Idioma.	Java	8	80	53	17	3281	A	100	si	no	no	no	si	si	no	0	133	🏆💬📂🧪
 java/src/chatlibros/Pasaje.java	☕	codigo	Pasaje.java	Un párrafo del libro y el capítulo en que está.	Java	16	5	3	1	135	A	100	si	no	no	no	no	si	no	0	54	🏆💬🧪
 java/src/chatlibros/Plegado.java	☕	codigo	Plegado.java	Port de Plegado.php: letras sin marcas, con la misma tabla que PHP.	Java	8	49	39	5	1643	A	100	si	no	no	no	no	si	no	0	124	🏆💬🧪
+java/src/chatlibros/Raiz.java	☕	codigo	Raiz.java	Port de src/Texto/Raiz.php: raíz muy simple de una palabra, con las reglas del perfil del idioma.	Java	8	67	54	7	2930	A	100	si	no	no	no	no	si	no	0	125	🏆💬🧪
+java/src/chatlibros/RespuestasDeReglas.java	☕	codigo	RespuestasDeReglas.java	Port de src/Chat/RespuestasDeReglas.php: lo que se contesta sin buscar en el contenido (vacía, saludo, ayuda, autor, título y resumen), en el idioma en que se entendió la pregunta.	Java	14	85	63	14	3689	A	100	si	no	no	no	no	si	no	0	127	🏆💬🧪
 java/src/chatlibros/Sinonimos.java	☕	codigo	Sinonimos.java	Port de Sinonimos.php: grupos de sinónimos para ampliar la pregunta.	Java	11	96	74	12	3493	A	100	si	no	no	no	no	si	no	0	121	🏆💬🧪
+java/src/chatlibros/TextoPlano.java	☕	codigo	TextoPlano.java	Port de src/Libros/TextoPlano.php: lee un libro en texto plano.	Java	16	143	124	5	5512	A	100	si	no	no	no	no	si	no	0	132	🏆💬🧪
 pruebas/	📁	carpeta	pruebas	Pruebas en PHP, consultas y vectores compartidos con Java, y evaluaciones por idioma.	JSON+PHP+TSV+texto	-	2150	1895	134	179384	B	87	-	-	-	-	-	-	-	-	462	
 pruebas/datos/	📁	carpeta	datos	Los datos de las pruebas: vectores de paridad con Java, evaluaciones, consultas y libros reales.	JSON+TSV+texto	-	480	455	25	40400	-	-	-	-	-	-	-	-	-	-	368	
 pruebas/datos/consultas.txt	🗂️	dato	consultas.txt	Preguntas de las que salen los vectores de prueba.	texto	-	12	12	0	230	A	100	-	-	-	-	-	-	no	-	24	🏆
