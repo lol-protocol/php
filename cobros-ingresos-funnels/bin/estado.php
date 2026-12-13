@@ -36,7 +36,7 @@ TEXTO;
 
 // A mano y no con getopt(): getopt ignora en silencio "--carpeta=" vacio (ver bin/respaldar.php).
 $carpeta = null;
-foreach (array_slice($argv, 1) as $argumento) {
+foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argumento) {
     if ($argumento === '--ayuda') {
         echo USO;
         exit(0);
