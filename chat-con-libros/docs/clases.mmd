@@ -140,6 +140,16 @@ classDiagram
         +paraLibro(titulo, autor) string
         +mensajes(pregunta, pasajes, historial) list
     }
+    class CapitulosDeGutenberg {
+        +partir(lineas) list
+    }
+    class CarpetaDeCopias {
+        +leer(clave) string?
+        +guardar(clave, json) void
+    }
+    class ListaDeLibros {
+        +armar(biblioteca, hayGenerador) array
+    }
     class Normalizador {
         +texto(s) string
         +terminos(s, idioma) list~string~
@@ -189,6 +199,9 @@ classDiagram
     Libro ..> Epub : si es .epub
     Libro ..> TextoPlano : si es texto
     Epub ..> XhtmlAPasajes : lee cada capítulo
+    Gutenberg ..> CapitulosDeGutenberg : parte el cuerpo
+    CacheDeTerminos --> CarpetaDeCopias : guarda con cuidado
+    Api ..> ListaDeLibros : la lista de la página
     Epub ..> ZipDeEpub : lee el zip con topes
     Epub ..> TablaDeContenido : títulos de capítulo
     Biblioteca ..> CarpetaDeLibros : qué libros hay

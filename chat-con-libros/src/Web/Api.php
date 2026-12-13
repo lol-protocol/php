@@ -76,33 +76,7 @@ final class Api
     /** @return RespuestaHttp */
     private function listar(): array
     {
-        $biblioteca = $this->biblioteca();
-        $libros = [];
-        foreach ($biblioteca->ids() as $id) {
-            try {
-                $libro = $biblioteca->cargar($id);
-            } catch (\RuntimeException $e) {
-                // Un EPUB que no se puede leer no tumba la lista: aparece con su motivo y no se puede elegir.
-                $libros[] = ['id' => $id, 'titulo' => basename($id), 'autor' => '', 'idioma' => 'es', 'estilos' => false, 'pasajes' => 0, 'libros' => 0, 'error' => $e->getMessage()];
-                continue;
-            }
-            $libros[] = [
-                'id' => $id, 'titulo' => $libro->titulo, 'autor' => $libro->autor,
-                'idioma' => Idioma::cargar($libro->idioma)->codigo, 'estilos' => $biblioteca->modernizador($id) !== null,
-                'pasajes' => count($libro->pasajes), 'libros' => count($libro->obras),
-            ];
-        }
-        $motivo = $this->generador !== null ? null : GeneradorClaude::motivoNoDisponible();
-        // Los textos de la página, en cada idioma que aparece (y en español, que es el de respaldo).
-        $textos = [Idioma::PREDETERMINADO => Idioma::predeterminado()->textosWeb()];
-        foreach ($libros as $l) {
-            $textos[$l['idioma']] ??= Idioma::cargar($l['idioma'])->textosWeb();
-        }
-        return ['codigo' => 200, 'cuerpo' => [
-            'libros' => $libros,
-            'textos' => $textos,
-            'ia' => ['disponible' => $motivo === null, 'motivo' => $motivo],
-        ]];
+        return ['codigo' => 200, 'cuerpo' => ListaDeLibros::armar($this->biblioteca(), $this->generador !== null)];
     }
 
     /**
