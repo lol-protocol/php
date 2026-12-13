@@ -147,7 +147,13 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/planificador.js` | Cuánto se programa por delante, los tramos de la exportación y los nombres de archivo. |
 | `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
 | `js/exportar.js` | Grabación en vivo a FLAC y exportación a FLAC, WAV o MIDI. Solo navegador. |
-| `js/app.js` | Interfaz, biblioteca y reproducción. Solo navegador. |
+| `js/app.js` | Arranca la aplicación: expone `window.MusicaInfinita` (para las pruebas) y llama a `iniciarInterfaz` al cargar la página. Solo navegador. |
+| `js/app-estado.js` | El estado de la aplicación, los ajustes guardados y el espacio compartido `AppMusica`, donde cada `app-*.js` deja sus funciones. |
+| `js/app-biblioteca.js` | La biblioteca (ejemplos y MIDI propios), la lista del panel y la pista de melodía. |
+| `js/app-sonido.js` | SoundFont, generador, arranque del audio, planificación por bloques y paso entre secciones. |
+| `js/app-ajustes.js` | Leer y aplicar la configuración: favoritos, sesiones e importación. |
+| `js/app-pantalla.js` | Aviso, deslizadores, volumen, silencio, panel, descarga y pantalla completa. |
+| `js/app-interfaz.js` | Engancha los controles, el teclado y el arrastre de archivos; arranca la grabación y la exportación. |
 | `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), la guía para [probarla y ajustar el sonido](docs/AJUSTAR-EL-SONIDO.md), las capturas y el GIF de este README. |
 | `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba y las mutaciones con las que se dañan archivos a propósito. |
 | `eslint.config.cjs` | La configuración de ESLint (errores reales, no estilo). |
