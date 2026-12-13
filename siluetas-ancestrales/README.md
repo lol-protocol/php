@@ -297,3 +297,14 @@ Para un proyecto de genealogía conviene tratar la etnia como una **pista estad�
 - No hay siluetas de pueblos de los que no existan trajes en el catálogo: si una etnia no tiene atuendo propio para el año pedido, el generador usa el más cercano y lo avisa en `persona.avisos`.
 - Solo vistas de frente y de espalda, de pie. La pose casual varía lo que se puede ver de frente (inclinación, apoyo, brazo libre) y hay poses con la mano en el pecho, las manos juntas o los brazos cruzados, pero no hay giros de torso, sentados ni perfiles (vista lateral: hay un plan en [`docs/vista-lateral.md`](docs/vista-lateral.md)).
 - La **etnia** es una estimación estadística: sirve para ilustrar un linaje probable, no para afirmar cómo era una persona concreta.
+
+## Pendientes
+
+Por prioridad (de mayor a menor):
+
+1. **Referencias `fuente` reales** en atuendos y etnias: hoy no se inventa ninguna. Las pone una persona, cuando las tenga.
+2. **Vista lateral**: solo hay plan, sin código (ver [`docs/vista-lateral.md`](docs/vista-lateral.md)).
+3. **Más profundidad por país**: `node bin/cobertura.js --estado amarillo` lista dónde falta ropa propia.
+4. **Más poses y gestos**, y más atuendos infantiles y de personas mayores.
+5. **Hoja de contacto** con varias siluetas en un mismo SVG.
+6. **`pruebas/` en subcarpetas**: pide cambiar antes el comando de `CLAUDE.md` de la raíz (`node --test 'pruebas/*.test.js'`), en un PR aparte.

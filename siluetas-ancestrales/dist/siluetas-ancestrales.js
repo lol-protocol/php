@@ -2510,19 +2510,15 @@ Object.assign(__e, { anchosDelCuerpo });
 return __e;
 })();
 
-__m['src/figura/cuerpo/brazos'] = (() => {
+__m['src/figura/cuerpo/gestos-brazo'] = (() => {
 const __e = {};
-// Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.
-// Las coordenadas son relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
+// Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son
+// relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
 
 const { lerp } = __m['src/nucleo/numeros'];
 
-/**
- * Devuelve { 1: brazo, '-1': brazo } con la línea central, los anchos y el gesto de la mano de cada uno.
- * `grados0`: ángulo del brazo caído; `saludoLado`/`saludoLados`: quién saluda (ver `medidas`).
- */
-function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
-  // Brazos. Las coordenadas son relativas al eje (x positiva hacia afuera); `lado()` las espeja según el lado.
+/** Crea los gestos de brazo para un cuerpo. `ladoLibre`: el lado que lleva la pose especial (cintura, bolsillo). */
+function crearGestos({ w, y, H, pose, ladoLibre }) {
   const brazoY0 = y.hombro + H * 0.02;
   const S0 = [w.hombro - w.brazoSup * 0.95, brazoY0];
   const anchosBrazo = [w.brazoSup * 1.08, w.brazoSup, w.codo, ((w.codo + w.muneca) / 2) * 1.04, w.muneca];
@@ -2587,8 +2583,27 @@ function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
     const mun = [codo[0] + Lf * Math.sin(rad(pose.saludo.antebrazo)), codo[1] - Lf * Math.cos(rad(pose.saludo.antebrazo))];
     return { tipo: 'saludo', linea: [S0, mitad(S0, codo), codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, manoRot: pose.saludo.mano, dedos: pose.dedos };
   };
+  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoSaludo };
+}
 
+Object.assign(__e, { crearGestos });
+return __e;
+})();
+
+__m['src/figura/cuerpo/brazos'] = (() => {
+const __e = {};
+// Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.
+// Las coordenadas son relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
+
+const { crearGestos } = __m['src/figura/cuerpo/gestos-brazo'];
+
+/**
+ * Devuelve { 1: brazo, '-1': brazo } con la línea central, los anchos y el gesto de la mano de cada uno.
+ * `grados0`: ángulo del brazo caído; `saludoLado`/`saludoLados`: quién saluda (ver `medidas`).
+ */
+function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
   const ladoLibre = saludoLado ? -saludoLado : 1; // el brazo que lleva la pose especial (cintura, bolsillo)
+  const { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoSaludo } = crearGestos({ w, y, H, pose, ladoLibre });
   const anguloDe = (s) => (pose.angulos ? pose.angulos[s] : grados0);
   const brazos = {};
   // `pose.manos` ('juntas' o 'cruzados') ocupa los dos brazos, así que solo vale sin saludo.
@@ -4973,18 +4988,6 @@ Object.assign(__e, { prendaDeEspalda, prendasDeEspalda });
 return __e;
 })();
 
-__m['src/nucleo/texto'] = (() => {
-const __e = {};
-// Texto: escape para XML.
-
-function escapar(texto) {
-  return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
-
-Object.assign(__e, { escapar });
-return __e;
-})();
-
 __m['src/nucleo/patrones'] = (() => {
 const __e = {};
 // Patrones de tela como <pattern> de SVG. Cada uno recibe dos colores y una escala.
@@ -5127,6 +5130,18 @@ Object.assign(__e, { LARGOS, TIPOS, PARAMS, problemasDeParams, validarPrenda });
 return __e;
 })();
 
+__m['src/nucleo/texto'] = (() => {
+const __e = {};
+// Texto: escape para XML.
+
+function escapar(texto) {
+  return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+Object.assign(__e, { escapar });
+return __e;
+})();
+
 __m['src/dibujo/ayudas'] = (() => {
 const __e = {};
 // Ayudas del dibujo: contexto, hash, rutas y validación.
@@ -5236,6 +5251,21 @@ function degradadoDe({ id, hex, tipo, alto, espalda }) {
   return `<linearGradient id="${id}" x1="${espalda ? 1 : 0}" y1="0" x2="${espalda ? 0 : 1}" y2="0.22">${st(0, mezclar(hex, t.sombra, 0.12 * e))}${st(0.13, mezclar(hex, t.luz, 0.14))}${st(0.33, mezclar(hex, t.luz, 0.28 * e))}${st(0.58, hex)}${st(0.82, mezclar(hex, t.sombra, 0.3 * e))}${st(1, mezclar(hex, t.sombra, 0.52 * e))}</linearGradient>`;
 }
 
+/** Sombra suave de un grupo de formas, recortada a la silueta (`${pref}s`) y desplazada según la vista. */
+function sombraProyectadaDe(ids, { pref, alto, espalda }) {
+  return `<g clip-path="url(#${pref}s)" opacity="${alto ? 0.44 : 0.34}"><g filter="url(#${pref}-bl)" transform="translate(${espalda ? -3.5 : 3.5} 5)" fill="#1c0f0c">${ids.map((id) => `<use href="#${id}"/>`).join('')}</g></g>`;
+}
+
+/** Detalles (trazos, botones, ribetes): se dibujan tal cual; los marcados `suave` van desenfocados, como pliegues. */
+function detallesDe(lista, { W, plano, pref }) {
+  let duros = '', suaves = '';
+  for (const s of lista) {
+    const trazo = `<path${attr(trazoDe({ ...s, d: W(s.d) }))}/>`;
+    if (s.suave && !plano) suaves += trazo; else duros += trazo;
+  }
+  return duros + (suaves ? `<g filter="url(#${pref}-bs)">${suaves}</g>` : '');
+}
+
 /** `M`: medidas del cuerpo; `pref`: prefijo de ids de esta figura; `nivel`: 'minimo' | 'medio' | 'alto'; `contorno`: 'ninguno' | 'suave'. */
 function crearPintor({ M, pref, espalda, nivel, contorno }) {
   const alto = nivel === 'alto';
@@ -5253,8 +5283,7 @@ function crearPintor({ M, pref, espalda, nivel, contorno }) {
     return `url(#${id})`;
   };
 
-  const sombraProyectada = (ids) =>
-    `<g clip-path="url(#${pref}s)" opacity="${alto ? 0.44 : 0.34}"><g filter="url(#${pref}-bl)" transform="translate(${espalda ? -3.5 : 3.5} 5)" fill="#1c0f0c">${ids.map((id) => `<use href="#${id}"/>`).join('')}</g></g>`;
+  const sombraProyectada = (ids) => sombraProyectadaDe(ids, { pref, alto, espalda });
 
   /** Capa de formas: su sombra proyectada sobre lo de abajo y luego los rellenos con degradado. */
   const capa = (piezas, tipo = 'tela') => {
@@ -5275,15 +5304,7 @@ function crearPintor({ M, pref, espalda, nivel, contorno }) {
     return out;
   };
 
-  /** Detalles (trazos, botones, ribetes): se dibujan tal cual; los marcados `suave` van desenfocados, como pliegues. */
-  const detalles = (lista) => {
-    let duros = '', suaves = '';
-    for (const s of lista) {
-      const trazo = `<path${attr(trazoDe({ ...s, d: W(s.d) }))}/>`;
-      if (s.suave && !plano) suaves += trazo; else duros += trazo;
-    }
-    return duros + (suaves ? `<g filter="url(#${pref}-bs)">${suaves}</g>` : '');
-  };
+  const detalles = (lista) => detallesDe(lista, { W, plano, pref });
 
   /** Capas con relleno y trazos sueltos (cabello, barba, tocado). */
   const figuras = (lista, tipo, girar) => {
@@ -5443,6 +5464,42 @@ Object.assign(__e, { definicionesBase });
 return __e;
 })();
 
+__m['src/dibujo/ensamblar'] = (() => {
+const __e = {};
+// Ensamblado final del SVG: sombra en el suelo, definiciones, fondo, título, inclinación y reflejo de la vista de espalda.
+
+const { LIENZO } = __m['src/figura/cuerpo/cuerpo'];
+const { num } = __m['src/nucleo/numeros'];
+const { escapar } = __m['src/nucleo/texto'];
+const { definicionesBase } = __m['src/dibujo/definiciones'];
+
+/** Arma el `<svg>` con las capas ya dibujadas (`cuerpo`) y las definiciones (degradados, formas y recorte) del pintor. */
+function ensamblarSvg({ persona, M, cuerpo, pref, espalda, plano, fondo, ctx, degradados, caminos, idsSilueta }) {
+  const { cx } = M;
+  const suelo = plano ? '' : `<ellipse cx="${cx}" cy="${LIENZO.suelo + 1}" rx="${num(M.H * 0.2)}" ry="${num(M.H * 0.017)}" fill="url(#${pref}-su)"/>`;
+
+  const inclina = M.pose.inclinacion ?? 0;
+  const defs = [
+    ...definicionesBase(pref, espalda),
+    ...degradados.values(),
+    ...ctx.defs.values(),
+    ...caminos,
+    `<clipPath id="${pref}s">${idsSilueta.map((id) => `<use href="#${id}"/>`).join('')}</clipPath>`,
+  ].join('');
+  const bg = fondo && fondo !== 'ninguno' ? `<rect width="${LIENZO.ancho}" height="${LIENZO.alto}" fill="${escapar(fondo)}"/>` : '';
+  const titulo = persona.titulo ? `<title>${escapar(persona.titulo)}</title>` : '';
+  const desc = persona.descripcion ? `<desc>${escapar(persona.descripcion)}${espalda ? ' Vista de espalda.' : ''}</desc>` : '';
+  const figura0 = Math.abs(inclina) > 0.02 ? `<g transform="rotate(${num(inclina)} ${cx} ${LIENZO.suelo})">${cuerpo}</g>` : cuerpo;
+  // De espalda la figura es la del frente reflejada: su mano derecha queda a la derecha de quien mira.
+  const figura = espalda ? `<g data-vista="espalda" transform="translate(${LIENZO.ancho} 0) scale(-1 1)">${suelo}${figura0}</g>` : figura0;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LIENZO.ancho} ${LIENZO.alto}" role="img">${titulo}${desc}<defs>${defs}</defs>${bg}${espalda ? '' : suelo}${figura}</svg>`;
+  return svg;
+}
+
+Object.assign(__e, { ensamblarSvg });
+return __e;
+})();
+
 __m['src/dibujo/renderizar'] = (() => {
 const __e = {};
 // Dibuja una persona descrita por `generarPersona` como SVG.
@@ -5451,15 +5508,13 @@ const __e = {};
 // en el lado opuesto) y de sombras suaves que cada capa proyecta sobre las de abajo (la manga sobre el torso, la
 // cabeza sobre el cuello, el pelo sobre la frente). Cada forma se define una vez y se reutiliza con <use>.
 
-const { LIENZO, medidas } = __m['src/figura/cuerpo/cuerpo'];
+const { medidas } = __m['src/figura/cuerpo/cuerpo'];
 const { geometriaCabeza, PEINADOS, BARBAS, TOCADOS } = __m['src/figura/cabeza/cabeza'];
 const { PLANTILLAS } = __m['src/ropa/plantillas/index'];
 const { prendasDeEspalda } = __m['src/figura/espalda'];
-const { num } = __m['src/nucleo/numeros'];
-const { escapar } = __m['src/nucleo/texto'];
 const { crearPintor } = __m['src/dibujo/pintor'];
 const { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza } = __m['src/dibujo/capas'];
-const { definicionesBase } = __m['src/dibujo/definiciones'];
+const { ensamblarSvg } = __m['src/dibujo/ensamblar'];
 const { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto, rotarRuta, validarPersona } = __m['src/dibujo/ayudas'];
 
 
@@ -5505,24 +5560,7 @@ function renderizar(persona, opciones = {}) {
   const E = { M, G, persona, piel, espalda, prendas, peinado, barba, toc, girar, giraLista, sp, capa, detalles, figuras, colorPelo };
   const cuerpo = capasDetras(E) + capasPiel(E) + capasRopa(E) + capaSaludo(E) + capaBrazosAlFrente(E) + capasCabeza(E);
 
-  // --- Sombra en el suelo ---
-  const suelo = plano ? '' : `<ellipse cx="${cx}" cy="${LIENZO.suelo + 1}" rx="${num(M.H * 0.2)}" ry="${num(M.H * 0.017)}" fill="url(#${pref}-su)"/>`;
-
-  const inclina = M.pose.inclinacion ?? 0;
-  const defs = [
-    ...definicionesBase(pref, espalda),
-    ...degradados.values(),
-    ...ctx.defs.values(),
-    ...caminos,
-    `<clipPath id="${pref}s">${idsSilueta.map((id) => `<use href="#${id}"/>`).join('')}</clipPath>`,
-  ].join('');
-  const bg = fondo && fondo !== 'ninguno' ? `<rect width="${LIENZO.ancho}" height="${LIENZO.alto}" fill="${escapar(fondo)}"/>` : '';
-  const titulo = persona.titulo ? `<title>${escapar(persona.titulo)}</title>` : '';
-  const desc = persona.descripcion ? `<desc>${escapar(persona.descripcion)}${espalda ? ' Vista de espalda.' : ''}</desc>` : '';
-  const figura0 = Math.abs(inclina) > 0.02 ? `<g transform="rotate(${num(inclina)} ${cx} ${LIENZO.suelo})">${cuerpo}</g>` : cuerpo;
-  // De espalda la figura es la del frente reflejada: su mano derecha queda a la derecha de quien mira.
-  const figura = espalda ? `<g data-vista="espalda" transform="translate(${LIENZO.ancho} 0) scale(-1 1)">${suelo}${figura0}</g>` : figura0;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LIENZO.ancho} ${LIENZO.alto}" role="img">${titulo}${desc}<defs>${defs}</defs>${bg}${espalda ? '' : suelo}${figura}</svg>`;
+  const svg = ensamblarSvg({ persona, M, cuerpo, pref, espalda, plano, fondo, ctx, degradados, caminos, idsSilueta });
   return opciones.compacto ? compactar(svg) : svg;
 }
 
