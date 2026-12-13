@@ -126,7 +126,7 @@ nav button:focus-visible, .controles button:focus-visible {
 #ficha .categoria { margin: 0 0 8px; color: var(--texto-suave); font-size: .9rem; }
 #ficha dl {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: auto 1fr;
   gap: 6px 12px;
   margin: 0;
 }
