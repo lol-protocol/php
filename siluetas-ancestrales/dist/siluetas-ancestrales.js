@@ -3681,6 +3681,18 @@ function vueloSegunForma(forma, t) {
   }
 }
 
+/** Corta la lista de puntos en la altura `yHem`, interpolando el último tramo (y cerrando en el bajo si no llegó). */
+function cortarEnBajo(pts, yHem) {
+  const corte = [];
+  for (let i = 0; i < pts.length; i++) {
+    if (pts[i][1] < yHem) corte.push(pts[i]);
+    else { const a = corte[corte.length - 1] ?? pts[0], b = pts[i]; const t = (yHem - a[1]) / ((b[1] - a[1]) || 1); corte.push([lerp(a[0], b[0], limitar(t, 0,
+      1)), yHem]); break; }
+  }
+  if (corte[corte.length - 1][1] < yHem) corte.push([corte[corte.length - 1][0], yHem]);
+  return corte;
+}
+
 /** Mitad derecha del contorno de una prenda de torso, del escote al bajo. Devuelve también el perfil sin el bajo. */
 function perfilVestido(M, o) {
   const { w, y, H } = M;
@@ -3715,14 +3727,7 @@ function perfilVestido(M, o) {
       pts.push([w.cadera + d + vuelo * H * vueloSegunForma(forma, t), lerp(y.cadera, yHem, t)]);
     }
   }
-  // Cortar en el bajo.
-  const corte = [];
-  for (let i = 0; i < pts.length; i++) {
-    if (pts[i][1] < yHem) corte.push(pts[i]);
-    else { const a = corte[corte.length - 1] ?? pts[0], b = pts[i]; const t = (yHem - a[1]) / ((b[1] - a[1]) || 1); corte.push([lerp(a[0], b[0], limitar(t, 0,
-      1)), yHem]); break; }
-  }
-  if (corte[corte.length - 1][1] < yHem) corte.push([corte[corte.length - 1][0], yHem]);
+  const corte = cortarEnBajo(pts, yHem);
   const fin = corte[corte.length - 1];
   const sinBajo = corte.slice();
   const completo = corte.slice(0, -1).concat(puntosBajo(bajo, fin[0], fin[1], H));
@@ -4402,6 +4407,28 @@ const { mangas } = __m['src/ropa/plantillas/mangas'];
 const { adornosTorso } = __m['src/ropa/plantillas/adornos'];
 const { pliegues } = __m['src/ropa/plantillas/formas'];
 
+/** Ribete del frente, botones, pliegues y bordado del borde. `gapA`/`gapB`: separación del frente arriba y abajo. */
+function detallesDeFrente(M, p, k, per, gapA, gapB) {
+  const { H, y, cx } = M;
+  const prof = per.perfil;
+  const det = [];
+  if (p.ribete !== false && k.ribete) {
+    for (const s of [1, -1]) det.push(linea(`M${cx + s * gapA} ${y.hombro}L${cx + s * gapB} ${per.yBajo - 1}`, k.ribete, Math.max(2, H * 0.005), 1, { cap: 'butt' }));
+  }
+  if (p.botones) {
+    for (let i = 0; i < p.botones; i++) {
+      const yy = lerp(y.pecho + H * 0.06, Math.min(per.yBajo - H * 0.03, y.cintura + H * 0.08), i / Math.max(1, p.botones - 1));
+      det.push({ d: suavizar([[cx - 3.2, yy], [cx, yy + 3.2], [cx + 3.2, yy], [cx, yy - 3.2]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4),
+        sw: 0.8 });
+    }
+  }
+  if (p.pliegues) det.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
+  if (p.bordadoBorde) {
+    for (const s of [1, -1]) det.push(linea(`M${cx + s * (gapA + 4)} ${y.hombro + H * 0.03}L${cx + s * (gapB + 4)} ${per.yBajo - 3}`, k.detalle, 1.3, 0.9, { dash: '2 3' }));
+  }
+  return det;
+}
+
 /** Prendas abiertas por delante: chaleco, chaqueta, abrigo, levita, bolero, bata. */
 function chaqueta(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -4430,20 +4457,7 @@ function chaqueta(M, p, k, ctx) {
   partes.push(...m.partes); detalles.push(...m.detalles);
   const ad = adornosTorso(M, p, k, per, m.fins);
   partes.push(...ad.partes); detalles.push(...ad.detalles);
-  if (p.ribete !== false && k.ribete) {
-    for (const s of [1, -1]) detalles.push(linea(`M${cx + s * gapA} ${y.hombro}L${cx + s * gapB} ${per.yBajo - 1}`, k.ribete, Math.max(2, H * 0.005), 1, { cap: 'butt' }));
-  }
-  if (p.botones) {
-    for (let i = 0; i < p.botones; i++) {
-      const yy = lerp(y.pecho + H * 0.06, Math.min(per.yBajo - H * 0.03, y.cintura + H * 0.08), i / Math.max(1, p.botones - 1));
-      detalles.push({ d: suavizar([[cx - 3.2, yy], [cx, yy + 3.2], [cx + 3.2, yy], [cx, yy - 3.2]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4),
-        sw: 0.8 });
-    }
-  }
-  if (p.pliegues) detalles.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
-  if (p.bordadoBorde) {
-    for (const s of [1, -1]) detalles.push(linea(`M${cx + s * (gapA + 4)} ${y.hombro + H * 0.03}L${cx + s * (gapB + 4)} ${per.yBajo - 3}`, k.detalle, 1.3, 0.9, { dash: '2 3' }));
-  }
+  detalles.push(...detallesDeFrente(M, p, k, per, gapA, gapB));
   return { atras: ad.atras, partes, detalles };
 }
 
@@ -6301,6 +6315,17 @@ const { generarRopaNueva } = __m['src/generador/ropa-nueva'];
 
 
 
+/** Agrega a `estimaciones` lo que se dedujo de la etnia (piel, cabello, estatura, complexión y barba). */
+function estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones) {
+  if (!etnia) return;
+    const nombres = etnia.map((x) => x.e.nombre).join(' y ');
+    if (!opc.piel) estimaciones.push(`Piel: ${etnia.length > 1 ? `promedio de ${nombres}` : `rango habitual de ${nombres}`}, con variación individual.`);
+    if (!opc.cabello) estimaciones.push(`Cabello: color habitual de ${nombres}${edad > 45 ? ', con canas según la edad' : ''}.`);
+    if (opc.altura === undefined) estimaciones.push(`Estatura: unos ${Math.round(medidas(cuerpo).cm)} cm, estimada con el promedio de ${nombres}, la edad${anio !== undefined ? ' y el año' : ''}.`);
+    if (!opc.corpulencia) estimaciones.push(`Complexión: ${cuerpo.corpulencia}, la más frecuente en ${nombres}.`);
+    if (sexo === 'm' && edad >= 17 && opc.barba === undefined) estimaciones.push(`Barba: ${barbaId === 'ninguna' ? 'sin barba' : barbaId}, según la frecuencia en ${nombres}.`);
+}
+
 /**
  * Opciones (todas opcionales; una opción mal escrita lanza un Error, ver generador/validacion.js): semilla, sexo ('f'|'m'), edad (2 a 100),
  * corpulencia (nombre o número), altura (cm), postura, atuendo (id), region, anio, clase ('baja'|'media'|'alta'), etnia (id, lista,
@@ -6329,14 +6354,7 @@ function generarPersona(opc = {}) {
   const { estilo, barbaId, tocado, rostro } = armarCabeza(opc, atuendo, azar, { etnia, sexo, edad, pal });
   const cuerpo = armarCuerpo(opc, azar, { etnia, sexo, edad, anio });
 
-  if (etnia) {
-    const nombres = etnia.map((x) => x.e.nombre).join(' y ');
-    if (!opc.piel) estimaciones.push(`Piel: ${etnia.length > 1 ? `promedio de ${nombres}` : `rango habitual de ${nombres}`}, con variación individual.`);
-    if (!opc.cabello) estimaciones.push(`Cabello: color habitual de ${nombres}${edad > 45 ? ', con canas según la edad' : ''}.`);
-    if (opc.altura === undefined) estimaciones.push(`Estatura: unos ${Math.round(medidas(cuerpo).cm)} cm, estimada con el promedio de ${nombres}, la edad${anio !== undefined ? ' y el año' : ''}.`);
-    if (!opc.corpulencia) estimaciones.push(`Complexión: ${cuerpo.corpulencia}, la más frecuente en ${nombres}.`);
-    if (sexo === 'm' && edad >= 17 && opc.barba === undefined) estimaciones.push(`Barba: ${barbaId === 'ninguna' ? 'sin barba' : barbaId}, según la frecuencia en ${nombres}.`);
-  }
+  estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones);
   const decada = (n) => (n < 0 ? `${-n} a. C.` : `${n}`);
   return {
     semilla, titulo: vestirReal ? 'Vestuario a medida' : `${atuendo.nombre}`,

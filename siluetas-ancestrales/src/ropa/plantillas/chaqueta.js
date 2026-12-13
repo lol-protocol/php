@@ -10,6 +10,28 @@ import { mangas } from './mangas.js';
 import { adornosTorso } from './adornos.js';
 import { pliegues } from './formas.js';
 
+/** Ribete del frente, botones, pliegues y bordado del borde. `gapA`/`gapB`: separación del frente arriba y abajo. */
+function detallesDeFrente(M, p, k, per, gapA, gapB) {
+  const { H, y, cx } = M;
+  const prof = per.perfil;
+  const det = [];
+  if (p.ribete !== false && k.ribete) {
+    for (const s of [1, -1]) det.push(linea(`M${cx + s * gapA} ${y.hombro}L${cx + s * gapB} ${per.yBajo - 1}`, k.ribete, Math.max(2, H * 0.005), 1, { cap: 'butt' }));
+  }
+  if (p.botones) {
+    for (let i = 0; i < p.botones; i++) {
+      const yy = lerp(y.pecho + H * 0.06, Math.min(per.yBajo - H * 0.03, y.cintura + H * 0.08), i / Math.max(1, p.botones - 1));
+      det.push({ d: suavizar([[cx - 3.2, yy], [cx, yy + 3.2], [cx + 3.2, yy], [cx, yy - 3.2]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4),
+        sw: 0.8 });
+    }
+  }
+  if (p.pliegues) det.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
+  if (p.bordadoBorde) {
+    for (const s of [1, -1]) det.push(linea(`M${cx + s * (gapA + 4)} ${y.hombro + H * 0.03}L${cx + s * (gapB + 4)} ${per.yBajo - 3}`, k.detalle, 1.3, 0.9, { dash: '2 3' }));
+  }
+  return det;
+}
+
 /** Prendas abiertas por delante: chaleco, chaqueta, abrigo, levita, bolero, bata. */
 export function chaqueta(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -38,19 +60,6 @@ export function chaqueta(M, p, k, ctx) {
   partes.push(...m.partes); detalles.push(...m.detalles);
   const ad = adornosTorso(M, p, k, per, m.fins);
   partes.push(...ad.partes); detalles.push(...ad.detalles);
-  if (p.ribete !== false && k.ribete) {
-    for (const s of [1, -1]) detalles.push(linea(`M${cx + s * gapA} ${y.hombro}L${cx + s * gapB} ${per.yBajo - 1}`, k.ribete, Math.max(2, H * 0.005), 1, { cap: 'butt' }));
-  }
-  if (p.botones) {
-    for (let i = 0; i < p.botones; i++) {
-      const yy = lerp(y.pecho + H * 0.06, Math.min(per.yBajo - H * 0.03, y.cintura + H * 0.08), i / Math.max(1, p.botones - 1));
-      detalles.push({ d: suavizar([[cx - 3.2, yy], [cx, yy + 3.2], [cx + 3.2, yy], [cx, yy - 3.2]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4),
-        sw: 0.8 });
-    }
-  }
-  if (p.pliegues) detalles.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
-  if (p.bordadoBorde) {
-    for (const s of [1, -1]) detalles.push(linea(`M${cx + s * (gapA + 4)} ${y.hombro + H * 0.03}L${cx + s * (gapB + 4)} ${per.yBajo - 3}`, k.detalle, 1.3, 0.9, { dash: '2 3' }));
-  }
+  detalles.push(...detallesDeFrente(M, p, k, per, gapA, gapB));
   return { atras: ad.atras, partes, detalles };
 }
