@@ -22,7 +22,7 @@ use App\Migrador;
 try {
     $migrador = new Migrador();
 
-    if (in_array('--baseline', $argv, true)) {
+    if (in_array('--baseline', $_SERVER['argv'] ?? [], true)) {
         $migrador->marcarComoAplicada(Migrador::INICIAL);
         echo 'Marcada como aplicada (sin ejecutarla): ' . Migrador::INICIAL . "\n";
     }

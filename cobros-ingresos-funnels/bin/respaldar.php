@@ -38,7 +38,7 @@ TEXTO;
 // A mano y no con getopt(): getopt ignora en silencio "--carpeta=" (vacio, p. ej. de una variable de shell sin
 // definir) y el respaldo terminaria en la carpeta por defecto sin que nadie lo note.
 $valores = ['carpeta' => null, 'dias' => null];
-foreach (array_slice($argv, 1) as $argumento) {
+foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argumento) {
     if ($argumento === '--ayuda') {
         echo USO;
         exit(0);
