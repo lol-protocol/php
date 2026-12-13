@@ -88,7 +88,7 @@ Suite principal que valida:
    - Cumple con restricción de precisión decimal
 
 7. **Data Test** - Validación de datos
-   - Verifica que `data.js` contiene 36 animaciones
+   - Verifica que `catalog.js` contiene 36 animaciones
    - Valida estructura de datos
 
 8. **Documentation Test** - Validación de documentos
@@ -158,7 +158,7 @@ DETALLES:
 ✅ [Index] Index Test: Página de galería válida
 ✅ [Resources] Resources Test: Archivos CSS y JS existen
 ✅ [CSS] CSS Test: Sin valores de 3 decimales
-✅ [Data] Data Test: Archivo data.js contiene 36 animaciones
+✅ [Data] Data Test: Archivo catalog.js contiene 36 animaciones
 ✅ [Documentation] Documentation Test: Archivos de documentación existen
 
 ====================================================================
