@@ -12,7 +12,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 - `src/Repositories/`: acceso a datos (un repo por entidad más los de reporting). SQL con parámetros; lo que se
 	interpola sale de constantes del código.
 - `views/`: plantillas PHP; toda salida pasa por `e()` (lo exige una prueba).
-- `database/migraciones/NNN_*.sql`: cambios numerados (hoy hasta la 024); `src/Migrador.php` los aplica en una
+- `datos/estaticos/migraciones/NNN_*.sql`: cambios numerados (hoy hasta la 024); `src/Migrador.php` los aplica en una
 	transacción cada una. Antes de crear una, mirá el último número en `master` y en los PR abiertos.
 - `bin/`: comandos (`migrar`, `actualizar_tasas`, `respaldar`, `estado`, `comprobar_acceso`, `anonimizar`,
 	`purgar_anonimizados`, `pagos_futuros`, `recrear_con_datos_de_ejemplo`). `deploy/cobros.cron` trae los crons.
@@ -38,7 +38,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 - Rol y base de desarrollo: `cobros_app` / `cobros_ingresos_funnels` (receta en el README, «Instalación»).
 
 ## Trampas conocidas
-- Ubuntu 24.04 trae PHP 8.3: es el entorno probado. Ubuntu 26.04 / PHP 8.5 **no se probó**.
+- Ubuntu 24.04 con PHP 8.3 es el entorno de siempre; PHP 8.4 y 8.5 también pasan las pruebas y la CI las corre. Ubuntu 26.04 **no se probó**. `$http_response_header` está deprecada en 8.5: se usa `fopen` + `stream_get_meta_data()`.
 - `README.md` debe nombrar cada archivo de `src/`, cada comando de `bin/` y cada migración: lo comprueba
 	`tests/Unit/ReadmeNombraLoQueHayTest.php`.
 - Un PR por carpeta de proyecto, en borrador; fusionar lo decide la persona.

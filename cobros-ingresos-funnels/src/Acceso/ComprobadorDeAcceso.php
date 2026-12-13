@@ -128,14 +128,18 @@ final class ComprobadorDeAcceso
         ]]);
 
         error_clear_last();
-        $cuerpo = @file_get_contents($url, false, $contexto, 0, 1024);
-        if ($cuerpo === false) {
+        // fopen y no file_get_contents: las cabeceras salen de stream_get_meta_data(), porque
+        // $http_response_header esta deprecada desde PHP 8.5 (y el piso del proyecto es 8.3).
+        $flujo = @fopen($url, 'r', false, $contexto);
+        if ($flujo === false) {
             return ['estado' => null, 'destino' => null, 'error' => 'no se pudo conectar: ' . (error_get_last()['message'] ?? 'sin detalle')];
         }
 
         $estado = null;
         $destino = null;
-        foreach ($http_response_header as $linea) {
+        $cabeceras = stream_get_meta_data($flujo)['wrapper_data'] ?? [];
+        fclose($flujo);
+        foreach ($cabeceras as $linea) {
             if (preg_match('#^HTTP/\d(?:\.\d)? (\d{3})#', $linea, $m) === 1) {
                 $estado = (int) $m[1];
                 $destino = null;   // cada redireccion trae su linea de estado: vale el Location de la ultima
