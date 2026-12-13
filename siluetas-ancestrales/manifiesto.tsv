@@ -33,7 +33,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	88	76	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		679	679	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6481	5315	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6586	5388	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	97	75	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -157,12 +157,12 @@ src/generador/colores-de-prenda.js	Colores de cada prenda de una persona: los de
 src/generador/consulta-catalogo.js	Consulta del catálogo de atuendos.	52	34	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/cuerpo-persona.js	Cuerpo de la persona: pose, complexión, estatura y saludo, según la etnia, la edad, el sexo y el año.	32	28	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/generador/etnia-persona.js	Etnia de la persona: normalización de lo pedido, pesos, estatura por época y confianza.	49	38	JavaScript	Node >=22	75	sí	no		no	💬
-src/generador/generador.js	Generador de personas: elige un atuendo del catálogo (o inventa uno), le pone colores y devuelve la	106	84	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/generador/generador.js	Generador de personas: elige un atuendo del catálogo (o inventa uno), le pone colores y devuelve la	110	86	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/generador/paleta.js	Paletas y colores de las prendas.	66	48	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/generador/rasgos-persona.js	Rasgos de la persona: sexo, edad, piel y cabello.	56	45	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/ropa-nueva.js	Ropa nueva elegida al azar.	103	80	JavaScript	Node >=22	75	sí	no		no	💬
-src/generador/seleccion-atuendo.js	Elige el atuendo de una persona: el pedido por id, o uno del catálogo que cumpla los filtros. Si no hay ninguno	51	42	JavaScript	Node >=22	75	sí	no		no	💬
-src/generador/validacion.js	Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,	77	68	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/generador/seleccion-atuendo.js	Elige el atuendo de una persona: el pedido por id, o uno del catálogo que cumpla los filtros. Si no hay ninguno	58	46	JavaScript	Node >=22	75	sí	no		no	💬
+src/generador/validacion.js	Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,	103	83	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/generador/vestuario.js	Viste a la persona: la paleta del atuendo, las prendas con sus colores y los conjuntos. Con `vestir` las prendas	44	38	JavaScript	Node >=22	75	sí	no		no	💬
 src/index.d.ts	"Tipos del paquete (a mano: el código es JavaScript puro y no se compila). Los exporta `package.json` con ""types""."	172	151	TypeScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/index.js	Punto de entrada de la biblioteca: reexporta el generador, el árbol de ascendencia y el resto de la API	2	2	JavaScript	Node >=22	90	no	no		sí	🧪📏
@@ -173,12 +173,12 @@ src/nucleo/patrones.js	Patrones de tela como <pattern> de SVG. Cada uno recibe d
 src/nucleo/texto.js	Texto: escape para XML.	5	3	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/nucleo/trazos.js	Trazos de SVG: curvas suaves, polígonos, contornos simétricos y tubos.	62	45	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/accesorio.js	Plantilla `accesorio`: brazaletes, bolso, tirantes y cinta en la frente. `tipo` elige cuál; `lado` y `alto` lo	35	32	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/ropa/plantillas/adornos.js	Adornos comunes de las prendas de torso: pieles, capucha, bolsillos, cinturón, cordones, tirantes y flecos.	105	92	JavaScript	Node >=22	75	sí	no		no	💬
+src/ropa/plantillas/adornos.js	Adornos comunes de las prendas de torso: pieles, capucha, bolsillos, cinturón, cordones, tirantes y flecos.	132	114	JavaScript	Node >=22	55	sí	no		no	💬📏
 src/ropa/plantillas/bandolera.js	Plantilla `bandolera`: la correa cruzada sobre el torso y la bolsa que cuelga de ella. Lee `ancho`, `bolsa` y	15	12	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/ropa/plantillas/calzado.js	Plantilla `calzado`: de los pies descalzos a las botas altas y las polainas (`tipo`, con `hebilla` opcional). Se	68	65	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/ropa/plantillas/calzado.js	Plantilla `calzado`: de los pies descalzos a las botas altas y las polainas (`tipo`, con `hebilla` opcional). Se	81	74	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/capa.js	Plantilla `capa`: capas y mantos que caen desde los hombros. Lee `largo`, `ancho`, `bajo`, `cierre` y los ribetes	49	45	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/chal.js	Plantilla `chal`: chales y estolas sobre los hombros, con `largo` y `flecos` opcionales.	26	24	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/ropa/plantillas/chaqueta.js	Plantilla `chaqueta`: prendas abiertas del torso (chaquetas, levitas, abrigos). Lee `largo`, `manga`, `solapa`,	56	52	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/ropa/plantillas/chaqueta.js	Plantilla `chaqueta`: prendas abiertas del torso (chaquetas, levitas, abrigos). Lee `largo`, `manga`, `solapa`,	65	59	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/cuello.js	Plantilla `cuello`: collares, gargantillas, bufandas, corbatas, gorgueras, pieles y otros adornos del cuello.	153	126	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/ropa/plantillas/delantal.js	Plantilla `delantal`: delantales con o sin peto. Lee `largo`, `peto` y `vuelo`.	21	19	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/ropa/plantillas/drapeado.js	Plantilla `drapeado`: mantos de tela sin costuras (shamma, manta xhosa, lamba, tob sudanés…) con `lado`, `largo`,	40	34	JavaScript	Node >=22	75	sí	no		no	💬
@@ -189,9 +189,9 @@ src/ropa/plantillas/index.js	Plantillas de prendas. Cada una recibe las medidas 
 src/ropa/plantillas/mangas.js	Mangas: dónde terminan, cómo se ensanchan según el tipo y las piezas que se dibujan.	62	55	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/medidas.js	Medidas del cuerpo vestido: a qué altura llega cada largo y qué ancho tiene un perfil a cierta altura.	33	28	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/ropa/plantillas/mono.js	Plantilla `mono`: monos y ropa de trabajo de una pieza. Dibuja un torso con `tunica` y un pantalón con `pantalon`	11	7	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
-src/ropa/plantillas/pantalon.js	Plantilla `pantalon`: pantalones, calzones y bermudas. Lee `largo`, `ancho`, `holgura`, `cintura`, `bolsillos` y	64	61	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/ropa/plantillas/pantalon.js	Plantilla `pantalon`: pantalones, calzones y bermudas. Lee `largo`, `ancho`, `holgura`, `cintura`, `bolsillos` y	78	71	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/poncho.js	Plantilla `poncho`: ponchos y mantas de una pieza sobre los hombros; lee `largo`, `ancho`, `punta`, `listas` y	34	31	JavaScript	Node >=22	75	sí	no		no	💬
 src/ropa/plantillas/taparrabo.js	Plantilla `taparrabo`: paños de cintura y taparrabos, con `largo`, `ancho`, `punta` y `ribeteBajo`.	18	16	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/ropa/plantillas/torso.js	Contorno de las prendas de torso: escotes, bajos y el perfil del cuerpo vestido (vestidos, túnicas, chaquetas).	95	84	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/ropa/plantillas/torso.js	Contorno de las prendas de torso: escotes, bajos y el perfil del cuerpo vestido (vestidos, túnicas, chaquetas).	100	88	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/tunica.js	Plantilla `tunica`: túnicas, camisas y vestidos de torso. Es la que más parámetros lee: `forma`, `escote`, `manga`,	131	116	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/ropa/tipos.js	Fuente única de los tipos de ropa que entienden las plantillas (src/ropa/plantillas/index.js): qué parámetros acepta cada una y	102	79	JavaScript	Node >=22	100	sí	no		sí	💬🧪

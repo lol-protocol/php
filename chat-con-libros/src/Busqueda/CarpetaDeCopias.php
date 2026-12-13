@@ -1,0 +1,76 @@
+<?php
+declare(strict_types=1);
+
+namespace ChatLibros\Busqueda;
+
+/**
+ * Una carpeta de copias JSON en la que se puede confiar: es de esta persona, no es un enlace y nadie más la puede
+ * escribir (otra cuenta podría dejar ahí una copia falsa). Se escribe aparte y se renombra, y se borran las más viejas.
+ */
+final class CarpetaDeCopias
+{
+    public function __construct(private readonly string $carpeta, private readonly int $maxCopias)
+    {
+    }
+
+    /** El contenido de la copia; null si no hay o si la carpeta no es segura. */
+    public function leer(string $clave): ?string
+    {
+        $ruta = $this->ruta($clave);
+        if (!$this->segura() || !is_file($ruta)) {
+            return null;
+        }
+        $json = @file_get_contents($ruta);
+        return $json === false ? null : $json;
+    }
+
+    public function guardar(string $clave, string $json): void
+    {
+        if (!$this->segura(true)) {
+            return;
+        }
+        $temporal = tempnam($this->carpeta, 'tmp');
+        if ($temporal === false) {
+            return;
+        }
+        // Se escribe aparte y se renombra, para que otro pedido nunca lea un archivo a medias.
+        if (@file_put_contents($temporal, $json) === false || !@rename($temporal, $this->ruta($clave))) {
+            @unlink($temporal);
+            return;
+        }
+        $this->podar($this->ruta($clave));
+    }
+
+    private function ruta(string $clave): string
+    {
+        return $this->carpeta . '/' . $clave . '.json';
+    }
+
+    private function segura(bool $crear = false): bool
+    {
+        if ($crear && !is_dir($this->carpeta)) {
+            @mkdir($this->carpeta, 0700, true);
+        }
+        if (!is_dir($this->carpeta) || is_link($this->carpeta)) {
+            return false;
+        }
+        if (function_exists('posix_geteuid') && fileowner($this->carpeta) !== posix_geteuid()) {
+            return false;
+        }
+        $permisos = fileperms($this->carpeta);
+        return $permisos !== false && ($permisos & 0022) === 0;
+    }
+
+    /** Borra las copias más viejas hasta dejar $maxCopias; nunca la que se acaba de guardar. */
+    private function podar(string $conservar): void
+    {
+        $archivos = array_values(array_filter(glob($this->carpeta . '/*.json') ?: [], static fn (string $a): bool => $a !== $conservar));
+        if (count($archivos) < $this->maxCopias) {
+            return;
+        }
+        usort($archivos, static fn (string $a, string $b): int => (int) filemtime($a) <=> (int) filemtime($b));
+        foreach (array_slice($archivos, 0, count($archivos) - $this->maxCopias + 1) as $viejo) {
+            @unlink($viejo);
+        }
+    }
+}

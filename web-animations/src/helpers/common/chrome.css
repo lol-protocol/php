@@ -1,0 +1,76 @@
+/* Contenedores Base */
+.info-panel {
+    color: white;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+    font-size: 14px;
+    max-width: 600px;
+    text-align: center;
+    z-index: 10;
+}
+
+.info-panel h2 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.control-btn {
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+    outline: none;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+/* Accesibilidad: Estados de enfoque visibles para navegación por teclado */
+.control-btn:focus-visible {
+    outline: 3px solid #ffff00;
+    outline-offset: 3px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.control-btn:focus {
+    outline: 3px solid #ffff00;
+    outline-offset: 3px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Layouts Comunes */
+.fullscreen-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+}
+
+.scene-container {
+    perspective: 1200px;
+    width: 90vw;
+    height: 600px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}

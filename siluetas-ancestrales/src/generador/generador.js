@@ -23,6 +23,17 @@ export { buscarAtuendos, edadesDe, listarCatalogo, listarRegiones } from './cons
 export { generarPaleta, tintesDelAnio } from './paleta.js';
 export { generarRopaNueva } from './ropa-nueva.js';
 
+/** Agrega a `estimaciones` lo que se dedujo de la etnia (piel, cabello, estatura, complexión y barba). */
+function estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones) {
+  if (!etnia) return;
+    const nombres = etnia.map((x) => x.e.nombre).join(' y ');
+    if (!opc.piel) estimaciones.push(`Piel: ${etnia.length > 1 ? `promedio de ${nombres}` : `rango habitual de ${nombres}`}, con variación individual.`);
+    if (!opc.cabello) estimaciones.push(`Cabello: color habitual de ${nombres}${edad > 45 ? ', con canas según la edad' : ''}.`);
+    if (opc.altura === undefined) estimaciones.push(`Estatura: unos ${Math.round(medidas(cuerpo).cm)} cm, estimada con el promedio de ${nombres}, la edad${anio !== undefined ? ' y el año' : ''}.`);
+    if (!opc.corpulencia) estimaciones.push(`Complexión: ${cuerpo.corpulencia}, la más frecuente en ${nombres}.`);
+    if (sexo === 'm' && edad >= 17 && opc.barba === undefined) estimaciones.push(`Barba: ${barbaId === 'ninguna' ? 'sin barba' : barbaId}, según la frecuencia en ${nombres}.`);
+}
+
 /**
  * Opciones (todas opcionales; una opción mal escrita lanza un Error, ver generador/validacion.js): semilla, sexo ('f'|'m'), edad (2 a 100),
  * corpulencia (nombre o número), altura (cm), postura, atuendo (id), region, anio, clase ('baja'|'media'|'alta'), etnia (id, lista,
@@ -51,14 +62,7 @@ export function generarPersona(opc = {}) {
   const { estilo, barbaId, tocado, rostro } = armarCabeza(opc, atuendo, azar, { etnia, sexo, edad, pal });
   const cuerpo = armarCuerpo(opc, azar, { etnia, sexo, edad, anio });
 
-  if (etnia) {
-    const nombres = etnia.map((x) => x.e.nombre).join(' y ');
-    if (!opc.piel) estimaciones.push(`Piel: ${etnia.length > 1 ? `promedio de ${nombres}` : `rango habitual de ${nombres}`}, con variación individual.`);
-    if (!opc.cabello) estimaciones.push(`Cabello: color habitual de ${nombres}${edad > 45 ? ', con canas según la edad' : ''}.`);
-    if (opc.altura === undefined) estimaciones.push(`Estatura: unos ${Math.round(medidas(cuerpo).cm)} cm, estimada con el promedio de ${nombres}, la edad${anio !== undefined ? ' y el año' : ''}.`);
-    if (!opc.corpulencia) estimaciones.push(`Complexión: ${cuerpo.corpulencia}, la más frecuente en ${nombres}.`);
-    if (sexo === 'm' && edad >= 17 && opc.barba === undefined) estimaciones.push(`Barba: ${barbaId === 'ninguna' ? 'sin barba' : barbaId}, según la frecuencia en ${nombres}.`);
-  }
+  estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones);
   const decada = (n) => (n < 0 ? `${-n} a. C.` : `${n}`);
   return {
     semilla, titulo: vestirReal ? 'Vestuario a medida' : `${atuendo.nombre}`,

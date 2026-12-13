@@ -3681,6 +3681,18 @@ function vueloSegunForma(forma, t) {
   }
 }
 
+/** Corta la lista de puntos en la altura `yHem`, interpolando el último tramo (y cerrando en el bajo si no llegó). */
+function cortarEnBajo(pts, yHem) {
+  const corte = [];
+  for (let i = 0; i < pts.length; i++) {
+    if (pts[i][1] < yHem) corte.push(pts[i]);
+    else { const a = corte[corte.length - 1] ?? pts[0], b = pts[i]; const t = (yHem - a[1]) / ((b[1] - a[1]) || 1); corte.push([lerp(a[0], b[0], limitar(t, 0,
+      1)), yHem]); break; }
+  }
+  if (corte[corte.length - 1][1] < yHem) corte.push([corte[corte.length - 1][0], yHem]);
+  return corte;
+}
+
 /** Mitad derecha del contorno de una prenda de torso, del escote al bajo. Devuelve también el perfil sin el bajo. */
 function perfilVestido(M, o) {
   const { w, y, H } = M;
@@ -3715,14 +3727,7 @@ function perfilVestido(M, o) {
       pts.push([w.cadera + d + vuelo * H * vueloSegunForma(forma, t), lerp(y.cadera, yHem, t)]);
     }
   }
-  // Cortar en el bajo.
-  const corte = [];
-  for (let i = 0; i < pts.length; i++) {
-    if (pts[i][1] < yHem) corte.push(pts[i]);
-    else { const a = corte[corte.length - 1] ?? pts[0], b = pts[i]; const t = (yHem - a[1]) / ((b[1] - a[1]) || 1); corte.push([lerp(a[0], b[0], limitar(t, 0,
-      1)), yHem]); break; }
-  }
-  if (corte[corte.length - 1][1] < yHem) corte.push([corte[corte.length - 1][0], yHem]);
+  const corte = cortarEnBajo(pts, yHem);
   const fin = corte[corte.length - 1];
   const sinBajo = corte.slice();
   const completo = corte.slice(0, -1).concat(puntosBajo(bajo, fin[0], fin[1], H));
@@ -3815,30 +3820,28 @@ const { parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
 /** Franja de piel (puntitos mullidos) a lo largo de una ruta. */
 const pielRuta = (d, color, ancho = 7) => linea(d, color, ancho, 0.95, { dash: '0.1 5.2', cap: 'round' });
 
-/**
- * Capucha, bolsillos, cuello de camisa, ribetes de piel, cinturón y cordones: lo comparten túnicas, vestidos y chaquetas.
- * `per`: perfil de la prenda; `fins`: extremos de las mangas (para los puños de piel).
- */
-function adornosTorso(M, p, k, per, fins = []) {
+function adornoCapucha({ M, p, k, sombra }, atras, detalles) {
   const { H, y, cx, w } = M;
-  const atras = [], detalles = [], partes = [];
-  const prof = per.perfil;
-  const sombra = sombraDe(k.principal), luz = aclarar(k.principal, 0.3);
-  const piel = k.ribete ?? aclarar(k.principal, 0.35);
-  const rect = (x0, y0, x1, y1, ahusa = 0) => poligono([[x0, y0], [x1, y0], [x1 - ahusa, y1], [x0 + ahusa, y1]]);
-
   if (p.capucha) {
     const mitad = [[0, y.menton - H * 0.004, true], [w.cuello * 1.6, y.menton + H * 0.012], [w.cuello * 2.5, y.cuello + H * 0.012], [w.hombro * 0.8,
       y.hombro + H * 0.012], [w.cuello * 1.8, y.hombro + H * 0.036], [0, y.hombro + H * 0.038, true]];
     atras.push({ d: suavizar(espejo(mitad, cx)), fill: aclarar(k.principal, 0.04), contorno: sombra, proyecta: true });
     for (const sg of [-1, 1]) detalles.push(linea(`M${cx + sg * w.cuello * 0.8} ${y.hombro + H * 0.02}Q${cx + sg * w.cuello * 0.9} ${y.pecho} ${cx + sg * w.cuello * 0.7} ${y.pecho + H * 0.05}`, k.ribete ?? k.detalle, 1.8, 0.9));
   }
+}
+
+function adornoCuelloCamisa({ M, p, k }, partes) {
+  const { H, y, cx, w } = M;
   if (p.cuelloCamisa) {
     for (const sg of [-1, 1]) {
       partes.push({ d: poligono([[cx + sg * w.cuello * 0.15, y.hombro - H * 0.017], [cx + sg * w.cuello * 1.5, y.hombro - H * 0.012],
         [cx + sg * w.cuello * 1.25, y.hombro + H * 0.03]]), fill: aclarar(k.principal, 0.06), proyecta: true });
     }
   }
+}
+
+function adornoBolsillos({ M, p, per, prof, sombra, luz }, detalles) {
+  const { H, y, cx, w } = M;
   const bol = p.bolsillos;
   if (bol === 'pecho' || bol === 'ambos') {
     for (const sg of [-1, 1]) {
@@ -3859,6 +3862,10 @@ function adornosTorso(M, p, k, per, fins = []) {
     detalles.push(linea(`M${cx - xa} ${ya}L${cx + xa} ${ya}L${cx + xa * 0.8} ${yb}L${cx - xa * 0.8} ${yb}Z`, sombra, 1.6, 0.5, { suave: true }));
     detalles.push(linea(`M${cx - xa + 2} ${ya + 2}L${cx + xa - 2} ${ya + 2}`, luz, 1.3, 0.5, { suave: true }));
   }
+}
+
+function adornoPieles({ M, p, per, fins, piel }, detalles) {
+  const { cx } = M;
   if (p.pieles) {
     const todo = p.pieles === 'todo';
     if (todo || p.pieles === 'cuello') {
@@ -3869,12 +3876,20 @@ function adornosTorso(M, p, k, per, fins = []) {
     if (todo || p.pieles === 'puños') for (const f of fins) detalles.push(pielRuta(`M${f.x - f.w} ${f.y - 2}L${f.x + f.w} ${f.y - 2}`, piel, 8));
     if (todo || p.pieles === 'bajo') detalles.push(pielRuta(`M${cx - per.xBajo} ${per.yBajo - 3}L${cx + per.xBajo} ${per.yBajo - 3}`, piel, 8));
   }
+}
+
+function adornoCinturon({ M, p, k, prof, sombra, rect }, partes, detalles) {
+  const { H, y, cx } = M;
   if (p.cinturon) {
     const yc = y.cintura, xa = anchoEn(prof, yc) + 1;
     partes.push({ d: rect(cx - xa, yc - H * 0.008, cx + xa, yc + H * 0.008), fill: k.secundario ?? sombra, plano: false, volumen: false, op: 0.95 });
     detalles.push({ d: suavizar([[cx - 5, yc - 5], [cx + 5, yc - 5], [cx + 5, yc + 5], [cx - 5, yc + 5]], true, 0.2), fill: k.detalle,
       stroke: oscurecer(k.detalle, 0.4), sw: 0.8 });
   }
+}
+
+function adornoCordones({ M, p, k }, detalles) {
+  const { H, y, cx } = M;
   if (p.cordones) {
     const y0 = y.pecho - H * 0.005, y1 = y.cadera - H * 0.01, n = 7;
     let ruta = '';
@@ -3883,6 +3898,23 @@ function adornosTorso(M, p, k, per, fins = []) {
     for (let i = 0; i < n; i++) { const yy = lerp(y0, y1, i / (n - 1)); detalles.push({ d: suavizar([[cx - 8, yy], [cx - 6, yy + 1.5], [cx - 4, yy], [cx - 6,
       yy - 1.5]], true, 0.4), fill: k.detalle }); detalles.push({ d: suavizar([[cx + 8, yy], [cx + 6, yy + 1.5], [cx + 4, yy], [cx + 6, yy - 1.5]], true, 0.4), fill: k.detalle }); }
   }
+}
+
+/**
+ * Capucha, bolsillos, cuello de camisa, ribetes de piel, cinturón y cordones: lo comparten túnicas, vestidos y chaquetas.
+ * `per`: perfil de la prenda; `fins`: extremos de las mangas (para los puños de piel).
+ */
+function adornosTorso(M, p, k, per, fins = []) {
+  const atras = [], detalles = [], partes = [];
+  const sombra = sombraDe(k.principal);
+  const c = { M, p, k, per, fins, prof: per.perfil, sombra, luz: aclarar(k.principal, 0.3), piel: k.ribete ?? aclarar(k.principal, 0.35),
+    rect: (x0, y0, x1, y1, ahusa = 0) => poligono([[x0, y0], [x1, y0], [x1 - ahusa, y1], [x0 + ahusa, y1]]) };
+  adornoCapucha(c, atras, detalles);
+  adornoCuelloCamisa(c, partes);
+  adornoBolsillos(c, detalles);
+  adornoPieles(c, detalles);
+  adornoCinturon(c, partes, detalles);
+  adornoCordones(c, detalles);
   return { atras, partes, detalles };
 }
 
@@ -4063,6 +4095,41 @@ const { piernaLado, lineaEnY } = __m['src/figura/cuerpo/cuerpo'];
 const { yLargo } = __m['src/ropa/plantillas/medidas'];
 const { relleno, parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
 
+/** Multiplicador del ancho de la pierna a la altura relativa `t` (0 cadera, 1 bajo) según el corte del pantalón. */
+function ensanche(ancho, factor, t) {
+  const f = 1 + (factor - 1) * (ancho === 'bombacho' ? Math.sin(Math.min(1,
+    t * 1.4) * Math.PI * 0.5) * (t > 0.78 ? 1 - (t - 0.78) * 3.4 : 1) : ancho === 'campana' ? t ** 2 : Math.min(1, t * 2));
+  if (ancho === 'ajustado') return 1;
+  if (ancho === 'pitillo') return 0.93;
+  if (ancho === 'tubo') return 1.1;
+  if (ancho === 'jodhpur') return 0.98 + 0.38 * (1 - Math.min(1, t * 1.7)) ** 1.4; // ancho en el muslo, ajustado bajo la rodilla
+  return f;
+}
+
+/** Detalles de bolsillos (cargo, jean, pliegues) de una pierna; `s` es el lado (1 o -1). */
+function bolsillos(M, p, k, s, { alto, d, yHem }) {
+  const { H, y, cx, w } = M;
+  const Lg = piernaLado(M, s);
+  const detalles = [];
+  const somb = sombraDe(k.principal), luz = aclarar(k.principal, 0.3);
+    if (p.bolsillos === 'cargo') {
+      const x0 = Lg.linea[1][0] + s * Lg.anchos[1] * 0.78, ya = lerp(y.cadera, y.rodilla, 0.32), yb = lerp(y.cadera, y.rodilla, 0.62), an = H * 0.03;
+      detalles.push(linea(`M${x0} ${ya}L${x0 - s * an} ${ya}L${x0 - s * an} ${yb}L${x0} ${yb}`, somb, 1.4, 0.55, { suave: true }));
+      detalles.push(linea(`M${x0} ${ya + H * 0.01}L${x0 - s * an} ${ya + H * 0.01}`, somb, 1.2, 0.5, { suave: true }));
+      detalles.push(linea(`M${x0 - s * 2} ${ya + 2}L${x0 - s * an + s * 2} ${ya + 2}`, luz, 1.2, 0.45, { suave: true }));
+    }
+    if (p.bolsillos === 'jean') {
+      const xa = cx + s * (w.cintura * 0.45), xb = cx + s * (w.cadera * 0.98 + d);
+      detalles.push(linea(`M${xa} ${alto + 8}Q${xa + s * H * 0.02} ${alto + H * 0.06} ${xb} ${alto + H * 0.075}`, somb, 1.5, 0.55, { suave: true }));
+      detalles.push(linea(`M${xa + s * 2} ${alto + 10}Q${xa + s * H * 0.02 + s * 2} ${alto + H * 0.062} ${xb} ${alto + H * 0.077}`, luz, 1.1, 0.4, { suave: true }));
+    }
+    if (p.bolsillos === 'pliegues') {
+      detalles.push(linea(`M${Lg.linea[0][0]} ${y.cadera + H * 0.02}L${Lg.linea[4][0]} ${yHem - 3}`, luz, 1.6, 0.45, { suave: true }));
+      detalles.push(linea(`M${Lg.linea[0][0] + 2.4} ${y.cadera + H * 0.02}L${Lg.linea[4][0] + 2.4} ${yHem - 3}`, somb, 1.3, 0.35, { suave: true }));
+    }
+  return detalles;
+}
+
 function pantalon(M, p, k, ctx) {
   const { H, y, cx, w } = M;
   const d = (p.holgura ?? 0.004) * H;
@@ -4082,12 +4149,7 @@ function pantalon(M, p, k, ctx) {
       const t = i / (n - 1);
       const yy = lerp(yy0, yHem, t);
       const q = lineaEnY(Lg, yy);
-      let f = 1 + (factor - 1) * (p.ancho === 'bombacho' ? Math.sin(Math.min(1,
-        t * 1.4) * Math.PI * 0.5) * (t > 0.78 ? 1 - (t - 0.78) * 3.4 : 1) : p.ancho === 'campana' ? t ** 2 : Math.min(1, t * 2));
-      if (p.ancho === 'ajustado') f = 1;
-      else if (p.ancho === 'pitillo') f = 0.93;
-      else if (p.ancho === 'tubo') f = 1.1;
-      else if (p.ancho === 'jodhpur') f = 0.98 + 0.38 * (1 - Math.min(1, t * 1.7)) ** 1.4; // ancho en el muslo, ajustado bajo la rodilla
+      const f = ensanche(p.ancho, factor, t);
       pts.push([q.x, yy]);
       ws.push(q.w * f + d);
     }
@@ -4095,24 +4157,8 @@ function pantalon(M, p, k, ctx) {
   }
   const detalles = [linea(`M${cx - w.cintura - d} ${alto + 3}L${cx + w.cintura + d} ${alto + 3}`, k.ribete ? k.ribete : sombraDe(k.principal), Math.max(3, H * 0.008), 0.9, { cap: 'butt' }),
     linea(`M${cx} ${alto + 5}L${cx} ${y.entrepierna + H * 0.01}`, sombraDe(k.principal), 1.2, 0.5)];
-  const somb = sombraDe(k.principal), luz = aclarar(k.principal, 0.3);
   for (const s of [1, -1]) {
-    const Lg = piernaLado(M, s);
-    if (p.bolsillos === 'cargo') {
-      const x0 = Lg.linea[1][0] + s * Lg.anchos[1] * 0.78, ya = lerp(y.cadera, y.rodilla, 0.32), yb = lerp(y.cadera, y.rodilla, 0.62), an = H * 0.03;
-      detalles.push(linea(`M${x0} ${ya}L${x0 - s * an} ${ya}L${x0 - s * an} ${yb}L${x0} ${yb}`, somb, 1.4, 0.55, { suave: true }));
-      detalles.push(linea(`M${x0} ${ya + H * 0.01}L${x0 - s * an} ${ya + H * 0.01}`, somb, 1.2, 0.5, { suave: true }));
-      detalles.push(linea(`M${x0 - s * 2} ${ya + 2}L${x0 - s * an + s * 2} ${ya + 2}`, luz, 1.2, 0.45, { suave: true }));
-    }
-    if (p.bolsillos === 'jean') {
-      const xa = cx + s * (w.cintura * 0.45), xb = cx + s * (w.cadera * 0.98 + d);
-      detalles.push(linea(`M${xa} ${alto + 8}Q${xa + s * H * 0.02} ${alto + H * 0.06} ${xb} ${alto + H * 0.075}`, somb, 1.5, 0.55, { suave: true }));
-      detalles.push(linea(`M${xa + s * 2} ${alto + 10}Q${xa + s * H * 0.02 + s * 2} ${alto + H * 0.062} ${xb} ${alto + H * 0.077}`, luz, 1.1, 0.4, { suave: true }));
-    }
-    if (p.bolsillos === 'pliegues') {
-      detalles.push(linea(`M${Lg.linea[0][0]} ${y.cadera + H * 0.02}L${Lg.linea[4][0]} ${yHem - 3}`, luz, 1.6, 0.45, { suave: true }));
-      detalles.push(linea(`M${Lg.linea[0][0] + 2.4} ${y.cadera + H * 0.02}L${Lg.linea[4][0] + 2.4} ${yHem - 3}`, somb, 1.3, 0.35, { suave: true }));
-    }
+    detalles.push(...bolsillos(M, p, k, s, { alto, d, yHem }));
   }
   if (p.cordon) detalles.push(linea(`M${cx - 4} ${alto + 6}Q${cx} ${alto + 16} ${cx - 6} ${alto + 24}M${cx + 4} ${alto + 6}Q${cx} ${alto + 16} ${cx + 6} ${alto + 24}`, k.detalle, 1.6, 0.9));
   if (p.puños && k.ribete) for (const s of [1, -1]) { const Lp = piernaLado(M, s); detalles.push(linea(`M${Lp.linea[4][0] - Lp.anchos[4] * 1.5} ${yHem - 2}L${Lp.linea[4][0] + Lp.anchos[4] * 1.5} ${yHem - 2}`, k.ribete, 4, 1, { cap: 'butt' })); }
@@ -4361,6 +4407,28 @@ const { mangas } = __m['src/ropa/plantillas/mangas'];
 const { adornosTorso } = __m['src/ropa/plantillas/adornos'];
 const { pliegues } = __m['src/ropa/plantillas/formas'];
 
+/** Ribete del frente, botones, pliegues y bordado del borde. `gapA`/`gapB`: separación del frente arriba y abajo. */
+function detallesDeFrente(M, p, k, per, gapA, gapB) {
+  const { H, y, cx } = M;
+  const prof = per.perfil;
+  const det = [];
+  if (p.ribete !== false && k.ribete) {
+    for (const s of [1, -1]) det.push(linea(`M${cx + s * gapA} ${y.hombro}L${cx + s * gapB} ${per.yBajo - 1}`, k.ribete, Math.max(2, H * 0.005), 1, { cap: 'butt' }));
+  }
+  if (p.botones) {
+    for (let i = 0; i < p.botones; i++) {
+      const yy = lerp(y.pecho + H * 0.06, Math.min(per.yBajo - H * 0.03, y.cintura + H * 0.08), i / Math.max(1, p.botones - 1));
+      det.push({ d: suavizar([[cx - 3.2, yy], [cx, yy + 3.2], [cx + 3.2, yy], [cx, yy - 3.2]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4),
+        sw: 0.8 });
+    }
+  }
+  if (p.pliegues) det.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
+  if (p.bordadoBorde) {
+    for (const s of [1, -1]) det.push(linea(`M${cx + s * (gapA + 4)} ${y.hombro + H * 0.03}L${cx + s * (gapB + 4)} ${per.yBajo - 3}`, k.detalle, 1.3, 0.9, { dash: '2 3' }));
+  }
+  return det;
+}
+
 /** Prendas abiertas por delante: chaleco, chaqueta, abrigo, levita, bolero, bata. */
 function chaqueta(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -4389,20 +4457,7 @@ function chaqueta(M, p, k, ctx) {
   partes.push(...m.partes); detalles.push(...m.detalles);
   const ad = adornosTorso(M, p, k, per, m.fins);
   partes.push(...ad.partes); detalles.push(...ad.detalles);
-  if (p.ribete !== false && k.ribete) {
-    for (const s of [1, -1]) detalles.push(linea(`M${cx + s * gapA} ${y.hombro}L${cx + s * gapB} ${per.yBajo - 1}`, k.ribete, Math.max(2, H * 0.005), 1, { cap: 'butt' }));
-  }
-  if (p.botones) {
-    for (let i = 0; i < p.botones; i++) {
-      const yy = lerp(y.pecho + H * 0.06, Math.min(per.yBajo - H * 0.03, y.cintura + H * 0.08), i / Math.max(1, p.botones - 1));
-      detalles.push({ d: suavizar([[cx - 3.2, yy], [cx, yy + 3.2], [cx + 3.2, yy], [cx, yy - 3.2]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4),
-        sw: 0.8 });
-    }
-  }
-  if (p.pliegues) detalles.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
-  if (p.bordadoBorde) {
-    for (const s of [1, -1]) detalles.push(linea(`M${cx + s * (gapA + 4)} ${y.hombro + H * 0.03}L${cx + s * (gapB + 4)} ${per.yBajo - 3}`, k.detalle, 1.3, 0.9, { dash: '2 3' }));
-  }
+  detalles.push(...detallesDeFrente(M, p, k, per, gapA, gapB));
   return { atras: ad.atras, partes, detalles };
 }
 
@@ -4699,6 +4754,44 @@ const { oscurecer } = __m['src/nucleo/color'];
 const { piernaLado, lineaEnY } = __m['src/figura/cuerpo/cuerpo'];
 const { parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
 
+function calzadoChancletas({ H, k, x, aw, suelaY, zap }, partes, detalles) {
+  partes.push(parte(suavizar(zap(suelaY - H * 0.012), true), k.principal, k, { plano: true, volumen: false }));
+  detalles.push(linea(`M${x - aw * 0.55} ${suelaY - H * 0.012}L${x} ${suelaY - H * 0.038}L${x + aw * 0.55} ${suelaY - H * 0.012}`, k.secundario ?? k.detalle, 2.6, 1));
+}
+
+function calzadoSandalias({ H, k, tipo, x, aw, yT, suelaY, zap, PL }, partes, detalles) {
+  partes.push(parte(suavizar(zap(suelaY - H * 0.012), true), k.principal, k, { plano: true, volumen: false }));
+  for (let i = 0; i < 3; i++) detalles.push(linea(`M${x - aw * 0.95} ${suelaY - H * (0.014 + i * 0.011)}L${x + aw * 0.95} ${suelaY - H * (0.014 + i * 0.011) - 2}`, k.secundario ?? k.principal, 2, 1));
+  if (tipo === 'sandalia-romana') for (let i = 0; i < 6; i++) detalles.push(linea(`M${x - PL.anchos[4] * 1.1} ${yT - i * H * 0.018}L${x + PL.anchos[4] * 1.1} ${yT - i * H * 0.018 - 6}`, k.secundario ?? k.principal, 1.8, 0.95));
+}
+
+function calzadoCerrado({ H, y, k, p, tipo, x, aw, yT, suelaY, zap }, partes, detalles) {
+  const pts = zap(tipo === 'zapatillas' ? y.tobillo + H * 0.01 : tipo === 'tacones' ? yT + H * 0.022 : yT - H * 0.004);
+  partes.push(parte(suavizar(pts, true), k.principal, k));
+  detalles.push(linea(`M${x - aw * 1.25} ${suelaY - 2}L${x + aw * 1.25} ${suelaY - 2}`, k.ribete ?? oscurecer(k.principal, 0.5), 2.4, 0.55, { cap: 'butt', suave: true }));
+  if (tipo === 'oxford') for (let i = 0; i < 3; i++) detalles.push(linea(`M${x - aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}L${x + aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}`, k.detalle ?? sombraDe(k.principal), 1.4, 0.8));
+  if (tipo === 'tacones') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.005}L${x + aw * 0.5} ${suelaY - H * 0.005}`, k.ribete ?? oscurecer(k.principal, 0.3), 3, 0.9, { cap: 'butt' }));
+  if (tipo === 'zapatos') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.026}Q${x} ${suelaY - H * 0.034} ${x + aw * 0.5} ${suelaY - H * 0.026}`, sombraDe(k.principal), 1.3, 0.7));
+  if (p.hebilla) detalles.push({ d: poligono([[x - 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.018], [x - 4,
+    suelaY - H * 0.018]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 0.9 });
+}
+
+function calzadoBotas({ H, y, k, tipo, x, zap, PL }, partes, detalles) {
+  const yTop = tipo === 'botines' ? y.tobillo - H * 0.034 : tipo === 'botas' ? lerp(y.rodilla, y.tobillo, 0.45) : tipo === 'polainas' ? lerp(y.rodilla,
+    y.tobillo, 0.3) : y.rodilla + H * 0.01;
+  const L = PL;
+  const linePts = [], ws = [];
+  for (let i = 0; i <= 4; i++) {
+    const yy = lerp(yTop, y.tobillo, i / 4);
+    const q = lineaEnY(L, yy, 1);
+    linePts.push([q.x, yy]); ws.push(q.w * 1.12 + H * 0.003);
+  }
+  partes.push(parte(suavizar(tubo(linePts, ws, 'plana')), k.principal, k));
+  partes.push(parte(suavizar(zap(y.tobillo - H * 0.02), true), k.principal, k));
+  detalles.push(linea(`M${x - ws[0] * 0.95} ${yTop + 2}L${x + ws[0] * 0.95} ${yTop + 2}`, k.ribete ?? k.secundario ?? oscurecer(k.principal, 0.4), 3.5, 1, { cap: 'butt' }));
+  if (tipo === 'polainas') for (let i = 1; i < 5; i++) detalles.push(linea(`M${x - ws[i] * 0.95} ${lerp(yTop, y.tobillo, i / 5)}L${x + ws[i] * 0.95} ${lerp(yTop, y.tobillo, i / 5) + 3}`, k.secundario ?? sombraDe(k.principal), 1.6, 0.8));
+}
+
 function calzado(M, p, k, ctx) {
   const { H, y } = M;
   const tipo = p.tipo ?? 'zapatos';
@@ -4714,46 +4807,21 @@ function calzado(M, p, k, ctx) {
       [x - aw * 0.92, altoY], [x - aw * 1.0, lerp(altoY, suelaY, 0.6)], [x - aw * 1.36 + giro, suelaY - pie.largo * 0.2],
       [x + giro * 1.3, suelaY + 1], [x + aw * 1.36 + giro, suelaY - pie.largo * 0.2], [x + aw * 1.0, lerp(altoY, suelaY, 0.6)], [x + aw * 0.92, altoY],
     ];
+    const c = { H, y, k, p, tipo, x, aw, yT, suelaY, zap, PL };
     switch (tipo) {
       case 'descalzo': break;
-      case 'chancletas': {
-        partes.push(parte(suavizar(zap(suelaY - H * 0.012), true), k.principal, k, { plano: true, volumen: false }));
-        detalles.push(linea(`M${x - aw * 0.55} ${suelaY - H * 0.012}L${x} ${suelaY - H * 0.038}L${x + aw * 0.55} ${suelaY - H * 0.012}`, k.secundario ?? k.detalle, 2.6, 1));
+      case 'chancletas':
+        calzadoChancletas(c, partes, detalles);
         break;
-      }
-      case 'sandalias': case 'sandalia-romana': {
-        partes.push(parte(suavizar(zap(suelaY - H * 0.012), true), k.principal, k, { plano: true, volumen: false }));
-        for (let i = 0; i < 3; i++) detalles.push(linea(`M${x - aw * 0.95} ${suelaY - H * (0.014 + i * 0.011)}L${x + aw * 0.95} ${suelaY - H * (0.014 + i * 0.011) - 2}`, k.secundario ?? k.principal, 2, 1));
-        if (tipo === 'sandalia-romana') for (let i = 0; i < 6; i++) detalles.push(linea(`M${x - PL.anchos[4] * 1.1} ${yT - i * H * 0.018}L${x + PL.anchos[4] * 1.1} ${yT - i * H * 0.018 - 6}`, k.secundario ?? k.principal, 1.8, 0.95));
+      case 'sandalias': case 'sandalia-romana':
+        calzadoSandalias(c, partes, detalles);
         break;
-      }
-      case 'mocasines': case 'zapatos': case 'zuecos': case 'zapatillas': case 'tacones': case 'oxford': {
-        const pts = zap(tipo === 'zapatillas' ? y.tobillo + H * 0.01 : tipo === 'tacones' ? yT + H * 0.022 : yT - H * 0.004);
-        partes.push(parte(suavizar(pts, true), k.principal, k));
-        detalles.push(linea(`M${x - aw * 1.25} ${suelaY - 2}L${x + aw * 1.25} ${suelaY - 2}`, k.ribete ?? oscurecer(k.principal, 0.5), 2.4, 0.55, { cap: 'butt', suave: true }));
-        if (tipo === 'oxford') for (let i = 0; i < 3; i++) detalles.push(linea(`M${x - aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}L${x + aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}`, k.detalle ?? sombraDe(k.principal), 1.4, 0.8));
-        if (tipo === 'tacones') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.005}L${x + aw * 0.5} ${suelaY - H * 0.005}`, k.ribete ?? oscurecer(k.principal, 0.3), 3, 0.9, { cap: 'butt' }));
-        if (tipo === 'zapatos') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.026}Q${x} ${suelaY - H * 0.034} ${x + aw * 0.5} ${suelaY - H * 0.026}`, sombraDe(k.principal), 1.3, 0.7));
-        if (p.hebilla) detalles.push({ d: poligono([[x - 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.018], [x - 4,
-          suelaY - H * 0.018]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 0.9 });
+      case 'mocasines': case 'zapatos': case 'zuecos': case 'zapatillas': case 'tacones': case 'oxford':
+        calzadoCerrado(c, partes, detalles);
         break;
-      }
-      case 'botas': case 'botas-altas': case 'polainas': case 'botines': {
-        const yTop = tipo === 'botines' ? y.tobillo - H * 0.034 : tipo === 'botas' ? lerp(y.rodilla, y.tobillo, 0.45) : tipo === 'polainas' ? lerp(y.rodilla,
-          y.tobillo, 0.3) : y.rodilla + H * 0.01;
-        const L = PL;
-        const linePts = [], ws = [];
-        for (let i = 0; i <= 4; i++) {
-          const yy = lerp(yTop, y.tobillo, i / 4);
-          const q = lineaEnY(L, yy, 1);
-          linePts.push([q.x, yy]); ws.push(q.w * 1.12 + H * 0.003);
-        }
-        partes.push(parte(suavizar(tubo(linePts, ws, 'plana')), k.principal, k));
-        partes.push(parte(suavizar(zap(y.tobillo - H * 0.02), true), k.principal, k));
-        detalles.push(linea(`M${x - ws[0] * 0.95} ${yTop + 2}L${x + ws[0] * 0.95} ${yTop + 2}`, k.ribete ?? k.secundario ?? oscurecer(k.principal, 0.4), 3.5, 1, { cap: 'butt' }));
-        if (tipo === 'polainas') for (let i = 1; i < 5; i++) detalles.push(linea(`M${x - ws[i] * 0.95} ${lerp(yTop, y.tobillo, i / 5)}L${x + ws[i] * 0.95} ${lerp(yTop, y.tobillo, i / 5) + 3}`, k.secundario ?? sombraDe(k.principal), 1.6, 0.8));
+      case 'botas': case 'botas-altas': case 'polainas': case 'botines':
+        calzadoBotas(c, partes, detalles);
         break;
-      }
       default: break;
     }
   }
@@ -5499,10 +5567,8 @@ const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna']
 const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho'];
 const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras'];
 
-/** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
-function validarOpciones(opc = {}) {
-  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
-  const dado = (k) => opc[k] !== undefined && opc[k] !== null;
+/** Sexo, edad, medidas, postura, saludo y pose. */
+function validarCuerpo(opc) {
   if (opc.sexo !== undefined) enLista('Sexo', opc.sexo, ['f', 'm']);
   if (opc.edad !== undefined) numero('Edad', opc.edad, EDAD_MIN, EDAD_MAX, ' años');
   if (opc.altura !== undefined) numero('Altura', opc.altura, ALTURA_MIN, ALTURA_MAX, ' cm');
@@ -5519,18 +5585,31 @@ function validarOpciones(opc = {}) {
     if (opc.pose.manos !== undefined) enLista('pose.manos', opc.pose.manos, MANOS);
     if (opc.pose.carga !== undefined) enLista('pose.carga', opc.pose.carga, [-1, 0, 1]);
   }
+}
+
+/** Detalle, vista, contorno, clase, año y región. */
+function validarEscena(opc) {
   if (opc.detalle !== undefined) enLista('Detalle', opc.detalle, ['minimo', 'medio', 'alto']);
   if (opc.vista !== undefined) enLista('Vista', opc.vista, ['frente', 'espalda']);
   if (opc.contorno !== undefined) enLista('Contorno', opc.contorno, ['ninguno', 'suave']);
   if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
   if (opc.anio !== undefined) numero('Año', opc.anio, -100000, 3000);
   if (opc.region !== undefined) enLista('Región', opc.region, Object.keys(REGIONES));
+}
+
+/** Piel, cabello, peinado, barba, tocado y calzado. */
+function validarAspecto(opc) {
+  const dado = (k) => opc[k] !== undefined && opc[k] !== null;
   if (dado('piel')) hexOId('Piel', opc.piel, PIELES.map((p) => p.id));
   if (dado('cabello')) hexOId('Cabello', opc.cabello, CABELLOS.map((c) => c.id));
   if (dado('peinado')) enLista('Peinado', opc.peinado, PEINADOS_ID);
   if (opc.barba !== undefined && typeof opc.barba !== 'boolean') enLista('Barba', opc.barba, [...BARBAS_ID, true, false]);
   if (dado('tocado')) enLista('Tocado', opc.tocado, TOCADOS_ID);
   if (dado('calzado')) enLista('Calzado', opc.calzado, PRENDAS.filter((p) => p.ranura === 'calzado').map((p) => p.id));
+}
+
+/** Modo de color, variación, estilo, esquema y paleta. */
+function validarColor(opc) {
   if (opc.colores !== undefined) enLista('Colores', opc.colores, ['atuendo', 'prenda']);
   if (opc.variacion !== undefined) numero('Variación', opc.variacion, 0, 1);
   if (opc.estilo !== undefined) enLista('Estilo', opc.estilo, ESTILOS_ROPA_NUEVA);
@@ -5539,10 +5618,25 @@ function validarOpciones(opc = {}) {
     if (opc.paleta === null || typeof opc.paleta !== 'object') throw new Error('La paleta debe ser un objeto {A, B, C, D} con colores #rrggbb.');
     for (const [k, v] of Object.entries(opc.paleta)) if (!esHex(v)) throw new Error(`Color de paleta no válido en ${k}: ${JSON.stringify(v)}. Debe ser #rrggbb.`);
   }
+}
+
+/** `vestir`: lista de ids o un objeto { ranura: id }. */
+function validarVestir(opc) {
   if (opc.vestir !== undefined && opc.vestir !== null) {
     const v = Array.isArray(opc.vestir) ? opc.vestir : (typeof opc.vestir === 'object' ? Object.values(opc.vestir) : null);
     if (!v) throw new Error('`vestir` debe ser una lista de ids de prenda o un objeto { ranura: id }.');
   }
+}
+
+
+/** Comprueba las opciones de `generarPersona` (y de `generarRopaNueva`); no cambia nada, solo lanza si algo no vale. */
+function validarOpciones(opc = {}) {
+  if (opc === null || typeof opc !== 'object') throw new Error('Las opciones deben ser un objeto.');
+  validarCuerpo(opc);
+  validarEscena(opc);
+  validarAspecto(opc);
+  validarColor(opc);
+  validarVestir(opc);
 }
 
 Object.assign(__e, { noValido, ESTILOS_ROPA_NUEVA, ESQUEMAS, SALUDOS, validarOpciones });
@@ -5736,6 +5830,35 @@ const { ATUENDOS_POR_ID, REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { buscarAtuendos } = __m['src/generador/consulta-catalogo'];
 const { PREFIJOS_AJENOS } = __m['src/generador/rasgos-persona'];
 
+/** Filtros de búsqueda de más estricto a más laxo, con lo que se afloja en cada uno (null en el primero). Sin repetidos seguidos. */
+function intentosDeBusqueda(opc, { sexo, edad, anio, etnia }) {
+  const regiones = opc.region ? [opc.region] : (etnia ? etnia[0].e.regiones : null);
+  const prefijos = opc.region ? null : (etnia ? etnia[0].e.prefijos : null);
+  // Una etnia sin trajes con su nombre usa los de su región, pero no los que otro pueblo ya reclamó con su prefijo
+  // (un inuit no se viste de sami, ni un mestizo latinoamericano de criollo de las islas).
+  const excluirPrefijos = !opc.region && etnia && !prefijos ? PREFIJOS_AJENOS(etnia[0].e.id) : null;
+  const f = (extra) => ({ regiones, prefijos, excluirPrefijos, anio, sexo, clase: opc.clase, edad, ...extra });
+  return [
+    [f({}), null],
+    [f({ clase: undefined }), 'la clase social'],
+    [f({ anio: undefined }), 'el año'],
+    [f({ clase: undefined, anio: undefined }), 'el año y la clase social'],
+    [f({ prefijos: null, excluirPrefijos: null, clase: undefined, anio: undefined }), 'el año, la clase social ni el pueblo concreto: es un atuendo de otro pueblo de la misma región'],
+    [{ anio, sexo, clase: opc.clase, edad }, 'la región'],
+    [{ anio, sexo, edad }, 'la región y la clase social'],
+    [{ sexo, edad }, 'la región, el año y la clase social'],
+    [{ sexo }, 'la edad, la región, el año ni la clase social: no hay atuendo para esa edad'],
+  ].filter(([filtro], i, todos) => i === 0 || JSON.stringify(filtro) !== JSON.stringify(todos[i - 1][0]));
+}
+
+/** Si se aflojó el año, deja los atuendos de la época más cercana (un maya del 1000 se viste como el
+ * noble que termina en 900 y no como el campesino que empieza en 1700). */
+function masCercanosAlAnio(r, anio) {
+  const lejania = (a) => (anio < a.epoca[0] ? a.epoca[0] - anio : anio > a.epoca[1] ? anio - a.epoca[1] : 0);
+  const cerca = Math.min(...r.map(lejania));
+  return r.filter((a) => lejania(a) === cerca);
+}
+
 /** Devuelve { atuendo, estimaciones, avisos }. `etnia` es la lista normalizada de `normalizarEtnia` (o null). */
 function elegirAtuendo(opc, azar, { sexo, edad, anio, etnia }) {
   const estimaciones = [], avisos = [];
@@ -5744,33 +5867,11 @@ function elegirAtuendo(opc, azar, { sexo, edad, anio, etnia }) {
     atuendo = ATUENDOS_POR_ID[opc.atuendo];
     if (!atuendo) throw new Error(`Atuendo desconocido: ${opc.atuendo}`);
   } else {
-    const regiones = opc.region ? [opc.region] : (etnia ? etnia[0].e.regiones : null);
-    const prefijos = opc.region ? null : (etnia ? etnia[0].e.prefijos : null);
-    // Una etnia sin trajes con su nombre usa los de su región, pero no los que otro pueblo ya reclamó con su prefijo
-    // (un inuit no se viste de sami, ni un mestizo latinoamericano de criollo de las islas).
-    const excluirPrefijos = !opc.region && etnia && !prefijos ? PREFIJOS_AJENOS(etnia[0].e.id) : null;
-    const f = (extra) => ({ regiones, prefijos, excluirPrefijos, anio, sexo, clase: opc.clase, edad, ...extra });
-    const intentos = [
-      [f({}), null],
-      [f({ clase: undefined }), 'la clase social'],
-      [f({ anio: undefined }), 'el año'],
-      [f({ clase: undefined, anio: undefined }), 'el año y la clase social'],
-      [f({ prefijos: null, excluirPrefijos: null, clase: undefined, anio: undefined }), 'el año, la clase social ni el pueblo concreto: es un atuendo de otro pueblo de la misma región'],
-      [{ anio, sexo, clase: opc.clase, edad }, 'la región'],
-      [{ anio, sexo, edad }, 'la región y la clase social'],
-      [{ sexo, edad }, 'la región, el año y la clase social'],
-      [{ sexo }, 'la edad, la región, el año ni la clase social: no hay atuendo para esa edad'],
-    ].filter(([filtro], i, todos) => i === 0 || JSON.stringify(filtro) !== JSON.stringify(todos[i - 1][0]));
+    const intentos = intentosDeBusqueda(opc, { sexo, edad, anio, etnia });
     for (const [filtro, relajado] of intentos) {
       let r = buscarAtuendos(filtro);
       if (r.length) {
-        // Si se aflojó el año, se prefieren los atuendos de la época más cercana (un maya del 1000 se viste como el
-        // noble que termina en 900 y no como el campesino que empieza en 1700).
-        if (relajado && anio !== undefined && filtro.anio === undefined) {
-          const lejania = (a) => (anio < a.epoca[0] ? a.epoca[0] - anio : anio > a.epoca[1] ? anio - a.epoca[1] : 0);
-          const cerca = Math.min(...r.map(lejania));
-          r = r.filter((a) => lejania(a) === cerca);
-        }
+        if (relajado && anio !== undefined && filtro.anio === undefined) r = masCercanosAlAnio(r, anio);
         atuendo = azar.elegir(r);
         if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${atuendo.epoca[0]} a ${atuendo.epoca[1]}).`);
         break;
@@ -6214,6 +6315,17 @@ const { generarRopaNueva } = __m['src/generador/ropa-nueva'];
 
 
 
+/** Agrega a `estimaciones` lo que se dedujo de la etnia (piel, cabello, estatura, complexión y barba). */
+function estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones) {
+  if (!etnia) return;
+    const nombres = etnia.map((x) => x.e.nombre).join(' y ');
+    if (!opc.piel) estimaciones.push(`Piel: ${etnia.length > 1 ? `promedio de ${nombres}` : `rango habitual de ${nombres}`}, con variación individual.`);
+    if (!opc.cabello) estimaciones.push(`Cabello: color habitual de ${nombres}${edad > 45 ? ', con canas según la edad' : ''}.`);
+    if (opc.altura === undefined) estimaciones.push(`Estatura: unos ${Math.round(medidas(cuerpo).cm)} cm, estimada con el promedio de ${nombres}, la edad${anio !== undefined ? ' y el año' : ''}.`);
+    if (!opc.corpulencia) estimaciones.push(`Complexión: ${cuerpo.corpulencia}, la más frecuente en ${nombres}.`);
+    if (sexo === 'm' && edad >= 17 && opc.barba === undefined) estimaciones.push(`Barba: ${barbaId === 'ninguna' ? 'sin barba' : barbaId}, según la frecuencia en ${nombres}.`);
+}
+
 /**
  * Opciones (todas opcionales; una opción mal escrita lanza un Error, ver generador/validacion.js): semilla, sexo ('f'|'m'), edad (2 a 100),
  * corpulencia (nombre o número), altura (cm), postura, atuendo (id), region, anio, clase ('baja'|'media'|'alta'), etnia (id, lista,
@@ -6242,14 +6354,7 @@ function generarPersona(opc = {}) {
   const { estilo, barbaId, tocado, rostro } = armarCabeza(opc, atuendo, azar, { etnia, sexo, edad, pal });
   const cuerpo = armarCuerpo(opc, azar, { etnia, sexo, edad, anio });
 
-  if (etnia) {
-    const nombres = etnia.map((x) => x.e.nombre).join(' y ');
-    if (!opc.piel) estimaciones.push(`Piel: ${etnia.length > 1 ? `promedio de ${nombres}` : `rango habitual de ${nombres}`}, con variación individual.`);
-    if (!opc.cabello) estimaciones.push(`Cabello: color habitual de ${nombres}${edad > 45 ? ', con canas según la edad' : ''}.`);
-    if (opc.altura === undefined) estimaciones.push(`Estatura: unos ${Math.round(medidas(cuerpo).cm)} cm, estimada con el promedio de ${nombres}, la edad${anio !== undefined ? ' y el año' : ''}.`);
-    if (!opc.corpulencia) estimaciones.push(`Complexión: ${cuerpo.corpulencia}, la más frecuente en ${nombres}.`);
-    if (sexo === 'm' && edad >= 17 && opc.barba === undefined) estimaciones.push(`Barba: ${barbaId === 'ninguna' ? 'sin barba' : barbaId}, según la frecuencia en ${nombres}.`);
-  }
+  estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones);
   const decada = (n) => (n < 0 ? `${-n} a. C.` : `${n}`);
   return {
     semilla, titulo: vestirReal ? 'Vestuario a medida' : `${atuendo.nombre}`,

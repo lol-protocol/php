@@ -46,6 +46,18 @@ export function vueloSegunForma(forma, t) {
   }
 }
 
+/** Corta la lista de puntos en la altura `yHem`, interpolando el último tramo (y cerrando en el bajo si no llegó). */
+function cortarEnBajo(pts, yHem) {
+  const corte = [];
+  for (let i = 0; i < pts.length; i++) {
+    if (pts[i][1] < yHem) corte.push(pts[i]);
+    else { const a = corte[corte.length - 1] ?? pts[0], b = pts[i]; const t = (yHem - a[1]) / ((b[1] - a[1]) || 1); corte.push([lerp(a[0], b[0], limitar(t, 0,
+      1)), yHem]); break; }
+  }
+  if (corte[corte.length - 1][1] < yHem) corte.push([corte[corte.length - 1][0], yHem]);
+  return corte;
+}
+
 /** Mitad derecha del contorno de una prenda de torso, del escote al bajo. Devuelve también el perfil sin el bajo. */
 export function perfilVestido(M, o) {
   const { w, y, H } = M;
@@ -80,14 +92,7 @@ export function perfilVestido(M, o) {
       pts.push([w.cadera + d + vuelo * H * vueloSegunForma(forma, t), lerp(y.cadera, yHem, t)]);
     }
   }
-  // Cortar en el bajo.
-  const corte = [];
-  for (let i = 0; i < pts.length; i++) {
-    if (pts[i][1] < yHem) corte.push(pts[i]);
-    else { const a = corte[corte.length - 1] ?? pts[0], b = pts[i]; const t = (yHem - a[1]) / ((b[1] - a[1]) || 1); corte.push([lerp(a[0], b[0], limitar(t, 0,
-      1)), yHem]); break; }
-  }
-  if (corte[corte.length - 1][1] < yHem) corte.push([corte[corte.length - 1][0], yHem]);
+  const corte = cortarEnBajo(pts, yHem);
   const fin = corte[corte.length - 1];
   const sinBajo = corte.slice();
   const completo = corte.slice(0, -1).concat(puntosBajo(bajo, fin[0], fin[1], H));
