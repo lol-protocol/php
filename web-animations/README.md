@@ -22,8 +22,10 @@ web-animations/
 │                                      más allá de 2 getters)
 ├── src/
 │   ├── animations/
-│   │   ├── index.html                 Galería
-│   │   ├── dashboard-interactive.js   Copiar código y modal de detalles
+│   │   ├── index.html                 Galería (marcado nada más: ~80 líneas)
+│   │   ├── gallery.css                Estilos exclusivos de la galería
+│   │   ├── gallery-controller.js      Busca/filtra las 36 animaciones y arma las tarjetas
+│   │   ├── dashboard-interactive.js   Modal de detalles y «Copiar iframe»
 │   │   └── animacion-<id>.{html,css,js}
 │   └── helpers/
 │       ├── common.css                 GENERADO (bin/build-common-css.js) — variables, clases base y keyframes
@@ -63,6 +65,9 @@ web-animations/
 `manifiesto.tsv` detalla cada `animacion-<id>.{html,css,js}` uno por uno (no solo el patrón de
 arriba). Lo escribe `python3 .github/scripts/manifiesto.py web-animations` (desde la raíz del
 repo); `--comprobar` dice si quedó desactualizado. Las descripciones se conservan entre corridas.
+
+`gallery.css` y `gallery-controller.js` son exclusivos de `index.html` (la galería): ninguna
+`animacion-<id>.*` los carga. No confundirlos con `common.css`/`common.js`, que sí cargan las 36.
 
 `data/` separa la data estática del proyecto (hoy solo `catalog.js`, los metadatos de las 36
 animaciones) del código en `src/`: no tiene lógica propia más allá de dos getters chicos
