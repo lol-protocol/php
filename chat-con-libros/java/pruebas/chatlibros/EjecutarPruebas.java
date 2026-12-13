@@ -123,6 +123,7 @@ public final class EjecutarPruebas {
         seccion("Evaluación en cada idioma (pruebas/datos/evaluacion-idiomas.tsv)", PruebasIdiomas::evaluacionPorIdioma);
         seccion("Vectores entre idiomas (pruebas/datos/vectores-idiomas.tsv y vectores-libros.tsv)", PruebasIdiomas::vectoresEntreIdiomas);
         seccion("Preguntas en otro idioma (datos/estaticos/equivalencias.tsv)", PruebasIdiomas::preguntasEnOtroIdioma);
+        seccion("Módulos (Raiz, Cjk, Intenciones, DetectorDeIdioma, TextoPlano, BuscadorDePasajes, RespuestasDeReglas)", PruebasModulos::modulos);
         seccion("Terminal (Chat en otro proceso) y carpeta de datos", PruebasTerminal::datos);
         seccion("Terminal: argumentos, errores y conversación", PruebasTerminal::chat);
         System.out.println("\n" + total + " pruebas, " + fallos + " fallos");
