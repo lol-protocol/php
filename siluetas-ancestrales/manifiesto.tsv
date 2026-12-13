@@ -1,5 +1,5 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
-README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	299	221	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
+README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	310	229	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
 bin/cobertura.js	Informe de cobertura del catálogo por país, ordenado por la prioridad genealógica de Listado-paises/priorizacion.csv.	36	26	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 bin/construir.js	Genera dist/ y ejemplos/ (derivados del código) o los comprueba con --comprobar	93	75	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 bin/exportar.js	Convierte un SVG de siluetas-ancestrales a PNG o PDF con Chromium sin interfaz (sin dependencias de npm).	77	61	JavaScript	Node >=22	100	sí	no		sí	💬🧪
@@ -33,7 +33,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	88	76	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		679	679	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6586	5388	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6624	5413	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	97	75	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -134,8 +134,9 @@ src/cobertura.js	Cobertura del catálogo por país: cruza la prioridad genealóg
 src/dibujo/ayudas.js	Ayudas del dibujo: contexto, hash, rutas y validación.	79	60	JavaScript	Node >=22	75	sí	no		no	💬
 src/dibujo/capas.js	Las capas de la figura, de atrás hacia adelante. Cada función recibe la escena `E` que arma `renderizar`	114	91	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/dibujo/definiciones.js	Definiciones fijas de cada figura: degradados de volumen, sombra del suelo y filtros de desenfoque.	12	9	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/dibujo/pintor.js	Pintor de una figura: registra las formas (<path>) una sola vez, les da degradados y sombras propias y entrega	83	64	JavaScript	Node >=22	75	sí	no		no	💬
-src/dibujo/renderizar.js	Dibuja una persona descrita por `generarPersona` como SVG.	82	58	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/dibujo/ensamblar.js	Ensamblado final del SVG: sombra en el suelo, definiciones, fondo, título, inclinación y reflejo de la vista de espalda.	29	23	JavaScript	Node >=22	65	sí	no		no	💬📏
+src/dibujo/pintor.js	Pintor de una figura: registra las formas (<path>) una sola vez, les da degradados y sombras propias y entrega	89	67	JavaScript	Node >=22	75	sí	no		no	💬
+src/dibujo/renderizar.js	Dibuja una persona descrita por `generarPersona` como SVG.	63	42	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/familia/arbol.js	Dibujo del árbol de ascendencia: una figura por persona, con su rol y su generación, en un solo SVG.	49	41	JavaScript	Node >=22	75	sí	no		no	💬
 src/familia/familia.js	Árbol de ascendencia en un solo SVG: la persona abajo y, encima, sus padres, abuelos y bisabuelos, cada uno con la ropa	59	41	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/familia/linaje.js	Linaje de la familia: nombres de cada lugar del árbol (padre, madre, abuelos…) y validación de la forma del linaje.	30	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -144,8 +145,9 @@ src/figura/cabeza/cabeza.js	Cabeza de frente, orejas, rostro opcional, peinados,
 src/figura/cabeza/peinados.js	Peinados y barbas.	155	145	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/figura/cabeza/tocados.js	Tocados.	183	179	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/figura/cuerpo/anchos.js	Anchos del cuerpo en cada punto de referencia (cuello, hombro, pecho, cintura, cadera…), según la edad, el sexo y la corpulencia.	31	26	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/figura/cuerpo/brazos.js	Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.	94	75	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/figura/cuerpo/brazos.js	Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.	29	20	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/figura/cuerpo/cuerpo.js	Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.	55	38	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/figura/cuerpo/gestos-brazo.js	Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son	73	60	JavaScript	Node >=22	75	sí	no		no	💬
 src/figura/cuerpo/manos.js	Manos y antebrazo.	82	69	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/figura/cuerpo/medidas-base.js	Constantes y tablas del cuerpo: el lienzo, la altura por edad, las proporciones y los rangos que se aceptan.	52	34	JavaScript	Node >=22	75	sí	no		no	💬
 src/figura/cuerpo/miembros.js	Torso, brazos, piernas, pie, cuello y deformación.	143	106	JavaScript	Node >=22	55	sí	no		no	💬📏
