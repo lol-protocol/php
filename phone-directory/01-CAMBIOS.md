@@ -41,3 +41,10 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## 🧱 Revisión y modularización (ronda 3: capa de base de datos)
 - ♻️ B1 · Lo que repetían `PhoneDirectoryPDODatabase` y `JuridicalEntityPDODatabase` sube a `EntityPDODatabase`: `count()`, `clear()`, `requireOwner()`, `checkedEvidence()` (vacía o de más de 1000 caracteres) y `updateColumns()` (el UPDATE de las marcas). `markPublishable`/`clearPublishable` pasan de 25 a 6 líneas.
 - ♻️ B2 · `PhoneDirectoryPDODatabase` (516 → 269 líneas) reparte tres piezas en traits de `Database/`: `DeathMarks` (marcar/quitar fallecimiento), `VisibleEntries` (lo que ve cada lector, parientes vivos) y `EntryRows` (fila ↔ entrada y parámetros SQL). Sin cambios de comportamiento: las mismas 584 pruebas pasan sin tocarlas.
+
+## 🧽 Pulido (ronda 4: dependencias y documentos)
+- ✅ C1 · `composer.json` y `composer.lock` · exige `ext-mbstring` y `ext-pdo`: en Ubuntu 24.04 `php8.3-cli` no trae `mbstring`, y `composer install` pasaba para fallar después, al usar el parser. El lock se regeneró: cambian su `content-hash`, las extensiones de la plataforma y el `require` del paquete `defamatory-content-review` (el lock llevaba `ext-ctype` y `ext-mbstring` sin registrar). No se tocó nada más del lock.
+- ✅ D2 · `00-CONTEXTO_IA.md` · al día con #928 y #948: `LanguageDetector`, `BusinessTypeDetector`, los traits de `EntityPDODatabase`, `data/directorios.php`, dónde se escriben las listas generadas y las extensiones que exige `composer.json`.
+- ✅ D4 · `02-PENDIENTES.md` · se quita «cerrar el PR #806» (ya está cerrado), se aclara que la rama sobrante se borra a mano y se anotan las bases de la raíz, los puertos y el `ManagerV2` que se dejó como está.
+- ➖ D1 · `00-LEEME.md` · sin cambios: sigue vigente. ➖ D3 · `despliegue/desplegar-vps.sh` · sin cambios: ya simula sin argumentos, `--aplicar` ejecuta y se detiene si faltan datos, respalda antes de copiar y nunca usa `rsync --delete` (comprobado).
+- 🧪 phpunit 584 OK, PHPStan 2.1 sin errores, `composer validate` válido.
