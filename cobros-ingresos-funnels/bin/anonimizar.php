@@ -31,7 +31,7 @@ $id = null;
 $confirmar = null;
 $simular = false;
 $deshacer = false;
-foreach (array_slice($argv, 1) as $argumento) {
+foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argumento) {
     if ($argumento === '--ayuda') {
         echo USO;
         exit(0);

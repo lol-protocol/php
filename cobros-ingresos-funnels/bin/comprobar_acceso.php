@@ -32,7 +32,7 @@ Uso:
 
 TEXTO;
 
-$argumentos = array_slice($argv, 1);
+$argumentos = array_slice($_SERVER['argv'] ?? [], 1);
 if (in_array('--ayuda', $argumentos, true)) {
     echo USO;
     exit(0);

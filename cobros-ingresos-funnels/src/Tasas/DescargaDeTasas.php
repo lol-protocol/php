@@ -39,14 +39,19 @@ final class DescargaDeTasas
         ]]);
 
         error_clear_last();
-        $cuerpo = @file_get_contents($url, false, $contexto, 0, self::MAXIMO_DE_BYTES + 1);
-        if ($cuerpo === false) {
-            // El aviso de PHP trae la URL entera ("file_get_contents(https://...?app_id=CLAVE): Failed to open stream").
+        // fopen y no file_get_contents: las cabeceras salen de stream_get_meta_data(), porque
+        // $http_response_header esta deprecada desde PHP 8.5 (y el piso del proyecto es 8.3).
+        $flujo = @fopen($url, 'r', false, $contexto);
+        if ($flujo === false) {
+            // El aviso de PHP trae la URL entera ("fopen(https://...?app_id=CLAVE): Failed to open stream").
             $motivo = str_replace($url, $visible, error_get_last()['message'] ?? 'sin detalle');
             throw new TasasInvalidas("No se pudo descargar {$visible}: {$motivo}");
         }
 
-        $estado = self::estadoHttp($http_response_header);
+        $cabeceras = stream_get_meta_data($flujo)['wrapper_data'] ?? [];
+        $cuerpo = (string) stream_get_contents($flujo, self::MAXIMO_DE_BYTES + 1, 0);
+        fclose($flujo);
+        $estado = self::estadoHttp($cabeceras);
         if ($estado !== 200) {
             throw new TasasInvalidas("{$visible} respondió HTTP " . ($estado ?? '?') . '.');
         }
