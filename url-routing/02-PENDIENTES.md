@@ -6,7 +6,7 @@ Solo lo que consta en el repositorio o en lo trabajado. Prioridad: **Media** = h
 1. **Tener un servidor y activar el cron y el correo.** Hoy no hay servidor. Sin él no corren el recordatorio diario, el aviso inmediato ni la depuración (`docs/DESPLIEGUE.md`, pasos 8 y 11), ni llega el correo de cron.
 2. **Decidir en qué país vive el servidor.** Lo piden los términos de uso y afecta a los datos personales (`docs/DESPLIEGUE.md`, «Antes de contratar nada»).
 3. **Revisión de un hablante nativo del inglés** de `resources/lang/eng.php` (unos 55 textos, escritos por una IA).
-4. **Probar la guía en Ubuntu 26.04.** Está probada en 24.04 con PHP 8.3; el nombre del servicio y del socket de PHP-FPM cambia con la versión de PHP.
+4. **Probar la guía en Ubuntu 26.04.** La CI ya corre PHP 8.5 (sin bloquear): revisa qué avisa y, si está limpio, quita el `continue-on-error`. Está probada en 24.04 con PHP 8.3; el nombre del servicio y del socket de PHP-FPM cambia con la versión de PHP.
 5. **Lo que sigue sin probarse** (`docs/DESPLIEGUE.md`, «Lo que sigue sin probarse»): Apache y su `.htaccess`, un certificado de verdad (certbot), las unidades de systemd, un proxy inverso con `TRUSTED_PROXIES`, y las copias con un cron, un `rsync` y un servidor de correo reales.
 
 ## Baja

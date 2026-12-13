@@ -203,7 +203,7 @@ EOF
 sed \
     -e "s|listen 80;|listen $PORT;\n    listen $TLS_PORT ssl;\n    ssl_certificate $TRABAJO/nginx/cert.pem;\n    ssl_certificate_key $TRABAJO/nginx/key.pem;|" \
     -e '/listen \[::\]:80;/d' \
-    -e "s|/var/www/url-routing/public|$APP/public|" \
+    -e "s|/var/www/php/url-routing/public|$APP/public|" \
     -e "s|/run/php/php[0-9.]*-fpm.sock|$TRABAJO/run/php-fpm.sock|" \
     -e "s|/var/log/nginx/url-routing/|$TRABAJO/log/nginx-urr/|" \
     "$AQUI/nginx.conf.example" > "$TRABAJO/nginx/sites/url-routing.conf"
