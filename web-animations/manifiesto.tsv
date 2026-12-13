@@ -1,8 +1,13 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
+00-CONTEXTO_IA.md	Contexto para otra IA: web-animations/	70	62	Markdown			no	no		n/a	📄
+00-LEEME.md	🎬 Web animations: guía corta	50	34	Markdown			no	no	🎬💻🚀⚠️🧪📚	n/a	📄🔣
+01-CAMBIOS.md	Cambios de este pulido	10	9	Markdown			no	no	✅	n/a	📄🔣
+02-PENDIENTES.md	Pendientes de web-animations/	37	30	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
 README.md	Animaciones Web	175	154	Markdown			no	no		n/a	📄
 bin/build-common-css.js	Arma src/helpers/common.css (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	48	30	JavaScript	Node >=22	75	sí	no		no	💬
 bin/build-common.js	Arma src/helpers/common.js (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	49	33	JavaScript	Node >=22	75	sí	no		no	💬
+despliegue/desplegar-vps.sh	Copia web-animations/ a una carpeta de destino (por ejemplo, la del servidor web).	53	36	Shell	bash	75	sí	no		no	💬
 docs/analysis/errors_found.md	Errores encontrados y su estado	32	25	Markdown			no	no		n/a	📄
 docs/guides/dry-guide.md	📐 Guía DRY - Reduciendo Duplicación de Código	361	278	Markdown			no	no	📐	n/a	📄🔣
 docs/guides/modulos.md	📦 Guía de Módulos - Arquitectura Refactorizada	269	215	Markdown			no	no	📦📝🔄🎯📋📂	n/a	📄🔣

@@ -9,30 +9,28 @@ import { parte, linea, sombraDe } from './formas.js';
 /** Franja de piel (puntitos mullidos) a lo largo de una ruta. */
 export const pielRuta = (d, color, ancho = 7) => linea(d, color, ancho, 0.95, { dash: '0.1 5.2', cap: 'round' });
 
-/**
- * Capucha, bolsillos, cuello de camisa, ribetes de piel, cinturón y cordones: lo comparten túnicas, vestidos y chaquetas.
- * `per`: perfil de la prenda; `fins`: extremos de las mangas (para los puños de piel).
- */
-export function adornosTorso(M, p, k, per, fins = []) {
+function adornoCapucha({ M, p, k, sombra }, atras, detalles) {
   const { H, y, cx, w } = M;
-  const atras = [], detalles = [], partes = [];
-  const prof = per.perfil;
-  const sombra = sombraDe(k.principal), luz = aclarar(k.principal, 0.3);
-  const piel = k.ribete ?? aclarar(k.principal, 0.35);
-  const rect = (x0, y0, x1, y1, ahusa = 0) => poligono([[x0, y0], [x1, y0], [x1 - ahusa, y1], [x0 + ahusa, y1]]);
-
   if (p.capucha) {
     const mitad = [[0, y.menton - H * 0.004, true], [w.cuello * 1.6, y.menton + H * 0.012], [w.cuello * 2.5, y.cuello + H * 0.012], [w.hombro * 0.8,
       y.hombro + H * 0.012], [w.cuello * 1.8, y.hombro + H * 0.036], [0, y.hombro + H * 0.038, true]];
     atras.push({ d: suavizar(espejo(mitad, cx)), fill: aclarar(k.principal, 0.04), contorno: sombra, proyecta: true });
     for (const sg of [-1, 1]) detalles.push(linea(`M${cx + sg * w.cuello * 0.8} ${y.hombro + H * 0.02}Q${cx + sg * w.cuello * 0.9} ${y.pecho} ${cx + sg * w.cuello * 0.7} ${y.pecho + H * 0.05}`, k.ribete ?? k.detalle, 1.8, 0.9));
   }
+}
+
+function adornoCuelloCamisa({ M, p, k }, partes) {
+  const { H, y, cx, w } = M;
   if (p.cuelloCamisa) {
     for (const sg of [-1, 1]) {
       partes.push({ d: poligono([[cx + sg * w.cuello * 0.15, y.hombro - H * 0.017], [cx + sg * w.cuello * 1.5, y.hombro - H * 0.012],
         [cx + sg * w.cuello * 1.25, y.hombro + H * 0.03]]), fill: aclarar(k.principal, 0.06), proyecta: true });
     }
   }
+}
+
+function adornoBolsillos({ M, p, per, prof, sombra, luz }, detalles) {
+  const { H, y, cx, w } = M;
   const bol = p.bolsillos;
   if (bol === 'pecho' || bol === 'ambos') {
     for (const sg of [-1, 1]) {
@@ -53,6 +51,10 @@ export function adornosTorso(M, p, k, per, fins = []) {
     detalles.push(linea(`M${cx - xa} ${ya}L${cx + xa} ${ya}L${cx + xa * 0.8} ${yb}L${cx - xa * 0.8} ${yb}Z`, sombra, 1.6, 0.5, { suave: true }));
     detalles.push(linea(`M${cx - xa + 2} ${ya + 2}L${cx + xa - 2} ${ya + 2}`, luz, 1.3, 0.5, { suave: true }));
   }
+}
+
+function adornoPieles({ M, p, per, fins, piel }, detalles) {
+  const { cx } = M;
   if (p.pieles) {
     const todo = p.pieles === 'todo';
     if (todo || p.pieles === 'cuello') {
@@ -63,12 +65,20 @@ export function adornosTorso(M, p, k, per, fins = []) {
     if (todo || p.pieles === 'puños') for (const f of fins) detalles.push(pielRuta(`M${f.x - f.w} ${f.y - 2}L${f.x + f.w} ${f.y - 2}`, piel, 8));
     if (todo || p.pieles === 'bajo') detalles.push(pielRuta(`M${cx - per.xBajo} ${per.yBajo - 3}L${cx + per.xBajo} ${per.yBajo - 3}`, piel, 8));
   }
+}
+
+function adornoCinturon({ M, p, k, prof, sombra, rect }, partes, detalles) {
+  const { H, y, cx } = M;
   if (p.cinturon) {
     const yc = y.cintura, xa = anchoEn(prof, yc) + 1;
     partes.push({ d: rect(cx - xa, yc - H * 0.008, cx + xa, yc + H * 0.008), fill: k.secundario ?? sombra, plano: false, volumen: false, op: 0.95 });
     detalles.push({ d: suavizar([[cx - 5, yc - 5], [cx + 5, yc - 5], [cx + 5, yc + 5], [cx - 5, yc + 5]], true, 0.2), fill: k.detalle,
       stroke: oscurecer(k.detalle, 0.4), sw: 0.8 });
   }
+}
+
+function adornoCordones({ M, p, k }, detalles) {
+  const { H, y, cx } = M;
   if (p.cordones) {
     const y0 = y.pecho - H * 0.005, y1 = y.cadera - H * 0.01, n = 7;
     let ruta = '';
@@ -77,6 +87,23 @@ export function adornosTorso(M, p, k, per, fins = []) {
     for (let i = 0; i < n; i++) { const yy = lerp(y0, y1, i / (n - 1)); detalles.push({ d: suavizar([[cx - 8, yy], [cx - 6, yy + 1.5], [cx - 4, yy], [cx - 6,
       yy - 1.5]], true, 0.4), fill: k.detalle }); detalles.push({ d: suavizar([[cx + 8, yy], [cx + 6, yy + 1.5], [cx + 4, yy], [cx + 6, yy - 1.5]], true, 0.4), fill: k.detalle }); }
   }
+}
+
+/**
+ * Capucha, bolsillos, cuello de camisa, ribetes de piel, cinturón y cordones: lo comparten túnicas, vestidos y chaquetas.
+ * `per`: perfil de la prenda; `fins`: extremos de las mangas (para los puños de piel).
+ */
+export function adornosTorso(M, p, k, per, fins = []) {
+  const atras = [], detalles = [], partes = [];
+  const sombra = sombraDe(k.principal);
+  const c = { M, p, k, per, fins, prof: per.perfil, sombra, luz: aclarar(k.principal, 0.3), piel: k.ribete ?? aclarar(k.principal, 0.35),
+    rect: (x0, y0, x1, y1, ahusa = 0) => poligono([[x0, y0], [x1, y0], [x1 - ahusa, y1], [x0 + ahusa, y1]]) };
+  adornoCapucha(c, atras, detalles);
+  adornoCuelloCamisa(c, partes);
+  adornoBolsillos(c, detalles);
+  adornoPieles(c, detalles);
+  adornoCinturon(c, partes, detalles);
+  adornoCordones(c, detalles);
   return { atras, partes, detalles };
 }
 

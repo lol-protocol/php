@@ -1,6 +1,6 @@
 # Plan: vista lateral (de perfil)
 
-Estado: **propuesta, sin código**. Es la única vista que falta (hoy hay de frente y de espalda). Este documento dice qué hay que construir, en qué orden, cuánto es y qué hay que decidir antes de empezar. Las líneas son **estimaciones** hechas a partir del tamaño del código actual (`src/cuerpo.js` 496 líneas, `src/figura/cabeza/cabeza.js` 407, `src/dibujo/renderizar.js` 285, `src/ropa/plantillas/` unas 900 en 17 archivos).
+Estado: **propuesta, sin código**. Es la única vista que falta (hoy hay de frente y de espalda). Este documento dice qué hay que construir, en qué orden, cuánto es y qué hay que decidir antes de empezar. Las líneas son **estimaciones** hechas a partir del tamaño del código actual (`src/figura/cuerpo/` 573 líneas en 8 archivos, `src/figura/cabeza/` 426 en 4, `src/dibujo/` 370 en 5, `src/ropa/plantillas/` 1152 en 22).
 
 ## Por qué no sale gratis
 
@@ -19,7 +19,7 @@ La **espalda** fue barata (`src/figura/espalda.js` tiene 30 líneas) porque la s
 
 - La **estructura de capas** de `src/dibujo/renderizar.js` (piel, ropa por ranura, pelo, sombras con `<use>`), el degradado con la luz desde la izquierda, la deformación por pose y el prefijo de ids por figura.
 - El **catálogo** de prendas, atuendos, colores y etnias, sin cambios: la vista no cambia *qué* viste una persona sino *cómo se ve*.
-- El patrón que ya probó la espalda: una opción `vista`, validación en `src/generador/validacion.js`, reflejo con `transform`, un módulo propio (`src/lateral.js`) que adapta las prendas, y pruebas que recorren las 485 prendas.
+- El patrón que ya probó la espalda: una opción `vista`, validación en `src/generador/validacion.js`, reflejo con `transform`, un módulo propio (`src/figura/lateral.js`, por crear; el de la espalda es `src/figura/espalda.js`) que adapta las prendas, y pruebas que recorren las 485 prendas.
 - Las **medidas por edad, sexo y complexión** de `figura/cuerpo/cuerpo.js` (altura, anchos): la profundidad se deriva de ellas con una razón profundidad/ancho por zona.
 
 ## Etapas

@@ -3,8 +3,8 @@
 Ordenados por prioridad. Los LOC son estimaciones gruesas, no medidas sobre el código.
 
 ## 🔴 Alta
-1. 🐧 **Probar en Ubuntu 26.04 y con PHP 8.5.** Todo se probó en Ubuntu 24.04 con PHP 8.3. `composer.json` permite
-	`>=8.3`, pero nadie corrió las pruebas en otra versión. ~0 LOC si pasa; si no, lo que salga.
+1. 🐧 **Probar en Ubuntu 26.04.** PHP 8.5 ya se probó (973 pruebas y PHPStan, y la CI lo corre); falta el sistema
+	operativo completo, con el PHP y el PostgreSQL que traiga. ~0 LOC si pasa; si no, lo que salga.
 2. 🌐 **Servidor real.** El despliegue (`docs/DESPLIEGUE.md` y `deploy/desplegar-vps.sh`) se probó contra carpetas
 	locales, no contra un VPS. Hacer el primer despliegue y anotar lo que falle.
 
@@ -19,5 +19,7 @@ Ordenados por prioridad. Los LOC son estimaciones gruesas, no medidas sobre el c
 	tasas (`?page=...-csv`); las notas no. ~60–80 LOC con prueba y README.
 
 ## ✅ Ya resuelto (para no repetirlo)
+- PHP 8.5: `$http_response_header` está deprecada; `ComprobadorDeAcceso` y `DescargaDeTasas` usan `fopen` y
+	`stream_get_meta_data()`, y la CI corre 8.3, 8.4 y 8.5.
 - Montos de tres decimales (migración 019) y catálogo cotejado con ISO.
 - `composer audit` en la CI: **decidido que no** (ver README, «Dependencias»).

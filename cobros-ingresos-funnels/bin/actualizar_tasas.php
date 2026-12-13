@@ -53,7 +53,7 @@ TEXTO;
 
 $opciones = getopt('', ['archivo:', 'simular', 'forzar', 'ayuda']);
 $conocidas = ['--archivo', '--simular', '--forzar', '--ayuda'];
-foreach (array_slice($argv, 1) as $argumento) {
+foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argumento) {
     if (!in_array(explode('=', $argumento, 2)[0], $conocidas, true)) {
         fwrite(STDERR, "Argumento desconocido: {$argumento}\n\n" . USO);
         exit(2);

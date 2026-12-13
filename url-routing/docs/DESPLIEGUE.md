@@ -9,7 +9,7 @@ Cómo poner `url-routing` en un servidor y comprobar que quedó bien. Cubre los 
 Para quien instala por primera vez. Cada punto lleva a donde se explica; marca los que ya tengas resueltos.
 
 - [ ] **Dónde vive el servidor (el país).** Es un dato que piden los [términos de uso](../../TERMINOS-DE-USO.md) y que importa para los datos personales que guarda el sitio. Decídelo antes de contratar, porque mudarlo después es trabajo.
-- [ ] **Un VPS con Ubuntu 24.04.** Es lo que usan los scripts de [`vps-setup/`](../../vps-setup/README.md), y [`vps-setup/DEPLOYMENT.md`](../../vps-setup/DEPLOYMENT.md) los recorre de punta a punta (VPS nuevo, DNS, nginx, PHP-FPM, PostgreSQL y certificado). Esta guía empieza donde esa termina.
+- [ ] **Un VPS con Ubuntu 24.04.** (Ubuntu 26.04 no se ha probado: esta guía y la CI son de 24.04 con PHP 8.3, y nombres como `php8.3-fpm` cambian con la versión de PHP.) Es lo que usan los scripts de [`vps-setup/`](../../vps-setup/README.md), y [`vps-setup/DEPLOYMENT.md`](../../vps-setup/DEPLOYMENT.md) los recorre de punta a punta (VPS nuevo, DNS, nginx, PHP-FPM, PostgreSQL y certificado). Esta guía empieza donde esa termina.
 - [ ] **Los dominios**: uno para genealogía y otro para el POS (`POS_DOMAINS`, paso 3). Su DNS tiene que apuntar al servidor **antes** de pedir el certificado: sin eso, la autoridad no puede comprobar que el dominio es tuyo.
 - [ ] **HTTPS** (paso 5 y [`04-setup-ssl.sh`](../../vps-setup/04-setup-ssl.sh)). El token del propietario viaja en una cabecera: sin HTTPS lo ve cualquiera en la red.
 - [ ] **Correo saliente para cron.** Con el ocultamiento automático activado (paso 8), el sitio puede ocultar una página sin que estés mirando; el correo de cron es la forma de enterarte. Sin un servidor de correo (o un relé) configurado, ese aviso no llega y solo te queda mirar `/0/3/`. Pruébalo antes de dar el sitio por listo.
@@ -130,7 +130,7 @@ Después activa HTTPS (con certbot: `sudo certbot --nginx -d tudominio.com`). **
 
 **La hora de la sesión del propietario** (ver [`ACCESO.md`](./ACCESO.md)): en Debian y Ubuntu un cron borra las sesiones inactivas según el `php.ini`, que trae 24 minutos. Sube `session.gc_maxlifetime = 3600` en `/etc/php/8.3/fpm/php.ini`; sin eso la sesión se pierde antes de la hora que dice el paso 7.
 
-Después de cambiar la configuración, recarga el servicio (`sudo nginx -t && sudo systemctl reload nginx`) y PHP-FPM (`sudo systemctl reload php8.3-fpm`).
+Después de cambiar la configuración, recarga el servicio (`sudo nginx -t && sudo systemctl reload nginx`) y PHP-FPM (`sudo systemctl reload php8.3-fpm`; con otra versión de PHP, el nombre del servicio cambia).
 
 ## 6. Comprobar que quedó bien
 
@@ -222,12 +222,14 @@ El listado dice el número, la persona, el derecho pedido y cuánto lleva, **nun
 
 ## 9. Actualizar
 
+O con `./deploy/desplegar-vps.sh` (sin argumentos solo simula; con `--aplicar` respalda, trae el código, instala, migra y recarga PHP-FPM con el nombre de servicio que encuentre). A mano:
+
 ```bash
 cd /var/www/php && git pull
 cd url-routing
 composer install --no-dev --optimize-autoloader
 sudo -u www-data php bin/migrate.php genealogy && sudo -u www-data php bin/migrate.php pos
-sudo systemctl reload php8.3-fpm        # vacía el opcache
+sudo systemctl reload php8.3-fpm        # vacía el opcache (el nombre lleva la versión de PHP: `systemctl list-units 'php*-fpm*'`)
 curl -s https://$D/ready                # debe dar "migrations":"applied"
 ```
 

@@ -14,8 +14,10 @@ use ChatLibros\Estilo\ElectorDeOracion;
 use ChatLibros\Estilo\Enclitico;
 use ChatLibros\Estilo\RayasDeDialogo;
 use ChatLibros\Ia\Instrucciones;
+use ChatLibros\Libros\CapitulosDeGutenberg;
 use ChatLibros\Libros\TextoPlano;
 use ChatLibros\Libros\XhtmlAPasajes;
+use ChatLibros\Busqueda\CarpetaDeCopias;
 use ChatLibros\Manifiesto\AnalizadorDeArchivo;
 use ChatLibros\Manifiesto\ClasificadorDeArchivos;
 use ChatLibros\Manifiesto\TablaDelManifiesto;
@@ -24,6 +26,9 @@ use ChatLibros\Texto\Cjk;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Intenciones;
 use ChatLibros\Texto\Raiz;
+use ChatLibros\Medicion\Aciertos;
+use ChatLibros\Vectores\GeneradorDeVectores;
+use ChatLibros\Web\ListaDeLibros;
 use ChatLibros\Web\SoloLocal;
 
 echo "Clases chicas, por separado\n";
@@ -108,3 +113,24 @@ if (\ChatLibros\Libros\Epub::disponible()) {
     comprobar('TablaDeContenido: el título de cada archivo sale de la tabla de contenido (EPUB 3)', \ChatLibros\Libros\TablaDeContenido::leer($contenedor, $opfMini, $manifiestoMini) === ['OEBPS/uno.xhtml' => 'Capítulo uno']);
     $abierto->close();
 }
+
+// Gutenberg, la lista de la web, la carpeta de copias, los vectores y la medición
+$capitulosG = CapitulosDeGutenberg::partir(explode("\n", "Prólogo suelto.\n\nCHAPTER I\n\nEl comienzo.\n\nCHAPTER II\n\nEl final."));
+comprobar('CapitulosDeGutenberg: lo de antes del primer capítulo va sin título, y cada capítulo con el suyo', count($capitulosG) === 3 && $capitulosG[0]['titulo'] === '' && $capitulosG[1]['titulo'] === 'CHAPTER I' && $capitulosG[2]['parrafos'] === ['El final.']);
+$biblioteca = new \ChatLibros\Libros\Biblioteca(Rutas::raiz());
+$lista = ListaDeLibros::armar($biblioteca, true);
+comprobar('ListaDeLibros: trae los libros, los textos de la página y el estado de la IA', $lista['libros'] !== [] && isset($lista['textos']['es']) && $lista['ia']['disponible'] === true);
+$carpetaCopias = carpeta_temporal('copias');
+chmod($carpetaCopias, 0700);
+$copias = new CarpetaDeCopias("$carpetaCopias/c", 2);
+$copias->guardar('a', '{"x":1}');
+comprobar('CarpetaDeCopias: lo que se guarda se lee, y lo que no está es null', $copias->leer('a') === '{"x":1}' && $copias->leer('b') === null);
+$copias->guardar('b', '{}');
+$copias->guardar('c', '{}');
+comprobar('CarpetaDeCopias: se queda con las más nuevas y nunca borra la que acaba de guardar', $copias->leer('c') === '{}' && count(glob("$carpetaCopias/c/*.json") ?: []) <= 2);
+$vectores = GeneradorDeVectores::archivos(Rutas::raiz());
+comprobar('GeneradorDeVectores: los cuatro archivos de vectores, con su encabezado', array_keys($vectores) === ['pruebas/datos/vectores.tsv', 'pruebas/datos/vectores-idiomas.tsv', 'pruebas/datos/vectores-libros.tsv', 'pruebas/datos/vectores-cruzados.tsv']
+    && str_starts_with($vectores['pruebas/datos/vectores.tsv'], '# consulta'));
+comprobar('Aciertos: busca palabras enteras en el texto plano', Aciertos::contiene(Aciertos::plano('El Relojero abrió.', $es), 'relojero', $es) && !Aciertos::contiene(Aciertos::plano('El relojeros abrió.', $es), 'relojer', $es));
+$capCorrectos = Aciertos::capitulosCorrectos($libroDePrueba, ['relojero'], $es);
+comprobar('Aciertos: los capítulos que traen la respuesta', $capCorrectos === ['Uno']);

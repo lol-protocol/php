@@ -2,7 +2,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 00-CONTEXTO_IA.md	Contexto para otra IA: stack, arquitectura, decisiones, comandos y reglas del repo.	43	35	Markdown			no	no	🤖	n/a	📄🔣
 00-LEEME.md	Léeme corto con emojis: qué necesitas, los pasos para comprobar y regenerar, y qué falta (el despliegue a un VPS).	31	25	Markdown			no	no	🔭🌙🧰🐍🐘🌐️✅🧪📖🖼✏📚🤖📝🗂🚧🖥	n/a	📄🔣
 01-CAMBIOS.md	Qué cambió en el pulido: el hallazgo C1, los opcionales aplicados y lo que no se pudo verificar.	24	18	Markdown			no	no	🧾🐞✅📝️🗂🧪🚧	n/a	📄🔣
-02-PENDIENTES.md	Lo que queda por hacer, con prioridad: contrastes sin fuente, verificaciones y faltantes.	23	18	Markdown			no	no	📝🔴🌙🌳🗣️🟡🗂🔢🧪🐧🏷📌⚪🖥🧹🌿🧾	n/a	📄🔣
+02-PENDIENTES.md	Lo que queda por hacer, con prioridad: contrastes sin fuente, verificaciones y faltantes.	21	16	Markdown			no	no	📝🔴🌙🌳🗣️🟡🗂🧪🐧🏷📌⚪🖥🧹🌿	n/a	📄🔣
 CHANGELOG.md	Historial de cambios de los datos; su primera entrada coincide con la versión de signos.json.	98	70	Markdown			no	no		n/a	📄
 README.md	Instalación, uso, esquemas de los datos y decisiones del proyecto.	388	285	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 constelaciones-sin-fondo/acuario.svg	Las mismas ilustraciones, transparentes y en currentColor.	31	31	SVG			no	no		n/a	📄
