@@ -1,0 +1,5 @@
+# UD_Spanish-AnCora, versión r2.19 (commit bdb41b5f95db8e0a64217fcb8d15cd3ad38c34db), CC BY 4.0.
+# Lo comprueba descargar_corpus.py; rehazlo con --escribir-manifiesto solo al cambiar de versión.
+83033c89b18594a8c7d1571a0f259721714fd989974ca51bd9776bc69faba40c  es_ancora-ud-dev.conllu
+4d74d95cfe5a53eacaa7adf3b7ae6ef76a7df9806fd519113e25d74c43ad2b9c  es_ancora-ud-test.conllu
+acb96e0b3d28d8ae0288e0fb0a2d5243bd352c86bcecc0773deef5f40e612f83  es_ancora-ud-train.conllu
