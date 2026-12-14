@@ -1,0 +1,76 @@
+name: Pruebas etiquetador-pos
+
+# Solo cuando cambia este proyecto, el léxico de colores que usa (Listado-colores/exportes/lexico-ud.tsv)
+# o este archivo, en los pull requests y en master.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "etiquetador-pos/**"
+      - "Listado-colores/exportes/lexico-ud.tsv"
+      - ".github/workflows/pruebas-etiquetador-pos.yml"
+  pull_request:
+    paths:
+      - "etiquetador-pos/**"
+      - "Listado-colores/exportes/lexico-ud.tsv"
+      - ".github/workflows/pruebas-etiquetador-pos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Pruebas sin red: tokenizador, perceptrón, el modelo guardado, el léxico de colores y las
+  # salidas (JSON, CoNLL-U y la línea de comandos). Unos 2 s. En la versión más vieja y la más
+  # nueva de Python que se admiten.
+  pruebas:
+    name: "etiquetador-pos / Python ${{ matrix.python-version }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.14"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Pruebas
+        working-directory: etiquetador-pos
+        run: python3 -m unittest -v pruebas
+
+  # Con el corpus real (UD_Spanish-AnCora, fijado por versión y SHA-256): que el modelo guardado
+  # sea el que sale de entrenar (unos 50 s), que evaluacion.md esté al día y que la precisión no
+  # baje del mínimo.
+  corpus:
+    name: "etiquetador-pos: modelo y evaluación al día"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Bajar el corpus
+        working-directory: etiquetador-pos
+        run: python3 descargar_corpus.py --destino "$RUNNER_TEMP/ancora"
+
+      - name: El modelo guardado sale de entrenar
+        working-directory: etiquetador-pos
+        run: python3 entrenar.py --corpus "$RUNNER_TEMP/ancora" --comprobar
+
+      - name: Evaluación al día y precisión mínima
+        working-directory: etiquetador-pos
+        run: python3 evaluar.py --corpus "$RUNNER_TEMP/ancora" --comprobar --minimo 97.5

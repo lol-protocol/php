@@ -1,0 +1,90 @@
+# etiquetador-pos
+
+Etiquetador POS (*part-of-speech*) de **Contrastocolor**, primera versión: recibe texto en español y devuelve cada palabra con su categoría gramatical, con las 17 etiquetas UPOS de Universal Dependencies, las mismas que usan [`citas-pos/`](../citas-pos/) y [`Listado-colores/`](../Listado-colores/).
+
+Python 3.10 o más, solo biblioteca estándar. El modelo ya entrenado viene en `modelo/spa.json.gz` (1,5 MB), así que para etiquetar no hace falta bajar nada.
+
+## Por qué español y por qué así
+
+- **Español** porque las 6 citas piloto de `citas-pos/` están en español, el léxico de colores tiene las categorías gramaticales solo de español e inglés, y `Listado-paises/` le da al español el nivel más alto de viabilidad (cerca de un millón de palabras anotadas en Universal Dependencies).
+- **Un perceptrón promediado propio**, entrenado con el corpus UD_Spanish-AnCora, en vez de envolver spaCy o Stanza: el repositorio usa Python y PHP sin dependencias, el modelo pesa 1,5 MB, entrena en menos de un minuto y da el mismo resultado en cualquier máquina, y acierta el 98 % de las palabras del corpus de prueba. Si un día hace falta más precisión, se puede cambiar el modelo sin cambiar la forma de la salida.
+
+## Cómo se usa
+
+Desde esta carpeta:
+
+```sh
+python3 etiquetar.py "Del cielo azul cayó una rosa."
+echo "Me gusta el rosa." | python3 etiquetar.py
+python3 etiquetar.py --formato json "La casa azul."      # tokens con su posición en el texto
+python3 etiquetar.py --formato conllu < texto.txt
+python3 etiquetar.py --sin-lexico "La falda naranja."    # sin el léxico de colores
+```
+
+La tabla trae una palabra por línea: la forma, la UPOS y de dónde salió la etiqueta (`modelo`; `diccionario`, una palabra frecuente que en el corpus tiene casi siempre la misma etiqueta; o `lexico-colores`, cuando el modelo eligió entre las categorías que el léxico de colores permite para esa palabra).
+
+El JSON agrupa las palabras por oración y por token, con la posición de cada token en el texto (`inicio`, `fin`), para colorear el texto original sin reconstruirlo. «del» es un token con dos palabras, «de» (ADP) y «el» (DET), como en Universal Dependencies.
+
+Como biblioteca:
+
+```python
+from etiquetador import Etiquetador
+
+et = Etiquetador.cargar()
+for token in et.etiquetar("Volvió del mercado para venderlo."):
+    print(token.texto, [(p.forma, p.upos) for p in token.palabras])
+```
+
+## Qué tan bien etiqueta
+
+Contra la parte de prueba de AnCora (53.622 palabras que el modelo no vio al entrenar), el detalle en [`evaluacion.md`](evaluacion.md):
+
+- **98,05 %** de las palabras con la UPOS correcta.
+- 93,8 % en las palabras que no aparecen en el entrenamiento.
+- De punta a punta, desde el texto: 99,4 % de las palabras bien partidas y 97,5 % bien partidas y bien etiquetadas (F1).
+
+Lo que más confunde: adjetivo con sustantivo, pronombre con determinante y «que» pronombre con «que» conjunción.
+
+**Ojo:** AnCora es prensa. En texto literario o con segunda persona, que casi no sale en noticias, acierta menos: en «Caminante, no hay camino» marca *Caminante* como nombre propio por la mayúscula, y en «¿Vas a venir?» no reconoce *vas* como verbo. Las citas de `citas-pos/` se siguen revisando a mano; este etiquetador no basta para publicar una cita sin revisión, y ninguna pieza debe decir que lo hace.
+
+## Cómo se entrena y se evalúa
+
+El corpus no se guarda en el repositorio (53 MB). Se baja con git, en una versión fija, y se compara con `fuentes.sha256`:
+
+```sh
+python3 descargar_corpus.py --destino /tmp/ancora
+python3 entrenar.py --corpus /tmp/ancora                  # reescribe modelo/spa.json.gz (unos 50 s)
+python3 evaluar.py --corpus /tmp/ancora --escribir        # reescribe evaluacion.md (unos 5 s)
+python3 -m unittest -v pruebas                            # sin red, unos 2 s
+```
+
+`entrenar.py --comprobar` y `evaluar.py --comprobar` no escriben: fallan si el modelo o el informe guardados no son los que salen. El entrenamiento es determinista (barajado con semilla fija, pesos enteros, gzip sin fecha), así que el mismo corpus y el mismo código dan el mismo archivo byte a byte. La CI ([`pruebas-etiquetador-pos.yml`](../.github/workflows/pruebas-etiquetador-pos.yml)) corre las pruebas y las dos comprobaciones, y falla si la precisión baja de 97,5 %.
+
+Si cambias el código del modelo o del tokenizador, vuelve a entrenar y a evaluar, y sube el modelo y `evaluacion.md` en el mismo commit. Si cambias `Listado-colores/exportes/lexico-ud.tsv`, vuelve a evaluar.
+
+## Archivos
+
+| Archivo | Qué es |
+|---|---|
+| `etiquetar.py` | La línea de comandos. |
+| `etiquetador/tokenizar.py` | Parte el texto en oraciones, tokens y palabras con las reglas de AnCora: puntuación aparte, números y abreviaturas enteros, «del» y «al» en dos, y los infinitivos y gerundios con pronombres pegados («hacerlo» → «hacer» + «lo») cuando la raíz es un verbo conocido. El imperativo con pronombres («dímelo») no se parte. |
+| `etiquetador/perceptron.py` | El modelo: perceptrón promediado de izquierda a derecha (Collins 2002), con rasgos de la palabra, sus sufijos y prefijos, su forma gráfica, las palabras vecinas y las etiquetas ya puestas. |
+| `etiquetador/lexico.py` | Carga el léxico de colores de `Listado-colores/exportes/lexico-ud.tsv` (solo español) como restricción: para «rosa» el modelo elige entre ADJ y NOUN. Solo por forma exacta, así que «Rosa» con mayúscula puede seguir siendo un nombre. |
+| `etiquetador/etiquetador.py` | Junta tokenizador, modelo y léxico; salidas JSON y CoNLL-U. |
+| `etiquetador/conllu.py` | Lee archivos CoNLL-U. |
+| `modelo/spa.json.gz` | El modelo entrenado, con lo que el tokenizador aprendió del corpus. Generado por `entrenar.py`. |
+| `evaluacion.md` | La precisión medida. Generado por `evaluar.py`. |
+| `descargar_corpus.py`, `fuentes.sha256` | Bajan el corpus fijado y lo comprueban. |
+| `pruebas/` | Pruebas sin red. |
+
+## Corpus y licencia
+
+El modelo se entrena con **UD_Spanish-AnCora** r2.19 (commit `bdb41b5`), de [Universal Dependencies](https://github.com/UniversalDependencies/UD_Spanish-AnCora), bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Es una conversión de AnCora (Taulé, Martí y Recasens, «AnCora: Multilevel Annotated Corpora for Catalan and Spanish», LREC 2008), del CLiC de la Universidad de Barcelona. `modelo/spa.json.gz` es una obra derivada de ese corpus y lleva la misma atribución: si el modelo se distribuye o se usa en el producto, esta atribución tiene que acompañarlo.
+
+## Qué falta
+
+- **Conectarlo con `citas-pos/`.** `render.php` y `revisar-auto.php` leen etiquetas escritas a mano; el revisor automático necesita este etiquetador como segundo etiquetador. Como `citas-pos/` es PHP, hace falta un port a PHP del etiquetado (el modelo es JSON y se lee igual) o llamarlo desde PHP.
+- **Texto que no sea prensa.** Medirlo con citas y texto literario revisados a mano, y sumar datos de otro corpus si hace falta (UD_Spanish-GSD es CC BY-SA 4.0, otra licencia).
+- **Lema y rasgos** (género, número, tiempo): hoy solo da la UPOS.
+- **Otros idiomas**, en el orden de [`Listado-paises/informes/tabla_pos.md`](../Listado-paises/informes/tabla_pos.md): el código sirve para cualquier treebank de Universal Dependencies, pero cada lengua necesita su corpus, su tokenizador y su evaluación.
+- **Dónde corre para el usuario** (navegador, servidor PHP o Python): no está decidido.
