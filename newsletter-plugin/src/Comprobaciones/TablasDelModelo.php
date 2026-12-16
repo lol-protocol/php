@@ -6,6 +6,7 @@ namespace LolProtocol\NewsletterPlugin\Docs\Comprobaciones;
 
 use LolProtocol\NewsletterPlugin\Docs\Comprobacion;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
+use LolProtocol\NewsletterPlugin\Docs\Indice;
 use LolProtocol\NewsletterPlugin\Docs\Markdown;
 use LolProtocol\NewsletterPlugin\Docs\Resultado;
 
@@ -22,9 +23,9 @@ final class TablasDelModelo implements Comprobacion
 
     public function ejecutar(Documentos $docs): Resultado
     {
-        $modelo = $this->nombresDelModelo(Markdown::seccion($docs->texto('docs/02-diseno-funcional.md'), '3.'));
-        $conPlazo = $this->primerasCeldas(Markdown::seccion($docs->texto('docs/01-politicas.md'), '10.'));
-        $registro = Markdown::nombresDeTabla(Markdown::seccion($docs->texto('docs/06-ley-21719.md'), '1.'));
+        $modelo = $this->nombresDelModelo(Markdown::seccion($docs->texto(Indice::D02), '3.'));
+        $conPlazo = $this->primerasCeldas(Markdown::seccion($docs->texto(Indice::D01), '10.'));
+        $registro = Markdown::nombresDeTabla(Markdown::seccion($docs->texto(Indice::D06), '1.'));
         $problemas = [];
 
         if ($modelo === []) {
