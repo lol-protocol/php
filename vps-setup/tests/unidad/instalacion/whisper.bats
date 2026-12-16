@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de instalacion/whisper (antes en tests/whisper.bats).
+load ../../helpers
 
 # 02_I: Whisper en un venv compartido. Aqui no se instala nada: sudo registra y df/MemTotal se simulan.
 setup() {
@@ -9,7 +10,9 @@ setup() {
 }
 
 free_gb() { make_stub df "printf 'Filesystem 1024-blocks Used Available Capacity Mounted\n/dev/x 100 1 $(( $1 * 1048576 )) 1%% /\n'"; }
+
 meminfo() { printf 'MemTotal:       %s kB\n' "$(( $1 * 1024 ))" > "$BATS_TEST_TMPDIR/meminfo"; export MEMINFO_FILE="$BATS_TEST_TMPDIR/meminfo"; }
+
 whisper() { run bash "$VPS_DIR/02_I-install-python-whisper.sh"; }
 
 @test "02_I fija la version de Whisper (por defecto una fecha concreta) y WHISPER_VERSION la cambia" {

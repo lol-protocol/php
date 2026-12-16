@@ -1,9 +1,17 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de lib/validacion (antes en tests/validation.bats).
+load ../../helpers
 
 setup() { setup_stubs; setup_system_stubs; }
 
 v() { bash -c "source '$VPS_DIR/lib.sh'; validate_$1 \"\$2\"" _ "$1" "$2"; }
+
+rechaza() {  # <script> <args...>  -> exit 2, mensaje de error y NINGUNA llamada a sudo
+    run bash "$VPS_DIR/$1" "${@:2}"
+    [ "$status" -eq 2 ] || { echo "$1 ${*:2}: status=$status"; return 1; }
+    [[ "$output" == *"ERROR"* ]]
+    [ ! -s "$SUDO_LOG" ] || { echo "$1 llamo a sudo:"; cat "$SUDO_LOG"; return 1; }
+}
 
 @test "validate_domain acepta dominios normales" {
     for d in ejemplo.com www.ejemplo.com a-b.c1.co.uk initech.fun xn--bcher-kva.example sub.dominio-largo.cl; do
@@ -64,14 +72,6 @@ v() { bash -c "source '$VPS_DIR/lib.sh'; validate_$1 \"\$2\"" _ "$1" "$2"; }
     [ "$status" -eq 2 ]
     [[ "$output" == *"El dominio invalido"* ]]
     [[ "$output" == *'$'"'"'a.com\nserver {'"'"* ]]   # %q: el salto de linea NO sale crudo
-}
-
-# --- los scripts validan ANTES de tocar el sistema ---
-rechaza() {  # <script> <args...>  -> exit 2, mensaje de error y NINGUNA llamada a sudo
-    run bash "$VPS_DIR/$1" "${@:2}"
-    [ "$status" -eq 2 ] || { echo "$1 ${*:2}: status=$status"; return 1; }
-    [[ "$output" == *"ERROR"* ]]
-    [ ! -s "$SUDO_LOG" ] || { echo "$1 llamo a sudo:"; cat "$SUDO_LOG"; return 1; }
 }
 
 @test "03/04/05 rechazan un dominio con inyeccion sin llamar a sudo" {

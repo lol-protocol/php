@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de instalacion/install-all (antes en tests/install-all.bats).
+load ../../helpers
 
 # Copia install-all.sh y lib.sh a un directorio temporal junto con scripts "falsos"
 # para cada paso: asi se prueba el orquestador sin instalar nada.
@@ -19,6 +20,7 @@ setup() {
 }
 
 ia() { run bash "$FAKE/install-all.sh" "$@"; }
+
 steps_run() { sed 's|.*/||; s| .*||' "$RUN_LOG"; }
 
 @test "corrida completa: 01 primero, todos los pasos en orden, healthcheck al final" {

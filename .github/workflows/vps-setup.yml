@@ -51,7 +51,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y bats logrotate
 
       - name: Tests (bats)
-        run: bats vps-setup/tests
+        run: bats -r vps-setup/tests/unidad
 
   # Pruebas con nginx, logrotate y sshd REALES, directamente en el runner (sin Docker).
   # Escriben en /etc y /var: el runner es desechable. Solo se activan con REAL_TESTS=1.

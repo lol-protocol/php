@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de instalacion/preflight (antes en tests/preflight.bats).
+load ../../helpers
 
 # 00-preflight.sh: solo lee. Aqui todo el entorno se simula (SO, RAM, disco, puertos, red, DNS).
 setup() {
@@ -13,7 +14,9 @@ setup() {
 }
 
 ram()   { printf 'MemTotal:       %s kB\n' "$(( $1 * 1024 ))" > "$BATS_TEST_TMPDIR/meminfo"; export MEMINFO_FILE="$BATS_TEST_TMPDIR/meminfo"; }
+
 disco() { make_stub df "printf 'Filesystem 1024-blocks Used Available Capacity Mounted\n/dev/x 100 1 $(( $1 * 1048576 )) 1%% /\n'"; }
+
 pre()   { run bash "$VPS_DIR/00-preflight.sh" "$@"; }
 
 @test "servidor sano: todo OK, sale 0 y dice como seguir (sin cambiar nada del sistema)" {

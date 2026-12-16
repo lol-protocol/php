@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de monitoreo/monitor (antes en tests/monitor.bats).
+load ../../helpers
 
 setup() {
     setup_stubs; setup_system_stubs
@@ -24,6 +25,7 @@ setup() {
 }
 
 mon() { run bash "$MON" "$@"; }
+
 alerts() { wc -l < "$CALLS" | tr -d ' '; }
 
 @test "sin problemas: OK y no envia nada" {

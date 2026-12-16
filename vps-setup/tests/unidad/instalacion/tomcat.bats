@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de instalacion/tomcat (antes en tests/tomcat.bats).
+load ../../helpers
 
 # 02_H: Tomcat solo en 127.0.0.1. server.xml de prueba = el Connector que trae el paquete de Ubuntu (sin "address").
 setup() {
