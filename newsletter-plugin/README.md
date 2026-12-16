@@ -30,4 +30,4 @@ php bin/comprobar-docs.php     # sale con 1 si algo no cuadra
 php pruebas/ejecutar.php       # pruebas del comprobador, con documentos de ejemplo
 ```
 
-Comprueba: numeración sin huecos, referencias cruzadas que existan, tablas del modelo con plazo y registro, términos de decisiones reemplazadas, y que la nota «Quedan abiertas» de `docs/00` coincida con las filas abiertas. Una comprobación nueva es una clase en `src/Comprobaciones/` que implementa `Comprobacion` y se suma en `Comprobador::comprobaciones()`. Hoy no tiene workflow de CI propio.
+Comprueba: numeración sin huecos, referencias cruzadas que existan, tablas del modelo con plazo y registro, términos de decisiones reemplazadas, y que la nota «Quedan abiertas» de `docs/00` coincida con las filas abiertas. Una comprobación nueva es una clase en `src/Comprobaciones/` que implementa `Comprobacion` y se suma en `Comprobador::comprobaciones()`. La CI lo corre en `.github/workflows/pruebas-newsletter-plugin.yml`.
