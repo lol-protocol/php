@@ -22,11 +22,15 @@ final class Textos
         public readonly string $cita = '',
         /** Número del volumen dentro de la colección (`3`, `III`): va en el lomo y junto a la colección. */
         public readonly string $volumen = '',
+        /** ISSN de una revista o colección: sin ISBN, es lo que se codifica en las barras (prefijo 977). */
+        public readonly string $issn = '',
+        /** Complemento de las barras: 5 dígitos con el precio (`51995`) o 2 con el número de una revista (`07`). */
+        public readonly string $complemento = '',
     ) {
     }
 
     /**
-     * Todos los textos que se escriben en la cubierta (el ISBN no: va en su hueco), para revisarlos de una vez.
+     * Todos los textos que se escriben en la cubierta (ni el ISBN ni el ISSN: van en su hueco), para revisarlos de una vez.
      *
      * @return list<string>
      */

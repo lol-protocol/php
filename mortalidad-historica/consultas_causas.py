@@ -1,6 +1,6 @@
 """Consultas de causas de muerte, regiones, epidemias y hitos del registro civil."""
 import functools
-from comun import IDIOMAS, REGIONES, filas_csv, normalizar
+from comun import IDIOMAS, REGIONES, filas_csv, normalizar, exportados
 
 
 _ORDEN_CONFIANZA = {"alta": 0, "media": 1, "baja": 2}
@@ -76,4 +76,4 @@ def hitos_de(codigo):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

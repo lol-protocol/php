@@ -1,6 +1,6 @@
 <?php
 
-use App\FiltroDePeriodo;
+use App\Consulta\FiltroDePeriodo;
 
 /**
  * El periodo y el rango exacto de las pantallas con filtro de fechas

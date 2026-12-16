@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Avisos;
-use App\Database;
-use App\FechaDeDevolucion;
-use App\Filtros;
-use App\Paginacion;
-use App\Peticion;
+use App\Vista\Avisos;
+use App\Nucleo\Database;
+use App\Dominio\FechaDeDevolucion;
+use App\Consulta\Filtros;
+use App\Vista\Paginacion;
+use App\Http\Peticion;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\NotaCreditoRepository;
-use App\View;
+use App\Vista\View;
 use InvalidArgumentException;
 
 /**

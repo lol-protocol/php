@@ -1,6 +1,6 @@
 <?php
 
-use App\Dinero;
+use App\Dominio\Dinero;
 
 /** @var array $boleta */
 $anulado = $boleta['anulada'];

@@ -44,7 +44,7 @@ return [
         lanza(RuntimeException::class, fn () => Anchos::de('script', 'normal', 400));
 
         $serif = Anchos::de('serif', 'normal', 400);
-        igual('道', $serif->noCubiertas('道Lukasz ñ áé'));
+        igual('ა', $serif->noCubiertas('აLukasz ñ áé'));
         igual('', $serif->noCubiertas('Apología de Sócrates, «ñandú» — ¿sí?'));
         // Hay latín extendido, griego y cirílico.
         igual('', $serif->noCubiertas('Łukasz Şahin Čapek Ελλάς Война и мир'));
@@ -52,7 +52,7 @@ return [
         igual('Ἀῆ', $serif->noCubiertas('Ἀθῆναι'));
         igual('', Anchos::de('sans', 'normal', 400)->noCubiertas('Ἀθῆναι'));
         // Una letra que la fuente no tiene cuenta como la media de las minúsculas, no como cero.
-        aproximado(0.551, $serif->em('道'));
+        aproximado(0.551, $serif->em('ა'));
     },
 
     'Cada pieza incrusta solo los trozos de fuente que usa' => function (): void {
@@ -100,15 +100,15 @@ return [
         lanza(InvalidArgumentException::class, fn () => Fuentes::estilo(['x' => ['familia' => 'script', 'estilo' => 'normal', 'peso' => 400, 'texto' => 'a']]));
         igual('', Fuentes::estilo([]));
         // Un texto sin ninguna letra que las fuentes tengan no incrusta nada.
-        igual('', Fuentes::estilo(['x' => ['familia' => 'sans', 'estilo' => 'normal', 'peso' => 400, 'texto' => '道']]));
+        igual('', Fuentes::estilo(['x' => ['familia' => 'sans', 'estilo' => 'normal', 'peso' => 400, 'texto' => 'ა']]));
     },
 
     'Los avisos dicen qué letras no cubren las fuentes' => function (): void {
         igual([], Generador::avisos(libroDeEjemplo(['titulo' => 'Ñandú: ¿cómo? ¡Ásí! «Ü»'])));
-        $avisos = Generador::avisos(libroDeEjemplo(['titulo' => 'Lodz 道', 'autor' => 'Ana 德', 'contratapa' => 'Ok']));
+        $avisos = Generador::avisos(libroDeEjemplo(['titulo' => 'Lodz ა', 'autor' => 'Ana ก', 'contratapa' => 'Ok']));
         igual(2, count($avisos));
-        verdadero(str_contains($avisos[0], 'El título') && str_contains($avisos[0], '道'), $avisos[0]);
-        verdadero(str_contains($avisos[1], 'El autor') && str_contains($avisos[1], '德'), $avisos[1]);
+        verdadero(str_contains($avisos[0], 'El título') && str_contains($avisos[0], 'ა'), $avisos[0]);
+        verdadero(str_contains($avisos[1], 'El autor') && str_contains($avisos[1], 'ก'), $avisos[1]);
     },
 
     'font-weight acepta palabras de CSS y números, y rechaza lo demás con un mensaje claro' => function (): void {

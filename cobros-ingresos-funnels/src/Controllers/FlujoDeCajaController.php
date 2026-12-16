@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Avisos;
-use App\Descarga;
-use App\Filtros;
+use App\Vista\Avisos;
+use App\Http\Descarga;
+use App\Consulta\Filtros;
 use App\Repositories\FlujoDeCajaRepository;
 use App\Repositories\MonedaRepository;
-use App\View;
+use App\Vista\View;
 
 /** El flujo de caja esperado: cuanto deberia entrar cada mes de lo que falta cobrar, segun su vencimiento y el atraso habitual de cada cliente. Solo lee. */
 final class FlujoDeCajaController

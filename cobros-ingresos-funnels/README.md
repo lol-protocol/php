@@ -716,11 +716,6 @@ src/
                       en vez de repetirlo cada uno. El trait `ConsultasEnRango`
                       es el prepare + execute con `:desde`/`:hasta` + fetch que
                       comparten las consultas de reporting por periodo.
-  Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
-                        horaria para PHP y Postgres) y transaccion(), anidable
-  Config.php           variables de entorno: obligatorias fuera de desarrollo,
-                        zona horaria IANA validada, testeado
-  Migrador.php          aplica datos/estaticos/migraciones/ y recuerda cuales corrieron
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
                         (bin/respaldar.php), testeado con pg_dump de verdad
   Estado/               EstadoDelSistema: las cinco comprobaciones de bin/estado.php
@@ -731,62 +726,6 @@ src/
                         de una fuente, DescargaDeTasas lo baja (solo https, sin
                         redirecciones) y ActualizadorDeTasas valida y guarda;
                         todo testeado sin salir a la red
-  EnvioUnico.php        token de un solo uso de los formularios de alta: un doble
-                        clic no crea dos pagos ni dos boletas, testeado
-  EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
-  Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
-                        la coma flotante, y el monto de un texto de formulario
-                        (solo digitos y punto decimal) (testeado)
-  MayoriaDeEdad.php     la regla de que no se admiten clientes que no hayan cumplido
-                        la edad de mayoría de su país (años cumplidos, como age()
-                        de Postgres) y el tope del campo de fecha de nacimiento del
-                        alta; ClienteRepository la vuelve a exigir con la fecha
-                        exacta, antes de guardar (la base ya no tiene la fecha,
-                        migración 021), testeado
-  Etiquetas.php         traduce estado de boleta/metodo de pago/canal a su
-                        etiqueta en español, en un solo lugar para no repetir
-                        el mismo array en cada vista que los muestra, testeado
-  Paginacion.php        helper de paginación (página/offset/total, testeado) y
-                        consultar(), el esqueleto único de los listados paginados
-                        (contar, acotar la página, traer solo esa), y recorrer(), lo
-                        mismo sin paginar: todas las filas de la consulta, de a mil
-                        con un cursor de PostgreSQL, para exportar; testeado
-  EscritorCsv.php       escribe filas en CSV (RFC 4180) y neutraliza las celdas que una
-                        planilla tomaría por fórmula, testeado
-  CeldaNumerica.php     un número de una celda de CSV con los decimales que se le piden
-                        (los de su moneda: `1500` en yenes, `1500.000` en dinares): lo
-                        escribe EscritorCsv; testeado
-  Descarga.php          la respuesta de una exportación (headers de archivo adjunto y
-                        sin caché, marca UTF-8, y las filas de a una)
-  Busqueda.php          el texto de un buscador listo para un `ILIKE` (escapa el `%` y
-                        el `_`), testeado
-  ClienteMenorDeEdad.php  la excepción de ClienteRepository::crear cuando la fecha exacta
-                        no alcanza la mayoría de edad del país
-  Csrf.php              token CSRF por sesión propia (no depende de ningún login),
-                        verificado en Router (testeado)
-  ConexionSegura.php    detecta HTTPS (directo o detras de proxy), testeado
-  CabecerasDeSeguridad.php   headers de seguridad de cada respuesta, testeado
-  ManejadorDeErrores.php      red de seguridad para excepciones no capturadas
-                        (loguea el detalle, nunca lo muestra), testeado
-  Peticion.php           lo que comparten los controllers: id de la ruta, 404 si
-                        no existe, 409 si hay conflicto (ej. anulado), el monto
-                        del formulario (0 si no es un monto) y redirigir() (la
-                        redirección y el exit en un solo lugar),
-                        testeado
-  Filtros.php            lo que una lista lee de la URL: el texto del cliente y una
-                        opción de una lista cerrada (estado, alcance, orden), con
-                        el valor por defecto y si hay que avisar que no existe,
-                        testeado
-  ReglasDePago.php,
-  ReglasDeBoleta.php     las reglas de negocio de un pago y de una boleta (que el
-                        monto no pase del saldo, que la fecha cuadre, los campos
-                        del formulario...) como funciones puras que comparten el
-                        alta y la edición; los controllers solo deciden qué hacer
-                        con el resultado, testeado sin HTTP ni base
-  Validacion.php         chequeos repetidos entre formularios: campos
-                        obligatorios vacios, largos maximos de los textos,
-                        formato de email, fechas que existen y mensaje de
-                        email duplicado, testeado
   Repositories/Anulable.php  trait con el soft-delete que comparten
                         BoletaRepository y PagoRepository: un unico
                         UPDATE ... SET anulada = TRUE WHERE id = :id AND NOT
@@ -799,25 +738,87 @@ src/
                         por estado (pendientes/devueltas), el registro de la
                         devolución (un UPDATE que solo pasa si seguía pendiente,
                         como la anulación) y lo que falta devolver
-  FechaDeDevolucion.php el día en que se devolvió la plata: devuelve la fecha
+  Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
+                        horaria para PHP y Postgres) y transaccion(), anidable
+  Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
+                        zona horaria IANA validada, testeado
+  Nucleo/Migrador.php          aplica datos/estaticos/migraciones/ y recuerda cuales corrieron
+  Nucleo/ConexionSegura.php    detecta HTTPS (directo o detras de proxy), testeado
+  Nucleo/ManejadorDeErrores.php      red de seguridad para excepciones no capturadas
+                        (loguea el detalle, nunca lo muestra), testeado
+  Http/EnvioUnico.php        token de un solo uso de los formularios de alta: un doble
+                        clic no crea dos pagos ni dos boletas, testeado
+  Http/EscritorCsv.php       escribe filas en CSV (RFC 4180) y neutraliza las celdas que una
+                        planilla tomaría por fórmula, testeado
+  Http/Descarga.php          la respuesta de una exportación (headers de archivo adjunto y
+                        sin caché, marca UTF-8, y las filas de a una)
+  Http/Csrf.php              token CSRF por sesión propia (no depende de ningún login),
+                        verificado en Router (testeado)
+  Http/CabecerasDeSeguridad.php   headers de seguridad de cada respuesta, testeado
+  Http/Peticion.php           lo que comparten los controllers: id de la ruta, 404 si
+                        no existe, 409 si hay conflicto (ej. anulado), el monto
+                        del formulario (0 si no es un monto) y redirigir() (la
+                        redirección y el exit en un solo lugar),
+                        testeado
+  Http/Router.php       el enrutador: verifica el token CSRF de cada POST y despacha la pantalla
+  Vista/Etiquetas.php         traduce estado de boleta/metodo de pago/canal a su
+                        etiqueta en español, en un solo lugar para no repetir
+                        el mismo array en cada vista que los muestra, testeado
+  Vista/Paginacion.php        helper de paginación (página/offset/total, testeado) y
+                        consultar(), el esqueleto único de los listados paginados
+                        (contar, acotar la página, traer solo esa), y recorrer(), lo
+                        mismo sin paginar: todas las filas de la consulta, de a mil
+                        con un cursor de PostgreSQL, para exportar; testeado
+  Vista/CeldaNumerica.php     un número de una celda de CSV con los decimales que se le piden
+                        (los de su moneda: `1500` en yenes, `1500.000` en dinares): lo
+                        escribe EscritorCsv; testeado
+  Vista/Avisos.php             los mensajes cortos de arriba de una pantalla
+                        (views/_avisos.php): los avisos de filtro y la
+                        confirmación de lo que acaba de hacerse, que llega por
+                        la redirección (?creada=ID, ?creado=ID...), testeado
+  Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas,
+                        entre ellos e(), la única forma de escapar HTML en una vista:
+                        EscapadoDeLasVistasTest falla si vuelve htmlspecialchars())
+  Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
+  Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
+                        la coma flotante, y el monto de un texto de formulario
+                        (solo digitos y punto decimal) (testeado)
+  Dominio/MayoriaDeEdad.php     la regla de que no se admiten clientes que no hayan cumplido
+                        la edad de mayoría de su país (años cumplidos, como age()
+                        de Postgres) y el tope del campo de fecha de nacimiento del
+                        alta; ClienteRepository la vuelve a exigir con la fecha
+                        exacta, antes de guardar (la base ya no tiene la fecha,
+                        migración 021), testeado
+  Dominio/ClienteMenorDeEdad.php  la excepción de ClienteRepository::crear cuando la fecha exacta
+                        no alcanza la mayoría de edad del país
+  Dominio/ReglasDePago.php,
+  Dominio/ReglasDeBoleta.php     las reglas de negocio de un pago y de una boleta (que el
+                        monto no pase del saldo, que la fecha cuadre, los campos
+                        del formulario...) como funciones puras que comparten el
+                        alta y la edición; los controllers solo deciden qué hacer
+                        con el resultado, testeado sin HTTP ni base
+  Dominio/Validacion.php         chequeos repetidos entre formularios: campos
+                        obligatorios vacios, largos maximos de los textos,
+                        formato de email, fechas que existen y mensaje de
+                        email duplicado, testeado
+  Dominio/FechaDeDevolucion.php el día en que se devolvió la plata: devuelve la fecha
                         ya validada o lanza una excepción con el mensaje para
                         la pantalla (entre la nota y hoy), como Dinero::milesimas()
-  RangoEdad.php         el tramo de edad (Menor de 18, 18-24, 25-34, ...)
+  Dominio/RangoEdad.php         el tramo de edad (Menor de 18, 18-24, 25-34, ...)
                         de una fecha de nacimiento (deFecha(), años cumplidos
                         como age()); se calcula al dar de alta y se guarda en
                         rango_de_edad, que agrupan segmentacion y funnel. Una
                         fecha posterior a hoy sale como "Fecha inválida"
-  FiltroDePeriodo.php    el periodo y el rango Desde/Hasta de las pantallas con
+  Consulta/Busqueda.php          el texto de un buscador listo para un `ILIKE` (escapa el `%` y
+                        el `_`), testeado
+  Consulta/Filtros.php            lo que una lista lee de la URL: el texto del cliente y una
+                        opción de una lista cerrada (estado, alcance, orden), con
+                        el valor por defecto y si hay que avisar que no existe,
+                        testeado
+  Consulta/FiltroDePeriodo.php    el periodo y el rango Desde/Hasta de las pantallas con
                         filtro de fechas: una sola lista de periodos, y lo que
                         se pidio por URL y no se pudo respetar (un periodo que
                         no existe, un rango al reves) se avisa, testeado
-  Avisos.php             los mensajes cortos de arriba de una pantalla
-                        (views/_avisos.php): los avisos de filtro y la
-                        confirmación de lo que acaba de hacerse, que llega por
-                        la redirección (?creada=ID, ?creado=ID...), testeado
-  Router.php, View.php, funciones_de_vista.php   (los helpers que usan las vistas,
-                        entre ellos e(), la única forma de escapar HTML en una vista:
-                        EscapadoDeLasVistasTest falla si vuelve htmlspecialchars())
 datos/
   estaticos/            (no cambia sola: va con el código y con git)
     migraciones/        el esquema, el catálogo de ~240 países y sus monedas

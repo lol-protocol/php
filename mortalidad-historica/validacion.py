@@ -1,5 +1,5 @@
 """La validación de todos los CSV de datos/: validar() devuelve los errores y las filas leídas."""
-from comun import DATOS, leer_csv
+from comun import DATOS, leer_csv, exportados
 from validacion_base import Errores
 from validacion_catalogos import validar_causas_historicas, validar_causas_modernas, validar_hereditarias, validar_hitos, validar_paises
 from validacion_epidemias import validar_epidemias, validar_modelo, validar_revisiones
@@ -12,8 +12,8 @@ def validar():
     paises = validar_paises(error)
     causas = validar_causas_modernas(error)
     datos = {
-        "paises": [],
-        "causas_modernas": [],
+        "paises": leer_csv(DATOS / "paises.csv")[1],
+        "causas_modernas": leer_csv(DATOS / "causas_modernas.csv")[1],
         "causas_historicas": validar_causas_historicas(error, causas),
         "epidemias": validar_epidemias(error, causas, paises),
         "hereditarias": validar_hereditarias(error),
@@ -24,10 +24,8 @@ def validar():
         "revisiones": validar_revisiones(error),
         "esperanza_vida": validar_esperanza_vida(error, paises),
     }
-    datos["causas_modernas"] = leer_csv(DATOS / "causas_modernas.csv")[1]
-    datos["paises"] = leer_csv(DATOS / "paises.csv")[1]
     return error.lista, datos
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

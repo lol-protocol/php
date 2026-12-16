@@ -1,6 +1,6 @@
 <?php
 
-use App\Config;
+use App\Nucleo\Config;
 
 /** @var array $antiguedad  ['Al día' => float, '1-30 días' => float, '31-60 días' => float, '61+ días' => float], consolidado a USD */
 

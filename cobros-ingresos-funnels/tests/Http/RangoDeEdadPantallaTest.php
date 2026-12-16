@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Database;
-use App\EnvioUnico;
+use App\Nucleo\Database;
+use App\Http\EnvioUnico;
 
 /**
  * Migracion 021: la fecha de nacimiento que se escribe en el alta se usa para comprobar la mayoria de edad y se descarta; la ficha

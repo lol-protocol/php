@@ -41,8 +41,18 @@ patrones repetidos: `print_header`, `service_start_enable`, `ufw_allow`
 (agrega una regla solo si UFW está realmente activo), `check_dependency`,
 `setup_app_directories`, `deploy_files` (copia + permisos correctos),
 `get_public_ip` (cacheada por sesión) y `verify_dns_resolution` (un solo
-`dig` para dominio + www). Si corres un script suelto, `lib.sh` debe estar
-en la misma carpeta.
+`dig` para dominio + www). `lib.sh` solo carga los módulos de `lib/` (un tema por
+archivo: `nginx.sh`, `php.sh`, `validacion.sh`…). Si corres un script suelto, `lib.sh`,
+`lib/` y `plantillas/` deben estar en la misma carpeta.
+
+## 📄 `plantillas/`
+
+El texto de cada archivo de configuración que generan los scripts (vhosts de Nginx, unidad
+systemd, pool de PHP-FPM, `sshd`, `fail2ban`, logrotate, cron, zona de BIND…) vive en
+`plantillas/<servicio>/`, no dentro del código. `render_template <ruta> NOMBRE=valor …`
+cambia solo los marcadores `@@NOMBRE@@` que se le pasan, así que los `$uri` y `$host` de
+Nginx quedan intactos, y falla sin escribir nada si queda un marcador sin valor. Para
+cambiar un timeout, un header o una directiva basta editar el archivo de la plantilla.
 
 ## 🚀 Uso Rápido
 

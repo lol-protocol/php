@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Avisos;
-use App\Database;
-use App\CeldaNumerica;
-use App\Descarga;
-use App\EnvioUnico;
-use App\Etiquetas;
-use App\FiltroDePeriodo;
-use App\Filtros;
-use App\Paginacion;
-use App\Peticion;
-use App\ReglasDePago;
+use App\Vista\Avisos;
+use App\Nucleo\Database;
+use App\Vista\CeldaNumerica;
+use App\Http\Descarga;
+use App\Http\EnvioUnico;
+use App\Vista\Etiquetas;
+use App\Consulta\FiltroDePeriodo;
+use App\Consulta\Filtros;
+use App\Vista\Paginacion;
+use App\Http\Peticion;
+use App\Dominio\ReglasDePago;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
@@ -22,7 +22,7 @@ use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\MonedaRepository;
 use App\Repositories\NotaCreditoRepository;
 use App\Repositories\PagoRepository;
-use App\View;
+use App\Vista\View;
 use Generator;
 
 final class PagosController
@@ -107,12 +107,9 @@ final class PagosController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $token = EnvioUnico::tokenRecibido();
-            $reenvio = $token === null ? null : EnvioUnico::redireccionPrevia($token);
-            if ($reenvio !== null) {
-                // Mismo formulario enviado otra vez (doble clic): el pago ya se
-                // registro. Sin esto se volvia a validar y a crear otro igual.
-                Peticion::redirigir($reenvio);
-            }
+            // Mismo formulario enviado otra vez (doble clic): el pago ya se
+            // registro. Sin esto se volvia a validar y a crear otro igual.
+            EnvioUnico::redirigirSiYaSeUso($token);
 
             $fechaPago = (string) ($_POST['fecha_pago'] ?? '');
             $metodo = (string) ($_POST['metodo'] ?? '');

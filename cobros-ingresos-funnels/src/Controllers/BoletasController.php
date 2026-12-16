@@ -4,25 +4,25 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Avisos;
-use App\Database;
-use App\CeldaNumerica;
-use App\Descarga;
-use App\Dinero;
-use App\EnvioUnico;
-use App\Etiquetas;
-use App\FiltroDePeriodo;
-use App\Filtros;
-use App\Paginacion;
-use App\Peticion;
-use App\ReglasDeBoleta;
+use App\Vista\Avisos;
+use App\Nucleo\Database;
+use App\Vista\CeldaNumerica;
+use App\Http\Descarga;
+use App\Dominio\Dinero;
+use App\Http\EnvioUnico;
+use App\Vista\Etiquetas;
+use App\Consulta\FiltroDePeriodo;
+use App\Consulta\Filtros;
+use App\Vista\Paginacion;
+use App\Http\Peticion;
+use App\Dominio\ReglasDeBoleta;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\MonedaRepository;
 use App\Repositories\NotaCreditoRepository;
-use App\View;
+use App\Vista\View;
 use Generator;
 use LogicException;
 
@@ -114,12 +114,9 @@ final class BoletasController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $token = EnvioUnico::tokenRecibido();
-            $reenvio = $token === null ? null : EnvioUnico::redireccionPrevia($token);
-            if ($reenvio !== null) {
-                // Mismo formulario enviado otra vez (doble clic): la boleta ya
-                // se creo, se redirige igual que la primera vez.
-                Peticion::redirigir($reenvio);
-            }
+            // Mismo formulario enviado otra vez (doble clic): la boleta ya
+            // se creo, se redirige igual que la primera vez.
+            EnvioUnico::redirigirSiYaSeUso($token);
 
             $clienteId = (int) ($_POST['cliente_id'] ?? 0);
             $concepto = trim((string) ($_POST['concepto'] ?? ''));

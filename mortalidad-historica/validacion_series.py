@@ -1,6 +1,6 @@
 """Validación de las series: Londres, Inglaterra y la esperanza de vida."""
-from comun import CALIDADES, REGIONES, SEXOS
-from validacion_base import _anios, _entero, _estado_y_fuente, _leer, _numero
+from comun import CALIDADES, REGIONES, SEXOS, exportados
+from validacion_base import _anios, _entero, _estado_y_fuente, _leer, _numero, _sin_repetir, _uno_de
 
 
 def validar_londres(error):
@@ -13,10 +13,8 @@ def validar_londres(error):
         totales, viruela = _entero(f["muertes_totales"], 0), _entero(f["muertes_viruela"], 0)
         if anio is None:
             error("londres_muertes", i, f"anio «{f['anio']}» no es un año")
-        elif anio in vistos:
-            error("londres_muertes", i, f"anio {anio} repetido (ya está en la fila {vistos[anio]})")
         else:
-            vistos[anio] = i
+            _sin_repetir("londres_muertes", i, error, f"anio {anio}", vistos, anio)
         if totales is None or viruela is None:
             error("londres_muertes", i, "muertes_totales y muertes_viruela deben ser enteros no negativos")
         elif viruela > totales:
@@ -58,8 +56,7 @@ def validar_esperanza_vida(error, paises):
         desde, hasta = _anios("esperanza_vida", i, f, error)
         if hasta is None and f["hasta"] == "":
             error("esperanza_vida", i, "falta hasta (un período siempre se cierra)")
-        if f["sexo"] not in SEXOS:
-            error("esperanza_vida", i, f"sexo «{f['sexo']}»: debe ser uno de {SEXOS}")
+        _uno_de("esperanza_vida", i, error, "sexo", f["sexo"], SEXOS)
         if _entero(f["edad"], 0, 110) is None:
             error("esperanza_vida", i, f"edad «{f['edad']}» debe ser un entero de 0 a 110")
         esperanza = _numero(f["esperanza_restante"])
@@ -74,15 +71,12 @@ def validar_esperanza_vida(error, paises):
             error("esperanza_vida", i, "incertidumbre_baja e incertidumbre_alta van juntas o ninguna")
         elif baja is not None and alta is not None and esperanza is not None and not baja <= esperanza <= alta:
             error("esperanza_vida", i, "la esperanza debe quedar entre incertidumbre_baja e incertidumbre_alta")
-        if f["calidad"] not in CALIDADES:
-            error("esperanza_vida", i, f"calidad «{f['calidad']}»: debe ser una de {CALIDADES}")
+        _uno_de("esperanza_vida", i, error, "calidad", f["calidad"], CALIDADES, femenino=True)
         _estado_y_fuente("esperanza_vida", i, f, error)
         clave = (cod, f["desde"], f["hasta"], f["sexo"], f["edad"])
-        if clave in vistos:
-            error("esperanza_vida", i, f"{clave} repetido (ya está en la fila {vistos[clave]})")
-        vistos.setdefault(clave, i)
+        _sin_repetir("esperanza_vida", i, error, clave, vistos, clave)
     return filas
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)
