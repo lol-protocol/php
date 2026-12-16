@@ -214,4 +214,23 @@ final class FuncionesDeVistaTest extends TestCase
         self::assertStringContainsString('value=""', campo_monto(null));
         self::assertStringContainsString('value="&quot;&gt;&lt;script&gt;"', campo_monto('"><script>'));
     }
+
+    public function testTarjetaKpiEscribiraLaEtiquetaYElValorEscapados(): void
+    {
+        self::assertSame(
+            '<div class="panel stat-tile"><span class="label">Cobrado (período)</span><span class="value">$1,500.00</span></div>',
+            tarjeta_kpi('Cobrado (período)', '$1,500.00')
+        );
+        self::assertSame(
+            '<div class="panel stat-tile"><span class="label">A &lt;b&gt;&amp; &quot;c&quot;</span><span class="value">&lt;script&gt;</span></div>',
+            tarjeta_kpi('A <b>& "c"', '<script>'),
+            'etiqueta y valor pasan por e(): un texto con HTML no sale como HTML'
+        );
+    }
+
+    public function testTarjetaKpiAceptaNumeros(): void
+    {
+        self::assertStringContainsString('<span class="value">42</span>', tarjeta_kpi('Clientes', 42));
+        self::assertStringContainsString('<span class="value">1.5</span>', tarjeta_kpi('Promedio', 1.5));
+    }
 }
