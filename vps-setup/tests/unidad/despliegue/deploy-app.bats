@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de despliegue/deploy-app (antes en tests/deploy.bats).
+load ../../helpers
 
 # 10_C: despliegue por git. El "remoto" es un repositorio local real (DEPLOY_ALLOW_LOCAL=1): el fetch y el checkout
 # son de verdad; sudo/systemctl/id se simulan (no hay usuario app-blog ni systemd aqui).
@@ -25,6 +26,7 @@ mkrepo() {   # mkrepo <archivo> <contenido>
     git init -q -b main "$R"
     (cd "$R" && mkdir -p "$(dirname "$1")" && echo "$2" > "$1" && git add -A && git commit -qm uno)
 }
+
 alta_python() {
     printf '# vps-setup: 06_B-python blog\nserver { }\n' > "$NGINX_DIR/sites-available/blog.ejemplo.com"
     mkdir -p "$WWW_DIR/blog/venv/bin"
@@ -32,11 +34,13 @@ alta_python() {
     echo 'DATABASE_URL=postgresql://x' > "$WWW_DIR/blog/.env"
     printf '#!/bin/bash\necho "pip $*" >> "$SUDO_LOG"\n' > "$WWW_DIR/blog/venv/bin/pip"; chmod +x "$WWW_DIR/blog/venv/bin/pip"
 }
+
 alta_php() {
     printf '# vps-setup: 06_A-php shop\nserver { }\n' > "$NGINX_DIR/sites-available/shop.ejemplo.com"
     mkdir -p "$WWW_DIR/shop/public"
     echo '<?php echo "PHP-FPM + Nginx funcionando correctamente.";' > "$WWW_DIR/shop/public/index.php"
 }
+
 deploy() { run bash "$VPS_DIR/10_C-deploy-app.sh" "$@"; }
 
 @test "10_C primera vez (Python): aparta la pagina de ejemplo SIN borrarla, baja el codigo, instala requirements y reinicia el servicio" {

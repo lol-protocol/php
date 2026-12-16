@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de php/marcalibros (antes en tests/marcalibros.bats).
+load ../../helpers
 
 # 06_E instala Marcalibros; el codigo sale del propio monorepo ($VPS_DIR/..).
 setup() {

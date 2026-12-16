@@ -1,8 +1,8 @@
 #!/usr/bin/env bats
+# Pruebas de lib/plantillas (antes en tests/plantillas.bats).
+load ../../helpers
+
 # render_template (lib/plantillas.sh) y las plantillas de plantillas/.
-
-load helpers
-
 setup() {
     source "$VPS_DIR/lib.sh"
     TEMPLATES_DIR="$BATS_TEST_TMPDIR/plantillas"

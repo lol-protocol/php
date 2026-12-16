@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de ssl/reinstalar-https (antes en tests/rerun.bats).
+load ../../helpers
 
 # Re-correr un script de vhost sobre un dominio que ya tiene HTTPS (certbot agrego los bloques 443).
 setup() {

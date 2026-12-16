@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de dominios/baja (antes en tests/domains.bats).
+load ../../helpers
 
 setup() {
     setup_stubs
@@ -27,74 +28,25 @@ setup() {
 }
 
 add() { run bash "$FAKE/10_A-add-domain.sh" "$@"; }
+
 del() { run bash "$FAKE/10_B-remove-domain.sh" "$@"; }
 
-# ---------------- 10_A ----------------
-@test "10_A landing: solo 03 y healthcheck, sin SSL por defecto" {
-    add ejemplo.com
-    [ "$status" -eq 0 ]
-    [ "$(sed 's/ .*//' "$RUN_LOG" | paste -sd,)" = "03-configure-nginx-site.sh,08-healthcheck.sh" ]
-    grep -q "03-configure-nginx-site.sh ejemplo.com$" "$RUN_LOG"
-    [[ "$output" == *"04-setup-ssl.sh ejemplo.com admin@ejemplo.com"* ]]   # solo como recordatorio
+purge_stubs() {
+    make_stub psql 'exit 0'
+    make_stub id 'if [ "$1" = app-miapp ] && [ "${USER_EXISTS:-1}" = 1 ]; then exit 0; else exec /usr/bin/id "$@"; fi'
+    make_stub sudo 'echo "$*" >> "$SUDO_LOG"
+if [ "$1" = -u ] && [ "$2" = postgres ]; then
+    case "$*" in
+        *pg_database*) echo "${DB_EXISTS:-1}" ;;
+        *pg_roles*) echo "${ROLE_EXISTS:-1}" ;;
+        *pg_dump*) [ "$DUMP_FAIL" = 1 ] && exit 1; echo "DATOS-DEL-DUMP" ;;
+    esac
+    exit 0
+fi
+case "$1" in systemctl|nginx) exit 0 ;; esac
+exec "$@"'
 }
 
-@test "10_A --ssl: 04 corre DESPUES del vhost y con el email dado" {
-    add ejemplo.com --ssl --email a@ejemplo.com
-    [ "$status" -eq 0 ]
-    [ "$(sed 's/ .*//' "$RUN_LOG" | paste -sd,)" = "03-configure-nginx-site.sh,04-setup-ssl.sh,08-healthcheck.sh" ]
-    grep -q "04-setup-ssl.sh ejemplo.com a@ejemplo.com$" "$RUN_LOG"
-}
-
-@test "10_A php/python/tomcat llaman al script correcto con sus argumentos" {
-    add ejemplo.com --type php --name tienda
-    grep -q "06_A-setup-php-app.sh tienda ejemplo.com$" "$RUN_LOG"
-    : > "$RUN_LOG"; add ejemplo.com --type python
-    grep -q "06_B-setup-python-app.sh ejemplo-com ejemplo.com$" "$RUN_LOG"    # nombre por defecto
-    : > "$RUN_LOG"; add ejemplo.com --type tomcat --context app1
-    grep -q "06_D-setup-tomcat-app.sh ejemplo.com app1$" "$RUN_LOG"
-}
-
-@test "10_A sugiere quitar con --app solo para php/python (su vhost se llama como la app)" {
-    add ejemplo.com --type php --name tienda
-    [[ "$output" == *"10_B-remove-domain.sh ejemplo.com --app tienda"* ]]
-    add ejemplo.com --type python
-    [[ "$output" == *"10_B-remove-domain.sh ejemplo.com --app ejemplo-com"* ]]
-    add ejemplo.com
-    [[ "$output" == *"10_B-remove-domain.sh ejemplo.com"* ]]; [[ "$output" != *"--app"* ]]
-}
-
-@test "10_A --dry-run no ejecuta nada" {
-    add ejemplo.com --type php --ssl --dry-run
-    [ "$status" -eq 0 ]
-    [ ! -s "$RUN_LOG" ]
-    [[ "$output" == *"+ ./06_A-setup-php-app.sh ejemplo-com ejemplo.com"* ]]
-}
-
-@test "10_A valida entradas antes de ejecutar nada" {
-    add "Mal Dominio"; [ "$status" -eq 2 ]
-    add ejemplo.com --type ruby; [ "$status" -eq 2 ]
-    add ejemplo.com --type php --name 'a;b'; [ "$status" -eq 2 ]
-    add ejemplo.com --type tomcat --context '../x'; [ "$status" -eq 2 ]
-    add ejemplo.com --email malo; [ "$status" -eq 2 ]
-    add ejemplo.com --nope; [ "$status" -eq 2 ]
-    add; [ "$status" -eq 2 ]
-    add a.com b.com; [ "$status" -eq 2 ]
-    [ ! -s "$RUN_LOG" ]
-}
-
-@test "10_A si el paso del sitio falla, no sigue con SSL y sale con error" {
-    FAIL_STEP=03-configure-nginx-site.sh add ejemplo.com --ssl
-    [ "$status" -ne 0 ]
-    ! grep -q 04-setup-ssl "$RUN_LOG"
-}
-
-@test "10_A un healthcheck con avisos no hace fallar el alta" {
-    FAIL_STEP=08-healthcheck.sh add ejemplo.com
-    [ "$status" -eq 0 ]
-    [[ "$output" == *"AVISO"* ]]
-}
-
-# ---------------- 10_B ----------------
 @test "10_B archiva vhost, sitio y logs SIN borrar nada, y desactiva el enlace" {
     del ejemplo.com --yes
     [ "$status" -eq 0 ]
@@ -200,75 +152,6 @@ del() { run bash "$FAKE/10_B-remove-domain.sh" "$@"; }
     [[ "$output" == *"sudo userdel app-miapp"* ]]
     [[ "$output" == *"pg_dump -Fc app_miapp"* ]]
     ! grep -qE "dropdb|dropuser|userdel" "$SUDO_LOG"          # NO los ejecuta: solo los indica
-}
-
-# ---------------- 10_B --purge-app ----------------
-purge_stubs() {
-    make_stub psql 'exit 0'
-    make_stub id 'if [ "$1" = app-miapp ] && [ "${USER_EXISTS:-1}" = 1 ]; then exit 0; else exec /usr/bin/id "$@"; fi'
-    make_stub sudo 'echo "$*" >> "$SUDO_LOG"
-if [ "$1" = -u ] && [ "$2" = postgres ]; then
-    case "$*" in
-        *pg_database*) echo "${DB_EXISTS:-1}" ;;
-        *pg_roles*) echo "${ROLE_EXISTS:-1}" ;;
-        *pg_dump*) [ "$DUMP_FAIL" = 1 ] && exit 1; echo "DATOS-DEL-DUMP" ;;
-    esac
-    exit 0
-fi
-case "$1" in systemctl|nginx) exit 0 ;; esac
-exec "$@"'
-}
-
-@test "10_B --purge-app: respalda con pg_dump, y despues borra la base, el rol y el usuario" {
-    purge_stubs
-    del ejemplo.com --app miapp --purge-app --yes
-    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-    d=$(ls -d "$REMOVED_DIR"/ejemplo.com-*)
-    [ "$(cat "$d/db/app_miapp.dump")" = DATOS-DEL-DUMP ]; [ "$(stat -c %a "$d/db/app_miapp.dump")" = 600 ]
-    dump=$(grep -n 'pg_dump -Fc app_miapp' "$SUDO_LOG" | cut -d: -f1)
-    drop=$(grep -n 'dropdb app_miapp' "$SUDO_LOG" | cut -d: -f1)
-    [ -n "$dump" ]; [ "$dump" -lt "$drop" ]                       # primero el respaldo
-    grep -q 'dropuser app_miapp' "$SUDO_LOG" && grep -q 'userdel app-miapp' "$SUDO_LOG"
-    [[ "$output" != *"sudo -u postgres dropdb"* ]]                    # ya no manda a hacerlo a mano
-}
-
-@test "10_B --purge-app: si el respaldo falla NO se borra nada (y el dominio ya quedo archivado)" {
-    purge_stubs
-    DUMP_FAIL=1 del ejemplo.com --app miapp --purge-app --yes
-    [ "$status" -eq 1 ]
-    [[ "$output" == *"NO se borro la base"* ]]
-    ! grep -q 'dropdb' "$SUDO_LOG" && ! grep -q 'dropuser' "$SUDO_LOG" && ! grep -q 'userdel' "$SUDO_LOG"
-}
-
-@test "10_B --purge-app sin --yes pide escribir el nombre de la app; otro texto cancela sin tocar nada" {
-    purge_stubs
-    run bash -c "printf 's\notra\n' | bash '$FAKE/10_B-remove-domain.sh' ejemplo.com --app miapp --purge-app"
-    [ "$status" -eq 1 ]
-    [[ "$output" == *"No coincide"* ]]
-    [ -L "$NGINX_DIR/sites-enabled/ejemplo.com" ]; [ -d "$WWW_DIR/miapp" ]; [ ! -d "$REMOVED_DIR" ]
-    ! grep -q 'dropdb' "$SUDO_LOG"
-    run bash -c "printf 's\nmiapp\n' | bash '$FAKE/10_B-remove-domain.sh' ejemplo.com --app miapp --purge-app"
-    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-    grep -q 'dropdb app_miapp' "$SUDO_LOG"
-}
-
-@test "10_B --purge-app --dry-run lo anuncia y no toca nada" {
-    purge_stubs
-    del ejemplo.com --app miapp --purge-app --dry-run
-    [ "$status" -eq 0 ]
-    [[ "$output" == *"BORRAR la base app_miapp"* ]]
-    [ -L "$NGINX_DIR/sites-enabled/ejemplo.com" ]; [ ! -d "$REMOVED_DIR" ]
-    ! grep -q 'dropdb\|pg_dump' "$SUDO_LOG"
-}
-
-@test "10_B --purge-app: base o rol inexistentes no fallan; sin app o con marcalibros se rechaza (2)" {
-    purge_stubs
-    DB_EXISTS=0 ROLE_EXISTS=0 USER_EXISTS=0 del ejemplo.com --app miapp --purge-app --yes
-    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-    [[ "$output" == *"nada que borrar"* ]]
-    ! grep -q 'dropdb\|dropuser\|pg_dump' "$SUDO_LOG"
-    del ejemplo.com --purge-app --yes;                        [ "$status" -eq 2 ]
-    del ejemplo.com --app marcalibros --purge-app --yes;      [ "$status" -eq 2 ]
 }
 
 @test "10_B sin --purge-app nunca borra la base ni el usuario" {

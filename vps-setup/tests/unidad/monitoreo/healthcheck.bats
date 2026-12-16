@@ -1,9 +1,12 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de monitoreo/healthcheck (antes en tests/healthcheck.bats).
+load ../../helpers
 
 setup() { setup_stubs; setup_system_stubs; export NGINX_DIR="$BATS_TEST_TMPDIR/nginx"; mkdir -p "$NGINX_DIR/sites-enabled"; }
 
 hc() { run bash "$VPS_DIR/08-healthcheck.sh" "$@"; }
+
+vhost_http() { printf '# vps-setup: 03-landing\nserver { listen 80; server_name ejemplo.com; }\n' > "$NGINX_DIR/sites-enabled/ejemplo.com"; }
 
 @test "todo sano: sale 0 sin fallas" {
     hc ejemplo.com
@@ -97,9 +100,6 @@ hc() { run bash "$VPS_DIR/08-healthcheck.sh" "$@"; }
     WEBMIN_ADDR="[::]:10000" hc ejemplo.com
     [[ "$output" == *"[AVISO] Webmin escucha en una direccion publica"* ]]
 }
-
-# ---- Sin certificado todavia: PENDIENTE, no FALLA ----
-vhost_http() { printf '# vps-setup: 03-landing\nserver { listen 80; server_name ejemplo.com; }\n' > "$NGINX_DIR/sites-enabled/ejemplo.com"; }
 
 @test "un vhost sin HTTPS se trata como --sin-ssl solo: nada de HTTPS/certificado/headers y el 443 queda PENDIENTE" {
     vhost_http

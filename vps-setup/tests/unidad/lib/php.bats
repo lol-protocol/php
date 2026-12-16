@@ -1,5 +1,6 @@
 #!/usr/bin/env bats
-load helpers
+# Pruebas de lib/php (antes en tests/phppool.bats).
+load ../../helpers
 
 # El pool "www" por defecto de PHP-FPM pasa a ondemand con pocos procesos (02_B).
 setup() {
