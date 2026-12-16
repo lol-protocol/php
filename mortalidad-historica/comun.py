@@ -140,6 +140,9 @@ def normalizar(texto):
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return " ".join(unicodedata.normalize("NFC", s).split())
 
+# Primera línea de todo Markdown que escribe generar_tabla.py.
+ENCABEZADO_GENERADO = "<!-- Generado por generar_tabla.py: no lo edites a mano. -->"
+
 
 def comprobar_sexo(sexo):
     """Lanza ValueError si `sexo` no es uno de SEXOS (M, F, T)."""

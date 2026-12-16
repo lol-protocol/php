@@ -1,6 +1,6 @@
 """El informe revisiones.md y el estado de revisión de cada idioma."""
 from collections import Counter
-from comun import IDIOMAS, huella, exportados
+from comun import ENCABEZADO_GENERADO, IDIOMAS, huella, exportados
 
 
 def estado_de_revision(datos):
@@ -50,7 +50,7 @@ def informe_revisiones(datos):
     lineas = [
         "# Revisión del glosario",
         "",
-        "<!-- Generado por generar_tabla.py: no lo edites a mano. -->",
+        ENCABEZADO_GENERADO,
         "",
         "Los términos del glosario los escribió un asistente de IA y **ninguna persona los ha revisado** salvo lo que diga"
         " este informe. **No se prevé una revisión por hablantes nativos** (decisión de la persona a cargo, 18 de noviembre"
