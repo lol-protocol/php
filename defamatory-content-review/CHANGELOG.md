@@ -14,6 +14,8 @@
 
 ### Cambiado
 
+- **PHPStan nivel 8** (`phpstan.neon.dist`; era 6), sin errores. Lo único que pedía el nivel 7 y 8 era comprobar que
+  `IntlBreakIterator` entrega enteros en `WordSegmenter::split()`. `phone-directory/` conserva su nivel 6.
 - **El límite de 100 líneas de código también vigila `js/` y `public/`**: `FileSizeLimitTest` sólo miraba los
   `.php` de `src/`, `tests/`, `examples/` y `bin/`, y `js/tests/limit-repeated-letters.test.js` tenía 131. Se parte
   en `limit-repeated-letters.test.js` (el recorte, sin campo de texto) y `attach.test.js` (el enganche al campo), con
