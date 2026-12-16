@@ -8,7 +8,7 @@ from pathlib import Path
 import historia_poblacion
 from listado.comun import ANIO_PIB_NOMINAL, ANIO_PIB_NOMINAL_MINIMO
 from listado.poblacion.nacimientos import ANIO_FIN
-from listado.preparacion.columnas import formato_millones, pib_nominal, ultimo_dato
+from listado.preparacion.valores_por_anio import formato_millones, pib_nominal, ultimo_dato
 from listado.preparacion.constantes import FACTOR_NATALIDAD
 from listado.preparacion.lectores import leer_bm_api
 from listado.preparacion.natalidad import natalidad_pais
