@@ -1,7 +1,7 @@
 """Validación de revisiones.csv y qué dice cada fila ante el dato de hoy. @deprecated desde el 2026-11-12 (la revisión por hablantes nativos no se mantiene; ver revision.py)."""
 import datetime
 import re
-from md import celda, orden_idiomas, texto_valido
+from md import texto_valido
 from revision_datos import ALCANCES, COLUMNAS, VEREDICTOS
 
 

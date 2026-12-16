@@ -1,5 +1,5 @@
 """El informe ambiguedad.md: las formas ambiguas por idioma y por banda de distancia."""
-from md import celda, orden_idiomas
+from md import celda
 from ambiguedad_calculo import LISTAS, NOMBRES_BANDAS, banda, calcular
 
 

@@ -1,11 +1,8 @@
 """El informe revisiones.md y el aviso de las revisiones que atender. @deprecated desde el 2026-11-12 (la revisión por hablantes nativos no se mantiene; ver revision.py)."""
-from md import celda, orden_idiomas, texto_valido
+from md import celda, orden_idiomas
 from revision_datos import ALCANCES, VEREDICTOS
+from revision_texto import AVISOS, ETIQUETAS_ATENCION, como_revisar, encabezado
 from revision_validar import _lugar, situacion
-
-
-ETIQUETAS_ATENCION = {"caducada": "caducada(s)", "ya_cambio": "con el dato ya cambiado", "sin_cambio": "corregida(s) sin cambio",
-                      "conflicto": "en desacuerdo", "huerfana": "huérfana(s)"}
 
 
 def aviso(atencion):
@@ -14,49 +11,9 @@ def aviso(atencion):
     return f"Revisiones que atender ({', '.join(partes)}): ver revisiones.md." if partes else ""
 
 
-def informe(filas, universo_revisable, idiomas, huellas_actuales):
-    """El texto de revisiones.md. `idiomas` es la lista [(código, nombre)] de generar-tabla.py."""
-    nombres = dict(idiomas)
-    orden_idioma = orden_idiomas(idiomas)
-    orden_alcance = orden_idiomas(ALCANCES)
-
-    def orden(f):
-        return (orden_idioma[f["idioma"]], orden_alcance[f["alcance"]], _lugar(universo_revisable, f), f["revisor"].casefold())
-
-    atencion, validados, con_dudas = situacion(filas, huellas_actuales)
-    total = sum(len(v) for v in universo_revisable.values())
-    n_validados, n_dudas = sum(len(v) for v in validados.values()), sum(len(v) for v in con_dudas.values())
+def _cobertura(idiomas, universo_revisable, validados, con_dudas):
+    """La tabla de cobertura por idioma."""
     partes = [
-        "# Revisión por hablantes nativos",
-        "",
-        "Generado por `generar-tabla.py` a partir de `revisiones.csv`. No editar a mano.",
-        "",
-        "Casi todo el contenido de este proyecto (traducciones de nombres, significados, léxico y categorías gramaticales) lo escribió "
-        "un asistente de IA y ningún hablante nativo lo ha revisado. `revisiones.csv` es el registro de quién ha revisado qué; este "
-        "informe lo resume.",
-        "",
-        (f"**Estado: {n_validados} de {total} elementos validados y {n_dudas} con dudas o correcciones pendientes.**"
-         if n_validados or n_dudas else f"**Estado: ningún elemento revisado todavía (0 de {total}).**"),
-        "",
-        "## Cómo revisar",
-        "",
-        "1. Consigue el visor (el artefacto `visor-revision` de la CI en `master`, o `python3 generar-tabla.py --visor visor-revision.html`), "
-        "ábrelo en un navegador (no necesita servidor ni conexión), elige tu idioma y lo que vas a revisar.",
-        "2. Marca cada elemento: `correcto`, `corregir` (con la corrección propuesta en la nota) o `dudoso`. Escribe tu nombre o alias y la fecha. Cada fila lleva una huella del dato que viste: si el dato cambia después, la revisión caduca.",
-        "3. Copia las filas que genera el visor y añádelas al final de `revisiones.csv` (en un PR o pásalas a quien mantiene el proyecto). "
-        "El orden de las filas no importa; el generador las valida.",
-        "4. Quien mantiene el proyecto aplica las correcciones a los CSV y cambia esas filas de `corregir` a `corregido` (sin tocar la huella: así se ve que el dato cambió).",
-        "",
-        "Alcances (qué es un elemento):",
-        "",
-        *[f"- `{a}`: {texto}." for a, texto in ALCANCES.items()],
-        "",
-        "Veredictos:",
-        "",
-        *[f"- `{v}`: {texto}." for v, texto in VEREDICTOS.items()],
-        "",
-        "Una fila por revisor y elemento: si vuelves a revisar algo, edita tu fila. El historial queda en git.",
-        "",
         "## Cobertura por idioma",
         "",
         "Elementos validados (solo filas `correcto` o `corregido`) sobre el total de cada alcance, y entre paréntesis los que tienen "
@@ -75,34 +32,35 @@ def informe(filas, universo_revisable, idiomas, huellas_actuales):
                 hechos, dudas = len(validados.get((codigo, alcance), ())), len(con_dudas.get((codigo, alcance), ()))
                 celdas.append(f"{hechos} de {len(todos)}" + (f" (+{dudas} con dudas)" if dudas else ""))
         partes.append(f"| {nombre} (`{codigo}`) | " + " | ".join(celdas) + " |")
-    partes += ["", "## Filas por veredicto", "", "| Veredicto | Filas |", "|---|---|"]
+    return partes
+
+
+def _veredictos(filas):
+    """La tabla de filas por veredicto."""
+    partes = ["", "## Filas por veredicto", "", "| Veredicto | Filas |", "|---|---|"]
     for veredicto in VEREDICTOS:
         partes.append(f"| `{veredicto}` | {sum(1 for f in filas if f['veredicto'] == veredicto)} |")
+    return partes
+
+
+def _pendientes(filas, orden):
+    """Las correcciones y dudas por atender, ordenadas por `orden`."""
     pendientes = [f for f in filas if f["veredicto"] in ("corregir", "dudoso")]
-    partes += ["", "## Pendientes", ""]
+    partes = ["", "## Pendientes", ""]
     if not pendientes:
-        partes.append("No hay correcciones propuestas ni dudas por atender.")
-    else:
-        partes += ["| Idioma | Alcance | Elemento | Veredicto | Nota | Revisor | Fecha |", "|---|---|---|---|---|---|---|"]
-        for f in sorted(pendientes, key=orden):
-            partes.append(f"| `{f['idioma']}` | `{f['alcance']}` | `{f['elemento']}` | `{f['veredicto']}` | {celda(f['nota'])} | "
-                          f"{celda(f['revisor'])} | {f['fecha']} |")
-    partes += ["", "## Atención", ""]
-    avisos = [
-        ("caducada", "Revisiones `correcto` caducadas",
-         "El dato cambió después de la revisión: ya no cuentan como revisadas. Hay que volver a revisarlas."),
-        ("ya_cambio", "Correcciones o dudas cuyo dato ya cambió",
-         "Quizá ya se corrigieron: si es así, cambia la fila a `corregido`."),
-        ("sin_cambio", "Filas `corregido` con el dato sin cambios",
-         "El dato sigue igual que cuando se revisó: la corrección no parece aplicada."),
-        ("conflicto", "Revisores en desacuerdo",
-         "Un elemento con `correcto` de una persona y `corregir` o `dudoso` de otra, sobre el dato de hoy."),
-        ("huerfana", "Revisiones de elementos que ya no existen",
-         "Se renombró o se quitó el elemento (o hay un error de escritura en `elemento`): no cuentan como revisadas. "
-         "Corrige la fila o bórrala."),
-    ]
+        return partes + ["No hay correcciones propuestas ni dudas por atender."]
+    partes += ["| Idioma | Alcance | Elemento | Veredicto | Nota | Revisor | Fecha |", "|---|---|---|---|---|---|---|"]
+    for f in sorted(pendientes, key=orden):
+        partes.append(f"| `{f['idioma']}` | `{f['alcance']}` | `{f['elemento']}` | `{f['veredicto']}` | {celda(f['nota'])} | "
+                      f"{celda(f['revisor'])} | {f['fecha']} |")
+    return partes
+
+
+def _atencion(atencion, orden):
+    """Las revisiones que atender, una tabla por tipo; o la frase de que no hay nada."""
+    partes = ["", "## Atención", ""]
     hay = False
-    for clave, titulo, texto in avisos:
+    for clave, titulo, texto in AVISOS:
         if not atencion[clave]:
             continue
         hay = True
@@ -112,6 +70,22 @@ def informe(filas, universo_revisable, idiomas, huellas_actuales):
         partes.append("")
     if not hay:
         partes += ["Nada que atender: ninguna revisión caducada, sin aplicar ni en conflicto.", ""]
+    return partes
+
+
+def informe(filas, universo_revisable, idiomas, huellas_actuales):
+    """El texto de revisiones.md. `idiomas` es la lista [(código, nombre)] de generar-tabla.py."""
+    orden_idioma = orden_idiomas(idiomas)
+    orden_alcance = orden_idiomas(ALCANCES)
+
+    def orden(f):
+        return (orden_idioma[f["idioma"]], orden_alcance[f["alcance"]], _lugar(universo_revisable, f), f["revisor"].casefold())
+
+    atencion, validados, con_dudas = situacion(filas, huellas_actuales)
+    total = sum(len(v) for v in universo_revisable.values())
+    n_validados, n_dudas = sum(len(v) for v in validados.values()), sum(len(v) for v in con_dudas.values())
+    partes = (encabezado(n_validados, n_dudas, total) + como_revisar() + _cobertura(idiomas, universo_revisable, validados, con_dudas)
+              + _veredictos(filas) + _pendientes(filas, orden) + _atencion(atencion, orden))
     return "\n".join(partes)
 
 
