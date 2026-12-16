@@ -6,7 +6,7 @@
 
 _VPS_LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib"
 
-for _vps_modulo in config salida sistema recursos servicios archivos nginx php apps base_datos red validacion; do
+for _vps_modulo in config plantillas salida sistema recursos servicios archivos nginx php apps base_datos red validacion; do
     # shellcheck source=/dev/null  # la ruta se arma en tiempo de ejecucion; shellcheck revisa lib/*.sh por separado
     source "$_VPS_LIB_DIR/$_vps_modulo.sh"
 done

@@ -1,0 +1,28 @@
+[Unit]
+Description=@@APP_NAME@@ Python Application
+After=network.target
+
+[Service]
+Type=notify
+User=@@APP_USER@@
+Group=@@APP_USER@@
+WorkingDirectory=@@APP_PATH@@
+# DATABASE_URL (y lo que agregues) viene del .env de la app; el "-" hace que no sea obligatorio.
+EnvironmentFile=-@@APP_PATH@@/.env
+Environment="PATH=@@VENV_PATH@@/bin"
+ExecStart=@@VENV_PATH@@/bin/gunicorn --workers @@WORKERS@@ --timeout @@GUNICORN_TIMEOUT@@ --bind 127.0.0.1:@@PORT@@ app:app
+Restart=always
+RestartSec=10
+# Sandbox basico: la app es la parte expuesta a internet; corre con su propio usuario.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+StartLimitInterval=60
+StartLimitBurst=3
+
+[Install]
+WantedBy=multi-user.target

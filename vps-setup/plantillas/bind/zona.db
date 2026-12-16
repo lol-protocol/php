@@ -1,0 +1,18 @@
+$TTL    3600
+@       IN      SOA     ns1.@@DOMAIN@@. admin.@@DOMAIN@@. (
+                        @@SERIAL@@  ; Serial   (sube en cada cambio de esta zona)
+                        3600            ; Refresh (cada cuanto el secundario revisa cambios)
+                        1800            ; Retry   (si el refresh falla, cuanto esperar para reintentar)
+                        604800          ; Expire  (tras cuanto el secundario deja de responder si no logra sincronizar)
+                        3600 )          ; Negative Cache TTL
+;
+@       IN      NS      ns1.@@DOMAIN@@.
+@       IN      NS      @@OVH_SECONDARY@@.
+
+ns1     IN      A       @@VPS_IP@@
+@       IN      A       @@VPS_IP@@
+www     IN      A       @@VPS_IP@@
+; CAA: solo Let's Encrypt puede emitir certificados para este dominio (si alguien
+; intentara obtener uno en otra autoridad, esa autoridad debe rechazarlo).
+@       IN      CAA     0 issue "letsencrypt.org"
+@@AAAA_RECORDS@@

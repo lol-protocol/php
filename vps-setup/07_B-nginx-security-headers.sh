@@ -27,12 +27,7 @@ DEFAULT_CONF=${DEFAULT_CONF:-/etc/nginx/conf.d/00-default-server.conf}
 # No se agrega X-XSS-Protection (obsoleto, los navegadores modernos lo ignoran) ni
 # Content-Security-Policy (requiere ajustarse a cada sitio; una CSP generica
 # romperia el CSS inline de la landing page).
-sudo tee "$HEADERS_CONF" > /dev/null <<'EONGINX'
-add_header Strict-Transport-Security "max-age=15552000" always;
-add_header X-Frame-Options "SAMEORIGIN" always;
-add_header X-Content-Type-Options "nosniff" always;
-add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-EONGINX
+render_template nginx/seguridad-headers.conf | sudo tee "$HEADERS_CONF" > /dev/null
 # server_tokens off: no anuncia la version de Nginx en cabeceras ni paginas de error.
 printf 'server_tokens off;\n' | sudo tee "$TOKENS_CONF" > /dev/null
 
@@ -42,20 +37,7 @@ printf 'server_tokens off;\n' | sudo tee "$TOKENS_CONF" > /dev/null
 # El sitio "default" de Ubuntu (sites-enabled/default) ya declara default_server: con los dos, nginx -t falla
 # con "duplicate default server". Solo se quita el enlace; sites-available/default queda.
 sudo rm -f "$NGINX_DIR/sites-enabled/default"
-sudo tee "$DEFAULT_CONF" > /dev/null <<'EODEF'
-server {
-    listen 80 default_server;
-    listen [::]:80 default_server;
-    server_name _;
-    return 444;
-}
-server {
-    listen 443 ssl default_server;
-    listen [::]:443 ssl default_server;
-    server_name _;
-    ssl_reject_handshake on;
-}
-EODEF
+render_template nginx/default-denegar.conf | sudo tee "$DEFAULT_CONF" > /dev/null
 
 # Valida ANTES de recargar, para no tumbar los sitios que ya funcionan. Si nginx lo rechaza, se quita el vhost
 # por defecto: un archivo malo en conf.d/ haria fallar el nginx -t de todos los sitios que se agreguen despues.
