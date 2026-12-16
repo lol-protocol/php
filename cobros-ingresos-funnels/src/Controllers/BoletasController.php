@@ -114,12 +114,9 @@ final class BoletasController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $token = EnvioUnico::tokenRecibido();
-            $reenvio = $token === null ? null : EnvioUnico::redireccionPrevia($token);
-            if ($reenvio !== null) {
-                // Mismo formulario enviado otra vez (doble clic): la boleta ya
-                // se creo, se redirige igual que la primera vez.
-                Peticion::redirigir($reenvio);
-            }
+            // Mismo formulario enviado otra vez (doble clic): la boleta ya
+            // se creo, se redirige igual que la primera vez.
+            EnvioUnico::redirigirSiYaSeUso($token);
 
             $clienteId = (int) ($_POST['cliente_id'] ?? 0);
             $concepto = trim((string) ($_POST['concepto'] ?? ''));

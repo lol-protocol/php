@@ -107,12 +107,9 @@ final class PagosController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $token = EnvioUnico::tokenRecibido();
-            $reenvio = $token === null ? null : EnvioUnico::redireccionPrevia($token);
-            if ($reenvio !== null) {
-                // Mismo formulario enviado otra vez (doble clic): el pago ya se
-                // registro. Sin esto se volvia a validar y a crear otro igual.
-                Peticion::redirigir($reenvio);
-            }
+            // Mismo formulario enviado otra vez (doble clic): el pago ya se
+            // registro. Sin esto se volvia a validar y a crear otro igual.
+            EnvioUnico::redirigirSiYaSeUso($token);
 
             $fechaPago = (string) ($_POST['fecha_pago'] ?? '');
             $metodo = (string) ($_POST['metodo'] ?? '');

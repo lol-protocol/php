@@ -56,6 +56,19 @@ final class EnvioUnico
     }
 
     /**
+     * Si este token ya se uso (un doble clic, o reenviar la pagina), manda a quien lo reenvia a donde fue la
+     * primera vez y corta: el formulario ya se proceso y no hay que validarlo ni crearlo otra vez. Si todavia no
+     * se uso, o no hay token, no hace nada.
+     */
+    public static function redirigirSiYaSeUso(?string $token): void
+    {
+        $reenvio = $token === null ? null : self::redireccionPrevia($token);
+        if ($reenvio !== null) {
+            Peticion::redirigir($reenvio);
+        }
+    }
+
+    /**
      * Corre $operacion -que escribe y devuelve la URL a la que redirigir- y
      * registra el token en la misma transaccion. Devuelve la URL.
      *

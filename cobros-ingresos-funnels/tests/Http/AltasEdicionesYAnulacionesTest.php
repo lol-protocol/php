@@ -134,6 +134,36 @@ final class AltasEdicionesYAnulacionesTest extends HttpTestCase
         self::assertSame(1, self::contar('SELECT COUNT(*) FROM pagos WHERE boleta_id = :id', [':id' => $boletaId]));
     }
 
+    /**
+     * El reenvio se reconoce ANTES de validar el saldo: si el pago salda la boleta, validarlo otra vez diria que
+     * el monto pasa del saldo (que ya es cero) y mostraria un error aunque el pago se hizo bien. Lo cubren dos
+     * comprobaciones en capas (EnvioUnico::redirigirSiYaSeUso y la que se repite bajo el candado de la boleta);
+     * esta prueba falla si se quitan las dos.
+     */
+    public function testElReenvioDeUnPagoQueSaldaLaBoletaNoMuestraErrorDeSaldo(): void
+    {
+        $boletaId = $this->boletaDePrueba();
+        $formulario = $this->get('page=pago-nuevo&cliente_id=' . self::CLIENTE)['cuerpo'];
+        $datos = [
+            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
+            EnvioUnico::CAMPO => self::campoOculto($formulario, EnvioUnico::CAMPO),
+            'cliente_id' => self::CLIENTE,
+            'boleta_id' => $boletaId,
+            'monto' => '1000.00',
+            'fecha_pago' => '2020-01-20',
+            'metodo' => 'tarjeta',
+        ];
+        $this->olvidarToken($datos[EnvioUnico::CAMPO]);
+
+        $primero = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, $datos);
+        $segundo = $this->post('page=pago-nuevo&cliente_id=' . self::CLIENTE, $datos);
+
+        $this->assertStatus(302, $primero);
+        $this->assertStatus(302, $segundo, 'el reenvio redirige; no vuelve a validar contra un saldo que ya es cero');
+        self::assertSame($primero['location'], $segundo['location']);
+        self::assertSame(1, self::contar('SELECT COUNT(*) FROM pagos WHERE boleta_id = :id', [':id' => $boletaId]));
+    }
+
     public function testUnDobleEnvioDeNuevaBoletaCreaUnaSola(): void
     {
         $formulario = $this->get('page=boleta-nueva')['cuerpo'];
