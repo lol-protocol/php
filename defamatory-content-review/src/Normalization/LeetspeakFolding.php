@@ -20,6 +20,6 @@ trait LeetspeakFolding
     /** fusión: sin pausas ni guiones/apóstrofos */
     private static function stripSeparators(string $text): string
     {
-        return preg_replace('/[\s\-\'’]+/u', '', $text);
+        return preg_replace('/[\s\-\'’]+/u', '', $text) ?? $text;
     }
 }

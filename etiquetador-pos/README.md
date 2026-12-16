@@ -47,6 +47,20 @@ Lo que más confunde: adjetivo con sustantivo, pronombre con determinante y «qu
 
 **Ojo:** AnCora es prensa. En texto literario o con segunda persona, que casi no sale en noticias, acierta menos: en «Caminante, no hay camino» marca *Caminante* como nombre propio por la mayúscula, y en «¿Vas a venir?» no reconoce *vas* como verbo. Las citas de `citas-pos/` se siguen revisando a mano; este etiquetador no basta para publicar una cita sin revisión, y ninguna pieza debe decir que lo hace.
 
+## Quién lo usa: `citas-pos/`
+
+El revisor automático de [`citas-pos/`](../citas-pos/) lo usa como **segundo etiquetador**: compara las etiquetas puestas a mano en las citas con las que pone esta máquina. `citas-pos/` es PHP sin dependencias, así que no lo llama en cada uso: [`citas-pos/bin/segundo-etiquetador.php`](../citas-pos/bin/segundo-etiquetador.php) corre `etiquetar.py --formato json` una vez por frase en español (el texto por la entrada estándar) y guarda el resultado en [`citas-pos/datos/dinamicos/segundo-etiquetador.json`](../citas-pos/datos/dinamicos/segundo-etiquetador.json), con el nombre del modelo y los primeros dígitos de su SHA-256. `revisar-auto.php` lee ese archivo. Desde la raíz:
+
+```sh
+php citas-pos/bin/segundo-etiquetador.php               # etiqueta y reescribe el archivo, y muestra el acuerdo con las etiquetas a mano
+php citas-pos/bin/segundo-etiquetador.php --comprobar   # sale con 1 si el archivo guardado no es el que sale
+php citas-pos/bin/segundo-etiquetador.php --etiquetador=<carpeta> --python=<ejecutable>   # por omisión, etiquetador-pos/ y python3
+```
+
+Ahí cada palabra de la cita va entera, así que una contracción que este etiquetador parte («del», «hacerlo») se queda con la categoría de su primera parte y se anota aparte. El detalle está en [«Segundo etiquetador»](../citas-pos/docs/REVISIONES.md#segundo-etiquetador).
+
+**Si cambias algo de aquí que cambie las etiquetas** (el modelo, el tokenizador o el léxico de colores), corre también `php citas-pos/bin/segundo-etiquetador.php` y sube el archivo que cambie: el workflow de `citas-pos/` corre cuando cambia esta carpeta o el léxico, y falla si el archivo no está al día. Que coincida con las etiquetas a mano no prueba que el etiquetador acierte en otros textos: ver «Ojo» más arriba.
+
 ## Cómo se entrena y se evalúa
 
 El corpus no se guarda en el repositorio (53 MB). Se baja con git, en una versión fija, y se compara con `fuentes.sha256`:
@@ -58,7 +72,7 @@ python3 evaluar.py --corpus /tmp/ancora --escribir        # reescribe evaluacion
 python3 -m unittest -v pruebas                            # sin red, unos 2 s
 ```
 
-`entrenar.py --comprobar` y `evaluar.py --comprobar` no escriben: fallan si el modelo o el informe guardados no son los que salen. El entrenamiento es determinista (barajado con semilla fija, pesos enteros, gzip sin fecha), así que el mismo corpus y el mismo código dan el mismo archivo byte a byte. La CI ([`pruebas-etiquetador-pos.yml`](../.github/workflows/pruebas-etiquetador-pos.yml)) corre las pruebas y las dos comprobaciones, y falla si la precisión baja de 97,5 %.
+`entrenar.py --comprobar` y `evaluar.py --comprobar` no escriben: fallan si el modelo o el informe guardados no son los que salen. El entrenamiento es determinista (barajado con semilla fija, pesos enteros, gzip sin fecha), así que el mismo corpus y el mismo código dan el mismo archivo byte a byte. La CI ([`pruebas-etiquetador-pos.yml`](../.github/workflows/pruebas-etiquetador-pos.yml)) corre las pruebas en Python 3.10 y 3.14, y en otro job baja el corpus y corre las dos comprobaciones (`entrenar.py --corpus … --comprobar` y `evaluar.py --corpus … --comprobar --minimo 97.5`), que fallan si el modelo o el informe no están al día o si la precisión baja de 97,5 %. Corre cuando cambia esta carpeta o `Listado-colores/exportes/lexico-ud.tsv`, y esos mismos cambios disparan también el workflow de `citas-pos/` (ver arriba).
 
 Si cambias el código del modelo o del tokenizador, vuelve a entrenar y a evaluar, y sube el modelo y `evaluacion.md` en el mismo commit. Si cambias `Listado-colores/exportes/lexico-ud.tsv`, vuelve a evaluar.
 
@@ -83,7 +97,6 @@ El modelo se entrena con **UD_Spanish-AnCora** r2.19 (commit `bdb41b5`), de [Uni
 
 ## Qué falta
 
-- **Conectarlo con `citas-pos/`.** `render.php` y `revisar-auto.php` leen etiquetas escritas a mano; el revisor automático necesita este etiquetador como segundo etiquetador. Como `citas-pos/` es PHP, hace falta un port a PHP del etiquetado (el modelo es JSON y se lee igual) o llamarlo desde PHP.
 - **Texto que no sea prensa.** Medirlo con citas y texto literario revisados a mano, y sumar datos de otro corpus si hace falta (UD_Spanish-GSD es CC BY-SA 4.0, otra licencia).
 - **Lema y rasgos** (género, número, tiempo): hoy solo da la UPOS.
 - **Otros idiomas**, en el orden de [`Listado-paises/informes/tabla_pos.md`](../Listado-paises/informes/tabla_pos.md): el código sirve para cualquier treebank de Universal Dependencies, pero cada lengua necesita su corpus, su tokenizador y su evaluación.

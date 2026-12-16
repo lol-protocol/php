@@ -1,17 +1,21 @@
 name: Pruebas personas-especiales
 
 # Misma convencion que los demas proyectos del repo: solo cuando cambia este
-# proyecto (o este archivo), en los pull requests y en master.
+# proyecto (o este archivo), en los pull requests y en master. Tambien corre cuando cambia la migracion
+# 016 del sitio de genealogia: es la otra mitad de la tabla `exclusion`, y tests/EsquemaDelSitioTest.php
+# comprueba que las dos digan lo mismo.
 
 on:
   push:
     branches: [master]
     paths:
       - "personas-especiales/**"
+      - "url-routing/database/genealogy/migrations/016_exclusion.sql"
       - ".github/workflows/pruebas-personas-especiales.yml"
   pull_request:
     paths:
       - "personas-especiales/**"
+      - "url-routing/database/genealogy/migrations/016_exclusion.sql"
       - ".github/workflows/pruebas-personas-especiales.yml"
   workflow_dispatch:
 

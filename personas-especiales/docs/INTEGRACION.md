@@ -103,7 +103,8 @@ búsqueda, el sitemap ni la exportación; y sus parientes conservan su forma en 
 ## Lo que falta
 
 - **Formulario** para pedir una exclusión, y **panel de revisión** (verificar, rechazar, revocar). Sin ellos, las
-  filas de `exclusion` se cargan a mano. Viven en `url-routing/` o en su backoffice.
+  filas de `exclusion` se cargan a mano. Viven en `url-routing/`. El diseño, con el rol de revisor y lo que sigue
+  sin decidir, está en [`FORMULARIO-Y-PANEL.md`](FORMULARIO-Y-PANEL.md).
 - **Auditoría en el sitio:** `exclusion_evento`, que escribe el panel. En SQLite no hay disparador `plpgsql`:
   decidir cómo garantizar que solo se agrega.
 - **Quién puede verificar o rechazar:** el módulo no autentica ni autoriza; falta definirlo cuando existan los

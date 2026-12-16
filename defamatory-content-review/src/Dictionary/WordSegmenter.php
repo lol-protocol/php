@@ -38,7 +38,7 @@ final class WordSegmenter
         $words = [];
         $start = 0;
         foreach ($iterator as $end) {
-            if ($end === 0) {
+            if (!is_int($end) || $end === 0) {
                 continue;
             }
             $word = substr($text, $start, $end - $start);
