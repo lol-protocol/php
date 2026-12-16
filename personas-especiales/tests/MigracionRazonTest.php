@@ -15,22 +15,13 @@ use PHPUnit\Framework\TestCase;
  */
 final class MigracionRazonTest extends TestCase
 {
-    use ConBaseLimpia;
-    use ConCarpetaTemporal;
+    use ConBaseAnterior;
 
     private string $carpeta;
 
     protected function setUp(): void
     {
-        $this->pdo->exec('DROP TABLE IF EXISTS exclusion_evento, exclusion, schema_migraciones CASCADE');
-        $this->pdo->exec('DROP FUNCTION IF EXISTS exclusion_evento_solo_agrega() CASCADE');
-
-        // Una carpeta con solo las dos primeras migraciones, copiadas de las reales: la base tal como estaba antes.
-        $this->carpeta = $this->carpetaTemporal('pe-anterior-');
-        foreach (['001_exclusion.sql', '002_exclusion_evento.sql'] as $nombre) {
-            copy(__DIR__ . '/../database/migraciones/' . $nombre, $this->carpeta . '/' . $nombre);
-        }
-        (new Migrador($this->pdo, $this->carpeta))->aplicar();
+        $this->carpeta = $this->prepararBaseAnterior(['001_exclusion.sql', '002_exclusion_evento.sql']);
     }
 
     /** Aplica la 003 sobre la base anterior, y solo ella: las posteriores no existen en la carpeta de esta prueba. */
@@ -44,10 +35,7 @@ final class MigracionRazonTest extends TestCase
 
     private function insertarComoAntes(string $id, string $estado, ?string $prueba): void
     {
-        $this->pdo->prepare(
-            "INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, estado, creada_en, cambiada_en)
-             VALUES (:id, :persona, 'persona', 'otro', :prueba, :estado, now(), now())"
-        )->execute(['id' => $id, 'persona' => $id, 'prueba' => $prueba, 'estado' => $estado]);
+        $this->insertarCruda(['id' => $id, 'persona_id' => $id, 'prueba' => $prueba, 'estado' => $estado]);
     }
 
     public function testLaRazonDeLosRechazosYaGuardadosPasaASuColumna(): void
