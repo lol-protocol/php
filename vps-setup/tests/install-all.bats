@@ -6,7 +6,7 @@ load helpers
 setup() {
     setup_stubs; setup_system_stubs
     FAKE="$BATS_TEST_TMPDIR/fake"; mkdir -p "$FAKE"
-    cp "$VPS_DIR/install-all.sh" "$VPS_DIR/lib.sh" "$FAKE/"
+    cp "$VPS_DIR/install-all.sh" "$VPS_DIR/lib.sh" "$FAKE/"; cp -r "$VPS_DIR/lib" "$FAKE/"
     export RUN_LOG="$BATS_TEST_TMPDIR/run.log"; : > "$RUN_LOG"
     export INSTALL_STATE_FILE="$BATS_TEST_TMPDIR/state"
     export HOME="$BATS_TEST_TMPDIR"
