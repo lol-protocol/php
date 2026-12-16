@@ -79,14 +79,14 @@ return [
 
     'El CLI genera una lista CSV, avisa de las letras sin cubrir y no escribe nada si hay errores' => function (): void {
         conCarpeta(function (string $dir): void {
-            file_put_contents("$dir/buena.csv", "titulo,autor,paginas,tradicion\nLodz 道,Ana,100,griega\nDos,Beto,50,\n");
+            file_put_contents("$dir/buena.csv", "titulo,autor,paginas,tradicion\nLodz ა,Ana,100,griega\nDos,Beto,50,\n");
             file_put_contents("$dir/mala.csv", "titulo,autor,paginas,tradicion\nUno,Ana,100,griega\nDos,,50,\n");
 
             [$codigo, $salida, $errores] = correrCli(["--lista=$dir/buena.csv", "--salida=$dir/salida"]);
             igual(0, $codigo);
             igual(['ana-lodz', 'beto-dos'], array_map('basename', glob("$dir/salida/*") ?: []));
             verdadero(is_file("$dir/salida/ana-lodz/portada.svg"), 'falta la portada');
-            verdadero(str_contains($errores, 'Aviso, ana-lodz: El título lleva letras que ni las fuentes ni las fuentes extra tienen (道'), $errores);
+            verdadero(str_contains($errores, 'Aviso, ana-lodz: El título lleva letras que ni las fuentes ni las fuentes extra tienen (ა'), $errores);
 
             // Una fila mala: ninguna carpeta se escribe, ni la de la fila buena.
             [$codigo, , $errores] = correrCli(["--lista=$dir/mala.csv", "--salida=$dir/otra"]);

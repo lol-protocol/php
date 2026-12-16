@@ -14,7 +14,7 @@ use PortadasSvg\Libro\Campos;
 final class LectorDeColores
 {
     /** Los temas de color que se pueden pedir (vacío es no pedir ninguno). */
-    private const TEMAS = ['', 'claro', 'oscuro'];
+    public const TEMAS = ['', 'claro', 'oscuro'];
     /** Tono (en grados) de la paleta de un tema pedido sin categoría: el crema de la plantilla clásica. */
     private const TONO_NEUTRO = 41.0;
 

@@ -15,7 +15,7 @@ final class ColumnasDeLista
     /** Columnas de texto que pasan tal cual al libro. */
     public const TEXTO = [
         'titulo', 'subtitulo', 'autor', 'traductor', 'epoca', 'tradicion', 'categoria', 'isbn',
-        'editorial', 'coleccion', 'cita', 'contratapa', 'solapa_portada', 'solapa_contratapa', 'plantilla', 'idioma', 'lomo_direccion', 'tema', 'volumen', 'imagen', 'logo', 'formato',
+        'editorial', 'coleccion', 'cita', 'contratapa', 'solapa_portada', 'solapa_contratapa', 'plantilla', 'idioma', 'lomo_direccion', 'tema', 'volumen', 'issn', 'complemento', 'imagen', 'logo', 'formato',
     ];
     /** Columnas numéricas: medidas en mm y la opacidad de la imagen (0 a 1). */
     public const MEDIDAS = ['solapas_mm', 'lomo_mm', 'sangrado_mm', 'grosor_hoja_mm', 'imagen_opacidad'];

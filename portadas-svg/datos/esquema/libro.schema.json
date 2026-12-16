@@ -1,0 +1,304 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Libro de portadas-svg",
+    "description": "Los datos de un libro: de ellos salen la portada, la contratapa, el lomo y la cubierta completa.",
+    "type": "object",
+    "required": [
+        "titulo",
+        "autor"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "titulo": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+        },
+        "subtitulo": {
+            "type": "string",
+            "maxLength": 300
+        },
+        "autor": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+        },
+        "traductor": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "editorial": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "coleccion": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "isbn": {
+            "type": "string",
+            "maxLength": 40
+        },
+        "issn": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "Sin ISBN válido, se dibuja su EAN-13 (prefijo 977)."
+        },
+        "complemento": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "Complemento de las barras: 5 dígitos (precio) o 2 (número de la revista).",
+            "pattern": "^(\\d{2}|\\d{5})?$"
+        },
+        "epoca": {
+            "type": "string",
+            "maxLength": 100
+        },
+        "cita": {
+            "type": "string",
+            "maxLength": 1000
+        },
+        "contratapa": {
+            "type": "string",
+            "maxLength": 5000
+        },
+        "solapa_contratapa": {
+            "type": "string",
+            "maxLength": 3000
+        },
+        "solapa_portada": {
+            "type": "string",
+            "maxLength": 3000
+        },
+        "volumen": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "imagen": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Ruta de un SVG, PNG, JPG, GIF o WebP (de hasta 2 MB), respecto a la carpeta de este archivo."
+        },
+        "logo": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Logo de la editorial: igual que `imagen`."
+        },
+        "idioma": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+            "default": "es",
+            "description": "Código BCP 47 del texto de la cubierta: es, en, pt-BR…"
+        },
+        "paginas": {
+            "type": "number",
+            "minimum": 2,
+            "description": "Con el grosor de la hoja da el ancho del lomo."
+        },
+        "formato": {
+            "oneOf": [
+                {
+                    "enum": [
+                        "novela",
+                        "bolsillo",
+                        "a5",
+                        "a6",
+                        "ebook"
+                    ],
+                    "description": "Un formato con nombre (sin distinguir mayúsculas)."
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "ancho_mm": {
+                            "type": "number",
+                            "minimum": 50,
+                            "maximum": 500,
+                            "default": 135
+                        },
+                        "alto_mm": {
+                            "type": "number",
+                            "minimum": 50,
+                            "maximum": 500,
+                            "default": 210
+                        }
+                    }
+                }
+            ]
+        },
+        "sangrado_mm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10,
+            "default": 3
+        },
+        "solapas_mm": {
+            "oneOf": [
+                {
+                    "const": 0
+                },
+                {
+                    "type": "number",
+                    "minimum": 40
+                }
+            ],
+            "default": 0
+        },
+        "lomo_mm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 150,
+            "description": "Si se da, manda sobre `paginas` y `grosor_hoja_mm`."
+        },
+        "grosor_hoja_mm": {
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 0.5,
+            "default": 0.1
+        },
+        "lomo_direccion": {
+            "enum": [
+                "arriba-abajo",
+                "abajo-arriba"
+            ],
+            "default": "arriba-abajo"
+        },
+        "imagen_opacidad": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.25
+        },
+        "plantilla": {
+            "enum": [
+                "clasica",
+                "sobria",
+                "tipografica",
+                "ilustrada",
+                "cartel",
+                "geometrica",
+                "monograma"
+            ],
+            "default": "clasica"
+        },
+        "tradicion": {
+            "type": "string",
+            "examples": [
+                "griega",
+                "romana",
+                "egipcia",
+                "mesopotamica",
+                "hebrea",
+                "persa",
+                "arabe",
+                "india",
+                "china",
+                "japonesa",
+                "celta",
+                "nordica",
+                "medieval",
+                "renacentista",
+                "precolombina",
+                "moderna"
+            ],
+            "description": "Un slug o un nombre de datos/catalogos/tradiciones.json."
+        },
+        "categoria": {
+            "type": "string",
+            "examples": [
+                "romanticismo",
+                "realismo",
+                "naturalismo",
+                "modernismo",
+                "modernismo-anglosajon",
+                "vanguardias",
+                "gotico",
+                "barroco",
+                "clasicismo",
+                "simbolismo",
+                "realismo-magico",
+                "manuales",
+                "libros-sagrados",
+                "leyes",
+                "cartas",
+                "diarios",
+                "ciencia",
+                "cocina",
+                "filosofia",
+                "teatro",
+                "viajes",
+                "cuentos",
+                "poesia",
+                "historia",
+                "periodismo",
+                "diccionarios",
+                "discursos"
+            ],
+            "description": "Un slug o un nombre de datos/catalogos/categorias.json."
+        },
+        "tema": {
+            "enum": [
+                "",
+                "claro",
+                "oscuro"
+            ],
+            "description": "Vacío es no pedir ninguno."
+        },
+        "colores": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "fondo": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "texto": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "acento": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                }
+            }
+        },
+        "degradado": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "tipo": {
+                    "enum": [
+                        "lineal",
+                        "radial"
+                    ],
+                    "default": "lineal"
+                },
+                "angulo": {
+                    "type": "number",
+                    "default": 90
+                },
+                "colores": {
+                    "oneOf": [
+                        {
+                            "const": "auto"
+                        },
+                        {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 6,
+                            "items": {
+                                "type": "string",
+                                "pattern": "^#[0-9a-fA-F]{6}$"
+                            }
+                        }
+                    ],
+                    "default": "auto"
+                }
+            }
+        }
+    }
+}
