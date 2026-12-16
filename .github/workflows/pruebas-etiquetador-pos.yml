@@ -51,13 +51,28 @@ jobs:
         working-directory: etiquetador-pos
         run: python3 -m unittest -v pruebas
 
-  # Con el corpus real (UD_Spanish-AnCora, fijado por versión y SHA-256): que el modelo guardado
-  # sea el que sale de entrenar (unos 50 s), que evaluacion.md esté al día y que la precisión no
-  # baje del mínimo.
+  # Con el corpus real de cada idioma (fijado por versión y SHA-256, ver etiquetador-pos/idiomas.md):
+  # que el modelo guardado sea el que sale de entrenar (entre 20 s y un minuto por idioma), que
+  # su informe esté al día y que la precisión no baje del mínimo del idioma.
   corpus:
-    name: "etiquetador-pos: modelo y evaluación al día"
+    name: "etiquetador-pos: modelo y evaluación al día (${{ matrix.idioma }})"
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - idioma: spa
+            minimo: "97.5"
+          - idioma: eng
+            minimo: "94"
+          - idioma: fra
+            minimo: "96.5"
+          - idioma: por
+            minimo: "95.5"
+          - idioma: deu
+            minimo: "93.5"
 
     steps:
       - name: Checkout
@@ -65,12 +80,12 @@ jobs:
 
       - name: Bajar el corpus
         working-directory: etiquetador-pos
-        run: python3 descargar_corpus.py --destino "$RUNNER_TEMP/ancora"
+        run: python3 descargar_corpus.py --idioma "${{ matrix.idioma }}" --destino "$RUNNER_TEMP/corpus"
 
       - name: El modelo guardado sale de entrenar
         working-directory: etiquetador-pos
-        run: python3 entrenar.py --corpus "$RUNNER_TEMP/ancora" --comprobar
+        run: python3 entrenar.py --idioma "${{ matrix.idioma }}" --corpus "$RUNNER_TEMP/corpus" --comprobar
 
       - name: Evaluación al día y precisión mínima
         working-directory: etiquetador-pos
-        run: python3 evaluar.py --corpus "$RUNNER_TEMP/ancora" --comprobar --minimo 97.5
+        run: python3 evaluar.py --idioma "${{ matrix.idioma }}" --corpus "$RUNNER_TEMP/corpus" --comprobar --minimo "${{ matrix.minimo }}"
