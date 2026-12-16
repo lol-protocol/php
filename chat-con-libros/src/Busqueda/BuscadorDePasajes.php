@@ -60,9 +60,14 @@ final class BuscadorDePasajes
      */
     private function enDosPasos(array $terminos, int $max): array
     {
-        $mejores = $this->indice->buscar($terminos, $this->pasajesParaCapitulo);
+        $w = (float) (getenv('COB_W') ?: 0);
+        $nc = (int) (getenv('COB_N') ?: 30);
+        $mejores = $this->indice->buscar($terminos, $w > 0 ? max($nc, $this->pasajesParaCapitulo) : $this->pasajesParaCapitulo);
         if ($mejores === [] || $mejores[0]['puntaje'] < $this->umbral) {
             return [];
+        }
+        if ($w > 0) {
+            $mejores = array_slice($this->indice->reordenarPorCobertura($mejores, $terminos, $w), 0, $this->pasajesParaCapitulo);
         }
         $porCapitulo = [];
         foreach ($mejores as $r) {
@@ -72,6 +77,9 @@ final class BuscadorDePasajes
         arsort($porCapitulo);
 
         $porTexto = $this->indiceTexto?->buscar($terminos, count($this->unidades)) ?? [];
+        if ($w > 0 && getenv('COB_T') !== '0' && $this->indiceTexto !== null) {
+            $porTexto = $this->indiceTexto->reordenarPorCobertura(array_slice($porTexto, 0, $nc * 3), $terminos, $w) + array_slice($porTexto, $nc * 3);
+        }
         $pasajes = [];
         foreach (array_slice($porCapitulo, 0, max(0, $max), true) as $capitulo => $puntaje) {
             // Ninguna palabra de la pregunta puede estar en el texto del capítulo y sí en su título: se cae a los mejores.
