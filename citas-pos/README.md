@@ -36,12 +36,13 @@ Las carpetas separan por tipo de contenido: `datos/estaticos/` (lo que se escrib
 | [`pruebas/`](pruebas/) | `ejecutar.php`: las pruebas de los validadores, de la paleta, del prototipo y del generador, incluida la puerta que impide generar una cita sin revisar (PHP sin dependencias). `navegador/`: las pruebas en Chromium con Playwright, del comportamiento del juego y de su accesibilidad con axe-core (Node; ver «Accesibilidad»). |
 | [`datos/estaticos/paleta.json`](datos/estaticos/paleta.json) | Un color por categoría UPOS, en modo claro y oscuro, y la marca (estilo de subrayado) de cada grupo. **Provisional.** |
 | [`datos/dinamicos/citas.json`](datos/dinamicos/citas.json) | Las 6 citas candidatas del piloto en español (Bécquer, Martí, Sor Juana, Darío, Quevedo y Calderón), con qué falta comprobar de cada una. **Todas `sin-verificar` y sin texto**: no se pudo abrir ninguna edición de dominio público desde el entorno donde se armó. |
+| [`datos/dinamicos/segundo-etiquetador.json`](datos/dinamicos/segundo-etiquetador.json) | Las etiquetas que pone [`etiquetador-pos/`](../etiquetador-pos/) a las citas y frases de prueba en `spa`, para que el revisor automático las compare con las puestas a mano. Generado por `bin/segundo-etiquetador.php`: no se edita a mano. |
 | [`datos/estaticos/ejemplos.json`](datos/estaticos/ejemplos.json) | Seis frases de prueba (no son citas) en `spa`, `eng` y `deu`, con sus etiquetas puestas a mano y sin revisión nativa. |
 | [`datos/estaticos/idiomas.json`](datos/estaticos/idiomas.json) | Los 30 idiomas con su código de 3 letras y el de 2 de `Listado-colores/`. |
 | [`generado/prototipo.html`](generado/prototipo.html) | La paleta en una sola página, sin servidor: leyenda, frases de prueba, tema claro y oscuro, simulación de daltonismo y marcas. Generado: no se edita a mano. |
 | [`generado/piezas/`](generado/piezas/) | Las piezas de cita coloreada: `citas-pos.css` (la hoja del sitio) y, por cada frase, un fragmento para el **correo** (`*.correo.html`, estilos en línea, fondo propio, sin imágenes), otro para el **sitio** (`*.sitio.html`, con las clases de la hoja) y otro del juego **«Adivina la categoría»** (`*.juego.html`, que además necesita `citas-pos-juego.css` y `citas-pos-juego.js`). `demo-juego.html` es una página autónoma para probar el juego. Hoy solo hay las de `ejemplos/`, que son frases de prueba y **no son citas**; las de `citas/` aparecerán cuando una cita esté verificada y revisada. Generado: no se edita a mano. |
 | [`web/`](web/) | `juego.css` y `juego.js`: las fuentes, escritas a mano, de «Adivina la categoría». `render.php` las copia a `generado/piezas/` (CSS sin dependencias, JavaScript sin dependencias). |
-| [`bin/`](bin/) | Los scripts, delgados: `comprobar-paleta.php`, `prototipo.php`, `render.php`, `comprobar-citas.php`, `comprobar-revisiones.php`, `revisar-auto.php` (el [revisor automático](docs/REVISIONES.md)) y `bajar-fuente.php` (baja el texto de una fuente con reintentos y deja su SHA-256). PHP sin dependencias. |
+| [`bin/`](bin/) | Los scripts, delgados: `comprobar-paleta.php`, `prototipo.php`, `render.php`, `comprobar-citas.php`, `comprobar-revisiones.php`, `revisar-auto.php` (el [revisor automático](docs/REVISIONES.md)), `segundo-etiquetador.php` (genera el [segundo etiquetador](docs/REVISIONES.md#segundo-etiquetador) del revisor automático con [`etiquetador-pos/`](../etiquetador-pos/), en Python) y `bajar-fuente.php` (baja el texto de una fuente con reintentos y deja su SHA-256). PHP sin dependencias; `segundo-etiquetador.php` además corre Python 3.10 o más. |
 | [`src/`](src/) | La lógica, en módulos chicos por tema: `base/` (JSON, texto, fechas, idiomas), `citas/`, `revisiones/` (registro, validación y revisor automático), `fuentes/` (descarga y dominios), `paleta/` (categorías, CSS, colorimetría y su validación), `frases/`, `render/` (piezas, juego, canales) y `prototipo/`. `rutas.php` guarda las carpetas; `cargar.php` los carga en orden. |
 
 ## Idea central
@@ -56,7 +57,7 @@ Heredamos la disciplina de [`marketing/`](../marketing/): ninguna frase entra si
 
 1. **Cada cita tiene fuente primaria**: obra, edición, página o verso, y dónde se comprobó. Las citas «atribuidas a» sin fuente no entran; las citas falsas de expertos son justo lo que la guía ética del repo ([`psychology-and-marketing/02-ethical-neuromarketing.md`](../psychology-and-marketing/02-ethical-neuromarketing.md)) pide evitar.
 2. **Texto original, no traducción de segunda mano.** La traducción sale del original y se marca como borrador hasta que la revise un hablante nativo (como en [`marketing/idiomas/GUIA-REVISION.md`](../marketing/idiomas/GUIA-REVISION.md)).
-3. **Ninguna afirmación sobre el producto.** Una cita coloreada no demuestra que el etiquetador acierte. **No encontré código del etiquetador en este repositorio** (solo la evaluación de su viabilidad en [`Listado-paises/`](../Listado-paises/)): las etiquetas son manuales y las revisa una persona que hable el idioma, y cada pieza lo dice. Si un día se usa un etiquetador externo o el propio Contrastocolor, la pieza lo dice con su versión. Si algo promete una capacidad de Contrastocolor, se verifica antes, como en `marketing/VERIFICACION.md`.
+3. **Ninguna afirmación sobre el producto.** Una cita coloreada no demuestra que el etiquetador acierte. Las etiquetas son manuales y las revisa una persona que hable el idioma, y cada pieza lo dice. El etiquetador de [`etiquetador-pos/`](../etiquetador-pos/) (español) solo se usa como **segundo etiquetador** del revisor automático, para comparar con las etiquetas a mano: no las pone, y que coincida con ellas no demuestra que acierte en otros textos. Si un día se usa un etiquetador externo o el propio Contrastocolor, la pieza lo dice con su versión. Si algo promete una capacidad de Contrastocolor, se verifica antes, como en `marketing/VERIFICACION.md`.
 4. **Los colores no son hechos.** `Listado-colores/` aclara que los significados psicológicos y místicos de los colores son tradición o hipótesis. Ninguna pieza presenta un significado de color como un efecto comprobado.
 5. **Derechos.** Solo autores de dominio público, y traducciones propias. Los criterios y el límite de fechas están en `CRITERIOS.md`; el caso de la marca «Contrastocolor» está en [`PREGUNTAS-PARA-ABOGADO.md`](../PREGUNTAS-PARA-ABOGADO.md), pregunta 30. Como las piezas llevan el nombre directamente, si esa pregunta acaba en un cambio de nombre hay que reescribirlas.
 
@@ -81,7 +82,9 @@ La auditoría encontró y corrigió tres problemas reales, que axe **no** detect
 - [`Listado-paises/`](../Listado-paises/): las palabras anotadas por lengua, que deciden en qué idiomas empezar.
 - [`copyright-laws/`](../copyright-laws/): los plazos de protección por jurisdicción, para comprobar si un autor es de dominio público. Es informativa y no es asesoría legal.
 
-No depende de ningún proyecto en tiempo de ejecución.
+- [`etiquetador-pos/`](../etiquetador-pos/): el etiquetador en español que `bin/segundo-etiquetador.php` usa para generar `datos/dinamicos/segundo-etiquetador.json`, el segundo etiquetador del revisor automático.
+
+No depende de ningún proyecto en tiempo de ejecución: `render.php` y `revisar-auto.php` leen el JSON ya generado, sin Python.
 
 ## Interruptores (opcional)
 
@@ -105,9 +108,10 @@ php citas-pos/bin/render.php --comprobar      # generado/piezas/ al día (sin --
 php citas-pos/bin/comprobar-citas.php         # datos/dinamicos/citas.json: fichas completas y ninguna verificada sin texto, edición y dos fuentes
 php citas-pos/bin/comprobar-revisiones.php    # revisiones.csv válido
 php citas-pos/bin/revisar-auto.php              # qué pondría el revisor automático (--escribir lo escribe, --comprobar sale con 1 si hay algo por poner)
+php citas-pos/bin/segundo-etiquetador.php      # etiqueta con etiquetador-pos/ (Python 3.10+) y reescribe datos/dinamicos/segundo-etiquetador.json (--comprobar: sale con 1 si no está al día)
 ```
 
-El workflow [`pruebas-citas-pos.yml`](../.github/workflows/pruebas-citas-pos.yml) corre las pruebas y los cinco comprobadores, con filtro de rutas, en cada PR que toque esta carpeta.
+El workflow [`pruebas-citas-pos.yml`](../.github/workflows/pruebas-citas-pos.yml) corre las pruebas y los seis comprobadores (el sexto, `segundo-etiquetador.php --comprobar`), con filtro de rutas, en cada PR que toque esta carpeta, `etiquetador-pos/` o el léxico de colores que este usa.
 
 Para ver el prototipo, abre `citas-pos/generado/prototipo.html` en un navegador: no necesita servidor ni conexión. Para jugar a «Adivina la categoría», abre `citas-pos/salida/demo-juego.html`.
 

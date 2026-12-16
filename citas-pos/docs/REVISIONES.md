@@ -32,7 +32,7 @@ Una cita no se publica en un idioma hasta que su traducción y sus etiquetas ten
 [`bin/revisar-auto.php`](../bin/revisar-auto.php) deja en este mismo registro lo que una máquina puede comprobar, con el revisor `auto:revisar-auto` y la fecha, y la herramienta en la nota. No sustituye el juicio de una persona sobre el sentido ni sobre una traducción: comprueba lo mecánico.
 
 - **Alcance `cita`** (solo en citas `verificada`): `correcto` si al menos dos fuentes de **dominios distintos** traen un `extracto` (una ruta bajo `datos/` con el texto bajado por [`bin/bajar-fuente.php`](../bin/bajar-fuente.php)) que contiene el texto exacto de la cita. Solo se ignoran los saltos de línea y los espacios repetidos: la puntuación y las tildes cuentan. Si no, `dudoso`, con lo que falló.
-- **Alcance `etiquetas`**: las etiquetas deben reconstruir el texto y coincidir, palabra por palabra y en su lugar, con las de un **segundo etiquetador independiente** (`datos/dinamicos/segundo-etiquetador.json`, con su `herramienta` y las `etiquetas` por id). Con el acuerdo mínimo (90 % por defecto, `--min-acuerdo=`) es `correcto`; con menos, `dudoso` y la nota nombra las palabras que difieren. Sin ese archivo no pone fila de etiquetas.
+- **Alcance `etiquetas`**: las etiquetas deben reconstruir el texto y coincidir, palabra por palabra y en su lugar, con las de un **segundo etiquetador independiente** (`datos/dinamicos/segundo-etiquetador.json`, con su `herramienta` y las `etiquetas` por id; ver [Segundo etiquetador](#segundo-etiquetador)). Con el acuerdo mínimo (90 % por defecto, `--min-acuerdo=`) es `correcto`; con menos, `dudoso` y la nota nombra las palabras que difieren. Sin ese archivo no pone fila de etiquetas.
 - **Nunca levanta el bloqueo de una persona.** Si alguien dejó un elemento en `corregir` o `dudoso`, el revisor automático no escribe nada sobre él, y solo edita su propia fila (una por alcance y elemento). Un `dudoso` suyo bloquea como cualquier otro hasta que lo resuelva quien mantiene el proyecto, o hasta que el propio revisor, tras corregirse los datos, lo cambie a `correcto`.
 
 ```bash
@@ -44,6 +44,23 @@ php citas-pos/bin/revisar-auto.php --comprobar  # sale con 1 si hay filas por po
 - **No deja aprobaciones obsoletas.** Un `correcto` suyo que ya no se puede volver a comprobar (la cita dejó de estar verificada, perdió el texto o las etiquetas, o falta el segundo etiquetador) pasa a `dudoso` la próxima vez que corre con `--escribir`, y `--comprobar` lo avisa como `OBSOLETA`. Correrlo sin el segundo etiquetador baja, por tanto, las aprobaciones de etiquetas hasta que vuelva a correr con él.
 
 Hoy no hay ninguna cita verificada, así que no escribe nada.
+
+## Segundo etiquetador
+
+[`bin/segundo-etiquetador.php`](../bin/segundo-etiquetador.php) genera `datos/dinamicos/segundo-etiquetador.json` con el etiquetador en español de [`etiquetador-pos/`](../../etiquetador-pos/) (un perceptrón entrenado con UD_Spanish-AnCora, Python 3.10 o más sin dependencias). Lo llama una vez por frase (`python3 etiquetar.py --formato json`, con el texto por la entrada estándar) y guarda una categoría por trozo del texto, en la misma forma que las etiquetas a mano.
+
+```bash
+php citas-pos/bin/segundo-etiquetador.php                # etiqueta y reescribe el archivo
+php citas-pos/bin/segundo-etiquetador.php --comprobar    # sale con 1 si el archivo guardado no es el que sale (lo corre la CI)
+php citas-pos/bin/segundo-etiquetador.php --etiquetador=<carpeta> --python=<ejecutable>   # por omisión, ../etiquetador-pos y python3
+```
+
+- **Qué etiqueta:** las citas en `spa` que tienen texto, en cualquier estado, y las frases de prueba en `spa` del prototipo. Solo español, porque es lo único que el etiquetador sabe hoy; las citas y frases de otros idiomas no salen, y el revisor automático no pone fila de etiquetas para ellas.
+- **Por qué un archivo y no una llamada en cada uso:** así `render.php` y `revisar-auto.php` siguen siendo PHP sin dependencias, y lo que dijo la máquina queda a la vista en git. La CI comprueba que el archivo esté al día, también cuando cambia `etiquetador-pos/` o su léxico de colores.
+- **La herramienta** lleva la huella (SHA-256, 12 caracteres) del modelo, así que la nota del revisor dice con qué modelo comparó.
+- **Contracciones:** el etiquetador parte *del* en *de* + *el* y *hacerlo* en *hacer* + *lo*, pero aquí cada palabra va entera, así que el trozo se queda con la categoría de su primera parte (*del* → `ADP`) y se anota en `contracciones`. Las citas del piloto evitan contracciones y clíticos ([guía](GUIA-REVISION.md)); si una los tiene, el desacuerdo que salga es de esa convención.
+- **Al correr, muestra el acuerdo** con las etiquetas a mano de cada frase que las tiene. Con el modelo de hoy, las dos frases de prueba en español coinciden en todas sus palabras (9 de 9 y 19 de 19). Son frases escritas para la paleta, no citas: con texto literario o en segunda persona acierta menos (ver el README de `etiquetador-pos/`), así que un acuerdo bajo en una cita apunta a revisar, no a que la etiqueta a mano esté mal.
+- **No se copian las etiquetas de aquí a la cita.** Si las etiquetas a mano salieran de este archivo, el acuerdo sería siempre del 100 % y el revisor automático dejaría de comprobar nada.
 
 ## Cómo añadir una revisión
 
