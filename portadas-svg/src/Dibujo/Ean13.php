@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo;
 
 use PortadasSvg\Libro\Isbn;
+use PortadasSvg\Libro\Issn;
 
 /**
  * El código de barras EAN-13 de un ISBN, como módulos: cada módulo es una franja de ancho fijo, negra (`1`) o blanca
@@ -34,6 +35,20 @@ final class Ean13
         }
         $limpio = Isbn::limpiar($isbn);
         $base = strlen($limpio) === 13 ? substr($limpio, 0, 12) : '978' . substr($limpio, 0, 9);
+
+        return $base . self::control($base);
+    }
+
+    /**
+     * Los 13 dígitos del EAN de un ISSN con el dígito de control bien: el prefijo 977, sus siete primeros dígitos, dos de
+     * variante (`00` por defecto: la edición de siempre) y el control del EAN. Null si el texto no es un ISSN válido.
+     */
+    public static function desdeIssn(string $issn, string $variante = '00'): ?string
+    {
+        if (!Issn::valido($issn) || preg_match('/^\d{2}$/D', $variante) !== 1) {
+            return null;
+        }
+        $base = '977' . substr(Issn::limpiar($issn), 0, 7) . $variante;
 
         return $base . self::control($base);
     }

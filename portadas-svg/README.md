@@ -61,6 +61,8 @@ Solo `titulo`, `autor` y las páginas (o `lomo_mm`) son obligatorios. Lo demás 
 | `traductor` | vacío | «Traducción de …» en la portada. |
 | `editorial`, `coleccion` | vacío | Pie de la portada y de la contratapa. |
 | `isbn` | vacío | Se escribe sobre el hueco del código de barras, y con un ISBN-10 o ISBN-13 válido se dibuja el EAN-13 dentro. |
+| `issn` | vacío | El ISSN de una revista o colección (`0317-8471`). Sin ISBN válido, se dibuja su EAN-13 (prefijo 977, variante 00). |
+| `complemento` | vacío | Complemento de las barras: 5 dígitos con el precio (`52495`, el primero es la moneda: 5 dólares, 0 libras) o 2 con el número de la revista (`07`). El hueco se ensancha para que las barras no se achiquen. |
 | `paginas` | — | Para calcular el lomo. Obligatorio si no das `lomo_mm`. |
 | `lomo_mm` | calculado | Lomo fijo, en mm. Hasta 150. |
 | `grosor_hoja_mm` | `0.1` | Grosor de una hoja (dos páginas), entre 0,02 y 0,5 mm. |
@@ -168,6 +170,6 @@ pruebas/
 - Cada SVG pesa unos 20–60 KB por las fuentes incrustadas.
 - La imagen de la portada es una ilustración solo en `ilustrada`; en clásica, sobria y tipográfica es una marca de agua al 25 % cuyo contraste con el texto se mide con una muestra de la imagen si PHP tiene la extensión `gd` (un SVG no se puede muestrear), y el cartel no la dibuja.
 - Probado en Chromium, CairoSVG, resvg, librsvg (`rsvg-convert`) e Inkscape 1.2. Todos menos Chromium **ignoran las fuentes incrustadas** (Inkscape lo avisa: «font face rule limited support») y usan otras: la maqueta aguanta, pero no se ve igual. Para esos visores, `--trazos`, que se ve igual que en Chromium. No he probado lectores de ebook, que pueden hacer lo mismo. El enlace de Python de resvg (`resvg-py`) no acepta el tamaño en mm del `width`/`height`; hay que pasarlo a píxeles.
-- No genera el PDF para imprenta; se obtiene desde los SVG con una herramienta externa. El código de barras es solo el EAN-13 del ISBN (sin complemento de precio).
+- No genera el PDF para imprenta; se obtiene desde los SVG con una herramienta externa. El código de barras es el EAN-13 del ISBN o del ISSN, con complemento EAN-5 o EAN-2 opcional.
 - Hay cinco plantillas; para otra, ver [Plantillas](docs/plantillas.md).
 - El bidi es reducido (ver [Fuentes](docs/fuentes.md)): números y paréntesis entre palabras de derecha a izquierda se resuelven, pero no hay niveles de incrustación ni números con signos pegados.
