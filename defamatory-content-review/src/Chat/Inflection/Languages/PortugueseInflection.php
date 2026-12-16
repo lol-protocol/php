@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\Support\PortugueseVerbs;
+use DefamatoryContentReview\Chat\Inflection\Support\PluralForms;
 use DefamatoryContentReview\Chat\Inflection\TopicInflection;
 
 /**
@@ -40,10 +41,10 @@ final class PortugueseInflection implements TopicInflection
      */
     private function plurals(array $singulars): array
     {
-        $forms = [];
-        foreach ($singulars as $word) {
+        return PluralForms::of($singulars, static function (string $word): array {
             $stem = substr($word, 0, -2);
-            array_push($forms, $word, ...match (true) {
+
+            return match (true) {
                 str_ends_with($word, 'ão') => [mb_substr($word, 0, -2) . 'ões', mb_substr($word, 0, -2) . 'ãos', mb_substr($word, 0, -2) . 'ães'],
                 str_ends_with($word, 'ao') => [$stem . 'oes', $stem . 'aos', $stem . 'aes'],
                 str_ends_with($word, 'm') => [substr($word, 0, -1) . 'ns'],
@@ -52,9 +53,7 @@ final class PortugueseInflection implements TopicInflection
                 (bool) preg_match('/[aou]l$/', $word) => [substr($word, 0, -1) . 'is'],
                 (bool) preg_match('/[rzs]$/', $word) => [$word . 'es'],
                 default => [$word . 's'],
-            });
-        }
-
-        return array_values(array_unique($forms));
+            };
+        });
     }
 }

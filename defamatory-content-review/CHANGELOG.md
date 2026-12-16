@@ -14,6 +14,11 @@
 
 ### Cambiado
 
+- **Menos código repetido**: los plurales del español, francés, italiano y portugués compartían el esqueleto (la palabra,
+  sus plurales por regla, sin repetir) y ahora lo hace `Chat/Inflection/Support/PluralForms.php`, que sólo deja la regla de
+  cada idioma. En las pruebas, `WithSpanishReviewer` (el revisor y el registro armados en `setUp`, en tres clases) y
+  `LongTextHelpers` (`decide()` y `endingAt()`, idénticos en `LongTextSeamTest` y `LongTextCutsTest`). Mismas formas y
+  mismas pruebas.
 - **PHPStan nivel 8** (`phpstan.neon.dist`; era 6), sin errores. Lo único que pedía el nivel 7 y 8 era comprobar que
   `IntlBreakIterator` entrega enteros en `WordSegmenter::split()`. `phone-directory/` conserva su nivel 6.
 - **El límite de 100 líneas de código también vigila `js/` y `public/`**: `FileSizeLimitTest` sólo miraba los
