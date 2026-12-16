@@ -1,6 +1,6 @@
 """Consultas de esperanza de vida y supervivencia por país, año, edad y sexo."""
 import functools
-from comun import SEXOS, filas_csv
+from comun import SEXOS, filas_csv, exportados
 
 
 @functools.cache
@@ -49,4 +49,4 @@ def supervivencia(codigo, anio, edad=5, sexo="T"):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

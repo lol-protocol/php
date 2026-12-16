@@ -1,6 +1,6 @@
 """El informe revisiones.md y el estado de revisión de cada idioma."""
 from collections import Counter
-from comun import IDIOMAS, huella
+from comun import IDIOMAS, huella, exportados
 
 
 def estado_de_revision(datos):
@@ -80,4 +80,4 @@ def informe_revisiones(datos):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

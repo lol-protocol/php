@@ -1,6 +1,6 @@
 """Consultas de Londres (Bills of Mortality) y de Inglaterra: muertes, tasas y años de mortalidad anormal."""
 import functools
-from comun import filas_csv
+from comun import filas_csv, exportados
 
 
 @functools.cache
@@ -91,4 +91,4 @@ def anios_de_mortalidad_anormal_inglaterra(umbral=1.15):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

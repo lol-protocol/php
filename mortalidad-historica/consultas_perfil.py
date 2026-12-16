@@ -1,7 +1,7 @@
 """Consultas del perfil de supervivencia: probabilidades, supervivientes esperados y edades de muerte."""
 import functools
 import modelo
-from comun import SEXOS
+from comun import SEXOS, exportados
 from consultas_esperanza import _periodo_que_cubre, _periodos_de_esperanza
 
 
@@ -88,4 +88,4 @@ def edades_de_muerte_comunes(codigo, anio, desde_edad=0, sexo="T"):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

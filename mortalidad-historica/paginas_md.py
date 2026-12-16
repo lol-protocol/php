@@ -1,6 +1,6 @@
 """Las páginas Markdown: la de cada idioma, su índice y la tabla de epidemias."""
 from collections import Counter
-from comun import CAUSAS_DELICADAS, IDIOMAS, cie10_compacto
+from comun import CAUSAS_DELICADAS, IDIOMAS, cie10_compacto, exportados
 
 
 def pagina_idioma(codigo, datos):
@@ -108,4 +108,4 @@ def tabla_epidemias(datos):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

@@ -1,4 +1,5 @@
 """Lectores de las fuentes descargadas: Riley, Our World in Data, Gapminder y los coeficientes del modelo."""
+from comun import exportados
 import csv
 from pathlib import Path
 import leer_rda
@@ -107,4 +108,4 @@ def leer_coeficientes(ruta, sexo, nombre_objeto):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)
