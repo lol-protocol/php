@@ -15,6 +15,10 @@ Además del perceptrón, el modelo guarda lo que el tokenizador aprende del corp
 parte las formas con pronombres pegados que aparecen en él («hacerlo» → «hacer» + «lo») y
 la lista de infinitivos y gerundios, para partir por regla las que no aparecen.
 
+El perceptrón usa los rasgos ampliados (ver etiquetador/perceptron.py) y suma a sus clases
+las formas de segunda persona que AnCora casi no trae (ver etiquetador/segunda_persona.py):
+así acierta más en novela, poesía y diálogo sin bajar en prensa (evaluacion-literario.md).
+
 Solo biblioteca estándar.
 """
 import argparse
@@ -28,7 +32,8 @@ from pathlib import Path
 from descargar_corpus import COMMIT, VERSION, comprobar as comprobar_corpus, sha256
 from etiquetador.conllu import leer
 from etiquetador.etiquetador import MODELO
-from etiquetador.perceptron import Perceptron
+from etiquetador.perceptron import RASGOS_AMPLIADOS, Perceptron
+from etiquetador.segunda_persona import generar as formas_segunda_persona
 
 VUELTAS = 6
 SEMILLA = 1
@@ -36,18 +41,30 @@ TERMINACIONES_VERBO = ("ar", "er", "ir", "ír", "ndo")
 
 
 def datos_tokenizador(oraciones):
-    """(contracciones, verbos) aprendidos del corpus."""
+    """(contracciones, verbos) aprendidos del corpus.
+
+    Una forma entra en las contracciones solo si el corpus la parte en más de la mitad de
+    sus apariciones: «del» sí, «da» no (AnCora la parte en «da Silva», en portugués, pero
+    casi siempre es el verbo «dar»).
+    """
     partes_por_forma = defaultdict(Counter)
+    entera = Counter()
     verbos = set()
     for o in oraciones:
         for superficie, formas, _ in o["tokens"]:
             if len(formas) > 1:
                 partes_por_forma[superficie.lower()][tuple(f.lower() for f in formas)] += 1
+            else:
+                entera[superficie.lower()] += 1
         for forma, upos in o["palabras"]:
             minus = forma.lower()
             if upos in ("VERB", "AUX") and minus.endswith(TERMINACIONES_VERBO) and minus.isalpha():
                 verbos.add(minus)
-    contracciones = {forma: list(c.most_common(1)[0][0]) for forma, c in sorted(partes_por_forma.items())}
+    contracciones = {
+        forma: list(c.most_common(1)[0][0])
+        for forma, c in sorted(partes_por_forma.items())
+        if sum(c.values()) > entera[forma]
+    }
     return contracciones, sorted(verbos)
 
 
@@ -68,11 +85,13 @@ def entrenar(corpus, informar=print):
         sys.exit("El corpus no es el fijado en fuentes.sha256:\n" + "\n".join(errores))
     train = leer(corpus / "es_ancora-ud-train.conllu")
     informar(f"train: {len(train)} oraciones, {sum(len(o['palabras']) for o in train)} palabras")
-    modelo = Perceptron()
+    oraciones = [([p for p, _ in o["palabras"]], [e for _, e in o["palabras"]]) for o in train]
+    modelo = Perceptron(RASGOS_AMPLIADOS)
     modelo.entrenar(
-        [([p for p, _ in o["palabras"]], [e for _, e in o["palabras"]]) for o in train],
+        oraciones,
         vueltas=VUELTAS,
         semilla=SEMILLA,
+        clases_extra=formas_segunda_persona(oraciones),
         al_terminar_vuelta=lambda v, acierto: informar(f"vuelta {v}/{VUELTAS}: {acierto:.2%} en train (sin promediar)"),
     )
     dev = leer(corpus / "es_ancora-ud-dev.conllu")

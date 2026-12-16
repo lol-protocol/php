@@ -1,6 +1,6 @@
 import unittest
 
-from etiquetador.perceptron import Perceptron, normalizar
+from etiquetador.perceptron import RASGOS_AMPLIADOS, Perceptron, es_puntuacion, normalizar
 
 CORPUS = [
     (["el", "gato", "come"], ["DET", "NOUN", "VERB"]),
@@ -44,6 +44,51 @@ class PerceptronPruebas(unittest.TestCase):
         self.assertEqual(normalizar("1990"), "!AÑO")
         self.assertEqual(normalizar("15"), "!DIGITOS")
         self.assertEqual(normalizar("3,5"), "!NUMERO")
+
+
+class RasgosAmpliados(unittest.TestCase):
+    def entrenado(self, clases_extra=None):
+        p = Perceptron(RASGOS_AMPLIADOS)
+        corpus = CORPUS + [(["a", "la", "casa", "."], ["ADP", "DET", "NOUN", "PUNCT"])] * 5
+        p.entrenar(corpus, vueltas=4, clases_extra=clases_extra)
+        return p
+
+    def test_sin_ampliados_se_guarda_como_antes(self):
+        p = Perceptron()
+        p.entrenar(CORPUS, vueltas=4)
+        self.assertEqual(set(p.a_dict()), {"etiquetas", "diccionario", "pesos"})
+
+    def test_guardar_y_cargar(self):
+        p = self.entrenado({"comes": "VERB"})
+        q = Perceptron.de_dict(p.a_dict())
+        self.assertEqual(q.ampliados, RASGOS_AMPLIADOS)
+        self.assertEqual(q.clases["comes"], "VERB")
+        frase = ["«", "el", "perro", "comes", "—"]
+        self.assertEqual(q.etiquetar(frase), p.etiquetar(frase))
+
+    def test_signos_nuevos_son_puntuacion(self):
+        self.assertTrue(es_puntuacion("«") and es_puntuacion("—") and es_puntuacion("...."))
+        self.assertFalse(es_puntuacion("a.") or es_puntuacion("") or es_puntuacion("x"))
+        p = self.entrenado()
+        etiquetas = p.etiquetar(["«", "el", "gato", "come", "»", "...."])
+        self.assertEqual([e for e, _ in etiquetas], ["PUNCT", "DET", "NOUN", "VERB", "PUNCT", "PUNCT"])
+
+    def test_inicio_tras_signos_de_apertura(self):
+        p = self.entrenado()
+        _, inicio = p.preparar(["«", "¿", "Vas", "a", "venir", "?"])
+        self.assertEqual(inicio, [True, True, True, False, False, False])
+        _, inicio = Perceptron().preparar(["«", "Vas"])
+        self.assertEqual(inicio, [True, False])
+
+    def test_ortografia_antigua(self):
+        p = self.entrenado()
+        norm, _ = p.preparar(["á", "la", "cása", "rója"])
+        self.assertEqual(norm, ["a", "la", "casa", "roja"])
+        self.assertEqual(p.etiquetar(["á", "la", "casa"])[0][0], "ADP")
+
+    def test_rasgo_desconocido(self):
+        with self.assertRaises(ValueError):
+            Perceptron(["inventado"])
 
 
 if __name__ == "__main__":

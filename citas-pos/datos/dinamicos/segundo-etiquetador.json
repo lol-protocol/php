@@ -1,6 +1,6 @@
 {
   "aviso": "Generado por citas-pos/bin/segundo-etiquetador.php con el etiquetador de etiquetador-pos/: no se edita a mano. Son las etiquetas de una máquina, no una revisión: el revisor automático las compara con las etiquetas puestas a mano. Las etiquetas a mano no se copian de aquí, o el acuerdo dejaría de medir nada.",
-  "herramienta": "etiquetador-pos (modelo spa.json.gz, sha256 8bcb614f1863)",
+  "herramienta": "etiquetador-pos (modelo spa.json.gz, sha256 5f0fd7a83a07)",
   "etiquetas": {
     "spa-1": [["El", "DET"], ["perro", "NOUN"], ["pequeño", "ADJ"], ["lee", "VERB"], ["despacio", "ADV"], ["un", "DET"], ["libro", "NOUN"], ["rojo", "ADJ"], [".", "PUNCT"]],
     "spa-2": [["¡", "PUNCT"], ["Ay", "INTJ"], ["!", "PUNCT"], ["María", "PROPN"], ["y", "CCONJ"], ["yo", "PRON"], ["hemos", "AUX"], ["visto", "VERB"], ["tres", "NUM"], ["gatos", "NOUN"], ["en", "ADP"], ["casa", "NOUN"], [",", "PUNCT"], ["porque", "SCONJ"], ["ellos", "PRON"], ["no", "ADV"], ["se", "PRON"], ["van", "VERB"], [".", "PUNCT"]]

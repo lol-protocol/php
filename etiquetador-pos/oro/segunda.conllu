@@ -1,0 +1,1679 @@
+# sent_id = segunda-001
+# parte = ajuste
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -Señor, un caudaloso río dividía dos términos de un mismo señorío (y esté vuestra merced atento, porque el caso es de importancia y algo dificultoso).
+1	-	_	PUNCT	_	_	_	_	_	_
+2	Señor	_	NOUN	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	un	_	DET	_	_	_	_	_	_
+5	caudaloso	_	ADJ	_	_	_	_	_	_
+6	río	_	NOUN	_	_	_	_	_	_
+7	dividía	_	VERB	_	_	_	_	_	_
+8	dos	_	NUM	_	_	_	_	_	_
+9	términos	_	NOUN	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	un	_	DET	_	_	_	_	_	_
+12	mismo	_	ADJ	_	_	_	_	_	_
+13	señorío	_	NOUN	_	_	_	_	_	_
+14	(	_	PUNCT	_	_	_	_	_	_
+15	y	_	CCONJ	_	_	_	_	_	_
+16	esté	_	AUX	_	_	_	_	_	_
+17	vuestra	_	DET	_	_	_	_	_	_
+18	merced	_	NOUN	_	_	_	_	_	_
+19	atento	_	ADJ	_	_	_	_	_	_
+20	,	_	PUNCT	_	_	_	_	_	_
+21	porque	_	SCONJ	_	_	_	_	_	_
+22	el	_	DET	_	_	_	_	_	_
+23	caso	_	NOUN	_	_	_	_	_	_
+24	es	_	AUX	_	_	_	_	_	_
+25	de	_	ADP	_	_	_	_	_	_
+26	importancia	_	NOUN	_	_	_	_	_	_
+27	y	_	CCONJ	_	_	_	_	_	_
+28	algo	_	ADV	_	_	_	_	_	_
+29	dificultoso	_	ADJ	_	_	_	_	_	_
+30	)	_	PUNCT	_	_	_	_	_	_
+31	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-002
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -Como te conozco, Sancho -respondió don Quijote-, no hago caso de tus palabras.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	Como	_	SCONJ	_	_	_	_	_	_
+3	te	_	PRON	_	_	_	_	_	_
+4	conozco	_	VERB	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	Sancho	_	PROPN	_	_	_	_	_	_
+7	-	_	PUNCT	_	_	_	_	_	_
+8	respondió	_	VERB	_	_	_	_	_	_
+9	don	_	NOUN	_	_	_	_	_	_
+10	Quijote	_	PROPN	_	_	_	_	_	_
+11	-	_	PUNCT	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	no	_	ADV	_	_	_	_	_	_
+14	hago	_	VERB	_	_	_	_	_	_
+15	caso	_	NOUN	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	tus	_	DET	_	_	_	_	_	_
+18	palabras	_	NOUN	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-003
+# parte = ajuste
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -replicó el ama-; ¿la oración de Santa Apolonia dice vuestra merced que rece?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	replicó	_	VERB	_	_	_	_	_	_
+3	el	_	DET	_	_	_	_	_	_
+4	ama	_	NOUN	_	_	_	_	_	_
+5	-	_	PUNCT	_	_	_	_	_	_
+6	;	_	PUNCT	_	_	_	_	_	_
+7	¿	_	PUNCT	_	_	_	_	_	_
+8	la	_	DET	_	_	_	_	_	_
+9	oración	_	NOUN	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	Santa	_	ADJ	_	_	_	_	_	_
+12	Apolonia	_	PROPN	_	_	_	_	_	_
+13	dice	_	VERB	_	_	_	_	_	_
+14	vuestra	_	DET	_	_	_	_	_	_
+15	merced	_	NOUN	_	_	_	_	_	_
+16	que	_	SCONJ	_	_	_	_	_	_
+17	rece	_	VERB	_	_	_	_	_	_
+18	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-004
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -Mire vuestra merced bien lo que dice, señor -respondió Sancho.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	Mire	_	VERB	_	_	_	_	_	_
+3	vuestra	_	DET	_	_	_	_	_	_
+4	merced	_	NOUN	_	_	_	_	_	_
+5	bien	_	ADV	_	_	_	_	_	_
+6	lo	_	PRON	_	_	_	_	_	_
+7	que	_	PRON	_	_	_	_	_	_
+8	dice	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	señor	_	NOUN	_	_	_	_	_	_
+11	-	_	PUNCT	_	_	_	_	_	_
+12	respondió	_	VERB	_	_	_	_	_	_
+13	Sancho	_	PROPN	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-005
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -No te pregunto más -dijo la preguntanta.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	No	_	ADV	_	_	_	_	_	_
+3	te	_	PRON	_	_	_	_	_	_
+4	pregunto	_	VERB	_	_	_	_	_	_
+5	más	_	ADV	_	_	_	_	_	_
+6	-	_	PUNCT	_	_	_	_	_	_
+7	dijo	_	VERB	_	_	_	_	_	_
+8	la	_	DET	_	_	_	_	_	_
+9	preguntanta	_	NOUN	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-006
+# parte = ajuste
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = Y ¿dónde hallastes vos ser bueno el nombrar la soga en casa del ahorcado?
+1	Y	_	CCONJ	_	_	_	_	_	_
+2	¿	_	PUNCT	_	_	_	_	_	_
+3	dónde	_	ADV	_	_	_	_	_	_
+4	hallastes	_	VERB	_	_	_	_	_	_
+5	vos	_	PRON	_	_	_	_	_	_
+6	ser	_	AUX	_	_	_	_	_	_
+7	bueno	_	ADJ	_	_	_	_	_	_
+8	el	_	DET	_	_	_	_	_	_
+9	nombrar	_	VERB	_	_	_	_	_	_
+10	la	_	DET	_	_	_	_	_	_
+11	soga	_	NOUN	_	_	_	_	_	_
+12	en	_	ADP	_	_	_	_	_	_
+13	casa	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	el	_	DET	_	_	_	_	_	_
+16	ahorcado	_	NOUN	_	_	_	_	_	_
+17	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-007
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = ¿Cómo pintar tu rubia cabellera Que en ondas de oro baja de tu frente, Sin las hebras de luz del sol ardiente Cuando espléndido brilla en alta esfera?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Cómo	_	ADV	_	_	_	_	_	_
+3	pintar	_	VERB	_	_	_	_	_	_
+4	tu	_	DET	_	_	_	_	_	_
+5	rubia	_	ADJ	_	_	_	_	_	_
+6	cabellera	_	NOUN	_	_	_	_	_	_
+7	Que	_	PRON	_	_	_	_	_	_
+8	en	_	ADP	_	_	_	_	_	_
+9	ondas	_	NOUN	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	oro	_	NOUN	_	_	_	_	_	_
+12	baja	_	VERB	_	_	_	_	_	_
+13	de	_	ADP	_	_	_	_	_	_
+14	tu	_	DET	_	_	_	_	_	_
+15	frente	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	Sin	_	ADP	_	_	_	_	_	_
+18	las	_	DET	_	_	_	_	_	_
+19	hebras	_	NOUN	_	_	_	_	_	_
+20	de	_	ADP	_	_	_	_	_	_
+21	luz	_	NOUN	_	_	_	_	_	_
+22	de	_	ADP	_	_	_	_	_	_
+23	el	_	DET	_	_	_	_	_	_
+24	sol	_	NOUN	_	_	_	_	_	_
+25	ardiente	_	ADJ	_	_	_	_	_	_
+26	Cuando	_	SCONJ	_	_	_	_	_	_
+27	espléndido	_	ADJ	_	_	_	_	_	_
+28	brilla	_	VERB	_	_	_	_	_	_
+29	en	_	ADP	_	_	_	_	_	_
+30	alta	_	ADJ	_	_	_	_	_	_
+31	esfera	_	NOUN	_	_	_	_	_	_
+32	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-008
+# parte = ajuste
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Libertad, sube á tu trono De la gloria en el broquel, Agitando nobles palmas, Coronada de laurel.
+1	Libertad	_	NOUN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	sube	_	VERB	_	_	_	_	_	_
+4	á	_	ADP	_	_	_	_	_	_
+5	tu	_	DET	_	_	_	_	_	_
+6	trono	_	NOUN	_	_	_	_	_	_
+7	De	_	ADP	_	_	_	_	_	_
+8	la	_	DET	_	_	_	_	_	_
+9	gloria	_	NOUN	_	_	_	_	_	_
+10	en	_	ADP	_	_	_	_	_	_
+11	el	_	DET	_	_	_	_	_	_
+12	broquel	_	NOUN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	Agitando	_	VERB	_	_	_	_	_	_
+15	nobles	_	ADJ	_	_	_	_	_	_
+16	palmas	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	Coronada	_	ADJ	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	laurel	_	NOUN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-009
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = La selva umbría que lo guarda en torno Impide ver sus ondas de cristal, Cual del pudor el velo misterioso Sombrea tu semblante sin igual.
+1	La	_	DET	_	_	_	_	_	_
+2	selva	_	NOUN	_	_	_	_	_	_
+3	umbría	_	ADJ	_	_	_	_	_	_
+4	que	_	PRON	_	_	_	_	_	_
+5	lo	_	PRON	_	_	_	_	_	_
+6	guarda	_	VERB	_	_	_	_	_	_
+7	en	_	ADP	_	_	_	_	_	_
+8	torno	_	NOUN	_	_	_	_	_	_
+9	Impide	_	VERB	_	_	_	_	_	_
+10	ver	_	VERB	_	_	_	_	_	_
+11	sus	_	DET	_	_	_	_	_	_
+12	ondas	_	NOUN	_	_	_	_	_	_
+13	de	_	ADP	_	_	_	_	_	_
+14	cristal	_	NOUN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	Cual	_	SCONJ	_	_	_	_	_	_
+17	de	_	ADP	_	_	_	_	_	_
+18	el	_	DET	_	_	_	_	_	_
+19	pudor	_	NOUN	_	_	_	_	_	_
+20	el	_	DET	_	_	_	_	_	_
+21	velo	_	NOUN	_	_	_	_	_	_
+22	misterioso	_	ADJ	_	_	_	_	_	_
+23	Sombrea	_	VERB	_	_	_	_	_	_
+24	tu	_	DET	_	_	_	_	_	_
+25	semblante	_	NOUN	_	_	_	_	_	_
+26	sin	_	ADP	_	_	_	_	_	_
+27	igual	_	ADJ	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-010
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Mas, nada importa que mis pobres versos En este libro vuestro ya no estén, Cuando otros astros de esplendor eterno Entre sus hojas relucir se ven;
+1	Mas	_	CCONJ	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	nada	_	PRON	_	_	_	_	_	_
+4	importa	_	VERB	_	_	_	_	_	_
+5	que	_	SCONJ	_	_	_	_	_	_
+6	mis	_	DET	_	_	_	_	_	_
+7	pobres	_	ADJ	_	_	_	_	_	_
+8	versos	_	NOUN	_	_	_	_	_	_
+9	En	_	ADP	_	_	_	_	_	_
+10	este	_	DET	_	_	_	_	_	_
+11	libro	_	NOUN	_	_	_	_	_	_
+12	vuestro	_	DET	_	_	_	_	_	_
+13	ya	_	ADV	_	_	_	_	_	_
+14	no	_	ADV	_	_	_	_	_	_
+15	estén	_	VERB	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	Cuando	_	SCONJ	_	_	_	_	_	_
+18	otros	_	DET	_	_	_	_	_	_
+19	astros	_	NOUN	_	_	_	_	_	_
+20	de	_	ADP	_	_	_	_	_	_
+21	esplendor	_	NOUN	_	_	_	_	_	_
+22	eterno	_	ADJ	_	_	_	_	_	_
+23	Entre	_	ADP	_	_	_	_	_	_
+24	sus	_	DET	_	_	_	_	_	_
+25	hojas	_	NOUN	_	_	_	_	_	_
+26	relucir	_	VERB	_	_	_	_	_	_
+27	se	_	PRON	_	_	_	_	_	_
+28	ven	_	VERB	_	_	_	_	_	_
+29	;	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-011
+# parte = ajuste
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = «Enmudezca la trompa fratricida «Y cure la piedad vuestros dolores, «Sin prodigar vuestra preciosa vida «Ni á torpes demagogos ni á opresores.
+1	«	_	PUNCT	_	_	_	_	_	_
+2	Enmudezca	_	VERB	_	_	_	_	_	_
+3	la	_	DET	_	_	_	_	_	_
+4	trompa	_	NOUN	_	_	_	_	_	_
+5	fratricida	_	ADJ	_	_	_	_	_	_
+6	«	_	PUNCT	_	_	_	_	_	_
+7	Y	_	CCONJ	_	_	_	_	_	_
+8	cure	_	VERB	_	_	_	_	_	_
+9	la	_	DET	_	_	_	_	_	_
+10	piedad	_	NOUN	_	_	_	_	_	_
+11	vuestros	_	DET	_	_	_	_	_	_
+12	dolores	_	NOUN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	«	_	PUNCT	_	_	_	_	_	_
+15	Sin	_	ADP	_	_	_	_	_	_
+16	prodigar	_	VERB	_	_	_	_	_	_
+17	vuestra	_	DET	_	_	_	_	_	_
+18	preciosa	_	ADJ	_	_	_	_	_	_
+19	vida	_	NOUN	_	_	_	_	_	_
+20	«	_	PUNCT	_	_	_	_	_	_
+21	Ni	_	CCONJ	_	_	_	_	_	_
+22	á	_	ADP	_	_	_	_	_	_
+23	torpes	_	ADJ	_	_	_	_	_	_
+24	demagogos	_	NOUN	_	_	_	_	_	_
+25	ni	_	CCONJ	_	_	_	_	_	_
+26	á	_	ADP	_	_	_	_	_	_
+27	opresores	_	NOUN	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-012
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Jamás escelso circundó tu frente El lauro hermoso que la patria dá, Y que en la sien augusta del poeta Semeja una aureola celestial.
+1	Jamás	_	ADV	_	_	_	_	_	_
+2	escelso	_	ADJ	_	_	_	_	_	_
+3	circundó	_	VERB	_	_	_	_	_	_
+4	tu	_	DET	_	_	_	_	_	_
+5	frente	_	NOUN	_	_	_	_	_	_
+6	El	_	DET	_	_	_	_	_	_
+7	lauro	_	NOUN	_	_	_	_	_	_
+8	hermoso	_	ADJ	_	_	_	_	_	_
+9	que	_	PRON	_	_	_	_	_	_
+10	la	_	DET	_	_	_	_	_	_
+11	patria	_	NOUN	_	_	_	_	_	_
+12	dá	_	VERB	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	Y	_	CCONJ	_	_	_	_	_	_
+15	que	_	PRON	_	_	_	_	_	_
+16	en	_	ADP	_	_	_	_	_	_
+17	la	_	DET	_	_	_	_	_	_
+18	sien	_	NOUN	_	_	_	_	_	_
+19	augusta	_	ADJ	_	_	_	_	_	_
+20	de	_	ADP	_	_	_	_	_	_
+21	el	_	DET	_	_	_	_	_	_
+22	poeta	_	NOUN	_	_	_	_	_	_
+23	Semeja	_	VERB	_	_	_	_	_	_
+24	una	_	DET	_	_	_	_	_	_
+25	aureola	_	NOUN	_	_	_	_	_	_
+26	celestial	_	ADJ	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-013
+# parte = ajuste
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Considera que él habrá luchado mucho para vencerse; que no te ha engañado; que te quiere con toda el alma, pero que Dios y su obligación están antes.
+1	Considera	_	VERB	_	_	_	_	_	_
+2	que	_	SCONJ	_	_	_	_	_	_
+3	él	_	PRON	_	_	_	_	_	_
+4	habrá	_	AUX	_	_	_	_	_	_
+5	luchado	_	VERB	_	_	_	_	_	_
+6	mucho	_	ADV	_	_	_	_	_	_
+7	para	_	ADP	_	_	_	_	_	_
+8	vencer	_	VERB	_	_	_	_	_	_
+9	se	_	PRON	_	_	_	_	_	_
+10	;	_	PUNCT	_	_	_	_	_	_
+11	que	_	SCONJ	_	_	_	_	_	_
+12	no	_	ADV	_	_	_	_	_	_
+13	te	_	PRON	_	_	_	_	_	_
+14	ha	_	AUX	_	_	_	_	_	_
+15	engañado	_	VERB	_	_	_	_	_	_
+16	;	_	PUNCT	_	_	_	_	_	_
+17	que	_	SCONJ	_	_	_	_	_	_
+18	te	_	PRON	_	_	_	_	_	_
+19	quiere	_	VERB	_	_	_	_	_	_
+20	con	_	ADP	_	_	_	_	_	_
+21	toda	_	DET	_	_	_	_	_	_
+22	el	_	DET	_	_	_	_	_	_
+23	alma	_	NOUN	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	pero	_	CCONJ	_	_	_	_	_	_
+26	que	_	SCONJ	_	_	_	_	_	_
+27	Dios	_	PROPN	_	_	_	_	_	_
+28	y	_	CCONJ	_	_	_	_	_	_
+29	su	_	DET	_	_	_	_	_	_
+30	obligación	_	NOUN	_	_	_	_	_	_
+31	están	_	VERB	_	_	_	_	_	_
+32	antes	_	ADV	_	_	_	_	_	_
+33	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-014
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = --Pepita, niña--dijo--, vuelve en ti: no te atormentes de ese modo.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Pepita	_	PROPN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	niña	_	NOUN	_	_	_	_	_	_
+6	-	_	PUNCT	_	_	_	_	_	_
+7	-	_	PUNCT	_	_	_	_	_	_
+8	dijo	_	VERB	_	_	_	_	_	_
+9	-	_	PUNCT	_	_	_	_	_	_
+10	-	_	PUNCT	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	vuelve	_	VERB	_	_	_	_	_	_
+13	en	_	ADP	_	_	_	_	_	_
+14	ti	_	PRON	_	_	_	_	_	_
+15	:	_	PUNCT	_	_	_	_	_	_
+16	no	_	ADV	_	_	_	_	_	_
+17	te	_	PRON	_	_	_	_	_	_
+18	atormentes	_	VERB	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	ese	_	DET	_	_	_	_	_	_
+21	modo	_	NOUN	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-015
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Esta santidad mentida fue, sin duda, el señuelo de que te valiste.
+1	Esta	_	DET	_	_	_	_	_	_
+2	santidad	_	NOUN	_	_	_	_	_	_
+3	mentida	_	ADJ	_	_	_	_	_	_
+4	fue	_	AUX	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	sin	_	ADP	_	_	_	_	_	_
+7	duda	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	el	_	DET	_	_	_	_	_	_
+10	señuelo	_	NOUN	_	_	_	_	_	_
+11	de	_	ADP	_	_	_	_	_	_
+12	que	_	PRON	_	_	_	_	_	_
+13	te	_	PRON	_	_	_	_	_	_
+14	valiste	_	VERB	_	_	_	_	_	_
+15	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-016
+# parte = ajuste
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = No debí mirar a tu ama.
+1	No	_	ADV	_	_	_	_	_	_
+2	debí	_	AUX	_	_	_	_	_	_
+3	mirar	_	VERB	_	_	_	_	_	_
+4	a	_	ADP	_	_	_	_	_	_
+5	tu	_	DET	_	_	_	_	_	_
+6	ama	_	NOUN	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-017
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Dios aceptará vuestro sacrificio y os premiará y recompensará con usura.
+1	Dios	_	PROPN	_	_	_	_	_	_
+2	aceptará	_	VERB	_	_	_	_	_	_
+3	vuestro	_	DET	_	_	_	_	_	_
+4	sacrificio	_	NOUN	_	_	_	_	_	_
+5	y	_	CCONJ	_	_	_	_	_	_
+6	os	_	PRON	_	_	_	_	_	_
+7	premiará	_	VERB	_	_	_	_	_	_
+8	y	_	CCONJ	_	_	_	_	_	_
+9	recompensará	_	VERB	_	_	_	_	_	_
+10	con	_	ADP	_	_	_	_	_	_
+11	usura	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-018
+# parte = ajuste
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = --«Hermano querido y venerable padre espiritual: mil gracias te doy por las noticias que me envías y por tus avisos y consejos.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	«	_	PUNCT	_	_	_	_	_	_
+4	Hermano	_	NOUN	_	_	_	_	_	_
+5	querido	_	ADJ	_	_	_	_	_	_
+6	y	_	CCONJ	_	_	_	_	_	_
+7	venerable	_	ADJ	_	_	_	_	_	_
+8	padre	_	NOUN	_	_	_	_	_	_
+9	espiritual	_	ADJ	_	_	_	_	_	_
+10	:	_	PUNCT	_	_	_	_	_	_
+11	mil	_	NUM	_	_	_	_	_	_
+12	gracias	_	NOUN	_	_	_	_	_	_
+13	te	_	PRON	_	_	_	_	_	_
+14	doy	_	VERB	_	_	_	_	_	_
+15	por	_	ADP	_	_	_	_	_	_
+16	las	_	DET	_	_	_	_	_	_
+17	noticias	_	NOUN	_	_	_	_	_	_
+18	que	_	PRON	_	_	_	_	_	_
+19	me	_	PRON	_	_	_	_	_	_
+20	envías	_	VERB	_	_	_	_	_	_
+21	y	_	CCONJ	_	_	_	_	_	_
+22	por	_	ADP	_	_	_	_	_	_
+23	tus	_	DET	_	_	_	_	_	_
+24	avisos	_	NOUN	_	_	_	_	_	_
+25	y	_	CCONJ	_	_	_	_	_	_
+26	consejos	_	NOUN	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-019
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Es la que acompaña a tu primito...
+1	Es	_	AUX	_	_	_	_	_	_
+2	la	_	DET	_	_	_	_	_	_
+3	que	_	PRON	_	_	_	_	_	_
+4	acompaña	_	VERB	_	_	_	_	_	_
+5	a	_	ADP	_	_	_	_	_	_
+6	tu	_	DET	_	_	_	_	_	_
+7	primito	_	NOUN	_	_	_	_	_	_
+8	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-020
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = --Sí; que te quiero mucho, muchísimo--dijo la Nela, acercando su rostro al de su amigo--.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Sí	_	INTJ	_	_	_	_	_	_
+4	;	_	PUNCT	_	_	_	_	_	_
+5	que	_	SCONJ	_	_	_	_	_	_
+6	te	_	PRON	_	_	_	_	_	_
+7	quiero	_	VERB	_	_	_	_	_	_
+8	mucho	_	ADV	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	muchísimo	_	ADV	_	_	_	_	_	_
+11	-	_	PUNCT	_	_	_	_	_	_
+12	-	_	PUNCT	_	_	_	_	_	_
+13	dijo	_	VERB	_	_	_	_	_	_
+14	la	_	DET	_	_	_	_	_	_
+15	Nela	_	PROPN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	acercando	_	VERB	_	_	_	_	_	_
+18	su	_	DET	_	_	_	_	_	_
+19	rostro	_	NOUN	_	_	_	_	_	_
+20	a	_	ADP	_	_	_	_	_	_
+21	el	_	DET	_	_	_	_	_	_
+22	de	_	ADP	_	_	_	_	_	_
+23	su	_	DET	_	_	_	_	_	_
+24	amigo	_	NOUN	_	_	_	_	_	_
+25	-	_	PUNCT	_	_	_	_	_	_
+26	-	_	PUNCT	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-021
+# parte = ajuste
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = --Por ahora ha visto usted bastante.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Por	_	ADP	_	_	_	_	_	_
+4	ahora	_	ADV	_	_	_	_	_	_
+5	ha	_	AUX	_	_	_	_	_	_
+6	visto	_	VERB	_	_	_	_	_	_
+7	usted	_	PRON	_	_	_	_	_	_
+8	bastante	_	ADV	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-022
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = --Bien: pero eso no basta: yo no sólo deseo que me quieras bien, sino que tengas confianza en mí, y me confíes tus cosillas.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Bien	_	ADV	_	_	_	_	_	_
+4	:	_	PUNCT	_	_	_	_	_	_
+5	pero	_	CCONJ	_	_	_	_	_	_
+6	eso	_	PRON	_	_	_	_	_	_
+7	no	_	ADV	_	_	_	_	_	_
+8	basta	_	VERB	_	_	_	_	_	_
+9	:	_	PUNCT	_	_	_	_	_	_
+10	yo	_	PRON	_	_	_	_	_	_
+11	no	_	ADV	_	_	_	_	_	_
+12	sólo	_	ADV	_	_	_	_	_	_
+13	deseo	_	VERB	_	_	_	_	_	_
+14	que	_	SCONJ	_	_	_	_	_	_
+15	me	_	PRON	_	_	_	_	_	_
+16	quieras	_	VERB	_	_	_	_	_	_
+17	bien	_	ADV	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	sino	_	CCONJ	_	_	_	_	_	_
+20	que	_	SCONJ	_	_	_	_	_	_
+21	tengas	_	VERB	_	_	_	_	_	_
+22	confianza	_	NOUN	_	_	_	_	_	_
+23	en	_	ADP	_	_	_	_	_	_
+24	mí	_	PRON	_	_	_	_	_	_
+25	,	_	PUNCT	_	_	_	_	_	_
+26	y	_	CCONJ	_	_	_	_	_	_
+27	me	_	PRON	_	_	_	_	_	_
+28	confíes	_	VERB	_	_	_	_	_	_
+29	tus	_	DET	_	_	_	_	_	_
+30	cosillas	_	NOUN	_	_	_	_	_	_
+31	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-023
+# parte = ajuste
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Nela, tu soledad es grande.
+1	Nela	_	PROPN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	tu	_	DET	_	_	_	_	_	_
+4	soledad	_	NOUN	_	_	_	_	_	_
+5	es	_	AUX	_	_	_	_	_	_
+6	grande	_	ADJ	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-024
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Descubrí el de la luz, descubro hoy otro.... ¿Es posible que tú, tan hermosa, tan divina, seas para mí?
+1	Descubrí	_	VERB	_	_	_	_	_	_
+2	el	_	DET	_	_	_	_	_	_
+3	de	_	ADP	_	_	_	_	_	_
+4	la	_	DET	_	_	_	_	_	_
+5	luz	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	descubro	_	VERB	_	_	_	_	_	_
+8	hoy	_	ADV	_	_	_	_	_	_
+9	otro	_	PRON	_	_	_	_	_	_
+10	....	_	PUNCT	_	_	_	_	_	_
+11	¿	_	PUNCT	_	_	_	_	_	_
+12	Es	_	AUX	_	_	_	_	_	_
+13	posible	_	ADJ	_	_	_	_	_	_
+14	que	_	SCONJ	_	_	_	_	_	_
+15	tú	_	PRON	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	tan	_	ADV	_	_	_	_	_	_
+18	hermosa	_	ADJ	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	tan	_	ADV	_	_	_	_	_	_
+21	divina	_	ADJ	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	seas	_	AUX	_	_	_	_	_	_
+24	para	_	ADP	_	_	_	_	_	_
+25	mí	_	PRON	_	_	_	_	_	_
+26	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-025
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = --Y la infame ¿con quién creerá usted que está más altiva, más soberbia, más insolente?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Y	_	CCONJ	_	_	_	_	_	_
+4	la	_	DET	_	_	_	_	_	_
+5	infame	_	NOUN	_	_	_	_	_	_
+6	¿	_	PUNCT	_	_	_	_	_	_
+7	con	_	ADP	_	_	_	_	_	_
+8	quién	_	PRON	_	_	_	_	_	_
+9	creerá	_	VERB	_	_	_	_	_	_
+10	usted	_	PRON	_	_	_	_	_	_
+11	que	_	SCONJ	_	_	_	_	_	_
+12	está	_	AUX	_	_	_	_	_	_
+13	más	_	ADV	_	_	_	_	_	_
+14	altiva	_	ADJ	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	más	_	ADV	_	_	_	_	_	_
+17	soberbia	_	ADJ	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	más	_	ADV	_	_	_	_	_	_
+20	insolente	_	ADJ	_	_	_	_	_	_
+21	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-026
+# parte = ajuste
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = --De mi señora.... No ve usted la mano...
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	De	_	ADP	_	_	_	_	_	_
+4	mi	_	DET	_	_	_	_	_	_
+5	señora	_	NOUN	_	_	_	_	_	_
+6	....	_	PUNCT	_	_	_	_	_	_
+7	No	_	ADV	_	_	_	_	_	_
+8	ve	_	VERB	_	_	_	_	_	_
+9	usted	_	PRON	_	_	_	_	_	_
+10	la	_	DET	_	_	_	_	_	_
+11	mano	_	NOUN	_	_	_	_	_	_
+12	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-027
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = --Observe usted,--le respondieron--que rara vez hablan de intereses reales de la provincia.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Observe	_	VERB	_	_	_	_	_	_
+4	usted	_	PRON	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	-	_	PUNCT	_	_	_	_	_	_
+7	-	_	PUNCT	_	_	_	_	_	_
+8	le	_	PRON	_	_	_	_	_	_
+9	respondieron	_	VERB	_	_	_	_	_	_
+10	-	_	PUNCT	_	_	_	_	_	_
+11	-	_	PUNCT	_	_	_	_	_	_
+12	que	_	SCONJ	_	_	_	_	_	_
+13	rara	_	ADJ	_	_	_	_	_	_
+14	vez	_	NOUN	_	_	_	_	_	_
+15	hablan	_	VERB	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	intereses	_	NOUN	_	_	_	_	_	_
+18	reales	_	ADJ	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	la	_	DET	_	_	_	_	_	_
+21	provincia	_	NOUN	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-028
+# parte = ajuste
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = Esta alegría sin saber por qué, estas bromitas de clerigalla, y usted dispense, esta tolerancia formal, puramente exterior, sin disimulos para tapar la boca a los profanos.
+1	Esta	_	DET	_	_	_	_	_	_
+2	alegría	_	NOUN	_	_	_	_	_	_
+3	sin	_	ADP	_	_	_	_	_	_
+4	saber	_	VERB	_	_	_	_	_	_
+5	por	_	ADP	_	_	_	_	_	_
+6	qué	_	PRON	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	estas	_	DET	_	_	_	_	_	_
+9	bromitas	_	NOUN	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	clerigalla	_	NOUN	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	y	_	CCONJ	_	_	_	_	_	_
+14	usted	_	PRON	_	_	_	_	_	_
+15	dispense	_	VERB	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	esta	_	DET	_	_	_	_	_	_
+18	tolerancia	_	NOUN	_	_	_	_	_	_
+19	formal	_	ADJ	_	_	_	_	_	_
+20	,	_	PUNCT	_	_	_	_	_	_
+21	puramente	_	ADV	_	_	_	_	_	_
+22	exterior	_	ADJ	_	_	_	_	_	_
+23	,	_	PUNCT	_	_	_	_	_	_
+24	sin	_	ADP	_	_	_	_	_	_
+25	disimulos	_	NOUN	_	_	_	_	_	_
+26	para	_	ADP	_	_	_	_	_	_
+27	tapar	_	VERB	_	_	_	_	_	_
+28	la	_	DET	_	_	_	_	_	_
+29	boca	_	NOUN	_	_	_	_	_	_
+30	a	_	ADP	_	_	_	_	_	_
+31	los	_	DET	_	_	_	_	_	_
+32	profanos	_	NOUN	_	_	_	_	_	_
+33	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-029
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = ya ve usted que no se la comen.
+1	ya	_	ADV	_	_	_	_	_	_
+2	ve	_	VERB	_	_	_	_	_	_
+3	usted	_	PRON	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	no	_	ADV	_	_	_	_	_	_
+6	se	_	PRON	_	_	_	_	_	_
+7	la	_	PRON	_	_	_	_	_	_
+8	comen	_	VERB	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-030
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = --De manera, que si usted empieza a disparatar y a pasarse a mayores, yo le dejo con la palabra en la boca....
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	De	_	ADP	_	_	_	_	_	_
+4	manera	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	que	_	SCONJ	_	_	_	_	_	_
+7	si	_	SCONJ	_	_	_	_	_	_
+8	usted	_	PRON	_	_	_	_	_	_
+9	empieza	_	VERB	_	_	_	_	_	_
+10	a	_	ADP	_	_	_	_	_	_
+11	disparatar	_	VERB	_	_	_	_	_	_
+12	y	_	CCONJ	_	_	_	_	_	_
+13	a	_	ADP	_	_	_	_	_	_
+14	pasar	_	VERB	_	_	_	_	_	_
+15	se	_	PRON	_	_	_	_	_	_
+16	a	_	ADP	_	_	_	_	_	_
+17	mayores	_	ADJ	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	yo	_	PRON	_	_	_	_	_	_
+20	le	_	PRON	_	_	_	_	_	_
+21	dejo	_	VERB	_	_	_	_	_	_
+22	con	_	ADP	_	_	_	_	_	_
+23	la	_	DET	_	_	_	_	_	_
+24	palabra	_	NOUN	_	_	_	_	_	_
+25	en	_	ADP	_	_	_	_	_	_
+26	la	_	DET	_	_	_	_	_	_
+27	boca	_	NOUN	_	_	_	_	_	_
+28	....	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-031
+# parte = ajuste
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = se me figura que usted, si la sacuden bien, así como otros cuando los apalean sueltan bellotas, si la sacuden bien, digo, ha de dejar caer alguna flor.
+1	se	_	PRON	_	_	_	_	_	_
+2	me	_	PRON	_	_	_	_	_	_
+3	figura	_	VERB	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	usted	_	PRON	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	si	_	SCONJ	_	_	_	_	_	_
+8	la	_	PRON	_	_	_	_	_	_
+9	sacuden	_	VERB	_	_	_	_	_	_
+10	bien	_	ADV	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	así	_	ADV	_	_	_	_	_	_
+13	como	_	SCONJ	_	_	_	_	_	_
+14	otros	_	PRON	_	_	_	_	_	_
+15	cuando	_	SCONJ	_	_	_	_	_	_
+16	los	_	PRON	_	_	_	_	_	_
+17	apalean	_	VERB	_	_	_	_	_	_
+18	sueltan	_	VERB	_	_	_	_	_	_
+19	bellotas	_	NOUN	_	_	_	_	_	_
+20	,	_	PUNCT	_	_	_	_	_	_
+21	si	_	SCONJ	_	_	_	_	_	_
+22	la	_	PRON	_	_	_	_	_	_
+23	sacuden	_	VERB	_	_	_	_	_	_
+24	bien	_	ADV	_	_	_	_	_	_
+25	,	_	PUNCT	_	_	_	_	_	_
+26	digo	_	VERB	_	_	_	_	_	_
+27	,	_	PUNCT	_	_	_	_	_	_
+28	ha	_	AUX	_	_	_	_	_	_
+29	de	_	ADP	_	_	_	_	_	_
+30	dejar	_	VERB	_	_	_	_	_	_
+31	caer	_	VERB	_	_	_	_	_	_
+32	alguna	_	DET	_	_	_	_	_	_
+33	flor	_	NOUN	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-032
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = Ya decía yo que te habías de cansar».
+1	Ya	_	ADV	_	_	_	_	_	_
+2	decía	_	VERB	_	_	_	_	_	_
+3	yo	_	PRON	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	te	_	PRON	_	_	_	_	_	_
+6	habías	_	AUX	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	cansar	_	VERB	_	_	_	_	_	_
+9	»	_	PUNCT	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-033
+# parte = ajuste
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = Así te pasará más pronto el arrechucho.
+1	Así	_	ADV	_	_	_	_	_	_
+2	te	_	PRON	_	_	_	_	_	_
+3	pasará	_	VERB	_	_	_	_	_	_
+4	más	_	ADV	_	_	_	_	_	_
+5	pronto	_	ADV	_	_	_	_	_	_
+6	el	_	DET	_	_	_	_	_	_
+7	arrechucho	_	NOUN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-034
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = --¿Usted qué ha de decir?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	Usted	_	PRON	_	_	_	_	_	_
+5	qué	_	PRON	_	_	_	_	_	_
+6	ha	_	AUX	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	decir	_	VERB	_	_	_	_	_	_
+9	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-035
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = Oye bien lo que te digo, y apréndetelo de memoria.
+1	Oye	_	VERB	_	_	_	_	_	_
+2	bien	_	ADV	_	_	_	_	_	_
+3	lo	_	PRON	_	_	_	_	_	_
+4	que	_	PRON	_	_	_	_	_	_
+5	te	_	PRON	_	_	_	_	_	_
+6	digo	_	VERB	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	y	_	CCONJ	_	_	_	_	_	_
+9	aprende	_	VERB	_	_	_	_	_	_
+10	te	_	PRON	_	_	_	_	_	_
+11	lo	_	PRON	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	memoria	_	NOUN	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-036
+# parte = ajuste
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = --Si no te estás quieto, no te digo más...
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Si	_	SCONJ	_	_	_	_	_	_
+4	no	_	ADV	_	_	_	_	_	_
+5	te	_	PRON	_	_	_	_	_	_
+6	estás	_	AUX	_	_	_	_	_	_
+7	quieto	_	ADJ	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	no	_	ADV	_	_	_	_	_	_
+10	te	_	PRON	_	_	_	_	_	_
+11	digo	_	VERB	_	_	_	_	_	_
+12	más	_	ADV	_	_	_	_	_	_
+13	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-037
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = --¿No te parezco tan guapa, chiquillo?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	No	_	ADV	_	_	_	_	_	_
+5	te	_	PRON	_	_	_	_	_	_
+6	parezco	_	VERB	_	_	_	_	_	_
+7	tan	_	ADV	_	_	_	_	_	_
+8	guapa	_	ADJ	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	chiquillo	_	NOUN	_	_	_	_	_	_
+11	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-038
+# parte = ajuste
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Si está herido, te prometo cuidarle como su propia madre le cuidaría...»
+1	Si	_	SCONJ	_	_	_	_	_	_
+2	está	_	AUX	_	_	_	_	_	_
+3	herido	_	ADJ	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	te	_	PRON	_	_	_	_	_	_
+6	prometo	_	VERB	_	_	_	_	_	_
+7	cuidar	_	VERB	_	_	_	_	_	_
+8	le	_	PRON	_	_	_	_	_	_
+9	como	_	SCONJ	_	_	_	_	_	_
+10	su	_	DET	_	_	_	_	_	_
+11	propia	_	DET	_	_	_	_	_	_
+12	madre	_	NOUN	_	_	_	_	_	_
+13	le	_	PRON	_	_	_	_	_	_
+14	cuidaría	_	VERB	_	_	_	_	_	_
+15	...	_	PUNCT	_	_	_	_	_	_
+16	»	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-039
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = --¿Creerán ustedes,--añadió el Padre Téllez, que no le pude quitar la tema de la honra?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	Creerán	_	VERB	_	_	_	_	_	_
+5	ustedes	_	PRON	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	-	_	PUNCT	_	_	_	_	_	_
+8	-	_	PUNCT	_	_	_	_	_	_
+9	añadió	_	VERB	_	_	_	_	_	_
+10	el	_	DET	_	_	_	_	_	_
+11	Padre	_	PROPN	_	_	_	_	_	_
+12	Téllez	_	PROPN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	que	_	SCONJ	_	_	_	_	_	_
+15	no	_	ADV	_	_	_	_	_	_
+16	le	_	PRON	_	_	_	_	_	_
+17	pude	_	AUX	_	_	_	_	_	_
+18	quitar	_	VERB	_	_	_	_	_	_
+19	la	_	DET	_	_	_	_	_	_
+20	tema	_	NOUN	_	_	_	_	_	_
+21	de	_	ADP	_	_	_	_	_	_
+22	la	_	DET	_	_	_	_	_	_
+23	honra	_	NOUN	_	_	_	_	_	_
+24	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-040
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Le enseñaré á usted su retrato, y me dirá si exagero.
+1	Le	_	PRON	_	_	_	_	_	_
+2	enseñaré	_	VERB	_	_	_	_	_	_
+3	á	_	ADP	_	_	_	_	_	_
+4	usted	_	PRON	_	_	_	_	_	_
+5	su	_	DET	_	_	_	_	_	_
+6	retrato	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	y	_	CCONJ	_	_	_	_	_	_
+9	me	_	PRON	_	_	_	_	_	_
+10	dirá	_	VERB	_	_	_	_	_	_
+11	si	_	SCONJ	_	_	_	_	_	_
+12	exagero	_	VERB	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-041
+# parte = ajuste
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Pues verá usted: Romana se malició algo, y los chismosos intrigantes se encargaron de lo demás.
+1	Pues	_	SCONJ	_	_	_	_	_	_
+2	verá	_	VERB	_	_	_	_	_	_
+3	usted	_	PRON	_	_	_	_	_	_
+4	:	_	PUNCT	_	_	_	_	_	_
+5	Romana	_	PROPN	_	_	_	_	_	_
+6	se	_	PRON	_	_	_	_	_	_
+7	malició	_	VERB	_	_	_	_	_	_
+8	algo	_	PRON	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	y	_	CCONJ	_	_	_	_	_	_
+11	los	_	DET	_	_	_	_	_	_
+12	chismosos	_	ADJ	_	_	_	_	_	_
+13	intrigantes	_	NOUN	_	_	_	_	_	_
+14	se	_	PRON	_	_	_	_	_	_
+15	encargaron	_	VERB	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	lo	_	PRON	_	_	_	_	_	_
+18	demás	_	PRON	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-042
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = No juzgué procedente acceder en este particular á sus deseos: pero hoy los invoco, y me autorizan para contarles á ustedes la historia.
+1	No	_	ADV	_	_	_	_	_	_
+2	juzgué	_	VERB	_	_	_	_	_	_
+3	procedente	_	ADJ	_	_	_	_	_	_
+4	acceder	_	VERB	_	_	_	_	_	_
+5	en	_	ADP	_	_	_	_	_	_
+6	este	_	DET	_	_	_	_	_	_
+7	particular	_	NOUN	_	_	_	_	_	_
+8	á	_	ADP	_	_	_	_	_	_
+9	sus	_	DET	_	_	_	_	_	_
+10	deseos	_	NOUN	_	_	_	_	_	_
+11	:	_	PUNCT	_	_	_	_	_	_
+12	pero	_	CCONJ	_	_	_	_	_	_
+13	hoy	_	ADV	_	_	_	_	_	_
+14	los	_	PRON	_	_	_	_	_	_
+15	invoco	_	VERB	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	y	_	CCONJ	_	_	_	_	_	_
+18	me	_	PRON	_	_	_	_	_	_
+19	autorizan	_	VERB	_	_	_	_	_	_
+20	para	_	ADP	_	_	_	_	_	_
+21	contar	_	VERB	_	_	_	_	_	_
+22	les	_	PRON	_	_	_	_	_	_
+23	á	_	ADP	_	_	_	_	_	_
+24	ustedes	_	PRON	_	_	_	_	_	_
+25	la	_	DET	_	_	_	_	_	_
+26	historia	_	NOUN	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-043
+# parte = ajuste
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Se pasan la noche besa que te besa, con la coleta en la boca, como si uno no tuviese na de mejor...
+1	Se	_	PRON	_	_	_	_	_	_
+2	pasan	_	VERB	_	_	_	_	_	_
+3	la	_	DET	_	_	_	_	_	_
+4	noche	_	NOUN	_	_	_	_	_	_
+5	besa	_	VERB	_	_	_	_	_	_
+6	que	_	SCONJ	_	_	_	_	_	_
+7	te	_	PRON	_	_	_	_	_	_
+8	besa	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	con	_	ADP	_	_	_	_	_	_
+11	la	_	DET	_	_	_	_	_	_
+12	coleta	_	NOUN	_	_	_	_	_	_
+13	en	_	ADP	_	_	_	_	_	_
+14	la	_	DET	_	_	_	_	_	_
+15	boca	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	como	_	SCONJ	_	_	_	_	_	_
+18	si	_	SCONJ	_	_	_	_	_	_
+19	uno	_	PRON	_	_	_	_	_	_
+20	no	_	ADV	_	_	_	_	_	_
+21	tuviese	_	VERB	_	_	_	_	_	_
+22	na	_	PRON	_	_	_	_	_	_
+23	de	_	ADP	_	_	_	_	_	_
+24	mejor	_	ADJ	_	_	_	_	_	_
+25	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-044
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Te he visto clavar banderiyas.
+1	Te	_	PRON	_	_	_	_	_	_
+2	he	_	AUX	_	_	_	_	_	_
+3	visto	_	VERB	_	_	_	_	_	_
+4	clavar	_	VERB	_	_	_	_	_	_
+5	banderiyas	_	NOUN	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-045
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = --¡No te tires!
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¡	_	PUNCT	_	_	_	_	_	_
+4	No	_	ADV	_	_	_	_	_	_
+5	te	_	PRON	_	_	_	_	_	_
+6	tires	_	VERB	_	_	_	_	_	_
+7	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-046
+# parte = ajuste
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Arguna vez te echaré un cigarro si pones una güena vara.
+1	Arguna	_	DET	_	_	_	_	_	_
+2	vez	_	NOUN	_	_	_	_	_	_
+3	te	_	PRON	_	_	_	_	_	_
+4	echaré	_	VERB	_	_	_	_	_	_
+5	un	_	DET	_	_	_	_	_	_
+6	cigarro	_	NOUN	_	_	_	_	_	_
+7	si	_	SCONJ	_	_	_	_	_	_
+8	pones	_	VERB	_	_	_	_	_	_
+9	una	_	DET	_	_	_	_	_	_
+10	güena	_	ADJ	_	_	_	_	_	_
+11	vara	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-047
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = --Que te iga quién es, o que se lo yeven los demonios.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Que	_	SCONJ	_	_	_	_	_	_
+4	te	_	PRON	_	_	_	_	_	_
+5	iga	_	VERB	_	_	_	_	_	_
+6	quién	_	PRON	_	_	_	_	_	_
+7	es	_	AUX	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	o	_	CCONJ	_	_	_	_	_	_
+10	que	_	SCONJ	_	_	_	_	_	_
+11	se	_	PRON	_	_	_	_	_	_
+12	lo	_	PRON	_	_	_	_	_	_
+13	yeven	_	VERB	_	_	_	_	_	_
+14	los	_	DET	_	_	_	_	_	_
+15	demonios	_	NOUN	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-048
+# parte = ajuste
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = La afición tiene los ojos puestos en ti.
+1	La	_	DET	_	_	_	_	_	_
+2	afición	_	NOUN	_	_	_	_	_	_
+3	tiene	_	VERB	_	_	_	_	_	_
+4	los	_	DET	_	_	_	_	_	_
+5	ojos	_	NOUN	_	_	_	_	_	_
+6	puestos	_	ADJ	_	_	_	_	_	_
+7	en	_	ADP	_	_	_	_	_	_
+8	ti	_	PRON	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-049
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = —Tú sabes aquel novio que tuve...
+1	—	_	PUNCT	_	_	_	_	_	_
+2	Tú	_	PRON	_	_	_	_	_	_
+3	sabes	_	VERB	_	_	_	_	_	_
+4	aquel	_	DET	_	_	_	_	_	_
+5	novio	_	NOUN	_	_	_	_	_	_
+6	que	_	PRON	_	_	_	_	_	_
+7	tuve	_	VERB	_	_	_	_	_	_
+8	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-050
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = Muéstreme usted en qué está mi equivocación.
+1	Muestre	_	VERB	_	_	_	_	_	_
+2	me	_	PRON	_	_	_	_	_	_
+3	usted	_	PRON	_	_	_	_	_	_
+4	en	_	ADP	_	_	_	_	_	_
+5	qué	_	PRON	_	_	_	_	_	_
+6	está	_	VERB	_	_	_	_	_	_
+7	mi	_	DET	_	_	_	_	_	_
+8	equivocación	_	NOUN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-051
+# parte = ajuste
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = ¡no lo dude usted!
+1	¡	_	PUNCT	_	_	_	_	_	_
+2	no	_	ADV	_	_	_	_	_	_
+3	lo	_	PRON	_	_	_	_	_	_
+4	dude	_	VERB	_	_	_	_	_	_
+5	usted	_	PRON	_	_	_	_	_	_
+6	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-052
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = —¿Usted, don Augusto, usted?
+1	—	_	PUNCT	_	_	_	_	_	_
+2	¿	_	PUNCT	_	_	_	_	_	_
+3	Usted	_	PRON	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	don	_	NOUN	_	_	_	_	_	_
+6	Augusto	_	PROPN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	usted	_	PRON	_	_	_	_	_	_
+9	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-053
+# parte = ajuste
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = —¿Cómo que no te importa?
+1	—	_	PUNCT	_	_	_	_	_	_
+2	¿	_	PUNCT	_	_	_	_	_	_
+3	Cómo	_	ADV	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	no	_	ADV	_	_	_	_	_	_
+6	te	_	PRON	_	_	_	_	_	_
+7	importa	_	VERB	_	_	_	_	_	_
+8	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-054
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = ¿qué voy a hacer de ti?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	qué	_	PRON	_	_	_	_	_	_
+3	voy	_	VERB	_	_	_	_	_	_
+4	a	_	ADP	_	_	_	_	_	_
+5	hacer	_	VERB	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	ti	_	PRON	_	_	_	_	_	_
+8	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-055
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = y usted--añadió mirándolo con ternura--¡siempre igual!
+1	y	_	CCONJ	_	_	_	_	_	_
+2	usted	_	PRON	_	_	_	_	_	_
+3	-	_	PUNCT	_	_	_	_	_	_
+4	-	_	PUNCT	_	_	_	_	_	_
+5	añadió	_	VERB	_	_	_	_	_	_
+6	mirando	_	VERB	_	_	_	_	_	_
+7	lo	_	PRON	_	_	_	_	_	_
+8	con	_	ADP	_	_	_	_	_	_
+9	ternura	_	NOUN	_	_	_	_	_	_
+10	-	_	PUNCT	_	_	_	_	_	_
+11	-	_	PUNCT	_	_	_	_	_	_
+12	¡	_	PUNCT	_	_	_	_	_	_
+13	siempre	_	ADV	_	_	_	_	_	_
+14	igual	_	ADJ	_	_	_	_	_	_
+15	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-056
+# parte = ajuste
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = ¡eso es lo que te dije, lo que te quiero decir!
+1	¡	_	PUNCT	_	_	_	_	_	_
+2	eso	_	PRON	_	_	_	_	_	_
+3	es	_	AUX	_	_	_	_	_	_
+4	lo	_	PRON	_	_	_	_	_	_
+5	que	_	PRON	_	_	_	_	_	_
+6	te	_	PRON	_	_	_	_	_	_
+7	dije	_	VERB	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	lo	_	PRON	_	_	_	_	_	_
+10	que	_	PRON	_	_	_	_	_	_
+11	te	_	PRON	_	_	_	_	_	_
+12	quiero	_	VERB	_	_	_	_	_	_
+13	decir	_	VERB	_	_	_	_	_	_
+14	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-057
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = ¿Quién puede ser feliz contigo?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Quién	_	PRON	_	_	_	_	_	_
+3	puede	_	AUX	_	_	_	_	_	_
+4	ser	_	AUX	_	_	_	_	_	_
+5	feliz	_	ADJ	_	_	_	_	_	_
+6	contigo	_	PRON	_	_	_	_	_	_
+7	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-058
+# parte = ajuste
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = --Te queda muy bien--dijo Kassim al rato.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Te	_	PRON	_	_	_	_	_	_
+4	queda	_	VERB	_	_	_	_	_	_
+5	muy	_	ADV	_	_	_	_	_	_
+6	bien	_	ADV	_	_	_	_	_	_
+7	-	_	PUNCT	_	_	_	_	_	_
+8	-	_	PUNCT	_	_	_	_	_	_
+9	dijo	_	VERB	_	_	_	_	_	_
+10	Kassim	_	PROPN	_	_	_	_	_	_
+11	a	_	ADP	_	_	_	_	_	_
+12	el	_	DET	_	_	_	_	_	_
+13	rato	_	NOUN	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-059
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = --¿Y usted no sintió nada?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	Y	_	CCONJ	_	_	_	_	_	_
+5	usted	_	PRON	_	_	_	_	_	_
+6	no	_	ADV	_	_	_	_	_	_
+7	sintió	_	VERB	_	_	_	_	_	_
+8	nada	_	PRON	_	_	_	_	_	_
+9	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-060
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = Cuando pienso en los disparates que se te han ocurrido...
+1	Cuando	_	SCONJ	_	_	_	_	_	_
+2	pienso	_	VERB	_	_	_	_	_	_
+3	en	_	ADP	_	_	_	_	_	_
+4	los	_	DET	_	_	_	_	_	_
+5	disparates	_	NOUN	_	_	_	_	_	_
+6	que	_	PRON	_	_	_	_	_	_
+7	se	_	PRON	_	_	_	_	_	_
+8	te	_	PRON	_	_	_	_	_	_
+9	han	_	AUX	_	_	_	_	_	_
+10	ocurrido	_	VERB	_	_	_	_	_	_
+11	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-061
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = ¿Vas a venir mañana?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Vas	_	VERB	_	_	_	_	_	_
+3	a	_	ADP	_	_	_	_	_	_
+4	venir	_	VERB	_	_	_	_	_	_
+5	mañana	_	ADV	_	_	_	_	_	_
+6	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-062
+# parte = prueba
+# fuente = Antonio Machado, Campos de Castilla («Proverbios y cantares», XXIX)
+# text = Caminante, no hay camino, se hace camino al andar.
+1	Caminante	_	NOUN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	no	_	ADV	_	_	_	_	_	_
+4	hay	_	VERB	_	_	_	_	_	_
+5	camino	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	se	_	PRON	_	_	_	_	_	_
+8	hace	_	VERB	_	_	_	_	_	_
+9	camino	_	NOUN	_	_	_	_	_	_
+10	a	_	ADP	_	_	_	_	_	_
+11	el	_	DET	_	_	_	_	_	_
+12	andar	_	VERB	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-063
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = Llámame cuando llegues a la casa.
+1	Llama	_	VERB	_	_	_	_	_	_
+2	me	_	PRON	_	_	_	_	_	_
+3	cuando	_	SCONJ	_	_	_	_	_	_
+4	llegues	_	VERB	_	_	_	_	_	_
+5	a	_	ADP	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	casa	_	NOUN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-064
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = ¿Por qué no me contestaste el mensaje?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Por	_	ADP	_	_	_	_	_	_
+3	qué	_	PRON	_	_	_	_	_	_
+4	no	_	ADV	_	_	_	_	_	_
+5	me	_	PRON	_	_	_	_	_	_
+6	contestaste	_	VERB	_	_	_	_	_	_
+7	el	_	DET	_	_	_	_	_	_
+8	mensaje	_	NOUN	_	_	_	_	_	_
+9	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-065
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = Tú siempre llegas tarde a todo.
+1	Tú	_	PRON	_	_	_	_	_	_
+2	siempre	_	ADV	_	_	_	_	_	_
+3	llegas	_	VERB	_	_	_	_	_	_
+4	tarde	_	ADV	_	_	_	_	_	_
+5	a	_	ADP	_	_	_	_	_	_
+6	todo	_	PRON	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-066
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = ¿Cómo estás? Te ves cansada.
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Cómo	_	ADV	_	_	_	_	_	_
+3	estás	_	AUX	_	_	_	_	_	_
+4	?	_	PUNCT	_	_	_	_	_	_
+5	Te	_	PRON	_	_	_	_	_	_
+6	ves	_	VERB	_	_	_	_	_	_
+7	cansada	_	ADJ	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-067
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = Dime la verdad, Rosa.
+1	Di	_	VERB	_	_	_	_	_	_
+2	me	_	PRON	_	_	_	_	_	_
+3	la	_	DET	_	_	_	_	_	_
+4	verdad	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	Rosa	_	PROPN	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-068
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = Si quieres, te acompaño hasta la esquina.
+1	Si	_	SCONJ	_	_	_	_	_	_
+2	quieres	_	VERB	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	te	_	PRON	_	_	_	_	_	_
+5	acompaño	_	VERB	_	_	_	_	_	_
+6	hasta	_	ADP	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	esquina	_	NOUN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-069
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = Abuela, ¿me cuentas otra vez esa historia?
+1	Abuela	_	NOUN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	me	_	PRON	_	_	_	_	_	_
+5	cuentas	_	VERB	_	_	_	_	_	_
+6	otra	_	DET	_	_	_	_	_	_
+7	vez	_	NOUN	_	_	_	_	_	_
+8	esa	_	DET	_	_	_	_	_	_
+9	historia	_	NOUN	_	_	_	_	_	_
+10	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-070
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = No te preocupes, yo me encargo.
+1	No	_	ADV	_	_	_	_	_	_
+2	te	_	PRON	_	_	_	_	_	_
+3	preocupes	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	yo	_	PRON	_	_	_	_	_	_
+6	me	_	PRON	_	_	_	_	_	_
+7	encargo	_	VERB	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-071
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = Pásame la sal, por favor.
+1	Pasa	_	VERB	_	_	_	_	_	_
+2	me	_	PRON	_	_	_	_	_	_
+3	la	_	DET	_	_	_	_	_	_
+4	sal	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	por	_	ADP	_	_	_	_	_	_
+7	favor	_	NOUN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-072
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = ¿Usted sabe dónde queda la estación?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Usted	_	PRON	_	_	_	_	_	_
+3	sabe	_	VERB	_	_	_	_	_	_
+4	dónde	_	ADV	_	_	_	_	_	_
+5	queda	_	VERB	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	estación	_	NOUN	_	_	_	_	_	_
+8	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-073
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = Ustedes tienen que firmar aquí.
+1	Ustedes	_	PRON	_	_	_	_	_	_
+2	tienen	_	VERB	_	_	_	_	_	_
+3	que	_	SCONJ	_	_	_	_	_	_
+4	firmar	_	VERB	_	_	_	_	_	_
+5	aquí	_	ADV	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-074
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = Corre, que se va la micro.
+1	Corre	_	VERB	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	que	_	SCONJ	_	_	_	_	_	_
+4	se	_	PRON	_	_	_	_	_	_
+5	va	_	VERB	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	micro	_	NOUN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-075
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = ¿Cachai lo que te digo?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Cachai	_	VERB	_	_	_	_	_	_
+3	lo	_	PRON	_	_	_	_	_	_
+4	que	_	PRON	_	_	_	_	_	_
+5	te	_	PRON	_	_	_	_	_	_
+6	digo	_	VERB	_	_	_	_	_	_
+7	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-076
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = ¿Vai a ir a la fiesta el sábado?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Vai	_	VERB	_	_	_	_	_	_
+3	a	_	ADP	_	_	_	_	_	_
+4	ir	_	VERB	_	_	_	_	_	_
+5	a	_	ADP	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	fiesta	_	NOUN	_	_	_	_	_	_
+8	el	_	DET	_	_	_	_	_	_
+9	sábado	_	NOUN	_	_	_	_	_	_
+10	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-077
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = ¿Cómo estái?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Cómo	_	ADV	_	_	_	_	_	_
+3	estái	_	AUX	_	_	_	_	_	_
+4	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-078
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = Oye, ¿tenís hora?
+1	Oye	_	VERB	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	tenís	_	VERB	_	_	_	_	_	_
+5	hora	_	NOUN	_	_	_	_	_	_
+6	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-079
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = Mira el cielo: está rosado.
+1	Mira	_	VERB	_	_	_	_	_	_
+2	el	_	DET	_	_	_	_	_	_
+3	cielo	_	NOUN	_	_	_	_	_	_
+4	:	_	PUNCT	_	_	_	_	_	_
+5	está	_	AUX	_	_	_	_	_	_
+6	rosado	_	ADJ	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-080
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = Escribiste un poema precioso.
+1	Escribiste	_	VERB	_	_	_	_	_	_
+2	un	_	DET	_	_	_	_	_	_
+3	poema	_	NOUN	_	_	_	_	_	_
+4	precioso	_	ADJ	_	_	_	_	_	_
+5	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-081
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = Volverás a verla, te lo prometo.
+1	Volverás	_	VERB	_	_	_	_	_	_
+2	a	_	ADP	_	_	_	_	_	_
+3	ver	_	VERB	_	_	_	_	_	_
+4	la	_	PRON	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	te	_	PRON	_	_	_	_	_	_
+7	lo	_	PRON	_	_	_	_	_	_
+8	prometo	_	VERB	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-082
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = Habías dicho que no vendrías.
+1	Habías	_	AUX	_	_	_	_	_	_
+2	dicho	_	VERB	_	_	_	_	_	_
+3	que	_	SCONJ	_	_	_	_	_	_
+4	no	_	ADV	_	_	_	_	_	_
+5	vendrías	_	VERB	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-083
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = Niña, no corras por la escalera.
+1	Niña	_	NOUN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	no	_	ADV	_	_	_	_	_	_
+4	corras	_	VERB	_	_	_	_	_	_
+5	por	_	ADP	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	escalera	_	NOUN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-084
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = Amigo, tú eres lo mejor que me ha pasado.
+1	Amigo	_	NOUN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	tú	_	PRON	_	_	_	_	_	_
+4	eres	_	AUX	_	_	_	_	_	_
+5	lo	_	PRON	_	_	_	_	_	_
+6	mejor	_	ADJ	_	_	_	_	_	_
+7	que	_	PRON	_	_	_	_	_	_
+8	me	_	PRON	_	_	_	_	_	_
+9	ha	_	AUX	_	_	_	_	_	_
+10	pasado	_	VERB	_	_	_	_	_	_
+11	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-085
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = Vosotros os quedáis aquí hasta que vuelva.
+1	Vosotros	_	PRON	_	_	_	_	_	_
+2	os	_	PRON	_	_	_	_	_	_
+3	quedáis	_	VERB	_	_	_	_	_	_
+4	aquí	_	ADV	_	_	_	_	_	_
+5	hasta	_	ADP	_	_	_	_	_	_
+6	que	_	SCONJ	_	_	_	_	_	_
+7	vuelva	_	VERB	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-086
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = Viajero, sigue tu camino sin mirar atrás.
+1	Viajero	_	NOUN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	sigue	_	VERB	_	_	_	_	_	_
+4	tu	_	DET	_	_	_	_	_	_
+5	camino	_	NOUN	_	_	_	_	_	_
+6	sin	_	ADP	_	_	_	_	_	_
+7	mirar	_	VERB	_	_	_	_	_	_
+8	atrás	_	ADV	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-087
+# parte = prueba
+# fuente = escrita para esta prueba
+# text = ¿Quieres que te ayude con la tarea?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Quieres	_	VERB	_	_	_	_	_	_
+3	que	_	SCONJ	_	_	_	_	_	_
+4	te	_	PRON	_	_	_	_	_	_
+5	ayude	_	VERB	_	_	_	_	_	_
+6	con	_	ADP	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	tarea	_	NOUN	_	_	_	_	_	_
+9	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = segunda-088
+# parte = ajuste
+# fuente = escrita para esta prueba
+# text = Tráeme el libro azul que dejaste en la mesa.
+1	Trae	_	VERB	_	_	_	_	_	_
+2	me	_	PRON	_	_	_	_	_	_
+3	el	_	DET	_	_	_	_	_	_
+4	libro	_	NOUN	_	_	_	_	_	_
+5	azul	_	ADJ	_	_	_	_	_	_
+6	que	_	PRON	_	_	_	_	_	_
+7	dejaste	_	VERB	_	_	_	_	_	_
+8	en	_	ADP	_	_	_	_	_	_
+9	la	_	DET	_	_	_	_	_	_
+10	mesa	_	NOUN	_	_	_	_	_	_
+11	.	_	PUNCT	_	_	_	_	_	_
+
