@@ -34,8 +34,8 @@ class PrepararDatosTest(unittest.TestCase):
         q5 = {"XX": {a: 300.0 for a in range(1900, 1910)}}
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(validacion_base, "DATOS", Path(tmp)):
             escribir(Path(tmp), "esperanza_vida", pd.construir(e0, q5, {}, {}))
-            errores = g.Errores()
-            g.validar_esperanza_vida(errores, {"XX": "América"})
+            errores = validacion_base.Errores()
+            validacion_series.validar_esperanza_vida(errores, {"XX": "América"})
             self.assertEqual(errores.lista, [])
 
     CODIGOS = [{"codigo": "RU", "codigo_owid": "RUS", "nombre_iso": "Russian Federation"},
