@@ -76,11 +76,12 @@ cargar_en_postgres(
 
 // Los archivos se escriben DESPUÉS de cargar: si la carga falla, el CSV que lee Java y los JSON siguen siendo
 // los de la base anterior (que la transacción dejó intacta), en vez de quedar nuevos con la base vieja.
-$dataDir = __DIR__;
-escribir_json($dataDir . '/usuarios.json', $users);
-escribir_json($dataDir . '/acciones-crudas.json', $crudas);
-escribir_json($dataDir . '/acciones.json', $acciones);
-escribir_json($dataDir . '/grupos-de-paises.json', [
+$semilla = __DIR__ . '/semilla';
+$catalogos = __DIR__ . '/catalogos';
+escribir_json($semilla . '/usuarios.json', $users);
+escribir_json($semilla . '/acciones-crudas.json', $crudas);
+escribir_json($semilla . '/acciones.json', $acciones);
+escribir_json($catalogos . '/grupos-de-paises.json', [
     'presets' => array_map(
         fn ($key) => [
             'key' => $key,
@@ -91,11 +92,11 @@ escribir_json($dataDir . '/grupos-de-paises.json', [
     ),
     'countries' => $catalogoPaises['countryNames'],
 ]);
-escribir_json($dataDir . '/monedas.json', [
+escribir_json($catalogos . '/monedas.json', [
     'currency_by_country' => $catalogoMonedas['currencyByCountry'],
     'rate_per_usd' => $catalogoMonedas['rateToUsd'],
 ]);
-escribir_csv_acciones($dataDir . '/acciones-planas.csv', $acciones, $usersById);
+escribir_csv_acciones($semilla . '/acciones-planas.csv', $acciones, $usersById);
 
 fwrite(STDERR, sprintf(
     "Generados %d usuarios, %d acciones crudas -> %d saneadas, %d descartadas por datos inválidos. Cargado en PostgreSQL.\n",

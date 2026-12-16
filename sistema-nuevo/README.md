@@ -29,13 +29,11 @@ Nombres en español simple; se mantienen en inglés los nombres de lenguaje
 literalmente (`index.php`, `README.md`, `public/`→`publico/` es la excepción que sí
 se tradujo, `src/`→`codigo/` también). La mayoría de los archivos de código no pasan
 las 100 líneas — el objetivo es que cada uno sea una pieza chica y enfocada, no un
-número exacto. Los pocos que sí las pasan son casos donde partirlos sería peor:
-un diccionario i18n plano (`es.js`/`en.js`), hojas de estilo de un solo componente
-(`alertas.css`, `topbar.css`), un cliente HTTP cohesivo con un solo estado interno
-compartido (`ClienteEstadisticas.php`), las dos reglas de alerta con sus
-consultas (`AlmacenAlertas.php`) o una suite e2e ya acotada a un tema
-(`panel-nuevas-features.e2e.cjs`) — fragmentarlos solo para bajar el número
-cambiaría "piezas enfocadas" por "piezas dispersas".
+número exacto. Las clases grandes se reparten en carpetas por tema (`api/ayudantes/`,
+`alertas/`, `PedidoParalelo.php`); los pocos archivos que siguen pasando las 100 líneas
+son un diccionario i18n plano (`es.js`/`en.js`), hojas de estilo de un solo componente
+(`alertas.css`, `topbar.css`), cuatro que pasan por poco (`filtros.php`, `interruptores.php`, `AlmacenAcciones.php` y `generar-datos-semilla.php`), y las suites
+de pruebas (`interruptores-test.php`, `marco-pruebas.php` y las e2e).
 
 Qué hay en cada archivo, con sus líneas, su lenguaje, su calidad y unas marcas en emojis (comentarios, datos
 escritos en duro, pruebas, tamaño fuera de rango), está en [`manifiesto.tsv`](manifiesto.tsv), un renglón por
@@ -44,7 +42,7 @@ desactualizado) y conserva las descripciones, que son de una persona. A grandes 
 
 | Carpeta | Qué es |
 |---|---|
-| `datos/` | Datos semilla (JSON/CSV), los esquemas SQL y el generador, repartido en `datos/generador/` |
+| `datos/` | `catalogos/` (países y monedas), `semilla/` (usuarios y acciones que se cargan: JSON y el CSV que lee Java), `esquemas/` (SQL), `ejemplos/` y `generador/` (el código que lo produce) |
 | `servidor-php/` | El backend: `publico/index.php` (front controller) y `codigo/` (los `Almacen*`, la tabla de rutas, `api/` y `saneador/`) |
 | `servicio-estadisticas-java/` | El microservicio de estadísticas (solo JDK) |
 | `interfaz/` | El panel: `partes/*.php`, `css/` y módulos ES en `js/` (con `js/i18n/`) |
@@ -161,7 +159,7 @@ prototipo, no para producción.
 
 ## Montos: moneda local y USD
 
-Cada país tiene asignada una moneda (`datos/monedas.json`) y una cotización fija e
+Cada país tiene asignada una moneda (`datos/catalogos/monedas.json`) y una cotización fija e
 ilustrativa frente al USD (no hay acceso a una API de cotizaciones en tiempo real).
 Los pagos y reembolsos se generan y guardan en **moneda local** — como llegaría un
 pago real — y el saneador deriva `amount_usd` a partir de esa cotización.
@@ -233,7 +231,7 @@ otro elemento visual a la tarjeta (sin cohorte, porque el servicio de estadísti
 no respondió, el badge dice "Sin datos de comparación" y no lleva tooltip).
 
 El badge sale del delta % de la acción contra el promedio (`api_delta_pct()`, en
-`api/ayudantes.php`; `null` si no hay promedio útil): gris dentro de ±10%, verde si es
+`api/ayudantes/`; `null` si no hay promedio útil): gris dentro de ±10%, verde si es
 menor (más rápido, más barato) y rojo si es mayor. La franja se mide sobre el porcentaje
 **tal como se muestra** (entero, `formatPct`/`classifyDelta` en `formato.js`), así un
 badge que dice "+10%" nunca es rojo, ni uno que dice "0%" lleva signo.
@@ -344,10 +342,10 @@ visitas. Alcance deliberado:
 ## Base de datos: PostgreSQL
 
 El backend en vivo lee de PostgreSQL, no de los JSON (que quedan como artefacto
-legible + insumo del CSV para Java). `datos/esquema.sql` (catálogos: `monedas`,
+legible + insumo del CSV para Java). `datos/esquemas/esquema.sql` (catálogos: `monedas`,
 `paises`, `grupos_paises`/`grupo_pais`, `tipos_accion`, más `configuracion_alertas`
 y `filtros_guardados`, que no dependen de `usuarios`/`acciones`) y
-`datos/esquema-nucleo.sql` (`usuarios`, `administradores`, `acciones` y
+`datos/esquemas/esquema-nucleo.sql` (`usuarios`, `administradores`, `acciones` y
 `notas_acciones`, con `CHECK`/`FOREIGN KEY` según el tipo) son el DDL real que
 corre cada vez que se generan los datos —
 `datos/generador/cargar-postgres*.php`, orquestado desde `cargar-postgres.php`, dropea
@@ -376,7 +374,7 @@ configuración de alertas sobreviven a reiniciar. Recrearlo todo a propósito es
 después de cambiar una tabla que ya existe (solo se detectan tablas que faltan, no
 columnas nuevas) o la contraseña demo (`credenciales.php`).
 
-`datos/esquema-datos-ejemplo.sql` es aparte: un puñado de INSERT de ejemplo, para
+`datos/esquemas/esquema-datos-ejemplo.sql` es aparte: un puñado de INSERT de ejemplo, para
 mirar el esquema con datos sin correr el generador completo — el sistema no lo
 carga automáticamente. Va después de `esquema.sql` y `esquema-nucleo.sql`, en ese
 orden (tiene INSERT en tablas de los dos; solo con `esquema.sql` falla):
@@ -690,7 +688,7 @@ resolución (y que `/api/users/`, `/api/filtros/abc` o `/api/USERS` no resuelvan
 las únicas rutas con `'sesion'` sean esas tres, que cada función exista y reciba justo
 los argumentos de su ruta, y que ningún otro archivo escriba rutas.
 
-**Piezas compartidas** (`api/ayudantes.php`, un solo lugar cada una): `api_responder()`
+**Piezas compartidas** (`api/ayudantes/`, un solo lugar cada una): `api_responder()`
 serializa toda respuesta (JSON con el UTF-8 crudo; una bandera de `json_encode` olvidada
 en un endpoint ya fue una inconsistencia real), `api_cuerpo_json()` lee el cuerpo del
 pedido y devuelve siempre un array (vacío, mal formado o un JSON que no es un objeto dan
@@ -700,7 +698,7 @@ recorre `servidor-php/` para que ningún endpoint vuelva a armar lo suyo.
 
 **Errores.** Toda respuesta de error (4xx/5xx) es `{"error": "<texto en español>",
 "codigo": "<identificador>"}`, más datos propios del error si los hay (`retry_after`
-en el 429 de `/api/login`). Salen siempre por `api_error()` (`api/ayudantes.php`;
+en el 429 de `/api/login`). Salen siempre por `api_error()` (`api/ayudantes/`;
 `pruebas/php/api-error-test.php` exige que ningún endpoint arme el suyo a mano).
 `error` es para quien lee la respuesta a mano; `codigo` es estable y es lo que la
 interfaz traduce (ver "Idioma de la interfaz"): `no_autenticado` (401),

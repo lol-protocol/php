@@ -21,11 +21,11 @@ $error = en_schema_descartable($pdo, 'siembra_prueba', function () use ($pdo, $d
     $motivos['vacia'] = motivo_para_sembrar($pdo, $datos);
 
     foreach (['esquema.sql', 'esquema-nucleo.sql'] as $archivo) {
-        $pdo->exec((string) file_get_contents("$datos/$archivo"));
+        $pdo->exec((string) file_get_contents("$datos/esquemas/$archivo"));
     }
     $motivos['sin_acciones'] = motivo_para_sembrar($pdo, $datos);
 
-    $pdo->exec((string) file_get_contents("$datos/esquema-datos-ejemplo.sql"));
+    $pdo->exec((string) file_get_contents("$datos/esquemas/esquema-datos-ejemplo.sql"));
     $motivos['sembrada'] = motivo_para_sembrar($pdo, $datos);
 
     // Un esquema de una versión anterior: le falta una tabla que el código de hoy necesita.

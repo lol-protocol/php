@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/PedidoParalelo.php';
+
 /**
  * Cliente HTTP hacia el microservicio de estadísticas en Java (servicio-estadisticas-java).
  */
@@ -52,7 +54,7 @@ final class ClienteEstadisticas
             $urls[$type] = $this->baseUrl . '/stats?' . http_build_query(['type' => $type] + $universo->aQuery());
         }
 
-        [$cuerpos, $huboRespuesta] = self::pedirVarios($urls);
+        [$cuerpos, $huboRespuesta] = PedidoParalelo::pedir($urls);
 
         $fallidos = array_keys(array_filter($cuerpos, fn ($body) => $body === null));
         if ($fallidos !== [] && $huboRespuesta) {
@@ -63,7 +65,7 @@ final class ClienteEstadisticas
             // alguna conexión -- no para esperar a un servicio caído de verdad. Un
             // solo reintento para todo el lote, no uno por tipo.
             usleep(self::ESPERA_ENTRE_INTENTOS_MS * 1000);
-            [$reintento] = self::pedirVarios(array_intersect_key($urls, array_flip($fallidos)));
+            [$reintento] = PedidoParalelo::pedir(array_intersect_key($urls, array_flip($fallidos)));
             foreach ($reintento as $type => $body) {
                 if ($body !== null) {
                     $cuerpos[$type] = $body;
@@ -80,56 +82,5 @@ final class ClienteEstadisticas
             $decoded = json_decode($body, true);
             return is_array($decoded) ? $decoded : null;
         }, $cuerpos);
-    }
-
-    /**
-     * @param array<string,string> $urlsPorTipo
-     * @return array{0: array<string,?string>, 1: bool} Cuerpo por tipo (o null si falló) y si algún
-     *         tipo tuvo respuesta HTTP real (aunque no haya sido 200) -- eso es lo que distingue
-     *         "el servicio está caído/colgado del todo" de "este tipo puntual falló".
-     */
-    private static function pedirVarios(array $urlsPorTipo): array
-    {
-        $mh = curl_multi_init();
-        $handles = [];
-        foreach ($urlsPorTipo as $type => $url) {
-            $ch = curl_init($url);
-            curl_setopt_array($ch, [
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_TIMEOUT => 3,
-                CURLOPT_CONNECTTIMEOUT => 2,
-            ]);
-            curl_multi_add_handle($mh, $ch);
-            $handles[$type] = $ch;
-        }
-
-        $activos = null;
-        do {
-            $estado = curl_multi_exec($mh, $activos);
-        } while ($estado === CURLM_CALL_MULTI_PERFORM);
-        while ($activos && $estado === CURLM_OK) {
-            if (curl_multi_select($mh) === -1) {
-                usleep(10_000);
-            }
-            do {
-                $estado = curl_multi_exec($mh, $activos);
-            } while ($estado === CURLM_CALL_MULTI_PERFORM);
-        }
-
-        $cuerpos = [];
-        $huboRespuesta = false;
-        foreach ($handles as $type => $ch) {
-            $body = curl_multi_getcontent($ch);
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            if ($httpCode !== 0) {
-                $huboRespuesta = true;
-            }
-            $cuerpos[$type] = $httpCode === 200 ? $body : null;
-            curl_multi_remove_handle($mh, $ch);
-            curl_close($ch);
-        }
-        curl_multi_close($mh);
-
-        return [$cuerpos, $huboRespuesta];
     }
 }

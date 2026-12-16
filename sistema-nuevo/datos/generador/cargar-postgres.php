@@ -33,8 +33,8 @@ function cargar_en_postgres(
     // vuelven las tablas de antes y no queda la base vacía con las notas ya borradas.
     $pdo->beginTransaction();
     try {
-        $pdo->exec((string) file_get_contents($dataDir . '/esquema.sql'));
-        $pdo->exec((string) file_get_contents($dataDir . '/esquema-nucleo.sql'));
+        $pdo->exec((string) file_get_contents($dataDir . '/esquemas/esquema.sql'));
+        $pdo->exec((string) file_get_contents($dataDir . '/esquemas/esquema-nucleo.sql'));
         cargar_monedas($pdo, $rateToUsd);
         cargar_paises($pdo, $countryNames, $currencyByCountry, $offsetPorPais);
         cargar_grupos($pdo, $presets);

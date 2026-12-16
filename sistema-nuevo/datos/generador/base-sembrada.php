@@ -20,12 +20,12 @@ function motivo_para_sembrar(PDO $pdo, string $dirDatos): ?string
 {
     $esperadas = [];
     foreach (['esquema.sql', 'esquema-nucleo.sql'] as $archivo) {
-        preg_match_all('/^\s*CREATE\s+TABLE\s+([a-z_][a-z0-9_]*)/im', (string) file_get_contents("$dirDatos/$archivo"), $coincidencias);
+        preg_match_all('/^\s*CREATE\s+TABLE\s+([a-z_][a-z0-9_]*)/im', (string) file_get_contents("$dirDatos/esquemas/$archivo"), $coincidencias);
         $esperadas = [...$esperadas, ...$coincidencias[1]];
     }
     if ($esperadas === []) {
         // Mejor fallar fuerte que decidir "está vacía" y recrear (o "está bien") sin saber.
-        throw new RuntimeException("No se encontró ningún CREATE TABLE en $dirDatos/esquema*.sql");
+        throw new RuntimeException("No se encontró ningún CREATE TABLE en $dirDatos/esquemas/esquema*.sql");
     }
 
     $existe = $pdo->prepare('SELECT to_regclass(?)');

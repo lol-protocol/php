@@ -1,14 +1,13 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	.class	1	1	Otro			no	no		n/a	📄
-README.md	Backoffice de actividad de usuarios	803	703	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
-datos/acciones-crudas.json	"Log ""crudo"": formatos inconsistentes a propósito"	9977	9977	JSON			no	no		n/a	📄
-datos/acciones-planas.csv	Igual que acciones.json pero desnormalizado, para Java	802	802	CSV			no	no		n/a	📄
-datos/acciones.json	Log saneado (esquema canónico), en flujos por usuario	16022	16022	JSON			no	no		n/a	📄
+README.md	Backoffice de actividad de usuarios	801	701	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
+datos/catalogos/grupos-de-paises.json		254	254	JSON			no	no		n/a	📄
+datos/catalogos/monedas.json		149	149	JSON			no	no		n/a	📄
 datos/ejemplos/muestra-antes-despues.json	Muestra de lo que hace el saneador: registros crudos y cómo quedan ya canónicos	181	181	JSON			no	no		n/a	📄
 datos/ejemplos/peticiones-api.http	Ejemplos de uso de la API del backoffice -- todos los endpoints, en orden.	149	82	HTTP			sí	no		n/a	📄
-datos/esquema-datos-ejemplo.sql	Filas de ejemplo, van después de esquema*.sql (no las carga el sistema)	58	42	SQL		100	sí	no		sí	💬🧪
-datos/esquema-nucleo.sql	DDL PostgreSQL: usuarios, administradores, acciones	82	53	SQL		100	sí	no		sí	💬🧪
-datos/esquema.sql	DDL PostgreSQL: catálogos (monedas, países, grupos, tipos)	78	60	SQL		100	sí	no		sí	💬🧪
+datos/esquemas/esquema-datos-ejemplo.sql	Datos de ejemplo para esquema.sql + esquema-nucleo.sql: hay que cargar los dos,	58	42	SQL		100	sí	no		sí	💬🧪
+datos/esquemas/esquema-nucleo.sql	Esquema PostgreSQL: entidades núcleo. Se corre después de esquema.sql	82	53	SQL		100	sí	no		sí	💬🧪
+datos/esquemas/esquema.sql	Esquema PostgreSQL: catálogos (de los que todo lo demás depende). Lo carga	78	60	SQL		100	sí	no		sí	💬🧪
 datos/generador/ayudantes.php	Utilidades de azar compartidas por el resto del generador.	24	18	PHP		90	sí	no		sí	💬🧪📏
 datos/generador/base-sembrada.php	¿Hace falta sembrar la base? Sembrar es destructivo: esquema.sql y esquema-nucleo.sql	64	42	PHP		100	sí	no		sí	💬🧪
 datos/generador/cargar-postgres-catalogos.php	(auto) define cargar_monedas, cargar_paises, cargar_grupos, cargar_tipos_accion	60	50	PHP		100	sí	no		sí	💬🧪
@@ -30,11 +29,12 @@ datos/generador/nombres.php	Pila de nombres/apellidos y distribución de género
 datos/generador/sanear-acciones.php	Pasa todas las acciones crudas por el saneador (saneador.php) y arma el	43	32	PHP		100	sí	no		sí	💬🧪
 datos/generador/tipos-accion.php	Catálogo de tipos de acción: etiqueta, duración base, y la ruta/archivo del	34	23	PHP		90	sí	no		sí	💬🧪📏
 datos/generador/validar-catalogos.php	Todo país que aparece en un preset de grupo tiene que existir en	37	26	PHP		65	sí	no		no	💬📏
-datos/generar-datos-semilla.php	Orquesta la generación (requiere generador/*.php);	103	75	PHP		100	sí	no		sí	💬🧪
-datos/grupos-de-paises.json	Presets de grupos de países + catálogo de países	254	254	JSON			no	no		n/a	📄
-datos/monedas.json	Moneda por país + cotización fija frente al USD	149	149	JSON			no	no		n/a	📄
+datos/generar-datos-semilla.php	Orquesta la generación (requiere generador/*.php);	104	76	PHP		100	sí	no		sí	💬🧪
 datos/sembrar-si-falta.php	Lo mismo, pero solo si la base no está sembrada	18	6	PHP		90	sí	no		sí	💬🧪📏
-datos/usuarios.json	60 usuarios sintéticos (país, edad, género, nombre)	422	422	JSON			no	no		n/a	📄
+datos/semilla/acciones-crudas.json		9977	9977	JSON			no	no		n/a	📄
+datos/semilla/acciones-planas.csv		802	802	CSV			no	no		n/a	📄
+datos/semilla/acciones.json		16022	16022	JSON			no	no		n/a	📄
+datos/semilla/usuarios.json		422	422	JSON			no	no		n/a	📄
 ejecutar.sh	Levanta PostgreSQL, siembra los datos si faltan y los 3	61	38	Shell	bash	100	sí	no		sí	💬🧪
 interfaz/css/alertas.css	Panel de alertas proactivas: usuarios con IPs fuera de su país declarado.	132	113	CSS		80	sí	no		sí	💬🧪📏
 interfaz/css/badges.css	Badges de comparación (mejor/peor/≈ promedio que el universo elegido).	39	33	CSS		75	sí	no		no	💬
@@ -158,7 +158,7 @@ servicio-estadisticas-java/ServicioEstadisticas.java	main(): carga el CSV, arran
 servicio-estadisticas-java/UtilHttp.java	Parseo de query string, escape JSON, respuesta HTTP	79	65	Java		75	sí	no		no	💬
 servidor-php/codigo/AlmacenAcciones.php	Acciones de un usuario: paginado, filtro por tipo,	101	76	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/AlmacenAdministradores.php	Credenciales de los administradores del panel (login).	20	14	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/AlmacenAlertas.php	Las dos reglas de alerta (IP fuera del país, cambio de país	162	110	PHP		80	sí	no		sí	💬🧪📏
+servidor-php/codigo/AlmacenAlertas.php	Las dos reglas de alerta (IP fuera del país, cambio de país	55	33	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/AlmacenConfiguracion.php	Config de alertas (habilitadas/umbral), clave-valor	49	38	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/AlmacenDatos.php	Usuarios (paginado/buscable) y grupos de países	84	59	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/AlmacenFiltros.php	CRUD de combinaciones de filtro guardadas	43	34	PHP		100	sí	no		sí	💬🧪
@@ -166,14 +166,21 @@ servidor-php/codigo/AlmacenIntentosLogin.php	Rate limiting de /api/login por IP	
 servidor-php/codigo/AlmacenKpis.php	Métricas agregadas del dashboard inicial	72	49	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/AlmacenNotas.php	Notas por acción (guardar es upsert, texto vacío borra)	38	31	PHP		85	no	no		sí	🧪
 servidor-php/codigo/AlmacenRegistroNotas.php	Registro de cada guardado de nota (quién, cuándo, qué decidió el filtro)	44	26	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/ClienteEstadisticas.php	Llama al servicio de estadísticas por HTTP	135	84	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/ClienteEstadisticas.php	Llama al servicio de estadísticas por HTTP	86	44	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/ConexionBd.php	Singleton PDO hacia PostgreSQL	35	22	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/FiltroNotas.php	Pasa una nota por el filtro de ../defamatory-content-review	44	25	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/PedidoParalelo.php	Varios GET en paralelo con curl_multi, para que un servicio colgado cueste un solo timeout (~3 s) y no uno por pedido.	61	45	PHP		75	sí	no		no	💬
 servidor-php/codigo/Universo.php	Contra quién se compara: países, edad, género y el usuario excluido	39	23	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/alertas/FormaAlerta.php	La forma que comparten las dos alertas: cuántos eventos hay en total y de cuántos usuarios, y el top de usuarios.	32	18	PHP		65	sí	no		no	💬📏
+servidor-php/codigo/alertas/ReglaCambioDePais.php	(auto) define ReglaCambioDePais	82	59	PHP		75	sí	no		no	💬
+servidor-php/codigo/alertas/ReglaIpFueraDelPais.php	(auto) define ReglaIpFueraDelPais	51	36	PHP		75	sí	no		no	💬
 servidor-php/codigo/api.php	Punto de entrada de los endpoints (ver api/)	22	13	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/api/alertas-config.php	(auto) define api_alertas_config	47	37	PHP		60	no	no		no	
 servidor-php/codigo/api/alertas.php	Endpoint: /api/alerts. Anomalías proactivas según configuración. Cada tipo habilitado llega bajo el mismo id que en	26	15	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/api/ayudantes.php	Funciones de apoyo compartidas por los endpoints: respuestas, errores, cuerpo del pedido, CSRF/método, deltas, presets de país.	173	106	PHP		80	sí	no		sí	💬🧪📏
+servidor-php/codigo/api/ayudantes.php	Funciones de apoyo compartidas por los endpoints: respuestas, errores, cuerpo del pedido, CSRF/método, deltas, presets de país.	12	4	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/api/ayudantes/alcance.php	Deltas contra el promedio y los presets de país (el «alcance» de un universo).	66	44	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/api/ayudantes/consulta.php	Cómo se lee la query de un pedido y la paginación que se devuelve.	41	20	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/api/ayudantes/respuestas.php	Cómo responde la API: JSON, errores, método, CSRF y cuerpo del pedido.	76	44	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/api/filtros.php	Valida el cuerpo de POST /api/filtros. Devuelve los valores listos para guardar, o el primer error como	105	83	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/api/interruptores.php	Qué partes de la API puede apagar el equipo con los interruptores del repositorio (`interruptores/`).	101	64	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/api/kpis.php	Endpoint: /api/kpis. Métricas agregadas para el dashboard inicial.	11	6	PHP		90	sí	no		sí	💬🧪📏
