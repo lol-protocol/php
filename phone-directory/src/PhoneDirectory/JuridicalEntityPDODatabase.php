@@ -2,7 +2,9 @@
 
 namespace PhoneDirectory;
 
+use PhoneDirectory\Database\BusinessRows;
 use PhoneDirectory\Database\EntityPDODatabase;
+use PhoneDirectory\Database\PublishableMarks;
 use PhoneDirectory\Entity\JuridicalEntity;
 
 /**
@@ -12,6 +14,9 @@ use PhoneDirectory\Entity\JuridicalEntity;
  */
 class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalEntityDatabaseInterface
 {
+    use BusinessRows;
+    use PublishableMarks;
+
     private const TABLE_NAME = 'juridical_entities';
 
     private const BASE_COLUMNS = [
@@ -201,57 +206,6 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
     }
 
     /**
-     * Says that this business may be shown to a visitor although its name holds a given name ("Farmacia Rosa",
-     * "Hotel Azucena": a flower), which Privacy would otherwise hide as a living person's. A wrong mark
-     * publishes a living person's name, address and phone number, so it asks for what a second person needs to
-     * check it: where it was checked ($evidence: the business's registration, a sign, a directory's own text).
-     *
-     * Only the owner of the database can do this: a database opened for visitors refuses. insert() and update()
-     * never touch the mark.
-     *
-     * @return bool false when there is no such business
-     * @throws \LogicException If this database was opened for visitors
-     * @throws \InvalidArgumentException If $evidence is empty or too long
-     */
-    public function markPublishable(int $id, string $evidence): bool
-    {
-        $this->requireOwner('mark a business publishable');
-        $evidence = $this->checkedEvidence($evidence, 'Say where it was checked that this is not a person\'s name (the registration, a sign): without it nobody can check the mark');
-        $this->validateEntityId($id);
-
-        return $this->updateColumns($id, ['publishable_evidence' => $evidence]);
-    }
-
-    /**
-     * Takes the mark back: the business goes back to being judged by its name.
-     *
-     * @return bool false when there is no such business
-     * @throws \LogicException If this database was opened for visitors
-     */
-    public function clearPublishable(int $id): bool
-    {
-        $this->requireOwner('take back a publishable mark');
-        $this->validateEntityId($id);
-
-        return $this->updateColumns($id, ['publishable_evidence' => null]);
-    }
-
-    /**
-     * Where it was checked that this business is not a person's name, or null when it is not marked. The text is
-     * not part of the entity, so it is only for the owner.
-     *
-     * @throws \LogicException If this database was opened for visitors
-     */
-    public function getPublishableEvidence(int $id): ?string
-    {
-        $this->requireOwner('read the evidence of a publishable mark');
-
-        $row = $this->findOneById($id);
-
-        return isset($row['publishable_evidence']) ? (string) $row['publishable_evidence'] : null;
-    }
-
-    /**
      * @param array{businessName?: string, street?: string, phone?: string, businessType?: string} $criteria
      * @return list<JuridicalEntity>
      */
@@ -293,48 +247,4 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
     {
         return $this->privacy->filterBusinesses(array_map([$this, 'rowToEntity'], $rows));
     }
-
-    /** @param Row $row */
-    protected function rowToEntity(array $row): JuridicalEntity
-    {
-        $entity = new JuridicalEntity(
-            businessName: $row['business_name'],
-            street: $row['street'],
-            legalName: $row['legal_name'],
-            businessType: $row['business_type'],
-            phoneNumber: $row['phone_number'],
-            id: (int) $row['id'],
-            recordDate: new \DateTime($row['record_date']),
-            countryCode: $row['country_code'] ?? $this->getDefaultCountryCode(),
-            sourceDirectoryId: $row['source_directory_id'] ?? null,
-            sourceLine: isset($row['source_line']) ? (int) $row['source_line'] : null
-        );
-
-        return isset($row['publishable_evidence']) ? $entity->withPublishable(true) : $entity;
-    }
-
-    /** @return SqlParams */
-    private function entityParams(JuridicalEntity $entity): array
-    {
-        return [
-            ':businessName' => $entity->getBusinessName(),
-            ':legalName' => $entity->getLegalName(),
-            ':street' => $entity->getStreet(),
-            ':phoneNumber' => $entity->getPhoneNumber(),
-            ':businessType' => $entity->getBusinessType(),
-            ':countryCode' => $entity->getCountryCode(),
-            ':sourceDirectoryId' => $entity->getSourceDirectoryId(),
-            ':sourceLine' => $entity->getSourceLine(),
-        ] + $this->foldedSearchParams($entity);
-    }
-
-    /** @return SqlParams */
-    private function foldedSearchParams(JuridicalEntity $entity): array
-    {
-        return [
-            ':businessNameFolded' => $this->fold($entity->getBusinessName()),
-            ':streetFolded' => $this->fold($entity->getStreet()),
-        ];
-    }
-
 }

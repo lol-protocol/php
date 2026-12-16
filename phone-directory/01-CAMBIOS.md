@@ -46,3 +46,9 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🐞 P1 · `PhoneDirectoryParser::parseContent()` llamado dos veces devolvía las entradas (y dejaba los errores) del texto anterior sumados a las nuevas; `parseFile()` y el parser multilingüe sí partían de cero. Ahora `parseContent()` también (prueba nueva, falla antes del arreglo).
 - ♻️ P2 · `RecordFinalizer` (nuevo): convierte un registro en persona, negocio o error de parsing; `MultiLanguagePhoneDirectoryParser` baja de 378 a 297 líneas. El parser multilingüe además saca `singleLineRecord()` del bucle de lectura.
 - ♻️ P3 · `BatchedEntries` (trait): el tamaño de lote y el corte en lotes, que estaban copiados en los dos parsers.
+
+## 🧱 Revisión y modularización (ronda 5: los archivos que quedaban)
+- ♻️ M1 · `SingleLineEntrySplitter` (246 → 99 líneas) reparte sus dos estrategias en `FieldSplitter` (por campos, ahora en pasos con nombre) y `DigitBoundarySplitter` (por la primera cifra), y sus utilidades en `LineText`. Mismo comportamiento: corpus de paridad, Python y Java sin cambios.
+- ♻️ M2 · `WordListSync` (241 → 105 líneas): el texto de las regiones generadas pasa a `PhpWordLists`, `PythonWordLists` y `JavaWordLists`. `generar-palabras.php --comprobar` sigue al día (salida idéntica byte a byte).
+- ♻️ M3 · `JuridicalEntityPDODatabase` (340 → 250 líneas) saca `PublishableMarks` y `BusinessRows`, como `PhoneDirectoryPDODatabase` sacó `DeathMarks` y `EntryRows`.
+- ♻️ M4 · `Privacy`: `tooRecent()` y `catalogDirectories()` sustituyen tres comprobaciones del año y dos bucles casi iguales; las reglas de privacidad no cambian.

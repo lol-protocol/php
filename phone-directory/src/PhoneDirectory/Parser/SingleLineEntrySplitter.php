@@ -27,8 +27,6 @@ namespace PhoneDirectory\Parser;
  */
 final class SingleLineEntrySplitter
 {
-    private const LEADER_CHARS = " \t\n\r\0\x0B.,-\xE2\x80\x93\xE2\x80\x94"; // includes en dash/em dash (UTF-8)
-
     // Requires at least 2 literal dots for a "dot leader" (so "Mrs. John" and "St. Louis" don't split on
     // their single abbreviation period) and at least 2 literal spaces or dashes for those to count either.
     // A pipe or a semicolon between fields (a spreadsheet exported as text) separates them too.
@@ -67,13 +65,13 @@ final class SingleLineEntrySplitter
         $fields = array_map('trim', preg_split(self::FIELD_DELIMITER, $line, -1, PREG_SPLIT_NO_EMPTY) ?: []);
 
         if (count($fields) >= 2) {
-            $result = self::splitByFields($fields, $looksLikeStreet, $language);
+            $result = FieldSplitter::split($fields, $looksLikeStreet, $language);
             if ($result !== null) {
                 return $result;
             }
         }
 
-        $result = self::splitByDigitBoundary($line, $looksLikeStreet, $language, $streetStart);
+        $result = DigitBoundarySplitter::split($line, $looksLikeStreet, $language, $streetStart);
         if ($result !== null) {
             $result['name'] = self::assumeSurnameFirst($result['name'], $surnameWordCount);
         }
@@ -97,150 +95,5 @@ final class SingleLineEntrySplitter
         $given = implode(' ', array_slice($words, $surnameWordCount));
 
         return "{$surname}, {$given}";
-    }
-
-    /**
-     * @param string[] $fields
-     * @return SplitEntry|null
-     */
-    private static function splitByFields(array $fields, callable $looksLikeStreet, ?string $language): ?array
-    {
-        $phone = null;
-        foreach ($fields as $field) {
-            if (PhonePattern::isOnlyAPhoneNumber($field, $language)) {
-                $phone = $field;
-                break;
-            }
-        }
-
-        $streetIndex = null;
-        foreach ($fields as $i => $field) {
-            if ($field !== $phone && $looksLikeStreet($field)) {
-                $streetIndex = $i;
-                break;
-            }
-        }
-
-        // No field alone reads as a street by its marker word; fall back to the first field that at
-        // least starts with a digit (a street number with no recognized street-type word).
-        if ($streetIndex === null) {
-            foreach ($fields as $i => $field) {
-                if ($field !== $phone && preg_match('/^\d/u', $field)) {
-                    $streetIndex = $i;
-                    break;
-                }
-            }
-        }
-
-        // A street field is only meaningful with a name field before it in the same record.
-        if ($streetIndex === null || $streetIndex === 0) {
-            return null;
-        }
-
-        $nameFields = [];
-        foreach ($fields as $i => $field) {
-            if ($i < $streetIndex && $field !== $phone) {
-                $nameFields[] = $field;
-            }
-        }
-
-        $name = implode(', ', $nameFields);
-        $street = $fields[$streetIndex];
-
-        // A name with no letters is a house number cut off by its comma ("12, rue de la Paix"), not a name; nor
-        // is one with only a number and its suffix ("12 bis, rue de la Paix").
-        if (!self::hasLetter($name) || preg_match('/^\d+\s*(?:bis|ter|quater)?$/iu', $name) === 1 || $street === '') {
-            return null;
-        }
-
-        // A phone at the end of the street field ("Calle Mayor 12 91 234 56 78", after "GARCÍA LÓPEZ, Juan"):
-        // the line had commas, but not around the phone.
-        if ($phone === null && preg_match(PhonePattern::regexFor($language), $street, $m, PREG_OFFSET_CAPTURE) === 1
-            && $m[0][1] + strlen($m[0][0]) === strlen($street) && trim(substr($street, 0, $m[0][1])) !== '') {
-            $phone = $m[0][0];
-            $street = trim(substr($street, 0, $m[0][1]));
-        }
-
-        // Where the house number comes last, a lone word before the street word ("Juan Calle Mayor 12", after
-        // "GARCÍA LÓPEZ,") is the rest of the name.
-        if (in_array($language, StreetRules::NUMBER_LAST_LANGUAGES, true)
-            && preg_match('/^(\p{L}+)\s+(\S.*)$/u', $street, $parts) === 1
-            && !$looksLikeStreet($parts[1]) && StreetRules::hasStreetWord($parts[2], $language)) {
-            $name .= ', ' . $parts[1];
-            $street = $parts[2];
-        }
-
-        // Where the house number comes first, a "street" field that opens with words before its number
-        // ("John 12 Oak Street 555-123-4567", after "SMITH,") holds the rest of the name too: the digit boundary
-        // splits it right.
-        if (!in_array($language, StreetRules::NUMBER_LAST_LANGUAGES, true)
-            && preg_match('/^([^\d]*\p{L}[^\d]*)\d/u', $street, $before) === 1
-            && !$looksLikeStreet($before[1])) {
-            return null;
-        }
-
-        return ['name' => $name, 'street' => $street, 'phone' => $phone];
-    }
-
-    /**
-     * @param (callable(string): ?int)|null $streetStart
-     * @return SplitEntry|null
-     */
-    private static function splitByDigitBoundary(string $line, callable $looksLikeStreet, ?string $language, ?callable $streetStart): ?array
-    {
-        $rest = $line;
-        $phone = null;
-
-        if (preg_match(PhonePattern::regexFor($language), $line, $match, PREG_OFFSET_CAPTURE)) {
-            $phone = $match[0][0];
-            $offset = $match[0][1];
-            // A line that opens with the phone ("555-123-4567 ext. 12") is the end of a record, not a whole one.
-            if (!self::hasLetter(substr($line, 0, $offset))) {
-                return null;
-            }
-            $rest = substr($line, 0, $offset) . substr($line, $offset + strlen($phone));
-        }
-
-        if (!preg_match('/\d.*/us', $rest, $tail, PREG_OFFSET_CAPTURE)) {
-            return null;
-        }
-
-        $name = self::trimLeaders(substr($rest, 0, $tail[0][1]));
-        $street = self::trimLeaders($tail[0][0]);
-
-        $cut = $streetStart !== null && $name !== '' ? $streetStart($name) : null;
-        if ($cut !== null && $cut > 0 && $cut < strlen($name)) {
-            $street = substr($name, $cut) . ' ' . $street;
-            $name = self::trimLeaders(substr($name, 0, $cut));
-        }
-
-        if ($name === '' || $street === '') {
-            return null;
-        }
-
-        // With no phone and no recognized street word, a bare "word + number" is too ambiguous to split
-        // out of its surrounding lines (it could be a continuation line, not a self-contained record).
-        if ($phone === null && !$looksLikeStreet($street)) {
-            return null;
-        }
-
-        return ['name' => $name, 'street' => $street, 'phone' => $phone];
-    }
-
-    private static function hasLetter(string $text): bool
-    {
-        return preg_match('/\p{L}/u', $text) === 1;
-    }
-
-    /**
-     * Trims the leaders from both ends by character, not by byte: the en dash and em dash are three bytes each,
-     * and trim() on the bytes also cut the first two of a character like the typographic apostrophe (E2 80 99),
-     * leaving invalid UTF-8 that crashed the name split.
-     */
-    private static function trimLeaders(string $text): string
-    {
-        $trimmed = preg_replace('/^[\s\0.,\-\x{2013}\x{2014}]+|[\s\0.,\-\x{2013}\x{2014}]+$/u', '', $text);
-
-        return $trimmed ?? trim($text, self::LEADER_CHARS);
     }
 }
