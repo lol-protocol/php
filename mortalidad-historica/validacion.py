@@ -12,8 +12,8 @@ def validar():
     paises = validar_paises(error)
     causas = validar_causas_modernas(error)
     datos = {
-        "paises": [],
-        "causas_modernas": [],
+        "paises": leer_csv(DATOS / "paises.csv")[1],
+        "causas_modernas": leer_csv(DATOS / "causas_modernas.csv")[1],
         "causas_historicas": validar_causas_historicas(error, causas),
         "epidemias": validar_epidemias(error, causas, paises),
         "hereditarias": validar_hereditarias(error),
@@ -24,8 +24,6 @@ def validar():
         "revisiones": validar_revisiones(error),
         "esperanza_vida": validar_esperanza_vida(error, paises),
     }
-    datos["causas_modernas"] = leer_csv(DATOS / "causas_modernas.csv")[1]
-    datos["paises"] = leer_csv(DATOS / "paises.csv")[1]
     return error.lista, datos
 
 

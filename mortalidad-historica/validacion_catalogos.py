@@ -4,7 +4,7 @@ from comun import (
     CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, escritura_coherente, RE_CIE10, RE_MONDO, RE_PAIS,
     REGIONES,
 )
-from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer
+from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer, _nombres_es_en, _sin_repetir, _uno_de
 
 
 def validar_paises(error):
@@ -16,13 +16,10 @@ def validar_paises(error):
     for i, f in enumerate(filas, start=2):
         if not RE_PAIS.match(f["codigo"]):
             error("paises", i, f"codigo «{f['codigo']}» debe ser un ISO alfa-2 en mayúsculas")
-        if f["codigo"] in vistos:
-            error("paises", i, f"codigo «{f['codigo']}» repetido (ya está en la fila {vistos[f['codigo']]})")
-        vistos.setdefault(f["codigo"], i)
+        _sin_repetir("paises", i, error, f"codigo «{f['codigo']}»", vistos, f["codigo"])
         if not f["nombre"].strip():
             error("paises", i, "falta el nombre")
-        if f["region"] not in REGIONES:
-            error("paises", i, f"region «{f['region']}»: debe ser una de {REGIONES}")
+        _uno_de("paises", i, error, "region", f["region"], REGIONES, femenino=True)
     return {f["codigo"]: f["region"] for f in filas}
 
 
@@ -32,10 +29,8 @@ def validar_causas_modernas(error):
         return set()
     ids = _ids_unicos("causas_modernas", filas, error)
     for i, f in enumerate(filas, start=2):
-        if not f["nombre_spa"].strip() or not f["nombre_eng"].strip():
-            error("causas_modernas", i, "faltan los nombres en español o en inglés")
-        if f["grupo"] not in GRUPOS_CAUSA:
-            error("causas_modernas", i, f"grupo «{f['grupo']}»: debe ser uno de {GRUPOS_CAUSA}")
+        _nombres_es_en("causas_modernas", i, f, error)
+        _uno_de("causas_modernas", i, error, "grupo", f["grupo"], GRUPOS_CAUSA)
         for codigo in f["cie10"].split(";"):
             if not RE_CIE10.match(codigo):
                 error("causas_modernas", i, f"cie10 «{codigo}» no tiene la forma A00 ni A00.0")
@@ -56,8 +51,7 @@ def validar_causas_historicas(error, causas):
             error("causas_historicas", i, f"el término «{f['termino']}» no está escrito en la escritura de su idioma ({f['idioma']}): ¿idioma mal puesto?")
         if f["causa_id"] not in causas:
             error("causas_historicas", i, f"causa_id «{f['causa_id']}» no está en causas_modernas.csv")
-        if f["confianza"] not in CONFIANZAS:
-            error("causas_historicas", i, f"confianza «{f['confianza']}»: debe ser una de {CONFIANZAS}")
+        _uno_de("causas_historicas", i, error, "confianza", f["confianza"], CONFIANZAS, femenino=True)
         _anios("causas_historicas", i, f, error, desde_obligatorio=False)
         _estado_y_fuente("causas_historicas", i, f, error)
         clave = (f["termino"].strip().casefold(), f["idioma"], f["causa_id"])
@@ -73,10 +67,8 @@ def validar_hereditarias(error):
         return []
     _ids_unicos("hereditarias", filas, error)
     for i, f in enumerate(filas, start=2):
-        if not f["nombre_spa"].strip() or not f["nombre_eng"].strip():
-            error("hereditarias", i, "faltan los nombres en español o en inglés")
-        if f["herencia"] not in HERENCIAS:
-            error("hereditarias", i, f"herencia «{f['herencia']}»: debe ser una de {HERENCIAS}")
+        _nombres_es_en("hereditarias", i, f, error)
+        _uno_de("hereditarias", i, error, "herencia", f["herencia"], HERENCIAS, femenino=True)
         if f["omim"] and not (f["omim"].isdigit() and len(f["omim"]) == 6):
             error("hereditarias", i, f"omim «{f['omim']}» debe tener 6 dígitos")
         if f["mondo"] and not RE_MONDO.match(f["mondo"]):
@@ -85,8 +77,7 @@ def validar_hereditarias(error):
             error("hereditarias", i, "un código OMIM sin su término MONDO no está verificado (ver «Enfermedades hereditarias»)")
         if not f["frecuencia_mayor_en"].strip():
             error("hereditarias", i, "falta frecuencia_mayor_en (di «todas las poblaciones» si es el caso)")
-        if f["inicio_tipico"] not in INICIOS:
-            error("hereditarias", i, f"inicio_tipico «{f['inicio_tipico']}»: debe ser uno de {INICIOS}")
+        _uno_de("hereditarias", i, error, "inicio_tipico", f["inicio_tipico"], INICIOS)
         _estado_y_fuente("hereditarias", i, f, error)
     return filas
 
@@ -105,9 +96,7 @@ def validar_hitos(error, paises):
             error("hitos_registro", i, f"desde «{f['desde']}» no es un año")
         _estado_y_fuente("hitos_registro", i, f, error)
         clave = (f["codigo"], f["tipo"])
-        if clave in vistos:
-            error("hitos_registro", i, f"{clave} repetido (ya está en la fila {vistos[clave]})")
-        vistos.setdefault(clave, i)
+        _sin_repetir("hitos_registro", i, error, clave, vistos, clave)
     return filas
 
 
