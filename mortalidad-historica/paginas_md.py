@@ -1,6 +1,6 @@
 """Las páginas Markdown: la de cada idioma, su índice y la tabla de epidemias."""
 from collections import Counter
-from comun import CAUSAS_DELICADAS, IDIOMAS, cie10_compacto
+from comun import ENCABEZADO_GENERADO, CAUSAS_DELICADAS, IDIOMAS, cie10_compacto, exportados
 
 
 def pagina_idioma(codigo, datos):
@@ -11,7 +11,7 @@ def pagina_idioma(codigo, datos):
     lineas = [
         f"# Causas de defunción históricas: {nombre} ({propio}, `{codigo}`)",
         "",
-        "<!-- Generado por generar_tabla.py: no lo edites a mano. -->",
+        ENCABEZADO_GENERADO,
         "",
         "> **Borrador.** Lo escribió un asistente de IA y **no ha pasado por una revisión humana ni se prevé una revisión"
         " por hablantes nativos**. Cada término"
@@ -63,7 +63,7 @@ def indice_idiomas(datos):
     lineas = [
         "# Glosario de causas de defunción por idioma",
         "",
-        "<!-- Generado por generar_tabla.py: no lo edites a mano. -->",
+        ENCABEZADO_GENERADO,
         "",
         "Una página por idioma, con el código ISO 639-3. Los términos son un **borrador de IA sin revisión humana, y no se prevé una revisión nativa**.",
         "",
@@ -81,7 +81,7 @@ def tabla_epidemias(datos):
     lineas = [
         "# Epidemias y pandemias",
         "",
-        "<!-- Generado por generar_tabla.py: no lo edites a mano. -->",
+        ENCABEZADO_GENERADO,
         "",
         "En orden cronológico. **Salvo las filas `verificado`, es un borrador de memoria sin comprobar contra una fuente:** "
         "las fechas y las cifras son órdenes de magnitud para saber qué pudo pasar en un año y un lugar, no datos para citar. "
@@ -108,4 +108,4 @@ def tabla_epidemias(datos):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

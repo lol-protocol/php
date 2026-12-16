@@ -10,28 +10,13 @@ en el README.
 """
 import json
 import sys
-from comun import (
-    CALIDADES, CAUSAS_DELICADAS, CONFIANZAS, DATOS, ESTADOS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, POR_IDIOMA, RAIZ,
-    RE_FECHA, RESULTADOS_REVISION, cie10_compacto, escritura_coherente, huella,
-    RE_CIE10, RE_ID, RE_MONDO, RE_PAIS, REGIONES, SEXOS, leer_csv,
-)
+from comun import DATOS, IDIOMAS, POR_IDIOMA, RAIZ
 from paginas_md import indice_idiomas, pagina_idioma, tabla_epidemias
 from resumen_readme import con_resumen
 from revisiones_md import informe_revisiones
 from validacion import validar
 from vectores_json import vectores
 from vista_html import vista
-from validacion_base import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from validacion_catalogos import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from validacion_epidemias import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from validacion_series import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from validacion import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from paginas_md import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from revisiones_md import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from vectores_json import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from vista_html import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from resumen_readme import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer, _numero  # noqa: F401  (privados: los usan las pruebas)
 
 
 VECTORES = DATOS / "vectores.json"

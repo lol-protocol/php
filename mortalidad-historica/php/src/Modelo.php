@@ -7,6 +7,8 @@ namespace MortalidadHistorica;
 use InvalidArgumentException;
 use RuntimeException;
 
+require_once __DIR__ . '/Csv.php';
+
 /**
  * Port a PHP de modelo.py: el modelo log-cuadrático de mortalidad de Wilmoth et al. (2012), que arma una tabla de vida
  * completa desde la mortalidad de 0 a 5 años y la esperanza de vida al nacer, con los coeficientes de
@@ -45,22 +47,9 @@ final class Modelo
         if (isset($this->coeficientes[$sexo])) {
             return $this->coeficientes[$sexo];
         }
-        $ruta = "{$this->carpetaDeDatos}/modelo_logcuadratico.csv";
-        $f = @fopen($ruta, 'rb');
-        if ($f === false) {
-            throw new RuntimeException("No se pudo abrir $ruta");
-        }
-        $cabecera = fgetcsv($f, 0, ',', '"', '');
-        if ($cabecera === false || in_array(null, $cabecera, true)) {
-            throw new RuntimeException("$ruta no tiene una cabecera válida");
-        }
         $ax = $bx = $cx = $vx = [];
         $edades = [];
-        while (($c = fgetcsv($f, 0, ',', '"', '')) !== false) {
-            if ($c === [null]) {
-                continue;
-            }
-            $fila = array_combine($cabecera, array_map(fn (?string $v): string => (string) $v, $c));
+        foreach (Csv::filas("{$this->carpetaDeDatos}/modelo_logcuadratico.csv") as $fila) {
             if ($fila['sexo'] === $sexo) {
                 $edades[] = (int) $fila['edad'];
                 $ax[] = (float) $fila['ax'];
@@ -69,7 +58,6 @@ final class Modelo
                 $vx[] = (float) $fila['vx'];
             }
         }
-        fclose($f);
         if ($edades !== self::EDADES) {
             throw new RuntimeException("modelo_logcuadratico.csv no tiene los 24 grupos de edad para el sexo $sexo");
         }
