@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../servidor-php/codigo/ConexionBd.php';
+require_once __DIR__ . '/../../servidor-php/codigo/cargador.php';
+use SistemaNuevo\Datos\ConexionBd;
 require_once __DIR__ . '/cargar-postgres-catalogos.php';
 require_once __DIR__ . '/cargar-postgres-nucleo.php';
 
@@ -33,8 +34,8 @@ function cargar_en_postgres(
     // vuelven las tablas de antes y no queda la base vacía con las notas ya borradas.
     $pdo->beginTransaction();
     try {
-        $pdo->exec((string) file_get_contents($dataDir . '/esquema.sql'));
-        $pdo->exec((string) file_get_contents($dataDir . '/esquema-nucleo.sql'));
+        $pdo->exec((string) file_get_contents($dataDir . '/esquemas/esquema.sql'));
+        $pdo->exec((string) file_get_contents($dataDir . '/esquemas/esquema-nucleo.sql'));
         cargar_monedas($pdo, $rateToUsd);
         cargar_paises($pdo, $countryNames, $currencyByCountry, $offsetPorPais);
         cargar_grupos($pdo, $presets);

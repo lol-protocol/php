@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Saneador\Accion;
+
 /**
  * Pasa todas las acciones crudas por el saneador (saneador.php) y arma el
  * contexto de saneamiento (usuarios, monedas válidas, rutas, husos horarios).
@@ -30,7 +32,7 @@ function sanear_acciones(
     $acciones = [];
     $descartadas = 0;
     foreach ($crudas as $crudo) {
-        $saneada = saneador_accion($crudo, $contexto);
+        $saneada = Accion::sanear($crudo, $contexto);
         if ($saneada === null) {
             $descartadas++;
             continue;
