@@ -34,3 +34,8 @@ errores y `php -l` limpio en todos los archivos. Se encontró **un** error (C1) 
 - Un despliegue en un VPS real (el script solo se probó contra carpetas locales).
 - Aparte: `../CLAUDE.md` dice que cobros fija PHPStan 2.3.1, pero `composer.lock` trae 2.4.0. Es un archivo
 	compartido de la raíz y va en un PR chico y aparte: no se tocó aquí.
+
+## Revisión y modularización (controladores)
+- ♻️ **M1** · `PagosController` (327 → 222 líneas) y `BoletasController` (314 → 232): lo que hacían bajo candado y en transacción pasa a `src/Operaciones/` (`RegistroDePago`, `EdicionDePago`, `AnulacionDePago`, `EdicionDeBoleta`, `AnulacionDeBoleta`). Mismo orden de candados (pago y luego boleta) y mismos mensajes.
+- ♻️ **M2** · `ClientesController` (322 → 254): la cadena de validación del alta pasa a `Dominio/ReglasDeCliente::errorDelAlta()`, una función pura; ahí también viven las constantes y los chequeos de género, segmento, idioma y fecha de nacimiento (antes estáticos del controlador). `ClientesControllerTest` pasa a `ReglasDeClienteTest` y gana siete pruebas del alta.
+

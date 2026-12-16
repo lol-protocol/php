@@ -9,6 +9,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 
 ## Arquitectura
 - `public/index.php`: front controller; `src/Http/Router.php` despacha `?page=...` a `src/Controllers/` (11).
+- `src/Operaciones/`: lo que un controlador hace bajo candado y en transacción (registrar/editar/anular pago, editar/anular boleta).
 - `src/Repositories/`: acceso a datos (un repo por entidad más los de reporting). SQL con parámetros; lo que se
 	interpola sale de constantes del código.
 - `views/`: plantillas PHP; toda salida pasa por `e()` (lo exige una prueba).

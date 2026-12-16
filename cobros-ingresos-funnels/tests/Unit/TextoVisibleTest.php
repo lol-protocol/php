@@ -50,6 +50,7 @@ final class TextoVisibleTest extends TestCase
             glob($raiz . '/views/*/*.php') ?: [],
             glob($raiz . '/src/{Nucleo,Http,Vista,Dominio,Consulta}/*.php', GLOB_BRACE) ?: [],
             glob($raiz . '/src/Controllers/*.php') ?: [],
+            glob($raiz . '/src/Operaciones/*.php') ?: [],
             glob($raiz . '/src/Repositories/*.php') ?: [],
             [$raiz . '/bin/migrar.php'],
         );
@@ -117,7 +118,7 @@ final class TextoVisibleTest extends TestCase
         $vista = array_column(self::textosVisibles($raiz . '/views/auditoria/historial.php'), 1);
         self::assertContains('Historial de cambios: ', array_map(static fn (string $t): string => substr($t, 0, 22), $vista));
 
-        $mensajes = implode(' ', array_column(self::textosVisibles($raiz . '/src/Controllers/ClientesController.php'), 1));
+        $mensajes = implode(' ', array_column(self::textosVisibles($raiz . '/src/Dominio/ReglasDeCliente.php'), 1));
         self::assertStringContainsString('Elegí un país válido.', $mensajes);
     }
 }

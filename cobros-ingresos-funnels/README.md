@@ -697,6 +697,12 @@ src/
                       «Cobros e ingresos», `?page=cobros`—, cobranza, flujo de caja, pagos,
                       notas de crédito, funnel, cohortes, clientes, tasas de cambio, auditoria). Todas las páginas son públicas, no hay
                       login (ver `_Garbage/README.md`).
+  Operaciones/        lo que un controlador hace bajo candado y en una transacción:
+                      registrar, editar y anular un pago (`RegistroDePago`, `EdicionDePago`,
+                      `AnulacionDePago`), editar y anular una boleta (`EdicionDeBoleta`,
+                      `AnulacionDeBoleta`, con su nota de crédito). El controlador lee la
+                      petición y muestra el resultado; cada operación devuelve el mensaje
+                      del formulario o el destino de la redirección.
   Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...) más
                       IngresosYCobrosRepository (kpis, ingresos y cobros por mes,
                       antigüedad de cartera, por método de pago; su
@@ -792,6 +798,8 @@ src/
   Dominio/ClienteMenorDeEdad.php  la excepción de ClienteRepository::crear cuando la fecha exacta
                         no alcanza la mayoría de edad del país
   Dominio/ReglasDePago.php,
+  Dominio/ReglasDeCliente.php    las reglas del alta de un cliente (campos, país, edad, casilla de
+                        restricciones, género y segmento) como función pura, testeado
   Dominio/ReglasDeBoleta.php     las reglas de negocio de un pago y de una boleta (que el
                         monto no pase del saldo, que la fecha cuadre, los campos
                         del formulario...) como funciones puras que comparten el
