@@ -36,9 +36,9 @@ class PortuguesePhoneticFolder extends AbstractPhoneticFolder
     {
         $text = str_replace(['lh', 'nh', 'ch'], ["\x01", "\x02", "\x03"], $text);
         $text = str_replace('ç', 's', $text);
-        $text = preg_replace('/c(?=[ei])/u', 's', $text);
+        $text = preg_replace('/c(?=[ei])/u', 's', $text) ?? $text;
         $text = str_replace('qu', 'k', $text);
-        $text = preg_replace('/g(?=[ei])/u', 'j', $text);
+        $text = preg_replace('/g(?=[ei])/u', 'j', $text) ?? $text;
         $text = str_replace('h', '', $text);
         $text = str_replace('z', 's', $text);
         return str_replace(["\x01", "\x02", "\x03"], ['lh', 'nh', 'ch'], $text);

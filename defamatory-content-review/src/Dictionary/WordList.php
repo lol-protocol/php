@@ -59,7 +59,8 @@ class WordList
     /** Minúsculas + diacríticos + leet + separadores intercalados + variantes de script ("ΜΑΛΑΚΑΣ", "козел", "مـدمـن"), para que todas lleguen a la misma clave. Conserva espacios internos (entradas multipalabra). */
     public function normalize(string $word): string
     {
-        $word = preg_replace('/\s+/u', ' ', mb_strtolower(trim(EvasionCleaner::clean($word, $this->language)), 'UTF-8'));
+        $word = mb_strtolower(trim(EvasionCleaner::clean($word, $this->language)), 'UTF-8');
+        $word = preg_replace('/\s+/u', ' ', $word) ?? $word;
         return ScriptFolding::fold(AccentFolding::fold(Leetspeak::unleet(WordListScanner::stripInsideWord($word)), $this->language));
     }
     /** @return WordEntry|null */

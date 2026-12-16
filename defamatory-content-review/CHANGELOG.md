@@ -14,6 +14,8 @@
 
 ### Cambiado
 
+- **PHPStan nivel 8** (`phpstan.neon.dist`; era 6), sin errores. Lo único que pedía el nivel 7 y 8 era comprobar que
+  `IntlBreakIterator` entrega enteros en `WordSegmenter::split()`. `phone-directory/` conserva su nivel 6.
 - **El límite de 100 líneas de código también vigila `js/` y `public/`**: `FileSizeLimitTest` sólo miraba los
   `.php` de `src/`, `tests/`, `examples/` y `bin/`, y `js/tests/limit-repeated-letters.test.js` tenía 131. Se parte
   en `limit-repeated-letters.test.js` (el recorte, sin campo de texto) y `attach.test.js` (el enganche al campo), con
@@ -39,6 +41,14 @@
 
 ### Corregido
 
+- **Tipos al día con PHPStan nivel 8** (el proyecto sigue en el 6): `preg_replace`/`preg_split` que pueden devolver
+  `null`/`false` con UTF-8 inválido ya no pasan ese valor a la función siguiente (`SpacedLetters`, `ScriptFolding`,
+  `LeetspeakFolding`, `FusionSupport`, los plegados fonéticos de francés, español y portugués y `WordList::normalize`);
+  `ConfigEditor` ya no desestructura posiciones que pueden ser `null`; `NordicInflection::plurals()` declara `list<string>`.
+  Sin cambios de comportamiento: con entradas de UTF-8 inválido (11 casos en 9 idiomas, y 24 cuerpos raros del endpoint)
+  ya no fallaba nada. Queda un aviso de nivel 8 de PHPStan en `WordSegmenter` (suma de enteros que cree que puede
+  desbordar a `float`), que no es un fallo real.
+- **`public/moderar.php` ya no lee el cuerpo de una petición rechazada con 429.**
 - **`WordListScanner::stripInsideWord()` con bytes que no son UTF-8** lanzaba `TypeError` (`preg_replace` con `/u` devuelve
   `null` y el tipo de retorno es `string`); ahora devuelve la palabra como estaba. Ninguna entrada pública llegaba ahí
   (las revisadas lo absorben antes), así que era un error latente. Además, `bin/false-positives.php`,

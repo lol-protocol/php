@@ -36,6 +36,6 @@ final class ScriptFolding
     /** Espera texto ya en minúsculas. */
     public static function fold(string $text): string
     {
-        return strtr(preg_replace(self::STRIP, '', $text), self::MAP);
+        return strtr(preg_replace(self::STRIP, '', $text) ?? $text, self::MAP);
     }
 }

@@ -26,10 +26,11 @@ final class ConfigEditor
     /** Quita la entrada con su línea. */
     public static function remove(string $text, string $word): ?string
     {
-        [$start, $end] = self::locate($text, $word) ?? [null, null];
-        if ($start === null) {
+        $span = self::locate($text, $word);
+        if ($span === null) {
             return null;
         }
+        [$start, $end] = $span;
         $lineStart = strrpos(substr($text, 0, $start), "\n");
         $lineEnd = strpos($text, "\n", $end);
 
@@ -53,9 +54,13 @@ final class ConfigEditor
     /** @param callable(string):string $change */
     private static function editEntry(string $text, string $word, callable $change): ?string
     {
-        [$start, $end] = self::locate($text, $word) ?? [null, null];
+        $span = self::locate($text, $word);
+        if ($span === null) {
+            return null;
+        }
+        [$start, $end] = $span;
 
-        return $start === null ? null : substr($text, 0, $start) . $change(substr($text, $start, $end - $start)) . substr($text, $end);
+        return substr($text, 0, $start) . $change(substr($text, $start, $end - $start)) . substr($text, $end);
     }
 
     /** @return array{int,int}|null posición del `[` de la entrada y la siguiente al `]` que la cierra */
