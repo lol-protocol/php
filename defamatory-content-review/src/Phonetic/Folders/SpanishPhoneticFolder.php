@@ -28,11 +28,11 @@ class SpanishPhoneticFolder extends AbstractPhoneticFolder
     {
         $text = str_replace('ch', "\x01", $text);
         $text = str_replace('qu', 'k', $text);
-        $text = preg_replace('/g(?=[ei])/u', '', $text);
+        $text = preg_replace('/g(?=[ei])/u', '', $text) ?? $text;
         $text = str_replace('j', '', $text);
         $text = str_replace('h', '', $text);
         $text = str_replace('v', 'b', $text);
-        $text = preg_replace('/c(?=[ei])/u', 's', $text);
+        $text = preg_replace('/c(?=[ei])/u', 's', $text) ?? $text;
         $text = str_replace('z', 's', $text);
         $text = str_replace('ll', 'y', $text);
         return str_replace("\x01", 'ch', $text);

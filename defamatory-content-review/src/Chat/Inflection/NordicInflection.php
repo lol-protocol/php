@@ -15,7 +15,7 @@ abstract class NordicInflection implements TopicInflection
     /**
      * Plurales posibles: el sueco lo redefine; el danés y el noruego comparten «-er» y «-e» («idiot» → «idioter»).
      *
-     * @return array<int,string>
+     * @return list<string>
      */
     protected function plurals(string $stem, string $word): array
     {

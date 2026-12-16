@@ -66,6 +66,9 @@ final class SpacedLetters
                 return $run[0]; // «1 2 3 4» no es una palabra camuflada
             }
             $parts = preg_split('/(' . self::SEPARATOR . ')/u', $run[0], -1, PREG_SPLIT_DELIM_CAPTURE); // letra, separador, letra…
+            if ($parts === false) {
+                return $run[0];
+            }
             $lead = $tail = '';
             for ($i = 0; $i < $maxLead && count($parts) > 5 && self::isConnector($parts[0]); $i++) {
                 $lead .= array_shift($parts) . array_shift($parts);
