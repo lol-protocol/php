@@ -25,7 +25,7 @@ const FILTRO_DE_EJEMPLO = "ejemplo-http"; // el nombre que guarda el bloque que 
 // /api/login no se pide acá: cada intento fallido suma al bloqueo por IP, y 5 dejan afuera al resto de las pruebas.
 const PEDIDOS_SIN_SESION = {
   "/api/session": { metodo: "GET", estado: 200 },
-  "/api/logout": { metodo: "POST", estado: 403 }, // llega a api_logout(), que pide el token CSRF y no lo encuentra
+  "/api/logout": { metodo: "POST", estado: 403 }, // llega a SesionEndpoint::logout(), que pide el token CSRF y no lo encuentra
 };
 
 /** @return {{vars: Record<string,string>, bloques: Array<object>}} */
