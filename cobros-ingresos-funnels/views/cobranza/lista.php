@@ -52,10 +52,7 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
         <span class="value"><?= Config::dinero($resumen['vencido_usd']) ?></span>
         <span class="delta <?= $resumen['vencido_usd'] > 0 ? 'critical' : 'good' ?>"><?= $resumen['vencido_usd'] > 0 ? 'Boletas con el vencimiento ya pasado' : 'Nada vencido' ?></span>
     </div>
-    <div class="panel stat-tile">
-        <span class="label">Clientes con saldo</span>
-        <span class="value"><?= $resumen['clientes'] ?></span>
-    </div>
+    <?= tarjeta_kpi('Clientes con saldo', $resumen['clientes']) ?>
 </div>
 
 <div class="panel">

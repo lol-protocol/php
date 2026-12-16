@@ -97,12 +97,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
             <tbody>
             <?php foreach ($boletas as $b): ?>
                 <tr>
-                    <td><?= e($b['concepto']) ?></td>
-                    <td><?= e($b['fecha_emision']) ?></td>
-                    <td><?= e($b['fecha_vencimiento']) ?></td>
-                    <td class="num"><?= dinero_en_moneda((float) $b['monto'], $b['moneda_codigo']) ?></td>
-                    <td class="num"><?= dinero_en_moneda((float) $b['saldo'], $b['moneda_codigo']) ?></td>
-                    <td><span class="badge <?= $b['estado'] ?>"><?= Etiquetas::estadoBoleta($b['estado']) ?></span></td>
+                    <?php include __DIR__ . '/../_celdas_de_boleta.php'; ?>
                 </tr>
             <?php endforeach; ?>
             <?php if (!$boletas): ?>
@@ -123,10 +118,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
             <tbody>
             <?php foreach ($pagos as $p): ?>
                 <tr>
-                    <td><?= e($p['fecha_pago']) ?></td>
-                    <td><?= e(Etiquetas::metodoPago($p['metodo'])) ?></td>
-                    <td><?= $p['boleta_id'] ? 'Boleta #' . (int) $p['boleta_id'] : 'Anticipo' ?></td>
-                    <td class="num"><?= dinero_en_moneda((float) $p['monto'], $p['moneda_codigo']) ?></td>
+                    <?php include __DIR__ . '/../_celdas_de_pago.php'; ?>
                     <td>
                         <?php if ($p['anulada']): ?>
                             <span class="badge anulada">Anulado</span>

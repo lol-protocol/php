@@ -54,10 +54,7 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
         <span class="value"><?= Config::dinero($devoluciones) ?></span>
         <span class="delta">Notas de crédito por boletas anuladas que ya estaban cobradas</span>
     </div>
-    <div class="panel stat-tile">
-        <span class="label">Pagos registrados</span>
-        <span class="value"><?= $pagosVigentes ?></span>
-    </div>
+    <?= tarjeta_kpi('Pagos registrados', $pagosVigentes) ?>
 </div>
 
 <div class="grid grid-2">
@@ -106,10 +103,7 @@ $cobradoNeto = $cobradoBruto - $devoluciones;
             <?php foreach ($pagos as $p): ?>
                 <tr>
                     <td><a href="?page=cliente&id=<?= (int) $p['cliente_id'] ?>"><?= e($p['cliente']) ?></a></td>
-                    <td><?= e($p['fecha_pago']) ?></td>
-                    <td><?= e(Etiquetas::metodoPago($p['metodo'])) ?></td>
-                    <td><?= $p['boleta_id'] ? 'Boleta #' . (int) $p['boleta_id'] : 'Anticipo' ?></td>
-                    <td class="num"><?= dinero_en_moneda((float) $p['monto'], $p['moneda_codigo']) ?></td>
+                    <?php include __DIR__ . '/../_celdas_de_pago.php'; ?>
                     <td class="acciones">
                         <?php if ($p['anulada']): ?>
                             <span class="badge anulada">Anulado</span>
