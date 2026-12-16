@@ -85,17 +85,17 @@ caracteres, nadie es el propietario. Un revisor sería un segundo secreto con el
 - Es un cambio de seguridad en el núcleo del sitio: va en su propio PR, con pruebas de que **sin** el token del revisor
   nadie actúa, y de que el revisor **no** entra a lo que es solo del propietario.
 
-## Una prueba que compare los dos esquemas
+## La prueba que compara los dos esquemas (hecha)
 
-La tabla `exclusion` está en la 016 del sitio y en las migraciones de este módulo, y ninguna prueba las compara. Una
-prueba en este módulo puede leer `../url-routing/database/genealogy/migrations/016_exclusion.sql` y comprobar que
-los valores permitidos de `solicitante`, `motivo`, `razon` y `estado` son los de los `enum` (`Solicitante`, `Motivo`,
-`RazonRechazo`, `Estado`). Cuesta una línea en el filtro de rutas del workflow de este módulo, para que corra
-cuando cambie la 016.
+La tabla `exclusion` está en la 016 del sitio y en las migraciones de este módulo. `tests/EsquemaDelSitioTest.php`
+(#977) aplica la 016 en un esquema aparte de la base de pruebas y comprueba que tengan las mismas columnas, que las
+listas cerradas sean los `enum` del módulo y que acepten y rechacen las mismas filas. El workflow del módulo corre
+también cuando cambia la 016. **Cuando el sitio agregue `exclusion_evento` (paso 2), esta prueba debe ampliarse para
+cubrirla** a ella también.
 
 ## Orden propuesto (un PR por paso, cada uno cuando el anterior esté en `master`)
 
-1. **Esta prueba de los dos esquemas** (`personas-especiales/`, sin esperar nada).
+1. ~~Esta prueba de los dos esquemas.~~ Hecha (#977).
 2. Migración `017_exclusion_evento.sql` y un repositorio de exclusiones en el sitio, con sus transiciones.
 3. El revisor en `AccessPolicy` (PR propio, por ser seguridad).
 4. El panel.
