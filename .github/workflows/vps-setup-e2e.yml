@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'vps-setup/*.sh'
+      - 'vps-setup/lib/**'
       - 'vps-setup/monitoring/**'
       - 'vps-setup/tests/e2e/**'
       - 'landing-page/**'

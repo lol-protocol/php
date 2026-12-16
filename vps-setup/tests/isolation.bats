@@ -291,7 +291,7 @@ php_setup() {
 }
 
 @test "10_A --docroot llega a 06_A solo con --type php; con otro tipo o valor invalido se rechaza" {
-    cp "$VPS_DIR/10_A-add-domain.sh" "$VPS_DIR/lib.sh" "$BATS_TEST_TMPDIR/"
+    cp "$VPS_DIR/10_A-add-domain.sh" "$VPS_DIR/lib.sh" "$BATS_TEST_TMPDIR/"; cp -r "$VPS_DIR/lib" "$BATS_TEST_TMPDIR/"
     printf '#!/bin/bash\necho "06_A $*"\n' > "$BATS_TEST_TMPDIR/06_A-setup-php-app.sh"; chmod +x "$BATS_TEST_TMPDIR/06_A-setup-php-app.sh"
     printf '#!/bin/bash\nexit 0\n' > "$BATS_TEST_TMPDIR/08-healthcheck.sh"; chmod +x "$BATS_TEST_TMPDIR/08-healthcheck.sh"
     run bash "$BATS_TEST_TMPDIR/10_A-add-domain.sh" tienda.ejemplo.com --type php --name tienda --docroot public
