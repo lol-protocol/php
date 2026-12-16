@@ -1,0 +1,3254 @@
+# sent_id = literario-001
+# parte = ajuste
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = Y yo se lo daré a entender, a pie o a caballo, armado o desarmado, de noche o de día, o como más gusto le diere.
+1	Y	_	CCONJ	_	_	_	_	_	_
+2	yo	_	PRON	_	_	_	_	_	_
+3	se	_	PRON	_	_	_	_	_	_
+4	lo	_	PRON	_	_	_	_	_	_
+5	daré	_	VERB	_	_	_	_	_	_
+6	a	_	ADP	_	_	_	_	_	_
+7	entender	_	VERB	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	a	_	ADP	_	_	_	_	_	_
+10	pie	_	NOUN	_	_	_	_	_	_
+11	o	_	CCONJ	_	_	_	_	_	_
+12	a	_	ADP	_	_	_	_	_	_
+13	caballo	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	armado	_	ADJ	_	_	_	_	_	_
+16	o	_	CCONJ	_	_	_	_	_	_
+17	desarmado	_	ADJ	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	noche	_	NOUN	_	_	_	_	_	_
+21	o	_	CCONJ	_	_	_	_	_	_
+22	de	_	ADP	_	_	_	_	_	_
+23	día	_	NOUN	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	o	_	CCONJ	_	_	_	_	_	_
+26	como	_	SCONJ	_	_	_	_	_	_
+27	más	_	ADV	_	_	_	_	_	_
+28	gusto	_	NOUN	_	_	_	_	_	_
+29	le	_	PRON	_	_	_	_	_	_
+30	diere	_	VERB	_	_	_	_	_	_
+31	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-002
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = Finalmente, en sacándole de la iglesia, le llevaron a la silla del juzgado y le sentaron en ella; y el mayordomo del duque le dijo:
+1	Finalmente	_	ADV	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	en	_	ADP	_	_	_	_	_	_
+4	sacando	_	VERB	_	_	_	_	_	_
+5	le	_	PRON	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	iglesia	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	le	_	PRON	_	_	_	_	_	_
+11	llevaron	_	VERB	_	_	_	_	_	_
+12	a	_	ADP	_	_	_	_	_	_
+13	la	_	DET	_	_	_	_	_	_
+14	silla	_	NOUN	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	el	_	DET	_	_	_	_	_	_
+17	juzgado	_	NOUN	_	_	_	_	_	_
+18	y	_	CCONJ	_	_	_	_	_	_
+19	le	_	PRON	_	_	_	_	_	_
+20	sentaron	_	VERB	_	_	_	_	_	_
+21	en	_	ADP	_	_	_	_	_	_
+22	ella	_	PRON	_	_	_	_	_	_
+23	;	_	PUNCT	_	_	_	_	_	_
+24	y	_	CCONJ	_	_	_	_	_	_
+25	el	_	DET	_	_	_	_	_	_
+26	mayordomo	_	NOUN	_	_	_	_	_	_
+27	de	_	ADP	_	_	_	_	_	_
+28	el	_	DET	_	_	_	_	_	_
+29	duque	_	NOUN	_	_	_	_	_	_
+30	le	_	PRON	_	_	_	_	_	_
+31	dijo	_	VERB	_	_	_	_	_	_
+32	:	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-003
+# parte = ajuste
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -No es eso, ¡pecador fui yo a Dios!
+1	-	_	PUNCT	_	_	_	_	_	_
+2	No	_	ADV	_	_	_	_	_	_
+3	es	_	AUX	_	_	_	_	_	_
+4	eso	_	PRON	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	¡	_	PUNCT	_	_	_	_	_	_
+7	pecador	_	NOUN	_	_	_	_	_	_
+8	fui	_	AUX	_	_	_	_	_	_
+9	yo	_	PRON	_	_	_	_	_	_
+10	a	_	ADP	_	_	_	_	_	_
+11	Dios	_	PROPN	_	_	_	_	_	_
+12	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-004
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = Mandó luego el rey que se le trujesen allí delante para verle, y preguntóme si era verdad lo que de aquel mozo le decían.
+1	Mandó	_	VERB	_	_	_	_	_	_
+2	luego	_	ADV	_	_	_	_	_	_
+3	el	_	DET	_	_	_	_	_	_
+4	rey	_	NOUN	_	_	_	_	_	_
+5	que	_	SCONJ	_	_	_	_	_	_
+6	se	_	PRON	_	_	_	_	_	_
+7	le	_	PRON	_	_	_	_	_	_
+8	trujesen	_	VERB	_	_	_	_	_	_
+9	allí	_	ADV	_	_	_	_	_	_
+10	delante	_	ADV	_	_	_	_	_	_
+11	para	_	ADP	_	_	_	_	_	_
+12	ver	_	VERB	_	_	_	_	_	_
+13	le	_	PRON	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	y	_	CCONJ	_	_	_	_	_	_
+16	preguntó	_	VERB	_	_	_	_	_	_
+17	me	_	PRON	_	_	_	_	_	_
+18	si	_	SCONJ	_	_	_	_	_	_
+19	era	_	AUX	_	_	_	_	_	_
+20	verdad	_	NOUN	_	_	_	_	_	_
+21	lo	_	PRON	_	_	_	_	_	_
+22	que	_	PRON	_	_	_	_	_	_
+23	de	_	ADP	_	_	_	_	_	_
+24	aquel	_	DET	_	_	_	_	_	_
+25	mozo	_	NOUN	_	_	_	_	_	_
+26	le	_	PRON	_	_	_	_	_	_
+27	decían	_	VERB	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-005
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -¡Viva Roque Guinart muchos años, a pesar de los lladres que su perdición procuran!
+1	-	_	PUNCT	_	_	_	_	_	_
+2	¡	_	PUNCT	_	_	_	_	_	_
+3	Viva	_	VERB	_	_	_	_	_	_
+4	Roque	_	PROPN	_	_	_	_	_	_
+5	Guinart	_	PROPN	_	_	_	_	_	_
+6	muchos	_	DET	_	_	_	_	_	_
+7	años	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	a	_	ADP	_	_	_	_	_	_
+10	pesar	_	VERB	_	_	_	_	_	_
+11	de	_	ADP	_	_	_	_	_	_
+12	los	_	DET	_	_	_	_	_	_
+13	lladres	_	NOUN	_	_	_	_	_	_
+14	que	_	PRON	_	_	_	_	_	_
+15	su	_	DET	_	_	_	_	_	_
+16	perdición	_	NOUN	_	_	_	_	_	_
+17	procuran	_	VERB	_	_	_	_	_	_
+18	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-006
+# parte = ajuste
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -Don Quijote soy -replicó don Quijote-, el que profeso socorrer y ayudar en sus necesidades a los vivos y a los muertos.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	Don	_	PROPN	_	_	_	_	_	_
+3	Quijote	_	PROPN	_	_	_	_	_	_
+4	soy	_	AUX	_	_	_	_	_	_
+5	-	_	PUNCT	_	_	_	_	_	_
+6	replicó	_	VERB	_	_	_	_	_	_
+7	don	_	NOUN	_	_	_	_	_	_
+8	Quijote	_	PROPN	_	_	_	_	_	_
+9	-	_	PUNCT	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	el	_	DET	_	_	_	_	_	_
+12	que	_	PRON	_	_	_	_	_	_
+13	profeso	_	VERB	_	_	_	_	_	_
+14	socorrer	_	VERB	_	_	_	_	_	_
+15	y	_	CCONJ	_	_	_	_	_	_
+16	ayudar	_	VERB	_	_	_	_	_	_
+17	en	_	ADP	_	_	_	_	_	_
+18	sus	_	DET	_	_	_	_	_	_
+19	necesidades	_	NOUN	_	_	_	_	_	_
+20	a	_	ADP	_	_	_	_	_	_
+21	los	_	DET	_	_	_	_	_	_
+22	vivos	_	ADJ	_	_	_	_	_	_
+23	y	_	CCONJ	_	_	_	_	_	_
+24	a	_	ADP	_	_	_	_	_	_
+25	los	_	DET	_	_	_	_	_	_
+26	muertos	_	NOUN	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-007
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -dijo entonces Carrasco-.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	dijo	_	VERB	_	_	_	_	_	_
+3	entonces	_	ADV	_	_	_	_	_	_
+4	Carrasco	_	PROPN	_	_	_	_	_	_
+5	-	_	PUNCT	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-008
+# parte = ajuste
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = »-Ni por pienso -dijo el ciudadano-, puesto que el gobernador ha usado de mucha diligencia en buscarlos
+1	»	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Ni	_	CCONJ	_	_	_	_	_	_
+4	por	_	ADP	_	_	_	_	_	_
+5	pienso	_	NOUN	_	_	_	_	_	_
+6	-	_	PUNCT	_	_	_	_	_	_
+7	dijo	_	VERB	_	_	_	_	_	_
+8	el	_	DET	_	_	_	_	_	_
+9	ciudadano	_	NOUN	_	_	_	_	_	_
+10	-	_	PUNCT	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	puesto	_	VERB	_	_	_	_	_	_
+13	que	_	SCONJ	_	_	_	_	_	_
+14	el	_	DET	_	_	_	_	_	_
+15	gobernador	_	NOUN	_	_	_	_	_	_
+16	ha	_	AUX	_	_	_	_	_	_
+17	usado	_	VERB	_	_	_	_	_	_
+18	de	_	ADP	_	_	_	_	_	_
+19	mucha	_	DET	_	_	_	_	_	_
+20	diligencia	_	NOUN	_	_	_	_	_	_
+21	en	_	ADP	_	_	_	_	_	_
+22	buscar	_	VERB	_	_	_	_	_	_
+23	los	_	PRON	_	_	_	_	_	_
+
+# sent_id = literario-009
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = Y no sería bien que ahora, que está llamando a nuestra puerta, se la cerremos; dejémonos llevar deste viento favorable que nos sopla.
+1	Y	_	CCONJ	_	_	_	_	_	_
+2	no	_	ADV	_	_	_	_	_	_
+3	sería	_	AUX	_	_	_	_	_	_
+4	bien	_	ADV	_	_	_	_	_	_
+5	que	_	SCONJ	_	_	_	_	_	_
+6	ahora	_	ADV	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	que	_	PRON	_	_	_	_	_	_
+9	está	_	AUX	_	_	_	_	_	_
+10	llamando	_	VERB	_	_	_	_	_	_
+11	a	_	ADP	_	_	_	_	_	_
+12	nuestra	_	DET	_	_	_	_	_	_
+13	puerta	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	se	_	PRON	_	_	_	_	_	_
+16	la	_	PRON	_	_	_	_	_	_
+17	cerremos	_	VERB	_	_	_	_	_	_
+18	;	_	PUNCT	_	_	_	_	_	_
+19	dejemos	_	VERB	_	_	_	_	_	_
+20	nos	_	PRON	_	_	_	_	_	_
+21	llevar	_	VERB	_	_	_	_	_	_
+22	de	_	ADP	_	_	_	_	_	_
+23	este	_	DET	_	_	_	_	_	_
+24	viento	_	NOUN	_	_	_	_	_	_
+25	favorable	_	ADJ	_	_	_	_	_	_
+26	que	_	PRON	_	_	_	_	_	_
+27	nos	_	PRON	_	_	_	_	_	_
+28	sopla	_	VERB	_	_	_	_	_	_
+29	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-010
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -Hable con menos tono -replicó el comisario-, señor ladrón de más de la marca, si no quiere que le haga callar, mal que le pese.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	Hable	_	VERB	_	_	_	_	_	_
+3	con	_	ADP	_	_	_	_	_	_
+4	menos	_	ADV	_	_	_	_	_	_
+5	tono	_	NOUN	_	_	_	_	_	_
+6	-	_	PUNCT	_	_	_	_	_	_
+7	replicó	_	VERB	_	_	_	_	_	_
+8	el	_	DET	_	_	_	_	_	_
+9	comisario	_	NOUN	_	_	_	_	_	_
+10	-	_	PUNCT	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	señor	_	NOUN	_	_	_	_	_	_
+13	ladrón	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	más	_	ADV	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	la	_	DET	_	_	_	_	_	_
+18	marca	_	NOUN	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	si	_	SCONJ	_	_	_	_	_	_
+21	no	_	ADV	_	_	_	_	_	_
+22	quiere	_	VERB	_	_	_	_	_	_
+23	que	_	SCONJ	_	_	_	_	_	_
+24	le	_	PRON	_	_	_	_	_	_
+25	haga	_	VERB	_	_	_	_	_	_
+26	callar	_	VERB	_	_	_	_	_	_
+27	,	_	PUNCT	_	_	_	_	_	_
+28	mal	_	ADV	_	_	_	_	_	_
+29	que	_	SCONJ	_	_	_	_	_	_
+30	le	_	PRON	_	_	_	_	_	_
+31	pese	_	VERB	_	_	_	_	_	_
+32	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-011
+# parte = ajuste
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -Por Dios, que la bacía es buena y que vale un real de a ocho como un maravedí.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	Por	_	ADP	_	_	_	_	_	_
+3	Dios	_	PROPN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	que	_	SCONJ	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	bacía	_	NOUN	_	_	_	_	_	_
+8	es	_	AUX	_	_	_	_	_	_
+9	buena	_	ADJ	_	_	_	_	_	_
+10	y	_	CCONJ	_	_	_	_	_	_
+11	que	_	SCONJ	_	_	_	_	_	_
+12	vale	_	VERB	_	_	_	_	_	_
+13	un	_	DET	_	_	_	_	_	_
+14	real	_	NOUN	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	a	_	ADP	_	_	_	_	_	_
+17	ocho	_	NUM	_	_	_	_	_	_
+18	como	_	SCONJ	_	_	_	_	_	_
+19	un	_	DET	_	_	_	_	_	_
+20	maravedí	_	NOUN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-012
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = -Yo lo creo -respondió Sancho-, y serían ellos unos necios si otra cosa hiciesen o pensasen.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	Yo	_	PRON	_	_	_	_	_	_
+3	lo	_	PRON	_	_	_	_	_	_
+4	creo	_	VERB	_	_	_	_	_	_
+5	-	_	PUNCT	_	_	_	_	_	_
+6	respondió	_	VERB	_	_	_	_	_	_
+7	Sancho	_	PROPN	_	_	_	_	_	_
+8	-	_	PUNCT	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	y	_	CCONJ	_	_	_	_	_	_
+11	serían	_	AUX	_	_	_	_	_	_
+12	ellos	_	PRON	_	_	_	_	_	_
+13	unos	_	DET	_	_	_	_	_	_
+14	necios	_	NOUN	_	_	_	_	_	_
+15	si	_	SCONJ	_	_	_	_	_	_
+16	otra	_	DET	_	_	_	_	_	_
+17	cosa	_	NOUN	_	_	_	_	_	_
+18	hiciesen	_	VERB	_	_	_	_	_	_
+19	o	_	CCONJ	_	_	_	_	_	_
+20	pensasen	_	VERB	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-013
+# parte = ajuste
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = Tus más finas aventuras en desventuras se vuelvan, en sueños tus pasatiempos, en olvidos tus firmezas.
+1	Tus	_	DET	_	_	_	_	_	_
+2	más	_	ADV	_	_	_	_	_	_
+3	finas	_	ADJ	_	_	_	_	_	_
+4	aventuras	_	NOUN	_	_	_	_	_	_
+5	en	_	ADP	_	_	_	_	_	_
+6	desventuras	_	NOUN	_	_	_	_	_	_
+7	se	_	PRON	_	_	_	_	_	_
+8	vuelvan	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	en	_	ADP	_	_	_	_	_	_
+11	sueños	_	NOUN	_	_	_	_	_	_
+12	tus	_	DET	_	_	_	_	_	_
+13	pasatiempos	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	en	_	ADP	_	_	_	_	_	_
+16	olvidos	_	NOUN	_	_	_	_	_	_
+17	tus	_	DET	_	_	_	_	_	_
+18	firmezas	_	NOUN	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-014
+# parte = prueba
+# fuente = Cervantes, Don Quijote de la Mancha (Proyecto Gutenberg n.º 2000)
+# text = Llegóse en esto a él Sancho y díjole:
+1	Llegó	_	VERB	_	_	_	_	_	_
+2	se	_	PRON	_	_	_	_	_	_
+3	en	_	ADP	_	_	_	_	_	_
+4	esto	_	PRON	_	_	_	_	_	_
+5	a	_	ADP	_	_	_	_	_	_
+6	él	_	PRON	_	_	_	_	_	_
+7	Sancho	_	PROPN	_	_	_	_	_	_
+8	y	_	CCONJ	_	_	_	_	_	_
+9	dijo	_	VERB	_	_	_	_	_	_
+10	le	_	PRON	_	_	_	_	_	_
+11	:	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-015
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Del orgullo la pompa deleznable, La opulencia, el poder y la belleza, A todo llega su hora inevitable: De la gloria el camino va á la huesa.
+1	De	_	ADP	_	_	_	_	_	_
+2	el	_	DET	_	_	_	_	_	_
+3	orgullo	_	NOUN	_	_	_	_	_	_
+4	la	_	DET	_	_	_	_	_	_
+5	pompa	_	NOUN	_	_	_	_	_	_
+6	deleznable	_	ADJ	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	La	_	DET	_	_	_	_	_	_
+9	opulencia	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	el	_	DET	_	_	_	_	_	_
+12	poder	_	NOUN	_	_	_	_	_	_
+13	y	_	CCONJ	_	_	_	_	_	_
+14	la	_	DET	_	_	_	_	_	_
+15	belleza	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	A	_	ADP	_	_	_	_	_	_
+18	todo	_	PRON	_	_	_	_	_	_
+19	llega	_	VERB	_	_	_	_	_	_
+20	su	_	DET	_	_	_	_	_	_
+21	hora	_	NOUN	_	_	_	_	_	_
+22	inevitable	_	ADJ	_	_	_	_	_	_
+23	:	_	PUNCT	_	_	_	_	_	_
+24	De	_	ADP	_	_	_	_	_	_
+25	la	_	DET	_	_	_	_	_	_
+26	gloria	_	NOUN	_	_	_	_	_	_
+27	el	_	DET	_	_	_	_	_	_
+28	camino	_	NOUN	_	_	_	_	_	_
+29	va	_	VERB	_	_	_	_	_	_
+30	á	_	ADP	_	_	_	_	_	_
+31	la	_	DET	_	_	_	_	_	_
+32	huesa	_	NOUN	_	_	_	_	_	_
+33	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-016
+# parte = ajuste
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = El centinela alzó la noble frente Que súbito relámpago cruzó; Y atónito, el fusil resplandeciente Ante los huesos frios presentó.
+1	El	_	DET	_	_	_	_	_	_
+2	centinela	_	NOUN	_	_	_	_	_	_
+3	alzó	_	VERB	_	_	_	_	_	_
+4	la	_	DET	_	_	_	_	_	_
+5	noble	_	ADJ	_	_	_	_	_	_
+6	frente	_	NOUN	_	_	_	_	_	_
+7	Que	_	PRON	_	_	_	_	_	_
+8	súbito	_	ADJ	_	_	_	_	_	_
+9	relámpago	_	NOUN	_	_	_	_	_	_
+10	cruzó	_	VERB	_	_	_	_	_	_
+11	;	_	PUNCT	_	_	_	_	_	_
+12	Y	_	CCONJ	_	_	_	_	_	_
+13	atónito	_	ADJ	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	el	_	DET	_	_	_	_	_	_
+16	fusil	_	NOUN	_	_	_	_	_	_
+17	resplandeciente	_	ADJ	_	_	_	_	_	_
+18	Ante	_	ADP	_	_	_	_	_	_
+19	los	_	DET	_	_	_	_	_	_
+20	huesos	_	NOUN	_	_	_	_	_	_
+21	frios	_	ADJ	_	_	_	_	_	_
+22	presentó	_	VERB	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-017
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Duerme de ignotas flores coronada Entre el aura por Dios magnetizada Cual ángel infantil, Para entreabrir tu vista adormecida Al soplo embalsamado de la vida, Que refresque tu cuerpo juvenil.
+1	Duerme	_	VERB	_	_	_	_	_	_
+2	de	_	ADP	_	_	_	_	_	_
+3	ignotas	_	ADJ	_	_	_	_	_	_
+4	flores	_	NOUN	_	_	_	_	_	_
+5	coronada	_	ADJ	_	_	_	_	_	_
+6	Entre	_	ADP	_	_	_	_	_	_
+7	el	_	DET	_	_	_	_	_	_
+8	aura	_	NOUN	_	_	_	_	_	_
+9	por	_	ADP	_	_	_	_	_	_
+10	Dios	_	PROPN	_	_	_	_	_	_
+11	magnetizada	_	VERB	_	_	_	_	_	_
+12	Cual	_	SCONJ	_	_	_	_	_	_
+13	ángel	_	NOUN	_	_	_	_	_	_
+14	infantil	_	ADJ	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	Para	_	ADP	_	_	_	_	_	_
+17	entreabrir	_	VERB	_	_	_	_	_	_
+18	tu	_	DET	_	_	_	_	_	_
+19	vista	_	NOUN	_	_	_	_	_	_
+20	adormecida	_	ADJ	_	_	_	_	_	_
+21	A	_	ADP	_	_	_	_	_	_
+22	el	_	DET	_	_	_	_	_	_
+23	soplo	_	NOUN	_	_	_	_	_	_
+24	embalsamado	_	ADJ	_	_	_	_	_	_
+25	de	_	ADP	_	_	_	_	_	_
+26	la	_	DET	_	_	_	_	_	_
+27	vida	_	NOUN	_	_	_	_	_	_
+28	,	_	PUNCT	_	_	_	_	_	_
+29	Que	_	PRON	_	_	_	_	_	_
+30	refresque	_	VERB	_	_	_	_	_	_
+31	tu	_	DET	_	_	_	_	_	_
+32	cuerpo	_	NOUN	_	_	_	_	_	_
+33	juvenil	_	ADJ	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-018
+# parte = ajuste
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Por eso para libro de sus heróicos hechos Los Andes han abierto su inmensurable seno, Como para la tumba del inmortal Moreno Bastar pudo tan solo la inmensidad del mar.
+1	Por	_	ADP	_	_	_	_	_	_
+2	eso	_	PRON	_	_	_	_	_	_
+3	para	_	ADP	_	_	_	_	_	_
+4	libro	_	NOUN	_	_	_	_	_	_
+5	de	_	ADP	_	_	_	_	_	_
+6	sus	_	DET	_	_	_	_	_	_
+7	heróicos	_	ADJ	_	_	_	_	_	_
+8	hechos	_	NOUN	_	_	_	_	_	_
+9	Los	_	DET	_	_	_	_	_	_
+10	Andes	_	PROPN	_	_	_	_	_	_
+11	han	_	AUX	_	_	_	_	_	_
+12	abierto	_	VERB	_	_	_	_	_	_
+13	su	_	DET	_	_	_	_	_	_
+14	inmensurable	_	ADJ	_	_	_	_	_	_
+15	seno	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	Como	_	SCONJ	_	_	_	_	_	_
+18	para	_	ADP	_	_	_	_	_	_
+19	la	_	DET	_	_	_	_	_	_
+20	tumba	_	NOUN	_	_	_	_	_	_
+21	de	_	ADP	_	_	_	_	_	_
+22	el	_	DET	_	_	_	_	_	_
+23	inmortal	_	ADJ	_	_	_	_	_	_
+24	Moreno	_	PROPN	_	_	_	_	_	_
+25	Bastar	_	VERB	_	_	_	_	_	_
+26	pudo	_	AUX	_	_	_	_	_	_
+27	tan	_	ADV	_	_	_	_	_	_
+28	solo	_	ADV	_	_	_	_	_	_
+29	la	_	DET	_	_	_	_	_	_
+30	inmensidad	_	NOUN	_	_	_	_	_	_
+31	de	_	ADP	_	_	_	_	_	_
+32	el	_	DET	_	_	_	_	_	_
+33	mar	_	NOUN	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-019
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = ¡Oh corazon que fuiste El cáliz de amarguras, A las espadas duras Dá el templo del honor!
+1	¡	_	PUNCT	_	_	_	_	_	_
+2	Oh	_	INTJ	_	_	_	_	_	_
+3	corazon	_	NOUN	_	_	_	_	_	_
+4	que	_	PRON	_	_	_	_	_	_
+5	fuiste	_	AUX	_	_	_	_	_	_
+6	El	_	DET	_	_	_	_	_	_
+7	cáliz	_	NOUN	_	_	_	_	_	_
+8	de	_	ADP	_	_	_	_	_	_
+9	amarguras	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	A	_	ADP	_	_	_	_	_	_
+12	las	_	DET	_	_	_	_	_	_
+13	espadas	_	NOUN	_	_	_	_	_	_
+14	duras	_	ADJ	_	_	_	_	_	_
+15	Dá	_	VERB	_	_	_	_	_	_
+16	el	_	DET	_	_	_	_	_	_
+17	templo	_	NOUN	_	_	_	_	_	_
+18	de	_	ADP	_	_	_	_	_	_
+19	el	_	DET	_	_	_	_	_	_
+20	honor	_	NOUN	_	_	_	_	_	_
+21	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-020
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Cabezas que animó fuego sagrado, Manos dignas del cetro y de la lira, Yacen talvez en túmulo ignorado En este campo que ninguno admira.
+1	Cabezas	_	NOUN	_	_	_	_	_	_
+2	que	_	PRON	_	_	_	_	_	_
+3	animó	_	VERB	_	_	_	_	_	_
+4	fuego	_	NOUN	_	_	_	_	_	_
+5	sagrado	_	ADJ	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	Manos	_	NOUN	_	_	_	_	_	_
+8	dignas	_	ADJ	_	_	_	_	_	_
+9	de	_	ADP	_	_	_	_	_	_
+10	el	_	DET	_	_	_	_	_	_
+11	cetro	_	NOUN	_	_	_	_	_	_
+12	y	_	CCONJ	_	_	_	_	_	_
+13	de	_	ADP	_	_	_	_	_	_
+14	la	_	DET	_	_	_	_	_	_
+15	lira	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	Yacen	_	VERB	_	_	_	_	_	_
+18	talvez	_	ADV	_	_	_	_	_	_
+19	en	_	ADP	_	_	_	_	_	_
+20	túmulo	_	NOUN	_	_	_	_	_	_
+21	ignorado	_	ADJ	_	_	_	_	_	_
+22	En	_	ADP	_	_	_	_	_	_
+23	este	_	DET	_	_	_	_	_	_
+24	campo	_	NOUN	_	_	_	_	_	_
+25	que	_	PRON	_	_	_	_	_	_
+26	ninguno	_	PRON	_	_	_	_	_	_
+27	admira	_	VERB	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-021
+# parte = ajuste
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = -- Con esa voz que el alma me enajena Me dirías risueña:--«No lo creo.»
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Con	_	ADP	_	_	_	_	_	_
+4	esa	_	DET	_	_	_	_	_	_
+5	voz	_	NOUN	_	_	_	_	_	_
+6	que	_	PRON	_	_	_	_	_	_
+7	el	_	DET	_	_	_	_	_	_
+8	alma	_	NOUN	_	_	_	_	_	_
+9	me	_	PRON	_	_	_	_	_	_
+10	enajena	_	VERB	_	_	_	_	_	_
+11	Me	_	PRON	_	_	_	_	_	_
+12	dirías	_	VERB	_	_	_	_	_	_
+13	risueña	_	ADJ	_	_	_	_	_	_
+14	:	_	PUNCT	_	_	_	_	_	_
+15	-	_	PUNCT	_	_	_	_	_	_
+16	-	_	PUNCT	_	_	_	_	_	_
+17	«	_	PUNCT	_	_	_	_	_	_
+18	No	_	ADV	_	_	_	_	_	_
+19	lo	_	PRON	_	_	_	_	_	_
+20	creo	_	VERB	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+22	»	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-022
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Allí tambien reverberó tu lumbre Cuando bajó rodando de la cumbre Desmelenado el iracundo leon, A par que retumbaba en la eminencia El grito atronador de independencia Que repetia el mundo de Colon.
+1	Allí	_	ADV	_	_	_	_	_	_
+2	tambien	_	ADV	_	_	_	_	_	_
+3	reverberó	_	VERB	_	_	_	_	_	_
+4	tu	_	DET	_	_	_	_	_	_
+5	lumbre	_	NOUN	_	_	_	_	_	_
+6	Cuando	_	SCONJ	_	_	_	_	_	_
+7	bajó	_	VERB	_	_	_	_	_	_
+8	rodando	_	VERB	_	_	_	_	_	_
+9	de	_	ADP	_	_	_	_	_	_
+10	la	_	DET	_	_	_	_	_	_
+11	cumbre	_	NOUN	_	_	_	_	_	_
+12	Desmelenado	_	ADJ	_	_	_	_	_	_
+13	el	_	DET	_	_	_	_	_	_
+14	iracundo	_	ADJ	_	_	_	_	_	_
+15	leon	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	A	_	ADP	_	_	_	_	_	_
+18	par	_	NOUN	_	_	_	_	_	_
+19	que	_	SCONJ	_	_	_	_	_	_
+20	retumbaba	_	VERB	_	_	_	_	_	_
+21	en	_	ADP	_	_	_	_	_	_
+22	la	_	DET	_	_	_	_	_	_
+23	eminencia	_	NOUN	_	_	_	_	_	_
+24	El	_	DET	_	_	_	_	_	_
+25	grito	_	NOUN	_	_	_	_	_	_
+26	atronador	_	ADJ	_	_	_	_	_	_
+27	de	_	ADP	_	_	_	_	_	_
+28	independencia	_	NOUN	_	_	_	_	_	_
+29	Que	_	PRON	_	_	_	_	_	_
+30	repetia	_	VERB	_	_	_	_	_	_
+31	el	_	DET	_	_	_	_	_	_
+32	mundo	_	NOUN	_	_	_	_	_	_
+33	de	_	ADP	_	_	_	_	_	_
+34	Colon	_	PROPN	_	_	_	_	_	_
+35	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-023
+# parte = ajuste
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Yo te juro que todo cuanto he dicho Diciendo está tu libro en su pureza, Y en su nivea blancura hay mas belleza Que la que el númen puede darte á tí.
+1	Yo	_	PRON	_	_	_	_	_	_
+2	te	_	PRON	_	_	_	_	_	_
+3	juro	_	VERB	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	todo	_	PRON	_	_	_	_	_	_
+6	cuanto	_	PRON	_	_	_	_	_	_
+7	he	_	AUX	_	_	_	_	_	_
+8	dicho	_	VERB	_	_	_	_	_	_
+9	Diciendo	_	VERB	_	_	_	_	_	_
+10	está	_	AUX	_	_	_	_	_	_
+11	tu	_	DET	_	_	_	_	_	_
+12	libro	_	NOUN	_	_	_	_	_	_
+13	en	_	ADP	_	_	_	_	_	_
+14	su	_	DET	_	_	_	_	_	_
+15	pureza	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	Y	_	CCONJ	_	_	_	_	_	_
+18	en	_	ADP	_	_	_	_	_	_
+19	su	_	DET	_	_	_	_	_	_
+20	nivea	_	ADJ	_	_	_	_	_	_
+21	blancura	_	NOUN	_	_	_	_	_	_
+22	hay	_	VERB	_	_	_	_	_	_
+23	mas	_	ADV	_	_	_	_	_	_
+24	belleza	_	NOUN	_	_	_	_	_	_
+25	Que	_	SCONJ	_	_	_	_	_	_
+26	la	_	DET	_	_	_	_	_	_
+27	que	_	PRON	_	_	_	_	_	_
+28	el	_	DET	_	_	_	_	_	_
+29	númen	_	NOUN	_	_	_	_	_	_
+30	puede	_	AUX	_	_	_	_	_	_
+31	dar	_	VERB	_	_	_	_	_	_
+32	te	_	PRON	_	_	_	_	_	_
+33	á	_	ADP	_	_	_	_	_	_
+34	tí	_	PRON	_	_	_	_	_	_
+35	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-024
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Ahora estudiemos al poeta por el lado de la seriedad.
+1	Ahora	_	ADV	_	_	_	_	_	_
+2	estudiemos	_	VERB	_	_	_	_	_	_
+3	a	_	ADP	_	_	_	_	_	_
+4	el	_	DET	_	_	_	_	_	_
+5	poeta	_	NOUN	_	_	_	_	_	_
+6	por	_	ADP	_	_	_	_	_	_
+7	el	_	DET	_	_	_	_	_	_
+8	lado	_	NOUN	_	_	_	_	_	_
+9	de	_	ADP	_	_	_	_	_	_
+10	la	_	DET	_	_	_	_	_	_
+11	seriedad	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-025
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = "Es mi goleta el cisne de este rio Que tiende el ala cuando brilla el sol: Es en el puerto libre como el viento Y en altos mares libre como yo.
+1	"	_	PUNCT	_	_	_	_	_	_
+2	Es	_	AUX	_	_	_	_	_	_
+3	mi	_	DET	_	_	_	_	_	_
+4	goleta	_	NOUN	_	_	_	_	_	_
+5	el	_	DET	_	_	_	_	_	_
+6	cisne	_	NOUN	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	este	_	DET	_	_	_	_	_	_
+9	rio	_	NOUN	_	_	_	_	_	_
+10	Que	_	PRON	_	_	_	_	_	_
+11	tiende	_	VERB	_	_	_	_	_	_
+12	el	_	DET	_	_	_	_	_	_
+13	ala	_	NOUN	_	_	_	_	_	_
+14	cuando	_	SCONJ	_	_	_	_	_	_
+15	brilla	_	VERB	_	_	_	_	_	_
+16	el	_	DET	_	_	_	_	_	_
+17	sol	_	NOUN	_	_	_	_	_	_
+18	:	_	PUNCT	_	_	_	_	_	_
+19	Es	_	AUX	_	_	_	_	_	_
+20	en	_	ADP	_	_	_	_	_	_
+21	el	_	DET	_	_	_	_	_	_
+22	puerto	_	NOUN	_	_	_	_	_	_
+23	libre	_	ADJ	_	_	_	_	_	_
+24	como	_	SCONJ	_	_	_	_	_	_
+25	el	_	DET	_	_	_	_	_	_
+26	viento	_	NOUN	_	_	_	_	_	_
+27	Y	_	CCONJ	_	_	_	_	_	_
+28	en	_	ADP	_	_	_	_	_	_
+29	altos	_	ADJ	_	_	_	_	_	_
+30	mares	_	NOUN	_	_	_	_	_	_
+31	libre	_	ADJ	_	_	_	_	_	_
+32	como	_	SCONJ	_	_	_	_	_	_
+33	yo	_	PRON	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-026
+# parte = ajuste
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = «El mundo entero aplaudirá ese golpe, «La humanidad consagrará loores, «Y el cincel de los grandes escultores «Os armará del salvador puñal.
+1	«	_	PUNCT	_	_	_	_	_	_
+2	El	_	DET	_	_	_	_	_	_
+3	mundo	_	NOUN	_	_	_	_	_	_
+4	entero	_	ADJ	_	_	_	_	_	_
+5	aplaudirá	_	VERB	_	_	_	_	_	_
+6	ese	_	DET	_	_	_	_	_	_
+7	golpe	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	«	_	PUNCT	_	_	_	_	_	_
+10	La	_	DET	_	_	_	_	_	_
+11	humanidad	_	NOUN	_	_	_	_	_	_
+12	consagrará	_	VERB	_	_	_	_	_	_
+13	loores	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	«	_	PUNCT	_	_	_	_	_	_
+16	Y	_	CCONJ	_	_	_	_	_	_
+17	el	_	DET	_	_	_	_	_	_
+18	cincel	_	NOUN	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	los	_	DET	_	_	_	_	_	_
+21	grandes	_	ADJ	_	_	_	_	_	_
+22	escultores	_	NOUN	_	_	_	_	_	_
+23	«	_	PUNCT	_	_	_	_	_	_
+24	Os	_	PRON	_	_	_	_	_	_
+25	armará	_	VERB	_	_	_	_	_	_
+26	de	_	ADP	_	_	_	_	_	_
+27	el	_	DET	_	_	_	_	_	_
+28	salvador	_	ADJ	_	_	_	_	_	_
+29	puñal	_	NOUN	_	_	_	_	_	_
+30	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-027
+# parte = prueba
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = «Inmenso es vuestro hogar, y en él hay sitio «Para el rico y el pobre y el anciano.
+1	«	_	PUNCT	_	_	_	_	_	_
+2	Inmenso	_	ADJ	_	_	_	_	_	_
+3	es	_	AUX	_	_	_	_	_	_
+4	vuestro	_	DET	_	_	_	_	_	_
+5	hogar	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	y	_	CCONJ	_	_	_	_	_	_
+8	en	_	ADP	_	_	_	_	_	_
+9	él	_	PRON	_	_	_	_	_	_
+10	hay	_	VERB	_	_	_	_	_	_
+11	sitio	_	NOUN	_	_	_	_	_	_
+12	«	_	PUNCT	_	_	_	_	_	_
+13	Para	_	ADP	_	_	_	_	_	_
+14	el	_	DET	_	_	_	_	_	_
+15	rico	_	ADJ	_	_	_	_	_	_
+16	y	_	CCONJ	_	_	_	_	_	_
+17	el	_	DET	_	_	_	_	_	_
+18	pobre	_	ADJ	_	_	_	_	_	_
+19	y	_	CCONJ	_	_	_	_	_	_
+20	el	_	DET	_	_	_	_	_	_
+21	anciano	_	NOUN	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-028
+# parte = ajuste
+# fuente = Bartolomé Mitre, Rimas (Proyecto Gutenberg n.º 35407)
+# text = Valientes escuadrones Que en ardorosos potros Oís con lanza en ristre Los ecos del clarin, En cargas redobladas Romped esas legiones, Que alzan bandera roja Del campo en el confin!
+1	Valientes	_	ADJ	_	_	_	_	_	_
+2	escuadrones	_	NOUN	_	_	_	_	_	_
+3	Que	_	PRON	_	_	_	_	_	_
+4	en	_	ADP	_	_	_	_	_	_
+5	ardorosos	_	ADJ	_	_	_	_	_	_
+6	potros	_	NOUN	_	_	_	_	_	_
+7	Oís	_	VERB	_	_	_	_	_	_
+8	con	_	ADP	_	_	_	_	_	_
+9	lanza	_	NOUN	_	_	_	_	_	_
+10	en	_	ADP	_	_	_	_	_	_
+11	ristre	_	NOUN	_	_	_	_	_	_
+12	Los	_	DET	_	_	_	_	_	_
+13	ecos	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	el	_	DET	_	_	_	_	_	_
+16	clarin	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	En	_	ADP	_	_	_	_	_	_
+19	cargas	_	NOUN	_	_	_	_	_	_
+20	redobladas	_	ADJ	_	_	_	_	_	_
+21	Romped	_	VERB	_	_	_	_	_	_
+22	esas	_	DET	_	_	_	_	_	_
+23	legiones	_	NOUN	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	Que	_	PRON	_	_	_	_	_	_
+26	alzan	_	VERB	_	_	_	_	_	_
+27	bandera	_	NOUN	_	_	_	_	_	_
+28	roja	_	ADJ	_	_	_	_	_	_
+29	De	_	ADP	_	_	_	_	_	_
+30	el	_	DET	_	_	_	_	_	_
+31	campo	_	NOUN	_	_	_	_	_	_
+32	en	_	ADP	_	_	_	_	_	_
+33	el	_	DET	_	_	_	_	_	_
+34	confin	_	NOUN	_	_	_	_	_	_
+35	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-029
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = La culpa es del señor deán, que no ha pensado en que Vd. aprenda a montar.
+1	La	_	DET	_	_	_	_	_	_
+2	culpa	_	NOUN	_	_	_	_	_	_
+3	es	_	AUX	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	el	_	DET	_	_	_	_	_	_
+6	señor	_	NOUN	_	_	_	_	_	_
+7	deán	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	que	_	PRON	_	_	_	_	_	_
+10	no	_	ADV	_	_	_	_	_	_
+11	ha	_	AUX	_	_	_	_	_	_
+12	pensado	_	VERB	_	_	_	_	_	_
+13	en	_	ADP	_	_	_	_	_	_
+14	que	_	SCONJ	_	_	_	_	_	_
+15	Vd.	_	PRON	_	_	_	_	_	_
+16	aprenda	_	VERB	_	_	_	_	_	_
+17	a	_	ADP	_	_	_	_	_	_
+18	montar	_	VERB	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-030
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Ayer estuvo a despedirse con su padre y no le he recibido.
+1	Ayer	_	ADV	_	_	_	_	_	_
+2	estuvo	_	VERB	_	_	_	_	_	_
+3	a	_	ADP	_	_	_	_	_	_
+4	despedir	_	VERB	_	_	_	_	_	_
+5	se	_	PRON	_	_	_	_	_	_
+6	con	_	ADP	_	_	_	_	_	_
+7	su	_	DET	_	_	_	_	_	_
+8	padre	_	NOUN	_	_	_	_	_	_
+9	y	_	CCONJ	_	_	_	_	_	_
+10	no	_	ADV	_	_	_	_	_	_
+11	le	_	PRON	_	_	_	_	_	_
+12	he	_	AUX	_	_	_	_	_	_
+13	recibido	_	VERB	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-031
+# parte = ajuste
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Pepita no da sólo para los pobres, sino también para novenas, sermones y otras fiestas de iglesia.
+1	Pepita	_	PROPN	_	_	_	_	_	_
+2	no	_	ADV	_	_	_	_	_	_
+3	da	_	VERB	_	_	_	_	_	_
+4	sólo	_	ADV	_	_	_	_	_	_
+5	para	_	ADP	_	_	_	_	_	_
+6	los	_	DET	_	_	_	_	_	_
+7	pobres	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	sino	_	CCONJ	_	_	_	_	_	_
+10	también	_	ADV	_	_	_	_	_	_
+11	para	_	ADP	_	_	_	_	_	_
+12	novenas	_	NOUN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	sermones	_	NOUN	_	_	_	_	_	_
+15	y	_	CCONJ	_	_	_	_	_	_
+16	otras	_	DET	_	_	_	_	_	_
+17	fiestas	_	NOUN	_	_	_	_	_	_
+18	de	_	ADP	_	_	_	_	_	_
+19	iglesia	_	NOUN	_	_	_	_	_	_
+20	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-032
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Aseguro a Vd. que no sé qué pensar de todas estas extrañezas.
+1	Aseguro	_	VERB	_	_	_	_	_	_
+2	a	_	ADP	_	_	_	_	_	_
+3	Vd.	_	PRON	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	no	_	ADV	_	_	_	_	_	_
+6	sé	_	VERB	_	_	_	_	_	_
+7	qué	_	PRON	_	_	_	_	_	_
+8	pensar	_	VERB	_	_	_	_	_	_
+9	de	_	ADP	_	_	_	_	_	_
+10	todas	_	DET	_	_	_	_	_	_
+11	estas	_	DET	_	_	_	_	_	_
+12	extrañezas	_	NOUN	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-033
+# parte = ajuste
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = En mí es grave, horrible, vergonzoso.
+1	En	_	ADP	_	_	_	_	_	_
+2	mí	_	PRON	_	_	_	_	_	_
+3	es	_	AUX	_	_	_	_	_	_
+4	grave	_	ADJ	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	horrible	_	ADJ	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	vergonzoso	_	ADJ	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-034
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Quiero alcanzar el fin sin poner los medios; quiero llegar al término de la jornada sin andar antes paso a paso el áspero camino.
+1	Quiero	_	VERB	_	_	_	_	_	_
+2	alcanzar	_	VERB	_	_	_	_	_	_
+3	el	_	DET	_	_	_	_	_	_
+4	fin	_	NOUN	_	_	_	_	_	_
+5	sin	_	ADP	_	_	_	_	_	_
+6	poner	_	VERB	_	_	_	_	_	_
+7	los	_	DET	_	_	_	_	_	_
+8	medios	_	NOUN	_	_	_	_	_	_
+9	;	_	PUNCT	_	_	_	_	_	_
+10	quiero	_	VERB	_	_	_	_	_	_
+11	llegar	_	VERB	_	_	_	_	_	_
+12	a	_	ADP	_	_	_	_	_	_
+13	el	_	DET	_	_	_	_	_	_
+14	término	_	NOUN	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	la	_	DET	_	_	_	_	_	_
+17	jornada	_	NOUN	_	_	_	_	_	_
+18	sin	_	ADP	_	_	_	_	_	_
+19	andar	_	VERB	_	_	_	_	_	_
+20	antes	_	ADV	_	_	_	_	_	_
+21	paso	_	NOUN	_	_	_	_	_	_
+22	a	_	ADP	_	_	_	_	_	_
+23	paso	_	NOUN	_	_	_	_	_	_
+24	el	_	DET	_	_	_	_	_	_
+25	áspero	_	ADJ	_	_	_	_	_	_
+26	camino	_	NOUN	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-035
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Yo soy un malvado: lo confieso.
+1	Yo	_	PRON	_	_	_	_	_	_
+2	soy	_	AUX	_	_	_	_	_	_
+3	un	_	DET	_	_	_	_	_	_
+4	malvado	_	NOUN	_	_	_	_	_	_
+5	:	_	PUNCT	_	_	_	_	_	_
+6	lo	_	PRON	_	_	_	_	_	_
+7	confieso	_	VERB	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-036
+# parte = ajuste
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = --Esta mudanza de mi sobrino--dice--, no me ha dado chasco.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Esta	_	DET	_	_	_	_	_	_
+4	mudanza	_	NOUN	_	_	_	_	_	_
+5	de	_	ADP	_	_	_	_	_	_
+6	mi	_	DET	_	_	_	_	_	_
+7	sobrino	_	NOUN	_	_	_	_	_	_
+8	-	_	PUNCT	_	_	_	_	_	_
+9	-	_	PUNCT	_	_	_	_	_	_
+10	dice	_	VERB	_	_	_	_	_	_
+11	-	_	PUNCT	_	_	_	_	_	_
+12	-	_	PUNCT	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	no	_	ADV	_	_	_	_	_	_
+15	me	_	PRON	_	_	_	_	_	_
+16	ha	_	AUX	_	_	_	_	_	_
+17	dado	_	VERB	_	_	_	_	_	_
+18	chasco	_	NOUN	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-037
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Lo que sí empieza a sorprenderme es el descuido y plena seguridad de mi padre.
+1	Lo	_	PRON	_	_	_	_	_	_
+2	que	_	PRON	_	_	_	_	_	_
+3	sí	_	ADV	_	_	_	_	_	_
+4	empieza	_	VERB	_	_	_	_	_	_
+5	a	_	ADP	_	_	_	_	_	_
+6	sorprender	_	VERB	_	_	_	_	_	_
+7	me	_	PRON	_	_	_	_	_	_
+8	es	_	AUX	_	_	_	_	_	_
+9	el	_	DET	_	_	_	_	_	_
+10	descuido	_	NOUN	_	_	_	_	_	_
+11	y	_	CCONJ	_	_	_	_	_	_
+12	plena	_	ADJ	_	_	_	_	_	_
+13	seguridad	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	mi	_	DET	_	_	_	_	_	_
+16	padre	_	NOUN	_	_	_	_	_	_
+17	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-038
+# parte = ajuste
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = De lo que tú eres víctima es de un delirio.
+1	De	_	ADP	_	_	_	_	_	_
+2	lo	_	PRON	_	_	_	_	_	_
+3	que	_	PRON	_	_	_	_	_	_
+4	tú	_	PRON	_	_	_	_	_	_
+5	eres	_	AUX	_	_	_	_	_	_
+6	víctima	_	NOUN	_	_	_	_	_	_
+7	es	_	AUX	_	_	_	_	_	_
+8	de	_	ADP	_	_	_	_	_	_
+9	un	_	DET	_	_	_	_	_	_
+10	delirio	_	NOUN	_	_	_	_	_	_
+11	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-039
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Antoñona la oyó gemir, antes de entrar y verla, y se precipitó en la sala.
+1	Antoñona	_	PROPN	_	_	_	_	_	_
+2	la	_	PRON	_	_	_	_	_	_
+3	oyó	_	VERB	_	_	_	_	_	_
+4	gemir	_	VERB	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	antes	_	ADV	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	entrar	_	VERB	_	_	_	_	_	_
+9	y	_	CCONJ	_	_	_	_	_	_
+10	ver	_	VERB	_	_	_	_	_	_
+11	la	_	PRON	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	y	_	CCONJ	_	_	_	_	_	_
+14	se	_	PRON	_	_	_	_	_	_
+15	precipitó	_	VERB	_	_	_	_	_	_
+16	en	_	ADP	_	_	_	_	_	_
+17	la	_	DET	_	_	_	_	_	_
+18	sala	_	NOUN	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-040
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Ni por casualidad se le escapa una sola frase, un solo chiste de estos que prodiga tanto en otros lugares.
+1	Ni	_	CCONJ	_	_	_	_	_	_
+2	por	_	ADP	_	_	_	_	_	_
+3	casualidad	_	NOUN	_	_	_	_	_	_
+4	se	_	PRON	_	_	_	_	_	_
+5	le	_	PRON	_	_	_	_	_	_
+6	escapa	_	VERB	_	_	_	_	_	_
+7	una	_	DET	_	_	_	_	_	_
+8	sola	_	ADJ	_	_	_	_	_	_
+9	frase	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	un	_	DET	_	_	_	_	_	_
+12	solo	_	ADJ	_	_	_	_	_	_
+13	chiste	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	estos	_	PRON	_	_	_	_	_	_
+16	que	_	PRON	_	_	_	_	_	_
+17	prodiga	_	VERB	_	_	_	_	_	_
+18	tanto	_	ADV	_	_	_	_	_	_
+19	en	_	ADP	_	_	_	_	_	_
+20	otros	_	DET	_	_	_	_	_	_
+21	lugares	_	NOUN	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-041
+# parte = ajuste
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = Se me figura a veces que hay en todo esto algo de delectación sensual, algo que me hace olvidar, por un momento al menos, más altas aspiraciones.
+1	Se	_	PRON	_	_	_	_	_	_
+2	me	_	PRON	_	_	_	_	_	_
+3	figura	_	VERB	_	_	_	_	_	_
+4	a	_	ADP	_	_	_	_	_	_
+5	veces	_	NOUN	_	_	_	_	_	_
+6	que	_	SCONJ	_	_	_	_	_	_
+7	hay	_	VERB	_	_	_	_	_	_
+8	en	_	ADP	_	_	_	_	_	_
+9	todo	_	DET	_	_	_	_	_	_
+10	esto	_	PRON	_	_	_	_	_	_
+11	algo	_	PRON	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	delectación	_	NOUN	_	_	_	_	_	_
+14	sensual	_	ADJ	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	algo	_	PRON	_	_	_	_	_	_
+17	que	_	PRON	_	_	_	_	_	_
+18	me	_	PRON	_	_	_	_	_	_
+19	hace	_	VERB	_	_	_	_	_	_
+20	olvidar	_	VERB	_	_	_	_	_	_
+21	,	_	PUNCT	_	_	_	_	_	_
+22	por	_	ADP	_	_	_	_	_	_
+23	un	_	DET	_	_	_	_	_	_
+24	momento	_	NOUN	_	_	_	_	_	_
+25	a	_	ADP	_	_	_	_	_	_
+26	el	_	DET	_	_	_	_	_	_
+27	menos	_	ADV	_	_	_	_	_	_
+28	,	_	PUNCT	_	_	_	_	_	_
+29	más	_	ADV	_	_	_	_	_	_
+30	altas	_	ADJ	_	_	_	_	_	_
+31	aspiraciones	_	NOUN	_	_	_	_	_	_
+32	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-042
+# parte = prueba
+# fuente = Valera, Pepita Jiménez (Proyecto Gutenberg n.º 17223)
+# text = ¿No se enojará el padre contra el hijo por amor tuyo?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	No	_	ADV	_	_	_	_	_	_
+3	se	_	PRON	_	_	_	_	_	_
+4	enojará	_	VERB	_	_	_	_	_	_
+5	el	_	DET	_	_	_	_	_	_
+6	padre	_	NOUN	_	_	_	_	_	_
+7	contra	_	ADP	_	_	_	_	_	_
+8	el	_	DET	_	_	_	_	_	_
+9	hijo	_	NOUN	_	_	_	_	_	_
+10	por	_	ADP	_	_	_	_	_	_
+11	amor	_	NOUN	_	_	_	_	_	_
+12	tuyo	_	DET	_	_	_	_	_	_
+13	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-043
+# parte = ajuste
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = --exclamó la Nela con temor, abriendo mucho sus ojuelos--.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	exclamó	_	VERB	_	_	_	_	_	_
+4	la	_	DET	_	_	_	_	_	_
+5	Nela	_	PROPN	_	_	_	_	_	_
+6	con	_	ADP	_	_	_	_	_	_
+7	temor	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	abriendo	_	VERB	_	_	_	_	_	_
+10	mucho	_	ADV	_	_	_	_	_	_
+11	sus	_	DET	_	_	_	_	_	_
+12	ojuelos	_	NOUN	_	_	_	_	_	_
+13	-	_	PUNCT	_	_	_	_	_	_
+14	-	_	PUNCT	_	_	_	_	_	_
+15	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-044
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Florentina, que es un ángel de Dios, ha querido hacer de ti una amiga y una hermana; no conozco un ejemplo de virtud y de bondad como las suyas...
+1	Florentina	_	PROPN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	que	_	PRON	_	_	_	_	_	_
+4	es	_	AUX	_	_	_	_	_	_
+5	un	_	DET	_	_	_	_	_	_
+6	ángel	_	NOUN	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	Dios	_	PROPN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	ha	_	AUX	_	_	_	_	_	_
+11	querido	_	VERB	_	_	_	_	_	_
+12	hacer	_	VERB	_	_	_	_	_	_
+13	de	_	ADP	_	_	_	_	_	_
+14	ti	_	PRON	_	_	_	_	_	_
+15	una	_	DET	_	_	_	_	_	_
+16	amiga	_	NOUN	_	_	_	_	_	_
+17	y	_	CCONJ	_	_	_	_	_	_
+18	una	_	DET	_	_	_	_	_	_
+19	hermana	_	NOUN	_	_	_	_	_	_
+20	;	_	PUNCT	_	_	_	_	_	_
+21	no	_	ADV	_	_	_	_	_	_
+22	conozco	_	VERB	_	_	_	_	_	_
+23	un	_	DET	_	_	_	_	_	_
+24	ejemplo	_	NOUN	_	_	_	_	_	_
+25	de	_	ADP	_	_	_	_	_	_
+26	virtud	_	NOUN	_	_	_	_	_	_
+27	y	_	CCONJ	_	_	_	_	_	_
+28	de	_	ADP	_	_	_	_	_	_
+29	bondad	_	NOUN	_	_	_	_	_	_
+30	como	_	SCONJ	_	_	_	_	_	_
+31	las	_	DET	_	_	_	_	_	_
+32	suyas	_	PRON	_	_	_	_	_	_
+33	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-045
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Pensaba ella que una fuerza sobrenatural le tiraba de la mano y que iba fatal y necesariamente conducida, como las almas que los brazos de un ángel trasportan al cielo.
+1	Pensaba	_	VERB	_	_	_	_	_	_
+2	ella	_	PRON	_	_	_	_	_	_
+3	que	_	SCONJ	_	_	_	_	_	_
+4	una	_	DET	_	_	_	_	_	_
+5	fuerza	_	NOUN	_	_	_	_	_	_
+6	sobrenatural	_	ADJ	_	_	_	_	_	_
+7	le	_	PRON	_	_	_	_	_	_
+8	tiraba	_	VERB	_	_	_	_	_	_
+9	de	_	ADP	_	_	_	_	_	_
+10	la	_	DET	_	_	_	_	_	_
+11	mano	_	NOUN	_	_	_	_	_	_
+12	y	_	CCONJ	_	_	_	_	_	_
+13	que	_	SCONJ	_	_	_	_	_	_
+14	iba	_	VERB	_	_	_	_	_	_
+15	fatal	_	ADJ	_	_	_	_	_	_
+16	y	_	CCONJ	_	_	_	_	_	_
+17	necesariamente	_	ADV	_	_	_	_	_	_
+18	conducida	_	ADJ	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	como	_	SCONJ	_	_	_	_	_	_
+21	las	_	DET	_	_	_	_	_	_
+22	almas	_	NOUN	_	_	_	_	_	_
+23	que	_	PRON	_	_	_	_	_	_
+24	los	_	DET	_	_	_	_	_	_
+25	brazos	_	NOUN	_	_	_	_	_	_
+26	de	_	ADP	_	_	_	_	_	_
+27	un	_	DET	_	_	_	_	_	_
+28	ángel	_	NOUN	_	_	_	_	_	_
+29	trasportan	_	VERB	_	_	_	_	_	_
+30	a	_	ADP	_	_	_	_	_	_
+31	el	_	DET	_	_	_	_	_	_
+32	cielo	_	NOUN	_	_	_	_	_	_
+33	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-046
+# parte = ajuste
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Entre los amigos hubiéramos colocado todos los billetes reuniendo una buena suma que podrías destinar a los asilos de Beneficencia.
+1	Entre	_	ADP	_	_	_	_	_	_
+2	los	_	DET	_	_	_	_	_	_
+3	amigos	_	NOUN	_	_	_	_	_	_
+4	hubiéramos	_	AUX	_	_	_	_	_	_
+5	colocado	_	VERB	_	_	_	_	_	_
+6	todos	_	DET	_	_	_	_	_	_
+7	los	_	DET	_	_	_	_	_	_
+8	billetes	_	NOUN	_	_	_	_	_	_
+9	reuniendo	_	VERB	_	_	_	_	_	_
+10	una	_	DET	_	_	_	_	_	_
+11	buena	_	ADJ	_	_	_	_	_	_
+12	suma	_	NOUN	_	_	_	_	_	_
+13	que	_	PRON	_	_	_	_	_	_
+14	podrías	_	AUX	_	_	_	_	_	_
+15	destinar	_	VERB	_	_	_	_	_	_
+16	a	_	ADP	_	_	_	_	_	_
+17	los	_	DET	_	_	_	_	_	_
+18	asilos	_	NOUN	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	Beneficencia	_	PROPN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-047
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = No se meta usted en mis dominios, señora.
+1	No	_	ADV	_	_	_	_	_	_
+2	se	_	PRON	_	_	_	_	_	_
+3	meta	_	VERB	_	_	_	_	_	_
+4	usted	_	PRON	_	_	_	_	_	_
+5	en	_	ADP	_	_	_	_	_	_
+6	mis	_	DET	_	_	_	_	_	_
+7	dominios	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	señora	_	NOUN	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-048
+# parte = ajuste
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Ya ve usted cómo me perdí...
+1	Ya	_	ADV	_	_	_	_	_	_
+2	ve	_	VERB	_	_	_	_	_	_
+3	usted	_	PRON	_	_	_	_	_	_
+4	cómo	_	ADV	_	_	_	_	_	_
+5	me	_	PRON	_	_	_	_	_	_
+6	perdí	_	VERB	_	_	_	_	_	_
+7	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-049
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Bajo el hipócrita candor, se esconde una aritmética parda que supera en agudeza y perspicacia a cuanto idearon los matemáticos más expertos.
+1	Bajo	_	ADP	_	_	_	_	_	_
+2	el	_	DET	_	_	_	_	_	_
+3	hipócrita	_	ADJ	_	_	_	_	_	_
+4	candor	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	se	_	PRON	_	_	_	_	_	_
+7	esconde	_	VERB	_	_	_	_	_	_
+8	una	_	DET	_	_	_	_	_	_
+9	aritmética	_	NOUN	_	_	_	_	_	_
+10	parda	_	ADJ	_	_	_	_	_	_
+11	que	_	PRON	_	_	_	_	_	_
+12	supera	_	VERB	_	_	_	_	_	_
+13	en	_	ADP	_	_	_	_	_	_
+14	agudeza	_	NOUN	_	_	_	_	_	_
+15	y	_	CCONJ	_	_	_	_	_	_
+16	perspicacia	_	NOUN	_	_	_	_	_	_
+17	a	_	ADP	_	_	_	_	_	_
+18	cuanto	_	PRON	_	_	_	_	_	_
+19	idearon	_	VERB	_	_	_	_	_	_
+20	los	_	DET	_	_	_	_	_	_
+21	matemáticos	_	NOUN	_	_	_	_	_	_
+22	más	_	ADV	_	_	_	_	_	_
+23	expertos	_	ADJ	_	_	_	_	_	_
+24	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-050
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = --Señora--murmuró la Nela--yo no la aborrezco a usted, no...
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Señora	_	NOUN	_	_	_	_	_	_
+4	-	_	PUNCT	_	_	_	_	_	_
+5	-	_	PUNCT	_	_	_	_	_	_
+6	murmuró	_	VERB	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	Nela	_	PROPN	_	_	_	_	_	_
+9	-	_	PUNCT	_	_	_	_	_	_
+10	-	_	PUNCT	_	_	_	_	_	_
+11	yo	_	PRON	_	_	_	_	_	_
+12	no	_	ADV	_	_	_	_	_	_
+13	la	_	PRON	_	_	_	_	_	_
+14	aborrezco	_	VERB	_	_	_	_	_	_
+15	a	_	ADP	_	_	_	_	_	_
+16	usted	_	PRON	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	no	_	ADV	_	_	_	_	_	_
+19	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-051
+# parte = ajuste
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = ¿Y por qué no han de ser ciertos estos avisos?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	Y	_	CCONJ	_	_	_	_	_	_
+3	por	_	ADP	_	_	_	_	_	_
+4	qué	_	PRON	_	_	_	_	_	_
+5	no	_	ADV	_	_	_	_	_	_
+6	han	_	AUX	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	ser	_	AUX	_	_	_	_	_	_
+9	ciertos	_	ADJ	_	_	_	_	_	_
+10	estos	_	DET	_	_	_	_	_	_
+11	avisos	_	NOUN	_	_	_	_	_	_
+12	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-052
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Quiso hablar, pero su emoción no se lo permitía.
+1	Quiso	_	VERB	_	_	_	_	_	_
+2	hablar	_	VERB	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	pero	_	CCONJ	_	_	_	_	_	_
+5	su	_	DET	_	_	_	_	_	_
+6	emoción	_	NOUN	_	_	_	_	_	_
+7	no	_	ADV	_	_	_	_	_	_
+8	se	_	PRON	_	_	_	_	_	_
+9	lo	_	PRON	_	_	_	_	_	_
+10	permitía	_	VERB	_	_	_	_	_	_
+11	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-053
+# parte = ajuste
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = La Nela tiene imaginación; por tenerla y carecer hasta de la enseñanza más rudimentaria, es sentimental y supersticiosa.
+1	La	_	DET	_	_	_	_	_	_
+2	Nela	_	PROPN	_	_	_	_	_	_
+3	tiene	_	VERB	_	_	_	_	_	_
+4	imaginación	_	NOUN	_	_	_	_	_	_
+5	;	_	PUNCT	_	_	_	_	_	_
+6	por	_	ADP	_	_	_	_	_	_
+7	tener	_	VERB	_	_	_	_	_	_
+8	la	_	PRON	_	_	_	_	_	_
+9	y	_	CCONJ	_	_	_	_	_	_
+10	carecer	_	VERB	_	_	_	_	_	_
+11	hasta	_	ADV	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	la	_	DET	_	_	_	_	_	_
+14	enseñanza	_	NOUN	_	_	_	_	_	_
+15	más	_	ADV	_	_	_	_	_	_
+16	rudimentaria	_	ADJ	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	es	_	AUX	_	_	_	_	_	_
+19	sentimental	_	ADJ	_	_	_	_	_	_
+20	y	_	CCONJ	_	_	_	_	_	_
+21	supersticiosa	_	ADJ	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-054
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = Te digo que se ha de hablar de mí hasta en la Habana.
+1	Te	_	PRON	_	_	_	_	_	_
+2	digo	_	VERB	_	_	_	_	_	_
+3	que	_	SCONJ	_	_	_	_	_	_
+4	se	_	PRON	_	_	_	_	_	_
+5	ha	_	AUX	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	hablar	_	VERB	_	_	_	_	_	_
+8	de	_	ADP	_	_	_	_	_	_
+9	mí	_	PRON	_	_	_	_	_	_
+10	hasta	_	ADV	_	_	_	_	_	_
+11	en	_	ADP	_	_	_	_	_	_
+12	la	_	DET	_	_	_	_	_	_
+13	Habana	_	PROPN	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-055
+# parte = prueba
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = , pon un arpa en manos toscas...
+1	,	_	PUNCT	_	_	_	_	_	_
+2	pon	_	VERB	_	_	_	_	_	_
+3	un	_	DET	_	_	_	_	_	_
+4	arpa	_	NOUN	_	_	_	_	_	_
+5	en	_	ADP	_	_	_	_	_	_
+6	manos	_	NOUN	_	_	_	_	_	_
+7	toscas	_	ADJ	_	_	_	_	_	_
+8	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-056
+# parte = ajuste
+# fuente = Pérez Galdós, Marianela (Proyecto Gutenberg n.º 17340)
+# text = , miserable condición de los hombres--exclamó el ciego, arrastrado al absurdo por su delirante entendimiento--.
+1	,	_	PUNCT	_	_	_	_	_	_
+2	miserable	_	ADJ	_	_	_	_	_	_
+3	condición	_	NOUN	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	los	_	DET	_	_	_	_	_	_
+6	hombres	_	NOUN	_	_	_	_	_	_
+7	-	_	PUNCT	_	_	_	_	_	_
+8	-	_	PUNCT	_	_	_	_	_	_
+9	exclamó	_	VERB	_	_	_	_	_	_
+10	el	_	DET	_	_	_	_	_	_
+11	ciego	_	NOUN	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	arrastrado	_	VERB	_	_	_	_	_	_
+14	a	_	ADP	_	_	_	_	_	_
+15	el	_	DET	_	_	_	_	_	_
+16	absurdo	_	NOUN	_	_	_	_	_	_
+17	por	_	ADP	_	_	_	_	_	_
+18	su	_	DET	_	_	_	_	_	_
+19	delirante	_	ADJ	_	_	_	_	_	_
+20	entendimiento	_	NOUN	_	_	_	_	_	_
+21	-	_	PUNCT	_	_	_	_	_	_
+22	-	_	PUNCT	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-057
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = estoy segura de que, tal como lo siento, nada de lo que he dicho es pecado...
+1	estoy	_	AUX	_	_	_	_	_	_
+2	segura	_	ADJ	_	_	_	_	_	_
+3	de	_	ADP	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	tal	_	NOUN	_	_	_	_	_	_
+7	como	_	SCONJ	_	_	_	_	_	_
+8	lo	_	PRON	_	_	_	_	_	_
+9	siento	_	VERB	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	nada	_	PRON	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	lo	_	PRON	_	_	_	_	_	_
+14	que	_	PRON	_	_	_	_	_	_
+15	he	_	AUX	_	_	_	_	_	_
+16	dicho	_	VERB	_	_	_	_	_	_
+17	es	_	AUX	_	_	_	_	_	_
+18	pecado	_	NOUN	_	_	_	_	_	_
+19	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-058
+# parte = ajuste
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = Salió también Peláez y De Pas, entonces a solas con su pensamiento, dejó que le subiera al rostro la sangre amontonada por la vergüenza...
+1	Salió	_	VERB	_	_	_	_	_	_
+2	también	_	ADV	_	_	_	_	_	_
+3	Peláez	_	PROPN	_	_	_	_	_	_
+4	y	_	CCONJ	_	_	_	_	_	_
+5	De	_	PROPN	_	_	_	_	_	_
+6	Pas	_	PROPN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	entonces	_	ADV	_	_	_	_	_	_
+9	a	_	ADP	_	_	_	_	_	_
+10	solas	_	ADV	_	_	_	_	_	_
+11	con	_	ADP	_	_	_	_	_	_
+12	su	_	DET	_	_	_	_	_	_
+13	pensamiento	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	dejó	_	VERB	_	_	_	_	_	_
+16	que	_	SCONJ	_	_	_	_	_	_
+17	le	_	PRON	_	_	_	_	_	_
+18	subiera	_	VERB	_	_	_	_	_	_
+19	a	_	ADP	_	_	_	_	_	_
+20	el	_	DET	_	_	_	_	_	_
+21	rostro	_	NOUN	_	_	_	_	_	_
+22	la	_	DET	_	_	_	_	_	_
+23	sangre	_	NOUN	_	_	_	_	_	_
+24	amontonada	_	ADJ	_	_	_	_	_	_
+25	por	_	ADP	_	_	_	_	_	_
+26	la	_	DET	_	_	_	_	_	_
+27	vergüenza	_	NOUN	_	_	_	_	_	_
+28	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-059
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = Respiró con fuerza; sintió un bienestar que le llenó el alma de optimismo.
+1	Respiró	_	VERB	_	_	_	_	_	_
+2	con	_	ADP	_	_	_	_	_	_
+3	fuerza	_	NOUN	_	_	_	_	_	_
+4	;	_	PUNCT	_	_	_	_	_	_
+5	sintió	_	VERB	_	_	_	_	_	_
+6	un	_	DET	_	_	_	_	_	_
+7	bienestar	_	NOUN	_	_	_	_	_	_
+8	que	_	PRON	_	_	_	_	_	_
+9	le	_	PRON	_	_	_	_	_	_
+10	llenó	_	VERB	_	_	_	_	_	_
+11	el	_	DET	_	_	_	_	_	_
+12	alma	_	NOUN	_	_	_	_	_	_
+13	de	_	ADP	_	_	_	_	_	_
+14	optimismo	_	NOUN	_	_	_	_	_	_
+15	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-060
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = Quintanar no tenía valor para subir a su casa.
+1	Quintanar	_	PROPN	_	_	_	_	_	_
+2	no	_	ADV	_	_	_	_	_	_
+3	tenía	_	VERB	_	_	_	_	_	_
+4	valor	_	NOUN	_	_	_	_	_	_
+5	para	_	ADP	_	_	_	_	_	_
+6	subir	_	VERB	_	_	_	_	_	_
+7	a	_	ADP	_	_	_	_	_	_
+8	su	_	DET	_	_	_	_	_	_
+9	casa	_	NOUN	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-061
+# parte = ajuste
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = «¿Qué sería de ella sin él?»
+1	«	_	PUNCT	_	_	_	_	_	_
+2	¿	_	PUNCT	_	_	_	_	_	_
+3	Qué	_	PRON	_	_	_	_	_	_
+4	sería	_	AUX	_	_	_	_	_	_
+5	de	_	ADP	_	_	_	_	_	_
+6	ella	_	PRON	_	_	_	_	_	_
+7	sin	_	ADP	_	_	_	_	_	_
+8	él	_	PRON	_	_	_	_	_	_
+9	?	_	PUNCT	_	_	_	_	_	_
+10	»	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-062
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = --No se hable más, no se hable más.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	No	_	ADV	_	_	_	_	_	_
+4	se	_	PRON	_	_	_	_	_	_
+5	hable	_	VERB	_	_	_	_	_	_
+6	más	_	ADV	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	no	_	ADV	_	_	_	_	_	_
+9	se	_	PRON	_	_	_	_	_	_
+10	hable	_	VERB	_	_	_	_	_	_
+11	más	_	ADV	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-063
+# parte = ajuste
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = Ahora con su cuenta y razón; por algo y para algo.
+1	Ahora	_	ADV	_	_	_	_	_	_
+2	con	_	ADP	_	_	_	_	_	_
+3	su	_	DET	_	_	_	_	_	_
+4	cuenta	_	NOUN	_	_	_	_	_	_
+5	y	_	CCONJ	_	_	_	_	_	_
+6	razón	_	NOUN	_	_	_	_	_	_
+7	;	_	PUNCT	_	_	_	_	_	_
+8	por	_	ADP	_	_	_	_	_	_
+9	algo	_	PRON	_	_	_	_	_	_
+10	y	_	CCONJ	_	_	_	_	_	_
+11	para	_	ADP	_	_	_	_	_	_
+12	algo	_	PRON	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-064
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = ¿No vas otras noches?
+1	¿	_	PUNCT	_	_	_	_	_	_
+2	No	_	ADV	_	_	_	_	_	_
+3	vas	_	VERB	_	_	_	_	_	_
+4	otras	_	DET	_	_	_	_	_	_
+5	noches	_	NOUN	_	_	_	_	_	_
+6	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-065
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = --¿serían ilusiones mías, nada más que ilusiones?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	serían	_	AUX	_	_	_	_	_	_
+5	ilusiones	_	NOUN	_	_	_	_	_	_
+6	mías	_	DET	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	nada	_	PRON	_	_	_	_	_	_
+9	más	_	ADV	_	_	_	_	_	_
+10	que	_	SCONJ	_	_	_	_	_	_
+11	ilusiones	_	NOUN	_	_	_	_	_	_
+12	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-066
+# parte = ajuste
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = Sin enterarse bien de lo que oía, había entendido que achacaban a culpas de su madre los pecados que la atribuían a ella....
+1	Sin	_	ADP	_	_	_	_	_	_
+2	enterar	_	VERB	_	_	_	_	_	_
+3	se	_	PRON	_	_	_	_	_	_
+4	bien	_	ADV	_	_	_	_	_	_
+5	de	_	ADP	_	_	_	_	_	_
+6	lo	_	PRON	_	_	_	_	_	_
+7	que	_	PRON	_	_	_	_	_	_
+8	oía	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	había	_	AUX	_	_	_	_	_	_
+11	entendido	_	VERB	_	_	_	_	_	_
+12	que	_	SCONJ	_	_	_	_	_	_
+13	achacaban	_	VERB	_	_	_	_	_	_
+14	a	_	ADP	_	_	_	_	_	_
+15	culpas	_	NOUN	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	su	_	DET	_	_	_	_	_	_
+18	madre	_	NOUN	_	_	_	_	_	_
+19	los	_	DET	_	_	_	_	_	_
+20	pecados	_	NOUN	_	_	_	_	_	_
+21	que	_	PRON	_	_	_	_	_	_
+22	la	_	PRON	_	_	_	_	_	_
+23	atribuían	_	VERB	_	_	_	_	_	_
+24	a	_	ADP	_	_	_	_	_	_
+25	ella	_	PRON	_	_	_	_	_	_
+26	....	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-067
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = La Regenta le vio tan airoso, tan pulcro y elegante en aquella situación de farolero como paseando por el Espolón.
+1	La	_	DET	_	_	_	_	_	_
+2	Regenta	_	PROPN	_	_	_	_	_	_
+3	le	_	PRON	_	_	_	_	_	_
+4	vio	_	VERB	_	_	_	_	_	_
+5	tan	_	ADV	_	_	_	_	_	_
+6	airoso	_	ADJ	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	tan	_	ADV	_	_	_	_	_	_
+9	pulcro	_	ADJ	_	_	_	_	_	_
+10	y	_	CCONJ	_	_	_	_	_	_
+11	elegante	_	ADJ	_	_	_	_	_	_
+12	en	_	ADP	_	_	_	_	_	_
+13	aquella	_	DET	_	_	_	_	_	_
+14	situación	_	NOUN	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	farolero	_	NOUN	_	_	_	_	_	_
+17	como	_	SCONJ	_	_	_	_	_	_
+18	paseando	_	VERB	_	_	_	_	_	_
+19	por	_	ADP	_	_	_	_	_	_
+20	el	_	DET	_	_	_	_	_	_
+21	Espolón	_	PROPN	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-068
+# parte = ajuste
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = --¿Qué he de leer?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	Qué	_	PRON	_	_	_	_	_	_
+5	he	_	AUX	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	leer	_	VERB	_	_	_	_	_	_
+8	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-069
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = Y los ojos de Ana fijos en el espanto, veían sobre la alfombra una imagen confusa del recuerdo formidable....
+1	Y	_	CCONJ	_	_	_	_	_	_
+2	los	_	DET	_	_	_	_	_	_
+3	ojos	_	NOUN	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	Ana	_	PROPN	_	_	_	_	_	_
+6	fijos	_	ADJ	_	_	_	_	_	_
+7	en	_	ADP	_	_	_	_	_	_
+8	el	_	DET	_	_	_	_	_	_
+9	espanto	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	veían	_	VERB	_	_	_	_	_	_
+12	sobre	_	ADP	_	_	_	_	_	_
+13	la	_	DET	_	_	_	_	_	_
+14	alfombra	_	NOUN	_	_	_	_	_	_
+15	una	_	DET	_	_	_	_	_	_
+16	imagen	_	NOUN	_	_	_	_	_	_
+17	confusa	_	ADJ	_	_	_	_	_	_
+18	de	_	ADP	_	_	_	_	_	_
+19	el	_	DET	_	_	_	_	_	_
+20	recuerdo	_	NOUN	_	_	_	_	_	_
+21	formidable	_	ADJ	_	_	_	_	_	_
+22	....	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-070
+# parte = prueba
+# fuente = Clarín, La Regenta (Proyecto Gutenberg n.º 17073)
+# text = La Regenta sonrió a don Fermín y dijo:
+1	La	_	DET	_	_	_	_	_	_
+2	Regenta	_	PROPN	_	_	_	_	_	_
+3	sonrió	_	VERB	_	_	_	_	_	_
+4	a	_	ADP	_	_	_	_	_	_
+5	don	_	NOUN	_	_	_	_	_	_
+6	Fermín	_	PROPN	_	_	_	_	_	_
+7	y	_	CCONJ	_	_	_	_	_	_
+8	dijo	_	VERB	_	_	_	_	_	_
+9	:	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-071
+# parte = ajuste
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = No vayas a creerte que pretendo me entregues a mí esos capitales para colocártelos...
+1	No	_	ADV	_	_	_	_	_	_
+2	vayas	_	VERB	_	_	_	_	_	_
+3	a	_	ADP	_	_	_	_	_	_
+4	creer	_	VERB	_	_	_	_	_	_
+5	te	_	PRON	_	_	_	_	_	_
+6	que	_	SCONJ	_	_	_	_	_	_
+7	pretendo	_	VERB	_	_	_	_	_	_
+8	me	_	PRON	_	_	_	_	_	_
+9	entregues	_	VERB	_	_	_	_	_	_
+10	a	_	ADP	_	_	_	_	_	_
+11	mí	_	PRON	_	_	_	_	_	_
+12	esos	_	DET	_	_	_	_	_	_
+13	capitales	_	NOUN	_	_	_	_	_	_
+14	para	_	ADP	_	_	_	_	_	_
+15	colocar	_	VERB	_	_	_	_	_	_
+16	te	_	PRON	_	_	_	_	_	_
+17	los	_	PRON	_	_	_	_	_	_
+18	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-072
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = --¿Qué has de saber tú?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	Qué	_	PRON	_	_	_	_	_	_
+5	has	_	AUX	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	saber	_	VERB	_	_	_	_	_	_
+8	tú	_	PRON	_	_	_	_	_	_
+9	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-073
+# parte = ajuste
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = ¡Cómo se le quedaría la cabeza al que lo inventó!
+1	¡	_	PUNCT	_	_	_	_	_	_
+2	Cómo	_	ADV	_	_	_	_	_	_
+3	se	_	PRON	_	_	_	_	_	_
+4	le	_	PRON	_	_	_	_	_	_
+5	quedaría	_	VERB	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	cabeza	_	NOUN	_	_	_	_	_	_
+8	a	_	ADP	_	_	_	_	_	_
+9	el	_	DET	_	_	_	_	_	_
+10	que	_	PRON	_	_	_	_	_	_
+11	lo	_	PRON	_	_	_	_	_	_
+12	inventó	_	VERB	_	_	_	_	_	_
+13	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-074
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = --Chico, descansa ahora un ratito--díjole su esposa, tratando de quitarle la pluma de la mano--.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Chico	_	NOUN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	descansa	_	VERB	_	_	_	_	_	_
+6	ahora	_	ADV	_	_	_	_	_	_
+7	un	_	DET	_	_	_	_	_	_
+8	ratito	_	NOUN	_	_	_	_	_	_
+9	-	_	PUNCT	_	_	_	_	_	_
+10	-	_	PUNCT	_	_	_	_	_	_
+11	dijo	_	VERB	_	_	_	_	_	_
+12	le	_	PRON	_	_	_	_	_	_
+13	su	_	DET	_	_	_	_	_	_
+14	esposa	_	NOUN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	tratando	_	VERB	_	_	_	_	_	_
+17	de	_	ADP	_	_	_	_	_	_
+18	quitar	_	VERB	_	_	_	_	_	_
+19	le	_	PRON	_	_	_	_	_	_
+20	la	_	DET	_	_	_	_	_	_
+21	pluma	_	NOUN	_	_	_	_	_	_
+22	de	_	ADP	_	_	_	_	_	_
+23	la	_	DET	_	_	_	_	_	_
+24	mano	_	NOUN	_	_	_	_	_	_
+25	-	_	PUNCT	_	_	_	_	_	_
+26	-	_	PUNCT	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-075
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = «Se me figura que ahora le quiero más.
+1	«	_	PUNCT	_	_	_	_	_	_
+2	Se	_	PRON	_	_	_	_	_	_
+3	me	_	PRON	_	_	_	_	_	_
+4	figura	_	VERB	_	_	_	_	_	_
+5	que	_	SCONJ	_	_	_	_	_	_
+6	ahora	_	ADV	_	_	_	_	_	_
+7	le	_	PRON	_	_	_	_	_	_
+8	quiero	_	VERB	_	_	_	_	_	_
+9	más	_	ADV	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-076
+# parte = ajuste
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = «¿Para qué le sirve eso?»
+1	«	_	PUNCT	_	_	_	_	_	_
+2	¿	_	PUNCT	_	_	_	_	_	_
+3	Para	_	ADP	_	_	_	_	_	_
+4	qué	_	PRON	_	_	_	_	_	_
+5	le	_	PRON	_	_	_	_	_	_
+6	sirve	_	VERB	_	_	_	_	_	_
+7	eso	_	PRON	_	_	_	_	_	_
+8	?	_	PUNCT	_	_	_	_	_	_
+9	»	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-077
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = Y además, tonta, ¿no ves que es casado, casado por mi religión y en mis altares?
+1	Y	_	CCONJ	_	_	_	_	_	_
+2	además	_	ADV	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	tonta	_	ADJ	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	¿	_	PUNCT	_	_	_	_	_	_
+7	no	_	ADV	_	_	_	_	_	_
+8	ves	_	VERB	_	_	_	_	_	_
+9	que	_	SCONJ	_	_	_	_	_	_
+10	es	_	AUX	_	_	_	_	_	_
+11	casado	_	ADJ	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	casado	_	ADJ	_	_	_	_	_	_
+14	por	_	ADP	_	_	_	_	_	_
+15	mi	_	DET	_	_	_	_	_	_
+16	religión	_	NOUN	_	_	_	_	_	_
+17	y	_	CCONJ	_	_	_	_	_	_
+18	en	_	ADP	_	_	_	_	_	_
+19	mis	_	DET	_	_	_	_	_	_
+20	altares	_	NOUN	_	_	_	_	_	_
+21	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-078
+# parte = ajuste
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = «¿Qué, he tardado?
+1	«	_	PUNCT	_	_	_	_	_	_
+2	¿	_	PUNCT	_	_	_	_	_	_
+3	Qué	_	PRON	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	he	_	AUX	_	_	_	_	_	_
+6	tardado	_	VERB	_	_	_	_	_	_
+7	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-079
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = --insinuó el Delfín con severidad.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	insinuó	_	VERB	_	_	_	_	_	_
+4	el	_	DET	_	_	_	_	_	_
+5	Delfín	_	PROPN	_	_	_	_	_	_
+6	con	_	ADP	_	_	_	_	_	_
+7	severidad	_	NOUN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-080
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = Desde que se dio tierra al pequeñuelo, yo no tenía otro deseo que ver a la madre tomando el portante.
+1	Desde	_	ADP	_	_	_	_	_	_
+2	que	_	SCONJ	_	_	_	_	_	_
+3	se	_	PRON	_	_	_	_	_	_
+4	dio	_	VERB	_	_	_	_	_	_
+5	tierra	_	NOUN	_	_	_	_	_	_
+6	a	_	ADP	_	_	_	_	_	_
+7	el	_	DET	_	_	_	_	_	_
+8	pequeñuelo	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	yo	_	PRON	_	_	_	_	_	_
+11	no	_	ADV	_	_	_	_	_	_
+12	tenía	_	VERB	_	_	_	_	_	_
+13	otro	_	DET	_	_	_	_	_	_
+14	deseo	_	NOUN	_	_	_	_	_	_
+15	que	_	SCONJ	_	_	_	_	_	_
+16	ver	_	VERB	_	_	_	_	_	_
+17	a	_	ADP	_	_	_	_	_	_
+18	la	_	DET	_	_	_	_	_	_
+19	madre	_	NOUN	_	_	_	_	_	_
+20	tomando	_	VERB	_	_	_	_	_	_
+21	el	_	DET	_	_	_	_	_	_
+22	portante	_	NOUN	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-081
+# parte = ajuste
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = Doña Lupe, al llegar aquí, se engolfó en cavilaciones tan abstrusas que no es posible seguirla.
+1	Doña	_	PROPN	_	_	_	_	_	_
+2	Lupe	_	PROPN	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	a	_	ADP	_	_	_	_	_	_
+5	el	_	DET	_	_	_	_	_	_
+6	llegar	_	VERB	_	_	_	_	_	_
+7	aquí	_	ADV	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	se	_	PRON	_	_	_	_	_	_
+10	engolfó	_	VERB	_	_	_	_	_	_
+11	en	_	ADP	_	_	_	_	_	_
+12	cavilaciones	_	NOUN	_	_	_	_	_	_
+13	tan	_	ADV	_	_	_	_	_	_
+14	abstrusas	_	ADJ	_	_	_	_	_	_
+15	que	_	SCONJ	_	_	_	_	_	_
+16	no	_	ADV	_	_	_	_	_	_
+17	es	_	AUX	_	_	_	_	_	_
+18	posible	_	ADJ	_	_	_	_	_	_
+19	seguir	_	VERB	_	_	_	_	_	_
+20	la	_	PRON	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-082
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = El infeliz chico estaría todo lo enfermo que se quisiera suponer; pero lo que decía, verdad era.
+1	El	_	DET	_	_	_	_	_	_
+2	infeliz	_	ADJ	_	_	_	_	_	_
+3	chico	_	NOUN	_	_	_	_	_	_
+4	estaría	_	AUX	_	_	_	_	_	_
+5	todo	_	DET	_	_	_	_	_	_
+6	lo	_	PRON	_	_	_	_	_	_
+7	enfermo	_	ADJ	_	_	_	_	_	_
+8	que	_	PRON	_	_	_	_	_	_
+9	se	_	PRON	_	_	_	_	_	_
+10	quisiera	_	VERB	_	_	_	_	_	_
+11	suponer	_	VERB	_	_	_	_	_	_
+12	;	_	PUNCT	_	_	_	_	_	_
+13	pero	_	CCONJ	_	_	_	_	_	_
+14	lo	_	PRON	_	_	_	_	_	_
+15	que	_	PRON	_	_	_	_	_	_
+16	decía	_	VERB	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	verdad	_	NOUN	_	_	_	_	_	_
+19	era	_	AUX	_	_	_	_	_	_
+20	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-083
+# parte = ajuste
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = ¡ah, buena pieza!
+1	¡	_	PUNCT	_	_	_	_	_	_
+2	ah	_	INTJ	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	buena	_	ADJ	_	_	_	_	_	_
+5	pieza	_	NOUN	_	_	_	_	_	_
+6	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-084
+# parte = prueba
+# fuente = Pérez Galdós, Fortunata y Jacinta (Proyecto Gutenberg n.º 17013)
+# text = También él lo habría hecho.
+1	También	_	ADV	_	_	_	_	_	_
+2	él	_	PRON	_	_	_	_	_	_
+3	lo	_	PRON	_	_	_	_	_	_
+4	habría	_	AUX	_	_	_	_	_	_
+5	hecho	_	VERB	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-085
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = --Al año siguiente, la noche del lunes de Carnaval, don Mariano y su señora ocupaban el palco fronterizo al mío...
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	A	_	ADP	_	_	_	_	_	_
+4	el	_	DET	_	_	_	_	_	_
+5	año	_	NOUN	_	_	_	_	_	_
+6	siguiente	_	ADJ	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	la	_	DET	_	_	_	_	_	_
+9	noche	_	NOUN	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	el	_	DET	_	_	_	_	_	_
+12	lunes	_	NOUN	_	_	_	_	_	_
+13	de	_	ADP	_	_	_	_	_	_
+14	Carnaval	_	PROPN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	don	_	NOUN	_	_	_	_	_	_
+17	Mariano	_	PROPN	_	_	_	_	_	_
+18	y	_	CCONJ	_	_	_	_	_	_
+19	su	_	DET	_	_	_	_	_	_
+20	señora	_	NOUN	_	_	_	_	_	_
+21	ocupaban	_	VERB	_	_	_	_	_	_
+22	el	_	DET	_	_	_	_	_	_
+23	palco	_	NOUN	_	_	_	_	_	_
+24	fronterizo	_	ADJ	_	_	_	_	_	_
+25	a	_	ADP	_	_	_	_	_	_
+26	el	_	DET	_	_	_	_	_	_
+27	mío	_	PRON	_	_	_	_	_	_
+28	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-086
+# parte = ajuste
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Suspendí mis confesiones para oir las de la dama, y me fué poco grato escuchar de sus labios, trémulos de vergüenza, la narración de un episodio amoroso.
+1	Suspendí	_	VERB	_	_	_	_	_	_
+2	mis	_	DET	_	_	_	_	_	_
+3	confesiones	_	NOUN	_	_	_	_	_	_
+4	para	_	ADP	_	_	_	_	_	_
+5	oir	_	VERB	_	_	_	_	_	_
+6	las	_	DET	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	la	_	DET	_	_	_	_	_	_
+9	dama	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	y	_	CCONJ	_	_	_	_	_	_
+12	me	_	PRON	_	_	_	_	_	_
+13	fué	_	AUX	_	_	_	_	_	_
+14	poco	_	ADV	_	_	_	_	_	_
+15	grato	_	ADJ	_	_	_	_	_	_
+16	escuchar	_	VERB	_	_	_	_	_	_
+17	de	_	ADP	_	_	_	_	_	_
+18	sus	_	DET	_	_	_	_	_	_
+19	labios	_	NOUN	_	_	_	_	_	_
+20	,	_	PUNCT	_	_	_	_	_	_
+21	trémulos	_	ADJ	_	_	_	_	_	_
+22	de	_	ADP	_	_	_	_	_	_
+23	vergüenza	_	NOUN	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	la	_	DET	_	_	_	_	_	_
+26	narración	_	NOUN	_	_	_	_	_	_
+27	de	_	ADP	_	_	_	_	_	_
+28	un	_	DET	_	_	_	_	_	_
+29	episodio	_	NOUN	_	_	_	_	_	_
+30	amoroso	_	ADJ	_	_	_	_	_	_
+31	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-087
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Para decirlo pronto: aquellas aguas convenían á los tísicos.
+1	Para	_	ADP	_	_	_	_	_	_
+2	decir	_	VERB	_	_	_	_	_	_
+3	lo	_	PRON	_	_	_	_	_	_
+4	pronto	_	ADV	_	_	_	_	_	_
+5	:	_	PUNCT	_	_	_	_	_	_
+6	aquellas	_	DET	_	_	_	_	_	_
+7	aguas	_	NOUN	_	_	_	_	_	_
+8	convenían	_	VERB	_	_	_	_	_	_
+9	á	_	ADP	_	_	_	_	_	_
+10	los	_	DET	_	_	_	_	_	_
+11	tísicos	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-088
+# parte = ajuste
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Como un tornillo se fijó en mi cerebro el propósito del crimen.
+1	Como	_	SCONJ	_	_	_	_	_	_
+2	un	_	DET	_	_	_	_	_	_
+3	tornillo	_	NOUN	_	_	_	_	_	_
+4	se	_	PRON	_	_	_	_	_	_
+5	fijó	_	VERB	_	_	_	_	_	_
+6	en	_	ADP	_	_	_	_	_	_
+7	mi	_	DET	_	_	_	_	_	_
+8	cerebro	_	NOUN	_	_	_	_	_	_
+9	el	_	DET	_	_	_	_	_	_
+10	propósito	_	NOUN	_	_	_	_	_	_
+11	de	_	ADP	_	_	_	_	_	_
+12	el	_	DET	_	_	_	_	_	_
+13	crimen	_	NOUN	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-089
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Y no exhaló un grito ni un gemido: tan sólo, en el paroxismo del dolor, tronzó con los dientes el cigarro que chupaba.
+1	Y	_	CCONJ	_	_	_	_	_	_
+2	no	_	ADV	_	_	_	_	_	_
+3	exhaló	_	VERB	_	_	_	_	_	_
+4	un	_	DET	_	_	_	_	_	_
+5	grito	_	NOUN	_	_	_	_	_	_
+6	ni	_	CCONJ	_	_	_	_	_	_
+7	un	_	DET	_	_	_	_	_	_
+8	gemido	_	NOUN	_	_	_	_	_	_
+9	:	_	PUNCT	_	_	_	_	_	_
+10	tan	_	ADV	_	_	_	_	_	_
+11	sólo	_	ADV	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	en	_	ADP	_	_	_	_	_	_
+14	el	_	DET	_	_	_	_	_	_
+15	paroxismo	_	NOUN	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	el	_	DET	_	_	_	_	_	_
+18	dolor	_	NOUN	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	tronzó	_	VERB	_	_	_	_	_	_
+21	con	_	ADP	_	_	_	_	_	_
+22	los	_	DET	_	_	_	_	_	_
+23	dientes	_	NOUN	_	_	_	_	_	_
+24	el	_	DET	_	_	_	_	_	_
+25	cigarro	_	NOUN	_	_	_	_	_	_
+26	que	_	PRON	_	_	_	_	_	_
+27	chupaba	_	VERB	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-090
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Mas como no me soltaba, me encontré ridículo y la rechacé...
+1	Mas	_	CCONJ	_	_	_	_	_	_
+2	como	_	SCONJ	_	_	_	_	_	_
+3	no	_	ADV	_	_	_	_	_	_
+4	me	_	PRON	_	_	_	_	_	_
+5	soltaba	_	VERB	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	me	_	PRON	_	_	_	_	_	_
+8	encontré	_	VERB	_	_	_	_	_	_
+9	ridículo	_	ADJ	_	_	_	_	_	_
+10	y	_	CCONJ	_	_	_	_	_	_
+11	la	_	PRON	_	_	_	_	_	_
+12	rechacé	_	VERB	_	_	_	_	_	_
+13	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-091
+# parte = ajuste
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = En Marineda se supo sin asombro, á la semana siguiente, que Martina vivía reclusa, como señora de piso, en un convento de Compostela.
+1	En	_	ADP	_	_	_	_	_	_
+2	Marineda	_	PROPN	_	_	_	_	_	_
+3	se	_	PRON	_	_	_	_	_	_
+4	supo	_	VERB	_	_	_	_	_	_
+5	sin	_	ADP	_	_	_	_	_	_
+6	asombro	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	á	_	ADP	_	_	_	_	_	_
+9	la	_	DET	_	_	_	_	_	_
+10	semana	_	NOUN	_	_	_	_	_	_
+11	siguiente	_	ADJ	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	que	_	SCONJ	_	_	_	_	_	_
+14	Martina	_	PROPN	_	_	_	_	_	_
+15	vivía	_	VERB	_	_	_	_	_	_
+16	reclusa	_	ADJ	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	como	_	SCONJ	_	_	_	_	_	_
+19	señora	_	NOUN	_	_	_	_	_	_
+20	de	_	ADP	_	_	_	_	_	_
+21	piso	_	NOUN	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	en	_	ADP	_	_	_	_	_	_
+24	un	_	DET	_	_	_	_	_	_
+25	convento	_	NOUN	_	_	_	_	_	_
+26	de	_	ADP	_	_	_	_	_	_
+27	Compostela	_	PROPN	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-092
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Los que formábamos peñita en la estufa, huyendo de los sofocados y atestados salones, movimos la cabeza.
+1	Los	_	DET	_	_	_	_	_	_
+2	que	_	PRON	_	_	_	_	_	_
+3	formábamos	_	VERB	_	_	_	_	_	_
+4	peñita	_	NOUN	_	_	_	_	_	_
+5	en	_	ADP	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	estufa	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	huyendo	_	VERB	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	los	_	DET	_	_	_	_	_	_
+12	sofocados	_	ADJ	_	_	_	_	_	_
+13	y	_	CCONJ	_	_	_	_	_	_
+14	atestados	_	ADJ	_	_	_	_	_	_
+15	salones	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	movimos	_	VERB	_	_	_	_	_	_
+18	la	_	DET	_	_	_	_	_	_
+19	cabeza	_	NOUN	_	_	_	_	_	_
+20	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-093
+# parte = ajuste
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = --¿Los celos?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¿	_	PUNCT	_	_	_	_	_	_
+4	Los	_	DET	_	_	_	_	_	_
+5	celos	_	NOUN	_	_	_	_	_	_
+6	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-094
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Elevóse el templo, y fué pasmo y admiración de todos; y el Rey, contentísimo, colmó de regalos y de honores y distinciones al arquitecto.
+1	Elevó	_	VERB	_	_	_	_	_	_
+2	se	_	PRON	_	_	_	_	_	_
+3	el	_	DET	_	_	_	_	_	_
+4	templo	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	y	_	CCONJ	_	_	_	_	_	_
+7	fué	_	AUX	_	_	_	_	_	_
+8	pasmo	_	NOUN	_	_	_	_	_	_
+9	y	_	CCONJ	_	_	_	_	_	_
+10	admiración	_	NOUN	_	_	_	_	_	_
+11	de	_	ADP	_	_	_	_	_	_
+12	todos	_	PRON	_	_	_	_	_	_
+13	;	_	PUNCT	_	_	_	_	_	_
+14	y	_	CCONJ	_	_	_	_	_	_
+15	el	_	DET	_	_	_	_	_	_
+16	Rey	_	PROPN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	contentísimo	_	ADJ	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	colmó	_	VERB	_	_	_	_	_	_
+21	de	_	ADP	_	_	_	_	_	_
+22	regalos	_	NOUN	_	_	_	_	_	_
+23	y	_	CCONJ	_	_	_	_	_	_
+24	de	_	ADP	_	_	_	_	_	_
+25	honores	_	NOUN	_	_	_	_	_	_
+26	y	_	CCONJ	_	_	_	_	_	_
+27	distinciones	_	NOUN	_	_	_	_	_	_
+28	a	_	ADP	_	_	_	_	_	_
+29	el	_	DET	_	_	_	_	_	_
+30	arquitecto	_	NOUN	_	_	_	_	_	_
+31	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-095
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Hacia Febrero ó Marzo se habló de que la recién casada sufría una grave enfermedad, pero casi se supo al mismo tiempo el mal y la mejoría.
+1	Hacia	_	ADP	_	_	_	_	_	_
+2	Febrero	_	NOUN	_	_	_	_	_	_
+3	ó	_	CCONJ	_	_	_	_	_	_
+4	Marzo	_	NOUN	_	_	_	_	_	_
+5	se	_	PRON	_	_	_	_	_	_
+6	habló	_	VERB	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	que	_	SCONJ	_	_	_	_	_	_
+9	la	_	DET	_	_	_	_	_	_
+10	recién	_	ADV	_	_	_	_	_	_
+11	casada	_	NOUN	_	_	_	_	_	_
+12	sufría	_	VERB	_	_	_	_	_	_
+13	una	_	DET	_	_	_	_	_	_
+14	grave	_	ADJ	_	_	_	_	_	_
+15	enfermedad	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	pero	_	CCONJ	_	_	_	_	_	_
+18	casi	_	ADV	_	_	_	_	_	_
+19	se	_	PRON	_	_	_	_	_	_
+20	supo	_	VERB	_	_	_	_	_	_
+21	a	_	ADP	_	_	_	_	_	_
+22	el	_	DET	_	_	_	_	_	_
+23	mismo	_	DET	_	_	_	_	_	_
+24	tiempo	_	NOUN	_	_	_	_	_	_
+25	el	_	DET	_	_	_	_	_	_
+26	mal	_	NOUN	_	_	_	_	_	_
+27	y	_	CCONJ	_	_	_	_	_	_
+28	la	_	DET	_	_	_	_	_	_
+29	mejoría	_	NOUN	_	_	_	_	_	_
+30	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-096
+# parte = ajuste
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = El niño dormía en su cuarto; ella le vestía, ella le desnudaba, ella le tenía en el regazo, ella le enseñaba á juntar las letras y ella le hacía rezar.
+1	El	_	DET	_	_	_	_	_	_
+2	niño	_	NOUN	_	_	_	_	_	_
+3	dormía	_	VERB	_	_	_	_	_	_
+4	en	_	ADP	_	_	_	_	_	_
+5	su	_	DET	_	_	_	_	_	_
+6	cuarto	_	NOUN	_	_	_	_	_	_
+7	;	_	PUNCT	_	_	_	_	_	_
+8	ella	_	PRON	_	_	_	_	_	_
+9	le	_	PRON	_	_	_	_	_	_
+10	vestía	_	VERB	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	ella	_	PRON	_	_	_	_	_	_
+13	le	_	PRON	_	_	_	_	_	_
+14	desnudaba	_	VERB	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	ella	_	PRON	_	_	_	_	_	_
+17	le	_	PRON	_	_	_	_	_	_
+18	tenía	_	VERB	_	_	_	_	_	_
+19	en	_	ADP	_	_	_	_	_	_
+20	el	_	DET	_	_	_	_	_	_
+21	regazo	_	NOUN	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	ella	_	PRON	_	_	_	_	_	_
+24	le	_	PRON	_	_	_	_	_	_
+25	enseñaba	_	VERB	_	_	_	_	_	_
+26	á	_	ADP	_	_	_	_	_	_
+27	juntar	_	VERB	_	_	_	_	_	_
+28	las	_	DET	_	_	_	_	_	_
+29	letras	_	NOUN	_	_	_	_	_	_
+30	y	_	CCONJ	_	_	_	_	_	_
+31	ella	_	PRON	_	_	_	_	_	_
+32	le	_	PRON	_	_	_	_	_	_
+33	hacía	_	VERB	_	_	_	_	_	_
+34	rezar	_	VERB	_	_	_	_	_	_
+35	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-097
+# parte = prueba
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = Con todo, el barniz de Inglaterra se le conocía: traía ciertos gustos de independencia y mucha afición á los ejercicios corporales.
+1	Con	_	ADP	_	_	_	_	_	_
+2	todo	_	PRON	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	el	_	DET	_	_	_	_	_	_
+5	barniz	_	NOUN	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	Inglaterra	_	PROPN	_	_	_	_	_	_
+8	se	_	PRON	_	_	_	_	_	_
+9	le	_	PRON	_	_	_	_	_	_
+10	conocía	_	VERB	_	_	_	_	_	_
+11	:	_	PUNCT	_	_	_	_	_	_
+12	traía	_	VERB	_	_	_	_	_	_
+13	ciertos	_	DET	_	_	_	_	_	_
+14	gustos	_	NOUN	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	independencia	_	NOUN	_	_	_	_	_	_
+17	y	_	CCONJ	_	_	_	_	_	_
+18	mucha	_	DET	_	_	_	_	_	_
+19	afición	_	NOUN	_	_	_	_	_	_
+20	á	_	ADP	_	_	_	_	_	_
+21	los	_	DET	_	_	_	_	_	_
+22	ejercicios	_	NOUN	_	_	_	_	_	_
+23	corporales	_	ADJ	_	_	_	_	_	_
+24	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-098
+# parte = ajuste
+# fuente = Pardo Bazán, Cuentos de amor (Proyecto Gutenberg n.º 55514)
+# text = para que á nadie se le ocurriese analizarlas.
+1	para	_	ADP	_	_	_	_	_	_
+2	que	_	SCONJ	_	_	_	_	_	_
+3	á	_	ADP	_	_	_	_	_	_
+4	nadie	_	PRON	_	_	_	_	_	_
+5	se	_	PRON	_	_	_	_	_	_
+6	le	_	PRON	_	_	_	_	_	_
+7	ocurriese	_	VERB	_	_	_	_	_	_
+8	analizar	_	VERB	_	_	_	_	_	_
+9	las	_	PRON	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-099
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = --Me han dicho que vas con mujeres malas.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Me	_	PRON	_	_	_	_	_	_
+4	han	_	AUX	_	_	_	_	_	_
+5	dicho	_	VERB	_	_	_	_	_	_
+6	que	_	SCONJ	_	_	_	_	_	_
+7	vas	_	VERB	_	_	_	_	_	_
+8	con	_	ADP	_	_	_	_	_	_
+9	mujeres	_	NOUN	_	_	_	_	_	_
+10	malas	_	ADJ	_	_	_	_	_	_
+11	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-100
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Tengo que darle una razón.
+1	Tengo	_	VERB	_	_	_	_	_	_
+2	que	_	SCONJ	_	_	_	_	_	_
+3	dar	_	VERB	_	_	_	_	_	_
+4	le	_	PRON	_	_	_	_	_	_
+5	una	_	DET	_	_	_	_	_	_
+6	razón	_	NOUN	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-101
+# parte = ajuste
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = --¡Qué mujer!
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	¡	_	PUNCT	_	_	_	_	_	_
+4	Qué	_	DET	_	_	_	_	_	_
+5	mujer	_	NOUN	_	_	_	_	_	_
+6	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-102
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = «¡Echate, Coronel!»
+1	«	_	PUNCT	_	_	_	_	_	_
+2	¡	_	PUNCT	_	_	_	_	_	_
+3	Echa	_	VERB	_	_	_	_	_	_
+4	te	_	PRON	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	Coronel	_	PROPN	_	_	_	_	_	_
+7	!	_	PUNCT	_	_	_	_	_	_
+8	»	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-103
+# parte = ajuste
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = --Ya sabes que un torero debe estar bien con la gente que vale.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Ya	_	ADV	_	_	_	_	_	_
+4	sabes	_	VERB	_	_	_	_	_	_
+5	que	_	SCONJ	_	_	_	_	_	_
+6	un	_	DET	_	_	_	_	_	_
+7	torero	_	NOUN	_	_	_	_	_	_
+8	debe	_	AUX	_	_	_	_	_	_
+9	estar	_	AUX	_	_	_	_	_	_
+10	bien	_	ADV	_	_	_	_	_	_
+11	con	_	ADP	_	_	_	_	_	_
+12	la	_	DET	_	_	_	_	_	_
+13	gente	_	NOUN	_	_	_	_	_	_
+14	que	_	PRON	_	_	_	_	_	_
+15	vale	_	VERB	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-104
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Gallardo se regocijaba con este relato, especialmente al llegar al último punto.
+1	Gallardo	_	PROPN	_	_	_	_	_	_
+2	se	_	PRON	_	_	_	_	_	_
+3	regocijaba	_	VERB	_	_	_	_	_	_
+4	con	_	ADP	_	_	_	_	_	_
+5	este	_	DET	_	_	_	_	_	_
+6	relato	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	especialmente	_	ADV	_	_	_	_	_	_
+9	a	_	ADP	_	_	_	_	_	_
+10	el	_	DET	_	_	_	_	_	_
+11	llegar	_	VERB	_	_	_	_	_	_
+12	a	_	ADP	_	_	_	_	_	_
+13	el	_	DET	_	_	_	_	_	_
+14	último	_	ADJ	_	_	_	_	_	_
+15	punto	_	NOUN	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-105
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Si los hombres se le paresiesen, mejor andaría too.
+1	Si	_	SCONJ	_	_	_	_	_	_
+2	los	_	DET	_	_	_	_	_	_
+3	hombres	_	NOUN	_	_	_	_	_	_
+4	se	_	PRON	_	_	_	_	_	_
+5	le	_	PRON	_	_	_	_	_	_
+6	paresiesen	_	VERB	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	mejor	_	ADV	_	_	_	_	_	_
+9	andaría	_	VERB	_	_	_	_	_	_
+10	too	_	PRON	_	_	_	_	_	_
+11	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-106
+# parte = ajuste
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Sólo Carmen hizo una mueca al verla.
+1	Sólo	_	ADV	_	_	_	_	_	_
+2	Carmen	_	PROPN	_	_	_	_	_	_
+3	hizo	_	VERB	_	_	_	_	_	_
+4	una	_	DET	_	_	_	_	_	_
+5	mueca	_	NOUN	_	_	_	_	_	_
+6	a	_	ADP	_	_	_	_	_	_
+7	el	_	DET	_	_	_	_	_	_
+8	ver	_	VERB	_	_	_	_	_	_
+9	la	_	PRON	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-107
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Pero doña Sol, satisfecha del buen éxito de su presentación, reía del miedo del espada.
+1	Pero	_	CCONJ	_	_	_	_	_	_
+2	doña	_	NOUN	_	_	_	_	_	_
+3	Sol	_	PROPN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	satisfecha	_	ADJ	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	el	_	DET	_	_	_	_	_	_
+8	buen	_	ADJ	_	_	_	_	_	_
+9	éxito	_	NOUN	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	su	_	DET	_	_	_	_	_	_
+12	presentación	_	NOUN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	reía	_	VERB	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	el	_	DET	_	_	_	_	_	_
+17	miedo	_	NOUN	_	_	_	_	_	_
+18	de	_	ADP	_	_	_	_	_	_
+19	el	_	DET	_	_	_	_	_	_
+20	espada	_	NOUN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-108
+# parte = ajuste
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Podía ser que doña Sol, al verle tras larga ausencia...
+1	Podía	_	AUX	_	_	_	_	_	_
+2	ser	_	AUX	_	_	_	_	_	_
+3	que	_	SCONJ	_	_	_	_	_	_
+4	doña	_	NOUN	_	_	_	_	_	_
+5	Sol	_	PROPN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	a	_	ADP	_	_	_	_	_	_
+8	el	_	DET	_	_	_	_	_	_
+9	ver	_	VERB	_	_	_	_	_	_
+10	le	_	PRON	_	_	_	_	_	_
+11	tras	_	ADP	_	_	_	_	_	_
+12	larga	_	ADJ	_	_	_	_	_	_
+13	ausencia	_	NOUN	_	_	_	_	_	_
+14	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-109
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Rodó el estoque por el suelo, y Gallardo, tomando otro, volvió sobre el toro, acompañado de sus peones.
+1	Rodó	_	VERB	_	_	_	_	_	_
+2	el	_	DET	_	_	_	_	_	_
+3	estoque	_	NOUN	_	_	_	_	_	_
+4	por	_	ADP	_	_	_	_	_	_
+5	el	_	DET	_	_	_	_	_	_
+6	suelo	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	y	_	CCONJ	_	_	_	_	_	_
+9	Gallardo	_	PROPN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	tomando	_	VERB	_	_	_	_	_	_
+12	otro	_	PRON	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	volvió	_	VERB	_	_	_	_	_	_
+15	sobre	_	ADP	_	_	_	_	_	_
+16	el	_	DET	_	_	_	_	_	_
+17	toro	_	NOUN	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	acompañado	_	ADJ	_	_	_	_	_	_
+20	de	_	ADP	_	_	_	_	_	_
+21	sus	_	DET	_	_	_	_	_	_
+22	peones	_	NOUN	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-110
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = Su satisfacción fue todavía mayor cuando en La Campana, algunos toreros--pero toreros de verdad--fijaron su atención en el muchacho, preguntándole cómo marchaba de su herida.
+1	Su	_	DET	_	_	_	_	_	_
+2	satisfacción	_	NOUN	_	_	_	_	_	_
+3	fue	_	AUX	_	_	_	_	_	_
+4	todavía	_	ADV	_	_	_	_	_	_
+5	mayor	_	ADJ	_	_	_	_	_	_
+6	cuando	_	SCONJ	_	_	_	_	_	_
+7	en	_	ADP	_	_	_	_	_	_
+8	La	_	DET	_	_	_	_	_	_
+9	Campana	_	PROPN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	algunos	_	DET	_	_	_	_	_	_
+12	toreros	_	NOUN	_	_	_	_	_	_
+13	-	_	PUNCT	_	_	_	_	_	_
+14	-	_	PUNCT	_	_	_	_	_	_
+15	pero	_	CCONJ	_	_	_	_	_	_
+16	toreros	_	NOUN	_	_	_	_	_	_
+17	de	_	ADP	_	_	_	_	_	_
+18	verdad	_	NOUN	_	_	_	_	_	_
+19	-	_	PUNCT	_	_	_	_	_	_
+20	-	_	PUNCT	_	_	_	_	_	_
+21	fijaron	_	VERB	_	_	_	_	_	_
+22	su	_	DET	_	_	_	_	_	_
+23	atención	_	NOUN	_	_	_	_	_	_
+24	en	_	ADP	_	_	_	_	_	_
+25	el	_	DET	_	_	_	_	_	_
+26	muchacho	_	NOUN	_	_	_	_	_	_
+27	,	_	PUNCT	_	_	_	_	_	_
+28	preguntando	_	VERB	_	_	_	_	_	_
+29	le	_	PRON	_	_	_	_	_	_
+30	cómo	_	ADV	_	_	_	_	_	_
+31	marchaba	_	VERB	_	_	_	_	_	_
+32	de	_	ADP	_	_	_	_	_	_
+33	su	_	DET	_	_	_	_	_	_
+34	herida	_	NOUN	_	_	_	_	_	_
+35	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-111
+# parte = ajuste
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = --Pero llegó un día--siguió diciendo Ruiz con fina sonrisa--en que la Inquisición comenzó a debilitarse.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Pero	_	CCONJ	_	_	_	_	_	_
+4	llegó	_	VERB	_	_	_	_	_	_
+5	un	_	DET	_	_	_	_	_	_
+6	día	_	NOUN	_	_	_	_	_	_
+7	-	_	PUNCT	_	_	_	_	_	_
+8	-	_	PUNCT	_	_	_	_	_	_
+9	siguió	_	VERB	_	_	_	_	_	_
+10	diciendo	_	VERB	_	_	_	_	_	_
+11	Ruiz	_	PROPN	_	_	_	_	_	_
+12	con	_	ADP	_	_	_	_	_	_
+13	fina	_	ADJ	_	_	_	_	_	_
+14	sonrisa	_	NOUN	_	_	_	_	_	_
+15	-	_	PUNCT	_	_	_	_	_	_
+16	-	_	PUNCT	_	_	_	_	_	_
+17	en	_	ADP	_	_	_	_	_	_
+18	que	_	PRON	_	_	_	_	_	_
+19	la	_	DET	_	_	_	_	_	_
+20	Inquisición	_	PROPN	_	_	_	_	_	_
+21	comenzó	_	VERB	_	_	_	_	_	_
+22	a	_	ADP	_	_	_	_	_	_
+23	debilitar	_	VERB	_	_	_	_	_	_
+24	se	_	PRON	_	_	_	_	_	_
+25	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-112
+# parte = prueba
+# fuente = Blasco Ibáñez, Sangre y arena (Proyecto Gutenberg n.º 26983)
+# text = En un sinnúmero de ciudades que usted no conoce ni de nombre.
+1	En	_	ADP	_	_	_	_	_	_
+2	un	_	DET	_	_	_	_	_	_
+3	sinnúmero	_	NOUN	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	ciudades	_	NOUN	_	_	_	_	_	_
+6	que	_	PRON	_	_	_	_	_	_
+7	usted	_	PRON	_	_	_	_	_	_
+8	no	_	ADV	_	_	_	_	_	_
+9	conoce	_	VERB	_	_	_	_	_	_
+10	ni	_	CCONJ	_	_	_	_	_	_
+11	de	_	ADP	_	_	_	_	_	_
+12	nombre	_	NOUN	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-113
+# parte = ajuste
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = Augusto se dejó caer en un banco, anonadado.
+1	Augusto	_	PROPN	_	_	_	_	_	_
+2	se	_	PRON	_	_	_	_	_	_
+3	dejó	_	VERB	_	_	_	_	_	_
+4	caer	_	VERB	_	_	_	_	_	_
+5	en	_	ADP	_	_	_	_	_	_
+6	un	_	DET	_	_	_	_	_	_
+7	banco	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	anonadado	_	ADJ	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-114
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = —¡Tienes razón, no te enfades, rica mía!
+1	—	_	PUNCT	_	_	_	_	_	_
+2	¡	_	PUNCT	_	_	_	_	_	_
+3	Tienes	_	VERB	_	_	_	_	_	_
+4	razón	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	no	_	ADV	_	_	_	_	_	_
+7	te	_	PRON	_	_	_	_	_	_
+8	enfades	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	rica	_	ADJ	_	_	_	_	_	_
+11	mía	_	DET	_	_	_	_	_	_
+12	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-115
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = Es decir, que no sólo abandonó a su esposa, sino que la arruinó robándole lo suyo.
+1	Es	_	NOUN	_	_	_	_	_	_
+2	decir	_	NOUN	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	no	_	ADV	_	_	_	_	_	_
+6	sólo	_	ADV	_	_	_	_	_	_
+7	abandonó	_	VERB	_	_	_	_	_	_
+8	a	_	ADP	_	_	_	_	_	_
+9	su	_	DET	_	_	_	_	_	_
+10	esposa	_	NOUN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	sino	_	CCONJ	_	_	_	_	_	_
+13	que	_	SCONJ	_	_	_	_	_	_
+14	la	_	PRON	_	_	_	_	_	_
+15	arruinó	_	VERB	_	_	_	_	_	_
+16	robando	_	VERB	_	_	_	_	_	_
+17	le	_	PRON	_	_	_	_	_	_
+18	lo	_	PRON	_	_	_	_	_	_
+19	suyo	_	PRON	_	_	_	_	_	_
+20	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-116
+# parte = ajuste
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = La risa no es sino la preparación para la tragedia.
+1	La	_	DET	_	_	_	_	_	_
+2	risa	_	NOUN	_	_	_	_	_	_
+3	no	_	ADV	_	_	_	_	_	_
+4	es	_	AUX	_	_	_	_	_	_
+5	sino	_	CCONJ	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	preparación	_	NOUN	_	_	_	_	_	_
+8	para	_	ADP	_	_	_	_	_	_
+9	la	_	DET	_	_	_	_	_	_
+10	tragedia	_	NOUN	_	_	_	_	_	_
+11	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-117
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = Se comprende que una pareja de condenados a muerte, antes de morir sientan el instinto de sobrevivirse reproduciéndose, pero ¡comer...
+1	Se	_	PRON	_	_	_	_	_	_
+2	comprende	_	VERB	_	_	_	_	_	_
+3	que	_	SCONJ	_	_	_	_	_	_
+4	una	_	DET	_	_	_	_	_	_
+5	pareja	_	NOUN	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	condenados	_	NOUN	_	_	_	_	_	_
+8	a	_	ADP	_	_	_	_	_	_
+9	muerte	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	antes	_	ADV	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	morir	_	VERB	_	_	_	_	_	_
+14	sientan	_	VERB	_	_	_	_	_	_
+15	el	_	DET	_	_	_	_	_	_
+16	instinto	_	NOUN	_	_	_	_	_	_
+17	de	_	ADP	_	_	_	_	_	_
+18	sobrevivir	_	VERB	_	_	_	_	_	_
+19	se	_	PRON	_	_	_	_	_	_
+20	reproduciendo	_	VERB	_	_	_	_	_	_
+21	se	_	PRON	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	pero	_	CCONJ	_	_	_	_	_	_
+24	¡	_	PUNCT	_	_	_	_	_	_
+25	comer	_	VERB	_	_	_	_	_	_
+26	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-118
+# parte = ajuste
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = —¿De modo es que ahora cree usted?
+1	—	_	PUNCT	_	_	_	_	_	_
+2	¿	_	PUNCT	_	_	_	_	_	_
+3	De	_	ADP	_	_	_	_	_	_
+4	modo	_	NOUN	_	_	_	_	_	_
+5	es	_	AUX	_	_	_	_	_	_
+6	que	_	SCONJ	_	_	_	_	_	_
+7	ahora	_	ADV	_	_	_	_	_	_
+8	cree	_	VERB	_	_	_	_	_	_
+9	usted	_	PRON	_	_	_	_	_	_
+10	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-119
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = Creí un caso de conciencia, pues que mi mujer era la causa de su desgracia, ir a ofrecerla mi ayuda pecuniaria, ya que Dios me dio fortuna.
+1	Creí	_	VERB	_	_	_	_	_	_
+2	un	_	DET	_	_	_	_	_	_
+3	caso	_	NOUN	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	conciencia	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	pues	_	SCONJ	_	_	_	_	_	_
+8	que	_	SCONJ	_	_	_	_	_	_
+9	mi	_	DET	_	_	_	_	_	_
+10	mujer	_	NOUN	_	_	_	_	_	_
+11	era	_	AUX	_	_	_	_	_	_
+12	la	_	DET	_	_	_	_	_	_
+13	causa	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	su	_	DET	_	_	_	_	_	_
+16	desgracia	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	ir	_	VERB	_	_	_	_	_	_
+19	a	_	ADP	_	_	_	_	_	_
+20	ofrecer	_	VERB	_	_	_	_	_	_
+21	la	_	PRON	_	_	_	_	_	_
+22	mi	_	DET	_	_	_	_	_	_
+23	ayuda	_	NOUN	_	_	_	_	_	_
+24	pecuniaria	_	ADJ	_	_	_	_	_	_
+25	,	_	PUNCT	_	_	_	_	_	_
+26	ya	_	ADV	_	_	_	_	_	_
+27	que	_	SCONJ	_	_	_	_	_	_
+28	Dios	_	PROPN	_	_	_	_	_	_
+29	me	_	PRON	_	_	_	_	_	_
+30	dio	_	VERB	_	_	_	_	_	_
+31	fortuna	_	NOUN	_	_	_	_	_	_
+32	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-120
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = Emprendería el viaje, ¿sí o no?
+1	Emprendería	_	VERB	_	_	_	_	_	_
+2	el	_	DET	_	_	_	_	_	_
+3	viaje	_	NOUN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	¿	_	PUNCT	_	_	_	_	_	_
+6	sí	_	INTJ	_	_	_	_	_	_
+7	o	_	CCONJ	_	_	_	_	_	_
+8	no	_	ADV	_	_	_	_	_	_
+9	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-121
+# parte = ajuste
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = —Es preciso que te decidas, Mauricio.
+1	—	_	PUNCT	_	_	_	_	_	_
+2	Es	_	AUX	_	_	_	_	_	_
+3	preciso	_	ADJ	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	te	_	PRON	_	_	_	_	_	_
+6	decidas	_	VERB	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	Mauricio	_	PROPN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-122
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = —Y tú ¿sabes quién es, Liduvina?
+1	—	_	PUNCT	_	_	_	_	_	_
+2	Y	_	CCONJ	_	_	_	_	_	_
+3	tú	_	PRON	_	_	_	_	_	_
+4	¿	_	PUNCT	_	_	_	_	_	_
+5	sabes	_	VERB	_	_	_	_	_	_
+6	quién	_	PRON	_	_	_	_	_	_
+7	es	_	AUX	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	Liduvina	_	PROPN	_	_	_	_	_	_
+10	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-123
+# parte = ajuste
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = Jamás creí al hacerla madre, ¿y cómo?
+1	Jamás	_	ADV	_	_	_	_	_	_
+2	creí	_	VERB	_	_	_	_	_	_
+3	a	_	ADP	_	_	_	_	_	_
+4	el	_	DET	_	_	_	_	_	_
+5	hacer	_	VERB	_	_	_	_	_	_
+6	la	_	PRON	_	_	_	_	_	_
+7	madre	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	¿	_	PUNCT	_	_	_	_	_	_
+10	y	_	CCONJ	_	_	_	_	_	_
+11	cómo	_	ADV	_	_	_	_	_	_
+12	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-124
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = —Cierto, cierto, y ahora ¡adiós!
+1	—	_	PUNCT	_	_	_	_	_	_
+2	Cierto	_	ADJ	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	cierto	_	ADJ	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	y	_	CCONJ	_	_	_	_	_	_
+7	ahora	_	ADV	_	_	_	_	_	_
+8	¡	_	PUNCT	_	_	_	_	_	_
+9	adiós	_	INTJ	_	_	_	_	_	_
+10	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-125
+# parte = prueba
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = Y pensó: «¡Me va a quemar con la suya!»
+1	Y	_	CCONJ	_	_	_	_	_	_
+2	pensó	_	VERB	_	_	_	_	_	_
+3	:	_	PUNCT	_	_	_	_	_	_
+4	«	_	PUNCT	_	_	_	_	_	_
+5	¡	_	PUNCT	_	_	_	_	_	_
+6	Me	_	PRON	_	_	_	_	_	_
+7	va	_	VERB	_	_	_	_	_	_
+8	a	_	ADP	_	_	_	_	_	_
+9	quemar	_	VERB	_	_	_	_	_	_
+10	con	_	ADP	_	_	_	_	_	_
+11	la	_	DET	_	_	_	_	_	_
+12	suya	_	DET	_	_	_	_	_	_
+13	!	_	PUNCT	_	_	_	_	_	_
+14	»	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-126
+# parte = ajuste
+# fuente = Unamuno, Niebla (Proyecto Gutenberg n.º 49836)
+# text = De todos modos, tú eres fiel, tú, y ya nadie te echará de mi casa, nadie nos separará».
+1	De	_	ADP	_	_	_	_	_	_
+2	todos	_	DET	_	_	_	_	_	_
+3	modos	_	NOUN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	tú	_	PRON	_	_	_	_	_	_
+6	eres	_	AUX	_	_	_	_	_	_
+7	fiel	_	ADJ	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	tú	_	PRON	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	y	_	CCONJ	_	_	_	_	_	_
+12	ya	_	ADV	_	_	_	_	_	_
+13	nadie	_	PRON	_	_	_	_	_	_
+14	te	_	PRON	_	_	_	_	_	_
+15	echará	_	VERB	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	mi	_	DET	_	_	_	_	_	_
+18	casa	_	NOUN	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	nadie	_	PRON	_	_	_	_	_	_
+21	nos	_	PRON	_	_	_	_	_	_
+22	separará	_	VERB	_	_	_	_	_	_
+23	»	_	PUNCT	_	_	_	_	_	_
+24	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-127
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = --No podía caminar--exclamó, en conclusión.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	No	_	ADV	_	_	_	_	_	_
+4	podía	_	AUX	_	_	_	_	_	_
+5	caminar	_	VERB	_	_	_	_	_	_
+6	-	_	PUNCT	_	_	_	_	_	_
+7	-	_	PUNCT	_	_	_	_	_	_
+8	exclamó	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	en	_	ADP	_	_	_	_	_	_
+11	conclusión	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-128
+# parte = ajuste
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = La mordedura era nítida, dos agujeros violeta, que oprimí con todas mis fuerzas, y lavé con permanganato.
+1	La	_	DET	_	_	_	_	_	_
+2	mordedura	_	NOUN	_	_	_	_	_	_
+3	era	_	AUX	_	_	_	_	_	_
+4	nítida	_	ADJ	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	dos	_	NUM	_	_	_	_	_	_
+7	agujeros	_	NOUN	_	_	_	_	_	_
+8	violeta	_	ADJ	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	que	_	PRON	_	_	_	_	_	_
+11	oprimí	_	VERB	_	_	_	_	_	_
+12	con	_	ADP	_	_	_	_	_	_
+13	todas	_	DET	_	_	_	_	_	_
+14	mis	_	DET	_	_	_	_	_	_
+15	fuerzas	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	y	_	CCONJ	_	_	_	_	_	_
+18	lavé	_	VERB	_	_	_	_	_	_
+19	con	_	ADP	_	_	_	_	_	_
+20	permanganato	_	NOUN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-129
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = ¡Todos me quieren matar!
+1	¡	_	PUNCT	_	_	_	_	_	_
+2	Todos	_	PRON	_	_	_	_	_	_
+3	me	_	PRON	_	_	_	_	_	_
+4	quieren	_	VERB	_	_	_	_	_	_
+5	matar	_	VERB	_	_	_	_	_	_
+6	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-130
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = Este queda a dos leguas de la ciudad.
+1	Este	_	PRON	_	_	_	_	_	_
+2	queda	_	VERB	_	_	_	_	_	_
+3	a	_	ADP	_	_	_	_	_	_
+4	dos	_	NUM	_	_	_	_	_	_
+5	leguas	_	NOUN	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	ciudad	_	NOUN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-131
+# parte = ajuste
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = Salí de Buenos Aires sin ver casi a nadie, y menos a mi flirt de gran fortuna...
+1	Salí	_	VERB	_	_	_	_	_	_
+2	de	_	ADP	_	_	_	_	_	_
+3	Buenos	_	ADJ	_	_	_	_	_	_
+4	Aires	_	PROPN	_	_	_	_	_	_
+5	sin	_	ADP	_	_	_	_	_	_
+6	ver	_	VERB	_	_	_	_	_	_
+7	casi	_	ADV	_	_	_	_	_	_
+8	a	_	ADP	_	_	_	_	_	_
+9	nadie	_	PRON	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	y	_	CCONJ	_	_	_	_	_	_
+12	menos	_	ADV	_	_	_	_	_	_
+13	a	_	ADP	_	_	_	_	_	_
+14	mi	_	DET	_	_	_	_	_	_
+15	flirt	_	NOUN	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	gran	_	ADJ	_	_	_	_	_	_
+18	fortuna	_	NOUN	_	_	_	_	_	_
+19	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-132
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = Has sido imprudente, nada más.
+1	Has	_	AUX	_	_	_	_	_	_
+2	sido	_	AUX	_	_	_	_	_	_
+3	imprudente	_	ADJ	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	nada	_	PRON	_	_	_	_	_	_
+6	más	_	ADV	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-133
+# parte = ajuste
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = Por lo demás, se alternaban con su hija para ir a ver a la enferma.
+1	Por	_	ADP	_	_	_	_	_	_
+2	lo	_	PRON	_	_	_	_	_	_
+3	demás	_	PRON	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	se	_	PRON	_	_	_	_	_	_
+6	alternaban	_	VERB	_	_	_	_	_	_
+7	con	_	ADP	_	_	_	_	_	_
+8	su	_	DET	_	_	_	_	_	_
+9	hija	_	NOUN	_	_	_	_	_	_
+10	para	_	ADP	_	_	_	_	_	_
+11	ir	_	VERB	_	_	_	_	_	_
+12	a	_	ADP	_	_	_	_	_	_
+13	ver	_	VERB	_	_	_	_	_	_
+14	a	_	ADP	_	_	_	_	_	_
+15	la	_	DET	_	_	_	_	_	_
+16	enferma	_	NOUN	_	_	_	_	_	_
+17	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-134
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = Lo había estimado muchos años atrás, y entonces volvía de Europa, después de larga ausencia.
+1	Lo	_	PRON	_	_	_	_	_	_
+2	había	_	AUX	_	_	_	_	_	_
+3	estimado	_	VERB	_	_	_	_	_	_
+4	muchos	_	DET	_	_	_	_	_	_
+5	años	_	NOUN	_	_	_	_	_	_
+6	atrás	_	ADV	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	y	_	CCONJ	_	_	_	_	_	_
+9	entonces	_	ADV	_	_	_	_	_	_
+10	volvía	_	VERB	_	_	_	_	_	_
+11	de	_	ADP	_	_	_	_	_	_
+12	Europa	_	PROPN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	después	_	ADV	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	larga	_	ADJ	_	_	_	_	_	_
+17	ausencia	_	NOUN	_	_	_	_	_	_
+18	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-135
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = --El comió la avena del hombre.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	El	_	PRON	_	_	_	_	_	_
+4	comió	_	VERB	_	_	_	_	_	_
+5	la	_	DET	_	_	_	_	_	_
+6	avena	_	NOUN	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	el	_	DET	_	_	_	_	_	_
+9	hombre	_	NOUN	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-136
+# parte = ajuste
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = --Buscó en sus cajones de nuevo.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Buscó	_	VERB	_	_	_	_	_	_
+4	en	_	ADP	_	_	_	_	_	_
+5	sus	_	DET	_	_	_	_	_	_
+6	cajones	_	NOUN	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	nuevo	_	ADJ	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-137
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = --Dile que te diga--se dirigió a María--por qué realmente no quería venir.
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	Di	_	VERB	_	_	_	_	_	_
+4	le	_	PRON	_	_	_	_	_	_
+5	que	_	SCONJ	_	_	_	_	_	_
+6	te	_	PRON	_	_	_	_	_	_
+7	diga	_	VERB	_	_	_	_	_	_
+8	-	_	PUNCT	_	_	_	_	_	_
+9	-	_	PUNCT	_	_	_	_	_	_
+10	se	_	PRON	_	_	_	_	_	_
+11	dirigió	_	VERB	_	_	_	_	_	_
+12	a	_	ADP	_	_	_	_	_	_
+13	María	_	PROPN	_	_	_	_	_	_
+14	-	_	PUNCT	_	_	_	_	_	_
+15	-	_	PUNCT	_	_	_	_	_	_
+16	por	_	ADP	_	_	_	_	_	_
+17	qué	_	PRON	_	_	_	_	_	_
+18	realmente	_	ADV	_	_	_	_	_	_
+19	no	_	ADV	_	_	_	_	_	_
+20	quería	_	VERB	_	_	_	_	_	_
+21	venir	_	VERB	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-138
+# parte = ajuste
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = Tal vez no, no tanto.
+1	Tal	_	NOUN	_	_	_	_	_	_
+2	vez	_	NOUN	_	_	_	_	_	_
+3	no	_	ADV	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	no	_	ADV	_	_	_	_	_	_
+6	tanto	_	ADV	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-139
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = Pero al caer la tarde, y como las fieras que empiezan a esa hora a afilar las uñas, el celo de varón comenzó a relajarle la cintura en lasos escalofríos.
+1	Pero	_	CCONJ	_	_	_	_	_	_
+2	a	_	ADP	_	_	_	_	_	_
+3	el	_	DET	_	_	_	_	_	_
+4	caer	_	VERB	_	_	_	_	_	_
+5	la	_	DET	_	_	_	_	_	_
+6	tarde	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	y	_	CCONJ	_	_	_	_	_	_
+9	como	_	SCONJ	_	_	_	_	_	_
+10	las	_	DET	_	_	_	_	_	_
+11	fieras	_	NOUN	_	_	_	_	_	_
+12	que	_	PRON	_	_	_	_	_	_
+13	empiezan	_	VERB	_	_	_	_	_	_
+14	a	_	ADP	_	_	_	_	_	_
+15	esa	_	DET	_	_	_	_	_	_
+16	hora	_	NOUN	_	_	_	_	_	_
+17	a	_	ADP	_	_	_	_	_	_
+18	afilar	_	VERB	_	_	_	_	_	_
+19	las	_	DET	_	_	_	_	_	_
+20	uñas	_	NOUN	_	_	_	_	_	_
+21	,	_	PUNCT	_	_	_	_	_	_
+22	el	_	DET	_	_	_	_	_	_
+23	celo	_	NOUN	_	_	_	_	_	_
+24	de	_	ADP	_	_	_	_	_	_
+25	varón	_	NOUN	_	_	_	_	_	_
+26	comenzó	_	VERB	_	_	_	_	_	_
+27	a	_	ADP	_	_	_	_	_	_
+28	relajar	_	VERB	_	_	_	_	_	_
+29	le	_	PRON	_	_	_	_	_	_
+30	la	_	DET	_	_	_	_	_	_
+31	cintura	_	NOUN	_	_	_	_	_	_
+32	en	_	ADP	_	_	_	_	_	_
+33	lasos	_	ADJ	_	_	_	_	_	_
+34	escalofríos	_	NOUN	_	_	_	_	_	_
+35	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = literario-140
+# parte = prueba
+# fuente = Quiroga, Cuentos de amor de locura y de muerte (Proyecto Gutenberg n.º 13507)
+# text = --De veras, de veras me juras que te parece linda?
+1	-	_	PUNCT	_	_	_	_	_	_
+2	-	_	PUNCT	_	_	_	_	_	_
+3	De	_	ADP	_	_	_	_	_	_
+4	veras	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	veras	_	NOUN	_	_	_	_	_	_
+8	me	_	PRON	_	_	_	_	_	_
+9	juras	_	VERB	_	_	_	_	_	_
+10	que	_	SCONJ	_	_	_	_	_	_
+11	te	_	PRON	_	_	_	_	_	_
+12	parece	_	VERB	_	_	_	_	_	_
+13	linda	_	ADJ	_	_	_	_	_	_
+14	?	_	PUNCT	_	_	_	_	_	_
+

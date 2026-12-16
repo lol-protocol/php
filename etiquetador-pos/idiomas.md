@@ -10,7 +10,7 @@ Sin `--idioma` etiqueta en español, como siempre: `citas-pos/` sigue igual.
 
 | Código | Idioma | Corpus (UD r2.19) | Licencia | Palabras de entrenamiento | UPOS correcta (test) | De punta a punta (F1) | Modelo | Informe |
 |---|---|---|---|---|---|---|---|---|
-| `spa` | español | UD_Spanish-AnCora | CC BY 4.0 | 453.040 | **98,05 %** | 97,48 % | 1,5 MB | [evaluacion.md](evaluacion.md) |
+| `spa` | español | UD_Spanish-AnCora | CC BY 4.0 | 453.040 | **98,35 %** | 97,79 % | 1,4 MB | [evaluacion.md](evaluacion.md) |
 | `eng` | inglés | UD_English-EWT | CC BY-SA 4.0 | 204.578 | **94,57 %** | 92,51 % | 1,5 MB | [evaluacion-eng.md](evaluacion-eng.md) |
 | `fra` | francés | UD_French-GSD | CC BY-SA 4.0 | 354.486 | **96,92 %** | 95,26 % | 1,7 MB | [evaluacion-fra.md](evaluacion-fra.md) |
 | `por` | portugués | UD_Portuguese-Bosque | CC BY-SA 4.0 | 171.776 | **96,02 %** | 95,05 % | 1,3 MB | [evaluacion-por.md](evaluacion-por.md) |
@@ -45,7 +45,7 @@ La atribución también va dentro de cada modelo (`metadatos.atribucion`, en los
 
 ## Qué cambia por idioma
 
-El modelo es el mismo perceptrón para todos; lo que cambia es el tokenizador:
+El modelo es el mismo perceptrón para todos; lo que cambia es el tokenizador (y, en español, unos rasgos más y las formas de segunda persona: ver el README):
 
 - **Español:** como antes (clíticos verbales, «del» y «al», abreviaturas escritas a mano).
 - **Todos los demás:** las contracciones que el corpus parte en la mayoría de los casos («du» → «de le», «zum» → «zu dem», «no» → «em o», «don't» → «do n't») y las abreviaturas que el corpus escribe con punto salen del entrenamiento; los emoticonos y los signos repetidos («``», «--», «!!!») van como un token.
@@ -59,7 +59,7 @@ El léxico de colores de `Listado-colores/` trae categorías solo de español e 
 
 - Los cuatro idiomas nuevos tienen menos texto de entrenamiento que el español y aciertan menos. El inglés de EWT es texto de internet (correos, foros, reseñas) y cuesta más: acierta el 80 % de las palabras que no vio. El alemán de GSD tiene anotación más ruidosa que la de otros treebanks alemanes.
 - En francés, «des» se parte siempre en «de les», porque así sale en la mayoría del corpus; cuando es artículo, el etiquetador se equivoca en el token.
-- Como en español, son corpus de prensa o de internet: el texto literario y la segunda persona salen peor.
+- Como en español, son corpus de prensa o de internet: el texto literario y la segunda persona salen peor. En español eso ya se mide y se corrigió en parte ([`evaluacion-literario.md`](evaluacion-literario.md)); en los demás idiomas no.
 
 ## Cómo se entrena y se evalúa
 
