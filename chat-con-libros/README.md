@@ -348,7 +348,9 @@ con el *Quijote* (126 capítulos, 53 preguntas) están en `_Garbage/quijote/READ
 Para medir varios libros a la vez, con la respuesta correcta sacada de unas palabras clave y no de capítulos
 escritos a mano, usa `bin/medir.php` (`php bin/medir.php libro.txt preguntas.tsv […] [--modo=parrafos|largo]`). Las
 preguntas de ocho libros reales de Project Gutenberg, en ocho idiomas, están en `pruebas/datos/real/`, y sus resultados y
-lo que se aprendió, en [`docs/medicion.md`](docs/medicion.md).
+lo que se aprendió, en [`docs/medicion.md`](docs/medicion.md). Con tan pocas preguntas un cambio de algoritmo no se
+distingue del ruido: `bin/generar-preguntas.php` arma cientos por libro a partir del propio texto, más preguntas que el
+libro no responde para ver si el chat calla (`php bin/generar-preguntas.php libro.txt --n=300 --fuera=100 --de=otro.txt`).
 
 ## Cómo funciona
 
