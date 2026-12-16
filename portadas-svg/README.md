@@ -87,7 +87,7 @@ Solo `titulo`, `autor` y las páginas (o `lomo_mm`) son obligatorios. Lo demás 
 | `solapa_contratapa` | la ficha | Texto de la solapa interior de la contratapa (solo con solapas). |
 | `solapa_portada` | la ficha | Texto de la solapa interior de la portada (solo con solapas). |
 
-El de `ejemplos/entradas/platon-apologia.json` usa casi todos los campos; el de Sun Tzu, solo los básicos y la clasificación. Los otros tres enseñan lo más nuevo: `cervantes-quijote.json` (plantilla `ilustrada` con `imagen`, `logo`, `volumen`, `tema`, formato con nombre e ISBN con código de barras), `goethe-faust.json` (plantilla `cartel`, ficha en alemán, tema oscuro) y `dante-divina-commedia.json` (marca de agua con `imagen_opacidad`, ficha en italiano).
+El de `ejemplos/entradas/platon-apologia.json` usa casi todos los campos; `basho-oku-no-hosomichi.json` es un título en japonés (plantilla `monograma`, con los contornos de `fuentes/cjk/`); el de Sun Tzu, solo los básicos y la clasificación. Los otros tres enseñan lo más nuevo: `cervantes-quijote.json` (plantilla `ilustrada` con `imagen`, `logo`, `volumen`, `tema`, formato con nombre e ISBN con código de barras), `goethe-faust.json` (plantilla `cartel`, ficha en alemán, tema oscuro) y `dante-divina-commedia.json` (marca de agua con `imagen_opacidad`, ficha en italiano).
 
 Las medidas fuera de esos límites se rechazan con un error que nombra el campo: casi siempre es un error de unidades (centímetros o pulgadas en vez de milímetros).
 
@@ -151,6 +151,7 @@ datos/                        datos que lee el generador
 fuentes/                      binarios estáticos
   woff2/                      las fuentes en trozos que se incrustan en los SVG
   contornos/                  el contorno de cada letra de esos trozos (comprimido), para --trazos
+  cjk/                        contornos de japonés, coreano y chino (ja, ko, zh), para --trazos
   licencias/                  las licencias de las fuentes y de dónde salen (ORIGEN.md)
 ejemplos/
   entradas/                   libros de ejemplo (*.json), lista.csv e imagenes/
@@ -168,6 +169,7 @@ pruebas/
 
 ## Limitaciones
 
+- El japonés, el coreano y el chino simplificado corrientes salen a trazos con los paquetes de `fuentes/cjk/`; el chino tradicional y las letras raras, no (ver [Fuentes](docs/fuentes.md)).
 - El ajuste de texto mide con anchos reales y con kerning de los pares latinos, griegos y cirílicos; en los alfabetos sin fuente no se ajusta, así que ahí la línea puede quedar algo más corta de lo posible. Las letras que las fuentes no cubren (ver [Fuentes](docs/fuentes.md)) se miden con un ancho medio.
 - Cada SVG pesa unos 20–60 KB por las fuentes incrustadas.
 - La imagen de la portada es una ilustración solo en `ilustrada`; en clásica, sobria, tipográfica, geométrica y monograma es una marca de agua al 25 % cuyo contraste con el texto se mide con una muestra de la imagen si PHP tiene la extensión `gd` (un SVG no se puede muestrear), y el cartel no la dibuja.
