@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Alertas\AlmacenAlertas;
+use SistemaNuevo\Datos\AlmacenConfiguracion;
+use SistemaNuevo\Datos\AlmacenKpis;
+
 /**
  * Sobre valores exactos (no invariantes): los datos semilla son deterministas
  * (semilla fija en generar-datos-semilla.php), pero igual se testean

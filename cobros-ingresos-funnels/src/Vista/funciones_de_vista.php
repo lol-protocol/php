@@ -14,6 +14,18 @@ function e(string|int|float|null $valor): string
     return htmlspecialchars((string) $valor, ENT_QUOTES | ENT_SUBSTITUTE);
 }
 
+/**
+ * Una tarjeta de indicador (etiqueta chica arriba, valor grande abajo) de las que van en `.grid-kpis`. Las que
+ * llevan algo mas (variaciones, enlaces) se escriben a mano en su vista. Los dos textos se escapan aqui.
+ */
+function tarjeta_kpi(string $etiqueta, string|int|float $valor): string
+{
+    return '<div class="panel stat-tile">'
+        . '<span class="label">' . e($etiqueta) . '</span>'
+        . '<span class="value">' . e($valor) . '</span>'
+        . '</div>';
+}
+
 /** Convierte 'YYYY-MM' a una etiqueta corta en espanol, ej. 'mar 2026'. */
 function etiqueta_de_mes(string $ym): string
 {

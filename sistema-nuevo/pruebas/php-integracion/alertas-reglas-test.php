@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Alertas\AlmacenAlertas;
+use SistemaNuevo\Datos\AlmacenConfiguracion;
+use SistemaNuevo\Datos\AlmacenKpis;
+
 /** @var PDO $pdo */
 
 // Las reglas de las dos alertas, con datos CONTROLADOS en vez de la semilla: sobre la semilla, el número de

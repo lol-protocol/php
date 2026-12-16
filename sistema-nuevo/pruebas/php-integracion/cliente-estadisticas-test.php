@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Estadisticas\ClienteEstadisticas;
+use SistemaNuevo\Estadisticas\Universo;
+
 /**
  * No depende de que el microservicio Java esté corriendo: apunta a un puerto
  * que nadie usa, así que reproduce de forma determinística el caso "el

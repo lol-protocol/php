@@ -76,6 +76,72 @@ final class Indice
         ];
     }
 
+    /**
+     * Las tablas del modelo de datos: docs/02, §3.
+     * @return list<string>
+     */
+    public function tablasDelModelo(): array
+    {
+        preg_match_all('/^- `([a-z_]+)\(/m', Markdown::seccion($this->docs->texto(self::D02), '3.'), $m);
+        return array_values(array_unique($m[1]));
+    }
+
+    /**
+     * Las tablas con plazo de conservación: primera columna de docs/01, §10 (una fila puede traer dos).
+     * @return list<string>
+     */
+    public function tablasConPlazo(): array
+    {
+        $nombres = [];
+        foreach (explode("\n", Markdown::seccion($this->docs->texto(self::D01), '10.')) as $linea) {
+            if (str_starts_with($linea, '| `')) {
+                array_push($nombres, ...Markdown::nombresDeTabla(Markdown::celdas($linea)[0]));
+            }
+        }
+        return array_values(array_unique($nombres));
+    }
+
+    /**
+     * Las tablas que nombra el registro de lo que se trata: docs/06, §1.
+     * @return list<string>
+     */
+    public function tablasEnRegistro(): array
+    {
+        return Markdown::nombresDeTabla(Markdown::seccion($this->docs->texto(self::D06), '1.'));
+    }
+
+    /**
+     * Las filas de docs/00 que siguen abiertas (propuesta, pendiente, diferido, ampliada, revisada o con «falta»);
+     * una «Reemplazada» no cuenta.
+     * @return list<int>
+     */
+    public function filasAbiertas(): array
+    {
+        $abiertas = [];
+        foreach (Markdown::filasNumeradas($this->docs->texto(self::D00)) as $numero => $fila) {
+            $celdas = Markdown::celdas($fila);
+            $estado = end($celdas);
+            if (!str_starts_with($estado, 'Reemplazada')
+                && preg_match('/Propuesta|Pendiente|Diferido|Ampliada|Revisada|falta/iu', $estado) === 1) {
+                $abiertas[] = $numero;
+            }
+        }
+        return $abiertas;
+    }
+
+    /**
+     * Las filas que cita la nota «Quedan abiertas» de docs/00, o null si la nota no existe.
+     * @return list<int>|null
+     */
+    public function filasCitadasComoAbiertas(): ?array
+    {
+        if (!preg_match('/^- Quedan abiertas: (.+)$/m', $this->docs->texto(self::D00), $nota)) {
+            return null;
+        }
+        preg_match_all('/\bla (\d+)\b/', $nota[1], $citadas);
+        return array_map('intval', $citadas[1]);
+    }
+
     /** @return list<int> */
     private function items(string $ruta, string $seccion): array
     {

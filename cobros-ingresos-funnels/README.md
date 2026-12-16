@@ -878,7 +878,11 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         _accion_confirmar.php (el pie de las pantallas de
                         confirmar anulación), _grafico_antiguedad_de_cartera.php y
                         _grafico_serie_mensual.php (los dos graficos de barras
-                        que se repetian en dashboard, cobros, pagos y funnel);
+                        que se repetian en dashboard, cobros, pagos y funnel),
+                        _celdas_de_boleta.php y _celdas_de_pago.php (las celdas
+                        que comparten el listado y la ficha del cliente) y la
+                        función tarjeta_kpi() (el indicador simple de arriba de
+                        una pantalla);
                         el funnel tiene además el suyo, funnel/_tabla_dimension.php
 tests/
   Unit/                 sin base de datos (calculo de estado, las reglas de pago y de

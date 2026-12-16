@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace LolProtocol\NewsletterPlugin\Docs\Comprobaciones;
 
 use LolProtocol\NewsletterPlugin\Docs\Comprobacion;
+use LolProtocol\NewsletterPlugin\Docs\Diferencias;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
 use LolProtocol\NewsletterPlugin\Docs\Indice;
-use LolProtocol\NewsletterPlugin\Docs\Markdown;
 use LolProtocol\NewsletterPlugin\Docs\Resultado;
 
 /**
@@ -23,47 +23,17 @@ final class TablasDelModelo implements Comprobacion
 
     public function ejecutar(Documentos $docs): Resultado
     {
-        $modelo = $this->nombresDelModelo(Markdown::seccion($docs->texto(Indice::D02), '3.'));
-        $conPlazo = $this->primerasCeldas(Markdown::seccion($docs->texto(Indice::D01), '10.'));
-        $registro = Markdown::nombresDeTabla(Markdown::seccion($docs->texto(Indice::D06), '1.'));
-        $problemas = [];
-
+        $indice = new Indice($docs);
+        $modelo = $indice->tablasDelModelo();
         if ($modelo === []) {
             return Resultado::error('modelo_vacio', ['docs/02, §3: no se encontró ninguna tabla']);
         }
-        foreach (array_diff($modelo, $conPlazo) as $tabla) {
-            $problemas[] = "`$tabla` está en docs/02, §3 pero no tiene plazo en docs/01, §10";
-        }
-        foreach (array_diff($conPlazo, $modelo) as $tabla) {
-            $problemas[] = "`$tabla` tiene plazo en docs/01, §10 pero no está en docs/02, §3";
-        }
-        foreach (array_diff($modelo, $registro) as $tabla) {
-            $problemas[] = "`$tabla` está en docs/02, §3 pero no aparece en el registro de docs/06, §1";
-        }
-        return Resultado::segun('tablas', $problemas);
-    }
+        $conPlazo = $indice->tablasConPlazo();
 
-    /** @return list<string> */
-    private function nombresDelModelo(string $seccion): array
-    {
-        preg_match_all('/^- `([a-z_]+)\(/m', $seccion, $m);
-        return array_values(array_unique($m[1]));
-    }
-
-    /**
-     * Las tablas de la primera columna de la tabla de plazos (puede traer dos: «`send_log` y `profile_snapshot`»).
-     * @return list<string>
-     */
-    private function primerasCeldas(string $seccion): array
-    {
-        $nombres = [];
-        foreach (explode("\n", $seccion) as $linea) {
-            if (!str_starts_with($linea, '| `')) {
-                continue;
-            }
-            $celdas = Markdown::celdas($linea);
-            array_push($nombres, ...Markdown::nombresDeTabla($celdas[0]));
-        }
-        return array_values(array_unique($nombres));
+        return Resultado::segun('tablas', [
+            ...Diferencias::faltantes($modelo, $conPlazo, '`%s` está en docs/02, §3 pero no tiene plazo en docs/01, §10'),
+            ...Diferencias::faltantes($conPlazo, $modelo, '`%s` tiene plazo en docs/01, §10 pero no está en docs/02, §3'),
+            ...Diferencias::faltantes($modelo, $indice->tablasEnRegistro(), '`%s` está en docs/02, §3 pero no aparece en el registro de docs/06, §1'),
+        ]);
     }
 }

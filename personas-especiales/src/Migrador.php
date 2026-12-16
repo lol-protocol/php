@@ -7,7 +7,6 @@ namespace PersonasEspeciales;
 use InvalidArgumentException;
 use PDO;
 use RuntimeException;
-use Throwable;
 
 /**
  * Aplica en orden los archivos database/migraciones/NNN_nombre.sql que faltan, cada uno en su
@@ -57,18 +56,11 @@ final class Migrador
                     continue;
                 }
                 $sql = $this->leer($ruta);
-                $this->pdo->beginTransaction();
-                try {
+                Transaccion::en($this->pdo, function () use ($sql, $nombre): void {
                     $this->pdo->exec($sql);
                     $insertar = $this->pdo->prepare('INSERT INTO schema_migraciones (nombre, suma) VALUES (:nombre, :suma)');
                     $insertar->execute(['nombre' => $nombre, 'suma' => self::suma($sql)]);
-                    $this->pdo->commit();
-                } catch (Throwable $e) {
-                    if ($this->pdo->inTransaction()) {
-                        $this->pdo->rollBack();
-                    }
-                    throw $e;
-                }
+                });
                 $nuevas[] = $nombre;
             }
 

@@ -42,23 +42,14 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <div class="panel stat-tile">
-        <span class="label">Visitantes (período)</span>
-        <span class="value"><?= $resumen['visitantes'] ?></span>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label">Clientes nuevos</span>
-        <span class="value"><?= $resumen['clientes'] ?></span>
-    </div>
+    <?= tarjeta_kpi('Visitantes (período)', $resumen['visitantes']) ?>
+    <?= tarjeta_kpi('Clientes nuevos', $resumen['clientes']) ?>
     <div class="panel stat-tile">
         <span class="label">Conversión global</span>
         <span class="value"><?= number_format($tasaGlobal, 1) ?>%</span>
         <span class="delta">Visitante &rarr; cliente</span>
     </div>
-    <div class="panel stat-tile">
-        <span class="label">Tiempo promedio de conversión (período)</span>
-        <span class="value"><?= number_format($tiempoPromedioConversion, 1) ?> días</span>
-    </div>
+    <?= tarjeta_kpi('Tiempo promedio de conversión (período)', number_format($tiempoPromedioConversion, 1) . ' días') ?>
 </div>
 
 <div class="panel">
