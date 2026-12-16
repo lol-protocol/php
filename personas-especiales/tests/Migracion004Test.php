@@ -16,30 +16,18 @@ use PHPUnit\Framework\TestCase;
  */
 final class Migracion004Test extends TestCase
 {
-    use ConBaseLimpia;
-    use ConCarpetaTemporal;
+    use ConBaseAnterior;
 
     private const NUEVA = '004_razon_cerrada_y_persona_numerica.sql';
 
     protected function setUp(): void
     {
-        $this->pdo->exec('DROP TABLE IF EXISTS exclusion_evento, exclusion, schema_migraciones CASCADE');
-        $this->pdo->exec('DROP FUNCTION IF EXISTS exclusion_evento_solo_agrega() CASCADE');
-
-        // Una carpeta con las tres primeras migraciones, copiadas de las reales: la base tal como estaba antes.
-        $carpeta = $this->carpetaTemporal('pe-anterior-');
-        foreach (['001_exclusion.sql', '002_exclusion_evento.sql', '003_razon_del_rechazo.sql'] as $nombre) {
-            copy(__DIR__ . '/../database/migraciones/' . $nombre, $carpeta . '/' . $nombre);
-        }
-        (new Migrador($this->pdo, $carpeta))->aplicar();
+        $this->prepararBaseAnterior(['001_exclusion.sql', '002_exclusion_evento.sql', '003_razon_del_rechazo.sql']);
     }
 
     private function insertarComoAntes(string $id, string $persona, string $estado, ?string $prueba, ?string $razon): void
     {
-        $this->pdo->prepare(
-            "INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)
-             VALUES (:id, :persona, 'persona', 'otro', :prueba, :razon, :estado, now(), now())"
-        )->execute(['id' => $id, 'persona' => $persona, 'prueba' => $prueba, 'razon' => $razon, 'estado' => $estado]);
+        $this->insertarCruda(['id' => $id, 'persona_id' => $persona, 'prueba' => $prueba, 'razon' => $razon, 'estado' => $estado]);
     }
 
     /** @return list<string> */
@@ -79,11 +67,11 @@ final class Migracion004Test extends TestCase
         $this->aplicar();
 
         foreach ([
-            'razón libre' => ['exclusion_razon_cerrada', "('x', 5, 'persona', 'otro', NULL, 'texto libre', 'rechazada', now(), now())"],
-            'persona cero' => ['exclusion_persona_id_positivo', "('x', 0, 'persona', 'otro', NULL, NULL, 'pendiente', now(), now())"],
-        ] as $caso => [$regla, $valores]) {
+            'razón libre' => ['exclusion_razon_cerrada', ['persona_id' => 5, 'razon' => 'texto libre', 'estado' => 'rechazada']],
+            'persona cero' => ['exclusion_persona_id_positivo', ['persona_id' => 0, 'estado' => 'pendiente']],
+        ] as $caso => [$regla, $campos]) {
             try {
-                $this->pdo->exec("INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en) VALUES {$valores}");
+                $this->insertarCruda(['id' => 'x'] + $campos);
                 self::fail("{$caso}: debía rechazarse.");
             } catch (PDOException $e) {
                 self::assertStringContainsString($regla, $e->getMessage(), $caso);
