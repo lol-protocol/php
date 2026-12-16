@@ -6,6 +6,7 @@ namespace LolProtocol\NewsletterPlugin\Docs\Comprobaciones;
 
 use LolProtocol\NewsletterPlugin\Docs\Comprobacion;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
+use LolProtocol\NewsletterPlugin\Docs\Indice;
 use LolProtocol\NewsletterPlugin\Docs\Markdown;
 use LolProtocol\NewsletterPlugin\Docs\Resultado;
 
@@ -23,15 +24,9 @@ final class ReferenciasCruzadas implements Comprobacion
 
     public function ejecutar(Documentos $docs): Resultado
     {
-        $d5 = $docs->texto('docs/05-riesgos-y-pendientes.md');
-        $d6 = $docs->texto('docs/06-ley-21719.md');
-        $existen = [
-            'decisión' => Markdown::itemsNumerados(Markdown::seccion($d5, 'Decisiones tomadas')),
-            'pendiente' => Markdown::itemsNumerados(Markdown::seccion($d5, 'Decisiones pendientes')),
-            'punto' => Markdown::itemsNumerados(Markdown::seccion($d6, '3.')),
-            'pregunta' => Markdown::itemsNumerados(Markdown::seccion($d6, '4.')),
-        ];
-        $filas00 = array_keys(Markdown::filasNumeradas($docs->texto('docs/00-inconsistencias.md')));
+        $indice = new Indice($docs);
+        $existen = $indice->porTipoDeCita();
+        $filas00 = $indice->filasDe00();
         $problemas = [];
 
         foreach ($docs->todos() as $ruta => $texto) {
@@ -40,25 +35,25 @@ final class ReferenciasCruzadas implements Comprobacion
                     continue;
                 }
                 // «punto N» y «pregunta N» solo se comprueban dentro de docs/06 o si citan docs/06.
-                if (in_array($tipo, ['punto', 'pregunta'], true) && $ruta !== 'docs/06-ley-21719.md'
+                if (in_array($tipo, ['punto', 'pregunta'], true) && $ruta !== Indice::D06
                     && !Markdown::antesMenciona($texto, $posicion, 'docs/06')) {
                     continue;
                 }
                 if (!in_array($numero, $existen[$tipo], true)) {
-                    $problemas[] = "$ruta:" . Markdown::lineaDe($texto, $posicion) . ": cita $tipo $numero, que no existe";
+                    $problemas[] = $docs->ubicacion($ruta, $texto, $posicion) . ": cita $tipo $numero, que no existe";
                 }
             }
             if (preg_match_all('/docs\/00-inconsistencias\.md, fila (\d+)/', $texto, $m, PREG_OFFSET_CAPTURE)) {
                 foreach ($m[1] as [$numero, $posicion]) {
                     if (!in_array((int) $numero, $filas00, true)) {
-                        $problemas[] = "$ruta:" . Markdown::lineaDe($texto, $posicion) . ": cita la fila $numero de docs/00, que no existe";
+                        $problemas[] = $docs->ubicacion($ruta, $texto, $posicion) . ": cita la fila $numero de docs/00, que no existe";
                     }
                 }
             }
             if (preg_match_all('/\bdocs\/(?:gantt\/)?[\w\-]+\.md/', $texto, $m, PREG_OFFSET_CAPTURE)) {
                 foreach ($m[0] as [$cita, $posicion]) {
                     if (!$docs->existe($cita)) {
-                        $problemas[] = "$ruta:" . Markdown::lineaDe($texto, $posicion) . ": cita $cita, que no existe";
+                        $problemas[] = $docs->ubicacion($ruta, $texto, $posicion) . ": cita $cita, que no existe";
                     }
                 }
             }

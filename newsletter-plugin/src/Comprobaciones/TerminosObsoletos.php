@@ -42,7 +42,7 @@ final class TerminosObsoletos implements Comprobacion
                 }
                 foreach (self::OBSOLETOS as $fragmento => $motivo) {
                     if (str_contains($linea, $fragmento)) {
-                        $problemas[] = "$ruta:" . ($indice + 1) . ": «{$fragmento}»: $motivo";
+                        $problemas[] = Documentos::enLinea($ruta, $indice + 1) . ": «{$fragmento}»: $motivo";
                     }
                 }
             }

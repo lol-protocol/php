@@ -6,6 +6,7 @@ namespace LolProtocol\NewsletterPlugin\Docs\Comprobaciones;
 
 use LolProtocol\NewsletterPlugin\Docs\Comprobacion;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
+use LolProtocol\NewsletterPlugin\Docs\Indice;
 use LolProtocol\NewsletterPlugin\Docs\Markdown;
 use LolProtocol\NewsletterPlugin\Docs\Resultado;
 
@@ -22,7 +23,7 @@ final class AbiertasCoherentes implements Comprobacion
 
     public function ejecutar(Documentos $docs): Resultado
     {
-        $texto = $docs->texto('docs/00-inconsistencias.md');
+        $texto = $docs->texto(Indice::D00);
         if (!preg_match('/^- Quedan abiertas: (.+)$/m', $texto, $nota)) {
             return Resultado::error('sin_nota', ['docs/00: no hay una nota «Quedan abiertas: …»']);
         }

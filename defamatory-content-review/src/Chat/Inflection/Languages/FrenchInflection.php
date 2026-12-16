@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\Support\FrenchVerbs;
+use DefamatoryContentReview\Chat\Inflection\Support\PluralForms;
 use DefamatoryContentReview\Chat\Inflection\TopicInflection;
 
 /**
@@ -46,17 +47,11 @@ final class FrenchInflection implements TopicInflection
      */
     private function plurals(array $singulars): array
     {
-        $forms = [];
-        foreach ($singulars as $word) {
-            $forms[] = $word;
-            $forms[] = match (true) {
-                (bool) preg_match('/[sxz]$/', $word) => $word,
-                str_ends_with($word, 'al') => substr($word, 0, -2) . 'aux',
-                (bool) preg_match('/(eau|au|eu)$/', $word) => $word . 'x',
-                default => $word . 's',
-            };
-        }
-
-        return array_values(array_unique($forms));
+        return PluralForms::of($singulars, static fn(string $word): array => [match (true) {
+            (bool) preg_match('/[sxz]$/', $word) => $word,
+            str_ends_with($word, 'al') => substr($word, 0, -2) . 'aux',
+            (bool) preg_match('/(eau|au|eu)$/', $word) => $word . 'x',
+            default => $word . 's',
+        }]);
     }
 }
