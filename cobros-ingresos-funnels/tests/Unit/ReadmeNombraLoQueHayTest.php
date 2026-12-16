@@ -26,7 +26,7 @@ final class ReadmeNombraLoQueHayTest extends TestCase
     /** @return list<string> */
     private static function nombresDe(string $patron): array
     {
-        $archivos = glob(self::raiz() . '/' . $patron) ?: [];
+        $archivos = glob(self::raiz() . '/' . $patron, GLOB_BRACE) ?: [];
         sort($archivos);
 
         return array_map('basename', $archivos);
@@ -36,7 +36,7 @@ final class ReadmeNombraLoQueHayTest extends TestCase
     {
         $readme = self::readme();
         $sinNombrar = array_values(array_filter(
-            self::nombresDe('src/*.php'),
+            self::nombresDe('src/{Nucleo,Http,Vista,Dominio,Consulta}/*.php'),
             static fn (string $archivo): bool => !str_contains($readme, $archivo),
         ));
 
@@ -84,7 +84,6 @@ final class ReadmeNombraLoQueHayTest extends TestCase
     public function testElReadmeNoNombraArchivosDeSrcQueYaNoExisten(): void
     {
         $existentes = array_merge(
-            self::nombresDe('src/*.php'),
             self::nombresDe('src/*/*.php'),
             self::nombresDe('public/*.php'),
             self::nombresDe('bin/*.php'),

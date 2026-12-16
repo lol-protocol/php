@@ -1,6 +1,6 @@
 <?php
 
-use App\Config;
+use App\Nucleo\Config;
 
 /**
  * Grafico de barras verticales por mes, con 1 o mas series superpuestas en

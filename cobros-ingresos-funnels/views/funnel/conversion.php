@@ -1,7 +1,7 @@
 <?php
 
-use App\Config;
-use App\Etiquetas;
+use App\Nucleo\Config;
+use App\Vista\Etiquetas;
 
 /** @var array $resumen */
 /** @var array $porCanal */

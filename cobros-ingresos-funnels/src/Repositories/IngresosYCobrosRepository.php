@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
-use App\Database;
-use App\Dinero;
+use App\Nucleo\Database;
+use App\Dominio\Dinero;
 use PDO;
 
 /**

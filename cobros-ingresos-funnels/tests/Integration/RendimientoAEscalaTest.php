@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Database;
+use App\Nucleo\Database;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\CobranzaRepository;
@@ -76,8 +76,8 @@ final class RendimientoAEscalaTest extends IntegracionTestCase
 
         self::assertIsArray($listado);
         self::assertSame(self::BOLETAS / 2, $listado['total']);
-        self::assertCount(\App\Paginacion::POR_PAGINA, $listado['filas']);
-        self::assertSame((int) ceil(self::BOLETAS / 2 / \App\Paginacion::POR_PAGINA), $listado['totalPaginas']);
+        self::assertCount(\App\Vista\Paginacion::POR_PAGINA, $listado['filas']);
+        self::assertSame((int) ceil(self::BOLETAS / 2 / \App\Vista\Paginacion::POR_PAGINA), $listado['totalPaginas']);
         self::assertLessThan(
             8 * 1024 * 1024,
             $pico,

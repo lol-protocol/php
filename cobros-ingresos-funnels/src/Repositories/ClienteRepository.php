@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
-use App\Busqueda;
-use App\ClienteMenorDeEdad;
-use App\Database;
-use App\MayoriaDeEdad;
-use App\Paginacion;
-use App\RangoEdad;
+use App\Consulta\Busqueda;
+use App\Dominio\ClienteMenorDeEdad;
+use App\Nucleo\Database;
+use App\Dominio\MayoriaDeEdad;
+use App\Vista\Paginacion;
+use App\Dominio\RangoEdad;
 use DateTimeImmutable;
 use PDO;
 

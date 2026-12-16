@@ -1,6 +1,6 @@
 <?php
 
-use App\Config;
+use App\Nucleo\Config;
 use App\Repositories\FlujoDeCajaRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */

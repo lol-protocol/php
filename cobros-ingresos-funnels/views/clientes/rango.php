@@ -1,6 +1,6 @@
 <?php
 
-use App\Csrf;
+use App\Http\Csrf;
 
 /** @var array $cliente */
 /** @var list<string> $rangos */

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
-use App\Busqueda;
-use App\Database;
-use App\Paginacion;
+use App\Consulta\Busqueda;
+use App\Nucleo\Database;
+use App\Vista\Paginacion;
 use Generator;
 use PDO;
 

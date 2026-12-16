@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\Filtros;
+use App\Consulta\Filtros;
 use PHPUnit\Framework\TestCase;
 
 final class FiltrosTest extends TestCase

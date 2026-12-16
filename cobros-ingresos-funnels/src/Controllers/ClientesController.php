@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Avisos;
-use App\ClienteMenorDeEdad;
-use App\Database;
-use App\EnvioUnico;
-use App\MayoriaDeEdad;
-use App\Paginacion;
-use App\Peticion;
-use App\RangoEdad;
+use App\Vista\Avisos;
+use App\Dominio\ClienteMenorDeEdad;
+use App\Nucleo\Database;
+use App\Http\EnvioUnico;
+use App\Dominio\MayoriaDeEdad;
+use App\Vista\Paginacion;
+use App\Http\Peticion;
+use App\Dominio\RangoEdad;
 use App\Repositories\AnonimizacionRepository;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
@@ -20,8 +20,8 @@ use App\Repositories\FunnelRepository;
 use App\Repositories\NotaCreditoRepository;
 use App\Repositories\PagoRepository;
 use App\Repositories\PaisRepository;
-use App\Validacion;
-use App\View;
+use App\Dominio\Validacion;
+use App\Vista\View;
 use DateTimeImmutable;
 
 final class ClientesController

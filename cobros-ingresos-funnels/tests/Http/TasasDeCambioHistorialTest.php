@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Database;
-use App\Paginacion;
+use App\Nucleo\Database;
+use App\Vista\Paginacion;
 
 /**
  * La pantalla de tasas de cambio (?page=tasas): sin ?moneda=, el resumen de todas; con ella, el historial de

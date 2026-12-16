@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\Avisos;
-use App\FiltroDePeriodo;
+use App\Vista\Avisos;
+use App\Consulta\FiltroDePeriodo;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

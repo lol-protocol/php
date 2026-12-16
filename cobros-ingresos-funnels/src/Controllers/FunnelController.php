@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Descarga;
-use App\Etiquetas;
-use App\FiltroDePeriodo;
+use App\Http\Descarga;
+use App\Vista\Etiquetas;
+use App\Consulta\FiltroDePeriodo;
 use App\Repositories\FunnelRepository;
 use App\Repositories\MonedaRepository;
-use App\View;
+use App\Vista\View;
 
 final class FunnelController
 {

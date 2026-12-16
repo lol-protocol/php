@@ -15,12 +15,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use App\Config;
-use App\Database;
-use App\Dinero;
-use App\MayoriaDeEdad;
-use App\RangoEdad;
-use App\Migrador;
+use App\Nucleo\Config;
+use App\Nucleo\Database;
+use App\Dominio\Dinero;
+use App\Dominio\MayoriaDeEdad;
+use App\Dominio\RangoEdad;
+use App\Nucleo\Migrador;
 
 // Borra todo lo que haya en la base: que no pueda correr por accidente contra
 // produccion por haberse olvidado de una variable.

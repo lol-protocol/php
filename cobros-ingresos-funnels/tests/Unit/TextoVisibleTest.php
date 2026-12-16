@@ -48,7 +48,7 @@ final class TextoVisibleTest extends TestCase
         $archivos = array_merge(
             glob($raiz . '/views/*.php') ?: [],
             glob($raiz . '/views/*/*.php') ?: [],
-            glob($raiz . '/src/*.php') ?: [],
+            glob($raiz . '/src/{Nucleo,Http,Vista,Dominio,Consulta}/*.php', GLOB_BRACE) ?: [],
             glob($raiz . '/src/Controllers/*.php') ?: [],
             glob($raiz . '/src/Repositories/*.php') ?: [],
             [$raiz . '/bin/migrar.php'],
