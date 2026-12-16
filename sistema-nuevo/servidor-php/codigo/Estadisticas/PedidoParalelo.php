@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Estadisticas;
+
 /**
  * Varios GET en paralelo con curl_multi, para que un servicio colgado cueste un solo timeout (~3 s) y no uno por pedido.
  * Lo usa ClienteEstadisticas.

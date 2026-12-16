@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenNotas;
+use SistemaNuevo\Datos\AlmacenRegistroNotas;
+use SistemaNuevo\Datos\ConexionBd;
+use SistemaNuevo\Notas\FiltroNotas;
+
 /**
  * Endpoint: /api/notes. Notas libres del admin sobre una acción puntual. Cada nota pasa por
  * el filtro (FiltroNotas) antes de guardarse, y cada guardado queda en registro_notas.

@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../../servidor-php/codigo/cargador.php';
+use SistemaNuevo\Estadisticas\Universo;
+
 require_once __DIR__ . '/interruptores-fixture.php';
 
 // --- Sin interruptores configurados, todo está encendido ---------------------------------------------------------
@@ -76,10 +79,6 @@ $sinComparacion = $interruptores('sin-comparacion', ['gen.backoffice:comparacion
 assert_igual(false, api_funcion_encendida('gen.backoffice:comparacion', $sinComparacion), 'interruptores: apagada, la comparación se omite');
 assert_igual(true, $exigir('api_timeline', $sinComparacion)['ok'], 'interruptores: apagar la comparación no corta la ruta de la línea de tiempo');
 assert_igual(false, api_funcion_encendida('gen.backoffice:comparacion', "$base/no-existe"), 'interruptores: ilegibles, la comparación se omite');
-
-require_once __DIR__ . '/../../servidor-php/codigo/Universo.php';
-require_once __DIR__ . '/../../servidor-php/codigo/ClienteEstadisticas.php';
-require_once __DIR__ . '/../../servidor-php/codigo/AlmacenAlertas.php';
 require_once __DIR__ . '/../../servidor-php/codigo/api/linea-tiempo-cohortes.php';
 $accion = ['type' => 'login', 'duration_ms' => 120, 'amount_usd' => 5.0, 'ip_country' => 'AR'];
 // Sin servidor de estadísticas: si intentara compararse, stats_service_available sería false.

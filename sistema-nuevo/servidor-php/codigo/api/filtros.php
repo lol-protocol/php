@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenFiltros;
+use SistemaNuevo\Datos\ConexionBd;
+
 require_once __DIR__ . '/filtros-validacion.php';
 
 function api_filtros(): void

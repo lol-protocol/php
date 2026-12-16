@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/FormaAlerta.php';
+namespace SistemaNuevo\Alertas;
 
+use PDO;
 /** Regla de alerta: la IP de la acción es de un país distinto al que declaró el usuario. */
 final class ReglaIpFueraDelPais
 {

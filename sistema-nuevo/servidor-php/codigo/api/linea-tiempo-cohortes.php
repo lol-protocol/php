@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Alertas\AlmacenAlertas;
+use SistemaNuevo\Estadisticas\ClienteEstadisticas;
+use SistemaNuevo\Estadisticas\Universo;
+
 /**
  * Le agrega a cada acción de una página su "guía": comparación contra el universo elegido.
  *

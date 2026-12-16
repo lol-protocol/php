@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenIntentosLogin;
+use SistemaNuevo\Datos\ConexionBd;
+
 /** Endpoints de sesión: /api/login, /api/logout, /api/session. */
 
 function api_login(): void

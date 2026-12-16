@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Alertas\AlmacenAlertas;
+
 /**
  * Sobre valores exactos (no invariantes): igual que almacen-kpis-test.php,
  * se testean invariantes y forma de la respuesta, no números pelados -- así

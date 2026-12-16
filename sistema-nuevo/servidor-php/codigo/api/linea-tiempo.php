@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenAcciones;
+use SistemaNuevo\Datos\AlmacenDatos;
+use SistemaNuevo\Datos\ConexionBd;
+use SistemaNuevo\Estadisticas\Universo;
+
 /** Endpoint principal: /api/timeline. Paginado y filtrable por tipo de acción. */
 
 /**

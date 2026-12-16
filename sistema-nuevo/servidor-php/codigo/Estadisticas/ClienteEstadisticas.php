@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/PedidoParalelo.php';
-
+namespace SistemaNuevo\Estadisticas;
 /**
  * Cliente HTTP hacia el microservicio de estadísticas en Java (servicio-estadisticas-java).
  */

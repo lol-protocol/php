@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Estadisticas;
+
 /**
  * El universo de comparación: contra quién se compara una acción. Los países, el rango de edad y el género de los
  * usuarios cuyas acciones forman el promedio, y el usuario que se está mirando, que queda afuera de su propia

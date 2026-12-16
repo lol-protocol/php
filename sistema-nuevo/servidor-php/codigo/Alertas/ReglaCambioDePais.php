@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/FormaAlerta.php';
+namespace SistemaNuevo\Alertas;
 
+use PDO;
 /** Regla de alerta: el usuario aparece en otro país en menos horas de las que alcanzaría para viajar. */
 final class ReglaCambioDePais
 {

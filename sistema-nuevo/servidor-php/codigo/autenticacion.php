@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenAdministradores;
+
 /**
  * Autenticación simple por sesión (un único usuario admin, sin roles ni registro).
  *

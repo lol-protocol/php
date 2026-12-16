@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Alertas\AlmacenAlertas;
+use SistemaNuevo\Datos\AlmacenConfiguracion;
+use SistemaNuevo\Datos\ConexionBd;
+
 /**
  * Endpoint: /api/alerts. Anomalías proactivas según configuración. Cada tipo habilitado llega bajo el mismo id que en
  * /api/alerts-config (ip_pais, cambio_pais) y con la misma forma (ver AlmacenAlertas::alerta()).

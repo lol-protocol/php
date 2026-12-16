@@ -2,20 +2,7 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../codigo/ConexionBd.php';
-require __DIR__ . '/../codigo/AlmacenDatos.php';
-require __DIR__ . '/../codigo/AlmacenAcciones.php';
-require __DIR__ . '/../codigo/AlmacenAlertas.php';
-require __DIR__ . '/../codigo/AlmacenConfiguracion.php';
-require __DIR__ . '/../codigo/AlmacenFiltros.php';
-require __DIR__ . '/../codigo/AlmacenNotas.php';
-require __DIR__ . '/../codigo/AlmacenRegistroNotas.php';
-require __DIR__ . '/../codigo/FiltroNotas.php';
-require __DIR__ . '/../codigo/AlmacenKpis.php';
-require __DIR__ . '/../codigo/AlmacenIntentosLogin.php';
-require __DIR__ . '/../codigo/AlmacenAdministradores.php';
-require __DIR__ . '/../codigo/Universo.php';
-require __DIR__ . '/../codigo/ClienteEstadisticas.php';
+require_once __DIR__ . '/../codigo/cargador.php';
 require __DIR__ . '/../codigo/autenticacion.php';
 require __DIR__ . '/../codigo/api.php';
 

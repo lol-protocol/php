@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Datos;
+
+use PDO;
+
 /**
  * Conexión PDO a PostgreSQL, compartida por el backend en vivo (AlmacenDatos)
  * y el cargador de datos (datos/generador/cargar-postgres*.php). Sin SQLite:

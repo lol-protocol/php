@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Datos;
+
+use PDO;
+
 /**
  * Registro de cada guardado de una nota: quién, cuándo, sobre qué acción y qué decidió el
  * filtro. No guarda el texto (la nota ya está en notas_acciones, y repetirla duplicaría los

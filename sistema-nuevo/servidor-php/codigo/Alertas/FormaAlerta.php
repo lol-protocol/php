@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Alertas;
+
 /** La forma que comparten las dos alertas: cuántos eventos hay en total y de cuántos usuarios, y el top de usuarios. */
 final class FormaAlerta
 {

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Datos;
+
+use PDO;
+use SistemaNuevo\Alertas\AlmacenAlertas;
+
 /** Métricas agregadas para el dashboard inicial, antes de elegir un usuario puntual. */
 final class AlmacenKpis
 {

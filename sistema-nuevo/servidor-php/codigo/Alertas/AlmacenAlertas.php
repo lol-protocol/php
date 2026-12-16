@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/alertas/ReglaIpFueraDelPais.php';
-require_once __DIR__ . '/alertas/ReglaCambioDePais.php';
+namespace SistemaNuevo\Alertas;
 
+use PDO;
 /**
  * Las dos reglas de alerta, en un solo lugar: el panel de alertas arma el "top" de cada una y el KPI del
  * dashboard (AlmacenKpis) solo cuenta usuarios afectados, ambos con las mismas definiciones (alertas/Regla*.php).

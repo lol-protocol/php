@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenConfiguracion;
+
 /** @var PDO $pdo */
 
 require_once __DIR__ . '/../../datos/generador/base-sembrada.php';

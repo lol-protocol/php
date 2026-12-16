@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenConfiguracion;
+use SistemaNuevo\Datos\ConexionBd;
+
 const API_TIPOS_ALERTA_VALIDOS = ['ip_pais', 'cambio_pais'];
 
 function api_alertas_config(): void

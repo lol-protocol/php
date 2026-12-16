@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../servidor-php/codigo/ConexionBd.php';
+require_once __DIR__ . '/../../servidor-php/codigo/cargador.php';
+use SistemaNuevo\Datos\ConexionBd;
 require_once __DIR__ . '/cargar-postgres-catalogos.php';
 require_once __DIR__ . '/cargar-postgres-nucleo.php';
 

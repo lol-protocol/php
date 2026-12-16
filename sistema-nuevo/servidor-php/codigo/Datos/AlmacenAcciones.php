@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Datos;
+
+use PDO;
+use PDOStatement;
+
 /** Acceso de solo lectura a las acciones de un usuario: paginado, filtrable por tipo. */
 final class AlmacenAcciones
 {

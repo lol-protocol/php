@@ -7,6 +7,7 @@ declare(strict_types=1);
  * Uso: php pruebas/ejecutar-php.php
  */
 
+require_once __DIR__ . '/../servidor-php/codigo/cargador.php';
 require __DIR__ . '/marco-pruebas.php';
 require __DIR__ . '/../servidor-php/codigo/saneador.php';
 

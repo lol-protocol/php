@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenDatos;
+
 /**
  * Mismo problema que AlmacenAcciones::pagina() (ver almacen-acciones-test.php):
  * nada impide que dos usuarios compartan nombre, así que usersPage() necesita

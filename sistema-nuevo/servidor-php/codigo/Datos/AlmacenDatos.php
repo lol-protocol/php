@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Datos;
+
+use PDO;
+
 /**
  * Acceso de solo lectura a usuarios/países/grupos — PostgreSQL, no JSON (los
  * JSON en datos/ quedan como artefacto legible + insumo del CSV para Java).

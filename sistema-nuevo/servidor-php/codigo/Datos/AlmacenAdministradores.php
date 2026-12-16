@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Datos;
+
+use PDO;
+
 /** Credenciales de los administradores del panel (login). */
 final class AlmacenAdministradores
 {

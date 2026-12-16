@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Datos;
+
+use PDO;
+
 final class AlmacenNotas
 {
     public function __construct(private readonly PDO $pdo)

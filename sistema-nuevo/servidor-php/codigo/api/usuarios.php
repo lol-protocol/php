@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenAcciones;
+use SistemaNuevo\Datos\AlmacenDatos;
+use SistemaNuevo\Datos\ConexionBd;
+
 /** Endpoints de catálogo: /api/users (paginado, buscable), /api/groups, /api/action-types. */
 
 const API_POR_PAGINA_DEFECTO = 20;

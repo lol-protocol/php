@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Notas;
+
+use RuntimeException;
+
 use DefamatoryContentReview\Http\TextMarks;
 use DefamatoryContentReview\Loader;
 
@@ -23,7 +27,7 @@ final class FiltroNotas
     /** @throws RuntimeException si la librería no está donde se la busca */
     public static function desdeEntorno(): self
     {
-        $dir = getenv('FILTRO_DIFAMACION_DIR') ?: __DIR__ . '/../../../defamatory-content-review';
+        $dir = getenv('FILTRO_DIFAMACION_DIR') ?: __DIR__ . '/../../../../defamatory-content-review';
         if (!is_file("$dir/src/Loader.php") || !is_file("$dir/src/Chat/ChatLineReviewer.php")) {
             throw new RuntimeException("no está la librería del filtro en $dir (FILTRO_DIFAMACION_DIR)");
         }

@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace SistemaNuevo\Datos;
+
+use PDO;
+
 /**
  * Rate limiting simple de /api/login por IP: N intentos fallidos → bloqueo temporal.
  * Los fallos cuentan dentro de una ventana de BLOQUEO_MINUTOS desde el último: si la IP lleva más tiempo
