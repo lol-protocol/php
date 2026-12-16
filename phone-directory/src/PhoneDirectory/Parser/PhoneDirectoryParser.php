@@ -14,6 +14,7 @@ class PhoneDirectoryParser
 {
     use InputValidator;
     use ParserSource;
+    use BatchedEntries;
 
     /** @var list<PhoneDirectoryEntry> */
     private array $entries = [];
@@ -77,9 +78,7 @@ class PhoneDirectoryParser
      */
     public function parseFileInBatches(string $filePath, int $batchSize = 1000): \Generator
     {
-        if ($batchSize < 1) {
-            throw new \InvalidArgumentException("The batch size must be at least 1, not {$batchSize}");
-        }
+        self::assertBatchSize($batchSize);
         if (!file_exists($filePath)) {
             throw new \RuntimeException("File not found: {$filePath}");
         }
@@ -87,32 +86,15 @@ class PhoneDirectoryParser
             throw new \RuntimeException("File is not readable: {$filePath}");
         }
 
-        return $this->batches(LineReader::read($filePath), $batchSize);
-    }
-
-    /**
-     * @param iterable<string> $lines
-     * @return \Generator<int, list<PhoneDirectoryEntry>>
-     */
-    private function batches(iterable $lines, int $batchSize): \Generator
-    {
-        $batch = [];
-        foreach ($this->streamLines($lines) as $entry) {
-            $batch[] = $entry;
-            if (count($batch) >= $batchSize) {
-                yield $batch;
-                $batch = [];
-            }
-        }
-
-        if ($batch !== []) {
-            yield $batch;
-        }
+        return self::inBatches($this->streamLines(LineReader::read($filePath)), $batchSize);
     }
 
     /** @return list<PhoneDirectoryEntry> */
     public function parseContent(string $content): array
     {
+        $this->entries = [];
+        $this->parseErrors = [];
+
         return $this->parseLines(explode("\n", $content));
     }
 
