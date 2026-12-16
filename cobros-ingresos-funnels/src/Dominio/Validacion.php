@@ -108,8 +108,8 @@ final class Validacion
      * Mensaje de error para el catch de un alta que puede chocar con una regla
      * de la base: un email duplicado (constraint UNIQUE) o, en un cliente, la
      * mayoria de edad (trigger de las migraciones 007 y 010; llega hasta aca solo
-     * si el alta se salto la validacion de ClientesController, que si sabe el pais
-     * y lo dice). Usado por ClientesController.
+     * si el alta se salto la validacion de ReglasDeCliente, que si sabe el pais
+     * y lo dice). Usado por ReglasDeCliente.
      */
     public static function mensajeDeConflicto(PDOException $e, string $entidad): string
     {

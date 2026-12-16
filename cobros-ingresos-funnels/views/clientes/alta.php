@@ -1,6 +1,6 @@
 <?php
 
-use App\Controllers\ClientesController;
+use App\Dominio\ReglasDeCliente;
 use App\Http\Csrf;
 use App\Http\EnvioUnico;
 use App\Dominio\MayoriaDeEdad;
@@ -79,7 +79,7 @@ use App\Dominio\Validacion;
         </select>
 
         <label class="casilla" for="sin_restricciones">
-            <input type="checkbox" name="<?= ClientesController::CAMPO_SIN_RESTRICCIONES ?>" id="sin_restricciones" value="1" required <?= ($_POST[ClientesController::CAMPO_SIN_RESTRICCIONES] ?? '') === '1' ? 'checked' : '' ?>>
+            <input type="checkbox" name="<?= ReglasDeCliente::CAMPO_SIN_RESTRICCIONES ?>" id="sin_restricciones" value="1" required <?= ($_POST[ReglasDeCliente::CAMPO_SIN_RESTRICCIONES] ?? '') === '1' ? 'checked' : '' ?>>
             Confirmo que la persona no está privada de libertad ni declarada interdicta.
         </label>
         <p class="nota">La empresa no atiende a personas en esa situación. La app no tiene ese dato y no puede verificarlo: queda asentado en la auditoría que se confirmó al dar el alta.</p>
