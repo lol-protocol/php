@@ -1,7 +1,7 @@
 """Consultas del perfil de supervivencia: probabilidades, supervivientes esperados y edades de muerte."""
 import functools
 import modelo
-from comun import SEXOS, exportados
+from comun import comprobar_sexo, exportados
 from consultas_esperanza import _periodo_que_cubre, _periodos_de_esperanza
 
 
@@ -30,12 +30,17 @@ def _perfil_de_periodo(codigo, desde, sexo):
 
 
 def _perfil(codigo, anio, sexo):
-    if sexo not in SEXOS:
-        raise ValueError(f"sexo «{sexo}»: debe ser uno de {SEXOS}")
+    comprobar_sexo(sexo)
     for desde, hasta, *_ in _periodos_de_esperanza().get((codigo, sexo, 0), ()):
         if desde <= anio <= hasta:
             return _perfil_de_periodo(codigo, desde, sexo)
     return None
+
+
+def _supervivencia_desde(codigo, anio, desde_edad, sexo):
+    """(perfil, base): el perfil de esa década y la supervivencia a `desde_edad`; None si no hay datos."""
+    perfil = _perfil(codigo, anio, sexo)
+    return None if perfil is None else (perfil, modelo.supervivencia_en(perfil[0], desde_edad))
 
 
 def probabilidad_de_llegar_a(codigo, anio, edad, sexo="T"):
@@ -60,10 +65,10 @@ def fraccion_de_muertes_antes_de(codigo, anio, edad, desde_edad=0, sexo="T"):
     Con `desde_edad=0`, la fracción de todos los nacidos. Pide `edad >= desde_edad`."""
     if edad < desde_edad:
         raise ValueError(f"edad ({edad}) menor que desde_edad ({desde_edad})")
-    perfil = _perfil(codigo, anio, sexo)
-    if perfil is None:
+    encontrado = _supervivencia_desde(codigo, anio, desde_edad, sexo)
+    if encontrado is None:
         return None
-    base = modelo.supervivencia_en(perfil[0], desde_edad)
+    perfil, base = encontrado
     return None if base <= 0 else 1 - modelo.supervivencia_en(perfil[0], edad) / base
 
 
@@ -72,10 +77,10 @@ def edad_de_muerte_percentil(codigo, anio, p, desde_edad=0, sexo="T"):
     p = 0,5, la mediana de la edad de muerte. Devuelve como mucho 110. None si no hay datos."""
     if not 0 < p < 1:
         raise ValueError(f"p fuera de (0, 1): {p}")
-    perfil = _perfil(codigo, anio, sexo)
-    if perfil is None:
+    encontrado = _supervivencia_desde(codigo, anio, desde_edad, sexo)
+    if encontrado is None:
         return None
-    base = modelo.supervivencia_en(perfil[0], desde_edad)
+    perfil, base = encontrado
     return None if base <= 0 else modelo.edad_de_supervivencia(perfil[0], base * (1 - p))
 
 

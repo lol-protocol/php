@@ -3,6 +3,19 @@ import functools
 from comun import filas_csv, exportados
 
 
+_MIN_VECINOS = 4
+
+
+def _exceso_sobre_vecinos(valor, vecinos):
+    """`valor` entre la mediana de `vecinos`, o None si hay menos de _MIN_VECINOS con dato."""
+    if len(vecinos) < _MIN_VECINOS:
+        return None
+    vecinos = sorted(vecinos)
+    mitad = len(vecinos) // 2
+    mediana = vecinos[mitad] if len(vecinos) % 2 else (vecinos[mitad - 1] + vecinos[mitad]) / 2
+    return valor / mediana
+
+
 @functools.cache
 def _muertes_de_londres():
     return {int(f["anio"]): (int(f["muertes_totales"]), int(f["muertes_viruela"])) for f in filas_csv("londres_muertes")}
@@ -28,12 +41,8 @@ def exceso_de_muertes_londres(anio, ventana=5):
     serie = _muertes_de_londres()
     if anio not in serie:
         return None
-    vecinos = sorted(serie[a][0] for a in range(anio - ventana, anio + ventana + 1) if a != anio and a in serie)
-    if len(vecinos) < 4:
-        return None
-    mitad = len(vecinos) // 2
-    mediana = vecinos[mitad] if len(vecinos) % 2 else (vecinos[mitad - 1] + vecinos[mitad]) / 2
-    return serie[anio][0] / mediana
+    vecinos = [serie[a][0] for a in range(anio - ventana, anio + ventana + 1) if a != anio and a in serie]
+    return _exceso_sobre_vecinos(serie[anio][0], vecinos)
 
 
 @functools.cache
@@ -68,12 +77,7 @@ def exceso_de_mortalidad_inglaterra(anio, vecinos=2):
             break
     else:
         return None
-    valores = sorted(serie[j][2] for j in range(i - vecinos, i + vecinos + 1) if j != i and 0 <= j < len(serie))
-    if len(valores) < 4:
-        return None
-    mitad = len(valores) // 2
-    mediana = valores[mitad] if len(valores) % 2 else (valores[mitad - 1] + valores[mitad]) / 2
-    return mortalidad / mediana
+    return _exceso_sobre_vecinos(mortalidad, [serie[j][2] for j in range(i - vecinos, i + vecinos + 1) if j != i and 0 <= j < len(serie)])
 
 
 def anios_de_mortalidad_anormal_inglaterra(umbral=1.15):

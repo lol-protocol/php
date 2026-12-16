@@ -1,6 +1,6 @@
 """Consultas de esperanza de vida y supervivencia por país, año, edad y sexo."""
 import functools
-from comun import SEXOS, filas_csv, exportados
+from comun import comprobar_sexo, exportados, filas_csv
 
 
 @functools.cache
@@ -16,8 +16,7 @@ def _periodos_de_esperanza():
 
 
 def _periodo_que_cubre(codigo, anio, edad, sexo):
-    if sexo not in SEXOS:
-        raise ValueError(f"sexo «{sexo}»: debe ser uno de {SEXOS}")
+    comprobar_sexo(sexo)
     for desde, hasta, esperanza, supervivencia, banda in _periodos_de_esperanza().get((codigo, sexo, edad), ()):
         if desde <= anio <= hasta:
             return esperanza, supervivencia, banda

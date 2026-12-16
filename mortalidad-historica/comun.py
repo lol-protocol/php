@@ -141,6 +141,12 @@ def normalizar(texto):
     return " ".join(unicodedata.normalize("NFC", s).split())
 
 
+def comprobar_sexo(sexo):
+    """Lanza ValueError si `sexo` no es uno de SEXOS (M, F, T)."""
+    if sexo not in SEXOS:
+        raise ValueError(f"sexo «{sexo}»: debe ser uno de {SEXOS}")
+
+
 def exportados(espacio, modulo):
     """Lo que un módulo exporta con ``from modulo import *``: sus constantes y lo que define él mismo.
 
