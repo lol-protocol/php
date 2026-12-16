@@ -1,0 +1,73 @@
+# libro	pregunta	términos con que se busca (separados por un espacio)	pasaje_primero (-1 si ninguno pasa el umbral)	puntaje
+datos/estaticos/ejemplos/muestra-en.txt	¿Qué decía la carta?	que decia la carta let message note missive	3	0.242521
+datos/estaticos/ejemplos/muestra-en.txt	¿Por qué se detenía el reloj?	por que se detenia el reloj stop halt clock watch timepiece	1	0.225467
+datos/estaticos/ejemplos/muestra-en.txt	¿Cómo era la lluvia?	como era la lluvia rain downpour show drizzle storm	7	0.237641
+datos/estaticos/ejemplos/muestra-en.txt	¿Dónde estaba el muelle?	donde estaba el muelle quay pier wharf dock harbour harbor port	7	0.291849
+datos/estaticos/ejemplos/muestra-en.txt	¿Qué sintió Tomás al mirar el agua?	que sintio toma al mirar el agua feel felt look watch wat clock timepiece	9	0.431126
+datos/estaticos/ejemplos/muestra-en.txt	¿Quién esperaba a Tomás en el café?	quien esperaba toma en el cafe wait coffeehouse	7	0.369608
+datos/estaticos/ejemplos/muestra-en.txt	¿Cómo fue el viaje?	como fue el viaje journey trip voyage travel cross	6	0.231042
+datos/estaticos/ejemplos/muestra-en.txt	¿Quién estaba enfermo?	quien estaba enfermo ill sick disease unwell	4	0.224701
+datos/estaticos/ejemplos/muestra-fr.txt	What did the letter say?	what did the lett say lettr messag	3	0.235689
+datos/estaticos/ejemplos/muestra-fr.txt	Why did the clock stop?	why did the clock stop horlog montr pendul arret arreta	1	0.282487
+datos/estaticos/ejemplos/muestra-fr.txt	What was the rain like?	what was the rain lik plui avers	7	0.219754
+datos/estaticos/ejemplos/muestra-fr.txt	Where was the quay?	wher was the quay quai embarcader mol	7	0.258506
+datos/estaticos/ejemplos/muestra-fr.txt	What did Tomás feel when he looked at the water?	what did toma feel when he looked at the wat sentir ressentir ressenti sent regard regarda eau	9	0.371098
+datos/estaticos/ejemplos/muestra-fr.txt	Who was waiting for Tomás in the café?	who was waiting for toma in the caf attendr attend attendu	7	0.341787
+datos/estaticos/ejemplos/muestra-fr.txt	How was the journey?	how was the journey voyag trajet travers	6	0.239346
+datos/estaticos/ejemplos/muestra-fr.txt	Who was ill?	who was ill malad maladi	4	0.228916
+datos/estaticos/ejemplos/muestra-pt.txt	Que disait la lettre ?	disait la lettr cart mensagem bilhet	4	0.261186
+datos/estaticos/ejemplos/muestra-pt.txt	Pourquoi l'horloge s'arrêtait-elle ?	pourquoi horlog arretait ell relogi par parou	1	0.278191
+datos/estaticos/ejemplos/muestra-pt.txt	Comment était la pluie ?	comment etait la plui chuv aguaceir	4	0.261186
+datos/estaticos/ejemplos/muestra-pt.txt	Où se trouvait le quai ?	trouvait le quai cai molh	7	0.256687
+datos/estaticos/ejemplos/muestra-pt.txt	Qu'a ressenti Tomás en regardant l'eau ?	qu ressenti tom en regardant eau sent sentiu senti olh olhou agu	9	0.476271
+datos/estaticos/ejemplos/muestra-pt.txt	Qui attendait Tomás au café ?	qui attendait tom au caf esper esperou cafeteri	7	0.339381
+datos/estaticos/ejemplos/muestra-pt.txt	Comment s'est passé le voyage ?	comment est pass le voyag viagem travessi vera	6	0.285839
+datos/estaticos/ejemplos/muestra-pt.txt	Qui était malade ?	qui etait malad doent doenc	4	0.217255
+datos/estaticos/ejemplos/muestra-it.txt	O que dizia a carta?	que dizi cart letter messaggi	3	0.251263
+datos/estaticos/ejemplos/muestra-it.txt	Porque é que o relógio parava?	porqu que relogi par orologi orolog ferm fermars	1	0.293581
+datos/estaticos/ejemplos/muestra-it.txt	Como era a chuva?	com chuv pioggi acquazzon	7	0.226183
+datos/estaticos/ejemplos/muestra-it.txt	Onde ficava o cais?	ond fic cais mol banchin	7	0.266069
+datos/estaticos/ejemplos/muestra-it.txt	O que sentiu Tomás ao olhar para a água?	que sentiu tomas ao olhar par agu sent sentiv guard acqu	9	0.479502
+datos/estaticos/ejemplos/muestra-it.txt	Quem esperava Tomás no café?	quem esper tomas no caf aspett caff bar	7	0.351786
+datos/estaticos/ejemplos/muestra-it.txt	Como foi a viagem?	com foi viagem viaggi travers	6	0.235631
+datos/estaticos/ejemplos/muestra-it.txt	Quem estava doente?	quem est doent stazion mal malatti	6	0.166617
+datos/estaticos/ejemplos/muestra-de.txt	Cosa diceva la lettera?	cosa diceva la lettera brief nachricht	3	0.240865
+datos/estaticos/ejemplos/muestra-de.txt	Perché l'orologio si fermava?	perch orologio si fermava uhr taschenuhr anhalt stehenbleib blieb	2	0.222548
+datos/estaticos/ejemplos/muestra-de.txt	Com'era la pioggia?	com era la pioggia reg	7	0.229494
+datos/estaticos/ejemplos/muestra-de.txt	Dov'era il molo?	dov era il molo kai pier anleg	7	0.269964
+datos/estaticos/ejemplos/muestra-de.txt	Cosa sentì Tomás guardando l'acqua?	cosa senti toma guardando acqua fuhl fuhlt spurt spur schau sah blickt schaut wass	9	0.497704
+datos/estaticos/ejemplos/muestra-de.txt	Chi aspettava Tomás nel caffè?	chi aspettava toma nel caff wart wartet gewartet caf kaffeehau	7	0.356936
+datos/estaticos/ejemplos/muestra-de.txt	Com'è stato il viaggio?	com stato il viaggio reis fahrt	6	0.252108
+datos/estaticos/ejemplos/muestra-de.txt	Chi era malata?	chi era malata krank	4	0.214519
+datos/estaticos/ejemplos/muestra-ru.txt	Was stand in dem Brief?	was stand in dem brief письм послан	3	0.237240
+datos/estaticos/ejemplos/muestra-ru.txt	Warum blieb die Uhr stehen?	warum blieb die uhr stehen останавлива останови час	1	0.374984
+datos/estaticos/ejemplos/muestra-ru.txt	Wie war der Regen?	wie war der regen дожд ливен	7	0.225317
+datos/estaticos/ejemplos/muestra-ru.txt	Wo war der Kai?	wo war der kai прича пристан порт гаван	7	0.330319
+datos/estaticos/ejemplos/muestra-ru.txt	Was fühlte Tomás, als er auf das Wasser sah?	was fuhlte tomas als er auf das wasser sah чувствова почувствова ощути вод смотре	9	0.508629
+datos/estaticos/ejemplos/muestra-ru.txt	Wer wartete im Café auf Tomás?	wer wartete im cafe auf tomas жда ждет каф кофейн	7	0.374838
+datos/estaticos/ejemplos/muestra-ru.txt	Wie war die Reise?	wie war die reise путешеств поездк дорог	6	0.237467
+datos/estaticos/ejemplos/muestra-ru.txt	Wer war krank?	wer war krank больн болен болезн	4	0.244761
+datos/estaticos/ejemplos/muestra-zh.txt	Что говорилось в письме?	что говорилось письме 信 信件 书信	3	0.238146
+datos/estaticos/ejemplos/muestra-zh.txt	Почему часы останавливались?	почему часы останавливались 钟 钟表 时钟 怀表 小时 钟头 停 停下 停止 停住	1	0.124323
+datos/estaticos/ejemplos/muestra-zh.txt	Какой был дождь?	какой был дождь 雨 雨水 大雨	4	0.115309
+datos/estaticos/ejemplos/muestra-zh.txt	Где находился причал?	где находился причал 码头	7	0.120500
+datos/estaticos/ejemplos/muestra-zh.txt	Что почувствовал Томас, глядя на воду?	что почувствовал томас глядя на воду 感觉 感到 觉得 水 海水 淡水 清水	9	0.259994
+datos/estaticos/ejemplos/muestra-zh.txt	Кто ждал Томаса в кафе?	кто ждал томаса кафе 等 等待 等候 咖啡 啡馆 啡店	7	0.208713
+datos/estaticos/ejemplos/muestra-zh.txt	Как прошла дорога?	как прошла дорога 街道 道路 旅 旅程 旅行	6	0.162826
+datos/estaticos/ejemplos/muestra-zh.txt	Кто был болен?	кто был болен 病 生病 病人 疾病	4	0.135643
+datos/estaticos/ejemplos/muestra-ja.txt	信上说了什么？	信 信上 上 上说 说 说了 了 了什 什 什么 么 手紙 便 話	5	0.137394
+datos/estaticos/ejemplos/muestra-ja.txt	钟为什么会停下来？	钟 钟为 为 为什 什 什么 么 么会 会 会停 停 停下 下 下来 来 時計 懐中 中時 止	8	0.284780
+datos/estaticos/ejemplos/muestra-ja.txt	雨是什么样的？	雨 雨是 是 是什 什 什么 么 么样 样 样的 的	7	0.164762
+datos/estaticos/ejemplos/muestra-ja.txt	码头在哪里？	码 码头 头 头在 在 在哪 哪 哪里 里 桟橋 埠頭	7	0.193817
+datos/estaticos/ejemplos/muestra-ja.txt	托马斯望着海水时有什么感觉？	托 托马 马 马斯 斯 斯望 望 望着 着 着海 海 海水 水 水时 时 时有 有 有什 什 什么 么 么感 感 感觉 觉 見	9	0.342241
+datos/estaticos/ejemplos/muestra-ja.txt	谁在咖啡馆等托马斯？	谁 谁在 在 在咖 咖 咖啡 啡 啡馆 馆 馆等 等 等托 托 托马 马 马斯 斯 待	7	0.193817
+datos/estaticos/ejemplos/muestra-ja.txt	旅程怎么样？	旅 旅程 程 程怎 怎 怎么 么 么样 样 旅行	6	0.152201
+datos/estaticos/ejemplos/muestra-ja.txt	谁病了？	谁 谁病 病 病了 了 病気	4	0.210188
+datos/estaticos/ejemplos/muestra.txt	手紙には何が書いてありましたか？	手紙には何が書いてありましたか carta mensaje misiva escrib escribio escribia escrito epistola	3	0.250001
+datos/estaticos/ejemplos/muestra.txt	時計はなぜ止まったのですか？	時計はなぜ止まったのですか reloj parar deten detenia detuvo parado cronometro pendulo	1	0.296743
+datos/estaticos/ejemplos/muestra.txt	雨はどんなでしたか？	雨はどんなでしたか lluvia aguacero chubasco tormenta llovizna	7	0.216240
+datos/estaticos/ejemplos/muestra.txt	桟橋はどこにありましたか？	桟橋はどこにありましたか muelle embarcadero puerto bahia	7	0.317012
+datos/estaticos/ejemplos/muestra.txt	トマスは水を見て何を感じましたか？	トマスは水を見て何を感じましたか agua mirar miro miraba sent sintio sentia siente	9	0.462894
+datos/estaticos/ejemplos/muestra.txt	喫茶店で誰がトマスを待っていましたか？	喫茶店で誰がトマスを待っていましたか tall tienda esper espero	7	0.193808
+datos/estaticos/ejemplos/muestra.txt	旅はどうでしたか？	旅はどうでしたか viaje travesia viaj viajo trayecto recorr	6	0.242458
+datos/estaticos/ejemplos/muestra.txt	誰が病気でしたか？	誰が病気でしたか enfermo enferma enfermedad dolencia	4	0.232036

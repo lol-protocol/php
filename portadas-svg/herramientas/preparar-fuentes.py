@@ -3,10 +3,10 @@
 
 Es una herramienta de desarrollo. El generador en PHP no la necesita para correr: solo lee lo que esta produce,
 
-  fuentes/*.woff2        las fuentes cortadas en trozos por alfabeto (un archivo por cara y trozo),
-  fuentes/trazos/*.json.gz  el contorno de cada letra de cada trozo (comprimido), para la salida con el texto a trazos,
-  datos/fuentes.json     qué letras trae cada trozo (un `unicode-range` por archivo),
-  datos/anchos.json      el ancho de cada letra, para medir el texto sin un navegador.
+  fuentes/woff2/*.woff2  las fuentes cortadas en trozos por alfabeto (un archivo por cara y trozo),
+  fuentes/contornos/*.json.gz  el contorno de cada letra de cada trozo (comprimido), para la salida con el texto a trazos,
+  datos/tablas/indice-de-fuentes.json  qué letras trae cada trozo (un `unicode-range` por archivo),
+  datos/tablas/anchos.json  el ancho de cada letra, para medir el texto sin un navegador.
 
 Hay que volver a correrla solo si cambian las fuentes o los pesos que usan las plantillas.
 
@@ -29,7 +29,7 @@ import json
 import sys
 from pathlib import Path
 
-from comun import RAIZ, UNIDADES, contorno_svg
+from comun import FUENTES_CONTORNOS, FUENTES_WOFF2, TABLAS, UNIDADES, contorno_svg
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -93,10 +93,9 @@ def main() -> int:
         print(__doc__, file=sys.stderr)
         return 2
     origen = Path(sys.argv[1])
-    (RAIZ / "fuentes").mkdir(exist_ok=True)
-    (RAIZ / "datos").mkdir(exist_ok=True)
-    (RAIZ / "fuentes" / "trazos").mkdir(exist_ok=True)
-    for viejo in [*(RAIZ / "fuentes").glob("*.woff2"), *(RAIZ / "fuentes" / "trazos").glob("*.json.gz")]:
+    for carpeta in (FUENTES_WOFF2, FUENTES_CONTORNOS, TABLAS):
+        carpeta.mkdir(parents=True, exist_ok=True)
+    for viejo in [*FUENTES_WOFF2.glob("*.woff2"), *FUENTES_CONTORNOS.glob("*.json.gz")]:
         viejo.unlink()
 
     indice: dict = {}
@@ -138,10 +137,10 @@ def main() -> int:
                 hmtx = fija["hmtx"]
                 por_em = fija["head"].unitsPerEm
                 # mtime=0: el mismo contenido da siempre los mismos bytes
-                with gzip.GzipFile(RAIZ / "fuentes" / "trazos" / nombre.replace(".woff2", ".json.gz"), "wb", compresslevel=9, mtime=0) as destino:
+                with gzip.GzipFile(FUENTES_CONTORNOS / nombre.replace(".woff2", ".json.gz"), "wb", compresslevel=9, mtime=0) as destino:
                     destino.write(json.dumps(contornos(fija, sorted(disponibles), cmap, por_em), separators=(",", ":")).encode("utf-8"))
                 fija.flavor = "woff2"
-                fija.save(RAIZ / "fuentes" / nombre)
+                fija.save(FUENTES_WOFF2 / nombre)
 
                 for codigo in sorted(disponibles):
                     if codigo in cmap:
@@ -149,7 +148,7 @@ def main() -> int:
                 presentes = sorted(c for c in disponibles if c in cmap)
                 usados |= set(presentes)
                 lista.append({"archivo": nombre, "rangos": rangos(presentes)})
-                print(f"{nombre}: {len(presentes)} letras, {(RAIZ / 'fuentes' / nombre).stat().st_size} bytes", file=sys.stderr)
+                print(f"{nombre}: {len(presentes)} letras, {(FUENTES_WOFF2 / nombre).stat().st_size} bytes", file=sys.stderr)
 
             minusculas = [tabla[str(ord(c))] for c in "abcdefghijklmnopqrstuvwxyz"]
             indice[familia].setdefault(estilo, {})[str(peso)] = lista
@@ -158,10 +157,10 @@ def main() -> int:
                 "anchos": tabla,
             }
 
-    (RAIZ / "datos" / "fuentes.json").write_text(json.dumps({"caras": indice}, separators=(",", ":")) + "\n", encoding="utf-8")
-    (RAIZ / "datos" / "anchos.json").write_text(json.dumps(anchos, separators=(",", ":")) + "\n", encoding="utf-8")
-    total = sum(f.stat().st_size for f in (RAIZ / "fuentes").glob("*.woff2"))
-    print(f"fuentes/: {total} bytes en total", file=sys.stderr)
+    (TABLAS / "indice-de-fuentes.json").write_text(json.dumps({"caras": indice}, separators=(",", ":")) + "\n", encoding="utf-8")
+    (TABLAS / "anchos.json").write_text(json.dumps(anchos, separators=(",", ":")) + "\n", encoding="utf-8")
+    total = sum(f.stat().st_size for f in FUENTES_WOFF2.glob("*.woff2"))
+    print(f"fuentes/woff2/: {total} bytes en total", file=sys.stderr)
     return 0
 
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\RegistroDeUrls;
+use App\Support\Rutas\RegistroDeUrls;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

@@ -2,13 +2,13 @@
 declare(strict_types=1);
 
 /*
- * Punto de entrada de la API de la página web (la lógica está en src/Api.php).
+ * Punto de entrada de la API de la página web (la lógica está en src/Web/Api.php).
  * Se sirve con:  php -S 127.0.0.1:8080 -t web
  */
 
 require __DIR__ . '/../src/cargar.php';
 
-use ChatLibros\Api;
+use ChatLibros\Web\Api;
 
 $cabeceras = array_change_key_case(function_exists('getallheaders') ? getallheaders() : [], CASE_LOWER);
 $cuerpo = (string) file_get_contents('php://input', false, null, 0, Api::MAX_CUERPO + 1);

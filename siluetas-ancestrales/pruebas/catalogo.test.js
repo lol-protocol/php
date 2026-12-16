@@ -1,13 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PRENDAS } from '../src/datos/prendas.js';
-import { ATUENDOS, REGIONES } from '../src/datos/atuendos.js';
-import { TINTES, PIELES, CABELLOS } from '../src/datos/colores.js';
-import { PLANTILLAS } from '../src/prendas.js';
-import { ORDEN_RANURAS } from '../src/prendas.js';
-import { PEINADOS, BARBAS, TOCADOS } from '../src/cabeza.js';
-import { PATRONES_ID } from '../src/patrones.js';
-import { esHex } from '../src/util.js';
+import { PRENDAS } from '../datos/catalogo/prendas/index.js';
+import { ATUENDOS, REGIONES } from '../datos/catalogo/atuendos/index.js';
+import { TINTES } from '../datos/catalogo/colores/tintes.js';
+import { PIELES, CABELLOS } from '../datos/catalogo/colores/pieles-cabellos.js';
+import { PLANTILLAS } from '../src/ropa/plantillas/index.js';
+import { ORDEN_RANURAS } from '../src/ropa/plantillas/index.js';
+import { PEINADOS, BARBAS, TOCADOS } from '../src/figura/cabeza/cabeza.js';
+import { PATRONES_ID } from '../src/nucleo/patrones.js';
+import { esHex } from '../src/nucleo/color.js';
 
 const unicos = (lista, campo = 'id') => new Set(lista.map((x) => x[campo])).size === lista.length;
 const prendaPorId = Object.fromEntries(PRENDAS.map((p) => [p.id, p]));

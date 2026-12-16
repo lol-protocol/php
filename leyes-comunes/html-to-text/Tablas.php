@@ -67,7 +67,7 @@ trait Tablas
                 $headerRow = true;
             }
             $rows[] = '| ' . implode(' | ', $cells) . ' |';
-            if ($rows !== [] && count($rows) === 1 && $headerRow) {
+            if (count($rows) === 1 && $headerRow) {
                 $rows[] = '|' . str_repeat(' --- |', count($cells));
             }
         }

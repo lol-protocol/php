@@ -113,7 +113,7 @@ class RetiroRepositoryTest extends TestCase
     }
 
     /** Moves a pedido's arrival back in time, so a test does not have to wait for a deadline. */
-    private static function llegoHace(\App\Support\Database $db, int $numero, int $horas, int $ahora): void
+    private static function llegoHace(\App\Support\Datos\Database $db, int $numero, int $horas, int $ahora): void
     {
         $db->execute('UPDATE pedidos_retiro SET creado_en = ? WHERE id = ?', [date('Y-m-d H:i:s', $ahora - $horas * 3600), $numero]);
     }
@@ -301,8 +301,8 @@ class RetiroRepositoryTest extends TestCase
                 copy($archivo, $dir . '/' . basename($archivo));
             }
         }
-        $db = new \App\Support\Database('sqlite::memory:');
-        $migrar = fn() => (new \App\Support\Migrator($db, $sitio, 'genealogy'))->migrate();
+        $db = new \App\Support\Datos\Database('sqlite::memory:');
+        $migrar = fn() => (new \App\Support\Datos\Migrator($db, $sitio, 'genealogy'))->migrate();
         try {
             $migrar();
             $db->execute("INSERT INTO pedidos_retiro (id, tipo, recurso_id, motivo, detalle, contacto, creado_en) VALUES (1, 'persona', 6128473105, 'otro', 'x', 'a@example.com', '2026-01-02 03:04:05')");

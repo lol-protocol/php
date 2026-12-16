@@ -176,7 +176,7 @@ Comunidad real, no fabricada
 
 ---
 
-## 🔟 7 Principios Adicionales (Johnson & Johnson)
+## 7️⃣ Principio Adicional: Emoción
 
 ### 7. Emoción
 

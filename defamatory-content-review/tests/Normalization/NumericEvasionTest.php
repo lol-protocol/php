@@ -4,6 +4,7 @@ namespace Tests\Normalization;
 
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Transliteración numérica ("c3rda", "v4g1na"): cubierta — WordList::normalize()
@@ -13,13 +14,11 @@ use PHPUnit\Framework\TestCase;
  */
 class NumericEvasionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private DefamatoryContentReviewer $reviewer;
 
     protected function setUp(): void
     {
-        $this->reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
     }
 
     public function testNumericSubstitutionIsCaughtLiterally(): void

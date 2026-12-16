@@ -4,6 +4,7 @@ namespace Tests\Report;
 
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 class TermExplanationTest extends TestCase
 {
@@ -11,7 +12,7 @@ class TermExplanationTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->reviewer = DefamatoryContentReviewer::create(__DIR__ . '/../../config', 'spa');
+        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
     }
 
     public function testFusionExplainsWhichNameAndWhichEntry(): void

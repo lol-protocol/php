@@ -51,7 +51,7 @@ final class PruebasTerminal {
         String antes = System.getProperty("chatlibros.datos");
         try {
             System.clearProperty("chatlibros.datos");
-            comprobar("Datos.carpeta es «datos» desde la carpeta de trabajo", Datos.carpeta().equals(Path.of("datos")));
+            comprobar("Datos.carpeta es «datos/estaticos» desde la carpeta de trabajo", Datos.carpeta().equals(Path.of("datos/estaticos")));
             System.setProperty("chatlibros.datos", "/otra/carpeta");
             comprobar("-Dchatlibros.datos=ruta cambia la carpeta de datos", Datos.carpeta().equals(Path.of("/otra/carpeta")));
         } finally {
@@ -76,7 +76,7 @@ final class PruebasTerminal {
         Salida epub = correrChat("", "libro.epub");
         comprobar("Chat con un .epub manda a php bin/chat.php",
                 epub.codigo() == 1 && epub.errores().contains("php bin/chat.php"), epub.toString());
-        Salida carpeta = correrChat("", "ejemplos");
+        Salida carpeta = correrChat("", "datos/estaticos/ejemplos");
         comprobar("Chat con una carpeta manda a php bin/chat.php",
                 carpeta.codigo() == 1 && carpeta.errores().contains("php bin/chat.php"), carpeta.toString());
         Salida noExiste = correrChat("", "/no/existe.txt");

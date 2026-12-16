@@ -19,14 +19,29 @@
     "notes": "",
     "pending_change": "",
     "pending_date": "",
-    "data_status": "curated",
-    "confidence": "",
-    "last_checked": "",
+    "data_status": "researched",
+    "confidence": "medium",
+    "last_checked": "2026-12-10",
     "sources": {
       "enforcement_body": {
         "url": "https://gpg-pdf.chambers.com/doing-business-in-2025/662",
         "confidence": "high",
         "checked": "2026-10-14"
+      },
+      "law_name": {
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/21317",
+        "confidence": "high",
+        "checked": "2026-12-10"
+      },
+      "term_of_protection": {
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/21317",
+        "confidence": "high",
+        "checked": "2026-12-10"
+      },
+      "moral_rights": {
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/21317",
+        "confidence": "high",
+        "checked": "2026-12-10"
       }
     },
     "changes": [

@@ -6,15 +6,15 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Api;
-use ChatLibros\Biblioteca;
-use ChatLibros\Conversador;
-use ChatLibros\Epub;
-use ChatLibros\Idioma;
-use ChatLibros\Libro;
-use ChatLibros\Normaliza;
-use ChatLibros\Parafrasea;
-use ChatLibros\Sinonimos;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Estilo\Parafraseador;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\Epub;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Normalizador;
+use ChatLibros\Texto\Sinonimos;
+use ChatLibros\Web\Api;
 
 echo "EPUB (archivos de prueba armados al vuelo: no hay ningún libro real en el repo)\n";
 
@@ -146,20 +146,19 @@ comprobar('el resumen de una colección cuenta sus libros', str_contains($cc->re
 
 $raizTmp = "$tmp/raiz";
 crear_arbol($raizTmp, [
-    'ejemplos/suelto.txt' => "Título: Suelto\n\nUn párrafo del libro suelto sobre un faro.",
-    'ejemplos/Dos cuentos/uno.txt' => "Título: Uno\nAutor: X\n\nUn cuento sobre un naranjo.",
-    'ejemplos/Dos cuentos/dos.txt' => "Título: Dos\nAutor: X\n\nOtro cuento sobre una balsa y su río.",
-    'ejemplos/Dos cuentos/sinonimos.tsv' => "naranjo, cítrico\n",
-    'ejemplos/Dos cuentos/leeme.md' => 'no es un libro',
-    'ejemplos/.oculto.txt' => 'oculto',
-    'ejemplos/Vacia/nota.md' => 'sin libros',
-    'ejemplos/.oculta/' => '',
-    'datos/' => '',
+    'datos/estaticos/ejemplos/suelto.txt' => "Título: Suelto\n\nUn párrafo del libro suelto sobre un faro.",
+    'datos/estaticos/ejemplos/Dos cuentos/uno.txt' => "Título: Uno\nAutor: X\n\nUn cuento sobre un naranjo.",
+    'datos/estaticos/ejemplos/Dos cuentos/dos.txt' => "Título: Dos\nAutor: X\n\nOtro cuento sobre una balsa y su río.",
+    'datos/estaticos/ejemplos/Dos cuentos/sinonimos.tsv' => "naranjo, cítrico\n",
+    'datos/estaticos/ejemplos/Dos cuentos/leeme.md' => 'no es un libro',
+    'datos/estaticos/ejemplos/.oculto.txt' => 'oculto',
+    'datos/estaticos/ejemplos/Vacia/nota.md' => 'sin libros',
+    'datos/estaticos/ejemplos/.oculta/' => '',
 ]);
 $biblio = new Biblioteca($raizTmp);
-comprobar('la biblioteca lista archivos y colecciones (primero archivos), sin ocultos ni carpetas sin libros, y sin avisos si falta mis-libros/',
-    $biblio->ids() === ['ejemplos/suelto.txt', 'ejemplos/Dos cuentos'], json_encode($biblio->ids()) ?: '');
-$colT = $biblio->cargar('ejemplos/Dos cuentos');
+comprobar('la biblioteca lista archivos y colecciones (primero archivos), sin ocultos ni carpetas sin libros, y sin avisos si falta datos/dinamicos/mis-libros/',
+    $biblio->ids() === ['datos/estaticos/ejemplos/suelto.txt', 'datos/estaticos/ejemplos/Dos cuentos'], json_encode($biblio->ids()) ?: '');
+$colT = $biblio->cargar('datos/estaticos/ejemplos/Dos cuentos');
 comprobar('cargar una carpeta arma la colección (título = nombre de la carpeta, con mayúscula inicial)', $colT->titulo === 'Dos cuentos' && $colT->obras === ['Dos', 'Uno'] && $colT->autor === 'X');
 $libroEnA = Libro::desdeTexto("Title: The Raft\nAuthor: Jane Doe\n\nThe old fisherman pushed the raft into the river every morning, and the children watched him from the bridge.");
 $libroEnB = Libro::desdeTexto("Title: The Garden\nAuthor: John Roe\n\nThe garden behind the house was full of orange trees, and nobody remembered who had planted them.");
@@ -170,49 +169,49 @@ comprobar('una colección en inglés: idioma, autores y mensajes en inglés', $c
 comprobar('una colección en inglés: el resumen dice cuántos libros reúne', str_contains($cvEn->responder('What is it about?'), 'brings together 2 books: “The Raft” and “The Garden”.'));
 $colZh = Libro::coleccion('合集', [Libro::desdeTexto("标题：钟\n作者：李\n\n老钟表匠每天早上六点开门。孩子们嘲笑他，因为他会对着钟说话。"), Libro::desdeTexto("标题：信\n作者：王\n\n一个冬天的日子，港口寄来一封信。信上说他的妹妹病了。")]);
 comprobar('una colección en chino: los títulos van entre 《》 y se unen con 、 y 和', (new Conversador($colZh))->responder('这本书叫什么名字？') === '这个合集叫《合集》，包括：《钟》和《信》。', (new Conversador($colZh))->responder('这本书叫什么名字？'));
-comprobar('los sinónimos de una colección salen de su sinonimos.tsv', (new Conversador($colT, $biblio->sinonimos('ejemplos/Dos cuentos', $colT)))->pasajesPara('un cítrico') !== []
+comprobar('los sinónimos de una colección salen de su sinonimos.tsv', (new Conversador($colT, $biblio->sinonimos('datos/estaticos/ejemplos/Dos cuentos', $colT)))->pasajesPara('un cítrico') !== []
     && (new Conversador($colT, Sinonimos::desdeArchivos([])))->pasajesPara('un cítrico') === []);
-comprobar('Biblioteca::cargarRuta acepta un archivo suelto', Biblioteca::cargarRuta("$raizTmp/ejemplos/suelto.txt")->titulo === 'Suelto');
+comprobar('Biblioteca::cargarRuta acepta un archivo suelto', Biblioteca::cargarRuta("$raizTmp/datos/estaticos/ejemplos/suelto.txt")->titulo === 'Suelto');
 $sinCarpeta = new Biblioteca("$tmp/no-hay-nada");
-comprobar('una raíz sin ejemplos/ ni mis-libros/ da una lista vacía, sin avisos', $sinCarpeta->ids() === []);
+comprobar('una raíz sin datos/estaticos/ejemplos/ ni datos/dinamicos/mis-libros/ da una lista vacía, sin avisos', $sinCarpeta->ids() === []);
 
 echo "Molde de pregunta y etiquetas de colección\n";
-comprobar('«pasó», «sucedió», «hizo»… (el molde de la pregunta) no cuentan como palabras de búsqueda', Normaliza::palabras('¿Qué pasó, sucedió u ocurrió? ¿Qué hizo? Lo que pasa y hace.') === []
-    && Normaliza::palabras('¿Qué pasó con el naranjo?') === ['naranjo']);
-comprobar('la presentación de una cita de una colección lleva el libro y el capítulo entre comillas', (new Parafrasea(Idioma::cargar('es')))
+comprobar('«pasó», «sucedió», «hizo»… (el molde de la pregunta) no cuentan como palabras de búsqueda', Normalizador::palabras('¿Qué pasó, sucedió u ocurrió? ¿Qué hizo? Lo que pasa y hace.') === []
+    && Normalizador::palabras('¿Qué pasó con el naranjo?') === ['naranjo']);
+comprobar('la presentación de una cita de una colección lleva el libro y el capítulo entre comillas', (new Parafraseador(Idioma::cargar('es')))
     ->presentacion('¿Quién es?', 'La balsa — Capítulo 2: El pescador', Idioma::cargar('es')) === 'De eso habla «La balsa — Capítulo 2»:');
 
-echo "La obra de ejemplo (ejemplos/Obra de Elena Varela) por la API y la terminal\n";
+echo "La obra de ejemplo (datos/estaticos/ejemplos/Obra de Elena Varela) por la API y la terminal\n";
 $api2 = new Api($raiz);
 $lista2 = $api2->manejar('GET', 'libros', ['host' => 'localhost'], '')['cuerpo']['libros'];
-$entrada = array_values(array_filter($lista2, static fn (array $l): bool => $l['id'] === 'ejemplos/Obra de Elena Varela'))[0] ?? [];
+$entrada = array_values(array_filter($lista2, static fn (array $l): bool => $l['id'] === 'datos/estaticos/ejemplos/Obra de Elena Varela'))[0] ?? [];
 comprobar('la lista dice que la obra es una colección de 2 libros', ($entrada['libros'] ?? 0) === 2 && ($entrada['titulo'] ?? '') === 'Obra de Elena Varela' && ($entrada['pasajes'] ?? 0) === 12);
-$r = $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => '¿Quién ayudó al pescador?']);
+$r = $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela', 'pregunta' => '¿Quién ayudó al pescador?']);
 comprobar('una pregunta a la colección cita el libro y el capítulo de donde sale', $r['codigo'] === 200 && str_contains($r['cuerpo']['texto'], '[La balsa — Capítulo 2: El pescador]'));
-$r = $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => 'el naranjo']);
+$r = $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela', 'pregunta' => 'el naranjo']);
 comprobar('y distingue entre los libros de la colección', str_contains($r['cuerpo']['texto'], '[El jardín de la señora Ibarra — Capítulo') && !str_contains($r['cuerpo']['texto'], 'La balsa'));
-$r = $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué pasó con el naranjo?']);
+$r = $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué pasó con el naranjo?']);
 comprobar('«¿qué pasó con el naranjo?» va al jardín y no al pasaje que dice «pasó una hora»', str_contains($r['cuerpo']['texto'], '[El jardín de la señora Ibarra — Capítulo') && !str_contains($r['cuerpo']['texto'], 'La balsa'));
-$r = $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué decía el mensaje?']);
+$r = $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué decía el mensaje?']);
 comprobar('lo que no está en ninguno de los libros se dice', str_starts_with($r['cuerpo']['texto'], 'No encuentro eso'));
-comprobar('un archivo de dentro de una colección no es un id válido', $pedir($api2, $buenas, ['libro' => 'ejemplos/Obra de Elena Varela/la-balsa.txt', 'pregunta' => 'x'])['codigo'] === 404);
+comprobar('un archivo de dentro de una colección no es un id válido', $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela/la-balsa.txt', 'pregunta' => 'x'])['codigo'] === 404);
 
-crear_arbol("$tmp/raiz2", ['ejemplos/roto.epub' => 'esto no es un zip', 'ejemplos/bueno.txt' => "Título: Bueno\n\nUn párrafo."]);
+crear_arbol("$tmp/raiz2", ['datos/estaticos/ejemplos/roto.epub' => 'esto no es un zip', 'datos/estaticos/ejemplos/bueno.txt' => "Título: Bueno\n\nUn párrafo."]);
 $api3 = new Api("$tmp/raiz2");
 $l3 = $api3->manejar('GET', 'libros', ['host' => 'localhost'], '');
 comprobar('un EPUB ilegible no tumba la lista: aparece con su motivo', $l3['codigo'] === 200 && count($l3['cuerpo']['libros']) === 2
-    && isset(array_values(array_filter($l3['cuerpo']['libros'], static fn (array $l): bool => $l['id'] === 'ejemplos/roto.epub'))[0]['error']));
+    && isset(array_values(array_filter($l3['cuerpo']['libros'], static fn (array $l): bool => $l['id'] === 'datos/estaticos/ejemplos/roto.epub'))[0]['error']));
 crear_arbol("$tmp/raiz2", [
-    'ejemplos/antiguo.txt' => "Título: Antiguo\n\nUn párrafo.",
-    'ejemplos/antiguo.modernizar.json' => (string) file_get_contents("$raiz/pruebas/modernizar-ejemplo.json"),
+    'datos/estaticos/ejemplos/antiguo.txt' => "Título: Antiguo\n\nUn párrafo.",
+    'datos/estaticos/ejemplos/antiguo.modernizar.json' => (string) file_get_contents("$raiz/pruebas/datos/modernizar-ejemplo.json"),
 ]);
 $l4 = (new Api("$tmp/raiz2"))->manejar('GET', 'libros', ['host' => 'localhost'], '')['cuerpo']['libros'];
 $estilosPorId = array_column($l4, 'estilos', 'id');
-comprobar('un libro con <libro>.modernizar.json lo dice (estilos: true) y uno sin tabla no', ($estilosPorId['ejemplos/antiguo.txt'] ?? null) === true && ($estilosPorId['ejemplos/bueno.txt'] ?? null) === false);
-$r = $pedir($api3, $buenas, ['libro' => 'ejemplos/roto.epub', 'pregunta' => 'hola']);
+comprobar('un libro con <libro>.modernizar.json lo dice (estilos: true) y uno sin tabla no', ($estilosPorId['datos/estaticos/ejemplos/antiguo.txt'] ?? null) === true && ($estilosPorId['datos/estaticos/ejemplos/bueno.txt'] ?? null) === false);
+$r = $pedir($api3, $buenas, ['libro' => 'datos/estaticos/ejemplos/roto.epub', 'pregunta' => 'hola']);
 comprobar('preguntarle a un EPUB ilegible es 422 con el motivo, no un error de PHP', $r['codigo'] === 422 && str_contains($r['cuerpo']['error'], 'No se pudo leer'));
 
-$salida = (string) shell_exec('printf %s ' . escapeshellarg("¿cómo se llama?\n¿Quién ayudó al pescador?\n") . ' | ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/chat.php") . ' ' . escapeshellarg("$raiz/ejemplos/Obra de Elena Varela") . ' 2>&1');
+$salida = (string) shell_exec('printf %s ' . escapeshellarg("¿cómo se llama?\n¿Quién ayudó al pescador?\n") . ' | ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/chat.php") . ' ' . escapeshellarg("$raiz/datos/estaticos/ejemplos/Obra de Elena Varela") . ' 2>&1');
 comprobar('bin/chat.php acepta una carpeta de libros', str_contains($salida, '2 libros, 12 pasajes') && str_contains($salida, 'reúne: «El jardín de la señora Ibarra» y «La balsa»')
     && str_contains($salida, '[La balsa — Capítulo 2: El pescador]'));
 $salida = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/chat.php") . ' ' . escapeshellarg("$tmp/no-existe") . ' 2>&1; echo "codigo=$?"');
@@ -235,12 +234,12 @@ foreach ($codificaciones as $nombre => $bytes) {
     comprobar("un .txt en $nombre se lee bien (título, autor y texto con ñ y acentos)", $leido->titulo === 'El año del señor' && $leido->autor === 'José Ñandú'
         && count($leido->pasajes) === 1 && str_contains($leido->pasajes[0]['texto'], 'La señora cantó una canción en la montaña'), $leido->titulo . ' | ' . $leido->autor);
 }
-comprobar('Normaliza::aUtf8 no convierte dos veces un UTF-8 válido', Normaliza::aUtf8('año señor') === 'año señor' && Normaliza::aUtf8('') === '');
+comprobar('Normalizador::aUtf8 no convierte dos veces un UTF-8 válido', Normalizador::aUtf8('año señor') === 'año señor' && Normalizador::aUtf8('') === '');
 file_put_contents("$tmp3/sin.tsv", mb_convert_encoding("épocas, tiempos\n", 'Windows-1252', 'UTF-8'));
 comprobar('un archivo de sinónimos en Windows-1252 también se lee', Sinonimos::desdeArchivos("$tmp3/sin.tsv")->expandir(['epoca']) === ['epoca', 'tiempo']);
 
 crear_arbol("$tmp3/orden", array_fill_keys(
-    ['ejemplos/banana.txt', 'ejemplos/Zorro.txt', 'ejemplos/apple.txt', 'ejemplos/Árbol.txt', 'ejemplos/Mango.txt', 'ejemplos/libro 10.txt', 'ejemplos/libro 2.txt'],
+    ['datos/estaticos/ejemplos/banana.txt', 'datos/estaticos/ejemplos/Zorro.txt', 'datos/estaticos/ejemplos/apple.txt', 'datos/estaticos/ejemplos/Árbol.txt', 'datos/estaticos/ejemplos/Mango.txt', 'datos/estaticos/ejemplos/libro 10.txt', 'datos/estaticos/ejemplos/libro 2.txt'],
     "Título: x\n\nUn párrafo.",
 ));
 comprobar('los libros salen en orden alfabético: sin distinguir mayúsculas ni acentos, y «libro 2» antes que «libro 10»',
@@ -249,7 +248,7 @@ comprobar('los libros salen en orden alfabético: sin distinguir mayúsculas ni 
 $correr = static fn (string $argumentos, string $entrada = "salir\n"): string => (string) shell_exec(
     'printf %s ' . escapeshellarg($entrada) . ' | ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/chat.php") . " $argumentos 2>&1; echo \"codigo=\$?\"",
 );
-$muestra = escapeshellarg("$raiz/ejemplos/muestra.txt");
+$muestra = escapeshellarg("$raiz/datos/estaticos/ejemplos/muestra.txt");
 $s = $correr('--ai');
 comprobar('una opción mal escrita lo dice y muestra el uso, en vez de «no encuentro el libro: --ai»', str_contains($s, 'Opción desconocida: --ai')
     && str_contains($s, 'Uso: php bin/chat.php') && str_contains($s, 'codigo=1') && !str_contains($s, 'No encuentro el libro'));

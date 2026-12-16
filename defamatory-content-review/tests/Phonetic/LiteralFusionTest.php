@@ -5,6 +5,7 @@ namespace Tests\Phonetic;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Phonetic\FusionSupport;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Fusión nombre+apellido en idiomas sin reglas fonéticas (ver
@@ -13,8 +14,6 @@ use PHPUnit\Framework\TestCase;
  */
 class LiteralFusionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<string,array{string,string,string}> */
     public static function fusionProvider(): array
     {
@@ -33,7 +32,7 @@ class LiteralFusionTest extends TestCase
     /** @dataProvider fusionProvider */
     public function testFusionIsDetectedAndSentToReview(string $language, string $first, string $last): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, $language);
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), $language);
         $result = $reviewer->validateFullName($first, $last);
 
         $this->assertNotEmpty($result->getPhoneticFusionTerms(), "{$first} {$last} ({$language})");
@@ -57,21 +56,21 @@ class LiteralFusionTest extends TestCase
     {
         $this->assertFalse(FusionSupport::isSupported($language));
 
-        $result = DefamatoryContentReviewer::create(self::CONFIG_DIR, $language)->validateFullName($first, $last);
+        $result = DefamatoryContentReviewer::create(Paths::config(), $language)->validateFullName($first, $last);
         $this->assertEmpty($result->getPhoneticFusionTerms());
     }
 
     public function testCommonRealNamesAreNotFlagged(): void
     {
         foreach ([['rus', 'Иван', 'Петров'], ['ell', 'ΝΙΚΟΣ', 'ΟΙΚΟΝΟΜΟΥ'], ['tgl', 'Juan', 'Dela Cruz'], ['swa', 'Amina', 'Mwangi']] as [$l, $f, $s]) {
-            $this->assertTrue(DefamatoryContentReviewer::create(self::CONFIG_DIR, $l)->validateFullName($f, $s)->isValid(), "{$f} {$s}");
+            $this->assertTrue(DefamatoryContentReviewer::create(Paths::config(), $l)->validateFullName($f, $s)->isValid(), "{$f} {$s}");
         }
     }
 
     /** Sin reglas fonéticas, no hay "variante" de un solo campo: duplicaría la búsqueda literal. */
     public function testLiteralFusionLanguagesDoNotDoPhoneticVariants(): void
     {
-        $wordList = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'rus')->languages()->wordList('rus');
+        $wordList = DefamatoryContentReviewer::create(Paths::config(), 'rus')->languages()->wordList('rus');
 
         $this->assertTrue($wordList->supportsFusion());
         $this->assertFalse($wordList->supportsPhoneticFolding());

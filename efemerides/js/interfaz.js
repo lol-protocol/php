@@ -1,0 +1,76 @@
+// Solo pinta: la lógica (leer, validar, calcular, redactar) está en js/pagina.js, que se prueba en Node.
+(function () {
+  'use strict';
+  var P = window.EfemeridesPagina;
+
+  function $(id) { return document.getElementById(id); }
+
+  P.MESES.forEach(function (m, i) {
+    var o = document.createElement('option');
+    o.value = String(i + 1);
+    o.textContent = m;
+    if (i === 0) o.selected = true;
+    $('mes').appendChild(o);
+  });
+
+  function valores() {
+    return {
+      anio: $('anio').value, mes: $('mes').value, dia: $('dia').value, era: $('era').value, calendario: $('calendario').value,
+      hora: $('hora').value, zona: $('zona').value, sistema: $('sistema').value, estiloAntiguo: $('estilo-antiguo').checked
+    };
+  }
+
+  function actualizarNota() {
+    var v = valores();
+    $('nota-calendario').textContent = P.notaDelCalendario(v);
+    var disponible = P.estiloAntiguoDisponible(v);
+    $('estilo-antiguo').disabled = !disponible;
+    $('estilo-antiguo-etiqueta').hidden = !disponible;
+  }
+
+  function celda(tipo, texto, clase) {
+    var td = document.createElement(tipo);
+    if (tipo === 'th') td.scope = 'row';
+    if (clase) td.className = clase;
+    td.textContent = texto;
+    return td;
+  }
+
+  function mostrar() {
+    $('error').hidden = true;
+    var r = P.calcular(valores());
+    $('titulo').textContent = r.titulo;
+    $('equivalente').textContent = r.equivalente;
+    var cuerpos = $('cuerpos');
+    cuerpos.textContent = '';
+    r.filas.forEach(function (f) {
+      var fila = document.createElement('tr');
+      fila.appendChild(celda('th', f.astro));
+      var signo = celda('td', f.signos);
+      if (f.aviso) {
+        var aviso = document.createElement('span');
+        aviso.className = 'cuspide';
+        aviso.textContent = '⚠ ' + f.aviso;
+        signo.appendChild(document.createElement('br'));
+        signo.appendChild(aviso);
+      }
+      fila.appendChild(signo);
+      fila.appendChild(celda('td', f.grado, 'num'));
+      fila.appendChild(celda('td', f.longitud, 'num'));
+      cuerpos.appendChild(fila);
+    });
+    $('luna').textContent = r.luna;
+    $('resultado').hidden = false;
+  }
+
+  $('formulario').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    try { mostrar(); } catch (e) {
+      $('resultado').hidden = true;
+      $('error').textContent = e.message;
+      $('error').hidden = false;
+    }
+  });
+  ['anio', 'mes', 'dia', 'era', 'calendario'].forEach(function (id) { $(id).addEventListener('input', actualizarNota); });
+  actualizarNota();
+}());

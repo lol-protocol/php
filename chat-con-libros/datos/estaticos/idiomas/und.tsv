@@ -1,0 +1,90 @@
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Texto/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/estaticos/plegado.tsv).
+#   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
+#   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
+#   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
+#   sufijos         terminaciones que se quitan después, de la más larga a la más corta, si queda una raíz de
+#                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
+#   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
+#   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
+#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
+codigo	und
+nombre	(sin perfil)
+escritura	latina
+raiz-minima	3
+vacias	
+etiqueta.titulo	
+etiqueta.autor	
+etiqueta.idioma	
+etiqueta.capitulo	
+intencion.saludo.inicio	
+intencion.ayuda.contiene	
+intencion.autor.contiene	
+intencion.titulo.contiene	
+intencion.resumen.inicio	
+intencion.resumen.contiene	
+mensaje.vacia	Write a question about the book.
+mensaje.saludo	Hello. I am the assistant for “{titulo}”, by {autor}. Ask me something about the book: I answer by quoting its passages.
+mensaje.ayuda	I answer by quoting passages from the book. Ask about a topic, a character or an object. If the book does not talk about something, I will tell you.
+mensaje.autor	“{titulo}” was written by {autor}.
+mensaje.titulo	The book is called “{titulo}”.
+mensaje.resumen	“{titulo}”, by {autor}, is about: {temas}.{inicio}
+mensaje.resumen.sin-temas	nothing in particular
+mensaje.resumen.inicio	 It begins like this: “{texto}”
+mensaje.no-encuentro	I can’t find that in “{titulo}”. Try other words or ask about a topic of the book.
+mensaje.cita.cabecera	This is what the book says:
+mensaje.separador	,
+mensaje.y	and
+mensaje.varios-autores	several authors
+mensaje.coleccion.titulo	This collection is called “{titulo}” and brings together: {obras}.
+mensaje.coleccion.resumen	“{titulo}”, by {autor}, brings together {n} books: {obras}. What comes up most: {temas}.
+mensaje.comillas	“{texto}”
+intencion.por-que.contiene	why
+intencion.quien.contiene	who|whom
+intencion.donde.contiene	where
+mensaje.presentacion.por-que	The reason is in {donde}:
+mensaje.presentacion.quien	It is covered in {donde}:
+mensaje.presentacion.donde	The place appears in {donde}:
+mensaje.presentacion.defecto	According to {donde}:
+mensaje.tambien	Also:
+mensaje.texto-original	Original text:
+mensaje.estilo.original	Original style: I show the text exactly as it is in the book. Type /moderno to see it in today’s language.
+mensaje.estilo.moderno	Modern style: I tell it in today’s language, with the original text below. Type /original to see it exactly as it is in the book.
+mensaje.estilo.no-disponible	This book has no modernization table (<book>.modernizar.json), so it is always shown as it is.
+mensaje.sin-titulo	Untitled book
+mensaje.sin-autor	unknown author
+mensaje.web.titulo	Chat with books
+mensaje.web.sub	Ask a book. It answers with its own passages.
+mensaje.web.libro	Book
+mensaje.web.estilo-original	Show the text as the author wrote it
+mensaje.web.usar-ia	Write the answer with AI (Claude)
+mensaje.web.ia-nota	When on, your question, the last turns and the passages found are sent to the Anthropic API (not the whole book).
+mensaje.web.ia-no	Not available.
+mensaje.web.pregunta	Your question
+mensaje.web.ejemplo	Type your question about the book
+mensaje.web.preguntar	Ask
+mensaje.web.buscando	Searching…
+mensaje.web.saludo	Hello. You are talking with “{titulo}”. Ask me anything about the book: I answer with its passages.
+mensaje.web.pasajes	Passages used ({n})
+mensaje.web.coleccion	collection of {n} books
+mensaje.web.ilegible	could not be read: {motivo}
+mensaje.web.sin-libros	There are no books: put a .txt or an .epub in datos/estaticos/ejemplos/ or in datos/dinamicos/mis-libros/ (or a folder with several books).
+mensaje.web.error	Something went wrong.
+mensaje.web.error-carga	I could not load the books.
+mensaje.web.etiqueta.reglas	Answer by rules
+mensaje.web.etiqueta.busqueda	Passages from the book, no AI
+mensaje.web.etiqueta.ia	Written with AI from passages of the book
+mensaje.error.libro	That book is not available.
+mensaje.error.larga	The question is too long (at most {max} characters).
+mensaje.error.ia	AI mode is not available. {motivo}
+mensaje.error.ilegible	That book could not be read: {motivo}
+mensaje.error.sin-texto	That book has no text to read.
+mensaje.cli.cabecera	“{titulo}”, {autor} — {n} passages ({idioma}).
+mensaje.cli.cabecera-coleccion	“{titulo}”, {autor} — {libros} books, {n} passages ({idioma}).
+mensaje.cli.ia	AI mode: your question, the last turns and the passages found are sent to the Anthropic API, not the whole book.
+mensaje.cli.estilo	{estilo} style: /original shows the text as it is in the book and /moderno tells it in today’s language.
+mensaje.cli.escribe	Type your question (or “salir”).

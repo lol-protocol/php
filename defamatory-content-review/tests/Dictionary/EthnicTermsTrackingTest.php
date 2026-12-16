@@ -3,6 +3,7 @@
 namespace Tests\Dictionary;
 
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Los términos 'etnico' de severidad alta son los más propensos a coincidir
@@ -25,7 +26,7 @@ class EthnicTermsTrackingTest extends TestCase
     {
         $unflagged = [];
 
-        foreach (glob(__DIR__ . '/../../config/languages/*.php') as $file) {
+        foreach (glob(Paths::config('languages/*.php')) as $file) {
             $data = require $file;
             foreach ($data['words'] ?? [] as $words) {
                 foreach ($words as $word) {

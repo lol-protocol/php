@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\App\Integration;
 
-use App\Support\Database;
-use App\Support\Migrator;
+use App\Support\Datos\Database;
+use App\Support\Datos\Migrator;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\ComandoDePrueba;
 

@@ -1,10 +1,6 @@
 """vista.html: las tablas que lleva la vista y su plantilla."""
 import json
-from comun import (
-    CALIDADES, CAUSAS_DELICADAS, CONFIANZAS, DATOS, ESTADOS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, POR_IDIOMA, RAIZ,
-    RE_FECHA, RESULTADOS_REVISION, cie10_compacto, escritura_coherente, huella,
-    RE_CIE10, RE_ID, RE_MONDO, RE_PAIS, REGIONES, SEXOS, leer_csv,
-)
+from comun import IDIOMAS, RAIZ
 from validacion_base import COLUMNAS
 
 

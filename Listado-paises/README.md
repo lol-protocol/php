@@ -35,22 +35,55 @@ están al día, así que el resto del README las remite aquí en vez de repetirl
 
 ## Archivos
 
+```
+Listado-paises/
+├── README.md, vista.html           la documentación y la vista web (salida generada)
+├── paises.csv                      los datos de cada país y los índices IG e IO (fuente de verdad)
+├── codigos_iso.csv                 código alfa-2 de cada país y su alfa-3
+├── priorizacion.csv                una fila por país con las dos prioridades (para otros programas)
+├── generar_tabla.py, preparar_*.py, historia_poblacion.py, descargar_fuentes.py
+│                                   los scripts que se corren (ver abajo)
+├── pruebas/, pruebas_navegador.py  las pruebas (un módulo por tema) y la de la vista en Chromium
+├── listado/                        los módulos que usan los scripts, por tema: rutas.py, comun.py,
+│                                   niveles.py y los paquetes descarga/, lenguas/, mapa/,
+│                                   poblacion/, preparacion/, sugerencias/ y tablas/
+├── datos/
+│   ├── estaticos/                  lo que se decide a mano o casi no cambia
+│   │                               (paises_pos.csv, niveles_lenguas.csv, fuentes.sha256)
+│   └── generados/                  lo que escriben los scripts y se rehace
+│                                   (poblacion_larga.csv, natalidad.csv, ajuste_america.csv,
+│                                   datos_detalle.csv, poblacion_historica_detalle.csv, mapa_paises.csv)
+├── plantillas/                     la plantilla de la vista: vista_plantilla.html (estructura),
+│                                   estilos.css y comportamiento.js
+├── informes/                       tablas y resúmenes en Markdown, generados
+│                                   (tabla_genealogia.md, tabla_pos.md, escenarios.md,
+│                                   sugerencias_indices.md)
+└── exportes/                       paises.json y paises.sql, para otros proyectos
+```
+
+Quedan en la raíz `paises.csv`, `codigos_iso.csv` y `priorizacion.csv` porque otros proyectos los leen por
+esa ruta (`siluetas-ancestrales/` y `mortalidad-historica/`). Todas las rutas del código salen de
+`listado/rutas.py`: para mover un archivo, se cambia ahí.
+
+Qué hace cada cosa:
+
 - `paises.csv`: datos generales, una fila por país. Es la fuente de verdad de genealogía.
-- `paises_pos.csv`: campos del etiquetador POS, unidos a `paises.csv` por `codigo`.
-- `niveles_lenguas.csv`: cada lengua con sus códigos ISO 639-3, sus palabras anotadas, su texto
-  web y su nivel (1 a 5). De ahí salen IP (el máximo de las lenguas de un país) e IP local (la
-  primera lengua).
-- `generar_tabla.py` (con `tabla_datos.py`, `tabla_formato.py` y `tabla_informes.py`): valida los CSV y genera `tabla_genealogia.md`, `tabla_pos.md`,
-  `priorizacion.csv` y `vista.html`.
+- `datos/estaticos/paises_pos.csv`: campos del etiquetador POS, unidos a `paises.csv` por `codigo`.
+- `datos/estaticos/niveles_lenguas.csv`: cada lengua con sus códigos ISO 639-3, sus palabras
+  anotadas, su texto web y su nivel (1 a 5). De ahí salen IP (el máximo de las lenguas de un país) e
+  IP local (la primera lengua).
+- `generar_tabla.py` (con el paquete `listado/tablas/`: lectura, validación, registros, textos, vista y exportes): valida
+  los CSV y genera las tablas de `informes/`, `priorizacion.csv`, `vista.html` y `exportes/`.
 - `priorizacion.csv`: una fila por país con las dos prioridades, si está excluido y por qué.
   Pensado para usarlo desde otro programa.
-- `vista.html`: la vista web, generada desde `vista_plantilla.html` con los datos y el mapa
-  incrustados. Funciona sin servidor; solo las fuentes tipográficas vienen de internet.
+- `vista.html`: la vista web, generada desde `plantillas/vista_plantilla.html` con los datos y el
+  mapa incrustados. Funciona sin servidor; solo las fuentes tipográficas vienen de internet.
 - `preparar_lenguas.py`: mide los recursos de cada lengua (ver «Fuentes») y escribe las columnas
   medidas de `niveles_lenguas.csv` y los IP de `paises_pos.csv`.
 - `preparar_mapa.py`: proyecta las fronteras de Natural Earth y escribe `mapa_paises.csv`, los
   trazados que usa la vista.
-- `preparar_datos.py` (con `preparar_constantes.py`, `preparar_serie.py` y `preparar_fuentes.py`): lee las fuentes de Our World in Data, Gapminder y el Banco Mundial (ver
+- `preparar_datos.py` (con el paquete `listado/preparacion/`: constantes, serie de población,
+  lectores de las fuentes, natalidad y columnas): lee las fuentes de Our World in Data, Gapminder y el Banco Mundial (ver
   «Fuentes») y escribe `poblacion_larga.csv`, `natalidad.csv` y las columnas de datos de
   `paises.csv`.
 - `codigos_iso.csv`: código ISO alfa-2 del repositorio y su alfa-3, con el que se cruzan Our World
@@ -59,36 +92,39 @@ están al día, así que el resto del README las remite aquí en vez de repetirl
 - `poblacion_larga.csv`, `natalidad.csv` y `ajuste_america.csv`: datos de entrada de la población
   histórica, generados por `preparar_datos.py` (el último, el factor de Denevan de cada país de
   América, sirve para el escenario sin ajuste de la banda).
-- `comun.py`: lectura y escritura de CSV y años de los datos, compartidos por todos los scripts.
+- `listado/comun.py`: lectura y escritura de CSV y años de los datos, compartidos por todos los
+  scripts. `listado/rutas.py`: dónde está cada archivo.
 - `historia_poblacion.py`: calcula los nacidos en la historia de cada país a partir de esos dos
   archivos, y escribe la columna de `paises.csv` y `poblacion_historica_detalle.csv` (cada
   escenario y la banda de incertidumbre).
-- `sugerencias.py` y `sugerencias_indices.md`: IG, IO e IL estimados desde los datos con una
-  regresión lineal, y la lista de los países cuyo puntaje se aparta mucho de lo estimado. Ver
-  «Sugerencias desde los datos».
-- `escenarios.md`: el puesto de cada país con la regla vigente y con alternativas (otro umbral de
-  exclusión, más peso a un índice), para ver cuánto depende el ranking de esas decisiones.
+- el paquete `listado/sugerencias/` y `informes/sugerencias_indices.md`: IG, IO e IL estimados desde los
+  datos con una regresión lineal, y la lista de los países cuyo puntaje se aparta mucho de lo
+  estimado. Ver «Sugerencias desde los datos».
+- `informes/escenarios.md`: el puesto de cada país con la regla vigente y con alternativas (otro
+  umbral de exclusión, más peso a un índice), para ver cuánto depende el ranking de esas decisiones.
 - `datos_detalle.csv`: año y fuente de cada dato de `paises.csv` (lo escribe `preparar_datos.py`).
   Sirve para los datos que no son del mismo año en todos los países: alfabetización, internet,
   PIB nominal, libertad, democracia y corrupción.
-- `descargar_fuentes.py` y `fuentes.sha256`: bajan todas las fuentes, fijadas por commit, y
-  comprueban su SHA-256; con `--rehacer` corren todos los scripts. Ver «Fuentes».
-- `exportes/paises.json` y `exportes/paises.sql` (los escribe `generar_tabla.py` con `exportes.py`,
-  y `--comprobar` los verifica): la tabla completa para usarla desde otros proyectos. Cada país trae
-  sus datos, sus índices, la prioridad y la exclusión de la regla vigente, sus idiomas y la banda de
-  nacidos. El JSON es `{"paises": [...]}`, con números como números, vacíos como `null` y las
-  exclusiones como booleanos. El SQL es para PostgreSQL: recrea la tabla `listado_paises` en una
-  transacción, así que se puede cargar de nuevo (`psql -f exportes/paises.sql`). La CI lo carga dos
-  veces en el job `postgresql`.
+- `descargar_fuentes.py` y `datos/estaticos/fuentes.sha256`: bajan todas las fuentes, fijadas por
+  commit, y comprueban su SHA-256; con `--rehacer` corren todos los scripts. Ver «Fuentes».
+- `exportes/paises.json` y `exportes/paises.sql` (los escribe `generar_tabla.py` con
+  `listado/tablas/exportes.py`, y `--comprobar` los verifica): la tabla completa para usarla desde otros
+  proyectos. Cada país trae sus datos, sus índices, la prioridad y la exclusión de la regla vigente,
+  sus idiomas y la banda de nacidos. El JSON es `{"paises": [...]}`, con números como números,
+  vacíos como `null` y las exclusiones como booleanos. El SQL es para PostgreSQL: recrea la tabla
+  `listado_paises` en una transacción, así que se puede cargar de nuevo
+  (`psql -f exportes/paises.sql`). La CI lo carga dos veces en el job `postgresql`.
 - `pruebas_navegador.py`: abre `vista.html` en Chromium, en escritorio y en móvil, y prueba el
   mapa, la tabla, los filtros, el orden, la búsqueda sin acentos, los escenarios, las marcas
   «≠ datos» y el tooltip. Las cifras esperadas salen de los CSV. Necesita
   `pip install playwright==1.55.0` y Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`);
   la CI lo corre en el job `navegador`.
-- `pruebas.py`: pruebas del proyecto. La CI las corre junto con `generar_tabla.py --comprobar`
+- `pruebas/`: pruebas del proyecto. La CI las corre junto con `generar_tabla.py --comprobar`
   (`.github/workflows/pruebas-listado-paises.yml`).
 
-`tabla_genealogia.md`, `tabla_pos.md`, `priorizacion.csv`, `vista.html`, `escenarios.md` y el bloque «Resumen» de este README son salida generada — no se editan a mano. Se regeneran con `python3 generar_tabla.py` (`--comprobar` solo valida que estén al día).
+Los archivos de `informes/`, `priorizacion.csv`, `vista.html`, `exportes/` y el bloque «Resumen» de
+este README son salida generada — no se editan a mano. Se regeneran con `python3 generar_tabla.py`
+(`--comprobar` solo valida que estén al día).
 
 ```bash
 python3 generar_tabla.py              # valida y regenera las tablas, priorizacion.csv y vista.html
@@ -415,6 +451,17 @@ comparar países entre sí, no como conteo exacto.**
 
 **Limitaciones que hay que conocer:**
 
+- **«Nacidos» son los nacimientos de quienes viven en el país, no de los nacidos allí.** El cálculo
+  suma población × natalidad, así que un país con mucha inmigración reciente puede salir con menos
+  nacidos acumulados que habitantes: pasa con Catar (1,1 contra 3,1 millones) y con Singapur (5,0
+  contra 5,8). No es un error del cálculo, y la cifra de esos dos países no sirve como «nacidos en
+  su territorio».
+- **Un salto de la fuente entre 1790 y 1800.** La serie de Our World in Data empalma HYDE (hasta 1790)
+  con Gapminder (desde 1800), y en diez países las dos no coinciden: Benín baja de 3,0 a 0,6
+  millones, Etiopía sube de 2,8 a 12,0, Sierra Leona de 21 mil a 794 mil, y también Bután, Brunéi,
+  Catar, Gambia, Macao, Mauricio y Samoa. Se dejó como viene, porque no se puede saber cuál de los
+  dos lados es el correcto. Pesa poco: esos diez años suman unos 3 millones de nacidos de los
+  88 600 millones del total.
 - Antes de 1500, casi todo viene de las estimaciones de HYDE por país, que son gruesas.
 - **América precolombina, ajustada a Denevan** (`ajustar_america`). HYDE da unos 60 millones para
   América en 1500, parecido a los 54 de Denevan (*The Native Population of the Americas in 1492*,
@@ -589,4 +636,4 @@ aparece un caso nuevo.
    cruzado con alfabetización, internet e IDH, Andorra, Arabia Saudita y los Emiratos subieron a 4,
    y Tayikistán bajó a 3. En un segundo repaso (por región), Baréin, Catar, Omán, Kuwait, Polonia y
    Montenegro subieron a 4 y Jamaica bajó a 3. El repaso completo sale de comparar cada IL con el
-   modelo de `sugerencias.py`; lo que queda, si se quiere, es repasar los demás uno por uno.
+   modelo de `listado/sugerencias/modelos.py`; lo que queda, si se quiere, es repasar los demás uno por uno.

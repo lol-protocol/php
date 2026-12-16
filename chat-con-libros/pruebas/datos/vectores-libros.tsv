@@ -1,0 +1,74 @@
+# @libro	ruta	idioma	título	autor	pasajes   |   pregunta	ruta	pregunta	pasaje_primero	puntaje
+@libro	datos/estaticos/ejemplos/muestra-de.txt	de	Tomás' Stunden	Elena Varela (fiktive Autorin, für Tests)	10
+@libro	datos/estaticos/ejemplos/muestra-en.txt	en	Tomás's Hours	Elena Varela (a fictional author, for tests)	10
+@libro	datos/estaticos/ejemplos/muestra-fr.txt	fr	Les heures de Tomás	Elena Varela (auteure fictive, pour des tests)	10
+@libro	datos/estaticos/ejemplos/muestra-it.txt	it	Le ore di Tomás	Elena Varela (autrice fittizia, per i test)	10
+@libro	datos/estaticos/ejemplos/muestra-ja.txt	ja	トマスの時間	エレナ・バレラ（架空の著者、テスト用）	10
+@libro	datos/estaticos/ejemplos/muestra-pt.txt	pt	As horas de Tomás	Elena Varela (autora fictícia, para testes)	10
+@libro	datos/estaticos/ejemplos/muestra-ru.txt	ru	Часы Томаса	Елена Варела (вымышленный автор, для проверок)	10
+@libro	datos/estaticos/ejemplos/muestra-zh.txt	zh	托马斯的时光	埃琳娜·巴雷拉（虚构的作者，仅供测试）	10
+@libro	datos/estaticos/ejemplos/muestra.txt	es	Las horas de Tomás	Elena Varela (autora ficticia, para pruebas)	10
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	What did the letter say?	3	0.242521
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	Why did the clock stop?	1	0.225467
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	What was the rain like?	7	0.237641
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	Where was the quay?	7	0.291849
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	What did Tomás feel when he looked at the water?	9	0.424152
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	Who was waiting for Tomás in the café?	7	0.369608
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	How was the journey?	6	0.231042
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	Who was ill?	4	0.224701
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Que disait la lettre ?	3	0.235689
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Pourquoi l'horloge s'arrêtait-elle ?	1	0.282487
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Comment était la pluie ?	7	0.219754
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Où se trouvait le quai ?	7	0.258506
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Qu'a ressenti Tomás en regardant l'eau ?	9	0.250443
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Qui attendait Tomás au café ?	7	0.341787
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Comment s'est passé le voyage ?	6	0.239346
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Qui était malade ?	4	0.228916
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	O que dizia a carta?	1	0.332646
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Porque é que o relógio parava?	8	0.264008
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Como era a chuva?	7	0.218207
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Onde ficava o cais?	7	0.363010
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	O que sentiu Tomás ao olhar para a água?	9	0.378484
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Quem esperava Tomás no café?	7	0.339381
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Como foi a viagem?	6	0.229360
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Quem estava doente?	4	0.270754
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Cosa diceva la lettera?	3	0.251263
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Perché l'orologio si fermava?	1	0.387183
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Com'era la pioggia?	7	0.226183
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Dov'era il molo?	7	0.266069
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Cosa sentì Tomás guardando l'acqua?	9	0.553432
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Chi aspettava Tomás nel caffè?	7	0.351786
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Com'è stato il viaggio?	6	0.235631
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Chi era malata?	4	0.218669
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was stand in dem Brief?	3	0.240865
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Warum blieb die Uhr stehen?	1	0.261281
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war der Regen?	7	0.229494
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wo war der Kai?	7	0.269964
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was fühlte Tomás, als er auf das Wasser sah?	9	0.474130
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer wartete im Café auf Tomás?	7	0.356936
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war die Reise?	6	0.252108
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer war krank?	4	0.214519
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Что говорилось в письме?	3	0.237240
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Почему часы останавливались?	1	0.278877
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Какой был дождь?	7	0.225317
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Где находился причал?	7	0.330319
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Что почувствовал Томас, глядя на воду?	9	0.466284
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Кто ждал Томаса в кафе?	7	0.350440
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Как прошла дорога?	6	0.237467
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Кто был болен?	4	0.244761
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	信上说了什么？	4	0.188049
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	钟为什么会停下来？	1	0.385176
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	雨是什么样的？	4	0.115309
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	码头在哪里？	7	0.223405
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	托马斯望着海水时有什么感觉？	9	0.445726
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	谁在咖啡馆等托马斯？	7	0.265049
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	旅程怎么样？	6	0.199420
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	谁病了？	4	0.135643
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	手紙には何が書いてありましたか？	4	0.390664
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	時計はなぜ止まったのですか？	1	0.520351
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	雨はどんなでしたか？	7	0.164762
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	桟橋はどこにありましたか？	7	0.335701
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	トマスは水を見て何を感じましたか？	9	0.521869
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	喫茶店で誰がトマスを待っていましたか？	7	0.432113
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	旅はどうでしたか？	6	0.152201
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	誰が病気でしたか？	4	0.227641

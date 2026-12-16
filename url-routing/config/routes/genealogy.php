@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Support\Router;
+use App\Support\Rutas\Router;
 
 /**
  * Genealogy site — resource type is inferred from the shape of the
@@ -110,6 +110,6 @@ return [
         ],
     ],
 
-    // A page with a pedido de retiro the owner hid or withdrew answers 410 to visitors (Support/Retiros.php).
+    // A page with a pedido de retiro the owner hid or withdrew answers 410 to visitors (Support/Dominio/Retiros.php).
     'retiros' => true,
 ];

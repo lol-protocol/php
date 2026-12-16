@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\Copias;
-use App\Support\Database;
+use App\Support\Operacion\Copias;
+use App\Support\Datos\Database;
 use PHPUnit\Framework\TestCase;
 
 /**

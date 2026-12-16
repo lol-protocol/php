@@ -2,14 +2,14 @@
 
 Cada libro puede llevar dos clasificaciones, que se escriben por su identificador o por su nombre, con o sin tildes y mayúsculas (`filosofia`, `Filosofía y ensayo` y `FILOSOFIA` son lo mismo):
 
-- **`tradicion`**: la tradición cultural del texto. Las que hay están en `datos/tradiciones.json`: griega, romana, egipcia, mesopotámica, hebrea, persa, árabe, india, china, japonesa, celta, nórdica, medieval, renacentista, precolombina y moderna.
-- **`categoria`**: la categoría de Marcalibros, un movimiento literario o un tipo de texto. Las 27 están en `datos/categorias.json`, copiadas de `marcalibros-plataforma-pos-brand-identity/catalog/` para que este proyecto no dependa de esa carpeta: si allí cambian las categorías, se actualiza el archivo a mano.
+- **`tradicion`**: la tradición cultural del texto. Las que hay están en `datos/catalogos/tradiciones.json`: griega, romana, egipcia, mesopotámica, hebrea, persa, árabe, india, china, japonesa, celta, nórdica, medieval, renacentista, precolombina y moderna.
+- **`categoria`**: la categoría de Marcalibros, un movimiento literario o un tipo de texto. Las 27 están en `datos/catalogos/categorias.json`, copiadas de `marcalibros-plataforma-pos-brand-identity/catalog/` para que este proyecto no dependa de esa carpeta: si allí cambian las categorías, se actualiza el archivo a mano.
 
 Un identificador que no existe se rechaza con la lista de los que sí.
 
 ## Adornos por tradición
 
-La `tradicion` decide el adorno de la cubierta: un **friso** (una franja que se repite) arriba de la portada y de la contratapa, y un **emblema** en el centro de la portada de la plantilla clásica. Son solo líneas finas y círculos en el color de acento, sin imágenes. Las 16 tradiciones de `datos/tradiciones.json` tienen el suyo:
+La `tradicion` decide el adorno de la cubierta: un **friso** (una franja que se repite) arriba de la portada y de la contratapa, y un **emblema** en el centro de la portada de la plantilla clásica. Son solo líneas finas y círculos en el color de acento, sin imágenes. Las 16 tradiciones de `datos/catalogos/tradiciones.json` tienen el suyo:
 
 | Tradición | Friso | Emblema |
 |---|---|---|
@@ -38,17 +38,17 @@ Si la contratapa tiene poco texto, el emblema de la tradición aparece en grande
 
 ## Un motivo por categoría
 
-Cada una de las 27 categorías tiene un dibujo pequeño (`src/Adornos/Motivo.php`): un amanecer para el romanticismo, una balanza para las leyes, una lira para la poesía, un faro para el modernismo anglosajón, una brújula para los viajes… Es de líneas finas en el color de acento y va en tres sitios:
+Cada una de las 27 categorías tiene un dibujo pequeño (`src/Dibujo/Adornos/Motivo.php`): un amanecer para el romanticismo, una balanza para las leyes, una lira para la poesía, un faro para el modernismo anglosajón, una brújula para los viajes… Es de líneas finas en el color de acento y va en tres sitios:
 
 - **Contratapa** (las tres plantillas): abajo a la izquierda, sobre el pie.
 - **Lomo**: abajo, en el color del texto del lomo, si el lomo mide 5 mm o más; el título se acorta lo justo, con el mismo margen arriba y abajo. En un lomo más estrecho no se pone.
 - **Portada sobria**: arriba a la derecha, frente al friso.
 
-Una prueba comprueba que haya uno por cada categoría de `datos/categorias.json` y que quepa en su cuadrado.
+Una prueba comprueba que haya uno por cada categoría de `datos/catalogos/categorias.json` y que quepa en su cuadrado.
 
 ## Colores por categoría
 
-Cada categoría tiene un `tono` (0–360°) en `datos/categorias.json`, repartidos a partes iguales (13° entre uno y el siguiente) y mezclados para que las categorías de una misma familia queden lejos entre sí. Si el libro no da `colores`, la plantilla se tiñe de ese tono: la clásica y la tipográfica con fondo claro, la sobria con fondo oscuro, y en todas el acento del mismo tono. Así los libros de una categoría se parecen entre sí. Los `colores` del libro mandan sobre los de la categoría, color por color. Una prueba comprueba que, en las 27 categorías y las tres plantillas, el texto tenga contraste 7:1 con el fondo y el acento 3:1.
+Cada categoría tiene un `tono` (0–360°) en `datos/catalogos/categorias.json`, repartidos a partes iguales (13° entre uno y el siguiente) y mezclados para que las categorías de una misma familia queden lejos entre sí. Si el libro no da `colores`, la plantilla se tiñe de ese tono: la clásica y la tipográfica con fondo claro, la sobria con fondo oscuro, y en todas el acento del mismo tono. Así los libros de una categoría se parecen entre sí. Los `colores` del libro mandan sobre los de la categoría, color por color. Una prueba comprueba que, en las 27 categorías y las tres plantillas, el texto tenga contraste 7:1 con el fondo y el acento 3:1.
 
 ## La ficha de la contratapa y las solapas
 

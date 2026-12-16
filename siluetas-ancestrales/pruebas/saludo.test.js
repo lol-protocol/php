@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generarSVG, ATUENDOS } from '../src/index.js';
-import { medidas } from '../src/cuerpo.js';
+import { medidas } from '../src/figura/cuerpo/cuerpo.js';
 import { puntosDeRuta } from './ayuda.js';
 
 /** Contenido del grupo `<g data-saludo>` (con sus grupos anidados bien cerrados), o null. */

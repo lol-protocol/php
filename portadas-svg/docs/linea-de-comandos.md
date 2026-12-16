@@ -10,13 +10,13 @@ php bin/generar.php --comprobar
 |---|---|
 | `--lista=archivo.csv` | Lee una fila por libro (ver [Lista de libros](lista-de-libros.md)). Se puede repetir. |
 | `--omitir-errores` | Salta las filas malas de una lista, las avisa y escribe el resto. Sin ella, un error no escribe nada. |
-| `--trazos` | Escribe el texto como contornos, sin fuentes (ver [Fuentes](fuentes.md)). Un libro con letras de `fuentes/extra/` o de palabras compuestas sale a trazos aunque no la pidas. |
-| `--extra=carpeta` | Contornos de otras letras, en lugar de `fuentes/extra/`. |
+| `--trazos` | Escribe el texto como contornos, sin fuentes (ver [Fuentes](fuentes.md)). Un libro con letras de `datos/extra/` o de palabras compuestas sale a trazos aunque no la pidas. |
+| `--extra=carpeta` | Contornos de otras letras, en lugar de `datos/extra/`. |
 | `--incremental` | No vuelve a escribir los libros que no cambiaron (datos, imagen, modo, fuentes y código del generador). Guarda un `.huella` en cada carpeta de libro. |
 | `--manifiesto` | Escribe `<salida>/manifiesto.json`: cada libro, su estado, archivos con su tamaño y avisos, y los totales. |
 | `--json` | Imprime ese mismo manifiesto en vez de una línea por libro, para usar el generador desde otro programa. Los avisos siguen saliendo como texto por la salida de errores. |
 | `--indice` | Escribe `<salida>/indice.svg`, una hoja de contactos con la portada de cada libro en miniatura. Es SVG puro y se refiere a cada `portada.svg` por ruta relativa. |
-| `--comprobar` | Regenera `ejemplos/*.json` y falla si no coincide con `ejemplos/salida/` (y con `ejemplos/salida-trazos/`). |
+| `--comprobar` | Regenera `ejemplos/entradas/*.json` y falla si no coincide con `ejemplos/salidas/normal/` (y con `ejemplos/salidas/a-trazos/`). |
 
 Con más de un libro, o con `--incremental`, termina con un resumen: `N libros (X escritos, Y sin cambios), A avisos, Z MB, T s`.
 

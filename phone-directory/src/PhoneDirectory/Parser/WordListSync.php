@@ -31,7 +31,8 @@ final class WordListSync
     /** File => the regions it has, as [region => renderer]. Paths are relative to the project folder. */
     private const TARGETS = [
         'src/PhoneDirectory/Parser/StreetRules.php' => ['calles' => 'phpStreets'],
-        'src/PhoneDirectory/Parser/MultiLanguagePhoneDirectoryParser.php' => ['deteccion' => 'phpDetection', 'empresas' => 'phpEntities'],
+        'src/PhoneDirectory/Parser/LanguageDetector.php' => ['deteccion' => 'phpDetection'],
+        'src/PhoneDirectory/Parser/BusinessTypeDetector.php' => ['empresas' => 'phpEntities'],
         'ports/python/phone_directory_parser.py' => ['calles' => 'pyStreets', 'deteccion' => 'pyDetection', 'empresas' => 'pyEntities'],
         'ports/java/PhoneDirectoryParser.java' => ['calles' => 'javaStreets', 'deteccion' => 'javaDetection', 'empresas' => 'javaEntities'],
     ];

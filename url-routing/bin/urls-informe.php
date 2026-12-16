@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Which URLs answered 404 or 301 lately, by shape (see Support/RegistroDeUrls.php: never the path, only what kind of
+ * Which URLs answered 404 or 301 lately, by shape (see Support/Rutas/RegistroDeUrls.php: never the path, only what kind of
  * segments it had), to find broken inbound links and to see which old URLs still get visits.
  *
  *   php bin/urls-informe.php [--dias=7] [--maximo=20]
@@ -11,8 +11,8 @@ declare(strict_types=1);
  * It reads the day files in URL_LOG_DIR (or the folder in the system temp dir). Nothing is changed.
  */
 
-use App\Support\Config;
-use App\Support\RegistroDeUrls;
+use App\Support\Nucleo\Config;
+use App\Support\Rutas\RegistroDeUrls;
 
 require __DIR__ . '/../vendor/autoload.php';
 

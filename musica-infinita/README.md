@@ -115,20 +115,45 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/teoria.js` | Escalas, grados, tonalidad, acordes y cifrado romano. |
 | `js/analisis.js` | Melodía, frases y acordes de una canción. |
 | `js/ejemplos.js` | Las siete melodías de dominio público y su conversión a MIDI. |
-| `js/generador.js` | El compositor infinito: modelos, secciones, modos, cadencias, contramelodía, citas, variaciones y arreglo. |
+| `js/generador.js` | El compositor infinito: la clase `Generador` (estado, configuración y avance en el tiempo) y la API pública; enchufa los métodos de los módulos siguientes. |
+| `js/modelo.js` | Modelos aprendidos: las cadenas de Markov de la melodía y de los acordes. |
+| `js/secciones.js` | Métodos de `Generador`: secciones (tonalidad, modos, tempo, estilo, compás) y bloques. |
+| `js/frases.js` | Métodos de `Generador`: citas, frases libres, progresiones y cadencias. |
+| `js/melodia.js` | Métodos de `Generador`: melodía de Markov y contramelodía. |
+| `js/variacion.js` | Método de `Generador`: variaciones de un material. |
+| `js/arreglo.js` | Método de `Generador`: arreglo a las cinco voces y la batería. |
+| `js/azar.js` | Azar con semilla: la misma semilla da siempre la misma secuencia. Lo usa `generador.js`. |
+| `js/estilos.js` | Los estilos musicales (instrumentos, patrones, tempo y color). Solo datos. |
+| `js/baterias.js` | Patrones de batería y su volumen por juego. Solo datos. |
+| `js/progresiones.js` | Progresiones, cadencias, modos de color y rango de la melodía. Solo datos. |
+| `js/patrones.js` | Cómo se tocan los acordes, el bajo y el arpegio de cada bloque. |
+| `js/voces.js` | Conducción de voces y eventos de un MIDI «tal cual». |
 | `js/sf2.js` | Lector de SoundFont 2 y 3: zonas, moduladores, LFO, envolventes y muestras Ogg. |
 | `js/flac.js` | Codificador FLAC, MD5 y WAV. |
 | `js/dsp.js` | Los instrumentos propios: filtros, síntesis aditiva, Karplus-Strong, recetas de cada instrumento y de la batería, y la respuesta al impulso de la reverberación. |
 | `js/sintetizador.js` | Motor de Web Audio: toca los instrumentos propios y la SoundFont, y la mezcla. Solo navegador. |
 | `js/visual-puro.js` | Lo que las visualizaciones calculan sin dibujar: ajustes de la MilkDrop (validación, importación, estilos), partículas, proyección 3D, barras del espectro y lluvia de notas. |
-| `js/visualizador.js` | Las diez visualizaciones. Solo navegador. |
+| `js/visualizador.js` | Las diez visualizaciones: la clase (estado, ajustes, bucle y elección de modo). Solo navegador. |
+| `js/visual-analizador.js` | Dibujo del espectro clásico, el osciloscopio y la cascada. |
+| `js/visual-notas.js` | Dibujo de la lluvia de notas y las partículas. |
+| `js/visual-radial.js` | Dibujo del espectro circular y el caleidoscopio de ondas. |
+| `js/visual-3d.js` | Dibujo del Lissajous 3D y el túnel de anillos. |
+| `js/visual-milkdrop.js` | MilkDrop en canvas 2D (respaldo), paso entre ajustes y forma de la onda. |
+| `js/visual-shaders.js` | Shaders de la MilkDrop en WebGL2 y el compilador de programas. |
+| `js/visual-milkdrop-gl.js` | MilkDrop en WebGL2: programas, texturas y cada cuadro. |
 | `js/panel-visual.js` | El panel de ajustes de la MilkDrop. Solo navegador. |
 | `js/sesiones.js` | Favoritos, historial, listas de reproducción y la exportación e importación de la sesión: validación, topes, fusión y elección del siguiente elemento. Funciones puras. |
 | `js/panel-sesiones.js` | El panel de sesiones y el reproductor de listas. Solo navegador. |
 | `js/planificador.js` | Cuánto se programa por delante, los tramos de la exportación y los nombres de archivo. |
 | `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
 | `js/exportar.js` | Grabación en vivo a FLAC y exportación a FLAC, WAV o MIDI. Solo navegador. |
-| `js/app.js` | Interfaz, biblioteca y reproducción. Solo navegador. |
+| `js/app.js` | Arranca la aplicación: expone `window.MusicaInfinita` (para las pruebas) y llama a `iniciarInterfaz` al cargar la página. Solo navegador. |
+| `js/app-estado.js` | El estado de la aplicación, los ajustes guardados y el espacio compartido `AppMusica`, donde cada `app-*.js` deja sus funciones. |
+| `js/app-biblioteca.js` | La biblioteca (ejemplos y MIDI propios), la lista del panel y la pista de melodía. |
+| `js/app-sonido.js` | SoundFont, generador, arranque del audio, planificación por bloques y paso entre secciones. |
+| `js/app-ajustes.js` | Leer y aplicar la configuración: favoritos, sesiones e importación. |
+| `js/app-pantalla.js` | Aviso, deslizadores, volumen, silencio, panel, descarga y pantalla completa. |
+| `js/app-interfaz.js` | Engancha los controles, el teclado y el arrastre de archivos; arranca la grabación y la exportación. |
 | `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), la guía para [probarla y ajustar el sonido](docs/AJUSTAR-EL-SONIDO.md), las capturas y el GIF de este README. |
 | `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba y las mutaciones con las que se dañan archivos a propósito. |
 | `eslint.config.cjs` | La configuración de ESLint (errores reales, no estilo). |

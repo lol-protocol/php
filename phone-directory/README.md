@@ -518,7 +518,7 @@ Los ports a Python y Java (`ports/`) tienen sus propios tests; ver `docs/PROJECT
 
 ### Listas de palabras
 
-Las palabras de calle, los sufijos alemanes, las abreviaturas que abren un nombre («Dr.», «St.»), las palabras que detectan un idioma y las que nombran un negocio están en **un solo archivo**, `data/palabras.json`, y de ahí se escriben en el parser de PHP (`StreetRules`, `MultiLanguagePhoneDirectoryParser`) y en los puertos a Python y Java, entre líneas `BEGIN generated: palabras/…` y `END generated: palabras/…`. No se editan a mano en esos archivos:
+Las palabras de calle, los sufijos alemanes, las abreviaturas que abren un nombre («Dr.», «St.»), las palabras que detectan un idioma y las que nombran un negocio están en **un solo archivo**, `data/palabras.json`, y de ahí se escriben en el parser de PHP (`StreetRules`, `LanguageDetector`, `BusinessTypeDetector`) y en los puertos a Python y Java, entre líneas `BEGIN generated: palabras/…` y `END generated: palabras/…`. No se editan a mano en esos archivos:
 
 ```bash
 # cambia data/palabras.json, y luego:

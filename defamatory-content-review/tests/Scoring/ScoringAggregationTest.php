@@ -5,12 +5,11 @@ namespace Tests\Scoring;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Scoring\ScoringPolicy;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** Modo de agregación 'max' (por defecto) vs. 'sum' — ScoringPolicy::aggregate(). */
 class ScoringAggregationTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     public function testSumAggregationAddsInsteadOfTakingTheWorst(): void
     {
         $max = ScoringPolicy::default();
@@ -36,7 +35,7 @@ class ScoringAggregationTest extends TestCase
 
     public function testRepeatedIdenticalTermIsNotCollapsedBySameLanguageDedup(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa', ScoringPolicy::default()->withAggregation('sum'));
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa', ScoringPolicy::default()->withAggregation('sum'));
 
         $once = $reviewer->validateName('puta');
         $twice = $reviewer->validateName('puta puta');

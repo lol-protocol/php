@@ -16,6 +16,7 @@
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use DefamatoryContentReview\Chat\Inflection\TopicInflector;
+use DefamatoryContentReview\Cli\FrequencyList;
 
 $args = array_values(array_filter(array_slice($argv, 1), fn(string $a): bool => $a !== '--ends' && !str_starts_with($a, '--min-precision=')));
 $minPrecision = 0.0;
@@ -30,13 +31,7 @@ if ($language === '' || !is_file($file)) {
     fwrite(STDERR, "Uso: php bin/inflection-check.php <código> <unimorph.tsv> [lista de frecuencias] [lemas por tipo] [--ends] [--min-precision=N]\n");
     exit(2);
 }
-$common = [];
-if (isset($args[2]) && is_file($args[2])) {
-    foreach (new SplFileObject($args[2]) as $i => $line) {
-        if ($i >= 50000) { break; }
-        $common[mb_strtolower(trim(explode(' ', is_string($line) ? $line : '')[0]))] = true;
-    }
-}
+$common = isset($args[2]) && is_file($args[2]) ? FrequencyList::ranks($args[2]) : [];
 $limit = (int) ($args[3] ?? 600);
 $strip = in_array($language, ['ara', 'heb', 'ell'], true); // UniMorph trae vocales y tildes que el diccionario pliega
 $norm = fn(string $w): string => $strip ? (string) preg_replace('/\p{Mn}/u', '', (string) \Normalizer::normalize(mb_strtolower($w), \Normalizer::FORM_D)) : mb_strtolower($w);

@@ -4,6 +4,7 @@ namespace Tests\Normalization;
 
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Variantes ortográficas estándar de scripts no latinos (ver ScriptFolding).
@@ -12,8 +13,6 @@ use PHPUnit\Framework\TestCase;
  */
 class ScriptNormalizationTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<string,array{string,string}> */
     public static function variantProvider(): array
     {
@@ -33,7 +32,7 @@ class ScriptNormalizationTest extends TestCase
     /** @dataProvider variantProvider */
     public function testStandardSpellingVariantIsDetected(string $language, string $word): void
     {
-        $result = DefamatoryContentReviewer::create(self::CONFIG_DIR, $language)->validateName($word);
+        $result = DefamatoryContentReviewer::create(Paths::config(), $language)->validateName($word);
 
         $this->assertFalse($result->isValid(), "'{$word}' ({$language}) debería detectarse.");
     }
@@ -56,7 +55,7 @@ class ScriptNormalizationTest extends TestCase
     /** @dataProvider realNameProvider */
     public function testRealNamesStayValidAfterNormalization(string $language, string $name): void
     {
-        $result = DefamatoryContentReviewer::create(self::CONFIG_DIR, $language)->validateName($name);
+        $result = DefamatoryContentReviewer::create(Paths::config(), $language)->validateName($name);
 
         $this->assertTrue($result->isValid(), "'{$name}' ({$language}) es un nombre real.");
     }
@@ -64,7 +63,7 @@ class ScriptNormalizationTest extends TestCase
     /** "Umayya" es nombre propio además de "analfabeta": va a revisión, nunca a rechazo. */
     public function testUmayyaIsANameCollisionInEveryVariant(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'ara');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'ara');
 
         foreach (['أمية', 'امية', 'اميه'] as $variant) {
             $this->assertSame('review', $reviewer->decide($reviewer->validateName($variant)), $variant);

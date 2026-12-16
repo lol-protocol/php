@@ -8,7 +8,7 @@
 # defamatory-content-review corren el nivel 6: este proyecto va un nivel por delante. Una firma nueva con
 # un array pelado falla aqui: describe sus claves y valores en el docblock en vez de subir una linea base.
 #
-# Entran el codigo de la aplicacion y los scripts de bin/. Las vistas (views/), las migraciones y las
+# Entran el codigo de la aplicacion y los scripts de bin/. Las vistas (resources/views/), las migraciones y las
 # pruebas no: PHPUnit les da ruido (assertIsArray sobre algo que ya se sabe que es array, etc.).
 parameters:
     level: 7
@@ -16,21 +16,18 @@ parameters:
     # asi una funcion o una sintaxis de 8.2 o mas nueva sale como error en vez de romper en un servidor viejo.
     phpVersion: 80100
     paths:
-        - Support
-        - Routing
-        - Controllers
-        - Repositories
+        - src
         - public
         - bin
-    # Support/FiltroPedidos.php carga defamatory-content-review en tiempo de ejecucion (la carpeta
+    # src/Support/Dominio/FiltroPedidos.php carga defamatory-content-review en tiempo de ejecucion (la carpeta
     # hermana, o FILTRO_DIFAMACION_DIR) y, si no esta, sigue sin ella: no es una dependencia de
     # composer, asi que PHPStan no la ve. Se la damos para que sus clases existan.
     scanDirectories:
         - ../defamatory-content-review/src
     ignoreErrors:
-        # Support/AssetOptimizer.php no lo usa nadie en el repositorio y su cache nunca se lee. Esta marcada
+        # src/Support/Operacion/AssetOptimizer.php no lo usa nadie en el repositorio y su cache nunca se lee. Esta marcada
         # @deprecated y se conserva a proposito (CLAUDE.md: el codigo sin uso no se borra), asi que su
         # aviso no es un error de quien lo llame.
         -
             identifier: property.onlyWritten
-            path: Support/AssetOptimizer.php
+            path: src/Support/Operacion/AssetOptimizer.php

@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+// Pruebas del comprobador de documentos. Uso: php pruebas/ejecutar.php (sin dependencias).
+
+foreach (['Resultado', 'Documentos', 'Markdown', 'Comprobacion', 'Comprobador'] as $archivo) {
+    require_once __DIR__ . '/../src/' . $archivo . '.php';
+}
+foreach (glob(__DIR__ . '/../src/Comprobaciones/*.php') ?: [] as $archivo) {
+    require_once $archivo;
+}
+
+use LolProtocol\NewsletterPlugin\Docs\Comprobaciones\AbiertasCoherentes;
+use LolProtocol\NewsletterPlugin\Docs\Comprobaciones\NumeracionSecuencial;
+use LolProtocol\NewsletterPlugin\Docs\Comprobaciones\ReferenciasCruzadas;
+use LolProtocol\NewsletterPlugin\Docs\Comprobaciones\TablasDelModelo;
+use LolProtocol\NewsletterPlugin\Docs\Comprobaciones\TerminosObsoletos;
+use LolProtocol\NewsletterPlugin\Docs\Comprobador;
+use LolProtocol\NewsletterPlugin\Docs\Documentos;
+use LolProtocol\NewsletterPlugin\Docs\Markdown;
+
+$total = 0;
+$fallos = 0;
+function prueba(string $nombre, bool $condicion): void
+{
+    global $total, $fallos;
+    $total++;
+    if (!$condicion) {
+        $fallos++;
+        echo "FALLA: $nombre\n";
+    }
+}
+
+/** Documentos mínimos y coherentes; cada prueba rompe una cosa. */
+function base(array $cambios = []): Documentos
+{
+    $textos = [
+        'docs/00-inconsistencias.md' => "# 00\n\n| # | Qué | Estado |\n|---|---|---|\n| 1 | a | Resuelta |\n| 2 | b | Propuesta |\n| 3 | c | Reemplazada por la 2 |\n\n- Quedan abiertas: la 2.\n",
+        'docs/01-politicas.md' => "# 01\n\n## 10. Plazos\n\n| Dato | Plazo |\n|---|---|\n| `send_log` | 1 año |\n",
+        'docs/02-diseno-funcional.md' => "# 02\n\n## 3. Modelo\n\n- `send_log(id, user_id)`\n\n## 4. Otro\n",
+        'docs/05-riesgos-y-pendientes.md' => "# 05\n\n## Decisiones tomadas\n\n1. **Una.** Ver docs/00-inconsistencias.md, fila 1.\n2. **Dos.**\n\n## Decisiones pendientes\n\n1. **Tres.**\n",
+        'docs/06-ley-21719.md' => "# 06\n\n## 1. Registro\n\n| Tratamiento | Tablas |\n|---|---|\n| envío | `send_log` |\n\n## 3. Puntos\n\n1. **Uno.**\n2. **Dos.**\n\n## 4. Preguntas\n\n1. **P.**\n",
+    ];
+    return new Documentos(array_replace($textos, $cambios));
+}
+
+function falla(object $comprobacion, Documentos $docs, string $fragmento): bool
+{
+    $r = $comprobacion->ejecutar($docs);
+    return !$r->esOk() && str_contains(implode("\n", $r->detalle), $fragmento);
+}
+
+// Los de ejemplo pasan todo.
+foreach (Comprobador::correr(base()) as $nombre => $r) {
+    prueba("base coherente: $nombre " . implode('; ', $r->detalle), $r->esOk());
+}
+
+// Numeración
+$roto = str_replace("2. **Dos.**\n\n## Decisiones pendientes", "3. **Dos.**\n\n## Decisiones pendientes", base()->texto('docs/05-riesgos-y-pendientes.md'));
+prueba('numeración con hueco', falla(new NumeracionSecuencial(), base(['docs/05-riesgos-y-pendientes.md' => $roto]), 'decisiones tomadas'));
+
+// Referencias
+$cita = str_replace('2. **Dos.**', '2. **Dos.** ver decisión 9.', base()->texto('docs/05-riesgos-y-pendientes.md'));
+prueba('cita a decisión inexistente', falla(new ReferenciasCruzadas(), base(['docs/05-riesgos-y-pendientes.md' => $cita]), 'decisión 9'));
+$fila = str_replace('fila 1', 'fila 8', base()->texto('docs/05-riesgos-y-pendientes.md'));
+prueba('cita a fila inexistente', falla(new ReferenciasCruzadas(), base(['docs/05-riesgos-y-pendientes.md' => $fila]), 'fila 8'));
+$ruta = str_replace('2. **Dos.**', '2. **Dos.** ver docs/99-nada.md.', base()->texto('docs/05-riesgos-y-pendientes.md'));
+prueba('cita a archivo inexistente', falla(new ReferenciasCruzadas(), base(['docs/05-riesgos-y-pendientes.md' => $ruta]), 'docs/99-nada.md'));
+
+// Tablas
+prueba('tabla sin plazo', falla(new TablasDelModelo(), base(['docs/02-diseno-funcional.md' => "## 3. Modelo\n\n- `send_log(id)`\n- `nueva(id)`\n"]), '`nueva`'));
+prueba('tabla sin registro', falla(new TablasDelModelo(), base(['docs/06-ley-21719.md' => "## 1. Registro\n\n| a | b |\n|---|---|\n| x | y |\n\n## 3. P\n\n1. **u**\n"]), 'registro'));
+
+// Obsoletos
+prueba('término obsoleto', falla(new TerminosObsoletos(), base(['docs/01-politicas.md' => "usa `sensitive_event_familiar` aquí\n"]), 'sensitive_event_familiar'));
+prueba('término obsoleto permitido al contar el reemplazo', (new TerminosObsoletos())->ejecutar(base(['docs/01-politicas.md' => "`sensitive_event_familiar` se reemplaza por otra\n"]))->esOk());
+
+// Abiertas
+prueba('abierta sin citar', falla(new AbiertasCoherentes(), base(['docs/00-inconsistencias.md' => "| 1 | a | Propuesta |\n| 2 | b | Propuesta |\n\n- Quedan abiertas: la 2.\n"]), 'fila 1'));
+prueba('cerrada citada', falla(new AbiertasCoherentes(), base(['docs/00-inconsistencias.md' => "| 1 | a | Resuelta |\n\n- Quedan abiertas: la 1.\n"]), 'ya no está abierta'));
+
+// Markdown
+prueba('celdas', Markdown::celdas('| a | `b` | c |') === ['a', '`b`', 'c']);
+prueba('línea', Markdown::lineaDe("a\nb\nc", 4) === 3);
+
+echo $fallos === 0 ? "$total pruebas, todas bien.\n" : "$fallos de $total pruebas fallaron.\n";
+exit($fallos === 0 ? 0 : 1);

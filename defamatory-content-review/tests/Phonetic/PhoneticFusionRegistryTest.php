@@ -8,6 +8,7 @@ use DefamatoryContentReview\Phonetic\Folders\PortuguesePhoneticFolder;
 use DefamatoryContentReview\Phonetic\Folders\SpanishPhoneticFolder;
 use DefamatoryContentReview\Phonetic\PhoneticFolderRegistry;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Lo que no es específico de un idioma: qué idiomas tiene registrados
@@ -18,8 +19,6 @@ use PHPUnit\Framework\TestCase;
  */
 class PhoneticFusionRegistryTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private const SUPPORTED = [
         'spa', 'por', 'ita', 'fra', 'deu',
         'ces', 'slk', 'dan', 'nor', 'swe', 'fin', 'hun', 'ind', 'tur', 'pol', 'nld', 'ron',
@@ -37,7 +36,7 @@ class PhoneticFusionRegistryTest extends TestCase
 
     public function testWordListReflectsRegistrySupport(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
 
         foreach (self::SUPPORTED as $code) {
             $this->assertTrue($reviewer->languages()->wordList($code)->supportsPhoneticFolding(), $code);
@@ -66,7 +65,7 @@ class PhoneticFusionRegistryTest extends TestCase
 
     public function testHyphenatedSurnameStillMatchesLiterally(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
 
         $result = $reviewer->validateFullName('Ana', 'Pérez-Cerda');
 

@@ -12,21 +12,21 @@ final class PruebasNucleo {
 
     static void normaliza() throws Exception {
         comprobar("texto quita acentos y pasa a minúsculas",
-                Normaliza.texto("Él dijo: ¡Mañana, en la CAÑADA!").equals("el dijo: ¡manana, en la canada!"));
+                Normalizador.texto("Él dijo: ¡Mañana, en la CAÑADA!").equals("el dijo: ¡manana, en la canada!"));
         comprobar("palabras descarta vacías y cortas",
-                Normaliza.palabras("Los sueños de la casa, y a").equals(List.of("suenos", "casa")));
+                Normalizador.palabras("Los sueños de la casa, y a").equals(List.of("suenos", "casa")));
         comprobar("raiz quita -es y -s",
-                Normaliza.raiz("reyes").equals("rey") && Normaliza.raiz("relojeros").equals("relojero"));
+                Normalizador.raiz("reyes").equals("rey") && Normalizador.raiz("relojeros").equals("relojero"));
         comprobar("raiz deja las palabras cortas",
-                Normaliza.raiz("mes").equals("mes") && Normaliza.raiz("casa").equals("casa"));
-        comprobar("raiz quita terminaciones verbales y -mente", Normaliza.raiz("esperaban").equals("esper")
-                && Normaliza.raiz("llegando").equals("lleg") && Normaliza.raiz("claramente").equals("clara"));
-        comprobar("raiz no destroza las palabras cortas", Normaliza.raiz("mar").equals("mar")
-                && Normaliza.raiz("mujer").equals("mujer") && Normaliza.raiz("mente").equals("mente"));
+                Normalizador.raiz("mes").equals("mes") && Normalizador.raiz("casa").equals("casa"));
+        comprobar("raiz quita terminaciones verbales y -mente", Normalizador.raiz("esperaban").equals("esper")
+                && Normalizador.raiz("llegando").equals("lleg") && Normalizador.raiz("claramente").equals("clara"));
+        comprobar("raiz no destroza las palabras cortas", Normalizador.raiz("mar").equals("mar")
+                && Normalizador.raiz("mujer").equals("mujer") && Normalizador.raiz("mente").equals("mente"));
         comprobar("«pasó», «sucedió», «hizo»… (el molde de la pregunta) no cuentan como palabras de búsqueda",
-                Normaliza.palabras("¿Qué pasó, sucedió u ocurrió? ¿Qué hizo? Lo que pasa y hace.").isEmpty()
-                        && Normaliza.palabras("¿Qué pasó con el naranjo?").equals(List.of("naranjo")));
-        comprobar("terminos aplica raíz", Normaliza.terminos("Los sueños de los relojeros").equals(List.of("sueno", "relojero")));
+                Normalizador.palabras("¿Qué pasó, sucedió u ocurrió? ¿Qué hizo? Lo que pasa y hace.").isEmpty()
+                        && Normalizador.palabras("¿Qué pasó con el naranjo?").equals(List.of("naranjo")));
+        comprobar("terminos aplica raíz", Normalizador.terminos("Los sueños de los relojeros").equals(List.of("sueno", "relojero")));
     }
 
     static void libro() throws Exception {

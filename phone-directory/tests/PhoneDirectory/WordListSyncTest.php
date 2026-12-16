@@ -12,7 +12,8 @@ class WordListSyncTest extends TestCase
 
     private const GENERATED_FILES = [
         'src/PhoneDirectory/Parser/StreetRules.php',
-        'src/PhoneDirectory/Parser/MultiLanguagePhoneDirectoryParser.php',
+        'src/PhoneDirectory/Parser/LanguageDetector.php',
+        'src/PhoneDirectory/Parser/BusinessTypeDetector.php',
         'ports/python/phone_directory_parser.py',
         'ports/java/PhoneDirectoryParser.java',
     ];
@@ -96,8 +97,8 @@ class WordListSyncTest extends TestCase
         file_put_contents($path, str_replace('"c/", ', '"c/", "cl.", ', (string) file_get_contents($path), $count));
         $this->assertSame(1, $count);
 
-        // A street word is in StreetRules and in the two ports; the multi-language parser only has detection and business words.
-        $streetFiles = [self::GENERATED_FILES[0], self::GENERATED_FILES[2], self::GENERATED_FILES[3]];
+        // A street word is in StreetRules and in the two ports; the language and business detectors only have detection and business words.
+        $streetFiles = [self::GENERATED_FILES[0], self::GENERATED_FILES[3], self::GENERATED_FILES[4]];
 
         $sync = new WordListSync($root);
         $this->assertSame($streetFiles, $sync->sync(write: false));

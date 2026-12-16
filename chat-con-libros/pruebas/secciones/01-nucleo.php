@@ -6,22 +6,22 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Conversador;
-use ChatLibros\Indice;
-use ChatLibros\Libro;
-use ChatLibros\Normaliza;
-use ChatLibros\Sinonimos;
+use ChatLibros\Busqueda\Indice;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Texto\Normalizador;
+use ChatLibros\Texto\Sinonimos;
 
-echo "Normaliza\n";
-comprobar('texto quita acentos y pasa a minúsculas', Normaliza::texto('Él dijo: ¡Mañana, en la CAÑADA!') === 'el dijo: ¡manana, en la canada!');
-comprobar('palabras descarta vacías y cortas', Normaliza::palabras('Los sueños de la casa, y a') === ['suenos', 'casa']);
-comprobar('raiz quita -es y -s', Normaliza::raiz('reyes') === 'rey' && Normaliza::raiz('relojeros') === 'relojero');
-comprobar('raiz deja las palabras cortas', Normaliza::raiz('mes') === 'mes' && Normaliza::raiz('casa') === 'casa');
-comprobar('raiz quita terminaciones verbales y -mente', Normaliza::raiz('esperaban') === 'esper'
-    && Normaliza::raiz('llegando') === 'lleg' && Normaliza::raiz('claramente') === 'clara');
-comprobar('raiz no destroza las palabras cortas', Normaliza::raiz('mar') === 'mar' && Normaliza::raiz('mujer') === 'mujer'
-    && Normaliza::raiz('mente') === 'mente');
-comprobar('terminos aplica raíz', Normaliza::terminos('Los sueños de los relojeros') === ['sueno', 'relojero']);
+echo "Normalizador\n";
+comprobar('texto quita acentos y pasa a minúsculas', Normalizador::texto('Él dijo: ¡Mañana, en la CAÑADA!') === 'el dijo: ¡manana, en la canada!');
+comprobar('palabras descarta vacías y cortas', Normalizador::palabras('Los sueños de la casa, y a') === ['suenos', 'casa']);
+comprobar('raiz quita -es y -s', Normalizador::raiz('reyes') === 'rey' && Normalizador::raiz('relojeros') === 'relojero');
+comprobar('raiz deja las palabras cortas', Normalizador::raiz('mes') === 'mes' && Normalizador::raiz('casa') === 'casa');
+comprobar('raiz quita terminaciones verbales y -mente', Normalizador::raiz('esperaban') === 'esper'
+    && Normalizador::raiz('llegando') === 'lleg' && Normalizador::raiz('claramente') === 'clara');
+comprobar('raiz no destroza las palabras cortas', Normalizador::raiz('mar') === 'mar' && Normalizador::raiz('mujer') === 'mujer'
+    && Normalizador::raiz('mente') === 'mente');
+comprobar('terminos aplica raíz', Normalizador::terminos('Los sueños de los relojeros') === ['sueno', 'relojero']);
 
 echo "Libro\n";
 comprobar('lee título y autor', $libro->titulo === 'Las horas de Tomás' && str_starts_with($libro->autor, 'Elena Varela'));

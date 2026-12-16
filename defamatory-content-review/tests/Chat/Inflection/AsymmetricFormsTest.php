@@ -3,14 +3,15 @@
 namespace Tests\Chat\Inflection;
 
 use DefamatoryContentReview\Chat\ChatLineReviewer;
-use DefamatoryContentReview\Chat\Inflection\{FormSeverity, TopicInflector};
+use DefamatoryContentReview\Chat\Inflection\FormSeverity;
+use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** El plural y el femenino no ofenden lo mismo que la forma base: `by` le da a cada forma su severidad. */
 class AsymmetricFormsTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../../config';
     private const TAGS = [
         'sg', 'pl', 'm', 'f', 'm.sg', 'm.pl', 'f.sg', 'f.pl', 'verb', 'infl',
         'dim', 'dim.sg', 'dim.pl', 'dim.m', 'dim.f', 'dim.m.sg', 'dim.m.pl', 'dim.f.sg', 'dim.f.pl',
@@ -65,12 +66,12 @@ class AsymmetricFormsTest extends TestCase
     #[DataProvider('spanishLines')]
     public function testSpanishGenderAndNumber(string $line, string $decision): void
     {
-        $this->assertSame($decision, ChatLineReviewer::create(self::CONFIG_DIR, 'spa')->review($line)->getDecision(), $line);
+        $this->assertSame($decision, ChatLineReviewer::create(Paths::config(), 'spa')->review($line)->getDecision(), $line);
     }
 
     public function testFormsAndByAreWellFormedInEveryConfigFile(): void
     {
-        foreach ([...glob(self::CONFIG_DIR . '/languages/*.php'), ...glob(self::CONFIG_DIR . '/chat-topics/*.php')] as $file) {
+        foreach ([...glob(Paths::config() . '/languages/*.php'), ...glob(Paths::config() . '/chat-topics/*.php')] as $file) {
             $data = require $file;
             foreach ($data['words'] ?? [] as $entries) {
                 foreach ($entries as $entry) {

@@ -17,8 +17,8 @@ use App\Repositories\Genealogy\FusionGrupoRepository;
 use App\Repositories\Genealogy\FusionRepository;
 use App\Repositories\Genealogy\GrupoRepository;
 use App\Repositories\Genealogy\PersonaRepository;
-use App\Support\Config;
-use App\Support\Database;
+use App\Support\Nucleo\Config;
+use App\Support\Datos\Database;
 use App\Support\Privacidad;
 
 require __DIR__ . '/../vendor/autoload.php';

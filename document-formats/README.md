@@ -10,19 +10,21 @@ of them complete, none yet reviewed by a native speaker).
 
 ```
 document-formats/
-├── countries/     Formats grouped by country or region
-├── formats/       Formats grouped by document type
-├── devices/       Screen sizes and resolutions
-├── specs/         Standards, production and accessibility specs
-├── app/           Interactive demo (index.html, demo.css, demo.js), JS library (document-formats.js), tabs.js, url-state.js, translations/
-├── docs/          Tutorials, frontend guide, localization guide
+├── countries/     Static data: formats grouped by country or region
+├── formats/       Static data: formats grouped by document type
+├── devices/       Static data: screen sizes and resolutions
+├── specs/         Static data: standards, production and accessibility specs
+├── src/           The library, one module per class or concern (see "From JavaScript")
+├── app/           The demo (index.html, demo.css, demo.js, tabs.js, url-state.js), translations/, and
+│                  document-formats.js, the library built from src/ (generated: edit src/)
+├── tools/         Scripts: build_library.js (src/ → app/document-formats.js), import_database.php
+│                  (CSV → SQL) and generate_api_examples.js (CSV rows → api_reference.json)
+├── docs/          Tutorials, frontend guide, localization guide, data quality
 ├── tests/         Node tests (library, CSV data), the database check and a Chromium test of the demo
-├── CHANGELOG.md   What changed, newest first
 ├── database_schema.sql
-├── import_database.php   Loads the CSV files into database_schema.sql
 ├── api_reference.json
-├── generate_api_examples.js   Keeps the API examples equal to the CSV rows they show
-└── manifiesto.tsv        One row per file: what it does, language, lines, quality, flags (see "The files")
+├── CHANGELOG.md   What changed, newest first
+└── manifiesto.tsv One row per file: what it does, language, lines, quality, flags (see "The files")
 ```
 
 File names use mixed case (`Tutorials.md`, `Localization.md`), except the
@@ -179,7 +181,7 @@ near_a4 = formats[formats['height_mm'].between(277, 317)]
 
 ### From JavaScript
 
-`app/document-formats.js` has loaders and helpers for every file: `FormatLoader`,
+`app/document-formats.js` (built from the modules of `src/`: `csv.js`, `loader.js`, `searcher.js`, `converter.js`, `localization.js`…; edit those and run `node tools/build_library.js`) has loaders and helpers for every file: `FormatLoader`,
 `FormatSearcher`, `FormatConverter` (similarity between two formats),
 `FormatValidator`, `FormatStatistics` (counts by category and country),
 `FormatBatchProcessor` (filters formats and exports them as CSV, HTML or
@@ -241,12 +243,12 @@ See `docs/Tutorials.md` for step-by-step examples and
 `database_schema.sql` defines 16 MySQL/MariaDB tables and four views
 (`v_formats_detailed`, `v_formats_by_measurement`, `v_format_equivalents`,
 `v_products_with_paper`, which pairs each product with its usual paper stock).
-`import_database.php` creates them and loads the CSV files:
+`tools/import_database.php` creates them and loads the CSV files:
 
 ```bash
 export DB_DSN='mysql:host=127.0.0.1;dbname=formats;charset=utf8mb4' DB_USER=... DB_PASSWORD=...
-php document-formats/import_database.php --create-schema   # on an empty database
-php document-formats/import_database.php                   # later: reloads the data
+php document-formats/tools/import_database.php --create-schema   # on an empty database
+php document-formats/tools/import_database.php                   # later: reloads the data
 ```
 
 It fills countries (plus two regions, International `XI` and Europe `XE`,
@@ -372,7 +374,7 @@ Two more tests keep the pieces in step:
 - `tests/coherence.test.js` checks that the importer reads every column of every CSV it loads
   (the ones it leaves out are listed with a reason), that its `INSERT`s only name columns of
   `database_schema.sql`, and that the examples in `api_reference.json` equal their CSV rows.
-  If a CSV changes, run `node generate_api_examples.js` to refresh them. It also checks that the
+  If a CSV changes, run `node tools/generate_api_examples.js` to refresh them. It also checks that the
   primary format of each country in `country_compatibility_guide.csv` is a catalog format name
   (otherwise the importer left it empty) and that the tagline of every language gives the
   number of countries in `countries_200_complete.csv`. It also checks that `manifiesto.tsv` has a row for every
@@ -402,6 +404,14 @@ its own job.
   than US Legal), common for legal documents.
 
 1 inch = 25.4 mm.
+
+## Changing the library
+
+The code is in `src/`, one module per class or concern, and `app/document-formats.js` is built from them (the page
+loads that one file, as before). After editing a module, run `node tools/build_library.js`; a test fails if the built
+file is out of date. The modules share one scope, in the order of `MODULES` in `tools/build_library.js`: a module may
+use at load time only what an earlier one defines. Add a module to that list and to `src/exports.js` (what Node's
+`require` returns) when it holds something new.
 
 ## Adding formats
 

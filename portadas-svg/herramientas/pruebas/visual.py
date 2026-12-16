@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Regresión visual: dibuja con resvg las piezas a trazos de ejemplos/salida-trazos/ y las compara con los PNG guardados.
+"""Regresión visual: dibuja con resvg las piezas a trazos de ejemplos/salidas/a-trazos/ y las compara con los PNG guardados.
 
 Las piezas a trazos no dependen de ninguna fuente, así que el dibujo es el mismo en cualquier máquina. Las huellas
-de `pruebas/dibujos.json` ya avisan de que el SVG cambió; esto avisa de que **lo que se ve** cambió, y deja ver cuánto.
+de `pruebas/referencias/dibujos.json` ya avisan de que el SVG cambió; esto avisa de que **lo que se ve** cambió, y deja ver cuánto.
 
     pip install resvg-py Pillow
-    python3 herramientas/pruebas/visual.py               # compara; falla si algo se ve distinto
-    python3 herramientas/pruebas/visual.py --actualizar  # guarda los PNG nuevos en pruebas/visual/
+    python3 herramientas/pruebas/referencias/visual.py               # compara; falla si algo se ve distinto
+    python3 herramientas/pruebas/referencias/visual.py --actualizar  # guarda los PNG nuevos en pruebas/referencias/visual/
 
 Un píxel cuenta como distinto si algún canal se aleja más de CANAL; la pieza falla si más de TOLERANCIA de sus píxeles
 son distintos (el antialiasing de los bordes puede variar un poco entre versiones de resvg).
@@ -20,8 +20,8 @@ import resvg_py
 from PIL import Image, ImageChops
 
 RAIZ = Path(__file__).resolve().parent.parent.parent
-ORIGEN = RAIZ / "ejemplos" / "salida-trazos"
-BASE = RAIZ / "pruebas" / "visual"
+ORIGEN = RAIZ / "ejemplos" / "salidas" / "a-trazos"
+BASE = RAIZ / "pruebas" / "referencias" / "visual"
 ANCHO = 360
 CANAL = 24
 TOLERANCIA = 0.002
@@ -67,9 +67,9 @@ def main(argumentos: list[str]) -> int:
     for sobra in sorted(p.name for p in BASE.glob("*.png") if not p.name.endswith(".nuevo.png")):
         if sobra not in esperadas:
             fallos.append(sobra)
-            print(f"FALLO  {sobra}: no corresponde a ninguna pieza de ejemplos/salida-trazos/")
+            print(f"FALLO  {sobra}: no corresponde a ninguna pieza de ejemplos/salidas/a-trazos/")
     if fallos:
-        print(f"\n{len(fallos)} piezas distintas. Si es a propósito: python3 herramientas/pruebas/visual.py --actualizar", file=sys.stderr)
+        print(f"\n{len(fallos)} piezas distintas. Si es a propósito: python3 herramientas/pruebas/referencias/visual.py --actualizar", file=sys.stderr)
         return 1
     return 0
 

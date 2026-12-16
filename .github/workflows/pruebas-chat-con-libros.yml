@@ -48,13 +48,13 @@ jobs:
       # Las pruebas del núcleo (normalización y perfiles de los 9 idiomas, sinónimos, preguntas en otro idioma,
       # lectura del libro, EPUB, colecciones, índice, libros largos y su paráfrasis, libros de Gutenberg,
       # conversador, la API de la página web, el modo con IA con un cliente falso, los vectores de
-      # pruebas/vectores*.tsv y las evaluaciones). No necesitan el SDK de Anthropic ni red: los EPUB y los
+      # pruebas/datos/vectores*.tsv y las evaluaciones). No necesitan el SDK de Anthropic ni red: los EPUB y los
       # libros largos los arman las propias pruebas.
       - name: Pruebas
         working-directory: chat-con-libros
         run: php pruebas/ejecutar.php
 
-      - name: Comprobar que pruebas/vectores.tsv está al día
+      - name: Comprobar que pruebas/datos/vectores*.tsv está al día
         working-directory: chat-con-libros
         run: php bin/vectores.php --comprobar
 
@@ -72,7 +72,7 @@ jobs:
         uses: actions/checkout@v7
 
       # Las pruebas de la búsqueda (sin la web ni el modo con IA, que son solo PHP), contra el mismo
-      # pruebas/vectores.tsv y la misma evaluación. Solo usa la biblioteca estándar de Java.
+      # pruebas/datos/vectores*.tsv y la misma evaluación. Solo usa la biblioteca estándar de Java.
       - name: Compilar y pruebas
         working-directory: chat-con-libros
         run: |

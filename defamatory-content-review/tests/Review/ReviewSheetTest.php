@@ -4,6 +4,7 @@ namespace Tests\Review;
 
 use DefamatoryContentReview\Review\{ReviewApplier, ReviewSheet};
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** Planilla llenada → cambios en config/, sobre una copia de spa. */
 class ReviewSheetTest extends TestCase
@@ -17,7 +18,7 @@ class ReviewSheetTest extends TestCase
         $this->config = sys_get_temp_dir() . '/review-' . bin2hex(random_bytes(4));
         foreach (['languages', 'chat-topics'] as $dir) {
             mkdir("{$this->config}/{$dir}", 0777, true);
-            copy(__DIR__ . "/../../config/{$dir}/spa.php", "{$this->config}/{$dir}/spa.php");
+            copy(Paths::config("{$dir}/spa.php"), "{$this->config}/{$dir}/spa.php");
         }
     }
 

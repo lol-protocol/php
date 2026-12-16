@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /*
  * Prueba el modo con IA contra la API real de Anthropic, con UNA sola pregunta sobre el cuento de
- * ejemplos/muestra.txt. Sirve para comprobar que la clave, el SDK y el modelo funcionan antes de
+ * datos/estaticos/ejemplos/muestra.txt. Sirve para comprobar que la clave, el SDK y el modelo funcionan antes de
  * usar --ia con tus libros.
  *
  *   composer require anthropic-ai/sdk guzzlehttp/guzzle
@@ -16,17 +16,17 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
-use ChatLibros\Biblioteca;
-use ChatLibros\Dialogo;
-use ChatLibros\GeneradorClaude;
-use ChatLibros\Terminal;
+use ChatLibros\Chat\Dialogo;
+use ChatLibros\Consola\Consola;
+use ChatLibros\Ia\GeneradorClaude;
+use ChatLibros\Libros\Biblioteca;
 
 if (($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
-    Terminal::fallar("No se puede probar el modo con IA. $motivo");
+    Consola::fallar("No se puede probar el modo con IA. $motivo");
 }
 
 $raiz = dirname(__DIR__);
-$ruta = $raiz . '/ejemplos/muestra.txt';
+$ruta = $raiz . '/datos/estaticos/ejemplos/muestra.txt';
 $generador = new GeneradorClaude();
 $dialogo = new Dialogo(Biblioteca::conversadorDeRuta($raiz, $ruta), $generador);
 
@@ -41,7 +41,7 @@ if (isset($r['aviso'])) {
 }
 echo "Modo: {$r['modo']}\n\n{$r['texto']}\n";
 if ($r['modo'] !== 'ia') {
-    Terminal::fallar("\nLa respuesta no la redactó el modelo (ver el aviso). Revisa la clave, la red y el modelo (ANTHROPIC_MODEL).");
+    Consola::fallar("\nLa respuesta no la redactó el modelo (ver el aviso). Revisa la clave, la red y el modelo (ANTHROPIC_MODEL).");
 }
 echo "\nTodo en orden: la respuesta la redactó el modelo con los pasajes del libro.\n";
 foreach ($r['citas'] as $cita) {

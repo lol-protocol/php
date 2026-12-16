@@ -1,0 +1,91 @@
+# Perfil de idioma de chat-con-libros. Lo leen PHP (src/Texto/Idioma.php) y Java (Idioma.java): cada línea es una clave,
+# un tabulador y su valor; las listas van separadas por «|». Las líneas que empiezan con «#» son comentarios.
+# Todo lo que sea de comparar texto va ya en minúsculas y sin marcas (como lo deja el plegado de datos/estaticos/plegado.tsv).
+#   escritura       latina | cirilica | cjk (chino y japonés: sin espacios, se indexan caracteres y pares de caracteres)
+#   plural          «-es:4|s:3»: quita la terminación si la palabra tiene más letras que el número (una sola vez)
+#   doble-consonante  «si»: si al quitar una terminación queda una consonante doble («stopp»), se deja una («stop»)
+#   sufijos         terminaciones que se quitan después, de la más larga a la más corta, si queda una raíz de
+#                   raiz-minima letras o más; «ies>y» las cambia por otra cosa en vez de quitarlas
+#   vacias          palabras que no sirven para buscar; en cjk, caracteres sueltos que cortan el texto
+#   etiqueta.*      cómo se escribe «Título:», «Autor:», «Idioma:» y «Capítulo» en este idioma
+#   intencion.*     frases con las que se pregunta por el saludo, la ayuda, el autor, el título o el resumen
+#                   («inicio» = la pregunta empieza así; «contiene» = la frase está en la pregunta)
+#   mensaje.*       lo que responde el chat; {titulo}, {autor}, {temas} y {texto} se reemplazan
+#   mensaje.web.*, mensaje.error.* y mensaje.cli.*   la página web, los errores de la API y la terminal
+codigo	ja
+nombre	日本語
+escritura	cjk
+cortar-hiragana	si
+vacias	こ|れ|そ|れ|あ|れ|こ|の
+etiqueta.titulo	タイトル|題名|書名|title
+etiqueta.autor	著者|作者
+etiqueta.idioma	言語
+etiqueta.capitulo	chapter
+capitulo-regex	^第[0-9零〇一二三四五六七八九十百千]+[章節話回幕]
+intencion.saludo.inicio	こんにちは|こんばんは|おはよう|やあ|はじめまして
+intencion.ayuda.contiene	ヘルプ|使い方|何を聞け|何が聞け
+intencion.autor.contiene	誰が書|作者は誰|著者は誰|作者は|著者は|誰の作品
+intencion.titulo.contiene	タイトル|題名|本の名前|書名
+intencion.resumen.inicio	どんな話|あらすじ|要約|概要
+intencion.resumen.contiene	何についての本|何の本|どんな本
+mensaje.vacia	この本についての質問を書いてください。
+mensaje.saludo	こんにちは。『{titulo}』（{autor}）のアシスタントです。本について質問してください。本文の一節を引用してお答えします。
+mensaje.ayuda	本文の一節を引用してお答えします。話題・登場人物・物の名前などを聞いてください（例：「時計はどうなりますか？」）。「要約」「誰が書いたか」「タイトルは何か」も聞けます。本に書かれていないことは、そうお伝えします。
+mensaje.autor	『{titulo}』の著者は{autor}です。
+mensaje.titulo	この本は『{titulo}』です。
+mensaje.resumen	『{titulo}』（{autor}）の主な話題：{temas}。{inicio}
+mensaje.resumen.sin-temas	特にありません
+mensaje.resumen.inicio	冒頭は次のとおりです：「{texto}」
+mensaje.no-encuentro	『{titulo}』にはそれが見つかりません。別の言葉で試すか、本の話題について聞いてください。
+mensaje.cita.cabecera	本にはこう書かれています：
+mensaje.separador	、
+mensaje.y	と
+mensaje.varios-autores	複数の著者
+mensaje.coleccion.titulo	このコレクションは『{titulo}』で、次の本をまとめています：{obras}。
+mensaje.coleccion.resumen	『{titulo}』（{autor}）は {n} 冊をまとめています：{obras}。よく出てくる言葉：{temas}。
+mensaje.comillas	『{texto}』
+intencion.por-que.contiene	なぜ|どうして
+intencion.quien.contiene	誰
+intencion.donde.contiene	どこ
+mensaje.presentacion.por-que	理由は{donde}にあります：
+mensaje.presentacion.quien	これは{donde}で語られています：
+mensaje.presentacion.donde	場所は{donde}に出てきます：
+mensaje.presentacion.defecto	{donde}によると：
+mensaje.tambien	あわせて：
+mensaje.texto-original	原文：
+mensaje.estilo.original	原文スタイル：本に書かれているとおりに表示します。現代語で見るには /moderno と入力してください。
+mensaje.estilo.moderno	現代語スタイル：現代語で説明し、原文をその下に示します。本のとおりに見るには /original と入力してください。
+mensaje.estilo.no-disponible	この本には現代語化の表（<本>.modernizar.json）がないため、常にそのまま表示します。
+mensaje.sin-titulo	無題の本
+mensaje.sin-autor	著者不明
+mensaje.web.titulo	本とチャット
+mensaje.web.sub	本に質問してください。本の中の一節で答えます。
+mensaje.web.libro	本
+mensaje.web.estilo-original	著者が書いたとおりに表示する
+mensaje.web.usar-ia	AI（Claude）で回答を作成する
+mensaje.web.ia-nota	使うと、質問、直近のやり取り、見つかった一節が Anthropic の API に送られます（本全体は送りません）。
+mensaje.web.ia-no	利用できません。
+mensaje.web.pregunta	質問
+mensaje.web.ejemplo	この本についての質問を入力してください
+mensaje.web.preguntar	質問する
+mensaje.web.buscando	検索中…
+mensaje.web.saludo	こんにちは。『{titulo}』と話しています。本について何でも聞いてください。本の一節で答えます。
+mensaje.web.pasajes	使った一節（{n}）
+mensaje.web.coleccion	{n} 冊のコレクション
+mensaje.web.ilegible	読み込めませんでした：{motivo}
+mensaje.web.sin-libros	本がありません。.txt か .epub を datos/estaticos/ejemplos/ または datos/dinamicos/mis-libros/ に置いてください（複数の本を入れたフォルダも可）。
+mensaje.web.error	問題が起きました。
+mensaje.web.error-carga	本を読み込めませんでした。
+mensaje.web.etiqueta.reglas	ルールによる回答
+mensaje.web.etiqueta.busqueda	本の一節（AI なし）
+mensaje.web.etiqueta.ia	本の一節をもとに AI が作成
+mensaje.error.libro	その本は利用できません。
+mensaje.error.larga	質問が長すぎます（最大 {max} 文字）。
+mensaje.error.ia	AI モードは利用できません。{motivo}
+mensaje.error.ilegible	その本を読み込めませんでした：{motivo}
+mensaje.error.sin-texto	その本には読めるテキストがありません。
+mensaje.cli.cabecera	『{titulo}』、{autor} — {n} 件の一節（{idioma}）。
+mensaje.cli.cabecera-coleccion	『{titulo}』、{autor} — {libros} 冊、{n} 件の一節（{idioma}）。
+mensaje.cli.ia	AI モード：質問、直近のやり取り、見つかった一節が Anthropic の API に送られます（本全体は送りません）。
+mensaje.cli.estilo	{estilo}スタイル：/original は本のとおりに表示し、/moderno は現代の言葉で語ります。
+mensaje.cli.escribe	質問を入力してください（または “salir”）。

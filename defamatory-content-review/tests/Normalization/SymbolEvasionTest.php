@@ -6,6 +6,7 @@ use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Separadores raros y letras dibujadas con símbolos (HackerSpelling,
@@ -13,8 +14,6 @@ use PHPUnit\Framework\TestCase;
  */
 class SymbolEvasionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<string,array{string,string}> línea, término */
     public static function disguised(): array
     {
@@ -40,7 +39,7 @@ class SymbolEvasionTest extends TestCase
     #[DataProvider('disguised')]
     public function testDisguisedInsultIsFound(string $line, string $term): void
     {
-        $result = ChatLineReviewer::create(self::CONFIG_DIR, 'spa')->review($line);
+        $result = ChatLineReviewer::create(Paths::config(), 'spa')->review($line);
 
         $this->assertNotSame('approve', $result->getDecision(), $line);
         $this->assertContains($term, array_column($result->getMatches(), 'original'), $line);
@@ -48,7 +47,7 @@ class SymbolEvasionTest extends TestCase
 
     public function testNamesSeeThroughSymbolsToo(): void
     {
-        $this->assertFalse(DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa')->validateName('p|_|ta')->isValid());
+        $this->assertFalse(DefamatoryContentReviewer::create(Paths::config(), 'spa')->validateName('p|_|ta')->isValid());
     }
 
     /** @return array<string,array{string}> */
@@ -61,6 +60,6 @@ class SymbolEvasionTest extends TestCase
     #[DataProvider('ordinaryLines')]
     public function testOrdinarySymbolsAreLeftAlone(string $line): void
     {
-        $this->assertSame('approve', ChatLineReviewer::create(self::CONFIG_DIR, 'spa')->review($line)->getDecision(), $line);
+        $this->assertSame('approve', ChatLineReviewer::create(Paths::config(), 'spa')->review($line)->getDecision(), $line);
     }
 }

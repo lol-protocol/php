@@ -2,7 +2,10 @@
 
 namespace PhoneDirectory;
 
+use PhoneDirectory\Database\DeathMarks;
 use PhoneDirectory\Database\EntityPDODatabase;
+use PhoneDirectory\Database\EntryRows;
+use PhoneDirectory\Database\VisibleEntries;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 
 /**
@@ -12,6 +15,10 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
  */
 class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirectoryDatabaseInterface
 {
+    use EntryRows;
+    use VisibleEntries;
+    use DeathMarks;
+
     private const TABLE_NAME = 'phone_directory';
 
     private const BASE_COLUMNS = [
@@ -42,8 +49,6 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
 
     /** A death is recorded in a year no earlier than this: nothing in the catalog is older. */
     private const EARLIEST_DEATH_YEAR = 1800;
-
-    private const MAX_EVIDENCE_LENGTH = 1000;
 
     private const INDEXED_COLUMNS = [
         'full_name', 'country_code', 'street', 'phone_number', 'source_directory_id',
@@ -129,42 +134,6 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
         }
 
         return $this->privacy->showsOnlyBecauseOfDeath($entry) && $this->sharesWithSomeoneAlive($id) ? null : $entry;
-    }
-
-    /**
-     * Whether another entry that may be alive has the same phone number or address as this one: a relative,
-     * whose contact details a recorded death must not show. Only asked of an entry that is shown because
-     * of its death mark (Privacy::showsOnlyBecauseOfDeath()).
-     */
-    private function sharesWithSomeoneAlive(int $id): bool
-    {
-        $this->ensureConnection();
-        $params = [':self' => $id];
-        $stmt = $this->pdo->prepare('SELECT 1 FROM phone_directory WHERE id = :self AND ' . $this->livingRelativeExists($params) . ' LIMIT 1');
-        $stmt->execute($params);
-
-        return $stmt->fetchColumn() !== false;
-    }
-
-    /**
-     * SQL that says whether a row other than the outer one (phone_directory) may be alive and shares its phone
-     * number or street. "May be alive" is conservative: anything not recorded as dead and not in a directory
-     * old enough to show.
-     *
-     * @param SqlParams $params
-     */
-    private function livingRelativeExists(array &$params): string
-    {
-        $old = [];
-        foreach ($this->privacy->shownCatalogDirectories() as $i => $directory) {
-            $old[] = ":old{$i}";
-            $params[":old{$i}"] = $directory;
-        }
-        $notOld = $old === [] ? '' : ' AND (relative.source_directory_id IS NULL OR relative.source_directory_id NOT IN (' . implode(', ', $old) . '))';
-
-        return 'EXISTS (SELECT 1 FROM phone_directory relative WHERE relative.id <> phone_directory.id AND relative.deceased_year IS NULL' . $notOld
-            . ' AND ((phone_directory.phone_number IS NOT NULL AND relative.phone_number = phone_directory.phone_number)'
-            . ' OR relative.street = phone_directory.street))';
     }
 
     /** @return list<PhoneDirectoryEntry> */
@@ -272,113 +241,6 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
     }
 
     /**
-     * Records that the person in this entry died in $year, so a visitor may see it whatever year the directory
-     * came out (see Privacy). A wrong mark publishes a living person's address and phone number, so it asks for
-     * what a second person needs to check it: where the death is documented ($evidence: an obituary, a death
-     * certificate, a family book) and a year that fits the directory it comes from.
-     *
-     * Only the owner of the database can do this: a database opened for visitors refuses.
-     *
-     * @return bool false when there is no such entry
-     * @throws \LogicException If this database was opened for visitors
-     * @throws \InvalidArgumentException If $evidence is empty or too long, or $year is not plausible
-     */
-    public function markDeceased(int $id, int $year, string $evidence): bool
-    {
-        $this->requireOwner('record a death');
-
-        $evidence = trim($evidence);
-        if ($evidence === '') {
-            throw new \InvalidArgumentException('Say where the death is documented (an obituary, a death certificate): without it nobody can check the mark');
-        }
-        if (mb_strlen($evidence) > self::MAX_EVIDENCE_LENGTH) {
-            throw new \InvalidArgumentException('The evidence is longer than ' . self::MAX_EVIDENCE_LENGTH . ' characters: say where it is, do not copy it');
-        }
-
-        $this->validateEntityId($id);
-        $row = $this->findOneById($id);
-        if ($row === null) {
-            return false;
-        }
-
-        $this->assertPlausibleDeathYear($year, isset($row['source_directory_id']) ? (string) $row['source_directory_id'] : null);
-
-        $stmt = $this->pdo->prepare('UPDATE phone_directory SET deceased_year = :year, deceased_evidence = :evidence, updated_at = CURRENT_TIMESTAMP WHERE id = :id');
-        $stmt->execute([':year' => $year, ':evidence' => $evidence, ':id' => $id]);
-
-        return true;
-    }
-
-    /**
-     * Takes the mark back: the entry goes back to following the directory's year.
-     *
-     * @return bool false when there is no such entry
-     * @throws \LogicException If this database was opened for visitors
-     */
-    public function clearDeceased(int $id): bool
-    {
-        $this->requireOwner('take back a death');
-
-        $this->validateEntityId($id);
-        if ($this->findOneById($id) === null) {
-            return false;
-        }
-
-        $stmt = $this->pdo->prepare('UPDATE phone_directory SET deceased_year = NULL, deceased_evidence = NULL, updated_at = CURRENT_TIMESTAMP WHERE id = :id');
-        $stmt->execute([':id' => $id]);
-
-        return true;
-    }
-
-    /**
-     * Where the death of this entry's person is documented, or null when none is recorded. The text is not part
-     * of the entry (it may name relatives), so it is only for the owner.
-     *
-     * @throws \LogicException If this database was opened for visitors
-     */
-    public function getDeceasedEvidence(int $id): ?string
-    {
-        $this->requireOwner('read the evidence of a death');
-
-        $row = $this->findOneById($id);
-
-        return isset($row['deceased_evidence']) ? (string) $row['deceased_evidence'] : null;
-    }
-
-    private function requireOwner(string $action): void
-    {
-        if ($this->privacy->hidesLiving()) {
-            throw new \LogicException("A database opened for visitors cannot {$action}: open it with Privacy::forOwner()");
-        }
-    }
-
-    /**
-     * A person is listed in a directory a year before it comes out at the earliest, so a death earlier than that
-     * is a different person (a namesake) or a typo. Nor can it be in the future.
-     */
-    private function assertPlausibleDeathYear(int $year, ?string $directoryId): void
-    {
-        $thisYear = (int) date('Y');
-        if ($year < self::EARLIEST_DEATH_YEAR || $year > $thisYear) {
-            throw new \InvalidArgumentException("The year of death must be between " . self::EARLIEST_DEATH_YEAR . " and {$thisYear}, not {$year}");
-        }
-
-        $directoryYear = (new PhoneDirectoryCatalog())->yearOfDirectory($directoryId);
-        if ($directoryYear !== null && $year < $directoryYear - 1) {
-            throw new \InvalidArgumentException("The entry is from the {$directoryYear} directory: a death in {$year} would be a different person");
-        }
-    }
-
-    /**
-     * How many entries this reader can see: everything stored for the owner, only what may be shown for a
-     * visitor (counting the hidden ones too would tell a visitor how many recent entries there are).
-     */
-    public function count(): int
-    {
-        return $this->privacy->hidesLiving() ? count($this->getAll()) : $this->countAll();
-    }
-
-    /**
      * @param array{name?: string, street?: string, phone?: string} $criteria
      * @return list<PhoneDirectoryEntry>
      */
@@ -399,118 +261,9 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
         return $this->queryShown(implode(' AND ', $where), $params, 'full_name', $limit, $offset);
     }
 
-    public function clear(): bool
-    {
-        return $this->clearTable();
-    }
-
-    /**
-     * The entries matching $where that this reader may see. For a visitor, the rows that cannot be shown
-     * whatever their content (a catalog directory that is too recent, or no directory at all, and no death
-     * recorded) are left out in SQL; Privacy::filter() then decides the rest, such as an id outside the catalog.
-     * With $limit it is one page of that, counted over what the reader may see.
-     *
-     * @param SqlParams $params
-     * @return list<PhoneDirectoryEntry>
-     */
-    private function queryShown(string $where, array $params, string $orderBy, ?int $limit = null, int $offset = 0): array
-    {
-        $this->ensureConnection();
-
-        if ($this->privacy->hidesLiving()) {
-            $hidden = [];
-            foreach ($this->privacy->hiddenCatalogDirectories() as $i => $id) {
-                $hidden[] = ":hidden{$i}";
-                $params[":hidden{$i}"] = $id;
-            }
-            $notHidden = $hidden === [] ? '' : ' AND source_directory_id NOT IN (' . implode(', ', $hidden) . ')';
-            $living = $this->livingRelativeExists($params);
-            $where = "({$where}) AND ((deceased_year IS NOT NULL AND NOT {$living}) OR (source_directory_id IS NOT NULL{$notHidden}))";
-        }
-
-        return $this->fetchPage($where, $params, $orderBy, $limit, $offset, $this->privacy->hidesLiving(), fn(array $rows) => $this->shown($rows));
-    }
-
-    /**
-     * The rows as entries, without the ones this reader may not see.
-     *
-     * @param array<Row> $rows
-     * @return list<PhoneDirectoryEntry>
-     */
-    private function shown(array $rows): array
-    {
-        $shown = [];
-        foreach ($this->privacy->filter(array_map([$this, 'rowToEntry'], $rows)) as $entry) {
-            // The SQL already left out the recorded deaths that share a phone or address with someone who may be
-            // alive; this catches the ones it could not tell apart (an id outside the catalog).
-            if (!$this->privacy->showsOnlyBecauseOfDeath($entry) || !$this->sharesWithSomeoneAlive($entry->getId())) {
-                $shown[] = $entry;
-            }
-        }
-
-        return $shown;
-    }
-
     /** @param Row $row */
     protected function rowToEntity(array $row): PhoneDirectoryEntry
     {
         return $this->rowToEntry($row);
-    }
-
-    /** @return SqlParams */
-    private function entryParams(PhoneDirectoryEntry $entry): array
-    {
-        return [
-            ':fullName' => $entry->getFullName(),
-            ':rawName' => $entry->getRawName(),
-            ':language' => $entry->getLanguage(),
-            ':countryCode' => $entry->getCountryCode(),
-            ':zone' => $entry->getZone(),
-            ':city' => $entry->getCity(),
-            ':street' => $entry->getStreet(),
-            ':phoneNumber' => $entry->getPhoneNumber(),
-            ':sourceDirectoryId' => $entry->getSourceDirectoryId(),
-            ':sourceLine' => $entry->getSourceLine(),
-        ] + $this->surnameKeyParams($entry) + $this->foldedSearchParams($entry);
-    }
-
-    /** @return SqlParams */
-    private function surnameKeyParams(PhoneDirectoryEntry $entry): array
-    {
-        $root = $entry->getPersonName()->getSurnameRoot();
-
-        return [
-            ':surnameSoundex' => SurnameKeys::soundex($root),
-            ':surnamePhonetic' => SurnameKeys::languageKey($root, $entry->getLanguage()),
-        ];
-    }
-
-    /** @return SqlParams */
-    private function foldedSearchParams(PhoneDirectoryEntry $entry): array
-    {
-        return [
-            ':fullNameFolded' => $this->fold($entry->getFullName()),
-            ':streetFolded' => $this->fold($entry->getStreet()),
-        ];
-    }
-
-    /** @param Row $row */
-    private function rowToEntry(array $row): PhoneDirectoryEntry
-    {
-        $entry = new PhoneDirectoryEntry(
-            fullName: $row['raw_name'] ?? $row['full_name'],
-            countryCode: $row['country_code'] ?? $this->getDefaultCountryCode(),
-            street: $row['street'],
-            phoneNumber: $row['phone_number'] ?? null,
-            zone: $row['zone'] ?? null,
-            city: $row['city'] ?? null,
-            id: (int) $row['id'],
-            recordDate: new \DateTime($row['record_date']),
-            sourceDirectoryId: $row['source_directory_id'] ?? null,
-            language: $row['language'] ?? null,
-            sourceLine: isset($row['source_line']) ? (int) $row['source_line'] : null
-        );
-
-        return isset($row['deceased_year']) ? $entry->withDeceasedYear((int) $row['deceased_year']) : $entry;
     }
 }

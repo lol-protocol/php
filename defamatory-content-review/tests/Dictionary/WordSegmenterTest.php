@@ -7,13 +7,12 @@ use DefamatoryContentReview\Dictionary\WordSegmenter;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** Japonés, cantonés y tailandés no separan palabras con espacios: WordSegmenter las parte con ICU. */
 #[RequiresPhpExtension('intl')]
 class WordSegmenterTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     public function testSplitsUnspacedTextIntoWordsWithTheirByteOffsets(): void
     {
         $this->assertSame([['お前', 10], ['は', 16], ['バカ', 19], ['だ', 25]], WordSegmenter::split(['お前はバカだ', 10]));
@@ -43,7 +42,7 @@ class WordSegmenterTest extends TestCase
     #[DataProvider('sentences')]
     public function testFindsWordsInsideSentencesAndCensorsOnlyThem(string $language, string $line, string $decision, string $censored): void
     {
-        $result = ChatLineReviewer::create(self::CONFIG_DIR, $language)->review($line);
+        $result = ChatLineReviewer::create(Paths::config(), $language)->review($line);
 
         $this->assertSame($decision, $result->getDecision(), $line);
         $this->assertSame($censored, $result->censored(), $line);

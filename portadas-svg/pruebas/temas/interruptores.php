@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-use PortadasSvg\Cli;
-use PortadasSvg\Generador;
-use PortadasSvg\PiezasSegunInterruptores;
+use PortadasSvg\Apoyo\Rutas;
+use PortadasSvg\Cli\Cli;
+use PortadasSvg\Cli\PiezasSegunInterruptores;
+use PortadasSvg\Salida\Generador;
 
 /**
  * Piezas ocultas por interruptor (interruptores/, función pos.portadas). Sin --interruptores, nada cambia.
@@ -123,7 +124,7 @@ return [
     'Cli: un interruptor que no se puede leer corta antes de escribir nada' => function (): void {
         conCarpeta(function (string $dir): void {
             $salida = "$dir/salida";
-            $codigo = Cli::ejecutar([dirname(__DIR__, 2) . '/ejemplos/cervantes-quijote.json', "--interruptores=$dir/no-existe", "--salida=$salida"],
+            $codigo = Cli::ejecutar([Rutas::ejemplos(dirname(__DIR__, 2)) . '/cervantes-quijote.json', "--interruptores=$dir/no-existe", "--salida=$salida"],
                 dirname(__DIR__, 2),
                 static function (string $texto): void {
                 },
@@ -137,7 +138,7 @@ return [
     'Cli: con --interruptores, la pieza apagada no sale y el resto sí' => function () use ($interruptoresTemporales, $buscarArchivo): void {
         conCarpeta(function (string $dir) use ($interruptoresTemporales, $buscarArchivo): void {
             $carpeta = $interruptoresTemporales("$dir/i", ['pos.portadas:lomo' => false]);
-            $codigo = Cli::ejecutar([dirname(__DIR__, 2) . '/ejemplos/cervantes-quijote.json', "--interruptores=$carpeta", "--salida=$dir/out"],
+            $codigo = Cli::ejecutar([Rutas::ejemplos(dirname(__DIR__, 2)) . '/cervantes-quijote.json', "--interruptores=$carpeta", "--salida=$dir/out"],
                 dirname(__DIR__, 2),
                 static function (string $texto): void {
                 },

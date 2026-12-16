@@ -16,7 +16,7 @@ se regenera con `python3 .github/scripts/listar-workflows.py`, y `estructura.yml
 | [`laws-modules.yml`](workflows/laws-modules.yml) | Leyes (privacidad y copyright) | `push`, `pull_request` | `copias`, `test`, `database` |
 | [`laws-textos-oficiales.yml`](workflows/laws-textos-oficiales.yml) | Leyes - textos de las fuentes | `pull_request`, `workflow_dispatch` | `probar`, `textos` |
 | [`marcalibros-b.yml`](workflows/marcalibros-b.yml) | Marcalibros (generar catalogo y pruebas) | `push`, `pull_request`, `workflow_dispatch` | `catalogo` |
-| [`pruebas-astros-3d.yml`](workflows/pruebas-astros-3d.yml) | Pruebas astros-3d | `push`, `pull_request`, `workflow_dispatch` | `astros-3d` |
+| [`pruebas-astros-3d.yml`](workflows/pruebas-astros-3d.yml) | Pruebas astros-3d | `push`, `pull_request`, `workflow_dispatch` | `astros-3d`, `navegador` |
 | [`pruebas-backoffice.yml`](workflows/pruebas-backoffice.yml) | Pruebas backoffice | `push`, `pull_request`, `workflow_dispatch` | `analisis-estatico`, `pruebas` |
 | [`pruebas-chat-con-libros.yml`](workflows/pruebas-chat-con-libros.yml) | Pruebas chat-con-libros | `push`, `pull_request`, `workflow_dispatch` | `php`, `java` |
 | [`pruebas-citas-pos.yml`](workflows/pruebas-citas-pos.yml) | Pruebas citas POS | `push`, `pull_request`, `workflow_dispatch` | `pruebas`, `navegador` |
@@ -24,6 +24,7 @@ se regenera con `python3 .github/scripts/listar-workflows.py`, y `estructura.yml
 | [`pruebas-defamatory-content-review.yml`](workflows/pruebas-defamatory-content-review.yml) | Pruebas defamatory-content-review | `push`, `pull_request`, `workflow_dispatch` | `phpunit`, `chat-front-guard` |
 | [`pruebas-document-formats.yml`](workflows/pruebas-document-formats.yml) | Pruebas document-formats | `push`, `pull_request`, `workflow_dispatch` | `document-formats`, `document-formats-database`, `document-formats-navegador` |
 | [`pruebas-efemerides.yml`](workflows/pruebas-efemerides.yml) | Pruebas efemerides | `push`, `pull_request`, `workflow_dispatch` | `js`, `navegador`, `php` |
+| [`pruebas-etiquetador-pos.yml`](workflows/pruebas-etiquetador-pos.yml) | Pruebas etiquetador-pos | `push`, `pull_request`, `workflow_dispatch` | `pruebas`, `corpus` |
 | [`pruebas-interruptores.yml`](workflows/pruebas-interruptores.yml) | Pruebas interruptores | `push`, `pull_request`, `workflow_dispatch` | `pruebas`, `phpstan` |
 | [`pruebas-listado-colores.yml`](workflows/pruebas-listado-colores.yml) | Pruebas Listado-colores | `push`, `pull_request`, `workflow_dispatch` | `listado-colores`, `listado-colores-matriz` |
 | [`pruebas-listado-paises.yml`](workflows/pruebas-listado-paises.yml) | Pruebas Listado-paises | `push`, `pull_request`, `schedule`, `workflow_dispatch` | `listado-paises`, `navegador`, `postgresql`, `reproducir` |

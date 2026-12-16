@@ -5,6 +5,7 @@ namespace Tests\Dictionary;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Cada entrada de cada diccionario se encuentra a sí misma en un texto. Antes,
@@ -13,13 +14,11 @@ use PHPUnit\Framework\TestCase;
  */
 class DictionarySelfDetectionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<string,array{string}> */
     public static function languages(): array
     {
         $cases = [];
-        foreach (glob(self::CONFIG_DIR . '/languages/*.php') as $file) {
+        foreach (glob(Paths::config() . '/languages/*.php') as $file) {
             if (basename($file) !== 'supported-languages.php') {
                 $cases[basename($file, '.php')] = [basename($file, '.php')];
             }
@@ -31,9 +30,9 @@ class DictionarySelfDetectionTest extends TestCase
     #[DataProvider('languages')]
     public function testEveryEntryIsFoundInText(string $language): void
     {
-        $list = DefamatoryContentReviewer::create(self::CONFIG_DIR, $language)->languages()->wordList($language);
+        $list = DefamatoryContentReviewer::create(Paths::config(), $language)->languages()->wordList($language);
         $missing = [];
-        foreach ((require self::CONFIG_DIR . "/languages/{$language}.php")['words'] as $entries) {
+        foreach ((require Paths::config() . "/languages/{$language}.php")['words'] as $entries) {
             foreach ($entries as $entry) {
                 if (!in_array($entry['word'], array_column($list->findInText($entry['word']), 'original'), true)) {
                     $missing[] = $entry['word'];

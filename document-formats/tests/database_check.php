@@ -1,12 +1,12 @@
 <?php
 
 /**
- * Checks a database filled by import_database.php against the CSV files.
+ * Checks a database filled by tools/import_database.php against the CSV files.
  * Uses the same DB_DSN / DB_USER / DB_PASSWORD variables; exits 1 on the
  * first failed check.
  */
 
-require __DIR__ . '/../import_database.php';
+require __DIR__ . '/../tools/import_database.php';
 
 $db = connect();
 $failures = 0;

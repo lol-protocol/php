@@ -6,10 +6,10 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Dialogo;
-use ChatLibros\Generador;
-use ChatLibros\GeneradorClaude;
-use ChatLibros\GeneradorError;
+use ChatLibros\Chat\Dialogo;
+use ChatLibros\Ia\Generador;
+use ChatLibros\Ia\GeneradorClaude;
+use ChatLibros\Ia\GeneradorError;
 
 echo "GeneradorClaude (con un cliente falso: sin SDK ni red)\n";
 /** Imita $cliente->messages->create(...): guarda los argumentos y devuelve lo que se le diga. */

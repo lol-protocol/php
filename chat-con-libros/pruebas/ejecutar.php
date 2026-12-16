@@ -8,27 +8,27 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
-use ChatLibros\Api;
-use ChatLibros\Ajustes;
-use ChatLibros\Biblioteca;
-use ChatLibros\CachePreparacion;
-use ChatLibros\Conversador;
-use ChatLibros\Dialogo;
-use ChatLibros\Epub;
-use ChatLibros\Equivalencias;
-use ChatLibros\Generador;
-use ChatLibros\GeneradorClaude;
-use ChatLibros\GeneradorError;
-use ChatLibros\Gutenberg;
-use ChatLibros\Idioma;
-use ChatLibros\Indice;
-use ChatLibros\Libro;
-use ChatLibros\Lineas;
-use ChatLibros\Modernizador;
-use ChatLibros\Normaliza;
-use ChatLibros\Parafrasea;
-use ChatLibros\Sinonimos;
-use ChatLibros\Ventanas;
+use ChatLibros\Busqueda\AjustesDeBusqueda;
+use ChatLibros\Busqueda\CacheDeTerminos;
+use ChatLibros\Busqueda\Indice;
+use ChatLibros\Chat\Conversador;
+use ChatLibros\Chat\Dialogo;
+use ChatLibros\Estilo\Modernizador;
+use ChatLibros\Estilo\Parafraseador;
+use ChatLibros\Ia\Generador;
+use ChatLibros\Ia\GeneradorClaude;
+use ChatLibros\Ia\GeneradorError;
+use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Libros\Epub;
+use ChatLibros\Libros\Gutenberg;
+use ChatLibros\Libros\Libro;
+use ChatLibros\Libros\Ventanas;
+use ChatLibros\Texto\Equivalencias;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
+use ChatLibros\Texto\Sinonimos;
+use ChatLibros\Web\Api;
 
 $raiz = dirname(__DIR__);
 $fallos = 0;
@@ -98,8 +98,8 @@ function crear_arbol(string $base, array $archivos): void
     }
 }
 
-$libro = Libro::desdeArchivo("$raiz/ejemplos/muestra.txt");
-$sinonimos = Sinonimos::desdeArchivos("$raiz/datos/sinonimos/es.tsv");
+$libro = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt");
+$sinonimos = Sinonimos::desdeArchivos("$raiz/datos/estaticos/sinonimos/es.tsv");
 $conversador = new Conversador($libro, $sinonimos);
 
 // Las pruebas, por tema, en pruebas/secciones/. Se cargan aquí, en este orden, y comparten las variables de arriba.

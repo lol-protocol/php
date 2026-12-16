@@ -12,8 +12,19 @@ namespace DefamatoryContentReview\Chat\Inflection;
  */
 abstract class NordicInflection implements TopicInflection
 {
-    /** @return array<int,string> */
-    abstract protected function plurals(string $stem, string $word): array;
+    /**
+     * Plurales posibles: el sueco lo redefine; el danés y el noruego comparten «-er» y «-e» («idiot» → «idioter»).
+     *
+     * @return array<int,string>
+     */
+    protected function plurals(string $stem, string $word): array
+    {
+        return match (true) {
+            str_ends_with($word, 'e') => [$word . 'r'],
+            str_ends_with($word, 'er') => [$word . 'e'],
+            default => [$word . 'er', $word . 'e'],
+        };
+    }
 
     /**
      * Las formas con el artículo pospuesto: «idioten», «idioterna».
@@ -23,7 +34,11 @@ abstract class NordicInflection implements TopicInflection
      */
     abstract protected function definite(string $word, array $plurals): array;
 
-    abstract protected function adjectiveEnding(): string;
+    /** La terminación del plural/definido del adjetivo: «-e» en danés y noruego, «-a» en sueco. */
+    protected function adjectiveEnding(): string
+    {
+        return 'e';
+    }
 
     /** @return array<int,string> */
     abstract protected function verb(string $word): array;

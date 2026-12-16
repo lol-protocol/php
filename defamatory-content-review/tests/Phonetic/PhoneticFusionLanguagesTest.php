@@ -4,6 +4,7 @@ namespace Tests\Phonetic;
 
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Fusión nombre+apellido de cada idioma con folder fonético propio. Las
@@ -13,8 +14,6 @@ use PHPUnit\Framework\TestCase;
  */
 class PhoneticFusionLanguagesTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /**
      * Nombre y apellido, ninguno ofensivo por separado, que al leerse
      * seguidos forman el término. Casos construidos para probar el
@@ -76,7 +75,7 @@ class PhoneticFusionLanguagesTest extends TestCase
     /** @dataProvider fusionAcrossBoundary */
     public function testFusionCrossesBoundary(string $language, string $first, string $last, string $term): void
     {
-        $result = DefamatoryContentReviewer::create(self::CONFIG_DIR, $language)->validateFullName($first, $last);
+        $result = DefamatoryContentReviewer::create(Paths::config(), $language)->validateFullName($first, $last);
 
         $this->assertFalse($result->isValid());
         $this->assertSame([$term], array_column($result->getPhoneticFusionTerms(), 'term'));
@@ -86,7 +85,7 @@ class PhoneticFusionLanguagesTest extends TestCase
     public function testCommonNamesAreNotFlagged(string $language, string $first, string $last): void
     {
         $this->assertTrue(
-            DefamatoryContentReviewer::create(self::CONFIG_DIR, $language)->validateFullName($first, $last)->isValid(),
+            DefamatoryContentReviewer::create(Paths::config(), $language)->validateFullName($first, $last)->isValid(),
             "'{$first} {$last}' no debería marcarse."
         );
     }

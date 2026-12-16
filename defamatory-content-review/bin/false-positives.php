@@ -15,30 +15,21 @@
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use DefamatoryContentReview\Chat\ChatLineReviewer;
+use DefamatoryContentReview\Cli\FrequencyList;
 
 [$language, $list] = [$argv[1] ?? '', $argv[2] ?? ''];
 if ($language === '' || !is_file($list)) {
     fwrite(STDERR, "Uso: php bin/false-positives.php <código> <lista> [N]\n");
     exit(2);
 }
-$limit = max(1, (int) ($argv[3] ?? 50000));
+$limit = max(1, (int) ($argv[3] ?? FrequencyList::DEFAULT_LIMIT));
 $chat = ChatLineReviewer::create(__DIR__ . '/../config', $language);
 $out = STDOUT;
 fputcsv($out, ['rango', 'palabra', 'decision', 'tipos', 'termino']);
 $rank = 0;
 $flagged = 0;
 
-foreach (new SplFileObject($list) as $line) {
-    if (!is_string($line)) {
-        continue;
-    }
-    $word = trim(explode(' ', trim($line))[0]);
-    if ($word === '') {
-        continue;
-    }
-    if (++$rank > $limit) {
-        break;
-    }
+foreach (FrequencyList::words($list, $limit) as $rank => $word) {
     $result = $chat->review($word);
     if ($result->shouldCensor()) {
         $terms = array_unique(array_map(fn(array $m): string => (string) $m['original'], $result->getMatches()));
@@ -47,4 +38,4 @@ foreach (new SplFileObject($list) as $line) {
     }
 }
 
-fwrite(STDERR, sprintf("%s: %d de %d palabras frecuentes se censurarían\n", $language, $flagged, min($rank, $limit)));
+fwrite(STDERR, sprintf("%s: %d de %d palabras frecuentes se censurarían\n", $language, $flagged, $rank));

@@ -2,5 +2,5 @@
 vendor/
 composer.lock
 
-# Los libros que uses de verdad se quedan aquí, fuera del repositorio (la mayoría tiene derechos de autor).
-mis-libros/
+# Los datos dinámicos (tus libros, que casi siempre tienen derechos de autor) se quedan aquí, fuera del repositorio.
+datos/dinamicos/

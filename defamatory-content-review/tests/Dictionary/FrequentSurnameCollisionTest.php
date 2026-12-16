@@ -6,6 +6,7 @@ use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Apellidos y nombres frecuentes que coinciden con un insulto, elegidos con datos de
@@ -43,7 +44,7 @@ class FrequentSurnameCollisionTest extends TestCase
     #[DataProvider('names')]
     public function testIsDetectedAsANameButNeverRejectedAutomatically(string $language, string $name): void
     {
-        $reviewer = DefamatoryContentReviewer::create(__DIR__ . '/../../config', $language);
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), $language);
         $result = $reviewer->validateName($name);
 
         $this->assertFalse($result->isValid(), "«{$name}» debería seguir detectándose");
@@ -54,7 +55,7 @@ class FrequentSurnameCollisionTest extends TestCase
     #[DataProvider('names')]
     public function testAGreetingWithTheNameIsNeverBlockedInTheChat(string $language, string $name): void
     {
-        $chat = ChatLineReviewer::create(__DIR__ . '/../../config', $language);
+        $chat = ChatLineReviewer::create(Paths::config(), $language);
 
         $this->assertNotSame('reject', $chat->review("Hola {$name}, ¿cómo estás?")->getDecision());
     }

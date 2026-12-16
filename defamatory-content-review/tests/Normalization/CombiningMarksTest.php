@@ -5,6 +5,7 @@ namespace Tests\Normalization;
 use DefamatoryContentReview\Chat\{ChatLineReviewer, ChatPatternMatcher, EverydayWords};
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Marcas combinantes: el acento escrito aparte («u» + «́», como lo dejan
@@ -13,15 +14,13 @@ use PHPUnit\Framework\TestCase;
  */
 class CombiningMarksTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     public function testADecomposedAccentDoesNotDodgeTheDictionary(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
 
         $this->assertFalse($reviewer->validateName("Pu\u{301}ta")->isValid());
         $this->assertTrue($reviewer->validateFullName("Jose\u{301}", "Garci\u{301}a")->isValid(), 'un nombre real escrito así sigue siendo válido');
-        $this->assertSame('reject', ChatLineReviewer::create(self::CONFIG_DIR, 'spa')->review("te voy a mata\u{301}r")->getDecision());
+        $this->assertSame('reject', ChatLineReviewer::create(Paths::config(), 'spa')->review("te voy a mata\u{301}r")->getDecision());
     }
 
     public function testEverydayWordsWithMarksAreMasked(): void
@@ -36,7 +35,7 @@ class CombiningMarksTest extends TestCase
     {
         // «सूअरी» («cerda») empieza por «सूअर» («cerdo») y sigue con una vocal que es marca, no letra.
         // «तू» («tú») lo dirige a alguien: sin eso un animal no se censura (ver TargetContext).
-        $result = ChatLineReviewer::create(self::CONFIG_DIR, 'hin')->review('तू सूअर और सूअरी');
+        $result = ChatLineReviewer::create(Paths::config(), 'hin')->review('तू सूअर और सूअरी');
 
         $this->assertSame('तू **** और सूअरी', $result->censored());
     }

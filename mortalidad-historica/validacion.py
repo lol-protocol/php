@@ -1,9 +1,5 @@
 """La validación de todos los CSV de datos/: validar() devuelve los errores y las filas leídas."""
-from comun import (
-    CALIDADES, CAUSAS_DELICADAS, CONFIANZAS, DATOS, ESTADOS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, POR_IDIOMA, RAIZ,
-    RE_FECHA, RESULTADOS_REVISION, cie10_compacto, escritura_coherente, huella,
-    RE_CIE10, RE_ID, RE_MONDO, RE_PAIS, REGIONES, SEXOS, leer_csv,
-)
+from comun import DATOS, leer_csv
 from validacion_base import Errores
 from validacion_catalogos import validar_causas_historicas, validar_causas_modernas, validar_hereditarias, validar_hitos, validar_paises
 from validacion_epidemias import validar_epidemias, validar_modelo, validar_revisiones

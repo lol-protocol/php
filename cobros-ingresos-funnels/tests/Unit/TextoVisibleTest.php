@@ -17,7 +17,7 @@ use PHPUnit\Framework\TestCase;
  * mira identificadores, claves ni columnas (los valores guardados como 'organico' o
  * 'Espanol' quedan sin tilde a proposito: son datos), ni una palabra seguida de "("
  * (el metodo Database::transaccion() en un mensaje), ni los datos de ejemplo del
- * seed y del catalogo de paises (database/migraciones/005_catalogo_de_paises_y_monedas.sql:
+ * seed y del catalogo de paises (datos/estaticos/migraciones/005_catalogo_de_paises_y_monedas.sql:
  * "Belgica", "Ciudad de Mexico", "Suscripcion mensual"), que se escriben sin tildes
  * en todo el conjunto.
  */

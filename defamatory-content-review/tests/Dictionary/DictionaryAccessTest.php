@@ -5,18 +5,17 @@ namespace Tests\Dictionary;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Language\LanguageRegistry;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** WordList a través de $reviewer->languages(): normalización, filtros, estadísticas. */
 class DictionaryAccessTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private DefamatoryContentReviewer $reviewer;
     private LanguageRegistry $registry;
 
     protected function setUp(): void
     {
-        $this->reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
         $this->registry = $this->reviewer->languages()->registry();
     }
 
@@ -67,7 +66,7 @@ class DictionaryAccessTest extends TestCase
 
     public function testEveryDictionaryDeclaresValidRiskTypes(): void
     {
-        $valid = array_keys(require self::CONFIG_DIR . '/risk-categories.php');
+        $valid = array_keys(require Paths::config() . '/risk-categories.php');
 
         foreach ($this->registry->getCodes() as $code) {
             foreach ($this->reviewer->languages()->wordList($code)->getAllWords() as $word) {
@@ -88,7 +87,7 @@ class DictionaryAccessTest extends TestCase
     /** RiskReportBuilder lee la descripción de risk-categories.php: no debe volver a vivir copiada y divergir. */
     public function testReportDescriptionComesFromRiskCategoriesCatalog(): void
     {
-        $catalog = require self::CONFIG_DIR . '/risk-categories.php';
+        $catalog = require Paths::config() . '/risk-categories.php';
         $result = $this->reviewer->validateName('cerda');
         $report = $this->reviewer->getDetailedReport($result, $this->reviewer->decide($result));
 

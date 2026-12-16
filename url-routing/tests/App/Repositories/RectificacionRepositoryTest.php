@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tests\App\Repositories;
 
 use App\Repositories\Genealogy\RectificacionRepository;
-use App\Support\Database;
+use App\Support\Datos\Database;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\TestDatabases;

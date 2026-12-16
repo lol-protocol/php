@@ -1,0 +1,134 @@
+<?php
+declare(strict_types=1);
+
+namespace ChatLibros\Libros;
+
+use ChatLibros\Texto\DetectorDeIdioma;
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Normalizador;
+
+/**
+ * Un libro en texto plano (o EPUB), dividido en pasajes (párrafos) con el capítulo en que están y con
+ * el idioma en que está escrito, o una colección de varios libros (por ejemplo, la obra de un autor)
+ * que se consulta como uno solo.
+ *
+ * Formato que se espera (ver README.md); el archivo puede estar en UTF-8, Windows-1252 o UTF-16
+ * (ver Normalizador::aUtf8):
+ *   - «Título:» y «Autor:» (o «Title:», «Titre:», «Titel:», «标题：»…, en cualquier idioma con perfil) en
+ *     cualquier línea; si faltan, se usan valores genéricos en el idioma del libro.
+ *   - «Idioma: fr» (opcional) dice el idioma; si falta, se detecta por el texto.
+ *   - «# Capítulo …» (o «# Chapter …», una línea que empiece por «Capítulo», «Chapter», «Kapitel»,
+ *     «Глава», «第一章»…) abre un capítulo.
+ *   - Los párrafos se separan con una línea en blanco.
+ *
+ * @phpstan-type Pasaje array{capitulo:string, texto:string}
+ */
+final class Libro
+{
+    /** @deprecated desde 2026-11: el valor por defecto sale de mensaje.sin-titulo del perfil del idioma del libro. */
+    public const TITULO_POR_DEFECTO = 'Libro sin título';
+
+    /** @deprecated desde 2026-11: el valor por defecto sale de mensaje.sin-autor del perfil del idioma del libro. */
+    public const AUTOR_POR_DEFECTO = 'autor desconocido';
+
+    /**
+     * @param list<Pasaje> $pasajes
+     * @param list<string> $obras los títulos de los libros que reúne, si es una colección (vacío en un libro suelto)
+     * @param string $idioma código del perfil de idioma (Idioma::cargar); «und» si no se reconoce
+     */
+    public function __construct(
+        public readonly string $titulo,
+        public readonly string $autor,
+        public readonly array $pasajes,
+        public readonly array $obras = [],
+        public readonly string $idioma = 'es',
+    ) {
+    }
+
+    /**
+     * Un libro con su idioma: el que se dice (si hay un perfil de él) o, si no, el que se detecta por el
+     * texto; y, donde falte el título o el autor, el valor genérico de ese idioma.
+     *
+     * @param list<Pasaje> $pasajes
+     * @param string $codigoDeclarado el código que dice el libro («es», «fr»…), o vacío
+     */
+    public static function armar(string $titulo, string $autor, array $pasajes, string $codigoDeclarado = ''): self
+    {
+        $idioma = Idioma::porCodigo(strtolower($codigoDeclarado));
+        if ($idioma === null) {
+            $muestra = implode(' ', array_column(array_slice($pasajes, 0, 60), 'texto'));
+            $idioma = DetectorDeIdioma::detectar($muestra);
+        }
+        return new self(
+            $titulo !== '' ? $titulo : $idioma->mensaje('sin-titulo'),
+            $autor !== '' ? $autor : $idioma->mensaje('sin-autor'),
+            $pasajes,
+            [],
+            $idioma->codigo,
+        );
+    }
+
+    /**
+     * Varios libros como uno: cada pasaje queda con su capítulo precedido por el título del libro
+     * («Las horas de Tomás — Capítulo 2: La carta»), de modo que toda cita dice de qué libro viene. El
+     * idioma de la colección es el que más libros tienen.
+     *
+     * @param list<Libro> $libros
+     */
+    public static function coleccion(string $titulo, array $libros): self
+    {
+        $pasajes = [];
+        $obras = [];
+        $autores = [];
+        $idiomas = [];
+        foreach ($libros as $libro) {
+            $obras[] = $libro->titulo;
+            $idiomas[$libro->idioma] = ($idiomas[$libro->idioma] ?? 0) + 1;
+            if ($libro->autor !== Idioma::cargar($libro->idioma)->mensaje('sin-autor') && !in_array($libro->autor, $autores, true)) {
+                $autores[] = $libro->autor;
+            }
+            foreach ($libro->pasajes as $pasaje) {
+                $pasajes[] = ['capitulo' => $libro->titulo . ' — ' . $pasaje['capitulo'], 'texto' => $pasaje['texto']];
+            }
+        }
+        arsort($idiomas);
+        $codigo = (string) (array_key_first($idiomas) ?? 'und');
+        $perfil = Idioma::cargar($codigo);
+        $autor = match (true) {
+            $autores === [] => $perfil->mensaje('sin-autor'),
+            count($autores) === 1 => $autores[0],
+            count($autores) <= 3 => implode(', ', array_slice($autores, 0, -1))
+                . ' ' . $perfil->mensaje('y') . ' ' . $autores[count($autores) - 1],
+            default => $perfil->mensaje('varios-autores'),
+        };
+        return new self($titulo, $autor, $pasajes, $obras, $codigo);
+    }
+
+    /** «obra-de_elena» → «Obra de elena»: guiones y guiones bajos a espacios y mayúscula inicial. */
+    public static function nombreLegible(string $nombre, string $porDefecto): string
+    {
+        $nombre = trim(str_replace(['-', '_'], ' ', $nombre));
+        return $nombre === '' ? $porDefecto : mb_strtoupper(mb_substr($nombre, 0, 1)) . mb_substr($nombre, 1);
+    }
+
+    /** Un .epub se lee con Epub; todo lo demás, como texto plano. */
+    public static function desdeArchivo(string $ruta): self
+    {
+        if (preg_match('/\.epub$/i', $ruta)) {
+            return Epub::desdeArchivo($ruta);
+        }
+        return self::desdeTexto(Normalizador::leer($ruta) ?? throw new \RuntimeException("No se pudo leer el libro: $ruta"));
+    }
+
+    /** Un texto plano (con «Título:», «Autor:» y capítulos con «#» o «Capítulo N»). Ver TextoPlano. */
+    public static function desdeTexto(string $texto): self
+    {
+        return TextoPlano::leer($texto);
+    }
+
+    /** Si una línea abre un capítulo según las palabras de todos los idiomas con perfil. Ver TextoPlano. */
+    public static function esEncabezadoDeCapitulo(string $linea): bool
+    {
+        return TextoPlano::abreCapituloEnCualquierIdioma($linea);
+    }
+}

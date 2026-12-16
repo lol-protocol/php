@@ -15,7 +15,7 @@ import java.util.Locale;
 /**
  * Chat en la terminal con un libro (equivale a bin/chat.php):
  *
- *   java -cp out chatlibros.Chat                 # usa ejemplos/muestra.txt
+ *   java -cp out chatlibros.Chat                 # usa datos/estaticos/ejemplos/muestra.txt
  *   java -cp out chatlibros.Chat ruta/libro.txt
  */
 public final class Chat {
@@ -34,7 +34,7 @@ public final class Chat {
         System.setErr(new PrintStream(new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF_8));
         if (args.length > 0 && List.of("-h", "--help", "--ayuda").contains(args[0])) {
             System.out.println("Uso: java -cp <carpeta> chatlibros.Chat [libro.txt]");
-            System.out.println("Sin argumento usa ejemplos/muestra.txt. El port a Java lee un .txt a la vez y sin IA:");
+            System.out.println("Sin argumento usa datos/estaticos/ejemplos/muestra.txt. El port a Java lee un .txt a la vez y sin IA:");
             System.out.println("para EPUB, carpetas de libros, --ia o --estilo usa php bin/chat.php.");
             return;
         }
@@ -44,7 +44,7 @@ public final class Chat {
         if (args.length == 1 && args[0].startsWith("-")) {
             fallar("Opción desconocida: " + args[0] + ". El port a Java solo acepta la ruta de un .txt (--ayuda).");
         }
-        Path ruta = Path.of(args.length > 0 ? args[0] : "ejemplos/muestra.txt");
+        Path ruta = Path.of(args.length > 0 ? args[0] : "datos/estaticos/ejemplos/muestra.txt");
         if (Files.isDirectory(ruta) || ruta.toString().toLowerCase(Locale.ROOT).endsWith(".epub")) {
             fallar("El port a Java lee un .txt a la vez: para un EPUB o una carpeta de libros usa php bin/chat.php.");
         }
@@ -55,7 +55,7 @@ public final class Chat {
         if (libro.pasajes().isEmpty()) {
             fallar("El archivo no tiene texto que leer: " + ruta);
         }
-        // Los sinónimos del idioma del libro (datos/sinonimos/<código>.tsv) y los del libro (<libro>.sinonimos.tsv).
+        // Los sinónimos del idioma del libro (datos/estaticos/sinonimos/<código>.tsv) y los del libro (<libro>.sinonimos.tsv).
         Sinonimos sinonimos = Sinonimos.paraLibro(libro, ruta);
         Conversador conversador = new Conversador(libro, sinonimos);
 

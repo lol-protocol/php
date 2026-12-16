@@ -17,16 +17,28 @@ Cada animación también se puede abrir sola, por ejemplo
 
 ```
 web-animations/
+├── data/
+│   └── catalog.js                     Metadatos de las 36 animaciones (data estática, sin lógica propia
+│                                      más allá de 2 getters)
 ├── src/
 │   ├── animations/
-│   │   ├── index.html                 Galería
-│   │   ├── dashboard-interactive.js   Copiar código y modal de detalles
-│   │   ├── data.js                    Metadatos de las 36 animaciones
+│   │   ├── index.html                 Galería (marcado nada más: ~80 líneas)
+│   │   ├── gallery.css                Estilos exclusivos de la galería
+│   │   ├── gallery-controller.js      Busca/filtra las 36 animaciones y arma las tarjetas
+│   │   ├── dashboard-interactive.js   Modal de detalles y «Copiar iframe»
 │   │   └── animacion-<id>.{html,css,js}
 │   └── helpers/
-│       ├── common.css                 Variables, clases base y keyframes compartidos
-│       ├── common.js                  AnimationToggle, AnimationManager, helpers
+│       ├── common.css                 GENERADO (bin/build-common-css.js) — variables, clases base y keyframes
+│       ├── common.js                  GENERADO (bin/build-common.js) — AnimationToggle, AnimationManager, helpers
+│       ├── common/                    Fuente de los dos de arriba, partida por responsabilidad:
+│       │                              toggles.js, dom.js, physics.js, animation-manager.js,
+│       │                              visuals.js, patterns.js, svg-patterns.js (common.js) y
+│       │                              tokens.css, accessibility.css, base.css, chrome.css,
+│       │                              gradients.css, animations.css (common.css)
 │       └── animation-templates.js     Plantillas para generar animaciones nuevas
+├── bin/
+│   ├── build-common.js                Arma common.js desde src/helpers/common/*.js (--comprobar valida)
+│   └── build-common-css.js            Arma common.css desde src/helpers/common/*.css (--comprobar valida)
 ├── tests/
 │   ├── gallery-metadata.mjs           Test automático: la galería, las páginas y esta tabla cuentan lo mismo
 │   ├── smoke.mjs                      Test automático (corre en CI)
@@ -54,6 +66,19 @@ web-animations/
 arriba). Lo escribe `python3 .github/scripts/manifiesto.py web-animations` (desde la raíz del
 repo); `--comprobar` dice si quedó desactualizado. Las descripciones se conservan entre corridas.
 
+`gallery.css` y `gallery-controller.js` son exclusivos de `index.html` (la galería): ninguna
+`animacion-<id>.*` los carga. No confundirlos con `common.css`/`common.js`, que sí cargan las 36.
+
+`data/` separa la data estática del proyecto (hoy solo `catalog.js`, los metadatos de las 36
+animaciones) del código en `src/`: no tiene lógica propia más allá de dos getters chicos
+(`getAllAnimations`, `getAnimationById`) que leen ese catálogo.
+
+`src/helpers/common.js` y `common.css` son los únicos archivos que las 36 animaciones cargan
+(`<script src="../helpers/common.js">`, `<link href="../helpers/common.css">`): no cambies su
+nombre ni su ruta. Su contenido se escribe desde `src/helpers/common/`; tras tocar algo ahí, `node
+bin/build-common.js` regenera `common.js` y `node bin/build-common-css.js` regenera `common.css`
+(ambos desde `web-animations/`), y `--comprobar` en cada uno dice si quedó desactualizado.
+
 ## Crear una animación
 
 Una página nueva enlaza los helpers con rutas relativas a
@@ -78,8 +103,8 @@ const toggle = new AnimationToggle('.mi-elemento');
 Para animaciones que no se pausan por CSS (loops de física, emisores de
 partículas, secuencias) hay subclases en `common.js`: `ParticleEmitterToggle`
 y `SequenceToggle`, o `AnimationToggle()` sin selector combinado con un
-`AnimationManager`. Después, agregar la entrada en `data.js` para que aparezca
-en la galería.
+`AnimationManager`. Después, agregar la entrada en `data/catalog.js` para que
+aparezca en la galería.
 
 ## Tests
 
@@ -88,9 +113,11 @@ npm ci
 npm test
 ```
 
-`npm test` corre cuatro chequeos y falla si alguno falla. Primero
+`npm test` corre ocho chequeos y falla si alguno falla. Primero `node
+bin/build-common.js --comprobar` y `node bin/build-common-css.js --comprobar` (sin navegador):
+que `common.js` y `common.css` estén al día con sus módulos en `src/helpers/common/`. Después
 `tests/gallery-metadata.mjs` (sin navegador): cada animación se nombra en tres
-lugares, la tarjeta de la galería (`data.js`), la propia página (su `<title>`,
+lugares, la tarjeta de la galería (`data/catalog.js`), la propia página (su `<title>`,
 su encabezado y su descripción) y la tabla de más abajo, y los tres tienen que
 hablar de la misma animación; además, la dificultad de cada tarjeta tiene que
 tener color en el modal de detalles. Después `tests/smoke.mjs` abre las 37

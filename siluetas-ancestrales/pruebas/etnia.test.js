@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generarPersona, generarSVG, ETNIAS, buscarAtuendos, PIELES } from '../src/index.js';
-import { REGIONES, ATUENDOS_POR_ID } from '../src/datos/atuendos.js';
-import { CABELLOS } from '../src/datos/colores.js';
-import { PEINADOS } from '../src/cabeza.js';
-import { medidas } from '../src/cuerpo.js';
-import { luminancia } from '../src/util.js';
+import { REGIONES, ATUENDOS_POR_ID } from '../datos/catalogo/atuendos/index.js';
+import { CABELLOS } from '../datos/catalogo/colores/pieles-cabellos.js';
+import { PEINADOS } from '../src/figura/cabeza/cabeza.js';
+import { medidas } from '../src/figura/cuerpo/cuerpo.js';
+import { luminancia } from '../src/nucleo/color.js';
 
 const media = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const muestra = (opc, n = 60) => Array.from({ length: n }, (_, i) => generarPersona({ ...opc, semilla: i + 1 }));

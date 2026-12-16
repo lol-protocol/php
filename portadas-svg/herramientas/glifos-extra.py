@@ -12,7 +12,7 @@ las letras que tus libros usan. El generador los usa con `--trazos` y con ellos 
     php bin/generar.php --lista=libros.csv --trazos --extra=carpeta/con/mis-glifos
 
 `--lista` lee un CSV (o un JSON) de libros y toma las letras que faltan en los textos. `--extra` es la carpeta
-donde está el .json; sin esa opción se busca en `fuentes/extra/`. Puedes dejar varios .json en la carpeta, uno
+donde está el .json; sin esa opción se busca en `datos/extra/`. Puedes dejar varios .json en la carpeta, uno
 por alfabeto. El .json no se sube al repositorio si la licencia de tu fuente no lo permite.
 
 No hace falta correrlo con texto en latín, griego o cirílico: de eso se encargan las fuentes del proyecto.
@@ -23,7 +23,7 @@ compuesta** por HarfBuzz (el motor que usan los navegadores): sus letras en su s
 El generador pone esas palabras tal cual (y las líneas escritas solo con palabras de derecha a izquierda las invierte):
 
     pip install -r herramientas/requirements.txt
-    python3 herramientas/glifos-extra.py NotoSansArabic-Regular.otf fuentes/extra/arabe.formas.json --formas --lista libros.csv
+    python3 herramientas/glifos-extra.py NotoSansArabic-Regular.otf datos/extra/arabe.formas.json --formas --lista libros.csv
 
 El archivo se llama `*.formas.json`. Una palabra que no esté en él no se dibuja, así que hay que volver a correr el
 script cuando cambien los textos.
@@ -38,7 +38,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from comun import RAIZ, UNIDADES, anchos, contorno_svg
+from comun import UNIDADES, anchos, contorno_svg
 from fontTools.ttLib import TTFont
 
 
@@ -53,7 +53,7 @@ def letras_de(origen: Path) -> str:
 
 
 def cubiertas() -> set[int]:
-    """Las letras que ya tienen las fuentes del proyecto, según datos/anchos.json."""
+    """Las letras que ya tienen las fuentes del proyecto, según datos/tablas/anchos.json."""
     datos = anchos()
     codigos: set[int] = set()
     for estilos in datos["caras"].values():

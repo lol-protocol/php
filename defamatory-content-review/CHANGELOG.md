@@ -12,6 +12,31 @@
   `review/nld.csv` y `review/pol.csv`. `PendingPatternsTest` comprueba que no se aplican y que, activados,
   reconocen las acusaciones y dejan pasar las frases corrientes.
 
+### Cambiado
+
+- **El límite de 100 líneas de código también vigila `js/` y `public/`**: `FileSizeLimitTest` sólo miraba los
+  `.php` de `src/`, `tests/`, `examples/` y `bin/`, y `js/tests/limit-repeated-letters.test.js` tenía 131. Se parte
+  en `limit-repeated-letters.test.js` (el recorte, sin campo de texto) y `attach.test.js` (el enganche al campo), con
+  el campo falso compartido en `js/tests/support/fake-input.js`. Mismas 18 pruebas de JS.
+- **Pruebas ordenadas**: `tests/Support/Paths.php` da las rutas de `config/` y de `tests/fixtures/` (82 archivos de prueba
+  armaban cada uno la suya con `__DIR__ . '/../../config'`); `tests/Chat/` (32 archivos sueltos) se reparte en `Topics/`,
+  `Patterns/`, `Evasion/` y `Vocabulary/`, además de `Inflection/`; y cinco pruebas de flexión con nombre por
+  orden de llegada se renombran por lo que prueban (`DeclensionTest` → `RegularDeclensionTest`, `DeclensionMoreTest` →
+  `FinnishArabicHindiTagalogTest`, `DutchBulgarianTest` → `DutchBulgarianAdjectivesTest`, `GermanicTurkishInflectionTest` →
+  `GermanDutchTurkishFormsTest`, `IcelandicRomanianTest` → `IcelandicRomanianArabicTest`). Mismas 2.476 pruebas.
+- **`src/Chat/Inflection/` ordenado en tres carpetas** (eran 40 archivos sueltos): la base queda en la carpeta,
+  las 26 clases por idioma pasan a `Languages/` y los ayudantes (`*Verbs`, `ArabicPlurals`, `FinnishGradation`) a
+  `Support/`, como ya hacía `Phonetic/Folders/`. Cambian los espacios de nombres (`Chat\Inflection\Languages\…`,
+  `Chat\Inflection\Support\…`); `InflectionLanguages::classFor()` y `TopicInflector` no cambian. Ningún proyecto de
+  fuera de la carpeta usa esas clases. Solo mover y ajustar `use`: mismas pruebas, mismas formas.
+- **`Cli\FrequencyList`**: la lectura de las listas de frecuencias (FrequencyWords) vivía repetida en
+  `bin/false-positives.php`, `bin/review-sheets.php` y `bin/inflection-check.php`; ahora es un helper
+  (`words()` con rango, `ranks()`), con `FrequencyListTest`. Salida de los tres scripts idéntica (comprobada
+  con md5 sobre una lista de 3.000 palabras). De paso, `inflection-check` ya usa los mismos criterios de
+  palabra y de límite que los otros dos.
+- **`NordicInflection`** trae los plurales y la terminación del adjetivo que compartían `DanishInflection` y
+  `NorwegianInflection` (copias idénticas); el sueco los redefine. Mismas formas que antes (medido con UniMorph).
+
 ### Corregido
 
 - **`WordListScanner::stripInsideWord()` con bytes que no son UTF-8** lanzaba `TypeError` (`preg_replace` con `/u` devuelve

@@ -44,19 +44,19 @@ jobs:
         with:
           node-version: '22'
 
-      # Calendarios, signos, fases, la exactitud contra JPL Horizons (datos/referencia-horizons.json, de punta a punta con
-      # ΔT y solo del modelo) y la lógica de la página (js/pagina.js).
+      # Calendarios, signos, fases, la exactitud contra JPL Horizons (datos/estatico/referencia-horizons.json, de punta a punta
+      # con ΔT y solo del modelo) y la lógica de la página (js/pagina.js).
       - name: Pruebas
-        run: node --test 'pruebas/*.test.js'
+        run: node --test 'pruebas/js/*.test.js'
 
-      # js/datos.js se copia de datos/modelo.json y datos/vectores.json sale de js/efemerides.js:
+      # datos/generado/modelo.js se copia de datos/estatico/modelo.json y datos/generado/vectores.json sale de js/efemerides.js:
       # si alguien cambia uno y no regenera, falla aqui.
-      - name: js/datos.js y datos/vectores.json al dia
-        run: node generar.js --comprobar
+      - name: datos/generado/ al dia
+        run: node herramientas/generar.js --comprobar
 
       # El script que saca las tablas del JPL (herramientas/tablas-jpl.py), con una pagina armada desde el propio modelo: la CI no sale a internet.
       - name: Script de las tablas del JPL
-        run: python3 -I -m unittest discover -s pruebas -p 'test_*.py'
+        run: python3 -I -m unittest discover -s pruebas/herramientas -p 'test_*.py'
 
   navegador:
     name: Efemérides (Chromium)
@@ -89,7 +89,7 @@ jobs:
       # index.html en Chromium: calcula, muestra los avisos, no pide nada a la red ni guarda nada, y axe-core
       # (claro y oscuro, a 1200 y a 320 px) no encuentra violaciones.
       - name: La pagina en el navegador
-        run: node pruebas/navegador.js
+        run: node pruebas/navegador/pagina.js
 
   php:
     name: "Efemérides: port a PHP ${{ matrix.php-version }}"
@@ -110,7 +110,7 @@ jobs:
           coverage: none
           tools: phpstan:2.1
 
-      # Compara el port con datos/vectores.json (las respuestas de JS) y con JPL Horizons.
+      # Compara el port con datos/generado/vectores.json (las respuestas de JS) y con JPL Horizons.
       - name: Pruebas del port a PHP
         working-directory: efemerides/php
         run: php pruebas/ejecutar.php

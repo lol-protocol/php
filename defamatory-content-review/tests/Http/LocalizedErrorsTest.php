@@ -4,14 +4,13 @@ namespace Tests\Http;
 
 use DefamatoryContentReview\Http\ModerationEndpoint;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 class LocalizedErrorsTest extends TestCase
 {
-    private const CONFIG = __DIR__ . '/../../config';
-
     public function testAcceptLanguageNegotiationPicksTheHeaviestAvailable(): void
     {
-        $endpoint = new ModerationEndpoint(self::CONFIG);
+        $endpoint = new ModerationEndpoint(Paths::config());
 
         $this->assertSame('por', $endpoint->negotiateLocale('pt-BR,pt;q=0.9,en;q=0.8'));
         $this->assertSame('por', $endpoint->negotiateLocale('en;q=0.1, pt;q=0.9'));
@@ -28,19 +27,19 @@ class LocalizedErrorsTest extends TestCase
     {
         $dir = sys_get_temp_dir() . '/msgs-' . bin2hex(random_bytes(4));
         mkdir($dir . '/messages', 0777, true);
-        copy(self::CONFIG . '/messages/spa.php', $dir . '/messages/spa.php');
+        copy(Paths::config() . '/messages/spa.php', $dir . '/messages/spa.php');
         file_put_contents($dir . '/messages/eng.php', "<?php return ['error.metodo_no_permitido' => 'Custom.'];");
         foreach (['supported-languages.php', 'language-families.php'] as $f) {
-            copy(self::CONFIG . '/' . $f, $dir . '/' . $f);
+            copy(Paths::config() . '/' . $f, $dir . '/' . $f);
         }
 
         $this->assertSame('Custom.', (new ModerationEndpoint($dir))->handle('GET', '', 'application/json', 'eng')['body']['error']['message']);
-        $this->assertSame('Use POST.', (new ModerationEndpoint(self::CONFIG))->handle('GET', '', 'application/json', 'eng')['body']['error']['message']);
+        $this->assertSame('Use POST.', (new ModerationEndpoint(Paths::config()))->handle('GET', '', 'application/json', 'eng')['body']['error']['message']);
     }
 
     public function testEndpointErrorsComeInTheRequestedLanguage(): void
     {
-        $endpoint = new ModerationEndpoint(self::CONFIG);
+        $endpoint = new ModerationEndpoint(Paths::config());
 
         $this->assertSame('Use POST.', $endpoint->handle('GET', '', 'application/json', 'eng')['body']['error']['message']);
         $this->assertSame('Usa POST.', $endpoint->handle('GET', '')['body']['error']['message']);

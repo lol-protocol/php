@@ -5,7 +5,7 @@ namespace Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/** Regla del proyecto: ningún archivo de lógica supera 100 líneas de código, sin contar las vacías ni las de comentario (los diccionarios de config/ quedan exentos). */
+/** Regla del proyecto: ningún archivo de lógica (PHP o JS) supera 100 líneas de código, sin contar las vacías ni las de comentario (los diccionarios de config/ quedan exentos). */
 class FileSizeLimitTest extends TestCase
 {
     private const MAX_LINES = 100;
@@ -15,11 +15,11 @@ class FileSizeLimitTest extends TestCase
     {
         $root = dirname(__DIR__);
         $cases = [];
-        foreach (['src', 'tests', 'examples', 'bin'] as $dir) {
+        foreach (['src', 'tests', 'examples', 'bin', 'public', 'js'] as $dir) {
             $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("{$root}/{$dir}", \FilesystemIterator::SKIP_DOTS));
             foreach ($files as $file) {
                 $path = substr($file->getPathname(), strlen($root) + 1);
-                if ($file->getExtension() === 'php' && !str_starts_with($path, 'tests/fixtures/')) {
+                if (in_array($file->getExtension(), ['php', 'js'], true) && !str_starts_with($path, 'tests/fixtures/')) {
                     $cases[$path] = [$file->getPathname()];
                 }
             }

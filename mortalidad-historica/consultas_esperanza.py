@@ -1,6 +1,6 @@
 """Consultas de esperanza de vida y supervivencia por país, año, edad y sexo."""
 import functools
-from comun import IDIOMAS, REGIONES, SEXOS, filas_csv, normalizar
+from comun import SEXOS, filas_csv
 
 
 @functools.cache

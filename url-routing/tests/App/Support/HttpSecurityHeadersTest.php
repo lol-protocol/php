@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\HttpSecurityHeaders;
+use App\Support\Seguridad\HttpSecurityHeaders;
 use PHPUnit\Framework\TestCase;
 
 class HttpSecurityHeadersTest extends TestCase

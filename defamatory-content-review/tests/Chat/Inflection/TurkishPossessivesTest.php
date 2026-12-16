@@ -6,6 +6,7 @@ use DefamatoryContentReview\Chat\ChatLineReviewer;
 use DefamatoryContentReview\Chat\Inflection\TopicInflector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** Posesivos del turco y los casos que se les añaden (TurkishInflection), medidos contra UniMorph. */
 class TurkishPossessivesTest extends TestCase
@@ -35,7 +36,7 @@ class TurkishPossessivesTest extends TestCase
 
     public function testEverydayWordsThatCollideWithPossessivesPassThrough(): void
     {
-        $chat = ChatLineReviewer::create(__DIR__ . '/../../../config', 'tur');
+        $chat = ChatLineReviewer::create(Paths::config(), 'tur');
 
         foreach (['katılım', 'katılımı', 'katılımın', 'kadınsın', 'kadınsınız', 'kadinsin', 'kadinsiniz'] as $word) {
             $this->assertSame('approve', $chat->review("bu $word iyi")->getDecision(), $word);

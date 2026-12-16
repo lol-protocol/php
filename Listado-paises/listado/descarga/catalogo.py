@@ -1,0 +1,69 @@
+"""Qué se baja y de dónde: cada fuente, fijada por commit (salvo las que no tienen versiones fijas)."""
+import urllib.parse
+
+RAW = "https://raw.githubusercontent.com"
+CO2 = f"{RAW}/owid/co2-data/382ee6c662b0ece26e111f263b44c029afad7787"
+OWID = f"{RAW}/owid/owid-datasets/6155d4ca1ea14ef30e753010a25521eeb416e8a2/datasets"
+SG = f"{RAW}/open-numbers/ddf--gapminder--systema_globalis/ee190605fdec9d1c35c38e18e869a400a5818fe6/countries-etc-datapoints"
+FT = f"{RAW}/open-numbers/ddf--gapminder--fasttrack/dee8978535ee563526704d2793497f8537280469/countries_etc_datapoints"
+WDI = f"{RAW}/datasets/world-development-indicators/4ebec5a2273f531ba238a34dbe440394dc5a6c4b"
+POBLACION_BM = f"{RAW}/datasets/population/d4b1a4a9a17e2123baf0ef119de05bceced1ab1b/data/population.csv"
+UD_AUTOMATIZACION = f"{RAW}/UniversalDependencies/docs-automation/dd6111b95cfe7a5c012bf62d0ea406323f0e232c"
+UD_VERSION = "2.18"
+MASAKHAPOS = f"{RAW}/masakhane-io/masakhane-pos/376f4161f0425584d4bd7664122b56fa026926d3/data"
+MASAKHAPOS_LENGUAS = ["bam", "bbj", "ewe", "fon", "hau", "ibo", "kin", "lug", "luo", "mos",
+                      "nya", "pcm", "sna", "swa", "tsn", "twi", "wol", "xho", "yor", "zul"]
+COMMON_CRAWL = f"{RAW}/commoncrawl/cc-crawl-statistics/ea9a79ea09b492cd2a0afcafbe93daf8fee45564/plots/languages.csv"
+# El grapher de Our World in Data y la API del Banco Mundial no tienen versiones fijas: fuentes.sha256 guarda la que se usó.
+POBLACION_OWID = ("https://ourworldindata.org/grapher/population.csv"
+                  "?v=1&csvType=full&useColumnShortNames=true")
+CORRUPCION_OWID = ("https://ourworldindata.org/grapher/ti-corruption-perception-index.csv"
+                   "?v=1&csvType=full&useColumnShortNames=true")
+# La API del Banco Mundial tampoco tiene versiones fijas.
+NATALIDAD_BM = ("https://api.worldbank.org/v2/country/all/indicator/SP.DYN.CBRT.IN"
+                "?format=json&per_page=20000&date=1960:2025")
+NATURAL_EARTH = (f"{RAW}/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19"
+                 "/geojson/ne_50m_admin_0_countries.geojson")
+
+
+def owid(nombre):
+    return f"{OWID}/{urllib.parse.quote(nombre)}/{urllib.parse.quote(nombre)}.csv"
+
+
+def gapminder(base, indicador, por):
+    return f"{base}/ddf--datapoints--{indicador}--by--{por}--time.csv"
+
+
+# archivo local -> URL
+FIJAS = {
+    "owid-co2-data.csv": f"{CO2}/owid-co2-data.csv",
+    "poblacion-owid.csv": POBLACION_OWID,
+    "maddison-2020.csv": owid("Maddison Project Database 2020 (Bolt and van Zanden (2020))"),
+    "hyde-regiones.csv": owid("Global Population by Region with projections - HYDE (2016) & UN (2017)"),
+    "clio-infra.csv": owid("Population (Clio-infra (2016)), with Island of Ireland (Rep. + Northern)"),
+    "natalidad-gapminder.csv": gapminder(SG, "crude_birth_rate_births_per_1000_population", "geo"),
+    "idh-gapminder.csv": gapminder(SG, "hdi_human_development_index", "geo"),
+    "alfabetizacion-gapminder.csv": gapminder(SG, "literacy_rate_adult_total_percent_of_people_ages_15_and_above", "geo"),
+    "internet-gapminder.csv": gapminder(SG, "internet_users", "geo"),
+    "poblacion-gapminder.csv": gapminder(SG, "total_population_with_projections", "geo"),
+    "fecundidad-gapminder.csv": gapminder(FT, "children_per_woman_total_fertility", "country"),
+    "pib-ppa-gapminder.csv": gapminder(FT, "gdp_pcap", "country"),
+    "emigrantes-gapminder.csv": gapminder(FT, "emigrant_n", "country"),
+    "libertad-gapminder.csv": gapminder(FT, "freedstatus_fh", "country"),
+    "democracia-gapminder.csv": gapminder(FT, "demox_eiu", "country"),
+    "corrupcion-owid.csv": CORRUPCION_OWID,
+    "pib-pc.csv": f"{WDI}/indicators/ny.gdp.pcap.cd/data.csv",
+    "population.csv": POBLACION_BM,
+    "natalidad-bm.json": NATALIDAD_BM,
+    "codes_and_flags.yaml": f"{UD_AUTOMATIZACION}/codes_and_flags.yaml",
+    "releases.json": f"{UD_AUTOMATIZACION}/valdan/releases.json",
+    "languages.csv": COMMON_CRAWL,
+    "ne_50m_admin_0_countries.geojson": NATURAL_EARTH,
+    **{f"masakhane-pos/{lengua}/{parte}.txt": f"{MASAKHAPOS}/{lengua}/{parte}.txt"
+       for lengua in MASAKHAPOS_LENGUAS for parte in ("train", "dev", "test")},
+}
+
+
+def fuentes_ud(treebanks):
+    """Los stats.xml de los treebanks de UD de la versión UD_VERSION, que salen de su lista de la versión."""
+    return {f"ud-stats/{t}.xml": f"{RAW}/UniversalDependencies/{t}/r{UD_VERSION}/stats.xml" for t in treebanks}

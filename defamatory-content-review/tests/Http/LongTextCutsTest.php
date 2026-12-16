@@ -6,6 +6,7 @@ use DefamatoryContentReview\Chat\ChatLineResult;
 use DefamatoryContentReview\Http\LongText;
 use DefamatoryContentReview\Http\ModerationEndpoint;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Lo que cae sobre un corte de LongText: antes, por los dos huecos que deja partir, se
@@ -13,8 +14,6 @@ use PHPUnit\Framework\TestCase;
  */
 class LongTextCutsTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** Sólo se cortaba en el espacio ASCII: con otros separadores el corte partía el insulto en «pu» | «ta». */
     public function testAnyKindOfSpaceIsACutPoint(): void
     {
@@ -43,7 +42,7 @@ class LongTextCutsTest extends TestCase
     public function testWhatAPieceAlreadyHoldsIsNotCountedAgain(): void
     {
         $text = self::endingAt(1990 - mb_strlen('hijo de puta'), ' ') . 'hijo de puta ' . str_repeat('casa ', 400);
-        $response = (new ModerationEndpoint(self::CONFIG_DIR))->handle('POST', (string) json_encode(['text' => $text]));
+        $response = (new ModerationEndpoint(Paths::config()))->handle('POST', (string) json_encode(['text' => $text]));
 
         $this->assertSame(['hijo de puta'], array_column($response['body']['matches'], 'term'));
     }
@@ -64,7 +63,7 @@ class LongTextCutsTest extends TestCase
 
     private function decide(string $text): string
     {
-        return (new ModerationEndpoint(self::CONFIG_DIR))->handle('POST', (string) json_encode(['text' => $text]))['body']['decision'];
+        return (new ModerationEndpoint(Paths::config()))->handle('POST', (string) json_encode(['text' => $text]))['body']['decision'];
     }
 
     /** Relleno inocente de $length caracteres que termina en $space. */

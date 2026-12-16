@@ -1,0 +1,22 @@
+"""Pruebas de Listado-paises. Uso, desde esta carpeta: python3 -m unittest -v pruebas
+
+Solo biblioteca estándar. Usan series sintéticas con resultado calculado a mano; no tocan los
+CSV del proyecto (las pruebas de main() trabajan en una carpeta temporal). Cada módulo prueba una
+parte; este archivo los reúne para que `python3 -m unittest pruebas` los corra todos.
+`pruebas/navegador/` (Chromium con Playwright) no se importa aquí: lo corre pruebas_navegador.py.
+"""
+from pruebas.comun import AyudantesComunes
+from pruebas.exportes import Exportes
+from pruebas.generador import GeneradorDeTablas
+from pruebas.poblacion import CargaYCalculo, InterpolacionYNacimientos, NatalidadRegional
+from pruebas.preparacion_columnas import ColumnasPreparadas
+from pruebas.preparacion_series import SeriesDePoblacion
+from pruebas.preparar_datos import PrepararDatosDePuntaAPunta
+from pruebas.preparar_lenguas import PrepararLenguasDePuntaAPunta
+from pruebas.sugerencias import Sugerencias
+from pruebas.validacion import OrdenYTextos, ValidacionDeFilas
+
+__all__ = [
+    "AyudantesComunes", "Exportes", "GeneradorDeTablas", "CargaYCalculo", "InterpolacionYNacimientos",
+    "NatalidadRegional", "ColumnasPreparadas", "SeriesDePoblacion", "PrepararDatosDePuntaAPunta",
+    "PrepararLenguasDePuntaAPunta", "Sugerencias", "OrdenYTextos", "ValidacionDeFilas"]

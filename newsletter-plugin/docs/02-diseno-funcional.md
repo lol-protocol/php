@@ -14,7 +14,7 @@ Describe qué hace el plugin con firmas que no dependen del lenguaje (el lenguaj
 - **Renderizador** de plantilla por segmento.
 - **Adaptador de correo:** `MailSender` del host, que envía por el proveedor externo, el encargado (decidido el 2-dic-2026).
 - **Regla sensible** y **adaptador de notificaciones** (solo Conce).
-- **Preferencias de aviso** (solo Conce): guardan si cada destinatario apagó los avisos sensibles y si el titular activó el aviso a sus familiares.
+- **Preferencias de aviso** (solo Conce): guardan si cada destinatario apagó los avisos sensibles y si cada titular activó el aviso a sus familiares.
 - **Recepción de la clasificación de cambios sensibles**, que el host entrega con el evento. El submódulo `defamatory-content-review/` no se consulta desde el plugin.
 - **Scheduler:** cron horario (UTC) en ambas plataformas. En Conce evalúa las ventanas de cada usuario; en POS solo envía el día 15 a las 09:00, hora de Santiago (docs/01, §7).
 - **Registro** de envíos y eventos.
@@ -74,7 +74,7 @@ Almacenamiento propio por integración, en un PostgreSQL propio del plugin, que 
 - **Acumular contenido:** el proveedor encola novedades.
 - **Enviar ventana:** si hay ítems y la ventana venció, se arma y envía el correo.
 - **Invitar a un familiar:** cuando el titular activa el aviso a su familia, cada familiar con cuenta recibe una invitación por el adaptador de notificaciones **[PROPUESTA]** y queda `invitado` hasta que acepte o rechace.
-- **Detectar cambio sensible:** registro, evaluación y, si corresponde, notificación a cada destinatario que no haya apagado los avisos: titular, persona afectada y, si el titular lo activó, sus familiares con cuenta que aceptaron. Es independiente de la suscripción al boletín.
+- **Detectar cambio sensible:** registro, evaluación y, si corresponde, notificación a cada destinatario que no haya apagado los avisos: titulares, persona afectada y, si un titular lo activó, sus familiares con cuenta que aceptaron. Es independiente de la suscripción al boletín.
 
 ---
 

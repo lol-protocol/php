@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generarPersona, generarSVG, POSE_FIRME, poseAleatoria } from '../src/index.js';
-import { medidas, piernaLado, brazoLado, trazoMano, trazoCuello, deformar } from '../src/cuerpo.js';
-import { crearAzar } from '../src/util.js';
+import { medidas, piernaLado, brazoLado, trazoMano, trazoCuello, deformar } from '../src/figura/cuerpo/cuerpo.js';
+import { crearAzar } from '../src/nucleo/azar.js';
 
 test('por defecto la pose es casual y cambia con la semilla; con la misma semilla es igual', () => {
   const poses = Array.from({ length: 60 }, (_, i) => JSON.stringify(generarPersona({ semilla: i }).cuerpo.pose));

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\Container;
+use App\Support\Nucleo\Container;
 use PHPUnit\Framework\TestCase;
 
 class ContainerTest extends TestCase

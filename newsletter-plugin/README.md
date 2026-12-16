@@ -2,7 +2,7 @@
 
 Plugin reutilizable que envía el boletín de cada plataforma. Se integra a una plataforma a la vez, de forma independiente, y tiene un core común con dos estrategias de programación: ventana por usuario en Conce y fecha fija (día 15 de cada mes) en Plataforma POS.
 
-> **Estado: borrador de diseño v0.1.** No hay código, pruebas ni CI. El stack es PHP 8.3 plano con PDO y un PostgreSQL propio del plugin. No se implementa hasta resolver las decisiones pendientes de [`docs/05-riesgos-y-pendientes.md`](docs/05-riesgos-y-pendientes.md).
+> **Estado: borrador de diseño v0.1.** No hay código del plugin; sí hay un comprobador de coherencia de los documentos (ver «Comprobar los documentos»). El stack es PHP 8.3 plano con PDO y un PostgreSQL propio del plugin. No se implementa hasta resolver las decisiones pendientes de [`docs/05-riesgos-y-pendientes.md`](docs/05-riesgos-y-pendientes.md).
 
 ## Qué hay aquí
 
@@ -20,3 +20,14 @@ Plugin reutilizable que envía el boletín de cada plataforma. Se integra a una 
 | [`docs/gantt/`](docs/gantt/) | Escenarios de uso de Conce y POS, y el calendario de implementación de Conce. |
 
 Los supuestos van marcados como **[SUPUESTO]** en los documentos. Ninguno debe implementarse como definitivo sin validación.
+
+## Comprobar los documentos
+
+Los documentos se citan entre sí por número (decisión N, fila N, pregunta N) y repiten tablas del modelo. Para que no se desordenen hay un comprobador en PHP 8.3, sin dependencias, desde esta carpeta:
+
+```
+php bin/comprobar-docs.php     # sale con 1 si algo no cuadra
+php pruebas/ejecutar.php       # pruebas del comprobador, con documentos de ejemplo
+```
+
+Comprueba: numeración sin huecos, referencias cruzadas que existan, tablas del modelo con plazo y registro, términos de decisiones reemplazadas, y que la nota «Quedan abiertas» de `docs/00` coincida con las filas abiertas. Una comprobación nueva es una clase en `src/Comprobaciones/` que implementa `Comprobacion` y se suma en `Comprobador::comprobaciones()`. Hoy no tiene workflow de CI propio.

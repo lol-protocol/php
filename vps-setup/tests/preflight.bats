@@ -7,6 +7,8 @@ setup() {
     printf 'ID=ubuntu\nVERSION_ID="24.04"\n' > "$BATS_TEST_TMPDIR/os-release"
     export OS_RELEASE="$BATS_TEST_TMPDIR/os-release" SSH_CONNECTION="198.51.100.7 50000 203.0.113.9 22"
     ram 4000; disco 50
+    # apt: hermetico (el espejo de la maquina que corre los tests no debe influir); sin archivos = espejo desconocido
+    export APT_SOURCES="$BATS_TEST_TMPDIR/no-hay-ubuntu.sources" APT_SOURCES_LIST="$BATS_TEST_TMPDIR/no-hay-sources.list"
     make_stub ss 'for p in $BUSY; do [[ "$*" == *":$p "* ]] && printf "State Recv-Q Send-Q Local Address:Port Peer\nLISTEN 0 128 0.0.0.0:$p 0.0.0.0:*\n"; done; exit 0'
 }
 
@@ -67,7 +69,8 @@ pre()   { run bash "$VPS_DIR/00-preflight.sh" "$@"; }
     [[ "$output" == *"[OK]    el puerto 80 lo usa nginx"* ]]; [[ "$output" == *"[OK]    el puerto 443 lo usa nginx"* ]]
 }
 
-@test "sin acceso a los repositorios de Ubuntu es FALLA; sin Let's Encrypt solo un aviso" {
+@test "sin acceso a los repositorios de Ubuntu es FALLA (si el espejo es conocido); sin Let's Encrypt solo un aviso" {
+    printf 'Types: deb\nURIs: http://espejo.example/ubuntu/\n' > "$APT_SOURCES"
     make_stub curl 'case "$*" in *ifconfig.me*) echo 203.0.113.9 ;; *letsencrypt*) echo 000 ;; *) echo 200 ;; esac'
     pre; [ "$status" -eq 0 ]; [[ "$output" == *"[AVISO] no se alcanza Let's Encrypt"* ]]; [[ "$output" == *"[OK]    los repositorios de Ubuntu"* ]]
     make_stub curl 'case "$*" in *ifconfig.me*) echo 203.0.113.9 ;; *) echo 000 ;; esac'
@@ -151,4 +154,23 @@ elif [[ "$*" == *":443 "* ]]; then printf "State Recv-Q\nLISTEN 0 128 0.0.0.0:44
     [[ "$output" == *"[AVISO] 900 MB de RAM"* ]]
     ram 650; pre
     [ "$status" -eq 1 ]
+}
+
+@test "espejo desconocido que no responde: AVISO (no FALLA); mirror+file: y sources.list se resuelven al espejo real" {
+    make_stub curl 'echo "$*" >> "$BATS_TEST_TMPDIR/curl.log"; case "$*" in *ifconfig.me*) echo 203.0.113.9 ;; *) echo 000 ;; esac'
+    pre
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"[AVISO] no pude saber que espejo usa apt"* ]]
+    [[ "$output" != *"[FALLA]"* ]]
+    printf 'http://azure.archive.example/ubuntu/\tpriority:1\nhttp://otro.example/ubuntu/\n' > "$BATS_TEST_TMPDIR/apt-mirrors.txt"
+    printf 'Types: deb\nURIs: mirror+file:%s\n' "$BATS_TEST_TMPDIR/apt-mirrors.txt" > "$APT_SOURCES"
+    : > "$BATS_TEST_TMPDIR/curl.log"
+    pre
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"[FALLA] no se alcanzan los repositorios de Ubuntu (http://azure.archive.example/ubuntu/)"* ]]
+    grep -q 'azure.archive.example' "$BATS_TEST_TMPDIR/curl.log"
+    rm "$APT_SOURCES"
+    printf 'deb [arch=amd64] http://viejo.example/ubuntu noble main\n' > "$APT_SOURCES_LIST"
+    pre
+    [[ "$output" == *"(http://viejo.example/ubuntu)"* ]]
 }

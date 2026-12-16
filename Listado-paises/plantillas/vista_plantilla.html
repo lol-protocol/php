@@ -1,0 +1,53 @@
+<title>Listado de países</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<!-- Plantilla de vista.html: generar_tabla.py reemplaza los datos (/*DATOS*/ y /*MAPA*/). -->
+<style>
+/*ARCHIVO estilos.css*/
+</style>
+
+<div class="pagina">
+  <header class="cabecera">
+    <h1>Listado de países</h1>
+    <p class="bajada" id="bajada"></p>
+    <div class="selector" role="radiogroup" aria-label="Índice">
+      <input type="radio" name="modo" id="modo-gen" value="gen" checked><label for="modo-gen">Genealogía · IG × IO</label>
+      <input type="radio" name="modo" id="modo-pos" value="pos"><label for="modo-pos">Etiquetador POS · IL × IP local</label>
+    </div>
+    <div class="resumen" id="resumen"></div>
+  </header>
+
+  <figure class="mapa" style="margin:0">
+    <svg id="svg" viewBox="0 -245 1000 440" role="img" aria-label="Mapa de prioridad por país">
+      <defs>
+        <pattern id="rayas" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" style="fill: var(--excluido)"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" style="stroke: var(--rayado); stroke-width: 1.4"></line>
+        </pattern>
+      </defs>
+      <g id="capa-paises"></g>
+      <g id="capa-marcas"></g>
+    </svg>
+    <div class="tip" id="tip" hidden></div>
+    <figcaption class="leyenda" id="leyenda"></figcaption>
+  </figure>
+
+  <div class="filtros">
+    <input type="search" id="buscar" placeholder="Buscar país, lengua o comentario" aria-label="Buscar">
+    <select id="region" aria-label="Región"><option value="">Todas las regiones</option></select>
+    <label><input type="checkbox" id="ver-excluidos" checked> Mostrar excluidos</label>
+    <label title="Países cuyo índice se aparta de lo que predicen sus datos (sugerencias_indices.md)"><input type="checkbox" id="solo-desvios"> Solo ≠ datos</label>
+    <select id="escenario" aria-label="Escenario de ranking"></select>
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+
+  <div class="tabla"><table id="tabla"><thead></thead><tbody></tbody></table></div>
+
+  <p class="pie" id="pie"></p>
+</div>
+
+<script>
+/*ARCHIVO comportamiento.js*/
+</script>

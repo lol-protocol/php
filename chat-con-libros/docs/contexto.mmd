@@ -18,9 +18,9 @@ flowchart LR
     end
 
     libro[("Libro: .txt (UTF-8) o .epub<br/>o carpeta con varios = colección")]
-    muestra[("ejemplos/muestra*.txt<br/>el mismo cuento inventado<br/>en 9 idiomas")]
-    personales[("mis-libros/<br/>fuera del repositorio")]
-    sin[("datos/sinonimos/&lt;código&gt;.tsv<br/>datos/idiomas/*.tsv")]
+    muestra[("datos/estaticos/ejemplos/muestra*.txt<br/>el mismo cuento inventado<br/>en 9 idiomas")]
+    personales[("datos/dinamicos/mis-libros/<br/>fuera del repositorio")]
+    sin[("datos/estaticos/sinonimos/&lt;código&gt;.tsv<br/>datos/estaticos/idiomas/*.tsv")]
     anthropic{{"API de Anthropic<br/>(Claude)"}}
 
     persona -- "pregunta" --> web

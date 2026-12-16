@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\SessionManager;
+use App\Support\Seguridad\SessionManager;
 use PHPUnit\Framework\TestCase;
 
 class SessionManagerTest extends TestCase

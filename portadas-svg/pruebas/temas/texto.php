@@ -2,29 +2,15 @@
 
 declare(strict_types=1);
 
-/** Pruebas de el texto (ajuste, escapes, geometría de la maqueta) y el SVG. Las funciones auxiliares están en ../ayudas.php. */
+use PortadasSvg\Dibujo\Disposicion;
+use PortadasSvg\Dibujo\Plantilla;
+use PortadasSvg\Dibujo\Svg;
+use PortadasSvg\Salida\Generador;
+use PortadasSvg\Texto\MedidorFijo;
+use PortadasSvg\Texto\Texto;
 
-use PortadasSvg\Adornos\Adorno;
-use PortadasSvg\Adornos\Generico;
-use PortadasSvg\Adornos\Motivo;
-use PortadasSvg\Anchos;
-use PortadasSvg\Archivos;
-use PortadasSvg\Catalogo;
-use PortadasSvg\Cli;
-use PortadasSvg\Color;
-use PortadasSvg\Degradado;
-use PortadasSvg\FactorFijo;
-use PortadasSvg\Fuentes;
-use PortadasSvg\Generador;
-use PortadasSvg\Libro;
-use PortadasSvg\Lista;
-use PortadasSvg\Medidas;
-use PortadasSvg\Nombres;
-use PortadasSvg\Numeros;
-use PortadasSvg\Plantilla;
-use PortadasSvg\Rectangulo;
-use PortadasSvg\Svg;
-use PortadasSvg\Texto;
+/** Pruebas de el texto (ajuste, escapes, geometría de la maqueta) y el SVG. Las funciones auxiliares están en ../ayudas/. */
+
 
 return [
     'Svg::n quita ceros sobrantes y el signo de -0' => function (): void {
@@ -39,9 +25,9 @@ return [
     },
 
     'Texto::envolver parte por palabras y respeta los párrafos' => function (): void {
-        igual(['uno', 'dos', 'tres'], Texto::envolver('uno dos tres', 5.0, 1.0, new FactorFijo(1.0)));
-        igual(['a b', '', 'c'], Texto::envolver("a b\n\nc", 20.0, 1.0, new FactorFijo(1.0)));
-        igual([], Texto::envolver('', 20.0, 1.0, new FactorFijo(1.0)));
+        igual(['uno', 'dos', 'tres'], Texto::envolver('uno dos tres', 5.0, 1.0, new MedidorFijo(1.0)));
+        igual(['a b', '', 'c'], Texto::envolver("a b\n\nc", 20.0, 1.0, new MedidorFijo(1.0)));
+        igual([], Texto::envolver('', 20.0, 1.0, new MedidorFijo(1.0)));
     },
 
     'Svg::lineas conserva las líneas en blanco con un espacio de no ruptura' => function (): void {
@@ -49,26 +35,26 @@ return [
     },
 
     'Texto::envolver corta las palabras más largas que la línea' => function (): void {
-        igual(['abc', 'def', 'gh'], Texto::envolver('abcdefgh', 3.0, 1.0, new FactorFijo(1.0)));
+        igual(['abc', 'def', 'gh'], Texto::envolver('abcdefgh', 3.0, 1.0, new MedidorFijo(1.0)));
     },
 
     'Texto::ajustar baja el tamaño hasta que el texto cabe' => function (): void {
         // Una línea de «hola» a 7,4 mm ocupa 7,4 × 1,35 = 9,99 mm; a 7,6 mm ocuparía 10,26 mm.
-        $ajuste = Texto::ajustar('hola', 100.0, 10.0, 10.0, 5.0, new FactorFijo(0.5), 1.35);
+        $ajuste = Texto::ajustar('hola', 100.0, 10.0, 10.0, 5.0, new MedidorFijo(0.5), 1.35);
         aproximado(7.4, $ajuste['tamano']);
         igual(['hola'], $ajuste['lineas']);
     },
 
     'Texto::ajustar recorta con «…» si ni al mínimo cabe' => function (): void {
-        $ajuste = Texto::ajustar('uno dos tres cuatro cinco seis', 5.0, 1.0, 1.0, 1.0, new FactorFijo(1.0), 1.35);
+        $ajuste = Texto::ajustar('uno dos tres cuatro cinco seis', 5.0, 1.0, 1.0, 1.0, new MedidorFijo(1.0), 1.35);
         aproximado(1.0, $ajuste['tamano']);
         igual(['uno…'], $ajuste['lineas']);
     },
 
     'Texto::unaLinea reduce el tamaño o recorta' => function (): void {
-        aproximado(4.0, Texto::unaLinea('Ana', 100.0, 4.0, 2.0, new FactorFijo(0.5))['tamano']);
+        aproximado(4.0, Texto::unaLinea('Ana', 100.0, 4.0, 2.0, new MedidorFijo(0.5))['tamano']);
 
-        $largo = Texto::unaLinea(str_repeat('a', 100), 10.0, 4.0, 2.0, new FactorFijo(0.5));
+        $largo = Texto::unaLinea(str_repeat('a', 100), 10.0, 4.0, 2.0, new MedidorFijo(0.5));
         aproximado(2.0, $largo['tamano']);
         igual(str_repeat('a', 9) . '…', $largo['texto']);
     },
@@ -82,14 +68,14 @@ return [
 
     'Texto::unaLinea descuenta el espaciado entre letras' => function (): void {
         // Cuatro letras con 1 mm de espaciado en 10 mm: a tamaño 1,5 cada letra ocupa 1,5 + 1 = 2,5 mm.
-        aproximado(1.5, Texto::unaLinea('ABCD', 10.0, 4.0, 1.0, new FactorFijo(1.0), 1.0)['tamano']);
+        aproximado(1.5, Texto::unaLinea('ABCD', 10.0, 4.0, 1.0, new MedidorFijo(1.0), 1.0)['tamano']);
     },
 
     'Ningún texto se sale de su panel, con textos largos y en las dos plantillas' => function (): void {
         $fuera = [];
         foreach (librosParaGeometria() as $libro) {
             $plantilla = Plantilla::crear($libro->plantilla);
-            $medidas = new Medidas($libro);
+            $medidas = new Disposicion($libro);
             foreach (cajasDeTexto($plantilla->dibujar($libro, $medidas), $plantilla) as $caja) {
                 $panel = panelDe($medidas, $caja, $libro);
                 if ($panel === null || !dentro($caja, $panel)) {
@@ -107,7 +93,7 @@ return [
                 $libro = libroDeEjemplo(['plantilla' => $plantilla, 'titulo' => $titulo, 'subtitulo' => 'SUBTITULO-PRUEBA']);
                 $plantillaObjeto = Plantilla::crear($plantilla);
                 $cajas = array_filter(
-                    cajasDeTexto($plantillaObjeto->dibujar($libro, new Medidas($libro), 'portada'), $plantillaObjeto),
+                    cajasDeTexto($plantillaObjeto->dibujar($libro, new Disposicion($libro), 'portada'), $plantillaObjeto),
                     static fn (array $caja): bool => !$caja['girado'],
                 );
                 $tituloCaja = null;
@@ -151,7 +137,7 @@ return [
 
     'El título se reparte en líneas parejas sin cambiar cuántas son' => function (): void {
         // Llenando cada línea hasta el borde saldría «El arte de la» y «guerra».
-        $medida = new FactorFijo(1.0);
+        $medida = new MedidorFijo(1.0);
         igual(['El arte de la', 'guerra'], Texto::envolver('El arte de la guerra', 14.0, 1.0, $medida));
         igual(['El arte de', 'la guerra'], Texto::ajustar('El arte de la guerra', 14.0, 10.0, 1.0, 1.0, $medida, 1.35, true)['lineas']);
         // Con una sola línea, o sin pedir el reparto, no cambia nada.

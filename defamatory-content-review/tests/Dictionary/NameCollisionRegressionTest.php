@@ -4,6 +4,7 @@ namespace Tests\Dictionary;
 
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Apellidos reales que en algún momento se rechazaron en automático por
@@ -16,8 +17,6 @@ use PHPUnit\Framework\TestCase;
  */
 class NameCollisionRegressionTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<string,array{string,string,string}> */
     public static function realSurnamesProvider(): array
     {
@@ -37,7 +36,7 @@ class NameCollisionRegressionTest extends TestCase
     /** @dataProvider realSurnamesProvider */
     public function testRealSurnameNeverAutoRejects(string $lang, string $first, string $last): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, $lang);
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), $lang);
         $result = $reviewer->validateFullName($first, $last);
 
         $this->assertNotSame(

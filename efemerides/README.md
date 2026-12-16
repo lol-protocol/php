@@ -8,25 +8,43 @@ Dónde estaban el Sol, la Luna y los siete planetas (de Mercurio a Neptuno) en u
 - **El calendario lo elige quien la usa, en cada fecha:** juliano o gregoriano, con conversión entre los dos, y con la opción de «el año empezaba el 25 de marzo» (estilo antiguo) para los documentos ingleses de antes de 1752.
 - **Avisa cuando un signo es dudoso:** si un astro está más cerca del límite de su signo que la incertidumbre del cálculo, lo marca (`dudoso`) y dice qué signo hay al otro lado.
 - **La fecha no sale del navegador.** El cálculo en JavaScript corre en la máquina de quien lo abre, sin red y sin guardar nada, así que sirve también para personas vivas.
-- JS y PHP, con **las mismas respuestas**: JS es la fuente de verdad, genera `datos/vectores.json` y el port a PHP lo repite.
+- JS y PHP, con **las mismas respuestas**: JS es la fuente de verdad, genera `datos/generado/vectores.json` y el port a PHP lo repite.
 
 ## Manifiesto: qué es cada archivo
 
 La lista de archivos, con lo que hace cada uno, sus líneas, su lenguaje y versión, su calidad (0 a 100) y sus marcas, está en [`manifiesto.tsv`](manifiesto.tsv) (una fila por archivo, columnas separadas por tabuladores: se abre en cualquier hoja de cálculo). Lo escribe la herramienta común del repositorio, `.github/scripts/manifiesto.py`: `python3 .github/scripts/manifiesto.py efemerides` (desde la raíz) lo actualiza conservando las descripciones, y con `--comprobar` dice si quedó viejo. Qué mide y cómo se calcula la calidad: `.github/scripts/manifiesto/calidad.py`. No está en la CI.
 
-Por dónde empezar:
+Por dónde empezar (cada carpeta tiene una sola clase de cosas: datos fijos, datos generados, código, herramientas y pruebas):
 
-- `js/efemerides.js`: el cálculo. `php/src/Efemerides.php` es su port.
-- `js/pagina.js`: la lógica de la página (leer, validar, calcular, redactar), sin tocar el DOM; `index.html` solo pinta lo que sale de ahí.
-- `datos/modelo.json`: las tablas, constantes e incertidumbres que usa (la fuente de verdad); `js/datos.js` y `datos/vectores.json` se **generan** de él.
-- `herramientas/`: `horizontes.py` rehace la referencia de JPL Horizons y `tablas-jpl.py` saca las tablas del JPL (ver «Pruebas»). `herramientas/manifiesto.js` es el manifiesto anterior de este módulo: está `@deprecated` (ver su cabecera) y se deja como referencia.
+```
+efemerides/
+├── index.html, css/pagina.css   la página de demostración (solo marcado y estilos)
+├── datos/
+│   ├── estatico/                lo que se edita o se captura: modelo.json (la fuente de verdad) y referencia-horizons.json
+│   └── generado/                lo que escribe herramientas/generar.js: modelo.js (la copia del modelo para el navegador) y vectores.json
+├── js/
+│   ├── efemerides.js            la fachada del cálculo (el objeto Efemerides)
+│   ├── nucleo/                  el cálculo, un módulo por tema: constantes, calendario, tiempo, planetas, luna, zodiaco,
+│   │                            estilo-antiguo, posiciones y posiciones-de-una-fecha
+│   ├── pagina.js, pagina/       la lógica de la página sin DOM (leer, validar, calcular, redactar)
+│   └── interfaz.js              lo único que toca el DOM
+├── php/src/                     el port a PHP: Efemerides.php (fachada) y Nucleo/ (una clase por módulo de js/nucleo/)
+├── php/pruebas/                 las pruebas del port: ejecutar.php, ayudas.php y casos/
+├── herramientas/                generar.js (con generar/), horizontes.py, tablas-jpl.py y manifiesto.js (@deprecated)
+└── pruebas/                     js/ (node --test), navegador/ (Chromium) y herramientas/ (Python)
+```
+
+- `js/efemerides.js` junta lo que calcula cada módulo de `js/nucleo/`; `php/src/Efemerides.php` es su port, con una clase de `php/src/Nucleo/` por cada módulo.
+- `js/pagina.js` junta `js/pagina/`: la lógica de la página (leer, validar, calcular, redactar), sin tocar el DOM; `index.html` y `js/interfaz.js` solo pintan lo que sale de ahí. Se carga con una etiqueta `<script>` por archivo porque la página se abre desde el disco, sin servidor ni empaquetador.
+- `datos/estatico/modelo.json`: las tablas, constantes e incertidumbres que usa (la fuente de verdad); `datos/generado/modelo.js` y `datos/generado/vectores.json` se **generan** de él.
+- `herramientas/`: `horizontes.py` rehace la referencia de JPL Horizons y `tablas-jpl.py` saca las tablas del JPL (ver «Pruebas»); son un solo archivo cada uno porque se corren con `python3 -I`, que no deja importar los archivos de al lado. `herramientas/manifiesto.js` es el manifiesto anterior de este módulo: está `@deprecated` (ver su cabecera) y se deja como referencia.
 
 ## Uso
 
 ### JavaScript
 
 ```js
-const E = require('./js/efemerides.js');          // en el navegador: <script src="js/datos.js"> y <script src="js/efemerides.js">, y window.Efemerides
+const E = require('./js/efemerides.js');          // en el navegador: los <script> de index.html, y window.Efemerides
 
 // Con hora y huso (el instante exacto):
 const p = E.posicionesDeUnaFecha(1987, 1, 27, 'gregoriano', { hora: 14.5, zona: -5 });
@@ -72,7 +90,7 @@ Las personas vivas son datos personales: **la fecha de nacimiento de una persona
 
 ## Cómo se calcula
 
-- **Planetas:** los *elementos keplerianos aproximados* del JPL de la NASA (E. M. Standish y J. G. Williams): la Tabla 1 entre 1800 y 2050, y la Tabla 2 (con sus términos extra para Júpiter a Neptuno) fuera de ese tramo. Se resuelve la ecuación de Kepler, se pasa a la eclíptica de J2000, se resta la Tierra (baricentro Tierra-Luna) y se suma la precesión para llegar a la longitud tropical de la fecha. Las tablas están en `datos/modelo.json`, copiadas del documento del JPL sin redondear.
+- **Planetas:** los *elementos keplerianos aproximados* del JPL de la NASA (E. M. Standish y J. G. Williams): la Tabla 1 entre 1800 y 2050, y la Tabla 2 (con sus términos extra para Júpiter a Neptuno) fuera de ese tramo. Se resuelve la ecuación de Kepler, se pasa a la eclíptica de J2000, se resta la Tierra (baricentro Tierra-Luna) y se suma la precesión para llegar a la longitud tropical de la fecha. Las tablas están en `datos/estatico/modelo.json`, copiadas del documento del JPL sin redondear.
 - **Sol:** el opuesto de la posición de la Tierra, con el mismo método.
 - **Luna:** los 32 términos mayores de la serie de Meeus (*Astronomical Algorithms*, cap. 47), los mismos que ya usa `signos-zodiacales/`.
 - **Tiempo:** la fecha se toma en tiempo universal (UT); se pasa a tiempo terrestre con ΔT, la parábola de largo plazo de Morrison y Stephenson (−20 + 32·t² segundos, t en siglos desde 1820).
@@ -92,7 +110,7 @@ Se midió contra **JPL Horizons** (la efeméride de referencia del JPL, que este
 | 1800 a 2050 (83) | 0,02 | 0,02 | 0,02 | 0,02 | 0,02 | 0,14 | 0,21 | 0,03 | 0,02 |
 | después de 2050 (14) | 0,02 | 0,01 | 0,02 | 0,04 | 0,04 | 0,21 | 0,33 | 0,32 | 0,08 |
 
-El peor caso de toda la muestra es la Luna antes de 1000 a. C. (0,61°); el de los planetas, Saturno y Urano (0,41°). Una prueba fija un tope por cuerpo y tramo, y otra exige que ninguno pase de 1°. Esa tabla es el error **del modelo solo**, con la referencia en tiempo terrestre (TT). El error **de punta a punta**, desde el tiempo universal (UT) que se escribe en una fecha, incluye además a ΔT: se midió pidiendo a Horizons las mismas fechas en UT, y el máximo de cada tramo, con holgura, es la **incertidumbre declarada** que usa el código (`incertidumbre_grados` en `datos/modelo.json`, función `incertidumbre`):
+El peor caso de toda la muestra es la Luna antes de 1000 a. C. (0,61°); el de los planetas, Saturno y Urano (0,41°). Una prueba fija un tope por cuerpo y tramo, y otra exige que ninguno pase de 1°. Esa tabla es el error **del modelo solo**, con la referencia en tiempo terrestre (TT). El error **de punta a punta**, desde el tiempo universal (UT) que se escribe en una fecha, incluye además a ΔT: se midió pidiendo a Horizons las mismas fechas en UT, y el máximo de cada tramo, con holgura, es la **incertidumbre declarada** que usa el código (`incertidumbre_grados` en `datos/estatico/modelo.json`, función `incertidumbre`):
 
 | Hasta el año | Sol | Luna | Mercurio | Venus | Marte | Júpiter | Saturno | Urano | Neptuno |
 |---|---|---|---|---|---|---|---|---|---|
@@ -121,29 +139,29 @@ Una prueba exige que, en las 157 fechas, cada cuerpo quede dentro de su incertid
 Desde esta carpeta:
 
 ```
-node --test 'pruebas/*.test.js'
-node generar.js --comprobar
-python3 -I -m unittest discover -s pruebas -p 'test_*.py'
+node --test 'pruebas/js/*.test.js'
+node herramientas/generar.js --comprobar
+python3 -I -m unittest discover -s pruebas/herramientas -p 'test_*.py'
 php php/pruebas/ejecutar.php
 cd php && phpstan analyse            # nivel 8, ver php/phpstan.neon.dist
-NODE_PATH=$(npm root -g) node pruebas/navegador.js   # Playwright y axe-core; Chromium
+NODE_PATH=$(npm root -g) node pruebas/navegador/pagina.js   # Playwright y axe-core; Chromium
 ```
 
-La CI corre todo: JS en Node 22, el script de las tablas, la página en Chromium, y PHP en 8.1, 8.3 y 8.4 con PHPStan 2.1. PHPStan pasa sin errores hasta el nivel 8 sobre `php/src` y `php/pruebas`; el nivel 9 da unos 240 avisos por leer el modelo de un JSON, y subirlo pide declarar esa forma. Las pruebas cubren: los ejemplos del libro de Meeus para el día juliano, la reforma de 1582, que fecha → día → fecha sea la identidad en todo el rango, los años bisiestos de cada calendario, el año 0, equinoccios y solsticios de 2000, la luna nueva y llena de enero de 2000 y un eclipse total de Sol (1999-08-11), los límites de cada signo y de cada fase, la exactitud contra Horizons (del modelo solo y de punta a punta), el cruce con retroceso de Mercurio, el margen de cúspide, el estilo antiguo, la lógica de la página (`pruebas/pagina.test.js`), y que PHP dé lo mismo que JS en los vectores. Los controles negativos (quitar la precesión, cruzar los calendarios, estropear un elemento, la incertidumbre de un cuerpo, el muestreo cada hora o la guarda del zodiaco sideral) hacen fallar entre una y ocho pruebas; los de PHP, las comprobaciones contra los vectores.
+La CI corre todo: JS en Node 22, el script de las tablas, la página en Chromium, y PHP en 8.1, 8.3 y 8.4 con PHPStan 2.1. PHPStan pasa sin errores hasta el nivel 8 sobre `php/src` y `php/pruebas`; el nivel 9 da unos 240 avisos por leer el modelo de un JSON, y subirlo pide declarar esa forma. Las pruebas cubren: los ejemplos del libro de Meeus para el día juliano, la reforma de 1582, que fecha → día → fecha sea la identidad en todo el rango, los años bisiestos de cada calendario, el año 0, equinoccios y solsticios de 2000, la luna nueva y llena de enero de 2000 y un eclipse total de Sol (1999-08-11), los límites de cada signo y de cada fase, la exactitud contra Horizons (del modelo solo y de punta a punta), el cruce con retroceso de Mercurio, el margen de cúspide, el estilo antiguo, la lógica de la página (`pruebas/js/pagina-fecha.test.js` y `pruebas/js/pagina-calcular.test.js`), y que PHP dé lo mismo que JS en los vectores. Los controles negativos (quitar la precesión, cruzar los calendarios, estropear un elemento, la incertidumbre de un cuerpo, el muestreo cada hora o la guarda del zodiaco sideral) hacen fallar entre una y ocho pruebas; los de PHP, las comprobaciones contra los vectores.
 
-`generar.js` falla con código 2 ante un argumento que no conoce, en vez de escribir los archivos sin avisar.
+`herramientas/generar.js` falla con código 2 ante un argumento que no conoce, en vez de escribir los archivos sin avisar.
 
 **Rehacer lo que viene de fuera** (necesita red; lo corre una persona, no la CI):
 
-- `python3 -I herramientas/horizontes.py` rehace la referencia de Horizons (`datos/referencia-horizons.json`): las mismas 157 fechas (salen de una semilla fija), leídas como TT y como UT.
-- `python3 -I herramientas/tablas-jpl.py [--comprobar]` saca las Tablas 1, 2a y 2b de la página del JPL y reescribe `tabla1` y `tabla2` de `datos/modelo.json` sin tocar lo demás; con `--comprobar` solo dice si coinciden (sale con 1 si no). Después, `node generar.js`. La CI lo prueba sin red, con una página armada desde el propio modelo (`pruebas/test_tablas_jpl.py`).
+- `python3 -I herramientas/horizontes.py` rehace la referencia de Horizons (`datos/estatico/referencia-horizons.json`): las mismas 157 fechas (salen de una semilla fija), leídas como TT y como UT.
+- `python3 -I herramientas/tablas-jpl.py [--comprobar]` saca las Tablas 1, 2a y 2b de la página del JPL y reescribe `tabla1` y `tabla2` de `datos/estatico/modelo.json` sin tocar lo demás; con `--comprobar` solo dice si coinciden (sale con 1 si no). Después, `node herramientas/generar.js`. La CI lo prueba sin red, con una página armada desde el propio modelo (`pruebas/herramientas/test_tablas_jpl.py`).
 
-La página (`index.html`) se prueba en Chromium con Playwright y axe-core (`pruebas/navegador.js`): que calcule, que aparezca la casilla del estilo antiguo solo cuando toca, los avisos de cúspide, los mensajes de error, que no haga ninguna petición ni guarde nada (ni `localStorage`, ni cookies), que la consola quede limpia, y cero violaciones de axe-core en claro y oscuro, a 1200 y a 320 px, sin desborde.
+La página (`index.html`) se prueba en Chromium con Playwright y axe-core (`pruebas/navegador/pagina.js`, con un escenario por archivo en `escenarios/`): que calcule, que aparezca la casilla del estilo antiguo solo cuando toca, los avisos de cúspide, los mensajes de error, que no haga ninguna petición ni guarde nada (ni `localStorage`, ni cookies), que la consola quede limpia, y cero violaciones de axe-core en claro y oscuro, a 1200 y a 320 px, sin desborde.
 
 ## Decisiones
 
 - **Aproximado, no exacto.** Se pidió ±1°; un cálculo de precisión de segundos de arco necesitaría las series completas (VSOP87, ELP/MPP02), que pesan cientos de kilobytes y no cambian el signo en casi ningún caso. Hace falta saber a qué hora nació una persona antes de que importe la diferencia.
-- **Sin dependencias**, y los datos fuera del código: cambiar una tabla es cambiar `datos/modelo.json` y correr `node generar.js`.
+- **Sin dependencias**, y los datos fuera del código: cambiar una tabla es cambiar `datos/estatico/modelo.json` y correr `node herramientas/generar.js`.
 - **Una sola fuente de verdad:** JS genera los vectores y PHP los repite, como `signos-zodiacales/` (allí, Python). Una prueba separada compara a PHP con Horizons, sin pasar por JS, para que un error de JS no se cuele en los dos.
 - **Todo en español.** La página y los nombres de los astros están en español; los nombres en los 30 idiomas de `signos-zodiacales/` no están todavía.
 - **Los ids de los signos** son los de `signos-zodiacales/` (`aries`, `tauro`, `geminis`…, sin tildes); una prueba comprueba que el orden coincida si esa carpeta está al lado.

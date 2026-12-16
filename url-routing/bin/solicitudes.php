@@ -31,8 +31,8 @@ declare(strict_types=1);
 
 use App\Repositories\Genealogy\EntregaRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
-use App\Support\Config;
-use App\Support\Database;
+use App\Support\Nucleo\Config;
+use App\Support\Datos\Database;
 
 require __DIR__ . '/../vendor/autoload.php';
 

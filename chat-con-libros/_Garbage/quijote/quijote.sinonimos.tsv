@@ -1,5 +1,5 @@
-# Sinónimos y alias del Quijote: quien pregunta por uno encuentra los otros. Se suman a datos/sinonimos/es.tsv
-# porque el archivo se llama como el libro (ejemplos/quijote.txt). Una línea por grupo.
+# Sinónimos y alias del Quijote: quien pregunta por uno encuentra los otros. Se suman a datos/estaticos/sinonimos/es.tsv
+# porque el archivo se llama como el libro (datos/estaticos/ejemplos/quijote.txt). Una línea por grupo.
 rocinante, rocín, caballo
 rucio, asno, jumento
 dulcinea, aldonza, toboso

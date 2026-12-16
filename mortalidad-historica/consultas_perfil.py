@@ -1,7 +1,7 @@
 """Consultas del perfil de supervivencia: probabilidades, supervivientes esperados y edades de muerte."""
 import functools
 import modelo
-from comun import IDIOMAS, REGIONES, SEXOS, filas_csv, normalizar
+from comun import SEXOS
 from consultas_esperanza import _periodo_que_cubre, _periodos_de_esperanza
 
 

@@ -71,14 +71,14 @@ final class ReadmeNombraLoQueHayTest extends TestCase
     {
         $readme = self::readme();
         $sinNombrar = [];
-        foreach (self::nombresDe('database/migraciones/*.sql') as $archivo) {
+        foreach (self::nombresDe('datos/estaticos/migraciones/*.sql') as $archivo) {
             $numero = substr($archivo, 0, 3);
             if (preg_match('/(?<!\d)' . $numero . '(?!\d)/', $readme) !== 1) {
                 $sinNombrar[] = $archivo;
             }
         }
 
-        self::assertSame([], $sinNombrar, 'migraciones que el README no menciona: sumala al resumen de «database/»');
+        self::assertSame([], $sinNombrar, 'migraciones que el README no menciona: sumala al resumen de «datos/»');
     }
 
     public function testElReadmeNoNombraArchivosDeSrcQueYaNoExisten(): void

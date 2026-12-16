@@ -1,8 +1,7 @@
 """Validación de los catálogos: países, causas y hitos del registro civil."""
 from comun import (
-    CALIDADES, CAUSAS_DELICADAS, CONFIANZAS, DATOS, ESTADOS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, POR_IDIOMA, RAIZ,
-    RE_FECHA, RESULTADOS_REVISION, cie10_compacto, escritura_coherente, huella,
-    RE_CIE10, RE_ID, RE_MONDO, RE_PAIS, REGIONES, SEXOS, leer_csv,
+    CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, escritura_coherente, RE_CIE10, RE_MONDO, RE_PAIS,
+    REGIONES,
 )
 from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer
 

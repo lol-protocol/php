@@ -21,11 +21,11 @@ final class PruebasIdiomas {
                 && Idioma.porCodigo("und") != null && Idioma.todos().stream().map(Idioma::codigo).toList().equals(Idioma.CODIGOS));
         comprobar("un código sin perfil da el genérico, y uno que no es un código, null", Idioma.cargar("fi").codigo().equals("und")
                 && Idioma.porCodigo("../etc") == null && Idioma.porCodigo("") == null);
-        comprobar("plegar quita las marcas de las lenguas con alfabeto latino", Normaliza.texto("Ñandú, Straße, Łódź, ångström, ø, œuvre").equals("nandu, strasse, lodz, angstrom, o, oeuvre"));
+        comprobar("plegar quita las marcas de las lenguas con alfabeto latino", Normalizador.texto("Ñandú, Straße, Łódź, ångström, ø, œuvre").equals("nandu, strasse, lodz, angstrom, o, oeuvre"));
         comprobar("plegar une la forma compuesta y la descompuesta de una letra",
-                Normaliza.texto("café").equals(Normaliza.texto("café")) && Normaliza.texto("café").equals("cafe"));
-        comprobar("plegar pliega la ё rusa a е y deja la й", Normaliza.texto("Ёлка и ЙОГУРТ").equals("елка и йогурт"));
-        comprobar("plegar no toca el chino ni el japonés", Normaliza.texto("钟表匠 トマス").equals("钟表匠 トマス"));
+                Normalizador.texto("café").equals(Normalizador.texto("café")) && Normalizador.texto("café").equals("cafe"));
+        comprobar("plegar pliega la ё rusa a е y deja la й", Normalizador.texto("Ёлка и ЙОГУРТ").equals("елка и йогурт"));
+        comprobar("plegar no toca el chino ni el japonés", Normalizador.texto("钟表匠 トマス").equals("钟表匠 トマス"));
         comprobar("es: plural y terminaciones, como siempre", terminos("es", "los relojeros esperaban claramente").equals(List.of("relojero", "esper", "clara")));
         comprobar("en: plural, -ed, -ing, -ies y consonante doble", terminos("en", "stopped running stories walking boxes").equals(List.of("stop", "run", "story", "walk", "box")));
         comprobar("fr: la elisión y las palabras vacías", terminos("fr", "l'horloger et les horloges").equals(List.of("horlog", "horlog")));
@@ -40,14 +40,14 @@ final class PruebasIdiomas {
         comprobar("tokeniza el cirílico y el griego (letras Unicode), no solo a-z", Idioma.generico().palabras("Привет, мир! Γεια σου").equals(List.of("привет", "мир", "γεια", "σου")));
         Map<String, String> detectados = new LinkedHashMap<>();
         for (String c : Idioma.CODIGOS) {
-            detectados.put(c, Idioma.detectar(Files.readString(raiz.resolve("ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt")), StandardCharsets.UTF_8)).codigo());
+            detectados.put(c, DetectorDeIdioma.detectar(Files.readString(raiz.resolve("datos/estaticos/ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt")), StandardCharsets.UTF_8)).codigo());
     }
     comprobar("detecta el idioma de cada cuento de ejemplo", detectados.entrySet().stream().allMatch(e -> e.getKey().equals(e.getValue())), detectados.toString());
     comprobar("un texto en un idioma sin perfil, o vacío, es «und»",
-            Idioma.detectar("Ukkoset kävelivät hiljaa satamaan, ja lapset nauroivat kelloseppä Tomásille.").codigo().equals("und")
-            && Idioma.detectar("").codigo().equals("und") && Idioma.detectar("1234 5678 --- !!!").codigo().equals("und"));
-    comprobar("detecta aunque el texto sea corto", Idioma.detectar("Where was the sister and what did she write in her letter?").codigo().equals("en")
-            && Idioma.detectar("Où était la sœur et que disait-elle dans sa lettre ?").codigo().equals("fr"));
+            DetectorDeIdioma.detectar("Ukkoset kävelivät hiljaa satamaan, ja lapset nauroivat kelloseppä Tomásille.").codigo().equals("und")
+            && DetectorDeIdioma.detectar("").codigo().equals("und") && DetectorDeIdioma.detectar("1234 5678 --- !!!").codigo().equals("und"));
+    comprobar("detecta aunque el texto sea corto", DetectorDeIdioma.detectar("Where was the sister and what did she write in her letter?").codigo().equals("en")
+            && DetectorDeIdioma.detectar("Où était la sœur et que disait-elle dans sa lettre ?").codigo().equals("fr"));
     }
 
     static void libroPorIdioma() throws Exception {
@@ -74,7 +74,7 @@ final class PruebasIdiomas {
         muestras = new LinkedHashMap<>();
         conversadores = new LinkedHashMap<>();
         for (String c : Idioma.CODIGOS) {
-            Path ruta = raiz.resolve("ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt"));
+            Path ruta = raiz.resolve("datos/estaticos/ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt"));
             Libro l = Libro.desdeArchivo(ruta);
             muestras.put(c, l);
             conversadores.put(c, new Conversador(l, Sinonimos.paraLibro(l, ruta)));
@@ -119,7 +119,7 @@ final class PruebasIdiomas {
 
     static void evaluacionPorIdioma() throws Exception {
         Map<String, List<String[]>> porLibro = new LinkedHashMap<>();
-        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/evaluacion-idiomas.tsv"))) {
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion-idiomas.tsv"))) {
             porLibro.computeIfAbsent(campos[0], k -> new ArrayList<>()).add(new String[] {campos[1], campos[2]});
     }
     int peor = 8;
@@ -148,7 +148,7 @@ final class PruebasIdiomas {
 
     static void vectoresEntreIdiomas() throws Exception {
         int frases = 0;
-        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores-idiomas.tsv"))) {
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores-idiomas.tsv"))) {
             frases++;
             String obtenidos = String.join(" ", Idioma.cargar(campos[0]).terminos(campos[1]));
             comprobar(campos[0] + ": «" + campos[1].substring(0, Math.min(30, campos[1].length())) + "…»", obtenidos.equals(campos[2]), "obtuve «" + obtenidos + "»");
@@ -156,7 +156,7 @@ final class PruebasIdiomas {
     comprobar("el archivo de frases tiene 28 filas", frases == 28, String.valueOf(frases));
     int preguntasLibros = 0;
     Map<String, Libro> librosVectores = new LinkedHashMap<>();
-    for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores-libros.tsv"))) {
+    for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores-libros.tsv"))) {
         if (c[0].equals("@libro")) {
             Libro l = Libro.desdeArchivo(raiz.resolve(c[1]));
             librosVectores.put(c[1], l);
@@ -174,7 +174,7 @@ final class PruebasIdiomas {
             comprobar(c[1] + " «" + c[2] + "» → pasaje " + c[3] + ", puntaje " + c[4], false, "obtuve " + mejor.pasaje() + ", " + puntaje);
         }
     }
-    comprobar("las " + preguntasLibros + " preguntas de pruebas/vectores-libros.tsv dan el mismo pasaje y puntaje", preguntasLibros == 64, String.valueOf(preguntasLibros));
+    comprobar("las " + preguntasLibros + " preguntas de pruebas/datos/vectores-libros.tsv dan el mismo pasaje y puntaje", preguntasLibros == 64, String.valueOf(preguntasLibros));
     }
 
     static void preguntasEnOtroIdioma() throws Exception {
@@ -190,23 +190,23 @@ final class PruebasIdiomas {
                 && Equivalencias.desdeTexto("# nada\n\n").traducir(List.of("carta"), "es", "en").isEmpty());
         comprobar("las líneas con un código de idioma desconocido se saltan",
                 Equivalencias.desdeTexto("es:carta\tzz:xx\ten:letter\n").traducir(List.of("carta"), "es", "en").equals(List.of("let")));
-        comprobar("una pregunta en el idioma del libro no tiene idiomas candidatos", Idioma.candidatas("¿Qué decía la carta?", Idioma.cargar("es")).isEmpty()
-                && Idioma.candidatas("Where was the quay?", Idioma.cargar("en")).isEmpty());
+        comprobar("una pregunta en el idioma del libro no tiene idiomas candidatos", DetectorDeIdioma.candidatas("¿Qué decía la carta?", Idioma.cargar("es")).isEmpty()
+                && DetectorDeIdioma.candidatas("Where was the quay?", Idioma.cargar("en")).isEmpty());
         comprobar("una pregunta en inglés sobre un libro en español tiene a «en» como candidato",
-                Idioma.candidatas("What did the letter say?", Idioma.cargar("es")).stream().anyMatch(i -> i.codigo().equals("en")));
+                DetectorDeIdioma.candidatas("What did the letter say?", Idioma.cargar("es")).stream().anyMatch(i -> i.codigo().equals("en")));
         comprobar("ideogramas solos son chinos o japonés: el que no es el del libro",
-                codigos(Idioma.candidatas("信上说了什么？", Idioma.cargar("ja"))).equals(List.of("zh"))
-                && codigos(Idioma.candidatas("信上说了什么？", Idioma.cargar("zh"))).equals(List.of("ja"))
-                && codigos(Idioma.candidatas("信上说了什么？", Idioma.cargar("en"))).equals(List.of("zh", "ja")));
+                codigos(DetectorDeIdioma.candidatas("信上说了什么？", Idioma.cargar("ja"))).equals(List.of("zh"))
+                && codigos(DetectorDeIdioma.candidatas("信上说了什么？", Idioma.cargar("zh"))).equals(List.of("ja"))
+                && codigos(DetectorDeIdioma.candidatas("信上说了什么？", Idioma.cargar("en"))).equals(List.of("zh", "ja")));
         comprobar("kana es japonés y cirílico es ruso, salvo que el libro ya lo sea",
-                codigos(Idioma.candidatas("手紙には何が書いてありましたか？", Idioma.cargar("zh"))).equals(List.of("ja"))
-                && Idioma.candidatas("手紙には何が書いてありましたか？", Idioma.cargar("ja")).isEmpty()
-                && codigos(Idioma.candidatas("Что говорилось в письме?", Idioma.cargar("fr"))).equals(List.of("ru"))
-                && Idioma.candidatas("Что говорилось в письме?", Idioma.cargar("ru")).isEmpty());
-        comprobar("un nombre o una palabra suelta no tiene idioma: no se traduce", Idioma.candidatas("Lucía", Idioma.cargar("en")).isEmpty()
-                && Idioma.candidatas("", Idioma.cargar("en")).isEmpty() && Idioma.candidatas("???", Idioma.cargar("en")).isEmpty());
-        comprobar("con un idioma preferido, un empate lo gana ese", Idioma.detectar("o que dizia a carta", Idioma.cargar("pt")).codigo().equals("pt")
-                && Idioma.detectar("o que dizia a carta", Idioma.cargar("es")).codigo().equals("es"));
+                codigos(DetectorDeIdioma.candidatas("手紙には何が書いてありましたか？", Idioma.cargar("zh"))).equals(List.of("ja"))
+                && DetectorDeIdioma.candidatas("手紙には何が書いてありましたか？", Idioma.cargar("ja")).isEmpty()
+                && codigos(DetectorDeIdioma.candidatas("Что говорилось в письме?", Idioma.cargar("fr"))).equals(List.of("ru"))
+                && DetectorDeIdioma.candidatas("Что говорилось в письме?", Idioma.cargar("ru")).isEmpty());
+        comprobar("un nombre o una palabra suelta no tiene idioma: no se traduce", DetectorDeIdioma.candidatas("Lucía", Idioma.cargar("en")).isEmpty()
+                && DetectorDeIdioma.candidatas("", Idioma.cargar("en")).isEmpty() && DetectorDeIdioma.candidatas("???", Idioma.cargar("en")).isEmpty());
+        comprobar("con un idioma preferido, un empate lo gana ese", DetectorDeIdioma.detectar("o que dizia a carta", Idioma.cargar("pt")).codigo().equals("pt")
+                && DetectorDeIdioma.detectar("o que dizia a carta", Idioma.cargar("es")).codigo().equals("es"));
         Conversador conEs = conversadores.get("es");
         comprobar("los términos de una pregunta en inglés incluyen su traducción al español", conEs.terminosParaBuscar("What did the letter say?").contains("carta"));
         comprobar("«What did the letter say?» sobre el libro en español cita la carta, con la cabecera en inglés",
@@ -221,7 +221,7 @@ final class PruebasIdiomas {
         int preguntasCruzadas = 0;
         int aciertosCruzados = 0;
         Map<String, Integer> porPar = new LinkedHashMap<>();
-        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/evaluacion-cruzada.tsv"))) {
+        for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion-cruzada.tsv"))) {
             Path ruta = raiz.resolve(c[1]);
             Libro l = Libro.desdeArchivo(ruta);
             Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
@@ -243,7 +243,7 @@ final class PruebasIdiomas {
     comprobar("y al menos 6 de 8 en cada pareja de idiomas", porPar.size() == 9 && porPar.values().stream().allMatch(v -> v >= 6), porPar.toString());
 
     int filasCruzadas = 0;
-    for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores-cruzados.tsv"))) {
+    for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores-cruzados.tsv"))) {
         Path ruta = raiz.resolve(c[0]);
         Libro l = Libro.desdeArchivo(ruta);
         Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
@@ -256,6 +256,6 @@ final class PruebasIdiomas {
             comprobar(c[0] + " «" + c[1] + "»: términos, pasaje y puntaje", false, "obtuve «" + terminos + "», pasaje " + pasaje);
         }
     }
-    comprobar("las " + filasCruzadas + " preguntas de pruebas/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", filasCruzadas == 72, String.valueOf(filasCruzadas));
+    comprobar("las " + filasCruzadas + " preguntas de pruebas/datos/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", filasCruzadas == 72, String.valueOf(filasCruzadas));
     }
 }

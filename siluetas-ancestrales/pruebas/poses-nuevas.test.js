@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generarPersona, renderizar, PRENDAS } from '../src/index.js';
-import { medidas, poseAleatoria, SALUDOS_ESTILO } from '../src/cuerpo.js';
-import { crearAzar } from '../src/util.js';
+import { medidas, poseAleatoria, SALUDOS_ESTILO } from '../src/figura/cuerpo/cuerpo.js';
+import { crearAzar } from '../src/nucleo/azar.js';
 import { puntosDeRuta } from './ayuda.js';
-import { validarOpciones } from '../src/validacion.js';
+import { validarOpciones } from '../src/generador/validacion.js';
 
 const media = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 

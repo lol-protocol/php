@@ -48,12 +48,12 @@ class PhoneDirectoryManagerV2
      */
     public function processFile(string $filePath, ?string $language = null, bool $clearExisting = false, int $batchSize = self::DEFAULT_BATCH_SIZE): array
     {
-        $this->ensureNaturalReady();
-        $this->ensureJuridicalReady();
+        $natural = $this->natural();
+        $juridical = $this->juridical();
 
         if ($clearExisting) {
-            $this->naturalDatabase->clear();
-            $this->juridicalDatabase->clear();
+            $natural->clear();
+            $juridical->clear();
         }
 
         // The file is read and stored $batchSize entries at a time, so memory stays flat however large it is.
@@ -80,10 +80,10 @@ class PhoneDirectoryManagerV2
             $juridicalParsed += count($juridicalEntities);
 
             if ($naturalPeople !== []) {
-                $naturalInserted += $this->naturalDatabase->insertBatch($naturalPeople);
+                $naturalInserted += $natural->insertBatch($naturalPeople);
             }
             if ($juridicalEntities !== []) {
-                $juridicalInserted += $this->juridicalDatabase->insertBatch($juridicalEntities);
+                $juridicalInserted += $juridical->insertBatch($juridicalEntities);
             }
         }
 
@@ -103,30 +103,22 @@ class PhoneDirectoryManagerV2
 
     public function addNaturalPerson(PhoneDirectoryEntry $entry): int
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->insert($entry);
+        return $this->natural()->insert($entry);
     }
 
     public function addJuridicalEntity(JuridicalEntity $entity): int
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->insert($entity);
+        return $this->juridical()->insert($entity);
     }
 
     public function getNaturalPerson(int $id): ?PhoneDirectoryEntry
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->findById($id);
+        return $this->natural()->findById($id);
     }
 
     public function getJuridicalEntity(int $id): ?JuridicalEntity
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->findById($id);
+        return $this->juridical()->findById($id);
     }
 
     /**
@@ -136,9 +128,7 @@ class PhoneDirectoryManagerV2
      */
     public function findNaturalPeopleByName(string $name, ?int $limit = null, int $offset = 0): array
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->findByName($name, $limit, $offset);
+        return $this->natural()->findByName($name, $limit, $offset);
     }
 
     /**
@@ -148,9 +138,7 @@ class PhoneDirectoryManagerV2
      */
     public function findNaturalPeopleBySurnameSound(string $surname, ?string $language = null, ?int $limit = null, int $offset = 0): array
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->findBySurnameSound($surname, $language, $limit, $offset);
+        return $this->natural()->findBySurnameSound($surname, $language, $limit, $offset);
     }
 
     /**
@@ -160,9 +148,7 @@ class PhoneDirectoryManagerV2
      */
     public function findJuridicalEntitiesByName(string $name, ?int $limit = null, int $offset = 0): array
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->findByBusinessName($name, $limit, $offset);
+        return $this->juridical()->findByBusinessName($name, $limit, $offset);
     }
 
     /**
@@ -172,9 +158,7 @@ class PhoneDirectoryManagerV2
      */
     public function findNaturalPeopleByStreet(string $street, ?int $limit = null, int $offset = 0): array
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->findByStreet($street, $limit, $offset);
+        return $this->natural()->findByStreet($street, $limit, $offset);
     }
 
     /**
@@ -184,9 +168,7 @@ class PhoneDirectoryManagerV2
      */
     public function findJuridicalEntitiesByStreet(string $street, ?int $limit = null, int $offset = 0): array
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->findByStreet($street, $limit, $offset);
+        return $this->juridical()->findByStreet($street, $limit, $offset);
     }
 
     /** @return array{natural: list<PhoneDirectoryEntry>, juridical: list<JuridicalEntity>} */
@@ -203,16 +185,12 @@ class PhoneDirectoryManagerV2
 
     public function findNaturalPersonByPhone(string $phone): ?PhoneDirectoryEntry
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->findByPhone($phone);
+        return $this->natural()->findByPhone($phone);
     }
 
     public function findJuridicalEntityByPhone(string $phone): ?JuridicalEntity
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->findByPhone($phone);
+        return $this->juridical()->findByPhone($phone);
     }
 
     /** @return array{natural: PhoneDirectoryEntry|null, juridical: JuridicalEntity|null} */
@@ -234,9 +212,7 @@ class PhoneDirectoryManagerV2
      */
     public function findJuridicalEntitiesByType(string $type, ?int $limit = null, int $offset = 0): array
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->findByBusinessType($type, $limit, $offset);
+        return $this->juridical()->findByBusinessType($type, $limit, $offset);
     }
 
     /**
@@ -246,9 +222,7 @@ class PhoneDirectoryManagerV2
      */
     public function getAllNaturalPeople(?int $limit = null, int $offset = 0): array
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->getAll($limit, $offset);
+        return $this->natural()->getAll($limit, $offset);
     }
 
     /**
@@ -258,9 +232,7 @@ class PhoneDirectoryManagerV2
      */
     public function getAllJuridicalEntities(?int $limit = null, int $offset = 0): array
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->getAll($limit, $offset);
+        return $this->juridical()->getAll($limit, $offset);
     }
 
     /** @return array{natural: list<PhoneDirectoryEntry>, juridical: list<JuridicalEntity>} */
@@ -280,9 +252,7 @@ class PhoneDirectoryManagerV2
      */
     public function searchNaturalPeople(array $criteria, ?int $limit = null, int $offset = 0): array
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->search($criteria, $limit, $offset);
+        return $this->natural()->search($criteria, $limit, $offset);
     }
 
     /**
@@ -293,51 +263,37 @@ class PhoneDirectoryManagerV2
      */
     public function searchJuridicalEntities(array $criteria, ?int $limit = null, int $offset = 0): array
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->search($criteria, $limit, $offset);
+        return $this->juridical()->search($criteria, $limit, $offset);
     }
 
     public function updateNaturalPerson(PhoneDirectoryEntry $entry): bool
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->update($entry);
+        return $this->natural()->update($entry);
     }
 
     public function updateJuridicalEntity(JuridicalEntity $entity): bool
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->update($entity);
+        return $this->juridical()->update($entity);
     }
 
     public function deleteNaturalPerson(int $id): bool
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->delete($id);
+        return $this->natural()->delete($id);
     }
 
     public function deleteJuridicalEntity(int $id): bool
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->delete($id);
+        return $this->juridical()->delete($id);
     }
 
     public function getTotalNaturalPeopleCount(): int
     {
-        $this->ensureNaturalReady();
-
-        return $this->naturalDatabase->count();
+        return $this->natural()->count();
     }
 
     public function getTotalJuridicalEntitiesCount(): int
     {
-        $this->ensureJuridicalReady();
-
-        return $this->juridicalDatabase->count();
+        return $this->juridical()->count();
     }
 
     public function getTotalCount(): int
@@ -364,30 +320,38 @@ class PhoneDirectoryManagerV2
         return $this->parser;
     }
 
+    /** La base de personas, lista para usar: conectada y con su tabla, como en el resto de los métodos. */
     public function getNaturalDatabase(): PhoneDirectoryDatabaseInterface
     {
-        return $this->naturalDatabase;
+        return $this->natural();
     }
 
+    /** La base de empresas, lista para usar: conectada y con su tabla. */
     public function getJuridicalDatabase(): JuridicalEntityDatabaseInterface
     {
-        return $this->juridicalDatabase;
+        return $this->juridical();
     }
 
-    private function ensureNaturalReady(): void
+    /** La base de personas, conectada y con su tabla (la primera vez que se pide). */
+    private function natural(): PhoneDirectoryDatabaseInterface
     {
         if (!$this->naturalDatabase->isConnected()) {
             $this->naturalDatabase->connect();
             $this->naturalDatabase->createTable();
         }
+
+        return $this->naturalDatabase;
     }
 
-    private function ensureJuridicalReady(): void
+    /** La base de empresas, conectada y con su tabla (la primera vez que se pide). */
+    private function juridical(): JuridicalEntityDatabaseInterface
     {
         if (!$this->juridicalDatabase->isConnected()) {
             $this->juridicalDatabase->connect();
             $this->juridicalDatabase->createTable();
         }
+
+        return $this->juridicalDatabase;
     }
 
     public function disconnect(): void

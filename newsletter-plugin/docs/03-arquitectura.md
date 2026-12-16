@@ -92,19 +92,23 @@ sequenceDiagram
   participant S as Regla sensible
   participant A as Adaptador
   participant N as Carril notificaciones
-  H->>P: evento de cambio en registro, con su clasificación
+  H->>P: evento de cambio en registro, con su campo y su clasificación
   P->>P: guardar en sensitive_event
   P->>S: evaluar
   alt campo sensible, o clasificación ausente o incompleta
     S-->>P: notificar
-    P->>P: consultar las preferencias de cada destinatario y la aceptación de los familiares
-    alt algún destinatario no apagó los avisos
-      P->>A: emitir evento, con null en quien apagó los avisos
+    P->>P: armar destinatarios: titulares, persona afectada y familiares que aceptaron
+    P->>P: quitar a quien apagó los avisos o ya recibió este campo y ficha en los últimos 10 minutos
+    alt queda algún destinatario
+      P->>A: emitir evento con la lista ya filtrada
       A->>N: llamada directa
       N-->>A: ack o error
       A-->>P: resultado
-      P->>P: marcar notificado o pendiente de reintento
-    else todos apagaron los avisos
+      P->>P: marcar enviado, o pendiente con un intento más
+      opt tercer intento fallido
+        P->>P: marcar error y alertar por correo
+      end
+    else no queda nadie
       P->>P: registrar el evento y no enviar
     end
   else no sensible

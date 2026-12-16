@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generarPersona, generarPersonaConRopaNueva, generarRopaNueva, renderizar, PRENDAS } from '../src/index.js';
-import { validarPrenda, problemasDeParams, TIPOS } from '../src/tipos-de-ropa.js';
+import { validarPrenda, problemasDeParams, TIPOS } from '../src/ropa/tipos.js';
 
 const ids = (svg) => new Set([...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
 

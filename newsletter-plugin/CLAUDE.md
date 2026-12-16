@@ -4,7 +4,7 @@ Plugin reutilizable. Se integra a una plataforma a la vez, de forma independient
 Core común, con estrategias de programación distintas por plataforma.
 
 ## Estado
-Documentación v0.1 (borrador). Implementación no iniciada.
+Documentación v0.1 (borrador). Implementación del plugin no iniciada. Solo hay código para comprobar los documentos: antes de empujar, `php bin/comprobar-docs.php` y `php pruebas/ejecutar.php` desde esta carpeta.
 Hay decisiones pendientes (ver docs/05-riesgos-y-pendientes.md, sección "Decisiones pendientes").
 
 ## Fuentes de verdad

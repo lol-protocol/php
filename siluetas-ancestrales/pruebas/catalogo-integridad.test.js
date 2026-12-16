@@ -3,8 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ATUENDOS, ETNIAS, buscarAtuendos, generarPersona } from '../src/index.js';
-import { tintesDelAnio } from '../src/generador.js';
-import { TINTES_POR_ID } from '../src/datos/colores.js';
+import { tintesDelAnio } from '../src/generador/generador.js';
+import { TINTES_POR_ID } from '../datos/catalogo/colores/tintes.js';
 
 const aniosDe = ([d, h]) => {
   const s = new Set([d, Math.round((d + h) / 2), h]);

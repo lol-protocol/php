@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\QueryCache;
+use App\Support\Datos\QueryCache;
 use PHPUnit\Framework\TestCase;
 
 class QueryCacheTest extends TestCase

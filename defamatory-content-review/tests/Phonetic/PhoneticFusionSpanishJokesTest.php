@@ -4,6 +4,7 @@ namespace Tests\Phonetic;
 
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * "Elba Gina" ("el vagina"), "Felipe Lotas" ("Feli-pelotas"), "Susana Oria"
@@ -13,13 +14,11 @@ use PHPUnit\Framework\TestCase;
  */
 class PhoneticFusionSpanishJokesTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     private DefamatoryContentReviewer $reviewer;
 
     protected function setUp(): void
     {
-        $this->reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
     }
 
     public function testElbaGinaFusesIntoVagina(): void

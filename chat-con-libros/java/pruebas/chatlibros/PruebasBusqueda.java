@@ -18,10 +18,10 @@ final class PruebasBusqueda {
 
     static void vectores() throws Exception {
         indiceLibro = new Indice(libro.pasajes().stream()
-                .map(p -> Normaliza.terminos(p.texto())).toList());
+                .map(p -> Normalizador.terminos(p.texto())).toList());
         int filas = 0;
-        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/vectores.tsv"))) {
-            Indice.Resultado mejor = indiceLibro.buscar(sinonimos.expandir(Normaliza.terminos(campos[0])), 1).get(0);
+        for (String[] campos : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores.tsv"))) {
+            Indice.Resultado mejor = indiceLibro.buscar(sinonimos.expandir(Normalizador.terminos(campos[0])), 1).get(0);
             filas++;
             String obtenido = String.format(Locale.ROOT, "%.6f", mejor.puntaje());
             comprobar("«" + campos[0] + "» → pasaje " + campos[1] + ", puntaje " + campos[2],
@@ -49,8 +49,8 @@ final class PruebasBusqueda {
                             && leido.pasajes().get(0).texto().contains("La señora cantó una canción en la montaña"),
                     leido.titulo() + " | " + leido.autor());
     }
-    comprobar("Normaliza.aUtf8 no convierte dos veces un UTF-8 válido",
-            Normaliza.aUtf8("año señor".getBytes(StandardCharsets.UTF_8)).equals("año señor") && Normaliza.aUtf8(new byte[0]).isEmpty());
+    comprobar("Normalizador.aUtf8 no convierte dos veces un UTF-8 válido",
+            Normalizador.aUtf8("año señor".getBytes(StandardCharsets.UTF_8)).equals("año señor") && Normalizador.aUtf8(new byte[0]).isEmpty());
     Path sinTsv = tmp.resolve("sin.tsv");
     Files.write(sinTsv, "épocas, tiempos\n".getBytes(Charset.forName("windows-1252")));
     comprobar("un archivo de sinónimos en Windows-1252 también se lee",
@@ -67,8 +67,8 @@ final class PruebasBusqueda {
     comprobar("Lineas.filasDelArchivo lee un archivo en cualquier codificación, y no da nada si no se puede leer",
             filasDeDatos.size() == 1 && filasDeDatos.get(0)[0].equals("ñandú") && filasDeDatos.get(0)[1].equals("valor")
                     && Lineas.filasDelArchivo(tmp.resolve("no-existe.tsv")).isEmpty());
-    comprobar("Normaliza.leer da el texto en UTF-8, y null si no hay archivo o es una carpeta",
-            "# comentario\nñandú\tvalor\n".equals(Normaliza.leer(datos)) && Normaliza.leer(tmp.resolve("no-existe.tsv")) == null && Normaliza.leer(tmp) == null);
+    comprobar("Normalizador.leer da el texto en UTF-8, y null si no hay archivo o es una carpeta",
+            "# comentario\nñandú\tvalor\n".equals(Normalizador.leer(datos)) && Normalizador.leer(tmp.resolve("no-existe.tsv")) == null && Normalizador.leer(tmp) == null);
     Files.delete(datos);
     Files.delete(archivo);
     Files.delete(sinTsv);

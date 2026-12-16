@@ -1,0 +1,82 @@
+<?php
+
+declare(strict_types=1);
+
+namespace PortadasSvg\Dibujo\Plantillas;
+
+use PortadasSvg\Dibujo\Plantilla;
+use PortadasSvg\Dibujo\Rectangulo;
+use PortadasSvg\Libro\Libro;
+
+/** Libro clásico: marco doble, título centrado en serif y un rombo entre el título y el autor. */
+final class Clasica extends Plantilla
+{
+    /** Marco doble: distancia de cada línea al borde del corte, y su grosor. */
+    private const MARCO_EXTERIOR = 8.0;
+    private const MARCO_INTERIOR = 10.5;
+    private const MARCO_EXTERIOR_GROSOR = 0.5;
+    private const MARCO_INTERIOR_GROSOR = 0.2;
+    /** Título: zona vertical (fracciones del alto del corte) y tamaño. */
+    private const TITULO_Y = 0.14;
+    private const TITULO_ALTO = 0.36;
+    private const TITULO_TAMANO_MAX = 13.0;
+    private const TITULO_TAMANO_MIN = 7.0;
+    /** Subtítulo: alto disponible y tamaño. */
+    private const SUBTITULO_ALTO = 16.0;
+    private const SUBTITULO_TAMANO_MAX = 5.0;
+    /** Friso del adorno de la tradición, arriba dentro del marco: distancia al borde superior del corte, margen a cada lado y alto. */
+    private const FRISO_Y = 17.0;
+    private const FRISO_MARGEN = 18.0;
+    private const FRISO_ALTO = 4.0;
+    /** Ornamento: altura (fracción del alto), radio del emblema, y tramos de línea a cada lado (separación del emblema, largo hasta, grosor). */
+    private const ORNAMENTO_Y = 0.6;
+    private const EMBLEMA_RADIO = 4.4;
+    private const ORNAMENTO_LINEA_SEPARACION = 1.8;
+    private const ORNAMENTO_LINEA_HASTA = 16.0;
+    private const ORNAMENTO_LINEA_GROSOR = 0.4;
+    /** Traductor: separación bajo el ornamento y tamaño. */
+    private const TRADUCTOR_SEPARACION = 9.0;
+    /** Autor: altura (fracción del alto), tamaño y espaciado entre letras. */
+    private const AUTOR_Y = 0.8;
+    private const AUTOR = [5.6, 3.6, 0.9];
+    /** Pie con la editorial: distancia de su línea base al borde inferior del corte. */
+    private const PIE_ABAJO = 18.0;
+
+    protected const COLORES = ['fondo' => '#f3ead7', 'texto' => '#2a1f17', 'acento' => '#7a2e1f'];
+
+    /** Saturación y luminosidad de cada color de un libro con categoría; el tono lo da la categoría. */
+    protected const PALETA = ['fondo' => [0.45, 0.91], 'texto' => [0.35, 0.13], 'acento' => [0.55, 0.33]];
+
+    protected function portada(Libro $libro, Rectangulo $panel): string
+    {
+        $colores = $libro->colores;
+        $adorno = $this->adorno($libro);
+        $cx = $panel->x + $panel->ancho / 2;
+        $ancho = $panel->ancho - 2 * self::MARGEN;
+
+        $exterior = self::MARCO_EXTERIOR;
+        $interior = self::MARCO_INTERIOR;
+        $svg = $this->rectangulo(new Rectangulo($panel->x + $exterior, $panel->y + $exterior, $panel->ancho - 2 * $exterior, $panel->alto - 2 * $exterior), ['fill' => 'none', 'stroke' => $colores['acento'], 'stroke-width' => self::MARCO_EXTERIOR_GROSOR]);
+        $svg .= $this->rectangulo(new Rectangulo($panel->x + $interior, $panel->y + $interior, $panel->ancho - 2 * $interior, $panel->alto - 2 * $interior), ['fill' => 'none', 'stroke' => $colores['acento'], 'stroke-width' => self::MARCO_INTERIOR_GROSOR]);
+
+        $svg .= $adorno->friso(new Rectangulo($panel->x + self::FRISO_MARGEN, $panel->y + self::FRISO_Y, $panel->ancho - 2 * self::FRISO_MARGEN, self::FRISO_ALTO), $colores['acento']);
+
+        $svg .= $this->tituloYSubtitulo(
+            $libro, $cx, $ancho, 'middle', $panel->y + $panel->alto * self::TITULO_Y, $panel->alto * self::TITULO_ALTO, true,
+            ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => [], 'color' => $colores['texto']],
+            ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => ['font-style' => 'italic'], 'color' => $colores['texto']],
+        );
+
+        $ornamento = $panel->y + $panel->alto * self::ORNAMENTO_Y;
+        $desde = self::EMBLEMA_RADIO * $adorno->ocupa() + self::ORNAMENTO_LINEA_SEPARACION;
+        $svg .= $this->linea($cx - self::ORNAMENTO_LINEA_HASTA, $ornamento, $cx - $desde, $ornamento, $colores['acento'], self::ORNAMENTO_LINEA_GROSOR);
+        $svg .= $this->linea($cx + $desde, $ornamento, $cx + self::ORNAMENTO_LINEA_HASTA, $ornamento, $colores['acento'], self::ORNAMENTO_LINEA_GROSOR);
+        $svg .= $adorno->emblema($cx, $ornamento, self::EMBLEMA_RADIO, $colores['acento']);
+
+        $svg .= $this->rotuloDelTraductor($libro, $cx, $ornamento + self::TRADUCTOR_SEPARACION, $ancho, 'middle', ['font-style' => 'italic']);
+        $svg .= $this->rotuloDelAutor($libro, $cx, $panel->y + $panel->alto * self::AUTOR_Y, $ancho, self::AUTOR, 'middle', $colores['texto']);
+        $svg .= $this->editorial($libro, $cx, $panel->y + $panel->alto - self::PIE_ABAJO, 'middle', $ancho);
+
+        return $svg;
+    }
+}

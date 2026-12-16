@@ -5,15 +5,14 @@ namespace Tests\Scoring;
 use DefamatoryContentReview\DefamatoryContentReviewer;
 use DefamatoryContentReview\Scoring\ScoringPolicy;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /** ScoringPolicy conectada al motor real — que ajustarla cambie el resultado de verdad. */
 class ScoringPolicyIntegrationTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     public function testReviewerUsesDefaultPolicyWhenNoneIsGiven(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
 
         $this->assertSame(ScoringPolicy::default()->getBands(), $reviewer->getPolicy()->getBands());
     }
@@ -28,8 +27,8 @@ class ScoringPolicyIntegrationTest extends TestCase
             'medium' => 'accept_with_flag', 'high' => 'reject',
         ]);
 
-        $strict = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
-        $lenientReviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa', $lenient);
+        $strict = DefamatoryContentReviewer::create(Paths::config(), 'spa');
+        $lenientReviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa', $lenient);
 
         $strictResult = $strict->validateName('Cerda');
         $lenientResult = $lenientReviewer->validateName('Cerda');
@@ -40,7 +39,7 @@ class ScoringPolicyIntegrationTest extends TestCase
 
     public function testSetPolicyChangesBehaviorOnAnExistingReviewer(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
         $strictPolicy = ScoringPolicy::default()->withBands([[0.5, 'high'], [0.0, 'low']]);
 
         $reviewer->setPolicy($strictPolicy);
@@ -58,7 +57,7 @@ class ScoringPolicyIntegrationTest extends TestCase
             ->withBands([[2.5, 'critico'], [1.5, 'medio'], [0.0, 'leve']])
             ->withDecisionRules(['none' => 'accept', 'leve' => 'accept_with_flag', 'medio' => 'review', 'critico' => 'reject']);
 
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa', $renamed);
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa', $renamed);
         $report = $reviewer->getDetailedReport($reviewer->validateName('bastardo'));
 
         $this->assertSame('reject', $report['decision']);
@@ -67,7 +66,7 @@ class ScoringPolicyIntegrationTest extends TestCase
 
     public function testValidationResultExposesRawScore(): void
     {
-        $reviewer = DefamatoryContentReviewer::create(self::CONFIG_DIR, 'spa');
+        $reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
 
         $clean = $reviewer->validateName('María González');
         $this->assertSame(0.0, $clean->getScore());

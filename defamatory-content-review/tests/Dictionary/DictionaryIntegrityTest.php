@@ -4,6 +4,7 @@ namespace Tests\Dictionary;
 
 use DefamatoryContentReview\Dictionary\WordList;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Paths;
 
 /**
  * Chequeos de integridad sobre los 33 diccionarios, sin depender de ningún
@@ -15,20 +16,18 @@ use PHPUnit\Framework\TestCase;
  */
 class DictionaryIntegrityTest extends TestCase
 {
-    private const CONFIG_DIR = __DIR__ . '/../../config';
-
     /** @return array<int,string> */
     private function languageCodes(): array
     {
-        return array_keys(require self::CONFIG_DIR . '/supported-languages.php');
+        return array_keys(require Paths::config() . '/supported-languages.php');
     }
 
     /** La clave real del índice es `WordList::normalize()`, no sólo texto: dos palabras distintas que normalizan igual también se pisan. */
     public function testNoLanguageHasTheSameWordInTwoCategories(): void
     {
         foreach ($this->languageCodes() as $code) {
-            $config = require self::CONFIG_DIR . "/languages/{$code}.php";
-            $wordList = WordList::fromLanguageFile(self::CONFIG_DIR . "/languages/{$code}.php", $code);
+            $config = require Paths::config() . "/languages/{$code}.php";
+            $wordList = WordList::fromLanguageFile(Paths::config() . "/languages/{$code}.php", $code);
             $seen = [];
 
             foreach ($config['words'] as $category => $terms) {
@@ -58,7 +57,7 @@ class DictionaryIntegrityTest extends TestCase
      */
     public function testCatalogHasNoDuplicatedCoverageField(): void
     {
-        $catalog = require self::CONFIG_DIR . '/supported-languages.php';
+        $catalog = require Paths::config() . '/supported-languages.php';
 
         foreach ($catalog as $code => $meta) {
             $this->assertArrayNotHasKey(
@@ -72,7 +71,7 @@ class DictionaryIntegrityTest extends TestCase
     public function testEveryWordListLoadsWithoutError(): void
     {
         foreach ($this->languageCodes() as $code) {
-            $wordList = WordList::fromLanguageFile(self::CONFIG_DIR . "/languages/{$code}.php", $code);
+            $wordList = WordList::fromLanguageFile(Paths::config() . "/languages/{$code}.php", $code);
 
             $this->assertGreaterThan(0, $wordList->getWordCount(), "'{$code}' no cargó ningún término.");
         }
@@ -87,7 +86,7 @@ class DictionaryIntegrityTest extends TestCase
         $minimums = ['basic' => 60, 'moderate' => 120, 'comprehensive' => 200];
 
         foreach ($this->languageCodes() as $code) {
-            $wordList = WordList::fromLanguageFile(self::CONFIG_DIR . "/languages/{$code}.php", $code);
+            $wordList = WordList::fromLanguageFile(Paths::config() . "/languages/{$code}.php", $code);
             $coverage = $wordList->getCoverage();
 
             $this->assertGreaterThanOrEqual(

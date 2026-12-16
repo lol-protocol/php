@@ -1,0 +1,70 @@
+"""Prueba de punta a punta de preparar_datos.main sobre fuentes sintéticas mínimas."""
+import unittest
+
+import preparar_datos
+from listado.comun import ANIO_PIB_NOMINAL
+from pruebas.ayudas import leer_csv, rutas_temporales
+from pruebas.fuentes_sinteticas import escribir_fuentes
+
+
+class PrepararDatosDePuntaAPunta(unittest.TestCase):
+    """Tres países: AA está en todas las fuentes; BB no está en OWID y usa la población del Banco
+    Mundial; CC solo está en la población de Gapminder (serie larga, sin población actual).
+    """
+
+    def setUp(self):
+        self.rutas = rutas_temporales(self)
+        self.d = self.rutas.raiz
+
+    def test_prepara_las_columnas_la_serie_larga_y_la_natalidad(self):
+        a = escribir_fuentes(self.d)
+        preparar_datos.main([x for par in a.items() for x in par], self.rutas)
+
+        paises = {f["codigo"]: f for f in leer_csv(self.d / "paises.csv")}
+        aa, bb, cc = paises["AA"], paises["BB"], paises["CC"]
+        self.assertEqual(aa["poblacion_millones"], "4.00")
+        self.assertEqual(aa["idh"], "0.800")
+        self.assertEqual(aa["pib_per_capita_usd"], "20000")
+        self.assertEqual(aa["pib_per_capita_ppa_usd"], "30000")
+        self.assertEqual(aa["alfabetizacion_adultos"], "")  # 2009 es anterior al mínimo
+        self.assertEqual(aa["usuarios_internet"], "80.0")
+        self.assertEqual(aa["emigrantes_pct"], "10.0")  # 400 000 / 4 000 000
+        self.assertEqual((aa["libertad_fh"], aa["democracia_eiu"], aa["corrupcion_cpi"]), ("parcial", "61.5", "45"))
+        self.assertEqual(bb["libertad_fh"], "")  # 2010 es anterior al mínimo
+        self.assertEqual(bb["poblacion_millones"], "0.250")  # Banco Mundial, sin OWID
+        self.assertEqual(bb["pib_per_capita_usd"], "10000")  # de dos años antes
+        self.assertEqual(bb["alfabetizacion_adultos"], "70.0")
+        self.assertEqual(cc["poblacion_millones"], "")  # Gapminder no da la población actual
+        # DD no está en co2-data pero sí en la serie histórica de OWID (2023, 50 000): esa es su población.
+        self.assertEqual(paises["DD"]["poblacion_millones"], "0.050")
+        # Un 0 de la fuente es un dato, no un dato que falta.
+        ff = paises["FF"]
+        self.assertEqual((ff["idh"], ff["pib_per_capita_ppa_usd"], ff["emigrantes_pct"]), ("0.000", "0", "0.0"))
+        detalle = {(f["codigo"], f["columna"]): (f["anio"], f["fuente"]) for f in leer_csv(self.rutas.datos_detalle)}
+        self.assertEqual(detalle[("BB", "poblacion_millones")], ("2024", "Banco Mundial"))
+        self.assertEqual(detalle[("BB", "pib_per_capita_usd")], (str(ANIO_PIB_NOMINAL - 2), "Banco Mundial"))
+        self.assertEqual(detalle[("BB", "alfabetizacion_adultos")], ("2020", "UNESCO vía Gapminder"))
+        self.assertNotIn(("CC", "poblacion_millones"), detalle)
+        self.assertEqual(detalle[("DD", "poblacion_millones")], ("2023", "Our World in Data (serie histórica)"))
+
+        larga = {}
+        for f in leer_csv(self.rutas.poblacion_larga):
+            larga.setdefault(f["codigo"], {})[int(f["anio"])] = int(f["poblacion"])
+        # AA: Clio 1500 empalmado con Maddison 1700 (factor 800 000 / 640 000 = 1,25), y antes HYDE
+        # con la cuota de 1500.
+        self.assertEqual(larga["AA"][1500], 375_000)
+        self.assertEqual(larga["AA"][1700], 800_000)
+        self.assertEqual(larga["AA"][-10000], round(375_000 / 1e8 * 1e6))
+        self.assertEqual(larga["BB"][1960], 100_000)
+        self.assertNotIn(2030, larga["CC"])  # la proyección de Gapminder no entra
+        self.assertEqual(larga["CC"][2010], 5000)
+        self.assertEqual(larga["CC"][2024], 6000)  # extendida con Europa: 5000 x 1,2e8 / 1e8
+        self.assertEqual(min(larga["DD"]), 1600)  # nada antes del poblamiento, ni Maddison ni HYDE
+        self.assertEqual(min(larga["EE"]), -10000)  # empieza en 1800: HYDE completa hacia atrás
+
+        natalidad = {(f["codigo"], int(f["anio"])): float(f["tasa_por_mil"])
+                     for f in leer_csv(self.rutas.natalidad)}
+        self.assertEqual(natalidad[("AA", 2015)], 30.0)
+        self.assertEqual(natalidad[("AA", 2016)], 20.0)  # entre Gapminder 2015 (30) y Banco Mundial 2017 (10)
+        self.assertEqual(natalidad[("AA", 2017)], 10.0)  # Banco Mundial
+        self.assertEqual(natalidad[("EE", 2020)], 12.0)

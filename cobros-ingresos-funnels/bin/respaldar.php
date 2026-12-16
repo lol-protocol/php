@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Hace un respaldo de la base con pg_dump y borra los viejos. Pensado para cron, una vez por dia.
  *
  * Uso:
- *   php bin/respaldar.php                        respalda en RESPALDOS_CARPETA (por defecto, respaldos/ del proyecto)
+ *   php bin/respaldar.php                        respalda en RESPALDOS_CARPETA (por defecto, datos/dinamicos/respaldos/ del proyecto)
  *   php bin/respaldar.php --carpeta=/var/backups/cobros
  *   php bin/respaldar.php --dias=30              cuantos dias conservar los respaldos (14 por defecto)
  *   php bin/respaldar.php --ayuda
@@ -28,7 +28,7 @@ use App\Respaldo\RespaldoFallido;
 
 const USO = <<<'TEXTO'
 Uso:
-  php bin/respaldar.php                        respalda en RESPALDOS_CARPETA (por defecto, respaldos/ del proyecto)
+  php bin/respaldar.php                        respalda en RESPALDOS_CARPETA (por defecto, datos/dinamicos/respaldos/ del proyecto)
   php bin/respaldar.php --carpeta=/var/backups/cobros
   php bin/respaldar.php --dias=30              cuantos dias conservar los respaldos (14 por defecto)
   php bin/respaldar.php --ayuda
@@ -38,7 +38,7 @@ TEXTO;
 // A mano y no con getopt(): getopt ignora en silencio "--carpeta=" (vacio, p. ej. de una variable de shell sin
 // definir) y el respaldo terminaria en la carpeta por defecto sin que nadie lo note.
 $valores = ['carpeta' => null, 'dias' => null];
-foreach (array_slice($argv, 1) as $argumento) {
+foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argumento) {
     if ($argumento === '--ayuda') {
         echo USO;
         exit(0);
@@ -50,7 +50,7 @@ foreach (array_slice($argv, 1) as $argumento) {
     $valores[$m[1]] = $m[2];
 }
 
-$carpeta = $valores['carpeta'] ?? Config::variable('RESPALDOS_CARPETA', dirname(__DIR__) . '/respaldos');
+$carpeta = $valores['carpeta'] ?? Config::variable('RESPALDOS_CARPETA', dirname(__DIR__) . '/datos/dinamicos/respaldos');
 $dias = $valores['dias'] ?? (string) RespaldoDeLaBase::DIAS_POR_DEFECTO;
 if (preg_match('/^[1-9]\d{0,3}$/', $dias) !== 1) {
     fwrite(STDERR, "--dias es un número de días de 1 en adelante.\n\n" . USO);

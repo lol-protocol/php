@@ -1,11 +1,7 @@
 """Validación de las epidemias, las revisiones y el modelo log-cuadrático."""
 import re
 import modelo
-from comun import (
-    CALIDADES, CAUSAS_DELICADAS, CONFIANZAS, DATOS, ESTADOS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, POR_IDIOMA, RAIZ,
-    RE_FECHA, RESULTADOS_REVISION, cie10_compacto, escritura_coherente, huella,
-    RE_CIE10, RE_ID, RE_MONDO, RE_PAIS, REGIONES, SEXOS, leer_csv,
-)
+from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, huella, REGIONES
 from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer, _numero
 
 

@@ -17,7 +17,9 @@ setup() {
     make_stub logger 'exit 0'
     make_stub mail 'echo "$*" >> "$MAILS"; cat >> "$MAILS"'
     # curl del monitor: registra el cuerpo enviado al webhook
-    make_stub curl 'echo "$*" >> "$CALLS"'
+    # (la URL NO va en los argumentos: llega por stdin como configuracion de curl, "-K -": se guarda aparte)
+    export STDIN_CURL="$BATS_TEST_TMPDIR/curl.stdin"; : > "$STDIN_CURL"
+    make_stub curl 'echo "$*" >> "$CALLS"; cat >> "$STDIN_CURL"'
     MON="$VPS_DIR/monitoring/vps-monitor.sh"
 }
 
@@ -157,4 +159,24 @@ case "$1" in
 esac'
     mon --dry-run
     [[ "$output" == *"Unidades systemd fallidas: foo.service"* ]]
+}
+
+@test "la URL del webhook (un secreto) NO va en la linea de comandos de curl: llega por stdin" {
+    DISK=92 mon
+    [ "$(alerts)" = "1" ]
+    ! grep -q 'hook.test' "$CALLS"
+    grep -q -- '-K -' "$CALLS"
+    grep -qx 'url = "http://hook.test/x"' "$STDIN_CURL"
+    grep -q 'application/json' "$CALLS"
+}
+
+@test "una URL con comillas, barra invertida o salto de linea no se envia (romperia la configuracion de curl)" {
+    for u in 'http://h.test/x"-o/etc/passwd' 'http://h.test/x\\y'; do
+        printf 'WEBHOOK_URL=%q\nMOUNTS="/"\nSERVICES="nginx"\n' "$u" > "$VPS_MONITOR_CONF"
+        : > "$CALLS"; : > "$STDIN_CURL"; rm -f "$VPS_MONITOR_STATE"
+        DISK=92 mon
+        [ "$status" -eq 0 ]
+        [ "$(alerts)" = "0" ] || { echo "se envio con: $u"; return 1; }
+        [ ! -s "$STDIN_CURL" ]
+    done
 }

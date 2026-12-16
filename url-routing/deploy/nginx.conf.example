@@ -24,6 +24,7 @@ server {
     # (POS_DOMAINS), and the 3-letter subdomain selects the language.
     server_name tudominio.com *.tudominio.com contrastocolor.com *.contrastocolor.com;
 
+    # Con la guía de docs/DESPLIEGUE.md el código queda en /var/www/php/url-routing: ajusta esta raíz a donde lo pongas.
     root /var/www/url-routing/public;
     index index.php;
 
@@ -38,6 +39,7 @@ server {
 
     location = /index.php {
         include snippets/fastcgi-php.conf;
+        # El socket lleva la versión de PHP: php8.3 es la de Ubuntu 24.04. Con otra versión, pon el que muestre `ls /run/php/`.
         fastcgi_pass unix:/run/php/php8.3-fpm.sock;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         include fastcgi_params;

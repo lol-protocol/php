@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+/** Guía de revisión, comprobar-paleta y prototipo.php. */
+
+$pruebas['GUIA-REVISION.md: las filas de ejemplo del CSV pasan el validador del registro'] = function (): void {
+    $guia = (string) file_get_contents(RAIZ . '/docs/GUIA-REVISION.md');
+    verdadero(preg_match('/```csv\n(.+?)```/s', $guia, $m) === 1, 'no encuentra el bloque csv de la guía');
+    $filas = preg_replace('/^[ \t]+/m', '', $m[1]);
+    pasa(correrComprobarRevisiones((string) $filas), '2 fila(s)');
+};
+
+// Paleta, sobre una copia.
+$cambiosDePaleta = [
+    'un color con poco contraste' => [static function (array &$p): void {
+        foreach ($p['categorias'] as &$c) {
+            if ($c['codigo'] === 'NOUN') {
+                $c['claro'] = '#9ec5e8';
+            }
+        }
+    }, 'contraste'],
+    'dos categorías con el mismo color' => [static function (array &$p): void {
+        $adv = array_values(array_filter($p['categorias'], static fn (array $c): bool => $c['codigo'] === 'ADV'))[0]['claro'];
+        foreach ($p['categorias'] as &$c) {
+            if ($c['codigo'] === 'ADJ') {
+                $c['claro'] = $adv;
+            }
+        }
+    }, 'se parecen demasiado a simple vista'],
+    'dos categorías con colores casi iguales, pero no idénticos' => [static function (array &$p): void {
+        foreach ($p['categorias'] as &$c) {
+            if ($c['codigo'] === 'ADJ') {
+                $c['claro'] = '#667b1c'; // ADV es #4f7b1c: ΔE de unas unidades, lejos de los 18 exigidos
+            }
+        }
+    }, 'se parecen demasiado a simple vista'],
+    'dos grupos con la misma marca' => [static function (array &$p): void {
+        $p['grupos']['verbal']['marca'] = $p['grupos']['nominal']['marca'];
+    }, 'comparten la marca'],
+    'una categoría que falta' => [static function (array &$p): void {
+        $p['categorias'] = array_values(array_filter($p['categorias'], static fn (array $c): bool => $c['codigo'] !== 'X'));
+    }, 'no son las 17 de UPOS'],
+    'un color mal escrito' => [static function (array &$p): void {
+        $p['categorias'][0]['oscuro'] = 'azul';
+    }, 'no es #rrggbb'],
+    'un grupo que no existe' => [static function (array &$p): void {
+        $p['categorias'][0]['grupo'] = 'inventado';
+    }, 'grupo desconocido'],
+];
+foreach ($cambiosDePaleta as $nombre => [$cambio, $mensaje]) {
+    $pruebas["comprobar-paleta rechaza $nombre"] = function () use ($cambio, $mensaje): void {
+        $dir = proyecto();
+        $paleta = leerJson($dir . '/datos/estaticos/paleta.json');
+        $cambio($paleta);
+        escribirJson($dir . '/datos/estaticos/paleta.json', $paleta);
+        rechaza(correr($dir . '/bin/comprobar-paleta.php'), $mensaje);
+    };
+}
+
+// Prototipo, sobre una copia.
+$pruebas['prototipo rechaza una palabra etiquetada que no está en el texto'] = function (): void {
+    romperFrase('prototipo.php', static function (array $f): array {
+        $f['palabras'][1][0] = 'gato';
+        return $f;
+    }, 'no aparece en el texto');
+};
+$pruebas['prototipo rechaza texto sin etiquetar'] = function (): void {
+    romperFrase('prototipo.php', static function (array $f): array {
+        $f['texto'] = 'El gran perro pequeño lee despacio un libro rojo.';
+        return $f;
+    }, 'texto sin etiquetar');
+};
+$pruebas['prototipo rechaza una categoría desconocida'] = function (): void {
+    romperFrase('prototipo.php', static function (array $f): array {
+        $f['palabras'][1][1] = 'FOO';
+        return $f;
+    }, 'categoría desconocida');
+};
+$pruebas['prototipo --comprobar falla si el HTML guardado no está al día'] = function (): void {
+    $dir = proyecto();
+    file_put_contents($dir . '/generado/prototipo.html', 'x', FILE_APPEND);
+    rechaza(correr($dir . '/bin/prototipo.php', ['--comprobar']), 'no está al día');
+    pasa(correr($dir . '/bin/prototipo.php'), 'Escrito');
+    pasa(correr($dir . '/bin/prototipo.php', ['--comprobar']), 'al día');
+};
+
+// Generador, sobre una copia.

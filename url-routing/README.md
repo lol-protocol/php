@@ -2,7 +2,7 @@
 
 Routing de URLs para los sitios de **genealogía** y **POS** (Contrastocolor), que son la misma aplicación PHP: el `Host` de cada petición decide cuál se sirve. El tipo de recurso se infiere de la **forma** del primer segmento de la URL (cantidad de dígitos, letras), no de palabras.
 
-Este archivo solo orienta. La documentación vive en [`docs/`](docs/); el esquema de URLs, que es lo que más se consulta, está en [`docs/README_URLS.md`](docs/README_URLS.md).
+Este archivo solo orienta. La documentación vive en [`docs/`](docs/); el esquema de URLs, que es lo que más se consulta, está en [`docs/README_URLS.md`](docs/README_URLS.md). Para empezar rápido: [`00-LEEME.md`](00-LEEME.md); para otra IA: [`00-CONTEXTO_IA.md`](00-CONTEXTO_IA.md); lo que falta: [`02-PENDIENTES.md`](02-PENDIENTES.md).
 
 ## Qué carpeta se publica
 
@@ -35,6 +35,25 @@ phpstan analyse --no-progress    # la CI lo corre en el job `analisis-estatico`
 ```
 
 La suite corre siempre contra SQLite en memoria y, si defines `TEST_PG_DSN`, de nuevo contra PostgreSQL (así lo hace la CI). Detalle en [`docs/DATABASE.md`](docs/DATABASE.md). PHPStan va a nivel 7 sobre PHP 8.1, el piso de `composer.json` (`phpstan.neon.dist`): pide que cada array diga de qué es en el docblock (`@param array<string, mixed> $params`, `@return list<string>`). Si no lo tienes, `composer global require phpstan/phpstan:^2.1`.
+
+## Cómo está ordenado el código
+
+| Carpeta | Qué hay |
+|---|---|
+| `src/Controllers/`, `src/Repositories/`, `src/Routing/` | Una petición: el controlador la atiende, el repositorio habla con la base y `src/Routing/` decide qué controlador. |
+| `src/Support/Nucleo/` | Lo que todo usa: `Config`, `Container`, `ServiceLocator`, `Logger`, `Textos` y `Vista`. |
+| `src/Support/Datos/` | La base: `Database`, `Migrator` y `QueryCache`. |
+| `src/Support/Seguridad/` | Quién puede qué: `AccessPolicy`, `RateLimiter`, `SessionManager`, `RequestValidator` y las cabeceras de seguridad. |
+| `src/Support/Web/` | Lo que toca la respuesta HTTP: páginas de error, `Flash`, `HostParser`, `UrlHelper` y las respuestas condicionales. |
+| `src/Support/Rutas/` | `Router`, la tabla de rutas y el registro de URLs que dieron 404 o 301. |
+| `src/Support/Dominio/` | Reglas del sitio: carrito, etiquetas, formatos, exportación GEDCOM, dígito verificador y retiros. |
+| `src/Support/Operacion/` | Lo que usa quien administra: copias, `HealthCheck`, APM, `Benchmark` y `AssetOptimizer`. |
+| `src/Support/Privacidad.php` | Se queda en la raíz de `src/Support/`: `tests/App/Support/PrivacidadSinAtajosTest.php` lo nombra por ruta. |
+| `config/`, `lang/`, `database/` | Datos estáticos: rutas, textos por idioma y migraciones. |
+| `var/` | Datos dinámicos (bases SQLite, estado, registros). No se versiona. |
+| `deploy/`, `docs/` | Artefactos: configuración de nginx, prueba de humo, `desplegar-vps.sh` (simula por omisión) y documentación. |
+
+Cada clase vive en el namespace de su carpeta (`App\Support\Datos\Database`).
 
 ## Scripts de `bin/`
 

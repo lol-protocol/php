@@ -264,7 +264,7 @@ To update or add translations:
 
 1. Create a new JSON file: `translations/[langCode].json`
 2. Copy the structure from `en.json`
-3. Add the language code and its name to `LocalizationManager.LANGUAGE_NAMES`
+3. Add the language code and its name to `LANGUAGE_NAMES` (`src/language-settings.js`, then run `node tools/build_library.js`; `LocalizationManager.LANGUAGE_NAMES` is the same object)
 4. Translate the strings. Keep every key (a test checks that each file has exactly the keys of
    `en.json`); leave a string as `""` if you can't translate it yet and the page will show the
    English text
@@ -499,7 +499,7 @@ localStorage.removeItem('preferredLanguage');
 For additional help with the localization system:
 
 1. Check the translation files in `translations/` directory
-2. Review the `LocalizationManager` class in `document-formats.js`
+2. Review the `LocalizationManager` class in `src/localization.js`
 3. See the `Tutorials.md` for practical examples
 4. Refer to the `frontend_implementation_guide.md` for integration patterns
 

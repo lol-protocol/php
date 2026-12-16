@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Saca de la página de JPL las tablas de elementos keplerianos que usa el modelo y las compara con datos/modelo.json.
+"""Saca de la página de JPL las tablas de elementos keplerianos que usa el modelo y las compara con datos/estatico/modelo.json.
 
 Fuente: E. M. Standish y J. G. Williams, «Keplerian Elements for Approximate Positions of the Major Planets»,
 https://ssd.jpl.nasa.gov/planets/approx_pos.html. De ahí salen, sin redondear, la Tabla 1 (1800–2050), la Tabla 2a
@@ -9,10 +9,10 @@ Solo toca las claves `tabla1` y `tabla2` de modelo.json: los términos lunares, 
 la ayanamsa y la incertidumbre no vienen de esa página y se dejan como están.
 
 Uso, desde la carpeta del módulo (necesita red, salvo con --archivo; lo corre una persona, no la CI):
-    python3 -I herramientas/tablas-jpl.py                      baja la página y reescribe tabla1 y tabla2 de datos/modelo.json
+    python3 -I herramientas/tablas-jpl.py                      baja la página y reescribe tabla1 y tabla2 de datos/estatico/modelo.json
     python3 -I herramientas/tablas-jpl.py --comprobar          no escribe: sale con 1 si modelo.json no coincide con la página
     python3 -I herramientas/tablas-jpl.py --archivo pagina.html   lee una copia guardada de la página en vez de bajarla
-Después de reescribir, corre `node generar.js` (js/datos.js y datos/vectores.json salen del modelo).
+Después de reescribir, corre `node herramientas/generar.js` (datos/generado/modelo.js y datos/generado/vectores.json salen del modelo).
 """
 import json
 import re
@@ -22,7 +22,7 @@ from html import unescape
 from pathlib import Path
 
 URL = "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
-MODELO = Path(__file__).resolve().parent.parent / "datos" / "modelo.json"
+MODELO = Path(__file__).resolve().parent.parent / "datos" / "estatico" / "modelo.json"
 ELEMENTOS = ["a", "e", "I", "L", "varpi", "Omega"]
 NOMBRES = {"Mercury": "mercurio", "Venus": "venus", "EM Bary": "tierra_luna", "Mars": "marte",
            "Jupiter": "jupiter", "Saturn": "saturno", "Uranus": "urano", "Neptune": "neptuno"}
@@ -110,13 +110,13 @@ def main():
     cambios = [k for k in ("tabla1", "tabla2") if modelo[k] != nuevo[k]]
     if comprobar:
         if cambios:
-            print(f"datos/modelo.json no coincide con la página de JPL en: {', '.join(cambios)}", file=sys.stderr)
+            print(f"datos/estatico/modelo.json no coincide con la página de JPL en: {', '.join(cambios)}", file=sys.stderr)
             sys.exit(1)
-        print("Las tablas de datos/modelo.json coinciden con la página de JPL.")
+        print("Las tablas de datos/estatico/modelo.json coinciden con la página de JPL.")
         return
     modelo["tabla1"], modelo["tabla2"] = nuevo["tabla1"], nuevo["tabla2"]
     MODELO.write_text(json.dumps(modelo, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Sin cambios en las tablas." if not cambios else f"Reescrito: {', '.join(cambios)}. Corre `node generar.js`.")
+    print("Sin cambios en las tablas." if not cambios else f"Reescrito: {', '.join(cambios)}. Corre `node herramientas/generar.js`.")
 
 
 if __name__ == "__main__":

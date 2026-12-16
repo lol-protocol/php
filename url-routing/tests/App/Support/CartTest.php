@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
-use App\Support\Cart;
+use App\Support\Dominio\Cart;
 use PHPUnit\Framework\TestCase;
 
 class CartTest extends TestCase

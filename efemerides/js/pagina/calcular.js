@@ -1,0 +1,90 @@
+/* Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna. */
+(function (raiz, fabrica) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = fabrica(
+      require('../efemerides.js'), require('./textos.js'), require('./formato.js'),
+      require('./leer-fecha.js'), require('./avisos-de-calendario.js')
+    );
+  } else {
+    raiz.EfemeridesPaginaModulos = raiz.EfemeridesPaginaModulos || {};
+    var m = raiz.EfemeridesPaginaModulos;
+    m.calcular = fabrica(raiz.Efemerides, m.textos, m.formato, m.leerFecha, m.avisosDeCalendario);
+  }
+}(typeof self !== 'undefined' ? self : this, function (E, TEXTOS, F, LEER, AVISOS) {
+  'use strict';
+
+  function estaVacio(valor) { return valor === undefined || valor === null || String(valor).trim() === ''; }
+
+  /** Las opciones de E.posicionesDeUnaFecha desde lo escrito: hora (o ninguna), zona (0 si está vacía) y zodiaco. */
+  function leerOpciones(valores, anioDesdeMarzo) {
+    return {
+      hora: estaVacio(valores.hora) ? undefined : Number(valores.hora),
+      zona: estaVacio(valores.zona) ? 0 : Number(valores.zona),
+      sistema: valores.sistema === undefined ? 'tropical' : valores.sistema,
+      anioDesdeMarzo: anioDesdeMarzo
+    };
+  }
+
+  function tituloDe(fecha, anioDesdeMarzo, resultado, valores) {
+    var titulo = F.fechaTexto(fecha) + ' (' + fecha.calendario + (anioDesdeMarzo ? ', estilo antiguo' : '') + ')';
+    if (resultado.preciso) titulo += ', a las ' + String(valores.hora).trim().replace('.', ',') + ' h';
+    return titulo;
+  }
+
+  /** La línea de equivalencias: el zodiaco, la fecha en el otro calendario y los avisos de la doble fecha. */
+  function equivalenteDe(fecha, anioDesdeMarzo, resultado, dobleFecha) {
+    var calculada = resultado.fecha_calculada; // la misma fecha, o el año siguiente si era de estilo antiguo
+    var otroCalendario = fecha.calendario === 'gregoriano' ? 'juliano' : 'gregoriano';
+    var enOtroCalendario = E.convertirFecha(calculada.anio, calculada.mes, calculada.dia, calculada.calendario, otroCalendario);
+    var texto = 'Zodiaco ' + resultado.sistema + '. ';
+    if (anioDesdeMarzo) texto += 'El año empezaba el 25 de marzo: se calculó para el ' + F.fechaTexto(calculada) + '. ';
+    texto += 'En el calendario ' + otroCalendario + ' es el ' + F.fechaTexto(enOtroCalendario);
+    if (dobleFecha && !anioDesdeMarzo) {
+      texto += '. Ojo: los documentos ingleses de esos meses se anotaban con doble fecha (' + dobleFecha + ') porque el año empezaba el 25 de marzo; si el año que tienes es el primero de la pareja, marca «El año empezaba el 25 de marzo».';
+    }
+    return texto;
+  }
+
+  /** El aviso de cúspide de un astro (o cadena vacía): solo si el signo vecino no está ya entre los que muestra la fila. */
+  function avisoDeCuspide(astro, signosMostrados) {
+    if (!astro.dudoso || signosMostrados.indexOf(astro.signo_vecino) !== -1) return '';
+    var vecino = F.nombreSinSimbolo(astro.signo_vecino);
+    return 'Muy cerca del límite con ' + vecino + ' (a ' + F.grados(astro.margen_grados) + '; el cálculo tiene ±' +
+      F.grados(astro.incertidumbre_grados) + '): podría ser ' + vecino + '.';
+  }
+
+  function filasDe(resultado) {
+    return E.CUERPOS.map(function (id) {
+      var astro = resultado.cuerpos[id];
+      return {
+        id: id, astro: TEXTOS.ASTROS[id], signos: F.nombresDeSignos(resultado.signos[id]),
+        grado: F.gradosHasta(astro.grado, 30), longitud: F.gradosHasta(astro.longitud, 360), aviso: avisoDeCuspide(astro, resultado.signos[id])
+      };
+    });
+  }
+
+  function textoDeLaLuna(resultado) {
+    return 'Luna: ' + TEXTOS.FASES[resultado.luna.fase] + ', iluminada al ' + Math.round(resultado.luna.iluminacion * 100) + ' %.' +
+      (resultado.preciso ? '' : ' Sin hora, la Luna se muestra a mediodía; si cambia de signo ese día, salen los dos con una flecha.');
+  }
+
+  /** Lo que muestra la página: título, equivalencias, una fila por astro (con su aviso de cúspide si toca) y la Luna. */
+  function calcular(valores) {
+    var fecha = LEER.leerFecha(valores);
+    var anioDesdeMarzo = !!valores.estiloAntiguo && AVISOS.estiloAntiguoDisponible(valores);
+    var resultado = E.posicionesDeUnaFecha(fecha.anio, fecha.mes, fecha.dia, fecha.calendario, leerOpciones(valores, anioDesdeMarzo));
+    var dobleFecha = fecha.calendario === 'juliano' && fecha.anio >= 1 && fecha.anio <= AVISOS.ULTIMO_ANIO_ANTIGUO
+      ? E.dobleFecha(fecha.anio, fecha.mes, fecha.dia) : null;
+    return {
+      titulo: tituloDe(fecha, anioDesdeMarzo, resultado, valores),
+      equivalente: equivalenteDe(fecha, anioDesdeMarzo, resultado, dobleFecha),
+      filas: filasDe(resultado),
+      luna: textoDeLaLuna(resultado),
+      estiloAntiguo: anioDesdeMarzo,
+      dobleFecha: dobleFecha,
+      resultado: resultado
+    };
+  }
+
+  return { calcular: calcular };
+}));

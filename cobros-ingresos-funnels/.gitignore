@@ -2,4 +2,4 @@
 .env
 .phpunit.cache/
 .phpunit.result.cache
-/respaldos/
+/datos/dinamicos/

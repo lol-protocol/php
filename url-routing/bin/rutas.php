@@ -10,7 +10,7 @@ declare(strict_types=1);
  * A test fails when docs/RUTAS.md is not what this prints.
  */
 
-use App\Support\TablaDeRutas;
+use App\Support\Rutas\TablaDeRutas;
 
 require __DIR__ . '/../vendor/autoload.php';
 

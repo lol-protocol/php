@@ -1,6 +1,6 @@
 # Psicología Humana & Neuromarketing Ético para Plataformas
 
-**Última actualización:** 2026-09-24
+**Última actualización:** 2026-12-12
 
 Una guía completa sobre cómo entender y diseñar productos que respeten la privacidad del usuario mientras logran objetivos de negocio legítimos.
 
@@ -115,7 +115,7 @@ Cómo cambiar toda una organización hacia prácticas éticas. Fase por fase, ob
 - Medición & iteración
 
 ### 12. [Métricas Avanzadas de Ética](./12-advanced-metrics.md)
-Qué medir para asegurar que ética + negocio van juntos. 12 categorías de métricas.
+Qué medir para asegurar que ética + negocio van juntos. 7 niveles de métricas.
 
 **Temas clave:**
 - Privacy Score (0-100)

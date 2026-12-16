@@ -1,0 +1,47 @@
+<?php
+
+namespace PhoneDirectory\Cli;
+
+use PhoneDirectory\Privacy;
+
+/**
+ * phonedir deceased: anota, o quita, que la persona de una entrada murió. Marcarla deja que un visitante la vea,
+ * así que es de quien tiene la base y nunca de la vista pública.
+ */
+final class DeceasedCommand
+{
+    private const USAGE = 'uso: phonedir deceased <id> --year=AAAA --evidence=<texto>  |  phonedir deceased <id> --clear';
+
+    public static function run(Options $options): int
+    {
+        $id = EntryId::fromOptions($options, 'deceased', self::USAGE, 'una defunción');
+
+        $database = Databases::natural($options, Privacy::forOwner());
+        $entry = $database->findById($id) ?? throw new CliError("no hay ninguna entrada con id {$id}");
+
+        if ($options->has('clear')) {
+            if ($options->has('year') || $options->has('evidence')) {
+                throw new CliError('--clear no se combina con --year ni --evidence');
+            }
+            $database->clearDeceased($id);
+            echo "Marca quitada: {$entry->getFormattedName()} vuelve a seguir el año de su guía.\n";
+
+            return 0;
+        }
+
+        $year = $options->get('year');
+        $evidence = $options->get('evidence');
+        if ($year === null || $evidence === null) {
+            throw new CliError(self::USAGE);
+        }
+        if (!ctype_digit($year)) {
+            throw new CliError("--year debe ser un año AAAA, no \"{$year}\"");
+        }
+
+        $database->markDeceased($id, (int) $year, $evidence);
+        echo "Registrado: {$entry->getFormattedName()} murió en {$year}.\n";
+        echo "Un visitante ya puede ver esta entrada aunque su guía sea reciente. El comprobante queda en la base.\n";
+
+        return 0;
+    }
+}

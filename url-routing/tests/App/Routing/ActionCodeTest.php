@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Routing;
 
-use App\Support\Router;
+use App\Support\Rutas\Router;
 use PHPUnit\Framework\TestCase;
 
 /**

@@ -20,6 +20,7 @@ function parseRobots(string $body, string $token): array
     $groups = [];   // list of ['agents' => list<string>, 'rules' => list, 'delay' => float]
     $current = null;
     $lastWasAgent = false;
+    $body = preg_replace('/^\xEF\xBB\xBF/', '', $body) ?? $body; // a UTF-8 byte-order mark would hide the first line
     foreach (preg_split('/\r\n|\r|\n/', $body) ?: [] as $line) {
         $line = trim((string) preg_replace('/#.*/', '', $line));
         if (!preg_match('/^([A-Za-z-]+)\s*:\s*(.*)$/', $line, $m)) {

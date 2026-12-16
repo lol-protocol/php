@@ -113,8 +113,15 @@ send_alert() {   # $1=asunto  $2=cuerpo
     if [ -n "$WEBHOOK_URL" ]; then
         local msg
         msg=$(printf '%s\n%s' "$1" "$2" | json_escape)
-        curl -s -m 15 -X POST -H 'Content-Type: application/json' \
-            -d "{\"text\":\"$msg\",\"content\":\"$msg\"}" "$WEBHOOK_URL" > /dev/null || true
+        # La URL del webhook es un secreto: en la linea de comandos de curl la veria cualquier usuario del servidor (/proc).
+        # Va por stdin como configuracion de curl ("-K -"). Un valor con comillas, barras invertidas o saltos de linea
+        # (editado a mano en el .conf) romperia esa configuracion: se omite el aviso y se deja constancia en el log.
+        if [[ "$WEBHOOK_URL" == *[\"\\$'\n\r']* ]]; then
+            logger -t vps-monitor "WEBHOOK_URL tiene caracteres no validos (comillas, barra invertida o salto de linea): no se envia" 2>/dev/null
+        else
+            printf 'url = "%s"\n' "$WEBHOOK_URL" | curl -s -m 15 -K - -X POST -H 'Content-Type: application/json' \
+                -d "{\"text\":\"$msg\",\"content\":\"$msg\"}" > /dev/null || true
+        fi
     fi
 }
 

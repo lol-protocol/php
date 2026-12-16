@@ -2,8 +2,8 @@
 // regiones y etnias que lo representan (datos/paises-regiones.json, un mapeo aproximado y editable) y cuenta qué atuendos
 // hay y en qué décadas. Sirve para decidir qué pueblos agregar primero; no es un dato demográfico.
 
-import { ATUENDOS } from './datos/atuendos.js';
-import { ETNIAS } from './datos/etnias.js';
+import { ATUENDOS } from '../datos/catalogo/atuendos/index.js';
+import { ETNIAS } from '../datos/catalogo/etnias/index.js';
 
 export const DESDE = 1700, HASTA = 1950; // las décadas que importan para la genealogía
 

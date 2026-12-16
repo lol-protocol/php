@@ -6,8 +6,8 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Gutenberg;
-use ChatLibros\Libro;
+use ChatLibros\Libros\Gutenberg;
+use ChatLibros\Libros\Libro;
 
 echo "Medición con libros reales (bin/medir.php) y capítulos con ordinal en alemán\n";
 $carpetaMedir = carpeta_temporal('medir');

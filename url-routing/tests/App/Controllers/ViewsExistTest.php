@@ -17,7 +17,7 @@ class ViewsExistTest extends TestCase
     public function testEveryReferencedViewHasAFile(): void
     {
         $controllers = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator(self::APP_DIR . '/Controllers', \FilesystemIterator::SKIP_DOTS)
+            new \RecursiveDirectoryIterator(self::APP_DIR . '/src/Controllers', \FilesystemIterator::SKIP_DOTS)
         );
 
         $referenced = [];
@@ -32,7 +32,7 @@ class ViewsExistTest extends TestCase
 
         $missing = array_values(array_filter(
             array_keys($referenced),
-            static fn(string $view) => !is_file(self::APP_DIR . "/views/{$view}.php")
+            static fn(string $view) => !is_file(self::APP_DIR . "/resources/views/{$view}.php")
         ));
 
         $this->assertSame([], $missing, 'Views referenced by controllers but missing on disk');

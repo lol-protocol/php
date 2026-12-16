@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * The check digit of an id (see Support/DigitoVerificador.php), for whoever creates ids:
+ * The check digit of an id (see Support/Dominio/DigitoVerificador.php), for whoever creates ids:
  *
  *   php bin/id.php completar <numero> [<ancho>]   # 612847310 -> 6128473101 (padded to <ancho> - 1 digits first)
  *   php bin/id.php verificar <id>                 # exit 0 if the last digit is the right one, 1 if not
@@ -11,7 +11,7 @@ declare(strict_types=1);
  * It needs no database and ignores IDS_DIGITO_VERIFICADOR: it is the tool, not the switch.
  */
 
-use App\Support\DigitoVerificador;
+use App\Support\Dominio\DigitoVerificador;
 
 require __DIR__ . '/../vendor/autoload.php';
 

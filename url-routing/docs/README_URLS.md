@@ -8,8 +8,10 @@ URLs sin palabras de dominio, sin guiones ni guiones bajos. El tipo de recurso s
 |---|---|
 | `public/` | La única carpeta que expone el servidor web: `index.php` (detecta sitio e idioma) y `.htaccess` |
 | `config/routes/` | `genealogy.php` y `pos.php`: el registro de tipos por largo de dígitos y sus acciones |
-| `Support/Router.php`, `Routing/` | El despacho por forma del segmento y sus estrategias de coincidencia |
-| `Controllers/`, `Repositories/`, `views/` | Un controlador, un repositorio y vistas por tipo, separados por sitio (`Genealogy/`, `POS/`) |
+| `src/Support/Rutas/Router.php`, `src/Routing/` | El despacho por forma del segmento y sus estrategias de coincidencia |
+| `src/Controllers/`, `src/Repositories/`, `resources/views/` | Un controlador, un repositorio y vistas por tipo, separados por sitio (`Genealogy/`, `POS/`) |
+| `resources/` | Datos estáticos que viajan con el código: `views/` (las vistas) y `lang/` (una tabla de textos por idioma) |
+| `var/` | Datos dinámicos que se escriben al correr (bases SQLite, cachés); no se versiona. Todas las rutas del disco salen de `src/Support/Nucleo/Carpetas.php` |
 | `database/<sitio>/` | Migraciones SQL y datos de demostración de cada sitio |
 | `bin/` | Los scripts de línea de comandos (ver el [README](../README.md)) |
 | `deploy/` | El server block de nginx y la prueba de despliegue |
@@ -90,7 +92,7 @@ El largo debe ser único dentro del mismo sitio (mismo dominio); no hace falta q
 
 1. Una migración nueva `database/<sitio>/migrations/NNN_nuevo_tipo.sql` con la
    tabla (llave primaria = id de la URL, con `CHECK` del ancho de dígitos).
-2. Un repositorio en `Repositories/<Sitio>/` con `find()` y una consulta por acción.
+2. Un repositorio en `src/Repositories/<Sitio>/` con `find()` y una consulta por acción.
 3. El controlador, con `renderFound()`: valida el id (400), carga el registro
    (404 si no existe) y renderiza la vista.
 
@@ -122,7 +124,7 @@ class NuevoTipoController extends BaseController
 }
 ```
 
-4. Una vista por método en `views/genealogy/nuevo_tipo/`, con el mismo patrón
+4. Una vista por método en `resources/views/genealogy/nuevo_tipo/`, con el mismo patrón
    que las existentes (`ob_start()` … `$content = ob_get_clean(); include
    __DIR__ . '/../_layout.php';`).
 
