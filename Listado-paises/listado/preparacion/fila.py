@@ -1,6 +1,6 @@
 """Completar las columnas de datos de la fila de un país en paises.csv, y su natalidad."""
 from listado.comun import (ANIO_EMIGRANTES, ANIO_IDH, ANIO_PIB_NOMINAL, ANIO_PIB_PPA, ANIO_POBLACION)
-from listado.preparacion.columnas import en_anio, formato_millones, pib_nominal, poner_dato, ultimo_dato
+from listado.preparacion.valores_por_anio import en_anio, formato_millones, pib_nominal, poner_dato, ultimo_dato
 from listado.preparacion.constantes import ANIO_MINIMO_ALFABETIZACION, ANIO_MINIMO_GOBERNANZA, ANIO_MINIMO_INTERNET
 from listado.preparacion.lectores import codigo_bm
 from listado.preparacion.natalidad import natalidad_pais
