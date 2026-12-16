@@ -179,7 +179,9 @@
                 "sobria",
                 "tipografica",
                 "ilustrada",
-                "cartel"
+                "cartel",
+                "geometrica",
+                "monograma"
             ],
             "default": "clasica"
         },

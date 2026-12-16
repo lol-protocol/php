@@ -70,7 +70,7 @@ Solo `titulo`, `autor` y las páginas (o `lomo_mm`) son obligatorios. Lo demás 
 | `formato` (con nombre) | — | En lugar de las medidas: `novela`, `bolsillo`, `a5`, `a6` o `ebook`. |
 | `sangrado_mm` | `3` | Sangrado en cada borde exterior, hasta 10 mm. |
 | `solapas_mm` | `0` | Ancho de cada solapa. `0` no pone sobrelomo; si no es `0`, mínimo 40 y no más ancho que la portada. |
-| `plantilla` | `clasica` | `clasica`, `sobria`, `tipografica`, `ilustrada` o `cartel`. Ver [Plantillas](docs/plantillas.md). |
+| `plantilla` | `clasica` | `clasica`, `sobria`, `tipografica`, `ilustrada`, `cartel`, `geometrica` o `monograma`. Ver [Plantillas](docs/plantillas.md). |
 | `tema` | de la plantilla | `claro` u `oscuro`. |
 | `volumen` | vacío | Número de volumen de una serie: va en el lomo y en el pie. |
 | `imagen_opacidad` | `0.25` | Opacidad de la imagen cuando es marca de agua, de 0 a 1. |
@@ -104,7 +104,7 @@ Las medidas fuera de esos límites y los textos demasiado largos (título de má
 | [Lista de libros](docs/lista-de-libros.md) | El CSV, columna por columna. |
 | [Medidas y degradados](docs/medidas-y-degradados.md) | Cómo se calcula la cubierta y sus degradados. |
 | [Esquema JSON](docs/esquema-json.md) | El esquema del archivo de un libro, para que el editor autocomplete y marque errores. |
-| [Plantillas](docs/plantillas.md) | Las cinco plantillas, temas, formatos, volumen, imagen y logo. |
+| [Plantillas](docs/plantillas.md) | Las siete plantillas, temas, formatos, volumen, imagen y logo. |
 | [Fuentes](docs/fuentes.md) | Fuentes incrustadas, texto a trazos, alfabetos sin fuente, kerning. Licencias en [`fuentes/licencias/ORIGEN.md`](fuentes/licencias/ORIGEN.md). |
 | [Imágenes PNG o JPG](docs/imagenes-png-jpg.md) | Convertir los SVG para las tiendas de ebooks. |
 | [Imprenta, accesibilidad y derechos](docs/imprenta-y-accesibilidad.md) | Antes de imprimir, lectores de pantalla y dominio público. |
@@ -170,8 +170,8 @@ pruebas/
 
 - El ajuste de texto mide con anchos reales y con kerning de los pares latinos, griegos y cirílicos; en los alfabetos sin fuente no se ajusta, así que ahí la línea puede quedar algo más corta de lo posible. Las letras que las fuentes no cubren (ver [Fuentes](docs/fuentes.md)) se miden con un ancho medio.
 - Cada SVG pesa unos 20–60 KB por las fuentes incrustadas.
-- La imagen de la portada es una ilustración solo en `ilustrada`; en clásica, sobria y tipográfica es una marca de agua al 25 % cuyo contraste con el texto se mide con una muestra de la imagen si PHP tiene la extensión `gd` (un SVG no se puede muestrear), y el cartel no la dibuja.
+- La imagen de la portada es una ilustración solo en `ilustrada`; en clásica, sobria, tipográfica, geométrica y monograma es una marca de agua al 25 % cuyo contraste con el texto se mide con una muestra de la imagen si PHP tiene la extensión `gd` (un SVG no se puede muestrear), y el cartel no la dibuja.
 - Probado en Chromium, CairoSVG, resvg, librsvg (`rsvg-convert`) e Inkscape 1.2. Todos menos Chromium **ignoran las fuentes incrustadas** (Inkscape lo avisa: «font face rule limited support») y usan otras: la maqueta aguanta, pero no se ve igual. Para esos visores, `--trazos`, que se ve igual que en Chromium. No he probado lectores de ebook, que pueden hacer lo mismo. El enlace de Python de resvg (`resvg-py`) no acepta el tamaño en mm del `width`/`height`; hay que pasarlo a píxeles.
 - No genera el PDF para imprenta; se obtiene desde los SVG con una herramienta externa. El código de barras es el EAN-13 del ISBN o del ISSN, con complemento EAN-5 o EAN-2 opcional.
-- Hay cinco plantillas; para otra, ver [Plantillas](docs/plantillas.md).
+- Hay siete plantillas; para otra, ver [Plantillas](docs/plantillas.md).
 - El bidi es reducido (ver [Fuentes](docs/fuentes.md)): números y paréntesis entre palabras de derecha a izquierda se resuelven, pero no hay niveles de incrustación ni números con signos pegados.
