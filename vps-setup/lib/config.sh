@@ -3,6 +3,9 @@
 # personas que ajustan una instalacion lo hacen asi).
 # Se carga desde lib.sh (source): no se ejecuta solo.
 
+# Carpeta de las plantillas de configuracion (ver lib/plantillas.sh). Esta junto a lib/ y lib.sh.
+TEMPLATES_DIR=${TEMPLATES_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/plantillas}
+
 # Raiz de la configuracion de Nginx (reemplazable en los tests).
 NGINX_DIR=${NGINX_DIR:-/etc/nginx}
 
@@ -31,13 +34,13 @@ APP_USER_PREFIX=${APP_USER_PREFIX:-app-}
 # Llaves de despliegue (10_C): una carpeta por app, del usuario de la app y modo 700.
 DEPLOY_KEYS_DIR=${DEPLOY_KEYS_DIR:-/var/lib/vps-setup/deploy-keys}
 
-# slim_default_php_pool: el pool "www" que trae Ubuntu corre como www-data y lo comparten todas las apps que
+# Pool "www" de PHP-FPM (ver slim_default_php_pool en lib/php.sh): el pool "www" que trae Ubuntu corre como www-data y lo comparten todas las apps que
 # no tengan pool propio. Con apps en pools propios queda sin uso, pero PHP-FPM necesita al menos un pool para
 # arrancar, asi que no se quita: se pasa a "ondemand" con pocos procesos (sin trafico = sin procesos, menos RAM).
 # PHP_WWW_MAX_CHILDREN (2 por defecto) acota cuantos puede abrir.
 PHP_WWW_MAX_CHILDREN=${PHP_WWW_MAX_CHILDREN:-2}
 
-# setup_php_pool <usuario>: pool PHP-FPM propio de la app. Sus procesos corren como <usuario> (no como
+# Pool PHP-FPM propio de cada app (ver setup_php_pool en lib/php.sh). Sus procesos corren como <usuario> (no como
 # www-data), con su propio socket /run/php/<usuario>.sock, que solo Nginx (www-data) puede abrir. Asi una app
 # PHP comprometida no lee las demas. "ondemand": sin procesos mientras nadie visita (poca RAM);
 # PHP_MAX_CHILDREN (5 por defecto) acota cuantos puede abrir a la vez. Si la configuracion no valida, se quita

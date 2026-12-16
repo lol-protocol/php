@@ -40,19 +40,7 @@ setup_php_pool() {
         echo "ERROR: no existe $dir (¿falta 02_B-install-php.sh?)." >&2
         exit 1
     fi
-    sudo tee "$conf" > /dev/null <<EOFPOOL
-; vps-setup: pool de la app $user (lo regenera 06_A o 06_E al re-correrlo; no lo edites a mano)
-[$user]
-user = $user
-group = $user
-listen = /run/php/$user.sock
-listen.owner = www-data
-listen.group = www-data
-listen.mode = 0660
-pm = ondemand
-pm.max_children = $PHP_MAX_CHILDREN
-pm.process_idle_timeout = 10s
-EOFPOOL
+    render_template php/pool.conf USUARIO="$user" PHP_MAX_CHILDREN="$PHP_MAX_CHILDREN" | sudo tee "$conf" > /dev/null
     if command -v "php-fpm$PHP_VERSION" > /dev/null 2>&1 && ! sudo "php-fpm$PHP_VERSION" -t > /dev/null 2>&1; then
         sudo rm -f "$conf"
         echo "ERROR: PHP-FPM rechazo el pool de $user; se quito $conf. Revisa: sudo php-fpm$PHP_VERSION -t" >&2

@@ -29,33 +29,14 @@ sudo install -m 755 "$SRC" "$MONITOR_BIN"
 if [ -f "$MONITOR_CONF" ]; then
     echo "  Se conserva la configuracion existente: $MONITOR_CONF"
 else
-    sudo tee "$MONITOR_CONF" > /dev/null <<EOCONF
-# Configuracion de vps-monitor (ver el encabezado de $MONITOR_BIN)
-DISK_WARN=85
-MEM_WARN=90
-LOAD_FACTOR=2
-CERT_WARN_DAYS=14
-SERVICES="nginx $PHP_FPM_SERVICE postgresql"
-ALERT_EMAIL="$EMAIL_ARG"
-WEBHOOK_URL="$WEBHOOK_URL_ARG"
-EOCONF
+    render_template monitoring/vps-monitor.conf MONITOR_BIN="$MONITOR_BIN" PHP_FPM_SERVICE="$PHP_FPM_SERVICE" EMAIL_ARG="$EMAIL_ARG" WEBHOOK_URL_ARG="$WEBHOOK_URL_ARG" | sudo tee "$MONITOR_CONF" > /dev/null
     sudo chmod 600 "$MONITOR_CONF"
 fi
 
-sudo tee "$MONITOR_CRON" > /dev/null <<EOCRON
-*/15 * * * * root $MONITOR_BIN >> /var/log/vps-monitor.log 2>&1
-EOCRON
+render_template cron/vps-monitor MONITOR_BIN="$MONITOR_BIN" | sudo tee "$MONITOR_CRON" > /dev/null
 sudo chmod 644 "$MONITOR_CRON"
 
-sudo tee "$MONITOR_LOGROTATE" > /dev/null <<'EOLOG'
-/var/log/vps-monitor.log {
-    weekly
-    rotate 4
-    compress
-    missingok
-    notifempty
-}
-EOLOG
+render_template logrotate/vps-monitor | sudo tee "$MONITOR_LOGROTATE" > /dev/null
 
 echo ""
 echo "✓ Monitoreo instalado (cada 15 min)"

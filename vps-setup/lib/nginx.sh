@@ -73,60 +73,28 @@ setup_nginx_domain_logs() {
     sudo mkdir -p /var/log/nginx/"$domain"
 }
 
-# Piezas compartidas de los vhosts (03, 06_A, 06_B, 06_D, 06_E): se insertan con $(...) dentro del heredoc
-# del vhost. Un cambio (otro timeout, un header) se hace aqui una vez y vale para todos.
+# Piezas compartidas de los vhosts (03, 06_A, 06_B, 06_D, 06_E): se insertan con $(...) como marcador
+# de la plantilla del vhost (plantillas/nginx/). Un cambio (otro timeout, un header) se hace aqui una vez y vale para todos.
 # nginx_server_head <dominio>: puerto 80 (IPv4 e IPv6), server_name con www y los logs del dominio.
 nginx_server_head() {
     local d=$1
-    cat <<EOFHEAD
-    listen 80;
-    listen [::]:80;
-    server_name $d www.$d;
-
-    access_log /var/log/nginx/$d/access.log;
-    error_log /var/log/nginx/$d/error.log;
-EOFHEAD
+    render_template nginx/_cabecera.conf DOMINIO="$d"
 }
 
 # nginx_proxy_location <destino>: "location /" que manda todo a una app local (gunicorn, Tomcat).
 nginx_proxy_location() {
     local target=$1
-    cat <<EOFPROXY
-    location / {
-        proxy_pass $target;
-        proxy_connect_timeout 10s;          # la app es local: si no acepta en 10 s, esta caida
-        proxy_send_timeout $PROXY_TIMEOUT;
-        proxy_read_timeout $PROXY_TIMEOUT;  # cuanto puede tardar la app en responder (PROXY_TIMEOUT)
-        proxy_set_header Host \$host;
-        proxy_set_header X-Real-IP \$remote_addr;
-        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto \$scheme;
-    }
-EOFPROXY
+    render_template nginx/_proxy.conf DESTINO="$target" PROXY_TIMEOUT="$PROXY_TIMEOUT"
 }
 
 # nginx_deny_hidden: 404 para archivos y carpetas ocultas (.git, .env, .env.example, .htaccess, .svn...), que si no
 # se descargarian tal cual desde la URL. Excepcion: /.well-known/ (la validacion de certbot la necesita).
-# Comillas simples en el heredoc: los "$" son de Nginx, no de bash.
 nginx_deny_hidden() {
-    cat <<'EOFHIDDEN'
-    # Archivos ocultos (.git, .env, .htaccess...): 404. Excepcion: /.well-known/ (certbot).
-    location ~ /\.(?!well-known/) {
-        return 404;
-    }
-EOFHIDDEN
+    render_template nginx/_ocultos.conf
 }
 
 # nginx_deny_app_internals: 404 para lo que una app PHP no debe servir si su raiz web es la carpeta de la app:
 # dependencias (vendor/, node_modules/) y manifiestos. Sin esto, un .php de vendor/ se podria ejecutar desde la URL.
 nginx_deny_app_internals() {
-    cat <<'EOFINTERNALS'
-    # Dependencias y manifiestos: no son parte del sitio.
-    location ~* ^/(vendor|node_modules)/ {
-        return 404;
-    }
-    location ~* ^/(composer\.(json|lock)|package(-lock)?\.json)$ {
-        return 404;
-    }
-EOFINTERNALS
+    render_template nginx/_internos.conf
 }

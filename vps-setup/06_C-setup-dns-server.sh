@@ -73,26 +73,7 @@ if [ -n "$VPS_IP6" ]; then
 www     IN      AAAA    $VPS_IP6"
 fi
 
-sudo tee /etc/bind/zones/db.$DOMAIN > /dev/null <<EOF
-\$TTL    3600
-@       IN      SOA     ns1.$DOMAIN. admin.$DOMAIN. (
-                        $SERIAL  ; Serial   (sube en cada cambio de esta zona)
-                        3600            ; Refresh (cada cuanto el secundario revisa cambios)
-                        1800            ; Retry   (si el refresh falla, cuanto esperar para reintentar)
-                        604800          ; Expire  (tras cuanto el secundario deja de responder si no logra sincronizar)
-                        3600 )          ; Negative Cache TTL
-;
-@       IN      NS      ns1.$DOMAIN.
-@       IN      NS      $OVH_SECONDARY.
-
-ns1     IN      A       $VPS_IP
-@       IN      A       $VPS_IP
-www     IN      A       $VPS_IP
-; CAA: solo Let's Encrypt puede emitir certificados para este dominio (si alguien
-; intentara obtener uno en otra autoridad, esa autoridad debe rechazarlo).
-@       IN      CAA     0 issue "letsencrypt.org"
-${AAAA_RECORDS}
-EOF
+render_template bind/zona.db DOMAIN="$DOMAIN" SERIAL="$SERIAL" OVH_SECONDARY="$OVH_SECONDARY" VPS_IP="$VPS_IP" AAAA_RECORDS="$AAAA_RECORDS" | sudo tee /etc/bind/zones/db.$DOMAIN > /dev/null
 
 # Registra la zona en la configuracion principal de BIND. 'type master' indica
 # que ESTE servidor es la fuente de verdad; allow-transfer/also-notify le dan
@@ -106,15 +87,7 @@ echo "[3/4] Registrando zona en BIND..."
 if sudo grep -q "zone \"$DOMAIN\"" /etc/bind/named.conf.local 2>/dev/null; then
     echo "  La zona '$DOMAIN' ya estaba registrada en named.conf.local, no se duplica."
 else
-    sudo tee -a /etc/bind/named.conf.local > /dev/null <<EOF
-
-zone "$DOMAIN" {
-    type master;
-    file "/etc/bind/zones/db.$DOMAIN";
-    allow-transfer { $OVH_SECONDARY_IP; };
-    also-notify { $OVH_SECONDARY_IP; };
-};
-EOF
+    render_template bind/zona-declaracion.conf DOMAIN="$DOMAIN" OVH_SECONDARY_IP="$OVH_SECONDARY_IP" | sudo tee -a /etc/bind/named.conf.local > /dev/null
 fi
 
 # Servidor SOLO autoritativo: sin recursion no puede usarse como resolvedor abierto
