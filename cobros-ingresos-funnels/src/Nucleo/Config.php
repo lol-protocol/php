@@ -71,6 +71,31 @@ final class Config
         return $valores;
     }
 
+    /**
+     * Con que base se conecta la app: host y puerto (con un valor estandar que sirve en cualquier entorno) y
+     * nombre, usuario y clave (obligatorios fuera de desarrollo; ver variablesObligatorias()). Es el unico lugar
+     * que sabe las DB_* y sus valores de desarrollo: Database la usa para conectarse y RespaldoDeLaBase para
+     * el pg_dump, asi que no pueden desviarse.
+     *
+     * @return array{host: string, port: string, nombre: string, usuario: string, clave: string}
+     */
+    public static function credencialesDeLaBase(): array
+    {
+        ['DB_NAME' => $nombre, 'DB_USER' => $usuario, 'DB_PASSWORD' => $clave] = self::variablesObligatorias([
+            'DB_NAME' => 'cobros_ingresos_funnels',
+            'DB_USER' => 'cobros_app',
+            'DB_PASSWORD' => 'cobros_app_dev',
+        ]);
+
+        return [
+            'host' => self::variable('DB_HOST', '127.0.0.1'),
+            'port' => self::variable('DB_PORT', '5432'),
+            'nombre' => $nombre,
+            'usuario' => $usuario,
+            'clave' => $clave,
+        ];
+    }
+
     /** Una variable con un valor por defecto que sirve en cualquier entorno (ej. el puerto estandar de Postgres). */
     public static function variable(string $nombre, string $porDefecto): string
     {

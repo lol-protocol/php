@@ -72,20 +72,8 @@ final class RespaldoDeLaBase
      */
     public static function desdeElEntorno(string $carpeta, int $diasAConservar = self::DIAS_POR_DEFECTO): self
     {
-        ['DB_NAME' => $nombre, 'DB_USER' => $usuario, 'DB_PASSWORD' => $clave] = Config::variablesObligatorias([
-            'DB_NAME' => 'cobros_ingresos_funnels',
-            'DB_USER' => 'cobros_app',
-            'DB_PASSWORD' => 'cobros_app_dev',
-        ]);
-
         return new self(
-            [
-                'host' => Config::variable('DB_HOST', '127.0.0.1'),
-                'port' => Config::variable('DB_PORT', '5432'),
-                'nombre' => $nombre,
-                'usuario' => $usuario,
-                'clave' => $clave,
-            ],
+            Config::credencialesDeLaBase(),
             $carpeta,
             $diasAConservar,
             Config::variable('PG_DUMP', 'pg_dump'),

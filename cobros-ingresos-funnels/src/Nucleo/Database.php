@@ -66,21 +66,10 @@ final class Database
         $zona = Config::zonaHoraria();
         date_default_timezone_set($zona);
 
-        // Host y puerto tienen un valor estandar que sirve en cualquier
-        // entorno; nombre, usuario y clave no, y fuera de desarrollo son
-        // obligatorios.
-        ['DB_NAME' => $nombre, 'DB_USER' => $usuario, 'DB_PASSWORD' => $clave] = Config::variablesObligatorias([
-            'DB_NAME' => 'cobros_ingresos_funnels',
-            'DB_USER' => 'cobros_app',
-            'DB_PASSWORD' => 'cobros_app_dev',
-        ]);
+        $base = Config::credencialesDeLaBase();
+        ['usuario' => $usuario, 'clave' => $clave] = $base;
 
-        $dsn = sprintf(
-            'pgsql:host=%s;port=%s;dbname=%s',
-            Config::variable('DB_HOST', '127.0.0.1'),
-            Config::variable('DB_PORT', '5432'),
-            $nombre
-        );
+        $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', $base['host'], $base['port'], $base['nombre']);
 
         try {
             return self::abrir($dsn, $usuario, $clave, $persistente, $zona);
