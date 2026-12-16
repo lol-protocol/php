@@ -35,6 +35,12 @@ final class Rutas
         return self::raiz() . "/datos/tablas/$archivo";
     }
 
+    /** El esquema JSON del libro, que genera `bin/esquema.php`. */
+    public static function esquema(): string
+    {
+        return self::raiz() . '/datos/esquema/libro.schema.json';
+    }
+
     /** La carpeta de los contornos de letras de quien usa el generador, cuando no se da otra. */
     public static function extras(): string
     {

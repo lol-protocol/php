@@ -5,7 +5,9 @@ declare(strict_types=1);
 use PortadasSvg\Apoyo\Rutas;
 use PortadasSvg\Dibujo\Disposicion;
 use PortadasSvg\Dibujo\Plantilla;
+use PortadasSvg\Libro\EsquemaJson;
 use PortadasSvg\Libro\Libro;
+use PortadasSvg\Libro\Lista\ColumnasDeLista;
 use PortadasSvg\Salida\Generador;
 
 /** Pruebas del libro, sus medidas y la salida de las piezas. Las funciones auxiliares están en ../ayudas/. */
@@ -164,6 +166,27 @@ return [
         verdadero(count($ejemplos) >= 2, 'faltan ejemplos');
         foreach ($ejemplos as $ruta) {
             Libro::desdeArchivo($ruta);
+        }
+    },
+
+    'El esquema JSON del libro está al día y cubre los campos de los ejemplos' => function (): void {
+        $esquema = EsquemaJson::construir();
+        verdadero(EsquemaJson::texto() === file_get_contents(Rutas::esquema()), 'datos/esquema/libro.schema.json no está al día: corre php bin/esquema.php');
+        igual(['titulo', 'autor'], $esquema['required']);
+        $propiedades = array_keys($esquema['properties']);
+        // Todo campo de la lista de libros (menos `id`, que sale del nombre del archivo, y los que van dentro de un objeto) está en el esquema.
+        foreach (ColumnasDeLista::TEXTO as $columna) {
+            verdadero(in_array($columna, $propiedades, true), "el esquema no tiene «{$columna}»");
+        }
+        foreach (['paginas', 'formato', 'sangrado_mm', 'solapas_mm', 'lomo_mm', 'grosor_hoja_mm', 'imagen_opacidad', 'colores', 'degradado', 'tema'] as $campo) {
+            verdadero(in_array($campo, $propiedades, true), "el esquema no tiene «{$campo}»");
+        }
+        foreach (glob(Rutas::ejemplos(Rutas::raiz()) . '/*.json') ?: [] as $ruta) {
+            $datos = json_decode((string) file_get_contents($ruta), true);
+            verdadero(is_array($datos), $ruta);
+            foreach (array_keys(is_array($datos) ? $datos : []) as $campo) {
+                verdadero(in_array($campo, $propiedades, true), basename($ruta) . ": «{$campo}» no está en el esquema");
+            }
         }
     },
 ];

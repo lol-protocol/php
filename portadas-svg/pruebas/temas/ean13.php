@@ -112,7 +112,7 @@ return [
         igual('1011' . '0111001' . '01' . '0010011' . '01' . '0011101' . '01' . '0001011' . '01' . '0110001', $cinco);
         $dos = Complemento::modulos('07');
         igual(20, strlen($dos));
-        igual('1011' . '0100111' . '01' . '0010001', $dos, 'EAN-2 de 07: 7 mod 4 = 3, los dos en G');
+        igual('1011' . '0100111' . '01' . '0010001', $dos); // 07: 7 mod 4 = 3, los dos en G
         foreach (['', '1', '123', '1234', '123456', 'abcde', '5249x'] as $malo) {
             verdadero(!Complemento::valido($malo), "«{$malo}» no vale");
         }

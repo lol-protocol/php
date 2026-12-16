@@ -103,6 +103,7 @@ Las medidas fuera de esos límites y los textos demasiado largos (título de má
 | [Clasificación y ficha](docs/clasificacion-y-ficha.md) | Tradiciones, categorías, adornos, motivos y la ficha automática. |
 | [Lista de libros](docs/lista-de-libros.md) | El CSV, columna por columna. |
 | [Medidas y degradados](docs/medidas-y-degradados.md) | Cómo se calcula la cubierta y sus degradados. |
+| [Esquema JSON](docs/esquema-json.md) | El esquema del archivo de un libro, para que el editor autocomplete y marque errores. |
 | [Plantillas](docs/plantillas.md) | Las cinco plantillas, temas, formatos, volumen, imagen y logo. |
 | [Fuentes](docs/fuentes.md) | Fuentes incrustadas, texto a trazos, alfabetos sin fuente, kerning. Licencias en [`fuentes/licencias/ORIGEN.md`](fuentes/licencias/ORIGEN.md). |
 | [Imágenes PNG o JPG](docs/imagenes-png-jpg.md) | Convertir los SVG para las tiendas de ebooks. |
@@ -117,6 +118,7 @@ python3 -m unittest discover -s herramientas/pruebas   # herramientas de Python 
 python3 herramientas/kerning.py carpeta --comprobar    # datos/tablas/kerning.json.gz al día (ver docs/fuentes.md)
 python3 herramientas/pruebas/referencias/visual.py                 # regresión visual (resvg-py y Pillow)
 php bin/generar.php --comprobar   # ejemplos/salidas/normal/ coincide con lo que genera el código
+php bin/esquema.php --comprobar   # datos/esquema/libro.schema.json al día con los lectores
 phpstan analyse --no-progress     # análisis estático, nivel máximo (phpstan.neon.dist)
 ```
 
