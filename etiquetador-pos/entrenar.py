@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Entrena el modelo de español (modelo/spa.json.gz) con la parte de entrenamiento de UD_Spanish-AnCora.
+"""Entrena el modelo de un idioma (modelo/<código>.json.gz) con la parte de entrenamiento de su corpus.
 
 Uso (desde esta carpeta, con el corpus bajado por descargar_corpus.py):
 
-    python3 entrenar.py --corpus /tmp/ancora
+    python3 entrenar.py --corpus /tmp/ancora                 # español: modelo/spa.json.gz
+    python3 entrenar.py --idioma eng --corpus /tmp/ewt       # otro idioma (ver idiomas.md)
     python3 entrenar.py --corpus /tmp/ancora --comprobar   # falla si el modelo guardado no es el que sale
 
 Usa solo la parte `train`; `dev` sirve para ver cómo va cada vuelta y `test` queda para
@@ -15,6 +16,11 @@ Además del perceptrón, el modelo guarda lo que el tokenizador aprende del corp
 parte las formas con pronombres pegados que aparecen en él («hacerlo» → «hacer» + «lo») y
 la lista de infinitivos y gerundios, para partir por regla las que no aparecen.
 
+En los demás idiomas guarda las contracciones que el corpus parte en la mayoría de los
+casos («du» → «de» + «le», «zum» → «zu» + «dem»; «des» no, porque casi siempre es un
+artículo) y las abreviaturas que el corpus escribe con punto («Mr.», «etc.»). La lista de
+verbos es solo del español.
+
 Solo biblioteca estándar.
 """
 import argparse
@@ -25,9 +31,10 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from descargar_corpus import COMMIT, VERSION, comprobar as comprobar_corpus, sha256
+from descargar_corpus import comprobar as comprobar_corpus, sha256
 from etiquetador.conllu import leer
-from etiquetador.etiquetador import MODELO
+from etiquetador.etiquetador import ruta_modelo_de
+from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
 from etiquetador.perceptron import Perceptron
 
 VUELTAS = 6
@@ -51,6 +58,31 @@ def datos_tokenizador(oraciones):
     return contracciones, sorted(verbos)
 
 
+def datos_tokenizador_otro_idioma(oraciones):
+    """(contracciones, abreviaturas) aprendidas del corpus, para los idiomas que no son el español.
+
+    Una forma entra en las contracciones solo si el corpus la parte en más de la mitad de
+    sus apariciones: «du» sí, «des» no (casi siempre es un artículo y no «de» + «les»).
+    """
+    partida = defaultdict(Counter)
+    entera = Counter()
+    abreviaturas = set()
+    for o in oraciones:
+        for superficie, formas, _ in o["tokens"]:
+            minus = superficie.lower()
+            if len(formas) > 1:
+                partida[minus][tuple(f.lower() for f in formas)] += 1
+            else:
+                entera[minus] += 1
+                if len(minus) > 1 and minus.endswith(".") and minus[:-1].replace(".", "").isalpha():
+                    abreviaturas.add(minus)
+    contracciones = {}
+    for forma, partes in sorted(partida.items()):
+        if sum(partes.values()) > entera[forma]:
+            contracciones[forma] = list(partes.most_common(1)[0][0])
+    return contracciones, sorted(abreviaturas)
+
+
 def precision(modelo, oraciones):
     bien = total = 0
     for o in oraciones:
@@ -61,12 +93,13 @@ def precision(modelo, oraciones):
     return bien / total
 
 
-def entrenar(corpus, informar=print):
+def entrenar(corpus, informar=print, idioma=None):
+    idioma = idioma or IDIOMAS["spa"]
     corpus = Path(corpus)
-    errores = comprobar_corpus(corpus)
+    errores = comprobar_corpus(corpus, archivos=idioma.archivos)
     if errores:
         sys.exit("El corpus no es el fijado en fuentes.sha256:\n" + "\n".join(errores))
-    train = leer(corpus / "es_ancora-ud-train.conllu")
+    train = leer(corpus / idioma.archivo("train"))
     informar(f"train: {len(train)} oraciones, {sum(len(o['palabras']) for o in train)} palabras")
     modelo = Perceptron()
     modelo.entrenar(
@@ -75,25 +108,29 @@ def entrenar(corpus, informar=print):
         semilla=SEMILLA,
         al_terminar_vuelta=lambda v, acierto: informar(f"vuelta {v}/{VUELTAS}: {acierto:.2%} en train (sin promediar)"),
     )
-    dev = leer(corpus / "es_ancora-ud-dev.conllu")
+    dev = leer(corpus / idioma.archivo("dev"))
     informar(f"dev: {precision(modelo, dev):.2%} de palabras con la UPOS correcta")
-    contracciones, verbos = datos_tokenizador(train)
-    return {
+    datos = {
         "metadatos": {
-            "idioma": "spa",
-            "corpus": "UD_Spanish-AnCora",
-            "version_corpus": VERSION,
-            "commit_corpus": COMMIT,
-            "sha256_train": sha256(corpus / "es_ancora-ud-train.conllu"),
-            "licencia_corpus": "CC BY 4.0",
+            "idioma": idioma.codigo,
+            "corpus": idioma.corpus,
+            "version_corpus": idioma.version,
+            "commit_corpus": idioma.commit,
+            "sha256_train": sha256(corpus / idioma.archivo("train")),
+            "licencia_corpus": idioma.licencia,
             "metodo": "perceptrón promediado",
             "vueltas": VUELTAS,
             "semilla": SEMILLA,
         },
-        "contracciones": contracciones,
-        "verbos": verbos,
         "perceptron": modelo.a_dict(),
     }
+    if idioma.codigo == "spa":
+        datos["contracciones"], datos["verbos"] = datos_tokenizador(train)
+    else:
+        datos["contracciones"], datos["abreviaturas"] = datos_tokenizador_otro_idioma(train)
+        datos["verbos"] = []
+        datos["metadatos"]["atribucion"] = idioma.cita
+    return datos
 
 
 def serializar(datos):
@@ -108,11 +145,12 @@ def serializar(datos):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--corpus", required=True, help="carpeta con los .conllu de descargar_corpus.py")
-    ap.add_argument("--salida", default=str(MODELO), help="dónde escribir el modelo")
+    ap.add_argument("--idioma", default="spa", choices=sorted(IDIOMAS), help="código ISO 639-3 (spa por omisión)")
+    ap.add_argument("--salida", help="dónde escribir el modelo (por omisión, modelo/<idioma>.json.gz)")
     ap.add_argument("--comprobar", action="store_true", help="no escribe: falla si el modelo guardado difiere")
     args = ap.parse_args(argv)
-    contenido = serializar(entrenar(args.corpus))
-    salida = Path(args.salida)
+    contenido = serializar(entrenar(args.corpus, idioma=buscar_idioma(args.idioma)))
+    salida = Path(args.salida) if args.salida else ruta_modelo_de(args.idioma)
     if args.comprobar:
         if not salida.is_file() or salida.read_bytes() != contenido:
             print(f"ERROR: {salida} no es el que sale de entrenar con este corpus y este código.", file=sys.stderr)

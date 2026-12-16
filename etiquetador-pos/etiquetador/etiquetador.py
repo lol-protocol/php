@@ -5,11 +5,17 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import lexico as lexico_colores
+from .idiomas import IDIOMAS, idioma as buscar_idioma
 from .perceptron import Perceptron
 from .tokenizar import Tokenizador
 
 CARPETA = Path(__file__).resolve().parents[1]
 MODELO = CARPETA / "modelo" / "spa.json.gz"
+
+
+def ruta_modelo_de(codigo):
+    """Dónde está el modelo de un idioma (código ISO 639-3)."""
+    return CARPETA / "modelo" / buscar_idioma(codigo).modelo
 
 # Las 17 categorías de Universal Dependencies (https://universaldependencies.org/u/pos/).
 UPOS = (
@@ -44,11 +50,20 @@ class Etiquetador:
         self.metadatos = metadatos or {}
 
     @classmethod
-    def cargar(cls, ruta_modelo=MODELO, ruta_lexico=lexico_colores.RUTA, usar_lexico=True):
+    def cargar(cls, ruta_modelo=None, ruta_lexico=lexico_colores.RUTA, usar_lexico=True, idioma=None):
+        """Carga el modelo de `idioma` (ISO 639-3; español si falta) o el de `ruta_modelo`."""
+        if ruta_modelo is None:
+            ruta_modelo = ruta_modelo_de(idioma) if idioma else MODELO
         with gzip.open(ruta_modelo, "rt", encoding="utf-8") as f:
             datos = json.load(f)
-        tokenizador = Tokenizador(datos["contracciones"], datos["verbos"])
-        lexico = lexico_colores.cargar(ruta_lexico) if usar_lexico else {}
+        reglas = IDIOMAS.get(datos.get("metadatos", {}).get("idioma", "spa"))
+        if reglas is None or reglas.codigo == "spa":
+            tokenizador = Tokenizador(datos["contracciones"], datos["verbos"])
+        else:
+            tokenizador = Tokenizador(datos["contracciones"], datos["verbos"], reglas, datos.get("abreviaturas", ()))
+        lexico = {}
+        if usar_lexico and reglas is not None and reglas.lexico:
+            lexico = lexico_colores.cargar(ruta_lexico, reglas.lexico)
         return cls(Perceptron.de_dict(datos["perceptron"]), tokenizador, lexico, datos.get("metadatos"))
 
     def etiquetar_palabras(self, palabras):

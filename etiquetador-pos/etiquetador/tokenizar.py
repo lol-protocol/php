@@ -14,6 +14,12 @@ Sigue las convenciones de UD_Spanish-AnCora, el corpus con que se entrena el mod
 
 Cada token guarda dónde empieza y termina en el texto original, para colorear el texto sin
 reconstruirlo.
+
+Para otros idiomas, `reglas` (un `Idioma` de idiomas.py) cambia lo que es propio del español:
+los clíticos verbales solo se parten en español; en francés se separa la elisión («l'homme» →
+«l'» + «homme»), en inglés los sufijos con apóstrofo («Bush's» → «Bush» + «'s», «shouldn't» →
+«should» + «n't»), y las abreviaturas son las que el entrenamiento encontró en el corpus.
+Las contracciones («du», «zum», «do») salen del corpus en todos.
 """
 import re
 import unicodedata
@@ -47,6 +53,21 @@ _PATRON = re.compile(
     re.VERBOSE,
 )
 
+# En los demás idiomas, además: emoticonos («:-)») y signos repetidos («``», «''», «--»,
+# «!!!») como un solo token, que es como los escriben sus corpus; y, si el idioma lo pide,
+# el guion entre palabras como token aparte («al-Qaeda» → «al» «-» «Qaeda»).
+_EXTRA_OTROS = r"""
+    (?P<emoticono>[:;]-?[()DPp](?!\w))
+  | (?P<repetido>(?P<signo>[-`'!?*=_~])(?P=signo)+)
+  | """
+_PALABRA = r"(?P<palabra>[^\W\d_](?:[^\W_]|[-'’](?=[^\W\d_]))*(?:\.(?!\.))?)"
+_PALABRA_SIN_GUION = r"(?P<palabra>[^\W\d_](?:[^\W_]|['’](?=[^\W\d_]))*(?:\.(?!\.))?)"
+assert _PALABRA in _PATRON.pattern
+_PATRON_OTROS = re.compile(_EXTRA_OTROS + _PATRON.pattern.lstrip("\n"), re.VERBOSE)
+_PATRON_GUIONES = re.compile(
+    _EXTRA_OTROS + _PATRON.pattern.lstrip("\n").replace(_PALABRA, _PALABRA_SIN_GUION), re.VERBOSE
+)
+
 _FIN_ORACION = {".", "!", "?", "...", "…", "!!", "?!"}
 _CIERRES = {'"', "»", "”", "’", ")", "]", "'"}
 
@@ -71,18 +92,32 @@ def _con_mayusculas(como, partes):
 
 
 class Tokenizador:
-    def __init__(self, contracciones=None, verbos=None):
+    def __init__(self, contracciones=None, verbos=None, reglas=None, abreviaturas=None):
+        # reglas: Idioma de idiomas.py; sin él, las del español (como antes de haber más idiomas)
+        self.reglas = reglas
+        espanol = reglas is None or reglas.codigo == "spa"
         # forma en minúscula -> lista de palabras en minúscula
-        self.contracciones = {"del": ["de", "el"], "al": ["a", "el"]}
+        self.contracciones = {"del": ["de", "el"], "al": ["a", "el"]} if espanol else {}
         self.contracciones.update(contracciones or {})
         self.verbos = set(verbos or ())
+        self.cliticos_verbales = espanol or reglas.cliticos_verbales
+        self.abreviaturas = ABREVIATURAS if abreviaturas is None else {a.lower() for a in abreviaturas}
+        self.elisiones = tuple(reglas.elisiones) if reglas else ()
+        self.no_elidir = {n.lower() for n in reglas.no_elidir} if reglas else set()
+        self.sufijos_apostrofo = tuple(reglas.sufijos_apostrofo) if reglas else ()
+        if espanol:
+            self.patron = _PATRON
+        else:
+            self.patron = _PATRON_GUIONES if reglas.separar_guiones else _PATRON_OTROS
 
     def partir(self, forma):
         """Palabras sintácticas de un token: ["hacer", "lo"] para «hacerlo»."""
         minus = forma.lower()
         partes = self.contracciones.get(minus)
-        if partes is None:
+        if partes is None and self.cliticos_verbales:
             partes = self._partir_cliticos(minus)
+        if partes is None and self.sufijos_apostrofo:
+            partes = self._partir_sufijo_apostrofo(minus)
         if partes is None:
             return [forma]
         # Si las partes juntas son la forma original, se cortan del original (así se
@@ -106,16 +141,38 @@ class Tokenizador:
                 return [candidata] + cliticos
         return None
 
+    def _partir_sufijo_apostrofo(self, minus):
+        """«bush's» → ["bush", "'s"]; «shouldn't» → ["should", "n't"] (con ' o ’)."""
+        recta = minus.replace("’", "'")
+        for sufijo in self.sufijos_apostrofo:
+            if recta.endswith(sufijo) and len(recta) > len(sufijo):
+                corte = len(minus) - len(sufijo)
+                return [minus[:corte], minus[corte:]]
+        return None
+
+    def _partir_elision(self, forma):
+        """«l'homme» → ["l'", "homme"] (francés); None si no lleva elisión."""
+        recta = forma.lower().replace("’", "'")
+        if recta in self.no_elidir:
+            return None
+        for elision in self.elisiones:
+            if recta.startswith(elision) and len(recta) > len(elision):
+                return [forma[:len(elision)], forma[len(elision):]]
+        return None
+
     def tokens(self, texto):
         """Lista de (forma, inicio, fin, espacio_despues) en el orden del texto."""
         salida = []
-        for m in _PATRON.finditer(texto):
+        for m in self.patron.finditer(texto):
             forma, inicio, fin = m.group(), m.start(), m.end()
             if m.lastgroup == "palabra" and forma.endswith("."):
-                if forma.lower() not in ABREVIATURAS and not re.fullmatch(r"[A-ZÁÉÍÓÚÑ]\.", forma):
-                    salida.append([forma[:-1], inicio, fin - 1])
+                if forma.lower() not in self.abreviaturas and not re.fullmatch(r"[A-ZÁÉÍÓÚÑ]\.", forma):
+                    salida.extend(self._con_elision(forma[:-1], inicio))
                     salida.append([".", fin - 1, fin])
                     continue
+            if m.lastgroup == "palabra":
+                salida.extend(self._con_elision(forma, inicio))
+                continue
             salida.append([forma, inicio, fin])
         resultado = []
         for i, (forma, inicio, fin) in enumerate(salida):
@@ -123,20 +180,34 @@ class Tokenizador:
             resultado.append((forma, inicio, fin, siguiente > fin))
         return resultado
 
+    def _con_elision(self, forma, inicio):
+        """La palabra como uno o dos tokens [forma, inicio, fin], según la elisión."""
+        partes = self._partir_elision(forma) if self.elisiones else None
+        if not partes:
+            return [[forma, inicio, inicio + len(forma)]]
+        corte = inicio + len(partes[0])
+        return [[partes[0], inicio, corte], [partes[1], corte, inicio + len(forma)]]
+
+    def _fin_oracion(self, forma):
+        if forma in _FIN_ORACION:
+            return True
+        # «!!!», «?!?» en los idiomas que los dejan juntos
+        return self.patron is not _PATRON and len(forma) > 1 and set(forma) <= {"!", "?"}
+
     def oraciones(self, texto):
         """Parte el texto en oraciones; cada una es la lista de tokens de `tokens()`."""
         oraciones, actual = [], []
         todos = self.tokens(texto)
         for i, tok in enumerate(todos):
             actual.append(tok)
-            if tok[0] in _FIN_ORACION:
+            if self._fin_oracion(tok[0]):
                 # las comillas o paréntesis que cierran van con la oración que termina
                 j = i + 1
                 if j < len(todos) and todos[j][0] in _CIERRES and not tok[3]:
                     continue
                 oraciones.append(actual)
                 actual = []
-            elif tok[0] in _CIERRES and len(actual) > 1 and actual[-2][0] in _FIN_ORACION:
+            elif tok[0] in _CIERRES and len(actual) > 1 and self._fin_oracion(actual[-2][0]):
                 oraciones.append(actual)
                 actual = []
         if actual:
