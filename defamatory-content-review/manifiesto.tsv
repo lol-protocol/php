@@ -1,6 +1,6 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Lo que git no versiona en esta carpeta	3	3	Otro			no	no		n/a	📄
-CHANGELOG.md	Changelog	1690	1493	Markdown			no	no	🙂	n/a	📄🔣
+CHANGELOG.md	Changelog	1695	1498	Markdown			no	no	🙂	n/a	📄🔣
 CONTRIBUTING.md	Contribuir	171	144	Markdown			no	no		n/a	📄
 README.md	Módulo de Revisión de Contenido Difamatorio	1268	1050	Markdown			no	no	🙂	n/a	📄🔣
 bin/apply-review.php	Aplica a config/ una planilla de review/ llenada por un hablante nativo (ver	47	34	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -190,21 +190,21 @@ src/Chat/Inflection/Languages/DanishInflection.php	Formas regulares del danés: 
 src/Chat/Inflection/Languages/DutchInflection.php	Formas regulares del neerlandés: el plural (-en, o -s tras -el, -em, -en,	54	35	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/Inflection/Languages/EnglishInflection.php	Formas regulares del inglés: plural de sustantivos y -s/-ed/-ing de verbos.	43	31	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Languages/FinnishInflection.php	Casos regulares del finés para sustantivos y adjetivos que acaban en vocal o en -nen / -us / -ys:	70	44	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/Chat/Inflection/Languages/FrenchInflection.php	Formas regulares del francés: verbos (ver FrenchVerbs), sustantivos	62	41	PHP	PHP >=8.1	75	sí	no		no	💬
+src/Chat/Inflection/Languages/FrenchInflection.php	Formas regulares del francés: verbos (ver FrenchVerbs), sustantivos	57	37	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Languages/GermanInflection.php	Formas regulares del alemán. Adjetivo: las cinco terminaciones («dumm» →	66	45	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/Inflection/Languages/GreekInflection.php	Declinación regular del griego: sustantivos en -ας, -ης, -ος, -α, -η, -ο, -ι, -μα y adjetivos	36	25	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/Chat/Inflection/Languages/HebrewInflection.php	Formas regulares del hebreo sin vocalización: plural masculino (-ים) y femenino (-ות),	39	21	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Chat/Inflection/Languages/HindiInflection.php	Casos oblicuos y plurales regulares del hindi (देवनागरी): -ा → -े / -ों, -ी → -ियाँ, consonante → -ें / -ों. Ver SuffixInflection.	28	22	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/Chat/Inflection/Languages/HungarianInflection.php	Casos regulares del húngaro con armonía vocálica: plural (-k), acusativo (-t), plural acusativo,	73	53	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/Inflection/Languages/IcelandicInflection.php	Formas regulares del islandés (solo sustantivos; UniMorph no trae adjetivos): caso y número con el	33	22	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
-src/Chat/Inflection/Languages/ItalianInflection.php	Formas regulares del italiano: verbos (ver ItalianVerbs), sustantivos	50	32	PHP	PHP >=8.1	75	sí	no		no	💬
+src/Chat/Inflection/Languages/ItalianInflection.php	Formas regulares del italiano: verbos (ver ItalianVerbs), sustantivos	49	31	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Languages/NorwegianInflection.php	Formas regulares del noruego: plural (-er, -e, -r), adjetivo (-e, -t) y verbos en -e. Ver NordicInflection.	24	16	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Chat/Inflection/Languages/PolishInflection.php	Declinación regular del polaco: sustantivos masculinos, femeninos y neutros, adjetivos en -y/-i y verbos en -ać. Ver SuffixInflection.	42	34	PHP	PHP >=8.1	75	sí	no		no	💬
-src/Chat/Inflection/Languages/PortugueseInflection.php	Formas regulares del portugués: verbos (ver PortugueseVerbs), sustantivos	60	40	PHP	PHP >=8.1	75	sí	no		no	💬
+src/Chat/Inflection/Languages/PortugueseInflection.php	Formas regulares del portugués: verbos (ver PortugueseVerbs), sustantivos	59	39	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Languages/RomanianInflection.php	Formas regulares del rumano: plural con palatalización («idiot» → «idioți», «prost» → «proști»),	55	39	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/Inflection/Languages/RussianInflection.php	Declinación regular del ruso: los casos del singular y del plural de los	58	45	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Languages/SlovakInflection.php	Declinación regular del eslovaco: sustantivos masculinos, femeninos y neutros, y adjetivos en -ý/-í. Ver SuffixInflection.	29	23	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/Chat/Inflection/Languages/SpanishInflection.php	Formas regulares del español: verbos (ver SpanishVerbs), sustantivos	53	35	PHP	PHP >=8.1	75	sí	no		no	💬
+src/Chat/Inflection/Languages/SpanishInflection.php	Formas regulares del español: verbos (ver SpanishVerbs), sustantivos	48	31	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Languages/SwedishInflection.php	Formas regulares del sueco: plural (-or, -ar, -er), adjetivo (-a, -t) y verbos en -a. Ver NordicInflection.	56	41	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Languages/TagalogInflection.php	Tagalo: los sustantivos y adjetivos no se declinan (el plural es la palabra «mga» aparte), pero	24	14	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/Chat/Inflection/Languages/TurkishInflection.php	Plural y casos del turco con armonía vocálica de dos y de cuatro vías: plural (-lar/-ler) y, en	112	76	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -215,6 +215,7 @@ src/Chat/Inflection/Support/ArabicPlurals.php	Plurales rotos y sanos irregulares
 src/Chat/Inflection/Support/FinnishGradation.php	Alternancia de consonantes del finés (kk → k, tt → t, p → v…): la raíz fuerte («idiootti») pasa a débil	23	12	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Chat/Inflection/Support/FrenchVerbs.php	Conjugación regular del francés para FrenchInflection: los grupos -er, -ir	38	27	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/Chat/Inflection/Support/ItalianVerbs.php	Conjugación regular del italiano para ItalianInflection: tiempos simples,	50	38	PHP	PHP >=8.1	75	sí	no		no	💬
+src/Chat/Inflection/Support/PluralForms.php	Lo que repiten los plurales de las lenguas romances: la palabra, sus plurales según una regla, sin repetir.	22	12	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/Chat/Inflection/Support/PortugueseVerbs.php	Conjugación regular del portugués para PortugueseInflection: tiempos	50	38	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Support/RomanceVerbs.php	Conjugación regular por tablas, común a las lenguas romances: cada idioma	51	31	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Chat/Inflection/Support/SpanishVerbs.php	Conjugación regular del español para SpanishInflection: todos los tiempos	60	47	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -321,6 +322,7 @@ tests/Chat/Inflection/IcelandicRomanianArabicTest.php	IcelandicInflection y Roma
 tests/Chat/Inflection/InflectedFormsTest.php	Las formas regulares que TopicInflector genera para las listas de chat.	59	50	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Chat/Inflection/InflectionLanguagesTest.php	(auto) define InflectionLanguagesTest	26	21	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
 tests/Chat/Inflection/NordicAdjectivesTest.php	Adjetivos del sueco, el danés y el noruego, medidos contra UniMorph (sueco 53 → 78 %, danés 59 → 65 %, noruego 51 → 57 %).	53	40	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Chat/Inflection/PluralFormsTest.php	(auto) define PluralFormsTest	21	15	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
 tests/Chat/Inflection/RegularDeclensionTest.php	Declinación regular de los idiomas con casos (ver SuffixInflection y NordicInflection): formas que deben salir, y que lo generado nunca sobrepasa «revisión».	94	79	PHP	PHP >=8.1	85	sí	sí		es prueba	💬🗃️🧪
 tests/Chat/Inflection/RomanceInflectionTest.php	Portugués, italiano y francés: las formas que generan sus TopicInflection y su efecto en el chat.	74	62	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Chat/Inflection/TopicInflectorTest.php	(auto) define TopicInflectorTest	46	34	PHP	PHP >=8.1	85	no	no		es prueba	🧪
@@ -348,7 +350,7 @@ tests/Chat/Vocabulary/SafePhrasesTest.php	Las frases corrientes de tests/fixture
 tests/Chat/Vocabulary/SpanishReviewAnswersTest.php	Las respuestas de review/urgente/spa-genero.csv, aplicadas al español.	36	29	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/Cli/FrequencyListTest.php	(auto) define FrequencyListTest	40	30	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/Dictionary/CommonNamesFalsePositiveTest.php	La regla central del proyecto: no marcar linajes reales. Cruza todos los	56	38	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/Dictionary/DictionaryAccessTest.php	WordList a través de $reviewer->languages(): normalización, filtros, estadísticas.	96	74	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Dictionary/DictionaryAccessTest.php	WordList a través de $reviewer->languages(): normalización, filtros, estadísticas.	88	67	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Dictionary/DictionaryIntegrityTest.php	Chequeos de integridad sobre los 33 diccionarios, sin depender de ningún	99	64	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Dictionary/DictionarySelfDetectionTest.php	Cada entrada de cada diccionario se encuentra a sí misma en un texto. Antes,	45	32	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Dictionary/EthnicTermsTrackingTest.php	Los términos 'etnico' de severidad alta son los más propensos a coincidir	52	32	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -361,17 +363,17 @@ tests/Dictionary/WordSegmenterTest.php	Japonés, cantonés y tailandés no separ
 tests/ExamplesRunTest.php	Los ejemplos de examples/ son documentación ejecutable: si la API cambia y uno se rompe, falla aquí.	32	24	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/FileSizeLimitTest.php	Regla del proyecto: ningún archivo de lógica supera 100 líneas de código, sin contar las vacías ni las de comentario (los diccionarios de config/ quedan exentos	54	41	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/LocalizedErrorsTest.php	(auto) define LocalizedErrorsTest	51	42	PHP	PHP >=8.1	85	no	no		es prueba	🧪
-tests/Http/LongTextCutsTest.php	Lo que cae sobre un corte de LongText: antes, por los dos huecos que deja partir, se	79	55	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/Http/LongTextSeamTest.php	LongTextSeam: lo que cruza un corte, venga de donde venga el corte, y lo ancho que es la ventana.	65	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Http/LongTextCutsTest.php	Lo que cae sobre un corte de LongText: antes, por los dos huecos que deja partir, se	66	45	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Http/LongTextSeamTest.php	LongTextSeam: lo que cruza un corte, venga de donde venga el corte, y lo ancho que es la ventana.	51	36	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/LongTextTest.php	Una biografía de más de 2.000 caracteres se revisa por párrafos: lo que hay en	67	49	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/ModerationEndpointTest.php	(auto) define ModerationEndpointTest	101	79	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/ModerationLanguagesTest.php	El idioma lo elige quien escribe: el endpoint revisa además los de la plataforma.	43	31	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/ModerationServerTest.php	public/router.php y public/moderar.php de punta a punta, con el servidor embebido de PHP.	94	75	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/RateLimiterTest.php	Límite de peticiones por cliente de public/moderar.php: sin base de datos y sin guardar la IP.	81	65	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Http/TextMarksTest.php	(auto) define TextMarksTest	35	27	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
-tests/Language/CrossLanguageValidationTest.php	(auto) define CrossLanguageValidationTest	96	72	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Language/CrossLanguageValidationTest.php	(auto) define CrossLanguageValidationTest	89	66	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Language/LanguageAffinityFormatTest.php	(auto) define LanguageAffinityFormatTest	30	23	PHP	PHP >=8.1	90	no	no		es prueba	🧪📏
-tests/Language/LanguageCodeResolutionTest.php	(auto) define LanguageCodeResolutionTest	85	71	PHP	PHP >=8.1	85	no	no		es prueba	🧪
+tests/Language/LanguageCodeResolutionTest.php	(auto) define LanguageCodeResolutionTest	77	64	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/Language/LanguageKinshipTest.php	(auto) define LanguageKinshipTest	79	62	PHP	PHP >=8.1	85	no	no		es prueba	🧪
 tests/Language/LanguageMetaTest.php	El nombre, la familia y el código de dos letras viven solo en config/supported-languages.php: el `meta` de cada diccionario no los repite.	30	20	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/Language/RelatedLanguageDedupTest.php	Con agregación 'sum', un término presente en varios diccionarios de una	32	20	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
@@ -412,7 +414,9 @@ tests/Scoring/ScoringAggregationTest.php	Modo de agregación 'max' (por defecto)
 tests/Scoring/ScoringPolicyIntegrationTest.php	ScoringPolicy conectada al motor real — que ajustarla cambie el resultado de verdad.	77	52	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Scoring/ScoringWeightsTest.php	Pesos por severidad y por tipo de riesgo — ScoringWeights, vía ScoringPolicy.	74	47	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Scoring/SeverityBandsTest.php	Cortes de banda de severidad — SeverityBands, vía ScoringPolicy.	43	32	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Support/LongTextHelpers.php	Lo que comparten las pruebas de los cortes de `LongText`: la decisión del endpoint y un relleno inocente.	25	17	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/Support/Paths.php	Dónde están la configuración, los datos de prueba y los ejemplos: antes cada prueba armaba su ruta con `__DIR__ . '/../../config'`.	22	16	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
+tests/Support/WithSpanishReviewer.php	Un revisor en español y su registro de idiomas, armados en cada prueba: lo usan las de `Dictionary/` y `Language/`.	19	13	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/fixtures/chat-lines-coverage.php	Una línea sexual, una amenaza y una cotidiana por idioma (ChatTopicsCoverageTest)	38	33	PHP	PHP >=8.1	85	sí	sí		es prueba	💬🗃️🧪
 tests/fixtures/chat-lines-detection.php	Líneas de chat que deben marcarse y que no (ChatLineDetectionTest)	214	204	PHP	PHP >=8.1	65	sí	sí		es prueba	💬🗃️🧪📏
 tests/fixtures/common-names.php	Nombres reales comunes por idioma (falsos positivos y benchmark)	75	68	PHP	PHP >=8.1	85	sí	sí		es prueba	💬🗃️🧪

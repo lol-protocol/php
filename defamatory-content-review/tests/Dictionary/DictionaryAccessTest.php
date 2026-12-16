@@ -2,22 +2,14 @@
 
 namespace Tests\Dictionary;
 
-use DefamatoryContentReview\DefamatoryContentReviewer;
-use DefamatoryContentReview\Language\LanguageRegistry;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\WithSpanishReviewer;
 
 /** WordList a través de $reviewer->languages(): normalización, filtros, estadísticas. */
 class DictionaryAccessTest extends TestCase
 {
-    private DefamatoryContentReviewer $reviewer;
-    private LanguageRegistry $registry;
-
-    protected function setUp(): void
-    {
-        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
-        $this->registry = $this->reviewer->languages()->registry();
-    }
+    use WithSpanishReviewer;
 
     public function testWordListNormalisation(): void
     {
