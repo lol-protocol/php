@@ -29,11 +29,15 @@ Nombres en español simple; se mantienen en inglés los nombres de lenguaje
 literalmente (`index.php`, `README.md`, `public/`→`publico/` es la excepción que sí
 se tradujo, `src/`→`codigo/` también). La mayoría de los archivos de código no pasan
 las 100 líneas — el objetivo es que cada uno sea una pieza chica y enfocada, no un
-número exacto. Las clases grandes se reparten en carpetas por tema (`api/ayudantes/`,
-`alertas/`, `PedidoParalelo.php`); los pocos archivos que siguen pasando las 100 líneas
-son un diccionario i18n plano (`es.js`/`en.js`), hojas de estilo de un solo componente
-(`alertas.css`, `topbar.css`), cuatro que pasan por poco (`filtros.php`, `interruptores.php`, `AlmacenAcciones.php` y `generar-datos-semilla.php`), y las suites
-de pruebas (`interruptores-test.php`, `marco-pruebas.php` y las e2e).
+número exacto. Las clases grandes se reparten en carpetas por tema (`api/ayudantes/`, `alertas/`,
+`pruebas/marco/`, `PedidoParalelo.php`) y las pruebas largas en un archivo por eslabón
+(`comparacion-java`, `comparacion-api` y `comparacion-panel`). Siguen pasando las 100
+líneas, a propósito: un diccionario i18n plano (`es.js`/`en.js`), dos hojas de estilo
+de un solo componente (`alertas.css`, `topbar.css`), tres archivos que pasan por poco
+(`interruptores.php`, `AlmacenAcciones.php` y `generar-datos-semilla.php`) y, sin
+partir todavía, las suites de pruebas más largas (`peticiones-api`,
+`panel-nuevas-features`, `panel-inactividad` y `panel-filtros` en e2e, y
+`modal.test.mjs`).
 
 Qué hay en cada archivo, con sus líneas, su lenguaje, su calidad y unas marcas en emojis (comentarios, datos
 escritos en duro, pruebas, tamaño fuera de rango), está en [`manifiesto.tsv`](manifiesto.tsv), un renglón por
@@ -575,7 +579,8 @@ phpstan analyse --no-progress
   sesión por su cuenta, y comprueba que `/api/alerts` entregue cada tipo bajo el
   mismo id que `/api/alerts-config`, con el mismo sobre y las mismas columnas
   comunes. Y
-  `comparacion-valores.e2e.cjs` contrasta contra PostgreSQL, que es el oráculo
+  `comparacion-java.e2e.cjs`, `comparacion-api.e2e.cjs` y `comparacion-panel.e2e.cjs`
+  contrastan contra PostgreSQL, que es el oráculo
   (`percentile_cont` usa la misma definición de percentil pero otra implementación,
   y lee las tablas en vez del CSV de Java), cada eslabón de la comparación: el
   servicio Java (promedio/mediana/p90 de cada tipo, con filtros de país, edad y

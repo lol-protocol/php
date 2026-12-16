@@ -1,6 +1,6 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	.class	1	1	Otro			no	no		n/a	📄
-README.md	Backoffice de actividad de usuarios	801	701	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
+README.md	Backoffice de actividad de usuarios	806	706	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
 datos/catalogos/grupos-de-paises.json		254	254	JSON			no	no		n/a	📄
 datos/catalogos/monedas.json		149	149	JSON			no	no		n/a	📄
 datos/ejemplos/muestra-antes-despues.json	Muestra de lo que hace el saneador: registros crudos y cómo quedan ya canónicos	181	181	JSON			no	no		n/a	📄
@@ -90,7 +90,11 @@ phpstan.neon.dist	Analisis estatico: phpstan analyse. Lo corre la CI (job `anali
 preparar-postgres.sh	Deja PostgreSQL listo (servicio, rol, base) — idempotente	28	20	Shell	bash	90	sí	no		sí	💬🧪📏
 pruebas/ayudantes-integracion.php	Schema descartable para probar los esquemas SQL	43	27	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/e2e/ayudante-e2e.cjs	Ayudantes compartidos por las pruebas e2e. CommonJS a propósito: bajo ESM,	114	101	Otro			no	no	✓✗	n/a	📄🔣
-pruebas/e2e/comparacion-valores.e2e.cjs	"Los porcentajes y los colores de los badges de cada tarjeta (""+25% más lento"", ""≈ promedio (+3%)"")"	345	317	Otro			no	no		n/a	📄
+pruebas/e2e/comparacion-api.e2e.cjs	Segundo eslabón de la comparación: /api/timeline calcula el delta % de cada acción contra el promedio del universo (sin el propio usuario). Ver comparacion-java	51	48	Otro			no	no		n/a	📄
+pruebas/e2e/comparacion-java.e2e.cjs	"Los porcentajes y los colores de los badges de cada tarjeta (""+25% más lento"", ""≈ promedio (+3%)"")"	72	66	Otro			no	no		n/a	📄
+pruebas/e2e/comparacion-oraculo.cjs	Lo que comparten los e2e de comparación (comparacion-*.e2e.cjs): el oráculo en PostgreSQL, el cliente del servicio Java	114	102	Otro			no	no		n/a	📄
+pruebas/e2e/comparacion-panel.e2e.cjs	Tercer eslabón de la comparación: las tarjetas del panel pintan esos porcentajes con su color y su texto. Ver comparacion-java.e2e.cjs.	66	59	Otro			no	no		n/a	📄
+pruebas/e2e/comparacion-pantalla.cjs	Lo que comparten los e2e de comparación que miran el panel: badges, tarjetas y tooltips.	78	71	Otro			no	no		n/a	📄
 pruebas/e2e/listar-rutas.php	"Para peticiones-api.e2e.cjs: las rutas de la API tal como las ve el router, en JSON {""ruta"": maneja_la_sesion}."	13	7	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/e2e/panel-autenticacion.e2e.cjs	Prueba e2e: inicio y cierre de sesión del panel	64	54	Otro			no	no		n/a	📄
 pruebas/e2e/panel-estilos.e2e.cjs	Las piezas visuales que comparten el login, los modales y la barra de filtros (.campo y .caja-neon, en base.css): que se	77	64	Otro			no	no		n/a	📄
@@ -113,7 +117,10 @@ pruebas/js/modal.test.mjs	Un nodo de DOM mínimo: hijos, clases, texto, listener
 pruebas/js/navegador-falso.mjs	Lo mínimo del navegador que los módulos de interfaz/js/ leen al importarse y que Node no trae: idioma.js lee	6	2	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/js/sesion-codigo.test.mjs	(auto) define responder	26	20	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/js/un-solo-lugar.test.mjs	Cada cosa de la interfaz que se repetía en varios módulos vive ahora en uno solo, y estas pruebas cuidan que no vuelva	74	56	JavaScript		100	sí	no		es prueba	💬🧪
-pruebas/marco-pruebas.php	Framework mínimo + ayudantes (procesos, servidores falsos) + runner	189	119	PHP		70	sí	no	✗	es prueba	💬🧪📏🔣
+pruebas/marco-pruebas.php	Framework mínimo + ayudantes (procesos, servidores falsos) + runner	12	4	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/marco/aserciones.php	Las aserciones del marco y el resumen que da el código de salida.	41	31	PHP		90	sí	no	✗	es prueba	💬🧪🔣
+pruebas/marco/fuentes.php	Leer el código fuente como texto: archivos, funciones y literales (para pruebas que vigilan el propio código).	66	40	PHP		100	sí	no		es prueba	💬🧪
+pruebas/marco/procesos.php	Procesos y servidores PHP de verdad que las pruebas levantan: puertos libres, servidor colgado y detener.	82	50	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php-integracion/alertas-reglas-test.php	Las reglas de las dos alertas, con datos CONTROLADOS en vez de la semilla: sobre la semilla, el número de	133	97	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php-integracion/almacen-acciones-test.php	Nada en el schema impide que dos acciones del mismo usuario empaten en	52	35	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php-integracion/almacen-administradores-test.php	Prueba de integración de AlmacenAdministradores contra PostgreSQL	35	22	PHP		90	sí	no		es prueba	💬🧪📏
@@ -139,7 +146,9 @@ pruebas/php/ejecutar-sh-test.php	"ejecutar.sh levanta 3 servidores y se queda es
 pruebas/php/estadisticas-falsas-router.php	"Router de ""php -S"" que hace de servicio de estadísticas con respuestas fijas: lo levanta"	36	27	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/filtro-notas-test.php	Prueba de FiltroNotas, que pasa las notas por el filtro de defamatory-content-review	33	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/filtros-validacion-test.php	Prueba de la validación de los filtros guardados	30	23	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php/interruptores-test.php	Prueba de las funciones de la API que se apagan con los interruptores del repositorio (api_exigir_funcion)	239	180	PHP		80	sí	no		es prueba	💬🧪📏
+pruebas/php/interruptores-extremo-test.php		70	57	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/interruptores-fixture.php	Lo que comparten las pruebas de interruptores: una carpeta temporal con copias de interruptores/ ($interruptores),	71	48	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/interruptores-test.php	Prueba de las funciones de la API que se apagan con los interruptores del repositorio (api_exigir_funcion)	114	81	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/linea-tiempo-cohortes-test.php	Prueba de api_timeline_con_cohortes() contra un servicio de estadísticas falso	82	62	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/marco-pruebas-test.php	Los ayudantes de marco-pruebas.php que usan las demás pruebas para correr procesos, levantar servidores falsos y	64	43	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/muestra-antes-despues-test.php	Prueba de la muestra antes/después del saneador	35	24	PHP		90	sí	no		es prueba	💬🧪📏
@@ -181,7 +190,8 @@ servidor-php/codigo/api/ayudantes.php	Funciones de apoyo compartidas por los end
 servidor-php/codigo/api/ayudantes/alcance.php	Deltas contra el promedio y los presets de país (el «alcance» de un universo).	66	44	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/api/ayudantes/consulta.php	Cómo se lee la query de un pedido y la paginación que se devuelve.	41	20	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/api/ayudantes/respuestas.php	Cómo responde la API: JSON, errores, método, CSRF y cuerpo del pedido.	76	44	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/api/filtros.php	Valida el cuerpo de POST /api/filtros. Devuelve los valores listos para guardar, o el primer error como	105	83	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/api/filtros-validacion.php	Valida el cuerpo de POST /api/filtros. Devuelve los valores listos para guardar, o el primer error como	49	37	PHP		75	sí	no		no	💬
+servidor-php/codigo/api/filtros.php	Valida el cuerpo de POST /api/filtros. Devuelve los valores listos para guardar, o el primer error como	61	48	PHP		85	no	no		sí	🧪
 servidor-php/codigo/api/interruptores.php	Qué partes de la API puede apagar el equipo con los interruptores del repositorio (`interruptores/`).	101	64	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/api/kpis.php	Endpoint: /api/kpis. Métricas agregadas para el dashboard inicial.	11	6	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/api/linea-tiempo-cohortes.php	"Le agrega a cada acción de una página su ""guía"": comparación contra el universo elegido."	58	35	PHP		100	sí	no		sí	💬🧪
