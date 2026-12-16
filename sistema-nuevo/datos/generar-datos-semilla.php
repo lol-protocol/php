@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../servidor-php/codigo/cargador.php';
+
 /**
  * Genera los datos semilla del backoffice en dos etapas: arma logs de acciones
  * "crudos" (formatos inconsistentes a propósito) y los sanea al esquema canónico
@@ -11,8 +13,6 @@ declare(strict_types=1);
  * OJO: recrea la base desde cero -- hace DROP de TODAS las tablas, también notas, filtros
  * guardados y config de alertas. Para sembrar solo si falta: php sembrar-si-falta.php.
  */
-
-require __DIR__ . '/../servidor-php/codigo/saneador.php';
 require __DIR__ . '/generador/generar-usuarios.php';
 require __DIR__ . '/generador/generar-acciones-crudas.php';
 require __DIR__ . '/generador/sanear-acciones.php';

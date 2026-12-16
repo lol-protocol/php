@@ -1,6 +1,6 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	.class	1	1	Otro			no	no		n/a	📄
-README.md	Backoffice de actividad de usuarios	806	706	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
+README.md	Backoffice de actividad de usuarios	826	722	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
 datos/catalogos/grupos-de-paises.json		254	254	JSON			no	no		n/a	📄
 datos/catalogos/monedas.json		149	149	JSON			no	no		n/a	📄
 datos/ejemplos/muestra-antes-despues.json	Muestra de lo que hace el saneador: registros crudos y cómo quedan ya canónicos	181	181	JSON			no	no		n/a	📄
@@ -12,7 +12,7 @@ datos/generador/ayudantes.php	Utilidades de azar compartidas por el resto del ge
 datos/generador/base-sembrada.php	¿Hace falta sembrar la base? Sembrar es destructivo: esquema.sql y esquema-nucleo.sql	64	42	PHP		100	sí	no		sí	💬🧪
 datos/generador/cargar-postgres-catalogos.php	(auto) define cargar_monedas, cargar_paises, cargar_grupos, cargar_tipos_accion	60	50	PHP		100	sí	no		sí	💬🧪
 datos/generador/cargar-postgres-nucleo.php	(auto) define cargar_usuarios, cargar_administrador, cargar_acciones	46	38	PHP		100	sí	no		sí	💬🧪
-datos/generador/cargar-postgres.php	(auto) define cargar_en_postgres	50	33	PHP		100	sí	no		sí	💬🧪
+datos/generador/cargar-postgres.php	(auto) define cargar_en_postgres	51	34	PHP		100	sí	no		sí	💬🧪
 datos/generador/catalogo-monedas.php	Moneda de curso legal por país y su cotización aproximada frente al USD	51	37	PHP		85	sí	sí		sí	💬🗃️🧪
 datos/generador/catalogo-paises.php	Presets de grupos de países (OTAN, BRICS, LATAM, etc.) y catálogo de nombres.	60	49	PHP		60	sí	sí		no	💬🗃️
 datos/generador/catalogo-red.php	"Datos de red: huso horario aproximado por país (para calcular ""hora local"""	40	27	PHP		90	sí	no		sí	💬🧪📏
@@ -26,11 +26,11 @@ datos/generador/generar-usuarios.php	(auto) define generar_nombre, generar_usuar
 datos/generador/insertar-filas.php	"Inserta en $tabla una fila por cada elemento de $filas. Cada fila es un array ""columna => valor"", todas con las mismas"	38	23	PHP		90	sí	no		sí	💬🧪📏
 datos/generador/nombres-nativos.php	Nombres en su escritura nativa (no romanizados). Se mezclan con nombres.php	41	27	PHP		65	sí	no		no	💬📏
 datos/generador/nombres.php	Pila de nombres/apellidos y distribución de género para los usuarios sintéticos.	30	20	PHP		90	sí	no		sí	💬🧪📏
-datos/generador/sanear-acciones.php	Pasa todas las acciones crudas por el saneador (saneador.php) y arma el	43	32	PHP		100	sí	no		sí	💬🧪
+datos/generador/sanear-acciones.php	Pasa todas las acciones crudas por el saneador (saneador.php) y arma el	45	33	PHP		100	sí	no		sí	💬🧪
 datos/generador/tipos-accion.php	Catálogo de tipos de acción: etiqueta, duración base, y la ruta/archivo del	34	23	PHP		90	sí	no		sí	💬🧪📏
 datos/generador/validar-catalogos.php	Todo país que aparece en un preset de grupo tiene que existir en	37	26	PHP		65	sí	no		no	💬📏
 datos/generar-datos-semilla.php	Orquesta la generación (requiere generador/*.php);	104	76	PHP		100	sí	no		sí	💬🧪
-datos/sembrar-si-falta.php	Lo mismo, pero solo si la base no está sembrada	18	6	PHP		90	sí	no		sí	💬🧪📏
+datos/sembrar-si-falta.php	Lo mismo, pero solo si la base no está sembrada	19	7	PHP		90	sí	no		sí	💬🧪📏
 datos/semilla/acciones-crudas.json		9977	9977	JSON			no	no		n/a	📄
 datos/semilla/acciones-planas.csv		802	802	CSV			no	no		n/a	📄
 datos/semilla/acciones.json		16022	16022	JSON			no	no		n/a	📄
@@ -95,7 +95,7 @@ pruebas/e2e/comparacion-java.e2e.cjs	"Los porcentajes y los colores de los badge
 pruebas/e2e/comparacion-oraculo.cjs	Lo que comparten los e2e de comparación (comparacion-*.e2e.cjs): el oráculo en PostgreSQL, el cliente del servicio Java	114	102	Otro			no	no		n/a	📄
 pruebas/e2e/comparacion-panel.e2e.cjs	Tercer eslabón de la comparación: las tarjetas del panel pintan esos porcentajes con su color y su texto. Ver comparacion-java.e2e.cjs.	66	59	Otro			no	no		n/a	📄
 pruebas/e2e/comparacion-pantalla.cjs	Lo que comparten los e2e de comparación que miran el panel: badges, tarjetas y tooltips.	78	71	Otro			no	no		n/a	📄
-pruebas/e2e/listar-rutas.php	"Para peticiones-api.e2e.cjs: las rutas de la API tal como las ve el router, en JSON {""ruta"": maneja_la_sesion}."	13	7	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/e2e/listar-rutas.php	"Para peticiones-api.e2e.cjs: las rutas de la API tal como las ve el router, en JSON {""ruta"": maneja_la_sesion}."	15	8	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/e2e/panel-autenticacion.e2e.cjs	Prueba e2e: inicio y cierre de sesión del panel	64	54	Otro			no	no		n/a	📄
 pruebas/e2e/panel-estilos.e2e.cjs	Las piezas visuales que comparten el login, los modales y la barra de filtros (.campo y .caja-neon, en base.css): que se	77	64	Otro			no	no		n/a	📄
 pruebas/e2e/panel-filtros.e2e.cjs	Los cinco filtros de la barra superior (país, edad mínima y máxima, género, tipo de acción) y el aviso de error que	167	152	Otro			no	no	⚠	n/a	📄🔣
@@ -104,9 +104,9 @@ pruebas/e2e/panel-inactividad.e2e.cjs	"El cierre de sesión por inactividad: a l
 pruebas/e2e/panel-nuevas-features.e2e.cjs	Prueba e2e de las funciones nuevas del panel, entre ellas el bloqueo tras intentos de login fallidos	194	166	Otro			no	no	✓👁	n/a	📄🔣
 pruebas/e2e/peticiones-api.e2e.cjs	Reproduce datos/ejemplos/peticiones-api.http contra la API real (sin navegador):	215	198	Otro			no	no		n/a	📄
 pruebas/ejecutar-e2e.sh	Runner e2e (Playwright, ya instalado)	16	10	Shell	bash	90	sí	no		es prueba	💬🧪📏
-pruebas/ejecutar-integracion.php	Runner de integración (Almacen*.php, PostgreSQL real)	36	22	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/ejecutar-integracion.php	Runner de integración (Almacen*.php, PostgreSQL real)	24	10	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/ejecutar-js.sh	Runner (node:test, ya viene con Node)	6	3	Shell	bash	90	sí	no		es prueba	💬🧪📏
-pruebas/ejecutar-php.php	Framework mínimo + ayudantes (procesos, servidores falsos) + runner	17	7	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/ejecutar-php.php	Framework mínimo + ayudantes (procesos, servidores falsos) + runner	16	7	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/js/alertas.test.mjs	DOM mínimo, sin dependencias: alcanza con lo que usan el() y renderAlerts().	124	111	JavaScript		70	sí	no	⚠	es prueba	💬🧪📏🔣
 pruebas/js/aviso-estado.test.mjs	Pruebas de mostrarAviso y del mensaje de estado del servicio de estadísticas	42	35	JavaScript		90	sí	no	⚠	es prueba	💬🧪🔣
 pruebas/js/controles-filtro.test.mjs	(auto) define ControlFalso, montarControles	115	99	JavaScript		100	sí	no		es prueba	💬🧪
@@ -121,92 +121,93 @@ pruebas/marco-pruebas.php	Framework mínimo + ayudantes (procesos, servidores fa
 pruebas/marco/aserciones.php	Las aserciones del marco y el resumen que da el código de salida.	41	31	PHP		90	sí	no	✗	es prueba	💬🧪🔣
 pruebas/marco/fuentes.php	Leer el código fuente como texto: archivos, funciones y literales (para pruebas que vigilan el propio código).	66	40	PHP		100	sí	no		es prueba	💬🧪
 pruebas/marco/procesos.php	Procesos y servidores PHP de verdad que las pruebas levantan: puertos libres, servidor colgado y detener.	82	50	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php-integracion/alertas-reglas-test.php	Las reglas de las dos alertas, con datos CONTROLADOS en vez de la semilla: sobre la semilla, el número de	133	97	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php-integracion/almacen-acciones-test.php	Nada en el schema impide que dos acciones del mismo usuario empaten en	52	35	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php-integracion/almacen-administradores-test.php	Prueba de integración de AlmacenAdministradores contra PostgreSQL	35	22	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php-integracion/almacen-alertas-test.php	Sobre valores exactos (no invariantes): igual que almacen-kpis-test.php,	98	67	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php-integracion/almacen-configuracion-test.php	Prueba de integración de AlmacenConfiguracion contra PostgreSQL	38	21	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php-integracion/almacen-datos-test.php	Mismo problema que AlmacenAcciones::pagina() (ver almacen-acciones-test.php):	82	60	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php-integracion/almacen-filtros-test.php	Prueba de integración de AlmacenFiltros contra PostgreSQL	34	23	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php-integracion/almacen-intentos-login-test.php	Prueba de integración de AlmacenIntentosLogin (bloqueo por IP) contra PostgreSQL	70	43	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php-integracion/almacen-kpis-test.php	Sobre valores exactos (no invariantes): los datos semilla son deterministas	62	42	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php-integracion/almacen-notas-test.php	Prueba de integración de AlmacenNotas contra PostgreSQL	39	23	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php-integracion/almacen-registro-notas-test.php	Prueba de integración de AlmacenRegistroNotas contra PostgreSQL	21	14	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php-integracion/alertas-reglas-test.php	Las reglas de las dos alertas, con datos CONTROLADOS en vez de la semilla: sobre la semilla, el número de	137	100	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php-integracion/almacen-acciones-test.php	Nada en el schema impide que dos acciones del mismo usuario empaten en	54	36	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php-integracion/almacen-administradores-test.php	Prueba de integración de AlmacenAdministradores contra PostgreSQL	39	24	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php-integracion/almacen-alertas-test.php	Sobre valores exactos (no invariantes): igual que almacen-kpis-test.php,	100	68	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php-integracion/almacen-configuracion-test.php	Prueba de integración de AlmacenConfiguracion contra PostgreSQL	40	22	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php-integracion/almacen-datos-test.php	Mismo problema que AlmacenAcciones::pagina() (ver almacen-acciones-test.php):	84	61	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php-integracion/almacen-filtros-test.php	Prueba de integración de AlmacenFiltros contra PostgreSQL	36	24	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php-integracion/almacen-intentos-login-test.php	Prueba de integración de AlmacenIntentosLogin (bloqueo por IP) contra PostgreSQL	72	44	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php-integracion/almacen-kpis-test.php	Sobre valores exactos (no invariantes): los datos semilla son deterministas	66	45	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php-integracion/almacen-notas-test.php	Prueba de integración de AlmacenNotas contra PostgreSQL	41	24	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php-integracion/almacen-registro-notas-test.php	Prueba de integración de AlmacenRegistroNotas contra PostgreSQL	23	15	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php-integracion/ayudantes-integracion-test.php	en_schema_descartable() es lo que usan las pruebas que cargan los esquemas SQL sin tocar las tablas reales. Si dejara	35	25	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php-integracion/cargar-postgres-test.php	Prueba de integración de la carga de catálogos y núcleo a PostgreSQL	115	101	PHP		80	sí	no		es prueba	💬🧪📏
-pruebas/php-integracion/cliente-estadisticas-test.php	No depende de que el microservicio Java esté corriendo: apunta a un puerto	68	36	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php-integracion/cliente-estadisticas-test.php	No depende de que el microservicio Java esté corriendo: apunta a un puerto	71	38	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php-integracion/esquema-datos-ejemplo-test.php	esquema-datos-ejemplo.sql son INSERT sueltos que el sistema no carga solo, así que	40	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php-integracion/insertar-filas-test.php	Prueba de integración de la inserción de filas por lotes	61	46	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php-integracion/sembrar-si-falta-test.php	Prueba de integración de sembrar-si-falta.php	80	52	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/api-delta-pct-test.php	Prueba de api_delta_pct(): cuánto se aparta una acción del promedio de su universo	28	17	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php/api-error-test.php	Prueba de la respuesta de error de la API	45	32	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/api-helpers-test.php	Prueba de los ayudantes de la API	82	63	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/api-scope-label-test.php	Prueba de la etiqueta del universo de comparación (países o grupo) que arma la API	32	22	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php-integracion/sembrar-si-falta-test.php	Prueba de integración de sembrar-si-falta.php	82	53	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/api-delta-pct-test.php	Prueba de api_delta_pct(): cuánto se aparta una acción del promedio de su universo	28	18	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php/api-error-test.php	Prueba de la respuesta de error de la API	45	33	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/api-helpers-test.php	Prueba de los ayudantes de la API	82	64	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/api-scope-label-test.php	Prueba de la etiqueta del universo de comparación (países o grupo) que arma la API	32	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/ejecutar-sh-test.php	"ejecutar.sh levanta 3 servidores y se queda esperándolos, así que no se puede correr ""de"	68	49	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/estadisticas-falsas-router.php	"Router de ""php -S"" que hace de servicio de estadísticas con respuestas fijas: lo levanta"	36	27	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php/filtro-notas-test.php	Prueba de FiltroNotas, que pasa las notas por el filtro de defamatory-content-review	33	23	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php/filtros-validacion-test.php	Prueba de la validación de los filtros guardados	30	23	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php/filtro-notas-test.php	Prueba de FiltroNotas, que pasa las notas por el filtro de defamatory-content-review	33	24	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php/filtros-validacion-test.php	Prueba de la validación de los filtros guardados	30	24	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/interruptores-extremo-test.php		70	57	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/interruptores-fixture.php	Lo que comparten las pruebas de interruptores: una carpeta temporal con copias de interruptores/ ($interruptores),	71	48	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/interruptores-test.php	Prueba de las funciones de la API que se apagan con los interruptores del repositorio (api_exigir_funcion)	114	81	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/linea-tiempo-cohortes-test.php	Prueba de api_timeline_con_cohortes() contra un servicio de estadísticas falso	82	62	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/interruptores-fixture.php	Lo que comparten las pruebas de interruptores: una carpeta temporal con copias de interruptores/ ($interruptores),	69	47	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/interruptores-test.php	Prueba de las funciones de la API que se apagan con los interruptores del repositorio (api_exigir_funcion)	124	89	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/linea-tiempo-cohortes-test.php	Prueba de api_timeline_con_cohortes() contra un servicio de estadísticas falso	80	60	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/marco-pruebas-test.php	Los ayudantes de marco-pruebas.php que usan las demás pruebas para correr procesos, levantar servidores falsos y	64	43	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/muestra-antes-despues-test.php	Prueba de la muestra antes/después del saneador	35	24	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php/notas-largo-test.php	Prueba del tope de caracteres de una nota (nota_demasiado_larga)	12	6	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php/rutas-test.php	Prueba de la tabla de rutas de la API: qué función atiende cada una y cuáles exigen sesión	83	61	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/saneador-accion-test.php	saneador_accion: orquesta todo el saneamiento de un registro crudo completo.	54	40	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/saneador-marca-temporal-test.php	saneador_marca_temporal: normaliza distintos formatos crudos al canónico Y-m-d H:i:s.	23	16	PHP		90	sí	no		es prueba	💬🧪📏
-pruebas/php/saneador-primitivas-test.php	saneador_texto: recorta HTML/scripts, colapsa espacios, trunca.	48	30	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/notas-largo-test.php	Prueba del tope de caracteres de una nota (nota_demasiado_larga)	12	7	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php/rutas-test.php	Prueba de la tabla de rutas de la API: qué función atiende cada una y cuáles exigen sesión	88	66	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/saneador-accion-test.php	saneador_accion: orquesta todo el saneamiento de un registro crudo completo.	56	41	PHP		100	sí	no		es prueba	💬🧪
+pruebas/php/saneador-marca-temporal-test.php	saneador_marca_temporal: normaliza distintos formatos crudos al canónico Y-m-d H:i:s.	25	17	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php/saneador-primitivas-test.php	saneador_texto: recorta HTML/scripts, colapsa espacios, trunca.	50	31	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/universo-test.php	Prueba de Universo: qué le pide al servicio de estadísticas y cómo sale de la query del timeline	71	55	PHP		100	sí	no		es prueba	💬🧪
-servicio-estadisticas-java/Accion.java	record de una fila ya aplanada	6	3	Java		65	sí	no		no	💬📏
+servicio-estadisticas-java/Accion.java	record de una fila ya aplanada	6	3	Java		90	sí	no		sí	💬🧪📏
 servicio-estadisticas-java/CargadorAcciones.java	Lee el CSV + watcher que recarga sola si cambia el mtime	95	73	Java		75	sí	no		no	💬
 servicio-estadisticas-java/EstadisticasCalculo.java	Agrega avg/mediana/p90 del cohort filtrado	48	40	Java		75	sí	no		no	💬
 servicio-estadisticas-java/JsonBuilder.java	Arma objetos JSON campo por campo (sin String.format posicional)	39	24	Java		65	sí	no		no	💬📏
 servicio-estadisticas-java/ManejadorEstadisticas.java	GET /stats: filtra el cohort según los query params	60	50	Java		75	sí	no		no	💬
 servicio-estadisticas-java/ServicioEstadisticas.java	main(): carga el CSV, arranca el watcher, levanta el HTTP	65	43	Java		100	sí	no		sí	💬🧪
 servicio-estadisticas-java/UtilHttp.java	Parseo de query string, escape JSON, respuesta HTTP	79	65	Java		75	sí	no		no	💬
-servidor-php/codigo/AlmacenAcciones.php	Acciones de un usuario: paginado, filtro por tipo,	101	76	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/AlmacenAdministradores.php	Credenciales de los administradores del panel (login).	20	14	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/AlmacenAlertas.php	Las dos reglas de alerta (IP fuera del país, cambio de país	55	33	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/AlmacenConfiguracion.php	Config de alertas (habilitadas/umbral), clave-valor	49	38	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/AlmacenDatos.php	Usuarios (paginado/buscable) y grupos de países	84	59	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/AlmacenFiltros.php	CRUD de combinaciones de filtro guardadas	43	34	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/AlmacenIntentosLogin.php	Rate limiting de /api/login por IP	94	56	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/AlmacenKpis.php	Métricas agregadas del dashboard inicial	72	49	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/AlmacenNotas.php	Notas por acción (guardar es upsert, texto vacío borra)	38	31	PHP		85	no	no		sí	🧪
-servidor-php/codigo/AlmacenRegistroNotas.php	Registro de cada guardado de nota (quién, cuándo, qué decidió el filtro)	44	26	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/ClienteEstadisticas.php	Llama al servicio de estadísticas por HTTP	86	44	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/ConexionBd.php	Singleton PDO hacia PostgreSQL	35	22	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/FiltroNotas.php	Pasa una nota por el filtro de ../defamatory-content-review	44	25	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/PedidoParalelo.php	Varios GET en paralelo con curl_multi, para que un servicio colgado cueste un solo timeout (~3 s) y no uno por pedido.	61	45	PHP		75	sí	no		no	💬
-servidor-php/codigo/Universo.php	Contra quién se compara: países, edad, género y el usuario excluido	39	23	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/alertas/FormaAlerta.php	La forma que comparten las dos alertas: cuántos eventos hay en total y de cuántos usuarios, y el top de usuarios.	32	18	PHP		65	sí	no		no	💬📏
-servidor-php/codigo/alertas/ReglaCambioDePais.php	(auto) define ReglaCambioDePais	82	59	PHP		75	sí	no		no	💬
-servidor-php/codigo/alertas/ReglaIpFueraDelPais.php	(auto) define ReglaIpFueraDelPais	51	36	PHP		75	sí	no		no	💬
-servidor-php/codigo/api.php	Punto de entrada de los endpoints (ver api/)	22	13	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/api/alertas-config.php	(auto) define api_alertas_config	47	37	PHP		60	no	no		no	
-servidor-php/codigo/api/alertas.php	Endpoint: /api/alerts. Anomalías proactivas según configuración. Cada tipo habilitado llega bajo el mismo id que en	26	15	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/api/ayudantes.php	Funciones de apoyo compartidas por los endpoints: respuestas, errores, cuerpo del pedido, CSRF/método, deltas, presets de país.	12	4	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/api/ayudantes/alcance.php	Deltas contra el promedio y los presets de país (el «alcance» de un universo).	66	44	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/api/ayudantes/consulta.php	Cómo se lee la query de un pedido y la paginación que se devuelve.	41	20	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/api/ayudantes/respuestas.php	Cómo responde la API: JSON, errores, método, CSRF y cuerpo del pedido.	76	44	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/api/filtros-validacion.php	Valida el cuerpo de POST /api/filtros. Devuelve los valores listos para guardar, o el primer error como	49	37	PHP		75	sí	no		no	💬
-servidor-php/codigo/api/filtros.php	Valida el cuerpo de POST /api/filtros. Devuelve los valores listos para guardar, o el primer error como	61	48	PHP		85	no	no		sí	🧪
-servidor-php/codigo/api/interruptores.php	Qué partes de la API puede apagar el equipo con los interruptores del repositorio (`interruptores/`).	101	64	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/api/kpis.php	Endpoint: /api/kpis. Métricas agregadas para el dashboard inicial.	11	6	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/api/linea-tiempo-cohortes.php	"Le agrega a cada acción de una página su ""guía"": comparación contra el universo elegido."	58	35	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/api/linea-tiempo.php	Endpoint principal: /api/timeline. Paginado y filtrable por tipo de acción.	71	51	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/api/notas.php	Endpoint: /api/notes. Notas libres del admin sobre una acción puntual. Cada nota pasa por	71	50	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/api/sesion.php	Endpoints de sesión: /api/login, /api/logout, /api/session.	59	47	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/api/usuarios.php	Endpoints de catálogo: /api/users (paginado, buscable), /api/groups, /api/action-types.	43	31	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/autenticacion.php	Sesión + CSRF (login/logout, un solo usuario)	79	52	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Alertas/AlmacenAlertas.php	"Las dos reglas de alerta, en un solo lugar: el panel de alertas arma el ""top"" de cada una y el KPI del"	55	33	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Alertas/FormaAlerta.php	La forma que comparten las dos alertas: cuántos eventos hay en total y de cuántos usuarios, y el top de usuarios.	34	19	PHP		65	sí	no		no	💬📏
+servidor-php/codigo/Alertas/ReglaCambioDePais.php	Regla de alerta: el usuario aparece en otro país en menos horas de las que alcanzaría para viajar.	83	60	PHP		75	sí	no		no	💬
+servidor-php/codigo/Alertas/ReglaIpFueraDelPais.php	Regla de alerta: la IP de la acción es de un país distinto al que declaró el usuario.	52	37	PHP		75	sí	no		no	💬
+servidor-php/codigo/Api/Alcance.php	Deltas contra el promedio y los presets de país (el «alcance» de un universo).	70	48	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Consulta.php	Cómo se lee la query de un pedido y la paginación que se devuelve.	45	24	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Api/Endpoints/AlertasConfigEndpoint.php	Endpoint /api/alerts-config.	57	44	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/AlertasEndpoint.php	Endpoint: /api/alerts. Anomalías proactivas según configuración. Cada tipo habilitado llega bajo el mismo id que en	35	23	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Api/Endpoints/FiltrosEndpoint.php	Endpoints /api/filtros y /api/filtros/{id}.	70	55	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/KpisEndpoint.php	Endpoint: /api/kpis. Métricas agregadas para el dashboard inicial.	19	13	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Api/Endpoints/LineaTiempoEndpoint.php	Endpoint principal: /api/timeline. Paginado y filtrable por tipo de acción.	86	65	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/NotasEndpoint.php	Endpoint: /api/notes. Notas libres del admin sobre una acción puntual. Cada nota pasa por	83	61	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/SesionEndpoint.php	Endpoints de sesión: /api/login, /api/logout, /api/session.	70	57	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/UsuariosEndpoint.php	Endpoints de catálogo: /api/users (paginado, buscable), /api/groups, /api/action-types.	40	30	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/FiltroValidacion.php	Valida el cuerpo de POST /api/filtros.	55	41	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/InterruptoresApi.php	Qué partes de la API puede apagar el equipo con los interruptores del repositorio (`interruptores/`).	107	70	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/LineaTiempoCohortes.php	Comparación de cada acción de una página contra el universo elegido (cohorte, deltas e IP fuera del país).	69	42	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Paginacion.php	La página y el tamaño de página que pide la query.	24	16	PHP		65	sí	no		no	💬📏
+servidor-php/codigo/Api/Respuestas.php	Cómo responde la API: JSON, errores, método, CSRF y cuerpo del pedido.	82	49	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Rutas.php	Tabla de rutas de la API: la única lista de qué método atiende cada ruta y cuáles exigen sesión.	84	51	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Auth/Credenciales.php	Verificar usuario y contraseña contra la tabla de administradores.	27	13	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Auth/Csrf.php	El token CSRF de la sesión: pedirlo y validarlo.	31	23	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Auth/Sesion.php	Autenticación simple por sesión (un único usuario admin, sin roles ni registro).	46	32	PHP		75	sí	no		no	💬
+servidor-php/codigo/Datos/AlmacenAcciones.php	Acceso de solo lectura a las acciones de un usuario: paginado, filtrable por tipo.	106	79	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenAdministradores.php	Credenciales de los administradores del panel (login).	24	16	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Datos/AlmacenConfiguracion.php	(auto) define AlmacenConfiguracion	53	40	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenDatos.php	Acceso de solo lectura a usuarios/países/grupos — PostgreSQL, no JSON (los	88	61	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenFiltros.php	(auto) define AlmacenFiltros	47	36	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenIntentosLogin.php	Rate limiting simple de /api/login por IP: N intentos fallidos → bloqueo temporal.	98	58	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenKpis.php	Métricas agregadas para el dashboard inicial, antes de elegir un usuario puntual.	77	52	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenNotas.php	(auto) define AlmacenNotas	42	33	PHP		85	no	no		sí	🧪
+servidor-php/codigo/Datos/AlmacenRegistroNotas.php	Registro de cada guardado de una nota: quién, cuándo, sobre qué acción y qué decidió el	48	28	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Datos/ConexionBd.php	Conexión PDO a PostgreSQL, compartida por el backend en vivo (AlmacenDatos)	39	24	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Estadisticas/ClienteEstadisticas.php	Cliente HTTP hacia el microservicio de estadísticas en Java (servicio-estadisticas-java).	85	44	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Estadisticas/PedidoParalelo.php	Varios GET en paralelo con curl_multi, para que un servicio colgado cueste un solo timeout (~3 s) y no uno por pedido.	63	46	PHP		75	sí	no		no	💬
+servidor-php/codigo/Estadisticas/Universo.php	El universo de comparación: contra quién se compara una acción. Los países, el rango de edad y el género de los	41	24	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Notas/FiltroNotas.php	Revisa el texto de una nota con el filtro de ../defamatory-content-review (o la carpeta de	48	27	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Saneador/Accion.php	Orquesta el saneamiento de un registro de acción completo, combinando las	81	49	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Saneador/AccionCampos.php	Los campos propios de cada tipo de acción cruda.	33	19	PHP		65	sí	no		no	💬📏
+servidor-php/codigo/Saneador/AccionIp.php	La IP de una acción cruda y el país que se deduce de ella.	44	27	PHP		65	sí	no		no	💬📏
+servidor-php/codigo/Saneador/AccionMonto.php	El monto y la moneda de una acción cruda.	40	22	PHP		65	sí	no		no	💬📏
+servidor-php/codigo/Saneador/MarcaTemporal.php	Saneamiento de fecha/hora y duración. Formato canónico de salida: Y-m-d H:i:s	52	36	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Saneador/Primitivas.php	Primitivas de saneamiento: cada una limpia/valida un valor suelto (texto, id,	104	80	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/cargador.php	Cargador de clases del backend: `SistemaNuevo\<Módulo>\<Clase>` está en `<Módulo>/<Clase>.php`, al lado de este	19	11	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/credenciales.php	Solo semilla: carga admin/hash a la tabla al generar datos	25	5	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/rutas.php	La tabla de rutas: qué función atiende cada una y cuáles exigen sesión	69	39	PHP		85	sí	sí		sí	💬🗃️🧪
-servidor-php/codigo/saneador.php	Punto de entrada del saneador (ver saneador/)	22	7	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/saneador/accion-campos.php	Sanea los campos específicos de cada tipo de acción (comentario, endpoint +	27	15	PHP		65	sí	no		no	💬📏
-servidor-php/codigo/saneador/accion-ip.php	Sanea la IP y sus datos derivados (país de la IP, proveedor, hora local) y	35	21	PHP		65	sí	no		no	💬📏
-servidor-php/codigo/saneador/accion-monto.php	Sanea el monto (pagos/reembolsos) de un registro y lo escribe en $limpio.	34	18	PHP		65	sí	no		no	💬📏
-servidor-php/codigo/saneador/accion.php	Orquesta el saneamiento de un registro de acción completo, combinando las	77	45	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/saneador/marca-temporal.php	Saneamiento de fecha/hora y duración. Formato canónico de salida: Y-m-d H:i:s	44	29	PHP		65	sí	no		no	💬📏
-servidor-php/codigo/saneador/primitivas.php	Primitivas de saneamiento: cada una limpia/valida un valor suelto (texto, id,	100	76	PHP		75	sí	no		no	💬
-servidor-php/publico/index.php	Front controller de la API: CORS y cookies, preflight y despacho por la tabla de rutas	75	49	PHP		100	sí	no		sí	💬🧪
+servidor-php/publico/index.php	Front controller de la API: CORS y cookies, preflight y despacho por la tabla de rutas	64	38	PHP		100	sí	no		sí	💬🧪

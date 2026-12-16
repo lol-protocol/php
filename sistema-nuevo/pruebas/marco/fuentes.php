@@ -22,13 +22,13 @@ function fuentes_php(string $directorio): array
     ksort($fuentes);
     return $fuentes;
 }
-/** El código fuente sin el cuerpo de una función de primer nivel (que cierra con "}" en la columna 0). */
+/** El código fuente sin el cuerpo de una función o método (que cierra con "}" en la misma sangría que su "function"). */
 function sin_funcion(string $fuente, string $nombre): string
 {
-    return (string) preg_replace('/function ' . preg_quote($nombre, '/') . '\(.*?\n}\n/s', '', $fuente);
+    return (string) preg_replace('/^( *)(?:\w+ )*function ' . preg_quote($nombre, '/') . '\(.*?\n\1}\n/sm', '', $fuente);
 }
 /**
- * Rutas de los archivos (de $fuentes) donde $patron aparece, descontando el cuerpo de las funciones $helpers:
+ * Rutas de los archivos (de $fuentes) donde $patron aparece, descontando el cuerpo de las funciones o métodos $helpers:
  * el único lugar donde está permitido.
  *
  * @param array<string,string> $fuentes

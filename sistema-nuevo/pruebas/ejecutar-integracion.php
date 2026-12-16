@@ -15,8 +15,6 @@ use SistemaNuevo\Datos\ConexionBd;
 
 require __DIR__ . '/marco-pruebas.php';
 require __DIR__ . '/ayudantes-integracion.php';
-require __DIR__ . '/../servidor-php/codigo/autenticacion.php';
-
 $pdo = ConexionBd::obtener();
 
 foreach (glob(__DIR__ . '/php-integracion/*-test.php') as $archivo) {

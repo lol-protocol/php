@@ -9,8 +9,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../servidor-php/codigo/cargador.php';
 require __DIR__ . '/marco-pruebas.php';
-require __DIR__ . '/../servidor-php/codigo/saneador.php';
-
 foreach (glob(__DIR__ . '/php/*-test.php') as $archivo) {
     require $archivo;
 }

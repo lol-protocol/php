@@ -1,7 +1,7 @@
 // Reproduce datos/ejemplos/peticiones-api.http contra la API real (sin navegador):
 // cada bloque tiene que devolver el código HTTP que declara ("# esperado: N", por
 // defecto 200) y el archivo tiene que cubrir todas las rutas de la tabla de rutas
-// (servidor-php/codigo/rutas.php). Así el archivo de ejemplos no se desactualiza
+// (servidor-php/codigo/Api/Rutas.php). Así el archivo de ejemplos no se desactualiza
 // sin avisar -- ya pasó: el bloque de logout seguía sin X-CSRF-Token cuando se
 // agregó la protección CSRF, y daba 403. Además comprueba, ruta por ruta de esa
 // misma tabla, que sin sesión todas responden 401 salvo las que manejan la sesión.
@@ -159,10 +159,10 @@ function rutasDeLaApi() {
 
   await paso("el archivo tiene un ejemplo de cada ruta de la tabla de rutas (README: \"todos los endpoints\")", async () => {
     const rutasReales = Object.keys(rutasDeLaApi());
-    assert.equal(rutasReales.length >= 12, true, `rutas.php: se leyeron solo ${rutasReales.length} rutas (¿cambió la tabla?)`);
+    assert.equal(rutasReales.length >= 12, true, `Rutas.php: se leyeron solo ${rutasReales.length} rutas (¿cambió la tabla?)`);
     const cubiertas = new Set(bloques.map(rutaDe));
     const faltan = rutasReales.filter((r) => !cubiertas.has(r));
-    assert.deepEqual(faltan, [], `rutas de rutas.php sin ejemplo en peticiones-api.http: ${faltan.join(", ")}`);
+    assert.deepEqual(faltan, [], `rutas de Rutas.php sin ejemplo en peticiones-api.http: ${faltan.join(", ")}`);
   });
 
   await paso("/api/alerts: cada tipo llega bajo el mismo id que en /api/alerts-config y con el mismo sobre", async () => {
@@ -192,7 +192,7 @@ function rutasDeLaApi() {
   await paso("sin sesión, toda ruta que no maneja la sesión por su cuenta responde 401 no_autenticado", async () => {
     const rutas = rutasDeLaApi();
     const protegidas = Object.keys(rutas).filter((r) => rutas[r] === false);
-    assert.equal(protegidas.length >= 9, true, `rutas.php: solo ${protegidas.length} rutas exigen sesión (¿cambió la tabla?)`);
+    assert.equal(protegidas.length >= 9, true, `Rutas.php: solo ${protegidas.length} rutas exigen sesión (¿cambió la tabla?)`);
     for (const ruta of protegidas) {
       const res = await pedirSinSesion("GET", ruta);
       assert.deepEqual([res.status, res.json?.codigo], [401, "no_autenticado"], `GET ${ruta} sin sesión: ${res.status} ${res.texto.slice(0, 120)}`);
