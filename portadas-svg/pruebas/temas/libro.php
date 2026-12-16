@@ -173,7 +173,7 @@ return [
         $esquema = EsquemaJson::construir();
         verdadero(EsquemaJson::texto() === file_get_contents(Rutas::esquema()), 'datos/esquema/libro.schema.json no está al día: corre php bin/esquema.php');
         igual(['titulo', 'autor'], $esquema['required']);
-        $propiedades = array_keys($esquema['properties']);
+        $propiedades = array_keys(is_array($esquema['properties']) ? $esquema['properties'] : []);
         // Todo campo de la lista de libros (menos `id`, que sale del nombre del archivo, y los que van dentro de un objeto) está en el esquema.
         foreach (ColumnasDeLista::TEXTO as $columna) {
             verdadero(in_array($columna, $propiedades, true), "el esquema no tiene «{$columna}»");
