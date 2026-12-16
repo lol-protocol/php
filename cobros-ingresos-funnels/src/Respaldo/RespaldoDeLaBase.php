@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Respaldo;
 
-use App\Config;
+use App\Nucleo\Config;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;

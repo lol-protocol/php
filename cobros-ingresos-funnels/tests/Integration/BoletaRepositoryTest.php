@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Database;
+use App\Nucleo\Database;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\PagoRepository;
@@ -74,7 +74,7 @@ final class BoletaRepositoryTest extends IntegracionTestCase
         $ids = [];
         for ($pagina = 1; $pagina <= $listado['totalPaginas']; $pagina++) {
             $filas = $repo->listado('2000-01-01', '2100-01-01', null, null, $pagina)['filas'];
-            self::assertLessThanOrEqual(\App\Paginacion::POR_PAGINA, count($filas));
+            self::assertLessThanOrEqual(\App\Vista\Paginacion::POR_PAGINA, count($filas));
             array_push($ids, ...array_column($filas, 'id'));
         }
 
@@ -95,7 +95,7 @@ final class BoletaRepositoryTest extends IntegracionTestCase
         self::assertNotNull($cliente, 'este test asume que el cliente #1 existe (lo trae el seed)');
 
         $fechaFija = '1901-01-01';
-        $cantidad = \App\Paginacion::POR_PAGINA + 5;
+        $cantidad = \App\Vista\Paginacion::POR_PAGINA + 5;
         $repo = new BoletaRepository();
         for ($i = 0; $i < $cantidad; $i++) {
             $repo->crear([
@@ -234,7 +234,7 @@ final class BoletaRepositoryTest extends IntegracionTestCase
         $pagina1 = $repo->listado($fecha, $fecha, 'vencida', null, 1);
         $pagina2 = $repo->listado($fecha, $fecha, 'vencida', null, 2);
         self::assertSame(2, $pagina1['totalPaginas']);
-        self::assertCount(\App\Paginacion::POR_PAGINA, $pagina1['filas']);
+        self::assertCount(\App\Vista\Paginacion::POR_PAGINA, $pagina1['filas']);
         self::assertCount(1, $pagina2['filas']);
         self::assertEmpty(array_intersect(array_column($pagina1['filas'], 'id'), array_column($pagina2['filas'], 'id')));
 

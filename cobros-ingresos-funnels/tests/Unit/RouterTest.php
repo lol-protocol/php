@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\Csrf;
-use App\Router;
+use App\Http\Csrf;
+use App\Http\Router;
 use PHPUnit\Framework\TestCase;
 
 final class RouterTest extends TestCase

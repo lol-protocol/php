@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\Config;
+use App\Nucleo\Config;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 

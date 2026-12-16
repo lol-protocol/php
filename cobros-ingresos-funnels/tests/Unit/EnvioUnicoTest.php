@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\EnvioUnico;
+use App\Http\EnvioUnico;
 use PHPUnit\Framework\TestCase;
 
 final class EnvioUnicoTest extends TestCase

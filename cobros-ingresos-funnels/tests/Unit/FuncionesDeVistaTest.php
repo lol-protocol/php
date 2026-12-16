@@ -71,8 +71,8 @@ final class FuncionesDeVistaTest extends TestCase
     /** El signo va antes del simbolo: los cobros netos pueden dar negativo si hay devoluciones. */
     public function testMoneyPoneElSignoAntesDelSimbolo(): void
     {
-        self::assertSame('-$58.00', \App\Config::dinero(-58.0));
-        self::assertSame('$58.00', \App\Config::dinero(58.0));
+        self::assertSame('-$58.00', \App\Nucleo\Config::dinero(-58.0));
+        self::assertSame('$58.00', \App\Nucleo\Config::dinero(58.0));
     }
 
     public function testDeltaPctNuloSinBaseDeComparacion(): void
@@ -203,7 +203,7 @@ final class FuncionesDeVistaTest extends TestCase
             '<input type="number" name="monto" id="monto" required min="0.01" max="999999999999.99" step="0.01" value="">',
             campo_monto()
         );
-        self::assertSame(\App\Validacion::MONTO_MAXIMO, 999_999_999_999.999, 'el max del HTML sale de esta constante, cortada a los decimales de la moneda');
+        self::assertSame(\App\Dominio\Validacion::MONTO_MAXIMO, 999_999_999_999.999, 'el max del HTML sale de esta constante, cortada a los decimales de la moneda');
     }
 
     public function testCampoMontoMuestraElValorYLoEscapa(): void

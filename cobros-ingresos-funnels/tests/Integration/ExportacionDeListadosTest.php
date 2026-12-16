@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Paginacion;
+use App\Vista\Paginacion;
 use App\Repositories\BoletaRepository;
 use App\Repositories\CobranzaRepository;
 use App\Repositories\PagoRepository;

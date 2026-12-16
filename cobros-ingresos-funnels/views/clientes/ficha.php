@@ -1,7 +1,7 @@
 <?php
 
-use App\Dinero;
-use App\Etiquetas;
+use App\Dominio\Dinero;
+use App\Vista\Etiquetas;
 
 /** @var array $cliente */
 /** @var array $boletas */
@@ -26,7 +26,7 @@ $totalCobrado = array_sum(array_column($pagosVigentes, 'monto')) - $totalDevuelt
            sumando en los reportes, pero no se le pueden cargar boletas ni pagos nuevos.</p>
         <?php if ($deshacibleHasta !== null): ?>
             <form method="post" action="?page=cliente-deshacer-anonimizacion&amp;id=<?= (int) $cliente['id'] ?>">
-                <?= App\Csrf::campo() ?>
+                <?= \App\Http\Csrf::campo() ?>
                 <p>Se puede deshacer hasta el <?= e(substr($deshacibleHasta, 0, 16)) ?>; después los datos originales se borran y ya no hay vuelta atrás.</p>
                 <button type="submit">Deshacer la anonimización</button>
             </form>

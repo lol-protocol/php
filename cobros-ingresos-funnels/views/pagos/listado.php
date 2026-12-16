@@ -1,8 +1,8 @@
 <?php
 
-use App\Config;
-use App\Dinero;
-use App\Etiquetas;
+use App\Nucleo\Config;
+use App\Dominio\Dinero;
+use App\Vista\Etiquetas;
 
 /** @var array $cobrosPorMes */
 /** @var array $porMetodo */

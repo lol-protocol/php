@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Estado;
 
-use App\Config;
-use App\Database;
-use App\Migrador;
+use App\Nucleo\Config;
+use App\Nucleo\Database;
+use App\Nucleo\Migrador;
 use App\Repositories\AnonimizacionRepository;
 use App\Repositories\MonedaRepository;
 use App\Respaldo\RespaldoDeLaBase;

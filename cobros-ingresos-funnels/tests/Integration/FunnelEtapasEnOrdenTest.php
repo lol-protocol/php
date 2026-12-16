@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Database;
+use App\Nucleo\Database;
 use PDOException;
 use PHPUnit\Framework\Attributes\DataProvider;
 

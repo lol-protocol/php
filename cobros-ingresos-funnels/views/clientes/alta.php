@@ -1,10 +1,10 @@
 <?php
 
 use App\Controllers\ClientesController;
-use App\Csrf;
-use App\EnvioUnico;
-use App\MayoriaDeEdad;
-use App\Validacion;
+use App\Http\Csrf;
+use App\Http\EnvioUnico;
+use App\Dominio\MayoriaDeEdad;
+use App\Dominio\Validacion;
 
 /** @var array $paises */
 /** @var list<string> $idiomas */

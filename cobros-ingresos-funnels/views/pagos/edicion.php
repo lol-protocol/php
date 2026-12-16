@@ -1,7 +1,7 @@
 <?php
 
-use App\Csrf;
-use App\Etiquetas;
+use App\Http\Csrf;
+use App\Vista\Etiquetas;
 
 /** @var array $pago */
 /** @var string|null $error */

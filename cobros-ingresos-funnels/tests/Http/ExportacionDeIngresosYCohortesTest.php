@@ -41,7 +41,7 @@ final class ExportacionDeIngresosYCohortesTest extends HttpTestCase
         // Cada celda de cada canal es la del repositorio (null sale vacio): ninguna columna cambiada de lugar.
         foreach ($esperado['filas'] as $i => $e) {
             $f = $filas[$i + 1];
-            self::assertSame($e['etiqueta'] === null ? '' : \App\Etiquetas::canal($e['etiqueta']), $f[0]);
+            self::assertSame($e['etiqueta'] === null ? '' : \App\Vista\Etiquetas::canal($e['etiqueta']), $f[0]);
             self::assertSame([(string) $e['visitantes'], (string) $e['clientes'], (string) $e['con_cliente']], [$f[1], $f[2], $f[3]]);
             self::assertEqualsWithDelta($e['cobrado_usd'], (float) $f[4], 0.005, 'cobrado');
             self::assertEqualsWithDelta($e['ltv_usd'] ?? 0.0, $e['ltv_usd'] === null ? 0.0 : (float) $f[5], 0.005, 'LTV por cliente');

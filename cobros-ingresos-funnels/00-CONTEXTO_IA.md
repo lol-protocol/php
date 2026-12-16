@@ -8,11 +8,11 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 - Servidor: PHP-FPM + nginx (o Caddy/Apache). Sin login a propósito (el código viejo vive en `_Garbage/`).
 
 ## Arquitectura
-- `public/index.php`: front controller; `src/Router.php` despacha `?page=...` a `src/Controllers/` (11).
+- `public/index.php`: front controller; `src/Http/Router.php` despacha `?page=...` a `src/Controllers/` (11).
 - `src/Repositories/`: acceso a datos (un repo por entidad más los de reporting). SQL con parámetros; lo que se
 	interpola sale de constantes del código.
 - `views/`: plantillas PHP; toda salida pasa por `e()` (lo exige una prueba).
-- `datos/estaticos/migraciones/NNN_*.sql`: cambios numerados (hoy hasta la 024); `src/Migrador.php` los aplica en una
+- `datos/estaticos/migraciones/NNN_*.sql`: cambios numerados (hoy hasta la 024); `src/Nucleo/Migrador.php` los aplica en una
 	transacción cada una. Antes de crear una, mirá el último número en `master` y en los PR abiertos.
 - `bin/`: comandos (`migrar`, `actualizar_tasas`, `respaldar`, `estado`, `comprobar_acceso`, `anonimizar`,
 	`purgar_anonimizados`, `pagos_futuros`, `recrear_con_datos_de_ejemplo`). `deploy/cobros.cron` trae los crons.

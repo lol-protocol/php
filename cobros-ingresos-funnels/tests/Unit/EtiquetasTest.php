@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\Etiquetas;
+use App\Vista\Etiquetas;
 use PHPUnit\Framework\TestCase;
 
 final class EtiquetasTest extends TestCase

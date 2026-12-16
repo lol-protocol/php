@@ -1,6 +1,6 @@
 <?php
 
-use App\Config;
+use App\Nucleo\Config;
 
 /** @var array $cohortes */
 /** @var array $ltvPorCohorte */
