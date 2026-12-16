@@ -26,6 +26,9 @@ final class GeneradorDePreguntas
 
     private const MIN_PALABRAS_DE_LA_PREGUNTA = 2;
 
+    /** Una palabra corriente, para el ruido, está al menos en tantos capítulos. */
+    private const MIN_CAPITULOS_DEL_RUIDO = 3;
+
     private const MAX_PALABRAS_DE_LA_PREGUNTA = 4;
 
     /** Una oración tiene que traer al menos tantas palabras con contenido (la clave y las de la pregunta). */
@@ -54,10 +57,21 @@ final class GeneradorDePreguntas
     }
 
     /**
+     * @param int $ruido palabras corrientes del libro (en tres capítulos o más) que se suman a cada pregunta aunque no estén en
+     *        el pasaje: así la pregunta ya no comparte todo su vocabulario con la respuesta, como pasa con una pregunta de verdad
      * @return list<array{pregunta:string, claves:list<string>}> hasta $n preguntas con respuesta (menos si el libro no da para tantas)
      */
-    public function conRespuesta(int $n): array
+    public function conRespuesta(int $n, int $ruido = 0): array
     {
+        $comunes = [];
+        if ($ruido > 0) {
+            foreach ($this->capitulosPorPalabra as $palabra => $en) {
+                if ($en >= self::MIN_CAPITULOS_DEL_RUIDO && mb_strlen((string) $palabra) >= 4) {
+                    $comunes[] = (string) $palabra;
+                }
+            }
+            sort($comunes);
+        }
         $orden = $this->barajar(array_keys($this->libro->pasajes));
         $preguntas = [];
         foreach ($orden as $i) {
@@ -66,6 +80,13 @@ final class GeneradorDePreguntas
             }
             $pregunta = $this->deUnPasaje($this->libro->pasajes[$i]['texto']);
             if ($pregunta !== null) {
+                if ($comunes !== []) {
+                    $palabras = explode(' ', $pregunta['pregunta']);
+                    for ($k = 0; $k < $ruido; $k++) {
+                        $palabras[] = $comunes[$this->siguiente(count($comunes))];
+                    }
+                    $pregunta['pregunta'] = implode(' ', $this->barajar($palabras));
+                }
                 $preguntas[] = $pregunta;
             }
         }
