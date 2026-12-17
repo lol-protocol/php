@@ -710,7 +710,8 @@ src/
                       CobranzaRepository (esa cartera por cliente),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento),
                       HistorialDeTasasRepository (el historial de las tasas de cambio) y
-                      AnonimizacionRepository (anonimizar a un cliente y deshacerlo),
+                      AnonimizacionRepository (anonimizar a un cliente y deshacerlo; la auditoría de lo
+                      que se le cargó la saca y la devuelve AuditoriaAnonimizada),
                       FunnelRepository (conversión por etapa, canal, país, género y edad;
                       sus ingresos por canal y sus cohortes los calculan IngresosPorCanal y
                       CohortesDeConversion, que él expone) y
