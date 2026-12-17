@@ -1,0 +1,11 @@
+# 📝 Cambios del pulido (2026-12-17)
+
+- ✅ C2 · `leyes-comunes/README.md` · la lista de copias vigiladas nombra `api/routes.php`, los dos routers de fixtures y `e2e/browser.js` (48); `run-main.js` pasa a `js/run-main.js`.
+- ✅ C3 · `leyes-comunes/js/record-changes/record.js`, `privacy-laws/scripts/lib/dataset/constants.js`, `copyright-laws/scripts/lib/dataset/constants.js` · el respaldo a la ruta vieja del CSV queda marcado `@deprecated` (desde 2026-12-17, #1014).
+- ✅ D1 · `leyes-comunes/00-LEEME.md` · guía corta; sin pasos de VPS porque estas carpetas no se despliegan.
+- ✅ D2 · `leyes-comunes/00-CONTEXTO_IA.md` · stack, arquitectura, decisiones y comandos.
+- ✅ D4 · `leyes-comunes/02-PENDIENTES.md` · lo que queda, con prioridad.
+- ⛔ C1 · PR #1019 es de otra sesión y esta solo puede empujar a su propia rama: se avisó con un comentario.
+- ⛔ C4, C5, C6 · piden abrir dominios o correr un workflow: están en `02-PENDIENTES.md`.
+- ➖ C7 · sin cambio (avisos que ya existían; la CI no corre PHPStan aquí).
+- ⛔ D3 · no se hizo: no hay despliegue descrito y no se inventa uno.
