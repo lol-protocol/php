@@ -144,7 +144,7 @@ Decidido por la persona a cargo el 2026-12-09.
 - ~~Integrar la exclusión en la privacidad de `url-routing`.~~ **Hecho** (#858 y #872, ver
   [`docs/INTEGRACION.md`](docs/INTEGRACION.md)). Falta el formulario, el panel de revisión y la auditoría en el sitio.
 - El esquema de `exclusion` está también en `url-routing/database/genealogy/migrations/016_exclusion.sql`, en su
-  versión portable. Si cambias una columna o un valor permitido aquí, cámbialo allí: ninguna prueba los compara.
+  versión portable. Si cambias una columna o un valor permitido aquí, cámbialo allí: `tests/EsquemaDelSitioTest.php` aplica la 016 en un esquema aparte y comprueba que las dos tablas tengan las mismas columnas, las mismas listas cerradas (las de los `enum`) y acepten y rechacen las mismas filas. El workflow del módulo corre también cuando cambia la 016.
 - Quién puede pedir la exclusión: **decidido por la persona a cargo (2026-12-09)**, la persona viva, un
   familiar directo de una persona fallecida o un apoderado, con prueba escrita. Qué prueba concreta basta
   para cada figura sigue siendo una duda para quien tenga criterio legal; la pregunta 33 de

@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenAcciones;
+
 /**
  * Nada en el schema impide que dos acciones del mismo usuario empaten en
  * marca_temporal (el índice usuario_id+marca_temporal no es único), así que

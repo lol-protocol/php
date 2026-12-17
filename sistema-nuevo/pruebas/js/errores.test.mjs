@@ -18,11 +18,11 @@ function archivosPhp(dir) {
   );
 }
 
-/** Los códigos de error que el backend puede mandar: api_error(<status>, '<codigo>', ...). */
+/** Los códigos de error que el backend puede mandar: Respuestas::error(<status>, '<codigo>', ...). */
 function codigosDelBackend() {
   const codigos = new Set();
   for (const archivo of archivosPhp(RAIZ_PHP)) {
-    for (const m of readFileSync(archivo, "utf8").matchAll(/api_error\(\s*\d+\s*,\s*'([a-z_]+)'/g)) codigos.add(m[1]);
+    for (const m of readFileSync(archivo, "utf8").matchAll(/(?:Respuestas|self)::error\(\s*\d+\s*,\s*'([a-z_]+)'/g)) codigos.add(m[1]);
   }
   return codigos;
 }

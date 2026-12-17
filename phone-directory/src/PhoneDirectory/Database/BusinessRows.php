@@ -1,0 +1,57 @@
+<?php
+
+namespace PhoneDirectory\Database;
+
+use PhoneDirectory\Entity\JuridicalEntity;
+
+/**
+ * Mapping between a JuridicalEntity and its row and SQL parameters, for JuridicalEntityPDODatabase.
+ *
+ * @phpstan-import-type Row from EntityPDODatabase
+ * @phpstan-import-type SqlParams from EntityPDODatabase
+ */
+trait BusinessRows
+{
+    /** @param Row $row */
+    protected function rowToEntity(array $row): JuridicalEntity
+    {
+        $entity = new JuridicalEntity(
+            businessName: $row['business_name'],
+            street: $row['street'],
+            legalName: $row['legal_name'],
+            businessType: $row['business_type'],
+            phoneNumber: $row['phone_number'],
+            id: (int) $row['id'],
+            recordDate: new \DateTime($row['record_date']),
+            countryCode: $row['country_code'] ?? $this->getDefaultCountryCode(),
+            sourceDirectoryId: $row['source_directory_id'] ?? null,
+            sourceLine: isset($row['source_line']) ? (int) $row['source_line'] : null
+        );
+
+        return isset($row['publishable_evidence']) ? $entity->withPublishable(true) : $entity;
+    }
+
+    /** @return SqlParams */
+    private function entityParams(JuridicalEntity $entity): array
+    {
+        return [
+            ':businessName' => $entity->getBusinessName(),
+            ':legalName' => $entity->getLegalName(),
+            ':street' => $entity->getStreet(),
+            ':phoneNumber' => $entity->getPhoneNumber(),
+            ':businessType' => $entity->getBusinessType(),
+            ':countryCode' => $entity->getCountryCode(),
+            ':sourceDirectoryId' => $entity->getSourceDirectoryId(),
+            ':sourceLine' => $entity->getSourceLine(),
+        ] + $this->foldedSearchParams($entity);
+    }
+
+    /** @return SqlParams */
+    private function foldedSearchParams(JuridicalEntity $entity): array
+    {
+        return [
+            ':businessNameFolded' => $this->fold($entity->getBusinessName()),
+            ':streetFolded' => $this->fold($entity->getStreet()),
+        ];
+    }
+}

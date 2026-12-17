@@ -9,7 +9,7 @@ Los SVG llevan sus fuentes dentro, como `@font-face` con archivos `woff2` en bas
 
 Cada cara está cortada en **trozos por alfabeto**, cada uno con su `unicode-range`: las letras básicas (U+0020–007E), el resto del latín (tildes, `¿ ¡ « » · —`), el latín extendido (`ł ş č ő`…), el vietnamita, el griego, el griego politónico (solo en Inter), el cirílico y el cirílico extendido. Una pieza incrusta solo los trozos que sus textos necesitan: un texto en español lleva los dos primeros de cada cara, no la fuente entera, y el griego o el cirílico solo pesan si el título los usa. Por eso un SVG ocupa unos 20–60 KB y no más de 100.
 
-Lo que ninguna de las dos fuentes tiene (chino, japonés, coreano, hebreo, árabe, devanagari…) sale con la fuente de reserva del visor, y el generador avisa por libro qué letras faltan (`MedidaFuente::noCubiertas()`). Para algunos de esos alfabetos hay una salida: ver [Alfabetos sin fuente](#alfabetos-sin-fuente).
+Lo que ninguna de las dos fuentes tiene (hebreo, árabe, devanagari…; el chino, japonés y coreano corrientes los traen los paquetes de [Japonés, coreano y chino incluidos](#japonés-coreano-y-chino-incluidos), solo a trazos) sale con la fuente de reserva del visor, y el generador avisa por libro qué letras faltan (`MedidaFuente::noCubiertas()`). Para algunos de esos alfabetos hay una salida: ver [Alfabetos sin fuente](#alfabetos-sin-fuente).
 
 ## Texto a trazos (`--trazos`)
 
@@ -21,9 +21,21 @@ php bin/generar.php ejemplos/entradas/platon-apologia.json --trazos
 
 Cada letra es un trazado definido una sola vez en `<defs>` (con `fuentes/contornos/*.json.gz`, generados por `herramientas/preparar-fuentes.py`) y colocado con `<use>`. Se ve igual que con la fuente en Chromium y en CairoSVG, y una imprenta que pide el texto convertido a trazos lo recibe ya hecho. A cambio, el texto no se puede seleccionar ni buscar (la descripción accesible de cada SVG sigue teniéndolo) y aplica el mismo kerning que la medida del texto. Sirve para los mismos alfabetos que las fuentes.
 
+## Japonés, coreano y chino incluidos
+
+Con el texto a trazos (`--trazos`, o solos cuando una letra no está en la fuente) el proyecto ya trae contornos de estos alfabetos en `fuentes/cjk/` (unos 2,5 MB, de Noto Sans, licencia OFL), sin necesidad de traer una fuente:
+
+| Paquete | Qué trae | Letras |
+|---|---|---|
+| `ja` | hiragana, katakana, puntuación y los kanji de nivel 1 de JIS X 0208 | 3259 |
+| `ko` | las sílabas de hangul de KS X 1001 | 2350 |
+| `zh` | los hanzi de nivel 1 de GB2312 que `ja` no trae (los simplificados) | 2044 |
+
+Cubren el japonés corriente, el coreano de uso corriente y el chino simplificado corriente. Límites: las letras que comparten el chino y el japonés salen con la forma japonesa; el chino tradicional solo sale si sus letras están en `ja`; las letras raras (kanji de nivel 2, hanja, nombres propios poco comunes) no están, y el generador avisa cuáles. Para esas, o para otra fuente, valen los contornos propios de abajo, que mandan sobre los del paquete. El texto en estos alfabetos no se parte por palabras, así que una línea puede cortar con un signo de puntuación solo en la última. `herramientas/paquete-cjk.py` los arma (ver su cabecera). Ejemplo: `ejemplos/entradas/basho-oku-no-hosomichi.json`.
+
 ## Alfabetos sin fuente
 
-Meter en el repositorio una fuente de chino o de japonés pesaría decenas de megas. En su lugar, el proyecto saca los contornos de **una fuente que ya tengas** (por ejemplo Noto Sans CJK, de licencia libre), solo de las letras que tus libros usan:
+Para lo que los paquetes no traen (o para una fuente distinta), meter en el repositorio una fuente de chino o de japonés pesaría decenas de megas. En su lugar, el proyecto saca los contornos de **una fuente que ya tengas** (por ejemplo Noto Sans CJK, de licencia libre), solo de las letras que tus libros usan:
 
 ```bash
 pip install -r herramientas/requirements.txt

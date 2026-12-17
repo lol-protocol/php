@@ -1,7 +1,7 @@
 """Motivos de las Vanguardias."""
 import math
 
-from scene import ALTO
+from nucleo.escena import ALTO
 from ..geometria import _suelo, _x
 
 

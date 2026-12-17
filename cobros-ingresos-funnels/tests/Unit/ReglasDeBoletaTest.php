@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\ReglasDeBoleta;
-use App\Validacion;
+use App\Dominio\ReglasDeBoleta;
+use App\Dominio\Validacion;
 use PHPUnit\Framework\TestCase;
 
 final class ReglasDeBoletaTest extends TestCase

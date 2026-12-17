@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
-use App\Busqueda;
-use App\ClienteMenorDeEdad;
-use App\Database;
-use App\MayoriaDeEdad;
-use App\Paginacion;
-use App\RangoEdad;
+use App\Consulta\Busqueda;
+use App\Dominio\ClienteMenorDeEdad;
+use App\Nucleo\Database;
+use App\Dominio\MayoriaDeEdad;
+use App\Vista\Paginacion;
+use App\Dominio\RangoEdad;
 use DateTimeImmutable;
 use PDO;
 
@@ -23,7 +23,7 @@ final class ClienteRepository
     /** Cuantos clientes caben en los desplegables de los formularios de alta (ver paraSelector()). */
     public const LIMITE_SELECTOR = 500;
 
-    /** Valores que ofrece el formulario de alta. Los valida ClientesController y los restringe la migracion 004 (ValoresCerradosTest compara las listas). */
+    /** Valores que ofrece el formulario de alta. Los valida ReglasDeCliente y los restringe la migracion 004 (ValoresCerradosTest compara las listas). */
     public const GENEROS = ['Femenino', 'Masculino', 'No especifica'];
     public const SEGMENTOS = ['general', 'starter', 'pro', 'enterprise'];
 

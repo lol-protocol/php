@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenConfiguracion;
+
 /** @var PDO $pdo */
 $almacen = new AlmacenConfiguracion($pdo);
 

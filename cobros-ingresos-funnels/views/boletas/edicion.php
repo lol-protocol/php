@@ -1,7 +1,7 @@
 <?php
 
-use App\Csrf;
-use App\Validacion;
+use App\Http\Csrf;
+use App\Dominio\Validacion;
 
 /** @var array $boleta */
 /** @var string|null $error */

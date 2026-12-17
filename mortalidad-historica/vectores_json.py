@@ -1,6 +1,6 @@
 """datos/vectores.json: los casos que prueban los ports a PHP y a JS contra consultas.py."""
 import consultas
-from comun import huella
+from comun import huella, exportados
 
 
 def vectores(datos):
@@ -79,4 +79,4 @@ def vectores(datos):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

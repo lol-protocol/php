@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenFiltros;
+
 /** @var PDO $pdo */
 $almacen = new AlmacenFiltros($pdo);
 

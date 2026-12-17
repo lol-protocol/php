@@ -22,9 +22,9 @@ POR_ARCHIVO = {
     "datos/marca.schema.json": "Esquema JSON de una marca (identidad) del editor.",
     "editor/index.html": "El editor web de marcalibros, de un solo archivo, con los datos del generador copiados.",
     "generator/requirements-dev.txt": "Dependencias de desarrollo y de las pruebas del generador.",
-    "generator/revision_web.html": "Página de revisión del catálogo generada por revision_web.py.",
+    "generator/bin/revision_web.html": "Página de revisión del catálogo generada por revision_web.py.",
     "marca/brand-tokens.yaml": "Tokens de la marca (colores, tipografías, medidas), generados por marca.py.",
-    "tests/hashes_referencia.json": "Hash de cada una de las 2000 piezas; detecta cualquier cambio de render (--actualizar).",
+    "tests/catalogo/hashes_referencia.json": "Hash de cada una de las 2000 piezas; detecta cualquier cambio de render (--actualizar).",
     "pytest.ini": "Configuración de pytest y la marca `lento`.",
 }
 

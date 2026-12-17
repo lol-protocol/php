@@ -13,7 +13,7 @@
             "App\\": "src/"
         },
         "files": [
-            "src/funciones_de_vista.php"
+            "src/Vista/funciones_de_vista.php"
         ]
     },
     "autoload-dev": {

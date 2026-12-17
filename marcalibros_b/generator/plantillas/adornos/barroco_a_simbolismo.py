@@ -1,6 +1,6 @@
 """Adornos de Barroco, Clasicismo y Simbolismo."""
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 from ..geometria import _arco_grueso, _borde
 
 

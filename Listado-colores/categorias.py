@@ -6,11 +6,13 @@ categoría. Son las lecturas posibles de la palabra, no cuántas veces ocurre ca
 palabra de dos idiomas: inglés (los nombres CSS de una palabra y los términos del léxico que no son CSS) y español (los
 lemas de una palabra del léxico básico). Lo escribió un asistente de IA y nadie con dominio nativo lo ha revisado.
 
-El código está repartido en categorias_validar.py, categorias_informe.py; este módulo los reexporta.
+El código está repartido en categorias_palabras.py, categorias_validar.py, categorias_informe.py; este módulo los reexporta.
 """
+import categorias_palabras
+from categorias_palabras import *  # noqa: F401,F403
 import categorias_validar
 from categorias_validar import *  # noqa: F401,F403
 import categorias_informe
 from categorias_informe import *  # noqa: F401,F403
 
-__all__ = categorias_validar.__all__ + categorias_informe.__all__
+__all__ = categorias_palabras.__all__ + categorias_validar.__all__ + categorias_informe.__all__

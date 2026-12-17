@@ -7,8 +7,6 @@ Medidas con la rama `master`. Hay que partirlos donde tenga sentido, sin mover n
 
 | Archivo | Líneas |
 |---|---|
-| `js/visualizador.js` | 998 |
-| `js/app.js` | 869 |
 | `js/flac.js` | 721 |
 | `js/sf2.js` | 685 |
 | `js/sintetizador.js` | 681 |
@@ -19,6 +17,7 @@ Medidas con la rama `master`. Hay que partirlos donde tenga sentido, sin mover n
 | `js/dsp.js` | 368 |
 | `js/analisis.js` | 362 |
 
+- 🟢 `visualizador.js` (#950) y `app.js` (#953) ya se partieron en módulos. Los módulos nuevos que siguen sobre 100 líneas: `app-sonido.js` (254), `app-biblioteca.js` (236), `app-interfaz.js` (199, con `iniciarInterfaz` de unas 170), `app-ajustes.js` (130) y seis de `visual-*.js` (110 a 150).
 - 🟢 La clase `Generador` ya se repartió en módulos de métodos (#932), pero `secciones.js`, `frases.js`, `melodia.js` y `arreglo.js` (144 a 154 líneas) siguen sobre 100: partirlos exige tocar la lógica de métodos largos.
 
 ## 🟡 Despliegue

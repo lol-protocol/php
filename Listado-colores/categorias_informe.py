@@ -1,6 +1,6 @@
 """El informe categorias.md: las categorías gramaticales por concepto."""
-from md import celda, orden_idiomas, texto_valido
-from categorias_validar import UPOS
+from md import celda
+from categorias_palabras import UPOS
 
 
 def por_concepto(filas):

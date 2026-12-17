@@ -1,5 +1,5 @@
 """Las paletas de los 15 movimientos y su ajuste de legibilidad."""
-from color import contraste
+from nucleo.color import contraste
 from .base import PALETAS as _BASE
 from .realismo_a_simbolismo import PALETAS as _REALISMO_A_SIMBOLISMO
 from .renacimiento_a_oriente import PALETAS as _RENACIMIENTO_A_ORIENTE

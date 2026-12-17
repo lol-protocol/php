@@ -24,28 +24,28 @@ class Pais:
         self.indices = {"ig": self.ig, "io": self.io, "il": self.il, "ip": self.ip, "ipl": self.ipl}
         _, puntaje_gen, excluido_gen = ESCENARIOS_GEN[0]
         _, puntaje_pos, excluido_pos = ESCENARIOS_POS[0]
-        self.pg, self.pp = puntaje_gen(self.indices), puntaje_pos(self.indices)
-        self.xg, self.xp = excluido_gen(self.indices), excluido_pos(self.indices)
+        self.prioridad_gen, self.prioridad_pos = puntaje_gen(self.indices), puntaje_pos(self.indices)
+        self.excluida_gen, self.excluida_pos = excluido_gen(self.indices), excluido_pos(self.indices)
 
 
 def fila_genealogia(c):
     f = c.f
-    return (c.xg, -c.pg, clave_nombre(f["pais"]), [
+    return (c.excluida_gen, -c.prioridad_gen, clave_nombre(f["pais"]), [
         f["pais"], f["tipo"], f["region"], celda(f["poblacion_millones"]),
         celda(f["poblacion_historica_acumulada"]),
         celda(f["idh"]), celda(f["pib_per_capita_usd"]),
         celda(f["pib_per_capita_ppa_usd"]), celda(f["usuarios_internet"]), celda(f["emigrantes_pct"]),
         celda(f["libertad_fh"]), celda(f["democracia_eiu"]), celda(f["corrupcion_cpi"]),
-        str(c.ig), str(c.io), str(c.pg), si_no(c.xg), f["comentarios"]])
+        str(c.ig), str(c.io), str(c.prioridad_gen), si_no(c.excluida_gen), f["comentarios"]])
 
 
 def fila_pos(c):
     f, p, local = c.f, c.p, c.local
-    return (c.xp, -c.pp, clave_nombre(f["pais"]), [
+    return (c.excluida_pos, -c.prioridad_pos, clave_nombre(f["pais"]), [
         f["pais"], p["idioma_principal"], f["tipo"],
         celda(f["alfabetizacion_adultos"]), celda(f["usuarios_internet"]), str(c.il), str(c.ip), str(c.ipl),
         f"{int(local['palabras_anotadas']):,}".replace(",", " "), celda(local["paginas_web_pct"]),
-        str(c.pp), si_no(c.xp), p["comentarios_pos"]])
+        str(c.prioridad_pos), si_no(c.excluida_pos), p["comentarios_pos"]])
 
 
 def registro_de_la_vista(c, banda):
@@ -55,26 +55,26 @@ def registro_de_la_vista(c, banda):
         "c": f["codigo"], "n": f["pais"], "t": f["tipo"], "r": f["region"],
         **{clave: numero(f[columna]) for clave, columna in CLAVES_DE_LA_VISTA},
         "fh": f["libertad_fh"], "nmin": minimo, "nmax": maximo,
-        "ig": c.ig, "io": c.io, "pg": c.pg, "xg": c.xg, "cg": f["comentarios"],
+        "ig": c.ig, "io": c.io, "pg": c.prioridad_gen, "xg": c.excluida_gen, "cg": f["comentarios"],
         "lenguas": p["idioma_principal"], "local": local["lengua"], "il": c.il, "ip": c.ip, "ipl": c.ipl,
         "pal": int(local["palabras_anotadas"]), "web": numero(local["paginas_web_pct"]),
-        "pp": c.pp, "xp": c.xp, "cp": p["comentarios_pos"]}
+        "pp": c.prioridad_pos, "xp": c.excluida_pos, "cp": p["comentarios_pos"]}
 
 
 def fila_priorizacion(c):
     f, local = c.f, c.local
     return {
         "codigo": f["codigo"], "pais": f["pais"], "tipo": f["tipo"], "region": f["region"],
-        "indice_genealogia": c.ig, "indice_operabilidad": c.io, "prioridad_genealogia": c.pg,
-        "excluido_genealogia": si_no(c.xg, ascii=True),
+        "indice_genealogia": c.ig, "indice_operabilidad": c.io, "prioridad_genealogia": c.prioridad_gen,
+        "excluido_genealogia": si_no(c.excluida_gen, ascii=True),
         "motivo_exclusion_genealogia":
-            f"IO {c.io} (se excluye con IO <= {UMBRAL_GENEALOGIA}): {f['comentarios']}" if c.xg else "",
-        "indice_lectura": c.il, "indice_pos_local": c.ipl, "prioridad_pos": c.pp,
-        "excluido_pos": si_no(c.xp, ascii=True),
+            f"IO {c.io} (se excluye con IO <= {UMBRAL_GENEALOGIA}): {f['comentarios']}" if c.excluida_gen else "",
+        "indice_lectura": c.il, "indice_pos_local": c.ipl, "prioridad_pos": c.prioridad_pos,
+        "excluido_pos": si_no(c.excluida_pos, ascii=True),
         "motivo_exclusion_pos":
             f"IP local {c.ipl} (se excluye con IP local <= {UMBRAL_POS}) e IO {c.io} (<= {UMBRAL_GENEALOGIA}): "
             f"la lengua local ({local['lengua']}) no tiene palabras anotadas en Universal Dependencies "
-            "ni en MasakhaPOS, y el país es inviable para operar" if c.xp else ""}
+            "ni en MasakhaPOS, y el país es inviable para operar" if c.excluida_pos else ""}
 
 
 def paises_con_indices(paises, pos_por_codigo, lenguas):

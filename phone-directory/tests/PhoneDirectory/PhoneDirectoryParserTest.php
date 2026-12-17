@@ -14,6 +14,18 @@ class PhoneDirectoryParserTest extends TestCase
         $this->parser = new PhoneDirectoryParser();
     }
 
+    public function testParsingTwiceDoesNotKeepTheEntriesAndErrorsOfTheFirstText(): void
+    {
+        $this->parser->parseContent("SMITH, John\n123 Main Street\n555-123-4567\n\nNO STREET HERE");
+        $firstErrors = $this->parser->getErrorsCount();
+
+        $entries = $this->parser->parseContent("SMITH, John\n123 Main Street\n555-123-4567");
+
+        $this->assertCount(1, $entries);
+        $this->assertSame(1, $this->parser->getEntriesCount());
+        $this->assertSame(0, $this->parser->getErrorsCount(), "the {$firstErrors} error(s) of the first text are gone");
+    }
+
     public function testParseSimpleEntry(): void
     {
         $content = <<<TXT

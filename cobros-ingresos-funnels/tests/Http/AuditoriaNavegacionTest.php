@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Database;
+use App\Nucleo\Database;
 
 /**
  * Auditoria se pagina por cursor: el cursor viaja en la URL de los links "Más

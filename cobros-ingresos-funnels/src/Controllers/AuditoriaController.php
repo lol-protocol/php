@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Repositories\AuditoriaRepository;
-use App\View;
+use App\Vista\View;
 
 final class AuditoriaController
 {

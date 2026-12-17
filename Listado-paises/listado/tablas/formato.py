@@ -72,7 +72,3 @@ def comprobar_o_escribir(archivos, comprobar):
         with ruta.open("w", encoding="utf-8", newline="") as f:
             f.write(texto)
     return []
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]

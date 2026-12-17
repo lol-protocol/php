@@ -19,10 +19,12 @@ class MultiLanguagePhoneDirectoryParser
 {
     use InputValidator;
     use ParserSource;
+    use BatchedEntries;
     private const SUPPORTED_LANGUAGES = StreetRules::SUPPORTED_LANGUAGES;
 
     private LanguageDetector $languages;
     private BusinessTypeDetector $businessTypes;
+    private RecordFinalizer $records;
     private string $detectedLanguage = 'en';
     /** @var list<ParsedEntry> */
     private array $entries = [];
@@ -44,6 +46,7 @@ class MultiLanguagePhoneDirectoryParser
         $this->sourceDirectoryId = $sourceDirectoryId;
         $this->languages = new LanguageDetector();
         $this->businessTypes = new BusinessTypeDetector();
+        $this->records = new RecordFinalizer($this->countryCode, $this->sourceDirectoryId, $this->businessTypes);
     }
 
     /** @return list<ParsedEntry> */
@@ -73,9 +76,7 @@ class MultiLanguagePhoneDirectoryParser
      */
     public function parseFileInBatches(string $filePath, int $batchSize = 1000, ?string $language = null): \Generator
     {
-        if ($batchSize < 1) {
-            throw new \InvalidArgumentException("The batch size must be at least 1, not {$batchSize}");
-        }
+        self::assertBatchSize($batchSize);
         if (!file_exists($filePath)) {
             throw new \RuntimeException("File not found: {$filePath}");
         }
@@ -83,27 +84,7 @@ class MultiLanguagePhoneDirectoryParser
         $language ??= $this->languages->detect(LineReader::read($filePath));
         $this->assertSupported($language);
 
-        return $this->batches(LineReader::read($filePath), $language, $batchSize);
-    }
-
-    /**
-     * @param iterable<string> $lines
-     * @return \Generator<int, list<ParsedEntry>>
-     */
-    private function batches(iterable $lines, string $language, int $batchSize): \Generator
-    {
-        $batch = [];
-        foreach ($this->streamLines($lines, $language) as $entry) {
-            $batch[] = $entry;
-            if (count($batch) >= $batchSize) {
-                yield $batch;
-                $batch = [];
-            }
-        }
-
-        if ($batch !== []) {
-            yield $batch;
-        }
+        return self::inBatches($this->streamLines(LineReader::read($filePath), $language), $batchSize);
     }
 
     /**
@@ -192,19 +173,7 @@ class MultiLanguagePhoneDirectoryParser
                 continue;
             }
 
-            // Most historical directories print one full record per line rather than one field per
-            // line; try that shape before falling back to the original multi-line block assumption.
-            // Invalid UTF-8 would crash the splitter's /u regex; such lines fall through to the block
-            // path, where finalizeEntry() reports the record as a parse error.
-            $single = mb_check_encoding($trimmed, 'UTF-8') ? SingleLineEntrySplitter::split(
-                $trimmed,
-                // Only a street word, as PhoneDirectoryParser does: the number-first fallback alone would
-                // turn "Restaurante 3 Hermanos" or "Apt 4 Building 7" into a record of their own.
-                fn($street) => StreetRules::hasStreetWord($street, $language),
-                PersonName::LANGUAGE_SURNAME_COUNT[$language] ?? 1,
-                $language,
-                in_array($language, StreetRules::NUMBER_LAST_LANGUAGES, true) ? fn($beforeNumber) => StreetRules::streetWordOffset($beforeNumber, $language) : null
-            ) : null;
+            $single = $this->singleLineRecord($trimmed, $language);
             if ($single !== null) {
                 if (!empty($buffer)) {
                     $this->processBuffer($buffer, $bufferStart, $language, $phoneRegex);
@@ -232,6 +201,32 @@ class MultiLanguagePhoneDirectoryParser
         yield from $this->entriesSoFar();
     }
 
+    /**
+     * The record a line holds on its own, or null when it is only one field of a multi-line block.
+     *
+     * @return array{name: string, phone: string|null, street: string}|null
+     */
+    private function singleLineRecord(string $trimmed, string $language): ?array
+    {
+        // Most historical directories print one full record per line rather than one field per
+        // line; this is tried before falling back to the original multi-line block assumption.
+        // Invalid UTF-8 would crash the splitter's /u regex; such lines fall through to the block
+        // path, where finalizeEntry() reports the record as a parse error.
+        if (!mb_check_encoding($trimmed, 'UTF-8')) {
+            return null;
+        }
+
+        return SingleLineEntrySplitter::split(
+            $trimmed,
+            // Only a street word, as PhoneDirectoryParser does: the number-first fallback alone would
+            // turn "Restaurante 3 Hermanos" or "Apt 4 Building 7" into a record of their own.
+            fn($street) => StreetRules::hasStreetWord($street, $language),
+            PersonName::LANGUAGE_SURNAME_COUNT[$language] ?? 1,
+            $language,
+            in_array($language, StreetRules::NUMBER_LAST_LANGUAGES, true) ? fn($beforeNumber) => StreetRules::streetWordOffset($beforeNumber, $language) : null
+        );
+    }
+
     /** @param list<string> $lines */
     private function processBuffer(array $lines, int $startLine, string $language, string $phoneRegex): void
     {
@@ -255,89 +250,13 @@ class MultiLanguagePhoneDirectoryParser
     /** @param RawEntry $data */
     private function finalizeEntry(array $data, int $startLine, string $language): void
     {
-        if (!$this->validateEntry($data)) {
-            $this->parseErrors[] = [
-                'line' => $startLine,
-                'reason' => 'Missing required fields',
-                'language' => $language,
-                'data' => $data,
-            ];
-            return;
+        $result = $this->records->finalize($data, $startLine, $language);
+
+        if (isset($result['entry'])) {
+            $this->entries[] = $result['entry'];
+        } else {
+            $this->parseErrors[] = $result['error'];
         }
-
-        // Rejected here so one badly-encoded line becomes a parse error instead of aborting a whole batch insert.
-        if (!self::isValidUtf8($data)) {
-            $this->parseErrors[] = [
-                'line' => $startLine,
-                'reason' => 'Invalid UTF-8 encoding',
-                'language' => $language,
-                'data' => $data,
-            ];
-            return;
-        }
-
-        try {
-            $isJuridical = $this->isJuridicalEntity($data, $language);
-
-            if ($isJuridical) {
-                $entity = new JuridicalEntity(
-                    businessName: $data['name'],
-                    street: $data['street'],
-                    businessType: $data['type'],
-                    phoneNumber: $data['phone'],
-                    countryCode: $this->countryCode,
-                    sourceDirectoryId: $this->sourceDirectoryId,
-                    sourceLine: $startLine
-                );
-                $this->entries[] = [
-                    'type' => 'juridical',
-                    'entity' => $entity,
-                ];
-            } else {
-                $entry = new PhoneDirectoryEntry(
-                    fullName: $data['name'],
-                    countryCode: $this->countryCode,
-                    street: $data['street'],
-                    phoneNumber: $data['phone'],
-                    sourceDirectoryId: $this->sourceDirectoryId,
-                    language: $language,
-                    sourceLine: $startLine
-                );
-                $this->entries[] = [
-                    'type' => 'natural',
-                    'entity' => $entry,
-                ];
-            }
-        } catch (\Throwable $e) {
-            $this->parseErrors[] = [
-                'line' => $startLine,
-                'reason' => $e->getMessage(),
-                'language' => $language,
-                'data' => $data,
-            ];
-        }
-    }
-
-    /** @param RawEntry $data */
-    private function isJuridicalEntity(array $data, string $language): bool
-    {
-        if (!empty($data['type'])) {
-            return true;
-        }
-
-        return $this->businessTypes->ofName($data['name'] ?? '', $language) !== null;
-    }
-
-    /** @param array<string, string|null> $data */
-    private static function isValidUtf8(array $data): bool
-    {
-        foreach ($data as $value) {
-            if (is_string($value) && !mb_check_encoding($value, 'UTF-8')) {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     /** @return list<ParsedEntry> */

@@ -1,7 +1,7 @@
 """Ayudas geométricas comunes: el suelo bajo un motivo, las colinas y los marcos."""
 import math
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 
 
 def _suelo(altura, x):

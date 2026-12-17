@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Database;
-use App\Migrador;
+use App\Nucleo\Database;
+use App\Nucleo\Migrador;
 
 /**
  * El catalogo de paises y monedas tiene que llegar con las migraciones, no solo

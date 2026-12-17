@@ -1,4 +1,5 @@
 """Construcción de las filas de esperanza_vida.csv."""
+from comun import exportados
 from preparar_bandas import banda_a_los_5, modelo_con_bandas
 from preparar_constantes import DECADA_MINIMA_ANTES_DE_1800, FUENTE_E0, FUENTE_E5, FUENTE_MODELO, FUENTE_MODELO_SEXO, FUENTE_RILEY, FUENTE_SEXO, PRIMERA_DECADA_POR_SEXO
 from preparar_series import banda_de, esperanza_a_los_5, promedios_con_datos, promedios_por_decada
@@ -75,4 +76,4 @@ def construir(e0_total, q5, e0_mujeres, e0_hombres, edades_modelo=(), riley=None
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

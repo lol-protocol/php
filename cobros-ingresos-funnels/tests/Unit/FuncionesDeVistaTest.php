@@ -71,8 +71,8 @@ final class FuncionesDeVistaTest extends TestCase
     /** El signo va antes del simbolo: los cobros netos pueden dar negativo si hay devoluciones. */
     public function testMoneyPoneElSignoAntesDelSimbolo(): void
     {
-        self::assertSame('-$58.00', \App\Config::dinero(-58.0));
-        self::assertSame('$58.00', \App\Config::dinero(58.0));
+        self::assertSame('-$58.00', \App\Nucleo\Config::dinero(-58.0));
+        self::assertSame('$58.00', \App\Nucleo\Config::dinero(58.0));
     }
 
     public function testDeltaPctNuloSinBaseDeComparacion(): void
@@ -203,7 +203,7 @@ final class FuncionesDeVistaTest extends TestCase
             '<input type="number" name="monto" id="monto" required min="0.01" max="999999999999.99" step="0.01" value="">',
             campo_monto()
         );
-        self::assertSame(\App\Validacion::MONTO_MAXIMO, 999_999_999_999.999, 'el max del HTML sale de esta constante, cortada a los decimales de la moneda');
+        self::assertSame(\App\Dominio\Validacion::MONTO_MAXIMO, 999_999_999_999.999, 'el max del HTML sale de esta constante, cortada a los decimales de la moneda');
     }
 
     public function testCampoMontoMuestraElValorYLoEscapa(): void
@@ -213,5 +213,24 @@ final class FuncionesDeVistaTest extends TestCase
         self::assertStringContainsString('value="1000"', campo_monto(1000));
         self::assertStringContainsString('value=""', campo_monto(null));
         self::assertStringContainsString('value="&quot;&gt;&lt;script&gt;"', campo_monto('"><script>'));
+    }
+
+    public function testTarjetaKpiEscribiraLaEtiquetaYElValorEscapados(): void
+    {
+        self::assertSame(
+            '<div class="panel stat-tile"><span class="label">Cobrado (período)</span><span class="value">$1,500.00</span></div>',
+            tarjeta_kpi('Cobrado (período)', '$1,500.00')
+        );
+        self::assertSame(
+            '<div class="panel stat-tile"><span class="label">A &lt;b&gt;&amp; &quot;c&quot;</span><span class="value">&lt;script&gt;</span></div>',
+            tarjeta_kpi('A <b>& "c"', '<script>'),
+            'etiqueta y valor pasan por e(): un texto con HTML no sale como HTML'
+        );
+    }
+
+    public function testTarjetaKpiAceptaNumeros(): void
+    {
+        self::assertStringContainsString('<span class="value">42</span>', tarjeta_kpi('Clientes', 42));
+        self::assertStringContainsString('<span class="value">1.5</span>', tarjeta_kpi('Promedio', 1.5));
     }
 }

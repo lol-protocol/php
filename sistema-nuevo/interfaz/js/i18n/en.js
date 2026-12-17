@@ -112,7 +112,7 @@ export default {
   error_connection: "Could not connect to the PHP backend at {base}. ({message})",
   error_session_expired: "session expired",
   error_http: "Error {status} calling {path}",
-  // Errores de la API: una clave por `codigo` que manda el backend (api_error() en ayudantes.php),
+  // Errores de la API: una clave por `codigo` que manda el backend (Respuestas::error() en servidor-php/codigo/Api/Respuestas.php),
   // ni una más ni una menos: pruebas/js/errores.test.mjs lo comprueba. Misma redacción que el texto
   // en español de la respuesta (en minúsculas, como error_session_expired).
   err_csrf_invalido: "invalid CSRF token",

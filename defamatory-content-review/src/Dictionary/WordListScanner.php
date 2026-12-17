@@ -87,8 +87,11 @@ final class WordListScanner
      */
     private static function searchSyllables(array $slice, callable $search, string $text): ?array
     {
+        if (count($slice) < 2) {
+            return null;
+        }
         $lengths = array_map(fn(array $token): int => mb_strlen($token[0]), $slice);
-        if (count($slice) < 2 || max($lengths) > 3 || min($lengths) !== 2) {
+        if (max($lengths) > 3 || min($lengths) !== 2) {
             return null;
         }
         $gap = substr($text, $slice[0][1] + strlen($slice[0][0]), $slice[1][1] - $slice[0][1] - strlen($slice[0][0]));

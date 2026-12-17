@@ -13,7 +13,7 @@ $datos = __DIR__ . '/../../datos';
 $monedas = require "$datos/generador/catalogo-monedas.php";
 $red = require "$datos/generador/catalogo-red.php";
 $tipos = (require "$datos/generador/tipos-accion.php")['tiposAccion'];
-$usuariosPorId = array_column(json_decode((string) file_get_contents("$datos/usuarios.json"), true), null, 'id');
+$usuariosPorId = array_column(json_decode((string) file_get_contents("$datos/semilla/usuarios.json"), true), null, 'id');
 
 $muestra = json_decode((string) file_get_contents("$datos/ejemplos/muestra-antes-despues.json"), true);
 assert_igual(7, count($muestra), 'muestra: son los 7 registros que documenta el README');

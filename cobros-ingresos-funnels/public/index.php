@@ -15,11 +15,11 @@ use App\Controllers\FunnelController;
 use App\Controllers\HistorialDeTasasController;
 use App\Controllers\NotasCreditoController;
 use App\Controllers\PagosController;
-use App\Database;
-use App\ManejadorDeErrores;
-use App\Peticion;
-use App\Router;
-use App\CabecerasDeSeguridad;
+use App\Nucleo\Database;
+use App\Nucleo\ManejadorDeErrores;
+use App\Http\Peticion;
+use App\Http\Router;
+use App\Http\CabecerasDeSeguridad;
 
 ini_set('display_errors', '0');
 ManejadorDeErrores::registrar();

@@ -4,8 +4,8 @@ import json
 from PIL import Image
 
 import editor
-from render_raster import a_imagen
-from scene import CELDA_REVISION, ESCALA_REVISION
+from nucleo.render_raster import a_imagen
+from nucleo.escena import CELDA_REVISION, ESCALA_REVISION
 
 from .contenido import COLUMNAS, RAIZ, _manifiesto
 
