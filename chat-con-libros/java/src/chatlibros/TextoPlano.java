@@ -64,6 +64,7 @@ final class TextoPlano {
         String codigo = "";
         List<Pasaje> pasajes = new ArrayList<>();
         String capitulo = "Inicio";
+        java.util.Map<String, Integer> vistos = new java.util.HashMap<>();
         List<String> parrafo = new ArrayList<>();
 
         for (String linea : Lineas.de(texto)) {
@@ -87,6 +88,11 @@ final class TextoPlano {
             } else if (l.startsWith("#") || abreCapitulo(l, et)) {
                 cerrarParrafo(parrafo, pasajes, capitulo);
                 capitulo = l.replaceFirst("^[# ]+", "").trim();
+                // Si cada parte reinicia «Capítulo I», las etiquetas repetidas se numeran para no fundir capítulos.
+                int veces = vistos.merge(capitulo, 1, Integer::sum);
+                if (veces > 1) {
+                    capitulo += " · " + veces;
+                }
             } else {
                 parrafo.add(l);
             }

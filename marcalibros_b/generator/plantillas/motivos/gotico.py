@@ -1,6 +1,6 @@
 """Motivos del Gótico."""
 
-from scene import ALTO, ANCHO, bezier, mover, suave
+from nucleo.escena import ALTO, ANCHO, bezier, mover, suave
 from ..geometria import _suelo
 
 

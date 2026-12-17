@@ -111,18 +111,13 @@ final class RegistroPdoTest extends TestCase
     public function testLaBaseRechazaUnMotivoDeTextoLibre(): void
     {
         // La lista cerrada vale también en la base: aunque otro código escriba directo, no entra texto libre.
-        $insertar = $this->pdo->prepare(
-            "INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, estado, creada_en, cambiada_en)
-             VALUES ('x', 5, 'persona', :motivo, NULL, 'pendiente', now(), now())"
-        );
-
         try {
-            $insertar->execute(['motivo' => 'es judío']);
+            $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'motivo' => 'es judío', 'estado' => 'pendiente']);
             self::fail('La base aceptó un motivo de texto libre.');
         } catch (\PDOException $e) {
             self::assertStringContainsString('motivo', $e->getMessage());
         }
-        $insertar->execute(['motivo' => 'seguridad']); // uno de la lista sí entra
+        $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'motivo' => 'seguridad', 'estado' => 'pendiente']); // uno de la lista sí entra
         $this->addToAssertionCount(1);
     }
 
@@ -228,31 +223,21 @@ final class RegistroPdoTest extends TestCase
     public function testLaBaseRechazaUnaRazonDeTextoLibre(): void
     {
         // Igual que el motivo: la lista cerrada vale también en la base, aunque otro código escriba directo.
-        $insertar = $this->pdo->prepare(
-            "INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)
-             VALUES ('x', 5, 'persona', 'otro', NULL, :razon, 'rechazada', now(), now())"
-        );
-
         try {
-            $insertar->execute(['razon' => 'No es de esa religión.']);
+            $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'razon' => 'No es de esa religión.', 'estado' => 'rechazada']);
             self::fail('La base aceptó una razón de texto libre.');
         } catch (\PDOException $e) {
             self::assertStringContainsString('exclusion_razon_cerrada', $e->getMessage());
         }
-        $insertar->execute(['razon' => 'otra']); // una de la lista sí entra
+        $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'razon' => 'otra', 'estado' => 'rechazada']); // una de la lista sí entra
         $this->addToAssertionCount(1);
     }
 
     /** @dataProvider filasIncoherentes */
     public function testLaBaseRechazaUnEstadoSinLoQueLeCorresponde(string $estado, ?string $prueba, ?string $razon): void
     {
-        $insertar = $this->pdo->prepare(
-            "INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)
-             VALUES ('x', 5, 'persona', 'otro', :prueba, :razon, :estado, now(), now())"
-        );
-
         try {
-            $insertar->execute(['prueba' => $prueba, 'razon' => $razon, 'estado' => $estado]);
+            $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'prueba' => $prueba, 'razon' => $razon, 'estado' => $estado]);
             self::fail('La base aceptó una fila incoherente.');
         } catch (\PDOException $e) {
             self::assertStringContainsString('exclusion_estado_coherente', $e->getMessage());

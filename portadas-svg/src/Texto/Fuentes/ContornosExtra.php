@@ -11,7 +11,8 @@ use PortadasSvg\Texto\Anchos;
  * Los contornos de letras y palabras que quien usa el generador pone en `datos/extra/` (o en otra carpeta, con
  * `--extra`) para lo que las fuentes del proyecto no tienen: chino, japonés, hebreo, árabe… Son datos dinámicos: los
  * produce `herramientas/glifos-extra.py` a partir de una fuente que ya tenga la persona. Solo se dibujan con el texto a
- * trazos, y con ellos se mide el texto.
+ * trazos, y con ellos se mide el texto. Detrás van los paquetes de japonés, coreano y chino que trae el proyecto en
+ * `fuentes/cjk/`, para que un título en esos alfabetos no necesite fuente propia.
  */
 final class ContornosExtra
 {
@@ -59,7 +60,39 @@ final class ContornosExtra
             }
         }
 
+        // Al final, los paquetes de japonés, coreano y chino del proyecto: lo que la persona puso manda sobre ellos.
+        foreach (self::paquetes() as $codigo => $letra) {
+            $letras[$codigo] ??= $letra;
+        }
+
         return self::$letras = $letras;
+    }
+
+    /**
+     * Las letras de los paquetes `fuentes/cjk/*.json.gz` (japonés, coreano y chino), por código. Cada uno trae un código
+     * una sola vez, así que el orden de los archivos solo decide si alguna vez se repite.
+     *
+     * @return array<int, array{int, string}>
+     */
+    private static function paquetes(): array
+    {
+        $letras = [];
+        $archivos = glob(Rutas::cjk() . '/*.json.gz') ?: [];
+        sort($archivos);
+        foreach ($archivos as $archivo) {
+            $json = gzdecode((string) file_get_contents($archivo));
+            $datos = $json === false ? null : json_decode($json, true, 4);
+            if (!is_array($datos)) {
+                throw new \RuntimeException("$archivo no es un paquete de letras. Se genera con herramientas/paquete-cjk.py.");
+            }
+            foreach ($datos as $codigo => $letra) {
+                if (is_array($letra) && is_int($letra[0] ?? null) && is_string($letra[1] ?? null)) {
+                    $letras[(int) $codigo] ??= [$letra[0], $letra[1]];
+                }
+            }
+        }
+
+        return $letras;
     }
 
     /**

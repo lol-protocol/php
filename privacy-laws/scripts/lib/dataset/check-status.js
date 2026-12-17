@@ -1,6 +1,6 @@
 // Row checks on how reliable a row says it is: data status, confidence, the "(unconfirmed)" mark, the language.
 import { COLUMNS } from "./constants.js";
-import { CONFIDENCE_LEVELS, DATA_STATUSES } from "../../../../leyes-comunes/dataset-core.js";
+import { CONFIDENCE_LEVELS, DATA_STATUSES } from "../../../../leyes-comunes/js/dataset.js";
 
 export function checkStatus(record, fail, warn) {
   if (!DATA_STATUSES.includes(record.data_status)) {

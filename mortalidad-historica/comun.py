@@ -139,3 +139,22 @@ def normalizar(texto):
     s = unicodedata.normalize("NFD", texto.casefold())
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return " ".join(unicodedata.normalize("NFC", s).split())
+
+# Primera línea de todo Markdown que escribe generar_tabla.py.
+ENCABEZADO_GENERADO = "<!-- Generado por generar_tabla.py: no lo edites a mano. -->"
+
+
+def comprobar_sexo(sexo):
+    """Lanza ValueError si `sexo` no es uno de SEXOS (M, F, T)."""
+    if sexo not in SEXOS:
+        raise ValueError(f"sexo «{sexo}»: debe ser uno de {SEXOS}")
+
+
+def exportados(espacio, modulo):
+    """Lo que un módulo exporta con ``from modulo import *``: sus constantes y lo que define él mismo.
+
+    Cada módulo de consultas, validación, páginas y preparación termina con
+    ``__all__ = exportados(globals(), __name__)``, y las fachadas (``consultas``, ``validacion``…) suman esas listas.
+    """
+    return [n for n, v in list(espacio.items())
+            if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == modulo)]

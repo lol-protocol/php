@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as real from "../scripts/lib/dataset.js";
-import { groupFacts } from "../../leyes-comunes/apply-research-core.js";
+import { groupFacts } from "../../leyes-comunes/js/apply-research.js";
 import { sandbox, facts, NEW } from "./helpers/apply-research-env.js";
 
 test("facts below --min and UNKNOWN values are ignored; the strongest fact for a field wins", () => {

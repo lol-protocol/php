@@ -48,6 +48,9 @@ jobs:
       - name: ejemplos/salida al día con el generador
         run: php bin/generar.php --comprobar
 
+      - name: esquema JSON del libro al día
+        run: php bin/esquema.php --comprobar
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"

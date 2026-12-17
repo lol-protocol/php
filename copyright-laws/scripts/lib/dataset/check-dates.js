@@ -1,5 +1,5 @@
 // Row checks on dates: last check (and how stale it is) and the pending change.
-import { STALE_AFTER_DAYS, daysBetween, isRealDate } from "../../../../leyes-comunes/dataset-core.js";
+import { STALE_AFTER_DAYS, daysBetween, isRealDate } from "../../../../leyes-comunes/js/dataset.js";
 
 export function checkLastChecked(record, fail, warn, today) {
   if (record.last_checked && !isRealDate(record.last_checked)) {

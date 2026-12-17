@@ -21,6 +21,9 @@ final class Barrido
     /** @return int how many files it deleted */
     public function barrer(int $masViejosQue): int
     {
+        // PHP recuerda la fecha de cada archivo que ya miró: sin esto, un proceso que vive más de una petición
+        // (las pruebas, un worker) vería la fecha vieja de un archivo que otro acaba de tocar y no lo barrería.
+        clearstatcache();
         $limite = time() - $masViejosQue;
         $borrados = 0;
 

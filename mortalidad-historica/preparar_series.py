@@ -1,4 +1,5 @@
 """Series por década: promedios, bandas y la esperanza a los 5 años derivada."""
+from comun import exportados
 from preparar_constantes import BANDAS, DECADAS, EDAD_MEDIA_MUERTE_ANTES_DE_5
 
 
@@ -48,4 +49,4 @@ def promedios_con_datos(serie, desde, hasta):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

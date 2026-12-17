@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MortalidadHistorica;
 
+require_once __DIR__ . '/Csv.php';
 require_once __DIR__ . '/Modelo.php';
 
 use InvalidArgumentException;
@@ -239,14 +240,8 @@ final class Mortalidad
                 $vecinos[] = $serie[$a][0];
             }
         }
-        if (count($vecinos) < 4) {
-            return null;
-        }
-        sort($vecinos);
-        $mitad = intdiv(count($vecinos), 2);
-        $mediana = count($vecinos) % 2 === 1 ? $vecinos[$mitad] : ($vecinos[$mitad - 1] + $vecinos[$mitad]) / 2;
 
-        return $serie[$anio][0] / $mediana;
+        return self::excesoSobreVecinos($serie[$anio][0], $vecinos);
     }
 
     /**
@@ -290,14 +285,7 @@ final class Mortalidad
                 $valores[] = $serie[$j][2];
             }
         }
-        if (count($valores) < 4) {
-            return null;
-        }
-        sort($valores);
-        $mitad = intdiv(count($valores), 2);
-        $mediana = count($valores) % 2 === 1 ? $valores[$mitad] : ($valores[$mitad - 1] + $valores[$mitad]) / 2;
-
-        return $serie[$indice][2] / $mediana;
+        return self::excesoSobreVecinos($serie[$indice][2], $valores);
     }
 
     /**
@@ -348,11 +336,11 @@ final class Mortalidad
         if ($edad < $desdeEdad) {
             throw new InvalidArgumentException("edad ($edad) menor que desdeEdad ($desdeEdad)");
         }
-        $perfil = $this->perfil($codigo, $anio, $sexo);
-        if ($perfil === null) {
+        $encontrado = $this->perfilDesde($codigo, $anio, $desdeEdad, $sexo);
+        if ($encontrado === null) {
             return null;
         }
-        $base = Modelo::supervivenciaEn($perfil[0], $desdeEdad);
+        [$perfil, $base] = $encontrado;
 
         return $base <= 0 ? null : 1 - Modelo::supervivenciaEn($perfil[0], $edad) / $base;
     }
@@ -363,11 +351,11 @@ final class Mortalidad
         if (!($p > 0 && $p < 1)) {
             throw new InvalidArgumentException("p fuera de (0, 1): $p");
         }
-        $perfil = $this->perfil($codigo, $anio, $sexo);
-        if ($perfil === null) {
+        $encontrado = $this->perfilDesde($codigo, $anio, $desdeEdad, $sexo);
+        if ($encontrado === null) {
             return null;
         }
-        $base = Modelo::supervivenciaEn($perfil[0], $desdeEdad);
+        [$perfil, $base] = $encontrado;
 
         return $base <= 0 ? null : Modelo::edadDeSupervivencia($perfil[0], $base * (1 - $p));
     }
@@ -392,12 +380,46 @@ final class Mortalidad
         return $edades;
     }
 
-    /** @return array{list<float>, list<float>}|null */
-    private function perfil(string $codigo, int $anio, string $sexo): ?array
+    /**
+     * `$valor` entre la mediana de `$vecinos`, o null si hay menos de 4 con dato.
+     *
+     * @param list<int|float> $vecinos
+     */
+    private static function excesoSobreVecinos(int|float $valor, array $vecinos): ?float
+    {
+        if (count($vecinos) < 4) {
+            return null;
+        }
+        sort($vecinos);
+        $mitad = intdiv(count($vecinos), 2);
+        $mediana = count($vecinos) % 2 === 1 ? $vecinos[$mitad] : ($vecinos[$mitad - 1] + $vecinos[$mitad]) / 2;
+
+        return $valor / $mediana;
+    }
+
+    private static function comprobarSexo(string $sexo): void
     {
         if (!in_array($sexo, self::SEXOS, true)) {
             throw new InvalidArgumentException("sexo «{$sexo}»: debe ser uno de " . implode(', ', self::SEXOS));
         }
+    }
+
+    /**
+     * El perfil de esa década y la supervivencia a `$desdeEdad`, o null si no hay datos.
+     *
+     * @return array{array{list<float>, list<float>}, float}|null
+     */
+    private function perfilDesde(string $codigo, int $anio, float $desdeEdad, string $sexo): ?array
+    {
+        $perfil = $this->perfil($codigo, $anio, $sexo);
+
+        return $perfil === null ? null : [$perfil, Modelo::supervivenciaEn($perfil[0], $desdeEdad)];
+    }
+
+    /** @return array{list<float>, list<float>}|null */
+    private function perfil(string $codigo, int $anio, string $sexo): ?array
+    {
+        self::comprobarSexo($sexo);
         $this->indiceDeEsperanza();
         $desde = null;
         $e0 = null;
@@ -445,9 +467,7 @@ final class Mortalidad
     /** @return array{float, float|null, array{float, float}|null}|null */
     private function periodoQueCubre(string $codigo, int $anio, int $edad, string $sexo): ?array
     {
-        if (!in_array($sexo, self::SEXOS, true)) {
-            throw new InvalidArgumentException("sexo «{$sexo}»: debe ser uno de " . implode(', ', self::SEXOS));
-        }
+        self::comprobarSexo($sexo);
         $this->indiceDeEsperanza();
         foreach ($this->periodosDeEsperanza["$codigo|$sexo|$edad"] ?? [] as [$desde, $hasta, $esperanza, $supervivencia, $banda]) {
             if ($desde <= $anio && $anio <= $hasta) {
@@ -490,23 +510,7 @@ final class Mortalidad
         if (isset($this->csv[$nombre])) {
             return $this->csv[$nombre];
         }
-        $ruta = "{$this->carpetaDeDatos}/$nombre.csv";
-        $f = @fopen($ruta, 'rb');
-        if ($f === false) {
-            throw new RuntimeException("No se pudo abrir $ruta");
-        }
-        $filas = [];
-        $columnas = fgetcsv($f, 0, ',', '"', '');
-        if ($columnas === false || in_array(null, $columnas, true)) {
-            throw new RuntimeException("$ruta no tiene una cabecera válida");
-        }
-        while (($campos = fgetcsv($f, 0, ',', '"', '')) !== false) {
-            if ($campos === [null]) {
-                continue; // línea en blanco
-            }
-            $filas[] = array_combine($columnas, array_map(fn (?string $c): string => (string) $c, $campos));
-        }
-        fclose($f);
+        $filas = Csv::filas("{$this->carpetaDeDatos}/$nombre.csv");
 
         return $this->csv[$nombre] = $filas;
     }

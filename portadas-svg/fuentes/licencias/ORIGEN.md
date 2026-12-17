@@ -9,6 +9,16 @@ copyright y la licencia. El texto completo de cada una está al lado.
 | `serif` (clásica, tipográfica) | Source Serif 4 | Copyright 2014-2023 Adobe, con el nombre reservado «Source» | `@fontsource-variable/source-serif-4@5.3.1` (npm) | [`LICENCIA-source-serif-4.txt`](LICENCIA-source-serif-4.txt) |
 | `sans` (sobria, cartel) | Inter | Copyright 2016 The Inter Project Authors | `@fontsource-variable/inter@5.3.0` (npm) | [`LICENCIA-inter.txt`](LICENCIA-inter.txt) |
 
+Además, los paquetes de contornos `fuentes/cjk/{ja,ko,zh}.json.gz` (solo contornos, para el texto a trazos; no se incrustan fuentes):
+
+| Paquete | Fuente | Origen y versión | Licencia |
+|---|---|---|---|
+| `ja` | Noto Sans JP, peso 400 | `@fontsource/noto-sans-jp@5.3.2` (npm) | [`LICENCIA-noto-sans-cjk.txt`](LICENCIA-noto-sans-cjk.txt) (OFL 1.1, Google) |
+| `ko` | Noto Sans KR, peso 400 | `@fontsource/noto-sans-kr@5.3.2` (npm) | la misma |
+| `zh` | Noto Sans SC, peso 400 | `@fontsource/noto-sans-sc@5.3.2` (npm) | la misma |
+
+`herramientas/paquete-cjk.py` los arma: toma de las fuentes solo las letras de cada juego (hiragana, katakana, puntuación y kanji de nivel 1 de JIS X 0208; las sílabas de KS X 1001; los hanzi de nivel 1 de GB2312 que no están en `ja`) y guarda su contorno. Es una modificación en el sentido de la OFL, y vale lo dicho abajo sobre el nombre.
+
 ## Qué se les hizo
 
 `herramientas/preparar-fuentes.py` (ver su cabecera) toma las fuentes variables de partida y:

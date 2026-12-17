@@ -65,6 +65,7 @@ Registro de contradicciones encontradas durante el diseño, con la resolución p
 | 59 | Abuso de la página de enlace nuevo | Máximo 3 solicitudes por correo al día; misma respuesta; el registro no guarda el correo en claro. | Decidido (10-dic-2026) |
 | 60 | Canal de la alerta por `error` | Correo a una dirección de la plataforma que define cada integración. | Decidido (10-dic-2026) |
 | 61 | Respaldo del PostgreSQL del plugin | Lo cubre el respaldo del VPS del host; falta confirmar qué hace. | Decidido (10-dic-2026); falta confirmar el respaldo |
+| 62 | Estimación de LOC y Gantt de implementación | Se recalcularon con el alcance actual: Conce 1.770–2.460 y POS 1.150–1.600 (docs/02, §5); producción de Conce a mediados de agosto de 2027 (docs/gantt/conce-implementacion.md). Siguen siendo cifras orientativas. | Decidido (16-dic-2026) |
 
 ## Notas
 - Quedan abiertas: la 5 (falta su base legal), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 54 (idioma, se decide al implementar), la 21 (falta el nombre del proveedor de correo y el país de sus servidores), la 31 (falta el país del VPS del host) y la 61 (falta confirmar el respaldo del VPS del host).

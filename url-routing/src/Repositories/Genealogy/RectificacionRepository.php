@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy;
 
+use App\Repositories\Genealogy\Rectificacion\Cambios;
+use App\Repositories\Genealogy\Rectificacion\Normalizacion;
 use App\Repositories\Repository;
 use App\Support\Privacidad;
 
@@ -27,6 +29,9 @@ use App\Support\Privacidad;
  */
 final class RectificacionRepository extends Repository
 {
+    use Cambios;
+    use Normalizacion;
+
     /** The fields that can be corrected, and what table each is in. */
     public const CAMPOS = [
         'personas.nombres' => 'personas',
@@ -91,127 +96,5 @@ final class RectificacionRepository extends Repository
         return $resultado['antes_oculta'] === $resultado['despues_oculta']
             ? 'No cambia lo que ve un visitante: ' . ($hecho ? 'sigue ' : 'seguiría ') . $ve($resultado['despues_oculta']) . '.'
             : 'CAMBIA lo que ve un visitante: la ve ' . $ve($resultado['antes_oculta']) . ' y ' . ($hecho ? 'ahora' : 'pasaría a verla') . ' ' . $ve($resultado['despues_oculta']) . '.';
-    }
-
-    /**
-     * @return array{campo: string, aplicada: bool, antes_oculta: bool, despues_oculta: bool, correccion: int|null, aviso_grupo: string|null}
-     */
-    private function cambiar(int $id, string $campo, string $nuevo, ?int $suceso, ?int $pedido, bool $aplicar): array
-    {
-        $fila = $this->db->fetchOne('SELECT apellidos, grupo_id FROM personas WHERE id = ?', [$id]);
-        if ($fila === null) {
-            throw new \DomainException("No existe la persona {$id}.");
-        }
-        [$tabla, $columna] = explode('.', $campo);
-
-        if ($tabla === 'sucesos') {
-            if ($suceso === null) {
-                throw new \DomainException("{$campo} es de un suceso: falta --suceso=N (ver `php bin/persona.php acceso {$id}`).");
-            }
-            $this->comprobarSuceso($id, $suceso);
-            $donde = $suceso;
-        } else {
-            if ($suceso !== null) {
-                throw new \DomainException("--suceso solo va con los campos de sucesos, no con {$campo}.");
-            }
-            $donde = $id;
-        }
-
-        $actual = $this->db->fetchValue("SELECT {$columna} FROM {$tabla} WHERE id = ?", [$donde]);
-        if ((string)$actual === $nuevo) {
-            throw new \DomainException("{$campo} ya tiene ese valor: no hay nada que corregir.");
-        }
-
-        $supresion = new SupresionRepository($this->db, $this->privacidad);
-        $antes = $supresion->oculta($id);
-        if ($this->db->execute("UPDATE {$tabla} SET {$columna} = ?, actualizado_en = CURRENT_TIMESTAMP WHERE id = ?", [$nuevo, $donde]) !== 1) {
-            throw new \DomainException("El cambio no tocó exactamente una fila: no se hizo nada.");
-        }
-        $despues = $supresion->oculta($id);
-
-        // Recording validates the pedido too (it must be about this persona), so a bad --pedido stops the change.
-        $correccion = $supresion->rectificar($id, $campo, $pedido);
-
-        return [
-            'campo' => $campo,
-            'aplicada' => $aplicar,
-            'antes_oculta' => $antes,
-            'despues_oculta' => $despues,
-            'correccion' => $aplicar ? $correccion : null,
-            'aviso_grupo' => $campo === 'personas.apellidos' ? $this->avisoDelGrupo($fila['grupo_id'], $nuevo) : null,
-        ];
-    }
-
-    /** @throws \DomainException unless $suceso is an event this persona is the only subject of */
-    private function comprobarSuceso(int $id, int $suceso): void
-    {
-        if ($this->db->fetchValue('SELECT 1 FROM sucesos WHERE id = ?', [$suceso]) === null) {
-            throw new \DomainException("No existe el suceso {$suceso}.");
-        }
-        $principales = array_map('intval', array_column($this->db->fetchAll(
-            'SELECT persona_id FROM suceso_participantes WHERE suceso_id = ? AND rol = ?',
-            [$suceso, Privacidad::ROL_PRINCIPAL]
-        ), 'persona_id'));
-        if (!in_array($id, $principales, true)) {
-            throw new \DomainException("La persona {$id} no es el sujeto del suceso {$suceso}.");
-        }
-        if (count($principales) !== 1) {
-            throw new \DomainException("El suceso {$suceso} tiene más de un sujeto: también son datos de las otras personas. Se corrige a mano (docs/SOLICITUDES.md).");
-        }
-    }
-
-    /**
-     * The grupo is the surname the pages group her under, and it is not changed here: when the new surnames no longer
-     * hold it, the owner is told to look (bin/fusionar.php grupo, or personas.grupo_id by hand).
-     */
-    private function avisoDelGrupo(mixed $grupoId, string $apellidos): ?string
-    {
-        if ($grupoId === null) {
-            return null;
-        }
-        $grupo = (string)$this->db->fetchValue('SELECT apellido FROM grupos WHERE id = ?', [(int)$grupoId]);
-        $palabras = preg_split('/\s+/u', mb_strtolower($apellidos), -1, PREG_SPLIT_NO_EMPTY) ?: [];
-
-        return $grupo !== '' && !in_array(mb_strtolower($grupo), $palabras, true)
-            ? "Sigue en el grupo «{$grupo}», que ya no está en sus apellidos: revisa personas.grupo_id."
-            : null;
-    }
-
-    /** @throws \DomainException when the value is not valid for the field */
-    private static function normalizar(string $campo, string $valor): string
-    {
-        if (!mb_check_encoding($valor, 'UTF-8') || preg_match('/[\p{Cc}\p{Cf}]/u', $valor) === 1) {
-            throw new \DomainException('El valor tiene caracteres de control o no es UTF-8.');
-        }
-        $valor = trim($valor);
-
-        switch ($campo) {
-            case 'personas.nombres':
-            case 'personas.apellidos':
-                if ($valor === '' || mb_strlen($valor) > self::MAX_NOMBRE) {
-                    throw new \DomainException("{$campo} lleva de 1 a " . self::MAX_NOMBRE . ' caracteres.');
-                }
-
-                return $valor;
-            case 'personas.sexo':
-                if (!in_array($valor, ['F', 'M', 'X'], true)) {
-                    throw new \DomainException('personas.sexo es F, M o X.');
-                }
-
-                return $valor;
-            case 'sucesos.fecha':
-                $fecha = \DateTimeImmutable::createFromFormat('!Y-m-d', $valor);
-                if ($fecha === false || $fecha->format('Y-m-d') !== $valor || $valor > date('Y-m-d') || $valor < '1000-01-01') {
-                    throw new \DomainException('sucesos.fecha es una fecha AAAA-MM-DD, entre el año 1000 y hoy.');
-                }
-
-                return $valor;
-            default:
-                if ($valor === '' || mb_strlen($valor) > self::MAX_DESCRIPCION) {
-                    throw new \DomainException('sucesos.descripcion lleva de 1 a ' . self::MAX_DESCRIPCION . ' caracteres.');
-                }
-
-                return $valor;
-        }
     }
 }

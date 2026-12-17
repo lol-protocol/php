@@ -29,13 +29,15 @@ Nombres en español simple; se mantienen en inglés los nombres de lenguaje
 literalmente (`index.php`, `README.md`, `public/`→`publico/` es la excepción que sí
 se tradujo, `src/`→`codigo/` también). La mayoría de los archivos de código no pasan
 las 100 líneas — el objetivo es que cada uno sea una pieza chica y enfocada, no un
-número exacto. Los pocos que sí las pasan son casos donde partirlos sería peor:
-un diccionario i18n plano (`es.js`/`en.js`), hojas de estilo de un solo componente
-(`alertas.css`, `topbar.css`), un cliente HTTP cohesivo con un solo estado interno
-compartido (`ClienteEstadisticas.php`), las dos reglas de alerta con sus
-consultas (`AlmacenAlertas.php`) o una suite e2e ya acotada a un tema
-(`panel-nuevas-features.e2e.cjs`) — fragmentarlos solo para bajar el número
-cambiaría "piezas enfocadas" por "piezas dispersas".
+número exacto. El backend PHP está modularizado con namespaces (`SistemaNuevo\<Módulo>`, ver «Módulos del backend»); las pruebas
+largas se reparten por tema (`pruebas/marco/`) y las pruebas largas en un archivo por eslabón
+(`comparacion-java`, `comparacion-api` y `comparacion-panel`). Siguen pasando las 100
+líneas, a propósito: un diccionario i18n plano (`es.js`/`en.js`), dos hojas de estilo
+de un solo componente (`alertas.css`, `topbar.css`), tres archivos que pasan por poco
+(`interruptores.php`, `AlmacenAcciones.php` y `generar-datos-semilla.php`) y, sin
+partir todavía, las suites de pruebas más largas (`peticiones-api`,
+`panel-nuevas-features`, `panel-inactividad` y `panel-filtros` en e2e, y
+`modal.test.mjs`).
 
 Qué hay en cada archivo, con sus líneas, su lenguaje, su calidad y unas marcas en emojis (comentarios, datos
 escritos en duro, pruebas, tamaño fuera de rango), está en [`manifiesto.tsv`](manifiesto.tsv), un renglón por
@@ -44,8 +46,8 @@ desactualizado) y conserva las descripciones, que son de una persona. A grandes 
 
 | Carpeta | Qué es |
 |---|---|
-| `datos/` | Datos semilla (JSON/CSV), los esquemas SQL y el generador, repartido en `datos/generador/` |
-| `servidor-php/` | El backend: `publico/index.php` (front controller) y `codigo/` (los `Almacen*`, la tabla de rutas, `api/` y `saneador/`) |
+| `datos/` | `catalogos/` (países y monedas), `semilla/` (usuarios y acciones que se cargan: JSON y el CSV que lee Java), `esquemas/` (SQL), `ejemplos/` y `generador/` (el código que lo produce) |
+| `servidor-php/` | El backend: `publico/index.php` (front controller) y `codigo/` (los módulos `Api`, `Auth`, `Saneador`, `Datos`, `Alertas`, `Estadisticas` y `Notas`, con su cargador) |
 | `servicio-estadisticas-java/` | El microservicio de estadísticas (solo JDK) |
 | `interfaz/` | El panel: `partes/*.php`, `css/` y módulos ES en `js/` (con `js/i18n/`) |
 | `pruebas/` | Las pruebas de PHP, JS, integración y e2e, con sus runners |
@@ -89,8 +91,8 @@ resplandor de los cuadros dos. Un campo nuevo solo tiene que llevar `class="camp
 
 Formato canónico `Y-m-d H:i:s` (ej. `2026-09-03 19:47:10`), siempre en UTC — mismo
 orden que ISO-8601 así que sigue ordenando bien como texto aunque no lleve `T`/`Z`.
-Lo define `saneador_marca_temporal()` en
-`servidor-php/codigo/saneador/marca-temporal.php`; el frontend lo muestra tal cual,
+Lo define `MarcaTemporal::normalizar()` en
+`servidor-php/codigo/Saneador/MarcaTemporal.php`; el frontend lo muestra tal cual,
 sin reformatear (ni siquiera al cambiar de idioma — ver más abajo).
 
 ## Ruta/archivo por acción
@@ -135,7 +137,7 @@ prototipo, no para producción.
   `BACKOFFICE_BD_*` más abajo) con `Access-Control-Allow-Credentials`, en vez de
   usar `*` (que el navegador rechaza para requests con credenciales, y que sería
   una configuración CORS abierta).
-- **CSRF**: `auth_marcar_autenticado()` regenera un token en cada login
+- **CSRF**: `Sesion::marcarAutenticado()` regenera un token en cada login
   (`bin2hex(random_bytes(32))`, guardado en `$_SESSION`). El frontend lo recibe
   en la respuesta de `/api/login` y `/api/session`, y `postJson`/`deleteJson`
   (`sesion.js`) lo mandan solos en el header `X-CSRF-Token` en cada POST/DELETE
@@ -161,7 +163,7 @@ prototipo, no para producción.
 
 ## Montos: moneda local y USD
 
-Cada país tiene asignada una moneda (`datos/monedas.json`) y una cotización fija e
+Cada país tiene asignada una moneda (`datos/catalogos/monedas.json`) y una cotización fija e
 ilustrativa frente al USD (no hay acceso a una API de cotizaciones en tiempo real).
 Los pagos y reembolsos se generan y guardan en **moneda local** — como llegaría un
 pago real — y el saneador deriva `amount_usd` a partir de esa cotización.
@@ -232,8 +234,8 @@ como tooltip (`title`) al pasar el mouse por el badge de comparación, sin agreg
 otro elemento visual a la tarjeta (sin cohorte, porque el servicio de estadísticas
 no respondió, el badge dice "Sin datos de comparación" y no lleva tooltip).
 
-El badge sale del delta % de la acción contra el promedio (`api_delta_pct()`, en
-`api/ayudantes.php`; `null` si no hay promedio útil): gris dentro de ±10%, verde si es
+El badge sale del delta % de la acción contra el promedio (`Alcance::deltaPct()`, en
+`Api/Alcance.php`; `null` si no hay promedio útil): gris dentro de ±10%, verde si es
 menor (más rápido, más barato) y rojo si es mayor. La franja se mide sobre el porcentaje
 **tal como se muestra** (entero, `formatPct`/`classifyDelta` en `formato.js`), así un
 badge que dice "+10%" nunca es rojo, ni uno que dice "0%" lleva signo.
@@ -248,7 +250,7 @@ de 600ms **por acción** (un `Map` de timers, no un debounce compartido: escribi
 en una tarjeta no debe cancelar el guardado pendiente de otra) contra
 `POST /api/notes`; texto vacío elimina la fila en vez de guardar un string
 vacío. Una nota tiene a lo sumo 5000 caracteres (`NOTA_MAX_CARACTERES` en
-`api/notas.php`, el mismo `maxlength` en el textarea); más largo, la API
+`Api/Endpoints/NotasEndpoint.php`, el mismo `maxlength` en el textarea); más largo, la API
 responde 400 `nota_demasiado_larga`. Para evitar N+1 requests, la nota viaja como columna más
 (`LEFT JOIN notas_acciones`) en la misma consulta paginada de
 `AlmacenAcciones->pagina()`, no en una llamada aparte por tarjeta. Un indicador
@@ -260,7 +262,7 @@ perdió o no lo que se escribió.
 
 Una nota habla de un usuario real, así que antes de guardarse pasa por el filtro de
 [`../defamatory-content-review`](../defamatory-content-review/README.md)
-(`codigo/FiltroNotas.php`), igual que su endpoint de moderación: en español y en inglés
+(`codigo/Notas/FiltroNotas.php`), igual que su endpoint de moderación: en español y en inglés
 a la vez, y por párrafos si pasa de 2000 caracteres. Según lo que decide:
 
 - **Insultos o amenazas** (`reject`): no se guarda; la API responde
@@ -272,7 +274,7 @@ a la vez, y por párrafos si pasa de 2000 caracteres. Según lo que decide:
 - **Lo demás** (`approve`): se guarda como siempre.
 
 Cada guardado, también los rechazados y los borrados, queda en `registro_notas`
-(`codigo/AlmacenRegistroNotas.php`): la acción, el admin que la escribió, cuándo, la
+(`codigo/Datos/AlmacenRegistroNotas.php`): la acción, el admin que la escribió, cuándo, la
 decisión (`aprobada`, `revisar`, `rechazada`, `borrada`) y los motivos. No guarda el
 texto, sino su largo y su huella SHA-256, que alcanza para comprobar si un texto dado
 es el que se escribió sin repetir en otra tabla lo que se dijo de un usuario. No tiene
@@ -344,10 +346,10 @@ visitas. Alcance deliberado:
 ## Base de datos: PostgreSQL
 
 El backend en vivo lee de PostgreSQL, no de los JSON (que quedan como artefacto
-legible + insumo del CSV para Java). `datos/esquema.sql` (catálogos: `monedas`,
+legible + insumo del CSV para Java). `datos/esquemas/esquema.sql` (catálogos: `monedas`,
 `paises`, `grupos_paises`/`grupo_pais`, `tipos_accion`, más `configuracion_alertas`
 y `filtros_guardados`, que no dependen de `usuarios`/`acciones`) y
-`datos/esquema-nucleo.sql` (`usuarios`, `administradores`, `acciones` y
+`datos/esquemas/esquema-nucleo.sql` (`usuarios`, `administradores`, `acciones` y
 `notas_acciones`, con `CHECK`/`FOREIGN KEY` según el tipo) son el DDL real que
 corre cada vez que se generan los datos —
 `datos/generador/cargar-postgres*.php`, orquestado desde `cargar-postgres.php`, dropea
@@ -376,7 +378,7 @@ configuración de alertas sobreviven a reiniciar. Recrearlo todo a propósito es
 después de cambiar una tabla que ya existe (solo se detectan tablas que faltan, no
 columnas nuevas) o la contraseña demo (`credenciales.php`).
 
-`datos/esquema-datos-ejemplo.sql` es aparte: un puñado de INSERT de ejemplo, para
+`datos/esquemas/esquema-datos-ejemplo.sql` es aparte: un puñado de INSERT de ejemplo, para
 mirar el esquema con datos sin correr el generador completo — el sistema no lo
 carga automáticamente. Va después de `esquema.sql` y `esquema-nucleo.sql`, en ese
 orden (tiene INSERT en tablas de los dos; solo con `esquema.sql` falla):
@@ -409,7 +411,7 @@ Los logs de acciones se generan en dos pasos, para poder mostrar un saneador rea
    - IP con un `:puerto` colado, país de IP con mayúsculas/espacios inconsistentes.
    - Una fracción de registros con campos faltantes o inválidos a propósito.
 
-2. **`saneador/`** limpia cada registro: normaliza fechas, parsea números con
+2. **`Saneador/`** limpia cada registro: normaliza fechas, parsea números con
    formato inconsistente, valida tipo de acción/moneda/código HTTP/IP/país de IP
    contra catálogos conocidos, decodifica entidades HTML y **elimina cualquier
    etiqueta** (`strip_tags`) de los campos de texto libre antes de guardarlos, y
@@ -450,29 +452,29 @@ phpstan analyse --no-progress
 ./pruebas/ejecutar-e2e.sh
 ```
 
-- `pruebas/php/`: `saneador_texto`/`id_usuario`/`tipo_accion`/`numero`/`moneda`/
-  `codigo_http`/`ip`/`codigo_pais` (primitivas), `saneador_marca_temporal`/
-  `duracion_ms` (fechas), y `saneador_accion()` de punta a punta (registro válido,
+- `pruebas/php/`: `Primitivas::texto`/`idUsuario`/`tipoAccion`/`numero`/`moneda`/
+  `codigoHttp`/`ip`/`codigoPais`, `MarcaTemporal::normalizar`/
+  `duracionMs` (fechas), y `Accion::sanear()` de punta a punta (registro válido,
   campo esencial faltante, usuario inexistente, comentario con HTML, moneda
   inválida cae al país del usuario, hora local derivada de la IP), más
-  `api_scope_label()` (etiqueta del universo de comparación: `null` cuando no hay
-  filtro de país, coherente con `api_resolve_scope_countries()`; así "todos los
+  `Alcance::etiqueta()` (etiqueta del universo de comparación: `null` cuando no hay
+  filtro de país, coherente con `Alcance::paisesDelAlcance()`; así "todos los
   países" lo traduce el frontend) y los 7 registros de `muestra-antes-despues.json`.
   También `ejecutar.sh`, corrido con `php`/`java`/`javac` falsos que solo anotan cómo los
   llamaron: sin opciones siembra con `sembrar-si-falta.php` (no con el script destructivo),
   `--regenerar` con `generar-datos-semilla.php` y avisa que borra, y una opción
   desconocida es un error de uso en vez de ignorarse. Y la comparación de cada
-  badge: `api_delta_pct()` (el % se saca contra el promedio, y sin promedio útil
-  da `null`) y `api_timeline_con_cohortes()` contra un servicio de estadísticas
+  badge: `Alcance::deltaPct()` (el % se saca contra el promedio, y sin promedio útil
+  da `null`) y `LineaTiempoCohortes::armar()` contra un servicio de estadísticas
   falso (`estadisticas-falsas-router.php`) con números conocidos: deltas de
   duración y monto, universo vacío, un tipo que falla, y qué universo le llega al
   servicio (países, edad, género y la exclusión del propio usuario). Y `Universo`
   (`universo-test.php`: lo que le pide al servicio, `aQuery()`, y cómo sale de la query de
-  `/api/timeline`, `api_universo_desde_query()`: los valores por defecto, el grupo de países,
-  un grupo que ya no existe). Y `api_error()`: todo error lleva su texto y su `codigo`, y ningún endpoint arma el
+  `/api/timeline`, `LineaTiempoEndpoint::universoDesdeQuery()`: los valores por defecto, el grupo de países,
+  un grupo que ya no existe). Y `Respuestas::error()`: todo error lleva su texto y su `codigo`, y ningún endpoint arma el
   suyo a mano (se recorre el código de `servidor-php/` buscándolos). Y los helpers de
-  los endpoints (`api_responder`, `api_cuerpo_json`, `api_exigir_metodo`,
-  `api_exigir_csrf`): su comportamiento, y el mismo recorrido para que la
+  los endpoints (`Respuestas::responder`, `cuerpoJson`, `exigirMetodo`,
+  `exigirCsrf`): su comportamiento, y el mismo recorrido para que la
   serialización, la lectura del cuerpo y el chequeo CSRF existan en un solo lugar.
 - `pruebas/php-integracion/`: `AlmacenFiltros` (CRUD completo, age_min=0/null no se
   pierde), `AlmacenNotas` (guardar es upsert, texto vacío borra la fila),
@@ -496,7 +498,7 @@ phpstan analyse --no-progress
   devuelve `null` sin lanzar excepción y sin tardar segundos; pide varios tipos en
   paralelo, y con el servicio colgado el lote entero paga un solo timeout, no uno por
   tipo, y los pedidos siguientes de la misma instancia ni lo intentan) y
-  `AlmacenAdministradores`/`auth_verificar_credenciales` (un admin que solo existe
+  `AlmacenAdministradores`/`Credenciales::verificar` (un admin que solo existe
   en la tabla, no en `credenciales.php`, autentica igual -- prueba que el login lee
   de la BD, no del archivo). Además, `esquema-datos-ejemplo.sql` se carga (junto
   con `esquema.sql` y `esquema-nucleo.sql`) en un schema descartable dentro de una
@@ -572,12 +574,13 @@ phpstan analyse --no-progress
   `datos/ejemplos/peticiones-api.http` bloque por bloque contra la API real
   (login, token CSRF reusado en los POST/DELETE, cada código HTTP esperado) y
   exige que el archivo tenga un ejemplo de cada ruta de la tabla de rutas
-  (`rutas.php`, que lee con `pruebas/e2e/listar-rutas.php`); con esa misma tabla
+  (`Api/Rutas.php`, que lee con `pruebas/e2e/listar-rutas.php`); con esa misma tabla
   pide cada ruta sin sesión y exige el 401 en todas menos en las que manejan la
   sesión por su cuenta, y comprueba que `/api/alerts` entregue cada tipo bajo el
   mismo id que `/api/alerts-config`, con el mismo sobre y las mismas columnas
   comunes. Y
-  `comparacion-valores.e2e.cjs` contrasta contra PostgreSQL, que es el oráculo
+  `comparacion-java.e2e.cjs`, `comparacion-api.e2e.cjs` y `comparacion-panel.e2e.cjs`
+  contrastan contra PostgreSQL, que es el oráculo
   (`percentile_cont` usa la misma definición de percentil pero otra implementación,
   y lee las tablas en vez del CSV de Java), cada eslabón de la comparación: el
   servicio Java (promedio/mediana/p90 de cada tipo, con filtros de país, edad y
@@ -677,30 +680,30 @@ Abrir http://localhost:8082.
 
 ## API (backend PHP)
 
-**Rutas** (`codigo/rutas.php`, una sola tabla): cada ruta con la función que la atiende;
+**Rutas** (`codigo/Api/Rutas.php`, una sola tabla): cada ruta con el método de endpoint que la atiende (`Clase::método`);
 `/api/filtros/{id}` captura el id como entero y se lo pasa a la función. Toda ruta exige
 sesión salvo que la tabla la marque `'sesion'`, y solo lo están `login`, `logout` y
 `session`, que manejan la sesión por su cuenta (por eso no pasan por la barrera de
 autenticación y la dejan abierta para escribirla). Agregar un endpoint sin tocar nada
 más lo deja protegido; antes había que sumarlo a una lista de rutas protegidas y a un
 `if/elseif`, y olvidar la primera lo dejaba abierto. `publico/index.php` solo consulta la
-tabla (`api_resolver_ruta()`): una ruta que no figura da 404, una que exige sesión y no
+tabla (`Rutas::resolver()`): una ruta que no figura da 404, una que exige sesión y no
 la tiene da 401, el resto va a su función. `pruebas/php/rutas-test.php` prueba la
 resolución (y que `/api/users/`, `/api/filtros/abc` o `/api/USERS` no resuelvan), que
-las únicas rutas con `'sesion'` sean esas tres, que cada función exista y reciba justo
+las únicas rutas con `'sesion'` sean esas tres, que cada método exista y reciba justo
 los argumentos de su ruta, y que ningún otro archivo escriba rutas.
 
-**Piezas compartidas** (`api/ayudantes.php`, un solo lugar cada una): `api_responder()`
+**Piezas compartidas** (`Api/Respuestas.php`, `Api/Consulta.php` y `Api/Alcance.php`, un solo lugar cada una): `Respuestas::responder()`
 serializa toda respuesta (JSON con el UTF-8 crudo; una bandera de `json_encode` olvidada
-en un endpoint ya fue una inconsistencia real), `api_cuerpo_json()` lee el cuerpo del
+en un endpoint ya fue una inconsistencia real), `Respuestas::cuerpoJson()` lee el cuerpo del
 pedido y devuelve siempre un array (vacío, mal formado o un JSON que no es un objeto dan
-`[]`), y `api_exigir_metodo()` / `api_exigir_csrf()` responden 405 / 403 y devuelven
+`[]`), y `Respuestas::exigirMetodo()` / `exigirCsrf()` (juntos, `exigirMutacion()`; y `despachar()` para los endpoints con varios métodos: GET libre, el resto con CSRF) responden 405 / 403 y devuelven
 `false` para que el endpoint corte. `pruebas/php/api-helpers-test.php` las prueba y
 recorre `servidor-php/` para que ningún endpoint vuelva a armar lo suyo.
 
 **Errores.** Toda respuesta de error (4xx/5xx) es `{"error": "<texto en español>",
 "codigo": "<identificador>"}`, más datos propios del error si los hay (`retry_after`
-en el 429 de `/api/login`). Salen siempre por `api_error()` (`api/ayudantes.php`;
+en el 429 de `/api/login`). Salen siempre por `Respuestas::error()` (`Api/Respuestas.php`;
 `pruebas/php/api-error-test.php` exige que ningún endpoint arme el suyo a mano).
 `error` es para quien lee la respuesta a mano; `codigo` es estable y es lo que la
 interfaz traduce (ver "Idioma de la interfaz"): `no_autenticado` (401),
@@ -756,6 +759,26 @@ interfaz traduce (ver "Idioma de la interfaz"): `no_autenticado` (401),
   - `gender`: `all` | `M` | `F` | `O`
   - `type`: `all` | `<clave de tipo de acción>` (ver `/api/action-types`)
 
+## Módulos del backend
+
+El backend PHP no usa Composer: `servidor-php/codigo/cargador.php` registra un autocargador mínimo (`spl_autoload_register`)
+para el prefijo `SistemaNuevo\`, que mapea `SistemaNuevo\<Módulo>\<Clase>` a `servidor-php/codigo/<Módulo>/<Clase>.php`.
+Cada punto de entrada (`publico/index.php`, los ejecutores de pruebas, los scripts de `datos/`) hace un solo
+`require_once` del cargador; no hay cadenas de `require_once` entre archivos. Las funciones globales (`api_*`, `auth_*`,
+`saneador_*`) pasaron a métodos estáticos de clases con nombre de responsabilidad.
+
+| Módulo | Qué es y su interfaz pública |
+|---|---|
+| `Api` | La capa HTTP. `Rutas` (tabla y resolución), `Respuestas`, `Consulta`, `Alcance`, `Paginacion`, `FiltroValidacion`, `LineaTiempoCohortes`, `InterruptoresApi`; y `Api\Endpoints\*Endpoint`, un manejador por recurso |
+| `Auth` | `Sesion` (iniciar, marcar autenticado, cerrar), `Credenciales::verificar`, `Csrf` (token y validación de cabecera) |
+| `Saneador` | `Accion::sanear` y las piezas que usa: `Primitivas`, `MarcaTemporal`, `AccionMonto`, `AccionCampos`, `AccionIp` |
+| `Datos` | Acceso a PostgreSQL: `ConexionBd`, la base `Almacen` (conexión, `abrir()` y `ejecutar()` de una sentencia preparada) y los `Almacen*` que la extienden (datos, acciones, configuración, filtros, notas, KPIs, administradores…) |
+| `Alertas` | `AlmacenAlertas` (fachada) y sus reglas: `ReglaIpFueraDelPais`, `ReglaCambioDePais`, `FormaAlerta` |
+| `Estadisticas` | `ClienteEstadisticas` (cliente del servicio Java), `PedidoParalelo`, `Universo` |
+| `Notas` | `FiltroNotas`, el filtro de contenido de las notas |
+
+`credenciales.php` es un dato (la lista de administradores de semilla), no código: devuelve un arreglo.
+
 ## Interruptores (opcional)
 
 Con la variable `BACKOFFICE_INTERRUPTORES` apuntando a la carpeta `interruptores/` del repositorio
@@ -765,14 +788,14 @@ desde el panel de interruptores. Sin la variable no se lee nada y todo funciona 
 | Función de la API | Interruptor |
 |---|---|
 | todas las rutas con sesión | `gen.backoffice` |
-| `api_timeline` (línea de tiempo) | `gen.backoffice:flujo` |
-| `api_kpis` | `gen.backoffice:kpis` |
-| `api_alerts`, `api_alertas_config` | `gen.backoffice:alertas` |
-| `api_filtros`, `api_filtros_delete` | `gen.backoffice:filtros` |
-| `api_notas` | `gen.bak-notas` |
-| `api_users`, `api_groups`, `api_action_types` | solo `gen.backoffice` (son la base) |
+| `LineaTiempoEndpoint::mostrar` (línea de tiempo) | `gen.backoffice:flujo` |
+| `KpisEndpoint::mostrar` | `gen.backoffice:kpis` |
+| `AlertasEndpoint::mostrar`, `AlertasConfigEndpoint::atender` | `gen.backoffice:alertas` |
+| `FiltrosEndpoint::atender`, `FiltrosEndpoint::eliminar` | `gen.backoffice:filtros` |
+| `NotasEndpoint::atender` | `gen.bak-notas` |
+| `UsuariosEndpoint::usuarios`, `grupos`, `tiposDeAccion` | solo `gen.backoffice` (son la base) |
 
-- La tabla es `API_INTERRUPTORES` en `servidor-php/codigo/rutas.php`; la lógica, `api/interruptores.php`, y el cableado, una línea en `publico/index.php`. `login`, `logout` y `session` no se apagan: se puede entrar y salir con el backoffice apagado. La autenticación se comprueba antes: sin sesión sigue siendo 401.
+- La tabla es `Rutas::INTERRUPTORES` en `servidor-php/codigo/Api/Rutas.php`; la lógica, `Api/InterruptoresApi.php`, y el cableado, una línea en `publico/index.php`. `login`, `logout` y `session` no se apagan: se puede entrar y salir con el backoffice apagado. La autenticación se comprueba antes: sin sesión sigue siendo 401.
 - Una función apagada responde según su política (`al_apagar` en el catálogo): `ocultar` es un 404 `funcion_apagada` y `no_disponible` un 503 `funcion_no_disponible`. Si los interruptores están configurados y no se pueden leer, 503 `interruptores_ilegibles`: se corta en vez de atender algo que quizá está apagado.
 - La interfaz omite los KPIs y las alertas apagados en vez de fallar la carga inicial; el resto de las funciones muestra el error traducido.
 - **`gen.backoffice:comparacion` no apaga una ruta, apaga una parte de la respuesta:** la comparación con el universo viaja dentro de `/api/timeline`. Apagada, esa respuesta sale sin `cohort` y con `duration_delta_pct` y `amount_delta_pct` en `null` (la interfaz ya los muestra como «sin comparación»), no se llama al servicio de estadísticas y la alerta de IP sigue. Si los interruptores no se pueden leer, la comparación se omite.

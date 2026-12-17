@@ -1,6 +1,6 @@
 """Colocación de un motivo: escalado, encaje en el ancho y registro de su caja."""
 
-from scene import ANCHO
+from nucleo.escena import ANCHO
 from .motivos import AMBIENTALES, ESCALAS, MOTIVOS
 
 

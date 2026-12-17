@@ -6,6 +6,7 @@ use DefamatoryContentReview\Chat\ChatLineResult;
 use DefamatoryContentReview\Http\LongText;
 use DefamatoryContentReview\Http\ModerationEndpoint;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\LongTextHelpers;
 use Tests\Support\Paths;
 
 /**
@@ -14,6 +15,8 @@ use Tests\Support\Paths;
  */
 class LongTextCutsTest extends TestCase
 {
+    use LongTextHelpers;
+
     /** Sólo se cortaba en el espacio ASCII: con otros separadores el corte partía el insulto en «pu» | «ta». */
     public function testAnyKindOfSpaceIsACutPoint(): void
     {
@@ -59,21 +62,5 @@ class LongTextCutsTest extends TestCase
 
         $this->assertSame([], array_filter(LongText::pieces($text), fn(string $p) => str_contains($p, 'puta')), 'ninguna parte la tiene entera');
         $this->assertSame('reject', LongText::review($text, $review)->getDecision());
-    }
-
-    private function decide(string $text): string
-    {
-        return (new ModerationEndpoint(Paths::config()))->handle('POST', (string) json_encode(['text' => $text]))['body']['decision'];
-    }
-
-    /** Relleno inocente de $length caracteres que termina en $space. */
-    private static function endingAt(int $length, string $space): string
-    {
-        $text = '';
-        while (mb_strlen($text) + 5 <= $length - 1) {
-            $text .= 'casa' . $space;
-        }
-
-        return $text . str_repeat('a', $length - mb_strlen($text) - 1) . $space;
     }
 }

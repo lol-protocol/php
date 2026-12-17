@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Avisos;
-use App\Descarga;
-use App\Filtros;
-use App\Paginacion;
+use App\Vista\Avisos;
+use App\Http\Descarga;
+use App\Consulta\Filtros;
+use App\Vista\Paginacion;
 use App\Repositories\CobranzaRepository;
 use App\Repositories\MonedaRepository;
-use App\View;
+use App\Vista\View;
 use Generator;
 
 /** La lista de cobranza: a quien hay que reclamarle, cuanto y desde cuando. Solo lee. */

@@ -7,7 +7,7 @@ class GeneracionTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.errores, cls.datos = g.validar()
+        cls.errores, cls.datos = validacion.validar()
 
     def test_datos_reales_validos(self):
         self.assertEqual(self.errores, [])
@@ -25,8 +25,8 @@ class GeneracionTest(unittest.TestCase):
 
     def test_arabe_y_hebreo_van_de_derecha_a_izquierda(self):
         for codigo in ("ara", "heb"):
-            self.assertIn('<div dir="rtl">', g.pagina_idioma(codigo, self.datos))
-        self.assertNotIn("dir=", g.pagina_idioma("spa", self.datos))
+            self.assertIn('<div dir="rtl">', paginas_md.pagina_idioma(codigo, self.datos))
+        self.assertNotIn("dir=", paginas_md.pagina_idioma("spa", self.datos))
 
     def test_todo_idioma_tiene_terminos(self):
         # No es una regla del validador (un idioma puede quedar vacío un tiempo), pero hoy se cumple y
@@ -41,7 +41,7 @@ class GeneracionTest(unittest.TestCase):
 
     def test_las_hereditarias_son_de_poblacion_no_de_personas(self):
         # Ninguna columna habla de una persona, y toda fila dice dónde es mayor la frecuencia.
-        self.assertEqual(g.COLUMNAS["hereditarias"], [
+        self.assertEqual(validacion_base.COLUMNAS["hereditarias"], [
             "id", "nombre_spa", "nombre_eng", "herencia", "omim", "mondo", "frecuencia_mayor_en", "inicio_tipico",
             "nota", "estado", "fuente"])
         self.assertTrue(all(f["frecuencia_mayor_en"] for f in self.datos["hereditarias"]))
@@ -60,9 +60,9 @@ class HuellaTest(unittest.TestCase):
             self.assertNotEqual(comun.huella(*otra), base)
 
     def test_las_revisiones_reales_son_validas_y_estan_al_dia_con_el_glosario(self):
-        errores, datos = g.validar()
+        errores, datos = validacion.validar()
         self.assertEqual(errores, [])
-        contadores, abiertas, caducadas, desacuerdos, huerfanas = g.estado_de_revision(datos)
+        contadores, abiertas, caducadas, desacuerdos, huerfanas = revisiones_md.estado_de_revision(datos)
         self.assertEqual((caducadas, huerfanas), ([], []))   # nadie debe dejar revisiones que ya no corresponden
 
 
@@ -80,8 +80,8 @@ class FuentesTest(unittest.TestCase):
 class VistaTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.errores, cls.datos = g.validar()
-        cls.html = g.vista(cls.datos)
+        cls.errores, cls.datos = validacion.validar()
+        cls.html = vista_html.vista(cls.datos)
 
     def test_vista_html_esta_al_dia(self):
         self.assertEqual((comun.RAIZ / "vista.html").read_text(encoding="utf-8"), self.html)
@@ -94,10 +94,10 @@ class VistaTest(unittest.TestCase):
         self.assertIn((comun.RAIZ / "js" / "mortalidad.js").read_text(encoding="utf-8").rstrip("\n"), self.html)
 
     def test_los_datos_incrustados_son_los_de_los_csv(self):
-        tablas = g.tablas_para_la_vista(self.datos)
+        tablas = vista_html.tablas_para_la_vista(self.datos)
         self.assertEqual(len(tablas["esperanza_vida"]["filas"]), len(self.datos["esperanza_vida"]))
         self.assertEqual(len(tablas["epidemias"]["filas"]), len(self.datos["epidemias"]))
-        self.assertEqual(tablas["epidemias"]["columnas"], g.COLUMNAS["epidemias"])
+        self.assertEqual(tablas["epidemias"]["columnas"], validacion_base.COLUMNAS["epidemias"])
         for fila in tablas["esperanza_vida"]["filas"]:
             self.assertEqual(len(fila), len(tablas["esperanza_vida"]["columnas"]))
 
@@ -111,7 +111,7 @@ class VistaTest(unittest.TestCase):
 
     def test_las_paginas_por_idioma_ponen_las_causas_delicadas_en_un_desplegable(self):
         for codigo in comun.IDIOMAS:
-            pagina = g.pagina_idioma(codigo, self.datos)
+            pagina = paginas_md.pagina_idioma(codigo, self.datos)
             delicadas = [f for f in self.datos["causas_historicas"] if f["idioma"] == codigo and f["causa_id"] in comun.CAUSAS_DELICADAS]
             if not delicadas:
                 self.assertNotIn("<details>", pagina, codigo)
@@ -123,7 +123,7 @@ class VistaTest(unittest.TestCase):
                 self.assertIn(f"| {f['termino']} |", despues, (codigo, f["termino"]))
             self.assertIn(f"{len(delicadas)} términos de causas delicadas", despues, codigo)
         # La causa delicada sale solo en el desplegable: la tabla de arriba no la nombra.
-        self.assertNotIn("Suicidio", g.pagina_idioma("spa", self.datos).partition("<details>")[0])
+        self.assertNotIn("Suicidio", paginas_md.pagina_idioma("spa", self.datos).partition("<details>")[0])
 
     def test_cie10_compacto(self):
         self.assertEqual(comun.cie10_compacto(["A15", "A16", "A17", "A18", "A19"]), "A15–A19")
@@ -142,7 +142,7 @@ class VistaTest(unittest.TestCase):
         datos = {**self.datos, "causas_historicas": self.datos["causas_historicas"] + [
             {"termino": "</script><b>", "idioma": "spa", "causa_id": "vejez", "confianza": "alta", "desde": "",
              "hasta": "", "nota": "", "estado": "borrador", "fuente": ""}]}
-        html = g.vista(datos)
+        html = vista_html.vista(datos)
         self.assertEqual(html.lower().count("</script>"), 2)  # solo los dos de la plantilla
 
     def test_la_vista_no_carga_nada_de_afuera(self):

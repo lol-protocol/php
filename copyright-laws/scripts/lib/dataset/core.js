@@ -1,6 +1,6 @@
-// What both modules share lives in leyes-comunes/dataset-core.js; here it is given this module's columns and checks.
+// What both modules share lives in leyes-comunes/js/dataset.js; here it is given this module's columns and checks.
 import { parse } from "csv-parse/sync";
-import { createDataset } from "../../../../leyes-comunes/dataset-core.js";
+import { createDataset } from "../../../../leyes-comunes/js/dataset.js";
 import { COLUMNS, DATA_DIR, MASTER_CSV, META_FIELDS, TRANSLATED_FIELDS } from "./constants.js";
 import { validateRecords } from "./validate-records.js";
 import { validateSources } from "./validate-sources.js";
@@ -33,7 +33,7 @@ export {
   translationFile,
   withSideData,
   writeCsv,
-} from "../../../../leyes-comunes/dataset-core.js";
+} from "../../../../leyes-comunes/js/dataset.js";
 
 export function parseMaster(text) {
   const records = parse(text, {
@@ -45,7 +45,7 @@ export function parseMaster(text) {
   return { records, header };
 }
 
-// Lo que es igual en los dos módulos vive en leyes-comunes/dataset-core.js; aquí se le da lo de este módulo.
+// Lo que es igual en los dos módulos vive en leyes-comunes/js/dataset.js; aquí se le da lo de este módulo.
 const dataset = createDataset({
   masterCsv: MASTER_CSV,
   dataDir: DATA_DIR,

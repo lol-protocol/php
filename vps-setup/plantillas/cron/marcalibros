@@ -1,0 +1,3 @@
+# vps-setup: @@MARK@@
+@@CRON_ENV@@
+17 3 * * * @@APP_USER@@ @@PHP_BIN@@ @@APP_PATH@@/@@PROJECT@@/app/bin/limpiar.php > /dev/null

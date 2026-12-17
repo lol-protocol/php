@@ -11,8 +11,8 @@ from pruebas.generador import GeneradorDeTablas
 from pruebas.poblacion import CargaYCalculo, InterpolacionYNacimientos, NatalidadRegional
 from pruebas.preparacion_columnas import ColumnasPreparadas
 from pruebas.preparacion_series import SeriesDePoblacion
-from pruebas.preparar_datos import PrepararDatosDePuntaAPunta
-from pruebas.preparar_lenguas import PrepararLenguasDePuntaAPunta
+from pruebas.punta_a_punta_datos import PrepararDatosDePuntaAPunta
+from pruebas.punta_a_punta_lenguas import PrepararLenguasDePuntaAPunta
 from pruebas.sugerencias import Sugerencias
 from pruebas.validacion import OrdenYTextos, ValidacionDeFilas
 

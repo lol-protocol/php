@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Database;
-use App\EnvioUnico;
+use App\Nucleo\Database;
+use App\Http\EnvioUnico;
 
 /**
  * Corre contra la base configurada por las env vars DB_*. La operacion de

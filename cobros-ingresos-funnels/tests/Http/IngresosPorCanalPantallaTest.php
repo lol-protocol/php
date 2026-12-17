@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Http;
 
-use App\Config;
-use App\Database;
-use App\Etiquetas;
+use App\Nucleo\Config;
+use App\Nucleo\Database;
+use App\Vista\Etiquetas;
 use App\Repositories\FunnelRepository;
 
 /**

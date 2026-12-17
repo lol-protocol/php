@@ -18,18 +18,7 @@ PERF_CONF=${PERF_CONF:-/etc/nginx/conf.d/performance.conf}
 #   gzip_min_length  no comprime respuestas diminutas (el ahorro no compensa el CPU).
 #   gzip_proxied     tambien comprime las respuestas de apps detras de proxy_pass (Python/Tomcat).
 #   open_file_cache  recuerda descriptores y metadatos de archivos estaticos: menos syscalls por peticion.
-sudo tee "$PERF_CONF" > /dev/null <<'EONGINX'
-gzip_vary on;
-gzip_proxied any;
-gzip_comp_level 5;
-gzip_min_length 256;
-gzip_types text/plain text/css text/xml text/javascript application/javascript application/json application/xml application/xml+rss image/svg+xml;
-
-open_file_cache max=1000 inactive=20s;
-open_file_cache_valid 30s;
-open_file_cache_min_uses 2;
-open_file_cache_errors on;
-EONGINX
+render_template nginx/rendimiento.conf | sudo tee "$PERF_CONF" > /dev/null
 
 # Si el nginx.conf del servidor ya define alguna de estas directivas (alguien las descomento),
 # nginx -t falla por duplicado: se quita lo nuestro y se deja todo como estaba.

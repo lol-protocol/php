@@ -1,9 +1,9 @@
 <?php
 
-use App\Csrf;
-use App\EnvioUnico;
+use App\Http\Csrf;
+use App\Http\EnvioUnico;
 use App\Repositories\ClienteRepository;
-use App\Validacion;
+use App\Dominio\Validacion;
 
 /** @var array $clientes */
 /** @var bool $clientesTruncados */

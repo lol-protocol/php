@@ -94,19 +94,7 @@ final class Privacy
      */
     public function hiddenCatalogDirectories(): array
     {
-        $latest = $this->latestPublishableYear;
-        if ($latest === null) {
-            return [];
-        }
-
-        $hidden = [];
-        foreach ($this->catalog->getAll() as $id => $directory) {
-            if ($directory['year'] > $latest) {
-                $hidden[] = $id;
-            }
-        }
-
-        return $hidden;
+        return $this->catalogDirectories(fn(int $year, int $latest) => $year > $latest);
     }
 
     /**
@@ -118,19 +106,7 @@ final class Privacy
      */
     public function shownCatalogDirectories(): array
     {
-        $latest = $this->latestPublishableYear;
-        if ($latest === null) {
-            return [];
-        }
-
-        $shown = [];
-        foreach ($this->catalog->getAll() as $id => $directory) {
-            if ($directory['year'] <= $latest) {
-                $shown[] = $id;
-            }
-        }
-
-        return $shown;
+        return $this->catalogDirectories(fn(int $year, int $latest) => $year <= $latest);
     }
 
     /**
@@ -145,9 +121,7 @@ final class Privacy
             return false;
         }
 
-        $year = $this->catalog->yearOfDirectory($entry->getSourceDirectoryId());
-
-        return $year === null || $year > $latest;
+        return $this->tooRecent($entry->getSourceDirectoryId(), $latest);
     }
 
     /** Whether the person in this entry may still be alive, and so must not be shown. */
@@ -158,9 +132,7 @@ final class Privacy
             return false;
         }
 
-        $year = $this->catalog->yearOfDirectory($entry->getSourceDirectoryId());
-
-        return $year === null || $year > $latest;
+        return $this->tooRecent($entry->getSourceDirectoryId(), $latest);
     }
 
     /**
@@ -179,9 +151,7 @@ final class Privacy
             return false;
         }
 
-        $year = $this->catalog->yearOfDirectory($business->getSourceDirectoryId());
-
-        return $year === null || $year > $latest;
+        return $this->tooRecent($business->getSourceDirectoryId(), $latest);
     }
 
     /**
@@ -223,5 +193,36 @@ final class Privacy
         }
 
         return $shown;
+    }
+
+    /** Whether the directory is too recent to show, or has no known year. */
+    private function tooRecent(?string $directoryId, int $latest): bool
+    {
+        $year = $this->catalog->yearOfDirectory($directoryId);
+
+        return $year === null || $year > $latest;
+    }
+
+    /**
+     * The catalog's directory ids whose year satisfies $test(year, latestPublishableYear); none for the owner.
+     *
+     * @param callable(int, int): bool $test
+     * @return list<string>
+     */
+    private function catalogDirectories(callable $test): array
+    {
+        $latest = $this->latestPublishableYear;
+        if ($latest === null) {
+            return [];
+        }
+
+        $ids = [];
+        foreach ($this->catalog->getAll() as $id => $directory) {
+            if ($test($directory['year'], $latest)) {
+                $ids[] = $id;
+            }
+        }
+
+        return $ids;
     }
 }

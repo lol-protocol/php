@@ -1,11 +1,11 @@
-// robots.txt parsing (cache-texts/robots-parse.php), without a server: the text goes in, the rules come out.
+// robots.txt parsing (php/cache-texts/robots-parse.php), without a server: the text goes in, the rules come out.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-const file = join(dirname(fileURLToPath(import.meta.url)), "cache-texts", "robots-parse.php");
+const file = join(dirname(fileURLToPath(import.meta.url)), "php", "cache-texts", "robots-parse.php");
 const hasPhp = spawnSync("php", ["-v"], { stdio: "ignore" }).status === 0;
 const skip = hasPhp ? false : "php is not installed";
 

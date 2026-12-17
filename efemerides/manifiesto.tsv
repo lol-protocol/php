@@ -1,4 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
+00-CONTEXTO_IA.md	Contexto para otra IA: stack, arquitectura, decisiones que no se cambian y comandos.	40	29	Markdown			no	no		n/a	📄
+00-LEEME.md	Guía rápida con emojis: abrir la página en Windows, probar que todo funciona y el paso (faltante) de subirla al VPS.	35	22	Markdown			no	no	☀️🌙📂🖱📅🔒🧪🌐⚠📚	n/a	📄🔣
+02-PENDIENTES.md	Lo que queda por hacer, por prioridad: privacidad, despliegue, integración con astros-3d y ampliaciones.	16	10	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
 README.md	Qué es el módulo, cómo se usa en JS y en PHP, privacidad (viva o fallecida), cómo se calcula, la exactitud medida contra Horizons y la incertidumbre declarada, los límites y las decisiones.	168	124	Markdown			no	no	⚠	n/a	📄🔣
 css/pagina.css	Los estilos de index.html, con sus colores como variables y el modo oscuro.	70	69	CSS		100	sí	no		sí	💬🧪
 datos/estatico/modelo.json	Fuente de verdad del cálculo: las tablas 1, 2a y 2b del JPL, los 32 términos de la Luna, sus constantes, la ayanamsa, la precesión y la incertidumbre declarada por cuerpo y tramo.	847	847	JSON			no	no		n/a	📄

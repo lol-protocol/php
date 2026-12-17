@@ -9,11 +9,11 @@
 // The key of a translation is the exact English text: when a value is edited its translation stops being used
 // (validate warns about the leftovers) and the value shows up again under --missing.
 import * as dataset from "./lib/dataset.js";
-import { createTranslations, importedRows } from "../../leyes-comunes/translations-core.js";
-import { runMain } from "../../leyes-comunes/run-main.js";
+import { createTranslations, importedRows } from "../../leyes-comunes/js/translations.js";
+import { runMain } from "../../leyes-comunes/js/run-main.js";
 
 // The coverage, the missing list and the import are shared with the other laws module; see
-// ../../leyes-comunes/translations-core.js. This file supplies only this project's dataset.
+// ../../leyes-comunes/js/translations.js. This file supplies only this project's dataset.
 export { importedRows };
 export const { coverage, missing, pruned, main } = createTranslations({ dataset });
 

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Database;
-use App\EstadoBoleta;
+use App\Nucleo\Database;
+use App\Dominio\EstadoBoleta;
 use App\Repositories\BoletaRepository;
 use PDO;
 

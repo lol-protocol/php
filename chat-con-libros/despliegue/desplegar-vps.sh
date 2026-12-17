@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Copia chat-con-libros al VPS. Sin argumentos solo simula; con --aplicar ejecuta.
+# Respalda lo que hay en el VPS antes de copiar y nunca borra nada allá (sin rsync --delete).
+set -euo pipefail
+
+_aqui="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+_aplicar=0
+[ "${1:-}" = "--aplicar" ] && _aplicar=1
+
+# Lee los datos del VPS desde .env (ver .env.ejemplo).
+_cargar_env() {
+	[ -f "$_aqui/.env" ] || { echo "Falta $_aqui/.env (copia .env.ejemplo y complétalo)." >&2; exit 1; }
+	set -a
+	# shellcheck disable=SC1091
+	. "$_aqui/.env"
+	set +a
+	for _v in VPS_USUARIO VPS_HOST VPS_PUERTO VPS_RUTA; do
+		case "${!_v:-}" in
+			""|"<<COMPLETAR_"*) echo "Completa $_v en .env." >&2; exit 1 ;;
+		esac
+	done
+}
+
+_cargar_env
+_destino="$VPS_USUARIO@$VPS_HOST"
+_ssh="ssh -p $VPS_PUERTO"
+# Los libros propios y los secretos no se suben nunca.
+_excluir=(--exclude '.env' --exclude 'datos/dinamicos/' --exclude 'vendor/' --exclude '.git/')
+
+if [ "$_aplicar" -eq 0 ]; then
+	echo "SIMULACIÓN (no se cambia nada). Usa --aplicar para ejecutar."
+	rsync -avn "${_excluir[@]}" -e "$_ssh" "$_aqui/" "$_destino:$VPS_RUTA/"
+	exit 0
+fi
+
+# Respaldo del VPS antes de copiar (si ya hay algo en la ruta).
+_respaldo="$VPS_RUTA.respaldo-$(date +%Y%m%d-%H%M%S)"
+$_ssh "$_destino" "[ -d '$VPS_RUTA' ] && cp -a '$VPS_RUTA' '$_respaldo' || mkdir -p '$VPS_RUTA'"
+rsync -av "${_excluir[@]}" -e "$_ssh" "$_aqui/" "$_destino:$VPS_RUTA/"
+echo "Listo. Respaldo (si había algo): $_respaldo"

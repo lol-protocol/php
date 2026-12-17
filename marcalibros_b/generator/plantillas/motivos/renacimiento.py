@@ -1,7 +1,7 @@
 """Motivos del Renacimiento."""
 import math
 
-from scene import ALTO
+from nucleo.escena import ALTO
 from ..geometria import _arco_grueso, _p, _suelo, _x
 
 

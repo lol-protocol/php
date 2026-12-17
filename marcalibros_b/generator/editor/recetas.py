@@ -5,8 +5,8 @@ from PIL import Image
 
 import texto as tx
 from qa import MIN_CONTRASTE_TEXTO, OPACIDADES_VELO, TONOS_TEXTO, contraste_texto, mejor_texto
-from render_raster import ESCALA, _pintar_texto, a_imagen
-from scene import ALTO, ANCHO, FRANJA_CENTRAL
+from nucleo.render_raster import ESCALA, _pintar_texto, a_imagen
+from nucleo.escena import ALTO, ANCHO, FRANJA_CENTRAL
 
 from .fondos import _fondo_de_pieza, _fondo_generado, _recorte_imagen
 from .subidas import ErrorEditor

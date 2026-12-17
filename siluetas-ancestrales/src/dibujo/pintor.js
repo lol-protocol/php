@@ -19,6 +19,21 @@ function degradadoDe({ id, hex, tipo, alto, espalda }) {
   return `<linearGradient id="${id}" x1="${espalda ? 1 : 0}" y1="0" x2="${espalda ? 0 : 1}" y2="0.22">${st(0, mezclar(hex, t.sombra, 0.12 * e))}${st(0.13, mezclar(hex, t.luz, 0.14))}${st(0.33, mezclar(hex, t.luz, 0.28 * e))}${st(0.58, hex)}${st(0.82, mezclar(hex, t.sombra, 0.3 * e))}${st(1, mezclar(hex, t.sombra, 0.52 * e))}</linearGradient>`;
 }
 
+/** Sombra suave de un grupo de formas, recortada a la silueta (`${pref}s`) y desplazada según la vista. */
+function sombraProyectadaDe(ids, { pref, alto, espalda }) {
+  return `<g clip-path="url(#${pref}s)" opacity="${alto ? 0.44 : 0.34}"><g filter="url(#${pref}-bl)" transform="translate(${espalda ? -3.5 : 3.5} 5)" fill="#1c0f0c">${ids.map((id) => `<use href="#${id}"/>`).join('')}</g></g>`;
+}
+
+/** Detalles (trazos, botones, ribetes): se dibujan tal cual; los marcados `suave` van desenfocados, como pliegues. */
+function detallesDe(lista, { W, plano, pref }) {
+  let duros = '', suaves = '';
+  for (const s of lista) {
+    const trazo = `<path${attr(trazoDe({ ...s, d: W(s.d) }))}/>`;
+    if (s.suave && !plano) suaves += trazo; else duros += trazo;
+  }
+  return duros + (suaves ? `<g filter="url(#${pref}-bs)">${suaves}</g>` : '');
+}
+
 /** `M`: medidas del cuerpo; `pref`: prefijo de ids de esta figura; `nivel`: 'minimo' | 'medio' | 'alto'; `contorno`: 'ninguno' | 'suave'. */
 export function crearPintor({ M, pref, espalda, nivel, contorno }) {
   const alto = nivel === 'alto';
@@ -36,8 +51,7 @@ export function crearPintor({ M, pref, espalda, nivel, contorno }) {
     return `url(#${id})`;
   };
 
-  const sombraProyectada = (ids) =>
-    `<g clip-path="url(#${pref}s)" opacity="${alto ? 0.44 : 0.34}"><g filter="url(#${pref}-bl)" transform="translate(${espalda ? -3.5 : 3.5} 5)" fill="#1c0f0c">${ids.map((id) => `<use href="#${id}"/>`).join('')}</g></g>`;
+  const sombraProyectada = (ids) => sombraProyectadaDe(ids, { pref, alto, espalda });
 
   /** Capa de formas: su sombra proyectada sobre lo de abajo y luego los rellenos con degradado. */
   const capa = (piezas, tipo = 'tela') => {
@@ -58,15 +72,7 @@ export function crearPintor({ M, pref, espalda, nivel, contorno }) {
     return out;
   };
 
-  /** Detalles (trazos, botones, ribetes): se dibujan tal cual; los marcados `suave` van desenfocados, como pliegues. */
-  const detalles = (lista) => {
-    let duros = '', suaves = '';
-    for (const s of lista) {
-      const trazo = `<path${attr(trazoDe({ ...s, d: W(s.d) }))}/>`;
-      if (s.suave && !plano) suaves += trazo; else duros += trazo;
-    }
-    return duros + (suaves ? `<g filter="url(#${pref}-bs)">${suaves}</g>` : '');
-  };
+  const detalles = (lista) => detallesDe(lista, { W, plano, pref });
 
   /** Capas con relleno y trazos sueltos (cabello, barba, tocado). */
   const figuras = (lista, tipo, girar) => {

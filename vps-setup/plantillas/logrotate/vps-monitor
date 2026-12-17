@@ -1,0 +1,7 @@
+/var/log/vps-monitor.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+}

@@ -3,7 +3,7 @@ from functools import lru_cache
 
 from fontTools.ttLib import TTFont
 
-from rutas import CATALOGO, FUENTES, cargar_yaml
+from nucleo.rutas import CATALOGO, FUENTES, cargar_yaml
 
 CARPETA_FUENTES = FUENTES
 

@@ -60,17 +60,7 @@ if app_has_code "$APP_PATH"; then
     echo "$APP_PATH ya tiene archivos: se conserva tu codigo (no se crea la aplicacion de ejemplo)."
 else
     echo "Creando aplicación ejemplo (Flask)..."
-    sudo tee "$APP_PATH/app.py" > /dev/null <<EOF
-from flask import Flask
-app = Flask(__name__)
-
-@app.route('/')
-def hello():
-    return 'Hello from Python App!'
-
-if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=$PORT)
-EOF
+    render_template python/app-prueba.py PORT="$PORT" | sudo tee "$APP_PATH/app.py" > /dev/null
     sudo chown "$APP_USER:$APP_USER" "$APP_PATH/app.py"
 fi
 
@@ -92,36 +82,7 @@ WORKERS=$(gunicorn_workers)
 case "$PROXY_TIMEOUT" in *m) GUNICORN_TIMEOUT=$(( ${PROXY_TIMEOUT%m} * 60 )) ;; *) GUNICORN_TIMEOUT=${PROXY_TIMEOUT%s} ;; esac
 
 echo "Creando servicio systemd..."
-sudo tee "$SYSTEMD_DIR/$APP_NAME.service" > /dev/null <<EOFSERVICE
-[Unit]
-Description=$APP_NAME Python Application
-After=network.target
-
-[Service]
-Type=notify
-User=$APP_USER
-Group=$APP_USER
-WorkingDirectory=$APP_PATH
-# DATABASE_URL (y lo que agregues) viene del .env de la app; el "-" hace que no sea obligatorio.
-EnvironmentFile=-$APP_PATH/.env
-Environment="PATH=$VENV_PATH/bin"
-ExecStart=$VENV_PATH/bin/gunicorn --workers $WORKERS --timeout $GUNICORN_TIMEOUT --bind 127.0.0.1:$PORT app:app
-Restart=always
-RestartSec=10
-# Sandbox basico: la app es la parte expuesta a internet; corre con su propio usuario.
-NoNewPrivileges=true
-PrivateTmp=true
-ProtectHome=true
-ProtectSystem=full
-ProtectKernelTunables=true
-ProtectKernelModules=true
-ProtectControlGroups=true
-StartLimitInterval=60
-StartLimitBurst=3
-
-[Install]
-WantedBy=multi-user.target
-EOFSERVICE
+render_template systemd/app-python.service APP_NAME="$APP_NAME" APP_USER="$APP_USER" APP_PATH="$APP_PATH" VENV_PATH="$VENV_PATH" WORKERS="$WORKERS" GUNICORN_TIMEOUT="$GUNICORN_TIMEOUT" PORT="$PORT" | sudo tee "$SYSTEMD_DIR/$APP_NAME.service" > /dev/null
 
 echo "Iniciando servicio..."
 sudo systemctl daemon-reload   # necesario cada vez que se crea/modifica un archivo .service
@@ -133,16 +94,7 @@ service_enable_restart "$APP_NAME"
 # dominio publico hacia el puerto local $PORT donde escucha gunicorn
 echo "Configurando Nginx (proxy)..."
 # El vhost se llama como el DOMINIO (igual que en 03/06_A/06_D), no como la app.
-sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null <<EOFNGINX
-# vps-setup: 06_B-python $APP_NAME
-server {
-$(nginx_server_head "$DOMAIN")
-
-    client_max_body_size $MAX_UPLOAD;   # subidas (MAX_UPLOAD, 20M por defecto); sin esto, 1 MB
-
-$(nginx_proxy_location "http://127.0.0.1:$PORT")
-}
-EOFNGINX
+render_template nginx/app-python.conf APP_NAME="$APP_NAME" CABECERA="$(nginx_server_head "$DOMAIN")" MAX_UPLOAD="$MAX_UPLOAD" PROXY="$(nginx_proxy_location "http://127.0.0.1:$PORT")" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
 
 # Activa el sitio, lo valida con nginx -t (si falla, lo desactiva) y recarga Nginx
 enable_nginx_site "$DOMAIN"

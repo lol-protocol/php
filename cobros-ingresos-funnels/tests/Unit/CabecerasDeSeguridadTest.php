@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\CabecerasDeSeguridad;
+use App\Http\CabecerasDeSeguridad;
 use PHPUnit\Framework\TestCase;
 
 final class CabecerasDeSeguridadTest extends TestCase

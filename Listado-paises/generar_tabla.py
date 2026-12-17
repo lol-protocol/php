@@ -74,8 +74,8 @@ def main(comprobar=False, rutas=RUTAS):
                  "Ejecuta python3 generar_tabla.py y confirma el resultado.")
 
     accion = "al día" if comprobar else "escritas"
-    print(f"{len(paises)} países. Genealogía: {sum(c.xg for c in cuentas)} excluidos ({rutas.tabla_genealogia.name}). "
-          f"POS: {sum(c.xp for c in cuentas)} excluidos ({rutas.tabla_pos.name}). Tablas, {rutas.priorizacion.name}, "
+    print(f"{len(paises)} países. Genealogía: {sum(c.excluida_gen for c in cuentas)} excluidos ({rutas.tabla_genealogia.name}). "
+          f"POS: {sum(c.excluida_pos for c in cuentas)} excluidos ({rutas.tabla_pos.name}). Tablas, {rutas.priorizacion.name}, "
           f"{rutas.vista.name}, {rutas.escenarios.name}, {rutas.sugerencias.name} y exportes/ {accion}.")
 
 

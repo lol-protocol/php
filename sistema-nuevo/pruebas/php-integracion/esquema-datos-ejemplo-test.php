@@ -14,14 +14,14 @@ $datos = __DIR__ . '/../../datos';
 // La cabecera tiene que decir qué cargar antes: solo con esquema.sql el ejemplo falla
 // ('relation "usuarios" does not exist'), porque usuarios/administradores/acciones
 // viven en esquema-nucleo.sql.
-$cabecera = implode("\n", array_slice(file("$datos/esquema-datos-ejemplo.sql", FILE_IGNORE_NEW_LINES), 0, 8));
+$cabecera = implode("\n", array_slice(file("$datos/esquemas/esquema-datos-ejemplo.sql", FILE_IGNORE_NEW_LINES), 0, 8));
 foreach (['esquema.sql', 'esquema-nucleo.sql'] as $requerido) {
     assert_verdadero(str_contains($cabecera, $requerido), "ejemplo SQL: la cabecera nombra $requerido (hay que cargarlo antes)");
 }
 
 $error = en_schema_descartable($pdo, 'ejemplo_sql_prueba', function () use ($pdo, $datos) {
     foreach (['esquema.sql', 'esquema-nucleo.sql', 'esquema-datos-ejemplo.sql'] as $archivo) {
-        $pdo->exec((string) file_get_contents("$datos/$archivo"));
+        $pdo->exec((string) file_get_contents("$datos/esquemas/$archivo"));
     }
 
     $contar = fn (string $tabla): int => (int) $pdo->query("SELECT COUNT(*) FROM $tabla")->fetchColumn();

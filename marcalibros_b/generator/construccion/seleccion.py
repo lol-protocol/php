@@ -1,7 +1,7 @@
 """Elegir la semilla de una pieza: que no repita a otra, que se vea su motivo y que quepa el texto."""
 import numpy as np
 
-import muestreo
+from nucleo import muestreo
 import texto as tx
 from qa import MIN_PIXELES_MOTIVO, TONOS_TEXTO, UMBRAL_CAMBIO, parecido_a
 

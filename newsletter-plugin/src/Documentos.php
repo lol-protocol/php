@@ -44,6 +44,18 @@ final class Documentos
         return $texto;
     }
 
+    /** «ruta:línea» de una posición de byte, para encabezar un mensaje de error. */
+    public function ubicacion(string $ruta, string $texto, int $posicion): string
+    {
+        return self::enLinea($ruta, Markdown::lineaDe($texto, $posicion));
+    }
+
+    /** «ruta:línea» cuando ya se sabe la línea. */
+    public static function enLinea(string $ruta, int $linea): string
+    {
+        return $ruta . ':' . $linea;
+    }
+
     /** @return list<string> */
     public function rutas(): array
     {

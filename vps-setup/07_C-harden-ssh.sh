@@ -124,12 +124,7 @@ if [ "$ASSUME_YES" -ne 1 ]; then
 fi
 
 sudo mkdir -p "$SSHD_CONF_DIR"
-sudo tee "$CONF_FILE" > /dev/null <<'EOSSH'
-PasswordAuthentication no
-KbdInteractiveAuthentication no
-PermitRootLogin no
-PubkeyAuthentication yes
-EOSSH
+render_template ssh/endurecimiento.conf | sudo tee "$CONF_FILE" > /dev/null
 
 # Valida TODA la configuracion antes de recargar; si falla, quita lo nuestro.
 if ! sudo "$SSHD_BIN" -t; then

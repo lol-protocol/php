@@ -61,6 +61,8 @@ Solo `titulo`, `autor` y las páginas (o `lomo_mm`) son obligatorios. Lo demás 
 | `traductor` | vacío | «Traducción de …» en la portada. |
 | `editorial`, `coleccion` | vacío | Pie de la portada y de la contratapa. |
 | `isbn` | vacío | Se escribe sobre el hueco del código de barras, y con un ISBN-10 o ISBN-13 válido se dibuja el EAN-13 dentro. |
+| `issn` | vacío | El ISSN de una revista o colección (`0317-8471`). Sin ISBN válido, se dibuja su EAN-13 (prefijo 977, variante 00). |
+| `complemento` | vacío | Complemento de las barras: 5 dígitos con el precio (`52495`, el primero es la moneda: 5 dólares, 0 libras) o 2 con el número de la revista (`07`). El hueco se ensancha para que las barras no se achiquen. |
 | `paginas` | — | Para calcular el lomo. Obligatorio si no das `lomo_mm`. |
 | `lomo_mm` | calculado | Lomo fijo, en mm. Hasta 150. |
 | `grosor_hoja_mm` | `0.1` | Grosor de una hoja (dos páginas), entre 0,02 y 0,5 mm. |
@@ -68,7 +70,7 @@ Solo `titulo`, `autor` y las páginas (o `lomo_mm`) son obligatorios. Lo demás 
 | `formato` (con nombre) | — | En lugar de las medidas: `novela`, `bolsillo`, `a5`, `a6` o `ebook`. |
 | `sangrado_mm` | `3` | Sangrado en cada borde exterior, hasta 10 mm. |
 | `solapas_mm` | `0` | Ancho de cada solapa. `0` no pone sobrelomo; si no es `0`, mínimo 40 y no más ancho que la portada. |
-| `plantilla` | `clasica` | `clasica`, `sobria`, `tipografica`, `ilustrada` o `cartel`. Ver [Plantillas](docs/plantillas.md). |
+| `plantilla` | `clasica` | `clasica`, `sobria`, `tipografica`, `ilustrada`, `cartel`, `geometrica` o `monograma`. Ver [Plantillas](docs/plantillas.md). |
 | `tema` | de la plantilla | `claro` u `oscuro`. |
 | `volumen` | vacío | Número de volumen de una serie: va en el lomo y en el pie. |
 | `imagen_opacidad` | `0.25` | Opacidad de la imagen cuando es marca de agua, de 0 a 1. |
@@ -85,7 +87,7 @@ Solo `titulo`, `autor` y las páginas (o `lomo_mm`) son obligatorios. Lo demás 
 | `solapa_contratapa` | la ficha | Texto de la solapa interior de la contratapa (solo con solapas). |
 | `solapa_portada` | la ficha | Texto de la solapa interior de la portada (solo con solapas). |
 
-El de `ejemplos/entradas/platon-apologia.json` usa casi todos los campos; el de Sun Tzu, solo los básicos y la clasificación. Los otros tres enseñan lo más nuevo: `cervantes-quijote.json` (plantilla `ilustrada` con `imagen`, `logo`, `volumen`, `tema`, formato con nombre e ISBN con código de barras), `goethe-faust.json` (plantilla `cartel`, ficha en alemán, tema oscuro) y `dante-divina-commedia.json` (marca de agua con `imagen_opacidad`, ficha en italiano).
+El de `ejemplos/entradas/platon-apologia.json` usa casi todos los campos; `basho-oku-no-hosomichi.json` es un título en japonés (plantilla `monograma`, con los contornos de `fuentes/cjk/`); el de Sun Tzu, solo los básicos y la clasificación. Los otros tres enseñan lo más nuevo: `cervantes-quijote.json` (plantilla `ilustrada` con `imagen`, `logo`, `volumen`, `tema`, formato con nombre e ISBN con código de barras), `goethe-faust.json` (plantilla `cartel`, ficha en alemán, tema oscuro) y `dante-divina-commedia.json` (marca de agua con `imagen_opacidad`, ficha en italiano).
 
 Las medidas fuera de esos límites se rechazan con un error que nombra el campo: casi siempre es un error de unidades (centímetros o pulgadas en vez de milímetros).
 
@@ -101,7 +103,8 @@ Las medidas fuera de esos límites y los textos demasiado largos (título de má
 | [Clasificación y ficha](docs/clasificacion-y-ficha.md) | Tradiciones, categorías, adornos, motivos y la ficha automática. |
 | [Lista de libros](docs/lista-de-libros.md) | El CSV, columna por columna. |
 | [Medidas y degradados](docs/medidas-y-degradados.md) | Cómo se calcula la cubierta y sus degradados. |
-| [Plantillas](docs/plantillas.md) | Las cinco plantillas, temas, formatos, volumen, imagen y logo. |
+| [Esquema JSON](docs/esquema-json.md) | El esquema del archivo de un libro, para que el editor autocomplete y marque errores. |
+| [Plantillas](docs/plantillas.md) | Las siete plantillas, temas, formatos, volumen, imagen y logo. |
 | [Fuentes](docs/fuentes.md) | Fuentes incrustadas, texto a trazos, alfabetos sin fuente, kerning. Licencias en [`fuentes/licencias/ORIGEN.md`](fuentes/licencias/ORIGEN.md). |
 | [Imágenes PNG o JPG](docs/imagenes-png-jpg.md) | Convertir los SVG para las tiendas de ebooks. |
 | [Imprenta, accesibilidad y derechos](docs/imprenta-y-accesibilidad.md) | Antes de imprimir, lectores de pantalla y dominio público. |
@@ -115,6 +118,7 @@ python3 -m unittest discover -s herramientas/pruebas   # herramientas de Python 
 python3 herramientas/kerning.py carpeta --comprobar    # datos/tablas/kerning.json.gz al día (ver docs/fuentes.md)
 python3 herramientas/pruebas/referencias/visual.py                 # regresión visual (resvg-py y Pillow)
 php bin/generar.php --comprobar   # ejemplos/salidas/normal/ coincide con lo que genera el código
+php bin/esquema.php --comprobar   # datos/esquema/libro.schema.json al día con los lectores
 phpstan analyse --no-progress     # análisis estático, nivel máximo (phpstan.neon.dist)
 ```
 
@@ -147,6 +151,7 @@ datos/                        datos que lee el generador
 fuentes/                      binarios estáticos
   woff2/                      las fuentes en trozos que se incrustan en los SVG
   contornos/                  el contorno de cada letra de esos trozos (comprimido), para --trazos
+  cjk/                        contornos de japonés, coreano y chino (ja, ko, zh), para --trazos
   licencias/                  las licencias de las fuentes y de dónde salen (ORIGEN.md)
 ejemplos/
   entradas/                   libros de ejemplo (*.json), lista.csv e imagenes/
@@ -164,10 +169,11 @@ pruebas/
 
 ## Limitaciones
 
+- El japonés, el coreano y el chino simplificado corrientes salen a trazos con los paquetes de `fuentes/cjk/`; el chino tradicional y las letras raras, no (ver [Fuentes](docs/fuentes.md)).
 - El ajuste de texto mide con anchos reales y con kerning de los pares latinos, griegos y cirílicos; en los alfabetos sin fuente no se ajusta, así que ahí la línea puede quedar algo más corta de lo posible. Las letras que las fuentes no cubren (ver [Fuentes](docs/fuentes.md)) se miden con un ancho medio.
 - Cada SVG pesa unos 20–60 KB por las fuentes incrustadas.
-- La imagen de la portada es una ilustración solo en `ilustrada`; en clásica, sobria y tipográfica es una marca de agua al 25 % cuyo contraste con el texto se mide con una muestra de la imagen si PHP tiene la extensión `gd` (un SVG no se puede muestrear), y el cartel no la dibuja.
+- La imagen de la portada es una ilustración solo en `ilustrada`; en clásica, sobria, tipográfica, geométrica y monograma es una marca de agua al 25 % cuyo contraste con el texto se mide con una muestra de la imagen si PHP tiene la extensión `gd` (un SVG no se puede muestrear), y el cartel no la dibuja.
 - Probado en Chromium, CairoSVG, resvg, librsvg (`rsvg-convert`) e Inkscape 1.2. Todos menos Chromium **ignoran las fuentes incrustadas** (Inkscape lo avisa: «font face rule limited support») y usan otras: la maqueta aguanta, pero no se ve igual. Para esos visores, `--trazos`, que se ve igual que en Chromium. No he probado lectores de ebook, que pueden hacer lo mismo. El enlace de Python de resvg (`resvg-py`) no acepta el tamaño en mm del `width`/`height`; hay que pasarlo a píxeles.
-- No genera el PDF para imprenta; se obtiene desde los SVG con una herramienta externa. El código de barras es solo el EAN-13 del ISBN (sin complemento de precio).
-- Hay cinco plantillas; para otra, ver [Plantillas](docs/plantillas.md).
+- No genera el PDF para imprenta; se obtiene desde los SVG con una herramienta externa. El código de barras es el EAN-13 del ISBN o del ISSN, con complemento EAN-5 o EAN-2 opcional.
+- Hay siete plantillas; para otra, ver [Plantillas](docs/plantillas.md).
 - El bidi es reducido (ver [Fuentes](docs/fuentes.md)): números y paréntesis entre palabras de derecha a izquierda se resuelven, pero no hay niveles de incrustación ni números con signos pegados.

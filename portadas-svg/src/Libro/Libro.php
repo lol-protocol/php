@@ -18,7 +18,7 @@ use PortadasSvg\Libro\Lectura\LectorDeTextos;
 final class Libro
 {
     /** Los sentidos en que se puede girar el texto del lomo. */
-    private const LOMO_DIRECCIONES = ['arriba-abajo', 'abajo-arriba'];
+    public const LOMO_DIRECCIONES = ['arriba-abajo', 'abajo-arriba'];
     /** Opacidad por defecto de la imagen cuando es marca de agua. */
     public const IMAGEN_OPACIDAD = 0.25;
 

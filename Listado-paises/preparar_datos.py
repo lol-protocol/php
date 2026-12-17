@@ -66,7 +66,7 @@ import argparse
 from collections import defaultdict
 
 from listado.comun import filas_csv, leer_csv
-from listado.preparacion.entrada import leer_fuentes
+from listado.preparacion.fuentes import leer_fuentes
 from listado.preparacion.fila import completar_fila, natalidad_del_pais
 from listado.preparacion.pais import serie_del_pais
 from listado.preparacion.salida import escribir_resultados, imprimir_resumen

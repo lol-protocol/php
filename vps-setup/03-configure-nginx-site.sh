@@ -24,33 +24,9 @@ setup_nginx_domain_logs "$DOMAIN"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 deploy_files "$SCRIPT_DIR/../landing-page" "$APP_PATH"
 
-# 'tee' con heredoc escribe el archivo de configuracion completo de una vez.
-# Los '\$' (con backslash) evitan que bash reemplace esas variables de Nginx
-# (que se resuelven en tiempo de peticion, no ahora al crear el archivo) --
-# a diferencia de $DOMAIN, que si queremos que bash reemplace ahora mismo.
-sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null <<EOF
-# vps-setup: 03-landing
-server {
-$(nginx_server_head "$DOMAIN")
-
-    root $APP_PATH;
-    index index.html;
-
-    location / {
-        try_files \$uri \$uri/ =404;
-    }
-
-    # Sitio estatico: SIN bloque PHP a proposito. Con uno, cualquier .php que terminara en
-    # esta carpeta (un archivo subido por error, una copia de otra app) se EJECUTARIA.
-    # Las apps PHP van en su propio dominio con 06_A-setup-php-app.sh.
-    # Y un .php tampoco se sirve como texto (expondria su codigo, con posibles claves): 404.
-    location ~ \.php\$ {
-        return 404;
-    }
-
-$(nginx_deny_hidden)
-}
-EOF
+# El vhost sale de plantillas/nginx/sitio-landing.conf: render_template cambia solo los @@MARCADORES@@, y los
+# "$uri" de Nginx (que se resuelven en cada peticion, no ahora) quedan tal cual.
+render_template nginx/sitio-landing.conf CABECERA="$(nginx_server_head "$DOMAIN")" APP_PATH="$APP_PATH" OCULTOS="$(nginx_deny_hidden)" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
 
 # 'sites-available' guarda la config; el enlace en 'sites-enabled' es lo que
 # realmente activa el sitio (Nginx solo lee lo que hay en sites-enabled)

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Config;
-use App\Database;
+use App\Nucleo\Config;
+use App\Nucleo\Database;
 use App\Estado\EstadoDelSistema;
-use App\Migrador;
+use App\Nucleo\Migrador;
 use App\Respaldo\RespaldoDeLaBase;
 use DateTimeImmutable;
 use DateTimeZone;

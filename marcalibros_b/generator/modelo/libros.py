@@ -1,7 +1,7 @@
 """Sugerir qué piezas del catálogo corresponden a un libro (por Gutenberg o por sus metadatos)."""
 from functools import lru_cache
 
-from rutas import CATALOGO, cargar_yaml
+from nucleo.rutas import CATALOGO, cargar_yaml
 
 from .autores import _parecido, _tokens, reconoce_autor
 

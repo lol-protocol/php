@@ -27,10 +27,11 @@ try {
     if ($limite !== null && !$limite->attempt($cliente, $porMinuto, 60, time())) {
         $response = ModerationEndpoint::error(429, 'demasiadas_peticiones', $idioma, [], ['Retry-After' => (string) $limite->retryAfter($cliente, 60, time())], __DIR__ . '/../config/messages');
     }
-    // Se lee un byte más del límite: basta para saber que lo supera sin cargar todo el cuerpo.
-    $body = (string) file_get_contents('php://input', false, null, 0, ModerationEndpoint::MAX_BODY_BYTES + 1);
-    $response ??= $endpoint
-        ->handle($_SERVER['REQUEST_METHOD'] ?? 'GET', $body, $_SERVER['CONTENT_TYPE'] ?? '', $idioma);
+    if (!isset($response)) { // con el 429 no se lee el cuerpo
+        // Se lee un byte más del límite: basta para saber que lo supera sin cargar todo el cuerpo.
+        $body = (string) file_get_contents('php://input', false, null, 0, ModerationEndpoint::MAX_BODY_BYTES + 1);
+        $response = $endpoint->handle($_SERVER['REQUEST_METHOD'] ?? 'GET', $body, $_SERVER['CONTENT_TYPE'] ?? '', $idioma);
+    }
 } catch (Throwable $e) {
     error_log('moderar.php: ' . $e);
     $response = ModerationEndpoint::error(500, 'error_interno', $idioma, [], [], __DIR__ . '/../config/messages');

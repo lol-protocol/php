@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 import secrets
-from almacen import Documentos
+from modelo.almacen import Documentos
 
 from . import subidas
 from .subidas import ErrorEditor, recodificar

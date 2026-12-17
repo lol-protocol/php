@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Database;
+use App\Nucleo\Database;
 use App\Repositories\ClienteRepository;
 
 /** Migracion 023: cada rango de edad lleva la fecha en que se calculo. */

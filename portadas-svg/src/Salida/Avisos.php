@@ -6,8 +6,10 @@ namespace PortadasSvg\Salida;
 
 use PortadasSvg\Apoyo\Numeros;
 use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\Complemento;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Libro\Isbn;
+use PortadasSvg\Libro\Issn;
 use PortadasSvg\Libro\Libro;
 use PortadasSvg\Salida\Avisos\AvisosDeImagen;
 use PortadasSvg\Salida\Avisos\AvisosDeTexto;
@@ -34,7 +36,7 @@ final class Avisos
             ...AvisosDeImagen::contrasteConLaMarcaDeAgua($libro, $plantilla),
             ...AvisosDeTexto::letrasSinContorno($libro, $plantilla, $textoATrazos),
             ...self::traductor($libro),
-            ...self::isbn($libro),
+            ...self::codigoDeBarras($libro),
             ...self::lomoEstrecho($libro),
             ...self::contrasteConElFondo($libro),
             ...AvisosDeTexto::textosRecortados($libro),
@@ -50,11 +52,21 @@ final class Avisos
     }
 
     /** @return list<string> */
-    private static function isbn(Libro $libro): array
+    private static function codigoDeBarras(Libro $libro): array
     {
-        $isbn = $libro->textos->isbn;
+        $textos = $libro->textos;
+        $avisos = [];
+        if ($textos->isbn !== '' && !Isbn::valido($textos->isbn)) {
+            $avisos[] = "El ISBN «{$textos->isbn}» no es válido (el dígito de control no cuadra): revísalo antes de imprimirlo.";
+        }
+        if ($textos->issn !== '' && !Issn::valido($textos->issn)) {
+            $avisos[] = "El ISSN «{$textos->issn}» no es válido (el dígito de control no cuadra): revísalo antes de imprimirlo.";
+        }
+        if ($textos->complemento !== '' && !Complemento::valido($textos->complemento)) {
+            $avisos[] = "El complemento «{$textos->complemento}» no se dibuja: debe tener 5 dígitos (el precio) o 2 (el número de una revista).";
+        }
 
-        return $isbn !== '' && !Isbn::valido($isbn) ? ["El ISBN «{$isbn}» no es válido (el dígito de control no cuadra): revísalo antes de imprimirlo."] : [];
+        return $avisos;
     }
 
     /** @return list<string> */

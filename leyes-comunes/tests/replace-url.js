@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { makeSandbox } from "./helpers/sandbox.js";
-import { createReplaceUrl } from "../replace-url-core.js";
+import { createReplaceUrl } from "../js/replace-url.js";
 
 /** ctx: what is each module's own (real, P). */
 export function defineReplaceUrl({ real, P }) {

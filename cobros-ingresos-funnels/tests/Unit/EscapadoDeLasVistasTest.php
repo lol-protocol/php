@@ -7,7 +7,7 @@ namespace App\Tests\Unit;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Lo que una vista escribe en el HTML se escapa con e() (src/funciones_de_vista.php) y con nada mas.
+ * Lo que una vista escribe en el HTML se escapa con e() (src/Vista/funciones_de_vista.php) y con nada mas.
  * Eran 122 llamadas a htmlspecialchars() repartidas por las vistas, y una que faltara era un XSS: con
  * una sola funcion, revisar el escapado es buscar las salidas sin e(). Esta guarda impide que vuelva
  * a haber dos formas de hacerlo.
@@ -21,7 +21,7 @@ final class EscapadoDeLasVistasTest extends TestCase
         $archivos = array_merge(
             glob($raiz . '/views/*.php') ?: [],
             glob($raiz . '/views/*/*.php') ?: [],
-            glob($raiz . '/src/*.php') ?: [],
+            glob($raiz . '/src/{Nucleo,Http,Vista,Dominio,Consulta}/*.php', GLOB_BRACE) ?: [],
         );
         sort($archivos);
 
@@ -42,7 +42,7 @@ final class EscapadoDeLasVistasTest extends TestCase
         }
 
         // La unica llamada permitida es la de la propia e().
-        self::assertSame(['src/funciones_de_vista.php' => 1], $llamadas, 'usar e() en lugar de htmlspecialchars()');
+        self::assertSame(['Vista/funciones_de_vista.php' => 1], $llamadas, 'usar e() en lugar de htmlspecialchars()');
     }
 
     public function testEEscapaLoQueSeEscapabaAntes(): void

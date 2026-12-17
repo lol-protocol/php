@@ -1,0 +1,23 @@
+
+# Bots que barren rutas conocidas (wp-login.php, .env, phpmyadmin...): open() ... failed.
+[nginx-botsearch]
+enabled  = true
+backend  = auto
+logpath  = @@NGINX_LOG_DIR@@/error.log
+           @@NGINX_LOG_DIR@@/*/error.log
+maxretry = 10
+
+# Fuerza bruta contra paginas con usuario y clave de Nginx (auth_basic).
+[nginx-http-auth]
+enabled  = true
+backend  = auto
+logpath  = @@NGINX_LOG_DIR@@/error.log
+           @@NGINX_LOG_DIR@@/*/error.log
+
+# Peticiones malformadas (400) en rafaga: escaneres y exploits genericos.
+[nginx-bad-request]
+enabled  = true
+backend  = auto
+logpath  = @@NGINX_LOG_DIR@@/access.log
+           @@NGINX_LOG_DIR@@/*/access.log
+maxretry = 10

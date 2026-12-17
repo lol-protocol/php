@@ -1,12 +1,21 @@
-# Cambios del pulido de `url-routing/`
+# 🧾 Cambios del pulido
 
-Una línea por ítem. Diagnóstico hecho sobre el repositorio, solo de lectura, antes de aplicar.
+Registro de lo aplicado en este pulido de `url-routing/`, con el PR de cada cosa.
 
-## Correcciones
-- ✅ **C1** · `deploy/nginx.conf.example` · aviso de que el socket `php8.3-fpm.sock` lleva la versión de PHP (la de Ubuntu 24.04) y de dónde ver el que corresponde (`ls /run/php/`). El valor no cambia.
-- ✅ **C2** · `docs/DESPLIEGUE.md` · los dos lugares con `php8.3-fpm` dicen que el nombre cambia con la versión de PHP y cómo encontrarlo.
-- ✅ **C3** · `docs/DESPLIEGUE.md` · aclara que Ubuntu 26.04 no se ha probado (la guía y la CI son de 24.04 con PHP 8.3).
-- ✅ **C4** (hallado al aplicar) · `deploy/nginx.conf.example` · el ejemplo trae `root /var/www/url-routing/public`, pero la guía clona en `/var/www/php`; un comentario lo dice. El valor no cambia (la guía ya pedía ajustar la raíz).
+| Ítem | Qué se hizo | Dónde |
+|---|---|---|
+| C1 | `Rectificacion/Cambios.php` importa `SupresionRepository` (sin eso fallaban 12 pruebas y PHPStan) | #956 |
+| C2 | `master` roto por `#908` + `#910`: ya corregido | #925 (fusionado) |
+| C3 | `Barrido::barrer()` llama a `clearstatcache()`: la prueba del barrido fallaba si se corría sola | #960 |
+| C4 | CI de `master`: comprobado, los runs de `url-routing` salieron en verde | sin cambio |
+| C5 | #942 (otra sesión) choca con #940 | sin cambio: lo decide quien lo hizo o la persona |
+| C6 | Archivos nuevos con más de 100 líneas | sin cambio: es estilo; queda en `02-PENDIENTES.md` |
+| D1 | `00-LEEME.md` | este PR |
+| D2 | `00-CONTEXTO_IA.md` | este PR |
+| D3 | `deploy/desplegar-vps.sh` ya existe: sin argumentos solo simula, con `--aplicar` ejecuta, respalda antes y no usa `rsync` | sin cambio |
+| D4 | `02-PENDIENTES.md` | este PR |
+
+La carpeta de despliegue de este proyecto se llama `deploy/`, no `despliegue/`: se respetó el nombre que ya tenía.
 
 ## Opcionales
 - ✅ **D1** · `00-LEEME.md` · resumen corto con emojis y los pasos en el VPS. **Los pasos de Windows quedaron como FALTANTE**: no consta cómo se copian los cambios desde Windows.
@@ -33,4 +42,3 @@ Diagnóstico solo de lectura (código compilado, servidor y scripts probados de 
 ## Lo que no se hizo
 - 🧪 **No se pudo probar** PHP 8.5 aquí (solo hay PHP 8.3): C1 existe para averiguarlo. Tampoco se corrió el smoke test completo (pide nginx y PHP-FPM, que corre la CI) ni `shellcheck` (no está instalado).
 - ⚠️ No se tocó código de la aplicación ni se renombró nada.
-

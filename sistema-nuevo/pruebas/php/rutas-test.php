@@ -2,9 +2,14 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../servidor-php/codigo/api.php';
+use SistemaNuevo\Api\Endpoints\AlertasConfigEndpoint;
+use SistemaNuevo\Api\Endpoints\FiltrosEndpoint;
+use SistemaNuevo\Api\Endpoints\SesionEndpoint;
+use SistemaNuevo\Api\Endpoints\UsuariosEndpoint;
+use SistemaNuevo\Api\Rutas;
 
-// La tabla de rutas (servidor-php/codigo/rutas.php) es la única lista de qué función atiende cada ruta y de cuáles
+require_once __DIR__ . '/../../servidor-php/codigo/cargador.php';
+// La tabla de rutas (servidor-php/codigo/Api/Rutas.php) es la única lista de qué función atiende cada ruta y de cuáles
 // exigen sesión. Antes eran tres cosas de index.php que había que mantener a la par: la lista de rutas protegidas, la
 // de las que dejan la sesión abierta y el if/elseif que despachaba. Agregar un endpoint y olvidarse de la primera lo
 // dejaba abierto a cualquiera sin que ninguna prueba fallara. Ahora toda ruta exige sesión salvo que la tabla diga
@@ -12,21 +17,21 @@ require_once __DIR__ . '/../../servidor-php/codigo/api.php';
 
 // Resolución: cada ruta cae en su función; las de id llevan el id como entero.
 assert_igual(
-    ['handler' => 'api_users', 'args' => [], 'sesion' => false],
-    api_resolver_ruta('/api/users'),
-    'rutas: /api/users -> api_users(), sin argumentos y exigiendo sesión'
+    ['handler' => UsuariosEndpoint::class . '::usuarios', 'args' => [], 'sesion' => false],
+    Rutas::resolver('/api/users'),
+    'rutas: /api/users -> UsuariosEndpoint::usuarios(), sin argumentos y exigiendo sesión'
 );
-assert_igual('api_alertas_config', api_resolver_ruta('/api/alerts-config')['handler'] ?? null, 'rutas: /api/alerts-config (con guion) -> api_alertas_config()');
-assert_igual('api_filtros', api_resolver_ruta('/api/filtros')['handler'] ?? null, 'rutas: /api/filtros (sin id) -> api_filtros()');
+assert_igual(AlertasConfigEndpoint::class . '::atender', Rutas::resolver('/api/alerts-config')['handler'] ?? null, 'rutas: /api/alerts-config (con guion) -> AlertasConfigEndpoint::atender()');
+assert_igual(FiltrosEndpoint::class . '::atender', Rutas::resolver('/api/filtros')['handler'] ?? null, 'rutas: /api/filtros (sin id) -> FiltrosEndpoint::atender()');
 assert_igual(
-    ['handler' => 'api_filtros_delete', 'args' => [42], 'sesion' => false],
-    api_resolver_ruta('/api/filtros/42'),
-    'rutas: /api/filtros/42 -> api_filtros_delete(42), con el id como entero y exigiendo sesión'
+    ['handler' => FiltrosEndpoint::class . '::eliminar', 'args' => [42], 'sesion' => false],
+    Rutas::resolver('/api/filtros/42'),
+    'rutas: /api/filtros/42 -> FiltrosEndpoint::eliminar(42), con el id como entero y exigiendo sesión'
 );
-foreach (['/api/login' => 'api_login', '/api/logout' => 'api_logout', '/api/session' => 'api_session'] as $path => $handler) {
+foreach (['/api/login' => SesionEndpoint::class . '::login', '/api/logout' => SesionEndpoint::class . '::logout', '/api/session' => SesionEndpoint::class . '::estado'] as $path => $handler) {
     assert_igual(
         ['handler' => $handler, 'args' => [], 'sesion' => true],
-        api_resolver_ruta($path),
+        Rutas::resolver($path),
         "rutas: $path -> $handler(), maneja la sesión por su cuenta"
     );
 }
@@ -38,26 +43,26 @@ $noSonRutas = [
     '/api/filtros/', '/api/filtros/abc', '/api/filtros/1x', '/api/filtros/-1', '/api/filtros/1/2', '/api/filtros/1.5', "/api/filtros/5\n",
 ];
 foreach ($noSonRutas as $path) {
-    assert_igual(null, api_resolver_ruta($path), 'rutas: ' . var_export($path, true) . ' no es ninguna ruta de la API');
+    assert_igual(null, Rutas::resolver($path), 'rutas: ' . var_export($path, true) . ' no es ninguna ruta de la API');
 }
 
 // La tabla en sí: cada entrada se resuelve a sí misma, su función existe y recibe justo los argumentos que la ruta
 // captura. Que una función con otro nombre o con otra firma no pase sin que nada lo note.
 $manejanSesion = [];
-foreach (API_RUTAS as $patron => $entrada) {
+foreach (Rutas::RUTAS as $patron => $entrada) {
     assert_verdadero(preg_match('#^/api/[a-z-]+(/\{id\})?$#', $patron) === 1, "rutas: $patron tiene el formato /api/<nombre> o /api/<nombre>/{id}");
 
-    $ruta = api_resolver_ruta(str_replace('{id}', '1', $patron));
+    $ruta = Rutas::resolver(str_replace('{id}', '1', $patron));
     assert_igual($entrada[0], $ruta['handler'] ?? null, "rutas: $patron se resuelve a su propia entrada (ninguna otra la tapa)");
     if (($ruta['sesion'] ?? false) === true) {
         $manejanSesion[] = $patron;
     }
 
-    assert_verdadero(function_exists($entrada[0]), "rutas: $patron -> {$entrada[0]}() existe");
-    if (!function_exists($entrada[0])) {
+    assert_verdadero(is_callable($entrada[0]), "rutas: $patron -> {$entrada[0]}() existe");
+    if (!is_callable($entrada[0])) {
         continue;
     }
-    $parametros = (new ReflectionFunction($entrada[0]))->getParameters();
+    $parametros = (new ReflectionMethod($entrada[0]))->getParameters();
     assert_igual(
         array_fill(0, substr_count($patron, '{id}'), 'int'),
         array_map(fn (ReflectionParameter $p) => (string) $p->getType(), $parametros),
@@ -80,4 +85,4 @@ foreach (fuentes_php(realpath(__DIR__ . '/../../servidor-php')) as $archivo => $
         }
     }
 }
-assert_igual(['codigo/rutas.php'], array_keys($conRutas), 'rutas: las rutas se escriben solo en rutas.php, ni index.php ni los endpoints tienen las suyas');
+assert_igual(['codigo/Api/Rutas.php'], array_keys($conRutas), 'rutas: las rutas se escriben solo en Api/Rutas.php, ni index.php ni los endpoints tienen las suyas');

@@ -19,7 +19,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use App\Database;
+use App\Nucleo\Database;
 
 try {
     // conectar() fija la zona horaria del negocio: "hoy" es el mismo que ve la app.

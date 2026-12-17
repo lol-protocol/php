@@ -4,27 +4,25 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Avisos;
-use App\Database;
-use App\CeldaNumerica;
-use App\Descarga;
-use App\Dinero;
-use App\EnvioUnico;
-use App\Etiquetas;
-use App\FiltroDePeriodo;
-use App\Filtros;
-use App\Paginacion;
-use App\Peticion;
-use App\ReglasDeBoleta;
+use App\Vista\Avisos;
+use App\Vista\CeldaNumerica;
+use App\Http\Descarga;
+use App\Http\EnvioUnico;
+use App\Vista\Etiquetas;
+use App\Consulta\FiltroDePeriodo;
+use App\Consulta\Filtros;
+use App\Vista\Paginacion;
+use App\Http\Peticion;
+use App\Dominio\ReglasDeBoleta;
+use App\Operaciones\AnulacionDeBoleta;
+use App\Operaciones\EdicionDeBoleta;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\MonedaRepository;
-use App\Repositories\NotaCreditoRepository;
-use App\View;
+use App\Vista\View;
 use Generator;
-use LogicException;
 
 final class BoletasController
 {
@@ -114,12 +112,9 @@ final class BoletasController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $token = EnvioUnico::tokenRecibido();
-            $reenvio = $token === null ? null : EnvioUnico::redireccionPrevia($token);
-            if ($reenvio !== null) {
-                // Mismo formulario enviado otra vez (doble clic): la boleta ya
-                // se creo, se redirige igual que la primera vez.
-                Peticion::redirigir($reenvio);
-            }
+            // Mismo formulario enviado otra vez (doble clic): la boleta ya
+            // se creo, se redirige igual que la primera vez.
+            EnvioUnico::redirigirSiYaSeUso($token);
 
             $clienteId = (int) ($_POST['cliente_id'] ?? 0);
             $concepto = trim((string) ($_POST['concepto'] ?? ''));
@@ -192,34 +187,7 @@ final class BoletasController
             $fechaEmision = (string) ($_POST['fecha_emision'] ?? '');
             $fechaVencimiento = (string) ($_POST['fecha_vencimiento'] ?? '');
 
-            // Bajo candado: pagado/primer_pago/anulada pueden haber cambiado
-            // desde la lectura de arriba (un pago nuevo haria que el monto
-            // quede por debajo de lo cobrado sin que la validacion lo vea).
-            $resultado = Database::transaccion(function () use ($boletaRepo, $id, $concepto, $monto, $fechaEmision, $fechaVencimiento): ?string {
-                $boletaRepo->bloquear($id);
-                $boleta = $boletaRepo->porId($id);
-
-                if ($boleta === null || $boleta['anulada']) {
-                    return 'La boleta fue anulada mientras la editabas.';
-                } elseif (($errorDeCampos = ReglasDeBoleta::errorDeLosCampos($concepto, $monto, $fechaEmision, $fechaVencimiento, $boleta['moneda_codigo'])) !== null) {
-                    return $errorDeCampos;
-                } elseif (!ReglasDeBoleta::montoCubreLoYaCobrado($monto, $boleta)) {
-                    return 'El monto no puede ser menor a lo ya cobrado (' . dinero_en_moneda((float) $boleta['pagado'], $boleta['moneda_codigo']) . ').';
-                } elseif (!ReglasDeBoleta::emisionNoPosteriorAlPrimerPago($fechaEmision, $boleta)) {
-                    return 'La emisión no puede ser posterior al primer pago de la boleta (' . $boleta['primer_pago'] . ').';
-                }
-
-                $antes = sprintf('"%s" %s', $boleta['concepto'], dinero_en_moneda((float) $boleta['monto'], $boleta['moneda_codigo']));
-                $despues = sprintf('"%s" %s', $concepto, dinero_en_moneda($monto, $boleta['moneda_codigo']));
-                $boletaRepo->actualizar($id, [
-                    'concepto' => $concepto,
-                    'monto' => $monto,
-                    'fecha_emision' => $fechaEmision,
-                    'fecha_vencimiento' => $fechaVencimiento,
-                ]);
-                AuditoriaRepository::auditar('editar', 'boleta', $id, sprintf('Boleta #%d: %s -> %s', $id, $antes, $despues));
-                return null;
-            });
+            $resultado = EdicionDeBoleta::editar($id, $concepto, $monto, $fechaEmision, $fechaVencimiento);
 
             if ($resultado === null) {
                 Peticion::redirigir('?page=cobros&editada=' . $id);
@@ -251,30 +219,7 @@ final class BoletasController
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Atomico: la boleta no puede quedar anulada sin su nota de
-            // credito, porque la guarda de idempotencia impediria reintentar.
-            // Y el "todavia estaba activa" se resuelve en la propia sentencia
-            // de anulacion, no con el $boleta leido arriba: dos anulaciones
-            // simultaneas pasaban las dos y emitian dos notas de credito.
-            Database::transaccion(function () use ($boletaRepo, $id): void {
-                if (!$boletaRepo->anularSiEstabaActiva($id)) {
-                    return;
-                }
-                // Relectura con la fila ya bloqueada por esta transaccion,
-                // para que la nota salga por lo efectivamente cobrado y no
-                // por el 'pagado' que se leyo antes de tomar el candado.
-                $boleta = $boletaRepo->porId($id);
-                if ($boleta === null) {
-                    throw new LogicException("La boleta #{$id} se acaba de anular y ya no se encuentra.");
-                }
-                AuditoriaRepository::auditar('anular', 'boleta', $id, sprintf(
-                    'Boleta #%d ("%s", %s)',
-                    $id,
-                    $boleta['concepto'],
-                    dinero_en_moneda((float) $boleta['monto'], $boleta['moneda_codigo'])
-                ));
-                $this->emitirNotaDeCredito($boleta);
-            });
+            AnulacionDeBoleta::anular($id);
             Peticion::redirigir('?page=cobros&anulada=' . $id);
         }
 
@@ -283,35 +228,5 @@ final class BoletasController
             'activePage' => 'cobros',
             'titulo' => 'Anular boleta',
         ]);
-    }
-
-    /**
-     * Al anular una boleta que ya tenia pagos, los pagos no se tocan (la
-     * plata entro de verdad y tiene que seguir en el historial de caja): se
-     * emite una nota de credito por lo cobrado, que los reportes restan para
-     * que el neto cierre.
-     */
-    private function emitirNotaDeCredito(array $boleta): void
-    {
-        $pagado = (float) $boleta['pagado'];
-        if (Dinero::cuentaComoCero($pagado)) {
-            return;
-        }
-
-        $notaId = (new NotaCreditoRepository())->crear([
-            'boleta_id' => $boleta['id'],
-            'cliente_id' => $boleta['cliente_id'],
-            'monto' => $pagado,
-            'moneda_codigo' => $boleta['moneda_codigo'],
-            'fecha' => date('Y-m-d'),
-            'motivo' => sprintf('Anulación de la boleta #%d ("%s")', $boleta['id'], $boleta['concepto']),
-        ]);
-
-        AuditoriaRepository::auditar('crear', 'nota_credito', $notaId, sprintf(
-            'Nota de crédito #%d por %s (boleta #%d anulada con pagos)',
-            $notaId,
-            dinero_en_moneda($pagado, $boleta['moneda_codigo']),
-            $boleta['id']
-        ));
     }
 }
