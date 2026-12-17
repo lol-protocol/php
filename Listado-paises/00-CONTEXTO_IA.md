@@ -28,5 +28,8 @@ Generador en Python 3.13 (solo biblioteca estándar) de una tabla de países y t
 - Fuentes: Our World in Data, Gapminder, Banco Mundial, Natural Earth, UD, MasakhaPOS, Common Crawl; todas fijadas por commit y verificadas con SHA-256.
 - La web de HYDE tiene una verificación anti-bots (Anubis): no se salta.
 
+## Despliegue
+`despliegue/desplegar-vps.sh [--aplicar] [--destino RUTA]` copia `vista.html`, `priorizacion.csv` y `exportes/` a una carpeta (la ruta no está fijada: hay que darla). Sin `--aplicar` solo simula; con él respalda lo existente en `.respaldo/` y copia con `cp`, sin `--delete`.
+
 ## Para cambiar algo
 Edita el CSV o el módulo, corre `python3 generar_tabla.py`, revisa el cambio de los datos y vuelve a correr `--comprobar` y las pruebas. Un PR por carpeta de proyecto, en borrador.

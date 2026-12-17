@@ -23,6 +23,6 @@ Baja las fuentes fijadas, comprueba su SHA-256 y vuelve a correr todos los scrip
 `pip install playwright==1.55.0` y la variable `CHROMIUM` con la ruta de Chromium; luego `py pruebas_navegador.py`.
 
 ## 📌 Ojo
-- 🚫 Este proyecto no se despliega en un VPS: no hay servidor ni base de datos.
+- 🚀 No hay servidor ni base de datos. Si quieres copiar la vista y los exportes a una carpeta del VPS: `despliegue/desplegar-vps.sh --destino RUTA` (solo simula; con `--aplicar` copia y antes respalda; nunca borra nada del destino).
 - ✋ No edites a mano lo generado (`informes/`, `exportes/`, `vista.html`, el bloque «Resumen» del README): `--comprobar` falla si no coincide.
 - 📖 El detalle está en `README.md`; el contexto técnico, en `00-CONTEXTO_IA.md`; lo que falta, en `02-PENDIENTES.md`.
