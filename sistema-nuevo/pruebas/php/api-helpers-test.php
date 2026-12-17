@@ -55,6 +55,29 @@ $_SERVER['HTTP_X_CSRF_TOKEN'] = 'cualquiera';
 $r = $ejecutar(fn () => Respuestas::exigirCsrf());
 assert_igual([false, 403], [$r['resultado'], $r['estado']], 'csrf: sin token en la sesión nada pasa');
 unset($_SERVER['HTTP_X_CSRF_TOKEN']);
+
+// despachar / exigirMutacion: el manejador del método; GET sin CSRF, el resto con CSRF; sin manejador, 405.
+$_SESSION = ['csrf_token' => 'tok'];
+$manejadores = ['GET' => fn () => print('leí'), 'POST' => fn () => print('escribí')];
+$_SERVER['REQUEST_METHOD'] = 'GET';
+$r = $ejecutar(fn () => Respuestas::despachar($manejadores));
+assert_igual(['leí', 200], [$r['salida'], $r['estado']], 'despachar: GET va a su manejador sin pedir CSRF');
+$_SERVER['REQUEST_METHOD'] = 'POST';
+$r = $ejecutar(fn () => Respuestas::despachar($manejadores));
+assert_igual(403, $r['estado'], 'despachar: POST sin token CSRF responde 403 y no ejecuta el manejador');
+assert_verdadero(!str_contains($r['salida'], 'escribí'), 'despachar: el manejador de POST no corrió sin CSRF');
+$_SERVER['HTTP_X_CSRF_TOKEN'] = 'tok';
+$r = $ejecutar(fn () => Respuestas::despachar($manejadores));
+assert_igual(['escribí', 200], [$r['salida'], $r['estado']], 'despachar: POST con token válido va a su manejador');
+$_SERVER['REQUEST_METHOD'] = 'DELETE';
+$r = $ejecutar(fn () => Respuestas::despachar($manejadores));
+assert_igual(405, $r['estado'], 'despachar: un método sin manejador responde 405');
+$r = $ejecutar(fn () => Respuestas::exigirMutacion('POST'));
+assert_igual([false, 405], [$r['resultado'], $r['estado']], 'exigirMutacion: otro método responde 405');
+$_SERVER['REQUEST_METHOD'] = 'POST';
+$r = $ejecutar(fn () => Respuestas::exigirMutacion('POST'));
+assert_igual([true, 200], [$r['resultado'], $r['estado']], 'exigirMutacion: método y token correctos pasan');
+unset($_SERVER['HTTP_X_CSRF_TOKEN'], $_SERVER['REQUEST_METHOD'], $_SESSION);
 http_response_code(200);
 
 // api_texto_de_query / api_entero_de_query: un parámetro que falta o viene como lista vale el valor por defecto.

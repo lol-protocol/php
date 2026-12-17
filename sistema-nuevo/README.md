@@ -697,7 +697,7 @@ los argumentos de su ruta, y que ningún otro archivo escriba rutas.
 serializa toda respuesta (JSON con el UTF-8 crudo; una bandera de `json_encode` olvidada
 en un endpoint ya fue una inconsistencia real), `Respuestas::cuerpoJson()` lee el cuerpo del
 pedido y devuelve siempre un array (vacío, mal formado o un JSON que no es un objeto dan
-`[]`), y `Respuestas::exigirMetodo()` / `exigirCsrf()` responden 405 / 403 y devuelven
+`[]`), y `Respuestas::exigirMetodo()` / `exigirCsrf()` (juntos, `exigirMutacion()`; y `despachar()` para los endpoints con varios métodos: GET libre, el resto con CSRF) responden 405 / 403 y devuelven
 `false` para que el endpoint corte. `pruebas/php/api-helpers-test.php` las prueba y
 recorre `servidor-php/` para que ningún endpoint vuelva a armar lo suyo.
 
@@ -772,7 +772,7 @@ Cada punto de entrada (`publico/index.php`, los ejecutores de pruebas, los scrip
 | `Api` | La capa HTTP. `Rutas` (tabla y resolución), `Respuestas`, `Consulta`, `Alcance`, `Paginacion`, `FiltroValidacion`, `LineaTiempoCohortes`, `InterruptoresApi`; y `Api\Endpoints\*Endpoint`, un manejador por recurso |
 | `Auth` | `Sesion` (iniciar, marcar autenticado, cerrar), `Credenciales::verificar`, `Csrf` (token y validación de cabecera) |
 | `Saneador` | `Accion::sanear` y las piezas que usa: `Primitivas`, `MarcaTemporal`, `AccionMonto`, `AccionCampos`, `AccionIp` |
-| `Datos` | Acceso a PostgreSQL: `ConexionBd` y los `Almacen*` (datos, acciones, configuración, filtros, notas, KPIs, administradores…) |
+| `Datos` | Acceso a PostgreSQL: `ConexionBd`, la base `Almacen` (conexión, `abrir()` y `ejecutar()` de una sentencia preparada) y los `Almacen*` que la extienden (datos, acciones, configuración, filtros, notas, KPIs, administradores…) |
 | `Alertas` | `AlmacenAlertas` (fachada) y sus reglas: `ReglaIpFueraDelPais`, `ReglaCambioDePais`, `FormaAlerta` |
 | `Estadisticas` | `ClienteEstadisticas` (cliente del servicio Java), `PedidoParalelo`, `Universo` |
 | `Notas` | `FiltroNotas`, el filtro de contenido de las notas |

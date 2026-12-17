@@ -12,14 +12,10 @@ use PDO;
  * datos de un usuario): guarda su largo y su huella SHA-256, que alcanzan para comprobar si
  * un texto dado es el que se escribió.
  */
-final class AlmacenRegistroNotas
+final class AlmacenRegistroNotas extends Almacen
 {
     /** Lo que decidió el filtro (approve | review | reject) y cómo queda en el registro. */
     public const DECISIONES = ['approve' => 'aprobada', 'review' => 'revisar', 'reject' => 'rechazada'];
-
-    public function __construct(private readonly PDO $pdo)
-    {
-    }
 
     /**
      * @param string $decision aprobada | revisar | rechazada | borrada
@@ -28,21 +24,21 @@ final class AlmacenRegistroNotas
     public function anotar(string $accionId, string $administrador, string $decision, array $motivos, string $texto): void
     {
         $texto = trim($texto);
-        $stmt = $this->pdo->prepare(
+        $this->ejecutar(
             'INSERT INTO registro_notas (accion_id, administrador, decision, motivos, largo, huella)
-             VALUES (?, ?, ?, ?, ?, ?)'
+             VALUES (?, ?, ?, ?, ?, ?)',
+            [$accionId, $administrador, $decision, implode(', ', $motivos), mb_strlen($texto), hash('sha256', $texto)]
         );
-        $stmt->execute([$accionId, $administrador, $decision, implode(', ', $motivos), mb_strlen($texto), hash('sha256', $texto)]);
     }
 
     /** @return list<array<string,mixed>> los registros de una acción, el más nuevo primero */
     public function deAccion(string $accionId): array
     {
-        $stmt = $this->pdo->prepare(
+        $stmt = $this->ejecutar(
             'SELECT administrador, decision, motivos, largo, huella, creado_en
-             FROM registro_notas WHERE accion_id = ? ORDER BY id DESC'
+             FROM registro_notas WHERE accion_id = ? ORDER BY id DESC',
+            [$accionId]
         );
-        $stmt->execute([$accionId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

@@ -4,16 +4,11 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Datos;
 
-use PDO;
 use SistemaNuevo\Alertas\AlmacenAlertas;
 
 /** Métricas agregadas para el dashboard inicial, antes de elegir un usuario puntual. */
-final class AlmacenKpis
+final class AlmacenKpis extends Almacen
 {
-    public function __construct(private readonly PDO $pdo)
-    {
-    }
-
     /** @return array{total_users: int, total_actions: int, total_spend_usd: float, last_action_at: ?string, active_alerts_users: int, top_action_types: list<array{type: string, count: int}>, top_countries: list<array{country: string, count: int}>} */
     public function resumen(): array
     {

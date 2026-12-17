@@ -9,7 +9,6 @@ use SistemaNuevo\Api\Paginacion;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Datos\AlmacenAcciones;
 use SistemaNuevo\Datos\AlmacenDatos;
-use SistemaNuevo\Datos\ConexionBd;
 
 /** Endpoints de catálogo: /api/users (paginado, buscable), /api/groups, /api/action-types. */
 final class UsuariosEndpoint
@@ -20,7 +19,7 @@ final class UsuariosEndpoint
         $porPagina = Paginacion::porPagina();
         $busqueda = trim(Consulta::texto($_GET, 'search'));
 
-        $resultado = (new AlmacenDatos(ConexionBd::obtener()))->usersPage($pagina, $porPagina, $busqueda);
+        $resultado = AlmacenDatos::abrir()->usersPage($pagina, $porPagina, $busqueda);
 
         Respuestas::responder([
             'items' => $resultado['items'],
@@ -30,11 +29,11 @@ final class UsuariosEndpoint
 
     public static function grupos(): void
     {
-        Respuestas::responder((new AlmacenDatos(ConexionBd::obtener()))->groups());
+        Respuestas::responder(AlmacenDatos::abrir()->groups());
     }
 
     public static function tiposDeAccion(): void
     {
-        Respuestas::responder((new AlmacenAcciones(ConexionBd::obtener()))->tipos());
+        Respuestas::responder(AlmacenAcciones::abrir()->tipos());
     }
 }
