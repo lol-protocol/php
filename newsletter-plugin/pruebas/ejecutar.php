@@ -93,6 +93,7 @@ prueba('diferencias', Diferencias::faltantes([1, 2, 3], [2], 'falta %s') === ['f
 
 // Markdown
 prueba('celdas', Markdown::celdas('| a | `b` | c |') === ['a', '`b`', 'c']);
+prueba('coincidencias', Markdown::coincidencias('/x(\\d)/', "ax1 bx2", 1) === [['1', 2], ['2', 6]] && Markdown::coincidencias('/z/', 'a') === []);
 prueba('línea', Markdown::lineaDe("a\nb\nc", 4) === 3);
 
 echo $fallos === 0 ? "$total pruebas, todas bien.\n" : "$fallos de $total pruebas fallaron.\n";
