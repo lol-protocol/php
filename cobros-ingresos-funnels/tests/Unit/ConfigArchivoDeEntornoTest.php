@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
+use App\Nucleo\ArchivoDeEntorno;
 use App\Nucleo\Config;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -34,7 +35,7 @@ final class ConfigArchivoDeEntornoTest extends TestCase
         foreach ($this->entornoOriginal as $nombre => $valor) {
             putenv($valor === false ? $nombre : "{$nombre}={$valor}");
         }
-        Config::usarArchivoDeEntorno(null);
+        ArchivoDeEntorno::usar(null);
         foreach ($this->archivos as $archivo) {
             @unlink($archivo);
         }
@@ -46,7 +47,7 @@ final class ConfigArchivoDeEntornoTest extends TestCase
         self::assertIsString($ruta);
         file_put_contents($ruta, $contenido);
         $this->archivos[] = $ruta;
-        Config::usarArchivoDeEntorno($ruta);
+        ArchivoDeEntorno::usar($ruta);
     }
 
     /** @return array<string, string> */
@@ -66,12 +67,12 @@ final class ConfigArchivoDeEntornoTest extends TestCase
 
     public function testElEntornoRealGanaAlArchivoYUnaDbSueltaGanaALaUrl(): void
     {
-        $this->archivo("DATABASE_URL=postgresql://usuario_url:clave_url@host-url:6543/base_url\nDB_USER=usuario_suelto\n");
+        $this->archivo("DATABASE_URL=postgresql://usuario_url:clave_url@host-url:6543/base_url\nDB_USER=usuario_suelto\nDB_NAME=base_del_archivo\n");
         putenv('DB_NAME=base_del_entorno');
 
         $base = self::base();
 
-        self::assertSame('base_del_entorno', $base['DB_NAME'], 'el entorno del proceso gana');
+        self::assertSame('base_del_entorno', $base['DB_NAME'], 'el entorno del proceso gana al archivo, que tambien la define');
         self::assertSame('usuario_suelto', $base['DB_USER'], 'DB_USER suelto, en el archivo, gana a la URL');
         self::assertSame('clave_url', $base['DB_PASSWORD'], 'lo que no esta suelto sale de la URL');
     }
@@ -79,7 +80,7 @@ final class ConfigArchivoDeEntornoTest extends TestCase
     public function testUnaDatabaseUrlDelEntornoTambienSirve(): void
     {
         putenv('DATABASE_URL=postgres://u:p@h/b');
-        Config::usarArchivoDeEntorno(false);
+        ArchivoDeEntorno::usar(false);
 
         self::assertSame(['DB_NAME' => 'b', 'DB_USER' => 'u', 'DB_PASSWORD' => 'p'], self::base());
         self::assertSame('h', Config::variable('DB_HOST', 'x'));
@@ -114,8 +115,8 @@ final class ConfigArchivoDeEntornoTest extends TestCase
         // si alguien lo cambia para que pase por Config::variable(), un APP_ENV=dev en el archivo no puede volver a abrir produccion.
         self::assertSame('por-defecto', Config::variable('OTRA_COSA', 'por-defecto'));
         self::assertSame('no-es-dev', Config::variable('APP_ENV', 'no-es-dev'), 'APP_ENV en el archivo no se lee');
-        self::assertNotContains('OTRA_COSA', Config::VARIABLES_DEL_ARCHIVO);
-        self::assertNotContains('APP_ENV', Config::VARIABLES_DEL_ARCHIVO);
+        self::assertNotContains('OTRA_COSA', ArchivoDeEntorno::VARIABLES);
+        self::assertNotContains('APP_ENV', ArchivoDeEntorno::VARIABLES);
     }
 
     public function testElFormatoDelArchivo(): void
@@ -152,7 +153,7 @@ final class ConfigArchivoDeEntornoTest extends TestCase
 
     public function testUnArchivoQueNoExisteNoEsUnError(): void
     {
-        Config::usarArchivoDeEntorno(sys_get_temp_dir() . '/no-existe-' . uniqid());
+        ArchivoDeEntorno::usar(sys_get_temp_dir() . '/no-existe-' . uniqid());
 
         self::assertSame('por-defecto', Config::variable('DB_HOST', 'por-defecto'));
     }
@@ -177,7 +178,7 @@ final class ConfigArchivoDeEntornoTest extends TestCase
         $this->archivos[] = $ruta;
         file_put_contents($ruta, "DB_NAME=del-archivo-explicito\n");
         putenv("APP_ENV_FILE={$ruta}");
-        Config::usarArchivoDeEntorno(null);
+        ArchivoDeEntorno::usar(null);
 
         self::assertSame('del-archivo-explicito', Config::variable('DB_NAME', 'x'));
     }
