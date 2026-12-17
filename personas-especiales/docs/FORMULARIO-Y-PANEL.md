@@ -87,16 +87,17 @@ caracteres, nadie es el propietario. Un revisor sería un segundo secreto con el
 
 ## La prueba que compara los dos esquemas (hecha)
 
-La tabla `exclusion` está en la 016 del sitio y en las migraciones de este módulo. `tests/EsquemaDelSitioTest.php`
-(#977) aplica la 016 en un esquema aparte de la base de pruebas y comprueba que tengan las mismas columnas, que las
-listas cerradas sean los `enum` del módulo y que acepten y rechacen las mismas filas. El workflow del módulo corre
-también cuando cambia la 016. **Cuando el sitio agregue `exclusion_evento` (paso 2), esta prueba debe ampliarse para
-cubrirla** a ella también.
+Las tablas `exclusion` y `exclusion_evento` están en la 016 y la 017 del sitio y en las migraciones de este módulo.
+`tests/EsquemaDelSitioTest.php` (#977, ampliada a la 017) aplica las dos en un esquema aparte de la base de pruebas y
+comprueba que tengan las mismas columnas, que las listas cerradas sean los `enum` del módulo (también `tipo` contra
+`TipoEvento`) y que acepten y rechacen las mismas filas. Del historial compara las cuatro columnas que comparten
+(`exclusion_id`, `tipo`, `actor`, `ocurrido_en`): la clave cambia a propósito (aquí una identidad; en el sitio
+`(exclusion_id, orden)`). El workflow del módulo corre también cuando cambian la 016 o la 017.
 
 ## Orden propuesto (un PR por paso, cada uno cuando el anterior esté en `master`)
 
 1. ~~Esta prueba de los dos esquemas.~~ Hecha (#977).
-2. Migración `017_exclusion_evento.sql` y un repositorio de exclusiones en el sitio, con sus transiciones.
+2. ~~Migración `017_exclusion_evento.sql`~~ (hecha, #1022; ahora la prueba de los dos esquemas la cubre) y un repositorio de exclusiones en el sitio, con sus transiciones, que escriba el historial.
 3. El revisor en `AccessPolicy` (PR propio, por ser seguridad).
 4. El panel.
 5. El formulario (el último: es lo único que abre la puerta al público).

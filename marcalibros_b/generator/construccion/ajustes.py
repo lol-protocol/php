@@ -1,7 +1,7 @@
-"""Ajustes del build: dónde está el catálogo y los límites que usa.
+"""Ajustes del build: dónde están los datos y la salida, y los límites que usa.
 
-RAIZ y CATALOGO se leen siempre como `ajustes.RAIZ` / `ajustes.CATALOGO` (no copiados): las pruebas los cambian aquí."""
-from nucleo.rutas import CATALOGO, RAIZ  # noqa: F401  (reexportados a propósito)
+Las rutas se leen siempre como `ajustes.RAIZ`, `ajustes.CATALOGO`… (no copiadas): las pruebas las cambian aquí."""
+from nucleo.rutas import CATALOGO, FUENTES, GENERADOS, RAIZ, SALIDA  # noqa: F401  (reexportados a propósito)
 
 VERSION_GENERADOR = "0.10.0"
 MAX_INTENTOS = 30  # reintentos de semilla para evitar duplicados visuales

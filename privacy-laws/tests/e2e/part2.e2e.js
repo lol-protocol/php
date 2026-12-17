@@ -16,7 +16,7 @@ test("country card: opened from the table, focusable, with working downloads", {
   assert.match(await page.locator("#countryCard h2").textContent(), /United States/);
   const usCount = laws.filter((l) => l.tld === "us").length;
   assert.ok((await summary()).startsWith(`${usCount} of ${TOTAL}`), await summary());
-  assert.match((await page.locator("#countryCard dd").allTextContents()).join("|"), /countries\/us\//);
+  assert.match((await page.locator("#countryCard dd").allTextContents()).join("|"), /countries\/built\/us\//);
   assert.ok(page.url().includes("country=us"));
 
   const href = await page.locator('#countryCard a[href$="laws.json"]').getAttribute("href");

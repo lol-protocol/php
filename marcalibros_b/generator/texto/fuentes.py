@@ -25,7 +25,7 @@ def _fuente():
 
 @lru_cache(maxsize=1)
 def escrituras():
-    """Registro de catalog/escrituras.yaml: fuentes, idiomas y muestras."""
+    """Registro de datos/estaticos/catalogo/escrituras.yaml: fuentes, idiomas y muestras."""
     return cargar_yaml(RUTA_ESCRITURAS)
 
 

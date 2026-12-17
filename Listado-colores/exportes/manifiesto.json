@@ -34,42 +34,42 @@
   ],
   "entradas": [
     {
-      "archivo": "colores.csv",
+      "archivo": "datos/colores.csv",
       "filas": 148,
       "sha256": "63023178d255992bc50f4357676b1a27980d9235f39c8f92ec01f7d7d6c79d55"
     },
     {
-      "archivo": "significados-idiomas.csv",
+      "archivo": "datos/significados-idiomas.csv",
       "filas": 4292,
       "sha256": "1cbb028ad6d8db8368b163f48fc27cf75da2c5ae0b530ed719aae1358d0e5a98"
     },
     {
-      "archivo": "lexico-basico.csv",
+      "archivo": "datos/lexico-basico.csv",
       "filas": 2424,
       "sha256": "920a5fc52ae341302a70921b6c6eab2be43f5078af16bc8b80cfdf4a71a40132"
     },
     {
-      "archivo": "evidencia.csv",
+      "archivo": "datos/evidencia.csv",
       "filas": 148,
       "sha256": "2e899ea7b77ebe1818a29b0fbc47c190c4c167eaf3b0a193a68bd1d3835dbac9"
     },
     {
-      "archivo": "significados-culturales.csv",
+      "archivo": "datos/significados-culturales.csv",
       "filas": 28,
       "sha256": "a9384295525e0dbbaf922ab453326a02457f3dfc0d19cf7371234989c26a33e2"
     },
     {
-      "archivo": "categorias.csv",
+      "archivo": "datos/categorias.csv",
       "filas": 210,
       "sha256": "9af6af472478cb4dcb6664c435643253c1e82a8423737d47f55577aa836c2ac6"
     },
     {
-      "archivo": "referencias.csv",
+      "archivo": "datos/referencias.csv",
       "filas": 35,
       "sha256": "01a634af16693c99b1be1c1ff353742515fcf1d9fdc6093284d8b9f512202f17"
     },
     {
-      "archivo": "nombres-completos.csv",
+      "archivo": "datos/nombres-completos.csv",
       "filas": 31935,
       "sha256": "a2f6aad7941b85af40aa121ea5aa8d4639de3e92972549bd807cb4c72685fd14"
     }

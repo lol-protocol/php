@@ -85,7 +85,7 @@ jobs:
       - name: The PHP importer reads every row with the header's number of fields
         run: |
           php -r '
-            $csv = glob("{countries,jurisdictions}/*_master.csv", GLOB_BRACE)[0];
+            $csv = glob("{countries,jurisdictions}/source/*_master.csv", GLOB_BRACE)[0];
             $f = fopen($csv, "r");
             $header = fgetcsv($f);
             $rows = 0;

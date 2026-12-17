@@ -5,7 +5,7 @@ import * as domain from "../../app/lib/domain.js";
 import * as filters from "../../app/lib/filters.js";
 import { makeFiltersEnv } from "../../../leyes-comunes/tests/filters/env.js";
 
-export const bundle = JSON.parse(readFileSync(new URL("../../countries/index.json", import.meta.url), "utf-8"));
+export const bundle = JSON.parse(readFileSync(new URL("../../countries/built/index.json", import.meta.url), "utf-8"));
 export { filters, domain };
 export const env = makeFiltersEnv({ filters, data, domain, bundle });
 export const { config, rows, ids, count, facet } = env;

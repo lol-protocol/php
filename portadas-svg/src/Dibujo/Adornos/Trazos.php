@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Adornos;
 
+use PortadasSvg\Apoyo\Numeros;
 use PortadasSvg\Dibujo\Svg;
 
 /** Trazos de línea con los que se dibujan los adornos y los motivos: líneas quebradas, círculos y curvas. */
@@ -155,6 +156,6 @@ abstract class Trazos
     /** Grosor de línea para un adorno de `$alto` mm: fino, pero no tanto que se pierda en pantalla. */
     protected static function grosor(float $alto): float
     {
-        return max(0.18, round($alto * 0.045, 2));
+        return max(0.18, Numeros::redondear($alto * 0.045, 2));
     }
 }

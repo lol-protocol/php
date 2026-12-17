@@ -16,7 +16,7 @@
 - **Lo que dice la ley** no está comprobado contra el texto oficial. Desde la
   sesión que preparó esto no se llega a `bcn.cl` ni a `leychile.cl`, y las
   fuentes del repositorio son resúmenes de terceros
-  ([`privacy-laws/countries/cl/laws.json`](privacy-laws/countries/cl/laws.json),
+  ([`privacy-laws/countries/built/cl/laws.json`](privacy-laws/countries/built/cl/laws.json),
   `confidence: medium`). Por eso cada afirmación sobre la ley lleva su nivel de
   confianza (§2) y la sección 7 lista, como preguntas, lo que hay que cotejar
   con el texto oficial.

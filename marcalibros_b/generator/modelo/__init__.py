@@ -5,10 +5,10 @@ etiqueta, id del diseño) son documentos separados; la marca solo referencia al 
 Los esquemas están en datos/*.schema.json.
 
     from modelo import validar_diseno, validar_marca, sugerencias_por_gutenberg"""
-from nucleo.rutas import RAIZ, DATOS
+from nucleo.rutas import RAIZ, ESQUEMAS
 from .validacion import _validador, _errores, validar_diseno, validar_marca
 from .autores import PALABRAS_VACIAS, _tokens, _mismo_token, anios_de_vida, reconoce_autor, _parecido
 from .libros import sugerencias_por_gutenberg, cargar_titulos_originales, autor_del_libro, obra_base, obras_del_libro, sugerencias_por_metadatos
 from .generos import cargar_generos, genero_de_obra
 
-__all__ = ["RAIZ", "DATOS", "_validador", "_errores", "validar_diseno", "validar_marca", "PALABRAS_VACIAS", "_tokens", "_mismo_token", "anios_de_vida", "reconoce_autor", "_parecido", "sugerencias_por_gutenberg", "cargar_titulos_originales", "autor_del_libro", "obra_base", "obras_del_libro", "sugerencias_por_metadatos", "cargar_generos", "genero_de_obra"]
+__all__ = ["RAIZ", "ESQUEMAS", "_validador", "_errores", "validar_diseno", "validar_marca", "PALABRAS_VACIAS", "_tokens", "_mismo_token", "anios_de_vida", "reconoce_autor", "_parecido", "sugerencias_por_gutenberg", "cargar_titulos_originales", "autor_del_libro", "obra_base", "obras_del_libro", "sugerencias_por_metadatos", "cargar_generos", "genero_de_obra"]

@@ -16,12 +16,17 @@ final class Conexion
             }
         }
 
-        $pdo = new \PDO($dsn, $user, $password, [
+        $opciones = [
             \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
             \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC,
             \PDO::ATTR_EMULATE_PREPARES => false,
             \PDO::ATTR_STRINGIFY_FETCHES => false,
-        ]);
+        ];
+        // PHP 8.4 or later: PDO::connect() returns the driver's own class (Pdo\Sqlite), which is where PHP 8.5
+        // moved the SQLite functions. Before that, `new \PDO` is the only way and has them all.
+        $pdo = method_exists(\PDO::class, 'connect')
+            ? \PDO::connect($dsn, $user, $password, $opciones)
+            : new \PDO($dsn, $user, $password, $opciones);
 
         $driver = (string)$pdo->getAttribute(\PDO::ATTR_DRIVER_NAME);
         if ($driver === 'sqlite') {
@@ -32,11 +37,11 @@ final class Conexion
             $pdo->exec('PRAGMA journal_mode = WAL');
             // PostgreSQL's TRANSLATE(), which SQLite lacks: the searches use it
             // to ignore accents (Repository::sinAcentos()), so both engines run the same SQL.
-            $pdo->sqliteCreateFunction('translate', [FuncionesSqlite::class, 'traducir'], 3, \PDO::SQLITE_DETERMINISTIC);
+            FuncionesSqlite::registrar($pdo, 'translate', [FuncionesSqlite::class, 'traducir'], 3, true);
             // And octet_length(), which PostgreSQL has and SQLite only since 3.43: sinAcentos() asks it whether a
             // text is all ASCII, to skip the translation. A newer SQLite brings its own, which is faster.
             if (version_compare((string)$pdo->getAttribute(\PDO::ATTR_SERVER_VERSION), '3.43.0', '<')) {
-                $pdo->sqliteCreateFunction('octet_length', [FuncionesSqlite::class, 'bytes'], 1, \PDO::SQLITE_DETERMINISTIC);
+                FuncionesSqlite::registrar($pdo, 'octet_length', [FuncionesSqlite::class, 'bytes'], 1, true);
             }
         }
 

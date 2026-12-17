@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Api\Endpoints;
 
+use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Auth\Credenciales;
 use SistemaNuevo\Auth\Csrf;
@@ -26,7 +27,7 @@ final class SesionEndpoint
             return;
         }
 
-        $body = Respuestas::cuerpoJson();
+        $body = Peticion::cuerpoJson();
         $username = is_string($body['username'] ?? null) ? $body['username'] : '';
         $password = is_string($body['password'] ?? null) ? $body['password'] : '';
 
@@ -51,7 +52,7 @@ final class SesionEndpoint
 
     public static function logout(): void
     {
-        if (!Respuestas::exigirCsrf()) {
+        if (!Peticion::exigirCsrf()) {
             return;
         }
 

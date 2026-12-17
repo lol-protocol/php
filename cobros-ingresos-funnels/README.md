@@ -710,9 +710,11 @@ src/
                       CobranzaRepository (esa cartera por cliente),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento),
                       HistorialDeTasasRepository (el historial de las tasas de cambio) y
-                      AnonimizacionRepository (anonimizar a un cliente y deshacerlo),
+                      AnonimizacionRepository (anonimizar a un cliente y deshacerlo; la auditoría de lo
+                      que se le cargó la saca y la devuelve AuditoriaAnonimizada),
                       FunnelRepository (conversión por etapa, canal, país, género y edad;
-                      ingresos por canal) y
+                      sus ingresos por canal y sus cohortes los calculan IngresosPorCanal y
+                      CohortesDeConversion, que él expone) y
                       SegmentacionRepository (top país/ciudad/idioma/género/edad,
                       LTV por cohorte; su `cobradoNetoPorClienteSql()` es la única definición
                       de «cobrado» de un cliente, que usan el LTV y los ingresos por canal)
@@ -736,7 +738,10 @@ src/
                         para que la misma fecha dé siempre los mismos datos (SeedReproducibleTest)
   Tasas/                las tasas de cambio reales: RespuestaDeTasas lee el JSON
                         de una fuente, DescargaDeTasas lo baja (solo https, sin
-                        redirecciones) y ActualizadorDeTasas valida y guarda;
+                        redirecciones) y ActualizadorDeTasas valida y guarda (con
+                        MonedasReemplazadas, que deriva las monedas que otra reemplazó, y
+                        ReexpresionDeTasas, que vuelve a expresar con la primera tasa real las
+                        filas grabadas con la de ejemplo);
                         todo testeado sin salir a la red
   Repositories/Anulable.php  trait con el soft-delete que comparten
                         BoletaRepository y PagoRepository: un unico
@@ -754,6 +759,10 @@ src/
                         horaria para PHP y Postgres) y transaccion(), anidable
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
                         zona horaria IANA validada, testeado
+  Nucleo/ArchivoDeEntorno.php   el .env del servidor: solo las variables de una lista cerrada
+                        (nunca APP_ENV), formato NOMBRE=valor; Config lo lee después del entorno
+  Nucleo/UrlDeLaBase.php      DATABASE_URL desarmada en DB_HOST, DB_PORT, DB_NAME, DB_USER y
+                        DB_PASSWORD; una URL mal armada falla sin repetir la clave
   Nucleo/Migrador.php          aplica datos/estaticos/migraciones/ y recuerda cuales corrieron
   Nucleo/ConexionSegura.php    detecta HTTPS (directo o detras de proxy), testeado
   Nucleo/ManejadorDeErrores.php      red de seguridad para excepciones no capturadas

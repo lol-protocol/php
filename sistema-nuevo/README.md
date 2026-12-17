@@ -473,7 +473,7 @@ phpstan analyse --no-progress
   `/api/timeline`, `LineaTiempoEndpoint::universoDesdeQuery()`: los valores por defecto, el grupo de países,
   un grupo que ya no existe). Y `Respuestas::error()`: todo error lleva su texto y su `codigo`, y ningún endpoint arma el
   suyo a mano (se recorre el código de `servidor-php/` buscándolos). Y los helpers de
-  los endpoints (`Respuestas::responder`, `cuerpoJson`, `exigirMetodo`,
+  los endpoints (`Respuestas::responder`, `Peticion::cuerpoJson`, `exigirMetodo`,
   `exigirCsrf`): su comportamiento, y el mismo recorrido para que la
   serialización, la lectura del cuerpo y el chequeo CSRF existan en un solo lugar.
 - `pruebas/php-integracion/`: `AlmacenFiltros` (CRUD completo, age_min=0/null no se
@@ -693,11 +693,11 @@ resolución (y que `/api/users/`, `/api/filtros/abc` o `/api/USERS` no resuelvan
 las únicas rutas con `'sesion'` sean esas tres, que cada método exista y reciba justo
 los argumentos de su ruta, y que ningún otro archivo escriba rutas.
 
-**Piezas compartidas** (`Api/Respuestas.php`, `Api/Consulta.php` y `Api/Alcance.php`, un solo lugar cada una): `Respuestas::responder()`
+**Piezas compartidas** (`Api/Respuestas.php`, `Api/Peticion.php`, `Api/Consulta.php` y `Api/Alcance.php`, un solo lugar cada una): `Respuestas::responder()`
 serializa toda respuesta (JSON con el UTF-8 crudo; una bandera de `json_encode` olvidada
-en un endpoint ya fue una inconsistencia real), `Respuestas::cuerpoJson()` lee el cuerpo del
+en un endpoint ya fue una inconsistencia real), `Peticion::cuerpoJson()` lee el cuerpo del
 pedido y devuelve siempre un array (vacío, mal formado o un JSON que no es un objeto dan
-`[]`), y `Respuestas::exigirMetodo()` / `exigirCsrf()` (juntos, `exigirMutacion()`; y `despachar()` para los endpoints con varios métodos: GET libre, el resto con CSRF) responden 405 / 403 y devuelven
+`[]`), y `Peticion::exigirMetodo()` / `exigirCsrf()` (juntos, `exigirMutacion()`; y `despachar()` para los endpoints con varios métodos: GET libre, el resto con CSRF) responden 405 / 403 y devuelven
 `false` para que el endpoint corte. `pruebas/php/api-helpers-test.php` las prueba y
 recorre `servidor-php/` para que ningún endpoint vuelva a armar lo suyo.
 
@@ -769,7 +769,7 @@ Cada punto de entrada (`publico/index.php`, los ejecutores de pruebas, los scrip
 
 | Módulo | Qué es y su interfaz pública |
 |---|---|
-| `Api` | La capa HTTP. `Rutas` (tabla y resolución), `Respuestas`, `Consulta`, `Alcance`, `Paginacion`, `FiltroValidacion`, `LineaTiempoCohortes`, `InterruptoresApi`; y `Api\Endpoints\*Endpoint`, un manejador por recurso |
+| `Api` | La capa HTTP. `Rutas` (tabla y resolución), `Respuestas` (lo que sale) y `Peticion` (lo que se exige de lo que entra), `Consulta`, `Alcance`, `Paginacion`, `FiltroValidacion`, `LineaTiempoCohortes`, `InterruptoresApi`; y `Api\Endpoints\*Endpoint`, un manejador por recurso |
 | `Auth` | `Sesion` (iniciar, marcar autenticado, cerrar), `Credenciales::verificar`, `Csrf` (token y validación de cabecera) |
 | `Saneador` | `Accion::sanear` y las piezas que usa: `Primitivas`, `MarcaTemporal`, `AccionMonto`, `AccionCampos`, `AccionIp` |
 | `Datos` | Acceso a PostgreSQL: `ConexionBd`, la base `Almacen` (conexión, `abrir()` y `ejecutar()` de una sentencia preparada) y los `Almacen*` que la extienden (datos, acciones, configuración, filtros, notas, KPIs, administradores…) |

@@ -16,3 +16,30 @@ Registro de lo aplicado en este pulido de `url-routing/`, con el PR de cada cosa
 | D4 | `02-PENDIENTES.md` | este PR |
 
 La carpeta de despliegue de este proyecto se llama `deploy/`, no `despliegue/`: se respetó el nombre que ya tenía.
+
+## Opcionales
+- ✅ **D1** · `00-LEEME.md` · resumen corto con emojis y los pasos en el VPS. **Los pasos de Windows quedaron como FALTANTE**: no consta cómo se copian los cambios desde Windows.
+- ✅ **D2** · `00-CONTEXTO_IA.md` · stack, arquitectura de una petición, decisiones que no se cambian, dependencia hermana y comandos, con las rutas actuales (`src/`, `resources/`).
+- ✅ **D3** · `deploy/desplegar-vps.sh` · simula por omisión; `--aplicar` respalda (permisos 600, sin `vendor/`), hace `git pull --ff-only`, instala, migra y recarga el servicio `php*-fpm` que encuentre. No copia archivos ni usa `rsync`.
+- ✅ **D4** · `02-PENDIENTES.md` · lo que queda, con prioridad.
+- ✅ `README.md` y `docs/DESPLIEGUE.md` (paso 9) · mencionan los archivos y el script nuevos.
+
+## Lo que no se hizo
+- ⚠️ **Secretos reales:** no había ninguno. `.env` no está versionado y `.env.example` trae las claves vacías, así que no hizo falta un `.env.ejemplo` nuevo.
+- ⚠️ **No se renombró nada** ni se tocó código de la aplicación: solo ejemplo de nginx, documentación y un script nuevo.
+- 🧪 **No se pudo probar** `desplegar-vps.sh --aplicar` en un VPS real ni en Ubuntu 26.04; se probó en un clon local con `composer` y `systemctl` falsos.
+
+# Segundo pulido de `url-routing/`
+
+Diagnóstico solo de lectura (código compilado, servidor y scripts probados de verdad), y después se aplicó lo aprobado.
+
+## Correcciones
+- ✅ **C1** · `.github/workflows/pruebas-url-routing.yml` · la matriz suma PHP 8.5 (el de Ubuntu 26.04). Corre, pero **no bloquea** (`continue-on-error`) hasta ver qué avisa; antes la CI llegaba solo hasta 8.4.
+- ✅ **C2** · `deploy/nginx.conf.example`, `deploy/smoke-test.sh`, `README.md` · el `root` de ejemplo pasa a `/var/www/php/url-routing/public`, que es donde la guía instala el código. **Esto cambia lo decidido en C4 del primer pulido** (allí el valor se dejó igual y se avisó con un comentario): el smoke test reemplaza ahora la ruta nueva.
+- ✅ **C3** · `.github/workflows/pruebas-url-routing.yml` · los dos comentarios citan `src/Support/Dominio/FiltroPedidos.php`, donde vive ahora.
+- ✅ **C4** · `database/genealogy/migrations/005_...sql` y `006_...sql` · dos comentarios citan `Support/Dominio/Retiros.php` y `Support/Dominio/FiltroPedidos.php`. El `Migrator` no calcula huella de las migraciones, así que cambiar un comentario no afecta a las ya aplicadas.
+- ✅ **C5** · `src/Support/Datos/Database/Conexion.php`, `FuncionesSqlite.php`, `tests/Support/ServidorDePrueba.php` y cuatro pruebas de repositorios · los avisos de PHP 8.5: `PDO::sqliteCreateFunction()` y `PDO::SQLITE_DETERMINISTIC` pasan por `FuncionesSqlite::registrar()` (usa `Pdo\Sqlite::createFunction()` cuando la conexión se abre con `PDO::connect()`, PHP 8.4 o más, y el método viejo antes), y `$http_response_header` por `http_get_last_response_headers()` cuando existe (antes de 8.4 la variable vive en `tests/Support/leer-http-antiguo.php`, que solo se carga ahí, porque 8.5 avisa con solo ver el nombre). **Solo se probó en PHP 8.3** (camino viejo): el camino nuevo lo prueba la CI de 8.4 y 8.5. También `resources/views/genealogy/persona/show.php` usaba `null` como índice (`$persona['sexo'] ?? ''`): otro aviso de 8.5 que salía por pantalla. Probado con PHP 8.5.13 compilado a mano (SQLite y PostgreSQL): 1505 pruebas, 0 avisos.
+
+## Lo que no se hizo
+- 🧪 No se corrió el smoke test completo (pide nginx y PHP-FPM, que corre la CI) ni `shellcheck` (no está instalado).
+- ⚠️ No se tocó código de la aplicación ni se renombró nada.

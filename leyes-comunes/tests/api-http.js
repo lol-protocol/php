@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { startPhpServer } from "../tests/helpers/php-server.js";
+import { startPhpServer } from "./helpers/php-server.js";
 
 /** ctx: what is each module's own (get, root, skip, live, P). */
 export function defineApiHttp({ get, root, skip, live, P }) {
@@ -61,8 +61,8 @@ export function defineApiHttp({ get, root, skip, live, P }) {
     try {
       cpSync(join(root, "api.php"), join(broken, "api.php"));
       cpSync(join(root, "api"), join(broken, "api"), { recursive: true });
-      mkdirSync(join(broken, P.bundleKey), { recursive: true });
-      writeFileSync(join(broken, P.bundleKey, "index.json"), "not json at all\n");
+      mkdirSync(join(broken, P.bundleKey, "built"), { recursive: true });
+      writeFileSync(join(broken, P.bundleKey, "built", "index.json"), "not json at all\n");
       server = await startPhpServer(broken);
       const head = await get(server, `action=${P.bundleKey}`, { method: "HEAD" });
       const etag = head.headers.get("etag");

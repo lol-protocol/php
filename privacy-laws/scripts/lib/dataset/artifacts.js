@@ -1,5 +1,5 @@
 // The files built from the master CSV: one folder per country plus the bundle the web app loads (the code is shared).
-import { createArtifacts } from "../../../../leyes-comunes/dataset-core.js";
+import { createArtifacts } from "../../../../leyes-comunes/js/dataset.js";
 import { COLUMNS } from "./constants.js";
 import { translationDictionaries } from "./core.js";
 

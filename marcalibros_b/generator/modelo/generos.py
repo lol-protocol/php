@@ -18,7 +18,7 @@ def genero_de_obra(obra, autor, generos=None):
     por_tipo = {t: fam["id"] for fam in g["generos"] for t in fam["tipos"]}
     if obra["tipo"] != "tema":
         if obra["tipo"] not in por_tipo:
-            raise ValueError(f"el tipo «{obra['tipo']}» de «{obra['titulo']}» no tiene género en catalog/generos.yaml")
+            raise ValueError(f"el tipo «{obra['tipo']}» de «{obra['titulo']}» no tiene género en datos/estaticos/catalogo/generos.yaml")
         return por_tipo[obra["tipo"]]
     if obra["id"] in g.get("temas_sueltos", {}):
         return g["temas_sueltos"][obra["id"]]
@@ -27,4 +27,4 @@ def genero_de_obra(obra, autor, generos=None):
         return genero_de_obra(autor["obras"][base], autor, g)
     if obra.get("de") in g["temas_de_colecciones"]:
         return g["temas_de_colecciones"][obra["de"]]
-    raise ValueError(f"el tema «{obra['titulo']}» (de «{obra.get('de')}») no tiene obra base ni colección en catalog/generos.yaml")
+    raise ValueError(f"el tema «{obra['titulo']}» (de «{obra.get('de')}») no tiene obra base ni colección en datos/estaticos/catalogo/generos.yaml")

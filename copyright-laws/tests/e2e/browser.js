@@ -61,7 +61,7 @@ export async function newPage(browser, options = {}) {
   return { page, context, problems, dialogs, summary: () => page.locator("#resultsSummary").textContent() };
 }
 
-/** Shown count from "12 of 123 laws · …" (English UI). */
+/** Shown/total from "12 of 102 laws · …" (English UI). */
 export const shownCount = (summary) => Number(summary.match(/^(\d+)/)[1]);
 
 let axeSource;

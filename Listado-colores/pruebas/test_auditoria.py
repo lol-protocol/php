@@ -94,9 +94,9 @@ class Auditoria(unittest.TestCase):
 
     def test_el_informe_del_repositorio_esta_al_dia(self):
         # nombres-completos.csv real, sin recalcular las distancias: es el mismo texto que genera main().
-        self.assertEqual(auditoria.informe(REAL["completa"]), (AQUI / "auditoria-nombres.md").read_text(encoding="utf-8"))
+        self.assertEqual(auditoria.informe(REAL["completa"]), (AQUI / "generado" / "auditoria-nombres.md").read_text(encoding="utf-8"))
 
     def test_el_informe_de_la_carpeta_reducida_cuenta_sus_nombres(self):
-        texto = (BASE["carpeta"] / "auditoria-nombres.md").read_text(encoding="utf-8")
+        texto = (BASE["carpeta"] / "generado" / "auditoria-nombres.md").read_text(encoding="utf-8")
         self.assertIn("Revisa automáticamente los 244 nombres", texto)
         self.assertIn("Hex distintos: 244 para 244 nombres.", texto)

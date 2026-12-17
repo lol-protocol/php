@@ -274,6 +274,9 @@ final class Usuarios
             throw new \RuntimeException("No se puede crear {$dir}");
         }
         $fh = fopen($this->ruta . '.lock', 'c');
+        if ($fh !== false) {
+            @chmod($this->ruta . '.lock', 0600);
+        }
         if ($fh === false || !flock($fh, LOCK_EX)) {
             throw new \RuntimeException('No se pudo bloquear los usuarios.');
         }
@@ -281,7 +284,8 @@ final class Usuarios
             $nuevos = $cambio($this->leer());
             $json = json_encode($nuevos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
             $temp = $this->ruta . '.' . bin2hex(random_bytes(4)) . '.tmp';
-            if (file_put_contents($temp, $json) === false || !rename($temp, $this->ruta)) {
+            // Guarda los hashes de las claves: solo el dueño lo lee (el archivo temporal nace con 0644).
+            if (file_put_contents($temp, $json) === false || !chmod($temp, 0600) || !rename($temp, $this->ruta)) {
                 @unlink($temp);
                 throw new \RuntimeException("No se pudo guardar {$this->ruta}");
             }

@@ -6,7 +6,7 @@ Este archivo solo orienta. La documentación vive en [`docs/`](docs/); el esquem
 
 ## Qué carpeta se publica
 
-**Solo `public/`.** El servidor web apunta ahí (`root /var/www/url-routing/public`, ver `deploy/nginx.conf.example`); el resto del proyecto, incluido este archivo, no se sirve. No pongas nada en `public/` que no deba ser público.
+**Solo `public/`.** El servidor web apunta ahí (`root /var/www/php/url-routing/public`, ver `deploy/nginx.conf.example`); el resto del proyecto, incluido este archivo, no se sirve. No pongas nada en `public/` que no deba ser público.
 
 ## Requisitos
 

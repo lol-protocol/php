@@ -8,7 +8,7 @@ import { openApp, root } from "./browser.js";
 export const app = await openApp();
 export const { skip } = app;
 
-export const bundle = JSON.parse(readFileSync(join(root, "jurisdictions", "index.json"), "utf-8"));
+export const bundle = JSON.parse(readFileSync(join(root, "jurisdictions", "built", "index.json"), "utf-8"));
 export const { rows } = hydrate(bundle, enrichRow);
 export const N = rows.length;
 export const J = bundle.jurisdictions.length;

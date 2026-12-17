@@ -1,5 +1,5 @@
-// Builds jurisdictions/{tld}/{info.json,laws.json,laws.csv} and jurisdictions/index.json
-// from jurisdictions/copyright_laws_master.csv.
+// Builds jurisdictions/built/{tld}/{info.json,laws.json,laws.csv} and jurisdictions/built/index.json
+// from jurisdictions/source/copyright_laws_master.csv.
 //   node scripts/reorganize-by-jurisdiction.js           write generated files
 //   node scripts/reorganize-by-jurisdiction.js --check   fail if generated files are stale
 import {

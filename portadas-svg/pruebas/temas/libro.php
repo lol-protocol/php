@@ -189,4 +189,13 @@ return [
             }
         }
     },
+
+    'El esquema acepta el formato con nombre en cualquier caja, como el lector' => function (): void {
+        $patron = EsquemaJson::sinDistinguirMayusculas(['novela', 'a5', 'ebook']);
+        foreach (['novela', 'Novela', 'NOVELA', 'a5', 'A5', 'eBook'] as $nombre) {
+            verdadero(preg_match('/' . $patron . '/D', $nombre) === 1, "«{$nombre}» debe pasar el patrón");
+            Libro::desdeArray('x', ['titulo' => 'T', 'autor' => 'A', 'formato' => $nombre, 'paginas' => 100]);
+        }
+        verdadero(preg_match('/' . $patron . '/D', 'folio') !== 1, '«folio» no es un formato');
+    },
 ];

@@ -16,7 +16,8 @@ declare(strict_types=1);
  * cheap 304 instead of downloading the data again, and is gzip-compressed.
  */
 
-const DATA_DIR = __DIR__ . '/countries';
+const BUILT_DIR = __DIR__ . '/countries/built';
+const CACHE_DIR = __DIR__ . '/countries/cache'; // the downloaded texts (not in git)
 const BUNDLE_KEY = 'countries';
 const CACHE_MAX_AGE = 300;
 const JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
@@ -31,62 +32,7 @@ require __DIR__ . '/api/params.php';
 require __DIR__ . '/api/cache.php';
 require __DIR__ . '/api/send.php';
 require __DIR__ . '/api/listing.php';
+require __DIR__ . '/api/routes.php';
 
-$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-if ($method === 'OPTIONS') {
-    http_response_code(204);
-    exit;
-}
-if ($method !== 'GET' && $method !== 'HEAD') {
-    header('Allow: GET, HEAD, OPTIONS');
-    fail(405, 'Only GET, HEAD and OPTIONS are supported');
-}
-
-$action = (string) ($_GET['action'] ?? '');
-
-switch ($action) {
-    case 'countries':
-        sendListing();
-
-    case 'bundle':
-        sendJsonFile(bundlePath());
-
-    case 'country':
-        $tld = tldParam();
-        sendWrappedJsonFile(existingFile(DATA_DIR . "/$tld/laws.json", "No data for country: $tld"));
-
-    case 'country_info':
-        $tld = tldParam();
-        sendWrappedJsonFile(existingFile(DATA_DIR . "/$tld/info.json", "No data for country: $tld"));
-
-    case 'country_csv':
-        $tld = tldParam();
-        sendFile(existingFile(DATA_DIR . "/$tld/laws.csv", "No data for country: $tld"), 'text/csv; charset=utf-8');
-
-    case 'texts':
-        $tld = tldParam();
-        $index = DATA_DIR . "/$tld/texts/index.json";
-        if (!is_file($index)) {
-            if (!is_dir(DATA_DIR . "/$tld")) {
-                fail(404, "No data for country: $tld");
-            }
-            header('Content-Type: application/json; charset=utf-8');
-            echo '{"data":[]}';
-            exit;
-        }
-        sendFile($index, 'application/json; charset=utf-8', '{"data":', '}');
-
-    case 'text':
-        $tld = tldParam();
-        $slug = slugParam();
-        foreach (['md' => 'text/markdown; charset=utf-8', 'txt' => 'text/plain; charset=utf-8'] as $ext => $type) {
-            $file = DATA_DIR . "/$tld/texts/$slug.$ext";
-            if (is_file($file)) {
-                sendFile($file, $type);
-            }
-        }
-        fail(404, "No cached text for $tld/$slug");
-
-    default:
-        fail(400, 'Unknown action. Use: countries, bundle, country, country_info, country_csv, texts, text');
-}
+checkMethod();
+route((string) ($_GET['action'] ?? ''));

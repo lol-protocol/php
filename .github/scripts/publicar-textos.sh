@@ -47,12 +47,14 @@ if git ls-remote --exit-code --heads "$remoto" "refs/heads/$rama" >/dev/null 2>&
   if git -C "$previa" fetch -q --depth=1 "$remoto" "refs/heads/$rama" 2>/dev/null && git -C "$previa" checkout -q FETCH_HEAD 2>/dev/null; then
     while IFS= read -r -d '' d; do
       rel="${d#"$previa/"}"
+      # Antes de separar source/built/cache los textos estaban en <dir>/<código>/texts: pasan a <dir>/cache/<código>/texts.
+      case "$rel" in */cache/*) ;; *) rel="${rel%%/*}/cache/${rel#*/}" ;; esac
       if [ ! -e "$tmp/$rel" ]; then
         mkdir -p "$tmp/$(dirname "$rel")"
         cp -R "$d" "$tmp/$rel"
         n=$((n + $(find "$d" -type f | wc -l)))
       fi
-    done < <(find "$previa" -path "$previa/.git" -prune -o -mindepth 3 -maxdepth 3 -type d -name texts -print0)
+    done < <(find "$previa" -path "$previa/.git" -prune -o -mindepth 3 -maxdepth 4 -type d -name texts -print0)
   fi
 fi
 

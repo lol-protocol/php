@@ -147,7 +147,7 @@ judicial o a la autoridad competente. **⚖️** Plazo de conservación y base l
 - Tratamos tus datos según la **Ley 19.628** y, desde su entrada en vigencia
   (el 1 de diciembre de 2026, según las fuentes del repositorio), la **Ley 21.719**, que crea la
   Agencia de Protección de Datos Personales. **⚖️** Confirmar fechas y
-  obligaciones (ver `privacy-laws/countries/cl/`).
+  obligaciones (ver `privacy-laws/countries/built/cl/`).
 - Puedes pedir acceso, rectificación, supresión u oposición respecto de tus
   datos con el formulario «Pedir ver, corregir o borrar mis datos» (`/s/{id}/`), que enlaza el pie de la página
   de cada persona. Te respondemos en [30] días corridos. **⚖️** Es un plazo interno provisional (fijado el

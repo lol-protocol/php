@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Adornos;
 
+use PortadasSvg\Apoyo\Numeros;
 use PortadasSvg\Dibujo\Adornos\Tradiciones\Arabe;
 use PortadasSvg\Dibujo\Adornos\Tradiciones\Celta;
 use PortadasSvg\Dibujo\Adornos\Tradiciones\China;
@@ -79,7 +80,7 @@ abstract class Adorno extends Trazos
      */
     protected static function repetir(Rectangulo $zona, float $ancho, callable $modulo): string
     {
-        $cuantos = max(1, (int) round($zona->ancho / $ancho));
+        $cuantos = max(1, (int) Numeros::redondear($zona->ancho / $ancho, 0));
         $paso = $zona->ancho / $cuantos;
         $svg = '';
         for ($i = 0; $i < $cuantos; $i++) {

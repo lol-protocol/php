@@ -1,6 +1,6 @@
 """El CSV de revisión: una fila por autor y por obra."""
 import urllib.parse
-from nucleo.rutas import RAIZ, CATALOGO
+from nucleo.rutas import CATALOGO, REVISION
 
 
 
@@ -8,7 +8,7 @@ from nucleo.rutas import RAIZ, CATALOGO
 TAXONOMIA = CATALOGO / "taxonomia.yaml"
 
 
-CSV_LISTA = RAIZ / "REVISION-GUTENBERG.csv"
+CSV_LISTA = REVISION / "REVISION-GUTENBERG.csv"
 
 
 CAMPOS = ["pieza", "autor", "obra", "buscar", "estado", "id", "nota"]  # `nota`: de dónde sale lo prellenado; `aplicar` la ignora

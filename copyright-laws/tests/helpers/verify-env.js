@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { parse } from "csv-parse/sync";
 import * as real from "../../scripts/lib/dataset.js";
 import { makeSandbox } from "../../../leyes-comunes/tests/helpers/sandbox.js";
-import { createVerify } from "../../../leyes-comunes/verify-core.js";
+import { createVerify } from "../../../leyes-comunes/js/verify.js";
 
 /** A copy of the data in a temporary folder, so the test never touches the real CSVs. */
 export function sandbox() {

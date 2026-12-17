@@ -286,7 +286,7 @@ class Revision(PruebaConErrores):
 
     def test_el_visor_lleva_los_datos_y_nada_externo(self):
         html = visor_real()
-        plantilla = (AQUI / "visor-plantilla.html").read_text(encoding="utf-8")
+        plantilla = (AQUI / "plantillas" / "visor-plantilla.html").read_text(encoding="utf-8")
         self.assertIn(revision.MARCA_DATOS, plantilla)
         self.assertNotIn(revision.MARCA_DATOS, html)
         self.assertEqual(html.count("<script>"), 1)

@@ -1,10 +1,8 @@
 """Escrituras no latinas: fuentes Noto en subconjunto, composición con HarfBuzz y los dos renderers."""
-import sys
 
 import pytest
-import yaml
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
+from nucleo.rutas import FUENTES, RAIZ, del_catalogo  # noqa: E402, F401
 
 import subconjuntos  # noqa: E402
 import texto as tx  # noqa: E402
@@ -62,7 +60,7 @@ def test_el_latin_no_cambia():
 
 
 def test_los_subconjuntos_cubren_las_frases():
-    frases = yaml.safe_load((RAIZ / "catalog" / "frases.yaml").read_text(encoding="utf-8"))
+    frases = del_catalogo("frases.yaml")
     for q in (q for lista in frases["movimientos"].values() for q in lista):
         if tx.fuente_de_idioma(q.get("idioma")):
             assert all(tx.soporta(c, q["idioma"]) for c in q["texto"] if not c.isspace()), q["texto"]
@@ -70,7 +68,7 @@ def test_los_subconjuntos_cubren_las_frases():
 
 
 def test_los_subconjuntos_son_pequenos_y_llevan_licencia():
-    carpeta = RAIZ / "generator" / "fuentes"
+    carpeta = FUENTES
     for datos in tx.escrituras()["fuentes"].values():
         assert (carpeta / datos["archivo"]).stat().st_size < 150_000
     assert (carpeta / "LICENCIA-Noto-OFL.txt").exists()

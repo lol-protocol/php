@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Appends what changed in the master CSV to jurisdictions/changes.csv (the per-row history shown on the jurisdiction card).
+// Appends what changed in the master CSV to jurisdictions/source/changes.csv (the per-row history shown on the jurisdiction card).
 //
 //   npm run changes                         compare with the last commit (HEAD)
 //   npm run changes -- --since=origin/master compare with another git revision
@@ -10,11 +10,11 @@
 // Run it after editing the master CSV and before committing. A renamed law keeps its history:
 // older entries (and its field sources) are moved to the new name.
 import * as dataset from "./lib/dataset.js";
-import { followRenames, unrecorded, createRecordChanges } from "../../leyes-comunes/record-changes-core.js";
-import { runMain } from "../../leyes-comunes/run-main.js";
+import { followRenames, unrecorded, createRecordChanges } from "../../leyes-comunes/js/record-changes.js";
+import { runMain } from "../../leyes-comunes/js/run-main.js";
 
 // The comparison and the writing of changes.csv are shared with the other laws module; see
-// ../../leyes-comunes/record-changes-core.js. This file supplies only this project's dataset.
+// ../../leyes-comunes/js/record-changes.js. This file supplies only this project's dataset.
 export { followRenames, unrecorded };
 export const { recordChanges, writeRecorded, main } = createRecordChanges({ dataset });
 

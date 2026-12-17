@@ -1,6 +1,6 @@
 // Row checks on the website and the frameworks (three states per framework).
 import { FRAMEWORKS } from "./constants.js";
-import { isHttpUrl, isPrivateHost } from "../../../../leyes-comunes/dataset-core.js";
+import { isHttpUrl, isPrivateHost } from "../../../../leyes-comunes/js/dataset.js";
 
 export function checkWebsite(record, fail) {
   if (!isHttpUrl(record.website_url)) {

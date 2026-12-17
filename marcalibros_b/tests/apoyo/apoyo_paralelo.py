@@ -4,12 +4,9 @@ import pytest
 from construccion import ajustes
 
 
-from nucleo.rutas import RAIZ, CATALOGO  # noqa: E402, F401
-
-
 @pytest.fixture
 def catalogo(tmp_path, monkeypatch):
-    monkeypatch.setattr(ajustes, "CATALOGO", tmp_path)
+    monkeypatch.setattr(ajustes, "SALIDA", tmp_path)
     return tmp_path
 
 

@@ -60,7 +60,15 @@ check "apt: espera el lock y conserva configs (01)" grep -q 'Lock::Timeout' /etc
 
 step "Landing ($D)"
 check "responde 200" test "$(http "$D" /)" = 200
-H=$(curl -s -D - -o /dev/null -H "Host: $D" -H 'Accept-Encoding: gzip' http://127.0.0.1/ | tr -d '\r')
+# Lectura de los headers: hasta 3 intentos (una vez fallo en CI con la landing en 200 y la lectura vacia; no se
+# supo por que). Si tras los intentos sigue vacia, se imprime lo recibido para poder diagnosticarlo.
+H=""
+for _ in 1 2 3; do
+    H=$(curl -s -m 10 -D - -o /dev/null -H "Host: $D" -H 'Accept-Encoding: gzip' http://127.0.0.1/ | tr -d '\r') || true
+    grep -qi '^x-frame-options:' <<< "$H" && break
+    sleep 2
+done
+grep -qi '^x-frame-options:' <<< "$H" || { echo "  (headers recibidos tras 3 intentos:)"; sed 's/^/    | /' <<< "$H"; }
 for h in Strict-Transport-Security X-Frame-Options X-Content-Type-Options Referrer-Policy; do
     check "header $h" grep -qi "^$h:" <<< "$H"
 done

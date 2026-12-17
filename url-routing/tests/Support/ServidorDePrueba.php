@@ -120,11 +120,20 @@ trait ServidorDePrueba
             'follow_location' => 0,
             'timeout' => 10,
         ]]);
-        $cuerpo = file_get_contents('http://127.0.0.1:' . self::$puerto . $uri, false, $contexto);
+        $url = 'http://127.0.0.1:' . self::$puerto . $uri;
+        if (function_exists('http_get_last_response_headers')) {
+            $cuerpo = file_get_contents($url, false, $contexto);
+            $cabeceras = http_get_last_response_headers() ?? [];
+        } else {
+            // Before PHP 8.4 the headers come in the magic $http_response_header variable, which PHP 8.5 flags as soon
+            // as it sees the name in compiled code: so it lives in a file that only loads where it is still needed.
+            require_once __DIR__ . '/leer-http-antiguo.php';
+            [$cuerpo, $cabeceras] = leerHttpAntiguo($url, $contexto);
+        }
         $this->assertNotFalse($cuerpo, "No response for {$uri}");
 
         $respuesta = ['status' => 0, 'headers' => [], 'body' => $cuerpo];
-        foreach ($http_response_header as $linea) {
+        foreach ($cabeceras as $linea) {
             if (preg_match('#^HTTP/\S+ (\d{3})#', $linea, $m) === 1) {
                 $respuesta['status'] = (int)$m[1];
             } elseif (str_contains($linea, ':')) {

@@ -36,7 +36,7 @@ se regenera con `python3 .github/scripts/listar-workflows.py`, y `estructura.yml
 | [`pruebas-parsing-fb-in-mas.yml`](workflows/pruebas-parsing-fb-in-mas.yml) | Pruebas Parsing-fb-in-mas | `push`, `pull_request`, `workflow_dispatch` | `pruebas` |
 | [`pruebas-personas-especiales.yml`](workflows/pruebas-personas-especiales.yml) | Pruebas personas-especiales | `push`, `pull_request`, `workflow_dispatch` | `personas-especiales`, `migraciones`, `analisis-estatico` |
 | [`pruebas-phone-directory.yml`](workflows/pruebas-phone-directory.yml) | Pruebas phone-directory | `push`, `pull_request`, `workflow_dispatch` | `phone-directory`, `phone-directory-ports` |
-| [`pruebas-portadas-svg.yml`](workflows/pruebas-portadas-svg.yml) | Pruebas portadas SVG | `push`, `pull_request`, `workflow_dispatch` | `pruebas` |
+| [`pruebas-portadas-svg.yml`](workflows/pruebas-portadas-svg.yml) | Pruebas portadas SVG | `push`, `pull_request`, `workflow_dispatch` | `pruebas`, `php-nuevo` |
 | [`pruebas-signos-zodiacales.yml`](workflows/pruebas-signos-zodiacales.yml) | Pruebas signos-zodiacales | `push`, `pull_request`, `workflow_dispatch` | `signos-zodiacales`, `galeria`, `php` |
 | [`pruebas-siluetas-ancestrales.yml`](workflows/pruebas-siluetas-ancestrales.yml) | Pruebas siluetas-ancestrales | `push`, `pull_request`, `workflow_dispatch` | `siluetas-ancestrales` |
 | [`pruebas-url-routing.yml`](workflows/pruebas-url-routing.yml) | Pruebas url-routing | `push`, `pull_request`, `workflow_dispatch` | `url-routing`, `analisis-estatico`, `navegador`, `despliegue` |

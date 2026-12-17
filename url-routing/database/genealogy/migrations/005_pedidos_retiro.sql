@@ -1,7 +1,7 @@
 -- Pedidos de retiro. Cualquiera, con cuenta o sin ella, puede pedir que se
 -- retire una página (/r/{id}/), y el propietario los revisa en /0/3/. Una
 -- página con un pedido en estado 'oculto' o 'retirado' responde 410 a quien no
--- es el propietario (ver Support/Retiros.php). Recibir un pedido no oculta nada
+-- es el propietario (ver Support/Dominio/Retiros.php). Recibir un pedido no oculta nada
 -- por sí solo: lo decide una persona, o cualquiera podría bajar cualquier página.
 CREATE TABLE pedidos_retiro (
     id BIGINT PRIMARY KEY CHECK (id > 0),
