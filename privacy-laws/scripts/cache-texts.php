@@ -36,4 +36,4 @@ const SCRIPT_FILE = __FILE__;
 
 // The fetching, robots.txt handling and text extraction are shared with the other laws module:
 // see ../../leyes-comunes/README.md. This file supplies only what is specific to this project.
-require __DIR__ . '/../../leyes-comunes/cache-texts-core.php';
+require __DIR__ . '/../../leyes-comunes/php/cache-texts.php';

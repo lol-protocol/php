@@ -9,7 +9,7 @@ $dir = getenv('FIXTURE_DIR') ?: __DIR__;
 $robots = getenv('ROBOTS') ?: '';
 if ($path === '/robots.txt' && $robots === 'rules') {
     header('Content-Type: text/plain');
-    echo "User-agent: *\nDisallow: /\n\n# our crawler\nUser-agent: privacy-laws-text-cache\nDisallow: /private/\nAllow: /private/public-page$\n";
+    echo "User-agent: *\nDisallow: /\n\n# our crawler\nUser-agent: " . basename(dirname(__DIR__, 2)) . "-text-cache\nDisallow: /private/\nAllow: /private/public-page$\n";
     exit;
 }
 if ($path === '/robots.txt' && $robots === '500') {

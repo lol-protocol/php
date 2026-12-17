@@ -1,5 +1,5 @@
 // Row checks on dates: enactment, effective, last check and the pending change.
-import { STALE_AFTER_DAYS, daysBetween, isRealDate } from "../../../../leyes-comunes/dataset-core.js";
+import { STALE_AFTER_DAYS, daysBetween, isRealDate } from "../../../../leyes-comunes/js/dataset.js";
 
 export function checkLawDates(record, fail) {
   for (const field of ["enactment_date", "effective_date"]) {
