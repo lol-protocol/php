@@ -1,14 +1,10 @@
 """El hash de la caché cubre lo que dibuja las piezas y nada más (rápido, sin Chromium)."""
 import ast
 import shutil
-import sys
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
-
-from construccion import ajustes  # noqa: E402
+from apoyo_comun import raiz_temporal
+from nucleo.rutas import FUENTES, GENERADOR, RAIZ  # noqa: E402
 from construccion.claves import MODULOS_DE_RENDER, archivos_de_modulo, hash_generador  # noqa: E402
-
-GENERADOR = RAIZ / "generator"
 
 
 def _importados(modulo):
@@ -37,11 +33,7 @@ def test_la_lista_cubre_todo_lo_que_construir_importa():
 
 def test_solo_los_modulos_de_render_cambian_el_hash(tmp_path, monkeypatch):
     shutil.copytree(GENERADOR, tmp_path / "generator", ignore=shutil.ignore_patterns("__pycache__"))
-    (tmp_path / "catalog").mkdir()
-    for nombre in ("animos.yaml", "motivos.yaml", "frases.yaml", "escrituras.yaml", "regiones.yaml"):
-        shutil.copy(RAIZ / "catalog" / nombre, tmp_path / "catalog" / nombre)
-    monkeypatch.setattr(ajustes, "RAIZ", tmp_path)
-    monkeypatch.setattr(ajustes, "CATALOGO", tmp_path / "catalog")
+    raiz_temporal(monkeypatch, tmp_path)
     base = hash_generador()
     for ajeno in ("editor/__init__", "modelo/__init__", "bin/marca", "bin/gutenberg_manual", "bin/revision_web", "bin/verificar_gutenberg"):
         with open(tmp_path / "generator" / f"{ajeno}.py", "a", encoding="utf-8") as f:
@@ -65,6 +57,6 @@ def test_la_clave_de_cache_del_workflow_cubre_lo_que_dibuja_las_piezas():
     faltan = [m for m in MODULOS_DE_RENDER
               if f"marcalibros_b/generator/{m}.py" not in clave and f"marcalibros_b/generator/{m}/**/*.py" not in clave]
     assert not faltan, f"faltan en la clave de caché de marcalibros-b.yml: {faltan}"
-    for extension in sorted({f.suffix for f in (GENERADOR / "fuentes").glob("*") if f.suffix in (".ttf", ".otf")}):
+    for extension in sorted({f.suffix for f in FUENTES.glob("*") if f.suffix in (".ttf", ".otf")}):
         assert f"fuentes/*{extension}" in clave, f"la clave no cubre las fuentes {extension}"
-    assert "marcalibros_b/catalog/*.yaml" in clave
+    assert "marcalibros_b/datos/estaticos/catalogo/*.yaml" in clave

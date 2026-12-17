@@ -25,7 +25,7 @@ from nucleo.rutas import RAIZ  # noqa: E402
 
 
 
-SALIDA = RAIZ / "marca"
+CARPETA_MARCA = RAIZ / "marca"
 
 
 def todo():
@@ -58,13 +58,13 @@ def main(argv=None):
     args = ap.parse_args(argv)
     piezas = todo()
     for ruta, contenido in piezas.items():
-        destino = SALIDA / ruta
+        destino = CARPETA_MARCA / ruta
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(contenido, encoding="utf-8")
     if args.png:
         for n in PREVIEWS:
-            a_png(SALIDA / f"previews/{n}.svg", SALIDA / f"previews/{n}.png", 1200, 630)
-    print(f"marca: {len(piezas)} archivos en {SALIDA.relative_to(RAIZ)}/")
+            a_png(CARPETA_MARCA / f"previews/{n}.svg", CARPETA_MARCA / f"previews/{n}.png", 1200, 630)
+    print(f"marca: {len(piezas)} archivos en {CARPETA_MARCA.relative_to(RAIZ)}/")
 
 
 if __name__ == "__main__":

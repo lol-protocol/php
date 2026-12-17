@@ -2,18 +2,9 @@ __pycache__/
 *.pyc
 
 # El catálogo completo es salida del generador y se publica como artefacto de CI
-# (.github/workflows/marcalibros-b.yml). En git quedan la taxonomía, el generador,
-# el manifest y unas pocas muestras en catalog/muestras/.
-catalog/svg/
-catalog/jpg/
-catalog/jpg2x/
-catalog/revision/
+# (.github/workflows/marcalibros-b.yml). En git quedan los datos (datos/estaticos/), el generador,
+# el manifest y unas pocas muestras (datos/generados/).
+salida/
 
-# Caché de la compilación incremental (se restaura en CI con actions/cache)
-catalog/.cache/
-
-# Miniaturas de las plantillas del editor: las genera generator/editor_datos.py --sprites (y la CI)
-editor/plantillas/
-
-# Sprites y escenas de las plantillas del editor: salida de `python generator/editor_datos.py --sprites`; la CI los genera.
+# Miniaturas de las plantillas del editor: las genera generator/bin/editor_datos.py --sprites (y la CI)
 editor/plantillas/

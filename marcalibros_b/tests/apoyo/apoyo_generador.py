@@ -2,9 +2,7 @@
 import functools
 import hashlib
 import json
-from pathlib import Path
 
-import yaml
 
 from construccion.asignacion import cargar_animos, recorrer
 from construccion.seleccion import elegir_pieza
@@ -12,13 +10,13 @@ from plantillas import NOMBRES_ARQUETIPOS
 from nucleo.render_svg import a_svg
 
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
+from nucleo.rutas import GENERADOS, RAIZ, del_catalogo, taxonomia  # noqa: E402, F401
 
 
-REFERENCIA = RAIZ / "tests" / "catalogo" / "hashes_referencia.json"
+REFERENCIA = GENERADOS / "hashes_referencia.json"
 
 
-MOTIVOS = yaml.safe_load((RAIZ / "catalog" / "motivos.yaml").read_text(encoding="utf-8"))
+MOTIVOS = del_catalogo("motivos.yaml")
 
 
 ANIMOS = cargar_animos()
@@ -27,7 +25,7 @@ ANIMOS = cargar_animos()
 ESCENAS = set(NOMBRES_ARQUETIPOS)
 
 
-CONFIG = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+CONFIG = taxonomia()
 
 
 @functools.lru_cache(maxsize=None)

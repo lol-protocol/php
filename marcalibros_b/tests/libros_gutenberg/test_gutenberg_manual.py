@@ -6,8 +6,8 @@ import yaml
 
 import gutenberg_manual as gm  # noqa: E402
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
-CONFIG = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+from nucleo.rutas import CATALOGO, RAIZ, taxonomia  # noqa: E402, F401
+CONFIG = taxonomia()
 
 
 def _csv(tmp_path, filas):
@@ -35,7 +35,7 @@ def test_lista_tiene_una_fila_por_autor_y_por_obra():
 
 def test_aplica_a_una_obra_y_a_un_autor_sin_tocar_lo_demas(tmp_path):
     tax = tmp_path / "taxonomia.yaml"
-    shutil.copy(RAIZ / "catalog" / "taxonomia.yaml", tax)
+    shutil.copy(CATALOGO / "taxonomia.yaml", tax)
     antes = tax.read_text(encoding="utf-8")
     r = _csv(tmp_path, [_fila(pieza="romanticismo-becquer-02", estado="verificado", id="12345"),
                         _fila(autor="realismo-magico/rulfo", estado="no_disponible"),
@@ -57,7 +57,7 @@ def test_aplica_a_una_obra_y_a_un_autor_sin_tocar_lo_demas(tmp_path):
 
 def test_filas_invalidas_se_rechazan_y_no_escriben(tmp_path):
     tax = tmp_path / "taxonomia.yaml"
-    shutil.copy(RAIZ / "catalog" / "taxonomia.yaml", tax)
+    shutil.copy(CATALOGO / "taxonomia.yaml", tax)
     antes = tax.read_text(encoding="utf-8")
     for fila in (_fila(pieza="romanticismo-becquer-02", estado="verificado"),  # sin id
                  _fila(pieza="romanticismo-becquer-02", estado="verificado", id="abc"),

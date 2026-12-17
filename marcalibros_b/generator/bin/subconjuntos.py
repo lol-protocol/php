@@ -1,8 +1,8 @@
-"""Rehace los subconjuntos de las fuentes Noto (SIL OFL) de generator/fuentes/.
+"""Rehace los subconjuntos de las fuentes Noto (SIL OFL) de datos/estaticos/fuentes/.
 
 Las fuentes completas pesan decenas de MB (CJK); a las piezas solo les hacen falta los glifos de
-las frases. Cada subconjunto lleva los caracteres de la `muestra` de catalog/escrituras.yaml y los de
-las frases de ese idioma en catalog/frases.yaml, más los signos básicos, y conserva las tablas de
+las frases. Cada subconjunto lleva los caracteres de la `muestra` de datos/estaticos/catalogo/escrituras.yaml y los de
+las frases de ese idioma en datos/estaticos/catalogo/frases.yaml, más los signos básicos, y conserva las tablas de
 composición (GSUB/GPOS) que HarfBuzz necesita para ligaduras árabes y conjuntos devanagari.
 
 Uso: python generator/bin/subconjuntos.py --origen <carpeta con las fuentes completas> [--comprobar]

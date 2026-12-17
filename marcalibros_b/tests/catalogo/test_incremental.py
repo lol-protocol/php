@@ -11,7 +11,7 @@ pytestmark = [pytest.mark.lento, pytest.mark.skipif(chromium() is None, reason="
 def test_segunda_pasada_reutiliza_todo(catalogo):
     raiz, _, _ = catalogo
     assert _ejecutar()["rehechas"] == 4
-    archivos = sorted((raiz / "catalog").glob("svg/*")) + sorted((raiz / "catalog").glob("jpg/*"))
+    archivos = sorted((raiz / "salida").glob("svg/*")) + sorted((raiz / "salida").glob("jpg/*"))
     antes = {f: f.stat().st_mtime_ns for f in archivos}
     resumen = _ejecutar()
     assert (resumen["rehechas"], resumen["reutilizadas"], resumen["hojas"]) == (0, 4, 0)
@@ -33,7 +33,7 @@ def test_cambiar_una_obra_rehace_solo_desde_ella(catalogo):
 def test_quitar_una_obra_borra_su_archivo(catalogo):
     raiz, config, guardar = catalogo
     _ejecutar()
-    ultimo = next((raiz / "catalog").glob("svg/*-04.svg"))
+    ultimo = next((raiz / "salida").glob("svg/*-04.svg"))
     config["movimientos"][0]["autores"][0]["obras"].pop()
     guardar(config)
     _ejecutar()
@@ -43,6 +43,6 @@ def test_quitar_una_obra_borra_su_archivo(catalogo):
 def test_archivo_borrado_se_rehace_y_forzar_rehace_todo(catalogo):
     raiz, _, _ = catalogo
     _ejecutar()
-    next((raiz / "catalog").glob("svg/*-02.svg")).unlink()
+    next((raiz / "salida").glob("svg/*-02.svg")).unlink()
     assert _ejecutar()["ids_rehechas"][0] == f"{MOV}-becquer-02"
     assert _ejecutar("--forzar")["rehechas"] == 4

@@ -18,6 +18,7 @@ from construccion.asignacion import combinacion  # noqa: E402
 from construccion.seleccion import _movimiento_de  # noqa: E402
 from qa import UMBRAL_DUPLICADO, validar_jpg, validar_svg  # noqa: E402
 from apoyo_generador import ANIMOS, CONFIG, RAIZ, REFERENCIA, _hash_pieza, _piezas  # noqa: E402
+from nucleo.rutas import del_manifest
 
 @pytest.mark.lento
 def test_determinista():
@@ -56,7 +57,7 @@ def test_pares_arquetipo_paleta_unicos_por_autor():
 
 @pytest.mark.lento
 def test_archivos_del_catalogo_validos():
-    manifiesto = json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))
+    manifiesto = del_manifest()
     for e in manifiesto["entradas"]:
         ruta = RAIZ / e["archivo"]
         assert hashlib.sha256(ruta.read_bytes()).hexdigest() == e["sha256"], e["id"]

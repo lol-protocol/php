@@ -28,14 +28,14 @@ def hacer_hojas(lote, rehechos):
         por_autor.setdefault((e["movimiento"], e["autor_id"]), []).append(e)
     hojas_hechas = 0
     for (mov_id, autor_id), grupo in sorted(por_autor.items()):
-        hoja = ajustes.CATALOGO / "revision" / f"hoja-{mov_id}-{autor_id}.jpg"
+        hoja = ajustes.SALIDA / "revision" / f"hoja-{mov_id}-{autor_id}.jpg"
         if hoja.exists() and not any(e["id"] in lote.rehechas for e in grupo):
             continue
         hoja_de_contacto([(f"{e['obra']}  [{e['formato']}]", lote.revisiones[e["id"]]) for e in grupo], hoja)
         hojas_hechas += 1
     for mov_id in sorted(rehechos):
         propias = [e for e in lote.generados if e["movimiento"] == mov_id]
-        hoja = ajustes.CATALOGO / "revision" / f"miniaturas-{mov_id}.jpg"
+        hoja = ajustes.SALIDA / "revision" / f"miniaturas-{mov_id}.jpg"
         if hoja.exists() and not any(e["id"] in lote.rehechas for e in propias):
             continue
         hoja_de_miniaturas([(f"{e['autor_id'][:3]}{e['variante']:02d}", lote.miniaturas[e["id"]]) for e in propias], hoja)
