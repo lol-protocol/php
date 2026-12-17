@@ -34,8 +34,8 @@ La clave de la base (`DB_PASSWORD`) **no va en git ni en el paquete que subís**
 
 ## ⚠️ Ojo
 
-- 🗑️ Las migraciones `021` y `022` **borran** datos personales (fechas de nacimiento): en una base con
-	clientes reales no se recuperan salvo de un respaldo.
+- 🗑️ La migración `021` **borra** las fechas de nacimiento (deja solo el rango de edad): en una base con
+	clientes reales no se recuperan salvo de un respaldo. Las `022` a `024` solo agregan tablas y columnas.
 - 💾 Un respaldo que nunca se restauró no se sabe si sirve: probalo una vez en una base de prueba.
 
 ## 📚 Dónde está el detalle

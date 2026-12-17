@@ -65,7 +65,7 @@ find /mnt/copias-cobros/cobros -name 'base-*.dump' -mtime +56 -delete
 Lo que esto implica, para decidirlo con los ojos abiertos (ver también [DECISIONES-DE-DATOS-PERSONALES.md](DECISIONES-DE-DATOS-PERSONALES.md)):
 
 - **Anonimizar un cliente no lo saca de las copias ya hechas.** Durante los 7 días de plazo los datos siguen en la base, y los respaldos de antes los conservan. Si hace falta que desaparezcan de verdad, hay que depurar esas copias: no existe un comando que borre a una persona de un respaldo, se borra el archivo entero (o se espera a que venza la retención).
-- **Los respaldos hechos antes de las migraciones 021, 022 y 024** todavía llevan la fecha de nacimiento y los nombres que esas migraciones quitan o mueven. Si la idea es dejar de guardarlos, hay que decidir cuándo se eliminan esos archivos.
+- **Los respaldos hechos antes de la migración 021** todavía llevan la fecha de nacimiento (la 021 la borra de la base), y los hechos antes de anonimizar a alguien llevan su nombre, email y ciudad. Si la idea es dejar de guardarlos, hay que decidir cuándo se eliminan esos archivos.
 - Cuanto más larga la retención, más tiempo viven los datos personales de alguien que ya pidió anonimizarse. Es una decisión de la persona, no un detalle técnico.
 
 ## 5. Probar que se restaura (antes de confiar en el disco)

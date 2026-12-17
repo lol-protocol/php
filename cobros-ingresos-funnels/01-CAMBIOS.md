@@ -54,3 +54,15 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 🧪 `tests/Unit/DespliegueTest.php` prueba el script con `rsync` real contra carpetas temporales (permisos del respaldo,
 	qué trae, qué no se copia); se omite si falta `rsync`.
 
+## Tercera pasada y modularización de esta sesión (17-dic-2026)
+- ✅ **C1** · `docs/DESPLIEGUE.md`, `00-LEEME.md`, `docs/RESPALDOS-A-DISCO-EXTERNO.md`, `docs/DECISIONES-DE-DATOS-PERSONALES.md` y
+	`02-PENDIENTES.md` · decían que la migración `022` (y en un sitio la `024`) borra o mueve datos personales. Solo la `021` borra
+	datos (las fechas de nacimiento); la `022`, la `023` y la `024` solo agregan tablas y columnas.
+- ✅ **C2** · `02-PENDIENTES.md` · la lista de archivos largos por partir, al día.
+- ♻️ **M3** · `src/` agrupado por tema (`Nucleo`, `Http`, `Vista`, `Dominio`, `Consulta`) y los datos separados en `datos/estaticos/` y
+	`datos/dinamicos/`.
+- ♻️ **M4** · partidos sin cambiar lo que hacen: `bin/recrear_con_datos_de_ejemplo.php` (datos fijos y `src/Desarrollo/`),
+	`RespaldoDeLaBase` (`ClienteDePostgres` y `CarpetaDeRespaldos`), `ActualizadorDeTasas` (`MonedasReemplazadas` y `ReexpresionDeTasas`),
+	`FunnelRepository` (`IngresosPorCanal` y `CohortesDeConversion`), `Config` (`ArchivoDeEntorno` y `UrlDeLaBase`) y
+	`AnonimizacionRepository` (`AuditoriaAnonimizada`). Y menos repetición: `Config::credencialesDeLaBase()`,
+	`EnvioUnico::redirigirSiYaSeUso()`, `_celdas_de_boleta.php`, `_celdas_de_pago.php` y `tarjeta_kpi()`.
