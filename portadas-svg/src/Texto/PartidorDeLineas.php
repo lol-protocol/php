@@ -17,6 +17,11 @@ final class PartidorDeLineas
     public const ESPACIOS = '[^\S\x{00A0}\x{202F}\x{2007}\x{2060}]+';
 
     /**
+     * Signos de cierre y de pausa del chino, el japonés y el coreano (`。`, `、`, `」`, `！`, `ー`…): una línea no empieza con ellos.
+     */
+    private const NO_EMPIEZA_LINEA = '/^[\x{3001}\x{3002}\x{FF0C}\x{FF0E}\x{FF01}\x{FF1F}\x{FF1A}\x{FF1B}\x{30FB}\x{30FC}\x{3009}\x{300B}\x{300D}\x{300F}\x{3011}\x{FF09}\x{FF3D}\x{FF5D}]/u';
+
+    /**
      * Acorta `texto` hasta que, con «…» al final, cabe. Si ya cabe con los puntos puestos, no le quita nada:
      * los puntos solo avisan de que el texto sigue.
      *
@@ -74,7 +79,8 @@ final class PartidorDeLineas
     }
 
     /**
-     * Parte una palabra en el trozo más largo que cabe (al menos una letra) y lo que sobra.
+     * Parte una palabra en el trozo más largo que cabe (al menos una letra) y lo que sobra. Si lo que sobra empezara con un
+     * signo de cierre (`。`), la última letra del trozo pasa a la línea de abajo para que no quede solo.
      *
      * @param callable(string): bool $cabe
      * @return array{string, string}
@@ -85,6 +91,9 @@ final class PartidorDeLineas
         $n = 1;
         while ($n < count($letras) && $cabe(implode('', array_slice($letras, 0, $n + 1)))) {
             $n++;
+        }
+        while ($n > 1 && preg_match(self::NO_EMPIEZA_LINEA, $letras[$n]) === 1) {
+            $n--;
         }
 
         return [implode('', array_slice($letras, 0, $n)), implode('', array_slice($letras, $n))];

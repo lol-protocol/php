@@ -101,14 +101,9 @@
         "formato": {
             "oneOf": [
                 {
-                    "enum": [
-                        "novela",
-                        "bolsillo",
-                        "a5",
-                        "a6",
-                        "ebook"
-                    ],
-                    "description": "Un formato con nombre (sin distinguir mayúsculas)."
+                    "type": "string",
+                    "pattern": "^(?:[Nn][Oo][Vv][Ee][Ll][Aa]|[Bb][Oo][Ll][Ss][Ii][Ll][Ll][Oo]|[Aa]5|[Aa]6|[Ee][Bb][Oo][Oo][Kk])$",
+                    "description": "Un formato con nombre: novela, bolsillo, a5, a6, ebook (sin distinguir mayúsculas)."
                 },
                 {
                     "type": "object",
