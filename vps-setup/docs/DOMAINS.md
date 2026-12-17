@@ -5,7 +5,7 @@ documento explica cómo quedan organizados y cómo gestionarlos con los scripts.
 inicial está en [DEPLOYMENT.md](DEPLOYMENT.md).
 
 > La versión anterior (configuraciones de Nginx y systemd para pegar a mano) está en
-> [`_Garbage/DOMAINS-manual.md`](_Garbage/DOMAINS-manual.md). No la sigas: los scripts no
+> [`_Garbage/DOMAINS-manual.md`](../_Garbage/DOMAINS-manual.md). No la sigas: los scripts no
 > reconocen un vhost hecho a mano y se niegan a tocarlo.
 
 ---

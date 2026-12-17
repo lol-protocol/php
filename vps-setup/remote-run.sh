@@ -7,7 +7,7 @@
 # Uso:  ./remote-run.sh [--dry-run] <script.sh> [argumentos...]
 # Ej.:  ./remote-run.sh install-all.sh initech.fun admin@initech.fun --yes
 #       ./remote-run.sh 08-healthcheck.sh initech.fun
-# Config: vps.env junto a este script (ver vps.env.example), o VPS_ENV=/otra/ruta.
+# Config: vps.env junto a este script (ver config/vps.env.example), o VPS_ENV=/otra/ruta.
 set -e
 set -o pipefail   # que un fallo de tar (lado local) no pase inadvertido en "tar | ssh"
 
@@ -34,7 +34,7 @@ bad() { echo "ERROR: $1 invalido: $(printf '%q' "${2:0:60}")"; exit 2; }
 [[ "$REMOTE_DIR" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || bad REMOTE_DIR "$REMOTE_DIR"
 [[ "$SCRIPT" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*\.sh$ ]] || bad "script" "$SCRIPT"
 if [ -z "$VPS_HOST" ]; then
-    echo "ERROR: falta VPS_HOST. Crea $ENV_FILE a partir de vps.env.example."
+    echo "ERROR: falta VPS_HOST. Crea $ENV_FILE a partir de config/vps.env.example."
     exit 1
 fi
 if [ ! -f "$HERE/$SCRIPT" ]; then
