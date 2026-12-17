@@ -7,6 +7,20 @@ namespace App\Support\Datos\Database;
 /** The two PostgreSQL functions SQLite lacks that the shared SQL uses: TRANSLATE() and octet_length(). */
 final class FuncionesSqlite
 {
+    /**
+     * Registers a PHP function in a SQLite connection. PHP 8.5 deprecated PDO::sqliteCreateFunction() in favour of
+     * Pdo\Sqlite::createFunction(), which only exists (and is what PDO::connect() returns) from PHP 8.4: so the new
+     * method when the connection is a Pdo\Sqlite, and the old one before that.
+     */
+    public static function registrar(\PDO $pdo, string $nombre, callable $funcion, int $argumentos, bool $determinista = false): void
+    {
+        if (class_exists(\Pdo\Sqlite::class) && $pdo instanceof \Pdo\Sqlite) {
+            $pdo->createFunction($nombre, $funcion, $argumentos, $determinista ? \Pdo\Sqlite::DETERMINISTIC : 0);
+            return;
+        }
+        $pdo->sqliteCreateFunction($nombre, $funcion, $argumentos, $determinista ? \PDO::SQLITE_DETERMINISTIC : 0);
+    }
+
     /** octet_length($texto): how many bytes the text takes. */
     public static function bytes(?string $texto): ?int
     {

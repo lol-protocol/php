@@ -124,7 +124,9 @@ trait ServidorDePrueba
         $this->assertNotFalse($cuerpo, "No response for {$uri}");
 
         $respuesta = ['status' => 0, 'headers' => [], 'body' => $cuerpo];
-        foreach ($http_response_header as $linea) {
+        // PHP 8.4 added http_get_last_response_headers(); 8.5 deprecated the magic $http_response_header variable.
+        $cabeceras = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : $http_response_header;
+        foreach ($cabeceras ?? [] as $linea) {
             if (preg_match('#^HTTP/\S+ (\d{3})#', $linea, $m) === 1) {
                 $respuesta['status'] = (int)$m[1];
             } elseif (str_contains($linea, ':')) {

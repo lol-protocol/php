@@ -27,7 +27,7 @@ class RetiroCarreraSqliteTest extends TestCase
     private function conFallo(string $mensaje, int $hasta): Database
     {
         $db = TestDatabases::fresh('sqlite', 'genealogy');
-        $db->pdo()->sqliteCreateFunction('intento', function (): int {
+        \App\Support\Datos\Database\FuncionesSqlite::registrar($db->pdo(), 'intento', function (): int {
             return ++$this->intentos;
         }, 0);
         $db->pdo()->exec(
