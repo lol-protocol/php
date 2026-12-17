@@ -203,7 +203,7 @@ class Cobertura(unittest.TestCase):
 
     def test_cada_informe_remite_al_otro(self):
         self.assertIn("ambiguedad.md", cobertura.informe(gt.IDIOMAS, REAL["anotada"], REAL["lexico"], REAL["categorias"], gt.CONCEPTOS, self.hex_concepto()))
-        self.assertIn("cobertura.md", (AQUI / "ambiguedad.md").read_text(encoding="utf-8"))
+        self.assertIn("cobertura.md", (AQUI / "generado" / "ambiguedad.md").read_text(encoding="utf-8"))
 
     def test_lemas_compartidos_reales(self):
         compartidos = cobertura.lemas_compartidos(gt.IDIOMAS, REAL["lexico"], self.hex_concepto())

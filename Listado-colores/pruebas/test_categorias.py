@@ -234,7 +234,7 @@ class Categorias(PruebaConErrores):
             self.assertIn(frase, readme, frase)
 
     def test_el_readme_dice_los_mismos_casos_de_colision_que_el_archivo_revisado(self):
-        with (AQUI / "colisiones-revisadas.csv").open(encoding="utf-8", newline="") as archivo:
+        with (AQUI / "datos" / "colisiones-revisadas.csv").open(encoding="utf-8", newline="") as archivo:
             revisadas = len(list(csv.DictReader(archivo)))
         self.assertIn(f"los {revisadas} casos en que un idioma llama igual", (AQUI / "README.md").read_text(encoding="utf-8"))
 
