@@ -98,3 +98,29 @@ test('errores claros con archivos que no son MIDI', function () {
   assert.throws(function () { M.leer(new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8])); }, /No es un archivo MIDI/);
   assert.throws(function () { M.leer('hola'); }, /ArrayBuffer/);
 });
+
+// Un MIDI a mano: cabecera (formato 1, división dada) y pistas de eventos ya con sus tiempos delta.
+function midiCrudo(division, pistas) {
+  const trozo = function (ev) {
+    const t = ev.concat([0, 0xff, 0x2f, 0]);
+    return [0x4d, 0x54, 0x72, 0x6b, 0, 0, 0, t.length].concat(t);
+  };
+  let out = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 1, 0, pistas.length, (division >> 8) & 0xff, division & 0xff];
+  for (const p of pistas) out = out.concat(trozo(p));
+  return new Uint8Array(out);
+}
+
+test('una nota sin apagar se cierra al final de SU pista, no al de otra más larga', function () {
+  const larga = [0, 0x90, 60, 90, 0x87, 0x40, 0x80, 60, 0]; // enciende en 0 y apaga en el tick 960
+  const corta = [0, 0x91, 64, 90, 10, 0xb1, 7, 100]; // enciende en 0, nunca apaga; su pista acaba en el tick 10
+  const m = M.leer(midiCrudo(480, [larga, corta]));
+  const sinApagar = m.notas.find(function (n) { return n.pista === 1; });
+  assert.equal(sinApagar.durTicks, 10);
+});
+
+test('una división SMPTE con 0 ticks por fotograma es un archivo inválido, no tiempos infinitos', function () {
+  const pista = [0, 0x90, 60, 90, 0x10, 0x80, 60, 0];
+  assert.throws(function () { M.leer(midiCrudo(0xe700, [pista])); }, /División de tiempo inválida/);
+  const bien = M.leer(midiCrudo(0xe728, [pista])); // 25 fps, 40 ticks por fotograma: sigue valiendo
+  assert.ok(Number.isFinite(bien.duracion));
+});

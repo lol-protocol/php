@@ -173,7 +173,8 @@
     const nPistas = u16(b, pos + 10);
     let division = u16(b, pos + 12);
     if (division & 0x8000) division = division - 0x10000; // SMPTE: negativo
-    if (division === 0) throw new Error('División de tiempo inválida');
+    // SMPTE con 0 ticks por fotograma: no hay forma de pasar ticks a segundos (saldría Infinity y NaN)
+    if (division === 0 || (division < 0 && (division & 0xff) === 0)) throw new Error('División de tiempo inválida');
     pos += 8 + largoCab;
 
     const pistasCrudas = [];
@@ -218,6 +219,8 @@
     for (let p = 0; p < pistasCrudas.length; p++) {
       const abiertas = new Map();
       const programaCanal = new Array(16).fill(0);
+      const eventosPista = pistasCrudas[p];
+      const finDePista = eventosPista.length ? eventosPista[eventosPista.length - 1].tick : 0;
       for (const e of pistasCrudas[p]) {
         if (e.tick > ultimoTick) ultimoTick = e.tick;
         if (e.tipo === 0xc0) {
@@ -243,7 +246,7 @@
       // Notas que nunca se apagaron: se cierran al final de la pista.
       abiertas.forEach(function (cola, clave) {
         for (const on of cola) {
-          const fin = Math.max(on.tick + 1, ultimoTick);
+          const fin = Math.max(on.tick + 1, finDePista);
           notas.push(crearNota(on, fin, clave >> 7, clave & 127, p));
         }
       });

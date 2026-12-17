@@ -11,3 +11,5 @@ Solo se agregaron archivos nuevos; no se tocó ningún archivo existente.
 ## Actualización posterior
 
 - ✅ C1 · `00-CONTEXTO_IA.md`, `02-PENDIENTES.md` y este archivo · puestos al día con la partición de `visualizador.js` (#950) y de `app.js` (#953).
+- 🐞 B1 · `js/midi.js` · una nota que nunca se apagaba se cerraba al final de la pista más larga leída hasta entonces, no al de su propia pista (una nota de una pista que acaba en el tick 10 duraba 960). Ahora cada pista se cierra en su último evento.
+- 🐞 B2 · `js/midi.js` · una división SMPTE con 0 ticks por fotograma daba `duracion` Infinity y `inicio` y `dur` NaN; ahora es «División de tiempo inválida», como la división 0. Dos pruebas nuevas en `pruebas/midi.test.js`.
