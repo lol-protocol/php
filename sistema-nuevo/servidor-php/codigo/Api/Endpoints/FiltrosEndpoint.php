@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SistemaNuevo\Api\Endpoints;
 
 use SistemaNuevo\Api\FiltroValidacion;
+use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Datos\AlmacenFiltros;
 
@@ -13,7 +14,7 @@ final class FiltrosEndpoint
 {
     public static function atender(): void
     {
-        Respuestas::despachar([
+        Peticion::despachar([
             'GET' => fn () => Respuestas::responder(AlmacenFiltros::abrir()->obtenerTodos()),
             'POST' => self::crear(...),
         ]);
@@ -21,7 +22,7 @@ final class FiltrosEndpoint
 
     private static function crear(): void
     {
-        $body = Respuestas::cuerpoJson();
+        $body = Peticion::cuerpoJson();
         $nombre = is_string($body['nombre'] ?? null) ? trim($body['nombre']) : '';
 
         if ($nombre === '') {
@@ -46,7 +47,7 @@ final class FiltrosEndpoint
 
     public static function eliminar(int $id): void
     {
-        if (!Respuestas::exigirMutacion('DELETE')) {
+        if (!Peticion::exigirMutacion('DELETE')) {
             return;
         }
 

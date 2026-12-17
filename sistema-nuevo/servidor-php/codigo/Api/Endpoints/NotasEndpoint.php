@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SistemaNuevo\Api\Endpoints;
 
 use RuntimeException;
+use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Auth\Sesion;
 use SistemaNuevo\Datos\AlmacenNotas;
@@ -27,11 +28,11 @@ final class NotasEndpoint
 
     public static function atender(): void
     {
-        if (!Respuestas::exigirMutacion('POST')) {
+        if (!Peticion::exigirMutacion('POST')) {
             return;
         }
 
-        $body = Respuestas::cuerpoJson();
+        $body = Peticion::cuerpoJson();
         $accionId = is_string($body['accion_id'] ?? null) ? $body['accion_id'] : '';
         $texto = is_string($body['texto'] ?? null) ? $body['texto'] : '';
 
