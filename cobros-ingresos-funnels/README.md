@@ -728,6 +728,9 @@ src/
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
                         el servidor web lo protege (bin/comprobar_acceso.php),
                         testeado con un php -S que hace de panel
+  Desarrollo/           SOLO desarrollo: lo que usa bin/recrear_con_datos_de_ejemplo.php para
+                        inventar datos (Azar, Perfiles y Formato); todo el azar sale de mt_rand()
+                        para que la misma fecha dé siempre los mismos datos (SeedReproducibleTest)
   Tasas/                las tasas de cambio reales: RespuestaDeTasas lee el JSON
                         de una fuente, DescargaDeTasas lo baja (solo https, sin
                         redirecciones) y ActualizadorDeTasas valida y guarda;
@@ -829,6 +832,7 @@ src/
                         no existe, un rango al reves) se avisa, testeado
 datos/
   estaticos/            (no cambia sola: va con el código y con git)
+    datos-de-ejemplo.php  nombres, ciudades, idiomas y pesos que sortea bin/recrear_con_datos_de_ejemplo.php
     migraciones/        el esquema, el catálogo de ~240 países y sus monedas
                         (ISO 4217), los índices y la regla de mayoría de edad,
                         en cambios numerados (001 = esquema inicial, 002 =
