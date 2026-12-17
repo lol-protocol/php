@@ -33,7 +33,7 @@ en todo el proyecto: [`../PRIVACIDAD-Y-HONRA.md`](../PRIVACIDAD-Y-HONRA.md).
 composer install
 ```
 
-Requiere PHP >= 8.1 y la extensión `mbstring`. La extensión `intl` es opcional:
+Requiere PHP >= 8.1 y las extensiones `mbstring` y `ctype` (en Ubuntu vienen con `php-mbstring` y `php-common`). La extensión `intl` es opcional:
 sin ella el japonés, el cantonés y el tailandés sólo se reconocen por palabra
 suelta (ver «Idiomas sin espacios»).
 
@@ -867,8 +867,10 @@ Las respuestas llevan `Cache-Control: no-store`, `nosniff` y
 `Content-Security-Policy: default-src 'none'`. `public/moderar.php` limita las peticiones
 por IP: 30 por minuto (`MODERAR_POR_MINUTO`; `0` lo apaga), y al pasarse
 responde 429 con `Retry-After` (`demasiadas_peticiones`). Lleva la cuenta en
-`MODERAR_LIMITES_DIR` (por omisión, una carpeta en el directorio temporal),
-con la IP guardada como HMAC y no en claro. Detrás de un proxy propio que
+`MODERAR_LIMITES_DIR` (por omisión, `moderar-limites/` en el directorio temporal),
+con la IP guardada como HMAC y no en claro. En un servidor compartido define
+`MODERAR_LIMITES_DIR` con una carpeta tuya: si otro usuario crea antes la de
+omisión, el endpoint no puede abrirla y responde 500 (probado, no se salta el límite). Detrás de un proxy propio que
 escriba `X-Forwarded-For`, `MODERAR_CONFIAR_X_FORWARDED_FOR=1` usa su último
 valor. Conviene limitar también en el servidor web: revisar un texto de 10.000
 caracteres en los tres idiomas cuesta unos 250 ms de CPU (una línea corta,
