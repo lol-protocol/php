@@ -46,7 +46,9 @@
 
 ### Corregido
 
-- **Tipos al día con PHPStan nivel 8** (el proyecto sigue en el 6): `preg_replace`/`preg_split` que pueden devolver
+- **README**: pide también la extensión `ctype` (ya la exigía `composer.json`) y avisa de que, en un servidor compartido,
+  conviene definir `MODERAR_LIMITES_DIR`: si otro usuario crea antes la carpeta de omisión, `moderar.php` responde 500.
+- **Tipos al día con PHPStan nivel 8**: `preg_replace`/`preg_split` que pueden devolver
   `null`/`false` con UTF-8 inválido ya no pasan ese valor a la función siguiente (`SpacedLetters`, `ScriptFolding`,
   `LeetspeakFolding`, `FusionSupport`, los plegados fonéticos de francés, español y portugués y `WordList::normalize`);
   `ConfigEditor` ya no desestructura posiciones que pueden ser `null`; `NordicInflection::plurals()` declara `list<string>`.
