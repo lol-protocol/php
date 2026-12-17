@@ -1,6 +1,6 @@
 # Registro de revisiones
 
-[`revisiones.csv`](../datos/dinamicos/revisiones.csv) anota quién ha revisado qué. Es el mismo formato que el de [`Listado-colores/`](../../Listado-colores/README.md) (sección «Revisión por hablantes nativos»), para que quien ya revisó allí sepa cómo hacerlo aquí, con las citas en lugar de los colores. **Empieza vacío: nadie ha revisado nada todavía.** Hoy el único revisor previsto es la persona que encarga el trabajo, y solo para `spa`; no habrá revisores nativos de otros idiomas por ahora.
+[`revisiones.csv`](../datos/dinamicos/revisiones.csv) anota quién ha revisado qué. Es el mismo formato que el de [`Listado-colores/`](../../Listado-colores/README.md) (sección «Revisión por hablantes nativos»), para que quien ya revisó allí sepa cómo hacerlo aquí, con las citas en lugar de los colores. **Ninguna persona ha revisado nada todavía**: las únicas filas son las del revisor automático. Hoy el único revisor previsto es la persona que encarga el trabajo, y solo para `spa`; no habrá revisores nativos de otros idiomas por ahora.
 
 Para revisar en español, sigue la [guía de revisión](GUIA-REVISION.md): qué se mira, las convenciones de etiquetado y cómo dejar tus filas.
 
@@ -43,7 +43,7 @@ php citas-pos/bin/revisar-auto.php --comprobar  # sale con 1 si hay filas por po
 
 - **No deja aprobaciones obsoletas.** Un `correcto` suyo que ya no se puede volver a comprobar (la cita dejó de estar verificada, perdió el texto o las etiquetas, o falta el segundo etiquetador) pasa a `dudoso` la próxima vez que corre con `--escribir`, y `--comprobar` lo avisa como `OBSOLETA`. Correrlo sin el segundo etiquetador baja, por tanto, las aprobaciones de etiquetas hasta que vuelva a correr con él.
 
-Hoy no hay ninguna cita verificada, así que no escribe nada.
+Hoy hay dos citas verificadas (`spa-c1` y `spa-c4`): sus etiquetas salen `correcto` (93,3 % y 100 % de acuerdo) y su texto `dudoso`, porque solo `spa-c4` tiene un extracto guardado y hacen falta dos de sitios distintos. Así que ninguna se publica hasta que una persona firme su texto.
 
 ## Segundo etiquetador
 
@@ -73,7 +73,7 @@ php citas-pos/bin/segundo-etiquetador.php --etiquetador=<carpeta> --python=<ejec
 
    La CI lo corre en cada PR que toque esta carpeta.
 
-Hoy lo único revisable son las **etiquetas de las frases de prueba** del prototipo (`spa-1`, `spa-2`, `eng-1`, `eng-2`, `deu-1`, `deu-2`, con alcance `etiquetas`). Sin revisores de otros idiomas, solo tienen quién las revise las de `spa`; las de `eng` y `deu` esperan a que aparezca alguien. Las 6 citas candidatas (`spa-c1` a `spa-c6`, en `datos/dinamicos/citas.json`) ya tienen id, pero **todavía no tienen texto**, así que no hay nada que revisar en ellas; con alcance `cita` se podrán revisar cuando estén verificadas.
+Hoy lo único revisable son las **etiquetas de las frases de prueba** del prototipo (`spa-1`, `spa-2`, `eng-1`, `eng-2`, `deu-1`, `deu-2`, con alcance `etiquetas`). Sin revisores de otros idiomas, solo tienen quién las revise las de `spa`; las de `eng` y `deu` esperan a que aparezca alguien. De las 6 citas candidatas (`spa-c1` a `spa-c6`, en `datos/dinamicos/citas.json`), **`spa-c1` y `spa-c4` ya tienen texto y etiquetas** y se pueden revisar con alcance `cita` (contra las dos fuentes que anota su ficha) y `etiquetas`; las otras 4 todavía no tienen texto, así que no hay nada que revisar en ellas.
 
 ## Qué no hace
 

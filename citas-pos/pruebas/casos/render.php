@@ -113,8 +113,8 @@ $pruebas['render rechaza un juego.js que cierre el script del demo'] = function 
 function proyectoConCita(): array
 {
     $dir = proyecto();
-    $c = leerJson($dir . '/datos/dinamicos/citas.json');
-    $c['citas'][] = verificada('spa-v1', ['texto' => "Una frase de prueba con\nseis palabras", 'etiquetas' => ETIQUETAS_DE_PRUEBA]);
+    // Solo la cita de prueba: las citas reales verificadas también esperan su revisión y saldrían en el aviso.
+    $c = ['citas' => [verificada('spa-v1', ['texto' => "Una frase de prueba con\nseis palabras", 'etiquetas' => ETIQUETAS_DE_PRUEBA])]];
     escribirJson($dir . '/datos/dinamicos/citas.json', $c);
     return [$dir, $c];
 }

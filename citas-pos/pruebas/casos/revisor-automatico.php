@@ -41,7 +41,7 @@ function citaConExtractos(array $cambios = []): array
 
 const EXTRACTOS_BUENOS = ['extractos/a.txt' => "Prólogo.\nUna frase de prueba\ncon seis   palabras\nFin.", 'extractos/b.txt' => 'Otro libro: Una frase de prueba con seis palabras. Fin.'];
 
-$pruebas['revisar-auto: sin citas verificadas no hace nada, y --comprobar sale con 0'] = function (): void {
+$pruebas['revisar-auto: con el registro al día no hace nada, y --comprobar sale con 0'] = function (): void {
     pasa(correr(RAIZ . '/bin/revisar-auto.php'), 'no tiene nada que poner');
     pasa(correr(RAIZ . '/bin/revisar-auto.php', ['--comprobar']), 'no tiene nada que poner');
 };

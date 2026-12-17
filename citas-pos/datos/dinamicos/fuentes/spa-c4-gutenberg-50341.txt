@@ -1,0 +1,19 @@
+Extracto de una fuente de la cita spa-c4 (lo lee bin/revisar-auto.php).
+Origen: archivo 50341-8.txt (Project Gutenberg n.º 50341, ISO-8859-1) del espejo GITenberg en GitHub,
+https://github.com/GITenberg/Cantos-de-Vida-y-Esperanza-Los-Cisnes-y-otros-poemas-Obras-Completas-Vol-VII_50341
+commit 61efe099f56535ab55916793b7d943b1ddd0bc52, SHA-256 del archivo original:
+8f35b6abe6a5123c51b67f68ea2febb8344bd4aa73cb38b38df1c27081764f59
+Edición transcrita: Rubén Darío, Cantos de vida y esperanza, Los cisnes y otros poemas, volumen VII de las obras
+completas, Madrid, Editorial Mundo Latino (Imp. de Ramona Velasco). Dominio público.
+Abajo, las líneas 1553 a 1562 del archivo, pasadas a UTF-8 y con saltos de línea Unix, sin otro cambio.
+---
+CANCIÓN DE OTOÑO EN PRIMAVERA
+
+                           A MARTÍNEZ SIERRA
+
+
+    Juventud, divino tesoro,
+    ya te vas para no volver!
+    Cuando quiero llorar, no lloro...
+    Y a veces lloro sin querer...
+
