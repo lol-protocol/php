@@ -166,4 +166,14 @@ return [
             igual('es', libroDeEjemplo()->idioma);
         });
     },
+
+    'Una palabra larga sin espacios (japonés) no deja un signo de cierre solo al principio de la línea' => function (): void {
+        $cabe = static fn (string $linea): bool => mb_strlen($linea) <= 5;
+        $lineas = PortadasSvg\Texto\PartidorDeLineas::lineasDeParrafo('月日は百代の過客にして、行きかふ。', $cabe);
+        igual('月日は百代の過客にして、行きかふ。', implode('', $lineas));
+        foreach ($lineas as $linea) {
+            verdadero(mb_strlen($linea) <= 5, "«{$linea}» no cabe");
+            verdadero(preg_match('/^[、。]/u', $linea) !== 1, "«{$linea}» empieza con un signo de cierre");
+        }
+    },
 ];

@@ -54,6 +54,6 @@ Variantes:
 
 ## Ideas de la primera tanda que se conservan
 
-- **Una cita, un color (A1).** Cada cita se asocia a un color de `Listado-colores/colores.csv`. Sirve para tarjetas con el nombre del color en el idioma de la cita. Cuidado con la regla 4 del README: no se presenta ningún significado de color como un efecto comprobado.
+- **Una cita, un color (A1).** Cada cita se asocia a un color de `Listado-colores/datos/colores.csv`. Sirve para tarjetas con el nombre del color en el idioma de la cita. Cuidado con la regla 4 del README: no se presenta ningún significado de color como un efecto comprobado.
 - **Palabras que cambian de lengua (A2)** y **Color y percepción (A3):** citas sobre traducir, nombrar y el color. Se usan como tema de selección en `CRITERIOS.md`.
 - **Formatos (A5):** línea para el pie de correo y cita rotativa para el sitio, siempre con idioma y fuente a la vista. La tarjeta cuadrada de 1080×1080 se descartó: no hay redes sociales por ahora.

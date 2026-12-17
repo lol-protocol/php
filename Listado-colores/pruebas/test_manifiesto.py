@@ -68,8 +68,8 @@ class Manifiesto(unittest.TestCase):
         self.assertEqual(list(datos), ["version", "idiomas", "entradas", "exportes"])
         self.assertEqual(datos["idiomas"], [c for c, _ in gt.IDIOMAS])
         self.assertEqual([e["archivo"] for e in datos["entradas"]],
-                         ["colores.csv", "significados-idiomas.csv", "lexico-basico.csv", "evidencia.csv",
-                          "significados-culturales.csv", "categorias.csv", "referencias.csv", "nombres-completos.csv"])
+                         [f"datos/{n}" for n in ("colores.csv", "significados-idiomas.csv", "lexico-basico.csv", "evidencia.csv",
+                                  "significados-culturales.csv", "categorias.csv", "referencias.csv", "nombres-completos.csv")])
         self.assertEqual([e["archivo"] for e in datos["exportes"]],
                          ["exportes/colores.jsonl", "exportes/gazetteer.tsv"]
                          + [f"exportes/spacy/{c}.jsonl" for c, _ in gt.IDIOMAS]
@@ -90,11 +90,11 @@ class Manifiesto(unittest.TestCase):
 
     def test_el_manifiesto_del_repositorio_coincide_con_sus_archivos(self):
         datos = self.comprobar_contra_archivos(AQUI)
-        self.assertEqual({e["archivo"]: e["filas"] for e in datos["entradas"]}["colores.csv"], 148)
+        self.assertEqual({e["archivo"]: e["filas"] for e in datos["entradas"]}["datos/colores.csv"], 148)
 
     def test_el_manifiesto_de_la_carpeta_reducida_coincide_con_sus_archivos(self):
         datos = self.comprobar_contra_archivos(BASE["carpeta"])
-        self.assertEqual({e["archivo"]: e["filas"] for e in datos["entradas"]}["nombres-completos.csv"], 244)
+        self.assertEqual({e["archivo"]: e["filas"] for e in datos["entradas"]}["datos/nombres-completos.csv"], 244)
         self.assertNotEqual(datos["entradas"][-1]["sha256"],
                             json.loads((AQUI / "exportes" / "manifiesto.json").read_text(encoding="utf-8"))["entradas"][-1]["sha256"])
 

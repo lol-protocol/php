@@ -85,7 +85,7 @@ final class AnonimizacionRepository
                 ]);
             }
 
-            $this->anonimizarLaAuditoriaDeLoCargado($id, (string) $original['nombre']);
+            (new AuditoriaAnonimizada())->ocultarNombre($id, (string) $original['nombre']);
 
             $this->db->prepare(
                 'UPDATE clientes SET nombre = :nombre, email = :email, ciudad = :ciudad, anonimizado_en = now() WHERE id = :id'
@@ -93,41 +93,6 @@ final class AnonimizacionRepository
 
             return true;
         });
-    }
-
-    /**
-     * Saca el nombre del cliente de la auditoria de sus boletas, pagos y devoluciones de notas (migracion 024), guardando el detalle original
-     * de cada entrada para poder deshacer. Solo las entradas de lo que es SUYO (se llega por el cliente de cada boleta, pago o nota) y solo
-     * el fragmento exacto que escriben los controladores, con sus delimitadores: reemplazar el nombre suelto en todo el texto rompe «Boleta»
-     * si el nombre es «Ana» y toca a quien se llame «Mariana». Si los controladores cambian ese texto, AnonimizarYLaAuditoriaTest falla.
-     */
-    private function anonimizarLaAuditoriaDeLoCargado(int $id, string $nombre): void
-    {
-        $anonimo = self::nombreAnonimo($id);
-        $fragmentos = [
-            " para {$nombre}: " => " para {$anonimo}: ",                    // BoletasController::nueva()
-            " de {$nombre}: " => " de {$anonimo}: ",                        // PagosController::nuevo()
-            " devueltos a {$nombre} el " => " devueltos a {$anonimo} el ",  // NotasCreditoController::devolver()
-        ];
-
-        $entradas = $this->db->prepare(
-            "SELECT a.id, a.detalle FROM auditoria a
-             WHERE (a.entidad = 'boleta' AND a.entidad_id IN (SELECT id FROM boletas WHERE cliente_id = :id))
-                OR (a.entidad = 'pago' AND a.entidad_id IN (SELECT id FROM pagos WHERE cliente_id = :id))
-                OR (a.entidad = 'nota_credito' AND a.entidad_id IN (SELECT id FROM notas_credito WHERE cliente_id = :id))"
-        );
-        $entradas->execute([':id' => $id]);
-
-        $guardar = $this->db->prepare('INSERT INTO datos_anonimizados_auditoria (auditoria_id, cliente_id, detalle) VALUES (:aud, :id, :detalle)');
-        $reescribir = $this->db->prepare('UPDATE auditoria SET detalle = :detalle WHERE id = :aud');
-        foreach ($entradas->fetchAll() as $entrada) {
-            $nuevo = str_replace(array_keys($fragmentos), array_values($fragmentos), (string) $entrada['detalle']);
-            if ($nuevo === $entrada['detalle']) {
-                continue;
-            }
-            $guardar->execute([':aud' => $entrada['id'], ':id' => $id, ':detalle' => $entrada['detalle']]);
-            $reescribir->execute([':detalle' => $nuevo, ':aud' => $entrada['id']]);
-        }
     }
 
     /**
@@ -215,9 +180,7 @@ final class AnonimizacionRepository
             }
 
             // La auditoria de sus boletas, pagos y devoluciones vuelve a decir lo que decia (migracion 024).
-            $this->db->prepare(
-                'UPDATE auditoria a SET detalle = d.detalle FROM datos_anonimizados_auditoria d WHERE d.auditoria_id = a.id AND d.cliente_id = :id'
-            )->execute([':id' => $id]);
+            (new AuditoriaAnonimizada())->restaurar($id);
 
             // ON DELETE CASCADE se lleva datos_anonimizados_funnel y datos_anonimizados_auditoria.
             $this->db->prepare('DELETE FROM datos_anonimizados WHERE cliente_id = :id')->execute([':id' => $id]);

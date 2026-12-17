@@ -31,7 +31,7 @@ El validador no comprueba que el texto coincida con la fuente: lo haces tú.
 - **Solo la categoría** (las 17 de UPOS, ver [`CRITERIOS.md`](CRITERIOS.md)): sin género, número ni tiempo.
 - **Cada palabra y cada signo de puntuación es una pieza**, también `¡`, `!`, `,` y `.`.
 - **Contracciones y clíticos pegados** (*al*, *del*, *dímelo*) necesitan partir la palabra en dos y van en una serie aparte: en el piloto se evitan. Si aparece uno, marca la cita `dudoso`.
-- **Palabras de color:** sigue lo que dice [`Listado-colores/categorias.csv`](../../Listado-colores/categorias.csv) (en «el libro rojo» es adjetivo, en «el rojo es mi favorito» es sustantivo).
+- **Palabras de color:** sigue lo que dice [`Listado-colores/datos/categorias.csv`](../../Listado-colores/datos/categorias.csv) (en «el libro rojo» es adjetivo, en «el rojo es mi favorito» es sustantivo).
 
 ### Convenciones para el español
 

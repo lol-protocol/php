@@ -21,6 +21,7 @@ from unittest import mock
 AQUI = Path(__file__).resolve().parent.parent  # la carpeta del proyecto
 sys.dont_write_bytecode = True  # no dejar __pycache__ de los módulos de al lado
 sys.path.insert(0, str(AQUI))
+import codigo  # noqa: E402,F401  (deja en sys.path las carpetas de codigo/)
 import ambiguedad  # noqa: E402
 import auditoria  # noqa: E402
 import categorias  # noqa: E402
@@ -38,9 +39,28 @@ _especificacion = importlib.util.spec_from_file_location("generar_tabla", AQUI /
 gt = importlib.util.module_from_spec(_especificacion)
 _especificacion.loader.exec_module(gt)
 
-ARCHIVOS_DE_ENTRADA = ["colores.csv", "significados-idiomas.csv", "lexico-basico.csv", "evidencia.csv",
-                       "significados-culturales.csv", "categorias.csv", "referencias.csv", "revisiones.csv", "colisiones-revisadas.csv", "visor-plantilla.html",
-                       "CHANGELOG.md", "README.md"]
+# Lo que se copia al proyecto reducido, como rutas dentro de la carpeta del proyecto (nombres-completos.csv va aparte, reducido).
+ARCHIVOS_DE_ENTRADA = [Path("datos") / n for n in ("colores.csv", "significados-idiomas.csv", "lexico-basico.csv", "evidencia.csv",
+                                                  "significados-culturales.csv", "categorias.csv", "referencias.csv",
+                                                  "revisiones.csv", "colisiones-revisadas.csv")] + [
+    Path("plantillas") / "visor-plantilla.html", Path("CHANGELOG.md"), Path("README.md")]
+# Las rutas de generar-tabla.py tal como son al cargarlo (antes de que una prueba las cambie).
+RUTAS_REALES = {n: v for n, v in vars(gt).items() if n.isupper() and isinstance(v, Path)}
+# Dónde vive cada archivo dentro de la carpeta del proyecto (la primera parte de su ruta).
+UBICACIONES = {**{n: "datos" for n in ("colores.csv", "significados-idiomas.csv", "significados-culturales.csv", "lexico-basico.csv",
+                                       "evidencia.csv", "categorias.csv", "referencias.csv", "revisiones.csv",
+                                       "colisiones-revisadas.csv", "nombres-completos.csv")},
+               **{n: "generado" for n in ("ambiguedad.md", "auditoria-nombres.md", "categorias.md", "cobertura.md", "referencias.md",
+                                          "revisiones.md", "colores-por-idioma.md", "por-idioma")},
+               "visor-plantilla.html": "plantillas"}
+
+
+def ubicar(ruta):
+    """La ruta de un archivo (str o Path, como `por-idioma/ja.md`) dentro de la carpeta del proyecto, con su carpeta de arriba."""
+    ruta = Path(ruta)
+    return Path(UBICACIONES[ruta.parts[0]]) / ruta if ruta.parts[0] in UBICACIONES else ruta
+
+
 REAL = {}  # los CSV reales, leídos una vez; cada prueba trabaja con copias (ver real())
 BASE = {}  # la carpeta temporal con el proyecto reducido ya generado
 
@@ -95,26 +115,17 @@ def escribir_csv(ruta, columnas, filas):
 
 def preparar_proyecto_reducido(carpeta):
     """Copia los CSV y el README, con nombres-completos.csv reducido a los conceptos del léxico y una de cada 150 filas."""
-    for nombre in ARCHIVOS_DE_ENTRADA:
-        shutil.copy(AQUI / nombre, carpeta / nombre)
+    for ruta in ARCHIVOS_DE_ENTRADA:
+        (carpeta / ruta).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(AQUI / ruta, carpeta / ruta)
     conceptos = set(gt.CONCEPTOS)
     elegidas = [f for n, f in enumerate(REAL["completa"]) if f["nombre_ingles"].lower() in conceptos or n % 150 == 0]
-    escribir_csv(carpeta / "nombres-completos.csv", gt.COLUMNAS_FUENTE_COMPLETA, elegidas)
+    escribir_csv(carpeta / "datos" / "nombres-completos.csv", gt.COLUMNAS_FUENTE_COMPLETA, elegidas)
 
 
 def rutas_para(carpeta):
-    """Las rutas de archivos de generar-tabla.py, apuntando a `carpeta`. Una prueba comprueba que no falte ninguna."""
-    return {
-        "CARPETA": carpeta, "ANOTADA": carpeta / "colores.csv", "COMPLETA": carpeta / "nombres-completos.csv",
-        "SIGNIFICADOS": carpeta / "significados-idiomas.csv", "LEXICO": carpeta / "lexico-basico.csv",
-        "REFERENCIAS": carpeta / "referencias.csv", "EVIDENCIA": carpeta / "evidencia.csv",
-        "CULTURALES": carpeta / "significados-culturales.csv", "CATEGORIAS": carpeta / "categorias.csv",
-        "CATEGORIAS_MD": carpeta / "categorias.md", "COBERTURA": carpeta / "cobertura.md", "REVISIONES": carpeta / "revisiones.csv", "COLISIONES_REVISADAS": carpeta / "colisiones-revisadas.csv",
-        "REVISIONES_MD": carpeta / "revisiones.md", "VISOR_PLANTILLA": carpeta / "visor-plantilla.html",
-        "REFS_MD": carpeta / "referencias.md",
-        "AMBIGUEDAD": carpeta / "ambiguedad.md", "AUDITORIA": carpeta / "auditoria-nombres.md", "CHANGELOG": carpeta / "CHANGELOG.md", "DIR_EXPORTES": carpeta / "exportes", "README": carpeta / "README.md",
-        "INDICE": carpeta / "colores-por-idioma.md", "DIR_IDIOMAS": carpeta / "por-idioma",
-    }
+    """Las rutas de archivos de generar-tabla.py, apuntando a `carpeta` (la misma estructura que el proyecto real)."""
+    return {nombre: carpeta / ruta.relative_to(AQUI) for nombre, ruta in RUTAS_REALES.items()}
 
 
 def ejecutar(carpeta, *argumentos):
@@ -163,7 +174,7 @@ def datos_reales():
 def visor_real():
     """El HTML del visor con los datos reales: ya no se guarda en el repositorio, se construye con --visor."""
     if "visor" not in REAL:
-        REAL["visor"] = revision.visor_html(datos_reales(), (AQUI / "visor-plantilla.html").read_text(encoding="utf-8"))
+        REAL["visor"] = revision.visor_html(datos_reales(), (AQUI / "plantillas" / "visor-plantilla.html").read_text(encoding="utf-8"))
     return REAL["visor"]
 
 

@@ -68,11 +68,12 @@ corriendo contra el script de su propio proyecto.
   código de ejemplo, los presupuestos de tamaño) está en el perfil `tests/helpers/profile.js` de cada módulo (`P`).
   Las que dependen de datos propios (reglas de las filas, catálogo de textos, tarjetas) se quedan en cada módulo.
   Los helpers que no dependen del módulo (`tests/helpers/php-server.js`, `names/`, `sandbox.js`) están en `leyes-comunes/tests/helpers/`.
-  Los scripts terminan con `runMain(import.meta.url, main)` (`run-main.js`).
+  Los scripts terminan con `runMain(import.meta.url, main)` (`js/run-main.js`).
 
 No se pueden compartir, pero sí vigilar: `comprobar-copias.js` falla en CI si una de esas copias (`app/lib/chart.js`,
 `filters.js`, `util.js`, `view.js`, las hojas `app/styles/base.css`, `comparison.css` y `search.css`,
-`tests/fixtures/law-page.html`, los envoltorios de pruebas que son idénticos y `scripts/verify.js`) deja de ser igual en los dos módulos.
+`api/routes.php` (el despacho de acciones de la API; los nombres salen de `BUNDLE_KEY` y `UNIT` de cada `api.php`),
+`tests/fixtures/law-page.html`, `tests/fixtures/router.php`, `tests/fixtures/links-router.php`, `tests/e2e/browser.js`, los envoltorios de pruebas que son idénticos y `scripts/verify.js`) deja de ser igual en los dos módulos.
 
 ## Sitios que rechazan a los runners
 

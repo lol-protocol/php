@@ -23,9 +23,22 @@ final class Numeros
     /** Un número con a lo sumo `$decimales` decimales y sin ceros sobrantes ni separador suelto: 135, 4,8 o 461.6 según `$separador`. */
     public static function sinCeros(float $valor, int $decimales, string $separador = '.'): string
     {
-        $texto = number_format($valor, $decimales, $separador, '');
+        $texto = str_replace('.', $separador, sprintf('%.' . $decimales . 'f', self::redondear($valor, $decimales)));
 
         return str_contains($texto, $separador) ? rtrim(rtrim($texto, '0'), $separador) : $texto;
+    }
+
+    /**
+     * El número redondeado a `$decimales` decimales, con la mitad hacia afuera de cero, igual en todas las versiones de PHP.
+     * `round()` y `number_format()` cambiaron en PHP 8.4 (ya no redondean antes con 15 cifras), y un SVG o una huella que
+     * dependen de la última cifra salían distintos: aquí se redondea con las 15 cifras significativas de siempre.
+     */
+    public static function redondear(float $valor, int $decimales): float
+    {
+        $escala = 10 ** $decimales;
+        $redondeado = floor((float) sprintf('%.15g', abs($valor) * $escala) + 0.5) / $escala;
+
+        return $redondeado == 0.0 ? 0.0 : ($valor < 0 ? -$redondeado : $redondeado);
     }
 
     /** Milímetros con coma decimal y sin ceros sobrantes: 461,6 y 135, no 461,60 ni 135,00. */

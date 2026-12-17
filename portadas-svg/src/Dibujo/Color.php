@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo;
 
+use PortadasSvg\Apoyo\Numeros;
+
 /** Colores en formato #rrggbb: validación, mezcla y claridad. */
 final class Color
 {
@@ -39,7 +41,7 @@ final class Color
             $tono < 300 => [$x, 0.0, $croma],
             default => [$croma, 0.0, $x],
         };
-        $canal = static fn (float $valor): int => (int) round(($valor + $base) * 255);
+        $canal = static fn (float $valor): int => (int) Numeros::redondear(($valor + $base) * 255, 0);
 
         return sprintf('#%02x%02x%02x', $canal($r), $canal($g), $canal($b));
     }
@@ -49,7 +51,7 @@ final class Color
     {
         [$r1, $g1, $b1] = self::rgb($desde);
         [$r2, $g2, $b2] = self::rgb($hacia);
-        $mezcla = static fn (int $a, int $b): int => (int) round($a + ($b - $a) * $proporcion);
+        $mezcla = static fn (int $a, int $b): int => (int) Numeros::redondear($a + ($b - $a) * $proporcion, 0);
 
         return sprintf('#%02x%02x%02x', $mezcla($r1, $r2), $mezcla($g1, $g2), $mezcla($b1, $b2));
     }

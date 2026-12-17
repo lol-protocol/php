@@ -36,34 +36,37 @@ import sys
 from pathlib import Path
 
 CARPETA = Path(__file__).resolve().parent
+DATOS = CARPETA / "datos"  # los CSV que se editan a mano
+GENERADO = CARPETA / "generado"  # los informes y páginas Markdown que genera este programa (los exportes de máquina van en exportes/)
 sys.dont_write_bytecode = True  # no dejar __pycache__ en la carpeta al importar los módulos de al lado
 sys.path.insert(0, str(CARPETA))
-import categorias  # noqa: E402  (módulos de esta carpeta)
+import codigo  # noqa: E402,F401  (deja en sys.path las carpetas de codigo/)
+import categorias  # noqa: E402  (módulos de codigo/)
 import exportes  # noqa: E402
 import revision  # noqa: E402
 
-ANOTADA = CARPETA / "colores.csv"
-COMPLETA = CARPETA / "nombres-completos.csv"
-SIGNIFICADOS = CARPETA / "significados-idiomas.csv"
-LEXICO = CARPETA / "lexico-basico.csv"
-COLISIONES_REVISADAS = CARPETA / "colisiones-revisadas.csv"
-REFERENCIAS = CARPETA / "referencias.csv"
-EVIDENCIA = CARPETA / "evidencia.csv"
-CULTURALES = CARPETA / "significados-culturales.csv"
-CATEGORIAS = CARPETA / "categorias.csv"
-CATEGORIAS_MD = CARPETA / "categorias.md"
-COBERTURA = CARPETA / "cobertura.md"
-REVISIONES = CARPETA / "revisiones.csv"
-REVISIONES_MD = CARPETA / "revisiones.md"
-VISOR_PLANTILLA = CARPETA / "visor-plantilla.html"
-REFS_MD = CARPETA / "referencias.md"
-AMBIGUEDAD = CARPETA / "ambiguedad.md"
-AUDITORIA = CARPETA / "auditoria-nombres.md"
+ANOTADA = DATOS / "colores.csv"
+COMPLETA = DATOS / "nombres-completos.csv"
+SIGNIFICADOS = DATOS / "significados-idiomas.csv"
+LEXICO = DATOS / "lexico-basico.csv"
+COLISIONES_REVISADAS = DATOS / "colisiones-revisadas.csv"
+REFERENCIAS = DATOS / "referencias.csv"
+EVIDENCIA = DATOS / "evidencia.csv"
+CULTURALES = DATOS / "significados-culturales.csv"
+CATEGORIAS = DATOS / "categorias.csv"
+CATEGORIAS_MD = GENERADO / "categorias.md"
+COBERTURA = GENERADO / "cobertura.md"
+REVISIONES = DATOS / "revisiones.csv"
+REVISIONES_MD = GENERADO / "revisiones.md"
+VISOR_PLANTILLA = CARPETA / "plantillas" / "visor-plantilla.html"
+REFS_MD = GENERADO / "referencias.md"
+AMBIGUEDAD = GENERADO / "ambiguedad.md"
+AUDITORIA = GENERADO / "auditoria-nombres.md"
 CHANGELOG = CARPETA / "CHANGELOG.md"
 DIR_EXPORTES = CARPETA / "exportes"
 README = CARPETA / "README.md"
-INDICE = CARPETA / "colores-por-idioma.md"
-DIR_IDIOMAS = CARPETA / "por-idioma"
+INDICE = GENERADO / "colores-por-idioma.md"
+DIR_IDIOMAS = GENERADO / "por-idioma"
 
 from constantes import *  # noqa: E402,F401,F403  (re-exportado: las pruebas y los scripts lo leen como gt.IDIOMAS, etc.)
 from validadores import *  # noqa: E402,F401,F403
@@ -76,7 +79,7 @@ from peticiones import construir_a_peticion  # noqa: E402
 from validar_todo import salir_si_hay_errores, validar_todo  # noqa: E402
 
 # Las rutas que usa main(), por nombre. Se leen de este módulo al llamar, para que las pruebas puedan cambiarlas.
-NOMBRES_DE_RUTAS = ("ANOTADA", "COMPLETA", "SIGNIFICADOS", "LEXICO", "REFERENCIAS", "EVIDENCIA", "CULTURALES", "CATEGORIAS",
+NOMBRES_DE_RUTAS = ("CARPETA", "ANOTADA", "COMPLETA", "SIGNIFICADOS", "LEXICO", "REFERENCIAS", "EVIDENCIA", "CULTURALES", "CATEGORIAS",
                     "CATEGORIAS_MD", "COBERTURA", "REVISIONES_MD", "REFS_MD", "AMBIGUEDAD", "AUDITORIA", "DIR_EXPORTES",
                     "README", "INDICE", "DIR_IDIOMAS")
 

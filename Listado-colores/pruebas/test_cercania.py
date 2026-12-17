@@ -52,7 +52,7 @@ class CercaniaConCota(unittest.TestCase):
 
     def test_comprobar_recalcula_las_31935_distancias(self):
         # El tiempo no se prueba, pero sí que el archivo guardado coincide con el cálculo con cota (lo hace --comprobar).
-        with (AQUI / "nombres-completos.csv").open(encoding="utf-8", newline="") as archivo:
+        with (AQUI / "datos" / "nombres-completos.csv").open(encoding="utf-8", newline="") as archivo:
             guardado = {f["nombre_ingles"]: f for f in csv.DictReader(archivo)}
         muestra = REAL["completa"][::499]
         for fila, (css, distancia, cercania) in zip(muestra, gt.calcular_cercanias(muestra, REAL["anotada"])):
