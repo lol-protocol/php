@@ -76,6 +76,18 @@ final class Markdown
         return array_values(array_unique($m[1]));
     }
 
+    /**
+     * Cada coincidencia de un patrón (o de uno de sus grupos) con su posición de byte.
+     * @return list<array{string,int}> [texto, posición]
+     */
+    public static function coincidencias(string $patron, string $texto, int $grupo = 0): array
+    {
+        if (!preg_match_all($patron, $texto, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+            return [];
+        }
+        return array_map(static fn (array $c): array => [$c[$grupo][0], $c[$grupo][1]], $m);
+    }
+
     /** Número de línea (desde 1) de una posición de byte. */
     public static function lineaDe(string $texto, int $posicion): int
     {

@@ -25,40 +25,69 @@ final class ReferenciasCruzadas implements Comprobacion
     public function ejecutar(Documentos $docs): Resultado
     {
         $indice = new Indice($docs);
-        $existen = $indice->porTipoDeCita();
-        $filas00 = $indice->filasDe00();
         $problemas = [];
-
         foreach ($docs->todos() as $ruta => $texto) {
-            foreach ($this->citas($texto) as [$tipo, $numero, $posicion]) {
-                if (Markdown::antesMenciona($texto, $posicion, 'CUMPLIMIENTO')) {
-                    continue;
-                }
-                // «punto N» y «pregunta N» solo se comprueban dentro de docs/06 o si citan docs/06.
-                if (in_array($tipo, ['punto', 'pregunta'], true) && $ruta !== Indice::D06
-                    && !Markdown::antesMenciona($texto, $posicion, 'docs/06')) {
-                    continue;
-                }
-                if (!in_array($numero, $existen[$tipo], true)) {
-                    $problemas[] = $docs->ubicacion($ruta, $texto, $posicion) . ": cita $tipo $numero, que no existe";
-                }
-            }
-            if (preg_match_all('/docs\/00-inconsistencias\.md, fila (\d+)/', $texto, $m, PREG_OFFSET_CAPTURE)) {
-                foreach ($m[1] as [$numero, $posicion]) {
-                    if (!in_array((int) $numero, $filas00, true)) {
-                        $problemas[] = $docs->ubicacion($ruta, $texto, $posicion) . ": cita la fila $numero de docs/00, que no existe";
-                    }
-                }
-            }
-            if (preg_match_all('/\bdocs\/(?:gantt\/)?[\w\-]+\.md/', $texto, $m, PREG_OFFSET_CAPTURE)) {
-                foreach ($m[0] as [$cita, $posicion]) {
-                    if (!$docs->existe($cita)) {
-                        $problemas[] = $docs->ubicacion($ruta, $texto, $posicion) . ": cita $cita, que no existe";
-                    }
-                }
-            }
+            $donde = static fn (int $posicion): string => $docs->ubicacion($ruta, $texto, $posicion);
+            array_push(
+                $problemas,
+                ...$this->numerosInexistentes($ruta, $texto, $indice->porTipoDeCita(), $donde),
+                ...$this->filasInexistentes($texto, $indice->filasDe00(), $donde),
+                ...$this->archivosInexistentes($texto, $docs, $donde),
+            );
         }
         return Resultado::segun('referencias', $problemas);
+    }
+
+    /**
+     * «decisión N», «pendiente N», «punto N» y «pregunta N» que no existen.
+     * @param array<string,list<int>> $existen
+     * @return list<string>
+     */
+    private function numerosInexistentes(string $ruta, string $texto, array $existen, callable $donde): array
+    {
+        $problemas = [];
+        foreach ($this->citas($texto) as [$tipo, $numero, $posicion]) {
+            if (Markdown::antesMenciona($texto, $posicion, 'CUMPLIMIENTO')) {
+                continue;
+            }
+            // «punto N» y «pregunta N» solo se comprueban dentro de docs/06 o si citan docs/06.
+            if (in_array($tipo, ['punto', 'pregunta'], true) && $ruta !== Indice::D06
+                && !Markdown::antesMenciona($texto, $posicion, 'docs/06')) {
+                continue;
+            }
+            if (!in_array($numero, $existen[$tipo], true)) {
+                $problemas[] = $donde($posicion) . ": cita $tipo $numero, que no existe";
+            }
+        }
+        return $problemas;
+    }
+
+    /**
+     * «docs/00-inconsistencias.md, fila N» con una fila que no existe.
+     * @param list<int> $filas00
+     * @return list<string>
+     */
+    private function filasInexistentes(string $texto, array $filas00, callable $donde): array
+    {
+        $problemas = [];
+        foreach (Markdown::coincidencias('/docs\/00-inconsistencias\.md, fila (\d+)/', $texto, 1) as [$numero, $posicion]) {
+            if (!in_array((int) $numero, $filas00, true)) {
+                $problemas[] = $donde($posicion) . ": cita la fila $numero de docs/00, que no existe";
+            }
+        }
+        return $problemas;
+    }
+
+    /** @return list<string> las rutas `docs/….md` citadas que no existen */
+    private function archivosInexistentes(string $texto, Documentos $docs, callable $donde): array
+    {
+        $problemas = [];
+        foreach (Markdown::coincidencias('/\bdocs\/(?:gantt\/)?[\w\-]+\.md/', $texto) as [$cita, $posicion]) {
+            if (!$docs->existe($cita)) {
+                $problemas[] = $donde($posicion) . ": cita $cita, que no existe";
+            }
+        }
+        return $problemas;
     }
 
     /**
