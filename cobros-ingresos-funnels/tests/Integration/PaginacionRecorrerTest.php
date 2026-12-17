@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Database;
-use App\Paginacion;
+use App\Nucleo\Database;
+use App\Vista\Paginacion;
 use PDOException;
 use PHPUnit\Framework\TestCase;
 

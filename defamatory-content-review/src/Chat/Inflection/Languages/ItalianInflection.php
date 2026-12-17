@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\Support\ItalianVerbs;
+use DefamatoryContentReview\Chat\Inflection\Support\PluralForms;
 use DefamatoryContentReview\Chat\Inflection\TopicInflection;
 
 /**
@@ -30,10 +31,10 @@ final class ItalianInflection implements TopicInflection
      */
     private function plurals(array $singulars): array
     {
-        $forms = [];
-        foreach ($singulars as $word) {
+        return PluralForms::of($singulars, static function (string $word): array {
             $stem = substr($word, 0, -1);
-            array_push($forms, $word, ...match (true) {
+
+            return match (true) {
                 (bool) preg_match('/[cg]o$/', $word) => [$stem . 'hi', $stem . 'i'],
                 (bool) preg_match('/[cg]a$/', $word) => [$stem . 'he'],
                 (bool) preg_match('/[cg]ia$/', $word) => [substr($word, 0, -2) . 'e', $stem . 'e'],
@@ -42,9 +43,7 @@ final class ItalianInflection implements TopicInflection
                 str_ends_with($word, 'o'), str_ends_with($word, 'e') => [$stem . 'i'],
                 str_ends_with($word, 'a') => [$stem . 'e'],
                 default => [],
-            });
-        }
-
-        return array_values(array_unique($forms));
+            };
+        });
     }
 }

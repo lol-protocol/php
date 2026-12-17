@@ -7,7 +7,9 @@ namespace PortadasSvg\Dibujo;
 use PortadasSvg\Dibujo\Adornos\Adorno;
 use PortadasSvg\Dibujo\Plantillas\Cartel;
 use PortadasSvg\Dibujo\Plantillas\Clasica;
+use PortadasSvg\Dibujo\Plantillas\Geometrica;
 use PortadasSvg\Dibujo\Plantillas\Ilustrada;
+use PortadasSvg\Dibujo\Plantillas\Monograma;
 use PortadasSvg\Dibujo\Plantillas\Sobria;
 use PortadasSvg\Dibujo\Plantillas\Tipografica;
 use PortadasSvg\Dibujo\Rasgos\CodigoDeBarras;
@@ -57,7 +59,7 @@ abstract class Plantilla
     /** @return array<string, class-string<Plantilla>> */
     public static function disponibles(): array
     {
-        return ['clasica' => Clasica::class, 'sobria' => Sobria::class, 'tipografica' => Tipografica::class, 'ilustrada' => Ilustrada::class, 'cartel' => Cartel::class];
+        return ['clasica' => Clasica::class, 'sobria' => Sobria::class, 'tipografica' => Tipografica::class, 'ilustrada' => Ilustrada::class, 'cartel' => Cartel::class, 'geometrica' => Geometrica::class, 'monograma' => Monograma::class];
     }
 
     public static function crear(string $nombre): self

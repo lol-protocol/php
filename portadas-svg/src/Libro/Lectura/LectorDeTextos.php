@@ -14,11 +14,11 @@ use PortadasSvg\Libro\Textos;
 final class LectorDeTextos
 {
     /** Largo máximo de cada texto, en caracteres: pasarse casi seguro es un texto pegado en la celda equivocada. */
-    private const MAXIMOS = [
+    public const MAXIMOS = [
         'titulo' => 300, 'subtitulo' => 300, 'autor' => 200, 'traductor' => 200, 'editorial' => 200, 'coleccion' => 200,
-        'isbn' => 40, 'epoca' => 100, 'cita' => 1000, 'contratapa' => 5000, 'solapa_contratapa' => 3000, 'solapa_portada' => 3000,
+        'isbn' => 40, 'issn' => 20, 'complemento' => 10, 'epoca' => 100, 'cita' => 1000, 'contratapa' => 5000, 'solapa_contratapa' => 3000, 'solapa_portada' => 3000,
     ];
-    private const MAXIMO_POR_DEFECTO = 200;
+    public const MAXIMO_POR_DEFECTO = 200;
 
     /**
      * Los textos del libro. Lo que se escribe a mano manda; la ficha rellena solo lo que quedó vacío, y solo si hay datos
@@ -49,6 +49,8 @@ final class LectorDeTextos
             solapaPortada: self::texto($campos, 'solapa_portada', $hayFicha ? $ficha->solapaPortada() : ''),
             cita: $cita,
             volumen: self::texto($campos, 'volumen'),
+            issn: self::texto($campos, 'issn'),
+            complemento: self::texto($campos, 'complemento'),
         );
     }
 

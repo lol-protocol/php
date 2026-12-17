@@ -1,0 +1,48 @@
+name: Pruebas newsletter-plugin
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "newsletter-plugin/**"
+      - ".github/workflows/pruebas-newsletter-plugin.yml"
+  pull_request:
+    paths:
+      - "newsletter-plugin/**"
+      - ".github/workflows/pruebas-newsletter-plugin.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  documentos:
+    name: Coherencia de los documentos (PHP ${{ matrix.php }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.3", "8.4"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Los scripts compilan
+        run: |
+          for f in newsletter-plugin/src/*.php newsletter-plugin/src/Comprobaciones/*.php newsletter-plugin/bin/*.php newsletter-plugin/pruebas/*.php; do php -l "$f"; done
+
+      - name: Pruebas del comprobador
+        run: php newsletter-plugin/pruebas/ejecutar.php
+
+      - name: Los documentos son coherentes entre sí
+        run: php newsletter-plugin/bin/comprobar-docs.php

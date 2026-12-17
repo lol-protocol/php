@@ -1,6 +1,6 @@
 <?php
 
-use App\Csrf;
+use App\Http\Csrf;
 
 /**
  * Pie de accion compartido por las pantallas de "confirmar anular": si ya

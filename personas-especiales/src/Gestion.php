@@ -7,7 +7,6 @@ namespace PersonasEspeciales;
 use DateTimeImmutable;
 use DomainException;
 use PDO;
-use Throwable;
 
 /**
  * El camino de una solicitud: aplica la transición, la guarda y deja el evento de auditoría.
@@ -86,27 +85,6 @@ final class Gestion
      */
     private function atomico(callable $accion): mixed
     {
-        $pdo = $this->pdo;
-        if ($pdo === null) {
-            return $accion();
-        }
-        // Si quien llama ya abrió una transacción, esta se suma a la suya: no abre ni cierra otra.
-        $yaEnTransaccion = $pdo->inTransaction();
-        if ($yaEnTransaccion) {
-            return $accion();
-        }
-        $pdo->beginTransaction();
-        try {
-            $resultado = $accion();
-            $pdo->commit();
-
-            return $resultado;
-        } catch (Throwable $e) {
-            // Un commit que falla puede dejar la transacción abierta o ya cerrada: se mira de nuevo.
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            throw $e;
-        }
+        return $this->pdo === null ? $accion() : Transaccion::enLaActual($this->pdo, $accion);
     }
 }

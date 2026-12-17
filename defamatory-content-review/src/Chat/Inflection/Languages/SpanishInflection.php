@@ -3,6 +3,7 @@
 namespace DefamatoryContentReview\Chat\Inflection\Languages;
 
 use DefamatoryContentReview\Chat\Inflection\Support\SpanishVerbs;
+use DefamatoryContentReview\Chat\Inflection\Support\PluralForms;
 use DefamatoryContentReview\Chat\Inflection\TopicInflection;
 
 /**
@@ -38,16 +39,10 @@ final class SpanishInflection implements TopicInflection
      */
     private function plurals(array $singulars): array
     {
-        $forms = [];
-        foreach ($singulars as $word) {
-            $forms[] = $word;
-            $forms[] = match (true) {
-                str_ends_with($word, 'z') => substr($word, 0, -1) . 'ces',
-                (bool) preg_match('/[aeiouáéíóú]$/iu', $word) => $word . 's',
-                default => $word . 'es',
-            };
-        }
-
-        return array_values(array_unique($forms));
+        return PluralForms::of($singulars, static fn(string $word): array => [match (true) {
+            str_ends_with($word, 'z') => substr($word, 0, -1) . 'ces',
+            (bool) preg_match('/[aeiouáéíóú]$/iu', $word) => $word . 's',
+            default => $word . 'es',
+        }]);
     }
 }

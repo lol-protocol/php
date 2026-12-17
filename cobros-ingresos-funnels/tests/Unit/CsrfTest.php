@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\Csrf;
+use App\Http\Csrf;
 use PHPUnit\Framework\TestCase;
 
 final class CsrfTest extends TestCase

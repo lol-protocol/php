@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\CeldaNumerica;
-use App\EscritorCsv;
+use App\Vista\CeldaNumerica;
+use App\Http\EscritorCsv;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

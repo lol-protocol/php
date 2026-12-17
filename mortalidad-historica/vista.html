@@ -201,10 +201,9 @@ section[hidden] { display: none; }
   function crearModelo(tabla) {
     var cache = {};
     function coeficientes(sexo) {
-      if (SEXOS.indexOf(sexo) < 0) lanzar('sexo «' + sexo + '»: debe ser uno de ' + SEXOS.join(', '));
+      comprobarSexo(sexo);
       if (cache[sexo]) return cache[sexo];
-      var c = {};
-      tabla.columnas.forEach(function (n, i) { c[n] = i; });
+      var c = columnasDe(tabla);
       var filas = tabla.filas.filter(function (f) { return f[c.sexo] === sexo; });
       var r = { ax: [], bx: [], cx: [], vx: [] };
       filas.forEach(function (f) { ['ax', 'bx', 'cx', 'vx'].forEach(function (k) { r[k].push(Number(f[c[k]])); }); });
@@ -279,6 +278,31 @@ section[hidden] { display: none; }
       tabla.columnas.forEach(function (c, i) { o[c] = fila[i]; });
       return o;
     });
+  }
+
+  // {nombre de columna: posición} de una tabla {columnas, filas}.
+  function columnasDe(tabla) {
+    var c = {};
+    tabla.columnas.forEach(function (n, i) { c[n] = i; });
+    return c;
+  }
+
+  // El número de un campo, o null si está vacío.
+  function numeroOpcional(valor) {
+    return valor === '' || valor === null || valor === undefined ? null : Number(valor);
+  }
+
+  // `valor` entre la mediana de `vecinos`, o null si hay menos de 4 con dato.
+  function excesoSobreVecinos(valor, vecinos) {
+    if (vecinos.length < 4) return null;
+    vecinos = vecinos.slice().sort(function (x, y) { return x - y; });
+    var mitad = Math.floor(vecinos.length / 2);
+    var mediana = vecinos.length % 2 === 1 ? vecinos[mitad] : (vecinos[mitad - 1] + vecinos[mitad]) / 2;
+    return valor / mediana;
+  }
+
+  function comprobarSexo(sexo) {
+    if (SEXOS.indexOf(sexo) < 0) lanzar('sexo «' + sexo + '»: debe ser uno de ' + SEXOS.join(', '));
   }
 
   function lanzar(mensaje) {
@@ -357,20 +381,18 @@ section[hidden] { display: none; }
     }
 
     function periodoQueCubre(codigo, anio, edad, sexo) {
-      if (SEXOS.indexOf(sexo) < 0) lanzar('sexo «' + sexo + '»: debe ser uno de ' + SEXOS.join(', '));
+      comprobarSexo(sexo);
       if (periodos === null) {
         periodos = {};
         var t = tablas.esperanza_vida;
-        var c = {};
-        t.columnas.forEach(function (n, i) { c[n] = i; });
+        var c = columnasDe(t);
         t.filas.forEach(function (f) {
           var clave = f[c.codigo] + '|' + f[c.sexo] + '|' + Number(f[c.edad]);
-          var s = f[c.supervivencia_hasta_edad];
-          var bajo = f[c.incertidumbre_baja];
+          var bajo = numeroOpcional(f[c.incertidumbre_baja]);
           (periodos[clave] = periodos[clave] || []).push([
             Number(f[c.desde]), Number(f[c.hasta]), Number(f[c.esperanza_restante]),
-            s === '' || s === null || s === undefined ? null : Number(s),
-            bajo === '' || bajo === null || bajo === undefined ? null : [Number(bajo), Number(f[c.incertidumbre_alta])]]);
+            numeroOpcional(f[c.supervivencia_hasta_edad]),
+            bajo === null ? null : [bajo, Number(f[c.incertidumbre_alta])]]);
         });
       }
       var lista = periodos[codigo + '|' + sexo + '|' + edad] || [];
@@ -397,7 +419,7 @@ section[hidden] { display: none; }
     var modeloLc = null;
     var perfiles = {};
     function perfilDe(codigo, anio, sexo) {
-      if (SEXOS.indexOf(sexo) < 0) lanzar('sexo «' + sexo + '»: debe ser uno de ' + SEXOS.join(', '));
+      comprobarSexo(sexo);
       periodoQueCubre(codigo, anio, 0, sexo);   // arma el índice de períodos
       var desde = null, e0 = null, lista = periodos[codigo + '|' + sexo + '|0'] || [];
       for (var i = 0; i < lista.length; i++) {
@@ -414,6 +436,12 @@ section[hidden] { display: none; }
       return perfiles[clave];
     }
 
+    // [perfil, supervivencia a desdeEdad] de esa década, o null si no hay datos.
+    function perfilDesde(codigo, anio, desdeEdad, sexo) {
+      var perfil = perfilDe(codigo, anio, sexo === undefined ? 'T' : sexo);
+      return perfil === null ? null : [perfil, supervivenciaEn(perfil[0], desdeEdad)];
+    }
+
     function probabilidadDeLlegarA(codigo, anio, edad, sexo) {
       var perfil = perfilDe(codigo, anio, sexo === undefined ? 'T' : sexo);
       return perfil === null ? null : supervivenciaEn(perfil[0], edad);
@@ -428,19 +456,19 @@ section[hidden] { display: none; }
     function fraccionDeMuertesAntesDe(codigo, anio, edad, desdeEdad, sexo) {
       if (desdeEdad === undefined) desdeEdad = 0;
       if (edad < desdeEdad) lanzar('edad (' + edad + ') menor que desdeEdad (' + desdeEdad + ')');
-      var perfil = perfilDe(codigo, anio, sexo === undefined ? 'T' : sexo);
-      if (perfil === null) return null;
-      var base = supervivenciaEn(perfil[0], desdeEdad);
-      return base <= 0 ? null : 1 - supervivenciaEn(perfil[0], edad) / base;
+      var encontrado = perfilDesde(codigo, anio, desdeEdad, sexo);
+      if (encontrado === null) return null;
+      var base = encontrado[1];
+      return base <= 0 ? null : 1 - supervivenciaEn(encontrado[0][0], edad) / base;
     }
 
     function edadDeMuertePercentil(codigo, anio, p, desdeEdad, sexo) {
       if (desdeEdad === undefined) desdeEdad = 0;
       if (!(p > 0 && p < 1)) lanzar('p fuera de (0, 1): ' + p);
-      var perfil = perfilDe(codigo, anio, sexo === undefined ? 'T' : sexo);
-      if (perfil === null) return null;
-      var base = supervivenciaEn(perfil[0], desdeEdad);
-      return base <= 0 ? null : edadDeSupervivencia(perfil[0], base * (1 - p));
+      var encontrado = perfilDesde(codigo, anio, desdeEdad, sexo);
+      if (encontrado === null) return null;
+      var base = encontrado[1];
+      return base <= 0 ? null : edadDeSupervivencia(encontrado[0][0], base * (1 - p));
     }
 
     function edadesDeMuerteComunes(codigo, anio, desdeEdad, sexo) {
@@ -463,8 +491,7 @@ section[hidden] { display: none; }
       if (londres === null) {
         londres = {};
         var t = tablas.londres_muertes;
-        var c = {};
-        t.columnas.forEach(function (n, i) { c[n] = i; });
+        var c = columnasDe(t);
         t.filas.forEach(function (f) {
           londres[Number(f[c.anio])] = [Number(f[c.muertes_totales]), Number(f[c.muertes_viruela])];
         });
@@ -485,18 +512,13 @@ section[hidden] { display: none; }
       for (var a = anio - ventana; a <= anio + ventana; a++) {
         if (a !== anio && serie[a] !== undefined) vecinos.push(serie[a][0]);
       }
-      if (vecinos.length < 4) return null;
-      vecinos.sort(function (x, y) { return x - y; });
-      var mitad = Math.floor(vecinos.length / 2);
-      var mediana = vecinos.length % 2 === 1 ? vecinos[mitad] : (vecinos[mitad - 1] + vecinos[mitad]) / 2;
-      return serie[anio][0] / mediana;
+      return excesoSobreVecinos(serie[anio][0], vecinos);
     }
 
     function serieDeInglaterra() {
       if (inglaterra === null) {
         var t = tablas.inglaterra_tasas;
-        var c = {};
-        t.columnas.forEach(function (n, i) { c[n] = i; });
+        var c = columnasDe(t);
         inglaterra = t.filas.map(function (f) {
           return [Number(f[c.anio]), Number(f[c.natalidad]), Number(f[c.mortalidad])];
         });
@@ -524,11 +546,7 @@ section[hidden] { display: none; }
       for (var j = indice - vecinos; j <= indice + vecinos; j++) {
         if (j !== indice && j >= 0 && j < serie.length) valores.push(serie[j][2]);
       }
-      if (valores.length < 4) return null;
-      valores.sort(function (x, y) { return x - y; });
-      var mitad = Math.floor(valores.length / 2);
-      var mediana = valores.length % 2 === 1 ? valores[mitad] : (valores[mitad - 1] + valores[mitad]) / 2;
-      return serie[indice][2] / mediana;
+      return excesoSobreVecinos(serie[indice][2], valores);
     }
 
     function aniosDeMortalidadAnormalInglaterra(umbral) {

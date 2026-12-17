@@ -1,7 +1,7 @@
 <?php
 
-use App\Config;
-use App\Etiquetas;
+use App\Nucleo\Config;
+use App\Vista\Etiquetas;
 
 /** @var array $kpis */
 /** @var float $carteraPendiente */
@@ -42,22 +42,10 @@ use App\Etiquetas;
 <?php include __DIR__ . '/../_avisos.php'; ?>
 
 <div class="grid grid-kpis">
-    <div class="panel stat-tile">
-        <span class="label">Facturado (período)</span>
-        <span class="value"><?= Config::dinero($kpis['facturado']) ?></span>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label">Cobrado (período)</span>
-        <span class="value"><?= Config::dinero($kpis['cobrado']) ?></span>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label">Tasa de cobranza</span>
-        <span class="value"><?= number_format($kpis['tasa_cobranza'] * 100, 1) ?>%</span>
-    </div>
-    <div class="panel stat-tile">
-        <span class="label">Cartera pendiente (a hoy)</span>
-        <span class="value"><?= Config::dinero($carteraPendiente) ?></span>
-    </div>
+    <?= tarjeta_kpi('Facturado (período)', Config::dinero($kpis['facturado'])) ?>
+    <?= tarjeta_kpi('Cobrado (período)', Config::dinero($kpis['cobrado'])) ?>
+    <?= tarjeta_kpi('Tasa de cobranza', number_format($kpis['tasa_cobranza'] * 100, 1) . '%') ?>
+    <?= tarjeta_kpi('Cartera pendiente (a hoy)', Config::dinero($carteraPendiente)) ?>
 </div>
 
 <div class="grid grid-2">
@@ -92,12 +80,7 @@ use App\Etiquetas;
             <?php foreach ($boletas as $b): ?>
                 <tr>
                     <td><a href="?page=cliente&id=<?= (int) $b['cliente_id'] ?>"><?= e($b['cliente']) ?></a></td>
-                    <td><?= e($b['concepto']) ?></td>
-                    <td><?= e($b['fecha_emision']) ?></td>
-                    <td><?= e($b['fecha_vencimiento']) ?></td>
-                    <td class="num"><?= dinero_en_moneda((float) $b['monto'], $b['moneda_codigo']) ?></td>
-                    <td class="num"><?= dinero_en_moneda((float) $b['saldo'], $b['moneda_codigo']) ?></td>
-                    <td><span class="badge <?= $b['estado'] ?>"><?= Etiquetas::estadoBoleta($b['estado']) ?></span></td>
+                    <?php include __DIR__ . '/../_celdas_de_boleta.php'; ?>
                     <td class="acciones">
                         <?php if ($b['estado'] !== 'anulada'): ?>
                             <a href="?page=boleta-editar&id=<?= (int) $b['id'] ?>">Editar</a>

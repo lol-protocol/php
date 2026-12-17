@@ -109,12 +109,14 @@ trait Contratapa
 
         // Hueco en blanco para el código de barras del ISBN: el código lo pone quien imprime. El pie
         // llega hasta el hueco y deja un espacio libre antes de él.
-        $caja = new Rectangulo($panel->x + $panel->ancho - self::MARGEN - self::CODIGO_ANCHO, $panel->y + $panel->alto - self::CODIGO_Y, self::CODIGO_ANCHO, self::CODIGO_ALTO);
-        $svg .= $this->editorial($libro, $x, $panel->y + $panel->alto - self::PIE_Y, 'start', $ancho - self::CODIGO_ANCHO - self::CODIGO_SEPARACION);
+        $anchoDelCodigo = $this->anchoDelCodigo($libro, self::CODIGO_ANCHO);
+        $caja = new Rectangulo($panel->x + $panel->ancho - self::MARGEN - $anchoDelCodigo, $panel->y + $panel->alto - self::CODIGO_Y, $anchoDelCodigo, self::CODIGO_ALTO);
+        $svg .= $this->editorial($libro, $x, $panel->y + $panel->alto - self::PIE_Y, 'start', $ancho - $anchoDelCodigo - self::CODIGO_SEPARACION);
         $svg .= $this->rectangulo($caja, ['fill' => '#ffffff']);
         $svg .= $this->codigoDeBarras($libro, $caja);
-        if ($libro->textos->isbn !== '') {
-            $svg .= $this->rotulo('ISBN ' . $libro->textos->isbn, $caja->x + self::CODIGO_ANCHO, $caja->y - self::ISBN_SEPARACION, self::CODIGO_ANCHO, self::ISBN_TAMANO_MAX, self::ISBN_TAMANO_MIN, 'end', $colores['texto']);
+        $numero = $libro->textos->isbn !== '' ? 'ISBN ' . $libro->textos->isbn : ($libro->textos->issn !== '' ? 'ISSN ' . $libro->textos->issn : '');
+        if ($numero !== '') {
+            $svg .= $this->rotulo($numero, $caja->x + $anchoDelCodigo, $caja->y - self::ISBN_SEPARACION, $anchoDelCodigo, self::ISBN_TAMANO_MAX, self::ISBN_TAMANO_MIN, 'end', $colores['texto']);
         }
 
         return $svg;

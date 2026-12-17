@@ -3,28 +3,49 @@ import csv
 from pathlib import Path
 import leer_rda
 import modelo
+from comun import exportados
 from preparar_alias import ALIAS_GAPMINDER, ALIAS_OWID, OMITIDOS_GAPMINDER, OMITIDOS_OWID
 from preparar_bandas import _atributos
 from preparar_constantes import REGIONES_DE_RILEY
 
 
-def leer_riley(ruta, codigos):
-    """{alfa-2: {año: esperanza de vida}} del archivo «Riley (2005), Clio Infra (2015) y ONU (2019)» de OWID."""
-    por_nombre = {**_alfa2_por_nombre(codigos), **ALIAS_OWID}
+def _leer_serie(ruta, claves, omitidos, columna_entidad, columna_anio, columna_valor, que_falta):
+    """{alfa-2: {año: valor}} de un CSV de series por entidad.
+
+    `claves` traduce la entidad a su alfa-2; las de `omitidos` se saltan, y una que no esté en ninguno de los dos
+    detiene la lectura (`que_falta` completa el mensaje): un país nuevo no se pierde en silencio."""
     series, desconocidos = {}, set()
     for f in _filas(ruta):
-        entidad = f["Entity"]
-        if entidad in OMITIDOS_OWID:
+        entidad = f[columna_entidad]
+        if entidad in omitidos:
             continue
-        if entidad not in por_nombre:
+        if entidad not in claves:
             desconocidos.add(entidad)
             continue
-        if f["Life expectancy"] != "":
-            series.setdefault(por_nombre[entidad], {})[int(f["Year"])] = float(f["Life expectancy"])
+        if f[columna_valor] != "":
+            series.setdefault(claves[entidad], {})[int(f[columna_anio])] = float(f[columna_valor])
     if desconocidos:
-        raise SystemExit("Entidades de Our World in Data (Riley) sin país ni omisión (añádelas a ALIAS_OWID u "
-                         f"OMITIDOS_OWID): {sorted(desconocidos)}")
+        raise SystemExit(f"{que_falta}: {sorted(desconocidos)}")
     return series
+
+
+def leer_riley(ruta, codigos):
+    """{alfa-2: {año: esperanza de vida}} del archivo «Riley (2005), Clio Infra (2015) y ONU (2019)» de OWID."""
+    return _leer_serie(ruta, {**_alfa2_por_nombre(codigos), **ALIAS_OWID}, OMITIDOS_OWID, "Entity", "Year", "Life expectancy",
+                       "Entidades de Our World in Data (Riley) sin país ni omisión (añádelas a ALIAS_OWID u OMITIDOS_OWID)")
+
+
+def leer_owid(ruta, codigos):
+    """{alfa-2: {año: esperanza de vida}} del archivo de Our World in Data (por nombre de país)."""
+    return _leer_serie(ruta, {**_alfa2_por_nombre(codigos), **ALIAS_OWID}, OMITIDOS_OWID, "Entity", "Year",
+                       "Life expectancy (Gapminder, UN)",
+                       "Entidades de Our World in Data sin país ni omisión (añádelas a ALIAS_OWID u OMITIDOS_OWID)")
+
+
+def leer_gapminder(ruta, columna_entidad, columna_valor, codigos):
+    """{alfa-2: {año: valor}} de un archivo de Gapminder (códigos alfa-3 en minúsculas)."""
+    return _leer_serie(ruta, {**_alfa2_por_alfa3(codigos), **ALIAS_GAPMINDER}, OMITIDOS_GAPMINDER, columna_entidad, "time",
+                       columna_valor, "Códigos de Gapminder sin país ni omisión (añádelos a ALIAS_GAPMINDER u OMITIDOS_GAPMINDER)")
 
 
 def leer_riley_regiones(ruta):
@@ -54,45 +75,6 @@ def _alfa2_por_alfa3(codigos):
     return {c["codigo_owid"].lower(): c["codigo"] for c in codigos}
 
 
-def leer_owid(ruta, codigos):
-    """{alfa-2: {año: esperanza de vida}} del archivo de Our World in Data (por nombre de país)."""
-    por_nombre = {**_alfa2_por_nombre(codigos), **ALIAS_OWID}
-    series, desconocidos = {}, set()
-    for f in _filas(ruta):
-        entidad = f["Entity"]
-        if entidad in OMITIDOS_OWID:
-            continue
-        if entidad not in por_nombre:
-            desconocidos.add(entidad)
-            continue
-        valor = f["Life expectancy (Gapminder, UN)"]
-        if valor != "":
-            series.setdefault(por_nombre[entidad], {})[int(f["Year"])] = float(valor)
-    if desconocidos:
-        raise SystemExit("Entidades de Our World in Data sin país ni omisión (añádelas a ALIAS_OWID u "
-                         f"OMITIDOS_OWID): {sorted(desconocidos)}")
-    return series
-
-
-def leer_gapminder(ruta, columna_entidad, columna_valor, codigos):
-    """{alfa-2: {año: valor}} de un archivo de Gapminder (códigos alfa-3 en minúsculas)."""
-    por_alfa3 = {**_alfa2_por_alfa3(codigos), **ALIAS_GAPMINDER}
-    series, desconocidos = {}, set()
-    for f in _filas(ruta):
-        entidad = f[columna_entidad]
-        if entidad in OMITIDOS_GAPMINDER:
-            continue
-        if entidad not in por_alfa3:
-            desconocidos.add(entidad)
-            continue
-        if f[columna_valor] != "":
-            series.setdefault(por_alfa3[entidad], {})[int(f["time"])] = float(f[columna_valor])
-    if desconocidos:
-        raise SystemExit("Códigos de Gapminder sin país ni omisión (añádelos a ALIAS_GAPMINDER u "
-                         f"OMITIDOS_GAPMINDER): {sorted(desconocidos)}")
-    return series
-
-
 def leer_coeficientes(ruta, sexo, nombre_objeto):
     """Las filas de modelo_logcuadratico.csv de un sexo: [sexo, edad, ax, bx, cx, vx], de un .rda de DemoTools."""
     objeto = leer_rda.aplanar(leer_rda.cargar(ruta))[nombre_objeto]
@@ -107,4 +89,4 @@ def leer_coeficientes(ruta, sexo, nombre_objeto):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

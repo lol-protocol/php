@@ -17,7 +17,7 @@ $filas = fn (string $sql): array => $pdo->query($sql)->fetchAll(PDO::FETCH_NUM);
 
 $error = en_schema_descartable($pdo, 'carga_prueba', function () use ($pdo, $datos, $filas, &$leidas) {
     foreach (['esquema.sql', 'esquema-nucleo.sql'] as $archivo) {
-        $pdo->exec((string) file_get_contents("$datos/$archivo"));
+        $pdo->exec((string) file_get_contents("$datos/esquemas/$archivo"));
     }
 
     cargar_monedas($pdo, ['USD' => 1.0, 'ARS' => 1200.5]);

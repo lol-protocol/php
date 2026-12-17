@@ -1,7 +1,8 @@
 """Exportes para procesamiento del lenguaje: patrones de spaCy, léxico en Universal Dependencies y ejemplos CoNLL-U."""
 import re
 from md import orden_idiomas, tsv
-from exportes_colores import _json, filas_gazetteer
+from exportes_colores import filas_gazetteer
+from exportes_jsonl import _json
 
 
 # Las únicas características de lexico-basico.csv que son de Universal Dependencies (las demás, como Terminacion o

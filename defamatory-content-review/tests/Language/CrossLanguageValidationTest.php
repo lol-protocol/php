@@ -3,20 +3,13 @@
 namespace Tests\Language;
 
 use DefamatoryContentReview\DefamatoryContentReviewer;
-use DefamatoryContentReview\Language\LanguageRegistry;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\Paths;
+use Tests\Support\WithSpanishReviewer;
 
 class CrossLanguageValidationTest extends TestCase
 {
-    private DefamatoryContentReviewer $reviewer;
-    private LanguageRegistry $registry;
-
-    protected function setUp(): void
-    {
-        $this->reviewer = DefamatoryContentReviewer::create(Paths::config(), 'spa');
-        $this->registry = $this->reviewer->languages()->registry();
-    }
+    use WithSpanishReviewer;
 
     public function testCrossLanguageFindsTermFromARelatedLanguage(): void
     {

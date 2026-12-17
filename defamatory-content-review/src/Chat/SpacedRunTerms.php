@@ -55,7 +55,7 @@ final class SpacedRunTerms
                     break;
                 }
             }
-            $found = [...$found, ...self::spelledPhrases($letters, $topics)];
+            $found = [...$found, ...self::spelledPhrases(array_values($letters), $topics)];
         }
 
         return $found;

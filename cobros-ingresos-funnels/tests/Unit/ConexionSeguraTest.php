@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\ConexionSegura;
+use App\Nucleo\ConexionSegura;
 use PHPUnit\Framework\TestCase;
 
 final class ConexionSeguraTest extends TestCase

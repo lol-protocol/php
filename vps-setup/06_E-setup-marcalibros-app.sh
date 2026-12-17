@@ -122,40 +122,14 @@ setup_php_pool "$APP_USER"
 echo "Configurando Nginx..."
 FASTCGI_RETENTION=""
 [ -z "$RETENTION" ] || FASTCGI_RETENTION="fastcgi_param MARCALIBROS_RETENTION_DAYS $RETENTION;"
-sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null <<EOFNGINX
-# vps-setup: $MARK
-server {
-$(nginx_server_head "$DOMAIN")
-
-    root $PUBLIC_DIR;
-    client_max_body_size $MAX_UPLOAD;   # fotos (MAX_UPLOAD, 6M por defecto); la app rechaza las de mas de 5 MB
-
-    location /assets/ {
-        try_files \$uri =404;
-        expires 7d;
-    }
-
-    location / {
-        include fastcgi_params;
-        fastcgi_param SCRIPT_FILENAME $PUBLIC_DIR/index.php;
-        fastcgi_param MARCALIBROS_STORAGE $STORAGE;
-        fastcgi_param MARCALIBROS_PUBLIC_URL https://$DOMAIN;
-        $FASTCGI_RETENTION
-        fastcgi_pass unix:/run/php/$APP_USER.sock;
-    }
-}
-EOFNGINX
+render_template nginx/app-marcalibros.conf MARK="$MARK" CABECERA="$(nginx_server_head "$DOMAIN")" PUBLIC_DIR="$PUBLIC_DIR" MAX_UPLOAD="$MAX_UPLOAD" STORAGE="$STORAGE" DOMAIN="$DOMAIN" FASTCGI_RETENTION="$FASTCGI_RETENTION" APP_USER="$APP_USER" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
 raise_php_upload_limit "$MAX_UPLOAD"
 
 # --- Limpieza diaria de los marcalibros vencidos (no hay copias de seguridad, a proposito) ---
 PHP_BIN=$(command -v php)   # el mismo php que se comprobo arriba (no siempre es /usr/bin/php)
 CRON_ENV="MARCALIBROS_STORAGE=$STORAGE"
 [ -z "$RETENTION" ] || CRON_ENV+=$'\n'"MARCALIBROS_RETENTION_DAYS=$RETENTION"
-sudo tee "$CRON_DIR/marcalibros" > /dev/null <<EOFCRON
-# vps-setup: $MARK
-$CRON_ENV
-17 3 * * * $APP_USER $PHP_BIN $APP_PATH/$PROJECT/app/bin/limpiar.php > /dev/null
-EOFCRON
+render_template cron/marcalibros MARK="$MARK" CRON_ENV="$CRON_ENV" APP_USER="$APP_USER" PHP_BIN="$PHP_BIN" APP_PATH="$APP_PATH" PROJECT="$PROJECT" | sudo tee "$CRON_DIR/marcalibros" > /dev/null
 sudo chmod 644 "$CRON_DIR/marcalibros"
 
 enable_nginx_site "$DOMAIN"

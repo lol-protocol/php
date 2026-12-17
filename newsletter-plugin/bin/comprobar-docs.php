@@ -5,12 +5,7 @@ declare(strict_types=1);
 // Comprueba que los documentos de newsletter-plugin/ son coherentes entre sí.
 // Uso: php bin/comprobar-docs.php   (sale con 1 si alguna comprobación falla)
 
-foreach (['Resultado', 'Documentos', 'Markdown', 'Comprobacion', 'Comprobador'] as $archivo) {
-    require_once __DIR__ . '/../src/' . $archivo . '.php';
-}
-foreach (glob(__DIR__ . '/../src/Comprobaciones/*.php') ?: [] as $archivo) {
-    require_once $archivo;
-}
+require __DIR__ . '/../src/cargar.php';
 
 use LolProtocol\NewsletterPlugin\Docs\Comprobador;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;

@@ -2,7 +2,7 @@
 import unittest
 
 from listado import comun
-from listado.preparacion.columnas import en_anio, poner_dato
+from listado.preparacion.valores_por_anio import en_anio, poner_dato
 
 
 class AyudantesComunes(unittest.TestCase):

@@ -1,6 +1,6 @@
 <?php
 
-use App\Config;
+use App\Nucleo\Config;
 use App\Repositories\NotaCreditoRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */

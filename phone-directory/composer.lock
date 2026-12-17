@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "57bfeda7f10e3218edcc2280c9064390",
+    "content-hash": "1fc23941f73fbe0b51ad9c55efe9bd94",
     "packages": [
         {
             "name": "lol-protocol/defamatory-content-review",
@@ -12,9 +12,11 @@
             "dist": {
                 "type": "path",
                 "url": "../defamatory-content-review",
-                "reference": "198a5c77ee26d3a5a50aee57122ae8a8fc8b67a3"
+                "reference": "118327ef0e3fa620bdfc02130231c71c83fd9ece"
             },
             "require": {
+                "ext-ctype": "*",
+                "ext-mbstring": "*",
                 "php": ">=8.1"
             },
             "require-dev": {
@@ -1709,7 +1711,9 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.1"
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "ext-pdo": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"

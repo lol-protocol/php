@@ -87,9 +87,12 @@ Almacenamiento propio por integración, en un PostgreSQL propio del plugin, que 
 | Perfiles y segmentación | 120–180 | 60–90 |
 | ContentProvider de la plataforma | 200–280 | 200–280 |
 | Adaptador de correo | 80–120 | 80–120 |
-| Regla sensible y adaptador de notificaciones | 150–220 | — |
-| **Total** | **1.270–1.760** | **1.000–1.380** |
+| Tokens de enlace: baja, Preferencias y «pedir enlace nuevo» con su límite diario | 150–220 | 150–220 |
+| Regla sensible, adaptador de notificaciones, reintentos y alerta por correo | 250–350 | — |
+| Destinatarios: titulares, afectada y familiares (preferencias, invitación, exclusiones, freno de 10 minutos) | 250–350 | — |
+| **Total** | **1.770–2.460** | **1.150–1.600** |
 
 - Las pruebas suman entre 35 % y 45 % adicional, no incluido.
 - El core es el mismo código para ambas plataformas. Solo cambian las estrategias y los proveedores.
+- Recalculado el 16-dic-2026 (antes: 1.270–1.760 y 1.000–1.380): suman tokens de enlace, varios titulares, familiares, reintentos y alertas.
 - Cifras orientativas. Dependen del stack: PHP plano con PDO y un PostgreSQL propio del plugin (docs/05, decisiones 21 y 22).
