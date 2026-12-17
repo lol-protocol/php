@@ -62,8 +62,9 @@ este módulo (PHP, persona por persona) no encaja tal cual: la integración es u
 1. **Dos motores.** La CI de `url-routing/` corre su suite en SQLite y otra vez en PostgreSQL, y las migraciones de
    su sitio de genealogía no usan lo que usan las de este módulo: `btrim`, `TIMESTAMPTZ`, disparadores `plpgsql`.
    **Resuelto:** la 016 es la versión portable de `exclusion` (`trim`, `TIMESTAMP`, sin disparador). El disparador
-   que impide editar la auditoría solo puede existir en PostgreSQL: cuando llegue `exclusion_evento` al sitio,
-   habrá que decidir cómo garantizar lo mismo en SQLite.
+   que impide editar la auditoría solo puede existir en PostgreSQL. **Resuelto:** la 017 (`exclusion_evento`) llegó al
+   sitio sin disparador (su `Migrator` no admite cuerpos procedurales): que el historial solo se agrega lo garantizará el
+   repositorio que lo escriba, con su prueba.
 2. **Tipo del id.** `personas.id` es `BIGINT` de 10 dígitos (`CHECK (id BETWEEN 1000000000 AND 9999999999)`).
    **Decidido el 2026-12-09:** `exclusion.persona_id` pasa a `BIGINT` (migración 004 del módulo), así la comparación
    es directa y con índice, sin un `CAST` en cada consulta. Costo aceptado: el módulo queda atado a ids numéricos.
@@ -72,9 +73,10 @@ este módulo (PHP, persona por persona) no encaja tal cual: la integración es u
 3. **Dos migradores y dos esquemas.** `url-routing/src/Support/Datos/Migrator.php` anota en `schema_migrations`
    (`<sitio>/NNN_nombre`); este módulo, en `schema_migraciones`. **Decidido:** manda la migración del sitio
    (016). El esquema queda definido en dos lugares, y `tests/EsquemaDelSitioTest.php` los compara (columnas, listas
-   cerradas y las filas que cada uno acepta); el workflow de este módulo corre también cuando cambia la 016.
+   cerradas y las filas que cada uno acepta, también para el historial); el workflow de este módulo corre también
+   cuando cambian la 016 o la 017.
    Quien cambie una columna o un valor permitido en uno debe cambiarlo en el otro: si no, esa prueba falla.
-4. **Número de migración.** La última del sitio es la 016. Antes de crear otra, mirar `master` y los PR y ramas
+4. **Número de migración.** La última del sitio es la 017. Antes de crear otra, mirar `master` y los PR y ramas
    abiertos (regla de `CLAUDE.md`).
 5. **Carpeta ocupada.** `url-routing/` suele tener PR de otras sesiones abiertos: mirarlos antes de tocarla.
 
@@ -105,8 +107,8 @@ búsqueda, el sitemap ni la exportación; y sus parientes conservan su forma en 
 - **Formulario** para pedir una exclusión, y **panel de revisión** (verificar, rechazar, revocar). Sin ellos, las
   filas de `exclusion` se cargan a mano. Viven en `url-routing/`. El diseño, con el rol de revisor y lo que sigue
   sin decidir, está en [`FORMULARIO-Y-PANEL.md`](FORMULARIO-Y-PANEL.md).
-- **Auditoría en el sitio:** `exclusion_evento`, que escribe el panel. En SQLite no hay disparador `plpgsql`:
-  decidir cómo garantizar que solo se agrega.
+- **Auditoría en el sitio:** la tabla `exclusion_evento` ya está (017, #1022), pero nada escribe en ella: la escribirá
+  el repositorio de exclusiones del sitio, que será también quien garantice que solo se agrega (sin disparador).
 - **Quién puede verificar o rechazar:** el módulo no autentica ni autoriza; falta definirlo cuando existan los
   roles reales.
 - **Preguntas legales** 33 a 36 de `PREGUNTAS-PARA-ABOGADO.md` (documento por figura, base de licitud y plazo de
