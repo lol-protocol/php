@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DATA_DIR, ROW_CHANGE, newerSourceWarnings, validateChanges, validateSources, withSideData } from "../scripts/lib/dataset.js";
+import { BUILT_DIR, ROW_CHANGE, newerSourceWarnings, validateChanges, validateSources, withSideData } from "../scripts/lib/dataset.js";
 import { changes, records, sources } from "./helpers/side-data-env.js";
 
 test("field sources must point at a real law, a content column and a public URL", () => {
@@ -38,7 +38,7 @@ test("the real side files are valid and attach to the laws", () => {
   const cl = laws.find((law) => law.country_code === "CL");
   assert.ok(cl.changes.some((c) => c.field === "law_name" && /19\.628/.test(c.from)), "Chile's history shows the replaced law");
   assert.ok(cl.changes.every((c, i, all) => i === 0 || all[i - 1].date >= c.date), "newest first");
-  const published = JSON.parse(readFileSync(join(DATA_DIR, "cl", "laws.json"), "utf-8"))[0];
+  const published = JSON.parse(readFileSync(join(BUILT_DIR, "cl", "laws.json"), "utf-8"))[0];
   assert.deepEqual(Object.keys(published.sources).sort(), Object.keys(cl.sources).sort());
   assert.equal(published.changes.length, cl.changes.length);
 });

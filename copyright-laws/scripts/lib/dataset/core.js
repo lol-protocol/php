@@ -1,7 +1,7 @@
 // What both modules share lives in leyes-comunes/js/dataset.js; here it is given this module's columns and checks.
 import { parse } from "csv-parse/sync";
 import { createDataset } from "../../../../leyes-comunes/js/dataset.js";
-import { COLUMNS, DATA_DIR, MASTER_CSV, META_FIELDS, TRANSLATED_FIELDS } from "./constants.js";
+import { COLUMNS, BUILT_DIR, MASTER_CSV, META_FIELDS, TRANSLATED_FIELDS } from "./constants.js";
 import { validateRecords } from "./validate-records.js";
 import { validateSources } from "./validate-sources.js";
 
@@ -48,7 +48,7 @@ export function parseMaster(text) {
 // Lo que es igual en los dos módulos vive en leyes-comunes/js/dataset.js; aquí se le da lo de este módulo.
 const dataset = createDataset({
   masterCsv: MASTER_CSV,
-  dataDir: DATA_DIR,
+  builtDir: BUILT_DIR,
   columns: COLUMNS,
   metaFields: META_FIELDS,
   translatedFields: TRANSLATED_FIELDS,

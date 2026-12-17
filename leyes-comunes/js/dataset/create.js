@@ -14,7 +14,7 @@ import { makeTranslations } from "./translations.js";
  *
  * @param {object} cfg
  * @param {string} cfg.masterCsv        ruta del CSV maestro
- * @param {string} cfg.dataDir          carpeta de salida de los artefactos
+ * @param {string} cfg.builtDir          carpeta de salida de los artefactos
  * @param {string[]} cfg.columns        columnas del CSV maestro
  * @param {string[]} cfg.metaFields     columnas de control (no cuentan como cambio de una ley)
  * @param {string[]} cfg.translatedFields  columnas con texto traducible
@@ -22,7 +22,7 @@ import { makeTranslations } from "./translations.js";
  * @param {Function} cfg.validateRecords  reglas de cada fila (distintas en cada módulo)
  * @param {Function} cfg.validateSources  reglas de field_sources.csv (distintas en cada módulo)
  */
-export function createDataset({ masterCsv, dataDir: defaultDataDir, columns, metaFields, translatedFields, parseMaster, validateRecords, validateSources }) {
+export function createDataset({ masterCsv, builtDir: defaultBuiltDir, columns, metaFields, translatedFields, parseMaster, validateRecords, validateSources }) {
   const loaders = makeLoaders({ masterCsv, parseMaster });
   const sources = makeSources({ masterCsv, parseMaster });
   const translations = makeTranslations({ translatedFields });
@@ -30,10 +30,10 @@ export function createDataset({ masterCsv, dataDir: defaultDataDir, columns, met
   const parts = { ...loaders, ...sources, ...translations, ...changes };
   const loadAndValidate = makeLoadAndValidate({ masterCsv, parts, validateRecords, validateSources });
 
-  function applyWrites(plan, dataDir = defaultDataDir) {
+  function applyWrites(plan, builtDir = defaultBuiltDir) {
     for (const item of plan) {
       if (item.status === "same") continue;
-      const path = join(dataDir, item.rel);
+      const path = join(builtDir, item.rel);
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(path, item.content);
     }

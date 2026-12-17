@@ -12,7 +12,7 @@ const app = await openApp();
 const { skip } = app;
 after(() => app.close());
 
-const { rows } = hydrate(JSON.parse(readFileSync(join(root, "countries", "index.json"), "utf-8")), enrichRow);
+const { rows } = hydrate(JSON.parse(readFileSync(join(root, "countries", "built", "index.json"), "utf-8")), enrichRow);
 buildIndex(rows, CONFIG);
 const engineCount = (query) => filterRows(rows, pruneState(stateFromParams(new URLSearchParams(query), CONFIG), CONFIG, rows), CONFIG).length;
 

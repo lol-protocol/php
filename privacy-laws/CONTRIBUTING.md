@@ -1,6 +1,6 @@
 # Contributing to privacy-laws
 
-The data lives in one file, `countries/privacy_laws_master.csv`. Everything else in `countries/` is generated or recorded by scripts. This page is the whole workflow.
+The data lives in one file, `countries/source/privacy_laws_master.csv`. The other files of `countries/source/` are recorded by scripts, `countries/built/` is generated and `countries/cache/` is downloaded. This page is the whole workflow.
 
 ## 1. Edit the master CSV
 
@@ -11,7 +11,7 @@ The data lives in one file, `countries/privacy_laws_master.csv`. Everything else
 
 ## 2. Record where a value comes from
 
-For each value you changed, record its source with `npm run sources -- add <CODE> <field> <url> [--confidence=high|medium|low] [--law="law name"]`. It writes one line in `countries/field_sources.csv` (which points at its URL by `source_id`) and, if the URL is new, one in `countries/source_urls.csv` (each URL once; the id is the hash of the URL):
+For each value you changed, record its source with `npm run sources -- add <CODE> <field> <url> [--confidence=high|medium|low] [--law="law name"]`. It writes one line in `countries/source/field_sources.csv` (which points at its URL by `source_id`) and, if the URL is new, one in `countries/source/source_urls.csv` (each URL once; the id is the hash of the URL):
 
 ```
 country_code,law_name,field,source_id,confidence,checked
@@ -24,7 +24,7 @@ country_code,law_name,field,source_id,confidence,checked
 ## 3. Record the change
 
 ```bash
-npm run changes          # appends what differs from the last commit to countries/changes.csv
+npm run changes          # appends what differs from the last commit to countries/source/changes.csv
 ```
 
 Use `-- --since=origin/master` to compare with another revision. A renamed law keeps its history and sources. CI runs `npm run changes -- --check --since=origin/<base>` on pull requests and fails when an edit is missing from `changes.csv`.
@@ -33,7 +33,7 @@ Use `-- --since=origin/master` to compare with another revision. A renamed law k
 
 ```bash
 npm run validate         # strict checks; warnings are things to review, not blockers (e.g. a row with confidence high that still has an "(unconfirmed)" field)
-npm run build            # regenerates countries/{tld}/ and countries/index.json
+npm run build            # regenerates countries/built/{tld}/ and countries/built/index.json
 npm test
 npm run test:e2e         # needs Playwright's Chromium (see the README)
 ```
@@ -54,7 +54,7 @@ A 401, 403, 429, a 5xx that persists, a timeout or a redirect loop is only a war
 ## What not to do
 
 - Keep code files at about 100 lines or fewer. Big modules are split into a folder next to a one-line barrel (`export * from`) that keeps the imports stable (`app/lib/view.js` and `view/`, `scripts/lib/dataset.js` and `dataset/`, `api.php` and `api/`). Tests are split by topic, with what they share in `tests/helpers/`. A test that would be the same in the other module is written once in `leyes-comunes/tests/` and called from a short file here; what differs (URL column, bundle key, wording, budgets) is in `tests/helpers/profile.js`. Files that must stay identical in both modules are listed in `leyes-comunes/comprobar-copias.js`: if you add one, add it there.
-- Do not edit `countries/{tld}/*` or `countries/index.json` by hand: the next build overwrites them.
+- Do not edit `countries/built/{tld}/*` or `countries/built/index.json` by hand: the next build overwrites them.
 - Do not copy code between this module and `copyright-laws/`: they are independent on purpose.
 - Do not mark rows `verified` from search results or summaries.
 

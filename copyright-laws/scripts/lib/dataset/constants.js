@@ -4,8 +4,13 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const MODULE = "copyright-laws";
-export const DATA_DIR = join(ROOT, "jurisdictions");
-export const MASTER_CSV = join(DATA_DIR, "copyright_laws_master.csv");
+// The data folder: what people edit (source/), what the build writes (built/) and what is downloaded (cache/, not in git).
+export const DATA_ROOT = join(ROOT, "jurisdictions");
+export const SOURCE_DIR = join(DATA_ROOT, "source");
+export const BUILT_DIR = join(DATA_ROOT, "built");
+export const MASTER_CSV = join(SOURCE_DIR, "copyright_laws_master.csv");
+// Where the master CSV was before source/ and built/ existed: `npm run changes` still reads a base that has it there.
+export const LEGACY_MASTER_CSVS = [join(DATA_ROOT, "copyright_laws_master.csv")];
 
 export const COLUMNS = [
   "country_code",

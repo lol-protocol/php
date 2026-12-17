@@ -18,8 +18,8 @@ declare(strict_types=1);
  *   php scripts/cache-texts.php --convert < page.html     HTML on stdin → Markdown on stdout
  *
  * Output, next to each jurisdiction's data:
- *   jurisdictions/{tld}/texts/{slug}.md    the text (front matter: source, law, title, fetched)
- *   jurisdictions/{tld}/texts/index.json   what is cached + validators for incremental refresh
+ *   jurisdictions/cache/{tld}/texts/{slug}.md    the text (front matter: source, law, title, fetched)
+ *   jurisdictions/cache/{tld}/texts/index.json   what is cached + validators for incremental refresh
  *
  * One GET per reference URL, with a pause between requests. robots.txt is honoured
  * (RFC 9309, including Crawl-delay up to 30 s). PDFs are converted with pdftotext (poppler-utils) when it is
@@ -31,7 +31,9 @@ const BUNDLE_KEY = 'jurisdictions';
 const URL_FIELD = 'linked_resources';
 const USER_AGENT = 'copyright-laws-text-cache/1.0 (+https://github.com/lol-protocol/php; one request per reference URL)';
 const UNIT = 'jurisdiction';
-const DATA_DIR = __DIR__ . '/../jurisdictions';
+const BUILT_DIR = __DIR__ . '/../jurisdictions/built';
+const SOURCE_DIR = __DIR__ . '/../jurisdictions/source';
+const CACHE_DIR = __DIR__ . '/../jurisdictions/cache';
 const SCRIPT_FILE = __FILE__;
 
 // The fetching, robots.txt handling and text extraction are shared with the other laws module:

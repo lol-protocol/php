@@ -5,7 +5,7 @@ import { BUNDLE_FILE, SCHEMA_VERSION } from "./names.js";
 
 const statusOf = (current, content) => (current === null ? "new" : current === content ? "same" : "changed");
 
-export function createWrites({ bundleKey, COLUMNS, DATA_DIR, MODULE }) {
+export function createWrites({ bundleKey, COLUMNS, BUILT_DIR, MODULE }) {
   function renderBundle({ version, [bundleKey]: units }, existingText) {
     let generatedAt = new Date().toISOString();
     if (existingText) {
@@ -19,9 +19,9 @@ export function createWrites({ bundleKey, COLUMNS, DATA_DIR, MODULE }) {
     return `${JSON.stringify({ module: MODULE, schema: SCHEMA_VERSION, version, generatedAt, columns: COLUMNS, [bundleKey]: units })}\n`;
   }
 
-  function planWrites(artifacts, dataDir = DATA_DIR) {
+  function planWrites(artifacts, builtDir = BUILT_DIR) {
     const read = (rel) => {
-      const path = join(dataDir, rel);
+      const path = join(builtDir, rel);
       return existsSync(path) ? readFileSync(path, "utf-8") : null;
     };
     const plan = [...artifacts.files].map(([rel, content]) => ({ rel, content, status: statusOf(read(rel), content) }));
@@ -30,9 +30,9 @@ export function createWrites({ bundleKey, COLUMNS, DATA_DIR, MODULE }) {
     return plan;
   }
 
-  function findOrphans(artifacts, dataDir = DATA_DIR) {
+  function findOrphans(artifacts, builtDir = BUILT_DIR) {
     const expected = new Set(artifacts[bundleKey].map((u) => u.tld));
-    return readdirSync(dataDir, { withFileTypes: true })
+    return readdirSync(builtDir, { withFileTypes: true })
       .filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name) && !expected.has(d.name))
       .map((d) => d.name);
   }
