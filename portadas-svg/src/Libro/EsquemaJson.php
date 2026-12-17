@@ -63,7 +63,7 @@ final class EsquemaJson
         return [
             'paginas' => ['type' => 'number', 'minimum' => 2, 'description' => 'Con el grosor de la hoja da el ancho del lomo.'],
             'formato' => ['oneOf' => [
-                ['enum' => array_keys(Formatos::FORMATOS), 'description' => 'Un formato con nombre (sin distinguir mayúsculas).'],
+                ['type' => 'string', 'pattern' => self::sinDistinguirMayusculas(array_keys(Formatos::FORMATOS)), 'description' => 'Un formato con nombre: ' . implode(', ', array_keys(Formatos::FORMATOS)) . ' (sin distinguir mayúsculas).'],
                 ['type' => 'object', 'additionalProperties' => false, 'properties' => ['ancho_mm' => $mm(Formatos::LADO_MINIMO, Formatos::LADO_MAXIMO) + ['default' => 135], 'alto_mm' => $mm(Formatos::LADO_MINIMO, Formatos::LADO_MAXIMO) + ['default' => 210]]],
             ]],
             'sangrado_mm' => $mm(0, Formatos::SANGRADO_MAXIMO) + ['default' => 3],
@@ -99,6 +99,22 @@ final class EsquemaJson
                 'colores' => ['oneOf' => [['const' => 'auto'], ['type' => 'array', 'minItems' => 2, 'maxItems' => 6, 'items' => $color]], 'default' => 'auto'],
             ]],
         ];
+    }
+
+    /**
+     * Un patrón que acepta cualquiera de las palabras sin distinguir mayúsculas (JSON Schema no tiene la marca `i`):
+     * `novela` pasa a `^(?:[Nn][Oo][Vv][Ee][Ll][Aa])$`.
+     *
+     * @param list<string> $palabras
+     */
+    public static function sinDistinguirMayusculas(array $palabras): string
+    {
+        $alternativas = array_map(
+            static fn (string $palabra): string => implode('', array_map(static fn (string $letra): string => ctype_alpha($letra) ? '[' . strtoupper($letra) . strtolower($letra) . ']' : $letra, str_split($palabra))),
+            $palabras,
+        );
+
+        return '^(?:' . implode('|', $alternativas) . ')$';
     }
 
     /** El esquema como el texto que se guarda en `datos/esquema/libro.schema.json`. */

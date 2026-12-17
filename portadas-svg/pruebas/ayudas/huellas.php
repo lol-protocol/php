@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use PortadasSvg\Apoyo\Numeros;
 use PortadasSvg\Dibujo\Adornos\Adorno;
 use PortadasSvg\Dibujo\Adornos\Motivo;
 use PortadasSvg\Dibujo\Disposicion;
@@ -17,7 +18,7 @@ use PortadasSvg\Libro\Catalogo;
  */
 function huella(string $svg): string
 {
-    return md5((string) preg_replace_callback('/-?\d+\.\d+/', static fn (array $m): string => (string) round((float) $m[0], 2), $svg));
+    return md5((string) preg_replace_callback('/-?\d+\.\d+/', static fn (array $m): string => (string) Numeros::redondear((float) $m[0], 2), $svg));
 }
 
 /**
