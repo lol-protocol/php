@@ -42,6 +42,20 @@ def estado_de_revision(datos):
     return contadores, abiertas, caducadas, desacuerdos, huerfanas
 
 
+def _atencion(abiertas, caducadas, desacuerdos, huerfanas, maximo=40):
+    """Las líneas de la sección «Atención»: hasta `maximo` de cada clase."""
+    atencion = []
+    for r in abiertas[:maximo]:
+        atencion.append(f"- **{r['resultado']}**: «{r['termino']}» ({r['idioma']}, {r['causa_id']}), {r['revisor']}, {r['fecha']}: {r['nota']}")
+    for r in caducadas[:maximo]:
+        atencion.append(f"- **caducada**: «{r['termino']}» ({r['idioma']}, {r['causa_id']}) cambió después de la revisión de {r['revisor']} ({r['fecha']}).")
+    for idioma, termino, causa in desacuerdos[:maximo]:
+        atencion.append(f"- **desacuerdo**: «{termino}» ({idioma}, {causa}): una persona dijo «correcto» y otra «corregir» o «dudoso».")
+    for r in huerfanas[:maximo]:
+        atencion.append(f"- **huérfana**: «{r['termino']}» ({r['idioma']}, {r['causa_id']}) ya no está en el glosario; quita la fila o corrígela.")
+    return atencion
+
+
 def informe_revisiones(datos):
     """revisiones.md: cuánto del glosario ha revisado una persona, por idioma, y qué requiere atención."""
     contadores, abiertas, caducadas, desacuerdos, huerfanas = estado_de_revision(datos)
@@ -66,14 +80,6 @@ def informe_revisiones(datos):
         c = contadores[codigo]
         sin = c["total"] - c["revisado"] - c["abierto"] - c["caducado"]
         lineas.append(f"| {nombre} (`{codigo}`) | {c['total']} | {c['revisado']} | {c['abierto']} | {c['caducado']} | {sin} |")
-    atencion = []
-    for r in abiertas[:40]:
-        atencion.append(f"- **{r['resultado']}**: «{r['termino']}» ({r['idioma']}, {r['causa_id']}), {r['revisor']}, {r['fecha']}: {r['nota']}")
-    for r in caducadas[:40]:
-        atencion.append(f"- **caducada**: «{r['termino']}» ({r['idioma']}, {r['causa_id']}) cambió después de la revisión de {r['revisor']} ({r['fecha']}).")
-    for idioma, termino, causa in desacuerdos[:40]:
-        atencion.append(f"- **desacuerdo**: «{termino}» ({idioma}, {causa}): una persona dijo «correcto» y otra «corregir» o «dudoso».")
-    for r in huerfanas[:40]:
-        atencion.append(f"- **huérfana**: «{r['termino']}» ({r['idioma']}, {r['causa_id']}) ya no está en el glosario; quita la fila o corrígela.")
+    atencion = _atencion(abiertas, caducadas, desacuerdos, huerfanas)
     lineas += ["", "## Atención", ""] + (atencion or ["Nada por ahora."])
     return "\n".join(lineas) + "\n"

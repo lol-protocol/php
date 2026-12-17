@@ -10,6 +10,11 @@ INICIO_RESUMEN = "<!-- resumen: lo escribe generar_tabla.py; no editar a mano --
 FIN_RESUMEN = "<!-- fin del resumen -->"
 
 
+def _rango(filas):
+    """« (1629-1902).» de unas filas con `anio`, o «.» si no hay ninguna."""
+    return f" ({filas[0]['anio']}-{filas[-1]['anio']})." if filas else "."
+
+
 def resumen(datos):
     hist = datos["causas_historicas"]
     por_conf = Counter(f["confianza"] for f in hist)
@@ -32,9 +37,9 @@ def resumen(datos):
         f"**Hitos de registro civil:** {len(datos['hitos_registro'])}. "
         f"**Países:** {len(datos['paises'])}.",
         f"- **Muertes en Londres:** {len(datos['londres_muertes'])} años"
-        + (f" ({datos['londres_muertes'][0]['anio']}-{datos['londres_muertes'][-1]['anio']})." if datos["londres_muertes"] else "."),
+        + _rango(datos["londres_muertes"]),
         f"- **Tasas de Inglaterra y Gales:** {len(datos['inglaterra_tasas'])} registros"
-        + (f" ({datos['inglaterra_tasas'][0]['anio']}-{datos['inglaterra_tasas'][-1]['anio']})." if datos["inglaterra_tasas"] else "."),
+        + _rango(datos["inglaterra_tasas"]),
         f"- **Esperanza de vida:** {len(ev)} filas"
         + (f" ({len({f['codigo'] for f in ev})} países o regiones)." if ev else " (todavía sin datos)."),
         f"- **Filas verificadas contra su fuente:** {estados['verificado']} de {sum(estados.values())}.",
