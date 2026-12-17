@@ -68,10 +68,7 @@ else
     sudo mkdir -p "$WEB_ROOT"
     sudo chown "$APP_USER:www-data" "$WEB_ROOT"
     sudo chmod 750 "$WEB_ROOT"
-    sudo tee "$WEB_ROOT/index.php" > /dev/null <<'EOF'
-<?php
-echo "PHP-FPM + Nginx funcionando correctamente.";
-EOF
+    render_template php/pagina-prueba.php | sudo tee "$WEB_ROOT/index.php" > /dev/null
     sudo chown "$APP_USER:www-data" "$WEB_ROOT/index.php"
     sudo chmod 644 "$WEB_ROOT/index.php"
 fi
@@ -80,28 +77,7 @@ fi
 # dominio y sus propios logs, apuntando a esta carpeta en vez de la landing page
 echo "Configurando Nginx para aplicación PHP..."
 # El vhost se llama como el DOMINIO (igual que en 03/06_B/06_D), no como la app.
-sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null <<EOFNGINX
-# vps-setup: 06_A-php $APP_NAME
-server {
-$(nginx_server_head "$DOMAIN")
-
-    root $WEB_ROOT;
-    index index.php index.html;
-    client_max_body_size $MAX_UPLOAD;   # subidas (MAX_UPLOAD, 20M por defecto); sin esto, 1 MB
-
-$(nginx_deny_hidden)
-$(nginx_deny_app_internals)
-
-    location / {
-        try_files \$uri \$uri/ /index.php?\$query_string;
-    }
-
-    location ~ \.php\$ {
-        include snippets/fastcgi-php.conf;   # ya incluye fastcgi.conf (SCRIPT_FILENAME y demas parametros)
-        fastcgi_pass unix:/run/php/$APP_USER.sock;
-    }
-}
-EOFNGINX
+render_template nginx/app-php.conf APP_NAME="$APP_NAME" CABECERA="$(nginx_server_head "$DOMAIN")" WEB_ROOT="$WEB_ROOT" MAX_UPLOAD="$MAX_UPLOAD" OCULTOS="$(nginx_deny_hidden)" INTERNOS="$(nginx_deny_app_internals)" APP_USER="$APP_USER" | sudo tee "$NGINX_DIR/sites-available/$DOMAIN" > /dev/null
 
 # PHP tiene sus propios limites aparte de los de Nginx (ver lib.sh).
 raise_php_upload_limit "$MAX_UPLOAD"

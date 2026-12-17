@@ -1,0 +1,91 @@
+name: Pruebas etiquetador-pos
+
+# Solo cuando cambia este proyecto, el léxico de colores que usa (Listado-colores/exportes/lexico-ud.tsv)
+# o este archivo, en los pull requests y en master.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "etiquetador-pos/**"
+      - "Listado-colores/exportes/lexico-ud.tsv"
+      - ".github/workflows/pruebas-etiquetador-pos.yml"
+  pull_request:
+    paths:
+      - "etiquetador-pos/**"
+      - "Listado-colores/exportes/lexico-ud.tsv"
+      - ".github/workflows/pruebas-etiquetador-pos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Pruebas sin red: tokenizador, perceptrón, el modelo guardado, el léxico de colores y las
+  # salidas (JSON, CoNLL-U y la línea de comandos). Unos 2 s. En la versión más vieja y la más
+  # nueva de Python que se admiten.
+  pruebas:
+    name: "etiquetador-pos / Python ${{ matrix.python-version }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.14"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Pruebas
+        working-directory: etiquetador-pos
+        run: python3 -m unittest -v pruebas
+
+  # Con el corpus real de cada idioma (fijado por versión y SHA-256, ver etiquetador-pos/idiomas.md):
+  # que el modelo guardado sea el que sale de entrenar (entre 20 s y un minuto por idioma), que
+  # su informe esté al día y que la precisión no baje del mínimo del idioma.
+  corpus:
+    name: "etiquetador-pos: modelo y evaluación al día (${{ matrix.idioma }})"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - idioma: spa
+            minimo: "97.5"
+          - idioma: eng
+            minimo: "94"
+          - idioma: fra
+            minimo: "96.5"
+          - idioma: por
+            minimo: "95.5"
+          - idioma: deu
+            minimo: "93.5"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Bajar el corpus
+        working-directory: etiquetador-pos
+        run: python3 descargar_corpus.py --idioma "${{ matrix.idioma }}" --destino "$RUNNER_TEMP/corpus"
+
+      - name: El modelo guardado sale de entrenar
+        working-directory: etiquetador-pos
+        run: python3 entrenar.py --idioma "${{ matrix.idioma }}" --corpus "$RUNNER_TEMP/corpus" --comprobar
+
+      - name: Evaluación al día y precisión mínima
+        working-directory: etiquetador-pos
+        run: python3 evaluar.py --idioma "${{ matrix.idioma }}" --corpus "$RUNNER_TEMP/corpus" --comprobar --minimo "${{ matrix.minimo }}"

@@ -58,6 +58,40 @@ Son muestras chicas (4 a 12 preguntas por libro, escritas por quien programó la
 5. **El inglés va mal con nombres propios que están en todas partes.** En *Pride and Prejudice* (`cap 1°` 2/12) casi todas las preguntas mencionan a Elizabeth, Darcy o Mr. Bennet, que aparecen en los 61 capítulos: no distinguen nada y gana lo demás. Se probó pesar cada término de la pregunta por cuántos capítulos lo tienen (1 + ln((capítulos + 1) / (capítulos con el término + 1)), también con exponentes 0,5, 2 y 3) al elegir el capítulo: en los ocho libros el capítulo a la primera quedó entre −3 y +1 preguntas de las 66, y el capítulo entre los tres primeros bajó en varios (hasta 8 de 10 a 7 de 10 en francés y de 8/8 a 6/8 en italiano). No se incorporó: con tan pocas preguntas no se distingue de ruido y empeora más libros de los que mejora.
 6. **Arreglado en este cambio:** el alemán de Gutenberg escribe «Erstes Kapitel» (la palabra va antes de «Kapitel»): no se detectaba ningún capítulo (0 de 97). Ahora `datos/estaticos/idiomas/de.tsv` trae un `capitulo-regex` para eso.
 
+## Preguntas generadas del propio libro
+
+Con 4 a 12 preguntas por libro, un cambio de algoritmo no se distingue del ruido (pasó al probar el peso por capítulos). `bin/generar-preguntas.php` arma cientos de preguntas por libro:
+
+```
+php bin/generar-preguntas.php libro.txt --n=300 --semilla=1 --fuera=100 --de=otro-libro.txt --salida=preguntas.tsv
+php bin/medir.php libro.txt preguntas.tsv
+```
+
+- **Con respuesta:** se toma una oración al azar, su palabra más rara (en uno o dos capítulos) es la clave y la pregunta son entre dos y cuatro de las demás palabras de esa oración. La respuesta correcta son los capítulos con la clave, como en las preguntas escritas a mano.
+- **Sin respuesta (`--fuera`):** tres palabras de otro libro que no están en este. `bin/medir.php` las cuenta aparte: el chat acierta si no cita nada.
+- **Determinista:** la misma semilla da las mismas preguntas (generador propio, igual en toda versión de PHP).
+- **Límite:** las palabras de la pregunta salen del propio pasaje, y una persona usa menos vocabulario del libro, así que el acierto absoluto es optimista. Sirve para comparar variantes del algoritmo entre sí, no para prometer un porcentaje. Tampoco hay palabras de pregunta («quién», «cuándo»…), solo palabras clave.
+
+### Base de partida (modo del chat, 300 preguntas con respuesta y 100 sin ella por libro)
+
+| Libro | Modo | válidas | cap 1° | cap 3° | clave |
+|---|---|---|---|---|---|
+| en-1342 | largo | 300 | 201 (67 %) | 262 (87 %) | 201 (67 %) |
+| fr-14155 | largo | 300 | 205 (68 %) | 284 (95 %) | 198 (66 %) |
+| pt-55752 | largo | 300 | 186 (62 %) | 267 (89 %) | 181 (60 %) |
+| it-52484 | largo | 300 | 200 (67 %) | 286 (95 %) | 187 (62 %) |
+| es-47584 | largo | 300 | 223 (74 %) | 281 (94 %) | 214 (71 %) |
+| de-34811 | largo | 300 | 202 (67 %) | 275 (92 %) | 194 (65 %) |
+| zh-24264 | largo | 300 | 102 (34 %) | 215 (72 %) | 88 (29 %) |
+| ru-30774 | párrafos | 140 | 133 (95 %) | 140 (100 %) | 123 (88 %) |
+| **Total** | | **2.240** | **1.452 (65 %)** | **2.010 (90 %)** | **1.386 (62 %)** |
+
+Callan (no citan nada) en 717 de las 800 preguntas sin respuesta (90 %).
+
+Para comparar, con `--modo=parrafos` en inglés, francés y español (900 preguntas): capítulo 1° 543 (60 %) contra 629 (70 %) del modo largo en esos tres libros, y en los dos modos callan 249 de 300 preguntas sin respuesta (83 %): el modo largo ayuda a acertar, pero no a callar. Aquí está el hueco de «cuándo callar».
+
+Lo que dice: con estas preguntas, cuando el capítulo acierta, casi siempre el primer pasaje trae la clave. Eso contrasta con las preguntas escritas a mano (50 % de pasajes contra 83 % de capítulos), y lo más probable es que sea por el vocabulario: estas preguntas salen del propio pasaje y las escritas a mano, no. Por eso conviene mirar los dos conjuntos al probar un cambio del ranking dentro del capítulo. El chino es el más flojo (34 %): sus pares de caracteres discriminan menos, y la edición de Gutenberg parte encabezados. El libro ruso es de un solo cuento, por eso acierta casi todo. Estas cifras son la referencia para medir los cambios que siguen.
+
 ## Qué sigue
 
-En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking (reordenar por cobertura y proximidad, realimentación de pseudo-relevancia, el voto del capítulo, el umbral para callar). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.

@@ -211,9 +211,9 @@ class EpidemiasYLondresRealesTest(unittest.TestCase):
         self.assertEqual(len(self.londres), 241)
 
     def test_epidemias_md_esta_al_dia_y_lista_todas(self):
-        _, datos = g.validar()
+        _, datos = validacion.validar()
         texto = (comun.RAIZ / "epidemias.md").read_text(encoding="utf-8")
-        self.assertEqual(texto, g.tabla_epidemias(datos))
+        self.assertEqual(texto, paginas_md.tabla_epidemias(datos))
         for e in self.epidemias.values():
             self.assertIn(e["nombre"], texto)
 

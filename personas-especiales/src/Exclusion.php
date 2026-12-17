@@ -68,18 +68,14 @@ final class Exclusion
         DateTimeImmutable $cambiadaEn,
         ?string $razon = null,
     ): self {
-        $sol = Solicitante::tryFrom($solicitante)
-            ?? throw new InvalidArgumentException("Solicitante desconocido: {$solicitante}.");
-        $mot = Motivo::tryFrom($motivo)
-            ?? throw new InvalidArgumentException('Motivo desconocido: no está en la lista cerrada.');
-        $est = Estado::tryFrom($estado)
-            ?? throw new InvalidArgumentException("Estado desconocido: {$estado}.");
+        $sol = self::deLaLista(Solicitante::class, $solicitante, 'Solicitante');
+        $mot = self::deLaLista(Motivo::class, $motivo, 'Motivo');
+        $est = self::deLaLista(Estado::class, $estado, 'Estado');
         if ($cambiadaEn < $creadaEn) {
             throw new InvalidArgumentException('cambiadaEn es anterior a creadaEn.');
         }
         $prueba = $prueba === null ? null : self::textoLibre($prueba, 'prueba');
-        $raz = $razon === null ? null : (RazonRechazo::tryFrom($razon)
-            ?? throw new InvalidArgumentException('Razón de rechazo desconocida: no está en la lista cerrada.'));
+        $raz = $razon === null ? null : self::deLaLista(RazonRechazo::class, $razon, 'Razón de rechazo');
         self::exigirCoherente($est, $prueba, $raz);
 
         return new self(
@@ -228,6 +224,20 @@ final class Exclusion
             $this->creadaEn,
             $cambiadaEn,
         );
+    }
+
+    /**
+     * El caso de una lista cerrada que guarda $valor. El mensaje no repite el valor: lo que ya estuviera guardado como
+     * texto libre no se copia a un log.
+     *
+     * @template T of \BackedEnum
+     * @param class-string<T> $lista
+     * @return T
+     */
+    private static function deLaLista(string $lista, string $valor, string $que): \BackedEnum
+    {
+        return $lista::tryFrom($valor)
+            ?? throw new InvalidArgumentException("{$que} desconocido: no está en la lista cerrada.");
     }
 
     /** El id de la solicitud: de una línea, sin caracteres de control. */

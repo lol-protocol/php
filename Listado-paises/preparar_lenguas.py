@@ -26,7 +26,7 @@ ud-stats contiene el stats.xml de cada treebank, con el nombre del treebank
 import argparse
 
 from listado.comun import escribir_dicts, leer_csv
-from listado.lenguas.niveles import medir_lenguas, poner_ip
+from listado.lenguas.medicion import medir_lenguas, poner_ip
 from listado.lenguas.recursos import CRAWL, leer_codigos_ud, paginas_web, palabras_masakhapos, palabras_ud
 from listado.rutas import RUTAS
 

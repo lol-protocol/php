@@ -44,6 +44,3 @@ REGION_OWID = {"North and Central America": "North America"}
 # Nombres que la fuente usa distinto de co2-data.
 ALIAS = {"Czech Republic": "CZE", "Macedonia": "MKD", "Swaziland": "SWZ", "Timor": "TLS",
          "Puerto Rico": "PRI", "Kosovo": "OWID_KOS"}
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]

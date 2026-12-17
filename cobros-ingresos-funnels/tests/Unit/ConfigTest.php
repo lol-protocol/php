@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\Config;
+use App\Nucleo\Config;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 final class ConfigTest extends TestCase
 {
-    private const VARIABLES = ['APP_ENV', 'APP_TIMEZONE', 'PRUEBA_UNO', 'PRUEBA_DOS'];
+    private const VARIABLES = ['APP_ENV', 'APP_TIMEZONE', 'PRUEBA_UNO', 'PRUEBA_DOS', 'DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'];
 
     /** @var array<string, string|false> */
     private array $originales = [];
@@ -79,6 +79,46 @@ final class ConfigTest extends TestCase
         putenv('PRUEBA_UNO=valor-real');
 
         self::assertSame(['PRUEBA_UNO' => 'valor-real'], Config::variablesObligatorias(['PRUEBA_UNO' => 'no-se-usa']));
+    }
+
+    public function testLasCredencialesDeLaBaseEnDesarrolloUsanLosValoresPorDefecto(): void
+    {
+        putenv('APP_ENV=dev');
+        foreach (['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'] as $nombre) {
+            putenv($nombre);
+        }
+
+        self::assertSame(
+            ['host' => '127.0.0.1', 'port' => '5432', 'nombre' => 'cobros_ingresos_funnels', 'usuario' => 'cobros_app', 'clave' => 'cobros_app_dev'],
+            Config::credencialesDeLaBase()
+        );
+    }
+
+    public function testLasCredencialesDeLaBaseDelEntornoMandanSobreLosDeDesarrollo(): void
+    {
+        putenv('APP_ENV=dev');
+        putenv('DB_HOST=db.interna');
+        putenv('DB_PORT=6543');
+        putenv('DB_NAME=otra');
+        putenv('DB_USER=otro');
+        putenv('DB_PASSWORD=otra-clave');
+
+        self::assertSame(
+            ['host' => 'db.interna', 'port' => '6543', 'nombre' => 'otra', 'usuario' => 'otro', 'clave' => 'otra-clave'],
+            Config::credencialesDeLaBase()
+        );
+    }
+
+    public function testEnProduccionLasCredencialesDeLaBaseFaltantesSeNombranJuntas(): void
+    {
+        putenv('APP_ENV');
+        foreach (['DB_NAME', 'DB_USER', 'DB_PASSWORD'] as $nombre) {
+            putenv($nombre);
+        }
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('DB_NAME, DB_USER, DB_PASSWORD');
+        Config::credencialesDeLaBase();
     }
 
     public function testLaZonaHorariaPorDefectoEsUtc(): void

@@ -24,10 +24,7 @@ fi
 #   needrestart     en Ubuntu 24.04 pregunta que servicios reiniciar tras cada apt y, con un
 #                   terminal, espera una tecla; 'a' los reinicia solo.
 APT_TUNING_CONF=${APT_TUNING_CONF:-/etc/apt/apt.conf.d/90-vps-setup}
-sudo tee "$APT_TUNING_CONF" > /dev/null <<'EOAPT'
-DPkg::Lock::Timeout "300";
-Dpkg::Options { "--force-confdef"; "--force-confold"; };
-EOAPT
+render_template apt/01-ajustes.conf | sudo tee "$APT_TUNING_CONF" > /dev/null
 NEEDRESTART_DIR=${NEEDRESTART_DIR:-/etc/needrestart/conf.d}
 if [ -d "$NEEDRESTART_DIR" ] || [ -d "$(dirname "$NEEDRESTART_DIR")" ]; then
     sudo mkdir -p "$NEEDRESTART_DIR"

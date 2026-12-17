@@ -1,8 +1,8 @@
 """Motivos del Realismo mágico (1/2): mariposas amarillas, pétalos, ceiba, casa colonial y volcán."""
 import math
 
-from color import contraste
-from scene import ALTO, ANCHO
+from nucleo.color import contraste
+from nucleo.escena import ALTO, ANCHO
 from ..geometria import _suelo
 
 

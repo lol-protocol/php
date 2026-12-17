@@ -71,9 +71,9 @@ este módulo (PHP, persona por persona) no encaja tal cual: la integración es u
    una persona no falla por una exclusión (la fusión se encarga de ellas, ver arriba).
 3. **Dos migradores y dos esquemas.** `url-routing/src/Support/Datos/Migrator.php` anota en `schema_migrations`
    (`<sitio>/NNN_nombre`); este módulo, en `schema_migraciones`. **Decidido:** manda la migración del sitio
-   (016). El esquema queda definido en dos lugares y **ninguna prueba los compara** (cada proyecto tiene su CI
-   y su filtro de rutas): quien cambie una columna o un valor permitido en uno debe cambiarlo en el otro, y el
-   PR que lo haga debe decirlo.
+   (016). El esquema queda definido en dos lugares, y `tests/EsquemaDelSitioTest.php` los compara (columnas, listas
+   cerradas y las filas que cada uno acepta); el workflow de este módulo corre también cuando cambia la 016.
+   Quien cambie una columna o un valor permitido en uno debe cambiarlo en el otro: si no, esa prueba falla.
 4. **Número de migración.** La última del sitio es la 016. Antes de crear otra, mirar `master` y los PR y ramas
    abiertos (regla de `CLAUDE.md`).
 5. **Carpeta ocupada.** `url-routing/` suele tener PR de otras sesiones abiertos: mirarlos antes de tocarla.
@@ -103,14 +103,15 @@ búsqueda, el sitemap ni la exportación; y sus parientes conservan su forma en 
 ## Lo que falta
 
 - **Formulario** para pedir una exclusión, y **panel de revisión** (verificar, rechazar, revocar). Sin ellos, las
-  filas de `exclusion` se cargan a mano. Viven en `url-routing/` o en su backoffice.
+  filas de `exclusion` se cargan a mano. Viven en `url-routing/`. El diseño, con el rol de revisor y lo que sigue
+  sin decidir, está en [`FORMULARIO-Y-PANEL.md`](FORMULARIO-Y-PANEL.md).
 - **Auditoría en el sitio:** `exclusion_evento`, que escribe el panel. En SQLite no hay disparador `plpgsql`:
   decidir cómo garantizar que solo se agrega.
 - **Quién puede verificar o rechazar:** el módulo no autentica ni autoriza; falta definirlo cuando existan los
   roles reales.
 - **Preguntas legales** 33 a 36 de `PREGUNTAS-PARA-ABOGADO.md` (documento por figura, base de licitud y plazo de
   la prueba, efecto de ocultar sin borrar, y si el disfraz basta para que no se deduzca a la excluida).
-- **Una prueba que compare el esquema del sitio con el del módulo.** Hoy no existe.
+- ~~Una prueba que compare el esquema del sitio con el del módulo.~~ **Hecha** (#977, `tests/EsquemaDelSitioTest.php`).
 
 ## Decisiones tomadas
 

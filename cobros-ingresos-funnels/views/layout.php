@@ -3,7 +3,7 @@
 /** @var string $activePage */
 /** @var string $titulo */
 
-use App\Config;
+use App\Nucleo\Config;
 
 $paginas = [
     'dashboard' => 'Dashboard',

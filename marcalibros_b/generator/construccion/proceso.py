@@ -4,8 +4,8 @@ from dataclasses import dataclass, field
 from PIL import Image
 
 from qa import ESCALA_MINIATURA, MIN_CONTRASTE_TEXTO
-from render_raster import a_imagen
-from scene import ALTO, ANCHO, ESCALA_REVISION
+from nucleo.render_raster import a_imagen
+from nucleo.escena import ALTO, ANCHO, ESCALA_REVISION
 from . import ajustes
 from .ajustes import MAX_INTENTOS
 from .asignacion import recorrer

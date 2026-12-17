@@ -1,40 +1,44 @@
-# 🧭 url-routing: lo esencial
+# 🧭 url-routing en una mirada
 
-Un solo programa en PHP que sirve **dos sitios** (genealogía 🌳 y POS 🛒). El dominio de la petición decide cuál se muestra, y el subdominio (`spa.`, `eng.`) decide el idioma.
+Dos sitios en una sola aplicación PHP: **genealogía** y **POS** (Contrastocolor). El `Host` de cada petición decide cuál se sirve, y la forma del primer segmento de la URL decide qué recurso es.
 
-## 🗺️ Dónde está cada cosa
-| Quiero… | Voy a… |
+## ❓ Qué es cada carpeta
+
+| Carpeta | Qué hay 📦 |
 |---|---|
-| Poner el sitio en un servidor | `docs/DESPLIEGUE.md` (paso a paso) |
-| Saber qué comando usar y cuándo | `docs/MANTENIMIENTO.md` |
-| Ver las URLs que existen | `docs/README_URLS.md` |
-| Entender el código | `00-CONTEXTO_IA.md` |
-| Ver lo que falta | `02-PENDIENTES.md` |
+| `src/` | El código (PHP) |
+| `resources/` | Datos estáticos: vistas y textos por idioma |
+| `config/` | Las tablas de rutas |
+| `database/` | Migraciones SQL de cada sitio |
+| `var/` | Datos dinámicos (bases SQLite, cachés); no se sube a git |
+| `public/` | **Lo único que ve el servidor web** |
+| `bin/` | Comandos de terminal |
+| `deploy/` | nginx de ejemplo y el script de despliegue |
+| `docs/` | La documentación completa |
 
-## 🚀 Subir una versión nueva al VPS
-1. 🔌 **Entra al VPS** por SSH.
-2. 👀 **Simula primero** (no cambia nada):
-   ```bash
-   cd /var/www/php/url-routing
-   ./deploy/desplegar-vps.sh
-   ```
-3. ✅ **Si lo que muestra te parece bien**, ejecútalo de verdad:
-   ```bash
-   ./deploy/desplegar-vps.sh --aplicar
-   ```
-   Antes de tocar nada guarda un respaldo en `/var/backups/url-routing/despliegues/`.
-4. 🩺 **Comprueba** que el sitio quedó bien: `curl -s https://TU_DOMINIO/ready` debe decir `"migrations":"applied"`.
+## 🪟➡️🐧 De Windows al VPS
 
-## 🪟 De tu Windows al VPS
-🧩 **FALTANTE:** no consta cómo pasas tus cambios desde Windows al VPS. Lo único documentado es que el VPS se actualiza con `git pull` desde el repositorio. Cuando me cuentes tu camino (por ejemplo, qué programa usas y a qué dirección te conectas), lo agrego aquí.
+1. 🔑 Abre PowerShell y entra al servidor: `ssh tu_usuario@IP_DEL_VPS`.
+2. 📥 En el servidor, trae el código: `git clone` (la primera vez) o el script de abajo.
+3. 🧪 Simula primero: `bash url-routing/deploy/desplegar-vps.sh` (sin argumentos **no cambia nada**).
+4. 🚀 Si se ve bien: `bash url-routing/deploy/desplegar-vps.sh --aplicar`. Respalda antes de tocar.
+5. ✅ Comprueba que quedó bien: paso 6 de [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md).
 
-## 🧪 Antes de subir, en tu equipo
+La primera instalación (bases, `.env`, nginx, crons) está en [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md), paso a paso.
+
+## 🧪 Probarlo
+
 ```bash
 composer install
 ./vendor/bin/phpunit
 ```
 
-## ⚠️ Cuidado
-- 🔐 El archivo `.env` lleva secretos: **nunca** lo subas al repositorio (ya está ignorado). El modelo está en `.env.example`.
-- 🐘 La guía está probada en **Ubuntu 24.04**. En otra versión, el nombre del servicio de PHP-FPM cambia.
-- 🗑️ El script de despliegue **no borra** archivos y no usa `rsync --delete`.
+## 🔐 Secretos
+
+Nunca en git. Van en `.env` (copia de `.env.example`): `OWNER_TOKEN` y las contraseñas de las bases.
+
+## 📚 Más
+
+- 🗺️ [`docs/README_URLS.md`](docs/README_URLS.md): el esquema de URLs.
+- 🤖 [`00-CONTEXTO_IA.md`](00-CONTEXTO_IA.md): para otra IA.
+- 📝 [`02-PENDIENTES.md`](02-PENDIENTES.md): lo que falta.

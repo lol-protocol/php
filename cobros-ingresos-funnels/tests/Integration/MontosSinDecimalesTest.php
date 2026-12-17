@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\ReglasDeBoleta;
-use App\ReglasDePago;
+use App\Dominio\ReglasDeBoleta;
+use App\Dominio\ReglasDePago;
 use App\Repositories\MonedaRepository;
 
 /**
@@ -51,8 +51,8 @@ final class MontosSinDecimalesTest extends IntegracionTestCase
         $boleta = ['monto' => 1.505, 'pagado' => 1.005, 'saldo' => 0.5];
         self::assertTrue(ReglasDePago::montoNoSuperaElSaldo(0.5, $boleta));
         self::assertFalse(ReglasDePago::montoNoSuperaElSaldo(0.501, $boleta), 'una milesima de mas ya es sobrecobrar');
-        self::assertTrue(\App\ReglasDeBoleta::montoCubreLoYaCobrado(1.005, $boleta));
-        self::assertFalse(\App\ReglasDeBoleta::montoCubreLoYaCobrado(1.004, $boleta), 'una milesima por debajo de lo cobrado');
+        self::assertTrue(\App\Dominio\ReglasDeBoleta::montoCubreLoYaCobrado(1.005, $boleta));
+        self::assertFalse(\App\Dominio\ReglasDeBoleta::montoCubreLoYaCobrado(1.004, $boleta), 'una milesima por debajo de lo cobrado');
         self::assertNull(ReglasDeBoleta::errorDeLosCampos('Cuota', 1.505, '2026-01-01', '2026-02-01', 'KWD'));
         self::assertNull(ReglasDeBoleta::errorDeLosCampos('Cuota', 0.001, '2026-01-01', '2026-02-01', 'KWD'), 'la unidad menor del dinar es la milesima');
         self::assertSame(
@@ -65,17 +65,17 @@ final class MontosSinDecimalesTest extends IntegracionTestCase
     /** Un saldo de un centavo o menos cuenta como cero; el borde se mide en milesimas. */
     public function testElBordeDelCentavoEnUnaMonedaDeTresDecimales(): void
     {
-        self::assertSame('pagada', \App\EstadoBoleta::calcular(1.505, 1.495, '2099-01-01')['estado'], 'saldo 0.010');
-        self::assertSame('parcial', \App\EstadoBoleta::calcular(1.505, 1.494, '2099-01-01')['estado'], 'saldo 0.011');
-        self::assertSame(0.011, \App\EstadoBoleta::calcular(1.505, 1.494, '2099-01-01')['saldo']);
+        self::assertSame('pagada', \App\Dominio\EstadoBoleta::calcular(1.505, 1.495, '2099-01-01')['estado'], 'saldo 0.010');
+        self::assertSame('parcial', \App\Dominio\EstadoBoleta::calcular(1.505, 1.494, '2099-01-01')['estado'], 'saldo 0.011');
+        self::assertSame(0.011, \App\Dominio\EstadoBoleta::calcular(1.505, 1.494, '2099-01-01')['saldo']);
     }
 
     public function testUnMontoDeTresDecimalesSoloSeLeeEnUnaMonedaDeTres(): void
     {
-        self::assertSame(1.505, \App\Dinero::deTexto('1.505', 3));
-        self::assertSame(1.5, \App\Dinero::deTexto('1.500', 3), 'en dinares, 1.500 son uno y medio: no hay punto de miles que confundir');
+        self::assertSame(1.505, \App\Dominio\Dinero::deTexto('1.505', 3));
+        self::assertSame(1.5, \App\Dominio\Dinero::deTexto('1.500', 3), 'en dinares, 1.500 son uno y medio: no hay punto de miles que confundir');
         $this->expectException(\InvalidArgumentException::class);
-        \App\Dinero::deTexto('1.500', 2);
+        \App\Dominio\Dinero::deTexto('1.500', 2);
     }
 
     public function testUnaMonedaFueraDelCatalogoTieneDosDecimales(): void

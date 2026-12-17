@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tasas;
 
-use App\Database;
+use App\Nucleo\Database;
 use App\Repositories\AuditoriaRepository;
 use DateTimeImmutable;
 use DateTimeZone;

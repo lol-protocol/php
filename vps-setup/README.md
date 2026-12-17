@@ -41,8 +41,18 @@ patrones repetidos: `print_header`, `service_start_enable`, `ufw_allow`
 (agrega una regla solo si UFW está realmente activo), `check_dependency`,
 `setup_app_directories`, `deploy_files` (copia + permisos correctos),
 `get_public_ip` (cacheada por sesión) y `verify_dns_resolution` (un solo
-`dig` para dominio + www). Si corres un script suelto, `lib.sh` debe estar
-en la misma carpeta.
+`dig` para dominio + www). `lib.sh` solo carga los módulos de `lib/` (un tema por
+archivo: `nginx.sh`, `php.sh`, `validacion.sh`…). Si corres un script suelto, `lib.sh`,
+`lib/` y `plantillas/` deben estar en la misma carpeta.
+
+## 📄 `plantillas/`
+
+El texto de cada archivo de configuración que generan los scripts (vhosts de Nginx, unidad
+systemd, pool de PHP-FPM, `sshd`, `fail2ban`, logrotate, cron, zona de BIND…) vive en
+`plantillas/<servicio>/`, no dentro del código. `render_template <ruta> NOMBRE=valor …`
+cambia solo los marcadores `@@NOMBRE@@` que se le pasan, así que los `$uri` y `$host` de
+Nginx quedan intactos, y falla sin escribir nada si queda un marcador sin valor. Para
+cambiar un timeout, un header o una directiva basta editar el archivo de la plantilla.
 
 ## 🚀 Uso Rápido
 
@@ -199,13 +209,15 @@ una contraseña por error, hay que rotarla.
 ## 🧪 Tests y CI
 
 ```bash
-bats vps-setup/tests                                  # la suite completa (usa stubs: no tocan el sistema real)
+bats -r vps-setup/tests/unidad                        # la suite completa (usa stubs: no tocan el sistema real)
 sudo -E REAL_TESTS=1 bats vps-setup/tests/real        # con nginx/logrotate/sshd REALES (escribe en /etc: solo CI o maquina desechable)
 sudo REAL_E2E=1 vps-setup/tests/e2e/run.sh            # install-all DE VERDAD + apps (Ubuntu 24.04 con systemd, desechable)
 shellcheck -S warning vps-setup/*.sh vps-setup/monitoring/*.sh
 ```
 
-Los tests cubren `lib.sh`, el orquestador (`--dry-run`/`--resume`/fallos/IP heredada), el healthcheck, el monitor y
+Los tests se agrupan por tema, no por fecha: `tests/unidad/<tema>/<script o módulo>.bats` (`lib/` un archivo por módulo de
+`lib/`, `ssh/`, `nginx/`, `php/`, `python/`, `aislamiento/`, `dominios/`, `despliegue/`, `instalacion/`, `monitoreo/`,
+`seguridad/`, `ssl/`), `tests/real/` y `tests/e2e/`; las utilidades comunes están en `tests/helpers.bash`. Cubren `lib.sh`, el orquestador (`--dry-run`/`--resume`/fallos/IP heredada), el healthcheck, el monitor y
 los scripts 07_*/09_A, con `sudo`, `systemctl`, `curl`, etc. simulados. El workflow `.github/workflows/vps-setup.yml`
 corre `bash -n`, ShellCheck y bats en cada PR que toque `vps-setup/`. Lo que **no** cubren: comportamiento real de
 apt, systemd, certbot, fail2ban ni ufw — eso solo se valida en un VPS. Las pruebas de `tests/real/` sí ejecutan el Nginx, logrotate y sshd reales (vhosts con `nginx -t` y sirviendo tráfico, rotación forzada de logs, `sshd -t`/`sshd -T`), sin Docker, en el runner de CI.

@@ -1,9 +1,9 @@
 <?php
 
-use App\Csrf;
-use App\Dinero;
-use App\EnvioUnico;
-use App\Etiquetas;
+use App\Http\Csrf;
+use App\Dominio\Dinero;
+use App\Http\EnvioUnico;
+use App\Vista\Etiquetas;
 use App\Repositories\ClienteRepository;
 
 /** @var array $clientes */

@@ -1,6 +1,6 @@
 """Las tablas de las páginas: la del README, los matices culturales, las referencias y el léxico."""
 from constantes import *  # noqa: F401,F403
-from validadores import alias_de, hex_de_concepto, ids_de
+from validadores import hex_de_concepto, ids_de
 
 
 def etiqueta_base(base, referencias, etiquetas, prefijo):

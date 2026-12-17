@@ -88,7 +88,3 @@ def empalmar(viejos, conocidos):
     if referencia <= 0 or not 1 / EMPALME_MAXIMO <= pob0 / referencia <= EMPALME_MAXIMO:
         return []
     return [(a, p * pob0 / referencia) for a, p in anteriores]
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]

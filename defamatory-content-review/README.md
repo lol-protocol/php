@@ -1168,7 +1168,7 @@ quedó desactualizado) y conserva las descripciones, que son de una persona. A g
 | `config/` | Un diccionario por idioma (`languages/`, 33), los temas del chat (`chat-topics/`) y de biografías (`bio-topics/`), el catálogo de idiomas, las familias y los 11 tipos de riesgo |
 | `js/` | El tope de letras iguales seguidas para el front (`limit-repeated-letters.js`, sin dependencias) y su página de prueba |
 | `public/` | El endpoint JSON de moderación del chat (`moderar.php`) y la demo (`router.php`, `demo.html`) |
-| `tests/` | Misma división que `src/` (namespace `Tests\…`); `tests/Chat/` se reparte en `Topics/`, `Patterns/`, `Evasion/`, `Vocabulary/` e `Inflection/`. `tests/Support/Paths.php` da las rutas de `config/` y de `fixtures/` |
+| `tests/` | Misma división que `src/` (namespace `Tests\…`); `tests/Chat/` se reparte en `Topics/`, `Patterns/`, `Evasion/`, `Vocabulary/` e `Inflection/`. `tests/Support/` reúne lo que comparten: `Paths.php` (rutas de `config/` y de `fixtures/`), `WithSpanishReviewer.php` y `LongTextHelpers.php` |
 | `examples/` | Ejecutados por `ExamplesRunTest` |
 | `bin/` | Benchmark, falsos positivos y las herramientas de revisión nativa (`review-sheets.php`, `apply-review.php`) |
 | `review/` | Las planillas generadas, una por idioma (ver `review/README.md`) |
@@ -1225,7 +1225,7 @@ para el proceso y qué verifica `DictionaryIntegrityTest` en cada cambio.
 
 ```bash
 ./vendor/bin/phpunit          # tests, ejemplos, límite de líneas, falsos positivos
-phpstan analyse               # análisis estático, nivel 6 (phpstan.neon.dist)
+phpstan analyse               # análisis estático, nivel 8 (phpstan.neon.dist)
 php bin/benchmark.php 10000   # rendimiento: comparar antes/después en la misma máquina
 ```
 

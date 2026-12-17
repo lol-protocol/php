@@ -33,7 +33,7 @@ use DefamatoryContentReview\Normalization\{AccentFolding, Leetspeak, ScriptFoldi
 final class FusionSupport
 {
     private const LITERAL_FUSION = ['rus', 'ukr', 'bul', 'ell', 'hin', 'kor', 'isl', 'swa', 'tgl'];
-    /** @var array<string,true> cached for O(1) lookup */
+    /** @var array<string,int> cached for O(1) lookup */
     private static ?array $literalFusionMap = null;
 
     public static function isSupported(string $language): bool
@@ -54,7 +54,9 @@ final class FusionSupport
 
         $text = AccentFolding::fold(Leetspeak::unleet(mb_strtolower(trim($text), 'UTF-8')), $language);
 
-        return preg_replace('/[\s\-\'’]+/u', '', ScriptFolding::fold($text));
+        $folded = ScriptFolding::fold($text);
+
+        return preg_replace('/[\s\-\'’]+/u', '', $folded) ?? $folded;
     }
 
     /** @var array<int,string>|null cached merged list */

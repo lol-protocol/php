@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenIntentosLogin;
+
 /** @var PDO $pdo */
 $ip = '203.0.113.__test__'; // TEST-NET-3 (RFC 5737): no es una IP real, no colisiona con nada
 $almacen = new AlmacenIntentosLogin($pdo);

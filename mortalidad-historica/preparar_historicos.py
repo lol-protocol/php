@@ -1,4 +1,5 @@
 """Datos históricos: Londres, Inglaterra, países y las comprobaciones del cólera y de OMIM."""
+from comun import exportados
 from pathlib import Path
 from preparar_constantes import FUENTE_COLERA, FUENTE_INGLATERRA, FUENTE_LONDRES
 from preparar_lectores import _filas
@@ -86,4 +87,4 @@ def comprobar_omim(ruta, hereditarias):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

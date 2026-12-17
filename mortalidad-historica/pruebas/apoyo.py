@@ -12,8 +12,12 @@ import consultas
 import consultas_londres
 import descargar_fuentes
 import generar_tabla as g
+import paginas_md
+import revisiones_md
 import validacion
 import validacion_base
+import validacion_series
+import vista_html
 import leer_rda
 import modelo
 import preparar_datos as pd
@@ -23,7 +27,7 @@ import preparar_datos as pd
 def escribir(carpeta, nombre, filas):
     with (carpeta / f"{nombre}.csv").open("w", encoding="utf-8", newline="") as f:
         e = csv.writer(f)
-        e.writerow(g.COLUMNAS[nombre])
+        e.writerow(validacion_base.COLUMNAS[nombre])
         e.writerows(filas)
 
 
@@ -52,7 +56,7 @@ class Plantilla(unittest.TestCase):
             self.addCleanup(parche.stop)
 
     def errores(self):
-        return g.validar()[0]
+        return validacion.validar()[0]
 
     def cambiar(self, nombre, indice, columna, valor):
         columnas, filas = comun.leer_csv(self.datos / f"{nombre}.csv")

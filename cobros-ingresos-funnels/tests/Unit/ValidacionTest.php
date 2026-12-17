@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\Validacion;
+use App\Dominio\Validacion;
 use PHPUnit\Framework\TestCase;
 
 final class ValidacionTest extends TestCase

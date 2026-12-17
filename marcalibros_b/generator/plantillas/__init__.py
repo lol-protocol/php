@@ -6,7 +6,7 @@ Todo el azar sale de random.Random(semilla): misma entrada, misma salida.
 Este paquete reparte el dibujo en archivos pequeños: paletas/, motivos/ y adornos/ (uno por tema o movimiento),
 arquetipos.py (las capas de paisaje), colocacion.py (escalar y encajar un motivo) y paisaje.py (lo junta todo).
 Aquí se reexporta lo que usa el resto del generador y los tests."""
-from color import contraste, luminancia  # noqa: F401  (se reexportan: los usan marca y los tests)
+from nucleo.color import contraste, luminancia  # noqa: F401  (se reexportan: los usan marca y los tests)
 from .adornos import ADORNOS
 from .arquetipos import ARQUETIPOS, NOMBRES_ARQUETIPOS
 from .colocacion import MARGEN_LATERAL

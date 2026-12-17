@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../servidor-php/codigo/FiltroNotas.php';
-
+require_once __DIR__ . '/../../servidor-php/codigo/cargador.php';
+use SistemaNuevo\Notas\FiltroNotas;
 // Una nota habla de un usuario real: lo que decide el filtro es lo que api/notas.php hace con ella.
 $filtro = FiltroNotas::desdeEntorno();
 

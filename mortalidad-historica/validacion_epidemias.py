@@ -1,8 +1,8 @@
 """Validación de las epidemias, las revisiones y el modelo log-cuadrático."""
 import re
 import modelo
-from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, huella, REGIONES
-from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer, _numero
+from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, huella, REGIONES, exportados
+from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer, _numero, _uno_de
 
 
 def validar_epidemias(error, causas, paises):
@@ -18,15 +18,13 @@ def validar_epidemias(error, causas, paises):
         if not regiones:
             error("epidemias", i, "faltan las regiones")
         for r in regiones:
-            if r not in REGIONES:
-                error("epidemias", i, f"región «{r}»: debe ser una de {REGIONES}")
+            _uno_de("epidemias", i, error, "región", r, REGIONES, femenino=True)
         for codigo in [c for c in f["paises"].split(";") if c]:
             if codigo not in paises:
                 error("epidemias", i, f"país «{codigo}» no está en paises.csv")
             elif paises[codigo] not in regiones:
                 error("epidemias", i, f"país «{codigo}» es de {paises[codigo]}, que no está entre las regiones de la epidemia")
-        if f["confianza"] not in CONFIANZAS:
-            error("epidemias", i, f"confianza «{f['confianza']}»: debe ser una de {CONFIANZAS}")
+        _uno_de("epidemias", i, error, "confianza", f["confianza"], CONFIANZAS, femenino=True)
         minimo, maximo = _entero(f["muertes_min"], 0), _entero(f["muertes_max"], 0)
         for campo, valor in (("muertes_min", minimo), ("muertes_max", maximo)):
             if f[campo] and valor is None:
@@ -52,8 +50,7 @@ def validar_revisiones(error):
             error("revisiones", i, "faltan el término o la causa")
         if not re.match(r"^[0-9a-f]{8}$", f["huella"]):
             error("revisiones", i, f"huella «{f['huella']}»: debe ser 8 dígitos hexadecimales")
-        if f["resultado"] not in RESULTADOS_REVISION:
-            error("revisiones", i, f"resultado «{f['resultado']}»: debe ser uno de {RESULTADOS_REVISION}")
+        _uno_de("revisiones", i, error, "resultado", f["resultado"], RESULTADOS_REVISION)
         if not f["revisor"].strip():
             error("revisiones", i, "falta el revisor")
         if not RE_FECHA.match(f["fecha"]):
@@ -83,4 +80,4 @@ def validar_modelo(error):
 
 
 # Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportados(globals(), __name__)

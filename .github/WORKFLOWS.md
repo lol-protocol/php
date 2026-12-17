@@ -24,6 +24,7 @@ se regenera con `python3 .github/scripts/listar-workflows.py`, y `estructura.yml
 | [`pruebas-defamatory-content-review.yml`](workflows/pruebas-defamatory-content-review.yml) | Pruebas defamatory-content-review | `push`, `pull_request`, `workflow_dispatch` | `phpunit`, `chat-front-guard` |
 | [`pruebas-document-formats.yml`](workflows/pruebas-document-formats.yml) | Pruebas document-formats | `push`, `pull_request`, `workflow_dispatch` | `document-formats`, `document-formats-database`, `document-formats-navegador` |
 | [`pruebas-efemerides.yml`](workflows/pruebas-efemerides.yml) | Pruebas efemerides | `push`, `pull_request`, `workflow_dispatch` | `js`, `navegador`, `php` |
+| [`pruebas-etiquetador-pos.yml`](workflows/pruebas-etiquetador-pos.yml) | Pruebas etiquetador-pos | `push`, `pull_request`, `workflow_dispatch` | `pruebas`, `corpus` |
 | [`pruebas-interruptores.yml`](workflows/pruebas-interruptores.yml) | Pruebas interruptores | `push`, `pull_request`, `workflow_dispatch` | `pruebas`, `phpstan` |
 | [`pruebas-listado-colores.yml`](workflows/pruebas-listado-colores.yml) | Pruebas Listado-colores | `push`, `pull_request`, `workflow_dispatch` | `listado-colores`, `listado-colores-matriz` |
 | [`pruebas-listado-paises.yml`](workflows/pruebas-listado-paises.yml) | Pruebas Listado-paises | `push`, `pull_request`, `schedule`, `workflow_dispatch` | `listado-paises`, `navegador`, `postgresql`, `reproducir` |
@@ -31,6 +32,7 @@ se regenera con `python3 .github/scripts/listar-workflows.py`, y `estructura.yml
 | [`pruebas-marketing.yml`](workflows/pruebas-marketing.yml) | Pruebas marketing | `push`, `pull_request`, `workflow_dispatch` | `pruebas` |
 | [`pruebas-mortalidad-historica.yml`](workflows/pruebas-mortalidad-historica.yml) | Pruebas mortalidad-historica | `push`, `pull_request`, `workflow_dispatch` | `mortalidad-historica`, `php`, `js`, `reproducir` |
 | [`pruebas-musica-infinita.yml`](workflows/pruebas-musica-infinita.yml) | Pruebas musica-infinita | `push`, `pull_request`, `workflow_dispatch` | `pruebas`, `lint`, `navegador`, `mezcla`, `accesibilidad` |
+| [`pruebas-newsletter-plugin.yml`](workflows/pruebas-newsletter-plugin.yml) | Pruebas newsletter-plugin | `push`, `pull_request`, `workflow_dispatch` | `documentos` |
 | [`pruebas-parsing-fb-in-mas.yml`](workflows/pruebas-parsing-fb-in-mas.yml) | Pruebas Parsing-fb-in-mas | `push`, `pull_request`, `workflow_dispatch` | `pruebas` |
 | [`pruebas-personas-especiales.yml`](workflows/pruebas-personas-especiales.yml) | Pruebas personas-especiales | `push`, `pull_request`, `workflow_dispatch` | `personas-especiales`, `migraciones`, `analisis-estatico` |
 | [`pruebas-phone-directory.yml`](workflows/pruebas-phone-directory.yml) | Pruebas phone-directory | `push`, `pull_request`, `workflow_dispatch` | `phone-directory`, `phone-directory-ports` |

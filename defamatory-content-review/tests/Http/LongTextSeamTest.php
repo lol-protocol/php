@@ -4,13 +4,15 @@ namespace Tests\Http;
 
 use DefamatoryContentReview\Http\LongText;
 use DefamatoryContentReview\Http\LongTextSeam;
-use DefamatoryContentReview\Http\ModerationEndpoint;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\LongTextHelpers;
 use Tests\Support\Paths;
 
 /** LongTextSeam: lo que cruza un corte, venga de donde venga el corte, y lo ancho que es la ventana. */
 class LongTextSeamTest extends TestCase
 {
+    use LongTextHelpers;
+
     /**
      * El corte puede caer en cualquier hueco de la frase, no sólo en el primero: se parte por cada uno.
      * Cada palabra suelta es inocente, así que sin la costura el texto entero se aprobaba.
@@ -45,21 +47,5 @@ class LongTextSeamTest extends TestCase
         $this->assertGreaterThan(0, $longest);
         $this->assertGreaterThanOrEqual($longest, LongTextSeam::CHARS, 'una frase entera cabe de cada lado del corte');
         $this->assertLessThan(LongText::PIECE_CHARS, LongTextSeam::CHARS);
-    }
-
-    private function decide(string $text): string
-    {
-        return (new ModerationEndpoint(Paths::config()))->handle('POST', (string) json_encode(['text' => $text]))['body']['decision'];
-    }
-
-    /** Relleno inocente de $length caracteres que termina en $space. */
-    private static function endingAt(int $length, string $space): string
-    {
-        $text = '';
-        while (mb_strlen($text) + 5 <= $length - 1) {
-            $text .= 'casa' . $space;
-        }
-
-        return $text . str_repeat('a', $length - mb_strlen($text) - 1) . $space;
     }
 }

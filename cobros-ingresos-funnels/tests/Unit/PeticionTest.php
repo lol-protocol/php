@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\Peticion;
+use App\Http\Peticion;
 use PHPUnit\Framework\TestCase;
 
 final class PeticionTest extends TestCase

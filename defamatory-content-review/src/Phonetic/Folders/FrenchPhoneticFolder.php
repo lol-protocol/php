@@ -35,10 +35,10 @@ class FrenchPhoneticFolder extends AbstractPhoneticFolder
     {
         $text = str_replace('ch', "\x01", $text);
         $text = str_replace('ç', 's', $text);
-        $text = preg_replace('/c(?=[eiy])/u', 's', $text);
+        $text = preg_replace('/c(?=[eiy])/u', 's', $text) ?? $text;
         $text = str_replace('qu', 'k', $text);
         $text = str_replace('ph', 'f', $text);
-        $text = preg_replace('/g(?=[eiy])/u', 'j', $text);
+        $text = preg_replace('/g(?=[eiy])/u', 'j', $text) ?? $text;
         $text = str_replace('h', '', $text);
         return str_replace("\x01", 'ch', $text);
     }

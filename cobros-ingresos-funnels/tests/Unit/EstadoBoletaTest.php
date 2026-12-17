@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\EstadoBoleta;
+use App\Dominio\EstadoBoleta;
 use PHPUnit\Framework\TestCase;
 
 final class EstadoBoletaTest extends TestCase

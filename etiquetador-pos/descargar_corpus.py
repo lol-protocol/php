@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Baja el corpus de entrenamiento y prueba de un idioma (fijado por versión) y comprueba su SHA-256.
+
+Uso (desde esta carpeta):
+
+    python3 descargar_corpus.py --destino /tmp/ancora                      # español (UD_Spanish-AnCora)
+    python3 descargar_corpus.py --idioma eng --destino /tmp/ewt            # otro idioma (ver idiomas.md)
+    python3 descargar_corpus.py --destino /tmp/ancora --escribir-manifiesto   # solo al cambiar de versión
+
+El corpus no se guarda en el repositorio: el de español pesa 53 MB. Se baja con git
+(github.com) en la versión fijada en etiquetador/idiomas.py y cada archivo se compara con
+fuentes.sha256; si alguno no coincide, el script sale con 1. Licencia de cada corpus: en
+idiomas.md (la del español, CC BY 4.0, también en README.md, «Corpus y licencia»).
+
+Solo biblioteca estándar y git.
+"""
+import argparse
+import hashlib
+import subprocess
+import sys
+from pathlib import Path
+
+from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
+
+# Los del español, que es el idioma por omisión.
+REPOSITORIO = IDIOMAS["spa"].repositorio
+VERSION = IDIOMAS["spa"].version
+COMMIT = IDIOMAS["spa"].commit
+ARCHIVOS = IDIOMAS["spa"].archivos
+MANIFIESTO = Path(__file__).resolve().parent / "fuentes.sha256"
+
+
+def sha256(ruta):
+    h = hashlib.sha256()
+    with Path(ruta).open("rb") as f:
+        for bloque in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloque)
+    return h.hexdigest()
+
+
+def esperados(manifiesto=MANIFIESTO, archivos=ARCHIVOS):
+    """Dict archivo -> SHA-256 de los `archivos` (por omisión, los del español) que lista el manifiesto.
+
+    Con archivos=None, todos los del manifiesto.
+    """
+    salida = {}
+    for linea in Path(manifiesto).read_text(encoding="utf-8").splitlines():
+        if linea.strip() and not linea.startswith("#"):
+            suma, nombre = linea.split()
+            if archivos is None or nombre in archivos:
+                salida[nombre] = suma
+    return salida
+
+
+def comprobar(destino, manifiesto=MANIFIESTO, archivos=ARCHIVOS):
+    """Lista de errores (vacía si los tres archivos del idioma están y coinciden)."""
+    errores = []
+    lista = esperados(manifiesto, archivos)
+    for nombre in archivos or ():
+        if nombre not in lista:
+            errores.append(f"{nombre}: no está en fuentes.sha256")
+    for nombre, suma in lista.items():
+        ruta = Path(destino) / nombre
+        if not ruta.is_file():
+            errores.append(f"falta {ruta}")
+        elif sha256(ruta) != suma:
+            errores.append(f"{nombre}: el SHA-256 no coincide con fuentes.sha256")
+    return errores
+
+
+def bajar(destino, idioma=None):
+    idioma = idioma or IDIOMAS["spa"]
+    destino = Path(destino)
+    if (destino / idioma.archivos[0]).is_file():
+        return
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        ["git", "clone", "--quiet", "--depth", "1", "--branch", idioma.version, idioma.repositorio, str(destino)],
+        check=True,
+    )
+    commit = subprocess.run(
+        ["git", "-C", str(destino), "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    if commit != idioma.commit:
+        sys.exit(f"La etiqueta {idioma.version} apunta a {commit}, no a {idioma.commit}: revisa la versión antes de seguir.")
+
+
+def escribir_manifiesto(destino, idioma, manifiesto=MANIFIESTO):
+    """Reescribe en el manifiesto las líneas del idioma (comentario y sumas); deja las de los demás."""
+    lineas = Path(manifiesto).read_text(encoding="utf-8").splitlines() if Path(manifiesto).is_file() else []
+    # cada idioma es un bloque: su comentario («# UD_…») y sus sumas; el comentario general va arriba
+    general, bloques, actual = [], {}, None
+    for linea in lineas:
+        if linea.startswith("# UD_"):
+            actual = linea[2:].split(",")[0]
+            bloques[actual] = [linea]
+        elif actual is None:
+            general.append(linea)
+        elif linea.strip():
+            bloques[actual].append(linea)
+    bloques[idioma.corpus] = [
+        f"# {idioma.corpus}, versión {idioma.version} (commit {idioma.commit}), {idioma.licencia}."
+    ] + [f"{sha256(Path(destino) / n)}  {n}" for n in sorted(idioma.archivos)]
+    orden = [i.corpus for i in IDIOMAS.values() if i.corpus in bloques]
+    salida = general + [l for corpus in orden for l in bloques[corpus]]
+    Path(manifiesto).write_text("\n".join(salida) + "\n", encoding="utf-8")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--destino", required=True, help="carpeta donde queda el corpus")
+    ap.add_argument("--idioma", default="spa", choices=sorted(IDIOMAS), help="código ISO 639-3 (spa por omisión)")
+    ap.add_argument("--escribir-manifiesto", action="store_true", help="reescribe en fuentes.sha256 las líneas del idioma")
+    args = ap.parse_args(argv)
+    idioma = buscar_idioma(args.idioma)
+    bajar(args.destino, idioma)
+    if args.escribir_manifiesto:
+        escribir_manifiesto(args.destino, idioma)
+        print(f"fuentes.sha256: {idioma.corpus} {idioma.version} reescrito")
+        return 0
+    errores = comprobar(args.destino, archivos=idioma.archivos)
+    for e in errores:
+        print("ERROR:", e, file=sys.stderr)
+    if not errores:
+        print(f"Corpus {idioma.corpus} {idioma.version} en {args.destino}: los {len(idioma.archivos)} archivos coinciden con fuentes.sha256.")
+    return 1 if errores else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

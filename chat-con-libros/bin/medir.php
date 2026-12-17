@@ -15,6 +15,10 @@ declare(strict_types=1);
  *   capítulo 3°  alguno de los tres primeros resultados lo es
  *   clave        el primer resultado trae una clave en su texto (es decir, el pasaje es el que responde)
  *
+ * Una línea sin clave («pregunta<TAB>») es una pregunta que el libro NO responde (las arma bin/generar-preguntas.php con
+ * --fuera): se cuenta aparte, y acierta si el chat no cita nada. Las preguntas se pueden escribir a mano o generar con
+ * bin/generar-preguntas.php, que da miles de ellas.
+ *
  * --modo=auto (por defecto) usa lo que usaría el chat para ese libro (AjustesDeBusqueda::paraLibro); parrafos y largo lo fuerzan,
  * para comparar. Los libros se preparan con bin/preparar-gutenberg.php; no se suben al repositorio.
  */
@@ -73,13 +77,18 @@ for ($i = 0; $i < count($archivos); $i += 2) {
     $nombre = basename($archivos[$i], '.txt');
     $capitulosDelLibro = count(array_unique(array_column($libro->pasajes, 'capitulo')));
 
-    $validas = $descartadas = $cap1 = $cap3 = $conClave = 0;
+    $validas = $descartadas = $cap1 = $cap3 = $conClave = $sinRespuesta = $callan = 0;
     $msPreguntas = 0.0;
     foreach (Lineas::utiles((string) file_get_contents($archivos[$i + 1])) as $linea) {
         [$pregunta, $claves] = array_pad(explode("\t", $linea, 2), 2, '');
         $claves = array_values(array_filter(array_map('trim', explode('|', $claves)), static fn (string $c): bool => $c !== ''));
+        if ($claves === []) {
+            $sinRespuesta++;
+            $callan += (int) ($conversador->pasajesPara($pregunta, 3) === []);
+            continue;
+        }
         $correctos = Aciertos::capitulosCorrectos($libro, $claves, $idioma);
-        if ($claves === [] || $correctos === [] || count($correctos) > Aciertos::MAX_CAPITULOS_CORRECTOS) {
+        if ($correctos === [] || count($correctos) > Aciertos::MAX_CAPITULOS_CORRECTOS) {
             $descartadas++;
             fwrite(STDERR, "  descartada ($nombre): " . count($correctos) . " capítulos con la clave — $pregunta\n");
             continue;
@@ -108,13 +117,13 @@ for ($i = 0; $i < count($archivos); $i += 2) {
     $filas[] = [
         'libro' => $nombre, 'idioma' => $libro->idioma, 'pasajes' => count($libro->pasajes), 'capitulos' => $capitulosDelLibro,
         'modo' => $ajustes->dosPasos ? 'largo' : 'párrafos', 'validas' => $validas, 'descartadas' => $descartadas,
-        'cap1' => $cap1, 'cap3' => $cap3, 'clave' => $conClave,
+        'cap1' => $cap1, 'cap3' => $cap3, 'clave' => $conClave, 'sinRespuesta' => $sinRespuesta, 'callan' => $callan,
         'msIndice' => $msIndice, 'msPregunta' => $validas > 0 ? $msPreguntas / $validas : 0.0,
     ];
 }
 
 printf("%-16s %-3s %7s %5s %-8s %6s %5s %7s %7s %7s %9s %8s\n", 'libro', 'id.', 'pasajes', 'cap.', 'modo', 'válid.', 'desc.', 'cap 1°', 'cap 3°', 'clave', 'índice ms', 'preg. ms');
-$total = ['validas' => 0, 'cap1' => 0, 'cap3' => 0, 'clave' => 0];
+$total = ['validas' => 0, 'cap1' => 0, 'cap3' => 0, 'clave' => 0, 'sinRespuesta' => 0, 'callan' => 0];
 foreach ($filas as $f) {
     $pct = static fn (int $n, int $d): string => $d > 0 ? sprintf('%d/%d', $n, $d) : '-';
     printf(
@@ -122,7 +131,7 @@ foreach ($filas as $f) {
         $f['libro'], $f['idioma'], $f['pasajes'], $f['capitulos'], $f['modo'], $f['validas'], $f['descartadas'],
         $pct($f['cap1'], $f['validas']), $pct($f['cap3'], $f['validas']), $pct($f['clave'], $f['validas']), $f['msIndice'], $f['msPregunta'],
     );
-    foreach (['validas', 'cap1', 'cap3', 'clave'] as $k) {
+    foreach (['validas', 'cap1', 'cap3', 'clave', 'sinRespuesta', 'callan'] as $k) {
         $total[$k] += $f[$k];
     }
 }
@@ -131,5 +140,11 @@ if ($total['validas'] > 0) {
         "\nEn total, %d preguntas válidas: capítulo 1° %d (%.0f %%), capítulo 3° %d (%.0f %%), clave en el primer pasaje %d (%.0f %%).\n",
         $total['validas'], $total['cap1'], 100 * $total['cap1'] / $total['validas'], $total['cap3'], 100 * $total['cap3'] / $total['validas'],
         $total['clave'], 100 * $total['clave'] / $total['validas'],
+    );
+}
+if ($total['sinRespuesta'] > 0) {
+    printf(
+        "Preguntas que el libro no responde: el chat calla en %d de %d (%.0f %%).\n",
+        $total['callan'], $total['sinRespuesta'], 100 * $total['callan'] / $total['sinRespuesta'],
     );
 }

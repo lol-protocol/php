@@ -51,7 +51,7 @@ public class ServicioEstadisticas {
         if (override != null) {
             return Path.of(override);
         }
-        String[] candidates = {"datos/acciones-planas.csv", "../datos/acciones-planas.csv", "../../datos/acciones-planas.csv"};
+        String[] candidates = {"datos/semilla/acciones-planas.csv", "../datos/semilla/acciones-planas.csv", "../../datos/semilla/acciones-planas.csv"};
         for (String c : candidates) {
             Path p = Path.of(c);
             if (Files.exists(p)) {

@@ -126,7 +126,7 @@ class EsperanzaDeVidaTest(Plantilla):
     def probar(self, **cambios):
         fila = list(self.FILA)
         for columna, valor in cambios.items():
-            fila[g.COLUMNAS["esperanza_vida"].index(columna)] = valor
+            fila[validacion_base.COLUMNAS["esperanza_vida"].index(columna)] = valor
         escribir(self.datos, "esperanza_vida", [fila])
         return self.errores()
 
@@ -163,13 +163,13 @@ class RevisionesTest(Plantilla):
                 "huella": comun.huella("tisis", "spa", "tuberculosis", "alta"), "resultado": "correcto",
                 "revisor": "Ana", "fecha": "2026-11-20", "nota": ""}
         fila.update(cambios)
-        return [fila[c] for c in g.COLUMNAS["revisiones"]]
+        return [fila[c] for c in validacion_base.COLUMNAS["revisiones"]]
 
     def estado(self, *revisiones):
         escribir(self.datos, "revisiones", list(revisiones))
-        errores, datos = g.validar()
+        errores, datos = validacion.validar()
         self.assertEqual(errores, [])
-        return g.estado_de_revision(datos), datos
+        return revisiones_md.estado_de_revision(datos), datos
 
     def test_vacio_es_valido_y_todo_sin_revisar(self):
         (contadores, abiertas, caducadas, desacuerdos, huerfanas), _ = self.estado()
@@ -199,7 +199,7 @@ class RevisionesTest(Plantilla):
 
     def test_el_informe_dice_cuanto_esta_revisado(self):
         _, datos = self.estado(self.revision())
-        texto = g.informe_revisiones(datos)
+        texto = revisiones_md.informe_revisiones(datos)
         self.assertIn("**1 de 1 términos revisados** (100 %)", texto)
         self.assertIn("Nada por ahora.", texto)
 

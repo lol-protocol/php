@@ -17,14 +17,14 @@ final class LectorDeFormato
      * Límites de las medidas, en mm. Pasarse de ahí casi seguro es un error de unidades (centímetros o
      * pulgadas en vez de milímetros), y es mejor avisar antes de dibujar un lomo de cinco metros.
      */
-    private const LADO_MINIMO = 50.0;
-    private const LADO_MAXIMO = 500.0;
-    private const SANGRADO_MAXIMO = 10.0;
-    private const SOLAPA_MINIMA = 40.0;
-    private const LOMO_MAXIMO = 150.0;
+    public const LADO_MINIMO = 50.0;
+    public const LADO_MAXIMO = 500.0;
+    public const SANGRADO_MAXIMO = 10.0;
+    public const SOLAPA_MINIMA = 40.0;
+    public const LOMO_MAXIMO = 150.0;
     /** Grosor de una hoja de papel, en mm. */
-    private const GROSOR_MINIMO = 0.02;
-    private const GROSOR_MAXIMO = 0.5;
+    public const GROSOR_MINIMO = 0.02;
+    public const GROSOR_MAXIMO = 0.5;
     /** Formatos con nombre (ancho × alto de corte, en mm) para no escribir las medidas. */
     public const FORMATOS = ['novela' => [135.0, 210.0], 'bolsillo' => [110.0, 178.0], 'a5' => [148.0, 210.0], 'a6' => [105.0, 148.0], 'ebook' => [100.0, 160.0]];
 

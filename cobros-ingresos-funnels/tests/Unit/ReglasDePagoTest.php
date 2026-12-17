@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
-use App\ReglasDePago;
+use App\Dominio\ReglasDePago;
 use PHPUnit\Framework\TestCase;
 
 final class ReglasDePagoTest extends TestCase

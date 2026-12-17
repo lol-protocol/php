@@ -1,0 +1,22 @@
+# Corpus de cada idioma (ver idiomas.md). Lo comprueba descargar_corpus.py; rehaz las líneas de un idioma con
+# descargar_corpus.py --idioma <código> --escribir-manifiesto solo al cambiar su versión.
+# UD_Spanish-AnCora, versión r2.19 (commit bdb41b5f95db8e0a64217fcb8d15cd3ad38c34db), CC BY 4.0.
+83033c89b18594a8c7d1571a0f259721714fd989974ca51bd9776bc69faba40c  es_ancora-ud-dev.conllu
+4d74d95cfe5a53eacaa7adf3b7ae6ef76a7df9806fd519113e25d74c43ad2b9c  es_ancora-ud-test.conllu
+acb96e0b3d28d8ae0288e0fb0a2d5243bd352c86bcecc0773deef5f40e612f83  es_ancora-ud-train.conllu
+# UD_English-EWT, versión r2.19 (commit 6b021622f3ab7902730f313fa5955a8b8cdd52b8), CC BY-SA 4.0.
+ebd876f58675824910a380e1c28145739856a0d595fc44851d577d0e7047f356  en_ewt-ud-dev.conllu
+5b5df91ca23677345b941dc58d81617753e0d2d8bee12094e2a25cead3c18973  en_ewt-ud-test.conllu
+fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37  en_ewt-ud-train.conllu
+# UD_French-GSD, versión r2.19 (commit 8759a998981de2e5e144d92c4fcdcee143ce99b2), CC BY-SA 4.0.
+09ee12adf242a1555fd9034c1002aefeefdf2fc36772d82f1100ec9130c14861  fr_gsd-ud-dev.conllu
+3c79747e673809587088e2e3f62927aa050b1b7944eb7d6e7ffc2a2f4a0eb6aa  fr_gsd-ud-test.conllu
+3071c358be75f8c8c05cc3e676555d2307c2ecca710e4d35174a3d3bcb14d8b2  fr_gsd-ud-train.conllu
+# UD_Portuguese-Bosque, versión r2.19 (commit 53bb7584bec8f6b83a27eaefe0656690df9d7773), CC BY-SA 4.0.
+f8a67abae12fbab85a3995204a6459d1958c11065062d4ea5349d6b914e78f81  pt_bosque-ud-dev.conllu
+9a824650b7a02cf411f6e09b39e8fb423c85e1a5fb3a55b87e7f4c0c2ea5b3bb  pt_bosque-ud-test.conllu
+b56d7124af821e2968302c38298904ec67af342304a33ae8a9dc4fa57df89648  pt_bosque-ud-train.conllu
+# UD_German-GSD, versión r2.19 (commit 81d8c3612a88f5867fd089e9c0a5466ef230078b), CC BY-SA 4.0.
+01e8e674973592747ffe9a8c77fcf9d2f5936a8484e731ad4f76254318a8952c  de_gsd-ud-dev.conllu
+595070aa50b706a91dc66f17c296f7a9a25cbc75269f177c27680fb1c21528ab  de_gsd-ud-test.conllu
+6cb1b600029292fb7bf60531a1d6d7824544791d732c0f7abae8102a2ac337bf  de_gsd-ud-train.conllu

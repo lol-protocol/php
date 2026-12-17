@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SistemaNuevo\Datos\AlmacenRegistroNotas;
+
 /** @var PDO $pdo */
 $registro = new AlmacenRegistroNotas($pdo);
 $accionId = 'zz' . substr(bin2hex(random_bytes(2)), 0, 4); // no hace falta que exista: el registro no tiene FK

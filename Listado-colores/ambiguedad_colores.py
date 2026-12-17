@@ -1,6 +1,6 @@
 """Qué formas designan más de un color: distancias, colores por idioma y el cálculo final."""
 import colorimetria
-from md import celda, orden_idiomas
+from md import orden_idiomas
 from ambiguedad_bandas import LISTAS, _agrupar, _clave_exacta, _clave_normalizada
 
 

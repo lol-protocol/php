@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Config;
+use App\Nucleo\Config;
 use App\Respaldo\RespaldoDeLaBase;
 use DateTimeImmutable;
 use DateTimeZone;

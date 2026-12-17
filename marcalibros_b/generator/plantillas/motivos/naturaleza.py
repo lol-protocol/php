@@ -1,7 +1,7 @@
 """Biblioteca de motivos: agua, cielo y plantas."""
 import math
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 
 
 def _olas(esc, rng, p, altura):

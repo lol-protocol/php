@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Avisos;
-use App\CeldaNumerica;
-use App\Descarga;
-use App\Filtros;
-use App\Paginacion;
+use App\Vista\Avisos;
+use App\Vista\CeldaNumerica;
+use App\Http\Descarga;
+use App\Consulta\Filtros;
+use App\Vista\Paginacion;
 use App\Repositories\HistorialDeTasasRepository;
 use App\Repositories\MonedaRepository;
-use App\View;
+use App\Vista\View;
 use Generator;
 
 /**

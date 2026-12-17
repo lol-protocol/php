@@ -2,7 +2,7 @@
 import numpy as np
 
 from qa import MIN_CONTRASTE_TEXTO, OPACIDADES_VELO, TONOS_TEXTO, contraste_texto, mejor_texto
-from scene import ALTO
+from nucleo.escena import ALTO
 
 from .navegador import _recorte_franja
 
