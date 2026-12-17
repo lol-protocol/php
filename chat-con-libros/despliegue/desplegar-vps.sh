@@ -11,8 +11,9 @@ _aplicar=0
 _cargar_env() {
 	[ -f "$_aqui/.env" ] || { echo "Falta $_aqui/.env (copia .env.ejemplo y complétalo)." >&2; exit 1; }
 	set -a
-	# shellcheck disable=SC1091
-	. "$_aqui/.env"
+	# Un .env hecho en Windows trae \r\n: se quitan los \r para que no queden pegados a los valores.
+	# shellcheck disable=SC1090
+	. <(tr -d '\r' < "$_aqui/.env")
 	set +a
 	for _v in VPS_USUARIO VPS_HOST VPS_PUERTO VPS_RUTA; do
 		case "${!_v:-}" in
@@ -33,8 +34,10 @@ if [ "$_aplicar" -eq 0 ]; then
 	exit 0
 fi
 
-# Respaldo del VPS antes de copiar (si ya hay algo en la ruta).
+# Respaldo del VPS antes de copiar (si ya hay algo en la ruta). Sin los libros propios: este script
+# nunca los toca (están excluidos y no se usa --delete), y así cada respaldo no duplica el disco.
+# Si el respaldo falla, el script se detiene y no se copia nada.
 _respaldo="$VPS_RUTA.respaldo-$(date +%Y%m%d-%H%M%S)"
-$_ssh "$_destino" "[ -d '$VPS_RUTA' ] && cp -a '$VPS_RUTA' '$_respaldo' || mkdir -p '$VPS_RUTA'"
+$_ssh "$_destino" "if [ -d '$VPS_RUTA' ]; then rsync -a --exclude 'datos/dinamicos/' '$VPS_RUTA/' '$_respaldo/'; else mkdir -p '$VPS_RUTA'; fi"
 rsync -av "${_excluir[@]}" -e "$_ssh" "$_aqui/" "$_destino:$VPS_RUTA/"
 echo "Listo. Respaldo (si había algo): $_respaldo"
