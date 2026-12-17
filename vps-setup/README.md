@@ -10,12 +10,25 @@ Scripts automáticos, uno por paso, para configurar un VPS Ubuntu 24 LTS con:
 | Documento | Para qué sirve |
 |-----------|----------------|
 | `README.md` (este) | Qué hace cada script, cómo usarlos, tests/CI, seguridad y troubleshooting |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Cómo está armado el servidor: stack, directorios, flujo de peticiones, seguridad, mantenimiento |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Despliegue de punta a punta en orden: VPS nuevo → DNS → `install-all` → endurecer → más dominios → base de datos → mantenimiento |
-| [DOMAINS.md](DOMAINS.md) | Cómo queda cada dominio en el servidor, agregar/quitar (`10_A`/`10_B`), DNS (registrador o BIND propio), SSL y mover un dominio |
-| [TOOLS-AND-UTILITIES.md](TOOLS-AND-UTILITIES.md) | Referencia de cada herramienta instalada (Nginx, PHP, Python, BD, Certbot, UFW...) |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Cómo está armado el servidor: stack, directorios, flujo de peticiones, seguridad, mantenimiento |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Despliegue de punta a punta en orden: VPS nuevo → DNS → `install-all` → endurecer → más dominios → base de datos → mantenimiento |
+| [DOMAINS.md](docs/DOMAINS.md) | Cómo queda cada dominio en el servidor, agregar/quitar (`10_A`/`10_B`), DNS (registrador o BIND propio), SSL y mover un dominio |
+| [TOOLS-AND-UTILITIES.md](docs/TOOLS-AND-UTILITIES.md) | Referencia de cada herramienta instalada (Nginx, PHP, Python, BD, Certbot, UFW...) |
 
 `_Garbage/` guarda, sin borrarlo, lo que quedó obsoleto (ver su README).
+
+## 🗂️ Estructura de la carpeta
+
+| Carpeta o archivo | Qué es |
+|---|---|
+| `00-…` a `10_C-…` `.sh`, `install-all.sh`, `remote-run.sh` | Los scripts que se ejecutan (se quedan en la raíz: se llaman por su nombre) |
+| `lib.sh` y `lib/` | La biblioteca compartida, un módulo por tema (código) |
+| `plantillas/` | El texto de los archivos de configuración que se generan (datos estáticos) |
+| `config/` | `vps.env.example`, la plantilla de la configuración de `remote-run.sh`. Tu `vps.env` real va en esta carpeta, junto a los scripts, y está en `.gitignore` (datos propios, nunca en el repo) |
+| `monitoring/` | El script del monitor que se instala en el servidor |
+| `docs/` | La documentación larga (arquitectura, despliegue, dominios, herramientas) |
+| `tests/` | `unidad/` (con stubs), `real/` (herramientas reales), `e2e/` (instalación completa) y `helpers.bash` |
+| `_Garbage/` | Lo obsoleto, conservado |
 
 ## 🎛️ ¿Por qué Webmin y no CloudPanel/cPanel/Virtualmin?
 
@@ -175,7 +188,7 @@ Todo lo que hagas ahí se refleja en los mismos archivos que tocan estos scripts
 | 10_A | `10_A-add-domain.sh` | Agrega un dominio nuevo (landing/php/python/tomcat/marcalibros, `--ssl` y `--port` opcionales) encadenando los scripts anteriores |
 | 10_B | `10_B-remove-domain.sh` | Quita un dominio **archivando** (no borrando) su vhost, sitio y logs |
 | 10_C | `10_C-deploy-app.sh <app> [--repo URL] [--branch RAMA] [--key ARCHIVO]` | Despliega el código de una app PHP o Python **desde git, como el usuario de la app**: la primera vez, con `--repo`; después basta `./10_C-deploy-app.sh <app>` (como un `git pull`). Repo privado: una *deploy key* de solo lectura con `--key` (se copia a una carpeta solo de la app, modo 600; el archivo original no se toca ni se imprime); no admite tokens en la URL. Aparta (no borra) la página de ejemplo, se niega si el repo trae un `.env` o si hay cambios locales sin guardar, instala `requirements.txt` o corre `composer install` (en la raíz de la app o, si el docroot está en una subcarpeta como `<proyecto>/public`, en `<proyecto>/`, que es donde se busca el `composer.json`), y en Python reinicia el servicio y comprueba que queda activo |
-| — | `remote-run.sh` | Desde TU equipo: sube `vps-setup/` por SSH (solo llave) y ejecuta un script en el VPS. Config en `vps.env` (ver `vps.env.example`) |
+| — | `remote-run.sh` | Desde TU equipo: sube `vps-setup/` por SSH (solo llave) y ejecuta un script en el VPS. Config en `vps.env` (ver `config/vps.env.example`) |
 | — | `install-all.sh` | Ejecuta 01 → 02_A..F (+02_J con `--with-webmin`) → 03 → 04 (salvo `--skip-ssl`) → 05 → 07_A → 07_B → 07_D → 07_E en orden y termina corriendo 08. Admite `--dry-run`, `--resume`, `--yes`, `--with-webmin` y `--skip-ssl`. Guarda un log de cada corrida en `~/.local/state/vps-setup/install-all-<fecha>.log` y no deja correr dos a la vez (candado con `flock`) |
 
 Los pasos `02_G`/`02_H`/`02_I` y todos los `06_*` son opcionales e independientes entre sí — instala solo los que necesites. Las notas "requiere X ya hecho" son las únicas excepciones a "cualquier orden": son dependencias reales de software, no de orden de ejecución arbitrario.
@@ -198,7 +211,7 @@ imprime el comando exacto para retomar. Sin `--resume`, una corrida nueva empiez
 0. Al crear el VPS elige la imagen **Ubuntu 24.04 LTS**. `01` se niega a correr en otra versión (Ubuntu 26.04 trae PHP 8.5 y los paquetes `php8.3-*` no existen); `ALLOW_UNSUPPORTED_OS=1` lo salta bajo tu riesgo.
 1. Genera una llave en TU equipo: `ssh-keygen -t ed25519` (la privada nunca sale de tu equipo ni va al repo).
 2. Entra una vez con la contraseña inicial que da el proveedor y autoriza la llave (`ssh-copy-id`), o pásala a `07_C`.
-3. Copia `vps.env.example` a `vps.env` y completa `VPS_HOST`/`VPS_USER`/`VPS_KEY` (`vps.env` está en `.gitignore`).
+3. Copia `config/vps.env.example` a `vps.env` y completa `VPS_HOST`/`VPS_USER`/`VPS_KEY` (`vps.env` está en `.gitignore`).
 4. `./remote-run.sh install-all.sh tudominio.com tu@email.com --dry-run`, y luego sin `--dry-run`.
 5. `./remote-run.sh 07_C-harden-ssh.sh "$(cat ~/.ssh/id_ed25519.pub)"` **después** de comprobar el login con llave desde otra terminal.
 6. `./remote-run.sh 09_A-setup-monitoring.sh <webhook-url>` y `./remote-run.sh 08-healthcheck.sh tudominio.com`.
