@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Api\Endpoints;
 
+use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Datos\AlmacenConfiguracion;
 
@@ -14,7 +15,7 @@ final class AlertasConfigEndpoint
 
     public static function atender(): void
     {
-        Respuestas::despachar([
+        Peticion::despachar([
             'GET' => self::mostrar(...),
             'POST' => self::guardar(...),
         ]);
@@ -34,7 +35,7 @@ final class AlertasConfigEndpoint
 
     private static function guardar(): void
     {
-        $body = Respuestas::cuerpoJson();
+        $body = Peticion::cuerpoJson();
         $almacen = AlmacenConfiguracion::abrir();
 
         if (isset($body['alertas'])) {
