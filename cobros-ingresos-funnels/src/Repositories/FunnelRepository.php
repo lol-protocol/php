@@ -57,75 +57,6 @@ final class FunnelRepository
     }
 
     /**
-     * Lo que vale hoy la cohorte del periodo, por canal de adquisicion: los usuarios cuya visita cae en el rango
-     * (los mismos que cuenta porCanal()) y, de los que se volvieron clientes, lo que cada uno lleva cobrado hasta
-     * hoy, neto de sus notas de credito y en USD a la tasa de cada pago (SegmentacionRepository::cobradoNetoPorClienteSql(),
-     * la misma definicion del LTV por cohorte). No es lo facturado ni lo cobrado EN el periodo: es el valor, a la fecha,
-     * de quienes llegaron en el.
-     *
-     * Cada fila: etiqueta (el canal), visitantes, clientes (los convertidos, como en la tabla de conversion),
-     * con_cliente (los que ademas tienen un cliente enlazado: de ellos sale el ingreso, y son el divisor del LTV),
-     * cobrado_usd, ltv_usd (cobrado por cliente enlazado; null si no hay ninguno) y por_visitante_usd (cobrado entre
-     * visitantes: lo que vale cada visita del canal, sea cliente o no). `total` es lo mismo para todos los canales
-     * juntos (etiqueta null). De mas a menos visitantes y, a igual cantidad, por canal: el orden de porCanal().
-     *
-     * Un convertido sin cliente enlazado (clientes > con_cliente) no tiene ingreso que atribuirle: la pantalla lo avisa.
-     *
-     * @return array{filas: list<array{etiqueta: ?string, visitantes: int, clientes: int, con_cliente: int, cobrado_usd: float, ltv_usd: ?float, por_visitante_usd: ?float}>, total: array{etiqueta: ?string, visitantes: int, clientes: int, con_cliente: int, cobrado_usd: float, ltv_usd: ?float, por_visitante_usd: ?float}}
-     */
-    public function ingresosPorCanal(string $desde, string $hasta): array
-    {
-        $filas = $this->filasEnRango(
-            'SELECT uf.canal AS etiqueta,
-                    COUNT(*) AS visitantes,
-                    COUNT(uf.fecha_conversion) AS clientes,
-                    COUNT(uf.cliente_id) AS con_cliente,
-                    COALESCE(SUM(cobrado.cobrado_usd), 0) AS cobrado_usd
-             FROM usuarios_funnel uf
-             LEFT JOIN (' . SegmentacionRepository::cobradoNetoPorClienteSql() . ') cobrado ON cobrado.cliente_id = uf.cliente_id
-             WHERE uf.fecha_visita BETWEEN :desde AND :hasta
-             GROUP BY uf.canal ORDER BY visitantes DESC, etiqueta',
-            $desde,
-            $hasta
-        );
-
-        $porCanal = [];
-        $visitantes = $clientes = $conCliente = 0;
-        $cobrado = 0.0;
-        foreach ($filas as $fila) {
-            $valores = [
-                'visitantes' => (int) $fila['visitantes'],
-                'clientes' => (int) $fila['clientes'],
-                'con_cliente' => (int) $fila['con_cliente'],
-                'cobrado_usd' => (float) $fila['cobrado_usd'],
-            ];
-            $porCanal[] = ['etiqueta' => (string) $fila['etiqueta']] + self::conPromedios($valores);
-            $visitantes += $valores['visitantes'];
-            $clientes += $valores['clientes'];
-            $conCliente += $valores['con_cliente'];
-            $cobrado += $valores['cobrado_usd'];
-        }
-        $total = ['visitantes' => $visitantes, 'clientes' => $clientes, 'con_cliente' => $conCliente, 'cobrado_usd' => $cobrado];
-
-        return ['filas' => $porCanal, 'total' => ['etiqueta' => null] + self::conPromedios($total)];
-    }
-
-    /**
-     * Le agrega a los totales de un canal lo que se saca de ellos: el LTV (cobrado entre clientes enlazados) y lo que
-     * vale cada visita (cobrado entre visitantes), o null si el divisor es cero.
-     *
-     * @param array{visitantes: int, clientes: int, con_cliente: int, cobrado_usd: float} $valores
-     * @return array{visitantes: int, clientes: int, con_cliente: int, cobrado_usd: float, ltv_usd: ?float, por_visitante_usd: ?float}
-     */
-    private static function conPromedios(array $valores): array
-    {
-        return $valores + [
-            'ltv_usd' => $valores['con_cliente'] > 0 ? $valores['cobrado_usd'] / $valores['con_cliente'] : null,
-            'por_visitante_usd' => $valores['visitantes'] > 0 ? $valores['cobrado_usd'] / $valores['visitantes'] : null,
-        ];
-    }
-
-    /**
      * Cuantos clientes no tienen recorrido en el funnel (se cargaron directo, o antes de que existiera): no estan en
      * ninguna cohorte de visitas y no entran en los ingresos por canal.
      */
@@ -233,39 +164,23 @@ final class FunnelRepository
     }
 
     /**
-     * Cohortes por mes de primera visita: cuantos de cada cohorte convirtieron
-     * a cliente dentro de 0, 1, 2 o 3 meses desde su fecha_visita (acumulado).
+     * Ingresos, clientes y LTV por canal de adquisicion: ver IngresosPorCanal, que lo calcula.
      *
-     * Ademas de m0..m3 cada fila trae meses_cerrados: cuantos meses hay entre su mes y el actual
-     * (0 si es el mes en curso). La columna mN es definitiva solo si meses_cerrados > N (la ventana de N meses
-     * despues de su mes ya termino): una cohorte reciente muestra porcentajes bajos porque su ventana sigue abierta.
+     * @return array{filas: list<array{etiqueta: ?string, visitantes: int, clientes: int, con_cliente: int, cobrado_usd: float, ltv_usd: ?float, por_visitante_usd: ?float}>, total: array{etiqueta: ?string, visitantes: int, clientes: int, con_cliente: int, cobrado_usd: float, ltv_usd: ?float, por_visitante_usd: ?float}}
+     */
+    public function ingresosPorCanal(string $desde, string $hasta): array
+    {
+        return (new IngresosPorCanal())->entre($desde, $hasta);
+    }
+
+    /**
+     * Cohortes por mes de primera visita: ver CohortesDeConversion, que las calcula.
+     *
+     * @return array<int, array<string, mixed>>
      */
     public function cohortes(string $desde, string $hasta): array
     {
-        return $this->filasEnRango(
-            "WITH datos AS (
-                SELECT to_char(fecha_visita, 'YYYY-MM') AS cohorte,
-                       CASE WHEN fecha_conversion IS NULL THEN NULL
-                            ELSE (EXTRACT(YEAR FROM fecha_conversion)::int * 12 + EXTRACT(MONTH FROM fecha_conversion)::int)
-                               - (EXTRACT(YEAR FROM fecha_visita)::int * 12 + EXTRACT(MONTH FROM fecha_visita)::int)
-                       END AS offset_meses
-                FROM usuarios_funnel
-                WHERE fecha_visita BETWEEN :desde AND :hasta
-             )
-             SELECT cohorte,
-                    (EXTRACT(YEAR FROM CURRENT_DATE)::int * 12 + EXTRACT(MONTH FROM CURRENT_DATE)::int)
-                      - (substr(cohorte, 1, 4)::int * 12 + substr(cohorte, 6, 2)::int) AS meses_cerrados,
-                    COUNT(*) AS total,
-                    COUNT(*) FILTER (WHERE offset_meses IS NOT NULL AND offset_meses <= 0) AS m0,
-                    COUNT(*) FILTER (WHERE offset_meses IS NOT NULL AND offset_meses <= 1) AS m1,
-                    COUNT(*) FILTER (WHERE offset_meses IS NOT NULL AND offset_meses <= 2) AS m2,
-                    COUNT(*) FILTER (WHERE offset_meses IS NOT NULL AND offset_meses <= 3) AS m3
-             FROM datos
-             GROUP BY cohorte
-             ORDER BY cohorte",
-            $desde,
-            $hasta
-        );
+        return (new CohortesDeConversion())->entre($desde, $hasta);
     }
 
     /** El recorrido de funnel de un cliente puntual, si entro por ahi (null si es un cliente legacy). */
