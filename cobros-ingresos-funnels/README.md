@@ -736,7 +736,10 @@ src/
                         para que la misma fecha dé siempre los mismos datos (SeedReproducibleTest)
   Tasas/                las tasas de cambio reales: RespuestaDeTasas lee el JSON
                         de una fuente, DescargaDeTasas lo baja (solo https, sin
-                        redirecciones) y ActualizadorDeTasas valida y guarda;
+                        redirecciones) y ActualizadorDeTasas valida y guarda (con
+                        MonedasReemplazadas, que deriva las monedas que otra reemplazó, y
+                        ReexpresionDeTasas, que vuelve a expresar con la primera tasa real las
+                        filas grabadas con la de ejemplo);
                         todo testeado sin salir a la red
   Repositories/Anulable.php  trait con el soft-delete que comparten
                         BoletaRepository y PagoRepository: un unico
