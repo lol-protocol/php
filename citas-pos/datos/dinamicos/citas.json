@@ -1,25 +1,39 @@
 {
-  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). TODAS están sin verificar: no se pudo consultar ninguna edición de dominio público desde el entorno donde se armó este archivo, así que ninguna lleva texto. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md). Las ubicaciones, los años y las variantes de abajo son de memoria o salen de búsquedas web sin abrir la fuente: hay que confirmarlos.",
+  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Dos están verificadas (spa-c1, Bécquer, y spa-c4, Darío): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. Las otras cuatro siguen sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
   "citas": [
     {
       "id": "spa-c1",
       "idioma": "spa",
-      "texto": null,
+      "texto": "¿Qué es poesía? dices mientras clavas\nEn mi pupila tu pupila azul;",
       "autor": "Gustavo Adolfo Bécquer",
       "fallecimiento": 1870,
       "obra": "Rimas",
-      "ubicacion": "Rima XXI, primeros versos",
-      "edicion": null,
-      "fuentes": [],
-      "dominio_publico": "Fallecido en 1870: de dominio público aun con vida+100. Falta elegir una edición que también lo sea.",
+      "ubicacion": "Rima XXI, versos 1 y 2 (la rima entera tiene 23 palabras, más que el máximo de 20)",
+      "edicion": "Obras de Gustavo A. Bécquer, tomo segundo, Madrid, Imprenta de T. Fortanet, 1871 (primera edición de las Rimas), p. 270",
+      "fuentes": [
+        {
+          "nombre": "LiederNet Archive: texto de la Rima XXI cotejado con la edición de 1871 (tomo segundo, p. 270), con las variantes de la de 1885 en los versos 3 y 4",
+          "url": "https://www.lieder.net/lieder/get_text.html?TextId=80660",
+          "consultada": "2026-12-17",
+          "coincide": true,
+          "nota": "No se vio el escaneo de 1871: el texto de la base sale de esta transcripción, que dice haberlo cotejado con esa edición."
+        },
+        {
+          "nombre": "archive.org: OCR del escaneo de Rimas de Gustavo A. Bécquer, Nueva York, D. Appleton y Compañía, 1897 (rimas00bcgoog)",
+          "url": "https://archive.org/details/rimas00bcgoog",
+          "consultada": "2026-12-17",
+          "coincide": true,
+          "nota": "El OCR da «¿QUÉ es poesía ? dices mientras clavas / En mi pupila tu pupila azul ;»: la versalita de la primera palabra y el espacio antes de «?» y «;» son de la tipografía, y la capitular sale con basura de OCR. El escaneo de 1891 (rimas01bcgoog, San Francisco, The History Company) da las mismas palabras, con un punto suelto tras «dices» que parece ruido del OCR."
+        }
+      ],
+      "dominio_publico": "Fallecido en 1870 y edición de 1871: de dominio público aun con vida+100.",
       "tema": ["color", "palabras"],
-      "etiquetas": null,
-      "estado": "sin-verificar",
-      "por_comprobar": [
-        "Variantes halladas el 2026-11-30 en la Rima XXI (sin fijar aún una edición base): la edición de 1885 en es.wikisource.org dice «¿Qué es poesía? dices mientras clavas / En mi pupila tu pupila azul; / ¿Qué es poesía? ¿Y tú me lo preguntas? / Poesía... eres tú.» (con la errata «proguntas» en la transcripción); la de 1925 en es.wikisource.org y los escaneos de 1891 y 1897 en archive.org (rimas01bcgoog y rimas00bcgoog) terminan «¡Poesía... eres tú!»; el ítem gustavoadolfobecquerrimas de archive.org, que quien lo subió fechó «1871» pero cuyo texto es el de un libro electrónico moderno (sin portada, imprenta ni año de edición, así que esa fecha no se puede comprobar y no sirve de edición base), escribe «—¿Qué es poesía?, dices, mientras clavas» y «¡Qué es poesía! ¿Y tú me lo preguntas?». Hay que elegir la edición base, copiar su puntuación de un escaneo y que una segunda fuente de otro sitio la confirme.",
-        "El texto exacto de los primeros versos y su puntuación: hay variantes entre ediciones.",
-        "Una edición de dominio público como base (las Rimas se publicaron tras su muerte).",
-        "Cuántos versos entran en la cita (debe quedar entre 6 y 20 palabras)."
+      "etiquetas": [["¿", "PUNCT"], ["Qué", "PRON"], ["es", "AUX"], ["poesía", "NOUN"], ["?", "PUNCT"], ["dices", "VERB"], ["mientras", "SCONJ"], ["clavas", "VERB"], ["En", "ADP"], ["mi", "DET"], ["pupila", "NOUN"], ["tu", "DET"], ["pupila", "NOUN"], ["azul", "ADJ"], [";", "PUNCT"]],
+      "etiquetado": "A mano por Claude (asistente de IA) el 2026-12-17, con las convenciones de docs/GUIA-REVISION.md. Sin revisión humana todavía.",
+      "estado": "verificada",
+      "notas": [
+        "Los versos 3 y 4 cambian entre ediciones (1871: «¡Qué es poesía! ¿Y tú me le preguntas? / Poesía... eres tú!»; 1885: «¿Y tú me lo preguntas? / Poesía... eres tú.»; 1891 y 1897: «¿Qué es poesía? ¿Y tú me lo preguntas?»). Por eso la cita se queda en los dos primeros, que dicen lo mismo en todas.",
+        "La edición «del monumento» (Obras escogidas, hacia 1912; Project Gutenberg n.º 53552) pone rayas de diálogo: «--¿Qué es poesía?--dices mientras clavas / En mi pupila tu pupila azul;--». No se usó como base."
       ]
     },
     {
@@ -39,7 +53,8 @@
       "por_comprobar": [
         "Hay variantes entre ediciones en esta estrofa: una búsqueda web mostró «en junio como en enero» y «en julio como en enero». Hay que decidir con la edición de 1891.",
         "La puntuación y las mayúsculas de la estrofa.",
-        "Que la estrofa completa quede entre 6 y 20 palabras."
+        "Que la estrofa completa quede entre 6 y 20 palabras.",
+        "Búsqueda del 2026-12-17 sin resultado legible: el OCR de las Obras de Martí editadas por Gonzalo de Quesada en archive.org (mart04quesgoog, mart05quesgoog) no deja buscar dentro; Granos de oro (Project Gutenberg n.º 43861) no trae este poema; LiederNet tiene la estrofa (TextId=67916) pero la herramienta de lectura no devolvió el texto. Falta un escaneo de 1891, o de una edición antigua, que se pueda leer."
       ]
     },
     {
@@ -60,26 +75,45 @@
         "Si el primer verso lleva tilde en «Éste»: unas ediciones lo escriben con ella y otras sin ella.",
         "La puntuación del cuarteto.",
         "Edición base antigua (por ejemplo, la de Inundación castálida, 1689) y que no sea una edición crítica moderna.",
-        "Que el cuarteto entero (una sola oración) quede entre 6 y 20 palabras."
+        "Que el cuarteto entero (una sola oración) quede entre 6 y 20 palabras.",
+        "Hallado el 2026-12-17: el primer cuarteto tiene unas 21 palabras y dos contracciones «del» (el piloto evita contracciones), así que tal cual no cabe. Hay que elegir otro fragmento: el último terceto («es una necia diligencia errada, / es un afán caduco y, bien mirado, / es cadáver, es polvo, es sombra, es nada», 20 palabras, sin contracciones) cabe, pero pierde el tema del color.",
+        "Fuentes revisadas el 2026-12-17: el escaneo de Poemas de la única poetisa americana (Valencia, Antonio Bordazar, 1709; archive.org, poemasdelaunicap00juan) tiene el soneto en la p. 24, pero su OCR es muy ruidoso («ESte que ves , engaño colorido,», «es cadáver, es polvo, es lombra, es nada»); las Obras selectas de Juan León Mera (Quito, 1873; Project Gutenberg n.º 74087) no lo traen. Falta leer el escaneo a ojo y una segunda fuente de otro sitio."
       ]
     },
     {
       "id": "spa-c4",
       "idioma": "spa",
-      "texto": null,
+      "texto": "Juventud, divino tesoro,\nya te vas para no volver!",
       "autor": "Rubén Darío",
       "fallecimiento": 1916,
       "obra": "Cantos de vida y esperanza (1905): «Canción de otoño en primavera»",
-      "ubicacion": "Primeros dos versos",
-      "edicion": null,
-      "fuentes": [],
-      "dominio_publico": "Fallecido en 1916: de dominio público aun con vida+100. Falta elegir una edición que también lo sea.",
+      "ubicacion": "Versos 1 y 2",
+      "edicion": "Cantos de vida y esperanza, Los cisnes y otros poemas, volumen VII de las obras completas, ilustraciones de Enrique Ochoa, Madrid, Editorial Mundo Latino (Imp. de Ramona Velasco), sin año en la portada transcrita",
+      "fuentes": [
+        {
+          "nombre": "Project Gutenberg n.º 50341 (la edición de Mundo Latino), en el espejo GITenberg de GitHub",
+          "url": "https://github.com/GITenberg/Cantos-de-Vida-y-Esperanza-Los-Cisnes-y-otros-poemas-Obras-Completas-Vol-VII_50341",
+          "consultada": "2026-12-17",
+          "coincide": true,
+          "extracto": "fuentes/spa-c4-gutenberg-50341.txt",
+          "nota": "Leído del archivo 50341-8.txt en el commit 61efe099f56535ab55916793b7d943b1ddd0bc52; el extracto guarda su SHA-256."
+        },
+        {
+          "nombre": "archive.org: OCR del escaneo de Eleven Poems of Rubén Darío, Nueva York y Londres, G. P. Putnam's Sons, 1916 (edición bilingüe de la Hispanic Society of America; elevenpoems00daruoft)",
+          "url": "https://archive.org/details/elevenpoems00daruoft",
+          "consultada": "2026-12-17",
+          "coincide": true,
+          "nota": "Da los mismos dos versos, también sin el «¡» de apertura."
+        }
+      ],
+      "dominio_publico": "Fallecido en 1916: de dominio público aun con vida+100. Las dos ediciones consultadas son anteriores a 1930.",
       "tema": ["juventud", "tiempo"],
-      "etiquetas": null,
-      "estado": "sin-verificar",
-      "por_comprobar": [
-        "El texto exacto de los dos primeros versos, con sus signos de exclamación y su puntuación.",
-        "La edición de 1905 como base."
+      "etiquetas": [["Juventud", "NOUN"], [",", "PUNCT"], ["divino", "ADJ"], ["tesoro", "NOUN"], [",", "PUNCT"], ["ya", "ADV"], ["te", "PRON"], ["vas", "VERB"], ["para", "ADP"], ["no", "ADV"], ["volver", "VERB"], ["!", "PUNCT"]],
+      "etiquetado": "A mano por Claude (asistente de IA) el 2026-12-17, con las convenciones de docs/GUIA-REVISION.md. Sin revisión humana todavía.",
+      "estado": "verificada",
+      "notas": [
+        "Las dos fuentes escriben el segundo verso sin «¡» de apertura («ya te vas para no volver!»), y se copia así. En la cuarta estrofa el estribillo vuelve como «ya te vas para no volver...!».",
+        "No se pudo consultar la primera edición (Madrid, 1905): no hay escaneo legible en archive.org. Si alguien la coteja y difiere, se anota aquí."
       ]
     },
     {
@@ -99,7 +133,8 @@
       "por_comprobar": [
         "Que los versos 13 y 14 sean los que se cree y su texto exacto: el soneto se publicó tras su muerte y circulan versiones distintas.",
         "Una edición antigua o de dominio público como base, no una edición crítica moderna.",
-        "Que los dos versos juntos queden entre 6 y 20 palabras."
+        "Que los dos versos juntos queden entre 6 y 20 palabras.",
+        "Fuentes revisadas el 2026-12-17: el soneto está en El Parnaso español (escaneos de 1660, Pablo de Val, y de 1668, Melchor Sánchez, en archive.org: elparnassoespano00quev y elparnasoespanol00quev, pp. 206 y 200), pero el OCR del último verso sale roto («Polvo fernán,mas polvo enamorado») y el verso 13 no aparece. LiederNet (TextId=61596) lo da como el n.º 227 del Parnaso de 1648, pero la herramienta de lectura no devolvió el texto. Las cien mejores poesías de Menéndez Pelayo (Project Gutenberg n.º 65880) no lo traen. Falta leer un escaneo a ojo y una segunda fuente de otro sitio."
       ]
     },
     {
@@ -119,7 +154,9 @@
       "por_comprobar": [
         "En qué jornada y escena está el pasaje y su texto exacto.",
         "La puntuación y la ortografía de la edición base (hay ediciones modernizadas).",
-        "Una edición antigua o de dominio público como base."
+        "Una edición antigua o de dominio público como base.",
+        "Hallado el 2026-12-17: el Teatro selecto de Calderón (Madrid, Biblioteca Clásica, 1881, tomo 1; Project Gutenberg n.º 54436, leído en el espejo GITenberg de GitHub) cierra el monólogo con «¿Qué es la vida? Un frenesí: / ¿Qué es la vida? Una ilusion, / Una sombra, una ficcion, / Y el mayor bien es pequeño; / Que toda la vida es sueño, / Y los sueños sueños son.» Los dos últimos versos (11 palabras) servirían de cita.",
+        "La segunda fuente que se encontró (LiederNet, sin edición declarada) dice «que toda la vida es sueño, / y los sueños, sueños son.»: las mismas palabras con otra coma y otras mayúsculas, así que no confirma la puntuación de 1881. Falta una segunda edición antigua de otro sitio (las de Hartzenbusch, 1881, y la suelta de 1726 en archive.org no se pudieron leer)."
       ]
     }
   ]

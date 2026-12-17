@@ -1,6 +1,6 @@
 # Criterios: qué citas usar
 
-Qué cita entra, en qué idioma, de quién y con qué comprobaciones. **Ninguna cita está verificada todavía**: los autores de abajo son candidatos a investigar, y este documento no contiene el texto de ninguna cita.
+Qué cita entra, en qué idioma, de quién y con qué comprobaciones. **Dos citas del piloto están verificadas** (ver «Estado actual» más abajo); los autores de abajo siguen siendo candidatos a investigar, y este documento no contiene el texto de ninguna cita.
 
 ## Resumen
 
@@ -161,4 +161,4 @@ El validador **no comprueba que el texto coincida con la fuente**: eso lo hace u
 5. Se rellena `texto`, `edicion`, `fuentes` y `ubicacion` exacta, y solo entonces el estado pasa a `verificada`.
 6. Después, el revisor de ese idioma firma `cita` en `datos/dinamicos/revisiones.csv`.
 
-**Estado actual (26 de octubre de 2026):** las 6 candidatas del piloto están `sin-verificar` y sin texto, porque desde el entorno donde se armó esto no se pudo abrir ninguna edición de dominio público (la política de red bloquea Wikisource, Project Gutenberg y la Biblioteca Virtual Miguel de Cervantes). El texto de las citas **no se escribió de memoria** para no dar por buena una cita sin comprobar.
+**Estado actual (17 de diciembre de 2026):** `spa-c1` (Bécquer, Rima XXI, versos 1 y 2) y `spa-c4` (Darío, «Canción de otoño en primavera», versos 1 y 2) están `verificada`: su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio, y cada ficha anota las dos. Sus etiquetas las puso Claude (un asistente de IA) y nadie las ha revisado: no se publican hasta que una persona firme `cita` y `etiquetas` en `revisiones.csv` (el revisor automático da `dudoso` en el texto porque falta un extracto guardado de la segunda fuente). Las otras 4 siguen `sin-verificar` y sin texto; su `por_comprobar` dice qué se encontró y qué falta. El texto de las citas **no se escribió de memoria**: Wikisource y la Biblioteca Virtual Miguel de Cervantes siguen sin abrirse desde el entorno de trabajo, y se usaron Project Gutenberg (por su espejo GITenberg en GitHub), los escaneos de archive.org y LiederNet.
