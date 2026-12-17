@@ -31,7 +31,7 @@ function correr_ejecutar_sh(string $raiz, array $args): array
     $corrida = ejecutar_proceso(
         array_merge(['timeout', '30', 'bash', "$tmp/ejecutar.sh"], $args),
         $tmp,
-        ['PATH' => "$tmp/bin:" . getenv('PATH'), 'LLAMADAS' => "$tmp/llamadas.log"]
+        ['PATH' => "$tmp/bin:" . getenv('PATH'), 'LLAMADAS' => "$tmp/llamadas.log", 'ESPERAR_SERVICIOS' => '0']
     );
 
     $llamadas = is_file("$tmp/llamadas.log") ? file("$tmp/llamadas.log", FILE_IGNORE_NEW_LINES) : [];
