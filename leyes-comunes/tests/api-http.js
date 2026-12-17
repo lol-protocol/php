@@ -61,8 +61,8 @@ export function defineApiHttp({ get, root, skip, live, P }) {
     try {
       cpSync(join(root, "api.php"), join(broken, "api.php"));
       cpSync(join(root, "api"), join(broken, "api"), { recursive: true });
-      mkdirSync(join(broken, P.bundleKey), { recursive: true });
-      writeFileSync(join(broken, P.bundleKey, "index.json"), "not json at all\n");
+      mkdirSync(join(broken, P.bundleKey, "built"), { recursive: true });
+      writeFileSync(join(broken, P.bundleKey, "built", "index.json"), "not json at all\n");
       server = await startPhpServer(broken);
       const head = await get(server, `action=${P.bundleKey}`, { method: "HEAD" });
       const etag = head.headers.get("etag");

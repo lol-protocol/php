@@ -186,7 +186,7 @@ Las preguntas para esa reunión, reunidas y ordenadas, están en
   y opiniones políticas, entre otros.
 - **Ley 21.719**: reemplaza el régimen de la 19.628 con más obligaciones y una
   agencia fiscalizadora. Rige desde el 1 de diciembre de 2026 según las fuentes
-  reunidas en `privacy-laws/countries/cl/`; hay que confirmar con el abogado lo
+  reunidas en `privacy-laws/countries/built/cl/`; hay que confirmar con el abogado lo
   que exige a una plataforma con fichas de personas vivas.
 
 ## En una frase

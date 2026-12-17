@@ -5,8 +5,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-/** ctx: what is each module's own (DATA_DIR, TRANSLATED_FIELDS, TRANSLATION_LANGS, buildArtifacts, loadAndValidate, translatableValues, translationDictionaries, translationFile, validateTranslations, coverage, missing, importedRows, pruned). */
-export function defineTranslations({ DATA_DIR, TRANSLATED_FIELDS, TRANSLATION_LANGS, buildArtifacts, loadAndValidate, translatableValues, translationDictionaries, translationFile, validateTranslations, coverage, missing, importedRows, pruned }) {
+/** ctx: what is each module's own (BUILT_DIR, TRANSLATED_FIELDS, TRANSLATION_LANGS, buildArtifacts, loadAndValidate, translatableValues, translationDictionaries, translationFile, validateTranslations, coverage, missing, importedRows, pruned). */
+export function defineTranslations({ BUILT_DIR, TRANSLATED_FIELDS, TRANSLATION_LANGS, buildArtifacts, loadAndValidate, translatableValues, translationDictionaries, translationFile, validateTranslations, coverage, missing, importedRows, pruned }) {
   const loaded = loadAndValidate();
   const { records } = loaded;
   const sample = [...translatableValues(records)][0];
@@ -44,7 +44,7 @@ export function defineTranslations({ DATA_DIR, TRANSLATED_FIELDS, TRANSLATION_LA
     for (const lang of TRANSLATION_LANGS) {
       const published = (() => {
         try {
-          return JSON.parse(readFileSync(join(DATA_DIR, translationFile(lang)), "utf-8"));
+          return JSON.parse(readFileSync(join(BUILT_DIR, translationFile(lang)), "utf-8"));
         } catch {
           return null;
         }
@@ -71,7 +71,7 @@ export function defineTranslations({ DATA_DIR, TRANSLATED_FIELDS, TRANSLATION_LA
   });
 
   test("the translations command rejects an unknown language", () => {
-    const bad = spawnSync(process.execPath, [join(DATA_DIR, "..", "scripts", "translations.js"), "--import=xxx"], { encoding: "utf-8" });
+    const bad = spawnSync(process.execPath, [join(BUILT_DIR, "..", "..", "scripts", "translations.js"), "--import=xxx"], { encoding: "utf-8" });
     assert.equal(bad.status, 2);
     assert.match(bad.stderr, /language must be one of/);
   });

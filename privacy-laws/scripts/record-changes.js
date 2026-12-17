@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Appends what changed in the master CSV to countries/changes.csv (the per-row history shown on the country card).
+// Appends what changed in the master CSV to countries/source/changes.csv (the per-row history shown on the country card).
 //
 //   npm run changes                         compare with the last commit (HEAD)
 //   npm run changes -- --since=origin/master compare with another git revision

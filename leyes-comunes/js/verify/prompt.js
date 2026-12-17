@@ -19,7 +19,7 @@ function promptFor(dir, texts, project) {
 You check values of a laws dataset against page texts already downloaded to disk. No web access is needed or allowed.
 
 - Task files: ${dir}/tasks/<code>.json (country code, and the list of {law, field, current} values currently marked unconfirmed).
-- Downloaded pages: ${texts}/<folder of the module>/<code>/texts/ (lower-case code). index.json maps each .md file to its law ("law", which ends with the dataset field in parentheses when the page backs one field) and its "source" URL. Entries with status "error" or "skipped" have no text.
+- Downloaded pages: ${texts}/<folder of the module>/cache/<code>/texts/ (lower-case code). index.json maps each .md file to its law ("law", which ends with the dataset field in parentheses when the page backs one field) and its "source" URL. Entries with status "error" or "skipped" have no text.
 - Read the .md files with Grep/Read. For EACH value look in the texts of that law: if a page supports the current value or lets you correct it, write the supported value (English, concise, at most 220 characters, with article or section numbers only when the text gives them; translate if the text is not English).
 
 Rules
