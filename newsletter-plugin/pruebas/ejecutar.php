@@ -73,6 +73,8 @@ prueba('tabla sin registro', falla(new TablasDelModelo(), base(['docs/06-ley-217
 prueba('término obsoleto', falla(new TerminosObsoletos(), base(['docs/01-politicas.md' => "usa `sensitive_event_familiar` aquí\n"]), 'sensitive_event_familiar'));
 prueba('término obsoleto permitido al contar el reemplazo', (new TerminosObsoletos())->ejecutar(base(['docs/01-politicas.md' => "`sensitive_event_familiar` se reemplaza por otra\n"]))->esOk());
 
+prueba('término obsoleto: sistema existente', falla(new TerminosObsoletos(), base(['docs/01-politicas.md' => "se apoya en el sistema existente\n"]), 'sistema existente'));
+
 // Abiertas
 prueba('abierta sin citar', falla(new AbiertasCoherentes(), base(['docs/00-inconsistencias.md' => "| 1 | a | Propuesta |\n| 2 | b | Propuesta |\n\n- Quedan abiertas: la 2.\n"]), 'fila 1'));
 prueba('cerrada citada', falla(new AbiertasCoherentes(), base(['docs/00-inconsistencias.md' => "| 1 | a | Resuelta |\n\n- Quedan abiertas: la 1.\n"]), 'ya no está abierta'));
