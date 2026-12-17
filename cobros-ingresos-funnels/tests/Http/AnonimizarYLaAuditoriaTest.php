@@ -157,4 +157,71 @@ final class AnonimizarYLaAuditoriaTest extends HttpTestCase
         self::assertStringContainsString('para ' . self::NOMBRE . ':', $delHomonimo, 'el homonimo conserva lo suyo');
         self::assertSame(self::NOMBRE, (new ClienteRepository())->porId($homonimo)['nombre'] ?? null);
     }
+
+    /** Un cliente de prueba (con su auditoria y lo que se le cargue) que se borra al terminar. */
+    private function otroCliente(string $nombre): int
+    {
+        $id = (new ClienteRepository())->crear([
+            'nombre' => $nombre, 'email' => 'otro-' . uniqid() . '@example.com', 'segmento' => 'general', 'fecha_alta' => '2020-01-01',
+            'pais_codigo' => 'AR', 'ciudad' => 'Salta', 'idioma' => 'Espanol', 'genero' => 'No especifica',
+            'fecha_nacimiento' => date('Y-m-d', strtotime('-40 years')),
+        ]);
+        $this->alTerminar(static function () use ($id): void {
+            $db = Database::connection();
+            $db->exec("DELETE FROM auditoria WHERE (entidad = 'cliente' AND entidad_id = {$id})
+                OR (entidad = 'pago' AND entidad_id IN (SELECT id FROM pagos WHERE cliente_id = {$id}))
+                OR (entidad = 'boleta' AND entidad_id IN (SELECT id FROM boletas WHERE cliente_id = {$id}))");
+            $db->exec("DELETE FROM pagos WHERE cliente_id = {$id}");
+            $db->exec("DELETE FROM boletas WHERE cliente_id = {$id}");
+            $db->exec("DELETE FROM clientes WHERE id = {$id}");
+        });
+
+        return $id;
+    }
+
+    /** Un anticipo (pago sin boleta) de $monto del cliente, por la pantalla: es lo que escribe la entrada «Pago #N de NOMBRE: ...». */
+    private function anticipoDe(int $cliente, string $monto): void
+    {
+        $this->assertStatus(302, $this->enviar("page=pago-nuevo&cliente_id={$cliente}", [
+            'cliente_id' => $cliente, 'boleta_id' => '', 'monto' => $monto, 'fecha_pago' => '2020-02-10', 'metodo' => 'tarjeta',
+        ]));
+    }
+
+    private function detalleDelPagoDe(int $cliente): string
+    {
+        return (string) Database::connection()->query(
+            "SELECT a.detalle FROM auditoria a JOIN pagos p ON a.entidad = 'pago' AND a.entidad_id = p.id AND a.accion = 'crear' WHERE p.cliente_id = {$cliente}"
+        )->fetchColumn();
+    }
+
+    /** El nombre solo se reemplaza en su sitio exacto del texto: un cliente que se llama «Pago» no rompe el «Pago #N» del principio. */
+    public function testUnNombreQueEsUnaPalabraDelTextoNoRompeLaEntrada(): void
+    {
+        $pago = $this->otroCliente('Pago');
+        $this->anticipoDe($pago, '12.00');
+        self::assertStringStartsWith('Pago #', $this->detalleDelPagoDe($pago));
+
+        (new AnonimizacionRepository())->anonimizarYAuditar($pago, 'prueba');
+
+        $detalle = $this->detalleDelPagoDe($pago);
+        self::assertStringStartsWith('Pago #', $detalle, 'el principio del texto sigue siendo el de siempre');
+        self::assertStringContainsString(' de ' . AnonimizacionRepository::nombreAnonimo($pago) . ': ', $detalle);
+        self::assertStringNotContainsString(AnonimizacionRepository::nombreAnonimo($pago) . ' #', $detalle, 'no se reemplazo la palabra suelta');
+    }
+
+    /** Deshacer a uno no puede devolverle el nombre a otro que sigue anonimizado. */
+    public function testDeshacerUnClienteNoDevuelveElNombreDeOtroQueSigueAnonimizado(): void
+    {
+        $otro = $this->otroCliente('Zoe Sigueanonima');
+        $this->anticipoDe($otro, '7.00');
+        $this->cargarTodo();
+
+        $repo = new AnonimizacionRepository();
+        $repo->anonimizarYAuditar($otro, 'prueba');
+        $repo->anonimizarYAuditar($this->clienteId, 'prueba');
+        $repo->deshacerYAuditar($this->clienteId, 'prueba');
+
+        self::assertStringNotContainsString('Zoe', $this->detalleDelPagoDe($otro), 'el otro sigue anonimizado: su auditoria tambien');
+        self::assertStringContainsString(self::NOMBRE, implode(' ', array_column($this->auditoriaDelCliente(), 'detalle')), 'el que se deshizo recupera la suya');
+    }
 }
