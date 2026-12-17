@@ -712,7 +712,8 @@ src/
                       HistorialDeTasasRepository (el historial de las tasas de cambio) y
                       AnonimizacionRepository (anonimizar a un cliente y deshacerlo),
                       FunnelRepository (conversión por etapa, canal, país, género y edad;
-                      ingresos por canal) y
+                      sus ingresos por canal y sus cohortes los calculan IngresosPorCanal y
+                      CohortesDeConversion, que él expone) y
                       SegmentacionRepository (top país/ciudad/idioma/género/edad,
                       LTV por cohorte; su `cobradoNetoPorClienteSql()` es la única definición
                       de «cobrado» de un cliente, que usan el LTV y los ingresos por canal)
