@@ -11,7 +11,7 @@ errores y `php -l` limpio en todos los archivos. Se encontró **un** error (C1) 
 - ✅ **D1** · `00-LEEME.md` · pasos de Windows al VPS, con los datos que faltan marcados `<COMPLETAR_...>`.
 - ✅ **D2** · `00-CONTEXTO_IA.md` · stack, arquitectura, decisiones, dependencias y comandos, para otra IA.
 - ✅ **D3** · `deploy/desplegar-vps.sh` · copia el proyecto al VPS. Sin `--aplicar` solo simula; con él respalda el
-	destino (`.tar.gz` comprobado) y copia con `rsync`, sin `--delete`; no toca `.env`, `vendor/` ni `respaldos/`.
+	destino (`.tar.gz` comprobado) y copia con `rsync`, sin `--delete`; no toca `.env`, `vendor/` ni `datos/dinamicos/`.
 - ✅ **D4** · `02-PENDIENTES.md` · lo que queda, con prioridad.
 
 ## Cómo se comprobó
@@ -32,10 +32,25 @@ errores y `php -l` limpio en todos los archivos. Se encontró **un** error (C1) 
 ## Lo que NO se pudo comprobar
 - Ubuntu 26.04 y PHP 8.5: esta sesión corre Ubuntu 24.04 con PHP 8.3.
 - Un despliegue en un VPS real (el script solo se probó contra carpetas locales).
-- Aparte: `../CLAUDE.md` dice que cobros fija PHPStan 2.3.1, pero `composer.lock` trae 2.4.0. Es un archivo
-	compartido de la raíz y va en un PR chico y aparte: no se tocó aquí.
+- Aparte: `../CLAUDE.md` decía que cobros fija PHPStan 2.3.1, pero `composer.lock` trae 2.4.0. (Resuelto después:
+	`CLAUDE.md` ya dice 2.4.0.)
 
 ## Revisión y modularización (controladores)
 - ♻️ **M1** · `PagosController` (327 → 222 líneas) y `BoletasController` (314 → 232): lo que hacían bajo candado y en transacción pasa a `src/Operaciones/` (`RegistroDePago`, `EdicionDePago`, `AnulacionDePago`, `EdicionDeBoleta`, `AnulacionDeBoleta`). Mismo orden de candados (pago y luego boleta) y mismos mensajes.
 - ♻️ **M2** · `ClientesController` (322 → 254): la cadena de validación del alta pasa a `Dominio/ReglasDeCliente::errorDelAlta()`, una función pura; ahí también viven las constantes y los chequeos de género, segmento, idioma y fecha de nacimiento (antes estáticos del controlador). `ClientesControllerTest` pasa a `ReglasDeClienteTest` y gana siete pruebas del alta.
+
+## Segunda pasada del pulido (17-dic-2026)
+Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. Seis hallazgos, todos aplicados:
+- ✅ **C1** · `deploy/desplegar-vps.sh` · el `.tar.gz` de respaldo previo traía el `.env` y los volcados de la base y
+	quedaba en `644` dentro de una carpeta `755` (legible por otros usuarios del VPS). Ahora la carpeta es `700`,
+	el tar `600`, y no incluye `datos/dinamicos/respaldos` (ya tienen su rotación).
+- ✅ **C2** · `deploy/desplegar-vps.sh` y `00-LEEME.md` · el script excluía `/respaldos` (la ruta anterior a mover los respaldos
+	a `datos/dinamicos/`) y copiaba al VPS los volcados de desarrollo; ahora excluye `/datos/dinamicos`. El LÉEME empaqueta
+	con `tar` excluyendo `vendor/`, `.env` y los volcados, en vez de `scp -r`.
+- ✅ **C3** · `02-PENDIENTES.md` · el ítem de `pendientesDePurga()` decía que no tenía llamadores; lo llama `EstadoDelSistema`.
+- ✅ **C4** · `02-PENDIENTES.md` · el número de pruebas (ya no se cita uno que envejece) y los pendientes que faltaban.
+- ✅ **C5** · `00-CONTEXTO_IA.md` · la arquitectura nombra las carpetas de `src/` por tema y `datos/`.
+- ✅ **C6** · `00-LEEME.md` · dónde va la clave de la base (la app también lee un `.env`).
+- 🧪 `tests/Unit/DespliegueTest.php` prueba el script con `rsync` real contra carpetas temporales (permisos del respaldo,
+	qué trae, qué no se copia); se omite si falta `rsync`.
 
