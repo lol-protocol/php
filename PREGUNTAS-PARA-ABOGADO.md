@@ -11,7 +11,7 @@
 >
 > Preparada el **23 de octubre de 2026**. La Ley 21.719 rige desde el
 > **1 de diciembre de 2026** según las fuentes del repositorio
-> (`privacy-laws/countries/cl/`): ese día faltaban 39 días. Esas fuentes son un
+> (`privacy-laws/countries/built/cl/`): ese día faltaban 39 días. Esas fuentes son un
 > resumen de un tercero (`confidence: medium`, revisado el 14 de octubre de 2026),
 > no el texto de la ley: la primera pregunta es si la fecha y las obligaciones
 > son esas.
