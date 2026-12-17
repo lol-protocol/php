@@ -9,9 +9,13 @@ Hace falta Windows 10 u 11 (ya traen `ssh` y `scp` en PowerShell) y un VPS con U
 Lo que está entre `<COMPLETAR_...>` lo ponés vos.
 
 1. 🖥️ Abrí **PowerShell** en la carpeta que contiene `cobros-ingresos-funnels`.
-2. 📦 Subí el proyecto a una carpeta de paso:
-	`scp -r .\cobros-ingresos-funnels <COMPLETAR_USUARIO>@<COMPLETAR_IP_DEL_VPS>:/tmp/cobros-nuevo`
-3. 🔌 Entrá al servidor: `ssh <COMPLETAR_USUARIO>@<COMPLETAR_IP_DEL_VPS>`
+2. 📦 Empaquetá el proyecto **sin** `vendor/`, `.env`, `.git` ni volcados de respaldo, y subilo:
+	`tar --exclude=vendor --exclude=.env --exclude=.git --exclude=datos/dinamicos -czf cobros-nuevo.tar.gz cobros-ingresos-funnels`
+	`scp .\cobros-nuevo.tar.gz <COMPLETAR_USUARIO>@<COMPLETAR_IP_DEL_VPS>:/tmp/`
+	(`tar` y `scp` ya vienen en Windows 10 y 11; el `tar` de Windows no se probó en esta revisión)
+3. 🔌 Entrá al servidor y desempaquetá:
+	`ssh <COMPLETAR_USUARIO>@<COMPLETAR_IP_DEL_VPS>`
+	`mkdir -p /tmp/cobros-nuevo && tar -xzf /tmp/cobros-nuevo.tar.gz -C /tmp/cobros-nuevo --strip-components=1`
 4. 🔎 **Simulá** (no escribe nada):
 	`cd /tmp/cobros-nuevo && bash deploy/desplegar-vps.sh --destino=<COMPLETAR_RUTA_EN_EL_VPS>`
 	(con `bash` porque Windows no guarda el permiso de ejecución; si dice `\r: command not found`, corré antes
@@ -24,8 +28,9 @@ Lo que está entre `<COMPLETAR_...>` lo ponés vos.
 	`php bin/comprobar_acceso.php https://<COMPLETAR_DOMINIO>` → tiene que decir `PROTEGIDO`.
 8. ⏰ Instalá los crons (`deploy/cobros.cron`) y mirá `php bin/estado.php`: cinco filas en `OK`.
 
-La clave de la base (`DB_PASSWORD`) **no va en ningún archivo del proyecto**: va en el pool de PHP-FPM o,
-con `vps-setup/`, en el `.env` del servidor. El script de despliegue nunca toca el `.env` de la carpeta del proyecto.
+La clave de la base (`DB_PASSWORD`) **no va en git ni en el paquete que subís**: va en el pool de PHP-FPM o en un
+`.env` del servidor, con permisos `600` (la app lo lee de `<proyecto>/.env`, de la carpeta de arriba o de la ruta de
+`APP_ENV_FILE`; con `vps-setup/` lo deja el propio script). El script de despliegue nunca toca el `.env` del destino.
 
 ## ⚠️ Ojo
 
