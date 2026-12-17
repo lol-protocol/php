@@ -20,27 +20,42 @@ final class SeedReproducibleTest extends TestCase
     /** Fuentes de azar (o de tiempo) que mt_srand() no controla. */
     private const NO_SEMBRABLES = ['random_int', 'random_bytes', 'uniqid', 'lcg_value', 'openssl_random_pseudo_bytes', 'microtime', 'hrtime'];
 
-    private static function codigoDelSeed(): string
+    /**
+     * El script y todo lo que carga para generar los datos (src/Desarrollo/): si el azar se mudara a una clase
+     * nueva de esa carpeta, esta prueba la sigue vigilando.
+     *
+     * @return array<string, string> ruta relativa => codigo
+     */
+    private static function codigoDelSeed(): array
     {
-        return (string) file_get_contents(dirname(__DIR__, 2) . '/bin/recrear_con_datos_de_ejemplo.php');
+        $raiz = dirname(__DIR__, 2);
+        $archivos = array_merge([$raiz . '/bin/recrear_con_datos_de_ejemplo.php'], glob($raiz . '/src/Desarrollo/*.php') ?: []);
+        $codigo = [];
+        foreach ($archivos as $archivo) {
+            $codigo[substr($archivo, strlen($raiz) + 1)] = (string) file_get_contents($archivo);
+        }
+
+        return $codigo;
     }
 
     public function testElSeedSoloUsaAzarQueSePuedeSembrar(): void
     {
-        $tokens = token_get_all(self::codigoDelSeed());
         $usos = [];
 
-        foreach ($tokens as $posicion => $token) {
-            if (!is_array($token) || $token[0] !== T_STRING || !in_array(strtolower($token[1]), self::NO_SEMBRABLES, true)) {
-                continue;
-            }
-            // Solo las llamadas: el siguiente token que no es un espacio es "(".
-            $siguiente = $tokens[$posicion + 1] ?? null;
-            while (is_array($siguiente) && $siguiente[0] === T_WHITESPACE) {
-                $siguiente = $tokens[++$posicion + 1] ?? null;
-            }
-            if ($siguiente === '(') {
-                $usos[] = "{$token[1]}() en la linea {$token[2]}";
+        foreach (self::codigoDelSeed() as $archivo => $codigo) {
+            $tokens = token_get_all($codigo);
+            foreach ($tokens as $posicion => $token) {
+                if (!is_array($token) || $token[0] !== T_STRING || !in_array(strtolower($token[1]), self::NO_SEMBRABLES, true)) {
+                    continue;
+                }
+                // Solo las llamadas: el siguiente token que no es un espacio es "(".
+                $siguiente = $tokens[$posicion + 1] ?? null;
+                while (is_array($siguiente) && $siguiente[0] === T_WHITESPACE) {
+                    $siguiente = $tokens[++$posicion + 1] ?? null;
+                }
+                if ($siguiente === '(') {
+                    $usos[] = "{$token[1]}() en {$archivo}, linea {$token[2]}";
+                }
             }
         }
 
@@ -49,6 +64,6 @@ final class SeedReproducibleTest extends TestCase
 
     public function testElSeedSiembraElGeneradorUnaSolaVez(): void
     {
-        self::assertSame(1, preg_match_all('/\bmt_srand\(\s*\d+\s*\)/', self::codigoDelSeed()));
+        self::assertSame(1, preg_match_all('/\bmt_srand\(\s*\d+\s*\)/', self::codigoDelSeed()['bin/recrear_con_datos_de_ejemplo.php']));
     }
 }
