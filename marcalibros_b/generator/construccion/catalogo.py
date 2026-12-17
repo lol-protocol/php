@@ -2,7 +2,7 @@
 import json
 import shutil
 
-from rutas import cargar_json
+from nucleo.rutas import cargar_json
 
 from . import ajustes
 from .ajustes import VERSION_GENERADOR

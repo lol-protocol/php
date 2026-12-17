@@ -1,5 +1,5 @@
 """Estados vacíos, cabeceras y previews sociales."""
-from color import mezclar as _mezcla
+from nucleo.color import mezclar as _mezcla
 
 from .colores import ACENTO, PAPEL, TINTA
 from .logos import libro, paisaje, tira

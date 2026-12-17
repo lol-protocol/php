@@ -1,6 +1,6 @@
 """Los diseños publicados y la cola de revisión: pedir publicación, aprobar y rechazar."""
 import modelo
-from almacen import Documentos
+from modelo.almacen import Documentos
 
 from .reglas import ErrorModeracion, _ahora, evaluar
 

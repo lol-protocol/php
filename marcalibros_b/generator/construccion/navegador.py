@@ -8,9 +8,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-import muestreo
-from render_raster import a_imagen
-from scene import ALTO, ANCHO
+from nucleo import muestreo
+from nucleo.render_raster import a_imagen
+from nucleo.escena import ALTO, ANCHO
 
 from .ajustes import MAX_DIF_CHROMIUM
 
