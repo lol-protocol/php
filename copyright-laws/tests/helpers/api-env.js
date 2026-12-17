@@ -21,12 +21,12 @@ before(async () => {
   sandboxDir = mkdtempSync(join(tmpdir(), "laws-api-"));
   cpSync(join(root, "api.php"), join(sandboxDir, "api.php"));
   cpSync(join(root, "api"), join(sandboxDir, "api"), { recursive: true }); // api.php loads its pieces from api/
-  const xa = join(sandboxDir, P.bundleKey, "xa");
+  const xa = join(sandboxDir, P.bundleKey, "cache", "xa");
   mkdirSync(join(xa, "texts"), { recursive: true });
   writeFileSync(join(xa, "texts", "index.json"), '[{"slug":"demo-law","status":"ok","file":"demo-law.md"}]\n');
   writeFileSync(join(xa, "texts", "demo-law.md"), "---\nsource: \"x\"\n---\n\n# Demo\n\nTexto con acentos: protección.\n");
   writeFileSync(join(xa, "texts", "plain-law.txt"), "Plain text law\n");
-  mkdirSync(join(sandboxDir, P.bundleKey, "xb"), { recursive: true });
+  mkdirSync(join(sandboxDir, P.bundleKey, "built", "xb"), { recursive: true });
   sandbox = await startPhpServer(sandboxDir);
 });
 

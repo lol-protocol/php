@@ -32,8 +32,8 @@ Vive acá todo lo que no depende de qué módulo lo llama. Lo que sí depende de
   `createRecordChanges({ dataset })` y `createTranslations({ dataset })`.
 - `validate-csv.js`: el `loadAndValidate` del proyecto y el título del resumen, con
   `validateCsv({ loadAndValidate, title })`.
-- `cache-texts.php`: seis constantes que define el envoltorio antes de hacer `require` del núcleo (`BUNDLE_KEY`,
-  `URL_FIELD`, `USER_AGENT`, `UNIT`, `DATA_DIR` y `SCRIPT_FILE`; las explica el encabezado de
+- `cache-texts.php`: ocho constantes que define el envoltorio antes de hacer `require` del núcleo (`BUNDLE_KEY`,
+  `URL_FIELD`, `USER_AGENT`, `UNIT`, `BUILT_DIR`, `SOURCE_DIR`, `CACHE_DIR` y `SCRIPT_FILE`; las explica el encabezado de
   `php/cache-texts.php`). La ayuda que imprime el script sale del comentario del envoltorio, así que cada proyecto
   conserva la suya.
   Con `--field-sources` el núcleo baja además las URL que `field_sources.csv` cita (por `source_id`, resueltas con `source_urls.csv`) para cada campo (plazo, sanciones…)

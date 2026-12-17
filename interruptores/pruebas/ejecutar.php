@@ -274,6 +274,7 @@ comprobar('una clave corta se rechaza', lanza(fn () => $usr->crear('ana', 'edito
 comprobar('una clave de más de 72 bytes se rechaza', lanza(fn () => $usr->crear('ana', 'editor', str_repeat('x', 73)), \InvalidArgumentException::class));
 $usr->crear('ana', 'editor', 'clave-de-ana-123');
 $usr->crear('luis', 'lector', 'clave-de-luis-456');
+comprobar('usuarios.json y su .lock solo los lee el dueño (0600)', decoct(fileperms($uf) & 0777) === '600' && decoct(fileperms($uf . '.lock') & 0777) === '600');
 comprobar('crear un usuario que ya existe se rechaza', lanza(fn () => $usr->crear('ana', 'lector', 'otra-clave-larga-1'), \RuntimeException::class));
 comprobar('listar no muestra hashes', !str_contains(json_encode($usr->listar()), 'hash') && array_keys($usr->listar()) === ['ana', 'luis']);
 comprobar('la clave no queda en claro en el archivo', !str_contains((string) file_get_contents($uf), 'clave-de-ana-123'));

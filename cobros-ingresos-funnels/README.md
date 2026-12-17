@@ -712,7 +712,8 @@ src/
                       HistorialDeTasasRepository (el historial de las tasas de cambio) y
                       AnonimizacionRepository (anonimizar a un cliente y deshacerlo),
                       FunnelRepository (conversión por etapa, canal, país, género y edad;
-                      ingresos por canal) y
+                      sus ingresos por canal y sus cohortes los calculan IngresosPorCanal y
+                      CohortesDeConversion, que él expone) y
                       SegmentacionRepository (top país/ciudad/idioma/género/edad,
                       LTV por cohorte; su `cobradoNetoPorClienteSql()` es la única definición
                       de «cobrado» de un cliente, que usan el LTV y los ingresos por canal)
@@ -757,6 +758,10 @@ src/
                         horaria para PHP y Postgres) y transaccion(), anidable
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
                         zona horaria IANA validada, testeado
+  Nucleo/ArchivoDeEntorno.php   el .env del servidor: solo las variables de una lista cerrada
+                        (nunca APP_ENV), formato NOMBRE=valor; Config lo lee después del entorno
+  Nucleo/UrlDeLaBase.php      DATABASE_URL desarmada en DB_HOST, DB_PORT, DB_NAME, DB_USER y
+                        DB_PASSWORD; una URL mal armada falla sin repetir la clave
   Nucleo/Migrador.php          aplica datos/estaticos/migraciones/ y recuerda cuales corrieron
   Nucleo/ConexionSegura.php    detecta HTTPS (directo o detras de proxy), testeado
   Nucleo/ManejadorDeErrores.php      red de seguridad para excepciones no capturadas

@@ -35,12 +35,14 @@ Estado que usa el sitio:
 ## Probar
 
 ```bash
-php pruebas/ejecutar.php            # 159 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
+php pruebas/ejecutar.php            # 160 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
 php pruebas/panel.php               # 49 pruebas: el panel en vivo, con php -S
 php bin/generar.php --comprobar     # FUNCIONES.md al día
 ```
 
 No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`, fuera de git (`var/.gitignore`).
+
+**Dónde vive `var/`.** Por defecto, dentro de esta carpeta. La variable `INTERRUPTORES_VAR` la mueve a otra ruta; la leen el panel y todos los `bin/`. En un servidor, el servidor web debe apuntar solo a `panel/` (como en `php -S 127.0.0.1:8080 -t panel`), nunca a la carpeta entera: `var/usuarios.json` guarda los hashes de las claves. Conviene poner `INTERRUPTORES_VAR` fuera de la raíz web, con permisos solo para quien corre PHP. `INTERRUPTORES_CADUCIDAD` fija los segundos de inactividad de la sesión (1800 por defecto).
 
 ## Estructura
 
@@ -51,12 +53,15 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
 - `src/Usuarios.php`: usuarios del panel, con contraseña hasheada, rol y bloqueo tras fallos.
 - `src/Escenas.php` y `escenas.json`: conjuntos de cambios con nombre y su «deshacer».
 - `src/Programados.php`: cambios a una hora dada.
+- `src/RegistroJsonl.php`: los registros de cambios y de accesos (una línea JSON por evento; se apartan al pasar de 5 MB).
+- `src/Ip.php`: enmascara la IP antes de guardarla.
 - `panel/index.php`: el panel interno.
 - `bin/generar.php`: genera `FUNCIONES.md`.
 - `bin/estado.php`: vuelca el estado efectivo en JSON para aplicaciones que no son PHP. El contrato para quien lo consume está en [`CONTRATO.md`](CONTRATO.md).
 - `bin/usuarios.php`: alta, baja, cambio de rol y de clave.
 - `bin/programados.php`: agendar, listar, cancelar y `ejecutar` (el del cron).
 - `pruebas/ejecutar.php` y `pruebas/panel.php`: las pruebas.
+- `phpstan.neon.dist`: PHPStan nivel 6 sobre `src`, `bin` y `panel` (lo corre la CI).
 - `var/`: estado (`estado.json`), registros (`cambios.jsonl` y `accesos.jsonl`), usuarios, la última escena y los cambios programados. Fuera de git.
 
 ## Reglas
@@ -159,7 +164,6 @@ Las pruebas rechazan un catálogo con ids repetidos, con `:` en un id, con una d
 - **Un cron para los cambios programados.** Nada se ejecuta solo: hay que poner `php bin/programados.php ejecutar` en un cron (cada minuto).
 - **Límites conocidos.** El bloqueo de archivo sirve con un solo servidor; con varios hace falta una base de datos. Un proxy comparte la IP entre sus usuarios. `sistema-nuevo/` lee el estado en cada petición. Los registros apartados al rotar quedan en `var/` sin borrarse.
 - **A confirmar de plataforma:** `document-formats` está fuera del interruptor; no se sabe si va en A o en B.
-- **Funciones que podrían sumarse:** `newsletter-plugin/` (diseño del boletín) y `personas-especiales/` (registro de exclusiones) ya están en `master` y no tienen interruptor. Hace falta decidir si lo merecen y qué opciones tendrían.
 
 ## Convenciones
 

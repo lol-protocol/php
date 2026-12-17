@@ -4,7 +4,7 @@
 #   --destino    carpeta del proyecto en el VPS (por omisión /var/www/cobros; con --aplicar es obligatoria)
 #   --respaldos  donde queda el .tar.gz de lo que había antes (por omisión /var/backups/cobros-despliegue)
 #   --aplicar    ejecuta: respalda el destino y copia. Sin esto solo muestra qué haría
-# Nunca borra nada del destino (no usa rsync --delete) ni toca .env, vendor/ ni respaldos/.
+# Nunca borra nada del destino (no usa rsync --delete) ni toca .env, vendor/ ni datos/dinamicos/ (los respaldos).
 # No corre composer ni migraciones: al terminar imprime los pasos que siguen (docs/DESPLIEGUE.md).
 set -euo pipefail
 
@@ -39,8 +39,9 @@ DESTINO="${DESTINO:-/var/www/cobros}"
 _exigir rsync rsync
 _exigir tar tar
 
-# Lo que nunca se copia: el .env y los respaldos del destino son del servidor, y vendor/ se arma allí con composer.
-EXCLUIR=(--exclude=.git --exclude=/vendor --exclude=/.env --exclude=/respaldos --exclude=.phpunit.result.cache)
+# Lo que nunca se copia: el .env y datos/dinamicos/ (los respaldos y todo lo que genera la app) son del servidor,
+# y vendor/ se arma allí con composer.
+EXCLUIR=(--exclude=.git --exclude=/vendor --exclude=/.env --exclude=/datos/dinamicos --exclude=.phpunit.result.cache)
 
 if [ "$APLICAR" = 0 ]; then
 	echo "🔎 SIMULACIÓN (no se escribe nada): $ORIGEN -> $DESTINO"
@@ -50,11 +51,13 @@ if [ "$APLICAR" = 0 ]; then
 	exit 0
 fi
 
-# Respaldo de lo que hay en el destino, antes de copiar encima (sin vendor/, que se rehace).
+# Respaldo de lo que hay en el destino, antes de copiar encima (sin vendor/, que se rehace, ni los respaldos de la
+# base, que ya tienen su propia rotación). Trae el .env con la clave de la base: solo lo lee quien despliega (600).
 if [ -d "$DESTINO" ] && [ -n "$(ls -A "$DESTINO")" ]; then
-	mkdir -p "$RESPALDOS"
+	(umask 077 && mkdir -p "$RESPALDOS")
 	ARCHIVO="$RESPALDOS/cobros-$(date +%Y%m%d-%H%M%S).tar.gz"
-	tar -czf "$ARCHIVO" --exclude=./vendor -C "$DESTINO" .
+	(umask 077 && tar -czf "$ARCHIVO" --exclude=./vendor --exclude=./datos/dinamicos/respaldos -C "$DESTINO" .)
+	chmod 600 "$ARCHIVO"
 	tar -tzf "$ARCHIVO" >/dev/null || _fallar "El respaldo $ARCHIVO no se puede leer: no copio nada"
 	echo "💾 Respaldo: $ARCHIVO"
 else

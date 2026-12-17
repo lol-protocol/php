@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Replaces one reference URL by another in countries/privacy_laws_master.csv (website_url) and
-// countries/field_sources.csv, for the day a source link dies.
+// Replaces one reference URL by another in countries/source/privacy_laws_master.csv (website_url) and
+// countries/source/field_sources.csv, for the day a source link dies.
 //
 //   npm run replace-url -- https://old.example/law.pdf https://new.example/law.pdf
 //   npm run replace-url -- <old> <new> --dry      only count what would change

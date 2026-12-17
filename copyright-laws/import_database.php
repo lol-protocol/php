@@ -18,7 +18,7 @@ require __DIR__ . '/../leyes-comunes/php/importer.php';
 LawsImporter::run([
     'title' => 'Copyright Laws',
     'db' => 'copyright_laws_db',
-    'csv' => './jurisdictions/copyright_laws_master.csv',
+    'csv' => './jurisdictions/source/copyright_laws_master.csv',
     'schema' => './database_schema.sql',
     'parent' => 'jurisdictions',
     'parentKey' => 'jurisdiction_id',

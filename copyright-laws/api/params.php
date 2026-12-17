@@ -39,5 +39,5 @@ function existingFile(string $path, string $notFound): string
 
 function bundlePath(): string
 {
-    return existingFile(DATA_DIR . '/index.json', 'Dataset not built yet. Run: npm run build');
+    return existingFile(BUILT_DIR . '/index.json', 'Dataset not built yet. Run: npm run build');
 }

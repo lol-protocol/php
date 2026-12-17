@@ -11,14 +11,17 @@ declare(strict_types=1);
  *   URL_FIELD    column holding the reference URL ("website_url" or "linked_resources")
  *   USER_AGENT   "<project>-text-cache/1.0 (+…)"
  *   UNIT         what one entry is called in messages ("country" or "jurisdiction")
- *   DATA_DIR     the project's data folder, the one with index.json (LAWS_DATA_DIR overrides it)
+ *   BUILT_DIR    where the build writes index.json
+ *   SOURCE_DIR   the hand-edited CSVs (field_sources.csv, source_urls.csv)
+ *   CACHE_DIR    where the texts go ({tld}/texts/), not in git
+ *                (LAWS_DATA_DIR puts the three in one folder instead)
  *   SCRIPT_FILE  the project's script itself (__FILE__): its docblock is the help text
  */
 if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
-foreach (['BUNDLE_KEY', 'URL_FIELD', 'USER_AGENT', 'UNIT', 'DATA_DIR', 'SCRIPT_FILE'] as $constant) {
+foreach (['BUNDLE_KEY', 'URL_FIELD', 'USER_AGENT', 'UNIT', 'BUILT_DIR', 'SOURCE_DIR', 'CACHE_DIR', 'SCRIPT_FILE'] as $constant) {
     if (!defined($constant)) {
         fwrite(STDERR, "Error: $constant must be defined by the project's scripts/cache-texts.php.\n");
         exit(2);

@@ -16,7 +16,8 @@ declare(strict_types=1);
  * cheap 304 instead of downloading the data again, and is gzip-compressed.
  */
 
-const DATA_DIR = __DIR__ . '/countries';
+const BUILT_DIR = __DIR__ . '/countries/built';
+const CACHE_DIR = __DIR__ . '/countries/cache'; // the downloaded texts (not in git)
 const BUNDLE_KEY = 'countries';
 const CACHE_MAX_AGE = 300;
 const JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
