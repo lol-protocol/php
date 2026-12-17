@@ -6,27 +6,22 @@ namespace SistemaNuevo\Datos;
 
 use PDO;
 
-final class AlmacenConfiguracion
+final class AlmacenConfiguracion extends Almacen
 {
-    public function __construct(private readonly PDO $pdo)
-    {
-    }
-
     public function obtener(string $clave): ?string
     {
-        $stmt = $this->pdo->prepare('SELECT valor FROM configuracion_alertas WHERE clave = ?');
-        $stmt->execute([$clave]);
+        $stmt = $this->ejecutar('SELECT valor FROM configuracion_alertas WHERE clave = ?', [$clave]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         return $row ? $row['valor'] : null;
     }
 
     public function guardar(string $clave, string $valor): void
     {
-        $stmt = $this->pdo->prepare(
+        $this->ejecutar(
             'INSERT INTO configuracion_alertas (clave, valor) VALUES (?, ?)
-             ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor'
+             ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor',
+            [$clave, $valor]
         );
-        $stmt->execute([$clave, $valor]);
     }
 
     /** @return array<string,string> clave => valor de cada configuración guardada */

@@ -1,7 +1,7 @@
 """Motivos de Romanticismo (1/2): torre, golondrinas, río, cuervo, cipreses y ruinas."""
 import math
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 
 
 def _torre(esc, rng, p, lejos):

@@ -9,7 +9,6 @@ use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Auth\Sesion;
 use SistemaNuevo\Datos\AlmacenNotas;
 use SistemaNuevo\Datos\AlmacenRegistroNotas;
-use SistemaNuevo\Datos\ConexionBd;
 use SistemaNuevo\Notas\FiltroNotas;
 
 /**
@@ -28,7 +27,7 @@ final class NotasEndpoint
 
     public static function atender(): void
     {
-        if (!Respuestas::exigirMetodo('POST') || !Respuestas::exigirCsrf()) {
+        if (!Respuestas::exigirMutacion('POST')) {
             return;
         }
 
@@ -45,7 +44,7 @@ final class NotasEndpoint
             return;
         }
 
-        $almacen = new AlmacenNotas(ConexionBd::obtener());
+        $almacen = AlmacenNotas::abrir();
 
         // Chequeo explícito en vez de esperar la violación de FK del INSERT: guardar()
         // con texto vacío deriva a un DELETE, que no falla aunque accion_id no exista
@@ -55,7 +54,7 @@ final class NotasEndpoint
             return;
         }
 
-        $registro = new AlmacenRegistroNotas(ConexionBd::obtener());
+        $registro = AlmacenRegistroNotas::abrir();
         $administrador = Sesion::usuarioActual() ?? '';
         if (trim($texto) === '') {
             $almacen->guardar($accionId, $texto);

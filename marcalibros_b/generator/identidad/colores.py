@@ -1,5 +1,5 @@
 """Los colores de la marca y los tokens por movimiento (con el contraste mínimo del acento)."""
-from color import contraste, mezclar as _mezcla
+from nucleo.color import contraste, mezclar as _mezcla
 from plantillas import PALETAS
 
 

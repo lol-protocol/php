@@ -1,1 +1,1 @@
-"""El build del catálogo, repartido en archivos pequeños; build.py los orquesta."""
+"""El build del catálogo, repartido en archivos pequeños; construir.py los orquesta."""

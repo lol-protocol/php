@@ -4,7 +4,7 @@ import random
 
 
 from plantillas import NOMBRES_ARQUETIPOS
-from rutas import del_catalogo
+from nucleo.rutas import del_catalogo
 
 from . import ajustes
 

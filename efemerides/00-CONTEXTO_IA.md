@@ -1,0 +1,40 @@
+# Contexto para otra IA · efemerides
+
+Proyecto dentro del monorepo `lol-protocol/php` (reglas del repo en `CLAUDE.md` de la raíz). Escribe y documenta en español.
+
+## Qué es
+
+Posiciones del Sol, la Luna y los planetas (Mercurio a Neptuno) en una fecha, con signo, fase lunar y aviso de signo dudoso. Aproximado: error de menos de 1° entre 3000 a. C. y 3000 d. C. (la tabla del README da el error medido contra JPL Horizons). Solo astronomía.
+
+## Stack
+
+- JavaScript sin dependencias y sin módulos ES: la página se abre desde disco (`file://`). Cada archivo es UMD (Node `require`, navegador con globales `Efemerides`, `EfemeridesDatos`, `EfemeridesNucleo.*`, `EfemeridesPaginaModulos.*`, `EfemeridesPagina`).
+- `index.html` carga un `<script>` por archivo, en orden de dependencias.
+- Port a PHP (8.1 o más, sin Composer): `php/src/Efemerides.php` es una fachada sobre `php/src/Nucleo/`.
+- Python solo para dos herramientas con red (`herramientas/horizontes.py`, `herramientas/tablas-jpl.py`); se corren con `python3 -I`, por eso cada una es un solo archivo.
+
+## Arquitectura
+
+- `datos/estatico/`: `modelo.json` (los elementos orbitales) y `referencia-horizons.json`.
+- `datos/generado/`: `modelo.js` y `vectores.json`, generados con `herramientas/generar.js`. No se editan a mano.
+- `js/nucleo/`: el cálculo (calendarios, tiempo, planetas, Luna, zodiaco, estilo antiguo). `js/efemerides.js` es la fachada.
+- `js/pagina/`, `js/pagina.js`, `js/interfaz.js`, `css/pagina.css`: la página.
+- JS es la fuente de verdad: genera `vectores.json` y PHP se prueba contra esos vectores y contra Horizons.
+
+## Decisiones que no se cambian sin preguntar
+
+- **Privacidad:** la fecha no sale del navegador. Las fechas de personas vivas se calculan solo allí; el port a PHP es para el lado del servidor. No pongas fechas de personas reales en pruebas ni datos.
+- El calendario lo elige quien lo usa, en cada fecha (juliano o gregoriano, con estilo antiguo opcional).
+- Si cambias el cálculo de JS, sigue el cambio en la clase de `php/src/Nucleo/` que le corresponde y regenera los vectores.
+- No se borra código sin uso: se marca `@deprecated`. Un PR por carpeta; los PR van en borrador y los fusiona la persona.
+
+## Comandos
+
+```
+node --test 'pruebas/js/*.test.js'
+node herramientas/generar.js --comprobar
+python3 -I -m unittest discover -s pruebas/herramientas -p 'test_*.py'
+php php/pruebas/ejecutar.php
+cd php && phpstan analyse
+NODE_PATH=$(npm root -g) node pruebas/navegador/pagina.js
+```

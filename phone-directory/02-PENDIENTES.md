@@ -5,7 +5,6 @@ Solo lo que quedó anotado en la conversación o salió de este pulido. Nada inv
 ## 🔴 Prioridad alta (los hace una persona, no el código)
 - Proteger la rama `master` en GitHub (ajuste del repositorio).
 - Activar el reporte privado de vulnerabilidades en GitHub (ajuste del repositorio).
-- Cerrar el PR #806 (otra sesión): propone el mismo `manifiesto.tsv` que ya está en `master` y tiene conflicto.
 
 ## 🟠 Prioridad media
 - Probar el parser con fragmentos **reales** (aunque estén anonimizados) de guías escaneadas: los 95 casos de
@@ -15,7 +14,13 @@ Solo lo que quedó anotado en la conversación o salió de este pulido. Nada inv
 y decidir qué base se usa allá (SQLite, MySQL o PostgreSQL).
 - Regenerar `../manifiesto.tsv` tras fusionar esto: `python3 .github/scripts/manifiesto-repositorio.py`
 (desde la raíz del repositorio; no está en la CI de los PR, así que se queda viejo con cada cambio).
-- Borrar la rama sobrante `claude/revision-errores-manifiesto` (sin PR; no se pudo borrar desde la sesión).
+- Borrar la rama sobrante `claude/revision-errores-manifiesto` (sin PR; no se puede borrar desde la sesión de la nube: hay que hacerlo a mano en GitHub).
+
+- Decidir si `JuridicalEntityPDODatabase` y `PhoneDirectoryPDODatabase` pasan de la raíz de `src/PhoneDirectory/` a `Database/`:
+cambia su espacio de nombres, o sea la API pública.
+- Ordenar los puertos `ports/java/PhoneDirectoryParser.java` (1.192 líneas) y `ports/python/phone_directory_parser.py` (1.023): comparten con
+PHP las listas generadas, así que las tres versiones deben seguir iguales (`bin/generar-corpus-paridad.php --comprobar`).
+- `Manager/PhoneDirectoryManagerV2` (362 líneas) se deja como está a propósito: son unos 30 métodos de una o dos líneas que delegan.
 
 ## 🟡 Prioridad baja (fallos conocidos del parser, raros)
 - Portugués: `R. Augusta 100 - 2.º Esq.` (`R.` no cuenta como palabra de calle).

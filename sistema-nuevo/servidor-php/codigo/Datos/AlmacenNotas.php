@@ -4,14 +4,9 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Datos;
 
-use PDO;
 
-final class AlmacenNotas
+final class AlmacenNotas extends Almacen
 {
-    public function __construct(private readonly PDO $pdo)
-    {
-    }
-
     public function guardar(string $accionId, string $texto): void
     {
         $texto = trim($texto);
@@ -20,23 +15,21 @@ final class AlmacenNotas
             return;
         }
 
-        $stmt = $this->pdo->prepare(
+        $this->ejecutar(
             'INSERT INTO notas_acciones (accion_id, texto) VALUES (?, ?)
-             ON CONFLICT (accion_id) DO UPDATE SET texto = EXCLUDED.texto'
+             ON CONFLICT (accion_id) DO UPDATE SET texto = EXCLUDED.texto',
+            [$accionId, $texto]
         );
-        $stmt->execute([$accionId, $texto]);
     }
 
     public function eliminar(string $accionId): void
     {
-        $stmt = $this->pdo->prepare('DELETE FROM notas_acciones WHERE accion_id = ?');
-        $stmt->execute([$accionId]);
+        $this->ejecutar('DELETE FROM notas_acciones WHERE accion_id = ?', [$accionId]);
     }
 
     public function accionExiste(string $accionId): bool
     {
-        $stmt = $this->pdo->prepare('SELECT 1 FROM acciones WHERE id = ?');
-        $stmt->execute([$accionId]);
+        $stmt = $this->ejecutar('SELECT 1 FROM acciones WHERE id = ?', [$accionId]);
         return $stmt->fetchColumn() !== false;
     }
 }

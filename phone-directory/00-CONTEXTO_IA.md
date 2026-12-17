@@ -5,18 +5,21 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 
 ## Stack
 - PHP >= 8.1 (la CI prueba 8.1 a 8.4 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 6).
-- PDO con SQLite, MySQL o PostgreSQL. Extensiones: `mbstring`, `pdo_sqlite` (o `pdo_mysql` / `pdo_pgsql`).
+- PDO con SQLite, MySQL o PostgreSQL. Extensiones: `mbstring` y `pdo` (las dos las exige `composer.json`) y la del motor: `pdo_sqlite`, `pdo_mysql` o `pdo_pgsql`.
 - Dependencia local `../defamatory-content-review` (^6.0, repositorio `path` con symlink): debe estar al lado.
 - Puertos sin dependencias: Python (`ports/python`, CI con 3.12) y Java (`ports/java`, CI con 21).
 
 ## Arquitectura (`src/PhoneDirectory/`)
 - Lectura: `Parser/MultiLanguagePhoneDirectoryParser` (6 idiomas) y `PhoneDirectoryParser` (inglés). Usan `BlockReader` y
 `LineFacts` (bloques), `SingleLineEntrySplitter` (una línea por registro), `StreetRules` y `StreetFallback` (calles),
-`PhonePattern` (teléfonos, con correcciones de OCR) y `GivenNames`.
+`PhonePattern` (teléfonos, con correcciones de OCR) y `GivenNames`. El parser multilingüe delega en `LanguageDetector`
+(detecta el idioma) y `BusinessTypeDetector` (nombra un negocio).
 - Modelo: `Entity/PhoneDirectoryEntry` (persona), `JuridicalEntity` (empresa), `PersonName`, `GeoLocation`.
 - Base de datos: `Database/AbstractPDODatabase`, `EntityPDODatabase`, `PhoneDirectoryPDODatabase`,
-`JuridicalEntityPDODatabase`, `SqlDialect`; los traits `DeathMarks`, `VisibleEntries` y `EntryRows` reparten `PhoneDirectoryPDODatabase`. Búsquedas con `limit` y `offset`.
+`JuridicalEntityPDODatabase`, `SqlDialect`. Los traits `DeathMarks`, `VisibleEntries` y `EntryRows` reparten `PhoneDirectoryPDODatabase`;
+`PagedQueries`, `ColumnBackfill` y `SearchCriteria` reparten `EntityPDODatabase`. Búsquedas con `limit` y `offset`.
 - Orquesta: `Manager/PhoneDirectoryManagerV2` (`processFile`, por lotes de 5000). Enlaza registros: `RecordLinker`.
+- Catálogo: `PhoneDirectoryCatalog` lee la tabla de directorios históricos de `data/directorios.php` (dato, no código).
 - Privacidad: `Privacy` (vista de visitante por omisión; `Privacy::forOwner()` ve todo).
 - CLI: `bin/phonedir` solo despacha; los comandos están en `Cli/` (`Application`, `Options`, `Databases`, `Formatter`, `Help`, `EntryId` y un
 `*Command` por comando). Los errores del usuario se lanzan como `CliError`.
@@ -27,7 +30,8 @@ que vive hasta los 110. El propietario puede marcar una defunción con comproban
 entrada no se muestra mientras otra que pueda estar viva comparta teléfono o dirección exacta.
 - Una empresa con un nombre de pila en su nombre se oculta como una persona; el propietario puede marcarla
 publicable, con comprobante (`markPublishable`).
-- Las listas de palabras de los tres parsers salen de `data/palabras.json` (`bin/generar-palabras.php`).
+- Las listas de palabras salen de `data/palabras.json` (`bin/generar-palabras.php`) y se escriben en `StreetRules`, `LanguageDetector`,
+`BusinessTypeDetector` y los puertos de Python y Java, entre las líneas `BEGIN generated` y `END generated`: no se editan a mano.
 - `tests/fixtures/parser-evaluation.json` (casos inventados, con `falla_conocida`) mide el parser;
 `tests/fixtures/parser-paridad.json` (`bin/generar-corpus-paridad.php`) exige que Python y Java den lo mismo que PHP.
 - El código sin uso se marca `@deprecated` y no se borra. Los PR se abren en borrador y los fusiona la persona.

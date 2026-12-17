@@ -1,7 +1,7 @@
 """Legibilidad: que el motivo se vea en miniatura y que el texto de la franja tenga contraste."""
 import numpy as np
 
-from color import luminancia_rgb, razon, rgb
+from nucleo.color import luminancia_rgb, razon, rgb
 
 
 ESCALA_MINIATURA = 0.25  # tamaño de lectura aproximado: 50×350

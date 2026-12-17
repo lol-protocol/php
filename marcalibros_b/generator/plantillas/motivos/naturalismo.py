@@ -1,6 +1,6 @@
 """Motivos del Naturalismo."""
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 from ..geometria import _suelo, _x
 
 

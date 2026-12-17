@@ -2,7 +2,7 @@
 
 Aplicación personal de música que no se acaba, hecha con las melodías de tus propios MIDI, y con visualizaciones al estilo de Winamp. Funciona en el navegador, sin servidor, sin dependencias y sin cuentas. Lo que cargues (MIDI y SoundFont) se queda en tu navegador.
 
-![Recorrido por seis de las diez visualizaciones](docs/demo.gif)
+![Recorrido por las diez visualizaciones](docs/demo.gif)
 
 - **Música infinita.** Aprende de las canciones que marques y compone sin parar. Va por secciones con su tonalidad, su tempo, su compás, su estilo y una forma (A A' B A…). Cita frases reales de tus canciones, llevadas a la tonalidad del momento y a veces adornadas, y las mezcla con frases nuevas al estilo de esas mismas canciones. Entre secciones modula (a la relativa, a la dominante, un tono más arriba…), y las frases libres pueden sonar en dórico, frigio, mixolidio o lidio. Cada frase cierra con su cadencia, y una segunda voz (la contramelodía) acompaña a la melodía.
 - **Buen sonido.** Trae instrumentos propios sintetizados en el navegador: piano aditivo, piano eléctrico FM, cuerdas pulsadas Karplus-Strong, campanas, cuerdas frotadas, pads, coro, vientos y batería. Si cargas una **SoundFont** (`.sf2` o `.sf3`), suena con muestras de instrumentos reales. La mezcla pasa por reverberación de convolución, eco sincronizado con el tempo, un nivelador de sonoridad, un compresor y un limitador. El nivelador (una compresión lenta y fuerte) evita que una sección suene mucho más fuerte que otra: medido en LUFS, la diferencia entre los seis estilos y varias semillas baja de 6,6 a unos 3 LU, con el promedio en −13,5 LUFS y los picos por debajo de −1,3 dBFS.

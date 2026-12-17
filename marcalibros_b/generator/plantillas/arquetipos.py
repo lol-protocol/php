@@ -1,6 +1,6 @@
 """Arquetipos de composición: cómo se disponen las capas de paisaje."""
 
-from scene import ALTO, ANCHO
+from nucleo.escena import ALTO, ANCHO
 from .geometria import _altura, _colina, _puntos_colina
 
 

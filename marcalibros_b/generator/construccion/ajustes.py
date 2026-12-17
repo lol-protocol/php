@@ -1,7 +1,7 @@
 """Ajustes del build: dónde está el catálogo y los límites que usa.
 
 RAIZ y CATALOGO se leen siempre como `ajustes.RAIZ` / `ajustes.CATALOGO` (no copiados): las pruebas los cambian aquí."""
-from rutas import CATALOGO, RAIZ  # noqa: F401  (reexportados a propósito)
+from nucleo.rutas import CATALOGO, RAIZ  # noqa: F401  (reexportados a propósito)
 
 VERSION_GENERADOR = "0.10.0"
 MAX_INTENTOS = 30  # reintentos de semilla para evitar duplicados visuales
