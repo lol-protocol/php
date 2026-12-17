@@ -24,6 +24,7 @@ final class TerminosObsoletos implements Comprobacion
         'intentos_afectada' => 'los intentos viven en `sensitive_event_destinatario` (10-dic-2026)',
         'titular_id | null' => 'el evento lleva `titulares: [user_id]` (10-dic-2026)',
         'Preferencias de frecuencia' => 'la frecuencia la fija el perfil; el enlace dice «Preferencias» (2-dic-2026)',
+        'sistema existente' => 'el plugin tiene su propio PostgreSQL y no se apoya en un sistema existente (docs/05, decisiones 21 y 22)',
         'M a definir' => 'M = 40 como valor inicial (3-dic-2026)',
     ];
 
