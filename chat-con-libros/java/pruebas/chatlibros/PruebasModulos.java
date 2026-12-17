@@ -29,6 +29,10 @@ final class PruebasModulos {
         comprobar("TextoPlano lee título, autor, capítulo y pasaje", libro.titulo().equals("Prueba") && libro.autor().equals("Ana")
                 && libro.pasajes().size() == 1 && libro.pasajes().get(0).capitulo().equals("Uno"));
 
+        Libro repetido = TextoPlano.leer("# Capítulo I\n\nUno.\n\n# Capítulo I\n\nDos.\n");
+        comprobar("TextoPlano numera los capítulos repetidos, como PHP",
+                repetido.pasajes().get(0).capitulo().equals("Capítulo I") && repetido.pasajes().get(1).capitulo().equals("Capítulo I · 2"));
+
         Conversador c = new Conversador(libro);
         comprobar("RespuestasDeReglas contesta el saludo y deja pasar la pregunta del contenido",
                 c.intencion("hola") != null && c.intencion("barco puerto") == null);
