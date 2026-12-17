@@ -3,7 +3,7 @@
 Ordenados por prioridad. Los LOC son estimaciones gruesas, no medidas sobre el código.
 
 ## 🔴 Alta
-1. 🐧 **Probar en Ubuntu 26.04.** PHP 8.5 ya se probó (998 pruebas y PHPStan, y la CI lo corre); falta el sistema
+1. 🐧 **Probar en Ubuntu 26.04.** PHP 8.5 ya se probó (la suite completa y PHPStan, y la CI lo corre); falta el sistema
 	operativo completo, con el PHP y el PostgreSQL que traiga. ~0 LOC si pasa; si no, lo que salga.
 2. 🌐 **Servidor real.** El despliegue (`docs/DESPLIEGUE.md` y `deploy/desplegar-vps.sh`) se probó contra carpetas
 	locales, no contra un VPS; tampoco la ruta con `vps-setup/` ni el `tar` de Windows del LÉEME. Hacer el primer

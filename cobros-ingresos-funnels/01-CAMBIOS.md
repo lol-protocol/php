@@ -40,7 +40,7 @@ errores y `php -l` limpio en todos los archivos. Se encontró **un** error (C1) 
 - ♻️ **M2** · `ClientesController` (322 → 254): la cadena de validación del alta pasa a `Dominio/ReglasDeCliente::errorDelAlta()`, una función pura; ahí también viven las constantes y los chequeos de género, segmento, idioma y fecha de nacimiento (antes estáticos del controlador). `ClientesControllerTest` pasa a `ReglasDeClienteTest` y gana siete pruebas del alta.
 
 ## Segunda pasada del pulido (17-dic-2026)
-Sobre `master` con 998 pruebas y PHPStan sin errores. Seis hallazgos, todos aplicados:
+Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. Seis hallazgos, todos aplicados:
 - ✅ **C1** · `deploy/desplegar-vps.sh` · el `.tar.gz` de respaldo previo traía el `.env` y los volcados de la base y
 	quedaba en `644` dentro de una carpeta `755` (legible por otros usuarios del VPS). Ahora la carpeta es `700`,
 	el tar `600`, y no incluye `datos/dinamicos/respaldos` (ya tienen su rotación).
@@ -48,7 +48,7 @@ Sobre `master` con 998 pruebas y PHPStan sin errores. Seis hallazgos, todos apli
 	a `datos/dinamicos/`) y copiaba al VPS los volcados de desarrollo; ahora excluye `/datos/dinamicos`. El LÉEME empaqueta
 	con `tar` excluyendo `vendor/`, `.env` y los volcados, en vez de `scp -r`.
 - ✅ **C3** · `02-PENDIENTES.md` · el ítem de `pendientesDePurga()` decía que no tenía llamadores; lo llama `EstadoDelSistema`.
-- ✅ **C4** · `02-PENDIENTES.md` · número de pruebas al día y los pendientes que faltaban.
+- ✅ **C4** · `02-PENDIENTES.md` · el número de pruebas (ya no se cita uno que envejece) y los pendientes que faltaban.
 - ✅ **C5** · `00-CONTEXTO_IA.md` · la arquitectura nombra las carpetas de `src/` por tema y `datos/`.
 - ✅ **C6** · `00-LEEME.md` · dónde va la clave de la base (la app también lee un `.env`).
 - 🧪 `tests/Unit/DespliegueTest.php` prueba el script con `rsync` real contra carpetas temporales (permisos del respaldo,
