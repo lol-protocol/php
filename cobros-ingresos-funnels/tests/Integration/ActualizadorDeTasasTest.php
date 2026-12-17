@@ -450,10 +450,23 @@ final class ActualizadorDeTasasTest extends IntegracionTestCase
         $moneda = $this->monedaSinMovimientos();
         $this->movimientosEn($moneda);
 
-        (new ActualizadorDeTasas())->aplicar($this->fuente([$moneda => 100]), 'fuente-de-prueba', ahora: $this->ahora);
+        $informe = (new ActualizadorDeTasas())->aplicar($this->fuente([$moneda => 100]), 'fuente-de-prueba', ahora: $this->ahora);
+
+        // Los totales de la auditoria son la suma de lo que el informe cuenta por moneda (puede haber mas monedas
+        // con filas de ejemplo que la de esta prueba): cada tabla con su propio numero.
+        $total = ['boletas' => 0, 'pagos' => 0, 'notas_credito' => 0];
+        foreach ($informe['reexpresadas'] as $cuenta) {
+            foreach ($cuenta as $tabla => $cantidad) {
+                $total[$tabla] += $cantidad;
+            }
+        }
+        self::assertGreaterThan(0, $total['notas_credito'], 'la prueba tiene que mover al menos una nota de credito');
 
         $detalle = (string) Database::connection()->query("SELECT detalle FROM auditoria WHERE entidad = 'monedas' ORDER BY id DESC LIMIT 1")->fetchColumn();
-        self::assertMatchesRegularExpression('/filas que pasan de la tasa de ejemplo a la real: \d+ boletas, \d+ pagos, \d+ notas de crédito/', $detalle);
+        self::assertStringContainsString(
+            "filas que pasan de la tasa de ejemplo a la real: {$total['boletas']} boletas, {$total['pagos']} pagos, {$total['notas_credito']} notas de crédito",
+            $detalle
+        );
     }
 
     /** Si volver a expresar las filas falla, tampoco queda actualizada ninguna moneda. */
