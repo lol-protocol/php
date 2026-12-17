@@ -5,7 +5,7 @@ y **qué hacer si no**. El detalle de cada pieza está en el [README](../README.
 
 > **Antes de empezar, dos advertencias que no se pueden deshacer.**
 >
-> 1. **Las migraciones `021` y `022` borran datos personales.** La `021` elimina las columnas `fecha_nacimiento` de `clientes` y de
+> 1. **La migración `021` borra datos personales.** Elimina las columnas `fecha_nacimiento` de `clientes` y de
 >    `usuarios_funnel` y deja solo el rango de edad. Con una base que ya tenga clientes reales, esas fechas **no se recuperan** de la
 >    base; solo de los respaldos anteriores. En una base nueva no hay nada que perder.
 > 2. **El panel no tiene login.** Hasta que el paso 5 diga `PROTEGIDO`, no cargues datos reales.
@@ -138,6 +138,6 @@ Termina con `0` y sin filas `ATENCIÓN`. Después abrir el panel en el navegador
 - **Las decisiones sobre datos personales** (qué se guarda, la edad de mayoría de cada país, cuánto conservar los respaldos, quién ve el panel) están en
   [`DECISIONES-DE-DATOS-PERSONALES.md`](DECISIONES-DE-DATOS-PERSONALES.md). Hay siete países que quedaron en 18 con dudas: conviene decidirlos antes de
   atender clientes de ahí.
-- **Depurar los respaldos anteriores a la `021` y la `022`** si la idea es dejar de guardar las fechas de nacimiento y los datos de los clientes
-  anonimizados: los respaldos viejos todavía los tienen. Con la retención de `--dias` (14 por defecto) se borran solos; las copias que hayas hecho
+- **Depurar los respaldos anteriores a la `021`** (tienen las fechas de nacimiento) **y los hechos antes de anonimizar a alguien** (tienen su nombre,
+  email y ciudad) si la idea es dejar de guardar esos datos: los respaldos viejos todavía los tienen. Con la retención de `--dias` (14 por defecto) se borran solos; las copias que hayas hecho
   a mano o en otra máquina, no.
