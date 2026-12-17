@@ -5,7 +5,10 @@ import { followRenames, sameRow } from "./compare.js";
 export function makeRecorder({ dataset }) {
   const { CHANGE_COLUMNS, CHANGES_FILE, MASTER_CSV, LEGACY_MASTER_CSVS = [], ROOT, diffRecords, loadMaster, loadSide, loadSources, parseMaster, writeCsv, writeSources } = dataset;
 
-  /** The master CSV at `since`: where it is now, or where it was before the data folders were split (source/, built/). */
+  /**
+   * The master CSV at `since`: where it is now, or where it was before the data folders were split (source/, built/).
+   * The fallback to the legacy path (LEGACY_MASTER_CSVS in each module's constants.js) is deprecated since 2026-12-17 (#1014).
+   */
   function showMaster(gitShow, since, masterPath) {
     const paths = [masterPath, ...(masterPath === MASTER_CSV ? LEGACY_MASTER_CSVS : [])];
     let failure;

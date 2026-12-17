@@ -68,3 +68,34 @@ jobs:
 
       - name: Análisis estático (PHPStan)
         run: phpstan analyse --no-progress
+
+  # Ubuntu 26.04 trae un PHP más nuevo que el 8.3 de la 24.04: las pruebas y las comprobaciones tienen que pasar también
+  # con él (sin PHPStan ni las herramientas de Python, que no dependen de la versión de PHP).
+  php-nuevo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.4", "8.5"]
+    defaults:
+      run:
+        working-directory: portadas-svg
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, mbstring, gd
+          coverage: none
+
+      - name: Pruebas unitarias
+        run: php pruebas/ejecutar.php
+
+      - name: ejemplos/salida al día con el generador
+        run: php bin/generar.php --comprobar
+
+      - name: esquema JSON del libro al día
+        run: php bin/esquema.php --comprobar

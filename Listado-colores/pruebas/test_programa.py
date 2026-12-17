@@ -19,7 +19,7 @@ class Programa(unittest.TestCase):
         return {p.relative_to(self.carpeta): p.read_bytes() for p in sorted(self.carpeta.rglob("*")) if p.is_file()}
 
     def reescribir(self, nombre, cambiar):
-        ruta = self.carpeta / nombre
+        ruta = self.carpeta / ubicar(nombre)
         ruta.write_text(cambiar(ruta.read_text(encoding="utf-8")), encoding="utf-8")
 
     def test_comprobar_pasa_con_todo_al_dia(self):
@@ -53,7 +53,7 @@ class Programa(unittest.TestCase):
                                ("exportes/gazetteer.tsv", al_final), ("exportes/spacy/es.jsonl", al_final),
                                ("exportes/lexico-ud.tsv", al_final)):
             with self.subTest(nombre):
-                ruta = self.carpeta / nombre
+                ruta = self.carpeta / ubicar(nombre)
                 original = ruta.read_text(encoding="utf-8")
                 try:
                     ruta.write_text(editar(original), encoding="utf-8")
@@ -69,20 +69,20 @@ class Programa(unittest.TestCase):
         self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
 
     def test_un_archivo_generado_borrado_hace_fallar_comprobar(self):
-        (self.carpeta / "por-idioma" / "ko.md").unlink()
+        (self.carpeta / "generado" / "por-idioma" / "ko.md").unlink()
         codigo, _, error = ejecutar(self.carpeta, "--comprobar")
         self.assertEqual(codigo, 1)
-        self.assertIn("por-idioma/ko.md", error)
+        self.assertIn("generado/por-idioma/ko.md", error)
 
     def test_un_archivo_sobrante_hace_fallar_comprobar_y_generar_lo_borra(self):
-        for carpeta, nombre in (("por-idioma", "xx.md"), ("exportes", "viejo.tsv")):
+        for carpeta, nombre in (("generado/por-idioma", "xx.md"), ("exportes", "viejo.tsv")):
             (self.carpeta / carpeta / nombre).write_text("sobra", encoding="utf-8")
         codigo, _, error = ejecutar(self.carpeta, "--comprobar")
         self.assertEqual(codigo, 1)
-        self.assertIn("por-idioma/xx.md (sobra)", error)
+        self.assertIn("generado/por-idioma/xx.md (sobra)", error)
         self.assertIn("exportes/viejo.tsv (sobra)", error)
         self.assertEqual(ejecutar(self.carpeta)[0], 0)
-        self.assertFalse((self.carpeta / "por-idioma" / "xx.md").exists())
+        self.assertFalse((self.carpeta / "generado" / "por-idioma" / "xx.md").exists())
         self.assertFalse((self.carpeta / "exportes" / "viejo.tsv").exists())
         self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
 
@@ -110,7 +110,7 @@ class Programa(unittest.TestCase):
     def test_un_csv_con_errores_sale_con_1_sin_tocar_nada(self):
         antes = self.estado()
         self.reescribir("colores.csv", lambda t: t.replace("#F0F8FF", "#f0f8ff", 1))
-        antes["colores.csv"] = (self.carpeta / "colores.csv").read_bytes()
+        antes[Path("datos/colores.csv")] = (self.carpeta / "datos" / "colores.csv").read_bytes()
         codigo, salida, error = ejecutar(self.carpeta)
         self.assertEqual(codigo, 1)
         self.assertIn("Errores en los CSV", error)
@@ -137,9 +137,9 @@ class Programa(unittest.TestCase):
     def test_varios_csv_rotos_se_cuentan_todos_juntos(self):
         self.reescribir("lexico-basico.csv", lambda t: t.replace("concepto,", "concept,", 1))
         self.reescribir("categorias.csv", lambda t: t.replace("idioma,", "lang,", 1))
-        lineas = (self.carpeta / "evidencia.csv").read_text(encoding="utf-8").splitlines(keepends=True)
+        lineas = (self.carpeta / "datos" / "evidencia.csv").read_text(encoding="utf-8").splitlines(keepends=True)
         lineas[3] = lineas[3].rstrip("\n") + ",sobra\n"
-        (self.carpeta / "evidencia.csv").write_text("".join(lineas), encoding="utf-8")
+        (self.carpeta / "datos" / "evidencia.csv").write_text("".join(lineas), encoding="utf-8")
         codigo, salida, error = ejecutar(self.carpeta)
         self.assertEqual((codigo, salida), (1, ""))
         self.assertIn("No se pudieron leer los CSV", error)
@@ -159,7 +159,7 @@ class Programa(unittest.TestCase):
                                  ("nombres-completos.csv", 6)):
             for variante in ("corta", "larga"):
                 with self.subTest(nombre, variante=variante):
-                    ruta = self.carpeta / nombre
+                    ruta = self.carpeta / ubicar(nombre)
                     original = ruta.read_text(encoding="utf-8")
                     lineas = original.splitlines(keepends=True)
                     lineas[2] = lineas[2].split(",")[0] + "\n" if variante == "corta" else lineas[2].rstrip("\n") + ",sobra\n"
@@ -212,7 +212,7 @@ class Programa(unittest.TestCase):
     def test_un_csv_con_finales_de_linea_crlf_da_el_mismo_manifiesto(self):
         # Un checkout de Windows con autocrlf: las sumas se calculan sobre el texto con los finales de línea unificados.
         for nombre in ("colores.csv", "lexico-basico.csv"):
-            ruta = self.carpeta / nombre
+            ruta = self.carpeta / ubicar(nombre)
             ruta.write_bytes(ruta.read_bytes().replace(b"\n", b"\r\n"))
         codigo, salida, error = ejecutar(self.carpeta, "--comprobar")
         self.assertEqual((codigo, error), (0, ""), salida)
@@ -254,7 +254,7 @@ class Programa(unittest.TestCase):
         self.assertEqual(conexion.execute(
             "SELECT categoria, ocurrencia FROM categorias WHERE forma = 'lima' AND idioma = 'es' ORDER BY categoria").fetchall(),
             [("ADJ", "lima"), ("NOUN", "lima"), ("VERB", "lima")])
-        self.assertEqual(cuenta("nombres_completos"), len((self.carpeta / "nombres-completos.csv").read_text(encoding="utf-8").splitlines()) - 1)
+        self.assertEqual(cuenta("nombres_completos"), len((self.carpeta / "datos" / "nombres-completos.csv").read_text(encoding="utf-8").splitlines()) - 1)
         japones = next(f for f in REAL["significados"] if f["idioma"] == "ja" and f["nombre_ingles"] == "crimson")
         consulta = ("SELECT s.psicologico FROM nombres n JOIN significados s USING (color_id, idioma) "
                     "WHERE n.color_id = 'crimson' AND n.idioma = 'ja'")
@@ -351,7 +351,7 @@ class Programa(unittest.TestCase):
     def test_un_categorias_csv_con_errores_sale_con_1_sin_tocar_nada(self):
         antes = self.estado()
         self.reescribir("categorias.csv", lambda t: t.replace(",ADJ,aqua,", ",ADV,aqua,", 1))
-        antes[Path("categorias.csv")] = (self.carpeta / "categorias.csv").read_bytes()
+        antes[Path("datos/categorias.csv")] = (self.carpeta / "datos" / "categorias.csv").read_bytes()
         codigo, salida, error = ejecutar(self.carpeta)
         self.assertEqual(codigo, 1)
         self.assertIn("Errores en los CSV", error)
@@ -361,7 +361,7 @@ class Programa(unittest.TestCase):
     def test_un_revisiones_csv_con_errores_sale_con_1_sin_tocar_nada(self):
         antes = self.estado()
         self.reescribir("revisiones.csv", lambda t: t + "es,nombres,aliceblue,quizá,Ana,2026-10-23,0123abcd,\n")
-        antes[Path("revisiones.csv")] = (self.carpeta / "revisiones.csv").read_bytes()
+        antes[Path("datos/revisiones.csv")] = (self.carpeta / "datos" / "revisiones.csv").read_bytes()
         codigo, salida, error = ejecutar(self.carpeta)
         self.assertEqual(codigo, 1)
         self.assertIn("revisiones.csv línea 2: veredicto desconocido 'quizá'", error)
@@ -375,7 +375,7 @@ class Programa(unittest.TestCase):
         self.assertIn("revisiones.md", error)
         self.assertNotIn("manifiesto.json", error, "el registro de revisiones no es parte de los datos del manifiesto")
         self.assertEqual(ejecutar(self.carpeta)[0], 0)
-        self.assertIn("| Español (`es`) | 1 de 148 |", (self.carpeta / "revisiones.md").read_text(encoding="utf-8"))
+        self.assertIn("| Español (`es`) | 1 de 148 |", (self.carpeta / "generado" / "revisiones.md").read_text(encoding="utf-8"))
         self.assertEqual((self.carpeta / "exportes" / "manifiesto.json").read_text(encoding="utf-8"), manifiesto_antes)
         self.assertEqual(ejecutar(self.carpeta, "--visor", str(self.carpeta / "v.html"))[0], 0)  # el visor no depende de las revisiones
         self.assertEqual((self.carpeta / "v.html").read_text(encoding="utf-8"), visor_real())
@@ -390,7 +390,7 @@ class Programa(unittest.TestCase):
             self.assertIn(archivo, error)
         self.assertNotIn("gazetteer.tsv", error)
         self.assertEqual(ejecutar(self.carpeta)[0], 0)
-        self.assertIn("She painted the walls aqua.", (self.carpeta / "categorias.md").read_text(encoding="utf-8"))
+        self.assertIn("She painted the walls aqua.", (self.carpeta / "generado" / "categorias.md").read_text(encoding="utf-8"))
         self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
 
     def test_si_la_autoprueba_de_color_falla_main_sale_con_1(self):

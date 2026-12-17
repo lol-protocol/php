@@ -96,7 +96,7 @@ class Ambiguedad(unittest.TestCase):
         self.assertEqual(texto, ambiguedad.informe(filas, [("es", "Español"), ("fr", "Francés")]), "es determinista")
 
     def test_el_resumen_del_informe_coincide_con_sus_tablas(self):
-        texto = (BASE["carpeta"] / "ambiguedad.md").read_text(encoding="utf-8")
+        texto = (BASE["carpeta"] / "generado" / "ambiguedad.md").read_text(encoding="utf-8")
         resumen = {int(n): int(casos) for n, casos in re.findall(r"^\| (\d)\. [^|]+\| (\d+) \|", texto, flags=re.M)}
         self.assertEqual(sorted(resumen), [1, 2, 3, 4])
         secciones = re.split(r"^## (\d)\. ", texto, flags=re.M)[1:]

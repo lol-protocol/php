@@ -146,4 +146,17 @@ return [
             igual(null, Numeros::decimal($malo, true));
         }
     },
+
+    'Numeros::redondear redondea la mitad hacia afuera con las 15 cifras de siempre, en cualquier versión de PHP' => function (): void {
+        // Estos son los casos en que round() y number_format() de PHP 8.4 dan otra cosa que los de 8.3.
+        aproximado(1.001, Numeros::redondear(1.0005, 3));
+        aproximado(5.06, Numeros::redondear(5.055, 2));
+        aproximado(-5.06, Numeros::redondear(-5.055, 2));
+        aproximado(2.0, Numeros::redondear(1.5, 0));
+        aproximado(0.0, Numeros::redondear(-0.0001, 3));
+        igual('1.001', Numeros::sinCeros(1.0005, 3));
+        igual('5,06', Numeros::sinCeros(5.055, 2, ','));
+        igual('0', Numeros::sinCeros(-0.0001, 3));
+        igual('135', Numeros::sinCeros(135.0, 3));
+    },
 ];

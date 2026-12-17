@@ -23,8 +23,8 @@ para este módulo.
 **La política ya restringe** (en este módulo): una persona con una exclusión activa no se
 conecta, no se muestra en listas y no sale en una exportación. La coincidencia por apellido
 existe pero solo marca para revisión. Cada paso de una solicitud deja un evento de auditoría. La
-ocultación ya está integrada en `url-routing/` (migración `016_exclusion.sql` y `Privacidad::sqlExcluida()`);
-faltan el formulario, el panel de revisión y la auditoría en el sitio (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)).
+ocultación ya está integrada en `url-routing/` (migración `016_exclusion.sql` y `Privacidad::sqlExcluida()`), y
+su historial tiene tabla (`017_exclusion_evento.sql`); faltan el formulario, el panel de revisión y quien escriba la auditoría en el sitio (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)).
 
 | Pieza | Qué hace |
 |---|---|
@@ -142,9 +142,9 @@ Decidido por la persona a cargo el 2026-12-09.
 - Conectar la coincidencia con el registro: hoy `Exclusion` guarda el id de la persona, no su
   apellido, y el apellido lo tiene la plataforma. Quien consulte pasa los apellidos de las excluidas.
 - ~~Integrar la exclusión en la privacidad de `url-routing`.~~ **Hecho** (#858 y #872, ver
-  [`docs/INTEGRACION.md`](docs/INTEGRACION.md)). Falta el formulario, el panel de revisión y la auditoría en el sitio.
-- El esquema de `exclusion` está también en `url-routing/database/genealogy/migrations/016_exclusion.sql`, en su
-  versión portable. Si cambias una columna o un valor permitido aquí, cámbialo allí: `tests/EsquemaDelSitioTest.php` aplica la 016 en un esquema aparte y comprueba que las dos tablas tengan las mismas columnas, las mismas listas cerradas (las de los `enum`) y acepten y rechacen las mismas filas. El workflow del módulo corre también cuando cambia la 016.
+  [`docs/INTEGRACION.md`](docs/INTEGRACION.md)). Falta el formulario, el panel de revisión y quien escriba la auditoría en el sitio.
+- El esquema de `exclusion` y `exclusion_evento` está también en `url-routing/database/genealogy/migrations/016_exclusion.sql` y `017_exclusion_evento.sql`, en su
+  versión portable. Si cambias una columna o un valor permitido aquí, cámbialo allí: `tests/EsquemaDelSitioTest.php` aplica la 016 y la 017 en un esquema aparte y comprueba que las tablas tengan las mismas columnas (del historial, las que comparten), las mismas listas cerradas (las de los `enum`) y acepten y rechacen las mismas filas. El workflow del módulo corre también cuando cambian la 016 o la 017.
 - Quién puede pedir la exclusión: **decidido por la persona a cargo (2026-12-09)**, la persona viva, un
   familiar directo de una persona fallecida o un apoderado, con prueba escrita. Qué prueba concreta basta
   para cada figura sigue siendo una duda para quien tenga criterio legal; la pregunta 33 de
