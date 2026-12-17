@@ -88,25 +88,8 @@ final class ActualizadorDeTasas
 
         /** @var list<string> $catalogo */
         $catalogo = $this->db->query("SELECT codigo FROM monedas WHERE codigo <> 'USD' ORDER BY codigo")->fetchAll(PDO::FETCH_COLUMN);
-        ['unidades' => $unidadesPorUsd, 'rechazadas' => $rechazadas] = $this->conLasReemplazadas($respuesta);
-        $presentes = count(array_filter($catalogo, static fn (string $codigo): bool => isset($unidadesPorUsd[$codigo])));
-        if ($presentes < self::COBERTURA_MINIMA * count($catalogo)) {
-            throw new TasasInvalidas(sprintf(
-                'La fuente solo trae %d de las %d monedas del catálogo: no alcanza para fiarse de ella. No se actualizó nada.',
-                $presentes,
-                count($catalogo)
-            ));
-        }
-
-        $cuando = $respuesta->fecha ?? $ahora;
-        if ($cuando < $ahora->modify('-' . self::DIAS_MAXIMOS_DE_LA_FUENTE . ' days')) {
-            throw new TasasInvalidas(sprintf(
-                'Los datos de la fuente son del %s: hace más de %d días que no se actualizan. No se actualizó nada.',
-                $cuando->format('Y-m-d'),
-                self::DIAS_MAXIMOS_DE_LA_FUENTE
-            ));
-        }
-        $cuando = min($cuando, $ahora);
+        ['unidades' => $unidadesPorUsd, 'rechazadas' => $rechazadas] = (new MonedasReemplazadas())->derivar($respuesta);
+        $cuando = $this->comprobarLaFuente($respuesta, $unidadesPorUsd, $catalogo, $ahora);
 
         $informe = ['actualizadas' => [], 'sinDato' => [], 'rechazadas' => [], 'sospechosas' => [], 'reexpresadas' => [], 'cuando' => $cuando, 'simulacion' => $simular];
 
@@ -165,37 +148,10 @@ final class ActualizadorDeTasas
                 $informe['actualizadas'][$codigo] = ['anterior' => $fila['anterior'], 'nueva' => $fila['propuesta']];
             }
 
-            $informe['reexpresadas'] = $this->reexpresar($primeras, $simular);
+            $informe['reexpresadas'] = (new ReexpresionDeTasas())->ejecutar($primeras, $simular);
 
             if (!$simular) {
-                $filas = ['boletas' => 0, 'pagos' => 0, 'notas_credito' => 0];
-                foreach ($informe['reexpresadas'] as $cuenta) {
-                    foreach ($cuenta as $tabla => $cantidad) {
-                        $filas[$tabla] += $cantidad;
-                    }
-                }
-                AuditoriaRepository::auditar('editar', 'monedas', 0, sprintf(
-                    'Tasas de cambio actualizadas desde %s (cotización del %s UTC): %d monedas%s%s',
-                    $fuente,
-                    $cuando->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i'),
-                    count($informe['actualizadas']),
-                    $informe['sinDato'] === [] && $informe['rechazadas'] === [] && $informe['sospechosas'] === []
-                        ? ''
-                        : sprintf(
-                            '; sin dato: %d, rechazadas: %d, con un salto sospechoso: %d',
-                            count($informe['sinDato']),
-                            count($informe['rechazadas']),
-                            count($informe['sospechosas'])
-                        ),
-                    $informe['reexpresadas'] === []
-                        ? ''
-                        : sprintf(
-                            '; filas que pasan de la tasa de ejemplo a la real: %d boletas, %d pagos, %d notas de crédito',
-                            $filas['boletas'],
-                            $filas['pagos'],
-                            $filas['notas_credito']
-                        )
-                ));
+                AuditoriaRepository::auditar('editar', 'monedas', 0, self::textoDeAuditoria($fuente, $cuando, $informe));
             }
         };
 
@@ -210,76 +166,68 @@ final class ActualizadorDeTasas
     }
 
     /**
-     * Las tasas de la fuente con las de las monedas reemplazadas ya derivadas: unidades de la reemplazada por USD =
-     * unidades de su reemplazo por USD x unidades_por_reemplazo (si 1 USD = 0,86 EUR, 1 USD = 0,86 x 1,95583 BGN).
-     * Lo que la fuente diga de la reemplazada, y lo que haya rechazado de ella, se descarta: manda la equivalencia.
-     * Si la fuente no trae el reemplazo (o lo rechazo), la reemplazada queda como la dijo la fuente: sin dato.
+     * Que la fuente alcance para fiarse de ella: cobertura del catalogo y datos de menos de una semana.
      *
-     * @return array{unidades: array<string, string>, rechazadas: array<string, string>}
+     * @param array<string, string> $unidadesPorUsd
+     * @param list<string> $catalogo las monedas del catalogo, sin USD
+     * @return DateTimeImmutable la cotizacion de la fuente (nunca en el futuro)
+     * @throws TasasInvalidas
      */
-    private function conLasReemplazadas(RespuestaDeTasas $respuesta): array
+    private function comprobarLaFuente(RespuestaDeTasas $respuesta, array $unidadesPorUsd, array $catalogo, DateTimeImmutable $ahora): DateTimeImmutable
     {
-        $unidades = $respuesta->unidadesPorUsd;
-        $rechazadas = $respuesta->rechazadas;
-
-        /** @var list<array{codigo: string, reemplazada_por: string, unidades_por_reemplazo: string}> $reemplazadas */
-        $reemplazadas = $this->db->query(
-            'SELECT codigo, reemplazada_por, unidades_por_reemplazo FROM monedas WHERE reemplazada_por IS NOT NULL ORDER BY codigo'
-        )->fetchAll();
-        $multiplicar = $this->db->prepare('SELECT (:unidades::numeric * :equivalencia::numeric)::text');
-        foreach ($reemplazadas as $moneda) {
-            $reemplazo = $moneda['reemplazada_por'];
-            if (!isset($respuesta->unidadesPorUsd[$reemplazo])) {
-                continue;
-            }
-            $multiplicar->execute([':unidades' => $respuesta->unidadesPorUsd[$reemplazo], ':equivalencia' => $moneda['unidades_por_reemplazo']]);
-            $unidades[$moneda['codigo']] = (string) $multiplicar->fetchColumn();
-            unset($rechazadas[$moneda['codigo']]);
+        $presentes = count(array_filter($catalogo, static fn (string $codigo): bool => isset($unidadesPorUsd[$codigo])));
+        if ($presentes < self::COBERTURA_MINIMA * count($catalogo)) {
+            throw new TasasInvalidas(sprintf(
+                'La fuente solo trae %d de las %d monedas del catálogo: no alcanza para fiarse de ella. No se actualizó nada.',
+                $presentes,
+                count($catalogo)
+            ));
         }
 
-        return ['unidades' => $unidades, 'rechazadas' => $rechazadas];
+        $cuando = $respuesta->fecha ?? $ahora;
+        if ($cuando < $ahora->modify('-' . self::DIAS_MAXIMOS_DE_LA_FUENTE . ' days')) {
+            throw new TasasInvalidas(sprintf(
+                'Los datos de la fuente son del %s: hace más de %d días que no se actualizan. No se actualizó nada.',
+                $cuando->format('Y-m-d'),
+                self::DIAS_MAXIMOS_DE_LA_FUENTE
+            ));
+        }
+        return min($cuando, $ahora);
     }
 
     /**
-     * Vuelve a expresar con la tasa real las filas que se grabaron con la de ejemplo
-     * de cada moneda de $primeras: las que tienen exactamente esa tasa anterior. Una
-     * sola consulta por tabla, no una por moneda. Con $simular solo las cuenta.
-     *
-     * @param array<string, array{anterior: string, nueva: string}> $primeras codigo de moneda => tasa de ejemplo y tasa real
-     * @return array<string, array{boletas: int, pagos: int, notas_credito: int}> por moneda, solo las que tenian filas
+     * @param array{actualizadas: array<string, mixed>, sinDato: list<string>, rechazadas: array<string, string>, sospechosas: array<string, mixed>, reexpresadas: array<string, array{boletas: int, pagos: int, notas_credito: int}>} $informe
      */
-    private function reexpresar(array $primeras, bool $simular): array
+    private static function textoDeAuditoria(string $fuente, DateTimeImmutable $cuando, array $informe): string
     {
-        if ($primeras === []) {
-            return [];
-        }
-
-        // Los codigos salen del catalogo (tres letras) y las tasas de la base (numeros): el literal del array es seguro.
-        $codigos = '{' . implode(',', array_keys($primeras)) . '}';
-        $anteriores = '{' . implode(',', array_column($primeras, 'anterior')) . '}';
-        $nuevas = '{' . implode(',', array_column($primeras, 'nueva')) . '}';
-        $cambios = 'unnest(:codigos::char(3)[], :anteriores::numeric[], :nuevas::numeric[]) AS r(codigo, anterior, nueva)';
-
-        $porMoneda = [];
-        foreach (['boletas', 'pagos', 'notas_credito'] as $tabla) {   // nombres fijos de tablas, nunca entrada de usuario
-            $sql = $simular
-                ? "SELECT x.moneda_codigo, count(*) FROM {$tabla} x JOIN {$cambios} ON r.codigo = x.moneda_codigo
-                   WHERE x.tasa_a_usd = r.anterior GROUP BY x.moneda_codigo"
-                : "WITH u AS (UPDATE {$tabla} x SET tasa_a_usd = r.nueva FROM {$cambios}
-                              WHERE x.moneda_codigo = r.codigo AND x.tasa_a_usd = r.anterior
-                              RETURNING x.moneda_codigo)
-                   SELECT moneda_codigo, count(*) FROM u GROUP BY moneda_codigo";
-            $stmt = $this->db->prepare($sql);
-            $stmt->execute([':codigos' => $codigos, ':anteriores' => $anteriores, ':nuevas' => $nuevas]);
-            /** @var array<string, int|string> $cuentas */
-            $cuentas = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
-            foreach ($cuentas as $moneda => $cantidad) {
-                $porMoneda[$moneda] ??= ['boletas' => 0, 'pagos' => 0, 'notas_credito' => 0];
-                $porMoneda[$moneda][$tabla] = (int) $cantidad;
+        $filas = ['boletas' => 0, 'pagos' => 0, 'notas_credito' => 0];
+        foreach ($informe['reexpresadas'] as $cuenta) {
+            foreach ($cuenta as $tabla => $cantidad) {
+                $filas[$tabla] += $cantidad;
             }
         }
-        ksort($porMoneda);
 
-        return $porMoneda;
+        return sprintf(
+            'Tasas de cambio actualizadas desde %s (cotización del %s UTC): %d monedas%s%s',
+            $fuente,
+            $cuando->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i'),
+            count($informe['actualizadas']),
+            $informe['sinDato'] === [] && $informe['rechazadas'] === [] && $informe['sospechosas'] === []
+                ? ''
+                : sprintf(
+                    '; sin dato: %d, rechazadas: %d, con un salto sospechoso: %d',
+                    count($informe['sinDato']),
+                    count($informe['rechazadas']),
+                    count($informe['sospechosas'])
+                ),
+            $informe['reexpresadas'] === []
+                ? ''
+                : sprintf(
+                    '; filas que pasan de la tasa de ejemplo a la real: %d boletas, %d pagos, %d notas de crédito',
+                    $filas['boletas'],
+                    $filas['pagos'],
+                    $filas['notas_credito']
+                )
+        );
     }
 }

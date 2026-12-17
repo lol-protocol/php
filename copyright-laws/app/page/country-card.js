@@ -44,7 +44,7 @@ export function renderCountryCard() {
       <div><dt>${esc(t("card.treaties"))}</dt><dd class="badge-list">${badgeList(joined)}</dd></div>
       <div><dt>${esc(t("card.notParty"))}</dt><dd class="badge-list">${badgeList(notParty, " badge-outline")}</dd></div>
       ${cell("card.unconfirmed", unconfirmed.length ? esc(unconfirmed.join(", ")) : "—")}
-      ${cell("card.folder", `<code>jurisdictions/${esc(jurisdiction.tld)}/</code>`)}
+      ${cell("card.folder", `<code>jurisdictions/built/${esc(jurisdiction.tld)}/</code>`)}
       ${cell("card.source", laws.map((row) => esc(sourceDetail(row))).join("<br>"))}
       ${cell("card.completeness", laws.map((row) => esc(completenessText(row))).join("<br>"))}
       ${cell("card.updated", esc(formatDate(app.data.meta.generatedAt)))}

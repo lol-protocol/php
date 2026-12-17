@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Maintains jurisdictions/value_translations.csv (machine translations of the descriptive values).
+// Maintains jurisdictions/source/value_translations.csv (machine translations of the descriptive values).
 //
 //   npm run translations                                  coverage per language
 //   npm run translations -- --missing=spa > todo.jsonl    values without a Spanish translation, as {"id","text"} lines

@@ -7,13 +7,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
-/** ctx: what is each module's own (DATA_DIR, P). */
-export function defineBundleSize({ DATA_DIR, P }) {
+/** ctx: what is each module's own (BUILT_DIR, P). */
+export function defineBundleSize({ BUILT_DIR, P }) {
   const RAW_BUDGET_KB = P.rawBudgetKb;
   const GZIP_BUDGET_KB = P.gzipBudgetKb;
 
   test("index.json stays within its download budget", () => {
-    const raw = readFileSync(join(DATA_DIR, "index.json"));
+    const raw = readFileSync(join(BUILT_DIR, "index.json"));
     const kb = (n) => Math.round(n / 1024);
     const zipped = gzipSync(raw).length;
     console.log(`# index.json: ${kb(raw.length)} KB (${kb(zipped)} KB gzipped); budget ${RAW_BUDGET_KB} / ${GZIP_BUDGET_KB} KB`);

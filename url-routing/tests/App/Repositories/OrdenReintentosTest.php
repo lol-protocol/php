@@ -68,7 +68,7 @@ class OrdenReintentosTest extends TestCase
     {
         $db = TestDatabases::fresh('sqlite', 'pos', seed: true);
         $pdo = $db->pdo();
-        $pdo->sqliteCreateFunction('cuenta_intento', static function () use (&$intentos): int {
+        \App\Support\Datos\Database\FuncionesSqlite::registrar($pdo, 'cuenta_intento', static function () use (&$intentos): int {
             return ++$intentos;
         }, 0);
         $falla = $mensaje === null ? '' : "SELECT RAISE(ABORT, '{$mensaje}') WHERE cuenta_intento() <= {$fallan};";

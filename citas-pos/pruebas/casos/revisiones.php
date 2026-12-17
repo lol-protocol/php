@@ -5,9 +5,11 @@ declare(strict_types=1);
 /** Validador del registro de revisiones y las tablas de docs/CRITERIOS.md. */
 
 $pruebas['comprobar-revisiones rechaza revisar el texto o las etiquetas de una cita que aún no los tiene'] = function (): void {
-    rechaza(correrComprobarRevisiones("spa,cita,spa-c1,correcto,Ana,2026-10-26,\n"), 'aún no tiene texto que revisar con el alcance cita');
-    rechaza(correrComprobarRevisiones("spa,traduccion,spa-c1,correcto,Ana,2026-10-26,\n"), 'aún no tiene texto que revisar con el alcance traduccion');
-    rechaza(correrComprobarRevisiones("spa,etiquetas,spa-c1,correcto,Ana,2026-10-26,\n"), 'aún no tiene etiquetas que revisar con el alcance etiquetas');
+    $dir = proyecto();
+    escribirJson($dir . '/datos/dinamicos/citas.json', ['citas' => [cita('spa-s1')]]);
+    rechaza(correrComprobarRevisiones("spa,cita,spa-s1,correcto,Ana,2026-10-26,\n", proyecto: $dir), 'aún no tiene texto que revisar con el alcance cita');
+    rechaza(correrComprobarRevisiones("spa,traduccion,spa-s1,correcto,Ana,2026-10-26,\n", proyecto: $dir), 'aún no tiene texto que revisar con el alcance traduccion');
+    rechaza(correrComprobarRevisiones("spa,etiquetas,spa-s1,correcto,Ana,2026-10-26,\n", proyecto: $dir), 'aún no tiene etiquetas que revisar con el alcance etiquetas');
 };
 $pruebas['comprobar-revisiones: una cita con texto admite revisar el texto, y sin etiquetas aún no admite revisar las etiquetas'] = function (): void {
     $dir = proyecto();

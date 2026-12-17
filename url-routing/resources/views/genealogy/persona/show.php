@@ -12,7 +12,7 @@
     <dd><?= esc(fecha($persona['defuncion'])) ?></dd>
 <?php endif; ?>
     <dt>Sexo</dt>
-    <dd><?= esc(['F' => 'Femenino', 'M' => 'Masculino', 'X' => 'No binario'][$persona['sexo']] ?? '—') ?></dd>
+    <dd><?= esc(['F' => 'Femenino', 'M' => 'Masculino', 'X' => 'No binario'][$persona['sexo'] ?? ''] ?? '—') ?></dd>
 </dl>
 
 <h2>Familia</h2>

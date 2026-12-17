@@ -10,6 +10,11 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 ## Arquitectura
 - `public/index.php`: front controller; `src/Http/Router.php` despacha `?page=...` a `src/Controllers/` (11).
 - `src/Operaciones/`: lo que un controlador hace bajo candado y en transacción (registrar/editar/anular pago, editar/anular boleta).
+- `src/` por tema: `Nucleo/` (Config, Database, Migrador, errores), `Http/` (Router, Peticion, Csrf, EnvioUnico, Descarga, CSV),
+	`Vista/` (View, `funciones_de_vista.php`, etiquetas, paginación), `Dominio/` (Dinero, reglas de boleta, pago y cliente,
+	mayoría de edad) y `Consulta/` (filtros y períodos). `Respaldo/`, `Tasas/`, `Estado/` y `Acceso/` son de un solo tema;
+	`Desarrollo/` es solo para `bin/recrear_con_datos_de_ejemplo.php`. Los namespaces siguen las carpetas (`App\Nucleo\Config`).
+- `datos/estaticos/` (migraciones y `datos-de-ejemplo.php`) va con el código; `datos/dinamicos/` (respaldos) lo genera la app y git lo ignora.
 - `src/Repositories/`: acceso a datos (un repo por entidad más los de reporting). SQL con parámetros; lo que se
 	interpola sale de constantes del código.
 - `views/`: plantillas PHP; toda salida pasa por `e()` (lo exige una prueba).

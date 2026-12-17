@@ -1,11 +1,11 @@
 """La taxonomía: coherencia de motivos, ánimos y paletas, y los ids de Gutenberg."""
-import yaml
 
 from construccion.asignacion import combinacion
 from plantillas import PALETAS
 from qa import validar_taxonomia
 
-from apoyo_generador import ANIMOS, CONFIG, ESCENAS, MOTIVOS, RAIZ
+from apoyo_generador import ANIMOS, CONFIG, ESCENAS, MOTIVOS
+from nucleo.rutas import del_catalogo
 
 
 def test_taxonomia_coherente():
@@ -64,5 +64,5 @@ def test_los_ids_de_autor_repetidos_son_solo_los_conocidos():
     from collections import Counter
     ids = Counter(a["id"] for m in CONFIG["movimientos"] for a in m["autores"])
     assert {k for k, n in ids.items() if n > 1} == {"eliot"}
-    titulos = yaml.safe_load((RAIZ / "catalog" / "titulos-originales.yaml").read_text(encoding="utf-8")) or {}
+    titulos = del_catalogo("titulos-originales.yaml") or {}
     assert "eliot" not in titulos.get("autores", titulos)

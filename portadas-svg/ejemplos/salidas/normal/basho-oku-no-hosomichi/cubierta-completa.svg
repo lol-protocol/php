@@ -79,10 +79,10 @@
 <use xlink:href="#ga26053" x="20000"/>
 <use xlink:href="#ga20154" x="21000"/>
 <use xlink:href="#ga12394" x="22000"/>
-<use xlink:href="#ga12426" x="23000"/>
 </g>
 <g transform="translate(19 46.03) scale(0.0042)" fill="#f2f0e3">
-<use xlink:href="#ga12290" x="0"/>
+<use xlink:href="#ga12426" x="0"/>
+<use xlink:href="#ga12290" x="1000"/>
 </g>
 <polyline points="21.774,177.722 20.532,180.516 21.153,183.932 23.327,186.416 25.5,187.037 27.674,186.416 29.847,183.932 30.468,180.516 29.226,177.722" fill="none" stroke="#d1c461" stroke-width="0.29" stroke-linejoin="miter" stroke-linecap="square"/>
 <polyline points="21.153,177.722 29.847,177.722" fill="none" stroke="#d1c461" stroke-width="0.29" stroke-linejoin="miter" stroke-linecap="square"/>

@@ -1,5 +1,5 @@
-// Builds countries/{tld}/{info.json,laws.json,laws.csv} and countries/index.json
-// from countries/privacy_laws_master.csv.
+// Builds countries/built/{tld}/{info.json,laws.json,laws.csv} and countries/built/index.json
+// from countries/source/privacy_laws_master.csv.
 //   node scripts/reorganize-by-country.js           write generated files
 //   node scripts/reorganize-by-country.js --check   fail if generated files are stale
 import {

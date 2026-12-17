@@ -2,10 +2,10 @@
 import json
 
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
+from nucleo.rutas import EJEMPLOS, RAIZ  # noqa: E402, F401
 
 
-EJ = RAIZ / "datos" / "ejemplos"
+EJ = EJEMPLOS
 
 
 cargar = lambda n: json.loads((EJ / f"{n}.json").read_text(encoding="utf-8"))

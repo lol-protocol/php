@@ -6,7 +6,7 @@ import { openApp, root } from "./browser.js";
 export const app = await openApp();
 export const { skip } = app;
 
-export const bundle = JSON.parse(readFileSync(join(root, "countries", "index.json"), "utf-8"));
+export const bundle = JSON.parse(readFileSync(join(root, "countries", "built", "index.json"), "utf-8"));
 export const laws = bundle.countries.flatMap((c) => c.laws.map((law) => ({ ...law, tld: c.tld, region: c.region })));
 export const TOTAL = laws.length;
 export const having = (...frameworks) => laws.filter((l) => frameworks.every((f) => l.frameworks.split("/").includes(f))).length;

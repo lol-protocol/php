@@ -29,9 +29,9 @@ function unitRoutes(): array
 
 function sendTexts(string $tld): never
 {
-    $index = DATA_DIR . "/$tld/texts/index.json";
+    $index = CACHE_DIR . "/$tld/texts/index.json";
     if (!is_file($index)) {
-        if (!is_dir(DATA_DIR . "/$tld")) {
+        if (!is_dir(BUILT_DIR . "/$tld")) {
             fail(404, 'No data for ' . UNIT . ": $tld");
         }
         header('Content-Type: application/json; charset=utf-8');
@@ -44,7 +44,7 @@ function sendTexts(string $tld): never
 function sendText(string $tld, string $slug): never
 {
     foreach (['md' => 'text/markdown; charset=utf-8', 'txt' => 'text/plain; charset=utf-8'] as $ext => $type) {
-        $file = DATA_DIR . "/$tld/texts/$slug.$ext";
+        $file = CACHE_DIR . "/$tld/texts/$slug.$ext";
         if (is_file($file)) {
             sendFile($file, $type);
         }
@@ -64,7 +64,7 @@ function route(string $action): never
     if (isset($unitRoutes[$action])) {
         [$name, $send] = $unitRoutes[$action];
         $tld = tldParam();
-        $send(existingFile(DATA_DIR . "/$tld/$name", 'No data for ' . UNIT . ": $tld"));
+        $send(existingFile(BUILT_DIR . "/$tld/$name", 'No data for ' . UNIT . ": $tld"));
     }
     if ($action === 'texts') {
         sendTexts(tldParam());

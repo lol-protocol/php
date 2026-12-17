@@ -41,6 +41,27 @@ final class FunnelRepositoryTest extends IntegracionTestCase
         }
     }
 
+    /**
+     * Las columnas de una cohorte con numeros exactos, en un mes que el seed no usa (1950-03): cada visitante convierte
+     * a cliente en un mes distinto (mismo mes, +1, +2, +3, +5) o nunca. mN cuenta los que convirtieron dentro de N meses.
+     */
+    public function testCohortesContaLosConvertidosDentroDeCadaVentana(): void
+    {
+        $insertar = Database::connection()->prepare(
+            "INSERT INTO usuarios_funnel (nombre, email, canal, pais_codigo, ciudad, idioma, genero, rango_de_edad,
+                                          fecha_visita, fecha_registro, fecha_lead, fecha_conversion)
+             VALUES ('Cohorte de prueba', :email, 'organico', 'US', 'Miami', 'Ingles', 'No especifica', '35-44',
+                     '1950-03-01', :etapa, :etapa, :conversion)"
+        );
+        foreach ([null, '1950-03-20', '1950-04-05', '1950-05-05', '1950-06-05', '1950-08-05'] as $conversion) {
+            $insertar->execute([':email' => 'cohorte-' . uniqid('', true) . '@example.com', ':etapa' => $conversion, ':conversion' => $conversion]);
+        }
+
+        $filas = array_column((new FunnelRepository())->cohortes('1950-01-01', '1950-12-31'), null, 'cohorte');
+
+        self::assertSame(['total' => 6, 'm0' => 1, 'm1' => 2, 'm2' => 3, 'm3' => 4], array_map('intval', array_intersect_key($filas['1950-03'], array_flip(['total', 'm0', 'm1', 'm2', 'm3']))));
+    }
+
     public function testCohortesDicenCuantosMesesLlevanCerrados(): void
     {
         $filas = (new FunnelRepository())->cohortes('2000-01-01', '2100-01-01');

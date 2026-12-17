@@ -6,7 +6,7 @@ declare(strict_types=1);
 /** @return array<string, mixed> the bundle of index.json, or usage() when it is missing or an unknown folder is asked for */
 function loadBundleOrExit(array $options): array
 {
-    $bundleFile = dataDir() . '/index.json';
+    $bundleFile = builtDir() . '/index.json';
     $bundle = is_file($bundleFile) ? json_decode((string) file_get_contents($bundleFile), true) : null;
     if (!is_array($bundle) || !isset($bundle[BUNDLE_KEY])) {
         usage(BUNDLE_KEY . '/index.json not found. Run: npm run build');
@@ -29,7 +29,7 @@ function loadBundleOrExit(array $options): array
 function runCountry(array $country, array $options, array $fieldSources, array &$run): void
 {
     $tld = $country['tld'];
-    $dir = dataDir() . "/$tld/texts";
+    $dir = cacheDir() . "/$tld/texts";
     $previous = loadIndex($dir);
     $entries = [];
     $used = [];
@@ -62,7 +62,7 @@ function main(array $argv): int
 
     $bundle = loadBundleOrExit($options);
     $run = ['totals' => ['new' => 0, 'updated' => 0, 'unchanged' => 0, 'skipped' => 0, 'failed' => 0], 'problems' => [], 'robots' => [], 'first' => true];
-    $fieldSources = $options['fieldSources'] ? loadFieldSources(dataDir()) : [];
+    $fieldSources = $options['fieldSources'] ? loadFieldSources(sourceDir()) : [];
 
     foreach ($bundle[BUNDLE_KEY] as $country) {
         if ($options['only'] && !in_array($country['tld'], $options['only'], true)) {

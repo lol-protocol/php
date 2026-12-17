@@ -22,12 +22,13 @@ on:
       - 'privacy-laws/scripts/check-links.js'
       - 'copyright-laws/scripts/check-links.js'
       - 'leyes-comunes/js/check-links.js'
-      - 'privacy-laws/countries/privacy_laws_master.csv'
-      - 'privacy-laws/countries/field_sources.csv'
-      - 'privacy-laws/countries/source_urls.csv'
-      - 'copyright-laws/jurisdictions/copyright_laws_master.csv'
-      - 'copyright-laws/jurisdictions/field_sources.csv'
-      - 'copyright-laws/jurisdictions/source_urls.csv'
+      - 'leyes-comunes/js/check-links/**'
+      - 'privacy-laws/countries/source/privacy_laws_master.csv'
+      - 'privacy-laws/countries/source/field_sources.csv'
+      - 'privacy-laws/countries/source/source_urls.csv'
+      - 'copyright-laws/jurisdictions/source/copyright_laws_master.csv'
+      - 'copyright-laws/jurisdictions/source/field_sources.csv'
+      - 'copyright-laws/jurisdictions/source/source_urls.csv'
 
 permissions:
   contents: read
@@ -65,7 +66,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then exit 0; fi
           base="origin/${{ github.base_ref }}"
-          if git diff --name-only "$base"...HEAD | grep -qxE '\.github/workflows/laws-links\.yml|(privacy|copyright)-laws/scripts/check-links\.js|leyes-comunes/check-links-core\.js'; then
+          if git diff --name-only "$base"...HEAD | grep -qxE '\.github/workflows/laws-links\.yml|(privacy|copyright)-laws/scripts/check-links\.js|leyes-comunes/js/check-links(\.js|/.*)'; then
             exit 0
           fi
           codes=$(git diff -U0 "$base"...HEAD -- */*_master.csv */field_sources.csv \

@@ -8,14 +8,14 @@ on:
     branches: [master]
     paths:
       - "url-routing/**"
-      # los pedidos de retiro pasan por su filtro (url-routing/src/Support/FiltroPedidos.php)
+      # los pedidos de retiro pasan por su filtro (url-routing/src/Support/Dominio/FiltroPedidos.php)
       - "defamatory-content-review/src/**"
       - "defamatory-content-review/config/**"
       - ".github/workflows/pruebas-url-routing.yml"
   pull_request:
     paths:
       - "url-routing/**"
-      # los pedidos de retiro pasan por su filtro (url-routing/src/Support/FiltroPedidos.php)
+      # los pedidos de retiro pasan por su filtro (url-routing/src/Support/Dominio/FiltroPedidos.php)
       - "defamatory-content-review/src/**"
       - "defamatory-content-review/config/**"
       - ".github/workflows/pruebas-url-routing.yml"
@@ -33,13 +33,15 @@ jobs:
     name: url-routing / PHP ${{ matrix.php-version }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    # PHP 8.5 es el de Ubuntu 26.04: se prueba, pero no bloquea hasta ver qué avisa (ver 02-PENDIENTES.md).
+    continue-on-error: ${{ matrix.php-version == '8.5' }}
     defaults:
       run:
         working-directory: url-routing
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.1', '8.2', '8.3', '8.4']
+        php-version: ['8.1', '8.2', '8.3', '8.4', '8.5']
 
     # The suite runs every database test on SQLite and, via TEST_PG_DSN,
     # again on PostgreSQL, so SQL that only works on one engine fails CI.

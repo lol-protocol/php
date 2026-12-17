@@ -18,7 +18,7 @@
     "deceased_data": "On state registration of death the subject gets 'deceased' status and data must be archived and stored (2022 amendment, Law No. 61); law replaced by Digital Code No. 178 from 5 Feb 2026",
     "research_exemption": "",
     "genetic_data": "Not listed: Art. 8 special categories are racial or ethnic origin, nationality, political opinions, religious or philosophical beliefs, health status, sexual inclinations",
-    "website_url": "https://reestr.dpa.gov.kg/en/npa/4",
+    "website_url": "https://dpa.gov.kg/",
     "language": "Kyrgyz/Russian",
     "frameworks": "",
     "frameworks_not": "",
@@ -35,8 +35,8 @@
         "checked": "2026-10-17"
       },
       "genetic_data": {
-        "url": "https://reestr.dpa.gov.kg/en/npa/4",
-        "confidence": "high",
+        "url": "https://dpa.gov.kg/",
+        "confidence": "medium",
         "checked": "2026-11-14"
       },
       "law_name": {
@@ -91,6 +91,12 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-17",
+        "field": "website_url",
+        "from": "https://reestr.dpa.gov.kg/en/npa/4",
+        "to": "https://dpa.gov.kg/"
+      },
       {
         "date": "2026-11-14",
         "field": "genetic_data",

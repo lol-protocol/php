@@ -24,7 +24,7 @@ Razones concretas:
   catálogo que se lee mucho y se escribe poco.
 - **PostgreSQL** escala en volumen y concurrencia, planifica bien las consultas
   recursivas sobre tablas grandes y ya está instalado y centralizado en el VPS
-  (ver `vps-setup/ARCHITECTURE.md` en la raíz del repositorio).
+  (ver `vps-setup/docs/ARCHITECTURE.md` en la raíz del repositorio).
 
 ## Configuración
 
@@ -119,7 +119,7 @@ php bin/migrate.php pos --seed         # aplica y carga datos de demostración (
   agrega un borrado por plazo sin consultarlo. La libreta `direcciones` es del
   cliente y dura lo que el cliente quiera.
   Desde el 1 de diciembre de 2026 rige la Ley 21.719 (ver
-  `privacy-laws/countries/cl/`): el titular puede pedir acceso o supresión, y la
+  `privacy-laws/countries/built/cl/`): el titular puede pedir acceso o supresión, y la
   política de privacidad del POS tiene que decir que estas direcciones se
   guardan mientras exista la orden y por qué.
 

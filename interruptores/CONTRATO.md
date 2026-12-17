@@ -4,7 +4,7 @@ Para una aplicación que no está en este repositorio (la de genealogía y POS, 
 
 ## 1. El archivo de estado efectivo (cualquier lenguaje)
 
-`php bin/estado.php --salida=/ruta/estado-efectivo.json` escribe, de forma atómica, el estado ya calculado. Se corre tras cada cambio (o desde un cron cada minuto) y la aplicación solo lee el JSON:
+`php bin/estado.php --salida=/ruta/estado-efectivo.json` escribe, de forma atómica, el estado ya calculado. Se corre tras cada cambio (o desde un cron cada minuto) y la aplicación solo lee el JSON: Lee el estado de `var/`, o de la ruta de la variable `INTERRUPTORES_VAR` (ver el README).
 
 ```json
 {

@@ -5,11 +5,13 @@ declare(strict_types=1);
 /** Datos del repositorio, validador de citas, fechas e idiomas. */
 
 $pruebas['Los datos del repositorio pasan todos los comprobadores'] = function (): void {
-    pasa(correr(RAIZ . '/bin/comprobar-paleta.php'), 'Paleta correcta');
-    pasa(correr(RAIZ . '/bin/prototipo.php', ['--comprobar']), 'al día');
-    pasa(correr(RAIZ . '/bin/render.php', ['--comprobar']), 'al día');
-    pasa(correr(RAIZ . '/bin/comprobar-citas.php'), 'Citas correctas');
-    pasa(correr(RAIZ . '/bin/comprobar-revisiones.php'), 'Registro correcto');
+    // Con el reloj de verdad: los datos reales llevan fechas de consulta y de revisión posteriores a HOY_EN_PRUEBAS.
+    $hoy = date('Y-m-d');
+    pasa(correr(RAIZ . '/bin/comprobar-paleta.php', [], $hoy), 'Paleta correcta');
+    pasa(correr(RAIZ . '/bin/prototipo.php', ['--comprobar'], $hoy), 'al día');
+    pasa(correr(RAIZ . '/bin/render.php', ['--comprobar'], $hoy), 'al día');
+    pasa(correr(RAIZ . '/bin/comprobar-citas.php', [], $hoy), 'Citas correctas');
+    pasa(correr(RAIZ . '/bin/comprobar-revisiones.php', [], $hoy), 'Registro correcto');
 };
 
 $pruebas['datos/estaticos/idiomas.json tiene 30 idiomas, con códigos de 3 y de 2 letras únicos'] = function (): void {

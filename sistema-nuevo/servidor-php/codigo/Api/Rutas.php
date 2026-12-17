@@ -23,7 +23,7 @@ use SistemaNuevo\Api\Endpoints\UsuariosEndpoint;
  * protegido; lo que se olvida es, a lo sumo, una ruta de más con sesión, nunca una abierta a cualquiera.
  *
  * "{id}" captura un entero y se lo pasa al método como argumento. El método HTTP lo verifica cada endpoint
- * (Respuestas::exigirMetodo), no la tabla.
+ * (Peticion::exigirMetodo), no la tabla.
  */
 final class Rutas
 {

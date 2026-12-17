@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { COLUMNS, DATA_DIR, PROTECTION_TYPES, REGIONS, TREATIES, buildArtifacts, findOrphans, planWrites, toCsv } from "../scripts/lib/dataset.js";
+import { COLUMNS, BUILT_DIR, PROTECTION_TYPES, REGIONS, TREATIES, buildArtifacts, findOrphans, planWrites, toCsv } from "../scripts/lib/dataset.js";
 import { loaded, readJson, records } from "./helpers/data-env.js";
 
 test("regions, protection types and treaties come from the allowed lists", () => {
@@ -21,14 +21,14 @@ test("generated per-jurisdiction files and index.json are up to date (run `npm r
 });
 
 test("each jurisdiction has its own folder named with the 2-letter TLD", () => {
-  const folders = readdirSync(DATA_DIR, { withFileTypes: true })
+  const folders = readdirSync(BUILT_DIR, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name);
   const expected = new Set(records.map((r) => r.country_code.toLowerCase()));
   assert.deepEqual([...folders].sort(), [...expected].sort());
   for (const folder of folders) {
     assert.match(folder, /^[a-z]{2}$/);
-    assert.deepEqual(readdirSync(join(DATA_DIR, folder)).filter((f) => f !== "texts").sort(), ["info.json", "laws.csv", "laws.json"]);
+    assert.deepEqual(readdirSync(join(BUILT_DIR, folder)).filter((f) => f !== "texts").sort(), ["info.json", "laws.csv", "laws.json"]);
   }
 });
 

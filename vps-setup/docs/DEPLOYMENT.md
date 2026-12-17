@@ -1,10 +1,10 @@
 # 🚀 Despliegue de punta a punta
 
 Cómo pasar de un VPS recién creado a los sitios funcionando, usando los scripts de esta carpeta.
-Qué hace cada script está en el [README](README.md); aquí está el **orden** y lo que haces tú.
+Qué hace cada script está en el [README](../README.md); aquí está el **orden** y lo que haces tú.
 
 > La versión anterior de este documento (pasos manuales con `nano`/`ln -sf`/`certbot`) está en
-> [`_Garbage/DEPLOYMENT-manual.md`](_Garbage/DEPLOYMENT-manual.md). No la sigas: los vhosts creados
+> [`_Garbage/DEPLOYMENT-manual.md`](../_Garbage/DEPLOYMENT-manual.md). No la sigas: los vhosts creados
 > a mano no llevan la marca `# vps-setup:` y después los scripts se niegan a tocarlos.
 
 En los comandos, `<IP_DEL_VPS>`, `tudominio.com` y `tu@email.com` son tuyos.
@@ -15,7 +15,7 @@ En los comandos, `<IP_DEL_VPS>`, `tudominio.com` y `tu@email.com` son tuyos.
 |---|-----------|-----------------|---------|
 | 1 | Crear el VPS con **Ubuntu 24.04 LTS** y subir tu llave SSH | panel del proveedor | §1 |
 | 2 | Apuntar el DNS (`@` y `www`) a la IP del VPS | panel de tu registrador | §2 |
-| 3 | Configurar el acceso desde tu equipo | `cp vps.env.example vps.env` + `ssh-copy-id` | §3 |
+| 3 | Configurar el acceso desde tu equipo | `cp config/vps.env.example vps.env` + `ssh-copy-id` | §3 |
 | 4 | **Comprobar que el servidor está listo** | `./remote-run.sh 00-preflight.sh tudominio.com` | §4 |
 | 5 | Ver el plan y luego instalar | `install-all.sh … --dry-run`, y después sin `--dry-run` | §4 |
 | 6 | Pedir el certificado si usaste `--skip-ssl` | `./remote-run.sh 04-setup-ssl.sh tudominio.com tu@email.com` | §4 |
@@ -62,7 +62,7 @@ No hace falta esperar a que propague para instalar: usa `--skip-ssl` (paso 4) y 
 
 ```bash
 cd vps-setup
-cp vps.env.example vps.env          # VPS_HOST=<IP_DEL_VPS>, VPS_USER, VPS_KEY (vps.env está en .gitignore)
+cp config/vps.env.example vps.env          # VPS_HOST=<IP_DEL_VPS>, VPS_USER, VPS_KEY (vps.env está en .gitignore)
 ssh-copy-id -i ~/.ssh/id_ed25519.pub ubuntu@<IP_DEL_VPS>   # una vez, con la contraseña inicial del proveedor
 ```
 
@@ -212,4 +212,4 @@ caducidad del certificado y los headers de seguridad. Sale con código 1 si algo
 | Certificado no se emite | DNS de `dominio` **y** `www`: `dig +short`; prueba el flujo con `04 ... --staging` |
 | Te quedaste fuera por SSH | Consola de rescate del proveedor; `./07_C-harden-ssh.sh --revert` |
 
-Más casos en el [README](README.md#-troubleshooting).
+Más casos en el [README](../README.md#-troubleshooting).

@@ -74,13 +74,17 @@ function temporal(): string
     return $dir;
 }
 
-/** Una copia del proyecto para romperla: bin/, src/, datos/, web/ y generado/. */
+/**
+ * Una copia del proyecto para romperla: bin/, src/, datos/, web/ y generado/. El registro de revisiones de la copia
+ * empieza vacío (solo la cabecera), para que las pruebas no dependan de las revisiones reales ni de sus fechas.
+ */
 function proyecto(): string
 {
     $dir = temporal();
     foreach (['bin', 'src', 'datos', 'web', 'generado'] as $carpeta) {
         copiar(RAIZ . '/' . $carpeta, $dir . '/' . $carpeta);
     }
+    file_put_contents($dir . '/datos/dinamicos/revisiones.csv', "idioma,alcance,elemento,veredicto,revisor,fecha,nota\n");
     return $dir;
 }
 

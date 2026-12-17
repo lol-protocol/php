@@ -18,7 +18,7 @@ require __DIR__ . '/../leyes-comunes/php/importer.php';
 LawsImporter::run([
     'title' => 'Privacy Laws',
     'db' => 'privacy_laws_db',
-    'csv' => './countries/privacy_laws_master.csv',
+    'csv' => './countries/source/privacy_laws_master.csv',
     'schema' => './database_schema.sql',
     'parent' => 'countries',
     'parentKey' => 'country_id',

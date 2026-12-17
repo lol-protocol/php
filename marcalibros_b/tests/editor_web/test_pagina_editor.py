@@ -8,7 +8,7 @@ import editor_datos
 import plantillas
 import pytest
 
-from apoyo_editor_datos import RAIZ
+from nucleo.rutas import del_manifest
 
 
 def test_la_pagina_esta_al_dia():
@@ -43,9 +43,8 @@ def test_el_script_de_la_pagina_tiene_sintaxis_valida(tmp_path):
 
 
 def test_el_catalogo_de_la_pagina_son_las_piezas_del_manifest():
-    import json
     cat = editor_datos.catalogo()
-    manifiesto = json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))["entradas"]
+    manifiesto = del_manifest()["entradas"]
     assert [p[0] for p in cat["piezas"]] == [e["id"] for e in manifiesto] and len(cat["piezas"]) == 2000
     assert len(cat["movs"]) == 15
     for p in cat["piezas"]:

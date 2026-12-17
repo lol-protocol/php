@@ -27,7 +27,7 @@ def hash_generador():
     """Hash del código que dibuja las piezas, su fuente y los catálogos que lo parametrizan."""
     h = hashlib.sha256()
     for ruta in ([f for m in MODULOS_DE_RENDER for f in archivos_de_modulo(m)]
-                 + sorted((ajustes.RAIZ / "generator" / "fuentes").glob("*.[to]tf"))
+                 + sorted(ajustes.FUENTES.glob("*.[to]tf"))
                  + [ajustes.CATALOGO / "animos.yaml", ajustes.CATALOGO / "motivos.yaml", ajustes.CATALOGO / "frases.yaml",
                     ajustes.CATALOGO / "escrituras.yaml", ajustes.CATALOGO / "regiones.yaml"]):
         h.update(ruta.relative_to(ajustes.RAIZ).as_posix().encode() + b"\0" + ruta.read_bytes() + b"\0")

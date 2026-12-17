@@ -24,8 +24,8 @@ server {
     # (POS_DOMAINS), and the 3-letter subdomain selects the language.
     server_name tudominio.com *.tudominio.com contrastocolor.com *.contrastocolor.com;
 
-    # Con la guía de docs/DESPLIEGUE.md el código queda en /var/www/php/url-routing: ajusta esta raíz a donde lo pongas.
-    root /var/www/url-routing/public;
+    # Es la ruta de docs/DESPLIEGUE.md (el código queda en /var/www/php/url-routing): ajústala si lo pones en otro sitio.
+    root /var/www/php/url-routing/public;
     index index.php;
 
     access_log /var/log/nginx/url-routing/access.log;

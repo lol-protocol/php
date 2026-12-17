@@ -18,7 +18,7 @@ def sugerencias_por_gutenberg(manifiesto):
 
 @lru_cache(maxsize=1)
 def cargar_titulos_originales():
-    """{id de autor: {id de obra: [títulos en el idioma original]}} (catalog/titulos-originales.yaml, opcional)."""
+    """{id de autor: {id de obra: [títulos en el idioma original]}} (datos/estaticos/catalogo/titulos-originales.yaml, opcional)."""
     ruta = CATALOGO / "titulos-originales.yaml"
     if not ruta.exists():
         return {}
@@ -46,7 +46,7 @@ def obra_base(autor, de):
 
 def obras_del_libro(libro, autor, titulos_originales=None):
     """Para cada obra del autor (en orden de variante), True si el título del libro se parece a su título en
-    español, al original (catalog/titulos-originales.yaml) o, en un tema «de» otra obra, al de esa obra."""
+    español, al original (datos/estaticos/catalogo/titulos-originales.yaml) o, en un tema «de» otra obra, al de esa obra."""
     originales = cargar_titulos_originales() if titulos_originales is None else titulos_originales
     titulo = _tokens(libro.get("title", ""))
     propios = originales.get(autor["id"], {})
@@ -65,7 +65,7 @@ def sugerencias_por_metadatos(libro, config, titulos_originales=None):
     (`{"title": ..., "authors": [{"name": "Bécquer, Gustavo Adolfo", "birth_year": 1836, "death_year": 1870}]}`,
     como lo da Gutendex). Devuelve [{"diseno": "cat:<pieza>", "nivel": "obra"|"autor"}]: primero las piezas
     cuya obra o tema se parece al título del libro (en español o en el idioma original, si está en
-    catalog/titulos-originales.yaml), luego las demás del mismo autor, en orden de variante."""
+    datos/estaticos/catalogo/titulos-originales.yaml), luego las demás del mismo autor, en orden de variante."""
     salida = []
     for mov in config["movimientos"]:
         for autor in mov["autores"]:
