@@ -231,7 +231,7 @@ class BusquedaDePersonasTest extends TestCase
         $pdo->commit();
 
         $llamadas = 0;
-        $pdo->sqliteCreateFunction('octet_length', static function (?string $texto) use (&$llamadas): ?int {
+        \App\Support\Datos\Database\FuncionesSqlite::registrar($pdo, 'octet_length', static function (?string $texto) use (&$llamadas): ?int {
             $llamadas++;
 
             return Database::bytes($texto);

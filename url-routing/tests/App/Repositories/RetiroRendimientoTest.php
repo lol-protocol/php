@@ -59,7 +59,7 @@ class RetiroRendimientoTest extends TestCase
         $pdo = $db->pdo();
         $llamadas = 0;
         // One octet_length() per row the search reads (see Repository::sinAcentos()): the count is the rows read.
-        $pdo->sqliteCreateFunction('octet_length', static function (?string $texto) use (&$llamadas): ?int {
+        \App\Support\Datos\Database\FuncionesSqlite::registrar($pdo, 'octet_length', static function (?string $texto) use (&$llamadas): ?int {
             $llamadas++;
 
             return \App\Support\Datos\Database::bytes($texto);
