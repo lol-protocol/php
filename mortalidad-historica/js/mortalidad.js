@@ -429,5 +429,5 @@
     };
   }
 
-  return { IDIOMAS: IDIOMAS, REGIONES: REGIONES, SEXOS: SEXOS, normalizar: normalizar, huella: huella, crear: crear };
+  return { IDIOMAS: IDIOMAS, REGIONES: REGIONES, SEXOS: SEXOS, normalizar: normalizar, huella: huella, objetos: objetos, crear: crear };
 });

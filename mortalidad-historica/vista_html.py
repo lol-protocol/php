@@ -10,6 +10,9 @@ VISTA_PLANTILLA = RAIZ / "vista_plantilla.html"
 MODULO_JS = RAIZ / "js" / "mortalidad.js"
 
 
+VISTA_JS = RAIZ / "js" / "vista.js"
+
+
 def _numero_o_nulo(texto):
     """El número de un campo, o None si está vacío."""
     return float(texto) if texto else None
@@ -32,6 +35,14 @@ def tablas_para_la_vista(datos):
     return tablas
 
 
+def _js_para_incrustar(ruta):
+    """El JS de `ruta`, listo para ir dentro de un <script>: uno que lo cerrara antes de tiempo es un error."""
+    codigo = ruta.read_text(encoding="utf-8")
+    if "</script" in codigo.lower():
+        raise SystemExit(f"js/{ruta.name} no puede contener «</script»")
+    return codigo.rstrip("\n")
+
+
 def vista(datos):
     """vista.html: la plantilla con el módulo JS y los datos incrustados (un solo archivo, sin servidor)."""
     def incrustar(valor):
@@ -39,12 +50,10 @@ def vista(datos):
         return json.dumps(valor, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     idiomas = [[codigo, nombre, propio, rtl] for codigo, (nombre, propio, rtl) in IDIOMAS.items()]
     html = VISTA_PLANTILLA.read_text(encoding="utf-8")
-    for marca in ("/*MODULO*/", "/*TABLAS*/", "/*IDIOMAS*/"):
+    for marca in ("/*MODULO*/", "/*VISTA*/", "/*TABLAS*/", "/*IDIOMAS*/"):
         if html.count(marca) != 1:
             raise SystemExit(f"vista_plantilla.html debe tener exactamente una marca {marca}")
-    modulo = MODULO_JS.read_text(encoding="utf-8")
-    if "</script" in modulo.lower():
-        raise SystemExit("js/mortalidad.js no puede contener «</script»")
-    return (html.replace("/*MODULO*/", modulo.rstrip("\n"))
+    return (html.replace("/*MODULO*/", _js_para_incrustar(MODULO_JS))
+            .replace("/*VISTA*/", _js_para_incrustar(VISTA_JS))
             .replace("/*TABLAS*/", incrustar(tablas_para_la_vista(datos)))
             .replace("/*IDIOMAS*/", incrustar(idiomas)))
