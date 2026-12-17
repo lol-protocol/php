@@ -1,5 +1,4 @@
 """Constantes de preparar_datos.py: décadas, identificadores de fuente y bandas de incertidumbre."""
-from comun import exportados
 from pathlib import Path
 
 
@@ -69,7 +68,3 @@ FUENTE_LONDRES = "londres-owid"
 
 
 FUENTE_COLERA = "thomas-2015-owid"
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)
