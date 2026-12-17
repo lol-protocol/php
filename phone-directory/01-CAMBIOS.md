@@ -52,3 +52,10 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ♻️ M2 · `WordListSync` (241 → 105 líneas): el texto de las regiones generadas pasa a `PhpWordLists`, `PythonWordLists` y `JavaWordLists`. `generar-palabras.php --comprobar` sigue al día (salida idéntica byte a byte).
 - ♻️ M3 · `JuridicalEntityPDODatabase` (340 → 250 líneas) saca `PublishableMarks` y `BusinessRows`, como `PhoneDirectoryPDODatabase` sacó `DeathMarks` y `EntryRows`.
 - ♻️ M4 · `Privacy`: `tooRecent()` y `catalogDirectories()` sustituyen tres comprobaciones del año y dos bucles casi iguales; las reglas de privacidad no cambian.
+
+## 🧽 Pulido (ronda 4: dependencias y documentos)
+- ✅ C1 · `composer.json` y `composer.lock` · exige `ext-mbstring` y `ext-pdo`: en Ubuntu 24.04 `php8.3-cli` no trae `mbstring`, y `composer install` pasaba para fallar después, al usar el parser. El lock se regeneró: cambian su `content-hash`, las extensiones de la plataforma y el `require` del paquete `defamatory-content-review` (el lock llevaba `ext-ctype` y `ext-mbstring` sin registrar). No se tocó nada más del lock.
+- ✅ D2 · `00-CONTEXTO_IA.md` · al día con #928 y #948: `LanguageDetector`, `BusinessTypeDetector`, los traits de `EntityPDODatabase`, `data/directorios.php`, dónde se escriben las listas generadas y las extensiones que exige `composer.json`.
+- ✅ D4 · `02-PENDIENTES.md` · se quita «cerrar el PR #806» (ya está cerrado), se aclara que la rama sobrante se borra a mano y se anotan las bases de la raíz, los puertos y el `ManagerV2` que se dejó como está.
+- ➖ D1 · `00-LEEME.md` · sin cambios: sigue vigente. ➖ D3 · `despliegue/desplegar-vps.sh` · sin cambios: ya simula sin argumentos, `--aplicar` ejecuta y se detiene si faltan datos, respalda antes de copiar y nunca usa `rsync --delete` (comprobado).
+- 🧪 phpunit 584 OK, PHPStan 2.1 sin errores, `composer validate` válido.
