@@ -14,6 +14,10 @@ Scripts automáticos, uno por paso, para configurar un VPS Ubuntu 24 LTS con:
 | [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Despliegue de punta a punta en orden: VPS nuevo → DNS → `install-all` → endurecer → más dominios → base de datos → mantenimiento |
 | [DOMAINS.md](docs/DOMAINS.md) | Cómo queda cada dominio en el servidor, agregar/quitar (`10_A`/`10_B`), DNS (registrador o BIND propio), SSL y mover un dominio |
 | [TOOLS-AND-UTILITIES.md](docs/TOOLS-AND-UTILITIES.md) | Referencia de cada herramienta instalada (Nginx, PHP, Python, BD, Certbot, UFW...) |
+| [00-LEEME.md](docs/00-LEEME.md) | Guía corta, con emojis, de tu Windows al VPS |
+| [00-CONTEXTO_IA.md](docs/00-CONTEXTO_IA.md) | Resumen para que otra IA entienda el proyecto (stack, decisiones, comandos) |
+| [02-PENDIENTES.md](docs/02-PENDIENTES.md) | Lo que queda por hacer, con prioridad |
+| [01-CAMBIOS.md](docs/01-CAMBIOS.md) | Qué se cambió en la última pasada de pulido |
 
 `_Garbage/` guarda, sin borrarlo, lo que quedó obsoleto (ver su README).
 
@@ -25,6 +29,7 @@ Scripts automáticos, uno por paso, para configurar un VPS Ubuntu 24 LTS con:
 | `lib.sh` y `lib/` | La biblioteca compartida, un módulo por tema (código) |
 | `plantillas/` | El texto de los archivos de configuración que se generan (datos estáticos) |
 | `config/` | `vps.env.example`, la plantilla de la configuración de `remote-run.sh`. Tu `vps.env` real va en esta carpeta, junto a los scripts, y está en `.gitignore` (datos propios, nunca en el repo) |
+| `despliegue/` | `desplegar-vps.sh`: sube el código al VPS (simulacro por defecto, respalda antes, no borra) |
 | `monitoring/` | El script del monitor que se instala en el servidor |
 | `docs/` | La documentación larga (arquitectura, despliegue, dominios, herramientas) |
 | `tests/` | `unidad/` (con stubs), `real/` (herramientas reales), `e2e/` (instalación completa) y `helpers.bash` |
