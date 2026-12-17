@@ -8,7 +8,7 @@ use PDO;
 use PDOStatement;
 
 /** Acceso de solo lectura a las acciones de un usuario: paginado, filtrable por tipo. */
-final class AlmacenAcciones
+final class AlmacenAcciones extends Almacen
 {
     private const CAMPOS =
         "a.id, a.usuario_id AS user_id, a.tipo_clave AS type, t.etiqueta AS label,
@@ -17,10 +17,6 @@ final class AlmacenAcciones
          a.comentario AS comment, a.endpoint AS endpoint, a.codigo_http AS http_status,
          a.tamano_archivo_kb AS file_size_kb, a.ip AS ip, a.ip_pais_codigo AS ip_country,
          a.ip_hora_local AS ip_local_time, a.ip_proveedor AS ip_isp, n.texto AS note";
-
-    public function __construct(private readonly PDO $pdo)
-    {
-    }
 
     /** @return array{key:string,label:string}[] Catálogo completo de tipos de acción (filtro del timeline). */
     public function tipos(): array

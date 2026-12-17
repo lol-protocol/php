@@ -11,15 +11,11 @@ use PDO;
  * JSON en datos/ quedan como artefacto legible + insumo del CSV para Java).
  * Las acciones viven en AlmacenAcciones.php (son la tabla grande, paginada).
  */
-final class AlmacenDatos
+final class AlmacenDatos extends Almacen
 {
     private const CAMPOS_USUARIO =
         'u.id, u.nombre AS name, u.pais_codigo AS country, u.edad AS age, u.genero AS gender,
          p.nombre AS country_name';
-
-    public function __construct(private readonly PDO $pdo)
-    {
-    }
 
     /** @return array{items: list<array<string,mixed>>, total: int} */
     public function usersPage(int $pagina, int $porPagina, string $busqueda): array
@@ -53,11 +49,11 @@ final class AlmacenDatos
     /** @return array<string,mixed>|null la fila del usuario, o null si no existe */
     public function userById(string $id): ?array
     {
-        $stmt = $this->pdo->prepare(
+        $stmt = $this->ejecutar(
             'SELECT ' . self::CAMPOS_USUARIO . '
-             FROM usuarios u JOIN paises p ON p.codigo = u.pais_codigo WHERE u.id = :id'
+             FROM usuarios u JOIN paises p ON p.codigo = u.pais_codigo WHERE u.id = :id',
+            ['id' => $id]
         );
-        $stmt->execute(['id' => $id]);
         $fila = $stmt->fetch();
         return $fila === false ? null : $fila;
     }

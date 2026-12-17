@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Datos;
 
-use PDO;
 
 /**
  * Rate limiting simple de /api/login por IP: N intentos fallidos → bloqueo temporal.
@@ -13,21 +12,16 @@ use PDO;
  * contador no bajaba nunca: pasado el bloqueo, un solo fallo volvía a bloquear otros 15 minutos, y
  * cuatro fallos de hace horas más uno nuevo también.
  */
-final class AlmacenIntentosLogin
+final class AlmacenIntentosLogin extends Almacen
 {
     private const MAX_INTENTOS = 5;
     private const BLOQUEO_MINUTOS = 15;
     private const RETENCION_HORAS = 24;
     private const PROBABILIDAD_PODA = 20; // 1 de cada 20 llamadas a registrarFallo poda filas viejas
 
-    public function __construct(private readonly PDO $pdo)
-    {
-    }
-
     public function bloqueadaHasta(string $ip): ?string
     {
-        $stmt = $this->pdo->prepare('SELECT bloqueado_hasta FROM intentos_login WHERE ip = ? AND bloqueado_hasta > NOW()');
-        $stmt->execute([$ip]);
+        $stmt = $this->ejecutar('SELECT bloqueado_hasta FROM intentos_login WHERE ip = ? AND bloqueado_hasta > NOW()', [$ip]);
         $valor = $stmt->fetchColumn();
         return $valor === false ? null : $valor;
     }
@@ -59,7 +53,7 @@ final class AlmacenIntentosLogin
             $this->podarViejos();
         }
 
-        $stmt = $this->pdo->prepare(
+        $stmt = $this->ejecutar(
             "INSERT INTO intentos_login (ip, intentos, ultimo_intento, bloqueado_hasta)
              VALUES (:ip, 1, NOW(), NULL)
              ON CONFLICT (ip) DO UPDATE SET
@@ -73,26 +67,24 @@ final class AlmacenIntentosLogin
                     WHEN intentos_login.intentos + 1 >= :max THEN NOW() + (:min || ' minutes')::interval
                     ELSE intentos_login.bloqueado_hasta
                 END
-             RETURNING intentos, bloqueado_hasta"
+             RETURNING intentos, bloqueado_hasta",
+            [
+                'ip' => $ip, 'max' => self::MAX_INTENTOS, 'min' => self::BLOQUEO_MINUTOS,
+                'ventana1' => self::BLOQUEO_MINUTOS, 'ventana2' => self::BLOQUEO_MINUTOS,
+            ]
         );
-        $stmt->execute([
-            'ip' => $ip, 'max' => self::MAX_INTENTOS, 'min' => self::BLOQUEO_MINUTOS,
-            'ventana1' => self::BLOQUEO_MINUTOS, 'ventana2' => self::BLOQUEO_MINUTOS,
-        ]);
         $fila = $stmt->fetch();
         return ($fila['intentos'] > self::MAX_INTENTOS) ? $fila['bloqueado_hasta'] : null;
     }
 
     public function limpiar(string $ip): void
     {
-        $stmt = $this->pdo->prepare('DELETE FROM intentos_login WHERE ip = ?');
-        $stmt->execute([$ip]);
+        $this->ejecutar('DELETE FROM intentos_login WHERE ip = ?', [$ip]);
     }
 
     /** Filas de IPs que no volvieron a fallar en self::RETENCION_HORAS: ya no aportan nada al rate limiting. */
     public function podarViejos(): void
     {
-        $stmt = $this->pdo->prepare("DELETE FROM intentos_login WHERE ultimo_intento < NOW() - (:horas || ' hours')::interval");
-        $stmt->execute(['horas' => self::RETENCION_HORAS]);
+        $this->ejecutar("DELETE FROM intentos_login WHERE ultimo_intento < NOW() - (:horas || ' hours')::interval", ['horas' => self::RETENCION_HORAS]);
     }
 }

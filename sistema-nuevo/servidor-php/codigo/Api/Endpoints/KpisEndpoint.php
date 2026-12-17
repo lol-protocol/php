@@ -6,14 +6,13 @@ namespace SistemaNuevo\Api\Endpoints;
 
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Datos\AlmacenKpis;
-use SistemaNuevo\Datos\ConexionBd;
 
 /** Endpoint: /api/kpis. Métricas agregadas para el dashboard inicial. */
 final class KpisEndpoint
 {
     public static function mostrar(): void
     {
-        $almacen = new AlmacenKpis(ConexionBd::obtener());
+        $almacen = AlmacenKpis::abrir();
         Respuestas::responder($almacen->resumen());
     }
 }

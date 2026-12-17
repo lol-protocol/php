@@ -58,6 +58,34 @@ final class Respuestas
     }
 
     /**
+     * Exige el método y el token CSRF de un endpoint que cambia estado. Si falla alguno ya respondió (405 o 403)
+     * y devuelve false: hay que cortar.
+     */
+    public static function exigirMutacion(string $metodo): bool
+    {
+        return self::exigirMetodo($metodo) && self::exigirCsrf();
+    }
+
+    /**
+     * Atiende un endpoint con varios métodos HTTP: ejecuta el manejador del método del pedido. GET se lee sin más;
+     * cualquier otro método cambia estado y exige el token CSRF. Un método sin manejador responde 405.
+     *
+     * @param array<string,callable():void> $manejadores por método ('GET', 'POST'...)
+     */
+    public static function despachar(array $manejadores): void
+    {
+        $metodo = $_SERVER['REQUEST_METHOD'] ?? '';
+        if (!isset($manejadores[$metodo])) {
+            self::metodoNoPermitido();
+            return;
+        }
+        if ($metodo !== 'GET' && !self::exigirCsrf()) {
+            return;
+        }
+        $manejadores[$metodo]();
+    }
+
+    /**
      * El cuerpo JSON del pedido como array: siempre un array, también si viene vacío, mal formado o no es un
      * objeto (un número, un string). $crudo es para las pruebas; sin él se lee php://input.
      *
