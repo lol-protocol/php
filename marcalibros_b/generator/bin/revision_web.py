@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera la página de revisión del catálogo (catalog/revision/web/).
+"""Genera la página de revisión del catálogo (salida/revision/web/).
 
 Una hoja de miniaturas por movimiento (sprites/<movimiento>.jpg, sacadas de la caché
 del build) y un index.html con los datos de las 2000 piezas. La página se publica
@@ -16,9 +16,9 @@ from pathlib import Path
 from PIL import Image
 
 from nucleo.escena import CELDA_REVISION
-from nucleo.rutas import CATALOGO, RAIZ, del_catalogo, entradas_del_manifest, taxonomia
+from nucleo.rutas import RAIZ, SALIDA, del_catalogo, entradas_del_manifest, taxonomia
 
-SALIDA = CATALOGO / "revision" / "web"
+PAGINA_WEB = SALIDA / "revision" / "web"
 CELDA = CELDA_REVISION  # vistas de revisión que guarda el build
 COLUMNAS = 20
 
@@ -27,7 +27,7 @@ def main():
     config = taxonomia()
     motivos = del_catalogo("motivos.yaml")
     manifiesto = {e["id"]: e for e in entradas_del_manifest()}
-    (SALIDA / "sprites").mkdir(parents=True, exist_ok=True)
+    (PAGINA_WEB / "sprites").mkdir(parents=True, exist_ok=True)
 
     movimientos, autores, piezas = [], [], []
     for mi, mov in enumerate(config["movimientos"]):
@@ -50,11 +50,11 @@ def main():
         filas = (len(ids) + COLUMNAS - 1) // COLUMNAS
         hoja = Image.new("RGB", (COLUMNAS * CELDA[0], filas * CELDA[1]), (0, 0, 0))
         for k, ident in enumerate(ids):
-            img = Image.open(CATALOGO / ".cache" / "rev" / f"{ident}.png").convert("RGB")
+            img = Image.open(SALIDA / ".cache" / "rev" / f"{ident}.png").convert("RGB")
             if img.size != CELDA:
                 img = img.resize(CELDA, Image.Resampling.LANCZOS)
             hoja.paste(img, ((k % COLUMNAS) * CELDA[0], (k // COLUMNAS) * CELDA[1]))
-        hoja.save(SALIDA / "sprites" / f"{mov['id']}.jpg", "JPEG", quality=78, optimize=True, progressive=True)
+        hoja.save(PAGINA_WEB / "sprites" / f"{mov['id']}.jpg", "JPEG", quality=78, optimize=True, progressive=True)
 
     datos = {
         "movimientos": movimientos, "autores": autores, "piezas": piezas,
@@ -63,9 +63,9 @@ def main():
     }
     plantilla = (Path(__file__).with_name("revision_web.html")).read_text(encoding="utf-8")
     html = plantilla.replace("/*__DATOS__*/null", json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
-    (SALIDA / "index.html").write_text(html, encoding="utf-8")
-    peso = sum(f.stat().st_size for f in (SALIDA / "sprites").glob("*.jpg"))
-    print(f"página: {(SALIDA / 'index.html').relative_to(RAIZ)} ({len(piezas)} piezas), "
+    (PAGINA_WEB / "index.html").write_text(html, encoding="utf-8")
+    peso = sum(f.stat().st_size for f in (PAGINA_WEB / "sprites").glob("*.jpg"))
+    print(f"página: {(PAGINA_WEB / 'index.html').relative_to(RAIZ)} ({len(piezas)} piezas), "
           f"sprites: {len(movimientos)} ({peso / 1e6:.1f} MB)")
 
 

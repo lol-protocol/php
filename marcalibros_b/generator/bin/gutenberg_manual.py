@@ -2,7 +2,7 @@
 """Verificación de ids de Project Gutenberg a mano (cuando no hay red desde el entorno).
 
     python generator/bin/gutenberg_manual.py lista            # escribe REVISION-GUTENBERG.csv
-    python generator/bin/gutenberg_manual.py aplicar FILE.csv # vuelca lo rellenado en catalog/taxonomia.yaml
+    python generator/bin/gutenberg_manual.py aplicar FILE.csv # vuelca lo rellenado en datos/estaticos/catalogo/taxonomia.yaml
 
 El CSV tiene una fila por autor (`pieza` vacía y `autor` con «movimiento/autor») y una por obra
 (`pieza` = id de la pieza). Se rellenan solo `estado` (`verificado` o `no_disponible`) e `id`
@@ -15,10 +15,10 @@ import argparse
 import csv
 import sys
 
-from nucleo.rutas import cargar_yaml
+from nucleo.rutas import RAIZ, cargar_yaml
 
 from csv_gutenberg.aplicar import aplicar
-from csv_gutenberg.lista import CAMPOS, CSV_LISTA, RAIZ, TAXONOMIA, filas
+from csv_gutenberg.lista import CAMPOS, CSV_LISTA, TAXONOMIA, filas
 
 def main(argv=None):
     ap = argparse.ArgumentParser()

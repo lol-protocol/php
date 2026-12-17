@@ -1,8 +1,8 @@
-"""Validar un diseño y la marca contra sus esquemas JSON (datos/)."""
+"""Validar un diseño y la marca contra sus esquemas JSON (datos/estaticos/esquemas/)."""
 from functools import lru_cache
 
 from jsonschema import Draft202012Validator, FormatChecker
-from nucleo.rutas import DATOS, cargar_json
+from nucleo.rutas import ESQUEMAS, cargar_json
 
 
 
@@ -11,7 +11,7 @@ from nucleo.rutas import DATOS, cargar_json
 
 @lru_cache(maxsize=None)
 def _validador(nombre):
-    esquema = cargar_json(DATOS / f"{nombre}.schema.json")
+    esquema = cargar_json(ESQUEMAS / f"{nombre}.schema.json")
     return Draft202012Validator(esquema, format_checker=FormatChecker())
 
 

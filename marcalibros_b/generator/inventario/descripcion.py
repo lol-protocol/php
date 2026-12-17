@@ -3,28 +3,28 @@ import ast
 import re
 
 POR_CARPETA = (
-    ("catalog/muestras/", "Pieza de muestra del catálogo (versionada)."),
+    ("datos/generados/muestras/", "Pieza de muestra del catálogo (versionada)."),
     ("marca/iconos/", "Icono de la identidad de marca, generado por marca.py."),
     ("marca/logos/", "Logo de la identidad de marca, generado por marca.py."),
     ("marca/previews/", "Preview social de la marca, generado por marca.py."),
     ("marca/estados-vacios/", "Ilustración de estado vacío de Plataforma POS, generada por marca.py."),
     ("marca/cabeceras/", "Cabecera de pantalla de Plataforma POS, generada por marca.py."),
-    ("generator/fuentes/", "Fuente tipográfica que se hornea en las piezas."),
-    ("datos/ejemplos/", "Ejemplo de diseño o marca que valida el esquema JSON."),
+    ("datos/estaticos/fuentes/", "Fuente tipográfica que se hornea en las piezas."),
+    ("datos/estaticos/ejemplos/", "Ejemplo de diseño o marca que valida el esquema JSON."),
 )
 
 
 POR_ARCHIVO = {
-    "REVISION-GUTENBERG.csv": "Lista de autores y obras para verificar a mano su id de Project Gutenberg.",
-    "catalog/manifest.json": "Índice generado de todas las piezas del catálogo (id, archivo, paleta, región, lengua…).",
-    "catalog/motivos.yaml": "Biblioteca de motivos: qué dibuja cada uno y en qué movimientos aparece.",
-    "datos/diseno.schema.json": "Esquema JSON de un diseño del editor.",
-    "datos/marca.schema.json": "Esquema JSON de una marca (identidad) del editor.",
+    "datos/estaticos/revision/REVISION-GUTENBERG.csv": "Lista de autores y obras para verificar a mano su id de Project Gutenberg.",
+    "datos/generados/manifest.json": "Índice generado de todas las piezas del catálogo (id, archivo, paleta, región, lengua…).",
+    "datos/estaticos/catalogo/motivos.yaml": "Biblioteca de motivos: qué dibuja cada uno y en qué movimientos aparece.",
+    "datos/estaticos/esquemas/diseno.schema.json": "Esquema JSON de un diseño del editor.",
+    "datos/estaticos/esquemas/marca.schema.json": "Esquema JSON de una marca (identidad) del editor.",
     "editor/index.html": "El editor web de marcalibros, de un solo archivo, con los datos del generador copiados.",
     "generator/requirements-dev.txt": "Dependencias de desarrollo y de las pruebas del generador.",
     "generator/bin/revision_web.html": "Página de revisión del catálogo generada por revision_web.py.",
     "marca/brand-tokens.yaml": "Tokens de la marca (colores, tipografías, medidas), generados por marca.py.",
-    "tests/catalogo/hashes_referencia.json": "Hash de cada una de las 2000 piezas; detecta cualquier cambio de render (--actualizar).",
+    "datos/generados/hashes_referencia.json": "Hash de cada una de las 2000 piezas; detecta cualquier cambio de render (--actualizar).",
     "pytest.ini": "Configuración de pytest y la marca `lento`.",
 }
 

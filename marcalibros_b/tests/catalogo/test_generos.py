@@ -1,15 +1,13 @@
 """Géneros como eje: cada obra del catálogo tiene uno, y los temas heredan el de su obra base."""
 import collections
-import sys
 
 import pytest
-import yaml
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
+from nucleo.rutas import RAIZ, taxonomia  # noqa: E402, F401
 
 import modelo  # noqa: E402
 
-CONFIG = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+CONFIG = taxonomia()
 GENEROS = modelo.cargar_generos()
 
 

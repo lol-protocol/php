@@ -17,7 +17,7 @@ LENGUAJES = {".py": "Python", ".yaml": "YAML", ".json": "JSON", ".md": "Markdown
              ".html": "HTML", ".txt": "Texto", ".ini": "INI", ".tsv": "TSV", ".ttf": "Fuente", ".otf": "Fuente",
              ".png": "PNG", ".jpg": "JPG", ".gitignore": "Texto"}
 BINARIOS = (".ttf", ".otf", ".png", ".jpg")
-GENERADOS = ("catalog/muestras/", "catalog/manifest.json", "marca/", "tests/catalogo/hashes_referencia.json", "manifiesto.tsv")
+GENERADOS = ("datos/generados/", "marca/", "manifiesto.tsv")
 NO_APLICA = "—"
 
 
@@ -69,7 +69,7 @@ def fila(ruta):
         con, solo = comentarios_almohadilla(texto) if ext in (".yaml", ".ini", ".gitignore") else (0, 0)
         base["definiciones"], dato = NO_APLICA, 0
     admite = ext in (".py", ".yaml", ".ini", ".gitignore", ".svg", ".html")  # lenguajes con comentarios
-    es_dato = ext in (".json", ".yaml", ".csv", ".tsv") or dato > 0 or ruta.startswith(("catalog/muestras/", "marca/"))
+    es_dato = ext in (".json", ".yaml", ".csv", ".tsv") or dato > 0 or ruta.startswith(("datos/generados/muestras/", "marca/"))
     loc = lineas_de_codigo(texto, solo)
     pendientes = bool(re.search(r"(#|//|<!--)\s*(TODO|FIXME|XXX)\b", texto))
     base.update({"lineas": str(texto.count("\n") + (0 if texto.endswith("\n") else 1)), "loc": str(loc),

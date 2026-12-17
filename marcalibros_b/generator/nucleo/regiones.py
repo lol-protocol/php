@@ -1,4 +1,4 @@
-"""Región y lengua de un autor (catalog/regiones.yaml). Solo depende de PyYAML: lo usa construir.py para el manifest."""
+"""Región y lengua de un autor (datos/estaticos/catalogo/regiones.yaml). Solo depende de PyYAML: lo usa construir.py para el manifest."""
 from functools import lru_cache
 from nucleo.rutas import CATALOGO, cargar_yaml
 

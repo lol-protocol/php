@@ -65,12 +65,8 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: |
-            marcalibros_b/catalog/.cache
-            marcalibros_b/catalog/svg
-            marcalibros_b/catalog/jpg
-            marcalibros_b/catalog/jpg2x
-            marcalibros_b/catalog/revision
-          key: marcalibros-${{ runner.os }}-py3.13-${{ hashFiles('marcalibros_b/generator/bin/construir.py', 'marcalibros_b/generator/construccion/**/*.py', 'marcalibros_b/generator/nucleo/**/*.py', 'marcalibros_b/generator/plantillas/**/*.py', 'marcalibros_b/generator/qa/**/*.py', 'marcalibros_b/generator/texto/**/*.py', 'marcalibros_b/generator/fuentes/*.ttf', 'marcalibros_b/generator/fuentes/*.otf', 'marcalibros_b/catalog/*.yaml') }}
+            marcalibros_b/salida
+          key: marcalibros-${{ runner.os }}-py3.13-${{ hashFiles('marcalibros_b/generator/bin/construir.py', 'marcalibros_b/generator/construccion/**/*.py', 'marcalibros_b/generator/nucleo/**/*.py', 'marcalibros_b/generator/plantillas/**/*.py', 'marcalibros_b/generator/qa/**/*.py', 'marcalibros_b/generator/texto/**/*.py', 'marcalibros_b/datos/estaticos/fuentes/*.ttf', 'marcalibros_b/datos/estaticos/fuentes/*.otf', 'marcalibros_b/datos/estaticos/catalogo/*.yaml') }}
           restore-keys: |
             marcalibros-${{ runner.os }}-py3.13-
 
@@ -97,11 +93,11 @@ jobs:
         with:
           name: marcalibros-catalogo
           path: |
-            marcalibros_b/catalog/svg
-            marcalibros_b/catalog/jpg
-            marcalibros_b/catalog/jpg2x
-            marcalibros_b/catalog/revision
-            marcalibros_b/catalog/manifest.json
+            marcalibros_b/salida/svg
+            marcalibros_b/salida/jpg
+            marcalibros_b/salida/jpg2x
+            marcalibros_b/salida/revision
+            marcalibros_b/datos/generados/manifest.json
             marcalibros_b/editor/plantillas
           if-no-files-found: error
           retention-days: 30

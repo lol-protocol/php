@@ -1,10 +1,11 @@
 """El prellenado del CSV de Gutenberg: solo con lo que Gutendex afirma."""
-from apoyo_modelo import RAIZ, _libro
+from apoyo_modelo import _libro
+from nucleo.rutas import CATALOGO, taxonomia
 
 
 def test_prellenado_de_gutenberg_solo_con_lo_que_gutendex_afirma(tmp_path):
     import verificar_gutenberg
-    config = __import__("yaml").safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = taxonomia()
     poe = ("Poe, Edgar Allan", 1809, 1849)
     shelley = ("Shelley, Mary Wollstonecraft", 1797, 1851)
     respuestas = {
@@ -34,7 +35,7 @@ def test_prellenado_de_gutenberg_solo_con_lo_que_gutendex_afirma(tmp_path):
     ruta = tmp_path / "pre.csv"
     verificar_gutenberg.escribir_csv(todas, ruta)
     tax = tmp_path / "taxonomia.yaml"
-    shutil.copy(RAIZ / "catalog" / "taxonomia.yaml", tax)
+    shutil.copy(CATALOGO / "taxonomia.yaml", tax)
     assert gutenberg_manual.aplicar(ruta, tax) == []
     nueva = __import__("yaml").safe_load(tax.read_text(encoding="utf-8"))
     mary = next(a for m in nueva["movimientos"] if m["id"] == "gotico" for a in m["autores"] if a["id"] == "shelley-mary")
@@ -43,7 +44,7 @@ def test_prellenado_de_gutenberg_solo_con_lo_que_gutendex_afirma(tmp_path):
 
 def test_un_autor_vivo_o_reciente_sin_libros_queda_no_disponible():
     import verificar_gutenberg
-    config = __import__("yaml").safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = taxonomia()
     filas = {(f["pieza"] or f["autor"]): f for f in verificar_gutenberg.prellenar(config, buscar=lambda n: [])}
     assert filas["realismo-magico/rulfo"]["estado"] == "no_disponible" and "1986" in filas["realismo-magico/rulfo"]["nota"]
     assert filas["romanticismo/poe"]["estado"] == ""  # murió en 1849: que no haya resultados no basta para decir no_disponible

@@ -34,7 +34,7 @@ Títulos más inciertos (revisarlos en la página de revisión): Belli, Garro, U
 Las demás (Bécquer, Espronceda, Darío, Martí, Quevedo, Góngora, Calderón, Cervantes, Virgilio, Horacio, Ovidio, Baudelaire, Mallarmé, Verlaine, Rilke, Yeats, Dickens, Stoker, Shelley, Le Fanu, Brontë, Stevenson…) las recuerdo con bastante seguridad, pero siguen sin verificar.
 
 ## 4. Frases originales del Realismo mágico (14)
-Son textos propios, firmados «Marcalibros»; no citan a ningún autor real. Confirma el tono o cámbialas en `catalog/frases.yaml`.
+Son textos propios, firmados «Marcalibros»; no citan a ningún autor real. Confirma el tono o cámbialas en `datos/estaticos/catalogo/frases.yaml`.
 
 - En ese pueblo, los relojes olvidaban la hora
 - La abuela hablaba con los muertos y ellos le contestaban
@@ -67,7 +67,7 @@ Cinco autores más por movimiento, de literaturas poco presentes (rusa, italiana
 - **Clasicismo**: Eurípides, Esquilo, Aristófanes, Plauto, Friedrich Schiller
 - **Simbolismo**: Aleksandr Blok, Stefan George, Gabriele D'Annunzio, Henrik Ibsen, Georges Rodenbach
 
-Frases nuevas (33, `catalog/frases.yaml`, todas `sin_verificar`): Pushkin, Leopardi, Heine, Mickiewicz, Lamartine, Wilde, Lovecraft, Gógol, Stendhal, Fontane, Crane, Machado, Éluard, Stein, La Fontaine, Marino, Gryphius, Esquilo, Plauto, Schiller, Blok, George, D'Annunzio e Ibsen. La más dudosa de atribución exacta: la de Stein («Sacred Emily») y la de Marino (¿«La Murtoleide»?).
+Frases nuevas (33, `datos/estaticos/catalogo/frases.yaml`, todas `sin_verificar`): Pushkin, Leopardi, Heine, Mickiewicz, Lamartine, Wilde, Lovecraft, Gógol, Stendhal, Fontane, Crane, Machado, Éluard, Stein, La Fontaine, Marino, Gryphius, Esquilo, Plauto, Schiller, Blok, George, D'Annunzio e Ibsen. La más dudosa de atribución exacta: la de Stein («Sacred Emily») y la de Marino (¿«La Murtoleide»?).
 
 ## 7. Fase 4 de la ampliación: 5 movimientos nuevos, 50 autores y 500 obras (de memoria, solo canon)
 Diez autores por movimiento; todas las obras y temas son borrador, escritos de memoria y sin verificar (títulos, tipo, orden y atribución de los temas que salen de una obra).
@@ -79,5 +79,5 @@ Diez autores por movimiento; todas las obras y temas son borrador, escritos de m
 
 Cosas concretas a revisar: la fecha de muerte de Murasaki Shikibu en la frase (se puso 1031, la fecha es incierta); los capítulos de *Genji* (tipo `capítulo`); las obras de Al-Mutanabbi y de Kabir, que salen en parte como temas genéricos de su obra principal; la frase de Tagore.
 
-Se retiraron las frases en árabe, persa, hindi, la de *Genji* y la de Lu Xun, que no se recordaban con total seguridad. En Oriente quedan las de Bashō, Li Bai, Du Fu y Tagore. Las escrituras árabe y devanagari siguen soportadas (fuentes y pruebas con un verso de muestra en `catalog/escrituras.yaml`) y se pueden volver a usar cuando haya texto verificado.
+Se retiraron las frases en árabe, persa, hindi, la de *Genji* y la de Lu Xun, que no se recordaban con total seguridad. En Oriente quedan las de Bashō, Li Bai, Du Fu y Tagore. Las escrituras árabe y devanagari siguen soportadas (fuentes y pruebas con un verso de muestra en `datos/estaticos/catalogo/escrituras.yaml`) y se pueden volver a usar cuando haya texto verificado.
 

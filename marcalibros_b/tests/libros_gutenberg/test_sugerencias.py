@@ -1,7 +1,8 @@
 """Sugerencias de piezas para un libro: por Gutenberg y por metadatos (autor, años y títulos originales)."""
 import modelo
 
-from apoyo_modelo import MANIFIESTO, PIEZAS, RAIZ
+from apoyo_modelo import MANIFIESTO, PIEZAS
+from nucleo.rutas import taxonomia
 
 
 def test_sugerencias_solo_con_id_verificado():
@@ -14,7 +15,7 @@ def test_sugerencias_solo_con_id_verificado():
 
 
 def test_sugerencias_por_metadatos_reconocen_autor_y_obra():
-    config = __import__("yaml").safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = taxonomia()
     libro = {"title": "Rimas", "authors": [{"name": "Bécquer, Gustavo Adolfo", "birth_year": 1836, "death_year": 1870}]}
     s = modelo.sugerencias_por_metadatos(libro, config)
     assert s and all(x["diseno"].startswith("cat:romanticismo-becquer-") for x in s)
@@ -28,7 +29,7 @@ def test_sugerencias_por_metadatos_reconocen_autor_y_obra():
 
 
 def test_sugerencias_por_metadatos_no_confunden_autores():
-    config = __import__("yaml").safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = taxonomia()
     # mismo apellido, otros años: no es Poe ni Dickens
     assert modelo.sugerencias_por_metadatos({"title": "x", "authors": [{"name": "Poe, Alguien", "birth_year": 1950, "death_year": 2010}]}, config) == []
     assert modelo.sugerencias_por_metadatos({"title": "x", "authors": [{"name": "Anónimo"}]}, config) == []
@@ -43,7 +44,7 @@ def test_sugerencias_por_metadatos_no_confunden_autores():
 
 
 def test_titulos_en_idioma_original_reconocen_la_obra():
-    config = __import__("yaml").safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = taxonomia()
     poe = {"name": "Poe, Edgar Allan", "birth_year": 1809, "death_year": 1849}
     primero = modelo.sugerencias_por_metadatos({"title": "The Raven", "authors": [poe]}, config)[0]
     assert primero == {"diseno": "cat:romanticismo-poe-01", "nivel": "obra"}
@@ -60,7 +61,7 @@ def test_titulos_en_idioma_original_reconocen_la_obra():
 
 
 def test_los_titulos_originales_apuntan_a_obras_que_existen():
-    config = __import__("yaml").safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = taxonomia()
     ids = {a["id"]: {o["id"] for o in a["obras"]} for m in config["movimientos"] for a in m["autores"]}
     for autor, obras in modelo.cargar_titulos_originales().items():
         assert autor in ids, autor
@@ -71,7 +72,7 @@ def test_los_titulos_originales_apuntan_a_obras_que_existen():
 
 def test_informe_de_candidatos_filtra_por_autor_y_marca_las_obras():
     import verificar_gutenberg
-    config = __import__("yaml").safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = taxonomia()
     poe = {"id": 2147, "title": "The Raven", "languages": ["en"], "authors": [{"name": "Poe, Edgar Allan", "birth_year": 1809, "death_year": 1849}]}
     otro = {"id": 99, "title": "Poe Studies", "languages": ["en"], "authors": [{"name": "Smith, Jane", "birth_year": 1900, "death_year": 1990}]}
     informe = verificar_gutenberg.informe(config, "romanticismo", buscar=lambda nombre: [poe, otro] if "Poe" in nombre else [])
@@ -82,7 +83,7 @@ def test_informe_de_candidatos_filtra_por_autor_y_marca_las_obras():
 
 
 def test_un_tema_de_una_obra_encuentra_su_obra_base():
-    config = __import__("yaml").safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+    config = taxonomia()
     mary = next(a for m in config["movimientos"] if m["id"] == "gotico" for a in m["autores"] if a["id"] == "shelley-mary")
     assert mary["obras"][modelo.obra_base(mary, "Frankenstein")]["id"] == "frankenstein-o-el-moderno-prometeo"
     stoker = next(a for m in config["movimientos"] if m["id"] == "gotico" for a in m["autores"] if a["id"] == "stoker")

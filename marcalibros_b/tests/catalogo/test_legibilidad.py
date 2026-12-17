@@ -1,11 +1,11 @@
 """Legibilidad de las piezas: siluetas, motivos visibles, franja de texto y formato."""
-import json
 
 import pytest
 from construccion.franja_texto import INTENSIDADES_CALMA
 from construccion.seleccion import SIN_COMPROBAR_VISIBILIDAD
 
-from apoyo_generador import RAIZ, _piezas
+from apoyo_generador import _piezas
+from nucleo.rutas import del_manifest
 
 
 def test_paletas_con_siluetas_legibles():
@@ -18,7 +18,7 @@ def test_paletas_con_siluetas_legibles():
 
 def test_motivos_visibles_en_miniatura():
     from qa import MIN_PIXELES_MOTIVO
-    manifiesto = json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))
+    manifiesto = del_manifest()
     for e in manifiesto["entradas"]:
         if e["motivo"] not in SIN_COMPROBAR_VISIBILIDAD:
             assert e["pixeles_motivo"] >= MIN_PIXELES_MOTIVO, f"{e['id']}: {e['motivo']}"
@@ -26,7 +26,7 @@ def test_motivos_visibles_en_miniatura():
 
 def test_franja_de_texto_en_el_manifest():
     from qa import MIN_CONTRASTE_TEXTO, OPACIDADES_VELO
-    manifiesto = json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))
+    manifiesto = del_manifest()
     for e in manifiesto["entradas"]:
         assert e["texto_recomendado"] in ("claro", "oscuro")
         assert e["velo"] in (0.0, *OPACIDADES_VELO)

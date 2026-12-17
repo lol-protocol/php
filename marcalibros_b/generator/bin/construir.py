@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera los marcalibros a partir de catalog/taxonomia.yaml.
+"""Genera los marcalibros a partir de datos/estaticos/catalogo/taxonomia.yaml.
 
 Uso, desde la raíz del repo:
     python generator/bin/construir.py --all

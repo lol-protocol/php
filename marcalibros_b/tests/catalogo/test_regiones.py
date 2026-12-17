@@ -1,15 +1,12 @@
 """Región y lengua como eje: cada autor tiene zona y lengua, y el manifest y el editor las llevan."""
-import json
-import sys
 
-import yaml
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
+from nucleo.rutas import RAIZ, del_manifest, taxonomia  # noqa: E402, F401
 
 import editor_datos  # noqa: E402
 from nucleo import regiones  # noqa: E402
 
-CONFIG = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+CONFIG = taxonomia()
 REG = regiones.cargar_regiones()
 AUTORES = [(m["id"], a) for m in CONFIG["movimientos"] for a in m["autores"]]
 
@@ -44,7 +41,7 @@ def test_una_region_desconocida_se_rechaza():
 
 
 def test_el_manifest_lleva_zona_y_lengua():
-    entradas = json.loads((RAIZ / "catalog" / "manifest.json").read_text(encoding="utf-8"))["entradas"]
+    entradas = del_manifest()["entradas"]
     por_autor = {(m, a["id"]): a for m, a in AUTORES}
     for e in entradas:
         a = por_autor[(e["movimiento"], e["autor_id"])]

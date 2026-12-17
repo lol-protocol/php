@@ -11,11 +11,11 @@ from . import ajustes
 
 
 def _rutas_cache(ident):
-    return ajustes.CATALOGO / ".cache" / "mini" / f"{ident}.png", ajustes.CATALOGO / ".cache" / "rev" / f"{ident}.png"
+    return ajustes.SALIDA / ".cache" / "mini" / f"{ident}.png", ajustes.SALIDA / ".cache" / "rev" / f"{ident}.png"
 
 
 def cargar_cache():
-    ruta = ajustes.CATALOGO / ".cache" / "piezas.json"
+    ruta = ajustes.SALIDA / ".cache" / "piezas.json"
     return cargar_json(ruta) if ruta.exists() else {}
 
 
@@ -29,7 +29,7 @@ def _escribir_atomico(ruta, texto):
 
 
 def guardar_cache(cache):
-    _escribir_atomico(ajustes.CATALOGO / ".cache" / "piezas.json", json.dumps(cache, ensure_ascii=False) + "\n")
+    _escribir_atomico(ajustes.SALIDA / ".cache" / "piezas.json", json.dumps(cache, ensure_ascii=False) + "\n")
 
 
 @contextmanager
@@ -37,7 +37,7 @@ def _bloqueo(espera=0.05, caduca=120):
     """Exclusión mutua entre procesos sobre los archivos compartidos (manifest y caché), para poder generar
     varios movimientos a la vez (generator/bin/construir_paralelo.py). Portátil: un archivo creado con O_EXCL; uno
     de más de `caduca` segundos es de un proceso caído y se retira."""
-    ruta = ajustes.CATALOGO / ".cache" / "catalogo.lock"
+    ruta = ajustes.SALIDA / ".cache" / "catalogo.lock"
     ruta.parent.mkdir(parents=True, exist_ok=True)
     while True:
         try:

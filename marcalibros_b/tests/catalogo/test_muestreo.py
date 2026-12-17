@@ -1,12 +1,10 @@
 """El muestreo de escenas (sin Pillow) decide como el raster: mismos colores, mismas decisiones."""
 import ast
-import sys
 from pathlib import Path
 
 import numpy as np
-import yaml
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
+from nucleo.rutas import RAIZ, taxonomia  # noqa: E402, F401
 
 from construccion.asignacion import cargar_animos  # noqa: E402
 from construccion.franja_texto import _calmar_cielo  # noqa: E402
@@ -16,7 +14,7 @@ import qa  # noqa: E402
 from nucleo.render_raster import a_imagen  # noqa: E402
 from nucleo.escena import ALTO, ANCHO, Escena  # noqa: E402
 
-CONFIG = yaml.safe_load((RAIZ / "catalog" / "taxonomia.yaml").read_text(encoding="utf-8"))
+CONFIG = taxonomia()
 ANIMOS = cargar_animos()
 
 

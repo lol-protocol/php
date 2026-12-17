@@ -1,10 +1,23 @@
-"""Dónde está cada cosa del proyecto: la raíz, el catálogo y los datos. Un solo lugar para todos los módulos."""
+"""Dónde está cada cosa del proyecto. Un solo lugar para todos los módulos.
+
+    datos/estaticos/   lo que escribe una persona y manda sobre todo lo demás (catálogo YAML, fuentes, esquemas…)
+    datos/generados/   lo que produce el generador y sí se versiona (manifest, muestras, hashes de referencia)
+    salida/            el catálogo completo (SVG, JPG, hojas de revisión, caché): no se versiona, lo publica la CI
+"""
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent.parent
-CATALOGO = RAIZ / "catalog"
-DATOS = RAIZ / "datos"
-FUENTES = Path(__file__).resolve().parent.parent / "fuentes"
+GENERADOR = Path(__file__).resolve().parent.parent
+RAIZ = GENERADOR.parent
+
+ESTATICOS = RAIZ / "datos" / "estaticos"
+CATALOGO = ESTATICOS / "catalogo"  # YAML de entrada: taxonomía, motivos, frases…
+ESQUEMAS = ESTATICOS / "esquemas"
+EJEMPLOS = ESTATICOS / "ejemplos"
+FUENTES = ESTATICOS / "fuentes"
+REVISION = ESTATICOS / "revision"
+
+GENERADOS = RAIZ / "datos" / "generados"
+SALIDA = RAIZ / "salida"
 
 
 def cargar_yaml(ruta):
@@ -20,16 +33,20 @@ def cargar_json(ruta):
 
 
 def del_catalogo(nombre, base=None):
-    """Un archivo de catalog/ (YAML o JSON, según su extensión). `base` permite que las pruebas cambien la carpeta."""
-    ruta = (base or CATALOGO) / nombre
-    return cargar_json(ruta) if ruta.suffix == ".json" else cargar_yaml(ruta)
+    """Un YAML de datos/estaticos/catalogo/. `base` permite que las pruebas cambien la carpeta."""
+    return cargar_yaml((base or CATALOGO) / nombre)
+
+
+def del_manifest(base=None):
+    """datos/generados/manifest.json: el índice de todas las piezas. `base` permite que las pruebas cambien la carpeta."""
+    return cargar_json((base or GENERADOS) / "manifest.json")
 
 
 def taxonomia(base=None):
-    """catalog/taxonomia.yaml: movimientos, autores y obras (la fuente de verdad)."""
+    """taxonomia.yaml: movimientos, autores y obras (la fuente de verdad)."""
     return del_catalogo("taxonomia.yaml", base)
 
 
 def entradas_del_manifest(base=None):
-    """Las piezas de catalog/manifest.json."""
-    return del_catalogo("manifest.json", base)["entradas"]
+    """Las piezas del manifest."""
+    return del_manifest(base)["entradas"]

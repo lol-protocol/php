@@ -12,6 +12,11 @@ from .ajustes import DENSIDAD_ALTA, GRANO_JPG, VERSION_GENERADOR
 from .asignacion import combinacion, semilla
 
 
+def _archivo(subcarpeta, ident, extension):
+    """La ruta de una pieza como la guarda el manifest: relativa a la raíz del proyecto y con `/`."""
+    return (ajustes.SALIDA / subcarpeta / f"{ident}.{extension}").relative_to(ajustes.RAIZ).as_posix()
+
+
 def construir(config, mov, autor, v, intento=0, animos=None, ocultar_motivo=False):
     s = semilla(mov["id"], autor["id"], v, intento)
     arquetipo, paleta = combinacion(mov, autor, v, animos)
@@ -44,11 +49,11 @@ def construir(config, mov, autor, v, intento=0, animos=None, ocultar_motivo=Fals
         "semilla": s,
         "ancho": ANCHO,
         "alto": ALTO,
-        "archivo": f"catalog/{formato}/{ident}.{formato}",
+        "archivo": _archivo(formato, ident, formato),
         "version_generador": VERSION_GENERADOR,
     }
     if formato == "jpg":
-        entrada["archivo_2x"] = f"catalog/jpg2x/{ident}.jpg"
+        entrada["archivo_2x"] = _archivo("jpg2x", ident, "jpg")
         entrada["ancho_2x"], entrada["alto_2x"] = ANCHO * DENSIDAD_ALTA, ALTO * DENSIDAD_ALTA
     return entrada, esc
 
