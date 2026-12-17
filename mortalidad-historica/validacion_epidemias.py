@@ -1,7 +1,7 @@
 """Validación de las epidemias, las revisiones y el modelo log-cuadrático."""
 import re
 import modelo
-from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, huella, REGIONES, exportados
+from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, huella, REGIONES
 from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer, _numero, _uno_de
 
 
@@ -77,7 +77,3 @@ def validar_modelo(error):
             if valor is None or valor != valor or abs(valor) > 100:
                 error("modelo_logcuadratico", i, f"{columna} «{f[columna]}» no es un número razonable")
     return filas
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

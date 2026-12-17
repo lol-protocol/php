@@ -1,14 +1,13 @@
 """Datos históricos: Londres, Inglaterra, países y las comprobaciones del cólera y de OMIM."""
-from comun import exportados
 from pathlib import Path
+from comun import leer_csv
 from preparar_constantes import FUENTE_COLERA, FUENTE_INGLATERRA, FUENTE_LONDRES
-from preparar_lectores import _filas
 
 
 def construir_londres(ruta):
     """Las filas de londres_muertes.csv: [año, muertes totales, muertes por viruela, estado, fuente]."""
     filas = []
-    for f in _filas(ruta):
+    for f in leer_csv(ruta)[1]:
         columnas = [c for c in f if c not in ("Entity", "Year")]
         viruela = next(c for c in columnas if c.startswith("Deaths from Smallpox"))
         totales = next(c for c in columnas if c.startswith("Deaths from all causes"))
@@ -24,7 +23,7 @@ def construir_inglaterra(ruta):
     Hasta 1861 la fuente (Wrigley y Schofield) da quinquenios, y el año de cada fila es el primero del quinquenio;
     desde 1862 son anuales (Mitchell) y, desde 2004, de la ONS del Reino Unido."""
     filas = []
-    for f in _filas(ruta):
+    for f in leer_csv(ruta)[1]:
         natalidad = next(f[c] for c in f if c.startswith("Crude Birth Rate"))
         mortalidad = next(f[c] for c in f if c.startswith("Crude Death Rate"))
         if natalidad == "" or mortalidad == "":
@@ -35,7 +34,7 @@ def construir_inglaterra(ruta):
 
 def construir_paises(ruta):
     """Las filas de paises.csv: [código, nombre, región], de Listado-paises/paises.csv."""
-    return sorted([f["codigo"], f["pais"], f["region"]] for f in _filas(ruta))
+    return sorted([f["codigo"], f["pais"], f["region"]] for f in leer_csv(ruta)[1])
 
 
 def comprobar_colera(ruta, epidemias):
@@ -44,7 +43,7 @@ def comprobar_colera(ruta, epidemias):
     `epidemias` son las filas de epidemias.csv; las que traen la fuente `thomas-2015-owid` deben tener como
     muertes mínimas y máximas el valor de la serie en su último año (el de 1832 suma el brote de 1831-1832).
     """
-    serie = {int(f["Year"]): int(float(f["Cholera deaths"])) for f in _filas(ruta)}
+    serie = {int(f["Year"]): int(float(f["Cholera deaths"])) for f in leer_csv(ruta)[1]}
     for f in epidemias:
         if f["fuente"] != FUENTE_COLERA:
             continue
@@ -84,7 +83,3 @@ def comprobar_omim(ruta, hereditarias):
         if f["omim"] not in omim or obsoleto:
             raise SystemExit(f"hereditarias.csv: {f['id']}: OMIM {f['omim']} no es un xref de {f['mondo']} en MONDO"
                              + (" (término obsoleto)" if obsoleto else ""))
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

@@ -1,5 +1,5 @@
 """Validación de las series: Londres, Inglaterra y la esperanza de vida."""
-from comun import CALIDADES, REGIONES, SEXOS, exportados
+from comun import CALIDADES, REGIONES, SEXOS
 from validacion_base import _anios, _entero, _estado_y_fuente, _leer, _numero, _sin_repetir, _uno_de
 
 
@@ -76,7 +76,3 @@ def validar_esperanza_vida(error, paises):
         clave = (cod, f["desde"], f["hasta"], f["sexo"], f["edad"])
         _sin_repetir("esperanza_vida", i, error, clave, vistos, clave)
     return filas
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

@@ -1,5 +1,5 @@
 """Reglas comunes de la validación de los CSV de datos/: columnas, el acumulador de errores y los lectores de campos."""
-from comun import DATOS, ESTADOS, huella, RE_ID, leer_csv, exportados
+from comun import DATOS, ESTADOS, huella, RE_ID, leer_csv
 
 
 COLUMNAS = {
@@ -105,7 +105,3 @@ def _ids_unicos(nombre, filas, error, clave="id"):
             error(nombre, i, f"{clave} «{valor}» debe ser minúsculas, dígitos y guion bajo")
         _sin_repetir(nombre, i, error, f"{clave} «{valor}»", vistos, valor)
     return set(vistos)
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

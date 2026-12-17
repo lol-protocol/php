@@ -165,25 +165,19 @@
   }
 
   function crear(tablas) {
-    var modernas = null;
-    var historicas = null;
-    var paises = null;
-    var epidemias = null;
-    var hitos = null;
+    var objetosDe = {};   // las tablas leídas como objetos, una vez cada una
     var periodos = null;
     var londres = null;
     var inglaterra = null;
 
-    function perezoso(nombre, cache) { return cache || objetos(tablas[nombre]); }
+    function filas(nombre) { return objetosDe[nombre] || (objetosDe[nombre] = objetos(tablas[nombre])); }
 
     function causaModerna(termino, idioma) {
       if (IDIOMAS.indexOf(idioma) < 0) lanzar('idioma «' + idioma + '»: debe ser un código ISO 639-3');
-      modernas = perezoso('causas_modernas', modernas);
-      historicas = perezoso('causas_historicas', historicas);
       var porId = {};
-      modernas.forEach(function (c) { porId[c.id] = c; });
+      filas('causas_modernas').forEach(function (c) { porId[c.id] = c; });
       var clave = normalizar(termino);
-      var encontradas = historicas
+      var encontradas = filas('causas_historicas')
         .filter(function (f) { return f.idioma === idioma && normalizar(f.termino) === clave; })
         .map(function (f) {
           var m = porId[f.causa_id];
@@ -196,7 +190,7 @@
     }
 
     function regionDe(pais) {
-      paises = perezoso('paises', paises);
+      var paises = filas('paises');
       for (var i = 0; i < paises.length; i++) {
         if (paises[i].codigo === pais) return paises[i].region;
       }
@@ -212,9 +206,8 @@
         regionDelPais = regionDe(pais);
         if (regionDelPais === null) lanzar('país «' + pais + '»: no está en paises.csv');
       }
-      epidemias = perezoso('epidemias', epidemias);
       var resultado = [];
-      epidemias.forEach(function (f) {
+      filas('epidemias').forEach(function (f) {
         var desde = parseInt(f.desde, 10);
         var hasta = f.hasta === '' ? null : parseInt(f.hasta, 10);
         var regiones = f.regiones.split(';');
@@ -230,9 +223,16 @@
     }
 
     function hitosDe(codigo) {
-      hitos = perezoso('hitos_registro', hitos);
-      return hitos.filter(function (f) { return f.codigo === codigo; })
+      return filas('hitos_registro').filter(function (f) { return f.codigo === codigo; })
         .sort(function (a, b) { return parseInt(a.desde, 10) - parseInt(b.desde, 10); });
+    }
+
+    // El período [desde, hasta, …] de `lista` que contiene `anio`, o null.
+    function periodoQueContiene(lista, anio) {
+      for (var i = 0; i < lista.length; i++) {
+        if (lista[i][0] <= anio && anio <= lista[i][1]) return lista[i];
+      }
+      return null;
     }
 
     function periodoQueCubre(codigo, anio, edad, sexo) {
@@ -250,11 +250,7 @@
             bajo === null ? null : [bajo, Number(f[c.incertidumbre_alta])]]);
         });
       }
-      var lista = periodos[codigo + '|' + sexo + '|' + edad] || [];
-      for (var i = 0; i < lista.length; i++) {
-        if (lista[i][0] <= anio && anio <= lista[i][1]) return lista[i];
-      }
-      return null;
+      return periodoQueContiene(periodos[codigo + '|' + sexo + '|' + edad] || [], anio);
     }
 
     function esperanzaRestante(codigo, anio, edad, sexo) {
@@ -276,11 +272,9 @@
     function perfilDe(codigo, anio, sexo) {
       comprobarSexo(sexo);
       periodoQueCubre(codigo, anio, 0, sexo);   // arma el índice de períodos
-      var desde = null, e0 = null, lista = periodos[codigo + '|' + sexo + '|0'] || [];
-      for (var i = 0; i < lista.length; i++) {
-        if (lista[i][0] <= anio && anio <= lista[i][1]) { desde = lista[i][0]; e0 = lista[i][2]; break; }
-      }
-      if (desde === null) return null;
+      var alNacer = periodoQueContiene(periodos[codigo + '|' + sexo + '|0'] || [], anio);
+      if (alNacer === null) return null;
+      var desde = alNacer[0], e0 = alNacer[2];
       var clave = codigo + '|' + sexo + '|' + desde;
       if (!(clave in perfiles)) {
         var l5 = null, cinco = periodos[codigo + '|T|5'] || [];

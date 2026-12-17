@@ -1,6 +1,6 @@
 """vista.html: las tablas que lleva la vista y su plantilla."""
 import json
-from comun import IDIOMAS, RAIZ, exportados
+from comun import IDIOMAS, RAIZ
 from validacion_base import COLUMNAS
 
 
@@ -8,6 +8,11 @@ VISTA_PLANTILLA = RAIZ / "vista_plantilla.html"
 
 
 MODULO_JS = RAIZ / "js" / "mortalidad.js"
+
+
+def _numero_o_nulo(texto):
+    """El número de un campo, o None si está vacío."""
+    return float(texto) if texto else None
 
 
 def tablas_para_la_vista(datos):
@@ -21,9 +26,8 @@ def tablas_para_la_vista(datos):
                 "incertidumbre_baja", "incertidumbre_alta"]
     tablas["esperanza_vida"] = {"columnas": columnas, "filas": [
         [f["codigo"], int(f["desde"]), int(f["hasta"]), f["sexo"], int(f["edad"]), float(f["esperanza_restante"]),
-         float(f["supervivencia_hasta_edad"]) if f["supervivencia_hasta_edad"] else None,
-         float(f["incertidumbre_baja"]) if f["incertidumbre_baja"] else None,
-         float(f["incertidumbre_alta"]) if f["incertidumbre_alta"] else None]
+         _numero_o_nulo(f["supervivencia_hasta_edad"]), _numero_o_nulo(f["incertidumbre_baja"]),
+         _numero_o_nulo(f["incertidumbre_alta"])]
         for f in datos["esperanza_vida"]]}
     return tablas
 
@@ -44,7 +48,3 @@ def vista(datos):
     return (html.replace("/*MODULO*/", modulo.rstrip("\n"))
             .replace("/*TABLAS*/", incrustar(tablas_para_la_vista(datos)))
             .replace("/*IDIOMAS*/", incrustar(idiomas)))
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

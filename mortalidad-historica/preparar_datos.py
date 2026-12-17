@@ -29,23 +29,11 @@ import csv
 import sys
 from pathlib import Path
 import modelo
-from comun import DATOS, leer_csv
+from comun import DATOS, filas_csv, leer_csv
 from preparar_constantes import AQUI, EDADES_DEL_MODELO
 from preparar_construir import construir
 from preparar_historicos import comprobar_colera, comprobar_omim, construir_inglaterra, construir_londres, construir_paises
-from preparar_lectores import _filas, leer_coeficientes, leer_gapminder, leer_owid, leer_riley, leer_riley_regiones
-from preparar_constantes import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from preparar_alias import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from preparar_series import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from preparar_lectores import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from preparar_bandas import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from preparar_construir import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from preparar_historicos import *  # noqa: F401,F403  (re-exportado: las pruebas lo leen como g.nombre)
-from preparar_lectores import _alfa2_por_nombre  # noqa: F401
-from preparar_lectores import _alfa2_por_alfa3  # noqa: F401
-from preparar_bandas import _atributos  # noqa: F401
-from preparar_bandas import _extremos  # noqa: F401
-from preparar_bandas import _esquinas  # noqa: F401
+from preparar_lectores import leer_coeficientes, leer_gapminder, leer_owid, leer_riley, leer_riley_regiones
 
 
 def _escribir(nombre, filas):
@@ -67,7 +55,7 @@ def main(argv=None):
     for ruta in (args.codigos, args.paises):
         if not ruta.exists():
             raise SystemExit(f"Falta {ruta}: para rehacer los datos hace falta Listado-paises/ al lado.")
-    codigos = _filas(args.codigos)
+    codigos = leer_csv(args.codigos)[1]
     f = args.fuentes
     coeficientes = []
     for sexo, sufijo, objeto in (("T", "b", "fitted_logquad_b"), ("F", "f", "fitted_logquad_f"), ("M", "m", "fitted_logquad_m")):
@@ -84,8 +72,8 @@ def main(argv=None):
         riley=leer_riley(f / "esperanza-riley-clio-owid.csv", codigos),
         riley_regiones=leer_riley_regiones(f / "esperanza-riley-clio-owid.csv"),
     )
-    comprobar_colera(f / "colera-gran-bretana-owid.csv", _filas(DATOS / "epidemias.csv"))
-    comprobar_omim(f / "mondo-edit.obo", _filas(DATOS / "hereditarias.csv"))
+    comprobar_colera(f / "colera-gran-bretana-owid.csv", filas_csv("epidemias"))
+    comprobar_omim(f / "mondo-edit.obo", filas_csv("hereditarias"))
     _escribir("esperanza_vida", filas)
     print(f"esperanza_vida.csv: {len(filas)} filas, {len({fila[0] for fila in filas})} países; "
           f"sin edades modeladas en {len(construir.sin_modelo)} décadas de país (el modelo no cuadra e0 con 5q0).")

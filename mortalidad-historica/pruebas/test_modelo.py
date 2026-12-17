@@ -46,7 +46,7 @@ class ModeloTest(unittest.TestCase):
         # Dos caminos a la esperanza restante a los 5 años: la identidad de preparar_datos y la tabla del modelo.
         for q5, e0 in ((0.05, 65.0), (0.4, 28.0), (0.2, 40.0), (0.01, 75.0)):
             del_modelo = modelo.esperanzas_por_edad(q5 * 1000, e0, (5,))[5][0]
-            self.assertAlmostEqual(pd.esperanza_a_los_5(e0, q5 * 1000)[0], del_modelo, delta=0.4, msg=(q5, e0))
+            self.assertAlmostEqual(preparar_series.esperanza_a_los_5(e0, q5 * 1000)[0], del_modelo, delta=0.4, msg=(q5, e0))
 
     def test_sin_solucion_es_none_no_un_error(self):
         self.assertIsNone(modelo.resolver_k(0.4, 90.0))              # tanta e0 con tanta mortalidad infantil

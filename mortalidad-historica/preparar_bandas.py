@@ -1,5 +1,4 @@
 """Bandas de incertidumbre del modelo log-cuadrático."""
-from comun import exportados
 import modelo
 from preparar_series import esperanza_a_los_5
 
@@ -51,7 +50,3 @@ def modelo_con_bandas(q5_mil, e0, edades, sexo, ancho_e0, rel_q5):
         valores = [centro[edad][0]] + [r[edad][0] for r in resultados]
         bandas[edad] = (min(valores), max(valores))
     return centro, bandas
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)
