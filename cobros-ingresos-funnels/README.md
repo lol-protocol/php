@@ -723,7 +723,10 @@ src/
                       es el prepare + execute con `:desde`/`:hasta` + fetch que
                       comparten las consultas de reporting por periodo.
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
-                        (bin/respaldar.php), testeado con pg_dump de verdad
+                        (bin/respaldar.php), testeado con pg_dump de verdad; la parte de
+                        los programas (ClienteDePostgres: pg_dump y pg_restore --list, con
+                        la clave solo en el entorno) y la de la carpeta (CarpetaDeRespaldos:
+                        listar y borrar los viejos) son sus dos piezas
   Estado/               EstadoDelSistema: las cinco comprobaciones de bin/estado.php
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
                         el servidor web lo protege (bin/comprobar_acceso.php),
