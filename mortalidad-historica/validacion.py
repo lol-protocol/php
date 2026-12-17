@@ -1,5 +1,5 @@
 """La validación de todos los CSV de datos/: validar() devuelve los errores y las filas leídas."""
-from comun import DATOS, leer_csv, exportados
+from comun import DATOS, leer_csv
 from validacion_base import Errores
 from validacion_catalogos import validar_causas_historicas, validar_causas_modernas, validar_hereditarias, validar_hitos, validar_paises
 from validacion_epidemias import validar_epidemias, validar_modelo, validar_revisiones
@@ -25,7 +25,3 @@ def validar():
         "esperanza_vida": validar_esperanza_vida(error, paises),
     }
     return error.lista, datos
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

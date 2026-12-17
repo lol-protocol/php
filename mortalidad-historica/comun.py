@@ -153,8 +153,8 @@ def comprobar_sexo(sexo):
 def exportados(espacio, modulo):
     """Lo que un módulo exporta con ``from modulo import *``: sus constantes y lo que define él mismo.
 
-    Cada módulo de consultas, validación, páginas y preparación termina con
-    ``__all__ = exportados(globals(), __name__)``, y las fachadas (``consultas``, ``validacion``…) suman esas listas.
+    Cada módulo de consultas termina con ``__all__ = exportados(globals(), __name__)``, y la fachada ``consultas``
+    suma esas listas.
     """
     return [n for n, v in list(espacio.items())
             if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == modulo)]

@@ -1,6 +1,6 @@
 """El bloque «Resumen» del README: las cifras que cambian con los datos."""
 from collections import Counter
-from comun import IDIOMAS, exportados
+from comun import IDIOMAS
 from revisiones_md import estado_de_revision
 
 
@@ -49,7 +49,3 @@ def con_resumen(readme, datos):
     antes, resto = readme.split(INICIO_RESUMEN, 1)
     _, despues = resto.split(FIN_RESUMEN, 1)
     return antes + resumen(datos) + despues
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

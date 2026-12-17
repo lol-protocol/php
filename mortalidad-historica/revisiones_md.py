@@ -1,6 +1,6 @@
 """El informe revisiones.md y el estado de revisión de cada idioma."""
 from collections import Counter
-from comun import ENCABEZADO_GENERADO, IDIOMAS, huella, exportados
+from comun import ENCABEZADO_GENERADO, IDIOMAS, huella
 
 
 def estado_de_revision(datos):
@@ -77,7 +77,3 @@ def informe_revisiones(datos):
         atencion.append(f"- **huérfana**: «{r['termino']}» ({r['idioma']}, {r['causa_id']}) ya no está en el glosario; quita la fila o corrígela.")
     lineas += ["", "## Atención", ""] + (atencion or ["Nada por ahora."])
     return "\n".join(lineas) + "\n"
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)
