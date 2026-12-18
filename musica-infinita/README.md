@@ -142,7 +142,12 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/visual-shaders.js` | Shaders de la MilkDrop en WebGL2 y el compilador de programas. |
 | `js/visual-milkdrop-gl.js` | MilkDrop en WebGL2: programas, texturas y cada cuadro. |
 | `js/panel-visual.js` | El panel de ajustes de la MilkDrop. Solo navegador. |
-| `js/sesiones.js` | Favoritos, historial, listas de reproducción y la exportación e importación de la sesión: validación, topes, fusión y elección del siguiente elemento. Funciones puras. |
+| `js/sesiones.js` | Favoritos, historial, listas de reproducción y exportación e importación de la biblioteca con su configuración: la API pública, que junta las piezas de abajo. Lógica pura. |
+| `js/sesiones-saneado.js` | Saneado y comparación de lo que viene de fuera: ajustes, canciones, pistas e identificadores. |
+| `js/sesiones-favoritos.js` | Favoritos: crear, validar, renombrar y quitar. |
+| `js/sesiones-historial.js` | Historial por «corrida» (una semilla con su configuración). |
+| `js/sesiones-listas.js` | Listas de reproducción: elementos, orden y paso al siguiente. |
+| `js/sesiones-archivo.js` | Exportar e importar la sesión (JSON) y fusionarla con la actual. |
 | `js/panel-sesiones.js` | El panel de sesiones y el reproductor de listas. Solo navegador. |
 | `js/planificador.js` | Cuánto se programa por delante, los tramos de la exportación y los nombres de archivo. |
 | `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |

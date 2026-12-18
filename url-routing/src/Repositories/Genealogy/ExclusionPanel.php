@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Repositories\Genealogy;
+
+use App\Repositories\Repository;
+
+/**
+ * What the review queue (/x/, ExclusionController) lists: the requests waiting for a decision and the ones in force,
+ * each with its history. Read only: the changes are ExclusionRepository's.
+ *
+ * It never reads the proof nor the reason (what was seen to verify, why it was rejected): whoever reviews wrote them
+ * and does not need them on a list, and a list is what gets looked at over a shoulder. Of the person it holds only the
+ * id: the page behind it is what a visitor sees.
+ */
+final class ExclusionPanel extends Repository
+{
+    /** How many requests in force the queue lists (the pending ones are always all there). */
+    public const ACTIVAS_VISIBLES = 200;
+
+    /**
+     * @return array{pendientes: list<array<string, mixed>>, activas: list<array<string, mixed>>}
+     */
+    public function cola(): array
+    {
+        $repo = new ExclusionRepository($this->db);
+
+        return [
+            'pendientes' => $this->conHistorial($repo, $repo->pendientes()),
+            'activas' => $this->conHistorial($repo, $this->db->fetchAll(
+                "SELECT id, persona_id, solicitante, motivo, creada_en FROM exclusion WHERE estado = 'activa'
+                  ORDER BY cambiada_en DESC, id LIMIT " . self::ACTIVAS_VISIBLES
+            )),
+        ];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $filas
+     * @return list<array<string, mixed>>
+     */
+    private function conHistorial(ExclusionRepository $repo, array $filas): array
+    {
+        foreach ($filas as &$fila) {
+            $fila['eventos'] = $repo->eventos((string)$fila['id']);
+        }
+
+        return $filas;
+    }
+}

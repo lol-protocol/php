@@ -294,10 +294,10 @@ presentación; si una regla produce otra, se descarta la paráfrasis y se muestr
 varios capítulos ni responder preguntas globales («¿cómo cambia el protagonista?»): ante esas,
 responde con los pasajes más cercanos.
 
-> **Solo PHP.** El port a Java busca por párrafos, así que no da lo mismo que PHP con un libro
-> largo. Con cualquier libro de menos de 1.000 pasajes, las dos dan lo mismo.
-> Si quieres la búsqueda por párrafos también en un libro largo:
-> `new Conversador($libro, $sinonimos, AjustesDeBusqueda::parrafos())`.
+> **Paráfrasis solo PHP.** El port a Java hace la misma búsqueda de libro largo (ventanas, título del capítulo,
+> dos pasos y cobertura: `pruebas/datos/vectores-largo.tsv` comprueba que dé las mismas citas), pero no
+> parafrasea ni guarda la caché de términos: cita el pasaje tal cual. Si quieres la búsqueda por párrafos también
+> en un libro largo: `new Conversador($libro, $sinonimos, AjustesDeBusqueda::parrafos())` (en Java, `AjustesDeBusqueda.parrafos()`).
 
 ### Moderno y original (opcional, para libros en español antiguo)
 
@@ -418,6 +418,9 @@ regéneralos con `php bin/vectores.php --escribir`):
   de cada pregunta de `pruebas/datos/evaluacion-idiomas.tsv` (64), el pasaje que queda primero y su puntaje.
 - `pruebas/datos/vectores-cruzados.tsv`: de cada pregunta de `pruebas/datos/evaluacion-cruzada.tsv` (72, hechas sobre
   un libro en otro idioma), los términos con que se busca, el pasaje que queda primero y su puntaje.
+- `pruebas/datos/vectores-largo.tsv`: la búsqueda de libro largo, forzada sobre los cuentos de muestra (un párrafo por
+  capítulo, para que haya ventanas): cómo se parten las oraciones de `pruebas/datos/frases-oraciones.txt`, cuántas
+  unidades salen de cada libro y, de cada pregunta de `evaluacion-idiomas.tsv`, sus dos citas (capítulo, puntaje y huella del texto).
 
 El port de Java lee los mismos archivos y debe dar lo mismo:
 

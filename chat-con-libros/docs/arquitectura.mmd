@@ -1,5 +1,5 @@
 %% Arquitectura por capas. La búsqueda es equivalente en PHP y Java y se comprueba con
-%% pruebas/datos/vectores.tsv. Los EPUB, las colecciones, el modo largo, la paráfrasis, la web y el modo con IA son solo PHP.
+%% pruebas/datos/vectores.tsv. El modo largo también se comprueba (vectores-largo.tsv). Los EPUB, las colecciones, la paráfrasis, la web y el modo con IA son solo PHP.
 flowchart TB
     subgraph interfaz["Capa de interfaz"]
         paginaweb["web/index.html + app.js<br/>(sin scripts en línea, CSP estricta)"]

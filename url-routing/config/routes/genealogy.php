@@ -97,6 +97,9 @@ return [
         's' => ['controller' => 'Genealogy\SolicitudController', 'method' => 'pedir', 'ruta' => 1, 'noindex' => true],
         // Reading, with a key, what the site holds about a persona: /e/{token}/ (see EntregaController; the owner makes the link).
         'e' => ['controller' => 'Genealogy\EntregaController', 'method' => 'ver', 'ruta' => 1, 'noindex' => true],
+        // The queue where the exclusions are verified, rejected and revoked: /x/, for the reviewer (REVISOR_TOKEN) and the owner
+        // (see ExclusionController). Not under /0/ on purpose: the reviewer is not the owner and does not enter the account area.
+        'x' => ['controller' => 'Genealogy\ExclusionController', 'method' => 'index', 'noindex' => true],
         Router::ACCOUNT_SEGMENT => [
             'controller' => 'Genealogy\CuentaController',
             'method' => 'index',

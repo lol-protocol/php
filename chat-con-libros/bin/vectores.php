@@ -9,6 +9,8 @@ declare(strict_types=1);
  *   pruebas/datos/vectores-idiomas.tsv   para cada frase de pruebas/datos/frases-idiomas.tsv, los términos de búsqueda que salen
  *   pruebas/datos/vectores-cruzados.tsv  para cada pregunta de pruebas/datos/evaluacion-cruzada.tsv (hecha sobre un libro en otro idioma), los
  *                                  términos con que se busca y el pasaje que queda primero con su puntaje
+ *   pruebas/datos/vectores-largo.tsv     la búsqueda de libro largo sobre los cuentos de muestra: cómo se parten las oraciones, cuántas unidades
+ *                                  salen de cada libro y las dos citas de cada pregunta de pruebas/datos/evaluacion-idiomas.tsv
  *   pruebas/datos/vectores-libros.tsv    de cada cuento de datos/estaticos/ejemplos/: su idioma, título, autor y pasajes; y para cada pregunta de
  *                                  pruebas/datos/evaluacion-idiomas.tsv, el pasaje que queda primero y su puntaje
  *

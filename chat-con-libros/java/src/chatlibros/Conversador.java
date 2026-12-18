@@ -1,20 +1,19 @@
 package chatlibros;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * Port de src/Chat/Conversador.php: responde citando pasajes del libro, sin generar texto nuevo, en el idioma del libro.
- * La búsqueda para libros largos (ventanas, título del capítulo, dos pasos) y la paráfrasis son solo de PHP.
+ * En un libro largo busca por ventanas de oraciones y en dos pasos, como PHP. La paráfrasis y la caché de términos son solo de PHP.
  */
 public final class Conversador {
     /** Puntaje coseno mínimo para citar un pasaje. */
     public static final double UMBRAL = 0.10;
     /** Cuántos pasajes se citan como mucho. */
     public static final int MAX_CITAS = 2;
+    /** En la búsqueda en dos pasos: cuántos pasajes de los mejores votan por su capítulo. */
+    public static final int PASAJES_PARA_CAPITULO = 5;
 
     /** Un pasaje citado: capítulo, texto y puntaje coseno. */
     public record Cita(String capitulo, String texto, double puntaje) {
@@ -22,47 +21,33 @@ public final class Conversador {
 
     private final Libro libro;
     private final Idioma idioma;
+    private final Sinonimos sinonimos;
     private final BuscadorDePasajes buscador;
     private final RespuestasDeReglas reglas;
 
     public Conversador(Libro libro) {
-        this(libro, null);
+        this(libro, null, null);
     }
 
     public Conversador(Libro libro, Sinonimos sinonimos) {
+        this(libro, sinonimos, null);
+    }
+
+    /** @param ajustes cómo se busca; null = por párrafos o, si el libro es largo, por ventanas y en dos pasos */
+    public Conversador(Libro libro, Sinonimos sinonimos, AjustesDeBusqueda ajustes) {
         this.libro = libro;
+        this.sinonimos = sinonimos;
         this.idioma = Idioma.cargar(libro.idioma());
-        List<List<String>> terminosPorPasaje = new ArrayList<>();
-        Map<String, Integer> cuenta = new HashMap<>();
-        Map<String, Map<String, Integer>> escritas = new HashMap<>();
-        for (Pasaje pasaje : libro.pasajes()) {
-            terminosPorPasaje.add(idioma.terminos(pasaje.texto()));
-            // Para mostrar los temas se cuenta la palabra tal como está escrita, no su raíz.
-            for (String[] forma : idioma.formas(pasaje.texto())) {
-                // En chino y japonés, los pares de caracteres (los de uno solo no dicen nada).
-                if (idioma.escritura().equals("cjk") && forma[0].codePointCount(0, forma[0].length()) < 2) {
-                    continue;
-                }
-                cuenta.merge(forma[0], 1, Integer::sum);
-                escritas.computeIfAbsent(forma[0], k -> new HashMap<>()).merge(forma[1], 1, Integer::sum);
-            }
-        }
-        List<String> temas = cuenta.entrySet().stream()
-                .sorted((a, b) -> {
-                    int porVeces = Integer.compare(b.getValue(), a.getValue());
-                    return porVeces != 0 ? porVeces : a.getKey().compareTo(b.getKey());
-                })
-                .limit(5)
-                .map(e -> escritas.get(e.getKey()).entrySet().stream()
-                        // Se muestra la forma escrita más usada (a igual uso, la primera por orden alfabético).
-                        .min((x, y) -> {
-                            int porUso = Integer.compare(y.getValue(), x.getValue());
-                            return porUso != 0 ? porUso : x.getKey().compareTo(y.getKey());
-                        })
-                        .get().getKey())
-                .collect(Collectors.toList());
-        this.buscador = new BuscadorDePasajes(libro, idioma, new Indice(terminosPorPasaje), sinonimos);
-        this.reglas = new RespuestasDeReglas(libro, idioma, temas);
+        AjustesDeBusqueda a = ajustes != null ? ajustes : AjustesDeBusqueda.paraLibro(libro);
+        List<Pasaje> unidades = a.ventana() > 0
+                ? Ventanas.partir(libro.pasajes(), a.ventana(), a.solape(), a.corto())
+                : libro.pasajes();
+
+        PreparadorDeTerminos preparado = PreparadorDeTerminos.preparar(libro, unidades, idioma, a);
+        this.reglas = new RespuestasDeReglas(libro, idioma, preparado.temas());
+        Indice indice = new Indice(preparado.indice());
+        Indice indiceTexto = a.dosPasos() ? new Indice(preparado.texto()) : null;
+        this.buscador = new BuscadorDePasajes(indice, indiceTexto, unidades, UMBRAL, PASAJES_PARA_CAPITULO);
     }
 
     public Libro libro() {
@@ -87,17 +72,28 @@ public final class Conversador {
      * parecido al menos, y solo los que pasan el umbral.
      */
     public List<Cita> pasajesPara(String pregunta, int max) {
-        return buscador.pasajesPara(pregunta, max);
+        return buscador.buscar(terminosParaBuscar(pregunta), max);
     }
 
-    /** Los términos con que se busca una pregunta (ver BuscadorDePasajes). */
+    /**
+     * Los términos con que se busca una pregunta: los suyos en el idioma del libro, los que el diccionario de equivalencias
+     * da si está en otro idioma, y los sinónimos de unos y otros.
+     */
     public List<String> terminosParaBuscar(String pregunta) {
-        return buscador.terminosParaBuscar(pregunta);
+        List<String> terminos = new ArrayList<>(idioma.terminos(pregunta));
+        for (Idioma de : DetectorDeIdioma.candidatas(pregunta, idioma)) {
+            for (String t : Equivalencias.estandar().traducir(de.terminos(pregunta), de.codigo(), idioma.codigo())) {
+                if (!terminos.contains(t)) {
+                    terminos.add(t);
+                }
+            }
+        }
+        return sinonimos != null ? sinonimos.expandir(terminos) : terminos;
     }
 
     /** Cuántos términos de búsqueda tiene una pregunta. */
     public int cantidadDeTerminos(String pregunta) {
-        return buscador.cantidadDeTerminos(pregunta);
+        return idioma.terminos(pregunta).size();
     }
 
     /** El mensaje de «no encuentro eso», en el idioma de la pregunta (o del libro, si no se dice la pregunta). */
