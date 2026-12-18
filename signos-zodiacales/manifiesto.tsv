@@ -1,7 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
-00-CONTEXTO_IA.md	Contexto para otra IA: stack, arquitectura, decisiones, comandos y reglas del repo.	43	35	Markdown			no	no	🤖	n/a	📄🔣
-00-LEEME.md	Léeme corto con emojis: qué necesitas, los pasos para comprobar y regenerar, y qué falta (el despliegue a un VPS).	31	25	Markdown			no	no	🔭🌙🧰🐍🐘🌐️✅🧪📖🖼✏📚🤖📝🗂🚧🖥	n/a	📄🔣
-01-CAMBIOS.md	Qué cambió en el pulido: el hallazgo C1, los opcionales aplicados y lo que no se pudo verificar.	24	18	Markdown			no	no	🧾🐞✅📝️🗂🧪🚧	n/a	📄🔣
+00-CONTEXTO_IA.md	Contexto para otra IA: stack, arquitectura, decisiones, comandos y reglas del repo.	44	36	Markdown			no	no	🤖	n/a	📄🔣
+00-LEEME.md	Léeme corto con emojis: qué necesitas, los pasos para comprobar y regenerar, y qué falta (el despliegue a un VPS).	39	32	Markdown			no	no	🔭🌙🧰🐍🐘🌐️✅🧪📖🖼✏📚🤖📝🗂🖥🪟🔎🚀👀🚧📦	n/a	📄🔣
+01-CAMBIOS.md	Qué cambió en el pulido: el hallazgo C1, los opcionales aplicados y lo que no se pudo verificar.	28	23	Markdown			no	no	🧾✅🧪🚧	n/a	📄🔣
 02-PENDIENTES.md	Lo que queda por hacer, con prioridad: contrastes sin fuente, verificaciones y faltantes.	21	16	Markdown			no	no	📝🔴🌙🌳🗣️🟡🗂🧪🐧🏷📌⚪🖥🧹🌿	n/a	📄🔣
 CHANGELOG.md	Historial de cambios de los datos; su primera entrada coincide con la versión de signos.json.	98	70	Markdown			no	no		n/a	📄
 README.md	Instalación, uso, esquemas de los datos y decisiones del proyecto.	388	285	Markdown			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
@@ -61,6 +61,8 @@ datos/espiritus.json	Los 72 ángeles y los 72 demonios con sus cualidades, un gl
 datos/numerologia.json	El número del camino de vida con sus rasgos en 30 idiomas y los textos de su tabla.	23	23	JSON			no	no		n/a	📄
 datos/signos.json	La fuente de verdad: nombres, descripciones, rasgos, fechas, troncos, términos traducidos y la figura de cada signo.	5889	5889	JSON			no	no	♈♉♊♋♌♍♎♏♐♑♒♓	n/a	📄🔣
 datos/vectores.json	Las respuestas de zodiaco.py a entradas fijas, que comparten Python y PHP.	6884	6884	JSON			no	no		n/a	📄
+despliegue/.env.ejemplo	Plantilla de los datos del servidor (host, usuario, ruta, puerto y llave) con marcadores <<COMPLETAR_...>>; se copia a despliegue/.env.	9	9	Otro			no	no		n/a	📄
+despliegue/desplegar-vps.sh	Despliega el proyecto a un VPS por SSH y tar: sin argumentos simula; con --aplicar respalda el destino y copia, sin borrar nada del servidor.	90	70	Shell	bash	65	sí	no	❌🔎💾📤✅	no	💬🔣
 galeria.html	Página para ver las ilustraciones con su nombre y descripción en cada idioma.	95	94	HTML		65	sí	no	♈♉♊♋♌♍♎♏♐♑♒♓	no	💬🔣
 generar.py	Script de entrada y fachada: genera lo demás y con --comprobar verifica que esté al día.	174	156	Python		80	sí	no		sí	💬🧪📏
 generar_constantes.py	Constantes compartidas: los 30 idiomas, elementos, modalidades, estados de revisión y los términos que exige cada archivo de datos.	71	34	Python		75	sí	no		no	💬
