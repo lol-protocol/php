@@ -281,6 +281,10 @@ página y un párrafo largo gana solo por tener muchas palabras. Vale para cualq
    el capítulo).
 3. **Dos pasos**: primero el capítulo (por los 5 pasajes que más se parecen, con el título), y
    después, dentro de él, el pasaje que más se parece por su texto solo.
+4. **Cobertura y proximidad** (`Indice::reordenarPorCobertura` y `Indice::reordenarPorProximidad`): antes de votar el
+   capítulo, y otra vez al elegir el pasaje, el puntaje de los mejores candidatos sube si traen todas las palabras
+   de la pregunta y si las traen juntas. La proximidad no se usa en chino ni en japonés. Las cifras, en
+   `docs/medicion.md`.
 
 En un libro largo la respuesta no es solo la cita: `src/Estilo/Parafraseador.php` elige la oración que
 responde (la que más palabras raras de la pregunta tiene; una pregunta vale la mitad, y si se elige

@@ -37,3 +37,8 @@
 ## Revisión de errores
 - 🐞 B1 · `src/Libros/XhtmlAPasajes.php` · un `<br>` dentro de un párrafo pegaba las palabras (`verso uno<br/>verso dos` daba «verso unoverso dos»): se usaba `textContent`. Ahora `textoDe()` pone un espacio.
 - 🐞 B2 · `src/Libros/XhtmlAPasajes.php` · el texto de `script`, `style`, `math`, `svg`… dentro de un párrafo o encabezado se colaba en el pasaje (`OMITIR` solo valía al recorrer hijo por hijo). Ahora `textoDe()` los salta. Dos pruebas nuevas en `pruebas/secciones/08-libros.php`.
+
+## Proximidad entre las palabras
+- ✅ `src/Busqueda/Indice.php` y `java/src/chatlibros/Indice.java` · `reordenarPorProximidad`: el puntaje sube si las palabras de la pregunta están juntas en el pasaje (peso 3; apagada en chino y japonés, donde empeora). Capítulo 1° de 75 a 80 % con ruido y de 85 a 88 % sin él.
+- ✅ `pruebas/datos/vectores-largo.tsv` · regenerado: el port a Java da las mismas citas y puntajes. Pruebas nuevas en `pruebas/secciones/17-cobertura.php` y `PruebasLargo.proximidad`.
+- ✅ `README.md` · «Libros largos» describe la cobertura y la proximidad; `00-CONTEXTO_IA.md` y `docs/medicion.md`, igual.
