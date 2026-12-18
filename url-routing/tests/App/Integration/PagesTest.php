@@ -298,6 +298,7 @@ class PagesTest extends TestCase
         $this->assertStringContainsString('Disallow: /0/', $robots);
         $this->assertStringContainsString('Sitemap: http://tudominio.local/sitemap.xml', $robots);
         $this->assertStringContainsString('Disallow: /b/', $robots, 'search results');
+        $this->assertStringContainsString("Disallow: /x/\n", $robots, 'el panel de exclusiones');
 
         [, $pos] = $this->get(self::POS, '/robots.txt');
         foreach (['/0/', '/b/', '/c/', '/p/'] as $ruta) {

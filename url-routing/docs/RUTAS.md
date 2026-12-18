@@ -41,6 +41,7 @@
 | `/r/` | `Genealogy\RetiroController::pedir` | hasta 1 segmentos más |
 | `/s/` | `Genealogy\SolicitudController::pedir` | hasta 1 segmentos más |
 | `/e/` | `Genealogy\EntregaController::ver` | hasta 1 segmentos más |
+| `/x/` | `Genealogy\ExclusionController::index` | — |
 | `/0/` | `Genealogy\CuentaController::index` | 1 colecciones · 2 aportes · 3 retiros · 4 solicitudes |
 
 ### Archivos
