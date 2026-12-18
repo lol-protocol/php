@@ -548,6 +548,11 @@
     fuentes.push(o);
   };
 
+  /** Constante de tiempo de la caída al nivel de sostén; un decaimiento de 0 s (el −12000 de SF2) es casi instantáneo, no «sin caída». */
+  function constanteDeCaida(decaimiento) {
+    return decaimiento > 0 ? decaimiento / 5 : 0.001;
+  }
+
   /** Envolvente de modulación (retardo, ataque, mantenimiento, caída, sostén, liberación) hacia un AudioParam. */
   function envolventeMod(param, e, cents, t, suelta) {
     const t0 = t + e.retardo;
@@ -556,7 +561,7 @@
     param.linearRampToValueAtTime(cents, t0 + Math.max(0.001, e.ataque));
     const tDec = t0 + e.ataque + e.sostenido;
     param.setValueAtTime(cents, tDec);
-    if (e.decaimiento > 0) param.setTargetAtTime(cents * e.sustain, tDec, e.decaimiento / 5);
+    param.setTargetAtTime(cents * e.sustain, tDec, constanteDeCaida(e.decaimiento));
     param.setTargetAtTime(0, Math.max(suelta, tDec), Math.min(4, e.liberacion) / 5);
   }
 
@@ -651,7 +656,7 @@
       gn.linearRampToValueAtTime(pico, t0 + Math.max(0.001, e.ataque));
       const tDec = t0 + e.ataque + e.sostenido;
       gn.setValueAtTime(pico, tDec);
-      if (e.decaimiento > 0) gn.setTargetAtTime(pico * e.sustain, tDec, e.decaimiento / 5);
+      gn.setTargetAtTime(pico * e.sustain, tDec, constanteDeCaida(e.decaimiento));
       gn.setTargetAtTime(0, suelta, rel / 5);
       src.start(t);
       src.stop(finVoz + 0.05);
@@ -677,5 +682,5 @@
     }
   };
 
-  raiz.Sintetizador = { Motor: Motor, CANALES: CANALES, NIVELADOR: NIVELADOR };
+  raiz.Sintetizador = { Motor: Motor, constanteDeCaida: constanteDeCaida, CANALES: CANALES, NIVELADOR: NIVELADOR };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
