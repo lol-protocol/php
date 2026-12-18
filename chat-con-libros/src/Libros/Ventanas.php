@@ -8,7 +8,7 @@ namespace ChatLibros\Libros;
  *
  * En un libro con párrafos de una página, un párrafo gana la búsqueda solo por tener muchas
  * palabras, y la respuesta tiene que mostrar el trozo que importa. Cada ventana conserva el
- * capítulo de su párrafo. Solo PHP: la versión en Java busca por párrafos.
+ * capítulo de su párrafo. La versión en Java (Ventanas.java) parte igual: lo comprueba pruebas/datos/vectores-largo.tsv.
  *
  * @phpstan-import-type Pasaje from Libro
  */

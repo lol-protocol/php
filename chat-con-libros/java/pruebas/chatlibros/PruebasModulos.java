@@ -33,6 +33,16 @@ final class PruebasModulos {
         comprobar("TextoPlano numera los capítulos repetidos, como PHP",
                 repetido.pasajes().get(0).capitulo().equals("Capítulo I") && repetido.pasajes().get(1).capitulo().equals("Capítulo I · 2"));
 
+        PreparadorDeTerminos preparado = PreparadorDeTerminos.preparar(libro, List.of(new Pasaje("Capítulo 1: Faro", "El barco salió del puerto.")), es, AjustesDeBusqueda.largo(false));
+        comprobar("PreparadorDeTerminos da los temas y suma el título del capítulo al índice si el ajuste lo pide",
+                preparado.temas().size() <= 5 && preparado.indice().get(0).contains("faro") && !preparado.texto().get(0).contains("faro"));
+        comprobar("AjustesDeBusqueda: un libro corto se busca por párrafos y uno de 1.000 pasajes, por ventanas y en dos pasos",
+                !AjustesDeBusqueda.esLargo(libro) && AjustesDeBusqueda.paraLibro(libro).ventana() == 0
+                        && AjustesDeBusqueda.largo(true).corto() == 50 && AjustesDeBusqueda.largo(false).dosPasos());
+        comprobar("Ventanas parte un párrafo largo en ventanas de 3 oraciones que se solapan de a 1",
+                Ventanas.partir(List.of(new Pasaje("C", "Uno. Dos. Tres. Cuatro. Cinco.")), 3, 1, 0).size() == 2
+                        && Ventanas.unirCortos(List.of(new Pasaje("C", "Y dijo:"), new Pasaje("C", "Algo más largo que eso.")), 20).size() == 1);
+
         Conversador c = new Conversador(libro);
         comprobar("RespuestasDeReglas contesta el saludo y deja pasar la pregunta del contenido",
                 c.intencion("hola") != null && c.intencion("barco puerto") == null);

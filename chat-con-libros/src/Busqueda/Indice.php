@@ -81,7 +81,7 @@ final class Indice
     /**
      * Reordena resultados por cobertura: el puntaje de cada pasaje se multiplica por 1 + $peso × (la parte del idf de los
      * términos de la consulta que el pasaje contiene). El coseno ya premia las palabras en común, pero no que estén todas.
-     * Solo lo usa la búsqueda de libro largo: la de párrafos sigue igual que la versión en Java.
+     * Solo lo usa la búsqueda de libro largo (la versión en Java hace lo mismo, en el mismo orden).
      *
      * @param list<array{pasaje:int, puntaje:float}> $resultados
      * @param list<string> $terminos
