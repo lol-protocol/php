@@ -82,19 +82,41 @@ final class XhtmlAPasajes
                 continue;
             }
             if (!in_array($etiqueta, self::BLOQUES, true)) {
-                $enLinea .= $etiqueta === 'br' ? ' ' : $hijo->textContent;
+                $enLinea .= $etiqueta === 'br' ? ' ' : self::textoDe($hijo);
                 continue;
             }
             self::vaciar($enLinea, $bloques);
             if (preg_match('/^h[1-3]$/', $etiqueta)) {
-                $bloques[] = ['encabezado', self::limpiar($hijo->textContent)];
+                $bloques[] = ['encabezado', self::limpiar(self::textoDe($hijo))];
             } elseif (self::tieneBloques($hijo)) {
                 self::recorrer($hijo, $bloques);
             } else {
-                $bloques[] = ['parrafo', self::limpiar($hijo->textContent)];
+                $bloques[] = ['parrafo', self::limpiar(self::textoDe($hijo))];
             }
         }
         self::vaciar($enLinea, $bloques);
+    }
+
+    /**
+     * El texto de un nodo como lo lee una persona: sin lo que no se lee (script, style, math, svg…) y con un
+     * espacio donde hay un <br> (textContent hace lo contrario: junta «uno<br/>dos» en «unodos» y suma el script).
+     */
+    private static function textoDe(\DOMNode $nodo): string
+    {
+        $texto = '';
+        foreach ($nodo->childNodes as $hijo) {
+            if ($hijo instanceof \DOMText) {
+                $texto .= $hijo->nodeValue;
+            } elseif ($hijo instanceof \DOMElement) {
+                $etiqueta = strtolower($hijo->nodeName);
+                if ($etiqueta === 'br') {
+                    $texto .= ' ';
+                } elseif (!in_array($etiqueta, self::OMITIR, true)) {
+                    $texto .= self::textoDe($hijo);
+                }
+            }
+        }
+        return $texto;
     }
 
     /** @param list<array{0:string, 1:string}> $bloques */
