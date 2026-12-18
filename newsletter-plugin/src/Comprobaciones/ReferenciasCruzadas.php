@@ -97,12 +97,12 @@ final class ReferenciasCruzadas implements Comprobacion
     private function citas(string $texto): array
     {
         $citas = [];
-        $patron = '/\b(decisi(?:ón|ones)|pendiente|punto|pregunta) (\d+)(?:(?: y | e |, )(\d+))?/u';
+        $patron = '/\b(decisi(?:ón|ones)|pendientes?|puntos?|preguntas?) (\d+)(?:(?: y | e |, )(\d+))?/u';
         if (!preg_match_all($patron, $texto, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
             return [];
         }
         foreach ($m as $c) {
-            $tipo = str_starts_with($c[1][0], 'decisi') ? 'decisión' : $c[1][0];
+            $tipo = str_starts_with($c[1][0], 'decisi') ? 'decisión' : rtrim($c[1][0], 's');
             $citas[] = [$tipo, (int) $c[2][0], $c[0][1]];
             if (isset($c[3]) && $c[3][1] >= 0) {
                 $citas[] = [$tipo, (int) $c[3][0], $c[0][1]];

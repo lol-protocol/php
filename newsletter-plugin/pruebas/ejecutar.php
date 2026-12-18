@@ -17,36 +17,7 @@ use LolProtocol\NewsletterPlugin\Docs\Documentos;
 use LolProtocol\NewsletterPlugin\Docs\Indice;
 use LolProtocol\NewsletterPlugin\Docs\Markdown;
 
-$total = 0;
-$fallos = 0;
-function prueba(string $nombre, bool $condicion): void
-{
-    global $total, $fallos;
-    $total++;
-    if (!$condicion) {
-        $fallos++;
-        echo "FALLA: $nombre\n";
-    }
-}
-
-/** Documentos mínimos y coherentes; cada prueba rompe una cosa. */
-function base(array $cambios = []): Documentos
-{
-    $textos = [
-        'docs/00-inconsistencias.md' => "# 00\n\n| # | Qué | Estado |\n|---|---|---|\n| 1 | a | Resuelta |\n| 2 | b | Propuesta |\n| 3 | c | Reemplazada por la 2 |\n\n- Quedan abiertas: la 2.\n",
-        'docs/01-politicas.md' => "# 01\n\n## 10. Plazos\n\n| Dato | Plazo |\n|---|---|\n| `send_log` | 1 año |\n",
-        'docs/02-diseno-funcional.md' => "# 02\n\n## 3. Modelo\n\n- `send_log(id, user_id)`\n\n## 4. Otro\n",
-        'docs/05-riesgos-y-pendientes.md' => "# 05\n\n## Decisiones tomadas\n\n1. **Una.** Ver docs/00-inconsistencias.md, fila 1.\n2. **Dos.**\n\n## Decisiones pendientes\n\n1. **Tres.**\n",
-        'docs/06-ley-21719.md' => "# 06\n\n## 1. Registro\n\n| Tratamiento | Tablas |\n|---|---|\n| envío | `send_log` |\n\n## 3. Puntos\n\n1. **Uno.**\n2. **Dos.**\n\n## 4. Preguntas\n\n1. **P.**\n",
-    ];
-    return new Documentos(array_replace($textos, $cambios));
-}
-
-function falla(object $comprobacion, Documentos $docs, string $fragmento): bool
-{
-    $r = $comprobacion->ejecutar($docs);
-    return !$r->esOk() && str_contains(implode("\n", $r->detalle), $fragmento);
-}
+require __DIR__ . '/apoyo.php';
 
 // Los de ejemplo pasan todo.
 foreach (Comprobador::correr(base()) as $nombre => $r) {
@@ -93,6 +64,8 @@ prueba('diferencias', Diferencias::faltantes([1, 2, 3], [2], 'falta %s') === ['f
 
 // Markdown
 prueba('celdas', Markdown::celdas('| a | `b` | c |') === ['a', '`b`', 'c']);
+prueba('plural citado que no existe', falla(new ReferenciasCruzadas(), base(['docs/05-riesgos-y-pendientes.md' => str_replace('2. **Dos.**', '2. **Dos.** Ver pendientes 1 y 7.', base()->texto('docs/05-riesgos-y-pendientes.md'))]), 'pendiente 7'));
+prueba('desdeCarpeta carga los .md de la raíz y de docs', Documentos::desdeCarpeta(dirname(__DIR__))->existe('00-LEEME.md') && Documentos::desdeCarpeta(dirname(__DIR__))->existe('docs/00-inconsistencias.md'));
 prueba('coincidencias', Markdown::coincidencias('/x(\\d)/', "ax1 bx2", 1) === [['1', 2], ['2', 6]] && Markdown::coincidencias('/z/', 'a') === []);
 prueba('línea', Markdown::lineaDe("a\nb\nc", 4) === 3);
 
