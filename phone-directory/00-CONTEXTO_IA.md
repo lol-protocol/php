@@ -16,7 +16,7 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 (detecta el idioma) y `BusinessTypeDetector` (nombra un negocio).
 - Modelo: `Entity/PhoneDirectoryEntry` (persona), `JuridicalEntity` (empresa), `PersonName`, `GeoLocation`.
 - Base de datos: `Database/AbstractPDODatabase`, `EntityPDODatabase`, `PhoneDirectoryPDODatabase`,
-`JuridicalEntityPDODatabase`, `SqlDialect`. Los traits `DeathMarks`, `VisibleEntries` y `EntryRows` reparten `PhoneDirectoryPDODatabase`;
+`JuridicalEntityPDODatabase` (las tres en `PhoneDirectory\Database`; los nombres viejos en `PhoneDirectory\` siguen como alias `@deprecated`), `SqlDialect`. Los traits `DeathMarks`, `VisibleEntries` y `EntryRows` reparten `PhoneDirectoryPDODatabase`;
 `PagedQueries`, `ColumnBackfill` y `SearchCriteria` reparten `EntityPDODatabase`. Búsquedas con `limit` y `offset`.
 - Orquesta: `Manager/PhoneDirectoryManagerV2` (`processFile`, por lotes de 5000). Enlaza registros: `RecordLinker`.
 - Catálogo: `PhoneDirectoryCatalog` lee la tabla de directorios históricos de `data/directorios.php` (dato, no código).

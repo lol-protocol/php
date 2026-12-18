@@ -6,8 +6,8 @@ use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\TestCase;
 use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\JuridicalEntityPDODatabase;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\Privacy;
 
 /**

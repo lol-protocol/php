@@ -8,7 +8,7 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
 use PhoneDirectory\Exception\DatabaseException;
 use PhoneDirectory\Exception\InvalidEncodingException;
 use PhoneDirectory\Exception\InvalidLanguageException;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\SurnameKeys;
 use PhoneDirectory\Privacy;
 

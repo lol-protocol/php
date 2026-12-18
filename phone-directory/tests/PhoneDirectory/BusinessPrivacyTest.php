@@ -4,7 +4,7 @@ namespace Tests\PhoneDirectory;
 
 use PHPUnit\Framework\TestCase;
 use PhoneDirectory\Entity\JuridicalEntity;
-use PhoneDirectory\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Privacy;
 
 /**

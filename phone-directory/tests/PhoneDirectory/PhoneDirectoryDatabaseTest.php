@@ -4,8 +4,8 @@ namespace Tests\PhoneDirectory;
 
 use PHPUnit\Framework\TestCase;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
-use PhoneDirectory\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Privacy;
 
 class PhoneDirectoryDatabaseTest extends TestCase
