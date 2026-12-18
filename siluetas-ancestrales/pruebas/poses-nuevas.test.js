@@ -36,13 +36,13 @@ test('la mano sobre el pecho va en el brazo libre, y el otro puede saludar', () 
 });
 
 test('valores de pose no válidos lanzan error con la lista', () => {
-  assert.throws(() => generarPersona({ pose: { manos: 'rezando' } }), /pose\.manos.*juntas, plegaria, cruzados, jarras/);
+  assert.throws(() => generarPersona({ pose: { manos: 'rezando' } }), /pose\.manos.*juntas, plegaria, cruzados, jarras, espalda/);
   assert.throws(() => generarPersona({ pose: { brazoLibre: 'cabeza' } }), /pose\.brazoLibre.*pecho/);
   assert.throws(() => generarPersona({ pose: 'bailando' }), /Pose no válid/);
 });
 
 test('toda prenda, con cada pose de brazos al frente, se dibuja sin NaN y dentro del lienzo', () => {
-  const poses = [{ manos: 'juntas' }, { manos: 'plegaria' }, { manos: 'cruzados' }, { manos: 'jarras' }, { brazoLibre: 'pecho' }, { saludoEstilo: 'alto' }, { saludoEstilo: 'bajo' }];
+  const poses = [{ manos: 'juntas' }, { manos: 'plegaria' }, { manos: 'cruzados' }, { manos: 'jarras' }, { manos: 'espalda' }, { brazoLibre: 'pecho' }, { saludoEstilo: 'alto' }, { saludoEstilo: 'bajo' }];
   for (const pr of PRENDAS) {
     for (const pose of poses) {
       const p = generarPersona({ semilla: 7, sexo: pr.id.length % 2 ? 'f' : 'm', edad: 35, vestir: [pr.id], saludo: 'ninguno', pose });
@@ -91,7 +91,7 @@ test('los estilos de saludo levantan la mano a distinta altura y un valor explí
   for (const [nombre, v] of Object.entries(SALUDOS_ESTILO)) assert.equal(generarPersona({ semilla: 3, pose: { saludoEstilo: nombre } }).cuerpo.pose.saludo.codo, v.codo, nombre);
   assert.equal(generarPersona({ semilla: 3, pose: { saludoEstilo: 'alto', saludo: { codo: 40 } } }).cuerpo.pose.saludo.codo, 40);
   assert.throws(() => generarPersona({ pose: { saludoEstilo: 'frenetico' } }), /pose\.saludoEstilo.*alto, medio, bajo, inclinado/);
-  assert.throws(() => generarPersona({ pose: { manos: 'rezando' } }), /pose\.manos.*juntas, plegaria, cruzados, jarras/);
+  assert.throws(() => generarPersona({ pose: { manos: 'rezando' } }), /pose\.manos.*juntas, plegaria, cruzados, jarras, espalda/);
 });
 
 test('saludo «ambas» levanta las dos manos, también con capa, y la figura sigue siendo XML válido', () => {
@@ -113,4 +113,13 @@ test('saludo «ambas» ignora pose.manos y lo acepta la validación y la CLI', (
   const M = medidas({ ...p.cuerpo, saludo: 'ambas' });
   assert.equal(M.brazos[1].tipo, 'saludo');
   assert.doesNotThrow(() => validarOpciones({ saludo: 'ambas' }));
+});
+
+test('manos a la espalda ocupan los dos brazos y no dibujan mano; con saludo, el brazo que saluda sigue levantado', () => {
+  const p = generarPersona({ semilla: 3, saludo: 'ninguno', pose: { manos: 'espalda' } });
+  const M = medidas({ ...p.cuerpo, saludo: null });
+  assert.deepEqual([M.brazos[1].tipo, M.brazos[-1].tipo], ['espalda', 'espalda']);
+  const conSaludo = generarPersona({ semilla: 3, saludo: 'derecha', pose: { manos: 'espalda' } });
+  assert.equal(medidas(conSaludo.cuerpo).brazos[-1].tipo, 'saludo');
+  assert.ok(renderizar(p).startsWith('<svg'));
 });

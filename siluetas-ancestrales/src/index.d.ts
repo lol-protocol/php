@@ -13,7 +13,7 @@ export interface Paleta { A: string; B: string; C: string; D: string }
 
 export interface Pose {
   brazoLibre?: unknown;
-  manos?: 'juntas' | 'plegaria' | 'cruzados' | 'jarras';
+  manos?: 'juntas' | 'plegaria' | 'cruzados' | 'jarras' | 'espalda';
   carga?: unknown;
   cabeza?: unknown;
   saludoEstilo?: 'alto' | 'medio' | 'bajo' | 'inclinado';

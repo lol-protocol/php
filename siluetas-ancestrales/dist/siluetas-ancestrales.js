@@ -2576,6 +2576,13 @@ function crearGestos({ w, y, H, pose, ladoLibre }) {
     const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
     return { tipo: 'bolsillo', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo };
   };
+  // Manos a la espalda: el brazo baja pegado al cuerpo y el antebrazo se mete hacia atrás, así que la mano no se ve.
+  const brazoEspalda = () => {
+    const codo = [S0[0] + H * 0.012, lerp(y.axila, y.cintura, 0.85)];
+    const mun = [w.cintura * 0.7, y.cadera - H * 0.02];
+    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
+    return { tipo: 'espalda', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo };
+  };
   // Saludo: el codo baja `codo` grados bajo la horizontal y el antebrazo sube inclinado `antebrazo` grados hacia afuera.
   const brazoSaludo = () => {
     const Lu = H * 0.16, Lf = H * 0.105;
@@ -2583,7 +2590,7 @@ function crearGestos({ w, y, H, pose, ladoLibre }) {
     const mun = [codo[0] + Lf * Math.sin(rad(pose.saludo.antebrazo)), codo[1] - Lf * Math.cos(rad(pose.saludo.antebrazo))];
     return { tipo: 'saludo', linea: [S0, mitad(S0, codo), codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, manoRot: pose.saludo.mano, dedos: pose.dedos };
   };
-  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoSaludo };
+  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoEspalda, brazoSaludo };
 }
 
 Object.assign(__e, { crearGestos });
@@ -2592,7 +2599,7 @@ return __e;
 
 __m['src/figura/cuerpo/brazos'] = (() => {
 const __e = {};
-// Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.
+// Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados, en jarras y a la espalda.
 // Las coordenadas son relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
 
 const { crearGestos } = __m['src/figura/cuerpo/gestos-brazo'];
@@ -2603,7 +2610,7 @@ const { crearGestos } = __m['src/figura/cuerpo/gestos-brazo'];
  */
 function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
   const ladoLibre = saludoLado ? -saludoLado : 1; // el brazo que lleva la pose especial (cintura, bolsillo)
-  const { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoSaludo } = crearGestos({ w, y, H, pose, ladoLibre });
+  const { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoEspalda, brazoSaludo } = crearGestos({ w, y, H, pose, ladoLibre });
   const anguloDe = (s) => (pose.angulos ? pose.angulos[s] : grados0);
   const brazos = {};
   // `pose.manos` ('juntas' o 'cruzados') ocupa los dos brazos, así que solo vale sin saludo.
@@ -2613,6 +2620,7 @@ function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
     else if (manos === 'juntas') brazos[s] = brazoJuntas();
     else if (manos === 'plegaria') brazos[s] = brazoJuntas(true);
     else if (manos === 'jarras') brazos[s] = brazoCintura(s);
+    else if (manos === 'espalda') brazos[s] = brazoEspalda();
     else if (manos === 'cruzados') brazos[s] = brazoCruzado(s > 0 ? 0 : 1);
     else if (s === ladoLibre && pose.brazoLibre === 'pecho') brazos[s] = brazoPecho();
     else if (s === ladoLibre && pose.brazoLibre === 'cintura') brazos[s] = brazoCintura();
@@ -2887,7 +2895,7 @@ const { brazoEnU, brazoLado } = __m['src/figura/cuerpo/miembros'];
 function trazoMano(M, s) {
   const b = M.brazos[s];
   if (b.tipo === 'saludo') return manoSaludo(M, s);
-  if (b.tipo === 'bolsillo') return [];
+  if (b.tipo === 'bolsillo' || b.tipo === 'espalda') return [];
   if (['cintura', 'pecho', 'juntas', 'cruzado'].includes(b.tipo)) return [manoCerrada(M, s)];
   return manoCaida(M, s);
 }
@@ -5603,7 +5611,7 @@ const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
 const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho'];
-const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras'];
+const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras', 'espalda'];
 
 /** Sexo, edad, medidas, postura, saludo y pose. */
 function validarCuerpo(opc) {

@@ -7,7 +7,7 @@ import { brazoEnU, brazoLado } from './miembros.js';
 export function trazoMano(M, s) {
   const b = M.brazos[s];
   if (b.tipo === 'saludo') return manoSaludo(M, s);
-  if (b.tipo === 'bolsillo') return [];
+  if (b.tipo === 'bolsillo' || b.tipo === 'espalda') return [];
   if (['cintura', 'pecho', 'juntas', 'cruzado'].includes(b.tipo)) return [manoCerrada(M, s)];
   return manoCaida(M, s);
 }
