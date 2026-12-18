@@ -14,7 +14,7 @@ COLUMNAS = ("archivo", "emoji", "que_es", "lenguaje", "version_probada", "versio
             "bytes", "definiciones", "lineas_de_comentario", "tiene_comentarios", "datos_en_duro", "contiene_emojis",
             "generado", "se_edita_a_mano", "calidad", "nota_de_calidad")
 LENGUAJES = {".py": "Python", ".yaml": "YAML", ".json": "JSON", ".md": "Markdown", ".svg": "SVG", ".csv": "CSV",
-             ".html": "HTML", ".txt": "Texto", ".ini": "INI", ".tsv": "TSV", ".ttf": "Fuente", ".otf": "Fuente",
+             ".html": "HTML", ".js": "JavaScript", ".txt": "Texto", ".ini": "INI", ".tsv": "TSV", ".ttf": "Fuente", ".otf": "Fuente",
              ".png": "PNG", ".jpg": "JPG", ".gitignore": "Texto"}
 BINARIOS = (".ttf", ".otf", ".png", ".jpg")
 GENERADOS = ("datos/generados/", "marca/", "manifiesto.tsv")
@@ -33,7 +33,7 @@ def emoji_de(ruta):
         return "🎨"
     if ruta.endswith(".py"):
         return "🧪" if ruta.startswith("tests/") else "🐍"
-    return {".md": "📖", ".yaml": "🧾", ".json": "🧾", ".csv": "🗂️", ".tsv": "🗂️", ".html": "🌐"}.get(
+    return {".md": "📖", ".yaml": "🧾", ".json": "🧾", ".csv": "🗂️", ".tsv": "🗂️", ".html": "🌐", ".js": "📜"}.get(
         "." + ruta.rsplit(".", 1)[-1], "⚙️")
 
 
@@ -69,7 +69,7 @@ def fila(ruta):
         con, solo = comentarios_almohadilla(texto) if ext in (".yaml", ".ini", ".gitignore") else (0, 0)
         base["definiciones"], dato = NO_APLICA, 0
     admite = ext in (".py", ".yaml", ".ini", ".gitignore", ".svg", ".html")  # lenguajes con comentarios
-    es_dato = ext in (".json", ".yaml", ".csv", ".tsv") or dato > 0 or ruta.startswith(("datos/generados/muestras/", "marca/"))
+    es_dato = ext in (".json", ".yaml", ".csv", ".tsv") or dato > 0 or ruta.startswith(("datos/generados/", "marca/"))
     loc = lineas_de_codigo(texto, solo)
     pendientes = bool(re.search(r"(#|//|<!--)\s*(TODO|FIXME|XXX)\b", texto))
     base.update({"lineas": str(texto.count("\n") + (0 if texto.endswith("\n") else 1)), "loc": str(loc),

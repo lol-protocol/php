@@ -50,7 +50,21 @@ pids+=($!)
 PHP_CLI_SERVER_WORKERS=4 php -S localhost:8082 -t interfaz &
 pids+=($!)
 
-sleep 1
+# Espera a que cada servicio acepte conexiones antes de decir "Listo" (el de Java puede tardar en arrancar).
+_esperar_puerto() {
+    for _ in $(seq 1 40); do
+        if (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; then return 0; fi
+        sleep 0.5
+    done
+    echo "El servicio de $2 no respondió en el puerto $1 tras 20 segundos." >&2
+    exit 1
+}
+# ESPERAR_SERVICIOS=0 se salta la espera (la prueba de este script corre con servicios falsos).
+if [ "${ESPERAR_SERVICIOS:-1}" != 0 ]; then
+    _esperar_puerto 8081 "estadísticas (Java)"
+    _esperar_puerto 8000 "la API (PHP)"
+    _esperar_puerto 8082 "el panel"
+fi
 echo
 echo "Listo:"
 echo "  - Panel de administración:       http://localhost:8082 (usuario demo: admin / admin123)"

@@ -349,10 +349,13 @@ final class Interruptores
     private function bloquear()
     {
         $dir = dirname($this->rutaEstado);
-        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
             throw new \RuntimeException("No se puede crear {$dir}");
         }
         $fh = fopen($this->rutaEstado . '.lock', 'c');
+        if ($fh !== false) {
+            @chmod($this->rutaEstado . '.lock', 0660);
+        }
         if ($fh === false || !flock($fh, LOCK_EX)) {
             throw new \RuntimeException('No se pudo bloquear el estado.');
         }
@@ -612,7 +615,7 @@ final class Interruptores
     private function escribirEstado(array $estado): void
     {
         $dir = dirname($this->rutaEstado);
-        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
             throw new \RuntimeException("No se puede crear {$dir}");
         }
         ksort($estado);
@@ -620,7 +623,8 @@ final class Interruptores
 
         // Escritura atómica: primero a un temporal, luego se renombra.
         $temp = $this->rutaEstado . '.' . bin2hex(random_bytes(4)) . '.tmp';
-        if (file_put_contents($temp, $json, LOCK_EX) === false || !rename($temp, $this->rutaEstado)) {
+        // Solo el dueño y su grupo lo leen (el temporal nace con 0644).
+        if (file_put_contents($temp, $json, LOCK_EX) === false || !chmod($temp, 0660) || !rename($temp, $this->rutaEstado)) {
             @unlink($temp);
             throw new \RuntimeException("No se pudo guardar el estado en {$this->rutaEstado}");
         }

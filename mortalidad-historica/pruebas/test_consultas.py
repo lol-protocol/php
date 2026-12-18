@@ -54,31 +54,31 @@ class ConsultasTest(unittest.TestCase):
 class EsperanzaA5Test(unittest.TestCase):
     def test_identidad_con_numeros_conocidos(self):
         # e0 = q5*a + (1-q5)*(5+e5). Con q5 = 0,4, a = 1 y e5 = 40: e0 = 0,4 + 0,6*45 = 27,4.
-        e5, l5 = pd.esperanza_a_los_5(27.4, 400)
+        e5, l5 = preparar_series.esperanza_a_los_5(27.4, 400)
         self.assertAlmostEqual(e5, 40.0, places=9)
         self.assertAlmostEqual(l5, 0.6, places=9)
 
     def test_sin_mortalidad_infantil_se_reduce_a_e0_menos_5(self):
-        e5, l5 = pd.esperanza_a_los_5(80.0, 0)
+        e5, l5 = preparar_series.esperanza_a_los_5(80.0, 0)
         self.assertEqual((e5, l5), (75.0, 1.0))
 
     def test_sobrevivir_a_la_infancia_nunca_acorta_la_vida_esperada(self):
         for e0 in (20, 30, 45, 60, 80):
             for q5 in (0, 5, 50, 200, 400, 600):
-                e5, _ = pd.esperanza_a_los_5(e0, q5)
+                e5, _ = preparar_series.esperanza_a_los_5(e0, q5)
                 self.assertGreaterEqual(5 + e5, e0, (e0, q5))
 
     def test_el_supuesto_de_la_edad_media_pesa_poco(self):
         # Entre 0,5 y 1,5 años, con una mortalidad de 400 por mil, la esperanza a los 5 cambia menos de 0,35.
-        bajo = pd.esperanza_a_los_5(30, 400, edad_media=0.5)[0]
-        alto = pd.esperanza_a_los_5(30, 400, edad_media=1.5)[0]
+        bajo = preparar_series.esperanza_a_los_5(30, 400, edad_media=0.5)[0]
+        alto = preparar_series.esperanza_a_los_5(30, 400, edad_media=1.5)[0]
         self.assertLess(abs(bajo - alto), 0.7)
-        self.assertLess(abs(pd.esperanza_a_los_5(30, 400)[0] - bajo), 0.35)
+        self.assertLess(abs(preparar_series.esperanza_a_los_5(30, 400)[0] - bajo), 0.35)
 
     def test_mortalidad_fuera_de_rango(self):
         for q5 in (-1, 1000, 1500):
             with self.assertRaises(ValueError):
-                pd.esperanza_a_los_5(30, q5)
+                preparar_series.esperanza_a_los_5(30, q5)
 
 
 class ConsultasEpidemiasYLondresTest(unittest.TestCase):

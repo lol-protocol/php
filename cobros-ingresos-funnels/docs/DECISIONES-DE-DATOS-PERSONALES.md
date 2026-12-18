@@ -53,7 +53,7 @@ hechos antes de anonimizar siguen teniendo los datos** hasta que se borren por a
 2. **¿Cuánto conservar los respaldos?** Hoy 14 días (`--dias`). Si alguien pide que se borren sus datos, en el peor caso siguen esos 14 días más en los
    respaldos. Más días protegen mejor de una pérdida; menos, de la permanencia de datos que ya no deberían estar.
 3. **¿Y las copias que se hagan a mano o en otra máquina?** Nada las depura solas: hay que decidir quién las borra y cuándo.
-4. **Los respaldos anteriores a las migraciones `021` y `022`** todavía tienen las fechas de nacimiento: decidir si se borran el día del despliegue.
+4. **Los respaldos anteriores a la migración `021`** todavía tienen las fechas de nacimiento: decidir si se borran el día del despliegue.
 
 **Cómo se cambia.** El plazo, en código; la retención de respaldos, con `--dias=N` en el cron.
 

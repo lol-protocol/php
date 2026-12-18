@@ -21,11 +21,10 @@ coincide a menos de 0,01 años hasta los 75.
 
 Solo biblioteca estándar.
 """
-import csv
 import math
 from functools import lru_cache
 
-from comun import DATOS
+from comun import filas_csv
 
 # Grupos de edad del modelo: 0, 1-4, 5-9, 10-14 … 105-109, 110+ (24 en total).
 EDADES = [0, 1] + list(range(5, 115, 5))
@@ -39,8 +38,7 @@ def coeficientes(sexo="T"):
     """Los coeficientes a, b, c y v del modelo para un sexo (T, F o M), de datos/modelo_logcuadratico.csv."""
     if sexo not in SEXOS:
         raise ValueError(f"sexo «{sexo}»: debe ser uno de {SEXOS}")
-    with (DATOS / "modelo_logcuadratico.csv").open(encoding="utf-8", newline="") as f:
-        filas = [fila for fila in csv.DictReader(f) if fila["sexo"] == sexo]
+    filas = [fila for fila in filas_csv("modelo_logcuadratico") if fila["sexo"] == sexo]
     if [int(fila["edad"]) for fila in filas] != EDADES:
         raise ValueError(f"modelo_logcuadratico.csv no tiene los 24 grupos de edad para el sexo {sexo}")
     return tuple(tuple(float(fila[c]) for fila in filas) for c in ("ax", "bx", "cx", "vx"))

@@ -1,6 +1,20 @@
 """Las páginas Markdown: la de cada idioma, su índice y la tabla de epidemias."""
 from collections import Counter
-from comun import ENCABEZADO_GENERADO, CAUSAS_DELICADAS, IDIOMAS, cie10_compacto, exportados
+from comun import ENCABEZADO_GENERADO, CAUSAS_DELICADAS, IDIOMAS, cie10_compacto
+
+
+def _tabla_de_causas(grupo, modernas):
+    """Las líneas Markdown de una tabla de términos históricos; `modernas` es {id: fila de causas_modernas}."""
+    salida = ["| Término | Causa moderna | CIE-10 | Confianza | Nota | Estado |", "|---|---|---|---|---|---|"]
+    for f in grupo:
+        m = modernas[f["causa_id"]]
+        rango = ""
+        if f["desde"] or f["hasta"]:
+            rango = f" ({f['desde'] or '…'}–{f['hasta'] or '…'})"
+        nota = (f["nota"] + rango).strip()
+        salida.append(f"| {f['termino']} | {m['nombre_spa']} | {cie10_compacto(m['cie10'].split(';'))} | "
+                      f"{f['confianza']} | {nota} | {f['estado']} |")
+    return salida
 
 
 def pagina_idioma(codigo, datos):
@@ -23,22 +37,11 @@ def pagina_idioma(codigo, datos):
         "",
     ]
     if filas:
-        def tabla(grupo):
-            salida = ["| Término | Causa moderna | CIE-10 | Confianza | Nota | Estado |", "|---|---|---|---|---|---|"]
-            for f in grupo:
-                m = modernas[f["causa_id"]]
-                rango = ""
-                if f["desde"] or f["hasta"]:
-                    rango = f" ({f['desde'] or '…'}–{f['hasta'] or '…'})"
-                nota = (f["nota"] + rango).strip()
-                salida.append(f"| {f['termino']} | {m['nombre_spa']} | {cie10_compacto(m['cie10'].split(';'))} | "
-                              f"{f['confianza']} | {nota} | {f['estado']} |")
-            return salida
         corrientes = [f for f in filas if f["causa_id"] not in CAUSAS_DELICADAS]
         delicadas = [f for f in filas if f["causa_id"] in CAUSAS_DELICADAS]
         if rtl:
             lineas += ['<div dir="rtl">', ""]
-        lineas += tabla(corrientes)
+        lineas += _tabla_de_causas(corrientes, modernas)
         if delicadas:
             lineas += [
                 "",
@@ -49,7 +52,7 @@ def pagina_idioma(codigo, datos):
                 "Son vocabulario de los registros antiguos, no un diagnóstico, y no dicen nada de ninguna persona: están "
                 "porque los registros los usaban. Ver [`PRIVACIDAD.md`](../PRIVACIDAD.md), §3.7.",
                 "",
-                *tabla(delicadas),
+                *_tabla_de_causas(delicadas, modernas),
                 "",
                 "</details>",
             ]
@@ -75,6 +78,34 @@ def indice_idiomas(datos):
     return "\n".join(lineas) + "\n"
 
 
+def _anios_de(f):
+    if not f["hasta"]:
+        return f"{f['desde']}-…"
+    return f["desde"] if f["desde"] == f["hasta"] else f"{f['desde']}-{f['hasta']}"
+
+
+def _donde(f, nombres):
+    if f["paises"]:
+        return ", ".join(nombres[c] for c in f["paises"].split(";") if c)
+    return f["regiones"].replace(";", ", ")
+
+
+def _con_espacios(n):
+    return f"{int(n):,}".replace(",", " ")
+
+
+def _muertes(f):
+    if f["muertes_min"] and f["muertes_min"] == f["muertes_max"]:
+        muertes = _con_espacios(f["muertes_min"])
+    elif f["muertes_min"]:
+        muertes = f"{_con_espacios(f['muertes_min'])}–{_con_espacios(f['muertes_max'])}"
+    else:
+        muertes = ""
+    if f["mortalidad"]:
+        return f"{muertes}: {f['mortalidad']}" if muertes else f["mortalidad"]
+    return muertes
+
+
 def tabla_epidemias(datos):
     """epidemias.md: las epidemias en orden cronológico, para leerlas de corrido."""
     nombres = {p["codigo"]: p["nombre"] for p in datos["paises"]}
@@ -91,21 +122,5 @@ def tabla_epidemias(datos):
         "|---|---|---|---|---|---|",
     ]
     for f in sorted(datos["epidemias"], key=lambda f: (int(f["desde"]), f["id"])):
-        años = f["desde"] if f["desde"] == f["hasta"] else f"{f['desde']}-{f['hasta']}"
-        if not f["hasta"]:
-            años = f"{f['desde']}-…"
-        donde = ", ".join(nombres[c] for c in f["paises"].split(";") if c) if f["paises"] else f["regiones"].replace(";", ", ")
-        if f["muertes_min"] and f["muertes_min"] == f["muertes_max"]:
-            muertes = f"{int(f['muertes_min']):,}".replace(",", " ")
-        elif f["muertes_min"]:
-            muertes = f"{int(f['muertes_min']):,}–{int(f['muertes_max']):,}".replace(",", " ")
-        else:
-            muertes = ""
-        if f["mortalidad"]:
-            muertes = f"{muertes}: {f['mortalidad']}" if muertes else f["mortalidad"]
-        lineas.append(f"| {años} | {f['nombre']} | {donde} | {muertes} | {f['confianza']} | {f['estado']} |")
+        lineas.append(f"| {_anios_de(f)} | {f['nombre']} | {_donde(f, nombres)} | {_muertes(f)} | {f['confianza']} | {f['estado']} |")
     return "\n".join(lineas) + "\n"
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

@@ -172,12 +172,12 @@ final class Escenas
     private function guardarUltima(array $datos): void
     {
         $dir = dirname($this->rutaUltima);
-        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
             throw new \RuntimeException("No se puede crear {$dir}");
         }
         $temp = $this->rutaUltima . '.' . bin2hex(random_bytes(4)) . '.tmp';
         $json = json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
-        if (file_put_contents($temp, $json) === false || !rename($temp, $this->rutaUltima)) {
+        if (file_put_contents($temp, $json) === false || !chmod($temp, 0660) || !rename($temp, $this->rutaUltima)) {
             @unlink($temp);
             throw new \RuntimeException("No se pudo guardar {$this->rutaUltima}");
         }

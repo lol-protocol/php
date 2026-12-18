@@ -7,7 +7,7 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 - PHP >= 8.1 (la CI prueba 8.1 a 8.4 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 6).
 - PDO con SQLite, MySQL o PostgreSQL. Extensiones: `mbstring` y `pdo` (las dos las exige `composer.json`) y la del motor: `pdo_sqlite`, `pdo_mysql` o `pdo_pgsql`.
 - Dependencia local `../defamatory-content-review` (^6.0, repositorio `path` con symlink): debe estar al lado.
-- Puertos sin dependencias: Python (`ports/python`, CI con 3.12) y Java (`ports/java`, CI con 21).
+- Puertos sin dependencias: Python (`ports/python/phone_directory_parser/`, un paquete con un módulo por pieza; CI con 3.12) y Java (`ports/java`, CI con 21).
 
 ## Arquitectura (`src/PhoneDirectory/`)
 - Lectura: `Parser/MultiLanguagePhoneDirectoryParser` (6 idiomas) y `PhoneDirectoryParser` (inglés). Usan `BlockReader` y
