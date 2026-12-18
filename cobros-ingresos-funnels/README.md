@@ -697,12 +697,13 @@ public/            front controller (index.php) + CSS
 src/
   Controllers/       un controlador por sección (dashboard, boletas —la pantalla
                       «Cobros e ingresos», `?page=cobros`—, cobranza, flujo de caja, pagos,
-                      notas de crédito, funnel, cohortes, clientes, tasas de cambio, auditoria). Todas las páginas son públicas, no hay
+                      notas de crédito, funnel, cohortes, clientes y sus correcciones —anonimizar, rango de edad—, tasas de cambio, auditoria). Todas las páginas son públicas, no hay
                       login (ver `_Garbage/README.md`).
   Operaciones/        lo que un controlador hace bajo candado y en una transacción:
                       registrar, editar y anular un pago (`RegistroDePago`, `EdicionDePago`,
                       `AnulacionDePago`), editar y anular una boleta (`EdicionDeBoleta`,
-                      `AnulacionDeBoleta`, con su nota de crédito). El controlador lee la
+                      `AnulacionDeBoleta`, con su nota de crédito), dar de alta a un cliente y corregir su rango
+                      (`AltaDeCliente`, `CorreccionDeRango`). El controlador lee la
                       petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
   Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
