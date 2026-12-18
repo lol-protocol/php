@@ -23,3 +23,18 @@ comprobar('reordenado por cobertura, gana el pasaje que trae todas las palabras'
 comprobar('el reordenamiento conserva todos los resultados y sube el puntaje, no lo baja', count($porCobertura) === 4 && $porCobertura[0]['puntaje'] >= $porCoseno[1]['puntaje']);
 comprobar('con peso 0 o sin términos conocidos, no cambia nada', $indiceCob->reordenarPorCobertura($porCoseno, $consulta, 0.0) === $porCoseno && $indiceCob->reordenarPorCobertura($porCoseno, ['desconocida'], 4.0) === $porCoseno);
 comprobar('los empates se resuelven por el número de pasaje', array_column($indiceCob->reordenarPorCobertura([['pasaje' => 3, 'puntaje' => 0.0], ['pasaje' => 2, 'puntaje' => 0.0]], $consulta, 4.0), 'pasaje') === [2, 3]);
+
+echo "Reordenamiento por proximidad (libro largo)\n";
+$indiceProx = new Indice([
+    ['alfa', 'uno', 'dos', 'tres', 'cuatro', 'beta'], // 0: las dos palabras, lejos una de la otra
+    ['alfa', 'beta', 'uno', 'dos', 'tres', 'cuatro'], // 1: las mismas palabras, pegadas
+    ['alfa', 'uno', 'dos', 'tres', 'cuatro', 'cinco'], // 2: una sola palabra de la pregunta
+]);
+$consultaProx = ['alfa', 'beta'];
+$porCosenoProx = $indiceProx->buscar($consultaProx, 3);
+comprobar('sin reordenar, empatan y gana el primer pasaje (el de las palabras lejos)', $porCosenoProx[0]['pasaje'] === 0, json_encode($porCosenoProx) ?: '');
+$porProximidad = $indiceProx->reordenarPorProximidad($porCosenoProx, $consultaProx, 3.0);
+comprobar('por proximidad, gana el pasaje con las palabras pegadas', $porProximidad[0]['pasaje'] === 1 && $porProximidad[1]['pasaje'] === 0, json_encode($porProximidad) ?: '');
+comprobar('un pasaje con una sola palabra de la pregunta conserva su puntaje', abs(array_column($porProximidad, 'puntaje', 'pasaje')[2] - array_column($porCosenoProx, 'puntaje', 'pasaje')[2]) < 1e-12);
+comprobar('con peso 0 no cambia nada', $indiceProx->reordenarPorProximidad($porCosenoProx, $consultaProx, 0.0) === $porCosenoProx);
+comprobar('una palabra repetida no cuenta como dos: el tramo es el de las palabras distintas', array_column((new Indice([['alfa', 'alfa', 'alfa', 'beta'], ['alfa', 'x', 'x', 'beta']]))->reordenarPorProximidad([['pasaje' => 0, 'puntaje' => 1.0], ['pasaje' => 1, 'puntaje' => 1.0]], $consultaProx, 1.0), 'pasaje') === [0, 1]);

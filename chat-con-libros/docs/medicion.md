@@ -127,6 +127,24 @@ Se midió, en 6 libros, el puntaje coseno del mejor pasaje (`s1`) de 1.800 pregu
 
 Las 71 preguntas sin respuesta que no callan tienen un `s1` típico de 0,31, igual que el de las preguntas con respuesta bien contestadas (0,29): comparten palabras sueltas con el libro y se ven igual que una pregunta real. Cualquier regla que separe más (por el reparto de puntajes o por un umbral más alto) calla más preguntas con respuesta de las que gana en las que no la tienen, así que **no se cambió el código**. Un número de términos mínimo «separa» el 100 %, pero solo porque el generador hace las preguntas sin respuesta de exactamente 3 palabras: es un artefacto de la medición, no una regla útil.
 
+## Premiar la proximidad entre las palabras
+
+Dos pasajes pueden traer las mismas palabras de la pregunta, uno con ellas pegadas y otro con una al principio y otra al final. `Indice::reordenarPorProximidad` multiplica el puntaje por 1 + peso × k / tramo, con k las palabras distintas de la pregunta que el pasaje tiene (al menos 2) y tramo la menor cantidad de términos seguidos que las contiene a todas: vale 1 si están pegadas. Va después de la cobertura, sobre los mismos candidatos, y solo en la búsqueda de libro largo (PHP). El umbral para callar no cambia, porque mira el coseno antes de reordenar.
+
+Sobre 6 libros y 1.800 preguntas con respuesta (peso 0 = sin proximidad):
+
+| Preguntas | Peso | cap 1° | cap 3° | clave |
+|---|---|---|---|---|
+| con 2 palabras de ruido | 0 | 75 % | 91 % | 74 % |
+| con 2 palabras de ruido | 1 | 79 % | 94 % | 78 % |
+| con 2 palabras de ruido | 3 | 80 % | 95 % | 78 % |
+| con 2 palabras de ruido | 6 | 79 % | 95 % | 77 % |
+| con 2 palabras de ruido | 12 | 77 % | 94 % | 75 % |
+| sin ruido | 0 | 85 % | 97 % | 84 % |
+| sin ruido | 3 | 88 % | 98 % | 86 % |
+
+Se eligió el peso 3. **En chino empeora** (300 preguntas con ruido: capítulo 1° 56 % → 48 %), porque los bigramas se solapan y el tramo no mide cercanía; por eso `AjustesDeBusqueda::largo` la apaga en chino y japonés (`proximidad: !$cjk`) y el chino queda como antes. En japonés no se midió: se apagó por la misma razón. Las preguntas se generan de una sola oración del libro, así que las palabras de la pregunta suelen estar juntas en su pasaje: con preguntas escritas por una persona la ganancia puede ser menor.
+
 ## Qué sigue
 
-Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura ya está; quedan la proximidad entre las palabras, la realimentación de pseudo-relevancia y el voto del capítulo (el umbral relativo para callar ya se probó y no ayuda; hoy callan 83 a 90 % de las preguntas sin respuesta). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura y la proximidad ya están; quedan la realimentación de pseudo-relevancia y el voto del capítulo (el umbral relativo para callar ya se probó y no ayuda; hoy callan 83 a 90 % de las preguntas sin respuesta). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
