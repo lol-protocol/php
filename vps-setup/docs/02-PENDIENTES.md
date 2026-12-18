@@ -18,11 +18,10 @@ Ordenados por prioridad. 🧑 = solo la persona puede hacerlo; 🤖 = puede hace
    scripts se niegan a correr ahí, a propósito.
 
 ## 🟡 Baja
-8. 🤖 Regenerar `manifiesto.tsv` (PR aparte, archivo compartido): tiene filas con las rutas anteriores de
-   los docs, de `vps.env.example` y de `lib.sh`.
-9. 🤖 `06_C`: validar la zona (`named-checkzone`) antes de registrarla en `named.conf.local`.
-10. 🧑 Webmin: el script de repositorio no se fija a una versión (riesgo aceptado y documentado).
-11. 🤖 Si hace falta, un `README.md` en `despliegue/` (hoy se explica en `00-LEEME.md`).
+8. 🤖 Regenerar `manifiesto.tsv` (PR aparte, archivo compartido) cuando cambien archivos de `vps-setup/`:
+   `python3 .github/scripts/manifiesto-repositorio.py`.
+9. 🧑 Webmin: el script de repositorio no se fija a una versión (riesgo aceptado y documentado).
+10. 🤖 Si hace falta, un `README.md` en `despliegue/` (hoy se explica en `00-LEEME.md`).
 
 ## ✅ Hecho
 Aislamiento por app, workers por RAM, healthcheck, purga de apps, Whisper, preflight, `10_C`, auditoría de
