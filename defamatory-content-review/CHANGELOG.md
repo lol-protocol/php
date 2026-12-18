@@ -46,6 +46,10 @@
 
 ### Corregido
 
+- **`bio-topics`: «soy Cristiana», «soy Cristian» e «I'm Christian» ya no se marcan como religión.** Son
+  nombres, y el texto plegado no distingue mayúsculas. «Cristiano/a» y «Christian» sin artículo ni otra marca
+  quedan fuera; se siguen marcando «soy una cristiana», «soy cristiano practicante», «I am a Christian» y los
+  demás casos de `BioTopicsTest`.
 - **README**: pide también la extensión `ctype` (ya la exigía `composer.json`) y avisa de que, en un servidor compartido,
   conviene definir `MODERAR_LIMITES_DIR`: si otro usuario crea antes la carpeta de omisión, `moderar.php` responde 500.
 - **Tipos al día con PHPStan nivel 8**: `preg_replace`/`preg_split` que pueden devolver
