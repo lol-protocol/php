@@ -27,15 +27,23 @@ final class ChatLineReviewer
     /** @var array<string,?ChatTopics> idioma => temas (null: el idioma no tiene lista) */
     private array $topics = [];
 
-    public function __construct(private readonly DefamatoryContentReviewer $reviewer, private readonly string $topicsDir) { }
+    public function __construct(
+        private readonly DefamatoryContentReviewer $reviewer,
+        private readonly string $topicsDir,
+        /** true: solo las listas de temas (sin el diccionario de insultos, sin letras enmascaradas ni datos personales) */
+        private readonly bool $topicsOnly = false,
+    ) { }
 
     /**
      * @param string $topics la carpeta de temas dentro de `$configDir`: `chat-topics` (lo normal, frases sobre otra
      *        persona) o `bio-topics` (lo que alguien dice de sí mismo; ver `config/bio-topics/spa.php`)
+     * @param bool $topicsOnly solo las listas de esa carpeta de temas, sin repetir lo que el modo normal ya revisa
+     *        (insultos del diccionario, letras enmascaradas, datos personales): para quien ya corrió el modo normal
+     *        y pide además `bio-topics`, y se ahorra revisar dos veces lo mismo
      */
-    public static function create(string $configDir, string $language = 'spa', string $topics = 'chat-topics'): self
+    public static function create(string $configDir, string $language = 'spa', string $topics = 'chat-topics', bool $topicsOnly = false): self
     {
-        return new self(DefamatoryContentReviewer::create($configDir, $language), rtrim($configDir, '/') . '/' . $topics);
+        return new self(DefamatoryContentReviewer::create($configDir, $language), rtrim($configDir, '/') . '/' . $topics, $topicsOnly);
     }
 
     public function review(string $line): ChatLineResult
@@ -50,7 +58,9 @@ final class ChatLineReviewer
             $extra = array_filter($this->find($clean, $topics), fn(array $m): bool => !in_array($m['original'] ?? $m['found'], $seen, true));
             $matches = [...$matches, ...TargetContext::apply($clean, array_values($extra), $targeting, $language)];
         }
-        $matches = [...$matches, ...PersonalData::findIn($line, $clean)];
+        if (!$this->topicsOnly) {
+            $matches = [...$matches, ...PersonalData::findIn($line, $clean)];
+        }
 
         return new ChatLineResult($line, $matches, ChatMatches::decision($matches));
     }
@@ -63,6 +73,10 @@ final class ChatLineReviewer
             $matches = ChatMatches::merge($matches, ChatMatches::restore($this->scan($text, $topics), $joined, $text, $line));
         }
 
+        if ($this->topicsOnly) {
+            return $matches;
+        }
+
         return [...$matches, ...SpacedRunTerms::find($line, $this->dictionary(), $topics, $matches), ...MaskedTerms::find($line, $this->dictionary())];
     }
 
@@ -72,8 +86,15 @@ final class ChatLineReviewer
      */
     private function scan(string $text, ?ChatTopics $topics): array
     {
-        $dictionary = $this->dictionary();
         $matches = [];
+        if ($this->topicsOnly) { // solo las frases de la carpeta de temas
+            foreach ($topics?->find($text) ?? [] as $match) {
+                $matches[] = $match + ['contentType' => $match['riskType']];
+            }
+
+            return ChatMatches::downgradeDoubled($matches);
+        }
+        $dictionary = $this->dictionary();
         foreach ($topics?->scan($dictionary, $text) ?? $dictionary->findInText($text) as $match) {
             if ($match['ambiguous'] ?? false) { continue; } // «яйца», «leche»: palabra cotidiana, no insulto en un chat
             $matches[] = [
