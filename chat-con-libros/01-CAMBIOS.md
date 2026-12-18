@@ -18,3 +18,8 @@
 - ✅ C5 · `01-CAMBIOS.md` · quitada la cifra escrita a mano de pruebas de Java, que se queda vieja.
 - ✅ D2 · `00-CONTEXTO_IA.md` · añade `Medicion/`, `bin/medir.php` y `bin/generar-preguntas.php`, y que el libro largo es solo PHP.
 - ✅ D4 · `02-PENDIENTES.md` · añade cobertura, callar mejor, BM25, PDF y DOCX, *紅樓夢* y las ramas por borrar.
+
+## Tercer pulido
+- ✅ C1 · `README.md` · «Libros largos» describe la cobertura y la proximidad.
+- ✅ D2 · `00-CONTEXTO_IA.md` · una línea con el reordenamiento del libro largo y dónde están las medidas.
+- C2 y C3 · sin cambio: C2 se actualizará cuando se fusione el port a Java del libro largo (#1053); C3 es historia.
