@@ -145,6 +145,12 @@ class VistaTest(unittest.TestCase):
         html = vista_html.vista(datos)
         self.assertEqual(html.lower().count("</script>"), 2)  # solo los dos de la plantilla
 
+    def test_la_vista_lleva_el_modulo_y_las_secciones_incrustados(self):
+        self.assertEqual(self.html.count("function iniciarVista("), 1)   # js/vista.js
+        self.assertEqual(self.html.count("Mortalidad = "), 1)            # js/mortalidad.js
+        for marca in ("/*MODULO*/", "/*VISTA*/", "/*TABLAS*/", "/*IDIOMAS*/"):
+            self.assertNotIn(marca, self.html, marca)
+
     def test_la_vista_no_carga_nada_de_afuera(self):
         for prohibido in ("http://", "https://", "src=\"", "<link", "@import"):
             self.assertNotIn(prohibido, self.html.replace("http://www.w3.org/2000/svg", ""), prohibido)
