@@ -7,16 +7,16 @@ import editor
 import pytest
 from editor import subidas
 
-from apoyo_editor import _bytes, _foto
+from apoyo_editor import bytes_de_imagen, foto_de_prueba
 
 
 def test_acepta_jpg_png_webp_y_recodifica_a_jpeg_sin_metadatos():
     exif = Image.Exif()
     exif[0x010E] = "descripción privada"  # ImageDescription
     exif[0x0112] = 6  # rotada
-    jpg = _bytes(_foto(), "JPEG", exif=exif)
-    png = _bytes(Image.new("RGBA", (300, 800), (10, 200, 30, 128)), "PNG")
-    webp = _bytes(_foto(tam=(400, 900)), "WEBP")
+    jpg = bytes_de_imagen(foto_de_prueba(), "JPEG", exif=exif)
+    png = bytes_de_imagen(Image.new("RGBA", (300, 800), (10, 200, 30, 128)), "PNG")
+    webp = bytes_de_imagen(foto_de_prueba(tam=(400, 900)), "WEBP")
     for datos in (jpg, png, webp):
         salida = Image.open(io.BytesIO(editor.recodificar(datos)))
         assert salida.format == "JPEG" and salida.mode == "RGB"
@@ -39,12 +39,12 @@ def test_rechaza_lo_que_no_es_imagen_permitida(datos):
 
 def test_limites_de_bytes_pixeles_y_tamano_minimo(monkeypatch):
     with pytest.raises(editor.ErrorEditor, match="grande"):
-        editor.recodificar(_bytes(Image.new("L", (6000, 5000)), "PNG"))  # 30 MP, pesa poco
+        editor.recodificar(bytes_de_imagen(Image.new("L", (6000, 5000)), "PNG"))  # 30 MP, pesa poco
     with pytest.raises(editor.ErrorEditor, match="pequeña"):
-        editor.recodificar(_bytes(_foto(tam=(40, 300)), "PNG"))
+        editor.recodificar(bytes_de_imagen(foto_de_prueba(tam=(40, 300)), "PNG"))
     monkeypatch.setattr(subidas, "MAX_BYTES", 1000)
     with pytest.raises(editor.ErrorEditor, match="pesa"):
-        editor.recodificar(_bytes(_foto(), "JPEG"))
+        editor.recodificar(bytes_de_imagen(foto_de_prueba(), "JPEG"))
 
 
 def test_png_con_extension_o_contenido_enganoso_no_pasa():
@@ -55,9 +55,9 @@ def test_png_con_extension_o_contenido_enganoso_no_pasa():
 
 def test_foto_de_movil_mpo_y_png_de_16_bits():
     # MPO: JPEG con imágenes extra (fotos de móvil); se acepta y se usa la primera
-    mpo = _bytes(_foto(), "MPO", save_all=True, append_images=[_foto((10, 10, 10))])
+    mpo = bytes_de_imagen(foto_de_prueba(), "MPO", save_all=True, append_images=[foto_de_prueba((10, 10, 10))])
     assert editor.recodificar(mpo)[:3] == b"\xff\xd8\xff"
     # 16 bits en grises: no debe saturar a blanco/negro
     gris16 = Image.new("I;16", (200, 800), 30000)
-    salida = Image.open(io.BytesIO(editor.recodificar(_bytes(gris16, "PNG"))))
+    salida = Image.open(io.BytesIO(editor.recodificar(bytes_de_imagen(gris16, "PNG"))))
     assert 100 < salida.convert("L").getpixel((10, 10)) < 140

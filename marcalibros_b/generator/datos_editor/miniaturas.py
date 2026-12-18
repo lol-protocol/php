@@ -7,7 +7,7 @@ import editor
 from nucleo.render_raster import a_imagen
 from nucleo.escena import CELDA_REVISION, ESCALA_REVISION
 
-from .contenido import COLUMNAS, RAIZ, _manifiesto
+from .contenido import COLUMNAS, RAIZ, manifiesto_del_editor
 
 
 SPRITES = RAIZ / "editor" / "plantillas"
@@ -35,7 +35,7 @@ def escena_compacta(esc):
 def sprites(movimientos=None):
     """Escribe un sprite por movimiento con el fondo de cada plantilla, tal como lo dibuja la receta (sin texto)."""
     SPRITES.mkdir(parents=True, exist_ok=True)
-    manifiesto = {"entradas": _manifiesto()}
+    manifiesto = {"entradas": manifiesto_del_editor()}
     por_mov = {}
     for e in manifiesto["entradas"]:
         por_mov.setdefault(e["movimiento"], []).append(e["id"])
@@ -47,7 +47,7 @@ def sprites(movimientos=None):
         escenas = []
         hoja = Image.new("RGB", (COLUMNAS * ancho, ((len(ids) + COLUMNAS - 1) // COLUMNAS) * alto), (0, 0, 0))
         for k, ident in enumerate(ids):
-            esc = editor._fondo_de_pieza(ident, manifiesto)
+            esc = editor.fondo_de_pieza(ident, manifiesto)
             escenas.append(escena_compacta(esc))
             img = a_imagen(esc, ESCALA_REVISION)
             hoja.paste(img, ((k % COLUMNAS) * ancho, (k // COLUMNAS) * alto))

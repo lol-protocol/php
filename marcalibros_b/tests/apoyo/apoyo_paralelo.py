@@ -10,5 +10,5 @@ def catalogo(tmp_path, monkeypatch):
     return tmp_path
 
 
-def _pieza(movimiento, n):
+def pieza_de_prueba(movimiento, n):
     return {"clave": f"k{n}", "huella": "h", "entrada": {"movimiento": movimiento, "id": f"{movimiento}-{n}"}}

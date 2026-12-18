@@ -9,11 +9,11 @@ from nucleo.escena import ALTO, ANCHO, ESCALA_REVISION
 from . import ajustes
 from .ajustes import MAX_INTENTOS
 from .asignacion import recorrer
-from .cache import _reutilizable, _rutas_cache, guardar_cache_mezclando
-from .claves import _huella_a_texto, _huella_de_texto, clave_pieza
+from .cache import reutilizable, rutas_de_cache, guardar_cache_mezclando
+from .claves import huella_a_texto, huella_de_texto, clave_pieza
 from .navegador import imagen_para_revision
 from .pieza import escribir
-from .seleccion import _huellas_del_movimiento, elegir_pieza
+from .seleccion import huellas_del_movimiento, elegir_pieza
 
 
 @dataclass
@@ -32,7 +32,7 @@ class Lote:
 
 
 def _reutilizar(lote, hit, ident, mini_ruta, rev_ruta):
-    entrada, h = hit["entrada"], _huella_de_texto(hit["huella"])
+    entrada, h = hit["entrada"], huella_de_texto(hit["huella"])
     lote.miniaturas[ident], lote.revisiones[ident] = Image.open(mini_ruta).copy(), Image.open(rev_ruta).copy()
     lote.rutas[ident] = ajustes.RAIZ / entrada["archivo"]
     return entrada, h
@@ -65,23 +65,23 @@ def procesar_piezas(config, filtro, animos, ids_movimientos, propios, cache, gen
         ident = f"{mov['id']}-{autor['id']}-{v:02d}"
         # Los duplicados se comparan dentro de cada movimiento, así el resultado
         # no depende de qué movimientos se generen en la misma ejecución.
-        previas = _huellas_del_movimiento(lote.huellas, mov["id"], ids_movimientos)
+        previas = huellas_del_movimiento(lote.huellas, mov["id"], ids_movimientos)
         clave = clave_pieza(gen, config, mov, autor, v, animos, previas)
         hit = cache.get(ident)
-        mini_ruta, rev_ruta = _rutas_cache(ident)
-        if _reutilizable(hit, clave):
+        mini_ruta, rev_ruta = rutas_de_cache(ident)
+        if reutilizable(hit, clave):
             entrada, h = _reutilizar(lote, hit, ident, mini_ruta, rev_ruta)
         else:
             entrada, h = _rehacer(lote, config, mov, autor, v, animos, previas, ident, mini_ruta, rev_ruta)
             if len(lote.rehechas) % 25 == 0:  # guardado periódico: una interrupción no pierde lo hecho
                 guardar_cache_mezclando(
                     {**{k: x for k, x in cache.items() if k not in lote.nueva_cache and x["entrada"]["movimiento"] in propios},
-                     **lote.nueva_cache, ident: {"clave": clave, "huella": _huella_a_texto(h), "entrada": entrada}}, propios)
+                     **lote.nueva_cache, ident: {"clave": clave, "huella": huella_a_texto(h), "entrada": entrada}}, propios)
         if entrada["contraste_texto"] < MIN_CONTRASTE_TEXTO:
             lote.avisos_texto.append(f"{ident}: franja a {entrada['contraste_texto']}:1 incluso con velo {entrada['velo']}")
         if entrada["velo"]:
             lote.con_velo.append(ident)
         lote.huellas[ident] = h
         lote.generados.append(entrada)
-        lote.nueva_cache[ident] = {"clave": clave, "huella": _huella_a_texto(h), "entrada": entrada}
+        lote.nueva_cache[ident] = {"clave": clave, "huella": huella_a_texto(h), "entrada": entrada}
     return lote

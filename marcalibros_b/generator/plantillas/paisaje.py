@@ -4,7 +4,7 @@ import random
 from nucleo.escena import ALTO, ANCHO, Escena, FRANJAS_Y, FRANJA_ALTO, FRANJA_X, MARGEN_FRANJA
 from .adornos import ADORNOS
 from .arquetipos import ARQUETIPOS
-from .colocacion import _poner_motivo
+from .colocacion import poner_motivo
 from .motivos import AMBIENTALES, FRENTE
 from .paletas import paleta_legible
 
@@ -43,10 +43,10 @@ def _paisaje(movimiento):
 
         suelos = []
         entre_capas = (lambda altura: suelos.append(altura)) if motivo in FRENTE else (
-            lambda altura: (suelos.append(altura), _poner_motivo(esc, rng, p, altura, motivo)))
+            lambda altura: (suelos.append(altura), poner_motivo(esc, rng, p, altura, motivo)))
         ARQUETIPOS[arquetipo](esc, rng, p, entre_capas)
         if motivo in FRENTE:
-            _poner_motivo(esc, rng, p, suelos[0], motivo)
+            poner_motivo(esc, rng, p, suelos[0], motivo)
         bbox = getattr(rng, "bbox_motivo", None)
         esc.bbox_motivo = bbox
         if bbox and motivo not in AMBIENTALES:

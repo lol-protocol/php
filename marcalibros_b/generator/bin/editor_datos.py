@@ -22,7 +22,7 @@ import shutil
 import sys
 from nucleo.escena import CELDA_REVISION  # noqa: F401
 from nucleo.rutas import GENERADOS, SALIDA
-from datos_editor.contenido import CLAVES, COLUMNAS, PALETAS_EDITOR, RAIZ, _manifiesto, catalogo, datos  # noqa: F401
+from datos_editor.contenido import CLAVES, COLUMNAS, PALETAS_EDITOR, RAIZ, manifiesto_del_editor, catalogo, datos  # noqa: F401
 from datos_editor.miniaturas import SPRITES, escena_compacta, sprites
 
 PAGINA = RAIZ / "editor" / "index.html"

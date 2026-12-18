@@ -2,7 +2,7 @@
 import modelo
 from modelo.almacen import Documentos
 
-from .reglas import ErrorModeracion, _ahora, evaluar
+from .reglas import ErrorModeracion, ahora_utc, evaluar
 
 
 class AlmacenDisenos:
@@ -53,10 +53,10 @@ def pedir_publicacion(almacen, ident, usuario, clasificador=None):
         raise ErrorModeracion("el diseño ya está " + ("pendiente de revisión" if doc["moderacion"] == "pendiente" else "compartido"))
     veredicto = evaluar(doc, clasificador)
     if veredicto["veredicto"] == "rechazar":
-        nuevo = almacen._cambiar(ident, {"moderacion": "rechazado", "visibilidad": "privado", "revisado": _ahora(),
+        nuevo = almacen._cambiar(ident, {"moderacion": "rechazado", "visibilidad": "privado", "revisado": ahora_utc(),
                                          "moderacion_motivo": ", ".join(veredicto["motivos"])})
     elif veredicto["veredicto"] == "aprobar":
-        nuevo = almacen._cambiar(ident, {"moderacion": "aprobado", "visibilidad": "compartido", "revisado": _ahora()})
+        nuevo = almacen._cambiar(ident, {"moderacion": "aprobado", "visibilidad": "compartido", "revisado": ahora_utc()})
     else:
         nuevo = almacen._cambiar(ident, {"moderacion": "pendiente", "visibilidad": "privado",
                                          "moderacion_motivo": ", ".join(veredicto["motivos"])})
@@ -72,7 +72,7 @@ def aprobar(almacen, ident):
     doc = almacen.obtener(ident)
     if doc is None or doc.get("moderacion") != "pendiente":
         raise ErrorModeracion("solo se aprueba un diseño pendiente de revisión")
-    return almacen._cambiar(ident, {"moderacion": "aprobado", "visibilidad": "compartido", "revisado": _ahora()})
+    return almacen._cambiar(ident, {"moderacion": "aprobado", "visibilidad": "compartido", "revisado": ahora_utc()})
 
 
 def rechazar(almacen, ident, motivo):
@@ -81,5 +81,5 @@ def rechazar(almacen, ident, motivo):
         raise ErrorModeracion("solo se rechaza un diseño pendiente de revisión")
     if not motivo.strip():
         raise ErrorModeracion("hace falta un motivo para rechazar")
-    return almacen._cambiar(ident, {"moderacion": "rechazado", "visibilidad": "privado", "revisado": _ahora(),
+    return almacen._cambiar(ident, {"moderacion": "rechazado", "visibilidad": "privado", "revisado": ahora_utc(),
                                     "moderacion_motivo": motivo.strip()[:200]})

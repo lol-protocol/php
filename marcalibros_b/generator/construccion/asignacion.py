@@ -54,7 +54,7 @@ def asignar_combinaciones(mov, animos):
     return resultado
 
 
-_ASIGNACIONES = {}
+ASIGNACIONES = {}
 
 
 def combinacion(mov, autor, v, animos):
@@ -63,6 +63,6 @@ def combinacion(mov, autor, v, animos):
     firma = (mov["id"], tuple((a["id"], tuple((o["id"], o["animo"], o.get("escena")) for o in a.get("obras", [])))
                               for a in mov["autores"]),
              tuple(sorted((k, tuple(p)) for k, p in animos.items())))
-    if firma not in _ASIGNACIONES:
-        _ASIGNACIONES[firma] = asignar_combinaciones(mov, animos)
-    return _ASIGNACIONES[firma][(autor["id"], v)]
+    if firma not in ASIGNACIONES:
+        ASIGNACIONES[firma] = asignar_combinaciones(mov, animos)
+    return ASIGNACIONES[firma][(autor["id"], v)]

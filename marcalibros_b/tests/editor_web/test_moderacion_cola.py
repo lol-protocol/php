@@ -5,13 +5,13 @@ import modelo
 import moderacion as mod
 import pytest
 
-from apoyo_moderacion import PIEZAS, _diseno, _jpeg, almacen  # noqa: F401  (fixture de pytest)
+from apoyo_moderacion import PIEZAS, diseno_de_prueba, jpeg_de_prueba, almacen  # noqa: F401  (fixture de pytest)
 
 
 def test_cola_de_revision_humana(almacen):
     img = {"tipo": "imagen", "imagen": "a" * 32, "recorte": {"x": 0, "y": 0, "ancho": 100, "alto": 700}}
-    almacen.guardar(_diseno("33" * 16, fondo=img, creado="2026-10-18T10:00:00Z"))
-    almacen.guardar(_diseno("44" * 16, fondo=img, creado="2026-10-18T09:00:00Z"))
+    almacen.guardar(diseno_de_prueba("33" * 16, fondo=img, creado="2026-10-18T10:00:00Z"))
+    almacen.guardar(diseno_de_prueba("44" * 16, fondo=img, creado="2026-10-18T09:00:00Z"))
     for n in ("33", "44"):
         doc, v = mod.pedir_publicacion(almacen, f"usr:{n * 16}", "u1")
         assert doc["moderacion"] == "pendiente" and doc["visibilidad"] == "privado" and v["veredicto"] == "revision"
@@ -28,7 +28,7 @@ def test_cola_de_revision_humana(almacen):
 
 
 def test_el_esquema_no_deja_compartir_sin_aprobar_ni_rechazar_sin_motivo():
-    d = _diseno()
+    d = diseno_de_prueba()
     assert modelo.validar_diseno({**d, "visibilidad": "compartido"}, PIEZAS)
     assert modelo.validar_diseno({**d, "visibilidad": "compartido", "moderacion": "pendiente"}, PIEZAS)
     assert modelo.validar_diseno({**d, "moderacion": "rechazado"}, PIEZAS)  # sin motivo
@@ -40,11 +40,11 @@ def test_el_esquema_no_deja_compartir_sin_aprobar_ni_rechazar_sin_motivo():
 
 def test_borrar_una_imagen_avisa_de_los_disenos_que_la_usan(tmp_path, almacen):
     subidas = editor.AlmacenSubidas(tmp_path / "subidas")
-    img = subidas.guardar("u1", _jpeg())
+    img = subidas.guardar("u1", jpeg_de_prueba())
     fondo = {"tipo": "imagen", "imagen": img, "recorte": {"x": 0, "y": 0, "ancho": 100, "alto": 700}}
-    almacen.guardar(_diseno("55" * 16, fondo=fondo))
-    almacen.guardar(_diseno("66" * 16, fondo=copy.deepcopy(fondo), usuario="u1"))
-    almacen.guardar(_diseno("77" * 16))  # no la usa
+    almacen.guardar(diseno_de_prueba("55" * 16, fondo=fondo))
+    almacen.guardar(diseno_de_prueba("66" * 16, fondo=copy.deepcopy(fondo), usuario="u1"))
+    almacen.guardar(diseno_de_prueba("77" * 16))  # no la usa
     assert {d["id"][4:6] for d in mod.usos_de_imagen(almacen, img)} == {"55", "66"}
     with pytest.raises(mod.ErrorModeracion, match="2 diseño"):
         mod.borrar_imagen(subidas, almacen, img, "u1")
@@ -60,12 +60,12 @@ def test_borrar_una_imagen_avisa_de_los_disenos_que_la_usan(tmp_path, almacen):
 
 def test_una_imagen_sin_usos_se_borra_sin_forzar(tmp_path, almacen):
     subidas = editor.AlmacenSubidas(tmp_path / "subidas")
-    img = subidas.guardar("u1", _jpeg())
+    img = subidas.guardar("u1", jpeg_de_prueba())
     assert mod.borrar_imagen(subidas, almacen, img, "u1") == []
 
 
 def test_una_marca_resuelve_su_diseno_o_ninguno(almacen):
-    almacen.guardar(_diseno("88" * 16))
+    almacen.guardar(diseno_de_prueba("88" * 16))
     assert mod.resolver_diseno("usr:" + "88" * 16, almacen, PIEZAS)["propietario"] == "u1"
     assert mod.resolver_diseno("cat:romanticismo-becquer-01", almacen, PIEZAS)["pieza"] == "romanticismo-becquer-01"
     assert mod.resolver_diseno("usr:" + "99" * 16, almacen, PIEZAS) is None  # se borró

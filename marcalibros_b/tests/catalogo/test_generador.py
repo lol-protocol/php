@@ -15,36 +15,36 @@ for _c in ("generator", "generator/bin", "tests/apoyo"):  # al ejecutarlo como s
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / _c))
 import pytest  # noqa: E402
 from construccion.asignacion import combinacion  # noqa: E402
-from construccion.seleccion import _movimiento_de  # noqa: E402
+from construccion.seleccion import movimiento_de  # noqa: E402
 from qa import UMBRAL_DUPLICADO, validar_jpg, validar_svg  # noqa: E402
-from apoyo_generador import ANIMOS, CONFIG, RAIZ, REFERENCIA, _hash_pieza, _piezas  # noqa: E402
+from apoyo_generador import ANIMOS, CONFIG, RAIZ, REFERENCIA, hash_de_pieza, piezas_generadas  # noqa: E402
 from nucleo.rutas import del_manifest
 
 @pytest.mark.lento
 def test_determinista():
-    a, _ = _piezas()
-    _piezas.cache_clear()  # de verdad otra vez, no la copia en caché
-    b, _ = _piezas()
-    assert {k: _hash_pieza(*v) for k, v in a.items()} == {k: _hash_pieza(*v) for k, v in b.items()}
+    a, _ = piezas_generadas()
+    piezas_generadas.cache_clear()  # de verdad otra vez, no la copia en caché
+    b, _ = piezas_generadas()
+    assert {k: hash_de_pieza(*v) for k, v in a.items()} == {k: hash_de_pieza(*v) for k, v in b.items()}
 
 
 @pytest.mark.lento
 def test_hashes_de_referencia():
-    piezas, _ = _piezas()
+    piezas, _ = piezas_generadas()
     esperado = json.loads(REFERENCIA.read_text(encoding="utf-8"))
-    obtenido = {k: _hash_pieza(*v) for k, v in piezas.items()}
+    obtenido = {k: hash_de_pieza(*v) for k, v in piezas.items()}
     assert obtenido == esperado, "la salida cambió: revisa y regenera con --actualizar si es intencional"
 
 
 @pytest.mark.lento
 def test_sin_duplicados_visuales():
-    _, huellas = _piezas()
+    _, huellas = piezas_generadas()
     ids = list(huellas)
     movimientos = [m["id"] for m in CONFIG["movimientos"]]
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
-            # el movimiento se saca con _movimiento_de: «realismo» y «realismo-magico» comparten el primer trozo
-            if _movimiento_de(a, movimientos) == _movimiento_de(b, movimientos):
+            # el movimiento se saca con movimiento_de: «realismo» y «realismo-magico» comparten el primer trozo
+            if movimiento_de(a, movimientos) == movimiento_de(b, movimientos):
                 assert np.abs(huellas[a] - huellas[b]).mean() >= UMBRAL_DUPLICADO, f"{a} ≈ {b}"
 
 
@@ -72,8 +72,8 @@ def test_archivos_del_catalogo_validos():
 
 if __name__ == "__main__":
     if "--actualizar" in sys.argv:
-        piezas, _ = _piezas()
+        piezas, _ = piezas_generadas()
         REFERENCIA.write_text(
-            json.dumps({k: _hash_pieza(*v) for k, v in sorted(piezas.items())}, indent=2) + "\n",
+            json.dumps({k: hash_de_pieza(*v) for k, v in sorted(piezas.items())}, indent=2) + "\n",
             encoding="utf-8")
         print(f"escrito {REFERENCIA} ({len(piezas)} piezas)")

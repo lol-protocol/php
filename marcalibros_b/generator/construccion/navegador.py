@@ -61,6 +61,6 @@ def imagen_para_revision(entrada, esc, ruta):
     return img, f"svg vía Chromium (dif. {dif:.1f})"
 
 
-def _recorte_franja(esc):
+def recorte_franja(esc):
     """Colores de la franja de texto, muestreados sin rasterizar (ver muestreo.py)."""
     return muestreo.franja_colores(esc)

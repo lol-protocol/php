@@ -23,7 +23,7 @@ def _degradado(arriba, abajo, w, h, paradas=()):
     return np.broadcast_to(fila, (h, w, 3)).copy()
 
 
-def _pintar_texto(lienzo, prim, f):
+def pintar_texto(lienzo, prim, f):
     """Rellena los contornos de cada glifo (par-impar, para que los huecos de la «o» queden vacíos)."""
     e = ESCALA * f
     color = rgb(prim["color"])
@@ -67,7 +67,7 @@ def a_imagen(esc, escala=1.0):
             cx, cy, r = prim["cx"] * ESCALA * f, prim["cy"] * ESCALA * f, prim["r"] * ESCALA * f
             dibujo.ellipse([cx - r, cy - r, cx + r, cy + r], fill=rgb(prim["color"]))
         elif tipo == "texto":
-            lienzo = _pintar_texto(lienzo, prim, f)
+            lienzo = pintar_texto(lienzo, prim, f)
             dibujo = ImageDraw.Draw(lienzo)
         elif tipo == "velo":
             capa = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))

@@ -1,7 +1,7 @@
 """Motivos del Realismo mágico (2/2): maíz, pez dorado, gallo, lluvia, fantasma y alas."""
 
 from nucleo.escena import ALTO, ANCHO, suave
-from ..geometria import _suelo
+from ..geometria import suelo_bajo
 from .realismo_magico_a import color_oro
 
 
@@ -10,7 +10,7 @@ def _maiz(esc, rng, p, altura):
     x0 = rng.uniform(0.25, 0.6) * ANCHO
     for k in range(rng.randint(3, 4)):
         x, h = x0 + k * rng.uniform(18, 26), rng.uniform(70, 104)
-        y = _suelo(altura, x)
+        y = suelo_bajo(altura, x)
         esc.poligono([(x - 1.5, y), (x - 1.5, y - h), (x + 1.5, y - h), (x + 1.5, y)], p["figura"])
         for sgn, dy in ((-1, 0.45), (1, 0.62), (-1, 0.78)):
             esc.poligono([(x, y - h * dy), (x + sgn * 22, y - h * dy - 14), (x + sgn * 24, y - h * dy - 10)], p["figura"])
@@ -30,7 +30,7 @@ def _pez_dorado(esc, rng, p, altura):
 def _gallo(esc, rng, p, altura):
     """Gallo sobre un poste."""
     x = rng.uniform(0.3, 0.7) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 2, y), (x - 2, y - 24), (x + 2, y - 24), (x + 2, y)], p["figura"])
     esc.poligono([(x - 22, y - 30), (x - 30, y - 56), (x - 20, y - 48), (x - 20, y - 66), (x - 12, y - 50), (x - 8, y - 38),
                   (x - 2, y - 42), (x + 2, y - 58), (x + 6, y - 62), (x + 8, y - 70), (x + 12, y - 62), (x + 18, y - 60),
@@ -48,7 +48,7 @@ def _lluvia(esc, rng, p, altura):
 def _fantasma(esc, rng, p, altura):
     """Aparecido de sábana ondulante, con ojos."""
     x = rng.uniform(0.3, 0.7) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     pts = [(x - 20, y), (x - 20, y - 40), (x - 14, y - 60), (x, y - 70), (x + 14, y - 60), (x + 20, y - 40), (x + 20, y)]
     pts += [(x + 20 - k * 8, y + (6 if k % 2 else -4)) for k in range(1, 5)]
     esc.poligono(pts, p["sol"])
