@@ -129,7 +129,7 @@ $copias->guardar('b', '{}');
 $copias->guardar('c', '{}');
 comprobar('CarpetaDeCopias: se queda con las más nuevas y nunca borra la que acaba de guardar', $copias->leer('c') === '{}' && count(glob("$carpetaCopias/c/*.json") ?: []) <= 2);
 $vectores = GeneradorDeVectores::archivos(Rutas::raiz());
-comprobar('GeneradorDeVectores: los cuatro archivos de vectores, con su encabezado', array_keys($vectores) === ['pruebas/datos/vectores.tsv', 'pruebas/datos/vectores-idiomas.tsv', 'pruebas/datos/vectores-libros.tsv', 'pruebas/datos/vectores-cruzados.tsv']
+comprobar('GeneradorDeVectores: los cinco archivos de vectores, con su encabezado', array_keys($vectores) === ['pruebas/datos/vectores.tsv', 'pruebas/datos/vectores-idiomas.tsv', 'pruebas/datos/vectores-libros.tsv', 'pruebas/datos/vectores-cruzados.tsv', 'pruebas/datos/vectores-largo.tsv']
     && str_starts_with($vectores['pruebas/datos/vectores.tsv'], '# consulta'));
 comprobar('Aciertos: busca palabras enteras en el texto plano', Aciertos::contiene(Aciertos::plano('El Relojero abrió.', $es), 'relojero', $es) && !Aciertos::contiene(Aciertos::plano('El relojeros abrió.', $es), 'relojer', $es));
 $capCorrectos = Aciertos::capitulosCorrectos($libroDePrueba, ['relojero'], $es);

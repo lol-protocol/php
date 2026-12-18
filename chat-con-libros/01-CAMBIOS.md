@@ -6,6 +6,7 @@
 - ✅ D1 · `00-LEEME.md` · guía corta, de Windows al VPS.
 - ✅ D2 · `00-CONTEXTO_IA.md` · stack, arquitectura, decisiones y comandos.
 - ✅ D3 · `despliegue/desplegar-vps.sh` · simula por defecto, `--aplicar` respalda y copia, sin `--delete`.
+- ✅ Java · `java/src/chatlibros/` · la búsqueda de libro largo (`Ventanas`, `AjustesDeBusqueda`, `PreparadorDeTerminos`, dos pasos y cobertura en `BuscadorDePasajes`/`Indice`) y `pruebas/datos/vectores-largo.tsv` para comprobar que PHP y Java dan lo mismo.
 - ✅ D4 · `02-PENDIENTES.md` · lo que queda, con prioridad.
 - ✅ `.env.ejemplo` · variables con `<<COMPLETAR_...>>`.
 - ⏳ C2, C3, C5 · no aplicables sin tu clave, un `.epub` real o una máquina Ubuntu (ver `02-PENDIENTES.md`).

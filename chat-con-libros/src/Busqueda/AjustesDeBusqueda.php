@@ -7,7 +7,7 @@ use ChatLibros\Libros\Libro;
 use ChatLibros\Texto\Idioma;
 
 /**
- * Cómo se busca en un libro: por párrafos (lo de siempre, igual que la versión en Java) o, en un
+ * Cómo se busca en un libro: por párrafos (lo de siempre) o, en un
  * libro largo, por ventanas de oraciones, con el título del capítulo sumado a cada ventana y la
  * búsqueda en dos pasos (primero el capítulo, después el pasaje dentro de él).
  *
