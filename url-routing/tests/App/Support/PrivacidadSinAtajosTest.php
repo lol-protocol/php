@@ -32,7 +32,8 @@ class PrivacidadSinAtajosTest extends TestCase
         'src/Repositories/Genealogy/Supresion/Reaplicacion.php' => [1, 'the owner\'s tool to find the personas a restored backup brought back (bin/persona.php reaplicar): it never serves a page'],
         'src/Repositories/Genealogy/Supresion/Requisitos.php' => [1, 'asks whether the persona exists before the owner\'s tool erases or corrects her (bin/persona.php): it only answers yes or no and never serves a page'],
         'src/Repositories/Genealogy/FusionGrupoRepository.php' => [1, 'the owner\'s grupo merge tool (bin/fusionar.php grupo): it counts personas to say what would move and never serves a page'],
-        'src/Repositories/Genealogy/FusionRepository.php' => [7, 'the owner\'s merge tool (bin/fusionar.php): it never serves a page'],
+        'src/Repositories/Genealogy/FusionRepository.php' => [6, 'the owner\'s merge tool (bin/fusionar.php): it never serves a page'],
+        'src/Repositories/Genealogy/Fusion/Validacion.php' => [1, 'the owner\'s merge tool (bin/fusionar.php): it never serves a page'],
     ];
 
     /** @return array<string, int> file (relative to url-routing/) => how many FROM/JOIN personas|sucesos|registros it has */

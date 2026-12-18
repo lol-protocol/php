@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Support\Rutas;
 
 use App\Support\Nucleo\Config;
+use App\Support\Rutas\Registro\Archivos;
+use App\Support\Rutas\Registro\Forma;
 
 /**
  * Which URLs answer 404 or 301, as a count per day, to find broken inbound links and to know when an old URL
@@ -25,6 +27,9 @@ use App\Support\Nucleo\Config;
  */
 final class RegistroDeUrls
 {
+    use Forma;
+    use Archivos;
+
     public const MAX_BYTES_POR_DIA = 5_000_000;
     public const DIAS_QUE_SE_GUARDAN = 60;
     /** More segments than this are cut: «…» (a path of 200 segments is not a page). */
@@ -50,47 +55,6 @@ final class RegistroDeUrls
         }
 
         return new self($valor === '' ? sys_get_temp_dir() . '/url-routing-urls' : rtrim($valor, '/'));
-    }
-
-    /**
-     * The shape of $uri (its path; the query string is dropped). The case is not kept either, and a final slash is.
-     *
-     * @param list<string> $conocidas words the site routes itself (Router::palabras()), which are safe to keep
-     */
-    public static function forma(string $uri, array $conocidas = []): string
-    {
-        $ruta = (string)strtok($uri, '?');
-        $segmentos = array_values(array_filter(explode('/', strtolower($ruta)), static fn(string $s): bool => $s !== ''));
-        if ($segmentos === []) {
-            return '/';
-        }
-
-        $corto = count($segmentos) > self::MAX_SEGMENTOS;
-        $tokens = array_map(
-            static fn(string $s): string => self::token($s, $conocidas),
-            array_slice($segmentos, 0, self::MAX_SEGMENTOS)
-        );
-        if ($corto) {
-            $tokens[] = '…';
-        }
-
-        // The final slash stays as it came: it is what tells «/6128473105» from «/6128473105/» in a 301.
-        return '/' . implode('/', $tokens) . (str_ends_with($ruta, '/') ? '/' : '');
-    }
-
-    /** @param list<string> $conocidas */
-    private static function token(string $segmento, array $conocidas): string
-    {
-        return match (true) {
-            in_array($segmento, $conocidas, true) => $segmento,
-            ctype_digit($segmento) => '#' . strlen($segmento),
-            preg_match('/^[a-z]$/', $segmento) === 1 => $segmento,
-            preg_match('/^[a-z]{2}$/', $segmento) === 1 => 'aa',
-            preg_match('/^[a-z]{3}$/', $segmento) === 1 => 'aaa',
-            preg_match('/^[a-z]{4,}$/', $segmento) === 1 => 'a4+',
-            preg_match('/\.(' . self::EXTENSIONES . ')$/', $segmento, $m) === 1 && preg_match('/^[a-z0-9._-]+$/', $segmento) === 1 => '*.' . $m[1],
-            default => '?',
-        };
     }
 
     /**
@@ -149,26 +113,5 @@ final class RegistroDeUrls
         usort($filas, static fn(array $a, array $b): int => [$b['total'], $a['forma']] <=> [$a['total'], $b['forma']]);
 
         return $filas;
-    }
-
-    private function hoy(): int
-    {
-        return $this->reloj !== null ? ($this->reloj)() : time();
-    }
-
-    private function archivo(int $momento): string
-    {
-        return $this->dir . '/' . self::PREFIJO . gmdate('Y-m-d', $momento) . '.tsv';
-    }
-
-    /** Removes this class's day files older than DIAS_QUE_SE_GUARDAN, and nothing else. */
-    private function depurar(): void
-    {
-        $limite = gmdate('Y-m-d', $this->hoy() - self::DIAS_QUE_SE_GUARDAN * 86400);
-        foreach (glob($this->dir . '/' . self::PREFIJO . '*.tsv') ?: [] as $archivo) {
-            if (preg_match('/^' . self::PREFIJO . '(\d{4}-\d{2}-\d{2})\.tsv$/', basename($archivo), $m) === 1 && $m[1] < $limite) {
-                @unlink($archivo);
-            }
-        }
     }
 }
