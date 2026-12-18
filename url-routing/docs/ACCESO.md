@@ -1,6 +1,6 @@
 # Acceso: qué es privado y quién puede verlo
 
-El proyecto no tiene cuentas de usuario (es un addon de un solo operador), así que hay **una sola identidad con privilegios: el propietario**. Se identifica con un secreto compartido, `OWNER_TOKEN`. Todo lo que es privado exige ser el propietario; el resto es público.
+El proyecto no tiene cuentas de usuario (es un addon de un solo operador), así que hay **una sola identidad con privilegios: el propietario**. Se identifica con un secreto compartido, `OWNER_TOKEN`. Todo lo que es privado exige ser el propietario; el resto es público. Hay un segundo rol, más chico, que no es el propietario: el **revisor de exclusiones** (ver «El revisor de exclusiones» más abajo).
 
 La lógica está en [`src/Support/Seguridad/AccessPolicy.php`](../src/Support/Seguridad/AccessPolicy.php) y los controladores la usan a través de tres métodos de `BaseController`: `soloPropietario()`, `pedirPropietario()` y `exigirPropietario()`.
 
@@ -72,6 +72,7 @@ El propietario lo ve todo.
 
 1. Generar el secreto: `openssl rand -hex 32`.
 2. Ponerlo en `.env` (o en el entorno del servidor) como `OWNER_TOKEN=...`.
+3. Opcional: otro secreto para el revisor de exclusiones, `REVISOR_TOKEN=...` (distinto del anterior).
 
 **Falla cerrado.** Sin `OWNER_TOKEN`, o con uno de menos de 20 caracteres, nadie es el propietario y todo lo privado queda cerrado para todos. Olvidar configurarlo nunca abre nada; el log lo avisa con un *warning* cada vez que alguien abre `/0/`, que es el punto de entrada del propietario.
 
@@ -83,6 +84,16 @@ El propietario lo ve todo.
 La sesión del propietario caduca a la hora sin actividad y, en cualquier caso, a las 12 horas. Cuenta como actividad cualquier página que abra el propietario, pública o privada (antes solo contaban las privadas, y quien se quedaba leyendo páginas públicas volvía a ser visitante sin aviso). Está ligada al token: **cambiar `OWNER_TOKEN` cierra todas las sesiones abiertas**; quitarlo también. No hay una página de «salir»: cerrar el navegador termina la sesión.
 
 **La hora depende también de quién limpia las sesiones.** La sesión vive en un archivo de PHP, y quien lo borra la cierra antes de tiempo. La app le pide a PHP `session.gc_maxlifetime = 3600` al abrirla, y eso basta donde PHP limpia por su cuenta (la configuración que trae PHP por omisión). En Debian y Ubuntu, que es lo que arma [`vps-setup/`](../../vps-setup/README.md), PHP no limpia (`session.gc_probability = 0`): un cron (`/etc/cron.d/php`) borra los archivos de sesión que llevan más de `session.gc_maxlifetime` **del `php.ini`** sin tocarse, 1440 segundos (24 minutos) si nadie lo cambió, y no mira lo que la app pida en ejecución. Para que valga la hora hay que subirlo ahí (`session.gc_maxlifetime = 3600` en `/etc/php/8.3/fpm/php.ini`) y recargar PHP-FPM. Si no se sube, la sesión se pierde a los 24 minutos sin actividad: falla cerrado, el propietario vuelve a ser visitante hasta que escriba la clave otra vez.
+
+## El revisor de exclusiones
+
+Quien verifica, rechaza o revoca las solicitudes de exclusión (`ExclusionRepository`) puede ser alguien que no sea el propietario. Se identifica con un segundo secreto, **`REVISOR_TOKEN`**, igual que el propietario (Basic o Bearer; una sesión propia que caduca igual y se cierra al cambiar el token). Decidido el 2026-12-18: **un solo secreto compartido**, y el revisor ve **solo lo que ve un visitante**.
+
+- **No es el propietario.** `AccessPolicy::esPropietario()` es falso para quien llega con `REVISOR_TOKEN`: no entra a nada que sea solo del propietario (`/0/`, colecciones privadas, la ficha sin disfraz, los pedidos de retiro...), y `Privacidad::paraSolicitud()` le da la vista pública. Para saber si alguien puede actuar como revisor, `AccessPolicy::esRevisor()`: el propietario también lo es (puede actuar como revisor), y el que trae `REVISOR_TOKEN`.
+- **Falla cerrado**, con las reglas del propietario: sin `REVISOR_TOKEN`, o con uno de menos de 20 caracteres, no hay revisor y solo puede revisar el propietario. Un `REVISOR_TOKEN` **igual** a `OWNER_TOKEN` es un error del `.env`: cuenta como no puesto, para que el secreto del propietario no se vuelva de un revisor.
+- **Su sesión es suya**: otra clave de sesión y otra marca (derivada del `REVISOR_TOKEN` y de la palabra «revisor»), así que ninguna sesión de un rol vale como la del otro.
+- **El historial no distingue entre revisores**: con un secreto compartido, el `actor` de los eventos es «revisor» para todos. Si hiciera falta saber cuál de dos personas actuó, habría que pasar a un secreto por revisor (más trabajo: alta, baja y rotación).
+- **Todavía no hay panel que lo use**: este cambio solo da el rol (`esRevisor()`, `recordarRevisor()`, `renovarRevisor()`, `pedirCredencialesRevisor()`). El panel, y que cada acción exija `esRevisor()`, es el paso siguiente.
 
 ## Cuándo se abre una sesión
 

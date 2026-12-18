@@ -25,7 +25,7 @@
 
   /*
    * Forma para comparar términos: sin tildes ni diacríticos, en minúsculas y con espacios simples; la misma que
-   * `normalizar` de comun.py. JavaScript no tiene el plegado completo de Unicode: aquí se cubren las diferencias
+   * `normalizar` de textos.py. JavaScript no tiene el plegado completo de Unicode: aquí se cubren las diferencias
    * que importan a los datos (ß → ss, la sigma final ς → σ).
    */
   function normalizar(texto) {
@@ -35,7 +35,7 @@
   }
 
   /*
-   * Huella de un término del glosario (FNV-1a de 32 bits, en hexadecimal): la misma que `huella` de comun.py. Cambia si
+   * Huella de un término del glosario (FNV-1a de 32 bits, en hexadecimal): la misma que `huella` de textos.py. Cambia si
    * cambia el término, su idioma, su causa o su confianza, y hace caducar una revisión cuando el dato cambia.
    */
   function huella(termino, idioma, causaId, confianza) {

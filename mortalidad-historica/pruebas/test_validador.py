@@ -160,7 +160,7 @@ class RevisionesTest(Plantilla):
 
     def revision(self, **cambios):
         fila = {"idioma": "spa", "termino": "tisis", "causa_id": "tuberculosis",
-                "huella": comun.huella("tisis", "spa", "tuberculosis", "alta"), "resultado": "correcto",
+                "huella": textos.huella("tisis", "spa", "tuberculosis", "alta"), "resultado": "correcto",
                 "revisor": "Ana", "fecha": "2026-11-20", "nota": ""}
         fila.update(cambios)
         return [fila[c] for c in validacion_base.COLUMNAS["revisiones"]]

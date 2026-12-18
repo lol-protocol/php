@@ -6,7 +6,7 @@ namespace LolProtocol\NewsletterPlugin\Docs;
 
 /**
  * Lo que los documentos numeran y se citan entre sí: las filas de docs/00, las decisiones y pendientes
- * de docs/05, y los puntos y preguntas de docs/06. Un solo lugar sabe en qué archivo y sección vive cada serie.
+ * de docs/05, y los puntos y preguntas de docs/06, más las filas abiertas de docs/00. Las tablas del modelo viven en `Modelo`. Un solo lugar sabe en qué archivo y sección vive cada serie.
  */
 final class Indice
 {
@@ -74,40 +74,6 @@ final class Indice
             'punto' => $this->puntos(),
             'pregunta' => $this->preguntas(),
         ];
-    }
-
-    /**
-     * Las tablas del modelo de datos: docs/02, §3.
-     * @return list<string>
-     */
-    public function tablasDelModelo(): array
-    {
-        preg_match_all('/^- `([a-z_]+)\(/m', Markdown::seccion($this->docs->texto(self::D02), '3.'), $m);
-        return array_values(array_unique($m[1]));
-    }
-
-    /**
-     * Las tablas con plazo de conservación: primera columna de docs/01, §10 (una fila puede traer dos).
-     * @return list<string>
-     */
-    public function tablasConPlazo(): array
-    {
-        $nombres = [];
-        foreach (explode("\n", Markdown::seccion($this->docs->texto(self::D01), '10.')) as $linea) {
-            if (str_starts_with($linea, '| `')) {
-                array_push($nombres, ...Markdown::nombresDeTabla(Markdown::celdas($linea)[0]));
-            }
-        }
-        return array_values(array_unique($nombres));
-    }
-
-    /**
-     * Las tablas que nombra el registro de lo que se trata: docs/06, §1.
-     * @return list<string>
-     */
-    public function tablasEnRegistro(): array
-    {
-        return Markdown::nombresDeTabla(Markdown::seccion($this->docs->texto(self::D06), '1.'));
     }
 
     /**

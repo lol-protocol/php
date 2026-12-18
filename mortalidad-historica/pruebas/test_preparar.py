@@ -151,17 +151,17 @@ class GlosarioAmpliadoTest(unittest.TestCase):
 
     def test_todo_termino_esta_en_la_escritura_de_su_idioma(self):
         for f in self.filas:
-            self.assertTrue(comun.escritura_coherente(f["termino"], f["idioma"]), (f["idioma"], f["termino"]))
+            self.assertTrue(textos.escritura_coherente(f["termino"], f["idioma"]), (f["idioma"], f["termino"]))
 
     def test_la_comprobacion_de_escritura_distingue_las_escrituras(self):
         for termino, idioma, esperado in (("tisis", "spa", True), ("çiçek hastalığı", "tur", True), ("King's evil", "eng", True),
                                           ("чахотка", "rus", True), ("чахотка", "spa", False), ("tisis", "rus", False),
                                           ("コレラ", "jpn", True), ("老衰", "jpn", True), ("コレラ", "zho", False),
                                           ("سل", "ara", True), ("שחפת", "heb", True), ("υδρωπικία", "ell", True), ("υδρωπικία", "ara", False)):
-            self.assertEqual(comun.escritura_coherente(termino, idioma), esperado, (termino, idioma))
+            self.assertEqual(textos.escritura_coherente(termino, idioma), esperado, (termino, idioma))
 
     def test_todo_idioma_tiene_su_escritura(self):
-        self.assertEqual(set(comun.ESCRITURAS), set(comun.IDIOMAS))
+        self.assertEqual(set(textos.ESCRITURAS), set(comun.IDIOMAS))
 
     def test_los_terminos_sensibles_son_de_vocabulario_no_de_personas(self):
         # El suicidio y la locura están en el glosario para leer un registro, y salen con su confianza, no como juicio.

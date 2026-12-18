@@ -8,6 +8,7 @@ use App\Support\Nucleo\Config;
 use App\Support\Seguridad\AccessPolicy\Credenciales;
 use App\Support\Seguridad\AccessPolicy\Negativas;
 use App\Support\Seguridad\AccessPolicy\Recuerdo;
+use App\Support\Seguridad\AccessPolicy\Revisor;
 use App\Support\Web\ErrorPage;
 
 /**
@@ -19,6 +20,9 @@ use App\Support\Web\ErrorPage;
  * as `Authorization: Bearer <token>`. Credentials are checked on every request
  * that carries them; once they are accepted the owner is also remembered in
  * the session, so browsing on needs no header (see recordar()).
+ *
+ * A second secret, REVISOR_TOKEN, identifies the reviewer of exclusions (see esRevisor()): another role,
+ * not the owner (esPropietario() stays false for them) and it sees what a visitor sees.
  *
  * It fails closed. With no OWNER_TOKEN, or one shorter than MIN_TOKEN_LENGTH,
  * nobody is the owner and everything private stays private, so forgetting to
@@ -95,6 +99,42 @@ final class AccessPolicy
     public static function esPropietario(): bool
     {
         return Credenciales::delPedido(self::token()) || Recuerdo::valido($_SESSION ?? [], self::token(), time());
+    }
+
+    /**
+     * Whether this request is the reviewer's: the owner (who may act as reviewer too), or someone with REVISOR_TOKEN
+     * right now or in a session they opened. The reviewer is not the owner: esPropietario() is false for them.
+     */
+    public static function esRevisor(): bool
+    {
+        return self::esPropietario() || Revisor::esElRevisor();
+    }
+
+    /** Whether a reviewer could ever authenticate here: REVISOR_TOKEN is set, long enough and not the owner's. */
+    public static function configuradoRevisor(): bool
+    {
+        return Revisor::configurado();
+    }
+
+    /** Like renovar(), for the reviewer's session. */
+    public static function renovarRevisor(): bool
+    {
+        return Revisor::renovar();
+    }
+
+    /** Like recordar(), for a reviewer who just proved who they are (call it when esRevisor() was true by their token). */
+    public static function recordarRevisor(): void
+    {
+        Revisor::recordar();
+    }
+
+    /**
+     * 401 asking for the credentials of the reviewer's pages (the owner's also open them); the same 404 as ocultar()
+     * when neither secret is usable.
+     */
+    public static function pedirCredencialesRevisor(): string
+    {
+        return Negativas::pedirCredenciales(self::configurado() || self::configuradoRevisor());
     }
 
     /** Whether an owner could ever authenticate here, i.e. OWNER_TOKEN is set and long enough. */
