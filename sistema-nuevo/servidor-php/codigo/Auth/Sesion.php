@@ -17,7 +17,9 @@ final class Sesion
         if (session_status() === PHP_SESSION_ACTIVE) {
             return;
         }
-        session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'samesite' => 'Lax', 'httponly' => true]);
+        // 'secure' solo cuando el pedido llega por HTTPS (un VPS detrás de TLS): en desarrollo, por http://localhost, no se puede.
+        $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+        session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'samesite' => 'Lax', 'httponly' => true, 'secure' => $https]);
         session_start();
     }
 

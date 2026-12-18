@@ -28,12 +28,15 @@ final class RegistroJsonl
     public function anotar(array $evento): void
     {
         $dir = dirname($this->ruta);
-        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
             throw new \RuntimeException("No se puede crear {$dir}");
         }
         $linea = json_encode($evento, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
 
         $fh = fopen($this->ruta . '.lock', 'c');
+        if ($fh !== false) {
+            @chmod($this->ruta . '.lock', 0660);
+        }
         if ($fh === false || !flock($fh, LOCK_EX)) {
             throw new \RuntimeException('No se pudo bloquear el registro.');
         }
@@ -45,8 +48,12 @@ final class RegistroJsonl
                     throw new \RuntimeException("No se pudo apartar el registro en {$apartado}");
                 }
             }
+            $nuevo = !is_file($this->ruta);
             if (file_put_contents($this->ruta, $linea, FILE_APPEND) === false) {
                 throw new \RuntimeException('No se pudo anotar en el registro.');
+            }
+            if ($nuevo) {
+                @chmod($this->ruta, 0660);
             }
         } finally {
             flock($fh, LOCK_UN);

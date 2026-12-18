@@ -177,10 +177,13 @@ final class Programados
     private function modificar(callable $cambio): void
     {
         $dir = dirname($this->ruta);
-        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
             throw new \RuntimeException("No se puede crear {$dir}");
         }
         $fh = fopen($this->ruta . '.lock', 'c');
+        if ($fh !== false) {
+            @chmod($this->ruta . '.lock', 0660);
+        }
         if ($fh === false || !flock($fh, LOCK_EX)) {
             throw new \RuntimeException('No se pudo bloquear los cambios programados.');
         }
@@ -188,7 +191,7 @@ final class Programados
             $nueva = $cambio($this->leer());
             $json = json_encode($nueva, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
             $temp = $this->ruta . '.' . bin2hex(random_bytes(4)) . '.tmp';
-            if (file_put_contents($temp, $json) === false || !rename($temp, $this->ruta)) {
+            if (file_put_contents($temp, $json) === false || !chmod($temp, 0660) || !rename($temp, $this->ruta)) {
                 @unlink($temp);
                 throw new \RuntimeException("No se pudo guardar {$this->ruta}");
             }

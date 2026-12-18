@@ -14,7 +14,8 @@ class WordListSyncTest extends TestCase
         'src/PhoneDirectory/Parser/StreetRules.php',
         'src/PhoneDirectory/Parser/LanguageDetector.php',
         'src/PhoneDirectory/Parser/BusinessTypeDetector.php',
-        'ports/python/phone_directory_parser.py',
+        'ports/python/phone_directory_parser/street_rules.py',
+        'ports/python/phone_directory_parser/parser.py',
         'ports/java/StreetRules.java',
         'ports/java/MultiLanguagePhoneDirectoryParser.java',
     ];
@@ -99,7 +100,7 @@ class WordListSyncTest extends TestCase
         $this->assertSame(1, $count);
 
         // A street word is in StreetRules and in the two ports; the language and business detectors only have detection and business words.
-        $streetFiles = [self::GENERATED_FILES[0], self::GENERATED_FILES[3], self::GENERATED_FILES[4]];
+        $streetFiles = [self::GENERATED_FILES[0], self::GENERATED_FILES[3], self::GENERATED_FILES[5]];
 
         $sync = new WordListSync($root);
         $this->assertSame($streetFiles, $sync->sync(write: false));
@@ -116,7 +117,7 @@ class WordListSyncTest extends TestCase
     public function testAFileWithoutItsMarkersIsRefused(): void
     {
         $root = $this->copyOfTheProject();
-        $file = "{$root}/ports/python/phone_directory_parser.py";
+        $file = "{$root}/ports/python/phone_directory_parser/parser.py";
         file_put_contents($file, str_replace('END generated: palabras/empresas', 'FIN', (string) file_get_contents($file)));
 
         $this->expectException(\RuntimeException::class);

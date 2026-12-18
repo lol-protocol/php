@@ -21,8 +21,8 @@ final class Documentos
     {
         $raiz = rtrim($raiz, '/');
         $textos = [];
-        foreach (['CLAUDE.md', 'README.md'] as $archivo) {
-            $textos[$archivo] = self::leer($raiz . '/' . $archivo);
+        foreach (glob($raiz . '/*.md') ?: [] as $archivo) {
+            $textos[basename($archivo)] = self::leer($archivo);
         }
         $iterador = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($raiz . '/docs', \FilesystemIterator::SKIP_DOTS));
         foreach ($iterador as $archivo) {

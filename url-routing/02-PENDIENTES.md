@@ -11,7 +11,7 @@ Lo que queda, por prioridad. Lo que no depende de código está marcado 🧑 (lo
 - **Tener un servidor y activar el cron y el correo.** Hoy no hay servidor. Sin él no corren el recordatorio diario, el aviso inmediato ni la depuración (`docs/DESPLIEGUE.md`, pasos 8 y 11), ni llega el correo de cron.
 - **Decidir en qué país vive el servidor.** Lo piden los términos de uso y afecta a los datos personales (`docs/DESPLIEGUE.md`, «Antes de contratar nada»).
 - **Revisión de un hablante nativo del inglés** de `resources/lang/eng.php` (unos 55 textos, escritos por una IA).
-- **Probar la guía en Ubuntu 26.04.** La CI ya corre PHP 8.5 (sin bloquear) y sus avisos de obsolescencia ya se corrigieron: si el job sale en verde, quita el `continue-on-error`. Está probada en 24.04 con PHP 8.3; el nombre del servicio y del socket de PHP-FPM cambia con la versión de PHP.
+- **Probar la guía en Ubuntu 26.04.** La CI ya corre PHP 8.5 (el de esa versión de Ubuntu) y bloquea como las demás: sus avisos de obsolescencia se corrigieron y el job pasa. Falta probar la guía en un servidor real. Está probada en 24.04 con PHP 8.3; el nombre del servicio y del socket de PHP-FPM cambia con la versión de PHP.
 - **Lo que sigue sin probarse** (`docs/DESPLIEGUE.md`, «Lo que sigue sin probarse»): Apache y su `.htaccess`, un certificado de verdad (certbot), las unidades de systemd, un proxy inverso con `TRUSTED_PROXIES`, y las copias con un cron, un `rsync` y un servidor de correo reales.
 - 🧑 Ensayo con datos reales (`docs/ENSAYO-SOLICITUDES.md`).
 - 🧑 Cifrar la base en reposo (infraestructura). Las copias van sin cifrar por ahora, decisión de la persona.
