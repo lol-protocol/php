@@ -710,8 +710,8 @@ src/
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
   Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...) más
                       IngresosYCobrosRepository (kpis, ingresos y cobros por mes,
-                      antigüedad de cartera, por método de pago; su
-                      `saldosAbiertosSql()` es la única definición de cartera),
+                      antigüedad de cartera, por método de pago; la cartera la define
+                      CarteraAbierta, cuyo `saldosAbiertosSql()` es la única definición),
                       CobranzaRepository (esa cartera por cliente),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento),
                       HistorialDeTasasRepository (el historial de las tasas de cambio) y
