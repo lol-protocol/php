@@ -49,7 +49,9 @@ La suite corre siempre contra SQLite en memoria y, si defines `TEST_PG_DSN`, de 
 | `src/Support/Dominio/` | Reglas del sitio: carrito, etiquetas, formatos, exportación GEDCOM, dígito verificador y retiros. |
 | `src/Support/Operacion/` | Lo que usa quien administra: copias, `HealthCheck`, APM, `Benchmark` y `AssetOptimizer`. |
 | `src/Support/Privacidad.php` | Se queda en la raíz de `src/Support/`: `tests/App/Support/PrivacidadSinAtajosTest.php` lo nombra por ruta. |
-| `config/`, `lang/`, `database/` | Datos estáticos: rutas, textos por idioma y migraciones. |
+| `src/Ayudas/` | Las funciones sueltas que `public/index.php` carga para las vistas (`enlace()`, `esc()`, `t()`…) y el contador de URLs: archivos con funciones, no clases. |
+| `src/Cli/` | Lo que hacen los comandos de `bin/` cuando son largos: `bin/persona.php` lee la línea y cada orden vive en `src/Cli/Persona/`. |
+| `config/`, `resources/`, `database/` | Datos estáticos: rutas, vistas y textos por idioma (`resources/views/`, `resources/lang/`) y migraciones. |
 | `var/` | Datos dinámicos (bases SQLite, estado, registros). No se versiona. |
 | `deploy/`, `docs/` | Artefactos: configuración de nginx, prueba de humo, `desplegar-vps.sh` (simula por omisión) y documentación. |
 
