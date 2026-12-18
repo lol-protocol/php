@@ -1,6 +1,6 @@
 # Diseño: formulario, panel de revisión y revisor
 
-**Estado (18 de diciembre de 2026): hechos el repositorio, el revisor y el panel; falta el formulario.** Es lo que
+**Estado (18 de diciembre de 2026): hecho todo: el repositorio, el revisor, el panel y el formulario (`/q/{id}/`, #1079). Falta enlazarlo y la pregunta 34.** Es lo que
 falta para que una exclusión se pueda pedir y resolver sin cargar filas a mano (ver «Lo que falta» en
 [`INTEGRACION.md`](INTEGRACION.md)). Va en `url-routing/`. El texto de abajo conserva el diseño del 16 de diciembre,
 con lo ya construido marcado como hecho; lo que se vio al leer `url-routing/` ese día está dicho como tal.
@@ -13,6 +13,8 @@ con lo ya construido marcado como hecho; lo que se vio al leer `url-routing/` es
    nuevo, y es la parte con más riesgo de este diseño (ver «El revisor»).
 
 ## El formulario
+
+**Hecho (#1079), en `/q/{id}/`** (no en `/x/solicitar/`: `/x/` pide credencial y no se mezcla con una ruta pública). Pide solo quién pide y el motivo, no guarda contacto y confirma igual para cualquier id, exista o no, tenga ya una solicitud o no. Topes: `EXCLUSION_MAX_POR_HORA` (3) y `EXCLUSION_MAX_PENDIENTES` (200 en total, no por persona, para que el tope tampoco delate nada: cambió respecto a lo de abajo). El resto es el diseño original.
 
 Se parece al pedido de retiro (`/r/{id}/`, `RetiroController`) y reutiliza lo que ese ya resolvió, en lugar de
 inventar otra forma:
@@ -99,15 +101,16 @@ comprueba que tengan las mismas columnas, que las listas cerradas sean los `enum
 2. ~~Migración `017_exclusion_evento.sql`~~ (hecha, #1022; ahora la prueba de los dos esquemas la cubre) y un repositorio de exclusiones en el sitio, con sus transiciones, que escriba el historial.
 3. ~~El revisor en `AccessPolicy`~~ (hecho, #1062; el repositorio, #1039).
 4. ~~El panel.~~ Hecho (#1073), en `/x/`.
-5. El formulario (el último: es lo único que abre la puerta al público).
+5. ~~El formulario~~ (hecho, #1079).
 
-Los pasos 2 a 4 están hechos; queda el 5.
+Los cinco pasos están hechos. Falta enlazar el formulario desde alguna página.
 
 ## Decisiones que faltan
 
-- Cómo se responde a quien pide: si el sitio guarda un contacto, por cuánto tiempo y con qué base de licitud
+- Cómo se responde a quien pide (hoy no se guarda contacto y no hay respuesta): si el sitio guardara un contacto, por cuánto tiempo y con qué base de licitud
   (pregunta 34).
 - ~~Qué ve el revisor de la persona.~~ Decidido: lo que ve un visitante.
 - ~~Un secreto compartido o uno por revisor.~~ Decidido: uno compartido.
 - ~~La auditoría en SQLite.~~ Decidido: por código y prueba, sin disparador.
-- La ruta del formulario.
+- ~~La ruta del formulario.~~ Decidido: `/q/{id}/`.
+- Dónde enlazar el formulario y con qué texto: en todas las páginas de persona por igual (para no delatar quién está excluida) o solo en una página de ayuda.

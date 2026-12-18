@@ -15,7 +15,7 @@ Lo que queda, de más a menos importante. Nada de esto rompe hoy: las pruebas y 
 8. 📌 **Sugerencias sin hacer:** fijar versiones del workflow (la 6 de la lista) y publicar el paquete como librería (la 9).
 
 ## ⚪ Faltante (no hay datos en la conversación)
-9. 🖥️ **Despliegue a un VPS desde Windows** (`despliegue/desplegar-vps.sh` y los pasos del LÉEME): faltan servidor, usuario, ruta y servidor web. Este proyecto no se sirve solo: es una biblioteca de datos con scripts.
+9. 🖥️ **Despliegue a un VPS:** `despliegue/desplegar-vps.sh` existe, pero **no se probó contra un servidor real** (solo la simulación y el orden de las órdenes con un `ssh` de mentira) y copia todo el proyecto salvo `.git`, cachés y `.env`. Falta decidir qué archivos se publican y qué servidor web los sirve, y completar `despliegue/.env`.
 
 ## 🧹 Fuera de la carpeta
 10. 🌿 **Ramas sobrantes del remoto** `ccr-8804f7dd-pba2rj-readme-raiz` y, si sigue, `ccr-8804f7dd-pba2rj-revision`: el proxy no deja borrarlas desde la sesión; hay que quitarlas a mano en GitHub.

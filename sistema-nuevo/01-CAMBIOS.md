@@ -18,3 +18,8 @@
 - ⚠️ **No se probó** `desplegar-vps.sh --aplicar` en un VPS real, ni el camino de `sudo` de `preparar-postgres.sh`.
 - ⚠️ **No se pudo comprobar** PHP 8.3 ni 8.5 aquí: el camino nuevo de C3 (8.4 o más) lo cubre la CI de 8.4.
 - ⚠️ **FALTANTE:** pasos de Windows al VPS y cómo se reinician los servicios.
+
+## Revisión de errores
+- 🐞 B1 · `servidor-php/codigo/Saneador/MarcaTemporal.php` · `createFromFormat` no falla con un mes 13, un 30 de febrero o las 25 h: las desborda al día siguiente («2026-02-30 25:61:00» pasaba a ser «2026-03-03 02:01:00», «0000-00-00» a un año −1). Ahora una fecha que se desbordó se rechaza (`null`, y la acción se descarta como cualquier fecha inválida).
+- 🐞 B2 · `servidor-php/codigo/Saneador/MarcaTemporal.php` · una fecha ISO con milisegundos (`2026-09-03T19:47:10.123Z`, lo que da `Date.toISOString()`) se descartaba entera; ahora se acepta, con `Z` o con huso.
+- 🐞 B3 · `servidor-php/codigo/Api/AlertasConfigValidacion.php` (nueva) · `POST /api/alerts-config` guardaba otra cosa con un tipo equivocado: `"umbral": [1,2]` valía 1, `"ip_pais": "false"` valía true y `"alertas": "x"` daba un aviso de PHP. Ahora es un 400 (`alertas_invalidas` o `umbral_invalido`), igual que `FiltroValidacion`. Un tipo de alerta desconocido se sigue ignorando y un umbral fuera de 0 a 100 se sigue acotando. Pruebas nuevas en `pruebas/php/`.

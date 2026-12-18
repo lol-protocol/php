@@ -4,6 +4,10 @@
 
 ### Añadido
 
+- **`topicsOnly` en `ChatLineReviewer::create()` y `TextMarks::of()`:** con `true` solo se aplican las listas de la
+  carpeta de temas pedida (p. ej. `bio-topics`), sin repetir el diccionario de insultos, las letras enmascaradas ni
+  los datos personales. Es para quien ya revisó el mismo texto en modo normal y suma `bio-topics`: en una biografía
+  común, esa segunda revisión baja de 1,12 a 0,58 ms. Por omisión sigue en `false`, sin cambios para nadie.
 - **Patrones apagados, a la espera de revisión nativa** (`'enabled' => false` en un patrón de `config/chat-topics/`):
   `ChatTopics` no los aplica y `bin/review-sheets.php` los lista en la planilla con la marca `desactivado`; se
   activan quitando esa clave. Primer uso: tres patrones de acusación de delito y condena en **neerlandés** y

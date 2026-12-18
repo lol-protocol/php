@@ -74,3 +74,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ✅ **C2** · `.env.ejemplo` · plantilla del `.env` con `<<COMPLETAR_...>>` en vez de claves; enlazada desde el README.
 - ✅ **C3** · `README.md` · aclara que `cobros_app_dev` es solo clave de desarrollo local.
 - ➖ **C4** · no es de código: ya está en `02-PENDIENTES.md`.
+
+## Tercera pasada (18-dic-2026): archivos de más de 100 líneas
+- ♻️ `ClientesController` (254 → 110): el alta pasa a `Operaciones/AltaDeCliente`, la corrección de rango a
+	`Operaciones/CorreccionDeRango`, y las pantallas de anonimizar, deshacer y corregir rango a
+	`CorreccionesDeClienteController` (106). Las rutas de `public/index.php` apuntan al controlador nuevo; las URL no cambian.
