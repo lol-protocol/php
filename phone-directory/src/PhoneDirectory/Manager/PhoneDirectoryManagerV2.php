@@ -5,8 +5,8 @@ namespace PhoneDirectory\Manager;
 use PhoneDirectory\Parser\MultiLanguagePhoneDirectoryParser;
 use PhoneDirectory\PhoneDirectoryDatabaseInterface;
 use PhoneDirectory\JuridicalEntityDatabaseInterface;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
-use PhoneDirectory\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 use PhoneDirectory\Entity\JuridicalEntity;
 
