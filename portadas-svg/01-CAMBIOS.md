@@ -1,0 +1,19 @@
+# Cambios del pulido de `portadas-svg/`
+
+Una línea por ítem. Diagnóstico hecho sobre el repositorio, solo de lectura, antes de aplicar (código compilado, pruebas, ejemplos, esquema y PHPStan al día; scripts probados con entradas hostiles).
+
+## Correcciones
+- ✅ **C1** · `README.md`, `herramientas/pruebas/visual.py` · el comando de la regresión visual citaba `herramientas/pruebas/referencias/visual.py`, que no existe; el script está en `herramientas/pruebas/visual.py` (donde ya lo llama la CI). Cuatro sitios: el README, el docstring (dos líneas) y el mensaje que imprime cuando algo se ve distinto.
+- ✅ **C2** · `docs/clasificacion-y-ficha.md` · la guía para añadir un adorno decía `src/Adornos/Nombre.php`; ahora `src/Dibujo/Adornos/Tradiciones/Nombre.php`, donde viven los adornos por tradición. El diagnóstico decía `src/Dibujo/Adornos/`; se afinó al comprobar el código. El resto de la línea (`Adorno`, `friso()`, `emblema()`, `Trazos`, `Adorno::de()`) era correcto.
+- ✅ **C3** · `composer.json`, `README.md` · el código usa `ctype_*` y no se declaraba `ext-ctype`; ahora sí, y el `README.md` la nombra en los requisitos. No hay `composer.lock`.
+
+## Opcionales
+- ✅ **D1** · `00-LEEME.md` · resumen corto con emojis. **Los pasos de Windows al VPS quedaron como FALTANTE**: no consta cómo se copian los cambios desde Windows.
+- ✅ **D2** · `00-CONTEXTO_IA.md` · stack, arquitectura de una ejecución, carpetas por naturaleza, decisiones, dependencias y comandos.
+- ⚠️ **D3** · `despliegue/desplegar-vps.sh` · **no se hizo**: no consta ningún despliegue en VPS en el proyecto (es un generador de línea de comandos) y escribirlo habría sido inventar.
+- ✅ **D4** · `02-PENDIENTES.md` · lo que queda, con prioridad.
+
+## Lo que no se hizo
+- ⚠️ **Secretos reales:** no había ninguno, así que no hizo falta un `.env.ejemplo`.
+- ⚠️ No se renombró nada ni se tocó código de la aplicación: solo rutas en documentación y mensajes, y una dependencia declarada.
+- 🧪 **No se pudo ejecutar** `herramientas/pruebas/visual.py` ni las pruebas de Python (faltaban `fonttools`, `brotli` y las demás versiones fijas); solo se comprobó que el script siga siendo Python válido. Las corre la CI.
