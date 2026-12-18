@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace App\Repositories\POS;
 
+use App\Repositories\POS\Orden\Cambios;
+use App\Repositories\POS\Orden\Consultas;
 use App\Repositories\Repository;
 
 final class OrdenRepository extends Repository
 {
+    use Consultas;
+    use Cambios;
+
     /** Ways to retry an order that lost a race for its id or code against another one. */
     private const INTENTOS = 3;
 
@@ -15,24 +20,6 @@ final class OrdenRepository extends Repository
     public const ESTADOS = ['pendiente', 'pagada', 'enviada', 'entregada', 'cancelada', 'devuelta'];
 
     private const COLUMNAS = 'id, codigo, usuario_id, estado, total_centavos, moneda, direccion_envio, numero_guia, creada_en';
-
-    /**
-     * @return array<string, mixed>|null
-     */
-    public function find(int $id): ?array
-    {
-        return $this->db->fetchOne('SELECT ' . self::COLUMNAS . ' FROM ordenes WHERE id = ?', [$id]);
-    }
-
-    /**
-     * By the public code in its URL (see migration 002_ordenes_codigo).
-     *
-     * @return array<string, mixed>|null
-     */
-    public function porCodigo(int $codigo): ?array
-    {
-        return $this->db->fetchOne('SELECT ' . self::COLUMNAS . ' FROM ordenes WHERE codigo = ?', [$codigo]);
-    }
 
     /**
      * Places an order for $items (sku => cantidad), in one transaction: each
@@ -114,75 +101,5 @@ final class OrdenRepository extends Repository
         $this->agregarEvento($id, 'pendiente', 'Orden recibida.');
 
         return ['id' => $id, 'codigo' => (string)$codigo];
-    }
-
-    /**
-     * Moves order $ordenId to $estado and anota the step in its history, in one transaction ($numeroGuia, if
-     * given, is saved as the shipment's tracking number). Any state may follow any other: whoever runs the shop
-     * knows what happened to the parcel, and a wrong step is fixed with another one. Nothing here puts the
-     * stock back of an order that is cancelled or returned.
-     *
-     * @return bool false when there is no such order
-     * @throws \InvalidArgumentException when $estado is not one of ESTADOS
-     */
-    public function cambiarEstado(int $ordenId, string $estado, ?string $detalle = null, ?string $numeroGuia = null): bool
-    {
-        if (!in_array($estado, self::ESTADOS, true)) {
-            throw new \InvalidArgumentException("Estado desconocido: {$estado} (los válidos: " . implode(', ', self::ESTADOS) . ').');
-        }
-
-        return $this->db->transaccionConReintento(function () use ($ordenId, $estado, $detalle, $numeroGuia): bool {
-            $guia = $numeroGuia === null ? '' : ', numero_guia = ?';
-            $params = $numeroGuia === null ? [$estado, $ordenId] : [$estado, $numeroGuia, $ordenId];
-            if ($this->db->execute("UPDATE ordenes SET estado = ?{$guia} WHERE id = ?", $params) !== 1) {
-                return false;
-            }
-            $this->agregarEvento($ordenId, $estado, $detalle);
-
-            return true;
-        });
-    }
-
-    /**
-     * Anota un paso de la orden con el número que le toca (1, 2, 3...): dos en el mismo segundo siguen
-     * en el orden en que se anotaron, que la hora no distingue (ver la migración 003).
-     */
-    public function agregarEvento(int $ordenId, string $estado, ?string $detalle = null, ?string $cuando = null): void
-    {
-        $numero = $this->db->siguienteNumero('orden_eventos', 'orden', ['orden_id' => $ordenId]);
-        $this->db->execute(
-            'INSERT INTO orden_eventos (orden_id, orden, ocurrido_en, estado, detalle) VALUES (?, ?, ?, ?, ?)',
-            [$ordenId, $numero, $cuando ?? date('Y-m-d H:i:s'), $estado, $detalle]
-        );
-    }
-
-    /** @return list<array> with each line's subtotal */
-    public function items(int $id): array
-    {
-        return $this->db->fetchAll(
-            'SELECT sku, producto_id, nombre, cantidad, precio_unitario_centavos,
-                    cantidad * precio_unitario_centavos AS subtotal_centavos
-               FROM orden_items WHERE orden_id = ? ORDER BY sku',
-            [$id]
-        );
-    }
-
-    /** @return list<array> shipment history, oldest first */
-    public function eventos(int $id): array
-    {
-        return $this->db->fetchAll(
-            'SELECT ocurrido_en, estado, detalle FROM orden_eventos WHERE orden_id = ? ORDER BY orden',
-            [$id]
-        );
-    }
-
-    /** @return list<array> newest first */
-    public function deUsuario(int $usuarioId): array
-    {
-        return $this->db->fetchAll(
-            'SELECT id, codigo, estado, total_centavos, moneda, creada_en
-               FROM ordenes WHERE usuario_id = ? ORDER BY creada_en DESC, id DESC',
-            [$usuarioId]
-        );
     }
 }
