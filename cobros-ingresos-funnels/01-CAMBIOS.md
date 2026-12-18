@@ -66,3 +66,11 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	`FunnelRepository` (`IngresosPorCanal` y `CohortesDeConversion`), `Config` (`ArchivoDeEntorno` y `UrlDeLaBase`) y
 	`AnonimizacionRepository` (`AuditoriaAnonimizada`). Y menos repetición: `Config::credencialesDeLaBase()`,
 	`EnvioUnico::redirigirSiYaSeUso()`, `_celdas_de_boleta.php`, `_celdas_de_pago.php` y `tarjeta_kpi()`.
+
+## Segunda pasada (18-dic-2026)
+- ✅ **C1** · `composer.json`, `README.md`, `docs/DESPLIEGUE.md`, `deploy/desplegar-vps.sh` · el código usa `mb_*` y
+	`ctype_*`, pero solo se declaraban `pdo` y `pdo_pgsql`. Ahora `composer.json` exige también `ext-mbstring` y
+	`ext-ctype`, y el README, el despliegue y el script lo dicen (con un `php -m` para comprobarlo).
+- ✅ **C2** · `.env.ejemplo` · plantilla del `.env` con `<<COMPLETAR_...>>` en vez de claves; enlazada desde el README.
+- ✅ **C3** · `README.md` · aclara que `cobros_app_dev` es solo clave de desarrollo local.
+- ➖ **C4** · no es de código: ya está en `02-PENDIENTES.md`.

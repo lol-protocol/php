@@ -9,6 +9,9 @@ Plugin reutilizable que envía el boletín de cada plataforma. Se integra a una 
 | Archivo | Contenido |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Reglas y fuentes de verdad para quien trabaje en esta carpeta. |
+| [`00-LEEME.md`](00-LEEME.md) | Qué hacer y cómo correr el comprobador, en corto. |
+| [`00-CONTEXTO_IA.md`](00-CONTEXTO_IA.md) | Stack, arquitectura, decisiones y comandos, para otra IA. |
+| [`02-PENDIENTES.md`](02-PENDIENTES.md) | Lo que falta, por prioridad. |
 | [`docs/00-inconsistencias.md`](docs/00-inconsistencias.md) | Contradicciones detectadas en el diseño y cómo se resolvieron. |
 | [`docs/01-politicas.md`](docs/01-politicas.md) | Reglas de envío, perfiles, suscripción, carril de notificaciones, privacidad y errores. Si el código contradice este documento, gana el documento. |
 | [`docs/02-diseno-funcional.md`](docs/02-diseno-funcional.md) | Componentes, interfaces mínimas, modelo de datos y casos de uso. |

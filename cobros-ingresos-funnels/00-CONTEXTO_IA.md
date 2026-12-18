@@ -9,6 +9,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 
 ## Arquitectura
 - `public/index.php`: front controller; `src/Http/Router.php` despacha `?page=...` a `src/Controllers/` (11).
+- `src/Exportaciones/`: el formato de cada CSV (nombre, encabezados y filas); el controlador solo lee los filtros.
 - `src/Operaciones/`: lo que un controlador hace bajo candado y en transacción (registrar/editar/anular pago, editar/anular boleta).
 - `src/` por tema: `Nucleo/` (Config, Database, Migrador, errores), `Http/` (Router, Peticion, Csrf, EnvioUnico, Descarga, CSV),
 	`Vista/` (View, `funciones_de_vista.php`, etiquetas, paginación), `Dominio/` (Dinero, reglas de boleta, pago y cliente,
