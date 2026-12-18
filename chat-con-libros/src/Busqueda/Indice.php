@@ -79,6 +79,43 @@ final class Indice
     }
 
     /**
+     * Reordena resultados por cobertura: el puntaje de cada pasaje se multiplica por 1 + $peso × (la parte del idf de los
+     * términos de la consulta que el pasaje contiene). El coseno ya premia las palabras en común, pero no que estén todas.
+     * Solo lo usa la búsqueda de libro largo: la de párrafos sigue igual que la versión en Java.
+     *
+     * @param list<array{pasaje:int, puntaje:float}> $resultados
+     * @param list<string> $terminos
+     * @return list<array{pasaje:int, puntaje:float}> del mejor al peor, con el puntaje ya ajustado
+     */
+    public function reordenarPorCobertura(array $resultados, array $terminos, float $peso): array
+    {
+        $idf = [];
+        foreach (array_unique($terminos) as $t) {
+            if (isset($this->idf[$t])) {
+                $idf[$t] = $this->idf[$t];
+            }
+        }
+        $total = array_sum($idf);
+        if ($total <= 0.0 || $peso <= 0.0) {
+            return $resultados;
+        }
+        foreach ($resultados as $i => $r) {
+            $dentro = 0.0;
+            foreach ($idf as $t => $valor) {
+                if (isset($this->vectores[$r['pasaje']][(string) $t])) {
+                    $dentro += $valor;
+                }
+            }
+            $resultados[$i]['puntaje'] = $r['puntaje'] * (1.0 + $peso * $dentro / $total);
+        }
+        usort(
+            $resultados,
+            static fn (array $a, array $b): int => ($b['puntaje'] <=> $a['puntaje']) ?: ($a['pasaje'] <=> $b['pasaje']),
+        );
+        return $resultados;
+    }
+
+    /**
      * @param list<string> $terminos
      * @return array<string,float> peso normalizado por término, en orden de aparición
      */

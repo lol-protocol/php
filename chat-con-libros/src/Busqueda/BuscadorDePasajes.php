@@ -14,6 +14,16 @@ use ChatLibros\Libros\Libro;
 final class BuscadorDePasajes
 {
     /**
+     * En la búsqueda de libro largo, cuánto pesa que el pasaje traiga todas las palabras de la pregunta (ver
+     * Indice::reordenarPorCobertura). Con 4 el capítulo a la primera pasó de 59 % a 75 % en las preguntas generadas con ruido;
+     * con 8 y 16, a 77 % y 78 %: se deja en 4 porque con las preguntas escritas a mano no se nota y no conviene pasarse.
+     */
+    private const PESO_COBERTURA = 4.0;
+
+    /** Cuántos de los mejores resultados se reordenan por cobertura (con 15, 30 o 60 el resultado fue el mismo). */
+    private const CANDIDATOS = 30;
+
+    /**
      * @param list<Pasaje> $unidades lo que se busca: párrafos o ventanas de oraciones
      * @param Indice|null $indiceTexto solo en la búsqueda en dos pasos: el texto de los pasajes, sin el título
      * @param float $umbral puntaje coseno mínimo para citar un pasaje
@@ -60,10 +70,12 @@ final class BuscadorDePasajes
      */
     private function enDosPasos(array $terminos, int $max): array
     {
-        $mejores = $this->indice->buscar($terminos, $this->pasajesParaCapitulo);
+        $mejores = $this->indice->buscar($terminos, max($this->pasajesParaCapitulo, self::CANDIDATOS));
+        // El umbral para callar mira el coseno puro, antes de reordenar.
         if ($mejores === [] || $mejores[0]['puntaje'] < $this->umbral) {
             return [];
         }
+        $mejores = array_slice($this->indice->reordenarPorCobertura($mejores, $terminos, self::PESO_COBERTURA), 0, $this->pasajesParaCapitulo);
         $porCapitulo = [];
         foreach ($mejores as $r) {
             $capitulo = $this->unidades[$r['pasaje']]['capitulo'];
@@ -72,6 +84,13 @@ final class BuscadorDePasajes
         arsort($porCapitulo);
 
         $porTexto = $this->indiceTexto?->buscar($terminos, count($this->unidades)) ?? [];
+        if ($this->indiceTexto !== null) {
+            $corte = self::CANDIDATOS * 3;
+            $porTexto = array_merge(
+                $this->indiceTexto->reordenarPorCobertura(array_slice($porTexto, 0, $corte), $terminos, self::PESO_COBERTURA),
+                array_slice($porTexto, $corte),
+            );
+        }
         $pasajes = [];
         foreach (array_slice($porCapitulo, 0, max(0, $max), true) as $capitulo => $puntaje) {
             // Ninguna palabra de la pregunta puede estar en el texto del capítulo y sí en su título: se cae a los mejores.
