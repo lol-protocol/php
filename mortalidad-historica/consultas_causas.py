@@ -1,6 +1,7 @@
 """Consultas de causas de muerte, regiones, epidemias y hitos del registro civil."""
 import functools
-from comun import IDIOMAS, REGIONES, filas_csv, normalizar, exportados
+from comun import IDIOMAS, REGIONES, filas_csv, exportados
+from textos import normalizar
 
 
 _ORDEN_CONFIANZA = {"alta": 0, "media": 1, "baja": 2}

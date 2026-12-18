@@ -113,6 +113,20 @@ Seis libros (inglés, francés, portugués, italiano, español y alemán), 300 p
 - **Preguntas escritas a mano** (54, seis libros): el capítulo a la primera queda igual (32 de 54 contra 33) y el pasaje correcto sube de 26 a 28. Con tan pocas no se distingue de ruido, pero tampoco hay señal de que ayude.
 - **Por qué 4:** pesos mayores siguen subiendo con las preguntas generadas, pero cada paso rinde menos y no hay forma de comprobar que sigan ayudando con preguntas de verdad.
 
+## Umbral relativo para callar (no ayudó)
+
+Se midió, en 6 libros, el puntaje coseno del mejor pasaje (`s1`) de 1.800 preguntas con respuesta (con 2 palabras de ruido) y de 600 sin respuesta (3 palabras de otro libro cada una). El umbral fijo de hoy (0,10) calla 529 de las 600 (88 %) y ninguna de las 1.800 con respuesta. Probado sobre esos mismos puntajes, sin tocar el código:
+
+| Regla para callar | Sin respuesta que callan | Con respuesta que callarían | De ellas, aciertos perdidos |
+|---|---|---|---|
+| s1 < 0,10 (hoy) | 88 % | 0 | 0 |
+| s1 < 0,20 | 89 % | 89 (4,9 %) | 53 |
+| s1 < 0,10 o s1/s2 < 1,1 (el mejor apenas gana al segundo) | 92 % | 501 (28 %) | 320 |
+| s1 < 0,10 o s1/s2 < 1,3 | 94 % | 1.024 (57 %) | 671 |
+| s1 < 0,10 o s1/s5 < 1,5 (el mejor apenas gana al quinto) | 91 % | 560 (31 %) | 309 |
+
+Las 71 preguntas sin respuesta que no callan tienen un `s1` típico de 0,31, igual que el de las preguntas con respuesta bien contestadas (0,29): comparten palabras sueltas con el libro y se ven igual que una pregunta real. Cualquier regla que separe más (por el reparto de puntajes o por un umbral más alto) calla más preguntas con respuesta de las que gana en las que no la tienen, así que **no se cambió el código**. Un número de términos mínimo «separa» el 100 %, pero solo porque el generador hace las preguntas sin respuesta de exactamente 3 palabras: es un artefacto de la medición, no una regla útil.
+
 ## Qué sigue
 
-Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura ya está; quedan la proximidad entre las palabras, la realimentación de pseudo-relevancia, el voto del capítulo y el umbral relativo para callar (hoy callan 83 % de las preguntas sin respuesta en inglés, francés y español). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura ya está; quedan la proximidad entre las palabras, la realimentación de pseudo-relevancia y el voto del capítulo (el umbral relativo para callar ya se probó y no ayuda; hoy callan 83 a 90 % de las preguntas sin respuesta). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.

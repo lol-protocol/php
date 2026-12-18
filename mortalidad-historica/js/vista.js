@@ -104,7 +104,7 @@ function iniciarVista(T, IDIOMAS) {
   }
 
   // ---- Causas de defunción
-  // Las series de 4 o más códigos consecutivos («X60, …, X84») se acortan a «X60–X84»; igual que cie10_compacto de comun.py.
+  // Las series de 4 o más códigos consecutivos («X60, …, X84») se acortan a «X60–X84»; igual que cie10_compacto de textos.py.
   function cie10Compacto(codigos) {
     var salida = [], i = 0;
     while (i < codigos.length) {

@@ -5,7 +5,7 @@ Backoffice para revisar la actividad de un usuario acción por acción, con aler
 Idioma del proyecto: español (código, comentarios y documentos), con la interfaz en español e inglés.
 
 ## Stack
-- **PHP** (probado en 8.4) sin Composer: backend en `servidor-php/` y scripts de `datos/`.
+- **PHP** (la CI corre 8.3, 8.4 y 8.5) sin Composer: backend en `servidor-php/` y scripts de `datos/`.
 - **PostgreSQL** (probado en 16): esquema en `datos/esquemas/`.
 - **Java** (JDK 21, solo biblioteca estándar): `servicio-estadisticas-java/`, lee `datos/semilla/acciones-planas.csv`.
 - **Panel**: HTML/CSS/JS con módulos ES, sin framework, en `interfaz/`.
