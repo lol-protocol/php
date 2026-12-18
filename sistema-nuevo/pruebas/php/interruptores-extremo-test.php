@@ -27,9 +27,18 @@ try {
             'ignore_errors' => true,
             'timeout' => 15,
         ]]);
-        $crudo = (string) @file_get_contents("http://127.0.0.1:{$servidor['puerto']}$ruta", false, $contexto);
+        $url = "http://127.0.0.1:{$servidor['puerto']}$ruta";
+        if (function_exists('http_get_last_response_headers')) {
+            $crudo = (string) @file_get_contents($url, false, $contexto);
+            $cabeceras = http_get_last_response_headers() ?? [];
+        } else {
+            // Antes de PHP 8.4 las cabeceras vienen en la variable mágica, que PHP 8.5 avisa como obsoleta con solo ver
+            // el nombre al compilar: por eso vive en un archivo que solo se carga donde todavía hace falta.
+            require_once __DIR__ . '/leer-http-antiguo.php';
+            [$crudo, $cabeceras] = leer_http_antiguo($url, $contexto);
+        }
         $estado = 0;
-        foreach ($http_response_header ?? [] as $linea) {
+        foreach ($cabeceras as $linea) {
             if (preg_match('#^HTTP/\S+\s+(\d{3})#', $linea, $m) === 1) {
                 $estado = (int) $m[1];
             }

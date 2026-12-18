@@ -2,6 +2,7 @@ import com.sun.net.httpserver.HttpServer;
 
 import java.io.IOException;
 import java.io.PrintStream;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -40,7 +41,7 @@ public class ServicioEstadisticas {
         AtomicReference<List<Accion>> accionesRef = new AtomicReference<>(acciones);
         CargadorAcciones.iniciarWatcher(csvPath, accionesRef, INTERVALO_WATCHER_SEGUNDOS);
 
-        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
+        HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0);
         server.createContext("/stats", new ManejadorEstadisticas(accionesRef));
         server.setExecutor(Executors.newFixedThreadPool(8));
         server.start();
