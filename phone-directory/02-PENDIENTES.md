@@ -18,8 +18,7 @@ y decidir qué base se usa allá (SQLite, MySQL o PostgreSQL).
 
 - Decidir si `JuridicalEntityPDODatabase` y `PhoneDirectoryPDODatabase` pasan de la raíz de `src/PhoneDirectory/` a `Database/`:
 cambia su espacio de nombres, o sea la API pública.
-- Ordenar los puertos `ports/java/PhoneDirectoryParser.java` (1.192 líneas) y `ports/python/phone_directory_parser.py` (1.023): comparten con
-PHP las listas generadas, así que las tres versiones deben seguir iguales (`bin/generar-corpus-paridad.php --comprobar`).
+- Los puertos de Python y Java ya están partidos por clase; siguen sobre 100 líneas `ports/java/MultiLanguagePhoneDirectoryParser.java` (263) y `StreetRules.java` (189), que agrupan una clase cada uno. Las tres versiones deben seguir iguales (`bin/generar-corpus-paridad.php --comprobar`).
 - `Manager/PhoneDirectoryManagerV2` (362 líneas) se deja como está a propósito: son unos 30 métodos de una o dos líneas que delegan.
 
 ## 🟡 Prioridad baja (fallos conocidos del parser, raros)
