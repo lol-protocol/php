@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\CobranzaRepository;
 use App\Repositories\FlujoDeCajaRepository;
 use App\Repositories\FunnelRepository;
-use App\Repositories\IngresosYCobrosRepository;
 
 /**
  * Lo que tarda una pantalla con 100 mil boletas no se ve con las ~130 que deja
@@ -87,7 +87,7 @@ final class RendimientoAEscalaTest extends IntegracionTestCase
 
     public function testLaCarteraPorAntiguedadSeSumaEnSqlYNoTraeLasBoletasAPhp(): void
     {
-        $repo = new IngresosYCobrosRepository();
+        $repo = new CarteraAbierta();
         $antes = $repo->carteraPorAntiguedad();
         $moneda = $this->cargarBoletas();
         $despues = [];

@@ -17,6 +17,7 @@ use App\Http\Peticion;
 use App\Dominio\ReglasDeBoleta;
 use App\Operaciones\AnulacionDeBoleta;
 use App\Operaciones\EdicionDeBoleta;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
@@ -41,7 +42,7 @@ final class BoletasController
         $pagina = Paginacion::pagina();
 
         $ingresosRepo = new IngresosYCobrosRepository();
-        $antiguedad = $ingresosRepo->carteraPorAntiguedad();
+        $antiguedad = (new CarteraAbierta())->carteraPorAntiguedad();
         $listado = (new BoletaRepository())->listado($desde, $hasta, $estado ?: null, $cliente ?: null, $pagina);
 
         View::render('boletas/listado', $filtros + [

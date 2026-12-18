@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
@@ -241,9 +242,9 @@ final class TasaDelDiaTest extends IntegracionTestCase
         $boleta = $this->boleta('1000.00', date('Y-m-d'), date('Y-m-d', strtotime('+30 days')));
         $this->pago($boleta, '400.00', date('Y-m-d'));
 
-        $antes = $repo->carteraPorAntiguedad();
+        $antes = (new CarteraAbierta())->carteraPorAntiguedad();
         $this->fijarTasa('2.00000000');
-        $despues = $repo->carteraPorAntiguedad();
+        $despues = (new CarteraAbierta())->carteraPorAntiguedad();
 
         self::assertEqualsWithDelta(
             600.0 * (2.0 - 1.25),

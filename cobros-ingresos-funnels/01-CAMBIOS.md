@@ -79,3 +79,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `ClientesController` (254 → 110): el alta pasa a `Operaciones/AltaDeCliente`, la corrección de rango a
 	`Operaciones/CorreccionDeRango`, y las pantallas de anonimizar, deshacer y corregir rango a
 	`CorreccionesDeClienteController` (106). Las rutas de `public/index.php` apuntan al controlador nuevo; las URL no cambian.
+
+## Cuarta pasada (18-dic-2026): archivos de más de 100 líneas
+- ♻️ `IngresosYCobrosRepository` (240 → 128): la cartera abierta (`saldosAbiertosSql`, `carteraPorAntiguedad`,
+	`tramoDeAntiguedad` y los tramos) pasa a `CarteraAbierta`. Mismas consultas y mismas cifras; cambian los nombres
+	de clase en los controladores, la vista de cobranza y las pruebas.
