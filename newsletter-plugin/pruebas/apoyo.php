@@ -36,3 +36,9 @@ function falla(object $comprobacion, Documentos $docs, string $fragmento): bool
     $r = $comprobacion->ejecutar($docs);
     return !$r->esOk() && str_contains(implode("\n", $r->detalle), $fragmento);
 }
+
+/** Los documentos de ejemplo con un texto cambiado en uno de ellos: `buscar` pasa a `poner`. */
+function editado(string $ruta, string $buscar, string $poner): Documentos
+{
+    return base([$ruta => str_replace($buscar, $poner, base()->texto($ruta))]);
+}
