@@ -16,28 +16,28 @@ class LondresYColeraTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ruta = self.escribir(tmp, "l.csv", cab, [
                 ["UK", 1666, 38.0, 12738.0, 0.3], ["UK", 1665, 655, 97306, 0.7], ["UK", 1650, "", 5000, ""]])
-            self.assertEqual(pd.construir_londres(ruta), [
-                [1665, 97306, 655, "verificado", pd.FUENTE_LONDRES],
-                [1666, 12738, 38, "verificado", pd.FUENTE_LONDRES]])
+            self.assertEqual(preparar_historicos.construir_londres(ruta), [
+                [1665, 97306, 655, "verificado", preparar_constantes.FUENTE_LONDRES],
+                [1666, 12738, 38, "verificado", preparar_constantes.FUENTE_LONDRES]])
 
     def test_construir_paises(self):
         with tempfile.TemporaryDirectory() as tmp:
             ruta = self.escribir(tmp, "p.csv", ["codigo", "pais", "tipo", "region"],
                                  [["GB", "Reino Unido", "estado", "Europa"], ["CL", "Chile", "estado", "América"]])
-            self.assertEqual(pd.construir_paises(ruta), [["CL", "Chile", "América"], ["GB", "Reino Unido", "Europa"]])
+            self.assertEqual(preparar_historicos.construir_paises(ruta), [["CL", "Chile", "América"], ["GB", "Reino Unido", "Europa"]])
 
     def fila_colera(self, **cambios):
-        fila = {"id": "c", "fuente": pd.FUENTE_COLERA, "hasta": "1832", "muertes_min": "31000", "muertes_max": "31000"}
+        fila = {"id": "c", "fuente": preparar_constantes.FUENTE_COLERA, "hasta": "1832", "muertes_min": "31000", "muertes_max": "31000"}
         return fila | cambios
 
     def test_la_cifra_de_colera_debe_ser_la_de_la_fuente(self):
         with tempfile.TemporaryDirectory() as tmp:
             ruta = self.escribir(tmp, "c.csv", ["Entity", "Year", "Cholera deaths"], [["GB", 1832, 31000], ["GB", 1849, 62000]])
-            pd.comprobar_colera(ruta, [self.fila_colera(), self.fila_colera(fuente="otra", muertes_min="1", muertes_max="2")])
+            preparar_historicos.comprobar_colera(ruta, [self.fila_colera(), self.fila_colera(fuente="otra", muertes_min="1", muertes_max="2")])
             for malo in (self.fila_colera(muertes_min="30000"), self.fila_colera(muertes_max="32000"),
                          self.fila_colera(hasta="1900")):
                 with self.assertRaises(SystemExit):
-                    pd.comprobar_colera(ruta, [malo])
+                    preparar_historicos.comprobar_colera(ruta, [malo])
 
 
 class InglaterraTest(unittest.TestCase):
@@ -49,9 +49,9 @@ class InglaterraTest(unittest.TestCase):
                 e = csv.writer(f)
                 e.writerow(cab)
                 e.writerows([["England", 1546, 37.06, 31.24], ["England", 1541, 39.84, 29.41], ["England", 1543, "", 30.0]])
-            self.assertEqual(pd.construir_inglaterra(ruta), [
-                [1541, "39.84", "29.41", "verificado", pd.FUENTE_INGLATERRA],
-                [1546, "37.06", "31.24", "verificado", pd.FUENTE_INGLATERRA]])
+            self.assertEqual(preparar_historicos.construir_inglaterra(ruta), [
+                [1541, "39.84", "29.41", "verificado", preparar_constantes.FUENTE_INGLATERRA],
+                [1546, "37.06", "31.24", "verificado", preparar_constantes.FUENTE_INGLATERRA]])
 
 
 class EsperanzaDeVidaRealTest(unittest.TestCase):
@@ -73,17 +73,17 @@ class EsperanzaDeVidaRealTest(unittest.TestCase):
 
     def test_calidad_c_antes_de_1950_y_siempre_para_lo_modelado(self):
         for f in self.filas:
-            modelada = f["fuente"] in (pd.FUENTE_MODELO, pd.FUENTE_MODELO_SEXO, pd.FUENTE_RILEY)
+            modelada = f["fuente"] in (preparar_constantes.FUENTE_MODELO, preparar_constantes.FUENTE_MODELO_SEXO, preparar_constantes.FUENTE_RILEY)
             self.assertEqual(f["calidad"], "C" if modelada or int(f["desde"]) < 1950 else "B", f)
 
     def test_las_edades_modeladas_son_las_que_se_dicen(self):
-        modeladas = {f["edad"] for f in self.filas if f["fuente"] == pd.FUENTE_MODELO}
-        self.assertEqual(modeladas, {str(e) for e in pd.EDADES_DEL_MODELO})
+        modeladas = {f["edad"] for f in self.filas if f["fuente"] == preparar_constantes.FUENTE_MODELO}
+        self.assertEqual(modeladas, {str(e) for e in preparar_constantes.EDADES_DEL_MODELO})
         for f in self.filas:
-            if f["fuente"] == pd.FUENTE_MODELO:
+            if f["fuente"] == preparar_constantes.FUENTE_MODELO:
                 self.assertEqual(f["sexo"], "T")
                 self.assertTrue(0 < float(f["supervivencia_hasta_edad"]) < 1, f)
-            if f["fuente"] == pd.FUENTE_MODELO_SEXO:
+            if f["fuente"] == preparar_constantes.FUENTE_MODELO_SEXO:
                 self.assertIn(f["sexo"], ("F", "M"))
                 self.assertGreaterEqual(int(f["desde"]), 1950)
                 # A los 5 años no se guarda la supervivencia: sería la de ambos sexos, no la de este.
@@ -128,7 +128,7 @@ class EsperanzaDeVidaRealTest(unittest.TestCase):
 
     def test_cada_fila_dice_su_fuente_con_un_identificador_conocido(self):
         self.assertEqual({f["fuente"] for f in self.filas},
-                         {pd.FUENTE_E0, pd.FUENTE_E5, pd.FUENTE_SEXO, pd.FUENTE_MODELO, pd.FUENTE_MODELO_SEXO, pd.FUENTE_RILEY})
+                         {preparar_constantes.FUENTE_E0, preparar_constantes.FUENTE_E5, preparar_constantes.FUENTE_SEXO, preparar_constantes.FUENTE_MODELO, preparar_constantes.FUENTE_MODELO_SEXO, preparar_constantes.FUENTE_RILEY})
 
     def test_toda_fila_trae_su_banda_y_contiene_a_la_cifra(self):
         for f in self.filas:
@@ -154,7 +154,7 @@ class EsperanzaDeVidaRealTest(unittest.TestCase):
             if f["codigo"].startswith("R:"):
                 self.assertEqual(f["desde"], "1770", f)   # el valor previo a la transición, que Riley fija en 1770
         for f in previas:
-            self.assertEqual((f["sexo"], f["edad"], f["fuente"], f["calidad"]), ("T", "0", pd.FUENTE_RILEY, "C"), f)
+            self.assertEqual((f["sexo"], f["edad"], f["fuente"], f["calidad"]), ("T", "0", preparar_constantes.FUENTE_RILEY, "C"), f)
             self.assertEqual(int(f["desde"]) % 10, 0, f)
         self.assertEqual(min(int(f["desde"]) for f in previas), 1540)
 
@@ -176,8 +176,8 @@ class EsperanzaDeVidaRealTest(unittest.TestCase):
     def test_esta_al_dia_con_construir_para_un_pais_conocido(self):
         # Cualquier cambio a mano de una fila de edad 5 la desalinearía de su fila de edad 0.
         f0, f5 = self.indice[("SE", "1900", "T", "0")], self.indice[("SE", "1900", "T", "5")]
-        self.assertEqual(f5["fuente"], pd.FUENTE_E5)
-        self.assertEqual(f0["fuente"], pd.FUENTE_E0)
+        self.assertEqual(f5["fuente"], preparar_constantes.FUENTE_E5)
+        self.assertEqual(f0["fuente"], preparar_constantes.FUENTE_E0)
 
 
 class EpidemiasYLondresRealesTest(unittest.TestCase):
@@ -197,7 +197,7 @@ class EpidemiasYLondresRealesTest(unittest.TestCase):
         verificadas = {i: e for i, e in self.epidemias.items() if e["estado"] == "verificado"}
         self.assertEqual(set(verificadas), {"colera_gran_bretana_1831_1832", "colera_gran_bretana_1849", "colera_gran_bretana_1866"})
         for e in verificadas.values():
-            self.assertEqual(e["fuente"], pd.FUENTE_COLERA)
+            self.assertEqual(e["fuente"], preparar_constantes.FUENTE_COLERA)
             self.assertEqual(e["muertes_min"], e["muertes_max"])
 
     def test_toda_epidemia_con_causa_la_tiene_en_el_glosario(self):
@@ -227,7 +227,7 @@ class PlausibilidadTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.muestra = [f for f in comun.filas_csv("esperanza_vida")
-                       if f["sexo"] == "T" and f["edad"] == "5" and f["fuente"] == pd.FUENTE_E5][::13]
+                       if f["sexo"] == "T" and f["edad"] == "5" and f["fuente"] == preparar_constantes.FUENTE_E5][::13]
 
     def test_el_contrato_ninguna_funcion_recibe_una_persona(self):
         # Solo país, año, sexo y edades o cantidades: nunca una ficha, un nombre, un apellido ni un origen.

@@ -270,7 +270,7 @@ final class Usuarios
     private function modificar(callable $cambio): void
     {
         $dir = dirname($this->ruta);
-        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
             throw new \RuntimeException("No se puede crear {$dir}");
         }
         $fh = fopen($this->ruta . '.lock', 'c');

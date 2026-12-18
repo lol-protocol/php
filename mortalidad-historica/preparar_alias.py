@@ -1,5 +1,4 @@
 """Alias y omitidos de los nombres de país en Our World in Data y Gapminder."""
-from comun import exportados
 
 
 # Nombres de Our World in Data que no coinciden con `nombre_iso` de codigos_iso.csv.
@@ -44,7 +43,3 @@ OMITIDOS_GAPMINDER = frozenset({
     "mnp", "msr", "mtq", "myt", "ncl", "niu", "pyf", "shn", "spm", "stbar", "sxm", "tca", "tkl", "vgb",
     "vir", "wlf",
 })
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

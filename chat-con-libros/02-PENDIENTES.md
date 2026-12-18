@@ -4,7 +4,7 @@
 |---|---|---|
 | 🔴 Alta | Probar el modo con IA contra la API real | Tu clave: `export ANTHROPIC_API_KEY=...` y `php bin/probar-ia.php` |
 | 🔴 Alta | Probar un `.epub` real | Un `.epub` tuyo (hoy solo se prueba con uno armado en las pruebas) |
-| 🔴 Alta | Reordenar los resultados por cobertura (cuántas palabras de la pregunta trae cada pasaje) | Está probado en la rama `ccr-chat-con-libros-cobertura`: mejora con las preguntas generadas y no se nota con las escritas a mano. Falta pasarlo a constantes, elegir el peso y abrir su PR (ver `docs/medicion.md`) |
+| 🟡 Media | Mirar la proximidad entre las palabras de la pregunta, además de la cobertura (que ya está, ver `docs/medicion.md`) | Probarlo con `bin/generar-preguntas.php` y `bin/medir.php` |
 | 🟡 Media | Callar mejor cuando el libro no responde | Un umbral relativo al reparto de puntajes: hoy callan 83 a 90 % de las preguntas sin respuesta, y el modo largo no mejora eso |
 | 🟡 Media | Votación de capítulo adaptativa y realimentación de pseudo-relevancia | Probarlas con `bin/generar-preguntas.php` y `bin/medir.php` antes de dejarlas |
 | 🟡 Media | BM25 | Poca esperanza: pesar los términos por capítulo no ayudó |

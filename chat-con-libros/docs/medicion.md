@@ -92,6 +92,27 @@ Para comparar, con `--modo=parrafos` en inglés, francés y español (900 pregun
 
 Lo que dice: con estas preguntas, cuando el capítulo acierta, casi siempre el primer pasaje trae la clave. Eso contrasta con las preguntas escritas a mano (50 % de pasajes contra 83 % de capítulos), y lo más probable es que sea por el vocabulario: estas preguntas salen del propio pasaje y las escritas a mano, no. Por eso conviene mirar los dos conjuntos al probar un cambio del ranking dentro del capítulo. El chino es el más flojo (34 %): sus pares de caracteres discriminan menos, y la edición de Gutenberg parte encabezados. El libro ruso es de un solo cuento, por eso acierta casi todo. Estas cifras son la referencia para medir los cambios que siguen.
 
+## Reordenar por cobertura
+
+El coseno premia las palabras en común, pero no que estén todas: un pasaje que repite una palabra de la pregunta puede ganarle a otro que trae las tres. En la búsqueda de libro largo (solo PHP; la de párrafos y el puerto a Java no cambian), `Indice::reordenarPorCobertura` multiplica el puntaje de cada candidato por 1 + peso × (la parte del idf de los términos de la pregunta que el pasaje contiene). Se aplica a los 30 mejores del índice con título, antes de votar el capítulo, y a los 90 mejores del índice de texto, antes de elegir el pasaje. El umbral para callar sigue mirando el coseno puro, así que callar no cambia.
+
+Seis libros (inglés, francés, portugués, italiano, español y alemán), 300 preguntas generadas por libro (1.800), con dos palabras corrientes de ruido por pregunta:
+
+| Peso | cap 1° | cap 3° | clave |
+|---|---|---|---|
+| 0 (antes) | 59 % | 85 % | 56 % |
+| 1 | 69 % | 89 % | 67 % |
+| 2 | 72 % | 90 % | 71 % |
+| **4 (elegido)** | **75 %** | **91 %** | **74 %** |
+| 8 | 77 % | 91 % | 76 % |
+| 16 | 78 % | 91 % | 77 % |
+
+- **Sin ruido** (las palabras de la pregunta salen todas del pasaje, lo que favorece la cobertura): de 68 % a 85 % en el capítulo a la primera.
+- **Cuántos candidatos:** con 15, 30 o 60 el resultado es el mismo (75 %).
+- **Chino** (*紅樓夢*, 300 preguntas con ruido, 51 capítulos): de 38 % a 56 % en el capítulo a la primera, de 72 % a 83 % entre los tres primeros.
+- **Preguntas escritas a mano** (54, seis libros): el capítulo a la primera queda igual (32 de 54 contra 33) y el pasaje correcto sube de 26 a 28. Con tan pocas no se distingue de ruido, pero tampoco hay señal de que ayude.
+- **Por qué 4:** pesos mayores siguen subiendo con las preguntas generadas, pero cada paso rinde menos y no hay forma de comprobar que sigan ayudando con preguntas de verdad.
+
 ## Qué sigue
 
-Con las preguntas generadas ya se pueden probar cambios de ranking (reordenar por cobertura y proximidad, realimentación de pseudo-relevancia, el voto del capítulo, el umbral para callar). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura ya está; quedan la proximidad entre las palabras, la realimentación de pseudo-relevancia, el voto del capítulo y el umbral relativo para callar (hoy callan 83 % de las preguntas sin respuesta en inglés, francés y español). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.

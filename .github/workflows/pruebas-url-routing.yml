@@ -33,8 +33,6 @@ jobs:
     name: url-routing / PHP ${{ matrix.php-version }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    # PHP 8.5 es el de Ubuntu 26.04: se prueba, pero no bloquea hasta ver qué avisa (ver 02-PENDIENTES.md).
-    continue-on-error: ${{ matrix.php-version == '8.5' }}
     defaults:
       run:
         working-directory: url-routing

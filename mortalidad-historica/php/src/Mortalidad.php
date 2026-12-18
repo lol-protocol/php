@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace MortalidadHistorica;
 
-require_once __DIR__ . '/Csv.php';
 require_once __DIR__ . '/Modelo.php';
+require_once __DIR__ . '/Tablas.php';
 
 use InvalidArgumentException;
 use RuntimeException;
@@ -35,19 +35,7 @@ final class Mortalidad
 
     private const ORDEN_CONFIANZA = ['alta' => 0, 'media' => 1, 'baja' => 2];
 
-    /** @var array<string, list<array<string, string>>> */
-    private array $csv = [];
-
-    /** @var array<string, list<array{int, int, float, float|null, array{float, float}|null}>>|null [desde, hasta, esperanza, supervivencia, banda] por «país|sexo|edad» */
-    private ?array $periodosDeEsperanza = null;
-
-    /** @var array<int, array{int, int}>|null [totales, viruela] por año */
-    private ?array $muertesDeLondres = null;
-
-    /** @var list<array{int, float, float}>|null [año, natalidad, mortalidad] de Inglaterra, en orden */
-    private ?array $tasasDeInglaterra = null;
-
-    private string $carpetaDeDatos;
+    private Tablas $tablas;
 
     private ?Modelo $modelo = null;
 
@@ -57,7 +45,7 @@ final class Mortalidad
     /** @param string|null $carpetaDeDatos Carpeta con los CSV; por omisión, la datos/ del proyecto. */
     public function __construct(?string $carpetaDeDatos = null)
     {
-        $this->carpetaDeDatos = $carpetaDeDatos ?? __DIR__ . '/../../datos';
+        $this->tablas = new Tablas($carpetaDeDatos ?? __DIR__ . '/../../datos');
         if (!extension_loaded('intl') || !extension_loaded('mbstring')) {
             throw new RuntimeException('Mortalidad necesita las extensiones intl y mbstring.');
         }
@@ -93,12 +81,12 @@ final class Mortalidad
             throw new InvalidArgumentException("idioma «{$idioma}»: debe ser un código ISO 639-3 de " . implode(', ', self::IDIOMAS));
         }
         $modernas = [];
-        foreach ($this->filas('causas_modernas') as $c) {
+        foreach ($this->tablas->filas('causas_modernas') as $c) {
             $modernas[$c['id']] = $c;
         }
         $clave = self::normalizar($termino);
         $encontradas = [];
-        foreach ($this->filas('causas_historicas') as $f) {
+        foreach ($this->tablas->filas('causas_historicas') as $f) {
             if ($f['idioma'] === $idioma && self::normalizar($f['termino']) === $clave) {
                 $m = $modernas[$f['causa_id']];
                 $encontradas[] = [
@@ -118,7 +106,7 @@ final class Mortalidad
     /** Región (África, América, Asia, Europa u Oceanía) de un país por su ISO alfa-2, o null si no está. */
     public function regionDe(string $pais): ?string
     {
-        foreach ($this->filas('paises') as $f) {
+        foreach ($this->tablas->filas('paises') as $f) {
             if ($f['codigo'] === $pais) {
                 return $f['region'];
             }
@@ -147,7 +135,7 @@ final class Mortalidad
             }
         }
         $resultado = [];
-        foreach ($this->filas('epidemias') as $f) {
+        foreach ($this->tablas->filas('epidemias') as $f) {
             $desde = (int) $f['desde'];
             $hasta = $f['hasta'] === '' ? null : (int) $f['hasta'];
             $regiones = explode(';', $f['regiones']);
@@ -175,7 +163,7 @@ final class Mortalidad
      */
     public function hitosDe(string $codigo): array
     {
-        $hitos = array_values(array_filter($this->filas('hitos_registro'), fn (array $f): bool => $f['codigo'] === $codigo));
+        $hitos = array_values(array_filter($this->tablas->filas('hitos_registro'), fn (array $f): bool => $f['codigo'] === $codigo));
         usort($hitos, fn (array $a, array $b): int => (int) $a['desde'] <=> (int) $b['desde']);
 
         return $hitos;
@@ -219,7 +207,7 @@ final class Mortalidad
      */
     public function muertesLondres(int $anio): ?array
     {
-        $m = $this->londres()[$anio] ?? null;
+        $m = $this->tablas->londres()[$anio] ?? null;
 
         return $m === null ? null : ['totales' => $m[0], 'viruela' => $m[1]];
     }
@@ -230,7 +218,7 @@ final class Mortalidad
      */
     public function excesoDeMuertesLondres(int $anio, int $ventana = 5): ?float
     {
-        $serie = $this->londres();
+        $serie = $this->tablas->londres();
         if (!isset($serie[$anio])) {
             return null;
         }
@@ -253,7 +241,7 @@ final class Mortalidad
      */
     public function tasasInglaterra(int $anio): ?array
     {
-        foreach ($this->inglaterra() as [$a, $natalidad, $mortalidad]) {
+        foreach ($this->tablas->inglaterra() as [$a, $natalidad, $mortalidad]) {
             if ($a === $anio) {
                 return ['natalidad' => $natalidad, 'mortalidad' => $mortalidad];
             }
@@ -268,7 +256,7 @@ final class Mortalidad
      */
     public function excesoDeMortalidadInglaterra(int $anio, int $vecinos = 2): ?float
     {
-        $serie = $this->inglaterra();
+        $serie = $this->tablas->inglaterra();
         $indice = null;
         foreach ($serie as $i => [$a]) {
             if ($a === $anio) {
@@ -297,7 +285,7 @@ final class Mortalidad
     public function aniosDeMortalidadAnormalInglaterra(float $umbral = 1.15): array
     {
         $resultado = [];
-        foreach ($this->inglaterra() as [$a]) {
+        foreach ($this->tablas->inglaterra() as [$a]) {
             $exceso = $this->excesoDeMortalidadInglaterra($a);
             if ($exceso !== null && $exceso >= $umbral) {
                 $resultado[] = ['anio' => $a, 'exceso' => $exceso];
@@ -420,10 +408,10 @@ final class Mortalidad
     private function perfil(string $codigo, int $anio, string $sexo): ?array
     {
         self::comprobarSexo($sexo);
-        $this->indiceDeEsperanza();
+        $periodos = $this->tablas->periodosDeEsperanza();
         $desde = null;
         $e0 = null;
-        foreach ($this->periodosDeEsperanza["$codigo|$sexo|0"] ?? [] as [$d, $h, $esperanza]) {
+        foreach ($periodos["$codigo|$sexo|0"] ?? [] as [$d, $h, $esperanza]) {
             if ($d <= $anio && $anio <= $h) {
                 $desde = $d;
                 $e0 = $esperanza;
@@ -436,82 +424,30 @@ final class Mortalidad
         $clave = "$codigo|$sexo|$desde";
         if (!array_key_exists($clave, $this->perfiles)) {
             $l5 = null;
-            foreach ($this->periodosDeEsperanza["$codigo|T|5"] ?? [] as [$d, , , $supervivencia]) {
+            foreach ($periodos["$codigo|T|5"] ?? [] as [$d, , , $supervivencia]) {
                 if ($d === $desde) {
                     $l5 = $supervivencia;
                     break;
                 }
             }
-            $this->modelo ??= new Modelo($this->carpetaDeDatos);
+            $this->modelo ??= new Modelo($this->tablas->carpetaDeDatos);
             $this->perfiles[$clave] = $l5 === null ? null : $this->modelo->perfil((1 - $l5) * 1000, $e0, $sexo);
         }
 
         return $this->perfiles[$clave];
     }
 
-    private function indiceDeEsperanza(): void
-    {
-        if ($this->periodosDeEsperanza === null) {
-            $this->periodosDeEsperanza = [];
-            foreach ($this->filas('esperanza_vida') as $f) {
-                $clave = $f['codigo'] . '|' . $f['sexo'] . '|' . (int) $f['edad'];
-                $this->periodosDeEsperanza[$clave][] = [
-                    (int) $f['desde'], (int) $f['hasta'], (float) $f['esperanza_restante'],
-                    $f['supervivencia_hasta_edad'] === '' ? null : (float) $f['supervivencia_hasta_edad'],
-                    $f['incertidumbre_baja'] === '' ? null : [(float) $f['incertidumbre_baja'], (float) $f['incertidumbre_alta']],
-                ];
-            }
-        }
-    }
-
     /** @return array{float, float|null, array{float, float}|null}|null */
     private function periodoQueCubre(string $codigo, int $anio, int $edad, string $sexo): ?array
     {
         self::comprobarSexo($sexo);
-        $this->indiceDeEsperanza();
-        foreach ($this->periodosDeEsperanza["$codigo|$sexo|$edad"] ?? [] as [$desde, $hasta, $esperanza, $supervivencia, $banda]) {
+        $periodos = $this->tablas->periodosDeEsperanza();
+        foreach ($periodos["$codigo|$sexo|$edad"] ?? [] as [$desde, $hasta, $esperanza, $supervivencia, $banda]) {
             if ($desde <= $anio && $anio <= $hasta) {
                 return [$esperanza, $supervivencia, $banda];
             }
         }
 
         return null;
-    }
-
-    /** @return array<int, array{0: int, 1: int}> */
-    private function londres(): array
-    {
-        if ($this->muertesDeLondres === null) {
-            $this->muertesDeLondres = [];
-            foreach ($this->filas('londres_muertes') as $f) {
-                $this->muertesDeLondres[(int) $f['anio']] = [(int) $f['muertes_totales'], (int) $f['muertes_viruela']];
-            }
-        }
-
-        return $this->muertesDeLondres;
-    }
-
-    /** @return list<array{int, float, float}> */
-    private function inglaterra(): array
-    {
-        if ($this->tasasDeInglaterra === null) {
-            $this->tasasDeInglaterra = [];
-            foreach ($this->filas('inglaterra_tasas') as $f) {
-                $this->tasasDeInglaterra[] = [(int) $f['anio'], (float) $f['natalidad'], (float) $f['mortalidad']];
-            }
-        }
-
-        return $this->tasasDeInglaterra;
-    }
-
-    /** @return list<array<string, string>> Las filas de datos/<nombre>.csv, como arrays asociativos. */
-    private function filas(string $nombre): array
-    {
-        if (isset($this->csv[$nombre])) {
-            return $this->csv[$nombre];
-        }
-        $filas = Csv::filas("{$this->carpetaDeDatos}/$nombre.csv");
-
-        return $this->csv[$nombre] = $filas;
     }
 }

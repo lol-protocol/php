@@ -1,9 +1,7 @@
 """Lectores de las fuentes descargadas: Riley, Our World in Data, Gapminder y los coeficientes del modelo."""
-import csv
-from pathlib import Path
 import leer_rda
 import modelo
-from comun import exportados
+from comun import leer_csv
 from preparar_alias import ALIAS_GAPMINDER, ALIAS_OWID, OMITIDOS_GAPMINDER, OMITIDOS_OWID
 from preparar_bandas import _atributos
 from preparar_constantes import REGIONES_DE_RILEY
@@ -15,7 +13,7 @@ def _leer_serie(ruta, claves, omitidos, columna_entidad, columna_anio, columna_v
     `claves` traduce la entidad a su alfa-2; las de `omitidos` se saltan, y una que no esté en ninguno de los dos
     detiene la lectura (`que_falta` completa el mensaje): un país nuevo no se pierde en silencio."""
     series, desconocidos = {}, set()
-    for f in _filas(ruta):
+    for f in leer_csv(ruta)[1]:
         entidad = f[columna_entidad]
         if entidad in omitidos:
             continue
@@ -55,16 +53,11 @@ def leer_riley_regiones(ruta):
     coherencia»: no es una medición de esa década, sino el promedio de las estimaciones de los países de la región
     antes de que empezara su transición."""
     series = {}
-    for f in _filas(ruta):
+    for f in leer_csv(ruta)[1]:
         region = REGIONES_DE_RILEY.get(f["Entity"])
         if region and f["Life expectancy"] != "" and int(f["Year"]) < 1800:
             series.setdefault(f"R:{region}", {})[int(f["Year"])] = float(f["Life expectancy"])
     return series
-
-
-def _filas(ruta):
-    with Path(ruta).open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
 
 
 def _alfa2_por_nombre(codigos):
@@ -86,7 +79,3 @@ def leer_coeficientes(ruta, sexo, nombre_objeto):
     if any(len(columnas[c]) != len(modelo.EDADES) for c in ("ax", "bx", "cx", "vx")):
         raise SystemExit("el .rda no tiene los 24 grupos de edad esperados")
     return filas
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

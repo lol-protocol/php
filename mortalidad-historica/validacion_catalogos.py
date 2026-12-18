@@ -1,6 +1,5 @@
 """Validación de los catálogos: países, causas y hitos del registro civil."""
 from comun import (
-    exportados,
     CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, escritura_coherente, RE_CIE10, RE_MONDO, RE_PAIS,
     REGIONES,
 )
@@ -98,7 +97,3 @@ def validar_hitos(error, paises):
         clave = (f["codigo"], f["tipo"])
         _sin_repetir("hitos_registro", i, error, clave, vistos, clave)
     return filas
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

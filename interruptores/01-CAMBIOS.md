@@ -8,3 +8,11 @@ Todo es de la carpeta `interruptores/`.
 - ✅ C4 · `README.md` · la «Estructura» nombra `src/RegistroJsonl.php`, `src/Ip.php` y `phpstan.neon.dist`.
 - ➖ Sin cambios: D1 a D4 (no se pidieron). Sin verificar: PHP 8.5 (Ubuntu 26.04); la CI prueba 8.1, 8.3 y 8.4.
 - 🧪 160 pruebas y 49 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores, enlaces `.md` sin rotos.
+
+## 🧽 Segundo pulido
+- ✅ C1 · `src/Interruptores.php`, `src/Escenas.php`, `src/Programados.php`, `src/RegistroJsonl.php`, `src/Usuarios.php` · `var/` se crea con `0770` (antes `0775`) y `estado.json`, `ultima-escena.json`, `programados.json`, los registros y los `.lock` quedan `0660` (antes `0644`): «otros» ya no los lee. Se mantiene el grupo con escritura para que un cron de otro usuario del mismo grupo siga funcionando. Prueba nueva (161).
+- ✅ D2 · `00-CONTEXTO_IA.md` · stack, arquitectura, decisiones, variables y comandos.
+- ✅ D4 · `02-PENDIENTES.md` · lo que queda, con prioridad.
+- ✅ `README.md` · «Estructura» nombra los tres documentos y las pruebas pasan a 161.
+- ➖ Sin hacer: D1 y D3 (faltan los pasos de Windows y cómo se despliega el panel).
+- 🧪 161 pruebas con `umask` 022 y 000, 49 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.

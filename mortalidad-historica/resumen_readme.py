@@ -1,6 +1,6 @@
 """El bloque «Resumen» del README: las cifras que cambian con los datos."""
 from collections import Counter
-from comun import IDIOMAS, exportados
+from comun import IDIOMAS
 from revisiones_md import estado_de_revision
 
 
@@ -8,6 +8,11 @@ INICIO_RESUMEN = "<!-- resumen: lo escribe generar_tabla.py; no editar a mano --
 
 
 FIN_RESUMEN = "<!-- fin del resumen -->"
+
+
+def _rango(filas):
+    """« (1629-1902).» de unas filas con `anio`, o «.» si no hay ninguna."""
+    return f" ({filas[0]['anio']}-{filas[-1]['anio']})." if filas else "."
 
 
 def resumen(datos):
@@ -32,9 +37,9 @@ def resumen(datos):
         f"**Hitos de registro civil:** {len(datos['hitos_registro'])}. "
         f"**Países:** {len(datos['paises'])}.",
         f"- **Muertes en Londres:** {len(datos['londres_muertes'])} años"
-        + (f" ({datos['londres_muertes'][0]['anio']}-{datos['londres_muertes'][-1]['anio']})." if datos["londres_muertes"] else "."),
+        + _rango(datos["londres_muertes"]),
         f"- **Tasas de Inglaterra y Gales:** {len(datos['inglaterra_tasas'])} registros"
-        + (f" ({datos['inglaterra_tasas'][0]['anio']}-{datos['inglaterra_tasas'][-1]['anio']})." if datos["inglaterra_tasas"] else "."),
+        + _rango(datos["inglaterra_tasas"]),
         f"- **Esperanza de vida:** {len(ev)} filas"
         + (f" ({len({f['codigo'] for f in ev})} países o regiones)." if ev else " (todavía sin datos)."),
         f"- **Filas verificadas contra su fuente:** {estados['verificado']} de {sum(estados.values())}.",
@@ -49,7 +54,3 @@ def con_resumen(readme, datos):
     antes, resto = readme.split(INICIO_RESUMEN, 1)
     _, despues = resto.split(FIN_RESUMEN, 1)
     return antes + resumen(datos) + despues
-
-
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = exportados(globals(), __name__)

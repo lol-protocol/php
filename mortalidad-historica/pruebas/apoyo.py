@@ -20,7 +20,13 @@ import validacion_series
 import vista_html
 import leer_rda
 import modelo
-import preparar_datos as pd
+import preparar_alias
+import preparar_bandas
+import preparar_constantes
+import preparar_construir
+import preparar_historicos
+import preparar_lectores
+import preparar_series
 
 
 

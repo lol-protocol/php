@@ -22,7 +22,7 @@ La descripción funcional y el uso están en el [README](../README.md); los diag
 - CLI `bin/phonedir`: `import`, `search`, `stats`, `link`, `catalog list`, `catalog show`.
 
 ### Ports (`ports/`)
-- `ports/python/phone_directory_parser.py` y `ports/java/PhoneDirectoryParser.java`: parser multi-idioma,
+- `ports/python/phone_directory_parser/` (un paquete, un módulo por pieza) y `ports/java/PhoneDirectoryParser.java`: parser multi-idioma,
   nombres, ubicación y catálogo con las mismas reglas de nombres y detección de idioma que el PHP.
 - El parser de los dos sigue al de PHP: pasan el mismo conjunto de evaluación (`tests/fixtures/parser-evaluation.json`),
   con el formato de una entrada por línea y las empresas como entradas `juridical`.
