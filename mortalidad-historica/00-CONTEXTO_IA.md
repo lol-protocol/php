@@ -1,0 +1,31 @@
+# Contexto para otra IA: mortalidad-historica
+
+Carpeta de un monorepo (`lol-protocol/php`). Lee antes el `CLAUDE.md` de la raíz: manda sobre este archivo. Se responde y documenta en español.
+
+## Qué es
+Datos y consultas sobre esperanza de vida (1800-2009 por país, década, sexo y edad), epidemias, un glosario de causas de defunción históricas en 20 idiomas (ISO 639-3), series de Londres (1629-1902) y de Inglaterra y Gales (1541-2015), hereditarias y registro civil. **Solo estadística y vocabulario: nunca datos de personas reales** ni funciones que reciban una persona (ver `PRIVACIDAD.md`).
+
+## Stack
+- Python 3.10+ solo con biblioteca estándar (`*.py` en la raíz de la carpeta) y `pruebas/` con unittest.
+- Port a PHP 8.1+ (`php/src/`, necesita intl y mbstring) y a JavaScript (`js/mortalidad.js`, UMD).
+- Sin dependencias externas ni Composer.
+
+## Arquitectura
+- Datos en `datos/*.csv`; `preparar_*.py` los arma desde fuentes fijadas por SHA-256 (`fuentes.sha256`, `descargar_fuentes.py`).
+- `validacion*.py` valida los CSV; `consultas_*.py` (fachada `consultas.py`) son las consultas; `textos.py` los ayudantes de texto; `comun.py` constantes y lectura de CSV; `modelo.py` el modelo log-cuadrático.
+- Lo generado (`por-idioma/`, `epidemias.md`, `revisiones.md`, `vista.html`, `datos/vectores.json`, el «Resumen» del README) lo escribe `generar_tabla.py` y `--comprobar` falla si no está al día. No se edita a mano.
+- `datos/vectores.json` lo genera Python y PHP y JS se prueban contra él: **si cambias una consulta, regenera y sigue el cambio** en la clase de `php/src/` que le corresponde (`Mortalidad.php` solo delega en `Catalogos`, `Esperanza`, `Perfiles` y `Series`) y en `js/mortalidad.js`.
+- `vista.html` = `vista_plantilla.html` + `js/mortalidad.js` + `js/vista.js` + tablas + idiomas (`vista_html.py`).
+
+## Decisiones que no se cambian sin preguntar
+- Códigos de idioma ISO 639-3 de tres letras.
+- Sin revisión de hablantes nativos del glosario; no se tocan términos étnicos, religiosos ni de discapacidad.
+- No se borra código sin uso: se marca `@deprecated`.
+- Los PR van en borrador y los fusiona la persona.
+
+## Comandos
+- `python3 generar_tabla.py --comprobar` · `python3 -m unittest pruebas`
+- `php php/pruebas/ejecutar.php` · desde `php/`: `phpstan analyse` (nivel max)
+- `node --test 'js/*.test.js'`
+- `python3 descargar_fuentes.py --destino <carpeta> --rehacer` (necesita red y `Listado-paises/` al lado)
+- `despliegue/desplegar-vps.sh [--aplicar]`: copia al VPS (simula sin argumentos).

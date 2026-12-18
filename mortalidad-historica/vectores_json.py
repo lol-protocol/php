@@ -1,6 +1,6 @@
 """datos/vectores.json: los casos que prueban los ports a PHP y a JS contra consultas.py."""
 import consultas
-from comun import huella
+from textos import huella
 
 SEXOS_DE_PRUEBA = ("T", "F", "M")
 

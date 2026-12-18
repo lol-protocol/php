@@ -31,6 +31,9 @@ class BioTopicsTest extends TestCase
             'origen' => ['spa', 'Soy mapuche', 'dato sensible (origen étnico)'],
             'de origen' => ['spa', 'Chilena de origen árabe', 'dato sensible (origen étnico)'],
             'orientación' => ['spa', 'Soy gay', 'dato sensible (orientación sexual)'],
+            'religión, cristiana con artículo' => ['spa', 'Soy una cristiana comprometida', 'dato sensible (religión)'],
+            'religión, cristiano practicante' => ['spa', 'Soy cristiano practicante', 'dato sensible (religión)'],
+            'religion, a christian' => ['eng', 'I am a Christian', 'sensitive data (religion)'],
             'health' => ['eng', 'I have cancer', 'sensitive data (health)'],
             'health, I\'m' => ['eng', "I'm bipolar", 'sensitive data (health)'],
             'health, survivor' => ['eng', 'Cancer survivor and archivist', 'sensitive data (health)'],
@@ -68,5 +71,29 @@ class BioTopicsTest extends TestCase
             $this->assertNotSame('reject', $result->getDecision(), $text);
             $this->assertNotContains('high', array_column($result->getMatches(), 'severity'), $text);
         }
+    }
+
+    /**
+     * «Cristiana» y «Christian» también son nombres: sin artículo ni otra marca no se sabe si es religión,
+     * y el texto plegado no distingue mayúsculas, así que no se marca (el filtro revisa, no acusa).
+     *
+     * @return array<string,array{string,string}>
+     */
+    public static function namesNotReligion(): array
+    {
+        return [
+            'spa nombre' => ['spa', 'Hola, soy Cristiana, de Valparaíso'],
+            'spa nombre masculino' => ['spa', 'Soy Cristian y vivo en Temuco'],
+            'eng name' => ['eng', "Hi, I'm Christian from Berlin"],
+            'eng name, am' => ['eng', 'I am Christian, a designer'],
+        ];
+    }
+
+    #[DataProvider('namesNotReligion')]
+    public function testBioModeDoesNotTakeAFirstNameForAReligion(string $language, string $text): void
+    {
+        $result = ChatLineReviewer::create(Paths::config(), $language, 'bio-topics')->review($text);
+
+        $this->assertSame('approve', $result->getDecision(), $text);
     }
 }

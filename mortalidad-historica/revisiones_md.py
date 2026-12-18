@@ -1,6 +1,7 @@
 """El informe revisiones.md y el estado de revisión de cada idioma."""
 from collections import Counter
-from comun import ENCABEZADO_GENERADO, IDIOMAS, huella
+from comun import ENCABEZADO_GENERADO, IDIOMAS
+from textos import huella
 
 
 def estado_de_revision(datos):

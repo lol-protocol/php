@@ -269,7 +269,10 @@
     $('lista-borrar').addEventListener('click', function () {
       const l = lista();
       if (!raiz.confirm('¿Borrar la lista «' + l.nombre + '»?')) return;
-      if (reproduccion && reproduccion.lista === l.id) reproduccion = null;
+      if (reproduccion && reproduccion.lista === l.id) {
+        reproduccion = null;
+        $('lista-estado').textContent = '';
+      }
       datos.listas = datos.listas.filter(function (x) { return x.id !== l.id; });
       listaActual = datos.listas.length ? datos.listas[0].id : null;
       guardar();
@@ -306,33 +309,47 @@
       return t;
     }
 
-    /** Pasa al siguiente elemento que se pueda tocar; si no queda ninguno, termina la lista. */
+    /**
+     * Pasa al siguiente elemento que se pueda tocar; si no queda ninguno, termina la lista.
+     * Durante un await pueden pararla o empezar otra: `mia` es la reproducción que esta llamada
+     * atiende, y si `reproduccion` ya es otra (o ninguna) se suelta sin tocar nada.
+     */
     async function avanzar() {
-      if (!reproduccion || reproduccion.ocupado) return;
-      reproduccion.ocupado = true;
+      const mia = reproduccion;
+      if (!mia || mia.ocupado) return;
+      mia.ocupado = true;
       try {
-        const l = datos.listas.find(function (x) { return x.id === reproduccion.lista; });
+        const l = datos.listas.find(function (x) { return x.id === mia.lista; });
         let saltados = 0;
         for (let intento = 0; l && intento <= l.items.length; intento++) {
-          const i = S.siguiente(l, reproduccion.rep, Math.random);
+          const i = S.siguiente(l, mia.rep, Math.random);
           if (i === null) break;
           const r = resolver(l)[i];
           if (!r.ok) {
             saltados++;
             continue;
           }
-          reproduccion.indice = i;
-          reproduccion.midiId = null;
-          reproduccion.hasta = null;
-          if (r.favorito) {
-            await tocarConfiguracion(r.favorito, r.favorito.nombre);
-            if (!reproduccion) return; // la pararon mientras arrancaba
-            reproduccion.hasta = estado.ctx.currentTime + r.minutos * 60;
-          } else {
-            reproduccion.midiId = r.cancion.id;
-            const c = estado.canciones.find(function (x) { return x.id === r.cancion.id; });
-            await app.tocarMidi(c);
-            if (!reproduccion) return;
+          mia.indice = i;
+          mia.midiId = null;
+          mia.hasta = null;
+          try {
+            if (r.favorito) {
+              await tocarConfiguracion(r.favorito, r.favorito.nombre);
+              if (reproduccion !== mia) return; // la pararon (o empezaron otra) mientras arrancaba
+              mia.hasta = estado.ctx.currentTime + r.minutos * 60;
+            } else {
+              mia.midiId = r.cancion.id;
+              const c = estado.canciones.find(function (x) { return x.id === r.cancion.id; });
+              await app.tocarMidi(c);
+              if (reproduccion !== mia) return;
+            }
+          } catch (err) {
+            // no arrancó: se salta al siguiente en vez de dejar la lista parada en este
+            if (reproduccion !== mia) return;
+            mia.midiId = null;
+            mia.hasta = null;
+            saltados++;
+            continue;
           }
           if (saltados) app.avisar(saltados + ' elemento(s) de la lista no se pudieron tocar y se saltaron.');
           pintarListas();
@@ -340,6 +357,7 @@
           return;
         }
         // se acabó la lista (o no había nada que tocar)
+        if (reproduccion !== mia) return;
         const termino = l && l.items.length ? 'La lista terminó; sigue la música infinita.' : 'La lista está vacía.';
         reproduccion = null;
         // si el último fue un MIDI, la música infinita se reanuda (el gancho ya no está de por medio)
@@ -348,7 +366,7 @@
         pintarListas();
         $('lista-estado').textContent = '';
       } finally {
-        if (reproduccion) reproduccion.ocupado = false;
+        mia.ocupado = false;
       }
     }
 

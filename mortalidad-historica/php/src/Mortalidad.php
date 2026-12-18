@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace MortalidadHistorica;
 
-require_once __DIR__ . '/Modelo.php';
+require_once __DIR__ . '/Catalogos.php';
+require_once __DIR__ . '/Esperanza.php';
+require_once __DIR__ . '/Perfiles.php';
+require_once __DIR__ . '/Series.php';
 require_once __DIR__ . '/Tablas.php';
 
-use InvalidArgumentException;
 use RuntimeException;
 
 /**
@@ -21,52 +23,46 @@ use RuntimeException;
  * Necesita las extensiones mbstring e intl (para plegar mayúsculas y quitar tildes). Una instancia lee cada CSV
  * una vez y lo guarda; como las consultas de Python, lanza InvalidArgumentException ante una entrada no válida
  * (TypeError si el tipo es otro, con strict_types).
+ *
+ * Es la fachada: cada consulta la hace una clase interna, una por módulo de consultas*.py (Catalogos,
+ * Esperanza, Perfiles y Series), que comparten la caché de CSV de Tablas.
  */
 final class Mortalidad
 {
-    public const IDIOMAS = [
-        'spa', 'eng', 'por', 'fra', 'ita', 'deu', 'lat', 'nld', 'swe', 'dan',
-        'pol', 'rus', 'ukr', 'ces', 'ell', 'tur', 'ara', 'heb', 'zho', 'jpn',
-    ];
+    public const IDIOMAS = Catalogos::IDIOMAS;
 
-    public const REGIONES = ['África', 'América', 'Asia', 'Europa', 'Oceanía'];
+    public const REGIONES = Catalogos::REGIONES;
 
-    public const SEXOS = ['M', 'F', 'T'];
+    public const SEXOS = Esperanza::SEXOS;
 
-    private const ORDEN_CONFIANZA = ['alta' => 0, 'media' => 1, 'baja' => 2];
+    private Catalogos $catalogos;
 
-    private Tablas $tablas;
+    private Esperanza $esperanza;
 
-    private ?Modelo $modelo = null;
+    private Perfiles $perfiles;
 
-    /** @var array<string, array{list<float>, list<float>}|null> */
-    private array $perfiles = [];
+    private Series $series;
 
     /** @param string|null $carpetaDeDatos Carpeta con los CSV; por omisión, la datos/ del proyecto. */
     public function __construct(?string $carpetaDeDatos = null)
     {
-        $this->tablas = new Tablas($carpetaDeDatos ?? __DIR__ . '/../../datos');
+        $tablas = new Tablas($carpetaDeDatos ?? __DIR__ . '/../../datos');
         if (!extension_loaded('intl') || !extension_loaded('mbstring')) {
             throw new RuntimeException('Mortalidad necesita las extensiones intl y mbstring.');
         }
+        $this->catalogos = new Catalogos($tablas);
+        $this->esperanza = new Esperanza($tablas);
+        $this->perfiles = new Perfiles($tablas);
+        $this->series = new Series($tablas);
     }
 
     /**
      * Forma para comparar términos: sin tildes ni diacríticos, en minúsculas y con espacios simples. Es la
-     * misma que `normalizar` de comun.py.
+     * misma que `normalizar` de textos.py.
      */
     public static function normalizar(string $texto): string
     {
-        $plegado = mb_convert_case($texto, MB_CASE_FOLD, 'UTF-8');
-        $descompuesto = \Normalizer::normalize($plegado, \Normalizer::FORM_D);
-        if ($descompuesto === false) {
-            throw new InvalidArgumentException('El texto no es UTF-8 válido.');
-        }
-        $sinMarcas = preg_replace('/\p{Mn}/u', '', $descompuesto);
-        $compuesto = \Normalizer::normalize($sinMarcas ?? '', \Normalizer::FORM_C);
-        $palabras = preg_split('/\s+/u', (string) $compuesto, -1, PREG_SPLIT_NO_EMPTY);
-
-        return implode(' ', $palabras === false ? [] : $palabras);
+        return Catalogos::normalizar($texto);
     }
 
     /**
@@ -77,42 +73,13 @@ final class Mortalidad
      */
     public function causaModerna(string $termino, string $idioma): array
     {
-        if (!in_array($idioma, self::IDIOMAS, true)) {
-            throw new InvalidArgumentException("idioma «{$idioma}»: debe ser un código ISO 639-3 de " . implode(', ', self::IDIOMAS));
-        }
-        $modernas = [];
-        foreach ($this->tablas->filas('causas_modernas') as $c) {
-            $modernas[$c['id']] = $c;
-        }
-        $clave = self::normalizar($termino);
-        $encontradas = [];
-        foreach ($this->tablas->filas('causas_historicas') as $f) {
-            if ($f['idioma'] === $idioma && self::normalizar($f['termino']) === $clave) {
-                $m = $modernas[$f['causa_id']];
-                $encontradas[] = [
-                    'causa_id' => $f['causa_id'],
-                    'nombre' => $m['nombre_spa'],
-                    'cie10' => explode(';', $m['cie10']),
-                    'confianza' => $f['confianza'],
-                    'nota' => $f['nota'],
-                ];
-            }
-        }
-        usort($encontradas, fn (array $a, array $b): int => [self::ORDEN_CONFIANZA[$a['confianza']], $a['nombre']] <=> [self::ORDEN_CONFIANZA[$b['confianza']], $b['nombre']]);
-
-        return $encontradas;
+        return $this->catalogos->causaModerna($termino, $idioma);
     }
 
     /** Región (África, América, Asia, Europa u Oceanía) de un país por su ISO alfa-2, o null si no está. */
     public function regionDe(string $pais): ?string
     {
-        foreach ($this->tablas->filas('paises') as $f) {
-            if ($f['codigo'] === $pais) {
-                return $f['region'];
-            }
-        }
-
-        return null;
+        return $this->catalogos->regionDe($pais);
     }
 
     /**
@@ -124,36 +91,7 @@ final class Mortalidad
      */
     public function epidemiasEn(int $anio, ?string $region = null, ?string $pais = null): array
     {
-        if ($region !== null && !in_array($region, self::REGIONES, true)) {
-            throw new InvalidArgumentException("región «{$region}»: debe ser una de " . implode(', ', self::REGIONES));
-        }
-        $regionDelPais = null;
-        if ($pais !== null) {
-            $regionDelPais = $this->regionDe($pais);
-            if ($regionDelPais === null) {
-                throw new InvalidArgumentException("país «{$pais}»: no está en paises.csv (ISO alfa-2 en mayúsculas)");
-            }
-        }
-        $resultado = [];
-        foreach ($this->tablas->filas('epidemias') as $f) {
-            $desde = (int) $f['desde'];
-            $hasta = $f['hasta'] === '' ? null : (int) $f['hasta'];
-            $regiones = explode(';', $f['regiones']);
-            $paises = array_values(array_filter(explode(';', $f['paises']), fn (string $c): bool => $c !== ''));
-            if (!($desde <= $anio && ($hasta === null || $anio <= $hasta))) {
-                continue;
-            }
-            if ($region !== null && !in_array($region, $regiones, true)) {
-                continue;
-            }
-            if ($pais !== null && !(in_array($pais, $paises, true) || ($paises === [] && in_array($regionDelPais, $regiones, true)))) {
-                continue;
-            }
-            $resultado[] = ['regiones' => $regiones, 'paises' => $paises] + $f;
-        }
-        usort($resultado, fn (array $a, array $b): int => [(int) $a['desde'], $a['id']] <=> [(int) $b['desde'], $b['id']]);
-
-        return $resultado;
+        return $this->catalogos->epidemiasEn($anio, $region, $pais);
     }
 
     /**
@@ -163,10 +101,7 @@ final class Mortalidad
      */
     public function hitosDe(string $codigo): array
     {
-        $hitos = array_values(array_filter($this->tablas->filas('hitos_registro'), fn (array $f): bool => $f['codigo'] === $codigo));
-        usort($hitos, fn (array $a, array $b): int => (int) $a['desde'] <=> (int) $b['desde']);
-
-        return $hitos;
+        return $this->catalogos->hitosDe($codigo);
     }
 
     /**
@@ -178,7 +113,7 @@ final class Mortalidad
      */
     public function esperanzaRestante(string $codigo, int $anio, int $edad = 0, string $sexo = 'T'): ?float
     {
-        return $this->periodoQueCubre($codigo, $anio, $edad, $sexo)[0] ?? null;
+        return $this->esperanza->esperanzaRestante($codigo, $anio, $edad, $sexo);
     }
 
     /**
@@ -190,13 +125,13 @@ final class Mortalidad
      */
     public function bandaEsperanza(string $codigo, int $anio, int $edad = 0, string $sexo = 'T'): ?array
     {
-        return $this->periodoQueCubre($codigo, $anio, $edad, $sexo)[2] ?? null;
+        return $this->esperanza->bandaEsperanza($codigo, $anio, $edad, $sexo);
     }
 
     /** Probabilidad de llegar con vida a esa edad (de 0 a 1), en la década que contiene `$anio`; se guarda desde la edad 5. */
     public function supervivencia(string $codigo, int $anio, int $edad = 5, string $sexo = 'T'): ?float
     {
-        return $this->periodoQueCubre($codigo, $anio, $edad, $sexo)[1] ?? null;
+        return $this->esperanza->supervivencia($codigo, $anio, $edad, $sexo);
     }
 
     /**
@@ -207,9 +142,7 @@ final class Mortalidad
      */
     public function muertesLondres(int $anio): ?array
     {
-        $m = $this->tablas->londres()[$anio] ?? null;
-
-        return $m === null ? null : ['totales' => $m[0], 'viruela' => $m[1]];
+        return $this->series->muertesLondres($anio);
     }
 
     /**
@@ -218,18 +151,7 @@ final class Mortalidad
      */
     public function excesoDeMuertesLondres(int $anio, int $ventana = 5): ?float
     {
-        $serie = $this->tablas->londres();
-        if (!isset($serie[$anio])) {
-            return null;
-        }
-        $vecinos = [];
-        for ($a = $anio - $ventana; $a <= $anio + $ventana; $a++) {
-            if ($a !== $anio && isset($serie[$a])) {
-                $vecinos[] = $serie[$a][0];
-            }
-        }
-
-        return self::excesoSobreVecinos($serie[$anio][0], $vecinos);
+        return $this->series->excesoDeMuertesLondres($anio, $ventana);
     }
 
     /**
@@ -241,13 +163,7 @@ final class Mortalidad
      */
     public function tasasInglaterra(int $anio): ?array
     {
-        foreach ($this->tablas->inglaterra() as [$a, $natalidad, $mortalidad]) {
-            if ($a === $anio) {
-                return ['natalidad' => $natalidad, 'mortalidad' => $mortalidad];
-            }
-        }
-
-        return null;
+        return $this->series->tasasInglaterra($anio);
     }
 
     /**
@@ -256,24 +172,7 @@ final class Mortalidad
      */
     public function excesoDeMortalidadInglaterra(int $anio, int $vecinos = 2): ?float
     {
-        $serie = $this->tablas->inglaterra();
-        $indice = null;
-        foreach ($serie as $i => [$a]) {
-            if ($a === $anio) {
-                $indice = $i;
-                break;
-            }
-        }
-        if ($indice === null) {
-            return null;
-        }
-        $valores = [];
-        for ($j = $indice - $vecinos; $j <= $indice + $vecinos; $j++) {
-            if ($j !== $indice && isset($serie[$j])) {
-                $valores[] = $serie[$j][2];
-            }
-        }
-        return self::excesoSobreVecinos($serie[$indice][2], $valores);
+        return $this->series->excesoDeMortalidadInglaterra($anio, $vecinos);
     }
 
     /**
@@ -284,15 +183,7 @@ final class Mortalidad
      */
     public function aniosDeMortalidadAnormalInglaterra(float $umbral = 1.15): array
     {
-        $resultado = [];
-        foreach ($this->tablas->inglaterra() as [$a]) {
-            $exceso = $this->excesoDeMortalidadInglaterra($a);
-            if ($exceso !== null && $exceso >= $umbral) {
-                $resultado[] = ['anio' => $a, 'exceso' => $exceso];
-            }
-        }
-
-        return $resultado;
+        return $this->series->aniosDeMortalidadAnormalInglaterra($umbral);
     }
 
     /**
@@ -302,50 +193,25 @@ final class Mortalidad
      */
     public function probabilidadDeLlegarA(string $codigo, int $anio, float $edad, string $sexo = 'T'): ?float
     {
-        $perfil = $this->perfil($codigo, $anio, $sexo);
-
-        return $perfil === null ? null : Modelo::supervivenciaEn($perfil[0], $edad);
+        return $this->perfiles->probabilidadDeLlegarA($codigo, $anio, $edad, $sexo);
     }
 
     /** Cuántos de `$nacidos` niños llegaban en promedio a `$edad`: un valor esperado de la población, no lo que pasó en una familia. */
     public function supervivientesEsperados(string $codigo, int $anio, int $nacidos, float $edad, string $sexo = 'T'): ?float
     {
-        if ($nacidos < 0) {
-            throw new InvalidArgumentException("nacidos no puede ser negativo: $nacidos");
-        }
-        $probabilidad = $this->probabilidadDeLlegarA($codigo, $anio, $edad, $sexo);
-
-        return $probabilidad === null ? null : $nacidos * $probabilidad;
+        return $this->perfiles->supervivientesEsperados($codigo, $anio, $nacidos, $edad, $sexo);
     }
 
     /** De quienes llegaban a `$desdeEdad`, la fracción (0 a 1) que moría antes de cumplir `$edad` en esa década. */
     public function fraccionDeMuertesAntesDe(string $codigo, int $anio, float $edad, float $desdeEdad = 0, string $sexo = 'T'): ?float
     {
-        if ($edad < $desdeEdad) {
-            throw new InvalidArgumentException("edad ($edad) menor que desdeEdad ($desdeEdad)");
-        }
-        $encontrado = $this->perfilDesde($codigo, $anio, $desdeEdad, $sexo);
-        if ($encontrado === null) {
-            return null;
-        }
-        [$perfil, $base] = $encontrado;
-
-        return $base <= 0 ? null : 1 - Modelo::supervivenciaEn($perfil[0], $edad) / $base;
+        return $this->perfiles->fraccionDeMuertesAntesDe($codigo, $anio, $edad, $desdeEdad, $sexo);
     }
 
     /** La edad por debajo de la cual había muerto la fracción `$p` (0 < p < 1) de quienes llegaban a `$desdeEdad`; como mucho 110. */
     public function edadDeMuertePercentil(string $codigo, int $anio, float $p, float $desdeEdad = 0, string $sexo = 'T'): ?float
     {
-        if (!($p > 0 && $p < 1)) {
-            throw new InvalidArgumentException("p fuera de (0, 1): $p");
-        }
-        $encontrado = $this->perfilDesde($codigo, $anio, $desdeEdad, $sexo);
-        if ($encontrado === null) {
-            return null;
-        }
-        [$perfil, $base] = $encontrado;
-
-        return $base <= 0 ? null : Modelo::edadDeSupervivencia($perfil[0], $base * (1 - $p));
+        return $this->perfiles->edadDeMuertePercentil($codigo, $anio, $p, $desdeEdad, $sexo);
     }
 
     /**
@@ -356,98 +222,6 @@ final class Mortalidad
      */
     public function edadesDeMuerteComunes(string $codigo, int $anio, float $desdeEdad = 0, string $sexo = 'T'): ?array
     {
-        $edades = [];
-        foreach ([10, 25, 50, 75, 90] as $n) {
-            $edad = $this->edadDeMuertePercentil($codigo, $anio, $n / 100, $desdeEdad, $sexo);
-            if ($edad === null) {
-                return null;
-            }
-            $edades["p$n"] = $edad;
-        }
-
-        return $edades;
-    }
-
-    /**
-     * `$valor` entre la mediana de `$vecinos`, o null si hay menos de 4 con dato.
-     *
-     * @param list<int|float> $vecinos
-     */
-    private static function excesoSobreVecinos(int|float $valor, array $vecinos): ?float
-    {
-        if (count($vecinos) < 4) {
-            return null;
-        }
-        sort($vecinos);
-        $mitad = intdiv(count($vecinos), 2);
-        $mediana = count($vecinos) % 2 === 1 ? $vecinos[$mitad] : ($vecinos[$mitad - 1] + $vecinos[$mitad]) / 2;
-
-        return $valor / $mediana;
-    }
-
-    private static function comprobarSexo(string $sexo): void
-    {
-        if (!in_array($sexo, self::SEXOS, true)) {
-            throw new InvalidArgumentException("sexo «{$sexo}»: debe ser uno de " . implode(', ', self::SEXOS));
-        }
-    }
-
-    /**
-     * El perfil de esa década y la supervivencia a `$desdeEdad`, o null si no hay datos.
-     *
-     * @return array{array{list<float>, list<float>}, float}|null
-     */
-    private function perfilDesde(string $codigo, int $anio, float $desdeEdad, string $sexo): ?array
-    {
-        $perfil = $this->perfil($codigo, $anio, $sexo);
-
-        return $perfil === null ? null : [$perfil, Modelo::supervivenciaEn($perfil[0], $desdeEdad)];
-    }
-
-    /** @return array{list<float>, list<float>}|null */
-    private function perfil(string $codigo, int $anio, string $sexo): ?array
-    {
-        self::comprobarSexo($sexo);
-        $periodos = $this->tablas->periodosDeEsperanza();
-        $desde = null;
-        $e0 = null;
-        foreach ($periodos["$codigo|$sexo|0"] ?? [] as [$d, $h, $esperanza]) {
-            if ($d <= $anio && $anio <= $h) {
-                $desde = $d;
-                $e0 = $esperanza;
-                break;
-            }
-        }
-        if ($desde === null || $e0 === null) {
-            return null;
-        }
-        $clave = "$codigo|$sexo|$desde";
-        if (!array_key_exists($clave, $this->perfiles)) {
-            $l5 = null;
-            foreach ($periodos["$codigo|T|5"] ?? [] as [$d, , , $supervivencia]) {
-                if ($d === $desde) {
-                    $l5 = $supervivencia;
-                    break;
-                }
-            }
-            $this->modelo ??= new Modelo($this->tablas->carpetaDeDatos);
-            $this->perfiles[$clave] = $l5 === null ? null : $this->modelo->perfil((1 - $l5) * 1000, $e0, $sexo);
-        }
-
-        return $this->perfiles[$clave];
-    }
-
-    /** @return array{float, float|null, array{float, float}|null}|null */
-    private function periodoQueCubre(string $codigo, int $anio, int $edad, string $sexo): ?array
-    {
-        self::comprobarSexo($sexo);
-        $periodos = $this->tablas->periodosDeEsperanza();
-        foreach ($periodos["$codigo|$sexo|$edad"] ?? [] as [$desde, $hasta, $esperanza, $supervivencia, $banda]) {
-            if ($desde <= $anio && $anio <= $hasta) {
-                return [$esperanza, $supervivencia, $banda];
-            }
-        }
-
-        return null;
+        return $this->perfiles->edadesDeMuerteComunes($codigo, $anio, $desdeEdad, $sexo);
     }
 }

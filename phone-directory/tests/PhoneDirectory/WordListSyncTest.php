@@ -16,7 +16,8 @@ class WordListSyncTest extends TestCase
         'src/PhoneDirectory/Parser/BusinessTypeDetector.php',
         'ports/python/phone_directory_parser/street_rules.py',
         'ports/python/phone_directory_parser/parser.py',
-        'ports/java/PhoneDirectoryParser.java',
+        'ports/java/StreetRules.java',
+        'ports/java/MultiLanguagePhoneDirectoryParser.java',
     ];
 
     private string $copy = '';
