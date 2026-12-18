@@ -19,13 +19,13 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
 
 ## Arquitectura
 - `src/animations/`: las 36 páginas (`animacion-a.html` … `animacion-aj.html`), su `index.html`
-  (galería), `data.js` (metadatos de las 36 para la galería; puede estar en `data/catalog.js` si el
-  PR que lo mueve ya se fusionó — revisa cuál de los dos existe), `gallery-controller.js` (filtros y
-  render de la galería) y `dashboard-interactive.js` (modal de detalles y «Copiar iframe»).
+  (galería), `gallery-controller.js` (filtros y render de la galería) y `dashboard-interactive.js`
+  (modal de detalles y «Copiar iframe»). Los metadatos de las 36 para la galería están en
+  `data/catalog.js`, no en esta carpeta.
 - `src/helpers/common.js` y `src/helpers/common.css`: artefactos **generados**, no se editan a mano.
   Se arman desde los módulos de `src/helpers/common/` con `bin/build-common.js` (JS) y
-  `bin/build-common-css.js` (CSS, solo si ese PR ya se fusionó). Si cambias algo ahí, edita el módulo
-  correspondiente y corre el script generador, nunca el artefacto directamente.
+  `bin/build-common-css.js` (CSS). Si cambias algo ahí, edita el módulo correspondiente y corre el
+  script generador, nunca el artefacto directamente.
 - `src/helpers/animation-templates.js`: plantillas compartidas que no entraron en el reparto anterior.
 - `tests/`: `gallery-metadata.mjs`, `smoke.mjs`, `particles-in-bounds.mjs`, `physics-object.mjs`,
   `toggles-y-red.mjs`, `dashboard-modal.mjs` corren en CI. `accessibility-tests.js`,
@@ -46,16 +46,6 @@ servidor, sin build de producción: lo que está en `src/` es exactamente lo que
 - No borres código sin uso: márcalo `@deprecated`. `_Garbage/` se conserva, no se limpia.
 - La convención `--comprobar` (generar y comprobar que lo committeado sigue al día) es la del resto
   del repo (`Listado-paises/`, etc.): no inventes otra forma de validar un generado.
-
-## Estado de ramas (al escribir esto, 2026-12-12)
-El trabajo de modularización quedó en 3 PR abiertos, basados cada uno en `master` por separado, **sin
-combinar entre sí todavía**: módulos de `common.css` (`claude/web-animations-modular-css`), mover
-`data.js` a `data/catalog.js` (`claude/web-animations-data-folder`) y separar estilos/lógica de la
-galería fuera de `index.html` (`claude/web-animations-split-gallery`). Si vas a fusionarlos o a
-trabajar sobre más de uno: el segundo de los dos que toque `src/animations/index.html` va a chocar
-contra el primero (una rama cambia la ruta del `<script>` de `data.js`, la otra reemplaza el
-`<style>` por un `<link>` a `gallery.css`, en el mismo bloque `<head>`) — se resuelve combinando
-ambos cambios a mano, y `manifiesto.tsv` se resuelve regenerando, nunca a mano.
 
 ## Comandos (desde `web-animations/`)
 - Instalar y probar: `npm ci && npm test` (en un contenedor con Chromium ya instalado pero de otra

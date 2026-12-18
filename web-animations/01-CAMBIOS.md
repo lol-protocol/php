@@ -1,10 +1,9 @@
 # Cambios de este pulido
 
-- ✅ C1 · `manifiesto.tsv` · descripción de `package.json` corregida: decía Playwright 1.65.1, la
-  versión real es 1.65.2 (también corregido en los PR #919, #921 y #922).
-- ✅ D1 · `00-LEEME.md` · guía corta para la persona: probar en Windows y subir a un VPS.
-- ✅ D2 · `00-CONTEXTO_IA.md` · contexto para otra IA: stack, arquitectura, decisiones y comandos.
-- ✅ D3 · `despliegue/desplegar-vps.sh` · script de despliegue (simula por defecto, `--aplicar`
-  ejecuta, respalda antes de copiar, nunca borra con `rsync --delete` porque no usa `rsync`).
-- ✅ D4 · `02-PENDIENTES.md` · lo que queda, con prioridad.
-- `manifiesto.tsv` regenerado para sumar las filas de los 5 archivos nuevos.
+- ✅ C1 · `manifiesto.tsv` · descripción de `package.json` corregida: decía Playwright 1.65.2, el
+  bot de dependencias la subió a 1.66.0 (#964) y la descripción no se había actualizado.
+- ✅ C2 · `00-CONTEXTO_IA.md` · se quitó la sección «Estado de ramas» (los 3 PR de modularización
+  que describía ya están fusionados) y se resolvieron dos frases condicionales sobre lo mismo en
+  «Arquitectura».
+- ✅ C3 · `02-PENDIENTES.md` · se quitó la sección 🔴 «Fusionar los 3 PR de modularización»: ya está
+  hecho, no es un pendiente.
