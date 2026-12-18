@@ -144,7 +144,7 @@ pierde en silencio porque el programa tomó la opción por un archivo). `-h` y `
 | Código | Qué significa |
 |---|---|
 | 0 | Salió bien. |
-| 1 | No se pudo leer un archivo, o `analizar.php` no pudo con alguna página (las demás sí salieron), o `purgar.php` conservó líneas que no pudo revisar. |
+| 1 | No se pudo leer un archivo, o `analizar.php` no pudo con alguna página (las demás sí salieron) o una carpeta que le diste no tiene `.html` ni `.htm`, o `purgar.php` conservó líneas que no pudo revisar. |
 | 2 | Uso incorrecto: opción desconocida, valor inválido, una URL en vez de un archivo o una lista de exclusión mala. |
 
 ## Validar con páginas reales

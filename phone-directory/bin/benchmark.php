@@ -10,7 +10,7 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use PhoneDirectory\Parser\MultiLanguagePhoneDirectoryParser;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\Privacy;
 
 $count = max(1, (int) ($argv[1] ?? 100000));

@@ -39,7 +39,10 @@ function montar(tocarMidi) {
   ventana.window = ventana;
   const ctx = vm.createContext(ventana);
   vm.runInContext(leer('visual-puro'), ctx);
-  vm.runInContext(leer('sesiones'), ctx);
+  // sesiones.js se parte en módulos: se cargan en el orden de index.html
+  for (const modulo of ['sesiones-saneado', 'sesiones-favoritos', 'sesiones-historial', 'sesiones-listas', 'sesiones-archivo', 'sesiones']) {
+    vm.runInContext(leer(modulo), ctx);
+  }
   vm.runInContext(leer('panel-sesiones'), ctx);
   const avisos = [];
   const estado = {
