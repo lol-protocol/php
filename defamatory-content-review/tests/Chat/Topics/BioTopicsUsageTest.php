@@ -87,4 +87,39 @@ class BioTopicsUsageTest extends TestCase
             }
         }
     }
+
+    /** @return array<string,array{string,string}> */
+    public static function bioCases(): array
+    {
+        return [
+            'salud' => ['spa', 'Tengo cáncer y lo cuento'],
+            'religión' => ['spa', 'Soy una cristiana comprometida'],
+            'health' => ['eng', "I'm bipolar"],
+            'religion' => ['eng', 'I am a Muslim'],
+            'nada' => ['spa', 'Genealogista aficionada y archivera.'],
+        ];
+    }
+
+    /** Solo temas: marca lo mismo que el modo biografía completo en lo que es de biografía. */
+    #[DataProvider('bioCases')]
+    public function testTopicsOnlyFlagsTheSameBioDisclosures(string $language, string $text): void
+    {
+        $config = Paths::config();
+        $full = ChatLineReviewer::create($config, $language, 'bio-topics')->review($text);
+        $only = ChatLineReviewer::create($config, $language, 'bio-topics', true)->review($text);
+
+        $this->assertSame($full->getDecision(), $only->getDecision(), $text);
+        $this->assertSame(array_column($full->getMatches(), 'original'), array_column($only->getMatches(), 'original'), $text);
+    }
+
+    /** Solo temas no repite lo del modo normal: ni el diccionario de insultos ni los datos personales. */
+    public function testTopicsOnlySkipsWhatNormalModeAlreadyReviews(): void
+    {
+        $config = Paths::config();
+        $text = 'Mi RUT es 12.345.678-5 y mi correo es ana@example.com';
+        $this->assertNotSame([], ChatLineReviewer::create($config, 'spa', 'bio-topics')->review($text)->getMatches(), 'el modo completo sí ve los datos personales');
+        $this->assertSame([], ChatLineReviewer::create($config, 'spa', 'bio-topics', true)->review($text)->getMatches());
+        $this->assertSame([], TextMarks::of($text, $config, ['spa', 'eng'], 'bio-topics', true)['marks']);
+        $this->assertNotSame([], TextMarks::of($text, $config, ['spa', 'eng'])['marks'], 'y el modo normal sigue viéndolos');
+    }
 }
