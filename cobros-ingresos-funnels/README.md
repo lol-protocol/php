@@ -114,7 +114,8 @@ composer install
 
 # Base de datos: por defecto apunta a localhost:5432 / cobros_ingresos_funnels /
 # usuario cobros_app. Si tu Postgres es distinto, exportá estas variables antes
-# de seedear y de levantar el servidor (o poné las tuyas):
+# de seedear y de levantar el servidor (o poné las tuyas). La clave
+# `cobros_app_dev` es solo de desarrollo local; en producción no se usa.
 export DB_HOST=127.0.0.1 DB_PORT=5432 DB_NAME=cobros_ingresos_funnels \
        DB_USER=cobros_app DB_PASSWORD=cobros_app_dev
 
@@ -244,6 +245,7 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 - **Lo que está definido de verdad en el entorno siempre gana** al archivo, y una `DB_*` suelta gana a la `DATABASE_URL`.
 - **Solo se leen estos nombres**: `DATABASE_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`,
   `TASAS_FUENTE` y `RESPALDOS_CARPETA`. Un `APP_ENV=dev` escrito en el archivo se ignora: no puede convertir producción en desarrollo.
+- Hay una plantilla: [`.env.ejemplo`](.env.ejemplo) (cópiala a `.env` y cambia los `<<COMPLETAR_...>>`).
 - Formato mínimo: `NOMBRE=valor` por línea, `#` para comentarios, comillas opcionales; sin interpolación ni ejecución de nada.
 - Una `DATABASE_URL` mal armada da un error que **no repite el valor** (lleva la clave). Un `.env` que existe pero no se puede leer (un permiso) también
   da un error que dice cuál es, en vez de caer en «faltan variables».
@@ -624,8 +626,8 @@ comandos no sirve aquí: se filtra por el código de salida.
 El informe se imprime solo si el comando terminó con `1` (hay algo que atender); con `0` no sale nada y no
 llega ningún correo. Sin archivo temporal, y si el `cd` falla tampoco imprime una línea en blanco.
 
-**Dependencias.** En producción la app no usa paquetes de Composer: solo PHP y sus extensiones `pdo` y
-`pdo_pgsql`. Lo que baja Composer es PHPUnit y PHPStan, de desarrollo (`composer install --no-dev` no instala
+**Dependencias.** En producción la app no usa paquetes de Composer: solo PHP y sus extensiones `pdo`,
+`pdo_pgsql`, `mbstring` y `ctype` (`composer.json` las exige; en Ubuntu, `php-pgsql` y `php-mbstring`). Lo que baja Composer es PHPUnit y PHPStan, de desarrollo (`composer install --no-dev` no instala
 nada). `composer auditar` (o `composer audit --locked`) revisa el `composer.lock` contra los avisos de
 seguridad conocidos; al escribir esto (12 de noviembre de 2026) no había ninguno. No está en la CI a propósito:
 un aviso nuevo sobre una herramienta de desarrollo rompería cualquier PR que no tiene nada que ver. Conviene
@@ -703,6 +705,9 @@ src/
                       `AnulacionDeBoleta`, con su nota de crédito). El controlador lee la
                       petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
+  Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
+                      `CsvDeCohortes`, `CsvDeFlujoDeCaja`): el nombre del archivo, los encabezados
+                      y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
   Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...) más
                       IngresosYCobrosRepository (kpis, ingresos y cobros por mes,
                       antigüedad de cartera, por método de pago; su
