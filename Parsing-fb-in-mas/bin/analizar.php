@@ -75,7 +75,18 @@ foreach ($rutas as $ruta) {
     }
 }
 
-foreach (Lote::archivos($rutas) as $archivo) {
+// Una carpeta sin páginas es casi siempre una ruta equivocada: se avisa y cuenta como fallo, en vez de terminar en silencio con «[]».
+$archivos = [];
+foreach ($rutas as $ruta) {
+    $deLaRuta = Lote::archivos([$ruta]);
+    if ($deLaRuta === [] && is_dir($ruta)) {
+        fwrite(STDERR, "$ruta: la carpeta no tiene archivos .html ni .htm\n");
+        $fallos++;
+    }
+    array_push($archivos, ...$deLaRuta);
+}
+
+foreach ($archivos as $archivo) {
     $html = is_file($archivo) ? file_get_contents($archivo) : false;
     if ($html === false) {
         fwrite(STDERR, "$archivo: no se pudo leer\n");

@@ -769,6 +769,15 @@ copy(__DIR__ . '/muestras/desconocida.html', "$tmp/mala/rara.html");
 $salida = [];
 exec('php ' . escapeshellarg(__DIR__ . '/../bin/analizar.php') . ' --jsonl ' . escapeshellarg("$tmp/mala") . ' 2>/dev/null', $salida, $codigo);
 igual('analizar.php: una página que no se reconoce sale con 1', [1, 0], [$codigo, count($salida)]);
+// Una carpeta sin .html es casi siempre una ruta equivocada: avisa y sale con 1, no en silencio con 0.
+mkdir("$tmp/vacia");
+file_put_contents("$tmp/vacia/notas.txt", 'no es una página');
+$salida = [];
+$errores = [];
+exec('php ' . escapeshellarg(__DIR__ . '/../bin/analizar.php') . ' --jsonl ' . escapeshellarg("$tmp/vacia") . ' 2>&1', $errores, $codigo);
+igual('analizar.php: una carpeta sin páginas avisa y sale con 1', [1, true], [$codigo, str_contains(implode("\n", $errores), 'la carpeta no tiene archivos .html')]);
+unlink("$tmp/vacia/notas.txt");
+rmdir("$tmp/vacia");
 foreach (['buenas', 'mala'] as $carpeta) {
     array_map('unlink', glob("$tmp/$carpeta/*") ?: []);
     rmdir("$tmp/$carpeta");
