@@ -20,6 +20,11 @@
 - ✅ D2 · `00-CONTEXTO_IA.md` · añade `Medicion/`, `bin/medir.php` y `bin/generar-preguntas.php`, y que el libro largo es solo PHP.
 - ✅ D4 · `02-PENDIENTES.md` · añade cobertura, callar mejor, BM25, PDF y DOCX, *紅樓夢* y las ramas por borrar.
 
+## Tercer pulido
+- ✅ C1 · `00-LEEME.md` y `README.md` · dicen qué paquetes instalar en Ubuntu (`php-cli php-mbstring php-zip php-xml`): sin `mbstring` el código falla.
+- ✅ C2 · `00-LEEME.md` · avisa que el VPS necesita `rsync` (el respaldo lo corre allá).
+- ⏳ C3, C4 y C5 · no se pueden aplicar sin tu clave de Anthropic, un `.epub` real o una máquina Ubuntu 24.04/26.04: siguen en `02-PENDIENTES.md`.
+
 ## Revisión de errores
 - 🐞 B1 · `src/Libros/XhtmlAPasajes.php` · un `<br>` dentro de un párrafo pegaba las palabras (`verso uno<br/>verso dos` daba «verso unoverso dos»): se usaba `textContent`. Ahora `textoDe()` pone un espacio.
 - 🐞 B2 · `src/Libros/XhtmlAPasajes.php` · el texto de `script`, `style`, `math`, `svg`… dentro de un párrafo o encabezado se colaba en el pasaje (`OMITIR` solo valía al recorrer hijo por hijo). Ahora `textoDe()` los salta. Dos pruebas nuevas en `pruebas/secciones/08-libros.php`.
