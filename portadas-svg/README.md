@@ -6,7 +6,7 @@ Cada libro es un JSON con sus datos. El generador escribe un SVG por pieza, con 
 
 ## Requisitos
 
-- PHP 8.3 o más, con las extensiones `mbstring` y `zlib` (las pruebas usan además `dom`). `composer.json` declara esos requisitos y dos atajos (`composer test` y `composer comprobar`).
+- PHP 8.3 o más, con las extensiones `ctype`, `mbstring` y `zlib` (las pruebas usan además `dom`). `composer.json` declara esos requisitos y dos atajos (`composer test` y `composer comprobar`).
 - Sin dependencias: no hace falta `composer install`.
 - Opcional: la extensión `gd` de PHP, para medir el contraste del texto sobre la imagen de marca de agua (sin ella, avisa de que no pudo medirlo).
 - Para ver o convertir los SVG: cualquier navegador, Inkscape o `rsvg-convert`. Las fuentes van dentro del SVG, así que se ven igual en todos.
@@ -116,7 +116,7 @@ Las medidas fuera de esos límites y los textos demasiado largos (título de má
 php pruebas/ejecutar.php          # pruebas unitarias
 python3 -m unittest discover -s herramientas/pruebas   # herramientas de Python (fuente mínima generada)
 python3 herramientas/kerning.py carpeta --comprobar    # datos/tablas/kerning.json.gz al día (ver docs/fuentes.md)
-python3 herramientas/pruebas/referencias/visual.py                 # regresión visual (resvg-py y Pillow)
+python3 herramientas/pruebas/visual.py                             # regresión visual (resvg-py y Pillow)
 php bin/generar.php --comprobar   # ejemplos/salidas/normal/ coincide con lo que genera el código
 php bin/esquema.php --comprobar   # datos/esquema/libro.schema.json al día con los lectores
 phpstan analyse --no-progress     # análisis estático, nivel máximo (phpstan.neon.dist)
