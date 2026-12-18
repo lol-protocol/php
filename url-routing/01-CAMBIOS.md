@@ -44,3 +44,9 @@ Diagnóstico solo de lectura (código compilado, servidor y scripts probados de 
 ## Lo que no se hizo
 - 🧪 No se corrió el smoke test completo (pide nginx y PHP-FPM, que corre la CI) ni `shellcheck` (no está instalado).
 - ⚠️ No se tocó código de la aplicación ni se renombró nada.
+
+## 🧱 Ordenar public/index.php y bin/persona.php (ronda 4)
+- ♻️ `public/index.php` baja de 268 a 84 líneas: lo que quedaba al final (las funciones de las vistas: `view`, `enlace`, `esc`, `t`, `fecha`…) pasa a `src/ayudas-de-vista.php`, que `index.php` carga; y el contador de 404 y 301 (`registrar_url` y su aviso) pasa a la clase `App\Support\Rutas\RegistroDeRespuesta`. Las funciones siguen sin existir fuera de una petición (un script, una prueba de unidad), como `ErrorPage` espera.
+- ♻️ `bin/persona.php` baja de 224 a 39 líneas: su lógica (leer la orden y las opciones, y un método por comando) pasa a `App\Support\Operacion\PersonaCli`, que devuelve el código de salida. Los mensajes, la salida estándar y la de error son los mismos.
+- ➖ `deploy/smoke-test.sh` (491 líneas) no se tocó: es una lista seguida de comprobaciones contra un servidor y una base reales (la CI la corre con PostgreSQL), y aquí no hay `shellcheck` ni cómo correrla entera para comprobar un cambio.
+- 🧪 1.378 pruebas OK (6 omitidas, como antes) y PHPStan 2.1 sin errores.
