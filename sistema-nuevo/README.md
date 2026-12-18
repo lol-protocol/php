@@ -771,7 +771,7 @@ Cada punto de entrada (`publico/index.php`, los ejecutores de pruebas, los scrip
 
 | Módulo | Qué es y su interfaz pública |
 |---|---|
-| `Api` | La capa HTTP. `Rutas` (tabla y resolución), `Respuestas` (lo que sale) y `Peticion` (lo que se exige de lo que entra), `Consulta`, `Alcance`, `Paginacion`, `FiltroValidacion`, `LineaTiempoCohortes`, `InterruptoresApi`; y `Api\Endpoints\*Endpoint`, un manejador por recurso |
+| `Api` | La capa HTTP. `Rutas` (tabla y resolución), `Respuestas` (lo que sale) y `Peticion` (lo que se exige de lo que entra), `Consulta`, `Alcance`, `Paginacion`, `FiltroValidacion`, `AlertasConfigValidacion`, `LineaTiempoCohortes`, `InterruptoresApi`; y `Api\Endpoints\*Endpoint`, un manejador por recurso |
 | `Auth` | `Sesion` (iniciar, marcar autenticado, cerrar), `Credenciales::verificar`, `Csrf` (token y validación de cabecera) |
 | `Saneador` | `Accion::sanear` y las piezas que usa: `Primitivas`, `MarcaTemporal`, `AccionMonto`, `AccionCampos`, `AccionIp` |
 | `Datos` | Acceso a PostgreSQL: `ConexionBd`, la base `Almacen` (conexión, `abrir()` y `ejecutar()` de una sentencia preparada) y los `Almacen*` que la extienden (datos, acciones, configuración, filtros, notas, KPIs, administradores…) |

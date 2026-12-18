@@ -15,9 +15,9 @@ Ordenados por prioridad. Los LOC son estimaciones gruesas, no medidas sobre el c
 4. 💾 **Respaldos al disco externo:** quién copia, cada cuánto y cuánto se conserva quedaron «a definir»
 	(`docs/RESPALDOS-A-DISCO-EXTERNO.md`).
 5. 🧱 **Archivos de más de 100 líneas que faltan por partir** (se mide con `wc -l src/*/*.php | sort -rn`, así no envejece
-	una cifra escrita aquí): `IngresosYCobrosRepository` y `BoletaRepository`; los controladores (`ClientesController`,
-	`BoletasController` y `PagosController`, que ya cedieron parte a `Operaciones/` y sus CSV a `Exportaciones/`);
-	y `ActualizadorDeTasas` y `AnonimizacionRepository`, que ya se partieron pero siguen largos por su flujo transaccional.
+	una cifra escrita aquí): `IngresosYCobrosRepository` y `BoletaRepository`; los controladores `BoletasController` y
+	`PagosController`, que ya cedieron parte a `Operaciones/` y sus CSV a `Exportaciones/`; y `ActualizadorDeTasas` y
+	`AnonimizacionRepository`, que ya se partieron pero siguen largos por su flujo transaccional.
 	Un PR por archivo, sin cambiar lo que hacen.
 6. 📜 **Texto original del banco central de Zimbabue** para la equivalencia ZWL → ZWG (2.498,7242): hoy está
 	confirmada por avisos de la Bolsa de Valores de Zimbabue, no por el texto del banco. ~5 LOC de README.
