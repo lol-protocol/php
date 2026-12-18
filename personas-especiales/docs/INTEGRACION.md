@@ -1,6 +1,6 @@
 # Integración con `url-routing/`: análisis y plan
 
-**Estado (18 de diciembre de 2026): la ocultación, la auditoría, el rol de revisor y el panel ya están integrados; falta el formulario público.**
+**Estado (18 de diciembre de 2026): la ocultación, la auditoría, el rol de revisor y el panel ya están integrados; el formulario público (`/q/{id}/`, #1079) también está hecho.**
 Está en `master` (#858 y #872): la tabla `exclusion` en el sitio de genealogía (migración `016_exclusion.sql`),
 `Privacidad::sqlExcluida()` como cuarta causa de ocultamiento, todas las consultas derivadas, y el bloqueo de la
 fusión. Lo que falta está en «Lo que falta», al final. El resto del documento conserva el análisis que se hizo
@@ -104,7 +104,7 @@ búsqueda, el sitemap ni la exportación; y sus parientes conservan su forma en 
 
 ## Lo que falta
 
-- **Formulario** para pedir una exclusión. Sin él, las solicitudes se cargan a mano con `ExclusionRepository::solicitar()`. Vive en `url-routing/`; es el último paso y lo que sigue sin decidir está en [`FORMULARIO-Y-PANEL.md`](FORMULARIO-Y-PANEL.md).
+- ~~**Formulario** para pedir una exclusión.~~ **Hecho** (#1079): `/q/{id}/`, en `url-routing/`. **Falta enlazarlo**: ninguna página lo enlaza todavía (dónde y con qué texto, sin delatar qué personas están excluidas, está sin decidir). Lo demás que sigue abierto está en [`FORMULARIO-Y-PANEL.md`](FORMULARIO-Y-PANEL.md).
 - ~~**Panel de revisión** (verificar, rechazar, revocar).~~ **Hecho** (#1073): `/x/`, con el rol de revisor (#1062).
 - ~~**Auditoría en el sitio.**~~ **Hecha:** la tabla `exclusion_evento` (017, #1022) la escribe `ExclusionRepository` (#1039) en la misma transacción que el cambio de estado; que solo se agrega lo garantiza el código y una prueba que busca `UPDATE`/`DELETE` sobre esa tabla, sin disparador.
 - ~~**Quién puede verificar o rechazar.**~~ **Decidido y hecho:** el propietario y un revisor aparte, con un solo secreto compartido (`REVISOR_TOKEN`), que ve lo mismo que un visitante (#1062, #1073). El módulo sigue sin autenticar: lo hace el sitio.
