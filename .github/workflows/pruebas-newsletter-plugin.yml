@@ -39,7 +39,7 @@ jobs:
 
       - name: Los scripts compilan
         run: |
-          for f in newsletter-plugin/src/*.php newsletter-plugin/src/Comprobaciones/*.php newsletter-plugin/bin/*.php newsletter-plugin/pruebas/*.php; do php -l "$f"; done
+          for f in newsletter-plugin/src/*.php newsletter-plugin/src/Comprobaciones/*.php newsletter-plugin/bin/*.php newsletter-plugin/pruebas/*.php newsletter-plugin/pruebas/casos/*.php; do php -l "$f"; done
 
       - name: Pruebas del comprobador
         run: php newsletter-plugin/pruebas/ejecutar.php
