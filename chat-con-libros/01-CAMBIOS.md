@@ -19,3 +19,7 @@
 - ✅ C5 · `01-CAMBIOS.md` · quitada la cifra escrita a mano de pruebas de Java, que se queda vieja.
 - ✅ D2 · `00-CONTEXTO_IA.md` · añade `Medicion/`, `bin/medir.php` y `bin/generar-preguntas.php`, y que el libro largo es solo PHP.
 - ✅ D4 · `02-PENDIENTES.md` · añade cobertura, callar mejor, BM25, PDF y DOCX, *紅樓夢* y las ramas por borrar.
+
+## Revisión de errores
+- 🐞 B1 · `src/Libros/XhtmlAPasajes.php` · un `<br>` dentro de un párrafo pegaba las palabras (`verso uno<br/>verso dos` daba «verso unoverso dos»): se usaba `textContent`. Ahora `textoDe()` pone un espacio.
+- 🐞 B2 · `src/Libros/XhtmlAPasajes.php` · el texto de `script`, `style`, `math`, `svg`… dentro de un párrafo o encabezado se colaba en el pasaje (`OMITIR` solo valía al recorrer hijo por hijo). Ahora `textoDe()` los salta. Dos pruebas nuevas en `pruebas/secciones/08-libros.php`.
