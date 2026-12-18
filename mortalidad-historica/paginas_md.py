@@ -1,6 +1,7 @@
 """Las páginas Markdown: la de cada idioma, su índice y la tabla de epidemias."""
 from collections import Counter
-from comun import ENCABEZADO_GENERADO, CAUSAS_DELICADAS, IDIOMAS, cie10_compacto
+from comun import ENCABEZADO_GENERADO, CAUSAS_DELICADAS, IDIOMAS
+from textos import cie10_compacto
 
 
 def _tabla_de_causas(grupo, modernas):

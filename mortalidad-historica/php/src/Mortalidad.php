@@ -53,7 +53,7 @@ final class Mortalidad
 
     /**
      * Forma para comparar términos: sin tildes ni diacríticos, en minúsculas y con espacios simples. Es la
-     * misma que `normalizar` de comun.py.
+     * misma que `normalizar` de textos.py.
      */
     public static function normalizar(string $texto): string
     {

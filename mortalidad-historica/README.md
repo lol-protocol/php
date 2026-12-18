@@ -167,6 +167,7 @@ Qué se conserva: `datos/revisiones.csv` (el registro de quién ha revisado qué
 | `fuentes.sha256` | SHA-256 de cada fuente. |
 | `generar_tabla.py` | Script de entrada; la validación está en `validacion*.py` y los generadores en `paginas_md.py`, `revisiones_md.py`, `vectores_json.py`, `vista_html.py` y `resumen_readme.py`. Valida los CSV y genera `por-idioma/`, `epidemias.md`, `revisiones.md`, `datos/vectores.json`, `vista.html` y el «Resumen» de este README. |
 | `comun.py` | Constantes (idiomas, regiones, valores permitidos), lectura de CSV y lo que repiten los demás módulos: `exportados()` (el `__all__` de cada uno), `comprobar_sexo()` y `ENCABEZADO_GENERADO` (la primera línea del Markdown generado). |
+| `textos.py` | El texto del glosario: `normalizar` (comparar términos sin tildes ni mayúsculas), `huella` (cambia si cambia un término), `cie10_compacto` y `escritura_coherente`. Sin dependencias. |
 | `pruebas/` | Pruebas del validador, de la generación y de las consultas, en módulos `test_*.py` (`apoyo.py` guarda lo que comparten). |
 
 Los códigos de país y las cinco regiones son los de [`Listado-paises/`](../Listado-paises/README.md) para poder cruzar las tablas. Esta carpeta **no depende de ella** para validar, probar ni consultar (los copia en `comun.py`); solo `preparar_datos.py`, al **rehacer** los datos, lee `Listado-paises/codigos_iso.csv` (para pasar los nombres y códigos de las fuentes a ISO alfa-2) y `Listado-paises/paises.csv` (para `datos/paises.csv`).
