@@ -11,6 +11,7 @@ use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Epub;
 use ChatLibros\Libros\Libro;
+use ChatLibros\Libros\XhtmlAPasajes;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Normalizador;
 use ChatLibros\Texto\Sinonimos;
@@ -260,3 +261,10 @@ comprobar('--estilo sin valor dice cuál le falta', str_contains($s, '--estilo n
 comprobar('dos libros a la vez es un error claro, no se ignora el segundo', str_contains($correr("$muestra $muestra"), 'Solo se acepta un libro') && str_contains($correr("$muestra $muestra"), 'codigo=1'));
 $s = $correr("-- $muestra");
 comprobar('«--» deja pasar una ruta que empieza con «-» y los libros normales siguen funcionando', str_contains($s, 'Las horas de Tomás') && str_contains($s, 'codigo=0'));
+
+$textos = static fn (string $html): array => array_column(XhtmlAPasajes::pasajes("<html><body>$html</body></html>", null, 1), 'texto');
+comprobar('XHTML: un <br> separa las palabras en vez de pegarlas (verso uno<br/>verso dos)',
+    $textos('<p>verso uno<br/>verso dos<br />verso tres</p>') === ['verso uno verso dos verso tres']
+    && $textos('<div>línea<br/>otra</div><p><span>a<br/>b</span></p>') === ['línea otra', 'a b']);
+comprobar('XHTML: el script, el estilo, el MathML y el SVG dentro de un párrafo no suman su texto',
+    $textos('<p>Texto <script>var x=1;</script>fin <math><mi>x</mi></math> ok <svg><title>dibujo</title></svg><style>p{}</style>listo</p>') === ['Texto fin ok listo']);
