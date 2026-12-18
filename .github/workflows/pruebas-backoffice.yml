@@ -5,19 +5,19 @@ on:
     branches: [master]
     paths:
       - "sistema-nuevo/**"
-      # las notas pasan por su filtro (servidor-php/codigo/FiltroNotas.php)
+      # las notas pasan por su filtro (servidor-php/codigo/Notas/FiltroNotas.php)
       - "defamatory-content-review/src/**"
       - "defamatory-content-review/config/**"
-      # las funciones de la API se pueden apagar con interruptores (servidor-php/codigo/api/interruptores.php)
+      # las funciones de la API se pueden apagar con interruptores (servidor-php/codigo/Api/InterruptoresApi.php)
       - "interruptores/**"
       - ".github/workflows/pruebas-backoffice.yml"
   pull_request:
     paths:
       - "sistema-nuevo/**"
-      # las notas pasan por su filtro (servidor-php/codigo/FiltroNotas.php)
+      # las notas pasan por su filtro (servidor-php/codigo/Notas/FiltroNotas.php)
       - "defamatory-content-review/src/**"
       - "defamatory-content-review/config/**"
-      # las funciones de la API se pueden apagar con interruptores (servidor-php/codigo/api/interruptores.php)
+      # las funciones de la API se pueden apagar con interruptores (servidor-php/codigo/Api/InterruptoresApi.php)
       - "interruptores/**"
       - ".github/workflows/pruebas-backoffice.yml"
   workflow_dispatch:
@@ -51,6 +51,53 @@ jobs:
 
       - name: Static analysis
         run: phpstan analyse --no-progress
+
+  # Las pruebas de PHP y de integracion tambien en 8.3 (el de Ubuntu 24.04) y 8.5 (el de 26.04). El e2e y el resto
+  # corren solo con 8.4, en el job `pruebas`.
+  versiones-php:
+    name: backoffice / PHP ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.3", "8.5"]
+    defaults:
+      run:
+        working-directory: sistema-nuevo
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: backoffice_app
+          POSTGRES_PASSWORD: backoffice_dev_2026
+          POSTGRES_DB: backoffice
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U backoffice_app -d backoffice"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_pgsql, curl, mbstring, intl
+          coverage: none
+
+      - name: Unit tests PHP
+        run: php pruebas/ejecutar-php.php
+
+      - name: Cargar datos semilla en PostgreSQL
+        run: php datos/generar-datos-semilla.php
+
+      - name: Integración (Almacen*.php contra PostgreSQL)
+        run: php pruebas/ejecutar-integracion.php
 
   pruebas:
     runs-on: ubuntu-24.04
