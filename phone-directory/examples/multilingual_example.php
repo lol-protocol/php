@@ -3,9 +3,9 @@
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use PhoneDirectory\Manager\PhoneDirectoryManagerV2;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\Privacy;
-use PhoneDirectory\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 use PhoneDirectory\Entity\JuridicalEntity;
 

@@ -5,9 +5,9 @@ namespace Tests\PhoneDirectory;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PhoneDirectory\Entity\JuridicalEntity;
-use PhoneDirectory\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\Privacy;
 
 /**

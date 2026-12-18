@@ -166,7 +166,7 @@ $entity = new JuridicalEntity(
 Implementación con PDO, soporta SQLite, MySQL/MariaDB y PostgreSQL a través de `SqlDialect`.
 
 ```php
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 
 // SQLite (en memoria o archivo)
 $db = new PhoneDirectoryPDODatabase('sqlite::memory:');
@@ -341,10 +341,10 @@ sudo apt install php8.3-cli php8.3-mbstring php8.3-sqlite3 unzip
 
 ### 2. Crear base de datos e insertar datos
 ```php
-use PhoneDirectory\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Manager\PhoneDirectoryManagerV2;
 use PhoneDirectory\Parser\MultiLanguagePhoneDirectoryParser;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 
 $dsn = 'sqlite:genealogy.db';
 $manager = new PhoneDirectoryManagerV2(
