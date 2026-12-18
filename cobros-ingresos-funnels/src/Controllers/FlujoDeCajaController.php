@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Vista\Avisos;
+use App\Exportaciones\CsvDeFlujoDeCaja;
 use App\Http\Descarga;
 use App\Consulta\Filtros;
 use App\Repositories\FlujoDeCajaRepository;
@@ -53,26 +54,9 @@ final class FlujoDeCajaController
         $supuesto = Filtros::opcion('supuesto', FlujoDeCajaRepository::SUPUESTOS, FlujoDeCajaRepository::SUPUESTO_POR_DEFECTO);
 
         Descarga::csv(
-            'flujo-de-caja',
-            ['Cobro esperado', 'Saldo USD', 'Boletas', 'Clientes'],
-            self::filasParaExportar((new FlujoDeCajaRepository())->cubetas($meses, $supuesto))
-        );
-    }
-
-    /**
-     * @param list<array{clave: string, boletas: int, clientes: int, saldo_usd: float, con_historial_usd: float}> $cubetas
-     * @return list<list<string|int|float>>
-     */
-    private static function filasParaExportar(array $cubetas): array
-    {
-        return array_map(
-            static fn (array $c): array => [
-                FlujoDeCajaRepository::ETIQUETAS_FIJAS[$c['clave']] ?? $c['clave'],
-                $c['saldo_usd'],
-                $c['boletas'],
-                $c['clientes'],
-            ],
-            $cubetas
+            CsvDeFlujoDeCaja::NOMBRE,
+            CsvDeFlujoDeCaja::CABECERA,
+            CsvDeFlujoDeCaja::filas((new FlujoDeCajaRepository())->cubetas($meses, $supuesto))
         );
     }
 }

@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Vista\Avisos;
 use App\Vista\CeldaNumerica;
+use App\Exportaciones\CsvDeBoletas;
 use App\Http\Descarga;
 use App\Http\EnvioUnico;
 use App\Vista\Etiquetas;
@@ -73,36 +74,10 @@ final class BoletasController
         $cliente = Filtros::texto('cliente');
 
         Descarga::csv(
-            'cobros',
-            ['ID', 'Cliente ID', 'Cliente', 'Concepto', 'Moneda', 'Monto', 'Pagado', 'Saldo', 'Emisión', 'Vencimiento', 'Estado'],
-            self::filasParaExportar((new BoletaRepository())->exportar($desde, $hasta, $estado ?: null, $cliente ?: null))
+            CsvDeBoletas::NOMBRE,
+            CsvDeBoletas::CABECERA,
+            CsvDeBoletas::filas((new BoletaRepository())->exportar($desde, $hasta, $estado ?: null, $cliente ?: null))
         );
-    }
-
-    /**
-     * Cada boleta como una fila de CSV. Los montos van como numeros (no como texto), con los decimales
-     * de su moneda (CeldaNumerica): una planilla los trata como numeros, y el escritor neutraliza como formula solo el texto.
-     *
-     * @param iterable<array<string, mixed>> $boletas
-     * @return Generator<int, list<string|int|float|CeldaNumerica|null>>
-     */
-    private static function filasParaExportar(iterable $boletas): Generator
-    {
-        foreach ($boletas as $b) {
-            yield [
-                (int) $b['id'],
-                (int) $b['cliente_id'],
-                $b['cliente'],
-                $b['concepto'],
-                $b['moneda_codigo'],
-                CeldaNumerica::monto((float) $b['monto'], $b['moneda_codigo']),
-                CeldaNumerica::monto((float) $b['pagado'], $b['moneda_codigo']),
-                CeldaNumerica::monto((float) $b['saldo'], $b['moneda_codigo']),
-                $b['fecha_emision'],
-                $b['fecha_vencimiento'],
-                Etiquetas::estadoBoleta($b['estado']),
-            ];
-        }
     }
 
     public function nueva(): void

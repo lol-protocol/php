@@ -703,6 +703,9 @@ src/
                       `AnulacionDeBoleta`, con su nota de crédito). El controlador lee la
                       petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
+  Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
+                      `CsvDeCohortes`, `CsvDeFlujoDeCaja`): el nombre del archivo, los encabezados
+                      y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
   Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...) más
                       IngresosYCobrosRepository (kpis, ingresos y cobros por mes,
                       antigüedad de cartera, por método de pago; su

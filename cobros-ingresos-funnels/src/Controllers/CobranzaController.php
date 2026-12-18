@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Vista\Avisos;
+use App\Exportaciones\CsvDeCobranza;
 use App\Http\Descarga;
 use App\Consulta\Filtros;
 use App\Vista\Paginacion;
@@ -57,33 +58,9 @@ final class CobranzaController
         $orden = Filtros::opcion('orden', CobranzaRepository::ORDENES);
 
         Descarga::csv(
-            'cobranza',
-            ['Cliente ID', 'Cliente', 'Email', 'País', 'Ciudad', 'Boletas', 'Saldo USD', 'Vencido USD', 'Días de la boleta más vencida'],
-            self::filasParaExportar((new CobranzaRepository())->exportar($alcance, $orden))
+            CsvDeCobranza::NOMBRE,
+            CsvDeCobranza::CABECERA,
+            CsvDeCobranza::filas((new CobranzaRepository())->exportar($alcance, $orden))
         );
-    }
-
-    /**
-     * Cada cliente como una fila de CSV: los montos van como decimales y los dias como
-     * entero (cero o negativo = no tiene nada vencido; sigue siendo un numero, no una formula).
-     *
-     * @param iterable<array<string, mixed>> $clientes
-     * @return Generator<int, list<string|int|float|null>>
-     */
-    private static function filasParaExportar(iterable $clientes): Generator
-    {
-        foreach ($clientes as $c) {
-            yield [
-                (int) $c['cliente_id'],
-                $c['nombre'],
-                $c['email'],
-                $c['pais'],
-                $c['ciudad'],
-                (int) $c['boletas'],
-                (float) $c['saldo_usd'],
-                (float) $c['vencido_usd'],
-                (int) $c['dias_mayor_vencimiento'],
-            ];
-        }
     }
 }

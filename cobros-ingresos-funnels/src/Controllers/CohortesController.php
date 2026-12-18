@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Exportaciones\CsvDeCohortes;
 use App\Http\Descarga;
 use App\Consulta\FiltroDePeriodo;
 use App\Repositories\FunnelRepository;
@@ -38,23 +39,9 @@ final class CohortesController
         ['desde' => $desde, 'hasta' => $hasta] = FiltroDePeriodo::rangoActivo();
 
         Descarga::csv(
-            'cohortes-de-conversion',
-            ['Cohorte', 'Visitantes', 'Mismo mes', 'En 1 mes', 'En 2 meses', 'En 3 meses', 'Meses cerrados'],
-            self::filasParaExportar((new FunnelRepository())->cohortes($desde, $hasta))
+            CsvDeCohortes::NOMBRE,
+            CsvDeCohortes::CABECERA,
+            CsvDeCohortes::filas((new FunnelRepository())->cohortes($desde, $hasta))
         );
-    }
-
-    /**
-     * @param array<int, array<string, mixed>> $cohortes las filas de FunnelRepository::cohortes()
-     * @return list<list<string|int>>
-     */
-    public static function filasParaExportar(array $cohortes): array
-    {
-        return array_values(array_map(
-            static fn (array $f): array => [
-                (string) $f['cohorte'], (int) $f['total'], (int) $f['m0'], (int) $f['m1'], (int) $f['m2'], (int) $f['m3'], (int) $f['meses_cerrados'],
-            ],
-            $cohortes
-        ));
     }
 }

@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Vista\Avisos;
 use App\Vista\CeldaNumerica;
+use App\Exportaciones\CsvDePagos;
 use App\Http\Descarga;
 use App\Http\EnvioUnico;
 use App\Vista\Etiquetas;
@@ -68,34 +69,10 @@ final class PagosController
         $cliente = Filtros::texto('cliente');
 
         Descarga::csv(
-            'pagos',
-            ['ID', 'Fecha', 'Cliente ID', 'Cliente', 'Boleta', 'Método', 'Moneda', 'Monto', 'Anulado'],
-            self::filasParaExportar((new PagoRepository())->exportar($desde, $hasta, $cliente ?: null))
+            CsvDePagos::NOMBRE,
+            CsvDePagos::CABECERA,
+            CsvDePagos::filas((new PagoRepository())->exportar($desde, $hasta, $cliente ?: null))
         );
-    }
-
-    /**
-     * Cada pago como una fila de CSV: el monto va como numero (no como texto), con los decimales de su
-     * moneda (CeldaNumerica), y la boleta vacia si es un anticipo.
-     *
-     * @param iterable<array<string, mixed>> $pagos
-     * @return Generator<int, list<string|int|float|CeldaNumerica|null>>
-     */
-    private static function filasParaExportar(iterable $pagos): Generator
-    {
-        foreach ($pagos as $p) {
-            yield [
-                (int) $p['id'],
-                $p['fecha_pago'],
-                (int) $p['cliente_id'],
-                $p['cliente'],
-                $p['boleta_id'] === null ? null : (int) $p['boleta_id'],
-                Etiquetas::metodoPago($p['metodo']),
-                $p['moneda_codigo'],
-                CeldaNumerica::monto((float) $p['monto'], $p['moneda_codigo']),
-                $p['anulada'] ? 'Sí' : 'No',
-            ];
-        }
     }
 
     public function nuevo(): void
