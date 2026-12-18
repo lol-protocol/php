@@ -50,14 +50,14 @@ class GeneracionTest(unittest.TestCase):
 class HuellaTest(unittest.TestCase):
     def test_valor_conocido(self):
         # FNV-1a de 32 bits de «|||»; el port a JS (js/mortalidad.test.js) da lo mismo con su propia implementación.
-        self.assertEqual(comun.huella("", "", "", ""), "13fe3a3b")
-        self.assertEqual(len(comun.huella("tisis", "spa", "tuberculosis", "alta")), 8)
+        self.assertEqual(textos.huella("", "", "", ""), "13fe3a3b")
+        self.assertEqual(len(textos.huella("tisis", "spa", "tuberculosis", "alta")), 8)
 
     def test_cambia_con_cualquiera_de_los_cuatro_datos(self):
-        base = comun.huella("tisis", "spa", "tuberculosis", "alta")
+        base = textos.huella("tisis", "spa", "tuberculosis", "alta")
         for otra in (("Tisis", "spa", "tuberculosis", "alta"), ("tisis", "por", "tuberculosis", "alta"),
                      ("tisis", "spa", "viruela", "alta"), ("tisis", "spa", "tuberculosis", "media")):
-            self.assertNotEqual(comun.huella(*otra), base)
+            self.assertNotEqual(textos.huella(*otra), base)
 
     def test_las_revisiones_reales_son_validas_y_estan_al_dia_con_el_glosario(self):
         errores, datos = validacion.validar()
@@ -126,12 +126,12 @@ class VistaTest(unittest.TestCase):
         self.assertNotIn("Suicidio", paginas_md.pagina_idioma("spa", self.datos).partition("<details>")[0])
 
     def test_cie10_compacto(self):
-        self.assertEqual(comun.cie10_compacto(["A15", "A16", "A17", "A18", "A19"]), "A15–A19")
-        self.assertEqual(comun.cie10_compacto(["A50", "A51", "A52"]), "A50, A51, A52")  # 3 seguidos: no se acorta
-        self.assertEqual(comun.cie10_compacto(["I50", "R60"]), "I50, R60")
-        self.assertEqual(comun.cie10_compacto(["W74", "T75.1"]), "W74, T75.1")
-        self.assertEqual(comun.cie10_compacto(["I60", "I61", "I62", "I63", "I64", "K00.7"]), "I60–I64, K00.7")
-        self.assertEqual(comun.cie10_compacto([]), "")
+        self.assertEqual(textos.cie10_compacto(["A15", "A16", "A17", "A18", "A19"]), "A15–A19")
+        self.assertEqual(textos.cie10_compacto(["A50", "A51", "A52"]), "A50, A51, A52")  # 3 seguidos: no se acorta
+        self.assertEqual(textos.cie10_compacto(["I50", "R60"]), "I50, R60")
+        self.assertEqual(textos.cie10_compacto(["W74", "T75.1"]), "W74, T75.1")
+        self.assertEqual(textos.cie10_compacto(["I60", "I61", "I62", "I63", "I64", "K00.7"]), "I60–I64, K00.7")
+        self.assertEqual(textos.cie10_compacto([]), "")
 
     def test_los_cie10_de_sifilis_y_suicidio_estan_completos(self):
         cie = {c["id"]: c["cie10"].split(";") for c in self.datos["causas_modernas"]}

@@ -1,5 +1,5 @@
 """Reglas comunes de la validación de los CSV de datos/: columnas, el acumulador de errores y los lectores de campos."""
-from comun import DATOS, ESTADOS, huella, RE_ID, leer_csv
+from comun import DATOS, ESTADOS, RE_ID, leer_csv
 
 
 COLUMNAS = {

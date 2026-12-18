@@ -27,6 +27,7 @@ import preparar_construir
 import preparar_historicos
 import preparar_lectores
 import preparar_series
+import textos
 
 
 
