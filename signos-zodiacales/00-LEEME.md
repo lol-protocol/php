@@ -27,5 +27,13 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino en *
 - 📝 `02-PENDIENTES.md`: lo que queda por hacer.
 - 🗂️ `manifiesto.tsv`: qué es cada archivo.
 
-## 🚧 Faltante
-- 🖥️ **Despliegue a un VPS desde Windows:** no hay en la conversación datos de ningún VPS (servidor, usuario, ruta ni servidor web), así que no escribí esos pasos.
+## 🖥️ Desplegar a un VPS (desde Windows)
+1. 🪟 Abre **Git Bash** o **WSL** en la carpeta del proyecto (hacen falta `bash`, `ssh` y `tar`).
+2. 📝 Copia `despliegue/.env.ejemplo` a `despliegue/.env` y completa servidor, usuario y ruta. Si usas llave SSH, pon su ruta en `VPS_LLAVE` (el script no pregunta contraseñas).
+3. 🔎 Simula: `./despliegue/desplegar-vps.sh` → solo muestra qué haría y no toca el servidor.
+4. 🚀 Si se ve bien: `./despliegue/desplegar-vps.sh --aplicar` → respalda la carpeta del servidor y copia. **Nunca borra** nada del servidor.
+5. 👀 Revisa en el servidor. Los respaldos quedan como `<ruta>.respaldo-<fecha>`.
+
+## 🚧 Supuestos y faltante del despliegue
+- 📦 Copia **todo** el proyecto salvo `.git`, cachés de Python y los `.env`. No sé qué quieres publicar ni qué servidor web lo sirve: dime qué archivos van y lo ajusto.
+- 🧪 Probé la simulación y el orden de las órdenes con un `ssh` de mentira; **no lo probé contra un servidor real**.
