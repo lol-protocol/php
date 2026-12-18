@@ -75,6 +75,10 @@ fi
 
 render_template bind/zona.db DOMAIN="$DOMAIN" SERIAL="$SERIAL" OVH_SECONDARY="$OVH_SECONDARY" VPS_IP="$VPS_IP" AAAA_RECORDS="$AAAA_RECORDS" | sudo tee /etc/bind/zones/db.$DOMAIN > /dev/null
 
+# La zona se valida ANTES de registrarla: si el archivo tuviera un error, abortamos sin haber tocado
+# named.conf.local (una zona registrada con un archivo invalido haria fallar a BIND al reiniciar).
+sudo named-checkzone $DOMAIN /etc/bind/zones/db.$DOMAIN
+
 # Registra la zona en la configuracion principal de BIND. 'type master' indica
 # que ESTE servidor es la fuente de verdad; allow-transfer/also-notify le dan
 # permiso explicito a OVH (y le avisan) para copiar la zona como respaldo.
@@ -104,7 +108,6 @@ fi
 # resolucion DNS de TODOS los dominios que dependan de este servidor
 echo "[4/4] Validando configuración..."
 sudo named-checkconf
-sudo named-checkzone $DOMAIN /etc/bind/zones/db.$DOMAIN
 
 # La unidad se llama "named" en Ubuntu 24.04; "bind9" es solo un ALIAS, y systemd se niega a
 # hacer "enable" sobre un alias ("Refusing to operate on alias name"): con bind9 el script

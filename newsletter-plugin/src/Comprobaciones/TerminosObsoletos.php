@@ -15,13 +15,15 @@ use LolProtocol\NewsletterPlugin\Docs\Resultado;
  */
 final class TerminosObsoletos implements Comprobacion
 {
+    private const EN_DESTINATARIO = ' en `sensitive_event_destinatario` (10-dic-2026)';
+
     /** @var array<string,string> fragmento => por qué ya no vale */
     public const OBSOLETOS = [
-        'sensitive_event_familiar' => 'la tabla se unificó en `sensitive_event_destinatario` (10-dic-2026)',
-        'estado_titular' => 'los estados viven en `sensitive_event_destinatario` (10-dic-2026)',
-        'estado_afectada' => 'los estados viven en `sensitive_event_destinatario` (10-dic-2026)',
-        'intentos_titular' => 'los intentos viven en `sensitive_event_destinatario` (10-dic-2026)',
-        'intentos_afectada' => 'los intentos viven en `sensitive_event_destinatario` (10-dic-2026)',
+        'sensitive_event_familiar' => 'la tabla se unificó' . self::EN_DESTINATARIO,
+        'estado_titular' => 'los estados viven' . self::EN_DESTINATARIO,
+        'estado_afectada' => 'los estados viven' . self::EN_DESTINATARIO,
+        'intentos_titular' => 'los intentos viven' . self::EN_DESTINATARIO,
+        'intentos_afectada' => 'los intentos viven' . self::EN_DESTINATARIO,
         'titular_id | null' => 'el evento lleva `titulares: [user_id]` (10-dic-2026)',
         'Preferencias de frecuencia' => 'la frecuencia la fija el perfil; el enlace dice «Preferencias» (2-dic-2026)',
         'sistema existente' => 'el plugin tiene su propio PostgreSQL y no se apoya en un sistema existente (docs/05, decisiones 21 y 22)',

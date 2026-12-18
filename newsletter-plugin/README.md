@@ -27,7 +27,7 @@ Los documentos se citan entre sí por número (decisión N, fila N, pregunta N) 
 
 ```
 php bin/comprobar-docs.php     # sale con 1 si algo no cuadra
-php pruebas/ejecutar.php       # pruebas del comprobador, con documentos de ejemplo
+php pruebas/ejecutar.php       # pruebas del comprobador (casos en pruebas/casos/, apoyo en pruebas/apoyo.php)
 ```
 
-Comprueba: numeración sin huecos, referencias cruzadas que existan, tablas del modelo con plazo y registro, términos de decisiones reemplazadas, y que la nota «Quedan abiertas» de `docs/00` coincida con las filas abiertas. Los helpers compartidos son `Indice` (qué series, tablas y filas abiertas leen los documentos y dónde viven), `Diferencias` (un problema por cada elemento que falta de un lado), `Documentos` (carga y «ruta:línea») y `Markdown` (secciones, listas, tablas); `src/cargar.php` es el cargador único de bin/ y pruebas/. Una comprobación nueva es una clase en `src/Comprobaciones/` que implementa `Comprobacion` y se suma en `Comprobador::comprobaciones()`. La CI lo corre en `.github/workflows/pruebas-newsletter-plugin.yml`.
+Comprueba: numeración sin huecos, referencias cruzadas que existan, tablas del modelo con plazo y registro, términos de decisiones reemplazadas, y que la nota «Quedan abiertas» de `docs/00` coincida con las filas abiertas. Los helpers compartidos son `Informe` (el texto y el código de salida del comprobador), `Indice` (qué series, tablas y filas abiertas leen los documentos y dónde viven), `Diferencias` (un problema por cada elemento que falta de un lado), `Documentos` (carga y «ruta:línea») y `Markdown` (secciones, listas, tablas); `src/cargar.php` es el cargador único de bin/ y pruebas/. Una comprobación nueva es una clase en `src/Comprobaciones/` que implementa `Comprobacion` y se suma en `Comprobador::comprobaciones()`. La CI lo corre en `.github/workflows/pruebas-newsletter-plugin.yml`.

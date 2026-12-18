@@ -9,7 +9,7 @@
   `remote-run`. **Sin hallazgos que corregir.** Observaciones que se dejan como están:
   - `07_B`: si `nginx -t` falla solo quita el vhost por defecto; los headers quedan escritos. Es una decisión
     documentada en el propio script y en su test.
-  - `06_C`: la zona se valida (`named-checkzone`) después de registrarla; mejora menor, en `02-PENDIENTES.md`.
+  - `06_C`: la zona se validaba después de registrarla (corregido más abajo, C6).
   - `remote-run.sh` usa `StrictHostKeyChecking=accept-new` (confía en la primera conexión): aceptado.
 - ✅ D1 · `docs/00-LEEME.md` · guía corta de Windows al VPS.
 - ✅ D2 · `docs/00-CONTEXTO_IA.md` · contexto para otra IA (sin ningún secreto).
@@ -19,8 +19,14 @@
 - ✅ D4 · `docs/02-PENDIENTES.md` · lo que queda, con prioridad.
 - ✅ CI · el shellcheck y `bash -n` de la CI incluyen `vps-setup/despliegue/*.sh`.
 
+## ✅ Segunda pasada
+- ✅ C6 · `06_C-setup-dns-server.sh` · `named-checkzone` corre justo después de escribir la zona y antes de
+  registrarla en `named.conf.local`; si la zona es inválida se aborta sin tocar la configuración de BIND.
+  2 pruebas nuevas (fallan con el código anterior).
+- ✅ C2 · `CLAUDE.md` raíz · el comando de shellcheck de `vps-setup/` incluye `despliegue/` (PR aparte).
+
 ## ⏳ No aplicado (y por qué)
 - C1 · rotar la contraseña filtrada: solo la persona puede hacerlo.
 - C4 · probar en un VPS real: no existe todavía.
 - C5 · Ubuntu 26.04: decisión de la persona (ver pendientes).
-- C6 · `manifiesto.tsv`: archivo compartido, va en un PR aparte.
+- `manifiesto.tsv`: se regenera aparte (archivo compartido).
