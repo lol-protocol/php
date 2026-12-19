@@ -29,6 +29,11 @@
 - ✅ `02-PENDIENTES.md` · quitado «Probar un `.epub` real»: se probó con *Pride and Prejudice* de Project Gutenberg (edición ilustrada de 24 MB y sin imágenes): título, autor e idioma bien, 1.462 pasajes, 65 capítulos, 0,1 s, y el chat cita pasajes relevantes con su capítulo. Anotado el defecto de los pies de ilustración en los títulos.
 - ⏳ Modo con IA · sigue sin probarse con la API real: el entorno de la nube no permite guardar una clave para los servidores de Anthropic.
 
+## Callar mejor
+- ✅ `src/Busqueda/Indice.php` y `src/Chat/Conversador.php` · el chat calla si el libro conoce menos del 40 % de las palabras de la pregunta (`Indice::fraccionConocida`, `Conversador::MIN_CONOCIDOS`), aunque algún pasaje pase el umbral: de 654 a 698 de 700 sin respuesta en las preguntas generadas, sin perder ninguna de las 2.240 con respuesta ni de las 65 escritas a mano.
+- ✅ `java/src/chatlibros/` · `Indice` y `Conversador` hacen lo mismo; `pruebas/datos/vectores-libros.tsv` trae filas `silencio` (y `pruebas/datos/preguntas-fuera-de-tema.tsv` las preguntas).
+- ✅ `docs/medicion.md` · sección «Palabras desconocidas para callar»: qué señales se probaron (la cobertura del mejor pasaje no sirvió) y por qué 698 de 700 sobrestima (con 18 preguntas naturales fuera de tema, 5 callan).
+
 ## Revisión de errores
 - 🐞 B1 · `src/Libros/XhtmlAPasajes.php` · un `<br>` dentro de un párrafo pegaba las palabras (`verso uno<br/>verso dos` daba «verso unoverso dos»): se usaba `textContent`. Ahora `textoDe()` pone un espacio.
 - 🐞 B2 · `src/Libros/XhtmlAPasajes.php` · el texto de `script`, `style`, `math`, `svg`… dentro de un párrafo o encabezado se colaba en el pasaje (`OMITIR` solo valía al recorrer hijo por hijo). Ahora `textoDe()` los salta. Dos pruebas nuevas en `pruebas/secciones/08-libros.php`.

@@ -52,6 +52,31 @@ final class Indice
     }
 
     /**
+     * La parte de las palabras de la consulta que el libro conoce, es decir, que aparecen en algún pasaje. Cada palabra
+     * viene con sus equivalentes (sinónimos): basta con que el libro conozca uno. Una pregunta de la que el libro no
+     * conoce casi nada no es sobre él, aunque un pasaje comparta una palabra suelta.
+     *
+     * @param list<list<string>> $palabras cada una, con los términos que la representan (ella misma y sus sinónimos)
+     * @return float entre 0 y 1; 1 si no hay palabras
+     */
+    public function fraccionConocida(array $palabras): float
+    {
+        if ($palabras === []) {
+            return 1.0;
+        }
+        $conocidas = 0;
+        foreach ($palabras as $terminos) {
+            foreach ($terminos as $t) {
+                if (isset($this->idf[$t])) {
+                    $conocidas++;
+                    break;
+                }
+            }
+        }
+        return $conocidas / count($palabras);
+    }
+
+    /**
      * Pasajes más parecidos a la consulta, del más parecido al menos parecido.
      *
      * @param list<string> $terminos términos ya normalizados (Normalizador::terminos)
