@@ -1,5 +1,5 @@
 {
-  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Dos están verificadas (spa-c1, Bécquer, y spa-c4, Darío): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. Las otras cuatro siguen sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
+  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Tres están verificadas (spa-c1, Bécquer; spa-c4, Darío; y spa-c6, Calderón): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. Las otras tres siguen sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
   "citas": [
     {
       "id": "spa-c1",
@@ -54,7 +54,8 @@
         "Hay variantes entre ediciones en esta estrofa: una búsqueda web mostró «en junio como en enero» y «en julio como en enero». Hay que decidir con la edición de 1891.",
         "La puntuación y las mayúsculas de la estrofa.",
         "Que la estrofa completa quede entre 6 y 20 palabras.",
-        "Búsqueda del 2026-12-17 sin resultado legible: el OCR de las Obras de Martí editadas por Gonzalo de Quesada en archive.org (mart04quesgoog, mart05quesgoog) no deja buscar dentro; Granos de oro (Project Gutenberg n.º 43861) no trae este poema; LiederNet tiene la estrofa (TextId=67916) pero la herramienta de lectura no devolvió el texto. Falta un escaneo de 1891, o de una edición antigua, que se pueda leer."
+        "Búsqueda del 2026-12-17 sin resultado legible: el OCR de las Obras de Martí editadas por Gonzalo de Quesada en archive.org (mart04quesgoog, mart05quesgoog) no deja buscar dentro; Granos de oro (Project Gutenberg n.º 43861) no trae este poema; LiederNet tiene la estrofa (TextId=67916) pero la herramienta de lectura no devolvió el texto. Falta un escaneo de 1891, o de una edición antigua, que se pueda leer.",
+        "Hallado el 2026-12-19: Wikisource ya se abre desde el entorno. Su página «Versos sencillos (J. Martí): XXXIX» (revisión 1506459; no dice qué edición transcribe) da la estrofa como «Cultivo una rosa blanca / En julio como enero, / Para el amigo sincero / Que me da su mano franca.» (18 palabras, con «julio» y no «junio»). Falta contrastarla con un escaneo de 1891 o de una edición antigua, y una segunda fuente de otro sitio."
       ]
     },
     {
@@ -77,7 +78,8 @@
         "Edición base antigua (por ejemplo, la de Inundación castálida, 1689) y que no sea una edición crítica moderna.",
         "Que el cuarteto entero (una sola oración) quede entre 6 y 20 palabras.",
         "Hallado el 2026-12-17: el primer cuarteto tiene unas 21 palabras y dos contracciones «del» (el piloto evita contracciones), así que tal cual no cabe. Hay que elegir otro fragmento: el último terceto («es una necia diligencia errada, / es un afán caduco y, bien mirado, / es cadáver, es polvo, es sombra, es nada», 20 palabras, sin contracciones) cabe, pero pierde el tema del color.",
-        "Fuentes revisadas el 2026-12-17: el escaneo de Poemas de la única poetisa americana (Valencia, Antonio Bordazar, 1709; archive.org, poemasdelaunicap00juan) tiene el soneto en la p. 24, pero su OCR es muy ruidoso («ESte que ves , engaño colorido,», «es cadáver, es polvo, es lombra, es nada»); las Obras selectas de Juan León Mera (Quito, 1873; Project Gutenberg n.º 74087) no lo traen. Falta leer el escaneo a ojo y una segunda fuente de otro sitio."
+        "Fuentes revisadas el 2026-12-17: el escaneo de Poemas de la única poetisa americana (Valencia, Antonio Bordazar, 1709; archive.org, poemasdelaunicap00juan) tiene el soneto en la p. 24, pero su OCR es muy ruidoso («ESte que ves , engaño colorido,», «es cadáver, es polvo, es lombra, es nada»); las Obras selectas de Juan León Mera (Quito, 1873; Project Gutenberg n.º 74087) no lo traen. Falta leer el escaneo a ojo y una segunda fuente de otro sitio.",
+        "Búsqueda del 2026-12-19: Wikisource no tiene una página con «Este que ves, engaño colorido» (la búsqueda por esa frase no dio resultados). Sigue faltando leer el escaneo de 1709 a ojo y una segunda fuente de otro sitio."
       ]
     },
     {
@@ -134,29 +136,48 @@
         "Que los versos 13 y 14 sean los que se cree y su texto exacto: el soneto se publicó tras su muerte y circulan versiones distintas.",
         "Una edición antigua o de dominio público como base, no una edición crítica moderna.",
         "Que los dos versos juntos queden entre 6 y 20 palabras.",
-        "Fuentes revisadas el 2026-12-17: el soneto está en El Parnaso español (escaneos de 1660, Pablo de Val, y de 1668, Melchor Sánchez, en archive.org: elparnassoespano00quev y elparnasoespanol00quev, pp. 206 y 200), pero el OCR del último verso sale roto («Polvo fernán,mas polvo enamorado») y el verso 13 no aparece. LiederNet (TextId=61596) lo da como el n.º 227 del Parnaso de 1648, pero la herramienta de lectura no devolvió el texto. Las cien mejores poesías de Menéndez Pelayo (Project Gutenberg n.º 65880) no lo traen. Falta leer un escaneo a ojo y una segunda fuente de otro sitio."
+        "Fuentes revisadas el 2026-12-17: el soneto está en El Parnaso español (escaneos de 1660, Pablo de Val, y de 1668, Melchor Sánchez, en archive.org: elparnassoespano00quev y elparnasoespanol00quev, pp. 206 y 200), pero el OCR del último verso sale roto («Polvo fernán,mas polvo enamorado») y el verso 13 no aparece. LiederNet (TextId=61596) lo da como el n.º 227 del Parnaso de 1648, pero la herramienta de lectura no devolvió el texto. Las cien mejores poesías de Menéndez Pelayo (Project Gutenberg n.º 65880) no lo traen. Falta leer un escaneo a ojo y una segunda fuente de otro sitio.",
+        "Hallado el 2026-12-19: Wikisource («Amor constante más allá de la muerte», revisión 1543460; no dice qué edición transcribe y el texto está modernizado) cierra el soneto con «serán ceniza, mas tendrá sentido; / polvo serán, mas polvo enamorado.» (10 palabras). Es una sola fuente y sin edición antigua declarada, así que no basta: falta contrastarla con El Parnaso español o con otra edición antigua."
       ]
     },
     {
       "id": "spa-c6",
       "idioma": "spa",
-      "texto": null,
+      "texto": "Que toda la vida es sueño,\nY los sueños sueños son.",
       "autor": "Pedro Calderón de la Barca",
       "fallecimiento": 1681,
       "obra": "La vida es sueño",
-      "ubicacion": "Monólogo de Segismundo en la jornada II, últimos versos",
-      "edicion": null,
-      "fuentes": [],
-      "dominio_publico": "Fallecido en 1681: de dominio público aun con vida+100. Falta elegir una edición que también lo sea.",
-      "tema": ["sueño", "vida"],
-      "etiquetas": null,
-      "estado": "sin-verificar",
-      "por_comprobar": [
-        "En qué jornada y escena está el pasaje y su texto exacto.",
-        "La puntuación y la ortografía de la edición base (hay ediciones modernizadas).",
-        "Una edición antigua o de dominio público como base.",
-        "Hallado el 2026-12-17: el Teatro selecto de Calderón (Madrid, Biblioteca Clásica, 1881, tomo 1; Project Gutenberg n.º 54436, leído en el espejo GITenberg de GitHub) cierra el monólogo con «¿Qué es la vida? Un frenesí: / ¿Qué es la vida? Una ilusion, / Una sombra, una ficcion, / Y el mayor bien es pequeño; / Que toda la vida es sueño, / Y los sueños sueños son.» Los dos últimos versos (11 palabras) servirían de cita.",
-        "La segunda fuente que se encontró (LiederNet, sin edición declarada) dice «que toda la vida es sueño, / y los sueños, sueños son.»: las mismas palabras con otra coma y otras mayúsculas, así que no confirma la puntuación de 1881. Falta una segunda edición antigua de otro sitio (las de Hartzenbusch, 1881, y la suelta de 1726 en archive.org no se pudieron leer)."
+      "ubicacion": "Jornada segunda, escena XIX: los dos últimos versos del monólogo de Segismundo",
+      "edicion": "Teatro selecto, tomo 1, de Pedro Calderón de la Barca, con estudios de Marcelino Menéndez y Pelayo, Madrid, Biblioteca Clásica, 1881 (Imp. Central á cargo de Víctor Saiz), en la transcripción de Project Gutenberg n.º 54436",
+      "fuentes": [
+        {
+          "nombre": "Project Gutenberg n.º 54436 (la edición de la Biblioteca Clásica, 1881)",
+          "url": "https://www.gutenberg.org/ebooks/54436",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "extracto": "fuentes/spa-c6-gutenberg-54436.txt",
+          "nota": "Leído de pg54436.txt, líneas 5412 y 5413; el extracto guarda su SHA-256. La transcripción dice que corrigió sin avisar los errores de imprenta, así que el segundo escaneo importa."
+        },
+        {
+          "nombre": "archive.org: OCR del escaneo de La vida es sueño: comedia famosa, 1813 (lavidaessueocome00cald_3)",
+          "url": "https://archive.org/details/lavidaessueocome00cald_3",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "nota": "El OCR (SHA-256 del _djvu.txt: 22d8dab04f0b5d946dfb456eeca9d7b0d1f220724fb7935da4545613fca5c0bc) da «que toda la vida es sueño, / y los sueños. sueños son.»: las mismas palabras, con minúscula a principio de verso y un punto que es ruido del OCR. La edición de 1814 (lavidaessueocome00cald_2) da «que toda la vida es sueño, / los sueños sueños son.», sin la «y», que parece pérdida del OCR."
+        }
+      ],
+      "dominio_publico": "Fallecido en 1681: de dominio público aun con vida+100. Las ediciones consultadas son de 1813 y 1881.",
+      "tema": [
+        "sueño",
+        "vida"
+      ],
+      "etiquetas": [["Que", "SCONJ"], ["toda", "DET"], ["la", "DET"], ["vida", "NOUN"], ["es", "AUX"], ["sueño", "NOUN"], [",", "PUNCT"], ["Y", "CCONJ"], ["los", "DET"], ["sueños", "NOUN"], ["sueños", "NOUN"], ["son", "AUX"], [".", "PUNCT"]],
+      "estado": "verificada",
+      "etiquetado": "A mano por Claude (asistente de IA) el 2026-12-19, con las convenciones de docs/GUIA-REVISION.md. Sin revisión humana todavía.",
+      "notas": [
+        "Se toman los dos versos finales del monólogo, tal como están en la edición de 1881. Las ediciones antiguas consultadas coinciden en las palabras («sueños sueños son», con o sin coma en medio) y difieren solo en la puntuación y las mayúsculas.",
+        "La edición de 1900 (Leipzig, Pandora; la de Wikisource y la de archive.org son la misma) y la de 1904 de archive.org (lavidaessueo00goog) traen «Y los sueños sueño son.», sin la «s»: parece una errata de esas ediciones y no se sigue. Si alguien coteja una edición anterior a 1813 y difiere, se anota aquí.",
+        "Las dos fuentes son de sitios distintos (gutenberg.org y archive.org), pero la segunda es OCR de un escaneo: el texto exacto solo está guardado en el extracto de la primera."
       ]
     }
   ]

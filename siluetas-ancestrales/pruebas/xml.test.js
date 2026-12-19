@@ -30,7 +30,7 @@ test('todos los ejemplos commiteados son XML válido, con ids únicos y referenc
 });
 
 test('el SVG de cada combinación de vista, pose y manos es XML válido', () => {
-  const poses = [undefined, 'firme', 'infantil', 'mayor', 'segun-edad', { manos: 'juntas' }, { manos: 'plegaria' }, { manos: 'cruzados' }, { manos: 'jarras' }, { manos: 'espalda' }, { brazoLibre: 'pecho' }, { brazoLibre: 'cintura' }, { brazoLibre: 'bolsillo' }, { saludoEstilo: 'alto' }];
+  const poses = [undefined, 'firme', 'infantil', 'mayor', 'segun-edad', { manos: 'juntas' }, { manos: 'plegaria' }, { manos: 'cruzados' }, { manos: 'jarras' }, { manos: 'espalda' }, { brazoLibre: 'espalda' }, { brazoLibre: 'pecho' }, { brazoLibre: 'cintura' }, { brazoLibre: 'bolsillo' }, { saludoEstilo: 'alto' }];
   let n = 0;
   for (const vista of ['frente', 'espalda']) for (const pose of poses) for (const saludo of ['derecha', 'izquierda', 'ninguno']) for (const detalle of ['minimo', 'medio', 'alto']) {
     comprobarXml(generarSVG({ semilla: ++n, vista, pose, saludo, detalle, edad: 6 + (n % 80), sexo: n % 2 ? 'f' : 'm' }), `${vista}/${JSON.stringify(pose)}/${saludo}/${detalle}`);

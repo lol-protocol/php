@@ -3,3 +3,5 @@ spa,cita,spa-c1,dudoso,auto:revisar-auto,2026-12-17,"Hacen falta extractos de do
 spa,etiquetas,spa-c1,correcto,auto:revisar-auto,2026-12-17,"93.3 % de acuerdo con etiquetador-pos (modelo spa.json.gz, sha256 5f0fd7a83a07) (14 de 15 palabras); el mínimo es 90 %."
 spa,cita,spa-c4,dudoso,auto:revisar-auto,2026-12-17,"Hacen falta extractos de dos sitios distintos con el texto exacto y hay 1: la fuente 2 no tiene un extracto guardado que se pueda leer."
 spa,etiquetas,spa-c4,correcto,auto:revisar-auto,2026-12-17,"100.0 % de acuerdo con etiquetador-pos (modelo spa.json.gz, sha256 5f0fd7a83a07) (12 de 12 palabras); el mínimo es 90 %."
+spa,cita,spa-c6,dudoso,auto:revisar-auto,2026-12-19,"Hacen falta extractos de dos sitios distintos con el texto exacto y hay 1: la fuente 2 no tiene un extracto guardado que se pueda leer."
+spa,etiquetas,spa-c6,correcto,auto:revisar-auto,2026-12-19,"100.0 % de acuerdo con etiquetador-pos (modelo spa.json.gz, sha256 5f0fd7a83a07) (13 de 13 palabras); el mínimo es 90 %."

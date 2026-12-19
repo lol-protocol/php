@@ -17,10 +17,10 @@ use App\Support\Datos\Migrator;
  */
 trait ServidorDePrueba
 {
-    private static string $dir;
-    private static int $puerto;
+    protected static string $dir;
+    protected static int $puerto;
     /** @var resource|null */
-    private static $servidor = null;
+    protected static $servidor = null;
 
     /**
      * Migrates and seeds both sites in a folder of their own, lets $preparar change them (it gets the folder),
@@ -30,7 +30,7 @@ trait ServidorDePrueba
      *                                       value is the test's folder
      * @param (callable(string): void)|null $preparar
      */
-    private static function servidorIniciar(string $nombre, array $entorno = [], ?callable $preparar = null): void
+    protected static function servidorIniciar(string $nombre, array $entorno = [], ?callable $preparar = null): void
     {
         self::$dir = sys_get_temp_dir() . "/url-routing-{$nombre}-" . getmypid();
         // Sessions go to a folder of their own, to count what a request leaves behind.
@@ -78,7 +78,7 @@ trait ServidorDePrueba
         self::fail('The built-in server did not start: ' . (string)@file_get_contents(self::$dir . '/server.err'));
     }
 
-    private static function servidorDetener(): void
+    protected static function servidorDetener(): void
     {
         if (is_resource(self::$servidor)) {
             proc_terminate(self::$servidor);
@@ -91,7 +91,7 @@ trait ServidorDePrueba
      * The limiter allows 100 requests a minute per IP and every request here comes from 127.0.0.1: a class that
      * makes more starts again from zero (only the limiter's own files go).
      */
-    private static function reiniciarLimitador(): void
+    protected static function reiniciarLimitador(): void
     {
         foreach (glob(sys_get_temp_dir() . '/rate_limit_*') ?: [] as $archivo) {
             if (preg_match('/^rate_limit_[0-9a-f]{64}$/', basename($archivo)) === 1) {
@@ -106,7 +106,7 @@ trait ServidorDePrueba
      * @param array<string, string> $cabeceras request headers
      * @return array{status: int, headers: array<string, list<string>>, body: string}
      */
-    private function pedirAlServidor(string $host, string $uri, array $cabeceras = []): array
+    protected function pedirAlServidor(string $host, string $uri, array $cabeceras = []): array
     {
         $lineas = ["Host: {$host}"];
         foreach ($cabeceras as $nombre => $valor) {
