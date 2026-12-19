@@ -6,7 +6,7 @@ Resumen técnico. El detalle vive en `docs/`; los enlaces llevan a él.
 Una aplicación PHP que sirve dos sitios (genealogía y POS) según el `Host`. El tipo de recurso se deduce de la **forma** del primer segmento de la URL (largo y dígitos), no de palabras. Esquema: `docs/README_URLS.md`.
 
 ## Stack
-- PHP 8.1 o más (la CI prueba 8.1 a 8.4), extensiones `pdo`, `pdo_pgsql`, `pdo_sqlite`, `mbstring`, `ctype`.
+- PHP 8.1 o más (la CI prueba 8.1 a 8.5; 8.5 es el de Ubuntu 26.04), extensiones `pdo`, `pdo_pgsql`, `pdo_sqlite`, `mbstring`, `ctype`.
 - SQLite o PostgreSQL por sitio (`DB_DSN_<SITIO>` en `.env`). Sin framework.
 - Dependencias: solo `phpunit/phpunit` (desarrollo). Autoload PSR-4: `App\` en `src/`, `Tests\` en `tests/`.
 
@@ -19,6 +19,7 @@ Una aplicación PHP que sirve dos sitios (genealogía y POS) según el `Host`. E
 ## Decisiones que no se cambian sin preguntar
 - La privacidad pasa por `Support/Privacidad`: ningún SQL lee `personas`, `sucesos` ni `registros` directo, salvo lo listado en `tests/App/Support/PrivacidadSinAtajosTest.php`.
 - El código sin uso no se borra: se marca `@deprecated` (por ejemplo `Support/Operacion/APM.php`).
+- Exclusiones (tabla `exclusion`, migraciones 016 y 017, `ExclusionRepository`): una activa oculta a la persona como si fuera privada. Hoy nada del sitio las llama: faltan el formulario y el panel (`docs/ACCESO.md`).
 - Sin correo de contacto: se contacta por los formularios `/s/{id}/` y `/r/{id}/`.
 - Plazo de respuesta de 30 días corridos: **provisional**, pendiente de confirmar (ver `CUMPLIMIENTO-LEY-21719.md` en la raíz del repositorio).
 - Copias de seguridad de 30 días; sin cifrar por ahora (`docs/DESPLIEGUE.md`, paso 11).
