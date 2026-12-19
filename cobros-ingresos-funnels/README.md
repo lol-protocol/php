@@ -67,8 +67,8 @@ Pequeño sistema en PHP (sin framework) para analizar:
   abajo), el usuario de toda entrada nueva es "Sistema"; las de antes de sacarlo
   conservan el suyo.
 - **Paginación** en los listados grandes (boletas, pagos, clientes).
-- **Exportar a CSV** las tres listas de trabajo: Cobros e ingresos (`?page=cobros-csv`),
-  Pagos (`?page=pagos-csv`) y Cobranza (`?page=cobranza-csv`). Cada una tiene su enlace
+- **Exportar a CSV** las listas de trabajo: Cobros e ingresos (`?page=cobros-csv`),
+  Pagos (`?page=pagos-csv`), Cobranza (`?page=cobranza-csv`) y Notas de crédito (`?page=notas-csv`). Cada una tiene su enlace
   «Exportar CSV» y baja **todas** las filas que la pantalla mostraría con sus filtros
   actuales (período, estado, cliente, alcance, orden), no solo la página que se ve. Es un
   CSV estándar (UTF-8 con marca de orden para que Excel muestre bien las tildes, comas,
@@ -707,7 +707,7 @@ src/
                       petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
   Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
-                      `CsvDeCohortes`, `CsvDeFlujoDeCaja`): el nombre del archivo, los encabezados
+                      `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`): el nombre del archivo, los encabezados
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
   Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...) más
                       IngresosYCobrosRepository (kpis, ingresos y cobros por mes, por método de pago),
