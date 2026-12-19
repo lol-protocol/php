@@ -129,7 +129,14 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/patrones.js` | Cómo se tocan los acordes, el bajo y el arpegio de cada bloque. |
 | `js/voces.js` | Conducción de voces y eventos de un MIDI «tal cual». |
 | `js/sf2.js` | Lector de SoundFont 2 y 3: zonas, moduladores, LFO, envolventes y muestras Ogg. |
-| `js/flac.js` | Codificador FLAC, MD5 y WAV. |
+| `js/flac.js` | Codificador FLAC y escritor WAV: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/flac-bits.js` | Escritor de bits y unión de partes de bytes. |
+| `js/flac-hash.js` | CRC-8, CRC-16 y MD5. |
+| `js/flac-rice.js` | Predictores fijos y código de Rice. |
+| `js/flac-lpc.js` | Predicción lineal (LPC). |
+| `js/flac-subtrama.js` | Escritura de una subtrama y utilidades de cabecera. |
+| `js/flac-codificador.js` | El codificador FLAC: bloques, estéreo, cabeceras y STREAMINFO. |
+| `js/flac-wav.js` | Escritor WAV PCM. |
 | `js/dsp.js` | Los instrumentos propios: filtros, síntesis aditiva, Karplus-Strong, recetas de cada instrumento y de la batería, y la respuesta al impulso de la reverberación. |
 | `js/sintetizador.js` | Motor de Web Audio: toca los instrumentos propios y la SoundFont, y la mezcla. Solo navegador. |
 | `js/visual-puro.js` | Lo que las visualizaciones calculan sin dibujar: ajustes de la MilkDrop (validación, importación, estilos), partículas, proyección 3D, barras del espectro y lluvia de notas. |
