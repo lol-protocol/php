@@ -90,3 +90,7 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ✅ `02-PENDIENTES.md` · el pendiente sobre `pendientesDePurga()` ya estaba hecho (el script de purga ya dice cuántos
 	purgó, y la función tiene llamador en la app); pasa a «Ya resuelto» y el CSV de notas de crédito queda como el 7.
 - 🔎 Sin hallazgos de código: 1012 pruebas y PHPStan en PHP 8.3 y 8.5. Sin probar: Ubuntu 26.04 completo y un VPS real.
+
+## Partir la prueba más larga (19-dic-2026)
+- ♻️ `tests/Http/AltasEdicionesYAnulacionesTest.php` (1.206 líneas, 33 pruebas) se parte por tema en cinco clases: `AltasEnviosRepetidosTest`, `AltasMontosTest`, `AltasClientesTest`, `AltasPagosYBoletasTest` y `AltasAuditoriaYConfirmacionesTest`. Lo que compartían (el cliente 1 del seed y las boletas y pagos de prueba que se borran al terminar) va a `AltasTestCase`, que extiende `HttpTestCase`.
+- 🧪 Las mismas 1012 pruebas y las mismas 33 de este archivo antes y después; PHPStan sin errores.
