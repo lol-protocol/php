@@ -128,7 +128,13 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/progresiones.js` | Progresiones, cadencias, modos de color y rango de la melodía. Solo datos. |
 | `js/patrones.js` | Cómo se tocan los acordes, el bajo y el arpegio de cada bloque. |
 | `js/voces.js` | Conducción de voces y eventos de un MIDI «tal cual». |
-| `js/sf2.js` | Lector de SoundFont 2 y 3: zonas, moduladores, LFO, envolventes y muestras Ogg. |
+| `js/sf2.js` | Lector de SoundFont 2 y 3: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/sf2-generadores.js` | Tabla de generadores y valores por omisión. |
+| `js/sf2-bytes.js` | Ayudas de bajo nivel: bytes, nombres, rangos y acotar. |
+| `js/sf2-moduladores.js` | Moduladores: fuentes, curvas y su aplicación. |
+| `js/sf2-lectura.js` | Lectura del archivo: bloques, presets, instrumentos y muestras. |
+| `js/sf2-regiones.js` | Qué zonas tocar para un banco, programa, nota y velocidad. |
+| `js/sf2-muestras.js` | Datos de muestra, decodificación de SoundFont 3 y lista de presets. |
 | `js/flac.js` | Codificador FLAC y escritor WAV: la API pública, que junta las piezas de abajo. Navegador y Node. |
 | `js/flac-bits.js` | Escritor de bits y unión de partes de bytes. |
 | `js/flac-hash.js` | CRC-8, CRC-16 y MD5. |
