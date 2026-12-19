@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
+use App\Controllers\Genealogy\Solicitud\Avisos;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Nucleo\Config;
-use App\Support\Web\ErrorPage;
-use App\Support\Seguridad\RateLimiter;
 use App\Support\Nucleo\ServiceLocator;
+use App\Support\Seguridad\RateLimiter;
+use App\Support\Web\ErrorPage;
 
 /**
  * /s/{id}/ — anyone, with an account or without one, can ask what the site holds about a persona, to correct it or to
@@ -23,6 +24,8 @@ use App\Support\Nucleo\ServiceLocator;
  */
 class SolicitudController extends BaseController
 {
+    use Avisos;
+
     private const MAX_DETALLE = 2000;
     private const MAX_CONTACTO = 254;
     /** A solicitud a visitor may send per hour (SOLICITUD_MAX_POR_HORA). One hour is RateLimiter::VENTANA_MAXIMA. */
@@ -90,34 +93,5 @@ class SolicitudController extends BaseController
         $this->flash("Recibimos tu solicitud n.º {$numero}. La revisa una persona y te escribe a {$valores['contacto']}; antes de entregar o cambiar nada te pedirá un dato para comprobar que eres quien dice.");
 
         return $this->redirect(enlace($tipo, $id));
-    }
-
-    /** A 429 with the reason in a sentence and when to try again, for a visitor who sent too many solicitudes. */
-    private function demasiados(string $mensaje, int $segundos): string
-    {
-        http_response_code(429);
-        header('Retry-After: ' . max(1, $segundos));
-
-        return ErrorPage::page(429, 'Demasiadas solicitudes', htmlspecialchars($mensaje));
-    }
-
-    /**
-     * @param array{derecho: string, detalle: string, contacto: string} $valores
-     * @return array<string, string> field => message
-     */
-    private static function errores(array $valores): array
-    {
-        $errores = [];
-        if (!isset(SolicitudRepository::DERECHOS[$valores['derecho']])) {
-            $errores['derecho'] = 'Elige qué quieres pedir.';
-        }
-        if ($valores['detalle'] === '' || mb_strlen($valores['detalle']) > self::MAX_DETALLE || !mb_check_encoding($valores['detalle'], 'UTF-8')) {
-            $errores['detalle'] = 'Cuéntanos qué datos y de qué persona, en hasta ' . self::MAX_DETALLE . ' caracteres.';
-        }
-        if (strlen($valores['contacto']) > self::MAX_CONTACTO || filter_var($valores['contacto'], FILTER_VALIDATE_EMAIL) === false) {
-            $errores['contacto'] = 'Escribe un correo donde podamos responderte.';
-        }
-
-        return $errores;
     }
 }

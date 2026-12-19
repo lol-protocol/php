@@ -66,3 +66,10 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 ## 🧱 Partir PagesTest (ronda 5)
 - ♻️ `tests/App/Integration/PagesTest.php` (1.949 líneas, 113 pruebas) se parte por tema en siete clases y una base: `PagesTest` (las páginas, sus errores y las marcas para buscadores, 371), `SitemapsTest` (129), `CarritoTest` (291), `AccesoDelPropietarioTest` (341), `PersonasVivasYPrivadasTest` (381), `IdiomasTest` (173) y `BusquedaYFiltrosTest` (237). Lo que compartían (la base de datos de ejemplo por sitio y las funciones que hacen un pedido) va a la clase abstracta `Tests\Support\PruebaDeSitio`.
 - 🧪 Las mismas 113 pruebas y las mismas 1.390 de toda la suite antes y después (`phpunit --list-tests`), con 6 omitidas como antes. Cada clase migra y siembra su propia base de ejemplo (la suite entera corrió en 40 s).
+
+## 🧱 Partir cuatro pruebas más (ronda 6)
+- ♻️ `ResponseHeadersTest` (531 líneas) → `ResponseHeadersTest`, `ResponseHeadersFragmentoTest`, `ResponseHeadersSeguridadTest` y `ResponseHeadersSesionTest`, sobre la base `Tests\Support\PruebaDeCabeceras` (el servidor, los tokens y las entregas). `ServidorDePrueba` pasó sus miembros de `private` a `protected` para que las subclases los usen.
+- ♻️ `PrivacidadRepositoriesTest` (676) → `PrivacidadRepositoriesTest`, `PrivacidadPersonasTest`, `PrivacidadSucesosTest` y `PrivacidadNacimientoOcultoTest`, sobre `Tests\Support\PruebaDePrivacidad` (las personas de ejemplo, la fecha fija y los ayudantes).
+- ♻️ `CopiasTest` (518) → `CopiasTest`, `CopiasPostgresTest`, `CopiasCifradasTest` y `CopiasVigilarYVerificarTest`, sobre `Tests\Support\PruebaDeCopias`.
+- ♻️ `DatabaseTest` (449) → `DatabaseTest`, `DatabaseTransaccionesTest` y `DatabaseSqliteFuncionesTest`, sobre `Tests\Support\PruebaDeDatabase`.
+- 🧪 Las mismas 1.392 pruebas de toda la suite antes y después (`phpunit --list-tests`).
