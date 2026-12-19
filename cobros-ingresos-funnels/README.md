@@ -11,7 +11,7 @@ Pequeño sistema en PHP (sin framework) para analizar:
   días de la boleta que lleva más tiempo vencida), con su email para reclamar y un acceso directo a
   registrar su pago. Se ve por defecto a los que tienen saldo vencido, o todo el saldo abierto, y se
   ordena por monto vencido, antigüedad, saldo o nombre. Sus totales son los del Dashboard: las dos
-  pantallas salen de la misma consulta (`IngresosYCobrosRepository::saldosAbiertosSql()`).
+  pantallas salen de la misma consulta (`CarteraAbierta::saldosAbiertosSql()`).
 - **Flujo de caja esperado** (`?page=flujo`): lo que falta cobrar, repartido por el mes en que se
   espera cobrarlo, en USD a la tasa de hoy: lo ya vencido aparte, un mes por cada uno de los
   próximos 3, 6 (por defecto) o 12, y «Más adelante». La suma de las filas es exactamente la cartera
@@ -710,8 +710,8 @@ src/
                       `CsvDeCohortes`, `CsvDeFlujoDeCaja`): el nombre del archivo, los encabezados
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
   Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...) más
-                      IngresosYCobrosRepository (kpis, ingresos y cobros por mes,
-                      antigüedad de cartera, por método de pago; su
+                      IngresosYCobrosRepository (kpis, ingresos y cobros por mes, por método de pago),
+                      CarteraAbierta (la antigüedad de la cartera; su
                       `saldosAbiertosSql()` es la única definición de cartera),
                       CobranzaRepository (esa cartera por cliente),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento),

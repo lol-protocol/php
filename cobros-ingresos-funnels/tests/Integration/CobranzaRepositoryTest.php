@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\CobranzaRepository;
-use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\PagoRepository;
 use DateTimeImmutable;
 
@@ -228,7 +228,7 @@ final class CobranzaRepositoryTest extends IntegracionTestCase
         $this->boleta($cliente, 1500.0, -3);
         $this->boleta($cliente, 600.0, 20);
 
-        $cartera = (new IngresosYCobrosRepository())->carteraPorAntiguedad();
+        $cartera = (new CarteraAbierta())->carteraPorAntiguedad();
         $resumen = (new CobranzaRepository())->resumen();
 
         self::assertEqualsWithDelta(array_sum($cartera), $resumen['saldo_usd'], 0.05);

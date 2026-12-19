@@ -6,6 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Dominio\EstadoBoleta;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
@@ -19,7 +20,7 @@ final class IngresosYCobrosRepositoryTest extends IntegracionTestCase
 {
     public function testCarteraPorAntiguedadSoloSumaSaldosPositivosYCoincideConLaSumaIndependiente(): void
     {
-        $buckets = (new IngresosYCobrosRepository())->carteraPorAntiguedad();
+        $buckets = (new CarteraAbierta())->carteraPorAntiguedad();
 
         self::assertSame(['Al día', '1-30 días', '31-60 días', '61+ días'], array_keys($buckets));
         foreach ($buckets as $monto) {
@@ -56,7 +57,7 @@ final class IngresosYCobrosRepositoryTest extends IntegracionTestCase
         $repo = new IngresosYCobrosRepository();
 
         foreach ([-5, 0, 1, 30, 31, 60, 61, 400] as $diasVencida) {
-            $antes = $repo->carteraPorAntiguedad();
+            $antes = (new CarteraAbierta())->carteraPorAntiguedad();
             (new BoletaRepository())->crear([
                 'cliente_id' => 1,
                 'concepto' => 'Test de tramos de antiguedad',
@@ -66,7 +67,7 @@ final class IngresosYCobrosRepositoryTest extends IntegracionTestCase
                 // «%+d» pone el signo explicito: con «--5 days» (vence dentro de 5) el resultado depende de la version de PHP
                 'fecha_vencimiento' => date('Y-m-d', strtotime(sprintf('%+d days', -$diasVencida))),
             ]);
-            $despues = $repo->carteraPorAntiguedad();
+            $despues = (new CarteraAbierta())->carteraPorAntiguedad();
 
             $cambios = [];
             foreach ($antes as $tramo => $total) {
@@ -76,7 +77,7 @@ final class IngresosYCobrosRepositoryTest extends IntegracionTestCase
             }
 
             self::assertSame(
-                [IngresosYCobrosRepository::tramoDeAntiguedad($diasVencida)],
+                [CarteraAbierta::tramoDeAntiguedad($diasVencida)],
                 array_keys($cambios),
                 "una boleta que vence hace {$diasVencida} dias tiene que sumar solo en su tramo"
             );
@@ -105,11 +106,11 @@ final class IngresosYCobrosRepositoryTest extends IntegracionTestCase
         ]);
         $tasa = fn (string $moneda): float => (float) Database::connection()->query("SELECT tasa_a_usd FROM monedas WHERE codigo = '{$moneda}'")->fetchColumn();
 
-        $antes = array_sum($repo->carteraPorAntiguedad());
+        $antes = array_sum((new CarteraAbierta())->carteraPorAntiguedad());
         $nueva('COP', '30.00');
-        $despuesDeLosPesos = array_sum($repo->carteraPorAntiguedad());
+        $despuesDeLosPesos = array_sum((new CarteraAbierta())->carteraPorAntiguedad());
         $nueva('KWD', '0.01');
-        $despuesDeLosDinares = array_sum($repo->carteraPorAntiguedad());
+        $despuesDeLosDinares = array_sum((new CarteraAbierta())->carteraPorAntiguedad());
 
         self::assertSame('vencida', EstadoBoleta::calcular(30.0, 0.0, $vencimiento)['estado'], 'el listado muestra los 30 pesos como vencidos');
         self::assertEqualsWithDelta(30 * $tasa('COP'), $despuesDeLosPesos - $antes, 0.00001, '...y la cartera los cuenta, valgan lo que valgan en dolares');
