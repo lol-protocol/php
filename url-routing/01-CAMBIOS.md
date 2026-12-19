@@ -50,3 +50,15 @@ Diagnóstico solo de lectura (código compilado, servidor y scripts probados de 
 - ♻️ `bin/persona.php` baja de 224 a 39 líneas: su lógica (leer la orden y las opciones, y un método por comando) pasa a `App\Support\Operacion\PersonaCli`, que devuelve el código de salida. Los mensajes, la salida estándar y la de error son los mismos.
 - ➖ `deploy/smoke-test.sh` (491 líneas) no se tocó: es una lista seguida de comprobaciones contra un servidor y una base reales (la CI la corre con PostgreSQL), y aquí no hay `shellcheck` ni cómo correrla entera para comprobar un cambio.
 - 🧪 1.378 pruebas OK (6 omitidas, como antes) y PHPStan 2.1 sin errores.
+
+# Cuarto pulido de `url-routing/`
+
+Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (primer pulido, #941): no se crearon de nuevo.
+
+## Correcciones
+- ✅ **C1** · `deploy/desplegar-vps.sh` · el respaldo previo escribe en `/var/backups` y lee el `.env` (`root:www-data`), y fallaba con un usuario normal. Ahora `mkdir` y `tar` pasan por `_como_root` (directo si ya eres root, `sudo` si no). El respaldo sigue en modo 600.
+- ✅ **C2** · `deploy/desplegar-vps.sh` · la simulación (sin argumentos) terminaba con error cuando la máquina no tenía un servicio `php*-fpm`. Ahora avisa y termina bien; con `--aplicar` sigue deteniéndose en ese paso.
+
+## Lo que no se hizo
+- 🧪 No se probó en un VPS real: se probó en un clon local con `git`, `composer`, `php`, `systemctl` y `sudo` falsos (usuario normal y root), más `shellcheck -S warning`.
+- ➖ `00-CONTEXTO_IA.md` no se tocó: lo cambia #1047.
