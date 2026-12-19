@@ -10,20 +10,20 @@ from nucleo.rutas import ESQUEMAS, cargar_json
 
 
 @lru_cache(maxsize=None)
-def _validador(nombre):
+def validador_de_esquema(nombre):
     esquema = cargar_json(ESQUEMAS / f"{nombre}.schema.json")
     return Draft202012Validator(esquema, format_checker=FormatChecker())
 
 
-def _errores(nombre, doc):
+def errores_de_esquema(nombre, doc):
     return [f"{'/'.join(map(str, e.absolute_path)) or '(raíz)'}: {e.message}"
-            for e in sorted(_validador(nombre).iter_errors(doc), key=lambda e: list(map(str, e.absolute_path)))]
+            for e in sorted(validador_de_esquema(nombre).iter_errors(doc), key=lambda e: list(map(str, e.absolute_path)))]
 
 
 def validar_diseno(doc, piezas=None):
     """Errores del diseño. Con `piezas` (ids del manifest) también comprueba que las
     referencias a piezas existan y que los recortes de imagen sean 1:7."""
-    errores = _errores("diseno", doc)
+    errores = errores_de_esquema("diseno", doc)
     if errores:
         return errores
     if doc["origen"] == "catalogo" and doc["id"] != f"cat:{doc['pieza']}":
@@ -41,7 +41,7 @@ def validar_diseno(doc, piezas=None):
 
 
 def validar_marca(doc):
-    errores = _errores("marca", doc)
+    errores = errores_de_esquema("marca", doc)
     if not errores and doc["posicion"]["fin"] < doc["posicion"]["inicio"]:
         errores.append("posicion: fin anterior a inicio")
     return errores

@@ -1,13 +1,13 @@
 """Motivos del Naturalismo."""
 
 from nucleo.escena import ALTO, ANCHO
-from ..geometria import _suelo, _x
+from ..geometria import suelo_bajo, x_al_azar
 
 
 def _mina(esc, rng, p, altura):
     """Castillete de mina: torre en A con polea, y la casa de máquinas."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 20, y), (x - 3, y - 80), (x + 3, y - 80), (x + 20, y), (x + 14, y), (x, y - 62), (x - 14, y)], p["figura"])
     esc.poligono([(x - 14, y - 36), (x + 14, y - 36), (x + 14, y - 32), (x - 14, y - 32)], p["figura"])
     esc.circulo(x, y - 86, 11, p["figura"])
@@ -46,8 +46,8 @@ def _trigal(esc, rng, p, altura):
 
 def _pozo(esc, rng, p, altura):
     """Pozo de piedra con tejadillo y cubo."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 16, y), (x - 16, y - 20), (x + 16, y - 20), (x + 16, y)], p["figura"])
     esc.poligono([(x - 18, y - 56), (x, y - 70), (x + 18, y - 56)], p["figura"])
     for sgn in (-1, 1):

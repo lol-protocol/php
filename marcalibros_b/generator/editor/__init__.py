@@ -13,10 +13,10 @@ Dos piezas, pensadas para ejecutarse en el servidor (nunca en el navegador del u
 Cómo servirlo (fuera de este módulo): los archivos de `AlmacenSubidas` se publican desde otro
 origen (dominio sin cookies), solo como `<img>`, con `Content-Type: image/jpeg`,
 `X-Content-Type-Options: nosniff` y `Content-Disposition: inline`."""
-from .subidas import MAX_BYTES, MAX_PIXELES, MAX_LADO, LADO_MAXIMO_GUARDADO, CUOTA_IMAGENES, CUOTA_BYTES, FORMATOS, ErrorEditor, _firma, recodificar
+from .subidas import MAX_BYTES, MAX_PIXELES, MAX_LADO, LADO_MAXIMO_GUARDADO, CUOTA_IMAGENES, CUOTA_BYTES, FORMATOS, ErrorEditor, firma_de_imagen, recodificar
 from .almacen_subidas import AlmacenSubidas
 from nucleo.rutas import RAIZ
-from .fondos import _motivos_validos, _fondo_generado, _fondo_de_pieza, _recorte_imagen
-from .recetas import FRANJA, renderizar_receta, _tono_legible, a_jpeg
+from .fondos import motivos_validos, fondo_generado, fondo_de_pieza, recorte_imagen
+from .recetas import FRANJA, renderizar_receta, tono_legible, a_jpeg
 
-__all__ = ["MAX_BYTES", "MAX_PIXELES", "MAX_LADO", "LADO_MAXIMO_GUARDADO", "CUOTA_IMAGENES", "CUOTA_BYTES", "FORMATOS", "ErrorEditor", "_firma", "recodificar", "AlmacenSubidas", "RAIZ", "_motivos_validos", "_fondo_generado", "_fondo_de_pieza", "_recorte_imagen", "FRANJA", "renderizar_receta", "_tono_legible", "a_jpeg"]
+__all__ = ["MAX_BYTES", "MAX_PIXELES", "MAX_LADO", "LADO_MAXIMO_GUARDADO", "CUOTA_IMAGENES", "CUOTA_BYTES", "FORMATOS", "ErrorEditor", "firma_de_imagen", "recodificar", "AlmacenSubidas", "RAIZ", "motivos_validos", "fondo_generado", "fondo_de_pieza", "recorte_imagen", "FRANJA", "renderizar_receta", "tono_legible", "a_jpeg"]

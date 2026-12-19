@@ -320,7 +320,7 @@ Tras la fase 4 se añade el eje «región / lengua» (sugerencia aceptada en la 
 - Sprites del editor: `editor/plantillas/` estaba versionado por error desde #510 (20 archivos, 5 MB, ya desfasados: 10 movimientos de 100 piezas), contra lo que dice la sección «Pestaña de plantillas». Se dejan de versionar (`git rm --cached` y entrada en `.gitignore`); la CI los genera.
 
 ## Build en paralelo (CI)
-El check del catálogo llegó a tardar 21–30 min (casi todo, el build de las 2000 piezas). En vez de partirlo en varios jobs (habría que unir artefactos, manifest y caché, y el ahorro sería pequeño frente al arranque de cada job), `generator/bin/construir_paralelo.py` lanza un `construir.py --movimiento <id>` por movimiento, tantos a la vez como núcleos. Cada movimiento es independiente (semillas y duplicados no cruzan movimientos); el manifest y la caché, los únicos archivos compartidos, se escriben bajo un bloqueo (`build._bloqueo`, un archivo con `O_EXCL`; `guardar_cache_mezclando` relee y conserva lo ajeno). Comprobado: con `--forzar` salen los mismos bytes que en serie (SVG, JPG, JPG 2x y manifest). `construir.py --all` sigue valiendo y es lo que usan los tests. Pruebas: `tests/catalogo/test_paralelo.py`.
+El check del catálogo llegó a tardar 21–30 min (casi todo, el build de las 2000 piezas). En vez de partirlo en varios jobs (habría que unir artefactos, manifest y caché, y el ahorro sería pequeño frente al arranque de cada job), `generator/bin/construir_paralelo.py` lanza un `construir.py --movimiento <id>` por movimiento, tantos a la vez como núcleos. Cada movimiento es independiente (semillas y duplicados no cruzan movimientos); el manifest y la caché, los únicos archivos compartidos, se escriben bajo un bloqueo (`construccion.cache.bloqueo_de_cache`, un archivo con `O_EXCL`; `guardar_cache_mezclando` relee y conserva lo ajeno). Comprobado: con `--forzar` salen los mismos bytes que en serie (SVG, JPG, JPG 2x y manifest). `construir.py --all` sigue valiendo y es lo que usan los tests. Pruebas: `tests/catalogo/test_paralelo.py`.
 
 ## Cierre de la etapa de ampliación (estado y pendientes)
 
@@ -364,6 +364,12 @@ Cosas a tener en cuenta:
 - `MODULOS_DE_RENDER` lista paquetes además de módulos: el hash cubre todos los `.py` de `plantillas/`, `construccion/`, `qa/` y `texto/` (`archivos_de_modulo`), y la clave de caché del workflow usa `…/**/*.py`.
 - Lo que las pruebas parchean se lee siempre por su módulo, no copiado: `construccion.ajustes` (`RAIZ`, `CATALOGO`), `editor.subidas` (límites y cuotas) y `datos_editor.miniaturas` (`SPRITES`).
 - Un paquete no debe tener un archivo con el mismo nombre que una función que reexporta (por ejemplo `datos_editor/catalogo.py` y `catalogo()`): el nombre del paquete apuntaría a la función.
+
+### Nombres con guion bajo (diciembre)
+
+- Regla: un nombre con guion bajo es privado de su archivo. Los 66 que se importaban desde otros módulos (los de `plantillas/geometria.py`, `texto/`, `construccion/cache.py`, `identidad/svg.py`, `editor/fondos.py`, `modelo/`, los ayudantes de `tests/apoyo/` y otros) pasaron a nombres públicos que dicen lo que hacen: `_suelo` → `suelo_bajo`, `_x` → `x_al_azar`, `_p` → `redondear_puntos`, `_partir` → `partir_en_lineas`, `_bloqueo` → `bloqueo_de_cache`, `_fuente` → `fuente_latina`, `_n` → `numero_svg`, etc. Los nombres con guion bajo que solo usa su propio archivo se quedan como están.
+- `tests/catalogo/test_nombres_privados.py` falla si un módulo vuelve a importar un nombre con guion bajo de otro.
+- Es un renombre puro: las 2000 piezas salen igual (`datos/generados/hashes_referencia.json` no cambia), pero el código fuente de los módulos de render cambió, así que la primera ejecución de la CI no reutiliza la caché del catálogo y tarda lo del build completo.
 
 ### Ronda DRY (diciembre)
 - `generator/nucleo/rutas.py` es el único sitio de `RAIZ`, `CATALOGO`, `DATOS` y `FUENTES`, y de `cargar_yaml()` / `cargar_json()` (UTF-8). Antes había ~25 definiciones de `RAIZ` y 33 lecturas `yaml.safe_load(….read_text(encoding="utf-8"))`. `construccion/ajustes.py` las reexporta: las pruebas siguen parcheando `ajustes.RAIZ` / `ajustes.CATALOGO`. `rutas` está en `MODULOS_DE_RENDER` y en la clave de caché del workflow.

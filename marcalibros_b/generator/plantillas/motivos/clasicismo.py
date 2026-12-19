@@ -2,13 +2,13 @@
 import math
 
 from nucleo.escena import ALTO
-from ..geometria import _suelo, _x
+from ..geometria import suelo_bajo, x_al_azar
 
 
 def _templo(esc, rng, p, altura):
     """Templo griego: escalinata, seis columnas, arquitrabe y frontón."""
-    x = _x(rng, 0.4, 0.6)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng, 0.4, 0.6)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 44, y), (x - 44, y - 6), (x + 44, y - 6), (x + 44, y)], p["figura"])
     esc.poligono([(x - 40, y - 6), (x - 40, y - 12), (x + 40, y - 12), (x + 40, y - 6)], p["figura"])
     for k in range(6):
@@ -21,7 +21,7 @@ def _templo(esc, rng, p, altura):
 
 def _laurel(esc, rng, p, altura):
     """Corona de laurel: anillo de hojas, en el cielo."""
-    x, y = _x(rng, 0.35, 0.65), rng.uniform(0.12, 0.24) * ALTO
+    x, y = x_al_azar(rng, 0.35, 0.65), rng.uniform(0.12, 0.24) * ALTO
     r = 30
     for k in range(18):
         a = 2 * math.pi * k / 18
@@ -34,8 +34,8 @@ def _laurel(esc, rng, p, altura):
 
 def _caballo(esc, rng, p, altura):
     """Caballo de pie, de perfil (el de Troya, en silueta)."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 30, y), (x - 28, y - 30), (x - 34, y - 52), (x - 26, y - 58), (x - 14, y - 52), (x - 4, y - 68), (x + 4, y - 96),
                   (x + 16, y - 100), (x + 22, y - 90), (x + 14, y - 86), (x + 10, y - 66), (x + 24, y - 52), (x + 30, y - 30),
                   (x + 28, y), (x + 20, y), (x + 20, y - 24), (x + 4, y - 30), (x - 8, y - 30), (x - 10, y), (x - 20, y), (x - 22, y - 28)], p["figura"])
@@ -43,8 +43,8 @@ def _caballo(esc, rng, p, altura):
 
 def _escudo(esc, rng, p, altura):
     """Escudo redondo (áspide) con embrazadura y ombligo, sobre un soporte."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 2, y), (x - 2, y - 24), (x + 2, y - 24), (x + 2, y)], p["figura"])
     esc.circulo(x, y - 52, 30, p["figura"])
     esc.circulo(x, y - 52, 22, p["sol"])

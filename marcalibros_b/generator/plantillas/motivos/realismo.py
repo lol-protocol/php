@@ -2,13 +2,13 @@
 import math
 
 from nucleo.escena import ANCHO
-from ..geometria import _suelo, _x
+from ..geometria import suelo_bajo, x_al_azar
 
 
 def _chimeneas(esc, rng, p, altura):
     """Fábrica: tres chimeneas altas con humo, sobre una nave baja."""
-    x0 = _x(rng, 0.3, 0.6)
-    y = _suelo(altura, x0)
+    x0 = x_al_azar(rng, 0.3, 0.6)
+    y = suelo_bajo(altura, x0)
     esc.poligono([(x0 - 34, y), (x0 - 34, y - 22), (x0 - 22, y - 30), (x0 - 10, y - 22), (x0 + 6, y - 30),
                   (x0 + 22, y - 22), (x0 + 40, y - 30), (x0 + 40, y)], p["figura"])
     for k, h in enumerate((84, 100, 70)):
@@ -20,8 +20,8 @@ def _chimeneas(esc, rng, p, altura):
 
 def _farola(esc, rng, p, altura):
     """Farola de gas con el cristal encendido."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 6, y), (x - 3, y - 10), (x - 1.5, y - 90), (x + 1.5, y - 90), (x + 3, y - 10), (x + 6, y)], p["figura"])
     esc.poligono([(x - 9, y - 90), (x - 7, y - 112), (x, y - 120), (x + 7, y - 112), (x + 9, y - 90)], p["figura"])
     esc.poligono([(x - 6, y - 93), (x - 5, y - 109), (x + 5, y - 109), (x + 6, y - 93)], p["sol"])
@@ -29,8 +29,8 @@ def _farola(esc, rng, p, altura):
 
 def _carruaje(esc, rng, p, altura):
     """Coche de caballos de perfil: caja, capota y dos ruedas."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 34, y - 14), (x - 34, y - 46), (x - 28, y - 56), (x + 14, y - 56), (x + 20, y - 46),
                   (x + 34, y - 46), (x + 34, y - 14)], p["figura"])
     esc.poligono([(x - 26, y - 44), (x - 26, y - 52), (x + 10, y - 52), (x + 10, y - 44)], p["sol"])
@@ -46,7 +46,7 @@ def _skyline(esc, rng, p, altura):
     x = x0
     while x < ANCHO - 12:
         w, h = rng.uniform(16, 30), rng.uniform(46, 120)
-        y = _suelo(altura, x + w / 2)
+        y = suelo_bajo(altura, x + w / 2)
         esc.poligono([(x, y), (x, y - h), (x + w, y - h), (x + w, y)], p["figura"])
         for fila in range(int(h // 22)):
             if rng.random() < 0.6:
@@ -58,8 +58,8 @@ def _skyline(esc, rng, p, altura):
 
 def _tren(esc, rng, p, altura):
     """Locomotora de vapor de perfil con su penacho de humo."""
-    x = _x(rng, 0.35, 0.65)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng, 0.35, 0.65)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 40, y - 12), (x - 40, y - 46), (x - 20, y - 46), (x - 20, y - 36), (x + 34, y - 36),
                   (x + 34, y - 12)], p["figura"])
     esc.poligono([(x + 18, y - 36), (x + 18, y - 56), (x + 26, y - 56), (x + 28, y - 62), (x + 14, y - 62),
@@ -73,8 +73,8 @@ def _tren(esc, rng, p, altura):
 
 def _molino(esc, rng, p, altura):
     """Molino de viento: torre troncocónica y cuatro aspas."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 14, y), (x - 8, y - 56), (x + 8, y - 56), (x + 14, y)], p["figura"])
     esc.poligono([(x - 10, y - 56), (x, y - 70), (x + 10, y - 56)], p["figura"])
     cx, cy = x, y - 58

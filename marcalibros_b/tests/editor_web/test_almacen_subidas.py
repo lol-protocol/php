@@ -4,12 +4,12 @@ import editor
 import pytest
 from editor import subidas
 
-from apoyo_editor import _bytes, _foto
+from apoyo_editor import bytes_de_imagen, foto_de_prueba
 
 
 def test_almacen_ids_aleatorios_cuotas_y_propiedad(tmp_path, monkeypatch):
     a = editor.AlmacenSubidas(tmp_path)
-    datos = _bytes(_foto(), "JPEG")
+    datos = bytes_de_imagen(foto_de_prueba(), "JPEG")
     i1, i2 = a.guardar("u1", datos), a.guardar("u1", datos)
     assert i1 != i2 and len(i1) == 32 and (tmp_path / f"{i1}.jpg").is_file()
     assert a.ruta(i1, "u1").name == f"{i1}.jpg"
@@ -33,14 +33,14 @@ def test_cuota_de_bytes(tmp_path, monkeypatch):
     a = editor.AlmacenSubidas(tmp_path)
     monkeypatch.setattr(subidas, "CUOTA_BYTES", 10)
     with pytest.raises(editor.ErrorEditor, match="espacio"):
-        a.guardar("u1", _bytes(_foto(), "JPEG"))
+        a.guardar("u1", bytes_de_imagen(foto_de_prueba(), "JPEG"))
 
 
 def test_subidas_concurrentes_respetan_la_cuota(tmp_path, monkeypatch):
     from concurrent.futures import ThreadPoolExecutor
     a = editor.AlmacenSubidas(tmp_path)
     monkeypatch.setattr(subidas, "CUOTA_IMAGENES", 3)
-    datos = _bytes(_foto(), "JPEG")
+    datos = bytes_de_imagen(foto_de_prueba(), "JPEG")
 
     def subir(_):
         try:
@@ -59,7 +59,7 @@ def test_la_cuota_aguanta_sin_flock_ni_msvcrt(tmp_path, monkeypatch):
     monkeypatch.setattr(almacen, "msvcrt", None)
     monkeypatch.setattr(subidas, "CUOTA_IMAGENES", 3)
     a = editor.AlmacenSubidas(tmp_path)
-    datos = _bytes(_foto(), "JPEG")
+    datos = bytes_de_imagen(foto_de_prueba(), "JPEG")
 
     def subir(_):
         try:

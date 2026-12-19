@@ -1,5 +1,5 @@
 """El prellenado del CSV de Gutenberg: solo con lo que Gutendex afirma."""
-from apoyo_modelo import _libro
+from apoyo_modelo import libro_de_prueba
 from nucleo.rutas import CATALOGO, taxonomia
 
 
@@ -9,11 +9,11 @@ def test_prellenado_de_gutenberg_solo_con_lo_que_gutendex_afirma(tmp_path):
     poe = ("Poe, Edgar Allan", 1809, 1849)
     shelley = ("Shelley, Mary Wollstonecraft", 1797, 1851)
     respuestas = {
-        "Edgar Allan Poe": [_libro(2147, "The Raven", *poe, descargas=500), _libro(17192, "The Raven", *poe, descargas=900),
-                            _libro(1065, "The Black Cat", *poe),
-                            _libro(99, "Poe Studies", "Smith, Jane", 1900, 1990)],  # otro autor: se descarta
-        "Mary Shelley": [_libro(84, "Frankenstein; Or, The Modern Prometheus", *shelley, descargas=100),
-                                        _libro(85, "The Last Man", *shelley), _libro(86, "The Last Man (illustrated)", *shelley)],
+        "Edgar Allan Poe": [libro_de_prueba(2147, "The Raven", *poe, descargas=500), libro_de_prueba(17192, "The Raven", *poe, descargas=900),
+                            libro_de_prueba(1065, "The Black Cat", *poe),
+                            libro_de_prueba(99, "Poe Studies", "Smith, Jane", 1900, 1990)],  # otro autor: se descarta
+        "Mary Shelley": [libro_de_prueba(84, "Frankenstein; Or, The Modern Prometheus", *shelley, descargas=100),
+                                        libro_de_prueba(85, "The Last Man", *shelley), libro_de_prueba(86, "The Last Man (illustrated)", *shelley)],
     }
     filas = {(f["pieza"] or f["autor"]): f for f in verificar_gutenberg.prellenar(config, buscar=lambda n: respuestas.get(n, []),
                                                                                   movimiento="romanticismo")}
