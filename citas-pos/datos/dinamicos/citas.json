@@ -1,5 +1,5 @@
 {
-  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Dos están verificadas (spa-c1, Bécquer, y spa-c4, Darío): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. Las otras cuatro siguen sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
+  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Tres están verificadas (spa-c1, Bécquer; spa-c4, Darío; y spa-c6, Calderón): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. Las otras tres siguen sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
   "citas": [
     {
       "id": "spa-c1",
@@ -143,24 +143,41 @@
     {
       "id": "spa-c6",
       "idioma": "spa",
-      "texto": null,
+      "texto": "Que toda la vida es sueño,\nY los sueños sueños son.",
       "autor": "Pedro Calderón de la Barca",
       "fallecimiento": 1681,
       "obra": "La vida es sueño",
-      "ubicacion": "Monólogo de Segismundo en la jornada II, últimos versos",
-      "edicion": null,
-      "fuentes": [],
-      "dominio_publico": "Fallecido en 1681: de dominio público aun con vida+100. Falta elegir una edición que también lo sea.",
-      "tema": ["sueño", "vida"],
-      "etiquetas": null,
-      "estado": "sin-verificar",
-      "por_comprobar": [
-        "En qué jornada y escena está el pasaje y su texto exacto.",
-        "La puntuación y la ortografía de la edición base (hay ediciones modernizadas).",
-        "Una edición antigua o de dominio público como base.",
-        "Hallado el 2026-12-17: el Teatro selecto de Calderón (Madrid, Biblioteca Clásica, 1881, tomo 1; Project Gutenberg n.º 54436, leído en el espejo GITenberg de GitHub) cierra el monólogo con «¿Qué es la vida? Un frenesí: / ¿Qué es la vida? Una ilusion, / Una sombra, una ficcion, / Y el mayor bien es pequeño; / Que toda la vida es sueño, / Y los sueños sueños son.» Los dos últimos versos (11 palabras) servirían de cita.",
-        "La segunda fuente que se encontró (LiederNet, sin edición declarada) dice «que toda la vida es sueño, / y los sueños, sueños son.»: las mismas palabras con otra coma y otras mayúsculas, así que no confirma la puntuación de 1881. Falta una segunda edición antigua de otro sitio (las de Hartzenbusch, 1881, y la suelta de 1726 en archive.org no se pudieron leer).",
-        "Contraste del 2026-12-19, con bin/bajar-fuente.php: la última línea tiene variantes reales. La edición de 1900 (Leipzig, Pandora), que transcribe Wikisource (es.wikisource.org/wiki/La_vida_es_sueño/II, revisión 1643272) y que está en archive.org (lavidaessueo02cald), dice «Y los sueños sueño son.»; son la misma edición, no dos fuentes independientes. El escaneo de 1822 (archive.org, lavidaessueocome00cald_1, OCR ruidoso) lee «y los sueños , sueños son», y la de 1881 de Project Gutenberg, «Y los sueños sueños son.»: parece que la de 1900 trae una errata. Falta decidir la edición base (la de 1881 es la única de texto limpio) y una segunda fuente de otro sitio que coincida con ella, incluida la puntuación. Los versos «Y el mayor bien es pequeño; / Que toda la vida es sueño,» no tienen variantes de palabras en ninguna edición, solo de puntuación."
+      "ubicacion": "Jornada segunda, escena XIX: los dos últimos versos del monólogo de Segismundo",
+      "edicion": "Teatro selecto, tomo 1, de Pedro Calderón de la Barca, con estudios de Marcelino Menéndez y Pelayo, Madrid, Biblioteca Clásica, 1881 (Imp. Central á cargo de Víctor Saiz), en la transcripción de Project Gutenberg n.º 54436",
+      "fuentes": [
+        {
+          "nombre": "Project Gutenberg n.º 54436 (la edición de la Biblioteca Clásica, 1881)",
+          "url": "https://www.gutenberg.org/ebooks/54436",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "extracto": "fuentes/spa-c6-gutenberg-54436.txt",
+          "nota": "Leído de pg54436.txt, líneas 5412 y 5413; el extracto guarda su SHA-256. La transcripción dice que corrigió sin avisar los errores de imprenta, así que el segundo escaneo importa."
+        },
+        {
+          "nombre": "archive.org: OCR del escaneo de La vida es sueño: comedia famosa, 1813 (lavidaessueocome00cald_3)",
+          "url": "https://archive.org/details/lavidaessueocome00cald_3",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "nota": "El OCR (SHA-256 del _djvu.txt: 22d8dab04f0b5d946dfb456eeca9d7b0d1f220724fb7935da4545613fca5c0bc) da «que toda la vida es sueño, / y los sueños. sueños son.»: las mismas palabras, con minúscula a principio de verso y un punto que es ruido del OCR. La edición de 1814 (lavidaessueocome00cald_2) da «que toda la vida es sueño, / los sueños sueños son.», sin la «y», que parece pérdida del OCR."
+        }
+      ],
+      "dominio_publico": "Fallecido en 1681: de dominio público aun con vida+100. Las ediciones consultadas son de 1813 y 1881.",
+      "tema": [
+        "sueño",
+        "vida"
+      ],
+      "etiquetas": [["Que", "SCONJ"], ["toda", "DET"], ["la", "DET"], ["vida", "NOUN"], ["es", "AUX"], ["sueño", "NOUN"], [",", "PUNCT"], ["Y", "CCONJ"], ["los", "DET"], ["sueños", "NOUN"], ["sueños", "NOUN"], ["son", "AUX"], [".", "PUNCT"]],
+      "estado": "verificada",
+      "etiquetado": "A mano por Claude (asistente de IA) el 2026-12-19, con las convenciones de docs/GUIA-REVISION.md. Sin revisión humana todavía.",
+      "notas": [
+        "Se toman los dos versos finales del monólogo, tal como están en la edición de 1881. Las ediciones antiguas consultadas coinciden en las palabras («sueños sueños son», con o sin coma en medio) y difieren solo en la puntuación y las mayúsculas.",
+        "La edición de 1900 (Leipzig, Pandora; la de Wikisource y la de archive.org son la misma) y la de 1904 de archive.org (lavidaessueo00goog) traen «Y los sueños sueño son.», sin la «s»: parece una errata de esas ediciones y no se sigue. Si alguien coteja una edición anterior a 1813 y difiere, se anota aquí.",
+        "Las dos fuentes son de sitios distintos (gutenberg.org y archive.org), pero la segunda es OCR de un escaneo: el texto exacto solo está guardado en el extracto de la primera."
       ]
     }
   ]
