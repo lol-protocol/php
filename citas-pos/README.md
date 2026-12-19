@@ -114,7 +114,7 @@ php citas-pos/bin/segundo-etiquetador.php      # etiqueta con etiquetador-pos/ (
 
 El workflow [`pruebas-citas-pos.yml`](../.github/workflows/pruebas-citas-pos.yml) corre las pruebas y los seis comprobadores (el sexto, `segundo-etiquetador.php --comprobar`), con filtro de rutas, en cada PR que toque esta carpeta, `etiquetador-pos/` o el léxico de colores que este usa.
 
-Para ver el prototipo, abre `citas-pos/generado/prototipo.html` en un navegador: no necesita servidor ni conexión. Para jugar a «Adivina la categoría», abre `citas-pos/salida/demo-juego.html`.
+Para ver el prototipo, abre `citas-pos/generado/prototipo.html` en un navegador: no necesita servidor ni conexión. Para jugar a «Adivina la categoría», abre `citas-pos/generado/piezas/demo-juego.html`.
 
 **Usar el juego en una página.** Carga `citas-pos.css` y `citas-pos-juego.css` en el `<head>`, `citas-pos-juego.js` con `defer`, y pega el contenido de un `*.juego.html`. Sin el script la frase sale coloreada y con su leyenda completa, así que se puede leer aunque falle; con el script, las palabras empiezan en gris y se descubren al tocarlas (con el ratón, el dedo o el teclado: Tab entra en la frase, las flechas, Inicio y Fin pasan de una palabra a otra, e Intro o Espacio la descubren), y la leyenda se va llenando.
 
