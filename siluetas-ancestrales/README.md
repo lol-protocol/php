@@ -8,7 +8,7 @@ Trae un **catálogo grande de ropa** organizado por región, época, sexo y clas
 
 | | |
 |---|---|
-| Atuendos completos | 573, por región, época, sexo y clase social, **de la Antigüedad a 1985**: mundo antiguo, Europa medieval, moderna y del siglo XX, pueblos de todos los continentes y, para genealogía, la ropa de abuelos y bisabuelos (Chile, Latinoamérica, Estados Unidos y Europa de 1850 a 1980: jeans, overoles, ternos, vestidos de cada década, uniformes, oficios, novias y luto) |
+| Atuendos completos | 599, por región, época, sexo y clase social, **de la Antigüedad a 1985**: mundo antiguo, Europa medieval, moderna y del siglo XX, pueblos de todos los continentes y, para genealogía, la ropa de abuelos y bisabuelos (Chile, Latinoamérica, Estados Unidos y Europa de 1850 a 1980: jeans, overoles, ternos, vestidos de cada década, uniformes, oficios, novias y luto) |
 | Prendas | 486 (túnicas, mantos, faldas, pantalones, chaquetas, calzado, joyas…) sobre 16 plantillas paramétricas con decenas de variantes (escotes, mangas, formas, bolsillos, capuchas, pieles…), cada una con su **catálogo de colores y la probabilidad de cada color** |
 | Tintes con nombre | 110, con época y costo aproximados (índigo, cochinilla, púrpura de Tiro, denim, anilinas…) y 70 perfiles de color reutilizables |
 | Etnias y culturas | 137, con los que se estiman región, atuendo, piel, cabello, peinado, barba, complexión y estatura |
@@ -275,7 +275,7 @@ Las pruebas revisan que cada tipo de ropa nuevo (escotes, mangas, formas, bolsil
 
 ## Ropa por edad
 
-Un atuendo puede declarar `edades: [mínima, máxima]`. Hay 32 atuendos infantiles (2 a 12 años: europeo campesino, medieval y del siglo XIX, Roma, Grecia, Andes, Corea, Japón, África occidental, Medio Oriente, sur de Asia, Mesoamérica, México regional, Polinesia, Norteamérica y Latinoamérica). Hasta los 12 años `buscarAtuendos({ edad })` y `generarPersona` prefieren el traje infantil de la región si existe; si no, sale uno de adulto **sin** prendas solo de adulto (armadura, toga, hábito, sotana, frac, traje de novia…), que valen desde los 16 años. Con una etnia el niño sigue vistiendo el traje de su pueblo. Son trajes genéricos de confianza baja.
+Un atuendo puede declarar `edades: [mínima, máxima]`. Hay 32 atuendos infantiles (2 a 12 años: europeo campesino, medieval y del siglo XIX, Roma, Grecia, Andes, Corea, Japón, África occidental, Medio Oriente, sur de Asia, Mesoamérica, México regional, Polinesia, Norteamérica y Latinoamérica). Hasta los 12 años `buscarAtuendos({ edad })` y `generarPersona` prefieren el traje infantil de la región si existe; si no, sale uno de adulto **sin** prendas solo de adulto (armadura, toga, hábito, sotana, frac, traje de novia…), que valen desde los 16 años. Con una etnia el niño sigue vistiendo el traje de su pueblo. Son trajes genéricos de confianza baja. Desde los 65 años pasa lo mismo con los 26 atuendos de personas mayores (`datos/catalogo/atuendos/mayores.js`: ropa más cubierta y sobria, con chal, chaleco o manto, en Europa campesina, medieval y del siglo XIX, Roma, Grecia, Medio Oriente, sur de Asia, Corea, Japón, Andes, África occidental, Norteamérica y Latinoamérica); un adulto de 64 o menos no los recibe.
 
 ## Confianza y revisión (para uso antropológico)
 
@@ -305,6 +305,6 @@ Por prioridad (de mayor a menor):
 1. **Referencias `fuente` reales** en atuendos y etnias: hoy no se inventa ninguna. Las pone una persona, cuando las tenga.
 2. **Vista lateral**: solo hay plan, sin código (ver [`docs/vista-lateral.md`](docs/vista-lateral.md)).
 3. **Más profundidad por país**: `node bin/cobertura.js --estado amarillo` lista dónde falta ropa propia.
-4. **Más poses y gestos**, y más atuendos de personas mayores y los infantiles que aún faltan (Egipto, África oriental y austral…).
+4. **Más poses y gestos**, y los atuendos infantiles y de personas mayores que aún faltan (Egipto, África oriental y austral, Mesoamérica, Polinesia…).
 5. **Hoja de contacto** con varias siluetas en un mismo SVG.
 6. **`pruebas/` en subcarpetas**: pide cambiar antes el comando de `CLAUDE.md` de la raíz (`node --test 'pruebas/*.test.js'`), en un PR aparte.
