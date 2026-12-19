@@ -23,3 +23,8 @@ comprobar('reordenado por cobertura, gana el pasaje que trae todas las palabras'
 comprobar('el reordenamiento conserva todos los resultados y sube el puntaje, no lo baja', count($porCobertura) === 4 && $porCobertura[0]['puntaje'] >= $porCoseno[1]['puntaje']);
 comprobar('con peso 0 o sin términos conocidos, no cambia nada', $indiceCob->reordenarPorCobertura($porCoseno, $consulta, 0.0) === $porCoseno && $indiceCob->reordenarPorCobertura($porCoseno, ['desconocida'], 4.0) === $porCoseno);
 comprobar('los empates se resuelven por el número de pasaje', array_column($indiceCob->reordenarPorCobertura([['pasaje' => 3, 'puntaje' => 0.0], ['pasaje' => 2, 'puntaje' => 0.0]], $consulta, 4.0), 'pasaje') === [2, 3]);
+
+echo "Palabras de la pregunta que el libro conoce (Indice::fraccionConocida)\n";
+comprobar('si el libro conoce una de cuatro palabras, la fracción es 0,25', abs($indiceCob->fraccionConocida([['alfa'], ['zeta'], ['eta'], ['teta']]) - 0.25) < 1e-9);
+comprobar('una palabra cuenta como conocida si el libro tiene algún sinónimo suyo', $indiceCob->fraccionConocida([['zeta', 'beta'], ['eta']]) === 0.5);
+comprobar('sin palabras no hay nada que desconocer: 1', $indiceCob->fraccionConocida([]) === 1.0);
