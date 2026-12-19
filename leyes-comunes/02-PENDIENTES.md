@@ -1,9 +1,5 @@
 # 📌 Pendientes
 
-## 🔴 Alta
-- **`manifiesto.tsv` (PR #1019)**: se abrió antes de #1014 y lista 462 filas con la ruta vieja de los datos. Hay que traerle `master`
-  y correr `python3 .github/scripts/manifiesto-repositorio.py`. Es la rama de otra sesión.
-
 ## 🟠 Media
 - **Uzbekistán (privacy-laws)**: la fuente (`ziraatbank.uz/...`) da 404 y la buena está en `lex.uz`, que esta sesión no resuelve.
   Necesita que alguien abra el dominio.
