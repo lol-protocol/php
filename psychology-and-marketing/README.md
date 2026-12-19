@@ -4,6 +4,8 @@
 
 Una guía completa sobre cómo entender y diseñar productos que respeten la privacidad del usuario mientras logran objetivos de negocio legítimos.
 
+Guía rápida: [`00-LEEME.md`](./00-LEEME.md) (cómo leerla), [`00-CONTEXTO_IA.md`](./00-CONTEXTO_IA.md) (para pasársela a otra IA) y [`02-PENDIENTES.md`](./02-PENDIENTES.md) (lo que queda).
+
 ---
 
 ## 📚 Documentos
