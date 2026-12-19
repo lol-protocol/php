@@ -84,3 +84,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `IngresosYCobrosRepository` (240 → 128): la cartera abierta (`saldosAbiertosSql`, `carteraPorAntiguedad`,
 	`tramoDeAntiguedad` y los tramos) pasa a `CarteraAbierta`. Mismas consultas y mismas cifras; cambian los nombres
 	de clase en los controladores, la vista de cobranza y las pruebas.
+
+## Quinta pasada (19-dic-2026)
+- ✅ `00-LEEME.md` · decía «un VPS con Ubuntu»; `vps-setup/` solo admite la 24.04 y se niega en la 26.04 (#1097).
+- ✅ `02-PENDIENTES.md` · el pendiente sobre `pendientesDePurga()` ya estaba hecho (el script de purga ya dice cuántos
+	purgó, y la función tiene llamador en la app); pasa a «Ya resuelto» y el CSV de notas de crédito queda como el 7.
+- 🔎 Sin hallazgos de código: 1012 pruebas y PHPStan en PHP 8.3 y 8.5. Sin probar: Ubuntu 26.04 completo y un VPS real.
