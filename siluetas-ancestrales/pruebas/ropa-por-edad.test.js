@@ -78,3 +78,27 @@ test('la ropa escolar (colegiales, estudiantes y adolescentes) solo sale de los 
   assert.ok(buscarAtuendos({ region: 'europa-xix', sexo: 'f', anio: 1955, edad: 14 }).some((a) => ids.has(a.id)));
   assert.ok(!buscarAtuendos({ region: 'europa-xix', sexo: 'f', anio: 1955, edad: 4 }).some((a) => ids.has(a.id)));
 });
+
+const mayores = ATUENDOS.filter((a) => a.edades && a.edades[0] >= 65);
+
+test('hay atuendos de personas mayores de hombre y de mujer, de confianza baja y con nota', () => {
+  assert.ok(mayores.length >= 26, `mayores: ${mayores.length}`);
+  for (const a of mayores) {
+    assert.deepEqual(a.edades, [65, 100], a.id);
+    assert.equal(a.confianza, 'baja', a.id);
+    assert.ok(a.nota.length > 30, a.id);
+  }
+  for (const r of new Set(mayores.map((a) => a.region))) for (const sexo of ['f', 'm']) assert.ok(mayores.some((a) => a.region === r && a.sexo === sexo), `${r} sin mayor ${sexo}`);
+});
+
+test('desde los 65 años se prefiere el traje de persona mayor de la región; a los 64 ya no', () => {
+  for (const edad of [65, 80, 95]) {
+    for (const sexo of ['f', 'm']) for (let semilla = 1; semilla <= 15; semilla++) {
+      const p = generarPersona({ semilla, sexo, edad, region: 'roma' });
+      assert.match(p.atuendo, /^roma-mayora?$/, `${edad}/${sexo}/${semilla}: ${p.atuendo}`);
+    }
+  }
+  for (let semilla = 1; semilla <= 30; semilla++) assert.doesNotMatch(generarPersona({ semilla, sexo: 'm', edad: 64, region: 'roma' }).atuendo, /roma-mayor/);
+  for (const a of buscarAtuendos({ edad: 40 })) assert.ok(!(a.edades && a.edades[0] >= 65), `adulto con ${a.id}`);
+  for (const a of buscarAtuendos({ edad: 8 })) assert.ok(!(a.edades && a.edades[0] >= 65), `niño con ${a.id}`);
+});
