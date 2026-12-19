@@ -1,5 +1,5 @@
 {
-  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Tres están verificadas (spa-c1, Bécquer; spa-c4, Darío; y spa-c6, Calderón): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. Las otras tres siguen sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
+  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Cuatro están verificadas (spa-c1, Bécquer; spa-c3, Sor Juana; spa-c4, Darío; y spa-c6, Calderón): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. Las otras dos siguen sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
   "citas": [
     {
       "id": "spa-c1",
@@ -62,25 +62,42 @@
     {
       "id": "spa-c3",
       "idioma": "spa",
-      "texto": null,
+      "texto": "Es una necia diligencia errada;\nEs un afán caduco; y bien mirado,\nEs cadáver, es polvo, es sombra, es nada.",
       "autor": "Sor Juana Inés de la Cruz",
       "fallecimiento": 1695,
-      "obra": "Sonetos: «A su retrato»",
-      "ubicacion": "Soneto 145 (según la numeración de Wikisource: CXLV), primer cuarteto",
-      "edicion": null,
-      "fuentes": [],
-      "dominio_publico": "Fallecida en 1695: de dominio público aun con vida+100. Las ediciones críticas modernas tienen derechos propios del editor: hay que usar una edición antigua o una que sea de dominio público.",
-      "tema": ["color", "ver"],
-      "etiquetas": null,
-      "estado": "sin-verificar",
-      "por_comprobar": [
-        "Si el primer verso lleva tilde en «Éste»: unas ediciones lo escriben con ella y otras sin ella.",
-        "La puntuación del cuarteto.",
-        "Edición base antigua (por ejemplo, la de Inundación castálida, 1689) y que no sea una edición crítica moderna.",
-        "Que el cuarteto entero (una sola oración) quede entre 6 y 20 palabras.",
-        "Hallado el 2026-12-17: el primer cuarteto tiene unas 21 palabras y dos contracciones «del» (el piloto evita contracciones), así que tal cual no cabe. Hay que elegir otro fragmento: el último terceto («es una necia diligencia errada, / es un afán caduco y, bien mirado, / es cadáver, es polvo, es sombra, es nada», 20 palabras, sin contracciones) cabe, pero pierde el tema del color.",
-        "Fuentes revisadas el 2026-12-17: el escaneo de Poemas de la única poetisa americana (Valencia, Antonio Bordazar, 1709; archive.org, poemasdelaunicap00juan) tiene el soneto en la p. 24, pero su OCR es muy ruidoso («ESte que ves , engaño colorido,», «es cadáver, es polvo, es lombra, es nada»); las Obras selectas de Juan León Mera (Quito, 1873; Project Gutenberg n.º 74087) no lo traen. Falta leer el escaneo a ojo y una segunda fuente de otro sitio.",
-        "Búsqueda del 2026-12-19: Wikisource no tiene una página con «Este que ves, engaño colorido» (la búsqueda por esa frase no dio resultados). Sigue faltando leer el escaneo de 1709 a ojo y una segunda fuente de otro sitio."
+      "obra": "Sonetos: «A su retrato» («Este, que ves, engaño colorido»)",
+      "ubicacion": "Último terceto (versos 12 a 14), p. 94",
+      "edicion": "Poesías escogidas de Sor Juana Inés de la Cruz (la décima musa mejicana), precedidas de su biografía, notas bibliográficas y juicios críticos por Antonio Elías de Molins, Madrid, Librería de Victoriano Suárez, 1901 (Biblioteca Hispano-Americana)",
+      "fuentes": [
+        {
+          "nombre": "archive.org: escaneo de las Poesías escogidas, Madrid, V. Suárez, 1901 (poesasescogida00juan)",
+          "url": "https://archive.org/details/poesasescogida00juan",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "extracto": "fuentes/spa-c3-archive-poesias-escogidas-1901.txt",
+          "nota": "Leído a ojo en la imagen de la p. 94 (hoja 97): «Es una necia diligencia errada; / Es un afán caduco; y bien mirado, / Es cadáver, es polvo, es sombra, es nada.» El OCR del extracto trae «uada» por «nada»; los escaneos de 1689 (A086A273) y 1725 (poemasdelavnicap01juan) dan las mismas palabras, con la ortografía de la época («es vn afan caduco; y bien mirado»)."
+        },
+        {
+          "nombre": "Wikisource: «Soneto CXLV - A su retrato» (revisión 1675988)",
+          "url": "https://es.wikisource.org/wiki/Soneto_CXLV_-_A_su_retrato",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "nota": "Da las mismas palabras, modernizadas: «Es una necia diligencia errada, / es un afán caduco y, bien mirado, / es cadáver, es polvo, es sombra, es nada.» (minúscula a principio de verso y una coma más). No declara qué edición transcribe."
+        }
+      ],
+      "dominio_publico": "Fallecida en 1695: de dominio público aun con vida+100. La edición base es de 1901, anterior a 1930.",
+      "tema": [
+        "tiempo",
+        "vanidad"
+      ],
+      "etiquetas": [["Es", "AUX"], ["una", "DET"], ["necia", "ADJ"], ["diligencia", "NOUN"], ["errada", "ADJ"], [";", "PUNCT"], ["Es", "AUX"], ["un", "DET"], ["afán", "NOUN"], ["caduco", "ADJ"], [";", "PUNCT"], ["y", "CCONJ"], ["bien", "ADV"], ["mirado", "VERB"], [",", "PUNCT"], ["Es", "AUX"], ["cadáver", "NOUN"], [",", "PUNCT"], ["es", "AUX"], ["polvo", "NOUN"], [",", "PUNCT"], ["es", "AUX"], ["sombra", "NOUN"], [",", "PUNCT"], ["es", "AUX"], ["nada", "PRON"], [".", "PUNCT"]],
+      "estado": "verificada",
+      "etiquetado": "A mano por Claude (asistente de IA) el 2026-12-19, con las convenciones de docs/GUIA-REVISION.md. Sin revisión humana todavía.",
+      "notas": [
+        "Se cambió el fragmento: el primer cuarteto tiene unas 21 palabras y dos «del», así que no cabe en el piloto, y el último terceto (20 palabras, sin contracciones) sí. Con eso la cita deja el tema del color («engaño colorido») y pasa a hablar del tiempo y de la vanidad.",
+        "En 1901 el terceto se imprime «Es un afán caduco; y bien mirado,» (con punto y coma antes de la «y»); Wikisource lo moderniza a «caduco y, bien mirado,». Las tres ediciones antiguas dan las mismas palabras.",
+        "Etiquetas: el segundo etiquetador coincide en 25 de 27 palabras (92,6 %) y difiere en dos. En «bien mirado» puse VERB (cláusula de participio, «mirado bien») y él ADJ; la guía manda ADJ para un participio usado como adjetivo, así que es una duda real para quien revise. En el «Es» con mayúscula del segundo verso él pone PROPN, que es un error evidente (es el verbo ser).",
+        "La segunda fuente (Wikisource) es de otro sitio pero no dice qué edición transcribe, y no se puede comparar carácter por carácter con la de 1901 (mayúsculas y comas)."
       ]
     },
     {
