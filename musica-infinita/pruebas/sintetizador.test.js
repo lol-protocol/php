@@ -9,6 +9,8 @@ const SF = require('../js/sf2.js');
 
 globalThis.SoundFont = SF;
 globalThis.Dsp = require('../js/dsp.js');
+// los módulos del sintetizador se cargan antes, en el orden de index.html
+for (const m of ['config', 'canales', 'interno', 'sf']) require('../js/sintetizador-' + m + '.js');
 require('../js/sintetizador.js');
 const { Motor } = globalThis.Sintetizador;
 
