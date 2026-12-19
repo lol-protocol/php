@@ -52,7 +52,7 @@ if MAXIMO="10; rm -rf /" bash "$script" "$tmp/lista.txt" >/dev/null 2>&1; then m
 
 # 4) sin rama por defecto conocida: no borra de verdad
 printf 'otra2 %s\n' "$(git rev-parse origin/otra2)" >"$tmp/lista2.txt"
-if BORRAR=true RAMA_POR_DEFECTO= bash "$script" "$tmp/lista2.txt" >/dev/null 2>&1; then mal "sin rama por defecto debía negarse"; else ok "sin rama por defecto se niega"; fi
+if BORRAR=true RAMA_POR_DEFECTO="" bash "$script" "$tmp/lista2.txt" >/dev/null 2>&1; then mal "sin rama por defecto debía negarse"; else ok "sin rama por defecto se niega"; fi
 espera "…y otra2 sigue ahí" test "$(remotas)" = "desarrollo master otra2 "
 
 # 5) informe-de-ramas.sh: la lista incluye vacías y fusionadas, y no la tumba una rama huérfana (sin merge-base)
