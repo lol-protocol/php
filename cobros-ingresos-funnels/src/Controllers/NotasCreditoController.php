@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Vista\Avisos;
+use App\Exportaciones\CsvDeNotasDeCredito;
+use App\Http\Descarga;
 use App\Nucleo\Database;
 use App\Dominio\FechaDeDevolucion;
 use App\Consulta\Filtros;
@@ -44,6 +46,21 @@ final class NotasCreditoController
             'activePage' => 'notas',
             'titulo' => 'Notas de crédito',
         ]);
+    }
+
+    /**
+     * Descarga como CSV TODAS las notas que la pantalla mostraria con su estado (no solo la pagina que
+     * se ve). Un estado que no existe cae en el de por defecto, como en la pantalla, pero sin avisos.
+     */
+    public function exportar(): void
+    {
+        $estado = Filtros::opcion('estado', NotaCreditoRepository::ESTADOS);
+
+        Descarga::csv(
+            CsvDeNotasDeCredito::NOMBRE,
+            CsvDeNotasDeCredito::CABECERA,
+            CsvDeNotasDeCredito::filas((new NotaCreditoRepository())->exportar($estado))
+        );
     }
 
     /** Anota el dia en que se le devolvio la plata al cliente por una nota. */
