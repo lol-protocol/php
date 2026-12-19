@@ -25,6 +25,10 @@
 - ✅ C2 · `00-LEEME.md` · avisa que el VPS necesita `rsync` (el respaldo lo corre allá).
 - ⏳ C3, C4 y C5 · no se pueden aplicar sin tu clave de Anthropic, un `.epub` real o una máquina Ubuntu 24.04/26.04: siguen en `02-PENDIENTES.md`.
 
+## Prueba con un EPUB real
+- ✅ `02-PENDIENTES.md` · quitado «Probar un `.epub` real»: se probó con *Pride and Prejudice* de Project Gutenberg (edición ilustrada de 24 MB y sin imágenes): título, autor e idioma bien, 1.462 pasajes, 65 capítulos, 0,1 s, y el chat cita pasajes relevantes con su capítulo. Anotado el defecto de los pies de ilustración en los títulos.
+- ⏳ Modo con IA · sigue sin probarse con la API real: el entorno de la nube no permite guardar una clave para los servidores de Anthropic.
+
 ## Revisión de errores
 - 🐞 B1 · `src/Libros/XhtmlAPasajes.php` · un `<br>` dentro de un párrafo pegaba las palabras (`verso uno<br/>verso dos` daba «verso unoverso dos»): se usaba `textContent`. Ahora `textoDe()` pone un espacio.
 - 🐞 B2 · `src/Libros/XhtmlAPasajes.php` · el texto de `script`, `style`, `math`, `svg`… dentro de un párrafo o encabezado se colaba en el pasaje (`OMITIR` solo valía al recorrer hijo por hijo). Ahora `textoDe()` los salta. Dos pruebas nuevas en `pruebas/secciones/08-libros.php`.
