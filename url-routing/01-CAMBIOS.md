@@ -62,3 +62,7 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 ## Lo que no se hizo
 - 🧪 No se probó en un VPS real: se probó en un clon local con `git`, `composer`, `php`, `systemctl` y `sudo` falsos (usuario normal y root), más `shellcheck -S warning`.
 - ➖ `00-CONTEXTO_IA.md` no se tocó: lo cambia #1047.
+
+## 🧱 Partir PagesTest (ronda 5)
+- ♻️ `tests/App/Integration/PagesTest.php` (1.949 líneas, 113 pruebas) se parte por tema en siete clases y una base: `PagesTest` (las páginas, sus errores y las marcas para buscadores, 371), `SitemapsTest` (129), `CarritoTest` (291), `AccesoDelPropietarioTest` (341), `PersonasVivasYPrivadasTest` (381), `IdiomasTest` (173) y `BusquedaYFiltrosTest` (237). Lo que compartían (la base de datos de ejemplo por sitio y las funciones que hacen un pedido) va a la clase abstracta `Tests\Support\PruebaDeSitio`.
+- 🧪 Las mismas 113 pruebas y las mismas 1.390 de toda la suite antes y después (`phpunit --list-tests`), con 6 omitidas como antes. Cada clase migra y siembra su propia base de ejemplo (la suite entera corrió en 40 s).
