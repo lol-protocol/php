@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
+use App\Controllers\Genealogy\ExclusionSolicitud\Avisos;
 use App\Repositories\Genealogy\ExclusionRepository;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
@@ -27,6 +28,8 @@ use App\Support\Web\ErrorPage;
  */
 class ExclusionSolicitudController extends BaseController
 {
+    use Avisos;
+
     /** A request a visitor may send per hour (EXCLUSION_MAX_POR_HORA). One hour is RateLimiter::VENTANA_MAXIMA. */
     private const MAX_POR_HORA = 3;
     /** Requests waiting for a decision before the form stops taking more (EXCLUSION_MAX_PENDIENTES). */
@@ -94,22 +97,5 @@ class ExclusionSolicitudController extends BaseController
         }
 
         return $this->confirmar($id);
-    }
-
-    /** The one answer to a request, the same for every id: the form again, with a notice. */
-    private function confirmar(string $id): string
-    {
-        $this->flash('Recibimos la solicitud y una persona la revisará. No guardamos un contacto, así que no habrá respuesta por este medio.');
-
-        return $this->redirect('/q/' . $id . '/');
-    }
-
-    /** A 429 with the reason in a sentence and when to try again. It does not depend on the persona. */
-    private function demasiados(string $mensaje, int $segundos): string
-    {
-        http_response_code(429);
-        header('Retry-After: ' . max(1, $segundos));
-
-        return ErrorPage::page(429, 'Demasiadas solicitudes', htmlspecialchars($mensaje));
     }
 }
