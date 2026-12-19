@@ -21,14 +21,15 @@ Ordenados por prioridad. Los LOC son estimaciones gruesas, no medidas sobre el c
 	Un PR por archivo, sin cambiar lo que hacen.
 6. 📜 **Texto original del banco central de Zimbabue** para la equivalencia ZWL → ZWG (2.498,7242): hoy está
 	confirmada por avisos de la Bolsa de Valores de Zimbabue, no por el texto del banco. ~5 LOC de README.
-7. 🔌 **`AnonimizacionRepository::pendientesDePurga()`** lo usa `bin/estado.php` (la fila «Anonimizados») y una prueba;
-	`bin/purgar_anonimizados.php` no. Decidir si debe usarlo para decir cuántos purgó. ~5 LOC.
 
 ## 🟢 Baja
-8. 📤 **Exportar a CSV las notas de crédito.** Ya exportan cobros, cobranza, flujo de caja, pagos, funnel, cohortes y
+7. 📤 **Exportar a CSV las notas de crédito.** Ya exportan cobros, cobranza, flujo de caja, pagos, funnel, cohortes y
 	tasas (`?page=...-csv`); las notas no. ~60–80 LOC con prueba y README.
 
 ## ✅ Ya resuelto (para no repetirlo)
+- `bin/purgar_anonimizados.php` ya dice cuántos clientes purgó (lo que devuelve `purgarVencidos()`), y
+	`pendientesDePurga()` tiene su llamador en la app (`EstadoDelSistema`, la fila «Anonimizados» de `bin/estado.php`): no hay
+	nada que cambiar ni que marcar `@deprecated`.
 - PHP 8.5: `$http_response_header` está deprecada; `ComprobadorDeAcceso` y `DescargaDeTasas` usan `fopen` y
 	`stream_get_meta_data()`, y la CI corre 8.3, 8.4 y 8.5.
 - Montos de tres decimales (migración 019) y catálogo cotejado con ISO.
