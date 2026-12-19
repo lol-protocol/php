@@ -148,7 +148,13 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/sesiones-historial.js` | Historial por «corrida» (una semilla con su configuración). |
 | `js/sesiones-listas.js` | Listas de reproducción: elementos, orden y paso al siguiente. |
 | `js/sesiones-archivo.js` | Exportar e importar la sesión (JSON) y fusionarla con la actual. |
-| `js/panel-sesiones.js` | El panel de sesiones y el reproductor de listas. Solo navegador. |
+| `js/panel-sesiones.js` | El panel de sesiones y el reproductor de listas: crea el espacio que comparten los módulos de abajo y los ganchos con la aplicación. Solo navegador. |
+| `js/panel-sesiones-ayudas.js` | Fechas, duraciones y piezas de la lista (botón, fila, celda). |
+| `js/panel-sesiones-favoritos.js` | La lista de favoritos y el botón de guardar el que suena. |
+| `js/panel-sesiones-historial.js` | El historial: cada corrida, volver a oírla o guardarla como favorita. |
+| `js/panel-sesiones-listas.js` | Las listas de reproducción: elegir, crear, renombrar, borrar y editar. |
+| `js/panel-sesiones-reproductor.js` | El reproductor de listas: arrancar, parar, siguiente y texto de estado. |
+| `js/panel-sesiones-archivo.js` | Exportar e importar la sesión desde el panel. |
 | `js/planificador.js` | Cuánto se programa por delante, los tramos de la exportación y los nombres de archivo. |
 | `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
 | `js/exportar.js` | Grabación en vivo a FLAC y exportación a FLAC, WAV o MIDI. Solo navegador. |
