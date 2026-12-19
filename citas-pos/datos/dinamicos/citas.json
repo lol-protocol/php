@@ -54,7 +54,8 @@
         "Hay variantes entre ediciones en esta estrofa: una búsqueda web mostró «en junio como en enero» y «en julio como en enero». Hay que decidir con la edición de 1891.",
         "La puntuación y las mayúsculas de la estrofa.",
         "Que la estrofa completa quede entre 6 y 20 palabras.",
-        "Búsqueda del 2026-12-17 sin resultado legible: el OCR de las Obras de Martí editadas por Gonzalo de Quesada en archive.org (mart04quesgoog, mart05quesgoog) no deja buscar dentro; Granos de oro (Project Gutenberg n.º 43861) no trae este poema; LiederNet tiene la estrofa (TextId=67916) pero la herramienta de lectura no devolvió el texto. Falta un escaneo de 1891, o de una edición antigua, que se pueda leer."
+        "Búsqueda del 2026-12-17 sin resultado legible: el OCR de las Obras de Martí editadas por Gonzalo de Quesada en archive.org (mart04quesgoog, mart05quesgoog) no deja buscar dentro; Granos de oro (Project Gutenberg n.º 43861) no trae este poema; LiederNet tiene la estrofa (TextId=67916) pero la herramienta de lectura no devolvió el texto. Falta un escaneo de 1891, o de una edición antigua, que se pueda leer.",
+        "Hallado el 2026-12-19: Wikisource ya se abre desde el entorno. Su página «Versos sencillos (J. Martí): XXXIX» (revisión 1506459; no dice qué edición transcribe) da la estrofa como «Cultivo una rosa blanca / En julio como enero, / Para el amigo sincero / Que me da su mano franca.» (18 palabras, con «julio» y no «junio»). Falta contrastarla con un escaneo de 1891 o de una edición antigua, y una segunda fuente de otro sitio."
       ]
     },
     {
@@ -77,7 +78,8 @@
         "Edición base antigua (por ejemplo, la de Inundación castálida, 1689) y que no sea una edición crítica moderna.",
         "Que el cuarteto entero (una sola oración) quede entre 6 y 20 palabras.",
         "Hallado el 2026-12-17: el primer cuarteto tiene unas 21 palabras y dos contracciones «del» (el piloto evita contracciones), así que tal cual no cabe. Hay que elegir otro fragmento: el último terceto («es una necia diligencia errada, / es un afán caduco y, bien mirado, / es cadáver, es polvo, es sombra, es nada», 20 palabras, sin contracciones) cabe, pero pierde el tema del color.",
-        "Fuentes revisadas el 2026-12-17: el escaneo de Poemas de la única poetisa americana (Valencia, Antonio Bordazar, 1709; archive.org, poemasdelaunicap00juan) tiene el soneto en la p. 24, pero su OCR es muy ruidoso («ESte que ves , engaño colorido,», «es cadáver, es polvo, es lombra, es nada»); las Obras selectas de Juan León Mera (Quito, 1873; Project Gutenberg n.º 74087) no lo traen. Falta leer el escaneo a ojo y una segunda fuente de otro sitio."
+        "Fuentes revisadas el 2026-12-17: el escaneo de Poemas de la única poetisa americana (Valencia, Antonio Bordazar, 1709; archive.org, poemasdelaunicap00juan) tiene el soneto en la p. 24, pero su OCR es muy ruidoso («ESte que ves , engaño colorido,», «es cadáver, es polvo, es lombra, es nada»); las Obras selectas de Juan León Mera (Quito, 1873; Project Gutenberg n.º 74087) no lo traen. Falta leer el escaneo a ojo y una segunda fuente de otro sitio.",
+        "Búsqueda del 2026-12-19: Wikisource no tiene una página con «Este que ves, engaño colorido» (la búsqueda por esa frase no dio resultados). Sigue faltando leer el escaneo de 1709 a ojo y una segunda fuente de otro sitio."
       ]
     },
     {
@@ -134,7 +136,8 @@
         "Que los versos 13 y 14 sean los que se cree y su texto exacto: el soneto se publicó tras su muerte y circulan versiones distintas.",
         "Una edición antigua o de dominio público como base, no una edición crítica moderna.",
         "Que los dos versos juntos queden entre 6 y 20 palabras.",
-        "Fuentes revisadas el 2026-12-17: el soneto está en El Parnaso español (escaneos de 1660, Pablo de Val, y de 1668, Melchor Sánchez, en archive.org: elparnassoespano00quev y elparnasoespanol00quev, pp. 206 y 200), pero el OCR del último verso sale roto («Polvo fernán,mas polvo enamorado») y el verso 13 no aparece. LiederNet (TextId=61596) lo da como el n.º 227 del Parnaso de 1648, pero la herramienta de lectura no devolvió el texto. Las cien mejores poesías de Menéndez Pelayo (Project Gutenberg n.º 65880) no lo traen. Falta leer un escaneo a ojo y una segunda fuente de otro sitio."
+        "Fuentes revisadas el 2026-12-17: el soneto está en El Parnaso español (escaneos de 1660, Pablo de Val, y de 1668, Melchor Sánchez, en archive.org: elparnassoespano00quev y elparnasoespanol00quev, pp. 206 y 200), pero el OCR del último verso sale roto («Polvo fernán,mas polvo enamorado») y el verso 13 no aparece. LiederNet (TextId=61596) lo da como el n.º 227 del Parnaso de 1648, pero la herramienta de lectura no devolvió el texto. Las cien mejores poesías de Menéndez Pelayo (Project Gutenberg n.º 65880) no lo traen. Falta leer un escaneo a ojo y una segunda fuente de otro sitio.",
+        "Hallado el 2026-12-19: Wikisource («Amor constante más allá de la muerte», revisión 1543460; no dice qué edición transcribe y el texto está modernizado) cierra el soneto con «serán ceniza, mas tendrá sentido; / polvo serán, mas polvo enamorado.» (10 palabras). Es una sola fuente y sin edición antigua declarada, así que no basta: falta contrastarla con El Parnaso español o con otra edición antigua."
       ]
     },
     {
@@ -156,7 +159,8 @@
         "La puntuación y la ortografía de la edición base (hay ediciones modernizadas).",
         "Una edición antigua o de dominio público como base.",
         "Hallado el 2026-12-17: el Teatro selecto de Calderón (Madrid, Biblioteca Clásica, 1881, tomo 1; Project Gutenberg n.º 54436, leído en el espejo GITenberg de GitHub) cierra el monólogo con «¿Qué es la vida? Un frenesí: / ¿Qué es la vida? Una ilusion, / Una sombra, una ficcion, / Y el mayor bien es pequeño; / Que toda la vida es sueño, / Y los sueños sueños son.» Los dos últimos versos (11 palabras) servirían de cita.",
-        "La segunda fuente que se encontró (LiederNet, sin edición declarada) dice «que toda la vida es sueño, / y los sueños, sueños son.»: las mismas palabras con otra coma y otras mayúsculas, así que no confirma la puntuación de 1881. Falta una segunda edición antigua de otro sitio (las de Hartzenbusch, 1881, y la suelta de 1726 en archive.org no se pudieron leer)."
+        "La segunda fuente que se encontró (LiederNet, sin edición declarada) dice «que toda la vida es sueño, / y los sueños, sueños son.»: las mismas palabras con otra coma y otras mayúsculas, así que no confirma la puntuación de 1881. Falta una segunda edición antigua de otro sitio (las de Hartzenbusch, 1881, y la suelta de 1726 en archive.org no se pudieron leer).",
+        "Contraste del 2026-12-19, con bin/bajar-fuente.php: la última línea tiene variantes reales. La edición de 1900 (Leipzig, Pandora), que transcribe Wikisource (es.wikisource.org/wiki/La_vida_es_sueño/II, revisión 1643272) y que está en archive.org (lavidaessueo02cald), dice «Y los sueños sueño son.»; son la misma edición, no dos fuentes independientes. El escaneo de 1822 (archive.org, lavidaessueocome00cald_1, OCR ruidoso) lee «y los sueños , sueños son», y la de 1881 de Project Gutenberg, «Y los sueños sueños son.»: parece que la de 1900 trae una errata. Falta decidir la edición base (la de 1881 es la única de texto limpio) y una segunda fuente de otro sitio que coincida con ella, incluida la puntuación. Los versos «Y el mayor bien es pequeño; / Que toda la vida es sueño,» no tienen variantes de palabras en ninguna edición, solo de puntuación."
       ]
     }
   ]
