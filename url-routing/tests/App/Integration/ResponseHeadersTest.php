@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 use Tests\Support\ServidorDePrueba;
 
 /**
- * The headers of a response, which PagesTest cannot see: the CLI has no real
+ * The headers of a response, which the page tests (PagesTest and its siblings) cannot see: the CLI has no real
  * HTTP response, so header() does nothing there (see tests/Support/request.php).
  * These requests go to PHP's built-in web server instead.
  *
