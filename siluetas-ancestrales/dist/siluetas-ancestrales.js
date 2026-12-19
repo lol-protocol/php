@@ -2625,6 +2625,7 @@ function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
     else if (s === ladoLibre && pose.brazoLibre === 'pecho') brazos[s] = brazoPecho();
     else if (s === ladoLibre && pose.brazoLibre === 'cintura') brazos[s] = brazoCintura();
     else if (s === ladoLibre && pose.brazoLibre === 'bolsillo') brazos[s] = brazoBolsillo();
+    else if (s === ladoLibre && pose.brazoLibre === 'espalda') brazos[s] = brazoEspalda();
     else brazos[s] = brazoCaido(anguloDe(s), pose.codos[s] ?? 0, pose.munecas[s] ?? 0);
   }
   return brazos;
@@ -5610,7 +5611,7 @@ const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
-const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho'];
+const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho', 'espalda'];
 const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras', 'espalda'];
 
 /** Sexo, edad, medidas, postura, saludo y pose. */

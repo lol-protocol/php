@@ -42,7 +42,7 @@ test('valores de pose no válidos lanzan error con la lista', () => {
 });
 
 test('toda prenda, con cada pose de brazos al frente, se dibuja sin NaN y dentro del lienzo', () => {
-  const poses = [{ manos: 'juntas' }, { manos: 'plegaria' }, { manos: 'cruzados' }, { manos: 'jarras' }, { manos: 'espalda' }, { brazoLibre: 'pecho' }, { saludoEstilo: 'alto' }, { saludoEstilo: 'bajo' }];
+  const poses = [{ manos: 'juntas' }, { manos: 'plegaria' }, { manos: 'cruzados' }, { manos: 'jarras' }, { manos: 'espalda' }, { brazoLibre: 'pecho' }, { brazoLibre: 'espalda' }, { saludoEstilo: 'alto' }, { saludoEstilo: 'bajo' }];
   for (const pr of PRENDAS) {
     for (const pose of poses) {
       const p = generarPersona({ semilla: 7, sexo: pr.id.length % 2 ? 'f' : 'm', edad: 35, vestir: [pr.id], saludo: 'ninguno', pose });
@@ -121,5 +121,12 @@ test('manos a la espalda ocupan los dos brazos y no dibujan mano; con saludo, el
   assert.deepEqual([M.brazos[1].tipo, M.brazos[-1].tipo], ['espalda', 'espalda']);
   const conSaludo = generarPersona({ semilla: 3, saludo: 'derecha', pose: { manos: 'espalda' } });
   assert.equal(medidas(conSaludo.cuerpo).brazos[-1].tipo, 'saludo');
+  assert.ok(renderizar(p).startsWith('<svg'));
+});
+
+test('brazo libre a la espalda: solo ese brazo se esconde y el que saluda sigue levantado', () => {
+  const p = generarPersona({ semilla: 3, saludo: 'derecha', pose: { brazoLibre: 'espalda' } });
+  const M = medidas(p.cuerpo);
+  assert.deepEqual([M.brazos[-1].tipo, M.brazos[1].tipo], ['saludo', 'espalda']);
   assert.ok(renderizar(p).startsWith('<svg'));
 });
