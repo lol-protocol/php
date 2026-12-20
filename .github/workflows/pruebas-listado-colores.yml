@@ -32,6 +32,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # Los errores de pyflakes (nombres sin definir, imports sin uso...): la configuracion,
+      # con las excepciones a proposito, esta en Listado-colores/.flake8. En un venv por PEP 668.
+      - name: Revisar el codigo con pyflakes
+        working-directory: Listado-colores
+        run: |
+          python3 -m venv "$RUNNER_TEMP/flake8"
+          "$RUNNER_TEMP/flake8/bin/pip" install --quiet flake8==7.5.0
+          "$RUNNER_TEMP/flake8/bin/flake8"
+
       # Valida los CSV y CHANGELOG.md, y falla si algun archivo generado no coincide
       # con lo que generan (la lista esta en el README de Listado-colores, «Archivos»;
       # no se repite aqui para que no quede vieja); construye

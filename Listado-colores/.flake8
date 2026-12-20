@@ -1,0 +1,13 @@
+# Solo los errores de pyflakes (F): nombres sin definir, imports sin uso, etc. La CI lo corre
+# con `python3 -m flake8` desde esta carpeta. Las fachadas que reexportan con `import *`
+# ya llevan su `# noqa: F401,F403`; aquí se excusan solo los patrones a propósito de abajo.
+[flake8]
+select = F
+exclude = __pycache__
+per-file-ignores =
+    # Las pruebas toman todo de pruebas/apoyo.py con `from .apoyo import *`.
+    pruebas/*.py: F405
+    # apoyo.py importa lo que usan las pruebas, y una variable local se llama `codigo`.
+    pruebas/apoyo.py: F401, F405, F811
+    # generar-tabla.py reexporta constantes y validadores (gt.IDIOMAS, etc.).
+    generar-tabla.py: F405, F811

@@ -1,5 +1,8 @@
 """Validación de las fuentes: referencias.csv, evidencia.csv y significados-culturales.csv."""
-from constantes import *  # noqa: F401,F403
+from constantes import (
+    AMBITOS, BASE_MISTICO, BASE_PSICOLOGICO, COLORES_CON_ESTUDIOS, RE_ID_REFERENCIA, SOLIDEZ, TIPOS_REFERENCIA,
+    VERIFICACION,
+)
 from md import texto_valido
 
 
