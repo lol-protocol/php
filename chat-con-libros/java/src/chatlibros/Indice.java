@@ -58,6 +58,26 @@ public final class Indice {
     }
 
     /**
+     * La parte de las palabras de la consulta que el libro conoce (aparecen en algún pasaje). Cada palabra viene con sus
+     * equivalentes (sinónimos): basta con que el libro conozca uno. 1 si no hay palabras.
+     */
+    public double fraccionConocida(List<List<String>> palabras) {
+        if (palabras.isEmpty()) {
+            return 1.0;
+        }
+        int conocidas = 0;
+        for (List<String> terminos : palabras) {
+            for (String t : terminos) {
+                if (idf.containsKey(t)) {
+                    conocidas++;
+                    break;
+                }
+            }
+        }
+        return (double) conocidas / palabras.size();
+    }
+
+    /**
      * Reordena resultados por cobertura: el puntaje de cada pasaje se multiplica por 1 + peso × (la parte del idf de los
      * términos de la consulta que el pasaje contiene). Solo lo usa la búsqueda de libro largo.
      */

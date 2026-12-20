@@ -147,6 +147,8 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-idiomas.tsv", 3) 
 }
 comprobar('el archivo de frases tiene 28 filas', $filas === 28, (string) $filas);
 $filasLibros = 0;
+$filasSilencio = 0;
+$conversadoresSilencio = [];
 $libros = [];
 foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-libros.tsv") as $partes) {
     if ($partes[0] === '@libro') {
@@ -154,6 +156,15 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-libros.tsv") as $
         $libros[$ruta] = Libro::desdeArchivo("$raiz/$ruta");
         comprobar("$ruta: idioma, título, autor y pasajes", $libros[$ruta]->idioma === $codigo && $libros[$ruta]->titulo === $titulo
             && $libros[$ruta]->autor === $autor && count($libros[$ruta]->pasajes) === (int) $n);
+        continue;
+    }
+    if ($partes[0] === 'silencio') {
+        [, $ruta, $pregunta, $calla] = $partes;
+        $conversadoresSilencio[$ruta] ??= Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+        $filasSilencio++;
+        if ((int) ($conversadoresSilencio[$ruta]->pasajesPara($pregunta, 2) === []) !== (int) $calla) {
+            comprobar("$ruta «{$pregunta}» " . ($calla === '1' ? 'calla' : 'cita algo'), false);
+        }
         continue;
     }
     [, $ruta, $pregunta, $pasaje, $puntaje] = $partes;
@@ -167,3 +178,4 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-libros.tsv") as $
     }
 }
 comprobar("las $filasLibros preguntas de pruebas/datos/vectores-libros.tsv dan el mismo pasaje y puntaje", $filasLibros === 64, (string) $filasLibros);
+comprobar("las $filasSilencio filas «silencio» de pruebas/datos/vectores-libros.tsv: el chat calla o cita igual que en el archivo", $filasSilencio === 78, (string) $filasSilencio);

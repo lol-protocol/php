@@ -10,6 +10,8 @@ import java.util.List;
 public final class Conversador {
     /** Puntaje coseno mínimo para citar un pasaje. */
     public static final double UMBRAL = 0.10;
+    /** Con menos de esta parte de las palabras de la pregunta en el vocabulario del libro, se calla. */
+    public static final double MIN_CONOCIDOS = 0.4;
     /** Cuántos pasajes se citan como mucho. */
     public static final int MAX_CITAS = 2;
     /** En la búsqueda en dos pasos: cuántos pasajes de los mejores votan por su capítulo. */
@@ -23,6 +25,7 @@ public final class Conversador {
     private final Idioma idioma;
     private final Sinonimos sinonimos;
     private final BuscadorDePasajes buscador;
+    private final Indice indice;
     private final RespuestasDeReglas reglas;
 
     public Conversador(Libro libro) {
@@ -45,7 +48,7 @@ public final class Conversador {
 
         PreparadorDeTerminos preparado = PreparadorDeTerminos.preparar(libro, unidades, idioma, a);
         this.reglas = new RespuestasDeReglas(libro, idioma, preparado.temas());
-        Indice indice = new Indice(preparado.indice());
+        this.indice = new Indice(preparado.indice());
         Indice indiceTexto = a.dosPasos() ? new Indice(preparado.texto()) : null;
         this.buscador = new BuscadorDePasajes(indice, indiceTexto, unidades, UMBRAL, PASAJES_PARA_CAPITULO);
     }
@@ -72,7 +75,25 @@ public final class Conversador {
      * parecido al menos, y solo los que pasan el umbral.
      */
     public List<Cita> pasajesPara(String pregunta, int max) {
+        if (ignoraLoQueSePregunta(pregunta)) {
+            return List.of();
+        }
         return buscador.buscar(terminosParaBuscar(pregunta), max);
+    }
+
+    /**
+     * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma. Cada palabra cuenta
+     * como conocida si el libro tiene ella o algún sinónimo suyo.
+     */
+    private boolean ignoraLoQueSePregunta(String pregunta) {
+        if (!DetectorDeIdioma.candidatas(pregunta, idioma).isEmpty()) {
+            return false;
+        }
+        List<List<String>> palabras = new ArrayList<>();
+        for (String t : new java.util.LinkedHashSet<>(idioma.terminos(pregunta))) {
+            palabras.add(sinonimos != null ? sinonimos.expandir(List.of(t)) : List.of(t));
+        }
+        return indice.fraccionConocida(palabras) < MIN_CONOCIDOS;
     }
 
     /**

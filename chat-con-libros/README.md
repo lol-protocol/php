@@ -372,7 +372,7 @@ libro no responde para ver si el chat calla (`php bin/generar-preguntas.php libr
 6. **Libros largos** (`src/Busqueda/AjustesDeBusqueda.php`, `src/Libros/Ventanas.php`): ver «Libros largos».
 7. **Respuesta** (`src/Chat/Conversador.php`, `src/Chat/Dialogo.php`): si el puntaje de un pasaje pasa el
    umbral de 0,10, se cita (hasta dos; con IA, hasta cuatro se le dan al modelo). Si ninguno lo
-   pasa, se dice que el libro no habla de eso.
+   pasa, o si el libro conoce menos del 40 % de las palabras de la pregunta, se dice que el libro no habla de eso.
 8. **Redacción con IA** (`src/Ia/GeneradorClaude.php`): solo en el modo con IA.
 
 Antes de todo eso, `src/Libros/Biblioteca.php` decide qué libros hay (los `.txt` y `.epub` de `datos/estaticos/ejemplos/`
