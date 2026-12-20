@@ -12,6 +12,12 @@ perceptrón: un rasgo más, no una etiqueta fija, así que el contexto sigue man
 - y los pronombres y posesivos de segunda persona (vos, os, vuestra…).
 
 Solo se añaden formas que el corpus trae menos de 3 veces: las demás ya tienen clase propia.
+
+Los corpus de los otros idiomas también son prensa y web, y les pasa lo mismo («tu parles»,
+«du machst», «tu falavas»). `generar_otro` hace lo mismo para portugués, francés y alemán, con
+reglas más cortas: las formas de tú desde la tercera persona (y, en portugués y francés, las de
+vosotros desde el infinitivo), y los pronombres y posesivos de segunda persona. El inglés no
+tiene formas propias de segunda persona.
 """
 from collections import Counter, defaultdict
 
@@ -78,6 +84,88 @@ def generar(oraciones):
                 for nueva in _desde_infinitivo(forma[:-2], vocal):
                     poner(nueva, etiqueta)
     for forma, etiqueta in PRONOMBRES.items():
+        if rara(forma):
+            nuevas[forma] = etiqueta
+    return dict(sorted(nuevas.items()))
+
+
+PRONOMBRES_OTROS = {
+    "por": {
+        "tu": "PRON", "te": "PRON", "ti": "PRON", "contigo": "PRON", "vós": "PRON", "vos": "PRON",
+        "convosco": "PRON", "teu": "DET", "tua": "DET", "teus": "DET", "tuas": "DET",
+        "vosso": "DET", "vossa": "DET", "vossos": "DET", "vossas": "DET",
+    },
+    "fra": {
+        "tu": "PRON", "te": "PRON", "t'": "PRON", "toi": "PRON", "-tu": "PRON", "-toi": "PRON",
+        "ton": "DET", "ta": "DET", "tes": "DET",
+        "tien": "PRON", "tienne": "PRON", "tiens": "PRON", "tiennes": "PRON",
+    },
+    "deu": {
+        "du": "PRON", "dich": "PRON", "dir": "PRON", "euch": "PRON",
+        "dein": "DET", "deine": "DET", "deinen": "DET", "deinem": "DET", "deiner": "DET", "deines": "DET",
+        "euer": "DET", "eure": "DET", "euren": "DET", "eurem": "DET", "eurer": "DET", "eures": "DET",
+    },
+}
+
+
+def _formas_otro(codigo, forma):
+    """Formas de segunda persona que salen de una forma verbal del corpus."""
+    if codigo == "por":
+        formas = []
+        if forma.endswith(("a", "e")) and not forma.endswith(("ar", "er", "ir")):
+            formas.append(forma + "s")                     # fala → falas, falava → falavas
+        for final, nueva in (("ou", "aste"), ("eu", "este"), ("iu", "iste")):
+            if forma.endswith(final):
+                formas.append(forma[:-2] + nueva)          # falou → falaste
+        if forma.endswith("á"):
+            formas.append(forma[:-1] + "ás")               # falará → falarás
+        for final, vosotros, imperativo in (("ar", "ais", "ai"), ("er", "eis", "ei"), ("ir", "is", "i")):
+            if forma.endswith(final) and len(forma) > 3:
+                raiz = forma[:-2]
+                formas += [raiz + vosotros, raiz + imperativo]   # falais, falai
+        return formas
+    if codigo == "fra":
+        formas = []
+        if forma.endswith("e") and not forma.endswith("re"):
+            formas.append(forma + "s")                     # parle → parles
+        if forma.endswith("ait"):
+            formas.append(forma[:-1] + "s")                # parlait → parlais
+        if forma.endswith("a") and len(forma) > 3:
+            formas.append(forma + "s")                     # parlera → parleras, parla → parlas
+        if forma.endswith("er") and len(forma) > 3:
+            raiz = forma[:-2]
+            formas += [raiz + "ez", raiz + "iez", forma + "ez", raiz + "es"]   # parlez, parliez, parlerez, parles
+        return formas
+    if codigo == "deu":
+        formas = []
+        if forma.endswith("t") and not forma.endswith("st") and len(forma) > 3:
+            formas.append(forma[:-1] + "st")               # macht → machst
+        if forma.endswith("te") and len(forma) > 4:
+            formas.append(forma + "st")                    # machte → machtest
+        return formas
+    return []
+
+
+def generar_otro(codigo, oraciones):
+    """Como `generar`, para portugués, francés o alemán ({forma: "VERB" o "AUX"} y pronombres)."""
+    cuentas = defaultdict(Counter)
+    for palabras, etiquetas in oraciones:
+        for p, e in zip(palabras, etiquetas):
+            cuentas[p.lower()][e] += 1
+
+    def rara(forma):
+        return sum(cuentas[forma].values()) < FRECUENCIA_PROPIA
+
+    nuevas = {}
+    for forma, por_etiqueta in sorted(cuentas.items()):
+        verbal = por_etiqueta["VERB"] + por_etiqueta["AUX"]
+        if not verbal or verbal / sum(por_etiqueta.values()) < 0.6:
+            continue
+        etiqueta = "AUX" if por_etiqueta["AUX"] > por_etiqueta["VERB"] else "VERB"
+        for nueva in _formas_otro(codigo, forma):
+            if nueva not in nuevas and rara(nueva):
+                nuevas[nueva] = etiqueta
+    for forma, etiqueta in PRONOMBRES_OTROS.get(codigo, {}).items():
         if rara(forma):
             nuevas[forma] = etiqueta
     return dict(sorted(nuevas.items()))

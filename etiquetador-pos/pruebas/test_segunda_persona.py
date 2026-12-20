@@ -1,6 +1,6 @@
 import unittest
 
-from etiquetador.segunda_persona import generar
+from etiquetador.segunda_persona import generar, generar_otro
 
 CORPUS = [
     (["él", "quiere", "llegar"], ["PRON", "VERB", "VERB"]),
@@ -36,6 +36,37 @@ class SegundaPersona(unittest.TestCase):
         self.assertNotIn("tienes", formas)    # 3 veces en el corpus: ya tiene clase propia
         self.assertNotIn("casas", formas)     # no sale de un verbo
         self.assertNotIn("las", formas)
+
+
+class SegundaPersonaOtrosIdiomas(unittest.TestCase):
+    def test_portugues(self):
+        corpus = [(["ele", "fala", "e", "falou", "falar", "comeu"], ["PRON", "VERB", "CCONJ", "VERB", "VERB", "VERB"])] * 3
+        formas = generar_otro("por", corpus)
+        for forma in ("falas", "falaste", "comeste", "falais", "falai"):
+            self.assertEqual(formas[forma], "VERB", forma)
+        self.assertEqual(formas["tu"], "PRON")
+        self.assertEqual(formas["teu"], "DET")
+
+    def test_frances(self):
+        corpus = [(["il", "parle", "parlait", "parler"], ["PRON", "VERB", "VERB", "VERB"])] * 3
+        formas = generar_otro("fra", corpus)
+        for forma in ("parles", "parlais", "parlez", "parliez", "parlerez"):
+            self.assertEqual(formas[forma], "VERB", forma)
+        self.assertEqual(formas["tes"], "DET")
+
+    def test_aleman(self):
+        corpus = [(["er", "macht", "machte", "ist"], ["PRON", "VERB", "VERB", "AUX"])] * 3
+        formas = generar_otro("deu", corpus)
+        self.assertEqual(formas["machst"], "VERB")
+        self.assertEqual(formas["machtest"], "VERB")
+        self.assertEqual(formas["dich"], "PRON")
+        self.assertNotIn("ist", formas)
+
+    def test_no_toca_lo_que_el_corpus_ya_trae(self):
+        corpus = [(["du", "machst", "macht"], ["PRON", "VERB", "VERB"])] * 3
+        formas = generar_otro("deu", corpus)
+        self.assertNotIn("du", formas)
+        self.assertNotIn("machst", formas)
 
 
 if __name__ == "__main__":

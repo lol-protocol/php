@@ -1,0 +1,2695 @@
+# sent_id = fra-lit-001
+# parte = ajuste
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Mon innocence ne m'aurait pas sauvée, si je n'avais été un peu jolie.
+1	Mon	_	DET	_	_	_	_	_	_
+2	innocence	_	NOUN	_	_	_	_	_	_
+3	ne	_	ADV	_	_	_	_	_	_
+4	m'	_	PRON	_	_	_	_	_	_
+5	aurait	_	AUX	_	_	_	_	_	_
+6	pas	_	ADV	_	_	_	_	_	_
+7	sauvée	_	VERB	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	si	_	SCONJ	_	_	_	_	_	_
+10	je	_	PRON	_	_	_	_	_	_
+11	n'	_	ADV	_	_	_	_	_	_
+12	avais	_	AUX	_	_	_	_	_	_
+13	été	_	AUX	_	_	_	_	_	_
+14	un	_	DET	_	_	_	_	_	_
+15	peu	_	NOUN	_	_	_	_	_	_
+16	jolie	_	ADJ	_	_	_	_	_	_
+17	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-002
+# parte = prueba
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Le magister du village parut dans ce moment pour les faire rentrer à l'école.
+1	Le	_	DET	_	_	_	_	_	_
+2	magister	_	NOUN	_	_	_	_	_	_
+3	de	_	ADP	_	_	_	_	_	_
+4	le	_	DET	_	_	_	_	_	_
+5	village	_	NOUN	_	_	_	_	_	_
+6	parut	_	VERB	_	_	_	_	_	_
+7	dans	_	ADP	_	_	_	_	_	_
+8	ce	_	DET	_	_	_	_	_	_
+9	moment	_	NOUN	_	_	_	_	_	_
+10	pour	_	ADP	_	_	_	_	_	_
+11	les	_	PRON	_	_	_	_	_	_
+12	faire	_	AUX	_	_	_	_	_	_
+13	rentrer	_	VERB	_	_	_	_	_	_
+14	à	_	ADP	_	_	_	_	_	_
+15	l'	_	DET	_	_	_	_	_	_
+16	école	_	NOUN	_	_	_	_	_	_
+17	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-003
+# parte = ajuste
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Candide obéit; le gouverneur demeura avec mademoiselle Cunégonde.
+1	Candide	_	PROPN	_	_	_	_	_	_
+2	obéit	_	VERB	_	_	_	_	_	_
+3	;	_	PUNCT	_	_	_	_	_	_
+4	le	_	DET	_	_	_	_	_	_
+5	gouverneur	_	NOUN	_	_	_	_	_	_
+6	demeura	_	VERB	_	_	_	_	_	_
+7	avec	_	ADP	_	_	_	_	_	_
+8	mademoiselle	_	NOUN	_	_	_	_	_	_
+9	Cunégonde	_	PROPN	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-004
+# parte = prueba
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Les richesses immenses dont ce scélérat s'était emparé furent ensevelies avec lui dans la mer, et il n'y eut qu'un mouton de sauvé.
+1	Les	_	DET	_	_	_	_	_	_
+2	richesses	_	NOUN	_	_	_	_	_	_
+3	immenses	_	ADJ	_	_	_	_	_	_
+4	dont	_	PRON	_	_	_	_	_	_
+5	ce	_	DET	_	_	_	_	_	_
+6	scélérat	_	NOUN	_	_	_	_	_	_
+7	s'	_	PRON	_	_	_	_	_	_
+8	était	_	AUX	_	_	_	_	_	_
+9	emparé	_	VERB	_	_	_	_	_	_
+10	furent	_	AUX	_	_	_	_	_	_
+11	ensevelies	_	VERB	_	_	_	_	_	_
+12	avec	_	ADP	_	_	_	_	_	_
+13	lui	_	PRON	_	_	_	_	_	_
+14	dans	_	ADP	_	_	_	_	_	_
+15	la	_	DET	_	_	_	_	_	_
+16	mer	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	et	_	CCONJ	_	_	_	_	_	_
+19	il	_	PRON	_	_	_	_	_	_
+20	n'	_	ADV	_	_	_	_	_	_
+21	y	_	PRON	_	_	_	_	_	_
+22	eut	_	VERB	_	_	_	_	_	_
+23	qu'	_	ADV	_	_	_	_	_	_
+24	un	_	DET	_	_	_	_	_	_
+25	mouton	_	NOUN	_	_	_	_	_	_
+26	de	_	ADP	_	_	_	_	_	_
+27	sauvé	_	VERB	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-005
+# parte = prueba
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Comment y retourner, dit Candide; et où aller?
+1	Comment	_	ADV	_	_	_	_	_	_
+2	y	_	PRON	_	_	_	_	_	_
+3	retourner	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	dit	_	VERB	_	_	_	_	_	_
+6	Candide	_	PROPN	_	_	_	_	_	_
+7	;	_	PUNCT	_	_	_	_	_	_
+8	et	_	CCONJ	_	_	_	_	_	_
+9	où	_	ADV	_	_	_	_	_	_
+10	aller	_	VERB	_	_	_	_	_	_
+11	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-006
+# parte = ajuste
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Tout est bien, tout va bien, tout va le mieux qu'il soit possible.
+1	Tout	_	PRON	_	_	_	_	_	_
+2	est	_	AUX	_	_	_	_	_	_
+3	bien	_	ADV	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	tout	_	PRON	_	_	_	_	_	_
+6	va	_	VERB	_	_	_	_	_	_
+7	bien	_	ADV	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	tout	_	PRON	_	_	_	_	_	_
+10	va	_	VERB	_	_	_	_	_	_
+11	le	_	DET	_	_	_	_	_	_
+12	mieux	_	ADV	_	_	_	_	_	_
+13	qu'	_	SCONJ	_	_	_	_	_	_
+14	il	_	PRON	_	_	_	_	_	_
+15	soit	_	AUX	_	_	_	_	_	_
+16	possible	_	ADJ	_	_	_	_	_	_
+17	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-007
+# parte = prueba
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Aussitôt Candide le mena dans l'étable de l'anabaptiste, où il lui fit manger un peu de pain; et quand Pangloss fut refait: Eh bien!
+1	Aussitôt	_	ADV	_	_	_	_	_	_
+2	Candide	_	PROPN	_	_	_	_	_	_
+3	le	_	PRON	_	_	_	_	_	_
+4	mena	_	VERB	_	_	_	_	_	_
+5	dans	_	ADP	_	_	_	_	_	_
+6	l'	_	DET	_	_	_	_	_	_
+7	étable	_	NOUN	_	_	_	_	_	_
+8	de	_	ADP	_	_	_	_	_	_
+9	l'	_	DET	_	_	_	_	_	_
+10	anabaptiste	_	NOUN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	où	_	ADV	_	_	_	_	_	_
+13	il	_	PRON	_	_	_	_	_	_
+14	lui	_	PRON	_	_	_	_	_	_
+15	fit	_	AUX	_	_	_	_	_	_
+16	manger	_	VERB	_	_	_	_	_	_
+17	un	_	DET	_	_	_	_	_	_
+18	peu	_	NOUN	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	pain	_	NOUN	_	_	_	_	_	_
+21	;	_	PUNCT	_	_	_	_	_	_
+22	et	_	CCONJ	_	_	_	_	_	_
+23	quand	_	SCONJ	_	_	_	_	_	_
+24	Pangloss	_	PROPN	_	_	_	_	_	_
+25	fut	_	AUX	_	_	_	_	_	_
+26	refait	_	VERB	_	_	_	_	_	_
+27	:	_	PUNCT	_	_	_	_	_	_
+28	Eh	_	INTJ	_	_	_	_	_	_
+29	bien	_	ADV	_	_	_	_	_	_
+30	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-008
+# parte = ajuste
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Vous la verrez, dit Cunégonde; mais continuons.
+1	Vous	_	PRON	_	_	_	_	_	_
+2	la	_	PRON	_	_	_	_	_	_
+3	verrez	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	dit	_	VERB	_	_	_	_	_	_
+6	Cunégonde	_	PROPN	_	_	_	_	_	_
+7	;	_	PUNCT	_	_	_	_	_	_
+8	mais	_	CCONJ	_	_	_	_	_	_
+9	continuons	_	VERB	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-009
+# parte = prueba
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Il prit bientôt congé des deux étrangers, après les avoir tendrement embrassés.
+1	Il	_	PRON	_	_	_	_	_	_
+2	prit	_	VERB	_	_	_	_	_	_
+3	bientôt	_	ADV	_	_	_	_	_	_
+4	congé	_	NOUN	_	_	_	_	_	_
+5	de	_	ADP	_	_	_	_	_	_
+6	les	_	DET	_	_	_	_	_	_
+7	deux	_	NUM	_	_	_	_	_	_
+8	étrangers	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	après	_	ADP	_	_	_	_	_	_
+11	les	_	PRON	_	_	_	_	_	_
+12	avoir	_	AUX	_	_	_	_	_	_
+13	tendrement	_	ADV	_	_	_	_	_	_
+14	embrassés	_	VERB	_	_	_	_	_	_
+15	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-010
+# parte = prueba
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Elle embrassa Candide et son frère: on embrassa la vieille: Candide les racheta toutes deux.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	embrassa	_	VERB	_	_	_	_	_	_
+3	Candide	_	PROPN	_	_	_	_	_	_
+4	et	_	CCONJ	_	_	_	_	_	_
+5	son	_	DET	_	_	_	_	_	_
+6	frère	_	NOUN	_	_	_	_	_	_
+7	:	_	PUNCT	_	_	_	_	_	_
+8	on	_	PRON	_	_	_	_	_	_
+9	embrassa	_	VERB	_	_	_	_	_	_
+10	la	_	DET	_	_	_	_	_	_
+11	vieille	_	NOUN	_	_	_	_	_	_
+12	:	_	PUNCT	_	_	_	_	_	_
+13	Candide	_	PROPN	_	_	_	_	_	_
+14	les	_	PRON	_	_	_	_	_	_
+15	racheta	_	VERB	_	_	_	_	_	_
+16	toutes	_	ADJ	_	_	_	_	_	_
+17	deux	_	NUM	_	_	_	_	_	_
+18	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-011
+# parte = ajuste
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = --Il n'est que trop vrai, dit Cunégonde en pleurant.
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Il	_	PRON	_	_	_	_	_	_
+3	n'	_	ADV	_	_	_	_	_	_
+4	est	_	AUX	_	_	_	_	_	_
+5	que	_	ADV	_	_	_	_	_	_
+6	trop	_	ADV	_	_	_	_	_	_
+7	vrai	_	ADJ	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	dit	_	VERB	_	_	_	_	_	_
+10	Cunégonde	_	PROPN	_	_	_	_	_	_
+11	en	_	ADP	_	_	_	_	_	_
+12	pleurant	_	VERB	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-012
+# parte = prueba
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Il semble que vos Européans aient du lait dans les veines; c'est du vitriol, c'est du feu qui coule dans celles des habitants du mont Atlas et des pays voisins.
+1	Il	_	PRON	_	_	_	_	_	_
+2	semble	_	VERB	_	_	_	_	_	_
+3	que	_	SCONJ	_	_	_	_	_	_
+4	vos	_	DET	_	_	_	_	_	_
+5	Européans	_	NOUN	_	_	_	_	_	_
+6	aient	_	VERB	_	_	_	_	_	_
+7	du	_	DET	_	_	_	_	_	_
+8	lait	_	NOUN	_	_	_	_	_	_
+9	dans	_	ADP	_	_	_	_	_	_
+10	les	_	DET	_	_	_	_	_	_
+11	veines	_	NOUN	_	_	_	_	_	_
+12	;	_	PUNCT	_	_	_	_	_	_
+13	c'	_	PRON	_	_	_	_	_	_
+14	est	_	AUX	_	_	_	_	_	_
+15	du	_	DET	_	_	_	_	_	_
+16	vitriol	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	c'	_	PRON	_	_	_	_	_	_
+19	est	_	AUX	_	_	_	_	_	_
+20	du	_	DET	_	_	_	_	_	_
+21	feu	_	NOUN	_	_	_	_	_	_
+22	qui	_	PRON	_	_	_	_	_	_
+23	coule	_	VERB	_	_	_	_	_	_
+24	dans	_	ADP	_	_	_	_	_	_
+25	celles	_	PRON	_	_	_	_	_	_
+26	de	_	ADP	_	_	_	_	_	_
+27	les	_	DET	_	_	_	_	_	_
+28	habitants	_	NOUN	_	_	_	_	_	_
+29	de	_	ADP	_	_	_	_	_	_
+30	le	_	DET	_	_	_	_	_	_
+31	mont	_	NOUN	_	_	_	_	_	_
+32	Atlas	_	PROPN	_	_	_	_	_	_
+33	et	_	CCONJ	_	_	_	_	_	_
+34	de	_	ADP	_	_	_	_	_	_
+35	les	_	DET	_	_	_	_	_	_
+36	pays	_	NOUN	_	_	_	_	_	_
+37	voisins	_	ADJ	_	_	_	_	_	_
+38	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-013
+# parte = ajuste
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Elle a très bien exécuté ma commission; j'ai goûté le plaisir inexprimable de vous revoir, de vous entendre, de vous parler.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	a	_	AUX	_	_	_	_	_	_
+3	très	_	ADV	_	_	_	_	_	_
+4	bien	_	ADV	_	_	_	_	_	_
+5	exécuté	_	VERB	_	_	_	_	_	_
+6	ma	_	DET	_	_	_	_	_	_
+7	commission	_	NOUN	_	_	_	_	_	_
+8	;	_	PUNCT	_	_	_	_	_	_
+9	j'	_	PRON	_	_	_	_	_	_
+10	ai	_	AUX	_	_	_	_	_	_
+11	goûté	_	VERB	_	_	_	_	_	_
+12	le	_	DET	_	_	_	_	_	_
+13	plaisir	_	NOUN	_	_	_	_	_	_
+14	inexprimable	_	ADJ	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	vous	_	PRON	_	_	_	_	_	_
+17	revoir	_	VERB	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	vous	_	PRON	_	_	_	_	_	_
+21	entendre	_	VERB	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	de	_	ADP	_	_	_	_	_	_
+24	vous	_	PRON	_	_	_	_	_	_
+25	parler	_	VERB	_	_	_	_	_	_
+26	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-014
+# parte = prueba
+# fuente = Voltaire, Candide (Proyecto Gutenberg n.º 4650)
+# text = Vous vous plaignez, leur dit la vieille; hélas!
+1	Vous	_	PRON	_	_	_	_	_	_
+2	vous	_	PRON	_	_	_	_	_	_
+3	plaignez	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	leur	_	PRON	_	_	_	_	_	_
+6	dit	_	VERB	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	vieille	_	NOUN	_	_	_	_	_	_
+9	;	_	PUNCT	_	_	_	_	_	_
+10	hélas	_	INTJ	_	_	_	_	_	_
+11	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-015
+# parte = prueba
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = --Voyons, mes amis, soyez raisonnables...
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Voyons	_	VERB	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	mes	_	DET	_	_	_	_	_	_
+5	amis	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	soyez	_	AUX	_	_	_	_	_	_
+8	raisonnables	_	ADJ	_	_	_	_	_	_
+9	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-016
+# parte = ajuste
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = Quant au loyer, il n'est que de six francs par mois: ça n'a l'air de rien, et souvent c'est joliment dur à payer...
+1	Quant	_	ADV	_	_	_	_	_	_
+2	à	_	ADP	_	_	_	_	_	_
+3	le	_	DET	_	_	_	_	_	_
+4	loyer	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	il	_	PRON	_	_	_	_	_	_
+7	n'	_	ADV	_	_	_	_	_	_
+8	est	_	AUX	_	_	_	_	_	_
+9	que	_	ADV	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	six	_	NUM	_	_	_	_	_	_
+12	francs	_	NOUN	_	_	_	_	_	_
+13	par	_	ADP	_	_	_	_	_	_
+14	mois	_	NOUN	_	_	_	_	_	_
+15	:	_	PUNCT	_	_	_	_	_	_
+16	ça	_	PRON	_	_	_	_	_	_
+17	n'	_	ADV	_	_	_	_	_	_
+18	a	_	VERB	_	_	_	_	_	_
+19	l'	_	DET	_	_	_	_	_	_
+20	air	_	NOUN	_	_	_	_	_	_
+21	de	_	ADP	_	_	_	_	_	_
+22	rien	_	PRON	_	_	_	_	_	_
+23	,	_	PUNCT	_	_	_	_	_	_
+24	et	_	CCONJ	_	_	_	_	_	_
+25	souvent	_	ADV	_	_	_	_	_	_
+26	c'	_	PRON	_	_	_	_	_	_
+27	est	_	AUX	_	_	_	_	_	_
+28	joliment	_	ADV	_	_	_	_	_	_
+29	dur	_	ADJ	_	_	_	_	_	_
+30	à	_	ADP	_	_	_	_	_	_
+31	payer	_	VERB	_	_	_	_	_	_
+32	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-017
+# parte = prueba
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = Pour rigoler, Jeanlin lui avait vidé une lampe dans le cou.
+1	Pour	_	ADP	_	_	_	_	_	_
+2	rigoler	_	VERB	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	Jeanlin	_	PROPN	_	_	_	_	_	_
+5	lui	_	PRON	_	_	_	_	_	_
+6	avait	_	AUX	_	_	_	_	_	_
+7	vidé	_	VERB	_	_	_	_	_	_
+8	une	_	DET	_	_	_	_	_	_
+9	lampe	_	NOUN	_	_	_	_	_	_
+10	dans	_	ADP	_	_	_	_	_	_
+11	le	_	DET	_	_	_	_	_	_
+12	cou	_	NOUN	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-018
+# parte = ajuste
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = Elle avait crié le nom de Chaval, dans un appel désespéré.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	avait	_	AUX	_	_	_	_	_	_
+3	crié	_	VERB	_	_	_	_	_	_
+4	le	_	DET	_	_	_	_	_	_
+5	nom	_	NOUN	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	Chaval	_	PROPN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	dans	_	ADP	_	_	_	_	_	_
+10	un	_	DET	_	_	_	_	_	_
+11	appel	_	NOUN	_	_	_	_	_	_
+12	désespéré	_	VERB	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-019
+# parte = prueba
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = Mais, avant de sortir, la Levaque avisa les souliers.
+1	Mais	_	CCONJ	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	avant	_	ADV	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	sortir	_	VERB	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	Levaque	_	PROPN	_	_	_	_	_	_
+9	avisa	_	VERB	_	_	_	_	_	_
+10	les	_	DET	_	_	_	_	_	_
+11	souliers	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-020
+# parte = prueba
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = Jamais ils ne le verraient, ils le sentaient seulement comme une force qui, de loin, pesait sur les dix mille charbonniers de Montsou.
+1	Jamais	_	ADV	_	_	_	_	_	_
+2	ils	_	PRON	_	_	_	_	_	_
+3	ne	_	ADV	_	_	_	_	_	_
+4	le	_	PRON	_	_	_	_	_	_
+5	verraient	_	VERB	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	ils	_	PRON	_	_	_	_	_	_
+8	le	_	PRON	_	_	_	_	_	_
+9	sentaient	_	VERB	_	_	_	_	_	_
+10	seulement	_	ADV	_	_	_	_	_	_
+11	comme	_	ADP	_	_	_	_	_	_
+12	une	_	DET	_	_	_	_	_	_
+13	force	_	NOUN	_	_	_	_	_	_
+14	qui	_	PRON	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	loin	_	ADV	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	pesait	_	VERB	_	_	_	_	_	_
+20	sur	_	ADP	_	_	_	_	_	_
+21	les	_	DET	_	_	_	_	_	_
+22	dix	_	NUM	_	_	_	_	_	_
+23	mille	_	NUM	_	_	_	_	_	_
+24	charbonniers	_	NOUN	_	_	_	_	_	_
+25	de	_	ADP	_	_	_	_	_	_
+26	Montsou	_	PROPN	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-021
+# parte = ajuste
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = Maintenant, chaque soir, chez les Maheu, on s'attardait une demi-heure, avant de monter se coucher.
+1	Maintenant	_	ADV	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	chaque	_	DET	_	_	_	_	_	_
+4	soir	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	chez	_	ADP	_	_	_	_	_	_
+7	les	_	DET	_	_	_	_	_	_
+8	Maheu	_	PROPN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	on	_	PRON	_	_	_	_	_	_
+11	s'	_	PRON	_	_	_	_	_	_
+12	attardait	_	VERB	_	_	_	_	_	_
+13	une	_	DET	_	_	_	_	_	_
+14	demi-heure	_	NOUN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	avant	_	ADV	_	_	_	_	_	_
+17	de	_	ADP	_	_	_	_	_	_
+18	monter	_	VERB	_	_	_	_	_	_
+19	se	_	PRON	_	_	_	_	_	_
+20	coucher	_	VERB	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-022
+# parte = prueba
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = On l'attendait sur le trottoir, on lui a fait une ovation, au sortir de cette réunion de Belleville...
+1	On	_	PRON	_	_	_	_	_	_
+2	l'	_	PRON	_	_	_	_	_	_
+3	attendait	_	VERB	_	_	_	_	_	_
+4	sur	_	ADP	_	_	_	_	_	_
+5	le	_	DET	_	_	_	_	_	_
+6	trottoir	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	on	_	PRON	_	_	_	_	_	_
+9	lui	_	PRON	_	_	_	_	_	_
+10	a	_	AUX	_	_	_	_	_	_
+11	fait	_	VERB	_	_	_	_	_	_
+12	une	_	DET	_	_	_	_	_	_
+13	ovation	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	à	_	ADP	_	_	_	_	_	_
+16	le	_	DET	_	_	_	_	_	_
+17	sortir	_	NOUN	_	_	_	_	_	_
+18	de	_	ADP	_	_	_	_	_	_
+19	cette	_	DET	_	_	_	_	_	_
+20	réunion	_	NOUN	_	_	_	_	_	_
+21	de	_	ADP	_	_	_	_	_	_
+22	Belleville	_	PROPN	_	_	_	_	_	_
+23	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-023
+# parte = ajuste
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = Ça le tourmentait, la tête lui en faisait du mal, là, derrière les oreilles, tellement il y pensait.
+1	Ça	_	PRON	_	_	_	_	_	_
+2	le	_	PRON	_	_	_	_	_	_
+3	tourmentait	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	la	_	DET	_	_	_	_	_	_
+6	tête	_	NOUN	_	_	_	_	_	_
+7	lui	_	PRON	_	_	_	_	_	_
+8	en	_	PRON	_	_	_	_	_	_
+9	faisait	_	VERB	_	_	_	_	_	_
+10	du	_	DET	_	_	_	_	_	_
+11	mal	_	NOUN	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	là	_	ADV	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	derrière	_	ADP	_	_	_	_	_	_
+16	les	_	DET	_	_	_	_	_	_
+17	oreilles	_	NOUN	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	tellement	_	ADV	_	_	_	_	_	_
+20	il	_	PRON	_	_	_	_	_	_
+21	y	_	PRON	_	_	_	_	_	_
+22	pensait	_	VERB	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-024
+# parte = prueba
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = On s'écrasait, on se tuait pour être remonté tout de suite.
+1	On	_	PRON	_	_	_	_	_	_
+2	s'	_	PRON	_	_	_	_	_	_
+3	écrasait	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	on	_	PRON	_	_	_	_	_	_
+6	se	_	PRON	_	_	_	_	_	_
+7	tuait	_	VERB	_	_	_	_	_	_
+8	pour	_	ADP	_	_	_	_	_	_
+9	être	_	AUX	_	_	_	_	_	_
+10	remonté	_	VERB	_	_	_	_	_	_
+11	tout	_	ADV	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	suite	_	NOUN	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-025
+# parte = prueba
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = Et, sous les regards attendris de ses parents, elle acheva de les pousser dehors.
+1	Et	_	CCONJ	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	sous	_	ADP	_	_	_	_	_	_
+4	les	_	DET	_	_	_	_	_	_
+5	regards	_	NOUN	_	_	_	_	_	_
+6	attendris	_	VERB	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	ses	_	DET	_	_	_	_	_	_
+9	parents	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	elle	_	PRON	_	_	_	_	_	_
+12	acheva	_	VERB	_	_	_	_	_	_
+13	de	_	ADP	_	_	_	_	_	_
+14	les	_	PRON	_	_	_	_	_	_
+15	pousser	_	VERB	_	_	_	_	_	_
+16	dehors	_	ADV	_	_	_	_	_	_
+17	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-026
+# parte = ajuste
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = --Impossible, demande au porion...
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Impossible	_	ADJ	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	demande	_	VERB	_	_	_	_	_	_
+5	à	_	ADP	_	_	_	_	_	_
+6	le	_	DET	_	_	_	_	_	_
+7	porion	_	NOUN	_	_	_	_	_	_
+8	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-027
+# parte = prueba
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = Le capitaine, pour calmer l'énervement de ses hommes, se décidait à faire des prisonniers.
+1	Le	_	DET	_	_	_	_	_	_
+2	capitaine	_	NOUN	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	pour	_	ADP	_	_	_	_	_	_
+5	calmer	_	VERB	_	_	_	_	_	_
+6	l'	_	DET	_	_	_	_	_	_
+7	énervement	_	NOUN	_	_	_	_	_	_
+8	de	_	ADP	_	_	_	_	_	_
+9	ses	_	DET	_	_	_	_	_	_
+10	hommes	_	NOUN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	se	_	PRON	_	_	_	_	_	_
+13	décidait	_	VERB	_	_	_	_	_	_
+14	à	_	ADP	_	_	_	_	_	_
+15	faire	_	VERB	_	_	_	_	_	_
+16	des	_	DET	_	_	_	_	_	_
+17	prisonniers	_	NOUN	_	_	_	_	_	_
+18	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-028
+# parte = ajuste
+# fuente = Zola, Germinal (Proyecto Gutenberg n.º 5711)
+# text = La foule, à ce mot de justice, secouée d'un long frisson, éclata en applaudissements, qui roulaient avec un bruit de feuilles sèches.
+1	La	_	DET	_	_	_	_	_	_
+2	foule	_	NOUN	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	à	_	ADP	_	_	_	_	_	_
+5	ce	_	DET	_	_	_	_	_	_
+6	mot	_	NOUN	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	justice	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	secouée	_	VERB	_	_	_	_	_	_
+11	d'	_	ADP	_	_	_	_	_	_
+12	un	_	DET	_	_	_	_	_	_
+13	long	_	ADJ	_	_	_	_	_	_
+14	frisson	_	NOUN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	éclata	_	VERB	_	_	_	_	_	_
+17	en	_	ADP	_	_	_	_	_	_
+18	applaudissements	_	NOUN	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	qui	_	PRON	_	_	_	_	_	_
+21	roulaient	_	VERB	_	_	_	_	_	_
+22	avec	_	ADP	_	_	_	_	_	_
+23	un	_	DET	_	_	_	_	_	_
+24	bruit	_	NOUN	_	_	_	_	_	_
+25	de	_	ADP	_	_	_	_	_	_
+26	feuilles	_	NOUN	_	_	_	_	_	_
+27	sèches	_	ADJ	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-029
+# parte = prueba
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Le soir, il sentit bien qu'il fallait absolument paraître aux Bouffes, dans la loge de Mme de Fervaques.
+1	Le	_	DET	_	_	_	_	_	_
+2	soir	_	NOUN	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	il	_	PRON	_	_	_	_	_	_
+5	sentit	_	VERB	_	_	_	_	_	_
+6	bien	_	ADV	_	_	_	_	_	_
+7	qu'	_	SCONJ	_	_	_	_	_	_
+8	il	_	PRON	_	_	_	_	_	_
+9	fallait	_	VERB	_	_	_	_	_	_
+10	absolument	_	ADV	_	_	_	_	_	_
+11	paraître	_	VERB	_	_	_	_	_	_
+12	à	_	ADP	_	_	_	_	_	_
+13	les	_	DET	_	_	_	_	_	_
+14	Bouffes	_	PROPN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	dans	_	ADP	_	_	_	_	_	_
+17	la	_	DET	_	_	_	_	_	_
+18	loge	_	NOUN	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	Mme	_	NOUN	_	_	_	_	_	_
+21	de	_	ADP	_	_	_	_	_	_
+22	Fervaques	_	PROPN	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-030
+# parte = prueba
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = On se mit à table.
+1	On	_	PRON	_	_	_	_	_	_
+2	se	_	PRON	_	_	_	_	_	_
+3	mit	_	VERB	_	_	_	_	_	_
+4	à	_	ADP	_	_	_	_	_	_
+5	table	_	NOUN	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-031
+# parte = ajuste
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Il est singulier, se disait Julien, un jour que Mathilde sortait de sa prison, qu'une passion si vive et dont je suis l'objet me laisse tellement insensible!
+1	Il	_	PRON	_	_	_	_	_	_
+2	est	_	AUX	_	_	_	_	_	_
+3	singulier	_	ADJ	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	se	_	PRON	_	_	_	_	_	_
+6	disait	_	VERB	_	_	_	_	_	_
+7	Julien	_	PROPN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	un	_	DET	_	_	_	_	_	_
+10	jour	_	NOUN	_	_	_	_	_	_
+11	que	_	SCONJ	_	_	_	_	_	_
+12	Mathilde	_	PROPN	_	_	_	_	_	_
+13	sortait	_	VERB	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	sa	_	DET	_	_	_	_	_	_
+16	prison	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	qu'	_	SCONJ	_	_	_	_	_	_
+19	une	_	DET	_	_	_	_	_	_
+20	passion	_	NOUN	_	_	_	_	_	_
+21	si	_	ADV	_	_	_	_	_	_
+22	vive	_	ADJ	_	_	_	_	_	_
+23	et	_	CCONJ	_	_	_	_	_	_
+24	dont	_	PRON	_	_	_	_	_	_
+25	je	_	PRON	_	_	_	_	_	_
+26	suis	_	AUX	_	_	_	_	_	_
+27	l'	_	DET	_	_	_	_	_	_
+28	objet	_	NOUN	_	_	_	_	_	_
+29	me	_	PRON	_	_	_	_	_	_
+30	laisse	_	VERB	_	_	_	_	_	_
+31	tellement	_	ADV	_	_	_	_	_	_
+32	insensible	_	ADJ	_	_	_	_	_	_
+33	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-032
+# parte = prueba
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Le peu de renseignements qu'il put obtenir n'étaient pas d'une nature encourageante.
+1	Le	_	DET	_	_	_	_	_	_
+2	peu	_	NOUN	_	_	_	_	_	_
+3	de	_	ADP	_	_	_	_	_	_
+4	renseignements	_	NOUN	_	_	_	_	_	_
+5	qu'	_	PRON	_	_	_	_	_	_
+6	il	_	PRON	_	_	_	_	_	_
+7	put	_	VERB	_	_	_	_	_	_
+8	obtenir	_	VERB	_	_	_	_	_	_
+9	n'	_	ADV	_	_	_	_	_	_
+10	étaient	_	AUX	_	_	_	_	_	_
+11	pas	_	ADV	_	_	_	_	_	_
+12	d'	_	ADP	_	_	_	_	_	_
+13	une	_	DET	_	_	_	_	_	_
+14	nature	_	NOUN	_	_	_	_	_	_
+15	encourageante	_	ADJ	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-033
+# parte = ajuste
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Elle est connue de toute la maison, et je passe pour son favori.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	est	_	AUX	_	_	_	_	_	_
+3	connue	_	VERB	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	toute	_	ADJ	_	_	_	_	_	_
+6	la	_	DET	_	_	_	_	_	_
+7	maison	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	et	_	CCONJ	_	_	_	_	_	_
+10	je	_	PRON	_	_	_	_	_	_
+11	passe	_	VERB	_	_	_	_	_	_
+12	pour	_	ADP	_	_	_	_	_	_
+13	son	_	DET	_	_	_	_	_	_
+14	favori	_	NOUN	_	_	_	_	_	_
+15	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-034
+# parte = prueba
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Il retira ses mains que Mathilde pressait dans les siennes et, avec un respect marqué, s'éloigna un peu d'elle.
+1	Il	_	PRON	_	_	_	_	_	_
+2	retira	_	VERB	_	_	_	_	_	_
+3	ses	_	DET	_	_	_	_	_	_
+4	mains	_	NOUN	_	_	_	_	_	_
+5	que	_	PRON	_	_	_	_	_	_
+6	Mathilde	_	PROPN	_	_	_	_	_	_
+7	pressait	_	VERB	_	_	_	_	_	_
+8	dans	_	ADP	_	_	_	_	_	_
+9	les	_	DET	_	_	_	_	_	_
+10	siennes	_	PRON	_	_	_	_	_	_
+11	et	_	CCONJ	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	avec	_	ADP	_	_	_	_	_	_
+14	un	_	DET	_	_	_	_	_	_
+15	respect	_	NOUN	_	_	_	_	_	_
+16	marqué	_	VERB	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	s'	_	PRON	_	_	_	_	_	_
+19	éloigna	_	VERB	_	_	_	_	_	_
+20	un	_	DET	_	_	_	_	_	_
+21	peu	_	NOUN	_	_	_	_	_	_
+22	d'	_	ADP	_	_	_	_	_	_
+23	elle	_	PRON	_	_	_	_	_	_
+24	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-035
+# parte = prueba
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Elle était si heureuse que réellement elle n'avait plus d'amour en ce moment.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	était	_	AUX	_	_	_	_	_	_
+3	si	_	ADV	_	_	_	_	_	_
+4	heureuse	_	ADJ	_	_	_	_	_	_
+5	que	_	SCONJ	_	_	_	_	_	_
+6	réellement	_	ADV	_	_	_	_	_	_
+7	elle	_	PRON	_	_	_	_	_	_
+8	n'	_	ADV	_	_	_	_	_	_
+9	avait	_	VERB	_	_	_	_	_	_
+10	plus	_	ADV	_	_	_	_	_	_
+11	d'	_	ADP	_	_	_	_	_	_
+12	amour	_	NOUN	_	_	_	_	_	_
+13	en	_	ADP	_	_	_	_	_	_
+14	ce	_	DET	_	_	_	_	_	_
+15	moment	_	NOUN	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-036
+# parte = ajuste
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Le jeune paysan ne voyait rien entre lui et les actions les plus héroïques, que le manque d'occasion.
+1	Le	_	DET	_	_	_	_	_	_
+2	jeune	_	ADJ	_	_	_	_	_	_
+3	paysan	_	NOUN	_	_	_	_	_	_
+4	ne	_	ADV	_	_	_	_	_	_
+5	voyait	_	VERB	_	_	_	_	_	_
+6	rien	_	PRON	_	_	_	_	_	_
+7	entre	_	ADP	_	_	_	_	_	_
+8	lui	_	PRON	_	_	_	_	_	_
+9	et	_	CCONJ	_	_	_	_	_	_
+10	les	_	DET	_	_	_	_	_	_
+11	actions	_	NOUN	_	_	_	_	_	_
+12	les	_	DET	_	_	_	_	_	_
+13	plus	_	ADV	_	_	_	_	_	_
+14	héroïques	_	ADJ	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	que	_	SCONJ	_	_	_	_	_	_
+17	le	_	DET	_	_	_	_	_	_
+18	manque	_	NOUN	_	_	_	_	_	_
+19	d'	_	ADP	_	_	_	_	_	_
+20	occasion	_	NOUN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-037
+# parte = prueba
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = O philosophe qui ne vois rien que d'instantané, que tes vues sont courtes!
+1	O	_	INTJ	_	_	_	_	_	_
+2	philosophe	_	NOUN	_	_	_	_	_	_
+3	qui	_	PRON	_	_	_	_	_	_
+4	ne	_	ADV	_	_	_	_	_	_
+5	vois	_	VERB	_	_	_	_	_	_
+6	rien	_	PRON	_	_	_	_	_	_
+7	que	_	ADV	_	_	_	_	_	_
+8	d'	_	ADP	_	_	_	_	_	_
+9	instantané	_	ADJ	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	que	_	ADV	_	_	_	_	_	_
+12	tes	_	DET	_	_	_	_	_	_
+13	vues	_	NOUN	_	_	_	_	_	_
+14	sont	_	AUX	_	_	_	_	_	_
+15	courtes	_	ADJ	_	_	_	_	_	_
+16	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-038
+# parte = ajuste
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Le président fut obligé de s'interrompre, au milieu du silence de l'anxiété universelle, le retentissement de la cloche de l'horloge remplissait la salle.
+1	Le	_	DET	_	_	_	_	_	_
+2	président	_	NOUN	_	_	_	_	_	_
+3	fut	_	AUX	_	_	_	_	_	_
+4	obligé	_	VERB	_	_	_	_	_	_
+5	de	_	ADP	_	_	_	_	_	_
+6	s'	_	PRON	_	_	_	_	_	_
+7	interrompre	_	VERB	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	à	_	ADP	_	_	_	_	_	_
+10	le	_	DET	_	_	_	_	_	_
+11	milieu	_	NOUN	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	le	_	DET	_	_	_	_	_	_
+14	silence	_	NOUN	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	l'	_	DET	_	_	_	_	_	_
+17	anxiété	_	NOUN	_	_	_	_	_	_
+18	universelle	_	ADJ	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	le	_	DET	_	_	_	_	_	_
+21	retentissement	_	NOUN	_	_	_	_	_	_
+22	de	_	ADP	_	_	_	_	_	_
+23	la	_	DET	_	_	_	_	_	_
+24	cloche	_	NOUN	_	_	_	_	_	_
+25	de	_	ADP	_	_	_	_	_	_
+26	l'	_	DET	_	_	_	_	_	_
+27	horloge	_	NOUN	_	_	_	_	_	_
+28	remplissait	_	VERB	_	_	_	_	_	_
+29	la	_	DET	_	_	_	_	_	_
+30	salle	_	NOUN	_	_	_	_	_	_
+31	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-039
+# parte = prueba
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Elle avait cru entendre ouvrir une fenêtre.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	avait	_	AUX	_	_	_	_	_	_
+3	cru	_	VERB	_	_	_	_	_	_
+4	entendre	_	VERB	_	_	_	_	_	_
+5	ouvrir	_	VERB	_	_	_	_	_	_
+6	une	_	DET	_	_	_	_	_	_
+7	fenêtre	_	NOUN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-040
+# parte = prueba
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Il comprit enfin que le chirurgien était plus fier de sa croix que le marquis de son cordon bleu.
+1	Il	_	PRON	_	_	_	_	_	_
+2	comprit	_	VERB	_	_	_	_	_	_
+3	enfin	_	ADV	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	le	_	DET	_	_	_	_	_	_
+6	chirurgien	_	NOUN	_	_	_	_	_	_
+7	était	_	AUX	_	_	_	_	_	_
+8	plus	_	ADV	_	_	_	_	_	_
+9	fier	_	ADJ	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	sa	_	DET	_	_	_	_	_	_
+12	croix	_	NOUN	_	_	_	_	_	_
+13	que	_	SCONJ	_	_	_	_	_	_
+14	le	_	DET	_	_	_	_	_	_
+15	marquis	_	NOUN	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	son	_	DET	_	_	_	_	_	_
+18	cordon	_	NOUN	_	_	_	_	_	_
+19	bleu	_	ADJ	_	_	_	_	_	_
+20	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-041
+# parte = ajuste
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Tous les coeurs étaient émus.
+1	Tous	_	ADJ	_	_	_	_	_	_
+2	les	_	DET	_	_	_	_	_	_
+3	coeurs	_	NOUN	_	_	_	_	_	_
+4	étaient	_	AUX	_	_	_	_	_	_
+5	émus	_	VERB	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-042
+# parte = prueba
+# fuente = Stendhal, Le Rouge et le Noir (Proyecto Gutenberg n.º 798)
+# text = Or, s'il est permis de le dire: quel est le juge qui n'a pas un fils ou du moins un cousin à pousser dans le monde?
+1	Or	_	CCONJ	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	s'	_	SCONJ	_	_	_	_	_	_
+4	il	_	PRON	_	_	_	_	_	_
+5	est	_	AUX	_	_	_	_	_	_
+6	permis	_	VERB	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	le	_	PRON	_	_	_	_	_	_
+9	dire	_	VERB	_	_	_	_	_	_
+10	:	_	PUNCT	_	_	_	_	_	_
+11	quel	_	DET	_	_	_	_	_	_
+12	est	_	AUX	_	_	_	_	_	_
+13	le	_	DET	_	_	_	_	_	_
+14	juge	_	NOUN	_	_	_	_	_	_
+15	qui	_	PRON	_	_	_	_	_	_
+16	n'	_	ADV	_	_	_	_	_	_
+17	a	_	VERB	_	_	_	_	_	_
+18	pas	_	ADV	_	_	_	_	_	_
+19	un	_	DET	_	_	_	_	_	_
+20	fils	_	NOUN	_	_	_	_	_	_
+21	ou	_	CCONJ	_	_	_	_	_	_
+22	de	_	ADP	_	_	_	_	_	_
+23	le	_	DET	_	_	_	_	_	_
+24	moins	_	ADV	_	_	_	_	_	_
+25	un	_	DET	_	_	_	_	_	_
+26	cousin	_	NOUN	_	_	_	_	_	_
+27	à	_	ADP	_	_	_	_	_	_
+28	pousser	_	VERB	_	_	_	_	_	_
+29	dans	_	ADP	_	_	_	_	_	_
+30	le	_	DET	_	_	_	_	_	_
+31	monde	_	NOUN	_	_	_	_	_	_
+32	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-043
+# parte = ajuste
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = Il soufflait de l'ouest en grande brise.
+1	Il	_	PRON	_	_	_	_	_	_
+2	soufflait	_	VERB	_	_	_	_	_	_
+3	de	_	ADP	_	_	_	_	_	_
+4	l'	_	DET	_	_	_	_	_	_
+5	ouest	_	NOUN	_	_	_	_	_	_
+6	en	_	ADP	_	_	_	_	_	_
+7	grande	_	ADJ	_	_	_	_	_	_
+8	brise	_	NOUN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-044
+# parte = prueba
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = Bientôt le guide s'arrêta à l'extrémité d'une clairière.
+1	Bientôt	_	ADV	_	_	_	_	_	_
+2	le	_	DET	_	_	_	_	_	_
+3	guide	_	NOUN	_	_	_	_	_	_
+4	s'	_	PRON	_	_	_	_	_	_
+5	arrêta	_	VERB	_	_	_	_	_	_
+6	à	_	ADP	_	_	_	_	_	_
+7	l'	_	DET	_	_	_	_	_	_
+8	extrémité	_	NOUN	_	_	_	_	_	_
+9	d'	_	ADP	_	_	_	_	_	_
+10	une	_	DET	_	_	_	_	_	_
+11	clairière	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-045
+# parte = prueba
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = --Soit, dit froidement Phileas Fogg.
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Soit	_	INTJ	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	dit	_	VERB	_	_	_	_	_	_
+5	froidement	_	ADV	_	_	_	_	_	_
+6	Phileas	_	PROPN	_	_	_	_	_	_
+7	Fogg	_	PROPN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-046
+# parte = ajuste
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = Ce magistrat, le juge Obadiah, entra presque aussitôt, suivi du greffier.
+1	Ce	_	DET	_	_	_	_	_	_
+2	magistrat	_	NOUN	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	le	_	DET	_	_	_	_	_	_
+5	juge	_	NOUN	_	_	_	_	_	_
+6	Obadiah	_	PROPN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	entra	_	VERB	_	_	_	_	_	_
+9	presque	_	ADV	_	_	_	_	_	_
+10	aussitôt	_	ADV	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	suivi	_	VERB	_	_	_	_	_	_
+13	de	_	ADP	_	_	_	_	_	_
+14	le	_	DET	_	_	_	_	_	_
+15	greffier	_	NOUN	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-047
+# parte = prueba
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = De temps en temps, on voyait passer comme un éclair quelque arbre grimaçant, dont le blanc squelette se tordait sous la brise.
+1	De	_	ADP	_	_	_	_	_	_
+2	temps	_	NOUN	_	_	_	_	_	_
+3	en	_	ADP	_	_	_	_	_	_
+4	temps	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	on	_	PRON	_	_	_	_	_	_
+7	voyait	_	VERB	_	_	_	_	_	_
+8	passer	_	VERB	_	_	_	_	_	_
+9	comme	_	ADP	_	_	_	_	_	_
+10	un	_	DET	_	_	_	_	_	_
+11	éclair	_	NOUN	_	_	_	_	_	_
+12	quelque	_	DET	_	_	_	_	_	_
+13	arbre	_	NOUN	_	_	_	_	_	_
+14	grimaçant	_	ADJ	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	dont	_	PRON	_	_	_	_	_	_
+17	le	_	DET	_	_	_	_	_	_
+18	blanc	_	ADJ	_	_	_	_	_	_
+19	squelette	_	NOUN	_	_	_	_	_	_
+20	se	_	PRON	_	_	_	_	_	_
+21	tordait	_	VERB	_	_	_	_	_	_
+22	sous	_	ADP	_	_	_	_	_	_
+23	la	_	DET	_	_	_	_	_	_
+24	brise	_	NOUN	_	_	_	_	_	_
+25	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-048
+# parte = ajuste
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = «Le gouvernement anglais est extrêmement sévère et avec raison pour ce genre de délit, reprit Sir Francis Cromarty.
+1	«	_	PUNCT	_	_	_	_	_	_
+2	Le	_	DET	_	_	_	_	_	_
+3	gouvernement	_	NOUN	_	_	_	_	_	_
+4	anglais	_	ADJ	_	_	_	_	_	_
+5	est	_	AUX	_	_	_	_	_	_
+6	extrêmement	_	ADV	_	_	_	_	_	_
+7	sévère	_	ADJ	_	_	_	_	_	_
+8	et	_	CCONJ	_	_	_	_	_	_
+9	avec	_	ADP	_	_	_	_	_	_
+10	raison	_	NOUN	_	_	_	_	_	_
+11	pour	_	ADP	_	_	_	_	_	_
+12	ce	_	DET	_	_	_	_	_	_
+13	genre	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	délit	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	reprit	_	VERB	_	_	_	_	_	_
+18	Sir	_	PROPN	_	_	_	_	_	_
+19	Francis	_	PROPN	_	_	_	_	_	_
+20	Cromarty	_	PROPN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-049
+# parte = prueba
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = La nuit vint, la neige tomba moins abondamment, mais l'intensité du froid s'accrut.
+1	La	_	DET	_	_	_	_	_	_
+2	nuit	_	NOUN	_	_	_	_	_	_
+3	vint	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	la	_	DET	_	_	_	_	_	_
+6	neige	_	NOUN	_	_	_	_	_	_
+7	tomba	_	VERB	_	_	_	_	_	_
+8	moins	_	ADV	_	_	_	_	_	_
+9	abondamment	_	ADV	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	mais	_	CCONJ	_	_	_	_	_	_
+12	l'	_	DET	_	_	_	_	_	_
+13	intensité	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	le	_	DET	_	_	_	_	_	_
+16	froid	_	NOUN	_	_	_	_	_	_
+17	s'	_	PRON	_	_	_	_	_	_
+18	accrut	_	VERB	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-050
+# parte = prueba
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = Ils avaient compris que le train était attaqué par une bande de Sioux.
+1	Ils	_	PRON	_	_	_	_	_	_
+2	avaient	_	AUX	_	_	_	_	_	_
+3	compris	_	VERB	_	_	_	_	_	_
+4	que	_	SCONJ	_	_	_	_	_	_
+5	le	_	DET	_	_	_	_	_	_
+6	train	_	NOUN	_	_	_	_	_	_
+7	était	_	AUX	_	_	_	_	_	_
+8	attaqué	_	VERB	_	_	_	_	_	_
+9	par	_	ADP	_	_	_	_	_	_
+10	une	_	DET	_	_	_	_	_	_
+11	bande	_	NOUN	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	Sioux	_	PROPN	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-051
+# parte = ajuste
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = Les bannières oscillaient, disparaissaient un instant et reparaissaient en loques.
+1	Les	_	DET	_	_	_	_	_	_
+2	bannières	_	NOUN	_	_	_	_	_	_
+3	oscillaient	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	disparaissaient	_	VERB	_	_	_	_	_	_
+6	un	_	DET	_	_	_	_	_	_
+7	instant	_	NOUN	_	_	_	_	_	_
+8	et	_	CCONJ	_	_	_	_	_	_
+9	reparaissaient	_	VERB	_	_	_	_	_	_
+10	en	_	ADP	_	_	_	_	_	_
+11	loques	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-052
+# parte = prueba
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = Sir Francis Cromarty, qui connaissait les effets de l'ivresse produite par l'inhalation des vapeurs du chanvre, n'avait aucune inquiétude sur son compte.
+1	Sir	_	PROPN	_	_	_	_	_	_
+2	Francis	_	PROPN	_	_	_	_	_	_
+3	Cromarty	_	PROPN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	qui	_	PRON	_	_	_	_	_	_
+6	connaissait	_	VERB	_	_	_	_	_	_
+7	les	_	DET	_	_	_	_	_	_
+8	effets	_	NOUN	_	_	_	_	_	_
+9	de	_	ADP	_	_	_	_	_	_
+10	l'	_	DET	_	_	_	_	_	_
+11	ivresse	_	NOUN	_	_	_	_	_	_
+12	produite	_	VERB	_	_	_	_	_	_
+13	par	_	ADP	_	_	_	_	_	_
+14	l'	_	DET	_	_	_	_	_	_
+15	inhalation	_	NOUN	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	les	_	DET	_	_	_	_	_	_
+18	vapeurs	_	NOUN	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	le	_	DET	_	_	_	_	_	_
+21	chanvre	_	NOUN	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	n'	_	ADV	_	_	_	_	_	_
+24	avait	_	VERB	_	_	_	_	_	_
+25	aucune	_	DET	_	_	_	_	_	_
+26	inquiétude	_	NOUN	_	_	_	_	_	_
+27	sur	_	ADP	_	_	_	_	_	_
+28	son	_	DET	_	_	_	_	_	_
+29	compte	_	NOUN	_	_	_	_	_	_
+30	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-053
+# parte = ajuste
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = La feuille trembla dans sa main.
+1	La	_	DET	_	_	_	_	_	_
+2	feuille	_	NOUN	_	_	_	_	_	_
+3	trembla	_	VERB	_	_	_	_	_	_
+4	dans	_	ADP	_	_	_	_	_	_
+5	sa	_	DET	_	_	_	_	_	_
+6	main	_	NOUN	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-054
+# parte = prueba
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = Il comptait s'offrir en qualité de cuisinier ou de domestique, ne demandant pour toute rétribution que le passage et la nourriture.
+1	Il	_	PRON	_	_	_	_	_	_
+2	comptait	_	VERB	_	_	_	_	_	_
+3	s'	_	PRON	_	_	_	_	_	_
+4	offrir	_	VERB	_	_	_	_	_	_
+5	en	_	ADP	_	_	_	_	_	_
+6	qualité	_	NOUN	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	cuisinier	_	NOUN	_	_	_	_	_	_
+9	ou	_	CCONJ	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	domestique	_	NOUN	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	ne	_	ADV	_	_	_	_	_	_
+14	demandant	_	VERB	_	_	_	_	_	_
+15	pour	_	ADP	_	_	_	_	_	_
+16	toute	_	DET	_	_	_	_	_	_
+17	rétribution	_	NOUN	_	_	_	_	_	_
+18	que	_	ADV	_	_	_	_	_	_
+19	le	_	DET	_	_	_	_	_	_
+20	passage	_	NOUN	_	_	_	_	_	_
+21	et	_	CCONJ	_	_	_	_	_	_
+22	la	_	DET	_	_	_	_	_	_
+23	nourriture	_	NOUN	_	_	_	_	_	_
+24	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-055
+# parte = prueba
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = Ne ferait-il pas mieux d'attendre son arrivée à Londres, pour lui dire qu'un agent de la police métropolitaine l'avait filé autour du monde, et pour en rire avec lui?
+1	Ne	_	ADV	_	_	_	_	_	_
+2	ferait	_	VERB	_	_	_	_	_	_
+3	-il	_	PRON	_	_	_	_	_	_
+4	pas	_	ADV	_	_	_	_	_	_
+5	mieux	_	ADV	_	_	_	_	_	_
+6	d'	_	ADP	_	_	_	_	_	_
+7	attendre	_	VERB	_	_	_	_	_	_
+8	son	_	DET	_	_	_	_	_	_
+9	arrivée	_	NOUN	_	_	_	_	_	_
+10	à	_	ADP	_	_	_	_	_	_
+11	Londres	_	PROPN	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	pour	_	ADP	_	_	_	_	_	_
+14	lui	_	PRON	_	_	_	_	_	_
+15	dire	_	VERB	_	_	_	_	_	_
+16	qu'	_	SCONJ	_	_	_	_	_	_
+17	un	_	DET	_	_	_	_	_	_
+18	agent	_	NOUN	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	la	_	DET	_	_	_	_	_	_
+21	police	_	NOUN	_	_	_	_	_	_
+22	métropolitaine	_	ADJ	_	_	_	_	_	_
+23	l'	_	PRON	_	_	_	_	_	_
+24	avait	_	AUX	_	_	_	_	_	_
+25	filé	_	VERB	_	_	_	_	_	_
+26	autour	_	ADV	_	_	_	_	_	_
+27	de	_	ADP	_	_	_	_	_	_
+28	le	_	DET	_	_	_	_	_	_
+29	monde	_	NOUN	_	_	_	_	_	_
+30	,	_	PUNCT	_	_	_	_	_	_
+31	et	_	CCONJ	_	_	_	_	_	_
+32	pour	_	ADP	_	_	_	_	_	_
+33	en	_	PRON	_	_	_	_	_	_
+34	rire	_	VERB	_	_	_	_	_	_
+35	avec	_	ADP	_	_	_	_	_	_
+36	lui	_	PRON	_	_	_	_	_	_
+37	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-056
+# parte = ajuste
+# fuente = Verne, Le Tour du monde en quatre-vingts jours (Proyecto Gutenberg n.º 800)
+# text = Il était donc fondé à se demander si un coeur humain battait sous cette froide enveloppe, si Phileas Fogg avait une âme sensible aux beautés de la nature, aux aspirations morales.
+1	Il	_	PRON	_	_	_	_	_	_
+2	était	_	AUX	_	_	_	_	_	_
+3	donc	_	ADV	_	_	_	_	_	_
+4	fondé	_	VERB	_	_	_	_	_	_
+5	à	_	ADP	_	_	_	_	_	_
+6	se	_	PRON	_	_	_	_	_	_
+7	demander	_	VERB	_	_	_	_	_	_
+8	si	_	SCONJ	_	_	_	_	_	_
+9	un	_	DET	_	_	_	_	_	_
+10	coeur	_	NOUN	_	_	_	_	_	_
+11	humain	_	ADJ	_	_	_	_	_	_
+12	battait	_	VERB	_	_	_	_	_	_
+13	sous	_	ADP	_	_	_	_	_	_
+14	cette	_	DET	_	_	_	_	_	_
+15	froide	_	ADJ	_	_	_	_	_	_
+16	enveloppe	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	si	_	SCONJ	_	_	_	_	_	_
+19	Phileas	_	PROPN	_	_	_	_	_	_
+20	Fogg	_	PROPN	_	_	_	_	_	_
+21	avait	_	VERB	_	_	_	_	_	_
+22	une	_	DET	_	_	_	_	_	_
+23	âme	_	NOUN	_	_	_	_	_	_
+24	sensible	_	ADJ	_	_	_	_	_	_
+25	à	_	ADP	_	_	_	_	_	_
+26	les	_	DET	_	_	_	_	_	_
+27	beautés	_	NOUN	_	_	_	_	_	_
+28	de	_	ADP	_	_	_	_	_	_
+29	la	_	DET	_	_	_	_	_	_
+30	nature	_	NOUN	_	_	_	_	_	_
+31	,	_	PUNCT	_	_	_	_	_	_
+32	à	_	ADP	_	_	_	_	_	_
+33	les	_	DET	_	_	_	_	_	_
+34	aspirations	_	NOUN	_	_	_	_	_	_
+35	morales	_	ADJ	_	_	_	_	_	_
+36	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-057
+# parte = prueba
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Faites, pour égayer l'ennui de nos prisons, Passer sur nos esprits, tendus comme une toile, Vos souvenirs avec leurs cadres d'horizons.
+1	Faites	_	AUX	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	pour	_	ADP	_	_	_	_	_	_
+4	égayer	_	VERB	_	_	_	_	_	_
+5	l'	_	DET	_	_	_	_	_	_
+6	ennui	_	NOUN	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	nos	_	DET	_	_	_	_	_	_
+9	prisons	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	Passer	_	VERB	_	_	_	_	_	_
+12	sur	_	ADP	_	_	_	_	_	_
+13	nos	_	DET	_	_	_	_	_	_
+14	esprits	_	NOUN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	tendus	_	VERB	_	_	_	_	_	_
+17	comme	_	ADP	_	_	_	_	_	_
+18	une	_	DET	_	_	_	_	_	_
+19	toile	_	NOUN	_	_	_	_	_	_
+20	,	_	PUNCT	_	_	_	_	_	_
+21	Vos	_	DET	_	_	_	_	_	_
+22	souvenirs	_	NOUN	_	_	_	_	_	_
+23	avec	_	ADP	_	_	_	_	_	_
+24	leurs	_	DET	_	_	_	_	_	_
+25	cadres	_	NOUN	_	_	_	_	_	_
+26	d'	_	ADP	_	_	_	_	_	_
+27	horizons	_	NOUN	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-058
+# parte = ajuste
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Maudite soit la nuit aux plaisirs éphémères Où mon ventre a conçu mon expiation!
+1	Maudite	_	VERB	_	_	_	_	_	_
+2	soit	_	AUX	_	_	_	_	_	_
+3	la	_	DET	_	_	_	_	_	_
+4	nuit	_	NOUN	_	_	_	_	_	_
+5	à	_	ADP	_	_	_	_	_	_
+6	les	_	DET	_	_	_	_	_	_
+7	plaisirs	_	NOUN	_	_	_	_	_	_
+8	éphémères	_	ADJ	_	_	_	_	_	_
+9	Où	_	ADV	_	_	_	_	_	_
+10	mon	_	DET	_	_	_	_	_	_
+11	ventre	_	NOUN	_	_	_	_	_	_
+12	a	_	AUX	_	_	_	_	_	_
+13	conçu	_	VERB	_	_	_	_	_	_
+14	mon	_	DET	_	_	_	_	_	_
+15	expiation	_	NOUN	_	_	_	_	_	_
+16	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-059
+# parte = prueba
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Elle se répand dans ma vie Comme un air imprégné de sel, Et dans mon âme inassouvie, Verse le goût de l'éternel.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	se	_	PRON	_	_	_	_	_	_
+3	répand	_	VERB	_	_	_	_	_	_
+4	dans	_	ADP	_	_	_	_	_	_
+5	ma	_	DET	_	_	_	_	_	_
+6	vie	_	NOUN	_	_	_	_	_	_
+7	Comme	_	ADP	_	_	_	_	_	_
+8	un	_	DET	_	_	_	_	_	_
+9	air	_	NOUN	_	_	_	_	_	_
+10	imprégné	_	VERB	_	_	_	_	_	_
+11	de	_	ADP	_	_	_	_	_	_
+12	sel	_	NOUN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	Et	_	CCONJ	_	_	_	_	_	_
+15	dans	_	ADP	_	_	_	_	_	_
+16	mon	_	DET	_	_	_	_	_	_
+17	âme	_	NOUN	_	_	_	_	_	_
+18	inassouvie	_	ADJ	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	Verse	_	VERB	_	_	_	_	_	_
+21	le	_	DET	_	_	_	_	_	_
+22	goût	_	NOUN	_	_	_	_	_	_
+23	de	_	ADP	_	_	_	_	_	_
+24	l'	_	DET	_	_	_	_	_	_
+25	éternel	_	NOUN	_	_	_	_	_	_
+26	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-060
+# parte = prueba
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Plus allait se vidant le fatal sablier, Plus ma torture était âpre et délicieuse; Tout mon coeur s'arrachait au monde familier.
+1	Plus	_	ADV	_	_	_	_	_	_
+2	allait	_	VERB	_	_	_	_	_	_
+3	se	_	PRON	_	_	_	_	_	_
+4	vidant	_	VERB	_	_	_	_	_	_
+5	le	_	DET	_	_	_	_	_	_
+6	fatal	_	ADJ	_	_	_	_	_	_
+7	sablier	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	Plus	_	ADV	_	_	_	_	_	_
+10	ma	_	DET	_	_	_	_	_	_
+11	torture	_	NOUN	_	_	_	_	_	_
+12	était	_	AUX	_	_	_	_	_	_
+13	âpre	_	ADJ	_	_	_	_	_	_
+14	et	_	CCONJ	_	_	_	_	_	_
+15	délicieuse	_	ADJ	_	_	_	_	_	_
+16	;	_	PUNCT	_	_	_	_	_	_
+17	Tout	_	ADJ	_	_	_	_	_	_
+18	mon	_	DET	_	_	_	_	_	_
+19	coeur	_	NOUN	_	_	_	_	_	_
+20	s'	_	PRON	_	_	_	_	_	_
+21	arrachait	_	VERB	_	_	_	_	_	_
+22	à	_	ADP	_	_	_	_	_	_
+23	le	_	DET	_	_	_	_	_	_
+24	monde	_	NOUN	_	_	_	_	_	_
+25	familier	_	ADJ	_	_	_	_	_	_
+26	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-061
+# parte = ajuste
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Où serez-vous demain, Eves octogénaires, Sur qui pèse la griffe effroyable de Dieu?
+1	Où	_	ADV	_	_	_	_	_	_
+2	serez	_	AUX	_	_	_	_	_	_
+3	-vous	_	PRON	_	_	_	_	_	_
+4	demain	_	ADV	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	Eves	_	PROPN	_	_	_	_	_	_
+7	octogénaires	_	ADJ	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	Sur	_	ADP	_	_	_	_	_	_
+10	qui	_	PRON	_	_	_	_	_	_
+11	pèse	_	VERB	_	_	_	_	_	_
+12	la	_	DET	_	_	_	_	_	_
+13	griffe	_	NOUN	_	_	_	_	_	_
+14	effroyable	_	ADJ	_	_	_	_	_	_
+15	de	_	ADP	_	_	_	_	_	_
+16	Dieu	_	PROPN	_	_	_	_	_	_
+17	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-062
+# parte = prueba
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Dans quel philtre, dans quel vin, dans quelle tisane Noierons-nous ce vieil ennemi, Destructeur et gourmand comme la courtisane, Patient comme la fourmi?
+1	Dans	_	ADP	_	_	_	_	_	_
+2	quel	_	DET	_	_	_	_	_	_
+3	philtre	_	NOUN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	dans	_	ADP	_	_	_	_	_	_
+6	quel	_	DET	_	_	_	_	_	_
+7	vin	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	dans	_	ADP	_	_	_	_	_	_
+10	quelle	_	DET	_	_	_	_	_	_
+11	tisane	_	NOUN	_	_	_	_	_	_
+12	Noierons	_	VERB	_	_	_	_	_	_
+13	-nous	_	PRON	_	_	_	_	_	_
+14	ce	_	DET	_	_	_	_	_	_
+15	vieil	_	ADJ	_	_	_	_	_	_
+16	ennemi	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	Destructeur	_	ADJ	_	_	_	_	_	_
+19	et	_	CCONJ	_	_	_	_	_	_
+20	gourmand	_	ADJ	_	_	_	_	_	_
+21	comme	_	ADP	_	_	_	_	_	_
+22	la	_	DET	_	_	_	_	_	_
+23	courtisane	_	NOUN	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	Patient	_	ADJ	_	_	_	_	_	_
+26	comme	_	ADP	_	_	_	_	_	_
+27	la	_	DET	_	_	_	_	_	_
+28	fourmi	_	NOUN	_	_	_	_	_	_
+29	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-063
+# parte = ajuste
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Mille pensers dormaient, chrysalides funèbres, Frémissant doucement dans tes lourdes ténèbres, Qui dégagent leur aile et prennent leur essor, Teintés d'azur, glacés de rose, lamés d'or.
+1	Mille	_	NUM	_	_	_	_	_	_
+2	pensers	_	NOUN	_	_	_	_	_	_
+3	dormaient	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	chrysalides	_	NOUN	_	_	_	_	_	_
+6	funèbres	_	ADJ	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	Frémissant	_	VERB	_	_	_	_	_	_
+9	doucement	_	ADV	_	_	_	_	_	_
+10	dans	_	ADP	_	_	_	_	_	_
+11	tes	_	DET	_	_	_	_	_	_
+12	lourdes	_	ADJ	_	_	_	_	_	_
+13	ténèbres	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	Qui	_	PRON	_	_	_	_	_	_
+16	dégagent	_	VERB	_	_	_	_	_	_
+17	leur	_	DET	_	_	_	_	_	_
+18	aile	_	NOUN	_	_	_	_	_	_
+19	et	_	CCONJ	_	_	_	_	_	_
+20	prennent	_	VERB	_	_	_	_	_	_
+21	leur	_	DET	_	_	_	_	_	_
+22	essor	_	NOUN	_	_	_	_	_	_
+23	,	_	PUNCT	_	_	_	_	_	_
+24	Teintés	_	VERB	_	_	_	_	_	_
+25	d'	_	ADP	_	_	_	_	_	_
+26	azur	_	NOUN	_	_	_	_	_	_
+27	,	_	PUNCT	_	_	_	_	_	_
+28	glacés	_	VERB	_	_	_	_	_	_
+29	de	_	ADP	_	_	_	_	_	_
+30	rose	_	NOUN	_	_	_	_	_	_
+31	,	_	PUNCT	_	_	_	_	_	_
+32	lamés	_	VERB	_	_	_	_	_	_
+33	d'	_	ADP	_	_	_	_	_	_
+34	or	_	NOUN	_	_	_	_	_	_
+35	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-064
+# parte = prueba
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Ma soeur, côte à côte nageant, Nous fuirons sans repos ni trêves Vers le paradis de mes rêves!
+1	Ma	_	DET	_	_	_	_	_	_
+2	soeur	_	NOUN	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	côte	_	NOUN	_	_	_	_	_	_
+5	à	_	ADP	_	_	_	_	_	_
+6	côte	_	NOUN	_	_	_	_	_	_
+7	nageant	_	VERB	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	Nous	_	PRON	_	_	_	_	_	_
+10	fuirons	_	VERB	_	_	_	_	_	_
+11	sans	_	ADP	_	_	_	_	_	_
+12	repos	_	NOUN	_	_	_	_	_	_
+13	ni	_	CCONJ	_	_	_	_	_	_
+14	trêves	_	NOUN	_	_	_	_	_	_
+15	Vers	_	ADP	_	_	_	_	_	_
+16	le	_	DET	_	_	_	_	_	_
+17	paradis	_	NOUN	_	_	_	_	_	_
+18	de	_	ADP	_	_	_	_	_	_
+19	mes	_	DET	_	_	_	_	_	_
+20	rêves	_	NOUN	_	_	_	_	_	_
+21	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-065
+# parte = prueba
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Tu répands des parfums comme un soir orageux; Tes baisers sont un filtre et ta bouche une amphore Qui font le héros lâche et l'enfant courageux.
+1	Tu	_	PRON	_	_	_	_	_	_
+2	répands	_	VERB	_	_	_	_	_	_
+3	des	_	DET	_	_	_	_	_	_
+4	parfums	_	NOUN	_	_	_	_	_	_
+5	comme	_	ADP	_	_	_	_	_	_
+6	un	_	DET	_	_	_	_	_	_
+7	soir	_	NOUN	_	_	_	_	_	_
+8	orageux	_	ADJ	_	_	_	_	_	_
+9	;	_	PUNCT	_	_	_	_	_	_
+10	Tes	_	DET	_	_	_	_	_	_
+11	baisers	_	NOUN	_	_	_	_	_	_
+12	sont	_	AUX	_	_	_	_	_	_
+13	un	_	DET	_	_	_	_	_	_
+14	filtre	_	NOUN	_	_	_	_	_	_
+15	et	_	CCONJ	_	_	_	_	_	_
+16	ta	_	DET	_	_	_	_	_	_
+17	bouche	_	NOUN	_	_	_	_	_	_
+18	une	_	DET	_	_	_	_	_	_
+19	amphore	_	NOUN	_	_	_	_	_	_
+20	Qui	_	PRON	_	_	_	_	_	_
+21	font	_	VERB	_	_	_	_	_	_
+22	le	_	DET	_	_	_	_	_	_
+23	héros	_	NOUN	_	_	_	_	_	_
+24	lâche	_	ADJ	_	_	_	_	_	_
+25	et	_	CCONJ	_	_	_	_	_	_
+26	l'	_	DET	_	_	_	_	_	_
+27	enfant	_	NOUN	_	_	_	_	_	_
+28	courageux	_	ADJ	_	_	_	_	_	_
+29	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-066
+# parte = ajuste
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Père adoptif de ceux qu'en sa noire colère Du Paradis terrestre a chassés Dieu le Père, O Satan, prends pitié de ma longue misère!
+1	Père	_	NOUN	_	_	_	_	_	_
+2	adoptif	_	ADJ	_	_	_	_	_	_
+3	de	_	ADP	_	_	_	_	_	_
+4	ceux	_	PRON	_	_	_	_	_	_
+5	qu'	_	PRON	_	_	_	_	_	_
+6	en	_	ADP	_	_	_	_	_	_
+7	sa	_	DET	_	_	_	_	_	_
+8	noire	_	ADJ	_	_	_	_	_	_
+9	colère	_	NOUN	_	_	_	_	_	_
+10	De	_	ADP	_	_	_	_	_	_
+11	le	_	DET	_	_	_	_	_	_
+12	Paradis	_	PROPN	_	_	_	_	_	_
+13	terrestre	_	ADJ	_	_	_	_	_	_
+14	a	_	AUX	_	_	_	_	_	_
+15	chassés	_	VERB	_	_	_	_	_	_
+16	Dieu	_	PROPN	_	_	_	_	_	_
+17	le	_	DET	_	_	_	_	_	_
+18	Père	_	NOUN	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	O	_	INTJ	_	_	_	_	_	_
+21	Satan	_	PROPN	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	prends	_	VERB	_	_	_	_	_	_
+24	pitié	_	NOUN	_	_	_	_	_	_
+25	de	_	ADP	_	_	_	_	_	_
+26	ma	_	DET	_	_	_	_	_	_
+27	longue	_	ADJ	_	_	_	_	_	_
+28	misère	_	NOUN	_	_	_	_	_	_
+29	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-067
+# parte = prueba
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Les soirs illuminés par l'ardeur du charbon, Et les soirs au balcon, voilés de vapeurs roses; Que ton sein m'était doux!
+1	Les	_	DET	_	_	_	_	_	_
+2	soirs	_	NOUN	_	_	_	_	_	_
+3	illuminés	_	VERB	_	_	_	_	_	_
+4	par	_	ADP	_	_	_	_	_	_
+5	l'	_	DET	_	_	_	_	_	_
+6	ardeur	_	NOUN	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	le	_	DET	_	_	_	_	_	_
+9	charbon	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	Et	_	CCONJ	_	_	_	_	_	_
+12	les	_	DET	_	_	_	_	_	_
+13	soirs	_	NOUN	_	_	_	_	_	_
+14	à	_	ADP	_	_	_	_	_	_
+15	le	_	DET	_	_	_	_	_	_
+16	balcon	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	voilés	_	VERB	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	vapeurs	_	NOUN	_	_	_	_	_	_
+21	roses	_	ADJ	_	_	_	_	_	_
+22	;	_	PUNCT	_	_	_	_	_	_
+23	Que	_	ADV	_	_	_	_	_	_
+24	ton	_	DET	_	_	_	_	_	_
+25	sein	_	NOUN	_	_	_	_	_	_
+26	m'	_	PRON	_	_	_	_	_	_
+27	était	_	AUX	_	_	_	_	_	_
+28	doux	_	ADJ	_	_	_	_	_	_
+29	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-068
+# parte = ajuste
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Des cloches tout à coup sautent avec furie Et lancent vers le ciel un affreux hurlement, Ainsi que des esprits errants et sans patrie Qui se mettent à geindre opiniâtrement.
+1	Des	_	DET	_	_	_	_	_	_
+2	cloches	_	NOUN	_	_	_	_	_	_
+3	tout	_	ADV	_	_	_	_	_	_
+4	à	_	ADP	_	_	_	_	_	_
+5	coup	_	NOUN	_	_	_	_	_	_
+6	sautent	_	VERB	_	_	_	_	_	_
+7	avec	_	ADP	_	_	_	_	_	_
+8	furie	_	NOUN	_	_	_	_	_	_
+9	Et	_	CCONJ	_	_	_	_	_	_
+10	lancent	_	VERB	_	_	_	_	_	_
+11	vers	_	ADP	_	_	_	_	_	_
+12	le	_	DET	_	_	_	_	_	_
+13	ciel	_	NOUN	_	_	_	_	_	_
+14	un	_	DET	_	_	_	_	_	_
+15	affreux	_	ADJ	_	_	_	_	_	_
+16	hurlement	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	Ainsi	_	ADV	_	_	_	_	_	_
+19	que	_	SCONJ	_	_	_	_	_	_
+20	des	_	DET	_	_	_	_	_	_
+21	esprits	_	NOUN	_	_	_	_	_	_
+22	errants	_	ADJ	_	_	_	_	_	_
+23	et	_	CCONJ	_	_	_	_	_	_
+24	sans	_	ADP	_	_	_	_	_	_
+25	patrie	_	NOUN	_	_	_	_	_	_
+26	Qui	_	PRON	_	_	_	_	_	_
+27	se	_	PRON	_	_	_	_	_	_
+28	mettent	_	VERB	_	_	_	_	_	_
+29	à	_	ADP	_	_	_	_	_	_
+30	geindre	_	VERB	_	_	_	_	_	_
+31	opiniâtrement	_	ADV	_	_	_	_	_	_
+32	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-069
+# parte = prueba
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Pouvons-nous étouffer le vieux, le long Remords, Qui vit, s'agite et se tortille, Et se nourrit de nous comme le ver des morts, Comme du chêne la chenille?
+1	Pouvons	_	VERB	_	_	_	_	_	_
+2	-nous	_	PRON	_	_	_	_	_	_
+3	étouffer	_	VERB	_	_	_	_	_	_
+4	le	_	DET	_	_	_	_	_	_
+5	vieux	_	ADJ	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	le	_	DET	_	_	_	_	_	_
+8	long	_	ADJ	_	_	_	_	_	_
+9	Remords	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	Qui	_	PRON	_	_	_	_	_	_
+12	vit	_	VERB	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	s'	_	PRON	_	_	_	_	_	_
+15	agite	_	VERB	_	_	_	_	_	_
+16	et	_	CCONJ	_	_	_	_	_	_
+17	se	_	PRON	_	_	_	_	_	_
+18	tortille	_	VERB	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	Et	_	CCONJ	_	_	_	_	_	_
+21	se	_	PRON	_	_	_	_	_	_
+22	nourrit	_	VERB	_	_	_	_	_	_
+23	de	_	ADP	_	_	_	_	_	_
+24	nous	_	PRON	_	_	_	_	_	_
+25	comme	_	ADP	_	_	_	_	_	_
+26	le	_	DET	_	_	_	_	_	_
+27	ver	_	NOUN	_	_	_	_	_	_
+28	de	_	ADP	_	_	_	_	_	_
+29	les	_	DET	_	_	_	_	_	_
+30	morts	_	NOUN	_	_	_	_	_	_
+31	,	_	PUNCT	_	_	_	_	_	_
+32	Comme	_	ADP	_	_	_	_	_	_
+33	de	_	ADP	_	_	_	_	_	_
+34	le	_	DET	_	_	_	_	_	_
+35	chêne	_	NOUN	_	_	_	_	_	_
+36	la	_	DET	_	_	_	_	_	_
+37	chenille	_	NOUN	_	_	_	_	_	_
+38	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-070
+# parte = prueba
+# fuente = Baudelaire, Les Fleurs du mal (Proyecto Gutenberg n.º 6099)
+# text = Favori de l'enfer, courtisan mal renté, Tombeaux et lupanars montrent sous leurs charmilles Un lit que le remords n'a jamais fréquenté.
+1	Favori	_	NOUN	_	_	_	_	_	_
+2	de	_	ADP	_	_	_	_	_	_
+3	l'	_	DET	_	_	_	_	_	_
+4	enfer	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	courtisan	_	NOUN	_	_	_	_	_	_
+7	mal	_	ADV	_	_	_	_	_	_
+8	renté	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	Tombeaux	_	NOUN	_	_	_	_	_	_
+11	et	_	CCONJ	_	_	_	_	_	_
+12	lupanars	_	NOUN	_	_	_	_	_	_
+13	montrent	_	VERB	_	_	_	_	_	_
+14	sous	_	ADP	_	_	_	_	_	_
+15	leurs	_	DET	_	_	_	_	_	_
+16	charmilles	_	NOUN	_	_	_	_	_	_
+17	Un	_	DET	_	_	_	_	_	_
+18	lit	_	NOUN	_	_	_	_	_	_
+19	que	_	PRON	_	_	_	_	_	_
+20	le	_	DET	_	_	_	_	_	_
+21	remords	_	NOUN	_	_	_	_	_	_
+22	n'	_	ADV	_	_	_	_	_	_
+23	a	_	AUX	_	_	_	_	_	_
+24	jamais	_	ADV	_	_	_	_	_	_
+25	fréquenté	_	VERB	_	_	_	_	_	_
+26	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-071
+# parte = ajuste
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = Il faisait un clair de lune superbe.
+1	Il	_	PRON	_	_	_	_	_	_
+2	faisait	_	VERB	_	_	_	_	_	_
+3	un	_	DET	_	_	_	_	_	_
+4	clair	_	NOUN	_	_	_	_	_	_
+5	de	_	ADP	_	_	_	_	_	_
+6	lune	_	NOUN	_	_	_	_	_	_
+7	superbe	_	ADJ	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-072
+# parte = prueba
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = Elle ne voulut point paraître émue par les menaces de Lord de Winter, elle se mit à table et mangea.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	ne	_	ADV	_	_	_	_	_	_
+3	voulut	_	VERB	_	_	_	_	_	_
+4	point	_	ADV	_	_	_	_	_	_
+5	paraître	_	VERB	_	_	_	_	_	_
+6	émue	_	VERB	_	_	_	_	_	_
+7	par	_	ADP	_	_	_	_	_	_
+8	les	_	DET	_	_	_	_	_	_
+9	menaces	_	NOUN	_	_	_	_	_	_
+10	de	_	ADP	_	_	_	_	_	_
+11	Lord	_	PROPN	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	Winter	_	PROPN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	elle	_	PRON	_	_	_	_	_	_
+16	se	_	PRON	_	_	_	_	_	_
+17	mit	_	VERB	_	_	_	_	_	_
+18	à	_	ADP	_	_	_	_	_	_
+19	table	_	NOUN	_	_	_	_	_	_
+20	et	_	CCONJ	_	_	_	_	_	_
+21	mangea	_	VERB	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-073
+# parte = ajuste
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = -- Qu'allez-vous faire à Portsmouth?
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Qu'	_	PRON	_	_	_	_	_	_
+3	allez	_	VERB	_	_	_	_	_	_
+4	-vous	_	PRON	_	_	_	_	_	_
+5	faire	_	VERB	_	_	_	_	_	_
+6	à	_	ADP	_	_	_	_	_	_
+7	Portsmouth	_	PROPN	_	_	_	_	_	_
+8	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-074
+# parte = prueba
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = «Mauvaise, monsieur, mauvaise, répondit le roi, je m'ennuie.»
+1	«	_	PUNCT	_	_	_	_	_	_
+2	Mauvaise	_	ADJ	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	monsieur	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	mauvaise	_	ADJ	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	répondit	_	VERB	_	_	_	_	_	_
+9	le	_	DET	_	_	_	_	_	_
+10	roi	_	NOUN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	je	_	PRON	_	_	_	_	_	_
+13	m'	_	PRON	_	_	_	_	_	_
+14	ennuie	_	VERB	_	_	_	_	_	_
+15	.	_	PUNCT	_	_	_	_	_	_
+16	»	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-075
+# parte = prueba
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = -- Étais-je censé savoir ce que je portais?
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Étais	_	AUX	_	_	_	_	_	_
+3	-je	_	PRON	_	_	_	_	_	_
+4	censé	_	ADJ	_	_	_	_	_	_
+5	savoir	_	VERB	_	_	_	_	_	_
+6	ce	_	PRON	_	_	_	_	_	_
+7	que	_	PRON	_	_	_	_	_	_
+8	je	_	PRON	_	_	_	_	_	_
+9	portais	_	VERB	_	_	_	_	_	_
+10	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-076
+# parte = ajuste
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = Au reste, dans huit jours vous serez où vous devez être et ma tâche sera achevée.
+1	À	_	ADP	_	_	_	_	_	_
+2	le	_	DET	_	_	_	_	_	_
+3	reste	_	NOUN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	dans	_	ADP	_	_	_	_	_	_
+6	huit	_	NUM	_	_	_	_	_	_
+7	jours	_	NOUN	_	_	_	_	_	_
+8	vous	_	PRON	_	_	_	_	_	_
+9	serez	_	AUX	_	_	_	_	_	_
+10	où	_	ADV	_	_	_	_	_	_
+11	vous	_	PRON	_	_	_	_	_	_
+12	devez	_	VERB	_	_	_	_	_	_
+13	être	_	AUX	_	_	_	_	_	_
+14	et	_	CCONJ	_	_	_	_	_	_
+15	ma	_	DET	_	_	_	_	_	_
+16	tâche	_	NOUN	_	_	_	_	_	_
+17	sera	_	AUX	_	_	_	_	_	_
+18	achevée	_	VERB	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-077
+# parte = prueba
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = Arrivée à Londres, vous irez trouver Buckingham.
+1	Arrivée	_	VERB	_	_	_	_	_	_
+2	à	_	ADP	_	_	_	_	_	_
+3	Londres	_	PROPN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	vous	_	PRON	_	_	_	_	_	_
+6	irez	_	VERB	_	_	_	_	_	_
+7	trouver	_	VERB	_	_	_	_	_	_
+8	Buckingham	_	PROPN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-078
+# parte = ajuste
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = En effet, le coup était direct et profond.
+1	En	_	ADP	_	_	_	_	_	_
+2	effet	_	NOUN	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	le	_	DET	_	_	_	_	_	_
+5	coup	_	NOUN	_	_	_	_	_	_
+6	était	_	AUX	_	_	_	_	_	_
+7	direct	_	ADJ	_	_	_	_	_	_
+8	et	_	CCONJ	_	_	_	_	_	_
+9	profond	_	ADJ	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-079
+# parte = prueba
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = Les ouvriers se mirent à railler les voyageurs, et firent perdre par leur insolence la tête même au froid Athos qui poussa son cheval contre l'un d'eux.
+1	Les	_	DET	_	_	_	_	_	_
+2	ouvriers	_	NOUN	_	_	_	_	_	_
+3	se	_	PRON	_	_	_	_	_	_
+4	mirent	_	VERB	_	_	_	_	_	_
+5	à	_	ADP	_	_	_	_	_	_
+6	railler	_	VERB	_	_	_	_	_	_
+7	les	_	DET	_	_	_	_	_	_
+8	voyageurs	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	et	_	CCONJ	_	_	_	_	_	_
+11	firent	_	AUX	_	_	_	_	_	_
+12	perdre	_	VERB	_	_	_	_	_	_
+13	par	_	ADP	_	_	_	_	_	_
+14	leur	_	DET	_	_	_	_	_	_
+15	insolence	_	NOUN	_	_	_	_	_	_
+16	la	_	DET	_	_	_	_	_	_
+17	tête	_	NOUN	_	_	_	_	_	_
+18	même	_	ADV	_	_	_	_	_	_
+19	à	_	ADP	_	_	_	_	_	_
+20	le	_	DET	_	_	_	_	_	_
+21	froid	_	ADJ	_	_	_	_	_	_
+22	Athos	_	PROPN	_	_	_	_	_	_
+23	qui	_	PRON	_	_	_	_	_	_
+24	poussa	_	VERB	_	_	_	_	_	_
+25	son	_	DET	_	_	_	_	_	_
+26	cheval	_	NOUN	_	_	_	_	_	_
+27	contre	_	ADP	_	_	_	_	_	_
+28	l'	_	DET	_	_	_	_	_	_
+29	un	_	PRON	_	_	_	_	_	_
+30	d'	_	ADP	_	_	_	_	_	_
+31	eux	_	PRON	_	_	_	_	_	_
+32	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-080
+# parte = prueba
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = Une des grandes causes surtout de cette prévention était l'amitié d'Anne d'Autriche pour Mme de Chevreuse.
+1	Une	_	PRON	_	_	_	_	_	_
+2	de	_	ADP	_	_	_	_	_	_
+3	les	_	DET	_	_	_	_	_	_
+4	grandes	_	ADJ	_	_	_	_	_	_
+5	causes	_	NOUN	_	_	_	_	_	_
+6	surtout	_	ADV	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	cette	_	DET	_	_	_	_	_	_
+9	prévention	_	NOUN	_	_	_	_	_	_
+10	était	_	AUX	_	_	_	_	_	_
+11	l'	_	DET	_	_	_	_	_	_
+12	amitié	_	NOUN	_	_	_	_	_	_
+13	d'	_	ADP	_	_	_	_	_	_
+14	Anne	_	PROPN	_	_	_	_	_	_
+15	d'	_	ADP	_	_	_	_	_	_
+16	Autriche	_	PROPN	_	_	_	_	_	_
+17	pour	_	ADP	_	_	_	_	_	_
+18	Mme	_	NOUN	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	Chevreuse	_	PROPN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-081
+# parte = ajuste
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = -- Milord les a-t-il perdus, ou croit-il qu'on les lui ait volés?
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Milord	_	PROPN	_	_	_	_	_	_
+3	les	_	PRON	_	_	_	_	_	_
+4	a	_	AUX	_	_	_	_	_	_
+5	-t-il	_	PRON	_	_	_	_	_	_
+6	perdus	_	VERB	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	ou	_	CCONJ	_	_	_	_	_	_
+9	croit	_	VERB	_	_	_	_	_	_
+10	-il	_	PRON	_	_	_	_	_	_
+11	qu'	_	SCONJ	_	_	_	_	_	_
+12	on	_	PRON	_	_	_	_	_	_
+13	les	_	PRON	_	_	_	_	_	_
+14	lui	_	PRON	_	_	_	_	_	_
+15	ait	_	AUX	_	_	_	_	_	_
+16	volés	_	VERB	_	_	_	_	_	_
+17	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-082
+# parte = prueba
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = Puis, se retournant vers Planchet, il lui fit signe de désarmer son mousqueton.
+1	Puis	_	CCONJ	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	se	_	PRON	_	_	_	_	_	_
+4	retournant	_	VERB	_	_	_	_	_	_
+5	vers	_	ADP	_	_	_	_	_	_
+6	Planchet	_	PROPN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	il	_	PRON	_	_	_	_	_	_
+9	lui	_	PRON	_	_	_	_	_	_
+10	fit	_	VERB	_	_	_	_	_	_
+11	signe	_	NOUN	_	_	_	_	_	_
+12	de	_	ADP	_	_	_	_	_	_
+13	désarmer	_	VERB	_	_	_	_	_	_
+14	son	_	DET	_	_	_	_	_	_
+15	mousqueton	_	NOUN	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-083
+# parte = ajuste
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = Le mari avait présidé à l'enlèvement de sa femme.
+1	Le	_	DET	_	_	_	_	_	_
+2	mari	_	NOUN	_	_	_	_	_	_
+3	avait	_	AUX	_	_	_	_	_	_
+4	présidé	_	VERB	_	_	_	_	_	_
+5	à	_	ADP	_	_	_	_	_	_
+6	l'	_	DET	_	_	_	_	_	_
+7	enlèvement	_	NOUN	_	_	_	_	_	_
+8	de	_	ADP	_	_	_	_	_	_
+9	sa	_	DET	_	_	_	_	_	_
+10	femme	_	NOUN	_	_	_	_	_	_
+11	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-084
+# parte = prueba
+# fuente = Dumas, Les Trois Mousquetaires (Proyecto Gutenberg n.º 13951)
+# text = «Eh bien, dit-il à la jeune fille, veux-tu, ma chère Ketty, que je te donne une preuve de cet amour dont tu doutes?
+1	«	_	PUNCT	_	_	_	_	_	_
+2	Eh	_	INTJ	_	_	_	_	_	_
+3	bien	_	ADV	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	dit	_	VERB	_	_	_	_	_	_
+6	-il	_	PRON	_	_	_	_	_	_
+7	à	_	ADP	_	_	_	_	_	_
+8	la	_	DET	_	_	_	_	_	_
+9	jeune	_	ADJ	_	_	_	_	_	_
+10	fille	_	NOUN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	veux	_	VERB	_	_	_	_	_	_
+13	-tu	_	PRON	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	ma	_	DET	_	_	_	_	_	_
+16	chère	_	ADJ	_	_	_	_	_	_
+17	Ketty	_	PROPN	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	que	_	SCONJ	_	_	_	_	_	_
+20	je	_	PRON	_	_	_	_	_	_
+21	te	_	PRON	_	_	_	_	_	_
+22	donne	_	VERB	_	_	_	_	_	_
+23	une	_	DET	_	_	_	_	_	_
+24	preuve	_	NOUN	_	_	_	_	_	_
+25	de	_	ADP	_	_	_	_	_	_
+26	cet	_	DET	_	_	_	_	_	_
+27	amour	_	NOUN	_	_	_	_	_	_
+28	dont	_	PRON	_	_	_	_	_	_
+29	tu	_	PRON	_	_	_	_	_	_
+30	doutes	_	VERB	_	_	_	_	_	_
+31	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-085
+# parte = prueba
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Il le regarda longtemps, attentivement, et il comptait les écailles des poissons et les boutonnières des pourpoints, tandis, que sa pensée vagabondait à la recherche d'Emma.
+1	Il	_	PRON	_	_	_	_	_	_
+2	le	_	PRON	_	_	_	_	_	_
+3	regarda	_	VERB	_	_	_	_	_	_
+4	longtemps	_	ADV	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	attentivement	_	ADV	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	et	_	CCONJ	_	_	_	_	_	_
+9	il	_	PRON	_	_	_	_	_	_
+10	comptait	_	VERB	_	_	_	_	_	_
+11	les	_	DET	_	_	_	_	_	_
+12	écailles	_	NOUN	_	_	_	_	_	_
+13	de	_	ADP	_	_	_	_	_	_
+14	les	_	DET	_	_	_	_	_	_
+15	poissons	_	NOUN	_	_	_	_	_	_
+16	et	_	CCONJ	_	_	_	_	_	_
+17	les	_	DET	_	_	_	_	_	_
+18	boutonnières	_	NOUN	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	les	_	DET	_	_	_	_	_	_
+21	pourpoints	_	NOUN	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	tandis	_	ADV	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	que	_	SCONJ	_	_	_	_	_	_
+26	sa	_	DET	_	_	_	_	_	_
+27	pensée	_	NOUN	_	_	_	_	_	_
+28	vagabondait	_	VERB	_	_	_	_	_	_
+29	à	_	ADP	_	_	_	_	_	_
+30	la	_	DET	_	_	_	_	_	_
+31	recherche	_	NOUN	_	_	_	_	_	_
+32	d'	_	ADP	_	_	_	_	_	_
+33	Emma	_	PROPN	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-086
+# parte = ajuste
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Non, n'est-ce pas?
+1	Non	_	ADV	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	n'	_	ADV	_	_	_	_	_	_
+4	est	_	AUX	_	_	_	_	_	_
+5	-ce	_	PRON	_	_	_	_	_	_
+6	pas	_	ADV	_	_	_	_	_	_
+7	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-087
+# parte = prueba
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = -- Est-ce de t'en aller?
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Est	_	AUX	_	_	_	_	_	_
+3	-ce	_	PRON	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	t'	_	PRON	_	_	_	_	_	_
+6	en	_	PRON	_	_	_	_	_	_
+7	aller	_	VERB	_	_	_	_	_	_
+8	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-088
+# parte = ajuste
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Eh bien, je sais, moi!
+1	Eh	_	INTJ	_	_	_	_	_	_
+2	bien	_	ADV	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	je	_	PRON	_	_	_	_	_	_
+5	sais	_	VERB	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	moi	_	PRON	_	_	_	_	_	_
+8	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-089
+# parte = prueba
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Elle se détourna, le menton baissé et le front en avant.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	se	_	PRON	_	_	_	_	_	_
+3	détourna	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	le	_	DET	_	_	_	_	_	_
+6	menton	_	NOUN	_	_	_	_	_	_
+7	baissé	_	VERB	_	_	_	_	_	_
+8	et	_	CCONJ	_	_	_	_	_	_
+9	le	_	DET	_	_	_	_	_	_
+10	front	_	NOUN	_	_	_	_	_	_
+11	en	_	ADP	_	_	_	_	_	_
+12	avant	_	ADV	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-090
+# parte = prueba
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Elle faisait bien des confidences à sa levrette!
+1	Elle	_	PRON	_	_	_	_	_	_
+2	faisait	_	VERB	_	_	_	_	_	_
+3	bien	_	ADV	_	_	_	_	_	_
+4	des	_	DET	_	_	_	_	_	_
+5	confidences	_	NOUN	_	_	_	_	_	_
+6	à	_	ADP	_	_	_	_	_	_
+7	sa	_	DET	_	_	_	_	_	_
+8	levrette	_	NOUN	_	_	_	_	_	_
+9	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-091
+# parte = ajuste
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = -- Appelle ta bonne, disait Charles.
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Appelle	_	VERB	_	_	_	_	_	_
+3	ta	_	DET	_	_	_	_	_	_
+4	bonne	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	disait	_	VERB	_	_	_	_	_	_
+7	Charles	_	PROPN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-092
+# parte = prueba
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Elle essaya des lectures sérieuses, de l'histoire et de la philosophie.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	essaya	_	VERB	_	_	_	_	_	_
+3	des	_	DET	_	_	_	_	_	_
+4	lectures	_	NOUN	_	_	_	_	_	_
+5	sérieuses	_	ADJ	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	de	_	ADP	_	_	_	_	_	_
+8	l'	_	DET	_	_	_	_	_	_
+9	histoire	_	NOUN	_	_	_	_	_	_
+10	et	_	CCONJ	_	_	_	_	_	_
+11	de	_	ADP	_	_	_	_	_	_
+12	la	_	DET	_	_	_	_	_	_
+13	philosophie	_	NOUN	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-093
+# parte = ajuste
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = On quitte la grande route à la Boissière et l'on continue à plat jusqu'au haut de la côte des Leux, d'où l'on découvre la vallée.
+1	On	_	PRON	_	_	_	_	_	_
+2	quitte	_	VERB	_	_	_	_	_	_
+3	la	_	DET	_	_	_	_	_	_
+4	grande	_	ADJ	_	_	_	_	_	_
+5	route	_	NOUN	_	_	_	_	_	_
+6	à	_	ADP	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	Boissière	_	PROPN	_	_	_	_	_	_
+9	et	_	CCONJ	_	_	_	_	_	_
+10	l'	_	DET	_	_	_	_	_	_
+11	on	_	PRON	_	_	_	_	_	_
+12	continue	_	VERB	_	_	_	_	_	_
+13	à	_	ADP	_	_	_	_	_	_
+14	plat	_	NOUN	_	_	_	_	_	_
+15	jusqu'	_	ADP	_	_	_	_	_	_
+16	à	_	ADP	_	_	_	_	_	_
+17	le	_	DET	_	_	_	_	_	_
+18	haut	_	NOUN	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	la	_	DET	_	_	_	_	_	_
+21	côte	_	NOUN	_	_	_	_	_	_
+22	de	_	ADP	_	_	_	_	_	_
+23	les	_	DET	_	_	_	_	_	_
+24	Leux	_	PROPN	_	_	_	_	_	_
+25	,	_	PUNCT	_	_	_	_	_	_
+26	d'	_	ADP	_	_	_	_	_	_
+27	où	_	ADV	_	_	_	_	_	_
+28	l'	_	DET	_	_	_	_	_	_
+29	on	_	PRON	_	_	_	_	_	_
+30	découvre	_	VERB	_	_	_	_	_	_
+31	la	_	DET	_	_	_	_	_	_
+32	vallée	_	NOUN	_	_	_	_	_	_
+33	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-094
+# parte = prueba
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Une tuméfaction livide s'étendait sur la jambe, et avec des phlyctènes de place en place, par où suintait un liquide noir.
+1	Une	_	DET	_	_	_	_	_	_
+2	tuméfaction	_	NOUN	_	_	_	_	_	_
+3	livide	_	ADJ	_	_	_	_	_	_
+4	s'	_	PRON	_	_	_	_	_	_
+5	étendait	_	VERB	_	_	_	_	_	_
+6	sur	_	ADP	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	jambe	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	et	_	CCONJ	_	_	_	_	_	_
+11	avec	_	ADP	_	_	_	_	_	_
+12	des	_	DET	_	_	_	_	_	_
+13	phlyctènes	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	place	_	NOUN	_	_	_	_	_	_
+16	en	_	ADP	_	_	_	_	_	_
+17	place	_	NOUN	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	par	_	ADP	_	_	_	_	_	_
+20	où	_	ADV	_	_	_	_	_	_
+21	suintait	_	VERB	_	_	_	_	_	_
+22	un	_	DET	_	_	_	_	_	_
+23	liquide	_	NOUN	_	_	_	_	_	_
+24	noir	_	ADJ	_	_	_	_	_	_
+25	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-095
+# parte = prueba
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Il caressait les enfants, n'entrait jamais au cabaret, et, d'ailleurs, inspirait de la confiance par sa moralité.
+1	Il	_	PRON	_	_	_	_	_	_
+2	caressait	_	VERB	_	_	_	_	_	_
+3	les	_	DET	_	_	_	_	_	_
+4	enfants	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	n'	_	ADV	_	_	_	_	_	_
+7	entrait	_	VERB	_	_	_	_	_	_
+8	jamais	_	ADV	_	_	_	_	_	_
+9	à	_	ADP	_	_	_	_	_	_
+10	le	_	DET	_	_	_	_	_	_
+11	cabaret	_	NOUN	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	et	_	CCONJ	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	d'	_	ADP	_	_	_	_	_	_
+16	ailleurs	_	ADV	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	inspirait	_	VERB	_	_	_	_	_	_
+19	de	_	ADP	_	_	_	_	_	_
+20	la	_	DET	_	_	_	_	_	_
+21	confiance	_	NOUN	_	_	_	_	_	_
+22	par	_	ADP	_	_	_	_	_	_
+23	sa	_	DET	_	_	_	_	_	_
+24	moralité	_	NOUN	_	_	_	_	_	_
+25	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-096
+# parte = ajuste
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Et, au bout de la semaine, il était parti pour la chasse.
+1	Et	_	CCONJ	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	à	_	ADP	_	_	_	_	_	_
+4	le	_	DET	_	_	_	_	_	_
+5	bout	_	NOUN	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	la	_	DET	_	_	_	_	_	_
+8	semaine	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	il	_	PRON	_	_	_	_	_	_
+11	était	_	AUX	_	_	_	_	_	_
+12	parti	_	VERB	_	_	_	_	_	_
+13	pour	_	ADP	_	_	_	_	_	_
+14	la	_	DET	_	_	_	_	_	_
+15	chasse	_	NOUN	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-097
+# parte = prueba
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = -- Il ne fait pas chaud, ça pique!
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Il	_	PRON	_	_	_	_	_	_
+3	ne	_	ADV	_	_	_	_	_	_
+4	fait	_	VERB	_	_	_	_	_	_
+5	pas	_	ADV	_	_	_	_	_	_
+6	chaud	_	ADJ	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	ça	_	PRON	_	_	_	_	_	_
+9	pique	_	VERB	_	_	_	_	_	_
+10	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-098
+# parte = ajuste
+# fuente = Flaubert, Madame Bovary (Proyecto Gutenberg n.º 14155)
+# text = Elle se mit à sourire, et aussitôt, pour réparer sa sottise, Léon raconta qu'il avait passé sa matinée à la chercher successivement dans tous les hôtels de la ville.
+1	Elle	_	PRON	_	_	_	_	_	_
+2	se	_	PRON	_	_	_	_	_	_
+3	mit	_	VERB	_	_	_	_	_	_
+4	à	_	ADP	_	_	_	_	_	_
+5	sourire	_	VERB	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	et	_	CCONJ	_	_	_	_	_	_
+8	aussitôt	_	ADV	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	pour	_	ADP	_	_	_	_	_	_
+11	réparer	_	VERB	_	_	_	_	_	_
+12	sa	_	DET	_	_	_	_	_	_
+13	sottise	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	Léon	_	PROPN	_	_	_	_	_	_
+16	raconta	_	VERB	_	_	_	_	_	_
+17	qu'	_	SCONJ	_	_	_	_	_	_
+18	il	_	PRON	_	_	_	_	_	_
+19	avait	_	AUX	_	_	_	_	_	_
+20	passé	_	VERB	_	_	_	_	_	_
+21	sa	_	DET	_	_	_	_	_	_
+22	matinée	_	NOUN	_	_	_	_	_	_
+23	à	_	ADP	_	_	_	_	_	_
+24	la	_	PRON	_	_	_	_	_	_
+25	chercher	_	VERB	_	_	_	_	_	_
+26	successivement	_	ADV	_	_	_	_	_	_
+27	dans	_	ADP	_	_	_	_	_	_
+28	tous	_	ADJ	_	_	_	_	_	_
+29	les	_	DET	_	_	_	_	_	_
+30	hôtels	_	NOUN	_	_	_	_	_	_
+31	de	_	ADP	_	_	_	_	_	_
+32	la	_	DET	_	_	_	_	_	_
+33	ville	_	NOUN	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-099
+# parte = prueba
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = La pauvre égyptienne frissonna de se voir seule avec cet homme.
+1	La	_	DET	_	_	_	_	_	_
+2	pauvre	_	ADJ	_	_	_	_	_	_
+3	égyptienne	_	NOUN	_	_	_	_	_	_
+4	frissonna	_	VERB	_	_	_	_	_	_
+5	de	_	ADP	_	_	_	_	_	_
+6	se	_	PRON	_	_	_	_	_	_
+7	voir	_	VERB	_	_	_	_	_	_
+8	seule	_	ADJ	_	_	_	_	_	_
+9	avec	_	ADP	_	_	_	_	_	_
+10	cet	_	DET	_	_	_	_	_	_
+11	homme	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-100
+# parte = prueba
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Ces clameurs attirèrent l'attention du cardinal.
+1	Ces	_	DET	_	_	_	_	_	_
+2	clameurs	_	NOUN	_	_	_	_	_	_
+3	attirèrent	_	VERB	_	_	_	_	_	_
+4	l'	_	DET	_	_	_	_	_	_
+5	attention	_	NOUN	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	le	_	DET	_	_	_	_	_	_
+8	cardinal	_	NOUN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-101
+# parte = ajuste
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Ce qu'ils voyaient était extraordinaire.
+1	Ce	_	PRON	_	_	_	_	_	_
+2	qu'	_	PRON	_	_	_	_	_	_
+3	ils	_	PRON	_	_	_	_	_	_
+4	voyaient	_	VERB	_	_	_	_	_	_
+5	était	_	AUX	_	_	_	_	_	_
+6	extraordinaire	_	ADJ	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-102
+# parte = prueba
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Il dicta cette lettre à haute voix, d'un ton ferme et par saccades.
+1	Il	_	PRON	_	_	_	_	_	_
+2	dicta	_	VERB	_	_	_	_	_	_
+3	cette	_	DET	_	_	_	_	_	_
+4	lettre	_	NOUN	_	_	_	_	_	_
+5	à	_	ADP	_	_	_	_	_	_
+6	haute	_	ADJ	_	_	_	_	_	_
+7	voix	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	d'	_	ADP	_	_	_	_	_	_
+10	un	_	DET	_	_	_	_	_	_
+11	ton	_	NOUN	_	_	_	_	_	_
+12	ferme	_	ADJ	_	_	_	_	_	_
+13	et	_	CCONJ	_	_	_	_	_	_
+14	par	_	ADP	_	_	_	_	_	_
+15	saccades	_	NOUN	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-103
+# parte = ajuste
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = «Belle amoureuse, reprit tendrement Phoebus, qu'est-ce que c'est que ces folies-là?
+1	«	_	PUNCT	_	_	_	_	_	_
+2	Belle	_	ADJ	_	_	_	_	_	_
+3	amoureuse	_	NOUN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	reprit	_	VERB	_	_	_	_	_	_
+6	tendrement	_	ADV	_	_	_	_	_	_
+7	Phoebus	_	PROPN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	qu'	_	PRON	_	_	_	_	_	_
+10	est	_	AUX	_	_	_	_	_	_
+11	-ce	_	PRON	_	_	_	_	_	_
+12	que	_	SCONJ	_	_	_	_	_	_
+13	c'	_	PRON	_	_	_	_	_	_
+14	est	_	AUX	_	_	_	_	_	_
+15	que	_	SCONJ	_	_	_	_	_	_
+16	ces	_	DET	_	_	_	_	_	_
+17	folies	_	NOUN	_	_	_	_	_	_
+18	-là	_	ADV	_	_	_	_	_	_
+19	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-104
+# parte = prueba
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Mais, au nom du ciel, revenez à vous.
+1	Mais	_	CCONJ	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	à	_	ADP	_	_	_	_	_	_
+4	le	_	DET	_	_	_	_	_	_
+5	nom	_	NOUN	_	_	_	_	_	_
+6	de	_	ADP	_	_	_	_	_	_
+7	le	_	DET	_	_	_	_	_	_
+8	ciel	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	revenez	_	VERB	_	_	_	_	_	_
+11	à	_	ADP	_	_	_	_	_	_
+12	vous	_	PRON	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-105
+# parte = prueba
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Les gens du parlement seront bien attrapés demain quand ils viendront la chercher!
+1	Les	_	DET	_	_	_	_	_	_
+2	gens	_	NOUN	_	_	_	_	_	_
+3	de	_	ADP	_	_	_	_	_	_
+4	le	_	DET	_	_	_	_	_	_
+5	parlement	_	NOUN	_	_	_	_	_	_
+6	seront	_	AUX	_	_	_	_	_	_
+7	bien	_	ADV	_	_	_	_	_	_
+8	attrapés	_	VERB	_	_	_	_	_	_
+9	demain	_	ADV	_	_	_	_	_	_
+10	quand	_	SCONJ	_	_	_	_	_	_
+11	ils	_	PRON	_	_	_	_	_	_
+12	viendront	_	VERB	_	_	_	_	_	_
+13	la	_	PRON	_	_	_	_	_	_
+14	chercher	_	VERB	_	_	_	_	_	_
+15	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-106
+# parte = ajuste
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Sans cette forme édifice, elle se serait vue brûler en place publique par la main du bourreau sous la forme manuscrit, si elle avait été assez imprudente pour s'y risquer.
+1	Sans	_	ADP	_	_	_	_	_	_
+2	cette	_	DET	_	_	_	_	_	_
+3	forme	_	NOUN	_	_	_	_	_	_
+4	édifice	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	elle	_	PRON	_	_	_	_	_	_
+7	se	_	PRON	_	_	_	_	_	_
+8	serait	_	AUX	_	_	_	_	_	_
+9	vue	_	VERB	_	_	_	_	_	_
+10	brûler	_	VERB	_	_	_	_	_	_
+11	en	_	ADP	_	_	_	_	_	_
+12	place	_	NOUN	_	_	_	_	_	_
+13	publique	_	ADJ	_	_	_	_	_	_
+14	par	_	ADP	_	_	_	_	_	_
+15	la	_	DET	_	_	_	_	_	_
+16	main	_	NOUN	_	_	_	_	_	_
+17	de	_	ADP	_	_	_	_	_	_
+18	le	_	DET	_	_	_	_	_	_
+19	bourreau	_	NOUN	_	_	_	_	_	_
+20	sous	_	ADP	_	_	_	_	_	_
+21	la	_	DET	_	_	_	_	_	_
+22	forme	_	NOUN	_	_	_	_	_	_
+23	manuscrit	_	NOUN	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	si	_	SCONJ	_	_	_	_	_	_
+26	elle	_	PRON	_	_	_	_	_	_
+27	avait	_	AUX	_	_	_	_	_	_
+28	été	_	AUX	_	_	_	_	_	_
+29	assez	_	ADV	_	_	_	_	_	_
+30	imprudente	_	ADJ	_	_	_	_	_	_
+31	pour	_	ADP	_	_	_	_	_	_
+32	s'	_	PRON	_	_	_	_	_	_
+33	y	_	PRON	_	_	_	_	_	_
+34	risquer	_	VERB	_	_	_	_	_	_
+35	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-107
+# parte = prueba
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Voilà des dépenses où je ne regarde pas.
+1	Voilà	_	VERB	_	_	_	_	_	_
+2	des	_	DET	_	_	_	_	_	_
+3	dépenses	_	NOUN	_	_	_	_	_	_
+4	où	_	ADV	_	_	_	_	_	_
+5	je	_	PRON	_	_	_	_	_	_
+6	ne	_	ADV	_	_	_	_	_	_
+7	regarde	_	VERB	_	_	_	_	_	_
+8	pas	_	ADV	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-108
+# parte = ajuste
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Je ne vois point pourquoi l'histoire ne transmettrait pas à la postérité les noms de ces quatre discrètes et vénérables demoiselles.
+1	Je	_	PRON	_	_	_	_	_	_
+2	ne	_	ADV	_	_	_	_	_	_
+3	vois	_	VERB	_	_	_	_	_	_
+4	point	_	ADV	_	_	_	_	_	_
+5	pourquoi	_	ADV	_	_	_	_	_	_
+6	l'	_	DET	_	_	_	_	_	_
+7	histoire	_	NOUN	_	_	_	_	_	_
+8	ne	_	ADV	_	_	_	_	_	_
+9	transmettrait	_	VERB	_	_	_	_	_	_
+10	pas	_	ADV	_	_	_	_	_	_
+11	à	_	ADP	_	_	_	_	_	_
+12	la	_	DET	_	_	_	_	_	_
+13	postérité	_	NOUN	_	_	_	_	_	_
+14	les	_	DET	_	_	_	_	_	_
+15	noms	_	NOUN	_	_	_	_	_	_
+16	de	_	ADP	_	_	_	_	_	_
+17	ces	_	DET	_	_	_	_	_	_
+18	quatre	_	NUM	_	_	_	_	_	_
+19	discrètes	_	ADJ	_	_	_	_	_	_
+20	et	_	CCONJ	_	_	_	_	_	_
+21	vénérables	_	ADJ	_	_	_	_	_	_
+22	demoiselles	_	NOUN	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-109
+# parte = prueba
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Il s'approcha de Gringoire qui paraissait plongé dans une profonde rêverie, les pieds sur un chenet.
+1	Il	_	PRON	_	_	_	_	_	_
+2	s'	_	PRON	_	_	_	_	_	_
+3	approcha	_	VERB	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	Gringoire	_	PROPN	_	_	_	_	_	_
+6	qui	_	PRON	_	_	_	_	_	_
+7	paraissait	_	VERB	_	_	_	_	_	_
+8	plongé	_	VERB	_	_	_	_	_	_
+9	dans	_	ADP	_	_	_	_	_	_
+10	une	_	DET	_	_	_	_	_	_
+11	profonde	_	ADJ	_	_	_	_	_	_
+12	rêverie	_	NOUN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	les	_	DET	_	_	_	_	_	_
+15	pieds	_	NOUN	_	_	_	_	_	_
+16	sur	_	ADP	_	_	_	_	_	_
+17	un	_	DET	_	_	_	_	_	_
+18	chenet	_	NOUN	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-110
+# parte = prueba
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = On dit le roi Louis onzième à Paris.
+1	On	_	PRON	_	_	_	_	_	_
+2	dit	_	VERB	_	_	_	_	_	_
+3	le	_	DET	_	_	_	_	_	_
+4	roi	_	NOUN	_	_	_	_	_	_
+5	Louis	_	PROPN	_	_	_	_	_	_
+6	onzième	_	ADJ	_	_	_	_	_	_
+7	à	_	ADP	_	_	_	_	_	_
+8	Paris	_	PROPN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-111
+# parte = ajuste
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Ce fut une furie de larmes, de caresses et de baisers.
+1	Ce	_	PRON	_	_	_	_	_	_
+2	fut	_	AUX	_	_	_	_	_	_
+3	une	_	DET	_	_	_	_	_	_
+4	furie	_	NOUN	_	_	_	_	_	_
+5	de	_	ADP	_	_	_	_	_	_
+6	larmes	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	de	_	ADP	_	_	_	_	_	_
+9	caresses	_	NOUN	_	_	_	_	_	_
+10	et	_	CCONJ	_	_	_	_	_	_
+11	de	_	ADP	_	_	_	_	_	_
+12	baisers	_	NOUN	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = fra-lit-112
+# parte = prueba
+# fuente = Hugo, Notre-Dame de Paris (Proyecto Gutenberg n.º 19657)
+# text = Il fut réveillé de son extase presque lyrique par un gros double pétard de la Saint-Jean, qui partit brusquement de la bienheureuse cabane.
+1	Il	_	PRON	_	_	_	_	_	_
+2	fut	_	AUX	_	_	_	_	_	_
+3	réveillé	_	VERB	_	_	_	_	_	_
+4	de	_	ADP	_	_	_	_	_	_
+5	son	_	DET	_	_	_	_	_	_
+6	extase	_	NOUN	_	_	_	_	_	_
+7	presque	_	ADV	_	_	_	_	_	_
+8	lyrique	_	ADJ	_	_	_	_	_	_
+9	par	_	ADP	_	_	_	_	_	_
+10	un	_	DET	_	_	_	_	_	_
+11	gros	_	ADJ	_	_	_	_	_	_
+12	double	_	ADJ	_	_	_	_	_	_
+13	pétard	_	NOUN	_	_	_	_	_	_
+14	de	_	ADP	_	_	_	_	_	_
+15	la	_	DET	_	_	_	_	_	_
+16	Saint-Jean	_	PROPN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	qui	_	PRON	_	_	_	_	_	_
+19	partit	_	VERB	_	_	_	_	_	_
+20	brusquement	_	ADV	_	_	_	_	_	_
+21	de	_	ADP	_	_	_	_	_	_
+22	la	_	DET	_	_	_	_	_	_
+23	bienheureuse	_	ADJ	_	_	_	_	_	_
+24	cabane	_	NOUN	_	_	_	_	_	_
+25	.	_	PUNCT	_	_	_	_	_	_
+

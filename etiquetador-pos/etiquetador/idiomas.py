@@ -12,8 +12,39 @@ El orden después del español sigue `Listado-paises/informes/tabla_pos.md`: la 
 prioridad POS de los países cuya lengua local es cada idioma (inglés, árabe, francés,
 portugués, alemán). El árabe queda fuera: UD_Arabic-PADT es CC BY-NC-SA 3.0 (no comercial)
 y UD_Arabic-NYUAD no trae el texto (hay que comprarlo al LDC). Ver idiomas.md.
+
+Además del treebank principal, un idioma puede traer otros (`extra`): de ficción, para medir el
+etiquetador en texto literario (evaluar_literario.py) y, si traen parte de entrenamiento, para
+sumarla al entrenar (entrenar.py). Con la misma regla de licencias.
 """
 from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class Treebank:
+    """Un treebank de UD fijado por versión y commit, además del principal de un idioma."""
+    corpus: str            # nombre en Universal Dependencies
+    prefijo: str           # de los archivos: pt_alienista-ud-test.conllu
+    version: str
+    commit: str
+    licencia: str
+    url_licencia: str
+    cita: str
+    obra: str              # qué texto trae, para los informes
+    partes: tuple = ("test",)
+    entrenar: bool = False                 # su parte train se suma al entrenamiento
+    convenciones: str = ""                 # si anota distinto que el principal (ver etiquetador/porttinari.py)
+
+    @property
+    def repositorio(self):
+        return f"https://github.com/UniversalDependencies/{self.corpus}"
+
+    def archivo(self, parte):
+        return f"{self.prefijo}-ud-{parte}.conllu"
+
+    @property
+    def archivos(self):
+        return tuple(self.archivo(p) for p in self.partes)
 
 
 @dataclass(frozen=True)
@@ -34,7 +65,10 @@ class Idioma:
     no_elidir: tuple = ()                           # palabras con apóstrofo que no se parten
     sufijos_apostrofo: tuple = ()                   # «Bush's» → «Bush» + «'s» (inglés)
     separar_guiones: bool = False                   # «al-Qaeda» → «al» + «-» + «Qaeda» (inglés, alemán)
+    pronombres_guion: tuple = ()                    # «dit-il» → «dit» + «-il» (francés)
+    no_partir_guion: tuple = ()                     # palabras con guion que no se parten («rendez-vous»)
     abreviaturas: frozenset = field(default_factory=frozenset)
+    extra: tuple = ()                               # otros treebanks (Treebank): ficción, sobre todo
 
     @property
     def repositorio(self):
@@ -88,6 +122,18 @@ IDIOMAS = {
             lexico="en",
             sufijos_apostrofo=("n't", "'s", "'m", "'ll", "'re", "'ve", "'d"),
             separar_guiones=True,
+            extra=(
+                Treebank(
+                    corpus="UD_English-LittlePrince",
+                    prefijo="en_littleprince",
+                    version="r2.19",
+                    commit="a1936378cd57c9cda6cb57da938b164760a42529",
+                    licencia="CC BY-SA 4.0",
+                    url_licencia="https://creativecommons.org/licenses/by-sa/4.0/",
+                    cita="Levin, Zhang, Palakapilly, Sun y Zhang, UD_English-LittlePrince (Carnegie Mellon University, UD 2.17)",
+                    obra="*The Little Prince* (500 oraciones de la traducción inglesa)",
+                ),
+            ),
         ),
         Idioma(
             codigo="fra",
@@ -101,6 +147,11 @@ IDIOMAS = {
             cita="Guillaume, de Marneffe y Perrier, «Conversion et améliorations de corpus du français annotés en Universal Dependencies», TAL 60(2), 2019",
             elisiones=("jusqu'", "lorsqu'", "puisqu'", "quoiqu'", "qu'", "l'", "d'", "s'", "n'", "c'", "j'", "m'", "t'"),
             no_elidir=("aujourd'hui", "quelqu'un", "quelqu'une", "presqu'île", "prud'homme", "prud'hommes"),
+            # el pronombre de la inversión va aparte, como en el corpus: «dit-il», «a-t-il», «est-ce»
+            pronombres_guion=("-t-il", "-t-elle", "-t-on", "-t-ils", "-t-elles", "-je", "-tu", "-il", "-elle",
+                              "-on", "-nous", "-vous", "-ils", "-elles", "-ce", "-moi", "-toi", "-le", "-la",
+                              "-les", "-lui", "-leur", "-y", "-en"),
+            no_partir_guion=("rendez-vous", "shangri-la"),
         ),
         Idioma(
             codigo="por",
@@ -112,6 +163,32 @@ IDIOMAS = {
             licencia="CC BY-SA 4.0",
             url_licencia="https://creativecommons.org/licenses/by-sa/4.0/",
             cita="Afonso, Bick, Haber y Santos, «Floresta sintá(c)tica: a treebank for Portuguese», LREC 2002 (Bosque, convertido a UD por Rademaker et al.)",
+            extra=(
+                Treebank(
+                    corpus="UD_Portuguese-Alienista",
+                    prefijo="pt_alienista",
+                    version="r2.19",
+                    commit="8388922903c0e5d363335d42bb6e4f570f53f228",
+                    licencia="CC BY-SA 4.0",
+                    url_licencia="https://creativecommons.org/licenses/by-sa/4.0/",
+                    cita="Duran, Sydio, Lopes y Pardo, «Córpus Alienista: uma obra machadiana anotada com Universal Dependencies», ELC 2026",
+                    obra="*O alienista*, Machado de Assis (1882)",
+                    partes=("train", "test"),
+                    entrenar=True,
+                    convenciones="porttinari",
+                ),
+                Treebank(
+                    corpus="UD_Portuguese-PPrincipe",
+                    prefijo="pt_pprincipe",
+                    version="r2.19",
+                    commit="6241ecb23b58c5094f3f285df95fa590f1442cbd",
+                    licencia="CC BY-SA 4.0",
+                    url_licencia="https://creativecommons.org/licenses/by-sa/4.0/",
+                    cita="Duran, Lopes, Nunes y Pardo, «Do pequeno Asteróide B-612 ao universo: a anotação de O Pequeno Príncipe segundo o modelo Universal Dependencies», STIL 2026",
+                    obra="*O pequeno príncipe* (traducción brasileña, entera)",
+                    convenciones="porttinari",
+                ),
+            ),
         ),
         Idioma(
             codigo="deu",

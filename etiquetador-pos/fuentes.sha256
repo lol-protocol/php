@@ -8,6 +8,8 @@ acb96e0b3d28d8ae0288e0fb0a2d5243bd352c86bcecc0773deef5f40e612f83  es_ancora-ud-t
 ebd876f58675824910a380e1c28145739856a0d595fc44851d577d0e7047f356  en_ewt-ud-dev.conllu
 5b5df91ca23677345b941dc58d81617753e0d2d8bee12094e2a25cead3c18973  en_ewt-ud-test.conllu
 fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37  en_ewt-ud-train.conllu
+# UD_English-LittlePrince, versión r2.19 (commit a1936378cd57c9cda6cb57da938b164760a42529), CC BY-SA 4.0.
+b1832f66187dea5b8ff27cf7bd607d4fa33962850b84435066c06c4cc1c35232  en_littleprince-ud-test.conllu
 # UD_French-GSD, versión r2.19 (commit 8759a998981de2e5e144d92c4fcdcee143ce99b2), CC BY-SA 4.0.
 09ee12adf242a1555fd9034c1002aefeefdf2fc36772d82f1100ec9130c14861  fr_gsd-ud-dev.conllu
 3c79747e673809587088e2e3f62927aa050b1b7944eb7d6e7ffc2a2f4a0eb6aa  fr_gsd-ud-test.conllu
@@ -16,6 +18,11 @@ fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37  en_ewt-ud-trai
 f8a67abae12fbab85a3995204a6459d1958c11065062d4ea5349d6b914e78f81  pt_bosque-ud-dev.conllu
 9a824650b7a02cf411f6e09b39e8fb423c85e1a5fb3a55b87e7f4c0c2ea5b3bb  pt_bosque-ud-test.conllu
 b56d7124af821e2968302c38298904ec67af342304a33ae8a9dc4fa57df89648  pt_bosque-ud-train.conllu
+# UD_Portuguese-Alienista, versión r2.19 (commit 8388922903c0e5d363335d42bb6e4f570f53f228), CC BY-SA 4.0.
+ed1761f508742d7d05e38d10dd0c4a99c5802d2d919e17960b4c053cedac59a0  pt_alienista-ud-test.conllu
+622f5deef3861390486bdd6633a1bea750647e4fda65055d71ae26541a553b3a  pt_alienista-ud-train.conllu
+# UD_Portuguese-PPrincipe, versión r2.19 (commit 6241ecb23b58c5094f3f285df95fa590f1442cbd), CC BY-SA 4.0.
+d82f75ad80e9fac3e1b9097b2e27a7073c02b8ab70ad6e59b0edcb2febf68385  pt_pprincipe-ud-test.conllu
 # UD_German-GSD, versión r2.19 (commit 81d8c3612a88f5867fd089e9c0a5466ef230078b), CC BY-SA 4.0.
 01e8e674973592747ffe9a8c77fcf9d2f5936a8484e731ad4f76254318a8952c  de_gsd-ud-dev.conllu
 595070aa50b706a91dc66f17c296f7a9a25cbc75269f177c27680fb1c21528ab  de_gsd-ud-test.conllu
