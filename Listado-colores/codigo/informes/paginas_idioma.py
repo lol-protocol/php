@@ -1,5 +1,5 @@
 """La página de cada idioma (por-idioma/<código>.md) y el índice colores-por-idioma.md."""
-from constantes import *  # noqa: F401,F403
+from constantes import BASE_MISTICO, BASE_PSICOLOGICO, IDIOMAS
 from validadores import alias_de
 from paginas_tablas import etiqueta_base, tabla_culturales, tabla_lexico
 

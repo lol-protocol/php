@@ -1,5 +1,5 @@
 """Validación de las tablas principales de Listado-colores: colores.csv, nombres-completos.csv y los significados por idioma."""
-from constantes import *  # noqa: F401,F403
+from constantes import COLUMNAS_ANOTADA, IDIOMAS, RE_FORMA_NATURAL, RE_HEX, RE_NOMBRE_CSS
 
 
 def validar_anotada(filas, errores):
