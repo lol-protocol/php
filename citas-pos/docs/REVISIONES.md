@@ -43,7 +43,7 @@ php citas-pos/bin/revisar-auto.php --comprobar  # sale con 1 si hay filas por po
 
 - **No deja aprobaciones obsoletas.** Un `correcto` suyo que ya no se puede volver a comprobar (la cita dejó de estar verificada, perdió el texto o las etiquetas, o falta el segundo etiquetador) pasa a `dudoso` la próxima vez que corre con `--escribir`, y `--comprobar` lo avisa como `OBSOLETA`. Correrlo sin el segundo etiquetador baja, por tanto, las aprobaciones de etiquetas hasta que vuelva a correr con él.
 
-Hoy hay tres citas verificadas (`spa-c1`, `spa-c4` y `spa-c6`): sus etiquetas salen `correcto` (93,3 %, 100 % y 100 % de acuerdo) y su texto `dudoso`, porque `spa-c4` y `spa-c6` tienen un extracto guardado y `spa-c1` ninguno, y hacen falta dos de sitios distintos. Así que ninguna se publica hasta que una persona firme su texto.
+Hoy hay cuatro citas verificadas (`spa-c1`, `spa-c3`, `spa-c4` y `spa-c6`): sus etiquetas salen `correcto` (93,3 %, 92,6 %, 100 % y 100 % de acuerdo) y su texto `dudoso`, porque ninguna tiene extractos de dos sitios distintos con el texto exacto. Así que ninguna se publica hasta que una persona firme su texto.
 
 ## Segundo etiquetador
 
@@ -73,7 +73,7 @@ php citas-pos/bin/segundo-etiquetador.php --etiquetador=<carpeta> --python=<ejec
 
    La CI lo corre en cada PR que toque esta carpeta.
 
-Hoy lo único revisable son las **etiquetas de las frases de prueba** del prototipo (`spa-1`, `spa-2`, `eng-1`, `eng-2`, `deu-1`, `deu-2`, con alcance `etiquetas`). Sin revisores de otros idiomas, solo tienen quién las revise las de `spa`; las de `eng` y `deu` esperan a que aparezca alguien. De las 6 citas candidatas (`spa-c1` a `spa-c6`, en `datos/dinamicos/citas.json`), **`spa-c1`, `spa-c4` y `spa-c6` ya tienen texto y etiquetas** y se pueden revisar con alcance `cita` (contra las dos fuentes que anota su ficha) y `etiquetas`; las otras 3 todavía no tienen texto, así que no hay nada que revisar en ellas.
+Hoy lo único revisable son las **etiquetas de las frases de prueba** del prototipo (`spa-1`, `spa-2`, `eng-1`, `eng-2`, `deu-1`, `deu-2`, con alcance `etiquetas`). Sin revisores de otros idiomas, solo tienen quién las revise las de `spa`; las de `eng` y `deu` esperan a que aparezca alguien. De las 6 citas candidatas (`spa-c1` a `spa-c6`, en `datos/dinamicos/citas.json`), **`spa-c1`, `spa-c3`, `spa-c4` y `spa-c6` ya tienen texto y etiquetas** y se pueden revisar con alcance `cita` (contra las dos fuentes que anota su ficha) y `etiquetas`; las otras 2 todavía no tienen texto, así que no hay nada que revisar en ellas.
 
 ## Qué no hace
 
