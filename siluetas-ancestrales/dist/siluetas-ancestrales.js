@@ -1655,6 +1655,53 @@ Object.assign(__e, { ATUENDOS_INFANTILES });
 return __e;
 })();
 
+__m['datos/catalogo/atuendos/mayores'] = (() => {
+const __e = {};
+// Atuendos de personas mayores (65 años o más). Para quien tiene esa edad, `buscarAtuendos` prefiere estos si la región
+// los tiene: ropa más cubierta y sobria, con chal, chaleco o manto, colores apagados y barba o bigote en los hombres.
+// Todos de confianza baja: son trajes genéricos hechos con prendas del catálogo, no reconstrucciones de una persona o un oficio.
+
+const { A, BL, CLAROS, OSCURA } = __m['datos/catalogo/constructores'];
+
+const E = [65, 100];
+const NOTA = 'Traje genérico de persona mayor con prendas del catálogo: la ropa de los ancianos dependió de la familia, la región y la condición social.';
+const base = { edades: E, conf: 'baja', nota: NOTA, tocados: 'ninguno' };
+const SIN_BARBA = 'ninguna';
+const CON_BARBA = 'barba-corta barba-completa bigote ninguna';
+
+const ATUENDOS_MAYORES = [
+  A('europa-campesino-mayor', 'Anciano campesino europeo', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-blanca chaleco-campesino pantalon-recto botas-cuero', { A: 'lana-parda umbra gris-ceniza', B: BL, C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: CON_BARBA, tocados: 'boina ninguno', pieles: CLAROS }),
+  A('europa-campesina-mayor', 'Anciana campesina europea', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-regional falda-larga mandil-regional chal-lana zapatos-cuero', { A: 'lana-negra gris-ceniza lana-parda', B: BL, C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: CLAROS }),
+  A('europa-medieval-mayor', 'Anciano medieval', 'europa-medieval', [1000, 1500], 'm', 'baja', 'camisa-medieval sobreveste calzas botas-cuero cinturon-cuerda capa-medieval', { A: 'lana-parda gris-ceniza verde-musgo', B: BL, C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: CON_BARBA, tocados: 'capucha gorro-lana ninguno', pieles: CLAROS }),
+  A('europa-medieval-mayora', 'Anciana medieval', 'europa-medieval', [1000, 1500], 'f', 'baja', 'cota-campesina delantal-campesino manto-largo zapatos-cuero', { A: 'lana-parda gris-ceniza lana-negra', B: BL, C: BL, D: 'cobre' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'velo panuelo', pieles: CLAROS }),
+  A('europa-xix-mayor', 'Anciano europeo del siglo XIX', 'europa-xix', [1820, 1930], 'm', 'baja', 'camisa-blanca chaleco-corto levita pantalon-recto zapatos-cuero', { A: 'lana-negra gris-pizarra azul-plomo', B: 'gris-ceniza', C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto rapado', barbas: CON_BARBA, tocados: 'sombrero-copa bombin ninguno', pieles: CLAROS }),
+  A('europa-xix-mayora', 'Anciana europea del siglo XIX', 'europa-xix', [1820, 1930], 'f', 'baja', 'vestido-sencillo chal-lana delantal-blanco zapatos-cuero', { A: 'lana-negra gris-pizarra azul-plomo', B: BL, C: 'gris-ceniza', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'velo ninguno', pieles: CLAROS }),
+  A('roma-mayor', 'Anciano romano', 'roma', [-200, 400], 'm', 'baja', 'tunica-romana toga sandalia-romana', { A: 'crudo lana-clara', B: BL, C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto romano', barbas: SIN_BARBA, pieles: 'clara-calida oliva-clara oliva' }),
+  A('roma-mayora', 'Anciana romana', 'roma', [-200, 400], 'f', 'baja', 'tunica-romana palla sandalia-romana', { A: 'crudo lana-clara gris-ceniza', B: BL, C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'clara-calida oliva-clara oliva' }),
+  A('grecia-mayor', 'Anciano griego', 'grecia', [-600, 300], 'm', 'baja', 'himation sandalias-cuero', { A: 'blanco-lino crudo', B: BL, C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto rizos', barbas: 'barba-completa barba-corta', pieles: 'clara-calida oliva-clara oliva' }),
+  A('grecia-mayora', 'Anciana griega', 'grecia', [-600, 300], 'f', 'baja', 'peplos himation-corto sandalias-cuero', { A: 'blanco-lino crudo gris-ceniza', B: BL, C: 'azul-egipcio', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'clara-calida oliva-clara oliva' }),
+  A('medio-oriente-mayor', 'Anciano de Medio Oriente', 'medio-oriente', [700, 1950], 'm', 'baja', 'thobe bisht faja-turbante sandalias-cuero', { A: 'blanco-lino crudo gris-ceniza', B: 'crudo', C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'barba-corta barba-completa', tocados: 'turbante kufi', pieles: 'oliva-clara oliva canela' }),
+  A('medio-oriente-mayora', 'Anciana de Medio Oriente', 'medio-oriente', [700, 1950], 'f', 'baja', 'abaya zapatillas', { A: 'lana-negra gris-ceniza indigo', B: 'lana-negra', C: 'plata', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'velo panuelo', pieles: 'oliva-clara oliva canela' }),
+  A('asia-sur-mayor', 'Anciano del sur de Asia', 'asia-sur', [1800, 1950], 'm', 'baja', 'kurta dhoti sandalias-cuero', { A: 'blanco-lino crudo', B: 'crudo', C: 'rojo-granza', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: 'bigote barba-corta ninguna', tocados: 'turbante ninguno', pieles: 'oliva canela bronce cobre' }),
+  A('asia-sur-mayora', 'Anciana del sur de Asia', 'asia-sur', [1800, 1950], 'f', 'baja', 'sari-falda choli sari-pallu sandalias-cuero', { A: 'blanco-lino crudo gris-ceniza', B: 'crudo', C: 'plata', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'oliva canela bronce cobre' }),
+  A('corea-mayor', 'Anciano coreano', 'asia-este', [1700, 1950], 'm', 'baja', 'hanbok-jeogori hanbok-baji zapatos-tela', { A: 'blanco-lino crema gris-ceniza', B: BL, C: 'indigo-profundo', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'barba-corta bigote ninguna', pieles: 'clara clara-calida oliva-clara' }),
+  A('corea-mayora', 'Anciana coreana', 'asia-este', [1700, 1950], 'f', 'baja', 'hanbok-jeogori hanbok-chima zapatos-tela', { A: 'gris-ceniza crema verde-agua', B: BL, C: 'indigo-profundo', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'clara clara-calida oliva-clara' }),
+  A('japon-mayor', 'Anciano japonés', 'asia-este', [1700, 1950], 'm', 'baja', 'yukata obi geta', { A: 'indigo gris-ceniza', B: BL, C: 'indigo-profundo', D: 'plata' }, { ...base, peinados: 'corto rapado', barbas: 'bigote ninguna', pieles: 'clara clara-calida oliva-clara' }),
+  A('japon-mayora', 'Anciana japonesa', 'asia-este', [1700, 1950], 'f', 'baja', 'kimono obi geta', { A: 'indigo gris-ceniza azul-plomo', B: BL, C: 'indigo-profundo', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'clara clara-calida oliva-clara' }),
+  A('andes-mayor', 'Anciano andino', 'andes', [1550, 1950], 'm', 'baja', 'camisa-rotos pantalon-recto poncho-andino sandalias-cuero', { A: 'lana-parda alpaca-cafe gris-ceniza', B: 'lana-clara', C: 'rojo-cochinilla', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'ninguna bigote', tocados: 'gorro-lana sombrero-bombin-andino', pieles: OSCURA }),
+  A('andes-mayora', 'Anciana andina', 'andes', [1550, 1950], 'f', 'baja', 'blusa-campesina pollera lliclla sandalias-cuero', { A: 'rojo-cochinilla azul-andino lana-parda', B: 'lana-clara', C: 'rojo-cochinilla', D: 'plata' }, { ...base, peinados: 'trenzas-dos recogido', barbas: SIN_BARBA, tocados: 'sombrero-bombin-andino ninguno', pieles: OSCURA }),
+  A('africa-oeste-mayor', 'Anciano de África occidental', 'africa-oeste', [1800, 1980], 'm', 'baja', 'boubou sirwal sandalias-cuero', { A: 'blanco-lino azul-ultramar crudo', B: BL, C: 'verde-hoja', D: 'oro' }, { ...base, peinados: 'rapado corto', barbas: 'bigote barba-corta ninguna', tocados: 'kufi ninguno', pieles: 'ebano-claro ebano ebano-profundo' }),
+  A('africa-oeste-mayora', 'Anciana de África occidental', 'africa-oeste', [1800, 1980], 'f', 'baja', 'wrap-top kanga sandalias-cuero', { A: 'azul-ultramar azafran rojo-cartamo', B: BL, C: 'verde-hoja', D: 'oro' }, { ...base, peinados: 'rapado trenzas-dos', barbas: SIN_BARBA, tocados: 'panuelo', pieles: 'ebano-claro ebano ebano-profundo' }),
+  A('norteamerica-mayor', 'Anciano de Estados Unidos o Canadá', 'norteamerica-moderna', [1850, 1980], 'm', 'baja', 'camisa-cuadros chaleco-lana pantalon-trabajo botas-trabajo', { A: 'gris-oscuro lana-parda azul-denim', B: 'gris-ceniza', C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: CON_BARBA, tocados: 'sombrero-ala-ancha ninguno', pieles: CLAROS }),
+  A('norteamerica-mayora', 'Anciana de Estados Unidos o Canadá', 'norteamerica-moderna', [1850, 1980], 'f', 'baja', 'vestido-calico chal-lana delantal-blanco zapatos-hebilla', { A: 'gris-oscuro azul-plomo lana-parda', B: BL, C: 'gris-ceniza', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: CLAROS }),
+  A('latinoamerica-mayor', 'Anciano latinoamericano', 'latinoamerica-moderna', [1850, 1980], 'm', 'baja', 'camisa-blanca chaleco-lana pantalon-vestir zapatos-vestir', { A: 'gris-oscuro lana-parda azul-marino', B: BL, C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto rapado', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('latinoamerica-mayora', 'Anciana latinoamericana', 'latinoamerica-moderna', [1850, 1980], 'f', 'baja', 'blusa-regional falda-larga rebozo zapatos-hebilla', { A: 'gris-oscuro lana-parda azul-marino', B: BL, C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'recogido trenza-una', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+];
+
+Object.assign(__e, { ATUENDOS_MAYORES });
+return __e;
+})();
+
 __m['datos/catalogo/atuendos/epocas'] = (() => {
 const __e = {};
 // Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,
@@ -1746,6 +1793,7 @@ const { ATUENDOS_MAS } = __m['datos/catalogo/atuendos/abrigo-gala-oficios'];
 const { ATUENDOS_MODA } = __m['datos/catalogo/atuendos/moda'];
 const { ATUENDOS_PUEBLOS } = __m['datos/catalogo/atuendos/pueblos'];
 const { ATUENDOS_INFANTILES } = __m['datos/catalogo/atuendos/infantiles'];
+const { ATUENDOS_MAYORES } = __m['datos/catalogo/atuendos/mayores'];
 const { ATUENDOS_EPOCAS } = __m['datos/catalogo/atuendos/epocas'];
 const { ATUENDOS_COBERTURA } = __m['datos/catalogo/atuendos/cobertura'];
 
@@ -1759,6 +1807,7 @@ const ATUENDOS = [
   ...ATUENDOS_MODA,
   ...ATUENDOS_PUEBLOS,
   ...ATUENDOS_INFANTILES,
+  ...ATUENDOS_MAYORES,
   ...ATUENDOS_EPOCAS,
   ...ATUENDOS_COBERTURA,
 ];
@@ -5730,9 +5779,13 @@ const INFANTIL_MAX = 12;
 
 const esInfantil = (a) => a.edades && a.edades[1] <= INFANTIL_MAX;
 
+const MAYOR_MIN = 65;
+
+const esMayor = (a) => a.edades && a.edades[0] >= MAYOR_MIN;
+
 /**
  * Atuendos que cumplen los filtros: { region, anio, sexo, clase, edad }. `excluirPrefijos` quita los atuendos cuyo id empieza con alguno de esos prefijos. Con `edad`: no salen los de adulto para un niño
- * ni los infantiles para un adulto, y hasta los 12 años se prefieren los infantiles si los hay.
+ * ni los infantiles ni los de mayores para un adulto; hasta los 12 años se prefieren los infantiles si los hay, y desde los 65 los de personas mayores.
  */
 function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad } = {}) {
   const rs = regiones ?? (region ? [region] : null);
@@ -5742,6 +5795,10 @@ function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sex
   if (edad !== undefined && edad !== null && edad <= INFANTIL_MAX) {
     const ninos = r.filter(esInfantil);
     if (ninos.length) return ninos;
+  }
+  if (edad !== undefined && edad !== null && edad >= MAYOR_MIN) {
+    const mayores = r.filter(esMayor);
+    if (mayores.length) return mayores;
   }
   return r;
 }
