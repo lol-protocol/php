@@ -21,7 +21,6 @@ fuera a propósito: con `letter-spacing` los navegadores las desactivan, y el ge
 """
 
 import gzip
-import io
 import json
 import sys
 import unicodedata
