@@ -231,7 +231,7 @@ ok() { # ok <descripción> <esperado> <obtenido>
 
 contiene() { # contiene <descripción> <texto buscado> <texto>
     TOTAL=$((TOTAL + 1))
-    if printf '%s' "$3" | grep -q -i -F -- "$2"; then
+    if grep -q -i -F -- "$2" <<<"$3"; then
         printf '  ok     %s\n' "$1"
     else
         printf '  FALLA  %s: no aparece [%s] en [%s]\n' "$1" "$2" "$(printf '%s' "$3" | head -c 200)"
@@ -241,7 +241,7 @@ contiene() { # contiene <descripción> <texto buscado> <texto>
 
 no_contiene() { # no_contiene <descripción> <texto> <texto donde no debe estar>
     TOTAL=$((TOTAL + 1))
-    if printf '%s' "$3" | grep -q -i -F -- "$2"; then
+    if grep -q -i -F -- "$2" <<<"$3"; then
         printf '  FALLA  %s: aparece [%s]\n' "$1" "$2"
         FALLOS=$((FALLOS + 1))
     else
@@ -318,11 +318,11 @@ contiene "una página con formulario sí abre sesión (secure)" 'secure' "$(cabe
 no_contiene "por HTTP plano la cookie no es secure" 'secure' "$(cabeceras "$H" "$HTTP/0/" -u "x:$TOKEN" | grep -i '^set-cookie')"
 
 echo "== El sitio de cada dominio"
-ok "genealogía: idioma por omisión" '<html lang="es">' "$(cuerpo "$H" "$HTTP/" | grep -o -m1 '<html[^>]*>')"
+ok "genealogía: idioma por omisión" '<html lang="es">' "$(grep -o -m1 '<html[^>]*>' <<<"$(cuerpo "$H" "$HTTP/")")"
 # Lo que está escrito en inglés lo declara; una página en español bajo eng. declara es y solo su encabezado va en inglés.
-ok "genealogía: subdominio eng., una página traducida" '<html lang="en">' "$(cuerpo "eng.$GENEALOGIA" "$HTTP/r/6128473105/" | grep -o -m1 '<html[^>]*>')"
-ok "genealogía: subdominio eng., una página en español" '<html lang="es">' "$(cuerpo "eng.$GENEALOGIA" "$HTTP/" | grep -o -m1 '<html[^>]*>')"
-ok "genealogía: subdominio eng., su encabezado" '<header lang="en">' "$(cuerpo "eng.$GENEALOGIA" "$HTTP/" | grep -o -m1 '<header[^>]*>')"
+ok "genealogía: subdominio eng., una página traducida" '<html lang="en">' "$(grep -o -m1 '<html[^>]*>' <<<"$(cuerpo "eng.$GENEALOGIA" "$HTTP/r/6128473105/")")"
+ok "genealogía: subdominio eng., una página en español" '<html lang="es">' "$(grep -o -m1 '<html[^>]*>' <<<"$(cuerpo "eng.$GENEALOGIA" "$HTTP/")")"
+ok "genealogía: subdominio eng., su encabezado" '<header lang="en">' "$(grep -o -m1 '<header[^>]*>' <<<"$(cuerpo "eng.$GENEALOGIA" "$HTTP/")")"
 ok "POS: /health" 200 "$(codigo "$POS" "$HTTP/health")"
 ok "POS: /" 200 "$(codigo "$POS" "$HTTP/")"
 ok "POS: /ready con sus migraciones" 200 "$(codigo "$POS" "$HTTP/ready")"
@@ -375,7 +375,8 @@ contiene "dice cuál es el problema, y no más" '"migrations":"pending"' "$(cuer
 no_contiene "no nombra la migración" '999_prueba' "$(cuerpo "$POS" "$HTTP/ready")"
 contiene "la razón queda en el log" '999_prueba_de_humo' "$(cat "$TRABAJO/log/app/app.log")"
 ok "las páginas siguen sirviéndose (/ready es una sonda, no un candado)" 200 "$(codigo "$POS" "$HTTP/")"
-(cd "$APP" && como_web php bin/migrate.php pos | grep -q '999_prueba_de_humo')
+MIGRADO=$(cd "$APP" && como_web php bin/migrate.php pos)
+grep -q '999_prueba_de_humo' <<<"$MIGRADO"
 ok "tras migrar vuelve a estar listo" 200 "$(codigo "$POS" "$HTTP/ready")"
 ok "genealogía no se enteró" 200 "$(codigo "$H" "$HTTP/ready")"
 
