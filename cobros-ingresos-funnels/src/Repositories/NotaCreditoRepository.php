@@ -6,6 +6,7 @@ namespace App\Repositories;
 
 use App\Nucleo\Database;
 use App\Vista\Paginacion;
+use Generator;
 use PDO;
 
 /**
@@ -100,6 +101,40 @@ final class NotaCreditoRepository
      */
     public function listado(string $estado, int $pagina = 1): array
     {
+        $consulta = $this->consultaDelListado($estado);
+
+        return Paginacion::consultar(
+            $this->db,
+            columnas: $consulta['columnas'],
+            desde: $consulta['desde'],
+            orden: $consulta['orden'],
+            params: [],
+            pagina: $pagina,
+            desdeDelConteo: $consulta['desdeDelConteo'],
+        );
+    }
+
+    /**
+     * TODAS las notas que listado() mostraria con ese estado (todas las paginas), de a una y en el
+     * mismo orden, para exportarlas: ver Paginacion::recorrer().
+     *
+     * @return Generator<int, array<string, mixed>>
+     */
+    public function exportar(string $estado): Generator
+    {
+        $consulta = $this->consultaDelListado($estado);
+
+        return Paginacion::recorrer($this->db, $consulta['columnas'], $consulta['desde'], $consulta['orden'], []);
+    }
+
+    /**
+     * La consulta del listado de notas, armada una sola vez para que la pagina que se ve y lo que se
+     * exporta no puedan discrepar en filtro ni en orden.
+     *
+     * @return array{columnas: string, desde: string, orden: string, desdeDelConteo: string}
+     */
+    private function consultaDelListado(string $estado): array
+    {
         $filtro = match ($estado) {
             'devueltas' => ' WHERE n.fecha_devolucion IS NOT NULL',
             'todas' => '',
@@ -107,16 +142,13 @@ final class NotaCreditoRepository
         };
         $pendientes = $estado !== 'devueltas' && $estado !== 'todas';
 
-        return Paginacion::consultar(
-            $this->db,
-            columnas: 'n.id, n.boleta_id, n.cliente_id, c.nombre AS cliente, n.monto, n.moneda_codigo,
+        return [
+            'columnas' => 'n.id, n.boleta_id, n.cliente_id, c.nombre AS cliente, n.monto, n.moneda_codigo,
                     n.fecha, n.motivo, n.fecha_devolucion',
-            desde: "notas_credito n JOIN clientes c ON c.id = n.cliente_id{$filtro}",
-            orden: $pendientes ? 'n.fecha ASC, n.id ASC' : 'n.fecha DESC, n.id DESC',
-            params: [],
-            pagina: $pagina,
-            desdeDelConteo: "notas_credito n{$filtro}",
-        );
+            'desde' => "notas_credito n JOIN clientes c ON c.id = n.cliente_id{$filtro}",
+            'orden' => $pendientes ? 'n.fecha ASC, n.id ASC' : 'n.fecha DESC, n.id DESC',
+            'desdeDelConteo' => "notas_credito n{$filtro}",
+        ];
     }
 
     public function porId(int $id): ?array

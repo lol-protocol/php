@@ -35,11 +35,12 @@ def construir_datos(anotada, completa, traducidos, lexico, referencias, evidenci
 
 
 def _exportes_de(datos):
-    """Los exportes de máquina (colores.jsonl, gazetteer, patrones de spaCy y léxico UD) por separado, ya calculados."""
-    filas_gazetteer = exportes.filas_gazetteer(datos)  # ordenarlas cuesta: una vez para el TSV, los patrones y el informe
-    return {"filas_gazetteer": filas_gazetteer, "jsonl": exportes.colores_jsonl(datos),
-            "tsv": exportes.gazetteer_tsv(datos, filas_gazetteer), "patrones": exportes.spacy_patrones(datos, filas_gazetteer),
-            "lexico_ud": exportes.lexico_ud(datos)}
+    """Los exportes de máquina (colores.jsonl, gazetteer, patrones de spaCy y léxico UD) por separado, ya calculados.
+
+    @deprecated desde el 20 dic 2026: nadie la llama; la reemplazó `exportes_de_maquina` de
+    `construccion_exportes.py`. Llamaba a `exportes` sin importarlo (NameError); ahora delega en esa.
+    """
+    return exportes_de_maquina(datos)
 
 
 def patron_del_readme(texto):

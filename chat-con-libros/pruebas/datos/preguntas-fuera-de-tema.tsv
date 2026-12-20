@@ -1,0 +1,16 @@
+# libro	pregunta que el libro no responde (con la mayoría de sus palabras ajenas al libro: el chat debe callar)
+# Sirven para vectores-libros.tsv (filas «silencio»): PHP y Java deben callar en las mismas. Ver Conversador::MIN_CONOCIDOS.
+datos/estaticos/ejemplos/muestra.txt	¿Quién ganó el mundial de fútbol en Rusia?
+datos/estaticos/ejemplos/muestra.txt	¿Cómo se instala un servidor de bases de datos?
+datos/estaticos/ejemplos/muestra-en.txt	Who won the football world cup in Russia?
+datos/estaticos/ejemplos/muestra-en.txt	How do I install a database server on Linux?
+datos/estaticos/ejemplos/muestra-fr.txt	Qui a gagné la coupe du monde de football ?
+datos/estaticos/ejemplos/muestra-pt.txt	Como se instala um servidor de banco de dados?
+datos/estaticos/ejemplos/muestra-it.txt	Come si installa un server di database?
+datos/estaticos/ejemplos/muestra-de.txt	Wer hat die Fußballweltmeisterschaft gewonnen?
+datos/estaticos/ejemplos/muestra.txt	¿Quién pintó la Mona Lisa en el reloj?
+datos/estaticos/ejemplos/muestra.txt	¿Cuántos planetas tiene el sistema solar de la carta?
+datos/estaticos/ejemplos/muestra-en.txt	Who painted the Mona Lisa about the clock?
+datos/estaticos/ejemplos/muestra-en.txt	How many planets are in the solar system of the letter?
+datos/estaticos/ejemplos/muestra-fr.txt	Qui a peint la Joconde avec la lettre ?
+datos/estaticos/ejemplos/muestra-pt.txt	Quem pintou a Mona Lisa com a carta?

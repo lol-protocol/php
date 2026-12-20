@@ -90,6 +90,10 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ✅ `02-PENDIENTES.md` · el pendiente sobre `pendientesDePurga()` ya estaba hecho (el script de purga ya dice cuántos
 	purgó, y la función tiene llamador en la app); pasa a «Ya resuelto» y el CSV de notas de crédito queda como el 7.
 - 🔎 Sin hallazgos de código: 1012 pruebas y PHPStan en PHP 8.3 y 8.5. Sin probar: Ubuntu 26.04 completo y un VPS real.
+- ✨ **CSV de notas de crédito** (`?page=notas-csv`): `CsvDeNotasDeCredito`, `NotasCreditoController::exportar()` y el enlace
+	«Exportar CSV» de la pantalla. Baja todas las notas del estado elegido, en el mismo orden que la pantalla (la consulta se
+	arma una vez en `NotaCreditoRepository::consultaDelListado()`); el monto va como número con los decimales de su moneda y un
+	motivo que empiece con `=` no se ejecuta como fórmula. Una prueba de más (1013).
 
 ## Partir la prueba más larga (19-dic-2026)
 - ♻️ `tests/Http/AltasEdicionesYAnulacionesTest.php` (1.206 líneas, 33 pruebas) se parte por tema en cinco clases: `AltasEnviosRepetidosTest`, `AltasMontosTest`, `AltasClientesTest`, `AltasPagosYBoletasTest` y `AltasAuditoriaYConfirmacionesTest`. Lo que compartían (el cliente 1 del seed y las boletas y pagos de prueba que se borran al terminar) va a `AltasTestCase`, que extiende `HttpTestCase`.

@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 namespace App\Support\Nucleo;
 
+use App\Support\Nucleo\Registro\Ajustes;
+use App\Support\Nucleo\Registro\Niveles;
+
 class Logger
 {
+    use Niveles;
+    use Ajustes;
+
     /** From the most to the least verbose: LOG_LEVEL keeps the entries at that level and above. */
     private const NIVELES = ['DEBUG' => 0, 'INFO' => 1, 'WARNING' => 2, 'ERROR' => 3, 'CRITICAL' => 4];
 
@@ -33,46 +39,6 @@ class Logger
             self::$instance = new self();
         }
         return self::$instance;
-    }
-
-    /**
-     * @param array<string, mixed> $context
-     */
-    public function debug(string $message, array $context = []): void
-    {
-        $this->log('DEBUG', $message, $context);
-    }
-
-    /**
-     * @param array<string, mixed> $context
-     */
-    public function info(string $message, array $context = []): void
-    {
-        $this->log('INFO', $message, $context);
-    }
-
-    /**
-     * @param array<string, mixed> $context
-     */
-    public function warning(string $message, array $context = []): void
-    {
-        $this->log('WARNING', $message, $context);
-    }
-
-    /**
-     * @param array<string, mixed> $context
-     */
-    public function error(string $message, array $context = []): void
-    {
-        $this->log('ERROR', $message, $context);
-    }
-
-    /**
-     * @param array<string, mixed> $context
-     */
-    public function critical(string $message, array $context = []): void
-    {
-        $this->log('CRITICAL', $message, $context);
     }
 
     /**
@@ -108,20 +74,5 @@ class Logger
 
         $this->batch = [];
         $this->lastFlush = microtime(true);
-    }
-
-    public function setBatchSize(int $size): void
-    {
-        $this->batchSize = max(1, $size);
-    }
-
-    public function setFlushInterval(float $seconds): void
-    {
-        $this->flushInterval = max(0.1, $seconds);
-    }
-
-    public function getLogFile(): string
-    {
-        return $this->logFile;
     }
 }

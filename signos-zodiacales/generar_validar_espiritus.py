@@ -75,13 +75,15 @@ def validar_anio_nuevo(fechas):
         anios = sorted(int(a) for a in fechas)
     except ValueError:
         return ["anio-nuevo-lunar: hay un año que no es un número"]
+    if not anios:
+        return ["anio-nuevo-lunar: no tiene ningún año"]
     if anios != list(range(anios[0], anios[-1] + 1)):
         errores.append("anio-nuevo-lunar: faltan años en el medio")
     anterior = None
     for anio in anios:
         try:
             dia = datetime.date.fromisoformat(fechas[str(anio)])
-        except ValueError:
+        except (TypeError, ValueError):
             errores.append(f"anio-nuevo-lunar/{anio}: la fecha no es AAAA-MM-DD")
             continue
         if not (dia.year == anio and datetime.date(anio, 1, 21) <= dia <= datetime.date(anio, 2, 20)):

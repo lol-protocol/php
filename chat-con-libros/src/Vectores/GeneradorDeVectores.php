@@ -91,6 +91,16 @@ final class GeneradorDeVectores
             $mejor = $indice->buscar($sinonimos->expandir($idioma->terminos($pregunta)), 1)[0];
             $salida[] = sprintf("pregunta\t%s\t%s\t%d\t%.6f", $ruta, $pregunta, $mejor['pasaje'], $mejor['puntaje']);
         }
+        // Las preguntas fuera de tema: si el chat calla (1) o cita algo (0). Las acertadas de arriba, además, no deben callar.
+        $conversadores = [];
+        $filasSilencio = array_merge(
+            array_map(static fn (array $f): array => [$f[0], $f[1]], Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv")),
+            Lineas::filasDelArchivo("$raiz/pruebas/datos/preguntas-fuera-de-tema.tsv"),
+        );
+        foreach ($filasSilencio as [$ruta, $pregunta]) {
+            $conversadores[$ruta] ??= Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+            $salida[] = sprintf("silencio\t%s\t%s\t%d", $ruta, $pregunta, (int) ($conversadores[$ruta]->pasajesPara($pregunta, 2) === []));
+        }
         return self::tsv($salida);
     }
 

@@ -72,3 +72,81 @@ pregunta	datos/estaticos/ejemplos/muestra-ja.txt	トマスは水を見て何を�
 pregunta	datos/estaticos/ejemplos/muestra-ja.txt	喫茶店で誰がトマスを待っていましたか？	7	0.432113
 pregunta	datos/estaticos/ejemplos/muestra-ja.txt	旅はどうでしたか？	6	0.152201
 pregunta	datos/estaticos/ejemplos/muestra-ja.txt	誰が病気でしたか？	4	0.227641
+silencio	datos/estaticos/ejemplos/muestra-en.txt	What did the letter say?	0
+silencio	datos/estaticos/ejemplos/muestra-en.txt	Why did the clock stop?	0
+silencio	datos/estaticos/ejemplos/muestra-en.txt	What was the rain like?	0
+silencio	datos/estaticos/ejemplos/muestra-en.txt	Where was the quay?	0
+silencio	datos/estaticos/ejemplos/muestra-en.txt	What did Tomás feel when he looked at the water?	0
+silencio	datos/estaticos/ejemplos/muestra-en.txt	Who was waiting for Tomás in the café?	0
+silencio	datos/estaticos/ejemplos/muestra-en.txt	How was the journey?	0
+silencio	datos/estaticos/ejemplos/muestra-en.txt	Who was ill?	0
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Que disait la lettre ?	0
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Pourquoi l'horloge s'arrêtait-elle ?	0
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Comment était la pluie ?	0
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Où se trouvait le quai ?	0
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Qu'a ressenti Tomás en regardant l'eau ?	0
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Qui attendait Tomás au café ?	0
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Comment s'est passé le voyage ?	0
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Qui était malade ?	0
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	O que dizia a carta?	0
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	Porque é que o relógio parava?	0
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	Como era a chuva?	0
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	Onde ficava o cais?	0
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	O que sentiu Tomás ao olhar para a água?	0
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	Quem esperava Tomás no café?	0
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	Como foi a viagem?	0
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	Quem estava doente?	0
+silencio	datos/estaticos/ejemplos/muestra-it.txt	Cosa diceva la lettera?	0
+silencio	datos/estaticos/ejemplos/muestra-it.txt	Perché l'orologio si fermava?	0
+silencio	datos/estaticos/ejemplos/muestra-it.txt	Com'era la pioggia?	0
+silencio	datos/estaticos/ejemplos/muestra-it.txt	Dov'era il molo?	0
+silencio	datos/estaticos/ejemplos/muestra-it.txt	Cosa sentì Tomás guardando l'acqua?	0
+silencio	datos/estaticos/ejemplos/muestra-it.txt	Chi aspettava Tomás nel caffè?	0
+silencio	datos/estaticos/ejemplos/muestra-it.txt	Com'è stato il viaggio?	0
+silencio	datos/estaticos/ejemplos/muestra-it.txt	Chi era malata?	0
+silencio	datos/estaticos/ejemplos/muestra-de.txt	Was stand in dem Brief?	0
+silencio	datos/estaticos/ejemplos/muestra-de.txt	Warum blieb die Uhr stehen?	0
+silencio	datos/estaticos/ejemplos/muestra-de.txt	Wie war der Regen?	0
+silencio	datos/estaticos/ejemplos/muestra-de.txt	Wo war der Kai?	0
+silencio	datos/estaticos/ejemplos/muestra-de.txt	Was fühlte Tomás, als er auf das Wasser sah?	0
+silencio	datos/estaticos/ejemplos/muestra-de.txt	Wer wartete im Café auf Tomás?	0
+silencio	datos/estaticos/ejemplos/muestra-de.txt	Wie war die Reise?	0
+silencio	datos/estaticos/ejemplos/muestra-de.txt	Wer war krank?	0
+silencio	datos/estaticos/ejemplos/muestra-ru.txt	Что говорилось в письме?	0
+silencio	datos/estaticos/ejemplos/muestra-ru.txt	Почему часы останавливались?	0
+silencio	datos/estaticos/ejemplos/muestra-ru.txt	Какой был дождь?	0
+silencio	datos/estaticos/ejemplos/muestra-ru.txt	Где находился причал?	0
+silencio	datos/estaticos/ejemplos/muestra-ru.txt	Что почувствовал Томас, глядя на воду?	0
+silencio	datos/estaticos/ejemplos/muestra-ru.txt	Кто ждал Томаса в кафе?	0
+silencio	datos/estaticos/ejemplos/muestra-ru.txt	Как прошла дорога?	0
+silencio	datos/estaticos/ejemplos/muestra-ru.txt	Кто был болен?	0
+silencio	datos/estaticos/ejemplos/muestra-zh.txt	信上说了什么？	0
+silencio	datos/estaticos/ejemplos/muestra-zh.txt	钟为什么会停下来？	0
+silencio	datos/estaticos/ejemplos/muestra-zh.txt	雨是什么样的？	0
+silencio	datos/estaticos/ejemplos/muestra-zh.txt	码头在哪里？	0
+silencio	datos/estaticos/ejemplos/muestra-zh.txt	托马斯望着海水时有什么感觉？	0
+silencio	datos/estaticos/ejemplos/muestra-zh.txt	谁在咖啡馆等托马斯？	0
+silencio	datos/estaticos/ejemplos/muestra-zh.txt	旅程怎么样？	0
+silencio	datos/estaticos/ejemplos/muestra-zh.txt	谁病了？	0
+silencio	datos/estaticos/ejemplos/muestra-ja.txt	手紙には何が書いてありましたか？	0
+silencio	datos/estaticos/ejemplos/muestra-ja.txt	時計はなぜ止まったのですか？	0
+silencio	datos/estaticos/ejemplos/muestra-ja.txt	雨はどんなでしたか？	0
+silencio	datos/estaticos/ejemplos/muestra-ja.txt	桟橋はどこにありましたか？	0
+silencio	datos/estaticos/ejemplos/muestra-ja.txt	トマスは水を見て何を感じましたか？	0
+silencio	datos/estaticos/ejemplos/muestra-ja.txt	喫茶店で誰がトマスを待っていましたか？	0
+silencio	datos/estaticos/ejemplos/muestra-ja.txt	旅はどうでしたか？	0
+silencio	datos/estaticos/ejemplos/muestra-ja.txt	誰が病気でしたか？	0
+silencio	datos/estaticos/ejemplos/muestra.txt	¿Quién ganó el mundial de fútbol en Rusia?	1
+silencio	datos/estaticos/ejemplos/muestra.txt	¿Cómo se instala un servidor de bases de datos?	1
+silencio	datos/estaticos/ejemplos/muestra-en.txt	Who won the football world cup in Russia?	1
+silencio	datos/estaticos/ejemplos/muestra-en.txt	How do I install a database server on Linux?	1
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Qui a gagné la coupe du monde de football ?	1
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	Como se instala um servidor de banco de dados?	1
+silencio	datos/estaticos/ejemplos/muestra-it.txt	Come si installa un server di database?	1
+silencio	datos/estaticos/ejemplos/muestra-de.txt	Wer hat die Fußballweltmeisterschaft gewonnen?	1
+silencio	datos/estaticos/ejemplos/muestra.txt	¿Quién pintó la Mona Lisa en el reloj?	1
+silencio	datos/estaticos/ejemplos/muestra.txt	¿Cuántos planetas tiene el sistema solar de la carta?	1
+silencio	datos/estaticos/ejemplos/muestra-en.txt	Who painted the Mona Lisa about the clock?	1
+silencio	datos/estaticos/ejemplos/muestra-en.txt	How many planets are in the solar system of the letter?	1
+silencio	datos/estaticos/ejemplos/muestra-fr.txt	Qui a peint la Joconde avec la lettre ?	1
+silencio	datos/estaticos/ejemplos/muestra-pt.txt	Quem pintou a Mona Lisa com a carta?	1
