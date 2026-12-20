@@ -9,7 +9,9 @@ Uso (desde esta carpeta):
 
 El corpus no se guarda en el repositorio: el de español pesa 53 MB. Se baja con git
 (github.com) en la versión fijada en etiquetador/idiomas.py y cada archivo se compara con
-fuentes.sha256; si alguno no coincide, el script sale con 1. Licencia de cada corpus: en
+fuentes.sha256; si alguno no coincide, el script sale con 1. Si el idioma trae otros treebanks
+(`extra` en idiomas.py: los de ficción de inglés y portugués), cada uno queda en una subcarpeta
+con su nombre (`<destino>/UD_Portuguese-Alienista/`) y se comprueba igual. Licencia de cada corpus: en
 idiomas.md (la del español, CC BY 4.0, también en README.md, «Corpus y licencia»).
 
 Solo biblioteca estándar y git.
@@ -68,21 +70,42 @@ def comprobar(destino, manifiesto=MANIFIESTO, archivos=ARCHIVOS):
     return errores
 
 
-def bajar(destino, idioma=None):
-    idioma = idioma or IDIOMAS["spa"]
+def carpeta_extra(destino, treebank):
+    """Dónde queda un treebank extra de un idioma dentro de la carpeta del corpus."""
+    return Path(destino) / treebank.corpus
+
+
+def _clonar(destino, fuente):
+    """Clona `fuente` (Idioma o Treebank) en `destino`, en su versión, y comprueba el commit."""
     destino = Path(destino)
-    if (destino / idioma.archivos[0]).is_file():
+    if (destino / fuente.archivos[0]).is_file():
         return
     destino.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
-        ["git", "clone", "--quiet", "--depth", "1", "--branch", idioma.version, idioma.repositorio, str(destino)],
+        ["git", "clone", "--quiet", "--depth", "1", "--branch", fuente.version, fuente.repositorio, str(destino)],
         check=True,
     )
     commit = subprocess.run(
         ["git", "-C", str(destino), "rev-parse", "HEAD"], check=True, capture_output=True, text=True
     ).stdout.strip()
-    if commit != idioma.commit:
-        sys.exit(f"La etiqueta {idioma.version} apunta a {commit}, no a {idioma.commit}: revisa la versión antes de seguir.")
+    if commit != fuente.commit:
+        sys.exit(f"{fuente.corpus}: la etiqueta {fuente.version} apunta a {commit}, no a {fuente.commit}: "
+                 "revisa la versión antes de seguir.")
+
+
+def bajar(destino, idioma=None):
+    idioma = idioma or IDIOMAS["spa"]
+    _clonar(destino, idioma)
+    for treebank in idioma.extra:
+        _clonar(carpeta_extra(destino, treebank), treebank)
+
+
+def comprobar_idioma(destino, idioma, manifiesto=MANIFIESTO):
+    """Errores del corpus principal del idioma y de sus treebanks extra (vacía si todo coincide)."""
+    errores = comprobar(destino, manifiesto, idioma.archivos)
+    for treebank in idioma.extra:
+        errores += comprobar(carpeta_extra(destino, treebank), manifiesto, treebank.archivos)
+    return errores
 
 
 def escribir_manifiesto(destino, idioma, manifiesto=MANIFIESTO):
@@ -98,10 +121,11 @@ def escribir_manifiesto(destino, idioma, manifiesto=MANIFIESTO):
             general.append(linea)
         elif linea.strip():
             bloques[actual].append(linea)
-    bloques[idioma.corpus] = [
-        f"# {idioma.corpus}, versión {idioma.version} (commit {idioma.commit}), {idioma.licencia}."
-    ] + [f"{sha256(Path(destino) / n)}  {n}" for n in sorted(idioma.archivos)]
-    orden = [i.corpus for i in IDIOMAS.values() if i.corpus in bloques]
+    for fuente, carpeta in [(idioma, Path(destino))] + [(t, carpeta_extra(destino, t)) for t in idioma.extra]:
+        bloques[fuente.corpus] = [
+            f"# {fuente.corpus}, versión {fuente.version} (commit {fuente.commit}), {fuente.licencia}."
+        ] + [f"{sha256(carpeta / n)}  {n}" for n in sorted(fuente.archivos)]
+    orden = [c for i in IDIOMAS.values() for c in [i.corpus] + [t.corpus for t in i.extra] if c in bloques]
     salida = general + [l for corpus in orden for l in bloques[corpus]]
     Path(manifiesto).write_text("\n".join(salida) + "\n", encoding="utf-8")
 
@@ -118,11 +142,13 @@ def main(argv=None):
         escribir_manifiesto(args.destino, idioma)
         print(f"fuentes.sha256: {idioma.corpus} {idioma.version} reescrito")
         return 0
-    errores = comprobar(args.destino, archivos=idioma.archivos)
+    errores = comprobar_idioma(args.destino, idioma)
     for e in errores:
         print("ERROR:", e, file=sys.stderr)
     if not errores:
         print(f"Corpus {idioma.corpus} {idioma.version} en {args.destino}: los {len(idioma.archivos)} archivos coinciden con fuentes.sha256.")
+        for t in idioma.extra:
+            print(f"  y {t.corpus} {t.version} en {carpeta_extra(args.destino, t)}: {len(t.archivos)} archivo(s), también.")
     return 1 if errores else 0
 
 

@@ -53,7 +53,9 @@ jobs:
 
   # Con el corpus real de cada idioma (fijado por versión y SHA-256, ver etiquetador-pos/idiomas.md):
   # que el modelo guardado sea el que sale de entrenar (entre 20 s y un minuto por idioma), que
-  # su informe esté al día y que la precisión no baje del mínimo del idioma.
+  # su informe esté al día y que la precisión no baje del mínimo del idioma. Y lo mismo en texto
+  # literario (evaluar_literario.py): en inglés y portugués con los treebanks de ficción que baja
+  # descargar_corpus.py junto con el corpus; en los demás, con oro/.
   corpus:
     name: "etiquetador-pos: modelo y evaluación al día (${{ matrix.idioma }})"
     runs-on: ubuntu-24.04
@@ -64,14 +66,19 @@ jobs:
       matrix:
         include:
           - idioma: spa
+            minimo_literario: "93"
             minimo: "97.5"
           - idioma: eng
+            minimo_literario: "95.5"
             minimo: "94"
           - idioma: fra
+            minimo_literario: "95"
             minimo: "96.5"
           - idioma: por
+            minimo_literario: "92"
             minimo: "95.5"
           - idioma: deu
+            minimo_literario: "93"
             minimo: "93.5"
 
     steps:
@@ -89,3 +96,7 @@ jobs:
       - name: Evaluación al día y precisión mínima
         working-directory: etiquetador-pos
         run: python3 evaluar.py --idioma "${{ matrix.idioma }}" --corpus "$RUNNER_TEMP/corpus" --comprobar --minimo "${{ matrix.minimo }}"
+
+      - name: Texto literario al día y precisión mínima
+        working-directory: etiquetador-pos
+        run: python3 evaluar_literario.py --idioma "${{ matrix.idioma }}" --corpus "$RUNNER_TEMP/corpus" --comprobar --minimo "${{ matrix.minimo_literario }}"
