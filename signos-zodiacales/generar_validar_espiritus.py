@@ -3,7 +3,6 @@ import datetime
 import re
 import zodiaco
 from generar_constantes import TERMINOS_DE_ESPIRITUS, TERMINOS_DE_NUMEROLOGIA
-from generar_fichas_base import anios
 from generar_validar_base import _errores_de_ficha, _errores_de_glosario, _errores_de_terminos
 
 
