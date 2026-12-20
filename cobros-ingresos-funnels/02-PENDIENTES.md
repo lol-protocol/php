@@ -22,11 +22,8 @@ Ordenados por prioridad. Los LOC son estimaciones gruesas, no medidas sobre el c
 6. 📜 **Texto original del banco central de Zimbabue** para la equivalencia ZWL → ZWG (2.498,7242): hoy está
 	confirmada por avisos de la Bolsa de Valores de Zimbabue, no por el texto del banco. ~5 LOC de README.
 
-## 🟢 Baja
-7. 📤 **Exportar a CSV las notas de crédito.** Ya exportan cobros, cobranza, flujo de caja, pagos, funnel, cohortes y
-	tasas (`?page=...-csv`); las notas no. ~60–80 LOC con prueba y README.
-
 ## ✅ Ya resuelto (para no repetirlo)
+- Exportar a CSV las notas de crédito (`?page=notas-csv`, `CsvDeNotasDeCredito`): baja todas las del estado elegido.
 - `bin/purgar_anonimizados.php` ya dice cuántos clientes purgó (lo que devuelve `purgarVencidos()`), y
 	`pendientesDePurga()` tiene su llamador en la app (`EstadoDelSistema`, la fila «Anonimizados» de `bin/estado.php`): no hay
 	nada que cambiar ni que marcar `@deprecated`.

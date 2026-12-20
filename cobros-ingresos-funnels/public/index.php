@@ -61,6 +61,7 @@ $paginas = [
     'pago-editar' => fn () => (new PagosController())->editar(),
     'pago-anular' => fn () => (new PagosController())->anular(),
     'notas' => fn () => (new NotasCreditoController())->index(),
+    'notas-csv' => fn () => (new NotasCreditoController())->exportar(),
     'nota-devolver' => fn () => (new NotasCreditoController())->devolver(),
     'funnel' => fn () => (new FunnelController())->index(),
     'funnel-csv' => fn () => (new FunnelController())->exportar(),
