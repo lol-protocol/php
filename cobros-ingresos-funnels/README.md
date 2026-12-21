@@ -746,6 +746,8 @@ src/
   Tasas/                las tasas de cambio reales: RespuestaDeTasas lee el JSON
                         de una fuente, DescargaDeTasas lo baja (solo https, sin
                         redirecciones) y ActualizadorDeTasas valida y guarda (con
+                        ComprobacionDeLaFuente, que mira que la fuente alcance, TasaPropuesta, que
+                        compara cada tasa con la actual, AuditoriaDeTasas, el texto de la auditoría,
                         MonedasReemplazadas, que deriva las monedas que otra reemplazó, y
                         ReexpresionDeTasas, que vuelve a expresar con la primera tasa real las
                         filas grabadas con la de ejemplo);
