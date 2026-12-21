@@ -105,10 +105,10 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
     {
         $this->ensureConnection();
 
-        $stmt = $this->pdo->prepare($this->insertSql());
+        $stmt = $this->connection()->prepare($this->insertSql());
         $stmt->execute($this->insertParams($entry));
 
-        return $this->validateInsertId($this->pdo->lastInsertId());
+        return $this->validateInsertId($this->connection()->lastInsertId());
     }
 
     /** @param array<PhoneDirectoryEntry> $entries */
@@ -140,8 +140,8 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
         $this->ensureConnection();
 
         return $this->queryShown(
-            $this->dialect->containsCondition('full_name_folded', ':name'),
-            [':name' => $this->dialect->containsValue($this->fold($name))],
+            $this->dialect()->containsCondition('full_name_folded', ':name'),
+            [':name' => $this->dialect()->containsValue($this->fold($name))],
             'full_name',
             $limit,
             $offset
@@ -154,8 +154,8 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
         $this->ensureConnection();
 
         return $this->queryShown(
-            $this->dialect->containsCondition('street_folded', ':street'),
-            [':street' => $this->dialect->containsValue($this->fold($street))],
+            $this->dialect()->containsCondition('street_folded', ':street'),
+            [':street' => $this->dialect()->containsValue($this->fold($street))],
             'street, full_name',
             $limit,
             $offset
@@ -227,7 +227,7 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
         WHERE id = :id
         SQL;
 
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->connection()->prepare($sql);
         $stmt->execute($this->entryParams($entry) + [':id' => $entry->getId()]);
 
         return $stmt->rowCount() > 0;

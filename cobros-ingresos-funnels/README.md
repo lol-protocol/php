@@ -701,7 +701,7 @@ src/
                       login (ver `_Garbage/README.md`).
   Operaciones/        lo que un controlador hace bajo candado y en una transacción:
                       registrar, editar y anular un pago (`RegistroDePago`, `EdicionDePago`,
-                      `AnulacionDePago`), editar y anular una boleta (`EdicionDeBoleta`,
+                      `AnulacionDePago`), dar de alta, editar y anular una boleta (`AltaDeBoleta`, `EdicionDeBoleta`,
                       `AnulacionDeBoleta`, con su nota de crédito), dar de alta a un cliente y corregir su rango
                       (`AltaDeCliente`, `CorreccionDeRango`). El controlador lee la
                       petición y muestra el resultado; cada operación devuelve el mensaje
@@ -746,6 +746,8 @@ src/
   Tasas/                las tasas de cambio reales: RespuestaDeTasas lee el JSON
                         de una fuente, DescargaDeTasas lo baja (solo https, sin
                         redirecciones) y ActualizadorDeTasas valida y guarda (con
+                        ComprobacionDeLaFuente, que mira que la fuente alcance, TasaPropuesta, que
+                        compara cada tasa con la actual, AuditoriaDeTasas, el texto de la auditoría,
                         MonedasReemplazadas, que deriva las monedas que otra reemplazó, y
                         ReexpresionDeTasas, que vuelve a expresar con la primera tasa real las
                         filas grabadas con la de ejemplo);

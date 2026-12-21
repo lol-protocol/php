@@ -36,7 +36,7 @@ final class BusinessTypeDetector
         $line = preg_replace('/\b(\p{L})\.(?=\p{L}\b)/u', '$1', $line) ?? $line;
 
         $pattern = $this->pattern($language);
-        if (preg_match($pattern, $line, $matches)) {
+        if ($pattern !== null && preg_match($pattern, $line, $matches)) {
             return mb_strtolower($matches[1], 'UTF-8');
         }
 

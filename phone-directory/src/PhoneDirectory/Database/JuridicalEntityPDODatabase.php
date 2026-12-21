@@ -91,10 +91,10 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
     {
         $this->ensureConnection();
 
-        $stmt = $this->pdo->prepare($this->insertSql());
+        $stmt = $this->connection()->prepare($this->insertSql());
         $stmt->execute($this->insertParams($entity));
 
-        return $this->validateInsertId($this->pdo->lastInsertId());
+        return $this->validateInsertId($this->connection()->lastInsertId());
     }
 
     /** @param array<JuridicalEntity> $entities */
@@ -121,8 +121,8 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         $this->ensureConnection();
 
         return $this->queryShown(
-            $this->dialect->containsCondition('business_name_folded', ':name'),
-            [':name' => $this->dialect->containsValue($this->fold($name))],
+            $this->dialect()->containsCondition('business_name_folded', ':name'),
+            [':name' => $this->dialect()->containsValue($this->fold($name))],
             'business_name',
             $limit,
             $offset
@@ -135,8 +135,8 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         $this->ensureConnection();
 
         return $this->queryShown(
-            $this->dialect->containsCondition('street_folded', ':street'),
-            [':street' => $this->dialect->containsValue($this->fold($street))],
+            $this->dialect()->containsCondition('street_folded', ':street'),
+            [':street' => $this->dialect()->containsValue($this->fold($street))],
             'street, business_name',
             $limit,
             $offset
@@ -152,7 +152,7 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
 
         // A number is reused from one edition to the next: the first row may be hidden and a later one shown.
         $this->ensureConnection();
-        $stmt = $this->pdo->prepare('SELECT * FROM juridical_entities WHERE phone_number = :phone ORDER BY id');
+        $stmt = $this->connection()->prepare('SELECT * FROM juridical_entities WHERE phone_number = :phone ORDER BY id');
         $stmt->execute([':phone' => $phone]);
 
         return $this->shown($stmt->fetchAll(\PDO::FETCH_ASSOC))[0] ?? null;
@@ -164,8 +164,8 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         $this->ensureConnection();
 
         return $this->queryShown(
-            $this->dialect->containsCondition('business_type', ':type'),
-            [':type' => $this->dialect->containsValue($type)],
+            $this->dialect()->containsCondition('business_type', ':type'),
+            [':type' => $this->dialect()->containsValue($type)],
             'business_name',
             $limit,
             $offset
@@ -192,7 +192,7 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         WHERE id = :id
         SQL;
 
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->connection()->prepare($sql);
         $stmt->execute($this->entityParams($entity) + [':id' => $entity->getId()]);
 
         return $stmt->rowCount() > 0;

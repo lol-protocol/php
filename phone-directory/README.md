@@ -504,7 +504,7 @@ PHONEDIR_MYSQL_USER=usuario PHONEDIR_MYSQL_PASSWORD=contraseña \
 ./vendor/bin/phpunit
 ```
 
-El análisis estático (PHPStan, nivel 6; configuración en `phpstan.neon.dist`) también lo corre la CI, en PHP 8.1 a 8.4:
+El análisis estático (PHPStan, nivel 8; configuración en `phpstan.neon.dist`) también lo corre la CI, en PHP 8.1 a 8.4:
 
 ```bash
 phpstan analyse

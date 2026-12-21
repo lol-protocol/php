@@ -84,7 +84,30 @@ class MultiLanguagePhoneDirectoryParser
         $language ??= $this->languages->detect(LineReader::read($filePath));
         $this->assertSupported($language);
 
-        return self::inBatches($this->streamLines(LineReader::read($filePath), $language), $batchSize);
+        return $this->parsedBatches($this->streamLines(LineReader::read($filePath), $language), $batchSize);
+    }
+
+    /**
+     * Lo que hace inBatches(), con el tipo escrito: PHPStan junta las dos formas de ParsedEntry al inferir la
+     * plantilla de inBatches() y pierde 'natural' y 'juridical'.
+     *
+     * @param \Generator<int, ParsedEntry> $entries
+     * @return \Generator<int, list<ParsedEntry>>
+     */
+    private function parsedBatches(\Generator $entries, int $batchSize): \Generator
+    {
+        $batch = [];
+        foreach ($entries as $entry) {
+            $batch[] = $entry;
+            if (count($batch) >= $batchSize) {
+                yield $batch;
+                $batch = [];
+            }
+        }
+
+        if ($batch !== []) {
+            yield $batch;
+        }
     }
 
     /**

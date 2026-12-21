@@ -86,7 +86,7 @@ final class SingleLineEntrySplitter
             return $name;
         }
 
-        $words = preg_split('/\s+/u', $name, -1, PREG_SPLIT_NO_EMPTY);
+        $words = preg_split('/\s+/u', $name, -1, PREG_SPLIT_NO_EMPTY) ?: [];
         if (count($words) <= $surnameWordCount) {
             return $name;
         }

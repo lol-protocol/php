@@ -101,7 +101,7 @@ class PersonName
     /** @return list<string> */
     private function splitWords(string $text): array
     {
-        return preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY);
+        return preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY) ?: [];
     }
 
     private function normalizeTitleToken(string $word): string
