@@ -29,11 +29,42 @@ declare(strict_types=1);
  * The database comes from DB_DSN_GENEALOGY (or .env), as for the web app.
  */
 
+use App\Cli\Persona\Argumentos;
+use App\Cli\Persona\Consultar;
+use App\Cli\Persona\Corregir;
+use App\Cli\Persona\Entrega;
+use App\Cli\Persona\Suprimir;
+use App\Repositories\Genealogy\SupresionRepository;
+use App\Support\Datos\Database;
 use App\Support\Nucleo\Config;
-use App\Support\Operacion\PersonaCli;
 
 require __DIR__ . '/../vendor/autoload.php';
 
 Config::load();
 
-exit((new PersonaCli())->ejecutar($argv));
+$argumentos = Argumentos::leer($argv);
+if (is_string($argumentos)) {
+    fwrite(STDERR, $argumentos);
+    exit(2);
+}
+
+try {
+    $db = Database::forSite('genealogy');
+    $repo = new SupresionRepository($db);
+
+    exit(match ($argumentos->orden) {
+        'acceso' => Consultar::acceso($repo, $argumentos),
+        'resumen' => Consultar::resumen($repo, $argumentos),
+        'suprimir' => Suprimir::suprimir($db, $repo, $argumentos),
+        'reaplicar' => Suprimir::reaplicar($repo, $argumentos),
+        'rectificar' => Corregir::rectificar($db, $argumentos),
+        'rectificacion' => Corregir::rectificacion($repo, $argumentos),
+        default => Entrega::ejecutar($db, $argumentos),
+    });
+} catch (\DomainException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+} catch (\PDOException) {
+    fwrite(STDERR, "No se pudo leer la base (¿falta correr bin/migrate.php genealogy?).\n");
+    exit(2);
+}

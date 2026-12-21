@@ -73,3 +73,8 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `CopiasTest` (518) → `CopiasTest`, `CopiasPostgresTest`, `CopiasCifradasTest` y `CopiasVigilarYVerificarTest`, sobre `Tests\Support\PruebaDeCopias`.
 - ♻️ `DatabaseTest` (449) → `DatabaseTest`, `DatabaseTransaccionesTest` y `DatabaseSqliteFuncionesTest`, sobre `Tests\Support\PruebaDeDatabase`.
 - 🧪 Las mismas 1.392 pruebas de toda la suite antes y después (`phpunit --list-tests`).
+
+## 🧱 bin/persona.php como los otros tres scripts (ronda 7)
+- ♻️ Las órdenes de `bin/persona.php` pasan de `App\Support\Operacion\PersonaCli` (262 líneas) a `src/Cli/Persona/`, un archivo por tema como `PedidosRetiro`, `Respaldo` y `Solicitudes`: `Argumentos` (leer y comprobar la línea, con el texto de uso), `Consultar` (acceso y resumen), `Suprimir` (suprimir y reaplicar), `Corregir` (rectificar y rectificacion) y `Entrega`. El script reparte la orden, como `bin/solicitudes.php`. Mismos mensajes, misma salida estándar y de error, mismos códigos de salida.
+- ➖ `PersonaCli` queda marcada `@deprecated` donde estaba: ya nadie la usa, y el código sin uso no se borra.
+- 🧪 `PersonaCliTest` (19 pruebas, corre el script de verdad) pasa sin cambios; la suite entera, 1.390 pruebas con 6 omitidas como antes, y PHPStan 2.1.56 sin errores.
