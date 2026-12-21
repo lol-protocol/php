@@ -40,6 +40,7 @@ final class EsquemaDelSitioTest extends TestCase
     private const MIGRACIONES_DEL_SITIO = [
         __DIR__ . '/../../url-routing/database/genealogy/migrations/016_exclusion.sql',
         __DIR__ . '/../../url-routing/database/genealogy/migrations/017_exclusion_evento.sql',
+        __DIR__ . '/../../url-routing/database/genealogy/migrations/018_exclusion_una_abierta.sql',
     ];
     private const ESQUEMA = 'pe_sitio_prueba';
 
@@ -263,6 +264,59 @@ final class EsquemaDelSitioTest extends TestCase
                 "persona_id {$persona}"
             );
         }
+    }
+
+    /** Una fila coherente para cada estado (la prueba y la razón que ese estado exige). */
+    private const FILA_POR_ESTADO = [
+        'pendiente' => ['prueba' => null, 'razon' => null],
+        'activa' => ['prueba' => 'una prueba', 'razon' => null],
+        'rechazada' => ['prueba' => null, 'razon' => 'otra'],
+        'revocada' => ['prueba' => 'una prueba', 'razon' => null],
+    ];
+
+    /** Si la base deja agregar una solicitud de $nueva a una persona que ya tiene una en $existente (0 o 1 por id). */
+    private function segundaEntra(PDO $pdo, string $tabla, string $existente, string $nueva): bool
+    {
+        $pdo->beginTransaction();
+        try {
+            $insertar = $pdo->prepare(
+                "INSERT INTO {$tabla} (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)
+                 VALUES (:id, 7, 'persona', 'otro', :prueba, :razon, :estado, '2026-01-10 10:00:00', '2026-01-10 10:00:00')"
+            );
+            $insertar->execute(['id' => 'a', 'estado' => $existente] + self::FILA_POR_ESTADO[$existente]);
+            try {
+                $insertar->execute(['id' => 'b', 'estado' => $nueva] + self::FILA_POR_ESTADO[$nueva]);
+
+                return true;
+            } catch (PDOException) {
+                return false;
+            }
+        } finally {
+            $pdo->rollBack();
+        }
+    }
+
+    public function testLasDosAdmitenUnaSolaSolicitudAbiertaPorPersonaYLaMismaCombinacion(): void
+    {
+        $entran = [];
+        foreach (array_keys(self::FILA_POR_ESTADO) as $existente) {
+            foreach (array_keys(self::FILA_POR_ESTADO) as $nueva) {
+                $enElModulo = $this->segundaEntra($this->pdo, 'public.exclusion', $existente, $nueva);
+                $enElSitio = $this->segundaEntra($this->sitio, self::ESQUEMA . '.exclusion', $existente, $nueva);
+
+                $this->assertSame($enElModulo, $enElSitio, "ya hay una {$existente}, se agrega una {$nueva}");
+                $entran["{$existente}+{$nueva}"] = $enElModulo;
+            }
+        }
+        // Solo choca una abierta con otra abierta: lo demás (rechazada, revocada) se puede volver a pedir.
+        $this->assertFalse($entran['pendiente+pendiente']);
+        $this->assertFalse($entran['pendiente+activa']);
+        $this->assertFalse($entran['activa+pendiente']);
+        $this->assertFalse($entran['activa+activa']);
+        $this->assertTrue($entran['rechazada+pendiente']);
+        $this->assertTrue($entran['revocada+pendiente']);
+        $this->assertTrue($entran['pendiente+rechazada']);
+        $this->assertTrue($entran['activa+revocada']);
     }
 
     private const COLUMNAS_DEL_HISTORIAL = ['exclusion_id', 'tipo', 'actor', 'ocurrido_en'];

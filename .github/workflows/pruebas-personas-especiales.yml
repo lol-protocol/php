@@ -12,12 +12,14 @@ on:
       - "personas-especiales/**"
       - "url-routing/database/genealogy/migrations/016_exclusion.sql"
       - "url-routing/database/genealogy/migrations/017_exclusion_evento.sql"
+      - "url-routing/database/genealogy/migrations/018_exclusion_una_abierta.sql"
       - ".github/workflows/pruebas-personas-especiales.yml"
   pull_request:
     paths:
       - "personas-especiales/**"
       - "url-routing/database/genealogy/migrations/016_exclusion.sql"
       - "url-routing/database/genealogy/migrations/017_exclusion_evento.sql"
+      - "url-routing/database/genealogy/migrations/018_exclusion_una_abierta.sql"
       - ".github/workflows/pruebas-personas-especiales.yml"
   workflow_dispatch:
 

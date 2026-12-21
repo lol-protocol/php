@@ -78,9 +78,15 @@ final class RegistroPdo implements RegistroExclusiones
         try {
             $consulta->execute(self::valores($exclusion));
         } catch (PDOException $e) {
-            // 23505 = unique_violation: otro (o este mismo) ya agregó una solicitud con ese id.
+            // 23505 = unique_violation: o ya hay una solicitud con ese id, o la persona ya tiene una abierta (el índice de la 005).
             if ($e->getCode() === '23505') {
-                throw new DomainException('Ya existe una solicitud con ese id.', 0, $e);
+                throw new DomainException(
+                    str_contains($e->getMessage(), 'exclusion_una_abierta')
+                        ? 'La persona ya tiene una solicitud abierta.'
+                        : 'Ya existe una solicitud con ese id.',
+                    0,
+                    $e
+                );
             }
             throw $e;
         }

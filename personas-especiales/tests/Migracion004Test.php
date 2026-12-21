@@ -50,7 +50,7 @@ final class Migracion004Test extends TestCase
         $this->insertarComoAntes('c', '1000000003', 'rechazada', null, 'No es de esa religión, lo dijo su prima.');
         $this->insertarComoAntes('d', '1000000004', 'rechazada', null, 'duplicada');
 
-        self::assertSame([self::NUEVA], $this->aplicar(), 'Solo aplica la nueva: las tres primeras no cambiaron.');
+        self::assertSame([self::NUEVA, '005_una_solicitud_abierta.sql'], $this->aplicar(), 'Aplica la 004 y lo que viene después: las tres primeras no cambiaron.');
 
         $filas = $this->pdo->query('SELECT id, persona_id, razon FROM exclusion ORDER BY id')?->fetchAll(PDO::FETCH_ASSOC);
         self::assertSame([
