@@ -6,6 +6,7 @@ namespace App\Repositories\Genealogy;
 
 use App\Repositories\Genealogy\Exclusion\Consultas;
 use App\Repositories\Genealogy\Exclusion\Decisiones;
+use App\Repositories\Genealogy\Exclusion\Historial;
 use App\Repositories\Genealogy\Exclusion\Validacion;
 use App\Repositories\Repository;
 
@@ -31,6 +32,7 @@ final class ExclusionRepository extends Repository
 {
     use Consultas;
     use Decisiones;
+    use Historial;
     use Validacion;
 
     /** Who is asking. */

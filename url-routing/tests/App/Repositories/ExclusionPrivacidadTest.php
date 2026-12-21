@@ -10,6 +10,7 @@ use App\Support\Datos\Database;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ConExclusiones;
 use Tests\Support\TestDatabases;
 
 /**
@@ -21,6 +22,8 @@ use Tests\Support\TestDatabases;
  */
 class ExclusionPrivacidadTest extends TestCase
 {
+    use ConExclusiones;
+
     private const PADRE = 1_000_000_001;
     private const HIJA = 1_000_000_002;
     private const SIN_EXCLUSION = 1_000_000_003;
@@ -45,17 +48,6 @@ class ExclusionPrivacidadTest extends TestCase
         }
 
         return $db;
-    }
-
-    private function excluir(Database $db, int $persona, string $estado = 'activa'): void
-    {
-        $prueba = in_array($estado, ['activa', 'revocada'], true) ? 'Cédula vista.' : null;
-        $razon = $estado === 'rechazada' ? 'otra' : null;
-        $db->execute(
-            'INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)'
-            . " VALUES (?, ?, 'persona', 'otro', ?, ?, ?, '2026-01-10 10:00:00', '2026-01-10 10:00:00')",
-            ["e-{$persona}-{$estado}", $persona, $prueba, $razon, $estado]
-        );
     }
 
     #[DataProvider('drivers')]

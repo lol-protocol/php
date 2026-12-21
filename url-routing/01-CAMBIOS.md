@@ -88,3 +88,11 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 | C4 | Una sola solicitud abierta por persona: índice único parcial (migración 018) y `solicitarSiLibre()`; el equivalente de `personas-especiales/` (su 005) va en otro PR | #1152 |
 | C5 | Una línea cuando llega una credencial que no coincide (aviso, no límite) | #1152 |
 | D4 | `02-PENDIENTES.md` recoge lo abierto: enlazar el formulario y la pregunta 34 | #1144 |
+
+## 🧱 Ayudantes y módulos del código de exclusiones (ronda 8)
+- ♻️ `tests/Support/ConPeticiones.php`: la base propia por prueba y el pedido por proceso que `ExclusionPanelTest` y `ExclusionSolicitudTest` escribían cada uno (unos 60 líneas repetidas). Queda listo para `RetiroTest`, `SolicitudTest`, `SolicitudesPanelTest` y `EntregaTest`, que tienen la misma forma con otra firma (`bool $propietario`).
+- ♻️ `tests/Support/ConExclusiones.php`: `excluir()`, que estaba copiada en `ExclusionPrivacidadTest` y `FusionRepositoryTest` y escrita a mano dos veces en `ExclusionEnTodasLasConsultasTest`.
+- ♻️ `ExclusionRepositoryTest` (322 líneas) → `ExclusionRepositoryTest` (transiciones), `…ValidacionTest` y `…ListasTest`, sobre `Tests\Support\PruebaDeExclusionRepository` (la persona, la hora y los dos motores).
+- ♻️ `ExclusionSolicitudController` (105) saca los dos topes a `ExclusionSolicitud/Cupo`; `Exclusion/Decisiones` (107) saca el cambio de estado con su evento a `Exclusion/Historial`.
+- ♻️ `_partials/exclusion-etiquetas.php`: las palabras de las listas cerradas, que el panel y el formulario escribían cada uno; `ExclusionEtiquetasTest` comprueba que tienen justo las claves del repositorio.
+- 🧪 La suite entera, 1.629 pruebas con 1 omitida como antes (la nueva es la de las etiquetas), y PHPStan 2.1 sin errores.
