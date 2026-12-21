@@ -64,3 +64,10 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ♻️ `PhoneDirectoryPDODatabase` y `JuridicalEntityPDODatabase` pasan de la raíz de `src/PhoneDirectory/` a `src/PhoneDirectory/Database/` (espacio de nombres `PhoneDirectory\Database`), junto a `EntityPDODatabase` y sus traits.
 - 🔁 Los nombres viejos (`PhoneDirectory\PhoneDirectoryPDODatabase` y `PhoneDirectory\JuridicalEntityPDODatabase`) siguen funcionando como alias `@deprecated` (dos archivos de una línea con `class_alias`): no se rompe a quien los use. Con `composer dump-autoload --classmap-authoritative` los alias no se cargan.
 - 🧪 `MovedDatabaseNamesTest` (2 pruebas): el alias da una instancia de la clase nueva y las clases nuevas viven en `Database`. Se actualizaron los `use` de `src/`, `tests/`, `bin/`, `examples/` y el README.
+
+## 🧩 Módulos y helpers de hasta 100 líneas (ronda 6)
+- ♻️ Ningún archivo de `src/`, `bin/` ni `examples/` pasa de 100 líneas de código (sin vacías ni comentarios): se modulariza en cosas con un solo propósito, sin cambiar la API pública.
+- 🧰 Helpers nuevos: `ReadyDatabase` (conecta y crea la tabla una vez), `LinkText` (normalización de texto del enlazador), `ColumnTypes`, `NameWords` y `GivenNameLists` (datos), `AbbreviationStreets`, las tablas SQL en `Database/Tables/`.
+- 🧰 Traits nuevos: `FileImport`, `NaturalPeopleOperations`, `JuridicalEntitiesOperations` (manager); `LanguageParsing`, `RecordStreaming`, `SingleLanguageParsing`, `SingleLanguageStreaming` (parsers); `RowQueries`, `BatchInserts`, `EvidenceMarks`, `EntryFinders`, `BusinessFinders` (bases); `DirectoryRecord`, `NameTitles`, `NameAccessors`, `EntryNameDelegates`, `EntryAddressDelegates` (entidades); `PrivacyCatalog`, `PrivacyFilters`.
+- ♻️ DRY: `AbstractPDODatabase::connection()` y `dialect()` reemplazan `ensureConnection()`; `SearchCriteria::queryContaining()` reemplaza cuatro búsquedas casi iguales; `examples/_ayudas_multilingue.php` saca la salida repetida del ejemplo.
+- 🧪 `FileSizeLimitTest` vigila el límite; phpunit 697 OK, PHPStan 2.1 nivel 8 sin errores.
