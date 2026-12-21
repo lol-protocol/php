@@ -50,7 +50,8 @@ public final class Conversador {
         this.reglas = new RespuestasDeReglas(libro, idioma, preparado.temas());
         this.indice = new Indice(preparado.indice());
         Indice indiceTexto = a.dosPasos() ? new Indice(preparado.texto()) : null;
-        this.buscador = new BuscadorDePasajes(indice, indiceTexto, unidades, UMBRAL, PASAJES_PARA_CAPITULO);
+        this.buscador = new BuscadorDePasajes(indice, indiceTexto, unidades, UMBRAL, PASAJES_PARA_CAPITULO,
+            a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0);
     }
 
     public Libro libro() {

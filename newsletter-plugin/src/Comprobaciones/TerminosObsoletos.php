@@ -39,13 +39,13 @@ final class TerminosObsoletos implements Comprobacion
     {
         $problemas = [];
         foreach ($docs->todos() as $ruta => $texto) {
-            foreach (explode("\n", $texto) as $indice => $linea) {
+            foreach (Markdown::lineas($texto) as $numero => $linea) {
                 if (preg_match('/\b(reemplaz|sustituy|ya no)/iu', $linea) === 1) {
                     continue;
                 }
                 foreach (self::OBSOLETOS as $fragmento => $motivo) {
                     if (str_contains($linea, $fragmento)) {
-                        $problemas[] = Documentos::enLinea($ruta, $indice + 1) . ": «{$fragmento}»: $motivo";
+                        $problemas[] = Documentos::enLinea($ruta, $numero) . ": «{$fragmento}»: $motivo";
                     }
                 }
             }

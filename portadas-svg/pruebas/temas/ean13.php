@@ -6,7 +6,6 @@ use PortadasSvg\Dibujo\Complemento;
 use PortadasSvg\Dibujo\Ean13;
 use PortadasSvg\Libro\Issn;
 use PortadasSvg\Salida\Avisos;
-use PortadasSvg\Salida\Generador;
 
 /** Pruebas del código de barras EAN-13 del ISBN. Las funciones auxiliares están en ../ayudas/. */
 
@@ -82,17 +81,12 @@ return [
     },
 
     'La contratapa dibuja el código de barras con un ISBN válido y deja el hueco en blanco si no' => function (): void {
-        conCarpeta(static function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['isbn' => '978-0-306-40615-7']), "$dir/bien");
-            Generador::escribir(libroDeEjemplo(['isbn' => '978-0-306-40615-8']), "$dir/malo");
-            Generador::escribir(libroDeEjemplo(), "$dir/sin");
-            $bien = leer("$dir/bien/contratapa.svg");
-            verdadero(str_contains($bien, 'fill="#000000"'), 'las barras van en negro');
-            verdadero(str_contains($bien, '780306') && str_contains($bien, '406157'), 'los dígitos van bajo las barras');
-            foreach (['malo', 'sin'] as $caso) {
-                verdadero(!str_contains(leer("$dir/$caso/contratapa.svg"), 'fill="#000000"'), "$caso: el hueco queda en blanco");
-            }
-        });
+        $bien = svgDeEjemplo(['isbn' => '978-0-306-40615-7'], 'contratapa');
+        verdadero(str_contains($bien, 'fill="#000000"'), 'las barras van en negro');
+        verdadero(str_contains($bien, '780306') && str_contains($bien, '406157'), 'los dígitos van bajo las barras');
+        foreach (['malo' => ['isbn' => '978-0-306-40615-8'], 'sin' => []] as $caso => $cambios) {
+            verdadero(!str_contains(svgDeEjemplo($cambios, 'contratapa'), 'fill="#000000"'), "$caso: el hueco queda en blanco");
+        }
     },
 
     'El ISSN se valida con su dígito de control y se pasa a un EAN-13 con prefijo 977' => function (): void {
@@ -120,19 +114,13 @@ return [
     },
 
     'La contratapa dibuja el ISSN con su complemento y lo ensancha; un complemento malo avisa y no se dibuja' => function (): void {
-        conCarpeta(static function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['issn' => '0317-8471']), "$dir/issn");
-            Generador::escribir(libroDeEjemplo(['issn' => '0317-8471', 'complemento' => '52495']), "$dir/con");
-            Generador::escribir(libroDeEjemplo(['isbn' => '978-0-306-40615-7', 'complemento' => '07']), "$dir/dos");
-            Generador::escribir(libroDeEjemplo(['complemento' => '52495']), "$dir/solo");
-            $issn = leer("$dir/issn/contratapa.svg");
-            verdadero(str_contains($issn, 'ISSN 0317-8471') && str_contains($issn, "770317") && str_contains($issn, "847001"), 'ISSN: rótulo y dígitos');
-            $con = leer("$dir/con/contratapa.svg");
-            verdadero(str_contains($con, '>52495<'), 'los dígitos del complemento van sobre sus barras');
-            verdadero(substr_count($con, 'fill="#000000"') >= 1 && strlen($con) > strlen($issn), 'el complemento agrega barras');
-            verdadero(str_contains(leer("$dir/dos/contratapa.svg"), '>07<'), 'EAN-2 de un ISBN');
-            verdadero(!str_contains(leer("$dir/solo/contratapa.svg"), '52495'), 'sin ISBN ni ISSN no hay barras que complementar');
-        });
+        $issn = svgDeEjemplo(['issn' => '0317-8471'], 'contratapa');
+        verdadero(str_contains($issn, 'ISSN 0317-8471') && str_contains($issn, '770317') && str_contains($issn, '847001'), 'ISSN: rótulo y dígitos');
+        $con = svgDeEjemplo(['issn' => '0317-8471', 'complemento' => '52495'], 'contratapa');
+        verdadero(str_contains($con, '>52495<'), 'los dígitos del complemento van sobre sus barras');
+        verdadero(strlen($con) > strlen($issn), 'el complemento agrega barras');
+        verdadero(str_contains(svgDeEjemplo(['isbn' => '978-0-306-40615-7', 'complemento' => '07'], 'contratapa'), '>07<'), 'EAN-2 de un ISBN');
+        verdadero(!str_contains(svgDeEjemplo(['complemento' => '52495'], 'contratapa'), '52495'), 'sin ISBN ni ISSN no hay barras que complementar');
         $avisos = Avisos::de(libroDeEjemplo(['issn' => '0317-8472', 'complemento' => '123']));
         verdadero(count(array_filter($avisos, static fn (string $a): bool => str_contains($a, 'ISSN'))) === 1, 'aviso del ISSN');
         verdadero(count(array_filter($avisos, static fn (string $a): bool => str_contains($a, 'complemento'))) === 1, 'aviso del complemento');

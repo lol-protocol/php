@@ -111,7 +111,11 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | Archivo | Qué es |
 |---|---|
 | `index.html`, `css/estilo.css` | La aplicación. |
-| `js/midi.js` | Lee MIDI estándar (formatos 0, 1 y 2, running status, mapa de tempos, RMID) y lo escribe. |
+| `js/midi.js` | Lectura y escritura de archivos MIDI estándar (SMF): la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/midi-bytes.js` | Lectura de bytes y cabeceras, y el tempo por omisión. |
+| `js/midi-pista.js` | Lectura de una pista y el reloj de ticks a segundos. |
+| `js/midi-lectura.js` | Lectura de un archivo completo: notas emparejadas, tempos y compases. |
+| `js/midi-escritura.js` | Escritura de un SMF de formato 1. |
 | `js/teoria.js` | Escalas, grados, tonalidad, acordes y cifrado romano. |
 | `js/analisis.js` | Melodía, frases y acordes de una canción. |
 | `js/ejemplos.js` | Las siete melodías de dominio público y su conversión a MIDI. |
@@ -149,7 +153,12 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/sintetizador-canales.js` | Canales, volumen, tempo y el paso de cada evento a su voz. |
 | `js/sintetizador-interno.js` | Instrumentos propios (percutidos en caché y sostenidos) y la batería. |
 | `js/sintetizador-sf.js` | Tocar con una SoundFont: muestras, LFO, envolventes y precarga. |
-| `js/visual-puro.js` | Lo que las visualizaciones calculan sin dibujar: ajustes de la MilkDrop (validación, importación, estilos), partículas, proyección 3D, barras del espectro y lluvia de notas. |
+| `js/visual-puro.js` | Lo que las visualizaciones calculan sin dibujar: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/visual-puro-ajustes.js` | Ajustes de la MilkDrop: límites, validación, mezcla, importación y exportación, y cuáles van con cada estilo. |
+| `js/visual-puro-particulas.js` | El sistema de partículas. |
+| `js/visual-puro-notas.js` | Posición y color de cada nota en la lluvia de notas. |
+| `js/visual-puro-forma3d.js` | Proyección 3D del Lissajous y el túnel de anillos. |
+| `js/visual-puro-espectro.js` | Barras del espectro con picos que caen, y colores de la cascada. |
 | `js/visualizador.js` | Las diez visualizaciones: la clase (estado, ajustes, bucle y elección de modo). Solo navegador. |
 | `js/visual-analizador.js` | Dibujo del espectro clásico, el osciloscopio y la cascada. |
 | `js/visual-notas.js` | Dibujo de la lluvia de notas y las partículas. |

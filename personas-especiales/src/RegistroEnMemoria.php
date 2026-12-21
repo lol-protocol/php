@@ -48,6 +48,13 @@ final class RegistroEnMemoria implements RegistroExclusiones
         if (isset($this->porId[$exclusion->id()])) {
             throw new DomainException('Ya existe una solicitud con ese id.');
         }
+        if (self::estaAbierta($exclusion)) {
+            foreach ($this->porId as $otra) {
+                if ($otra->personaId() === $exclusion->personaId() && self::estaAbierta($otra)) {
+                    throw new DomainException('La persona ya tiene una solicitud abierta.');
+                }
+            }
+        }
         $this->porId[$exclusion->id()] = $exclusion;
     }
 
@@ -59,5 +66,11 @@ final class RegistroEnMemoria implements RegistroExclusiones
         }
         // Solo cambia lo que una transición puede cambiar: se conserva lo demás de la solicitud guardada.
         $this->porId[$exclusion->id()] = $actual->conLoQueCambiaDe($exclusion);
+    }
+
+    /** Abierta: espera una decisión o está en vigor. Lo mismo que el índice de la migración 005. */
+    private static function estaAbierta(Exclusion $exclusion): bool
+    {
+        return $exclusion->estado() === Estado::Pendiente || $exclusion->estaActiva();
     }
 }

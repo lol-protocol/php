@@ -16,7 +16,8 @@ namespace LolProtocol\Interruptores;
  * Los fallos cuentan solo dentro de esa misma ventana de BLOQUEO_SEGUNDOS.
  *
  * Un usuario que no existe responde igual que uno que sí existe (mismo tiempo, mismo
- * mensaje), para no revelar qué nombres hay.
+ * mensaje), para no revelar qué nombres hay. Un origen bloqueado también responde igual que
+ * una clave mala: el bloqueo solo se ve en el registro de accesos, nunca en la respuesta.
  *
  * Archivo: var/usuarios.json, fuera de git. Nunca se imprime un hash.
  */
@@ -148,6 +149,8 @@ final class Usuarios
             $ahora = $this->ahora();
             $u['intentos'] = $this->podar($u['intentos'] ?? [], $ahora);
             if ($this->bloqueadoEn($u, $origen, $ahora)) {
+                // Mismo trabajo que con una clave comprobada: no se nota el bloqueo por el tiempo.
+                password_verify($clave, self::hashFicticio());
                 $datos[$nombre] = $u;
                 return $datos;
             }

@@ -100,7 +100,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
             $params[":{$column}"] = $value;
         }
 
-        $stmt = $this->pdo->prepare('UPDATE ' . $this->getTableName() . ' SET ' . implode(', ', $assignments) . ', updated_at = CURRENT_TIMESTAMP WHERE id = :id');
+        $stmt = $this->connection()->prepare('UPDATE ' . $this->getTableName() . ' SET ' . implode(', ', $assignments) . ', updated_at = CURRENT_TIMESTAMP WHERE id = :id');
         $stmt->execute($params);
 
         return true;
@@ -123,9 +123,9 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         $this->ensureConnection();
 
         [$baseColumns, $addedColumns, $indexedColumns] = $this->tableColumns();
-        $this->dialect->ensureTable($this->getTableName(), $baseColumns, $addedColumns, $indexedColumns);
+        $this->dialect()->ensureTable($this->getTableName(), $baseColumns, $addedColumns, $indexedColumns);
 
-        $this->pdo->exec(sprintf(DatabaseConstants::MIGRATION_NULL_COUNTRY_CODE, $this->getTableName(), $this->getDefaultCountryCode()));
+        $this->connection()->exec(sprintf(DatabaseConstants::MIGRATION_NULL_COUNTRY_CODE, $this->getTableName(), $this->getDefaultCountryCode()));
         $this->backfillColumns();
     }
 
@@ -154,8 +154,8 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         $this->ensureConnection();
 
         $count = 0;
-        $stmt = $this->pdo->prepare($sql);
-        $this->pdo->beginTransaction();
+        $stmt = $this->connection()->prepare($sql);
+        $this->connection()->beginTransaction();
 
         try {
             foreach ($entities as $entity) {
@@ -165,10 +165,10 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
                 $stmt->execute($paramMapperFn($entity));
                 $count++;
             }
-            $this->pdo->commit();
+            $this->connection()->commit();
         } catch (\Throwable $e) {
             try {
-                $this->pdo->rollBack();
+                $this->connection()->rollBack();
             } catch (\Throwable $rollbackError) {
                 // Log but do not suppress original error
             }
@@ -184,7 +184,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         $this->ensureConnection();
 
         $sql = sprintf(DatabaseConstants::QUERY_LIMIT_ONE_BY_ID, $this->getTableName());
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->connection()->prepare($sql);
         $stmt->execute([':id' => $id]);
 
         return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
@@ -196,7 +196,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         $this->ensureConnection();
 
         $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE phone_number = :phone LIMIT 1';
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->connection()->prepare($sql);
         $stmt->execute([':phone' => $phone]);
 
         return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
@@ -211,7 +211,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         $this->ensureConnection();
 
         $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE ' . $condition . ' ORDER BY ' . $orderBy;
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->connection()->prepare($sql);
         $stmt->execute($params);
 
         return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
@@ -223,7 +223,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         $this->ensureConnection();
 
         $sql = sprintf(DatabaseConstants::QUERY_GET_ALL, $this->getTableName(), $orderBy);
-        $stmt = $this->pdo->query($sql);
+        $stmt = $this->connection()->query($sql) ?: throw new DatabaseException('Could not read the rows of ' . $this->getTableName());
 
         return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
     }
@@ -233,7 +233,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         $this->ensureConnection();
 
         $sql = sprintf(DatabaseConstants::QUERY_DELETE_BY_ID, $this->getTableName());
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->connection()->prepare($sql);
         $stmt->execute([':id' => $id]);
 
         return $stmt->rowCount() > 0;
@@ -244,7 +244,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         $this->ensureConnection();
 
         $sql = sprintf(DatabaseConstants::QUERY_COUNT, $this->getTableName());
-        $stmt = $this->pdo->query($sql);
+        $stmt = $this->connection()->query($sql) ?: throw new DatabaseException('Could not count the rows of ' . $this->getTableName());
         $row = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         return (int) ($row['count'] ?? 0);
@@ -254,7 +254,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
     {
         $this->ensureConnection();
 
-        $this->pdo->exec('DELETE FROM ' . $this->getTableName());
+        $this->connection()->exec('DELETE FROM ' . $this->getTableName());
         return true;
     }
 

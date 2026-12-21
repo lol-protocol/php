@@ -145,6 +145,56 @@ Ocho libros (inglés, francés, portugués, italiano, español, alemán, chino y
 - **Una primera versión falló:** medir la fracción sobre todos los términos de búsqueda (sinónimos y traducciones incluidos) hacía callar la pregunta «mensaje» sobre el libro que dice «carta» y las preguntas en otro idioma: 82 fallos de las pruebas. Por eso se miden las palabras propias y por grupos.
 - **En Java:** `Conversador.pasajesPara` hace lo mismo; `pruebas/datos/vectores-libros.tsv` trae las filas `silencio` (64 preguntas que citan y 14 que callan, 6 de ellas solo por esta regla).
 
+## Premiar la proximidad entre las palabras
+
+Dos pasajes pueden traer las mismas palabras de la pregunta, uno con ellas pegadas y otro con una al principio y otra al final. `Indice::reordenarPorProximidad` multiplica el puntaje por 1 + peso × k / tramo, con k las palabras distintas de la pregunta que el pasaje tiene (al menos 2) y tramo la menor cantidad de términos seguidos que las contiene a todas: vale 1 si están pegadas. Va después de la cobertura, sobre los mismos candidatos, y solo en la búsqueda de libro largo (PHP). El umbral para callar no cambia, porque mira el coseno antes de reordenar.
+
+Sobre 6 libros y 1.800 preguntas con respuesta (peso 0 = sin proximidad):
+
+| Preguntas | Peso | cap 1° | cap 3° | clave |
+|---|---|---|---|---|
+| con 2 palabras de ruido | 0 | 75 % | 91 % | 74 % |
+| con 2 palabras de ruido | 1 | 79 % | 94 % | 78 % |
+| con 2 palabras de ruido | 3 | 80 % | 95 % | 78 % |
+| con 2 palabras de ruido | 6 | 79 % | 95 % | 77 % |
+| con 2 palabras de ruido | 12 | 77 % | 94 % | 75 % |
+| sin ruido | 0 | 85 % | 97 % | 84 % |
+| sin ruido | 3 | 88 % | 98 % | 86 % |
+
+Se eligió el peso 3. **En chino empeora** (300 preguntas con ruido: capítulo 1° 56 % → 48 %), porque los bigramas se solapan y el tramo no mide cercanía; por eso `AjustesDeBusqueda::largo` la apaga en chino y japonés (`proximidad: !$cjk`) y el chino queda como antes. En japonés no se midió: se apagó por la misma razón. Las preguntas se generan de una sola oración del libro, así que las palabras de la pregunta suelen estar juntas en su pasaje: con preguntas escritas por una persona la ganancia puede ser menor.
+
+## Realimentación de pseudo-relevancia (no ayudó)
+
+La idea: tomar los primeros pasajes de la búsqueda, sacar de ellos las palabras de más peso que la pregunta no traía y volver a buscar con la pregunta ampliada. Se probó en el primer paso del libro largo (el que elige el capítulo), sobre los mismos 6 libros y 1.800 preguntas con respuesta:
+
+| Pasajes usados | Palabras añadidas | Peso | cap 1° | cap 3° | clave |
+|---|---|---|---|---|---|
+| 0 (sin realimentación, hoy) | - | - | 80 % | 95 % | 78 % |
+| 1 | 3 | 0,2 | 80 % | 95 % | 79 % |
+| 3 | 5 | 0,5 | 78 % | 94 % | 77 % |
+| 3 | 10 | 0,3 | 79 % | 95 % | 77 % |
+| 5 | 5 | 0,5 | 79 % | 94 % | 77 % |
+| 3 | 5 | 1,0 | 77 % | 94 % | 76 % |
+| 3 (sin ruido) | 5 | 0,5 | 87 % contra 88 % sin realimentación | 98 % | 86 % |
+
+Con ruido, la única configuración que no baja es la más tímida (un pasaje, tres palabras, peso 0,2), y su ganancia (+8 de 1.800 preguntas en capítulo 1°) está dentro del ruido de la medición. Más realimentación empeora, y empeora más cuanto más pesa. Una razón probable: el primer resultado equivocado arrastra palabras del capítulo equivocado, y entonces la segunda búsqueda lo refuerza. **No se cambió el código.** Una advertencia: las preguntas generadas salen de una sola oración, así que la realimentación no tiene vocabulario nuevo que encontrar; con preguntas escritas por una persona, que suelen traer menos palabras del pasaje, podría comportarse distinto, y eso no se midió.
+
+## Voto del capítulo: el mejor pasaje, no la suma
+
+En el primer paso del libro largo, cada capítulo recibía la **suma** del puntaje de sus pasajes entre los 5 primeros. Eso favorece al capítulo que reúne varios pasajes mediocres sobre el que tiene uno solo muy bueno. Se probó, sobre los mismos 6 libros y 1.800 preguntas con respuesta (con 2 palabras de ruido):
+
+| Voto | cap 1° | cap 3° | clave |
+|---|---|---|---|
+| suma de los 5 primeros (antes) | 80 % | 95 % | 78 % |
+| suma de los 3 primeros | 82 % | 94 % | 80 % |
+| suma de los 10 primeros | 78 % | 94 % | 77 % |
+| suma de los 10 primeros que llegan a la mitad del mejor | 81 % | 94 % | 79 % |
+| suma de los que llegan al 70 % del mejor (de 5) | 84 % | 92 % | 82 % |
+| puntaje dividido por el rango, de 10 | 84 % | 95 % | 83 % |
+| **máximo por capítulo, de 5 (ahora)** | **84 %** | **95 %** | **83 %** |
+
+Con el máximo da igual cuántos pasajes voten (3, 5, 10 o 30): el capítulo de la primera cita es siempre el del mejor pasaje, y solo cambia el orden de los siguientes (capítulo 3° baja a 94 % con 3). Sin ruido, de 88 a 90 % en capítulo 1°; en chino (300 preguntas con ruido), de 56 a 70 %. El umbral para callar no cambia (mira el coseno antes de votar), y el port a Java hace lo mismo (`vectores-largo.tsv` regenerado: los puntajes de las citas cambian porque ahora son los del mejor pasaje, no la suma).
+
 ## Qué sigue
 
-Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura ya está; quedan la proximidad entre las palabras, la realimentación de pseudo-relevancia y el voto del capítulo (el umbral relativo para callar ya se probó y no ayuda; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura, la proximidad y el voto por el mejor pasaje ya están (la realimentación de pseudo-relevancia ya se probó y no ayuda; tampoco el umbral relativo para callar ya se probó y no ayuda; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.

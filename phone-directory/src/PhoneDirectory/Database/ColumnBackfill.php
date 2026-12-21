@@ -14,12 +14,12 @@ trait ColumnBackfill
     {
         $this->ensureConnection();
 
-        $result = $this->pdo->query($selectQuery);
+        $result = $this->connection()->query($selectQuery);
         if ($result === false) {
             throw new DatabaseException(sprintf(
                 DatabaseConstants::SQL_BACKFILL_NOT_NULL_ERROR,
                 $this->getTableName(),
-                implode(', ', $this->pdo->errorInfo())
+                implode(', ', $this->connection()->errorInfo())
             ));
         }
 
@@ -28,16 +28,16 @@ trait ColumnBackfill
             return;
         }
 
-        $stmt = $this->pdo->prepare($updateStmt);
-        $this->pdo->beginTransaction();
+        $stmt = $this->connection()->prepare($updateStmt);
+        $this->connection()->beginTransaction();
         try {
             foreach ($rows as $row) {
                 $stmt->execute($backfillValuesFn($row));
             }
-            $this->pdo->commit();
+            $this->connection()->commit();
         } catch (\Throwable $e) {
             try {
-                $this->pdo->rollBack();
+                $this->connection()->rollBack();
             } catch (\Throwable $rollbackError) {
                 // Log but do not suppress original error
             }

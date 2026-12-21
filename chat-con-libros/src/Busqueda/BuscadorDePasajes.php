@@ -24,6 +24,12 @@ final class BuscadorDePasajes
     private const CANDIDATOS = 30;
 
     /**
+     * Peso de la proximidad (ver Indice::reordenarPorProximidad): con 1 a 6 el resultado fue parecido, con 3 el mejor, y con 12 ya
+     * empeora. En chino y japonés no se usa: los bigramas se solapan y la ventana no mide cercanía.
+     */
+    public const PESO_PROXIMIDAD = 3.0;
+
+    /**
      * @param list<Pasaje> $unidades lo que se busca: párrafos o ventanas de oraciones
      * @param Indice|null $indiceTexto solo en la búsqueda en dos pasos: el texto de los pasajes, sin el título
      * @param float $umbral puntaje coseno mínimo para citar un pasaje
@@ -35,6 +41,8 @@ final class BuscadorDePasajes
         private readonly array $unidades,
         private readonly float $umbral,
         private readonly int $pasajesParaCapitulo,
+        /** @param float $pesoProximidad en dos pasos: cuánto premia que las palabras de la pregunta estén juntas; 0 = no */
+        private readonly float $pesoProximidad = 0.0,
     ) {
     }
 
@@ -60,8 +68,9 @@ final class BuscadorDePasajes
     }
 
     /**
-     * Búsqueda en dos pasos para un libro largo: (1) los capítulos con más puntaje entre los 5
-     * mejores pasajes (con el título sumado); (2) en cada uno de los $max primeros, el pasaje que
+     * Búsqueda en dos pasos para un libro largo: (1) los capítulos de los 5
+     * mejores pasajes (con el título sumado), cada uno con el puntaje de su mejor pasaje (sumarlos favorecía al capítulo con
+     * muchos pasajes mediocres sobre el del único pasaje bueno); (2) en cada uno de los $max primeros, el pasaje que
      * más se parece a la pregunta por su texto solo. Los títulos de capítulo suelen resumirlo,
      * así que sirven para elegirlo, pero no para elegir una frase dentro de él.
      *
@@ -75,11 +84,12 @@ final class BuscadorDePasajes
         if ($mejores === [] || $mejores[0]['puntaje'] < $this->umbral) {
             return [];
         }
-        $mejores = array_slice($this->indice->reordenarPorCobertura($mejores, $terminos, self::PESO_COBERTURA), 0, $this->pasajesParaCapitulo);
+        $mejores = $this->indice->reordenarPorCobertura($mejores, $terminos, self::PESO_COBERTURA);
+        $mejores = array_slice($this->indice->reordenarPorProximidad($mejores, $terminos, $this->pesoProximidad), 0, $this->pasajesParaCapitulo);
         $porCapitulo = [];
         foreach ($mejores as $r) {
             $capitulo = $this->unidades[$r['pasaje']]['capitulo'];
-            $porCapitulo[$capitulo] = ($porCapitulo[$capitulo] ?? 0.0) + $r['puntaje'];
+            $porCapitulo[$capitulo] = max($porCapitulo[$capitulo] ?? 0.0, $r['puntaje']);
         }
         arsort($porCapitulo);
 
@@ -87,7 +97,7 @@ final class BuscadorDePasajes
         if ($this->indiceTexto !== null) {
             $corte = self::CANDIDATOS * 3;
             $porTexto = array_merge(
-                $this->indiceTexto->reordenarPorCobertura(array_slice($porTexto, 0, $corte), $terminos, self::PESO_COBERTURA),
+                $this->indiceTexto->reordenarPorProximidad($this->indiceTexto->reordenarPorCobertura(array_slice($porTexto, 0, $corte), $terminos, self::PESO_COBERTURA), $terminos, $this->pesoProximidad),
                 array_slice($porTexto, $corte),
             );
         }

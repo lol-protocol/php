@@ -93,7 +93,6 @@ final class VisibilidadTest extends TestCase
     public function testConExclusionActivaDevuelveCadaPersonaUnaVez(): void
     {
         $this->excluir('s-8', 12);
-        $this->excluir('s-9', 12);
         $this->excluir('s-10', 13);
 
         $excluidas = $this->registro->conExclusionActiva([12, 13, 14, 12]);
@@ -102,14 +101,16 @@ final class VisibilidadTest extends TestCase
         self::assertSame([12, 13], $excluidas);
     }
 
-    public function testRegistroPuedeTenerVariasExclusionesDeUnaPersona(): void
+    public function testUnaPersonaPuedeTenerVariasSolicitudesConElTiempoPeroSoloUnaAbierta(): void
     {
-        // Una persona puede tener dos solicitudes (p. ej. de su familia y de ella misma): basta una activa.
+        // Una revocada se puede volver a pedir (p. ej. lo pide después su familia): solo una cuenta a la vez.
         $this->excluir('s-6', 11);
+        $this->registro->actualizar($this->registro->porId('s-6')?->revocar($this->t0) ?? self::fail('s-6'), Estado::Activa);
+        self::assertTrue($this->visibilidad->esVisible(11), 'revocada: se ve otra vez');
         $this->excluir('s-7', 11);
         $activas = $this->registro->activasDe(11);
 
-        self::assertCount(2, $activas);
+        self::assertCount(1, $activas);
         self::assertFalse($this->visibilidad->esVisible(11));
     }
 }

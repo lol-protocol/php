@@ -21,7 +21,7 @@ trait VisibleEntries
     {
         $this->ensureConnection();
         $params = [':self' => $id];
-        $stmt = $this->pdo->prepare('SELECT 1 FROM phone_directory WHERE id = :self AND ' . $this->livingRelativeExists($params) . ' LIMIT 1');
+        $stmt = $this->connection()->prepare('SELECT 1 FROM phone_directory WHERE id = :self AND ' . $this->livingRelativeExists($params) . ' LIMIT 1');
         $stmt->execute($params);
 
         return $stmt->fetchColumn() !== false;

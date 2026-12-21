@@ -89,11 +89,9 @@ Solo `titulo`, `autor` y las páginas (o `lomo_mm`) son obligatorios. Lo demás 
 
 El de `ejemplos/entradas/platon-apologia.json` usa casi todos los campos; `basho-oku-no-hosomichi.json` es un título en japonés (plantilla `monograma`, con los contornos de `fuentes/cjk/`); el de Sun Tzu, solo los básicos y la clasificación. Los otros tres enseñan lo más nuevo: `cervantes-quijote.json` (plantilla `ilustrada` con `imagen`, `logo`, `volumen`, `tema`, formato con nombre e ISBN con código de barras), `goethe-faust.json` (plantilla `cartel`, ficha en alemán, tema oscuro) y `dante-divina-commedia.json` (marca de agua con `imagen_opacidad`, ficha en italiano).
 
-Las medidas fuera de esos límites se rechazan con un error que nombra el campo: casi siempre es un error de unidades (centímetros o pulgadas en vez de milímetros).
-
 Los caracteres de control de un texto pegado se limpian al escribir el SVG: el salto de página que trae un PDF se lee como espacio y los demás se quitan, porque XML no los admite.
 
-Las medidas fuera de esos límites y los textos demasiado largos (título de más de 300 caracteres, contratapa de más de 5000…) se rechazan con un error que nombra el campo; el ISBN con dígito de control que no cuadra solo avisa.
+Las medidas fuera de esos límites y los textos demasiado largos (título de más de 300 caracteres, contratapa de más de 5000…) se rechazan con un error que nombra el campo (en las medidas, casi siempre es un error de unidades: centímetros o pulgadas en vez de milímetros); el ISBN con dígito de control que no cuadra solo avisa.
 
 ## Documentación
 

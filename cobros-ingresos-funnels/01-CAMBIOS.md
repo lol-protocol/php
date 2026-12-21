@@ -99,7 +99,29 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `tests/Http/AltasEdicionesYAnulacionesTest.php` (1.206 líneas, 33 pruebas) se parte por tema en cinco clases: `AltasEnviosRepetidosTest`, `AltasMontosTest`, `AltasClientesTest`, `AltasPagosYBoletasTest` y `AltasAuditoriaYConfirmacionesTest`. Lo que compartían (el cliente 1 del seed y las boletas y pagos de prueba que se borran al terminar) va a `AltasTestCase`, que extiende `HttpTestCase`.
 - 🧪 Las mismas 1012 pruebas y las mismas 33 de este archivo antes y después; PHPStan sin errores.
 
-## Sexta pasada (21-dic-2026): archivos de más de 100 líneas
+## Partir ActualizadorDeTasasTest
+- ♻️ `tests/Integration/ActualizadorDeTasasTest.php` (599 líneas, 34 pruebas) se parte por tema en tres clases: `ActualizadorDeTasasTest` (la actualización en sí), `ActualizadorDeTasasFilasDeEjemploTest` (volver a expresar lo grabado con la tasa de ejemplo, migración 011) y `ActualizadorDeTasasReemplazadasTest` (monedas reemplazadas, migración 016). Lo que compartían va a `ActualizadorDeTasasTestCase`, que extiende `IntegracionTestCase`.
+- 🧪 Las mismas 34 pruebas del archivo antes y después; 1013 en toda la suite y PHPStan sin errores.
+
+## Partir TasaDelDiaTest
+- ♻️ `tests/Integration/TasaDelDiaTest.php` (394 líneas, 17 pruebas) se parte por tema en cuatro clases: `TasaDelDiaTest` (la tasa que graba cada fila), `TasaDelDiaIngresosYCarteraTest`, `TasaDelDiaNotasDeCreditoTest` y `TasaDelDiaEsquemaTest`. Lo que compartían (la moneda sin movimientos, el cliente de prueba y los ayudantes) va a `TasaDelDiaTestCase`, que extiende `IntegracionTestCase`.
+- 🧪 Las mismas 17 pruebas del archivo antes y después; 1013 en toda la suite y PHPStan sin errores.
+
+## Séptima pasada (21-dic-2026): archivos de más de 100 líneas
+- ♻️ `ActualizadorDeTasas` (233 → 145): la comprobación de la fuente (cobertura y antigüedad) pasa a
+	`ComprobacionDeLaFuente`, la comparación de cada tasa con la actual y su rango a `TasaPropuesta`, y el texto de la
+	auditoría a `AuditoriaDeTasas`. Mismas reglas, mismos mensajes y misma transacción; `CAMBIO_MAXIMO` se queda donde
+	estaba.
+
+## Partir funciones_de_vista.php
+- ♻️ `src/Vista/funciones_de_vista.php` (205 líneas, 15 funciones) se parte por tema: se queda con `e()`, `tarjeta_kpi()` y `etiqueta_de_mes()`; el resto pasa a `src/Vista/funciones/` (`dinero.php`, `variaciones.php`, `enlaces.php` y `graficos.php`). Las funciones se movieron tal cual; composer carga los cinco archivos (`autoload.files`).
+- 🧪 `EscapadoDeLasVistasTest` y `TextoVisibleTest` ahora también miran `src/Vista/funciones/`; sin eso, un `htmlspecialchars()` en un archivo nuevo no lo vería ninguna guarda. El HTML de 18 pantallas es igual antes y después.
+
+## BoletasController cede el alta de boletas
+- ♻️ `BoletasController` (208 → 186 líneas): lo que hacía `nueva()` al recibir el formulario (validar token, cliente y campos, y crear la boleta con su auditoría una sola vez por formulario) pasa a `Operaciones/AltaDeBoleta`, con la misma forma que `AltaDeCliente` y `RegistroDePago`: devuelve la redirección o el mensaje del formulario.
+- 🧪 Dos pruebas nuevas en `AltasEnviosRepetidosTest`: el alta de una boleta sin token de envío, y con un cliente que no existe. Antes saltarse cualquiera de esas dos comprobaciones no hacía fallar nada. 1015 pruebas en toda la suite y PHPStan sin errores.
+
+## Octava pasada (21-dic-2026): archivos de más de 100 líneas
 - ♻️ `NotaCreditoRepository` (238 → 174): el listado de la pantalla y su exportación pasan a `ListadoDeNotas` (88), que arma la
 	consulta una sola vez para los dos. Mismas consultas y mismas cifras; cambian los nombres de clase en `NotasCreditoController` y
 	las pruebas.

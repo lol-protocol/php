@@ -141,12 +141,12 @@ final class RecordLinker
 
     private function normalize(?string $text): string
     {
-        return preg_replace('/[^a-z0-9]/', '', TextFolding::fold($text ?? ''));
+        return preg_replace('/[^a-z0-9]/', '', TextFolding::fold($text ?? '')) ?? '';
     }
 
     private function normalizeStreet(string $street): string
     {
-        $words = preg_split('/[^a-z0-9]+/', AccentFolding::fold(mb_strtolower($street, 'UTF-8')), -1, PREG_SPLIT_NO_EMPTY);
+        $words = preg_split('/[^a-z0-9]+/', AccentFolding::fold(mb_strtolower($street, 'UTF-8')), -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
         return implode(' ', array_map(fn($w) => self::STREET_ABBREVIATIONS[$w] ?? $w, $words));
     }
