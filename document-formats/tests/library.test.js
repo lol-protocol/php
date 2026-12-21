@@ -698,3 +698,23 @@ test('DocumentFormats.load takes the address of the app/ folder and looks every 
     const plain = await DocumentFormats.load({ only: [] });
     assert.equal(plain.formats.length, docs.formats.length, 'no basePath keeps the paths as they were');
 });
+
+test('a word that is also a property of Object ("constructor") neither breaks the index nor the search', () => {
+    // With a plain `{}` as the index, `index.constructor` is the function Object: indexing a row whose
+    // text says "constructor" threw, and searching for it threw `forEach is not a function`.
+    const formats = [
+        { format_name: 'Plan', country: 'Spain', category: 'Paper', description: 'hoja del constructor', width_mm: 210, height_mm: 297 },
+        { format_name: 'A4', country: 'Intl', category: 'Paper', description: 'standard', width_mm: 210, height_mm: 297 }
+    ];
+    const searcher = new FormatSearcher(formats);
+    assert.deepEqual(searcher.search('constructor').map(f => f.format_name), ['Plan']);
+    assert.deepEqual(searcher.search('Constructor').map(f => f.format_name), ['Plan']);
+    assert.deepEqual(new FormatSearcher([formats[1]]).search('constructor'), [], 'searching it with no row that has it finds nothing, and does not throw');
+});
+
+test('exportAsCSV quotes a value with a carriage return, so a reader keeps it in one record', () => {
+    const rows = [{ name: 'one\rtwo', note: 'plain' }, { name: 'next', note: 'x' }];
+    const csv = new FormatBatchProcessor(rows).exportAsCSV();
+    assert.ok(csv.includes('"one\rtwo"'));
+    assert.equal(parseCSV(csv).length, 2);
+});

@@ -353,7 +353,8 @@ class FormatSearcher {
     buildIndex() {
         const MIN_WORD_LENGTH = 2;
         const STOP_WORDS = new Set(['a', 'an', 'the', 'for', 'and', 'or', 'in', 'to', 'of', 'is']);
-        const index = {};
+        // Sin prototipo: con `{}`, la palabra «constructor» ya existe en el objeto (es la función Object) y rompe el índice.
+        const index = Object.create(null);
 
         this.formats.forEach((format, idx) => {
             const words = searchWords([
@@ -891,7 +892,7 @@ class FormatBatchProcessor {
         data.forEach(row => {
             const values = headers.map(h => {
                 const value = row[h];
-                return typeof value === 'string' && /[",\n]/.test(value)
+                return typeof value === 'string' && /[",\r\n]/.test(value)
                     ? `"${value.replace(/"/g, '""')}"`
                     : value;
             });
