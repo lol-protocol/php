@@ -12,6 +12,8 @@ use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\PagoRepository;
+use App\Repositories\PurgaDeAnonimizados;
+use App\Repositories\RestauracionDeCliente;
 use App\Repositories\SegmentacionRepository;
 use PDOException;
 
@@ -133,7 +135,7 @@ final class AnonimizacionRepositoryTest extends IntegracionTestCase
         self::assertFalse($this->repo->anonimizar($this->clienteId), 'la segunda no hace nada');
         self::assertFalse($this->repo->anonimizar(2147483000), 'un cliente que no existe');
 
-        self::assertTrue($this->repo->deshacer($this->clienteId));
+        self::assertTrue((new RestauracionDeCliente())->deshacer($this->clienteId));
         self::assertSame($original, $this->cliente()['email'], 'volvio el email verdadero, no el anonimo');
     }
 
@@ -175,8 +177,8 @@ final class AnonimizacionRepositoryTest extends IntegracionTestCase
         $auditoriaAntes = $this->detalleDeLaAuditoria();
         $this->repo->anonimizar($this->clienteId);
 
-        self::assertNotNull($this->repo->deshacibleHasta($this->clienteId));
-        self::assertTrue($this->repo->deshacer($this->clienteId));
+        self::assertNotNull((new RestauracionDeCliente())->deshacibleHasta($this->clienteId));
+        self::assertTrue((new RestauracionDeCliente())->deshacer($this->clienteId));
 
         $c = $this->cliente();
         self::assertSame([$antes['nombre'], $antes['email'], $antes['ciudad']], [$c['nombre'], $c['email'], $c['ciudad']]);
@@ -185,12 +187,12 @@ final class AnonimizacionRepositoryTest extends IntegracionTestCase
         self::assertSame([$usuarioAntes['nombre'], $usuarioAntes['email']], [$u['nombre'], $u['email']]);
         self::assertNull($u['anonimizado_en']);
         self::assertSame($auditoriaAntes, $this->detalleDeLaAuditoria());
-        self::assertNull($this->repo->deshacibleHasta($this->clienteId), 'ya no queda nada guardado');
+        self::assertNull((new RestauracionDeCliente())->deshacibleHasta($this->clienteId), 'ya no queda nada guardado');
         self::assertSame(
             0,
             (int) Database::connection()->query("SELECT COUNT(*) FROM datos_anonimizados_funnel WHERE cliente_id = {$this->clienteId}")->fetchColumn()
         );
-        self::assertFalse($this->repo->deshacer($this->clienteId), 'deshacer dos veces no hace nada');
+        self::assertFalse((new RestauracionDeCliente())->deshacer($this->clienteId), 'deshacer dos veces no hace nada');
     }
 
     public function testElPlazoEsDeSieteDias(): void
@@ -211,12 +213,12 @@ final class AnonimizacionRepositoryTest extends IntegracionTestCase
         $this->repo->anonimizar($this->clienteId);
         $db->exec("UPDATE datos_anonimizados SET vence_en = now() - interval '1 minute' WHERE cliente_id = {$this->clienteId}");
 
-        self::assertNull($this->repo->deshacibleHasta($this->clienteId), 'vencido: ya no se ofrece deshacer');
-        self::assertFalse($this->repo->deshacer($this->clienteId), 'y no se puede');
+        self::assertNull((new RestauracionDeCliente())->deshacibleHasta($this->clienteId), 'vencido: ya no se ofrece deshacer');
+        self::assertFalse((new RestauracionDeCliente())->deshacer($this->clienteId), 'y no se puede');
         self::assertSame("Cliente anonimizado #{$this->clienteId}", $this->cliente()['nombre']);
-        self::assertGreaterThanOrEqual(1, $this->repo->pendientesDePurga());
+        self::assertGreaterThanOrEqual(1, (new PurgaDeAnonimizados())->pendientesDePurga());
 
-        self::assertGreaterThanOrEqual(1, $this->repo->purgarVencidos());
+        self::assertGreaterThanOrEqual(1, (new PurgaDeAnonimizados())->purgarVencidos());
 
         self::assertSame(0, (int) $db->query("SELECT COUNT(*) FROM datos_anonimizados WHERE cliente_id = {$this->clienteId}")->fetchColumn());
         self::assertSame(0, (int) $db->query("SELECT COUNT(*) FROM datos_anonimizados_funnel WHERE cliente_id = {$this->clienteId}")->fetchColumn());
@@ -227,9 +229,9 @@ final class AnonimizacionRepositoryTest extends IntegracionTestCase
     {
         $this->repo->anonimizar($this->clienteId);
 
-        $this->repo->purgarVencidos();
+        (new PurgaDeAnonimizados())->purgarVencidos();
 
-        self::assertNotNull($this->repo->deshacibleHasta($this->clienteId));
+        self::assertNotNull((new RestauracionDeCliente())->deshacibleHasta($this->clienteId));
     }
 
     public function testSiElEmailOriginalLoTomoOtroClienteNoSeDeshaceNada(): void
@@ -242,14 +244,14 @@ final class AnonimizacionRepositoryTest extends IntegracionTestCase
         ]);
 
         try {
-            Database::transaccion(fn (): bool => $this->repo->deshacer($this->clienteId));
+            Database::transaccion(fn (): bool => (new RestauracionDeCliente())->deshacer($this->clienteId));
             self::fail('el email ya lo usa otro cliente');
         } catch (PDOException $e) {
             self::assertSame('23505', (string) $e->getCode(), 'unique_violation');
         }
 
         self::assertSame("Cliente anonimizado #{$this->clienteId}", $this->cliente()['nombre'], 'queda anonimizado');
-        self::assertNotNull($this->repo->deshacibleHasta($this->clienteId), 'y sigue en plazo');
+        self::assertNotNull((new RestauracionDeCliente())->deshacibleHasta($this->clienteId), 'y sigue en plazo');
     }
 
     public function testElSelectorDeClientesNoOfreceAUnAnonimizado(): void
