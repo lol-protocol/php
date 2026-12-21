@@ -17,6 +17,7 @@ use App\Http\Peticion;
 use App\Dominio\ReglasDeBoleta;
 use App\Operaciones\AnulacionDeBoleta;
 use App\Operaciones\EdicionDeBoleta;
+use App\Repositories\ListadoDeBoletas;
 use App\Repositories\CarteraAbierta;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
@@ -43,7 +44,7 @@ final class BoletasController
 
         $ingresosRepo = new IngresosYCobrosRepository();
         $antiguedad = (new CarteraAbierta())->carteraPorAntiguedad();
-        $listado = (new BoletaRepository())->listado($desde, $hasta, $estado ?: null, $cliente ?: null, $pagina);
+        $listado = (new ListadoDeBoletas())->listado($desde, $hasta, $estado ?: null, $cliente ?: null, $pagina);
 
         View::render('boletas/listado', $filtros + [
             'estado' => $estado,
@@ -77,7 +78,7 @@ final class BoletasController
         Descarga::csv(
             CsvDeBoletas::NOMBRE,
             CsvDeBoletas::CABECERA,
-            CsvDeBoletas::filas((new BoletaRepository())->exportar($desde, $hasta, $estado ?: null, $cliente ?: null))
+            CsvDeBoletas::filas((new ListadoDeBoletas())->exportar($desde, $hasta, $estado ?: null, $cliente ?: null))
         );
     }
 

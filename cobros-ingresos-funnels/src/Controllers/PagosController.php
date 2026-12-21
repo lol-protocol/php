@@ -19,6 +19,7 @@ use App\Operaciones\AnulacionDePago;
 use App\Operaciones\EdicionDePago;
 use App\Operaciones\RegistroDePago;
 use App\Repositories\BoletaRepository;
+use App\Repositories\ListadoDeBoletas;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\MonedaRepository;
@@ -113,7 +114,7 @@ final class PagosController
             'clientes' => $clienteRepo->paraSelector(),
             'clientesTruncados' => $clienteRepo->superaElLimiteDelSelector(),
             'clienteElegido' => $clienteElegido,
-            'boletasCliente' => $clienteElegido ? $boletaRepo->porCliente($clienteId) : [],
+            'boletasCliente' => $clienteElegido ? (new ListadoDeBoletas())->porCliente($clienteId) : [],
             'error' => $error,
             'valores' => $_POST,
             'activePage' => 'pagos',

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\ListadoDeBoletas;
 use App\Repositories\CarteraAbierta;
-use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\CobranzaRepository;
 use App\Repositories\FlujoDeCajaRepository;
@@ -67,7 +67,7 @@ final class RendimientoAEscalaTest extends IntegracionTestCase
     public function testElFiltroDeEstadoPaginaEnSqlYNoTraeElRangoCompletoAPhp(): void
     {
         $this->cargarBoletas();
-        $repo = new BoletaRepository();
+        $repo = new ListadoDeBoletas();
         $listado = null;
 
         $pico = $this->picoDeMemoria(function () use ($repo, &$listado): void {
@@ -213,7 +213,7 @@ final class RendimientoAEscalaTest extends IntegracionTestCase
     public function testExportarTodasLasBoletasNoLasJuntaEnMemoria(): void
     {
         $this->cargarBoletas();
-        $repo = new BoletaRepository();
+        $repo = new ListadoDeBoletas();
         $contadas = 0;
         $pagadas = 0;
 

@@ -10,8 +10,8 @@ use App\Dominio\MayoriaDeEdad;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
 use App\Operaciones\AltaDeCliente;
+use App\Repositories\ListadoDeBoletas;
 use App\Repositories\AnonimizacionRepository;
-use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\FunnelRepository;
 use App\Repositories\NotaCreditoRepository;
@@ -49,7 +49,7 @@ final class ClientesController
 
         View::render('clientes/ficha', [
             'cliente' => $cliente,
-            'boletas' => (new BoletaRepository())->porCliente($id),
+            'boletas' => (new ListadoDeBoletas())->porCliente($id),
             'pagos' => (new PagoRepository())->porCliente($id),
             'notasCredito' => (new NotaCreditoRepository())->porCliente($id),
             'viajeFunnel' => (new FunnelRepository())->viajeDeCliente($id),

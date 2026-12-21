@@ -50,7 +50,7 @@ final class Paginacion
     /**
      * Una pagina de un listado: cuenta las filas de la consulta, acota la pagina
      * pedida a las que existen y trae solo las filas de esa pagina. Es el esqueleto
-     * que repetian BoletaRepository::listado(), ClienteRepository::buscar() y
+     * que repetian ListadoDeBoletas::listado(), ClienteRepository::buscar() y
      * PagoRepository::listado(); lo propio de cada uno (columnas, tablas, filtros)
      * queda en su repositorio.
      *

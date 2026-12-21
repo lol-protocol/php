@@ -6,6 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Vista\Paginacion;
+use App\Repositories\ListadoDeBoletas;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\PagoRepository;
@@ -97,7 +98,7 @@ final class ListadosPaginadosTest extends IntegracionTestCase
             (new PagoRepository())->crear(['boleta_id' => null, 'cliente_id' => $c['id'], 'monto' => 10, 'moneda_codigo' => $c['moneda_codigo'], 'fecha_pago' => $hoy, 'metodo' => 'efectivo']);
         }
 
-        self::assertSame(1, (new BoletaRepository())->listado($hoy, $hoy, null, 'q_z')['total']);
+        self::assertSame(1, (new ListadoDeBoletas())->listado($hoy, $hoy, null, 'q_z')['total']);
         self::assertSame(1, (new PagoRepository())->listado($hoy, $hoy, 'q_z')['total']);
     }
 

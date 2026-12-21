@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Vista\Paginacion;
-use App\Repositories\BoletaRepository;
+use App\Repositories\ListadoDeBoletas;
 use App\Repositories\CobranzaRepository;
 use App\Repositories\PagoRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -56,7 +56,7 @@ final class ExportacionDeListadosTest extends IntegracionTestCase
     #[DataProvider('filtrosDeBoletas')]
     public function testLasBoletasExportadasSonLasDeTodasLasPaginasDelListado(?string $estado, ?string $cliente): void
     {
-        $repo = new BoletaRepository();
+        $repo = new ListadoDeBoletas();
 
         $paginadas = self::todasLasPaginas(fn (int $p): array => $repo->listado(self::DESDE, self::HASTA, $estado, $cliente, $p));
         $exportadas = iterator_to_array($repo->exportar(self::DESDE, self::HASTA, $estado, $cliente), false);
@@ -70,14 +70,14 @@ final class ExportacionDeListadosTest extends IntegracionTestCase
 
     public function testElFiltroDeEstadoDeVerdadFiltra(): void
     {
-        $exportadas = iterator_to_array((new BoletaRepository())->exportar(self::DESDE, self::HASTA, 'pagada', null), false);
+        $exportadas = iterator_to_array((new ListadoDeBoletas())->exportar(self::DESDE, self::HASTA, 'pagada', null), false);
 
         self::assertNotSame([], $exportadas, 'los datos de ejemplo tienen boletas pagadas');
         foreach ($exportadas as $boleta) {
             self::assertSame('pagada', $boleta['estado']);
         }
         self::assertLessThan(
-            count(iterator_to_array((new BoletaRepository())->exportar(self::DESDE, self::HASTA), false)),
+            count(iterator_to_array((new ListadoDeBoletas())->exportar(self::DESDE, self::HASTA), false)),
             count($exportadas),
             'y no todas son pagadas'
         );

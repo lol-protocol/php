@@ -7,6 +7,7 @@ namespace App\Tests\Integration;
 use App\Nucleo\Database;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
+use App\Repositories\ListadoDeBoletas;
 use App\Repositories\PagoRepository;
 
 /**
@@ -20,7 +21,7 @@ final class BoletaRepositoryTest extends IntegracionTestCase
     public function testListadoFiltradoPorEstadoSoloDevuelveEseEstado(): void
     {
         $repo = new BoletaRepository();
-        $vencidas = $repo->listado('2000-01-01', '2100-01-01', 'vencida')['filas'];
+        $vencidas = (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01', 'vencida')['filas'];
 
         foreach ($vencidas as $boleta) {
             self::assertSame('vencida', $boleta['estado']);
@@ -31,13 +32,13 @@ final class BoletaRepositoryTest extends IntegracionTestCase
     public function testFiltroPorClienteSoloDevuelveEseCliente(): void
     {
         $repo = new BoletaRepository();
-        $todas = $repo->listado('2000-01-01', '2100-01-01')['filas'];
+        $todas = (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01')['filas'];
         if ($todas === []) {
             self::markTestSkipped('No hay boletas seedeadas para probar el filtro.');
         }
 
         $nombreCliente = $todas[0]['cliente'];
-        $filtradas = $repo->listado('2000-01-01', '2100-01-01', null, $nombreCliente)['filas'];
+        $filtradas = (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01', null, $nombreCliente)['filas'];
 
         self::assertNotEmpty($filtradas);
         foreach ($filtradas as $b) {
@@ -50,7 +51,7 @@ final class BoletaRepositoryTest extends IntegracionTestCase
         // El filtro por estado se aplica antes de paginar, asi que esto no
         // depende de en que pagina (ni en que orden) hayan caido las anuladas.
         $repo = new BoletaRepository();
-        $soloAnuladas = $repo->listado('2000-01-01', '2100-01-01', 'anulada')['filas'];
+        $soloAnuladas = (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01', 'anulada')['filas'];
 
         if ($soloAnuladas === []) {
             self::markTestSkipped('No hay boletas anuladas seedeadas para probar el filtro.');
@@ -65,7 +66,7 @@ final class BoletaRepositoryTest extends IntegracionTestCase
     public function testPaginacionDevuelveComoMaximoElTamanioDePaginaYRespetaElTotal(): void
     {
         $repo = new BoletaRepository();
-        $listado = $repo->listado('2000-01-01', '2100-01-01', null, null, 1);
+        $listado = (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01', null, null, 1);
 
         self::assertGreaterThan(1, $listado['totalPaginas'], 'el seed tiene que dar mas de una pagina de boletas para que esta prueba pruebe algo');
 
@@ -73,7 +74,7 @@ final class BoletaRepositoryTest extends IntegracionTestCase
         // filas y, juntas, tienen exactamente el total, sin repetir ninguna.
         $ids = [];
         for ($pagina = 1; $pagina <= $listado['totalPaginas']; $pagina++) {
-            $filas = $repo->listado('2000-01-01', '2100-01-01', null, null, $pagina)['filas'];
+            $filas = (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01', null, null, $pagina)['filas'];
             self::assertLessThanOrEqual(\App\Vista\Paginacion::POR_PAGINA, count($filas));
             array_push($ids, ...array_column($filas, 'id'));
         }
@@ -108,8 +109,8 @@ final class BoletaRepositoryTest extends IntegracionTestCase
             ]);
         }
 
-        $pagina1 = $repo->listado($fechaFija, $fechaFija, null, null, 1);
-        $pagina2 = $repo->listado($fechaFija, $fechaFija, null, null, 2);
+        $pagina1 = (new ListadoDeBoletas())->listado($fechaFija, $fechaFija, null, null, 1);
+        $pagina2 = (new ListadoDeBoletas())->listado($fechaFija, $fechaFija, null, null, 2);
 
         self::assertSame($cantidad, $pagina1['total']);
         $idsPagina1 = array_column($pagina1['filas'], 'id');
@@ -125,7 +126,7 @@ final class BoletaRepositoryTest extends IntegracionTestCase
         // vez de traer todo a PHP; esto confirma que el total que devuelve
         // coincide con una cuenta hecha aparte, directo contra la base.
         $repo = new BoletaRepository();
-        $listado = $repo->listado('2000-01-01', '2100-01-01', null, null, 1);
+        $listado = (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01', null, null, 1);
 
         $totalIndependiente = (int) Database::connection()->query(
             "SELECT COUNT(*) FROM boletas WHERE fecha_emision BETWEEN '2000-01-01' AND '2100-01-01'"
@@ -148,17 +149,17 @@ final class BoletaRepositoryTest extends IntegracionTestCase
         $repo = new BoletaRepository();
 
         foreach ([null, 'pagada'] as $estado) {
-            $primera = $repo->listado('2000-01-01', '2100-01-01', $estado, null, 1);
+            $primera = (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01', $estado, null, 1);
             if ($primera['total'] === 0) {
                 continue;
             }
 
-            $ultima = $repo->listado('2000-01-01', '2100-01-01', $estado, null, (int) '9999999999999999999');
+            $ultima = (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01', $estado, null, (int) '9999999999999999999');
 
             self::assertSame($primera['totalPaginas'], $ultima['pagina'], 'tiene que quedar parado en la ultima pagina');
             self::assertNotEmpty($ultima['filas'], 'la ultima pagina real siempre trae filas');
             self::assertSame(
-                $repo->listado('2000-01-01', '2100-01-01', $estado, null, $primera['totalPaginas'])['filas'],
+                (new ListadoDeBoletas())->listado('2000-01-01', '2100-01-01', $estado, null, $primera['totalPaginas'])['filas'],
                 $ultima['filas']
             );
         }
@@ -223,23 +224,23 @@ final class BoletaRepositoryTest extends IntegracionTestCase
 
         $esperado = ['vencida' => 26, 'pagada' => 3, 'parcial' => 2, 'pendiente' => 4, 'anulada' => 1];
         foreach ($esperado as $estado => $cantidad) {
-            $listado = $repo->listado($fecha, $fecha, $estado);
+            $listado = (new ListadoDeBoletas())->listado($fecha, $fecha, $estado);
             self::assertSame($cantidad, $listado['total'], "total de boletas {$estado}");
             foreach ($listado['filas'] as $fila) {
                 self::assertSame($estado, $fila['estado'], "una fila de {$estado} muestra otro estado");
             }
         }
-        self::assertSame(array_sum($esperado), $repo->listado($fecha, $fecha)['total'], 'los cinco estados se reparten todas las boletas');
+        self::assertSame(array_sum($esperado), (new ListadoDeBoletas())->listado($fecha, $fecha)['total'], 'los cinco estados se reparten todas las boletas');
 
-        $pagina1 = $repo->listado($fecha, $fecha, 'vencida', null, 1);
-        $pagina2 = $repo->listado($fecha, $fecha, 'vencida', null, 2);
+        $pagina1 = (new ListadoDeBoletas())->listado($fecha, $fecha, 'vencida', null, 1);
+        $pagina2 = (new ListadoDeBoletas())->listado($fecha, $fecha, 'vencida', null, 2);
         self::assertSame(2, $pagina1['totalPaginas']);
         self::assertCount(\App\Vista\Paginacion::POR_PAGINA, $pagina1['filas']);
         self::assertCount(1, $pagina2['filas']);
         self::assertEmpty(array_intersect(array_column($pagina1['filas'], 'id'), array_column($pagina2['filas'], 'id')));
 
-        self::assertSame(26, $repo->listado($fecha, $fecha, 'vencida', $cliente['nombre'])['total'], 'estado y cliente a la vez');
-        self::assertSame(0, $repo->listado($fecha, $fecha, 'vencida', 'Nadie se llama asi ' . uniqid())['total']);
+        self::assertSame(26, (new ListadoDeBoletas())->listado($fecha, $fecha, 'vencida', $cliente['nombre'])['total'], 'estado y cliente a la vez');
+        self::assertSame(0, (new ListadoDeBoletas())->listado($fecha, $fecha, 'vencida', 'Nadie se llama asi ' . uniqid())['total']);
     }
 
     /**
@@ -301,7 +302,7 @@ final class BoletaRepositoryTest extends IntegracionTestCase
 
         $ids = array_values(array_map(
             static fn (array $b): int => (int) $b['id'],
-            array_filter($repo->porCliente(1), static fn (array $b): bool => $b['fecha_emision'] === $fecha)
+            array_filter((new ListadoDeBoletas())->porCliente(1), static fn (array $b): bool => $b['fecha_emision'] === $fecha)
         ));
         $esperado = $ids;
         rsort($esperado);
