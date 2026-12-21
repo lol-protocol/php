@@ -12,6 +12,8 @@ import java.util.Map;
 final class BuscadorDePasajes {
     /** En la búsqueda de libro largo, cuánto pesa que el pasaje traiga todas las palabras de la pregunta. */
     private static final double PESO_COBERTURA = 4.0;
+    /** Peso de la proximidad entre las palabras de la pregunta (ver Indice.reordenarPorProximidad); se apaga en chino y japonés. */
+    static final double PESO_PROXIMIDAD = 3.0;
     /** Cuántos de los mejores resultados se reordenan por cobertura. */
     private static final int CANDIDATOS = 30;
 
@@ -20,19 +22,22 @@ final class BuscadorDePasajes {
     private final List<Pasaje> unidades;
     private final double umbral;
     private final int pasajesParaCapitulo;
+    private final double pesoProximidad;
 
     /**
      * @param unidades lo que se busca: párrafos o ventanas de oraciones
      * @param indiceTexto solo en la búsqueda en dos pasos: el texto de los pasajes, sin el título (si no, null)
      * @param umbral puntaje coseno mínimo para citar un pasaje
      * @param pasajesParaCapitulo en dos pasos: cuántos de los mejores votan por su capítulo
+     * @param pesoProximidad en dos pasos: cuánto premia que las palabras de la pregunta estén juntas; 0 = no
      */
-    BuscadorDePasajes(Indice indice, Indice indiceTexto, List<Pasaje> unidades, double umbral, int pasajesParaCapitulo) {
+    BuscadorDePasajes(Indice indice, Indice indiceTexto, List<Pasaje> unidades, double umbral, int pasajesParaCapitulo, double pesoProximidad) {
         this.indice = indice;
         this.indiceTexto = indiceTexto;
         this.unidades = unidades;
         this.umbral = umbral;
         this.pasajesParaCapitulo = pasajesParaCapitulo;
+        this.pesoProximidad = pesoProximidad;
     }
 
     /** Los pasajes que más se parecen a los términos, del más parecido al menos, y solo los que pasan el umbral. */
@@ -57,7 +62,7 @@ final class BuscadorDePasajes {
         if (mejores.isEmpty() || mejores.get(0).puntaje() < umbral) {
             return List.of();
         }
-        List<Indice.Resultado> reordenados = indice.reordenarPorCobertura(mejores, terminos, PESO_COBERTURA);
+        List<Indice.Resultado> reordenados = indice.reordenarPorProximidad(indice.reordenarPorCobertura(mejores, terminos, PESO_COBERTURA), terminos, pesoProximidad);
         mejores = reordenados.subList(0, Math.min(pasajesParaCapitulo, reordenados.size()));
         Map<String, Double> porCapitulo = new LinkedHashMap<>();
         for (Indice.Resultado r : mejores) {
@@ -68,7 +73,8 @@ final class BuscadorDePasajes {
 
         List<Indice.Resultado> porTexto = indiceTexto.buscar(terminos, unidades.size());
         int corte = Math.min(CANDIDATOS * 3, porTexto.size());
-        List<Indice.Resultado> unidos = new ArrayList<>(indiceTexto.reordenarPorCobertura(porTexto.subList(0, corte), terminos, PESO_COBERTURA));
+        List<Indice.Resultado> unidos = new ArrayList<>(indiceTexto.reordenarPorProximidad(
+            indiceTexto.reordenarPorCobertura(porTexto.subList(0, corte), terminos, PESO_COBERTURA), terminos, pesoProximidad));
         unidos.addAll(porTexto.subList(corte, porTexto.size()));
         porTexto = unidos;
 

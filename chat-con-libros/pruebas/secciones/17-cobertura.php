@@ -28,3 +28,18 @@ echo "Palabras de la pregunta que el libro conoce (Indice::fraccionConocida)\n";
 comprobar('si el libro conoce una de cuatro palabras, la fracción es 0,25', abs($indiceCob->fraccionConocida([['alfa'], ['zeta'], ['eta'], ['teta']]) - 0.25) < 1e-9);
 comprobar('una palabra cuenta como conocida si el libro tiene algún sinónimo suyo', $indiceCob->fraccionConocida([['zeta', 'beta'], ['eta']]) === 0.5);
 comprobar('sin palabras no hay nada que desconocer: 1', $indiceCob->fraccionConocida([]) === 1.0);
+
+echo "Reordenamiento por proximidad (libro largo)\n";
+$indiceProx = new Indice([
+    ['alfa', 'uno', 'dos', 'tres', 'cuatro', 'beta'], // 0: las dos palabras, lejos una de la otra
+    ['alfa', 'beta', 'uno', 'dos', 'tres', 'cuatro'], // 1: las mismas palabras, pegadas
+    ['alfa', 'uno', 'dos', 'tres', 'cuatro', 'cinco'], // 2: una sola palabra de la pregunta
+]);
+$consultaProx = ['alfa', 'beta'];
+$porCosenoProx = $indiceProx->buscar($consultaProx, 3);
+comprobar('sin reordenar, empatan y gana el primer pasaje (el de las palabras lejos)', $porCosenoProx[0]['pasaje'] === 0, json_encode($porCosenoProx) ?: '');
+$porProximidad = $indiceProx->reordenarPorProximidad($porCosenoProx, $consultaProx, 3.0);
+comprobar('por proximidad, gana el pasaje con las palabras pegadas', $porProximidad[0]['pasaje'] === 1 && $porProximidad[1]['pasaje'] === 0, json_encode($porProximidad) ?: '');
+comprobar('un pasaje con una sola palabra de la pregunta conserva su puntaje', abs(array_column($porProximidad, 'puntaje', 'pasaje')[2] - array_column($porCosenoProx, 'puntaje', 'pasaje')[2]) < 1e-12);
+comprobar('con peso 0 no cambia nada', $indiceProx->reordenarPorProximidad($porCosenoProx, $consultaProx, 0.0) === $porCosenoProx);
+comprobar('una palabra repetida no cuenta como dos: el tramo es el de las palabras distintas', array_column((new Indice([['alfa', 'alfa', 'alfa', 'beta'], ['alfa', 'x', 'x', 'beta']]))->reordenarPorProximidad([['pasaje' => 0, 'puntaje' => 1.0], ['pasaje' => 1, 'puntaje' => 1.0]], $consultaProx, 1.0), 'pasaje') === [0, 1]);

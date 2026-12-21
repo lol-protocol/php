@@ -3,7 +3,6 @@
 | Prioridad | Qué | Qué falta |
 |---|---|---|
 | 🔴 Alta | Probar el modo con IA contra la API real | Tu clave: `export ANTHROPIC_API_KEY=...` y `php bin/probar-ia.php` |
-| 🟡 Media | Mirar la proximidad entre las palabras de la pregunta, además de la cobertura (que ya está, ver `docs/medicion.md`) | Probarlo con `bin/generar-preguntas.php` y `bin/medir.php` |
 | 🟢 Baja | Callar aún mejor cuando el libro no responde | Ya calla si el libro conoce menos del 40 % de las palabras (ver `docs/medicion.md`); una pregunta fuera de tema con la mitad de sus palabras en el libro («capital», «system») sigue sin callar. Haría falta otra señal
 | 🟡 Media | Votación de capítulo adaptativa y realimentación de pseudo-relevancia | Probarlas con `bin/generar-preguntas.php` y `bin/medir.php` antes de dejarlas |
 | 🟡 Media | BM25 | Poca esperanza: pesar los términos por capítulo no ayudó |
