@@ -1,8 +1,10 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 .gitignore	Lo que git no versiona en esta carpeta	3	3	Otro			no	no		n/a	📄
-CHANGELOG.md	Changelog	1697	1500	Markdown			no	no	🙂	n/a	📄🔣
+00-LEEME.md	🛡️ Revisión de contenido difamatorio — guía corta	37	25	Markdown			no	no	🛡️🧭✅🧰📦🧪👀🔌🌐🔤🚦🗂🙈🖥📖📤❓⚠🧑⚖🔐🧱	n/a	📄🔣
+02-PENDIENTES.md	📋 Pendientes de `defamatory-content-review/`	27	18	Markdown			no	no	📋🔴🏷️🗣🧾🟡🔧🧩🌐🟢🔡🧮🖥✔	n/a	📄🔣
+CHANGELOG.md	Changelog	1707	1510	Markdown			no	no	🙂	n/a	📄🔣
 CONTRIBUTING.md	Contribuir	171	144	Markdown			no	no		n/a	📄
-README.md	Módulo de Revisión de Contenido Difamatorio	1270	1052	Markdown			no	no	🙂	n/a	📄🔣
+README.md	Módulo de Revisión de Contenido Difamatorio	1271	1053	Markdown			no	no	🙂	n/a	📄🔣
 bin/apply-review.php	Aplica a config/ una planilla de review/ llenada por un hablante nativo (ver	47	34	PHP	PHP >=8.1	75	sí	no		no	💬
 bin/benchmark.php	Benchmark: nombres completos validados por segundo, por idioma, sobre el	40	26	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 bin/false-positives.php	Palabras frecuentes de un idioma que el chat censuraría (decisión review o reject).	41	23	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
@@ -125,7 +127,7 @@ examples/07-dictionary-status.php	7. Estado de los diccionarios.	37	26	PHP	PHP >
 examples/08-risk-type-breakdown.php	8. Reparto por tipo de riesgo (español).	14	7	PHP	PHP >=8.1	65	sí	no		no	💬📏
 examples/09-scoring-policy.php	9. Ajustar la política de puntuación (ScoringPolicy).	43	27	PHP	PHP >=8.1	65	sí	no		no	💬📏
 examples/10-chat-lines.php	10. Revisar mensajes de chat (ChatLineReviewer): insultos, burlas, contenido sexual y bélico.	42	29	PHP	PHP >=8.1	65	sí	no		no	💬📏
-js/example.html	Página de prueba	25	22	HTML		65	sí	no		no	💬📏
+js/example.html	Página de prueba	25	22	HTML		90	sí	no		sí	💬🧪📏
 js/limit-repeated-letters.js	Tope de letras iguales seguidas para el front (máx. 2) — sin dependencias	132	89	JavaScript		100	sí	no		sí	💬🧪
 js/tests/attach.test.js	Pruebas de attach()/attachAll(): recortar lo que se escribe en un campo sin perder el cursor	78	64	JavaScript		100	sí	no		es prueba	💬🧪
 js/tests/limit-repeated-letters.test.js	Pruebas del recorte de letras repetidas, sin campo de texto	69	56	JavaScript		90	sí	no	😀	es prueba	💬🧪🔣
@@ -173,7 +175,7 @@ review/urgente/tha.csv	Planilla de revisión urgente del tailandés (ver review/
 review/vie.csv	Planilla de revisión nativa del idioma vie (ver review/README.md)	227	227	CSV			no	no		n/a	📄
 review/yue.csv	Planilla de revisión nativa del idioma yue (ver review/README.md)	180	180	CSV			no	no		n/a	📄
 src/Chat/ChatLineResult.php	Decisión, tipos de contenido y línea censurada de un mensaje	70	46	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/Chat/ChatLineReviewer.php	Revisión de mensajes de chat — ver «Revisar mensajes de chat»	101	60	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/Chat/ChatLineReviewer.php	Revisión de mensajes de chat — ver «Revisar mensajes de chat»	122	75	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/ChatMatches.php	Operaciones sobre los hallazgos y frases con forma — internos	100	58	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/ChatPatternMatcher.php	Operaciones sobre los hallazgos y frases con forma — internos	57	32	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Chat/ChatTopics.php	Lista de temas de un idioma (palabras, ambiguas y patrones) — interno	102	55	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -243,7 +245,7 @@ src/Http/LongText.php	Un texto largo (una biografía, una nota) revisado por par
 src/Http/LongTextSeam.php	La costura de un corte de LongText: el final de una parte unido al principio de la	60	34	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Http/ModerationEndpoint.php	Endpoint JSON del chat, sin superglobales — lo usa public/moderar.php	113	73	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Http/RateLimiter.php	Cuántas peticiones puede hacer un mismo cliente en una ventana de tiempo, sin	86	62	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/Http/TextMarks.php	Qué encuentra el filtro en un texto de cualquier largo, revisado en varios idiomas a la vez y con una etiqueta	46	25	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
+src/Http/TextMarks.php	Qué encuentra el filtro en un texto de cualquier largo, revisado en varios idiomas a la vez y con una etiqueta	48	25	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/Language/LanguageAccess.php	Diccionarios y cobertura — $reviewer->languages()	76	42	PHP	PHP >=8.1	75	sí	no		no	💬
 src/Language/LanguageAffinity.php	Afinidad léxica — colaborador de LanguageRegistry	47	30	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/Language/LanguageRegistry.php	Identidad de idiomas (códigos, alias, familias)	108	70	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
@@ -334,8 +336,8 @@ tests/Chat/Patterns/PendingPatternsTest.php	Patrones escritos y a la espera de r
 tests/Chat/Patterns/PersonalDataTest.php	Un RUT, un correo, un teléfono o una dirección de alguien van a revisión	75	58	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Chat/Patterns/SensitiveDataPatternsTest.php	Orientación sexual, filiación, suicidio, violencia en la familia e	87	72	PHP	PHP >=8.1	85	sí	sí		es prueba	💬🗃️🧪
 tests/Chat/TargetContextTest.php	Animales, discapacidad y las entradas `'targeted' => true` sólo cuentan	94	76	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/Chat/Topics/BioTopicsTest.php	Los temas de biografía (`config/bio-topics/`): lo que alguien dice de SÍ MISMO. Son opcionales y no	72	55	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/Chat/Topics/BioTopicsUsageTest.php	Los temas de biografía (`config/bio-topics/`) en uso: que una biografía común no se marque, que sigan	90	68	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Chat/Topics/BioTopicsTest.php	Los temas de biografía (`config/bio-topics/`): lo que alguien dice de SÍ MISMO. Son opcionales y no	99	73	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/Chat/Topics/BioTopicsUsageTest.php	Los temas de biografía (`config/bio-topics/`) en uso: que una biografía común no se marque, que sigan	125	96	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Chat/Topics/ChatTopicsConfigTest.php	Integridad de config/chat-topics/*.php, como DictionaryIntegrityTest lo hace con los diccionarios.	82	68	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Chat/Topics/ChatTopicsCoverageTest.php	Los 33 idiomas tienen lista de temas de chat (config/chat-topics/) y cada	50	35	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/Chat/Topics/ChatTopicsExemptionsTest.php	Las excepciones de config/chat-topics/*.php (`legit`, `everyday`) tienen	53	40	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
