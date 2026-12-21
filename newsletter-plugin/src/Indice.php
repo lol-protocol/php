@@ -6,7 +6,7 @@ namespace LolProtocol\NewsletterPlugin\Docs;
 
 /**
  * Lo que los documentos numeran y se citan entre sí: las filas de docs/00, las decisiones y pendientes
- * de docs/05, y los puntos y preguntas de docs/06, más las filas abiertas de docs/00. Las tablas del modelo viven en `Modelo`. Un solo lugar sabe en qué archivo y sección vive cada serie.
+ * de docs/05, y los puntos y preguntas de docs/06. Las tablas del modelo viven en `Modelo` y las filas abiertas en `Abiertas`. Un solo lugar sabe en qué archivo y sección vive cada serie.
  */
 final class Indice
 {
@@ -23,7 +23,7 @@ final class Indice
     /** @return list<int> */
     public function filasDe00(): array
     {
-        return array_keys(Markdown::filasNumeradas($this->docs->texto(self::D00)));
+        return array_keys(Tabla::filasNumeradas($this->docs->texto(self::D00)));
     }
 
     /** @return list<int> */
@@ -74,38 +74,6 @@ final class Indice
             'punto' => $this->puntos(),
             'pregunta' => $this->preguntas(),
         ];
-    }
-
-    /**
-     * Las filas de docs/00 que siguen abiertas (propuesta, pendiente, diferido, ampliada, revisada o con «falta»);
-     * una «Reemplazada» no cuenta.
-     * @return list<int>
-     */
-    public function filasAbiertas(): array
-    {
-        $abiertas = [];
-        foreach (Markdown::filasNumeradas($this->docs->texto(self::D00)) as $numero => $fila) {
-            $celdas = Markdown::celdas($fila);
-            $estado = end($celdas);
-            if (!str_starts_with($estado, 'Reemplazada')
-                && preg_match('/Propuesta|Pendiente|Diferido|Ampliada|Revisada|falta/iu', $estado) === 1) {
-                $abiertas[] = $numero;
-            }
-        }
-        return $abiertas;
-    }
-
-    /**
-     * Las filas que cita la nota «Quedan abiertas» de docs/00, o null si la nota no existe.
-     * @return list<int>|null
-     */
-    public function filasCitadasComoAbiertas(): ?array
-    {
-        if (!preg_match('/^- Quedan abiertas: (.+)$/m', $this->docs->texto(self::D00), $nota)) {
-            return null;
-        }
-        preg_match_all('/\bla (\d+)\b/', $nota[1], $citadas);
-        return array_map('intval', $citadas[1]);
     }
 
     /** @return list<int> */

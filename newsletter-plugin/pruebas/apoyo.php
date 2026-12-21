@@ -42,3 +42,12 @@ function editado(string $ruta, string $buscar, string $poner): Documentos
 {
     return base([$ruta => str_replace($buscar, $poner, base()->texto($ruta))]);
 }
+
+/** Una prueba que compara el resultado con lo esperado y, si falla, muestra los dos. */
+function igual(string $nombre, mixed $esperado, mixed $real): void
+{
+    prueba($nombre, $esperado === $real);
+    if ($esperado !== $real) {
+        echo '  esperado: ' . json_encode($esperado, JSON_UNESCAPED_UNICODE) . "\n  real:     " . json_encode($real, JSON_UNESCAPED_UNICODE) . "\n";
+    }
+}

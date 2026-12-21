@@ -66,7 +66,7 @@ final class BuscadorDePasajes {
         mejores = reordenados.subList(0, Math.min(pasajesParaCapitulo, reordenados.size()));
         Map<String, Double> porCapitulo = new LinkedHashMap<>();
         for (Indice.Resultado r : mejores) {
-            porCapitulo.merge(unidades.get(r.pasaje()).capitulo(), r.puntaje(), Double::sum);
+            porCapitulo.merge(unidades.get(r.pasaje()).capitulo(), r.puntaje(), Math::max);
         }
         List<Map.Entry<String, Double>> capitulos = new ArrayList<>(porCapitulo.entrySet());
         capitulos.sort((a, b) -> Double.compare(b.getValue(), a.getValue())); // estable: a igual puntaje, el primero que apareció
