@@ -1,10 +1,9 @@
 # Diseño: formulario, panel de revisión y revisor
 
-**Estado (16 de diciembre de 2026): solo diseño, nada construido.** Es lo que falta para que una exclusión se pueda
-pedir y resolver sin cargar filas a mano (ver «Lo que falta» en [`INTEGRACION.md`](INTEGRACION.md)). Va en
-`url-routing/`, que tiene PR abiertos de otras sesiones (#960, #961 y #962 al escribir esto): **la persona a cargo
-decidió esperar a que se fusionen** antes de tocar esa carpeta. Lo que se vio al leer `url-routing/` (en `master`,
-el 16 de diciembre) está dicho como tal; lo que no se comprobó, también.
+**Estado (18 de diciembre de 2026): hecho todo: el repositorio, el revisor, el panel y el formulario (`/q/{id}/`, #1079). Falta enlazarlo y la pregunta 34.** Es lo que
+falta para que una exclusión se pueda pedir y resolver sin cargar filas a mano (ver «Lo que falta» en
+[`INTEGRACION.md`](INTEGRACION.md)). Va en `url-routing/`. El texto de abajo conserva el diseño del 16 de diciembre,
+con lo ya construido marcado como hecho; lo que se vio al leer `url-routing/` ese día está dicho como tal.
 
 ## Decisiones de la persona a cargo (2026-12-16)
 
@@ -14,6 +13,8 @@ el 16 de diciembre) está dicho como tal; lo que no se comprobó, también.
    nuevo, y es la parte con más riesgo de este diseño (ver «El revisor»).
 
 ## El formulario
+
+**Hecho (#1079), en `/q/{id}/`** (no en `/x/solicitar/`: `/x/` pide credencial y no se mezcla con una ruta pública). Pide solo quién pide y el motivo, no guarda contacto y confirma igual para cualquier id, exista o no, tenga ya una solicitud o no. Topes: `EXCLUSION_MAX_POR_HORA` (3) y `EXCLUSION_MAX_PENDIENTES` (200 en total, no por persona, para que el tope tampoco delate nada: cambió respecto a lo de abajo). El resto es el diseño original.
 
 Se parece al pedido de retiro (`/r/{id}/`, `RetiroController`) y reutiliza lo que ese ya resolvió, en lugar de
 inventar otra forma:
@@ -37,7 +38,7 @@ inventar otra forma:
 
 ## El panel
 
-Una cola en el área privada (`/0/…`, como `/0/3/` para los pedidos de retiro), con tres acciones por solicitud, cada
+**Hecho (#1073), con un cambio respecto al diseño:** el panel está en `/x/`, **fuera de `/0/`**, para que el revisor no pise el área de la cuenta. Una cola con tres acciones por solicitud, cada
 una con su token CSRF y cada una en **una sola transacción** que escribe la solicitud y su evento de auditoría:
 
 | Acción | Desde | Pide | Deja |
@@ -72,14 +73,14 @@ hace algo parecido con las lecturas), o enseñarle al migrador a leer un cuerpo 
 `AccessPolicy` hoy es «el propietario o nadie», y falla cerrado: sin `OWNER_TOKEN`, o con uno de menos de 20
 caracteres, nadie es el propietario. Un revisor sería un segundo secreto con el mismo trato.
 
-- **Propuesta:** `REVISOR_TOKEN`, con las mismas reglas (largo mínimo, falla cerrado, sesión que caduca). Un método
+- **Hecho (#1062).** Propuesta que se siguió: `REVISOR_TOKEN`, con las mismas reglas (largo mínimo, falla cerrado, sesión que caduca). Un método
   `esRevisor()` aparte de `esPropietario()`: **el revisor no es el propietario** y no ve lo que ve el propietario.
   El propietario también puede actuar como revisor.
 - **Qué puede hacer:** solo las tres acciones del panel sobre exclusiones, y nada más de `/0/`.
 - **Qué ve de la persona.** Para comprobar una prueba hace falta saber a quién se refiere. Si ve el nombre real de
-  una persona viva u oculta, el revisor ve justo lo que la exclusión protege. **Decisión pendiente:** ver solo su id
-  y lo que ve un visitante, o su nombre real (con lo que eso significa para quien tenga el token).
-- **La auditoría no distingue personas.** Con un secreto compartido, todos los revisores son «el revisor»: el `actor`
+  una persona viva u oculta, el revisor ve justo lo que la exclusión protege. **Decidido por la persona a cargo:** solo ve
+  lo que ve un visitante (el id de la persona y su enlace público), no el nombre real.
+- **La auditoría no distingue personas.** **Decidido por la persona a cargo: un solo secreto compartido.** Todos los revisores son «el revisor»: el `actor`
   del evento solo puede decir «propietario» o «revisor». Si importa saber cuál de dos personas actuó, hace falta un
   secreto por revisor, y es más trabajo.
 - Es un cambio de seguridad en el núcleo del sitio: va en su propio PR, con pruebas de que **sin** el token del revisor
@@ -98,17 +99,18 @@ comprueba que tengan las mismas columnas, que las listas cerradas sean los `enum
 
 1. ~~Esta prueba de los dos esquemas.~~ Hecha (#977).
 2. ~~Migración `017_exclusion_evento.sql`~~ (hecha, #1022; ahora la prueba de los dos esquemas la cubre) y un repositorio de exclusiones en el sitio, con sus transiciones, que escriba el historial.
-3. El revisor en `AccessPolicy` (PR propio, por ser seguridad).
-4. El panel.
-5. El formulario (el último: es lo único que abre la puerta al público).
+3. ~~El revisor en `AccessPolicy`~~ (hecho, #1062; el repositorio, #1039).
+4. ~~El panel.~~ Hecho (#1073), en `/x/`.
+5. ~~El formulario~~ (hecho, #1079).
 
-Los pasos 2 a 5 esperan a que se fusionen los PR abiertos de `url-routing/`.
+Los cinco pasos están hechos. Falta enlazar el formulario desde alguna página.
 
 ## Decisiones que faltan
 
-- Cómo se responde a quien pide: si el sitio guarda un contacto, por cuánto tiempo y con qué base de licitud
+- Cómo se responde a quien pide (hoy no se guarda contacto y no hay respuesta): si el sitio guardara un contacto, por cuánto tiempo y con qué base de licitud
   (pregunta 34).
-- Qué ve el revisor de la persona: su nombre real o solo lo que ve un visitante.
-- Un secreto compartido para todos los revisores, o uno por revisor.
-- La auditoría en SQLite: solo por código y prueba, o un disparador con un migrador que sepa leerlo.
-- La ruta del formulario.
+- ~~Qué ve el revisor de la persona.~~ Decidido: lo que ve un visitante.
+- ~~Un secreto compartido o uno por revisor.~~ Decidido: uno compartido.
+- ~~La auditoría en SQLite.~~ Decidido: por código y prueba, sin disparador.
+- ~~La ruta del formulario.~~ Decidido: `/q/{id}/`.
+- Dónde enlazar el formulario y con qué texto: en todas las páginas de persona por igual (para no delatar quién está excluida) o solo en una página de ayuda.

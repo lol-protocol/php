@@ -16,10 +16,8 @@ y decidir qué base se usa allá (SQLite, MySQL o PostgreSQL).
 (desde la raíz del repositorio; no está en la CI de los PR, así que se queda viejo con cada cambio).
 - Borrar la rama sobrante `claude/revision-errores-manifiesto` (sin PR; no se puede borrar desde la sesión de la nube: hay que hacerlo a mano en GitHub).
 
-- Decidir si `JuridicalEntityPDODatabase` y `PhoneDirectoryPDODatabase` pasan de la raíz de `src/PhoneDirectory/` a `Database/`:
-cambia su espacio de nombres, o sea la API pública.
-- Ordenar el puerto de Java, `ports/java/PhoneDirectoryParser.java` (1.192 líneas en un archivo): comparte con PHP y Python las listas generadas, así
-que las tres versiones deben seguir iguales (`bin/generar-corpus-paridad.php --comprobar`). El de Python ya es un paquete.
+- Quitar los alias `PhoneDirectory\PhoneDirectoryPDODatabase` y `PhoneDirectory\JuridicalEntityPDODatabase` (`@deprecated` desde 2026-12; las clases están en `PhoneDirectory\Database\`) cuando nadie los use: hoy se conservan para no romper a quien los llame.
+- Los puertos de Python y Java ya están partidos por clase; siguen sobre 100 líneas `ports/java/MultiLanguagePhoneDirectoryParser.java` (263) y `StreetRules.java` (189), que agrupan una clase cada uno. Las tres versiones deben seguir iguales (`bin/generar-corpus-paridad.php --comprobar`).
 - `Manager/PhoneDirectoryManagerV2` (362 líneas) se deja como está a propósito: son unos 30 métodos de una o dos líneas que delegan.
 
 ## 🟡 Prioridad baja (fallos conocidos del parser, raros)

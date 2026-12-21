@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\FlujoDeCajaRepository;
-use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\PagoRepository;
 use DateTimeImmutable;
 
@@ -196,7 +196,7 @@ final class FlujoDeCajaRepositoryTest extends IntegracionTestCase
         $this->boleta($this->hoy->modify('-40 days'), 1234.56);
         $this->boleta($this->hoy->modify('+20 days'), 789.01);
 
-        $cartera = array_sum((new IngresosYCobrosRepository())->carteraPorAntiguedad());
+        $cartera = array_sum((new CarteraAbierta())->carteraPorAntiguedad());
         foreach ([3, 6, 12] as $meses) {
             $totales = FlujoDeCajaRepository::totales((new FlujoDeCajaRepository())->cubetas($meses));
 

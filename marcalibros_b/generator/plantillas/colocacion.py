@@ -47,7 +47,7 @@ def _encajar_en_ancho(prims, ancla):
                 q["cx"] = round(q["cx"] + dx, 1)
 
 
-def _poner_motivo(esc, rng, p, altura, nombre):
+def poner_motivo(esc, rng, p, altura, nombre):
     if nombre not in MOTIVOS:
         return
     antes = len(esc.primitivas)

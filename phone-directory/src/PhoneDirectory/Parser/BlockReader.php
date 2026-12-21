@@ -95,6 +95,6 @@ final class BlockReader
             $origin[] = $i;
         }
 
-        return [$joined, $origin];
+        return [array_values($joined), $origin];
     }
 }

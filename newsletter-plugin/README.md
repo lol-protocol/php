@@ -9,6 +9,9 @@ Plugin reutilizable que envía el boletín de cada plataforma. Se integra a una 
 | Archivo | Contenido |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Reglas y fuentes de verdad para quien trabaje en esta carpeta. |
+| [`00-LEEME.md`](00-LEEME.md) | Qué hacer y cómo correr el comprobador, en corto. |
+| [`00-CONTEXTO_IA.md`](00-CONTEXTO_IA.md) | Stack, arquitectura, decisiones y comandos, para otra IA. |
+| [`02-PENDIENTES.md`](02-PENDIENTES.md) | Lo que falta, por prioridad. |
 | [`docs/00-inconsistencias.md`](docs/00-inconsistencias.md) | Contradicciones detectadas en el diseño y cómo se resolvieron. |
 | [`docs/01-politicas.md`](docs/01-politicas.md) | Reglas de envío, perfiles, suscripción, carril de notificaciones, privacidad y errores. Si el código contradice este documento, gana el documento. |
 | [`docs/02-diseno-funcional.md`](docs/02-diseno-funcional.md) | Componentes, interfaces mínimas, modelo de datos y casos de uso. |
@@ -27,7 +30,7 @@ Los documentos se citan entre sí por número (decisión N, fila N, pregunta N) 
 
 ```
 php bin/comprobar-docs.php     # sale con 1 si algo no cuadra
-php pruebas/ejecutar.php       # pruebas del comprobador, con documentos de ejemplo
+php pruebas/ejecutar.php       # pruebas del comprobador (casos en pruebas/casos/, apoyo en pruebas/apoyo.php)
 ```
 
-Comprueba: numeración sin huecos, referencias cruzadas que existan, tablas del modelo con plazo y registro, términos de decisiones reemplazadas, y que la nota «Quedan abiertas» de `docs/00` coincida con las filas abiertas. Los helpers compartidos son `Indice` (qué series, tablas y filas abiertas leen los documentos y dónde viven), `Diferencias` (un problema por cada elemento que falta de un lado), `Documentos` (carga y «ruta:línea») y `Markdown` (secciones, listas, tablas); `src/cargar.php` es el cargador único de bin/ y pruebas/. Una comprobación nueva es una clase en `src/Comprobaciones/` que implementa `Comprobacion` y se suma en `Comprobador::comprobaciones()`. La CI lo corre en `.github/workflows/pruebas-newsletter-plugin.yml`.
+Comprueba: numeración sin huecos, referencias cruzadas que existan, tablas del modelo con plazo y registro, términos de decisiones reemplazadas, y que la nota «Quedan abiertas» de `docs/00` coincida con las filas abiertas. Los helpers compartidos son `Modelo` (las tablas del modelo en docs/02, docs/01 y docs/06), `Informe` (el texto y el código de salida del comprobador), `Indice` (qué series y filas abiertas leen los documentos y dónde viven), `Diferencias` (un problema por cada elemento que falta de un lado), `Documentos` (carga y «ruta:línea») y `Markdown` (secciones, listas, tablas); `src/cargar.php` es el cargador único de bin/ y pruebas/. Una comprobación nueva es una clase en `src/Comprobaciones/` que implementa `Comprobacion` y se suma en `Comprobador::comprobaciones()`. La CI lo corre en `.github/workflows/pruebas-newsletter-plugin.yml`.

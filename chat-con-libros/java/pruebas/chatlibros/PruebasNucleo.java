@@ -68,6 +68,11 @@ final class PruebasNucleo {
                 new Indice(List.of(List.of("x"), List.of("x"))).buscar(List.of("x"), 2).get(0).pasaje() == 0);
         comprobar("puntaje coseno máximo 1 para el mismo pasaje",
                 Math.abs(indice.buscar(List.of("mar", "sal"), 1).get(0).puntaje() - 1.0) < 1e-9);
+        comprobar("fraccionConocida: una de cuatro palabras conocidas da 0,25",
+                Math.abs(indice.fraccionConocida(List.of(List.of("gato"), List.of("zeta"), List.of("eta"), List.of("teta"))) - 0.25) < 1e-9);
+        comprobar("fraccionConocida: una palabra cuenta si el libro tiene algún sinónimo suyo",
+                indice.fraccionConocida(List.of(List.of("zeta", "mar"), List.of("eta"))) == 0.5);
+        comprobar("fraccionConocida: sin palabras es 1", indice.fraccionConocida(List.of()) == 1.0);
     }
 
     static void conversador() throws Exception {

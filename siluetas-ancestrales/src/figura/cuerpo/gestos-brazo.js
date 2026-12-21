@@ -62,6 +62,13 @@ export function crearGestos({ w, y, H, pose, ladoLibre }) {
     const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
     return { tipo: 'bolsillo', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo };
   };
+  // Manos a la espalda: el brazo baja pegado al cuerpo y el antebrazo se mete hacia atrás, así que la mano no se ve.
+  const brazoEspalda = () => {
+    const codo = [S0[0] + H * 0.012, lerp(y.axila, y.cintura, 0.85)];
+    const mun = [w.cintura * 0.7, y.cadera - H * 0.02];
+    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
+    return { tipo: 'espalda', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo };
+  };
   // Saludo: el codo baja `codo` grados bajo la horizontal y el antebrazo sube inclinado `antebrazo` grados hacia afuera.
   const brazoSaludo = () => {
     const Lu = H * 0.16, Lf = H * 0.105;
@@ -69,5 +76,5 @@ export function crearGestos({ w, y, H, pose, ladoLibre }) {
     const mun = [codo[0] + Lf * Math.sin(rad(pose.saludo.antebrazo)), codo[1] - Lf * Math.cos(rad(pose.saludo.antebrazo))];
     return { tipo: 'saludo', linea: [S0, mitad(S0, codo), codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, manoRot: pose.saludo.mano, dedos: pose.dedos };
   };
-  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoSaludo };
+  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoEspalda, brazoSaludo };
 }

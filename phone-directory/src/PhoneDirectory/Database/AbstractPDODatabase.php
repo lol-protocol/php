@@ -37,6 +37,22 @@ abstract class AbstractPDODatabase
         $this->dialect = null;
     }
 
+    /** La conexión abierta: la abre si hace falta, así que nunca es null. */
+    protected function connection(): \PDO
+    {
+        $this->connect();
+
+        return $this->pdo ?? throw new \LogicException('connect() no dejó una conexión abierta.');
+    }
+
+    /** El dialecto de la conexión abierta: la abre si hace falta, así que nunca es null. */
+    protected function dialect(): SqlDialect
+    {
+        $this->connect();
+
+        return $this->dialect ?? throw new \LogicException('connect() no dejó un dialecto.');
+    }
+
     public function isConnected(): bool
     {
         return $this->pdo !== null;

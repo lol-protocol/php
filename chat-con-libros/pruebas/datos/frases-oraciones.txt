@@ -1,0 +1,12 @@
+# Textos para comprobar que PHP y Java parten las oraciones igual (Ventanas::oraciones). Uno por línea.
+Llegó tarde. Nadie le dijo nada. ¿Para qué? ¡Qué importa!
+—Vamos —dijo ella—. Es tarde. —Y salió sin mirar atrás.
+Dijo: «No lo sé». Después calló. Luego, «quizá» fue todo lo que añadió.
+Esperó una hora… Nada. Se levantó (era tarde). Se fue.
+It was late. "Where are you going?" she asked. He did not answer. Dr. Smith left at 5 p.m. and never came back.
+Il arriva tard. « Où vas-tu ? » demanda-t-elle. Il ne répondit pas.
+Sie kam spät. »Wohin gehst du?«, fragte er. Keine Antwort.
+Он пришёл поздно. «Куда ты?» — спросила она. Он не ответил. Вечером шёл дождь.
+他来得很晚。「你去哪里？」她问。他没有回答！天黑了。
+彼は遅く来た。「どこへ行くの？」と彼女は聞いた。彼は答えなかった。
+Una sola oración sin punto final

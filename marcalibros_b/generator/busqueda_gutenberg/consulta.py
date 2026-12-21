@@ -20,7 +20,7 @@ def consultar(busqueda):
     return libros
 
 
-def _fila(libro, autor):
+def fila_de_libro(libro, autor):
     """Fila del informe. «Coincide con» lista las obras del catálogo cuyo título se parece al del libro."""
     autores = "; ".join(f"{a['name']} ({a.get('birth_year')}–{a.get('death_year')})" for a in libro["authors"])
     obras = ", ".join(o["titulo"] for o, ok in zip(autor["obras"], obras_del_libro(libro, autor)) if ok)
@@ -40,5 +40,5 @@ def informe(config, movimiento=None, buscar=consultar):
             lineas += [f"## {autor['nombre']} ({mov['id']}/{autor['id']}) — {len(libros)} del autor, {len(todos) - len(libros)} descartados", "",
                        "Obras de la taxonomía: " + (", ".join(o["titulo"] for o in autor["obras"]) or "(ninguna aún)"),
                        "", "| id | título | idiomas | autores | coincide con |", "|---|---|---|---|---|"]
-            lineas += [_fila(b, autor) for b in libros] + [""]
+            lineas += [fila_de_libro(b, autor) for b in libros] + [""]
     return "\n".join(lineas) + "\n"

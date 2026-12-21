@@ -8,7 +8,6 @@ Lo que queda, por prioridad. 🧑 = lo decide o lo hace una persona.
 
 ## 🟡 Media
 - 🧑 Un solo usuario admin demo: para un despliegue real hay que sacarlo del código y permitir más de uno.
-- 🔎 La CI corre PHP 8.4: sumar 8.3 (Ubuntu 24.04) y 8.5 (26.04) a `.github/workflows/pruebas-backoffice.yml`.
 - 🪟 Documentar cómo se copian los cambios desde Windows al VPS (no consta).
 
 ## 🟢 Baja

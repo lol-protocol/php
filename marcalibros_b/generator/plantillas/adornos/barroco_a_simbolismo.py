@@ -1,15 +1,15 @@
 """Adornos de Barroco, Clasicismo y Simbolismo."""
 
 from nucleo.escena import ALTO, ANCHO
-from ..geometria import _arco_grueso, _borde
+from ..geometria import arco_grueso, borde_de_marco
 
 
 def _adorno_barroco(esc, rng, p, franja, motivo):
     """Marco dorado con volutas en las esquinas, como una cartela."""
-    _borde(esc, 7, 3, p["sol"], 0.85)
-    _borde(esc, 14, 1, p["sol"], 0.6)
+    borde_de_marco(esc, 7, 3, p["sol"], 0.85)
+    borde_de_marco(esc, 14, 1, p["sol"], 0.6)
     for (cx, cy, a0, a1) in ((26, 26, 180, 450), (ANCHO - 26, 26, 270, 540), (26, ALTO - 26, 90, 360), (ANCHO - 26, ALTO - 26, 0, 270)):
-        _arco_grueso(esc, cx, cy, 14, 3, a0, a1, p["sol"])
+        arco_grueso(esc, cx, cy, 14, 3, a0, a1, p["sol"])
         esc.circulo(cx, cy, 3, p["sol"])
 
 

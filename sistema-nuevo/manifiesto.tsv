@@ -3,8 +3,8 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	.class	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: sistema-nuevo	36	30	Markdown			no	no		n/a	📄
 00-LEEME.md	🧭 sistema-nuevo · guía corta	20	16	Markdown			no	no	🧭🐘☕🖥️📦🔑🚀🌐🪟🧪✅🔁⚠🗑🔐📚	n/a	📄🔣
-01-CAMBIOS.md	🧾 Cambios del pulido	20	18	Markdown			no	no	🧾⚠️	n/a	📄🔣
-02-PENDIENTES.md	📝 Pendientes de sistema-nuevo	16	12	Markdown			no	no	📝🧑🔴🟡🔎🪟🟢	n/a	📄🔣
+01-CAMBIOS.md	🧾 Cambios del pulido	25	22	Markdown			no	no	🧾⚠️🐞	n/a	📄🔣
+02-PENDIENTES.md	📝 Pendientes de sistema-nuevo	15	11	Markdown			no	no	📝🧑🔴🟡🪟🟢🔎	n/a	📄🔣
 README.md	Backoffice de actividad de usuarios	828	724	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
 datos/catalogos/grupos-de-paises.json		254	254	JSON			no	no		n/a	📄
 datos/catalogos/monedas.json		149	149	JSON			no	no		n/a	📄
@@ -162,7 +162,7 @@ pruebas/php/muestra-antes-despues-test.php	Prueba de la muestra antes/después d
 pruebas/php/notas-largo-test.php	Prueba del tope de caracteres de una nota (nota_demasiado_larga)	12	7	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/rutas-test.php	Prueba de la tabla de rutas de la API: qué función atiende cada una y cuáles exigen sesión	88	66	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/saneador-accion-test.php	saneador_accion: orquesta todo el saneamiento de un registro crudo completo.	56	41	PHP		100	sí	no		es prueba	💬🧪
-pruebas/php/saneador-marca-temporal-test.php	saneador_marca_temporal: normaliza distintos formatos crudos al canónico Y-m-d H:i:s.	25	17	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/php/saneador-marca-temporal-test.php	saneador_marca_temporal: normaliza distintos formatos crudos al canónico Y-m-d H:i:s.	31	23	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/php/saneador-primitivas-test.php	saneador_texto: recorta HTML/scripts, colapsa espacios, trunca.	50	31	PHP		100	sí	no		es prueba	💬🧪
 pruebas/php/universo-test.php	Prueba de Universo: qué le pide al servicio de estadísticas y cómo sale de la query del timeline	71	55	PHP		100	sí	no		es prueba	💬🧪
 servicio-estadisticas-java/Accion.java	record de una fila ya aplanada	6	3	Java		90	sí	no		sí	💬🧪📏
@@ -178,7 +178,7 @@ servidor-php/codigo/Alertas/ReglaCambioDePais.php	Regla de alerta: el usuario ap
 servidor-php/codigo/Alertas/ReglaIpFueraDelPais.php	Regla de alerta: la IP de la acción es de un país distinto al que declaró el usuario.	52	37	PHP		75	sí	no		no	💬
 servidor-php/codigo/Api/Alcance.php	Deltas contra el promedio y los presets de país (el «alcance» de un universo).	70	48	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Consulta.php	Cómo se lee la query de un pedido y la paginación que se devuelve.	45	24	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/Api/Endpoints/AlertasConfigEndpoint.php	Endpoint /api/alerts-config.	56	44	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/Endpoints/AlertasConfigEndpoint.php	Endpoint /api/alerts-config.	56	45	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Endpoints/AlertasEndpoint.php	Endpoint: /api/alerts. Anomalías proactivas según configuración. Cada tipo habilitado llega bajo el mismo id que en	35	23	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Api/Endpoints/FiltrosEndpoint.php	Endpoints /api/filtros y /api/filtros/{id}.	61	49	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Endpoints/KpisEndpoint.php	Endpoint: /api/kpis. Métricas agregadas para el dashboard inicial.	18	12	PHP		90	sí	no		sí	💬🧪📏
@@ -215,7 +215,7 @@ servidor-php/codigo/Saneador/Accion.php	Orquesta el saneamiento de un registro d
 servidor-php/codigo/Saneador/AccionCampos.php	Los campos propios de cada tipo de acción cruda.	33	19	PHP		65	sí	no		no	💬📏
 servidor-php/codigo/Saneador/AccionIp.php	La IP de una acción cruda y el país que se deduce de ella.	44	27	PHP		65	sí	no		no	💬📏
 servidor-php/codigo/Saneador/AccionMonto.php	El monto y la moneda de una acción cruda.	40	22	PHP		65	sí	no		no	💬📏
-servidor-php/codigo/Saneador/MarcaTemporal.php	Saneamiento de fecha/hora y duración. Formato canónico de salida: Y-m-d H:i:s	52	36	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Saneador/MarcaTemporal.php	Saneamiento de fecha/hora y duración. Formato canónico de salida: Y-m-d H:i:s	64	41	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Saneador/Primitivas.php	Primitivas de saneamiento: cada una limpia/valida un valor suelto (texto, id,	104	80	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/cargador.php	Cargador de clases del backend: `SistemaNuevo\<Módulo>\<Clase>` está en `<Módulo>/<Clase>.php`, al lado de este	19	11	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/credenciales.php	Solo semilla: carga admin/hash a la tabla al generar datos	25	5	PHP		90	sí	no		sí	💬🧪📏

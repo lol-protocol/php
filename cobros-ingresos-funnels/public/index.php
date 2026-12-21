@@ -6,6 +6,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Controllers\AuditoriaController;
 use App\Controllers\ClientesController;
+use App\Controllers\CorreccionesDeClienteController;
 use App\Controllers\BoletasController;
 use App\Controllers\CobranzaController;
 use App\Controllers\CohortesController;
@@ -60,6 +61,7 @@ $paginas = [
     'pago-editar' => fn () => (new PagosController())->editar(),
     'pago-anular' => fn () => (new PagosController())->anular(),
     'notas' => fn () => (new NotasCreditoController())->index(),
+    'notas-csv' => fn () => (new NotasCreditoController())->exportar(),
     'nota-devolver' => fn () => (new NotasCreditoController())->devolver(),
     'funnel' => fn () => (new FunnelController())->index(),
     'funnel-csv' => fn () => (new FunnelController())->exportar(),
@@ -68,9 +70,9 @@ $paginas = [
     'clientes' => fn () => (new ClientesController())->index(),
     'cliente-nuevo' => fn () => (new ClientesController())->nuevo(),
     'cliente' => fn () => (new ClientesController())->ficha(),
-    'cliente-rango' => fn () => (new ClientesController())->corregirRango(),
-    'cliente-anonimizar' => fn () => (new ClientesController())->anonimizar(),
-    'cliente-deshacer-anonimizacion' => fn () => (new ClientesController())->deshacerAnonimizacion(),
+    'cliente-rango' => fn () => (new CorreccionesDeClienteController())->corregirRango(),
+    'cliente-anonimizar' => fn () => (new CorreccionesDeClienteController())->anonimizar(),
+    'cliente-deshacer-anonimizacion' => fn () => (new CorreccionesDeClienteController())->deshacerAnonimizacion(),
     'tasas' => fn () => (new HistorialDeTasasController())->index(),
     'tasas-csv' => fn () => (new HistorialDeTasasController())->exportar(),
     'auditoria' => fn () => (new AuditoriaController())->index(),

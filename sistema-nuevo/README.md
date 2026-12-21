@@ -627,7 +627,7 @@ algo falla, el último paso imprime los logs de Java, la API y el panel.
 
 ## Cómo correrlo
 
-Requiere PHP (probado en 8.4; la CI no corre 8.3, la de Ubuntu 24.04, ni 8.5, la de 26.04), con las
+Requiere PHP (la CI corre 8.3, la de Ubuntu 24.04, 8.4 y 8.5, la de 26.04; el e2e, solo con 8.4), con las
 extensiones `pdo_pgsql` y `mbstring`; JDK (probado en 21) y PostgreSQL (probado en 16, con el cliente
 `psql`). Nada más para el sistema en sí (las pruebas usan Node, ver arriba). `preparar-postgres.sh` usa
 `su` como root y `sudo` con otro usuario. El servicio de Java escucha solo en `127.0.0.1`.
@@ -771,7 +771,7 @@ Cada punto de entrada (`publico/index.php`, los ejecutores de pruebas, los scrip
 
 | Módulo | Qué es y su interfaz pública |
 |---|---|
-| `Api` | La capa HTTP. `Rutas` (tabla y resolución), `Respuestas` (lo que sale) y `Peticion` (lo que se exige de lo que entra), `Consulta`, `Alcance`, `Paginacion`, `FiltroValidacion`, `LineaTiempoCohortes`, `InterruptoresApi`; y `Api\Endpoints\*Endpoint`, un manejador por recurso |
+| `Api` | La capa HTTP. `Rutas` (tabla y resolución), `Respuestas` (lo que sale) y `Peticion` (lo que se exige de lo que entra), `Consulta`, `Alcance`, `Paginacion`, `FiltroValidacion`, `AlertasConfigValidacion`, `LineaTiempoCohortes`, `InterruptoresApi`; y `Api\Endpoints\*Endpoint`, un manejador por recurso |
 | `Auth` | `Sesion` (iniciar, marcar autenticado, cerrar), `Credenciales::verificar`, `Csrf` (token y validación de cabecera) |
 | `Saneador` | `Accion::sanear` y las piezas que usa: `Primitivas`, `MarcaTemporal`, `AccionMonto`, `AccionCampos`, `AccionIp` |
 | `Datos` | Acceso a PostgreSQL: `ConexionBd`, la base `Almacen` (conexión, `abrir()` y `ejecutar()` de una sentencia preparada) y los `Almacen*` que la extienden (datos, acciones, configuración, filtros, notas, KPIs, administradores…) |

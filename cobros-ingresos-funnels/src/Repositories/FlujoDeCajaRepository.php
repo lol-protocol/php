@@ -15,7 +15,7 @@ use PDO;
  * de la cartera (cuanto lleva vencido lo que ya vencio) y que Cobranza (quien debe).
  *
  * Sale de la misma consulta que la cartera del Dashboard y la lista de Cobranza
- * (IngresosYCobrosRepository::saldosAbiertosSql()): las boletas vigentes con mas de un centavo de saldo,
+ * (CarteraAbierta::saldosAbiertosSql()): las boletas vigentes con mas de un centavo de saldo,
  * en USD a la tasa de hoy. Por eso la suma de todas las cubetas es exactamente la «cartera pendiente».
  *
  * Cuando se espera cada cobro depende del supuesto (SUPUESTOS): el dia del vencimiento, o ese dia mas el atraso
@@ -88,7 +88,7 @@ final class FlujoDeCajaRepository
                     COUNT(DISTINCT s.cliente_id) AS clientes,
                     SUM(s.saldo_usd) AS saldo_usd,
                     {$movidoPorElAtraso} AS con_historial_usd
-             FROM (" . IngresosYCobrosRepository::saldosAbiertosSql() . ") s
+             FROM (" . CarteraAbierta::saldosAbiertosSql() . ") s
              {$union}
              CROSS JOIN LATERAL (
                  SELECT (EXTRACT(YEAR FROM s.fecha_vencimiento + {$dias})::int * 12 + EXTRACT(MONTH FROM s.fecha_vencimiento + {$dias})::int)

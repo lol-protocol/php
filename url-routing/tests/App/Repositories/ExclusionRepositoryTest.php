@@ -317,6 +317,6 @@ class ExclusionRepositoryTest extends TestCase
         }
 
         $this->assertSame([], $encontrados, 'exclusion_evento solo admite INSERT');
-        $this->assertGreaterThan(0, preg_match_all('/INSERT INTO exclusion_evento/', (string)file_get_contents($raiz . '/src/Repositories/Genealogy/ExclusionRepository.php')), 'la prueba mira el archivo que es');
+        $this->assertGreaterThan(0, preg_match_all('/INSERT INTO exclusion_evento/', (string)file_get_contents($raiz . '/src/Repositories/Genealogy/Exclusion/Decisiones.php')), 'la prueba mira el archivo que es');
     }
 }

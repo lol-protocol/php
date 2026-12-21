@@ -4,10 +4,10 @@ Módulo `phone-directory/` del monorepo `lol-protocol/php`. Lee directorios tele
 y los guarda como registros genealógicos. Escrito en español; responde y documenta en español.
 
 ## Stack
-- PHP >= 8.1 (la CI prueba 8.1 a 8.4 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 6).
+- PHP >= 8.1 (la CI prueba 8.1 a 8.4 en ubuntu-24.04), PHPUnit ^10, PHPStan 2.1 más reciente (nivel 8).
 - PDO con SQLite, MySQL o PostgreSQL. Extensiones: `mbstring` y `pdo` (las dos las exige `composer.json`) y la del motor: `pdo_sqlite`, `pdo_mysql` o `pdo_pgsql`.
 - Dependencia local `../defamatory-content-review` (^6.0, repositorio `path` con symlink): debe estar al lado.
-- Puertos sin dependencias: Python (`ports/python/phone_directory_parser/`, un paquete con un módulo por pieza; CI con 3.12) y Java (`ports/java`, CI con 21).
+- Puertos sin dependencias: Python (`ports/python/phone_directory_parser/`, un paquete con un módulo por pieza; CI con 3.12) y Java (`ports/java`, un archivo por clase en el paquete por omisión; CI con 21).
 
 ## Arquitectura (`src/PhoneDirectory/`)
 - Lectura: `Parser/MultiLanguagePhoneDirectoryParser` (6 idiomas) y `PhoneDirectoryParser` (inglés). Usan `BlockReader` y
@@ -16,7 +16,7 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 (detecta el idioma) y `BusinessTypeDetector` (nombra un negocio).
 - Modelo: `Entity/PhoneDirectoryEntry` (persona), `JuridicalEntity` (empresa), `PersonName`, `GeoLocation`.
 - Base de datos: `Database/AbstractPDODatabase`, `EntityPDODatabase`, `PhoneDirectoryPDODatabase`,
-`JuridicalEntityPDODatabase`, `SqlDialect`. Los traits `DeathMarks`, `VisibleEntries` y `EntryRows` reparten `PhoneDirectoryPDODatabase`;
+`JuridicalEntityPDODatabase` (las tres en `PhoneDirectory\Database`; los nombres viejos en `PhoneDirectory\` siguen como alias `@deprecated`), `SqlDialect`. Los traits `DeathMarks`, `VisibleEntries` y `EntryRows` reparten `PhoneDirectoryPDODatabase`;
 `PagedQueries`, `ColumnBackfill` y `SearchCriteria` reparten `EntityPDODatabase`. Búsquedas con `limit` y `offset`.
 - Orquesta: `Manager/PhoneDirectoryManagerV2` (`processFile`, por lotes de 5000). Enlaza registros: `RecordLinker`.
 - Catálogo: `PhoneDirectoryCatalog` lee la tabla de directorios históricos de `data/directorios.php` (dato, no código).

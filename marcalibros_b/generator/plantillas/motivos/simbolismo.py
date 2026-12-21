@@ -2,13 +2,13 @@
 import math
 
 from nucleo.escena import ALTO, mover, suave
-from ..geometria import _suelo, _x
+from ..geometria import suelo_bajo, x_al_azar
 
 
 def _esfinge(esc, rng, p, altura):
     """Esfinge tendida, de perfil: tocado de nemes, zarpas adelantadas y grupa."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     espalda = suave([(-82, -2), (-80, -14), (-62, -21), (-36, -22), (-12, -24), (-2, -28)], 3)
     cabeza = [(-6, -40), (-14, -50), (-10, -60), (-4, -68), (-2, -76), (6, -78), (14, -74), (16, -66), (18, -61), (19, -56), (16, -52),
               (17, -46), (13, -42)]
@@ -19,8 +19,8 @@ def _esfinge(esc, rng, p, altura):
 
 def _espejo(esc, rng, p, altura):
     """Espejo ovalado sobre pie: el marco oscuro y el reflejo claro."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     contorno = lambda rx, ry, cy: [(round(x + rx * math.cos(a), 1), round(cy + ry * math.sin(a), 1)) for a in [i * math.pi / 10 for i in range(20)]]
     esc.poligono([(x - 2, y), (x - 2, y - 30), (x + 2, y - 30), (x + 2, y)], p["figura"])
     esc.poligono(contorno(24, 40, y - 68), p["figura"])
@@ -30,8 +30,8 @@ def _espejo(esc, rng, p, altura):
 
 def _mano(esc, rng, p, altura):
     """Mano abierta que emerge del suelo: cuatro dedos de punta redonda y el pulgar."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     pts = [(-9, 0), (-10, -30), (-11, -36)]
     for i, alto in enumerate((60, 74, 78, 68)):
         xl = -10 + 6.8 * i
@@ -43,7 +43,7 @@ def _mano(esc, rng, p, altura):
 
 def _creciente(esc, rng, p, altura):
     """Luna creciente grande, como una hoz en el cielo."""
-    x, y = _x(rng, 0.4, 0.6), rng.uniform(0.1, 0.22) * ALTO
+    x, y = x_al_azar(rng, 0.4, 0.6), rng.uniform(0.1, 0.22) * ALTO
     r = 40
     ext = [(round(x - r * math.cos(a), 1), round(y + r * math.sin(a), 1)) for a in [math.radians(-70 + k * 140 / 12) for k in range(13)]]
     inte = [(round(x - 14 - (r - 4) * math.cos(a), 1), round(y + (r - 4) * math.sin(a), 1)) for a in [math.radians(70 - k * 140 / 12) for k in range(13)]]
@@ -52,8 +52,8 @@ def _creciente(esc, rng, p, altura):
 
 def _escalera(esc, rng, p, altura):
     """Escalera que sube hacia ninguna parte."""
-    x = _x(rng, 0.25, 0.55)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng, 0.25, 0.55)
+    y = suelo_bajo(altura, x)
     pts = [(x, y)]
     for k in range(8):
         pts += [(x + k * 10, y - k * 11 - 11), (x + k * 10 + 10, y - k * 11 - 11)]

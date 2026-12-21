@@ -46,7 +46,7 @@ cd /ruta/al/proyecto
 composer install --no-dev --optimize-autoloader
 ```
 
-Comprobar: `php -v` dice 8.3 o más y `php -m | grep pdo_pgsql` responde. Si falta la extensión, instalar el paquete de PHP para PostgreSQL.
+Comprobar: `php -v` dice 8.3 o más y `php -m | grep -E "pdo_pgsql|mbstring|ctype"` lista las tres. Si falta alguna, instalar el paquete de PHP que corresponda (en Ubuntu, `php-pgsql` y `php-mbstring`).
 
 ### 2. La base y su usuario
 

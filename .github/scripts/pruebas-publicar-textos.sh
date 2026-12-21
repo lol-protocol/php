@@ -26,7 +26,7 @@ archivos() { git --git-dir="$tmp/remoto.git" ls-tree -r --name-only "$1" 2>/dev/
 GITHUB_RUN_ID=123 bash "$s" privacy-laws "$tmp/remoto.git" datos/leyes-textos-privacy-laws >/dev/null 2>&1
 [ "$(archivos datos/leyes-textos-privacy-laws)" = "LEEME.md countries/cache/zz/texts/index.json countries/cache/zz/texts/ley.md " ] \
   && ok "publica solo los textos y su índice (ni el HTML ni lo que no está en texts/)" || mal "archivos publicados: $(archivos datos/leyes-textos-privacy-laws)"
-git --git-dir="$tmp/remoto.git" show datos/leyes-textos-privacy-laws:LEEME.md | grep -q "corrida 123" && ok "el LEEME dice de qué corrida es" || mal "LEEME sin la corrida"
+git --git-dir="$tmp/remoto.git" show datos/leyes-textos-privacy-laws:LEEME.md | grep "corrida 123" >/dev/null && ok "el LEEME dice de qué corrida es" || mal "LEEME sin la corrida"
 [ "$(git --git-dir="$tmp/remoto.git" rev-list --count datos/leyes-textos-privacy-laws)" = 1 ] && ok "una sola confirmación, sin historia previa" || mal "historia inesperada"
 
 # Segunda corrida con otro contenido: la rama se reescribe entera
@@ -47,7 +47,7 @@ mv "$tmp/zz-guardado" "$tmp/raiz/privacy-laws/countries/cache/zz"; rm "$tmp/raiz
 bash "$s" privacy-laws "$tmp/remoto.git" datos/leyes-textos-privacy-laws >/dev/null 2>&1
 [ "$(archivos datos/leyes-textos-privacy-laws)" = "LEEME.md countries/cache/yy/texts/ley.md countries/cache/zz/texts/index.json countries/cache/zz/texts/tercera.md " ] \
   && ok "una carpeta que vuelve en la corrida se reemplaza entera" || mal "zz no se reemplazó: $(archivos datos/leyes-textos-privacy-laws)"
-git --git-dir="$tmp/remoto.git" show datos/leyes-textos-privacy-laws:LEEME.md | grep -q "Los archivos son 3" && ok "el LEEME cuenta también los conservados (3)" || mal "LEEME con la cuenta equivocada"
+git --git-dir="$tmp/remoto.git" show datos/leyes-textos-privacy-laws:LEEME.md | grep "Los archivos son 3" >/dev/null && ok "el LEEME cuenta también los conservados (3)" || mal "LEEME con la cuenta equivocada"
 
 # Una rama de antes de separar source/built/cache (textos en countries/<código>/texts): sus carpetas pasan a countries/cache/
 viejo=$(mktemp -d)

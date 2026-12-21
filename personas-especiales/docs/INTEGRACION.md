@@ -1,6 +1,6 @@
 # Integración con `url-routing/`: análisis y plan
 
-**Estado (10 de diciembre de 2026): la ocultación ya está integrada; faltan el formulario, el panel y la auditoría.**
+**Estado (18 de diciembre de 2026): la ocultación, la auditoría, el rol de revisor y el panel ya están integrados; el formulario público (`/q/{id}/`, #1079) también está hecho.**
 Está en `master` (#858 y #872): la tabla `exclusion` en el sitio de genealogía (migración `016_exclusion.sql`),
 `Privacidad::sqlExcluida()` como cuarta causa de ocultamiento, todas las consultas derivadas, y el bloqueo de la
 fusión. Lo que falta está en «Lo que falta», al final. El resto del documento conserva el análisis que se hizo
@@ -104,13 +104,10 @@ búsqueda, el sitemap ni la exportación; y sus parientes conservan su forma en 
 
 ## Lo que falta
 
-- **Formulario** para pedir una exclusión, y **panel de revisión** (verificar, rechazar, revocar). Sin ellos, las
-  filas de `exclusion` se cargan a mano. Viven en `url-routing/`. El diseño, con el rol de revisor y lo que sigue
-  sin decidir, está en [`FORMULARIO-Y-PANEL.md`](FORMULARIO-Y-PANEL.md).
-- **Auditoría en el sitio:** la tabla `exclusion_evento` ya está (017, #1022), pero nada escribe en ella: la escribirá
-  el repositorio de exclusiones del sitio, que será también quien garantice que solo se agrega (sin disparador).
-- **Quién puede verificar o rechazar:** el módulo no autentica ni autoriza; falta definirlo cuando existan los
-  roles reales.
+- ~~**Formulario** para pedir una exclusión.~~ **Hecho** (#1079): `/q/{id}/`, en `url-routing/`. **Falta enlazarlo**: ninguna página lo enlaza todavía (dónde y con qué texto, sin delatar qué personas están excluidas, está sin decidir). Lo demás que sigue abierto está en [`FORMULARIO-Y-PANEL.md`](FORMULARIO-Y-PANEL.md).
+- ~~**Panel de revisión** (verificar, rechazar, revocar).~~ **Hecho** (#1073): `/x/`, con el rol de revisor (#1062).
+- ~~**Auditoría en el sitio.**~~ **Hecha:** la tabla `exclusion_evento` (017, #1022) la escribe `ExclusionRepository` (#1039) en la misma transacción que el cambio de estado; que solo se agrega lo garantiza el código y una prueba que busca `UPDATE`/`DELETE` sobre esa tabla, sin disparador.
+- ~~**Quién puede verificar o rechazar.**~~ **Decidido y hecho:** el propietario y un revisor aparte, con un solo secreto compartido (`REVISOR_TOKEN`), que ve lo mismo que un visitante (#1062, #1073). El módulo sigue sin autenticar: lo hace el sitio.
 - **Preguntas legales** 33 a 36 de `PREGUNTAS-PARA-ABOGADO.md` (documento por figura, base de licitud y plazo de
   la prueba, efecto de ocultar sin borrar, y si el disfraz basta para que no se deduzca a la excluida).
 - ~~Una prueba que compare el esquema del sitio con el del módulo.~~ **Hecha** (#977, `tests/EsquemaDelSitioTest.php`).

@@ -5,7 +5,7 @@ hasta que el servidor lo proteja (paso 7), no cargues datos reales.
 
 ## 🚀 De Windows al VPS, paso a paso
 
-Hace falta Windows 10 u 11 (ya traen `ssh` y `scp` en PowerShell) y un VPS con Ubuntu.
+Hace falta Windows 10 u 11 (ya traen `ssh` y `scp` en PowerShell) y un VPS con **Ubuntu 24.04** (los scripts de `vps-setup/` no corren en otra versión: se niegan en la 26.04).
 Lo que está entre `<COMPLETAR_...>` lo ponés vos.
 
 1. 🖥️ Abrí **PowerShell** en la carpeta que contiene `cobros-ingresos-funnels`.

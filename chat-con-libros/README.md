@@ -146,7 +146,7 @@ suma 1.000 pasajes o más, se busca como un libro largo (ver «Libros largos»).
 
 ## Uso en la terminal
 
-En PHP 8.1 o superior (probado con 8.3), desde esta carpeta:
+En PHP 8.1 o superior (probado con 8.3), desde esta carpeta. En Ubuntu, `php-cli` no trae `mbstring` (que el proyecto exige) ni `zip` y `xml` (para leer EPUB): `sudo apt install php-cli php-mbstring php-zip php-xml`.
 
 ```bash
 php bin/chat.php                       # usa datos/estaticos/ejemplos/muestra.txt
@@ -281,6 +281,10 @@ página y un párrafo largo gana solo por tener muchas palabras. Vale para cualq
    el capítulo).
 3. **Dos pasos**: primero el capítulo (por los 5 pasajes que más se parecen, con el título), y
    después, dentro de él, el pasaje que más se parece por su texto solo.
+4. **Cobertura y proximidad** (`Indice::reordenarPorCobertura` y `Indice::reordenarPorProximidad`): antes de votar el
+   capítulo, y otra vez al elegir el pasaje, el puntaje de los mejores candidatos sube si traen todas las palabras
+   de la pregunta y si las traen juntas. La proximidad no se usa en chino ni en japonés. Las cifras, en
+   `docs/medicion.md`.
 
 En un libro largo la respuesta no es solo la cita: `src/Estilo/Parafraseador.php` elige la oración que
 responde (la que más palabras raras de la pregunta tiene; una pregunta vale la mitad, y si se elige
@@ -294,10 +298,10 @@ presentación; si una regla produce otra, se descarta la paráfrasis y se muestr
 varios capítulos ni responder preguntas globales («¿cómo cambia el protagonista?»): ante esas,
 responde con los pasajes más cercanos.
 
-> **Solo PHP.** El port a Java busca por párrafos, así que no da lo mismo que PHP con un libro
-> largo. Con cualquier libro de menos de 1.000 pasajes, las dos dan lo mismo.
-> Si quieres la búsqueda por párrafos también en un libro largo:
-> `new Conversador($libro, $sinonimos, AjustesDeBusqueda::parrafos())`.
+> **Paráfrasis solo PHP.** El port a Java hace la misma búsqueda de libro largo (ventanas, título del capítulo,
+> dos pasos y cobertura: `pruebas/datos/vectores-largo.tsv` comprueba que dé las mismas citas), pero no
+> parafrasea ni guarda la caché de términos: cita el pasaje tal cual. Si quieres la búsqueda por párrafos también
+> en un libro largo: `new Conversador($libro, $sinonimos, AjustesDeBusqueda::parrafos())` (en Java, `AjustesDeBusqueda.parrafos()`).
 
 ### Moderno y original (opcional, para libros en español antiguo)
 
@@ -372,7 +376,7 @@ libro no responde para ver si el chat calla (`php bin/generar-preguntas.php libr
 6. **Libros largos** (`src/Busqueda/AjustesDeBusqueda.php`, `src/Libros/Ventanas.php`): ver «Libros largos».
 7. **Respuesta** (`src/Chat/Conversador.php`, `src/Chat/Dialogo.php`): si el puntaje de un pasaje pasa el
    umbral de 0,10, se cita (hasta dos; con IA, hasta cuatro se le dan al modelo). Si ninguno lo
-   pasa, se dice que el libro no habla de eso.
+   pasa, o si el libro conoce menos del 40 % de las palabras de la pregunta, se dice que el libro no habla de eso.
 8. **Redacción con IA** (`src/Ia/GeneradorClaude.php`): solo en el modo con IA.
 
 Antes de todo eso, `src/Libros/Biblioteca.php` decide qué libros hay (los `.txt` y `.epub` de `datos/estaticos/ejemplos/`
@@ -418,6 +422,9 @@ regéneralos con `php bin/vectores.php --escribir`):
   de cada pregunta de `pruebas/datos/evaluacion-idiomas.tsv` (64), el pasaje que queda primero y su puntaje.
 - `pruebas/datos/vectores-cruzados.tsv`: de cada pregunta de `pruebas/datos/evaluacion-cruzada.tsv` (72, hechas sobre
   un libro en otro idioma), los términos con que se busca, el pasaje que queda primero y su puntaje.
+- `pruebas/datos/vectores-largo.tsv`: la búsqueda de libro largo, forzada sobre los cuentos de muestra (un párrafo por
+  capítulo, para que haya ventanas): cómo se parten las oraciones de `pruebas/datos/frases-oraciones.txt`, cuántas
+  unidades salen de cada libro y, de cada pregunta de `evaluacion-idiomas.tsv`, sus dos citas (capítulo, puntaje y huella del texto).
 
 El port de Java lee los mismos archivos y debe dar lo mismo:
 

@@ -4,7 +4,7 @@ import pytest
 from construccion.franja_texto import INTENSIDADES_CALMA
 from construccion.seleccion import SIN_COMPROBAR_VISIBILIDAD
 
-from apoyo_generador import _piezas
+from apoyo_generador import piezas_generadas
 from nucleo.rutas import del_manifest
 
 
@@ -40,7 +40,7 @@ def test_franja_de_texto_en_el_manifest():
 @pytest.mark.lento
 def test_motivo_no_invade_la_franja_de_texto():
     import plantillas
-    piezas, _ = _piezas()
+    piezas, _ = piezas_generadas()
     for ident, (entrada, esc) in piezas.items():
         assert esc.franja is not None, ident
         if esc.bbox_motivo and entrada["motivo"] not in plantillas.AMBIENTALES:
@@ -55,7 +55,7 @@ def test_formato_vertical_1_a_7():
 
 def test_motivos_dentro_del_ancho():
     import plantillas
-    piezas, _ = _piezas()
+    piezas, _ = piezas_generadas()
     for ident, (entrada, esc) in piezas.items():
         if esc.bbox_motivo and entrada["motivo"] not in plantillas.AMBIENTALES:
             assert esc.bbox_motivo[0] >= 0 and esc.bbox_motivo[2] <= 200, f"{ident}: motivo cortado"

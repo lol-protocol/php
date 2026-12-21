@@ -17,7 +17,8 @@ reconstruirlo.
 
 Para otros idiomas, `reglas` (un `Idioma` de idiomas.py) cambia lo que es propio del español:
 los clíticos verbales solo se parten en español; en francés se separa la elisión («l'homme» →
-«l'» + «homme»), en inglés los sufijos con apóstrofo («Bush's» → «Bush» + «'s», «shouldn't» →
+«l'» + «homme») y el pronombre de la inversión («dit-il» → «dit» + «-il», «a-t-il» → «a» +
+«-t-il»), en inglés los sufijos con apóstrofo («Bush's» → «Bush» + «'s», «shouldn't» →
 «should» + «n't»), y las abreviaturas son las que el entrenamiento encontró en el corpus.
 Las contracciones («du», «zum», «do») salen del corpus en todos.
 """
@@ -105,6 +106,9 @@ class Tokenizador:
         self.elisiones = tuple(reglas.elisiones) if reglas else ()
         self.no_elidir = {n.lower() for n in reglas.no_elidir} if reglas else set()
         self.sufijos_apostrofo = tuple(reglas.sufijos_apostrofo) if reglas else ()
+        # los más largos primero: «-t-il» antes que «-il»
+        self.pronombres_guion = tuple(sorted(reglas.pronombres_guion, key=len, reverse=True)) if reglas else ()
+        self.no_partir_guion = {n.lower() for n in reglas.no_partir_guion} if reglas else set()
         if espanol:
             self.patron = _PATRON
         else:
@@ -180,13 +184,28 @@ class Tokenizador:
             resultado.append((forma, inicio, fin, siguiente > fin))
         return resultado
 
+    def _partir_guion(self, forma):
+        """«dit-il» → ["dit", "-il"]; «allez-vous-en» → ["allez", "-vous", "-en"] (francés)."""
+        partes = []
+        while forma.lower() not in self.no_partir_guion:
+            minus = forma.lower()
+            sufijo = next((p for p in self.pronombres_guion if minus.endswith(p) and len(minus) > len(p)), None)
+            if sufijo is None or forma[-len(sufijo) - 1] == "-":
+                break
+            partes.insert(0, forma[-len(sufijo):])
+            forma = forma[:-len(sufijo)]
+        return [forma] + partes
+
     def _con_elision(self, forma, inicio):
-        """La palabra como uno o dos tokens [forma, inicio, fin], según la elisión."""
-        partes = self._partir_elision(forma) if self.elisiones else None
-        if not partes:
-            return [[forma, inicio, inicio + len(forma)]]
-        corte = inicio + len(partes[0])
-        return [[partes[0], inicio, corte], [partes[1], corte, inicio + len(forma)]]
+        """La palabra como tokens [forma, inicio, fin], según la elisión y la inversión."""
+        piezas = self._partir_guion(forma) if self.pronombres_guion else [forma]
+        partes = self._partir_elision(piezas[0]) if self.elisiones else None
+        piezas = (partes or [piezas[0]]) + piezas[1:]
+        salida = []
+        for pieza in piezas:
+            salida.append([pieza, inicio, inicio + len(pieza)])
+            inicio += len(pieza)
+        return salida
 
     def _fin_oracion(self, forma):
         if forma in _FIN_ORACION:

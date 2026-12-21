@@ -2,7 +2,7 @@
 import math
 
 from nucleo.escena import ALTO, ANCHO
-from ..motivos.realismo_magico_a import _mariposa, color_oro
+from ..motivos.realismo_magico_a import mariposa, color_oro
 
 
 def _adorno_gotico(esc, rng, p, franja, motivo):
@@ -32,7 +32,7 @@ def _adorno_magico(esc, rng, p, franja, motivo):
         x = rng.uniform(0.12, 0.88) * ANCHO
         if y0 <= y <= y1:
             continue
-        _mariposa(esc, x, y, rng.uniform(8, 13), oro)
+        mariposa(esc, x, y, rng.uniform(8, 13), oro)
 
 
 ADORNOS = {

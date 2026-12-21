@@ -26,7 +26,7 @@ class ArchivosController extends Base
      */
     protected function excluidas(): array
     {
-        return ['/0/', '/b/'];
+        return ['/0/', '/b/', '/x/'];
     }
 
     protected function enlaceDe(string $tipo, string $clave): string

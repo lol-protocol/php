@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Rasgos;
 
 use PortadasSvg\Apoyo\Mayusculas;
+use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
 use PortadasSvg\Libro\Frases;
 use PortadasSvg\Libro\Libro;
@@ -32,6 +33,9 @@ trait Rotulos
 
     protected const TRADUCTOR_TAMANO_MIN = 2.4;
 
+    /** Pie con la editorial de la portada: cuánto baja su línea base bajo el margen inferior, igual en las plantillas que lo usan. */
+    protected const PIE_BAJO_EL_MARGEN = 4.0;
+
     /**
      * Atributos de la letra de la cita de la contratapa: cursiva en la serif. La plantilla sans la escribe en
      * redonda, porque no incrusta su cursiva.
@@ -58,6 +62,24 @@ trait Rotulos
     protected function rotuloDelAutor(Libro $libro, float $x, float $y, float $ancho, array $tamano, string $anclaje, string $color, array $extra = []): string
     {
         return $this->rotulo(Mayusculas::de($libro->textos->autor, $libro->idioma), $x, $y, $ancho, $tamano[0], $tamano[1], $anclaje, $color, ['letter-spacing' => $tamano[2]] + $extra);
+    }
+
+    /**
+     * El autor en mayúsculas espaciadas y, justo debajo, «Traducción de …» (a `$separacion` de su línea base).
+     *
+     * @param array{float, float, float} $tamano tamaño máximo, tamaño mínimo y espaciado entre letras (mm) del autor
+     * @param array<string, float|int|string> $extra atributos extra del autor, como font-weight
+     */
+    protected function autorYTraductor(Libro $libro, float $x, float $y, float $ancho, array $tamano, string $anclaje, float $separacion, string $color, array $extra = []): string
+    {
+        return $this->rotuloDelAutor($libro, $x, $y, $ancho, $tamano, $anclaje, $color, $extra)
+            . $this->rotuloDelTraductor($libro, $x, $y + $separacion, $ancho, $anclaje);
+    }
+
+    /** El pie de la portada: la editorial y la colección en una línea, bajo el margen inferior de `$panel`. */
+    protected function pieDeLaPortada(Libro $libro, Rectangulo $panel, float $x, string $anclaje, float $ancho): string
+    {
+        return $this->editorial($libro, $x, $panel->y + $panel->alto - self::MARGEN + self::PIE_BAJO_EL_MARGEN, $anclaje, $ancho);
     }
 
     /**

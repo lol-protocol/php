@@ -7,7 +7,7 @@ use ChatLibros\Libros\Libro;
 use ChatLibros\Texto\Idioma;
 
 /**
- * Cómo se busca en un libro: por párrafos (lo de siempre, igual que la versión en Java) o, en un
+ * Cómo se busca en un libro: por párrafos (lo de siempre) o, en un
  * libro largo, por ventanas de oraciones, con el título del capítulo sumado a cada ventana y la
  * búsqueda en dos pasos (primero el capítulo, después el pasaje dentro de él).
  *
@@ -33,6 +33,8 @@ final class AjustesDeBusqueda
         public readonly bool $titulo = false,
         /** Si se busca primero el capítulo y después el pasaje dentro de él. */
         public readonly bool $dosPasos = false,
+        /** Si se premia que las palabras de la pregunta estén juntas en el pasaje (no en chino ni japonés). */
+        public readonly bool $proximidad = false,
     ) {
     }
 
@@ -44,7 +46,7 @@ final class AjustesDeBusqueda
     /** @param bool $cjk en chino y japonés un párrafo «corto» tiene menos caracteres que en una lengua con espacios */
     public static function largo(bool $cjk = false): self
     {
-        return new self(ventana: 3, solape: 1, corto: $cjk ? 50 : 150, titulo: true, dosPasos: true);
+        return new self(ventana: 3, solape: 1, corto: $cjk ? 50 : 150, titulo: true, dosPasos: true, proximidad: !$cjk);
     }
 
     public static function paraLibro(Libro $libro): self

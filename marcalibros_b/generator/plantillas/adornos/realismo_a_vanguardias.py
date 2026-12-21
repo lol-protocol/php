@@ -2,13 +2,13 @@
 import math
 
 from nucleo.escena import ALTO, ANCHO
-from ..geometria import _borde
+from ..geometria import borde_de_marco
 
 
 def _adorno_realismo(esc, rng, p, franja, motivo):
     """Doble filete fino, como el marco de un grabado de libro."""
-    _borde(esc, 6, 2, p["sol"], 0.6)
-    _borde(esc, 11, 1, p["sol"], 0.45)
+    borde_de_marco(esc, 6, 2, p["sol"], 0.6)
+    borde_de_marco(esc, 11, 1, p["sol"], 0.45)
 
 
 def _adorno_naturalismo(esc, rng, p, franja, motivo):

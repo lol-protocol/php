@@ -10,7 +10,8 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use PhoneDirectory\Parser\MultiLanguagePhoneDirectoryParser;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Entity\PhoneDirectoryEntry;
 use PhoneDirectory\Privacy;
 
 $count = max(1, (int) ($argv[1] ?? 100000));
@@ -23,7 +24,7 @@ $firstNames = ['John', 'Mary', 'Robert', 'Ana', 'José', 'Hans', 'Marie', 'Luigi
 $surnames = ['SMITH', 'GARCÍA', 'MÜLLER', 'ROSSI', 'DUPONT', 'JONES', 'LÓPEZ', 'BROWN'];
 $streets = ['Main Street', 'Oak Avenue', 'Pine Road', 'Elm Lane', 'Maple Drive'];
 
-$handle = fopen($file, 'w');
+$handle = fopen($file, 'w') ?: throw new RuntimeException("Could not write {$file}");
 for ($i = 0; $i < $count; $i++) {
     fwrite($handle, sprintf(
         "%s, %s\n%d %s\n555-%03d-%04d\n\n",
@@ -61,7 +62,12 @@ try {
     // Owner's view: the benchmark measures the queries, and its entries have no directory, so a visitor would get none.
     $database = new PhoneDirectoryPDODatabase("sqlite:{$dbFile}", privacy: Privacy::forOwner());
     $database->createTable();
-    $people = array_map(fn(array $item) => $item['entity'], $entries);
+    $people = [];
+    foreach ($entries as $item) {
+        if ($item['entity'] instanceof PhoneDirectoryEntry) {
+            $people[] = $item['entity'];
+        }
+    }
 
     $start = microtime(true);
     $inserted = $database->insertBatch($people);

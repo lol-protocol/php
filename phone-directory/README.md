@@ -166,7 +166,7 @@ $entity = new JuridicalEntity(
 Implementación con PDO, soporta SQLite, MySQL/MariaDB y PostgreSQL a través de `SqlDialect`.
 
 ```php
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 
 // SQLite (en memoria o archivo)
 $db = new PhoneDirectoryPDODatabase('sqlite::memory:');
@@ -341,10 +341,10 @@ sudo apt install php8.3-cli php8.3-mbstring php8.3-sqlite3 unzip
 
 ### 2. Crear base de datos e insertar datos
 ```php
-use PhoneDirectory\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Manager\PhoneDirectoryManagerV2;
 use PhoneDirectory\Parser\MultiLanguagePhoneDirectoryParser;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 
 $dsn = 'sqlite:genealogy.db';
 $manager = new PhoneDirectoryManagerV2(
@@ -504,7 +504,7 @@ PHONEDIR_MYSQL_USER=usuario PHONEDIR_MYSQL_PASSWORD=contraseña \
 ./vendor/bin/phpunit
 ```
 
-El análisis estático (PHPStan, nivel 6; configuración en `phpstan.neon.dist`) también lo corre la CI, en PHP 8.1 a 8.4:
+El análisis estático (PHPStan, nivel 8; configuración en `phpstan.neon.dist`) también lo corre la CI, en PHP 8.1 a 8.4:
 
 ```bash
 phpstan analyse

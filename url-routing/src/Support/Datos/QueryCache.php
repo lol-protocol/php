@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Support\Datos;
 
+use App\Support\Datos\Cache\Etiquetas;
+use App\Support\Datos\Cache\Mantenimiento;
+
 /**
  * In-process request-scoped cache. Static state lives only for the lifetime
  * of the PHP process handling the current request (or worker, under
@@ -20,6 +23,9 @@ namespace App\Support\Datos;
  */
 class QueryCache
 {
+    use Etiquetas;
+    use Mantenimiento;
+
     /** @var array<string, array<string, mixed>> */
     private static array $cache = [];
     /** @var array<string, list<string>> */
@@ -97,99 +103,5 @@ class QueryCache
                 }
             }
         }
-    }
-
-    /**
-     * @param list<string> $tags
-     */
-    public static function flush(array $tags = []): void
-    {
-        if (empty($tags)) {
-            self::$cache = [];
-            self::$tags = [];
-            return;
-        }
-
-        $keysToDelete = [];
-        foreach ($tags as $tag) {
-            if (isset(self::$tags[$tag])) {
-                $keysToDelete = array_merge($keysToDelete, self::$tags[$tag]);
-                unset(self::$tags[$tag]);
-            }
-        }
-
-        foreach (array_unique($keysToDelete) as $key) {
-            unset(self::$cache[$key]);
-        }
-    }
-
-    public static function addDependency(string $key, string $dependency): void
-    {
-        if (!isset(self::$dependencies[$key])) {
-            self::$dependencies[$key] = [];
-        }
-        self::$dependencies[$key][] = $dependency;
-    }
-
-    public static function invalidateDependencies(string $key): void
-    {
-        if (isset(self::$dependencies[$key])) {
-            foreach (self::$dependencies[$key] as $dependent) {
-                self::forget($dependent);
-            }
-        }
-
-        foreach (self::$dependencies as $depKey => $deps) {
-            if (in_array($key, $deps, true)) {
-                self::forget($depKey);
-            }
-        }
-    }
-
-    /**
-     * @return array<string, int|float>
-     */
-    public static function getStats(): array
-    {
-        $totalItems = count(self::$cache);
-        $totalSize = 0;
-        $expiredCount = 0;
-
-        foreach (self::$cache as $item) {
-            $totalSize += strlen((string)json_encode($item['value']));
-            if ($item['expiry'] <= time()) {
-                $expiredCount++;
-            }
-        }
-
-        return [
-            'total_items' => $totalItems,
-            'expired_items' => $expiredCount,
-            'active_items' => $totalItems - $expiredCount,
-            'total_size_kb' => round($totalSize / 1024, 2),
-            'tags' => count(self::$tags),
-            'dependencies' => count(self::$dependencies),
-        ];
-    }
-
-    public static function cleanup(): void
-    {
-        $now = time();
-        $keysToDelete = [];
-
-        foreach (self::$cache as $key => $item) {
-            if ($item['expiry'] <= $now) {
-                $keysToDelete[] = $key;
-            }
-        }
-
-        foreach ($keysToDelete as $key) {
-            self::forget($key);
-        }
-    }
-
-    public static function getSize(): int
-    {
-        return count(self::$cache);
     }
 }

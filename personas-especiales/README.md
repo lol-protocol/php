@@ -24,7 +24,7 @@ para este módulo.
 conecta, no se muestra en listas y no sale en una exportación. La coincidencia por apellido
 existe pero solo marca para revisión. Cada paso de una solicitud deja un evento de auditoría. La
 ocultación ya está integrada en `url-routing/` (migración `016_exclusion.sql` y `Privacidad::sqlExcluida()`), y
-su historial tiene tabla (`017_exclusion_evento.sql`); faltan el formulario, el panel de revisión y quien escriba la auditoría en el sitio (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)).
+su historial tiene tabla (`017_exclusion_evento.sql`); el sitio ya tiene el repositorio que escribe la auditoría, el rol de revisor y el panel de revisión en `/x/` (#1039, #1062 y #1073); y el formulario público en `/q/{id}/` (#1079) (ver [`docs/INTEGRACION.md`](docs/INTEGRACION.md)).
 
 | Pieza | Qué hace |
 |---|---|
@@ -110,7 +110,7 @@ personales.
 
 Este módulo **no autentica ni autoriza**. `Gestion` acepta cualquier `actor` para verificar, rechazar o
 revocar, y solo **registra** quién actuó: confía en que quien lo llama ya comprobó que esa persona puede
-hacerlo. Quien lo integre (hoy, el sitio solo lee la tabla: todavía no hay panel que llame a `Gestion`) debe decidir y
+hacerlo. Quien lo integre (hoy el sitio no usa `Gestion`: su panel escribe con su propio repositorio, que exige el rol de revisor o el de propietario) debe decidir y
 comprobar:
 
 - quién puede **verificar o rechazar** (un revisor, nunca quien pide);
@@ -142,7 +142,7 @@ Decidido por la persona a cargo el 2026-12-09.
 - Conectar la coincidencia con el registro: hoy `Exclusion` guarda el id de la persona, no su
   apellido, y el apellido lo tiene la plataforma. Quien consulte pasa los apellidos de las excluidas.
 - ~~Integrar la exclusión en la privacidad de `url-routing`.~~ **Hecho** (#858 y #872, ver
-  [`docs/INTEGRACION.md`](docs/INTEGRACION.md)). Falta el formulario, el panel de revisión y quien escriba la auditoría en el sitio.
+  [`docs/INTEGRACION.md`](docs/INTEGRACION.md)). El repositorio del sitio (#1039), el rol de revisor (#1062) y el panel en `/x/` (#1073) y el formulario público en `/q/{id}/` (#1079) también están hechos; falta enlazar el formulario desde alguna página.
 - El esquema de `exclusion` y `exclusion_evento` está también en `url-routing/database/genealogy/migrations/016_exclusion.sql` y `017_exclusion_evento.sql`, en su
   versión portable. Si cambias una columna o un valor permitido aquí, cámbialo allí: `tests/EsquemaDelSitioTest.php` aplica la 016 y la 017 en un esquema aparte y comprueba que las tablas tengan las mismas columnas (del historial, las que comparten), las mismas listas cerradas (las de los `enum`) y acepten y rechacen las mismas filas. El workflow del módulo corre también cuando cambian la 016 o la 017.
 - Quién puede pedir la exclusión: **decidido por la persona a cargo (2026-12-09)**, la persona viva, un

@@ -1637,9 +1637,102 @@ const ATUENDOS_INFANTILES = [
   A('norteamerica-nina', 'Niña de Estados Unidos o Canadá', 'norteamerica-moderna', [1850, 1980], 'f', 'baja', 'vestido-sencillo-corto delantal-blanco zapatos-hebilla', { A: 'azul-celeste rosa-palido verde-agua', B: BL, C: BL, D: 'plata' }, { ...base, peinados: 'trenza-una trenzas-dos', pieles: CLAROS }),
   A('latinoamerica-nino', 'Niño latinoamericano', 'latinoamerica-moderna', [1850, 1980], 'm', 'baja', 'camisa-blanca short chaleco-lana zapatos-vestir', { A: 'azul-marino gris-oscuro lana-parda', B: BL, C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'clara-calida oliva-clara oliva canela' }),
   A('latinoamerica-nina', 'Niña latinoamericana', 'latinoamerica-moderna', [1850, 1980], 'f', 'baja', 'vestido-sencillo-corto delantal-blanco zapatos-hebilla', { A: 'azul-celeste rosa-palido verde-agua', B: BL, C: BL, D: 'plata' }, { ...base, peinados: 'trenza-una trenzas-dos', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('medio-oriente-nino', 'Niño de Medio Oriente', 'medio-oriente', [1700, 1950], 'm', 'baja', 'jalabiya-algodon sandalias-cuero', { A: 'blanco-lino crudo indigo', B: 'crudo', C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'oliva-clara oliva canela' }),
+  A('medio-oriente-nina', 'Niña de Medio Oriente', 'medio-oriente', [1700, 1950], 'f', 'baja', 'abaya zapatillas', { A: 'azul-ultramar verde-esmeralda rojo-cochinilla', B: 'lana-negra', C: 'plata', D: 'plata' }, { ...base, peinados: 'recogido', pieles: 'oliva-clara oliva canela' }),
+  A('asia-sur-nino', 'Niño del sur de Asia', 'asia-sur', [1800, 1950], 'm', 'baja', 'kurta dhoti sandalias-cuero', { A: 'blanco-lino crudo azafran', B: 'crudo', C: 'rojo-granza', D: 'cobre' }, { ...base, peinados: 'corto', pieles: 'oliva canela bronce cobre' }),
+  A('asia-sur-nina', 'Niña del sur de Asia', 'asia-sur', [1800, 1950], 'f', 'baja', 'choli sari-falda sandalias-cuero', { A: 'rojo-cartamo azafran verde-esmeralda', B: 'azafran', C: 'oro', D: 'oro' }, { ...base, peinados: 'trenza-una', pieles: 'oliva canela bronce cobre' }),
+  A('mesoamerica-nino', 'Niño de Mesoamérica', 'mesoamerica', [1000, 1950], 'm', 'baja', 'maxtlatl descalzo', { A: 'blanco-lino algodon-crudo', B: 'rojo-cochinilla', C: 'rojo-cochinilla', D: 'verde-jade' }, { ...base, peinados: 'flequillo corto', pieles: 'canela bronce cobre' }),
+  A('mesoamerica-nina', 'Niña de Mesoamérica', 'mesoamerica', [1000, 1950], 'f', 'baja', 'huipil enagua-maya descalzo', { A: 'blanco-lino algodon-crudo', B: 'rojo-cochinilla', C: 'rojo-cochinilla', D: 'verde-jade' }, { ...base, peinados: 'trenzas-dos', pieles: 'canela bronce cobre' }),
+  A('mexico-regional-nino', 'Niño de México (regional)', 'mexico-regional', [1800, 1950], 'm', 'baja', 'camisa-blanca pantalon-recto sandalias-cuero', { A: 'blanco-lino crudo', B: 'rojo-cartamo', C: 'rojo-cartamo', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'canela bronce cobre' }),
+  A('mexico-regional-nina', 'Niña de México (regional)', 'mexico-regional', [1800, 1950], 'f', 'baja', 'blusa-regional falda-larga sandalias-cuero', { A: 'rojo-cartamo azul-ultramar verde-esmeralda', B: 'blanco-lino', C: 'azafran', D: 'plata' }, { ...base, peinados: 'trenzas-dos', pieles: 'canela bronce cobre' }),
+  A('polinesia-nino', 'Niño de Polinesia', 'polinesia', [1200, 1900], 'm', 'baja', 'lava-lava descalzo', { A: 'crudo barro rojo-ocre azul-celeste', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'corto', pieles: 'canela bronce cobre' }),
+  A('polinesia-nina', 'Niña de Polinesia', 'polinesia', [1200, 1900], 'f', 'baja', 'blusa-campesina lava-lava descalzo', { A: 'blanco-lino rojo-cartamo azul-celeste azafran', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'largo-ondulado trenza-una', pieles: 'canela bronce cobre' }),
+  A('europa-xix-nino', 'Niño europeo del siglo XIX', 'europa-xix', [1820, 1930], 'm', 'baja', 'camisa-blanca chaleco-corto pantalon-recto zapatos-cuero', { A: 'lana-negra gris-pizarra azul-plomo', B: 'gris-ceniza', C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto', pieles: CLAROS }),
+  A('europa-xix-nina', 'Niña europea del siglo XIX', 'europa-xix', [1820, 1930], 'f', 'baja', 'vestido-sencillo delantal-blanco zapatos-cuero', { A: 'azul-plomo rosa-palido verde-musgo', B: 'blanco-lino', C: 'blanco-lino', D: 'plata' }, { ...base, peinados: 'trenza-una trenzas-dos recogido', pieles: CLAROS }),
+  A('egipto-nino', 'Niño egipcio', 'egipto', [-3000, -300], 'm', 'baja', 'shenti descalzo', { A: 'blanco-lino crudo', B: 'crudo', C: 'crudo', D: 'cobre' }, { ...base, peinados: 'rapado corto', pieles: 'oliva canela bronce' }),
+  A('egipto-nina', 'Niña egipcia', 'egipto', [-3000, -300], 'f', 'baja', 'kalasiris descalzo collar-cuentas', { A: 'blanco-lino crudo', B: 'rojo-ocre azul-celeste', C: 'azul-egipcio', D: 'cobre' }, { ...base, peinados: 'bob largo-liso', pieles: 'oliva canela bronce' }),
+  A('africa-este-sur-nino', 'Niño de África oriental y austral', 'africa-este-sur', [1700, 2000], 'm', 'baja', 'shuka sandalias-cuero', { A: 'rojo-cartamo azul-ultramar escarlata', B: 'azul-ultramar', C: 'rojo-cartamo', D: 'plata' }, { ...base, peinados: 'rapado', pieles: 'ebano-claro ebano' }),
+  A('africa-este-sur-nina', 'Niña de África oriental y austral', 'africa-este-sur', [1700, 2000], 'f', 'baja', 'shuka collar-ancho-cuentas sandalias-cuero', { A: 'rojo-cartamo azul-ultramar escarlata', B: 'azul-ultramar', C: 'rojo-cartamo', D: 'plata' }, { ...base, peinados: 'rapado', pieles: 'ebano-claro ebano' }),
+  A('norteamerica-pueblos-nino', 'Niño de los pueblos de Norteamérica', 'norteamerica', [1500, 1900], 'm', 'baja', 'camisa-gamuza leggings-gamuza mocasines', { A: 'cuero-claro piel-guanaco', B: 'rojo-cartamo azul-ultramar', C: 'rojo-cartamo', D: 'azul-ultramar' }, { ...base, peinados: 'trenzas-dos largo-liso', pieles: 'canela bronce cobre' }),
+  A('norteamerica-pueblos-nina', 'Niña de los pueblos de Norteamérica', 'norteamerica', [1500, 1900], 'f', 'baja', 'vestido-cuero-flecos mocasines', { A: 'cuero-claro piel-guanaco', B: 'rojo-cartamo azul-ultramar', C: 'rojo-cartamo', D: 'azul-ultramar' }, { ...base, peinados: 'trenzas-dos largo-liso', pieles: 'canela bronce cobre' }),
+  A('chile-rural-nino', 'Niño del campo chileno', 'chile-rural', [1750, 1990], 'm', 'baja', 'camisa-rotos pantalon-recto faja-huasa botas-cuero', { A: 'lana-parda umbra gris-pizarra', B: 'crudo', C: 'rojo-granza', D: 'cobre' }, { ...base, peinados: 'corto', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('chile-rural-nina', 'Niña del campo chileno', 'chile-rural', [1750, 1990], 'f', 'baja', 'vestido-sencillo delantal-blanco zuecos', { A: 'rojo-granza azul-prusia verde-hoja', B: BL, C: BL, D: 'plata' }, { ...base, peinados: 'trenzas-dos recogido', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('mapuche-nino', 'Niño mapuche', 'mapuche', [1500, 1950], 'm', 'baja', 'camisa-rotos chiripa trariwe descalzo', { A: 'lana-negra alpaca-cafe lana-parda', B: 'rojo-mapuche', C: 'rojo-mapuche', D: 'plata' }, { ...base, peinados: 'largo-liso flequillo', pieles: 'canela bronce cobre' }),
+  A('mapuche-nina', 'Niña mapuche', 'mapuche', [1500, 1950], 'f', 'baja', 'chamal trariwe descalzo', { A: 'lana-negra azul-andino', B: 'rojo-mapuche', C: 'rojo-mapuche', D: 'plata' }, { ...base, peinados: 'trenzas-dos', pieles: 'canela bronce cobre' }),
+  A('colonial-nino', 'Niño de la Hispanoamérica colonial', 'hispanoamerica-colonial', [1550, 1820], 'm', 'baja', 'camisa-rotos chaleco-corto calzones-rodilla sandalias-cuero', { A: 'lana-parda nogal indigo', B: 'crudo', C: 'rojo-tierra', D: 'cobre' }, { ...base, peinados: 'corto', pieles: 'oliva oliva-clara canela bronce' }),
+  A('colonial-nina', 'Niña de la Hispanoamérica colonial', 'hispanoamerica-colonial', [1550, 1820], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco zapatos-cuero', { A: 'azul-andino rojo-granza verde-musgo', B: BL, C: BL, D: 'cobre' }, { ...base, peinados: 'trenzas-dos recogido', pieles: 'oliva oliva-clara canela bronce' }),
+  A('europa-moderna-nino', 'Niño de la Europa moderna', 'europa-moderna', [1450, 1750], 'm', 'baja', 'camisa-medieval chaleco-corto calzones-rodilla calzas-largas zapatos-cuero', { A: 'lana-parda nogal verde-musgo', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'corto flequillo', pieles: 'porcelana clara clara-calida' }),
+  A('europa-moderna-nina', 'Niña de la Europa moderna', 'europa-moderna', [1450, 1750], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-blanco zuecos', { A: 'rojo-granza indigo verde-musgo', B: 'crudo', C: 'crudo', D: 'cobre' }, { ...base, peinados: 'trenza-una recogido', pieles: 'porcelana clara clara-calida' }),
 ];
 
 Object.assign(__e, { ATUENDOS_INFANTILES });
+return __e;
+})();
+
+__m['datos/catalogo/atuendos/mayores'] = (() => {
+const __e = {};
+// Atuendos de personas mayores (65 años o más). Para quien tiene esa edad, `buscarAtuendos` prefiere estos si la región
+// los tiene: ropa más cubierta y sobria, con chal, chaleco o manto, colores apagados y barba o bigote en los hombres.
+// Todos de confianza baja: son trajes genéricos hechos con prendas del catálogo, no reconstrucciones de una persona o un oficio.
+
+const { A, BL, CLAROS, OSCURA } = __m['datos/catalogo/constructores'];
+
+const E = [65, 100];
+const NOTA = 'Traje genérico de persona mayor con prendas del catálogo: la ropa de los ancianos dependió de la familia, la región y la condición social.';
+const base = { edades: E, conf: 'baja', nota: NOTA, tocados: 'ninguno' };
+const SIN_BARBA = 'ninguna';
+const CON_BARBA = 'barba-corta barba-completa bigote ninguna';
+
+const ATUENDOS_MAYORES = [
+  A('europa-campesino-mayor', 'Anciano campesino europeo', 'europa-campesina', [1750, 1950], 'm', 'baja', 'camisa-blanca chaleco-campesino pantalon-recto botas-cuero', { A: 'lana-parda umbra gris-ceniza', B: BL, C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: CON_BARBA, tocados: 'boina ninguno', pieles: CLAROS }),
+  A('europa-campesina-mayor', 'Anciana campesina europea', 'europa-campesina', [1750, 1950], 'f', 'baja', 'blusa-regional falda-larga mandil-regional chal-lana zapatos-cuero', { A: 'lana-negra gris-ceniza lana-parda', B: BL, C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: CLAROS }),
+  A('europa-medieval-mayor', 'Anciano medieval', 'europa-medieval', [1000, 1500], 'm', 'baja', 'camisa-medieval sobreveste calzas botas-cuero cinturon-cuerda capa-medieval', { A: 'lana-parda gris-ceniza verde-musgo', B: BL, C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: CON_BARBA, tocados: 'capucha gorro-lana ninguno', pieles: CLAROS }),
+  A('europa-medieval-mayora', 'Anciana medieval', 'europa-medieval', [1000, 1500], 'f', 'baja', 'cota-campesina delantal-campesino manto-largo zapatos-cuero', { A: 'lana-parda gris-ceniza lana-negra', B: BL, C: BL, D: 'cobre' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'velo panuelo', pieles: CLAROS }),
+  A('europa-xix-mayor', 'Anciano europeo del siglo XIX', 'europa-xix', [1820, 1930], 'm', 'baja', 'camisa-blanca chaleco-corto levita pantalon-recto zapatos-cuero', { A: 'lana-negra gris-pizarra azul-plomo', B: 'gris-ceniza', C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto rapado', barbas: CON_BARBA, tocados: 'sombrero-copa bombin ninguno', pieles: CLAROS }),
+  A('europa-xix-mayora', 'Anciana europea del siglo XIX', 'europa-xix', [1820, 1930], 'f', 'baja', 'vestido-sencillo chal-lana delantal-blanco zapatos-cuero', { A: 'lana-negra gris-pizarra azul-plomo', B: BL, C: 'gris-ceniza', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'velo ninguno', pieles: CLAROS }),
+  A('roma-mayor', 'Anciano romano', 'roma', [-200, 400], 'm', 'baja', 'tunica-romana toga sandalia-romana', { A: 'crudo lana-clara', B: BL, C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto romano', barbas: SIN_BARBA, pieles: 'clara-calida oliva-clara oliva' }),
+  A('roma-mayora', 'Anciana romana', 'roma', [-200, 400], 'f', 'baja', 'tunica-romana palla sandalia-romana', { A: 'crudo lana-clara gris-ceniza', B: BL, C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'clara-calida oliva-clara oliva' }),
+  A('grecia-mayor', 'Anciano griego', 'grecia', [-600, 300], 'm', 'baja', 'himation sandalias-cuero', { A: 'blanco-lino crudo', B: BL, C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto rizos', barbas: 'barba-completa barba-corta', pieles: 'clara-calida oliva-clara oliva' }),
+  A('grecia-mayora', 'Anciana griega', 'grecia', [-600, 300], 'f', 'baja', 'peplos himation-corto sandalias-cuero', { A: 'blanco-lino crudo gris-ceniza', B: BL, C: 'azul-egipcio', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'clara-calida oliva-clara oliva' }),
+  A('medio-oriente-mayor', 'Anciano de Medio Oriente', 'medio-oriente', [700, 1950], 'm', 'baja', 'thobe bisht faja-turbante sandalias-cuero', { A: 'blanco-lino crudo gris-ceniza', B: 'crudo', C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'barba-corta barba-completa', tocados: 'turbante kufi', pieles: 'oliva-clara oliva canela' }),
+  A('medio-oriente-mayora', 'Anciana de Medio Oriente', 'medio-oriente', [700, 1950], 'f', 'baja', 'abaya zapatillas', { A: 'lana-negra gris-ceniza indigo', B: 'lana-negra', C: 'plata', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'velo panuelo', pieles: 'oliva-clara oliva canela' }),
+  A('asia-sur-mayor', 'Anciano del sur de Asia', 'asia-sur', [1800, 1950], 'm', 'baja', 'kurta dhoti sandalias-cuero', { A: 'blanco-lino crudo', B: 'crudo', C: 'rojo-granza', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: 'bigote barba-corta ninguna', tocados: 'turbante ninguno', pieles: 'oliva canela bronce cobre' }),
+  A('asia-sur-mayora', 'Anciana del sur de Asia', 'asia-sur', [1800, 1950], 'f', 'baja', 'sari-falda choli sari-pallu sandalias-cuero', { A: 'blanco-lino crudo gris-ceniza', B: 'crudo', C: 'plata', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'oliva canela bronce cobre' }),
+  A('corea-mayor', 'Anciano coreano', 'asia-este', [1700, 1950], 'm', 'baja', 'hanbok-jeogori hanbok-baji zapatos-tela', { A: 'blanco-lino crema gris-ceniza', B: BL, C: 'indigo-profundo', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'barba-corta bigote ninguna', pieles: 'clara clara-calida oliva-clara' }),
+  A('corea-mayora', 'Anciana coreana', 'asia-este', [1700, 1950], 'f', 'baja', 'hanbok-jeogori hanbok-chima zapatos-tela', { A: 'gris-ceniza crema verde-agua', B: BL, C: 'indigo-profundo', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'clara clara-calida oliva-clara' }),
+  A('japon-mayor', 'Anciano japonés', 'asia-este', [1700, 1950], 'm', 'baja', 'yukata obi geta', { A: 'indigo gris-ceniza', B: BL, C: 'indigo-profundo', D: 'plata' }, { ...base, peinados: 'corto rapado', barbas: 'bigote ninguna', pieles: 'clara clara-calida oliva-clara' }),
+  A('japon-mayora', 'Anciana japonesa', 'asia-este', [1700, 1950], 'f', 'baja', 'kimono obi geta', { A: 'indigo gris-ceniza azul-plomo', B: BL, C: 'indigo-profundo', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: 'clara clara-calida oliva-clara' }),
+  A('andes-mayor', 'Anciano andino', 'andes', [1550, 1950], 'm', 'baja', 'camisa-rotos pantalon-recto poncho-andino sandalias-cuero', { A: 'lana-parda alpaca-cafe gris-ceniza', B: 'lana-clara', C: 'rojo-cochinilla', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'ninguna bigote', tocados: 'gorro-lana sombrero-bombin-andino', pieles: OSCURA }),
+  A('andes-mayora', 'Anciana andina', 'andes', [1550, 1950], 'f', 'baja', 'blusa-campesina pollera lliclla sandalias-cuero', { A: 'rojo-cochinilla azul-andino lana-parda', B: 'lana-clara', C: 'rojo-cochinilla', D: 'plata' }, { ...base, peinados: 'trenzas-dos recogido', barbas: SIN_BARBA, tocados: 'sombrero-bombin-andino ninguno', pieles: OSCURA }),
+  A('africa-oeste-mayor', 'Anciano de África occidental', 'africa-oeste', [1800, 1980], 'm', 'baja', 'boubou sirwal sandalias-cuero', { A: 'blanco-lino azul-ultramar crudo', B: BL, C: 'verde-hoja', D: 'oro' }, { ...base, peinados: 'rapado corto', barbas: 'bigote barba-corta ninguna', tocados: 'kufi ninguno', pieles: 'ebano-claro ebano ebano-profundo' }),
+  A('africa-oeste-mayora', 'Anciana de África occidental', 'africa-oeste', [1800, 1980], 'f', 'baja', 'wrap-top kanga sandalias-cuero', { A: 'azul-ultramar azafran rojo-cartamo', B: BL, C: 'verde-hoja', D: 'oro' }, { ...base, peinados: 'rapado trenzas-dos', barbas: SIN_BARBA, tocados: 'panuelo', pieles: 'ebano-claro ebano ebano-profundo' }),
+  A('norteamerica-mayor', 'Anciano de Estados Unidos o Canadá', 'norteamerica-moderna', [1850, 1980], 'm', 'baja', 'camisa-cuadros chaleco-lana pantalon-trabajo botas-trabajo', { A: 'gris-oscuro lana-parda azul-denim', B: 'gris-ceniza', C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: CON_BARBA, tocados: 'sombrero-ala-ancha ninguno', pieles: CLAROS }),
+  A('norteamerica-mayora', 'Anciana de Estados Unidos o Canadá', 'norteamerica-moderna', [1850, 1980], 'f', 'baja', 'vestido-calico chal-lana delantal-blanco zapatos-hebilla', { A: 'gris-oscuro azul-plomo lana-parda', B: BL, C: 'gris-ceniza', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, pieles: CLAROS }),
+  A('latinoamerica-mayor', 'Anciano latinoamericano', 'latinoamerica-moderna', [1850, 1980], 'm', 'baja', 'camisa-blanca chaleco-lana pantalon-vestir zapatos-vestir', { A: 'gris-oscuro lana-parda azul-marino', B: BL, C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto rapado', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('latinoamerica-mayora', 'Anciana latinoamericana', 'latinoamerica-moderna', [1850, 1980], 'f', 'baja', 'blusa-regional falda-larga rebozo zapatos-hebilla', { A: 'gris-oscuro lana-parda azul-marino', B: BL, C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'recogido trenza-una', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('egipto-mayor', 'Anciano egipcio', 'egipto', [-3000, -300], 'm', 'baja', 'shenti-plisado sandalias-cuero', { A: 'blanco-lino marfil', B: 'blanco-lino crudo', C: 'azul-egipcio', D: 'oro' }, { ...base, peinados: 'rapado calvo', barbas: SIN_BARBA, pieles: 'oliva canela bronce' }),
+  A('egipto-mayora', 'Anciana egipcia', 'egipto', [-3000, -300], 'f', 'baja', 'kalasiris sandalias-cuero collar-cuentas', { A: 'blanco-lino crudo', B: 'rojo-ocre azul-celeste', C: 'azul-egipcio', D: 'cobre' }, { ...base, peinados: 'bob', barbas: SIN_BARBA, pieles: 'oliva canela bronce' }),
+  A('africa-este-sur-mayor', 'Anciano de África oriental y austral', 'africa-este-sur', [1700, 2000], 'm', 'baja', 'manta-xhosa pantalon-recto sandalias-cuero', { A: 'rojo-ocre rojo-tierra lana-parda', B: 'rojo-ocre', C: 'azul-celeste', D: 'turquesa' }, { ...base, peinados: 'rapado', barbas: 'bigote barba-corta ninguna', pieles: 'ebano-claro ebano ebano-profundo' }),
+  A('africa-este-sur-mayora', 'Anciana de África oriental y austral', 'africa-este-sur', [1700, 2000], 'f', 'baja', 'shuka collar-ancho-cuentas sandalias-cuero', { A: 'rojo-cartamo azul-ultramar lana-negra', B: 'azul-ultramar', C: 'rojo-cartamo', D: 'plata' }, { ...base, peinados: 'rapado', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: 'ebano-claro ebano ebano-profundo' }),
+  A('norteamerica-pueblos-mayor', 'Anciano de los pueblos de Norteamérica', 'norteamerica', [1500, 1900], 'm', 'baja', 'camisa-gamuza leggings-gamuza mocasines cinturon-cuero', { A: 'cuero-claro piel-guanaco', B: 'rojo-cartamo azul-ultramar', C: 'rojo-cartamo', D: 'azul-ultramar' }, { ...base, peinados: 'trenzas-dos largo-liso', barbas: SIN_BARBA, pieles: 'canela bronce cobre' }),
+  A('norteamerica-pueblos-mayora', 'Anciana de los pueblos de Norteamérica', 'norteamerica', [1500, 1900], 'f', 'baja', 'vestido-cuero-flecos leggings-gamuza mocasines', { A: 'cuero-claro piel-guanaco', B: 'rojo-cartamo azul-ultramar', C: 'rojo-cartamo', D: 'azul-ultramar' }, { ...base, peinados: 'trenzas-dos largo-liso', barbas: SIN_BARBA, pieles: 'canela bronce cobre' }),
+  A('chile-rural-mayor', 'Anciano del campo chileno', 'chile-rural', [1750, 1990], 'm', 'baja', 'camisa-rotos chaqueta-huasa manta-huasa pantalon-ajustado botas-cuero', { A: 'lana-negra tabaco gris-pizarra', B: 'blanco-lino', C: 'rojo-granza', D: 'plata' }, { ...base, peinados: 'corto rapado', barbas: 'bigote ninguna', tocados: 'chupalla ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('chile-rural-mayora', 'Anciana del campo chileno', 'chile-rural', [1750, 1990], 'f', 'baja', 'blusa-campesina pollera-huacha chal-lana zapatos-cuero', { A: 'lana-negra azul-prusia gris-pizarra', B: BL, C: BL, D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('mapuche-mayor', 'Anciano mapuche', 'mapuche', [1500, 1950], 'm', 'baja', 'camisa-rotos chiripa makun trariwe descalzo', { A: 'lana-negra alpaca-cafe lana-parda', B: 'rojo-mapuche', C: 'rojo-mapuche', D: 'plata' }, { ...base, peinados: 'largo-liso', barbas: SIN_BARBA, tocados: 'trarilonko ninguno', pieles: 'canela bronce cobre' }),
+  A('mapuche-mayora', 'Anciana mapuche', 'mapuche', [1500, 1950], 'f', 'baja', 'chamal trariwe ukulla trapelacucha collar-cuentas descalzo', { A: 'lana-negra azul-andino', B: 'rojo-mapuche', C: 'rojo-mapuche', D: 'plata' }, { ...base, peinados: 'trenzas-dos', barbas: SIN_BARBA, tocados: 'trarilonko', pieles: 'canela bronce cobre' }),
+  A('colonial-mayor', 'Anciano de la Hispanoamérica colonial', 'hispanoamerica-colonial', [1550, 1820], 'm', 'baja', 'camisa-rotos chaleco-corto calzones-rodilla poncho-liso sandalias-cuero', { A: 'lana-parda nogal alpaca-cafe', B: 'crudo', C: 'rojo-tierra', D: 'cobre' }, { ...base, peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'sombrero-ala-ancha gorro-lana', pieles: 'oliva oliva-clara canela bronce' }),
+  A('colonial-mayora', 'Anciana de la Hispanoamérica colonial', 'hispanoamerica-colonial', [1550, 1820], 'f', 'baja', 'blusa-campesina falda-larga rebozo delantal-blanco zapatos-cuero', { A: 'lana-parda azul-andino verde-musgo', B: BL, C: BL, D: 'cobre' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: 'oliva oliva-clara canela bronce' }),
+  A('europa-moderna-mayor', 'Anciano de la Europa moderna', 'europa-moderna', [1450, 1750], 'm', 'baja', 'camisa-medieval chaleco-corto calzones-rodilla calzas-largas zapatos-cuero', { A: 'lana-parda nogal indigo', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: CON_BARBA, tocados: 'boina gorra-plana', pieles: 'porcelana clara clara-calida' }),
+  A('europa-moderna-mayora', 'Anciana de la Europa moderna', 'europa-moderna', [1450, 1750], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-blanco zuecos', { A: 'lana-negra indigo gris-ceniza', B: 'crudo', C: 'crudo', D: 'cobre' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'panuelo', pieles: 'porcelana clara clara-calida' }),
+  A('mexico-regional-mayor', 'Anciano de México (regional)', 'mexico-regional', [1800, 1950], 'm', 'baja', 'camisa-blanca pantalon-recto sarape sandalias-cuero', { A: 'blanco-lino crudo', B: 'lana-negra', C: 'rojo-cartamo', D: 'cobre' }, { ...base, peinados: 'corto', barbas: 'bigote ninguna', tocados: 'sombrero-ala-ancha', pieles: 'canela bronce cobre' }),
+  A('mexico-regional-mayora', 'Anciana de México (regional)', 'mexico-regional', [1800, 1950], 'f', 'baja', 'blusa-regional falda-larga delantal-bordado rebozo sandalias-cuero', { A: 'indigo lana-negra verde-botella', B: 'blanco-lino crudo', C: 'rojo-cartamo', D: 'plata' }, { ...base, peinados: 'trenzas-dos', barbas: SIN_BARBA, pieles: 'canela bronce cobre' }),
+  A('mesoamerica-mayor', 'Anciano de Mesoamérica', 'mesoamerica', [1000, 1950], 'm', 'baja', 'maxtlatl tilmatli sandalias-cuero', { A: 'blanco-lino algodon-crudo', B: 'rojo-cochinilla', C: 'rojo-cochinilla', D: 'verde-jade' }, { ...base, peinados: 'corto', barbas: 'bigote ninguna', pieles: 'canela bronce cobre' }),
+  A('mesoamerica-mayora', 'Anciana de Mesoamérica', 'mesoamerica', [1000, 1950], 'f', 'baja', 'huipil enagua-maya collar-cuentas descalzo', { A: 'blanco-lino algodon-crudo rojo-cochinilla', B: 'rojo-cochinilla', C: 'rojo-cochinilla', D: 'verde-jade' }, { ...base, peinados: 'trenzas-dos', barbas: SIN_BARBA, pieles: 'canela bronce cobre' }),
+  A('polinesia-mayor', 'Anciano de Polinesia', 'polinesia', [1200, 1900], 'm', 'baja', 'lava-lava tapa-manto descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre lana-negra', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'corto', barbas: 'barba-corta ninguna', pieles: 'canela bronce cobre' }),
+  A('polinesia-mayora', 'Anciana de Polinesia', 'polinesia', [1200, 1900], 'f', 'baja', 'top-fibra tapa-pareo tapa-manto descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre lana-negra', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'largo-ondulado trenza-una', barbas: SIN_BARBA, pieles: 'canela bronce cobre' }),
+];
+
+Object.assign(__e, { ATUENDOS_MAYORES });
 return __e;
 })();
 
@@ -1734,6 +1827,7 @@ const { ATUENDOS_MAS } = __m['datos/catalogo/atuendos/abrigo-gala-oficios'];
 const { ATUENDOS_MODA } = __m['datos/catalogo/atuendos/moda'];
 const { ATUENDOS_PUEBLOS } = __m['datos/catalogo/atuendos/pueblos'];
 const { ATUENDOS_INFANTILES } = __m['datos/catalogo/atuendos/infantiles'];
+const { ATUENDOS_MAYORES } = __m['datos/catalogo/atuendos/mayores'];
 const { ATUENDOS_EPOCAS } = __m['datos/catalogo/atuendos/epocas'];
 const { ATUENDOS_COBERTURA } = __m['datos/catalogo/atuendos/cobertura'];
 
@@ -1747,6 +1841,7 @@ const ATUENDOS = [
   ...ATUENDOS_MODA,
   ...ATUENDOS_PUEBLOS,
   ...ATUENDOS_INFANTILES,
+  ...ATUENDOS_MAYORES,
   ...ATUENDOS_EPOCAS,
   ...ATUENDOS_COBERTURA,
 ];
@@ -2576,6 +2671,13 @@ function crearGestos({ w, y, H, pose, ladoLibre }) {
     const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
     return { tipo: 'bolsillo', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo };
   };
+  // Manos a la espalda: el brazo baja pegado al cuerpo y el antebrazo se mete hacia atrás, así que la mano no se ve.
+  const brazoEspalda = () => {
+    const codo = [S0[0] + H * 0.012, lerp(y.axila, y.cintura, 0.85)];
+    const mun = [w.cintura * 0.7, y.cadera - H * 0.02];
+    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
+    return { tipo: 'espalda', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo };
+  };
   // Saludo: el codo baja `codo` grados bajo la horizontal y el antebrazo sube inclinado `antebrazo` grados hacia afuera.
   const brazoSaludo = () => {
     const Lu = H * 0.16, Lf = H * 0.105;
@@ -2583,7 +2685,7 @@ function crearGestos({ w, y, H, pose, ladoLibre }) {
     const mun = [codo[0] + Lf * Math.sin(rad(pose.saludo.antebrazo)), codo[1] - Lf * Math.cos(rad(pose.saludo.antebrazo))];
     return { tipo: 'saludo', linea: [S0, mitad(S0, codo), codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, manoRot: pose.saludo.mano, dedos: pose.dedos };
   };
-  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoSaludo };
+  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoEspalda, brazoSaludo };
 }
 
 Object.assign(__e, { crearGestos });
@@ -2592,7 +2694,7 @@ return __e;
 
 __m['src/figura/cuerpo/brazos'] = (() => {
 const __e = {};
-// Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.
+// Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados, en jarras y a la espalda.
 // Las coordenadas son relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
 
 const { crearGestos } = __m['src/figura/cuerpo/gestos-brazo'];
@@ -2603,7 +2705,7 @@ const { crearGestos } = __m['src/figura/cuerpo/gestos-brazo'];
  */
 function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
   const ladoLibre = saludoLado ? -saludoLado : 1; // el brazo que lleva la pose especial (cintura, bolsillo)
-  const { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoSaludo } = crearGestos({ w, y, H, pose, ladoLibre });
+  const { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoEspalda, brazoSaludo } = crearGestos({ w, y, H, pose, ladoLibre });
   const anguloDe = (s) => (pose.angulos ? pose.angulos[s] : grados0);
   const brazos = {};
   // `pose.manos` ('juntas' o 'cruzados') ocupa los dos brazos, así que solo vale sin saludo.
@@ -2613,10 +2715,12 @@ function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
     else if (manos === 'juntas') brazos[s] = brazoJuntas();
     else if (manos === 'plegaria') brazos[s] = brazoJuntas(true);
     else if (manos === 'jarras') brazos[s] = brazoCintura(s);
+    else if (manos === 'espalda') brazos[s] = brazoEspalda();
     else if (manos === 'cruzados') brazos[s] = brazoCruzado(s > 0 ? 0 : 1);
     else if (s === ladoLibre && pose.brazoLibre === 'pecho') brazos[s] = brazoPecho();
     else if (s === ladoLibre && pose.brazoLibre === 'cintura') brazos[s] = brazoCintura();
     else if (s === ladoLibre && pose.brazoLibre === 'bolsillo') brazos[s] = brazoBolsillo();
+    else if (s === ladoLibre && pose.brazoLibre === 'espalda') brazos[s] = brazoEspalda();
     else brazos[s] = brazoCaido(anguloDe(s), pose.codos[s] ?? 0, pose.munecas[s] ?? 0);
   }
   return brazos;
@@ -2887,7 +2991,7 @@ const { brazoEnU, brazoLado } = __m['src/figura/cuerpo/miembros'];
 function trazoMano(M, s) {
   const b = M.brazos[s];
   if (b.tipo === 'saludo') return manoSaludo(M, s);
-  if (b.tipo === 'bolsillo') return [];
+  if (b.tipo === 'bolsillo' || b.tipo === 'espalda') return [];
   if (['cintura', 'pecho', 'juntas', 'cruzado'].includes(b.tipo)) return [manoCerrada(M, s)];
   return manoCaida(M, s);
 }
@@ -5602,8 +5706,8 @@ const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
-const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho'];
-const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras'];
+const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho', 'espalda'];
+const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras', 'espalda'];
 
 /** Sexo, edad, medidas, postura, saludo y pose. */
 function validarCuerpo(opc) {
@@ -5709,9 +5813,13 @@ const INFANTIL_MAX = 12;
 
 const esInfantil = (a) => a.edades && a.edades[1] <= INFANTIL_MAX;
 
+const MAYOR_MIN = 65;
+
+const esMayor = (a) => a.edades && a.edades[0] >= MAYOR_MIN;
+
 /**
  * Atuendos que cumplen los filtros: { region, anio, sexo, clase, edad }. `excluirPrefijos` quita los atuendos cuyo id empieza con alguno de esos prefijos. Con `edad`: no salen los de adulto para un niño
- * ni los infantiles para un adulto, y hasta los 12 años se prefieren los infantiles si los hay.
+ * ni los infantiles ni los de mayores para un adulto; hasta los 12 años se prefieren los infantiles si los hay, y desde los 65 los de personas mayores.
  */
 function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad } = {}) {
   const rs = regiones ?? (region ? [region] : null);
@@ -5721,6 +5829,10 @@ function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sex
   if (edad !== undefined && edad !== null && edad <= INFANTIL_MAX) {
     const ninos = r.filter(esInfantil);
     if (ninos.length) return ninos;
+  }
+  if (edad !== undefined && edad !== null && edad >= MAYOR_MIN) {
+    const mayores = r.filter(esMayor);
+    if (mayores.length) return mayores;
   }
   return r;
 }

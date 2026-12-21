@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Api\Endpoints;
 
+use SistemaNuevo\Api\AlertasConfigValidacion;
 use SistemaNuevo\Api\Peticion;
 use SistemaNuevo\Api\Respuestas;
 use SistemaNuevo\Datos\AlmacenConfiguracion;
@@ -35,20 +36,19 @@ final class AlertasConfigEndpoint
 
     private static function guardar(): void
     {
-        $body = Peticion::cuerpoJson();
-        $almacen = AlmacenConfiguracion::abrir();
-
-        if (isset($body['alertas'])) {
-            foreach ($body['alertas'] as $tipo => $habilitado) {
-                if (in_array($tipo, self::TIPOS_VALIDOS, true)) {
-                    $almacen->guardar('alerta_' . $tipo, $habilitado ? 'true' : 'false');
-                }
-            }
+        $validado = AlertasConfigValidacion::validar(Peticion::cuerpoJson());
+        if (isset($validado['fallo'])) {
+            Respuestas::error(400, $validado['fallo'][0], $validado['fallo'][1]);
+            return;
         }
+        ['alertas' => $alertas, 'umbral' => $umbral] = $validado['valores'];
 
-        if (isset($body['umbral'])) {
-            $umbral = max(0, min(100, (int)$body['umbral']));
-            $almacen->guardar('umbral_sensibilidad', (string)$umbral);
+        $almacen = AlmacenConfiguracion::abrir();
+        foreach ($alertas as $tipo => $habilitado) {
+            $almacen->guardar('alerta_' . $tipo, $habilitado ? 'true' : 'false');
+        }
+        if ($umbral !== null) {
+            $almacen->guardar('umbral_sensibilidad', (string) $umbral);
         }
 
         Respuestas::responder(['ok' => true]);

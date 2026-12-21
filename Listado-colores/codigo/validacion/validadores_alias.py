@@ -1,6 +1,6 @@
 """Validación de los alias de hex y de las colisiones de nombres entre idiomas."""
 import cobertura
-from constantes import *  # noqa: F401,F403
+from constantes import IDIOMAS
 
 
 def alias_de(anotada):

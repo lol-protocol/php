@@ -43,8 +43,6 @@ final class Geometrica extends Plantilla
     private const AUTOR = [5.0, 3.4, 1.4];
     /** Traductor: separación bajo el autor y tamaño. */
     private const TRADUCTOR_SEPARACION = 6.5;
-    /** Pie con la editorial: cuánto baja bajo el margen inferior. */
-    private const PIE_BAJO_EL_MARGEN = 4.0;
 
     protected const COLORES = ['fondo' => '#f1eee8', 'texto' => '#1d2227', 'acento' => '#c8452a'];
 
@@ -79,9 +77,8 @@ final class Geometrica extends Plantilla
         );
 
         $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
-        $svg .= $this->rotuloDelAutor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', $colores['texto']);
-        $svg .= $this->rotuloDelTraductor($libro, $x, $autorY + self::TRADUCTOR_SEPARACION, $ancho, 'start');
-        $svg .= $this->editorial($libro, $x, $panel->y + $panel->alto - self::MARGEN + self::PIE_BAJO_EL_MARGEN, 'start', $ancho);
+        $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', self::TRADUCTOR_SEPARACION, $colores['texto']);
+        $svg .= $this->pieDeLaPortada($libro, $panel, $x, 'start', $ancho);
 
         return $svg;
     }

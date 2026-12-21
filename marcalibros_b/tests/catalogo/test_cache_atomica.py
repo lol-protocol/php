@@ -2,13 +2,13 @@
 import threading
 from construccion.cache import cargar_cache, guardar_cache
 
-from apoyo_paralelo import _pieza, catalogo  # noqa: F401  (fixture de pytest)
+from apoyo_paralelo import pieza_de_prueba, catalogo  # noqa: F401  (fixture de pytest)
 
 
 def test_leer_la_cache_mientras_otro_proceso_la_escribe_nunca_falla(catalogo):
     """Regresión de la CI: un proceso que arrancaba leía piezas.json justo cuando otro lo reescribía y veía el
     archivo vacío (JSONDecodeError). La escritura es atómica: se lee siempre el contenido viejo o el nuevo."""
-    grande = {f"m-{n}": _pieza("m", n) for n in range(4000)}
+    grande = {f"m-{n}": pieza_de_prueba("m", n) for n in range(4000)}
     guardar_cache(grande)
     fin = threading.Event()
     errores = []

@@ -61,4 +61,11 @@ final class Credenciales
 
         return self::coincide($token, is_string($clave) ? $clave : null);
     }
+
+    /** Whether the request carries a credential at all (right or wrong), as opposed to the first ask a browser makes without one. */
+    public static function enviada(): bool
+    {
+        return is_string($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? null)
+            || is_string($_SERVER['PHP_AUTH_PW'] ?? null);
+    }
 }

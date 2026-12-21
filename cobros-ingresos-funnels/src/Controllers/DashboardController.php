@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Consulta\FiltroDePeriodo;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\FunnelRepository;
 use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\MonedaRepository;
@@ -26,7 +27,7 @@ final class DashboardController
         $ingresos = $ingresosRepo->ingresosPorMes($desde, $hasta);
         $cobros = $ingresosRepo->cobrosPorMes($desde, $hasta);
         $serieMensual = self::combinarPorMes($ingresos, $cobros);
-        $antiguedad = $ingresosRepo->carteraPorAntiguedad();
+        $antiguedad = (new CarteraAbierta())->carteraPorAntiguedad();
 
         [$desdeAnt, $hastaAnt] = FiltroDePeriodo::rangoAnterior($desde, $hasta);
         [$desdeAnio, $hastaAnio] = FiltroDePeriodo::rangoAnioAnterior($desde, $hasta);

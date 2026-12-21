@@ -123,8 +123,7 @@ final class StreetRules
         }
 
         foreach ($matches[0] as [, $offset]) {
-            preg_match('/[\p{L}\p{M}\'’.\-]*$/u', substr($text, 0, $offset), $wordStart);
-            $offset -= strlen($wordStart[0]);
+            $offset -= preg_match('/[\p{L}\p{M}\'’.\-]*$/u', substr($text, 0, $offset), $wordStart) === 1 ? strlen($wordStart[0]) : 0;
             if (preg_match_all('/\S+/u', substr($text, 0, $offset)) >= 2) {
                 return $offset;
             }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\AnonimizacionRepository;
 use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
@@ -112,12 +113,12 @@ final class AnonimizacionRepositoryTest extends IntegracionTestCase
     public function testLasCifrasNoCambian(): void
     {
         $ingresos = new IngresosYCobrosRepository();
-        $antes = [$ingresos->carteraPorAntiguedad(), (new SegmentacionRepository())->topPorDimensiones(50)['rango_edad']];
+        $antes = [(new CarteraAbierta())->carteraPorAntiguedad(), (new SegmentacionRepository())->topPorDimensiones(50)['rango_edad']];
         $saldo = (new BoletaRepository())->porId($this->boletaId);
 
         $this->repo->anonimizar($this->clienteId);
 
-        self::assertSame($antes[0], $ingresos->carteraPorAntiguedad(), 'la cartera es la misma');
+        self::assertSame($antes[0], (new CarteraAbierta())->carteraPorAntiguedad(), 'la cartera es la misma');
         self::assertSame($antes[1], (new SegmentacionRepository())->topPorDimensiones(50)['rango_edad'], 'la segmentacion por edad es la misma');
         $despues = (new BoletaRepository())->porId($this->boletaId);
         self::assertNotNull($despues);

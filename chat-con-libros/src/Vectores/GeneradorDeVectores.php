@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 namespace ChatLibros\Vectores;
 
+use ChatLibros\Busqueda\AjustesDeBusqueda;
 use ChatLibros\Busqueda\Indice;
 use ChatLibros\Chat\Conversador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
+use ChatLibros\Libros\Ventanas;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -26,6 +28,7 @@ final class GeneradorDeVectores
             'pruebas/datos/vectores-idiomas.tsv' => self::vectoresIdiomas($raiz),
             'pruebas/datos/vectores-libros.tsv' => self::vectoresLibros($raiz),
             'pruebas/datos/vectores-cruzados.tsv' => self::vectoresCruzados($raiz),
+            'pruebas/datos/vectores-largo.tsv' => self::vectoresLargo($raiz),
         ];
     }
 
@@ -88,6 +91,16 @@ final class GeneradorDeVectores
             $mejor = $indice->buscar($sinonimos->expandir($idioma->terminos($pregunta)), 1)[0];
             $salida[] = sprintf("pregunta\t%s\t%s\t%d\t%.6f", $ruta, $pregunta, $mejor['pasaje'], $mejor['puntaje']);
         }
+        // Las preguntas fuera de tema: si el chat calla (1) o cita algo (0). Las acertadas de arriba, además, no deben callar.
+        $conversadores = [];
+        $filasSilencio = array_merge(
+            array_map(static fn (array $f): array => [$f[0], $f[1]], Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv")),
+            Lineas::filasDelArchivo("$raiz/pruebas/datos/preguntas-fuera-de-tema.tsv"),
+        );
+        foreach ($filasSilencio as [$ruta, $pregunta]) {
+            $conversadores[$ruta] ??= Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+            $salida[] = sprintf("silencio\t%s\t%s\t%d", $ruta, $pregunta, (int) ($conversadores[$ruta]->pasajesPara($pregunta, 2) === []));
+        }
         return self::tsv($salida);
     }
 
@@ -102,5 +115,51 @@ final class GeneradorDeVectores
             $salida[] = sprintf("%s\t%s\t%s\t%d\t%.6f", $ruta, $pregunta, implode(' ', $conversador->terminosParaBuscar($pregunta)), $indice, $primero['puntaje'] ?? 0.0);
         }
         return self::tsv($salida);
+    }
+
+    /**
+     * La búsqueda de libro largo (ventanas, título del capítulo, dos pasos y cobertura) sobre los libros de muestra, forzada:
+     * cuántas unidades salen y las dos citas de cada pregunta, con la huella de su texto. Más cómo se parten las oraciones.
+     * Los libros de muestra son cortos, así que se arman con un solo párrafo por capítulo (ver unirPorCapitulo).
+     */
+    public static function vectoresLargo(string $raiz): string
+    {
+        $salida = ["# @oraciones\ttexto\toraciones (separadas por ‖)   |   @libro\truta\tunidades\thuella   |   pregunta\truta\tpregunta\tcitas: capítulo, puntaje y huella del texto de cada una"];
+        foreach (self::lineas("$raiz/pruebas/datos/frases-oraciones.txt") as $texto) {
+            $salida[] = "@oraciones\t$texto\t" . implode('‖', Ventanas::oraciones($texto));
+        }
+        $conversadores = [];
+        $archivos = glob("$raiz/datos/estaticos/ejemplos/muestra*.txt") ?: [];
+        sort($archivos);
+        foreach ($archivos as $archivo) {
+            $ruta = 'datos/estaticos/ejemplos/' . basename($archivo);
+            $libro = self::unirPorCapitulo(Libro::desdeArchivo($archivo));
+            $ajustes = AjustesDeBusqueda::largo(Idioma::cargar($libro->idioma)->escritura === 'cjk');
+            $unidades = Ventanas::partir($libro->pasajes, $ajustes->ventana, $ajustes->solape, $ajustes->corto);
+            $conversadores[$ruta] = new Conversador($libro, Biblioteca::sinonimosDeRuta($raiz, $archivo, $libro), $ajustes);
+            $salida[] = "@libro\t$ruta\t" . count($unidades) . "\t" . md5(implode("\n", array_column($unidades, 'texto')));
+        }
+        foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv") as [$ruta, $pregunta]) {
+            $citas = [];
+            foreach ($conversadores[$ruta]->pasajesPara($pregunta, Conversador::MAX_CITAS) as $c) {
+                $citas[] = sprintf("%s\t%.6f\t%s", $c['capitulo'], $c['puntaje'], md5($c['texto']));
+            }
+            $salida[] = "pregunta\t$ruta\t$pregunta\t" . count($citas) . ($citas === [] ? '' : "\t" . implode("\t", $citas));
+        }
+        return self::tsv($salida);
+    }
+
+    /** El mismo libro con todos los párrafos de cada capítulo en uno solo, para que las ventanas y los dos pasos tengan qué hacer. */
+    private static function unirPorCapitulo(Libro $libro): Libro
+    {
+        $porCapitulo = [];
+        foreach ($libro->pasajes as $p) {
+            $porCapitulo[$p['capitulo']] = isset($porCapitulo[$p['capitulo']]) ? $porCapitulo[$p['capitulo']] . ' ' . $p['texto'] : $p['texto'];
+        }
+        $pasajes = [];
+        foreach ($porCapitulo as $capitulo => $texto) {
+            $pasajes[] = ['capitulo' => (string) $capitulo, 'texto' => $texto];
+        }
+        return new Libro($libro->titulo, $libro->autor, $pasajes, $libro->obras, $libro->idioma);
     }
 }

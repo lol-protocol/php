@@ -17,14 +17,15 @@ parte las formas con pronombres pegados que aparecen en él («hacerlo» → «h
 la lista de infinitivos y gerundios, para partir por regla las que no aparecen.
 
 En los demás idiomas guarda las contracciones que el corpus parte en la mayoría de los
-casos («du» → «de» + «le», «zum» → «zu» + «dem»; «des» no, porque casi siempre es un
-artículo) y las abreviaturas que el corpus escribe con punto («Mr.», «etc.»). La lista de
-verbos es solo del español.
+casos («du» → «de» + «le», «zum» → «zu» + «dem») y las abreviaturas que el corpus escribe
+con punto («Mr.», «etc.»). La lista de verbos es solo del español.
 
-En español, el perceptrón usa además los rasgos ampliados (ver etiquetador/perceptron.py) y
-suma a sus clases las formas de segunda persona que AnCora casi no trae (ver
+En todos los idiomas, el perceptrón usa los rasgos ampliados (ver etiquetador/perceptron.py) y
+suma a sus clases las formas de segunda persona que la prensa casi no trae (ver
 etiquetador/segunda_persona.py): así acierta más en novela, poesía y diálogo sin bajar en
-prensa (evaluacion-literario.md). Los demás idiomas siguen con los rasgos de siempre.
+prensa (evaluacion-literario*.md). En portugués entrena además con la parte train de
+UD_Portuguese-Alienista (una novela), pasada a las convenciones de Bosque (ver
+etiquetador/porttinari.py); los treebanks extra se bajan con el corpus (descargar_corpus.py).
 
 Solo biblioteca estándar.
 """
@@ -36,12 +37,13 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from descargar_corpus import comprobar as comprobar_corpus, sha256
+from descargar_corpus import carpeta_extra, comprobar_idioma, sha256
 from etiquetador.conllu import leer
 from etiquetador.etiquetador import ruta_modelo_de
 from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
 from etiquetador.perceptron import RASGOS_AMPLIADOS, Perceptron
-from etiquetador.segunda_persona import generar as formas_segunda_persona
+from etiquetador import porttinari
+from etiquetador.segunda_persona import generar as formas_segunda_persona, generar_otro
 
 VUELTAS = 6
 SEMILLA = 1
@@ -114,19 +116,30 @@ def precision(modelo, oraciones):
 def entrenar(corpus, informar=print, idioma=None):
     idioma = idioma or IDIOMAS["spa"]
     corpus = Path(corpus)
-    errores = comprobar_corpus(corpus, archivos=idioma.archivos)
+    errores = comprobar_idioma(corpus, idioma)
     if errores:
         sys.exit("El corpus no es el fijado en fuentes.sha256:\n" + "\n".join(errores))
     train = leer(corpus / idioma.archivo("train"))
     informar(f"train: {len(train)} oraciones, {sum(len(o['palabras']) for o in train)} palabras")
     oraciones = [([p for p, _ in o["palabras"]], [e for _, e in o["palabras"]]) for o in train]
     espanol = idioma.codigo == "spa"
-    modelo = Perceptron(RASGOS_AMPLIADOS if espanol else ())
+    extra = [t for t in idioma.extra if t.entrenar]
+    for t in extra:
+        ruta = carpeta_extra(corpus, t) / t.archivo("train")
+        if t.convenciones == "porttinari":
+            nuevas = porttinari.a_bosque(ruta)
+        else:
+            nuevas = [([p for p, _ in o["palabras"]], [e for _, e in o["palabras"]]) for o in leer(ruta)]
+        informar(f"train extra {t.corpus}: {len(nuevas)} oraciones, {sum(len(p) for p, _ in nuevas)} palabras")
+        oraciones += nuevas
+    # las formas de segunda persona salen del corpus principal (el extra, si lo hay, ya es literario)
+    principal = oraciones[:len(train)]
+    modelo = Perceptron(RASGOS_AMPLIADOS)
     modelo.entrenar(
         oraciones,
         vueltas=VUELTAS,
         semilla=SEMILLA,
-        clases_extra=formas_segunda_persona(oraciones) if espanol else None,
+        clases_extra=formas_segunda_persona(principal) if espanol else generar_otro(idioma.codigo, principal),
         al_terminar_vuelta=lambda v, acierto: informar(f"vuelta {v}/{VUELTAS}: {acierto:.2%} en train (sin promediar)"),
     )
     dev = leer(corpus / idioma.archivo("dev"))
@@ -138,6 +151,10 @@ def entrenar(corpus, informar=print, idioma=None):
             "version_corpus": idioma.version,
             "commit_corpus": idioma.commit,
             "sha256_train": sha256(corpus / idioma.archivo("train")),
+            **({"train_extra": [
+                {"corpus": t.corpus, "version": t.version, "commit": t.commit, "licencia": t.licencia,
+                 "sha256_train": sha256(carpeta_extra(corpus, t) / t.archivo("train"))} for t in extra
+            ]} if extra else {}),
             "licencia_corpus": idioma.licencia,
             "metodo": "perceptrón promediado",
             "vueltas": VUELTAS,
@@ -150,7 +167,7 @@ def entrenar(corpus, informar=print, idioma=None):
     else:
         datos["contracciones"], datos["abreviaturas"] = datos_tokenizador_otro_idioma(train)
         datos["verbos"] = []
-        datos["metadatos"]["atribucion"] = idioma.cita
+        datos["metadatos"]["atribucion"] = "; ".join([idioma.cita] + [t.cita for t in extra])
     return datos
 
 

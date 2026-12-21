@@ -9,8 +9,9 @@ datos/catalogo/atuendos/ampliacion.js	Atuendos de la ampliación. Misma forma qu
 datos/catalogo/atuendos/base.js	Atuendos base: Egipto, Mesopotamia, el mundo clásico, la Edad Media y los pueblos de América, Asia y África.	152	126	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/cobertura.js	Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al	26	21	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/epocas.js	Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,	17	11	JavaScript	Node >=22	65	sí	no		no	💬📏
-datos/catalogo/atuendos/index.js	Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,	29	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
-datos/catalogo/atuendos/infantiles.js	Atuendos de niños y niñas (hasta 12 años) de las regiones y épocas más usadas. Sin ellos un niño se vestía como un adulto	32	26	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+datos/catalogo/atuendos/index.js	Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,	31	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+datos/catalogo/atuendos/infantiles.js	Atuendos de niños y niñas (hasta 12 años) de las regiones y épocas más usadas. Sin ellos un niño se vestía como un adulto	58	52	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+datos/catalogo/atuendos/mayores.js	Atuendos de personas mayores (65 años o más). Para quien tiene esa edad, `buscarAtuendos` prefiere estos si la región	60	54	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/moda.js	Atuendos que usan los tipos de ropa nuevos (tirantes, halter, sirena, trapecio, capuchas, pieles, pantalones y faldas	66	57	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/pueblos.js	Atuendos de los pueblos de etnias-pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son	35	30	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/regiones.js	Regiones de los atuendos: id → nombre para mostrar.	14	12	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -33,7 +34,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	88	76	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		679	679	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6624	5413	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6736	5514	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	97	75	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -119,12 +120,12 @@ pruebas/familia.test.js	Árbol de ascendencia: estructura, coherencia de fechas 
 pruebas/generador.test.js	Pruebas del generador: semillas, filtros de región, año, sexo y clase, y qué pasa si no hay coincidencia	125	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/paginas.test.js	Las páginas HTML (galeria.html, prendas.html) se abren desde el disco con dist/: aquí se comprueba, sin navegador,	71	59	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos naturales y simetría	115	103	JavaScript	Node >=22	65	no	no		es prueba	🧪📏
-pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	116	101	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	132	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/propiedades.test.js	Pruebas de propiedades: en vez de casos escogidos, se barren muchas combinaciones de opciones con un generador	61	53	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/pueblos.test.js	Los pueblos agregados por cobertura de país (sami, finés, romaní, bálticos, afrikáner, malayo del Cabo, francocanadiense,	44	38	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/ropa-nueva.test.js	Pruebas de la ropa nueva: escotes, mangas, formas de falda y demás variantes de las plantillas	158	142	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	80	69	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	111	96	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/saludo.test.js	Pruebas del saludo: mano derecha o izquierda, altura de la mano y sin saludo	72	63	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/tipos.test.js	Los tipos de src/index.d.ts se escriben a mano: esta prueba evita que se queden atrás del código.	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
@@ -145,9 +146,9 @@ src/figura/cabeza/cabeza.js	Cabeza de frente, orejas, rostro opcional, peinados,
 src/figura/cabeza/peinados.js	Peinados y barbas.	155	145	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/figura/cabeza/tocados.js	Tocados.	183	179	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/figura/cuerpo/anchos.js	Anchos del cuerpo en cada punto de referencia (cuello, hombro, pecho, cintura, cadera…), según la edad, el sexo y la corpulencia.	31	26	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/figura/cuerpo/brazos.js	Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.	29	20	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/figura/cuerpo/brazos.js	Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.	31	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/figura/cuerpo/cuerpo.js	Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.	55	38	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/figura/cuerpo/gestos-brazo.js	Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son	73	60	JavaScript	Node >=22	75	sí	no		no	💬
+src/figura/cuerpo/gestos-brazo.js	Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son	80	66	JavaScript	Node >=22	75	sí	no		no	💬
 src/figura/cuerpo/manos.js	Manos y antebrazo.	82	69	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/figura/cuerpo/medidas-base.js	Constantes y tablas del cuerpo: el lienzo, la altura por edad, las proporciones y los rangos que se aceptan.	52	34	JavaScript	Node >=22	75	sí	no		no	💬
 src/figura/cuerpo/miembros.js	Torso, brazos, piernas, pie, cuello y deformación.	143	106	JavaScript	Node >=22	55	sí	no		no	💬📏
@@ -156,7 +157,7 @@ src/figura/cuerpo/pose.js	Poses del cuerpo: la rígida, la casual (distinta con 
 src/figura/espalda.js	Vista de espalda. La silueta de un cuerpo visto por detrás es la del frente reflejada, así que la figura se dibuja igual y se	30	18	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/generador/cabeza-persona.js	Cabeza de la persona: peinado, barba, tocado y rostro, según el atuendo, la etnia, la edad y el sexo.	36	30	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/colores-de-prenda.js	Colores de cada prenda de una persona: los de su perfil o los de la paleta del atuendo, los conjuntos que van	79	63	JavaScript	Node >=22	75	sí	no		no	💬
-src/generador/consulta-catalogo.js	Consulta del catálogo de atuendos.	52	34	JavaScript	Node >=22	75	sí	no		no	💬
+src/generador/consulta-catalogo.js	Consulta del catálogo de atuendos.	60	40	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/cuerpo-persona.js	Cuerpo de la persona: pose, complexión, estatura y saludo, según la etnia, la edad, el sexo y el año.	32	28	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/generador/etnia-persona.js	Etnia de la persona: normalización de lo pedido, pesos, estatura por época y confianza.	49	38	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/generador.js	Generador de personas: elige un atuendo del catálogo (o inventa uno), le pone colores y devuelve la	110	86	JavaScript	Node >=22	100	sí	no		sí	💬🧪

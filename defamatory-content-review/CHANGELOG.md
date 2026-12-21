@@ -4,6 +4,12 @@
 
 ### Añadido
 
+- **`00-LEEME.md` y `02-PENDIENTES.md`**: la guía corta con emojis (probar, usar el endpoint, camino de Windows al VPS por
+  `vps-setup/`) y la lista de lo que queda, por prioridad. Sólo recogen lo que ya dicen el README, el CHANGELOG y `vps-setup/`.
+- **`topicsOnly` en `ChatLineReviewer::create()` y `TextMarks::of()`:** con `true` solo se aplican las listas de la
+  carpeta de temas pedida (p. ej. `bio-topics`), sin repetir el diccionario de insultos, las letras enmascaradas ni
+  los datos personales. Es para quien ya revisó el mismo texto en modo normal y suma `bio-topics`: en una biografía
+  común, esa segunda revisión baja de 1,12 a 0,58 ms. Por omisión sigue en `false`, sin cambios para nadie.
 - **Patrones apagados, a la espera de revisión nativa** (`'enabled' => false` en un patrón de `config/chat-topics/`):
   `ChatTopics` no los aplica y `bin/review-sheets.php` los lista en la planilla con la marca `desactivado`; se
   activan quitando esa clave. Primer uso: tres patrones de acusación de delito y condena en **neerlandés** y
@@ -46,6 +52,10 @@
 
 ### Corregido
 
+- **`bio-topics`: «soy Cristiana», «soy Cristian» e «I'm Christian» ya no se marcan como religión.** Son
+  nombres, y el texto plegado no distingue mayúsculas. «Cristiano/a» y «Christian» sin artículo ni otra marca
+  quedan fuera; se siguen marcando «soy una cristiana», «soy cristiano practicante», «I am a Christian» y los
+  demás casos de `BioTopicsTest`.
 - **README**: pide también la extensión `ctype` (ya la exigía `composer.json`) y avisa de que, en un servidor compartido,
   conviene definir `MODERAR_LIMITES_DIR`: si otro usuario crea antes la carpeta de omisión, `moderar.php` responde 500.
 - **Tipos al día con PHPStan nivel 8**: `preg_replace`/`preg_split` que pueden devolver

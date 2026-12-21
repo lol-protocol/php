@@ -41,131 +41,24 @@ declare(strict_types=1);
  * check or a restoration failed (what failed goes to stderr, and the other sites are still copied), 2 usage error.
  */
 
-use App\Support\Nucleo\Carpetas;
+use App\Cli\Respaldo\Argumentos;
+use App\Cli\Respaldo\Hacer;
+use App\Cli\Respaldo\Verificar;
+use App\Cli\Respaldo\Vigilar;
 use App\Support\Nucleo\Config;
-use App\Support\Operacion\Copias;
 
 require __DIR__ . '/../vendor/autoload.php';
 
 Config::load();
 
-$uso = "Uso: php bin/copias.php --destino=CARPETA [--sitios=genealogy,pos] [--dias=30] [--enviar='COMANDO {archivo}'] [--cifrar-para=age1...,age1...]\n"
-    . "     php bin/copias.php --destino=CARPETA --vigilar[=DIAS] [--sitios=genealogy,pos]\n"
-    . "     php bin/copias.php --verificar=ARCHIVO [--identidad=CLAVE.txt]\n";
-$destino = (string)Config::get('COPIAS_DESTINO', '');
-$dias = Config::getInt('COPIAS_DIAS', 30);
-$enviar = (string)Config::get('COPIAS_ENVIAR', '');
-$cifrarPara = (string)Config::get('COPIAS_CIFRAR_PARA', '');
-$sitios = ['genealogy', 'pos'];
-$vigilar = null;
-$verificar = '';
-$identidad = '';
-$haciendoCopia = false; // an option that only makes sense when copying
-foreach (array_slice($argv, 1) as $argumento) {
-    if (preg_match('/^--destino=(.+)$/s', $argumento, $m) === 1) {
-        $destino = $m[1];
-    } elseif (preg_match('/^--dias=(\d+)$/', $argumento, $m) === 1) {
-        $dias = (int)$m[1];
-        $haciendoCopia = true;
-    } elseif (preg_match('/^--vigilar(?:=(\d+))?$/', $argumento, $m) === 1) {
-        $vigilar = (int)($m[1] ?? 2);
-    } elseif (preg_match('/^--verificar=(.+)$/s', $argumento, $m) === 1) {
-        $verificar = $m[1];
-    } elseif (preg_match('/^--identidad=(.+)$/s', $argumento, $m) === 1) {
-        $identidad = $m[1];
-    } elseif (preg_match('/^--enviar=(.+)$/s', $argumento, $m) === 1) {
-        $enviar = $m[1];
-        $haciendoCopia = true;
-    } elseif (preg_match('/^--cifrar-para=(.+)$/s', $argumento, $m) === 1) {
-        $cifrarPara = $m[1];
-        $haciendoCopia = true;
-    } elseif (preg_match('/^--sitios=([a-z0-9_,]+)$/', $argumento, $m) === 1) {
-        $sitios = array_values(array_filter(explode(',', $m[1]), static fn(string $s): bool => $s !== ''));
-    } else {
-        fwrite(STDERR, $uso);
-        exit(2);
-    }
-}
-if ($vigilar !== null || $verificar !== '') {
-    if ($vigilar !== null && $verificar !== '') {
-        fwrite(STDERR, $uso . "--vigilar y --verificar van cada uno solo.\n");
-        exit(2);
-    }
-    if ($haciendoCopia) {
-        fwrite(STDERR, $uso . "--dias, --enviar y --cifrar-para son de hacer la copia: no van con --vigilar ni --verificar.\n");
-        exit(2);
-    }
-    if ($identidad !== '' && $verificar === '') {
-        fwrite(STDERR, $uso . "--identidad es de --verificar.\n");
-        exit(2);
-    }
-    if ($verificar !== '') {
-        $entornoPg = [];
-        foreach (['PGHOST', 'PGPORT', 'PGUSER', 'PGPASSWORD', 'PGSSLMODE', 'PGSERVICE'] as $variable) {
-            if (getenv($variable) !== false) {
-                $entornoPg[$variable] = (string)getenv($variable);
-            }
-        }
-        try {
-            $tablas = (new Copias(''))->verificar($verificar, $identidad !== '' ? $identidad : null, $entornoPg);
-        } catch (\RuntimeException $e) {
-            fwrite(STDERR, 'No se pudo verificar: ' . $e->getMessage() . "\n");
-            exit(1);
-        }
-        echo 'La copia se restauró y tiene ' . count($tablas) . ' tablas (' . array_sum($tablas) . " filas):\n";
-        foreach ($tablas as $nombre => $filas) {
-            echo "  {$nombre}: {$filas}\n";
-        }
-        exit(0);
-    }
-    if ($destino === '' || $sitios === []) {
-        fwrite(STDERR, $uso . "Falta la carpeta de destino (--destino o COPIAS_DESTINO).\n");
-        exit(2);
-    }
-    try {
-        $problemas = (new Copias($destino))->vigilar($sitios, $vigilar);
-    } catch (\InvalidArgumentException $e) {
-        fwrite(STDERR, $uso . $e->getMessage() . "\n");
-        exit(2);
-    }
-    foreach ($problemas as $problema) {
-        fwrite(STDERR, $problema . "\n");
-    }
-    exit($problemas === [] ? 0 : 1);
-}
-if ($destino === '' || $sitios === []) {
-    fwrite(STDERR, $uso . "Falta la carpeta de destino (--destino o COPIAS_DESTINO).\n");
-    exit(2);
-}
-if ($dias < 1 || $dias > 3650) {
-    fwrite(STDERR, $uso . "La conservación es un número de días de 1 a 3650.\n");
-    exit(2);
-}
-if ($enviar !== '' && !str_contains($enviar, '{archivo}')) {
-    fwrite(STDERR, $uso . "El comando de --enviar tiene que llevar {archivo}.\n");
+$argumentos = Argumentos::leer($argv);
+if (is_string($argumentos)) {
+    fwrite(STDERR, $argumentos);
     exit(2);
 }
 
-try {
-    $copias = new Copias($destino, $dias, array_values(array_filter(array_map('trim', explode(',', $cifrarPara)), static fn(string $d): bool => $d !== '')));
-} catch (\InvalidArgumentException $e) {
-    fwrite(STDERR, $uso . $e->getMessage() . "\n");
-    exit(2);
-}
-$fallos = 0;
-foreach ($sitios as $sitio) {
-    $sufijo = strtoupper($sitio);
-    // The same variables Database::forSite() reads; the default of a site with none is its SQLite file under var/.
-    $dsn = (string)(getenv("DB_DSN_{$sufijo}") ?: 'sqlite:' . Carpetas::datos() . "/{$sitio}.sqlite");
-    try {
-        $archivo = $copias->respaldar($sitio, $dsn, (string)(getenv("DB_USER_{$sufijo}") ?: ''), (string)(getenv("DB_PASSWORD_{$sufijo}") ?: ''));
-        $copias->rotar($sitio);
-        if ($enviar !== '') {
-            $copias->enviar($enviar, $archivo);
-        }
-    } catch (\RuntimeException $e) {
-        $fallos++;
-        fwrite(STDERR, "Copia de {$sitio}: " . $e->getMessage() . "\n");
-    }
-}
-exit($fallos === 0 ? 0 : 1);
+exit(match (true) {
+    $argumentos->verificar !== '' => Verificar::ejecutar($argumentos),
+    $argumentos->vigilar !== null => Vigilar::ejecutar($argumentos),
+    default => Hacer::ejecutar($argumentos),
+});

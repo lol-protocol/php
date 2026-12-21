@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Vista\Avisos;
 use App\Vista\CeldaNumerica;
+use App\Exportaciones\CsvDeBoletas;
 use App\Http\Descarga;
 use App\Http\EnvioUnico;
 use App\Vista\Etiquetas;
@@ -13,10 +14,10 @@ use App\Consulta\FiltroDePeriodo;
 use App\Consulta\Filtros;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
-use App\Dominio\ReglasDeBoleta;
+use App\Operaciones\AltaDeBoleta;
 use App\Operaciones\AnulacionDeBoleta;
 use App\Operaciones\EdicionDeBoleta;
-use App\Repositories\AuditoriaRepository;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
@@ -40,7 +41,7 @@ final class BoletasController
         $pagina = Paginacion::pagina();
 
         $ingresosRepo = new IngresosYCobrosRepository();
-        $antiguedad = $ingresosRepo->carteraPorAntiguedad();
+        $antiguedad = (new CarteraAbierta())->carteraPorAntiguedad();
         $listado = (new BoletaRepository())->listado($desde, $hasta, $estado ?: null, $cliente ?: null, $pagina);
 
         View::render('boletas/listado', $filtros + [
@@ -73,36 +74,10 @@ final class BoletasController
         $cliente = Filtros::texto('cliente');
 
         Descarga::csv(
-            'cobros',
-            ['ID', 'Cliente ID', 'Cliente', 'Concepto', 'Moneda', 'Monto', 'Pagado', 'Saldo', 'Emisión', 'Vencimiento', 'Estado'],
-            self::filasParaExportar((new BoletaRepository())->exportar($desde, $hasta, $estado ?: null, $cliente ?: null))
+            CsvDeBoletas::NOMBRE,
+            CsvDeBoletas::CABECERA,
+            CsvDeBoletas::filas((new BoletaRepository())->exportar($desde, $hasta, $estado ?: null, $cliente ?: null))
         );
-    }
-
-    /**
-     * Cada boleta como una fila de CSV. Los montos van como numeros (no como texto), con los decimales
-     * de su moneda (CeldaNumerica): una planilla los trata como numeros, y el escritor neutraliza como formula solo el texto.
-     *
-     * @param iterable<array<string, mixed>> $boletas
-     * @return Generator<int, list<string|int|float|CeldaNumerica|null>>
-     */
-    private static function filasParaExportar(iterable $boletas): Generator
-    {
-        foreach ($boletas as $b) {
-            yield [
-                (int) $b['id'],
-                (int) $b['cliente_id'],
-                $b['cliente'],
-                $b['concepto'],
-                $b['moneda_codigo'],
-                CeldaNumerica::monto((float) $b['monto'], $b['moneda_codigo']),
-                CeldaNumerica::monto((float) $b['pagado'], $b['moneda_codigo']),
-                CeldaNumerica::monto((float) $b['saldo'], $b['moneda_codigo']),
-                $b['fecha_emision'],
-                $b['fecha_vencimiento'],
-                Etiquetas::estadoBoleta($b['estado']),
-            ];
-        }
     }
 
     public function nueva(): void
@@ -124,34 +99,11 @@ final class BoletasController
             $fechaEmision = (string) ($_POST['fecha_emision'] ?? '');
             $fechaVencimiento = (string) ($_POST['fecha_vencimiento'] ?? '');
 
-            if ($token === null) {
-                $error = EnvioUnico::MENSAJE_SIN_TOKEN;
-            } elseif ($cliente === null) {
-                $error = 'Elegí un cliente válido.';
-            } elseif (($errorDeCampos = ReglasDeBoleta::errorDeLosCampos($concepto, $monto, $fechaEmision, $fechaVencimiento, $cliente['moneda_codigo'])) !== null) {
-                $error = $errorDeCampos;
-            } else {
-                $destino = EnvioUnico::ejecutar($token, static function () use ($clienteId, $concepto, $monto, $cliente, $fechaEmision, $fechaVencimiento): string {
-                    $id = (new BoletaRepository())->crear([
-                        'cliente_id' => $clienteId,
-                        'concepto' => $concepto,
-                        'monto' => $monto,
-                        'moneda_codigo' => $cliente['moneda_codigo'],
-                        'fecha_emision' => $fechaEmision,
-                        'fecha_vencimiento' => $fechaVencimiento,
-                    ]);
-                    AuditoriaRepository::auditar('crear', 'boleta', $id, sprintf(
-                        'Boleta #%d para %s: "%s" %s',
-                        $id,
-                        $cliente['nombre'],
-                        $concepto,
-                        dinero_en_moneda($monto, $cliente['moneda_codigo'])
-                    ));
-
-                    return '?page=cobros&creada=' . $id;
-                });
-                Peticion::redirigir($destino);
+            $resultado = AltaDeBoleta::crear($token, $cliente, $clienteId, $concepto, $monto, $fechaEmision, $fechaVencimiento);
+            if (isset($resultado['redireccion'])) {
+                Peticion::redirigir($resultado['redireccion']);
             }
+            $error = $resultado['error'];
         }
 
         // El cliente elegido llega por POST (al reenviar con un error) o por ?cliente_id=

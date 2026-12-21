@@ -644,7 +644,7 @@ def perlas(r, c1, c2, fondo):
 # ----------------------------------------------------------------- Clasicismo
 
 def columnas(r, c1, c2, fondo):
-    figs, fustes, bordes = [], [], []
+    fustes, bordes = [], []
     espacio = r.uniform(150, 190)
     base = H - 14
     x = r.uniform(10, 60)

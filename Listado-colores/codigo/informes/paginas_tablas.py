@@ -1,5 +1,7 @@
 """Las tablas de las páginas: la del README, los matices culturales, las referencias y el léxico."""
-from constantes import *  # noqa: F401,F403
+from constantes import (
+    AMBITOS, BASE_MISTICO, BASE_PSICOLOGICO, CONCEPTOS, ORIGEN_IA, RASGOS_FLEXION, TIPOS_REFERENCIA, VERIFICACION,
+)
 from validadores import hex_de_concepto, ids_de
 
 

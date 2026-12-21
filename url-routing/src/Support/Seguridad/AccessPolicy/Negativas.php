@@ -48,6 +48,11 @@ final class Negativas
             return self::ocultar();
         }
 
+        if (Credenciales::enviada()) {
+            // A credential that did not match: worth a line, never the credential nor who sent it.
+            Logger::getInstance()->warning('Credencial rechazada en una página privada');
+        }
+
         self::marcarPrivada();
         if (!headers_sent()) {
             header('WWW-Authenticate: Basic realm="' . AccessPolicy::REALM . '", charset="UTF-8"');

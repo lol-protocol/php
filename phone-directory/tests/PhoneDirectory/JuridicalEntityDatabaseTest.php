@@ -5,7 +5,7 @@ namespace Tests\PhoneDirectory;
 use PHPUnit\Framework\TestCase;
 use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 
 class JuridicalEntityDatabaseTest extends TestCase
 {

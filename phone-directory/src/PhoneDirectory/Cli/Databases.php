@@ -2,10 +2,10 @@
 
 namespace PhoneDirectory\Cli;
 
-use PhoneDirectory\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Manager\PhoneDirectoryManagerV2;
 use PhoneDirectory\Parser\MultiLanguagePhoneDirectoryParser;
-use PhoneDirectory\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
 use PhoneDirectory\Privacy;
 
 /** Arma las bases y el orquestador con la conexión que dan las opciones. */

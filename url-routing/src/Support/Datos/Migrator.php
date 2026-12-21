@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Datos;
 
+use App\Support\Datos\Migraciones\Scripts;
 use App\Support\Nucleo\Carpetas;
 /**
  * Applies database/<site>/migrations/NNN_*.sql in order, once each, tracking
@@ -17,6 +18,8 @@ use App\Support\Nucleo\Carpetas;
  */
 final class Migrator
 {
+    use Scripts;
+
     public function __construct(
         private readonly Database $db,
         private readonly string $directory,
@@ -90,43 +93,5 @@ final class Migrator
                 $this->runFile($file);
             }
         });
-    }
-
-    /** @return array<string, string> version => path, sorted */
-    private function files(string $kind): array
-    {
-        $files = [];
-        foreach (glob("{$this->directory}/{$kind}/*.sql") ?: [] as $path) {
-            $files[basename($path, '.sql')] = $path;
-        }
-        ksort($files, SORT_STRING);
-        return $files;
-    }
-
-    private function runFile(string $path): void
-    {
-        foreach (self::statements((string)file_get_contents($path)) as $sql) {
-            $this->db->execute($sql);
-        }
-    }
-
-    /**
-     * Splits a script on semicolons that end a line. Our migrations contain
-     * no procedural bodies, so this is enough and avoids engine-specific
-     * multi-statement handling (PDO's pgsql driver rejects it with bound
-     * statements, SQLite silently stops after the first).
-     *
-     * @return list<string>
-     */
-    public static function statements(string $script): array
-    {
-        $lines = array_filter(
-            preg_split('/\R/', $script) ?: [],
-            static fn(string $line) => !str_starts_with(ltrim($line), '--')
-        );
-
-        $parts = preg_split('/;\s*$/m', implode("\n", $lines)) ?: [];
-
-        return array_values(array_filter(array_map('trim', $parts), static fn($s) => $s !== ''));
     }
 }

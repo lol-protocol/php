@@ -7,11 +7,12 @@ namespace App\Tests\Http;
 use App\Nucleo\Database;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
+use App\Repositories\NotaCreditoRepository;
 use App\Repositories\PagoRepository;
 use DateTimeImmutable;
 
 /**
- * Las descargas CSV de Cobros, Pagos y Cobranza contra la app levantada. Los datos que
+ * Las descargas CSV de Cobros, Pagos, Cobranza y Notas de crédito contra la app levantada. Los datos que
  * crean (el servidor commitea) se borran al terminar.
  */
 final class ExportacionesCsvTest extends HttpTestCase
@@ -36,7 +37,7 @@ final class ExportacionesCsvTest extends HttpTestCase
         ]);
         $this->alTerminar(static function () use ($id): void {
             $db = Database::connection();
-            foreach (['pagos', 'boletas'] as $tabla) {
+            foreach (['notas_credito', 'pagos', 'boletas'] as $tabla) {
                 $db->prepare("DELETE FROM {$tabla} WHERE cliente_id = :id")->execute([':id' => $id]);
             }
             $db->prepare('DELETE FROM clientes WHERE id = :id')->execute([':id' => $id]);
@@ -186,6 +187,43 @@ final class ExportacionesCsvTest extends HttpTestCase
         self::assertSame('Sí', $porId[(string) $anticipo][8], 'y este esta anulado');
     }
 
+    public function testLasNotasDeCreditoSeExportanSegunSuEstadoYSuDevolucion(): void
+    {
+        $cliente = $this->clientePeligroso();
+        $boleta = $this->boleta($cliente['id'], 'Con nota');
+        $notas = new NotaCreditoRepository();
+        $datos = [
+            'boleta_id' => $boleta, 'cliente_id' => $cliente['id'], 'monto' => 250.5, 'moneda_codigo' => self::moneda(),
+            'fecha' => '2020-03-01', 'motivo' => '=1+1 devolucion',
+        ];
+        $pendiente = $notas->crear($datos);
+        $devuelta = $notas->crear($datos);
+        $notas->registrarDevolucionSiEstabaPendiente($devuelta, '2020-03-10');
+
+        $respuesta = $this->get('page=notas-csv&estado=todas');
+
+        $this->assertStatus(200, $respuesta);
+        self::assertMatchesRegularExpression('/filename="notas-de-credito-' . date('Y-m-d') . '\.csv"/', $respuesta['cabeceras']);
+        $filas = self::leer($respuesta['cuerpo']);
+        self::assertSame(['ID', 'Emitida', 'Cliente ID', 'Cliente', 'Boleta', 'Motivo', 'Moneda', 'Monto', 'Estado', 'Devuelta el'], $filas[0]);
+        $porId = array_column(array_slice($filas, 1), null, 0);
+        self::assertSame(
+            [(string) $pendiente, '2020-03-01', (string) $cliente['id'], "'" . $cliente['nombre'], (string) $boleta, "'=1+1 devolucion", self::moneda(), '250.50', 'Pendiente', ''],
+            $porId[(string) $pendiente]
+        );
+        self::assertSame('Devuelta', $porId[(string) $devuelta][8]);
+        self::assertSame('2020-03-10', $porId[(string) $devuelta][9]);
+
+        $soloPendientes = array_column(array_slice(self::leer($this->get('page=notas-csv&estado=pendientes')['cuerpo']), 1), 0);
+        $soloDevueltas = array_column(array_slice(self::leer($this->get('page=notas-csv&estado=devueltas')['cuerpo']), 1), 0);
+        $sinEstado = array_column(array_slice(self::leer($this->get('page=notas-csv&estado=inexistente')['cuerpo']), 1), 0);
+        self::assertContains((string) $pendiente, $soloPendientes);
+        self::assertNotContains((string) $devuelta, $soloPendientes);
+        self::assertContains((string) $devuelta, $soloDevueltas);
+        self::assertNotContains((string) $pendiente, $soloDevueltas);
+        self::assertSame($soloPendientes, $sinEstado, 'un estado que no existe cae en las pendientes, como la pantalla');
+    }
+
     public function testLaCobranzaSeExportaConLosDiasYLosMontosComoNumeros(): void
     {
         $cliente = $this->clientePeligroso();
@@ -236,5 +274,8 @@ final class ExportacionesCsvTest extends HttpTestCase
         $cobranza = $this->get('page=cobranza&alcance=todos&orden=saldo&pagina=2')['cuerpo'];
         self::assertStringContainsString('href="?page=cobranza-csv&amp;alcance=todos&amp;orden=saldo"', $cobranza);
         self::assertStringContainsString('Exportar CSV', $cobranza);
+
+        $notas = $this->get('page=notas&estado=devueltas&pagina=2')['cuerpo'];
+        self::assertStringContainsString('href="?page=notas-csv&amp;estado=devueltas"', $notas);
     }
 }

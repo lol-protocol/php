@@ -1,5 +1,5 @@
 {
-  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Dos están verificadas (spa-c1, Bécquer, y spa-c4, Darío): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. Las otras cuatro siguen sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
+  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Cinco están verificadas (spa-c1, Bécquer; spa-c3, Sor Juana; spa-c4, Darío; spa-c5, Quevedo; y spa-c6, Calderón): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. La otra (spa-c2, Martí) sigue sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
   "citas": [
     {
       "id": "spa-c1",
@@ -54,30 +54,50 @@
         "Hay variantes entre ediciones en esta estrofa: una búsqueda web mostró «en junio como en enero» y «en julio como en enero». Hay que decidir con la edición de 1891.",
         "La puntuación y las mayúsculas de la estrofa.",
         "Que la estrofa completa quede entre 6 y 20 palabras.",
-        "Búsqueda del 2026-12-17 sin resultado legible: el OCR de las Obras de Martí editadas por Gonzalo de Quesada en archive.org (mart04quesgoog, mart05quesgoog) no deja buscar dentro; Granos de oro (Project Gutenberg n.º 43861) no trae este poema; LiederNet tiene la estrofa (TextId=67916) pero la herramienta de lectura no devolvió el texto. Falta un escaneo de 1891, o de una edición antigua, que se pueda leer."
+        "Búsqueda del 2026-12-17 sin resultado legible: el OCR de las Obras de Martí editadas por Gonzalo de Quesada en archive.org (mart04quesgoog, mart05quesgoog) no deja buscar dentro; Granos de oro (Project Gutenberg n.º 43861) no trae este poema; LiederNet tiene la estrofa (TextId=67916) pero la herramienta de lectura no devolvió el texto. Falta un escaneo de 1891, o de una edición antigua, que se pueda leer.",
+        "Hallado el 2026-12-19: Wikisource ya se abre desde el entorno. Su página «Versos sencillos (J. Martí): XXXIX» (revisión 1506459; no dice qué edición transcribe) da la estrofa como «Cultivo una rosa blanca / En julio como enero, / Para el amigo sincero / Que me da su mano franca.» (18 palabras, con «julio» y no «junio»). Falta contrastarla con un escaneo de 1891 o de una edición antigua, y una segunda fuente de otro sitio.",
+        "Contraste del 2026-12-19, con bin/bajar-fuente.php: la edición de La Habana, Cultural, 1929 (Colección de libros cubanos, vol. 1, Poesías de José Martí, con estudio, compilación y notas de Juan Marinello; archive.org, colecciondelibro11jose, SHA-256 del _djvu.txt bd375938bd00ee255a7ab5d77123cc38fd1667e63a12cc1a13fbd4a73d0bc8e9) y LiederNet (TextId=67916; dice que su texto se cotejó una vez con una fuente primaria, sin decir cuál) dan «En julio como en enero,» y «Cardo ni oruga cultivo:», y Wikisource da «En julio como enero,» y «Cardo ni ortiga cultivo;». La nota del editor de 1929 dice que «oruga» es un error y que Martí escribió «ortiga». Sin una edición de 1891 o anterior a 1926 no se puede decidir cuál sigue el original, y la de 1929 trae un estudio y notas con derechos propios del editor, así que no sirve de base de dominio público. Los volúmenes 1 a 5 de las Obras de Martí de Quesada en archive.org (mart01quesgoog a mart05quesgoog) no traen el poema, y los de préstamo de archive.org (Versos sencillos, 1982 y 1997) no se abren sin cuenta y no se esquivan."
       ]
     },
     {
       "id": "spa-c3",
       "idioma": "spa",
-      "texto": null,
+      "texto": "Es una necia diligencia errada;\nEs un afán caduco; y bien mirado,\nEs cadáver, es polvo, es sombra, es nada.",
       "autor": "Sor Juana Inés de la Cruz",
       "fallecimiento": 1695,
-      "obra": "Sonetos: «A su retrato»",
-      "ubicacion": "Soneto 145 (según la numeración de Wikisource: CXLV), primer cuarteto",
-      "edicion": null,
-      "fuentes": [],
-      "dominio_publico": "Fallecida en 1695: de dominio público aun con vida+100. Las ediciones críticas modernas tienen derechos propios del editor: hay que usar una edición antigua o una que sea de dominio público.",
-      "tema": ["color", "ver"],
-      "etiquetas": null,
-      "estado": "sin-verificar",
-      "por_comprobar": [
-        "Si el primer verso lleva tilde en «Éste»: unas ediciones lo escriben con ella y otras sin ella.",
-        "La puntuación del cuarteto.",
-        "Edición base antigua (por ejemplo, la de Inundación castálida, 1689) y que no sea una edición crítica moderna.",
-        "Que el cuarteto entero (una sola oración) quede entre 6 y 20 palabras.",
-        "Hallado el 2026-12-17: el primer cuarteto tiene unas 21 palabras y dos contracciones «del» (el piloto evita contracciones), así que tal cual no cabe. Hay que elegir otro fragmento: el último terceto («es una necia diligencia errada, / es un afán caduco y, bien mirado, / es cadáver, es polvo, es sombra, es nada», 20 palabras, sin contracciones) cabe, pero pierde el tema del color.",
-        "Fuentes revisadas el 2026-12-17: el escaneo de Poemas de la única poetisa americana (Valencia, Antonio Bordazar, 1709; archive.org, poemasdelaunicap00juan) tiene el soneto en la p. 24, pero su OCR es muy ruidoso («ESte que ves , engaño colorido,», «es cadáver, es polvo, es lombra, es nada»); las Obras selectas de Juan León Mera (Quito, 1873; Project Gutenberg n.º 74087) no lo traen. Falta leer el escaneo a ojo y una segunda fuente de otro sitio."
+      "obra": "Sonetos: «A su retrato» («Este, que ves, engaño colorido»)",
+      "ubicacion": "Último terceto (versos 12 a 14), p. 94",
+      "edicion": "Poesías escogidas de Sor Juana Inés de la Cruz (la décima musa mejicana), precedidas de su biografía, notas bibliográficas y juicios críticos por Antonio Elías de Molins, Madrid, Librería de Victoriano Suárez, 1901 (Biblioteca Hispano-Americana)",
+      "fuentes": [
+        {
+          "nombre": "archive.org: escaneo de las Poesías escogidas, Madrid, V. Suárez, 1901 (poesasescogida00juan)",
+          "url": "https://archive.org/details/poesasescogida00juan",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "extracto": "fuentes/spa-c3-archive-poesias-escogidas-1901.txt",
+          "nota": "Leído a ojo en la imagen de la p. 94 (hoja 97): «Es una necia diligencia errada; / Es un afán caduco; y bien mirado, / Es cadáver, es polvo, es sombra, es nada.» El OCR del extracto trae «uada» por «nada»; los escaneos de 1689 (A086A273) y 1725 (poemasdelavnicap01juan) dan las mismas palabras, con la ortografía de la época («es vn afan caduco; y bien mirado»)."
+        },
+        {
+          "nombre": "Wikisource: «Soneto CXLV - A su retrato» (revisión 1675988)",
+          "url": "https://es.wikisource.org/wiki/Soneto_CXLV_-_A_su_retrato",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "nota": "Da las mismas palabras, modernizadas: «Es una necia diligencia errada, / es un afán caduco y, bien mirado, / es cadáver, es polvo, es sombra, es nada.» (minúscula a principio de verso y una coma más). No declara qué edición transcribe."
+        }
+      ],
+      "dominio_publico": "Fallecida en 1695: de dominio público aun con vida+100. La edición base es de 1901, anterior a 1930.",
+      "tema": [
+        "tiempo",
+        "vanidad"
+      ],
+      "etiquetas": [["Es", "AUX"], ["una", "DET"], ["necia", "ADJ"], ["diligencia", "NOUN"], ["errada", "ADJ"], [";", "PUNCT"], ["Es", "AUX"], ["un", "DET"], ["afán", "NOUN"], ["caduco", "ADJ"], [";", "PUNCT"], ["y", "CCONJ"], ["bien", "ADV"], ["mirado", "VERB"], [",", "PUNCT"], ["Es", "AUX"], ["cadáver", "NOUN"], [",", "PUNCT"], ["es", "AUX"], ["polvo", "NOUN"], [",", "PUNCT"], ["es", "AUX"], ["sombra", "NOUN"], [",", "PUNCT"], ["es", "AUX"], ["nada", "PRON"], [".", "PUNCT"]],
+      "estado": "verificada",
+      "etiquetado": "A mano por Claude (asistente de IA) el 2026-12-19, con las convenciones de docs/GUIA-REVISION.md. Sin revisión humana todavía.",
+      "notas": [
+        "Se cambió el fragmento: el primer cuarteto tiene unas 21 palabras y dos «del», así que no cabe en el piloto, y el último terceto (20 palabras, sin contracciones) sí. Con eso la cita deja el tema del color («engaño colorido») y pasa a hablar del tiempo y de la vanidad.",
+        "En 1901 el terceto se imprime «Es un afán caduco; y bien mirado,» (con punto y coma antes de la «y»); Wikisource lo moderniza a «caduco y, bien mirado,». Las tres ediciones antiguas dan las mismas palabras.",
+        "Etiquetas: el segundo etiquetador coincide en 25 de 27 palabras (92,6 %) y difiere en dos. En «bien mirado» puse VERB (cláusula de participio, «mirado bien») y él ADJ; la guía manda ADJ para un participio usado como adjetivo, así que es una duda real para quien revise. En el «Es» con mayúscula del segundo verso él pone PROPN, que es un error evidente (es el verbo ser).",
+        "La segunda fuente (Wikisource) es de otro sitio pero no dice qué edición transcribe, y no se puede comparar carácter por carácter con la de 1901 (mayúsculas y comas)."
       ]
     },
     {
@@ -119,44 +139,82 @@
     {
       "id": "spa-c5",
       "idioma": "spa",
-      "texto": null,
+      "texto": "Serán ceniça, mas tendrá sentido;\nPolvo serán, mas polvo enamorado.",
       "autor": "Francisco de Quevedo",
       "fallecimiento": 1645,
       "obra": "Soneto «Amor constante más allá de la muerte»",
-      "ubicacion": "Los dos últimos versos (13 y 14)",
-      "edicion": null,
-      "fuentes": [],
-      "dominio_publico": "Fallecido en 1645: de dominio público aun con vida+100. Falta elegir una edición que también lo sea.",
-      "tema": ["amor", "tiempo"],
-      "etiquetas": null,
-      "estado": "sin-verificar",
-      "por_comprobar": [
-        "Que los versos 13 y 14 sean los que se cree y su texto exacto: el soneto se publicó tras su muerte y circulan versiones distintas.",
-        "Una edición antigua o de dominio público como base, no una edición crítica moderna.",
-        "Que los dos versos juntos queden entre 6 y 20 palabras.",
-        "Fuentes revisadas el 2026-12-17: el soneto está en El Parnaso español (escaneos de 1660, Pablo de Val, y de 1668, Melchor Sánchez, en archive.org: elparnassoespano00quev y elparnasoespanol00quev, pp. 206 y 200), pero el OCR del último verso sale roto («Polvo fernán,mas polvo enamorado») y el verso 13 no aparece. LiederNet (TextId=61596) lo da como el n.º 227 del Parnaso de 1648, pero la herramienta de lectura no devolvió el texto. Las cien mejores poesías de Menéndez Pelayo (Project Gutenberg n.º 65880) no lo traen. Falta leer un escaneo a ojo y una segunda fuente de otro sitio."
+      "ubicacion": "Los dos últimos versos (13 y 14), p. 190, en «Erato»",
+      "edicion": "El Parnasso español y Musas castellanas de don Francisco de Quevedo Villegas, Madrid, por Pablo de Val, a costa de Santiago Martín Redondo, 1660 (escaneo de archive.org)",
+      "fuentes": [
+        {
+          "nombre": "archive.org: escaneo de El Parnasso español y Musas castellanas, Madrid, Pablo de Val, 1660 (elparnassoespano00quev)",
+          "url": "https://archive.org/details/elparnassoespano00quev",
+          "consultada": "2026-12-21",
+          "coincide": true,
+          "extracto": "fuentes/spa-c5-archive-parnasso-1660.txt",
+          "nota": "Leído a ojo en la imagen de la p. 190 (hoja 205), con «ſ» larga y «ç» («Serán ceniça, mas tendrá ſentido; / Polvo ſerán, mas polvo enamorado.»); la «ſ» se pasa a «s». El OCR del extracto sale roto («ceni^a», «ferán»). La edición de 1668 (Madrid, Melchor Sánchez; archive.org, elparnasoespanol00quev), también en OCR, da las mismas palabras."
+        },
+        {
+          "nombre": "Wikisource: «Amor constante más allá de la muerte» (revisión 1543460)",
+          "url": "https://es.wikisource.org/wiki/Amor_constante_m%C3%A1s_all%C3%A1_de_la_muerte",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "nota": "Da las mismas palabras, modernizadas: «serán ceniza, mas tendrá sentido; / polvo serán, mas polvo enamorado.» (minúscula a principio de verso y «ceniza» con «z»). No declara qué edición transcribe."
+        }
+      ],
+      "dominio_publico": "Fallecido en 1645: de dominio público aun con vida+100. La edición base es de 1660, anterior a 1930, y se copia con su ortografía, sin la de las ediciones modernas.",
+      "tema": [
+        "amor",
+        "tiempo"
+      ],
+      "etiquetas": [["Serán", "AUX"], ["ceniça", "NOUN"], [",", "PUNCT"], ["mas", "CCONJ"], ["tendrá", "VERB"], ["sentido", "NOUN"], [";", "PUNCT"], ["Polvo", "NOUN"], ["serán", "AUX"], [",", "PUNCT"], ["mas", "CCONJ"], ["polvo", "NOUN"], ["enamorado", "ADJ"], [".", "PUNCT"]],
+      "estado": "verificada",
+      "etiquetado": "A mano por Claude (asistente de IA) el 2026-12-21, con las convenciones de docs/GUIA-REVISION.md. Sin revisión humana todavía.",
+      "notas": [
+        "Los versos 13 y 14 se copian de la edición de 1660 con su ortografía: «ceniça» (con ç), no «ceniza». La «ſ» larga de la imprenta se pasa a «s», que es solo un signo de imprenta. Quien prefiera la ortografía moderna tendría que cambiar el criterio («la ortografía de la edición citada»), no solo esta cita.",
+        "Etiquetas: el segundo etiquetador coincide solo en 11 de 14 palabras (78,6 %, por debajo del mínimo de 90 %) y el revisor automático da «dudoso». Las tres diferencias vienen de la ortografía antigua y no de las etiquetas puestas a mano: él ve «ceniça» (con ç) como VERB porque no la conoce; «mas», que aquí es «pero», como SCONJ (la guía manda CCONJ para las conjunciones que unen); y el «Polvo» con mayúscula a principio de verso como PROPN. Quien revise decide.",
+        "El verso 12 (no incluido) varía entre ediciones: la de 1660 dice «Su cuerpo dejarán, no su cuidado» y Wikisource «su cuerpo dejará, no su cuidado». Por eso la cita se queda en los dos últimos, que coinciden en las palabras.",
+        "La segunda fuente (Wikisource) es de otro sitio pero modernizada y sin edición declarada, y no se puede comparar carácter por carácter con la de 1660 (mayúsculas y «z»/«ç»). El extracto guardado es el OCR de 1660, que sale roto; el texto exacto se leyó en la imagen."
       ]
     },
     {
       "id": "spa-c6",
       "idioma": "spa",
-      "texto": null,
+      "texto": "Que toda la vida es sueño,\nY los sueños sueños son.",
       "autor": "Pedro Calderón de la Barca",
       "fallecimiento": 1681,
       "obra": "La vida es sueño",
-      "ubicacion": "Monólogo de Segismundo en la jornada II, últimos versos",
-      "edicion": null,
-      "fuentes": [],
-      "dominio_publico": "Fallecido en 1681: de dominio público aun con vida+100. Falta elegir una edición que también lo sea.",
-      "tema": ["sueño", "vida"],
-      "etiquetas": null,
-      "estado": "sin-verificar",
-      "por_comprobar": [
-        "En qué jornada y escena está el pasaje y su texto exacto.",
-        "La puntuación y la ortografía de la edición base (hay ediciones modernizadas).",
-        "Una edición antigua o de dominio público como base.",
-        "Hallado el 2026-12-17: el Teatro selecto de Calderón (Madrid, Biblioteca Clásica, 1881, tomo 1; Project Gutenberg n.º 54436, leído en el espejo GITenberg de GitHub) cierra el monólogo con «¿Qué es la vida? Un frenesí: / ¿Qué es la vida? Una ilusion, / Una sombra, una ficcion, / Y el mayor bien es pequeño; / Que toda la vida es sueño, / Y los sueños sueños son.» Los dos últimos versos (11 palabras) servirían de cita.",
-        "La segunda fuente que se encontró (LiederNet, sin edición declarada) dice «que toda la vida es sueño, / y los sueños, sueños son.»: las mismas palabras con otra coma y otras mayúsculas, así que no confirma la puntuación de 1881. Falta una segunda edición antigua de otro sitio (las de Hartzenbusch, 1881, y la suelta de 1726 en archive.org no se pudieron leer)."
+      "ubicacion": "Jornada segunda, escena XIX: los dos últimos versos del monólogo de Segismundo",
+      "edicion": "Teatro selecto, tomo 1, de Pedro Calderón de la Barca, con estudios de Marcelino Menéndez y Pelayo, Madrid, Biblioteca Clásica, 1881 (Imp. Central á cargo de Víctor Saiz), en la transcripción de Project Gutenberg n.º 54436",
+      "fuentes": [
+        {
+          "nombre": "Project Gutenberg n.º 54436 (la edición de la Biblioteca Clásica, 1881)",
+          "url": "https://www.gutenberg.org/ebooks/54436",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "extracto": "fuentes/spa-c6-gutenberg-54436.txt",
+          "nota": "Leído de pg54436.txt, líneas 5412 y 5413; el extracto guarda su SHA-256. La transcripción dice que corrigió sin avisar los errores de imprenta, así que el segundo escaneo importa."
+        },
+        {
+          "nombre": "archive.org: OCR del escaneo de La vida es sueño: comedia famosa, 1813 (lavidaessueocome00cald_3)",
+          "url": "https://archive.org/details/lavidaessueocome00cald_3",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "nota": "El OCR (SHA-256 del _djvu.txt: 22d8dab04f0b5d946dfb456eeca9d7b0d1f220724fb7935da4545613fca5c0bc) da «que toda la vida es sueño, / y los sueños. sueños son.»: las mismas palabras, con minúscula a principio de verso y un punto que es ruido del OCR. La edición de 1814 (lavidaessueocome00cald_2) da «que toda la vida es sueño, / los sueños sueños son.», sin la «y», que parece pérdida del OCR."
+        }
+      ],
+      "dominio_publico": "Fallecido en 1681: de dominio público aun con vida+100. Las ediciones consultadas son de 1813 y 1881.",
+      "tema": [
+        "sueño",
+        "vida"
+      ],
+      "etiquetas": [["Que", "SCONJ"], ["toda", "DET"], ["la", "DET"], ["vida", "NOUN"], ["es", "AUX"], ["sueño", "NOUN"], [",", "PUNCT"], ["Y", "CCONJ"], ["los", "DET"], ["sueños", "NOUN"], ["sueños", "NOUN"], ["son", "AUX"], [".", "PUNCT"]],
+      "estado": "verificada",
+      "etiquetado": "A mano por Claude (asistente de IA) el 2026-12-19, con las convenciones de docs/GUIA-REVISION.md. Sin revisión humana todavía.",
+      "notas": [
+        "Se toman los dos versos finales del monólogo, tal como están en la edición de 1881. Las ediciones antiguas consultadas coinciden en las palabras («sueños sueños son», con o sin coma en medio) y difieren solo en la puntuación y las mayúsculas.",
+        "La edición de 1900 (Leipzig, Pandora; la de Wikisource y la de archive.org son la misma) y la de 1904 de archive.org (lavidaessueo00goog) traen «Y los sueños sueño son.», sin la «s»: parece una errata de esas ediciones y no se sigue. Si alguien coteja una edición anterior a 1813 y difiere, se anota aquí.",
+        "Las dos fuentes son de sitios distintos (gutenberg.org y archive.org), pero la segunda es OCR de un escaneo: el texto exacto solo está guardado en el extracto de la primera."
       ]
     }
   ]

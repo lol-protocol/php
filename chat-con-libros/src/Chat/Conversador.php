@@ -34,6 +34,12 @@ final class Conversador
     /** Puntaje coseno mínimo para citar un pasaje. Con menos, el libro «no habla de eso». */
     public const UMBRAL = 0.10;
 
+    /**
+     * Con menos de esta parte de las palabras de la pregunta en el vocabulario del libro, se calla aunque algún pasaje
+     * pase el umbral (ver Indice::fraccionConocida y «Palabras desconocidas para callar» en docs/medicion.md).
+     */
+    public const MIN_CONOCIDOS = 0.4;
+
     /** Cuántos pasajes se citan como mucho en una respuesta. */
     public const MAX_CITAS = 2;
 
@@ -97,7 +103,7 @@ final class Conversador
         if ($this->ajustes->dosPasos) {
             $this->indiceTexto = new Indice($terminosTexto);
         }
-        $this->buscador = new BuscadorDePasajes($this->indice, $this->indiceTexto, $this->unidades, self::UMBRAL, self::PASAJES_PARA_CAPITULO);
+        $this->buscador = new BuscadorDePasajes($this->indice, $this->indiceTexto, $this->unidades, self::UMBRAL, self::PASAJES_PARA_CAPITULO, $this->ajustes->proximidad ? BuscadorDePasajes::PESO_PROXIMIDAD : 0.0);
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
         // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
         $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
@@ -207,7 +213,26 @@ final class Conversador
      */
     public function pasajesPara(string $pregunta, int $max = self::MAX_CITAS): array
     {
+        if ($this->ignoraLoQueSePregunta($pregunta)) {
+            return [];
+        }
         return $this->buscador->buscar($this->terminosParaBuscar($pregunta), $max);
+    }
+
+    /**
+     * Si el libro no conoce casi ninguna de las palabras de la pregunta, que parece estar en su idioma. Se miran solo las
+     * palabras propias de la pregunta: cada una cuenta como conocida si el libro tiene ella o algún sinónimo suyo, y una pregunta en otro idioma no se juzga por las palabras que el libro no puede tener.
+     */
+    private function ignoraLoQueSePregunta(string $pregunta): bool
+    {
+        if (DetectorDeIdioma::candidatas($pregunta, $this->idioma) !== []) {
+            return false;
+        }
+        $palabras = [];
+        foreach (array_unique($this->idioma->terminos($pregunta)) as $t) {
+            $palabras[] = $this->sinonimos !== null ? $this->sinonimos->expandir([$t]) : [$t];
+        }
+        return $this->indice->fraccionConocida($palabras) < self::MIN_CONOCIDOS;
     }
 
     /**

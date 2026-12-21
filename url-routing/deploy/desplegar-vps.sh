@@ -3,7 +3,7 @@
 # instala dependencias, migra y recarga PHP-FPM.
 #
 # Sin argumentos SOLO SIMULA: imprime lo que haría y no cambia nada. Con --aplicar lo ejecuta.
-# Se corre EN EL VPS (con un usuario que pueda usar sudo). No copia archivos ni usa rsync: el código llega
+# Se corre EN EL VPS (con un usuario que pueda usar sudo; el respaldo lo pide solo si no eres root). No copia archivos ni usa rsync: el código llega
 # con `git pull --ff-only`, así que nunca borra nada que no sea suyo.
 #
 # Variables opcionales (con su valor por omisión):
@@ -43,6 +43,15 @@ _como_web() {
 	fi
 }
 
+# Como root: directo si ya lo somos, con sudo si no. El respaldo escribe en /var/backups y lee el .env (root:www-data).
+_como_root() {
+	if [ "$(id -u)" -eq 0 ]; then
+		"$@"
+	else
+		sudo "$@"
+	fi
+}
+
 # El servicio de PHP-FPM lleva la versión en el nombre (php8.3-fpm en Ubuntu 24.04): se busca el que hay.
 _servicio_php() {
 	systemctl list-unit-files --no-legend 'php*-fpm.service' 2>/dev/null | awk 'NR==1 {print $1}' | sed 's/\.service$//'
@@ -52,12 +61,12 @@ _respaldar() {
 	local archivo
 	archivo="$RESPALDOS/url-routing-$(date +%Y%m%d-%H%M%S).tar.gz"
 	_decir "Respaldo previo (sin vendor/, con .env y var/): $archivo"
-	_ejecutar mkdir -p "$RESPALDOS"
+	_ejecutar _como_root mkdir -p "$RESPALDOS"
 	# umask 077: el respaldo trae .env y las bases, que no debe leer cualquiera.
 	if [ "$APLICAR" -eq 1 ]; then
-		( umask 077; tar -czf "$archivo" --exclude="$CARPETA/vendor" -C "$REPO" "$CARPETA" )
+		( umask 077; _como_root tar -czf "$archivo" --exclude="$CARPETA/vendor" -C "$REPO" "$CARPETA" )
 	else
-		_decir "[simulación] tar -czf $archivo --exclude=$CARPETA/vendor -C $REPO $CARPETA"
+		_decir "[simulación] _como_root tar -czf $archivo --exclude=$CARPETA/vendor -C $REPO $CARPETA"
 	fi
 }
 
@@ -75,8 +84,13 @@ _main() {
 	done
 	local servicio
 	servicio="$(_servicio_php || true)"
-	[ -n "$servicio" ] || _fallar "no encuentro un servicio php*-fpm (systemctl list-unit-files 'php*-fpm*')."
-	_ejecutar sudo systemctl reload "$servicio"
+	if [ -n "$servicio" ]; then
+		_ejecutar sudo systemctl reload "$servicio"
+	elif [ "$APLICAR" -eq 1 ]; then
+		_fallar "no encuentro un servicio php*-fpm (systemctl list-unit-files 'php*-fpm*')."
+	else
+		_decir "[simulación] aviso: aquí no hay un servicio php*-fpm; con --aplicar el script se detendría en este paso."
+	fi
 	[ -z "$URL_LISTO" ] || _ejecutar curl -fsS "$URL_LISTO"
 	_decir "Listo."
 }

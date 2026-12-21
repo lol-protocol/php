@@ -2,13 +2,13 @@
 import math
 
 from nucleo.escena import ALTO, ANCHO
-from ..geometria import _suelo, _x
+from ..geometria import suelo_bajo, x_al_azar
 
 
 def _cisne(esc, rng, p, altura):
     """Cisne sobre el agua: cuello en S, cuerpo y pico."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     cuello = [(x - 22, y - 16), (x - 24, y - 30), (x - 18, y - 44), (x - 22, y - 58), (x - 14, y - 68), (x - 6, y - 64),
               (x - 12, y - 56), (x - 10, y - 44), (x - 16, y - 30), (x - 12, y - 18)]
     esc.poligono(cuello, p["figura"])
@@ -30,7 +30,7 @@ def _nenufar(esc, rng, p, altura):
 
 def _libelula(esc, rng, p, altura):
     """Libélula en vuelo, con sus cuatro alas."""
-    x, y = _x(rng, 0.3, 0.7), rng.uniform(0.1, 0.24) * ALTO
+    x, y = x_al_azar(rng, 0.3, 0.7), rng.uniform(0.1, 0.24) * ALTO
     esc.poligono([(x - 2, y - 14), (x + 2, y - 14), (x + 1.5, y + 28), (x, y + 34), (x - 1.5, y + 28)], p["figura"])
     for sgn in (-1, 1):
         for dy, ln in ((-8, 30), (2, 26)):
@@ -39,8 +39,8 @@ def _libelula(esc, rng, p, altura):
 
 def _lirio(esc, rng, p, altura):
     """Lirio (iris): tallo, hojas en espada y tres pétalos."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 1.5, y), (x - 1.5, y - 70), (x + 1.5, y - 70), (x + 1.5, y)], p["figura"])
     esc.poligono([(x - 2, y), (x - 20, y - 46), (x - 14, y - 44), (x, y - 8)], p["figura"])
     esc.poligono([(x + 2, y), (x + 20, y - 40), (x + 14, y - 38), (x, y - 8)], p["figura"])
@@ -51,8 +51,8 @@ def _lirio(esc, rng, p, altura):
 
 def _pavo_real(esc, rng, p, altura):
     """Pavo real con la cola abierta en abanico y los ocelos."""
-    x = _x(rng, 0.4, 0.6)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng, 0.4, 0.6)
+    y = suelo_bajo(altura, x)
     for k in range(9):
         a = math.radians(200 + k * 17.5)
         c, s = math.cos(a), math.sin(a)

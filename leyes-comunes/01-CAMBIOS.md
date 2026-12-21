@@ -9,3 +9,11 @@
 - ⛔ C4, C5, C6 · piden abrir dominios o correr un workflow: están en `02-PENDIENTES.md`.
 - ➖ C7 · sin cambio (avisos que ya existían; la CI no corre PHPStan aquí).
 - ⛔ D3 · no se hizo: no hay despliegue descrito y no se inventa uno.
+
+## Segunda pasada (2026-12-18)
+
+- ✅ C1 · `leyes-comunes/02-PENDIENTES.md` · se quita el pendiente del manifiesto (#1019 ya se fusionó y sus rutas están al día).
+- ⛔ C2 · Uzbekistán y San Marino: siguen en `02-PENDIENTES.md`; piden abrir `lex.uz`.
+- ⛔ C3 · migración de la rama de datos: sigue en `02-PENDIENTES.md`; pide correr `laws-textos-oficiales.yml`.
+- ➖ C4 · `chat-con-libros/` no es de este proyecto: no se toca.
+- ⛔ D3 · no se hizo: estas carpetas siguen sin despliegue descrito.

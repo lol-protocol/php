@@ -35,7 +35,8 @@ final class WordListSync
         'src/PhoneDirectory/Parser/BusinessTypeDetector.php' => ['empresas' => [PhpWordLists::class, 'entities']],
         'ports/python/phone_directory_parser/street_rules.py' => ['calles' => [PythonWordLists::class, 'streets']],
         'ports/python/phone_directory_parser/parser.py' => ['deteccion' => [PythonWordLists::class, 'detection'], 'empresas' => [PythonWordLists::class, 'entities']],
-        'ports/java/PhoneDirectoryParser.java' => ['calles' => [JavaWordLists::class, 'streets'], 'deteccion' => [JavaWordLists::class, 'detection'], 'empresas' => [JavaWordLists::class, 'entities']],
+        'ports/java/StreetRules.java' => ['calles' => [JavaWordLists::class, 'streets']],
+        'ports/java/MultiLanguagePhoneDirectoryParser.java' => ['deteccion' => [JavaWordLists::class, 'detection'], 'empresas' => [JavaWordLists::class, 'entities']],
     ];
 
     /** @var Lists */

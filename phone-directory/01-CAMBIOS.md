@@ -59,3 +59,8 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ✅ D4 · `02-PENDIENTES.md` · se quita «cerrar el PR #806» (ya está cerrado), se aclara que la rama sobrante se borra a mano y se anotan las bases de la raíz, los puertos y el `ManagerV2` que se dejó como está.
 - ➖ D1 · `00-LEEME.md` · sin cambios: sigue vigente. ➖ D3 · `despliegue/desplegar-vps.sh` · sin cambios: ya simula sin argumentos, `--aplicar` ejecuta y se detiene si faltan datos, respalda antes de copiar y nunca usa `rsync --delete` (comprobado).
 - 🧪 phpunit 584 OK, PHPStan 2.1 sin errores, `composer validate` válido.
+
+## 🧱 Ordenar las dos bases (ronda 5)
+- ♻️ `PhoneDirectoryPDODatabase` y `JuridicalEntityPDODatabase` pasan de la raíz de `src/PhoneDirectory/` a `src/PhoneDirectory/Database/` (espacio de nombres `PhoneDirectory\Database`), junto a `EntityPDODatabase` y sus traits.
+- 🔁 Los nombres viejos (`PhoneDirectory\PhoneDirectoryPDODatabase` y `PhoneDirectory\JuridicalEntityPDODatabase`) siguen funcionando como alias `@deprecated` (dos archivos de una línea con `class_alias`): no se rompe a quien los use. Con `composer dump-autoload --classmap-authoritative` los alias no se cargan.
+- 🧪 `MovedDatabaseNamesTest` (2 pruebas): el alias da una instancia de la clase nueva y las clases nuevas viven en `Database`. Se actualizaron los `use` de `src/`, `tests/`, `bin/`, `examples/` y el README.

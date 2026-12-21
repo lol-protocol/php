@@ -1,0 +1,68 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Cli\Solicitudes;
+
+use App\Repositories\Genealogy\SolicitudRepository;
+
+/** Lo que solo lee: una solicitud (`--ver`), las que llegaron (`--solo-nuevas`) y las que esperan (sin opciones). */
+final class Consultar
+{
+    public static function ver(SolicitudRepository $repo, Argumentos $a): int
+    {
+        $s = $repo->ver((int)$a->numero);
+        if ($s === null) {
+            fwrite(STDERR, "No existe la solicitud {$a->numero}.\n");
+
+            return 1;
+        }
+        printf("Solicitud n.º %d — %s sobre la persona %d (%s, recibida el %s)\n", $s['id'], SolicitudRepository::DERECHOS[$s['derecho']], $s['persona_id'], $s['estado'], $s['creado_en']);
+        if ($s['depurado_en'] !== null) {
+            echo "Su correo y su texto se borraron el {$s['depurado_en']}.\n";
+        } else {
+            echo "Responder a: {$s['contacto']}\n\n{$s['detalle']}\n";
+        }
+        if ($s['cerrada_en'] !== null) {
+            echo "\nCerrada el {$s['cerrada_en']}" . ($s['nota'] !== null && $s['nota'] !== '' ? ": {$s['nota']}" : '') . ".\n";
+        }
+
+        return 0;
+    }
+
+    public static function nuevas(SolicitudRepository $repo): int
+    {
+        $nuevas = $repo->avisarNuevas();
+        if ($nuevas !== []) {
+            echo count($nuevas) === 1 ? "Llegó 1 solicitud de datos:\n" : 'Llegaron ' . count($nuevas) . " solicitudes de datos:\n";
+            foreach ($nuevas as $n) {
+                printf("  n.º %d  %s  persona %d\n", $n['id'], $n['derecho'], $n['persona_id']);
+            }
+            echo "\nLéela con: php bin/solicitudes.php --ver=N (y recuerda comprobar quién pide: docs/SOLICITUDES.md).\n";
+        }
+
+        return 0;
+    }
+
+    public static function pendientes(SolicitudRepository $repo): int
+    {
+        $pendientes = $repo->pendientes();
+        if ($pendientes === []) {
+            return 0;
+        }
+        echo count($pendientes) === 1 ? "1 solicitud de datos espera respuesta:\n" : count($pendientes) . " solicitudes de datos esperan respuesta:\n";
+        foreach ($pendientes as $p) {
+            $horas = $p['horas'];
+            printf(
+                "  n.º %d  %s  persona %d  lleva %s\n",
+                $p['id'],
+                $p['derecho'],
+                $p['persona_id'],
+                $horas < 24 ? "{$horas} h" : intdiv($horas, 24) . ' d ' . ($horas % 24) . ' h'
+            );
+        }
+        echo "\nLéelas con: php bin/solicitudes.php --ver=N (y recuerda comprobar quién pide: docs/SOLICITUDES.md).\n";
+
+        return 0;
+    }
+}

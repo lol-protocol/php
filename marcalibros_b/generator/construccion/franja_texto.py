@@ -4,7 +4,7 @@ import numpy as np
 from qa import MIN_CONTRASTE_TEXTO, OPACIDADES_VELO, TONOS_TEXTO, contraste_texto, mejor_texto
 from nucleo.escena import ALTO
 
-from .navegador import _recorte_franja
+from .navegador import recorte_franja
 
 
 TRANSICION_CALMA = 80  # px que tarda el cielo en volver a su color fuera de la franja
@@ -25,7 +25,7 @@ def _color_en(prim, y):
     return a + (z - a) * t
 
 
-def _calmar_cielo(esc, k, tono):
+def calmar_cielo(esc, k, tono):
     """Lleva el cielo de la franja hacia el negro (texto claro) o el blanco (texto oscuro)
     en una proporción k, con transiciones suaves arriba y abajo: el cielo «se calma» en la
     zona de lectura en vez de taparse con un recuadro."""
@@ -45,18 +45,18 @@ def reservar_texto(esc):
     calma el cielo en la franja (lo oscurece o aclara con transiciones suaves); solo si eso
     no basta, hornea un velo translúcido dentro de la franja.
     Devuelve (tono, contraste, opacidad_del_velo, calma)."""
-    tono, ratio = mejor_texto(_recorte_franja(esc))
+    tono, ratio = mejor_texto(recorte_franja(esc))
     if ratio >= MIN_CONTRASTE_TEXTO:
         return tono, ratio, 0.0, 0.0
     prim = next(q for q in esc.primitivas if q["tipo"] == "degradado")
     for k in INTENSIDADES_CALMA:
         pruebas = []
         for t in TONOS_TEXTO:
-            _calmar_cielo(esc, k, t)
-            pruebas.append((contraste_texto(_recorte_franja(esc), t), t))
+            calmar_cielo(esc, k, t)
+            pruebas.append((contraste_texto(recorte_franja(esc), t), t))
         r, t = max(pruebas)
         if r >= MIN_CONTRASTE_TEXTO:
-            _calmar_cielo(esc, k, t)
+            calmar_cielo(esc, k, t)
             return t, r, 0.0, k
     prim.pop("paradas", None)  # el problema no es el cielo (hay elementos en la franja): velo
     x0, y0, x1, y1 = esc.franja
@@ -65,7 +65,7 @@ def reservar_texto(esc):
         pruebas = []
         for t in TONOS_TEXTO:
             esc.velo(x0, y0, x1, y1, TONOS_TEXTO[contrario[t]], op)
-            pruebas.append((contraste_texto(_recorte_franja(esc), t), t))
+            pruebas.append((contraste_texto(recorte_franja(esc), t), t))
             esc.primitivas.pop()
         r, t = max(pruebas)
         if r >= MIN_CONTRASTE_TEXTO or op == OPACIDADES_VELO[-1]:  # el último se acepta aunque no llegue

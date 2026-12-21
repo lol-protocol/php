@@ -1,7 +1,7 @@
 """Motivos del Gótico."""
 
 from nucleo.escena import ALTO, ANCHO, bezier, mover, suave
-from ..geometria import _suelo
+from ..geometria import suelo_bajo
 
 
 def _murcielago(esc, x, y, s, color):
@@ -20,7 +20,7 @@ def _murcielagos(esc, rng, p, altura):
 def _gargola(esc, rng, p, altura):
     """Gárgola agazapada sobre un pedestal: alas plegadas, cuernos, hocico y garras."""
     x = rng.uniform(0.3, 0.7) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     esc.poligono(mover([(-26, 0), (-26, -9), (-23, -12), (23, -12), (26, -9), (26, 0)], x, y), p["figura"])
     cuerpo = [(-20, -12), (-24, -22), (-27, -34), (-22, -44), (-36, -72), (-27, -57), (-21, -78), (-14, -59), (-6, -74), (-3, -52),
               (0, -45), (1, -52), (-1, -64), (5, -54), (9, -55), (13, -66), (14, -54), (21, -53), (31, -47), (29, -40),
@@ -31,7 +31,7 @@ def _gargola(esc, rng, p, altura):
 def _lobo(esc, rng, p, altura):
     """Lobo sentado que aúlla a la luna: cola caída, lomo arqueado, cabeza alzada."""
     x = rng.uniform(0.3, 0.7) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     lomo = suave([(-24, -26), (-14, -38), (-2, -46), (6, -56), (10, -68)], 3)
     cabeza = [(8, -76), (10, -86), (14, -80), (17, -92), (20, -83), (22, -80)] + bezier((22, -80), (34, -88), (44, -98), 4) \
         + [(42, -92), (30, -80), (24, -74)]
@@ -44,7 +44,7 @@ def _lobo(esc, rng, p, altura):
 def _mansion(esc, rng, p, altura):
     """Casa encantada: cuerpo con tejado empinado, torre lateral y ventanas encendidas."""
     x = rng.uniform(0.3, 0.7) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 36, y), (x - 36, y - 46), (x - 40, y - 46), (x, y - 92), (x + 40, y - 46), (x + 36, y - 46), (x + 36, y)], p["figura"])
     esc.poligono([(x - 54, y), (x - 54, y - 70), (x - 60, y - 70), (x - 45, y - 100), (x - 30, y - 70), (x - 36, y - 70), (x - 36, y)], p["figura"])
     for dx, dy in ((-20, 24), (6, 24), (-48, 48), (-2, 62)):
@@ -54,7 +54,7 @@ def _mansion(esc, rng, p, altura):
 def _ventana_gotica(esc, rng, p, altura):
     """Ventana ojival iluminada, con parteluz y rosetón."""
     x = rng.uniform(0.3, 0.7) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 24, y), (x - 24, y - 70), (x - 14, y - 96), (x, y - 112), (x + 14, y - 96), (x + 24, y - 70), (x + 24, y)], p["figura"])
     esc.poligono([(x - 16, y - 6), (x - 16, y - 68), (x - 9, y - 88), (x, y - 100), (x + 9, y - 88), (x + 16, y - 68), (x + 16, y - 6)], p["sol"])
     esc.poligono([(x - 1.5, y - 6), (x - 1.5, y - 100), (x + 1.5, y - 100), (x + 1.5, y - 6)], p["figura"])
@@ -64,7 +64,7 @@ def _ventana_gotica(esc, rng, p, altura):
 def _encapuchado(esc, rng, p, altura):
     """Figura envuelta en una capa con capucha."""
     x = rng.uniform(0.3, 0.7) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 20, y), (x - 14, y - 34), (x - 11, y - 56), (x - 6, y - 68), (x, y - 72), (x + 6, y - 68),
                   (x + 11, y - 56), (x + 14, y - 34), (x + 20, y)], p["figura"])
 

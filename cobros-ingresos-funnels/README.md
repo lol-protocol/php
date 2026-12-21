@@ -11,7 +11,7 @@ Pequeño sistema en PHP (sin framework) para analizar:
   días de la boleta que lleva más tiempo vencida), con su email para reclamar y un acceso directo a
   registrar su pago. Se ve por defecto a los que tienen saldo vencido, o todo el saldo abierto, y se
   ordena por monto vencido, antigüedad, saldo o nombre. Sus totales son los del Dashboard: las dos
-  pantallas salen de la misma consulta (`IngresosYCobrosRepository::saldosAbiertosSql()`).
+  pantallas salen de la misma consulta (`CarteraAbierta::saldosAbiertosSql()`).
 - **Flujo de caja esperado** (`?page=flujo`): lo que falta cobrar, repartido por el mes en que se
   espera cobrarlo, en USD a la tasa de hoy: lo ya vencido aparte, un mes por cada uno de los
   próximos 3, 6 (por defecto) o 12, y «Más adelante». La suma de las filas es exactamente la cartera
@@ -67,8 +67,8 @@ Pequeño sistema en PHP (sin framework) para analizar:
   abajo), el usuario de toda entrada nueva es "Sistema"; las de antes de sacarlo
   conservan el suyo.
 - **Paginación** en los listados grandes (boletas, pagos, clientes).
-- **Exportar a CSV** las tres listas de trabajo: Cobros e ingresos (`?page=cobros-csv`),
-  Pagos (`?page=pagos-csv`) y Cobranza (`?page=cobranza-csv`). Cada una tiene su enlace
+- **Exportar a CSV** las listas de trabajo: Cobros e ingresos (`?page=cobros-csv`),
+  Pagos (`?page=pagos-csv`), Cobranza (`?page=cobranza-csv`) y Notas de crédito (`?page=notas-csv`). Cada una tiene su enlace
   «Exportar CSV» y baja **todas** las filas que la pantalla mostraría con sus filtros
   actuales (período, estado, cliente, alcance, orden), no solo la página que se ve. Es un
   CSV estándar (UTF-8 con marca de orden para que Excel muestre bien las tildes, comas,
@@ -114,7 +114,8 @@ composer install
 
 # Base de datos: por defecto apunta a localhost:5432 / cobros_ingresos_funnels /
 # usuario cobros_app. Si tu Postgres es distinto, exportá estas variables antes
-# de seedear y de levantar el servidor (o poné las tuyas):
+# de seedear y de levantar el servidor (o poné las tuyas). La clave
+# `cobros_app_dev` es solo de desarrollo local; en producción no se usa.
 export DB_HOST=127.0.0.1 DB_PORT=5432 DB_NAME=cobros_ingresos_funnels \
        DB_USER=cobros_app DB_PASSWORD=cobros_app_dev
 
@@ -244,6 +245,7 @@ Todo se lee de variables de entorno (con PHP-FPM, `env[...]` en el pool):
 - **Lo que está definido de verdad en el entorno siempre gana** al archivo, y una `DB_*` suelta gana a la `DATABASE_URL`.
 - **Solo se leen estos nombres**: `DATABASE_URL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`,
   `TASAS_FUENTE` y `RESPALDOS_CARPETA`. Un `APP_ENV=dev` escrito en el archivo se ignora: no puede convertir producción en desarrollo.
+- Hay una plantilla: [`.env.ejemplo`](.env.ejemplo) (cópiala a `.env` y cambia los `<<COMPLETAR_...>>`).
 - Formato mínimo: `NOMBRE=valor` por línea, `#` para comentarios, comillas opcionales; sin interpolación ni ejecución de nada.
 - Una `DATABASE_URL` mal armada da un error que **no repite el valor** (lleva la clave). Un `.env` que existe pero no se puede leer (un permiso) también
   da un error que dice cuál es, en vez de caer en «faltan variables».
@@ -624,8 +626,8 @@ comandos no sirve aquí: se filtra por el código de salida.
 El informe se imprime solo si el comando terminó con `1` (hay algo que atender); con `0` no sale nada y no
 llega ningún correo. Sin archivo temporal, y si el `cd` falla tampoco imprime una línea en blanco.
 
-**Dependencias.** En producción la app no usa paquetes de Composer: solo PHP y sus extensiones `pdo` y
-`pdo_pgsql`. Lo que baja Composer es PHPUnit y PHPStan, de desarrollo (`composer install --no-dev` no instala
+**Dependencias.** En producción la app no usa paquetes de Composer: solo PHP y sus extensiones `pdo`,
+`pdo_pgsql`, `mbstring` y `ctype` (`composer.json` las exige; en Ubuntu, `php-pgsql` y `php-mbstring`). Lo que baja Composer es PHPUnit y PHPStan, de desarrollo (`composer install --no-dev` no instala
 nada). `composer auditar` (o `composer audit --locked`) revisa el `composer.lock` contra los avisos de
 seguridad conocidos; al escribir esto (12 de noviembre de 2026) no había ninguno. No está en la CI a propósito:
 un aviso nuevo sobre una herramienta de desarrollo rompería cualquier PR que no tiene nada que ver. Conviene
@@ -695,17 +697,22 @@ public/            front controller (index.php) + CSS
 src/
   Controllers/       un controlador por sección (dashboard, boletas —la pantalla
                       «Cobros e ingresos», `?page=cobros`—, cobranza, flujo de caja, pagos,
-                      notas de crédito, funnel, cohortes, clientes, tasas de cambio, auditoria). Todas las páginas son públicas, no hay
+                      notas de crédito, funnel, cohortes, clientes y sus correcciones —anonimizar, rango de edad—, tasas de cambio, auditoria). Todas las páginas son públicas, no hay
                       login (ver `_Garbage/README.md`).
   Operaciones/        lo que un controlador hace bajo candado y en una transacción:
                       registrar, editar y anular un pago (`RegistroDePago`, `EdicionDePago`,
-                      `AnulacionDePago`), editar y anular una boleta (`EdicionDeBoleta`,
-                      `AnulacionDeBoleta`, con su nota de crédito). El controlador lee la
+                      `AnulacionDePago`), dar de alta, editar y anular una boleta (`AltaDeBoleta`, `EdicionDeBoleta`,
+                      `AnulacionDeBoleta`, con su nota de crédito), dar de alta a un cliente y corregir su rango
+                      (`AltaDeCliente`, `CorreccionDeRango`). El controlador lee la
                       petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
-  Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...) más
-                      IngresosYCobrosRepository (kpis, ingresos y cobros por mes,
-                      antigüedad de cartera, por método de pago; su
+  Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
+                      `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`): el nombre del archivo, los encabezados
+                      y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
+  Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...; el listado de Cobros y su
+                      exportación los arma ListadoDeBoletas, que BoletaRepository expone) más
+                      IngresosYCobrosRepository (kpis, ingresos y cobros por mes, por método de pago),
+                      CarteraAbierta (la antigüedad de la cartera; su
                       `saldosAbiertosSql()` es la única definición de cartera),
                       CobranzaRepository (esa cartera por cliente),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento),
@@ -739,6 +746,8 @@ src/
   Tasas/                las tasas de cambio reales: RespuestaDeTasas lee el JSON
                         de una fuente, DescargaDeTasas lo baja (solo https, sin
                         redirecciones) y ActualizadorDeTasas valida y guarda (con
+                        ComprobacionDeLaFuente, que mira que la fuente alcance, TasaPropuesta, que
+                        compara cada tasa con la actual, AuditoriaDeTasas, el texto de la auditoría,
                         MonedasReemplazadas, que deriva las monedas que otra reemplazó, y
                         ReexpresionDeTasas, que vuelve a expresar con la primera tasa real las
                         filas grabadas con la de ejemplo);
@@ -797,9 +806,11 @@ src/
                         (views/_avisos.php): los avisos de filtro y la
                         confirmación de lo que acaba de hacerse, que llega por
                         la redirección (?creada=ID, ?creado=ID...), testeado
-  Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas,
-                        entre ellos e(), la única forma de escapar HTML en una vista:
-                        EscapadoDeLasVistasTest falla si vuelve htmlspecialchars())
+  Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
+                        e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
+                        falla si vuelve htmlspecialchars()—, tarjeta_kpi() y etiqueta_de_mes();
+                        el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
+                        enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
                         la coma flotante, y el monto de un texto de formulario

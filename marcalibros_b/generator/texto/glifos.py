@@ -5,10 +5,10 @@ from fontTools.pens.basePen import BasePen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-from .fuentes import UNIDADES, _extra, _fuente
+from .fuentes import UNIDADES, fuente_latina, fuente_no_latina
 
 
-class _Aplanador(BasePen):
+class Aplanador(BasePen):
     """Convierte un glifo en contornos poligonales (curvas aplanadas en 6 tramos)."""
 
     def __init__(self, glyph_set):
@@ -43,19 +43,19 @@ class _Aplanador(BasePen):
     _endPath = _closePath
 
 
-def _glifo(clave):
+def datos_de_glifo(clave):
     """(glyphset, nombre del glifo, unidades/em) de una clave."""
     if isinstance(clave, str):
-        _, gs, cmap, _, upm = _fuente()
+        _, gs, cmap, _, upm = fuente_latina()
         return gs, cmap[ord(clave)], upm
-    f, gs, upm, _, _ = _extra(clave[0])
+    f, gs, upm, _, _ = fuente_no_latina(clave[0])
     return gs, f.getGlyphName(clave[1]), upm
 
 
 @lru_cache(maxsize=None)
 def trazo(clave):
     """Trazo SVG ('d', y hacia abajo, enteros) del glifo en unidades de 1/100 em."""
-    gs, nombre, upm = _glifo(clave)
+    gs, nombre, upm = datos_de_glifo(clave)
     s = UNIDADES / upm
     pen = SVGPathPen(gs, ntos=lambda v: str(round(v)))
     gs[nombre].draw(TransformPen(pen, (s, 0, 0, -s, 0, 0)))
@@ -65,8 +65,8 @@ def trazo(clave):
 @lru_cache(maxsize=None)
 def contornos(clave):
     """Contornos poligonales del glifo, en unidades de 1/100 em con y hacia abajo."""
-    gs, nombre, upm = _glifo(clave)
+    gs, nombre, upm = datos_de_glifo(clave)
     s = UNIDADES / upm
-    pen = _Aplanador(gs)
+    pen = Aplanador(gs)
     gs[nombre].draw(TransformPen(pen, (s, 0, 0, -s, 0, 0)))
     return [[(round(x), round(y)) for x, y in c] for c in pen.contornos]

@@ -5,7 +5,7 @@ import csv
 import io
 
 import colorimetria
-from constantes import *  # noqa: F401,F403
+from constantes import BANDAS_CERCANIA, COLUMNAS_COMPLETA
 
 
 

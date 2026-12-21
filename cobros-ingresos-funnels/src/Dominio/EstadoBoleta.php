@@ -32,4 +32,22 @@ final class EstadoBoleta
 
         return ['saldo' => $saldo, 'estado' => $estado];
     }
+
+    /**
+     * Agrega saldo y estado calculados a cada fila de boletas (con sus columnas monto, pagado, fecha_vencimiento y anulada), que es
+     * lo que traen las consultas de boletas_con_saldo.
+     *
+     * @param array<int, array<string, mixed>> $filas
+     * @return array<int, array<string, mixed>>
+     */
+    public static function enFilas(array $filas): array
+    {
+        foreach ($filas as &$fila) {
+            $calculo = self::calcular((float) $fila['monto'], (float) $fila['pagado'], $fila['fecha_vencimiento'], null, (bool) $fila['anulada']);
+            $fila['saldo'] = $calculo['saldo'];
+            $fila['estado'] = $calculo['estado'];
+        }
+
+        return $filas;
+    }
 }

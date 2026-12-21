@@ -1,7 +1,7 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	Contexto para otra IA: stack, arquitectura, decisiones que no se cambian y comandos.	40	29	Markdown			no	no		n/a	📄
 00-LEEME.md	Guía rápida con emojis: abrir la página en Windows, probar que todo funciona y el paso (faltante) de subirla al VPS.	35	22	Markdown			no	no	☀️🌙📂🖱📅🔒🧪🌐⚠📚	n/a	📄🔣
-02-PENDIENTES.md	Lo que queda por hacer, por prioridad: privacidad, despliegue, integración con astros-3d y ampliaciones.	16	10	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
+02-PENDIENTES.md	Lo que queda por hacer, por prioridad: despliegue, integración con astros-3d y ampliaciones.	19	11	Markdown			no	no	🔴🟡🟢✅	n/a	📄🔣
 README.md	Qué es el módulo, cómo se usa en JS y en PHP, privacidad (viva o fallecida), cómo se calcula, la exactitud medida contra Horizons y la incertidumbre declarada, los límites y las decisiones.	168	124	Markdown			no	no	⚠	n/a	📄🔣
 css/pagina.css	Los estilos de index.html, con sus colores como variables y el modo oscuro.	70	69	CSS		100	sí	no		sí	💬🧪
 datos/estatico/modelo.json	Fuente de verdad del cálculo: las tablas 1, 2a y 2b del JPL, los 32 términos de la Luna, sus constantes, la ayanamsa, la precesión y la incertidumbre declarada por cuerpo y tramo.	847	847	JSON			no	no		n/a	📄
@@ -33,7 +33,7 @@ js/nucleo/posiciones-de-una-fecha.js	Las posiciones de una fecha de calendario (
 js/nucleo/posiciones.js	Las posiciones de los cuerpos en un instante: las longitudes de todos, su signo y grado, el margen al límite del signo, la fase	76	53	JavaScript		100	sí	no		sí	💬🧪
 js/nucleo/tiempo.js	Escalas de tiempo: el año con decimales de un día juliano y ΔT (la diferencia entre el tiempo terrestre y el universal).	28	19	JavaScript		90	sí	no		sí	💬🧪📏
 js/nucleo/validacion.js	Las comprobaciones de entrada del núcleo. Todas lanzan TypeError si el tipo no es el esperado y RangeError si el valor	59	46	JavaScript		75	sí	no		no	💬
-js/nucleo/zodiaco.js	El zodiaco: el signo de una longitud (tropical, o sideral con la ayanamsa de Lahiri), qué tan cerca está del límite de su signo	82	57	JavaScript		100	sí	no		sí	💬🧪
+js/nucleo/zodiaco.js	El zodiaco: el signo de una longitud (tropical, o sideral con la ayanamsa de Lahiri), qué tan cerca está del límite de su signo	83	57	JavaScript		100	sí	no		sí	💬🧪
 js/pagina.js	La lógica de index.html sin DOM: lee y valida lo que escribió la persona, calcula y redacta títulos, avisos de cúspide y de calendario, y la casilla del estilo antiguo; se prueba en Node.	36	26	JavaScript		90	sí	no		sí	💬🧪📏
 js/pagina/avisos-de-calendario.js	Lo que la página avisa sobre el calendario elegido: la nota de la reforma de 1582 y cuándo ofrecer el estilo antiguo.	49	35	JavaScript		75	sí	no		no	💬
 js/pagina/calcular.js	Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna.	90	76	JavaScript		100	sí	no		sí	💬🧪
@@ -43,7 +43,7 @@ js/pagina/textos.js	Los nombres que muestra la página: meses, signos (con su s�
 php/phpstan.neon.dist	Configuración de PHPStan para el port a PHP: nivel 8 sobre src y pruebas.	7	7	Otro			no	no		n/a	📄
 php/pruebas/ayudas.php	Lo que comparten las pruebas del port: contar comprobaciones, anotar fallos y leer JSON.	82	60	PHP		100	sí	no		es prueba	💬🧪
 php/pruebas/casos/ejemplos.php	Los ejemplos del README, y el caso de Mercurio en la cúspide, que cruza el límite Capricornio–Acuario y retrocede el mismo día.	27	19	PHP		90	sí	no		es prueba	💬🧪📏
-php/pruebas/casos/errores.php	Lo que tiene que lanzar (fechas que no existen, números que no son finitos, opciones inválidas) y el negativo diminuto que no da 360.	55	46	PHP		100	sí	no		es prueba	💬🧪
+php/pruebas/casos/errores.php	Lo que tiene que lanzar (fechas que no existen, números que no son finitos, opciones inválidas) y el negativo diminuto que no da 360.	56	47	PHP		100	sí	no		es prueba	💬🧪
 php/pruebas/casos/horizons.php	Contra JPL Horizons, sin pasar por JS: cada cuerpo, en las 157 fechas de datos/estatico/referencia-horizons.json. Primero	51	34	PHP		100	sí	no		es prueba	💬🧪
 php/pruebas/casos/vectores-de-js.php	Todo lo que JS responde en datos/generado/vectores.json (que genera herramientas/generar.js con js/efemerides.js): si PHP y JS	85	64	PHP		100	sí	no		es prueba	💬🧪
 php/pruebas/ejecutar.php	Corre las pruebas del port: lo compara con los vectores de JS, con Horizons (modelo y de punta a punta), con los ejemplos del README y con casos de error; sin dependencias.	39	23	PHP		90	sí	no		es prueba	💬🧪📏
@@ -69,7 +69,7 @@ pruebas/js/estilo-antiguo.test.js	El año de «estilo antiguo» (empieza el 25 d
 pruebas/js/fechas-de-calendario.test.js	Fechas de calendario: bisiestos, el año 0, fechas que no existen, conversión entre calendarios y los años a. C.	56	47	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/generar.test.js	herramientas/generar.js: que lo generado esté al día y que rechace argumentos desconocidos.	23	18	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/js/horizons.test.js	La exactitud medida contra JPL Horizons: solo el modelo (TT), de punta a punta (con ΔT) y el cambio de tabla.	79	68	JavaScript		100	sí	no		es prueba	💬🧪
-pruebas/js/incertidumbre-y-readme.test.js	La incertidumbre declarada por tramo y las tablas de exactitud del README, que tienen que ser las que mide el código.	65	57	JavaScript		100	sí	no		es prueba	💬🧪
+pruebas/js/incertidumbre-y-readme.test.js	La incertidumbre declarada por tramo y las tablas de exactitud del README, que tienen que ser las que mide el código.	71	62	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/modelo.test.js	El modelo (datos/estatico/modelo.json) está completo y es coherente.	35	29	JavaScript		90	sí	no		es prueba	💬🧪📏
 pruebas/js/pagina-calcular.test.js	La lógica de index.html (js/pagina.js) sin navegador, la salida: calcular y redactar título, filas, avisos de cúspide y Luna.	94	78	JavaScript		90	sí	no	♒♈♓♑♍♎	es prueba	💬🧪🔣
 pruebas/js/pagina-fecha.test.js	La lógica de index.html (js/pagina.js) sin navegador, la entrada: leer y validar la fecha, la nota del calendario, la casilla del estilo antiguo y cómo se escri	82	70	JavaScript		100	sí	no		es prueba	💬🧪

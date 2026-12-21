@@ -34,7 +34,7 @@ final class SurnameKeys
         }
 
         $truncated = substr($surname, 0, self::MAX_SURNAME_LENGTH);
-        $letters = preg_replace('/[^a-z]/', '', AccentFolding::fold(mb_strtolower($truncated, 'UTF-8')));
+        $letters = preg_replace('/[^a-z]/', '', AccentFolding::fold(mb_strtolower($truncated, 'UTF-8'))) ?? '';
 
         return $letters === '' ? null : soundex($letters);
     }
@@ -53,7 +53,7 @@ final class SurnameKeys
     /** The word a surname is indexed by: "de la Cruz" → "Cruz", "García López" → "García". */
     public static function root(string $surname): ?string
     {
-        foreach (preg_split('/\s+/u', trim($surname), -1, PREG_SPLIT_NO_EMPTY) as $word) {
+        foreach (preg_split('/\s+/u', trim($surname), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $word) {
             if (!in_array(mb_strtolower($word, 'UTF-8'), PersonName::PARTICLES, true)) {
                 return $word;
             }

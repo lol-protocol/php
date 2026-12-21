@@ -10,7 +10,7 @@ from .consulta import consultar
 MUERTE_CON_DERECHOS = 1955  # como en qa.MUERTE_MAXIMA: un autor muerto después no está en Gutenberg salvo excepciones
 
 
-def _elegir(candidatos):
+def elegir_candidato(candidatos):
     """El libro de una obra entre varios candidatos (Gutendex repite ediciones): el más descargado si todos
     comparten título; None si hay títulos distintos (ambiguo)."""
     titulos = {c["title"].strip().lower() for c in candidatos}
@@ -40,7 +40,7 @@ def prellenar(config, buscar=consultar, movimiento=None):
             for v, obra in enumerate(autor["obras"], 1):
                 fila = filas[f"{mov['id']}-{autor['id']}-{v:02d}"]
                 if v in por_obra:
-                    elegido = _elegir(por_obra[v])
+                    elegido = elegir_candidato(por_obra[v])
                     if elegido:
                         fila.update(estado="verificado", id=str(elegido["id"]),
                                     nota=f"Gutendex: «{elegido['title']}», {len(por_obra[v])} edición(es)")

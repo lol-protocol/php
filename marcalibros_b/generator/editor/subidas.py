@@ -30,7 +30,7 @@ class ErrorEditor(ValueError):
     """Entrada rechazada; el mensaje se puede mostrar al usuario."""
 
 
-def _firma(datos):
+def firma_de_imagen(datos):
     if datos[:3] == b"\xff\xd8\xff":
         return "JPEG"
     if datos[:8] == b"\x89PNG\r\n\x1a\n":
@@ -44,7 +44,7 @@ def recodificar(datos):
     """Bytes subidos → bytes JPEG limpios. Lanza ErrorEditor si algo no cuadra."""
     if len(datos) > MAX_BYTES:
         raise ErrorEditor(f"el archivo pesa más de {MAX_BYTES // (1024 * 1024)} MB")
-    firma = _firma(datos)
+    firma = firma_de_imagen(datos)
     if firma not in FORMATOS:
         raise ErrorEditor("solo se aceptan imágenes JPG, PNG o WebP")
     try:

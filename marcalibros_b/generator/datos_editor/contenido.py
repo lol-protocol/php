@@ -24,12 +24,12 @@ PALETAS_EDITOR = {"atardecer": "Atardecer", "amanecer": "Amanecer", "noche": "No
 CLAVES = {"cielo_alto": "a", "cielo_bajo": "b", "sol": "s", "lejos": "l", "cerca": "c", "figura": "f"}
 
 
-def _paleta(nombre, mostrado=None):
+def paleta_del_editor(nombre, mostrado=None):
     p = plantillas.paleta_legible(nombre)
     return {**({"n": mostrado} if mostrado else {}), **{corto: p[largo] for largo, corto in CLAVES.items()}}
 
 
-def _manifiesto():
+def manifiesto_del_editor():
     return entradas_del_manifest()
 
 
@@ -48,7 +48,7 @@ def catalogo():
     indice_lengua = {l["id"]: i for i, l in enumerate(lista_lenguas)}
     obras = {(m["id"], a["id"], o["id"]): (a, o) for m in config["movimientos"] for a in m["autores"] for o in a["obras"]}
     autores, piezas = [], []
-    for e in _manifiesto():
+    for e in manifiesto_del_editor():
         clave = (e["movimiento"], e["autor_id"])
         if clave not in [(a["m"], a["id"]) for a in autores]:
             autores.append({"m": e["movimiento"], "id": e["autor_id"], "nombre": e["autor"],
@@ -63,7 +63,7 @@ def catalogo():
 
 def datos():
     """Lo que la página necesita saber. Las paletas son las «legibles», como las dibuja el catálogo."""
-    paletas = {nombre: _paleta(nombre, mostrado) for nombre, mostrado in PALETAS_EDITOR.items()}
+    paletas = {nombre: paleta_del_editor(nombre, mostrado) for nombre, mostrado in PALETAS_EDITOR.items()}
     cat = catalogo()
     usadas = sorted({p[3] for p in cat["piezas"]} - set(paletas))
     x0, y0, x1, y1 = FRANJA_CENTRAL
@@ -71,7 +71,7 @@ def datos():
         "ancho": ANCHO,
         "alto": ALTO,
         "paletas": paletas,
-        "paletasCatalogo": {nombre: _paleta(nombre) for nombre in usadas},
+        "paletasCatalogo": {nombre: paleta_del_editor(nombre) for nombre in usadas},
         "catalogo": cat,
         "sprites": {"columnas": COLUMNAS, "celda": list(CELDA_REVISION)},
         "franja": {"x0": x0, "y0": y0, "x1": x1, "y1": y1},
