@@ -19,67 +19,67 @@
 @libro	datos/estaticos/ejemplos/muestra-ru.txt	10	e6f890a3822370a2541f375b54c9bd65
 @libro	datos/estaticos/ejemplos/muestra-zh.txt	6	196bb6c7ab5998b4c4147fcce1ca1056
 @libro	datos/estaticos/ejemplos/muestra.txt	10	213e445c4fe2b474b6499e07d276619c
-pregunta	datos/estaticos/ejemplos/muestra-en.txt	What did the letter say?	2	Chapter 2: The Letter	5.012042	ec2670020d784b160962ed01f2403f7c	Chapter 1: The Clockmaker	0.000000	2365777b6382eb8520ed58b0ebba52cc
-pregunta	datos/estaticos/ejemplos/muestra-en.txt	Why did the clock stop?	2	Chapter 1: The Clockmaker	2.057064	8d607fdfa51ef6bb11806c60ecfb33f0	Chapter 2: The Letter	2.027613	e97b9e5c59cb2a829cd62c613e3af67e
-pregunta	datos/estaticos/ejemplos/muestra-en.txt	What was the rain like?	2	Chapter 3: The Harbour	1.734860	1d58c0ae7afb1b1374b70577dd876e8d	Chapter 2: The Letter	0.828852	e97b9e5c59cb2a829cd62c613e3af67e
-pregunta	datos/estaticos/ejemplos/muestra-en.txt	Where was the quay?	2	Chapter 3: The Harbour	2.718058	1d58c0ae7afb1b1374b70577dd876e8d	Chapter 2: The Letter	0.336325	ec2670020d784b160962ed01f2403f7c
-pregunta	datos/estaticos/ejemplos/muestra-en.txt	What did Tomás feel when he looked at the water?	2	Chapter 3: The Harbour	5.150540	69501fdb2bceba330cfb9a045c394adc	Chapter 1: The Clockmaker	0.236865	2365777b6382eb8520ed58b0ebba52cc
-pregunta	datos/estaticos/ejemplos/muestra-en.txt	Who was waiting for Tomás in the café?	2	Chapter 3: The Harbour	5.889932	1d58c0ae7afb1b1374b70577dd876e8d	Chapter 1: The Clockmaker	0.215624	2365777b6382eb8520ed58b0ebba52cc
-pregunta	datos/estaticos/ejemplos/muestra-en.txt	How was the journey?	2	Chapter 3: The Harbour	1.064547	3b44335651cc97645aa1d37757c5487e	Chapter 1: The Clockmaker	0.000000	2365777b6382eb8520ed58b0ebba52cc
-pregunta	datos/estaticos/ejemplos/muestra-en.txt	Who was ill?	2	Chapter 2: The Letter	1.838988	e97b9e5c59cb2a829cd62c613e3af67e	Chapter 1: The Clockmaker	0.000000	2365777b6382eb8520ed58b0ebba52cc
-pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Que disait la lettre ?	2	Chapitre 2 : La lettre	4.948982	4d91b90542bf806ed76082ece5e138aa	Chapitre 1 : L'horloger	0.000000	8e4b93fd46438d5adb8c034c7f8d3a14
-pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Pourquoi l'horloge s'arrêtait-elle ?	2	Chapitre 1 : L'horloger	3.339651	38dd311ddacbf6d8833c4e3b47dffaf4	Chapitre 3 : Le port	3.044726	877d7fef178b8eff35422062a3ad14ff
-pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Comment était la pluie ?	2	Chapitre 3 : Le port	1.694489	2904c1f6e826b1bbc60bf926dfbe47ff	Chapitre 2 : La lettre	0.842069	b846474c7dae2ae99eb639dd3a1006f3
-pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Où se trouvait le quai ?	2	Chapitre 3 : Le port	1.185003	2904c1f6e826b1bbc60bf926dfbe47ff	Chapitre 1 : L'horloger	0.000000	8e4b93fd46438d5adb8c034c7f8d3a14
-pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Qu'a ressenti Tomás en regardant l'eau ?	2	Chapitre 3 : Le port	2.284580	7d19512d3f5f102c74b1ce939d426568	Chapitre 1 : L'horloger	0.212155	8e4b93fd46438d5adb8c034c7f8d3a14
-pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Qui attendait Tomás au café ?	2	Chapitre 3 : Le port	5.501537	2904c1f6e826b1bbc60bf926dfbe47ff	Chapitre 1 : L'horloger	0.212155	8e4b93fd46438d5adb8c034c7f8d3a14
-pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Comment s'est passé le voyage ?	2	Chapitre 3 : Le port	1.093364	0112f3301c9d42b77d0722640d33568f	Chapitre 1 : L'horloger	0.000000	8e4b93fd46438d5adb8c034c7f8d3a14
-pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Qui était malade ?	2	Chapitre 2 : La lettre	1.854036	b846474c7dae2ae99eb639dd3a1006f3	Chapitre 1 : L'horloger	0.000000	8e4b93fd46438d5adb8c034c7f8d3a14
-pregunta	datos/estaticos/ejemplos/muestra-pt.txt	O que dizia a carta?	2	Capítulo 2: A carta	15.810617	d028996e29afe193b5999aa73be37544	Capítulo 1: O relojoeiro	0.975983	0ceeccf9dfb3b2b732b1637ce555b81e
-pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Porque é que o relógio parava?	2	Capítulo 3: O porto	4.783011	56e87b637f592a23bc1db323e97ce4b0	Capítulo 1: O relojoeiro	1.317222	0ceeccf9dfb3b2b732b1637ce555b81e
-pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Como era a chuva?	2	Capítulo 3: O porto	1.681240	2968a71e6d5c84fd9860ed166351e234	Capítulo 2: A carta	0.793382	90b9e2201be59d06920ec2314a3266a6
-pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Onde ficava o cais?	2	Capítulo 3: O porto	5.050270	2968a71e6d5c84fd9860ed166351e234	Capítulo 1: O relojoeiro	0.000000	6f8335e52a5d3abfddd8a867e7df8b51
-pregunta	datos/estaticos/ejemplos/muestra-pt.txt	O que sentiu Tomás ao olhar para a água?	2	Capítulo 3: O porto	2.946920	11a41737320a4ea5ae30bee57d451bdf	Capítulo 1: O relojoeiro	0.142301	6f8335e52a5d3abfddd8a867e7df8b51
-pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Quem esperava Tomás no café?	2	Capítulo 3: O porto	5.534600	2968a71e6d5c84fd9860ed166351e234	Capítulo 1: O relojoeiro	0.195847	6f8335e52a5d3abfddd8a867e7df8b51
-pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Como foi a viagem?	2	Capítulo 3: O porto	1.070193	dcd8009594088b02cede57e88a8e819a	Capítulo 1: O relojoeiro	0.000000	6f8335e52a5d3abfddd8a867e7df8b51
-pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Quem estava doente?	2	Capítulo 2: A carta	8.746620	90b9e2201be59d06920ec2314a3266a6	Capítulo 1: O relojoeiro	0.693168	0ceeccf9dfb3b2b732b1637ce555b81e
-pregunta	datos/estaticos/ejemplos/muestra-it.txt	Cosa diceva la lettera?	2	Capitolo 2: La lettera	4.857806	91ea1220636cfe34f2a71b002fa2d46a	Capitolo 1: L'orologiaio	0.000000	3e6c85ca02eb0380134dcfa4d7a5d98a
-pregunta	datos/estaticos/ejemplos/muestra-it.txt	Perché l'orologio si fermava?	2	Capitolo 1: L'orologiaio	5.350036	a9b18bb8ad1bbc2d0fa05883a83bf91e	Capitolo 3: Il porto	0.340216	1a51abffb66ddb9e691510cb86cf6a66
-pregunta	datos/estaticos/ejemplos/muestra-it.txt	Com'era la pioggia?	2	Capitolo 3: Il porto	1.732864	dda037343d682d5c3431e2851a75742c	Capitolo 2: La lettera	0.792860	cd33a40c8345473e474bb7ec8e4dfea1
-pregunta	datos/estaticos/ejemplos/muestra-it.txt	Dov'era il molo?	2	Capitolo 3: Il porto	1.237365	dda037343d682d5c3431e2851a75742c	Capitolo 1: L'orologiaio	0.000000	3e6c85ca02eb0380134dcfa4d7a5d98a
-pregunta	datos/estaticos/ejemplos/muestra-it.txt	Cosa sentì Tomás guardando l'acqua?	2	Capitolo 3: Il porto	6.316137	50d58a786a169168b478a43f07baa8b9	Capitolo 1: L'orologiaio	0.162685	3e6c85ca02eb0380134dcfa4d7a5d98a
-pregunta	datos/estaticos/ejemplos/muestra-it.txt	Chi aspettava Tomás nel caffè?	2	Capitolo 3: Il porto	5.758728	dda037343d682d5c3431e2851a75742c	Capitolo 1: L'orologiaio	0.210703	3e6c85ca02eb0380134dcfa4d7a5d98a
-pregunta	datos/estaticos/ejemplos/muestra-it.txt	Com'è stato il viaggio?	2	Capitolo 3: Il porto	1.092601	cd5fd0d114a000014914fc8c5124566e	Capitolo 1: L'orologiaio	0.000000	3e6c85ca02eb0380134dcfa4d7a5d98a
-pregunta	datos/estaticos/ejemplos/muestra-it.txt	Chi era malata?	2	Capitolo 2: La lettera	1.812627	91ea1220636cfe34f2a71b002fa2d46a	Capitolo 1: L'orologiaio	0.000000	3e6c85ca02eb0380134dcfa4d7a5d98a
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was stand in dem Brief?	2	Kapitel 2: Der Brief	4.741766	b54ffcc4eaf80dd23d6c64939d942736	Kapitel 1: Der Uhrmacher	0.000000	16dc95ebe9cb05a81d65a67f5da5808c
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Warum blieb die Uhr stehen?	2	Kapitel 1: Der Uhrmacher	1.754303	ae0693f5335bb575b189d68497d51139	Kapitel 3: Der Hafen	0.750727	066dc32b32b236f3b6c9ac8f50fe5ff1
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war der Regen?	2	Kapitel 3: Der Hafen	1.371689	097db9687bb3b2aa6fe96cc31fe7c9d5	Kapitel 2: Der Brief	0.777352	a91bb40d04530be10974e7e9f95f25a1
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wo war der Kai?	2	Kapitel 3: Der Hafen	0.789470	066dc32b32b236f3b6c9ac8f50fe5ff1	Kapitel 1: Der Uhrmacher	0.000000	16dc95ebe9cb05a81d65a67f5da5808c
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was fühlte Tomás, als er auf das Wasser sah?	2	Kapitel 3: Der Hafen	3.026670	066dc32b32b236f3b6c9ac8f50fe5ff1	Kapitel 1: Der Uhrmacher	0.212932	16dc95ebe9cb05a81d65a67f5da5808c
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer wartete im Café auf Tomás?	2	Kapitel 3: Der Hafen	1.734894	066dc32b32b236f3b6c9ac8f50fe5ff1	Kapitel 1: Der Uhrmacher	0.212932	16dc95ebe9cb05a81d65a67f5da5808c
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war die Reise?	2	Kapitel 3: Der Hafen	1.107243	097db9687bb3b2aa6fe96cc31fe7c9d5	Kapitel 1: Der Uhrmacher	0.000000	16dc95ebe9cb05a81d65a67f5da5808c
-pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer war krank?	2	Kapitel 2: Der Brief	1.763005	a91bb40d04530be10974e7e9f95f25a1	Kapitel 1: Der Uhrmacher	0.000000	16dc95ebe9cb05a81d65a67f5da5808c
-pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Что говорилось в письме?	2	Глава 2: Письмо	4.958231	c84c20b63302fc1a6b6ed8688570b1b0	Глава 1: Часовщик	0.000000	827bc47f15c69de413b7c0f6105a3570
-pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Почему часы останавливались?	2	Глава 1: Часовщик	2.753725	d7b2c9c1a525471708dc1d5b71278d39	Глава 3: Порт	2.422651	58e58bda24f858d2a21336d2d1ab2cf3
-pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Какой был дождь?	2	Глава 3: Порт	1.700902	c9d13662645a202d06a8f3dba721fdc4	Глава 2: Письмо	0.873107	715ee2f8579102ea98e0bfa5eba1e42e
-pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Где находился причал?	2	Глава 3: Порт	4.259918	c9d13662645a202d06a8f3dba721fdc4	Глава 2: Письмо	0.159649	c84c20b63302fc1a6b6ed8688570b1b0
-pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Что почувствовал Томас, глядя на воду?	2	Глава 3: Порт	4.647180	66408a49dfa16e512d5f642119ca99df	Глава 1: Часовщик	0.217353	827bc47f15c69de413b7c0f6105a3570
-pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Кто ждал Томаса в кафе?	2	Глава 3: Порт	5.552248	c9d13662645a202d06a8f3dba721fdc4	Глава 1: Часовщик	0.217353	827bc47f15c69de413b7c0f6105a3570
-pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Как прошла дорога?	2	Глава 3: Порт	1.093112	82cbf771648014ae55b82ee47a056076	Глава 1: Часовщик	0.000000	827bc47f15c69de413b7c0f6105a3570
-pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Кто был болен?	2	Глава 2: Письмо	1.896695	715ee2f8579102ea98e0bfa5eba1e42e	Глава 1: Часовщик	0.000000	827bc47f15c69de413b7c0f6105a3570
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	信上说了什么？	2	第二章：信	1.293326	bcb317147f924301e4677d222d851501	第三章：港口	0.359307	cf256665e5002c5290d6c6891f7ed839
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	钟为什么会停下来？	2	第一章：钟表匠	2.462221	7ed3bb3f1b2c2cc5333d43e918e184dc	第三章：港口	0.214970	cf256665e5002c5290d6c6891f7ed839
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	What did the letter say?	1	Chapter 2: The Letter	21.914948	ec2670020d784b160962ed01f2403f7c
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	Why did the clock stop?	2	Chapter 2: The Letter	19.982364	ec2670020d784b160962ed01f2403f7c	Chapter 1: The Clockmaker	18.683315	8d607fdfa51ef6bb11806c60ecfb33f0
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	What was the rain like?	2	Chapter 3: The Harbour	11.120289	1d58c0ae7afb1b1374b70577dd876e8d	Chapter 2: The Letter	5.008531	e97b9e5c59cb2a829cd62c613e3af67e
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	Where was the quay?	2	Chapter 3: The Harbour	27.848984	1d58c0ae7afb1b1374b70577dd876e8d	Chapter 2: The Letter	4.362545	ec2670020d784b160962ed01f2403f7c
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	What did Tomás feel when he looked at the water?	2	Chapter 3: The Harbour	53.504022	69501fdb2bceba330cfb9a045c394adc	Chapter 1: The Clockmaker	1.667486	2365777b6382eb8520ed58b0ebba52cc
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	Who was waiting for Tomás in the café?	2	Chapter 3: The Harbour	68.707939	1d58c0ae7afb1b1374b70577dd876e8d	Chapter 1: The Clockmaker	1.621784	2365777b6382eb8520ed58b0ebba52cc
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	How was the journey?	1	Chapter 3: The Harbour	9.386181	3b44335651cc97645aa1d37757c5487e
+pregunta	datos/estaticos/ejemplos/muestra-en.txt	Who was ill?	1	Chapter 2: The Letter	12.960358	ec2670020d784b160962ed01f2403f7c
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Que disait la lettre ?	1	Chapitre 2 : La lettre	21.771751	4d91b90542bf806ed76082ece5e138aa
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Pourquoi l'horloge s'arrêtait-elle ?	2	Chapitre 3 : Le port	35.299903	877d7fef178b8eff35422062a3ad14ff	Chapitre 1 : L'horloger	29.903526	38dd311ddacbf6d8833c4e3b47dffaf4
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Comment était la pluie ?	2	Chapitre 3 : Le port	10.707449	2904c1f6e826b1bbc60bf926dfbe47ff	Chapitre 2 : La lettre	5.159387	b846474c7dae2ae99eb639dd3a1006f3
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Où se trouvait le quai ?	1	Chapitre 3 : Le port	9.488765	2904c1f6e826b1bbc60bf926dfbe47ff
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Qu'a ressenti Tomás en regardant l'eau ?	2	Chapitre 3 : Le port	25.595376	7d19512d3f5f102c74b1ce939d426568	Chapitre 1 : L'horloger	1.635397	8e4b93fd46438d5adb8c034c7f8d3a14
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Qui attendait Tomás au café ?	2	Chapitre 3 : Le port	65.511383	2904c1f6e826b1bbc60bf926dfbe47ff	Chapitre 1 : L'horloger	1.635397	8e4b93fd46438d5adb8c034c7f8d3a14
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Comment s'est passé le voyage ?	1	Chapitre 3 : Le port	9.141261	0112f3301c9d42b77d0722640d33568f
+pregunta	datos/estaticos/ejemplos/muestra-fr.txt	Qui était malade ?	1	Chapitre 2 : La lettre	13.232806	b846474c7dae2ae99eb639dd3a1006f3
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	O que dizia a carta?	2	Capítulo 2: A carta	97.187311	d028996e29afe193b5999aa73be37544	Capítulo 1: O relojoeiro	5.967329	0ceeccf9dfb3b2b732b1637ce555b81e
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Porque é que o relógio parava?	2	Capítulo 3: O porto	48.786465	56e87b637f592a23bc1db323e97ce4b0	Capítulo 1: O relojoeiro	12.523390	0ceeccf9dfb3b2b732b1637ce555b81e
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Como era a chuva?	2	Capítulo 3: O porto	11.033327	2968a71e6d5c84fd9860ed166351e234	Capítulo 2: A carta	4.973181	90b9e2201be59d06920ec2314a3266a6
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Onde ficava o cais?	1	Capítulo 3: O porto	59.661458	2968a71e6d5c84fd9860ed166351e234
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	O que sentiu Tomás ao olhar para a água?	2	Capítulo 3: O porto	40.067369	11a41737320a4ea5ae30bee57d451bdf	Capítulo 1: O relojoeiro	1.387726	6f8335e52a5d3abfddd8a867e7df8b51
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Quem esperava Tomás no café?	2	Capítulo 3: O porto	68.629639	2968a71e6d5c84fd9860ed166351e234	Capítulo 1: O relojoeiro	1.587787	6f8335e52a5d3abfddd8a867e7df8b51
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Como foi a viagem?	1	Capítulo 3: O porto	9.253450	dcd8009594088b02cede57e88a8e819a
+pregunta	datos/estaticos/ejemplos/muestra-pt.txt	Quem estava doente?	2	Capítulo 2: A carta	76.180696	d028996e29afe193b5999aa73be37544	Capítulo 1: O relojoeiro	4.246288	0ceeccf9dfb3b2b732b1637ce555b81e
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Cosa diceva la lettera?	1	Capitolo 2: La lettera	21.433013	91ea1220636cfe34f2a71b002fa2d46a
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Perché l'orologio si fermava?	2	Capitolo 1: L'orologiaio	43.011616	a9b18bb8ad1bbc2d0fa05883a83bf91e	Capitolo 3: Il porto	2.688198	1a51abffb66ddb9e691510cb86cf6a66
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Com'era la pioggia?	2	Capitolo 3: Il porto	10.974377	dda037343d682d5c3431e2851a75742c	Capitolo 2: La lettera	4.871557	cd33a40c8345473e474bb7ec8e4dfea1
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Dov'era il molo?	1	Capitolo 3: Il porto	9.823574	dda037343d682d5c3431e2851a75742c
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Cosa sentì Tomás guardando l'acqua?	2	Capitolo 3: Il porto	77.345520	50d58a786a169168b478a43f07baa8b9	Capitolo 1: L'orologiaio	1.457894	3e6c85ca02eb0380134dcfa4d7a5d98a
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Chi aspettava Tomás nel caffè?	2	Capitolo 3: Il porto	67.833117	dda037343d682d5c3431e2851a75742c	Capitolo 1: L'orologiaio	1.641629	3e6c85ca02eb0380134dcfa4d7a5d98a
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Com'è stato il viaggio?	1	Capitolo 3: Il porto	9.270883	cd5fd0d114a000014914fc8c5124566e
+pregunta	datos/estaticos/ejemplos/muestra-it.txt	Chi era malata?	1	Capitolo 2: La lettera	12.829735	91ea1220636cfe34f2a71b002fa2d46a
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was stand in dem Brief?	1	Kapitel 2: Der Brief	18.766590	b54ffcc4eaf80dd23d6c64939d942736
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Warum blieb die Uhr stehen?	2	Kapitel 1: Der Uhrmacher	19.466862	ae0693f5335bb575b189d68497d51139	Kapitel 3: Der Hafen	10.007416	066dc32b32b236f3b6c9ac8f50fe5ff1
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war der Regen?	2	Kapitel 3: Der Hafen	8.649730	097db9687bb3b2aa6fe96cc31fe7c9d5	Kapitel 2: Der Brief	4.351446	a91bb40d04530be10974e7e9f95f25a1
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wo war der Kai?	1	Kapitel 3: Der Hafen	7.134608	066dc32b32b236f3b6c9ac8f50fe5ff1
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Was fühlte Tomás, als er auf das Wasser sah?	2	Kapitel 3: Der Hafen	39.518848	066dc32b32b236f3b6c9ac8f50fe5ff1	Kapitel 1: Der Uhrmacher	1.433746	16dc95ebe9cb05a81d65a67f5da5808c
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer wartete im Café auf Tomás?	2	Kapitel 3: Der Hafen	22.538831	066dc32b32b236f3b6c9ac8f50fe5ff1	Kapitel 1: Der Uhrmacher	1.433746	16dc95ebe9cb05a81d65a67f5da5808c
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wie war die Reise?	1	Kapitel 3: Der Hafen	9.274990	097db9687bb3b2aa6fe96cc31fe7c9d5
+pregunta	datos/estaticos/ejemplos/muestra-de.txt	Wer war krank?	1	Kapitel 2: Der Brief	11.897545	b54ffcc4eaf80dd23d6c64939d942736
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Что говорилось в письме?	1	Глава 2: Письмо	21.647984	c84c20b63302fc1a6b6ed8688570b1b0
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Почему часы останавливались?	2	Глава 1: Часовщик	26.914632	d7b2c9c1a525471708dc1d5b71278d39	Глава 3: Порт	25.099378	58e58bda24f858d2a21336d2d1ab2cf3
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Какой был дождь?	2	Глава 3: Порт	10.831461	c9d13662645a202d06a8f3dba721fdc4	Глава 2: Письмо	5.256305	715ee2f8579102ea98e0bfa5eba1e42e
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Где находился причал?	2	Глава 3: Порт	33.393260	c9d13662645a202d06a8f3dba721fdc4	Глава 2: Письмо	1.526450	c84c20b63302fc1a6b6ed8688570b1b0
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Что почувствовал Томас, глядя на воду?	2	Глава 3: Порт	50.282789	66408a49dfa16e512d5f642119ca99df	Глава 1: Часовщик	1.660008	827bc47f15c69de413b7c0f6105a3570
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Кто ждал Томаса в кафе?	2	Глава 3: Порт	66.951306	c9d13662645a202d06a8f3dba721fdc4	Глава 1: Часовщик	1.660008	827bc47f15c69de413b7c0f6105a3570
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Как прошла дорога?	1	Глава 3: Порт	9.145512	82cbf771648014ae55b82ee47a056076
+pregunta	datos/estaticos/ejemplos/muestra-ru.txt	Кто был болен?	1	Глава 2: Письмо	13.351740	715ee2f8579102ea98e0bfa5eba1e42e
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	信上说了什么？	2	第二章：信	17.706787	bcb317147f924301e4677d222d851501	第一章：钟表匠	3.787531	b966f080560d072cbb34a3cd6dc85b6f
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	钟为什么会停下来？	2	第一章：钟表匠	65.470402	b966f080560d072cbb34a3cd6dc85b6f	第三章：港口	3.234728	cf256665e5002c5290d6c6891f7ed839
 pregunta	datos/estaticos/ejemplos/muestra-zh.txt	雨是什么样的？	0
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	码头在哪里？	2	第三章：港口	1.390811	03397af99794848684c3f9f6f22cd1a0	第二章：信	0.070973	e9c014705316babb0585565cdb69b8a1
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	托马斯望着海水时有什么感觉？	2	第三章：港口	1.598569	03397af99794848684c3f9f6f22cd1a0	第二章：信	0.309234	bcb317147f924301e4677d222d851501
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	谁在咖啡馆等托马斯？	2	第三章：港口	2.297536	03397af99794848684c3f9f6f22cd1a0	第二章：信	0.418353	bcb317147f924301e4677d222d851501
-pregunta	datos/estaticos/ejemplos/muestra-zh.txt	旅程怎么样？	2	第三章：港口	0.657623	cf256665e5002c5290d6c6891f7ed839	第一章：钟表匠	0.000000	b966f080560d072cbb34a3cd6dc85b6f
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	码头在哪里？	2	第三章：港口	28.858961	03397af99794848684c3f9f6f22cd1a0	第二章：信	0.300602	e9c014705316babb0585565cdb69b8a1
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	托马斯望着海水时有什么感觉？	2	第三章：港口	67.628838	03397af99794848684c3f9f6f22cd1a0	第二章：信	7.892964	bcb317147f924301e4677d222d851501
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	谁在咖啡馆等托马斯？	2	第三章：港口	69.693014	03397af99794848684c3f9f6f22cd1a0	第二章：信	7.231273	bcb317147f924301e4677d222d851501
+pregunta	datos/estaticos/ejemplos/muestra-zh.txt	旅程怎么样？	1	第三章：港口	19.370866	cf256665e5002c5290d6c6891f7ed839
 pregunta	datos/estaticos/ejemplos/muestra-zh.txt	谁病了？	0
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	手紙には何が書いてありましたか？	2	第2章：手紙	6.683395	d76fed0cc05b93727e6766a9221c1579	第3章：港	0.140888	aed6bcdb2d002416f82a995dbd7a5035
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	時計はなぜ止まったのですか？	2	第1章：時計職人	3.814687	0ca5c19be152147056fe3f848ed481ad	第3章：港	1.597304	4429b8e39456224d393066077e329092
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	雨はどんなでしたか？	2	第2章：手紙	0.722952	b2dc0e3a92d97c46426acba0dab91728	第3章：港	0.567211	0ee02b0c940c5e7f9b873e18fba870b3
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	桟橋はどこにありましたか？	2	第3章：港	2.248489	4429b8e39456224d393066077e329092	第1章：時計職人	0.000000	19243f1253d4ca7719cd9cb480984fe5
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	トマスは水を見て何を感じましたか？	2	第3章：港	2.608796	aed6bcdb2d002416f82a995dbd7a5035	第2章：手紙	0.764739	62aeb8397e406021673fd33f3e851420
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	喫茶店で誰がトマスを待っていましたか？	2	第3章：港	3.762949	4429b8e39456224d393066077e329092	第2章：手紙	0.297455	62aeb8397e406021673fd33f3e851420
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	旅はどうでしたか？	2	第3章：港	0.671561	0ee02b0c940c5e7f9b873e18fba870b3	第1章：時計職人	0.000000	19243f1253d4ca7719cd9cb480984fe5
-pregunta	datos/estaticos/ejemplos/muestra-ja.txt	誰が病気でしたか？	2	第2章：手紙	1.120513	62aeb8397e406021673fd33f3e851420	第3章：港	0.178917	0ee02b0c940c5e7f9b873e18fba870b3
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	手紙には何が書いてありましたか？	2	第2章：手紙	64.809434	d76fed0cc05b93727e6766a9221c1579	第3章：港	1.844828	aed6bcdb2d002416f82a995dbd7a5035
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	時計はなぜ止まったのですか？	2	第1章：時計職人	33.467972	0ca5c19be152147056fe3f848ed481ad	第3章：港	16.776761	4429b8e39456224d393066077e329092
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	雨はどんなでしたか？	2	第2章：手紙	7.221216	b2dc0e3a92d97c46426acba0dab91728	第3章：港	6.250015	0ee02b0c940c5e7f9b873e18fba870b3
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	桟橋はどこにありましたか？	1	第3章：港	39.400362	4429b8e39456224d393066077e329092
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	トマスは水を見て何を感じましたか？	2	第3章：港	43.397084	aed6bcdb2d002416f82a995dbd7a5035	第1章：時計職人	14.877887	19243f1253d4ca7719cd9cb480984fe5
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	喫茶店で誰がトマスを待っていましたか？	2	第3章：港	91.209988	4429b8e39456224d393066077e329092	第1章：時計職人	7.182818	19243f1253d4ca7719cd9cb480984fe5
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	旅はどうでしたか？	1	第3章：港	8.553039	0ee02b0c940c5e7f9b873e18fba870b3
+pregunta	datos/estaticos/ejemplos/muestra-ja.txt	誰が病気でしたか？	2	第2章：手紙	22.277270	62aeb8397e406021673fd33f3e851420	第3章：港	3.641300	0ee02b0c940c5e7f9b873e18fba870b3

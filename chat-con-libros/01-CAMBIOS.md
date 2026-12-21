@@ -42,3 +42,8 @@
 - ✅ `src/Busqueda/Indice.php` y `java/src/chatlibros/Indice.java` · `reordenarPorProximidad`: el puntaje sube si las palabras de la pregunta están juntas en el pasaje (peso 3; apagada en chino y japonés, donde empeora). Capítulo 1° de 75 a 80 % con ruido y de 85 a 88 % sin él.
 - ✅ `pruebas/datos/vectores-largo.tsv` · regenerado: el port a Java da las mismas citas y puntajes. Pruebas nuevas en `pruebas/secciones/17-cobertura.php` y `PruebasLargo.proximidad`.
 - ✅ `README.md` · «Libros largos» describe la cobertura y la proximidad; `00-CONTEXTO_IA.md` y `docs/medicion.md`, igual.
+
+## BM25
+- ✅ `src/Busqueda/Indice.php` y `java/src/chatlibros/Indice.java` · `buscarBm25` (k1 1,2; b 0,75; índice invertido): en un libro largo elige los candidatos en vez del coseno, y el umbral para callar sigue mirando el coseno. Capítulo a la primera de 76 % a 79 % en 2.240 preguntas de 8 libros, y de 45 a 47 de 65 a mano.
+- ✅ `AjustesDeBusqueda` (`bm25`) y `BuscadorDePasajes` · PHP y Java; `pruebas/datos/vectores-largo.tsv` regenerado, pruebas nuevas en `pruebas/secciones/17-cobertura.php` y `PruebasNucleo`.
+- ✅ `docs/medicion.md`, `README.md` y `02-PENDIENTES.md` · sección «BM25 para elegir los candidatos»; quitada la fila «BM25» de los pendientes.

@@ -163,6 +163,26 @@ Sobre 6 libros y 1.800 preguntas con respuesta (peso 0 = sin proximidad):
 
 Se eligió el peso 3. **En chino empeora** (300 preguntas con ruido: capítulo 1° 56 % → 48 %), porque los bigramas se solapan y el tramo no mide cercanía; por eso `AjustesDeBusqueda::largo` la apaga en chino y japonés (`proximidad: !$cjk`) y el chino queda como antes. En japonés no se midió: se apagó por la misma razón. Las preguntas se generan de una sola oración del libro, así que las palabras de la pregunta suelen estar juntas en su pasaje: con preguntas escritas por una persona la ganancia puede ser menor.
 
+## BM25 para elegir los candidatos (sí ayudó)
+
+El coseno TF-IDF no satura la frecuencia (un pasaje que repite una palabra diez veces gana demasiado) y normaliza por la norma del vector, no por el largo. `Indice::buscarBm25` puntúa por BM25 (k1 = 1,2; b = 0,75; idf `ln(1 + (N − df + 0,5) / (df + 0,5))`) con un índice invertido. En un libro largo (`AjustesDeBusqueda::largo`, `bm25: true`) reemplaza al coseno al elegir los 30 candidatos de cada paso, y la cobertura y la proximidad se aplican encima, igual que antes. **El umbral para callar sigue mirando el coseno**: el puntaje de BM25 no está acotado y no tiene un 0,10 con sentido.
+
+Ocho libros (inglés, francés, portugués, italiano, español, alemán, chino y ruso), 2.240 preguntas con 2 palabras de ruido, sobre la base de la proximidad:
+
+| Candidatos por | cap 1° | cap 3° | clave |
+|---|---|---|---|
+| coseno (antes) | 76 % | 94 % | 74 % |
+| **BM25 (ahora)** | **79 %** | **95 %** | **78 %** |
+| coseno, sin cobertura | 66 % | 90 % | 63 % |
+| BM25, sin cobertura | 69 % | 94 % | 67 % |
+
+- **Por libro** (cap 1°, de 300 preguntas): inglés 210 → 224, francés 262 → 265, portugués 235 → 243, español 254 → 256, alemán 235 → 242, chino 169 → 208 y italiano 239 → 235 (el único que baja). El ruso, de 3 capítulos, va por párrafos y no cambia.
+- **Preguntas escritas a mano** (65): el capítulo a la primera pasa de 45 a 47.
+- **Parámetros:** k1 entre 0,8 y 2 y b entre 0,5 y 1 dan lo mismo (79 a 80 %); se dejaron los estándar.
+- **Velocidad:** el índice invertido hace cada pregunta algo más rápida que el coseno (inglés: de 13 a 8 ms).
+- **Solo libro largo:** en el modo de párrafos (libros cortos) no se probó, y sigue con coseno.
+- **En Java** hace lo mismo (`Indice.buscarBm25`); `pruebas/datos/vectores-largo.tsv` se regeneró y las dos versiones dan las mismas citas y puntajes.
+
 ## Qué sigue
 
-Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura y la proximidad ya están; quedan la realimentación de pseudo-relevancia y el voto del capítulo (el umbral relativo para callar ya se probó y no ayuda; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura, la proximidad y BM25 ya están; quedan la realimentación de pseudo-relevancia y el voto del capítulo (el umbral relativo para callar ya se probó y no ayuda; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
