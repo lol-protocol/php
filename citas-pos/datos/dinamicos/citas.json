@@ -1,5 +1,5 @@
 {
-  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Cuatro están verificadas (spa-c1, Bécquer; spa-c3, Sor Juana; spa-c4, Darío; y spa-c6, Calderón): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. Las otras dos siguen sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
+  "descripcion": "Las 6 citas candidatas del piloto en español (fase 1 de PLAN.md). Cinco están verificadas (spa-c1, Bécquer; spa-c3, Sor Juana; spa-c4, Darío; spa-c5, Quevedo; y spa-c6, Calderón): su texto se copió de una edición de dominio público y coincide con una segunda fuente de otro sitio; sus etiquetas las puso Claude (un asistente de IA) y falta que una persona firme el texto y las etiquetas en revisiones.csv antes de publicarlas. La otra (spa-c2, Martí) sigue sin texto: lo que se encontró y lo que falta está en su por_comprobar. Una cita solo pasa a «verificada» con su texto exacto, su edición y al menos dos fuentes independientes que coincidan (ver CRITERIOS.md).",
   "citas": [
     {
       "id": "spa-c1",
@@ -139,23 +139,42 @@
     {
       "id": "spa-c5",
       "idioma": "spa",
-      "texto": null,
+      "texto": "Serán ceniça, mas tendrá sentido;\nPolvo serán, mas polvo enamorado.",
       "autor": "Francisco de Quevedo",
       "fallecimiento": 1645,
       "obra": "Soneto «Amor constante más allá de la muerte»",
-      "ubicacion": "Los dos últimos versos (13 y 14)",
-      "edicion": null,
-      "fuentes": [],
-      "dominio_publico": "Fallecido en 1645: de dominio público aun con vida+100. Falta elegir una edición que también lo sea.",
-      "tema": ["amor", "tiempo"],
-      "etiquetas": null,
-      "estado": "sin-verificar",
-      "por_comprobar": [
-        "Que los versos 13 y 14 sean los que se cree y su texto exacto: el soneto se publicó tras su muerte y circulan versiones distintas.",
-        "Una edición antigua o de dominio público como base, no una edición crítica moderna.",
-        "Que los dos versos juntos queden entre 6 y 20 palabras.",
-        "Fuentes revisadas el 2026-12-17: el soneto está en El Parnaso español (escaneos de 1660, Pablo de Val, y de 1668, Melchor Sánchez, en archive.org: elparnassoespano00quev y elparnasoespanol00quev, pp. 206 y 200), pero el OCR del último verso sale roto («Polvo fernán,mas polvo enamorado») y el verso 13 no aparece. LiederNet (TextId=61596) lo da como el n.º 227 del Parnaso de 1648, pero la herramienta de lectura no devolvió el texto. Las cien mejores poesías de Menéndez Pelayo (Project Gutenberg n.º 65880) no lo traen. Falta leer un escaneo a ojo y una segunda fuente de otro sitio.",
-        "Hallado el 2026-12-19: Wikisource («Amor constante más allá de la muerte», revisión 1543460; no dice qué edición transcribe y el texto está modernizado) cierra el soneto con «serán ceniza, mas tendrá sentido; / polvo serán, mas polvo enamorado.» (10 palabras). Es una sola fuente y sin edición antigua declarada, así que no basta: falta contrastarla con El Parnaso español o con otra edición antigua."
+      "ubicacion": "Los dos últimos versos (13 y 14), p. 190, en «Erato»",
+      "edicion": "El Parnasso español y Musas castellanas de don Francisco de Quevedo Villegas, Madrid, por Pablo de Val, a costa de Santiago Martín Redondo, 1660 (escaneo de archive.org)",
+      "fuentes": [
+        {
+          "nombre": "archive.org: escaneo de El Parnasso español y Musas castellanas, Madrid, Pablo de Val, 1660 (elparnassoespano00quev)",
+          "url": "https://archive.org/details/elparnassoespano00quev",
+          "consultada": "2026-12-21",
+          "coincide": true,
+          "extracto": "fuentes/spa-c5-archive-parnasso-1660.txt",
+          "nota": "Leído a ojo en la imagen de la p. 190 (hoja 205), con «ſ» larga y «ç» («Serán ceniça, mas tendrá ſentido; / Polvo ſerán, mas polvo enamorado.»); la «ſ» se pasa a «s». El OCR del extracto sale roto («ceni^a», «ferán»). La edición de 1668 (Madrid, Melchor Sánchez; archive.org, elparnasoespanol00quev), también en OCR, da las mismas palabras."
+        },
+        {
+          "nombre": "Wikisource: «Amor constante más allá de la muerte» (revisión 1543460)",
+          "url": "https://es.wikisource.org/wiki/Amor_constante_m%C3%A1s_all%C3%A1_de_la_muerte",
+          "consultada": "2026-12-19",
+          "coincide": true,
+          "nota": "Da las mismas palabras, modernizadas: «serán ceniza, mas tendrá sentido; / polvo serán, mas polvo enamorado.» (minúscula a principio de verso y «ceniza» con «z»). No declara qué edición transcribe."
+        }
+      ],
+      "dominio_publico": "Fallecido en 1645: de dominio público aun con vida+100. La edición base es de 1660, anterior a 1930, y se copia con su ortografía, sin la de las ediciones modernas.",
+      "tema": [
+        "amor",
+        "tiempo"
+      ],
+      "etiquetas": [["Serán", "AUX"], ["ceniça", "NOUN"], [",", "PUNCT"], ["mas", "CCONJ"], ["tendrá", "VERB"], ["sentido", "NOUN"], [";", "PUNCT"], ["Polvo", "NOUN"], ["serán", "AUX"], [",", "PUNCT"], ["mas", "CCONJ"], ["polvo", "NOUN"], ["enamorado", "ADJ"], [".", "PUNCT"]],
+      "estado": "verificada",
+      "etiquetado": "A mano por Claude (asistente de IA) el 2026-12-21, con las convenciones de docs/GUIA-REVISION.md. Sin revisión humana todavía.",
+      "notas": [
+        "Los versos 13 y 14 se copian de la edición de 1660 con su ortografía: «ceniça» (con ç), no «ceniza». La «ſ» larga de la imprenta se pasa a «s», que es solo un signo de imprenta. Quien prefiera la ortografía moderna tendría que cambiar el criterio («la ortografía de la edición citada»), no solo esta cita.",
+        "Etiquetas: el segundo etiquetador coincide solo en 11 de 14 palabras (78,6 %, por debajo del mínimo de 90 %) y el revisor automático da «dudoso». Las tres diferencias vienen de la ortografía antigua y no de las etiquetas puestas a mano: él ve «ceniça» (con ç) como VERB porque no la conoce; «mas», que aquí es «pero», como SCONJ (la guía manda CCONJ para las conjunciones que unen); y el «Polvo» con mayúscula a principio de verso como PROPN. Quien revise decide.",
+        "El verso 12 (no incluido) varía entre ediciones: la de 1660 dice «Su cuerpo dejarán, no su cuidado» y Wikisource «su cuerpo dejará, no su cuidado». Por eso la cita se queda en los dos últimos, que coinciden en las palabras.",
+        "La segunda fuente (Wikisource) es de otro sitio pero modernizada y sin edición declarada, y no se puede comparar carácter por carácter con la de 1660 (mayúsculas y «z»/«ç»). El extracto guardado es el OCR de 1660, que sale roto; el texto exacto se leyó en la imagen."
       ]
     },
     {
