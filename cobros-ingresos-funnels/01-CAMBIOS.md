@@ -98,3 +98,7 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 ## Partir la prueba más larga (19-dic-2026)
 - ♻️ `tests/Http/AltasEdicionesYAnulacionesTest.php` (1.206 líneas, 33 pruebas) se parte por tema en cinco clases: `AltasEnviosRepetidosTest`, `AltasMontosTest`, `AltasClientesTest`, `AltasPagosYBoletasTest` y `AltasAuditoriaYConfirmacionesTest`. Lo que compartían (el cliente 1 del seed y las boletas y pagos de prueba que se borran al terminar) va a `AltasTestCase`, que extiende `HttpTestCase`.
 - 🧪 Las mismas 1012 pruebas y las mismas 33 de este archivo antes y después; PHPStan sin errores.
+
+## Partir ActualizadorDeTasasTest
+- ♻️ `tests/Integration/ActualizadorDeTasasTest.php` (599 líneas, 34 pruebas) se parte por tema en tres clases: `ActualizadorDeTasasTest` (la actualización en sí), `ActualizadorDeTasasFilasDeEjemploTest` (volver a expresar lo grabado con la tasa de ejemplo, migración 011) y `ActualizadorDeTasasReemplazadasTest` (monedas reemplazadas, migración 016). Lo que compartían va a `ActualizadorDeTasasTestCase`, que extiende `IntegracionTestCase`.
+- 🧪 Las mismas 34 pruebas del archivo antes y después; 1013 en toda la suite y PHPStan sin errores.
