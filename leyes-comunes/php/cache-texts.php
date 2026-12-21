@@ -40,6 +40,9 @@ foreach (['curl', 'dom', 'mbstring', 'intl'] as $extension) {
 const MAX_DOWNLOAD_BYTES = 5 * 1024 * 1024;
 const MIN_TEXT_CHARS = 200;
 
+require_once __DIR__ . '/csv.php';
+require __DIR__ . '/cache-texts/folders.php';
+require __DIR__ . '/cache-texts/helpers.php';
 require __DIR__ . '/cache-texts/options.php';
 require __DIR__ . '/cache-texts/fetch-once.php';
 require __DIR__ . '/cache-texts/network.php';

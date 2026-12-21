@@ -10,6 +10,7 @@
  *
  * Conexión: DB_HOST, DB_PORT, DB_USER, DB_PASSWORD (las mismas del importador).
  */
+require_once __DIR__ . '/csv.php';
 require __DIR__ . '/database-check/settings.php';
 require __DIR__ . '/database-check/read-csv.php';
 require __DIR__ . '/database-check/compare-master.php';
