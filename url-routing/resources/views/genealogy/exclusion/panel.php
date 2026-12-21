@@ -2,10 +2,8 @@
 /* Expects $pendientes and $activas (ExclusionPanel::cola()). */
 use App\Repositories\Genealogy\ExclusionPanel;
 
-$solicitantes = ['persona' => 'La propia persona', 'familiar_fallecido' => 'Un familiar directo (la persona falleció)', 'apoderado' => 'Un apoderado'];
-$motivos = ['privacidad_personal' => 'Privacidad personal', 'seguridad' => 'Seguridad', 'asociacion_con_familiar' => 'Asociación con un familiar', 'otro' => 'Otro'];
-$razones = ['sin_prueba_suficiente' => 'Sin prueba suficiente', 'no_corresponde' => 'No corresponde', 'duplicada' => 'Duplicada', 'otra' => 'Otra'];
-$hechos = ['solicitada' => 'Solicitada', 'verificada' => 'Verificada', 'rechazada' => 'Rechazada', 'revocada' => 'Revocada'];
+include __DIR__ . '/../_partials/exclusion-etiquetas.php';
+['solicitantes' => $solicitantes, 'motivos' => $motivos, 'razones' => $razones, 'hechos' => $hechos] = $etiquetas;
 ?>
 <?php ob_start(); ?>
 <h1>Solicitudes de exclusión</h1>

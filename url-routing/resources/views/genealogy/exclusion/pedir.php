@@ -2,7 +2,8 @@
 /* Expects $id, $errores (field => message) and $valores (what was sent, to fill the form again). Says nothing of who the persona is. */
 $valor = static fn(string $campo): string => (string)($valores[$campo] ?? '');
 $solicitantes = ['persona' => 'Soy la propia persona', 'familiar_fallecido' => 'Soy un familiar directo (la persona falleció)', 'apoderado' => 'Soy su apoderado'];
-$motivos = ['privacidad_personal' => 'Privacidad personal', 'seguridad' => 'Seguridad', 'asociacion_con_familiar' => 'Asociación con un familiar', 'otro' => 'Otro'];
+include __DIR__ . '/../_partials/exclusion-etiquetas.php';
+$motivos = $etiquetas['motivos'];
 include __DIR__ . '/../_partials/error-de-campo.php';
 ?>
 <?php ob_start(); ?>

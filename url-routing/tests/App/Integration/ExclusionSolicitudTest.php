@@ -6,8 +6,8 @@ namespace Tests\App\Integration;
 
 use App\Repositories\Genealogy\ExclusionRepository;
 use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ConPeticiones;
 
 /**
  * /q/{id}/ end to end: anyone can ask for a persona not to be shown, and the page answers the same whoever the id is:
@@ -15,29 +15,23 @@ use PHPUnit\Framework\TestCase;
  */
 class ExclusionSolicitudTest extends TestCase
 {
-    private const HOST = 'tudominio.local';
+    use ConPeticiones;
+
+    private const PREFIJO_DE_LA_BASE = 'url-routing-solicitud-exclusion';
     private const PERSONA = 1_000_000_001;
     private const OTRA = 1_000_000_002;
     private const NO_EXISTE = 1_999_999_999;
 
-    private static string $dir;
-
-    public static function setUpBeforeClass(): void
+    protected static function sembrar(Database $db): void
     {
-        self::$dir = sys_get_temp_dir() . '/url-routing-solicitud-exclusion-' . getmypid();
-        @mkdir(self::$dir, 0777, true);
-        $db = new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
-        $migrator = Migrator::forSite($db, 'genealogy');
-        $migrator->migrate();
-        $migrator->seed();
         foreach ([self::PERSONA, self::OTRA] as $id) {
             $db->execute('INSERT INTO personas (id, nombres, apellidos) VALUES (?, ?, ?)', [$id, 'Rosa', 'Excluible']);
         }
     }
 
-    public static function tearDownAfterClass(): void
+    protected function entornoBase(): array
     {
-        exec('rm -rf ' . escapeshellarg(self::$dir));
+        return ['OWNER_TOKEN' => 'token-del-propietario-0123456789', 'TEST_REMOTE_ADDR' => '198.51.100.20-' . bin2hex(random_bytes(4))];
     }
 
     protected function setUp(): void
@@ -46,54 +40,10 @@ class ExclusionSolicitudTest extends TestCase
         $this->db()->execute('DELETE FROM exclusion');
     }
 
-    /**
-     * @param array<string, string> $post
-     * @param array<string, string> $entorno
-     * @return array{int, string, string, string} [status, body, sessionId, stderr]
-     */
-    private function pedir(string $uri, string $metodo = 'GET', array $post = [], ?string $sid = null, array $entorno = []): array
-    {
-        $cmd = [PHP_BINARY, '-d', 'display_errors=stderr', dirname(__DIR__, 2) . '/Support/request.php',
-            self::HOST, $uri, $metodo, http_build_query($post), $sid ?? '', ''];
-        $env = $entorno + [
-            'DB_DSN_GENEALOGY' => 'sqlite:' . self::$dir . '/genealogy.sqlite',
-            'LOG_FILE' => self::$dir . '/app.log',
-            'OWNER_TOKEN' => 'token-del-propietario-0123456789',
-            'TEST_REMOTE_ADDR' => '198.51.100.20-' . bin2hex(random_bytes(4)),
-            'PATH' => (string)getenv('PATH'),
-        ];
-        $proc = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env);
-        $body = (string)stream_get_contents($pipes[1]);
-        $stderr = (string)stream_get_contents($pipes[2]);
-        proc_close($proc);
-
-        $this->assertMatchesRegularExpression('/STATUS:\d{3}$/', $stderr, "No status for {$uri}; stderr: {$stderr}");
-        $this->assertStringNotContainsString('Warning', $stderr, $stderr);
-        preg_match('/^SESSION:(.*)$/m', $stderr, $ms);
-
-        return [(int)substr($stderr, -3), $body, $ms[1] ?? '', $stderr];
-    }
-
-    /** @return array{string, string} [sessionId, csrfToken] from the form at $uri */
-    private function formulario(string $uri): array
-    {
-        [$codigo, $body, $sid] = $this->pedir($uri);
-        $this->assertSame(200, $codigo, $uri);
-        preg_match('/name="csrf_token" value="([^"]+)"/', $body, $m);
-        $this->assertNotEmpty($m, "no CSRF token on {$uri}");
-
-        return [$sid, $m[1]];
-    }
-
     /** @return array<string, string> */
     private function valido(string $token): array
     {
         return ['csrf_token' => $token, 'solicitante' => 'familiar_fallecido', 'motivo' => 'privacidad_personal'];
-    }
-
-    private function db(): Database
-    {
-        return new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
     }
 
     private function repo(): ExclusionRepository
@@ -151,7 +101,7 @@ class ExclusionSolicitudTest extends TestCase
         ));
         $this->assertSame(200, $this->pedir('/' . self::PERSONA . '/')[0]);
         $this->assertStringContainsString('Rosa', $this->pedir('/' . self::PERSONA . '/')[1], 'receiving it hides nothing by itself');
-        $this->assertStringNotContainsString(self::PERSONA . '', (string)@file_get_contents(self::$dir . '/app.log'), 'the log never names the persona');
+        $this->assertStringNotContainsString(self::PERSONA . '', $this->registro(), 'the log never names the persona');
     }
 
     public function testItAnswersTheSameWhateverTheIdIs(): void
@@ -204,7 +154,7 @@ class ExclusionSolicitudTest extends TestCase
         $entorno = ['TEST_REMOTE_ADDR' => '198.51.100.21-' . bin2hex(random_bytes(4)), 'EXCLUSION_MAX_POR_HORA' => '2'];
         $enviar = function (int $id) use ($entorno): int {
             [$sid, $token] = $this->formulario("/q/{$id}/");
-            return $this->pedir("/q/{$id}/", 'POST', $this->valido($token), $sid, $entorno)[0];
+            return $this->pedir("/q/{$id}/", 'POST', $this->valido($token), $sid, env: $entorno)[0];
         };
         $this->assertSame(303, $enviar(self::PERSONA));
         $this->assertSame(303, $enviar(self::OTRA));
@@ -217,10 +167,10 @@ class ExclusionSolicitudTest extends TestCase
         $this->repo()->solicitar('s-una', self::OTRA, 'persona', 'seguridad', 'quien-pide');
         foreach ([self::PERSONA, self::NO_EXISTE] as $id) {
             [$sid, $token] = $this->formulario("/q/{$id}/");
-            $this->assertSame(429, $this->pedir("/q/{$id}/", 'POST', $this->valido($token), $sid, ['EXCLUSION_MAX_PENDIENTES' => '1'])[0], (string)$id);
+            $this->assertSame(429, $this->pedir("/q/{$id}/", 'POST', $this->valido($token), $sid, env: ['EXCLUSION_MAX_PENDIENTES' => '1'])[0], (string)$id);
         }
         [$sid, $token] = $this->formulario('/q/' . self::PERSONA . '/');
-        $this->assertSame(303, $this->pedir('/q/' . self::PERSONA . '/', 'POST', $this->valido($token), $sid, ['EXCLUSION_MAX_PENDIENTES' => '2'])[0], 'under the limit');
+        $this->assertSame(303, $this->pedir('/q/' . self::PERSONA . '/', 'POST', $this->valido($token), $sid, env: ['EXCLUSION_MAX_PENDIENTES' => '2'])[0], 'under the limit');
     }
 
     public function testTheReviewerFindsTheRequestInTheQueueAndVerifyingItHidesThePersona(): void
@@ -238,14 +188,14 @@ class ExclusionSolicitudTest extends TestCase
     public function testWhenTheQueueIsFullTheLogSaysSoWithoutNamingAnyone(): void
     {
         $linea = 'Formulario de exclusión cerrado';
-        $log = static fn(): string => (string)@file_get_contents(self::$dir . '/app.log');
+        $log = fn(): string => $this->registro();
         $antes = substr_count($log(), $linea);
         $this->repo()->solicitar('s-una', self::OTRA, 'persona', 'seguridad', 'quien-pide');
         [$sid, $token] = $this->formulario('/q/' . self::PERSONA . '/');
 
-        $this->assertSame(303, $this->pedir('/q/' . self::PERSONA . '/', 'POST', $this->valido($token), $sid, ['EXCLUSION_MAX_PENDIENTES' => '5'])[0]);
+        $this->assertSame(303, $this->pedir('/q/' . self::PERSONA . '/', 'POST', $this->valido($token), $sid, env: ['EXCLUSION_MAX_PENDIENTES' => '5'])[0]);
         $this->assertSame($antes, substr_count($log(), $linea), 'not while there is room');
-        $this->assertSame(429, $this->pedir('/q/' . self::NO_EXISTE . '/', 'POST', $this->valido($token), $sid, ['EXCLUSION_MAX_PENDIENTES' => '1'])[0]);
+        $this->assertSame(429, $this->pedir('/q/' . self::NO_EXISTE . '/', 'POST', $this->valido($token), $sid, env: ['EXCLUSION_MAX_PENDIENTES' => '1'])[0]);
         $this->assertSame($antes + 1, substr_count($log(), $linea));
         $this->assertStringNotContainsString((string)self::NO_EXISTE, $log());
     }
