@@ -60,10 +60,7 @@ return [
     },
 
     'El título se escapa en el SVG' => function (): void {
-        conCarpeta(function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['titulo' => 'Ana & Luis']), $dir);
-            verdadero(str_contains(leer("$dir/portada.svg"), 'Ana &amp; Luis'), 'el & no se escapó');
-        });
+        verdadero(str_contains(svgDeEjemplo(['titulo' => 'Ana & Luis']), 'Ana &amp; Luis'), 'el & no se escapó');
     },
 
     'Texto::unaLinea descuenta el espaciado entre letras' => function (): void {
