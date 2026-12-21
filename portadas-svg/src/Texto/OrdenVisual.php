@@ -51,58 +51,14 @@ final class OrdenVisual
         if ($trozos === []) {
             return [];
         }
-        // 1. Clase de cada trozo: R, L (fuertes), N (número) o neutro (espacio o signo).
-        $clases = [];
-        foreach ($trozos as $i => $trozo) {
-            $clases[$i] = match (true) {
-                ($formas[$trozo][1] ?? false) === true => 'R',
-                preg_match('/\p{L}/u', $trozo) === 1 => 'L',
-                preg_match('/^\p{Nd}[\p{Nd}.,:%\/-]*$/u', $trozo) === 1 => 'N',
-                default => '-',
-            };
-        }
-        $base = 'L';
-        foreach ($clases as $clase) {
-            if ($clase === 'R' || $clase === 'L') {
-                $base = $clase;
-                break;
-            }
-        }
+        $clases = DireccionDeTrozos::clases($trozos, $formas);
         if (!in_array('R', $clases, true)) {
             return $trozos;
         }
+        $base = DireccionDeTrozos::base($clases);
+        $direcciones = DireccionDeTrozos::direcciones($clases, $base);
 
-        // 2. Dirección de cada trozo: los números siguen a la palabra fuerte anterior (o al párrafo, si no hay).
-        $direcciones = [];
-        $anterior = $base;
-        foreach ($clases as $i => $clase) {
-            if ($clase === 'R' || $clase === 'L') {
-                $anterior = $clase;
-                $direcciones[$i] = $clase;
-            } elseif ($clase === 'N') {
-                $direcciones[$i] = $anterior;
-            } else {
-                $direcciones[$i] = null;
-            }
-        }
-        // 3. Los neutros entre dos trozos de la misma dirección la toman; si no, la del párrafo.
-        $total = count($trozos);
-        foreach ($direcciones as $i => $direccion) {
-            if ($direccion !== null) {
-                continue;
-            }
-            $antes = null;
-            for ($k = $i - 1; $k >= 0 && $antes === null; $k--) {
-                $antes = $direcciones[$k];
-            }
-            $despues = null;
-            for ($k = $i + 1; $k < $total && $despues === null; $k++) {
-                $despues = $clases[$k] === '-' ? null : ($direcciones[$k] ?? $clases[$k]);
-            }
-            $direcciones[$i] = $antes !== null && $antes === $despues ? $antes : $base;
-        }
-
-        // 4. Tramos seguidos de la misma dirección; el espejo de los signos de un tramo R.
+        // Tramos seguidos de la misma dirección; el espejo de los signos de un tramo R.
         $tramos = [];
         foreach ($trozos as $i => $trozo) {
             $direccion = (string) $direcciones[$i];
