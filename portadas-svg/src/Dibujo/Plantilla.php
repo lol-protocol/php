@@ -4,20 +4,15 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo;
 
-use PortadasSvg\Dibujo\Adornos\Adorno;
-use PortadasSvg\Dibujo\Plantillas\Cartel;
-use PortadasSvg\Dibujo\Plantillas\Clasica;
-use PortadasSvg\Dibujo\Plantillas\Geometrica;
-use PortadasSvg\Dibujo\Plantillas\Ilustrada;
-use PortadasSvg\Dibujo\Plantillas\Monograma;
-use PortadasSvg\Dibujo\Plantillas\Sobria;
-use PortadasSvg\Dibujo\Plantillas\Tipografica;
+use PortadasSvg\Dibujo\Plantillas\Registro;
 use PortadasSvg\Dibujo\Rasgos\CodigoDeBarras;
 use PortadasSvg\Dibujo\Rasgos\Contratapa;
 use PortadasSvg\Dibujo\Rasgos\Escritura;
+use PortadasSvg\Dibujo\Rasgos\Formas;
 use PortadasSvg\Dibujo\Rasgos\Imagenes;
 use PortadasSvg\Dibujo\Rasgos\Lomo;
 use PortadasSvg\Dibujo\Rasgos\Paletas;
+use PortadasSvg\Dibujo\Rasgos\Parrafos;
 use PortadasSvg\Dibujo\Rasgos\Rotulos;
 use PortadasSvg\Dibujo\Rasgos\Solapas;
 use PortadasSvg\Dibujo\Rasgos\Titulos;
@@ -32,11 +27,9 @@ use PortadasSvg\Texto\Fuentes;
  * sus paneles: así una pieza suelta coincide exactamente con su parte de la cubierta y no arrastra el
  * resto del dibujo.
  *
- * Una plantilla concreta implementa `portada()` y `coloresPorDefecto()`. Puede cambiar también la
- * fuente, el ancho medio de letra y los colores del lomo.
- *
- * Las medidas de la disposición van como constantes, en mm salvo que se diga otra cosa. Los tamaños de
- * letra son pares MAX/MIN: el texto empieza en el máximo y baja hasta el mínimo si no cabe.
+ * Una plantilla concreta implementa `portada()` y `coloresPorDefecto()`; puede cambiar también la fuente, el ancho
+ * medio de letra y los colores del lomo. Las medidas van como constantes, en mm; los tamaños de letra son pares
+ * MAX/MIN: el texto empieza en el máximo y baja hasta el mínimo si no cabe.
  *
  * El texto se mide con la tabla de anchos de la fuente que se incrusta (ver Fuentes y Anchos), y cada
  * pieza lleva incrustadas solo las caras tipográficas que dibuja.
@@ -48,7 +41,9 @@ abstract class Plantilla
     use Imagenes;
     use Lomo;
     use Paletas;
+    use Parrafos;
     use Escritura;
+    use Formas;
     use Rotulos;
     use Solapas;
     use Titulos;
@@ -59,23 +54,12 @@ abstract class Plantilla
     /** @return array<string, class-string<Plantilla>> */
     public static function disponibles(): array
     {
-        return ['clasica' => Clasica::class, 'sobria' => Sobria::class, 'tipografica' => Tipografica::class, 'ilustrada' => Ilustrada::class, 'cartel' => Cartel::class, 'geometrica' => Geometrica::class, 'monograma' => Monograma::class];
+        return Registro::CLASES;
     }
 
     public static function crear(string $nombre): self
     {
-        $clase = self::disponibles()[$nombre] ?? null;
-        if ($clase === null) {
-            throw new \InvalidArgumentException("Plantilla desconocida: '$nombre'. Disponibles: " . implode(', ', array_keys(self::disponibles())) . '.');
-        }
-
-        return new $clase();
-    }
-
-    /** Adorno de la tradición del libro. */
-    protected function adorno(Libro $libro): Adorno
-    {
-        return Adorno::de($libro->tradicion);
+        return Registro::crear($nombre);
     }
 
     /**
@@ -112,43 +96,5 @@ abstract class Plantilla
     public function familia(): string
     {
         return 'serif';
-    }
-
-    /**
-     * Relleno del fondo: el color sólido, o una referencia al degradado de la cubierta. El lomo lo
-     * comparte, así que el degradado no se corta en el lomo.
-     */
-    protected function relleno(Libro $libro): string
-    {
-        return $libro->degradado === null ? $libro->colores['fondo'] : 'url(#' . Degradado::ID . ')';
-    }
-
-    /**
-     * Relleno y color del texto del lomo.
-     *
-     * @return array{fondo: string, texto: string}
-     */
-    protected function coloresLomo(Libro $libro): array
-    {
-        return ['fondo' => $this->relleno($libro), 'texto' => $libro->colores['texto']];
-    }
-
-    /** El friso de la tradición del libro en `zona`; si no tiene adorno propio, lo que se dibuje en su lugar (`alternativa`). */
-    protected function frisoOAlternativa(Libro $libro, Rectangulo $zona, string $alternativa): string
-    {
-        $friso = $this->adorno($libro)->friso($zona, $libro->colores['acento']);
-
-        return $friso === '' ? $alternativa : $friso;
-    }
-
-    /** @param array<string, float|int|string> $estilo */
-    protected function rectangulo(Rectangulo $zona, array $estilo): string
-    {
-        return Svg::elemento('rect', ['x' => $zona->x, 'y' => $zona->y, 'width' => $zona->ancho, 'height' => $zona->alto] + $estilo);
-    }
-
-    protected function linea(float $x1, float $y1, float $x2, float $y2, string $color, float $grosor): string
-    {
-        return Svg::elemento('line', ['x1' => $x1, 'y1' => $y1, 'x2' => $x2, 'y2' => $y2, 'stroke' => $color, 'stroke-width' => $grosor]);
     }
 }
