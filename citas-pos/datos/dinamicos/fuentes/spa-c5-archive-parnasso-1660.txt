@@ -1,0 +1,35 @@
+Extracto de una fuente de la cita spa-c5 (lo lee bin/revisar-auto.php).
+Origen: OCR de archive.org (elparnassoespano00quev, elparnassoespano00quev_djvu.txt), bajado el 2026-12-21 con
+bin/bajar-fuente.php; SHA-256 del archivo original:
+b1c104670910ae46e6098551573c2311fb54d37e08e091c3b7a98ce85d5985a3
+Edición escaneada: El Parnasso español y Musas castellanas de Francisco de Quevedo Villegas, Madrid, por Pablo de Val,
+a costa de Santiago Martín Redondo, 1660. Dominio público.
+El soneto está en la p. 190 (hoja 205 del escaneo, en «Erato»). Abajo, el soneto tal como lo da el OCR, sin otro
+cambio: el OCR confunde la «ſ» larga con «f» y la «ç» con «^» (la imagen de la hoja dice «Serán ceniça, mas tendrá
+sentido; / Polvo serán, mas polvo enamorado.»).
+---
+XXX T.  /^Errar  podrá  mis  ojos  la  poftrera 
+
+Vl-í  Sombra  jque  me  llevare  el  blanco  día; . 
+
+I  podrá  defatar  efta  alma  mía 
+Hora, a  fu  afan  anfiofo  lifongera: 
+
+Mas  no  fe  de  eífotra  parte  en  la  rivera 
+
+Dejará  la  memoria, en  donde  ardia;  ;  ~ 
+
+Nadar  fabe  mi  llama  la  agua  fría, 
+
+I  perder  el  reípeto  a  lei  fevera. 
+
+Alma, a  quien  todo  un  Dios  prifsion  ha  íidój 
+V enas, que  humor  a  tanto  fuego  han  dado. 
+
+Medulas, que  han  gloriofamente  ardido. 
+
+Su  cuerpo  dejarán, no  fu  cuidado 
+
+Serán  ceni^a,mas  tendrá  fentido;  ;  ( 
+
+Polvo  ferán,mas  polvo  enamorado*
