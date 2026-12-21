@@ -106,9 +106,9 @@ pruebas/datos/evaluacion-cruzada.tsv	🗂️	dato	evaluacion-cruzada.tsv	Pregunt
 pruebas/datos/evaluacion-idiomas.tsv	🗂️	dato	evaluacion-idiomas.tsv	Preguntas por idioma con el pasaje esperado.	TSV	-	68	64	4	5118	A	100	-	-	-	-	-	-	no	-	151	🏆
 pruebas/datos/evaluacion.tsv	🗂️	dato	evaluacion.tsv	Preguntas sobre el cuento de muestra con el pasaje esperado.	TSV	-	11	8	3	610	A	100	-	-	-	-	-	-	no	-	121	🏆
 pruebas/datos/frases-idiomas.tsv	🗂️	dato	frases-idiomas.tsv	Frases de cada idioma de las que vectores-idiomas.tsv guarda los términos de búsqueda.	TSV	-	29	28	1	2379	A	100	-	-	-	-	-	-	no	-	198	🏆
-pruebas/datos/frases-oraciones.txt	🗂️	dato	frases-oraciones.txt	(sin descripción)	texto	-	12	12	0	974	A	100	-	-	-	-	-	-	no	-	111	🏆
+pruebas/datos/frases-oraciones.txt	🗂️	dato	frases-oraciones.txt	Textos para comprobar que PHP y Java parten las oraciones igual (Ventanas).	texto	-	12	12	0	974	A	100	-	-	-	-	-	-	no	-	111	🏆
 pruebas/datos/modernizar-ejemplo.json	🗂️	dato	modernizar-ejemplo.json	Tabla de ejemplo para probar el modernizador y la paráfrasis.	JSON	-	18	18	0	934	A	100	-	-	-	-	-	-	no	-	368	🏆
-pruebas/datos/preguntas-fuera-de-tema.tsv	🗂️	dato	preguntas-fuera-de-tema.tsv	(sin descripción)	TSV	-	16	14	2	1426	A	100	-	-	-	-	-	-	no	-	124	🏆
+pruebas/datos/preguntas-fuera-de-tema.tsv	🗂️	dato	preguntas-fuera-de-tema.tsv	Preguntas que el libro no responde, para las filas «silencio» de vectores-libros.tsv	TSV	-	16	14	2	1426	A	100	-	-	-	-	-	-	no	-	124	🏆
 pruebas/datos/real/	📁	carpeta	real	Preguntas con respuesta de libros reales de Project Gutenberg, para bin/medir.php.	TSV	-	76	68	8	3940	-	-	-	-	-	-	-	-	-	-	159	
 pruebas/datos/real/de-34811.tsv	🗂️	dato	de-34811.tsv	Preguntas y claves para Buddenbrooks (Thomas Mann), en alemán.	TSV	-	10	9	1	366	A	100	-	-	-	-	-	-	no	-	65	🏆
 pruebas/datos/real/en-1342.tsv	🗂️	dato	en-1342.tsv	Preguntas y claves para Pride and Prejudice (Jane Austen), en inglés.	TSV	-	13	12	1	909	A	100	-	-	-	-	-	-	no	-	152	🏆
@@ -120,7 +120,7 @@ pruebas/datos/real/ru-30774.tsv	🗂️	dato	ru-30774.tsv	Preguntas y claves par
 pruebas/datos/real/zh-24264.tsv	🗂️	dato	zh-24264.tsv	Preguntas y claves para 紅樓夢 (曹雪芹), en chino.	TSV	-	9	8	1	286	A	100	-	-	-	-	-	-	no	-	29	🏆
 pruebas/datos/vectores-cruzados.tsv	🗂️	dato	vectores-cruzados.tsv	Preguntas en un idioma sobre libros en otro: términos, pasaje primero y puntaje; PHP y Java.	TSV	-	73	72	1	10111	A	100	-	-	-	-	-	-	no	-	194	🏆
 pruebas/datos/vectores-idiomas.tsv	🗂️	dato	vectores-idiomas.tsv	Términos de búsqueda que salen de cada frase de frases-idiomas.tsv; los comparten PHP y Java.	TSV	-	29	28	1	3665	A	100	-	-	-	-	-	-	no	-	155	🏆
-pruebas/datos/vectores-largo.tsv	🗂️	dato	vectores-largo.tsv	(sin descripción)	TSV	-	85	84	1	16007	A	100	-	-	-	-	-	-	no	-	234	🏆
+pruebas/datos/vectores-largo.tsv	🗂️	dato	vectores-largo.tsv	Búsqueda de libro largo sobre los cuentos de muestra: oraciones, unidades y citas, para comprobar que PHP y Java dan lo mismo.	TSV	-	85	84	1	16007	A	100	-	-	-	-	-	-	no	-	234	🏆
 pruebas/datos/vectores-libros.tsv	🗂️	dato	vectores-libros.tsv	Libros y preguntas con el pasaje que sale primero y su puntaje; los comparten PHP y Java.	TSV	-	152	151	1	13520	A	100	-	-	-	-	-	-	no	-	119	🏆
 pruebas/datos/vectores.tsv	🗂️	dato	vectores.tsv	Vectores de las consultas de consultas.txt; los comparten PHP y Java.	TSV	-	13	12	1	396	A	100	-	-	-	-	-	-	no	-	35	🏆
 pruebas/ejecutar.php	🧪	prueba	ejecutar.php	Corre las pruebas del núcleo en PHP, sin dependencias: ayudantes y carga de pruebas/secciones/*.php; sale con 1 si alguna falla.	PHP	8.1	111	81	17	3686	A	92	si	no	si	no	si	-	no	0	168	🏆💬⚠️📂
