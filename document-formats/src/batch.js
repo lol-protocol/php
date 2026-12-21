@@ -35,7 +35,7 @@ class FormatBatchProcessor {
         data.forEach(row => {
             const values = headers.map(h => {
                 const value = row[h];
-                return typeof value === 'string' && /[",\n]/.test(value)
+                return typeof value === 'string' && /[",\r\n]/.test(value)
                     ? `"${value.replace(/"/g, '""')}"`
                     : value;
             });
