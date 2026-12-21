@@ -46,3 +46,8 @@
 ## Voto del capítulo
 - ✅ `src/Busqueda/BuscadorDePasajes.php` y `java/src/chatlibros/BuscadorDePasajes.java` · el capítulo se elige por su mejor pasaje entre los 5 primeros, no por la suma. Capítulo 1° de 80 a 84 % con ruido, de 88 a 90 % sin él, de 56 a 70 % en chino.
 - ✅ `pruebas/datos/vectores-largo.tsv` · regenerado; prueba nueva en `pruebas/secciones/17-cobertura.php` (con la suma, la prueba falla).
+
+## BM25
+- ✅ `src/Busqueda/Indice.php` y `java/src/chatlibros/Indice.java` · `buscarBm25` (k1 1,2; b 0,75; índice invertido): en un libro largo elige los candidatos en vez del coseno, y el umbral para callar sigue mirando el coseno. Capítulo a la primera de 76 % a 79 % en 2.240 preguntas de 8 libros (de 82 % a 86 % sobre el voto por el mejor pasaje), y de 45 a 47 de 65 a mano.
+- ✅ `AjustesDeBusqueda` (`bm25`) y `BuscadorDePasajes` · PHP y Java; `pruebas/datos/vectores-largo.tsv` regenerado, pruebas nuevas en `pruebas/secciones/17-cobertura.php` y `PruebasNucleo`.
+- ✅ `docs/medicion.md`, `README.md` y `02-PENDIENTES.md` · sección «BM25 para elegir los candidatos»; quitada la fila «BM25» de los pendientes.

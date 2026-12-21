@@ -281,8 +281,9 @@ página y un párrafo largo gana solo por tener muchas palabras. Vale para cualq
    el capítulo).
 3. **Dos pasos**: primero el capítulo (el del mejor de los 5 pasajes que más se parecen, con el título), y
    después, dentro de él, el pasaje que más se parece por su texto solo.
-4. **Cobertura y proximidad** (`Indice::reordenarPorCobertura` y `Indice::reordenarPorProximidad`): antes de votar el
-   capítulo, y otra vez al elegir el pasaje, el puntaje de los mejores candidatos sube si traen todas las palabras
+4. **BM25, cobertura y proximidad** (`Indice::buscarBm25`, `Indice::reordenarPorCobertura` y
+   `Indice::reordenarPorProximidad`): los candidatos salen de BM25 (el umbral para callar sigue mirando el coseno), y antes
+   de votar el capítulo, y otra vez al elegir el pasaje, el puntaje de los mejores sube si traen todas las palabras
    de la pregunta y si las traen juntas. La proximidad no se usa en chino ni en japonés. Las cifras, en
    `docs/medicion.md`.
 

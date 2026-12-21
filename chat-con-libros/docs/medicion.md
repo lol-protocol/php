@@ -163,6 +163,27 @@ Sobre 6 libros y 1.800 preguntas con respuesta (peso 0 = sin proximidad):
 
 Se eligió el peso 3. **En chino empeora** (300 preguntas con ruido: capítulo 1° 56 % → 48 %), porque los bigramas se solapan y el tramo no mide cercanía; por eso `AjustesDeBusqueda::largo` la apaga en chino y japonés (`proximidad: !$cjk`) y el chino queda como antes. En japonés no se midió: se apagó por la misma razón. Las preguntas se generan de una sola oración del libro, así que las palabras de la pregunta suelen estar juntas en su pasaje: con preguntas escritas por una persona la ganancia puede ser menor.
 
+## BM25 para elegir los candidatos (sí ayudó)
+
+El coseno TF-IDF no satura la frecuencia (un pasaje que repite una palabra diez veces gana demasiado) y normaliza por la norma del vector, no por el largo. `Indice::buscarBm25` puntúa por BM25 (k1 = 1,2; b = 0,75; idf `ln(1 + (N − df + 0,5) / (df + 0,5))`) con un índice invertido. En un libro largo (`AjustesDeBusqueda::largo`, `bm25: true`) reemplaza al coseno al elegir los 30 candidatos de cada paso, y la cobertura y la proximidad se aplican encima, igual que antes. **El umbral para callar sigue mirando el coseno**: el puntaje de BM25 no está acotado y no tiene un 0,10 con sentido.
+
+Ocho libros (inglés, francés, portugués, italiano, español, alemán, chino y ruso), 2.240 preguntas con 2 palabras de ruido, sobre la base de la proximidad:
+
+| Candidatos por | cap 1° | cap 3° | clave |
+|---|---|---|---|
+| coseno (antes) | 76 % | 94 % | 74 % |
+| **BM25 (ahora)** | **79 %** | **95 %** | **78 %** |
+| coseno, sin cobertura | 66 % | 90 % | 63 % |
+| BM25, sin cobertura | 69 % | 94 % | 67 % |
+
+- **Con el voto por el mejor pasaje** (#1170, fusionado después de esta medición) la ganancia es mayor: sobre esa base, de 1.826 (82 %) a 1.922 (86 %) en el capítulo a la primera, y sube en los siete libros por capítulos (inglés 225 → 242, portugués 250 → 267, alemán 249 → 261, chino 211 → 247, francés 274 → 278, español 265 → 269, italiano 249 → 255).
+- **Por libro, antes de ese voto** (cap 1°, de 300 preguntas): inglés 210 → 224, francés 262 → 265, portugués 235 → 243, español 254 → 256, alemán 235 → 242, chino 169 → 208 y italiano 239 → 235 (el único que baja). El ruso, de 3 capítulos, va por párrafos y no cambia.
+- **Preguntas escritas a mano** (65): el capítulo a la primera pasa de 45 a 47.
+- **Parámetros:** k1 entre 0,8 y 2 y b entre 0,5 y 1 dan lo mismo (79 a 80 %); se dejaron los estándar.
+- **Velocidad:** el índice invertido hace cada pregunta algo más rápida que el coseno (inglés: de 13 a 8 ms).
+- **Solo libro largo:** en el modo de párrafos (libros cortos) no se probó, y sigue con coseno.
+- **En Java** hace lo mismo (`Indice.buscarBm25`); `pruebas/datos/vectores-largo.tsv` se regeneró y las dos versiones dan las mismas citas y puntajes.
+
 ## Realimentación de pseudo-relevancia (no ayudó)
 
 La idea: tomar los primeros pasajes de la búsqueda, sacar de ellos las palabras de más peso que la pregunta no traía y volver a buscar con la pregunta ampliada. Se probó en el primer paso del libro largo (el que elige el capítulo), sobre los mismos 6 libros y 1.800 preguntas con respuesta:
@@ -197,4 +218,4 @@ Con el máximo da igual cuántos pasajes voten (3, 5, 10 o 30): el capítulo de 
 
 ## Qué sigue
 
-Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura, la proximidad y el voto por el mejor pasaje ya están (la realimentación de pseudo-relevancia ya se probó y no ayuda; tampoco el umbral relativo para callar ya se probó y no ayuda; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura, la proximidad, BM25 y el voto por el mejor pasaje ya están (la realimentación de pseudo-relevancia ya se probó y no ayuda; el umbral relativo para callar tampoco; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.

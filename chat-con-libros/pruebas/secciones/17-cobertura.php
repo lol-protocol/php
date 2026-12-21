@@ -57,3 +57,16 @@ foreach ($pasajesVoto as $i => $terminos) {
 $indiceVoto = new Indice($pasajesVoto);
 $citasVoto = (new ChatLibros\Busqueda\BuscadorDePasajes($indiceVoto, $indiceVoto, $unidadesVoto, 0.1, 5))->buscar(['alfa', 'beta'], 2);
 comprobar('gana el capítulo del mejor pasaje, no el que reúne más pasajes (sumando, ganaría A)', ($citasVoto[0]['capitulo'] ?? '') === 'B' && ($citasVoto[1]['capitulo'] ?? '') === 'A', json_encode($citasVoto) ?: '');
+
+echo "BM25 (Indice::buscarBm25)\n";
+$indiceBm = new Indice([
+    ['alfa', 'alfa', 'alfa', 'alfa', 'alfa', 'x', 'y'],
+    ['alfa', 'beta', 'x', 'y'],
+    ['otro', 'distinto'],
+    ['alfa', 'beta', 'x', 'y', 'z', 'w', 'u', 'v', 'q', 'r', 's', 't'],
+]);
+$bm = $indiceBm->buscarBm25(['alfa', 'beta'], 10);
+comprobar('BM25 deja solo los pasajes con alguna palabra de la consulta', count($bm) === 3 && !in_array(2, array_column($bm, 'pasaje'), true), json_encode($bm) ?: '');
+comprobar('BM25 satura la frecuencia: el pasaje corto con las dos palabras le gana al que repite una cinco veces', $bm[0]['pasaje'] === 1, json_encode($bm) ?: '');
+comprobar('BM25 pesa la longitud: con las mismas palabras, el pasaje corto le gana al largo', array_search(1, array_column($bm, 'pasaje'), true) < array_search(3, array_column($bm, 'pasaje'), true));
+comprobar('BM25 sin palabras conocidas no da nada, y repetir la consulta no suma dos veces', $indiceBm->buscarBm25(['nada'], 5) === [] && $indiceBm->buscarBm25(['alfa', 'alfa'], 5) === $indiceBm->buscarBm25(['alfa'], 5));
