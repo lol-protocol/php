@@ -163,12 +163,10 @@ return [
     },
 
     'El lomo lleva el motivo de la categoría solo si es ancho, y la portada sobria también' => function (): void {
-        /** @var callable(array<string, mixed>, string): int $lineas */
-        $lineas = static fn (array $libro, string $pieza): int => substr_count(svgDeEjemplo($libro, $pieza), '<polyline');
-        verdadero($lineas(['categoria' => 'leyes', 'paginas' => 224], 'lomo') > 0, 'el lomo de 11,2 mm no lleva motivo');
-        igual(0, $lineas(['categoria' => 'leyes', 'paginas' => 60], 'lomo')); // 3 mm: no cabe
-        igual(0, $lineas(['paginas' => 224], 'lomo'));
-        verdadero($lineas(['categoria' => 'leyes', 'plantilla' => 'sobria'], 'portada') > $lineas(['plantilla' => 'sobria'], 'portada'), 'la portada sobria no lleva motivo');
+        verdadero(ocurrenciasEnSvg('<polyline', ['categoria' => 'leyes', 'paginas' => 224], 'lomo') > 0, 'el lomo de 11,2 mm no lleva motivo');
+        igual(0, ocurrenciasEnSvg('<polyline', ['categoria' => 'leyes', 'paginas' => 60], 'lomo')); // 3 mm: no cabe
+        igual(0, ocurrenciasEnSvg('<polyline', ['paginas' => 224], 'lomo'));
+        verdadero(ocurrenciasEnSvg('<polyline', ['categoria' => 'leyes', 'plantilla' => 'sobria'], 'portada') > ocurrenciasEnSvg('<polyline', ['plantilla' => 'sobria'], 'portada'), 'la portada sobria no lleva motivo');
     },
 
     'Los dibujos no cambian sin querer' => function (): void {
@@ -194,10 +192,9 @@ return [
     },
 
     'La contratapa corta lleva el emblema de la tradición como marca de agua, y la larga no' => function (): void {
-        /** @var callable(array<string, mixed>): bool $marca */
-        $marca = static fn (array $libro): bool => str_contains(svgDeEjemplo($libro, 'contratapa'), '<g opacity="0.3">');
-        verdadero($marca(['tradicion' => 'griega', 'contratapa' => 'Un texto corto.']), 'la contratapa corta no lleva marca de agua');
-        verdadero(!$marca(['tradicion' => 'griega', 'contratapa' => str_repeat('Un texto largo que llega muy abajo. ', 60)]), 'la contratapa larga lleva marca de agua y pisaría el texto');
-        verdadero(!$marca(['contratapa' => 'Un texto corto.']), 'sin tradición no hay marca de agua');
+        $marca = static fn (string $contratapa, bool $griega): bool => str_contains(svgDeEjemplo(['contratapa' => $contratapa] + ($griega ? ['tradicion' => 'griega'] : []), 'contratapa'), '<g opacity="0.3">');
+        verdadero($marca('Un texto corto.', true), 'la contratapa corta no lleva marca de agua');
+        verdadero(!$marca(str_repeat('Un texto largo que llega muy abajo. ', 60), true), 'la contratapa larga lleva marca de agua y pisaría el texto');
+        verdadero(!$marca('Un texto corto.', false), 'sin tradición no hay marca de agua');
     },
 ];
