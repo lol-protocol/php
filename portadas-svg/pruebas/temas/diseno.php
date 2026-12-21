@@ -37,17 +37,15 @@ return [
     },
 
     'El volumen va en el pie y en el lomo: en grande si es ancho, y en el texto girado si es estrecho' => function (): void {
-        conCarpeta(static function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['volumen' => '3', 'coleccion' => 'Clásicos', 'editorial' => 'Ed']), "$dir/ancho");
-            Generador::escribir(libroDeEjemplo(['volumen' => '3', 'lomo_mm' => 4]), "$dir/estrecho");
-            Generador::escribir(libroDeEjemplo(['volumen' => '3', 'lomo_mm' => 4, 'idioma' => 'fr']), "$dir/fr");
-            Generador::escribir(libroDeEjemplo(['coleccion' => 'Clásicos']), "$dir/sin");
-            verdadero(str_contains(leer("$dir/ancho/contratapa.svg"), 'Clásicos · Vol. 3'), 'el pie lleva colección y volumen');
-            verdadero(str_contains(leer("$dir/ancho/lomo.svg"), '>3</tspan>') && !str_contains(leer("$dir/ancho/lomo.svg"), 'Vol.'), 'el lomo ancho lleva el número en grande');
-            verdadero(str_contains(leer("$dir/estrecho/lomo.svg"), 'Vol. 3'), 'el lomo estrecho lo lleva en el texto');
-            verdadero(str_contains(leer("$dir/fr/lomo.svg"), 'T. 3'), 'en francés es «T. 3»');
-            verdadero(!str_contains(leer("$dir/sin/lomo.svg"), 'Vol.') && !str_contains(leer("$dir/sin/lomo.svg"), '<tspan'), 'sin volumen no se escribe nada');
-        });
+        $ancho = ['volumen' => '3', 'coleccion' => 'Clásicos', 'editorial' => 'Ed'];
+        $estrecho = ['volumen' => '3', 'lomo_mm' => 4];
+        $loancho = svgDeEjemplo($ancho, 'lomo');
+        $sin = svgDeEjemplo(['coleccion' => 'Clásicos'], 'lomo');
+        verdadero(str_contains(svgDeEjemplo($ancho, 'contratapa'), 'Clásicos · Vol. 3'), 'el pie lleva colección y volumen');
+        verdadero(str_contains($loancho, '>3</tspan>') && !str_contains($loancho, 'Vol.'), 'el lomo ancho lleva el número en grande');
+        verdadero(str_contains(svgDeEjemplo($estrecho, 'lomo'), 'Vol. 3'), 'el lomo estrecho lo lleva en el texto');
+        verdadero(str_contains(svgDeEjemplo($estrecho + ['idioma' => 'fr'], 'lomo'), 'T. 3'), 'en francés es «T. 3»');
+        verdadero(!str_contains($sin, 'Vol.') && !str_contains($sin, '<tspan'), 'sin volumen no se escribe nada');
     },
 
     'El logo va abajo del lomo ancho, y el motivo sube sobre él' => function (): void {

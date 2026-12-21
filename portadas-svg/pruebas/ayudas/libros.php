@@ -37,6 +37,16 @@ function svgDeEjemplo(array $cambios = [], string $pieza = 'portada', bool $traz
 }
 
 /**
+ * Cuántas veces sale `$aguja` en una pieza del libro de ejemplo.
+ *
+ * @param array<string, mixed> $cambios
+ */
+function ocurrenciasEnSvg(string $aguja, array $cambios = [], string $pieza = 'portada'): int
+{
+    return substr_count(svgDeEjemplo($cambios, $pieza), $aguja);
+}
+
+/**
  * Libro con todos los textos largos, para forzar los ajustes.
  *
  * @param array<string, mixed> $extra

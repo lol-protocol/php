@@ -163,6 +163,22 @@ Sobre 6 libros y 1.800 preguntas con respuesta (peso 0 = sin proximidad):
 
 Se eligió el peso 3. **En chino empeora** (300 preguntas con ruido: capítulo 1° 56 % → 48 %), porque los bigramas se solapan y el tramo no mide cercanía; por eso `AjustesDeBusqueda::largo` la apaga en chino y japonés (`proximidad: !$cjk`) y el chino queda como antes. En japonés no se midió: se apagó por la misma razón. Las preguntas se generan de una sola oración del libro, así que las palabras de la pregunta suelen estar juntas en su pasaje: con preguntas escritas por una persona la ganancia puede ser menor.
 
+## Realimentación de pseudo-relevancia (no ayudó)
+
+La idea: tomar los primeros pasajes de la búsqueda, sacar de ellos las palabras de más peso que la pregunta no traía y volver a buscar con la pregunta ampliada. Se probó en el primer paso del libro largo (el que elige el capítulo), sobre los mismos 6 libros y 1.800 preguntas con respuesta:
+
+| Pasajes usados | Palabras añadidas | Peso | cap 1° | cap 3° | clave |
+|---|---|---|---|---|---|
+| 0 (sin realimentación, hoy) | - | - | 80 % | 95 % | 78 % |
+| 1 | 3 | 0,2 | 80 % | 95 % | 79 % |
+| 3 | 5 | 0,5 | 78 % | 94 % | 77 % |
+| 3 | 10 | 0,3 | 79 % | 95 % | 77 % |
+| 5 | 5 | 0,5 | 79 % | 94 % | 77 % |
+| 3 | 5 | 1,0 | 77 % | 94 % | 76 % |
+| 3 (sin ruido) | 5 | 0,5 | 87 % contra 88 % sin realimentación | 98 % | 86 % |
+
+Con ruido, la única configuración que no baja es la más tímida (un pasaje, tres palabras, peso 0,2), y su ganancia (+8 de 1.800 preguntas en capítulo 1°) está dentro del ruido de la medición. Más realimentación empeora, y empeora más cuanto más pesa. Una razón probable: el primer resultado equivocado arrastra palabras del capítulo equivocado, y entonces la segunda búsqueda lo refuerza. **No se cambió el código.** Una advertencia: las preguntas generadas salen de una sola oración, así que la realimentación no tiene vocabulario nuevo que encontrar; con preguntas escritas por una persona, que suelen traer menos palabras del pasaje, podría comportarse distinto, y eso no se midió.
+
 ## Qué sigue
 
-Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura y la proximidad ya están; quedan la realimentación de pseudo-relevancia y el voto del capítulo (el umbral relativo para callar ya se probó y no ayuda; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura y la proximidad ya están; queda el voto del capítulo (la realimentación de pseudo-relevancia ya se probó y no ayuda) (el umbral relativo para callar ya se probó y no ayuda; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.

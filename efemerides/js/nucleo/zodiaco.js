@@ -48,8 +48,9 @@
    */
   function incertidumbre(cuerpo, jd) {
     var tabla = MODELO.incertidumbre_grados;
+    // hasOwnProperty: «constructor» o «toString» no son cuerpos aunque `por_cuerpo[cuerpo]` los encuentre en el prototipo.
+    if (!Object.prototype.hasOwnProperty.call(tabla.por_cuerpo, cuerpo)) throw new RangeError("cuerpo desconocido: '" + cuerpo + "'");
     var porTramo = tabla.por_cuerpo[cuerpo];
-    if (!porTramo) throw new RangeError("cuerpo desconocido: '" + cuerpo + "'");
     V.comprobarNumero(jd, 'jd');
     var anio = T.anioDecimal(jd);
     var limites = tabla.tramos_hasta_anio;

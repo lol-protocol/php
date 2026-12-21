@@ -49,6 +49,7 @@ final class TextoVisibleTest extends TestCase
             glob($raiz . '/views/*.php') ?: [],
             glob($raiz . '/views/*/*.php') ?: [],
             glob($raiz . '/src/{Nucleo,Http,Vista,Dominio,Consulta}/*.php', GLOB_BRACE) ?: [],
+            glob($raiz . '/src/Vista/funciones/*.php') ?: [],
             glob($raiz . '/src/Controllers/*.php') ?: [],
             glob($raiz . '/src/Operaciones/*.php') ?: [],
             glob($raiz . '/src/Repositories/*.php') ?: [],

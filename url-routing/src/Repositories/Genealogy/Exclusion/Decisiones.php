@@ -12,6 +12,27 @@ namespace App\Repositories\Genealogy\Exclusion;
 trait Decisiones
 {
     /**
+     * Like solicitar(), but only if the persona has no request open (pendiente or activa): false when she has. The check
+     * is the unique index of migration 018, not a read before the write, so two sends at once cannot both get in. A
+     * failure that is not that index (the persona has none open) is not hidden: it is thrown again.
+     *
+     * @throws \InvalidArgumentException before writing anything, when an argument is not valid
+     */
+    public function solicitarSiLibre(string $id, int $persona, string $solicitante, string $motivo, string $actor, ?int $ahora = null): bool
+    {
+        try {
+            $this->solicitar($id, $persona, $solicitante, $motivo, $actor, $ahora);
+
+            return true;
+        } catch (\PDOException $e) {
+            if ($this->abiertaPara($persona)) {
+                return false;
+            }
+            throw $e;
+        }
+    }
+
+    /**
      * pendiente -> activa, with the proof that was checked (what was seen, not a copy of the document). From this
      * moment the person is hidden. False when the request does not exist or is not pendiente.
      *

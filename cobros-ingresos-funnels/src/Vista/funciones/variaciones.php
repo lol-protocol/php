@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+// Los helpers de las vistas para las variaciones (vs. el periodo anterior) y los colores de las cohortes.
+
+/** % de cambio de anterior a actual, o null si no hay base para comparar. */
+function variacion_pct(float $actual, float $anterior): ?float
+{
+    if ($anterior <= 0.0) {
+        return null;
+    }
+    return ($actual - $anterior) / $anterior * 100;
+}
+
+/** @return array{0: string, 1: string} [fondo, texto] segun intensidad, para el heatmap de cohortes. */
+function color_celda_cohorte(float $pct): array
+{
+    return match (true) {
+        $pct <= 0 => ['var(--gridline)', 'var(--text-muted)'],
+        $pct < 25 => ['var(--seq-250)', 'var(--text-primary)'],
+        $pct < 50 => ['var(--seq-350)', '#fff'],
+        $pct < 75 => ['var(--seq-450)', '#fff'],
+        default => ['var(--seq-600)', '#fff'],
+    };
+}
+
+/**
+ * Badge de comparacion contra una base (periodo anterior, año anterior,
+ * etc.), coloreado segun si subir es bueno para esa metrica. $unidad va
+ * pegado al numero tal cual (ej. '%' sin espacio, ' pp' con espacio para
+ * puntos porcentuales).
+ */
+function insignia_de_variacion(?float $pct, bool $subirEsBueno = true, string $etiqueta = 'vs. período anterior', string $unidad = '%'): string
+{
+    if ($pct === null) {
+        return '<span class="delta">Sin datos para comparar (' . e($etiqueta) . ')</span>';
+    }
+    $bueno = $subirEsBueno ? $pct >= 0 : $pct <= 0;
+    $clase = $bueno ? 'good' : 'critical';
+    $signo = $pct >= 0 ? '+' : '';
+    return '<span class="delta ' . $clase . '">' . $signo . number_format($pct, 1) . $unidad . ' ' . e($etiqueta) . '</span>';
+}
