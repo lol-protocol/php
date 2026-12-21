@@ -15,6 +15,10 @@ use App\Support\Nucleo\Config;
  * Los comandos de bin/persona.php (lo que el sitio guarda de una persona, y borrarlo): la sintaxis está en el
  * comentario de ese script. Escribe en la salida y en STDERR como él y devuelve el código de salida:
  * 0 hecho, 1 no existe la persona o el pedido, 2 error de uso o base no lista.
+ *
+ * @deprecated desde el 21 dic 2026: bin/persona.php ya no la usa. Sus órdenes pasaron a src/Cli/Persona/ (Argumentos,
+ *             Consultar, Suprimir, Corregir y Entrega), un archivo por tema como PedidosRetiro, Respaldo y Solicitudes.
+ *             Se conserva como referencia, como pide CLAUDE.md para el código sin uso.
  */
 final class PersonaCli
 {
