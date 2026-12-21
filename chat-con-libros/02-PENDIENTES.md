@@ -5,7 +5,7 @@
 | 🔴 Alta | Probar el modo con IA contra la API real | Tu clave: `export ANTHROPIC_API_KEY=...` y `php bin/probar-ia.php` |
 | 🟢 Baja | Callar aún mejor cuando el libro no responde | Ya calla si el libro conoce menos del 40 % de las palabras (ver `docs/medicion.md`); una pregunta fuera de tema con la mitad de sus palabras en el libro («capital», «system») sigue sin callar. Haría falta otra señal
 | 🟡 Media | Votación de capítulo adaptativa | Probarla con `bin/generar-preguntas.php` y `bin/medir.php` antes de dejarla (la realimentación de pseudo-relevancia ya se probó y no ayudó: ver `docs/medicion.md`) |
-| 🟡 Media | BM25 | Poca esperanza: pesar los términos por capítulo no ayudó |
+
 | 🟡 Media | Probar en Ubuntu 24.04 y 26.04 (la CI no corre PHP 8.5, que traerá la 26.04) | Una máquina o contenedor con esas versiones |
 | 🟡 Media | Llenar `.env` y correr `despliegue/desplegar-vps.sh` | Usuario, host, puerto y ruta del VPS |
 | 🟡 Media | Leer PDF y DOCX | Hoy solo `.txt`, `.epub` y Project Gutenberg |

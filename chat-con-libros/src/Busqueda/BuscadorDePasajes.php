@@ -43,6 +43,8 @@ final class BuscadorDePasajes
         private readonly int $pasajesParaCapitulo,
         /** @param float $pesoProximidad en dos pasos: cuánto premia que las palabras de la pregunta estén juntas; 0 = no */
         private readonly float $pesoProximidad = 0.0,
+        /** @param bool $bm25 en dos pasos: los candidatos salen de BM25 (Indice::buscarBm25) y no del coseno */
+        private readonly bool $bm25 = false,
     ) {
     }
 
@@ -83,6 +85,9 @@ final class BuscadorDePasajes
         if ($mejores === [] || $mejores[0]['puntaje'] < $this->umbral) {
             return [];
         }
+        if ($this->bm25) {
+            $mejores = $this->indice->buscarBm25($terminos, max($this->pasajesParaCapitulo, self::CANDIDATOS));
+        }
         $mejores = $this->indice->reordenarPorCobertura($mejores, $terminos, self::PESO_COBERTURA);
         $mejores = array_slice($this->indice->reordenarPorProximidad($mejores, $terminos, $this->pesoProximidad), 0, $this->pasajesParaCapitulo);
         $porCapitulo = [];
@@ -92,7 +97,9 @@ final class BuscadorDePasajes
         }
         arsort($porCapitulo);
 
-        $porTexto = $this->indiceTexto?->buscar($terminos, count($this->unidades)) ?? [];
+        $porTexto = $this->bm25
+            ? ($this->indiceTexto?->buscarBm25($terminos, count($this->unidades)) ?? [])
+            : ($this->indiceTexto?->buscar($terminos, count($this->unidades)) ?? []);
         if ($this->indiceTexto !== null) {
             $corte = self::CANDIDATOS * 3;
             $porTexto = array_merge(
