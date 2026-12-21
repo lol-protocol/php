@@ -10,11 +10,14 @@ use App\Support\Datos\Database;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ConExclusiones;
 use Tests\Support\TestDatabases;
 
 /** Merges write, so each test gets its own seeded database. */
 class FusionRepositoryTest extends TestCase
 {
+    use ConExclusiones;
+
     private const JUAN = 6128473105;
     private const ELENA = 6128473107;
     private const CARLOS = 6128473108;
@@ -120,17 +123,6 @@ class FusionRepositoryTest extends TestCase
         } catch (\DomainException) {
             $this->assertSame($antes, (int)$db->fetchValue('SELECT COUNT(*) FROM personas'));
         }
-    }
-
-    private function excluir(Database $db, int $persona, string $estado): void
-    {
-        $prueba = in_array($estado, ['activa', 'revocada'], true) ? 'Cédula vista.' : null;
-        $razon = $estado === 'rechazada' ? 'otra' : null;
-        $db->execute(
-            'INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)'
-            . " VALUES (?, ?, 'persona', 'otro', ?, ?, ?, '2026-01-10 10:00:00', '2026-01-10 10:00:00')",
-            ["e-{$persona}-{$estado}", $persona, $prueba, $razon, $estado]
-        );
     }
 
     /** @return iterable<string, array{string, string, string}> quién tiene la exclusión (duplicado o vigente) y en qué estado */

@@ -43,7 +43,8 @@ final class RecordFinalizer
      */
     public function finalize(array $data, int $line, string $language): array
     {
-        if (!self::hasRequiredFields($data)) {
+        // hasRequiredFields() ya rechaza el null; las dos comparaciones le dicen a PHPStan que name y street son texto.
+        if (!self::hasRequiredFields($data) || $data['name'] === null || $data['street'] === null) {
             return ['error' => self::error($data, $line, $language, 'Missing required fields')];
         }
 
@@ -60,7 +61,7 @@ final class RecordFinalizer
     }
 
     /**
-     * @param RawEntry $data
+     * @param array{name: string, phone: string|null, street: string, type: string|null} $data
      * @return array{type: 'juridical', entity: JuridicalEntity}
      */
     private function business(array $data, int $line): array
@@ -77,7 +78,7 @@ final class RecordFinalizer
     }
 
     /**
-     * @param RawEntry $data
+     * @param array{name: string, phone: string|null, street: string, type: string|null} $data
      * @return array{type: 'natural', entity: PhoneDirectoryEntry}
      */
     private function person(array $data, int $line, string $language): array

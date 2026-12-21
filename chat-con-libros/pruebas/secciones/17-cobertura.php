@@ -43,3 +43,30 @@ comprobar('por proximidad, gana el pasaje con las palabras pegadas', $porProximi
 comprobar('un pasaje con una sola palabra de la pregunta conserva su puntaje', abs(array_column($porProximidad, 'puntaje', 'pasaje')[2] - array_column($porCosenoProx, 'puntaje', 'pasaje')[2]) < 1e-12);
 comprobar('con peso 0 no cambia nada', $indiceProx->reordenarPorProximidad($porCosenoProx, $consultaProx, 0.0) === $porCosenoProx);
 comprobar('una palabra repetida no cuenta como dos: el tramo es el de las palabras distintas', array_column((new Indice([['alfa', 'alfa', 'alfa', 'beta'], ['alfa', 'x', 'x', 'beta']]))->reordenarPorProximidad([['pasaje' => 0, 'puntaje' => 1.0], ['pasaje' => 1, 'puntaje' => 1.0]], $consultaProx, 1.0), 'pasaje') === [0, 1]);
+
+echo "Voto del capítulo (libro largo)\n";
+$pasajesVoto = [
+    ['alfa', 'x1'], ['alfa', 'y1'], ['alfa', 'z1'], ['alfa', 'w1'], // capítulo A: cuatro pasajes con una de las dos palabras
+    ['alfa', 'beta', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8'], // capítulo B: un solo pasaje, con las dos palabras
+    ['otro', 'tema'], ['mas', 'cosas'],
+];
+$unidadesVoto = [];
+foreach ($pasajesVoto as $i => $terminos) {
+    $unidadesVoto[] = ['capitulo' => $i < 4 ? 'A' : ($i === 4 ? 'B' : 'C'), 'texto' => implode(' ', $terminos)];
+}
+$indiceVoto = new Indice($pasajesVoto);
+$citasVoto = (new ChatLibros\Busqueda\BuscadorDePasajes($indiceVoto, $indiceVoto, $unidadesVoto, 0.1, 5))->buscar(['alfa', 'beta'], 2);
+comprobar('gana el capítulo del mejor pasaje, no el que reúne más pasajes (sumando, ganaría A)', ($citasVoto[0]['capitulo'] ?? '') === 'B' && ($citasVoto[1]['capitulo'] ?? '') === 'A', json_encode($citasVoto) ?: '');
+
+echo "BM25 (Indice::buscarBm25)\n";
+$indiceBm = new Indice([
+    ['alfa', 'alfa', 'alfa', 'alfa', 'alfa', 'x', 'y'],
+    ['alfa', 'beta', 'x', 'y'],
+    ['otro', 'distinto'],
+    ['alfa', 'beta', 'x', 'y', 'z', 'w', 'u', 'v', 'q', 'r', 's', 't'],
+]);
+$bm = $indiceBm->buscarBm25(['alfa', 'beta'], 10);
+comprobar('BM25 deja solo los pasajes con alguna palabra de la consulta', count($bm) === 3 && !in_array(2, array_column($bm, 'pasaje'), true), json_encode($bm) ?: '');
+comprobar('BM25 satura la frecuencia: el pasaje corto con las dos palabras le gana al que repite una cinco veces', $bm[0]['pasaje'] === 1, json_encode($bm) ?: '');
+comprobar('BM25 pesa la longitud: con las mismas palabras, el pasaje corto le gana al largo', array_search(1, array_column($bm, 'pasaje'), true) < array_search(3, array_column($bm, 'pasaje'), true));
+comprobar('BM25 sin palabras conocidas no da nada, y repetir la consulta no suma dos veces', $indiceBm->buscarBm25(['nada'], 5) === [] && $indiceBm->buscarBm25(['alfa', 'alfa'], 5) === $indiceBm->buscarBm25(['alfa'], 5));

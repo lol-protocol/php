@@ -1,4 +1,5 @@
 """Las bandas de distancia entre colores y la agrupación de formas por clave."""
+from md import exportables
 
 
 
@@ -47,5 +48,4 @@ def _clave_normalizada(fila):
     return fila[7]
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

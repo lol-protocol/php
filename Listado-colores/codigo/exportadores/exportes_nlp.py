@@ -1,6 +1,6 @@
 """Exportes para procesamiento del lenguaje: patrones de spaCy, léxico en Universal Dependencies y ejemplos CoNLL-U."""
 import re
-from md import orden_idiomas, tsv
+from md import exportables, orden_idiomas, tsv
 from exportes_colores import filas_gazetteer
 from exportes_jsonl import _json
 
@@ -87,5 +87,4 @@ def ejemplos_conllu(d):
     return "\n".join(bloques) + "\n"  # el último bloque también termina en línea vacía
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

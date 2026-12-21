@@ -66,4 +66,36 @@ class ExclusionAbiertaTest extends TestCase
         $this->assertTrue($repo->personaExiste(1_000_000_001));
         $this->assertFalse($repo->personaExiste(1_000_000_002));
     }
+
+    #[DataProvider('drivers')]
+    public function testTheBaseItselfAllowsOnlyOneOpenRequestPerPersona(string $driver): void
+    {
+        $db = TestDatabases::fresh($driver, 'genealogy');
+        $repo = new ExclusionRepository($db);
+        $persona = 1_000_000_001;
+
+        $this->assertTrue($repo->solicitarSiLibre('a', $persona, 'persona', 'otro', 'x'));
+        $this->assertFalse($repo->solicitarSiLibre('b', $persona, 'persona', 'otro', 'x'), 'waiting');
+        $this->assertNull($repo->find('b'), 'nothing of it was written, nor its event');
+        $this->assertSame(['solicitada'], array_column($repo->eventos('a'), 'tipo'));
+
+        $repo->verificar('a', 'visto', 'revisor');
+        $this->assertFalse($repo->solicitarSiLibre('c', $persona, 'persona', 'otro', 'x'), 'in force');
+
+        $repo->revocar('a', 'revisor');
+        $this->assertTrue($repo->solicitarSiLibre('d', $persona, 'persona', 'otro', 'x'), 'revoked: it may be asked again');
+        $repo->rechazar('d', 'otra', 'revisor');
+        $this->assertTrue($repo->solicitarSiLibre('e', $persona, 'persona', 'otro', 'x'), 'rejected: it may be asked again');
+        $this->assertTrue($repo->solicitarSiLibre('f', $persona + 1, 'persona', 'otro', 'x'), 'another persona');
+    }
+
+    #[DataProvider('drivers')]
+    public function testAnErrorThatIsNotTheIndexIsNotHidden(string $driver): void
+    {
+        $repo = new ExclusionRepository(TestDatabases::fresh($driver, 'genealogy'));
+        $repo->solicitar('a', 1_000_000_001, 'persona', 'otro', 'x');
+
+        $this->expectException(\PDOException::class);
+        $repo->solicitarSiLibre('a', 1_000_000_002, 'persona', 'otro', 'x'); // the same id: the primary key, and she has none open
+    }
 }

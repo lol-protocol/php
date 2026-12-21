@@ -6,6 +6,7 @@ namespace App\Repositories\Genealogy;
 
 use App\Repositories\Genealogy\Exclusion\Consultas;
 use App\Repositories\Genealogy\Exclusion\Decisiones;
+use App\Repositories\Genealogy\Exclusion\Historial;
 use App\Repositories\Genealogy\Exclusion\Validacion;
 use App\Repositories\Repository;
 
@@ -31,6 +32,7 @@ final class ExclusionRepository extends Repository
 {
     use Consultas;
     use Decisiones;
+    use Historial;
     use Validacion;
 
     /** Who is asking. */
@@ -57,6 +59,7 @@ final class ExclusionRepository extends Repository
      * (\PDOException) and writes nothing.
      *
      * @throws \InvalidArgumentException before writing anything, when an argument is not valid
+     * @throws \PDOException when the base refuses it: a repeated id, or the persona already has a request open (018)
      */
     public function solicitar(string $id, int $persona, string $solicitante, string $motivo, string $actor, ?int $ahora = null): void
     {

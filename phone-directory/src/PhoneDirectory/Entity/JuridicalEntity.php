@@ -7,17 +7,13 @@ use PhoneDirectory\Validation\InputValidator;
 class JuridicalEntity
 {
     use InputValidator;
+    use DirectoryRecord;
 
-    private int $id;
     private string $businessName;
     private ?string $legalName;
     private string $street;
-    private ?string $phoneNumber;
     private ?string $businessType;
-    private \DateTime $recordDate;
     private string $countryCode;
-    private ?string $sourceDirectoryId;
-    private ?int $sourceLine;
     private bool $markedPublishable = false;
 
     public function __construct(
@@ -46,17 +42,6 @@ class JuridicalEntity
         $this->sourceLine = $sourceLine;
     }
 
-    public function getId(): int
-    {
-        return $this->id;
-    }
-
-    public function setId(int $id): self
-    {
-        $this->id = $id;
-        return $this;
-    }
-
     public function getBusinessName(): string
     {
         return $this->businessName;
@@ -72,34 +57,14 @@ class JuridicalEntity
         return $this->street;
     }
 
-    public function getPhoneNumber(): ?string
-    {
-        return $this->phoneNumber;
-    }
-
     public function getBusinessType(): ?string
     {
         return $this->businessType;
     }
 
-    public function getRecordDate(): \DateTime
-    {
-        return $this->recordDate;
-    }
-
     public function getCountryCode(): string
     {
         return $this->countryCode;
-    }
-
-    public function getSourceDirectoryId(): ?string
-    {
-        return $this->sourceDirectoryId;
-    }
-
-    public function getSourceLine(): ?int
-    {
-        return $this->sourceLine;
     }
 
     /**

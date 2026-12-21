@@ -1,5 +1,6 @@
 """Los textos fijos de revisiones.md (encabezado, instrucciones y avisos) y las etiquetas del aviso de generar-tabla.py. @deprecated desde el 2026-11-12 (ver revision.py)."""
 from revision_datos import ALCANCES, VEREDICTOS
+from md import exportables
 
 ETIQUETAS_ATENCION = {"caducada": "caducada(s)", "ya_cambio": "con el dato ya cambiado", "sin_cambio": "corregida(s) sin cambio",
                       "conflicto": "en desacuerdo", "huerfana": "huérfana(s)"}
@@ -62,5 +63,4 @@ AVISOS = [
 ]
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

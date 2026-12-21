@@ -8,6 +8,7 @@ use DomainException;
 use PDO;
 use PersonasEspeciales\Estado;
 use PersonasEspeciales\Exclusion;
+use PersonasEspeciales\RegistroExclusiones;
 use PersonasEspeciales\RegistroPdo;
 use PersonasEspeciales\Motivo;
 use PersonasEspeciales\RazonRechazo;
@@ -20,12 +21,18 @@ final class RegistroPdoTest extends TestCase
 {
     use ConBaseLimpia;
     use ConSolicitudes;
+    use ConUnaAbiertaPorPersona;
 
     private RegistroPdo $registro;
 
     protected function setUp(): void
     {
         $this->registro = new RegistroPdo($this->pdo);
+    }
+
+    private function registroParaUnaAbierta(): RegistroExclusiones
+    {
+        return $this->registro;
     }
 
     public function testInsertarRechazaUnIdRepetidoYNoTocaLaOriginal(): void

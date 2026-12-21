@@ -701,7 +701,7 @@ src/
                       login (ver `_Garbage/README.md`).
   Operaciones/        lo que un controlador hace bajo candado y en una transacción:
                       registrar, editar y anular un pago (`RegistroDePago`, `EdicionDePago`,
-                      `AnulacionDePago`), editar y anular una boleta (`EdicionDeBoleta`,
+                      `AnulacionDePago`), dar de alta, editar y anular una boleta (`AltaDeBoleta`, `EdicionDeBoleta`,
                       `AnulacionDeBoleta`, con su nota de crédito), dar de alta a un cliente y corregir su rango
                       (`AltaDeCliente`, `CorreccionDeRango`). El controlador lee la
                       petición y muestra el resultado; cada operación devuelve el mensaje
@@ -717,8 +717,10 @@ src/
                       CobranzaRepository (esa cartera por cliente),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento),
                       HistorialDeTasasRepository (el historial de las tasas de cambio) y
-                      AnonimizacionRepository (anonimizar a un cliente y deshacerlo; la auditoría de lo
+                      AnonimizacionRepository (anonimizar a un cliente y anotarlo; la auditoría de lo
                       que se le cargó la saca y la devuelve AuditoriaAnonimizada),
+                      RestauracionDeCliente (deshacerlo dentro del plazo) y PurgaDeAnonimizados
+                      (borrar los originales vencidos y contarlos),
                       FunnelRepository (conversión por etapa, canal, país, género y edad;
                       sus ingresos por canal y sus cohortes los calculan IngresosPorCanal y
                       CohortesDeConversion, que él expone) y
@@ -746,6 +748,8 @@ src/
   Tasas/                las tasas de cambio reales: RespuestaDeTasas lee el JSON
                         de una fuente, DescargaDeTasas lo baja (solo https, sin
                         redirecciones) y ActualizadorDeTasas valida y guarda (con
+                        ComprobacionDeLaFuente, que mira que la fuente alcance, TasaPropuesta, que
+                        compara cada tasa con la actual, AuditoriaDeTasas, el texto de la auditoría,
                         MonedasReemplazadas, que deriva las monedas que otra reemplazó, y
                         ReexpresionDeTasas, que vuelve a expresar con la primera tasa real las
                         filas grabadas con la de ejemplo);
@@ -804,9 +808,11 @@ src/
                         (views/_avisos.php): los avisos de filtro y la
                         confirmación de lo que acaba de hacerse, que llega por
                         la redirección (?creada=ID, ?creado=ID...), testeado
-  Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas,
-                        entre ellos e(), la única forma de escapar HTML en una vista:
-                        EscapadoDeLasVistasTest falla si vuelve htmlspecialchars())
+  Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
+                        e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
+                        falla si vuelve htmlspecialchars()—, tarjeta_kpi() y etiqueta_de_mes();
+                        el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
+                        enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
                         la coma flotante, y el monto de un texto de formulario

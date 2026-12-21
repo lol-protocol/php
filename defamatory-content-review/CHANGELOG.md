@@ -4,6 +4,8 @@
 
 ### Añadido
 
+- **`00-LEEME.md` y `02-PENDIENTES.md`**: la guía corta con emojis (probar, usar el endpoint, camino de Windows al VPS por
+  `vps-setup/`) y la lista de lo que queda, por prioridad. Sólo recogen lo que ya dicen el README, el CHANGELOG y `vps-setup/`.
 - **`topicsOnly` en `ChatLineReviewer::create()` y `TextMarks::of()`:** con `true` solo se aplican las listas de la
   carpeta de temas pedida (p. ej. `bio-topics`), sin repetir el diccionario de insultos, las letras enmascaradas ni
   los datos personales. Es para quien ya revisó el mismo texto en modo normal y suma `bio-topics`: en una biografía

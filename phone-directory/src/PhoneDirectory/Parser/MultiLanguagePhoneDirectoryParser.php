@@ -3,10 +3,8 @@
 namespace PhoneDirectory\Parser;
 
 use PhoneDirectory\Validation\InputValidator;
-use PhoneDirectory\Exception\InvalidLanguageException;
 use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\Entity\PersonName;
 
 /**
  * @phpstan-type RawEntry array{name: string|null, phone: string|null, street: string|null, type: string|null}
@@ -20,6 +18,8 @@ class MultiLanguagePhoneDirectoryParser
     use InputValidator;
     use ParserSource;
     use BatchedEntries;
+    use LanguageParsing;
+    use RecordStreaming;
     private const SUPPORTED_LANGUAGES = StreetRules::SUPPORTED_LANGUAGES;
 
     private LanguageDetector $languages;
@@ -30,7 +30,6 @@ class MultiLanguagePhoneDirectoryParser
     private array $entries = [];
     /** @var list<ParseError> */
     private array $parseErrors = [];
-
 
     /**
      * @param string $countryCode Two-letter ISO 3166-1 alpha-2 country code
@@ -47,216 +46,6 @@ class MultiLanguagePhoneDirectoryParser
         $this->languages = new LanguageDetector();
         $this->businessTypes = new BusinessTypeDetector();
         $this->records = new RecordFinalizer($this->countryCode, $this->sourceDirectoryId, $this->businessTypes);
-    }
-
-    /** @return list<ParsedEntry> */
-    public function parseFile(string $filePath, ?string $language = null): array
-    {
-        if (!file_exists($filePath)) {
-            throw new \RuntimeException("File not found: {$filePath}");
-        }
-
-        // Two streaming passes (detect, then parse) instead of holding the whole file in memory.
-        $language ??= $this->languages->detect(LineReader::read($filePath));
-
-        return $this->parseLines(LineReader::read($filePath), $language);
-    }
-
-    /**
-     * Parse a file and hand its entries over $batchSize at a time, without ever holding the whole file's
-     * entries: memory stays flat however large the directory is (parseFile() keeps every entry, about 1.8 KB each).
-     *
-     * The file, the batch size and the language are checked when this is called, not when the first batch is read.
-     * While the batches are read, getErrors() grows and getDetectedLanguage() is set; getEntries() stays empty,
-     * because an entry that has been handed over is not kept.
-     *
-     * @return \Generator<int, list<ParsedEntry>> Batches of up to $batchSize entries, in file order
-     * @throws \RuntimeException If the file does not exist
-     * @throws \InvalidArgumentException If $batchSize is below 1 or the language is unsupported
-     */
-    public function parseFileInBatches(string $filePath, int $batchSize = 1000, ?string $language = null): \Generator
-    {
-        self::assertBatchSize($batchSize);
-        if (!file_exists($filePath)) {
-            throw new \RuntimeException("File not found: {$filePath}");
-        }
-
-        $language ??= $this->languages->detect(LineReader::read($filePath));
-        $this->assertSupported($language);
-
-        return self::inBatches($this->streamLines(LineReader::read($filePath), $language), $batchSize);
-    }
-
-    /**
-     * Parse phone directory content and extract entries
-     *
-     * @param string $content The raw directory content to parse
-     * @param string|null $language Language code (es, en, fr, pt, de, it). Auto-detected if null.
-     * @return list<ParsedEntry> Parsed entries, each with 'type' => 'natural'|'juridical' and its 'entity'
-     * @throws \InvalidArgumentException If language is unsupported
-     */
-    public function parseContent(string $content, ?string $language = null): array
-    {
-        $language ??= $this->languages->detect([$content]);
-
-        return $this->parseLines(explode("\n", $content), $language);
-    }
-
-    /**
-     * @param iterable<string> $lines
-     * @return list<ParsedEntry>
-     */
-    private function parseLines(iterable $lines, string $language): array
-    {
-        $this->assertSupported($language);
-
-        $all = [];
-        foreach ($this->streamLines($lines, $language) as $entry) {
-            $all[] = $entry;
-        }
-
-        return $this->entries = $all;
-    }
-
-    private function assertSupported(string $language): void
-    {
-        if (!in_array($language, self::SUPPORTED_LANGUAGES, true)) {
-            throw new InvalidLanguageException("Unsupported language: {$language}. Supported languages: " . implode(', ', self::SUPPORTED_LANGUAGES));
-        }
-    }
-
-    /**
-     * The entries finalizeEntry() has produced since the last call, handed over: this parser no longer keeps them.
-     *
-     * @return \Generator<int, ParsedEntry>
-     */
-    private function entriesSoFar(): \Generator
-    {
-        $taken = $this->entries;
-        $this->entries = [];
-
-        foreach ($taken as $entry) {
-            yield $entry;
-        }
-    }
-
-    /**
-     * Reads the lines and yields each entry as soon as its record is complete.
-     *
-     * @param iterable<string> $lines
-     * @return \Generator<int, ParsedEntry>
-     */
-    private function streamLines(iterable $lines, string $language): \Generator
-    {
-        $this->entries = [];
-        $this->parseErrors = [];
-
-        $this->assertSupported($language);
-
-        $this->detectedLanguage = $language;
-        $phoneRegex = PhonePattern::regexFor($language);
-
-        $buffer = [];
-        $bufferStart = 0;
-        $lineNumber = 0;
-
-        foreach ($lines as $line) {
-            $lineNumber++;
-            $trimmed = trim($line);
-
-            if ($trimmed === '' || preg_match('/^(?:[-=_*]\s*){2,}$/', $trimmed)) {
-                if (!empty($buffer)) {
-                    $this->processBuffer($buffer, $bufferStart, $language, $phoneRegex);
-                    $buffer = [];
-                    yield from $this->entriesSoFar();
-                }
-                continue;
-            }
-
-            $single = $this->singleLineRecord($trimmed, $language);
-            if ($single !== null) {
-                if (!empty($buffer)) {
-                    $this->processBuffer($buffer, $bufferStart, $language, $phoneRegex);
-                    $buffer = [];
-                }
-                $this->finalizeEntry(
-                    ['name' => $single['name'], 'phone' => $single['phone'], 'street' => $single['street'], 'type' => $this->businessTypes->ofName($single['name'], $language)],
-                    $lineNumber,
-                    $language
-                );
-                yield from $this->entriesSoFar();
-                continue;
-            }
-
-            if ($buffer === []) {
-                $bufferStart = $lineNumber;
-            }
-            $buffer[] = $trimmed;
-        }
-
-        if (!empty($buffer)) {
-            $this->processBuffer($buffer, $bufferStart, $language, $phoneRegex);
-        }
-
-        yield from $this->entriesSoFar();
-    }
-
-    /**
-     * The record a line holds on its own, or null when it is only one field of a multi-line block.
-     *
-     * @return array{name: string, phone: string|null, street: string}|null
-     */
-    private function singleLineRecord(string $trimmed, string $language): ?array
-    {
-        // Most historical directories print one full record per line rather than one field per
-        // line; this is tried before falling back to the original multi-line block assumption.
-        // Invalid UTF-8 would crash the splitter's /u regex; such lines fall through to the block
-        // path, where finalizeEntry() reports the record as a parse error.
-        if (!mb_check_encoding($trimmed, 'UTF-8')) {
-            return null;
-        }
-
-        return SingleLineEntrySplitter::split(
-            $trimmed,
-            // Only a street word, as PhoneDirectoryParser does: the number-first fallback alone would
-            // turn "Restaurante 3 Hermanos" or "Apt 4 Building 7" into a record of their own.
-            fn($street) => StreetRules::hasStreetWord($street, $language),
-            PersonName::LANGUAGE_SURNAME_COUNT[$language] ?? 1,
-            $language,
-            in_array($language, StreetRules::NUMBER_LAST_LANGUAGES, true) ? fn($beforeNumber) => StreetRules::streetWordOffset($beforeNumber, $language) : null
-        );
-    }
-
-    /** @param list<string> $lines */
-    private function processBuffer(array $lines, int $startLine, string $language, string $phoneRegex): void
-    {
-        $records = BlockReader::read($lines, fn($line) => LineFacts::of($line, $language, $phoneRegex));
-        foreach ($records as $record) {
-            // Only the name and the notes can say it is a business: "12 Bank Street" or "Calle del Banco 4"
-            // say where someone lives, not what they are.
-            $type = $record['name'] !== null ? $this->businessTypes->ofName($record['name'], $language) : null;
-            foreach ($record['notes'] as $note) {
-                $type ??= $this->businessTypes->extract($note, $language);
-            }
-
-            $this->finalizeEntry(
-                ['name' => $record['name'], 'phone' => $record['phone'], 'street' => $record['street'], 'type' => $type],
-                $startLine + $record['offset'],
-                $language
-            );
-        }
-    }
-
-    /** @param RawEntry $data */
-    private function finalizeEntry(array $data, int $startLine, string $language): void
-    {
-        $result = $this->records->finalize($data, $startLine, $language);
-
-        if (isset($result['entry'])) {
-            $this->entries[] = $result['entry'];
-        } else {
-            $this->parseErrors[] = $result['error'];
-        }
     }
 
     /** @return list<ParsedEntry> */

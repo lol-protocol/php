@@ -1,5 +1,6 @@
 """Los exportes de máquina y las entradas del manifiesto que arma construccion.py."""
 import exportes
+from md import relativa
 
 
 def exportes_de_maquina(datos):
@@ -15,8 +16,8 @@ def entradas_del_manifiesto(rutas, leidos, completa_texto, maquina):
     base = rutas["CARPETA"]
     fuentes = (("ANOTADA", "anotada"), ("SIGNIFICADOS", "traducidos"), ("LEXICO", "lexico"), ("EVIDENCIA", "evidencia"),
                ("CULTURALES", "culturales"), ("CATEGORIAS", "gramaticales"), ("REFERENCIAS", "referencias"))
-    entradas = [(rutas[ruta].relative_to(base).as_posix(), len(leidos[clave]), rutas[ruta].read_text(encoding="utf-8"), None) for ruta, clave in fuentes]
-    entradas.append((rutas["COMPLETA"].relative_to(base).as_posix(), len(leidos["completa"]), completa_texto, None))
+    entradas = [(relativa(rutas[ruta], base), len(leidos[clave]), rutas[ruta].read_text(encoding="utf-8"), None) for ruta, clave in fuentes]
+    entradas.append((relativa(rutas["COMPLETA"], base), len(leidos["completa"]), completa_texto, None))
     jsonl, tsv, lexico_ud = maquina["jsonl"], maquina["tsv"], maquina["lexico_ud"]
     exportados = [("exportes/colores.jsonl", jsonl.count("\n"), jsonl, None),
                   ("exportes/gazetteer.tsv", tsv.count("\n") - 1, tsv, exportes.COLUMNAS_GAZETTEER)]

@@ -38,6 +38,8 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
  */
 final class Privacy
 {
+    use PrivacyFilters;
+    use PrivacyCatalog;
     /** Someone born less than this many years ago may still be alive. */
     public const LIVING_YEARS = 110;
 
@@ -86,30 +88,6 @@ final class Privacy
     }
 
     /**
-     * The catalog's directories too recent to show, so a database can leave their rows out in SQL instead of
-     * fetching them to drop them here. Empty for the owner. Ids outside the catalog are not in it: their
-     * year comes from the id itself (PhoneDirectoryCatalog::yearOfDirectory), and mayBeAlive() still decides.
-     *
-     * @return list<string>
-     */
-    public function hiddenCatalogDirectories(): array
-    {
-        return $this->catalogDirectories(fn(int $year, int $latest) => $year > $latest);
-    }
-
-    /**
-     * The catalog's directories old enough to show: the entries in them are not someone who may be alive.
-     * Empty for the owner. Anything else (a too-recent directory, none, an id outside the catalog) counts as
-     * possibly alive when a database looks for relatives of a person recorded as dead.
-     *
-     * @return list<string>
-     */
-    public function shownCatalogDirectories(): array
-    {
-        return $this->catalogDirectories(fn(int $year, int $latest) => $year <= $latest);
-    }
-
-    /**
      * Whether the entry is shown only because a death was recorded: its directory is too recent (or has no
      * year), so without the mark it would be hidden. An entry from an old directory is shown anyway, and a
      * relative with the same phone number in a later edition changes nothing about it.
@@ -154,75 +132,4 @@ final class Privacy
         return $this->tooRecent($business->getSourceDirectoryId(), $latest);
     }
 
-    /**
-     * The businesses that may be shown, in their order.
-     *
-     * @param iterable<JuridicalEntity> $businesses
-     * @return list<JuridicalEntity>
-     */
-    public function filterBusinesses(iterable $businesses): array
-    {
-        $shown = [];
-        foreach ($businesses as $business) {
-            if (!$this->mayNameALivingPerson($business)) {
-                $shown[] = $business;
-            }
-        }
-
-        return $shown;
-    }
-
-    public function allows(PhoneDirectoryEntry $entry): bool
-    {
-        return !$this->mayBeAlive($entry);
-    }
-
-    /**
-     * The entries that may be shown, in their order.
-     *
-     * @param iterable<PhoneDirectoryEntry> $entries
-     * @return list<PhoneDirectoryEntry>
-     */
-    public function filter(iterable $entries): array
-    {
-        $shown = [];
-        foreach ($entries as $entry) {
-            if ($this->allows($entry)) {
-                $shown[] = $entry;
-            }
-        }
-
-        return $shown;
-    }
-
-    /** Whether the directory is too recent to show, or has no known year. */
-    private function tooRecent(?string $directoryId, int $latest): bool
-    {
-        $year = $this->catalog->yearOfDirectory($directoryId);
-
-        return $year === null || $year > $latest;
-    }
-
-    /**
-     * The catalog's directory ids whose year satisfies $test(year, latestPublishableYear); none for the owner.
-     *
-     * @param callable(int, int): bool $test
-     * @return list<string>
-     */
-    private function catalogDirectories(callable $test): array
-    {
-        $latest = $this->latestPublishableYear;
-        if ($latest === null) {
-            return [];
-        }
-
-        $ids = [];
-        foreach ($this->catalog->getAll() as $id => $directory) {
-            if ($test($directory['year'], $latest)) {
-                $ids[] = $id;
-            }
-        }
-
-        return $ids;
-    }
 }

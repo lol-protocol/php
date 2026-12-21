@@ -1,5 +1,5 @@
 """El informe revisiones.md y el aviso de las revisiones que atender. @deprecated desde el 2026-11-12 (la revisión por hablantes nativos no se mantiene; ver revision.py)."""
-from md import celda, orden_idiomas
+from md import celda, exportables, orden_idiomas
 from revision_datos import ALCANCES, VEREDICTOS
 from revision_texto import AVISOS, ETIQUETAS_ATENCION, como_revisar, encabezado
 from revision_validar import _lugar, situacion
@@ -89,5 +89,4 @@ def informe(filas, universo_revisable, idiomas, huellas_actuales):
     return "\n".join(partes)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

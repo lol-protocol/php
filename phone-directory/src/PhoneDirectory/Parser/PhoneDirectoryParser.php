@@ -15,6 +15,8 @@ class PhoneDirectoryParser
     use InputValidator;
     use ParserSource;
     use BatchedEntries;
+    use SingleLanguageParsing;
+    use SingleLanguageStreaming;
 
     /** @var list<PhoneDirectoryEntry> */
     private array $entries = [];
@@ -49,207 +51,6 @@ class PhoneDirectoryParser
     }
 
     /** @return list<PhoneDirectoryEntry> */
-    public function parseFile(string $filePath): array
-    {
-        if (!file_exists($filePath)) {
-            throw new \RuntimeException("File not found: {$filePath}");
-        }
-
-        if (!is_readable($filePath)) {
-            throw new \RuntimeException("File is not readable: {$filePath}");
-        }
-
-        $this->entries = [];
-        $this->parseErrors = [];
-
-        return $this->parseLines(LineReader::read($filePath));
-    }
-
-    /**
-     * Parse a file and hand its entries over $batchSize at a time, keeping none: memory stays flat however large the
-     * file is (parseFile() keeps every entry). Unlike parseFile() it does not clear what was parsed before, and
-     * getEntries() does not hold what was handed over; getErrors() grows as the batches are read.
-     *
-     * The file and the batch size are checked when this is called, not when the first batch is read.
-     *
-     * @return \Generator<int, list<PhoneDirectoryEntry>> Batches of up to $batchSize entries, in file order
-     * @throws \RuntimeException If the file does not exist or is not readable
-     * @throws \InvalidArgumentException If $batchSize is below 1
-     */
-    public function parseFileInBatches(string $filePath, int $batchSize = 1000): \Generator
-    {
-        self::assertBatchSize($batchSize);
-        if (!file_exists($filePath)) {
-            throw new \RuntimeException("File not found: {$filePath}");
-        }
-        if (!is_readable($filePath)) {
-            throw new \RuntimeException("File is not readable: {$filePath}");
-        }
-
-        return self::inBatches($this->streamLines(LineReader::read($filePath)), $batchSize);
-    }
-
-    /** @return list<PhoneDirectoryEntry> */
-    public function parseContent(string $content): array
-    {
-        $this->entries = [];
-        $this->parseErrors = [];
-
-        return $this->parseLines(explode("\n", $content));
-    }
-
-    /**
-     * @param iterable<string> $lines
-     * @return list<PhoneDirectoryEntry>
-     */
-    private function parseLines(iterable $lines): array
-    {
-        foreach ($this->streamLines($lines) as $entry) {
-            $this->entries[] = $entry;
-        }
-
-        return $this->entries;
-    }
-
-    /**
-     * Reads the lines and yields each entry as soon as its record is complete.
-     *
-     * @param iterable<string> $lines
-     * @return \Generator<int, PhoneDirectoryEntry>
-     */
-    private function streamLines(iterable $lines): \Generator
-    {
-        $buffer = [];
-        $bufferStart = 0;
-        $lineNumber = 0;
-
-        foreach ($lines as $line) {
-            $lineNumber++;
-            $trimmed = trim($line);
-
-            $patterns = $this->getPatterns();
-            if ($trimmed === '' || preg_match($patterns['line_separator'], $trimmed)) {
-                if (!empty($buffer)) {
-                    $this->processBuffer($buffer, $bufferStart);
-                    $buffer = [];
-                    yield from $this->entriesSoFar();
-                }
-                continue;
-            }
-
-            // Most historical directories print one full record per line rather than one field per
-            // line; try that shape before falling back to the original multi-line block assumption.
-            // Invalid UTF-8 would crash the splitter's /u regex; such lines fall through to the block
-            // path, where finalizeEntry() reports the record as a parse error.
-            $single = mb_check_encoding($trimmed, 'UTF-8')
-                ? SingleLineEntrySplitter::split($trimmed, fn($street) => StreetRules::hasStreetWord($street, 'en'), 1)
-                : null;
-            if ($single !== null) {
-                if (!empty($buffer)) {
-                    $this->processBuffer($buffer, $bufferStart);
-                    $buffer = [];
-                }
-                $this->finalizeEntry($single, $lineNumber);
-                yield from $this->entriesSoFar();
-                continue;
-            }
-
-            if ($buffer === []) {
-                $bufferStart = $lineNumber;
-            }
-            $buffer[] = $trimmed;
-        }
-
-        if (!empty($buffer)) {
-            $this->processBuffer($buffer, $bufferStart);
-        }
-
-        yield from $this->entriesSoFar();
-    }
-
-    /**
-     * The entries finalizeEntry() has produced since the last call, handed over.
-     *
-     * @return \Generator<int, PhoneDirectoryEntry>
-     */
-    private function entriesSoFar(): \Generator
-    {
-        $taken = $this->pending;
-        $this->pending = [];
-
-        foreach ($taken as $entry) {
-            yield $entry;
-        }
-    }
-
-    /** @param list<string> $lines */
-    private function processBuffer(array $lines, int $startLine): void
-    {
-        $phonePattern = $this->getPatterns()['phone_pattern'];
-        foreach (BlockReader::read($lines, fn($line) => LineFacts::of($line, 'en', $phonePattern)) as $record) {
-            $this->finalizeEntry(
-                ['name' => $record['name'], 'phone' => $record['phone'], 'street' => $record['street']],
-                $startLine + $record['offset']
-            );
-        }
-    }
-
-    /** @param RawEntry $data */
-    private function finalizeEntry(array $data, int $startLine): void
-    {
-        if (!$this->validateEntry($data)) {
-            $this->parseErrors[] = [
-                'line' => $startLine,
-                'reason' => 'Missing required fields (name and street)',
-                'data' => $data,
-            ];
-            return;
-        }
-
-        // Rejected here so one badly-encoded line becomes a parse error instead of aborting a whole batch insert.
-        foreach ($data as $value) {
-            if (is_string($value) && !mb_check_encoding($value, 'UTF-8')) {
-                $this->parseErrors[] = [
-                    'line' => $startLine,
-                    'reason' => 'Invalid UTF-8 encoding',
-                    'data' => $data,
-                ];
-                return;
-            }
-        }
-
-        try {
-            $entry = new PhoneDirectoryEntry(
-                fullName: $data['name'],
-                countryCode: $this->countryCode,
-                street: $data['street'],
-                phoneNumber: $data['phone'] ?? null,
-                sourceDirectoryId: $this->sourceDirectoryId,
-                sourceLine: $startLine
-            );
-            $this->pending[] = $entry;
-        } catch (\Throwable $e) {
-            $this->parseErrors[] = [
-                'line' => $startLine,
-                'reason' => $e->getMessage(),
-                'data' => $data,
-            ];
-        }
-    }
-
-    /**
-     * $afterName: the record's name has been read, so a dwelling line ("Apt 4 Building 7") also counts.
-     *
-     * @deprecated since 2026-11: BlockReader reads the street from LineFacts, which asks StreetRules directly.
-     *             Kept, not deleted, by the repository's rule on unused code (CLAUDE.md).
-     */
-    // @phpstan-ignore method.unused
-    private function extractStreet(string $line, bool $afterName = false): ?string
-    {
-        return StreetRules::strong($line, 'en') ?? ($afterName ? StreetRules::afterName($line, 'en') : null);
-    }
-
-    /** @return list<PhoneDirectoryEntry> */
     public function getEntries(): array
     {
         return $this->entries;
@@ -276,5 +77,17 @@ class PhoneDirectoryParser
         $this->pending = [];
         $this->entries = [];
         $this->parseErrors = [];
+    }
+
+    /**
+     * $afterName: the record's name has been read, so a dwelling line ("Apt 4 Building 7") also counts.
+     *
+     * @deprecated since 2026-11: BlockReader reads the street from LineFacts, which asks StreetRules directly.
+     *             Kept, not deleted, by the repository's rule on unused code (CLAUDE.md).
+     */
+    // @phpstan-ignore method.unused
+    private function extractStreet(string $line, bool $afterName = false): ?string
+    {
+        return StreetRules::strong($line, 'en') ?? ($afterName ? StreetRules::afterName($line, 'en') : null);
     }
 }
