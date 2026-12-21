@@ -13,6 +13,7 @@ use App\Consulta\Filtros;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
 use App\Repositories\AuditoriaRepository;
+use App\Repositories\ListadoDeNotas;
 use App\Repositories\NotaCreditoRepository;
 use App\Vista\View;
 use InvalidArgumentException;
@@ -33,7 +34,7 @@ final class NotasCreditoController
         }
 
         $repo = new NotaCreditoRepository();
-        $listado = $repo->listado($estado, Paginacion::pagina());
+        $listado = (new ListadoDeNotas())->listado($estado, Paginacion::pagina());
 
         View::render('notas/listado', [
             'avisos' => $avisos,
@@ -59,7 +60,7 @@ final class NotasCreditoController
         Descarga::csv(
             CsvDeNotasDeCredito::NOMBRE,
             CsvDeNotasDeCredito::CABECERA,
-            CsvDeNotasDeCredito::filas((new NotaCreditoRepository())->exportar($estado))
+            CsvDeNotasDeCredito::filas((new ListadoDeNotas())->exportar($estado))
         );
     }
 

@@ -98,3 +98,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 ## Partir la prueba más larga (19-dic-2026)
 - ♻️ `tests/Http/AltasEdicionesYAnulacionesTest.php` (1.206 líneas, 33 pruebas) se parte por tema en cinco clases: `AltasEnviosRepetidosTest`, `AltasMontosTest`, `AltasClientesTest`, `AltasPagosYBoletasTest` y `AltasAuditoriaYConfirmacionesTest`. Lo que compartían (el cliente 1 del seed y las boletas y pagos de prueba que se borran al terminar) va a `AltasTestCase`, que extiende `HttpTestCase`.
 - 🧪 Las mismas 1012 pruebas y las mismas 33 de este archivo antes y después; PHPStan sin errores.
+
+## Sexta pasada (21-dic-2026): archivos de más de 100 líneas
+- ♻️ `NotaCreditoRepository` (238 → 174): el listado de la pantalla y su exportación pasan a `ListadoDeNotas` (88), que arma la
+	consulta una sola vez para los dos. Mismas consultas y mismas cifras; cambian los nombres de clase en `NotasCreditoController` y
+	las pruebas.
