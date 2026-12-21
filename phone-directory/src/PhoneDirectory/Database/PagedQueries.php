@@ -2,7 +2,6 @@
 
 namespace PhoneDirectory\Database;
 
-use PhoneDirectory\DatabaseConstants;
 
 /**
  * One page of a query, for EntityPDODatabase: paging that never leaves a page short because of rows a reader may not see.
@@ -36,7 +35,6 @@ trait PagedQueries
             throw new \InvalidArgumentException("The offset must not be negative, not {$offset}");
         }
 
-        $this->ensureConnection();
         $sql = 'SELECT * FROM ' . $this->getTableName() . " WHERE ({$where}) ORDER BY {$orderBy}, id";
 
         if ($limit === null) {

@@ -8,14 +8,13 @@ namespace PhoneDirectory\Entity;
  */
 class PhoneDirectoryEntry
 {
-    private int $id;
+    use DirectoryRecord;
+    use EntryAddressDelegates;
+    use EntryNameDelegates;
+
     private PersonName $personName;
     private GeoLocation $geoLocation;
-    private ?string $phoneNumber;
-    private \DateTime $recordDate;
-    private ?string $sourceDirectoryId;
     private string $rawName;
-    private ?int $sourceLine;
     private ?int $deceasedYear = null;
 
     /**
@@ -65,25 +64,9 @@ class PhoneDirectoryEntry
         $this->sourceDirectoryId = $sourceDirectoryId;
     }
 
-    public function getId(): int
-    {
-        return $this->id;
-    }
-
-    public function setId(int $id): self
-    {
-        $this->id = $id;
-        return $this;
-    }
-
     public function getPersonName(): PersonName
     {
         return $this->personName;
-    }
-
-    public function getFullName(): string
-    {
-        return $this->personName->getFullName();
     }
 
     public function getRawName(): string
@@ -94,82 +77,6 @@ class PhoneDirectoryEntry
     public function getLanguage(): ?string
     {
         return $this->personName->getLanguage();
-    }
-
-    public function getFormattedName(): string
-    {
-        return $this->personName->getFormattedName();
-    }
-
-    public function getTitle(): ?string
-    {
-        return $this->personName->getTitle();
-    }
-
-    public function getFirstName(): string
-    {
-        return $this->personName->getFirstName();
-    }
-
-    /** @return list<string> */
-    public function getLastNames(): array
-    {
-        return $this->personName->getLastNames();
-    }
-
-    public function getPrimaryLastName(): string
-    {
-        return $this->personName->getPrimaryLastName();
-    }
-
-    public function getGeoLocation(): GeoLocation
-    {
-        return $this->geoLocation;
-    }
-
-    public function getCountryCode(): string
-    {
-        return $this->geoLocation->getCountryCode();
-    }
-
-    public function getZone(): ?string
-    {
-        return $this->geoLocation->getZone();
-    }
-
-    public function getCity(): ?string
-    {
-        return $this->geoLocation->getCity();
-    }
-
-    public function getStreet(): string
-    {
-        return $this->geoLocation->getStreet();
-    }
-
-    public function getFullAddress(): string
-    {
-        return $this->geoLocation->getFullAddress();
-    }
-
-    public function getPhoneNumber(): ?string
-    {
-        return $this->phoneNumber;
-    }
-
-    public function getRecordDate(): \DateTime
-    {
-        return $this->recordDate;
-    }
-
-    public function getSourceDirectoryId(): ?string
-    {
-        return $this->sourceDirectoryId;
-    }
-
-    public function getSourceLine(): ?int
-    {
-        return $this->sourceLine;
     }
 
     /** The year this person is known to have died, or null when nobody has said so (see PhoneDirectoryPDODatabase::markDeceased()). */

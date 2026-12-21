@@ -68,19 +68,7 @@ final class StreetRules
             return false;
         }
 
-        if (preg_match('/\d/', $line) === 1) {
-            return true;
-        }
-
-        foreach ($matches[0] as [, $offset]) {
-            $before = substr($line, 0, $offset);
-            // Not first, and not inside a bracket either: "John (Dr.)" is a title after a name, not a street.
-            if (trim($before) !== '' && preg_match('/[(\[]$/', $before) !== 1) {
-                return true;
-            }
-        }
-
-        return false;
+        return AbbreviationStreets::counts($line, $matches[0]);
     }
 
     /** The line, when it is a street with a street word or a house number first; null otherwise. */
