@@ -13,6 +13,7 @@ use PortadasSvg\Dibujo\Rasgos\Imagenes;
 use PortadasSvg\Dibujo\Rasgos\Lomo;
 use PortadasSvg\Dibujo\Rasgos\Paletas;
 use PortadasSvg\Dibujo\Rasgos\Parrafos;
+use PortadasSvg\Dibujo\Rasgos\PieDeLaContratapa;
 use PortadasSvg\Dibujo\Rasgos\Rotulos;
 use PortadasSvg\Dibujo\Rasgos\Solapas;
 use PortadasSvg\Dibujo\Rasgos\Titulos;
@@ -36,17 +37,8 @@ use PortadasSvg\Texto\Fuentes;
  */
 abstract class Plantilla
 {
-    use CodigoDeBarras;
-    use Contratapa;
-    use Imagenes;
-    use Lomo;
-    use Paletas;
-    use Parrafos;
-    use Escritura;
-    use Formas;
-    use Rotulos;
-    use Solapas;
-    use Titulos;
+    use CodigoDeBarras, Contratapa, Escritura, Formas, Imagenes, Lomo, Paletas,
+        Parrafos, PieDeLaContratapa, Rotulos, Solapas, Titulos;
 
     /** Espacio entre el borde del corte y el texto. */
     protected const MARGEN = 16.0;
