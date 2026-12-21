@@ -9,6 +9,7 @@ use LolProtocol\NewsletterPlugin\Docs\Comprobacion;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
 use LolProtocol\NewsletterPlugin\Docs\Indice;
 use LolProtocol\NewsletterPlugin\Docs\Markdown;
+use LolProtocol\NewsletterPlugin\Docs\Referencias;
 use LolProtocol\NewsletterPlugin\Docs\Resultado;
 
 /**
@@ -26,14 +27,22 @@ final class ReferenciasCruzadas implements Comprobacion
     public function ejecutar(Documentos $docs): Resultado
     {
         $indice = new Indice($docs);
+        $filas00 = $indice->filasDe00();
         $problemas = [];
         foreach ($docs->todos() as $ruta => $texto) {
-            $donde = static fn (int $posicion): string => $docs->ubicacion($ruta, $texto, $posicion);
             array_push(
                 $problemas,
-                ...$this->numerosInexistentes($ruta, $texto, $indice->porTipoDeCita(), $donde),
-                ...$this->filasInexistentes($texto, $indice->filasDe00(), $donde),
-                ...$this->archivosInexistentes($texto, $docs, $donde),
+                ...$this->numerosInexistentes($docs, $ruta, $texto, $indice->porTipoDeCita()),
+                ...Referencias::inexistentes(
+                    $docs, $ruta, $texto, '/docs\/00-inconsistencias\.md, fila (\d+)/', 1,
+                    static fn (string $fila): bool => in_array((int) $fila, $filas00, true),
+                    'cita la fila %s de docs/00, que no existe',
+                ),
+                ...Referencias::inexistentes(
+                    $docs, $ruta, $texto, '/\bdocs\/(?:gantt\/)?[\w\-]+\.md/', 0,
+                    $docs->existe(...),
+                    'cita %s, que no existe',
+                ),
             );
         }
         return Resultado::segun('referencias', $problemas);
@@ -44,7 +53,7 @@ final class ReferenciasCruzadas implements Comprobacion
      * @param array<string,list<int>> $existen
      * @return list<string>
      */
-    private function numerosInexistentes(string $ruta, string $texto, array $existen, callable $donde): array
+    private function numerosInexistentes(Documentos $docs, string $ruta, string $texto, array $existen): array
     {
         $problemas = [];
         foreach (Citas::deNumeros($texto) as [$tipo, $numero, $posicion]) {
@@ -57,35 +66,7 @@ final class ReferenciasCruzadas implements Comprobacion
                 continue;
             }
             if (!in_array($numero, $existen[$tipo], true)) {
-                $problemas[] = $donde($posicion) . ": cita $tipo $numero, que no existe";
-            }
-        }
-        return $problemas;
-    }
-
-    /**
-     * «docs/00-inconsistencias.md, fila N» con una fila que no existe.
-     * @param list<int> $filas00
-     * @return list<string>
-     */
-    private function filasInexistentes(string $texto, array $filas00, callable $donde): array
-    {
-        $problemas = [];
-        foreach (Markdown::coincidencias('/docs\/00-inconsistencias\.md, fila (\d+)/', $texto, 1) as [$numero, $posicion]) {
-            if (!in_array((int) $numero, $filas00, true)) {
-                $problemas[] = $donde($posicion) . ": cita la fila $numero de docs/00, que no existe";
-            }
-        }
-        return $problemas;
-    }
-
-    /** @return list<string> las rutas `docs/….md` citadas que no existen */
-    private function archivosInexistentes(string $texto, Documentos $docs, callable $donde): array
-    {
-        $problemas = [];
-        foreach (Markdown::coincidencias('/\bdocs\/(?:gantt\/)?[\w\-]+\.md/', $texto) as [$cita, $posicion]) {
-            if (!$docs->existe($cita)) {
-                $problemas[] = $donde($posicion) . ": cita $cita, que no existe";
+                $problemas[] = $docs->ubicacion($ruta, $texto, $posicion) . ": cita $tipo $numero, que no existe";
             }
         }
         return $problemas;
