@@ -15,8 +15,12 @@ class VistaTest(unittest.TestCase):
         for marca in ("/*MODULO*/", "/*TABLAS*/", "/*IDIOMAS*/"):
             self.assertNotIn(marca, self.html)
 
-    def test_incrusta_el_modulo_js_tal_cual(self):
-        self.assertIn((comun.RAIZ / "js" / "mortalidad.js").read_text(encoding="utf-8").rstrip("\n"), self.html)
+    def test_incrusta_los_modulos_js_tal_cual_y_en_su_orden(self):
+        orden = json.loads((vista_html.MODULOS_JS / "modulos.json").read_text(encoding="utf-8"))
+        rutas = [vista_html.MODULOS_JS / f"{nombre}.js" for nombre in orden] + [vista_html.MODULO_JS]
+        puestos = [self.html.index(ruta.read_text(encoding="utf-8").rstrip("\n")) for ruta in rutas]
+        self.assertEqual(puestos, sorted(puestos))
+        self.assertEqual(len(orden), len(list(vista_html.MODULOS_JS.glob("*.js"))) - 1)  # todos menos registro.js
 
     def test_los_datos_incrustados_son_los_de_los_csv(self):
         tablas = vista_html.tablas_para_la_vista(self.datos)
@@ -28,7 +32,7 @@ class VistaTest(unittest.TestCase):
 
     def test_las_causas_delicadas_de_la_vista_son_causas_que_existen(self):
         import re as _re
-        bloque = _re.search(r"var DELICADAS = \{([^}]*)\}", self.html).group(1)
+        bloque = _re.search(r"DELICADAS: \{([^}]*)\}", self.html).group(1)
         ids = set(_re.findall(r"(\w+): 1", bloque))
         self.assertEqual(ids, set(comun.CAUSAS_DELICADAS))
         self.assertLessEqual(ids, {c["id"] for c in self.datos["causas_modernas"]})
@@ -72,6 +76,11 @@ class VistaTest(unittest.TestCase):
 
     def test_la_vista_lleva_el_modulo_y_las_secciones_incrustados(self):
         self.assertEqual(self.html.count("function iniciarVista("), 1)   # js/vista.js
+        orden = json.loads((vista_html.SECCIONES_JS / "modulos.json").read_text(encoding="utf-8"))
+        rutas = [vista_html.SECCIONES_JS / f"{nombre}.js" for nombre in orden] + [vista_html.VISTA_JS]
+        puestos = [self.html.index(ruta.read_text(encoding="utf-8").rstrip("\n")) for ruta in rutas]
+        self.assertEqual(puestos, sorted(puestos))                       # js/vista/*.js, en su orden, y luego js/vista.js
+        self.assertEqual(len(orden), len(list(vista_html.SECCIONES_JS.glob("*.js"))))
         self.assertEqual(self.html.count("Mortalidad = "), 1)            # js/mortalidad.js
         for marca in ("/*MODULO*/", "/*VISTA*/", "/*TABLAS*/", "/*IDIOMAS*/"):
             self.assertNotIn(marca, self.html, marca)

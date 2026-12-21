@@ -11,7 +11,7 @@
 6. Probar en Python 3.10 y en Ubuntu 26.04 (solo se probó 3.11 a 3.13 y PHP 8.1, 8.3 y 8.4).
 
 ## 🟢 Baja
-7. Partir `js/mortalidad.js` en funciones internas (hoy es un solo archivo porque `vista.html` lo incrusta).
+7. Seguir partiendo lo que pasa de cien líneas (en PHP, `Modelo.php`, `Perfiles.php`, `Series.php`, `Catalogos.php` y `Mortalidad.php`; las pruebas `test_datos_esperanza.py`, `test_plausibilidad.py` y `js/mortalidad.test.js`).
 8. Borrar desde GitHub las ramas remotas ya fusionadas `ccr-dc97356a-ngq3gb-*`.
 
 ## ⛔ No se hace
