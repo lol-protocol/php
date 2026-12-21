@@ -112,3 +112,7 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	`ComprobacionDeLaFuente`, la comparación de cada tasa con la actual y su rango a `TasaPropuesta`, y el texto de la
 	auditoría a `AuditoriaDeTasas`. Mismas reglas, mismos mensajes y misma transacción; `CAMBIO_MAXIMO` se queda donde
 	estaba.
+
+## Partir funciones_de_vista.php
+- ♻️ `src/Vista/funciones_de_vista.php` (205 líneas, 15 funciones) se parte por tema: se queda con `e()`, `tarjeta_kpi()` y `etiqueta_de_mes()`; el resto pasa a `src/Vista/funciones/` (`dinero.php`, `variaciones.php`, `enlaces.php` y `graficos.php`). Las funciones se movieron tal cual; composer carga los cinco archivos (`autoload.files`).
+- 🧪 `EscapadoDeLasVistasTest` y `TextoVisibleTest` ahora también miran `src/Vista/funciones/`; sin eso, un `htmlspecialchars()` en un archivo nuevo no lo vería ninguna guarda. El HTML de 18 pantallas es igual antes y después.

@@ -806,9 +806,11 @@ src/
                         (views/_avisos.php): los avisos de filtro y la
                         confirmación de lo que acaba de hacerse, que llega por
                         la redirección (?creada=ID, ?creado=ID...), testeado
-  Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas,
-                        entre ellos e(), la única forma de escapar HTML en una vista:
-                        EscapadoDeLasVistasTest falla si vuelve htmlspecialchars())
+  Vista/View.php, Vista/funciones_de_vista.php   (los helpers que usan las vistas:
+                        e(), la única forma de escapar HTML en una vista —EscapadoDeLasVistasTest
+                        falla si vuelve htmlspecialchars()—, tarjeta_kpi() y etiqueta_de_mes();
+                        el resto, por tema en Vista/funciones/: dinero.php, variaciones.php,
+                        enlaces.php y graficos.php; composer los carga todos, en `autoload.files`)
   Dominio/EstadoBoleta.php      calculo puro de saldo/estado de una boleta (testeado)
   Dominio/Dinero.php            montos en milésimas enteras, para compararlos sin el ruido de
                         la coma flotante, y el monto de un texto de formulario

@@ -45,11 +45,7 @@ return [
             }
         }
         // «Traducción de…» de la portada también sale en su idioma.
-        $dir = sys_get_temp_dir() . '/portadas-svg-prueba-' . bin2hex(random_bytes(4));
-        conCarpeta(function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['idioma' => 'en', 'traductor' => 'Ana']), "$dir/en");
-            verdadero(str_contains(leer("$dir/en/portada.svg"), 'Translated by Ana'), 'la portada no dice «Translated by»');
-        });
+        verdadero(str_contains(svgDeEjemplo(['idioma' => 'en', 'traductor' => 'Ana']), 'Translated by Ana'), 'la portada no dice «Translated by»');
     },
 
     'Nombres convierte el griego y el cirílico en letras latinas para los nombres de carpeta' => function (): void {
