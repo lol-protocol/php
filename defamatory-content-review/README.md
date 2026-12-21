@@ -1175,6 +1175,7 @@ quedó desactualizado) y conserva las descripciones, que son de una persona. A g
 | `bin/` | Benchmark, falsos positivos y las herramientas de revisión nativa (`review-sheets.php`, `apply-review.php`) |
 | `review/` | Las planillas generadas, una por idioma (ver `review/README.md`) |
 | `docs/` | Por qué existe la librería (`ORIGEN.md`) y qué protege, qué no y qué tiene que hacer la plataforma (`RIESGOS.md`) |
+| `00-LEEME.md`, `02-PENDIENTES.md` | La guía corta (probar, usar y llegar al VPS) y lo que queda por hacer, por prioridad |
 | `_Garbage/` | Obsoleto, conservado sin borrar (ver su README) |
 
 Ningún archivo de `src/`, `tests/`, `examples/`, `bin/`, `public/` o `js/` (PHP o JS) supera 100 líneas de código
