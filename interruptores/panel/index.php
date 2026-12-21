@@ -128,10 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($accion === 'entrar') {
         $nombre = strtolower(trim((string) ($_POST['usuario'] ?? '')));
         $clave = (string) ($_POST['clave'] ?? '');
-        if ($usuarios->bloqueado($nombre, $origen)) {
-            registrarAcceso($accesos, $origen, 'bloqueado', $nombre);
-            volver('Demasiados intentos fallidos desde esta red. Espera 15 minutos.');
-        }
+        // Un origen bloqueado recibe el mismo mensaje y la misma espera que una clave mala: un usuario que existe y uno
+        // que no se ven igual. Que está bloqueado queda solo en el registro de accesos.
+        $bloqueado = $usuarios->bloqueado($nombre, $origen);
         $ok = $usuarios->verificar($nombre, $clave, $origen);
         if ($ok !== null) {
             session_regenerate_id(true);
@@ -144,7 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             registrarAcceso($accesos, $origen, 'entrar', $ok['nombre']);
             volver();
         }
-        registrarAcceso($accesos, $origen, 'entrar_fallido', $nombre);
+        registrarAcceso($accesos, $origen, $bloqueado ? 'bloqueado' : 'entrar_fallido', $nombre);
         usleep(400000); // frena la fuerza bruta además del bloqueo
         volver('Usuario o clave incorrectos.');
     }

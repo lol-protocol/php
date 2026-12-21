@@ -578,6 +578,24 @@ comprobar('un cancelado no se ejecuta ni se puede cancelar de nuevo', $i->activo
 comprobar('cancelar un cambio que no existe lanza error', lanza(fn () => $prog->cancelar('zzzz'), \RuntimeException::class));
 comprobar('lo ya hecho no se cancela', lanza(fn () => $prog->cancelar($idEscena), \RuntimeException::class));
 
+// bin/programados.php: una fecha sin zona cuenta como UTC aunque el servidor use otra zona.
+$varProg = $tmp . '/prog-cli';
+$diaProg = gmdate('Y-m-d', time() + 30 * 86400);
+mkdir($varProg);
+$cli = 'INTERRUPTORES_VAR=' . escapeshellarg($varProg) . ' ' . escapeshellarg(PHP_BINARY) . ' -d date.timezone=America/Bogota '
+    . escapeshellarg($raiz . '/bin/programados.php');
+exec($cli . ' agendar ' . $diaProg . 'T03:00:00 ref gen.pagos off 2>&1', $salidaCli, $codigoCli);
+comprobar('agendar sin zona programa esa hora en UTC, no en la zona del servidor',
+    $codigoCli === 0 && str_contains(implode("\n", $salidaCli), 'para ' . $diaProg . 'T03:00:00Z'), implode(' ', $salidaCli));
+exec($cli . ' agendar ' . $diaProg . 'T03:00:00-05:00 ref gen.pagos off 2>&1', $salidaCli2, $codigoCli2);
+comprobar('agendar con zona explícita la respeta', $codigoCli2 === 0 && str_contains(implode("\n", $salidaCli2), 'para ' . $diaProg . 'T08:00:00Z'), implode(' ', $salidaCli2));
+exec($cli . ' agendar mañana-no ref gen.pagos off 2>&1', $salidaCli3, $codigoCli3);
+comprobar('agendar con una fecha ilegible sale con el uso (2)', $codigoCli3 === 2);
+foreach (glob($varProg . '/*') ?: [] as $archivo) {
+    @unlink($archivo);
+}
+@rmdir($varProg);
+
 // Limpieza de la carpeta temporal.
 foreach (glob($tmp . '/*') ?: [] as $archivo) {
     @unlink($archivo);
