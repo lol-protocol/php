@@ -122,3 +122,7 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	`RestauracionDeCliente`, y borrar los originales vencidos y contarlos (`purgarVencidos`, `pendientesDePurga`) a
 	`PurgaDeAnonimizados`. Se queda anonimizar, anotarlo y `deshacerYAuditar`. Mismas consultas y la misma transacción; cambian los
 	llamadores (`ClientesController`, `EstadoDelSistema`, `bin/purgar_anonimizados.php`) y la prueba.
+
+## BoletasController cede el alta de boletas
+- ♻️ `BoletasController` (208 → 186 líneas): lo que hacía `nueva()` al recibir el formulario (validar token, cliente y campos, y crear la boleta con su auditoría una sola vez por formulario) pasa a `Operaciones/AltaDeBoleta`, con la misma forma que `AltaDeCliente` y `RegistroDePago`: devuelve la redirección o el mensaje del formulario.
+- 🧪 Dos pruebas nuevas en `AltasEnviosRepetidosTest`: el alta de una boleta sin token de envío, y con un cliente que no existe. Antes saltarse cualquiera de esas dos comprobaciones no hacía fallar nada. 1015 pruebas en toda la suite y PHPStan sin errores.

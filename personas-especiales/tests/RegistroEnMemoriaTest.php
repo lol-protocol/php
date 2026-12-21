@@ -10,12 +10,19 @@ use PersonasEspeciales\Exclusion;
 use PersonasEspeciales\Motivo;
 use PersonasEspeciales\RazonRechazo;
 use PersonasEspeciales\RegistroEnMemoria;
+use PersonasEspeciales\RegistroExclusiones;
 use PHPUnit\Framework\TestCase;
 
 /** El registro en memoria tiene que comportarse como el de PDO (insertar y actualizar con las mismas reglas). */
 final class RegistroEnMemoriaTest extends TestCase
 {
     use ConSolicitudes;
+    use ConUnaAbiertaPorPersona;
+
+    private function registroParaUnaAbierta(): RegistroExclusiones
+    {
+        return new RegistroEnMemoria();
+    }
 
 
     public function testInsertarRechazaUnIdRepetido(): void

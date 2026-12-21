@@ -34,7 +34,7 @@ interface RegistroExclusiones
     /**
      * Agrega una solicitud nueva. Nunca reemplaza una existente.
      *
-     * @throws DomainException si ya hay una solicitud con ese id (también si dos llegan a la vez)
+     * @throws DomainException si ya hay una solicitud con ese id, o la persona ya tiene una abierta (también si dos llegan a la vez)
      */
     public function insertar(Exclusion $exclusion): void;
 

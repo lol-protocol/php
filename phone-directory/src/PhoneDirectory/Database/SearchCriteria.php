@@ -50,8 +50,8 @@ trait SearchCriteria
             $value = ($spec['fold'] ?? false) ? $this->fold($criterion) : $criterion;
 
             if ($spec['contains'] ?? false) {
-                $where[] = $this->dialect->containsCondition($spec['column'], $placeholder);
-                $params[$placeholder] = $this->dialect->containsValue($value);
+                $where[] = $this->dialect()->containsCondition($spec['column'], $placeholder);
+                $params[$placeholder] = $this->dialect()->containsValue($value);
             } else {
                 $where[] = $spec['column'] . ' = ' . $placeholder;
                 $params[$placeholder] = $value;

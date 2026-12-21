@@ -126,10 +126,14 @@ final class SqlDialect
     /** @return list<string> */
     private function existingColumns(string $table): array
     {
-        $stmt = $this->pdo->query("SELECT * FROM {$table} LIMIT 0");
+        $stmt = $this->pdo->query("SELECT * FROM {$table} LIMIT 0")
+            ?: throw new \RuntimeException("Could not read the columns of {$table}");
         $columns = [];
         for ($i = 0; $i < $stmt->columnCount(); $i++) {
-            $columns[] = strtolower($stmt->getColumnMeta($i)['name']);
+            $meta = $stmt->getColumnMeta($i);
+            if ($meta !== false) {
+                $columns[] = strtolower($meta['name']);
+            }
         }
 
         return $columns;

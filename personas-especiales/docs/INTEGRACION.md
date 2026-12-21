@@ -74,9 +74,9 @@ este módulo (PHP, persona por persona) no encaja tal cual: la integración es u
    (`<sitio>/NNN_nombre`); este módulo, en `schema_migraciones`. **Decidido:** manda la migración del sitio
    (016). El esquema queda definido en dos lugares, y `tests/EsquemaDelSitioTest.php` los compara (columnas, listas
    cerradas y las filas que cada uno acepta, también para el historial); el workflow de este módulo corre también
-   cuando cambian la 016 o la 017.
+   cuando cambian la 016, la 017 o la 018.
    Quien cambie una columna o un valor permitido en uno debe cambiarlo en el otro: si no, esa prueba falla.
-4. **Número de migración.** La última del sitio es la 017. Antes de crear otra, mirar `master` y los PR y ramas
+4. **Número de migración.** La última del sitio es la 018 (`exclusion_una_abierta`, la 005 de este módulo). Antes de crear otra, mirar `master` y los PR y ramas
    abiertos (regla de `CLAUDE.md`).
 5. **Carpeta ocupada.** `url-routing/` suele tener PR de otras sesiones abiertos: mirarlos antes de tocarla.
 

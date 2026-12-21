@@ -67,8 +67,10 @@ class PhoneDirectoryCatalog
             return $catalogYear;
         }
 
-        if (preg_match_all('/(?<!\d)(1[89]\d{2}|20\d{2})(?!\d)/', $directoryId, $m) > 0) {
-            return max(array_map('intval', $m[1]));
+        preg_match_all('/(?<!\d)(1[89]\d{2}|20\d{2})(?!\d)/', $directoryId, $m);
+        $years = array_map('intval', $m[1]);
+        if ($years !== []) {
+            return max($years);
         }
 
         return null;
@@ -125,8 +127,8 @@ class PhoneDirectoryCatalog
             'totalCountries' => count($countries),
             'totalYears' => count($years),
             'yearsSpan' => [
-                'earliest' => min($years),
-                'latest' => max($years),
+                'earliest' => $years === [] ? 0 : min($years),
+                'latest' => $years === [] ? 0 : max($years),
             ],
             'totalPages' => $totalPages,
             'totalEntries' => $totalEntries,
