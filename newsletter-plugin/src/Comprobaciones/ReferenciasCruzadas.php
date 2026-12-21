@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LolProtocol\NewsletterPlugin\Docs\Comprobaciones;
 
+use LolProtocol\NewsletterPlugin\Docs\Citas;
 use LolProtocol\NewsletterPlugin\Docs\Comprobacion;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
 use LolProtocol\NewsletterPlugin\Docs\Indice;
@@ -46,7 +47,7 @@ final class ReferenciasCruzadas implements Comprobacion
     private function numerosInexistentes(string $ruta, string $texto, array $existen, callable $donde): array
     {
         $problemas = [];
-        foreach ($this->citas($texto) as [$tipo, $numero, $posicion]) {
+        foreach (Citas::deNumeros($texto) as [$tipo, $numero, $posicion]) {
             if (Markdown::antesMenciona($texto, $posicion, 'CUMPLIMIENTO')) {
                 continue;
             }
@@ -88,26 +89,5 @@ final class ReferenciasCruzadas implements Comprobacion
             }
         }
         return $problemas;
-    }
-
-    /**
-     * Cada cita «decisión 12», «decisiones 21 y 22», «pendiente 3», «punto 5», «pregunta 9».
-     * @return list<array{string,int,int}> [tipo, número, posición]
-     */
-    private function citas(string $texto): array
-    {
-        $citas = [];
-        $patron = '/\b(decisi(?:ón|ones)|pendientes?|puntos?|preguntas?) (\d+)(?:(?: y | e |, )(\d+))?/u';
-        if (!preg_match_all($patron, $texto, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
-            return [];
-        }
-        foreach ($m as $c) {
-            $tipo = str_starts_with($c[1][0], 'decisi') ? 'decisión' : rtrim($c[1][0], 's');
-            $citas[] = [$tipo, (int) $c[2][0], $c[0][1]];
-            if (isset($c[3]) && $c[3][1] >= 0) {
-                $citas[] = [$tipo, (int) $c[3][0], $c[0][1]];
-            }
-        }
-        return $citas;
     }
 }
