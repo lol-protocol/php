@@ -63,3 +63,9 @@ test('las dos tablas de exactitud del README son las que mide el código (el má
     assert.equal(fila[i + 1], MODELO.incertidumbre_grados.por_cuerpo[c][t].toFixed(2).replace('.', ','), `incertidumbre ${t}, ${c}`);
   }));
 });
+
+test('incertidumbre rechaza los nombres heredados de Object (constructor, toString…) como cuerpos desconocidos', () => {
+  for (const nombre of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__']) {
+    assert.throws(() => E.incertidumbre(nombre, 2451545), RangeError, nombre);
+  }
+});
