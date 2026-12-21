@@ -106,3 +106,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 ## Partir TasaDelDiaTest
 - ♻️ `tests/Integration/TasaDelDiaTest.php` (394 líneas, 17 pruebas) se parte por tema en cuatro clases: `TasaDelDiaTest` (la tasa que graba cada fila), `TasaDelDiaIngresosYCarteraTest`, `TasaDelDiaNotasDeCreditoTest` y `TasaDelDiaEsquemaTest`. Lo que compartían (la moneda sin movimientos, el cliente de prueba y los ayudantes) va a `TasaDelDiaTestCase`, que extiende `IntegracionTestCase`.
 - 🧪 Las mismas 17 pruebas del archivo antes y después; 1013 en toda la suite y PHPStan sin errores.
+
+## Séptima pasada (21-dic-2026): archivos de más de 100 líneas
+- ♻️ `ActualizadorDeTasas` (233 → 145): la comprobación de la fuente (cobertura y antigüedad) pasa a
+	`ComprobacionDeLaFuente`, la comparación de cada tasa con la actual y su rango a `TasaPropuesta`, y el texto de la
+	auditoría a `AuditoriaDeTasas`. Mismas reglas, mismos mensajes y misma transacción; `CAMBIO_MAXIMO` se queda donde
+	estaba.
