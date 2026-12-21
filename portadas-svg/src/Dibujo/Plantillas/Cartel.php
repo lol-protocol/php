@@ -110,8 +110,7 @@ final class Cartel extends Plantilla
             $svg .= $this->rotulo($libro->textos->subtitulo, $x, $arriba + self::SUBTITULO_TAMANO_MAX * self::ASCENDENTE, $ancho, self::SUBTITULO_TAMANO_MAX, 3.2, 'start', $colores['texto']);
         }
         $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
-        $svg .= $this->rotuloDelAutor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', $colores['texto'], ['font-weight' => 'bold']);
-        $svg .= $this->rotuloDelTraductor($libro, $x, $autorY + self::TRADUCTOR_SEPARACION, $ancho, 'start');
+        $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', self::TRADUCTOR_SEPARACION, $colores['texto'], ['font-weight' => 'bold']);
 
         // La colección y el volumen ya van arriba: el pie solo lleva la editorial.
         return $libro->textos->editorial === '' ? $svg : $svg . $this->rotulo($libro->textos->editorial, $x, $panel->y + $panel->alto - self::MARGEN / 2 + 2.0, $ancho, self::PIE_TAMANO_MAX, self::PIE_TAMANO_MIN, 'start', $colores['texto']);

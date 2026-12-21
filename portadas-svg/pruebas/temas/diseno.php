@@ -64,14 +64,10 @@ return [
     },
 
     'Las plantillas geométrica y monograma dibujan sus formas, la inicial y el título' => function (): void {
-        conCarpeta(static function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['plantilla' => 'geometrica', 'titulo' => 'Dune']), "$dir/g");
-            Generador::escribir(libroDeEjemplo(['plantilla' => 'monograma', 'titulo' => '¿Quién? Yo', 'tradicion' => 'griega']), "$dir/m");
-            $g = leer("$dir/g/portada.svg");
-            verdadero(str_contains($g, '<circle') && str_contains($g, '<path') && str_contains($g, 'Dune'), 'geométrica: círculo, cuarto de círculo y título');
-            $m = leer("$dir/m/portada.svg");
-            verdadero(str_contains($m, '>Q<'), 'monograma: la inicial es la primera letra, sin la «¿»');
-            verdadero(str_contains($m, 'text-anchor="middle"'), 'monograma: centrado');
-        });
+        $g = svgDeEjemplo(['plantilla' => 'geometrica', 'titulo' => 'Dune']);
+        verdadero(str_contains($g, '<circle') && str_contains($g, '<path') && str_contains($g, 'Dune'), 'geométrica: círculo, cuarto de círculo y título');
+        $m = svgDeEjemplo(['plantilla' => 'monograma', 'titulo' => '¿Quién? Yo', 'tradicion' => 'griega']);
+        verdadero(str_contains($m, '>Q<'), 'monograma: la inicial es la primera letra, sin la «¿»');
+        verdadero(str_contains($m, 'text-anchor="middle"'), 'monograma: centrado');
     },
 ];

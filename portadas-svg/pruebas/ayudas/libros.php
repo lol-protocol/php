@@ -5,6 +5,7 @@ declare(strict_types=1);
 use PortadasSvg\Apoyo\Rutas;
 use PortadasSvg\Libro\Catalogo;
 use PortadasSvg\Libro\Libro;
+use PortadasSvg\Salida\Generador;
 
 /** Libros de ejemplo y las listas de libros que recorren las pruebas de geometría. */
 
@@ -16,6 +17,23 @@ use PortadasSvg\Libro\Libro;
 function libroDeEjemplo(array $cambios = []): Libro
 {
     return Libro::desdeArray('prueba', $cambios + ['titulo' => 'Título de prueba', 'autor' => 'Autor de prueba', 'paginas' => 112]);
+}
+
+/**
+ * El SVG de una pieza (`portada`, `contratapa`, `lomo`…) de un libro de ejemplo con esos cambios: lo escribe en una carpeta
+ * temporal con el generador de verdad y lo lee. Para las pruebas que solo miran qué lleva una pieza.
+ *
+ * @param array<string, mixed> $cambios
+ */
+function svgDeEjemplo(array $cambios = [], string $pieza = 'portada', bool $trazos = false): string
+{
+    $svg = '';
+    conCarpeta(static function (string $dir) use ($cambios, $pieza, $trazos, &$svg): void {
+        Generador::escribir(libroDeEjemplo($cambios), $dir, $trazos);
+        $svg = leer("$dir/$pieza.svg");
+    });
+
+    return $svg;
 }
 
 /**
