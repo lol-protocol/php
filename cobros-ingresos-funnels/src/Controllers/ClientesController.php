@@ -10,7 +10,7 @@ use App\Dominio\MayoriaDeEdad;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
 use App\Operaciones\AltaDeCliente;
-use App\Repositories\AnonimizacionRepository;
+use App\Repositories\RestauracionDeCliente;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\FunnelRepository;
@@ -53,7 +53,7 @@ final class ClientesController
             'pagos' => (new PagoRepository())->porCliente($id),
             'notasCredito' => (new NotaCreditoRepository())->porCliente($id),
             'viajeFunnel' => (new FunnelRepository())->viajeDeCliente($id),
-            'deshacibleHasta' => (new AnonimizacionRepository())->deshacibleHasta($id),
+            'deshacibleHasta' => (new RestauracionDeCliente())->deshacibleHasta($id),
             'avisos' => [
                 ...Avisos::confirmaciones('cliente'),
                 ...(self::idEnLaUrl('sin_restaurar') === null ? [] : [Avisos::atencion(

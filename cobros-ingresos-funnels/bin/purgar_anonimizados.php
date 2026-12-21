@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use App\Repositories\AnonimizacionRepository;
+use App\Repositories\PurgaDeAnonimizados;
 
-$cuantos = (new AnonimizacionRepository())->purgarVencidos();
+$cuantos = (new PurgaDeAnonimizados())->purgarVencidos();
 echo $cuantos === 0
     ? "Nada que purgar.\n"
     : sprintf("Purgados los datos originales de %d cliente%s anonimizado%s.\n", $cuantos, $cuantos === 1 ? '' : 's', $cuantos === 1 ? '' : 's');
