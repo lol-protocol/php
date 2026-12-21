@@ -15,7 +15,11 @@
             "App\\": "src/"
         },
         "files": [
-            "src/Vista/funciones_de_vista.php"
+            "src/Vista/funciones_de_vista.php",
+            "src/Vista/funciones/dinero.php",
+            "src/Vista/funciones/variaciones.php",
+            "src/Vista/funciones/enlaces.php",
+            "src/Vista/funciones/graficos.php"
         ]
     },
     "autoload-dev": {
