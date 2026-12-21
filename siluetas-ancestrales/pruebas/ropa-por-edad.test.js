@@ -48,11 +48,18 @@ test('un niño de una región sin traje infantil usa uno de adulto sin prendas d
 });
 
 test('un niño con etnia sigue usando los trajes de su pueblo (no se le sale de la etnia)', () => {
-  for (const etnia of ['mapuche', 'maori', 'vasco']) {
+  for (const etnia of ['maori', 'vasco']) {
     const p = generarPersona({ semilla: 2, etnia, edad: 7 });
     assert.equal(p.etnia[0].id, etnia);
     assert.ok(!/nin[oa]$/.test(p.atuendo), `${etnia}: ${p.atuendo}`); // los trajes infantiles genéricos no son de ningún pueblo
     assert.ok(ATUENDOS.find((a) => a.id === p.atuendo).region === p.region);
+  }
+});
+
+test('un niño o niña mapuche viste el traje infantil mapuche, de su propio pueblo', () => {
+  for (const sexo of ['f', 'm']) {
+    const p = generarPersona({ semilla: 2, etnia: 'mapuche', sexo, edad: 7 });
+    assert.match(p.atuendo, /^mapuche-nin[oa]$/, p.atuendo);
   }
 });
 
