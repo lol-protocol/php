@@ -102,3 +102,7 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 ## Partir ActualizadorDeTasasTest
 - ♻️ `tests/Integration/ActualizadorDeTasasTest.php` (599 líneas, 34 pruebas) se parte por tema en tres clases: `ActualizadorDeTasasTest` (la actualización en sí), `ActualizadorDeTasasFilasDeEjemploTest` (volver a expresar lo grabado con la tasa de ejemplo, migración 011) y `ActualizadorDeTasasReemplazadasTest` (monedas reemplazadas, migración 016). Lo que compartían va a `ActualizadorDeTasasTestCase`, que extiende `IntegracionTestCase`.
 - 🧪 Las mismas 34 pruebas del archivo antes y después; 1013 en toda la suite y PHPStan sin errores.
+
+## Partir TasaDelDiaTest
+- ♻️ `tests/Integration/TasaDelDiaTest.php` (394 líneas, 17 pruebas) se parte por tema en cuatro clases: `TasaDelDiaTest` (la tasa que graba cada fila), `TasaDelDiaIngresosYCarteraTest`, `TasaDelDiaNotasDeCreditoTest` y `TasaDelDiaEsquemaTest`. Lo que compartían (la moneda sin movimientos, el cliente de prueba y los ayudantes) va a `TasaDelDiaTestCase`, que extiende `IntegracionTestCase`.
+- 🧪 Las mismas 17 pruebas del archivo antes y después; 1013 en toda la suite y PHPStan sin errores.
