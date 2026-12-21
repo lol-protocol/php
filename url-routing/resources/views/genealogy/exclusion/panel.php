@@ -11,7 +11,7 @@ $hechos = ['solicitada' => 'Solicitada', 'verificada' => 'Verificada', 'rechazad
 <h1>Solicitudes de exclusión</h1>
 <p>Quien pide ser excluida, un familiar directo si ya murió, o su apoderado. Solo una solicitud <strong>verificada</strong>
 oculta a la persona. De ella ves el número y la página que ve un visitante: no su nombre. La prueba con la que verificas
-la escribes tú, la ve nadie más aquí, y no entra al historial.</p>
+la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
 
 <h2>Esperan una decisión (<?= count($pendientes) ?>)</h2>
 <?php if ($pendientes === []): ?>
