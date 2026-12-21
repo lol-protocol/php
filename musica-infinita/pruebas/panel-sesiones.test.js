@@ -38,7 +38,7 @@ function montar(tocarMidi) {
   };
   ventana.window = ventana;
   const ctx = vm.createContext(ventana);
-  vm.runInContext(leer('visual-puro'), ctx);
+  for (const modulo of ['visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro']) vm.runInContext(leer(modulo), ctx);
   // sesiones.js se parte en módulos: se cargan en el orden de index.html
   for (const modulo of ['sesiones-saneado', 'sesiones-favoritos', 'sesiones-historial', 'sesiones-listas', 'sesiones-archivo', 'sesiones']) {
     vm.runInContext(leer(modulo), ctx);
