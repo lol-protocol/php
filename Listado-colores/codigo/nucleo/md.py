@@ -39,6 +39,11 @@ def codigos_de(idiomas):
     return [c for c, _ in idiomas]
 
 
+def relativa(ruta, base):
+    """La ruta relativa a `base`, con `/` en cualquier sistema: la forma en que los informes y el manifiesto nombran un archivo."""
+    return ruta.relative_to(base).as_posix()
+
+
 def exportables(espacio, modulo):
     """Lo que un módulo reexporta con `import *`: lo definido en él (constantes y funciones propias), no lo importado.
 

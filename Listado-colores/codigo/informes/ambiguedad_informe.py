@@ -1,5 +1,5 @@
 """El informe ambiguedad.md: las formas ambiguas por idioma y por banda de distancia."""
-from md import celda, exportables
+from md import celda, codigos_de, exportables
 from ambiguedad_calculo import LISTAS, NOMBRES_BANDAS, banda, calcular
 
 
@@ -21,7 +21,7 @@ def _idiomas_md(idiomas, con_formas):
 
 def informe(filas, idiomas):
     """El texto de ambiguedad.md. `idiomas` es la lista [(código, nombre)] de generar-tabla.py."""
-    codigos = [c for c, _ in idiomas]
+    codigos = codigos_de(idiomas)
     listas = calcular(filas, codigos)
     por_banda = {nombre: {b: sum(1 for e in listas[nombre] if banda(e["delta"]) == b) for b in NOMBRES_BANDAS} for nombre, _ in LISTAS}
     partes = [
