@@ -2,10 +2,33 @@
 
 declare(strict_types=1);
 
-// Casos de los helpers de Markdown.
+// Casos de los helpers de texto: Markdown, Tabla y Citas.
 
+use LolProtocol\NewsletterPlugin\Docs\Citas;
 use LolProtocol\NewsletterPlugin\Docs\Markdown;
+use LolProtocol\NewsletterPlugin\Docs\Tabla;
+
 // Markdown
-prueba('celdas', Markdown::celdas('| a | `b` | c |') === ['a', '`b`', 'c']);
-prueba('coincidencias', Markdown::coincidencias('/x(\\d)/', "ax1 bx2", 1) === [['1', 2], ['2', 6]] && Markdown::coincidencias('/z/', 'a') === []);
-prueba('línea', Markdown::lineaDe("a\nb\nc", 4) === 3);
+igual('coincidencias con grupo', [['1', 2], ['2', 6]], Markdown::coincidencias('/x(\\d)/', 'ax1 bx2', 1));
+igual('coincidencias sin resultados', [], Markdown::coincidencias('/z/', 'a'));
+igual('línea de una posición', 3, Markdown::lineaDe("a\nb\nc", 4));
+igual('lineas numeradas', [1 => 'a', 2 => 'b'], Markdown::lineas("a\nb"));
+igual('lineas de un texto vacío', [1 => ''], Markdown::lineas(''));
+igual('sección hasta la siguiente', "x\ny", Markdown::seccion("## 1. Uno\nx\ny\n## 2. Dos\nz", '1.'));
+igual('sección que no existe', '', Markdown::seccion("## 1. Uno\nx", '9.'));
+igual('items numerados', [1, 2], Markdown::itemsNumerados("1. **a**\n2. **b**\n3. sin negrita"));
+prueba('antesMenciona dentro del margen', Markdown::antesMenciona('ver docs/06 punto 5', 14, 'docs/06'));
+prueba('antesMenciona fuera del margen', !Markdown::antesMenciona(str_repeat('x', 200) . 'docs/06' . str_repeat('y', 100), 310, 'docs/06'));
+
+// Tabla
+igual('celdas', ['a', '`b`', 'c'], Tabla::celdas('| a | `b` | c |'));
+igual('última celda', 'c', Tabla::ultimaCelda('| a | b | c |'));
+igual('filas numeradas', [1 => '| 1 | a |', 12 => '| 12 | b |'], Tabla::filasNumeradas("| # | x |\n| 1 | a |\n| 12 | b |"));
+igual('primeras celdas con código', ['`a_b`'], Tabla::primerasCeldasConCodigo("| Dato | x |\n| `a_b` | 1 |\n| otro | 2 |"));
+igual('nombres de tabla', ['send_log', 'subscriptions'], Tabla::nombres('`send_log` y `subscriptions` y `x` y `send_log`'));
+
+// Citas
+igual('citas simples', [['decisión', 12, 4]], Citas::deNumeros('ver decisión 12.'));
+igual('citas con dos números', [['decisión', 21, 4], ['decisión', 22, 4]], Citas::deNumeros('ver decisiones 21 y 22.'));
+igual('citas en plural', [['pendiente', 2, 0], ['pendiente', 3, 0]], Citas::deNumeros('pendientes 2 y 3'));
+igual('sin citas', [], Citas::deNumeros('nada que ver'));

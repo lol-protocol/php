@@ -31,8 +31,12 @@ final class TablasDelModelo implements Comprobacion
         $conPlazo = $modelo->tablasConPlazo();
 
         return Resultado::segun('tablas', [
-            ...Diferencias::faltantes($tablas, $conPlazo, '`%s` está en docs/02, §3 pero no tiene plazo en docs/01, §10'),
-            ...Diferencias::faltantes($conPlazo, $tablas, '`%s` tiene plazo en docs/01, §10 pero no está en docs/02, §3'),
+            ...Diferencias::entre(
+                $tablas,
+                $conPlazo,
+                '`%s` está en docs/02, §3 pero no tiene plazo en docs/01, §10',
+                '`%s` tiene plazo en docs/01, §10 pero no está en docs/02, §3',
+            ),
             ...Diferencias::faltantes($tablas, $modelo->tablasEnRegistro(), '`%s` está en docs/02, §3 pero no aparece en el registro de docs/06, §1'),
         ]);
     }
