@@ -58,8 +58,8 @@ return [
     'Cada pieza incrusta solo los trozos de fuente que usa' => function (): void {
         conCarpeta(function (string $dir): void {
             $textos = ['subtitulo' => 'Con cursiva', 'contratapa' => 'Un texto de contratapa.', 'editorial' => 'Editorial de prueba'];
-            Generador::escribir(libroDeEjemplo($textos), "$dir/clasica");
-            Generador::escribir(libroDeEjemplo(['plantilla' => 'sobria'] + $textos), "$dir/sobria");
+            escribirDeEjemplo($textos, "$dir/clasica");
+            escribirDeEjemplo(['plantilla' => 'sobria'] + $textos, "$dir/sobria");
             $reglas = static fn (string $ruta, string $estilo): int => substr_count(leer($ruta), "font-style:$estilo;");
 
             // Portada: el texto lleva tilde (trozos básico y latino) y el subtítulo va en cursiva, sin tilde (solo el básico).
@@ -68,9 +68,9 @@ return [
             // El lomo no usa cursiva; la contratapa, sin tildes, solo el trozo básico.
             igual(0, $reglas("$dir/clasica/lomo.svg", 'italic'));
             igual(1, $reglas("$dir/clasica/contratapa.svg", 'normal'));
-            verdadero(!str_contains(leer("$dir/sobria/portada.svg"), 'Source Serif'), 'la sobria lleva la serif');
-            verdadero(str_contains(leer("$dir/sobria/portada.svg"), "font-family:'Inter'"), 'la sobria no incrusta Inter');
-            verdadero(str_contains(leer("$dir/sobria/portada.svg"), 'font-weight:700'), 'el título de la sobria va en negrita');
+            noContiene(leer("$dir/sobria/portada.svg"), 'Source Serif', 'la sobria lleva la serif');
+            contiene(leer("$dir/sobria/portada.svg"), "font-family:'Inter'", 'la sobria no incrusta Inter');
+            contiene(leer("$dir/sobria/portada.svg"), 'font-weight:700', 'el título de la sobria va en negrita');
 
             // Cada trozo lleva su unicode-range y es de verdad un archivo woff2.
             verdadero(preg_match('/base64,([A-Za-z0-9+\/=]+)\) format\(\'woff2\'\);unicode-range:(U\+[0-9A-F,\-U+]+)\}/', leer("$dir/clasica/contratapa.svg"), $datos) === 1, 'no hay un trozo completo');
@@ -87,8 +87,8 @@ return [
             // (El lomo escribe «título · autor»: el punto medio está en el trozo latino, así que lleva dos.)
             igual(2, $reglas("$dir/abc/lomo.svg", 'normal'));
             igual(3, $reglas("$dir/griego/lomo.svg", 'normal'));
-            verdadero(str_contains(leer("$dir/griego/lomo.svg"), 'U+3A3-'), 'falta el trozo griego');
-            verdadero(str_contains(leer("$dir/ruso/lomo.svg"), 'U+400-'), 'falta el trozo cirílico');
+            contiene(leer("$dir/griego/lomo.svg"), 'U+3A3-', 'falta el trozo griego');
+            contiene(leer("$dir/ruso/lomo.svg"), 'U+400-', 'falta el trozo cirílico');
             verdadero(filesize("$dir/clasica/lomo.svg") < 40000, 'el lomo pesa más de 40 KB: ' . filesize("$dir/clasica/lomo.svg"));
         });
     },
@@ -122,7 +122,7 @@ return [
                 $plantilla->medidaDe(['font-weight' => $malo]);
                 throw new RuntimeException("aceptó «{$malo}»");
             } catch (InvalidArgumentException $error) {
-                verdadero(str_contains($error->getMessage(), 'font-weight no válido'), $error->getMessage());
+                contiene($error->getMessage(), 'font-weight no válido', $error->getMessage());
             }
         }
     },

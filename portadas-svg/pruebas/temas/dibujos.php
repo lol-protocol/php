@@ -21,7 +21,7 @@ return [
         lanza(InvalidArgumentException::class, fn () => Degradado::desdeArray(['angulo' => 'x'], '#ffffff', '#000000'));
         lanza(InvalidArgumentException::class, fn () => Degradado::desdeArray(['colores' => ['#000000']], '#ffffff', '#000000'));
         lanza(InvalidArgumentException::class, fn () => Degradado::desdeArray(['colores' => ['#000000', 'rojo']], '#ffffff', '#000000'));
-        lanza(InvalidArgumentException::class, fn () => libroDeEjemplo(['degradado' => ['tipo' => 'cónico']]));
+        rechazaLibro(['degradado' => ['tipo' => 'cónico']]);
     },
 
     'Ningún texto se pisa con otro texto ni con los adornos' => function (): void {
@@ -159,7 +159,7 @@ return [
         $sin = svgDeEjemplo([], 'contratapa');
         $con = svgDeEjemplo(['categoria' => 'poesia'], 'contratapa');
         verdadero(substr_count($con, '<polyline') > substr_count($sin, '<polyline'), 'la lira no está');
-        igual(0, substr_count($sin, '<polyline'));
+        cuenta(0, $sin, '<polyline');
     },
 
     'El lomo lleva el motivo de la categoría solo si es ancho, y la portada sobria también' => function (): void {

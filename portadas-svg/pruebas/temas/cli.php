@@ -12,12 +12,12 @@ return [
     'Un JSON que es una lista o un valor suelto no se acepta como libro' => function (): void {
         foreach (['[1, 2, 3]', '"texto"', '42'] as $contenido) {
             $ruta = sys_get_temp_dir() . '/portadas-svg-lista-' . bin2hex(random_bytes(4)) . '.json';
-            file_put_contents($ruta, $contenido);
+            escribirArchivo($ruta, $contenido);
             try {
                 Libro::desdeArchivo($ruta);
                 throw new RuntimeException("se aceptó $contenido como libro");
             } catch (InvalidArgumentException $error) {
-                verdadero(str_contains($error->getMessage(), 'debe ser un objeto'), 'el mensaje no explica que debe ser un objeto: ' . $error->getMessage());
+                contiene($error->getMessage(), 'debe ser un objeto', 'el mensaje no explica que debe ser un objeto: ' . $error->getMessage());
             } finally {
                 unlink($ruta);
             }
@@ -27,11 +27,11 @@ return [
     'El CLI explica el uso y rechaza lo que no entiende' => function (): void {
         [$codigo, $salida] = correrCli(['--help']);
         igual(0, $codigo);
-        verdadero(str_contains($salida, 'Uso:'), '--help no imprime el uso');
+        contiene($salida, 'Uso:', '--help no imprime el uso');
 
         [$codigo, , $errores] = correrCli(['--nada']);
         igual(2, $codigo);
-        verdadero(str_contains($errores, '--nada'), 'el error no nombra la opción desconocida');
+        contiene($errores, '--nada', 'el error no nombra la opción desconocida');
 
         igual(2, correrCli(['--salida='])[0]);
         igual(2, correrCli([])[0]);
@@ -39,16 +39,14 @@ return [
 
         [$codigo, , $errores] = correrCli(['/no/existe.json']);
         igual(3, $codigo);
-        verdadero(str_contains($errores, '/no/existe.json'), 'el error no nombra el archivo');
-        verdadero(!str_contains($errores, 'Failed to open'), 'se coló un aviso de PHP');
+        contiene($errores, '/no/existe.json', 'el error no nombra el archivo');
+        noContiene($errores, 'Failed to open', 'se coló un aviso de PHP');
     },
 
     'Dos libros con el mismo nombre de archivo se rechazan sin escribir nada' => function (): void {
         conCarpeta(function (string $dir): void {
-            mkdir("$dir/a", 0777, true);
-            mkdir("$dir/b", 0777, true);
-            file_put_contents("$dir/a/libro.json", '{"titulo":"A","autor":"X","paginas":100}');
-            file_put_contents("$dir/b/libro.json", '{"titulo":"B","autor":"Y","paginas":100}');
+            escribirArchivo("$dir/a/libro.json", '{"titulo":"A","autor":"X","paginas":100}');
+            escribirArchivo("$dir/b/libro.json", '{"titulo":"B","autor":"Y","paginas":100}');
 
             $errores = '';
             $codigo = Cli::ejecutar(
@@ -79,26 +77,26 @@ return [
 
     'El CLI genera una lista CSV, avisa de las letras sin cubrir y no escribe nada si hay errores' => function (): void {
         conCarpeta(function (string $dir): void {
-            file_put_contents("$dir/buena.csv", "titulo,autor,paginas,tradicion\nLodz ა,Ana,100,griega\nDos,Beto,50,\n");
-            file_put_contents("$dir/mala.csv", "titulo,autor,paginas,tradicion\nUno,Ana,100,griega\nDos,,50,\n");
+            escribirArchivo("$dir/buena.csv", "titulo,autor,paginas,tradicion\nLodz ა,Ana,100,griega\nDos,Beto,50,\n");
+            escribirArchivo("$dir/mala.csv", "titulo,autor,paginas,tradicion\nUno,Ana,100,griega\nDos,,50,\n");
 
             [$codigo, $salida, $errores] = correrCli(["--lista=$dir/buena.csv", "--salida=$dir/salida"]);
             igual(0, $codigo);
             igual(['ana-lodz', 'beto-dos'], array_map('basename', glob("$dir/salida/*") ?: []));
             verdadero(is_file("$dir/salida/ana-lodz/portada.svg"), 'falta la portada');
-            verdadero(str_contains($errores, 'Aviso, ana-lodz: El título lleva letras que ni las fuentes ni las fuentes extra tienen (ა'), $errores);
+            contiene($errores, 'Aviso, ana-lodz: El título lleva letras que ni las fuentes ni las fuentes extra tienen (ა', $errores);
 
             // Una fila mala: ninguna carpeta se escribe, ni la de la fila buena.
             [$codigo, , $errores] = correrCli(["--lista=$dir/mala.csv", "--salida=$dir/otra"]);
             igual(3, $codigo);
-            verdadero(str_contains($errores, 'fila 3'), $errores);
+            contiene($errores, 'fila 3', $errores);
             verdadero(!is_dir("$dir/otra"), 'escribió algo con errores en la lista');
 
             // Un libro de la lista y otro de un JSON con el mismo nombre de carpeta se rechazan.
-            file_put_contents("$dir/ana-lodz.json", '{"titulo":"X","autor":"Y","paginas":10}');
+            escribirArchivo("$dir/ana-lodz.json", '{"titulo":"X","autor":"Y","paginas":10}');
             [$codigo, , $errores] = correrCli(["--lista=$dir/buena.csv", "$dir/ana-lodz.json", "--salida=$dir/tercera"]);
             igual(3, $codigo);
-            verdadero(str_contains($errores, "se llaman igual ('ana-lodz')"), $errores);
+            contiene($errores, "se llaman igual ('ana-lodz')", $errores);
             verdadero(!is_dir("$dir/tercera"), 'escribió algo con un nombre repetido');
 
             [$codigo, , $errores] = correrCli(['--lista=']);
@@ -110,12 +108,12 @@ return [
 
     'El CLI puede escribir solo lo que cambió, un manifiesto y un JSON, y da el código de salida que toca' => function (): void {
         conCarpeta(function (string $dir): void {
-            file_put_contents("$dir/lista.csv", "titulo,autor,paginas\nUno,Ana,100\nDos,Beto,50\n");
+            escribirArchivo("$dir/lista.csv", "titulo,autor,paginas\nUno,Ana,100\nDos,Beto,50\n");
             $opciones = ["--lista=$dir/lista.csv", "--salida=$dir/salida", '--incremental', '--manifiesto'];
 
             [$codigo, $texto] = correrCli($opciones);
             igual(0, $codigo);
-            verdadero(str_contains($texto, '2 libros (2 escritos, 0 sin cambios)'), $texto);
+            contiene($texto, '2 libros (2 escritos, 0 sin cambios)', $texto);
             $manifiesto = json_decode(leer("$dir/salida/manifiesto.json"), true);
             verdadero(is_array($manifiesto) && $manifiesto['total'] === 2 && $manifiesto['escritos'] === 2, 'manifiesto.json');
             $primero = is_array($manifiesto) && is_array($manifiesto['libros'] ?? null) ? ($manifiesto['libros'][0] ?? null) : null;
@@ -125,19 +123,19 @@ return [
             // Segunda vez, sin tocar nada: no se escribe ningún libro.
             $hora = filemtime("$dir/salida/ana-uno/portada.svg");
             [, $texto] = correrCli($opciones);
-            verdadero(str_contains($texto, '0 escritos, 2 sin cambios'), $texto);
+            contiene($texto, '0 escritos, 2 sin cambios', $texto);
             igual($hora, filemtime("$dir/salida/ana-uno/portada.svg"));
 
             // Cambia un libro: solo ese se vuelve a escribir. Y si falta una pieza, también.
-            file_put_contents("$dir/lista.csv", "titulo,autor,paginas\nUno,Ana,120\nDos,Beto,50\n");
+            escribirArchivo("$dir/lista.csv", "titulo,autor,paginas\nUno,Ana,120\nDos,Beto,50\n");
             [, $texto] = correrCli($opciones);
-            verdadero(str_contains($texto, '1 escritos, 1 sin cambios'), $texto);
+            contiene($texto, '1 escritos, 1 sin cambios', $texto);
             unlink("$dir/salida/beto-dos/lomo.svg");
             [, $texto] = correrCli($opciones);
             verdadero(str_contains($texto, '1 escritos, 1 sin cambios') && is_file("$dir/salida/beto-dos/lomo.svg"), $texto);
             // Sin --incremental se escribe todo, y no deja marcas de «sin cambios».
             [, $texto] = correrCli(["--lista=$dir/lista.csv", "--salida=$dir/salida"]);
-            verdadero(!str_contains($texto, ': sin cambios'), $texto);
+            noContiene($texto, ': sin cambios', $texto);
 
             // --json imprime el manifiesto y nada más por la salida estándar.
             [$codigo, $json] = correrCli(["--lista=$dir/lista.csv", "--salida=$dir/otra", '--json']);
@@ -146,7 +144,7 @@ return [
             verdadero(is_array($datos) && $datos['total'] === 2 && !str_contains($json, 'otra/ana-uno:'), $json);
 
             // Códigos de salida: datos que no valen = 3, uso incorrecto = 2.
-            file_put_contents("$dir/mala.csv", "titulo,autor,paginas\nUno,,100\n");
+            escribirArchivo("$dir/mala.csv", "titulo,autor,paginas\nUno,,100\n");
             [$codigo] = correrCli(["--lista=$dir/mala.csv", "--salida=$dir/x"]);
             igual(3, $codigo);
             [$codigo] = correrCli(['--incremental']);
@@ -160,18 +158,17 @@ return [
             for ($i = 1; $i <= 8; $i++) {
                 $filas .= "libro-$i,Título $i & más,Autor $i,100\n";
             }
-            file_put_contents("$dir/lista.csv", $filas);
+            escribirArchivo("$dir/lista.csv", $filas);
             [$codigo] = correrCli(["--lista=$dir/lista.csv", "--salida=$dir/salida", '--indice']);
             igual(0, $codigo);
             $svg = leer("$dir/salida/indice.svg");
-            $doc = new DOMDocument();
-            verdadero($doc->loadXML($svg) !== false, 'el índice es XML válido');
-            igual(8, substr_count($svg, '<image '));
-            verdadero(str_contains($svg, 'xlink:href="libro-8/portada.svg"'), 'cada miniatura apunta a su portada');
-            verdadero(str_contains($svg, 'Título 1 &amp; más'), 'los títulos van escapados');
+            documentoDeTexto($svg, 'el índice');
+            cuenta(8, $svg, '<image ');
+            contiene($svg, 'xlink:href="libro-8/portada.svg"', 'cada miniatura apunta a su portada');
+            contiene($svg, 'Título 1 &amp; más', 'los títulos van escapados');
             verdadero(!str_contains($svg, '<script') && !str_contains($svg, '<foreignObject'), 'sin scripts ni HTML');
             [, $ayuda] = correrCli(['--help']);
-            verdadero(str_contains($ayuda, '--indice'), 'la ayuda describe --indice');
+            contiene($ayuda, '--indice', 'la ayuda describe --indice');
         });
     },
 
@@ -183,11 +180,11 @@ return [
                 mkdir("$dir/salida-$archivo/$archivo", 0777, true);
                 [$codigo, , $errores] = correrCli([$libro, $opcion, "--salida=$dir/salida-$archivo"]);
                 igual(1, $codigo);
-                verdadero(str_contains($errores, "No se pudo escribir $dir/salida-$archivo/$archivo"), "$archivo: el error dice qué no se pudo escribir");
-                verdadero(!str_contains($errores, 'Warning'), "$archivo: sin aviso de PHP");
+                contiene($errores, "No se pudo escribir $dir/salida-$archivo/$archivo", "$archivo: el error dice qué no se pudo escribir");
+                noContiene($errores, 'Warning', "$archivo: sin aviso de PHP");
             }
             // Una carpeta de salida que cuelga de un archivo: no se puede crear.
-            file_put_contents("$dir/archivo", 'x');
+            escribirArchivo("$dir/archivo", 'x');
             [$codigo, , $errores] = correrCli([$libro, "--salida=$dir/archivo/dentro"]);
             igual(1, $codigo);
             verdadero(str_contains($errores, 'No se pudo crear la carpeta') && !str_contains($errores, 'Warning'), 'carpeta imposible: un solo error, en español');
@@ -201,6 +198,6 @@ return [
             verdadero(str_contains($errores, "$opcion necesita su valor") && !str_contains($errores, 'desconocida'), "$opcion: dice que falta el valor");
         }
         [, , $errores] = correrCli(['--nada']);
-        verdadero(str_contains($errores, 'Opción desconocida: --nada'), 'una opción que no existe sigue siendo desconocida');
+        contiene($errores, 'Opción desconocida: --nada', 'una opción que no existe sigue siendo desconocida');
     },
 ];

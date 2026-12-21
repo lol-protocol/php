@@ -29,11 +29,23 @@ function svgDeEjemplo(array $cambios = [], string $pieza = 'portada', bool $traz
 {
     $svg = '';
     conCarpeta(static function (string $dir) use ($cambios, $pieza, $trazos, &$svg): void {
-        Generador::escribir(libroDeEjemplo($cambios), $dir, $trazos);
+        escribirDeEjemplo($cambios, $dir, $trazos);
         $svg = leer("$dir/$pieza.svg");
     });
 
     return $svg;
+}
+
+/**
+ * Escribe el libro de ejemplo (con estos cambios) en `$dir` y devuelve los archivos escritos.
+ *
+ * @param array<string, mixed> $cambios
+ * @param list<string> $ocultar
+ * @return list<string>
+ */
+function escribirDeEjemplo(array $cambios, string $dir, bool $trazos = false, array $ocultar = []): array
+{
+    return Generador::escribir(libroDeEjemplo($cambios), $dir, $trazos, $ocultar);
 }
 
 /**

@@ -7,7 +7,6 @@ use PortadasSvg\Dibujo\Color;
 use PortadasSvg\Dibujo\Degradado;
 use PortadasSvg\Dibujo\Ean13;
 use PortadasSvg\Dibujo\Rectangulo;
-use PortadasSvg\Salida\Generador;
 
 /** Pruebas de los colores y los degradados. Las funciones auxiliares están en ../ayudas/. */
 
@@ -28,14 +27,14 @@ return [
     'Degradado lineal cruza el lienzo de borde a borde' => function (): void {
         $degradado = Degradado::desdeArray(['angulo' => 0, 'colores' => ['#000000', '#ffffff']], '#000000', '#111111');
         $defs = $degradado->defs(new Rectangulo(0.0, 0.0, 100.0, 50.0));
-        verdadero(str_contains($defs, 'x1="0" y1="25" x2="100" y2="25"'), "extremos mal: $defs");
+        contiene($defs, 'x1="0" y1="25" x2="100" y2="25"', "extremos mal: $defs");
         verdadero(str_contains($defs, 'offset="0" stop-color="#000000"') && str_contains($defs, 'offset="1" stop-color="#ffffff"'), "paradas mal: $defs");
     },
 
     'Degradado radial llega a la esquina con el último color' => function (): void {
         $degradado = Degradado::desdeArray(['tipo' => 'radial', 'colores' => ['#ffffff', '#000000']], '#ffffff', '#111111');
         $defs = $degradado->defs(new Rectangulo(0.0, 0.0, 100.0, 50.0));
-        verdadero(str_contains($defs, 'cx="50" cy="25" r="55.902"'), "radio mal: $defs");
+        contiene($defs, 'cx="50" cy="25" r="55.902"', "radio mal: $defs");
     },
 
     'Degradado «auto» se aleja del color de texto' => function (): void {
@@ -46,14 +45,14 @@ return [
 
     'Con degradado, cada pieza lo referencia y no lleva HTML ni JS' => function (): void {
         conCarpeta(function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['degradado' => ['angulo' => 90]]), $dir);
+            escribirDeEjemplo(['degradado' => ['angulo' => 90]], $dir);
             foreach (glob("$dir/*.svg") ?: [] as $archivo) {
                 $svg = leer($archivo);
-                verdadero(str_contains($svg, '<linearGradient'), "$archivo sin degradado");
-                verdadero(str_contains($svg, 'fill="url(#fondo-degradado)"'), "$archivo no usa el degradado");
+                contiene($svg, '<linearGradient', "$archivo sin degradado");
+                contiene($svg, 'fill="url(#fondo-degradado)"', "$archivo no usa el degradado");
                 verdadero(!str_contains($svg, '<script') && !str_contains($svg, '<html'), "$archivo lleva HTML o JS");
             }
-            verdadero(str_contains(leer("$dir/medidas.txt"), 'Fondo: degradado lineal, 90°'), 'medidas.txt no describe el fondo');
+            contiene(leer("$dir/medidas.txt"), 'Fondo: degradado lineal, 90°', 'medidas.txt no describe el fondo');
         });
     },
     'Un salto de línea al final no vuelve válido un color, un número ni un EAN' => function (): void {

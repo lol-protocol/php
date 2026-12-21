@@ -38,12 +38,12 @@ return [
 
     'Libro rechaza los datos que no tienen sentido' => function (): void {
         lanza(InvalidArgumentException::class, fn () => Libro::desdeArray('x', ['autor' => 'A', 'paginas' => 10]));
-        lanza(InvalidArgumentException::class, fn () => libroDeEjemplo(['plantilla' => 'inexistente']));
-        lanza(InvalidArgumentException::class, fn () => libroDeEjemplo(['colores' => ['fondo' => '#xyz']]));
-        lanza(InvalidArgumentException::class, fn () => libroDeEjemplo(['colores' => ['borde' => '#000000']]));
-        lanza(InvalidArgumentException::class, fn () => libroDeEjemplo(['solapas_mm' => 20]));
-        lanza(InvalidArgumentException::class, fn () => libroDeEjemplo(['paginas' => null]));
-        lanza(InvalidArgumentException::class, fn () => libroDeEjemplo(['lomo_direccion' => 'raro']));
+        rechazaLibro(['plantilla' => 'inexistente']);
+        rechazaLibro(['colores' => ['fondo' => '#xyz']]);
+        rechazaLibro(['colores' => ['borde' => '#000000']]);
+        rechazaLibro(['solapas_mm' => 20]);
+        rechazaLibro(['paginas' => null]);
+        rechazaLibro(['lomo_direccion' => 'raro']);
     },
 
     'Plantilla::crear rechaza una plantilla que no existe' => function (): void {
@@ -53,14 +53,13 @@ return [
     'Generador escribe SVG bien formados, y el sobrelomo solo con solapas' => function (): void {
         conCarpeta(function (string $dir): void {
 
-            $sin = Generador::escribir(libroDeEjemplo(), "$dir/sin");
+            $sin = escribirDeEjemplo([], "$dir/sin");
             igual(['portada.svg', 'contratapa.svg', 'lomo.svg', 'cubierta-completa.svg', 'medidas.txt'], $sin);
 
-            $con = Generador::escribir(libroDeEjemplo(['solapas_mm' => 90]), "$dir/con");
+            $con = escribirDeEjemplo(['solapas_mm' => 90], "$dir/con");
             igual(['portada.svg', 'contratapa.svg', 'lomo.svg', 'sobrelomo.svg', 'medidas.txt'], $con);
             foreach (glob("$dir/con/*.svg") ?: [] as $archivo) {
-                $xml = new DOMDocument();
-                verdadero($xml->loadXML(leer($archivo)), "$archivo no es XML válido");
+                $xml = documentoXml($archivo);
             }
 
         });
@@ -94,7 +93,7 @@ return [
             try {
                 libroDeEjemplo($cambios);
             } catch (InvalidArgumentException $error) {
-                verdadero(str_contains($error->getMessage(), $campo), "el error no nombra '$campo': " . $error->getMessage());
+                contiene($error->getMessage(), $campo, "el error no nombra '$campo': " . $error->getMessage());
                 continue;
             }
             throw new RuntimeException("se aceptó un valor fuera de límites: $campo");
@@ -107,23 +106,23 @@ return [
 
     'Escribir de nuevo quita las piezas que ya no tocan' => function (): void {
         conCarpeta(function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['solapas_mm' => 90]), $dir);
-            $sinSolapas = Generador::escribir(libroDeEjemplo(), $dir);
+            escribirDeEjemplo(['solapas_mm' => 90], $dir);
+            $sinSolapas = escribirDeEjemplo([], $dir);
 
             igual(['portada.svg', 'contratapa.svg', 'lomo.svg', 'cubierta-completa.svg', 'medidas.txt'], $sinSolapas);
             verdadero(!is_file("$dir/sobrelomo.svg"), 'sigue en la carpeta el sobrelomo de la escritura anterior');
-            verdadero(!str_contains(leer("$dir/medidas.txt"), 'sobrelomo.svg'), 'medidas.txt sigue listando el sobrelomo');
+            noContiene(leer("$dir/medidas.txt"), 'sobrelomo.svg', 'medidas.txt sigue listando el sobrelomo');
         });
     },
 
     'Un JSON roto nombra el archivo que falla' => function (): void {
         $ruta = sys_get_temp_dir() . '/portadas-svg-roto-' . bin2hex(random_bytes(4)) . '.json';
-        file_put_contents($ruta, '{"titulo": "x",}');
+        escribirArchivo($ruta, '{"titulo": "x",}');
         try {
             Libro::desdeArchivo($ruta);
             throw new RuntimeException('no lanzó con un JSON roto');
         } catch (InvalidArgumentException $error) {
-            verdadero(str_contains($error->getMessage(), $ruta), 'el mensaje no nombra el archivo: ' . $error->getMessage());
+            contiene($error->getMessage(), $ruta, 'el mensaje no nombra el archivo: ' . $error->getMessage());
         } finally {
             unlink($ruta);
         }
@@ -140,13 +139,13 @@ return [
     'Cada pieza lleva solo su parte del dibujo' => function (): void {
         conCarpeta(function (string $dir): void {
             // El título sale en el <title> de todas las piezas, así que la portada se identifica por su subtítulo.
-            Generador::escribir(libroDeEjemplo([
+            escribirDeEjemplo([
                 'subtitulo' => 'SUBTITULO-X',
                 'contratapa' => 'TEXTO-CONTRATAPA',
                 'solapa_contratapa' => 'TEXTO-SOLAPA-C',
                 'solapa_portada' => 'TEXTO-SOLAPA-P',
                 'solapas_mm' => 90,
-            ]), $dir);
+            ], $dir);
             // El título y la descripción de cada pieza nombran el libro y, en la contratapa, su texto: no cuentan como dibujo.
             $esta = static fn (string $archivo, string $texto): bool => str_contains((string) preg_replace('#<(title|desc)\b[^>]*>.*?</\1>#s', '', leer("$dir/$archivo")), $texto);
 

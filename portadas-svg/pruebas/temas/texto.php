@@ -5,7 +5,6 @@ declare(strict_types=1);
 use PortadasSvg\Dibujo\Disposicion;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Svg;
-use PortadasSvg\Salida\Generador;
 use PortadasSvg\Texto\MedidorFijo;
 use PortadasSvg\Texto\Texto;
 
@@ -31,7 +30,7 @@ return [
     },
 
     'Svg::lineas conserva las líneas en blanco con un espacio de no ruptura' => function (): void {
-        verdadero(str_contains(Svg::lineas(['a', '', 'b'], 0.0, 1.0, 1.35), "\u{00A0}"), 'la línea vacía no lleva espacio');
+        contiene(Svg::lineas(['a', '', 'b'], 0.0, 1.0, 1.35), "\u{00A0}", 'la línea vacía no lleva espacio');
     },
 
     'Texto::envolver corta las palabras más largas que la línea' => function (): void {
@@ -60,7 +59,7 @@ return [
     },
 
     'El título se escapa en el SVG' => function (): void {
-        verdadero(str_contains(svgDeEjemplo(['titulo' => 'Ana & Luis']), 'Ana &amp; Luis'), 'el & no se escapó');
+        contiene(svgDeEjemplo(['titulo' => 'Ana & Luis']), 'Ana &amp; Luis', 'el & no se escapó');
     },
 
     'Texto::unaLinea descuenta el espaciado entre letras' => function (): void {
@@ -123,11 +122,10 @@ return [
 
     'Un salto de página pegado en un texto no rompe los SVG' => function (): void {
         conCarpeta(function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['titulo' => "Título\x0Ccon control", 'contratapa' => "Texto\x0Bcon otro", 'solapas_mm' => 90]), $dir);
+            escribirDeEjemplo(['titulo' => "Título\x0Ccon control", 'contratapa' => "Texto\x0Bcon otro", 'solapas_mm' => 90], $dir);
             libxml_use_internal_errors(true);
             foreach (glob("$dir/*.svg") ?: [] as $archivo) {
-                $xml = new DOMDocument();
-                verdadero($xml->load($archivo), "$archivo no es XML válido");
+                documentoXml($archivo);
             }
         });
     },
@@ -144,22 +142,20 @@ return [
 
     'Cada SVG se anuncia como imagen con título, descripción e idioma' => function (): void {
         conCarpeta(function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['subtitulo' => 'Sub', 'contratapa' => "Primer párrafo.\n\nSegundo   párrafo.", 'idioma' => 'pt-BR']), "$dir/libro");
+            escribirDeEjemplo(['subtitulo' => 'Sub', 'contratapa' => "Primer párrafo.\n\nSegundo   párrafo.", 'idioma' => 'pt-BR'], "$dir/libro");
             foreach (['portada', 'contratapa', 'lomo', 'cubierta-completa'] as $pieza) {
-                $doc = new DOMDocument();
-                verdadero($doc->load("$dir/libro/$pieza.svg"), "$pieza no es XML válido");
+                $doc = documentoXml("$dir/libro/$pieza.svg");
                 $raiz = $doc->documentElement ?? throw new RuntimeException("$pieza no tiene raíz");
                 igual('img', $raiz->getAttribute('role'));
                 igual('titulo descripcion', $raiz->getAttribute('aria-labelledby'));
                 igual('pt-BR', $raiz->getAttribute('lang'));
                 igual('pt-BR', $raiz->getAttributeNS('http://www.w3.org/XML/1998/namespace', 'lang'));
-                verdadero(str_contains(textoDe($doc, 'title'), 'Título de prueba'), 'el título no nombra el libro');
-                verdadero(str_contains(textoDe($doc, 'desc'), '«Título de prueba»: Sub, de Autor de prueba.'), "la descripción de $pieza no dice de qué libro es");
+                contiene(textoDe($doc, 'title'), 'Título de prueba', 'el título no nombra el libro');
+                contiene(textoDe($doc, 'desc'), '«Título de prueba»: Sub, de Autor de prueba.', "la descripción de $pieza no dice de qué libro es");
             }
-            $desc = new DOMDocument();
-            $desc->load("$dir/libro/contratapa.svg");
-            verdadero(str_contains(textoDe($desc, 'desc'), 'Primer párrafo. Segundo párrafo.'), 'la descripción de la contratapa no lleva su texto');
-            lanza(InvalidArgumentException::class, fn () => libroDeEjemplo(['idioma' => 'español']));
+            $desc = documentoXml("$dir/libro/contratapa.svg");
+            contiene(textoDe($desc, 'desc'), 'Primer párrafo. Segundo párrafo.', 'la descripción de la contratapa no lleva su texto');
+            rechazaLibro(['idioma' => 'español']);
             igual('es', libroDeEjemplo()->idioma);
         });
     },

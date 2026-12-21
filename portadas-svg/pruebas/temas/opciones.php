@@ -45,14 +45,14 @@ return [
     },
 
     'Opciones dice qué está mal: sin libros, desconocida, sin valor, combinaciones y carpetas que no existen' => function (): void {
-        verdadero(str_contains(mensajeDeUso([]), 'Falta el archivo JSON'), 'sin libros');
-        verdadero(str_contains(mensajeDeUso(['--rara', 'x.json']), 'Opción desconocida: --rara'), 'desconocida');
-        verdadero(str_contains(mensajeDeUso(['--salida']), '--salida necesita su valor pegado con «=»'), 'sin el «=»');
-        verdadero(str_contains(mensajeDeUso(['--lista=']), '--lista necesita un archivo'), 'valor vacío');
-        verdadero(str_contains(mensajeDeUso(['--salida=', 'x.json']), '--salida necesita una carpeta'), 'salida vacía');
-        verdadero(str_contains(mensajeDeUso(['--comprobar', 'x.json']), '--comprobar no admite archivos'), 'comprobar con libros');
-        verdadero(str_contains(mensajeDeUso(['--comprobar', '--interruptores=../i']), '--comprobar no admite --interruptores'), 'comprobar con interruptores');
-        verdadero(str_contains(mensajeDeUso(['--extra=/no/existe', 'x.json']), 'que exista'), 'extra que no existe');
+        contiene(mensajeDeUso([]), 'Falta el archivo JSON', 'sin libros');
+        contiene(mensajeDeUso(['--rara', 'x.json']), 'Opción desconocida: --rara', 'desconocida');
+        contiene(mensajeDeUso(['--salida']), '--salida necesita su valor pegado con «=»', 'sin el «=»');
+        contiene(mensajeDeUso(['--lista=']), '--lista necesita un archivo', 'valor vacío');
+        contiene(mensajeDeUso(['--salida=', 'x.json']), '--salida necesita una carpeta', 'salida vacía');
+        contiene(mensajeDeUso(['--comprobar', 'x.json']), '--comprobar no admite archivos', 'comprobar con libros');
+        contiene(mensajeDeUso(['--comprobar', '--interruptores=../i']), '--comprobar no admite --interruptores', 'comprobar con interruptores');
+        contiene(mensajeDeUso(['--extra=/no/existe', 'x.json']), 'que exista', 'extra que no existe');
         lanza(InvalidArgumentException::class, static fn () => Opciones::desdeArgumentos([], '/raiz'));
     },
 
@@ -74,7 +74,7 @@ return [
             Archivos::borrar("$dir/a/b/x.txt");
             verdadero(!is_file("$dir/a/b/x.txt"), 'borrado');
             Archivos::borrar("$dir/a/b/x.txt"); // borrar lo que no existe no es un error
-            file_put_contents("$dir/archivo", 'x');
+            escribirArchivo("$dir/archivo", 'x');
             lanza(RuntimeException::class, static fn () => Archivos::crearCarpeta("$dir/archivo/dentro"));
             lanza(RuntimeException::class, static fn () => Archivos::guardar("$dir/no-existe/x.txt", 'x'));
         });
@@ -83,7 +83,7 @@ return [
     'Generador no crea la carpeta ni toca la que hay si algo falla al dibujar' => function (): void {
         conCarpeta(static function (string $dir): void {
             $imagen = "$dir/foto.svg";
-            file_put_contents($imagen, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
+            escribirArchivo($imagen, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
             $libro = libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => $imagen]);
             $archivos = Generador::escribir($libro, "$dir/escrito");
             verdadero(in_array(Generador::RESUMEN, $archivos, true) && is_file("$dir/escrito/" . Generador::RESUMEN), 'el resumen va con las piezas');
@@ -100,7 +100,7 @@ return [
 
     'Libro rechaza un formato que no es objeto ni nombre, y todo error dice de qué libro habla' => function (): void {
         foreach ([[1, 2], 5, true] as $malo) {
-            lanza(InvalidArgumentException::class, static fn () => libroDeEjemplo(['formato' => $malo]));
+            rechazaLibro(['formato' => $malo]);
         }
         foreach ([['titulo' => ['a']], ['paginas' => 'x'], ['sangrado_mm' => -1], ['formato' => 'gigante'], ['idioma' => 'Español'], ['colores' => ['fondo' => 'rojo']]] as $cambios) {
             try {
@@ -127,11 +127,11 @@ return [
                 'javascript' => '<a xlink:href="javascript:alert(1)"><rect width="1" height="1"/></a>',
             ];
             foreach ($malos as $nombre => $dentro) {
-                file_put_contents("$dir/$nombre.svg", $svg($dentro));
-                lanza(InvalidArgumentException::class, static fn () => libroDeEjemplo(['imagen' => "$dir/$nombre.svg"]));
+                escribirArchivo("$dir/$nombre.svg", $svg($dentro));
+                rechazaLibro(['imagen' => "$dir/$nombre.svg"]);
             }
             // Lo que no carga nada de fuera sí vale: referencias internas y datos incrustados.
-            file_put_contents("$dir/bien.svg", $svg('<defs><linearGradient id="g"><stop offset="0"/></linearGradient></defs><rect width="10" height="10" fill="url(#g)"/><use xlink:href="#g"/>'));
+            escribirArchivo("$dir/bien.svg", $svg('<defs><linearGradient id="g"><stop offset="0"/></linearGradient></defs><rect width="10" height="10" fill="url(#g)"/><use xlink:href="#g"/>'));
             verdadero(libroDeEjemplo(['imagen' => "$dir/bien.svg"])->imagen !== null, 'un SVG con referencias internas vale');
         });
     },

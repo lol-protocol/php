@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use PortadasSvg\Dibujo\Color;
 use PortadasSvg\Libro\Lectura\LectorDeFormato;
-use PortadasSvg\Salida\Generador;
 
 /** Pruebas del diseño: formatos con nombre, tema, volumen, logo en el lomo y las plantillas ilustrada y cartel. Las funciones auxiliares están en ../ayudas/. */
 
@@ -17,7 +16,7 @@ return [
             aproximado($ancho, libroDeEjemplo(['formato' => $nombre])->formato->ancho);
             aproximado($alto, libroDeEjemplo(['formato' => $nombre])->formato->alto);
         }
-        lanza(InvalidArgumentException::class, static fn () => libroDeEjemplo(['formato' => 'gigante']));
+        rechazaLibro(['formato' => 'gigante']);
         // El formato como objeto con medidas sigue valiendo.
         aproximado(120.0, libroDeEjemplo(['formato' => ['ancho_mm' => 120, 'alto_mm' => 190]])->formato->ancho);
     },
@@ -33,7 +32,7 @@ return [
         }
         // Sin categoría, el tema también vale.
         verdadero(!Color::esClaro(libroDeEjemplo(['tema' => 'oscuro'])->colores['fondo']), 'el tema oscuro sin categoría');
-        lanza(InvalidArgumentException::class, static fn () => libroDeEjemplo(['tema' => 'sepia']));
+        rechazaLibro(['tema' => 'sepia']);
     },
 
     'El volumen va en el pie y en el lomo: en grande si es ancho, y en el texto girado si es estrecho' => function (): void {
@@ -41,22 +40,22 @@ return [
         $estrecho = ['volumen' => '3', 'lomo_mm' => 4];
         $loancho = svgDeEjemplo($ancho, 'lomo');
         $sin = svgDeEjemplo(['coleccion' => 'Clásicos'], 'lomo');
-        verdadero(str_contains(svgDeEjemplo($ancho, 'contratapa'), 'Clásicos · Vol. 3'), 'el pie lleva colección y volumen');
+        contiene(svgDeEjemplo($ancho, 'contratapa'), 'Clásicos · Vol. 3', 'el pie lleva colección y volumen');
         verdadero(str_contains($loancho, '>3</tspan>') && !str_contains($loancho, 'Vol.'), 'el lomo ancho lleva el número en grande');
-        verdadero(str_contains(svgDeEjemplo($estrecho, 'lomo'), 'Vol. 3'), 'el lomo estrecho lo lleva en el texto');
-        verdadero(str_contains(svgDeEjemplo($estrecho + ['idioma' => 'fr'], 'lomo'), 'T. 3'), 'en francés es «T. 3»');
+        contiene(svgDeEjemplo($estrecho, 'lomo'), 'Vol. 3', 'el lomo estrecho lo lleva en el texto');
+        contiene(svgDeEjemplo($estrecho + ['idioma' => 'fr'], 'lomo'), 'T. 3', 'en francés es «T. 3»');
         verdadero(!str_contains($sin, 'Vol.') && !str_contains($sin, '<tspan'), 'sin volumen no se escribe nada');
     },
 
     'El logo va abajo del lomo ancho, y el motivo sube sobre él' => function (): void {
         conCarpeta(static function (string $dir): void {
-            file_put_contents("$dir/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
-            Generador::escribir(libroDeEjemplo(['logo' => "$dir/logo.svg", 'categoria' => 'filosofia']), "$dir/ancho");
-            Generador::escribir(libroDeEjemplo(['logo' => "$dir/logo.svg", 'lomo_mm' => 4]), "$dir/estrecho");
-            Generador::escribir(libroDeEjemplo(['categoria' => 'filosofia']), "$dir/sin");
+            escribirArchivo("$dir/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
+            escribirDeEjemplo(['logo' => "$dir/logo.svg", 'categoria' => 'filosofia'], "$dir/ancho");
+            escribirDeEjemplo(['logo' => "$dir/logo.svg", 'lomo_mm' => 4], "$dir/estrecho");
+            escribirDeEjemplo(['categoria' => 'filosofia'], "$dir/sin");
             $ancho = leer("$dir/ancho/lomo.svg");
-            verdadero(str_contains($ancho, '<image '), 'el lomo ancho lleva el logo');
-            verdadero(!str_contains(leer("$dir/estrecho/lomo.svg"), '<image '), 'el estrecho no');
+            contiene($ancho, '<image ', 'el lomo ancho lleva el logo');
+            noContiene(leer("$dir/estrecho/lomo.svg"), '<image ', 'el estrecho no');
             verdadero(strlen($ancho) > strlen(leer("$dir/sin/lomo.svg")), 'el logo y el motivo conviven');
         });
     },
@@ -65,7 +64,7 @@ return [
         $g = svgDeEjemplo(['plantilla' => 'geometrica', 'titulo' => 'Dune']);
         verdadero(str_contains($g, '<circle') && str_contains($g, '<path') && str_contains($g, 'Dune'), 'geométrica: círculo, cuarto de círculo y título');
         $m = svgDeEjemplo(['plantilla' => 'monograma', 'titulo' => '¿Quién? Yo', 'tradicion' => 'griega']);
-        verdadero(str_contains($m, '>Q<'), 'monograma: la inicial es la primera letra, sin la «¿»');
-        verdadero(str_contains($m, 'text-anchor="middle"'), 'monograma: centrado');
+        contiene($m, '>Q<', 'monograma: la inicial es la primera letra, sin la «¿»');
+        contiene($m, 'text-anchor="middle"', 'monograma: centrado');
     },
 ];

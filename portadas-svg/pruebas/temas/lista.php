@@ -20,8 +20,8 @@ return [
         igual('cuentos', $libros[3]->categoria); // escrita por su nombre, con mayúsculas y espacios
         igual('arabe', $libros[3]->tradicion); // escrita con tilde
         igual('Lo que no conviene a la colmena, no conviene a la abeja.', $libros[0]->textos->cita);
-        verdadero(str_contains($libros[1]->textos->contratapa, 'tradición china'), 'falta la tradición');
-        verdadero(!str_contains($libros[1]->textos->contratapa, '«»'), 'cita vacía');
+        contiene($libros[1]->textos->contratapa, 'tradición china', 'falta la tradición');
+        noContiene($libros[1]->textos->contratapa, '«»', 'cita vacía');
     },
 
     'La lista acepta ; o tabulador, BOM, encabezados con tilde y celdas con saltos de línea' => function (): void {
@@ -31,7 +31,7 @@ return [
                 . "\r\n"
                 . ";;;;;;\r\n"
                 . "Dos;Beto;50;;;;\r\n";
-            file_put_contents("$dir/lista.csv", $contenido);
+            escribirArchivo("$dir/lista.csv", $contenido);
             $libros = Lista::leer("$dir/lista.csv");
             igual(['ana-uno-y-dos', 'beto-dos'], array_map(static fn (Libro $libro): string => $libro->id, $libros));
             igual('Uno; y dos', $libros[0]->textos->titulo);
@@ -39,14 +39,14 @@ return [
             igual('#112233', $libros[0]->colores['fondo']);
             aproximado(5.0, $libros[0]->formato->lomo); // 100 páginas: 50 hojas de 0,1 mm
             aproximado(2.5, $libros[1]->formato->lomo); // 50 páginas: 25 hojas
-            file_put_contents("$dir/tab.csv", "titulo\tautor\tpaginas\nUno\tAna\t10\n");
+            escribirArchivo("$dir/tab.csv", "titulo\tautor\tpaginas\nUno\tAna\t10\n");
             igual('Uno', Lista::leer("$dir/tab.csv")[0]->textos->titulo);
         });
     },
 
     'La lista da todos los errores juntos, con el número de fila' => function (): void {
         conCarpeta(function (string $dir): void {
-            file_put_contents("$dir/lista.csv", implode("\n", [
+            escribirArchivo("$dir/lista.csv", implode("\n", [
                 'titulo,autor,paginas,tradicion,categoria,id',
                 'Bien,Ana,100,griega,poesia,',            // fila 2: bien
                 'Sin autor,,100,,,',                      // fila 3
@@ -62,7 +62,7 @@ return [
                 throw new RuntimeException('no lanzó');
             } catch (InvalidArgumentException $error) {
                 $mensaje = $error->getMessage();
-                verdadero(str_contains($mensaje, '7 filas con errores'), $mensaje);
+                contiene($mensaje, '7 filas con errores', $mensaje);
                 foreach ([
                     "fila 3 («Sin autor»): 'titulo' y 'autor' son obligatorios",
                     "fila 4 («Mala tradición»): 'tradicion': la tradición «marciana» no existe",
@@ -72,9 +72,9 @@ return [
                     "fila 8 («Bien»): el id 'ana-bien' ya lo usa la fila 2",
                     "fila 9 («Demasiadas»): tiene más celdas que columnas",
                 ] as $esperado) {
-                    verdadero(str_contains($mensaje, $esperado), "falta «{$esperado}» en:\n$mensaje");
+                    contiene($mensaje, $esperado, "falta «{$esperado}» en:\n$mensaje");
                 }
-                verdadero(!str_contains($mensaje, 'fila 2 ('), 'la fila buena no debe salir como error');
+                noContiene($mensaje, 'fila 2 (', 'la fila buena no debe salir como error');
             }
         });
     },
@@ -82,12 +82,12 @@ return [
     'La lista rechaza un archivo que no sirve' => function (): void {
         conCarpeta(function (string $dir): void {
             $caso = static function (string $contenido, string $esperado) use ($dir): void {
-                file_put_contents("$dir/lista.csv", $contenido);
+                escribirArchivo("$dir/lista.csv", $contenido);
                 try {
                     Lista::leer("$dir/lista.csv");
                     throw new RuntimeException("no lanzó con «{$contenido}»");
                 } catch (InvalidArgumentException $error) {
-                    verdadero(str_contains($error->getMessage(), $esperado), "esperado «{$esperado}» en: " . $error->getMessage());
+                    contiene($error->getMessage(), $esperado, "esperado «{$esperado}» en: " . $error->getMessage());
                 }
             };
             $caso("titulo,autor,tradicioon\nA,B,griega\n", 'columnas que no conozco: «tradicioon»');
@@ -102,7 +102,7 @@ return [
 
     'La lista admite formato, sangrado, grosor, sentido del lomo, idioma y degradado' => function (): void {
         conCarpeta(function (string $dir): void {
-            file_put_contents("$dir/lista.csv", implode("\n", [
+            escribirArchivo("$dir/lista.csv", implode("\n", [
                 'titulo,autor,paginas,ancho_mm,alto_mm,sangrado_mm,grosor_hoja_mm,lomo_direccion,idioma,degradado,degradado_tipo,degradado_angulo',
                 'Uno,Ana,100,"148,5",210,5,0.2,abajo-arriba,en,#112233 #445566,radial,',
                 'Dos,Beto,100,,,,,,,auto,,45',
@@ -127,7 +127,7 @@ return [
             aproximado(135.0, $libros[2]->formato->ancho);
 
             foreach ([["degradado_angulo", "girado"], ["degradado_tipo", "cónico"], ["ancho_mm", "ancho"]] as [$columna, $valor]) {
-                file_put_contents("$dir/mala.csv", "titulo,autor,paginas,$columna\nUno,Ana,100,$valor\n");
+                escribirArchivo("$dir/mala.csv", "titulo,autor,paginas,$columna\nUno,Ana,100,$valor\n");
                 lanza(InvalidArgumentException::class, fn () => Lista::leer("$dir/mala.csv"));
             }
         });
@@ -135,7 +135,7 @@ return [
 
     'Con --omitir-errores la lista salta las filas malas y avisa de cada una' => function (): void {
         conCarpeta(function (string $dir): void {
-            file_put_contents("$dir/lista.csv", "titulo,autor,paginas,tradicion\nBuena,Ana,100,griega\nMala,Beto,100,marciana\nOtra buena,Cleo,50,\nSin autor,,50,\n");
+            escribirArchivo("$dir/lista.csv", "titulo,autor,paginas,tradicion\nBuena,Ana,100,griega\nMala,Beto,100,marciana\nOtra buena,Cleo,50,\nSin autor,,50,\n");
 
             $avisos = [];
             $libros = Lista::leer("$dir/lista.csv", true, static function (string $aviso) use (&$avisos): void {
@@ -159,7 +159,7 @@ return [
 
     'Los títulos sin letras latinas no chocan de id, y una fila rota no se queda con el suyo' => function (): void {
         conCarpeta(function (string $dir): void {
-            file_put_contents("$dir/lista.csv", "titulo,autor,paginas\n道德經,Lao Tsé,96\n莊子,Lao Tsé,120\n論語,Anónimo,80\n");
+            escribirArchivo("$dir/lista.csv", "titulo,autor,paginas\n道德經,Lao Tsé,96\n莊子,Lao Tsé,120\n論語,Anónimo,80\n");
             $libros = Lista::leer("$dir/lista.csv", true);
             igual(3, count($libros));
             $ids = array_map(static fn (Libro $libro): string => $libro->id, $libros);
@@ -167,12 +167,12 @@ return [
             verdadero(preg_match('/^lao-tse-[0-9a-f]{6}$/', $ids[0]) === 1, $ids[0]);
             verdadero(preg_match('/^anonimo-[0-9a-f]{6}$/', $ids[2]) === 1, $ids[2]);
             // El nombre sale del texto, no de la posición: cambiar el orden no lo cambia.
-            file_put_contents("$dir/otra.csv", "titulo,autor,paginas\n莊子,Lao Tsé,120\n道德經,Lao Tsé,96\n");
+            escribirArchivo("$dir/otra.csv", "titulo,autor,paginas\n莊子,Lao Tsé,120\n道德經,Lao Tsé,96\n");
             $otra = Lista::leer("$dir/otra.csv");
             igual($ids[1], $otra[0]->id);
 
             // Una fila con un error no reserva su nombre: la buena que viene después no es «duplicada» de ella.
-            file_put_contents("$dir/rota.csv", "titulo,autor,paginas,tradicion,id\nMala,Ana,100,marciana,libro\nBuena,Beto,100,,libro\n");
+            escribirArchivo("$dir/rota.csv", "titulo,autor,paginas,tradicion,id\nMala,Ana,100,marciana,libro\nBuena,Beto,100,,libro\n");
             $avisos = [];
             $buenos = Lista::leer("$dir/rota.csv", true, static function (string $aviso) use (&$avisos): void {
                 $avisos[] = $aviso;

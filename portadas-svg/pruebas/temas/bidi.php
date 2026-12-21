@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use PortadasSvg\Apoyo\Rutas;
-use PortadasSvg\Salida\Generador;
 use PortadasSvg\Texto\Fuentes;
 use PortadasSvg\Texto\OrdenVisual;
 
@@ -23,11 +22,10 @@ function ordenVisualDe(array $trozos): array
 return [
     'Un párrafo que se lee de derecha a izquierda se alinea al borde derecho de su caja' => function (): void {
         conCarpeta(static function (string $dir): void {
-            mkdir("$dir/extra", 0777, true);
-            file_put_contents("$dir/extra/rtl.formas.json", json_encode([
+            escribirJson("$dir/extra/rtl.formas.json", [
                 'אב' => [1200, 1, [[0, 0, 'M0 0L100 0L100 -100Z']]],
                 'גד' => [1000, 1, [[0, 0, 'M0 0L300 0L300 -100Z']]],
-            ], JSON_UNESCAPED_UNICODE));
+            ]);
             try {
                 Fuentes::usarExtras("$dir/extra");
                 verdadero(OrdenVisual::esDerechaAIzquierda('אב גד'), 'dos palabras de derecha a izquierda');
@@ -35,8 +33,8 @@ return [
                 verdadero(!OrdenVisual::esDerechaAIzquierda('Hola אב'), 'empieza en izquierda a derecha');
                 verdadero(!OrdenVisual::esDerechaAIzquierda('12 (3)'), 'sin palabras no hay dirección');
                 verdadero(!OrdenVisual::esDerechaAIzquierda(''), 'vacío no cuenta');
-                Generador::escribir(libroDeEjemplo(['contratapa' => 'אב גד', 'cita' => '']), "$dir/rtl", true);
-                Generador::escribir(libroDeEjemplo(['contratapa' => 'Hola mundo']), "$dir/ltr", true);
+                escribirDeEjemplo(['contratapa' => 'אב גד', 'cita' => ''], "$dir/rtl", true);
+                escribirDeEjemplo(['contratapa' => 'Hola mundo'], "$dir/ltr", true);
                 $traslado = static function (string $ruta): float {
                     preg_match_all('/translate\(([\d.]+) /', leer($ruta), $m);
 

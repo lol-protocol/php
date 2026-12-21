@@ -73,7 +73,7 @@ return [
         $libro = libroDeEjemplo(['tradicion' => 'china', 'contratapa' => 'Mi sinopsis.', 'solapa_portada' => 'Mi solapa.']);
         igual('Mi sinopsis.', $libro->textos->contratapa);
         igual('Mi solapa.', $libro->textos->solapaPortada);
-        verdadero(str_contains($libro->textos->solapaContratapa, 'Tradición china.'), 'lo que no se escribió sí se arma');
+        contiene($libro->textos->solapaContratapa, 'Tradición china.', 'lo que no se escribió sí se arma');
         // Aunque sea vacío: quien escribe "contratapa": "" no quiere texto.
         igual('', libroDeEjemplo(['tradicion' => 'china', 'contratapa' => ''])->textos->contratapa);
     },
@@ -87,7 +87,7 @@ return [
                 verdadero(str_contains($error->getMessage(), "'$campo'") && str_contains($error->getMessage(), 'prueba') && str_contains($error->getMessage(), '«inventada»'), $error->getMessage());
             }
         }
-        lanza(InvalidArgumentException::class, fn () => libroDeEjemplo(['tradicion' => 5]));
+        rechazaLibro(['tradicion' => 5]);
     },
 
     'Un libro con traductor avisa de los derechos de la traducción' => function (): void {

@@ -9,14 +9,6 @@ use PortadasSvg\Libro\Libro;
 
 /** La geometría de la maqueta: cajas de texto, paneles y adornos, para comprobar que nada se sale ni se pisa. */
 
-/** Texto de la primera etiqueta de ese nombre en un documento XML, o vacío si no hay. */
-function textoDe(DOMDocument $doc, string $etiqueta): string
-{
-    $nodo = $doc->getElementsByTagName($etiqueta)->item(0);
-
-    return $nodo === null ? '' : $nodo->textContent;
-}
-
 /**
  * Ancho estimado de una línea con la tabla de anchos de la cara con que se pinta, la misma que usan
  * las plantillas. `$extra` son los atributos font-style y font-weight del texto.

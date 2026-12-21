@@ -27,7 +27,7 @@ return [
     'Frases escribe la ficha en el idioma del libro y vuelve al español si no lo tiene' => function (): void {
         $datos = ['titulo' => 'Meditations', 'autor' => 'Marcus Aurelius', 'paginas' => 200, 'tradicion' => 'romana', 'categoria' => 'filosofia', 'traductor' => 'T'];
         $ficha = static fn (string $idioma): string => str_replace("\u{00A0}", ' ', Libro::desdeArray('x', ['idioma' => $idioma] + $datos)->textos->contratapa);
-        verdadero(str_contains($ficha('en'), 'is a work by Marcus Aurelius, in the Roman tradition.'), $ficha('en'));
+        contiene($ficha('en'), 'is a work by Marcus Aurelius, in the Roman tradition.', $ficha('en'));
         verdadero(str_contains($ficha('en'), 'Text type: Philosophy and essay.') && str_contains($ficha('en'), 'Translated by T. 200 pages.'), $ficha('en'));
         verdadero(str_contains($ficha('pt-BR'), 'é uma obra de') && str_contains($ficha('fr'), 'est une œuvre de'), 'pt o fr');
         igual($ficha('es'), $ficha('nl')); // sin frases en neerlandés: español
@@ -45,7 +45,7 @@ return [
             }
         }
         // «Traducción de…» de la portada también sale en su idioma.
-        verdadero(str_contains(svgDeEjemplo(['idioma' => 'en', 'traductor' => 'Ana']), 'Translated by Ana'), 'la portada no dice «Translated by»');
+        contiene(svgDeEjemplo(['idioma' => 'en', 'traductor' => 'Ana']), 'Translated by Ana', 'la portada no dice «Translated by»');
     },
 
     'Nombres convierte el griego y el cirílico en letras latinas para los nombres de carpeta' => function (): void {
@@ -92,14 +92,14 @@ return [
     'Los avisos dicen del ISBN, el lomo estrecho, el contraste y los textos recortados' => function (): void {
         $todos = static fn (Libro $libro): string => implode("\n", Generador::avisos($libro));
         igual('', $todos(libroDeEjemplo(['isbn' => '978-84-376-0494-7'])));
-        verdadero(str_contains($todos(libroDeEjemplo(['isbn' => '978-84-376-0494-8'])), 'no es válido'), 'ISBN malo sin aviso');
-        verdadero(str_contains($todos(libroDeEjemplo(['paginas' => 20])), 'El lomo mide 1 mm'), $todos(libroDeEjemplo(['paginas' => 20])));
+        contiene($todos(libroDeEjemplo(['isbn' => '978-84-376-0494-8'])), 'no es válido', 'ISBN malo sin aviso');
+        contiene($todos(libroDeEjemplo(['paginas' => 20])), 'El lomo mide 1 mm', $todos(libroDeEjemplo(['paginas' => 20])));
         igual('', $todos(libroDeEjemplo(['paginas' => 100])));
-        verdadero(str_contains($todos(libroDeEjemplo(['colores' => ['fondo' => '#777777', 'texto' => '#808080']])), 'casi no se lee'), 'contraste malo sin aviso');
-        verdadero(str_contains($todos(libroDeEjemplo(['degradado' => ['colores' => ['#ffffff', '#222222']], 'colores' => ['fondo' => '#ffffff', 'texto' => '#000000']])), 'casi no se lee'), 'el final del degradado no se mira');
+        contiene($todos(libroDeEjemplo(['colores' => ['fondo' => '#777777', 'texto' => '#808080']])), 'casi no se lee', 'contraste malo sin aviso');
+        contiene($todos(libroDeEjemplo(['degradado' => ['colores' => ['#ffffff', '#222222']], 'colores' => ['fondo' => '#ffffff', 'texto' => '#000000']])), 'casi no se lee', 'el final del degradado no se mira');
         // Una contratapa que no cabe ni al tamaño mínimo se recorta con «…» y debe avisar.
         $largo = libroDeEjemplo(['contratapa' => str_repeat("Una frase larga que llena la contratapa hasta que no cabe. ", 80)]);
-        verdadero(str_contains($todos($largo), 'La contratapa recorta un texto'), $todos($largo));
+        contiene($todos($largo), 'La contratapa recorta un texto', $todos($largo));
         igual('', $todos(libroDeEjemplo(['contratapa' => 'Corta.'])));
     },
 ];
