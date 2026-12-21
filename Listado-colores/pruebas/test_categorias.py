@@ -59,9 +59,7 @@ class Categorias(PruebaConErrores):
         self.assertHayError(errores, "no son de una sola palabra")
 
     def test_categoria_desconocida(self):
-        filas = real("categorias")
-        filas[0]["categoria"] = "ADV"
-        self.assertHayError(self.validar(filas), "categoría desconocida 'ADV'")
+        self.assertCadaValorRompe("categorias", "categoria", ("ADV",), "categoría desconocida 'ADV'", solo=False)
 
     def test_la_ocurrencia_es_la_forma_con_pocas_letras_mas(self):
         filas = real("categorias")

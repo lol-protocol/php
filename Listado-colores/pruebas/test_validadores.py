@@ -41,9 +41,7 @@ class ColoresCsv(PruebaConErrores):
         return errores_de(gt.validar_anotada, filas)
 
     def test_campo_vacio(self):
-        filas = real("anotada")
-        filas[3]["nombre_es"] = "  "
-        self.assertSoloError(self.validar(filas), "línea 5: hay campos vacíos")
+        self.assertCadaValorRompe("anotada", "nombre_es", ("  ",), "línea 5: hay campos vacíos", fila=3)
 
     def test_barra_vertical_o_salto_de_linea(self):
         for texto in ("a|b", "a\nb"):
@@ -155,9 +153,7 @@ class Significados(PruebaConErrores):
         self.assertCadaValorRompe("significados", "idioma", ("xx", "es"), "idioma desconocido o español", solo=False)
 
     def test_color_que_no_esta_en_colores_csv(self):
-        filas = real("significados")
-        filas[0]["nombre_ingles"] = "nocolor"
-        self.assertHayError(self.validar(filas), "'nocolor' no está en colores.csv")
+        self.assertCadaValorRompe("significados", "nombre_ingles", ("nocolor",), "'nocolor' no está en colores.csv", solo=False)
 
     def test_fila_repetida(self):
         filas = real("significados")
@@ -183,19 +179,13 @@ class Lexico(PruebaConErrores):
         return errores
 
     def test_letras_latinas_en_un_idioma_de_otra_escritura(self):
-        filas = real("lexico")
-        filas[primera(filas, idioma="ru", tipo="lema")]["forma"] = "red"
-        self.assertSoloError(self.validar(filas), "letras latinas en ru")
+        self.assertCadaValorRompe("lexico", "forma", ("red",), "letras latinas en ru", idioma="ru", tipo="lema")
 
     def test_rasgos_de_flexion_no_validos(self):
-        filas = real("lexico")
-        filas[primera(filas, tipo="flexion")]["rasgos"] = "Gender=Foo"
-        self.assertSoloError(self.validar(filas), "rasgos de flexión no válidos")
+        self.assertCadaValorRompe("lexico", "rasgos", ("Gender=Foo",), "rasgos de flexión no válidos", tipo="flexion")
 
     def test_un_lema_no_lleva_rasgos(self):
-        filas = real("lexico")
-        filas[primera(filas, tipo="lema")]["rasgos"] = "Number=Plur"
-        self.assertSoloError(self.validar(filas), "un lema no lleva rasgos")
+        self.assertCadaValorRompe("lexico", "rasgos", ("Number=Plur",), "un lema no lleva rasgos", tipo="lema")
 
     def test_un_lema_solo_puede_llevar_el_rasgo_de_propuesta_de_ia(self):
         filas = real("lexico")
@@ -307,14 +297,10 @@ class Referencias(PruebaConErrores):
         self.assertCadaValorRompe("referencias", "cita", ("", "a|b", "a\nb"), "cita vacía o con", resultado=lambda r: r[0])
 
     def test_url_que_no_es_https(self):
-        filas = real("referencias")
-        filas[primera(filas, tipo="web")]["url"] = "http://ejemplo.org"
-        self.assertSoloError(self.validar(filas)[0], "la url debe empezar por https://")
+        self.assertCadaValorRompe("referencias", "url", ("http://ejemplo.org",), "la url debe empezar por https://", tipo="web", resultado=lambda r: r[0])
 
     def test_pagina_web_sin_url(self):
-        filas = real("referencias")
-        filas[primera(filas, tipo="web")]["url"] = ""
-        self.assertSoloError(self.validar(filas)[0], "una página web necesita url")
+        self.assertCadaValorRompe("referencias", "url", ("",), "una página web necesita url", tipo="web", resultado=lambda r: r[0])
 
     def test_orden_roto(self):
         filas = real("referencias")
@@ -348,33 +334,23 @@ class Evidencia(PruebaConErrores):
             self.assertHayError(self.validar(filas)[0], "base no válida")
 
     def test_color_con_estudios_sin_citar_el_estudio(self):
-        filas = real("evidencia")
-        filas[primera(filas, nombre_ingles="red")]["referencias_psicologico"] = ""
-        self.assertSoloError(self.validar(filas)[0], "tiene estudios pero no cita jonauskaite2020")
+        self.assertCadaValorRompe("evidencia", "referencias_psicologico", ("",), "tiene estudios pero no cita jonauskaite2020", nombre_ingles="red", resultado=lambda r: r[0])
 
     def test_psicologico_derivado_sin_referencias(self):
-        filas = real("evidencia")
-        filas[primera(filas, base_psicologico="derivado")]["referencias_psicologico"] = "jonauskaite2020"
-        self.assertSoloError(self.validar(filas)[0], "un significado derivado no lleva referencias psicológicas")
+        self.assertCadaValorRompe("evidencia", "referencias_psicologico", ("jonauskaite2020",), "un significado derivado no lleva referencias psicológicas", base_psicologico="derivado", resultado=lambda r: r[0])
 
     def test_mistico_derivado_sin_referencias(self):
-        filas = real("evidencia")
-        filas[primera(filas, base_mistico="derivado")]["referencias_mistico"] = "leland2016"
-        self.assertSoloError(self.validar(filas)[0], "un significado derivado no lleva referencias místicas")
+        self.assertCadaValorRompe("evidencia", "referencias_mistico", ("leland2016",), "un significado derivado no lleva referencias místicas", base_mistico="derivado", resultado=lambda r: r[0])
 
     def test_tradicion_moderna_debe_citar_a_leland(self):
-        filas = real("evidencia")
-        filas[primera(filas, base_mistico="tradicion_moderna")]["referencias_mistico"] = ""
-        self.assertSoloError(self.validar(filas)[0], "es tradición moderna pero no cita leland2016")
+        self.assertCadaValorRompe("evidencia", "referencias_mistico", ("",), "es tradición moderna pero no cita leland2016", base_mistico="tradicion_moderna", resultado=lambda r: r[0])
 
     def test_referencias_desordenadas_o_repetidas(self):
         ids = sorted(f["id"] for f in REAL["referencias"])
         self.assertCadaValorRompe("evidencia", "referencias_mistico", (f"{ids[1]};{ids[0]}", f"{ids[0]};{ids[0]}"), "debe ir ordenado y sin repetidos", base_mistico="tradicion", resultado=lambda r: r[0])
 
     def test_referencia_desconocida(self):
-        filas = real("evidencia")
-        filas[primera(filas, base_mistico="tradicion")]["referencias_mistico"] = "no-existe"
-        self.assertSoloError(self.validar(filas)[0], "referencia desconocida 'no-existe'")
+        self.assertCadaValorRompe("evidencia", "referencias_mistico", ("no-existe",), "referencia desconocida 'no-existe'", base_mistico="tradicion", resultado=lambda r: r[0])
 
     def test_los_colores_con_estudios_son_exactamente_los_indicados(self):
         filas = real("evidencia")
@@ -400,14 +376,10 @@ class Culturales(PruebaConErrores):
         self.assertCadaValorRompe("culturales", "matiz", ("", "a|b", "a\nb"), "matiz vacío o con")
 
     def test_sin_referencias(self):
-        filas = real("culturales")
-        filas[0]["referencias"] = ""
-        self.assertSoloError(self.validar(filas), "necesita al menos una referencia")
+        self.assertCadaValorRompe("culturales", "referencias", ("",), "necesita al menos una referencia")
 
     def test_referencia_desconocida(self):
-        filas = real("culturales")
-        filas[0]["referencias"] = "no-existe"
-        self.assertSoloError(self.validar(filas), "referencia desconocida 'no-existe'")
+        self.assertCadaValorRompe("culturales", "referencias", ("no-existe",), "referencia desconocida 'no-existe'")
 
     def test_orden_roto(self):
         filas = real("culturales")
