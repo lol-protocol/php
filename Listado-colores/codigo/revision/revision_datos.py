@@ -1,6 +1,6 @@
 """Datos de la revisión por hablantes nativos: columnas, alcances, veredictos y huellas de lo revisable. @deprecated desde el 2026-11-12 (la revisión por hablantes nativos no se mantiene; ver revision.py)."""
 from cobertura import ORIGEN_IA
-from md import codigos_de
+from md import codigos_de, exportables
 
 
 COLUMNAS = ["idioma", "alcance", "elemento", "veredicto", "revisor", "fecha", "huella", "nota"]
@@ -84,5 +84,4 @@ def universo(d):
     return resultado
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

@@ -1,6 +1,6 @@
 """Exporte de colores como JSON Lines: una línea por color CSS con todo lo que se sabe de él."""
 import json
-from md import codigos_de
+from md import codigos_de, exportables
 
 
 def _json(objeto):
@@ -64,5 +64,4 @@ def colores_jsonl(d):
     return "\n".join(lineas) + "\n"
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

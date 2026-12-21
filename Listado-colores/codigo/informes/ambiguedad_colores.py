@@ -1,6 +1,6 @@
 """Qué formas designan más de un color: distancias, colores por idioma y el cálculo final."""
 import colorimetria
-from md import orden_idiomas
+from md import exportables, orden_idiomas
 from ambiguedad_bandas import LISTAS, _agrupar, _clave_exacta, _clave_normalizada
 
 
@@ -71,5 +71,4 @@ def calcular(filas, codigos):
     return resultado
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

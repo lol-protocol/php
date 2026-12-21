@@ -1,4 +1,5 @@
 """Qué falta o choca en los datos: propuestas de IA, huecos del léxico, colisiones de nombres y lemas compartidos."""
+from md import exportables
 
 
 
@@ -48,5 +49,4 @@ def lemas_compartidos(idiomas, lexico, hex_concepto):
     return resultado
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

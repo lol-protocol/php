@@ -5,6 +5,7 @@ Las rutas de los archivos siguen en generar-tabla.py (las pruebas las reemplazan
 import re
 
 import cobertura
+from md import exportables
 
 
 
@@ -95,4 +96,4 @@ RE_HEX = re.compile(r"#[0-9A-F]{6}")
 
 
 # Lo que reexporta generar-tabla.py con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

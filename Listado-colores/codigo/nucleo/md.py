@@ -37,3 +37,12 @@ def tsv(cabecera, filas):
 def codigos_de(idiomas):
     """Los códigos de una lista de pares (código, nombre), en el orden de generar-tabla.py."""
     return [c for c, _ in idiomas]
+
+
+def exportables(espacio, modulo):
+    """Lo que un módulo reexporta con `import *`: lo definido en él (constantes y funciones propias), no lo importado.
+
+    Cada módulo escribía la misma lista por comprensión (27 veces); se usa como `__all__ = exportables(globals(), __name__)`.
+    """
+    return [n for n, v in list(espacio.items())
+            if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == modulo)]
