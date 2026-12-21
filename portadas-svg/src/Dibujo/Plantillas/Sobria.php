@@ -39,8 +39,6 @@ final class Sobria extends Plantilla
     private const REGLA_ALTO = 0.8;
     /** Traductor: separación bajo el autor y tamaño. */
     private const TRADUCTOR_SEPARACION = 7.0;
-    /** Pie con la editorial: cuánto baja bajo el margen inferior. */
-    private const PIE_BAJO_EL_MARGEN = 4.0;
 
     protected const COLORES = ['fondo' => '#1c1f24', 'texto' => '#f2efe6', 'acento' => '#c8a24a'];
 
@@ -79,9 +77,8 @@ final class Sobria extends Plantilla
         // Abajo: una regla de acento, el autor en mayúsculas espaciadas, el traductor y la editorial.
         $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
         $svg .= $this->rectangulo(new Rectangulo($x, $autorY - self::REGLA_SEPARACION, self::REGLA_ANCHO, self::REGLA_ALTO), ['fill' => $colores['acento']]);
-        $svg .= $this->rotuloDelAutor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', $colores['texto']);
-        $svg .= $this->rotuloDelTraductor($libro, $x, $autorY + self::TRADUCTOR_SEPARACION, $ancho, 'start');
-        $svg .= $this->editorial($libro, $x, $panel->y + $panel->alto - self::MARGEN + self::PIE_BAJO_EL_MARGEN, 'start', $ancho);
+        $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', self::TRADUCTOR_SEPARACION, $colores['texto']);
+        $svg .= $this->pieDeLaPortada($libro, $panel, $x, 'start', $ancho);
 
         return $svg;
     }
