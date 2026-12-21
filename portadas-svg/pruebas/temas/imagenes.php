@@ -102,8 +102,7 @@ return [
         conCarpeta(static function (string $dir): void {
             $png = pngDePrueba("$dir/foto.png");
             aproximado(0.25, libroDeEjemplo(['imagen' => $png])->imagenOpacidad);
-            Generador::escribir(libroDeEjemplo(['imagen' => $png, 'imagen_opacidad' => 0.6]), "$dir/salida");
-            verdadero(str_contains(leer("$dir/salida/portada.svg"), '<g opacity="0.6">'), 'la marca usa la opacidad pedida');
+            verdadero(str_contains(svgDeEjemplo(['imagen' => $png, 'imagen_opacidad' => 0.6]), '<g opacity="0.6">'), 'la marca usa la opacidad pedida');
             foreach ([-0.1, 1.5, 'mucha'] as $malo) {
                 lanza(InvalidArgumentException::class, static fn () => libroDeEjemplo(['imagen' => $png, 'imagen_opacidad' => $malo]));
             }
@@ -138,21 +137,16 @@ return [
     },
 
     'El cartel lleva la colección arriba y una franja de acento en la contratapa, y la ilustrada sin imagen dibuja anillos' => function (): void {
-        conCarpeta(static function (string $dir): void {
-            Generador::escribir(libroDeEjemplo(['plantilla' => 'cartel', 'coleccion' => 'Clásicos', 'volumen' => '2', 'editorial' => 'Ed']), "$dir/cartel");
-            Generador::escribir(libroDeEjemplo(['plantilla' => 'cartel']), "$dir/cartel-sin");
-            Generador::escribir(libroDeEjemplo(['plantilla' => 'ilustrada', 'tradicion' => 'griega']), "$dir/ilustrada");
-            Generador::escribir(libroDeEjemplo(['plantilla' => 'ilustrada']), "$dir/ilustrada-sin");
-            $portada = leer("$dir/cartel/portada.svg");
-            verdadero(str_contains($portada, '<line '), 'la cabecera lleva su regla');
-            verdadero(!str_contains(leer("$dir/cartel-sin/portada.svg"), '<line '), 'sin colección ni volumen no hay cabecera');
-            // El pie del cartel solo lleva la editorial: la colección no se repite abajo.
-            verdadero(str_contains($portada, 'CLÁSICOS · VOL. 2') && !str_contains($portada, 'Clásicos'), 'la colección va arriba en mayúsculas y no se repite abajo');
-            $acento = libroDeEjemplo(['plantilla' => 'cartel'])->colores['acento'];
-            verdadero(str_contains(leer("$dir/cartel/contratapa.svg"), 'fill="' . $acento . '"'), 'la contratapa lleva la franja de acento');
-            // Dos anillos, y un punto en el centro si no hay emblema de tradición.
-            igual(2, substr_count(leer("$dir/ilustrada/portada.svg"), '<circle '));
-            igual(3, substr_count(leer("$dir/ilustrada-sin/portada.svg"), '<circle '));
-        });
+        $cartel = ['plantilla' => 'cartel'];
+        $portada = svgDeEjemplo($cartel + ['coleccion' => 'Clásicos', 'volumen' => '2', 'editorial' => 'Ed']);
+        verdadero(str_contains($portada, '<line '), 'la cabecera lleva su regla');
+        verdadero(!str_contains(svgDeEjemplo($cartel), '<line '), 'sin colección ni volumen no hay cabecera');
+        // El pie del cartel solo lleva la editorial: la colección no se repite abajo.
+        verdadero(str_contains($portada, 'CLÁSICOS · VOL. 2') && !str_contains($portada, 'Clásicos'), 'la colección va arriba en mayúsculas y no se repite abajo');
+        $acento = libroDeEjemplo($cartel)->colores['acento'];
+        verdadero(str_contains(svgDeEjemplo($cartel + ['coleccion' => 'Clásicos', 'volumen' => '2', 'editorial' => 'Ed'], 'contratapa'), 'fill="' . $acento . '"'), 'la contratapa lleva la franja de acento');
+        // Dos anillos, y un punto en el centro si no hay emblema de tradición.
+        igual(2, substr_count(svgDeEjemplo(['plantilla' => 'ilustrada', 'tradicion' => 'griega']), '<circle '));
+        igual(3, substr_count(svgDeEjemplo(['plantilla' => 'ilustrada']), '<circle '));
     },
 ];
