@@ -29,6 +29,7 @@ su historial tiene tabla (`017_exclusion_evento.sql`); el sitio ya tiene el repo
 | Pieza | Qué hace |
 |---|---|
 | `src/Exclusion.php` | La solicitud, inmutable. Transiciones: `solicitar` → `verificar` (activa) o `rechazar`; `activa` → `revocar`. Cada estado lleva lo que le corresponde: `pendiente`, nada; `activa` y `revocada`, la **prueba** con la que se verificó a quien pide; `rechazada`, la **razón** del rechazo, de una lista cerrada (y no una prueba). La persona es un entero positivo (`BIGINT`), como `personas.id` de `url-routing/`. Entradas inválidas lanzan `InvalidArgumentException`; transiciones no permitidas, `DomainException`. |
+| `src/Reglas.php`, `src/ExclusionLecturas.php`, `src/ExclusionCopia.php` | Las partes de `Exclusion`: lo que exige de lo que entra (ids, textos, listas cerradas, coherencia por estado), lo que deja leer, y cómo pasa a la siguiente versión (estado de origen, tiempo que no retrocede, copia). |
 | `src/Estado.php` | `pendiente`, `activa`, `rechazada`, `revocada`. |
 | `src/Solicitante.php` | `persona`, `familiar_fallecido`, `apoderado`. |
 | `src/RazonRechazo.php` | `sin_prueba_suficiente`, `no_corresponde`, `duplicada`, `otra`. Lista cerrada, **sin texto libre**, por lo mismo que `Motivo`. |
@@ -37,12 +38,14 @@ su historial tiene tabla (`017_exclusion_evento.sql`); el sitio ya tiene el repo
 | `src/Coincidencias.php` | Compara apellidos normalizados para revisión humana. No oculta a nadie. |
 | `src/RegistroExclusiones.php` | Interfaz del registro: `activasDe`, `conExclusionActiva` (por lote, para listas largas), `porId`, `insertar` (nunca reemplaza) y `actualizar` (solo lo que cambia una transición, y solo si el estado sigue siendo el leído). |
 | `src/RegistroPdo.php` | Implementación sobre la tabla `exclusion` (PostgreSQL). Dentro de una transacción, `porId` bloquea la fila (`FOR UPDATE`). |
+| `src/FilaDeExclusion.php` | Una solicitud como la guarda la tabla y al revés: columnas, lo que una transición cambia, valores y cómo se arma una a partir de una fila. De aquí sale el SQL del `RegistroPdo`. |
 | `src/RegistroEnMemoria.php` | Implementación sin base de datos, para pruebas. |
 | `src/Gestion.php` | El camino de una solicitud: aplica la transición, la guarda y deja el evento de auditoría. Con un `PDO`, las tres cosas van en una transacción. |
 | `src/Evento.php`, `src/TipoEvento.php`, `src/Auditoria.php` | Un hecho de la auditoría: quién (identificador opaco), qué y cuándo. No lleva razones ni pruebas. |
 | `src/AuditoriaPdo.php`, `src/AuditoriaEnMemoria.php` | Las dos implementaciones de la auditoría. |
 | `src/Texto.php` | Valida los textos que entran (ids, actor, prueba): rechaza UTF-8 inválido, caracteres de control (un NUL, un salto de línea dentro de un id) y lo vacío o demasiado largo, antes de escribir nada. La prueba admite varias líneas. |
 | `src/Fila.php` | Lectura comprobada de lo que devuelve la base: un tipo inesperado falla con un error claro en vez de convertirse en `""`. `Fila::todas()` y `Fila::una()` hacen además el «preparar, ejecutar y leer filas» que usan el registro, la auditoría y el migrador. |
+| `src/CarpetaDeMigraciones.php` | La carpeta de migraciones: sus archivos `NNN_nombre.sql` en orden, su contenido y su suma. No toca la base. |
 | `src/Migrador.php`, `bin/migrar.php` | Aplican en orden las migraciones que faltan, cada una en su transacción, con un candado asesor de PostgreSQL para que dos instancias no choquen, y anotan la suma SHA-256 de cada una: si el archivo de una ya aplicada cambia, se detienen antes de aplicar nada. `bin/migrar.php` sale con 0 (sin errores, haya o no pendientes), 1 (falló la conexión o una migración: un mensaje de una línea, sin traza) o 2 (falta `PE_DSN`). |
 | `database/migraciones/` | `001_exclusion.sql`: tabla `exclusion`, con `CHECK` de longitudes, estados y motivos, y de que una activa tenga prueba. `002_exclusion_evento.sql`: la auditoría. `003_razon_del_rechazo.sql`: la razón de un rechazo en su propia columna, y un `CHECK` que exige a cada estado lo que le corresponde. `004_razon_cerrada_y_persona_numerica.sql`: la razón pasa a la lista cerrada (lo que ya estaba escrito a mano pasa a `otra`: el texto se pierde a propósito) y `persona_id` pasa de `TEXT` a `BIGINT`. |
 
