@@ -7,7 +7,10 @@ exclude = __pycache__
 per-file-ignores =
     # Las pruebas toman todo de pruebas/apoyo.py con `from .apoyo import *`.
     pruebas/*.py: F405
-    # apoyo.py importa lo que usan las pruebas, y una variable local se llama `codigo`.
+    # carga.py, proyecto.py y casos.py importan lo que usan las pruebas (que lo toman de apoyo.py), y una variable local se llama `codigo`.
     pruebas/apoyo.py: F401, F405, F811
+    pruebas/carga.py: F401, F405, F811
+    pruebas/proyecto.py: F401, F405, F811
+    pruebas/casos.py: F401, F405, F811
     # generar-tabla.py reexporta constantes y validadores (gt.IDIOMAS, etc.).
     generar-tabla.py: F405, F811

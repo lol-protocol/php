@@ -13,7 +13,6 @@ def validar(filas, anotada, lexico, codigos, conceptos, errores):
     vistos, claves, presentes = set(), [], {}
     for n, fila in enumerate(filas, start=2):
         idioma, concepto, forma, categoria, ocurrencia, ejemplo = (fila[c] for c in COLUMNAS)
-        donde = f"categorias.csv línea {n}"
         if idioma not in orden_idioma or (concepto not in css and concepto not in conceptos):
             av.linea(n, f"idioma o concepto desconocido ({idioma}, {concepto})")
             continue

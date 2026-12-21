@@ -11,7 +11,6 @@ def validar(filas, codigos, errores):
     vistos = set()
     for n, fila in enumerate(filas, start=2):
         idioma, alcance, elemento, veredicto, revisor, fecha, huella_revisada, nota = (fila[c] for c in COLUMNAS)
-        donde = f"revisiones.csv línea {n}"
         if idioma not in codigos:
             av.linea(n, f"idioma desconocido {idioma!r}")
         elif alcance not in ALCANCES:
