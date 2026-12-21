@@ -11,6 +11,8 @@ import comun
 import consultas
 import consultas_londres
 import descargar_fuentes
+import fuentes_urls
+import epidemias_md
 import generar_tabla as g
 import paginas_md
 import revisiones_md
@@ -20,6 +22,8 @@ import validacion_series
 import vista_html
 import leer_rda
 import modelo
+import modelo_ajuste
+import modelo_lectura
 import preparar_alias
 import preparar_bandas
 import preparar_constantes
