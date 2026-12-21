@@ -38,9 +38,7 @@ class DatosReales(unittest.TestCase):
 
 class ColoresCsv(PruebaConErrores):
     def validar(self, filas):
-        errores = []
-        gt.validar_anotada(filas, errores)
-        return errores
+        return errores_de(gt.validar_anotada, filas)
 
     def test_campo_vacio(self):
         filas = real("anotada")
@@ -54,10 +52,7 @@ class ColoresCsv(PruebaConErrores):
             self.assertSoloError(self.validar(filas), "no puede llevar '|' ni saltos de línea")
 
     def test_nombre_con_mayuscula_o_espacio(self):
-        for nombre in ("AliceBlue", "alice blue"):
-            filas = real("anotada")
-            filas[0]["nombre_ingles"] = nombre
-            self.assertHayError(self.validar(filas), "minúsculas sin espacios")
+        self.assertCadaValorRompe("anotada", "nombre_ingles", ("AliceBlue", "alice blue"), "minúsculas sin espacios", solo=False)
 
     def test_nombre_repetido(self):
         filas = real("anotada")
@@ -65,16 +60,10 @@ class ColoresCsv(PruebaConErrores):
         self.assertSoloError(self.validar(filas), "nombre repetido: 'aliceblue'")
 
     def test_forma_natural_que_no_corresponde_al_nombre(self):
-        for natural in ("alice blu", "Alice blue", "aliceblue ", "alice  blue"):
-            filas = real("anotada")
-            filas[0]["forma_natural_en"] = natural
-            self.assertHayError(self.validar(filas), "forma_natural_en debe ser")
+        self.assertCadaValorRompe("anotada", "forma_natural_en", ("alice blu", "Alice blue", "aliceblue ", "alice  blue"), "forma_natural_en debe ser", solo=False)
 
     def test_hex_invalido(self):
-        for valor in ("#f0f8ff", "F0F8FF", "#F0F8F", "#F0F8FFF", "#GGGGGG"):
-            filas = real("anotada")
-            filas[0]["hex"] = valor
-            self.assertSoloError(self.validar(filas), "hex inválido")
+        self.assertCadaValorRompe("anotada", "hex", ("#f0f8ff", "F0F8FF", "#F0F8F", "#F0F8FFF", "#GGGGGG"), "hex inválido")
 
     def test_orden_roto(self):
         filas = real("anotada")
@@ -84,9 +73,7 @@ class ColoresCsv(PruebaConErrores):
 
 class NombresCompletos(PruebaConErrores):
     def validar(self, filas):
-        errores = []
-        gt.validar_completa(filas, errores)
-        return errores
+        return errores_de(gt.validar_completa, filas)
 
     @staticmethod
     def fila(nombre, color="#000000", curada=""):
@@ -151,9 +138,7 @@ class AliasConElMismoSignificado(PruebaConErrores):
 
 class Significados(PruebaConErrores):
     def validar(self, filas):
-        errores = []
-        gt.validar_significados(filas, real("anotada"), errores)
-        return errores
+        return errores_de(gt.validar_significados, filas, real("anotada"))
 
     def test_falta_una_combinacion(self):
         filas = real("significados")
@@ -167,10 +152,7 @@ class Significados(PruebaConErrores):
         self.assertSoloError(self.validar(filas), "significado_mistico de")
 
     def test_idioma_desconocido_o_espanol(self):
-        for idioma in ("xx", "es"):
-            filas = real("significados")
-            filas[0]["idioma"] = idioma
-            self.assertHayError(self.validar(filas), "idioma desconocido o español")
+        self.assertCadaValorRompe("significados", "idioma", ("xx", "es"), "idioma desconocido o español", solo=False)
 
     def test_color_que_no_esta_en_colores_csv(self):
         filas = real("significados")
@@ -267,10 +249,7 @@ class Lexico(PruebaConErrores):
             self.assertHayError(self.validar(filas), "concepto, idioma o tipo desconocido")
 
     def test_forma_vacia_con_espacios_comillas_o_barra(self):
-        for forma in ("", " x", "x ", 'a"b', "a|b"):
-            filas = real("lexico")
-            filas[primera(filas, tipo="sinonimo")]["forma"] = forma
-            self.assertHayError(self.validar(filas), "forma vacía")
+        self.assertCadaValorRompe("lexico", "forma", ("", " x", "x ", 'a"b', "a|b"), "forma vacía", tipo="sinonimo", solo=False)
 
     def test_etiqueta_de_sinonimo_o_variante(self):
         filas = real("lexico")
@@ -311,10 +290,7 @@ class Referencias(PruebaConErrores):
         self.assertEqual(ids, {f["id"] for f in REAL["referencias"]})
 
     def test_id_no_valido(self):
-        for i in ("Foo_Bar", "foo bar", "-foo", "foo--bar", ""):
-            filas = real("referencias")
-            filas[0]["id"] = i
-            self.assertHayError(self.validar(filas)[0], "id no válido")
+        self.assertCadaValorRompe("referencias", "id", ("Foo_Bar", "foo bar", "-foo", "foo--bar", ""), "id no válido", solo=False, resultado=lambda r: r[0])
 
     def test_id_repetido(self):
         filas = real("referencias")
@@ -328,10 +304,7 @@ class Referencias(PruebaConErrores):
             self.assertSoloError(self.validar(filas)[0], "tipo o verificacion no válidos")
 
     def test_cita_vacia_o_con_barra(self):
-        for cita in ("", "a|b", "a\nb"):
-            filas = real("referencias")
-            filas[0]["cita"] = cita
-            self.assertSoloError(self.validar(filas)[0], "cita vacía o con")
+        self.assertCadaValorRompe("referencias", "cita", ("", "a|b", "a\nb"), "cita vacía o con", resultado=lambda r: r[0])
 
     def test_url_que_no_es_https(self):
         filas = real("referencias")
@@ -396,10 +369,7 @@ class Evidencia(PruebaConErrores):
 
     def test_referencias_desordenadas_o_repetidas(self):
         ids = sorted(f["id"] for f in REAL["referencias"])
-        for lista in (f"{ids[1]};{ids[0]}", f"{ids[0]};{ids[0]}"):
-            filas = real("evidencia")
-            filas[primera(filas, base_mistico="tradicion")]["referencias_mistico"] = lista
-            self.assertSoloError(self.validar(filas)[0], "debe ir ordenado y sin repetidos")
+        self.assertCadaValorRompe("evidencia", "referencias_mistico", (f"{ids[1]};{ids[0]}", f"{ids[0]};{ids[0]}"), "debe ir ordenado y sin repetidos", base_mistico="tradicion", resultado=lambda r: r[0])
 
     def test_referencia_desconocida(self):
         filas = real("evidencia")
@@ -427,10 +397,7 @@ class Culturales(PruebaConErrores):
             self.assertSoloError(self.validar(filas), "color, ámbito o solidez no válidos")
 
     def test_matiz_vacio_o_con_barra(self):
-        for matiz in ("", "a|b", "a\nb"):
-            filas = real("culturales")
-            filas[0]["matiz"] = matiz
-            self.assertSoloError(self.validar(filas), "matiz vacío o con")
+        self.assertCadaValorRompe("culturales", "matiz", ("", "a|b", "a\nb"), "matiz vacío o con")
 
     def test_sin_referencias(self):
         filas = real("culturales")
