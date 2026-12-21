@@ -8,7 +8,7 @@ carries the details. Dates are those of the merge.
 - Fix: `FormatSearcher` no longer breaks on the word "constructor": its word index was a plain `{}`, where `constructor` is
   the function `Object`, so searching it threw `forEach is not a function` and a catalog row with that word in its text
   made `DocumentFormats.load()` throw. The index has no prototype now. `exportAsCSV()` also quotes a value with a
-  carriage return (`\r`), so a reader does not split it into two records. (#PR)
+  carriage return (`\r`), so a reader does not split it into two records. (#1148)
 - Refactor: `LocalizationManager` (215 lines) and `DocumentGenerator` (151) are shorter (164 and 129): the language
   list and the saved language moved to `src/language-settings.js`, reading a translation file (fetching it, a key, a
   plural form, `data-translate`) to `src/translation-tree.js`, and the margins of a format to `src/page-margins.js`.
