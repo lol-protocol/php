@@ -45,8 +45,7 @@ final class FieldSplitter
             [$street, $phone] = self::phoneAtEnd($street, $language);
         }
 
-        $numberLast = in_array($language, StreetRules::NUMBER_LAST_LANGUAGES, true);
-        if ($numberLast) {
+        if ($language !== null && in_array($language, StreetRules::NUMBER_LAST_LANGUAGES, true)) {
             [$name, $street] = self::nameWordBeforeStreet($name, $street, $language, $looksLikeStreet);
         } elseif (self::nameWordsBeforeNumber($street, $looksLikeStreet)) {
             return null;
@@ -114,7 +113,7 @@ final class FieldSplitter
      * @param callable(string): bool $looksLikeStreet
      * @return array{string, string} The name and the street
      */
-    private static function nameWordBeforeStreet(string $name, string $street, ?string $language, callable $looksLikeStreet): array
+    private static function nameWordBeforeStreet(string $name, string $street, string $language, callable $looksLikeStreet): array
     {
         if (preg_match('/^(\p{L}+)\s+(\S.*)$/u', $street, $parts) === 1
             && !$looksLikeStreet($parts[1]) && StreetRules::hasStreetWord($parts[2], $language)) {

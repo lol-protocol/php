@@ -197,7 +197,8 @@ class PhoneDirectoryParser
     /** @param RawEntry $data */
     private function finalizeEntry(array $data, int $startLine): void
     {
-        if (!$this->validateEntry($data)) {
+        // validateEntry() ya rechaza el null; las dos comparaciones le dicen a PHPStan que name y street son texto.
+        if (!$this->validateEntry($data) || $data['name'] === null || $data['street'] === null) {
             $this->parseErrors[] = [
                 'line' => $startLine,
                 'reason' => 'Missing required fields (name and street)',

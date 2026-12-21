@@ -2,6 +2,8 @@
 
 namespace PhoneDirectory\Parser;
 
+use PhoneDirectory\Entity\JuridicalEntity;
+
 /**
  * Runs MultiLanguagePhoneDirectoryParser over a fixed set of hand-checked cases
  * (tests/fixtures/parser-evaluation.json) and reports how close its output is to what a person reads in
@@ -53,7 +55,7 @@ final class ParserEvaluation
             $entity = $entry['entity'];
             $actual[] = [
                 'tipo' => $entry['type'],
-                'nombre' => $entry['type'] === 'natural' ? $entity->getRawName() : $entity->getBusinessName(),
+                'nombre' => $entity instanceof JuridicalEntity ? $entity->getBusinessName() : $entity->getRawName(),
                 'calle' => $entity->getStreet(),
                 'telefono' => $entity->getPhoneNumber(),
             ];
