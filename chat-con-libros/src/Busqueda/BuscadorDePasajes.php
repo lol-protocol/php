@@ -70,8 +70,9 @@ final class BuscadorDePasajes
     }
 
     /**
-     * Búsqueda en dos pasos para un libro largo: (1) los capítulos con más puntaje entre los 5
-     * mejores pasajes (con el título sumado); (2) en cada uno de los $max primeros, el pasaje que
+     * Búsqueda en dos pasos para un libro largo: (1) los capítulos de los 5
+     * mejores pasajes (con el título sumado), cada uno con el puntaje de su mejor pasaje (sumarlos favorecía al capítulo con
+     * muchos pasajes mediocres sobre el del único pasaje bueno); (2) en cada uno de los $max primeros, el pasaje que
      * más se parece a la pregunta por su texto solo. Los títulos de capítulo suelen resumirlo,
      * así que sirven para elegirlo, pero no para elegir una frase dentro de él.
      *
@@ -93,7 +94,7 @@ final class BuscadorDePasajes
         $porCapitulo = [];
         foreach ($mejores as $r) {
             $capitulo = $this->unidades[$r['pasaje']]['capitulo'];
-            $porCapitulo[$capitulo] = ($porCapitulo[$capitulo] ?? 0.0) + $r['puntaje'];
+            $porCapitulo[$capitulo] = max($porCapitulo[$capitulo] ?? 0.0, $r['puntaje']);
         }
         arsort($porCapitulo);
 

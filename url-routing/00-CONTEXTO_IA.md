@@ -19,7 +19,7 @@ Una aplicación PHP que sirve dos sitios (genealogía y POS) según el `Host`. E
 ## Decisiones que no se cambian sin preguntar
 - La privacidad pasa por `Support/Privacidad`: ningún SQL lee `personas`, `sucesos` ni `registros` directo, salvo lo listado en `tests/App/Support/PrivacidadSinAtajosTest.php`.
 - El código sin uso no se borra: se marca `@deprecated` (por ejemplo `Support/Operacion/APM.php`).
-- Exclusiones (tabla `exclusion`, migraciones 016 y 017, `ExclusionRepository`): una activa oculta a la persona como si fuera privada. Hoy nada del sitio las llama: faltan el formulario y el panel (`docs/ACCESO.md`).
+- Exclusiones (tabla `exclusion`, migraciones 016 y 017, `ExclusionRepository`): una activa oculta a la persona como si fuera privada. Las pide el formulario público `/q/{id}/` (`ExclusionSolicitudController`) y las decide el revisor o el propietario en el panel `/x/` (`ExclusionController`); el revisor es un rol aparte (`REVISOR_TOKEN`) que no entra a `/0/` (`docs/ACCESO.md`).
 - Sin correo de contacto: se contacta por los formularios `/s/{id}/` y `/r/{id}/`.
 - Plazo de respuesta de 30 días corridos: **provisional**, pendiente de confirmar (ver `CUMPLIMIENTO-LEY-21719.md` en la raíz del repositorio).
 - Copias de seguridad de 30 días; sin cifrar por ahora (`docs/DESPLIEGUE.md`, paso 11).

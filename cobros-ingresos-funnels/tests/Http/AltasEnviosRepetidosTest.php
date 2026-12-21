@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Http;
 
 use App\Http\EnvioUnico;
+use App\Nucleo\Database;
 
 /**
  * Los dobles envíos y los envíos sin token de las altas; ver AltasTestCase.
@@ -151,5 +152,51 @@ final class AltasEnviosRepetidosTest extends AltasTestCase
         $this->assertStatus(200, $respuesta);
         self::assertStringContainsString(htmlspecialchars(EnvioUnico::MENSAJE_SIN_TOKEN), $respuesta['cuerpo']);
         self::assertSame(0, self::contar('SELECT COUNT(*) FROM pagos WHERE boleta_id = :id', [':id' => $boletaId]));
+    }
+
+    public function testUnaBoletaSinTokenDeEnvioNoSeCreaYPideRecargar(): void
+    {
+        $formulario = $this->get('page=boleta-nueva')['cuerpo'];
+        $concepto = 'Boleta sin token ' . uniqid();
+        $this->limpiarBoletasConConcepto($concepto);
+
+        $respuesta = $this->post('page=boleta-nueva', [
+            'csrf_token' => self::campoOculto($formulario, 'csrf_token'),
+            'cliente_id' => self::CLIENTE, 'concepto' => $concepto, 'monto' => '10.00',
+            'fecha_emision' => '2020-03-01', 'fecha_vencimiento' => '2020-04-01',
+        ]);
+
+        $this->assertStatus(200, $respuesta);
+        self::assertStringContainsString(htmlspecialchars(EnvioUnico::MENSAJE_SIN_TOKEN), $respuesta['cuerpo']);
+        self::assertSame(0, self::contar('SELECT COUNT(*) FROM boletas WHERE concepto = :c', [':c' => $concepto]));
+    }
+
+    public function testUnaBoletaDeUnClienteQueNoExisteSeRechazaSinCrearNada(): void
+    {
+        $formulario = $this->get('page=boleta-nueva')['cuerpo'];
+        $envio = self::campoOculto($formulario, EnvioUnico::CAMPO);
+        $this->olvidarToken($envio);
+        $concepto = 'Boleta de nadie ' . uniqid();
+        $this->limpiarBoletasConConcepto($concepto);
+
+        $respuesta = $this->post('page=boleta-nueva', [
+            'csrf_token' => self::campoOculto($formulario, 'csrf_token'), EnvioUnico::CAMPO => $envio,
+            'cliente_id' => 999999999, 'concepto' => $concepto, 'monto' => '10.00',
+            'fecha_emision' => '2020-03-01', 'fecha_vencimiento' => '2020-04-01',
+        ]);
+
+        $this->assertStatus(200, $respuesta);
+        self::assertStringContainsString('Elegí un cliente válido.', $respuesta['cuerpo']);
+        self::assertSame(0, self::contar('SELECT COUNT(*) FROM boletas WHERE concepto = :c', [':c' => $concepto]));
+    }
+
+    /** Si la validacion se rompiera, el alta guardaria la boleta: que no quede para envenenar la proxima corrida. */
+    private function limpiarBoletasConConcepto(string $concepto): void
+    {
+        $this->alTerminar(static function () use ($concepto): void {
+            $db = Database::connection();
+            $db->prepare("DELETE FROM auditoria WHERE entidad = 'boleta' AND entidad_id IN (SELECT id FROM boletas WHERE concepto = :c)")->execute([':c' => $concepto]);
+            $db->prepare('DELETE FROM boletas WHERE concepto = :c')->execute([':c' => $concepto]);
+        });
     }
 }

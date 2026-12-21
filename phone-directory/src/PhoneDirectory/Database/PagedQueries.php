@@ -67,7 +67,7 @@ trait PagedQueries
      */
     private function selectRows(string $sql, array $params): array
     {
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->connection()->prepare($sql);
         $stmt->execute($params);
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);

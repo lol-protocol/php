@@ -78,3 +78,13 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ Las órdenes de `bin/persona.php` pasan de `App\Support\Operacion\PersonaCli` (262 líneas) a `src/Cli/Persona/`, un archivo por tema como `PedidosRetiro`, `Respaldo` y `Solicitudes`: `Argumentos` (leer y comprobar la línea, con el texto de uso), `Consultar` (acceso y resumen), `Suprimir` (suprimir y reaplicar), `Corregir` (rectificar y rectificacion) y `Entrega`. El script reparte la orden, como `bin/solicitudes.php`. Mismos mensajes, misma salida estándar y de error, mismos códigos de salida.
 - ➖ `PersonaCli` queda marcada `@deprecated` donde estaba: ya nadie la usa, y el código sin uso no se borra.
 - 🧪 `PersonaCliTest` (19 pruebas, corre el script de verdad) pasa sin cambios; la suite entera, 1.390 pruebas con 6 omitidas como antes, y PHPStan 2.1.56 sin errores.
+
+## 🚫 Revisión del módulo de exclusiones (panel `/x/` y formulario `/q/{id}/`)
+| Ítem | Qué se hizo | Dónde |
+|---|---|---|
+| C1 | `00-CONTEXTO_IA.md` ya no dice que faltan el formulario y el panel | #1144 |
+| C2 | `panel.php`: «la ve nadie más aquí» → «no la ve nadie más aquí» | #1144 |
+| C3 | Una línea en el registro cuando el tope de pendientes cierra el formulario | #1152 |
+| C4 | Una sola solicitud abierta por persona: índice único parcial (migración 018) y `solicitarSiLibre()`; el equivalente de `personas-especiales/` (su 005) va en otro PR | #1152 |
+| C5 | Una línea cuando llega una credencial que no coincide (aviso, no límite) | #1152 |
+| D4 | `02-PENDIENTES.md` recoge lo abierto: enlazar el formulario y la pregunta 34 | #1144 |

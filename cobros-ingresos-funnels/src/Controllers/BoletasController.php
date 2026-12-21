@@ -14,11 +14,10 @@ use App\Consulta\FiltroDePeriodo;
 use App\Consulta\Filtros;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
-use App\Dominio\ReglasDeBoleta;
+use App\Operaciones\AltaDeBoleta;
 use App\Operaciones\AnulacionDeBoleta;
 use App\Operaciones\EdicionDeBoleta;
 use App\Repositories\CarteraAbierta;
-use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
@@ -100,34 +99,11 @@ final class BoletasController
             $fechaEmision = (string) ($_POST['fecha_emision'] ?? '');
             $fechaVencimiento = (string) ($_POST['fecha_vencimiento'] ?? '');
 
-            if ($token === null) {
-                $error = EnvioUnico::MENSAJE_SIN_TOKEN;
-            } elseif ($cliente === null) {
-                $error = 'Elegí un cliente válido.';
-            } elseif (($errorDeCampos = ReglasDeBoleta::errorDeLosCampos($concepto, $monto, $fechaEmision, $fechaVencimiento, $cliente['moneda_codigo'])) !== null) {
-                $error = $errorDeCampos;
-            } else {
-                $destino = EnvioUnico::ejecutar($token, static function () use ($clienteId, $concepto, $monto, $cliente, $fechaEmision, $fechaVencimiento): string {
-                    $id = (new BoletaRepository())->crear([
-                        'cliente_id' => $clienteId,
-                        'concepto' => $concepto,
-                        'monto' => $monto,
-                        'moneda_codigo' => $cliente['moneda_codigo'],
-                        'fecha_emision' => $fechaEmision,
-                        'fecha_vencimiento' => $fechaVencimiento,
-                    ]);
-                    AuditoriaRepository::auditar('crear', 'boleta', $id, sprintf(
-                        'Boleta #%d para %s: "%s" %s',
-                        $id,
-                        $cliente['nombre'],
-                        $concepto,
-                        dinero_en_moneda($monto, $cliente['moneda_codigo'])
-                    ));
-
-                    return '?page=cobros&creada=' . $id;
-                });
-                Peticion::redirigir($destino);
+            $resultado = AltaDeBoleta::crear($token, $cliente, $clienteId, $concepto, $monto, $fechaEmision, $fechaVencimiento);
+            if (isset($resultado['redireccion'])) {
+                Peticion::redirigir($resultado['redireccion']);
             }
+            $error = $resultado['error'];
         }
 
         // El cliente elegido llega por POST (al reenviar con un error) o por ?cliente_id=
