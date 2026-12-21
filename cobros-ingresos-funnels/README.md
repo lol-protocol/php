@@ -709,7 +709,8 @@ src/
   Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
                       `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`): el nombre del archivo, los encabezados
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
-  Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...) más
+  Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...; el listado de Cobros y su
+                      exportación los arma ListadoDeBoletas, que BoletaRepository expone) más
                       IngresosYCobrosRepository (kpis, ingresos y cobros por mes, por método de pago),
                       CarteraAbierta (la antigüedad de la cartera; su
                       `saldosAbiertosSql()` es la única definición de cartera),
