@@ -1,16 +1,16 @@
 """Arquetipos de composición: cómo se disponen las capas de paisaje."""
 
 from nucleo.escena import ALTO, ANCHO
-from .geometria import _altura, _colina, _puntos_colina
+from .geometria import altura_de_colina, colina_nueva, puntos_de_colina
 
 
 def _arq_colinas(esc, rng, p, colocar):
-    lejos = _colina(rng, 0.76, 34)
-    cerca = _colina(rng, 0.86, 40)
-    esc.poligono(_puntos_colina(lejos), p["lejos"])
-    altura = lambda x: _altura(lejos, x)
+    lejos = colina_nueva(rng, 0.76, 34)
+    cerca = colina_nueva(rng, 0.86, 40)
+    esc.poligono(puntos_de_colina(lejos), p["lejos"])
+    altura = lambda x: altura_de_colina(lejos, x)
     colocar(altura)
-    esc.poligono(_puntos_colina(cerca), p["cerca"])
+    esc.poligono(puntos_de_colina(cerca), p["cerca"])
 
 
 def _picos(rng, base, alto_min, alto_max, ancho_min, ancho_max):
@@ -41,25 +41,25 @@ def _arq_montanas(esc, rng, p, colocar):
 
 
 def _arq_llanura(esc, rng, p, colocar):
-    lejos = _colina(rng, 0.80, 8)
-    cerca = _colina(rng, 0.92, 12)
-    esc.poligono(_puntos_colina(lejos), p["lejos"])
+    lejos = colina_nueva(rng, 0.80, 8)
+    cerca = colina_nueva(rng, 0.92, 12)
+    esc.poligono(puntos_de_colina(lejos), p["lejos"])
     # línea de álamos en el horizonte
     for _ in range(rng.randint(3, 5)):
         x = rng.uniform(0.1, 0.9) * ANCHO
-        y, h = _altura(lejos, x), rng.uniform(46, 86)
+        y, h = altura_de_colina(lejos, x), rng.uniform(46, 86)
         esc.poligono([(x - 5, y), (x - 7, y - h * 0.5), (x, y - h), (x + 7, y - h * 0.5), (x + 5, y)], p["cerca"])
-    colocar(lambda x: _altura(lejos, x))
-    esc.poligono(_puntos_colina(cerca), p["cerca"])
+    colocar(lambda x: altura_de_colina(lejos, x))
+    esc.poligono(puntos_de_colina(cerca), p["cerca"])
 
 
 def _arq_marina(esc, rng, p, colocar):
-    cabo = _colina(rng, 0.72, 20)
+    cabo = colina_nueva(rng, 0.72, 20)
     linea = (0.79 + rng.nivel * 0.5) * ALTO
     rng.linea = linea
     esc.poligono([(0, linea), (ANCHO, linea), (ANCHO, ALTO), (0, ALTO)], p["lejos"])
-    colocar(lambda x: _altura(cabo, x))
-    esc.poligono(_puntos_colina(cabo)[:-2] + [(ANCHO, linea), (0, linea)], p["cerca"])
+    colocar(lambda x: altura_de_colina(cabo, x))
+    esc.poligono(puntos_de_colina(cabo)[:-2] + [(ANCHO, linea), (0, linea)], p["cerca"])
     # reflejo del sol en el agua: rayas de largo decreciente
     cx = rng.uniform(0.3, 0.7) * ANCHO
     for k in range(5):
@@ -69,8 +69,8 @@ def _arq_marina(esc, rng, p, colocar):
 
 
 def _arq_bosque(esc, rng, p, colocar):
-    lejos = _colina(rng, 0.78, 26)
-    esc.poligono(_puntos_colina(lejos), p["lejos"])
+    lejos = colina_nueva(rng, 0.78, 26)
+    esc.poligono(puntos_de_colina(lejos), p["lejos"])
     base = (0.94 + rng.nivel / 4) * ALTO
     # El motivo se apoya al pie del bosque: los árboles de delante tapan su base.
     colocar(lambda x: base - 60)

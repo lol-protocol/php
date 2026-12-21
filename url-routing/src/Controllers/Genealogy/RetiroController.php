@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
+use App\Controllers\Genealogy\Retiro\Avisos;
 use App\Repositories\Genealogy\RetiroRepository;
-use App\Support\Nucleo\Config;
-use App\Support\Web\ErrorPage;
 use App\Support\Dominio\FiltroPedidos;
-use App\Support\Seguridad\RateLimiter;
+use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Textos;
+use App\Support\Seguridad\RateLimiter;
+use App\Support\Web\ErrorPage;
 
 /**
  * /r/{id}/ — anyone, with an account or without one, can ask for a page to be withdrawn: the
@@ -22,6 +23,8 @@ use App\Support\Nucleo\Textos;
  */
 class RetiroController extends BaseController
 {
+    use Avisos;
+
     private const MAX_DETALLE = 2000;
     private const MAX_CONTACTO = 254;
     /** A pedido a visitor may send per hour (RETIRO_MAX_POR_HORA). One hour is RateLimiter::VENTANA_MAXIMA, the longest window it remembers. */
@@ -89,34 +92,5 @@ class RetiroController extends BaseController
         $this->flash(Textos::t('retiro.flash.ok', ['numero' => $numero, 'correo' => $valores['contacto']]));
 
         return $this->redirect(enlace($tipo, $id));
-    }
-
-    /** A 429 with the reason in a sentence and when to try again, for a visitor who sent too many pedidos. */
-    private function demasiados(string $mensaje, int $segundos): string
-    {
-        http_response_code(429);
-        header('Retry-After: ' . max(1, $segundos));
-
-        return ErrorPage::page(429, Textos::t('error.429_pedidos'), htmlspecialchars($mensaje));
-    }
-
-    /**
-     * @param array{motivo: string, detalle: string, contacto: string} $valores
-     * @return array<string, string> field => message
-     */
-    private static function errores(array $valores): array
-    {
-        $errores = [];
-        if (!isset(RetiroRepository::MOTIVOS[$valores['motivo']])) {
-            $errores['motivo'] = Textos::t('retiro.err.motivo');
-        }
-        if ($valores['detalle'] === '' || mb_strlen($valores['detalle']) > self::MAX_DETALLE || !mb_check_encoding($valores['detalle'], 'UTF-8')) {
-            $errores['detalle'] = Textos::t('retiro.err.detalle', ['max' => self::MAX_DETALLE]);
-        }
-        if (strlen($valores['contacto']) > self::MAX_CONTACTO || filter_var($valores['contacto'], FILTER_VALIDATE_EMAIL) === false) {
-            $errores['contacto'] = Textos::t('retiro.err.contacto');
-        }
-
-        return $errores;
     }
 }

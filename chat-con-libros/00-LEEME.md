@@ -14,7 +14,7 @@ Chat con un libro: responde **citando pasajes** (sin IA) o, con tu clave, redact
 1. 🔑 Copia `.env.ejemplo` a `.env` y completa los datos `<<COMPLETAR_...>>`.
 2. 🧪 Prueba en seco (no cambia nada): `bash despliegue/desplegar-vps.sh` (en Git Bash o WSL; necesita `rsync` y `ssh`).
 3. 🚀 Aplica: `bash despliegue/desplegar-vps.sh --aplicar` (respalda antes y nunca borra en el VPS).
-4. 🐘 En el VPS hace falta PHP 8.1+ (`vps-setup/02_B-install-php.sh` del repo lo instala).
+4. 🐘 En el VPS (Ubuntu) instala lo que hace falta: `sudo apt install php-cli php-mbstring php-zip php-xml rsync`. Sin `php-mbstring` el código falla; `php-zip` y `php-xml` son para leer EPUB, y `rsync` lo usa el respaldo del script en el servidor. PHP 8.1 o más (`vps-setup/02_B-install-php.sh` del repo también lo instala).
 5. 🌉 Para la web desde tu PC: `ssh -L 8080:127.0.0.1:8080 usuario@vps`, y en el VPS `php -S 127.0.0.1:8080 -t web`.
 
 ## 🧪 Comprobar que todo anda

@@ -42,13 +42,13 @@ def test_las_lineas_caben_en_la_caja(idioma):
 
 def test_el_arabe_se_escribe_de_derecha_a_izquierda():
     # orden visual: la primera letra lógica (alef, que no se une a la siguiente) queda a la derecha
-    glifos = tx._componer_linea("اب", "ar")[0]
-    alef = tx._componer_linea("ا", "ar")[0][0][0]
+    glifos = tx.componer_linea("اب", "ar")[0]
+    alef = tx.componer_linea("ا", "ar")[0][0][0]
     assert max(glifos, key=lambda g: g[1])[0] == alef  # el punto de la «ب» es otro glifo: por eso no son 2
 
 
 def test_cjk_parte_por_caracteres_y_no_deja_signos_al_principio():
-    lineas = tx._partir("床前明月光，疑是地上霜。" * 3, 15.0, 60, "zh")
+    lineas = tx.partir_en_lineas("床前明月光，疑是地上霜。" * 3, 15.0, 60, "zh")
     assert len(lineas) > 1 and all(l[0] not in "，。" for l in lineas)
     assert "".join(lineas) == "床前明月光，疑是地上霜。" * 3
 

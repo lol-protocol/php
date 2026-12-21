@@ -40,8 +40,6 @@ final class Monograma extends Plantilla
     private const AUTOR = [5.2, 3.4, 1.6];
     /** Traductor: separación bajo el autor y tamaño. */
     private const TRADUCTOR_SEPARACION = 7.0;
-    /** Pie con la editorial: cuánto baja bajo el margen inferior. */
-    private const PIE_BAJO_EL_MARGEN = 4.0;
 
     protected const COLORES = ['fondo' => '#16213a', 'texto' => '#f1ead8', 'acento' => '#c9a24d'];
 
@@ -75,9 +73,8 @@ final class Monograma extends Plantilla
             ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => ['font-style' => 'italic'], 'color' => $colores['acento']],
         );
 
-        $svg .= $this->rotuloDelAutor($libro, $centro, $autorY, $ancho, self::AUTOR, 'middle', $colores['texto']);
-        $svg .= $this->rotuloDelTraductor($libro, $centro, $autorY + self::TRADUCTOR_SEPARACION, $ancho, 'middle');
-        $svg .= $this->editorial($libro, $centro, $panel->y + $panel->alto - self::MARGEN + self::PIE_BAJO_EL_MARGEN, 'middle', $ancho);
+        $svg .= $this->autorYTraductor($libro, $centro, $autorY, $ancho, self::AUTOR, 'middle', self::TRADUCTOR_SEPARACION, $colores['texto']);
+        $svg .= $this->pieDeLaPortada($libro, $panel, $centro, 'middle', $ancho);
 
         return $svg;
     }

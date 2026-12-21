@@ -18,7 +18,7 @@ UNIDADES = 100  # unidades por em de los contornos guardados
 
 
 @lru_cache(maxsize=1)
-def _fuente():
+def fuente_latina():
     f = TTFont(RUTA_FUENTE)
     return f, f.getGlyphSet(), f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
 
@@ -35,7 +35,7 @@ def fuente_de_idioma(idioma):
 
 
 @lru_cache(maxsize=None)
-def _extra(fuente):
+def fuente_no_latina(fuente):
     """Fuente no latina: (TTFont, glyphset, unidades/em, fuente HarfBuzz, datos del registro)."""
     import uharfbuzz as hb  # solo hace falta para escrituras no latinas
 
@@ -49,8 +49,8 @@ def _extra(fuente):
 def soporta(caracter, idioma=None):
     fuente = fuente_de_idioma(idioma)
     if fuente:
-        return ord(caracter) in _extra(fuente)[0].getBestCmap()
-    return ord(caracter) in _fuente()[2]
+        return ord(caracter) in fuente_no_latina(fuente)[0].getBestCmap()
+    return ord(caracter) in fuente_latina()[2]
 
 
 def id_glifo(clave):
@@ -60,5 +60,5 @@ def id_glifo(clave):
 
 def avance(caracter):
     """Avance horizontal del glifo en unidades de 1/100 em."""
-    f, _, cmap, hmtx, upm = _fuente()
+    f, _, cmap, hmtx, upm = fuente_latina()
     return hmtx[cmap[ord(caracter)]][0] * UNIDADES / upm

@@ -155,6 +155,8 @@ final class PruebasIdiomas {
     }
     comprobar("el archivo de frases tiene 28 filas", frases == 28, String.valueOf(frases));
     int preguntasLibros = 0;
+    int filasSilencio = 0;
+    Map<String, Conversador> conversadoresSilencio = new LinkedHashMap<>();
     Map<String, Libro> librosVectores = new LinkedHashMap<>();
     for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores-libros.tsv"))) {
         if (c[0].equals("@libro")) {
@@ -165,6 +167,17 @@ final class PruebasIdiomas {
             continue;
         }
         Libro l = librosVectores.get(c[1]);
+        if (c[0].equals("silencio")) {
+            if (!conversadoresSilencio.containsKey(c[1])) {
+                conversadoresSilencio.put(c[1], new Conversador(l, Sinonimos.paraLibro(l, raiz.resolve(c[1]))));
+            }
+            Conversador conv = conversadoresSilencio.get(c[1]);
+            filasSilencio++;
+            if (!(conv.pasajesPara(c[2], 2).isEmpty() ? "1" : "0").equals(c[3])) {
+                comprobar(c[1] + " «" + c[2] + "» " + (c[3].equals("1") ? "calla" : "cita algo"), false, "");
+            }
+            continue;
+        }
         Idioma idioma = Idioma.cargar(l.idioma());
         Indice indiceL = new Indice(l.pasajes().stream().map(p -> idioma.terminos(p.texto())).toList());
         Indice.Resultado mejor = indiceL.buscar(Sinonimos.paraLibro(l, raiz.resolve(c[1])).expandir(idioma.terminos(c[2])), 1).get(0);
@@ -175,6 +188,7 @@ final class PruebasIdiomas {
         }
     }
     comprobar("las " + preguntasLibros + " preguntas de pruebas/datos/vectores-libros.tsv dan el mismo pasaje y puntaje", preguntasLibros == 64, String.valueOf(preguntasLibros));
+    comprobar("las " + filasSilencio + " filas «silencio» de pruebas/datos/vectores-libros.tsv: el chat calla o cita igual que en el archivo", filasSilencio == 78, String.valueOf(filasSilencio));
     }
 
     static void preguntasEnOtroIdioma() throws Exception {

@@ -79,3 +79,30 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `ClientesController` (254 → 110): el alta pasa a `Operaciones/AltaDeCliente`, la corrección de rango a
 	`Operaciones/CorreccionDeRango`, y las pantallas de anonimizar, deshacer y corregir rango a
 	`CorreccionesDeClienteController` (106). Las rutas de `public/index.php` apuntan al controlador nuevo; las URL no cambian.
+
+## Cuarta pasada (18-dic-2026): archivos de más de 100 líneas
+- ♻️ `IngresosYCobrosRepository` (240 → 128): la cartera abierta (`saldosAbiertosSql`, `carteraPorAntiguedad`,
+	`tramoDeAntiguedad` y los tramos) pasa a `CarteraAbierta`. Mismas consultas y mismas cifras; cambian los nombres
+	de clase en los controladores, la vista de cobranza y las pruebas.
+
+## Quinta pasada (19-dic-2026)
+- ✅ `00-LEEME.md` · decía «un VPS con Ubuntu»; `vps-setup/` solo admite la 24.04 y se niega en la 26.04 (#1097).
+- ✅ `02-PENDIENTES.md` · el pendiente sobre `pendientesDePurga()` ya estaba hecho (el script de purga ya dice cuántos
+	purgó, y la función tiene llamador en la app); pasa a «Ya resuelto» y el CSV de notas de crédito queda como el 7.
+- 🔎 Sin hallazgos de código: 1012 pruebas y PHPStan en PHP 8.3 y 8.5. Sin probar: Ubuntu 26.04 completo y un VPS real.
+- ✨ **CSV de notas de crédito** (`?page=notas-csv`): `CsvDeNotasDeCredito`, `NotasCreditoController::exportar()` y el enlace
+	«Exportar CSV» de la pantalla. Baja todas las notas del estado elegido, en el mismo orden que la pantalla (la consulta se
+	arma una vez en `NotaCreditoRepository::consultaDelListado()`); el monto va como número con los decimales de su moneda y un
+	motivo que empiece con `=` no se ejecuta como fórmula. Una prueba de más (1013).
+
+## Partir la prueba más larga (19-dic-2026)
+- ♻️ `tests/Http/AltasEdicionesYAnulacionesTest.php` (1.206 líneas, 33 pruebas) se parte por tema en cinco clases: `AltasEnviosRepetidosTest`, `AltasMontosTest`, `AltasClientesTest`, `AltasPagosYBoletasTest` y `AltasAuditoriaYConfirmacionesTest`. Lo que compartían (el cliente 1 del seed y las boletas y pagos de prueba que se borran al terminar) va a `AltasTestCase`, que extiende `HttpTestCase`.
+- 🧪 Las mismas 1012 pruebas y las mismas 33 de este archivo antes y después; PHPStan sin errores.
+
+## Partir ActualizadorDeTasasTest
+- ♻️ `tests/Integration/ActualizadorDeTasasTest.php` (599 líneas, 34 pruebas) se parte por tema en tres clases: `ActualizadorDeTasasTest` (la actualización en sí), `ActualizadorDeTasasFilasDeEjemploTest` (volver a expresar lo grabado con la tasa de ejemplo, migración 011) y `ActualizadorDeTasasReemplazadasTest` (monedas reemplazadas, migración 016). Lo que compartían va a `ActualizadorDeTasasTestCase`, que extiende `IntegracionTestCase`.
+- 🧪 Las mismas 34 pruebas del archivo antes y después; 1013 en toda la suite y PHPStan sin errores.
+
+## Partir TasaDelDiaTest
+- ♻️ `tests/Integration/TasaDelDiaTest.php` (394 líneas, 17 pruebas) se parte por tema en cuatro clases: `TasaDelDiaTest` (la tasa que graba cada fila), `TasaDelDiaIngresosYCarteraTest`, `TasaDelDiaNotasDeCreditoTest` y `TasaDelDiaEsquemaTest`. Lo que compartían (la moneda sin movimientos, el cliente de prueba y los ayudantes) va a `TasaDelDiaTestCase`, que extiende `IntegracionTestCase`.
+- 🧪 Las mismas 17 pruebas del archivo antes y después; 1013 en toda la suite y PHPStan sin errores.

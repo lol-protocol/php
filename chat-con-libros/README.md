@@ -146,7 +146,7 @@ suma 1.000 pasajes o más, se busca como un libro largo (ver «Libros largos»).
 
 ## Uso en la terminal
 
-En PHP 8.1 o superior (probado con 8.3), desde esta carpeta:
+En PHP 8.1 o superior (probado con 8.3), desde esta carpeta. En Ubuntu, `php-cli` no trae `mbstring` (que el proyecto exige) ni `zip` y `xml` (para leer EPUB): `sudo apt install php-cli php-mbstring php-zip php-xml`.
 
 ```bash
 php bin/chat.php                       # usa datos/estaticos/ejemplos/muestra.txt
@@ -281,6 +281,10 @@ página y un párrafo largo gana solo por tener muchas palabras. Vale para cualq
    el capítulo).
 3. **Dos pasos**: primero el capítulo (por los 5 pasajes que más se parecen, con el título), y
    después, dentro de él, el pasaje que más se parece por su texto solo.
+4. **Cobertura y proximidad** (`Indice::reordenarPorCobertura` y `Indice::reordenarPorProximidad`): antes de votar el
+   capítulo, y otra vez al elegir el pasaje, el puntaje de los mejores candidatos sube si traen todas las palabras
+   de la pregunta y si las traen juntas. La proximidad no se usa en chino ni en japonés. Las cifras, en
+   `docs/medicion.md`.
 
 En un libro largo la respuesta no es solo la cita: `src/Estilo/Parafraseador.php` elige la oración que
 responde (la que más palabras raras de la pregunta tiene; una pregunta vale la mitad, y si se elige
@@ -372,7 +376,7 @@ libro no responde para ver si el chat calla (`php bin/generar-preguntas.php libr
 6. **Libros largos** (`src/Busqueda/AjustesDeBusqueda.php`, `src/Libros/Ventanas.php`): ver «Libros largos».
 7. **Respuesta** (`src/Chat/Conversador.php`, `src/Chat/Dialogo.php`): si el puntaje de un pasaje pasa el
    umbral de 0,10, se cita (hasta dos; con IA, hasta cuatro se le dan al modelo). Si ninguno lo
-   pasa, se dice que el libro no habla de eso.
+   pasa, o si el libro conoce menos del 40 % de las palabras de la pregunta, se dice que el libro no habla de eso.
 8. **Redacción con IA** (`src/Ia/GeneradorClaude.php`): solo en el modo con IA.
 
 Antes de todo eso, `src/Libros/Biblioteca.php` decide qué libros hay (los `.txt` y `.epub` de `datos/estaticos/ejemplos/`

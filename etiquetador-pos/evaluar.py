@@ -26,7 +26,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from descargar_corpus import comprobar as comprobar_corpus
+from descargar_corpus import comprobar_idioma
 from etiquetador.conllu import leer
 from etiquetador.etiquetador import UPOS, Etiquetador
 from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
@@ -191,7 +191,7 @@ def main(argv=None):
     ap.add_argument("--minimo", type=float, help="falla si el porcentaje de UPOS correctas baja de este valor")
     args = ap.parse_args(argv)
     idioma = buscar_idioma(args.idioma)
-    errores = comprobar_corpus(args.corpus, archivos=idioma.archivos)
+    errores = comprobar_idioma(args.corpus, idioma)
     if errores:
         sys.exit("El corpus no es el fijado en fuentes.sha256:\n" + "\n".join(errores))
     et = Etiquetador.cargar(idioma=idioma.codigo)

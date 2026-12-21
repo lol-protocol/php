@@ -51,14 +51,14 @@ def elegir_pieza(config, mov, autor, v, animos, previas):
     return entrada, esc, h, intento, problema
 
 
-def _movimiento_de(nombre_archivo, ids_movimientos):
+def movimiento_de(nombre_archivo, ids_movimientos):
     """Movimiento al que pertenece un archivo: el id más largo que lo prefija (así
     «realismo» no se come los archivos de «realismo-magico»)."""
     candidatos = [m for m in ids_movimientos if nombre_archivo.startswith(m + "-")]
     return max(candidatos, key=len) if candidatos else None
 
 
-def _huellas_del_movimiento(huellas, movimiento, ids_movimientos):
-    """Las huellas de las piezas de un movimiento. Con _movimiento_de y no con startswith:
+def huellas_del_movimiento(huellas, movimiento, ids_movimientos):
+    """Las huellas de las piezas de un movimiento. Con movimiento_de y no con startswith:
     «realismo-» también prefija a «realismo-magico-…», y esas piezas no son sus vecinas."""
-    return {k: h for k, h in huellas.items() if _movimiento_de(k, ids_movimientos) == movimiento}
+    return {k: h for k, h in huellas.items() if movimiento_de(k, ids_movimientos) == movimiento}

@@ -6,15 +6,15 @@ from nucleo.rutas import cargar_json
 
 from . import ajustes
 from .ajustes import VERSION_GENERADOR
-from .cache import _bloqueo, _escribir_atomico
-from .seleccion import _movimiento_de
+from .cache import bloqueo_de_cache, escribir_atomico
+from .seleccion import movimiento_de
 
 
 def escribir_manifest(generados):
     """El manifest conserva los movimientos que no se regeneraron. Devuelve las entradas escritas."""
     manifiesto = ajustes.GENERADOS / "manifest.json"
     rehechos = {e["movimiento"] for e in generados}
-    with _bloqueo():  # leer y escribir, sin que otro proceso (otro movimiento) lo haga en medio
+    with bloqueo_de_cache():  # leer y escribir, sin que otro proceso (otro movimiento) lo haga en medio
         previas_manifest = []
         if manifiesto.exists():
             previas_manifest = cargar_json(manifiesto)["entradas"]
@@ -22,7 +22,7 @@ def escribir_manifest(generados):
             [e for e in previas_manifest if e["movimiento"] not in rehechos] + generados,
             key=lambda e: e["id"],
         )
-        _escribir_atomico(manifiesto, json.dumps({"version_generador": VERSION_GENERADOR, "total": len(entradas),
+        escribir_atomico(manifiesto, json.dumps({"version_generador": VERSION_GENERADOR, "total": len(entradas),
                                                   "entradas": entradas}, ensure_ascii=False, indent=2) + "\n")
     return entradas
 
@@ -32,7 +32,7 @@ def retirar_huerfanos(generados, rehechos, ids_movimientos):
     vigentes = {e["id"] for e in generados}
     for sub in ("svg", "jpg", "jpg2x"):
         for f in sorted((ajustes.SALIDA / sub).glob("*")) if (ajustes.SALIDA / sub).exists() else []:
-            if _movimiento_de(f.stem, ids_movimientos) in rehechos and f.stem not in vigentes:
+            if movimiento_de(f.stem, ids_movimientos) in rehechos and f.stem not in vigentes:
                 f.unlink()
                 print(f"  - huérfano eliminado: {f.relative_to(ajustes.RAIZ)}")
 

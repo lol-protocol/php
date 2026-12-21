@@ -10,17 +10,17 @@ from nucleo.rutas import RAIZ  # noqa: E402, F401
 from apoyo_comun import MANIFIESTO, PIEZAS  # noqa: E402, F401
 
 
-def _bytes(im, formato, **kw):
+def bytes_de_imagen(im, formato, **kw):
     b = io.BytesIO()
     im.save(b, formato, **kw)
     return b.getvalue()
 
 
-def _foto(color=(120, 140, 160), tam=(600, 1500)):
+def foto_de_prueba(color=(120, 140, 160), tam=(600, 1500)):
     return Image.new("RGB", tam, color)
 
 
-def _receta(fondo, texto=None):
+def receta_de_prueba(fondo, texto=None):
     r = {"fondo": fondo}
     if texto:
         r["texto"] = texto

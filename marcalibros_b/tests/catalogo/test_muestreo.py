@@ -7,7 +7,7 @@ import numpy as np
 from nucleo.rutas import RAIZ, taxonomia  # noqa: E402, F401
 
 from construccion.asignacion import cargar_animos  # noqa: E402
-from construccion.franja_texto import _calmar_cielo  # noqa: E402
+from construccion.franja_texto import calmar_cielo  # noqa: E402
 from construccion.pieza import construir  # noqa: E402
 from nucleo import muestreo  # noqa: E402
 import qa  # noqa: E402
@@ -70,7 +70,7 @@ def test_el_velo_y_el_cielo_calmado_cambian_los_colores_de_la_franja():
     esc.velo(x0, y0, x1, y1, "#000000", 0.8)
     assert muestreo.franja_colores(esc).mean() < antes * 0.5
     esc.primitivas.pop()
-    _calmar_cielo(esc, 0.6, "claro")
+    calmar_cielo(esc, 0.6, "claro")
     assert muestreo.franja_colores(esc).mean() < antes
 
 

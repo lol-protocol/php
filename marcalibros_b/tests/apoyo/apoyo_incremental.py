@@ -6,7 +6,7 @@ import copy
 import pytest
 from apoyo_comun import raiz_temporal
 from construccion import ajustes
-from construccion.asignacion import _ASIGNACIONES
+from construccion.asignacion import ASIGNACIONES
 from construccion.frases import cargar_frases
 from construccion.informes import RESUMEN
 
@@ -28,7 +28,7 @@ def catalogo(tmp_path, monkeypatch):
     autor["obras"] = autor["obras"][:4]
     mov["autores"] = [autor]
     config["movimientos"] = [mov]
-    _ASIGNACIONES.clear()
+    ASIGNACIONES.clear()
     cargar_frases.cache_clear()  # apunta al catálogo temporal, no al real
 
     def guardar(cfg):
@@ -39,6 +39,6 @@ def catalogo(tmp_path, monkeypatch):
     cargar_frases.cache_clear()
 
 
-def _ejecutar(*extra):
+def construir_movimiento(*extra):
     assert construir.main(["--movimiento", MOV, *extra]) == 0
     return dict(RESUMEN)

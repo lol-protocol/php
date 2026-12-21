@@ -12,7 +12,7 @@ use PDO;
 /**
  * La lista de cobranza: quien debe, cuanto y desde cuando. Es la cartera pendiente
  * (la misma que suma el Dashboard) vista por cliente en vez de por tramo de
- * antiguedad. Sale de IngresosYCobrosRepository::saldosAbiertosSql(), la unica
+ * antiguedad. Sale de CarteraAbierta::saldosAbiertosSql(), la unica
  * definicion de cartera, asi que el total de esta lista y el del Dashboard no pueden
  * discrepar. Todo en USD a la tasa de hoy, como la cartera: es plata por cobrar.
  *
@@ -126,7 +126,7 @@ final class CobranzaRepository
             'SELECT COUNT(DISTINCT s.cliente_id) AS clientes,
                     COALESCE(SUM(s.saldo_usd), 0) AS saldo_usd,
                     COALESCE(SUM(s.saldo_usd) FILTER (WHERE s.dias_vencido > 0), 0) AS vencido_usd
-             FROM (' . IngresosYCobrosRepository::saldosAbiertosSql() . ') s'
+             FROM (' . CarteraAbierta::saldosAbiertosSql() . ') s'
         )->fetch();
 
         return [
@@ -143,7 +143,7 @@ final class CobranzaRepository
                        SUM(s.saldo_usd) AS saldo_usd,
                        COALESCE(SUM(s.saldo_usd) FILTER (WHERE s.dias_vencido > 0), 0) AS vencido_usd,
                        MAX(s.dias_vencido) AS dias_mayor_vencimiento
-                FROM (' . IngresosYCobrosRepository::saldosAbiertosSql() . ') s
+                FROM (' . CarteraAbierta::saldosAbiertosSql() . ') s
                 JOIN clientes c ON c.id = s.cliente_id
                 JOIN paises p ON p.codigo = c.pais_codigo
                 GROUP BY c.id, c.nombre, c.email, c.ciudad, p.nombre';

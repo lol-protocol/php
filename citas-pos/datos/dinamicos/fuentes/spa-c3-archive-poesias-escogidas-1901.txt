@@ -1,0 +1,26 @@
+Extracto de una fuente de la cita spa-c3 (lo lee bin/revisar-auto.php).
+Origen: OCR de archive.org (poesasescogida00juan, poesasescogida00juan_djvu.txt), bajado el 2026-12-19 con
+bin/bajar-fuente.php; SHA-256 del archivo original:
+cdd4f0a1e8dfb9f9cfbabc95e43c6b02cde427c59f8b58464398ed11bb143253
+Edición escaneada: Poesías escogidas de Sor Juana Inés de la Cruz (la décima musa mejicana), Madrid, Librería de
+Victoriano Suárez, 1901 (Biblioteca Hispano-Americana). Dominio público.
+El soneto está en la p. 94 (hoja 97 del escaneo). Abajo, el soneto tal como lo da el OCR, sin otro cambio: el último
+verso sale con «uada» por «nada», un error del OCR (la imagen de la hoja dice «es nada»).
+---
+Este,  que  ves,  engaño  colorido, 
+Que  del  arte  ostentando  los  primores, 
+Son  falsos  silogismos  de  colores 
+Es  cauteloso  engaño  del  sentido: 
+
+Este  en  quien  la  lisonja  ha  pretendido 
+Excusar  de  los  años  los  horrores, 
+Y,  venciendo  del  tiempo  los  rigores, 
+Triunfar  de  la  vejez  y  del  olvido: 
+
+Es  un  vano  artificio  del  cuidado; 
+Es  una  flor  al  viento  delicada; 
+Es  un  resguardo  inútil  para  el  Hado; 
+
+Es  una  necia  diligencia  errada; 
+Es  un  afán  caduco;  y  bien  mirado, 
+Es  cadáver,  es  polvo,  es  sombra,  es  uada.

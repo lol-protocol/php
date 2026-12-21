@@ -1,6 +1,9 @@
 """Validación del léxico básico (lexico-basico.csv): formas, flexiones y colores a los que remiten."""
 import re
-from constantes import *  # noqa: F401,F403
+from constantes import (
+    BASICOS, COLUMNAS_LEXICO, CONCEPTOS, IDIOMAS, ORIGEN_IA, RASGOS_FLEXION, RE_ETIQUETA, SIN_LETRAS_LATINAS,
+    TIPOS_LEXICO,
+)
 from md import codigos_de, texto_valido
 
 

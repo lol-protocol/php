@@ -1,0 +1,20 @@
+Extracto de una fuente de la cita spa-c6 (lo lee bin/revisar-auto.php).
+Origen: https://www.gutenberg.org/cache/epub/54436/pg54436.txt (Project Gutenberg n.º 54436, UTF-8), bajado el
+2026-12-19 con bin/bajar-fuente.php; SHA-256 del archivo original:
+b9039506de6f419d983140b350c523cf0efb9422a5cfca10d7f0b9f95d98f41c
+Edición transcrita: Pedro Calderón de la Barca, Teatro selecto, tomo 1, con estudios de Marcelino Menéndez y Pelayo,
+Madrid, Biblioteca Clásica, 1881 (Imp. Central á cargo de Víctor Saiz). Dominio público. La transcripción, hecha de las
+imágenes de HathiTrust, dice que corrigió «sin avisar» los errores de imprenta cotejando otras ediciones.
+Abajo, las líneas 5403 a 5413 del archivo (jornada segunda, escena XIX), sin otro cambio.
+---
+  Aunque ninguno lo entiende.
+  Yo sueño que estoy aquí
+  Destas prisiones cargado,
+  Y soñé que en otro estado
+  Mas lisonjero me ví.
+  ¿Qué es la vida? Un frenesí:
+  ¿Qué es la vida? Una ilusion,
+  Una sombra, una ficcion,
+  Y el mayor bien es pequeño;
+  Que toda la vida es sueño,
+  Y los sueños sueños son.

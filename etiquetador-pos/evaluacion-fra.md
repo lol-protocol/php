@@ -4,10 +4,10 @@
 
 | Medida | Resultado |
 |---|---|
-| Palabras con la UPOS correcta | **96.92 %** |
-| Palabras que no aparecen en el entrenamiento (5.0 % del total) | 87.85 % |
-| De punta a punta desde el texto: palabras bien partidas (F1) | 98.19 % |
-| De punta a punta desde el texto: bien partidas y con la UPOS correcta (F1) | 95.26 % |
+| Palabras con la UPOS correcta | **97.21 %** |
+| Palabras que no aparecen en el entrenamiento (5.0 % del total) | 88.25 % |
+| De punta a punta desde el texto: palabras bien partidas (F1) | 98.43 % |
+| De punta a punta desde el texto: bien partidas y con la UPOS correcta (F1) | 95.75 % |
 
 ## Por categoría
 
@@ -15,37 +15,37 @@ Precisión: de las palabras a las que el etiquetador puso la categoría, cuánta
 
 | UPOS | En el corpus | Precisión | Cobertura |
 |---|---|---|---|
-| ADJ | 609 | 93.7 % | 92.4 % |
-| ADP | 1479 | 98.4 % | 99.9 % |
-| ADV | 491 | 97.1 % | 97.1 % |
-| AUX | 359 | 94.4 % | 98.1 % |
+| ADJ | 609 | 92.0 % | 94.3 % |
+| ADP | 1479 | 99.1 % | 99.7 % |
+| ADV | 491 | 97.4 % | 97.6 % |
+| AUX | 359 | 95.4 % | 98.6 % |
 | CCONJ | 252 | 100.0 % | 99.2 % |
-| DET | 1473 | 98.6 % | 98.8 % |
+| DET | 1473 | 99.3 % | 99.3 % |
 | INTJ | 9 | 87.5 % | 77.8 % |
-| NOUN | 1870 | 97.1 % | 95.9 % |
-| NUM | 229 | 96.5 % | 97.4 % |
+| NOUN | 1870 | 97.2 % | 95.9 % |
+| NUM | 229 | 97.4 % | 96.9 % |
 | PART | 0 | — | — |
-| PRON | 552 | 98.9 % | 95.7 % |
-| PROPN | 487 | 89.6 % | 91.8 % |
+| PRON | 552 | 97.7 % | 98.0 % |
+| PROPN | 487 | 90.1 % | 91.8 % |
 | PUNCT | 1186 | 100.0 % | 100.0 % |
-| SCONJ | 128 | 93.7 % | 93.0 % |
-| SYM | 39 | 97.4 % | 94.9 % |
-| VERB | 821 | 94.2 % | 95.0 % |
-| X | 27 | 40.0 % | 29.6 % |
+| SCONJ | 128 | 94.4 % | 92.2 % |
+| SYM | 39 | 100.0 % | 94.9 % |
+| VERB | 821 | 95.2 % | 94.6 % |
+| X | 27 | 52.9 % | 33.3 % |
 
 ## Confusiones más frecuentes
 
 | Debía ser | Salió | Veces |
 |---|---|---|
-| NOUN | PROPN | 30 |
+| NOUN | PROPN | 26 |
 | PROPN | NOUN | 25 |
-| ADJ | VERB | 24 |
-| VERB | AUX | 20 |
-| NOUN | ADJ | 18 |
-| NOUN | VERB | 16 |
-| PRON | DET | 14 |
-| DET | ADP | 13 |
-| ADJ | NOUN | 8 |
-| ADJ | PROPN | 7 |
+| NOUN | ADJ | 24 |
+| ADJ | VERB | 21 |
+| VERB | AUX | 16 |
+| NOUN | VERB | 12 |
+| VERB | ADJ | 11 |
+| VERB | NOUN | 10 |
+| X | PROPN | 10 |
+| ADJ | NOUN | 6 |
 
 Modelo: perceptrón promediado, 6 vueltas, entrenado con UD_French-GSD r2.19 (train).

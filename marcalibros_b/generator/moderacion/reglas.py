@@ -26,7 +26,7 @@ CORREO = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 TELEFONO = re.compile(r"(?:\+?\d[\s().-]?){8,}")
 
 
-def _ahora():
+def ahora_utc():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 

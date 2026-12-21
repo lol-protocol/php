@@ -1,6 +1,6 @@
 # Cómo agregar datos al catálogo
 
-Guía para agregar un tinte, una prenda, un atuendo o una etnia, o para corregir lo que hay. Todo el catálogo son archivos de `datos/catalogo/` escritos con unos ayudantes compactos (`datos/catalogo/ayuda.js`) y vigilados por pruebas: **si te equivocas, una prueba falla y dice dónde**.
+Guía para agregar un tinte, una prenda, un atuendo o una etnia, o para corregir lo que hay. Todo el catálogo son archivos de `datos/catalogo/` escritos con unos ayudantes compactos (`datos/catalogo/constructores.js`) y vigilados por pruebas: **si te equivocas, una prueba falla y dice dónde**.
 
 El flujo es siempre el mismo:
 

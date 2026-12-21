@@ -53,6 +53,15 @@ AnCora es prensa, así que también se mide con oraciones de novela, poesía y d
 
 **Ojo:** esas oraciones las anotó Claude, no una persona, y son pocas (unas 3.800 palabras), así que la cifra es aproximada. Sigue fallando más que en prensa: mayúsculas al comienzo del verso («Romped» como nombre propio), adjetivos antes del sustantivo en poesía y ortografía andaluza. Las citas de `citas-pos/` se siguen revisando a mano; este etiquetador no basta para publicar una cita sin revisión, y ninguna pieza debe decir que lo hace.
 
+## API web
+
+[`app.py`](app.py) lo sirve por HTTP: `POST /etiquetar` recibe el texto y el idioma y devuelve las mismas oraciones que `--formato json`. Solo biblioteca estándar; `python3 app.py` levanta un servidor de prueba en `http://127.0.0.1:8000`, y en el VPS corre con gunicorn detrás de Nginx, montado con los scripts de [`vps-setup/`](../vps-setup/README.md). Las rutas, los errores, la configuración y los pasos para el VPS están en [`api.md`](api.md).
+
+```sh
+curl -s http://127.0.0.1:8000/etiquetar -H 'Content-Type: application/json' \
+     -d '{"texto": "The sky turned pink.", "idioma": "eng"}'
+```
+
 ## Quién lo usa: `citas-pos/`
 
 El revisor automático de [`citas-pos/`](../citas-pos/) lo usa como **segundo etiquetador**: compara las etiquetas puestas a mano en las citas con las que pone esta máquina. `citas-pos/` es PHP sin dependencias, así que no lo llama en cada uso: [`citas-pos/bin/segundo-etiquetador.php`](../citas-pos/bin/segundo-etiquetador.php) corre `etiquetar.py --formato json` una vez por frase en español (el texto por la entrada estándar) y guarda el resultado en [`citas-pos/datos/dinamicos/segundo-etiquetador.json`](../citas-pos/datos/dinamicos/segundo-etiquetador.json), con el nombre del modelo y los primeros dígitos de su SHA-256. `revisar-auto.php` lee ese archivo. Desde la raíz:
@@ -88,6 +97,7 @@ Si cambias el código del modelo o del tokenizador, vuelve a entrenar y a evalua
 | Archivo | Qué es |
 |---|---|
 | `etiquetar.py` | La línea de comandos. |
+| `app.py`, `api.md` | La API web (WSGI) y su documentación. |
 | `etiquetador/tokenizar.py` | Parte el texto en oraciones, tokens y palabras con las reglas de AnCora: puntuación aparte, números y abreviaturas enteros, «del» y «al» en dos, y los infinitivos y gerundios con pronombres pegados («hacerlo» → «hacer» + «lo») cuando la raíz es un verbo conocido. El imperativo con pronombres («dímelo») no se parte. |
 | `etiquetador/perceptron.py` | El modelo: perceptrón promediado de izquierda a derecha (Collins 2002), con rasgos de la palabra, sus sufijos y prefijos, su forma gráfica, las palabras vecinas y las etiquetas ya puestas. En español suma rasgos ampliados: las categorías posibles de cada palabra según el corpus, la ortografía antigua sin tilde («á», «fué») y la palabra al comienzo de la oración. |
 | `etiquetador/segunda_persona.py` | Genera por regla, desde los verbos de AnCora, formas de segunda persona que el corpus casi no trae («cantas», «cantaste», «cantáis», «cantás»), para que el modelo las tome como verbo. |
@@ -110,4 +120,4 @@ El modelo se entrena con **UD_Spanish-AnCora** r2.19 (commit `bdb41b5`), de [Uni
 - **Texto que no sea prensa.** Ya se mide (ver «Qué tan bien etiqueta»), pero las oraciones de `oro/` las anotó Claude: falta que una persona las revise, y que haya más. Sumar UD_Spanish-GSD al entrenamiento empeoró las cifras y cambiaría la licencia del modelo a CC BY-SA 4.0.
 - **Lema y rasgos** (género, número, tiempo): hoy solo da la UPOS.
 - **Más idiomas.** Ya están inglés, francés, portugués y alemán; el árabe quedó fuera por la licencia de sus corpus. Lo que falta y cómo sumar uno, en [`idiomas.md`](idiomas.md).
-- **Dónde corre para el usuario** (navegador, servidor PHP o Python): no está decidido.
+- **Dónde corre para el usuario:** ya hay una API web en Python ([`api.md`](api.md)), pero falta decidir si el producto la usa, si etiqueta en el navegador o si sigue corriendo el script desde PHP, como `citas-pos/`.

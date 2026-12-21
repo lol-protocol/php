@@ -2,7 +2,7 @@
 import editor_datos
 from datos_editor import miniaturas
 
-from apoyo_editor_datos import _escena_desde_compacta
+from apoyo_editor_datos import escena_desde_compacta
 
 
 def test_los_sprites_de_un_movimiento_tienen_el_tamano_de_la_rejilla(tmp_path, monkeypatch):
@@ -21,17 +21,17 @@ def test_las_escenas_compactas_dibujan_lo_mismo_que_la_receta():
     import editor
     from nucleo import muestreo
     from nucleo.escena import ALTO, ANCHO
-    manifiesto = {"entradas": editor_datos._manifiesto()}
+    manifiesto = {"entradas": editor_datos.manifiesto_del_editor()}
     x, y = np.meshgrid(np.arange(0, ANCHO, 4) + 0.5, np.arange(0, ALTO, 4) + 0.5)
     vistos = set()
     for e in manifiesto["entradas"]:
         if e["movimiento"] in vistos:
             continue
         vistos.add(e["movimiento"])
-        esc = editor._fondo_de_pieza(e["id"], manifiesto)
+        esc = editor.fondo_de_pieza(e["id"], manifiesto)
         compacta = _json.loads(_json.dumps(editor_datos.escena_compacta(esc)))  # lo que viaja en el JSON
         a = muestreo.colores(esc, x.ravel(), y.ravel())
-        b = muestreo.colores(_escena_desde_compacta(compacta), x.ravel(), y.ravel())
+        b = muestreo.colores(escena_desde_compacta(compacta), x.ravel(), y.ravel())
         d = np.abs(a - b).max(axis=1)
         assert d.mean() < 1 and (d < 30).mean() > 0.995, (e["id"], d.mean())
     assert len(vistos) == 15

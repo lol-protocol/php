@@ -24,9 +24,13 @@ const INFANTIL_MAX = 12;
 
 const esInfantil = (a) => a.edades && a.edades[1] <= INFANTIL_MAX;
 
+const MAYOR_MIN = 65;
+
+const esMayor = (a) => a.edades && a.edades[0] >= MAYOR_MIN;
+
 /**
  * Atuendos que cumplen los filtros: { region, anio, sexo, clase, edad }. `excluirPrefijos` quita los atuendos cuyo id empieza con alguno de esos prefijos. Con `edad`: no salen los de adulto para un niño
- * ni los infantiles para un adulto, y hasta los 12 años se prefieren los infantiles si los hay.
+ * ni los infantiles ni los de mayores para un adulto; hasta los 12 años se prefieren los infantiles si los hay, y desde los 65 los de personas mayores.
  */
 export function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad } = {}) {
   const rs = regiones ?? (region ? [region] : null);
@@ -36,6 +40,10 @@ export function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, an
   if (edad !== undefined && edad !== null && edad <= INFANTIL_MAX) {
     const ninos = r.filter(esInfantil);
     if (ninos.length) return ninos;
+  }
+  if (edad !== undefined && edad !== null && edad >= MAYOR_MIN) {
+    const mayores = r.filter(esMayor);
+    if (mayores.length) return mayores;
   }
   return r;
 }

@@ -38,12 +38,15 @@ function montar(tocarMidi) {
   };
   ventana.window = ventana;
   const ctx = vm.createContext(ventana);
-  vm.runInContext(leer('visual-puro'), ctx);
+  for (const modulo of ['visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro']) vm.runInContext(leer(modulo), ctx);
   // sesiones.js se parte en módulos: se cargan en el orden de index.html
   for (const modulo of ['sesiones-saneado', 'sesiones-favoritos', 'sesiones-historial', 'sesiones-listas', 'sesiones-archivo', 'sesiones']) {
     vm.runInContext(leer(modulo), ctx);
   }
-  vm.runInContext(leer('panel-sesiones'), ctx);
+  // el panel se parte en módulos: se cargan en el orden de index.html
+  for (const modulo of ['panel-sesiones-ayudas', 'panel-sesiones-favoritos', 'panel-sesiones-historial', 'panel-sesiones-listas', 'panel-sesiones-reproductor', 'panel-sesiones-archivo', 'panel-sesiones']) {
+    vm.runInContext(leer(modulo), ctx);
+  }
   const avisos = [];
   const estado = {
     canciones: [{ id: 'm1', nombre: 'Uno', midi: {} }, { id: 'm2', nombre: 'Dos', midi: {} }],

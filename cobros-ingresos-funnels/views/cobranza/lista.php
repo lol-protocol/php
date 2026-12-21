@@ -1,8 +1,8 @@
 <?php
 
 use App\Nucleo\Config;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\CobranzaRepository;
-use App\Repositories\IngresosYCobrosRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */
 /** @var string $alcance */
@@ -67,7 +67,7 @@ $claseDelTramo = ['Al día' => 'pagada', '1-30 días' => 'pendiente', '31-60 dí
             <?php foreach ($clientes as $c): ?>
                 <?php
                 $dias = (int) $c['dias_mayor_vencimiento'];
-                $tramo = IngresosYCobrosRepository::tramoDeAntiguedad($dias);
+                $tramo = CarteraAbierta::tramoDeAntiguedad($dias);
                 ?>
                 <tr>
                     <td><a href="?page=cliente&id=<?= (int) $c['cliente_id'] ?>"><?= e($c['nombre']) ?></a></td>

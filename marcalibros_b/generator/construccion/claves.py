@@ -34,11 +34,11 @@ def hash_generador():
     return h.hexdigest()
 
 
-def _huella_a_texto(h):
+def huella_a_texto(h):
     return base64.b64encode(np.asarray(h, dtype=np.float32).tobytes()).decode()
 
 
-def _huella_de_texto(t):
+def huella_de_texto(t):
     return np.frombuffer(base64.b64decode(t), dtype=np.float32).astype(float)
 
 

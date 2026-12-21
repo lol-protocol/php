@@ -33,6 +33,22 @@ class Registro(unittest.TestCase):
         with self.assertRaises(ValueError):
             idioma("ara")
 
+    def test_treebanks_extra(self):
+        """Los de ficción: misma regla de licencias, fijados y en el manifiesto; solo test o train+test."""
+        sumas = descargar_corpus.esperados(archivos=None)
+        nombres = [t.corpus for i in IDIOMAS.values() for t in i.extra]
+        self.assertEqual(len(nombres), len(set(nombres)))
+        self.assertEqual(sorted(nombres), ["UD_English-LittlePrince", "UD_Portuguese-Alienista", "UD_Portuguese-PPrincipe"])
+        for i in IDIOMAS.values():
+            for t in i.extra:
+                self.assertIn(t.licencia, {"CC BY 4.0", "CC BY-SA 4.0"})
+                self.assertEqual(len(t.commit), 40)
+                self.assertIn("test", t.partes)
+                self.assertEqual(t.entrenar, "train" in t.partes)
+                self.assertIn(t.convenciones, {"", "porttinari"})
+                for archivo in t.archivos:
+                    self.assertIn(archivo, sumas)
+
     def test_cada_idioma_tiene_modelo_informe_y_sumas(self):
         sumas = descargar_corpus.esperados(archivos=None)
         for i in IDIOMAS.values():
@@ -70,6 +86,11 @@ class Modelos(unittest.TestCase):
             self.assertEqual(m["version_corpus"], i.version)
             self.assertEqual(m["commit_corpus"], i.commit)
             self.assertEqual(m["licencia_corpus"], i.licencia)
+            extra = [t.corpus for t in i.extra if t.entrenar]
+            self.assertEqual([e["corpus"] for e in m.get("train_extra", [])], extra)
+            for t in i.extra:
+                if t.entrenar:
+                    self.assertIn(t.cita, m["atribucion"])
 
     def test_una_oracion_por_idioma(self):
         for codigo, (texto, esperado) in self.ORACIONES.items():
@@ -127,6 +148,17 @@ class TokenizadorOtrosIdiomas(unittest.TestCase):
                          ["``", "al", "-", "Qaeda", "''", "--", "wow", "!!!", ":-)"])
         self.assertEqual(self.formas("fra", "franco-allemand"), ["franco-allemand"])
 
+    def test_inversion_en_frances(self):
+        self.assertEqual(self.formas("fra", "Ne ferait-il pas mieux? A-t-il dit: allez-vous-en!"),
+                         ["Ne", "ferait", "-il", "pas", "mieux", "?", "A", "-t-il", "dit", ":", "allez", "-vous", "-en", "!"])
+        self.assertEqual(self.formas("fra", "Qu'est-ce qu'un rendez-vous? Celle-ci, peut-être."),
+                         ["Qu'", "est", "-ce", "qu'", "un", "rendez-vous", "?", "Celle-ci", ",", "peut-être", "."])
+        t = Tokenizador({}, [], IDIOMAS["fra"])
+        texto = "Croit-il qu'on les lui ait volés?"
+        for forma, inicio, fin, _ in t.tokens(texto):
+            self.assertEqual(texto[inicio:fin], forma)
+        self.assertEqual(self.formas("por", "disse-lhe"), ["disse-lhe"])   # solo en francés
+
     def test_abreviaturas_aprendidas(self):
         self.assertEqual(self.formas("eng", "Mr. Smith left.", {"mr."}), ["Mr.", "Smith", "left", "."])
         self.assertEqual(self.formas("eng", "Mr. Smith left."), ["Mr", ".", "Smith", "left", "."])
@@ -179,13 +211,20 @@ class Manifiesto(unittest.TestCase):
             eng = IDIOMAS["eng"]
             for nombre in eng.archivos:
                 (tmp / nombre).write_text("x", encoding="utf-8")
+            cambiados = set(eng.archivos)
+            for t in eng.extra:
+                carpeta = descargar_corpus.carpeta_extra(tmp, t)
+                carpeta.mkdir()
+                for nombre in t.archivos:
+                    (carpeta / nombre).write_text("y", encoding="utf-8")
+                cambiados |= set(t.archivos)
             descargar_corpus.escribir_manifiesto(tmp, eng, manifiesto)
-            self.assertEqual(descargar_corpus.comprobar(tmp, manifiesto, eng.archivos), [])
+            self.assertEqual(descargar_corpus.comprobar_idioma(tmp, eng, manifiesto), [])
             antes = descargar_corpus.esperados(archivos=None)
             despues = descargar_corpus.esperados(manifiesto, archivos=None)
             self.assertEqual(set(antes), set(despues))
             for nombre in antes:
-                if nombre not in eng.archivos:
+                if nombre not in cambiados:
                     self.assertEqual(antes[nombre], despues[nombre])
             self.assertTrue(manifiesto.read_text(encoding="utf-8").startswith("# Corpus de cada idioma"))
 

@@ -8,13 +8,13 @@ import modelo
 import pytest
 from qa import MIN_CONTRASTE_TEXTO
 
-from apoyo_editor import MANIFIESTO, PIEZAS, _bytes, _foto, _receta
+from apoyo_editor import MANIFIESTO, PIEZAS, bytes_de_imagen, foto_de_prueba, receta_de_prueba
 
 
 def test_receta_generada_y_plantilla_tienen_el_tamano_del_catalogo():
-    gen = _receta({"tipo": "generado", "paleta": "noche", "arquetipo": "colinas", "motivo": "luna", "semilla": 5},
+    gen = receta_de_prueba({"tipo": "generado", "paleta": "noche", "arquetipo": "colinas", "motivo": "luna", "semilla": 5},
                   {"frase": "Lee despacio.", "autor": "Yo"})
-    pla = _receta({"tipo": "plantilla", "pieza": "romanticismo-becquer-01"})
+    pla = receta_de_prueba({"tipo": "plantilla", "pieza": "romanticismo-becquer-01"})
     for d in (gen, pla):
         assert modelo.validar_diseno(d, PIEZAS) == []
         img, _ = editor.renderizar_receta(d["receta"], MANIFIESTO, usuario="u1")
@@ -36,7 +36,7 @@ def test_valores_desconocidos_se_rechazan():
 def test_receta_con_imagen_recorta_y_garantiza_contraste(tmp_path):
     a = editor.AlmacenSubidas(tmp_path)
     # gris medio: ningún tono de texto llega a 4,5:1 sin velo
-    ident = a.guardar("u1", _bytes(_foto((128, 128, 128), (700, 2400)), "PNG"))
+    ident = a.guardar("u1", bytes_de_imagen(foto_de_prueba((128, 128, 128), (700, 2400)), "PNG"))
     receta = {"fondo": {"tipo": "imagen", "imagen": ident, "recorte": {"x": 50, "y": 100, "ancho": 300, "alto": 2100}},
               "texto": {"frase": "Todo lo sólido se desvanece.", "autor": "Marx", "tono": "claro"}}
     img, info = editor.renderizar_receta(receta, MANIFIESTO, almacen=a, usuario="u1")
@@ -70,7 +70,7 @@ def test_texto_ilegible_se_rechaza_en_vez_de_pintarse():
 
 def test_recorte_se_mide_sobre_la_imagen_guardada(tmp_path):
     a = editor.AlmacenSubidas(tmp_path)
-    ident = a.guardar("u1", _bytes(_foto((200, 50, 50), (3000, 7000)), "PNG"))
+    ident = a.guardar("u1", bytes_de_imagen(foto_de_prueba((200, 50, 50), (3000, 7000)), "PNG"))
     assert max(a.dimensiones(ident, "u1")) == 4000  # reducida: los recortes usan estas medidas
 
 

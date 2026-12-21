@@ -9,6 +9,7 @@ import { ATUENDOS_MAS } from './abrigo-gala-oficios.js';
 import { ATUENDOS_MODA } from './moda.js';
 import { ATUENDOS_PUEBLOS } from './pueblos.js';
 import { ATUENDOS_INFANTILES } from './infantiles.js';
+import { ATUENDOS_MAYORES } from './mayores.js';
 import { ATUENDOS_EPOCAS } from './epocas.js';
 import { ATUENDOS_COBERTURA } from './cobertura.js';
 
@@ -22,6 +23,7 @@ export const ATUENDOS = [
   ...ATUENDOS_MODA,
   ...ATUENDOS_PUEBLOS,
   ...ATUENDOS_INFANTILES,
+  ...ATUENDOS_MAYORES,
   ...ATUENDOS_EPOCAS,
   ...ATUENDOS_COBERTURA,
 ];

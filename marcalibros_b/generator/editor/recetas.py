@@ -5,10 +5,10 @@ from PIL import Image
 
 import texto as tx
 from qa import MIN_CONTRASTE_TEXTO, OPACIDADES_VELO, TONOS_TEXTO, contraste_texto, mejor_texto
-from nucleo.render_raster import ESCALA, _pintar_texto, a_imagen
+from nucleo.render_raster import ESCALA, pintar_texto, a_imagen
 from nucleo.escena import ALTO, ANCHO, FRANJA_CENTRAL
 
-from .fondos import _fondo_de_pieza, _fondo_generado, _recorte_imagen
+from .fondos import fondo_de_pieza, fondo_generado, recorte_imagen
 from .subidas import ErrorEditor
 
 
@@ -23,11 +23,11 @@ def renderizar_receta(receta, manifiesto, *, usuario, almacen=None, densidad=1):
     if fondo["tipo"] == "imagen":
         if almacen is None:
             raise ErrorEditor("hace falta el almacén de imágenes")
-        base = _recorte_imagen(almacen.ruta(fondo["imagen"], usuario), fondo["recorte"])
+        base = recorte_imagen(almacen.ruta(fondo["imagen"], usuario), fondo["recorte"])
         base = base.resize((ANCHO * densidad, ALTO * densidad), Image.Resampling.LANCZOS)
     else:
-        esc = (_fondo_de_pieza(fondo["pieza"], manifiesto) if fondo["tipo"] == "plantilla" else
-               _fondo_generado("romanticismo", fondo["paleta"], fondo["arquetipo"], fondo.get("motivo", "ninguno"),
+        esc = (fondo_de_pieza(fondo["pieza"], manifiesto) if fondo["tipo"] == "plantilla" else
+               fondo_generado("romanticismo", fondo["paleta"], fondo["arquetipo"], fondo.get("motivo", "ninguno"),
                                fondo.get("semilla", 0)))
         base = a_imagen(esc, densidad)
     info = {}
@@ -40,17 +40,17 @@ def renderizar_receta(receta, manifiesto, *, usuario, almacen=None, densidad=1):
         bloques, alto = tx.componer(t["frase"], autor, franja)
         if alto > y1 - y0:
             raise ErrorEditor("la frase es demasiado larga para el marcalibros")
-        tono, ratio, velo = _tono_legible(caja, t.get("tono"))
+        tono, ratio, velo = tono_legible(caja, t.get("tono"))
         if velo:
             contrario = TONOS_TEXTO["oscuro" if tono == "claro" else "claro"]
             base.paste(Image.blend(caja, Image.new("RGB", caja.size, contrario), velo), (x0 * densidad, y0 * densidad))
-        lienzo = _pintar_texto(base.convert("RGBA"), {"bloques": bloques, "color": TONOS_TEXTO[tono]}, densidad / ESCALA)
+        lienzo = pintar_texto(base.convert("RGBA"), {"bloques": bloques, "color": TONOS_TEXTO[tono]}, densidad / ESCALA)
         base = lienzo.convert("RGB")
         info = {"tono": tono, "contraste": round(ratio, 2), "velo": velo}
     return base, info
 
 
-def _tono_legible(caja, pedido):
+def tono_legible(caja, pedido):
     """(tono, contraste, velo) que llega a 4,5:1 sobre `caja`. Prueba primero el tono pedido (o el mejor),
     sin velo y luego con velo del color contrario; después el otro tono. Si nada llega, error:
     nunca se pinta un texto ilegible."""

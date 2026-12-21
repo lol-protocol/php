@@ -42,6 +42,7 @@ use App\Repositories\NotaCreditoRepository;
 
 <div class="panel">
     <h2><?= e(NotaCreditoRepository::ESTADOS[$estado]) ?> (<?= $totalNotas ?>)</h2>
+    <p class="subtitulo"><a href="<?= e(url_con_parametros(['page' => 'notas-csv', 'pagina' => null])) ?>">Exportar CSV</a> · todas las notas de este estado, no solo esta página</p>
     <div class="table-wrap">
         <table>
             <thead>

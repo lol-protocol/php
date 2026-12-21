@@ -128,11 +128,33 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/progresiones.js` | Progresiones, cadencias, modos de color y rango de la melodía. Solo datos. |
 | `js/patrones.js` | Cómo se tocan los acordes, el bajo y el arpegio de cada bloque. |
 | `js/voces.js` | Conducción de voces y eventos de un MIDI «tal cual». |
-| `js/sf2.js` | Lector de SoundFont 2 y 3: zonas, moduladores, LFO, envolventes y muestras Ogg. |
-| `js/flac.js` | Codificador FLAC, MD5 y WAV. |
+| `js/sf2.js` | Lector de SoundFont 2 y 3: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/sf2-generadores.js` | Tabla de generadores y valores por omisión. |
+| `js/sf2-bytes.js` | Ayudas de bajo nivel: bytes, nombres, rangos y acotar. |
+| `js/sf2-moduladores.js` | Moduladores: fuentes, curvas y su aplicación. |
+| `js/sf2-lectura.js` | Lectura del archivo: bloques, presets, instrumentos y muestras. |
+| `js/sf2-regiones.js` | Qué zonas tocar para un banco, programa, nota y velocidad. |
+| `js/sf2-muestras.js` | Datos de muestra, decodificación de SoundFont 3 y lista de presets. |
+| `js/flac.js` | Codificador FLAC y escritor WAV: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/flac-bits.js` | Escritor de bits y unión de partes de bytes. |
+| `js/flac-hash.js` | CRC-8, CRC-16 y MD5. |
+| `js/flac-rice.js` | Predictores fijos y código de Rice. |
+| `js/flac-lpc.js` | Predicción lineal (LPC). |
+| `js/flac-subtrama.js` | Escritura de una subtrama y utilidades de cabecera. |
+| `js/flac-codificador.js` | El codificador FLAC: bloques, estéreo, cabeceras y STREAMINFO. |
+| `js/flac-wav.js` | Escritor WAV PCM. |
 | `js/dsp.js` | Los instrumentos propios: filtros, síntesis aditiva, Karplus-Strong, recetas de cada instrumento y de la batería, y la respuesta al impulso de la reverberación. |
-| `js/sintetizador.js` | Motor de Web Audio: toca los instrumentos propios y la SoundFont, y la mezcla. Solo navegador. |
-| `js/visual-puro.js` | Lo que las visualizaciones calculan sin dibujar: ajustes de la MilkDrop (validación, importación, estilos), partículas, proyección 3D, barras del espectro y lluvia de notas. |
+| `js/sintetizador.js` | Motor de Web Audio: el constructor (cadena de mezcla, reverberación, eco, nivelador y limitador) y la API; junta los módulos de abajo. Solo navegador. |
+| `js/sintetizador-config.js` | Configuración de cada canal y ajustes del nivelador. |
+| `js/sintetizador-canales.js` | Canales, volumen, tempo y el paso de cada evento a su voz. |
+| `js/sintetizador-interno.js` | Instrumentos propios (percutidos en caché y sostenidos) y la batería. |
+| `js/sintetizador-sf.js` | Tocar con una SoundFont: muestras, LFO, envolventes y precarga. |
+| `js/visual-puro.js` | Lo que las visualizaciones calculan sin dibujar: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/visual-puro-ajustes.js` | Ajustes de la MilkDrop: límites, validación, mezcla, importación y exportación, y cuáles van con cada estilo. |
+| `js/visual-puro-particulas.js` | El sistema de partículas. |
+| `js/visual-puro-notas.js` | Posición y color de cada nota en la lluvia de notas. |
+| `js/visual-puro-forma3d.js` | Proyección 3D del Lissajous y el túnel de anillos. |
+| `js/visual-puro-espectro.js` | Barras del espectro con picos que caen, y colores de la cascada. |
 | `js/visualizador.js` | Las diez visualizaciones: la clase (estado, ajustes, bucle y elección de modo). Solo navegador. |
 | `js/visual-analizador.js` | Dibujo del espectro clásico, el osciloscopio y la cascada. |
 | `js/visual-notas.js` | Dibujo de la lluvia de notas y las partículas. |
@@ -148,7 +170,13 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/sesiones-historial.js` | Historial por «corrida» (una semilla con su configuración). |
 | `js/sesiones-listas.js` | Listas de reproducción: elementos, orden y paso al siguiente. |
 | `js/sesiones-archivo.js` | Exportar e importar la sesión (JSON) y fusionarla con la actual. |
-| `js/panel-sesiones.js` | El panel de sesiones y el reproductor de listas. Solo navegador. |
+| `js/panel-sesiones.js` | El panel de sesiones y el reproductor de listas: crea el espacio que comparten los módulos de abajo y los ganchos con la aplicación. Solo navegador. |
+| `js/panel-sesiones-ayudas.js` | Fechas, duraciones y piezas de la lista (botón, fila, celda). |
+| `js/panel-sesiones-favoritos.js` | La lista de favoritos y el botón de guardar el que suena. |
+| `js/panel-sesiones-historial.js` | El historial: cada corrida, volver a oírla o guardarla como favorita. |
+| `js/panel-sesiones-listas.js` | Las listas de reproducción: elegir, crear, renombrar, borrar y editar. |
+| `js/panel-sesiones-reproductor.js` | El reproductor de listas: arrancar, parar, siguiente y texto de estado. |
+| `js/panel-sesiones-archivo.js` | Exportar e importar la sesión desde el panel. |
 | `js/planificador.js` | Cuánto se programa por delante, los tramos de la exportación y los nombres de archivo. |
 | `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
 | `js/exportar.js` | Grabación en vivo a FLAC y exportación a FLAC, WAV o MIDI. Solo navegador. |

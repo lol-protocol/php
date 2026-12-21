@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Support\Rutas;
 
 use App\Support\Nucleo\Config;
+use App\Support\Rutas\Estado\Archivo;
 
 /**
  * Remembers, for each sitemap file, a fingerprint of what it lists and since when it lists exactly
@@ -22,6 +23,8 @@ use App\Support\Nucleo\Config;
  */
 final class SitemapEstado
 {
+    use Archivo;
+
     private bool $avisado = false;
 
     /**
@@ -84,51 +87,5 @@ final class SitemapEstado
     public function desde(string $archivo): ?int
     {
         return $this->leer($archivo)['desde'] ?? null;
-    }
-
-    /** @return array{huella: string, desde: int}|null */
-    private function leer(string $archivo): ?array
-    {
-        $json = @file_get_contents($this->ruta($archivo));
-        $estado = $json === false ? null : json_decode($json, true);
-
-        return is_array($estado) && is_string($estado['huella'] ?? null) && is_int($estado['desde'] ?? null) ? $estado : null;
-    }
-
-    /** @param array<string, string|int> $estado */
-    private function escribir(string $archivo, array $estado): bool
-    {
-        if (!is_dir($this->dir) && !@mkdir($this->dir, 0700, true) && !is_dir($this->dir)) {
-            return $this->fallo('no se pudo crear la carpeta');
-        }
-        // Written aside and renamed, so a request that reads at the same time never sees half a file.
-        $temporal = @tempnam($this->dir, 'tmp');
-        if ($temporal === false || @file_put_contents($temporal, json_encode($estado)) === false) {
-            return $this->fallo('no se pudo escribir el archivo de estado');
-        }
-
-        if (!@rename($temporal, $this->ruta($archivo))) {
-            @unlink($temporal);
-            return $this->fallo('no se pudo reemplazar el archivo de estado');
-        }
-
-        return true;
-    }
-
-    /** Says once per process why the state cannot be kept (PHP's own message, no sitemap URL) and returns false. */
-    private function fallo(string $que): bool
-    {
-        if (!$this->avisado && $this->avisar !== null) {
-            $this->avisado = true;
-            ($this->avisar)("sitemap sin fechas: {$que}", ['dir' => $this->dir, 'php' => error_get_last()['message'] ?? '']);
-        }
-
-        return false;
-    }
-
-    /** One file per sitemap URL: the site's address is part of it, so two sites (or a test copy) never share one. */
-    private function ruta(string $archivo): string
-    {
-        return $this->dir . '/' . hash('sha256', $archivo) . '.json';
     }
 }

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\CarteraAbierta;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\FlujoDeCajaRepository;
-use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\PagoRepository;
 use DateTimeImmutable;
 
@@ -249,7 +249,7 @@ final class FlujoDeCajaConAtrasoTest extends IntegracionTestCase
         $this->boleta($sinHistorial, $this->hoy->modify('-3 days'), 9.0);
 
         $repo = new FlujoDeCajaRepository();
-        $carteraDelDashboard = array_sum((new IngresosYCobrosRepository())->carteraPorAntiguedad());
+        $carteraDelDashboard = array_sum((new CarteraAbierta())->carteraPorAntiguedad());
         foreach ([3, 6, 12] as $meses) {
             $conAtraso = FlujoDeCajaRepository::totales($repo->cubetas($meses, FlujoDeCajaRepository::SUPUESTO_ATRASO));
             $alVencimiento = FlujoDeCajaRepository::totales($repo->cubetas($meses, FlujoDeCajaRepository::SUPUESTO_VENCIMIENTO));

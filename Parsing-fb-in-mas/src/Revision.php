@@ -61,7 +61,7 @@ final class Revision
             // Un checkout sin config/bio-topics/ (otra carpeta en FILTRO_DIFAMACION_DIR) simplemente no marca nada en ese modo.
             $marcas = [
                 ...TextMarks::of($texto, self::carpetaConfig(), self::IDIOMAS)['marks'],
-                ...TextMarks::of($texto, self::carpetaConfig(), self::IDIOMAS, 'bio-topics')['marks'],
+                ...TextMarks::of($texto, self::carpetaConfig(), self::IDIOMAS, 'bio-topics', true)['marks'],
             ];
         }
         foreach (Sensibles::buscar($texto) as $categoria) {

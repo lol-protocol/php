@@ -1,5 +1,5 @@
 """Los iconos de interfaz y su sprite."""
-from .svg import _svg
+from .svg import documento_svg
 
 
 ICONOS = {
@@ -22,7 +22,7 @@ ICONOS = {
 
 
 def icono(nombre):
-    return _svg(24, 24, f'<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONOS[nombre]}</g>', nombre)
+    return documento_svg(24, 24, f'<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONOS[nombre]}</g>', nombre)
 
 
 def sprite():

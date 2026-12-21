@@ -50,3 +50,31 @@ Diagnóstico solo de lectura (código compilado, servidor y scripts probados de 
 - ♻️ `bin/persona.php` baja de 224 a 39 líneas: su lógica (leer la orden y las opciones, y un método por comando) pasa a `App\Support\Operacion\PersonaCli`, que devuelve el código de salida. Los mensajes, la salida estándar y la de error son los mismos.
 - ➖ `deploy/smoke-test.sh` (491 líneas) no se tocó: es una lista seguida de comprobaciones contra un servidor y una base reales (la CI la corre con PostgreSQL), y aquí no hay `shellcheck` ni cómo correrla entera para comprobar un cambio.
 - 🧪 1.378 pruebas OK (6 omitidas, como antes) y PHPStan 2.1 sin errores.
+
+# Cuarto pulido de `url-routing/`
+
+Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (primer pulido, #941): no se crearon de nuevo.
+
+## Correcciones
+- ✅ **C1** · `deploy/desplegar-vps.sh` · el respaldo previo escribe en `/var/backups` y lee el `.env` (`root:www-data`), y fallaba con un usuario normal. Ahora `mkdir` y `tar` pasan por `_como_root` (directo si ya eres root, `sudo` si no). El respaldo sigue en modo 600.
+- ✅ **C2** · `deploy/desplegar-vps.sh` · la simulación (sin argumentos) terminaba con error cuando la máquina no tenía un servicio `php*-fpm`. Ahora avisa y termina bien; con `--aplicar` sigue deteniéndose en ese paso.
+
+## Lo que no se hizo
+- 🧪 No se probó en un VPS real: se probó en un clon local con `git`, `composer`, `php`, `systemctl` y `sudo` falsos (usuario normal y root), más `shellcheck -S warning`.
+- ➖ `00-CONTEXTO_IA.md` no se tocó: lo cambia #1047.
+
+## 🧱 Partir PagesTest (ronda 5)
+- ♻️ `tests/App/Integration/PagesTest.php` (1.949 líneas, 113 pruebas) se parte por tema en siete clases y una base: `PagesTest` (las páginas, sus errores y las marcas para buscadores, 371), `SitemapsTest` (129), `CarritoTest` (291), `AccesoDelPropietarioTest` (341), `PersonasVivasYPrivadasTest` (381), `IdiomasTest` (173) y `BusquedaYFiltrosTest` (237). Lo que compartían (la base de datos de ejemplo por sitio y las funciones que hacen un pedido) va a la clase abstracta `Tests\Support\PruebaDeSitio`.
+- 🧪 Las mismas 113 pruebas y las mismas 1.390 de toda la suite antes y después (`phpunit --list-tests`), con 6 omitidas como antes. Cada clase migra y siembra su propia base de ejemplo (la suite entera corrió en 40 s).
+
+## 🧱 Partir cuatro pruebas más (ronda 6)
+- ♻️ `ResponseHeadersTest` (531 líneas) → `ResponseHeadersTest`, `ResponseHeadersFragmentoTest`, `ResponseHeadersSeguridadTest` y `ResponseHeadersSesionTest`, sobre la base `Tests\Support\PruebaDeCabeceras` (el servidor, los tokens y las entregas). `ServidorDePrueba` pasó sus miembros de `private` a `protected` para que las subclases los usen.
+- ♻️ `PrivacidadRepositoriesTest` (676) → `PrivacidadRepositoriesTest`, `PrivacidadPersonasTest`, `PrivacidadSucesosTest` y `PrivacidadNacimientoOcultoTest`, sobre `Tests\Support\PruebaDePrivacidad` (las personas de ejemplo, la fecha fija y los ayudantes).
+- ♻️ `CopiasTest` (518) → `CopiasTest`, `CopiasPostgresTest`, `CopiasCifradasTest` y `CopiasVigilarYVerificarTest`, sobre `Tests\Support\PruebaDeCopias`.
+- ♻️ `DatabaseTest` (449) → `DatabaseTest`, `DatabaseTransaccionesTest` y `DatabaseSqliteFuncionesTest`, sobre `Tests\Support\PruebaDeDatabase`.
+- 🧪 Las mismas 1.392 pruebas de toda la suite antes y después (`phpunit --list-tests`).
+
+## 🧱 bin/persona.php como los otros tres scripts (ronda 7)
+- ♻️ Las órdenes de `bin/persona.php` pasan de `App\Support\Operacion\PersonaCli` (262 líneas) a `src/Cli/Persona/`, un archivo por tema como `PedidosRetiro`, `Respaldo` y `Solicitudes`: `Argumentos` (leer y comprobar la línea, con el texto de uso), `Consultar` (acceso y resumen), `Suprimir` (suprimir y reaplicar), `Corregir` (rectificar y rectificacion) y `Entrega`. El script reparte la orden, como `bin/solicitudes.php`. Mismos mensajes, misma salida estándar y de error, mismos códigos de salida.
+- ➖ `PersonaCli` queda marcada `@deprecated` donde estaba: ya nadie la usa, y el código sin uso no se borra.
+- 🧪 `PersonaCliTest` (19 pruebas, corre el script de verdad) pasa sin cambios; la suite entera, 1.390 pruebas con 6 omitidas como antes, y PHPStan 2.1.56 sin errores.

@@ -29,7 +29,7 @@ CONFIG = taxonomia()
 
 
 @functools.lru_cache(maxsize=None)
-def _piezas():
+def piezas_generadas():
     """Reproduce la generación completa en memoria, con la misma lógica que el build."""
     huellas, salida = {}, {}
     for mov, autor, v in recorrer(CONFIG):
@@ -41,7 +41,7 @@ def _piezas():
     return salida, huellas
 
 
-def _hash_pieza(entrada, esc):
+def hash_de_pieza(entrada, esc):
     if entrada["formato"] == "svg":
         return hashlib.sha256(a_svg(esc).encode("utf-8")).hexdigest()
     # JPG: la geometría de la escena (primitivas, semilla y grano), no los píxeles ni el códec: no dependen de Pillow

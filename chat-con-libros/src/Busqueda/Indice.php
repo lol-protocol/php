@@ -21,6 +21,9 @@ final class Indice
     /** @var list<array<string,float>> */
     private array $vectores = [];
 
+    /** @var list<list<string>> */
+    private array $terminosDe = [];
+
     /**
      * @param list<list<string>> $pasajes términos normalizados de cada pasaje
      */
@@ -37,6 +40,7 @@ final class Indice
             $this->idf[(string) $t] = log(($n + 1) / ($d + 1)) + 1.0;
         }
         foreach ($pasajes as $terminos) {
+            $this->terminosDe[] = $terminos;
             $this->vectores[] = $this->vector($terminos);
         }
     }
@@ -49,6 +53,31 @@ final class Indice
     public function pesos(): array
     {
         return $this->idf;
+    }
+
+    /**
+     * La parte de las palabras de la consulta que el libro conoce, es decir, que aparecen en algún pasaje. Cada palabra
+     * viene con sus equivalentes (sinónimos): basta con que el libro conozca uno. Una pregunta de la que el libro no
+     * conoce casi nada no es sobre él, aunque un pasaje comparta una palabra suelta.
+     *
+     * @param list<list<string>> $palabras cada una, con los términos que la representan (ella misma y sus sinónimos)
+     * @return float entre 0 y 1; 1 si no hay palabras
+     */
+    public function fraccionConocida(array $palabras): float
+    {
+        if ($palabras === []) {
+            return 1.0;
+        }
+        $conocidas = 0;
+        foreach ($palabras as $terminos) {
+            foreach ($terminos as $t) {
+                if (isset($this->idf[$t])) {
+                    $conocidas++;
+                    break;
+                }
+            }
+        }
+        return $conocidas / count($palabras);
     }
 
     /**
@@ -107,6 +136,59 @@ final class Indice
                 }
             }
             $resultados[$i]['puntaje'] = $r['puntaje'] * (1.0 + $peso * $dentro / $total);
+        }
+        usort(
+            $resultados,
+            static fn (array $a, array $b): int => ($b['puntaje'] <=> $a['puntaje']) ?: ($a['pasaje'] <=> $b['pasaje']),
+        );
+        return $resultados;
+    }
+
+    /**
+     * Reordena por proximidad: multiplica el puntaje por 1 + peso × k / tramo, con k los términos distintos de la consulta
+     * que el pasaje tiene (al menos 2) y tramo la menor cantidad de términos seguidos del pasaje que los contiene a todos.
+     * Vale 1 si están pegados y baja si están lejos. Solo lo usa la búsqueda de libro largo (PHP).
+     *
+     * @param list<array{pasaje:int, puntaje:float}> $resultados
+     * @param list<string> $terminos
+     * @return list<array{pasaje:int, puntaje:float}>
+     */
+    public function reordenarPorProximidad(array $resultados, array $terminos, float $peso): array
+    {
+        if ($peso <= 0.0) {
+            return $resultados;
+        }
+        $buscados = array_flip(array_unique($terminos));
+        foreach ($resultados as $i => $r) {
+            $puestos = [];
+            foreach ($this->terminosDe[$r['pasaje']] as $pos => $t) {
+                if (isset($buscados[$t])) {
+                    $puestos[] = [$pos, $t];
+                }
+            }
+            $k = count(array_unique(array_column($puestos, 1)));
+            if ($k < 2) {
+                continue;
+            }
+            $cuenta = [];
+            $dentro = 0;
+            $mejor = PHP_INT_MAX;
+            $ini = 0;
+            foreach ($puestos as $fin => [$pf, $tf]) {
+                $cuenta[$tf] = ($cuenta[$tf] ?? 0) + 1;
+                if ($cuenta[$tf] === 1) {
+                    $dentro++;
+                }
+                while ($dentro === $k) {
+                    $mejor = min($mejor, $pf - $puestos[$ini][0] + 1);
+                    $ti = $puestos[$ini][1];
+                    if (--$cuenta[$ti] === 0) {
+                        $dentro--;
+                    }
+                    $ini++;
+                }
+            }
+            $resultados[$i]['puntaje'] = $r['puntaje'] * (1.0 + $peso * $k / $mejor);
         }
         usort(
             $resultados,

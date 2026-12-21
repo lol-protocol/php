@@ -4,7 +4,7 @@
 from nucleo.rutas import RAIZ  # noqa: E402, F401
 
 
-def _escena_desde_compacta(compacta):
+def escena_desde_compacta(compacta):
     from nucleo.escena import Escena
     e = Escena(semilla=0)
     for p in compacta:

@@ -2,13 +2,13 @@
 import math
 
 from nucleo.escena import ALTO, ANCHO
-from ..geometria import _suelo
+from ..geometria import suelo_bajo
 
 
 def _reloj(esc, rng, p, altura):
     """Torre con esfera de reloj."""
     x = rng.uniform(0.2, 0.8) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 14, y), (x - 14, y - 70), (x, y - 82), (x + 14, y - 70), (x + 14, y)], p["figura"])
     esc.circulo(x, y - 54, 9, p["sol"])
     esc.poligono([(x - 0.8, y - 54), (x - 0.8, y - 61), (x + 0.8, y - 61), (x + 0.8, y - 54)], p["figura"])
@@ -18,7 +18,7 @@ def _reloj(esc, rng, p, altura):
 def _ataud(esc, rng, p, altura):
     """Ataúd hexagonal."""
     x = rng.uniform(0.2, 0.8) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 26, y - 8), (x - 20, y - 20), (x + 20, y - 20), (x + 30, y - 12), (x + 20, y - 2), (x - 20, y - 2)], p["figura"])
 
 
@@ -27,7 +27,7 @@ def _lapidas(esc, rng, p, altura):
     x0 = rng.uniform(10, 40)
     for k in range(rng.randint(4, 5)):
         x, w, h = x0 + k * rng.uniform(22, 30), rng.uniform(12, 16), rng.uniform(16, 30)
-        y = _suelo(altura, x)
+        y = suelo_bajo(altura, x)
         esc.poligono([(x - w / 2, y), (x - w / 2, y - h + 4), (x - w / 4, y - h), (x + w / 4, y - h),
                       (x + w / 2, y - h + 4), (x + w / 2, y)], p["figura"])
 
@@ -35,7 +35,7 @@ def _lapidas(esc, rng, p, altura):
 def _vela(esc, rng, p, altura):
     """Vela con llama y candelero."""
     x = rng.uniform(0.2, 0.8) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 14, y), (x - 10, y - 5), (x + 10, y - 5), (x + 14, y)], p["figura"])
     esc.poligono([(x - 5, y - 5), (x - 5, y - 44), (x + 5, y - 44), (x + 5, y - 5)], p["figura"])
     esc.poligono([(x, y - 66), (x + 6, y - 52), (x + 3, y - 45), (x - 3, y - 45), (x - 6, y - 52)], p["sol"])
@@ -44,7 +44,7 @@ def _vela(esc, rng, p, altura):
 def _espada(esc, rng, p, altura):
     """Espada clavada en el suelo."""
     x = rng.uniform(0.2, 0.8) * ANCHO
-    y = _suelo(altura, x)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 3, y - 36), (x, y + 2), (x + 3, y - 36)], p["figura"])
     esc.poligono([(x - 11, y - 36), (x - 11, y - 40), (x + 11, y - 40), (x + 11, y - 36)], p["figura"])
     esc.poligono([(x - 2, y - 40), (x - 2, y - 56), (x + 2, y - 56), (x + 2, y - 40)], p["figura"])
@@ -61,7 +61,7 @@ def _corona(esc, rng, p, altura):
 def _serpiente(esc, rng, p, altura):
     """Serpiente ondulante sobre el suelo."""
     x0 = rng.uniform(12, 70)
-    base = _suelo(altura, x0) - 4
+    base = suelo_bajo(altura, x0) - 4
     arriba, abajo = [], []
     for k in range(0, 41):
         x = x0 + k * 2.2

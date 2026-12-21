@@ -31,6 +31,7 @@ Datos y consultas sobre los 12 signos occidentales y los 12 animales chinos en 3
 - Regenerar lo generado: `python3 generar.py`
 - Navegador (solo en la CI o con Playwright): `python3 pruebas_navegador.py`
 - Manifiesto (desde la raíz del repo): `python3 .github/scripts/manifiesto.py signos-zodiacales`
+- Despliegue a un VPS: `./despliegue/desplegar-vps.sh` simula y con `--aplicar` respalda y copia por SSH + tar (nunca borra en el servidor). Los datos del servidor van en `despliegue/.env` (plantilla: `despliegue/.env.ejemplo`; el `.env` no se sube).
 
 ## Reglas del repo
 - Un PR por carpeta, **en borrador**; fusionarlo lo decide la persona.

@@ -1,0 +1,2726 @@
+# sent_id = deu-lit-001
+# parte = ajuste
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Zwei darunter gefielen mir ganz besonders gut.
+1	Zwei	_	NUM	_	_	_	_	_	_
+2	darunter	_	ADV	_	_	_	_	_	_
+3	gefielen	_	VERB	_	_	_	_	_	_
+4	mir	_	PRON	_	_	_	_	_	_
+5	ganz	_	ADJ	_	_	_	_	_	_
+6	besonders	_	ADV	_	_	_	_	_	_
+7	gut	_	ADJ	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-002
+# parte = prueba
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Vor den Fenstern rauschte die alte Linde im Hofe, zuweilen fuhr noch eine Dohle plötzlich vom Dache auf, bis ich endlich voller Vergnügen einschlief.
+1	Vor	_	ADP	_	_	_	_	_	_
+2	den	_	DET	_	_	_	_	_	_
+3	Fenstern	_	NOUN	_	_	_	_	_	_
+4	rauschte	_	VERB	_	_	_	_	_	_
+5	die	_	DET	_	_	_	_	_	_
+6	alte	_	ADJ	_	_	_	_	_	_
+7	Linde	_	NOUN	_	_	_	_	_	_
+8	in	_	ADP	_	_	_	_	_	_
+9	dem	_	DET	_	_	_	_	_	_
+10	Hofe	_	NOUN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	zuweilen	_	ADV	_	_	_	_	_	_
+13	fuhr	_	VERB	_	_	_	_	_	_
+14	noch	_	ADV	_	_	_	_	_	_
+15	eine	_	DET	_	_	_	_	_	_
+16	Dohle	_	NOUN	_	_	_	_	_	_
+17	plötzlich	_	ADJ	_	_	_	_	_	_
+18	von	_	ADP	_	_	_	_	_	_
+19	dem	_	DET	_	_	_	_	_	_
+20	Dache	_	NOUN	_	_	_	_	_	_
+21	auf	_	ADP	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	bis	_	SCONJ	_	_	_	_	_	_
+24	ich	_	PRON	_	_	_	_	_	_
+25	endlich	_	ADV	_	_	_	_	_	_
+26	voller	_	ADJ	_	_	_	_	_	_
+27	Vergnügen	_	NOUN	_	_	_	_	_	_
+28	einschlief	_	VERB	_	_	_	_	_	_
+29	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-003
+# parte = ajuste
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Bin ich nicht ein Mensch und ein ausgelernter Feldscher?
+1	Bin	_	AUX	_	_	_	_	_	_
+2	ich	_	PRON	_	_	_	_	_	_
+3	nicht	_	PART	_	_	_	_	_	_
+4	ein	_	DET	_	_	_	_	_	_
+5	Mensch	_	NOUN	_	_	_	_	_	_
+6	und	_	CCONJ	_	_	_	_	_	_
+7	ein	_	DET	_	_	_	_	_	_
+8	ausgelernter	_	ADJ	_	_	_	_	_	_
+9	Feldscher	_	NOUN	_	_	_	_	_	_
+10	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-004
+# parte = prueba
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Sie war nur angelehnt, ich öffnete sie und erblickte ein kleines nettes Stübchen, das in der Morgendämmerung recht heimlich aussah.
+1	Sie	_	PRON	_	_	_	_	_	_
+2	war	_	AUX	_	_	_	_	_	_
+3	nur	_	ADV	_	_	_	_	_	_
+4	angelehnt	_	VERB	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	ich	_	PRON	_	_	_	_	_	_
+7	öffnete	_	VERB	_	_	_	_	_	_
+8	sie	_	PRON	_	_	_	_	_	_
+9	und	_	CCONJ	_	_	_	_	_	_
+10	erblickte	_	VERB	_	_	_	_	_	_
+11	ein	_	DET	_	_	_	_	_	_
+12	kleines	_	ADJ	_	_	_	_	_	_
+13	nettes	_	ADJ	_	_	_	_	_	_
+14	Stübchen	_	NOUN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	das	_	PRON	_	_	_	_	_	_
+17	in	_	ADP	_	_	_	_	_	_
+18	der	_	DET	_	_	_	_	_	_
+19	Morgendämmerung	_	NOUN	_	_	_	_	_	_
+20	recht	_	ADV	_	_	_	_	_	_
+21	heimlich	_	ADJ	_	_	_	_	_	_
+22	aussah	_	VERB	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-005
+# parte = prueba
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = -- Da wollts mir vorkommen, als wäre sie gar nicht recht schlank und niedlich.
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Da	_	ADV	_	_	_	_	_	_
+3	wollts	_	AUX	_	_	_	_	_	_
+4	mir	_	PRON	_	_	_	_	_	_
+5	vorkommen	_	VERB	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	als	_	SCONJ	_	_	_	_	_	_
+8	wäre	_	AUX	_	_	_	_	_	_
+9	sie	_	PRON	_	_	_	_	_	_
+10	gar	_	ADV	_	_	_	_	_	_
+11	nicht	_	PART	_	_	_	_	_	_
+12	recht	_	ADV	_	_	_	_	_	_
+13	schlank	_	ADJ	_	_	_	_	_	_
+14	und	_	CCONJ	_	_	_	_	_	_
+15	niedlich	_	ADJ	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-006
+# parte = ajuste
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Es war mir schauerlich und seltsam zumute, als wenn ich jemand bestehlen wollte.
+1	Es	_	PRON	_	_	_	_	_	_
+2	war	_	AUX	_	_	_	_	_	_
+3	mir	_	PRON	_	_	_	_	_	_
+4	schauerlich	_	ADJ	_	_	_	_	_	_
+5	und	_	CCONJ	_	_	_	_	_	_
+6	seltsam	_	ADJ	_	_	_	_	_	_
+7	zumute	_	ADV	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	als	_	SCONJ	_	_	_	_	_	_
+10	wenn	_	SCONJ	_	_	_	_	_	_
+11	ich	_	PRON	_	_	_	_	_	_
+12	jemand	_	PRON	_	_	_	_	_	_
+13	bestehlen	_	VERB	_	_	_	_	_	_
+14	wollte	_	AUX	_	_	_	_	_	_
+15	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-007
+# parte = prueba
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Aber in der Finsternis warf ich einen Stuhl um, daß es ein entsetzliches Gepolter gab.
+1	Aber	_	CCONJ	_	_	_	_	_	_
+2	in	_	ADP	_	_	_	_	_	_
+3	der	_	DET	_	_	_	_	_	_
+4	Finsternis	_	NOUN	_	_	_	_	_	_
+5	warf	_	VERB	_	_	_	_	_	_
+6	ich	_	PRON	_	_	_	_	_	_
+7	einen	_	DET	_	_	_	_	_	_
+8	Stuhl	_	NOUN	_	_	_	_	_	_
+9	um	_	ADP	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	daß	_	SCONJ	_	_	_	_	_	_
+12	es	_	PRON	_	_	_	_	_	_
+13	ein	_	DET	_	_	_	_	_	_
+14	entsetzliches	_	ADJ	_	_	_	_	_	_
+15	Gepolter	_	NOUN	_	_	_	_	_	_
+16	gab	_	VERB	_	_	_	_	_	_
+17	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-008
+# parte = ajuste
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Das Schiff stieß an das Ufer, wir sprangen schnell ans Land und verteilten uns nun nach allen Seiten im Grünen, wie Vögel, wenn das Gebauer plötzlich aufgemacht wird.
+1	Das	_	DET	_	_	_	_	_	_
+2	Schiff	_	NOUN	_	_	_	_	_	_
+3	stieß	_	VERB	_	_	_	_	_	_
+4	an	_	ADP	_	_	_	_	_	_
+5	das	_	DET	_	_	_	_	_	_
+6	Ufer	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	wir	_	PRON	_	_	_	_	_	_
+9	sprangen	_	VERB	_	_	_	_	_	_
+10	schnell	_	ADJ	_	_	_	_	_	_
+11	an	_	ADP	_	_	_	_	_	_
+12	das	_	DET	_	_	_	_	_	_
+13	Land	_	NOUN	_	_	_	_	_	_
+14	und	_	CCONJ	_	_	_	_	_	_
+15	verteilten	_	VERB	_	_	_	_	_	_
+16	uns	_	PRON	_	_	_	_	_	_
+17	nun	_	ADV	_	_	_	_	_	_
+18	nach	_	ADP	_	_	_	_	_	_
+19	allen	_	DET	_	_	_	_	_	_
+20	Seiten	_	NOUN	_	_	_	_	_	_
+21	in	_	ADP	_	_	_	_	_	_
+22	dem	_	DET	_	_	_	_	_	_
+23	Grünen	_	NOUN	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	wie	_	ADP	_	_	_	_	_	_
+26	Vögel	_	NOUN	_	_	_	_	_	_
+27	,	_	PUNCT	_	_	_	_	_	_
+28	wenn	_	SCONJ	_	_	_	_	_	_
+29	das	_	DET	_	_	_	_	_	_
+30	Gebauer	_	NOUN	_	_	_	_	_	_
+31	plötzlich	_	ADJ	_	_	_	_	_	_
+32	aufgemacht	_	VERB	_	_	_	_	_	_
+33	wird	_	AUX	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-009
+# parte = prueba
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Zum Glücke zündete der Kellner, da es schon dunkel geworden war, in einer großen Laterne an der Gartentür Licht an.
+1	Zu	_	ADP	_	_	_	_	_	_
+2	dem	_	DET	_	_	_	_	_	_
+3	Glücke	_	NOUN	_	_	_	_	_	_
+4	zündete	_	VERB	_	_	_	_	_	_
+5	der	_	DET	_	_	_	_	_	_
+6	Kellner	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	da	_	SCONJ	_	_	_	_	_	_
+9	es	_	PRON	_	_	_	_	_	_
+10	schon	_	ADV	_	_	_	_	_	_
+11	dunkel	_	ADJ	_	_	_	_	_	_
+12	geworden	_	AUX	_	_	_	_	_	_
+13	war	_	AUX	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	in	_	ADP	_	_	_	_	_	_
+16	einer	_	DET	_	_	_	_	_	_
+17	großen	_	ADJ	_	_	_	_	_	_
+18	Laterne	_	NOUN	_	_	_	_	_	_
+19	an	_	ADP	_	_	_	_	_	_
+20	der	_	DET	_	_	_	_	_	_
+21	Gartentür	_	NOUN	_	_	_	_	_	_
+22	Licht	_	NOUN	_	_	_	_	_	_
+23	an	_	ADP	_	_	_	_	_	_
+24	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-010
+# parte = prueba
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Ich ärgerte mich über die langsame Zeit, aber über das Gartentor klettern wie gestern mochte ich wegen der guten Lebensart nicht.
+1	Ich	_	PRON	_	_	_	_	_	_
+2	ärgerte	_	VERB	_	_	_	_	_	_
+3	mich	_	PRON	_	_	_	_	_	_
+4	über	_	ADP	_	_	_	_	_	_
+5	die	_	DET	_	_	_	_	_	_
+6	langsame	_	ADJ	_	_	_	_	_	_
+7	Zeit	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	aber	_	CCONJ	_	_	_	_	_	_
+10	über	_	ADP	_	_	_	_	_	_
+11	das	_	DET	_	_	_	_	_	_
+12	Gartentor	_	NOUN	_	_	_	_	_	_
+13	klettern	_	VERB	_	_	_	_	_	_
+14	wie	_	ADP	_	_	_	_	_	_
+15	gestern	_	ADV	_	_	_	_	_	_
+16	mochte	_	AUX	_	_	_	_	_	_
+17	ich	_	PRON	_	_	_	_	_	_
+18	wegen	_	ADP	_	_	_	_	_	_
+19	der	_	DET	_	_	_	_	_	_
+20	guten	_	ADJ	_	_	_	_	_	_
+21	Lebensart	_	NOUN	_	_	_	_	_	_
+22	nicht	_	PART	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-011
+# parte = ajuste
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Gar oft blieb ich da noch stehen auf manchem Plätzchen, wo ich sie sonst wohl einmal gesehen oder im Schatten liegend an sie gedacht hatte.
+1	Gar	_	ADV	_	_	_	_	_	_
+2	oft	_	ADV	_	_	_	_	_	_
+3	blieb	_	VERB	_	_	_	_	_	_
+4	ich	_	PRON	_	_	_	_	_	_
+5	da	_	ADV	_	_	_	_	_	_
+6	noch	_	ADV	_	_	_	_	_	_
+7	stehen	_	VERB	_	_	_	_	_	_
+8	auf	_	ADP	_	_	_	_	_	_
+9	manchem	_	DET	_	_	_	_	_	_
+10	Plätzchen	_	NOUN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	wo	_	ADV	_	_	_	_	_	_
+13	ich	_	PRON	_	_	_	_	_	_
+14	sie	_	PRON	_	_	_	_	_	_
+15	sonst	_	ADV	_	_	_	_	_	_
+16	wohl	_	ADV	_	_	_	_	_	_
+17	einmal	_	ADV	_	_	_	_	_	_
+18	gesehen	_	VERB	_	_	_	_	_	_
+19	oder	_	CCONJ	_	_	_	_	_	_
+20	in	_	ADP	_	_	_	_	_	_
+21	dem	_	DET	_	_	_	_	_	_
+22	Schatten	_	NOUN	_	_	_	_	_	_
+23	liegend	_	ADJ	_	_	_	_	_	_
+24	an	_	ADP	_	_	_	_	_	_
+25	sie	_	PRON	_	_	_	_	_	_
+26	gedacht	_	VERB	_	_	_	_	_	_
+27	hatte	_	AUX	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-012
+# parte = prueba
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Denn je genauer ich die fremde Dame betrachtete, desto deutlicher erkannte ich sie, es war wahrhaftig niemand anders als -- der junge Herr Maler Guido!
+1	Denn	_	CCONJ	_	_	_	_	_	_
+2	je	_	ADV	_	_	_	_	_	_
+3	genauer	_	ADJ	_	_	_	_	_	_
+4	ich	_	PRON	_	_	_	_	_	_
+5	die	_	DET	_	_	_	_	_	_
+6	fremde	_	ADJ	_	_	_	_	_	_
+7	Dame	_	NOUN	_	_	_	_	_	_
+8	betrachtete	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	desto	_	ADV	_	_	_	_	_	_
+11	deutlicher	_	ADJ	_	_	_	_	_	_
+12	erkannte	_	VERB	_	_	_	_	_	_
+13	ich	_	PRON	_	_	_	_	_	_
+14	sie	_	PRON	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	es	_	PRON	_	_	_	_	_	_
+17	war	_	AUX	_	_	_	_	_	_
+18	wahrhaftig	_	ADJ	_	_	_	_	_	_
+19	niemand	_	PRON	_	_	_	_	_	_
+20	anders	_	ADV	_	_	_	_	_	_
+21	als	_	ADP	_	_	_	_	_	_
+22	--	_	PUNCT	_	_	_	_	_	_
+23	der	_	DET	_	_	_	_	_	_
+24	junge	_	ADJ	_	_	_	_	_	_
+25	Herr	_	NOUN	_	_	_	_	_	_
+26	Maler	_	NOUN	_	_	_	_	_	_
+27	Guido	_	PROPN	_	_	_	_	_	_
+28	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-013
+# parte = ajuste
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Zwischen die alten, hohen Bäume hindurch aber war überall eine weite, einsame Aussicht, eine Bergkoppe hinter der andern, so weit das Auge reichte.
+1	Zwischen	_	ADP	_	_	_	_	_	_
+2	die	_	DET	_	_	_	_	_	_
+3	alten	_	ADJ	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	hohen	_	ADJ	_	_	_	_	_	_
+6	Bäume	_	NOUN	_	_	_	_	_	_
+7	hindurch	_	ADV	_	_	_	_	_	_
+8	aber	_	ADV	_	_	_	_	_	_
+9	war	_	AUX	_	_	_	_	_	_
+10	überall	_	ADV	_	_	_	_	_	_
+11	eine	_	DET	_	_	_	_	_	_
+12	weite	_	ADJ	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	einsame	_	ADJ	_	_	_	_	_	_
+15	Aussicht	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	eine	_	DET	_	_	_	_	_	_
+18	Bergkoppe	_	NOUN	_	_	_	_	_	_
+19	hinter	_	ADP	_	_	_	_	_	_
+20	der	_	DET	_	_	_	_	_	_
+21	andern	_	DET	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	so	_	ADV	_	_	_	_	_	_
+24	weit	_	ADJ	_	_	_	_	_	_
+25	das	_	DET	_	_	_	_	_	_
+26	Auge	_	NOUN	_	_	_	_	_	_
+27	reichte	_	VERB	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-014
+# parte = prueba
+# fuente = Eichendorff, Aus dem Leben eines Taugenichts (Proyecto Gutenberg n.º 35312)
+# text = Bei dem hellen Mondschein konnt ich deutlich erkennen, wie ihr die Flechsen am Halse ordentlich aufgeschwollen waren; sie sah ganz erbost aus und ziegelrot im Gesicht.
+1	Bei	_	ADP	_	_	_	_	_	_
+2	dem	_	DET	_	_	_	_	_	_
+3	hellen	_	ADJ	_	_	_	_	_	_
+4	Mondschein	_	NOUN	_	_	_	_	_	_
+5	konnt	_	AUX	_	_	_	_	_	_
+6	ich	_	PRON	_	_	_	_	_	_
+7	deutlich	_	ADJ	_	_	_	_	_	_
+8	erkennen	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	wie	_	SCONJ	_	_	_	_	_	_
+11	ihr	_	PRON	_	_	_	_	_	_
+12	die	_	DET	_	_	_	_	_	_
+13	Flechsen	_	NOUN	_	_	_	_	_	_
+14	an	_	ADP	_	_	_	_	_	_
+15	dem	_	DET	_	_	_	_	_	_
+16	Halse	_	NOUN	_	_	_	_	_	_
+17	ordentlich	_	ADJ	_	_	_	_	_	_
+18	aufgeschwollen	_	VERB	_	_	_	_	_	_
+19	waren	_	AUX	_	_	_	_	_	_
+20	;	_	PUNCT	_	_	_	_	_	_
+21	sie	_	PRON	_	_	_	_	_	_
+22	sah	_	VERB	_	_	_	_	_	_
+23	ganz	_	ADJ	_	_	_	_	_	_
+24	erbost	_	ADJ	_	_	_	_	_	_
+25	aus	_	ADP	_	_	_	_	_	_
+26	und	_	CCONJ	_	_	_	_	_	_
+27	ziegelrot	_	ADJ	_	_	_	_	_	_
+28	in	_	ADP	_	_	_	_	_	_
+29	dem	_	DET	_	_	_	_	_	_
+30	Gesicht	_	NOUN	_	_	_	_	_	_
+31	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-015
+# parte = prueba
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Beide glühen liebestrunken Für die adlig holde Maid.
+1	Beide	_	DET	_	_	_	_	_	_
+2	glühen	_	VERB	_	_	_	_	_	_
+3	liebestrunken	_	ADJ	_	_	_	_	_	_
+4	Für	_	ADP	_	_	_	_	_	_
+5	die	_	DET	_	_	_	_	_	_
+6	adlig	_	ADJ	_	_	_	_	_	_
+7	holde	_	ADJ	_	_	_	_	_	_
+8	Maid	_	NOUN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-016
+# parte = ajuste
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Die Meerfrau steigt aus den Wellen, Und setzt sich zu mir an den Strand; Die weißen Brüste quellen Hervor aus dem Schleiergewand.
+1	Die	_	DET	_	_	_	_	_	_
+2	Meerfrau	_	NOUN	_	_	_	_	_	_
+3	steigt	_	VERB	_	_	_	_	_	_
+4	aus	_	ADP	_	_	_	_	_	_
+5	den	_	DET	_	_	_	_	_	_
+6	Wellen	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	Und	_	CCONJ	_	_	_	_	_	_
+9	setzt	_	VERB	_	_	_	_	_	_
+10	sich	_	PRON	_	_	_	_	_	_
+11	zu	_	ADP	_	_	_	_	_	_
+12	mir	_	PRON	_	_	_	_	_	_
+13	an	_	ADP	_	_	_	_	_	_
+14	den	_	DET	_	_	_	_	_	_
+15	Strand	_	NOUN	_	_	_	_	_	_
+16	;	_	PUNCT	_	_	_	_	_	_
+17	Die	_	DET	_	_	_	_	_	_
+18	weißen	_	ADJ	_	_	_	_	_	_
+19	Brüste	_	NOUN	_	_	_	_	_	_
+20	quellen	_	VERB	_	_	_	_	_	_
+21	Hervor	_	ADV	_	_	_	_	_	_
+22	aus	_	ADP	_	_	_	_	_	_
+23	dem	_	DET	_	_	_	_	_	_
+24	Schleiergewand	_	NOUN	_	_	_	_	_	_
+25	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-017
+# parte = prueba
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = So verwundert sprach der Ritter.
+1	So	_	ADV	_	_	_	_	_	_
+2	verwundert	_	ADJ	_	_	_	_	_	_
+3	sprach	_	VERB	_	_	_	_	_	_
+4	der	_	DET	_	_	_	_	_	_
+5	Ritter	_	NOUN	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-018
+# parte = ajuste
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Und wie ich am Kirchhof vorübergehn will, Da winken die Gräber ernst und still.
+1	Und	_	CCONJ	_	_	_	_	_	_
+2	wie	_	SCONJ	_	_	_	_	_	_
+3	ich	_	PRON	_	_	_	_	_	_
+4	an	_	ADP	_	_	_	_	_	_
+5	dem	_	DET	_	_	_	_	_	_
+6	Kirchhof	_	NOUN	_	_	_	_	_	_
+7	vorübergehn	_	VERB	_	_	_	_	_	_
+8	will	_	AUX	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	Da	_	ADV	_	_	_	_	_	_
+11	winken	_	VERB	_	_	_	_	_	_
+12	die	_	DET	_	_	_	_	_	_
+13	Gräber	_	NOUN	_	_	_	_	_	_
+14	ernst	_	ADJ	_	_	_	_	_	_
+15	und	_	CCONJ	_	_	_	_	_	_
+16	still	_	ADJ	_	_	_	_	_	_
+17	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-019
+# parte = prueba
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Er ist nicht häßlich und ist nicht lahm, Er ist ein lieber, scharmanter Mann, Ein Mann in seinen besten Jahren, Verbindlich und höflich und welterfahren.
+1	Er	_	PRON	_	_	_	_	_	_
+2	ist	_	AUX	_	_	_	_	_	_
+3	nicht	_	PART	_	_	_	_	_	_
+4	häßlich	_	ADJ	_	_	_	_	_	_
+5	und	_	CCONJ	_	_	_	_	_	_
+6	ist	_	AUX	_	_	_	_	_	_
+7	nicht	_	PART	_	_	_	_	_	_
+8	lahm	_	ADJ	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	Er	_	PRON	_	_	_	_	_	_
+11	ist	_	AUX	_	_	_	_	_	_
+12	ein	_	DET	_	_	_	_	_	_
+13	lieber	_	ADJ	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	scharmanter	_	ADJ	_	_	_	_	_	_
+16	Mann	_	NOUN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	Ein	_	DET	_	_	_	_	_	_
+19	Mann	_	NOUN	_	_	_	_	_	_
+20	in	_	ADP	_	_	_	_	_	_
+21	seinen	_	DET	_	_	_	_	_	_
+22	besten	_	ADJ	_	_	_	_	_	_
+23	Jahren	_	NOUN	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	Verbindlich	_	ADJ	_	_	_	_	_	_
+26	und	_	CCONJ	_	_	_	_	_	_
+27	höflich	_	ADJ	_	_	_	_	_	_
+28	und	_	CCONJ	_	_	_	_	_	_
+29	welterfahren	_	ADJ	_	_	_	_	_	_
+30	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-020
+# parte = prueba
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Es fiedelt und tänzelt und hüpfet, Und klappert mit seinem Gebein, Und nickt und nickt mit dem Schädel Unheimlich im Mondenschein."
+1	Es	_	PRON	_	_	_	_	_	_
+2	fiedelt	_	VERB	_	_	_	_	_	_
+3	und	_	CCONJ	_	_	_	_	_	_
+4	tänzelt	_	VERB	_	_	_	_	_	_
+5	und	_	CCONJ	_	_	_	_	_	_
+6	hüpfet	_	VERB	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	Und	_	CCONJ	_	_	_	_	_	_
+9	klappert	_	VERB	_	_	_	_	_	_
+10	mit	_	ADP	_	_	_	_	_	_
+11	seinem	_	DET	_	_	_	_	_	_
+12	Gebein	_	NOUN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	Und	_	CCONJ	_	_	_	_	_	_
+15	nickt	_	VERB	_	_	_	_	_	_
+16	und	_	CCONJ	_	_	_	_	_	_
+17	nickt	_	VERB	_	_	_	_	_	_
+18	mit	_	ADP	_	_	_	_	_	_
+19	dem	_	DET	_	_	_	_	_	_
+20	Schädel	_	NOUN	_	_	_	_	_	_
+21	Unheimlich	_	ADJ	_	_	_	_	_	_
+22	in	_	ADP	_	_	_	_	_	_
+23	dem	_	DET	_	_	_	_	_	_
+24	Mondenschein	_	NOUN	_	_	_	_	_	_
+25	.	_	PUNCT	_	_	_	_	_	_
+26	"	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-021
+# parte = ajuste
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Und Kuchen eß ich und Konfekt Für manchen lieben Gulden, Und Kardinal trink ich dabei, Und habe keine Schulden.
+1	Und	_	CCONJ	_	_	_	_	_	_
+2	Kuchen	_	NOUN	_	_	_	_	_	_
+3	eß	_	VERB	_	_	_	_	_	_
+4	ich	_	PRON	_	_	_	_	_	_
+5	und	_	CCONJ	_	_	_	_	_	_
+6	Konfekt	_	NOUN	_	_	_	_	_	_
+7	Für	_	ADP	_	_	_	_	_	_
+8	manchen	_	DET	_	_	_	_	_	_
+9	lieben	_	ADJ	_	_	_	_	_	_
+10	Gulden	_	NOUN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	Und	_	CCONJ	_	_	_	_	_	_
+13	Kardinal	_	NOUN	_	_	_	_	_	_
+14	trink	_	VERB	_	_	_	_	_	_
+15	ich	_	PRON	_	_	_	_	_	_
+16	dabei	_	ADV	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	Und	_	CCONJ	_	_	_	_	_	_
+19	habe	_	VERB	_	_	_	_	_	_
+20	keine	_	DET	_	_	_	_	_	_
+21	Schulden	_	NOUN	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-022
+# parte = prueba
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Rosenöl, aus goldnem Fläschchen, Gießt die Dame, sorgsam sinnend, Auf Almansors braune Locken -- Und er seufzt aus Herzenstiefe.
+1	Rosenöl	_	NOUN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	aus	_	ADP	_	_	_	_	_	_
+4	goldnem	_	ADJ	_	_	_	_	_	_
+5	Fläschchen	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	Gießt	_	VERB	_	_	_	_	_	_
+8	die	_	DET	_	_	_	_	_	_
+9	Dame	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	sorgsam	_	ADJ	_	_	_	_	_	_
+12	sinnend	_	ADJ	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	Auf	_	ADP	_	_	_	_	_	_
+15	Almansors	_	PROPN	_	_	_	_	_	_
+16	braune	_	ADJ	_	_	_	_	_	_
+17	Locken	_	NOUN	_	_	_	_	_	_
+18	--	_	PUNCT	_	_	_	_	_	_
+19	Und	_	CCONJ	_	_	_	_	_	_
+20	er	_	PRON	_	_	_	_	_	_
+21	seufzt	_	VERB	_	_	_	_	_	_
+22	aus	_	ADP	_	_	_	_	_	_
+23	Herzenstiefe	_	NOUN	_	_	_	_	_	_
+24	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-023
+# parte = ajuste
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = O süßes Frätzchen, wundersüßes Mädchen!
+1	O	_	INTJ	_	_	_	_	_	_
+2	süßes	_	ADJ	_	_	_	_	_	_
+3	Frätzchen	_	NOUN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	wundersüßes	_	ADJ	_	_	_	_	_	_
+6	Mädchen	_	NOUN	_	_	_	_	_	_
+7	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-024
+# parte = prueba
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Vater und Bruder sind auf der See, Und mutterseelallein blieb dort In der Hütte die Fischertochter, Die wunderschöne Fischertochter.
+1	Vater	_	NOUN	_	_	_	_	_	_
+2	und	_	CCONJ	_	_	_	_	_	_
+3	Bruder	_	NOUN	_	_	_	_	_	_
+4	sind	_	AUX	_	_	_	_	_	_
+5	auf	_	ADP	_	_	_	_	_	_
+6	der	_	DET	_	_	_	_	_	_
+7	See	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	Und	_	CCONJ	_	_	_	_	_	_
+10	mutterseelallein	_	ADJ	_	_	_	_	_	_
+11	blieb	_	VERB	_	_	_	_	_	_
+12	dort	_	ADV	_	_	_	_	_	_
+13	In	_	ADP	_	_	_	_	_	_
+14	der	_	DET	_	_	_	_	_	_
+15	Hütte	_	NOUN	_	_	_	_	_	_
+16	die	_	DET	_	_	_	_	_	_
+17	Fischertochter	_	NOUN	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	Die	_	DET	_	_	_	_	_	_
+20	wunderschöne	_	ADJ	_	_	_	_	_	_
+21	Fischertochter	_	NOUN	_	_	_	_	_	_
+22	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-025
+# parte = prueba
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Hinein leg ich gar manches, Doch sag ich noch nicht was; Der Sarg muß sein noch größer Wie's Heidelberger Faß.
+1	Hinein	_	ADV	_	_	_	_	_	_
+2	leg	_	VERB	_	_	_	_	_	_
+3	ich	_	PRON	_	_	_	_	_	_
+4	gar	_	ADV	_	_	_	_	_	_
+5	manches	_	DET	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	Doch	_	ADV	_	_	_	_	_	_
+8	sag	_	VERB	_	_	_	_	_	_
+9	ich	_	PRON	_	_	_	_	_	_
+10	noch	_	ADV	_	_	_	_	_	_
+11	nicht	_	PART	_	_	_	_	_	_
+12	was	_	PRON	_	_	_	_	_	_
+13	;	_	PUNCT	_	_	_	_	_	_
+14	Der	_	DET	_	_	_	_	_	_
+15	Sarg	_	NOUN	_	_	_	_	_	_
+16	muß	_	AUX	_	_	_	_	_	_
+17	sein	_	AUX	_	_	_	_	_	_
+18	noch	_	ADV	_	_	_	_	_	_
+19	größer	_	ADJ	_	_	_	_	_	_
+20	Wie's	_	ADP	_	_	_	_	_	_
+21	Heidelberger	_	PROPN	_	_	_	_	_	_
+22	Faß	_	NOUN	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-026
+# parte = ajuste
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Wohl wogt um jenen Hafen wilde Brandung, Nur wen'ge Schiff erringen dort die Landung; Doch ist man dort, so kann man sicher schlafen.
+1	Wohl	_	ADV	_	_	_	_	_	_
+2	wogt	_	VERB	_	_	_	_	_	_
+3	um	_	ADP	_	_	_	_	_	_
+4	jenen	_	DET	_	_	_	_	_	_
+5	Hafen	_	NOUN	_	_	_	_	_	_
+6	wilde	_	ADJ	_	_	_	_	_	_
+7	Brandung	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	Nur	_	ADV	_	_	_	_	_	_
+10	wen'ge	_	DET	_	_	_	_	_	_
+11	Schiff	_	NOUN	_	_	_	_	_	_
+12	erringen	_	VERB	_	_	_	_	_	_
+13	dort	_	ADV	_	_	_	_	_	_
+14	die	_	DET	_	_	_	_	_	_
+15	Landung	_	NOUN	_	_	_	_	_	_
+16	;	_	PUNCT	_	_	_	_	_	_
+17	Doch	_	CCONJ	_	_	_	_	_	_
+18	ist	_	AUX	_	_	_	_	_	_
+19	man	_	PRON	_	_	_	_	_	_
+20	dort	_	ADV	_	_	_	_	_	_
+21	,	_	PUNCT	_	_	_	_	_	_
+22	so	_	ADV	_	_	_	_	_	_
+23	kann	_	AUX	_	_	_	_	_	_
+24	man	_	PRON	_	_	_	_	_	_
+25	sicher	_	ADJ	_	_	_	_	_	_
+26	schlafen	_	VERB	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-027
+# parte = prueba
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Und noch leiser wollt ich flüstern In die kleinen Lilienohren: Denk im Traum, daß wir uns lieben, Und daß wir uns nie verloren.
+1	Und	_	CCONJ	_	_	_	_	_	_
+2	noch	_	ADV	_	_	_	_	_	_
+3	leiser	_	ADJ	_	_	_	_	_	_
+4	wollt	_	AUX	_	_	_	_	_	_
+5	ich	_	PRON	_	_	_	_	_	_
+6	flüstern	_	VERB	_	_	_	_	_	_
+7	In	_	ADP	_	_	_	_	_	_
+8	die	_	DET	_	_	_	_	_	_
+9	kleinen	_	ADJ	_	_	_	_	_	_
+10	Lilienohren	_	NOUN	_	_	_	_	_	_
+11	:	_	PUNCT	_	_	_	_	_	_
+12	Denk	_	VERB	_	_	_	_	_	_
+13	in	_	ADP	_	_	_	_	_	_
+14	dem	_	DET	_	_	_	_	_	_
+15	Traum	_	NOUN	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	daß	_	SCONJ	_	_	_	_	_	_
+18	wir	_	PRON	_	_	_	_	_	_
+19	uns	_	PRON	_	_	_	_	_	_
+20	lieben	_	VERB	_	_	_	_	_	_
+21	,	_	PUNCT	_	_	_	_	_	_
+22	Und	_	CCONJ	_	_	_	_	_	_
+23	daß	_	SCONJ	_	_	_	_	_	_
+24	wir	_	PRON	_	_	_	_	_	_
+25	uns	_	PRON	_	_	_	_	_	_
+26	nie	_	ADV	_	_	_	_	_	_
+27	verloren	_	VERB	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-028
+# parte = ajuste
+# fuente = Heine, Buch der Lieder (Proyecto Gutenberg n.º 3498)
+# text = Es stehen unbeweglich Die Sterne in der Höh, Viel tausend Jahr, und schauen Sich an mit Liebesweh.
+1	Es	_	PRON	_	_	_	_	_	_
+2	stehen	_	VERB	_	_	_	_	_	_
+3	unbeweglich	_	ADJ	_	_	_	_	_	_
+4	Die	_	DET	_	_	_	_	_	_
+5	Sterne	_	NOUN	_	_	_	_	_	_
+6	in	_	ADP	_	_	_	_	_	_
+7	der	_	DET	_	_	_	_	_	_
+8	Höh	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	Viel	_	DET	_	_	_	_	_	_
+11	tausend	_	NUM	_	_	_	_	_	_
+12	Jahr	_	NOUN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	und	_	CCONJ	_	_	_	_	_	_
+15	schauen	_	VERB	_	_	_	_	_	_
+16	Sich	_	PRON	_	_	_	_	_	_
+17	an	_	ADP	_	_	_	_	_	_
+18	mit	_	ADP	_	_	_	_	_	_
+19	Liebesweh	_	NOUN	_	_	_	_	_	_
+20	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-029
+# parte = prueba
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Aber dann besteht immer die Gefahr, daß man in mehr oder minder vollendetes Virtuosentum gerät ...
+1	Aber	_	CCONJ	_	_	_	_	_	_
+2	dann	_	ADV	_	_	_	_	_	_
+3	besteht	_	VERB	_	_	_	_	_	_
+4	immer	_	ADV	_	_	_	_	_	_
+5	die	_	DET	_	_	_	_	_	_
+6	Gefahr	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	daß	_	SCONJ	_	_	_	_	_	_
+9	man	_	PRON	_	_	_	_	_	_
+10	in	_	ADP	_	_	_	_	_	_
+11	mehr	_	ADV	_	_	_	_	_	_
+12	oder	_	CCONJ	_	_	_	_	_	_
+13	minder	_	ADV	_	_	_	_	_	_
+14	vollendetes	_	ADJ	_	_	_	_	_	_
+15	Virtuosentum	_	NOUN	_	_	_	_	_	_
+16	gerät	_	VERB	_	_	_	_	_	_
+17	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-030
+# parte = prueba
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Kurzum, es ging ihnen gut.
+1	Kurzum	_	ADV	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	es	_	PRON	_	_	_	_	_	_
+4	ging	_	VERB	_	_	_	_	_	_
+5	ihnen	_	PRON	_	_	_	_	_	_
+6	gut	_	ADJ	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-031
+# parte = ajuste
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Mit schwerfällig widerhallendem Gepolter schwankten sie über die große Diele und die flachen Stufen zum Hofe hinunter.
+1	Mit	_	ADP	_	_	_	_	_	_
+2	schwerfällig	_	ADJ	_	_	_	_	_	_
+3	widerhallendem	_	ADJ	_	_	_	_	_	_
+4	Gepolter	_	NOUN	_	_	_	_	_	_
+5	schwankten	_	VERB	_	_	_	_	_	_
+6	sie	_	PRON	_	_	_	_	_	_
+7	über	_	ADP	_	_	_	_	_	_
+8	die	_	DET	_	_	_	_	_	_
+9	große	_	ADJ	_	_	_	_	_	_
+10	Diele	_	NOUN	_	_	_	_	_	_
+11	und	_	CCONJ	_	_	_	_	_	_
+12	die	_	DET	_	_	_	_	_	_
+13	flachen	_	ADJ	_	_	_	_	_	_
+14	Stufen	_	NOUN	_	_	_	_	_	_
+15	zu	_	ADP	_	_	_	_	_	_
+16	dem	_	DET	_	_	_	_	_	_
+17	Hofe	_	NOUN	_	_	_	_	_	_
+18	hinunter	_	ADV	_	_	_	_	_	_
+19	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-032
+# parte = prueba
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Die zweite Zustimmung, die Thomas sich einholte, war diejenige Gerdas.
+1	Die	_	DET	_	_	_	_	_	_
+2	zweite	_	ADJ	_	_	_	_	_	_
+3	Zustimmung	_	NOUN	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	die	_	PRON	_	_	_	_	_	_
+6	Thomas	_	PROPN	_	_	_	_	_	_
+7	sich	_	PRON	_	_	_	_	_	_
+8	einholte	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	war	_	AUX	_	_	_	_	_	_
+11	diejenige	_	DET	_	_	_	_	_	_
+12	Gerdas	_	PROPN	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-033
+# parte = ajuste
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Aber Johann Buddenbrook war schon tot.
+1	Aber	_	CCONJ	_	_	_	_	_	_
+2	Johann	_	PROPN	_	_	_	_	_	_
+3	Buddenbrook	_	PROPN	_	_	_	_	_	_
+4	war	_	AUX	_	_	_	_	_	_
+5	schon	_	ADV	_	_	_	_	_	_
+6	tot	_	ADJ	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-034
+# parte = prueba
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Meint ihr, ich werde in die Gerichte laufen und gegen meine Mutter prozessieren, um dem internen Skandal einen öffentlichen hinzuzufügen?
+1	Meint	_	VERB	_	_	_	_	_	_
+2	ihr	_	PRON	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	ich	_	PRON	_	_	_	_	_	_
+5	werde	_	AUX	_	_	_	_	_	_
+6	in	_	ADP	_	_	_	_	_	_
+7	die	_	DET	_	_	_	_	_	_
+8	Gerichte	_	NOUN	_	_	_	_	_	_
+9	laufen	_	VERB	_	_	_	_	_	_
+10	und	_	CCONJ	_	_	_	_	_	_
+11	gegen	_	ADP	_	_	_	_	_	_
+12	meine	_	DET	_	_	_	_	_	_
+13	Mutter	_	NOUN	_	_	_	_	_	_
+14	prozessieren	_	VERB	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	um	_	ADP	_	_	_	_	_	_
+17	dem	_	DET	_	_	_	_	_	_
+18	internen	_	ADJ	_	_	_	_	_	_
+19	Skandal	_	NOUN	_	_	_	_	_	_
+20	einen	_	DET	_	_	_	_	_	_
+21	öffentlichen	_	ADJ	_	_	_	_	_	_
+22	hinzuzufügen	_	VERB	_	_	_	_	_	_
+23	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-035
+# parte = prueba
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Es fehlt nichts, als daß meine Frau ein paar Palmen für ihren Erker bekommt, und daß ich mich nach einigen brauchbaren Ölgemälden umsehe ...
+1	Es	_	PRON	_	_	_	_	_	_
+2	fehlt	_	VERB	_	_	_	_	_	_
+3	nichts	_	PRON	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	als	_	ADP	_	_	_	_	_	_
+6	daß	_	SCONJ	_	_	_	_	_	_
+7	meine	_	DET	_	_	_	_	_	_
+8	Frau	_	NOUN	_	_	_	_	_	_
+9	ein	_	DET	_	_	_	_	_	_
+10	paar	_	ADJ	_	_	_	_	_	_
+11	Palmen	_	NOUN	_	_	_	_	_	_
+12	für	_	ADP	_	_	_	_	_	_
+13	ihren	_	DET	_	_	_	_	_	_
+14	Erker	_	NOUN	_	_	_	_	_	_
+15	bekommt	_	VERB	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	und	_	CCONJ	_	_	_	_	_	_
+18	daß	_	SCONJ	_	_	_	_	_	_
+19	ich	_	PRON	_	_	_	_	_	_
+20	mich	_	PRON	_	_	_	_	_	_
+21	nach	_	ADP	_	_	_	_	_	_
+22	einigen	_	DET	_	_	_	_	_	_
+23	brauchbaren	_	ADJ	_	_	_	_	_	_
+24	Ölgemälden	_	NOUN	_	_	_	_	_	_
+25	umsehe	_	VERB	_	_	_	_	_	_
+26	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-036
+# parte = ajuste
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Du siehst blaß aus, soll ich nicht ein paar Magentropfen herunterholen?
+1	Du	_	PRON	_	_	_	_	_	_
+2	siehst	_	VERB	_	_	_	_	_	_
+3	blaß	_	ADJ	_	_	_	_	_	_
+4	aus	_	ADP	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	soll	_	AUX	_	_	_	_	_	_
+7	ich	_	PRON	_	_	_	_	_	_
+8	nicht	_	PART	_	_	_	_	_	_
+9	ein	_	DET	_	_	_	_	_	_
+10	paar	_	ADJ	_	_	_	_	_	_
+11	Magentropfen	_	NOUN	_	_	_	_	_	_
+12	herunterholen	_	VERB	_	_	_	_	_	_
+13	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-037
+# parte = prueba
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Dies war das Herrenhaus, und dort wohnte Kais Vater, Eberhard Graf Mölln.
+1	Dies	_	DET	_	_	_	_	_	_
+2	war	_	AUX	_	_	_	_	_	_
+3	das	_	DET	_	_	_	_	_	_
+4	Herrenhaus	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	und	_	CCONJ	_	_	_	_	_	_
+7	dort	_	ADV	_	_	_	_	_	_
+8	wohnte	_	VERB	_	_	_	_	_	_
+9	Kais	_	PROPN	_	_	_	_	_	_
+10	Vater	_	NOUN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	Eberhard	_	PROPN	_	_	_	_	_	_
+13	Graf	_	PROPN	_	_	_	_	_	_
+14	Mölln	_	PROPN	_	_	_	_	_	_
+15	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-038
+# parte = ajuste
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = »Übrigens sollten Sie nicht so viele Zigaretten rauchen, Buddenbrook, Sie haben ja gar nichts von der Seeluft.
+1	»	_	PUNCT	_	_	_	_	_	_
+2	Übrigens	_	ADV	_	_	_	_	_	_
+3	sollten	_	AUX	_	_	_	_	_	_
+4	Sie	_	PRON	_	_	_	_	_	_
+5	nicht	_	PART	_	_	_	_	_	_
+6	so	_	ADV	_	_	_	_	_	_
+7	viele	_	DET	_	_	_	_	_	_
+8	Zigaretten	_	NOUN	_	_	_	_	_	_
+9	rauchen	_	VERB	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	Buddenbrook	_	PROPN	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	Sie	_	PRON	_	_	_	_	_	_
+14	haben	_	VERB	_	_	_	_	_	_
+15	ja	_	ADV	_	_	_	_	_	_
+16	gar	_	ADV	_	_	_	_	_	_
+17	nichts	_	PRON	_	_	_	_	_	_
+18	von	_	ADP	_	_	_	_	_	_
+19	der	_	DET	_	_	_	_	_	_
+20	Seeluft	_	NOUN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-039
+# parte = prueba
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Eine wahnwitzige und phantastische Hoffnung, möglich gemacht durch die schwärmerische Überzeugung, daß allen Kammgarnmännern der Welt zum Trotz vor Gott nichts unmöglich sei, stieg in ihm auf.
+1	Eine	_	DET	_	_	_	_	_	_
+2	wahnwitzige	_	ADJ	_	_	_	_	_	_
+3	und	_	CCONJ	_	_	_	_	_	_
+4	phantastische	_	ADJ	_	_	_	_	_	_
+5	Hoffnung	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	möglich	_	ADJ	_	_	_	_	_	_
+8	gemacht	_	VERB	_	_	_	_	_	_
+9	durch	_	ADP	_	_	_	_	_	_
+10	die	_	DET	_	_	_	_	_	_
+11	schwärmerische	_	ADJ	_	_	_	_	_	_
+12	Überzeugung	_	NOUN	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	daß	_	SCONJ	_	_	_	_	_	_
+15	allen	_	DET	_	_	_	_	_	_
+16	Kammgarnmännern	_	NOUN	_	_	_	_	_	_
+17	der	_	DET	_	_	_	_	_	_
+18	Welt	_	NOUN	_	_	_	_	_	_
+19	zu	_	ADP	_	_	_	_	_	_
+20	dem	_	DET	_	_	_	_	_	_
+21	Trotz	_	NOUN	_	_	_	_	_	_
+22	vor	_	ADP	_	_	_	_	_	_
+23	Gott	_	NOUN	_	_	_	_	_	_
+24	nichts	_	PRON	_	_	_	_	_	_
+25	unmöglich	_	ADJ	_	_	_	_	_	_
+26	sei	_	AUX	_	_	_	_	_	_
+27	,	_	PUNCT	_	_	_	_	_	_
+28	stieg	_	VERB	_	_	_	_	_	_
+29	in	_	ADP	_	_	_	_	_	_
+30	ihm	_	PRON	_	_	_	_	_	_
+31	auf	_	ADP	_	_	_	_	_	_
+32	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-040
+# parte = prueba
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Wenn sie meine Livree zu sehen kriegen ...
+1	Wenn	_	SCONJ	_	_	_	_	_	_
+2	sie	_	PRON	_	_	_	_	_	_
+3	meine	_	DET	_	_	_	_	_	_
+4	Livree	_	NOUN	_	_	_	_	_	_
+5	zu	_	PART	_	_	_	_	_	_
+6	sehen	_	VERB	_	_	_	_	_	_
+7	kriegen	_	VERB	_	_	_	_	_	_
+8	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-041
+# parte = ajuste
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Was Klothilde betraf, so vollführte sie Wunderdinge.
+1	Was	_	PRON	_	_	_	_	_	_
+2	Klothilde	_	PROPN	_	_	_	_	_	_
+3	betraf	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	so	_	ADV	_	_	_	_	_	_
+6	vollführte	_	VERB	_	_	_	_	_	_
+7	sie	_	PRON	_	_	_	_	_	_
+8	Wunderdinge	_	NOUN	_	_	_	_	_	_
+9	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-042
+# parte = prueba
+# fuente = Mann, Buddenbrooks (Proyecto Gutenberg n.º 34811)
+# text = Warum mußte man jetzt mit diesem Vorschlag an ihn herantreten, ihn aus seiner klugen Resignation vor der Zeit aufstören und ihn mit Zweifeln und Bedenken erfüllen!
+1	Warum	_	ADV	_	_	_	_	_	_
+2	mußte	_	AUX	_	_	_	_	_	_
+3	man	_	PRON	_	_	_	_	_	_
+4	jetzt	_	ADV	_	_	_	_	_	_
+5	mit	_	ADP	_	_	_	_	_	_
+6	diesem	_	DET	_	_	_	_	_	_
+7	Vorschlag	_	NOUN	_	_	_	_	_	_
+8	an	_	ADP	_	_	_	_	_	_
+9	ihn	_	PRON	_	_	_	_	_	_
+10	herantreten	_	VERB	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	ihn	_	PRON	_	_	_	_	_	_
+13	aus	_	ADP	_	_	_	_	_	_
+14	seiner	_	DET	_	_	_	_	_	_
+15	klugen	_	ADJ	_	_	_	_	_	_
+16	Resignation	_	NOUN	_	_	_	_	_	_
+17	vor	_	ADP	_	_	_	_	_	_
+18	der	_	DET	_	_	_	_	_	_
+19	Zeit	_	NOUN	_	_	_	_	_	_
+20	aufstören	_	VERB	_	_	_	_	_	_
+21	und	_	CCONJ	_	_	_	_	_	_
+22	ihn	_	PRON	_	_	_	_	_	_
+23	mit	_	ADP	_	_	_	_	_	_
+24	Zweifeln	_	NOUN	_	_	_	_	_	_
+25	und	_	CCONJ	_	_	_	_	_	_
+26	Bedenken	_	NOUN	_	_	_	_	_	_
+27	erfüllen	_	VERB	_	_	_	_	_	_
+28	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-043
+# parte = ajuste
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = „Bei Sonnenaufgang bin ich wieder da!
+1	„	_	PUNCT	_	_	_	_	_	_
+2	Bei	_	ADP	_	_	_	_	_	_
+3	Sonnenaufgang	_	NOUN	_	_	_	_	_	_
+4	bin	_	AUX	_	_	_	_	_	_
+5	ich	_	PRON	_	_	_	_	_	_
+6	wieder	_	ADV	_	_	_	_	_	_
+7	da	_	ADV	_	_	_	_	_	_
+8	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-044
+# parte = prueba
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = Da klang es wie ein Todesschrei unter den Hufen seines Rosses.
+1	Da	_	ADV	_	_	_	_	_	_
+2	klang	_	VERB	_	_	_	_	_	_
+3	es	_	PRON	_	_	_	_	_	_
+4	wie	_	ADP	_	_	_	_	_	_
+5	ein	_	DET	_	_	_	_	_	_
+6	Todesschrei	_	NOUN	_	_	_	_	_	_
+7	unter	_	ADP	_	_	_	_	_	_
+8	den	_	DET	_	_	_	_	_	_
+9	Hufen	_	NOUN	_	_	_	_	_	_
+10	seines	_	DET	_	_	_	_	_	_
+11	Rosses	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-045
+# parte = prueba
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = „Nun setz’ dich,“ sagte der Deichgraf, „damit wir nicht unnötig Zeit verspillen; kalt schmeckt das nicht!
+1	„	_	PUNCT	_	_	_	_	_	_
+2	Nun	_	ADV	_	_	_	_	_	_
+3	setz’	_	VERB	_	_	_	_	_	_
+4	dich	_	PRON	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	“	_	PUNCT	_	_	_	_	_	_
+7	sagte	_	VERB	_	_	_	_	_	_
+8	der	_	DET	_	_	_	_	_	_
+9	Deichgraf	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	„	_	PUNCT	_	_	_	_	_	_
+12	damit	_	SCONJ	_	_	_	_	_	_
+13	wir	_	PRON	_	_	_	_	_	_
+14	nicht	_	PART	_	_	_	_	_	_
+15	unnötig	_	ADJ	_	_	_	_	_	_
+16	Zeit	_	NOUN	_	_	_	_	_	_
+17	verspillen	_	VERB	_	_	_	_	_	_
+18	;	_	PUNCT	_	_	_	_	_	_
+19	kalt	_	ADJ	_	_	_	_	_	_
+20	schmeckt	_	VERB	_	_	_	_	_	_
+21	das	_	PRON	_	_	_	_	_	_
+22	nicht	_	PART	_	_	_	_	_	_
+23	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-046
+# parte = ajuste
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = Elke faltete die Hände; sie senkten wohl den Sarg jetzt in die Grube: „Und zur Erde wieder sollst du werden!
+1	Elke	_	PROPN	_	_	_	_	_	_
+2	faltete	_	VERB	_	_	_	_	_	_
+3	die	_	DET	_	_	_	_	_	_
+4	Hände	_	NOUN	_	_	_	_	_	_
+5	;	_	PUNCT	_	_	_	_	_	_
+6	sie	_	PRON	_	_	_	_	_	_
+7	senkten	_	VERB	_	_	_	_	_	_
+8	wohl	_	ADV	_	_	_	_	_	_
+9	den	_	DET	_	_	_	_	_	_
+10	Sarg	_	NOUN	_	_	_	_	_	_
+11	jetzt	_	ADV	_	_	_	_	_	_
+12	in	_	ADP	_	_	_	_	_	_
+13	die	_	DET	_	_	_	_	_	_
+14	Grube	_	NOUN	_	_	_	_	_	_
+15	:	_	PUNCT	_	_	_	_	_	_
+16	„	_	PUNCT	_	_	_	_	_	_
+17	Und	_	CCONJ	_	_	_	_	_	_
+18	zu	_	ADP	_	_	_	_	_	_
+19	der	_	DET	_	_	_	_	_	_
+20	Erde	_	NOUN	_	_	_	_	_	_
+21	wieder	_	ADV	_	_	_	_	_	_
+22	sollst	_	AUX	_	_	_	_	_	_
+23	du	_	PRON	_	_	_	_	_	_
+24	werden	_	AUX	_	_	_	_	_	_
+25	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-047
+# parte = prueba
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = „Ja, mein Sohn, noch etwas,“ sagte der Alte und streckte seine Hände über das Deckbett.
+1	„	_	PUNCT	_	_	_	_	_	_
+2	Ja	_	PART	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	mein	_	DET	_	_	_	_	_	_
+5	Sohn	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	noch	_	ADV	_	_	_	_	_	_
+8	etwas	_	PRON	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	“	_	PUNCT	_	_	_	_	_	_
+11	sagte	_	VERB	_	_	_	_	_	_
+12	der	_	DET	_	_	_	_	_	_
+13	Alte	_	NOUN	_	_	_	_	_	_
+14	und	_	CCONJ	_	_	_	_	_	_
+15	streckte	_	VERB	_	_	_	_	_	_
+16	seine	_	DET	_	_	_	_	_	_
+17	Hände	_	NOUN	_	_	_	_	_	_
+18	über	_	ADP	_	_	_	_	_	_
+19	das	_	DET	_	_	_	_	_	_
+20	Deckbett	_	NOUN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-048
+# parte = ajuste
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = „Du hast recht,“ sagte er; „Ja, Elke, ich kann warten—wenn’s nur ein menschlich Absehen hat!
+1	„	_	PUNCT	_	_	_	_	_	_
+2	Du	_	PRON	_	_	_	_	_	_
+3	hast	_	VERB	_	_	_	_	_	_
+4	recht	_	NOUN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	“	_	PUNCT	_	_	_	_	_	_
+7	sagte	_	VERB	_	_	_	_	_	_
+8	er	_	PRON	_	_	_	_	_	_
+9	;	_	PUNCT	_	_	_	_	_	_
+10	„	_	PUNCT	_	_	_	_	_	_
+11	Ja	_	PART	_	_	_	_	_	_
+12	,	_	PUNCT	_	_	_	_	_	_
+13	Elke	_	PROPN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	ich	_	PRON	_	_	_	_	_	_
+16	kann	_	AUX	_	_	_	_	_	_
+17	warten	_	VERB	_	_	_	_	_	_
+18	—	_	PUNCT	_	_	_	_	_	_
+19	wenn’s	_	SCONJ	_	_	_	_	_	_
+20	nur	_	ADV	_	_	_	_	_	_
+21	ein	_	DET	_	_	_	_	_	_
+22	menschlich	_	ADJ	_	_	_	_	_	_
+23	Absehen	_	NOUN	_	_	_	_	_	_
+24	hat	_	VERB	_	_	_	_	_	_
+25	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-049
+# parte = prueba
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = „Ja, Iven, was ist damit?
+1	„	_	PUNCT	_	_	_	_	_	_
+2	Ja	_	PART	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	Iven	_	PROPN	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	was	_	PRON	_	_	_	_	_	_
+7	ist	_	AUX	_	_	_	_	_	_
+8	damit	_	ADV	_	_	_	_	_	_
+9	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-050
+# parte = prueba
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = Der Vater blieb stehen: „Das ist Blut, was du hast fließen machen!
+1	Der	_	DET	_	_	_	_	_	_
+2	Vater	_	NOUN	_	_	_	_	_	_
+3	blieb	_	VERB	_	_	_	_	_	_
+4	stehen	_	VERB	_	_	_	_	_	_
+5	:	_	PUNCT	_	_	_	_	_	_
+6	„	_	PUNCT	_	_	_	_	_	_
+7	Das	_	PRON	_	_	_	_	_	_
+8	ist	_	AUX	_	_	_	_	_	_
+9	Blut	_	NOUN	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	was	_	PRON	_	_	_	_	_	_
+12	du	_	PRON	_	_	_	_	_	_
+13	hast	_	AUX	_	_	_	_	_	_
+14	fließen	_	VERB	_	_	_	_	_	_
+15	machen	_	VERB	_	_	_	_	_	_
+16	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-051
+# parte = ajuste
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = Sie verneinten das; nur einer sagte: „Der hat sich taglang schon im Dorf herumgebettelt; der gehört gar keinem!
+1	Sie	_	PRON	_	_	_	_	_	_
+2	verneinten	_	VERB	_	_	_	_	_	_
+3	das	_	PRON	_	_	_	_	_	_
+4	;	_	PUNCT	_	_	_	_	_	_
+5	nur	_	ADV	_	_	_	_	_	_
+6	einer	_	PRON	_	_	_	_	_	_
+7	sagte	_	VERB	_	_	_	_	_	_
+8	:	_	PUNCT	_	_	_	_	_	_
+9	„	_	PUNCT	_	_	_	_	_	_
+10	Der	_	PRON	_	_	_	_	_	_
+11	hat	_	AUX	_	_	_	_	_	_
+12	sich	_	PRON	_	_	_	_	_	_
+13	taglang	_	ADJ	_	_	_	_	_	_
+14	schon	_	ADV	_	_	_	_	_	_
+15	in	_	ADP	_	_	_	_	_	_
+16	dem	_	DET	_	_	_	_	_	_
+17	Dorf	_	NOUN	_	_	_	_	_	_
+18	herumgebettelt	_	VERB	_	_	_	_	_	_
+19	;	_	PUNCT	_	_	_	_	_	_
+20	der	_	PRON	_	_	_	_	_	_
+21	gehört	_	VERB	_	_	_	_	_	_
+22	gar	_	ADV	_	_	_	_	_	_
+23	keinem	_	DET	_	_	_	_	_	_
+24	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-052
+# parte = prueba
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = Elke, so kenn’ mich doch, ich bin ja bei dir!
+1	Elke	_	PROPN	_	_	_	_	_	_
+2	,	_	PUNCT	_	_	_	_	_	_
+3	so	_	ADV	_	_	_	_	_	_
+4	kenn’	_	VERB	_	_	_	_	_	_
+5	mich	_	PRON	_	_	_	_	_	_
+6	doch	_	ADV	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	ich	_	PRON	_	_	_	_	_	_
+9	bin	_	AUX	_	_	_	_	_	_
+10	ja	_	ADV	_	_	_	_	_	_
+11	bei	_	ADP	_	_	_	_	_	_
+12	dir	_	PRON	_	_	_	_	_	_
+13	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-053
+# parte = ajuste
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = Dazu gehörte vor allen Ole Peters, der Großknecht des Deichgrafen.
+1	Dazu	_	ADV	_	_	_	_	_	_
+2	gehörte	_	VERB	_	_	_	_	_	_
+3	vor	_	ADP	_	_	_	_	_	_
+4	allen	_	DET	_	_	_	_	_	_
+5	Ole	_	PROPN	_	_	_	_	_	_
+6	Peters	_	PROPN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	der	_	DET	_	_	_	_	_	_
+9	Großknecht	_	NOUN	_	_	_	_	_	_
+10	des	_	DET	_	_	_	_	_	_
+11	Deichgrafen	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-054
+# parte = prueba
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = Der Tagelöhner steckte die Hände in die Tasche und schüttelte sich: „Komm, Iven,“ sagte er, „das ist nichts Gutes; laß uns nach Haus gehen!
+1	Der	_	DET	_	_	_	_	_	_
+2	Tagelöhner	_	NOUN	_	_	_	_	_	_
+3	steckte	_	VERB	_	_	_	_	_	_
+4	die	_	DET	_	_	_	_	_	_
+5	Hände	_	NOUN	_	_	_	_	_	_
+6	in	_	ADP	_	_	_	_	_	_
+7	die	_	DET	_	_	_	_	_	_
+8	Tasche	_	NOUN	_	_	_	_	_	_
+9	und	_	CCONJ	_	_	_	_	_	_
+10	schüttelte	_	VERB	_	_	_	_	_	_
+11	sich	_	PRON	_	_	_	_	_	_
+12	:	_	PUNCT	_	_	_	_	_	_
+13	„	_	PUNCT	_	_	_	_	_	_
+14	Komm	_	VERB	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	Iven	_	PROPN	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	“	_	PUNCT	_	_	_	_	_	_
+19	sagte	_	VERB	_	_	_	_	_	_
+20	er	_	PRON	_	_	_	_	_	_
+21	,	_	PUNCT	_	_	_	_	_	_
+22	„	_	PUNCT	_	_	_	_	_	_
+23	das	_	PRON	_	_	_	_	_	_
+24	ist	_	AUX	_	_	_	_	_	_
+25	nichts	_	PRON	_	_	_	_	_	_
+26	Gutes	_	NOUN	_	_	_	_	_	_
+27	;	_	PUNCT	_	_	_	_	_	_
+28	laß	_	VERB	_	_	_	_	_	_
+29	uns	_	PRON	_	_	_	_	_	_
+30	nach	_	ADP	_	_	_	_	_	_
+31	Haus	_	NOUN	_	_	_	_	_	_
+32	gehen	_	VERB	_	_	_	_	_	_
+33	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-055
+# parte = prueba
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = Da warf sich Elke an ihres Mannes Brust und weinte sich satt und war mit ihrem Leid nicht mehr allein.
+1	Da	_	ADV	_	_	_	_	_	_
+2	warf	_	VERB	_	_	_	_	_	_
+3	sich	_	PRON	_	_	_	_	_	_
+4	Elke	_	PROPN	_	_	_	_	_	_
+5	an	_	ADP	_	_	_	_	_	_
+6	ihres	_	DET	_	_	_	_	_	_
+7	Mannes	_	NOUN	_	_	_	_	_	_
+8	Brust	_	NOUN	_	_	_	_	_	_
+9	und	_	CCONJ	_	_	_	_	_	_
+10	weinte	_	VERB	_	_	_	_	_	_
+11	sich	_	PRON	_	_	_	_	_	_
+12	satt	_	ADJ	_	_	_	_	_	_
+13	und	_	CCONJ	_	_	_	_	_	_
+14	war	_	AUX	_	_	_	_	_	_
+15	mit	_	ADP	_	_	_	_	_	_
+16	ihrem	_	DET	_	_	_	_	_	_
+17	Leid	_	NOUN	_	_	_	_	_	_
+18	nicht	_	PART	_	_	_	_	_	_
+19	mehr	_	ADV	_	_	_	_	_	_
+20	allein	_	ADV	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-056
+# parte = ajuste
+# fuente = Storm, Der Schimmelreiter (Proyecto Gutenberg n.º 74008)
+# text = „Nimm das und trink selber das Glas aus, Trien’; so haben wir uns vertragen!
+1	„	_	PUNCT	_	_	_	_	_	_
+2	Nimm	_	VERB	_	_	_	_	_	_
+3	das	_	PRON	_	_	_	_	_	_
+4	und	_	CCONJ	_	_	_	_	_	_
+5	trink	_	VERB	_	_	_	_	_	_
+6	selber	_	DET	_	_	_	_	_	_
+7	das	_	DET	_	_	_	_	_	_
+8	Glas	_	NOUN	_	_	_	_	_	_
+9	aus	_	ADP	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	Trien’	_	PROPN	_	_	_	_	_	_
+12	;	_	PUNCT	_	_	_	_	_	_
+13	so	_	ADV	_	_	_	_	_	_
+14	haben	_	AUX	_	_	_	_	_	_
+15	wir	_	PRON	_	_	_	_	_	_
+16	uns	_	PRON	_	_	_	_	_	_
+17	vertragen	_	VERB	_	_	_	_	_	_
+18	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-057
+# parte = prueba
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Ich hätte ihn gern beim Kopfe genommen und geküßt, wenn ich mich nicht geschämt hätte.
+1	Ich	_	PRON	_	_	_	_	_	_
+2	hätte	_	AUX	_	_	_	_	_	_
+3	ihn	_	PRON	_	_	_	_	_	_
+4	gern	_	ADV	_	_	_	_	_	_
+5	bei	_	ADP	_	_	_	_	_	_
+6	dem	_	DET	_	_	_	_	_	_
+7	Kopfe	_	NOUN	_	_	_	_	_	_
+8	genommen	_	VERB	_	_	_	_	_	_
+9	und	_	CCONJ	_	_	_	_	_	_
+10	geküßt	_	VERB	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	wenn	_	SCONJ	_	_	_	_	_	_
+13	ich	_	PRON	_	_	_	_	_	_
+14	mich	_	PRON	_	_	_	_	_	_
+15	nicht	_	PART	_	_	_	_	_	_
+16	geschämt	_	VERB	_	_	_	_	_	_
+17	hätte	_	AUX	_	_	_	_	_	_
+18	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-058
+# parte = ajuste
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Besonders rührte mich, wie er fürchtete, ich möchte über sein Verhältnis zu ihr ungleich denken und an ihrer guten Aufführung zweifeln.
+1	Besonders	_	ADV	_	_	_	_	_	_
+2	rührte	_	VERB	_	_	_	_	_	_
+3	mich	_	PRON	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	wie	_	SCONJ	_	_	_	_	_	_
+6	er	_	PRON	_	_	_	_	_	_
+7	fürchtete	_	VERB	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	ich	_	PRON	_	_	_	_	_	_
+10	möchte	_	AUX	_	_	_	_	_	_
+11	über	_	ADP	_	_	_	_	_	_
+12	sein	_	DET	_	_	_	_	_	_
+13	Verhältnis	_	NOUN	_	_	_	_	_	_
+14	zu	_	ADP	_	_	_	_	_	_
+15	ihr	_	PRON	_	_	_	_	_	_
+16	ungleich	_	ADJ	_	_	_	_	_	_
+17	denken	_	VERB	_	_	_	_	_	_
+18	und	_	CCONJ	_	_	_	_	_	_
+19	an	_	ADP	_	_	_	_	_	_
+20	ihrer	_	DET	_	_	_	_	_	_
+21	guten	_	ADJ	_	_	_	_	_	_
+22	Aufführung	_	NOUN	_	_	_	_	_	_
+23	zweifeln	_	VERB	_	_	_	_	_	_
+24	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-059
+# parte = prueba
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = --mein Freund--aber ich gehe darüber zugrunde, ich erliege unter der Gewalt der Herrlichkeit dieser Erscheinungen.
+1	--	_	PUNCT	_	_	_	_	_	_
+2	mein	_	DET	_	_	_	_	_	_
+3	Freund	_	NOUN	_	_	_	_	_	_
+4	--	_	PUNCT	_	_	_	_	_	_
+5	aber	_	CCONJ	_	_	_	_	_	_
+6	ich	_	PRON	_	_	_	_	_	_
+7	gehe	_	VERB	_	_	_	_	_	_
+8	darüber	_	ADV	_	_	_	_	_	_
+9	zugrunde	_	ADV	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	ich	_	PRON	_	_	_	_	_	_
+12	erliege	_	VERB	_	_	_	_	_	_
+13	unter	_	ADP	_	_	_	_	_	_
+14	der	_	DET	_	_	_	_	_	_
+15	Gewalt	_	NOUN	_	_	_	_	_	_
+16	der	_	DET	_	_	_	_	_	_
+17	Herrlichkeit	_	NOUN	_	_	_	_	_	_
+18	dieser	_	DET	_	_	_	_	_	_
+19	Erscheinungen	_	NOUN	_	_	_	_	_	_
+20	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-060
+# parte = prueba
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = --die in einander geketteten Hügel und vertraulichen Täler!
+1	--	_	PUNCT	_	_	_	_	_	_
+2	die	_	DET	_	_	_	_	_	_
+3	in	_	ADP	_	_	_	_	_	_
+4	einander	_	PRON	_	_	_	_	_	_
+5	geketteten	_	ADJ	_	_	_	_	_	_
+6	Hügel	_	NOUN	_	_	_	_	_	_
+7	und	_	CCONJ	_	_	_	_	_	_
+8	vertraulichen	_	ADJ	_	_	_	_	_	_
+9	Täler	_	NOUN	_	_	_	_	_	_
+10	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-061
+# parte = ajuste
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Wie oft habe ich das Jagdhaus, das nun alle meine Wünsche einschließt, auf meinen weiten Wanderungen, bald vom Berge, bald von der Ebne über den Fluß gesehn!
+1	Wie	_	ADV	_	_	_	_	_	_
+2	oft	_	ADV	_	_	_	_	_	_
+3	habe	_	AUX	_	_	_	_	_	_
+4	ich	_	PRON	_	_	_	_	_	_
+5	das	_	DET	_	_	_	_	_	_
+6	Jagdhaus	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	das	_	PRON	_	_	_	_	_	_
+9	nun	_	ADV	_	_	_	_	_	_
+10	alle	_	DET	_	_	_	_	_	_
+11	meine	_	DET	_	_	_	_	_	_
+12	Wünsche	_	NOUN	_	_	_	_	_	_
+13	einschließt	_	VERB	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	auf	_	ADP	_	_	_	_	_	_
+16	meinen	_	DET	_	_	_	_	_	_
+17	weiten	_	ADJ	_	_	_	_	_	_
+18	Wanderungen	_	NOUN	_	_	_	_	_	_
+19	,	_	PUNCT	_	_	_	_	_	_
+20	bald	_	ADV	_	_	_	_	_	_
+21	von	_	ADP	_	_	_	_	_	_
+22	dem	_	DET	_	_	_	_	_	_
+23	Berge	_	NOUN	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	bald	_	ADV	_	_	_	_	_	_
+26	von	_	ADP	_	_	_	_	_	_
+27	der	_	DET	_	_	_	_	_	_
+28	Ebne	_	NOUN	_	_	_	_	_	_
+29	über	_	ADP	_	_	_	_	_	_
+30	den	_	DET	_	_	_	_	_	_
+31	Fluß	_	NOUN	_	_	_	_	_	_
+32	gesehn	_	VERB	_	_	_	_	_	_
+33	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-062
+# parte = prueba
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Du fragst, ob du mir meine Bücher schicken sollst?
+1	Du	_	PRON	_	_	_	_	_	_
+2	fragst	_	VERB	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	ob	_	SCONJ	_	_	_	_	_	_
+5	du	_	PRON	_	_	_	_	_	_
+6	mir	_	PRON	_	_	_	_	_	_
+7	meine	_	DET	_	_	_	_	_	_
+8	Bücher	_	NOUN	_	_	_	_	_	_
+9	schicken	_	VERB	_	_	_	_	_	_
+10	sollst	_	AUX	_	_	_	_	_	_
+11	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-063
+# parte = ajuste
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = --Nun weißt du, daß ich den Menschen sehr lieb habe bis auf seine Zwar; denn versteht sich's nicht von selbst, daß jeder allgemeine Satz Ausnahmen leidet?
+1	--	_	PUNCT	_	_	_	_	_	_
+2	Nun	_	ADV	_	_	_	_	_	_
+3	weißt	_	VERB	_	_	_	_	_	_
+4	du	_	PRON	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	daß	_	SCONJ	_	_	_	_	_	_
+7	ich	_	PRON	_	_	_	_	_	_
+8	den	_	DET	_	_	_	_	_	_
+9	Menschen	_	NOUN	_	_	_	_	_	_
+10	sehr	_	ADV	_	_	_	_	_	_
+11	lieb	_	ADJ	_	_	_	_	_	_
+12	habe	_	VERB	_	_	_	_	_	_
+13	bis	_	ADP	_	_	_	_	_	_
+14	auf	_	ADP	_	_	_	_	_	_
+15	seine	_	DET	_	_	_	_	_	_
+16	Zwar	_	NOUN	_	_	_	_	_	_
+17	;	_	PUNCT	_	_	_	_	_	_
+18	denn	_	CCONJ	_	_	_	_	_	_
+19	versteht	_	VERB	_	_	_	_	_	_
+20	sich's	_	PRON	_	_	_	_	_	_
+21	nicht	_	PART	_	_	_	_	_	_
+22	von	_	ADP	_	_	_	_	_	_
+23	selbst	_	ADV	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	daß	_	SCONJ	_	_	_	_	_	_
+26	jeder	_	DET	_	_	_	_	_	_
+27	allgemeine	_	ADJ	_	_	_	_	_	_
+28	Satz	_	NOUN	_	_	_	_	_	_
+29	Ausnahmen	_	NOUN	_	_	_	_	_	_
+30	leidet	_	VERB	_	_	_	_	_	_
+31	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-064
+# parte = prueba
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Ich ließ mich aber in nichts stören, ließ ihn sehr vernünftige Sachen abhandeln und baute den Kindern ihre Kartenhäuser wieder, die sie zerschlagen hatten.
+1	Ich	_	PRON	_	_	_	_	_	_
+2	ließ	_	VERB	_	_	_	_	_	_
+3	mich	_	PRON	_	_	_	_	_	_
+4	aber	_	ADV	_	_	_	_	_	_
+5	in	_	ADP	_	_	_	_	_	_
+6	nichts	_	PRON	_	_	_	_	_	_
+7	stören	_	VERB	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	ließ	_	VERB	_	_	_	_	_	_
+10	ihn	_	PRON	_	_	_	_	_	_
+11	sehr	_	ADV	_	_	_	_	_	_
+12	vernünftige	_	ADJ	_	_	_	_	_	_
+13	Sachen	_	NOUN	_	_	_	_	_	_
+14	abhandeln	_	VERB	_	_	_	_	_	_
+15	und	_	CCONJ	_	_	_	_	_	_
+16	baute	_	VERB	_	_	_	_	_	_
+17	den	_	DET	_	_	_	_	_	_
+18	Kindern	_	NOUN	_	_	_	_	_	_
+19	ihre	_	DET	_	_	_	_	_	_
+20	Kartenhäuser	_	NOUN	_	_	_	_	_	_
+21	wieder	_	ADV	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	die	_	PRON	_	_	_	_	_	_
+24	sie	_	PRON	_	_	_	_	_	_
+25	zerschlagen	_	VERB	_	_	_	_	_	_
+26	hatten	_	AUX	_	_	_	_	_	_
+27	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-065
+# parte = prueba
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = --o könnte ich mich in ihnen verlieren!
+1	--	_	PUNCT	_	_	_	_	_	_
+2	o	_	INTJ	_	_	_	_	_	_
+3	könnte	_	AUX	_	_	_	_	_	_
+4	ich	_	PRON	_	_	_	_	_	_
+5	mich	_	PRON	_	_	_	_	_	_
+6	in	_	ADP	_	_	_	_	_	_
+7	ihnen	_	PRON	_	_	_	_	_	_
+8	verlieren	_	VERB	_	_	_	_	_	_
+9	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-066
+# parte = ajuste
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Wenn du fragst, wie die Leute hier sind, muß ich dir sagen: wie überall!
+1	Wenn	_	SCONJ	_	_	_	_	_	_
+2	du	_	PRON	_	_	_	_	_	_
+3	fragst	_	VERB	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	wie	_	ADV	_	_	_	_	_	_
+6	die	_	DET	_	_	_	_	_	_
+7	Leute	_	NOUN	_	_	_	_	_	_
+8	hier	_	ADV	_	_	_	_	_	_
+9	sind	_	AUX	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	muß	_	AUX	_	_	_	_	_	_
+12	ich	_	PRON	_	_	_	_	_	_
+13	dir	_	PRON	_	_	_	_	_	_
+14	sagen	_	VERB	_	_	_	_	_	_
+15	:	_	PUNCT	_	_	_	_	_	_
+16	wie	_	ADP	_	_	_	_	_	_
+17	überall	_	ADV	_	_	_	_	_	_
+18	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-067
+# parte = prueba
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Bin ich drauß, und da ist mir's immer wohl, wenn ich sie allein finde.
+1	Bin	_	AUX	_	_	_	_	_	_
+2	ich	_	PRON	_	_	_	_	_	_
+3	drauß	_	ADV	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	und	_	CCONJ	_	_	_	_	_	_
+6	da	_	ADV	_	_	_	_	_	_
+7	ist	_	AUX	_	_	_	_	_	_
+8	mir's	_	PRON	_	_	_	_	_	_
+9	immer	_	ADV	_	_	_	_	_	_
+10	wohl	_	ADV	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	wenn	_	SCONJ	_	_	_	_	_	_
+13	ich	_	PRON	_	_	_	_	_	_
+14	sie	_	PRON	_	_	_	_	_	_
+15	allein	_	ADV	_	_	_	_	_	_
+16	finde	_	VERB	_	_	_	_	_	_
+17	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-068
+# parte = ajuste
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Ich stieg hinunter und sah sie an.
+1	Ich	_	PRON	_	_	_	_	_	_
+2	stieg	_	VERB	_	_	_	_	_	_
+3	hinunter	_	ADV	_	_	_	_	_	_
+4	und	_	CCONJ	_	_	_	_	_	_
+5	sah	_	VERB	_	_	_	_	_	_
+6	sie	_	PRON	_	_	_	_	_	_
+7	an	_	ADP	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-069
+# parte = prueba
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Die einsame Wohnung einer Zelle, das härene Gewand und der Stachelgürtel wären Labsale, nach denen meine Seele schmachtet.
+1	Die	_	DET	_	_	_	_	_	_
+2	einsame	_	ADJ	_	_	_	_	_	_
+3	Wohnung	_	NOUN	_	_	_	_	_	_
+4	einer	_	DET	_	_	_	_	_	_
+5	Zelle	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	das	_	DET	_	_	_	_	_	_
+8	härene	_	ADJ	_	_	_	_	_	_
+9	Gewand	_	NOUN	_	_	_	_	_	_
+10	und	_	CCONJ	_	_	_	_	_	_
+11	der	_	DET	_	_	_	_	_	_
+12	Stachelgürtel	_	NOUN	_	_	_	_	_	_
+13	wären	_	AUX	_	_	_	_	_	_
+14	Labsale	_	NOUN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	nach	_	ADP	_	_	_	_	_	_
+17	denen	_	PRON	_	_	_	_	_	_
+18	meine	_	DET	_	_	_	_	_	_
+19	Seele	_	NOUN	_	_	_	_	_	_
+20	schmachtet	_	VERB	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-070
+# parte = prueba
+# fuente = Goethe, Die Leiden des jungen Werther (Proyecto Gutenberg n.º 2407)
+# text = Ich habe gestern eine wunderbare Szene mit ihm gehabt.
+1	Ich	_	PRON	_	_	_	_	_	_
+2	habe	_	AUX	_	_	_	_	_	_
+3	gestern	_	ADV	_	_	_	_	_	_
+4	eine	_	DET	_	_	_	_	_	_
+5	wunderbare	_	ADJ	_	_	_	_	_	_
+6	Szene	_	NOUN	_	_	_	_	_	_
+7	mit	_	ADP	_	_	_	_	_	_
+8	ihm	_	PRON	_	_	_	_	_	_
+9	gehabt	_	VERB	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-071
+# parte = ajuste
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Das ist die Ruhe meiner alten Tage.
+1	Das	_	PRON	_	_	_	_	_	_
+2	ist	_	AUX	_	_	_	_	_	_
+3	die	_	DET	_	_	_	_	_	_
+4	Ruhe	_	NOUN	_	_	_	_	_	_
+5	meiner	_	DET	_	_	_	_	_	_
+6	alten	_	ADJ	_	_	_	_	_	_
+7	Tage	_	NOUN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-072
+# parte = prueba
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Dann sank sein Kopf ohne seinen Willen gänzlich nieder, und aus seinen Nüstern strömte sein letzter Atem schwach hervor.
+1	Dann	_	ADV	_	_	_	_	_	_
+2	sank	_	VERB	_	_	_	_	_	_
+3	sein	_	DET	_	_	_	_	_	_
+4	Kopf	_	NOUN	_	_	_	_	_	_
+5	ohne	_	ADP	_	_	_	_	_	_
+6	seinen	_	DET	_	_	_	_	_	_
+7	Willen	_	NOUN	_	_	_	_	_	_
+8	gänzlich	_	ADJ	_	_	_	_	_	_
+9	nieder	_	ADV	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	und	_	CCONJ	_	_	_	_	_	_
+12	aus	_	ADP	_	_	_	_	_	_
+13	seinen	_	DET	_	_	_	_	_	_
+14	Nüstern	_	NOUN	_	_	_	_	_	_
+15	strömte	_	VERB	_	_	_	_	_	_
+16	sein	_	DET	_	_	_	_	_	_
+17	letzter	_	ADJ	_	_	_	_	_	_
+18	Atem	_	NOUN	_	_	_	_	_	_
+19	schwach	_	ADJ	_	_	_	_	_	_
+20	hervor	_	ADV	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-073
+# parte = ajuste
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Sie setzten sich oben an den Tisch, wo in früheren Zeiten der Vater, die Mutter und Gregor gesessen hatten, entfalteten die Servietten und nahmen Messer und Gabel in die Hand.
+1	Sie	_	PRON	_	_	_	_	_	_
+2	setzten	_	VERB	_	_	_	_	_	_
+3	sich	_	PRON	_	_	_	_	_	_
+4	oben	_	ADV	_	_	_	_	_	_
+5	an	_	ADP	_	_	_	_	_	_
+6	den	_	DET	_	_	_	_	_	_
+7	Tisch	_	NOUN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	wo	_	ADV	_	_	_	_	_	_
+10	in	_	ADP	_	_	_	_	_	_
+11	früheren	_	ADJ	_	_	_	_	_	_
+12	Zeiten	_	NOUN	_	_	_	_	_	_
+13	der	_	DET	_	_	_	_	_	_
+14	Vater	_	NOUN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	die	_	DET	_	_	_	_	_	_
+17	Mutter	_	NOUN	_	_	_	_	_	_
+18	und	_	CCONJ	_	_	_	_	_	_
+19	Gregor	_	PROPN	_	_	_	_	_	_
+20	gesessen	_	VERB	_	_	_	_	_	_
+21	hatten	_	AUX	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	entfalteten	_	VERB	_	_	_	_	_	_
+24	die	_	DET	_	_	_	_	_	_
+25	Servietten	_	NOUN	_	_	_	_	_	_
+26	und	_	CCONJ	_	_	_	_	_	_
+27	nahmen	_	VERB	_	_	_	_	_	_
+28	Messer	_	NOUN	_	_	_	_	_	_
+29	und	_	CCONJ	_	_	_	_	_	_
+30	Gabel	_	NOUN	_	_	_	_	_	_
+31	in	_	ADP	_	_	_	_	_	_
+32	die	_	DET	_	_	_	_	_	_
+33	Hand	_	NOUN	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-074
+# parte = prueba
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Das waren doch vorläufig wohl unnötige Sorgen.
+1	Das	_	PRON	_	_	_	_	_	_
+2	waren	_	AUX	_	_	_	_	_	_
+3	doch	_	ADV	_	_	_	_	_	_
+4	vorläufig	_	ADJ	_	_	_	_	_	_
+5	wohl	_	ADV	_	_	_	_	_	_
+6	unnötige	_	ADJ	_	_	_	_	_	_
+7	Sorgen	_	NOUN	_	_	_	_	_	_
+8	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-075
+# parte = prueba
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Der Prokurist mußte gehalten, beruhigt, überzeugt und schließlich gewonnen werden; die Zukunft Gregors und seiner Familie hing doch davon ab!
+1	Der	_	DET	_	_	_	_	_	_
+2	Prokurist	_	NOUN	_	_	_	_	_	_
+3	mußte	_	AUX	_	_	_	_	_	_
+4	gehalten	_	VERB	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	beruhigt	_	VERB	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	überzeugt	_	VERB	_	_	_	_	_	_
+9	und	_	CCONJ	_	_	_	_	_	_
+10	schließlich	_	ADV	_	_	_	_	_	_
+11	gewonnen	_	VERB	_	_	_	_	_	_
+12	werden	_	AUX	_	_	_	_	_	_
+13	;	_	PUNCT	_	_	_	_	_	_
+14	die	_	DET	_	_	_	_	_	_
+15	Zukunft	_	NOUN	_	_	_	_	_	_
+16	Gregors	_	PROPN	_	_	_	_	_	_
+17	und	_	CCONJ	_	_	_	_	_	_
+18	seiner	_	DET	_	_	_	_	_	_
+19	Familie	_	NOUN	_	_	_	_	_	_
+20	hing	_	VERB	_	_	_	_	_	_
+21	doch	_	ADV	_	_	_	_	_	_
+22	davon	_	ADV	_	_	_	_	_	_
+23	ab	_	ADP	_	_	_	_	_	_
+24	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-076
+# parte = ajuste
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Aus diesem Grunde waren viele Dinge überflüssig geworden, die zwar nicht verkäuflich waren, die man aber auch nicht wegwerfen wollte.
+1	Aus	_	ADP	_	_	_	_	_	_
+2	diesem	_	DET	_	_	_	_	_	_
+3	Grunde	_	NOUN	_	_	_	_	_	_
+4	waren	_	AUX	_	_	_	_	_	_
+5	viele	_	DET	_	_	_	_	_	_
+6	Dinge	_	NOUN	_	_	_	_	_	_
+7	überflüssig	_	ADJ	_	_	_	_	_	_
+8	geworden	_	AUX	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	die	_	PRON	_	_	_	_	_	_
+11	zwar	_	ADV	_	_	_	_	_	_
+12	nicht	_	PART	_	_	_	_	_	_
+13	verkäuflich	_	ADJ	_	_	_	_	_	_
+14	waren	_	AUX	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	die	_	PRON	_	_	_	_	_	_
+17	man	_	PRON	_	_	_	_	_	_
+18	aber	_	ADV	_	_	_	_	_	_
+19	auch	_	ADV	_	_	_	_	_	_
+20	nicht	_	PART	_	_	_	_	_	_
+21	wegwerfen	_	VERB	_	_	_	_	_	_
+22	wollte	_	AUX	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-077
+# parte = prueba
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Später aber mußte man sie mit Gewalt zurückhalten, und wenn sie dann rief: »Laßt mich doch zu Gregor, er ist ja mein unglücklicher Sohn!
+1	Später	_	ADJ	_	_	_	_	_	_
+2	aber	_	ADV	_	_	_	_	_	_
+3	mußte	_	AUX	_	_	_	_	_	_
+4	man	_	PRON	_	_	_	_	_	_
+5	sie	_	PRON	_	_	_	_	_	_
+6	mit	_	ADP	_	_	_	_	_	_
+7	Gewalt	_	NOUN	_	_	_	_	_	_
+8	zurückhalten	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	und	_	CCONJ	_	_	_	_	_	_
+11	wenn	_	SCONJ	_	_	_	_	_	_
+12	sie	_	PRON	_	_	_	_	_	_
+13	dann	_	ADV	_	_	_	_	_	_
+14	rief	_	VERB	_	_	_	_	_	_
+15	:	_	PUNCT	_	_	_	_	_	_
+16	»	_	PUNCT	_	_	_	_	_	_
+17	Laßt	_	VERB	_	_	_	_	_	_
+18	mich	_	PRON	_	_	_	_	_	_
+19	doch	_	ADV	_	_	_	_	_	_
+20	zu	_	ADP	_	_	_	_	_	_
+21	Gregor	_	PROPN	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	er	_	PRON	_	_	_	_	_	_
+24	ist	_	AUX	_	_	_	_	_	_
+25	ja	_	ADV	_	_	_	_	_	_
+26	mein	_	DET	_	_	_	_	_	_
+27	unglücklicher	_	ADJ	_	_	_	_	_	_
+28	Sohn	_	NOUN	_	_	_	_	_	_
+29	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-078
+# parte = ajuste
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Erst in der Abenddämmerung erwachte Gregor aus seinem schweren ohnmachtähnlichen Schlaf.
+1	Erst	_	ADV	_	_	_	_	_	_
+2	in	_	ADP	_	_	_	_	_	_
+3	der	_	DET	_	_	_	_	_	_
+4	Abenddämmerung	_	NOUN	_	_	_	_	_	_
+5	erwachte	_	VERB	_	_	_	_	_	_
+6	Gregor	_	PROPN	_	_	_	_	_	_
+7	aus	_	ADP	_	_	_	_	_	_
+8	seinem	_	DET	_	_	_	_	_	_
+9	schweren	_	ADJ	_	_	_	_	_	_
+10	ohnmachtähnlichen	_	ADJ	_	_	_	_	_	_
+11	Schlaf	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-079
+# parte = prueba
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Noch gestern abend war mir ganz gut, meine Eltern wissen es ja, oder besser, schon gestern abend hatte ich eine kleine Vorahnung.
+1	Noch	_	ADV	_	_	_	_	_	_
+2	gestern	_	ADV	_	_	_	_	_	_
+3	abend	_	ADV	_	_	_	_	_	_
+4	war	_	AUX	_	_	_	_	_	_
+5	mir	_	PRON	_	_	_	_	_	_
+6	ganz	_	ADJ	_	_	_	_	_	_
+7	gut	_	ADJ	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	meine	_	DET	_	_	_	_	_	_
+10	Eltern	_	NOUN	_	_	_	_	_	_
+11	wissen	_	VERB	_	_	_	_	_	_
+12	es	_	PRON	_	_	_	_	_	_
+13	ja	_	ADV	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	oder	_	CCONJ	_	_	_	_	_	_
+16	besser	_	ADJ	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	schon	_	ADV	_	_	_	_	_	_
+19	gestern	_	ADV	_	_	_	_	_	_
+20	abend	_	ADV	_	_	_	_	_	_
+21	hatte	_	AUX	_	_	_	_	_	_
+22	ich	_	PRON	_	_	_	_	_	_
+23	eine	_	DET	_	_	_	_	_	_
+24	kleine	_	ADJ	_	_	_	_	_	_
+25	Vorahnung	_	NOUN	_	_	_	_	_	_
+26	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-080
+# parte = prueba
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Man hörte gar nicht die Türe zuschlagen; sie hatten sie wohl offen gelassen, wie es in Wohnungen zu sein pflegt, in denen ein großes Unglück geschehen ist.
+1	Man	_	PRON	_	_	_	_	_	_
+2	hörte	_	VERB	_	_	_	_	_	_
+3	gar	_	ADV	_	_	_	_	_	_
+4	nicht	_	PART	_	_	_	_	_	_
+5	die	_	DET	_	_	_	_	_	_
+6	Türe	_	NOUN	_	_	_	_	_	_
+7	zuschlagen	_	VERB	_	_	_	_	_	_
+8	;	_	PUNCT	_	_	_	_	_	_
+9	sie	_	PRON	_	_	_	_	_	_
+10	hatten	_	AUX	_	_	_	_	_	_
+11	sie	_	PRON	_	_	_	_	_	_
+12	wohl	_	ADV	_	_	_	_	_	_
+13	offen	_	ADJ	_	_	_	_	_	_
+14	gelassen	_	VERB	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	wie	_	SCONJ	_	_	_	_	_	_
+17	es	_	PRON	_	_	_	_	_	_
+18	in	_	ADP	_	_	_	_	_	_
+19	Wohnungen	_	NOUN	_	_	_	_	_	_
+20	zu	_	PART	_	_	_	_	_	_
+21	sein	_	AUX	_	_	_	_	_	_
+22	pflegt	_	VERB	_	_	_	_	_	_
+23	,	_	PUNCT	_	_	_	_	_	_
+24	in	_	ADP	_	_	_	_	_	_
+25	denen	_	PRON	_	_	_	_	_	_
+26	ein	_	DET	_	_	_	_	_	_
+27	großes	_	ADJ	_	_	_	_	_	_
+28	Unglück	_	NOUN	_	_	_	_	_	_
+29	geschehen	_	VERB	_	_	_	_	_	_
+30	ist	_	AUX	_	_	_	_	_	_
+31	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-081
+# parte = ajuste
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Erst bis ihn die Frauen unter den Achseln faßten, schlug er die Augen auf, sah abwechselnd die Mutter und die Schwester an und pflegte zu sagen: »Das ist ein Leben.
+1	Erst	_	ADV	_	_	_	_	_	_
+2	bis	_	SCONJ	_	_	_	_	_	_
+3	ihn	_	PRON	_	_	_	_	_	_
+4	die	_	DET	_	_	_	_	_	_
+5	Frauen	_	NOUN	_	_	_	_	_	_
+6	unter	_	ADP	_	_	_	_	_	_
+7	den	_	DET	_	_	_	_	_	_
+8	Achseln	_	NOUN	_	_	_	_	_	_
+9	faßten	_	VERB	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	schlug	_	VERB	_	_	_	_	_	_
+12	er	_	PRON	_	_	_	_	_	_
+13	die	_	DET	_	_	_	_	_	_
+14	Augen	_	NOUN	_	_	_	_	_	_
+15	auf	_	ADP	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	sah	_	VERB	_	_	_	_	_	_
+18	abwechselnd	_	ADJ	_	_	_	_	_	_
+19	die	_	DET	_	_	_	_	_	_
+20	Mutter	_	NOUN	_	_	_	_	_	_
+21	und	_	CCONJ	_	_	_	_	_	_
+22	die	_	DET	_	_	_	_	_	_
+23	Schwester	_	NOUN	_	_	_	_	_	_
+24	an	_	ADP	_	_	_	_	_	_
+25	und	_	CCONJ	_	_	_	_	_	_
+26	pflegte	_	VERB	_	_	_	_	_	_
+27	zu	_	PART	_	_	_	_	_	_
+28	sagen	_	VERB	_	_	_	_	_	_
+29	:	_	PUNCT	_	_	_	_	_	_
+30	»	_	PUNCT	_	_	_	_	_	_
+31	Das	_	PRON	_	_	_	_	_	_
+32	ist	_	AUX	_	_	_	_	_	_
+33	ein	_	DET	_	_	_	_	_	_
+34	Leben	_	NOUN	_	_	_	_	_	_
+35	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-082
+# parte = prueba
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Gregor unterließ auch diesmal, unter dem Leintuch zu spionieren; er verzichtete darauf, die Mutter schon diesmal zu sehen, und war nur froh, daß sie nun doch gekommen war.
+1	Gregor	_	PROPN	_	_	_	_	_	_
+2	unterließ	_	VERB	_	_	_	_	_	_
+3	auch	_	ADV	_	_	_	_	_	_
+4	diesmal	_	ADV	_	_	_	_	_	_
+5	,	_	PUNCT	_	_	_	_	_	_
+6	unter	_	ADP	_	_	_	_	_	_
+7	dem	_	DET	_	_	_	_	_	_
+8	Leintuch	_	NOUN	_	_	_	_	_	_
+9	zu	_	PART	_	_	_	_	_	_
+10	spionieren	_	VERB	_	_	_	_	_	_
+11	;	_	PUNCT	_	_	_	_	_	_
+12	er	_	PRON	_	_	_	_	_	_
+13	verzichtete	_	VERB	_	_	_	_	_	_
+14	darauf	_	ADV	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	die	_	DET	_	_	_	_	_	_
+17	Mutter	_	NOUN	_	_	_	_	_	_
+18	schon	_	ADV	_	_	_	_	_	_
+19	diesmal	_	ADV	_	_	_	_	_	_
+20	zu	_	PART	_	_	_	_	_	_
+21	sehen	_	VERB	_	_	_	_	_	_
+22	,	_	PUNCT	_	_	_	_	_	_
+23	und	_	CCONJ	_	_	_	_	_	_
+24	war	_	AUX	_	_	_	_	_	_
+25	nur	_	ADV	_	_	_	_	_	_
+26	froh	_	ADJ	_	_	_	_	_	_
+27	,	_	PUNCT	_	_	_	_	_	_
+28	daß	_	SCONJ	_	_	_	_	_	_
+29	sie	_	PRON	_	_	_	_	_	_
+30	nun	_	ADV	_	_	_	_	_	_
+31	doch	_	ADV	_	_	_	_	_	_
+32	gekommen	_	VERB	_	_	_	_	_	_
+33	war	_	AUX	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-083
+# parte = ajuste
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Aber Gregor fiel es doch gar nicht ein, irgend jemandem und gar seiner Schwester Angst machen zu wollen.
+1	Aber	_	CCONJ	_	_	_	_	_	_
+2	Gregor	_	PROPN	_	_	_	_	_	_
+3	fiel	_	VERB	_	_	_	_	_	_
+4	es	_	PRON	_	_	_	_	_	_
+5	doch	_	ADV	_	_	_	_	_	_
+6	gar	_	ADV	_	_	_	_	_	_
+7	nicht	_	PART	_	_	_	_	_	_
+8	ein	_	ADV	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	irgend	_	ADV	_	_	_	_	_	_
+11	jemandem	_	PRON	_	_	_	_	_	_
+12	und	_	CCONJ	_	_	_	_	_	_
+13	gar	_	ADV	_	_	_	_	_	_
+14	seiner	_	DET	_	_	_	_	_	_
+15	Schwester	_	NOUN	_	_	_	_	_	_
+16	Angst	_	NOUN	_	_	_	_	_	_
+17	machen	_	VERB	_	_	_	_	_	_
+18	zu	_	PART	_	_	_	_	_	_
+19	wollen	_	AUX	_	_	_	_	_	_
+20	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-084
+# parte = prueba
+# fuente = Kafka, Die Verwandlung (Proyecto Gutenberg n.º 22367)
+# text = Als er aber endlich glücklich mit dem Kopf vor der Türöffnung war, zeigte es sich, daß sein Körper zu breit war, um ohne weiteres durchzukommen.
+1	Als	_	SCONJ	_	_	_	_	_	_
+2	er	_	PRON	_	_	_	_	_	_
+3	aber	_	ADV	_	_	_	_	_	_
+4	endlich	_	ADV	_	_	_	_	_	_
+5	glücklich	_	ADJ	_	_	_	_	_	_
+6	mit	_	ADP	_	_	_	_	_	_
+7	dem	_	DET	_	_	_	_	_	_
+8	Kopf	_	NOUN	_	_	_	_	_	_
+9	vor	_	ADP	_	_	_	_	_	_
+10	der	_	DET	_	_	_	_	_	_
+11	Türöffnung	_	NOUN	_	_	_	_	_	_
+12	war	_	AUX	_	_	_	_	_	_
+13	,	_	PUNCT	_	_	_	_	_	_
+14	zeigte	_	VERB	_	_	_	_	_	_
+15	es	_	PRON	_	_	_	_	_	_
+16	sich	_	PRON	_	_	_	_	_	_
+17	,	_	PUNCT	_	_	_	_	_	_
+18	daß	_	SCONJ	_	_	_	_	_	_
+19	sein	_	DET	_	_	_	_	_	_
+20	Körper	_	NOUN	_	_	_	_	_	_
+21	zu	_	ADV	_	_	_	_	_	_
+22	breit	_	ADJ	_	_	_	_	_	_
+23	war	_	AUX	_	_	_	_	_	_
+24	,	_	PUNCT	_	_	_	_	_	_
+25	um	_	ADP	_	_	_	_	_	_
+26	ohne	_	ADP	_	_	_	_	_	_
+27	weiteres	_	ADJ	_	_	_	_	_	_
+28	durchzukommen	_	VERB	_	_	_	_	_	_
+29	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-085
+# parte = prueba
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = Und wie gut du aussiehst!
+1	Und	_	CCONJ	_	_	_	_	_	_
+2	wie	_	ADV	_	_	_	_	_	_
+3	gut	_	ADJ	_	_	_	_	_	_
+4	du	_	PRON	_	_	_	_	_	_
+5	aussiehst	_	VERB	_	_	_	_	_	_
+6	!	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-086
+# parte = ajuste
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = Ich habe mir die Namen aller Räte notiert, die noch mobil genug sind, um ein Haus zu machen.
+1	Ich	_	PRON	_	_	_	_	_	_
+2	habe	_	AUX	_	_	_	_	_	_
+3	mir	_	PRON	_	_	_	_	_	_
+4	die	_	DET	_	_	_	_	_	_
+5	Namen	_	NOUN	_	_	_	_	_	_
+6	aller	_	DET	_	_	_	_	_	_
+7	Räte	_	NOUN	_	_	_	_	_	_
+8	notiert	_	VERB	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	die	_	PRON	_	_	_	_	_	_
+11	noch	_	ADV	_	_	_	_	_	_
+12	mobil	_	ADJ	_	_	_	_	_	_
+13	genug	_	ADV	_	_	_	_	_	_
+14	sind	_	AUX	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	um	_	ADP	_	_	_	_	_	_
+17	ein	_	DET	_	_	_	_	_	_
+18	Haus	_	NOUN	_	_	_	_	_	_
+19	zu	_	PART	_	_	_	_	_	_
+20	machen	_	VERB	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-087
+# parte = prueba
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = Was ist das mit dir, Rollo?
+1	Was	_	PRON	_	_	_	_	_	_
+2	ist	_	AUX	_	_	_	_	_	_
+3	das	_	PRON	_	_	_	_	_	_
+4	mit	_	ADP	_	_	_	_	_	_
+5	dir	_	PRON	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	Rollo	_	PROPN	_	_	_	_	_	_
+8	?	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-088
+# parte = ajuste
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = So kam es, daß sie sich, von Natur frei und offen, in ein verstecktes Komödienspiel mehr und mehr hineinlebte.
+1	So	_	ADV	_	_	_	_	_	_
+2	kam	_	VERB	_	_	_	_	_	_
+3	es	_	PRON	_	_	_	_	_	_
+4	,	_	PUNCT	_	_	_	_	_	_
+5	daß	_	SCONJ	_	_	_	_	_	_
+6	sie	_	PRON	_	_	_	_	_	_
+7	sich	_	PRON	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	von	_	ADP	_	_	_	_	_	_
+10	Natur	_	NOUN	_	_	_	_	_	_
+11	frei	_	ADJ	_	_	_	_	_	_
+12	und	_	CCONJ	_	_	_	_	_	_
+13	offen	_	ADJ	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	in	_	ADP	_	_	_	_	_	_
+16	ein	_	DET	_	_	_	_	_	_
+17	verstecktes	_	ADJ	_	_	_	_	_	_
+18	Komödienspiel	_	NOUN	_	_	_	_	_	_
+19	mehr	_	ADV	_	_	_	_	_	_
+20	und	_	CCONJ	_	_	_	_	_	_
+21	mehr	_	ADV	_	_	_	_	_	_
+22	hineinlebte	_	VERB	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-089
+# parte = prueba
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = »Sieben Schönheiten haben alle.
+1	»	_	PUNCT	_	_	_	_	_	_
+2	Sieben	_	NUM	_	_	_	_	_	_
+3	Schönheiten	_	NOUN	_	_	_	_	_	_
+4	haben	_	VERB	_	_	_	_	_	_
+5	alle	_	DET	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-090
+# parte = prueba
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = Das ist für euch das Beste, was man sein kann.
+1	Das	_	PRON	_	_	_	_	_	_
+2	ist	_	AUX	_	_	_	_	_	_
+3	für	_	ADP	_	_	_	_	_	_
+4	euch	_	PRON	_	_	_	_	_	_
+5	das	_	DET	_	_	_	_	_	_
+6	Beste	_	NOUN	_	_	_	_	_	_
+7	,	_	PUNCT	_	_	_	_	_	_
+8	was	_	PRON	_	_	_	_	_	_
+9	man	_	PRON	_	_	_	_	_	_
+10	sein	_	AUX	_	_	_	_	_	_
+11	kann	_	AUX	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-091
+# parte = ajuste
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = Ich werde ganz einfach telegrafieren: 'Effi komm.'
+1	Ich	_	PRON	_	_	_	_	_	_
+2	werde	_	AUX	_	_	_	_	_	_
+3	ganz	_	ADJ	_	_	_	_	_	_
+4	einfach	_	ADJ	_	_	_	_	_	_
+5	telegrafieren	_	VERB	_	_	_	_	_	_
+6	:	_	PUNCT	_	_	_	_	_	_
+7	'	_	PUNCT	_	_	_	_	_	_
+8	Effi	_	PROPN	_	_	_	_	_	_
+9	komm	_	VERB	_	_	_	_	_	_
+10	.	_	PUNCT	_	_	_	_	_	_
+11	'	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-092
+# parte = prueba
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = »Nun, wenn es nicht zu toll ist, so gib uns eine Probe.
+1	»	_	PUNCT	_	_	_	_	_	_
+2	Nun	_	ADV	_	_	_	_	_	_
+3	,	_	PUNCT	_	_	_	_	_	_
+4	wenn	_	SCONJ	_	_	_	_	_	_
+5	es	_	PRON	_	_	_	_	_	_
+6	nicht	_	PART	_	_	_	_	_	_
+7	zu	_	ADV	_	_	_	_	_	_
+8	toll	_	ADJ	_	_	_	_	_	_
+9	ist	_	AUX	_	_	_	_	_	_
+10	,	_	PUNCT	_	_	_	_	_	_
+11	so	_	ADV	_	_	_	_	_	_
+12	gib	_	VERB	_	_	_	_	_	_
+13	uns	_	PRON	_	_	_	_	_	_
+14	eine	_	DET	_	_	_	_	_	_
+15	Probe	_	NOUN	_	_	_	_	_	_
+16	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-093
+# parte = ajuste
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = Es ging aber nicht anders.
+1	Es	_	PRON	_	_	_	_	_	_
+2	ging	_	VERB	_	_	_	_	_	_
+3	aber	_	ADV	_	_	_	_	_	_
+4	nicht	_	PART	_	_	_	_	_	_
+5	anders	_	ADV	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-094
+# parte = prueba
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = »Ich möchte sie aber doch nicht gerne warten lassen ...
+1	»	_	PUNCT	_	_	_	_	_	_
+2	Ich	_	PRON	_	_	_	_	_	_
+3	möchte	_	AUX	_	_	_	_	_	_
+4	sie	_	PRON	_	_	_	_	_	_
+5	aber	_	ADV	_	_	_	_	_	_
+6	doch	_	ADV	_	_	_	_	_	_
+7	nicht	_	PART	_	_	_	_	_	_
+8	gerne	_	ADV	_	_	_	_	_	_
+9	warten	_	VERB	_	_	_	_	_	_
+10	lassen	_	VERB	_	_	_	_	_	_
+11	...	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-095
+# parte = prueba
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = »Die Huldigungen eines guten Menschen haben doch etwas besonders Wohltuendes.
+1	»	_	PUNCT	_	_	_	_	_	_
+2	Die	_	DET	_	_	_	_	_	_
+3	Huldigungen	_	NOUN	_	_	_	_	_	_
+4	eines	_	DET	_	_	_	_	_	_
+5	guten	_	ADJ	_	_	_	_	_	_
+6	Menschen	_	NOUN	_	_	_	_	_	_
+7	haben	_	VERB	_	_	_	_	_	_
+8	doch	_	ADV	_	_	_	_	_	_
+9	etwas	_	PRON	_	_	_	_	_	_
+10	besonders	_	ADV	_	_	_	_	_	_
+11	Wohltuendes	_	NOUN	_	_	_	_	_	_
+12	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-096
+# parte = ajuste
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = »Ganz der Vetter«, versicherte die Mama; Effi selbst aber wollte davon nichts hören und sagte: »Dagobert, du bist alles, nur kein Menschenkenner.
+1	»	_	PUNCT	_	_	_	_	_	_
+2	Ganz	_	ADV	_	_	_	_	_	_
+3	der	_	DET	_	_	_	_	_	_
+4	Vetter	_	NOUN	_	_	_	_	_	_
+5	«	_	PUNCT	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	versicherte	_	VERB	_	_	_	_	_	_
+8	die	_	DET	_	_	_	_	_	_
+9	Mama	_	NOUN	_	_	_	_	_	_
+10	;	_	PUNCT	_	_	_	_	_	_
+11	Effi	_	PROPN	_	_	_	_	_	_
+12	selbst	_	ADV	_	_	_	_	_	_
+13	aber	_	ADV	_	_	_	_	_	_
+14	wollte	_	AUX	_	_	_	_	_	_
+15	davon	_	ADV	_	_	_	_	_	_
+16	nichts	_	PRON	_	_	_	_	_	_
+17	hören	_	VERB	_	_	_	_	_	_
+18	und	_	CCONJ	_	_	_	_	_	_
+19	sagte	_	VERB	_	_	_	_	_	_
+20	:	_	PUNCT	_	_	_	_	_	_
+21	»	_	PUNCT	_	_	_	_	_	_
+22	Dagobert	_	PROPN	_	_	_	_	_	_
+23	,	_	PUNCT	_	_	_	_	_	_
+24	du	_	PRON	_	_	_	_	_	_
+25	bist	_	AUX	_	_	_	_	_	_
+26	alles	_	DET	_	_	_	_	_	_
+27	,	_	PUNCT	_	_	_	_	_	_
+28	nur	_	ADV	_	_	_	_	_	_
+29	kein	_	DET	_	_	_	_	_	_
+30	Menschenkenner	_	NOUN	_	_	_	_	_	_
+31	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-097
+# parte = prueba
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = »Das wäre nicht das Schlimmste.
+1	»	_	PUNCT	_	_	_	_	_	_
+2	Das	_	PRON	_	_	_	_	_	_
+3	wäre	_	AUX	_	_	_	_	_	_
+4	nicht	_	PART	_	_	_	_	_	_
+5	das	_	DET	_	_	_	_	_	_
+6	Schlimmste	_	NOUN	_	_	_	_	_	_
+7	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-098
+# parte = ajuste
+# fuente = Fontane, Effi Briest (Proyecto Gutenberg n.º 5323)
+# text = Die Nachrichten kamen überhaupt nicht aus Berlin, es waren Zeilen meiner Mama.
+1	Die	_	DET	_	_	_	_	_	_
+2	Nachrichten	_	NOUN	_	_	_	_	_	_
+3	kamen	_	VERB	_	_	_	_	_	_
+4	überhaupt	_	ADV	_	_	_	_	_	_
+5	nicht	_	PART	_	_	_	_	_	_
+6	aus	_	ADP	_	_	_	_	_	_
+7	Berlin	_	PROPN	_	_	_	_	_	_
+8	,	_	PUNCT	_	_	_	_	_	_
+9	es	_	PRON	_	_	_	_	_	_
+10	waren	_	AUX	_	_	_	_	_	_
+11	Zeilen	_	NOUN	_	_	_	_	_	_
+12	meiner	_	DET	_	_	_	_	_	_
+13	Mama	_	NOUN	_	_	_	_	_	_
+14	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-099
+# parte = prueba
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Herr Sesemann trat mit seinem Brief ins Esszimmer ein, wo das Frühstück bereitstand, und rief: "Wo ist das Kind?"
+1	Herr	_	NOUN	_	_	_	_	_	_
+2	Sesemann	_	PROPN	_	_	_	_	_	_
+3	trat	_	VERB	_	_	_	_	_	_
+4	mit	_	ADP	_	_	_	_	_	_
+5	seinem	_	DET	_	_	_	_	_	_
+6	Brief	_	NOUN	_	_	_	_	_	_
+7	in	_	ADP	_	_	_	_	_	_
+8	das	_	DET	_	_	_	_	_	_
+9	Esszimmer	_	NOUN	_	_	_	_	_	_
+10	ein	_	ADV	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	wo	_	ADV	_	_	_	_	_	_
+13	das	_	DET	_	_	_	_	_	_
+14	Frühstück	_	NOUN	_	_	_	_	_	_
+15	bereitstand	_	VERB	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	und	_	CCONJ	_	_	_	_	_	_
+18	rief	_	VERB	_	_	_	_	_	_
+19	:	_	PUNCT	_	_	_	_	_	_
+20	"	_	PUNCT	_	_	_	_	_	_
+21	Wo	_	ADV	_	_	_	_	_	_
+22	ist	_	AUX	_	_	_	_	_	_
+23	das	_	DET	_	_	_	_	_	_
+24	Kind	_	NOUN	_	_	_	_	_	_
+25	?	_	PUNCT	_	_	_	_	_	_
+26	"	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-100
+# parte = prueba
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Heidi erkannte sie nicht mehr.
+1	Heidi	_	PROPN	_	_	_	_	_	_
+2	erkannte	_	VERB	_	_	_	_	_	_
+3	sie	_	PRON	_	_	_	_	_	_
+4	nicht	_	PART	_	_	_	_	_	_
+5	mehr	_	ADV	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-101
+# parte = ajuste
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Jetzt holen Sie mir das Kind heraus und bringen Sie mir's in meine Stube, ich will ihm einige hübsche Bücher geben, die ich mitgebracht habe."
+1	Jetzt	_	ADV	_	_	_	_	_	_
+2	holen	_	VERB	_	_	_	_	_	_
+3	Sie	_	PRON	_	_	_	_	_	_
+4	mir	_	PRON	_	_	_	_	_	_
+5	das	_	DET	_	_	_	_	_	_
+6	Kind	_	NOUN	_	_	_	_	_	_
+7	heraus	_	ADV	_	_	_	_	_	_
+8	und	_	CCONJ	_	_	_	_	_	_
+9	bringen	_	VERB	_	_	_	_	_	_
+10	Sie	_	PRON	_	_	_	_	_	_
+11	mir's	_	PRON	_	_	_	_	_	_
+12	in	_	ADP	_	_	_	_	_	_
+13	meine	_	DET	_	_	_	_	_	_
+14	Stube	_	NOUN	_	_	_	_	_	_
+15	,	_	PUNCT	_	_	_	_	_	_
+16	ich	_	PRON	_	_	_	_	_	_
+17	will	_	AUX	_	_	_	_	_	_
+18	ihm	_	PRON	_	_	_	_	_	_
+19	einige	_	DET	_	_	_	_	_	_
+20	hübsche	_	ADJ	_	_	_	_	_	_
+21	Bücher	_	NOUN	_	_	_	_	_	_
+22	geben	_	VERB	_	_	_	_	_	_
+23	,	_	PUNCT	_	_	_	_	_	_
+24	die	_	PRON	_	_	_	_	_	_
+25	ich	_	PRON	_	_	_	_	_	_
+26	mitgebracht	_	VERB	_	_	_	_	_	_
+27	habe	_	AUX	_	_	_	_	_	_
+28	.	_	PUNCT	_	_	_	_	_	_
+29	"	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-102
+# parte = prueba
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = So kam er eben in der Nähe seiner Hütte von der Seite her mit sichtlichem Erfolg seiner heutigen Bestrebungen, denn er trug ein ungeheures Bündel langer, dicker Haselruten auf der Achsel.
+1	So	_	ADV	_	_	_	_	_	_
+2	kam	_	VERB	_	_	_	_	_	_
+3	er	_	PRON	_	_	_	_	_	_
+4	eben	_	ADV	_	_	_	_	_	_
+5	in	_	ADP	_	_	_	_	_	_
+6	der	_	DET	_	_	_	_	_	_
+7	Nähe	_	NOUN	_	_	_	_	_	_
+8	seiner	_	DET	_	_	_	_	_	_
+9	Hütte	_	NOUN	_	_	_	_	_	_
+10	von	_	ADP	_	_	_	_	_	_
+11	der	_	DET	_	_	_	_	_	_
+12	Seite	_	NOUN	_	_	_	_	_	_
+13	her	_	ADV	_	_	_	_	_	_
+14	mit	_	ADP	_	_	_	_	_	_
+15	sichtlichem	_	ADJ	_	_	_	_	_	_
+16	Erfolg	_	NOUN	_	_	_	_	_	_
+17	seiner	_	DET	_	_	_	_	_	_
+18	heutigen	_	ADJ	_	_	_	_	_	_
+19	Bestrebungen	_	NOUN	_	_	_	_	_	_
+20	,	_	PUNCT	_	_	_	_	_	_
+21	denn	_	CCONJ	_	_	_	_	_	_
+22	er	_	PRON	_	_	_	_	_	_
+23	trug	_	VERB	_	_	_	_	_	_
+24	ein	_	DET	_	_	_	_	_	_
+25	ungeheures	_	ADJ	_	_	_	_	_	_
+26	Bündel	_	NOUN	_	_	_	_	_	_
+27	langer	_	ADJ	_	_	_	_	_	_
+28	,	_	PUNCT	_	_	_	_	_	_
+29	dicker	_	ADJ	_	_	_	_	_	_
+30	Haselruten	_	NOUN	_	_	_	_	_	_
+31	auf	_	ADP	_	_	_	_	_	_
+32	der	_	DET	_	_	_	_	_	_
+33	Achsel	_	NOUN	_	_	_	_	_	_
+34	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-103
+# parte = ajuste
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Es las ein weißes und dann ein gelb und weiß gestreiftes aus und steckte eins in die rechte und eins in die linke Tasche.
+1	Es	_	PRON	_	_	_	_	_	_
+2	las	_	VERB	_	_	_	_	_	_
+3	ein	_	DET	_	_	_	_	_	_
+4	weißes	_	ADJ	_	_	_	_	_	_
+5	und	_	CCONJ	_	_	_	_	_	_
+6	dann	_	ADV	_	_	_	_	_	_
+7	ein	_	DET	_	_	_	_	_	_
+8	gelb	_	ADJ	_	_	_	_	_	_
+9	und	_	CCONJ	_	_	_	_	_	_
+10	weiß	_	ADJ	_	_	_	_	_	_
+11	gestreiftes	_	ADJ	_	_	_	_	_	_
+12	aus	_	ADP	_	_	_	_	_	_
+13	und	_	CCONJ	_	_	_	_	_	_
+14	steckte	_	VERB	_	_	_	_	_	_
+15	eins	_	PRON	_	_	_	_	_	_
+16	in	_	ADP	_	_	_	_	_	_
+17	die	_	DET	_	_	_	_	_	_
+18	rechte	_	ADJ	_	_	_	_	_	_
+19	und	_	CCONJ	_	_	_	_	_	_
+20	eins	_	PRON	_	_	_	_	_	_
+21	in	_	ADP	_	_	_	_	_	_
+22	die	_	DET	_	_	_	_	_	_
+23	linke	_	ADJ	_	_	_	_	_	_
+24	Tasche	_	NOUN	_	_	_	_	_	_
+25	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-104
+# parte = prueba
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Sebastian nickte und warf dabei einen Seitenblick auf Fräulein Rottenmeier, denn es wunderte ihn, was die Frage für einen Eindruck auf sie mache.
+1	Sebastian	_	PROPN	_	_	_	_	_	_
+2	nickte	_	VERB	_	_	_	_	_	_
+3	und	_	CCONJ	_	_	_	_	_	_
+4	warf	_	VERB	_	_	_	_	_	_
+5	dabei	_	ADV	_	_	_	_	_	_
+6	einen	_	DET	_	_	_	_	_	_
+7	Seitenblick	_	NOUN	_	_	_	_	_	_
+8	auf	_	ADP	_	_	_	_	_	_
+9	Fräulein	_	NOUN	_	_	_	_	_	_
+10	Rottenmeier	_	PROPN	_	_	_	_	_	_
+11	,	_	PUNCT	_	_	_	_	_	_
+12	denn	_	CCONJ	_	_	_	_	_	_
+13	es	_	PRON	_	_	_	_	_	_
+14	wunderte	_	VERB	_	_	_	_	_	_
+15	ihn	_	PRON	_	_	_	_	_	_
+16	,	_	PUNCT	_	_	_	_	_	_
+17	was	_	PRON	_	_	_	_	_	_
+18	die	_	DET	_	_	_	_	_	_
+19	Frage	_	NOUN	_	_	_	_	_	_
+20	für	_	ADP	_	_	_	_	_	_
+21	einen	_	DET	_	_	_	_	_	_
+22	Eindruck	_	NOUN	_	_	_	_	_	_
+23	auf	_	ADP	_	_	_	_	_	_
+24	sie	_	PRON	_	_	_	_	_	_
+25	mache	_	VERB	_	_	_	_	_	_
+26	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-105
+# parte = prueba
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Aber noch verging einige Zeit, bevor Heidi zu schluchzen aufhören konnte.
+1	Aber	_	CCONJ	_	_	_	_	_	_
+2	noch	_	ADV	_	_	_	_	_	_
+3	verging	_	VERB	_	_	_	_	_	_
+4	einige	_	DET	_	_	_	_	_	_
+5	Zeit	_	NOUN	_	_	_	_	_	_
+6	,	_	PUNCT	_	_	_	_	_	_
+7	bevor	_	SCONJ	_	_	_	_	_	_
+8	Heidi	_	PROPN	_	_	_	_	_	_
+9	zu	_	PART	_	_	_	_	_	_
+10	schluchzen	_	VERB	_	_	_	_	_	_
+11	aufhören	_	VERB	_	_	_	_	_	_
+12	konnte	_	AUX	_	_	_	_	_	_
+13	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-106
+# parte = ajuste
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Damit stand der Großvater auf und holte das Abendessen aus dem Schrank hervor, und Heidi rückte die Stühle zum Tisch.
+1	Damit	_	ADV	_	_	_	_	_	_
+2	stand	_	VERB	_	_	_	_	_	_
+3	der	_	DET	_	_	_	_	_	_
+4	Großvater	_	NOUN	_	_	_	_	_	_
+5	auf	_	ADP	_	_	_	_	_	_
+6	und	_	CCONJ	_	_	_	_	_	_
+7	holte	_	VERB	_	_	_	_	_	_
+8	das	_	DET	_	_	_	_	_	_
+9	Abendessen	_	NOUN	_	_	_	_	_	_
+10	aus	_	ADP	_	_	_	_	_	_
+11	dem	_	DET	_	_	_	_	_	_
+12	Schrank	_	NOUN	_	_	_	_	_	_
+13	hervor	_	ADV	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	und	_	CCONJ	_	_	_	_	_	_
+16	Heidi	_	PROPN	_	_	_	_	_	_
+17	rückte	_	VERB	_	_	_	_	_	_
+18	die	_	DET	_	_	_	_	_	_
+19	Stühle	_	NOUN	_	_	_	_	_	_
+20	zu	_	ADP	_	_	_	_	_	_
+21	dem	_	DET	_	_	_	_	_	_
+22	Tisch	_	NOUN	_	_	_	_	_	_
+23	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-107
+# parte = prueba
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Die Brigitte lief dem Heidi unter die Tür nach mit Rock und Hut, dass es seine Habe mitnehme.
+1	Die	_	DET	_	_	_	_	_	_
+2	Brigitte	_	PROPN	_	_	_	_	_	_
+3	lief	_	VERB	_	_	_	_	_	_
+4	dem	_	DET	_	_	_	_	_	_
+5	Heidi	_	PROPN	_	_	_	_	_	_
+6	unter	_	ADP	_	_	_	_	_	_
+7	die	_	DET	_	_	_	_	_	_
+8	Tür	_	NOUN	_	_	_	_	_	_
+9	nach	_	ADP	_	_	_	_	_	_
+10	mit	_	ADP	_	_	_	_	_	_
+11	Rock	_	NOUN	_	_	_	_	_	_
+12	und	_	CCONJ	_	_	_	_	_	_
+13	Hut	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	dass	_	SCONJ	_	_	_	_	_	_
+16	es	_	PRON	_	_	_	_	_	_
+17	seine	_	DET	_	_	_	_	_	_
+18	Habe	_	NOUN	_	_	_	_	_	_
+19	mitnehme	_	VERB	_	_	_	_	_	_
+20	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-108
+# parte = ajuste
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Gewiss hast du nicht recht mit all deinen Gedanken dem Herrn Kandidaten zugehört und seine Buchstaben angesehen."
+1	Gewiss	_	ADV	_	_	_	_	_	_
+2	hast	_	AUX	_	_	_	_	_	_
+3	du	_	PRON	_	_	_	_	_	_
+4	nicht	_	PART	_	_	_	_	_	_
+5	recht	_	ADV	_	_	_	_	_	_
+6	mit	_	ADP	_	_	_	_	_	_
+7	all	_	DET	_	_	_	_	_	_
+8	deinen	_	DET	_	_	_	_	_	_
+9	Gedanken	_	NOUN	_	_	_	_	_	_
+10	dem	_	DET	_	_	_	_	_	_
+11	Herrn	_	NOUN	_	_	_	_	_	_
+12	Kandidaten	_	NOUN	_	_	_	_	_	_
+13	zugehört	_	VERB	_	_	_	_	_	_
+14	und	_	CCONJ	_	_	_	_	_	_
+15	seine	_	DET	_	_	_	_	_	_
+16	Buchstaben	_	NOUN	_	_	_	_	_	_
+17	angesehen	_	VERB	_	_	_	_	_	_
+18	.	_	PUNCT	_	_	_	_	_	_
+19	"	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-109
+# parte = prueba
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Heidis Augen leuchteten vor Wonne.
+1	Heidis	_	PROPN	_	_	_	_	_	_
+2	Augen	_	NOUN	_	_	_	_	_	_
+3	leuchteten	_	VERB	_	_	_	_	_	_
+4	vor	_	ADP	_	_	_	_	_	_
+5	Wonne	_	NOUN	_	_	_	_	_	_
+6	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-110
+# parte = prueba
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Aber Heidi hielt ihn ein wenig am Rockschoß und sagte bittend: "Nur ein einziges Mal!"
+1	Aber	_	CCONJ	_	_	_	_	_	_
+2	Heidi	_	PROPN	_	_	_	_	_	_
+3	hielt	_	VERB	_	_	_	_	_	_
+4	ihn	_	PRON	_	_	_	_	_	_
+5	ein	_	DET	_	_	_	_	_	_
+6	wenig	_	DET	_	_	_	_	_	_
+7	an	_	ADP	_	_	_	_	_	_
+8	dem	_	DET	_	_	_	_	_	_
+9	Rockschoß	_	NOUN	_	_	_	_	_	_
+10	und	_	CCONJ	_	_	_	_	_	_
+11	sagte	_	VERB	_	_	_	_	_	_
+12	bittend	_	ADJ	_	_	_	_	_	_
+13	:	_	PUNCT	_	_	_	_	_	_
+14	"	_	PUNCT	_	_	_	_	_	_
+15	Nur	_	ADV	_	_	_	_	_	_
+16	ein	_	DET	_	_	_	_	_	_
+17	einziges	_	ADJ	_	_	_	_	_	_
+18	Mal	_	NOUN	_	_	_	_	_	_
+19	!	_	PUNCT	_	_	_	_	_	_
+20	"	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-111
+# parte = ajuste
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Sein Heil und Gnaden Die nehmen nicht Schaden, Heilen im Herzen, Die tödlichen Schmerzen, Halten uns zeitlich und ewig gesund.
+1	Sein	_	DET	_	_	_	_	_	_
+2	Heil	_	NOUN	_	_	_	_	_	_
+3	und	_	CCONJ	_	_	_	_	_	_
+4	Gnaden	_	NOUN	_	_	_	_	_	_
+5	Die	_	PRON	_	_	_	_	_	_
+6	nehmen	_	VERB	_	_	_	_	_	_
+7	nicht	_	PART	_	_	_	_	_	_
+8	Schaden	_	NOUN	_	_	_	_	_	_
+9	,	_	PUNCT	_	_	_	_	_	_
+10	Heilen	_	VERB	_	_	_	_	_	_
+11	in	_	ADP	_	_	_	_	_	_
+12	dem	_	DET	_	_	_	_	_	_
+13	Herzen	_	NOUN	_	_	_	_	_	_
+14	,	_	PUNCT	_	_	_	_	_	_
+15	Die	_	DET	_	_	_	_	_	_
+16	tödlichen	_	ADJ	_	_	_	_	_	_
+17	Schmerzen	_	NOUN	_	_	_	_	_	_
+18	,	_	PUNCT	_	_	_	_	_	_
+19	Halten	_	VERB	_	_	_	_	_	_
+20	uns	_	PRON	_	_	_	_	_	_
+21	zeitlich	_	ADJ	_	_	_	_	_	_
+22	und	_	CCONJ	_	_	_	_	_	_
+23	ewig	_	ADJ	_	_	_	_	_	_
+24	gesund	_	ADJ	_	_	_	_	_	_
+25	.	_	PUNCT	_	_	_	_	_	_
+
+# sent_id = deu-lit-112
+# parte = prueba
+# fuente = Spyri, Heidis Lehr- und Wanderjahre (Proyecto Gutenberg n.º 7500)
+# text = Da--unglaublich--da stand mitten im Studierzimmer ein zerlumpter Orgelspieler und drehte sein Instrument mit größter Emsigkeit.
+1	Da	_	ADV	_	_	_	_	_	_
+2	--	_	PUNCT	_	_	_	_	_	_
+3	unglaublich	_	ADJ	_	_	_	_	_	_
+4	--	_	PUNCT	_	_	_	_	_	_
+5	da	_	ADV	_	_	_	_	_	_
+6	stand	_	VERB	_	_	_	_	_	_
+7	mitten	_	ADV	_	_	_	_	_	_
+8	in	_	ADP	_	_	_	_	_	_
+9	dem	_	DET	_	_	_	_	_	_
+10	Studierzimmer	_	NOUN	_	_	_	_	_	_
+11	ein	_	DET	_	_	_	_	_	_
+12	zerlumpter	_	ADJ	_	_	_	_	_	_
+13	Orgelspieler	_	NOUN	_	_	_	_	_	_
+14	und	_	CCONJ	_	_	_	_	_	_
+15	drehte	_	VERB	_	_	_	_	_	_
+16	sein	_	DET	_	_	_	_	_	_
+17	Instrument	_	NOUN	_	_	_	_	_	_
+18	mit	_	ADP	_	_	_	_	_	_
+19	größter	_	ADJ	_	_	_	_	_	_
+20	Emsigkeit	_	NOUN	_	_	_	_	_	_
+21	.	_	PUNCT	_	_	_	_	_	_
+

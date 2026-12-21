@@ -39,7 +39,9 @@ como `phone-directory/`).
   **Es una ayuda, no una garantía:** las listas son cortas y de palabras sueltas, así que pueden marcar de más y,
   sobre todo, no marcar de menos. Que no salga ninguna marca no quiere decir que el texto esté limpio.
   **Cuesta:** unos 5 ms por texto (20.000 páginas con descripción: 90 s con revisión y 2,7 s con `--sin-revision`). Un
-  perfil sin titular ni descripción no se revisa. Para lotes grandes, `--sin-revision` y revisar después solo lo que
+  perfil sin titular ni descripción no se revisa. El modo biografía aplica solo sus temas (sin repetir los insultos ni los datos
+  personales del modo normal): en tres biografías de prueba bajó de 2,9 a 2,5 ms por texto con las mismas marcas; la cifra de
+  5 ms es la del lote de 20.000 páginas y no se midió de nuevo. Para lotes grandes, `--sin-revision` y revisar después solo lo que
   importe (por ejemplo, los candidatos del cruce).
 - **Una publicación no es un perfil.** Si la dirección es de una publicación (`…/status/123`, `…/posts/…`,
   `/usuario/p/…`, `…/video/…`, `/pin/…`, `/watch`, un enlace `youtu.be/…`), no se guarda **ningún texto** de la página:

@@ -3,7 +3,7 @@ from functools import lru_cache
 
 from nucleo.rutas import CATALOGO, cargar_yaml
 
-from .autores import _parecido, _tokens, reconoce_autor
+from .autores import palabras_del_nombre, parecido_con_referencias, reconoce_autor
 
 
 def sugerencias_por_gutenberg(manifiesto):
@@ -39,8 +39,8 @@ def obra_base(autor, de):
     exactas = [i for i, o in enumerate(obras) if o["titulo"] == de and not o.get("de")]
     if exactas:
         return exactas[0]
-    palabras = set(_tokens(de))
-    contienen = [i for i, o in enumerate(obras) if not o.get("de") and palabras and palabras <= set(_tokens(o["titulo"]))]
+    palabras = set(palabras_del_nombre(de))
+    contienen = [i for i, o in enumerate(obras) if not o.get("de") and palabras and palabras <= set(palabras_del_nombre(o["titulo"]))]
     return contienen[0] if len(contienen) == 1 else None
 
 
@@ -48,7 +48,7 @@ def obras_del_libro(libro, autor, titulos_originales=None):
     """Para cada obra del autor (en orden de variante), True si el título del libro se parece a su título en
     español, al original (datos/estaticos/catalogo/titulos-originales.yaml) o, en un tema «de» otra obra, al de esa obra."""
     originales = cargar_titulos_originales() if titulos_originales is None else titulos_originales
-    titulo = _tokens(libro.get("title", ""))
+    titulo = palabras_del_nombre(libro.get("title", ""))
     propios = originales.get(autor["id"], {})
     salida = []
     for obra in autor.get("obras", []):
@@ -56,7 +56,7 @@ def obras_del_libro(libro, autor, titulos_originales=None):
         if obra.get("de"):  # tema sacado de otra obra: también cuenta el título de esa obra y sus títulos originales
             base = obra_base(autor, obra["de"])
             refs += [obra["de"]] + (propios.get(autor["obras"][base]["id"], []) if base is not None else [])
-        salida.append(_parecido(refs, titulo))
+        salida.append(parecido_con_referencias(refs, titulo))
     return salida
 
 

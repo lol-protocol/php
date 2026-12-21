@@ -2,13 +2,13 @@
 import math
 
 from nucleo.escena import ANCHO
-from ..geometria import _suelo, _x
+from ..geometria import suelo_bajo, x_al_azar
 
 
 def _calavera(esc, rng, p, altura):
     """Calavera de vanitas: cráneo, cuencas, nariz y mandíbula."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.circulo(x, y - 40, 24, p["sol"])
     esc.poligono([(x - 14, y - 26), (x - 14, y - 6), (x + 14, y - 6), (x + 14, y - 26)], p["sol"])
     for dx in (-9, 9):
@@ -20,8 +20,8 @@ def _calavera(esc, rng, p, altura):
 
 def _reloj_arena(esc, rng, p, altura):
     """Reloj de arena entre dos bases."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     for yy in (y - 3, y - 76):
         esc.poligono([(x - 18, yy), (x - 18, yy - 5), (x + 18, yy - 5), (x + 18, yy)], p["figura"])
     esc.poligono([(x - 14, y - 8), (x + 14, y - 8), (x + 2, y - 40), (x + 14, y - 71), (x - 14, y - 71), (x - 2, y - 40)], p["sol"])
@@ -32,8 +32,8 @@ def _reloj_arena(esc, rng, p, altura):
 
 def _concha(esc, rng, p, altura):
     """Concha de vieira, símbolo barroco, con sus costillas."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     pts = [(x, y)]
     for k in range(0, 13):
         a = math.radians(200 + k * 11.67)
@@ -47,8 +47,8 @@ def _concha(esc, rng, p, altura):
 
 def _laud(esc, rng, p, altura):
     """Laúd: caja ovalada, mástil largo, clavijero doblado y roseta."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.circulo(x, y - 24, 22, p["figura"])
     esc.circulo(x, y - 14, 20, p["figura"])
     esc.poligono([(x - 4, y - 40), (x - 3, y - 108), (x + 3, y - 108), (x + 4, y - 40)], p["figura"])
@@ -71,8 +71,8 @@ def _cortina(esc, rng, p, altura):
 
 def _columna(esc, rng, p, altura):
     """Columna salomónica: fuste helicoidal con capitel y basa."""
-    x = _x(rng)
-    y = _suelo(altura, x)
+    x = x_al_azar(rng)
+    y = suelo_bajo(altura, x)
     esc.poligono([(x - 14, y), (x - 14, y - 8), (x + 14, y - 8), (x + 14, y)], p["figura"])
     esc.poligono([(x - 9, y - 8), (x - 9, y - 104), (x + 9, y - 104), (x + 9, y - 8)], p["figura"])
     for k in range(9):
