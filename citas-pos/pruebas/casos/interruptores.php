@@ -19,8 +19,9 @@ function interruptoresDePrueba(array $estado): string
     mkdir($dir . '/var', 0775, true);
     $origen = RAIZ . '/../interruptores';
     copy($origen . '/catalogo.json', $dir . '/catalogo.json');
-    foreach (['Interruptores.php', 'Excepciones.php', 'RegistroJsonl.php'] as $archivo) {
-        copy($origen . '/src/' . $archivo, $dir . '/src/' . $archivo);
+    // Todo el código de interruptores: la clase carga sus módulos hermanos, así que no se listan a mano.
+    foreach (glob($origen . '/src/*.php') ?: [] as $archivo) {
+        copy($archivo, $dir . '/src/' . basename($archivo));
     }
     file_put_contents($dir . '/var/estado.json', json_encode($estado));
     return $dir;
