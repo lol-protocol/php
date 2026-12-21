@@ -179,6 +179,22 @@ La idea: tomar los primeros pasajes de la búsqueda, sacar de ellos las palabras
 
 Con ruido, la única configuración que no baja es la más tímida (un pasaje, tres palabras, peso 0,2), y su ganancia (+8 de 1.800 preguntas en capítulo 1°) está dentro del ruido de la medición. Más realimentación empeora, y empeora más cuanto más pesa. Una razón probable: el primer resultado equivocado arrastra palabras del capítulo equivocado, y entonces la segunda búsqueda lo refuerza. **No se cambió el código.** Una advertencia: las preguntas generadas salen de una sola oración, así que la realimentación no tiene vocabulario nuevo que encontrar; con preguntas escritas por una persona, que suelen traer menos palabras del pasaje, podría comportarse distinto, y eso no se midió.
 
+## Voto del capítulo: el mejor pasaje, no la suma
+
+En el primer paso del libro largo, cada capítulo recibía la **suma** del puntaje de sus pasajes entre los 5 primeros. Eso favorece al capítulo que reúne varios pasajes mediocres sobre el que tiene uno solo muy bueno. Se probó, sobre los mismos 6 libros y 1.800 preguntas con respuesta (con 2 palabras de ruido):
+
+| Voto | cap 1° | cap 3° | clave |
+|---|---|---|---|
+| suma de los 5 primeros (antes) | 80 % | 95 % | 78 % |
+| suma de los 3 primeros | 82 % | 94 % | 80 % |
+| suma de los 10 primeros | 78 % | 94 % | 77 % |
+| suma de los 10 primeros que llegan a la mitad del mejor | 81 % | 94 % | 79 % |
+| suma de los que llegan al 70 % del mejor (de 5) | 84 % | 92 % | 82 % |
+| puntaje dividido por el rango, de 10 | 84 % | 95 % | 83 % |
+| **máximo por capítulo, de 5 (ahora)** | **84 %** | **95 %** | **83 %** |
+
+Con el máximo da igual cuántos pasajes voten (3, 5, 10 o 30): el capítulo de la primera cita es siempre el del mejor pasaje, y solo cambia el orden de los siguientes (capítulo 3° baja a 94 % con 3). Sin ruido, de 88 a 90 % en capítulo 1°; en chino (300 preguntas con ruido), de 56 a 70 %. El umbral para callar no cambia (mira el coseno antes de votar), y el port a Java hace lo mismo (`vectores-largo.tsv` regenerado: los puntajes de las citas cambian porque ahora son los del mejor pasaje, no la suma).
+
 ## Qué sigue
 
-Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura y la proximidad ya están; queda el voto del capítulo (la realimentación de pseudo-relevancia ya se probó y no ayuda) (el umbral relativo para callar ya se probó y no ayuda; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.
+Con las preguntas generadas ya se pueden probar cambios de ranking. La cobertura, la proximidad y el voto por el mejor pasaje ya están (la realimentación de pseudo-relevancia ya se probó y no ayuda; tampoco el umbral relativo para callar ya se probó y no ayuda; callar cuando el libro conoce menos del 40 % de las palabras de la pregunta sí: ver arriba). En orden de lo que más se espera ganar: (1) BM25 (el peso por capítulo ya se probó y no ayudó); (2) el chino de *紅樓夢*, cuya edición parte encabezados a mitad de oración. Más libros y más preguntas, de otras personas, mejorarían la medición.

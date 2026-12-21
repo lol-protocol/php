@@ -42,3 +42,7 @@
 - ✅ `src/Busqueda/Indice.php` y `java/src/chatlibros/Indice.java` · `reordenarPorProximidad`: el puntaje sube si las palabras de la pregunta están juntas en el pasaje (peso 3; apagada en chino y japonés, donde empeora). Capítulo 1° de 75 a 80 % con ruido y de 85 a 88 % sin él.
 - ✅ `pruebas/datos/vectores-largo.tsv` · regenerado: el port a Java da las mismas citas y puntajes. Pruebas nuevas en `pruebas/secciones/17-cobertura.php` y `PruebasLargo.proximidad`.
 - ✅ `README.md` · «Libros largos» describe la cobertura y la proximidad; `00-CONTEXTO_IA.md` y `docs/medicion.md`, igual.
+
+## Voto del capítulo
+- ✅ `src/Busqueda/BuscadorDePasajes.php` y `java/src/chatlibros/BuscadorDePasajes.java` · el capítulo se elige por su mejor pasaje entre los 5 primeros, no por la suma. Capítulo 1° de 80 a 84 % con ruido, de 88 a 90 % sin él, de 56 a 70 % en chino.
+- ✅ `pruebas/datos/vectores-largo.tsv` · regenerado; prueba nueva en `pruebas/secciones/17-cobertura.php` (con la suma, la prueba falla).
