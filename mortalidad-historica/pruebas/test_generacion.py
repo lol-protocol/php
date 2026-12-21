@@ -49,7 +49,7 @@ class GeneracionTest(unittest.TestCase):
 
 class HuellaTest(unittest.TestCase):
     def test_valor_conocido(self):
-        # FNV-1a de 32 bits de «|||»; el port a JS (js/mortalidad.test.js) da lo mismo con su propia implementación.
+        # FNV-1a de 32 bits de «|||»; el port a JS (js/generales.test.js) da lo mismo con su propia implementación.
         self.assertEqual(textos.huella("", "", "", ""), "13fe3a3b")
         self.assertEqual(len(textos.huella("tisis", "spa", "tuberculosis", "alta")), 8)
 

@@ -11,7 +11,7 @@
 6. Probar en Python 3.10 y en Ubuntu 26.04 (solo se probó 3.11 a 3.13 y PHP 8.1, 8.3 y 8.4).
 
 ## 🟢 Baja
-7. Seguir partiendo lo que pasa de cien líneas (en PHP, `Modelo.php`, `Perfiles.php`, `Series.php`, `Catalogos.php` y `Mortalidad.php`; las pruebas `test_datos_esperanza.py`, `test_plausibilidad.py` y `js/mortalidad.test.js`).
+7. Lo que sigue pasando de cien líneas: `php/src/Mortalidad.php` (la fachada: casi todo son los docblocks de la API pública) y unas pruebas de 102 a 106 líneas (`test_plausibilidad.py`, `test_preparar_datos.py` y `test_consultas_series.py`).
 8. Borrar desde GitHub las ramas remotas ya fusionadas `ccr-dc97356a-ngq3gb-*`.
 
 ## ⛔ No se hace

@@ -1,6 +1,6 @@
 """Funciones de texto del glosario: comparar términos, resumir códigos CIE-10, huella de un término y escritura de un idioma.
 
-Solo biblioteca estándar y sin depender de comun.py. `normalizar` y `huella` tienen su copia en js/mortalidad/texto.js (y `normalizar`, en php/src/Catalogos.php); `cie10_compacto`, en js/vista/causas.js.
+Solo biblioteca estándar y sin depender de comun.py. `normalizar` y `huella` tienen su copia en js/mortalidad/texto.js (y `normalizar`, en php/src/Causas.php); `cie10_compacto`, en js/vista/causas.js.
 """
 import unicodedata
 
