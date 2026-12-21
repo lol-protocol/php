@@ -7,6 +7,7 @@ namespace PortadasSvg\Libro\Lectura;
 use PortadasSvg\Apoyo\Nombres;
 use PortadasSvg\Libro\Campos;
 use PortadasSvg\Libro\Formato;
+use PortadasSvg\Libro\Libro;
 
 /**
  * El formato de un libro: las medidas de corte (por nombre o por `ancho_mm` y `alto_mm`), el sangrado, las solapas y el lomo (de `lomo_mm` o de las páginas y el grosor de la hoja).
@@ -69,5 +70,16 @@ final class LectorDeFormato
         }
 
         return $lomo;
+    }
+
+    /** El sentido en que se gira el texto del lomo (ver `Libro::LOMO_DIRECCIONES`); `arriba-abajo` si no se da. */
+    public static function lomoDireccion(Campos $campos): string
+    {
+        $direccion = LectorDeTextos::texto($campos, 'lomo_direccion', 'arriba-abajo');
+        if (!in_array($direccion, Libro::LOMO_DIRECCIONES, true)) {
+            throw $campos->error("'lomo_direccion' debe ser " . implode(' o ', Libro::LOMO_DIRECCIONES) . '.');
+        }
+
+        return $direccion;
     }
 }

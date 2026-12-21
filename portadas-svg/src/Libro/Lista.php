@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Libro;
 
+use PortadasSvg\Libro\Lectura\ArchivoDeLibro;
 use PortadasSvg\Libro\Lista\ArchivoCsv;
 use PortadasSvg\Libro\Lista\ColumnasDeLista;
 use PortadasSvg\Libro\Lista\FilaDeLista;
@@ -48,7 +49,7 @@ final class Lista
                 if (isset($ids[$id])) {
                     throw new \InvalidArgumentException("el id '$id' ya lo usa la fila {$ids[$id]}; da una columna 'id' distinta.");
                 }
-                $libro = Libro::desdeArray($id, Libro::rutasDesde(dirname($ruta), $datos));
+                $libro = Libro::desdeArray($id, ArchivoDeLibro::rutasDesde(dirname($ruta), $datos));
                 // El id se reserva cuando el libro es bueno: una fila con errores no le quita el nombre a otra.
                 $ids[$id] = $numero;
                 $libros[] = $libro;
