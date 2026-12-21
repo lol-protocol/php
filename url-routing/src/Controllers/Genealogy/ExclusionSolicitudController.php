@@ -8,9 +8,9 @@ use App\Controllers\BaseController;
 use App\Controllers\Genealogy\ExclusionSolicitud\Avisos;
 use App\Repositories\Genealogy\ExclusionRepository;
 use App\Support\Nucleo\Config;
+use App\Support\Nucleo\Logger;
 use App\Support\Nucleo\ServiceLocator;
 use App\Support\Seguridad\RateLimiter;
-use App\Support\Web\ErrorPage;
 
 /**
  * /q/{id}/ — anyone can ask for a persona not to be shown: the person, a direct relative if they died, or a proxy.
@@ -85,13 +85,17 @@ class ExclusionSolicitudController extends BaseController
             return $this->demasiados('Enviaste varias solicitudes en esta hora. Prueba más tarde.', $limitador->retryAfter());
         }
         $repo = new ExclusionRepository($this->db());
-        if ($repo->pendientesEnTotal() >= Config::getInt('EXCLUSION_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
+        $tope = Config::getInt('EXCLUSION_MAX_PENDIENTES', self::MAX_PENDIENTES);
+        if ($repo->pendientesEnTotal() >= $tope) {
+            // Without this line nobody would know the form closed: the people it turns away only see a 429.
+            Logger::getInstance()->warning('Formulario de exclusión cerrado: la cola llegó a su tope', ['tope' => $tope]);
             return $this->demasiados('Hay muchas solicitudes por revisar. Prueba más tarde.', 3600);
         }
 
         $persona = (int)$id;
-        if ($repo->personaExiste($persona) && !$repo->abiertaPara($persona)) {
-            $repo->solicitar(bin2hex(random_bytes(16)), $persona, $valores['solicitante'], $valores['motivo'], self::ACTOR);
+        // Whether she already has a request open is decided by the unique index, not by a read first: two sends at once
+        // cannot both get in. Either way the answer is the same.
+        if ($repo->personaExiste($persona) && $repo->solicitarSiLibre(bin2hex(random_bytes(16)), $persona, $valores['solicitante'], $valores['motivo'], self::ACTOR)) {
             // That a request arrived, and nothing of it: not the persona, who asked nor why.
             log_info('exclusión solicitada');
         }
