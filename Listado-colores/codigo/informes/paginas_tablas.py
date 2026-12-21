@@ -3,6 +3,7 @@ from constantes import (
     AMBITOS, BASE_MISTICO, BASE_PSICOLOGICO, CONCEPTOS, ORIGEN_IA, RASGOS_FLEXION, TIPOS_REFERENCIA, VERIFICACION,
 )
 from validadores import hex_de_concepto, ids_de
+from md import exportables
 
 
 def etiqueta_base(base, referencias, etiquetas, prefijo):
@@ -95,5 +96,4 @@ def tabla_lexico(codigo, lexico, anotada, completa):
     return "\n".join(lineas)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado
