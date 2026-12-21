@@ -221,7 +221,10 @@ if ($listo) {
     }
     $r = pedir($base, 'POST', [], ['accion' => 'entrar', 'usuario' => 'luis', 'clave' => 'clave-de-luis-456']);
     $p = pedir($base, 'GET', $r['cookies']);
-    comprobar('tras cinco fallos, el aviso dice que hay que esperar', str_contains(aviso($p['cuerpo']), 'Demasiados intentos'));
+    comprobar('tras cinco fallos, el aviso es el mismo que con una clave mala (no revela el bloqueo)', aviso($p['cuerpo']) === 'Usuario o clave incorrectos.');
+    $r = pedir($base, 'POST', [], ['accion' => 'entrar', 'usuario' => 'fantasma-sin-cuenta', 'clave' => 'mala-clave-larga']);
+    $pf = pedir($base, 'GET', $r['cookies']);
+    comprobar('un usuario que no existe recibe exactamente el mismo aviso', aviso($pf['cuerpo']) === aviso($p['cuerpo']));
     comprobar('y no entra ni con la clave buena', !str_contains($p['cuerpo'], 'luis · lector'));
 
     // 9. Cerrar sesión: el panel vuelve al formulario y la sesión anterior ya no sirve.

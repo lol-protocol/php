@@ -35,8 +35,8 @@ Estado que usa el sitio:
 ## Probar
 
 ```bash
-php pruebas/ejecutar.php            # 161 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
-php pruebas/panel.php               # 49 pruebas: el panel en vivo, con php -S
+php pruebas/ejecutar.php            # 164 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
+php pruebas/panel.php               # 50 pruebas: el panel en vivo, con php -S
 php bin/generar.php --comprobar     # FUNCIONES.md al día
 ```
 
@@ -110,7 +110,7 @@ La aplicación de genealogía y POS vive en otro repositorio que no se comparte:
 - **Apagado de emergencia** es la escena `emergencia`: apaga todo lo de producto, interno, datos, visual y contenido, salvo la protección de personas vivas, el filtro de contenido y los pedidos de retiro.
 - **Deshacer:** se recuerda lo que cambió la **última** escena (`var/ultima-escena.json`) y «Deshacer la última escena» lo restaura. Solo la última. Deshacer **respeta lo posterior**: restaura solo lo que sigue como lo dejó la escena; lo que alguien cambió a mano después no se toca, y el panel dice cuántos se saltó.
 - **Aplicar es atómico:** `Interruptores::aplicar()` valida el **estado final** completo y, si rompería algo (una función encendida sin lo que necesita, o sin su mínimo de opciones), no cambia nada. Por eso una escena puede apagar una cadena de dependencias de golpe, cosa que uno por uno no se podría. Cada cambio queda en el registro con su motivo (`escena:silencio`).
-- **Cambios programados** (clase `Programados`, `var/programados.json`): encender o apagar una ref, o aplicar una escena, a una hora **UTC**. Se programan desde el panel (escenas) o con `php bin/programados.php agendar …`. Nada se ejecuta solo: `php bin/programados.php ejecutar` aplica lo vencido y va en un cron, cada minuto. Cada cambio pasa a `hecho`, `error` (con el motivo; un error no se reintenta) o `cancelado`.
+- **Cambios programados** (clase `Programados`, `var/programados.json`): encender o apagar una ref, o aplicar una escena, a una hora **UTC** (una fecha sin zona, en la terminal, cuenta como UTC). Se programan desde el panel (escenas) o con `php bin/programados.php agendar …`. Nada se ejecuta solo: `php bin/programados.php ejecutar` aplica lo vencido y va en un cron, cada minuto. Cada cambio pasa a `hecho`, `error` (con el motivo; un error no se reintenta) o `cancelado`.
 
 ## Registros
 
@@ -137,7 +137,7 @@ Sin usuarios, el panel no entra y lo dice. Dos roles:
 Seguridad del acceso:
 
 - La clave se guarda con `password_hash`; el archivo no contiene la clave en claro.
-- **Bloqueo por usuario y origen.** Tras 5 claves incorrectas seguidas desde una misma IP, esa IP queda bloqueada 15 minutos para ese usuario. Otra red sigue pudiendo entrar, así que quien falla desde su propia red no bloquea a la persona real. Los fallos cuentan solo dentro de una ventana de 15 minutos.
+- **Bloqueo por usuario y origen.** Tras 5 claves incorrectas seguidas desde una misma IP, esa IP queda bloqueada 15 minutos para ese usuario. Otra red sigue pudiendo entrar, así que quien falla desde su propia red no bloquea a la persona real. Los fallos cuentan solo dentro de una ventana de 15 minutos. Un origen bloqueado recibe el mismo mensaje («Usuario o clave incorrectos.») y tarda lo mismo que con una clave mala, para que no se sepa qué usuarios existen; el bloqueo solo se ve en el registro de accesos (evento `bloqueado`).
 - Un usuario que no existe responde igual que uno que sí existe (mismo tiempo, mismo mensaje).
 - **Sesión vigente en cada petición.** La sesión caduca tras `INTERRUPTORES_CADUCIDAD` segundos sin actividad (1800 por defecto). Si borras a alguien, su sesión abierta se cierra en su siguiente acción; si le bajas el rol, el cambio se aplica en la siguiente acción, sin volver a entrar.
 - Cada acción lleva un token CSRF, también cerrar sesión. Las cookies son `HttpOnly` y `SameSite=Strict`; la página envía `Content-Security-Policy` sin scripts.

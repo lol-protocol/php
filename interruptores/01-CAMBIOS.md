@@ -16,3 +16,9 @@ Todo es de la carpeta `interruptores/`.
 - ✅ `README.md` · «Estructura» nombra los tres documentos y las pruebas pasan a 161.
 - ➖ Sin hacer: D1 y D3 (faltan los pasos de Windows y cómo se despliega el panel).
 - 🧪 161 pruebas con `umask` 022 y 000, 49 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
+
+## 🔍 Revisión de errores
+- ✅ B1 · `panel/index.php`, `src/Usuarios.php` · entrar al panel revelaba qué usuarios existen: un origen bloqueado veía «Demasiados intentos…» (un nombre inexistente nunca) y respondía en 0,3 ms contra 52 ms. Ahora el bloqueo da el mismo mensaje que una clave mala, hace el mismo `password_verify` y espera lo mismo; solo queda en el registro de accesos. Pruebas del panel: el aviso es idéntico para un usuario bloqueado y para uno inexistente.
+- ✅ B2 · `bin/programados.php` · `agendar` con una fecha sin zona usaba la zona horaria del servidor (con America/Bogota, `…T03:00:00` quedaba a las 08:00 UTC). Ahora cuenta como UTC; con zona explícita se respeta. Tres pruebas nuevas (164).
+- ➖ Sin cambios, a propósito: un cambio programado muy vencido se ejecuta igual, y un estado ya inconsistente rechaza cualquier escena.
+- 🧪 164 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
