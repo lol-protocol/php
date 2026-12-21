@@ -57,6 +57,7 @@ final class ExclusionRepository extends Repository
      * (\PDOException) and writes nothing.
      *
      * @throws \InvalidArgumentException before writing anything, when an argument is not valid
+     * @throws \PDOException when the base refuses it: a repeated id, or the persona already has a request open (018)
      */
     public function solicitar(string $id, int $persona, string $solicitante, string $motivo, string $actor, ?int $ahora = null): void
     {

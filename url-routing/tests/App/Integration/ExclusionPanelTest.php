@@ -37,6 +37,13 @@ class ExclusionPanelTest extends TestCase
         $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [self::PERSONA - 900_000_000, self::PERSONA]);
     }
 
+    /** Each test starts with an empty queue: the index of migration 018 allows one open request per persona, and they all use the same one. */
+    protected function setUp(): void
+    {
+        $this->db()->execute('DELETE FROM exclusion_evento');
+        $this->db()->execute('DELETE FROM exclusion');
+    }
+
     public static function tearDownAfterClass(): void
     {
         exec('rm -rf ' . escapeshellarg(self::$dir));
@@ -80,9 +87,9 @@ class ExclusionPanelTest extends TestCase
         return new ExclusionRepository($this->db());
     }
 
-    private function pedirUna(string $id): void
+    private function pedirUna(string $id, int $persona = self::PERSONA): void
     {
-        $this->repo()->solicitar($id, self::PERSONA, 'familiar_fallecido', 'asociacion_con_familiar', 'quien-pide');
+        $this->repo()->solicitar($id, $persona, 'familiar_fallecido', 'asociacion_con_familiar', 'quien-pide');
     }
 
     /** @return array{string, string} [sessionId, csrfToken] from the panel, as who has $secreto */
@@ -161,7 +168,7 @@ class ExclusionPanelTest extends TestCase
         $this->assertStringContainsString('Rosa', $this->paginaDeLaPersona());
         [$sid, $token] = $this->formulario(self::REVISOR);
 
-        $this->pedirUna('s-vigor');
+        $this->pedirUna('s-vigor', self::PERSONA + 1); // another persona: only one request may be open for each
         $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'verificar', 'exclusion' => 's-vigor', 'prueba' => 'Cédula.'], $sid, self::REVISOR);
         $enVigor = $this->pedir(self::PANEL, secreto: self::REVISOR)[1];
         $this->assertStringContainsString('<h2>En vigor (1)</h2>', $enVigor);
@@ -240,6 +247,7 @@ class ExclusionPanelTest extends TestCase
 
     public function testTheReviewersSessionKeepsThemInAndIsNotTheOwners(): void
     {
+        $this->pedirUna('s-sesion');
         [$sid] = $this->formulario(self::REVISOR);
 
         // With the session and no header: still the reviewer.
@@ -248,5 +256,25 @@ class ExclusionPanelTest extends TestCase
         $this->assertSame(401, $this->pedir('/0/3/', sid: $sid)[0]);
         // And rotating the reviewer's secret closes it.
         $this->assertSame(401, $this->pedir(self::PANEL, sid: $sid, env: ['REVISOR_TOKEN' => 'otro-token-del-revisor-0123456789'])[0]);
+    }
+
+    public function testAWrongCredentialLeavesALineButNeverTheCredentialAndAskingWithoutOneDoesNot(): void
+    {
+        $log = static fn(): string => (string)@file_get_contents(self::$dir . '/app.log');
+        $linea = 'Credencial rechazada en una página privada';
+        $antes = substr_count($log(), $linea);
+
+        $this->assertSame(401, $this->pedir(self::PANEL)[0], 'the first ask of a browser, with no credential');
+        $this->assertSame($antes, substr_count($log(), $linea), 'it is not a failed attempt');
+
+        $mala = 'intento-fallido-con-este-texto-0123';
+        $this->assertSame(401, $this->pedir(self::PANEL, secreto: $mala)[0]);
+        $this->assertSame($antes + 1, substr_count($log(), $linea));
+        $this->assertStringNotContainsString($mala, $log(), 'never the credential');
+
+        $this->assertSame(401, $this->pedir('/0/3/', secreto: $mala)[0], 'the owner\'s pages too');
+        $this->assertSame($antes + 2, substr_count($log(), $linea));
+        $this->assertSame(200, $this->pedir(self::PANEL, secreto: self::REVISOR)[0]);
+        $this->assertSame($antes + 2, substr_count($log(), $linea), 'a right one leaves nothing');
     }
 }

@@ -234,4 +234,19 @@ class ExclusionSolicitudTest extends TestCase
         $this->assertTrue($this->repo()->verificar($id, 'acta vista', 'revisor'));
         $this->assertStringNotContainsString('Rosa', $this->pedir('/' . self::PERSONA . '/')[1], 'now it is hidden');
     }
+
+    public function testWhenTheQueueIsFullTheLogSaysSoWithoutNamingAnyone(): void
+    {
+        $linea = 'Formulario de exclusión cerrado';
+        $log = static fn(): string => (string)@file_get_contents(self::$dir . '/app.log');
+        $antes = substr_count($log(), $linea);
+        $this->repo()->solicitar('s-una', self::OTRA, 'persona', 'seguridad', 'quien-pide');
+        [$sid, $token] = $this->formulario('/q/' . self::PERSONA . '/');
+
+        $this->assertSame(303, $this->pedir('/q/' . self::PERSONA . '/', 'POST', $this->valido($token), $sid, ['EXCLUSION_MAX_PENDIENTES' => '5'])[0]);
+        $this->assertSame($antes, substr_count($log(), $linea), 'not while there is room');
+        $this->assertSame(429, $this->pedir('/q/' . self::NO_EXISTE . '/', 'POST', $this->valido($token), $sid, ['EXCLUSION_MAX_PENDIENTES' => '1'])[0]);
+        $this->assertSame($antes + 1, substr_count($log(), $linea));
+        $this->assertStringNotContainsString((string)self::NO_EXISTE, $log());
+    }
 }
