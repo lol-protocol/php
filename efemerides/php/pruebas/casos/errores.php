@@ -22,6 +22,7 @@ function comprobarCasosDeError(): void
     Comprobador::lanza(fn () => Efemerides::signoDeLongitud(10.0, 'sideral', NAN), 'sideral con jdUT NaN');
     Comprobador::lanza(fn () => Efemerides::signoDeLongitud(NAN), 'longitud NaN');
     Comprobador::lanza(fn () => Efemerides::incertidumbre('pluton', 2451545.0), 'cuerpo desconocido');
+    Comprobador::lanza(fn () => Efemerides::incertidumbre('constructor', 2451545.0), 'cuerpo desconocido');
     Comprobador::lanza(fn () => Efemerides::incertidumbre('sol', NAN), 'incertidumbre con jd NaN');
     Comprobador::lanza(fn () => Efemerides::deltaT(NAN), 'deltaT NaN');
     Comprobador::lanza(fn () => Efemerides::deltaT(INF), 'deltaT infinito');
