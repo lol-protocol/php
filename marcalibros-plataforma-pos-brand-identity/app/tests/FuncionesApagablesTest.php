@@ -54,8 +54,9 @@ final class FuncionesApagablesTest extends AppTestCase
             $crudo = json_encode($catalogo(json_decode($crudo, true)), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         }
         file_put_contents($dir . '/catalogo.json', $crudo);
-        foreach (['Interruptores.php', 'Excepciones.php', 'RegistroJsonl.php'] as $archivo) {
-            copy($this->interruptoresReales() . '/src/' . $archivo, $dir . '/src/' . $archivo);
+        // Todo el código de interruptores: la clase carga sus módulos hermanos, así que no se listan a mano.
+        foreach (glob($this->interruptoresReales() . '/src/*.php') ?: [] as $archivo) {
+            copy($archivo, $dir . '/src/' . basename($archivo));
         }
         file_put_contents($dir . '/var/estado.json', json_encode($estado, JSON_THROW_ON_ERROR));
         return FuncionesApagables::fromDirectory($dir);
