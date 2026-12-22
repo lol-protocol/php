@@ -94,7 +94,7 @@ final class Exclusiones
         $red = $perfil['red'] ?? null;
         $usuario = $perfil['usuario'] ?? null;
         return is_string($red) && is_string($usuario)
-            && isset($this->claves['cuenta:' . strtolower($red) . ':' . strtolower($usuario)]);
+            && isset($this->claves['cuenta:' . strtolower($red) . ':' . strtolower(ltrim($usuario, '@'))]);
     }
 
     /**

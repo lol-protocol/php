@@ -52,8 +52,8 @@ como `phone-directory/`).
   como publicación; una con identificador (`/usuario/photos/123`) sí.
 - **Lista de exclusión (`--excluir=lista.txt`)** en `analizar.php`, `wikidata.php`, `wikidata-nombres.php` y
   `cruzar.php`: una entrada por línea, una URL o `red:usuario` (`twitter:ana`, `wikidata:Q42`, `wikitree:Ejemplo-1`);
-  `#` es comentario. Una URL vale también para su versión móvil (`m.`), para la copia en un subdominio de idioma o país de Facebook y LinkedIn (`es-la.facebook.com`, `cl.linkedin.com`), con barra final, con parámetros de rastreo
-  (`utm_*`, `fbclid`, y `ref` solo en Facebook, `s` y `t` solo en X…) o con fragmento (menos el de los enlaces
+  `#` es comentario. Una URL vale también para su versión móvil (`m.`), para la copia en un subdominio de idioma o país de Facebook y LinkedIn (`es-la.facebook.com`, `cl.linkedin.com`), para los nombres cortos (`x.com` es `twitter.com`, `fb.com` es `facebook.com`), para el perfil de LinkedIn traducido (`/in/usuario/es`), con barra final, con parámetros de rastreo
+  (`utm_*`, `fbclid`, y `ref` solo en Facebook, `s` y `t` solo en X, `trk` solo en LinkedIn, `hl` e `igsh` solo en Instagram…) o con fragmento (menos el de los enlaces
   antiguos `#!/usuario`, que cuenta), y `twitter:@ana` es lo mismo que `twitter:ana` (`twitter:@` sin usuario falla en
   voz alta); en la exclusión todo va en minúsculas (se excluye de más antes que de menos), mientras que al quitar
   páginas repetidas se respetan las mayúsculas de los identificadores (`watch?v=AbC` no es `watch?v=abc`); un archivo con BOM de

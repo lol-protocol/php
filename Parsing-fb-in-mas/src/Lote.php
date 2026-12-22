@@ -55,7 +55,8 @@ final class Lote
     private const RASTREO_POR_SITIO = [
         'facebook.com' => ['ref'],
         'twitter.com' => ['s', 't'],
-        'x.com' => ['s', 't'],
+        'linkedin.com' => ['trk', 'trkemail', 'originalsubdomain'],
+        'instagram.com' => ['hl', 'igsh'],
         'youtube.com' => ['si'],
         'youtu.be' => ['si'],
     ];
@@ -75,9 +76,13 @@ final class Lote
     {
         $url = (string) preg_replace('/#(?![!\/]).*$/s', '', trim($url));
         $url = (string) preg_replace('#^https?://(?:(?:www|m|mobile|web|touch)\.)?#i', '', $url);
+        // Los nombres cortos del mismo sitio: x.com es twitter.com (el cambio de nombre) y fb.com es facebook.com.
+        $url = (string) preg_replace(['#^x\.com(?=/|$|\?)#i', '#^fb\.com(?=/|$|\?)#i'], ['twitter.com', 'facebook.com'], $url);
         // Facebook y LinkedIn sirven la misma página en subdominios de idioma o país («es-la.facebook.com», «cl.linkedin.com»):
         // es el mismo perfil, y una persona excluida no puede escaparse por haber guardado esa copia.
         $url = (string) preg_replace('#^[a-z]{2,3}(?:-[a-z]{2})?\.(?=(?:facebook|linkedin)\.com(?:/|$|\?))#i', '', $url);
+        // LinkedIn muestra un perfil traducido en «/in/usuario/es»: es el mismo perfil.
+        $url = (string) preg_replace('#^(linkedin\.com/in/[^/?]+)/[a-z]{2}(?=/|$|\?)#i', '$1', $url);
         $partes = explode('?', $url, 2);
         $segmentos = explode('/', rtrim($partes[0], '/'));
         $descartables = [...self::RASTREO_GENERAL, ...(self::RASTREO_POR_SITIO[strtolower($segmentos[0])] ?? [])];

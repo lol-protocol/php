@@ -325,6 +325,21 @@ foreach (['https://es-la.facebook.com/juan.soto', 'https://pt-br.facebook.com/Ju
     $esperada = str_contains($copia, 'linkedin') ? 'linkedin.com/in/juan-soto' : 'facebook.com/juan.soto';
     igual("claveUrl: {$copia} es el mismo perfil que sin subdominio", $esperada, Lote::claveUrl($copia));
 }
+// Los mismos perfiles con otra forma: x.com es twitter.com, fb.com es facebook.com, parámetros de rastreo propios de cada sitio
+foreach ([
+    'https://x.com/Ana?s=20' => 'twitter.com/ana',
+    'https://fb.com/profile.php?id=123&ref=x' => 'facebook.com/profile.php?id=123',
+    'https://www.linkedin.com/in/Juan-Soto/?trk=public_profile' => 'linkedin.com/in/juan-soto',
+    'https://cl.linkedin.com/in/juan-soto/es' => 'linkedin.com/in/juan-soto',
+    'https://www.instagram.com/ana.p/?hl=es&igsh=abc' => 'instagram.com/ana.p',
+] as $entrada => $clave) {
+    igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
+}
+igual('claveUrl: «/in/juan-soto/details» (otra página) no se confunde con el perfil', 'linkedin.com/in/juan-soto/details', Lote::claveUrl('https://www.linkedin.com/in/juan-soto/details'));
+$exCuentas = Exclusiones::desdeTexto("https://twitter.com/ana\nyoutube:@canalx\n");
+igual('exclusiones: x.com excluido por la URL de twitter.com', true, $exCuentas->contiene(['red' => 'twitter', 'usuario' => 'ana', 'url' => 'https://x.com/ana']));
+igual('exclusiones: «youtube:@canalx» alcanza al perfil cuyo usuario trae la arroba', true, $exCuentas->contiene(['red' => 'youtube', 'usuario' => '@CanalX', 'url' => null]));
+igual('exclusiones: un usuario con arroba de otra persona no se excluye', false, $exCuentas->contiene(['red' => 'youtube', 'usuario' => '@otro', 'url' => null]));
 igual('claveUrl: un subdominio corto de otro sitio no se toca', 'ca.mastodon.social/@ana', Lote::claveUrl('https://ca.mastodon.social/@ana'));
 igual('claveUrl: «mi.facebook.com.evil.example» no se confunde con Facebook', 'mi.facebook.com.evil.example/x', Lote::claveUrl('https://mi.facebook.com.evil.example/x'));
 $exLocal = Exclusiones::desdeTexto("https://www.facebook.com/Juan.Soto/\n");
