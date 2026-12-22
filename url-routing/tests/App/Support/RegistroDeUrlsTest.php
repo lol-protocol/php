@@ -6,29 +6,10 @@ namespace Tests\App\Support;
 
 use App\Support\Rutas\RegistroDeUrls;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
-class RegistroDeUrlsTest extends TestCase
+/** El registro de URLs: la forma de cada ruta, ningún texto de la ruta sobrevive y solo se registran 404 y 301. */
+final class RegistroDeUrlsTest extends PruebaDeRegistroDeUrls
 {
-    private const CONOCIDAS = ['robots.txt', 'sitemap.xml', 'sitemap', 'b', 'c', 'p', 'r', '0', 'cart', 'checkout', 'shipping'];
-
-    private string $dir;
-    private int $ahora = 1_761_900_000; // 2025-10-31
-
-    protected function setUp(): void
-    {
-        $this->dir = sys_get_temp_dir() . '/registro-urls-' . getmypid() . '-' . bin2hex(random_bytes(4));
-    }
-
-    protected function tearDown(): void
-    {
-        exec('rm -rf ' . escapeshellarg($this->dir));
-    }
-
-    private function registro(): RegistroDeUrls
-    {
-        return new RegistroDeUrls($this->dir, fn(): int => $this->ahora);
-    }
 
     /** @return array<string, array{string, string}> */
     public static function formas(): array
@@ -86,133 +67,5 @@ class RegistroDeUrlsTest extends TestCase
 
         $this->assertSame([], $registro->resumen(1));
         $this->assertFalse(is_dir($this->dir), 'nothing to record, nothing created');
-    }
-
-    public function testCuentaPorFormaYPorDestino(): void
-    {
-        $registro = $this->registro();
-        foreach (['/6128473999/', '/6128473998/', '/6128473997/'] as $uri) {
-            $registro->registrar(404, $uri);
-        }
-        $registro->registrar(404, '/wp-login.php');
-        $registro->registrar(301, '/6128473105', '/6128473105/');
-        $registro->registrar(301, '/cart/', '/c/', self::CONOCIDAS);
-        $registro->registrar(301, '/cart/', '/c/', self::CONOCIDAS);
-        $registro->registrar(301, '/582399/', '/582317/');
-
-        $this->assertSame([
-            ['estado' => 404, 'forma' => '/#10/', 'destino' => '-', 'total' => 3],
-            ['estado' => 301, 'forma' => '/cart/', 'destino' => '/c/', 'total' => 2],
-            ['estado' => 301, 'forma' => '/#10', 'destino' => '/#10/', 'total' => 1],
-            ['estado' => 301, 'forma' => '/#6/', 'destino' => '/#6/', 'total' => 1],
-            ['estado' => 404, 'forma' => '/*.php', 'destino' => '-', 'total' => 1],
-        ], $this->registro()->resumen(1));
-    }
-
-    public function testElArchivoNoGuardaLaRutaNiLaQueryNiNingunDatoDePersona(): void
-    {
-        $this->registro()->registrar(404, '/b/10/maria%20garcia/?token=secreto&email=a@b.c');
-
-        $contenido = (string)file_get_contents($this->dir . '/urls-2025-10-31.tsv');
-        $this->assertSame("404\t/b/#2/?/\t-\n", $contenido);
-    }
-
-    public function testElResumenAbarcaLosDiasPedidos(): void
-    {
-        $registro = $this->registro();
-        $registro->registrar(404, '/hoy/');
-        $this->ahora -= 86400;
-        $registro->registrar(404, '/ayer/');
-        $this->ahora -= 86400 * 5;
-        $registro->registrar(404, '/hace-seis-dias/');
-        $this->ahora += 86400 * 6;
-
-        $this->assertSame(['/aaa/'], array_column($this->registro()->resumen(1), 'forma'), 'today only');
-        $this->assertSame(['/a4+/', '/aaa/'], array_column($this->registro()->resumen(2), 'forma'), 'today and yesterday');
-        $this->assertSame(['/?/', '/a4+/', '/aaa/'], array_column($this->registro()->resumen(7), 'forma'), 'a week');
-        $this->assertSame(2, count($this->registro()->resumen(6)), 'six days back does not reach the sixth day before today');
-    }
-
-    public function testUnDiaDeInundacionNoLlenaElDisco(): void
-    {
-        $archivo = $this->dir . '/urls-2025-10-31.tsv';
-        mkdir($this->dir, 0700, true);
-        file_put_contents($archivo, str_repeat('x', RegistroDeUrls::MAX_BYTES_POR_DIA));
-
-        $motivo = $this->registro()->registrar(404, '/otra/');
-
-        $this->assertSame(RegistroDeUrls::MAX_BYTES_POR_DIA, filesize($archivo), 'the day file stopped growing');
-        $this->assertStringContainsString('tope', (string)$motivo, 'and the caller is told why');
-    }
-
-    public function testAlEmpezarUnDiaSeBorranLosArchivosViejosYSoloLosSuyos(): void
-    {
-        mkdir($this->dir, 0700, true);
-        $viejo = $this->dir . '/urls-2025-08-01.tsv';
-        $reciente = $this->dir . '/urls-2025-10-20.tsv';
-        $ajeno = $this->dir . '/notas-2025-08-01.txt';
-        $otroNombre = $this->dir . '/urls-viejo.tsv';
-        foreach ([$viejo, $reciente, $ajeno, $otroNombre] as $f) {
-            file_put_contents($f, "404\t/x/\t-\n");
-        }
-
-        $this->registro()->registrar(404, '/nuevo/');
-
-        $this->assertFileDoesNotExist($viejo, 'older than ' . RegistroDeUrls::DIAS_QUE_SE_GUARDAN . ' days');
-        $this->assertFileExists($reciente);
-        $this->assertFileExists($ajeno, 'not one of its files');
-        $this->assertFileExists($otroNombre, 'not named like one of its files');
-    }
-
-    public function testUnaLineaMedioEscritaSeIgnora(): void
-    {
-        mkdir($this->dir, 0700, true);
-        file_put_contents($this->dir . '/urls-2025-10-31.tsv', "404\t/a4+/\t-\n404\t/media");
-
-        $this->assertSame([['estado' => 404, 'forma' => '/a4+/', 'destino' => '-', 'total' => 1]], $this->registro()->resumen(1));
-    }
-
-    public function testApagadoNoHaceNada(): void
-    {
-        $registro = new RegistroDeUrls(null);
-        $this->assertNull($registro->registrar(404, '/x/'), 'turned off is not a failure');
-
-        $this->assertSame([], $registro->resumen(7));
-    }
-
-    public function testUnaCarpetaQueNoSePuedeCrearNoRompeNada(): void
-    {
-        file_put_contents($this->dir, 'un archivo donde iría la carpeta');
-        $motivo = (new RegistroDeUrls($this->dir . '/sub'))->registrar(404, '/x/');
-        unlink($this->dir);
-
-        $this->assertStringContainsString('carpeta', (string)$motivo);
-    }
-
-    public function testUnArchivoDelDiaQueNoSePuedeEscribirDiceElMotivo(): void
-    {
-        // The day's file is a directory: it exists, it is not full, and nothing can be appended to it.
-        mkdir($this->dir . '/urls-2025-10-31.tsv', 0700, true);
-
-        $this->assertStringContainsString('escribir', (string)$this->registro()->registrar(404, '/x/'));
-    }
-
-    public function testRegistrarBienNoDevuelveNada(): void
-    {
-        $this->assertNull($this->registro()->registrar(404, '/x/'));
-        $this->assertNull($this->registro()->registrar(200, '/x/'), 'a 200 is not counted, and it is not an error');
-    }
-
-    public function testLaConfiguracion(): void
-    {
-        putenv('URL_LOG_DIR=off');
-        $apagado = RegistroDeUrls::desdeConfig();
-        $apagado->registrar(404, '/x/');
-        $this->assertSame([], $apagado->resumen(1));
-
-        putenv('URL_LOG_DIR=' . $this->dir . '/');
-        RegistroDeUrls::desdeConfig()->registrar(404, '/x/');
-        $this->assertDirectoryExists($this->dir);
-        putenv('URL_LOG_DIR');
     }
 }

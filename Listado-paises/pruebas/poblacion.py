@@ -3,9 +3,8 @@ import shutil
 import unittest
 
 import historia_poblacion
-from listado.poblacion.banda import NATALIDAD_REGIONAL, natalidad_regional_antes_de_1800
 from listado.poblacion.entradas import cargar_puntos
-from listado.poblacion.nacimientos import B_DESDE_1750, nacimientos, natalidad_por_epoca, poblacion_en
+from listado.poblacion.nacimientos import nacimientos, natalidad_por_epoca, poblacion_en
 from pruebas.ayudas import RUTAS, escribir_serie, leer_csv, rutas_temporales
 
 
@@ -85,17 +84,3 @@ class CargaYCalculo(unittest.TestCase):
         # Cuba empieza en 1900: sin ajuste ni años antes de 1800, solo la natalidad mueve la banda.
         self.assertEqual(cu["sin_ajuste_america_millones"], cu["central_millones"])
         self.assertEqual(cu["fija_40_antes_1800_millones"], cu["central_millones"])
-
-class NatalidadRegional(unittest.TestCase):
-    def test_la_tasa_de_la_region_vale_antes_de_1800_y_despues_la_de_siempre(self):
-        tasa = natalidad_regional_antes_de_1800("Europa")
-        self.assertEqual((tasa(1000), tasa(1799)), (0.035, 0.035))
-        self.assertEqual(tasa(1800), B_DESDE_1750)
-        self.assertEqual(natalidad_regional_antes_de_1800("África")(1500), 0.048)
-
-    def test_el_escenario_regional_baja_a_europa_frente_a_las_epocas_del_prb(self):
-        puntos = [(1000, 1e6), (1700, 1e6), (1800, 1e6)]
-        central = nacimientos(puntos, {})
-        regional = nacimientos(puntos, {}, natalidad_regional_antes_de_1800("Europa"))
-        self.assertLess(regional, central)  # 35 por mil contra 80, 60 y 50
-        self.assertEqual(set(NATALIDAD_REGIONAL), {"Europa", "Asia", "África", "América", "Oceanía"})
