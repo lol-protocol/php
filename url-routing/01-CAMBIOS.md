@@ -101,3 +101,11 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `RetiroTest`, `SolicitudTest`, `SolicitudesPanelTest` y `EntregaTest` usan `Tests\Support\ConPeticiones` en lugar de su propio `pedir()`, `formulario()`, `db()` y la base temporal (unas 60 líneas repetidas en cada una: -179 líneas en total). La credencial del propietario pasa de `propietario: true` a `secreto: self::TOKEN`, y el `OWNER_TOKEN` va en `entornoBase()`.
 - ♻️ `ConPeticiones::sembrar()` ya no es abstracto: vale vacío, y solo las pruebas que agregan datos la redefinen.
 - 🧪 La suite entera, 1.629 pruebas con 1 omitida como antes, y PHPStan 2.1 sin errores. Sin el `OWNER_TOKEN` en `entornoBase()`, `RetiroTest` falla.
+
+## 🧱 Las pruebas largas de las exclusiones, por tema (ronda 10)
+- ♻️ `AccessPolicyRevisorTest` (272) → tres (credenciales, configuración del token y sesión), sobre `Tests\Support\PruebaDelRevisor` (los dos tokens, el entorno limpio y las cabeceras).
+- ♻️ `ExclusionPanelTest` (230) → tres (quién entra, acciones y registro/sesión), sobre `PruebaDelPanelDeExclusion`.
+- ♻️ `ExclusionSolicitudTest` (202) → dos (el formulario y sus límites), sobre `PruebaDelFormularioDeExclusion`.
+- ♻️ `ExclusionPrivacidadTest` (170) → dos (ocultar y lo que la base rechaza), sobre `PruebaDeExclusionPrivacidad`.
+- ♻️ `ConColaDeExclusion`: la cola vacía antes de cada prueba y `repo()`, que repetían los dos panel/formulario. `ConPeticiones` y `ConExclusiones` pasan sus métodos de `private` a `protected` para que las bases los vean.
+- 🧪 Mismas 1.629 pruebas y las mismas 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
