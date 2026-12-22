@@ -51,3 +51,8 @@
 - ✅ `src/Busqueda/Indice.php` y `java/src/chatlibros/Indice.java` · `buscarBm25` (k1 1,2; b 0,75; índice invertido): en un libro largo elige los candidatos en vez del coseno, y el umbral para callar sigue mirando el coseno. Capítulo a la primera de 76 % a 79 % en 2.240 preguntas de 8 libros (de 82 % a 86 % sobre el voto por el mejor pasaje), y de 45 a 47 de 65 a mano.
 - ✅ `AjustesDeBusqueda` (`bm25`) y `BuscadorDePasajes` · PHP y Java; `pruebas/datos/vectores-largo.tsv` regenerado, pruebas nuevas en `pruebas/secciones/17-cobertura.php` y `PruebasNucleo`.
 - ✅ `docs/medicion.md`, `README.md` y `02-PENDIENTES.md` · sección «BM25 para elegir los candidatos»; quitada la fila «BM25» de los pendientes.
+
+## EPUB ilustrado
+- ✅ `src/Libros/XhtmlAPasajes.php` · `sinPieDeIlustracion`: el pie de una ilustración que algunas ediciones de Project Gutenberg dejan delante del título («I hope Mr. Bingley will like it. CHAPTER II.») ya no se pega al capítulo, ni en la tabla de contenido ni en el encabezado. Solo si el título termina en una palabra de capítulo en MAYÚSCULAS y un número, y lo de delante trae alguna minúscula. *Pride and Prejudice* (EPUB real) queda con 66 capítulos y todos con su nombre («CHAPTER II.», «CHAPTER XXVII.»), más la portada y la licencia.
+- ✅ `pruebas/secciones/08-libros.php` · pruebas del pie, de lo que no se toca (`BOOK I CHAPTER 1`) y de otros idiomas.
+- ✅ `02-PENDIENTES.md` · quitada la fila de los títulos del EPUB ilustrado.
