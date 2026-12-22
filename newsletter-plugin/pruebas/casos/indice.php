@@ -18,6 +18,8 @@ igual('índice: puntos', [1, 2], $indice->puntos());
 igual('índice: preguntas', [1], $indice->preguntas());
 igual('índice: series con nombre', 5, count($indice->series()));
 
+igual('número de documento', ['06', ''], [Rutas::numero(Rutas::D06), Rutas::numero('README.md')]);
+
 $modelo = new Modelo(base());
 igual('modelo: tablas del modelo', ['send_log'], $modelo->tablasDelModelo());
 igual('modelo: tablas con plazo', ['send_log'], $modelo->tablasConPlazo());
