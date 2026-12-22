@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { hydrate } from "../../app/lib/data.js";
 import { CONFIG, enrichRow } from "../../app/lib/domain.js";
 import { buildIndex, filterRows, pruneState, stateFromParams } from "../../app/lib/filters.js";
-import { axeViolations, newPage, openApp, root, shownCount } from "./browser.js";
+import { axeViolations, newPage, openApp, root, shownCount, settle } from "./browser.js";
 
 const app = await openApp();
 const { skip } = app;
@@ -30,7 +30,7 @@ const QUERIES = [
 test("summary and table agree with the filter engine for shared URLs", { skip }, async () => {
   const { page } = await newPage(app.browser);
   for (const query of QUERIES) {
-    await page.goto(`${app.base}?lang=eng&${query}`, { waitUntil: "networkidle" });
+    await settle(page, `${app.base}?lang=eng&${query}`);
     const expected = engineCount(query);
     assert.equal(shownCount(await page.locator("#resultsSummary").textContent()), expected, `summary for ?${query}`);
     assert.equal(await page.locator("#lawsTableBody tr").count(), expected, `rows for ?${query}`);
@@ -45,7 +45,7 @@ for (const colorScheme of ["light", "dark"]) {
       const found = [];
       const audit = async (state) => found.push(...(await axeViolations(page)).map((v) => `${state}: ${v}`));
 
-      await page.goto(`${app.base}?lang=eng`, { waitUntil: "networkidle" });
+      await settle(page, `${app.base}?lang=eng`);
       await audit("initial");
       if (await page.locator("#advanced").evaluate((e) => !e.open)) await page.click("#advanced > summary");
       await page.check('#facets input[type="checkbox"] >> nth=0');
@@ -57,9 +57,9 @@ for (const colorScheme of ["light", "dark"]) {
       await page.locator("#lawsTableBody [data-country]").first().click();
       await page.waitForTimeout(250);
       await audit("country card");
-      await page.goto(`${app.base}?lang=eng&country=us`, { waitUntil: "networkidle" });
+      await settle(page, `${app.base}?lang=eng&country=us`);
       await audit("card with frameworks ruled out");
-      await page.goto(`${app.base}?lang=eng`, { waitUntil: "networkidle" });
+      await settle(page, `${app.base}?lang=eng`);
       if (await page.locator("#advanced").evaluate((e) => !e.open)) await page.click("#advanced > summary");
       await page.check('#facets input[type="checkbox"] >> nth=0');
       await page.waitForTimeout(250);

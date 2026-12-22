@@ -62,6 +62,9 @@ export async function newPage(browser, options = {}) {
 }
 
 /** Shown/total from "12 of 102 laws · …" (English UI). */
+/** Opens `target` and waits until the app has finished loading its data. */
+export const settle = (page, target) => page.goto(target, { waitUntil: "networkidle" });
+
 export const shownCount = (summary) => Number(summary.match(/^(\d+)/)[1]);
 
 let axeSource;

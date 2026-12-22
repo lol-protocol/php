@@ -1,18 +1,18 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { newPage } from "./browser.js";
+import { newPage, settle } from "./browser.js";
 import { app, skip, url } from "./env.js";
 
 after(() => app.close());
 
 test("the card shows how complete a record is; the list of recent changes opens a country", { skip }, async () => {
   const { page, summary } = await newPage(app.browser);
-  await page.goto(url("country=cl"), { waitUntil: "networkidle" });
+  await settle(page, url("country=cl"));
   const filled = await page.locator("#countryCard .card-grid > div", { hasText: "Completeness" }).locator("dd").textContent();
   assert.match(filled, /^\d+ of \d+ fields filled \(\d+%\) · \d+ with a source$/);
 
-  await page.goto(url("region=europe"), { waitUntil: "networkidle" });
+  await settle(page, url("region=europe"));
   const news = page.locator("#newsSection");
   assert.equal(await news.isVisible(), true);
   await news.locator("summary").click();
@@ -30,7 +30,7 @@ test("the card shows how complete a record is; the list of recent changes opens 
 
 test("the comparison links each value to its source, and the export can include sources and history", { skip }, async () => {
   const { page } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.locator('#lawsTableBody input[aria-label^="Select: Chile"]').check();
   await page.locator('#lawsTableBody input[aria-label^="Select: Brazil"]').check();
   await page.click("#compareBtn");
