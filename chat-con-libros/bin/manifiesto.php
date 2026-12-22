@@ -18,6 +18,12 @@ require __DIR__ . '/../src/cargar.php';
 use ChatLibros\Consola\Consola;
 use ChatLibros\Manifiesto\TablaDelManifiesto;
 
+foreach (array_slice($argv, 1) as $argumento) {
+    if ($argumento !== '--comprobar') {
+        Consola::fallar("Argumento desconocido: $argumento\nuso: php bin/manifiesto.php [--comprobar]", 2);
+    }
+}
+
 $raiz = dirname(__DIR__);
 $guardado = $raiz . '/manifiesto.tsv';
 $nuevo = TablaDelManifiesto::tabla($raiz, $guardado);
