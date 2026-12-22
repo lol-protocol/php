@@ -40,11 +40,7 @@ class BandasYRileyTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ruta = Path(tmp) / "r.csv"
             for entidades, falla in ((["United Kingdom", "Faeroe Islands", "Niue", "World"], False), (["Atlantis"], True)):
-                with ruta.open("w", encoding="utf-8", newline="") as f:
-                    e = csv.writer(f)
-                    e.writerow(cabecera)
-                    for entidad in entidades:
-                        e.writerow([entidad, 1750, 36.5])
+                escribir_csv(ruta, cabecera, [[entidad, 1750, 36.5] for entidad in entidades])
                 if falla:
                     with self.assertRaises(SystemExit):
                         preparar_lectores.leer_riley(ruta, codigos)
@@ -62,11 +58,7 @@ class BandasYRileyTest(unittest.TestCase):
         cabecera = ["Entity", "Year", "Life expectancy"]
         with tempfile.TemporaryDirectory() as tmp:
             ruta = Path(tmp) / "r.csv"
-            with ruta.open("w", encoding="utf-8", newline="") as f:
-                e = csv.writer(f)
-                e.writerow(cabecera)
-                for fila in (["Europe", 1770, 34.3], ["Europe", 1800, 33.3], ["Americas", 1770, 34.8], ["World", 1770, 28.7], ["Chile", 1770, 1]):
-                    e.writerow(fila)
+            escribir_csv(ruta, cabecera, [["Europe", 1770, 34.3], ["Europe", 1800, 33.3], ["Americas", 1770, 34.8], ["World", 1770, 28.7], ["Chile", 1770, 1]])
             regiones = preparar_lectores.leer_riley_regiones(ruta)
         self.assertEqual(regiones, {"R:Europa": {1770: 34.3}, "R:América": {1770: 34.8}})   # solo antes de 1800, sin «World» ni países
         filas = preparar_construir.construir({}, {}, {}, {}, riley_regiones=regiones)

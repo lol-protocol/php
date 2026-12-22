@@ -36,11 +36,17 @@ import textos
 
 
 
-def escribir(carpeta, nombre, filas):
-    with (carpeta / f"{nombre}.csv").open("w", encoding="utf-8", newline="") as f:
+def escribir_csv(ruta, cabecera, filas):
+    """Escribe un CSV de prueba (UTF-8, con su encabezado) y devuelve su ruta."""
+    with Path(ruta).open("w", encoding="utf-8", newline="") as f:
         e = csv.writer(f)
-        e.writerow(validacion_base.COLUMNAS[nombre])
+        e.writerow(cabecera)
         e.writerows(filas)
+    return Path(ruta)
+
+
+def escribir(carpeta, nombre, filas):
+    escribir_csv(carpeta / f"{nombre}.csv", validacion_base.COLUMNAS[nombre], filas)
 
 
 class Plantilla(unittest.TestCase):

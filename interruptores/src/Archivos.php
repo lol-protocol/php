@@ -10,6 +10,12 @@ namespace LolProtocol\Interruptores;
  */
 final class Archivos
 {
+    /** La carpeta var/: la de INTERRUPTORES_VAR si está puesta (las pruebas la cambian) o la del proyecto, sin barra final. */
+    public static function carpetaVar(): string
+    {
+        return rtrim((string) (getenv('INTERRUPTORES_VAR') ?: dirname(__DIR__) . '/var'), '/');
+    }
+
     /** Crea la carpeta (con permisos 0770) si no existe. */
     public static function carpeta(string $dir): void
     {

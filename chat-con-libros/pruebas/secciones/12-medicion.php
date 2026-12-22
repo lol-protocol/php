@@ -29,3 +29,22 @@ $aleman = Libro::desdeTexto("Title: Eins\nLanguage: de\n\n# Erstes Kapitel\n\nEs
 comprobar('un libro en alemán con «Erstes Kapitel» tiene sus tres capítulos', count(array_unique(array_column($aleman->pasajes, 'capitulo'))) === 3);
 $alemanGutenberg = Gutenberg::convertir("Title: Zwei\nLanguage: German\n\n*** START OF THE PROJECT GUTENBERG EBOOK ZWEI ***\n\nErstes Kapitel\n\nEs war einmal ein Müller.\n\nZweites Kapitel\n\nEr hatte eine Tochter.\n\n*** END OF THE PROJECT GUTENBERG EBOOK ZWEI ***\n");
 comprobar('Gutenberg en alemán detecta «Erstes Kapitel» y «Zweites Kapitel»', $alemanGutenberg['capitulos'] === 2, (string) $alemanGutenberg['capitulos']);
+
+echo "Los scripts de bin/ rechazan lo que no entienden\n";
+$correr = static fn (string $script, string $argumentos): string => (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg("$raiz/bin/$script") . " $argumentos 2>&1; echo \"codigo=\$?\"");
+$antes = (string) file_get_contents("$raiz/manifiesto.tsv");
+$s = $correr('manifiesto.php', '--comprobr');
+comprobar('manifiesto.php con un argumento mal escrito sale con 2 y no escribe nada (antes lo escribía)', str_contains($s, 'Argumento desconocido: --comprobr') && str_contains($s, 'codigo=2') && file_get_contents("$raiz/manifiesto.tsv") === $antes, $s);
+$s = $correr('vectores.php', '--escribr');
+comprobar('vectores.php con un argumento mal escrito sale con 2', str_contains($s, 'Argumento desconocido: --escribr') && str_contains($s, 'codigo=2'), $s);
+$libroMuestra = escapeshellarg("$raiz/datos/estaticos/ejemplos/muestra-en.txt");
+$s = $correr('generar-preguntas.php', escapeshellarg("$raiz/no-existe.txt"));
+comprobar('generar-preguntas.php con un libro que no existe lo dice sin volcar la traza', str_contains($s, 'No se pudo leer el libro') && !str_contains($s, 'Stack trace') && str_contains($s, 'codigo=1'), $s);
+$s = $correr('generar-preguntas.php', "$libroMuestra --n=abc");
+comprobar('generar-preguntas.php con --n que no es un número muestra el uso (antes daba cero preguntas)', str_contains($s, 'uso: php bin/generar-preguntas.php') && str_contains($s, 'codigo=2'), $s);
+$s = $correr('generar-preguntas.php', "$libroMuestra --fuera=3 --de=" . escapeshellarg("$raiz/no-existe.txt"));
+comprobar('generar-preguntas.php con un --de que no existe lo dice', str_contains($s, 'No se pudo leer el libro') && !str_contains($s, 'Stack trace') && str_contains($s, 'codigo=1'), $s);
+$s = $correr('medir.php', escapeshellarg("$raiz/no-existe.txt") . ' ' . escapeshellarg("$raiz/no-existe.tsv"));
+comprobar('medir.php con un libro que no existe lo dice sin volcar la traza', str_contains($s, 'No se pudo leer el libro') && !str_contains($s, 'Stack trace') && str_contains($s, 'codigo=1'), $s);
+$s = $correr('medir.php', $libroMuestra . ' ' . escapeshellarg("$raiz/no-existen-preguntas.tsv"));
+comprobar('medir.php con un archivo de preguntas que no existe lo dice y sale con 1 (antes seguía con un aviso de PHP y 0 preguntas)', str_contains($s, 'No se pudo leer el archivo de preguntas') && !str_contains($s, 'Warning') && str_contains($s, 'codigo=1'), $s);

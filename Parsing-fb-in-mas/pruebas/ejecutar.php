@@ -320,6 +320,30 @@ try {
     igual('nombres: volcado inexistente lanza', true, true);
 }
 
+// Subdominios de idioma o país: el mismo perfil, y la exclusión debe alcanzarlo
+foreach (['https://es-la.facebook.com/juan.soto', 'https://pt-br.facebook.com/Juan.Soto/', 'https://cl.linkedin.com/in/juan-soto'] as $copia) {
+    $esperada = str_contains($copia, 'linkedin') ? 'linkedin.com/in/juan-soto' : 'facebook.com/juan.soto';
+    igual("claveUrl: {$copia} es el mismo perfil que sin subdominio", $esperada, Lote::claveUrl($copia));
+}
+igual('claveUrl: un subdominio corto de otro sitio no se toca', 'ca.mastodon.social/@ana', Lote::claveUrl('https://ca.mastodon.social/@ana'));
+igual('claveUrl: «mi.facebook.com.evil.example» no se confunde con Facebook', 'mi.facebook.com.evil.example/x', Lote::claveUrl('https://mi.facebook.com.evil.example/x'));
+$exLocal = Exclusiones::desdeTexto("https://www.facebook.com/Juan.Soto/\n");
+igual('exclusiones: una copia en es-la.facebook.com también se excluye', true, $exLocal->contiene(['red' => 'facebook', 'usuario' => null, 'url' => 'https://es-la.facebook.com/juan.soto']));
+// Rango de las declaraciones: con dos fechas de muerte, vale la «preferred» aunque no sea la primera
+$conRango = static fn (string $rango1, string $rango2): array => [
+    'id' => 'Q1', 'labels' => ['es' => ['value' => 'Fulana']],
+    'claims' => [
+        'P31' => [['mainsnak' => ['datavalue' => ['value' => ['id' => 'Q5']]]]],
+        'P570' => [
+            ['rank' => $rango1, 'mainsnak' => ['datavalue' => ['value' => ['time' => '+1900-00-00T00:00:00Z', 'precision' => 9]]]],
+            ['rank' => $rango2, 'mainsnak' => ['datavalue' => ['value' => ['time' => '+1901-00-00T00:00:00Z', 'precision' => 9]]]],
+        ],
+    ],
+];
+igual('wikidata: dos muertes normales, vale la primera', '1900', Wikidata::persona($conRango('normal', 'normal'))?->aArreglo()['muerte'] ?? null);
+igual('wikidata: dos muertes, vale la «preferred» aunque sea la segunda', '1901', Wikidata::persona($conRango('normal', 'preferred'))?->aArreglo()['muerte'] ?? null);
+igual('wikidata: una «deprecated» no cuenta aunque sea la primera', '1901', Wikidata::persona($conRango('deprecated', 'normal'))?->aArreglo()['muerte'] ?? null);
+
 // --- WikiTree por su API (respuesta JSON guardada) ---
 $wt = array_map(static fn (Perfil $p): array => $p->aArreglo(), WikiTreeApi::desdeJson((string) file_get_contents(__DIR__ . '/muestras/wikitree-api.json'), '2026-11-11'));
 igual('wikitree api: tres perfiles', 3, count($wt));

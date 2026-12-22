@@ -11,7 +11,7 @@
 6. Probar en Python 3.10 y en Ubuntu 26.04 (solo se probó 3.11 a 3.13 y PHP 8.1, 8.3 y 8.4).
 
 ## 🟢 Baja
-7. Lo único que sigue pasando de cien líneas es `php/src/Mortalidad.php` (la fachada: casi todo son los docblocks de la API pública).
+7. Ningún archivo de código ni de pruebas pasa de cien líneas (`validacion_base.py` y `validacion_campos.py`, `php/src/Mortalidad.php` con sus traits `ConsultasDe*.php`, las pruebas por tema). Si uno vuelve a pasar, se modulariza por tema, sin recortarlo.
 8. Borrar desde GitHub las ramas remotas ya fusionadas `ccr-dc97356a-ngq3gb-*`.
 
 ## ⛔ No se hace

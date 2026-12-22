@@ -27,6 +27,7 @@ require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Busqueda\AjustesDeBusqueda;
 use ChatLibros\Chat\Conversador;
+use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Medicion\Aciertos;
@@ -66,13 +67,21 @@ function leerArgumentos(array $argv): array
 [$archivos, $modo, $detalle] = leerArgumentos($argv);
 $filas = [];
 for ($i = 0; $i < count($archivos); $i += 2) {
-    $libro = Libro::desdeArchivo($archivos[$i]);
+    try {
+        $libro = Libro::desdeArchivo($archivos[$i]);
+    } catch (\RuntimeException $e) {
+        Consola::fallar($e->getMessage());
+    }
     $idioma = Idioma::cargar($libro->idioma);
     $ajustes = match ($modo) {
         'parrafos' => AjustesDeBusqueda::parrafos(),
         'largo' => AjustesDeBusqueda::largo($idioma->escritura === 'cjk'),
         default => AjustesDeBusqueda::paraLibro($libro),
     };
+    $textoPreguntas = @file_get_contents($archivos[$i + 1]);
+    if ($textoPreguntas === false) {
+        Consola::fallar('No se pudo leer el archivo de preguntas: ' . $archivos[$i + 1]);
+    }
     $t0 = hrtime(true);
     $sinonimos = Biblioteca::sinonimosDeRuta(dirname(__DIR__), $archivos[$i], $libro);
     $conversador = new Conversador($libro, $sinonimos, $ajustes);
@@ -82,7 +91,7 @@ for ($i = 0; $i < count($archivos); $i += 2) {
 
     $validas = $descartadas = $cap1 = $cap3 = $conClave = $sinRespuesta = $callan = 0;
     $msPreguntas = 0.0;
-    foreach (Lineas::utiles((string) file_get_contents($archivos[$i + 1])) as $linea) {
+    foreach (Lineas::utiles($textoPreguntas) as $linea) {
         [$pregunta, $claves] = array_pad(explode("\t", $linea, 2), 2, '');
         $claves = array_values(array_filter(array_map('trim', explode('|', $claves)), static fn (string $c): bool => $c !== ''));
         if ($claves === []) {

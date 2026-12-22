@@ -17,7 +17,7 @@ Los 12 signos del zodiaco occidental y los 12 animales del horóscopo chino en *
 ## ✏️ Si cambias algo
 - Los textos y las fechas están en `datos/*.json`. **No edites** lo generado (`constelaciones/`, `por-idioma/`, `revision/`, `galeria.html`, `datos/vectores.json`).
 - Después de cambiar un dato: `python3 generar.py` y sube también lo que cambie.
-- Si cambias una consulta de `zodiaco.py`, sigue el cambio en `php/src/Zodiaco.php`.
+- Si cambias una consulta de `zodiaco.py`, sigue el cambio en la clase de `php/src/Nucleo/` que le corresponde (y en `php/src/Zodiaco.php` si cambia la API).
 - Apunta el cambio en `CHANGELOG.md` y sube `version` en `datos/signos.json` (tienen que coincidir).
 - Al cambiar archivos, regenera el manifiesto desde la raíz del repo: `python3 .github/scripts/manifiesto.py signos-zodiacales`.
 

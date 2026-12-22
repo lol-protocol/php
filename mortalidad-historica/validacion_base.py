@@ -1,5 +1,7 @@
 """Base de la validación de los CSV de datos/: columnas, el acumulador de errores y los lectores de valores.
 Las reglas por campo (uno de, sin repetir, años, estado y fuente) están en validacion_campos.py."""
+from functools import partial
+
 from comun import DATOS, leer_csv
 
 
@@ -32,6 +34,10 @@ class Errores:
         donde = archivo if fila is None else f"{archivo}.csv fila {fila}"
         self.lista.append(f"{donde}: {mensaje}")
 
+    def en(self, archivo, fila):
+        """Un `aviso(mensaje)` ya atado a ese archivo y esa fila: lo que reciben las reglas por campo."""
+        return partial(self, archivo, fila)
+
 
 def _entero(valor, minimo=None, maximo=None):
     """int del texto, o None si no es un entero (o sale del rango)."""
@@ -49,6 +55,12 @@ def _numero(valor):
         return float(valor)
     except (TypeError, ValueError):
         return None
+
+
+def _filas(nombre, filas, error):
+    """(número de fila, fila, aviso) de cada fila del CSV `nombre`; la fila 1 es el encabezado, así que se cuenta desde 2."""
+    for i, f in enumerate(filas, start=2):
+        yield i, f, error.en(nombre, i)
 
 
 def _leer(nombre, error):

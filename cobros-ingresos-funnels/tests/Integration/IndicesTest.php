@@ -22,7 +22,7 @@ use PDO;
  * rollback con el que termina cada test.
  *
  * Las consultas son las de FunnelRepository::viajeDeCliente,
- * ClienteRepository::buscar / paraSelector y AuditoriaRepository::pagina: si esas
+ * ClienteRepository::buscar / paraSelector y HistorialDeAuditoria::pagina: si esas
  * cambian, este test cambia con ellas.
  */
 final class IndicesTest extends IntegracionTestCase

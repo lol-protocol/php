@@ -91,3 +91,9 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## 🔠 Palabras en un solo lugar (ronda 11)
 - ♻️ `Words::split()` reemplaza cuatro `preg_split('/\s+/u', …)` copiados (`PersonName::splitWords`, `SingleLineEntrySplitter`, `SurnameKeys`); `Words::title()`, las dos copias de `mb_convert_case(mb_strtolower(…), MB_CASE_TITLE)` (`PersonName`, `NameTitles`). Mismo comportamiento.
 - 🧪 `WordsTest` (3 pruebas).
+
+## ✅ Un solo validador de «no vacío» (ronda 12)
+- ♻️ `PhoneDirectoryEntry` y `PersonName` usan `InputValidator::validateNotEmpty()` en vez de repetir `trim(...) === ''` + `throw` tres veces («Full name» dos y «Street» una). Los mensajes y la excepción no cambian.
+
+## 🔁 Una sola transacción (ronda 13)
+- ♻️ `Transactions::inTransaction()` reemplaza el «abrir transacción, confirmar, deshacer sin ocultar el error original y lanzar `DatabaseException`» que copiaban `BatchInserts` y `ColumnBackfill`. Mismos mensajes y misma excepción previa; las pruebas de reversión de lotes ya lo cubren.
