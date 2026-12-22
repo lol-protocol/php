@@ -116,7 +116,9 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/midi-pista.js` | Lectura de una pista y el reloj de ticks a segundos. |
 | `js/midi-lectura.js` | Lectura de un archivo completo: notas emparejadas, tempos y compases. |
 | `js/midi-escritura.js` | Escritura de un SMF de formato 1. |
-| `js/teoria.js` | Escalas, grados, tonalidad, acordes y cifrado romano. |
+| `js/teoria.js` | Teoría musical mínima (escalas, grados, tonalidad y acordes): la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/teoria-escalas.js` | Nombres de notas, escalas, perfiles de tonalidad y su detección. |
+| `js/teoria-acordes.js` | Tipos de acorde, detección, grados diatónicos y nombres (cifrado y romano). |
 | `js/analisis.js` | Análisis de una canción MIDI (tonalidad, melodía en grados, frases y acordes): la API pública, que junta las piezas de abajo. Navegador y Node. |
 | `js/analisis-notas.js` | Cuantización de duraciones e inicios, y puntaje de una pista como melodía. |
 | `js/analisis-pistas.js` | Agrupar las notas por pista y canal, y elegir candidatas a melodía. |
