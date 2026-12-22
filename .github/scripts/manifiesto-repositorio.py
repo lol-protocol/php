@@ -551,15 +551,18 @@ def regla(archivo, tipo, lenguaje, proyecto, proyectos):
 
 # ---------- pruebas, calidad ----------
 
-def indice_de_pruebas(archivos, tipos):
-    """{proyecto: [(archivo de prueba, texto en minúsculas)]}"""
+PALABRA = re.compile(r'[A-Za-z0-9_]+')
+
+
+def indice_de_pruebas(archivos, tipos, textos):
+    """{proyecto: [(archivo de prueba, texto, conjunto de sus palabras)]}, con los textos que ya se leyeron.
+
+    El conjunto de palabras (corridas de letras ASCII, cifras y «_») deja buscar un nombre de archivo en una prueba
+    sin recorrer su texto: es lo mismo que buscarlo entre dos caracteres que no sean de esas."""
     por_proyecto = defaultdict(list)
     for a in archivos:
-        if tipos[a] == 'prueba' and ext_de(a) in ('.php', '.js', '.mjs', '.py', '.java', '.sh', '.bats'):
-            try:
-                por_proyecto[proyecto_de(a)].append((a, open(os.path.join(RAIZ, a), encoding='utf-8', errors='replace').read()))
-            except OSError:
-                pass
+        if tipos[a] == 'prueba' and ext_de(a) in ('.php', '.js', '.mjs', '.py', '.java', '.sh', '.bats') and textos[a] is not None:
+            por_proyecto[proyecto_de(a)].append((a, textos[a], set(PALABRA.findall(textos[a]))))
     return por_proyecto
 
 
@@ -569,8 +572,12 @@ def cubierto_por(archivo, tipo, ext, pruebas):
     stem = os.path.splitext(os.path.basename(archivo))[0]
     if stem.lower() in GENERICOS or len(stem) < 4:
         return 'no se sabe (nombre genérico)'
-    patron = re.compile(r'(?<![A-Za-z0-9_])' + re.escape(stem) + r'(?![A-Za-z0-9_])')
-    hallados = [os.path.basename(a) for a, t in pruebas.get(proyecto_de(archivo), []) if a != archivo and patron.search(t)]
+    candidatas = [(a, t, palabras) for a, t, palabras in pruebas.get(proyecto_de(archivo), []) if a != archivo]
+    if PALABRA.fullmatch(stem):
+        hallados = [os.path.basename(a) for a, _, palabras in candidatas if stem in palabras]
+    else:  # un nombre con «-» o «.» no es una palabra: se busca en el texto
+        patron = re.compile(r'(?<![A-Za-z0-9_])' + re.escape(stem) + r'(?![A-Za-z0-9_])')
+        hallados = [os.path.basename(a) for a, t, _ in candidatas if patron.search(t)]
     if not hallados:
         return 'ninguna prueba lo nombra'
     return ', '.join(hallados[:3]) + (' y %d más' % (len(hallados) - 3) if len(hallados) > 3 else '')
@@ -624,12 +631,13 @@ def construir():
     proyectos = descripcion_de_proyectos()
     readme = descripciones_de_readme(archivos)
     a_mano, heredadas = filas_a_mano()
-    textos = {}
+    textos, tamanos = {}, {}
     for a in archivos:
         crudo_, texto_ = leer(a)
+        tamanos[a] = len(crudo_)
         textos[a] = None if (ext_de(a) in BINARIOS or b'\0' in crudo_[:4096]) else texto_
     tipos = {a: tipo_de(a, ext_de(a), textos[a]) for a in archivos}
-    pruebas = indice_de_pruebas(archivos, tipos)
+    pruebas = indice_de_pruebas(archivos, tipos, textos)
 
     filas = []
     for a in archivos:
@@ -638,17 +646,16 @@ def construir():
         if os.path.basename(a) == 'composer.lock':
             lenguaje = 'JSON (lock de Composer)'
         tipo = tipos[a]
-        crudo, texto = leer(a)
-        binario = ext in BINARIOS or b'\0' in crudo[:4096]
+        texto = textos[a]
+        binario = texto is None
         proyecto = proyecto_de(a)
         fila = {c: '' for c in COLUMNAS}
         fila['archivo'] = a
         fila['proyecto'] = proyecto
-        fila['bytes'] = str(len(crudo))
+        fila['bytes'] = str(tamanos[a])
         fila['lenguaje'] = lenguaje
         if binario:
             fila.update(loc='n/a', loc_codigo='n/a', lineas_comentario='n/a', tiene_comentarios='n/a')
-            texto = None
         else:
             loc, codigo, coment = medir(texto, familia, ext)
             fila.update(loc=str(loc), loc_codigo=str(codigo), lineas_comentario=str(coment))
