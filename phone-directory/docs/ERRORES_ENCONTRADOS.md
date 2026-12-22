@@ -39,7 +39,7 @@ cd phone-directory
 ### 2. `lastInsertId()` vacío se convierte en ID 0 — corregido
 - **Hallazgo original**: con un `lastInsertId()` vacío, `(int) ""` da `0` y se devuelve un ID inválido.
 - **Corrección**: `EntityPDODatabase::validateInsertId()` lanza `DatabaseException` si el ID es vacío o `0`.
-- **Cobertura**: `CrossDatabaseTest` inserta y relee registros contra PostgreSQL en CI (`PHONEDIR_PGSQL_DSN`).
+- **Cobertura**: `CrossDatabase*Test` inserta y relee registros contra PostgreSQL en CI (`PHONEDIR_PGSQL_DSN`).
 
 ### 3. `commit()` fallido deja la transacción abierta — corregido
 - **Hallazgo original**: si algo falla dentro del lote, no se hace rollback y la conexión queda inutilizable.

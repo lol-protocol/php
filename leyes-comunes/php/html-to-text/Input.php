@@ -42,7 +42,7 @@ trait Input
     /** Converts to UTF-8 using the HTTP charset, a <meta> declaration, or a sensible guess. */
     public static function toUtf8(string $html, ?string $httpCharset = null): string
     {
-        $html = preg_replace('/^\xEF\xBB\xBF/', '', $html) ?? $html;
+        $html = stripUtf8Bom($html);
         $charset = $httpCharset;
         if ($charset === null || $charset === '') {
             if (preg_match('/<meta[^>]+charset\s*=\s*["\']?\s*([A-Za-z0-9_\-:.]+)/i', substr($html, 0, 4096), $m)) {

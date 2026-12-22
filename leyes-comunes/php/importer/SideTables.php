@@ -6,21 +6,7 @@ trait SideTables
     /** Filas de un CSV que está junto al maestro, con la cabecera como claves; si falta el archivo, ninguna. */
     private function readSideFile(string $file): array
     {
-        $path = dirname($this->config['csv']) . '/' . $file;
-        if (!file_exists($path)) {
-            return [];
-        }
-        $f = fopen($path, 'r');
-        $header = fgetcsv($f);
-        $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', $header[0]);
-        $rows = [];
-        while (($row = fgetcsv($f)) !== false) {
-            if ($row !== [null]) {
-                $rows[] = array_combine($header, $row);
-            }
-        }
-        fclose($f);
-        return $rows;
+        return csvReadRows(dirname($this->config['csv']) . '/' . $file);
     }
 
     /**
