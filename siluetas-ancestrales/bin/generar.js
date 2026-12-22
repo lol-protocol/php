@@ -7,15 +7,15 @@
 
 import { writeFileSync } from 'node:fs';
 import { readFileSync } from 'node:fs';
-import { generarFamilia, renderizar, generarPersona, generarPersonaConRopaNueva, PEINADOS, BARBAS, TOCADOS, ATUENDOS, PRENDAS, TINTES, REGIONES, ETNIAS, listarCatalogo, distribucionColor, catalogoColores } from '../src/index.js';
+import { generarFamilia, generarHoja, renderizar, generarPersona, generarPersonaConRopaNueva, PEINADOS, BARBAS, TOCADOS, ATUENDOS, PRENDAS, TINTES, REGIONES, ETNIAS, listarCatalogo, distribucionColor, catalogoColores } from '../src/index.js';
 
 const args = process.argv.slice(2);
 const val = (n) => { const i = args.findIndex((a) => a === `--${n}` || (n === 'o' && a === '-o')); return i >= 0 ? args[i + 1] : undefined; };
 const flag = (n) => args.includes(`--${n}`);
 
 // Una opción mal escrita o sin su valor es un error (antes se ignoraba en silencio y salía otra persona).
-const BOOLEANAS = ['ayuda', 'help', 'avisos', 'compacto', 'familia', 'nueva', 'rasgos'];
-const CON_VALOR = ['altura', 'anio', 'atuendo', 'barba', 'brazo-libre', 'cabello', 'clase', 'colores', 'colores-modo', 'contorno', 'corpulencia', 'detalle', 'edad', 'esquema', 'estilo', 'etnia', 'fondo', 'generaciones', 'linaje', 'listar', 'manos', 'peinado', 'piel', 'pose', 'postura', 'region', 'saludo', 'saludo-estilo', 'semilla', 'sexo', 'tocado', 'vestir', 'vista'];
+const BOOLEANAS = ['ayuda', 'help', 'avisos', 'compacto', 'familia', 'hoja', 'nueva', 'rasgos'];
+const CON_VALOR = ['altura', 'cantidad', 'columnas', 'anio', 'atuendo', 'barba', 'brazo-libre', 'cabello', 'clase', 'colores', 'colores-modo', 'contorno', 'corpulencia', 'detalle', 'edad', 'esquema', 'estilo', 'etnia', 'fondo', 'generaciones', 'linaje', 'listar', 'manos', 'peinado', 'piel', 'pose', 'postura', 'region', 'saludo', 'saludo-estilo', 'semilla', 'sexo', 'tocado', 'vestir', 'vista'];
 function distancia(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;
@@ -58,6 +58,7 @@ if (flag('ayuda') || flag('help')) {
   --postura firme|relajada|abierta  --piel ID|#hex  --cabello ID|#hex
   --vista frente|espalda   de espalda la figura sale reflejada, sin rostro ni barba y sin lo que solo se ve por delante (botones, collares, delantales…)
   --familia          árbol de ascendencia en un SVG: --generaciones 1 a 4, --linaje archivo.json ({ etnia, padre: {...}, madre: {...} }), y --etnia --anio --edad --sexo --semilla de la persona
+  --hoja             hoja de contacto: varias siluetas en un SVG, cada una con su semilla (--semilla:1, --semilla:2…): --cantidad 1 a 60 (12 por defecto), --columnas 1 a 12, y --region --anio --sexo --etnia… para todas
   --compacto         SVG unos 7 % más liviano (coordenadas con 1 decimal)
   --detalle minimo|medio|alto  --rasgos  --fondo '#efe9dd'
   --vestir ID,ID,…   viste prenda por prenda (--listar prendas); los colores salen del catálogo de cada una
@@ -112,6 +113,13 @@ const opc = {
 for (const k of Object.keys(opc)) if (opc[k] === undefined) delete opc[k];
 let svg, p;
 try {
+  if (flag('hoja')) {
+    const { semilla, detalle, ...comun } = opc;
+    const h = generarHoja({ semilla, personas: num('cantidad') ?? 12, columnas: num('columnas'), detalle, comun });
+    const salidaH = val('o');
+    if (salidaH) { writeFileSync(salidaH, h.svg + '\n'); console.error(`Escrito ${salidaH} (${h.svg.length} bytes, ${h.personas.length} siluetas)`); } else console.log(h.svg);
+    process.exit(0);
+  }
   if (flag('familia')) {
     const linaje = val('linaje') ? JSON.parse(readFileSync(val('linaje'), 'utf8')) : undefined;
     const f = generarFamilia({ semilla: opc.semilla, generaciones: val('generaciones') === undefined ? 3 : Number(val('generaciones')), anio: opc.anio ?? 1950, edad: opc.edad ?? 30, sexo: opc.sexo, etnia: opc.etnia, linaje, saludo: opc.saludo, detalle: opc.detalle });

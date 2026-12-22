@@ -1,14 +1,14 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { focused, newPage, shownCount } from "./browser.js";
+import { focused, newPage, shownCount, settle } from "./browser.js";
 import { app, skip, laws, TOTAL, url } from "./env.js";
 
 after(() => app.close());
 
 test("country card: opened from the table, focusable, with working downloads", { skip }, async () => {
   const { page, context, summary } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.locator('#lawsTableBody [data-country="us"]').first().focus();
   await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
@@ -31,7 +31,7 @@ test("country card: opened from the table, focusable, with working downloads", {
 
 test("chips: focus moves to the next chip, then to the search box", { skip }, async () => {
   const { page } = await newPage(app.browser);
-  await page.goto(url("region=europe&year=2018-"), { waitUntil: "networkidle" });
+  await settle(page, url("region=europe&year=2018-"));
   assert.notEqual(await page.locator("#filterCount").evaluate((el) => getComputedStyle(el).display), "none");
   await page.locator('#chips [data-chip="0"]').focus();
   await page.keyboard.press("Enter");
@@ -40,7 +40,7 @@ test("chips: focus moves to the next chip, then to the search box", { skip }, as
   assert.equal(await focused(page), "INPUT#q");
   assert.equal(await page.locator("#filterCount").evaluate((el) => getComputedStyle(el).display), "none", "the empty badge is hidden");
 
-  await page.goto(url("region=europe&year=2018-"), { waitUntil: "networkidle" });
+  await settle(page, url("region=europe&year=2018-"));
   await page.locator("#chips [data-clear-filters]").focus();
   await page.keyboard.press("Enter");
   assert.equal(await focused(page), "INPUT#q");
@@ -49,7 +49,7 @@ test("chips: focus moves to the next chip, then to the search box", { skip }, as
 
 test("export holds exactly the filtered rows, with a BOM and quoted commas", { skip }, async () => {
   const { page, summary } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.fill("#q", "gdpr");
   await page.waitForTimeout(300);
   const [download] = await Promise.all([page.waitForEvent("download"), page.click("#exportBtn")]);
@@ -64,7 +64,7 @@ test("export holds exactly the filtered rows, with a BOM and quoted commas", { s
 
 test("language comes from the URL, switches live and stays in the URL", { skip }, async () => {
   const { page, summary, problems } = await newPage(app.browser);
-  await page.goto(`${app.base}?lang=fra`, { waitUntil: "networkidle" });
+  await settle(page, `${app.base}?lang=fra`);
   assert.equal(await page.locator("#searchBtn").textContent(), "Rechercher");
   assert.equal(await page.evaluate(() => document.documentElement.lang), "fr");
   assert.equal(await page.inputValue("#languageSelect"), "fra");

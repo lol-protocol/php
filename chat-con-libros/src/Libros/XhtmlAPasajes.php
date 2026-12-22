@@ -44,11 +44,13 @@ final class XhtmlAPasajes
         $bloques = [];
         self::recorrer($cuerpo, $bloques);
 
+        $tituloToc = $tituloToc !== null ? self::sinPieDeIlustracion($tituloToc) : null;
         $capitulo = $tituloToc ?? 'Sección ' . $n;
         $vistoEncabezado = false;
         $pasajes = [];
         foreach ($bloques as [$tipo, $texto]) {
             if ($tipo === 'encabezado') {
+                $texto = self::sinPieDeIlustracion($texto);
                 $valido = $texto !== '' && mb_strlen($texto) <= self::TITULO_MAXIMO;
                 $contenido = $tituloToc !== null && !$vistoEncabezado
                     && mb_stripos($tituloToc, $texto) !== false;
@@ -61,6 +63,22 @@ final class XhtmlAPasajes
             }
         }
         return $pasajes;
+    }
+
+    /**
+     * Quita el pie de una ilustración que algunas ediciones ilustradas de Project Gutenberg dejan pegado delante del título,
+     * en su tabla de contenido y dentro del propio encabezado: «I hope Mr. Bingley will like it. CHAPTER II.» queda en «CHAPTER II.». Solo si el título
+     * termina en una palabra de capítulo en MAYÚSCULAS y un número, y lo de delante trae alguna minúscula (un pie es una
+     * frase; «BOOK I CHAPTER 1» es un título y no se toca).
+     */
+    public static function sinPieDeIlustracion(string $titulo): string
+    {
+        $palabra = 'CHAPTER|CAP[ÍI]TULO|CHAPITRE|KAPITEL|CAPITOLO|HOOFDSTUK';
+        if (preg_match('/^(.{3,}?)\s+((?:' . $palabra . ')) ?([IVXLCDM]+|\d{1,3})\.?$/u', $titulo, $m) !== 1
+            || preg_match('/\p{Ll}/u', $m[1]) !== 1) {
+            return $titulo;
+        }
+        return $m[2] . ' ' . $m[3] . (str_ends_with($titulo, '.') ? '.' : '');
     }
 
     /**

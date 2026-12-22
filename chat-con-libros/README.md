@@ -373,7 +373,8 @@ libro no responde para ver si el chat calla (`php bin/generar-preguntas.php libr
    encuentra la carta aunque el libro nunca diga «mensaje». Para un libro concreto, pon un
    `<libro>.sinonimos.tsv` junto al `.txt`: se suma al de su idioma.
 5. **Índice** (`src/Busqueda/Indice.php`): cada pasaje es un vector de pesos TF-IDF normalizado. Una
-   pregunta se convierte al mismo espacio, y el puntaje es el coseno entre los dos.
+   pregunta se convierte al mismo espacio, y el puntaje es el coseno entre los dos. El coseno es lo que decide si
+   se cita o se calla (el umbral); el orden de los pasajes lo da BM25 (`Indice::buscarBm25`), que pesa la longitud.
 6. **Libros largos** (`src/Busqueda/AjustesDeBusqueda.php`, `src/Libros/Ventanas.php`): ver «Libros largos».
 7. **Respuesta** (`src/Chat/Conversador.php`, `src/Chat/Dialogo.php`): si el puntaje de un pasaje pasa el
    umbral de 0,10, se cita (hasta dos; con IA, hasta cuatro se le dan al modelo). Si ninguno lo

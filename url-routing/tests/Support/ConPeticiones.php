@@ -15,7 +15,7 @@ use App\Support\Datos\Migrator;
  */
 trait ConPeticiones
 {
-    private static string $dir;
+    protected static string $dir;
 
     public static function setUpBeforeClass(): void
     {
@@ -44,13 +44,13 @@ trait ConPeticiones
         return [];
     }
 
-    private function db(): Database
+    protected function db(): Database
     {
         return new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
     }
 
     /** @return string lo que el sitio ha escrito en su registro hasta ahora */
-    private function registro(): string
+    protected function registro(): string
     {
         return (string)@file_get_contents(self::$dir . '/app.log');
     }
@@ -62,7 +62,7 @@ trait ConPeticiones
      * @param array<string, string> $env
      * @return array{int, string, string} [estado, cuerpo, id de la sesión]
      */
-    private function pedir(string $uri, string $metodo = 'GET', array $post = [], ?string $sid = null, ?string $secreto = null, array $env = []): array
+    protected function pedir(string $uri, string $metodo = 'GET', array $post = [], ?string $sid = null, ?string $secreto = null, array $env = []): array
     {
         $autorizacion = $secreto === null ? '' : 'Basic ' . base64_encode('alguien:' . $secreto);
         $cmd = [PHP_BINARY, '-d', 'display_errors=stderr', __DIR__ . '/request.php',
@@ -84,7 +84,7 @@ trait ConPeticiones
     }
 
     /** @return array{string, string} [id de la sesión, token CSRF] de la página en `$uri` */
-    private function formulario(string $uri, ?string $secreto = null): array
+    protected function formulario(string $uri, ?string $secreto = null): array
     {
         [$codigo, $cuerpo, $sid] = $this->pedir($uri, secreto: $secreto);
         $this->assertSame(200, $codigo, $uri);

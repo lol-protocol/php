@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generarSVG, generarFamilia } from '../src/index.js';
+import { generarSVG, generarFamilia, generarHoja } from '../src/index.js';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Se empaquetan el código (src/) y el catálogo (datos/catalogo/); cada módulo se nombra por su ruta desde la raíz.
@@ -66,9 +66,16 @@ export function empaquetar() {
 
 // ---------- Ejemplos ----------
 
+/** El SVG de un ejemplo de datos/ejemplos.json: una persona, un árbol de familia (`tipo: 'familia'`) o una hoja de contacto (`tipo: 'hoja'`). */
+function svgDeEjemplo(e) {
+  if (e.tipo === 'familia') return generarFamilia(e.opciones).svg;
+  if (e.tipo === 'hoja') return generarHoja(e.opciones).svg;
+  return generarSVG(e.opciones);
+}
+
 function ejemplos() {
   const lista = JSON.parse(readFileSync(join(RAIZ, 'datos', 'ejemplos.json'), 'utf8'));
-  return lista.map((e) => [`${e.archivo}.svg`, `${e.tipo === 'familia' ? generarFamilia(e.opciones).svg : generarSVG(e.opciones)}\n`]);
+  return lista.map((e) => [`${e.archivo}.svg`, `${svgDeEjemplo(e)}\n`]);
 }
 
 const salidas = [[join('dist', 'siluetas-ancestrales.js'), empaquetar()], ...ejemplos().map(([n, s]) => [join('ejemplos', n), s])];

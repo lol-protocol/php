@@ -13,7 +13,7 @@ use App\Support\Datos\Database;
  */
 trait ConExclusiones
 {
-    private function excluir(Database $db, int $persona, string $estado = 'activa'): void
+    protected function excluir(Database $db, int $persona, string $estado = 'activa'): void
     {
         $prueba = in_array($estado, ['activa', 'revocada'], true) ? 'Cédula vista.' : null;
         $razon = $estado === 'rechazada' ? 'otra' : null;
