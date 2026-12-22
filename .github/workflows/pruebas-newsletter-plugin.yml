@@ -46,3 +46,21 @@ jobs:
 
       - name: Los documentos son coherentes entre sí
         run: php newsletter-plugin/bin/comprobar-docs.php
+
+  phpstan:
+    name: Análisis estático (PHPStan)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: phpstan:2.1
+
+      - name: PHPStan (nivel max, ver phpstan.neon.dist)
+        working-directory: newsletter-plugin
+        run: phpstan analyse --no-progress

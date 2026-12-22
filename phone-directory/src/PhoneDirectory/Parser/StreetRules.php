@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Parser;
 
+use PhoneDirectory\Utf8;
 use PhoneDirectory\Exception\InvalidLanguageException;
 
 /**
@@ -55,7 +56,7 @@ final class StreetRules
     /** Whether the line has a street word (a strong street). */
     public static function hasStreetWord(string $line, string $language): bool
     {
-        if (!mb_check_encoding($line, 'UTF-8')) {
+        if (!Utf8::valid($line)) {
             return false;
         }
 
@@ -78,7 +79,7 @@ final class StreetRules
             return $line;
         }
 
-        if (!mb_check_encoding($line, 'UTF-8') || PhonePattern::isOnlyAPhoneNumber($line, $language)) {
+        if (!Utf8::valid($line) || PhonePattern::isOnlyAPhoneNumber($line, $language)) {
             return null;
         }
 

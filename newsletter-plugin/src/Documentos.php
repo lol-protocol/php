@@ -21,15 +21,8 @@ final class Documentos
     {
         $raiz = rtrim($raiz, '/');
         $textos = [];
-        foreach (glob($raiz . '/*.md') ?: [] as $archivo) {
-            $textos[basename($archivo)] = self::leer($archivo);
-        }
-        $iterador = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($raiz . '/docs', \FilesystemIterator::SKIP_DOTS));
-        foreach ($iterador as $archivo) {
-            if ($archivo->isFile() && $archivo->getExtension() === 'md') {
-                $relativa = substr($archivo->getPathname(), strlen($raiz) + 1);
-                $textos[$relativa] = self::leer($archivo->getPathname());
-            }
+        foreach (glob($raiz . '/{,docs/,docs/*/}*.md', GLOB_BRACE) ?: [] as $archivo) {
+            $textos[substr($archivo, strlen($raiz) + 1)] = self::leer($archivo);
         }
         ksort($textos);
         return new self($textos);
@@ -72,7 +65,10 @@ final class Documentos
         return $this->textos[$ruta] ?? throw new RuntimeException("No hay un documento $ruta");
     }
 
-    /** Cada documento con su texto, para recorrerlos todos. @return array<string,string> */
+    /**
+     * Cada documento con su texto, para recorrerlos todos.
+     * @return array<string,string> ruta => texto
+     */
     public function todos(): array
     {
         return $this->textos;
