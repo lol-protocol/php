@@ -27,6 +27,7 @@ require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Busqueda\AjustesDeBusqueda;
 use ChatLibros\Chat\Conversador;
+use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Medicion\Aciertos;
@@ -66,7 +67,11 @@ function leerArgumentos(array $argv): array
 [$archivos, $modo, $detalle] = leerArgumentos($argv);
 $filas = [];
 for ($i = 0; $i < count($archivos); $i += 2) {
-    $libro = Libro::desdeArchivo($archivos[$i]);
+    try {
+        $libro = Libro::desdeArchivo($archivos[$i]);
+    } catch (\RuntimeException $e) {
+        Consola::fallar($e->getMessage());
+    }
     $idioma = Idioma::cargar($libro->idioma);
     $ajustes = match ($modo) {
         'parrafos' => AjustesDeBusqueda::parrafos(),
