@@ -28,6 +28,7 @@
     leerFecha: modulos.leerFecha.leerFecha,
     estiloAntiguoDisponible: modulos.avisosDeCalendario.estiloAntiguoDisponible,
     notaDelCalendario: modulos.avisosDeCalendario.notaDelCalendario,
+    ILEGIBLE: modulos.calcular.ILEGIBLE,
     calcular: modulos.calcular.calcular,
     fechaTexto: modulos.formato.fechaTexto,
     grados: modulos.formato.grados,
