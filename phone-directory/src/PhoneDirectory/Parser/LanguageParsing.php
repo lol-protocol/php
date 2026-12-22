@@ -15,10 +15,7 @@ trait LanguageParsing
     /** @return list<ParsedEntry> */
     public function parseFile(string $filePath, ?string $language = null): array
     {
-        if (!file_exists($filePath)) {
-            throw new \RuntimeException("File not found: {$filePath}");
-        }
-
+        LineReader::assertReadable($filePath);
         // Two streaming passes (detect, then parse) instead of holding the whole file in memory.
         $language ??= $this->languages->detect(LineReader::read($filePath));
 
@@ -40,10 +37,7 @@ trait LanguageParsing
     public function parseFileInBatches(string $filePath, int $batchSize = 1000, ?string $language = null): \Generator
     {
         self::assertBatchSize($batchSize);
-        if (!file_exists($filePath)) {
-            throw new \RuntimeException("File not found: {$filePath}");
-        }
-
+        LineReader::assertReadable($filePath);
         $language ??= $this->languages->detect(LineReader::read($filePath));
         $this->assertSupported($language);
 

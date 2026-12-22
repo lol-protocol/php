@@ -268,3 +268,12 @@ comprobar('XHTML: un <br> separa las palabras en vez de pegarlas (verso uno<br/>
     && $textos('<div>línea<br/>otra</div><p><span>a<br/>b</span></p>') === ['línea otra', 'a b']);
 comprobar('XHTML: el script, el estilo, el MathML y el SVG dentro de un párrafo no suman su texto',
     $textos('<p>Texto <script>var x=1;</script>fin <math><mi>x</mi></math> ok <svg><title>dibujo</title></svg><style>p{}</style>listo</p>') === ['Texto fin ok listo']);
+
+$ilustrado = XhtmlAPasajes::pasajes('<html><body><h2><span class="caption">I hope Mr. Bingley will like it.</span><br/>CHAPTER II.</h2><p>R. BENNET was among the earliest.</p><h2>“On the Stairs.” CHAPTERXXVII.</h2><p>Otra.</p></body></html>', null, 1);
+comprobar('EPUB ilustrado: el pie de una ilustración no se pega al título del capítulo (también «CHAPTERXXVII»)',
+    array_column($ilustrado, 'capitulo') === ['CHAPTER II.', 'CHAPTER XXVII.'], json_encode(array_column($ilustrado, 'capitulo')) ?: '');
+comprobar('EPUB ilustrado: un título que ya es un título (todo mayúsculas, sin pie) no se toca',
+    XhtmlAPasajes::sinPieDeIlustracion('BOOK I CHAPTER 1') === 'BOOK I CHAPTER 1' && XhtmlAPasajes::sinPieDeIlustracion('CHAPTER IV.') === 'CHAPTER IV.'
+    && XhtmlAPasajes::sinPieDeIlustracion('Chapter I. The Beginning') === 'Chapter I. The Beginning');
+comprobar('EPUB ilustrado: se limpia también en otros idiomas',
+    XhtmlAPasajes::sinPieDeIlustracion('Un pie de página. CAPÍTULO 12') === 'CAPÍTULO 12' && XhtmlAPasajes::sinPieDeIlustracion('Eine Bildunterschrift. KAPITEL V.') === 'KAPITEL V.');

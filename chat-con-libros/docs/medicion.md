@@ -181,7 +181,7 @@ Ocho libros (inglés, francés, portugués, italiano, español, alemán, chino y
 - **Preguntas escritas a mano** (65): el capítulo a la primera pasa de 45 a 47.
 - **Parámetros:** k1 entre 0,8 y 2 y b entre 0,5 y 1 dan lo mismo (79 a 80 %); se dejaron los estándar.
 - **Velocidad:** el índice invertido hace cada pregunta algo más rápida que el coseno (inglés: de 13 a 8 ms).
-- **Solo libro largo:** en el modo de párrafos (libros cortos) no se probó, y sigue con coseno.
+- **También por párrafos:** en el modo de párrafos (libros cortos) BM25 ordena y cada pasaje tiene que pasar el umbral con su coseno (`BuscadorDePasajes::porBm25`). Forzando ese modo en los 8 libros, el capítulo a la primera pasa de 50 % a 76 % (1.119 → 1.706 de 2.240; el ruso, que va por párrafos de verdad, de 103 a 134 de 140) y, con las 65 preguntas a mano, de 58 % a 68 % (38 → 44). El coseno de un párrafo corto le ganaba a uno largo que sí respondía; BM25 pesa la longitud. Lo que calla no cambia (699 de 700). El modo de libro largo sigue por delante (86 %).
 - **En Java** hace lo mismo (`Indice.buscarBm25`); `pruebas/datos/vectores-largo.tsv` se regeneró y las dos versiones dan las mismas citas y puntajes.
 
 ## Realimentación de pseudo-relevancia (no ayudó)

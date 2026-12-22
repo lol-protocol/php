@@ -79,6 +79,16 @@ final class PruebasNucleo {
         List<Indice.Resultado> r = bm.buscarBm25(List.of("alfa", "beta"), 10);
         comprobar("BM25 deja solo los pasajes con alguna palabra de la consulta", r.size() == 3 && r.stream().noneMatch(x -> x.pasaje() == 2));
         comprobar("BM25 satura la frecuencia: el pasaje corto con las dos palabras le gana al que repite una cinco veces", r.get(0).pasaje() == 1);
+        List<List<String>> parr = List.of(List.of("alfa", "x"), List.of("alfa", "beta", "p1", "p2", "p3", "p4"), List.of("otro", "tema"), List.of("mas", "cosas"));
+        List<Pasaje> unidadesPar = new java.util.ArrayList<>();
+        for (int i = 0; i < parr.size(); i++) {
+            unidadesPar.add(new Pasaje("C" + i, String.join(" ", parr.get(i))));
+        }
+        Indice indicePar = new Indice(parr);
+        List<Conversador.Cita> porBm = new BuscadorDePasajes(indicePar, null, unidadesPar, 0.1, 5, 0.0, true).buscar(List.of("alfa", "beta"), 2);
+        comprobar("por párrafos, con BM25 gana el pasaje que trae las dos palabras y se cita su coseno",
+                porBm.size() == 2 && porBm.get(0).capitulo().equals("C1") && porBm.get(1).capitulo().equals("C0")
+                        && new BuscadorDePasajes(indicePar, null, unidadesPar, 0.5, 5, 0.0, true).buscar(List.of("alfa", "beta"), 2).size() == 1);
         comprobar("BM25 sin palabras conocidas no da nada, y repetir la consulta no suma dos veces",
                 bm.buscarBm25(List.of("nada"), 5).isEmpty() && bm.buscarBm25(List.of("alfa", "alfa"), 5).equals(bm.buscarBm25(List.of("alfa"), 5)));
     }

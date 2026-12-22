@@ -132,6 +132,21 @@ export interface Familia {
   personas: Array<{ ruta: string; rol: string; generacion: number; sexo: Sexo; edad: number; anio: number; nacimiento: number; etnia: string; nombre: string; persona: Persona }>;
 }
 
+export interface OpcionesHoja {
+  semilla?: number | string;
+  personas?: number | OpcionesPersona[];
+  comun?: OpcionesPersona;
+  columnas?: number;
+  titulo?: string;
+  etiquetas?: boolean;
+  detalle?: 'minimo' | 'medio' | 'alto';
+}
+export interface Hoja { svg: string; titulo: string; columnas: number; filas: number; personas: Array<{ indice: number; persona: Persona }> }
+export const PERSONAS_MIN: number;
+export const PERSONAS_MAX: number;
+export const COLUMNAS_MIN: number;
+export const COLUMNAS_MAX: number;
+
 export const GENERACIONES_MIN: number;
 export const GENERACIONES_MAX: number;
 export const ATUENDOS: Atuendo[];
@@ -156,6 +171,7 @@ export function generarPersonaConRopaNueva(opc?: OpcionesPersona): Persona;
 export function generarSVG(opc?: OpcionesPersona): string;
 export function renderizar(persona: Persona, opciones?: OpcionesRenderizado): string;
 export function generarFamilia(opc?: OpcionesFamilia): Familia;
+export function generarHoja(opc?: OpcionesHoja): Hoja;
 export function nombreDeRuta(ruta: string): string;
 export function buscarAtuendos(filtro?: Record<string, unknown>): Atuendo[];
 export function listarCatalogo(...args: unknown[]): unknown;
