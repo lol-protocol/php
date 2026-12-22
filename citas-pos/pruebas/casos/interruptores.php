@@ -106,6 +106,14 @@ $pruebas['render --interruptores no se combina con --comprobar ni con --destino 
     igual(2, $codigo);
 };
 
+$pruebas['render: --interruptores= o --destino= sin carpeta se rechazan con el uso, sin escribir nada'] = function (): void {
+    foreach (['--interruptores=', '--destino='] as $vacio) {
+        [$codigo, $texto] = correr(RAIZ . '/bin/render.php', [$vacio]);
+        igual(2, $codigo);
+        verdadero(str_contains($texto, 'necesitan una carpeta'), $texto);
+    }
+};
+
 $pruebas['render --interruptores: un interruptor que no se puede leer corta antes de escribir'] = function (): void {
     $out = temporal() . '/generado/piezas';
     [$codigo, $texto] = correr(RAIZ . '/bin/render.php', ['--interruptores=/no/existe', '--destino=' . $out]);

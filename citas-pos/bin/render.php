@@ -32,8 +32,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/cargar.php';
 
-/** @param list<string> $argv */
-function main(array $argv): int
+/**
+ * Lo que pide la línea de comandos, ya comprobado.
+ *
+ * @param list<string> $argv
+ * @return array{interruptores: string|null, destino: string, comprobando: bool}
+ * @throws InvalidArgumentException con el mensaje para mostrar si las opciones no se pueden combinar
+ */
+function leerArgumentos(array $argv): array
 {
     $carpetaDeInterruptores = null;
     $destino = CARPETA_PIEZAS;
@@ -46,22 +52,51 @@ function main(array $argv): int
     }
     $comprobando = in_array('--comprobar', $argv, true);
     if ($carpetaDeInterruptores === '' || $destino === '') {
-        fwrite(STDERR, "ERROR  --interruptores y --destino necesitan una carpeta: --interruptores=../interruptores --destino=/ruta\n");
-        return 2;
+        throw new InvalidArgumentException("--interruptores y --destino necesitan una carpeta: --interruptores=../interruptores --destino=/ruta");
     }
     if ($comprobando && ($carpetaDeInterruptores !== null || $destino !== CARPETA_PIEZAS)) {
-        fwrite(STDERR, "ERROR  --comprobar compara generado/piezas/ con lo que se genera sin filtrar: no admite --interruptores ni --destino.\n");
-        return 2;
+        throw new InvalidArgumentException('--comprobar compara generado/piezas/ con lo que se genera sin filtrar: no admite --interruptores ni --destino.');
     }
     if ($carpetaDeInterruptores !== null && ($destino === CARPETA_PIEZAS || (realpath($destino) !== false && realpath($destino) === realpath(CARPETA_PIEZAS)))) {
-        fwrite(STDERR, "ERROR  --interruptores necesita --destino=<otra carpeta>: filtrar sobre generado/piezas/ borraría las piezas guardadas.\n");
+        throw new InvalidArgumentException('--interruptores necesita --destino=<otra carpeta>: filtrar sobre generado/piezas/ borraría las piezas guardadas.');
+    }
+    return ['interruptores' => $carpetaDeInterruptores, 'destino' => $destino, 'comprobando' => $comprobando];
+}
+
+/**
+ * --comprobar: compara lo que se generaría con lo guardado en generado/piezas/.
+ *
+ * @param array<string, string> $archivos
+ */
+function comprobarPiezas(array $archivos): int
+{
+    $diferencias = diferenciasConLoGuardado($archivos);
+    foreach ($diferencias as $diferencia) {
+        fwrite(STDERR, "ERROR  $diferencia\n");
+    }
+    if ($diferencias !== []) {
+        fwrite(STDERR, "Corre: php citas-pos/bin/render.php\n");
+        return 1;
+    }
+    echo 'generado/piezas/ está al día (' . count($archivos) . " archivos).\n";
+    return 0;
+}
+
+/** @param list<string> $argv */
+function main(array $argv): int
+{
+    try {
+        $opciones = leerArgumentos($argv);
+    } catch (InvalidArgumentException $error) {
+        fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
         return 2;
     }
+    $destino = $opciones['destino'];
     // Los canales se leen antes de generar o escribir nada: un interruptor ilegible no deja el destino a medias.
     $canales = null;
-    if ($carpetaDeInterruptores !== null) {
+    if ($opciones['interruptores'] !== null) {
         try {
-            $canales = canalesActivosDeInterruptores($carpetaDeInterruptores);
+            $canales = canalesActivosDeInterruptores($opciones['interruptores']);
         } catch (Throwable $error) {
             fwrite(STDERR, 'ERROR  --interruptores: ' . $error->getMessage() . "\n");
             return 2;
@@ -82,17 +117,8 @@ function main(array $argv): int
         echo 'Sin generar, falta su revisión en datos/dinamicos/revisiones.csv: ' . implode(', ', $pendientes) . ".\n";
     }
 
-    if ($comprobando) {
-        $diferencias = diferenciasConLoGuardado($archivos);
-        foreach ($diferencias as $diferencia) {
-            fwrite(STDERR, "ERROR  $diferencia\n");
-        }
-        if ($diferencias !== []) {
-            fwrite(STDERR, "Corre: php citas-pos/bin/render.php\n");
-            return 1;
-        }
-        echo 'generado/piezas/ está al día (' . count($archivos) . " archivos).\n";
-        return 0;
+    if ($opciones['comprobando']) {
+        return comprobarPiezas($archivos);
     }
 
     escribirPiezas($destino, $archivos);
