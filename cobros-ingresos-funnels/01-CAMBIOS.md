@@ -202,3 +202,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `PagoRepository` (157 → 121): el listado de la pantalla de Pagos, su exportación y la consulta que comparten (`listado`, `exportar`,
 	`consultaDelListado`) pasan a `ListadoDePagos` (83), como ya hicieron `ListadoDeBoletas` y `ListadoDeNotas`. `PagoRepository` conserva
 	`listado()` y `exportar()`, delegando; se queda con guardar, bloquear, leer, editar y el historial de un cliente. Mismas consultas.
+
+## Decimonovena pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `ComprobadorDeAcceso` (153 → 110): validar la dirección (`normalizar`) pasa a `DireccionDelPanel` (37) y el GET sin credenciales
+	(`pedirPorHttp`) a `PedidoSinCredenciales` (52). `ComprobadorDeAcceso` conserva `normalizar()` y `pedirPorHttp()`, delegando, y se
+	queda con las rutas, los veredictos y el resultado; `bin/comprobar_acceso.php` y las pruebas no cambian.
