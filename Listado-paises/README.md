@@ -508,8 +508,9 @@ Banco Mundial. `ourworldindata.org`, `www.prb.org` y `api.worldbank.org` se habi
   2022): natalidad por época antes de 1800 y total de comparación. No lo lee ningún script.
 - [API del Banco Mundial](https://api.worldbank.org/v2/country/all/indicator/SP.DYN.CBRT.IN?format=json&per_page=20000&date=1960:2025),
   `SP.DYN.CBRT.IN` (tasa bruta de natalidad), bajada el 11 de noviembre de 2026 con datos hasta
-  2024. Tampoco tiene versiones fijas: si el Banco Mundial la actualiza, la verificación de
-  `fuentes.sha256` falla y hay que rehacer el manifiesto con `--escribir-manifiesto`.
+  2024. No tiene versiones fijas, así que `fuentes.sha256` no guarda su SHA-256 (`SIN_HASH` en
+  `listado/descarga/catalogo.py`): si el Banco Mundial la actualiza y eso cambia algún dato, lo avisa
+  el `git diff` de `--rehacer`, no la verificación del manifiesto.
 - William M. Denevan (ed.), *The Native Population of the Americas in 1492*, 2.ª ed., University of
   Wisconsin Press, 1992: población de América en 1492 por región (`DENEVAN` en
   `preparar_datos.py`).
@@ -563,9 +564,10 @@ baja las 436 fuentes (unos 35 MB) desde sus commits fijos, compara cada una con 
 `fuentes.sha256` y corre todos los scripts. Si las fuentes no cambiaron, el proyecto queda
 idéntico. El job `reproducir` de `pruebas-listado-paises.yml` lo hace en la CI cuando se lanza a
 mano (*Run workflow*) y el día 3 de cada mes, y falla si algún archivo cambia; la corrida mensual, si falla, abre un issue (uno solo mientras siga abierto) con el enlace y los pasos para rehacer el manifiesto. Como el grapher de
-Our World in Data y la API del Banco Mundial no tienen versiones fijas, una falla mensual suele
-querer decir que una de las dos se actualizó: hay que bajarla, revisar el cambio y rehacer el
-manifiesto con `--escribir-manifiesto`.
+Our World in Data no tiene versiones fijas, una falla mensual suele querer decir que se actualizó:
+hay que bajarlo, revisar el cambio y rehacer el manifiesto con `--escribir-manifiesto`. La API del
+Banco Mundial tampoco, pero no está en el manifiesto: si cambia y eso altera algún dato, la corrida
+falla en «Comprobar que nada cambió», y los archivos cambiados se commitean tras revisarlos.
 
 `descargar_fuentes.py` es la única lista de fuentes: tiene la URL fija de cada archivo y los
 argumentos con que se llama a cada script. Para correr un paso suelto, mira ahí sus argumentos.
