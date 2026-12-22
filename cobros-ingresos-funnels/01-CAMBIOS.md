@@ -155,3 +155,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `AuditoriaRepository` (188 → 63): el historial paginado por cursor (`pagina`, `cursorDe` y la lectura del cursor) pasa a
 	`HistorialDeAuditoria`. `AuditoriaRepository` se queda con escribir (`auditar` y `registrar`), que es lo que usan todos los
 	flujos. Mismas consultas; cambian `AuditoriaController` y las pruebas.
+
+## Duodécima pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `EstadoDelSistema` (188 → 124): la fila de tasas pasa a `Estado/ComprobacionDeTasas` y la de respaldos (con
+	`HORAS_MAXIMAS_SIN_RESPALDO`) a `Estado/ComprobacionDeRespaldos`. `EstadoDelSistema` se queda con la base, las migraciones, los
+	anonimizados, `comprobar()`, `todoEnOrden()` y `hace()`. Mismos textos y mismas condiciones; las pruebas no cambian porque solo usan
+	la API de `EstadoDelSistema`.

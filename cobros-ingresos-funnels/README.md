@@ -742,6 +742,7 @@ src/
                         la clave solo en el entorno) y la de la carpeta (CarpetaDeRespaldos:
                         listar y borrar los viejos) son sus dos piezas
   Estado/               EstadoDelSistema: las cinco comprobaciones de bin/estado.php
+                        (las de tasas y respaldos, en ComprobacionDeTasas y ComprobacionDeRespaldos)
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
                         el servidor web lo protege (bin/comprobar_acceso.php),
                         testeado con un php -S que hace de panel
