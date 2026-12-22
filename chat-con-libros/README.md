@@ -405,6 +405,7 @@ editores los dibujan, y `mmdc` (mermaid-cli) los convierte a SVG o PNG.
 php pruebas/ejecutar.php              # el núcleo, los 9 idiomas, los libros largos y su paráfrasis, Gutenberg, los EPUB, las colecciones, la API web y el modo con IA (con un cliente falso)
 php bin/vectores.php --comprobar      # que pruebas/datos/vectores*.tsv estén al día
 php bin/manifiesto.php --comprobar    # que manifiesto.tsv esté al día
+phpstan analyse --no-progress        # análisis estático, nivel 6 (phpstan.neon.dist); la CI usa PHPStan 2.1
 ```
 
 `pruebas/ejecutar.php` solo trae los ayudantes y carga, en orden, los temas de `pruebas/secciones/*.php` (comparten sus

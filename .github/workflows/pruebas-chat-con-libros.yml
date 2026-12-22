@@ -62,6 +62,27 @@ jobs:
         working-directory: chat-con-libros
         run: php bin/manifiesto.php --comprobar
 
+  phpstan:
+    name: "chat-con-libros: análisis estático (PHPStan)"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Sin el SDK de Anthropic (es opcional): phpstan.neon.dist ignora que no vea sus clases.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: dom, mbstring, zip
+          coverage: none
+          tools: phpstan:2.1
+
+      - name: PHPStan (nivel 6, ver phpstan.neon.dist)
+        working-directory: chat-con-libros
+        run: phpstan analyse --no-progress
+
   java:
     name: "chat-con-libros: port a Java"
     runs-on: ubuntu-24.04
