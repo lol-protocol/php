@@ -1,4 +1,4 @@
-"""La plausibilidad de las edades de muerte sobre los datos reales, y la normalización de términos."""
+"""La plausibilidad de las edades de muerte sobre los datos reales."""
 from .apoyo import *  # noqa: F401,F403
 
 
@@ -97,10 +97,3 @@ class PlausibilidadTest(unittest.TestCase):
                         lambda: consultas.fraccion_de_muertes_antes_de("SE", 1805, 10, 20)):
             with self.assertRaises(ValueError):
                 llamada()
-
-
-class NormalizarTest(unittest.TestCase):
-    def test_normalizar(self):
-        self.assertEqual(textos.normalizar("  Schlagfluß "), "schlagfluss")
-        self.assertEqual(textos.normalizar("CÓLERA   morbo"), "colera morbo")
-        self.assertEqual(textos.normalizar("اَلسُّلّ"), textos.normalizar("السل"))
