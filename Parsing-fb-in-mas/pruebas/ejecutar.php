@@ -132,6 +132,11 @@ igual('cruce: el mismo nombre compuesto y en NFD (tilde suelta) se cruza', [1, 1
     count(Cruce::candidatos([$fallecido($compuesto, '1850')], [$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')])['candidatos']),
     count(Cruce::candidatos([$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')], [$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')])['candidatos']),
 ]);
+// Puntuación que no es espacio ni guion corto: separa palabras («Jean–Luc», «(de Soto)») y el apóstrofo une («O'Brien» = «OBrien»)
+foreach ([['Jean–Luc Picard', 'Jean Luc Picard'], ['Ana López (de Soto)', 'Ana López Soto'], ["Patrick O'Brien", 'Patrick OBrien'], ['Patrick O’Brien', "Patrick O'Brien"], ['Ana "Anita" Soto', 'Ana Anita Soto']] as [$uno, $otro]) {
+    igual("cruce: «{$uno}» se cruza con «{$otro}»", 1, count(Cruce::candidatos([$fallecido($uno, '1850')], [$fallecido($otro, '1850')])['candidatos']));
+}
+igual('cruce: «Patrick O\'Brien» no es «Patrick Brien»', 0, count(Cruce::candidatos([$fallecido("Patrick O'Brien", '1850')], [$fallecido('Patrick Brien', '1850')])['candidatos']));
 igual('cruce: «María de la Cruz» no es «José de la Cruz»', 0,
     count(Cruce::candidatos([$fallecido('María de la Cruz', '1850')], [$fallecido('José de la Cruz', '1850')])['candidatos']));
 igual('cruce: «María de la Cruz Soto» sí es «Maria Cruz Soto»', 1,
