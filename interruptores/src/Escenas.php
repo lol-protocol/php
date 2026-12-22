@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores;
 
 require_once __DIR__ . '/Archivos.php';
+require_once __DIR__ . '/CargadorEscenas.php';
+require_once __DIR__ . '/EscenasUltima.php';
 
 /**
  * Escenas: conjuntos de cambios con nombre (mantenimiento, apagado de emergencia, campaña…), definidos en escenas.json.
@@ -23,6 +25,8 @@ require_once __DIR__ . '/Archivos.php';
  */
 final class Escenas
 {
+    use EscenasUltima;
+
     /** @var array<string, array<string, mixed>> */
     private array $escenas = [];
 
@@ -31,41 +35,7 @@ final class Escenas
         private readonly Interruptores $interruptores,
         private readonly string $rutaUltima,
     ) {
-        $crudo = @file_get_contents($rutaEscenas);
-        if ($crudo === false) {
-            throw new \RuntimeException("No se puede leer las escenas: {$rutaEscenas}");
-        }
-        $datos = json_decode($crudo, true, 512, JSON_THROW_ON_ERROR);
-        if (!is_array($datos) || !isset($datos['escenas']) || !is_array($datos['escenas'])) {
-            throw new \RuntimeException('escenas.json no tiene la lista «escenas».');
-        }
-        $tipos = array_unique(array_column($interruptores->catalogo(), 'tipo'));
-        $refs = array_flip(array_keys($interruptores->interruptores()));
-        foreach ($datos['escenas'] as $e) {
-            $id = (string) ($e['id'] ?? '');
-            if (preg_match('/^[a-z0-9-]{2,32}$/', $id) !== 1 || isset($this->escenas[$id])) {
-                throw new \RuntimeException("Escena sin id válido o repetida: «{$id}».");
-            }
-            $e['nombre'] = (string) ($e['nombre'] ?? $id);
-            $e['descripcion'] = (string) ($e['descripcion'] ?? '');
-            $e['confirmar'] = (bool) ($e['confirmar'] ?? false);
-            foreach (['apagar', 'encender', 'mantener', 'apagar_tipos'] as $clave) {
-                $e[$clave] = array_values($e[$clave] ?? []);
-            }
-            foreach (['apagar', 'encender', 'mantener'] as $clave) {
-                foreach ($e[$clave] as $ref) {
-                    if (!isset($refs[$ref])) {
-                        throw new \RuntimeException("La escena «{$id}» nombra «{$ref}», que no existe.");
-                    }
-                }
-            }
-            foreach ($e['apagar_tipos'] as $tipo) {
-                if (!in_array($tipo, $tipos, true)) {
-                    throw new \RuntimeException("La escena «{$id}» usa el tipo «{$tipo}», que ninguna función tiene.");
-                }
-            }
-            $this->escenas[$id] = $e;
-        }
+        $this->escenas = CargadorEscenas::cargar($rutaEscenas, $interruptores);
     }
 
     /** @return array<string, array<string, mixed>> */
@@ -119,48 +89,6 @@ final class Escenas
         return $antes;
     }
 
-    /** @return array{escena: string, quien: string, ts: string, antes: array<string, bool>, despues?: array<string, bool>}|null */
-    public function ultima(): ?array
-    {
-        if (!is_file($this->rutaUltima)) {
-            return null;
-        }
-        $datos = json_decode((string) file_get_contents($this->rutaUltima), true);
-        return is_array($datos) && isset($datos['escena'], $datos['antes']) ? $datos : null;
-    }
-
-    /**
-     * Vuelve al estado anterior a la última escena aplicada, pero solo en lo que sigue como la escena lo dejó: lo que
-     * alguien cambió después a mano se respeta y se cuenta aparte. (Un archivo de una versión anterior, sin `despues`,
-     * restaura todo, como hacía antes.)
-     *
-     * @return array{restaurados: array<string, bool>, saltados: list<string>} restaurados: ref => valor que tenía justo
-     *         antes de deshacer; saltados: las refs que no se tocaron porque alguien las cambió después
-     * @throws \RuntimeException si no hay nada que deshacer.
-     * @throws DependenciaRota si, desde entonces, restaurar rompería algo.
-     */
-    public function deshacer(string $quien): array
-    {
-        $ultima = $this->ultima();
-        if ($ultima === null) {
-            throw new \RuntimeException('No hay ninguna escena que deshacer.');
-        }
-        $despues = $ultima['despues'] ?? null;
-        $actuales = $this->interruptores->interruptores();
-        $restaurar = [];
-        $saltados = [];
-        foreach ($ultima['antes'] as $ref => $valorAnterior) {
-            if ($despues === null || ($actuales[$ref] ?? null) === ($despues[$ref] ?? null)) {
-                $restaurar[$ref] = $valorAnterior;
-            } else {
-                $saltados[] = (string) $ref;
-            }
-        }
-        $cambiado = $this->interruptores->aplicar($restaurar, $quien, "deshacer:{$ultima['escena']}");
-        @unlink($this->rutaUltima);
-        return ['restaurados' => $cambiado, 'saltados' => $saltados];
-    }
-
     /** @return array<string, mixed> */
     private function exigir(string $id): array
     {
@@ -168,12 +96,5 @@ final class Escenas
             throw new UnknownInterruptor("No hay ninguna escena «{$id}».");
         }
         return $this->escenas[$id];
-    }
-
-    /** @param array<string, mixed> $datos */
-    private function guardarUltima(array $datos): void
-    {
-        Archivos::carpeta(dirname($this->rutaUltima));
-        Archivos::escribirAtomico($this->rutaUltima, Archivos::json($datos));
     }
 }

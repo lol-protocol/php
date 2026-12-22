@@ -11,16 +11,14 @@ declare(strict_types=1);
 //
 // Cron de ejemplo:  * * * * * cd /ruta/interruptores && php bin/programados.php ejecutar >> var/programados.log 2>&1
 
-require_once __DIR__ . '/../src/Interruptores.php';
-require_once __DIR__ . '/../src/Escenas.php';
-require_once __DIR__ . '/../src/Programados.php';
+require_once __DIR__ . '/../src/todo.php';
 
 use LolProtocol\Interruptores\Escenas;
 use LolProtocol\Interruptores\Interruptores;
 use LolProtocol\Interruptores\Programados;
 
 $raiz = dirname(__DIR__);
-$var = rtrim((string) (getenv('INTERRUPTORES_VAR') ?: $raiz . '/var'), '/');
+$var = \LolProtocol\Interruptores\Archivos::carpetaVar();
 
 function uso(): never
 {

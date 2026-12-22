@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores;
 
 require_once __DIR__ . '/Archivos.php';
+require_once __DIR__ . '/AccionProgramada.php';
+require_once __DIR__ . '/ConReloj.php';
+require_once __DIR__ . '/ProgramadosArchivo.php';
+require_once __DIR__ . '/ProgramadosEjecucion.php';
 
 /**
  * Cambios programados: encender o apagar una función, o aplicar una escena, a una hora dada (UTC).
@@ -21,8 +25,9 @@ final class Programados
     public const MAX_TERMINADOS = 100;
     public const MAX_ADELANTO_SEGUNDOS = 366 * 86400;
 
-    /** @var (\Closure(): int)|null */
-    private ?\Closure $reloj;
+    use ConReloj;
+    use ProgramadosEjecucion;
+    use ProgramadosArchivo;
 
     /** @param (\Closure(): int)|null $reloj solo para pruebas */
     public function __construct(private readonly string $ruta, ?\Closure $reloj = null)
@@ -39,7 +44,7 @@ final class Programados
      */
     public function agendar(int $cuando, array $accion, string $quien): string
     {
-        $accion = $this->normalizar($accion);
+        $accion = AccionProgramada::normalizar($accion);
         $ahora = $this->ahora();
         if ($cuando <= $ahora) {
             throw new \InvalidArgumentException('La hora tiene que ser futura (UTC).');
@@ -88,91 +93,5 @@ final class Programados
         });
     }
 
-    /**
-     * Aplica lo vencido, en orden. Un error de uno no frena a los demás.
-     *
-     * @return list<array{id: string, estado: string, resultado: string}>
-     */
-    public function ejecutarVencidos(Interruptores $interruptores, Escenas $escenas): array
-    {
-        $hechos = [];
-        $this->modificar(function (array $lista) use ($interruptores, $escenas, &$hechos): array {
-            $ahora = $this->ahora();
-            usort($lista, static fn (array $a, array $b): int => $a['cuando'] <=> $b['cuando']);
-            foreach ($lista as &$p) {
-                if ($p['estado'] !== 'pendiente' || $p['cuando'] > $ahora) {
-                    continue;
-                }
-                $quien = 'programado:' . $p['creado_por'];
-                try {
-                    if (isset($p['accion']['escena'])) {
-                        $cambiados = $escenas->aplicar($p['accion']['escena'], $quien);
-                    } else {
-                        $cambiados = $interruptores->aplicar([$p['accion']['ref'] => $p['accion']['valor']], $quien, 'programado:' . $p['id']);
-                    }
-                    $p['estado'] = 'hecho';
-                    $p['resultado'] = count($cambiados) . ' interruptor(es) cambiado(s)';
-                } catch (\Throwable $e) {
-                    $p['estado'] = 'error';
-                    $p['resultado'] = substr($e->getMessage(), 0, 300);
-                }
-                $p['ejecutado'] = $ahora;
-                $hechos[] = ['id' => $p['id'], 'estado' => $p['estado'], 'resultado' => $p['resultado']];
-            }
-            unset($p);
-            return $this->podar($lista);
-        });
-        return $hechos;
-    }
-
     // --- internas --------------------------------------------------------------
-
-    /**
-     * @param array<string, mixed> $accion
-     * @return array<string, mixed>
-     */
-    private function normalizar(array $accion): array
-    {
-        if (isset($accion['escena'])) {
-            return ['escena' => (string) $accion['escena']];
-        }
-        if (isset($accion['ref']) && array_key_exists('valor', $accion)) {
-            return ['ref' => (string) $accion['ref'], 'valor' => (bool) $accion['valor']];
-        }
-        throw new \InvalidArgumentException('Hay que dar una escena, o una ref con su valor.');
-    }
-
-    /**
-     * @param list<array<string, mixed>> $lista
-     * @return list<array<string, mixed>>
-     */
-    private function podar(array $lista): array
-    {
-        $terminados = array_values(array_filter($lista, static fn (array $p): bool => $p['estado'] !== 'pendiente'));
-        if (count($terminados) <= self::MAX_TERMINADOS) {
-            return $lista;
-        }
-        usort($terminados, static fn (array $a, array $b): int => $b['cuando'] <=> $a['cuando']);
-        $quedan = array_flip(array_column(array_slice($terminados, 0, self::MAX_TERMINADOS), 'id'));
-        return array_values(array_filter($lista, static fn (array $p): bool => $p['estado'] === 'pendiente' || isset($quedan[$p['id']])));
-    }
-
-    private function ahora(): int
-    {
-        return $this->reloj !== null ? ($this->reloj)() : time();
-    }
-
-    /** @return list<array<string, mixed>> */
-    private function leer(): array
-    {
-        return array_values(Archivos::leerJson($this->ruta, 'cambios programados'));
-    }
-
-    /** @param callable(list<array<string, mixed>>): list<array<string, mixed>> $cambio */
-    private function modificar(callable $cambio): void
-    {
-        Archivos::conBloqueo($this->ruta, 'los cambios programados', function () use ($cambio): void {
-            Archivos::escribirAtomico($this->ruta, Archivos::json($cambio($this->leer())));
-        });
-    }
 }
