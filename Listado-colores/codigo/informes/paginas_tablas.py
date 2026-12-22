@@ -3,7 +3,7 @@ from constantes import (
     AMBITOS, BASE_MISTICO, BASE_PSICOLOGICO, CONCEPTOS, ORIGEN_IA, RASGOS_FLEXION, TIPOS_REFERENCIA, VERIFICACION,
 )
 from validadores import hex_de_concepto, ids_de
-from md import exportables
+from md import exportables, tabla_md
 
 
 def etiqueta_base(base, referencias, etiquetas, prefijo):
@@ -13,20 +13,17 @@ def etiqueta_base(base, referencias, etiquetas, prefijo):
     return f"{texto} ({enlaces})" if enlaces else texto
 
 
+def bases_de(e, prefijo):
+    """Las dos celdas de base (psicológica y mística) de un color, con sus referencias enlazadas."""
+    return [etiqueta_base(e["base_psicologico"], e["referencias_psicologico"], BASE_PSICOLOGICO, prefijo),
+            etiqueta_base(e["base_mistico"], e["referencias_mistico"], BASE_MISTICO, prefijo)]
+
+
 def tabla_readme(filas, evidencia):
-    lineas = [
-        "| Inglés | Español | Hex | Significado psicológico | Significado místico | Base psicológica | Base mística |",
-        "|---|---|---|---|---|---|---|",
-    ]
-    for f in filas:
-        e = evidencia[f["nombre_ingles"]]
-        lineas.append(
-            f"| `{f['nombre_ingles']}` | {f['nombre_es']} | `{f['hex']}` "
-            f"| {f['significado_psicologico']} | {f['significado_mistico']} "
-            f"| {etiqueta_base(e['base_psicologico'], e['referencias_psicologico'], BASE_PSICOLOGICO, 'generado/')} "
-            f"| {etiqueta_base(e['base_mistico'], e['referencias_mistico'], BASE_MISTICO, 'generado/')} |"
-        )
-    return "\n".join(lineas)
+    cabecera = ["Inglés", "Español", "Hex", "Significado psicológico", "Significado místico", "Base psicológica", "Base mística"]
+    filas_md = [[f"`{f['nombre_ingles']}`", f["nombre_es"], f"`{f['hex']}`", f["significado_psicologico"], f["significado_mistico"],
+                 *bases_de(evidencia[f["nombre_ingles"]], "generado/")] for f in filas]
+    return "\n".join(tabla_md(cabecera, filas_md))
 
 
 def tabla_culturales(codigo, culturales, prefijo="../"):
@@ -35,17 +32,12 @@ def tabla_culturales(codigo, culturales, prefijo="../"):
     if not propios:
         return "No hay matices culturales registrados para este idioma. La cobertura es parcial: ver el README."
     ambitos = [AMBITOS[a][0] for a in AMBITOS if codigo in AMBITOS[a][1] and any(f["ambito"] == a for f in propios)]
-    lineas = [
+    filas = [[f"`{f['color']}`", AMBITOS[f["ambito"]][0], f["matiz"], f["solidez"],
+              ", ".join(f"[{i}]({prefijo}referencias.md#{i})" for i in ids_de(f["referencias"]))] for f in propios]
+    return "\n".join([
         f"Ámbitos asociados a este idioma: {', '.join(ambitos)}. Un idioma no equivale a una cultura, y dentro de cada ámbito "
         "hay variación entre regiones, épocas y generaciones. Los matices están en español y la cobertura es parcial.",
-        "",
-        "| Color | Ámbito | Matiz | Solidez | Fuentes |",
-        "|---|---|---|---|---|",
-    ]
-    for f in propios:
-        enlaces = ", ".join(f"[{i}]({prefijo}referencias.md#{i})" for i in ids_de(f["referencias"]))
-        lineas.append(f"| `{f['color']}` | {AMBITOS[f['ambito']][0]} | {f['matiz']} | {f['solidez']} | {enlaces} |")
-    return "\n".join(lineas)
+        "", *tabla_md(["Color", "Ámbito", "Matiz", "Solidez", "Fuentes"], filas)])
 
 
 def referencias_md(refs):
@@ -77,7 +69,7 @@ def tabla_lexico(codigo, lexico, anotada, completa):
     for f in lexico:
         if f["idioma"] == codigo:
             por_concepto.setdefault(f["concepto"], []).append(f)
-    lineas = ["| Concepto | Hex | Forma base | Flexiones | Sinónimos | Variantes |", "|---|---|---|---|---|---|"]
+    lineas = []
     for concepto in CONCEPTOS:
         filas = por_concepto.get(concepto)
         if not filas:
@@ -92,8 +84,8 @@ def tabla_lexico(codigo, lexico, anotada, completa):
         sinonimos = ", ".join(con_etiqueta(f) for f in filas if f["tipo"] == "sinonimo")
         variantes = ", ".join(con_etiqueta(f) for f in filas if f["tipo"] == "variante")
         hex_ref = hex_de_concepto(concepto, anotada, completa)
-        lineas.append(f"| `{concepto}` | `{hex_ref}` | {lema} | {flexiones} | {sinonimos} | {variantes} |")
-    return "\n".join(lineas)
+        lineas.append([f"`{concepto}`", f"`{hex_ref}`", lema, flexiones, sinonimos, variantes])
+    return "\n".join(tabla_md(["Concepto", "Hex", "Forma base", "Flexiones", "Sinónimos", "Variantes"], lineas))
 
 
 __all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado
