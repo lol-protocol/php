@@ -101,4 +101,15 @@ final class View
         $params = array_filter($params, static fn ($v): bool => $v !== null && $v !== '');
         return $path . ($params === [] ? '' : '?' . http_build_query($params, '', '&', PHP_QUERY_RFC3986));
     }
+
+    /**
+     * Datos para la vista previa al compartir un enlace (Open Graph). Las direcciones son relativas;
+     * la plantilla las vuelve absolutas solo si se configuró MARCALIBROS_PUBLIC_URL.
+     *
+     * @return array{title: string, description: string, url: string, image: string, width: int, height: int}
+     */
+    public static function share(string $title, string $description, string $url, string $image, int $width, int $height): array
+    {
+        return ['title' => $title, 'description' => $description, 'url' => $url, 'image' => $image, 'width' => $width, 'height' => $height];
+    }
 }
