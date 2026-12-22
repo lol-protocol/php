@@ -41,7 +41,7 @@ if ($resueltos >= RetiroRepository::RESUELTOS_VISIBLES): ?>
         </ul></dd>
     </dl>
     <form action="<?= esc(cuenta(3)) ?>" method="post">
-        <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+        <?= campo_csrf() ?>
         <input type="hidden" name="pedido" value="<?= esc($p['id']) ?>">
         <p><label>Nota (queda en el historial)<br><textarea name="nota" rows="2" cols="60" maxlength="2000"></textarea></label></p>
         <p>

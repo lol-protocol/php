@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support\Operacion\Copias;
 
+use App\Support\Nucleo\Tiempo;
+
 /** Makes one copy of one site's database: plain, or encrypted when there are recipients. */
 final class Respaldo
 {
@@ -23,10 +25,10 @@ final class Respaldo
         $viejoUmask = umask(0077);
         try {
             if (str_starts_with($dsn, 'sqlite:')) {
-                $final = $destino . '/' . $sitio . '-' . date('Y-m-d') . '.sqlite';
+                $final = $destino . '/' . $sitio . '-' . Tiempo::dia() . '.sqlite';
                 $copiar = static fn(string $a) => CopiaSqlite::copiar(substr($dsn, strlen('sqlite:')), $a);
             } elseif (str_starts_with($dsn, 'pgsql:')) {
-                $final = $destino . '/' . $sitio . '-' . date('Y-m-d') . '.dump';
+                $final = $destino . '/' . $sitio . '-' . Tiempo::dia() . '.dump';
                 $copiar = static fn(string $a) => CopiaPostgres::copiar($dsn, $usuario, $clave, $a);
             } else {
                 throw new \RuntimeException("No sé copiar una base «{$dsn}»: solo sqlite: y pgsql:.");

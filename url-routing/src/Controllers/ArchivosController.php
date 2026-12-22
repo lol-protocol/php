@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Controllers\Archivos\Indice;
+use App\Controllers\Archivos\Partes;
 use App\Controllers\Archivos\Xml;
 use App\Repositories\SitemapRepository;
-use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
-use App\Support\Rutas\SitemapEstado;
-use App\Support\Web\HostParser;
-use App\Support\Web\RespuestaCondicional;
+use App\Support\Web\SitioUrl;
 
 /**
  * /robots.txt, /sitemap.xml (an index) and /sitemap/{tipo}/{n}.xml, where
@@ -28,6 +27,8 @@ use App\Support\Web\RespuestaCondicional;
  */
 abstract class ArchivosController extends BaseController
 {
+    use Indice;
+    use Partes;
     use Xml;
 
     /** How long the index keeps the number of pages of a type (see SitemapEstado::cuenta()). */
@@ -55,7 +56,7 @@ abstract class ArchivosController extends BaseController
     /** Absolute URLs need the site's own address: the configured one, otherwise this request's. */
     private function base(): string
     {
-        return rtrim((string)Config::get($this->claveUrl(), ''), '/') ?: HostParser::origen();
+        return SitioUrl::de($this->claveUrl());
     }
 
     /**
@@ -67,57 +68,5 @@ abstract class ArchivosController extends BaseController
 
         $reglas = array_map(static fn(string $ruta): string => "Disallow: {$ruta}\n", $this->excluidas());
         return "User-agent: *\n" . implode('', $reglas) . "\nSitemap: " . $this->base() . "/sitemap.xml\n";
-    }
-
-    /**
-     * @param array<string, mixed> $params
-     */
-    public function indice(array $params = []): string
-    {
-        $repo = $this->repo();
-        $base = $this->base();
-        $estado = SitemapEstado::desdeConfig();
-        $partes = [];
-        foreach ($repo->tipos() as $tipo) {
-            // The count only decides how many files are announced: a few minutes old is fine, and it is the
-            // costly query of the index (every page of the type, behind the privacy filters).
-            $cuantas = $estado->cuenta("{$base}/{$tipo}", self::SEGUNDOS_DE_LA_CUENTA, static fn(): int => $repo->cuantas($tipo));
-            $total = (int)ceil($cuantas / SitemapRepository::POR_PARTE);
-            for ($n = 1; $n <= $total; $n++) {
-                $url = "{$base}/sitemap/{$tipo}/{$n}.xml";
-                // Known once the part has been served: until then, no date rather than a made-up one.
-                $desde = $estado->desde($url);
-                $partes[] = [$url, $desde === null ? null : gmdate('Y-m-d\TH:i:s\Z', $desde)];
-            }
-        }
-
-        return self::servir($estado, "{$base}/sitemap.xml", self::xml('sitemapindex', 'sitemap', $partes));
-    }
-
-    /**
-     * @param array<string, mixed> $params
-     */
-    public function parte(array $params = []): string
-    {
-        $repo = $this->repo();
-        $ruta = $params['ruta'] ?? [];
-        if (count($ruta) !== 2 || !in_array($ruta[0], $repo->tipos(), true)
-            || preg_match('/^([1-9]\d{0,5})\.xml$/', $ruta[1], $m) !== 1) {
-            return $this->handleNotFound();
-        }
-
-        $entradas = $repo->entradas($ruta[0], (int)$m[1]);
-        if ($entradas === []) {
-            return $this->handleNotFound();
-        }
-
-        $base = $this->base();
-        // A page's own <lastmod> is the day its row says its content changed; a row with no date carries none.
-        $xml = self::xml('urlset', 'url', array_map(
-            fn(array $e): array => [$base . $this->enlaceDe($ruta[0], $e['clave']), $e['fecha']],
-            $entradas
-        ));
-
-        return self::servir(SitemapEstado::desdeConfig(), "{$base}/sitemap/{$ruta[0]}/{$m[1]}.xml", $xml);
     }
 }

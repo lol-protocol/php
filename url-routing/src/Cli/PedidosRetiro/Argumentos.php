@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Cli\PedidosRetiro;
 
+use App\Cli\Opciones;
+
 /**
  * Lo que dice la línea de comandos de bin/pedidos-retiro.php, ya leído y comprobado. Si no vale, no hay objeto:
  * `leer()` devuelve el texto que el script escribe en STDERR (el uso y, si hace falta, la razón) y sale con 2.
@@ -38,10 +40,10 @@ final class Argumentos
                 $soloNuevos = true;
             } elseif ($argumento === '--depurar') {
                 $depurar = true;
-            } elseif (preg_match('/^--meses=(\d+)$/', $argumento, $m) === 1) {
-                $meses = (int)$m[1];
-            } elseif (preg_match('/^--horas=(\d+)$/', $argumento, $m) === 1) {
-                $horas = (int)$m[1];
+            } elseif (($numero = Opciones::entero($argumento, 'meses')) !== null) {
+                $meses = $numero;
+            } elseif (($numero = Opciones::entero($argumento, 'horas')) !== null) {
+                $horas = $numero;
             } else {
                 return self::USO;
             }

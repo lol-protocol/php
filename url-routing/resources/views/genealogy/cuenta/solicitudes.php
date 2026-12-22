@@ -46,7 +46,7 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
     <details>
         <summary>Crear una entrega con clave (después de comprobar quién pide)</summary>
         <form action="<?= esc(cuenta(4)) ?>" method="post">
-            <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+            <?= campo_csrf() ?>
             <input type="hidden" name="accion" value="entrega">
             <input type="hidden" name="solicitud" value="<?= esc($s['id']) ?>">
             <p><label>Vigencia en días (1 a 90)<br><input type="number" name="dias" value="<?= esc(EntregaRepository::VIGENCIA_DIAS) ?>" min="1" max="90" required></label></p>
@@ -57,7 +57,7 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
     <details>
         <summary>Simular una corrección (no cambia nada)</summary>
         <form action="<?= esc(cuenta(4)) ?>" method="post">
-            <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+            <?= campo_csrf() ?>
             <input type="hidden" name="accion" value="simular">
             <input type="hidden" name="solicitud" value="<?= esc($s['id']) ?>">
             <p><label>Campo<br><select name="campo">
@@ -71,7 +71,7 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
         </form>
     </details>
     <form action="<?= esc(cuenta(4)) ?>" method="post">
-        <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+        <?= campo_csrf() ?>
         <input type="hidden" name="solicitud" value="<?= esc($s['id']) ?>">
         <p><label>Nota (para tus registros: qué hiciste, <strong>no</strong> los datos)<br><textarea name="nota" rows="2" cols="60" maxlength="2000"></textarea></label></p>
         <p>

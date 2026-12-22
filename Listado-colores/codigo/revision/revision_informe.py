@@ -1,5 +1,5 @@
 """El informe revisiones.md y el aviso de las revisiones que atender. @deprecated desde el 2026-11-12 (la revisión por hablantes nativos no se mantiene; ver revision.py)."""
-from md import celda, exportables, orden_idiomas
+from md import celda, exportables, orden_idiomas, tabla_md
 from revision_datos import ALCANCES, VEREDICTOS
 from revision_texto import AVISOS, ETIQUETAS_ATENCION, como_revisar, encabezado
 from revision_validar import _lugar, situacion
@@ -19,9 +19,8 @@ def _cobertura(idiomas, universo_revisable, validados, con_dudas):
         "Elementos validados (solo filas `correcto` o `corregido`) sobre el total de cada alcance, y entre paréntesis los que tienen "
         "dudas o correcciones pendientes (`—` si el idioma no tiene datos de ese alcance).",
         "",
-        "| Idioma | " + " | ".join(f"`{a}`" for a in ALCANCES) + " |",
-        "|---|" + "---|" * len(ALCANCES),
     ]
+    filas = []
     for codigo, nombre in idiomas:
         celdas = []
         for alcance in ALCANCES:
@@ -31,16 +30,14 @@ def _cobertura(idiomas, universo_revisable, validados, con_dudas):
             else:
                 hechos, dudas = len(validados.get((codigo, alcance), ())), len(con_dudas.get((codigo, alcance), ()))
                 celdas.append(f"{hechos} de {len(todos)}" + (f" (+{dudas} con dudas)" if dudas else ""))
-        partes.append(f"| {nombre} (`{codigo}`) | " + " | ".join(celdas) + " |")
-    return partes
+        filas.append([f"{nombre} (`{codigo}`)", *celdas])
+    return partes + tabla_md(["Idioma", *(f"`{a}`" for a in ALCANCES)], filas)
 
 
 def _veredictos(filas):
     """La tabla de filas por veredicto."""
-    partes = ["", "## Filas por veredicto", "", "| Veredicto | Filas |", "|---|---|"]
-    for veredicto in VEREDICTOS:
-        partes.append(f"| `{veredicto}` | {sum(1 for f in filas if f['veredicto'] == veredicto)} |")
-    return partes
+    cuentas = [[f"`{v}`", sum(1 for f in filas if f["veredicto"] == v)] for v in VEREDICTOS]
+    return ["", "## Filas por veredicto", "", *tabla_md(["Veredicto", "Filas"], cuentas)]
 
 
 def _pendientes(filas, orden):
@@ -49,11 +46,9 @@ def _pendientes(filas, orden):
     partes = ["", "## Pendientes", ""]
     if not pendientes:
         return partes + ["No hay correcciones propuestas ni dudas por atender."]
-    partes += ["| Idioma | Alcance | Elemento | Veredicto | Nota | Revisor | Fecha |", "|---|---|---|---|---|---|---|"]
-    for f in sorted(pendientes, key=orden):
-        partes.append(f"| `{f['idioma']}` | `{f['alcance']}` | `{f['elemento']}` | `{f['veredicto']}` | {celda(f['nota'])} | "
-                      f"{celda(f['revisor'])} | {f['fecha']} |")
-    return partes
+    filas = [[f"`{f['idioma']}`", f"`{f['alcance']}`", f"`{f['elemento']}`", f"`{f['veredicto']}`", celda(f["nota"]),
+              celda(f["revisor"]), f["fecha"]] for f in sorted(pendientes, key=orden)]
+    return partes + tabla_md(["Idioma", "Alcance", "Elemento", "Veredicto", "Nota", "Revisor", "Fecha"], filas)
 
 
 def _atencion(atencion, orden):
@@ -64,10 +59,9 @@ def _atencion(atencion, orden):
         if not atencion[clave]:
             continue
         hay = True
-        partes += [f"### {titulo}", "", texto, "", "| Idioma | Alcance | Elemento | Veredicto | Revisor | Fecha |", "|---|---|---|---|---|---|"]
-        for f in sorted(atencion[clave], key=orden):
-            partes.append(f"| `{f['idioma']}` | `{f['alcance']}` | `{f['elemento']}` | `{f['veredicto']}` | {celda(f['revisor'])} | {f['fecha']} |")
-        partes.append("")
+        filas = [[f"`{f['idioma']}`", f"`{f['alcance']}`", f"`{f['elemento']}`", f"`{f['veredicto']}`", celda(f["revisor"]), f["fecha"]]
+                 for f in sorted(atencion[clave], key=orden)]
+        partes += [f"### {titulo}", "", texto, "", *tabla_md(["Idioma", "Alcance", "Elemento", "Veredicto", "Revisor", "Fecha"], filas), ""]
     if not hay:
         partes += ["Nada que atender: ninguna revisión caducada, sin aplicar ni en conflicto.", ""]
     return partes

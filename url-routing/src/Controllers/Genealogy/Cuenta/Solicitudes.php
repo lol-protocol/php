@@ -7,6 +7,7 @@ namespace App\Controllers\Genealogy\Cuenta;
 use App\Repositories\Genealogy\EntregaRepository;
 use App\Repositories\Genealogy\RectificacionRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
+use App\Support\Web\SitioUrl;
 
 /**
  * The data requests of the account and the action taken on a persona.
@@ -84,10 +85,7 @@ trait Solicitudes
                     throw new \DomainException('La vigencia es un número de días, de 1 a 90.');
                 }
                 $entrega = (new EntregaRepository($this->db()))->crear($persona, (int)$dias);
-                $base = rtrim((string)\App\Support\Nucleo\Config::get('SITE_URL_GENEALOGY', ''), '/');
-                if ($base === '') {
-                    $base = (($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://') . (string)($_SERVER['HTTP_HOST'] ?? 'localhost');
-                }
+                $base = SitioUrl::de('SITE_URL_GENEALOGY');
                 // The number and the persona only: never the link nor the key.
                 log_info('entrega con clave creada desde el panel', ['solicitud' => (int)$numero, 'entrega' => $entrega['id'], 'persona' => $persona]);
                 $datos['entrega'] = $entrega + ['enlace' => "{$base}/e/{$entrega['token']}/"];

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repositories\Genealogy\Entrega;
 
 use App\Repositories\Genealogy\SupresionRepository;
+use App\Support\Nucleo\Tiempo;
 
 /**
  * Revoking, erasing the old ones and what a delivery holds.
@@ -21,7 +22,7 @@ trait Gestion
      */
     public function revocar(int $personaId, ?int $ahora = null): int
     {
-        $cuando = date('Y-m-d H:i:s', $ahora ?? time());
+        $cuando = Tiempo::marca($ahora);
 
         return $this->db->execute('UPDATE entregas_persona SET vence_en = ? WHERE persona_id = ? AND vence_en > ?', [$cuando, $personaId, $cuando]);
     }
@@ -37,7 +38,7 @@ trait Gestion
     public function depurar(int $meses, ?int $ahora = null): int
     {
         $ahora ??= time();
-        $limite = date('Y-m-d H:i:s', strtotime("-{$meses} months", $ahora) ?: 0);
+        $limite = Tiempo::marca(Tiempo::haceMeses($meses, $ahora));
 
         return $this->db->execute('DELETE FROM entregas_persona WHERE vence_en < ?', [$limite]);
     }

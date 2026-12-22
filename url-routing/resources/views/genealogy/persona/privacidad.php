@@ -21,7 +21,7 @@ puedes corregirlo cuando las fechas no lo dicen.</p>
     <?php endif; ?></dd>
 </dl>
 <form action="<?= esc(accion('persona', $persona['id'], 5)) ?>" method="post">
-    <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+    <?= campo_csrf() ?>
     <fieldset>
         <legend>¿Vive esta persona?</legend>
         <p><label><input type="radio" name="viva" value="si"<?= $seleccion === 'si' ? ' checked' : '' ?>>

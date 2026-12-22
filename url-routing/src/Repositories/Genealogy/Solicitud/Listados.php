@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Solicitud;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * The requests the owner reviews and one request in detail.
  *
@@ -35,7 +37,7 @@ trait Listados
             'persona_id' => (int)$f['persona_id'],
             'derecho' => (string)$f['derecho'],
             'creado_en' => (string)$f['creado_en'],
-            'horas' => max(0, intdiv($ahora - (int)strtotime((string)$f['creado_en']), 3600)),
+            'horas' => Tiempo::horasDesde((string)$f['creado_en'], $ahora),
         ], $this->db->fetchAll("SELECT id, persona_id, derecho, creado_en FROM solicitudes_persona WHERE estado = 'pendiente' ORDER BY creado_en, id"));
     }
 

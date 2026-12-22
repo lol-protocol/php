@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\POS\Orden;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * Changing the state of an order and recording the event.
  *
@@ -47,7 +49,7 @@ trait Cambios
         $numero = $this->db->siguienteNumero('orden_eventos', 'orden', ['orden_id' => $ordenId]);
         $this->db->execute(
             'INSERT INTO orden_eventos (orden_id, orden, ocurrido_en, estado, detalle) VALUES (?, ?, ?, ?, ?)',
-            [$ordenId, $numero, $cuando ?? date('Y-m-d H:i:s'), $estado, $detalle]
+            [$ordenId, $numero, $cuando ?? Tiempo::marca(), $estado, $detalle]
         );
     }
 }
