@@ -26,6 +26,96 @@
     param.setTargetAtTime(0, Math.max(suelta, tDec), Math.min(4, e.liberacion) / 5);
   }
 
+  /** La nota que la SoundFont no cubre la toca el sintetizador interno (o la batería interna, en el canal 10). */
+  function tocarConElInterno(motor, ev, t, canal) {
+    if (ev.canal === 9) motor.tocarBateria(ev, t, canal);
+    else motor.tocarInterno(ev, t, canal);
+  }
+
+  /** Bucle de la muestra (modos 1 y 3 de la norma), si sus puntos caen dentro de la muestra. */
+  function ponerBucle(src, b, reg) {
+    if (reg.bucle !== 1 && reg.bucle !== 3) return;
+    const ls = reg.comprimida ? reg.loopIni / reg.frecuencia : (reg.loopIni - reg.inicio) / b.sampleRate;
+    const le = reg.comprimida ? reg.loopFin / reg.frecuencia : (reg.loopFin - reg.inicio) / b.sampleRate;
+    if (le > ls && ls >= 0 && le <= b.duration + 1e-6) {
+      src.loop = true;
+      src.loopStart = ls;
+      src.loopEnd = le;
+    }
+  }
+
+  /** Envolvente de volumen: retardo, ataque, mantenimiento, caída al sostén y liberación. */
+  function envolventeVolumen(g, reg, t, t0, suelta, rel) {
+    const e = reg.env;
+    const pico = reg.ganancia * 0.9;
+    const gn = g.gain;
+    gn.setValueAtTime(0, t);
+    gn.setValueAtTime(0, t0);
+    gn.linearRampToValueAtTime(pico, t0 + Math.max(0.001, e.ataque));
+    const tDec = t0 + e.ataque + e.sostenido;
+    gn.setValueAtTime(pico, tDec);
+    gn.setTargetAtTime(pico * e.sustain, tDec, constanteDeCaida(e.decaimiento));
+    gn.setTargetAtTime(0, suelta, rel / 5);
+  }
+
+  /** Una región de la SoundFont ya con su muestra: arma el grafo de audio de una voz y la registra. */
+  function tocarRegion(motor, reg, b, ev, t, canal) {
+    const ctx = motor.ctx;
+    const fin = t + ev.dur;
+    const src = ctx.createBufferSource();
+    src.buffer = b;
+    src.playbackRate.value = reg.relacion;
+    ponerBucle(src, b, reg);
+    const e = reg.env;
+    const rel = Math.min(4, e.liberacion);
+    const t0 = t + e.retardo;
+    const suelta = Math.max(fin, t0 + 0.01);
+    let finVoz;
+    if (!src.loop) finVoz = Math.min(suelta + rel, t + b.duration / reg.relacion + 0.01);
+    else finVoz = suelta + rel;
+    const fuentes = [src];
+
+    // filtro (con la velocidad ya aplicada en sf2.js); se crea también si algo lo modula
+    let nodo = src;
+    const filtraMod = (reg.lfoMod && reg.lfoMod.centsFiltro) || (reg.envMod && reg.envMod.centsFiltro);
+    let filtro = null;
+    if (reg.filtroHz || filtraMod) {
+      filtro = ctx.createBiquadFilter();
+      filtro.type = 'lowpass';
+      filtro.frequency.value = Math.max(30, Math.min(20000, reg.filtroHz || 18000));
+      filtro.Q.value = Math.max(0.5, Math.pow(10, reg.filtroQ / 20) * 0.707);
+      nodo.connect(filtro);
+      nodo = filtro;
+    }
+    // trémolo del LFO de modulación
+    if (reg.lfoMod && reg.lfoMod.cbVolumen) {
+      const tg = ctx.createGain();
+      tg.gain.value = 1;
+      const prof = (reg.lfoMod.cbVolumen < 0 ? -1 : 1) * Math.min(0.95, 1 - Math.pow(10, -Math.abs(reg.lfoMod.cbVolumen) / 200));
+      motor.lfo(reg.lfoMod.frecuencia, reg.lfoMod.retardo, prof, tg.gain, t, finVoz + 0.05, fuentes);
+      nodo.connect(tg);
+      nodo = tg;
+    }
+    const g = ctx.createGain();
+    const pan = ctx.createStereoPanner();
+    pan.pan.value = reg.pan;
+    nodo.connect(g);
+    g.connect(pan);
+    pan.connect(canal.entrada);
+
+    // vibrato y LFO de modulación a la afinación; LFO y envolvente de modulación al filtro
+    if (reg.vibrato) motor.lfo(reg.vibrato.frecuencia, reg.vibrato.retardo, reg.vibrato.cents, src.detune, t, finVoz + 0.05, fuentes);
+    if (reg.lfoMod && reg.lfoMod.centsPitch) motor.lfo(reg.lfoMod.frecuencia, reg.lfoMod.retardo, reg.lfoMod.centsPitch, src.detune, t, finVoz + 0.05, fuentes);
+    if (filtro && reg.lfoMod && reg.lfoMod.centsFiltro) motor.lfo(reg.lfoMod.frecuencia, reg.lfoMod.retardo, reg.lfoMod.centsFiltro, filtro.detune, t, finVoz + 0.05, fuentes);
+    if (reg.envMod && reg.envMod.centsPitch) envolventeMod(src.detune, reg.envMod, reg.envMod.centsPitch, t, suelta);
+    if (filtro && reg.envMod && reg.envMod.centsFiltro) envolventeMod(filtro.detune, reg.envMod, reg.envMod.centsFiltro, t, suelta);
+
+    envolventeVolumen(g, reg, t, t0, suelta, rel);
+    src.start(t);
+    src.stop(finVoz + 0.05);
+    motor.registrar({ fuentes: fuentes, gain: g, inicio: t, fin: finVoz, canal: ev.canal, clase: reg.claseExclusiva ? 'sf' + reg.claseExclusiva : null });
+  }
+
   const metodos = {
     bufferSf: function (reg) {
       // SoundFont 3: ya decodificado (o todavía no: precargarSf lo pide con tiempo)
@@ -79,16 +169,12 @@
     },
 
     tocarSf: function (ev, t, canal) {
-      const ctx = this.ctx;
-      const percusion = ev.canal === 9;
-      const regs = SF.regiones(this.sf, ev.programa, ev.nota, ev.vel, percusion);
+      const regs = SF.regiones(this.sf, ev.programa, ev.nota, ev.vel, ev.canal === 9);
       if (!regs.length) {
         // la SoundFont no tiene ese instrumento: el interno lo cubre
-        if (percusion) this.tocarBateria(ev, t, canal);
-        else this.tocarInterno(ev, t, canal);
+        tocarConElInterno(this, ev, t, canal);
         return;
       }
-      const fin = t + ev.dur;
       let faltaba = false;
       let tocadas = 0;
       for (const reg of regs) {
@@ -96,7 +182,7 @@
         if (!b) {
           // muestra comprimida que aún no está decodificada: se pide para la próxima vez
           faltaba = true;
-          SF.decodificar(this.sf, reg.muestra, ctx).catch(function () {});
+          SF.decodificar(this.sf, reg.muestra, this.ctx).catch(function () {});
           continue;
         }
         if (reg.claseExclusiva) {
@@ -104,82 +190,11 @@
             if (v.clase === 'sf' + reg.claseExclusiva && v.canal === ev.canal && v.fin > t) this.apagar(v, t, 0.01);
           }
         }
-        const src = ctx.createBufferSource();
-        src.buffer = b;
-        src.playbackRate.value = reg.relacion;
-        if (reg.bucle === 1 || reg.bucle === 3) {
-          const ls = reg.comprimida ? reg.loopIni / reg.frecuencia : (reg.loopIni - reg.inicio) / b.sampleRate;
-          const le = reg.comprimida ? reg.loopFin / reg.frecuencia : (reg.loopFin - reg.inicio) / b.sampleRate;
-          if (le > ls && ls >= 0 && le <= b.duration + 1e-6) {
-            src.loop = true;
-            src.loopStart = ls;
-            src.loopEnd = le;
-          }
-        }
         tocadas++;
-        const e = reg.env;
-        const rel = Math.min(4, e.liberacion);
-        const t0 = t + e.retardo;
-        const suelta = Math.max(fin, t0 + 0.01);
-        let finVoz;
-        if (!src.loop) finVoz = Math.min(suelta + rel, t + b.duration / reg.relacion + 0.01);
-        else finVoz = suelta + rel;
-        const fuentes = [src];
-
-        // filtro (con la velocidad ya aplicada en sf2.js); se crea también si algo lo modula
-        let nodo = src;
-        const filtraMod = (reg.lfoMod && reg.lfoMod.centsFiltro) || (reg.envMod && reg.envMod.centsFiltro);
-        let filtro = null;
-        if (reg.filtroHz || filtraMod) {
-          filtro = ctx.createBiquadFilter();
-          filtro.type = 'lowpass';
-          filtro.frequency.value = Math.max(30, Math.min(20000, reg.filtroHz || 18000));
-          filtro.Q.value = Math.max(0.5, Math.pow(10, reg.filtroQ / 20) * 0.707);
-          nodo.connect(filtro);
-          nodo = filtro;
-        }
-        // trémolo del LFO de modulación
-        if (reg.lfoMod && reg.lfoMod.cbVolumen) {
-          const tg = ctx.createGain();
-          tg.gain.value = 1;
-          const prof = (reg.lfoMod.cbVolumen < 0 ? -1 : 1) * Math.min(0.95, 1 - Math.pow(10, -Math.abs(reg.lfoMod.cbVolumen) / 200));
-          this.lfo(reg.lfoMod.frecuencia, reg.lfoMod.retardo, prof, tg.gain, t, finVoz + 0.05, fuentes);
-          nodo.connect(tg);
-          nodo = tg;
-        }
-        const g = ctx.createGain();
-        const pan = ctx.createStereoPanner();
-        pan.pan.value = reg.pan;
-        nodo.connect(g);
-        g.connect(pan);
-        pan.connect(canal.entrada);
-
-        // vibrato y LFO de modulación a la afinación; LFO y envolvente de modulación al filtro
-        if (reg.vibrato) this.lfo(reg.vibrato.frecuencia, reg.vibrato.retardo, reg.vibrato.cents, src.detune, t, finVoz + 0.05, fuentes);
-        if (reg.lfoMod && reg.lfoMod.centsPitch) this.lfo(reg.lfoMod.frecuencia, reg.lfoMod.retardo, reg.lfoMod.centsPitch, src.detune, t, finVoz + 0.05, fuentes);
-        if (filtro && reg.lfoMod && reg.lfoMod.centsFiltro) this.lfo(reg.lfoMod.frecuencia, reg.lfoMod.retardo, reg.lfoMod.centsFiltro, filtro.detune, t, finVoz + 0.05, fuentes);
-        if (reg.envMod && reg.envMod.centsPitch) envolventeMod(src.detune, reg.envMod, reg.envMod.centsPitch, t, suelta);
-        if (filtro && reg.envMod && reg.envMod.centsFiltro) envolventeMod(filtro.detune, reg.envMod, reg.envMod.centsFiltro, t, suelta);
-
-        // envolvente de volumen
-        const pico = reg.ganancia * 0.9;
-        const gn = g.gain;
-        gn.setValueAtTime(0, t);
-        gn.setValueAtTime(0, t0);
-        gn.linearRampToValueAtTime(pico, t0 + Math.max(0.001, e.ataque));
-        const tDec = t0 + e.ataque + e.sostenido;
-        gn.setValueAtTime(pico, tDec);
-        gn.setTargetAtTime(pico * e.sustain, tDec, constanteDeCaida(e.decaimiento));
-        gn.setTargetAtTime(0, suelta, rel / 5);
-        src.start(t);
-        src.stop(finVoz + 0.05);
-        this.registrar({ fuentes: fuentes, gain: g, inicio: t, fin: finVoz, canal: ev.canal, clase: reg.claseExclusiva ? 'sf' + reg.claseExclusiva : null });
+        tocarRegion(this, reg, b, ev, t, canal);
       }
       // sin ninguna muestra lista (SoundFont 3 aún sin decodificar): la nota suena con el interno
-      if (faltaba && !tocadas) {
-        if (percusion) this.tocarBateria(ev, t, canal);
-        else this.tocarInterno(ev, t, canal);
-      }
+      if (faltaba && !tocadas) tocarConElInterno(this, ev, t, canal);
     },
 
     /** Calcula de antemano los instrumentos de una lista de eventos (evita cortes al tocar). */
