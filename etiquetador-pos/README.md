@@ -98,6 +98,8 @@ Si cambias el código del modelo o del tokenizador, vuelve a entrenar y a evalua
 |---|---|
 | `etiquetar.py` | La línea de comandos. |
 | `app.py`, `api.md` | La API web (WSGI) y su documentación. |
+| `etiquetador/configuracion.py` | La configuración de la API: idiomas que se ofrecen, tamaño máximo y orígenes CORS, desde variables de entorno. |
+| `etiquetador/peticion.py` | Lee y valida una petición a la API (cuerpo con su límite, URL, campos) y define `ErrorPeticion`. |
 | `etiquetador/tokenizar.py` | Parte el texto en oraciones, tokens y palabras con las reglas de AnCora: puntuación aparte, números y abreviaturas enteros, «del» y «al» en dos, y los infinitivos y gerundios con pronombres pegados («hacerlo» → «hacer» + «lo») cuando la raíz es un verbo conocido. El imperativo con pronombres («dímelo») no se parte. |
 | `etiquetador/perceptron.py` | El modelo: perceptrón promediado de izquierda a derecha (Collins 2002), con rasgos de la palabra, sus sufijos y prefijos, su forma gráfica, las palabras vecinas y las etiquetas ya puestas. En español suma rasgos ampliados: las categorías posibles de cada palabra según el corpus, la ortografía antigua sin tilde («á», «fué») y la palabra al comienzo de la oración. |
 | `etiquetador/segunda_persona.py` | Genera por regla, desde los verbos de AnCora, formas de segunda persona que el corpus casi no trae («cantas», «cantaste», «cantáis», «cantás»), para que el modelo las tome como verbo. |
