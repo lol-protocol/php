@@ -6,6 +6,7 @@ namespace PortadasSvg\Dibujo\Rasgos;
 
 use PortadasSvg\Dibujo\Complemento;
 use PortadasSvg\Dibujo\Ean13;
+use PortadasSvg\Dibujo\FranjasDeBarras;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
 use PortadasSvg\Libro\Libro;
@@ -52,9 +53,9 @@ trait CodigoDeBarras
     private function barras(string $modulos, float $x0, float $y, float $modulo, bool $ean): string
     {
         $trazado = '';
-        foreach (Ean13::franjas($modulos) as [$desde, $cuantos]) {
+        foreach (FranjasDeBarras::franjas($modulos) as [$desde, $cuantos]) {
             $arriba = $ean ? 0.0 : self::CODIGO_COMPLEMENTO_BAJADA;
-            $alto = self::CODIGO_BARRAS_ALTO - $arriba + ($ean && Ean13::esGuarda($desde) ? self::CODIGO_GUARDA_EXTRA : 0.0);
+            $alto = self::CODIGO_BARRAS_ALTO - $arriba + ($ean && FranjasDeBarras::esGuarda($desde) ? self::CODIGO_GUARDA_EXTRA : 0.0);
             $trazado .= $this->barra($x0 + $desde * $modulo, $y + $arriba, $cuantos * $modulo, $alto);
         }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use PortadasSvg\Dibujo\Complemento;
 use PortadasSvg\Dibujo\Ean13;
+use PortadasSvg\Dibujo\FranjasDeBarras;
 use PortadasSvg\Libro\Issn;
 use PortadasSvg\Salida\Avisos;
 
@@ -72,12 +73,12 @@ return [
     'Las franjas cubren exactamente los módulos negros, y las guardas se reconocen' => function (): void {
         $modulos = Ean13::modulos('9780306406157');
         $negros = 0;
-        foreach (Ean13::franjas($modulos) as [$desde, $cuantos]) {
+        foreach (FranjasDeBarras::franjas($modulos) as [$desde, $cuantos]) {
             igual(str_repeat('1', $cuantos), substr($modulos, $desde, $cuantos));
             $negros += $cuantos;
         }
         igual(substr_count($modulos, '1'), $negros);
-        verdadero(Ean13::esGuarda(0) && Ean13::esGuarda(46) && Ean13::esGuarda(94) && !Ean13::esGuarda(10), 'guardas');
+        verdadero(FranjasDeBarras::esGuarda(0) && FranjasDeBarras::esGuarda(46) && FranjasDeBarras::esGuarda(94) && !FranjasDeBarras::esGuarda(10), 'guardas');
     },
 
     'La contratapa dibuja el código de barras con un ISBN válido y deja el hueco en blanco si no' => function (): void {
