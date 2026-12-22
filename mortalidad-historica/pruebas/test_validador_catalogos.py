@@ -10,6 +10,14 @@ class ValidadorTest(Plantilla):
         (self.datos / "hitos_registro.csv").write_text("codigo,tipo\nCL,civil\n", encoding="utf-8")
         self.assertTrue(any("las columnas deberían ser" in e for e in self.errores()))
 
+    def test_un_csv_con_otras_columnas_se_dice_y_no_rompe_a_los_demas(self):
+        for nombre in validacion_base.COLUMNAS:
+            with self.subTest(nombre):
+                (self.datos / f"{nombre}.csv").write_text("otra\nx\n", encoding="utf-8")
+                errores = self.errores()
+                self.assertTrue(any(e.startswith(nombre) and "las columnas deberían ser" in e for e in errores), errores)
+                escribir(self.datos, nombre, [])
+
     def test_idioma_de_dos_letras_no_vale(self):
         self.cambiar("causas_historicas", 0, "idioma", "es")
         self.assertTrue(any("ISO 639-3" in e for e in self.errores()))

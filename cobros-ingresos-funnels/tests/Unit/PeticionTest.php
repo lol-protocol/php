@@ -65,6 +65,28 @@ final class PeticionTest extends TestCase
         self::assertSame(['page' => 'cobros', 'meses' => '6', 'pagina' => '3'], $_GET);
     }
 
+    public function testNormalizarLimpiaElTextoQueLaBaseNoAceptaria(): void
+    {
+        $_GET = ['q' => "a\xffb"];
+        $_POST = ['concepto' => "uno\0dos", 'ciudad' => 'Ñuñoa'];
+
+        Peticion::normalizarParametros();
+
+        self::assertSame(['q' => 'a?b'], $_GET);
+        self::assertSame(['concepto' => 'unodos', 'ciudad' => 'Ñuñoa'], $_POST);
+    }
+
+    public function testNormalizarTopaUnIdQueNoCabeEnLaBaseSinVolverloCero(): void
+    {
+        $_GET = ['id' => '2147483648', 'cliente_id' => '-99999999999', 'pagina' => '99999999999'];
+        $_POST = ['boleta_id' => '99999999999999999999', 'cliente_id' => '2147483647'];
+
+        Peticion::normalizarParametros();
+
+        self::assertSame(['id' => '2147483647', 'cliente_id' => '2147483647', 'pagina' => '99999999999'], $_GET, 'solo los ids');
+        self::assertSame(['boleta_id' => '2147483647', 'cliente_id' => '2147483647'], $_POST, 'nunca 0: en un pago seria un anticipo');
+    }
+
     public function testMontoLeeElCampoDelFormulario(): void
     {
         $_POST['monto'] = '1500.50';

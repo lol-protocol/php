@@ -3,18 +3,10 @@ from .apoyo import *  # noqa: F401,F403
 
 
 class LondresYColeraTest(unittest.TestCase):
-    def escribir(self, carpeta, nombre, cabecera, filas):
-        ruta = Path(carpeta) / nombre
-        with ruta.open("w", encoding="utf-8", newline="") as f:
-            e = csv.writer(f)
-            e.writerow(cabecera)
-            e.writerows(filas)
-        return ruta
-
     def test_construir_londres_salta_los_vacios_y_ordena(self):
         cab = ["Entity", "Year", "Deaths from Smallpox in London (X)", "Deaths from all causes in London (X)", "Tasa"]
         with tempfile.TemporaryDirectory() as tmp:
-            ruta = self.escribir(tmp, "l.csv", cab, [
+            ruta = escribir_csv(Path(tmp) / "l.csv", cab, [
                 ["UK", 1666, 38.0, 12738.0, 0.3], ["UK", 1665, 655, 97306, 0.7], ["UK", 1650, "", 5000, ""]])
             self.assertEqual(preparar_historicos.construir_londres(ruta), [
                 [1665, 97306, 655, "verificado", preparar_constantes.FUENTE_LONDRES],
@@ -22,7 +14,7 @@ class LondresYColeraTest(unittest.TestCase):
 
     def test_construir_paises(self):
         with tempfile.TemporaryDirectory() as tmp:
-            ruta = self.escribir(tmp, "p.csv", ["codigo", "pais", "tipo", "region"],
+            ruta = escribir_csv(Path(tmp) / "p.csv", ["codigo", "pais", "tipo", "region"],
                                  [["GB", "Reino Unido", "estado", "Europa"], ["CL", "Chile", "estado", "América"]])
             self.assertEqual(preparar_historicos.construir_paises(ruta), [["CL", "Chile", "América"], ["GB", "Reino Unido", "Europa"]])
 
@@ -32,7 +24,7 @@ class LondresYColeraTest(unittest.TestCase):
 
     def test_la_cifra_de_colera_debe_ser_la_de_la_fuente(self):
         with tempfile.TemporaryDirectory() as tmp:
-            ruta = self.escribir(tmp, "c.csv", ["Entity", "Year", "Cholera deaths"], [["GB", 1832, 31000], ["GB", 1849, 62000]])
+            ruta = escribir_csv(Path(tmp) / "c.csv", ["Entity", "Year", "Cholera deaths"], [["GB", 1832, 31000], ["GB", 1849, 62000]])
             preparar_historicos.comprobar_colera(ruta, [self.fila_colera(), self.fila_colera(fuente="otra", muertes_min="1", muertes_max="2")])
             for malo in (self.fila_colera(muertes_min="30000"), self.fila_colera(muertes_max="32000"),
                          self.fila_colera(hasta="1900")):
@@ -44,11 +36,8 @@ class InglaterraTest(unittest.TestCase):
     def test_construir_inglaterra_salta_los_vacios_y_ordena(self):
         cab = ["Entity", "Year", "Crude Birth Rate (per 1,000) (X)", "Crude Death Rate (per 1,000) (X)"]
         with tempfile.TemporaryDirectory() as tmp:
-            ruta = Path(tmp) / "i.csv"
-            with ruta.open("w", encoding="utf-8", newline="") as f:
-                e = csv.writer(f)
-                e.writerow(cab)
-                e.writerows([["England", 1546, 37.06, 31.24], ["England", 1541, 39.84, 29.41], ["England", 1543, "", 30.0]])
+            ruta = escribir_csv(Path(tmp) / "i.csv", cab,
+                                [["England", 1546, 37.06, 31.24], ["England", 1541, 39.84, 29.41], ["England", 1543, "", 30.0]])
             self.assertEqual(preparar_historicos.construir_inglaterra(ruta), [
                 [1541, "39.84", "29.41", "verificado", preparar_constantes.FUENTE_INGLATERRA],
                 [1546, "37.06", "31.24", "verificado", preparar_constantes.FUENTE_INGLATERRA]])

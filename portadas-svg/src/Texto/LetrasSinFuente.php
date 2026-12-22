@@ -17,32 +17,38 @@ trait LetrasSinFuente
      */
     public function sinContorno(string $texto): string
     {
-        $faltan = [];
+        return Letras::sinRepetir($this->sinContornoEn($texto));
+    }
+
+    /** Las letras de `texto` que la fuente no tiene, sin repetir y en el orden en que salen. */
+    public function noCubiertas(string $texto): string
+    {
+        return Letras::sinRepetir($this->letrasNoCubiertas($texto));
+    }
+
+    /** @return \Generator<string> */
+    private function sinContornoEn(string $texto): \Generator
+    {
         foreach (Fuentes::trozos($texto, $this->formas) as $trozo) {
             if (isset($this->formas[$trozo])) {
                 continue;
             }
             foreach (mb_str_split($this->noCubiertas($trozo)) as $letra) {
                 if (!isset($this->extras[mb_ord($letra)])) {
-                    $faltan[$letra] = true;
+                    yield $letra;
                 }
             }
         }
-
-        return implode('', array_keys($faltan));
     }
 
-    /** Las letras de `texto` que la fuente no tiene, sin repetir y en el orden en que salen. */
-    public function noCubiertas(string $texto): string
+    /** @return \Generator<string> */
+    private function letrasNoCubiertas(string $texto): \Generator
     {
-        $faltan = [];
         foreach (mb_str_split($texto) as $letra) {
             $codigo = mb_ord($letra);
             if ($codigo >= 0x20 && !isset($this->anchos[$codigo])) {
-                $faltan[$letra] = true;
+                yield $letra;
             }
         }
-
-        return implode('', array_keys($faltan));
     }
 }

@@ -4,16 +4,19 @@ from comun import leer_csv
 from preparar_constantes import FUENTE_COLERA, FUENTE_INGLATERRA, FUENTE_LONDRES
 
 
+def _columna(fila, prefijo):
+    """El nombre de la primera columna de `fila` que empieza por `prefijo` (los CSV de OWID añaden la fuente al nombre)."""
+    return next(c for c in fila if c.startswith(prefijo))
+
+
 def construir_londres(ruta):
     """Las filas de londres_muertes.csv: [año, muertes totales, muertes por viruela, estado, fuente]."""
     filas = []
     for f in leer_csv(ruta)[1]:
-        columnas = [c for c in f if c not in ("Entity", "Year")]
-        viruela = next(c for c in columnas if c.startswith("Deaths from Smallpox"))
-        totales = next(c for c in columnas if c.startswith("Deaths from all causes"))
-        if f[viruela] == "" or f[totales] == "":
+        viruela, totales = f[_columna(f, "Deaths from Smallpox")], f[_columna(f, "Deaths from all causes")]
+        if viruela == "" or totales == "":
             continue
-        filas.append([int(f["Year"]), int(float(f[totales])), int(float(f[viruela])), "verificado", FUENTE_LONDRES])
+        filas.append([int(f["Year"]), int(float(totales)), int(float(viruela)), "verificado", FUENTE_LONDRES])
     return sorted(filas)
 
 
@@ -24,8 +27,7 @@ def construir_inglaterra(ruta):
     desde 1862 son anuales (Mitchell) y, desde 2004, de la ONS del Reino Unido."""
     filas = []
     for f in leer_csv(ruta)[1]:
-        natalidad = next(f[c] for c in f if c.startswith("Crude Birth Rate"))
-        mortalidad = next(f[c] for c in f if c.startswith("Crude Death Rate"))
+        natalidad, mortalidad = f[_columna(f, "Crude Birth Rate")], f[_columna(f, "Crude Death Rate")]
         if natalidad == "" or mortalidad == "":
             continue
         filas.append([int(f["Year"]), f"{float(natalidad):g}", f"{float(mortalidad):g}", "verificado", FUENTE_INGLATERRA])

@@ -31,68 +31,24 @@ No guarda ni registra el texto que recibe.
 """
 import argparse
 import json
-import os
 import sys
 import threading
 import traceback
 from http import HTTPStatus
-from urllib.parse import parse_qsl
 from pathlib import Path
 
 CARPETA = Path(__file__).resolve().parent
 if str(CARPETA) not in sys.path:
     sys.path.insert(0, str(CARPETA))
 
+from etiquetador.configuracion import Configuracion  # noqa: E402,F401
 from etiquetador.etiquetador import Etiquetador, a_conllu, a_json  # noqa: E402
 from etiquetador.idiomas import IDIOMAS, PREDETERMINADO  # noqa: E402
+from etiquetador.peticion import (  # noqa: E402,F401
+    CAMPOS, FORMATOS, MAX_BYTES, ErrorPeticion, leer_cuerpo, leer_peticion,
+)
 
 VERSION_API = "1"
-MAX_BYTES = 100_000
-FORMATOS = ("json", "conllu")
-CAMPOS = {"texto", "idioma", "lexico", "formato"}
-
-
-class ErrorPeticion(Exception):
-    """Un error de la petición: se responde con `estado` y el mensaje, en JSON."""
-
-    def __init__(self, estado, mensaje, cabeceras=()):
-        super().__init__(mensaje)
-        self.estado = HTTPStatus(estado)
-        self.mensaje = mensaje
-        self.cabeceras = list(cabeceras)
-
-
-def _lista(valor):
-    return [v.strip() for v in valor.split(",") if v.strip()]
-
-
-class Configuracion:
-    def __init__(self, idiomas=None, max_bytes=MAX_BYTES, origenes=()):
-        disponibles = [c for c in IDIOMAS if (CARPETA / "modelo" / IDIOMAS[c].modelo).is_file()]
-        if idiomas is None:
-            idiomas = disponibles
-        desconocidos = [c for c in idiomas if c not in disponibles]
-        if desconocidos:
-            raise ValueError(f"idiomas sin modelo: {', '.join(desconocidos)} (hay {', '.join(disponibles)})")
-        if not idiomas:
-            raise ValueError("no hay ningún idioma que ofrecer")
-        if max_bytes <= 0:
-            raise ValueError("el tamaño máximo tiene que ser mayor que cero")
-        self.idiomas = list(idiomas)
-        self.max_bytes = max_bytes
-        self.origenes = list(origenes)
-
-    @classmethod
-    def desde_entorno(cls, entorno=None):
-        entorno = os.environ if entorno is None else entorno
-        idiomas = _lista(entorno.get("ETIQUETADOR_IDIOMAS", "")) or None
-        bruto = entorno.get("ETIQUETADOR_MAX_BYTES", "").strip()
-        try:
-            max_bytes = int(bruto) if bruto else MAX_BYTES
-        except ValueError:
-            raise ValueError(f"ETIQUETADOR_MAX_BYTES no es un número: {bruto!r}") from None
-        origenes = _lista(entorno.get("ETIQUETADOR_ORIGENES", ""))
-        return cls(idiomas, max_bytes, origenes)
 
 
 class API:
@@ -241,94 +197,15 @@ class API:
     # --- lectura de la petición ---
 
     def leer_cuerpo(self, entorno):
-        bruto = entorno.get("CONTENT_LENGTH") or ""
-        maximo = self.config.max_bytes
-        if bruto.strip():
-            try:
-                largo = int(bruto)
-            except ValueError:
-                raise ErrorPeticion(400, "Content-Length no es un número") from None
-            if largo < 0:
-                raise ErrorPeticion(400, "Content-Length no es válido")
-            if largo > maximo:
-                raise ErrorPeticion(413, f"el cuerpo pasa del máximo de {maximo} bytes")
-            cuerpo = entorno["wsgi.input"].read(largo)
-        else:
-            # Sin Content-Length (envío por partes): se lee hasta el máximo y un byte más.
-            cuerpo = entorno["wsgi.input"].read(maximo + 1)
-            if len(cuerpo) > maximo:
-                raise ErrorPeticion(413, f"el cuerpo pasa del máximo de {maximo} bytes")
-        try:
-            return cuerpo.decode("utf-8")
-        except UnicodeDecodeError:
-            raise ErrorPeticion(400, "el cuerpo no es UTF-8 válido") from None
+        return leer_cuerpo(entorno, self.config.max_bytes)
 
     def leer_peticion(self, entorno):
-        tipo = (entorno.get("CONTENT_TYPE") or "").split(";")[0].strip().lower()
-        consulta = _consulta(entorno.get("QUERY_STRING", ""))
-        if tipo == "application/json":
-            try:
-                datos = json.loads(self.leer_cuerpo(entorno))
-            except json.JSONDecodeError as e:
-                raise ErrorPeticion(400, f"el JSON no es válido: {e.msg} (línea {e.lineno}, columna {e.colno})") from None
-            if not isinstance(datos, dict):
-                raise ErrorPeticion(400, "el JSON tiene que ser un objeto, como {\"texto\": \"…\"}")
-            sobran = sorted(set(datos) - CAMPOS)
-            if sobran:
-                raise ErrorPeticion(400, f"campos desconocidos: {', '.join(sobran)} (se aceptan {', '.join(sorted(CAMPOS))})")
-            if consulta:
-                raise ErrorPeticion(400, "con JSON, las opciones van en el cuerpo, no en la URL")
-        elif tipo == "text/plain":
-            sobran = sorted(set(consulta) - (CAMPOS - {"texto"}))
-            if sobran:
-                raise ErrorPeticion(400, f"parámetros desconocidos: {', '.join(sobran)} (el texto va en el cuerpo)")
-            datos = dict(consulta)
-            if "lexico" in datos:
-                datos["lexico"] = _booleano(datos["lexico"])
-            datos["texto"] = self.leer_cuerpo(entorno)
-        else:
-            raise ErrorPeticion(415, "envía Content-Type: application/json o text/plain")
-
-        texto = datos.get("texto")
-        if not isinstance(texto, str):
-            raise ErrorPeticion(400, "falta «texto», que tiene que ser una cadena")
-        idioma = datos.get("idioma", self.predeterminado)
-        if not isinstance(idioma, str) or idioma not in self.config.idiomas:
-            raise ErrorPeticion(400, f"idioma desconocido: {idioma!r} (hay {', '.join(self.config.idiomas)}; "
-                                     "los códigos son ISO 639-3, de tres letras)")
-        lexico = datos.get("lexico", True)
-        if not isinstance(lexico, bool):
-            raise ErrorPeticion(400, "«lexico» tiene que ser true o false")
-        formato = datos.get("formato", "json")
-        if formato not in FORMATOS:
-            raise ErrorPeticion(400, f"formato desconocido: {formato!r} (hay {', '.join(FORMATOS)})")
-        return {"texto": texto, "idioma": idioma, "lexico": lexico, "formato": formato}
+        return leer_peticion(entorno, self.config.max_bytes, self.config.idiomas, self.predeterminado)
 
 
 def _json(datos):
     return json.dumps(datos, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
-
-def _consulta(cadena):
-    try:
-        pares = parse_qsl(cadena, keep_blank_values=True, strict_parsing=bool(cadena), errors="strict")
-    except (ValueError, UnicodeDecodeError):
-        raise ErrorPeticion(400, "la URL tiene parámetros mal escritos") from None
-    datos = {}
-    for clave, valor in pares:
-        if clave in datos:
-            raise ErrorPeticion(400, f"el parámetro {clave} está repetido")
-        datos[clave] = valor
-    return datos
-
-
-def _booleano(valor):
-    v = valor.strip().lower()
-    if v in ("1", "true", "si", "sí"):
-        return True
-    if v in ("0", "false", "no"):
-        return False
-    raise ErrorPeticion(400, "«lexico» tiene que ser true o false")
 
 
 def crear_app(entorno=None):

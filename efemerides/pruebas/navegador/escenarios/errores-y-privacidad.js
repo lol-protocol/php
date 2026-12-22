@@ -18,6 +18,21 @@ module.exports = async function erroresYPrivacidad({ pagina, paso, llenar, petic
   await pagina.click('button[type=submit]');
   assert.match(await pagina.textContent('#error'), /número entero/);
 
+  paso('una hora o una zona que el campo no entiende da un error, no un cálculo sin ella');
+  await llenar(pagina, { anio: 1987, mes: 1, dia: 27 });
+  for (const [id, escrito, mensaje] of [['hora', '14e', /Escribe la hora/], ['zona', '-5e', /Escribe la diferencia con UT/]]) {
+    const antes = await pagina.inputValue('#' + id);
+    await pagina.fill('#' + id, '');
+    await pagina.focus('#' + id);
+    await pagina.keyboard.type(escrito);
+    await pagina.click('button[type=submit]');
+    assert.match(await pagina.textContent('#error'), mensaje);
+    assert.equal(await pagina.isHidden('#resultado'), true);
+    await pagina.fill('#' + id, antes);
+  }
+  await pagina.click('button[type=submit]');
+  assert.equal(await pagina.isVisible('#resultado'), true, 'al corregirlo vuelve a calcular');
+
   paso('nada sale de la máquina y la consola queda limpia');
   assert.deepEqual(peticiones, []);
   assert.deepEqual(errores, []);

@@ -717,7 +717,9 @@ src/
                       ListadoDeNotas (el listado de notas de crédito por estado y su CSV, de la misma consulta),
                       SelectoresDeCliente (los clientes e idiomas de los desplegables de alta, que ClienteRepository expone),
                       CobranzaRepository (esa cartera por cliente),
-                      FlujoDeCajaRepository (esa cartera por mes de vencimiento),
+                      FlujoDeCajaRepository (esa cartera por mes de vencimiento; el atraso
+                      habitual de cada cliente sale de AtrasoHabitual y las cubetas las completa
+                      ArmadoDeCubetas),
                       HistorialDeTasasRepository (el historial de las tasas de cambio) y
                       AnonimizacionRepository (anonimizar a un cliente y anotarlo; la auditoría de lo
                       que se le cargó la saca y la devuelve AuditoriaAnonimizada),
@@ -741,7 +743,8 @@ src/
                         (bin/respaldar.php), testeado con pg_dump de verdad; la parte de
                         los programas (ClienteDePostgres: pg_dump y pg_restore --list, con
                         la clave solo en el entorno) y la de la carpeta (CarpetaDeRespaldos:
-                        listar y borrar los viejos) son sus dos piezas
+                        listar y borrar los viejos) son sus dos piezas, y TamanoDeRespaldo dice el peso y cuándo
+                        uno pesa menos de la mitad del anterior
   Estado/               EstadoDelSistema: las cinco comprobaciones de bin/estado.php
                         (las de tasas y respaldos, en ComprobacionDeTasas y ComprobacionDeRespaldos)
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
@@ -1069,7 +1072,7 @@ antes de enviarlo, y el servidor lo vuelve a validar.
   sus boletas **ya saldadas** (vigentes y pagadas por completo, con el saldo en cero o a un centavo),
   contado desde el vencimiento hasta su **último** pago vigente. Un pago anticipado cuenta cero y no
   compensa los atrasos de otras boletas: no se espera cobrar antes de tiempo. Hacen falta **3 boletas
-  pagadas** (`FlujoDeCajaRepository::BOLETAS_MINIMAS_DE_HISTORIAL`); con menos, o sin ninguna, se
+  pagadas** (`AtrasoHabitual::BOLETAS_MINIMAS_DE_HISTORIAL`); con menos, o sin ninguna, se
   espera el día del vencimiento. Una boleta anulada, una pagada a medias o una cuyo pago se anuló no
   cuentan: de su atraso no se sabe nada. El promedio es por boleta (no ponderado por monto) y se
   redondea al día. Cada boleta **por vencer** se espera el día de su vencimiento más ese atraso; la

@@ -39,32 +39,43 @@ def salida_esperada(datos):
     return esperada
 
 
-def main(argv):
-    comprobar = "--comprobar" in argv
-    errores, datos = validar()
-    if errores:
-        print("Errores en los datos:", file=sys.stderr)
-        for e in errores:
-            print(f"  - {e}", file=sys.stderr)
-        return 1
-    esperada = salida_esperada(datos)
-    sobrantes = sorted(p for p in POR_IDIOMA.glob("*.md") if p not in esperada)
-    if comprobar:
-        problemas = [f"{p.relative_to(RAIZ)} no está al día" for p, c in esperada.items()
-                     if not p.exists() or p.read_text(encoding="utf-8") != c]
-        problemas += [f"{p.relative_to(RAIZ)} sobra: no corresponde a ningún idioma" for p in sobrantes]
-        if problemas:
-            print("La salida generada no está al día; corre `python3 generar_tabla.py`:", file=sys.stderr)
-            for p in problemas:
-                print(f"  - {p}", file=sys.stderr)
-            return 1
-        print("Datos válidos y salida al día.")
-        return 0
+def _informar(titulo, lineas):
+    """Escribe en stderr el `titulo` y cada línea con su viñeta."""
+    print(titulo, file=sys.stderr)
+    for linea in lineas:
+        print(f"  - {linea}", file=sys.stderr)
+
+
+def _problemas(esperada, sobrantes):
+    """Lo que no está al día: archivos distintos o ausentes, y los de por-idioma/ que ya no corresponden a un idioma."""
+    problemas = [f"{p.relative_to(RAIZ)} no está al día" for p, c in esperada.items()
+                 if not p.exists() or p.read_text(encoding="utf-8") != c]
+    return problemas + [f"{p.relative_to(RAIZ)} sobra: no corresponde a ningún idioma" for p in sobrantes]
+
+
+def _escribir(esperada, sobrantes):
     POR_IDIOMA.mkdir(exist_ok=True)
     for ruta, contenido in esperada.items():
         ruta.write_text(contenido, encoding="utf-8")
     for p in sobrantes:
         p.unlink()
+
+
+def main(argv):
+    errores, datos = validar()
+    if errores:
+        _informar("Errores en los datos:", errores)
+        return 1
+    esperada = salida_esperada(datos)
+    sobrantes = sorted(p for p in POR_IDIOMA.glob("*.md") if p not in esperada)
+    if "--comprobar" in argv:
+        problemas = _problemas(esperada, sobrantes)
+        if problemas:
+            _informar("La salida generada no está al día; corre `python3 generar_tabla.py`:", problemas)
+            return 1
+        print("Datos válidos y salida al día.")
+        return 0
+    _escribir(esperada, sobrantes)
     print(f"Datos válidos; {len(esperada)} archivos escritos.")
     return 0
 
