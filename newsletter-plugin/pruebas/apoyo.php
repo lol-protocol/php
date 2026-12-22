@@ -4,21 +4,27 @@ declare(strict_types=1);
 
 // Apoyo de las pruebas: el contador, `prueba()`, los documentos de ejemplo y `falla()`.
 
+use LolProtocol\NewsletterPlugin\Docs\Comprobacion;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
 
-$total = 0;
-$fallos = 0;
+/** Cuántas pruebas corrieron y cuántas fallaron. */
+final class Contador
+{
+    public static int $total = 0;
+    public static int $fallos = 0;
+}
+
 function prueba(string $nombre, bool $condicion): void
 {
-    global $total, $fallos;
-    $total++;
+    Contador::$total++;
     if (!$condicion) {
-        $fallos++;
+        Contador::$fallos++;
         echo "FALLA: $nombre\n";
     }
 }
 
 /** Documentos mínimos y coherentes; cada prueba rompe una cosa. */
+/** @param array<string,string> $cambios documentos que reemplazan a los de ejemplo */
 function base(array $cambios = []): Documentos
 {
     $textos = [
@@ -31,7 +37,7 @@ function base(array $cambios = []): Documentos
     return new Documentos(array_replace($textos, $cambios));
 }
 
-function falla(object $comprobacion, Documentos $docs, string $fragmento): bool
+function falla(Comprobacion $comprobacion, Documentos $docs, string $fragmento): bool
 {
     $r = $comprobacion->ejecutar($docs);
     return !$r->esOk() && str_contains(implode("\n", $r->detalle), $fragmento);

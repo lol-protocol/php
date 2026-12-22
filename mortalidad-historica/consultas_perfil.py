@@ -1,6 +1,7 @@
 """Consultas del perfil de supervivencia: probabilidades, supervivientes esperados y edades de muerte."""
 import functools
-import modelo
+import modelo_ajuste
+import modelo_lectura
 from comun import comprobar_sexo, exportados
 from consultas_esperanza import _periodo_que_cubre, _periodos_de_esperanza
 
@@ -26,7 +27,7 @@ def _perfil_de_periodo(codigo, desde, sexo):
     l5 = next((fila[3] for fila in _periodos_de_esperanza().get((codigo, "T", 5), ()) if fila[0] == desde), None)
     if e0 is None or l5 is None:
         return None
-    return modelo.perfil((1 - l5) * 1000, e0, sexo)
+    return modelo_ajuste.perfil((1 - l5) * 1000, e0, sexo)
 
 
 def _perfil(codigo, anio, sexo):
@@ -40,7 +41,7 @@ def _perfil(codigo, anio, sexo):
 def _supervivencia_desde(codigo, anio, desde_edad, sexo):
     """(perfil, base): el perfil de esa década y la supervivencia a `desde_edad`; None si no hay datos."""
     perfil = _perfil(codigo, anio, sexo)
-    return None if perfil is None else (perfil, modelo.supervivencia_en(perfil[0], desde_edad))
+    return None if perfil is None else (perfil, modelo_lectura.supervivencia_en(perfil[0], desde_edad))
 
 
 def probabilidad_de_llegar_a(codigo, anio, edad, sexo="T"):
@@ -48,7 +49,7 @@ def probabilidad_de_llegar_a(codigo, anio, edad, sexo="T"):
 
     Devuelve None si no hay datos (hacen falta la esperanza al nacer y la mortalidad de 0 a 5 años de la década)."""
     perfil = _perfil(codigo, anio, sexo)
-    return None if perfil is None else modelo.supervivencia_en(perfil[0], edad)
+    return None if perfil is None else modelo_lectura.supervivencia_en(perfil[0], edad)
 
 
 def supervivientes_esperados(codigo, anio, nacidos, edad, sexo="T"):
@@ -69,7 +70,7 @@ def fraccion_de_muertes_antes_de(codigo, anio, edad, desde_edad=0, sexo="T"):
     if encontrado is None:
         return None
     perfil, base = encontrado
-    return None if base <= 0 else 1 - modelo.supervivencia_en(perfil[0], edad) / base
+    return None if base <= 0 else 1 - modelo_lectura.supervivencia_en(perfil[0], edad) / base
 
 
 def edad_de_muerte_percentil(codigo, anio, p, desde_edad=0, sexo="T"):
@@ -81,7 +82,7 @@ def edad_de_muerte_percentil(codigo, anio, p, desde_edad=0, sexo="T"):
     if encontrado is None:
         return None
     perfil, base = encontrado
-    return None if base <= 0 else modelo.edad_de_supervivencia(perfil[0], base * (1 - p))
+    return None if base <= 0 else modelo_lectura.edad_de_supervivencia(perfil[0], base * (1 - p))
 
 
 def edades_de_muerte_comunes(codigo, anio, desde_edad=0, sexo="T"):

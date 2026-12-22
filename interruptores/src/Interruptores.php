@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LolProtocol\Interruptores;
 
+require_once __DIR__ . '/Archivos.php';
 require_once __DIR__ . '/Excepciones.php';
 require_once __DIR__ . '/RegistroJsonl.php';
 
@@ -177,20 +178,20 @@ final class Interruptores
         $this->partir($ref);
         // Todo el cambio (validar, escribir y anotar) va con el estado bloqueado:
         // dos cambios a la vez no se pisan ni se saltan una dependencia.
-        $bloqueo = $this->bloquear();
-        // Con el estado bloqueado nadie más lo cambia: las validaciones usan una sola lectura.
-        $this->congelar();
-        try {
-            $antes = $this->propio($ref);
-            $this->validarCambio($ref, $encendido);
-            $estado = $this->leerEstado();
-            $estado[$ref] = $encendido;
-            $this->escribirEstado($estado);
-            $this->anotar($ref, $antes, $encendido, $quien);
-        } finally {
-            $this->descongelar();
-            $this->desbloquear($bloqueo);
-        }
+        Archivos::conBloqueo($this->rutaEstado, 'el estado', function () use ($ref, $encendido, $quien): void {
+            // Con el estado bloqueado nadie más lo cambia: las validaciones usan una sola lectura.
+            $this->congelar();
+            try {
+                $antes = $this->propio($ref);
+                $this->validarCambio($ref, $encendido);
+                $estado = $this->leerEstado();
+                $estado[$ref] = $encendido;
+                $this->escribirEstado($estado);
+                $this->anotar($ref, $antes, $encendido, $quien);
+            } finally {
+                $this->descongelar();
+            }
+        });
     }
 
     /**
@@ -209,39 +210,39 @@ final class Interruptores
         foreach (array_keys($cambios) as $ref) {
             $this->partir((string) $ref);
         }
-        $bloqueo = $this->bloquear();
-        try {
-            $this->descongelar();
-            $actual = $this->leerEstadoDelArchivo();
-            $nuevo = $actual;
-            $antes = [];
-            foreach ($cambios as $ref => $valor) {
-                $ref = (string) $ref;
-                $previo = $actual[$ref] ?? $this->valorPorDefecto($ref);
-                if ($previo !== (bool) $valor) {
-                    $antes[$ref] = $previo;
-                    $nuevo[$ref] = (bool) $valor;
+        return Archivos::conBloqueo($this->rutaEstado, 'el estado', function () use ($cambios, $quien, $motivo): array {
+            try {
+                $this->descongelar();
+                $actual = $this->leerEstadoDelArchivo();
+                $nuevo = $actual;
+                $antes = [];
+                foreach ($cambios as $ref => $valor) {
+                    $ref = (string) $ref;
+                    $previo = $actual[$ref] ?? $this->valorPorDefecto($ref);
+                    if ($previo !== (bool) $valor) {
+                        $antes[$ref] = $previo;
+                        $nuevo[$ref] = (bool) $valor;
+                    }
                 }
+                if ($antes === []) {
+                    return [];
+                }
+                // El estado final se valida como si ya estuviera guardado.
+                $this->congelado = true;
+                $this->instantanea = $nuevo;
+                $errores = $this->erroresDelEstado();
+                if ($errores !== []) {
+                    throw new DependenciaRota(implode(' ', $errores));
+                }
+                $this->escribirEstado($nuevo);
+                foreach ($antes as $ref => $previo) {
+                    $this->anotar($ref, $previo, $nuevo[$ref], $quien, $motivo);
+                }
+                return $antes;
+            } finally {
+                $this->descongelar();
             }
-            if ($antes === []) {
-                return [];
-            }
-            // El estado final se valida como si ya estuviera guardado.
-            $this->congelado = true;
-            $this->instantanea = $nuevo;
-            $errores = $this->erroresDelEstado();
-            if ($errores !== []) {
-                throw new DependenciaRota(implode(' ', $errores));
-            }
-            $this->escribirEstado($nuevo);
-            foreach ($antes as $ref => $previo) {
-                $this->anotar($ref, $previo, $nuevo[$ref], $quien, $motivo);
-            }
-            return $antes;
-        } finally {
-            $this->descongelar();
-            $this->desbloquear($bloqueo);
-        }
+        });
     }
 
     /**
@@ -341,38 +342,10 @@ final class Interruptores
 
     // --- internas --------------------------------------------------------------
 
-    /**
-     * Bloqueo exclusivo del estado (un archivo .lock al lado de estado.json).
-     *
-     * @return resource
-     */
-    private function bloquear()
-    {
-        $dir = dirname($this->rutaEstado);
-        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
-            throw new \RuntimeException("No se puede crear {$dir}");
-        }
-        $fh = fopen($this->rutaEstado . '.lock', 'c');
-        if ($fh !== false) {
-            @chmod($this->rutaEstado . '.lock', 0660);
-        }
-        if ($fh === false || !flock($fh, LOCK_EX)) {
-            throw new \RuntimeException('No se pudo bloquear el estado.');
-        }
-        return $fh;
-    }
-
-    /** @param resource $fh */
-    private function desbloquear($fh): void
-    {
-        flock($fh, LOCK_UN);
-        fclose($fh);
-    }
-
     /** Añade un cambio al registro (el estado ya está bloqueado por cambiar()). */
     private function anotar(string $ref, bool $antes, bool $despues, string $quien, string $motivo = ''): void
     {
-        $quien = substr((string) preg_replace('/[[:cntrl:]]/', '', $quien), 0, 64);
+        $quien = Archivos::texto($quien, 64);
         $evento = [
             'ts' => gmdate('Y-m-d\TH:i:s\Z'),
             'quien' => $quien,
@@ -381,7 +354,7 @@ final class Interruptores
             'despues' => $despues,
         ];
         if ($motivo !== '') {
-            $evento['motivo'] = substr((string) preg_replace('/[[:cntrl:]]/', '', $motivo), 0, 80);
+            $evento['motivo'] = Archivos::texto($motivo, 80);
         }
         $this->registroCambios()->anotar($evento);
     }
@@ -592,14 +565,7 @@ final class Interruptores
     /** @return array<string, bool> */
     private function leerEstadoDelArchivo(): array
     {
-        if (!is_file($this->rutaEstado)) {
-            return [];
-        }
-        $crudo = (string) file_get_contents($this->rutaEstado);
-        $datos = json_decode($crudo, true);
-        if (!is_array($datos)) {
-            throw new \RuntimeException("El estado está dañado: {$this->rutaEstado}");
-        }
+        $datos = Archivos::leerJson($this->rutaEstado, 'estado');
         $validas = array_flip($this->todasLasRefs());
         $salida = [];
         foreach ($datos as $ref => $valor) {
@@ -614,19 +580,8 @@ final class Interruptores
     /** @param array<string, bool> $estado */
     private function escribirEstado(array $estado): void
     {
-        $dir = dirname($this->rutaEstado);
-        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
-            throw new \RuntimeException("No se puede crear {$dir}");
-        }
+        Archivos::carpeta(dirname($this->rutaEstado));
         ksort($estado);
-        $json = json_encode($estado, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
-
-        // Escritura atómica: primero a un temporal, luego se renombra.
-        $temp = $this->rutaEstado . '.' . bin2hex(random_bytes(4)) . '.tmp';
-        // Solo el dueño y su grupo lo leen (el temporal nace con 0644).
-        if (file_put_contents($temp, $json, LOCK_EX) === false || !chmod($temp, 0660) || !rename($temp, $this->rutaEstado)) {
-            @unlink($temp);
-            throw new \RuntimeException("No se pudo guardar el estado en {$this->rutaEstado}");
-        }
+        Archivos::escribirAtomico($this->rutaEstado, Archivos::json($estado));
     }
 }

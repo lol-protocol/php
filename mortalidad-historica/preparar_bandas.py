@@ -1,5 +1,5 @@
 """Bandas de incertidumbre del modelo log-cuadrático."""
-import modelo
+import modelo_ajuste
 from preparar_series import esperanza_a_los_5
 
 
@@ -38,10 +38,10 @@ def modelo_con_bandas(q5_mil, e0, edades, sexo, ancho_e0, rel_q5):
     si el modelo no puede cuadrar la esperanza al nacer con la mortalidad de 0 a 5 años en el centro. Las esquinas que
     el modelo no puede cuadrar se ignoran (la banda queda más estrecha de lo que sería); si no queda ninguna, el
     valor sale sin banda ({})."""
-    centro = modelo.esperanzas_por_edad(q5_mil, e0, edades, sexo)
+    centro = modelo_ajuste.esperanzas_por_edad(q5_mil, e0, edades, sexo)
     if centro is None:
         return None, None
-    resultados = [r for r in (modelo.esperanzas_por_edad(q, e, edades, sexo)
+    resultados = [r for r in (modelo_ajuste.esperanzas_por_edad(q, e, edades, sexo)
                               for q, e in _esquinas(q5_mil, e0, ancho_e0, rel_q5)[1:]) if r is not None]
     if not resultados:
         return centro, {}

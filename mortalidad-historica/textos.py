@@ -1,6 +1,6 @@
 """Funciones de texto del glosario: comparar términos, resumir códigos CIE-10, huella de un término y escritura de un idioma.
 
-Solo biblioteca estándar y sin depender de comun.py. `normalizar` y `huella` tienen su copia en js/mortalidad.js (y `normalizar`, en php/src/Catalogos.php); `cie10_compacto`, en js/vista.js.
+Solo biblioteca estándar y sin depender de comun.py. `normalizar` y `huella` tienen su copia en js/mortalidad/texto.js (y `normalizar`, en php/src/Causas.php); `cie10_compacto`, en js/vista/causas.js.
 """
 import unicodedata
 
@@ -41,7 +41,7 @@ def normalizar(texto):
 def cie10_compacto(codigos):
     """Los códigos CIE-10 como texto para leer: las series de 4 o más consecutivos («A15, A16, A17, A18, A19») se
     acortan a «A15–A19»; los códigos con punto y los sueltos quedan como están. La misma función, en la vista, está
-    en js/vista.js."""
+    en js/vista/causas.js."""
     salida, i = [], 0
     while i < len(codigos):
         j = i
@@ -59,7 +59,7 @@ def cie10_compacto(codigos):
 def huella(termino, idioma, causa_id, confianza):
     """Huella de un término del glosario (FNV-1a de 32 bits, en hexadecimal): cambia si cambia el término, su
     idioma, su causa o su confianza. Sirve para que una revisión caduque cuando el dato cambia; no es criptográfica.
-    La misma función está en js/mortalidad.js (la vista genera las filas de revisiones.csv con ella)."""
+    La misma función está en js/mortalidad/texto.js (la vista genera las filas de revisiones.csv con ella)."""
     h = 0x811C9DC5
     for byte in f"{termino}|{idioma}|{causa_id}|{confianza}".encode("utf-8"):
         h = ((h ^ byte) * 0x01000193) & 0xFFFFFFFF

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace LolProtocol\Interruptores;
 
+require_once __DIR__ . '/Archivos.php';
+
 /**
  * Usuarios del panel: contraseña hasheada y un rol.
  *
@@ -255,46 +257,19 @@ final class Usuarios
     /** @return array<string, array<string, mixed>> */
     private function leer(): array
     {
-        if (!is_file($this->ruta)) {
-            return [];
-        }
-        $datos = json_decode((string) file_get_contents($this->ruta), true);
-        if (!is_array($datos)) {
-            throw new \RuntimeException("El archivo de usuarios está dañado: {$this->ruta}");
-        }
-        return $datos;
+        return Archivos::leerJson($this->ruta, 'usuarios');
     }
 
     /**
      * Lee, cambia y escribe todo bajo un bloqueo exclusivo: dos cambios a la vez no se pisan.
+     * Guarda los hashes de las claves: archivo y bloqueo solo para el dueño (0600).
      *
      * @param callable(array<string, array<string, mixed>>): array<string, array<string, mixed>> $cambio
      */
     private function modificar(callable $cambio): void
     {
-        $dir = dirname($this->ruta);
-        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
-            throw new \RuntimeException("No se puede crear {$dir}");
-        }
-        $fh = fopen($this->ruta . '.lock', 'c');
-        if ($fh !== false) {
-            @chmod($this->ruta . '.lock', 0600);
-        }
-        if ($fh === false || !flock($fh, LOCK_EX)) {
-            throw new \RuntimeException('No se pudo bloquear los usuarios.');
-        }
-        try {
-            $nuevos = $cambio($this->leer());
-            $json = json_encode($nuevos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
-            $temp = $this->ruta . '.' . bin2hex(random_bytes(4)) . '.tmp';
-            // Guarda los hashes de las claves: solo el dueño lo lee (el archivo temporal nace con 0644).
-            if (file_put_contents($temp, $json) === false || !chmod($temp, 0600) || !rename($temp, $this->ruta)) {
-                @unlink($temp);
-                throw new \RuntimeException("No se pudo guardar {$this->ruta}");
-            }
-        } finally {
-            flock($fh, LOCK_UN);
-            fclose($fh);
-        }
+        Archivos::conBloqueo($this->ruta, 'los usuarios', function () use ($cambio): void {
+            Archivos::escribirAtomico($this->ruta, Archivos::json($cambio($this->leer())), 0600);
+        }, 0600);
     }
 }

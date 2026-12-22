@@ -10,7 +10,7 @@ use App\Support\Datos\Migrator;
 /**
  * Para las pruebas de extremo a extremo que quieren su propia base de datos en lugar de la compartida de
  * PruebaDeSitio: una base SQLite del sitio de genealogía, migrada, con lo que la prueba siembre en `sembrar()`, y un
- * pedido por proceso de PHP (tests/Support/request.php) contra ella. Quien lo usa pone `PREFIJO_DE_LA_BASE` y,
+ * pedido por proceso de PHP (tests/Support/request.php) contra ella. Quien lo usa pone `PREFIJO_DE_LA_BASE` y, si siembra datos, redefine `sembrar()`; y,
  * si necesita variables de entorno propias en todos sus pedidos, `entornoBase()`.
  */
 trait ConPeticiones
@@ -34,7 +34,9 @@ trait ConPeticiones
     }
 
     /** Lo que la prueba agrega a la base ya migrada. */
-    abstract protected static function sembrar(Database $db): void;
+    protected static function sembrar(Database $db): void
+    {
+    }
 
     /** Variables de entorno de todos los pedidos de esta prueba (lo que un pedido pase por `$env` gana). @return array<string, string> */
     protected function entornoBase(): array

@@ -11,7 +11,7 @@ use App\Repositories\BoletaRepository;
 use App\Repositories\PagoRepository;
 
 /**
- * Anular un pago (PagosController::anular). Atomico por la misma razon que AnulacionDeBoleta, y con el chequeo de
+ * Anular un pago (CorreccionesDePagoController::anular). Atomico por la misma razon que AnulacionDeBoleta, y con el chequeo de
  * "todavia estaba activo" dentro de la propia sentencia: si no, dos anulaciones simultaneas duplican la entrada de
  * auditoria. Con la boleta bloqueada, para que no se cruce con su anulacion: si la nota de credito ya conto este
  * pago, anularlo lo descontaria dos veces (la guarda del controlador solo vio la boleta antes del POST).

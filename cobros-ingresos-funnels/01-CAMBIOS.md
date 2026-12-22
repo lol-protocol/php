@@ -131,3 +131,13 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `NotaCreditoRepository` (238 → 174): el listado de la pantalla y su exportación pasan a `ListadoDeNotas` (88), que arma la
 	consulta una sola vez para los dos. Mismas consultas y mismas cifras; cambian los nombres de clase en `NotasCreditoController` y
 	las pruebas.
+
+## PagosController cede las correcciones de un pago (22-dic-2026)
+- ♻️ `PagosController` (199 → 118): `editar()` y `anular()` pasan tal cual a `CorreccionesDePagoController` (96), como ya
+	hizo `ClientesController`. Las rutas de `public/index.php` apuntan al controlador nuevo; las URL no cambian.
+
+
+## Novena pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `FiltroDePeriodo` (196 → 142): la aritmética de fechas (`rango`, `restarMeses`, `rangoAnterior`, `rangoAnioAnterior`) pasa a
+	`RangosDeFechas`, que no lee la URL. `FiltroDePeriodo` se queda con lo que se pide por URL (meses, Desde/Hasta, avisos y
+	`rangoActivo`). Mismas cuentas; cambian `DashboardController` y `FiltroDePeriodoTest`.
