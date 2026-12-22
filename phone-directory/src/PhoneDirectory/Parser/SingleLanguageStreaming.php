@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Parser;
 
+use PhoneDirectory\Utf8;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 
 /**
@@ -43,7 +44,7 @@ trait SingleLanguageStreaming
             // line; try that shape before falling back to the original multi-line block assumption.
             // Invalid UTF-8 would crash the splitter's /u regex; such lines fall through to the block
             // path, where finalizeEntry() reports the record as a parse error.
-            $single = mb_check_encoding($trimmed, 'UTF-8')
+            $single = Utf8::valid($trimmed)
                 ? SingleLineEntrySplitter::split($trimmed, fn($street) => StreetRules::hasStreetWord($street, 'en'), 1)
                 : null;
             if ($single !== null) {
@@ -109,15 +110,13 @@ trait SingleLanguageStreaming
         }
 
         // Rejected here so one badly-encoded line becomes a parse error instead of aborting a whole batch insert.
-        foreach ($data as $value) {
-            if (is_string($value) && !mb_check_encoding($value, 'UTF-8')) {
-                $this->parseErrors[] = [
-                    'line' => $startLine,
-                    'reason' => 'Invalid UTF-8 encoding',
-                    'data' => $data,
-                ];
-                return;
-            }
+        if (!Utf8::allValid($data)) {
+            $this->parseErrors[] = [
+                'line' => $startLine,
+                'reason' => 'Invalid UTF-8 encoding',
+                'data' => $data,
+            ];
+            return;
         }
 
         try {

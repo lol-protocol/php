@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Entity;
 
+use PhoneDirectory\Utf8;
 use PhoneDirectory\Exception\InvalidEncodingException;
 
 /**
@@ -47,7 +48,7 @@ class PersonName
         }
 
         // The /u regexes used while parsing return false on invalid UTF-8, which would surface as a TypeError.
-        if (!mb_check_encoding($fullName, 'UTF-8')) {
+        if (!Utf8::valid($fullName)) {
             throw new InvalidEncodingException('Full name is not valid UTF-8');
         }
 
