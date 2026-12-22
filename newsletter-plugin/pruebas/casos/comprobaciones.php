@@ -24,6 +24,11 @@ prueba('cita a fila inexistente', falla(new ReferenciasCruzadas(), editado(Rutas
 prueba('cita a archivo inexistente', falla(new ReferenciasCruzadas(), editado(Rutas::D05, '2. **Dos.**', '2. **Dos.** ver docs/99-nada.md.'), 'docs/99-nada.md'));
 prueba('plural citado que no existe', falla(new ReferenciasCruzadas(), editado(Rutas::D05, '2. **Dos.**', '2. **Dos.** Ver pendientes 1 y 7.'), 'pendiente 7'));
 prueba('fila repetida', falla(new NumeracionSecuencial(), editado(Rutas::D00, '| 2 | b |', "| 1 | z | Resuelta |\n| 2 | b |"), 'filas'));
+foreach (['repetida' => '1, 3, 3', 'desordenada' => '3, 1'] as $caso => $numeros) {
+    $tabla = '| ' . str_replace(', ', " | a |\n| ", $numeros) . " | a |\n";
+    prueba("fila $caso en docs/06", falla(new NumeracionSecuencial(), editado(Rutas::D06, '## 3. Puntos', "$tabla\n## 3. Puntos"), "docs/06, filas: hay números repetidos o desordenados ($numeros)"));
+}
+prueba('docs/06 puede saltarse filas', (new NumeracionSecuencial())->ejecutar(editado(Rutas::D06, '## 3. Puntos', "| 1 | a |\n| 5 | b |\n\n## 3. Puntos"))->esOk());
 prueba('fila propia que no existe', falla(new ReferenciasCruzadas(), editado(Rutas::D00, 'Reemplazada por la 2', 'Reemplazada por la fila 9'), 'fila 9'));
 prueba('fila de docs/06 que no existe', falla(new ReferenciasCruzadas(), base([Rutas::D01 => "docs/06, filas 1 y 9\n", Rutas::D06 => "| 1 | a |\n| 3 | b |\n"]), 'fila 9'));
 prueba('fila de docs/06 saltada en la tabla', !falla(new ReferenciasCruzadas(), base([Rutas::D01 => "docs/06, fila 2\n", Rutas::D06 => "| 1 | a |\n| 3 | b |\n"]), 'fila 2'));
