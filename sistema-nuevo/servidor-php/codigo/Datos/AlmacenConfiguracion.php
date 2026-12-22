@@ -10,9 +10,7 @@ final class AlmacenConfiguracion extends Almacen
 {
     public function obtener(string $clave): ?string
     {
-        $stmt = $this->ejecutar('SELECT valor FROM configuracion_alertas WHERE clave = ?', [$clave]);
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row ? $row['valor'] : null;
+        return $this->valor('SELECT valor FROM configuracion_alertas WHERE clave = ?', [$clave]);
     }
 
     public function guardar(string $clave, string $valor): void

@@ -18,9 +18,7 @@ final class AlmacenFiltros extends Almacen
     /** @return array<string,mixed>|null */
     public function obtener(int $id): ?array
     {
-        $stmt = $this->ejecutar('SELECT * FROM filtros_guardados WHERE id = ?', [$id]);
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $row ?: null;
+        return $this->fila('SELECT * FROM filtros_guardados WHERE id = ?', [$id]);
     }
 
     public function crear(string $nombre, string $scope, ?int $ageMin, ?int $ageMax, ?string $gender, ?string $tipoAccion): int
