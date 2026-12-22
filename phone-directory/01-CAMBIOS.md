@@ -97,3 +97,7 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 
 ## 🔁 Una sola transacción (ronda 13)
 - ♻️ `Transactions::inTransaction()` reemplaza el «abrir transacción, confirmar, deshacer sin ocultar el error original y lanzar `DatabaseException`» que copiaban `BatchInserts` y `ColumnBackfill`. Mismos mensajes y misma excepción previa; las pruebas de reversión de lotes ya lo cubren.
+
+## ✂️ Un solo recorrido de las líneas (ronda 14)
+- ♻️ `Parser/LineBlocks::split()` reemplaza el bucle que copiaban `SingleLanguageStreaming` y `RecordStreaming` (bufer de líneas, número de la primera línea, separadores, registro de una línea que cierra el bloque abierto). Cada parser le pasa solo qué línea separa y cómo se lee un registro de una línea, y procesa lo que sale. El orden de las entradas y los errores no cambia: las 804 pruebas anteriores pasan igual.
+- 🧪 `LineBlocksTest`: 4 pruebas (separadores y líneas en blanco, registro de una línea que cierra el bloque, número de la primera línea, nada que partir). PHPStan nivel 8 limpio.
