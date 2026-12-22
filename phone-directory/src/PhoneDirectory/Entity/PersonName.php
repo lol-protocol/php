@@ -4,6 +4,7 @@ namespace PhoneDirectory\Entity;
 
 use PhoneDirectory\Words;
 use PhoneDirectory\Utf8;
+use PhoneDirectory\Validation\InputValidator;
 use PhoneDirectory\Exception\InvalidEncodingException;
 
 /**
@@ -22,6 +23,7 @@ class PersonName
 {
     use NameTitles;
     use NameAccessors;
+    use InputValidator;
 
     public const PARTICLES = NameWords::PARTICLES;
     public const LANGUAGE_SURNAME_COUNT = NameWords::LANGUAGE_SURNAME_COUNT;
@@ -44,9 +46,7 @@ class PersonName
      */
     public function __construct(string $fullName, ?string $language = null)
     {
-        if (trim($fullName) === '') {
-            throw new \InvalidArgumentException('Full name cannot be empty');
-        }
+        $this->validateNotEmpty($fullName, 'Full name');
 
         // The /u regexes used while parsing return false on invalid UTF-8, which would surface as a TypeError.
         if (!Utf8::valid($fullName)) {
@@ -80,9 +80,7 @@ class PersonName
     {
         $fullName = trim($fullName);
 
-        if ($fullName === '') {
-            throw new \InvalidArgumentException("Full name cannot be empty");
-        }
+        $this->validateNotEmpty($fullName, 'Full name');
 
         if (str_contains($fullName, ',')) {
             [$lastNamePart, $firstNamePart] = explode(',', $fullName, 2);

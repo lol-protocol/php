@@ -2,6 +2,8 @@
 
 namespace PhoneDirectory\Entity;
 
+use PhoneDirectory\Validation\InputValidator;
+
 /**
  * @phpstan-import-type PersonNameData from PersonName
  * @phpstan-import-type GeoLocationData from GeoLocation
@@ -11,6 +13,7 @@ class PhoneDirectoryEntry
     use DirectoryRecord;
     use EntryAddressDelegates;
     use EntryNameDelegates;
+    use InputValidator;
 
     private PersonName $personName;
     private GeoLocation $geoLocation;
@@ -46,13 +49,8 @@ class PhoneDirectoryEntry
         ?string $language = null,
         ?int $sourceLine = null
     ) {
-        if (trim($fullName) === '') {
-            throw new \InvalidArgumentException('Full name cannot be empty');
-        }
-
-        if (trim($street) === '') {
-            throw new \InvalidArgumentException('Street cannot be empty');
-        }
+        $this->validateNotEmpty($fullName, 'Full name');
+        $this->validateNotEmpty($street, 'Street');
 
         $this->id = $id ?? 0;
         $this->rawName = trim($fullName);
