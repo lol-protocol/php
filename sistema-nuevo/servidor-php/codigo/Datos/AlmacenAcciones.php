@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Datos;
 
-use PDO;
-use PDOStatement;
-
 /** Acceso de solo lectura a las acciones de un usuario: paginado, filtrable por tipo. */
 final class AlmacenAcciones extends Almacen
 {
@@ -28,27 +25,19 @@ final class AlmacenAcciones extends Almacen
     /** @return array{items: list<array<string,mixed>>, total: int} las acciones de la página (con amount_local, amount_usd y file_size_kb como float o null) y cuántas hay en total */
     public function pagina(string $userId, ?string $tipo, int $pagina, int $porPagina): array
     {
-        $pdo = $this->pdo;
         $condicionTipo = $tipo !== null ? 'AND a.tipo_clave = :tipo' : '';
-
-        $stmtTotal = $pdo->prepare("SELECT COUNT(*) FROM acciones a WHERE a.usuario_id = :id $condicionTipo");
-        self::vincularComunes($stmtTotal, $userId, $tipo);
-        $stmtTotal->execute();
-
-        $stmt = $pdo->prepare(
+        $pagina = $this->paginar(
+            "SELECT COUNT(*) FROM acciones a WHERE a.usuario_id = :id $condicionTipo",
             'SELECT ' . self::CAMPOS . "
              FROM acciones a JOIN tipos_accion t ON t.clave = a.tipo_clave
              LEFT JOIN notas_acciones n ON n.accion_id = a.id
              WHERE a.usuario_id = :id $condicionTipo
-             ORDER BY a.marca_temporal, a.id
-             LIMIT :limite OFFSET :offset"
+             ORDER BY a.marca_temporal, a.id",
+            self::parametros($userId, $tipo),
+            $pagina,
+            $porPagina
         );
-        self::vincularComunes($stmt, $userId, $tipo);
-        $stmt->bindValue('limite', $porPagina, PDO::PARAM_INT);
-        $stmt->bindValue('offset', ($pagina - 1) * $porPagina, PDO::PARAM_INT);
-        $stmt->execute();
-
-        return ['items' => array_map(self::castNumeros(...), $stmt->fetchAll()), 'total' => (int) $stmtTotal->fetchColumn()];
+        return ['items' => array_map(self::castNumeros(...), $pagina['filas']), 'total' => $pagina['total']];
     }
 
     /**
@@ -59,13 +48,12 @@ final class AlmacenAcciones extends Almacen
     public function resumenDiario(string $userId, ?string $tipo): array
     {
         $condicionTipo = $tipo !== null ? 'AND tipo_clave = :tipo' : '';
-        $stmt = $this->pdo->prepare(
+        $stmt = $this->ejecutar(
             "SELECT marca_temporal::date AS dia, COUNT(*) AS cantidad, COALESCE(SUM(monto_usd), 0) AS gasto
              FROM acciones WHERE usuario_id = :id $condicionTipo
-             GROUP BY dia ORDER BY dia"
+             GROUP BY dia ORDER BY dia",
+            self::parametros($userId, $tipo)
         );
-        self::vincularComunes($stmt, $userId, $tipo);
-        $stmt->execute();
 
         $acumulado = 0.0;
         $dias = [];
@@ -80,12 +68,10 @@ final class AlmacenAcciones extends Almacen
         return $dias;
     }
 
-    private static function vincularComunes(PDOStatement $stmt, string $userId, ?string $tipo): void
+    /** @return array<string,string> los parámetros con nombre que comparten las consultas de un usuario */
+    private static function parametros(string $userId, ?string $tipo): array
     {
-        $stmt->bindValue('id', $userId);
-        if ($tipo !== null) {
-            $stmt->bindValue('tipo', $tipo);
-        }
+        return $tipo === null ? ['id' => $userId] : ['id' => $userId, 'tipo' => $tipo];
     }
 
     /**
