@@ -161,3 +161,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	`HORAS_MAXIMAS_SIN_RESPALDO`) a `Estado/ComprobacionDeRespaldos`. `EstadoDelSistema` se queda con la base, las migraciones, los
 	anonimizados, `comprobar()`, `todoEnOrden()` y `hace()`. Mismos textos y mismas condiciones; las pruebas no cambian porque solo usan
 	la API de `EstadoDelSistema`.
+
+## Decimotercera pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `FlujoDeCajaRepository` (182 → 134): la consulta del atraso habitual de cada cliente (con `BOLETAS_MINIMAS_DE_HISTORIAL`) pasa a
+	`AtrasoHabitual`, y completar las cubetas (siempre todas y en orden, una sin boletas en cero) a `ArmadoDeCubetas`. Se queda la consulta
+	principal, los supuestos, los horizontes y `totales()`, que usan las pantallas. La misma SQL y las mismas cifras; solo cambia el nombre
+	de una constante en el README.
