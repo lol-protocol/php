@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Parser;
 
+use PhoneDirectory\Words;
 use PhoneDirectory\Utf8;
 /**
  * Splits a single "NAME ... STREET ... PHONE" line, the layout most historical directories actually use
@@ -87,7 +88,7 @@ final class SingleLineEntrySplitter
             return $name;
         }
 
-        $words = preg_split('/\s+/u', $name, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $words = Words::split($name);
         if (count($words) <= $surnameWordCount) {
             return $name;
         }
