@@ -1,5 +1,5 @@
 """El informe categorias.md: las categorías gramaticales por concepto."""
-from md import celda, exportables
+from md import celda, exportables, tabla_md
 from categorias_palabras import UPOS
 
 
@@ -41,20 +41,17 @@ def informe(filas, idiomas):
         "",
         "## Resumen",
         "",
-        "| Idioma | Palabras | " + " | ".join(f"`{u}`" for u in UPOS) + " | Con más de una categoría |",
-        "|---|---|" + "---|" * len(UPOS) + "---|",
     ]
+    resumen = []
     for codigo in presentes:
         propias = {c: lista for (i, c), lista in agrupadas.items() if i == codigo}
         cuentas = [sum(1 for lista in propias.values() for f in lista if f["categoria"] == u) for u in UPOS]
         varias = sum(1 for lista in propias.values() if len(lista) > 1)
-        partes.append(f"| {nombres[codigo]} (`{codigo}`) | {len(propias)} | " + " | ".join(map(str, cuentas)) + f" | {varias} |")
-    partes.append("")
+        resumen.append([f"{nombres[codigo]} (`{codigo}`)", len(propias), *cuentas, varias])
+    partes += [*tabla_md(["Idioma", "Palabras", *(f"`{u}`" for u in UPOS), "Con más de una categoría"], resumen), ""]
     for codigo in presentes:
-        partes += [f"## {nombres[codigo]} (`{codigo}`)", "", "| Concepto | Forma | Categoría | Ejemplo |", "|---|---|---|---|"]
-        for f in (f for f in filas if f["idioma"] == codigo):
-            partes.append(f"| `{f['concepto']}` | {celda(f['forma'])} | `{f['categoria']}` | {celda(f['ejemplo'])} |")
-        partes.append("")
+        propias = [[f"`{f['concepto']}`", celda(f["forma"]), f"`{f['categoria']}`", celda(f["ejemplo"])] for f in filas if f["idioma"] == codigo]
+        partes += [f"## {nombres[codigo]} (`{codigo}`)", "", *tabla_md(["Concepto", "Forma", "Categoría", "Ejemplo"], propias), ""]
     return "\n".join(partes)
 
 

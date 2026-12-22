@@ -1,8 +1,8 @@
 """La página de cada idioma (por-idioma/<código>.md) y el índice colores-por-idioma.md."""
-from constantes import BASE_MISTICO, BASE_PSICOLOGICO, IDIOMAS
+from constantes import IDIOMAS
 from validadores import alias_de
-from paginas_tablas import etiqueta_base, tabla_culturales, tabla_lexico
-from md import exportables
+from paginas_tablas import bases_de, tabla_culturales, tabla_lexico
+from md import exportables, tabla_md
 
 
 def pagina_idioma(codigo, etiqueta, anotada, significados, lexico, completa, evidencia, culturales, alias=None):
@@ -11,9 +11,7 @@ def pagina_idioma(codigo, etiqueta, anotada, significados, lexico, completa, evi
     alias = alias_de(anotada) if alias is None else alias
     # En inglés la columna de nombre es la forma natural (con espacios); en los demás, la traducción.
     columna_nombre = "Forma natural" if codigo == "en" else "Nombre"
-    cabecera = (f"| Inglés | {columna_nombre} | Hex | Alias | Significado psicológico | Significado místico "
-                "| Base psicológica | Base mística |")
-    separador = "|---|---|---|---|---|---|---|---|"
+    cabecera = ["Inglés", columna_nombre, "Hex", "Alias", "Significado psicológico", "Significado místico", "Base psicológica", "Base mística"]
     partes = [
         f"# Colores con nombre en {etiqueta} (`{codigo}`)",
         "",
@@ -27,9 +25,8 @@ def pagina_idioma(codigo, etiqueta, anotada, significados, lexico, completa, evi
         "estudios sobre ese color, no que el texto resuma sus resultados; «derivado» quiere decir que lo extrapoló el autor.",
         "Volver al [índice de idiomas](../colores-por-idioma.md) o al [README](../../README.md).",
         "",
-        cabecera,
-        separador,
     ]
+    filas = []
     for f in anotada:
         nombre = f["nombre_ingles"]
         e = evidencia[nombre]
@@ -44,11 +41,11 @@ def pagina_idioma(codigo, etiqueta, anotada, significados, lexico, completa, evi
             ", ".join(f"`{otro}`" for otro, _ in alias[nombre]),
             psicologico,
             mistico,
-            etiqueta_base(e["base_psicologico"], e["referencias_psicologico"], BASE_PSICOLOGICO, "../"),
-            etiqueta_base(e["base_mistico"], e["referencias_mistico"], BASE_MISTICO, "../"),
+            *bases_de(e, "../"),
         ]
-        partes.append("| " + " | ".join(celdas) + " |")
+        filas.append(celdas)
     partes += [
+        *tabla_md(cabecera, filas),
         "",
         f"## Matices culturales ({etiqueta})",
         "",
@@ -75,12 +72,9 @@ def indice_idiomas(anotada):
         "psicológico y místico en ese idioma. Las traducciones son propuestas y no están revisadas "
         "por hablantes nativos. La tabla en español está también en el [README](../README.md).",
         "",
-        "| Código | Idioma | Archivo |",
-        "|---|---|---|",
     ]
-    for codigo, etiqueta in IDIOMAS:
-        partes.append(f"| `{codigo}` | {etiqueta} | [por-idioma/{codigo}.md](por-idioma/{codigo}.md) |")
-    partes.append("")
+    filas = [[f"`{codigo}`", etiqueta, f"[por-idioma/{codigo}.md](por-idioma/{codigo}.md)"] for codigo, etiqueta in IDIOMAS]
+    partes += [*tabla_md(["Código", "Idioma", "Archivo"], filas), ""]
     return "\n".join(partes)
 
 

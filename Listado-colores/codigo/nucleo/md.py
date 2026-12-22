@@ -39,6 +39,21 @@ def codigos_de(idiomas):
     return [c for c, _ in idiomas]
 
 
+def tabla_md(cabecera, filas, vacio=None):
+    """Una tabla Markdown como lista de líneas: cabecera, separador y una línea por fila.
+
+    La cabecera y cada fila son listas de celdas ya escritas (con `celda()` si traen texto libre); una celda `None` sale sin texto (`| |`) y una `""`, con sus dos espacios (`|  |`).
+    Con `vacio` (un texto) y sin filas, devuelve solo ese texto en lugar de una tabla sin filas.
+    Los informes armaban a mano la cabecera, el `|---|---|` y cada fila, con la cuenta de columnas repetida en tres sitios.
+    """
+    def linea(celdas):
+        return "|" + "".join(" |" if c is None else f" {c} |" for c in celdas)
+
+    if vacio is not None and not filas:
+        return [vacio]
+    return [linea(cabecera), "|" + "---|" * len(cabecera), *[linea(f) for f in filas]]
+
+
 def relativa(ruta, base):
     """La ruta relativa a `base`, con `/` en cualquier sistema: la forma en que los informes y el manifiesto nombran un archivo."""
     return ruta.relative_to(base).as_posix()
