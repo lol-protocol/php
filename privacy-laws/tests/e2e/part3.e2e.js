@@ -1,6 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { newPage, settle } from "./browser.js";
+import { newPage, settle, cardField } from "./browser.js";
 import { app, skip, laws, TOTAL, having, url } from "./env.js";
 
 after(() => app.close());
@@ -8,7 +8,7 @@ after(() => app.close());
 test("the card separates frameworks taken part in, ruled out and not confirmed", { skip }, async () => {
   const { page } = await newPage(app.browser);
   await settle(page, url("country=us"));
-  const rowOf = async (label) => (await page.locator("#countryCard .card-grid > div", { hasText: label }).first().locator("dd").textContent()).trim();
+  const rowOf = (label) => cardField(page, label);
   const us = laws.find((l) => l.tld === "us");
   assert.equal(await rowOf("Takes part in"), us.frameworks.split("/").join(""));
   assert.equal(await rowOf("Does not take part in"), us.frameworks_not.split("/").join(""));

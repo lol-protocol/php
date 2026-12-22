@@ -1,6 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { newPage, settle } from "./browser.js";
+import { newPage, settle, cardField } from "./browser.js";
 import { app, skip, laws, TOTAL, url } from "./env.js";
 
 after(() => app.close());
@@ -18,7 +18,7 @@ test("data status: a facet, a low-confidence badge and the details on the card",
   const low = laws.find((l) => l.confidence === "low");
   await settle(page, url(`country=${low.tld}`));
   assert.match(await page.locator("#lawsTableBody").textContent(), /Low confidence/);
-  const card = await page.locator("#countryCard .card-grid > div", { hasText: "Data status" }).locator("dd").textContent();
+  const card = await cardField(page, "Data status");
   assert.match(card, /Web research \(secondary sources\) · low confidence · checked/);
   await page.context().close();
 });

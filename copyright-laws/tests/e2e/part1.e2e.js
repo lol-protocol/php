@@ -1,6 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { newPage, shownCount, settle } from "./browser.js";
+import { newPage, shownCount, settle, cardField } from "./browser.js";
 import { app, skip, rows, N, J, YEARS, OTHER, BARS, PTYPES, count, url } from "./env.js";
 
 after(() => app.close());
@@ -39,7 +39,7 @@ test("a single jurisdiction shows its card with treaty badges", { skip }, async 
 test("the card separates confirmed memberships, confirmed non-memberships and unknowns", { skip }, async () => {
   const { page } = await newPage(app.browser);
   await settle(page, url("country=tw"));
-  const rowOf = async (label) => page.locator("#countryCard .card-grid > div", { hasText: label }).locator("dd").textContent();
+  const rowOf = (label) => cardField(page, label);
   assert.equal((await rowOf("Party to")).trim(), "TRIPS");
   assert.match(await rowOf("Not a party"), /Berne/);
   const tw = rows.find((r) => r.country_code === "TW");
