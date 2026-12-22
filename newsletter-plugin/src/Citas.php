@@ -17,11 +17,11 @@ final class Citas
     public static function deNumeros(string $texto): array
     {
         $citas = [];
-        foreach (Markdown::coincidencias(self::PATRON, $texto) as [$cita, $posicion]) {
+        foreach (Patron::coincidencias(self::PATRON, $texto) as [$cita, $posicion]) {
             [$palabra, $numeros] = explode(' ', strtolower($cita), 2);
             $tipo = str_starts_with($palabra, 'decisi') ? 'decisión' : rtrim($palabra, 's');
-            foreach (Markdown::coincidencias('/\d+/', $numeros) as [$numero]) {
-                $citas[] = [$tipo, (int) $numero, $posicion];
+            foreach (Patron::numeros('/(\d+)/', $numeros) as $numero) {
+                $citas[] = [$tipo, $numero, $posicion];
             }
         }
         return $citas;
@@ -31,6 +31,6 @@ final class Citas
     public static function documentoAntesDe(string $texto, int $posicion): ?string
     {
         $antes = substr($texto, max(0, $posicion - 60), min(60, $posicion));
-        return Markdown::coincidencias('/docs\/(\d\d)[\w\-.]*`?, $/D', $antes, 1)[0][0] ?? null;
+        return Patron::primera('/docs\/(\d\d)[\w\-.]*`?, $/D', $antes);
     }
 }

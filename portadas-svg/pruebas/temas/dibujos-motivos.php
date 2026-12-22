@@ -26,7 +26,7 @@ return [
                 }
             }
         }
-        verdadero($mal === [], "motivos fuera de su cuadrado:\n  " . implode("\n  ", $mal));
+        sinHallazgos($mal, 'motivos fuera de su cuadrado');
         igual('', Motivo::dibujar('inventada', 0.0, 0.0, 5.0, '#000000'));
     },
 

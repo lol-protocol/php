@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace LolProtocol\NewsletterPlugin\Docs;
 
-/** Helpers para leer el texto de un .md: secciones, listas numeradas, coincidencias y números de línea. */
+/** Helpers para leer el texto de un .md: secciones, listas numeradas y números de línea. */
 final class Markdown
 {
     /**
@@ -43,19 +43,7 @@ final class Markdown
      */
     public static function itemsNumerados(string $texto): array
     {
-        return array_map(static fn (array $c): int => (int) $c[0], self::coincidencias('/^(\d+)\. \*\*/m', $texto, 1));
-    }
-
-    /**
-     * Cada coincidencia de un patrón (o de uno de sus grupos) con su posición de byte.
-     * @return list<array{string,int}> [texto, posición]
-     */
-    public static function coincidencias(string $patron, string $texto, int $grupo = 0): array
-    {
-        if (!preg_match_all($patron, $texto, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
-            return [];
-        }
-        return array_map(static fn (array $c): array => [$c[$grupo][0], $c[$grupo][1]], $m);
+        return Patron::numeros('/^(\d+)\. \*\*/m', $texto);
     }
 
     /** Número de línea (desde 1) de una posición de byte. */

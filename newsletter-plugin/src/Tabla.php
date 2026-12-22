@@ -13,11 +13,7 @@ final class Tabla
      */
     public static function filasNumeradas(string $texto): array
     {
-        $filas = [];
-        foreach (Markdown::coincidencias('/^\| (\d+) \|.*$/m', $texto) as [$fila]) {
-            $filas[(int) Markdown::coincidencias('/^\| (\d+)/', $fila, 1)[0][0]] = $fila;
-        }
-        return $filas;
+        return array_combine(self::numerosDeFila($texto), array_column(Patron::coincidencias('/^\| \d+ \|.*$/m', $texto), 0));
     }
 
     /**
@@ -26,7 +22,7 @@ final class Tabla
      */
     public static function numerosDeFila(string $texto): array
     {
-        return array_map(static fn (array $c): int => (int) $c[0], Markdown::coincidencias('/^\| (\d+) \|/m', $texto, 1));
+        return Patron::numeros('/^\| (\d+) \|/m', $texto);
     }
 
     /**
@@ -66,9 +62,6 @@ final class Tabla
      */
     public static function nombres(string $texto): array
     {
-        return array_values(array_unique(array_column(
-            Markdown::coincidencias('/`([a-z]+(?:_[a-z]+)+|subscriptions)`/', $texto, 1),
-            0,
-        )));
+        return Patron::unicos('/`([a-z]+(?:_[a-z]+)+|subscriptions)`/', $texto);
     }
 }

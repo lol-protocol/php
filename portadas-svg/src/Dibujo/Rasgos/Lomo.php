@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Rasgos;
 
+use PortadasSvg\Apoyo\Partes;
 use PortadasSvg\Dibujo\Adornos\Motivo;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
@@ -73,7 +74,7 @@ trait Lomo
         $largo = $panel->alto - 2 * self::MARGEN - 2 * $reservado;
         // Si el volumen va en la insignia, no se repite en el texto girado.
         $volumen = $conInsignia ? '' : $this->rotuloDeVolumen($libro);
-        $completo = implode(' · ', array_filter([$libro->textos->titulo, $libro->textos->autor, $volumen], static fn (string $parte): bool => $parte !== ''));
+        $completo = Partes::unir([$libro->textos->titulo, $libro->textos->autor, $volumen]);
         $texto = Texto::unaLinea($completo, $largo, min(self::LOMO_TAMANO_MAX, $panel->ancho * self::LOMO_TAMANO_ANCHO), self::LOMO_TAMANO_MIN, $this->medidaDe());
 
         // El texto va girado 90°. Al girarlo, la línea base queda en x y las letras crecen hacia un lado

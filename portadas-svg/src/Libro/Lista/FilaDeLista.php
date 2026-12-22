@@ -73,4 +73,18 @@ final class FilaDeLista
 
         return $titulo === '' ? '' : ' («' . (mb_strlen($titulo) > 40 ? mb_substr($titulo, 0, 39) . '…' : $titulo) . '»)';
     }
+
+    /**
+     * El error de una fila: «fila 3 («Título»): lo que falló». Los errores de `Libro` empiezan por el id, que aquí es un
+     * nombre inventado y no aporta, así que se quita.
+     *
+     * @param list<string|null> $celdas
+     * @param list<string> $encabezados
+     */
+    public static function error(int $numero, array $celdas, array $encabezados, ?string $id, string $mensaje): string
+    {
+        $sinId = $id !== null && str_starts_with($mensaje, "$id: ") ? substr($mensaje, strlen($id) + 2) : $mensaje;
+
+        return "fila $numero" . self::nombreDe($celdas, $encabezados) . ': ' . $sinId;
+    }
 }

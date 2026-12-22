@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Salida;
 
 use PortadasSvg\Apoyo\Numeros;
+use PortadasSvg\Apoyo\Partes;
 use PortadasSvg\Dibujo\Disposicion;
 use PortadasSvg\Libro\Libro;
 
@@ -42,11 +43,11 @@ final class ResumenDeMedidas
      */
     private static function clasificacion(Libro $libro): array
     {
-        $partes = array_filter([
+        $partes = Partes::unir([
             $libro->tradicion === null ? '' : "tradición {$libro->tradicion}",
             $libro->categoria === null ? '' : "categoría {$libro->categoria}",
         ]);
 
-        return $partes === [] ? [] : ['Clasificación: ' . implode(' · ', $partes)];
+        return $partes === '' ? [] : ["Clasificación: $partes"];
     }
 }

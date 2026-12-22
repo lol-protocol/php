@@ -22,7 +22,6 @@ prueba('informe: texto con error', str_contains(Informe::texto($mixto), "ERROR  
 prueba('informe: todo bien', str_contains(Informe::texto(['a' => Resultado::ok()]), 'Todo en orden.'));
 
 // Referencias
-$docs = base();
-$cita = static fn (string $texto): array => Referencias::inexistentes($docs, 'docs/x.md', $texto, '/fila (\\d+)/', 1, static fn (string $n): bool => $n === '1', 'no hay fila %s');
+$cita = static fn (string $texto): array => Referencias::inexistentes('docs/x.md', $texto, '/fila (\\d+)/', 1, static fn (string $n): bool => $n === '1', 'no hay fila %s');
 igual('referencias: una que no existe', ['docs/x.md:2: no hay fila 9'], $cita("fila 1\nfila 9"));
 igual('referencias: todas existen', [], $cita('fila 1'));

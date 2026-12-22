@@ -15,15 +15,16 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/todo.php';
 
+use LolProtocol\Interruptores\Archivos;
+use LolProtocol\Interruptores\Consola;
 use LolProtocol\Interruptores\Usuarios;
 
-$ruta = \LolProtocol\Interruptores\Archivos::carpetaVar() . '/usuarios.json';
+$ruta = Archivos::carpetaVar() . '/usuarios.json';
 $u = new Usuarios($ruta);
 
 function uso(): never
 {
-    fwrite(STDERR, "Uso: php bin/usuarios.php listar | crear <nombre> <rol> | rol <nombre> <rol> | clave <nombre> | borrar <nombre>\n");
-    exit(2);
+    Consola::uso('php bin/usuarios.php listar | crear <nombre> <rol> | rol <nombre> <rol> | clave <nombre> | borrar <nombre>');
 }
 
 /** Lee una línea de la entrada; en una terminal, sin mostrar lo que se escribe. */
@@ -94,6 +95,5 @@ try {
             uso();
     }
 } catch (\Throwable $e) {
-    fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");
-    exit(1);
+    Consola::fallar($e);
 }

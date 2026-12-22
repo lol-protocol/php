@@ -37,11 +37,11 @@ final class ReferenciasCruzadas implements Comprobacion
                     ? $filas[Citas::documentoAntesDe($texto, $posicion) ?? Rutas::numero($ruta)] ?? null
                     : $porTipo[$tipo];
                 if ($existen !== null && !in_array($numero, $existen, true) && self::seComprueba($tipo, $ruta, $texto, $posicion)) {
-                    $problemas[] = $docs->ubicacion($ruta, $texto, $posicion) . ": cita $tipo $numero, que no existe";
+                    $problemas[] = Documentos::ubicacion($ruta, $texto, $posicion) . ": cita $tipo $numero, que no existe";
                 }
             }
             array_push($problemas, ...Referencias::inexistentes(
-                $docs, $ruta, $texto, '/\bdocs\/(?:gantt\/)?[\w\-]+\.md/', 0, $docs->existe(...), 'cita %s, que no existe',
+                $ruta, $texto, '/\bdocs\/(?:gantt\/)?[\w\-]+\.md/', 0, $docs->existe(...), 'cita %s, que no existe',
             ));
         }
         return Resultado::segun('referencias', $problemas);
