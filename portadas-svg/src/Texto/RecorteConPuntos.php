@@ -17,7 +17,7 @@ final class RecorteConPuntos
     {
         $letras = mb_str_split($texto);
         for ($largo = count($letras); $largo >= 1; $largo--) {
-            $candidato = rtrim(implode('', array_slice($letras, 0, $largo))) . '…';
+            $candidato = rtrim(Letras::trozo($letras, 0, $largo)) . '…';
             if ($cabe($candidato)) {
                 return $candidato;
             }

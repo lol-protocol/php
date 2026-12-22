@@ -28,7 +28,7 @@ Una aplicación PHP que sirve dos sitios (genealogía y POS) según el `Host`. E
 ```bash
 composer install
 ./vendor/bin/phpunit                  # con TEST_PG_DSN corre también contra PostgreSQL
-phpstan analyse --no-progress         # nivel 7
+phpstan analyse --no-progress         # nivel 8
 php bin/migrate.php genealogy --seed  # crea var/genealogy.sqlite con datos de demo
 php bin/rutas.php                     # regenera docs/RUTAS.md
 ```

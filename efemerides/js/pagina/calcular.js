@@ -15,11 +15,25 @@
 
   function estaVacio(valor) { return valor === undefined || valor === null || String(valor).trim() === ''; }
 
-  /** Las opciones de E.posicionesDeUnaFecha desde lo escrito: hora (o ninguna), zona (0 si está vacía) y zodiaco. */
+  /** Lo que la página pone en la hora o en la zona cuando hay algo escrito que no es un número: nunca se toma por «vacío». */
+  var ILEGIBLE = 'ilegible';
+
+  /**
+   * Las opciones de E.posicionesDeUnaFecha desde lo escrito: hora (o ninguna), zona (0 si está vacía) y zodiaco. Lanza
+   * RangeError, con un mensaje para mostrar, si la hora o la zona no son un número o se salen de su rango.
+   */
   function leerOpciones(valores, anioDesdeMarzo) {
+    var hora = estaVacio(valores.hora) ? undefined : Number(valores.hora);
+    if (hora !== undefined && !(hora >= 0 && hora < 24)) {
+      throw new RangeError('Escribe la hora como un número de 0 a 23,99, con los minutos en decimales (las 14:30 son 14,5), o déjala vacía.');
+    }
+    var zona = estaVacio(valores.zona) ? 0 : Number(valores.zona);
+    if (!(zona >= -14 && zona <= 14)) {
+      throw new RangeError('Escribe la diferencia con UT como un número de horas entre -14 y 14 (en Colombia, -5).');
+    }
     return {
-      hora: estaVacio(valores.hora) ? undefined : Number(valores.hora),
-      zona: estaVacio(valores.zona) ? 0 : Number(valores.zona),
+      hora: hora,
+      zona: zona,
       sistema: valores.sistema === undefined ? 'tropical' : valores.sistema,
       anioDesdeMarzo: anioDesdeMarzo
     };
@@ -99,5 +113,5 @@
     };
   }
 
-  return { calcular: calcular };
+  return { ILEGIBLE: ILEGIBLE, calcular: calcular };
 }));

@@ -13,10 +13,19 @@
     $('mes').appendChild(o);
   });
 
+  /**
+   * Lo escrito en un campo opcional. Si el navegador no lo entiende como número («14:30» en Firefox, «14e» en Chromium), su
+   * `value` llega vacío, igual que si no se hubiera escrito nada: se devuelve ILEGIBLE para que calcular() avise.
+   */
+  function escritoEn(id) {
+    var campo = $(id);
+    return campo.validity && campo.validity.badInput ? P.ILEGIBLE : campo.value;
+  }
+
   function valores() {
     return {
       anio: $('anio').value, mes: $('mes').value, dia: $('dia').value, era: $('era').value, calendario: $('calendario').value,
-      hora: $('hora').value, zona: $('zona').value, sistema: $('sistema').value, estiloAntiguo: $('estilo-antiguo').checked
+      hora: escritoEn('hora'), zona: escritoEn('zona'), sistema: $('sistema').value, estiloAntiguo: $('estilo-antiguo').checked
     };
   }
 

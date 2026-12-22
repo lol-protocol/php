@@ -743,7 +743,8 @@ src/
                         (bin/respaldar.php), testeado con pg_dump de verdad; la parte de
                         los programas (ClienteDePostgres: pg_dump y pg_restore --list, con
                         la clave solo en el entorno) y la de la carpeta (CarpetaDeRespaldos:
-                        listar y borrar los viejos) son sus dos piezas
+                        listar y borrar los viejos) son sus dos piezas, y TamanoDeRespaldo dice el peso y cuándo
+                        uno pesa menos de la mitad del anterior
   Estado/               EstadoDelSistema: las cinco comprobaciones de bin/estado.php
                         (las de tasas y respaldos, en ComprobacionDeTasas y ComprobacionDeRespaldos)
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
