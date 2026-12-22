@@ -14,9 +14,9 @@ Datos y consultas sobre esperanza de vida (1800-2009 por país, década, sexo y 
 - Datos en `datos/*.csv`; `preparar_*.py` los arma desde fuentes fijadas por SHA-256 (`fuentes.sha256`, `descargar_fuentes.py`).
 - `validacion*.py` valida los CSV; `consultas_*.py` (fachada `consultas.py`) son las consultas; `textos.py` los ayudantes de texto; `comun.py` constantes y lectura de CSV; `modelo.py` el modelo log-cuadrático.
 - Lo generado (`por-idioma/`, `epidemias.md`, `revisiones.md`, `vista.html`, `datos/vectores.json`, el «Resumen» del README) lo escribe `generar_tabla.py` y `--comprobar` falla si no está al día. No se edita a mano.
-- `datos/vectores.json` lo genera Python y PHP y JS se prueban contra él: **si cambias una consulta, regenera y sigue el cambio** en la clase de `php/src/` que le corresponde (`Mortalidad.php` solo delega en `Causas`, `Epidemias`, `Esperanza`, `EdadesDeMuerte`, `Londres` e `Inglaterra`) y en `js/mortalidad.js`.
+- `datos/vectores.json` lo genera Python y PHP y JS se prueban contra él: **si cambias una consulta, regenera y sigue el cambio** en la clase de `php/src/` que le corresponde (`Mortalidad.php` y sus traits `ConsultasDe*.php` solo delegan en `Causas`, `Epidemias`, `Esperanza`, `EdadesDeMuerte`, `Londres` e `Inglaterra`) y en `js/mortalidad.js`.
 - `vista.html` = `vista_plantilla.html` + `js/mortalidad/*.js` y `js/mortalidad.js` + `js/vista/*.js` y `js/vista.js` + tablas + idiomas (`vista_html.py`; el orden de cada carpeta está en su `modulos.json`).
-- Archivos de unas cien líneas, modularizados por tema (no recortados): helpers en `comun.py`, `md.py`, `textos.py`, `validacion_campos.py` y `js/mortalidad/base.js`.
+- Archivos de unas cien líneas, modularizados por tema (no recortados): helpers en `comun.py`, `md.py`, `textos.py`, `validacion_base.py` (`_filas`, `Errores.en`), `validacion_campos.py` (reglas por campo con un `aviso` ya atado a su fila) y `js/mortalidad/base.js`.
 
 ## Decisiones que no se cambian sin preguntar
 - Códigos de idioma ISO 639-3 de tres letras.

@@ -3,7 +3,7 @@ from comun import (
     CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, RE_CIE10, RE_MONDO, RE_PAIS, REGIONES,
 )
 from textos import escritura_coherente
-from validacion_base import _entero, _leer
+from validacion_base import _entero, _filas, _leer
 from validacion_campos import _anios, _estado_y_fuente, _ids_unicos, _nombres_es_en, _sin_repetir, _uno_de
 
 
@@ -13,13 +13,13 @@ def validar_paises(error):
     if filas is None:
         return {}
     vistos = {}
-    for i, f in enumerate(filas, start=2):
+    for i, f, aviso in _filas("paises", filas, error):
         if not RE_PAIS.match(f["codigo"]):
-            error("paises", i, f"codigo «{f['codigo']}» debe ser un ISO alfa-2 en mayúsculas")
-        _sin_repetir("paises", i, error, f"codigo «{f['codigo']}»", vistos, f["codigo"])
+            aviso(f"codigo «{f['codigo']}» debe ser un ISO alfa-2 en mayúsculas")
+        _sin_repetir(aviso, i, f"codigo «{f['codigo']}»", vistos, f["codigo"])
         if not f["nombre"].strip():
-            error("paises", i, "falta el nombre")
-        _uno_de("paises", i, error, "region", f["region"], REGIONES, femenino=True)
+            aviso("falta el nombre")
+        _uno_de(aviso, "region", f["region"], REGIONES, femenino=True)
     return {f["codigo"]: f["region"] for f in filas}
 
 
@@ -28,12 +28,12 @@ def validar_causas_modernas(error):
     if filas is None:
         return set()
     ids = _ids_unicos("causas_modernas", filas, error)
-    for i, f in enumerate(filas, start=2):
-        _nombres_es_en("causas_modernas", i, f, error)
-        _uno_de("causas_modernas", i, error, "grupo", f["grupo"], GRUPOS_CAUSA)
+    for i, f, aviso in _filas("causas_modernas", filas, error):
+        _nombres_es_en(aviso, f)
+        _uno_de(aviso, "grupo", f["grupo"], GRUPOS_CAUSA)
         for codigo in f["cie10"].split(";"):
             if not RE_CIE10.match(codigo):
-                error("causas_modernas", i, f"cie10 «{codigo}» no tiene la forma A00 ni A00.0")
+                aviso(f"cie10 «{codigo}» no tiene la forma A00 ni A00.0")
     return ids
 
 
@@ -42,21 +42,21 @@ def validar_causas_historicas(error, causas):
     if filas is None:
         return []
     vistos = {}
-    for i, f in enumerate(filas, start=2):
+    for i, f, aviso in _filas("causas_historicas", filas, error):
         if not f["termino"].strip():
-            error("causas_historicas", i, "falta el término")
+            aviso("falta el término")
         if f["idioma"] not in IDIOMAS:
-            error("causas_historicas", i, f"idioma «{f['idioma']}»: no es uno de los {len(IDIOMAS)} (ISO 639-3)")
+            aviso(f"idioma «{f['idioma']}»: no es uno de los {len(IDIOMAS)} (ISO 639-3)")
         elif f["termino"].strip() and not escritura_coherente(f["termino"].strip(), f["idioma"]):
-            error("causas_historicas", i, f"el término «{f['termino']}» no está escrito en la escritura de su idioma ({f['idioma']}): ¿idioma mal puesto?")
+            aviso(f"el término «{f['termino']}» no está escrito en la escritura de su idioma ({f['idioma']}): ¿idioma mal puesto?")
         if f["causa_id"] not in causas:
-            error("causas_historicas", i, f"causa_id «{f['causa_id']}» no está en causas_modernas.csv")
-        _uno_de("causas_historicas", i, error, "confianza", f["confianza"], CONFIANZAS, femenino=True)
-        _anios("causas_historicas", i, f, error, desde_obligatorio=False)
-        _estado_y_fuente("causas_historicas", i, f, error)
+            aviso(f"causa_id «{f['causa_id']}» no está en causas_modernas.csv")
+        _uno_de(aviso, "confianza", f["confianza"], CONFIANZAS, femenino=True)
+        _anios(aviso, f, desde_obligatorio=False)
+        _estado_y_fuente(aviso, f)
         clave = (f["termino"].strip().casefold(), f["idioma"], f["causa_id"])
         if clave in vistos:
-            error("causas_historicas", i, f"«{f['termino']}» ({f['idioma']}) con la misma causa ya está en la fila {vistos[clave]}")
+            aviso(f"«{f['termino']}» ({f['idioma']}) con la misma causa ya está en la fila {vistos[clave]}")
         vistos.setdefault(clave, i)
     return filas
 
@@ -66,19 +66,19 @@ def validar_hereditarias(error):
     if filas is None:
         return []
     _ids_unicos("hereditarias", filas, error)
-    for i, f in enumerate(filas, start=2):
-        _nombres_es_en("hereditarias", i, f, error)
-        _uno_de("hereditarias", i, error, "herencia", f["herencia"], HERENCIAS, femenino=True)
+    for i, f, aviso in _filas("hereditarias", filas, error):
+        _nombres_es_en(aviso, f)
+        _uno_de(aviso, "herencia", f["herencia"], HERENCIAS, femenino=True)
         if f["omim"] and not (f["omim"].isdigit() and len(f["omim"]) == 6):
-            error("hereditarias", i, f"omim «{f['omim']}» debe tener 6 dígitos")
+            aviso(f"omim «{f['omim']}» debe tener 6 dígitos")
         if f["mondo"] and not RE_MONDO.match(f["mondo"]):
-            error("hereditarias", i, f"mondo «{f['mondo']}» debe ser MONDO: y 7 dígitos")
+            aviso(f"mondo «{f['mondo']}» debe ser MONDO: y 7 dígitos")
         if f["omim"] and not f["mondo"]:
-            error("hereditarias", i, "un código OMIM sin su término MONDO no está verificado (ver «Enfermedades hereditarias»)")
+            aviso("un código OMIM sin su término MONDO no está verificado (ver «Enfermedades hereditarias»)")
         if not f["frecuencia_mayor_en"].strip():
-            error("hereditarias", i, "falta frecuencia_mayor_en (di «todas las poblaciones» si es el caso)")
-        _uno_de("hereditarias", i, error, "inicio_tipico", f["inicio_tipico"], INICIOS)
-        _estado_y_fuente("hereditarias", i, f, error)
+            aviso("falta frecuencia_mayor_en (di «todas las poblaciones» si es el caso)")
+        _uno_de(aviso, "inicio_tipico", f["inicio_tipico"], INICIOS)
+        _estado_y_fuente(aviso, f)
     return filas
 
 
@@ -87,14 +87,14 @@ def validar_hitos(error, paises):
     if filas is None:
         return []
     vistos = {}
-    for i, f in enumerate(filas, start=2):
+    for i, f, aviso in _filas("hitos_registro", filas, error):
         if f["codigo"] not in paises:
-            error("hitos_registro", i, f"codigo «{f['codigo']}» no está en paises.csv")
+            aviso(f"codigo «{f['codigo']}» no está en paises.csv")
         if f["tipo"] not in ("civil", "parroquial"):
-            error("hitos_registro", i, f"tipo «{f['tipo']}»: debe ser civil o parroquial")
+            aviso(f"tipo «{f['tipo']}»: debe ser civil o parroquial")
         if _entero(f["desde"], 0, 2100) is None:
-            error("hitos_registro", i, f"desde «{f['desde']}» no es un año")
-        _estado_y_fuente("hitos_registro", i, f, error)
+            aviso(f"desde «{f['desde']}» no es un año")
+        _estado_y_fuente(aviso, f)
         clave = (f["codigo"], f["tipo"])
-        _sin_repetir("hitos_registro", i, error, clave, vistos, clave)
+        _sin_repetir(aviso, i, clave, vistos, clave)
     return filas
