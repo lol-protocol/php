@@ -117,7 +117,11 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/midi-lectura.js` | Lectura de un archivo completo: notas emparejadas, tempos y compases. |
 | `js/midi-escritura.js` | Escritura de un SMF de formato 1. |
 | `js/teoria.js` | Escalas, grados, tonalidad, acordes y cifrado romano. |
-| `js/analisis.js` | Melodía, frases y acordes de una canción. |
+| `js/analisis.js` | Análisis de una canción MIDI (tonalidad, melodía en grados, frases y acordes): la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/analisis-notas.js` | Cuantización de duraciones e inicios, y puntaje de una pista como melodía. |
+| `js/analisis-pistas.js` | Agrupar las notas por pista y canal, y elegir candidatas a melodía. |
+| `js/analisis-frases.js` | Segmentación en frases y extracción de acordes. |
+| `js/analisis-cancion.js` | El análisis de una canción completa. |
 | `js/ejemplos.js` | Las siete melodías de dominio público y su conversión a MIDI. |
 | `js/generador.js` | El compositor infinito: la clase `Generador` (estado, configuración y avance en el tiempo) y la API pública; enchufa los métodos de los módulos siguientes. |
 | `js/modelo.js` | Modelos aprendidos: las cadenas de Markov de la melodía y de los acordes. |
