@@ -112,11 +112,21 @@ function reiniciar() {
   agregarLibro({ modo: 'reglas', texto: t('saludo', { titulo: opcion ? opcion.dataset.titulo : '' }), citas: [] });
 }
 
+// El cuerpo de la respuesta como JSON; si el servidor no devolvió JSON (una página de error, un fallo de PHP), un objeto vacío,
+// para que se muestre el mensaje de siempre y no «Unexpected token <».
+async function leerJson(r) {
+  try {
+    return await r.json();
+  } catch (e) {
+    return {};
+  }
+}
+
 async function cargar() {
   try {
     const r = await fetch(API + '?accion=libros');
-    const datos = await r.json();
-    if (!r.ok) throw new Error(datos.error || 'No pude cargar los libros.');
+    const datos = await leerJson(r);
+    if (!r.ok || !Array.isArray(datos.libros) || !datos.ia) throw new Error(datos.error || 'No pude cargar los libros.');
     textos = datos.textos || {};
     for (const l of datos.libros) {
       const o = document.createElement('option');
@@ -168,8 +178,8 @@ formulario.addEventListener('submit', async (ev) => {
         historial,
       }),
     });
-    const datos = await r.json();
-    if (!r.ok) throw new Error(datos.error || t('error') || 'Algo salió mal.');
+    const datos = await leerJson(r);
+    if (!r.ok || typeof datos.texto !== 'string') throw new Error(datos.error || t('error') || 'Algo salió mal.');
     agregarLibro(datos);
     if (datos.modo !== 'reglas') {
       historial.push({ pregunta, respuesta: datos.texto });
