@@ -28,6 +28,31 @@ final class Archivos
         }
     }
 
+    /** Un texto libre listo para guardar en un registro: sin caracteres de control y con un largo máximo. */
+    public static function texto(string $texto, int $largo): string
+    {
+        return substr((string) preg_replace('/[[:cntrl:]]/', '', $texto), 0, $largo);
+    }
+
+    /**
+     * Lee un archivo JSON cuya raíz es un arreglo. Si no existe, devuelve [] (todavía no se escribió nada).
+     *
+     * @param string $que lo que contiene, para el mensaje de error («usuarios», «cambios programados»…)
+     * @return array<mixed>
+     * @throws \RuntimeException si el archivo existe pero no es un JSON válido de ese tipo
+     */
+    public static function leerJson(string $ruta, string $que): array
+    {
+        if (!is_file($ruta)) {
+            return [];
+        }
+        $datos = json_decode((string) file_get_contents($ruta), true);
+        if (!is_array($datos)) {
+            throw new \RuntimeException("El archivo de {$que} está dañado: {$ruta}");
+        }
+        return $datos;
+    }
+
     /** JSON legible y con el último salto de línea, listo para escribirAtomico(). */
     public static function json(mixed $datos): string
     {
