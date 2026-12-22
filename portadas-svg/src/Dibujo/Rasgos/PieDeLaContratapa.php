@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Rasgos;
 
+use PortadasSvg\Apoyo\Partes;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
 
@@ -33,7 +34,7 @@ trait PieDeLaContratapa
     /** Pie con editorial y colección, si hay alguna, en una sola línea que cabe en `ancho`. */
     protected function editorial(Libro $libro, float $x, float $y, string $anclaje, float $ancho): string
     {
-        $pie = implode(' · ', array_filter([$libro->textos->editorial, $libro->textos->coleccion, $this->rotuloDeVolumen($libro)], static fn (string $dato): bool => $dato !== ''));
+        $pie = Partes::unir([$libro->textos->editorial, $libro->textos->coleccion, $this->rotuloDeVolumen($libro)]);
 
         return $pie === '' ? '' : $this->rotulo($pie, $x, $y, $ancho, self::PIE_TAMANO_MAX, self::PIE_TAMANO_MIN, $anclaje, $libro->colores['texto']);
     }

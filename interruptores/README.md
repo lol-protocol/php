@@ -58,6 +58,7 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
   - `Ip.php`: enmascara la IP antes de guardarla.
   - `Archivos.php`: lo que comparten los archivos de `var/`: dónde está (`carpetaVar()`), crear la carpeta, escribir de forma atómica, leer el JSON, limpiar los textos del registro y trabajar con el archivo bloqueado. `ConReloj` es la hora que las pruebas pueden fijar.
   - `GeneradorFunciones.php` y `TablasMarkdown.php`: lo que escribe `FUNCIONES.md`.
+  - `Consola.php`: el aviso de uso y el error con su código de salida, para los scripts de `bin/`.
   - `todo.php`: carga todo de una vez (para el panel, `bin/` y las pruebas).
   - `panel/`: el código del panel (acciones, sesión y una vista por sección). Está fuera de `panel/` a propósito: el servidor web solo sirve esa carpeta.
 - `panel/index.php`: el panel interno; solo arranca `src/panel/`.

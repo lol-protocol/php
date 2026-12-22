@@ -8,15 +8,16 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/todo.php';
 
+use LolProtocol\Interruptores\Archivos;
+use LolProtocol\Interruptores\Consola;
 use LolProtocol\Interruptores\RegistroJsonl;
 
-$var = rtrim((string) (getenv('INTERRUPTORES_VAR') ?: dirname(__DIR__) . '/var'), '/');
+$var = Archivos::carpetaVar();
 $orden = $argv[1] ?? '';
 $n = isset($argv[2]) ? (int) $argv[2] : 20;
 
 if (!in_array($orden, ['cambios', 'accesos'], true) || $n <= 0) {
-    fwrite(STDERR, "Uso: php bin/registro.php cambios|accesos [n]\n");
-    exit(2);
+    Consola::uso('php bin/registro.php cambios|accesos [n]');
 }
 
 $archivo = $orden === 'cambios' ? 'cambios.jsonl' : 'accesos.jsonl';

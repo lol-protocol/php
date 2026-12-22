@@ -25,7 +25,7 @@ return [
                 }
             }
         }
-        verdadero($fuera === [], "textos fuera de su panel:\n  " . implode("\n  ", array_slice($fuera, 0, 8)));
+        sinHallazgos($fuera, 'textos fuera de su panel', 8);
     },
 
     'El subtítulo deja bajo el título un espacio proporcional a su tamaño' => function (): void {
@@ -56,7 +56,7 @@ return [
                 }
             }
         }
-        verdadero($apretados === [], "subtítulo demasiado cerca del título:\n  " . implode("\n  ", $apretados));
+        sinHallazgos($apretados, 'subtítulo demasiado cerca del título');
     },
 
     'Un salto de página pegado en un texto no rompe los SVG' => function (): void {

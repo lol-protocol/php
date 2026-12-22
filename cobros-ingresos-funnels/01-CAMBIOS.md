@@ -187,3 +187,13 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	con el trait `ConsultasEnRango`) pasa a `DevolucionesEnReportes`. `NotaCreditoRepository` conserva emitir, leer y registrar la
 	devolución. Mismas consultas; cambian `DashboardController`, `PagosController`, `NotasCreditoController`, `IngresosYCobrosRepository`
 	y las pruebas.
+
+## Decimoséptima pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `BoletasController` (182 → 119): editar y anular una boleta que ya existe pasan a `CorreccionesDeBoletaController` (78), como se hizo con
+	los pagos y los clientes. `BoletasController` conserva la lista, su CSV y el alta. Las rutas (`boleta-editar`, `boleta-anular`) no
+	cambian; solo `public/index.php` apunta al controlador nuevo.
+
+## Decimoctava pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `Paginacion` (161 → 112): el recorrido de una consulta entera con un cursor de PostgreSQL (el lote de mil filas, el contador de cursores
+	y el cierre del cursor) pasa a `RecorridoDeFilas` (81). `Paginacion::recorrer()` se queda y delega, así que las 18 llamadas de las
+	exportaciones no cambian; la página, el offset, `acotar()` y `consultar()` siguen en `Paginacion`.

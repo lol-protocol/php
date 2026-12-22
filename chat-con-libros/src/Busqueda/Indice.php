@@ -104,10 +104,25 @@ final class Indice
                     $puntaje += $peso * $vector[(string) $t];
                 }
             }
-            $resultados[] = ['pasaje' => $i, 'puntaje' => $puntaje];
+            if ($puntaje > 0.0) {
+                $resultados[] = ['pasaje' => $i, 'puntaje' => $puntaje];
+            }
         }
-        $resultados = self::ordenados($resultados);
-        return array_slice($resultados, 0, max(0, $k));
+        // Solo se ordenan los que comparten alguna palabra con la consulta (casi siempre una fracción del libro). Los demás
+        // tienen puntaje 0 y, a igual puntaje, van por orden de pasaje: si hacen falta para llegar a k, se agregan al final.
+        $resultados = array_slice(self::ordenados($resultados), 0, max(0, $k));
+        if (count($resultados) < $k) {
+            $con = array_flip(array_column($resultados, 'pasaje'));
+            foreach (array_keys($this->vectores) as $i) {
+                if (!isset($con[$i])) {
+                    $resultados[] = ['pasaje' => $i, 'puntaje' => 0.0];
+                    if (count($resultados) >= $k) {
+                        break;
+                    }
+                }
+            }
+        }
+        return $resultados;
     }
 
     /**

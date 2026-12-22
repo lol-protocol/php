@@ -21,7 +21,7 @@ use InvalidArgumentException;
 
 /**
  * Las notas de credito (devoluciones a clientes) y el registro de cuando se
- * devolvio la plata. Las notas no se crean aca: las emite BoletasController al
+ * devolvio la plata. Las notas no se crean aca: las emite CorreccionesDeBoletaController al
  * anular una boleta que ya tenia pagos.
  */
 final class NotasCreditoController

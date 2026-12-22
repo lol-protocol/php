@@ -15,6 +15,7 @@ use RuntimeException;
  *                                              parámetros de rastreo o con fragmento (ver {@see Lote::claveUrl()})
  *     twitter:anaejemplo                       una cuenta: red y usuario, con o sin arroba (`twitter:@anaejemplo`)
  *     wikidata:Q42                             vale también para Wikidata
+ *                                              (`x:`, `fb:`, `ig:`, `yt:` y `bsky:` valen por twitter, facebook, instagram, youtube y bluesky; un espacio tras los dos puntos se perdona)
  *     # un comentario                          las líneas vacías y las que empiezan por # se ignoran
  *
  * Esta lista NO está conectada a la cola de pedidos de retiro del sitio (`url-routing/`): se mantiene a
@@ -23,6 +24,9 @@ use RuntimeException;
  */
 final class Exclusiones
 {
+    /** Nombres cortos de las redes, tal como los escribe la gente: «x:ana» es «twitter:ana». */
+    private const ALIAS_DE_RED = ['x' => 'twitter', 'fb' => 'facebook', 'ig' => 'instagram', 'yt' => 'youtube', 'bsky' => 'bluesky'];
+
     /** @param array<string, true> $claves */
     private function __construct(private readonly array $claves)
     {
@@ -56,13 +60,14 @@ final class Exclusiones
             }
             if (Lote::esUrl($linea)) {
                 $claves['url:' . Lote::claveUrl($linea)] = true;
-            } elseif (preg_match('/^([a-z][a-z0-9_-]*):(\S+)$/i', $linea, $m) === 1) {
+            } elseif (preg_match('/^([a-z][a-z0-9_-]*):\s*(\S+)$/i', $linea, $m) === 1) {
                 // «twitter:@ana» y «twitter:ana» son la misma cuenta: el perfil guarda el usuario sin arroba.
                 $usuario = strtolower(ltrim($m[2], '@'));
                 if ($usuario === '') {
                     throw new RuntimeException('Lista de exclusión, línea ' . ($n + 1) . ': falta el usuario después de «' . $m[1] . ':»');
                 }
-                $claves['cuenta:' . strtolower($m[1]) . ':' . $usuario] = true;
+                $red = strtolower($m[1]);
+                $claves['cuenta:' . (self::ALIAS_DE_RED[$red] ?? $red) . ':' . $usuario] = true;
             } else {
                 // Fallar en voz alta: una línea mal escrita no puede dejar a alguien sin excluir en silencio.
                 throw new RuntimeException('Lista de exclusión, línea ' . ($n + 1) . ': no es una URL ni «red:usuario»');

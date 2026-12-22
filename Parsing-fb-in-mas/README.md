@@ -51,7 +51,7 @@ como `phone-directory/`).
   Quedan la URL y el usuario, y sale un aviso. Una pestaña de un perfil (`/usuario/photos`, `/usuario/reels/`) no cuenta
   como publicación; una con identificador (`/usuario/photos/123`) sí.
 - **Lista de exclusión (`--excluir=lista.txt`)** en `analizar.php`, `wikidata.php`, `wikidata-nombres.php` y
-  `cruzar.php`: una entrada por línea, una URL o `red:usuario` (`twitter:ana`, `wikidata:Q42`, `wikitree:Ejemplo-1`);
+  `cruzar.php`: una entrada por línea, una URL o `red:usuario` (`twitter:ana`, `wikidata:Q42`, `wikitree:Ejemplo-1`; vale el nombre corto de la red: `x:`, `fb:`, `ig:`, `yt:`, `bsky:`);
   `#` es comentario. Una URL vale también para su versión móvil (`m.`), para la copia en un subdominio de idioma o país de Facebook y LinkedIn (`es-la.facebook.com`, `cl.linkedin.com`), para los nombres cortos (`x.com` es `twitter.com`, `fb.com` es `facebook.com`), para el perfil de LinkedIn traducido (`/in/usuario/es`), para las pestañas de un perfil (`/about`, `/photos` en Facebook; `/with_replies` en X; `?tab=repositories` en GitHub: solo al excluir, no al buscar repetidas), con barra final, con parámetros de rastreo
   (`utm_*`, `fbclid`, y `ref` solo en Facebook, `s` y `t` solo en X, `trk` solo en LinkedIn, `hl` e `igsh` solo en Instagram…) o con fragmento (menos el de los enlaces
   antiguos `#!/usuario`, que cuenta), y `twitter:@ana` es lo mismo que `twitter:ana` (`twitter:@` sin usuario falla en

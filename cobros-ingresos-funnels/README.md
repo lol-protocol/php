@@ -696,7 +696,7 @@ las tres suites, contra un Postgres 16, en PHP 8.3 (el mínimo), 8.4 y 8.5.
 public/            front controller (index.php) + CSS
 src/
   Controllers/       un controlador por sección (dashboard, boletas —la pantalla
-                      «Cobros e ingresos», `?page=cobros`—, cobranza, flujo de caja, pagos,
+                      «Cobros e ingresos», `?page=cobros`— y sus correcciones —editar, anular—, cobranza, flujo de caja, pagos,
                       notas de crédito, funnel, cohortes, clientes y sus correcciones —anonimizar, rango de edad—, tasas de cambio, auditoria). Todas las páginas son públicas, no hay
                       login (ver `_Garbage/README.md`).
   Operaciones/        lo que un controlador hace bajo candado y en una transacción:
@@ -808,8 +808,10 @@ src/
   Vista/Paginacion.php        helper de paginación (página/offset/total, testeado) y
                         consultar(), el esqueleto único de los listados paginados
                         (contar, acotar la página, traer solo esa), y recorrer(), lo
-                        mismo sin paginar: todas las filas de la consulta, de a mil
-                        con un cursor de PostgreSQL, para exportar; testeado
+                        mismo sin paginar: todas las filas de la consulta, para exportar;
+                        testeado
+  Vista/RecorridoDeFilas.php  lo que hay detrás de recorrer(): las filas de a mil con un
+                        cursor de PostgreSQL, sin tenerlas juntas en memoria
   Vista/CeldaNumerica.php     un número de una celda de CSV con los decimales que se le piden
                         (los de su moneda: `1500` en yenes, `1500.000` en dinares): lo
                         escribe EscritorCsv; testeado

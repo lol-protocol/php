@@ -62,6 +62,6 @@ return [
                 }
             }
         }
-        verdadero($mal === [], "contraste insuficiente:\n  " . implode("\n  ", $mal));
+        sinHallazgos($mal, 'contraste insuficiente');
     },
 ];
