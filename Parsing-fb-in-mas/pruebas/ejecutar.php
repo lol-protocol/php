@@ -340,6 +340,12 @@ foreach ([
 ] as $entrada => $clave) {
     igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
 }
+// Nombres cortos de la red y espacio tras los dos puntos en la lista de exclusión
+$apodos = Exclusiones::desdeTexto("x: ana\nfb:juan.soto\nIG:@ana.p\nyt:@canalx\nbsky:ana.bsky.social\n");
+foreach ([['twitter', 'ana'], ['facebook', 'Juan.Soto'], ['instagram', 'ana.p'], ['youtube', '@CanalX'], ['bluesky', 'ana.bsky.social']] as [$red, $usuario]) {
+    igual("exclusiones: «{$red}» por su nombre corto", true, $apodos->contiene(['red' => $red, 'usuario' => $usuario, 'url' => null]));
+}
+igual('exclusiones: un alias no excluye otra red', false, $apodos->contiene(['red' => 'tiktok', 'usuario' => 'ana', 'url' => null]));
 // Pestañas y parámetros de idioma del mismo perfil: valen para excluir, no para detectar repetidas
 foreach ([
     'https://www.facebook.com/juan.soto/about' => 'facebook.com/juan.soto',

@@ -75,7 +75,6 @@ def leer_coeficientes(ruta, sexo, nombre_objeto):
     nombres = next(a for a in _atributos(objeto) if a[0] == "names")[1]
     coeficientes = objeto[1][nombres.index("coefficients")]
     columnas = dict(zip(next(a for a in _atributos(coeficientes) if a[0] == "names")[1], coeficientes[1]))
-    filas = [[sexo, edad] + [repr(columnas[c][i]) for c in ("ax", "bx", "cx", "vx")] for i, edad in enumerate(modelo.EDADES)]
     if any(len(columnas[c]) != len(modelo.EDADES) for c in ("ax", "bx", "cx", "vx")):
         raise SystemExit("el .rda no tiene los 24 grupos de edad esperados")
-    return filas
+    return [[sexo, edad] + [repr(columnas[c][i]) for c in ("ax", "bx", "cx", "vx")] for i, edad in enumerate(modelo.EDADES)]

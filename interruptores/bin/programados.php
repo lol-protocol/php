@@ -13,17 +13,18 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/todo.php';
 
+use LolProtocol\Interruptores\Archivos;
+use LolProtocol\Interruptores\Consola;
 use LolProtocol\Interruptores\Escenas;
 use LolProtocol\Interruptores\Interruptores;
 use LolProtocol\Interruptores\Programados;
 
 $raiz = dirname(__DIR__);
-$var = \LolProtocol\Interruptores\Archivos::carpetaVar();
+$var = Archivos::carpetaVar();
 
 function uso(): never
 {
-    fwrite(STDERR, "Uso: php bin/programados.php ejecutar | listar | agendar <fecha UTC> escena <id> | agendar <fecha UTC> ref <ref> <on|off> | cancelar <id>\n");
-    exit(2);
+    Consola::uso('php bin/programados.php ejecutar | listar | agendar <fecha UTC> escena <id> | agendar <fecha UTC> ref <ref> <on|off> | cancelar <id>');
 }
 
 try {
@@ -86,6 +87,5 @@ try {
             uso();
     }
 } catch (\Throwable $e) {
-    fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");
-    exit(1);
+    Consola::fallar($e);
 }
