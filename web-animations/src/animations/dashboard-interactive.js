@@ -182,6 +182,6 @@ class InteractiveDashboard {
   }
 }
 
-// Estilos del modal (.modal-*, .code-block, .link-btn, etc.) viven en el
-// <style> de index.html, junto al resto del CSS de la galería.
+// Estilos del modal (.modal-*, .code-block, .link-btn, etc.) viven en
+// gallery.css, junto al resto del CSS de la galería.
 window.dashboard = new InteractiveDashboard();

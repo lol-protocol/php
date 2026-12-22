@@ -132,6 +132,11 @@ igual('cruce: el mismo nombre compuesto y en NFD (tilde suelta) se cruza', [1, 1
     count(Cruce::candidatos([$fallecido($compuesto, '1850')], [$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')])['candidatos']),
     count(Cruce::candidatos([$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')], [$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')])['candidatos']),
 ]);
+// Puntuación que no es espacio ni guion corto: separa palabras («Jean–Luc», «(de Soto)») y el apóstrofo une («O'Brien» = «OBrien»)
+foreach ([['Jean–Luc Picard', 'Jean Luc Picard'], ['Ana López (de Soto)', 'Ana López Soto'], ["Patrick O'Brien", 'Patrick OBrien'], ['Patrick O’Brien', "Patrick O'Brien"], ['Ana "Anita" Soto', 'Ana Anita Soto']] as [$uno, $otro]) {
+    igual("cruce: «{$uno}» se cruza con «{$otro}»", 1, count(Cruce::candidatos([$fallecido($uno, '1850')], [$fallecido($otro, '1850')])['candidatos']));
+}
+igual('cruce: «Patrick O\'Brien» no es «Patrick Brien»', 0, count(Cruce::candidatos([$fallecido("Patrick O'Brien", '1850')], [$fallecido('Patrick Brien', '1850')])['candidatos']));
 igual('cruce: «María de la Cruz» no es «José de la Cruz»', 0,
     count(Cruce::candidatos([$fallecido('María de la Cruz', '1850')], [$fallecido('José de la Cruz', '1850')])['candidatos']));
 igual('cruce: «María de la Cruz Soto» sí es «Maria Cruz Soto»', 1,
@@ -325,6 +330,34 @@ foreach (['https://es-la.facebook.com/juan.soto', 'https://pt-br.facebook.com/Ju
     $esperada = str_contains($copia, 'linkedin') ? 'linkedin.com/in/juan-soto' : 'facebook.com/juan.soto';
     igual("claveUrl: {$copia} es el mismo perfil que sin subdominio", $esperada, Lote::claveUrl($copia));
 }
+// Los mismos perfiles con otra forma: x.com es twitter.com, fb.com es facebook.com, parámetros de rastreo propios de cada sitio
+foreach ([
+    'https://x.com/Ana?s=20' => 'twitter.com/ana',
+    'https://fb.com/profile.php?id=123&ref=x' => 'facebook.com/profile.php?id=123',
+    'https://www.linkedin.com/in/Juan-Soto/?trk=public_profile' => 'linkedin.com/in/juan-soto',
+    'https://cl.linkedin.com/in/juan-soto/es' => 'linkedin.com/in/juan-soto',
+    'https://www.instagram.com/ana.p/?hl=es&igsh=abc' => 'instagram.com/ana.p',
+] as $entrada => $clave) {
+    igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
+}
+// Pestañas y parámetros de idioma del mismo perfil: valen para excluir, no para detectar repetidas
+foreach ([
+    'https://www.facebook.com/juan.soto/about' => 'facebook.com/juan.soto',
+    'https://www.facebook.com/Juan.Soto/photos/?locale=es_LA' => 'facebook.com/juan.soto',
+    'https://twitter.com/ana/with_replies' => 'twitter.com/ana',
+    'https://www.tiktok.com/@ana?lang=es' => 'tiktok.com/@ana',
+    'https://github.com/ana?tab=repositories' => 'github.com/ana',
+    'https://www.facebook.com/groups/about' => 'facebook.com/groups/about',
+    'https://twitter.com/ana/status/1' => 'twitter.com/ana/status/1',
+] as $entrada => $clave) {
+    igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
+}
+igual('claveUrl: en repetidas, la pestaña «/about» no se confunde con el perfil', 'facebook.com/juan.soto/about', Lote::claveUrl('https://www.facebook.com/juan.soto/about', true));
+igual('claveUrl: «/in/juan-soto/details» (otra página) no se confunde con el perfil', 'linkedin.com/in/juan-soto/details', Lote::claveUrl('https://www.linkedin.com/in/juan-soto/details'));
+$exCuentas = Exclusiones::desdeTexto("https://twitter.com/ana\nyoutube:@canalx\n");
+igual('exclusiones: x.com excluido por la URL de twitter.com', true, $exCuentas->contiene(['red' => 'twitter', 'usuario' => 'ana', 'url' => 'https://x.com/ana']));
+igual('exclusiones: «youtube:@canalx» alcanza al perfil cuyo usuario trae la arroba', true, $exCuentas->contiene(['red' => 'youtube', 'usuario' => '@CanalX', 'url' => null]));
+igual('exclusiones: un usuario con arroba de otra persona no se excluye', false, $exCuentas->contiene(['red' => 'youtube', 'usuario' => '@otro', 'url' => null]));
 igual('claveUrl: un subdominio corto de otro sitio no se toca', 'ca.mastodon.social/@ana', Lote::claveUrl('https://ca.mastodon.social/@ana'));
 igual('claveUrl: «mi.facebook.com.evil.example» no se confunde con Facebook', 'mi.facebook.com.evil.example/x', Lote::claveUrl('https://mi.facebook.com.evil.example/x'));
 $exLocal = Exclusiones::desdeTexto("https://www.facebook.com/Juan.Soto/\n");

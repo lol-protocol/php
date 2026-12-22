@@ -1,6 +1,6 @@
 """El informe cobertura.md: la cobertura de cada idioma."""
 from cobertura_datos import ORIGEN_IA, colisiones_nombres, huecos_lexico, lemas_compartidos, propuestas_ia
-from md import codigos_de, exportables
+from md import codigos_de, exportables, tabla_md
 
 
 
@@ -43,44 +43,27 @@ def informe(idiomas, anotada, lexico, categorias, conceptos, hex_concepto):
         "El generador solo exige lema en los 30 idiomas para los 11 conceptos básicos; el resto puede faltar. Los huecos que quedan son "
         "conceptos sin una palabra de uso corriente en ese idioma, o cuya única candidata repetiría el lema de otro concepto: no se inventan.",
         "",
-        "| Idioma | Con lema | Faltan |",
-        "|---|---|---|",
     ]
-    for codigo, nombre in idiomas:
-        faltan = huecos.get(codigo, [])
-        partes.append(f"| {nombre} (`{codigo}`) | {len(conceptos) - len(faltan)} de {len(conceptos)} | {_codigos(faltan) or '—'} |")
+    filas = [[f"{nombre} (`{codigo}`)", f"{len(conceptos) - len(huecos.get(codigo, []))} de {len(conceptos)}",
+              _codigos(huecos.get(codigo, [])) or "—"] for codigo, nombre in idiomas]
+    partes += tabla_md(["Idioma", "Con lema", "Faltan"], filas)
     partes += ["", "## Lemas propuestos por IA", "",
                "Llenan huecos del léxico; los escribió un asistente de IA (muchos son préstamos o transcripciones de la palabra "
                "internacional) y no se prevé que un hablante nativo los revise: el rasgo `origen=ia` deja constancia de su procedencia. "
                "Si alguien los revisa (en `revisiones.csv`), se quita el rasgo; si no, se corrige o se borra la fila.", ""]
-    if not propuestas:
-        partes.append("Ninguno.")
-    else:
-        partes += ["| Idioma | Concepto | Lema |", "|---|---|---|"]
-        for codigo, nombre in idiomas:
-            for idioma, concepto, lema in propuestas:
-                if idioma == codigo:
-                    partes.append(f"| {nombre} (`{codigo}`) | `{concepto}` | {lema} |")
+    filas = [[f"{nombre} (`{codigo}`)", f"`{concepto}`", lema] for codigo, nombre in idiomas
+             for idioma, concepto, lema in propuestas if idioma == codigo]
+    partes += tabla_md(["Idioma", "Concepto", "Lema"], filas, vacio="Ninguno.")
     partes += ["", "## Idiomas sin categorías gramaticales", "", _codigos(sin_categorias) or "Ninguno.", "",
                "## Nombres CSS repetidos con hex distinto", "",
                "Un mismo nombre para dos colores que no son el mismo: quien busque por nombre no sabe cuál es.", ""]
-    if not colisiones:
-        partes.append("Ninguno.")
-    else:
-        partes += ["| Idioma | Nombre | Colores CSS |", "|---|---|---|"]
-        for codigo, nombre in idiomas:
-            for forma, colores in colisiones.get(codigo, []):
-                partes.append(f"| {nombre} (`{codigo}`) | {forma} | {_codigos(colores)} |")
+    filas = [[f"{nombre} (`{codigo}`)", forma, _codigos(colores)] for codigo, nombre in idiomas for forma, colores in colisiones.get(codigo, [])]
+    partes += tabla_md(["Idioma", "Nombre", "Colores CSS"], filas, vacio="Ninguno.")
     partes += ["", "## Lemas que sirven a colores de distinto hex", "",
                "Un lema del léxico asignado a dos conceptos que no son alias (por ejemplo, `violet` en francés es `purple` y `violet`); "
                "puede ser un idioma que no distingue los dos colores.", ""]
-    if not compartidos:
-        partes.append("Ninguno.")
-    else:
-        partes += ["| Idioma | Lema | Conceptos |", "|---|---|---|"]
-        for codigo, nombre in idiomas:
-            for lema, lista in compartidos.get(codigo, []):
-                partes.append(f"| {nombre} (`{codigo}`) | {lema} | {_codigos(lista)} |")
+    filas = [[f"{nombre} (`{codigo}`)", lema, _codigos(lista)] for codigo, nombre in idiomas for lema, lista in compartidos.get(codigo, [])]
+    partes += tabla_md(["Idioma", "Lema", "Conceptos"], filas, vacio="Ninguno.")
     partes.append("")
     return "\n".join(partes)
 

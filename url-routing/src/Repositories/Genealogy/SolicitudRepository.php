@@ -7,6 +7,7 @@ namespace App\Repositories\Genealogy;
 use App\Repositories\Genealogy\Solicitud\Gestion;
 use App\Repositories\Genealogy\Solicitud\Listados;
 use App\Repositories\Repository;
+use App\Support\Nucleo\Tiempo;
 
 /**
  * The solicitudes of access, correction or erasure that anyone makes about a persona at /s/{id}/ (SolicitudController),
@@ -49,7 +50,7 @@ final class SolicitudRepository extends Repository
         if (!isset(self::DERECHOS[$derecho])) {
             throw new \InvalidArgumentException("«{$derecho}» no es un derecho que se pueda pedir.");
         }
-        $cuando = date('Y-m-d H:i:s', $ahora ?? time());
+        $cuando = Tiempo::marca($ahora);
 
         return $this->db->transaccionConReintento(function () use ($personaId, $derecho, $detalle, $contacto, $cuando): int {
             $numero = $this->db->siguienteNumero('solicitudes_persona', 'id');

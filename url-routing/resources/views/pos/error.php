@@ -5,5 +5,5 @@ ob_start(); ?>
 <?php if ($detalleHtml !== ''): ?>
 <p><?= $detalleHtml ?></p>
 <?php endif; ?>
-<p><a href="/"><?= esc(t('error.volver_inicio')) ?></a> · <a href="/b/8/"><?= esc(t('error.ver_catalogo')) ?></a></p>
+<p><a href="/"><?= et('error.volver_inicio') ?></a> · <a href="/b/8/"><?= et('error.ver_catalogo') ?></a></p>
 <?php $content = ob_get_clean(); $title = $titulo; $noindex = true; $sinCanonica = true; $traducida = true; include __DIR__ . '/_layout.php';

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Solicitud;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * Announcing the new ones, closing a request and erasing the old ones.
  *
@@ -29,7 +31,7 @@ trait Gestion
             );
             $nuevas = [];
             foreach ($filas as $fila) {
-                if ($this->db->execute('UPDATE solicitudes_persona SET avisada_en = ? WHERE id = ? AND avisada_en IS NULL', [date('Y-m-d H:i:s', $ahora ?? time()), $fila['id']]) === 1) {
+                if ($this->db->execute('UPDATE solicitudes_persona SET avisada_en = ? WHERE id = ? AND avisada_en IS NULL', [Tiempo::marca($ahora), $fila['id']]) === 1) {
                     $nuevas[] = [
                         'id' => (int)$fila['id'],
                         'persona_id' => (int)$fila['persona_id'],
@@ -57,7 +59,7 @@ trait Gestion
 
         return $this->db->execute(
             "UPDATE solicitudes_persona SET estado = ?, cerrada_en = ?, nota = ? WHERE id = ? AND estado = 'pendiente'",
-            [self::CIERRES[$cierre], date('Y-m-d H:i:s', $ahora ?? time()), $nota, $numero]
+            [self::CIERRES[$cierre], Tiempo::marca($ahora), $nota, $numero]
         ) === 1;
     }
 
@@ -71,7 +73,7 @@ trait Gestion
     public function depurar(int $meses, ?int $ahora = null): array
     {
         $ahora ??= time();
-        $limite = date('Y-m-d H:i:s', strtotime("-{$meses} months", $ahora) ?: 0);
+        $limite = Tiempo::marca(Tiempo::haceMeses($meses, $ahora));
         $borradas = [];
 
         $candidatas = $this->db->fetchAll(
@@ -81,7 +83,7 @@ trait Gestion
         foreach ($candidatas as $fila) {
             $cambiadas = $this->db->execute(
                 "UPDATE solicitudes_persona SET contacto = '', detalle = '', nota = NULL, depurado_en = ? WHERE id = ? AND depurado_en IS NULL",
-                [date('Y-m-d H:i:s', $ahora), (int)$fila['id']]
+                [Tiempo::marca($ahora), (int)$fila['id']]
             );
             if ($cambiadas === 1) {
                 $borradas[] = (int)$fila['id'];

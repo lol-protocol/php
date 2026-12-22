@@ -1,7 +1,7 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
-import { focused, newPage, shownCount, settle } from "./browser.js";
+import { focused, newPage, shownCount, settle, readComparison } from "./browser.js";
 import { app, skip, laws, TOTAL, url } from "./env.js";
 
 after(() => app.close());
@@ -34,11 +34,10 @@ test("comparison needs two countries; select-all and empty state behave", { skip
   await boxes.nth(5).check();
   assert.match(await page.locator("#compareBtn").textContent(), /\(2\)/);
   await page.click("#compareBtn");
-  assert.equal(await page.locator("#comparisonResults thead th").count(), 3);
+  const { columns, rows: rowsShown, differing } = await readComparison(page);
+  assert.equal(columns, 3);
   // Criteria where every selected law is empty are left out; the rest are marked as differing or not.
-  const rowsShown = await page.locator("#comparisonResults tbody tr").count();
   assert.ok(rowsShown >= 3 && rowsShown <= COMPARE_CRITERIA.length, `${rowsShown} rows`);
-  const differing = await page.locator("#comparisonResults tbody tr.is-diff").count();
   assert.ok(differing > 0);
   await page.check("#onlyDiff");
   assert.equal(await page.locator("#comparisonResults tbody tr:visible").count(), differing, "only the rows that differ stay visible");

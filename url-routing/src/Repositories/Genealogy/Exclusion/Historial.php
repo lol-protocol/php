@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Exclusion;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * Cambiar el estado de una solicitud y dejar su evento, juntos. Es lo común a verificar, rechazar y revocar.
  *
@@ -22,7 +24,7 @@ trait Historial
     private function cambiar(string $id, string $desde, string $hacia, string $evento, string $actor, ?int $ahora, ?string $extra, array $valores): bool
     {
         $actor = self::limpio($actor, 'actor', self::ACTOR_MAX);
-        $cuando = self::fecha($ahora);
+        $cuando = Tiempo::marca($ahora);
         $asigna = "estado = ?, cambiada_en = ?" . ($extra === null ? '' : ", {$extra}");
 
         return $this->db->transaction(function () use ($id, $desde, $hacia, $evento, $actor, $cuando, $asigna, $valores): bool {

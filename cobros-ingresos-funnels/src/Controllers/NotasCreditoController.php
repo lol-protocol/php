@@ -13,6 +13,7 @@ use App\Consulta\Filtros;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
 use App\Repositories\AuditoriaRepository;
+use App\Repositories\DevolucionesEnReportes;
 use App\Repositories\ListadoDeNotas;
 use App\Repositories\NotaCreditoRepository;
 use App\Vista\View;
@@ -33,13 +34,12 @@ final class NotasCreditoController
             $avisos[] = Avisos::atencion('El estado pedido no existe; se muestran las notas pendientes de devolver.');
         }
 
-        $repo = new NotaCreditoRepository();
         $listado = (new ListadoDeNotas())->listado($estado, Paginacion::pagina());
 
         View::render('notas/listado', [
             'avisos' => $avisos,
             'estado' => $estado,
-            'resumen' => $repo->pendientes(),
+            'resumen' => (new DevolucionesEnReportes())->pendientes(),
             'notas' => $listado['filas'],
             'totalNotas' => $listado['total'],
             'totalPaginas' => $listado['totalPaginas'],

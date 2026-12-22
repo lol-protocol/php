@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support\Web;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * A conditional GET (RFC 9110, section 13): whether the copy a client already has is still the
  * current one, so the answer can be a 304 with no body.
@@ -41,6 +43,6 @@ final class RespuestaCondicional
     /** The HTTP date of a Unix time, as Last-Modified wants it. */
     public static function fechaHttp(int $momento): string
     {
-        return gmdate('D, d M Y H:i:s', $momento) . ' GMT';
+        return Tiempo::utcHttp($momento);
     }
 }

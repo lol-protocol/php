@@ -9,12 +9,16 @@ CLIENTE = "listado-paises-descargar-fuentes (+https://github.com/lol-protocol/ph
 
 
 def bajar(url, ruta, intentos=4):
+    """Baja `url` a `ruta`. Escribe a un archivo aparte y lo renombra al final, para que una descarga
+    cortada no deje en `ruta` un archivo a medias que el SHA-256 luego rechace sin explicar por qué."""
     ruta.parent.mkdir(parents=True, exist_ok=True)
+    parcial = ruta.with_name(ruta.name + ".parcial")
     for intento in range(intentos):
         try:
             pedido = urllib.request.Request(url, headers={"User-Agent": CLIENTE})
             with urllib.request.urlopen(pedido, timeout=120) as respuesta:
-                ruta.write_bytes(respuesta.read())
+                parcial.write_bytes(respuesta.read())
+            parcial.replace(ruta)
             return
         except OSError as error:
             if intento == intentos - 1:

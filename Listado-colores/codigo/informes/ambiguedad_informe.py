@@ -1,5 +1,5 @@
 """El informe ambiguedad.md: las formas ambiguas por idioma y por banda de distancia."""
-from md import celda, codigos_de, exportables
+from md import celda, codigos_de, exportables, tabla_md
 from ambiguedad_calculo import LISTAS, NOMBRES_BANDAS, banda, calcular
 
 
@@ -46,34 +46,32 @@ def informe(filas, idiomas):
         "",
         "## Resumen",
         "",
-        "| Lista | Casos | " + " | ".join(NOMBRES_BANDAS) + " |",
-        "|---|---|" + "---|" * len(NOMBRES_BANDAS),
     ]
-    for numero, (nombre, titulo) in enumerate(LISTAS, start=1):
-        partes.append(f"| {numero}. {titulo} | {len(listas[nombre])} | " + " | ".join(str(por_banda[nombre][b]) for b in NOMBRES_BANDAS) + " |")
+    resumen = [[f"{numero}. {titulo}", len(listas[nombre]), *(por_banda[nombre][b] for b in NOMBRES_BANDAS)]
+               for numero, (nombre, titulo) in enumerate(LISTAS, start=1)]
+    partes += tabla_md(["Lista", "Casos", *NOMBRES_BANDAS], resumen)
     cuentas = {codigo: sum(1 for e in listas["dentro"] if e["idioma"] == codigo) for codigo in codigos}
     partes += ["", "Casos de la lista 1 por idioma: " + (", ".join(f"`{c}` {n}" for c, n in cuentas.items() if n) or "ninguno") + ".", ""]
 
     partes += ["## 1. Dentro de un idioma: una forma, varios colores", ""]
-    partes += _tabla(listas["dentro"], "| Idioma | Forma | Colores | ΔE máx. | Banda |", "|---|---|---|---|---|",
-                     lambda e: f"| `{e['idioma']}` | {_formas_md([e['forma']])} | {_colores_md(e['colores'])} | {e['delta']:.1f} | {banda(e['delta'])} |")
+    partes += _tabla(listas["dentro"], ["Idioma", "Forma", "Colores", "ΔE máx.", "Banda"],
+                     lambda e: [f"`{e['idioma']}`", _formas_md([e["forma"]]), _colores_md(e["colores"]), f"{e['delta']:.1f}", banda(e["delta"])])
     partes += ["## 2. Entre idiomas: la misma forma, otro color", ""]
-    partes += _tabla(listas["entre"], "| Forma | Colores por idioma | ΔE máx. | Banda |", "|---|---|---|---|",
-                     lambda e: f"| {_formas_md([e['forma']])} | {_idiomas_md(e['idiomas'], False)} | {e['delta']:.1f} | {banda(e['delta'])} |")
+    partes += _tabla(listas["entre"], ["Forma", "Colores por idioma", "ΔE máx.", "Banda"],
+                     lambda e: [_formas_md([e["forma"]]), _idiomas_md(e["idiomas"], False), f"{e['delta']:.1f}", banda(e["delta"])])
     partes += ["## 3. Dentro de un idioma, solo al normalizar", ""]
-    partes += _tabla(listas["dentro_normalizada"], "| Idioma | Formas | Normalizada | Colores | ΔE máx. | Banda |", "|---|---|---|---|---|---|",
-                     lambda e: f"| `{e['idioma']}` | {_formas_md(e['formas'])} | `{celda(e['clave'])}` | {_colores_md(e['colores'])} "
-                               f"| {e['delta']:.1f} | {banda(e['delta'])} |")
+    partes += _tabla(listas["dentro_normalizada"], ["Idioma", "Formas", "Normalizada", "Colores", "ΔE máx.", "Banda"],
+                     lambda e: [f"`{e['idioma']}`", _formas_md(e["formas"]), f"`{celda(e['clave'])}`", _colores_md(e["colores"]),
+                                f"{e['delta']:.1f}", banda(e["delta"])])
     partes += ["## 4. Entre idiomas, solo al normalizar", ""]
-    partes += _tabla(listas["entre_normalizada"], "| Normalizada | Formas y colores por idioma | ΔE máx. | Banda |", "|---|---|---|---|",
-                     lambda e: f"| `{celda(e['clave'])}` | {_idiomas_md(e['idiomas'], True)} | {e['delta']:.1f} | {banda(e['delta'])} |")
+    partes += _tabla(listas["entre_normalizada"], ["Normalizada", "Formas y colores por idioma", "ΔE máx.", "Banda"],
+                     lambda e: [f"`{celda(e['clave'])}`", _idiomas_md(e["idiomas"], True), f"{e['delta']:.1f}", banda(e["delta"])])
     return "\n".join(partes)
 
 
-def _tabla(elementos, cabecera, separador, fila_de):
-    if not elementos:
-        return ["No hay casos.", ""]
-    return [cabecera, separador, *[fila_de(e) for e in elementos], ""]
+def _tabla(elementos, cabecera, fila_de):
+    """La tabla de una lista de casos (`fila_de` da las celdas de cada uno), o «No hay casos.» si está vacía."""
+    return [*tabla_md(cabecera, [fila_de(e) for e in elementos], vacio="No hay casos."), ""]
 
 
 __all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

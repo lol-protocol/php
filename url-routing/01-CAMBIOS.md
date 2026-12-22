@@ -110,6 +110,19 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `ConColaDeExclusion`: la cola vacía antes de cada prueba y `repo()`, que repetían los dos panel/formulario. `ConPeticiones` y `ConExclusiones` pasan sus métodos de `private` a `protected` para que las bases los vean.
 - 🧪 Mismas 1.629 pruebas y las mismas 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
 
+## 🧰 Helpers, menos repetición y archivos más cortos (ronda 11)
+- ✨ `App\Support\Nucleo\Tiempo`: `marca()` (el texto de una columna TIMESTAMP), `dia()`, `haceMeses()`, `haceDias()`, `horasDesde()`, `diasDesde()` y los tres formatos en UTC (`utcIso`, `utcHttp`, `utcDia`). Sustituye 19 `date('Y-m-d H:i:s', $ahora ?? time())` escritos a mano, las dos copias privadas de `fecha()` (en `RetiroRepository` y `Exclusion/Validacion`), los tres cálculos de «hace N meses» (con `?: 0` en dos y una excepción en el tercero: ahora todos lanzan, que es lo único que no se puede ignorar) y las cuentas de horas y días de los listados.
+- ✨ `App\Cli\Opciones` (`entero()` y `valor()`): lee `--nombre=valor` en los cuatro `Argumentos` de `bin/` en vez de una expresión regular por opción. `Respaldo/Combinacion` recoge las reglas de qué opciones van juntas, que estaban dentro de `Argumentos` (113 → 81 líneas).
+- ✨ `App\Support\Web\SitioUrl::de()`: la dirección pública de un sitio, de su clave del `.env` o de la petición. Estaba escrita tres veces; la del panel de solicitudes además se fiaba de la cabecera `Host` tal cual, y ahora pasa por `HostParser::origen()`, que solo acepta un nombre de host.
+- ✨ `App\Support\Datos\Identificador` (`alias()`, `palabra()`, `columna()`): lo que se interpola en un SQL. Salen de `Privacidad` (139 → 124 líneas, casi todas de documentación) y `RetiroRepository::sqlRetirado()` también las exige ahora, que no lo hacía.
+- ✨ `Controllers/Concerns/ConLimites`: `sinCupoPorHora()` y `demasiados()` (la 429 con `Retry-After`). Estaban escritas en los controladores de retiro, solicitud, exclusión y entrega; se quitan las tres copias de `demasiados()` y el bloque de `RateLimiter` de cada uno. Mismas respuestas, mismos títulos.
+- ✨ Ayudas de las vistas: `et()` (= `esc(t())`, 25 usos), `campo_csrf()` (el `<input>` de la ficha, idéntico en 18 formularios) y `vista_con_error500()`. `src/ayudas-de-vista.php` (154 líneas) pasa a un cargador de 13 líneas y cinco archivos por tema en `src/ayudas/` (`vista`, `enlaces`, `textos`, `formato`, `peticion`).
+- ♻️ `ArchivosController` (123 → 76) saca `indice()` y `parte()` a los rasgos `Archivos/Indice` y `Archivos/Partes`, como ya hacía con `Xml`.
+- 🧪 `TiempoTest`, `OpcionesTest`, `SitioUrlTest`, `IdentificadorTest` y `AyudasDeVistaTest` (+20 pruebas: 1.395 → 1.415). Los tres scripts de `bin/` (`pedidos-retiro`, `solicitudes`, `copias`) y `bin/persona.php` se compararon con los de `master` en 78 invocaciones (opciones válidas, errores de uso, `--ocultar`, `--depurar`, `--solo-*`, `--vigilar`, `--verificar`) sobre la misma base: misma salida, mismo error, mismo código de salida y misma base después. PHPStan 2.1.56 sin errores.
+- ✨ `Web\FormularioPublico` (`CAMPO_TRAMPA`, `detalleInvalido()`, `contactoInvalido()`) y `campo_trampa()`: el señuelo para robots y la validación del texto libre y el correo, que repetían los controladores y las vistas de retiro, solicitud y exclusión.
+- ♻️ `usuario()` y `conUsuario()` pasan a `ConPropietario`, junto a `sinUsuario()`: estaban copiadas en las dos `CuentaController` (genealogía y POS).
+- ➖ `PersonaCli` (`@deprecated`) no se tocó, ni sus `date()`.
+
 ## 🧱 Las pruebas más largas, por tema (ronda 11)
 - ♻️ `PedidosRetiroCliTest` (387) → cinco, sobre `PruebaDePedidosRetiroCli` (la base SQLite, el comando y un pedido con su antigüedad).
 - ♻️ `SupresionRepositoryTest` (382) → tres, y `PersonasVivasYPrivadasTest` (380) → cinco, sobre `PruebaDePersonasOcultas` (los datos que ninguna página puede nombrar y la marca de «viva» de Carlos).
@@ -125,4 +138,14 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `GenealogyRepositoriesTest` (300) → cuatro, sobre `PruebaDeGenealogyRepositories`; `PosRepositoriesTest` (276) → tres, sobre `PruebaDePosRepositories`.
 - ♻️ `PrivacidadTest` (260) → cuatro, sobre `PruebaDePrivacidadSql` (el entorno limpio y los alias inválidos); `PrivacidadNacimientoOcultoTest` (255) → tres, sobre `PruebaDeNacimientoOculto`. Se quitaron sus dos separadores `// ---`: ahora son los nombres de las clases.
 - ♻️ `CopiasCliTest` (254) → tres, sobre `PruebaDeCopiasCli`. `ComandoDePrueba::ejecutarComando()` pasa a `protected`.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧱 Las pruebas más largas, por tema (ronda 14)
+- ♻️ `BusquedaDePersonasTest` (249) → dos, sobre `PruebaDeBusquedaDePersonas` (el catálogo de 60 personas y lo que un visitante debe ver); `PrivadasRepositoriesTest` (248) → tres, sobre `PruebaDePrivadasRepositories`; se quitaron sus separadores `// ---`, que ahora son los nombres de las clases.
+- ♻️ `BusquedaYFiltrosTest` (236) → tres; `RetiroTest` (229) → tres, sobre `PruebaDeRetiro`; `RegistroDeUrlsTest` (218) → tres, sobre `PruebaDeRegistroDeUrls`.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧱 Las pruebas más largas, por tema (ronda 15)
+- ♻️ `ResponseHeadersTest` (216) → tres, sobre `PruebaDeCabecerasDeRespuesta` (la huella de una respuesta); `SolicitudesPanelTest` (214) → tres, sobre `PruebaDelPanelDeSolicitudes`; `DatabaseTest` (209) → tres.
+- ♻️ `SolicitudRepositoryTest` (209) → tres, sobre `PruebaDeSolicitudRepository`; `EntregaRepositoryTest` (208) → tres, sobre `PruebaDeEntregaRepository`.
 - 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.

@@ -6,9 +6,6 @@ namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
 use App\Repositories\Genealogy\EntregaRepository;
-use App\Support\Nucleo\Config;
-use App\Support\Web\ErrorPage;
-use App\Support\Seguridad\RateLimiter;
 
 /**
  * /e/{token}/ — where a persona reads, with a key, what the site holds about her, including what it hides from a
@@ -21,7 +18,7 @@ use App\Support\Seguridad\RateLimiter;
  */
 class EntregaController extends BaseController
 {
-    /** Keys a visitor may try per hour, over every link (ENTREGA_MAX_POR_HORA). One hour is RateLimiter::VENTANA_MAXIMA. */
+    /** Keys a visitor may try per hour, over every link (ENTREGA_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA. */
     private const MAX_POR_HORA = 10;
 
     /**
@@ -49,12 +46,9 @@ class EntregaController extends BaseController
             return $this->handleForbidden();
         }
 
-        $limitador = RateLimiter::getInstance();
-        if (!$limitador->isAllowed('entrega:' . $limitador->getClientIp(), Config::getInt('ENTREGA_MAX_POR_HORA', self::MAX_POR_HORA), RateLimiter::VENTANA_MAXIMA)) {
-            http_response_code(429);
-            header('Retry-After: ' . max(1, $limitador->retryAfter()));
-
-            return ErrorPage::page(429, 'Demasiados intentos', 'Probaste varias claves seguidas. Vuelve a intentarlo más tarde.');
+        $sinCupo = $this->sinCupoPorHora('entrega', 'ENTREGA_MAX_POR_HORA', self::MAX_POR_HORA, 'Probaste varias claves seguidas. Vuelve a intentarlo más tarde.', 'Demasiados intentos');
+        if ($sinCupo !== null) {
+            return $sinCupo;
         }
 
         $persona = $repo->abrir($token, $this->postString('clave'));

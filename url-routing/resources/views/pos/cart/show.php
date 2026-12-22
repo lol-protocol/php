@@ -13,7 +13,7 @@
             <td class="num"><?= esc(dinero($l['precio_centavos'], $l['moneda'])) ?></td>
             <td class="num">
                 <form action="/c/2/" method="post">
-                    <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+                    <?= campo_csrf() ?>
                     <input type="hidden" name="sku" value="<?= esc($l['sku']) ?>">
                     <input type="number" name="cantidad" value="<?= (int)$l['cantidad'] ?>" aria-label="Cantidad de <?= esc($l['producto_nombre']) ?> (<?= esc($l['variante_nombre']) ?>)" min="1" max="<?= (int)$l['stock'] ?>" style="width: 4em">
                     <button type="submit">Actualizar</button>
@@ -22,7 +22,7 @@
             <td class="num"><?= esc(dinero($l['subtotal_centavos'], $l['moneda'])) ?></td>
             <td>
                 <form action="/c/3/" method="post">
-                    <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+                    <?= campo_csrf() ?>
                     <input type="hidden" name="sku" value="<?= esc($l['sku']) ?>">
                     <button type="submit">Quitar</button>
                 </form>
@@ -40,7 +40,7 @@
     <a href="/">Seguir comprando</a>
     <a href="/p/">Continuar a pagar</a>
     <form action="/c/4/" method="post" style="display: inline">
-        <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+        <?= campo_csrf() ?>
         <button type="submit">Vaciar carrito</button>
     </form>
 </p>

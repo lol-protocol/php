@@ -7,7 +7,6 @@ namespace App\Controllers\Genealogy\ExclusionSolicitud;
 use App\Repositories\Genealogy\ExclusionRepository;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\Logger;
-use App\Support\Seguridad\RateLimiter;
 
 /**
  * Los dos topes del formulario público de exclusión: los envíos de un visitante por hora y las solicitudes que esperan
@@ -26,9 +25,9 @@ trait Cupo
      */
     private function sinCupo(ExclusionRepository $repo, int $porHora, int $pendientes): ?string
     {
-        $limitador = RateLimiter::getInstance();
-        if (!$limitador->isAllowed('exclusion:' . $limitador->getClientIp(), Config::getInt('EXCLUSION_MAX_POR_HORA', $porHora), RateLimiter::VENTANA_MAXIMA)) {
-            return $this->demasiados('Enviaste varias solicitudes en esta hora. Prueba más tarde.', $limitador->retryAfter());
+        $sinCupo = $this->sinCupoPorHora('exclusion', 'EXCLUSION_MAX_POR_HORA', $porHora, 'Enviaste varias solicitudes en esta hora. Prueba más tarde.');
+        if ($sinCupo !== null) {
+            return $sinCupo;
         }
         $tope = Config::getInt('EXCLUSION_MAX_PENDIENTES', $pendientes);
         if ($repo->pendientesEnTotal() >= $tope) {
