@@ -11,7 +11,7 @@ use App\Repositories\BoletaRepository;
 use App\Repositories\PagoRepository;
 
 /**
- * Editar un pago (PagosController::editar). Relectura bajo candado (pago y despues boleta, el mismo orden que
+ * Editar un pago (CorreccionesDePagoController::editar). Relectura bajo candado (pago y despues boleta, el mismo orden que
  * AnulacionDePago): el pago y la boleta que leyo el controlador pueden estar viejos si otro proceso anulo el pago,
  * la boleta o cargo otro pago mientras tanto.
  */
