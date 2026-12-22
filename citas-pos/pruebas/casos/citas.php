@@ -205,6 +205,15 @@ $pruebas['langValido y escrituraValida'] = function (): void {
         verdadero(!esEscrituraValida($mal), 'escritura ' . var_export($mal, true) . ' no debía valer');
     }
 };
+$pruebas['langDelGrupoDeEjemplos devuelve el lang del grupo y rechaza uno que no vale'] = function (): void {
+    igual('zh-Hans', langDelGrupoDeEjemplos(['html' => 'zh-Hans']));
+    try {
+        langDelGrupoDeEjemplos(['html' => 'es" onfocus="x']);
+        verdadero(false, 'un lang con comillas debía lanzar');
+    } catch (RuntimeException $e) {
+        verdadero(str_contains($e->getMessage(), 'es" onfocus="x') && str_contains($e->getMessage(), 'ejemplos.json'), 'el mensaje nombra el archivo y el valor');
+    }
+};
 $pruebas['comprobar-citas rechaza una escritura que no es un código ISO 15924, y acepta Hans'] = function (): void {
     foreach (['<script>x</script>', 'hans', 'Han', 'x" onfocus="y'] as $mala) {
         rechaza(correrComprobarCitas([cita('spa-e1', ['escritura' => $mala])]), 'escritura debe ser un código ISO 15924');
