@@ -91,6 +91,7 @@ function crear(opciones) {
       const datos = new Float32Array(largo);
       const b = {
         _id: 'buffer#' + contador++,
+        sampleRate: sr,
         duration: largo / sr,
         length: largo,
         getChannelData: function () { return datos; },
