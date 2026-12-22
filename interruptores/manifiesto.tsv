@@ -1,10 +1,10 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
-00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `interruptores/`	40	33	Markdown			no	no	🤖	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido	36	30	Markdown			no	no	🧽✅➖🧪🔍🧹➕	n/a	📄🔣
+00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `interruptores/`	42	35	Markdown			no	no	🤖	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido	44	37	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩	n/a	📄🔣
 02-PENDIENTES.md	📌 Pendientes de `interruptores/`	15	12	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
 CONTRATO.md	Contrato para quien consume los interruptores	45	32	Markdown			no	no		n/a	📄
 FUNCIONES.md	Listado de funciones por plataforma	951	699	Markdown			no	no		n/a	📄
-README.md	Interruptores	173	127	Markdown			no	no		n/a	📄
+README.md	Interruptores	177	131	Markdown			no	no		n/a	📄
 bin/estado.php	Vuelca el estado efectivo de todos los interruptores en JSON, para que una aplicación en cualquier lenguaje lo lea	51	39	PHP		100	sí	no		sí	💬🧪
 bin/generar.php	Genera FUNCIONES.md desde catalogo.json.	34	21	PHP		90	sí	no		sí	💬🧪📏
 bin/programados.php	Cambios programados de interruptores (las horas son UTC).	91	69	PHP		100	sí	no		sí	💬🧪
