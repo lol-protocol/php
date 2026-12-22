@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\PruebaDeCabeceras;
 
 /**
- * When a response starts a session and when it never does, on the built-in server; see ResponseHeadersTest.
+ * When a response starts a session and when it never does, on the built-in server; see CabecerasDePaginasOcultasTest.
  */
 class ResponseHeadersSesionTest extends PruebaDeCabeceras
 {

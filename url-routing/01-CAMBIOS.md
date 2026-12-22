@@ -131,3 +131,8 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `BusquedaDePersonasTest` (249) → dos, sobre `PruebaDeBusquedaDePersonas` (el catálogo de 60 personas y lo que un visitante debe ver); `PrivadasRepositoriesTest` (248) → tres, sobre `PruebaDePrivadasRepositories`; se quitaron sus separadores `// ---`, que ahora son los nombres de las clases.
 - ♻️ `BusquedaYFiltrosTest` (236) → tres; `RetiroTest` (229) → tres, sobre `PruebaDeRetiro`; `RegistroDeUrlsTest` (218) → tres, sobre `PruebaDeRegistroDeUrls`.
 - 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧱 Las pruebas más largas, por tema (ronda 15)
+- ♻️ `ResponseHeadersTest` (216) → `CabecerasDePaginasOcultasTest`, `CabecerasDeIndexacionTest` y `CabecerasDeUrlsTest`; los comentarios que lo nombraban (`ErrorPage`, `Negativas`, `ACCESO.md` y las otras pruebas de cabeceras) apuntan a `CabecerasDePaginasOcultasTest`.
+- ♻️ `SolicitudesPanelTest` (214) → tres, sobre `PruebaDelPanelDeSolicitudes`; `SolicitudRepositoryTest` (209) → tres, sobre `PruebaDeSolicitudRepository`; `EntregaRepositoryTest` (208) → tres, sobre `PruebaDeEntregaRepository`; `DatabaseTest` (209) → dos (`DatabaseTest` y `DatabaseConexionTest`).
+- 🧪 Las mismas pruebas antes y después de cada una (comprobado con el recuento de cada archivo contra su versión anterior).

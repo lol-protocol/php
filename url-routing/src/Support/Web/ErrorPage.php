@@ -26,7 +26,7 @@ final class ErrorPage
      * is body(), and the log says why, because an error page that throws would hide the very error it reports.
      * The status is set here too, before the layout runs: it reads it (no «pedir el retiro» link on an error).
      * Everything that answers a refusal of the site uses this one, so a hidden page and a missing one are the
-     * same bytes (ResponseHeadersTest). The limiter's 429 in public/index.php is the exception: it answers an
+     * same bytes (CabecerasDePaginasOcultasTest). The limiter's 429 in public/index.php is the exception: it answers an
      * abusive client, so it stays the bare body() and costs nothing.
      */
     public static function page(int $status, string $title, string $detailHtml = ''): string

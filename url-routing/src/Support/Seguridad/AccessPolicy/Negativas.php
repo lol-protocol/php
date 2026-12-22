@@ -26,7 +26,7 @@ final class Negativas
 
     /**
      * 404, indistinguishable from a page that does not exist: the same status, the same body and no header
-     * of its own (marcarPrivada() here told anyone which ids are private pages). Checked in ResponseHeadersTest.
+     * of its own (marcarPrivada() here told anyone which ids are private pages). Checked in CabecerasDePaginasOcultasTest.
      */
     public static function ocultar(): string
     {

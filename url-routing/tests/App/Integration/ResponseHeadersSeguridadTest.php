@@ -7,7 +7,7 @@ namespace Tests\App\Integration;
 use Tests\Support\PruebaDeCabeceras;
 
 /**
- * The script, the content policy, the private marks, the account's credentials and Vary on the built-in server; see ResponseHeadersTest.
+ * The script, the content policy, the private marks, the account's credentials and Vary on the built-in server; see CabecerasDePaginasOcultasTest.
  */
 class ResponseHeadersSeguridadTest extends PruebaDeCabeceras
 {

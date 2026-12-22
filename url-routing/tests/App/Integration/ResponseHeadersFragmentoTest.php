@@ -7,7 +7,7 @@ namespace Tests\App\Integration;
 use Tests\Support\PruebaDeCabeceras;
 
 /**
- * The page and the fragment of a listing (X-Fragmento) on the built-in server; see ResponseHeadersTest for why these need real HTTP.
+ * The page and the fragment of a listing (X-Fragmento) on the built-in server; see CabecerasDePaginasOcultasTest for why these need real HTTP.
  */
 class ResponseHeadersFragmentoTest extends PruebaDeCabeceras
 {

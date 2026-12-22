@@ -13,7 +13,7 @@ use Tests\Support\ServidorDePrueba;
  * request (and of a URL that is not the one a search engine should see); `enlace()` and `accion()` exist so
  * nobody writes one, and this is what notices when somebody does. A broken link here is a bug in a view.
  *
- * Real requests, to PHP's built-in server (headers are invisible from the CLI: see ResponseHeadersTest).
+ * Real requests, to PHP's built-in server (headers are invisible from the CLI: see CabecerasDePaginasOcultasTest).
  */
 class EnlacesTest extends TestCase
 {
