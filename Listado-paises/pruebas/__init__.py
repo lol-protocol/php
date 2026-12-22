@@ -9,7 +9,8 @@ from pruebas.comun import AyudantesComunes
 from pruebas.descarga import Descarga, Reintentos
 from pruebas.exportes import Exportes
 from pruebas.generador import GeneradorDeTablas
-from pruebas.mapa import Geometria
+from pruebas.mapa import Geometria, Proyeccion, Trazados
+from pruebas.niveles import ReglasDeNivel
 from pruebas.natalidad_regional import NatalidadRegional
 from pruebas.poblacion import CargaYCalculo, InterpolacionYNacimientos
 from pruebas.preparacion_columnas import ColumnasPreparadas
@@ -20,6 +21,6 @@ from pruebas.sugerencias import Sugerencias
 from pruebas.validacion import OrdenYTextos, ValidacionDeFilas
 
 __all__ = [
-    "AyudantesComunes", "Descarga", "Reintentos", "Geometria", "Exportes", "GeneradorDeTablas", "CargaYCalculo",
+    "AyudantesComunes", "Descarga", "Reintentos", "Geometria", "Proyeccion", "Trazados", "ReglasDeNivel", "Exportes", "GeneradorDeTablas", "CargaYCalculo",
     "InterpolacionYNacimientos", "NatalidadRegional", "ColumnasPreparadas", "SeriesDePoblacion", "PrepararDatosDePuntaAPunta",
     "PrepararLenguasDePuntaAPunta", "Sugerencias", "OrdenYTextos", "ValidacionDeFilas"]
