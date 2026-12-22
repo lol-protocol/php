@@ -202,3 +202,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `PagoRepository` (157 → 121): el listado de la pantalla de Pagos, su exportación y la consulta que comparten (`listado`, `exportar`,
 	`consultaDelListado`) pasan a `ListadoDePagos` (83), como ya hicieron `ListadoDeBoletas` y `ListadoDeNotas`. `PagoRepository` conserva
 	`listado()` y `exportar()`, delegando; se queda con guardar, bloquear, leer, editar y el historial de un cliente. Mismas consultas.
+
+## Pruebas del recorrido con cursor (22-dic-2026)
+- 🧪 `PaginacionRecorrerTest` (+4 pruebas): el lote por FETCH (el pedido y el de 1000 por defecto), el cierre del cursor cuando la transacción es de
+	afuera y dos recorridos a la vez sin pisarse. Cubren lo que dejaba sin vigilar la separación en `RecorridoDeFilas`: sin ellas, cambiar
+	el lote, quitar el `CLOSE` o repetir el nombre del cursor no hacía fallar nada.
