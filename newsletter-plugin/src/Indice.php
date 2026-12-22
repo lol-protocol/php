@@ -87,6 +87,6 @@ final class Indice
     /** @return list<int> */
     private function items(string $ruta, string $seccion): array
     {
-        return Markdown::itemsNumerados(Markdown::seccion($this->docs->texto($ruta), $seccion));
+        return Markdown::itemsNumerados($this->docs->seccion($ruta, $seccion));
     }
 }
