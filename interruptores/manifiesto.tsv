@@ -6,22 +6,87 @@ CONTRATO.md	Contrato para quien consume los interruptores	45	32	Markdown			no	no
 FUNCIONES.md	Listado de funciones por plataforma	951	699	Markdown			no	no		n/a	📄
 README.md	Interruptores	173	127	Markdown			no	no		n/a	📄
 bin/estado.php	Vuelca el estado efectivo de todos los interruptores en JSON, para que una aplicación en cualquier lenguaje lo lea	51	39	PHP		100	sí	no		sí	💬🧪
-bin/generar.php	Genera FUNCIONES.md desde catalogo.json.	119	95	PHP		100	sí	no		sí	💬🧪
-bin/programados.php	Cambios programados de interruptores (las horas son UTC).	93	71	PHP		100	sí	no		sí	💬🧪
-bin/registro.php	Muestra los últimos registros del panel, sin abrirlo.	37	25	PHP		90	sí	no		sí	💬🧪📏
+bin/generar.php	Genera FUNCIONES.md desde catalogo.json.	34	21	PHP		90	sí	no		sí	💬🧪📏
+bin/programados.php	Cambios programados de interruptores (las horas son UTC).	91	69	PHP		100	sí	no		sí	💬🧪
+bin/registro.php	Muestra los últimos registros del panel, sin abrirlo.	36	24	PHP		90	sí	no		sí	💬🧪📏
 bin/usuarios.php	Gestiona los usuarios del panel.	99	73	PHP		100	sí	no		sí	💬🧪
 catalogo.json		2393	2393	JSON			no	no		n/a	📄
 escenas.json		73	73	JSON			no	no		n/a	📄
-panel/index.php	Panel interno de interruptores. NO se publica: ver interruptores/README.md.	470	409	PHP		80	sí	no		sí	💬🧪📏
+panel/index.php	Panel interno de interruptores. NO se publica: ver interruptores/README.md.	11	4	PHP		90	sí	no		sí	💬🧪📏
 phpstan.neon.dist		7	7	Otro			no	no		n/a	📄
-pruebas/ejecutar.php	Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php	644	525	PHP		80	sí	no		es prueba	💬🧪📏
-pruebas/panel.php	Prueba en vivo del panel: arranca `php -S` sobre panel/ con una carpeta de datos temporal	300	235	PHP		80	sí	no		es prueba	💬🧪📏
-src/Archivos.php	Lo que comparten todos los archivos de var/: crear la carpeta, escribir de forma atómica y trabajar con el archivo	90	58	PHP		100	sí	no		sí	💬🧪
-src/Escenas.php	Escenas: conjuntos de cambios con nombre (mantenimiento, apagado de emergencia, campaña…), definidos en escenas.json.	179	123	PHP		80	sí	no		sí	💬🧪📏
+pruebas/casos/aplicar.php	aplicar(): varios cambios a la vez, validando el estado final (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	29	21	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/archivos.php	Archivos: lo que comparten todos los archivos de var/ (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	43	35	PHP		100	sí	no		es prueba	💬🧪
+pruebas/casos/bin-estado.php	bin/estado.php: el estado efectivo para quien no es PHP (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	27	21	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/bloqueo.php	Bloqueo por usuario y origen, con ventana (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	32	23	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/catalogo-roto.php	Catálogo roto (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	34	26	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/catalogo.php	Catálogo (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	58	44	PHP		100	sí	no		es prueba	💬🧪
+pruebas/casos/congelar.php	Instantánea del estado (congelar) y rendimiento (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	34	26	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/dependencia-de-opcion.php	Dependencias de una opción: la tarjeta depende de Stripe (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	23	16	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/dependencias.php	Dependencias (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	48	34	PHP		100	sí	no		es prueba	💬🧪
+pruebas/casos/escenas.php	Escenas (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	56	43	PHP		100	sí	no		es prueba	💬🧪
+pruebas/casos/funciones-md.php	FUNCIONES.md (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	9	3	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/ip.php	Ip: lo que se guarda en el registro (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	12	5	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/opciones.php	Opciones (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	36	27	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/persistencia.php	Persistencia (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	23	14	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/politica-al-apagar.php	Política al apagar (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	14	7	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/privacidad.php	Privacidad: lo que busca, deduce, infiere o estima depende de ella; y las políticas al apagar (la carga pruebas/ejecutar.php: comparte sus variables y funciones	30	22	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/programados.php	Cambios programados (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	59	50	PHP		100	sí	no		es prueba	💬🧪
+pruebas/casos/registro-de-cambios.php	Registro de cambios (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	26	16	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/registro-jsonl.php	Registro JSON Lines: rotación y lectura desde el final (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	32	23	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/casos/usuarios.php	Usuarios (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	61	51	PHP		100	sí	no		es prueba	💬🧪
+pruebas/ejecutar.php	Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php	86	68	PHP		100	sí	no		es prueba	💬🧪
+pruebas/panel.php	Prueba en vivo del panel: arranca `php -S` sobre panel/ con una carpeta de datos temporal	60	40	PHP		100	sí	no		es prueba	💬🧪
+pruebas/panel/accesos.php	Pruebas del panel, por HTTP: accesos (las carga pruebas/panel.php, que pone el servidor y las variables).	19	11	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/panel/ayudas.php	Lo que comparten las pruebas del panel: comprobar, pedir por HTTP y leer el aviso y el token de la página.	74	58	PHP		100	sí	no		es prueba	💬🧪
+pruebas/panel/bloqueo.php	Pruebas del panel, por HTTP: bloqueo (las carga pruebas/panel.php, que pone el servidor y las variables).	19	12	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/panel/cambios.php	Pruebas del panel, por HTTP: cambios (las carga pruebas/panel.php, que pone el servidor y las variables).	27	17	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/panel/entrada.php	Pruebas del panel, por HTTP: entrada (las carga pruebas/panel.php, que pone el servidor y las variables).	28	18	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/panel/escenas.php	Pruebas del panel, por HTTP: escenas (las carga pruebas/panel.php, que pone el servidor y las variables).	36	30	PHP		100	sí	no		es prueba	💬🧪
+pruebas/panel/lector.php	Pruebas del panel, por HTTP: lector (las carga pruebas/panel.php, que pone el servidor y las variables).	25	18	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/panel/servidor.php	Arranca `php -S` sobre panel/ con la carpeta de datos temporal. Deja $listo, $proc y $base para las pruebas.	29	23	PHP		90	sí	no		es prueba	💬🧪📏
+pruebas/panel/sesion.php	Pruebas del panel, por HTTP: sesion (las carga pruebas/panel.php, que pone el servidor y las variables).	43	31	PHP		100	sí	no		es prueba	💬🧪
+src/AccionProgramada.php	Lo que `Programados` sabe de una acción programada y de la lista: normalizarla y quitar los terminados más viejos.	39	25	PHP		65	sí	no		no	💬📏
+src/Archivos.php	Lo que comparten todos los archivos de var/: crear la carpeta, escribir de forma atómica y trabajar con el archivo	96	62	PHP		100	sí	no		sí	💬🧪
+src/CargadorCatalogo.php	Lee catalogo.json y lo deja normalizado y comprobado: ids únicos, plataformas que existen, políticas válidas y	72	56	PHP		75	sí	no		no	💬
+src/CargadorEscenas.php	Lee escenas.json y comprueba que cada escena nombre refs y tipos que existen en el catálogo.	54	45	PHP		75	sí	no		no	💬
+src/ConReloj.php	La hora de la clase, que las pruebas pueden fijar: sin reloj propio se usa `time()`.	17	10	PHP		65	sí	no		no	💬📏
+src/Escenas.php	Escenas: conjuntos de cambios con nombre (mantenimiento, apagado de emergencia, campaña…), definidos en escenas.json.	100	58	PHP		100	sí	no		sí	💬🧪
+src/EscenasUltima.php	La última escena aplicada (var/ultima-escena.json) y cómo se deshace.	58	39	PHP		75	sí	no		no	💬
 src/Excepciones.php	El id pedido no existe en catalogo.json.	15	8	PHP		65	sí	no		no	💬📏
-src/Interruptores.php	(auto) define Interruptores	587	426	PHP		80	sí	no		sí	💬🧪📏
+src/GeneradorFunciones.php	Escribe FUNCIONES.md (el listado de funciones por plataforma) a partir de catalogo.json.	91	74	PHP		75	sí	no		no	💬
+src/Intentos.php	Los intentos fallidos de entrada de un usuario, por origen: quién está bloqueado y cuándo caducan los fallos.	34	21	PHP		65	sí	no		no	💬📏
+src/Interruptores.php	(auto) define Interruptores	62	31	PHP		100	sí	no		sí	💬🧪
+src/InterruptoresCambios.php	Los dos cambios que escriben el estado: `cambiar()` (uno) y `aplicar()` (varios a la vez).	87	60	PHP		75	sí	no		no	💬
+src/InterruptoresCatalogo.php	Lo que `Interruptores` sabe del catálogo: qué existe, valores por defecto y cómo se leen las referencias.	48	28	PHP		65	sí	no		no	💬📏
+src/InterruptoresDependencias.php	Las consultas de dependencia: qué falta para encender algo y qué se rompe al apagarlo.	59	35	PHP		75	sí	no		no	💬
+src/InterruptoresEstado.php	Lectura y escritura de var/estado.json, y las consultas que salen de él (propio, efectivo).	99	65	PHP		75	sí	no		no	💬
+src/InterruptoresRefs.php	Las referencias («funcion» o «funcion:opcion»): listarlas, partirlas y buscar su definición en el catálogo.	73	51	PHP		75	sí	no		no	💬
+src/InterruptoresRegistro.php	El registro de cambios (var/cambios.jsonl): quién cambió qué y cuándo.	46	33	PHP		75	sí	no		no	💬
+src/InterruptoresValidacion.php	Lo que impide un cambio: dependencias sin cubrir y mínimos de opciones, de un cambio o de un estado completo.	93	68	PHP		75	sí	no		no	💬
 src/Ip.php	Dirección IP guardada de forma parcial: lo que sirve para auditar sin	31	20	PHP		65	sí	no		no	💬📏
-src/Programados.php	Cambios programados: encender o apagar una función, o aplicar una escena, a una hora dada (UTC).	178	125	PHP		80	sí	no		sí	💬🧪📏
-src/RegistroJsonl.php	Registro de eventos en JSON Lines: una línea por evento, sólo se añade.	107	80	PHP		100	sí	no		sí	💬🧪
-src/Usuarios.php	Usuarios del panel: contraseña hasheada y un rol.	275	195	PHP		80	sí	no		sí	💬🧪📏
+src/LectorJsonl.php	Lee un registro JSON Lines desde el final: el coste no depende del tamaño del archivo.	60	46	PHP		75	sí	no		no	💬
+src/NormalizadorFuncion.php	Pone una función del catálogo en su forma completa (valores por defecto) y comprueba lo que se puede ver sin las demás.	57	41	PHP		75	sí	no		no	💬
+src/Programados.php	Cambios programados: encender o apagar una función, o aplicar una escena, a una hora dada (UTC).	97	66	PHP		100	sí	no		sí	💬🧪
+src/ProgramadosArchivo.php	Leer y cambiar var/programados.json, siempre bajo bloqueo.	23	15	PHP		65	sí	no		no	💬📏
+src/ProgramadosEjecucion.php	Aplicar lo vencido: lo que corre el cron con `bin/programados.php ejecutar`.	46	36	PHP		75	sí	no		no	💬
+src/RegistroJsonl.php	Registro de eventos en JSON Lines: una línea por evento, sólo se añade.	68	44	PHP		100	sí	no		sí	💬🧪
+src/TablasMarkdown.php	Piezas de Markdown que repite el listado de funciones: tablas de clave y significado, refs en código y barras escapadas.	30	21	PHP		65	sí	no		no	💬📏
+src/Usuarios.php	Usuarios del panel: contraseña hasheada y un rol.	99	53	PHP		100	sí	no		sí	💬🧪
+src/UsuariosAcceso.php	Entrar: comprobar la clave, contar los fallos por origen y bloquear al llegar al máximo.	66	50	PHP		75	sí	no		no	💬
+src/UsuariosAdministracion.php	Altas, cambios y bajas de usuarios (lo que hace `bin/usuarios.php`). Siempre queda al menos un editor.	64	56	PHP		75	sí	no		no	💬
+src/UsuariosValidacion.php	Lo que `Usuarios` exige antes de tocar el archivo: nombre, rol y clave válidos, y que quede un editor.	50	39	PHP		75	sí	no		no	💬
+src/panel/Contexto.php	Rutas y objetos que usa el panel en cada petición, para pasarlos juntos en vez de como variables sueltas.	65	53	PHP		75	sí	no		no	💬
+src/panel/acceso.php	Se revisa en cada petición: una sesión caducada o de un usuario borrado se cierra aquí,	58	45	PHP		75	sí	no		no	💬
+src/panel/acciones.php	(auto) define accionCambiar, accionEscenas, mensajeEscena, mensajeDeshacer y más	75	63	PHP		75	sí	no		no	💬
+src/panel/http.php	Las cabeceras de seguridad: nada se indexa, nada se guarda en caché y la página no carga nada de fuera.	72	58	PHP		100	sí	no		sí	💬🧪
+src/panel/panel.php	(auto) define atender, procesarPost	46	39	PHP		100	sí	no		sí	💬🧪
+src/panel/vista-boton.php	Botón on/off de una ref, con su motivo si no se puede cambiar ahora.	40	29	PHP		65	sí	no		no	💬📏
+src/panel/vista-entrar.php	La página de entrada (usuario y clave).	38	31	PHP		75	sí	no		no	💬
+src/panel/vista-escenas.php	Las escenas, con su botón de aplicar y el de deshacer la última.	35	27	PHP		65	sí	no		no	💬📏
+src/panel/vista-estilos.php	Los estilos del panel (dentro de la página: la CSP no deja cargar nada de fuera).	41	33	PHP		75	sí	no		no	💬
+src/panel/vista-funciones.php	Las funciones de cada plataforma, con sus opciones y sus botones.	53	41	PHP		75	sí	no		no	💬
+src/panel/vista-historial.php	Los últimos cambios.	34	23	PHP		65	sí	no		no	💬📏
+src/panel/vista-pagina.php	La página completa: cabecera, funciones, escenas, cambios programados e historial.	50	40	PHP		75	sí	no		no	💬
+src/panel/vista-programados.php	Los cambios programados y, para quien puede cambiar, el formulario para agendar una escena.	47	35	PHP		75	sí	no		no	💬
+src/todo.php	Carga todo el código de interruptores de una vez, para el panel, bin/ y las pruebas. Los consumidores del repositorio	10	4	PHP		90	sí	no		sí	💬🧪📏
 var/.gitignore		2	2	Otro			no	no		n/a	📄
