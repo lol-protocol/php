@@ -132,10 +132,13 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	consulta una sola vez para los dos. Mismas consultas y mismas cifras; cambian los nombres de clase en `NotasCreditoController` y
 	las pruebas.
 
+## Partir RespaldoDeLaBaseTest
+- ♻️ `tests/Integration/RespaldoDeLaBaseTest.php` (390 líneas, 19 pruebas) se parte por tema en tres clases: `RespaldoDeLaBaseTest` (hacer el respaldo y sus rechazos), `RespaldoRetencionTest` (qué se borra, qué no y el aviso de un respaldo muy chico) y `RespaldoComandoTest` (`bin/respaldar.php` en otro proceso). Lo que compartían (la carpeta temporal, la conexión y los ayudantes) va a `RespaldoTestCase`.
+- 🧪 Las mismas 19 pruebas del archivo antes y después; 1015 en toda la suite y PHPStan sin errores.
+
 ## PagosController cede las correcciones de un pago (22-dic-2026)
 - ♻️ `PagosController` (199 → 118): `editar()` y `anular()` pasan tal cual a `CorreccionesDePagoController` (96), como ya
 	hizo `ClientesController`. Las rutas de `public/index.php` apuntan al controlador nuevo; las URL no cambian.
-
 
 ## Novena pasada (22-dic-2026): archivos de más de 100 líneas
 - ♻️ `FiltroDePeriodo` (196 → 142): la aritmética de fechas (`rango`, `restarMeses`, `rangoAnterior`, `rangoAnioAnterior`) pasa a
