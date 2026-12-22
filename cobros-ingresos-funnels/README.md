@@ -808,8 +808,10 @@ src/
   Vista/Paginacion.php        helper de paginación (página/offset/total, testeado) y
                         consultar(), el esqueleto único de los listados paginados
                         (contar, acotar la página, traer solo esa), y recorrer(), lo
-                        mismo sin paginar: todas las filas de la consulta, de a mil
-                        con un cursor de PostgreSQL, para exportar; testeado
+                        mismo sin paginar: todas las filas de la consulta, para exportar;
+                        testeado
+  Vista/RecorridoDeFilas.php  lo que hay detrás de recorrer(): las filas de a mil con un
+                        cursor de PostgreSQL, sin tenerlas juntas en memoria
   Vista/CeldaNumerica.php     un número de una celda de CSV con los decimales que se le piden
                         (los de su moneda: `1500` en yenes, `1500.000` en dinares): lo
                         escribe EscritorCsv; testeado
