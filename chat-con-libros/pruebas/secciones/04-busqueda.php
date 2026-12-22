@@ -50,3 +50,13 @@ $acierta = static function (?Sinonimos $sinonimos) use ($indiceLibro): array {
 echo "  con sinónimos: $conSin de $n; sin sinónimos: $sinSin de $n\n";
 comprobar('con sinónimos acierta todas las preguntas de la evaluación', $n > 0 && $conSin === $n, "$conSin de $n");
 comprobar('los sinónimos mejoran la búsqueda', $conSin > $sinSin, "con $conSin, sin $sinSin");
+
+echo "Indice::buscar con más resultados pedidos que pasajes que comparten palabras\n";
+$indiceCeros = new Indice([['luna', 'mar'], ['sol'], ['luna'], ['rio'], ['luna', 'sol']]);
+$todos = $indiceCeros->buscar(['luna'], 10);
+comprobar('buscar da primero los pasajes con la palabra (por puntaje: el que solo la tiene, el que la comparte con una rara, y así) y después los demás, por orden, con puntaje 0',
+    array_column($todos, 'pasaje') === [2, 4, 0, 1, 3] && $todos[3]['puntaje'] === 0.0 && $todos[4]['puntaje'] === 0.0 && $todos[0]['puntaje'] > $todos[1]['puntaje'], json_encode($todos) ?: '');
+comprobar('buscar con k justo en el límite de los que tienen la palabra no agrega ceros, y con k = 0 no da nada',
+    array_column($indiceCeros->buscar(['luna'], 3), 'pasaje') === [2, 4, 0] && $indiceCeros->buscar(['luna'], 0) === []);
+comprobar('buscar con una palabra que ningún pasaje tiene da los primeros por orden, con puntaje 0',
+    array_column($indiceCeros->buscar(['zzz'], 2), 'pasaje') === [0, 1] && $indiceCeros->buscar(['zzz'], 2)[0]['puntaje'] === 0.0);
