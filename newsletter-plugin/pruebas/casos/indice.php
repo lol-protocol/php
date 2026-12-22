@@ -8,6 +8,7 @@ use LolProtocol\NewsletterPlugin\Docs\Abiertas;
 use LolProtocol\NewsletterPlugin\Docs\Documentos;
 use LolProtocol\NewsletterPlugin\Docs\Indice;
 use LolProtocol\NewsletterPlugin\Docs\Modelo;
+use LolProtocol\NewsletterPlugin\Docs\Rutas;
 
 $indice = new Indice(base());
 igual('índice: filas de docs/00', [1, 2, 3], $indice->filasDe00());
@@ -25,10 +26,10 @@ igual('modelo: tablas en el registro', ['send_log'], $modelo->tablasEnRegistro()
 $abiertas = new Abiertas(base());
 igual('abiertas: filas', [2], $abiertas->filas());
 igual('abiertas: citadas', [2], $abiertas->citadas());
-igual('abiertas: sin nota', null, (new Abiertas(base(['docs/00-inconsistencias.md' => "| 1 | a | Resuelta |\n"])))->citadas());
+igual('abiertas: sin nota', null, (new Abiertas(base([Rutas::D00 => "| 1 | a | Resuelta |\n"])))->citadas());
 
 igual('ubicación por posición', 'docs/x.md:2', base()->ubicacion('docs/x.md', "a\nb", 2));
 igual('ubicación por línea', 'docs/x.md:7', Documentos::enLinea('docs/x.md', 7));
 $real = Documentos::desdeCarpeta(dirname(__DIR__, 2));
 prueba('desdeCarpeta: .md de la raíz', $real->existe('00-LEEME.md'));
-prueba('desdeCarpeta: .md de docs', $real->existe('docs/00-inconsistencias.md'));
+prueba('desdeCarpeta: .md de docs', $real->existe(Rutas::D00));
