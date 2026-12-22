@@ -61,7 +61,7 @@ final class Texto
         if (count($lineas) > $maximas) {
             $lineas = array_slice($lineas, 0, $maximas);
             $ultima = (string) array_pop($lineas);
-            $lineas[] = PartidorDeLineas::conPuntos($ultima, static fn (string $linea): bool => $medida->em($linea) * $tamanoMin <= $ancho + 1e-9);
+            $lineas[] = RecorteConPuntos::de($ultima, static fn (string $linea): bool => $medida->em($linea) * $tamanoMin <= $ancho + 1e-9);
         }
 
         return ['tamano' => $tamanoMin, 'lineas' => $lineas];
@@ -84,6 +84,6 @@ final class Texto
 
         $cabe = static fn (string $linea): bool => $medida->em($linea) * $tamanoMin + $espaciado * mb_strlen($linea) <= $ancho + 1e-9;
 
-        return ['tamano' => $tamanoMin, 'texto' => PartidorDeLineas::conPuntos($texto, $cabe)];
+        return ['tamano' => $tamanoMin, 'texto' => RecorteConPuntos::de($texto, $cabe)];
     }
 }
