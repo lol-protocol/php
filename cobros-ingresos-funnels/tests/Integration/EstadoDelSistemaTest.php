@@ -11,7 +11,6 @@ use App\Nucleo\Migrador;
 use App\Respaldo\RespaldoDeLaBase;
 use DateTimeImmutable;
 use DateTimeZone;
-use PDO;
 
 /**
  * El estado del sistema (bin/estado.php): la base, las migraciones, las tasas y los respaldos. Cada test arma el
