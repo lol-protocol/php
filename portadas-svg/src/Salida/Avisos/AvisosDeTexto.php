@@ -8,7 +8,8 @@ use PortadasSvg\Apoyo\Mayusculas;
 use PortadasSvg\Dibujo\Disposicion;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Libro\Libro;
-use PortadasSvg\Salida\Generador;
+use PortadasSvg\Salida\Piezas;
+use PortadasSvg\Salida\RequiereTrazos;
 
 /** Los avisos de los textos: letras que ninguna fuente tiene y textos que no caben y se recortan con «…». */
 final class AvisosDeTexto
@@ -29,7 +30,7 @@ final class AvisosDeTexto
             'La editorial' => $textos->editorial, 'La colección' => $textos->coleccion, 'La contratapa' => $textos->contratapa,
             'La solapa de la contratapa' => $textos->solapaContratapa, 'La solapa de la portada' => $textos->solapaPortada,
         ];
-        $aTrazos = $textoATrazos || Generador::necesitaTrazos($libro);
+        $aTrazos = $textoATrazos || RequiereTrazos::de($libro);
         $avisos = [];
         foreach ($textos as $nombre => $texto) {
             $sin = $medida->sinContorno($texto);
@@ -53,7 +54,7 @@ final class AvisosDeTexto
         $medidas = new Disposicion($libro);
         $plantilla = Plantilla::crear($libro->plantilla);
         $avisos = [];
-        foreach (Generador::piezas($libro) as [$vista, $nombre]) {
+        foreach (Piezas::de($libro) as [$vista, $nombre]) {
             // Las piezas que contienen a otras (la cubierta) no se miran dos veces.
             if (in_array($vista, ['cubierta', 'sobrelomo'], true)) {
                 continue;

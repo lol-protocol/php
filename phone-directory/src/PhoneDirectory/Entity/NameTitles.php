@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Entity;
 
+use PhoneDirectory\Words;
 /**
  * Reconocer y quitar el título de un nombre ("Mrs.", "Dr.", "Vda. de") para PersonName: lo guarda en $this->title.
  */
@@ -44,7 +45,7 @@ trait NameTitles
      */
     private function formatTitle(array $words): string
     {
-        $formatted = [mb_convert_case(mb_strtolower($words[0], 'UTF-8'), MB_CASE_TITLE, 'UTF-8')];
+        $formatted = [Words::title($words[0])];
         for ($i = 1; $i < count($words); $i++) {
             $formatted[] = mb_strtolower($words[$i], 'UTF-8');
         }

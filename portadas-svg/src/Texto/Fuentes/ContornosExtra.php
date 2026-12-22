@@ -36,7 +36,9 @@ final class ContornosExtra
     }
 
     /**
-     * Las letras extra, por código: su avance y su trazado.
+     * Las letras extra, por código: su avance y su trazado. Primero las de la carpeta (sus `.json`), y al final los
+     * paquetes de japonés, coreano y chino del proyecto: lo que la persona puso manda sobre ellos, y entre archivos
+     * manda el primero (por orden de nombre).
      *
      * @return array<int, array{int, string}>
      */
@@ -45,54 +47,16 @@ final class ContornosExtra
         if (self::$letras !== null) {
             return self::$letras;
         }
-        $letras = [];
         $archivos = array_filter(glob(self::carpeta() . '/*.json') ?: [], static fn (string $archivo): bool => !str_ends_with($archivo, '.formas.json'));
+        $paquetes = glob(Rutas::cjk() . '/*.json.gz') ?: [];
         sort($archivos);
-        foreach ($archivos as $archivo) {
-            $datos = json_decode((string) file_get_contents($archivo), true, 4);
-            if (!is_array($datos)) {
-                throw new \RuntimeException("$archivo no es un JSON de letras. Se genera con herramientas/glifos-extra.py.");
-            }
-            foreach ($datos as $codigo => $letra) {
-                if (is_array($letra) && is_int($letra[0] ?? null) && is_string($letra[1] ?? null)) {
-                    $letras[(int) $codigo] ??= [$letra[0], $letra[1]];
-                }
-            }
-        }
-
-        // Al final, los paquetes de japonés, coreano y chino del proyecto: lo que la persona puso manda sobre ellos.
-        foreach (self::paquetes() as $codigo => $letra) {
-            $letras[$codigo] ??= $letra;
+        sort($paquetes);
+        $letras = [];
+        foreach ([...array_map([LectorDeContornos::class, 'letras'], $archivos), ...array_map([LectorDeContornos::class, 'paquete'], $paquetes)] as $deArchivo) {
+            $letras += $deArchivo;
         }
 
         return self::$letras = $letras;
-    }
-
-    /**
-     * Las letras de los paquetes `fuentes/cjk/*.json.gz` (japonés, coreano y chino), por código. Cada uno trae un código
-     * una sola vez, así que el orden de los archivos solo decide si alguna vez se repite.
-     *
-     * @return array<int, array{int, string}>
-     */
-    private static function paquetes(): array
-    {
-        $letras = [];
-        $archivos = glob(Rutas::cjk() . '/*.json.gz') ?: [];
-        sort($archivos);
-        foreach ($archivos as $archivo) {
-            $json = gzdecode((string) file_get_contents($archivo));
-            $datos = $json === false ? null : json_decode($json, true, 4);
-            if (!is_array($datos)) {
-                throw new \RuntimeException("$archivo no es un paquete de letras. Se genera con herramientas/paquete-cjk.py.");
-            }
-            foreach ($datos as $codigo => $letra) {
-                if (is_array($letra) && is_int($letra[0] ?? null) && is_string($letra[1] ?? null)) {
-                    $letras[(int) $codigo] ??= [$letra[0], $letra[1]];
-                }
-            }
-        }
-
-        return $letras;
     }
 
     /**
@@ -107,27 +71,11 @@ final class ContornosExtra
         if (self::$palabras !== null) {
             return self::$palabras;
         }
-        $palabras = [];
         $archivos = glob(self::carpeta() . '/*.formas.json') ?: [];
         sort($archivos);
+        $palabras = [];
         foreach ($archivos as $archivo) {
-            $datos = json_decode((string) file_get_contents($archivo), true, 6);
-            if (!is_array($datos)) {
-                throw new \RuntimeException("$archivo no es un JSON de palabras. Se genera con herramientas/glifos-extra.py --formas.");
-            }
-            foreach ($datos as $palabra => $forma) {
-                if (!is_array($forma) || !is_int($forma[0] ?? null) || !is_array($forma[2] ?? null)) {
-                    throw new \RuntimeException("$archivo: la palabra «{$palabra}» no tiene el formato [avance, derecha_a_izquierda, letras].");
-                }
-                $letras = [];
-                foreach ($forma[2] as $letra) {
-                    if (!is_array($letra) || !is_int($letra[0] ?? null) || !is_int($letra[1] ?? null) || !is_string($letra[2] ?? null)) {
-                        throw new \RuntimeException("$archivo: una letra de «{$palabra}» no es [x, y, trazado].");
-                    }
-                    $letras[] = [$letra[0], $letra[1], $letra[2]];
-                }
-                $palabras[(string) $palabra] ??= [$forma[0], (bool) ($forma[1] ?? false), $letras];
-            }
+            $palabras += LectorDeContornos::palabras($archivo);
         }
 
         return self::$palabras = $palabras;

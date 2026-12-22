@@ -19,8 +19,8 @@ return [
             verdadero($paquete !== '', "la familia «{$familia}» no tiene paquete conocido: añádela a esta prueba y a fuentes/licencias/ORIGEN.md");
             $licencia = Rutas::licencia("LICENCIA-$paquete.txt");
             verdadero(is_file($licencia), "falta fuentes/licencias/LICENCIA-$paquete.txt");
-            verdadero(str_contains(leer($licencia), 'SIL Open Font License'), "$paquete: la licencia no es la OFL");
-            verdadero(str_contains($origen, "LICENCIA-$paquete.txt"), "fuentes/licencias/ORIGEN.md no enlaza la licencia de $paquete");
+            contiene(leer($licencia), 'SIL Open Font License', "$paquete: la licencia no es la OFL");
+            contiene($origen, "LICENCIA-$paquete.txt", "fuentes/licencias/ORIGEN.md no enlaza la licencia de $paquete");
             verdadero(preg_match('/@fontsource-variable\/' . preg_quote($paquete, '/') . '@\d+\.\d+\.\d+/', $origen) === 1, "fuentes/licencias/ORIGEN.md no dice de dónde y qué versión es $paquete");
         }
     },

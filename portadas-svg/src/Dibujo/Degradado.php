@@ -15,9 +15,6 @@ final class Degradado
     /** Identificador del degradado dentro del SVG. */
     public const ID = 'fondo-degradado';
 
-    /** Cuánto se aleja el segundo color de «auto» del color del texto. */
-    private const DESPLAZAMIENTO_AUTO = 0.4;
-
     /** @param list<string> $colores */
     private function __construct(
         public readonly string $tipo,
@@ -27,41 +24,15 @@ final class Degradado
     }
 
     /**
-     * Lee el objeto `degradado` del JSON. `tipo` es lineal (por defecto) o radial; `angulo` va en grados,
-     * 0 de izquierda a derecha y 90 de arriba abajo; `colores` es una lista de 2 a 6 colores o «auto».
-     * Con «auto», el segundo color se aleja del color de texto, así que el contraste mejora de un extremo
-     * al otro.
+     * Lee el objeto `degradado` del JSON (ver `LectorDeDegradado`).
      *
      * @param array<string, mixed> $datos
      */
     public static function desdeArray(array $datos, string $fondo, string $texto): self
     {
-        $tipo = $datos['tipo'] ?? 'lineal';
-        if (!in_array($tipo, ['lineal', 'radial'], true)) {
-            throw new \InvalidArgumentException("degradado.tipo debe ser lineal o radial.");
-        }
+        [$tipo, $angulo, $colores] = LectorDeDegradado::leer($datos, $fondo, $texto);
 
-        $angulo = $datos['angulo'] ?? 90;
-        if (!is_int($angulo) && !is_float($angulo)) {
-            throw new \InvalidArgumentException("degradado.angulo debe ser un número de grados.");
-        }
-
-        $colores = $datos['colores'] ?? 'auto';
-        if ($colores === 'auto') {
-            $hacia = Color::esClaro($texto) ? '#000000' : '#ffffff';
-            $colores = [$fondo, Color::mezclar($fondo, $hacia, self::DESPLAZAMIENTO_AUTO)];
-        } elseif (!is_array($colores) || count($colores) < 2 || count($colores) > 6) {
-            throw new \InvalidArgumentException('degradado.colores debe ser «auto» o una lista de 2 a 6 colores.');
-        }
-        $lista = [];
-        foreach ($colores as $color) {
-            if (!is_string($color) || !Color::valido($color)) {
-                throw new \InvalidArgumentException('degradado.colores: cada color debe ser #rrggbb.');
-            }
-            $lista[] = $color;
-        }
-
-        return new self($tipo, (float) $angulo, $lista);
+        return new self($tipo, $angulo, $colores);
     }
 
     /** Elemento `<defs>` con el degradado, para el lienzo dado. */

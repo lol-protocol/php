@@ -48,7 +48,7 @@ final class Huella
         if (Archivos::leerONulo("$directorio/" . self::ARCHIVO) !== self::de($libro, $textoATrazos, $ocultas)) {
             return false;
         }
-        foreach ([...array_keys(Generador::piezas($libro)), Generador::RESUMEN] as $archivo) {
+        foreach ([...array_keys(Piezas::de($libro)), Generador::RESUMEN] as $archivo) {
             if (!in_array($archivo, $ocultas, true) && !is_file("$directorio/$archivo")) {
                 return false;
             }
