@@ -12,7 +12,6 @@ use App\Vista\Paginacion;
 use App\Repositories\CobranzaRepository;
 use App\Repositories\MonedaRepository;
 use App\Vista\View;
-use Generator;
 
 /** La lista de cobranza: a quien hay que reclamarle, cuanto y desde cuando. Solo lee. */
 final class CobranzaController

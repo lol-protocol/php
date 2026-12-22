@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Vista\Avisos;
-use App\Vista\CeldaNumerica;
 use App\Exportaciones\CsvDeBoletas;
 use App\Http\Descarga;
 use App\Http\EnvioUnico;
@@ -23,7 +22,6 @@ use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\MonedaRepository;
 use App\Vista\View;
-use Generator;
 
 final class BoletasController
 {
