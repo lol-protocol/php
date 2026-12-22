@@ -7,6 +7,7 @@
 //   fix  rewrites both files in their canonical form: ids recomputed from the URLs (so a URL edited by hand in
 //        source_urls.csv keeps its sources), URLs sorted, URLs nobody uses dropped
 import { isHttpUrl, isPrivateHost } from "./dataset.js";
+import { cliArgs } from "./cli-args.js";
 
 /** The `add` command: returns the stored source. Throws on anything the validation would reject. */
 export function addSource({ dataset, code, field, url, confidence = "medium", law = "", checked, write = true }) {
@@ -45,8 +46,8 @@ export function fixSources({ dataset, write = true }) {
 /** main() bound to one project's dataset. */
 export function createSources({ dataset }) {
   function main(argv = process.argv.slice(2)) {
-    const option = (name) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
-    const [command, ...rest] = argv.filter((a) => !a.startsWith("--"));
+    const { option, positional } = cliArgs(argv);
+    const [command, ...rest] = positional;
     if (command === "add" && rest.length === 3) {
       const [code, field, url] = rest;
       const done = addSource({ dataset, code, field, url, confidence: option("confidence") ?? "medium", law: option("law") ?? "", checked: option("checked") });

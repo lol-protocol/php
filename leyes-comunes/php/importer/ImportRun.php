@@ -57,7 +57,7 @@ trait ImportRun
             $this->error("CSV file is empty: {$c['csv']}");
         }
         // Un BOM de UTF-8 acabaría en el nombre de la primera columna.
-        $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', $header[0]);
+        $header[0] = stripUtf8Bom($header[0]);
         $missing = array_diff($c['required'], $header);
         if ($missing) {
             $this->error('The CSV header lacks: ' . implode(', ', $missing));
