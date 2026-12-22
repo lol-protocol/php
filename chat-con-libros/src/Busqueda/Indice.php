@@ -106,11 +106,7 @@ final class Indice
             }
             $resultados[] = ['pasaje' => $i, 'puntaje' => $puntaje];
         }
-        usort(
-            $resultados,
-            static fn (array $a, array $b): int => ($b['puntaje'] <=> $a['puntaje'])
-                ?: ($a['pasaje'] <=> $b['pasaje']),
-        );
+        $resultados = self::ordenados($resultados);
         return array_slice($resultados, 0, max(0, $k));
     }
 
@@ -151,10 +147,7 @@ final class Indice
         foreach ($puntajes as $i => $puntaje) {
             $resultados[] = ['pasaje' => $i, 'puntaje' => $puntaje];
         }
-        usort(
-            $resultados,
-            static fn (array $a, array $b): int => ($b['puntaje'] <=> $a['puntaje']) ?: ($a['pasaje'] <=> $b['pasaje']),
-        );
+        $resultados = self::ordenados($resultados);
         return array_slice($resultados, 0, max(0, $k));
     }
 
@@ -188,10 +181,7 @@ final class Indice
             }
             $resultados[$i]['puntaje'] = $r['puntaje'] * (1.0 + $peso * $dentro / $total);
         }
-        usort(
-            $resultados,
-            static fn (array $a, array $b): int => ($b['puntaje'] <=> $a['puntaje']) ?: ($a['pasaje'] <=> $b['pasaje']),
-        );
+        $resultados = self::ordenados($resultados);
         return $resultados;
     }
 
@@ -241,6 +231,18 @@ final class Indice
             }
             $resultados[$i]['puntaje'] = $r['puntaje'] * (1.0 + $peso * $k / $mejor);
         }
+        $resultados = self::ordenados($resultados);
+        return $resultados;
+    }
+
+    /**
+     * Del puntaje más alto al más bajo; a igual puntaje, el pasaje de número menor (el primero gana). Lo comparten todas las búsquedas.
+     *
+     * @param list<array{pasaje:int, puntaje:float}> $resultados
+     * @return list<array{pasaje:int, puntaje:float}>
+     */
+    private static function ordenados(array $resultados): array
+    {
         usort(
             $resultados,
             static fn (array $a, array $b): int => ($b['puntaje'] <=> $a['puntaje']) ?: ($a['pasaje'] <=> $b['pasaje']),
