@@ -87,3 +87,7 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 
 ## 🗃️ Un solo `insert` (ronda 10)
 - ♻️ `BatchInserts::insertRow()` reemplaza el «preparar, ejecutar y validar el id» que copiaban `insert()` de `PhoneDirectoryPDODatabase` y de `JuridicalEntityPDODatabase`. Mismo comportamiento; las pruebas de las bases ya lo cubren.
+
+## 🔠 Palabras en un solo lugar (ronda 11)
+- ♻️ `Words::split()` reemplaza cuatro `preg_split('/\s+/u', …)` copiados (`PersonName::splitWords`, `SingleLineEntrySplitter`, `SurnameKeys`); `Words::title()`, las dos copias de `mb_convert_case(mb_strtolower(…), MB_CASE_TITLE)` (`PersonName`, `NameTitles`). Mismo comportamiento.
+- 🧪 `WordsTest` (3 pruebas).
