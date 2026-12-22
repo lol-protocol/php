@@ -33,6 +33,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Nucleo\Argumentos;
 use App\Nucleo\Config;
 use App\Tasas\ActualizadorDeTasas;
 use App\Tasas\DescargaDeTasas;
@@ -51,25 +52,10 @@ Uso:
 
 TEXTO;
 
-$opciones = getopt('', ['archivo:', 'simular', 'forzar', 'ayuda']);
-$conocidas = ['--archivo', '--simular', '--forzar', '--ayuda'];
-foreach (array_slice($_SERVER['argv'] ?? [], 1) as $argumento) {
-    if (!in_array(explode('=', $argumento, 2)[0], $conocidas, true)) {
-        fwrite(STDERR, "Argumento desconocido: {$argumento}\n\n" . USO);
-        exit(2);
-    }
-}
-if (isset($opciones['ayuda'])) {
-    echo USO;
-    exit(0);
-}
-$simular = isset($opciones['simular']);
-$forzar = isset($opciones['forzar']);
-$archivo = $opciones['archivo'] ?? null;
-if ($archivo !== null && !is_string($archivo)) {
-    fwrite(STDERR, "--archivo se pasa una sola vez.\n\n" . USO);
-    exit(2);
-}
+$opciones = Argumentos::oSalir(USO, ['--simular', '--forzar'], ['--archivo']);
+$simular = isset($opciones['--simular']);
+$forzar = isset($opciones['--forzar']);
+$archivo = $opciones['--archivo'] ?? null;
 
 try {
     if ($archivo !== null) {

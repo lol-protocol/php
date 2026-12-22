@@ -187,3 +187,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	con el trait `ConsultasEnRango`) pasa a `DevolucionesEnReportes`. `NotaCreditoRepository` conserva emitir, leer y registrar la
 	devolución. Mismas consultas; cambian `DashboardController`, `PagosController`, `NotasCreditoController`, `IngresosYCobrosRepository`
 	y las pruebas.
+
+## Los comandos no corren con argumentos que no entienden (22-dic-2026)
+- 🐛 `migrar`, `purgar_anonimizados` y `recrear_con_datos_de_ejemplo` ignoraban cualquier argumento: `--ayuda`, `--simular` o una
+	errata migraban, purgaban o borraban la base igual. `actualizar_tasas` ignoraba `--archivo=` vacío y bajaba de la red.
+	Ahora los cuatro leen con `Nucleo/Argumentos`: ayuda con `--ayuda` y, ante lo desconocido, terminan con 2 sin hacer nada.
+
