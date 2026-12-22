@@ -68,10 +68,23 @@
       (resultado.preciso ? '' : ' Sin hora, la Luna se muestra a mediodía; si cambia de signo ese día, salen los dos con una flecha.');
   }
 
+  /**
+   * Lanza si el día no existe en ese calendario, con la fecha escrita como la lee la persona. El núcleo también lo comprueba,
+   * pero su mensaje lleva el año astronómico: para el 44 a. C. diría «-43», que nadie escribió.
+   */
+  function comprobarQueExiste(fecha, anioDesdeMarzo) {
+    var anio = anioDesdeMarzo ? E.anioDeEstiloAntiguo(fecha.anio, fecha.mes, fecha.dia) : fecha.anio;
+    var deVuelta = E.fechaDeDiaJuliano(E.diaJuliano(anio, fecha.mes, fecha.dia, fecha.calendario), fecha.calendario);
+    if (deVuelta.dia !== fecha.dia) {
+      throw new RangeError('El ' + F.fechaTexto(fecha) + ' no existe en el calendario ' + fecha.calendario + '.');
+    }
+  }
+
   /** Lo que muestra la página: título, equivalencias, una fila por astro (con su aviso de cúspide si toca) y la Luna. */
   function calcular(valores) {
     var fecha = LEER.leerFecha(valores);
     var anioDesdeMarzo = !!valores.estiloAntiguo && AVISOS.estiloAntiguoDisponible(valores);
+    comprobarQueExiste(fecha, anioDesdeMarzo);
     var resultado = E.posicionesDeUnaFecha(fecha.anio, fecha.mes, fecha.dia, fecha.calendario, leerOpciones(valores, anioDesdeMarzo));
     var dobleFecha = fecha.calendario === 'juliano' && fecha.anio >= 1 && fecha.anio <= AVISOS.ULTIMO_ANIO_ANTIGUO
       ? E.dobleFecha(fecha.anio, fecha.mes, fecha.dia) : null;
