@@ -17,7 +17,7 @@ final class Modelo
      */
     public function tablasDelModelo(): array
     {
-        $seccion = Markdown::seccion($this->docs->texto(Indice::D02), '3.');
+        $seccion = Markdown::seccion($this->docs->texto(Rutas::D02), '3.');
         return array_values(array_unique(array_column(Markdown::coincidencias('/^- `([a-z_]+)\(/m', $seccion, 1), 0)));
     }
 
@@ -27,7 +27,7 @@ final class Modelo
      */
     public function tablasConPlazo(): array
     {
-        return Tabla::nombres(implode(' ', Tabla::primerasCeldasConCodigo(Markdown::seccion($this->docs->texto(Indice::D01), '10.'))));
+        return Tabla::nombres(implode(' ', Tabla::primerasCeldasConCodigo(Markdown::seccion($this->docs->texto(Rutas::D01), '10.'))));
     }
 
     /**
@@ -36,6 +36,6 @@ final class Modelo
      */
     public function tablasEnRegistro(): array
     {
-        return Tabla::nombres(Markdown::seccion($this->docs->texto(Indice::D06), '1.'));
+        return Tabla::nombres(Markdown::seccion($this->docs->texto(Rutas::D06), '1.'));
     }
 }

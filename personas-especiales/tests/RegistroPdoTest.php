@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests;
 
 use DomainException;
-use PDO;
 use PersonasEspeciales\Estado;
 use PersonasEspeciales\Exclusion;
 use PersonasEspeciales\RegistroExclusiones;
@@ -13,22 +12,14 @@ use PersonasEspeciales\RegistroPdo;
 use PersonasEspeciales\Motivo;
 use PersonasEspeciales\RazonRechazo;
 use PersonasEspeciales\Solicitante;
-use PersonasEspeciales\Visibilidad;
 use PHPUnit\Framework\TestCase;
 
 /** Corre contra PostgreSQL de verdad (ver PostgresDePrueba). */
+/** Corre contra PostgreSQL de verdad (ver PostgresDePrueba): insertar, actualizar y la carrera entre revisores. */
 final class RegistroPdoTest extends TestCase
 {
-    use ConBaseLimpia;
-    use ConSolicitudes;
+    use ConRegistroPdo;
     use ConUnaAbiertaPorPersona;
-
-    private RegistroPdo $registro;
-
-    protected function setUp(): void
-    {
-        $this->registro = new RegistroPdo($this->pdo);
-    }
 
     private function registroParaUnaAbierta(): RegistroExclusiones
     {
@@ -113,152 +104,5 @@ final class RegistroPdoTest extends TestCase
         }
 
         self::assertSame(Estado::Activa, $revisorA->porId('s-1')?->estado());
-    }
-
-    public function testLaBaseRechazaUnMotivoDeTextoLibre(): void
-    {
-        // La lista cerrada vale también en la base: aunque otro código escriba directo, no entra texto libre.
-        try {
-            $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'motivo' => 'es judío', 'estado' => 'pendiente']);
-            self::fail('La base aceptó un motivo de texto libre.');
-        } catch (\PDOException $e) {
-            self::assertStringContainsString('motivo', $e->getMessage());
-        }
-        $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'motivo' => 'seguridad', 'estado' => 'pendiente']); // uno de la lista sí entra
-        $this->addToAssertionCount(1);
-    }
-
-    public function testPorIdDevuelveLaSolicitudEnCualquierEstado(): void
-    {
-        $this->registro->insertar($this->pendiente('s-7', 7, Motivo::PrivacidadPersonal));
-
-        self::assertSame(7, $this->registro->porId('s-7')?->personaId());
-        self::assertNull($this->registro->porId('no-existe'));
-    }
-
-    public function testConExclusionActivaConsultaPorLotes(): void
-    {
-        // 1.200 personas (más que un lote de 500); excluidas: una de cada lote y una repetida.
-        $ids = range(1, 1200);
-        foreach ([10, 600, 1199] as $n => $persona) {
-            $this->registro->insertar(
-                $this->activa("s-{$n}", $persona, Motivo::PrivacidadPersonal)
-            );
-        }
-        $this->registro->insertar($this->pendiente('s-pend', 20, Motivo::PrivacidadPersonal));
-
-        $excluidas = $this->registro->conExclusionActiva([...$ids, 10]);
-        sort($excluidas);
-
-        self::assertSame([10, 600, 1199], $excluidas);
-        self::assertSame([], $this->registro->conExclusionActiva([]));
-    }
-
-    public function testFiltrarConservaElOrdenEnVariosLotes(): void
-    {
-        $this->registro->insertar(
-            $this->activa('s-1', 3, Motivo::PrivacidadPersonal)
-        );
-        $ids = range(1, 700);
-
-        $visibles = (new Visibilidad($this->registro))->filtrar($ids);
-
-        self::assertCount(699, $visibles);
-        self::assertSame([1, 2, 4], array_slice($visibles, 0, 3));
-    }
-
-    public function testInsertarYLeerUnaActiva(): void
-    {
-        $activa = $this->pendiente('s-1', 1, Motivo::PrivacidadPersonal, Solicitante::FamiliarFallecido)
-            ->verificar('Acta de defunción.', $this->t0->modify('+1 day'));
-        $this->registro->insertar($activa);
-
-        $leidas = $this->registro->activasDe(1);
-
-        self::assertCount(1, $leidas);
-        self::assertSame('s-1', $leidas[0]->id());
-        self::assertSame(Solicitante::FamiliarFallecido, $leidas[0]->solicitante());
-        self::assertSame('Acta de defunción.', $leidas[0]->prueba());
-        self::assertEquals($this->t0->modify('+1 day'), $leidas[0]->cambiadaEn());
-    }
-
-    public function testPendienteNoSeLeeComoActiva(): void
-    {
-        $this->registro->insertar($this->pendiente('s-2', 2, Motivo::PrivacidadPersonal));
-
-        self::assertSame([], $this->registro->activasDe(2));
-    }
-
-    public function testActualizarCambiaLaMismaSolicitudSinDuplicarla(): void
-    {
-        $pendiente = $this->pendiente('s-3', 3, Motivo::PrivacidadPersonal, Solicitante::Apoderado);
-        $this->registro->insertar($pendiente);
-        $this->registro->actualizar($pendiente->verificar('Poder notarial.', $this->t0->modify('+1 day')), Estado::Pendiente);
-
-        self::assertCount(1, $this->registro->activasDe(3));
-        $total = (int) $this->pdo->query('SELECT count(*) FROM exclusion')->fetchColumn();
-        self::assertSame(1, $total);
-    }
-
-    public function testRevocarLaSacaDeLaPolitica(): void
-    {
-        $activa = $this->activa('s-4', 4, Motivo::PrivacidadPersonal);
-        $this->registro->insertar($activa);
-
-        $visibilidad = new Visibilidad($this->registro);
-        self::assertFalse($visibilidad->esVisible(4));
-
-        $this->registro->actualizar($activa->revocar($this->t0->modify('+2 days')), Estado::Activa);
-        self::assertTrue($visibilidad->esVisible(4));
-    }
-
-    public function testLaRazonDeUnRechazoVaEnSuColumnaYNoEnLaPrueba(): void
-    {
-        $pendiente = $this->pendiente();
-        $this->registro->insertar($pendiente);
-        $this->registro->actualizar($pendiente->rechazar(RazonRechazo::Duplicada, $this->t0), Estado::Pendiente);
-
-        $leida = $this->registro->porId('s-1');
-
-        self::assertSame(Estado::Rechazada, $leida?->estado());
-        self::assertSame(RazonRechazo::Duplicada, $leida->razon());
-        self::assertNull($leida->prueba());
-        $fila = $this->pdo->query("SELECT prueba, razon FROM exclusion WHERE id = 's-1'")?->fetch(PDO::FETCH_ASSOC);
-        self::assertSame(['prueba' => null, 'razon' => 'duplicada'], $fila);
-    }
-
-    public function testLaBaseRechazaUnaRazonDeTextoLibre(): void
-    {
-        // Igual que el motivo: la lista cerrada vale también en la base, aunque otro código escriba directo.
-        try {
-            $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'razon' => 'No es de esa religión.', 'estado' => 'rechazada']);
-            self::fail('La base aceptó una razón de texto libre.');
-        } catch (\PDOException $e) {
-            self::assertStringContainsString('exclusion_razon_cerrada', $e->getMessage());
-        }
-        $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'razon' => 'otra', 'estado' => 'rechazada']); // una de la lista sí entra
-        $this->addToAssertionCount(1);
-    }
-
-    /** @dataProvider filasIncoherentes */
-    public function testLaBaseRechazaUnEstadoSinLoQueLeCorresponde(string $estado, ?string $prueba, ?string $razon): void
-    {
-        try {
-            $this->insertarCruda(['id' => 'x', 'persona_id' => 5, 'prueba' => $prueba, 'razon' => $razon, 'estado' => $estado]);
-            self::fail('La base aceptó una fila incoherente.');
-        } catch (\PDOException $e) {
-            self::assertStringContainsString('exclusion_estado_coherente', $e->getMessage());
-        }
-    }
-
-    /** @return iterable<string, array{string, ?string, ?string}> */
-    public static function filasIncoherentes(): iterable
-    {
-        yield 'pendiente con prueba' => ['pendiente', 'p', null];
-        yield 'pendiente con razón' => ['pendiente', null, 'otra'];
-        yield 'activa con razón' => ['activa', 'p', 'otra'];
-        yield 'revocada sin prueba' => ['revocada', null, null];
-        yield 'rechazada con prueba' => ['rechazada', 'p', null];
-        yield 'rechazada sin razón' => ['rechazada', null, null];
     }
 }

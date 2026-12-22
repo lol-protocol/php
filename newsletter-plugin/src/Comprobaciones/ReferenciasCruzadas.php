@@ -11,6 +11,7 @@ use LolProtocol\NewsletterPlugin\Docs\Indice;
 use LolProtocol\NewsletterPlugin\Docs\Markdown;
 use LolProtocol\NewsletterPlugin\Docs\Referencias;
 use LolProtocol\NewsletterPlugin\Docs\Resultado;
+use LolProtocol\NewsletterPlugin\Docs\Rutas;
 
 /**
  * Lo que un documento cita de otro existe: «decisión N» y «pendiente N» de docs/05, «punto N» y
@@ -61,7 +62,7 @@ final class ReferenciasCruzadas implements Comprobacion
                 continue;
             }
             // «punto N» y «pregunta N» solo se comprueban dentro de docs/06 o si citan docs/06.
-            if (in_array($tipo, ['punto', 'pregunta'], true) && $ruta !== Indice::D06
+            if (in_array($tipo, ['punto', 'pregunta'], true) && $ruta !== Rutas::D06
                 && !Markdown::antesMenciona($texto, $posicion, 'docs/06')) {
                 continue;
             }
