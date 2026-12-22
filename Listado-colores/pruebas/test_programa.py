@@ -6,21 +6,8 @@ def setUpModule():
     preparar_base()
 
 
-class Programa(unittest.TestCase):
+class Programa(PruebaDelProyecto):
     """main() de punta a punta, en una copia temporal del proyecto reducido."""
-
-    def setUp(self):
-        temporal = tempfile.TemporaryDirectory()
-        self.addCleanup(temporal.cleanup)
-        self.carpeta = Path(temporal.name) / "proyecto"
-        shutil.copytree(BASE["carpeta"], self.carpeta)
-
-    def estado(self):
-        return {p.relative_to(self.carpeta): p.read_bytes() for p in sorted(self.carpeta.rglob("*")) if p.is_file()}
-
-    def reescribir(self, nombre, cambiar):
-        ruta = self.carpeta / ubicar(nombre)
-        ruta.write_text(cambiar(ruta.read_text(encoding="utf-8")), encoding="utf-8")
 
     def test_comprobar_pasa_con_todo_al_dia(self):
         codigo, salida, error = ejecutar(self.carpeta, "--comprobar")
@@ -53,59 +40,49 @@ class Programa(unittest.TestCase):
                                ("exportes/gazetteer.tsv", al_final), ("exportes/spacy/es.jsonl", al_final),
                                ("exportes/lexico-ud.tsv", al_final)):
             with self.subTest(nombre):
-                ruta = self.carpeta / ubicar(nombre)
-                original = ruta.read_text(encoding="utf-8")
-                try:
-                    ruta.write_text(editar(original), encoding="utf-8")
-                    codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-                finally:
-                    ruta.write_text(original, encoding="utf-8")
+                codigo, _, error = self.ejecutar_con_cambio(nombre, editar, "--comprobar")
                 self.assertEqual(codigo, 1)
                 self.assertIn("No coinciden con los CSV", error)
                 self.assertIn(nombre, error)
 
     def test_editar_el_readme_fuera_de_la_tabla_no_hace_fallar_comprobar(self):
         self.reescribir("README.md", lambda t: "Una línea nueva en la prosa.\n\n" + t)
-        self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
+        self.comprobar_al_dia()
 
     def test_un_archivo_generado_borrado_hace_fallar_comprobar(self):
         (self.carpeta / "generado" / "por-idioma" / "ko.md").unlink()
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("generado/por-idioma/ko.md", error)
 
     def test_un_archivo_sobrante_hace_fallar_comprobar_y_generar_lo_borra(self):
         for carpeta, nombre in (("generado/por-idioma", "xx.md"), ("exportes", "viejo.tsv")):
             (self.carpeta / carpeta / nombre).write_text("sobra", encoding="utf-8")
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("generado/por-idioma/xx.md (sobra)", error)
         self.assertIn("exportes/viejo.tsv (sobra)", error)
-        self.assertEqual(ejecutar(self.carpeta)[0], 0)
+        self.regenerar()
         self.assertFalse((self.carpeta / "generado" / "por-idioma" / "xx.md").exists())
         self.assertFalse((self.carpeta / "exportes" / "viejo.tsv").exists())
-        self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
+        self.comprobar_al_dia()
 
     def test_un_archivo_sobrante_en_una_subcarpeta_de_exportes_tambien_se_detecta(self):
         (self.carpeta / "exportes" / "spacy" / "xx.jsonl").write_text("sobra", encoding="utf-8")
         (self.carpeta / "exportes" / "otra").mkdir()
         (self.carpeta / "exportes" / "otra" / "viejo.txt").write_text("sobra", encoding="utf-8")
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("exportes/spacy/xx.jsonl (sobra)", error)
         self.assertIn("exportes/otra/viejo.txt (sobra)", error)
-        self.assertEqual(ejecutar(self.carpeta)[0], 0)
+        self.regenerar()
         self.assertFalse((self.carpeta / "exportes" / "spacy" / "xx.jsonl").exists())
         self.assertFalse((self.carpeta / "exportes" / "otra" / "viejo.txt").exists())
-        self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
+        self.comprobar_al_dia()
 
     def test_editar_un_csv_deja_los_archivos_desfasados_hasta_regenerar(self):
         self.reescribir("colores.csv", lambda t: t.replace("rojo", "rojísimo", 1))
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("No coinciden con los CSV", error)
-        self.assertEqual(ejecutar(self.carpeta)[0], 0)
-        self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
+        self.regenerar()
+        self.comprobar_al_dia()
 
     def test_un_csv_con_errores_sale_con_1_sin_tocar_nada(self):
         antes = self.estado()
@@ -116,7 +93,7 @@ class Programa(unittest.TestCase):
         self.assertIn("Errores en los CSV", error)
         self.assertIn("colores.csv línea 2: hex inválido", error)
         self.assertEqual(salida, "")
-        self.assertEqual({str(k): v for k, v in self.estado().items()}, {str(k): v for k, v in antes.items()})
+        self.assertSinCambios(antes)
 
     def test_con_mas_de_30_errores_muestra_30_y_cuenta_el_resto(self):
         def vaciar(texto):
@@ -129,8 +106,7 @@ class Programa(unittest.TestCase):
                 lineas[n] = salida.getvalue()
             return "".join(lineas)
         self.reescribir("colores.csv", vaciar)
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertEqual(error.count("hay campos vacíos"), 30)
         self.assertIn("... y 5 errores más", error)
 
@@ -148,8 +124,7 @@ class Programa(unittest.TestCase):
 
     def test_cabecera_inesperada(self):
         self.reescribir("lexico-basico.csv", lambda t: t.replace("concepto,", "concept,", 1))
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("lexico-basico.csv: cabecera inesperada", error)
 
     def test_una_fila_con_mas_o_menos_campos_que_la_cabecera_es_un_error_en_cada_csv(self):
@@ -159,22 +134,18 @@ class Programa(unittest.TestCase):
                                  ("nombres-completos.csv", 6)):
             for variante in ("corta", "larga"):
                 with self.subTest(nombre, variante=variante):
-                    ruta = self.carpeta / ubicar(nombre)
-                    original = ruta.read_text(encoding="utf-8")
-                    lineas = original.splitlines(keepends=True)
-                    lineas[2] = lineas[2].split(",")[0] + "\n" if variante == "corta" else lineas[2].rstrip("\n") + ",sobra\n"
-                    try:
-                        ruta.write_text("".join(lineas), encoding="utf-8")
-                        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-                    finally:
-                        ruta.write_text(original, encoding="utf-8")
+                    def tocar(texto):
+                        lineas = texto.splitlines(keepends=True)
+                        lineas[2] = lineas[2].split(",")[0] + "\n" if variante == "corta" else lineas[2].rstrip("\n") + ",sobra\n"
+                        return "".join(lineas)
+
+                    codigo, _, error = self.ejecutar_con_cambio(nombre, tocar, "--comprobar")
                     self.assertEqual(codigo, 1)
                     self.assertIn(f"{nombre} línea 3: debe tener {columnas} campos", error)
 
     def test_cambiar_un_csv_desfasa_el_manifiesto(self):
         self.reescribir("colores.csv", lambda t: t.replace("rojo", "rojísimo", 1))
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("exportes/manifiesto.json", error)
 
     def poner_changelog(self, texto):
@@ -183,57 +154,51 @@ class Programa(unittest.TestCase):
 
     def test_la_version_del_manifiesto_sale_del_changelog(self):
         self.poner_changelog("# Cambios\n\n## 1.0.0 - 2026-01-01\n\nPrimera.\n")
-        self.assertEqual(ejecutar(self.carpeta)[0], 0)
+        self.regenerar()
         self.assertEqual(json.loads((self.carpeta / "exportes" / "manifiesto.json").read_text(encoding="utf-8"))["version"], "1.0.0")
         self.poner_changelog("# Cambios\n\n## 1.1.0 - 2026-02-01\n\nUn cambio.\n\n## 1.0.0 - 2026-01-01\n\nPrimera.\n")
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("No coinciden con los CSV: exportes/manifiesto.json.", error, "solo el manifiesto cambia con la versión")
-        self.assertEqual(ejecutar(self.carpeta)[0], 0)
+        self.regenerar()
         self.assertEqual(json.loads((self.carpeta / "exportes" / "manifiesto.json").read_text(encoding="utf-8"))["version"], "1.1.0")
-        self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
+        self.comprobar_al_dia()
 
     def test_sin_changelog_es_un_error(self):
         (self.carpeta / "CHANGELOG.md").unlink()
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("CHANGELOG.md: no existe", error)
 
     def test_un_changelog_invalido_es_un_error_y_no_toca_nada(self):
         antes = self.estado()
         self.poner_changelog("# Cambios\n\n## 1.0 - 2026-01-01\n\nPrimera.\n")
         antes["CHANGELOG.md"] = (self.carpeta / "CHANGELOG.md").read_bytes()
-        codigo, _, error = ejecutar(self.carpeta)
-        self.assertEqual(codigo, 1)
+        error = self.fallo()
         self.assertIn("Errores en los CSV", error)
         self.assertIn("CHANGELOG.md línea", error)
-        self.assertEqual({str(k): v for k, v in self.estado().items()}, {str(k): v for k, v in antes.items()})
+        self.assertSinCambios(antes)
 
     def test_un_csv_con_finales_de_linea_crlf_da_el_mismo_manifiesto(self):
         # Un checkout de Windows con autocrlf: las sumas se calculan sobre el texto con los finales de línea unificados.
         for nombre in ("colores.csv", "lexico-basico.csv"):
-            ruta = self.carpeta / ubicar(nombre)
+            ruta = self.ruta(nombre)
             ruta.write_bytes(ruta.read_bytes().replace(b"\n", b"\r\n"))
         codigo, salida, error = ejecutar(self.carpeta, "--comprobar")
         self.assertEqual((codigo, error), (0, ""), salida)
 
     def test_readme_sin_marcadores(self):
         self.reescribir("README.md", lambda t: t.replace(gt.INICIO, "<!-- otro -->"))
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("faltan los marcadores", error)
 
     def test_una_mencion_de_los_marcadores_en_la_prosa_no_cuenta(self):
         self.reescribir("README.md", lambda t: t.replace(gt.INICIO, "x " + gt.INICIO + " x", 1))
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("faltan los marcadores", error)
 
     def test_una_referencia_sin_usar_es_un_error(self):
         sin_uso = "zzz-sin-uso,libro,Una obra que nadie cita,,existencia\n"
         self.reescribir("referencias.csv", lambda t: t.rstrip("\n") + "\n" + sin_uso)
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("la referencia 'zzz-sin-uso' no la usa ningún otro CSV", error)
 
     def test_sqlite_construye_la_base_y_no_regenera_nada(self):
@@ -272,8 +237,7 @@ class Programa(unittest.TestCase):
         self.assertEqual(self.estado(), antes)
 
     def test_sqlite_sin_ruta(self):
-        codigo, _, error = ejecutar(self.carpeta, "--sqlite")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--sqlite")
         self.assertIn("--sqlite necesita la ruta de la base", error)
 
     def test_comprobar_falla_si_la_base_no_coincide_con_los_csv(self):
@@ -318,10 +282,9 @@ class Programa(unittest.TestCase):
         self.assertFalse((self.carpeta / "exportes" / "ejemplos.conllu").exists())
         self.assertFalse((self.carpeta / "visor-revision.html").exists())
         (self.carpeta / "exportes" / "ejemplos.conllu").write_text("viejo", encoding="utf-8")
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("exportes/ejemplos.conllu (sobra)", error, "un clon con el archivo viejo se entera de que ya no va")
-        self.assertEqual(ejecutar(self.carpeta)[0], 0)
+        self.regenerar()
         self.assertFalse((self.carpeta / "exportes" / "ejemplos.conllu").exists())
 
     def test_las_revisiones_que_atender_se_avisan_por_stderr_sin_fallar(self):
@@ -370,33 +333,30 @@ class Programa(unittest.TestCase):
     def test_una_revision_nueva_cambia_el_informe_y_no_el_manifiesto(self):
         manifiesto_antes = (self.carpeta / "exportes" / "manifiesto.json").read_text(encoding="utf-8")
         self.reescribir("revisiones.csv", lambda t: t + f"es,nombres,aliceblue,correcto,Ana,2026-10-23,{huellas_reales()[('es', 'nombres')]['aliceblue']},\n")
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         self.assertIn("revisiones.md", error)
         self.assertNotIn("manifiesto.json", error, "el registro de revisiones no es parte de los datos del manifiesto")
-        self.assertEqual(ejecutar(self.carpeta)[0], 0)
+        self.regenerar()
         self.assertIn("| Español (`es`) | 1 de 148 |", (self.carpeta / "generado" / "revisiones.md").read_text(encoding="utf-8"))
         self.assertEqual((self.carpeta / "exportes" / "manifiesto.json").read_text(encoding="utf-8"), manifiesto_antes)
         self.assertEqual(ejecutar(self.carpeta, "--visor", str(self.carpeta / "v.html"))[0], 0)  # el visor no depende de las revisiones
         self.assertEqual((self.carpeta / "v.html").read_text(encoding="utf-8"), visor_real())
-        self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
+        self.comprobar_al_dia()
 
     def test_editar_categorias_csv_deja_categorias_md_desfasado_hasta_regenerar(self):
         self.reescribir("categorias.csv", lambda t: t.replace("She painted the bathroom walls aqua.",
                                                               "She painted the walls aqua.", 1))
-        codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+        error = self.fallo("--comprobar")
         for archivo in ("categorias.md", "exportes/colores.jsonl", "exportes/manifiesto.json"):  # el gazetteer no lleva las frases
             self.assertIn(archivo, error)
         self.assertNotIn("gazetteer.tsv", error)
-        self.assertEqual(ejecutar(self.carpeta)[0], 0)
+        self.regenerar()
         self.assertIn("She painted the walls aqua.", (self.carpeta / "generado" / "categorias.md").read_text(encoding="utf-8"))
-        self.assertEqual(ejecutar(self.carpeta, "--comprobar")[0], 0)
+        self.comprobar_al_dia()
 
     def test_si_la_autoprueba_de_color_falla_main_sale_con_1(self):
         with mock.patch.object(colorimetria, "VECTORES_SHARMA", [((50.0, 2.6772, -79.7751), (50.0, 0.0, -82.7485), 9.0)]):
-            codigo, _, error = ejecutar(self.carpeta, "--comprobar")
-        self.assertEqual(codigo, 1)
+            error = self.fallo("--comprobar")
         self.assertIn("CIEDE2000 no coincide con 1 vectores de Sharma et al.", error)
 
 
