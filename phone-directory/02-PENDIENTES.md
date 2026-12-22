@@ -33,4 +33,3 @@ teléfono o dirección exacta.
 - `manifiesto.tsv` de la raíz no va en la CI de los PR, a propósito.
 - Código sin uso se marca `@deprecated` y se deja donde está (regla del repositorio).
 
-- Los tests siguen por encima de 100 líneas (p. ej. `PhoneDirectoryDatabaseTest`, `PhoneDirectoryParserTest`, `CliTest`): `FileSizeLimitTest` solo vigila `src/`, `bin/` y `examples/`. Partirlos por tema y sacar ayudas comunes queda para otra ronda.
