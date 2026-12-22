@@ -42,13 +42,8 @@ class PrepararDatosTest(unittest.TestCase):
                {"codigo": "CL", "codigo_owid": "CHL", "nombre_iso": "Chile"}]
 
     def escribir_owid(self, carpeta, entidades):
-        ruta = Path(carpeta) / "owid.csv"
-        with ruta.open("w", encoding="utf-8", newline="") as f:
-            e = csv.writer(f)
-            e.writerow(["Entity", "Year", "Life expectancy (Gapminder, UN)"])
-            for entidad in entidades:
-                e.writerow([entidad, 1900, 30])
-        return ruta
+        return escribir_csv(Path(carpeta) / "owid.csv", ["Entity", "Year", "Life expectancy (Gapminder, UN)"],
+                            [[entidad, 1900, 30] for entidad in entidades])
 
     def test_owid_resuelve_alias_y_omite_regiones(self):
         with tempfile.TemporaryDirectory() as tmp:
