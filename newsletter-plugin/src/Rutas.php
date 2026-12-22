@@ -16,6 +16,6 @@ final class Rutas
     /** El número de un documento de `docs/` («docs/06-ley-21719.md» → «06»), o cadena vacía si no lleva. */
     public static function numero(string $ruta): string
     {
-        return Markdown::coincidencias('/^docs\/(\d\d)-/', $ruta, 1)[0][0] ?? '';
+        return Patron::primera('/^docs\/(\d\d)-/', $ruta) ?? '';
     }
 }
