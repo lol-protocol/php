@@ -373,9 +373,9 @@ Cosas a tener en cuenta:
 
 ### Editor en archivos (diciembre)
 
-- `editor/index.html` pasó de 20.582 líneas a 95: los datos del generador salieron a `datos/generados/editor-datos.js` (#1037), y el estilo y la lógica a `editor/editor.css` (84 líneas) y `editor/editor.js` (318). El render no cambia (mismas huellas del lienzo antes y después).
+- `editor/index.html` pasó de 20.582 líneas a 104: los datos del generador salieron a `datos/generados/editor-datos.js` (#1037), el estilo a `editor/editor.css` (84 líneas) y la lógica a 10 módulos de `editor/js/` (`base`, `color`, `fondos`, `plantillas`, `catalogo`, `imagen`, `texto`, `render`, `receta`, `controles`: de 11 a 53 líneas cada uno, scripts clásicos que comparten el ámbito global, en el orden de `index.html`). El render no cambia (mismas huellas del lienzo antes y después).
 - `generator/bin/editor_datos.py` (102 líneas) quedó en 42: la escritura, la comprobación y el empaquetado viven en `generator/datos_editor/pagina.py` (76). `--empaquetar` incrusta datos, estilo y script en un solo HTML, y `--comprobar` también avisa si la página enlaza un archivo local que no existe.
-- Queda pendiente partir `editor.js` en módulos: es un solo cierre con estado compartido (`estado`, `ultimo`, el lienzo), así que pide un espacio de nombres común.
+- Sin IIFE ni bundler: los 61 nombres globales no chocan con `window`. Si más adelante crece, el paso siguiente es un espacio de nombres (`window.Editor`) o módulos ES.
 
 ### Ronda DRY (diciembre)
 - `generator/nucleo/rutas.py` es el único sitio de `RAIZ`, `CATALOGO`, `DATOS` y `FUENTES`, y de `cargar_yaml()` / `cargar_json()` (UTF-8). Antes había ~25 definiciones de `RAIZ` y 33 lecturas `yaml.safe_load(….read_text(encoding="utf-8"))`. `construccion/ajustes.py` las reexporta: las pruebas siguen parcheando `ajustes.RAIZ` / `ajustes.CATALOGO`. `rutas` está en `MODULOS_DE_RENDER` y en la clave de caché del workflow.
