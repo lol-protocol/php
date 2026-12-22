@@ -1,16 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { startPhpServer } from "./helpers/php-server.js";
+import { isolatedCache } from "./helpers/isolated-cache.js";
 
 /** ctx: what is each module's own (fixtures, index, php, skip, live, P). */
 export function defineCacheTextsRobots({ fixtures, index, php, skip, live, P }) {
   test("robots.txt is honoured: our group wins over *, longest rule wins, every redirect hop is checked", { skip }, async () => {
     const site = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "rules" } });
     const broken = await startPhpServer(live.pageDir, { router: join(fixtures, "router.php"), env: { FIXTURE_DIR: live.pageDir, ROBOTS: "500" } });
-    const isolated = mkdtempSync(join(tmpdir(), "laws-robots-"));
+    const iso = isolatedCache("laws-robots-");
+    const isolated = iso.dir;
     try {
       const law = (law_name, base, path) => ({ law_name, [P.urlField]: `${base}${path}` });
       const bundle = { [P.bundleKey]: [{ code: "XR", tld: "xr", name: "R", region: "europe", lawCount: 6, laws: [
@@ -21,8 +21,8 @@ export function defineCacheTextsRobots({ fixtures, index, php, skip, live, P }) 
         law("Via redirect", site.url, "/to-private"),
         law("Broken robots", broken.url, "/law.html"),
       ] }] };
-      writeFileSync(join(isolated, "index.json"), JSON.stringify(bundle));
-      const { stdout, status } = php(["--delay=0", "--timeout=5", "--allow-private-hosts"], { env: { LAWS_DATA_DIR: isolated } });
+      iso.writeIndex(bundle);
+      const { stdout, status } = php(["--delay=0", "--timeout=5", "--allow-private-hosts"], { env: iso.env });
       assert.equal(status, 0);
       assert.match(stdout, /\[ok\] xr\/open /); // "User-agent: *" says Disallow: /, but our own group applies
       assert.match(stdout, /\[skip\] xr\/secret {2}disallowed by robots\.txt/);
@@ -33,7 +33,7 @@ export function defineCacheTextsRobots({ fixtures, index, php, skip, live, P }) 
     } finally {
       await site.stop();
       await broken.stop();
-      rmSync(isolated, { recursive: true, force: true });
+      iso.remove();
     }
   });
 }

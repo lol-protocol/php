@@ -1,21 +1,21 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
-import { focused, newPage, shownCount } from "./browser.js";
+import { focused, newPage, shownCount, settle } from "./browser.js";
 import { app, skip, laws, TOTAL, url } from "./env.js";
 
 after(() => app.close());
 
 test("state is restored from the URL and junk parameters are ignored", { skip }, async () => {
   const { page, summary, problems } = await newPage(app.browser);
-  await page.goto(url("q=data&region=americas&year=2018-2024&in=name"), { waitUntil: "networkidle" });
+  await settle(page, url("q=data&region=americas&year=2018-2024&in=name"));
   assert.match(await summary(), new RegExp(`of ${TOTAL} laws`));
   assert.equal(await page.inputValue("#q"), "data");
   assert.ok(await page.locator('input[name="region"][value="americas"]').isChecked());
   assert.equal(await page.inputValue('[name="year-from"]'), "2018");
   assert.equal(await page.inputValue("#scope"), "name");
 
-  await page.goto(url("region=bogus&country=zz&year=abc"), { waitUntil: "networkidle" });
+  await settle(page, url("region=bogus&country=zz&year=abc"));
   assert.ok((await summary()).startsWith(`${TOTAL} of ${TOTAL}`), await summary());
   assert.deepEqual(problems, []);
   await page.context().close();
@@ -23,7 +23,7 @@ test("state is restored from the URL and junk parameters are ignored", { skip },
 
 test("comparison needs two countries; select-all and empty state behave", { skip }, async () => {
   const { page, summary, dialogs, problems } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   const boxes = page.locator('#lawsTableBody input[type="checkbox"]');
 
   await boxes.nth(0).check();
@@ -67,7 +67,7 @@ test("comparison needs two countries; select-all and empty state behave", { skip
 
 test("HTML typed into the search box stays inert", { skip }, async () => {
   const { page } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.fill("#q", '<img src=x onerror="window.__xss=1"> "unterminated');
   await page.waitForTimeout(300);
   assert.equal(await page.evaluate(() => window.__xss), undefined);
