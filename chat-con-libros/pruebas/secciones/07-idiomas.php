@@ -179,3 +179,14 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-libros.tsv") as $
 }
 comprobar("las $filasLibros preguntas de pruebas/datos/vectores-libros.tsv dan el mismo pasaje y puntaje", $filasLibros === 64, (string) $filasLibros);
 comprobar("las $filasSilencio filas «silencio» de pruebas/datos/vectores-libros.tsv: el chat calla o cita igual que en el archivo", $filasSilencio === 78, (string) $filasSilencio);
+
+echo "Palabras repetidas (se normalizan y se reducen a su raíz una sola vez)\n";
+foreach (Idioma::CODIGOS as $codigoMemo) {
+    $idiomaMemo = Idioma::cargar($codigoMemo);
+    $textoMemo = 'Árboles árbol Árboles ÁRBOL 林中的树木 木 the trees the TREES';
+    $primera = $idiomaMemo->formas($textoMemo);
+    $primeraT = $idiomaMemo->terminos($textoMemo);
+    comprobar("$codigoMemo: la segunda lectura del mismo texto da lo mismo que la primera", $idiomaMemo->formas($textoMemo) === $primera && $idiomaMemo->terminos($textoMemo) === $primeraT);
+}
+$formasEs = Idioma::cargar('es')->formas('Árbol árbol');
+comprobar('la forma escrita se conserva aunque la palabra se repita: «árbol» y su forma normalizada «arbol»', $formasEs === [['arbol', 'árbol'], ['arbol', 'árbol']], json_encode($formasEs) ?: '');
