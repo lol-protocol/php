@@ -10,6 +10,8 @@ use PhoneDirectory\Exception\DatabaseException;
  */
 trait BatchInserts
 {
+    use Transactions;
+
     /**
      * Insert one row and return the id the database gave it.
      *
@@ -31,11 +33,10 @@ trait BatchInserts
      */
     protected function insertManyWithTransaction(array $entities, string $sql, callable $typeGuard, callable $paramMapperFn): int
     {
-        $count = 0;
         $stmt = $this->connection()->prepare($sql);
-        $this->connection()->beginTransaction();
 
-        try {
+        return $this->inTransaction(function () use ($entities, $stmt, $typeGuard, $paramMapperFn): int {
+            $count = 0;
             foreach ($entities as $entity) {
                 if (!$typeGuard($entity)) {
                     continue;
@@ -43,17 +44,9 @@ trait BatchInserts
                 $stmt->execute($paramMapperFn($entity));
                 $count++;
             }
-            $this->connection()->commit();
-        } catch (\Throwable $e) {
-            try {
-                $this->connection()->rollBack();
-            } catch (\Throwable $rollbackError) {
-                // Log but do not suppress original error
-            }
-            throw new DatabaseException(sprintf(DatabaseConstants::ERROR_BATCH_INSERT_FAILED, $e->getMessage()), 0, $e);
-        }
 
-        return $count;
+            return $count;
+        }, DatabaseConstants::ERROR_BATCH_INSERT_FAILED);
     }
 
     /** @param string|false $id What PDO::lastInsertId() returned; false, '' and '0' all mean "no id". */
