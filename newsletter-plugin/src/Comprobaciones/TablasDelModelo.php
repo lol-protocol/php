@@ -37,7 +37,12 @@ final class TablasDelModelo implements Comprobacion
                 '`%s` está en docs/02, §3 pero no tiene plazo en docs/01, §10',
                 '`%s` tiene plazo en docs/01, §10 pero no está en docs/02, §3',
             ),
-            ...Diferencias::faltantes($tablas, $modelo->tablasEnRegistro(), '`%s` está en docs/02, §3 pero no aparece en el registro de docs/06, §1'),
+            ...Diferencias::entre(
+                $tablas,
+                $modelo->tablasEnRegistro(),
+                '`%s` está en docs/02, §3 pero no aparece en el registro de docs/06, §1',
+                '`%s` está en el registro de docs/06, §1 pero no está en docs/02, §3',
+            ),
         ]);
     }
 }

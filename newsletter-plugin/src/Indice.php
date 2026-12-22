@@ -17,7 +17,7 @@ final class Indice
     /** @return list<int> */
     public function filasDe00(): array
     {
-        return array_keys(Tabla::filasNumeradas($this->docs->texto(Rutas::D00)));
+        return Tabla::numerosDeFila($this->docs->texto(Rutas::D00));
     }
 
     /** @return list<int> */
@@ -71,6 +71,17 @@ final class Indice
             'punto' => $this->puntos(),
             'pregunta' => $this->preguntas(),
         ];
+    }
+
+    /**
+     * Las filas que se pueden citar en cada documento con tabla numerada. La de docs/06 sigue la numeración de
+     * `CUMPLIMIENTO-LEY-21719.md` y se salta las que no tocan al newsletter: ahí vale cualquiera hasta la última.
+     * @return array<string,list<int>> número del documento => filas
+     */
+    public function filasPorDocumento(): array
+    {
+        $ultima = max([0, ...Tabla::numerosDeFila($this->docs->texto(Rutas::D06))]);
+        return ['00' => $this->filasDe00(), '06' => $ultima === 0 ? [] : range(1, $ultima)];
     }
 
     /** @return list<int> */

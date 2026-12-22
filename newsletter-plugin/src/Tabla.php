@@ -21,6 +21,15 @@ final class Tabla
     }
 
     /**
+     * El número de cada fila numerada, en orden y sin quitar los repetidos (así se nota una fila duplicada).
+     * @return list<int>
+     */
+    public static function numerosDeFila(string $texto): array
+    {
+        return array_map(static fn (array $c): int => (int) $c[0], Markdown::coincidencias('/^\| (\d+) \|/m', $texto, 1));
+    }
+
+    /**
      * Las celdas de una fila, sin los bordes.
      * @return list<string>
      */

@@ -24,8 +24,10 @@ function prueba(string $nombre, bool $condicion): void
     }
 }
 
-/** Documentos mínimos y coherentes; cada prueba rompe una cosa. */
-/** @param array<string,string> $cambios documentos que reemplazan a los de ejemplo */
+/**
+ * Documentos mínimos y coherentes; cada prueba rompe una cosa.
+ * @param array<string,string> $cambios documentos que reemplazan a los de ejemplo
+ */
 function base(array $cambios = []): Documentos
 {
     $textos = [
