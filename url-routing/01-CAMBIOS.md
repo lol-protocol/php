@@ -126,3 +126,8 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `PrivacidadTest` (260) → cuatro, sobre `PruebaDePrivacidadSql` (el entorno limpio y los alias inválidos); `PrivacidadNacimientoOcultoTest` (255) → tres, sobre `PruebaDeNacimientoOculto`. Se quitaron sus dos separadores `// ---`: ahora son los nombres de las clases.
 - ♻️ `CopiasCliTest` (254) → tres, sobre `PruebaDeCopiasCli`. `ComandoDePrueba::ejecutarComando()` pasa a `protected`.
 - 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧱 Las pruebas más largas, por tema (ronda 15)
+- ♻️ `ResponseHeadersTest` (216) → tres, sobre `PruebaDeCabecerasDeRespuesta` (la huella de una respuesta); `SolicitudesPanelTest` (214) → tres, sobre `PruebaDelPanelDeSolicitudes`; `DatabaseTest` (209) → tres.
+- ♻️ `SolicitudRepositoryTest` (209) → tres, sobre `PruebaDeSolicitudRepository`; `EntregaRepositoryTest` (208) → tres, sobre `PruebaDeEntregaRepository`.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
