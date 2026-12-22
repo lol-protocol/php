@@ -5,25 +5,15 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy\Retiro;
 
 use App\Repositories\Genealogy\RetiroRepository;
-use App\Support\Web\ErrorPage;
 use App\Support\Nucleo\Textos;
 
 /**
- * The answer of too many requests and the errors of the form.
+ * The errors of the form (the 429 is ConLimites').
  *
  * Part of App\Controllers\Genealogy\RetiroController (its constants and state): it only holds the methods.
  */
 trait Avisos
 {
-    /** A 429 with the reason in a sentence and when to try again, for a visitor who sent too many pedidos. */
-    private function demasiados(string $mensaje, int $segundos): string
-    {
-        http_response_code(429);
-        header('Retry-After: ' . max(1, $segundos));
-
-        return ErrorPage::page(429, Textos::t('error.429_pedidos'), htmlspecialchars($mensaje));
-    }
-
     /**
      * @param array{motivo: string, detalle: string, contacto: string} $valores
      * @return array<string, string> field => message

@@ -121,19 +121,4 @@ final class Privacidad
     {
         return $this->umbral;
     }
-
-    private static function alias(string $alias): void
-    {
-        if (preg_match('/^[a-z][a-z0-9_]*$/i', $alias) !== 1) {
-            throw new \InvalidArgumentException("Alias SQL inválido: {$alias}");
-        }
-    }
-
-    /** A value that gets interpolated into SQL must be a plain word: it comes from a caller, never from a request. */
-    private static function palabra(string $valor, string $que): void
-    {
-        if (preg_match('/^[a-z][a-z0-9_]*$/', $valor) !== 1) {
-            throw new \InvalidArgumentException("Valor SQL inválido para {$que}: {$valor}");
-        }
-    }
 }

@@ -9,7 +9,7 @@ use App\Repositories\Genealogy\Retiro\Decisiones;
 use App\Repositories\Genealogy\Retiro\Listados;
 use App\Repositories\Genealogy\Retiro\Mantenimiento;
 use App\Repositories\Repository;
-use App\Support\Nucleo\Tiempo;
+use App\Support\Datos\Identificador;
 
 /**
  * Pedidos de retiro (/r/{id}/) and what the owner decided about each one (/0/3/). A page with a
@@ -62,6 +62,9 @@ final class RetiroRepository extends Repository
     /** SQL: true when the $tipo row whose id is $columna is withheld (for WHERE clauses; $tipo is a TABLAS key). */
     public static function sqlRetirado(string $tipo, string $columna): string
     {
+        Identificador::palabra($tipo, 'tipo de recurso');
+        Identificador::columna($columna);
+
         return "EXISTS (SELECT 1 FROM pedidos_retiro rr WHERE rr.tipo = '{$tipo}' AND rr.recurso_id = {$columna}"
             . ' AND rr.estado IN ' . self::QUE_OCULTAN . ')';
     }

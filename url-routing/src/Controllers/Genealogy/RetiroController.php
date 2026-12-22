@@ -11,8 +11,6 @@ use App\Support\Dominio\FiltroPedidos;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Textos;
-use App\Support\Seguridad\RateLimiter;
-use App\Support\Web\ErrorPage;
 
 /**
  * /r/{id}/ — anyone, with an account or without one, can ask for a page to be withdrawn: the
@@ -27,7 +25,7 @@ class RetiroController extends BaseController
 
     private const MAX_DETALLE = 2000;
     private const MAX_CONTACTO = 254;
-    /** A pedido a visitor may send per hour (RETIRO_MAX_POR_HORA). One hour is RateLimiter::VENTANA_MAXIMA, the longest window it remembers. */
+    /** A pedido a visitor may send per hour (RETIRO_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA, the longest window it remembers. */
     private const MAX_POR_HORA = 3;
     /** Pedidos waiting on one page before it stops taking more (RETIRO_MAX_PENDIENTES). */
     private const MAX_PENDIENTES = 10;
@@ -78,12 +76,13 @@ class RetiroController extends BaseController
             return view('genealogy/retiro/pedir', ['errores' => $errores, 'valores' => $valores] + $datos);
         }
 
-        $limitador = RateLimiter::getInstance();
-        if (!$limitador->isAllowed('retiro:' . $limitador->getClientIp(), Config::getInt('RETIRO_MAX_POR_HORA', self::MAX_POR_HORA), RateLimiter::VENTANA_MAXIMA)) {
-            return $this->demasiados(Textos::t('retiro.limite.hora'), $limitador->retryAfter());
+        $titulo429 = Textos::t('error.429_pedidos');
+        $sinCupo = $this->sinCupoPorHora('retiro', 'RETIRO_MAX_POR_HORA', self::MAX_POR_HORA, Textos::t('retiro.limite.hora'), $titulo429);
+        if ($sinCupo !== null) {
+            return $sinCupo;
         }
         if ($repo->pendientesDe($tipo, (int)$id) >= Config::getInt('RETIRO_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
-            return $this->demasiados(Textos::t('retiro.limite.pagina'), 3600);
+            return $this->demasiados(Textos::t('retiro.limite.pagina'), 3600, $titulo429);
         }
 
         $numero = $repo->crear($tipo, (int)$id, $valores['motivo'], $valores['detalle'], $valores['contacto'], FiltroPedidos::marcas($valores['detalle']));

@@ -5,24 +5,14 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy\Solicitud;
 
 use App\Repositories\Genealogy\SolicitudRepository;
-use App\Support\Web\ErrorPage;
 
 /**
- * The answer of too many requests and the errors of the form.
+ * The errors of the form (the 429 is ConLimites').
  *
  * Part of App\Controllers\Genealogy\SolicitudController (its constants and state): it only holds the methods.
  */
 trait Avisos
 {
-    /** A 429 with the reason in a sentence and when to try again, for a visitor who sent too many solicitudes. */
-    private function demasiados(string $mensaje, int $segundos): string
-    {
-        http_response_code(429);
-        header('Retry-After: ' . max(1, $segundos));
-
-        return ErrorPage::page(429, 'Demasiadas solicitudes', htmlspecialchars($mensaje));
-    }
-
     /**
      * @param array{derecho: string, detalle: string, contacto: string} $valores
      * @return array<string, string> field => message

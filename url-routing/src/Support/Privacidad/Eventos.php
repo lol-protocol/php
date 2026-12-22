@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support\Privacidad;
 
+use App\Support\Datos\Identificador;
+
 /**
  * What a persona's summary shows of her own birth and death, and how a visible persona's event is cut down to its year.
  *
@@ -18,7 +20,7 @@ trait Eventos
      */
     public function siVisible(string $expresion, string $alias = 'p'): string
     {
-        self::alias($alias);
+        Identificador::alias($alias);
 
         return $this->ocultaVivas
             ? "CASE WHEN {$alias}.oculta THEN NULL ELSE ({$expresion}) END"
@@ -38,8 +40,8 @@ trait Eventos
      */
     public function sqlEventoDe(string $alias, string $tipo, string $campo): string
     {
-        self::alias($alias);
-        self::palabra($tipo, 'tipo de suceso');
+        Identificador::alias($alias);
+        Identificador::palabra($tipo, 'tipo de suceso');
         [$valor, $unir] = match ($campo) {
             'fecha' => [$this->fechaVisible('s'), ''],
             'lugar_ruta' => [$this->soloSiVisible('s', 's.lugar_ruta'), ''],

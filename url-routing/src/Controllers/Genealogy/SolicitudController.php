@@ -10,8 +10,6 @@ use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
-use App\Support\Seguridad\RateLimiter;
-use App\Support\Web\ErrorPage;
 
 /**
  * /s/{id}/ — anyone, with an account or without one, can ask what the site holds about a persona, to correct it or to
@@ -28,7 +26,7 @@ class SolicitudController extends BaseController
 
     private const MAX_DETALLE = 2000;
     private const MAX_CONTACTO = 254;
-    /** A solicitud a visitor may send per hour (SOLICITUD_MAX_POR_HORA). One hour is RateLimiter::VENTANA_MAXIMA. */
+    /** A solicitud a visitor may send per hour (SOLICITUD_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA. */
     private const MAX_POR_HORA = 3;
     /** Solicitudes waiting about one persona before it stops taking more (SOLICITUD_MAX_PENDIENTES). */
     private const MAX_PENDIENTES = 5;
@@ -79,9 +77,9 @@ class SolicitudController extends BaseController
             return view('genealogy/solicitud/pedir', ['errores' => $errores, 'valores' => $valores] + $datos);
         }
 
-        $limitador = RateLimiter::getInstance();
-        if (!$limitador->isAllowed('solicitud:' . $limitador->getClientIp(), Config::getInt('SOLICITUD_MAX_POR_HORA', self::MAX_POR_HORA), RateLimiter::VENTANA_MAXIMA)) {
-            return $this->demasiados('Enviaste varias solicitudes seguidas. Vuelve a intentarlo más tarde.', $limitador->retryAfter());
+        $sinCupo = $this->sinCupoPorHora('solicitud', 'SOLICITUD_MAX_POR_HORA', self::MAX_POR_HORA, 'Enviaste varias solicitudes seguidas. Vuelve a intentarlo más tarde.');
+        if ($sinCupo !== null) {
+            return $sinCupo;
         }
         if ($repo->pendientesDe((int)$id) >= Config::getInt('SOLICITUD_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
             return $this->demasiados('Ya hay varias solicitudes sobre esta persona esperando a que una persona las revise.', 3600);
