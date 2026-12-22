@@ -48,20 +48,24 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
 
 - [`catalogo.json`](catalogo.json): la fuente de verdad. Lo que está aquí es lo que existe en el panel.
 - [`FUNCIONES.md`](FUNCIONES.md): listado generado desde el catálogo. No se edita a mano.
-- `src/Interruptores.php`: la clase. Lee el estado, enciende y apaga, y aplica las reglas.
-- `src/Excepciones.php`: `UnknownInterruptor` (la ref no existe) y `DependenciaRota` (el cambio dejaría algo roto).
-- `src/Usuarios.php`: usuarios del panel, con contraseña hasheada, rol y bloqueo tras fallos.
-- `src/Escenas.php` y `escenas.json`: conjuntos de cambios con nombre y su «deshacer».
-- `src/Programados.php`: cambios a una hora dada.
-- `src/RegistroJsonl.php`: los registros de cambios y de accesos (una línea JSON por evento; se apartan al pasar de 5 MB).
-- `src/Ip.php`: enmascara la IP antes de guardarla.
-- `src/Archivos.php`: lo que comparten los archivos de `var/`: crear la carpeta, escribir de forma atómica, leer el JSON, limpiar los textos del registro y trabajar con el archivo bloqueado.
-- `panel/index.php`: el panel interno.
+- `src/`: todo el código, **plano** (un archivo por módulo, de unas 100 líneas como máximo). Quien use la librería solo carga `src/Interruptores.php`, que trae sus módulos; copiar `src/*.php` basta (así lo hacen las pruebas de los consumidores).
+  - `Interruptores.php` es la clase y reúne, como traits, sus partes: `InterruptoresCatalogo` (qué existe), `InterruptoresRefs` (leer una ref), `InterruptoresEstado` (leer y escribir `estado.json`), `InterruptoresDependencias` y `InterruptoresValidacion` (qué impide un cambio), `InterruptoresCambios` (`cambiar()` y `aplicar()`) e `InterruptoresRegistro` (el historial). `CargadorCatalogo` y `NormalizadorFuncion` leen y comprueban `catalogo.json`.
+  - `Excepciones.php`: `UnknownInterruptor` (la ref no existe) y `DependenciaRota` (el cambio dejaría algo roto).
+  - `Usuarios.php`: usuarios del panel (contraseña hasheada, rol, bloqueo tras fallos), con `UsuariosAcceso`, `UsuariosAdministracion`, `UsuariosValidacion` e `Intentos`.
+  - `Escenas.php` y `escenas.json`: conjuntos de cambios con nombre y su «deshacer» (`CargadorEscenas`, `EscenasUltima`).
+  - `Programados.php`: cambios a una hora dada (`ProgramadosArchivo`, `ProgramadosEjecucion`, `AccionProgramada`).
+  - `RegistroJsonl.php` y `LectorJsonl.php`: los registros de cambios y de accesos (una línea JSON por evento; se apartan al pasar de 5 MB) y su lectura desde el final.
+  - `Ip.php`: enmascara la IP antes de guardarla.
+  - `Archivos.php`: lo que comparten los archivos de `var/`: dónde está (`carpetaVar()`), crear la carpeta, escribir de forma atómica, leer el JSON, limpiar los textos del registro y trabajar con el archivo bloqueado. `ConReloj` es la hora que las pruebas pueden fijar.
+  - `GeneradorFunciones.php` y `TablasMarkdown.php`: lo que escribe `FUNCIONES.md`.
+  - `todo.php`: carga todo de una vez (para el panel, `bin/` y las pruebas).
+  - `panel/`: el código del panel (acciones, sesión y una vista por sección). Está fuera de `panel/` a propósito: el servidor web solo sirve esa carpeta.
+- `panel/index.php`: el panel interno; solo arranca `src/panel/`.
 - `bin/generar.php`: genera `FUNCIONES.md`.
 - `bin/estado.php`: vuelca el estado efectivo en JSON para aplicaciones que no son PHP. El contrato para quien lo consume está en [`CONTRATO.md`](CONTRATO.md).
 - `bin/usuarios.php`: alta, baja, cambio de rol y de clave.
 - `bin/programados.php`: agendar, listar, cancelar y `ejecutar` (el del cron).
-- `pruebas/ejecutar.php` y `pruebas/panel.php`: las pruebas.
+- `pruebas/ejecutar.php` y `pruebas/panel.php`: las pruebas; cada tema está en `pruebas/casos/` y `pruebas/panel/`.
 - `phpstan.neon.dist`: PHPStan nivel 6 sobre `src`, `bin` y `panel` (lo corre la CI).
 - `00-CONTEXTO_IA.md`, `02-PENDIENTES.md` y `01-CAMBIOS.md`: el contexto para otra IA, lo que queda por hacer y el registro de los pulidos.
 - `var/`: estado (`estado.json`), registros (`cambios.jsonl` y `accesos.jsonl`), usuarios, la última escena y los cambios programados. Fuera de git.
