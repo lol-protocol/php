@@ -1,27 +1,8 @@
 """datos/vectores.json: los casos que prueban los ports a PHP y a JS contra consultas.py."""
 import consultas
-from textos import huella
+import vectores_catalogos
 
 SEXOS_DE_PRUEBA = ("T", "F", "M")
-
-
-def _causa_moderna(historicas):
-    # Cada término como está, en mayúsculas, y unos casos con tildes, ß y vocales árabes.
-    entradas = [(f["termino"], f["idioma"]) for f in historicas]
-    entradas += [(f["termino"].upper(), f["idioma"]) for f in historicas]
-    entradas += [("APOPLEJÍA", "spa"), ("apoplejia", "spa"), ("  Cólera   morbo ", "spa"), ("Schlagfluß", "deu"),
-                 ("سُلّ", "ara"), ("mal de ojo", "spa"), ("tisis", "eng"), ("", "spa")]
-    return [[termino, idioma, [[r["causa_id"], r["confianza"], r["cie10"]] for r in consultas.causa_moderna(termino, idioma)]]
-            for termino, idioma in dict.fromkeys(entradas)]
-
-
-def _epidemias_en():
-    anios = [1, 541, 600, 1000, 1348, 1485, 1520, 1600, 1650, 1665, 1700, 1721, 1750, 1793, 1832, 1849, 1870,
-             1886, 1889, 1900, 1916, 1918, 1950, 1957, 1968, 2000]
-    return [[anio, region, pais, [e["id"] for e in consultas.epidemias_en(anio, region, pais)]]
-            for anio in anios
-            for region in (None, "Europa", "América", "Asia")
-            for pais in (None, "CL", "GB", "IT", "IE")]
 
 
 def _esperanza():
@@ -56,13 +37,6 @@ def _inglaterra(datos):
     }
 
 
-def _huellas(historicas):
-    def con_huella(termino, idioma, causa_id, confianza):
-        return [termino, idioma, causa_id, confianza, huella(termino, idioma, causa_id, confianza)]
-    return ([con_huella(f["termino"], f["idioma"], f["causa_id"], f["confianza"]) for f in historicas[::25]]
-            + [con_huella("", "", "", ""), con_huella("Schlagfluß", "deu", "ictus", "alta")])
-
-
 def _plausibilidad():
     plausibilidad = []
     for codigo in ("SE", "CL", "ES", "NG", "JP", "GB", "R:Europa", "ZZ"):
@@ -91,10 +65,10 @@ def vectores(datos):
     historicas = datos["causas_historicas"]
     paises = sorted(p["codigo"] for p in datos["paises"])
     return {
-        "huellas": _huellas(historicas),
+        "huellas": vectores_catalogos.huellas(historicas),
         "plausibilidad": _plausibilidad(),
-        "causa_moderna": _causa_moderna(historicas),
-        "epidemias_en": _epidemias_en(),
+        "causa_moderna": vectores_catalogos.causa_moderna(historicas),
+        "epidemias_en": vectores_catalogos.epidemias_en(),
         "region_de": [[c, consultas.region_de(c)] for c in paises + ["ZZ", "gb", ""]],
         "hitos_de": [[c, [[h["tipo"], int(h["desde"])] for h in consultas.hitos_de(c)]] for c in ("CL", "FR", "GB", "ES", "ZZ")],
         "esperanza": _esperanza(),

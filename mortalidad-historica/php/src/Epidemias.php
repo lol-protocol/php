@@ -4,77 +4,19 @@ declare(strict_types=1);
 
 namespace MortalidadHistorica;
 
-require_once __DIR__ . '/Tablas.php';
-
 use InvalidArgumentException;
 
+require_once __DIR__ . '/Tablas.php';
+
 /**
- * Causas de defunción, regiones, epidemias y registro civil: lo que hay detrás de las consultas de catálogo de Mortalidad.
+ * Las regiones, las epidemias y los hitos del registro civil (consultas_causas.py).
  */
-final class Catalogos
+final class Epidemias
 {
-    public const IDIOMAS = [
-        'spa', 'eng', 'por', 'fra', 'ita', 'deu', 'lat', 'nld', 'swe', 'dan',
-        'pol', 'rus', 'ukr', 'ces', 'ell', 'tur', 'ara', 'heb', 'zho', 'jpn',
-    ];
-
     public const REGIONES = ['África', 'América', 'Asia', 'Europa', 'Oceanía'];
-
-    private const ORDEN_CONFIANZA = ['alta' => 0, 'media' => 1, 'baja' => 2];
 
     public function __construct(private readonly Tablas $tablas)
     {
-    }
-
-    /**
-     * Forma para comparar términos: sin tildes ni diacríticos, en minúsculas y con espacios simples. Es la
-     * misma que `normalizar` de textos.py.
-     */
-    public static function normalizar(string $texto): string
-    {
-        $plegado = mb_convert_case($texto, MB_CASE_FOLD, 'UTF-8');
-        $descompuesto = \Normalizer::normalize($plegado, \Normalizer::FORM_D);
-        if ($descompuesto === false) {
-            throw new InvalidArgumentException('El texto no es UTF-8 válido.');
-        }
-        $sinMarcas = preg_replace('/\p{Mn}/u', '', $descompuesto);
-        $compuesto = \Normalizer::normalize($sinMarcas ?? '', \Normalizer::FORM_C);
-        $palabras = preg_split('/\s+/u', (string) $compuesto, -1, PREG_SPLIT_NO_EMPTY);
-
-        return implode(' ', $palabras === false ? [] : $palabras);
-    }
-
-    /**
-     * Ver Mortalidad::causaModerna().
-     *
-     * @return list<array{causa_id: string, nombre: string, cie10: list<string>, confianza: string, nota: string}>
-     */
-    public function causaModerna(string $termino, string $idioma): array
-    {
-        if (!in_array($idioma, self::IDIOMAS, true)) {
-            throw new InvalidArgumentException("idioma «{$idioma}»: debe ser un código ISO 639-3 de " . implode(', ', self::IDIOMAS));
-        }
-        $modernas = [];
-        foreach ($this->tablas->filas('causas_modernas') as $c) {
-            $modernas[$c['id']] = $c;
-        }
-        $clave = self::normalizar($termino);
-        $encontradas = [];
-        foreach ($this->tablas->filas('causas_historicas') as $f) {
-            if ($f['idioma'] === $idioma && self::normalizar($f['termino']) === $clave) {
-                $m = $modernas[$f['causa_id']];
-                $encontradas[] = [
-                    'causa_id' => $f['causa_id'],
-                    'nombre' => $m['nombre_spa'],
-                    'cie10' => explode(';', $m['cie10']),
-                    'confianza' => $f['confianza'],
-                    'nota' => $f['nota'],
-                ];
-            }
-        }
-        usort($encontradas, fn (array $a, array $b): int => [self::ORDEN_CONFIANZA[$a['confianza']], $a['nombre']] <=> [self::ORDEN_CONFIANZA[$b['confianza']], $b['nombre']]);
-
-        return $encontradas;
     }
 
     /** Ver Mortalidad::regionDe(). */
