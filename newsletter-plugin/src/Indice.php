@@ -20,6 +20,12 @@ final class Indice
         return Tabla::numerosDeFila($this->docs->texto(Rutas::D00));
     }
 
+    /** @return list<int> con saltos a propósito: ver `filasPorDocumento()` */
+    public function filasDe06(): array
+    {
+        return Tabla::numerosDeFila($this->docs->texto(Rutas::D06));
+    }
+
     /** @return list<int> */
     public function decisiones(): array
     {
@@ -80,7 +86,7 @@ final class Indice
      */
     public function filasPorDocumento(): array
     {
-        $ultima = max([0, ...Tabla::numerosDeFila($this->docs->texto(Rutas::D06))]);
+        $ultima = max([0, ...$this->filasDe06()]);
         return ['00' => $this->filasDe00(), '06' => $ultima === 0 ? [] : range(1, $ultima)];
     }
 
