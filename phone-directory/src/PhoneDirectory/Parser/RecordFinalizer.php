@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Parser;
 
+use PhoneDirectory\Utf8;
 use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 
@@ -33,7 +34,7 @@ final class RecordFinalizer
     {
         $name = trim((string) ($data['name'] ?? ''));
 
-        return $name !== '' && (preg_match('/\p{L}/u', $name) === 1 || !mb_check_encoding($name, 'UTF-8'))
+        return $name !== '' && (preg_match('/\p{L}/u', $name) === 1 || !Utf8::valid($name))
             && trim((string) ($data['street'] ?? '')) !== '';
     }
 
@@ -49,7 +50,7 @@ final class RecordFinalizer
         }
 
         // Rejected here so one badly-encoded line becomes a parse error instead of aborting a whole batch insert.
-        if (!self::isValidUtf8($data)) {
+        if (!Utf8::allValid($data)) {
             return ['error' => self::error($data, $line, $language, 'Invalid UTF-8 encoding')];
         }
 
@@ -102,18 +103,6 @@ final class RecordFinalizer
         }
 
         return $this->businessTypes->ofName($data['name'] ?? '', $language) !== null;
-    }
-
-    /** @param array<string, string|null> $data */
-    private static function isValidUtf8(array $data): bool
-    {
-        foreach ($data as $value) {
-            if (is_string($value) && !mb_check_encoding($value, 'UTF-8')) {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     /**

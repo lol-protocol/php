@@ -34,7 +34,7 @@ final class GivenNames
      */
     public static function appearsIn(string $text): bool
     {
-        if (!mb_check_encoding($text, 'UTF-8')) {
+        if (!Utf8::valid($text)) {
             return false;
         }
 
