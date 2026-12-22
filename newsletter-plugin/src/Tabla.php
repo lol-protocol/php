@@ -33,7 +33,7 @@ final class Tabla
     public static function ultimaCelda(string $fila): string
     {
         $celdas = self::celdas($fila);
-        return end($celdas);
+        return $celdas[count($celdas) - 1];
     }
 
     /**
