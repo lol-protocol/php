@@ -12,5 +12,7 @@ foreach (glob(__DIR__ . '/casos/*.php') ?: [] as $caso) {
     require $caso;
 }
 
+$total = Contador::$total;
+$fallos = Contador::$fallos;
 echo $fallos === 0 ? "$total pruebas, todas bien.\n" : "$fallos de $total pruebas fallaron.\n";
 exit($fallos === 0 ? 0 : 1);

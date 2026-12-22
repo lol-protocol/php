@@ -1,11 +1,11 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
-00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `interruptores/`	39	32	Markdown			no	no	🤖	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido	24	20	Markdown			no	no	🧽✅➖🧪🔍	n/a	📄🔣
+00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `interruptores/`	40	33	Markdown			no	no	🤖	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido	36	30	Markdown			no	no	🧽✅➖🧪🔍🧹➕	n/a	📄🔣
 02-PENDIENTES.md	📌 Pendientes de `interruptores/`	15	12	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
 CONTRATO.md	Contrato para quien consume los interruptores	45	32	Markdown			no	no		n/a	📄
 FUNCIONES.md	Listado de funciones por plataforma	951	699	Markdown			no	no		n/a	📄
-README.md	Interruptores	172	126	Markdown			no	no		n/a	📄
-bin/estado.php	Vuelca el estado efectivo de todos los interruptores en JSON, para que una aplicación en cualquier lenguaje lo lea	50	38	PHP		100	sí	no		sí	💬🧪
+README.md	Interruptores	173	127	Markdown			no	no		n/a	📄
+bin/estado.php	Vuelca el estado efectivo de todos los interruptores en JSON, para que una aplicación en cualquier lenguaje lo lea	51	39	PHP		100	sí	no		sí	💬🧪
 bin/generar.php	Genera FUNCIONES.md desde catalogo.json.	119	95	PHP		100	sí	no		sí	💬🧪
 bin/programados.php	Cambios programados de interruptores (las horas son UTC).	93	71	PHP		100	sí	no		sí	💬🧪
 bin/registro.php	Muestra los últimos registros del panel, sin abrirlo.	37	25	PHP		90	sí	no		sí	💬🧪📏
@@ -14,13 +14,14 @@ catalogo.json		2393	2393	JSON			no	no		n/a	📄
 escenas.json		73	73	JSON			no	no		n/a	📄
 panel/index.php	Panel interno de interruptores. NO se publica: ver interruptores/README.md.	470	409	PHP		80	sí	no		sí	💬🧪📏
 phpstan.neon.dist		7	7	Otro			no	no		n/a	📄
-pruebas/ejecutar.php	Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php	606	490	PHP		80	sí	no		es prueba	💬🧪📏
+pruebas/ejecutar.php	Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php	644	525	PHP		80	sí	no		es prueba	💬🧪📏
 pruebas/panel.php	Prueba en vivo del panel: arranca `php -S` sobre panel/ con una carpeta de datos temporal	300	235	PHP		80	sí	no		es prueba	💬🧪📏
-src/Escenas.php	Escenas: conjuntos de cambios con nombre (mantenimiento, apagado de emergencia, campaña…), definidos en escenas.json.	185	130	PHP		80	sí	no		sí	💬🧪📏
+src/Archivos.php	Lo que comparten todos los archivos de var/: crear la carpeta, escribir de forma atómica y trabajar con el archivo	90	58	PHP		100	sí	no		sí	💬🧪
+src/Escenas.php	Escenas: conjuntos de cambios con nombre (mantenimiento, apagado de emergencia, campaña…), definidos en escenas.json.	179	123	PHP		80	sí	no		sí	💬🧪📏
 src/Excepciones.php	El id pedido no existe en catalogo.json.	15	8	PHP		65	sí	no		no	💬📏
-src/Interruptores.php	(auto) define Interruptores	632	460	PHP		80	sí	no		sí	💬🧪📏
+src/Interruptores.php	(auto) define Interruptores	587	426	PHP		80	sí	no		sí	💬🧪📏
 src/Ip.php	Dirección IP guardada de forma parcial: lo que sirve para auditar sin	31	20	PHP		65	sí	no		no	💬📏
-src/Programados.php	Cambios programados: encender o apagar una función, o aplicar una escena, a una hora dada (UTC).	203	151	PHP		80	sí	no		sí	💬🧪📏
-src/RegistroJsonl.php	Registro de eventos en JSON Lines: una línea por evento, sólo se añade.	120	93	PHP		100	sí	no		sí	💬🧪
-src/Usuarios.php	Usuarios del panel: contraseña hasheada y un rol.	300	221	PHP		80	sí	no		sí	💬🧪📏
+src/Programados.php	Cambios programados: encender o apagar una función, o aplicar una escena, a una hora dada (UTC).	178	125	PHP		80	sí	no		sí	💬🧪📏
+src/RegistroJsonl.php	Registro de eventos en JSON Lines: una línea por evento, sólo se añade.	107	80	PHP		100	sí	no		sí	💬🧪
+src/Usuarios.php	Usuarios del panel: contraseña hasheada y un rol.	275	195	PHP		80	sí	no		sí	💬🧪📏
 var/.gitignore		2	2	Otro			no	no		n/a	📄

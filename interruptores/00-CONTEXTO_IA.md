@@ -15,6 +15,7 @@ Interruptores de función (feature flags) con opciones y dependencias, para dos 
 - `src/Programados.php`: cambios a una hora (UTC); los ejecuta `bin/programados.php ejecutar`, desde un cron.
 - `src/Usuarios.php`: usuarios del panel (`password_hash`, roles lector y editor, bloqueo tras 5 fallos en 15 minutos).
 - `src/RegistroJsonl.php` y `src/Ip.php`: registros de cambios y de accesos (rotan a los 5 MB) y enmascarado de la IP.
+- `src/Archivos.php`: carpeta, escritura atómica y bloqueo de los archivos de `var/`; las demás clases lo usan en vez de repetirlo.
 - `panel/index.php`: el panel (CSP sin scripts, CSRF, sesión que caduca).
 - `bin/estado.php` vuelca el estado efectivo en JSON para aplicaciones que no son PHP (ver `CONTRATO.md`).
 

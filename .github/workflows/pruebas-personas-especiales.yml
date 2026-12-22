@@ -43,7 +43,7 @@ jobs:
       matrix:
         php-version: ['8.1', '8.2', '8.3', '8.4']
 
-    # RegistroPdoTest corre contra PostgreSQL de verdad (TEST_PG_DSN); sin él se omitiría.
+    # Las RegistroPdo*Test corren contra PostgreSQL de verdad (TEST_PG_DSN); sin él se omitiría.
     services:
       postgres:
         image: postgres:16

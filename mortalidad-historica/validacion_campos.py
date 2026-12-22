@@ -1,6 +1,6 @@
 """Reglas de la validación por campo, comunes a varios CSV: valores permitidos, repetidos, nombres, años, estado y fuente."""
 from comun import ESTADOS, RE_ID
-from validacion_base import _entero
+from validacion_base import _entero, _numero
 
 
 def _uno_de(nombre, i, error, campo, valor, permitidos, femenino=False):
@@ -9,6 +9,16 @@ def _uno_de(nombre, i, error, campo, valor, permitidos, femenino=False):
         return True
     error(nombre, i, f"{campo} «{valor}»: debe ser {'una' if femenino else 'uno'} de {permitidos}")
     return False
+
+
+def _numero_entre(nombre, i, error, mensaje, valor, minimo, maximo, exclusivo=False):
+    """El número de `valor` si está entre `minimo` y `maximo` (sin los extremos si `exclusivo`); si no, anota `mensaje` y
+    devuelve None. Un texto que no es número, o que es NaN, tampoco sirve."""
+    n = _numero(valor)
+    if n is not None and n == n and (minimo < n < maximo if exclusivo else minimo <= n <= maximo):
+        return n
+    error(nombre, i, mensaje)
+    return None
 
 
 def _sin_repetir(nombre, i, error, descripcion, vistos, clave):
