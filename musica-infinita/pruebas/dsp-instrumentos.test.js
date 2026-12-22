@@ -48,3 +48,10 @@ test('hay una receta por cada instrumento percutido y las notas graves duran má
   assert.equal(PRERENDER.size, 10);
   assert.ok(renderizar('piano', 36, SR).length > renderizar('piano', 96, SR).length);
 });
+
+test('un nombre que no es una receta suena como el tono simple, aunque se llame como algo de Object', () => {
+  const simple = renderizar('desconocido', 60, SR);
+  for (const nombre of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+    assert.deepEqual(renderizar(nombre, 60, SR), simple, nombre);
+  }
+});
