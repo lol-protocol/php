@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Texto\Fuentes;
 
+use PortadasSvg\Apoyo\ArchivoJson;
+
 /** Lee los archivos de contornos extra: letras sueltas (`.json`), paquetes (`.json.gz`) y palabras compuestas (`.formas.json`). */
 final class LectorDeContornos
 {
@@ -14,8 +16,8 @@ final class LectorDeContornos
      */
     public static function letras(string $archivo): array
     {
-        $datos = json_decode((string) file_get_contents($archivo), true, 4);
-        if (!is_array($datos)) {
+        $datos = ArchivoJson::leer($archivo, 4);
+        if ($datos === null) {
             throw new \RuntimeException("$archivo no es un JSON de letras. Se genera con herramientas/glifos-extra.py.");
         }
 
@@ -29,9 +31,8 @@ final class LectorDeContornos
      */
     public static function paquete(string $archivo): array
     {
-        $json = gzdecode((string) file_get_contents($archivo));
-        $datos = $json === false ? null : json_decode($json, true, 4);
-        if (!is_array($datos)) {
+        $datos = ArchivoJson::leer($archivo, 4, true);
+        if ($datos === null) {
             throw new \RuntimeException("$archivo no es un paquete de letras. Se genera con herramientas/paquete-cjk.py.");
         }
 
@@ -45,8 +46,8 @@ final class LectorDeContornos
      */
     public static function palabras(string $archivo): array
     {
-        $datos = json_decode((string) file_get_contents($archivo), true, 6);
-        if (!is_array($datos)) {
+        $datos = ArchivoJson::leer($archivo, 6);
+        if ($datos === null) {
             throw new \RuntimeException("$archivo no es un JSON de palabras. Se genera con herramientas/glifos-extra.py --formas.");
         }
         $palabras = [];

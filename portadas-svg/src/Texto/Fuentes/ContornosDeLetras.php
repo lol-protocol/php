@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Texto\Fuentes;
 
+use PortadasSvg\Apoyo\ArchivoJson;
 use PortadasSvg\Apoyo\Rutas;
 
 /**
@@ -39,10 +40,8 @@ final class ContornosDeLetras
             return self::$leidos[$archivo];
         }
         $ruta = Rutas::contornos($archivo);
-        $comprimido = file_get_contents($ruta);
-        $contenido = $comprimido === false ? false : gzdecode($comprimido);
-        $datos = $contenido === false ? null : json_decode($contenido, true, 4);
-        if (!is_array($datos)) {
+        $datos = ArchivoJson::leer($ruta, 4, true);
+        if ($datos === null) {
             throw new \RuntimeException("No se pudo leer $ruta. Se genera con herramientas/preparar-fuentes.py.");
         }
         $letras = [];

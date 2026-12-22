@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Libro;
 
+use PortadasSvg\Apoyo\ArchivoJson;
 use PortadasSvg\Apoyo\Rutas;
 
 /** Un catálogo de `datos/catalogos/` en disco: se lee y se comprueba fila por fila. */
@@ -13,12 +14,8 @@ final class ArchivoDeCatalogo
     public static function filas(string $nombre): array
     {
         $ruta = Rutas::catalogo($nombre);
-        $contenido = file_get_contents($ruta);
-        if ($contenido === false) {
-            throw new \RuntimeException("No se pudo leer datos/catalogos/$nombre.json.");
-        }
-        $filas = json_decode($contenido, true, 8, JSON_THROW_ON_ERROR);
-        if (!is_array($filas) || $filas === [] || !array_is_list($filas)) {
+        $filas = ArchivoJson::leer($ruta, 8) ?? throw new \RuntimeException("No se pudo leer datos/catalogos/$nombre.json.");
+        if ($filas === [] || !array_is_list($filas)) {
             throw new \RuntimeException("datos/catalogos/$nombre.json debe ser una lista con algún elemento.");
         }
 
