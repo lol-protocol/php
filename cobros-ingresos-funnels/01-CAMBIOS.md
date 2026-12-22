@@ -197,3 +197,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `Paginacion` (161 → 112): el recorrido de una consulta entera con un cursor de PostgreSQL (el lote de mil filas, el contador de cursores
 	y el cierre del cursor) pasa a `RecorridoDeFilas` (81). `Paginacion::recorrer()` se queda y delega, así que las 18 llamadas de las
 	exportaciones no cambian; la página, el offset, `acotar()` y `consultar()` siguen en `Paginacion`.
+
+## Pruebas del recorrido con cursor (22-dic-2026)
+- 🧪 `PaginacionRecorrerTest` (+4 pruebas): el lote por FETCH (el pedido y el de 1000 por defecto), el cierre del cursor cuando la transacción es de
+	afuera y dos recorridos a la vez sin pisarse. Cubren lo que dejaba sin vigilar la separación en `RecorridoDeFilas`: sin ellas, cambiar
+	el lote, quitar el `CLOSE` o repetir el nombre del cursor no hacía fallar nada.
