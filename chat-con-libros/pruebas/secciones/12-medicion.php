@@ -46,3 +46,5 @@ $s = $correr('generar-preguntas.php', "$libroMuestra --fuera=3 --de=" . escapesh
 comprobar('generar-preguntas.php con un --de que no existe lo dice', str_contains($s, 'No se pudo leer el libro') && !str_contains($s, 'Stack trace') && str_contains($s, 'codigo=1'), $s);
 $s = $correr('medir.php', escapeshellarg("$raiz/no-existe.txt") . ' ' . escapeshellarg("$raiz/no-existe.tsv"));
 comprobar('medir.php con un libro que no existe lo dice sin volcar la traza', str_contains($s, 'No se pudo leer el libro') && !str_contains($s, 'Stack trace') && str_contains($s, 'codigo=1'), $s);
+$s = $correr('medir.php', $libroMuestra . ' ' . escapeshellarg("$raiz/no-existen-preguntas.tsv"));
+comprobar('medir.php con un archivo de preguntas que no existe lo dice y sale con 1 (antes seguía con un aviso de PHP y 0 preguntas)', str_contains($s, 'No se pudo leer el archivo de preguntas') && !str_contains($s, 'Warning') && str_contains($s, 'codigo=1'), $s);
