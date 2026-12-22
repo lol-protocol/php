@@ -76,3 +76,7 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ♻️ Los 17 archivos de test que pasaban de 100 líneas se parten por tema (`PhoneDirectoryDatabaseTest` → `…CrudTest`, `…ChangesTest`, `…FindersTest`, `…CriteriaTest`, etc.): mismas 697 pruebas de antes (el total sube por los casos de `FileSizeLimitTest`).
 - 🧰 Lo que comparten los archivos de cada grupo (el `setUp`, las propiedades, las constantes y los ayudantes) va a una clase abstracta `…Case` (`PhoneDirectoryDatabaseCase`, `CliCase`, `PrivacyDatabaseCase`, `CrossDatabaseCase`…); lo que usa un solo archivo se queda en él. `CrossDatabaseCase::databases()` sigue siendo el proveedor de datos que usan `PaginationTest`, `PublishableMarkTest` y los `PrivacyDatabase*Test`.
 - 🧪 `FileSizeLimitTest` ahora vigila también `tests/`.
+
+## 🔤 Un solo lugar para revisar UTF-8 (ronda 8)
+- ♻️ `Utf8::valid()` reemplaza 15 llamadas a `mb_check_encoding($x, 'UTF-8')` repetidas en el parser, `PersonName`, `GivenNames` y `TextFolding`; `Utf8::allValid()` reemplaza el mismo bucle («todo texto del registro es UTF-8») que tenían `RecordFinalizer` y `SingleLanguageStreaming`. Mismo comportamiento.
+- 🧪 `Utf8Test` (3 pruebas). phpunit 795 OK, PHPStan 2.1 nivel 8 sin errores.
