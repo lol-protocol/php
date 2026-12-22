@@ -74,6 +74,3 @@ class Normalizacion(unittest.TestCase):
         self.assertEqual(normalizacion.LATINOS | gt.SIN_LETRAS_LATINAS, codigos)
         self.assertEqual(normalizacion.LATINOS & gt.SIN_LETRAS_LATINAS, set())
         self.assertEqual(normalizacion.QUITAR_MARCAS, normalizacion.LATINOS | {"el"})
-
-
-PURPURA, VIOLETA, LILA, VERDE, LIMA, GRIS = "#800080", "#EE82EE", "#CEA2FD", "#008000", "#00FF00", "#808080"
