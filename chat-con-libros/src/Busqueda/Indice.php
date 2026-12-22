@@ -110,7 +110,16 @@ final class Indice
         }
         // Solo se ordenan los que comparten alguna palabra con la consulta (casi siempre una fracción del libro). Los demás
         // tienen puntaje 0 y, a igual puntaje, van por orden de pasaje: si hacen falta para llegar a k, se agregan al final.
-        $resultados = array_slice(self::ordenados($resultados), 0, max(0, $k));
+        $k = max(0, $k);
+        if ($k > 0 && $k * 4 < count($resultados)) {
+            // Para pocos resultados no hace falta ordenarlos todos: el k-ésimo puntaje (se ordenan solo los puntajes, sin comparador)
+            // deja fuera a los que no entran, y los empatados con él se quedan y se ordenan por pasaje, como siempre.
+            $puntajes = array_column($resultados, 'puntaje');
+            rsort($puntajes);
+            $corte = $puntajes[$k - 1];
+            $resultados = array_values(array_filter($resultados, static fn (array $r): bool => $r['puntaje'] >= $corte));
+        }
+        $resultados = array_slice(self::ordenados($resultados), 0, $k);
         if (count($resultados) < $k) {
             $con = array_flip(array_column($resultados, 'pasaje'));
             foreach (array_keys($this->vectores) as $i) {
