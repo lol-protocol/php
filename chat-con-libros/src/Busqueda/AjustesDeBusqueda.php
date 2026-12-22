@@ -35,14 +35,14 @@ final class AjustesDeBusqueda
         public readonly bool $dosPasos = false,
         /** Si se premia que las palabras de la pregunta estén juntas en el pasaje (no en chino ni japonés). */
         public readonly bool $proximidad = false,
-        /** Si los candidatos se ordenan por BM25 en vez de por coseno (el umbral para callar sigue mirando el coseno). */
+        /** Si los pasajes se ordenan por BM25 en vez de por coseno (el umbral para callar sigue mirando el coseno). */
         public readonly bool $bm25 = false,
     ) {
     }
 
     public static function parrafos(): self
     {
-        return new self();
+        return new self(bm25: true);
     }
 
     /** @param bool $cjk en chino y japonés un párrafo «corto» tiene menos caracteres que en una lengua con espacios */

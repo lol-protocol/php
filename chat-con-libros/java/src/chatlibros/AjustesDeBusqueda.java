@@ -10,7 +10,7 @@ package chatlibros;
  * @param titulo si se suman las palabras del título del capítulo a cada pasaje
  * @param dosPasos si se busca primero el capítulo y después el pasaje dentro de él
  * @param proximidad si se premia que las palabras de la pregunta estén juntas en el pasaje (no en chino ni japonés)
- * @param bm25 si los candidatos se ordenan por BM25 en vez de por coseno (el umbral para callar sigue mirando el coseno)
+ * @param bm25 si los pasajes se ordenan por BM25 en vez de por coseno (el umbral para callar sigue mirando el coseno)
  */
 public record AjustesDeBusqueda(int ventana, int solape, int corto, boolean titulo, boolean dosPasos, boolean proximidad, boolean bm25) {
     /** Desde cuántos pasajes se considera largo un libro. */
@@ -19,7 +19,7 @@ public record AjustesDeBusqueda(int ventana, int solape, int corto, boolean titu
     public static final int CARACTERES_LIBRO_LARGO = 200000;
 
     public static AjustesDeBusqueda parrafos() {
-        return new AjustesDeBusqueda(0, 1, 0, false, false, false, false);
+        return new AjustesDeBusqueda(0, 1, 0, false, false, false, true);
     }
 
     /** @param cjk en chino y japonés un párrafo «corto» tiene menos caracteres que en una lengua con espacios */

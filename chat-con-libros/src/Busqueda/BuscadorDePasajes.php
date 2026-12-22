@@ -59,12 +59,40 @@ final class BuscadorDePasajes
         if ($this->indiceTexto !== null) {
             return $this->enDosPasos($terminos, $max);
         }
+        if ($this->bm25) {
+            return $this->porBm25($terminos, $max);
+        }
         $pasajes = [];
         foreach ($this->indice->buscar($terminos, $max) as $r) {
             if ($r['puntaje'] < $this->umbral) {
                 continue;
             }
             $pasajes[] = $this->resultado($r['pasaje'], $r['puntaje']);
+        }
+        return $pasajes;
+    }
+
+    /**
+     * Búsqueda por párrafos con BM25: se ordena por BM25 y cada pasaje tiene que pasar el umbral con su coseno (el que se
+     * cita es el coseno, que sí está acotado: BM25 solo ordena).
+     *
+     * @param list<string> $terminos
+     * @return list<Cita>
+     */
+    private function porBm25(array $terminos, int $max): array
+    {
+        $coseno = [];
+        foreach ($this->indice->buscar($terminos, count($this->unidades)) as $r) {
+            $coseno[$r['pasaje']] = $r['puntaje'];
+        }
+        $pasajes = [];
+        foreach ($this->indice->buscarBm25($terminos, count($this->unidades)) as $r) {
+            if (count($pasajes) >= $max) {
+                break;
+            }
+            if (($coseno[$r['pasaje']] ?? 0.0) >= $this->umbral) {
+                $pasajes[] = $this->resultado($r['pasaje'], $coseno[$r['pasaje']]);
+            }
         }
         return $pasajes;
     }

@@ -56,3 +56,8 @@
 - ✅ `src/Libros/XhtmlAPasajes.php` · `sinPieDeIlustracion`: el pie de una ilustración que algunas ediciones de Project Gutenberg dejan delante del título («I hope Mr. Bingley will like it. CHAPTER II.») ya no se pega al capítulo, ni en la tabla de contenido ni en el encabezado. Solo si el título termina en una palabra de capítulo en MAYÚSCULAS y un número, y lo de delante trae alguna minúscula. *Pride and Prejudice* (EPUB real) queda con 66 capítulos y todos con su nombre («CHAPTER II.», «CHAPTER XXVII.»), más la portada y la licencia.
 - ✅ `pruebas/secciones/08-libros.php` · pruebas del pie, de lo que no se toca (`BOOK I CHAPTER 1`) y de otros idiomas.
 - ✅ `02-PENDIENTES.md` · quitada la fila de los títulos del EPUB ilustrado.
+
+## BM25 también por párrafos
+- ✅ `src/Busqueda/BuscadorDePasajes.php` y `java/src/chatlibros/BuscadorDePasajes.java` · en el modo de párrafos (libros cortos) los pasajes se ordenan por BM25 y cada uno tiene que pasar el umbral con su coseno (`porBm25`); `AjustesDeBusqueda::parrafos()` trae `bm25: true`. Capítulo a la primera de 50 % a 76 % forzando ese modo en 8 libros (2.240 preguntas), y de 58 % a 68 % en las 65 a mano; lo que calla no cambia.
+- ✅ `pruebas/datos/vectores-cruzados.tsv` · regenerado (una pregunta cruzada cambia de pasaje); Java da lo mismo.
+- ✅ `docs/medicion.md` y `README.md` · lo describen.
