@@ -29,7 +29,6 @@ final class AlmacenNotas extends Almacen
 
     public function accionExiste(string $accionId): bool
     {
-        $stmt = $this->ejecutar('SELECT 1 FROM acciones WHERE id = ?', [$accionId]);
-        return $stmt->fetchColumn() !== false;
+        return $this->valor('SELECT 1 FROM acciones WHERE id = ?', [$accionId]) !== null;
     }
 }

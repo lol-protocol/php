@@ -36,13 +36,11 @@ final class AlmacenDatos extends Almacen
     /** @return array<string,mixed>|null la fila del usuario, o null si no existe */
     public function userById(string $id): ?array
     {
-        $stmt = $this->ejecutar(
+        return $this->fila(
             'SELECT ' . self::CAMPOS_USUARIO . '
              FROM usuarios u JOIN paises p ON p.codigo = u.pais_codigo WHERE u.id = :id',
             ['id' => $id]
         );
-        $fila = $stmt->fetch();
-        return $fila === false ? null : $fila;
     }
 
     /** @return array{presets: list<array{key: string, label: string, countries: list<string>}>, countries: array<string,string>} countries: código => nombre */
