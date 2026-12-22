@@ -22,7 +22,8 @@
     }
   }
 
-  function leerBytes(b) {
+  /** La cabecera MThd: formato, número de pistas, división de tiempo y dónde empiezan las pistas. */
+  function leerCabecera(b) {
     let pos = 0;
     // Algunos .mid vienen envueltos en RIFF (RMID): se busca el trozo MThd.
     if (texto(b, 0, 4) === 'RIFF') {
@@ -38,8 +39,12 @@
     if (division & 0x8000) division = division - 0x10000; // SMPTE: negativo
     // SMPTE con 0 ticks por fotograma: no hay forma de pasar ticks a segundos (saldría Infinity y NaN)
     if (division === 0 || (division < 0 && (division & 0xff) === 0)) throw new Error('División de tiempo inválida');
-    pos += 8 + largoCab;
+    return { formato: formato, nPistas: nPistas, division: division, inicioPistas: pos + 8 + largoCab };
+  }
 
+  /** Los eventos de cada pista MTrk, tal como vienen (sin emparejar notas). */
+  function leerPistas(b, inicio, nPistas) {
+    let pos = inicio;
     const pistasCrudas = [];
     while (pos + 8 <= b.length && pistasCrudas.length < nPistas) {
       const id = texto(b, pos, 4);
@@ -50,8 +55,11 @@
       pos = ini + largo;
     }
     if (!pistasCrudas.length) throw new Error('El MIDI no tiene pistas');
+    return pistasCrudas;
+  }
 
-    // Tempos y compases (en formato 1 suelen estar en la pista 0, pero se aceptan en todas).
+  /** Tempos, compases y nombres de pista (en formato 1 suelen estar en la pista 0, pero se aceptan en todas). */
+  function leerMetas(pistasCrudas) {
     const tempos = [];
     const compases = [];
     const nombres = [];
@@ -72,10 +80,30 @@
     }
     tempos.sort(function (a, c) { return a.tick - c.tick; });
     compases.sort(function (a, c) { return a.tick - c.tick; });
-    const aSegundos = crearReloj(tempos, division);
-    const ppq = division > 0 ? division : 480;
+    return { tempos: tempos, compases: compases, nombres: nombres };
+  }
 
-    // Notas: se empareja cada encendido con su apagado (FIFO por canal y nota).
+  /** Una nota ya emparejada, con su inicio y su duración en ticks, en segundos y en pulsos. */
+  function crearNota(on, tickFin, canal, nota, pista, aSegundos, ppq) {
+    const durTicks = Math.max(1, tickFin - on.tick);
+    const ini = aSegundos(on.tick);
+    return {
+      nota: nota,
+      vel: on.vel,
+      canal: canal,
+      programa: on.programa,
+      pista: pista,
+      inicioTick: on.tick,
+      durTicks: durTicks,
+      inicio: ini,
+      dur: aSegundos(on.tick + durTicks) - ini,
+      inicioPulso: on.tick / ppq,
+      durPulsos: durTicks / ppq,
+    };
+  }
+
+  /** Notas: se empareja cada encendido con su apagado (FIFO por canal y nota). También da los cambios de programa y el último tick. */
+  function emparejarNotas(pistasCrudas, aSegundos, ppq) {
     const notas = [];
     let ultimoTick = 0;
     const programas = []; // [{tick, canal, programa, pista}]
@@ -102,7 +130,7 @@
           const cola = abiertas.get(clave);
           if (cola && cola.length) {
             const on = cola.shift();
-            notas.push(crearNota(on, e.tick, e.canal, e.d1, p));
+            notas.push(crearNota(on, e.tick, e.canal, e.d1, p, aSegundos, ppq));
           }
         }
       }
@@ -110,32 +138,25 @@
       abiertas.forEach(function (cola, clave) {
         for (const on of cola) {
           const fin = Math.max(on.tick + 1, finDePista);
-          notas.push(crearNota(on, fin, clave >> 7, clave & 127, p));
+          notas.push(crearNota(on, fin, clave >> 7, clave & 127, p, aSegundos, ppq));
         }
       });
     }
-    function crearNota(on, tickFin, canal, nota, pista) {
-      const durTicks = Math.max(1, tickFin - on.tick);
-      const ini = aSegundos(on.tick);
-      return {
-        nota: nota,
-        vel: on.vel,
-        canal: canal,
-        programa: on.programa,
-        pista: pista,
-        inicioTick: on.tick,
-        durTicks: durTicks,
-        inicio: ini,
-        dur: aSegundos(on.tick + durTicks) - ini,
-        inicioPulso: on.tick / ppq,
-        durPulsos: durTicks / ppq,
-      };
-    }
     notas.sort(function (a, c) { return a.inicioTick - c.inicioTick || a.nota - c.nota; });
+    return { notas: notas, programas: programas, ultimoTick: ultimoTick };
+  }
+
+  function leerBytes(b) {
+    const cab = leerCabecera(b);
+    const pistasCrudas = leerPistas(b, cab.inicioPistas, cab.nPistas);
+    const { tempos, compases, nombres } = leerMetas(pistasCrudas);
+    const aSegundos = crearReloj(tempos, cab.division);
+    const ppq = cab.division > 0 ? cab.division : 480;
+    const { notas, programas, ultimoTick } = emparejarNotas(pistasCrudas, aSegundos, ppq);
 
     return {
-      formato: formato,
-      division: division,
+      formato: cab.formato,
+      division: cab.division,
       ppq: ppq,
       pistas: nombres.map(function (n, i) { return { nombre: n, eventos: pistasCrudas[i].length }; }),
       tempos: tempos.length ? tempos : [{ tick: 0, uspq: TEMPO_POR_OMISION }],

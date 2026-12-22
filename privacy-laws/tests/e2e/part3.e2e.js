@@ -1,6 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { newPage, settle } from "./browser.js";
+import { newPage, settle, cardField, visibleColumns } from "./browser.js";
 import { app, skip, laws, TOTAL, having, url } from "./env.js";
 
 after(() => app.close());
@@ -8,7 +8,7 @@ after(() => app.close());
 test("the card separates frameworks taken part in, ruled out and not confirmed", { skip }, async () => {
   const { page } = await newPage(app.browser);
   await settle(page, url("country=us"));
-  const rowOf = async (label) => (await page.locator("#countryCard .card-grid > div", { hasText: label }).first().locator("dd").textContent()).trim();
+  const rowOf = (label) => cardField(page, label);
   const us = laws.find((l) => l.tld === "us");
   assert.equal(await rowOf("Takes part in"), us.frameworks.split("/").join(""));
   assert.equal(await rowOf("Does not take part in"), us.frameworks_not.split("/").join(""));
@@ -66,11 +66,8 @@ test("laws not yet in force are flagged; out-of-range years do not block Search"
 test("on small screens secondary columns give way and header/body stay aligned", { skip }, async () => {
   const { page } = await newPage(app.browser, { viewport: { width: 600, height: 900 } });
   await settle(page, url());
-  const headers = await page.locator("#lawsTable thead th").evaluateAll((ths) =>
-    ths.filter((th) => getComputedStyle(th).display !== "none").map((th) => th.textContent.trim())
-  );
+  const { headers, cells } = await visibleColumns(page);
   assert.ok(!headers.includes("Enacted") && headers.includes("In force"), headers.join(" | "));
-  const cells = await page.locator("#lawsTableBody tr").first().locator("td").evaluateAll((tds) => tds.filter((td) => getComputedStyle(td).display !== "none").length);
   assert.equal(cells, headers.length);
   await page.context().close();
 });

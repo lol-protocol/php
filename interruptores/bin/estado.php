@@ -7,13 +7,13 @@ declare(strict_types=1);
 //   php bin/estado.php                      lo imprime
 //   php bin/estado.php --salida=ruta.json   lo escribe de forma atómica (p. ej. desde un cron o tras cada cambio)
 
-require_once __DIR__ . '/../src/Interruptores.php';
+require_once __DIR__ . '/../src/todo.php';
 
 use LolProtocol\Interruptores\Archivos;
 use LolProtocol\Interruptores\Interruptores;
 
 $raiz = dirname(__DIR__);
-$var = rtrim((string) (getenv('INTERRUPTORES_VAR') ?: $raiz . '/var'), '/');
+$var = \LolProtocol\Interruptores\Archivos::carpetaVar();
 $salida = null;
 foreach (array_slice($argv, 1) as $argumento) {
     if (str_starts_with($argumento, '--salida=')) {

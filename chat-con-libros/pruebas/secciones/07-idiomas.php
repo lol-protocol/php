@@ -190,3 +190,8 @@ foreach (Idioma::CODIGOS as $codigoMemo) {
 }
 $formasEs = Idioma::cargar('es')->formas('Árbol árbol');
 comprobar('la forma escrita se conserva aunque la palabra se repita: «árbol» y su forma normalizada «arbol»', $formasEs === [['arbol', 'árbol'], ['arbol', 'árbol']], json_encode($formasEs) ?: '');
+$zh = Idioma::cargar('zh');
+$mezcla = 'abc林中的树木x 林中的树木';
+$antesMezcla = $zh->palabras($mezcla);
+comprobar('en chino, una corrida con letras latinas da lo mismo la segunda vez (caracteres, pares y la palabra latina de dos letras o más)',
+    $zh->palabras($mezcla) === $antesMezcla && in_array('abc', $antesMezcla, true) && in_array('林中', $antesMezcla, true) && !in_array('x', $antesMezcla, true), json_encode($antesMezcla, JSON_UNESCAPED_UNICODE) ?: '');

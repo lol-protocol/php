@@ -15,7 +15,7 @@ PAQUETE = SALIDA / "editor"
 CABECERA = ("// Generado por generator/bin/editor_datos.py: no se edita a mano.\n"
             "// Lo que editor/index.html copia del generador (franja, tonos, paletas, límites y catálogo de plantillas).\n")
 HOJA_LOCAL = re.compile(r'<link rel="stylesheet" href="([\w.-]+\.css)">')
-SCRIPT_LOCAL = re.compile(r'<script src="([\w.-]+\.js)"></script>')
+SCRIPT_LOCAL = re.compile(r'<script src="((?:[\w-]+/)?[\w.-]+\.js)"></script>')
 
 
 def corta(ruta):
@@ -29,7 +29,7 @@ def contenido_js():
 
 
 def pagina_autocontenida(texto_pagina, texto_datos, carpeta=None):
-    """La página con los datos, su hoja de estilo y su script dentro (y `<!DOCTYPE html>`): un solo archivo."""
+    """La página con los datos, su hoja de estilo y sus scripts dentro (y `<!DOCTYPE html>`): un solo archivo."""
     if ENLACE not in texto_pagina:
         raise ValueError(f"la página no enlaza los datos ({ENLACE})")
     carpeta = carpeta or PAGINA.parent

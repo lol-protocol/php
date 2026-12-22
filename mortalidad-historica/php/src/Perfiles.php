@@ -27,15 +27,19 @@ final class Perfiles
     }
 
     /**
-     * El perfil de esa década y la supervivencia a `$desdeEdad`, o null si no hay datos.
+     * El perfil de esa década y la supervivencia a `$desdeEdad`, o null si no hay datos o nadie llegaba vivo a esa edad.
      *
      * @return array{array{list<float>, list<float>}, float}|null
      */
     public function perfilDesde(string $codigo, int $anio, float $desdeEdad, string $sexo): ?array
     {
         $perfil = $this->perfil($codigo, $anio, $sexo);
+        if ($perfil === null) {
+            return null;
+        }
+        $base = Lectura::supervivenciaEn($perfil[0], $desdeEdad);
 
-        return $perfil === null ? null : [$perfil, Lectura::supervivenciaEn($perfil[0], $desdeEdad)];
+        return $base > 0 ? [$perfil, $base] : null;
     }
 
     /** @return array{list<float>, list<float>}|null */

@@ -1,6 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { newPage, settle } from "./browser.js";
+import { newPage, settle, cardField, readNews } from "./browser.js";
 import { app, skip, rows, N, count, url } from "./env.js";
 
 after(() => app.close());
@@ -17,7 +17,7 @@ test("data status: a facet, a low-confidence badge and the details on the card",
   const low = rows.find((r) => r.confidence === "low");
   await settle(page, url(`country=${low.tld}`));
   assert.match(await page.locator("#lawsTableBody").textContent(), /Low confidence/);
-  const card = await page.locator("#countryCard .card-grid > div", { hasText: "Data status" }).locator("dd").textContent();
+  const card = await cardField(page, "Data status");
   assert.match(card, /Web research \(secondary sources\) · low confidence · checked/);
   await page.context().close();
 });
@@ -59,18 +59,14 @@ test("rows that need attention have their own filter, and the URL keeps it", { s
 test("the card shows how complete a record is; the list of recent changes opens a jurisdiction", { skip }, async () => {
   const { page } = await newPage(app.browser);
   await settle(page, url("country=ug"));
-  const filled = await page.locator("#countryCard .card-grid > div", { hasText: "Completeness" }).locator("dd").textContent();
+  const filled = await cardField(page, "Completeness");
   assert.match(filled, /^\d+ of \d+ fields filled \(\d+%\) · \d+ with a source$/);
 
   await settle(page, url("region=europe"));
-  const news = page.locator("#newsSection");
-  assert.equal(await news.isVisible(), true);
-  await news.locator("summary").click();
-  const items = await news.locator("#newsList li").count();
+  const { visible, items, dates, first } = await readNews(page);
+  assert.equal(visible, true);
   assert.ok(items >= 2 && items <= 16, `${items} items`);
-  const dates = await news.locator("#newsList li > time:first-of-type").evaluateAll((els) => els.map((el) => el.getAttribute("datetime")));
   assert.deepEqual([...dates].sort().reverse(), dates, "newest first");
-  const first = news.locator("#newsList [data-news-country]").first();
   const name = (await first.textContent()).trim();
   await first.click();
   assert.match(await page.locator("#countryCard h2").textContent(), new RegExp(name));

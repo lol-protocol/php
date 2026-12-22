@@ -22,25 +22,6 @@ final class PartidorDeLineas
     private const NO_EMPIEZA_LINEA = '/^[\x{3001}\x{3002}\x{FF0C}\x{FF0E}\x{FF01}\x{FF1F}\x{FF1A}\x{FF1B}\x{30FB}\x{30FC}\x{3009}\x{300B}\x{300D}\x{300F}\x{3011}\x{FF09}\x{FF3D}\x{FF5D}]/u';
 
     /**
-     * Acorta `texto` hasta que, con «…» al final, cabe. Si ya cabe con los puntos puestos, no le quita nada:
-     * los puntos solo avisan de que el texto sigue.
-     *
-     * @param callable(string): bool $cabe
-     */
-    public static function conPuntos(string $texto, callable $cabe): string
-    {
-        $letras = mb_str_split($texto);
-        for ($largo = count($letras); $largo >= 1; $largo--) {
-            $candidato = rtrim(implode('', array_slice($letras, 0, $largo))) . '…';
-            if ($cabe($candidato)) {
-                return $candidato;
-            }
-        }
-
-        return '…';
-    }
-
-    /**
      * @param callable(string): bool $cabe si una línea cabe en el ancho disponible
      * @return list<string>
      */
@@ -89,13 +70,13 @@ final class PartidorDeLineas
     {
         $letras = mb_str_split($palabra);
         $n = 1;
-        while ($n < count($letras) && $cabe(implode('', array_slice($letras, 0, $n + 1)))) {
+        while ($n < count($letras) && $cabe(Letras::trozo($letras, 0, $n + 1))) {
             $n++;
         }
         while ($n > 1 && preg_match(self::NO_EMPIEZA_LINEA, $letras[$n]) === 1) {
             $n--;
         }
 
-        return [implode('', array_slice($letras, 0, $n)), implode('', array_slice($letras, $n))];
+        return [Letras::trozo($letras, 0, $n), Letras::trozo($letras, $n)];
     }
 }

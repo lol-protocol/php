@@ -28,10 +28,12 @@
       return perfiles[clave];
     }
 
-    // [perfil, supervivencia a desdeEdad] de esa década, o null si no hay datos.
+    // [perfil, supervivencia a desdeEdad] de esa década, o null si no hay datos o nadie llegaba vivo a esa edad.
     function perfilDesde(codigo, anio, desdeEdad, sexo) {
       var perfil = perfilDe(codigo, anio, porOmision(sexo, 'T'));
-      return perfil === null ? null : [perfil, supervivenciaEn(perfil[0], desdeEdad)];
+      if (perfil === null) return null;
+      var base = supervivenciaEn(perfil[0], desdeEdad);
+      return base > 0 ? [perfil, base] : null;
     }
 
     function probabilidadDeLlegarA(codigo, anio, edad, sexo) {
@@ -50,8 +52,7 @@
       if (edad < desdeEdad) lanzar('edad (' + edad + ') menor que desdeEdad (' + desdeEdad + ')');
       var encontrado = perfilDesde(codigo, anio, desdeEdad, sexo);
       if (encontrado === null) return null;
-      var base = encontrado[1];
-      return base <= 0 ? null : 1 - supervivenciaEn(encontrado[0][0], edad) / base;
+      return 1 - supervivenciaEn(encontrado[0][0], edad) / encontrado[1];
     }
 
     function edadDeMuertePercentil(codigo, anio, p, desdeEdad, sexo) {
@@ -59,8 +60,7 @@
       if (!(p > 0 && p < 1)) lanzar('p fuera de (0, 1): ' + p);
       var encontrado = perfilDesde(codigo, anio, desdeEdad, sexo);
       if (encontrado === null) return null;
-      var base = encontrado[1];
-      return base <= 0 ? null : edadDeSupervivencia(encontrado[0][0], base * (1 - p));
+      return edadDeSupervivencia(encontrado[0][0], encontrado[1] * (1 - p));
     }
 
     function edadesDeMuerteComunes(codigo, anio, desdeEdad, sexo) {

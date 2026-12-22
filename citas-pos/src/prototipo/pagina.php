@@ -57,27 +57,10 @@ function frasesDePrueba(array $ejemplos, array $categorias): string
 {
     $html = '';
     foreach ($ejemplos['ejemplos'] as $grupoDeEjemplos) {
-        if (!esLangValido((string) $grupoDeEjemplos['html'])) {
-            throw new RuntimeException('datos/estaticos/ejemplos.json: «' . $grupoDeEjemplos['html'] . '» no es un valor válido para lang (por ejemplo es, o zh-Hans).');
-        }
-        $html .= '<section class="idioma" lang="' . escaparHtml($grupoDeEjemplos['html']) . '"><h3 lang="es">' . escaparHtml($grupoDeEjemplos['nombre']) . ' <small>· <code>' . escaparHtml($grupoDeEjemplos['idioma']) . "</code></small></h3>\n";
+        $html .= '<section class="idioma" lang="' . escaparHtml(langDelGrupoDeEjemplos($grupoDeEjemplos)) . '"><h3 lang="es">' . escaparHtml($grupoDeEjemplos['nombre']) . ' <small>· <code>' . escaparHtml($grupoDeEjemplos['idioma']) . "</code></small></h3>\n";
         foreach ($grupoDeEjemplos['frases'] as $frase) {
             $html .= '<p class="frase" id="' . escaparHtml($frase['id']) . '">';
-            foreach (piezasDeFrase($categorias, $frase['id'], $frase['texto'], $frase['palabras']) as $pieza) {
-                if ($pieza['categoria'] === null) {
-                    $html .= escaparHtml($pieza['texto']);
-                    continue;
-                }
-                $html .= sprintf(
-                    '<span class="w" data-c="%s" data-g="%s" title="%s · %s">%s</span>',
-                    escaparHtml($pieza['codigo']),
-                    escaparHtml($pieza['categoria']['grupo']),
-                    escaparHtml($pieza['codigo']),
-                    escaparHtml($pieza['categoria']['nombre']),
-                    escaparHtml($pieza['texto'])
-                );
-            }
-            $html .= "</p>\n";
+            $html .= palabrasHtml($categorias, $frase, false, []) . "</p>\n";
         }
         $html .= "</section>\n";
     }

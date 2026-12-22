@@ -25,9 +25,9 @@ trait Minificacion
             return $css;
         }
 
-        $css = preg_replace('!/\*[^*]*\*+(?:[^/*][^*]*\*+)*/!', '', $css);
-        $css = preg_replace('/\s+/', ' ', $css);
-        $css = preg_replace('/\s*([{}:;,])\s*/', '$1', $css);
+        $css = preg_replace('!/\*[^*]*\*+(?:[^/*][^*]*\*+)*/!', '', $css) ?? $css;
+        $css = preg_replace('/\s+/', ' ', $css) ?? $css;
+        $css = preg_replace('/\s*([{}:;,])\s*/', '$1', $css) ?? $css;
         $css = trim($css);
 
         return $css;
@@ -45,11 +45,11 @@ trait Minificacion
             return $js;
         }
 
-        $js = preg_replace('!/\*[^*]*\*+(?:[^/*][^*]*\*+)*/!', '', $js);
-        $js = preg_replace('!//.*?[\r\n]!', "\n", $js);
-        $js = preg_replace('/\n\s*\n/', "\n", $js);
-        $js = preg_replace('/\s+/', ' ', $js);
-        $js = preg_replace('/\s*([{}();:,=\[\]])\s*/', '$1', $js);
+        $js = preg_replace('!/\*[^*]*\*+(?:[^/*][^*]*\*+)*/!', '', $js) ?? $js;
+        $js = preg_replace('!//.*?[\r\n]!', "\n", $js) ?? $js;
+        $js = preg_replace('/\n\s*\n/', "\n", $js) ?? $js;
+        $js = preg_replace('/\s+/', ' ', $js) ?? $js;
+        $js = preg_replace('/\s*([{}();:,=\[\]])\s*/', '$1', $js) ?? $js;
         $js = trim($js);
 
         return $js;

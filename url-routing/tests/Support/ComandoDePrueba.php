@@ -17,7 +17,7 @@ trait ComandoDePrueba
      * @param list<string> $php options for the php binary itself (-d ...)
      * @return array{0: int, 1: string, 2: string} exit code, stdout, stderr
      */
-    private function ejecutarComando(string $script, array $args = [], array $entorno = [], array $php = []): array
+    protected function ejecutarComando(string $script, array $args = [], array $entorno = [], array $php = []): array
     {
         $proceso = proc_open(
             [PHP_BINARY, ...$php, dirname(__DIR__, 2) . "/bin/{$script}.php", ...$args],

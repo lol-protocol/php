@@ -88,6 +88,11 @@ class GalleryController {
         const grid = this.gridEls[groupId];
         grid.innerHTML = '';
 
+        if (this.currentFilter && this.currentFilter !== 'all' && this.currentFilter !== groupId) {
+            this.sectionEls[groupId].style.display = 'none';
+            return 0;
+        }
+
         const cards = animationsData[groupId].animations
             .filter(anim => this.matchesFilters(anim))
             .map(anim => this.createCard(anim));

@@ -122,3 +122,25 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ✨ `Web\FormularioPublico` (`CAMPO_TRAMPA`, `detalleInvalido()`, `contactoInvalido()`) y `campo_trampa()`: el señuelo para robots y la validación del texto libre y el correo, que repetían los controladores y las vistas de retiro, solicitud y exclusión.
 - ♻️ `usuario()` y `conUsuario()` pasan a `ConPropietario`, junto a `sinUsuario()`: estaban copiadas en las dos `CuentaController` (genealogía y POS).
 - ➖ `PersonaCli` (`@deprecated`) no se tocó, ni sus `date()`.
+
+## 🧱 Las pruebas más largas, por tema (ronda 11)
+- ♻️ `PedidosRetiroCliTest` (387) → cinco, sobre `PruebaDePedidosRetiroCli` (la base SQLite, el comando y un pedido con su antigüedad).
+- ♻️ `SupresionRepositoryTest` (382) → tres, y `PersonasVivasYPrivadasTest` (380) → cinco, sobre `PruebaDePersonasOcultas` (los datos que ninguna página puede nombrar y la marca de «viva» de Carlos).
+- ♻️ `RetiroRepositoryTest` (346) → cuatro, sobre `PruebaDeRetiroRepository`; `AccesoDelPropietarioTest` (340) → cuatro; `PersonaCliTest` (334) → cuatro, sobre `PruebaDePersonaCli`.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores. Ninguna clase nueva pasa de 125 líneas (la mayoría, de 100).
+
+## 🧱 Las pruebas más largas, por tema (ronda 12)
+- ♻️ `PagesTest` (370) → cinco (páginas, direcciones, errores, marcas para buscadores y cabecera). Se quitó su comentario «people who may be alive», que hablaba de pruebas que ya viven en `PersonasVivas*Test`.
+- ♻️ `AccessPolicyTest` (296) → cuatro, sobre `PruebaDeAccessPolicy`; `RateLimiterTest` (268) → cuatro, sobre `PruebaDeRateLimiter`; `CarritoTest` (290) → cuatro.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧱 Las pruebas más largas, por tema (ronda 13)
+- ♻️ `GenealogyRepositoriesTest` (300) → cuatro, sobre `PruebaDeGenealogyRepositories`; `PosRepositoriesTest` (276) → tres, sobre `PruebaDePosRepositories`.
+- ♻️ `PrivacidadTest` (260) → cuatro, sobre `PruebaDePrivacidadSql` (el entorno limpio y los alias inválidos); `PrivacidadNacimientoOcultoTest` (255) → tres, sobre `PruebaDeNacimientoOculto`. Se quitaron sus dos separadores `// ---`: ahora son los nombres de las clases.
+- ♻️ `CopiasCliTest` (254) → tres, sobre `PruebaDeCopiasCli`. `ComandoDePrueba::ejecutarComando()` pasa a `protected`.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧱 Las pruebas más largas, por tema (ronda 14)
+- ♻️ `BusquedaDePersonasTest` (249) → dos, sobre `PruebaDeBusquedaDePersonas` (el catálogo de 60 personas y lo que un visitante debe ver); `PrivadasRepositoriesTest` (248) → tres, sobre `PruebaDePrivadasRepositories`; se quitaron sus separadores `// ---`, que ahora son los nombres de las clases.
+- ♻️ `BusquedaYFiltrosTest` (236) → tres; `RetiroTest` (229) → tres, sobre `PruebaDeRetiro`; `RegistroDeUrlsTest` (218) → tres, sobre `PruebaDeRegistroDeUrls`.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.

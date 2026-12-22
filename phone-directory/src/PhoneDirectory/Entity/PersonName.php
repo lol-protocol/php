@@ -2,7 +2,9 @@
 
 namespace PhoneDirectory\Entity;
 
+use PhoneDirectory\Words;
 use PhoneDirectory\Utf8;
+use PhoneDirectory\Validation\InputValidator;
 use PhoneDirectory\Exception\InvalidEncodingException;
 
 /**
@@ -21,6 +23,7 @@ class PersonName
 {
     use NameTitles;
     use NameAccessors;
+    use InputValidator;
 
     public const PARTICLES = NameWords::PARTICLES;
     public const LANGUAGE_SURNAME_COUNT = NameWords::LANGUAGE_SURNAME_COUNT;
@@ -43,9 +46,7 @@ class PersonName
      */
     public function __construct(string $fullName, ?string $language = null)
     {
-        if (trim($fullName) === '') {
-            throw new \InvalidArgumentException('Full name cannot be empty');
-        }
+        $this->validateNotEmpty($fullName, 'Full name');
 
         // The /u regexes used while parsing return false on invalid UTF-8, which would surface as a TypeError.
         if (!Utf8::valid($fullName)) {
@@ -72,27 +73,19 @@ class PersonName
             return mb_strtolower($word, 'UTF-8');
         }
 
-        return mb_convert_case(mb_strtolower($word, 'UTF-8'), MB_CASE_TITLE, 'UTF-8');
-    }
-
-    /** @return list<string> */
-    private function splitWords(string $text): array
-    {
-        return preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        return Words::title($word);
     }
 
     private function parse(string $fullName): void
     {
         $fullName = trim($fullName);
 
-        if ($fullName === '') {
-            throw new \InvalidArgumentException("Full name cannot be empty");
-        }
+        $this->validateNotEmpty($fullName, 'Full name');
 
         if (str_contains($fullName, ',')) {
             [$lastNamePart, $firstNamePart] = explode(',', $fullName, 2);
-            $this->lastNames = array_map(fn($w) => $this->normalizeCase($w), $this->splitWords($lastNamePart));
-            $firstNameWords = $this->extractTitle($this->splitWords($firstNamePart));
+            $this->lastNames = array_map(fn($w) => $this->normalizeCase($w), Words::split($lastNamePart));
+            $firstNameWords = $this->extractTitle(Words::split($firstNamePart));
             $this->firstNames = array_map(
                 fn($w, $i) => $this->normalizeCase($w, $i === 0),
                 $firstNameWords,
@@ -101,7 +94,7 @@ class PersonName
             return;
         }
 
-        $words = $this->extractTitle($this->splitWords($fullName));
+        $words = $this->extractTitle(Words::split($fullName));
         $parts = array_map(fn($w, $i) => $this->normalizeCase($w, $i === 0), $words, array_keys($words));
 
         // Walk backwards taking one surname per iteration, pulling in any particles that precede it

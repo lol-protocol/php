@@ -37,3 +37,37 @@ function lanza(string $clase, callable $cuerpo): void
     }
     throw new RuntimeException("no lanzó $clase");
 }
+
+/** El texto contiene la aguja. */
+function contiene(string $texto, string $aguja, string $mensaje): void
+{
+    verdadero(str_contains($texto, $aguja), $mensaje);
+}
+
+/** El texto no contiene la aguja. */
+function noContiene(string $texto, string $aguja, string $mensaje): void
+{
+    verdadero(!str_contains($texto, $aguja), $mensaje);
+}
+
+/** La aguja sale exactamente `$veces` veces en el texto. */
+function cuenta(int $veces, string $texto, string $aguja): void
+{
+    igual($veces, substr_count($texto, $aguja));
+}
+
+/** Lo que hace el cuerpo no es válido: lanza `InvalidArgumentException`. */
+function rechaza(callable $cuerpo): void
+{
+    lanza(InvalidArgumentException::class, $cuerpo);
+}
+
+/**
+ * El libro de ejemplo con estos cambios no es válido.
+ *
+ * @param array<string, mixed> $cambios
+ */
+function rechazaLibro(array $cambios): void
+{
+    rechaza(static fn () => libroDeEjemplo($cambios));
+}

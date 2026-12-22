@@ -132,12 +132,43 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	consulta una sola vez para los dos. Mismas consultas y mismas cifras; cambian los nombres de clase en `NotasCreditoController` y
 	las pruebas.
 
+## Partir RespaldoDeLaBaseTest
+- ♻️ `tests/Integration/RespaldoDeLaBaseTest.php` (390 líneas, 19 pruebas) se parte por tema en tres clases: `RespaldoDeLaBaseTest` (hacer el respaldo y sus rechazos), `RespaldoRetencionTest` (qué se borra, qué no y el aviso de un respaldo muy chico) y `RespaldoComandoTest` (`bin/respaldar.php` en otro proceso). Lo que compartían (la carpeta temporal, la conexión y los ayudantes) va a `RespaldoTestCase`.
+- 🧪 Las mismas 19 pruebas del archivo antes y después; 1015 en toda la suite y PHPStan sin errores.
+
 ## PagosController cede las correcciones de un pago (22-dic-2026)
 - ♻️ `PagosController` (199 → 118): `editar()` y `anular()` pasan tal cual a `CorreccionesDePagoController` (96), como ya
 	hizo `ClientesController`. Las rutas de `public/index.php` apuntan al controlador nuevo; las URL no cambian.
-
 
 ## Novena pasada (22-dic-2026): archivos de más de 100 líneas
 - ♻️ `FiltroDePeriodo` (196 → 142): la aritmética de fechas (`rango`, `restarMeses`, `rangoAnterior`, `rangoAnioAnterior`) pasa a
 	`RangosDeFechas`, que no lee la URL. `FiltroDePeriodo` se queda con lo que se pide por URL (meses, Desde/Hasta, avisos y
 	`rangoActivo`). Mismas cuentas; cambian `DashboardController` y `FiltroDePeriodoTest`.
+
+## Décima pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `FunnelRepository` (194 → 108): las tablas de conversión por dimensión (`porCanal`, `porPais`, `porGenero`, `porRangoEdad`, la fila
+	«Otros», `ETAPAS_SQL` y `PAISES_EN_LA_TABLA`) pasan a `ConversionPorDimension`. El resumen, la serie mensual, el tiempo promedio y
+	el recorrido de un cliente se quedan, y `resumenEtapas` sigue contando con las mismas columnas (`ConversionPorDimension::ETAPAS_SQL`).
+	Mismas consultas; cambian `FunnelController` y tres pruebas.
+
+## Undécima pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `AuditoriaRepository` (188 → 63): el historial paginado por cursor (`pagina`, `cursorDe` y la lectura del cursor) pasa a
+	`HistorialDeAuditoria`. `AuditoriaRepository` se queda con escribir (`auditar` y `registrar`), que es lo que usan todos los
+	flujos. Mismas consultas; cambian `AuditoriaController` y las pruebas.
+
+## Duodécima pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `EstadoDelSistema` (188 → 124): la fila de tasas pasa a `Estado/ComprobacionDeTasas` y la de respaldos (con
+	`HORAS_MAXIMAS_SIN_RESPALDO`) a `Estado/ComprobacionDeRespaldos`. `EstadoDelSistema` se queda con la base, las migraciones, los
+	anonimizados, `comprobar()`, `todoEnOrden()` y `hace()`. Mismos textos y mismas condiciones; las pruebas no cambian porque solo usan
+	la API de `EstadoDelSistema`.
+
+## Decimotercera pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `ClienteRepository` (172 → 153): la lista plana de clientes para los desplegables de alta, el aviso de que el tope deja a alguien
+	afuera y los idiomas en uso pasan a `SelectoresDeCliente` (66). `ClienteRepository` conserva `paraSelector()`, `idiomasEnUso()`,
+	`superaElLimiteDelSelector()` y `LIMITE_SELECTOR`, delegando; mismas consultas y ninguna llamada cambia.
+
+## Decimocuarta pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `FlujoDeCajaRepository` (182 → 134): la consulta del atraso habitual de cada cliente (con `BOLETAS_MINIMAS_DE_HISTORIAL`) pasa a
+	`AtrasoHabitual`, y completar las cubetas (siempre todas y en orden, una sin boletas en cero) a `ArmadoDeCubetas`. Se queda la consulta
+	principal, los supuestos, los horizontes y `totales()`, que usan las pantallas. La misma SQL y las mismas cifras; solo cambia el nombre
+	de una constante en el README.

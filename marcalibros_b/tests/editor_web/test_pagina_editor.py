@@ -58,13 +58,13 @@ def test_la_pagina_autocontenida_lleva_los_datos_dentro(tmp_path, monkeypatch):
     assert editor_datos.main(["--empaquetar"]) == 0
     texto = (tmp_path / "editor" / "index.html").read_text(encoding="utf-8")
     assert texto.startswith("<!DOCTYPE html>") and pagina.ENLACE not in texto
-    assert 'src="' not in texto and 'href="editor.css"' not in texto and "<style>" in texto and "function render()" in texto
+    assert 'src="' not in texto and 'href="editor.css"' not in texto and "<style>" in texto and "function render()" in texto and "js/" not in texto
     assert _datos_del_js(re.search(r"<script>\n(// Generado.*?)</script>", texto, re.S).group(1)) == editor_datos.datos()
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="hace falta node")
 def test_los_scripts_de_la_pagina_y_de_sus_datos_tienen_sintaxis_valida(tmp_path):
-    for archivo in (pagina.PAGINA.parent / "editor.js", pagina.DATOS_JS):
+    for archivo in (*sorted((pagina.PAGINA.parent / "js").glob("*.js")), pagina.DATOS_JS):
         r = subprocess.run(["node", "--check", str(archivo)], capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
 

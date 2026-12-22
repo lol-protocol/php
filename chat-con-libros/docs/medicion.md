@@ -45,7 +45,7 @@ Cada fila de la tabla es un libro, medido por el modo que usa el chat (`auto`). 
 | zh-24264 | 383 | **párrafos** (3/8, 4/8, 3/8) | 3/8 | 4/8 | 3/8 |
 | ru-30774 | 172 | párrafos (3/4, 3/4, 1/4 en largo) | 2/4 | 3/4 | 2/4 |
 
-Con las 66 preguntas válidas, **la búsqueda por párrafos acierta el capítulo a la primera en 36 (55 %), y la de libros largos en 44 (67 %)**; a la tercera, 50 (76 %) contra 55 (83 %); y el pasaje con la clave a la primera, 29 (44 %) contra 33 (50 %). Armar el índice tarda de 0,2 a 1,1 s (3,8 s el chino), y cada pregunta, de 4 a 15 ms (53 ms el chino en modo largo).
+Con las 66 preguntas válidas, **la búsqueda por párrafos acierta el capítulo a la primera en 36 (55 %), y la de libros largos en 44 (67 %)**; a la tercera, 50 (76 %) contra 55 (83 %); y el pasaje con la clave a la primera, 29 (44 %) contra 33 (50 %). Armar el índice tardaba de 0,2 a 1,1 s (3,8 s el chino; hoy, con Idioma que recuerda las palabras ya vistas, de 0,1 a 0,4 s y 2,6 s el chino), y cada pregunta, de 4 a 15 ms (53 ms el chino en modo largo).
 
 Son muestras chicas (4 a 12 preguntas por libro, escritas por quien programó la búsqueda): sirven para ver hacia dónde van las cosas y para notar si un cambio empeora algo, no como medida general.
 
@@ -215,6 +215,22 @@ En el primer paso del libro largo, cada capítulo recibía la **suma** del punta
 | **máximo por capítulo, de 5 (ahora)** | **84 %** | **95 %** | **83 %** |
 
 Con el máximo da igual cuántos pasajes voten (3, 5, 10 o 30): el capítulo de la primera cita es siempre el del mejor pasaje, y solo cambia el orden de los siguientes (capítulo 3° baja a 94 % con 3). Sin ruido, de 88 a 90 % en capítulo 1°; en chino (300 preguntas con ruido), de 56 a 70 %. El umbral para callar no cambia (mira el coseno antes de votar), y el port a Java hace lo mismo (`vectores-largo.tsv` regenerado: los puntajes de las citas cambian porque ahora son los del mejor pasaje, no la suma).
+
+## Paridad entre PHP y Java con libros reales
+
+Los vectores de `pruebas/datos/` comparan PHP y Java sobre los cuentos de muestra. Para ver si la paridad aguanta con libros de verdad, corrí las mismas preguntas por las dos implementaciones (`Conversador::pasajesPara` en PHP y `Conversador.pasajesPara` en Java, 3 citas cada una) sobre 7 libros de la medición: 300 preguntas con respuesta de cada uno y otras 300 con 2 palabras de ruido (el chino, solo las 300 con ruido). Se comparó, por cita, el capítulo, el puntaje con 4 decimales y el largo del texto.
+
+| Libro | Preguntas | Citas distintas |
+|---|---|---|
+| inglés (*Pride and Prejudice*) | 600 | 0 |
+| francés | 600 | 0 |
+| portugués | 600 | 0 |
+| italiano | 600 | 0 |
+| español | 600 | 0 |
+| alemán | 600 | 0 |
+| chino (*紅樓夢*) | 300 | 0 |
+
+Ninguna diferencia en 3.900 preguntas, cada libro en el modo que el chat elige para él. El único tropiezo fue del script de prueba: la salida de Java necesita `-Dstdout.encoding=UTF-8` para no romper los caracteres que no son ASCII.
 
 ## Qué sigue
 

@@ -32,7 +32,7 @@ final class Recuerdo
      */
     public static function valido(array $sesion, ?string $token, int $ahora, string $clave = self::CLAVE_SESION): bool
     {
-        if (!Credenciales::tokenValido($token)) {
+        if ($token === null || !Credenciales::tokenValido($token)) {
             return false;
         }
 
@@ -74,7 +74,7 @@ final class Recuerdo
             return;
         }
 
-        if (!Credenciales::tokenValido($token) || !Credenciales::delPedido($token)) {
+        if ($token === null || !Credenciales::tokenValido($token) || !Credenciales::delPedido($token)) {
             return;
         }
 

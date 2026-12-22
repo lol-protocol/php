@@ -84,3 +84,20 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## 📂 Una sola comprobación de archivo (ronda 9)
 - ♻️ `LineReader::assertReadable()` reemplaza las cuatro comprobaciones «existe / se puede leer» copiadas en `LanguageParsing` y `SingleLanguageParsing` (`parseFile` y `parseFileInBatches` de cada uno). El parser multilingüe ahora también avisa al llamar, y no al leer la primera línea, si el archivo no se puede leer.
 - 🧪 `LineReaderTest` (2 pruebas).
+
+## 🗃️ Un solo `insert` (ronda 10)
+- ♻️ `BatchInserts::insertRow()` reemplaza el «preparar, ejecutar y validar el id» que copiaban `insert()` de `PhoneDirectoryPDODatabase` y de `JuridicalEntityPDODatabase`. Mismo comportamiento; las pruebas de las bases ya lo cubren.
+
+## 🔠 Palabras en un solo lugar (ronda 11)
+- ♻️ `Words::split()` reemplaza cuatro `preg_split('/\s+/u', …)` copiados (`PersonName::splitWords`, `SingleLineEntrySplitter`, `SurnameKeys`); `Words::title()`, las dos copias de `mb_convert_case(mb_strtolower(…), MB_CASE_TITLE)` (`PersonName`, `NameTitles`). Mismo comportamiento.
+- 🧪 `WordsTest` (3 pruebas).
+
+## ✅ Un solo validador de «no vacío» (ronda 12)
+- ♻️ `PhoneDirectoryEntry` y `PersonName` usan `InputValidator::validateNotEmpty()` en vez de repetir `trim(...) === ''` + `throw` tres veces («Full name» dos y «Street» una). Los mensajes y la excepción no cambian.
+
+## 🔁 Una sola transacción (ronda 13)
+- ♻️ `Transactions::inTransaction()` reemplaza el «abrir transacción, confirmar, deshacer sin ocultar el error original y lanzar `DatabaseException`» que copiaban `BatchInserts` y `ColumnBackfill`. Mismos mensajes y misma excepción previa; las pruebas de reversión de lotes ya lo cubren.
+
+## ✂️ Un solo recorrido de las líneas (ronda 14)
+- ♻️ `Parser/LineBlocks::split()` reemplaza el bucle que copiaban `SingleLanguageStreaming` y `RecordStreaming` (bufer de líneas, número de la primera línea, separadores, registro de una línea que cierra el bloque abierto). Cada parser le pasa solo qué línea separa y cómo se lee un registro de una línea, y procesa lo que sale. El orden de las entradas y los errores no cambia: las 804 pruebas anteriores pasan igual.
+- 🧪 `LineBlocksTest`: 4 pruebas (separadores y líneas en blanco, registro de una línea que cierra el bloque, número de la primera línea, nada que partir). PHPStan nivel 8 limpio.

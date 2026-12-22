@@ -13,6 +13,12 @@ def universo_revisable(**cambios):
     return revision.universo({**datos, **cambios})
 
 
+def real_y_fila(nombre, **criterios):
+    """Copia de la tabla real `nombre` y, dentro de ella, la primera fila que cumple los criterios (para romperla)."""
+    filas = real(nombre)
+    return filas, filas[primera(filas, **criterios)]
+
+
 def errores_de(validador, *argumentos):
     """Corre un `validar_*(…, errores)` y devuelve la lista de errores que llenó (los validadores la reciben al final)."""
     errores = []

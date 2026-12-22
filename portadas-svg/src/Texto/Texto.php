@@ -52,7 +52,7 @@ final class Texto
             $tamano = $tamanoMax - $paso * self::PASO;
             $lineas = self::envolver($texto, $ancho, $tamano, $medida);
             if (count($lineas) * $tamano * $interlineado <= $alto) {
-                return ['tamano' => $tamano, 'lineas' => $equilibrar ? self::equilibrar($texto, $ancho, $tamano, $medida, $lineas) : $lineas];
+                return ['tamano' => $tamano, 'lineas' => $equilibrar ? Equilibrio::de($texto, $ancho, $tamano, $medida, $lineas) : $lineas];
             }
         }
 
@@ -61,7 +61,7 @@ final class Texto
         if (count($lineas) > $maximas) {
             $lineas = array_slice($lineas, 0, $maximas);
             $ultima = (string) array_pop($lineas);
-            $lineas[] = PartidorDeLineas::conPuntos($ultima, static fn (string $linea): bool => $medida->em($linea) * $tamanoMin <= $ancho + 1e-9);
+            $lineas[] = RecorteConPuntos::de($ultima, static fn (string $linea): bool => $medida->em($linea) * $tamanoMin <= $ancho + 1e-9);
         }
 
         return ['tamano' => $tamanoMin, 'lineas' => $lineas];
@@ -84,43 +84,6 @@ final class Texto
 
         $cabe = static fn (string $linea): bool => $medida->em($linea) * $tamanoMin + $espaciado * mb_strlen($linea) <= $ancho + 1e-9;
 
-        return ['tamano' => $tamanoMin, 'texto' => PartidorDeLineas::conPuntos($texto, $cabe)];
+        return ['tamano' => $tamanoMin, 'texto' => RecorteConPuntos::de($texto, $cabe)];
     }
-
-    /**
-     * Reparte el texto en las mismas líneas que da `envolver`, pero lo más parejas posible: busca el ancho
-     * más estrecho con el que siguen saliendo ese número de líneas, sin partir ninguna palabra.
-     *
-     * @param list<string> $lineas lo que dio `envolver` con el ancho completo
-     * @return list<string>
-     */
-    private static function equilibrar(string $texto, float $ancho, float $tamano, MedidorDeTexto $medida, array $lineas): array
-    {
-        $cuantas = count($lineas);
-        if ($cuantas < 2 || in_array('', $lineas, true)) {
-            return $lineas;
-        }
-
-        $palabraMasAncha = 0.0;
-        foreach (preg_split('/' . PartidorDeLineas::ESPACIOS . '/u', trim($texto), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $palabra) {
-            $palabraMasAncha = max($palabraMasAncha, $medida->em($palabra) * $tamano);
-        }
-
-        $mejor = $lineas;
-        $desde = $palabraMasAncha;
-        $hasta = $ancho;
-        for ($vuelta = 0; $vuelta < 24 && $hasta - $desde > 1e-3; $vuelta++) {
-            $medio = ($desde + $hasta) / 2;
-            $candidatas = self::envolver($texto, $medio, $tamano, $medida);
-            if (count($candidatas) <= $cuantas) {
-                $mejor = $candidatas;
-                $hasta = $medio;
-            } else {
-                $desde = $medio;
-            }
-        }
-
-        return count($mejor) === $cuantas ? $mejor : $lineas;
-    }
-
 }

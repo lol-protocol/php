@@ -46,4 +46,10 @@ final class Numeros
     {
         return self::sinCeros($mm, 2, ',');
     }
+
+    /** Un número con un decimal y coma, para los mensajes en español: 4,5. */
+    public static function coma(float $valor): string
+    {
+        return number_format($valor, 1, ',', '');
+    }
 }

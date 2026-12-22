@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
+use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Medicion\GeneradorDePreguntas;
 
@@ -30,18 +31,25 @@ foreach (array_slice($argv, 1) as $a) {
 }
 $n = (int) $opciones['n'];
 $fuera = (int) $opciones['fuera'];
-if ($archivo === null || $archivo === '' || $n < 0 || $fuera < 0 || ($fuera > 0 && $opciones['de'] === '')) {
+$numerosBien = ctype_digit($opciones['n']) && ctype_digit($opciones['fuera']) && ctype_digit($opciones['semilla']) && ctype_digit($opciones['ruido']);
+if ($archivo === null || $archivo === '' || !$numerosBien || ($fuera > 0 && $opciones['de'] === '')) {
     fwrite(STDERR, "uso: php bin/generar-preguntas.php libro.txt [--n=300] [--semilla=1] [--ruido=2] [--fuera=100 --de=otro-libro.txt] [--salida=preguntas.tsv]\n");
     exit(2);
 }
 
-$generador = new GeneradorDePreguntas(Libro::desdeArchivo($archivo), (int) $opciones['semilla']);
+try {
+    $libro = Libro::desdeArchivo($archivo);
+    $otro = $fuera > 0 ? Libro::desdeArchivo($opciones['de']) : null;
+} catch (\RuntimeException $e) {
+    Consola::fallar($e->getMessage());
+}
+$generador = new GeneradorDePreguntas($libro, (int) $opciones['semilla']);
 $lineas = ['# Preguntas generadas de ' . basename($archivo) . ' (semilla ' . (int) $opciones['semilla'] . '): ver docs/medicion.md'];
 $conRespuesta = $generador->conRespuesta($n, max(0, (int) $opciones['ruido']));
 foreach ($conRespuesta as $p) {
     $lineas[] = $p['pregunta'] . "\t" . implode('|', $p['claves']);
 }
-$sin = $fuera > 0 ? $generador->sinRespuesta(Libro::desdeArchivo($opciones['de']), $fuera) : [];
+$sin = $otro !== null ? $generador->sinRespuesta($otro, $fuera) : [];
 foreach ($sin as $pregunta) {
     $lineas[] = $pregunta . "\t";
 }

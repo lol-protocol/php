@@ -75,6 +75,9 @@ final class Lote
     {
         $url = (string) preg_replace('/#(?![!\/]).*$/s', '', trim($url));
         $url = (string) preg_replace('#^https?://(?:(?:www|m|mobile|web|touch)\.)?#i', '', $url);
+        // Facebook y LinkedIn sirven la misma página en subdominios de idioma o país («es-la.facebook.com», «cl.linkedin.com»):
+        // es el mismo perfil, y una persona excluida no puede escaparse por haber guardado esa copia.
+        $url = (string) preg_replace('#^[a-z]{2,3}(?:-[a-z]{2})?\.(?=(?:facebook|linkedin)\.com(?:/|$|\?))#i', '', $url);
         $partes = explode('?', $url, 2);
         $segmentos = explode('/', rtrim($partes[0], '/'));
         $descartables = [...self::RASTREO_GENERAL, ...(self::RASTREO_POR_SITIO[strtolower($segmentos[0])] ?? [])];

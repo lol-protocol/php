@@ -31,96 +31,17 @@ script cuando cambien los textos.
 
 import argparse
 import csv
-import io
 import json
 import re
 import sys
 import unicodedata
 from pathlib import Path
 
-from comun import UNIDADES, anchos, contorno_svg
+from comun import UNIDADES, contorno_svg
 from fontTools.ttLib import TTFont
+from formas_harfbuzz import formas
+from textos_de_libros import cubiertas, letras_de, nucleo
 
-
-
-def letras_de(origen: Path) -> str:
-    """Todo el texto de un CSV o un JSON de libros."""
-    if origen.suffix.lower() == ".json":
-        return origen.read_text(encoding="utf-8")
-    contenido = origen.read_text(encoding="utf-8-sig")
-    # Cada celda va separada por un espacio: así una palabra no se pega con la de la celda de al lado.
-    return " ".join(" ".join(fila) for fila in csv.reader(contenido.splitlines()))
-
-
-def cubiertas() -> set[int]:
-    """Las letras que ya tienen las fuentes del proyecto, según datos/tablas/anchos.json."""
-    datos = anchos()
-    codigos: set[int] = set()
-    for estilos in datos["caras"].values():
-        for pesos in estilos.values():
-            for cara in pesos.values():
-                codigos |= {int(c) for c in cara["anchos"]}
-    return codigos
-
-
-def nucleo(palabra: str) -> str:
-    """La palabra sin los signos de puntuación y los símbolos pegados al principio y al final («palabra», palabra.)."""
-    def es_signo(c: str) -> bool:
-        return unicodedata.category(c)[0] in "PS"
-    i, j = 0, len(palabra)
-    while i < j and es_signo(palabra[i]):
-        i += 1
-    while j > i and es_signo(palabra[j - 1]):
-        j -= 1
-    return palabra[i:j]
-
-
-def formas(fuente: TTFont, palabras: list[str]) -> tuple[dict[str, list], list[str]]:
-    """Cada palabra compuesta con HarfBuzz: [avance, derecha_a_izquierda, [[x, y, contorno], ...]], en milésimas de em.
-
-    HarfBuzz no lee woff2: la fuente se pasa antes a un TrueType/OpenType normal. Las letras salen en el orden en que
-    se ven de izquierda a derecha (HarfBuzz ya invierte las de derecha a izquierda).
-    """
-    import uharfbuzz as hb
-
-    sin_empaquetar = io.BytesIO()
-    copia = TTFont(io.BytesIO(_guardar(fuente)), recalcTimestamp=False)
-    copia.flavor = None
-    copia.save(sin_empaquetar)
-    cara = hb.Face(hb.Blob(sin_empaquetar.getvalue()))
-    letra = hb.Font(cara)
-    por_em = fuente["head"].unitsPerEm
-    escala = UNIDADES / por_em
-    glifos = fuente.getGlyphSet()
-    orden = fuente.getGlyphOrder()
-
-    resultado: dict[str, list] = {}
-    sin_forma = []
-    for palabra in palabras:
-        texto = hb.Buffer()
-        texto.add_str(palabra)
-        texto.guess_segment_properties()
-        hb.shape(letra, texto, {"kern": True, "liga": True, "ccmp": True, "locl": True})
-        x = 0
-        piezas = []
-        for info, pos in zip(texto.glyph_infos, texto.glyph_positions):
-            if info.codepoint == 0:  # el glifo «.notdef»: la fuente no tiene la letra
-                sin_forma.append(palabra)
-                break
-            contorno = contorno_svg(glifos, orden[info.codepoint], escala)
-            if contorno:
-                piezas.append([round((x + pos.x_offset) * escala), round(-pos.y_offset * escala), contorno])
-            x += pos.x_advance
-        else:
-            resultado[palabra] = [round(x * escala), 1 if texto.direction == "rtl" else 0, piezas]
-    return resultado, sin_forma
-
-
-def _guardar(fuente: TTFont) -> bytes:
-    """La fuente en memoria, para volver a abrirla sin tocar la original."""
-    memoria = io.BytesIO()
-    fuente.save(memoria)
-    return memoria.getvalue()
 
 
 def main() -> int:
