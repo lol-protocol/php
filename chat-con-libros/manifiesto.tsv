@@ -57,13 +57,13 @@ datos/estaticos/sinonimos/es.tsv	🗂️	dato	es.tsv	Sinónimos en español.	TSV
 datos/estaticos/sinonimos/ru.tsv	🗂️	dato	ru.tsv	Sinónimos en ruso.	TSV	-	7	4	3	545	A	100	-	-	-	-	-	-	no	-	121	🏆
 despliegue/	📁	carpeta	despliegue	Scripts para copiar el proyecto a un VPS.	texto	-	43	38	0	1832	-	-	-	-	-	-	-	-	-	-	143	
 despliegue/desplegar-vps.sh	⚙️	configuracion	desplegar-vps.sh	Copia el proyecto al VPS: simula sin argumentos, con --aplicar respalda y copia, nunca borra allá.	texto	-	43	38	0	1832	A	100	-	-	-	-	-	-	no	-	143	🏆
-docs/	📁	carpeta	docs	Diagramas de arquitectura en Mermaid (.mmd).	Markdown+Mermaid	-	723	636	7	42694	-	-	-	-	-	-	-	-	-	-	750	
+docs/	📁	carpeta	docs	Diagramas de arquitectura en Mermaid (.mmd).	Markdown+Mermaid	-	739	648	7	43742	-	-	-	-	-	-	-	-	-	-	750	
 docs/arquitectura.mmd	🧭	diagrama	arquitectura.mmd	Vista de capas y componentes del sistema, de la entrada al índice.	Mermaid	-	109	98	2	4589	A	100	-	-	-	-	-	-	no	-	167	🏆
 docs/clases.mmd	🧭	diagrama	clases.mmd	Diagrama de clases de PHP y Java, con sus relaciones.	Mermaid	-	248	246	1	7838	A	100	-	-	-	-	-	-	no	-	154	🏆
 docs/contexto.mmd	🧭	diagrama	contexto.mmd	Contexto: quién usa el sistema y con qué se comunica.	Mermaid	-	40	34	1	1785	A	100	-	-	-	-	-	-	no	-	136	🏆
 docs/flujo-carga-e-indexado.mmd	🧭	diagrama	flujo-carga-e-indexado.mmd	Cómo se carga un libro, se parte en pasajes y se indexa.	Mermaid	-	27	25	1	1593	A	100	-	-	-	-	-	-	no	-	135	🏆
 docs/flujo-pregunta.mmd	🧭	diagrama	flujo-pregunta.mmd	El camino de una pregunta hasta su respuesta con citas.	Mermaid	-	50	47	1	2003	A	100	-	-	-	-	-	-	no	-	117	🏆
-docs/medicion.md	🧭	diagrama	medicion.md	Medición con libros reales.	Markdown	-	221	163	0	23963	A	100	-	-	-	-	-	-	no	-	750	🏆
+docs/medicion.md	🧭	diagrama	medicion.md	Medición con libros reales.	Markdown	-	237	175	0	25011	A	100	-	-	-	-	-	-	no	-	750	🏆
 docs/pruebas-y-ci.mmd	🧭	diagrama	pruebas-y-ci.mmd	Pruebas, vectores compartidos y workflow de CI.	Mermaid	-	28	23	1	923	A	100	-	-	-	-	-	-	no	-	120	🏆
 java/	📁	carpeta	java	Port a Java de la búsqueda, con su terminal y sus pruebas (solo la biblioteca estándar).	Java	-	2902	2378	266	142941	A	96	-	-	-	-	-	-	-	-	235	
 java/pruebas/	📁	carpeta	pruebas	Pruebas del port a Java.	Java	-	875	788	23	60114	A	91	-	-	-	-	-	-	-	-	235	
