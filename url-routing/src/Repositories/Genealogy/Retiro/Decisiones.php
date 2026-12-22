@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Retiro;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * Opening a pedido and the owner deciding it; every change is appended to pedido_retiro_eventos.
  *
@@ -22,7 +24,7 @@ trait Decisiones
      */
     public function crear(string $tipo, int $id, string $motivo, string $detalle, string $contacto, ?string $marcas = null, ?int $ahora = null): int
     {
-        $cuando = self::fecha($ahora);
+        $cuando = Tiempo::marca($ahora);
 
         return $this->db->transaccionConReintento(function () use ($tipo, $id, $motivo, $detalle, $contacto, $marcas, $cuando): int {
             $numero = $this->db->siguienteNumero('pedidos_retiro', 'id');
@@ -56,7 +58,7 @@ trait Decisiones
             if ($cambiados !== 1) {
                 return false;
             }
-            $this->evento($numero, $estado, $nota, self::fecha($ahora));
+            $this->evento($numero, $estado, $nota, Tiempo::marca($ahora));
 
             return true;
         });

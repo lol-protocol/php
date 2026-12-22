@@ -50,7 +50,7 @@ class Logger
             return;
         }
 
-        $timestamp = date('Y-m-d H:i:s');
+        $timestamp = Tiempo::marca();
         $contextStr = !empty($context) ? ' | ' . json_encode($context) : '';
         $logMessage = "[{$timestamp}] [{$level}] {$message}{$contextStr}\n";
 

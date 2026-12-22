@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support\Privacidad;
 
+use App\Support\Datos\Identificador;
+
 /**
  * The tables a visitor reads instead of the real ones: personas, sucesos and registros without what is hidden.
  *
@@ -60,7 +62,7 @@ trait Vistas
      */
     public function sqlSucesoVisible(string $q): string
     {
-        self::alias($q);
+        Identificador::alias($q);
 
         if (!$this->ocultaVivas) {
             return 'TRUE';
@@ -87,7 +89,7 @@ trait Vistas
      */
     public function sqlRegistroVisible(string $q): string
     {
-        self::alias($q);
+        Identificador::alias($q);
 
         if (!$this->ocultaVivas) {
             return 'TRUE';

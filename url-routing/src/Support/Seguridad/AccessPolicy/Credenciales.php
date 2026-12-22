@@ -45,7 +45,7 @@ final class Credenciales
     public static function coincide(?string $token, ?string $credencial): bool
     {
         // hash_equals compares in constant time, so the check leaks nothing about the token.
-        return self::tokenValido($token) && $credencial !== null && hash_equals($token, $credencial);
+        return $token !== null && self::tokenValido($token) && $credencial !== null && hash_equals($token, $credencial);
     }
 
     /** Whether this very request carries the owner's credentials. */

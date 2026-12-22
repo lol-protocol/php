@@ -13,7 +13,7 @@ include __DIR__ . '/../_partials/error-de-campo.php';
     solo si la verifica, la persona deja de mostrarse.</p>
 <p class="meta">No pedimos tu nombre ni un contacto, y tampoco guardamos nada sobre ti. Por eso no habrá una respuesta por este medio.</p>
 <form action="<?= esc('/q/' . $id . '/') ?>" method="post">
-    <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+    <?= campo_csrf() ?>
     <fieldset>
         <legend>Quién pide</legend>
 <?php foreach ($solicitantes as $clave => $etiqueta): ?>
@@ -29,7 +29,7 @@ include __DIR__ . '/../_partials/error-de-campo.php';
         <?= $error('motivo') ?>
     </fieldset>
     <div style="position:absolute;left:-10000px" aria-hidden="true">
-        <label>No llenes este campo <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label>
+        <?= campo_trampa('No llenes este campo') ?>
     </div>
     <button type="submit">Enviar la solicitud</button>
 </form>

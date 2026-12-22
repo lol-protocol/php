@@ -35,7 +35,7 @@ function erroresDeDatosBasicos(array $cita, string $donde): array
     if (!esTextoNoVacio($cita['dominio_publico'] ?? null)) {
         $errores[] = "$donde: dominio_publico debe explicar cómo se comprobó.";
     }
-    if (!is_array($cita['tema'] ?? null) || $cita['tema'] === [] || array_filter($cita['tema'], static fn (mixed $tema): bool => !esTextoNoVacio($tema)) !== []) {
+    if (!esListaDeTextos($cita['tema'] ?? null)) {
         $errores[] = "$donde: tema debe ser una lista de textos, no vacía.";
     }
     return $errores;
@@ -54,8 +54,7 @@ function erroresDeEstadoPendiente(array $cita, string $donde): array
         $errores[] = "$donde: no puede tener etiquetas sin texto.";
     }
     if ($cita['estado'] === 'sin-verificar') {
-        $porComprobar = $cita['por_comprobar'] ?? null;
-        if (!is_array($porComprobar) || $porComprobar === [] || array_filter($porComprobar, static fn (mixed $texto): bool => !esTextoNoVacio($texto)) !== []) {
+        if (!esListaDeTextos($cita['por_comprobar'] ?? null)) {
             $errores[] = "$donde: una cita sin verificar debe decir qué falta comprobar (por_comprobar, lista no vacía).";
         }
     }
@@ -63,6 +62,18 @@ function erroresDeEstadoPendiente(array $cita, string $donde): array
         $errores[] = "$donde: una cita descartada necesita motivo_descarte.";
     }
     return $errores;
+}
+
+/**
+ * Una fuente de una cita verificada: nombre, url https:// con dominio, fecha de consulta no futura y coincide: true.
+ * Devuelve el error, o null si está bien.
+ */
+function errorDeFuente(mixed $fuente, string $donde, int $numero): ?string
+{
+    if (!is_array($fuente) || !esTextoNoVacio($fuente['nombre'] ?? null) || !is_string($fuente['url'] ?? null) || !str_starts_with($fuente['url'], 'https://') || !esFechaNoFutura($fuente['consultada'] ?? null) || ($fuente['coincide'] ?? null) !== true) {
+        return "$donde: la fuente $numero necesita nombre, url https://, consultada (AAAA-MM-DD, no posterior a hoy) y coincide: true.";
+    }
+    return dominioPrincipal($fuente['url']) === '' ? "$donde: la fuente $numero necesita una url con dominio." : null;
 }
 
 /**
@@ -90,17 +101,12 @@ function erroresDeVerificada(array $cita, string $donde, array $idioma): array
     }
     $dominios = [];
     foreach ($cita['fuentes'] as $indice => $fuente) {
-        $numero = $indice + 1;
-        if (!is_array($fuente) || !esTextoNoVacio($fuente['nombre'] ?? null) || !is_string($fuente['url'] ?? null) || !str_starts_with($fuente['url'], 'https://') || !esFechaNoFutura($fuente['consultada'] ?? null) || ($fuente['coincide'] ?? null) !== true) {
-            $errores[] = "$donde: la fuente $numero necesita nombre, url https://, consultada (AAAA-MM-DD, no posterior a hoy) y coincide: true.";
+        $error = errorDeFuente($fuente, $donde, $indice + 1);
+        if ($error !== null) {
+            $errores[] = $error;
             continue;
         }
-        $dominio = dominioPrincipal($fuente['url']);
-        if ($dominio === '') {
-            $errores[] = "$donde: la fuente $numero necesita una url con dominio.";
-            continue;
-        }
-        $dominios[$dominio] = true;
+        $dominios[dominioPrincipal($fuente['url'])] = true;
     }
     if (count($dominios) < 2) {
         $errores[] = "$donde: una cita verificada necesita al menos dos fuentes de sitios distintos que coincidan; se cuenta el dominio principal, sin «www.» ni subdominios (hay " . count($dominios) . ').';

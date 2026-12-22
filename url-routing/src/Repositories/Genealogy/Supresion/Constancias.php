@@ -6,6 +6,7 @@ namespace App\Repositories\Genealogy\Supresion;
 
 use App\Repositories\Repository;
 use App\Support\Datos\Database;
+use App\Support\Nucleo\Tiempo;
 use App\Support\Privacidad;
 
 /**
@@ -40,7 +41,7 @@ final class Constancias extends Repository
             $resumen = $this->borrado->borrar($id);
             $this->db->insert('supresiones_persona', [
                 'id' => $id,
-                'suprimida_en' => date('Y-m-d H:i:s'),
+                'suprimida_en' => Tiempo::marca(),
                 'pedido_id' => $pedido,
                 'resumen' => json_encode($resumen, JSON_THROW_ON_ERROR),
             ]);
@@ -72,7 +73,7 @@ final class Constancias extends Repository
             $this->db->insert('rectificaciones_persona', [
                 'id' => $numero,
                 'persona_id' => $id,
-                'corregida_en' => date('Y-m-d H:i:s'),
+                'corregida_en' => Tiempo::marca(),
                 'que' => $que,
                 'pedido_id' => $pedido,
             ]);

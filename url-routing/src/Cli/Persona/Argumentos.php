@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Cli\Persona;
 
+use App\Cli\Opciones;
+
 /**
  * Lo que dice la línea de comandos de bin/persona.php, ya leído y comprobado (la sintaxis está en el comentario de
  * ese script). Si no vale no hay objeto: `leer()` devuelve el texto que el script escribe en STDERR y sale con 2.
@@ -49,14 +51,14 @@ final class Argumentos
         foreach (array_slice($argv, 2) as $argumento) {
             if ($argumento === '--confirmar') {
                 $confirmar = true;
-            } elseif (preg_match('/^--pedido=(\d+)$/', $argumento, $m) === 1 && in_array($orden, ['suprimir', 'rectificar', 'rectificacion'], true)) {
-                $pedido = (int)$m[1];
-            } elseif (preg_match('/^--dias=(\d+)$/', $argumento, $m) === 1 && $orden === 'entrega') {
-                $dias = (int)$m[1];
+            } elseif (($numero = Opciones::entero($argumento, 'pedido')) !== null && in_array($orden, ['suprimir', 'rectificar', 'rectificacion'], true)) {
+                $pedido = $numero;
+            } elseif (($numero = Opciones::entero($argumento, 'dias')) !== null && $orden === 'entrega') {
+                $dias = $numero;
             } elseif ($argumento === '--revocar' && $orden === 'entrega') {
                 $revocar = true;
-            } elseif (preg_match('/^--suceso=(\d+)$/', $argumento, $m) === 1 && $orden === 'rectificar') {
-                $suceso = (int)$m[1];
+            } elseif (($numero = Opciones::entero($argumento, 'suceso')) !== null && $orden === 'rectificar') {
+                $suceso = $numero;
             } elseif ($id === null && ctype_digit($argumento) && in_array($orden, self::CON_ID, true)) {
                 $id = (int)$argumento;
             } elseif (in_array($orden, ['rectificar', 'rectificacion'], true) && $id !== null && $que === null) {

@@ -203,7 +203,10 @@ final class Cruce
         // Las tildes sueltas de un nombre en forma NFD («e» + U+0301) se quitan, solo tras una letra latina: la misma
         // persona en dos fuentes, una compuesta y otra descompuesta, no se cruzaba («José» y «José»).
         $minusculas = preg_replace('/(?<=\p{Latin})\p{Mn}+/u', '', mb_strtolower($texto)) ?? mb_strtolower($texto);
-        foreach (preg_split('/[\s,.\-]+/u', $minusculas) ?: [] as $palabra) {
+        // El apóstrofo (recto o tipográfico) se une a la palabra («O'Brien» = «OBrien»); lo demás que no sea letra, número ni
+        // marca (guiones largos, paréntesis, comillas, barras…) separa: «Jean–Luc» y «(de Soto)» daban palabras pegadas a la puntuación.
+        $minusculas = str_replace(["'", '’', 'ʼ'], '', $minusculas);
+        foreach (preg_split('/[^\p{L}\p{N}\p{M}]+/u', $minusculas) ?: [] as $palabra) {
             if (mb_strlen($palabra) >= 2 && !in_array($palabra, self::PARTICULAS, true)) {
                 $palabras[] = PhoneticFolderRegistry::fold($idioma, $palabra);
             }

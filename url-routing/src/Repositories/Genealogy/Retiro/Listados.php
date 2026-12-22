@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Retiro;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * The pedidos the owner reviews: the pending ones, the hidden ones nobody decided and the decided ones.
  *
@@ -30,7 +32,7 @@ trait Listados
             'recurso_id' => (int)$f['recurso_id'],
             'motivo' => (string)$f['motivo'],
             'creado_en' => (string)$f['creado_en'],
-            'horas' => max(0, intdiv($ahora - (int)strtotime((string)$f['creado_en']), 3600)),
+            'horas' => Tiempo::horasDesde((string)$f['creado_en'], $ahora),
         ], $filas);
     }
 
@@ -57,7 +59,7 @@ trait Listados
             'recurso_id' => (int)$f['recurso_id'],
             'motivo' => (string)$f['motivo'],
             'desde' => (string)$f['desde'],
-            'dias' => max(0, intdiv($ahora - (int)strtotime((string)$f['desde']), 86400)),
+            'dias' => Tiempo::diasDesde((string)$f['desde'], $ahora),
         ], $filas);
     }
 

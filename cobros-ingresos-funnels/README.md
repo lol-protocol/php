@@ -743,7 +743,8 @@ src/
                         (bin/respaldar.php), testeado con pg_dump de verdad; la parte de
                         los programas (ClienteDePostgres: pg_dump y pg_restore --list, con
                         la clave solo en el entorno) y la de la carpeta (CarpetaDeRespaldos:
-                        listar y borrar los viejos) son sus dos piezas
+                        listar y borrar los viejos) son sus dos piezas, y TamanoDeRespaldo dice el peso y cuándo
+                        uno pesa menos de la mitad del anterior
   Estado/               EstadoDelSistema: las cinco comprobaciones de bin/estado.php
                         (las de tasas y respaldos, en ComprobacionDeTasas y ComprobacionDeRespaldos)
   Acceso/               ComprobadorDeAcceso: pide el panel sin credenciales y dice si
@@ -768,10 +769,12 @@ src/
                         (chequear antes en PHP dejaba pasar dos anulaciones
                         simultaneas), testeado
   Repositories/NotaCreditoRepository.php  devoluciones emitidas al anular
-                        una boleta ya cobrada, y su total por rango/mes en
-                        USD para netear los cobros de los reportes; el registro de la
+                        una boleta ya cobrada (lo que sale de ellas para los reportes, su total por
+                        rango/mes en USD para netear los cobros y lo que falta devolver, está en
+                        DevolucionesEnReportes);
+                        el registro de la
                         devolución (un UPDATE que solo pasa si seguía pendiente,
-                        como la anulación) y lo que falta devolver
+                        como la anulación)
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,

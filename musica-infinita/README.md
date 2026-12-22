@@ -116,7 +116,9 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/midi-pista.js` | Lectura de una pista y el reloj de ticks a segundos. |
 | `js/midi-lectura.js` | Lectura de un archivo completo: notas emparejadas, tempos y compases. |
 | `js/midi-escritura.js` | Escritura de un SMF de formato 1. |
-| `js/teoria.js` | Escalas, grados, tonalidad, acordes y cifrado romano. |
+| `js/teoria.js` | Teoría musical mínima (escalas, grados, tonalidad y acordes): la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/teoria-escalas.js` | Nombres de notas, escalas, perfiles de tonalidad y su detección. |
+| `js/teoria-acordes.js` | Tipos de acorde, detección, grados diatónicos y nombres (cifrado y romano). |
 | `js/analisis.js` | Análisis de una canción MIDI (tonalidad, melodía en grados, frases y acordes): la API pública, que junta las piezas de abajo. Navegador y Node. |
 | `js/analisis-notas.js` | Cuantización de duraciones e inicios, y puntaje de una pista como melodía. |
 | `js/analisis-pistas.js` | Agrupar las notas por pista y canal, y elegir candidatas a melodía. |
@@ -191,7 +193,9 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/panel-sesiones-archivo.js` | Exportar e importar la sesión desde el panel. |
 | `js/planificador.js` | Cuánto se programa por delante, los tramos de la exportación y los nombres de archivo. |
 | `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
-| `js/exportar.js` | Grabación en vivo a FLAC y exportación a FLAC, WAV o MIDI. Solo navegador. |
+| `js/exportar.js` | Grabación en vivo y exportación de N minutos: junta las acciones de los dos módulos de abajo. Solo navegador. |
+| `js/exportar-grabacion.js` | Grabación en vivo a FLAC (AudioWorklet, o ScriptProcessor si no hay). |
+| `js/exportar-archivo.js` | Exportación de N minutos a FLAC, WAV o MIDI. |
 | `js/app.js` | Arranca la aplicación: expone `window.MusicaInfinita` (para las pruebas) y llama a `iniciarInterfaz` al cargar la página. Solo navegador. |
 | `js/app-estado.js` | El estado de la aplicación, los ajustes guardados y el espacio compartido `AppMusica`, donde cada `app-*.js` deja sus funciones. |
 | `js/app-biblioteca.js` | La biblioteca (ejemplos y MIDI propios), la lista del panel y la pista de melodía. |

@@ -8,6 +8,7 @@ use App\Repositories\Genealogy\Entrega\Acceso;
 use App\Repositories\Genealogy\Entrega\Clave;
 use App\Repositories\Genealogy\Entrega\Gestion;
 use App\Repositories\Repository;
+use App\Support\Nucleo\Tiempo;
 
 /**
  * Delivering to a persona, with a key, what the site holds about her (bin/persona.php entrega, EntregaController at
@@ -61,7 +62,7 @@ final class EntregaRepository extends Repository
         $token = bin2hex(random_bytes(32));
         $clave = self::claveNueva();
         $hash = password_hash(self::normalizar($clave), PASSWORD_DEFAULT);
-        $vence = date('Y-m-d H:i:s', $ahora + $dias * 86400);
+        $vence = Tiempo::marca($ahora + $dias * 86400);
 
         $numero = $this->db->transaccionConReintento(function () use ($personaId, $token, $hash, $ahora, $vence): int {
             if ($this->db->fetchValue('SELECT 1 FROM personas WHERE id = ?', [$personaId]) === null) {
@@ -70,7 +71,7 @@ final class EntregaRepository extends Repository
             $numero = $this->db->siguienteNumero('entregas_persona', 'id');
             $this->db->execute(
                 'INSERT INTO entregas_persona (id, persona_id, token_hash, clave_hash, creada_en, vence_en) VALUES (?, ?, ?, ?, ?, ?)',
-                [$numero, $personaId, hash('sha256', $token), $hash, date('Y-m-d H:i:s', $ahora), $vence]
+                [$numero, $personaId, hash('sha256', $token), $hash, Tiempo::marca($ahora), $vence]
             );
 
             return $numero;

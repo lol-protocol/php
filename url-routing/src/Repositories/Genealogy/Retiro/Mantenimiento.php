@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Retiro;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * What bin/pedidos-retiro.php runs: hide the late ones, erase the old text and announce the new ones.
  *
@@ -45,12 +47,7 @@ trait Mantenimiento
     public function depurar(int $meses, ?int $ahora = null): array
     {
         $ahora ??= time();
-        $corte = strtotime("-{$meses} months", $ahora);
-        // Con un número de meses entero strtotime() no devuelve false; la comprobación es para que fecha() no reciba un false.
-        if ($corte === false) {
-            throw new \InvalidArgumentException("No se puede calcular el plazo de {$meses} meses.");
-        }
-        $limite = self::fecha($corte);
+        $limite = Tiempo::marca(Tiempo::haceMeses($meses, $ahora));
 
         return $this->db->transaction(function () use ($limite, $ahora): array {
             $ids = $this->db->fetchAll(
@@ -65,7 +62,7 @@ trait Mantenimiento
                 // The guard makes a run that overlaps another leave the rows to whoever got there first, and not count them.
                 $filas = $this->db->execute(
                     "UPDATE pedidos_retiro SET detalle = '', contacto = '', marcas = NULL, depurado_en = ? WHERE id = ? AND depurado_en IS NULL",
-                    [self::fecha($ahora), $id]
+                    [Tiempo::marca($ahora), $id]
                 );
                 if ($filas === 1) {
                     $depurados[] = (int)$id;
@@ -93,7 +90,7 @@ trait Mantenimiento
             );
             $nuevos = [];
             foreach ($filas as $fila) {
-                if ($this->db->execute('UPDATE pedidos_retiro SET avisado_en = ? WHERE id = ? AND avisado_en IS NULL', [self::fecha($ahora), $fila['id']]) === 1) {
+                if ($this->db->execute('UPDATE pedidos_retiro SET avisado_en = ? WHERE id = ? AND avisado_en IS NULL', [Tiempo::marca($ahora), $fila['id']]) === 1) {
                     $nuevos[] = [
                         'id' => (int)$fila['id'],
                         'tipo' => (string)$fila['tipo'],

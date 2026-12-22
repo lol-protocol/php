@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Exclusion;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * The checks on what a request brings, and the date it is stamped with.
  *
@@ -46,11 +48,5 @@ trait Validacion
         if (!in_array($valor, $lista, true)) {
             throw new \InvalidArgumentException("El campo {$campo} no está en la lista cerrada.");
         }
-    }
-
-    /** A unix time ($ahora, else now) as the TIMESTAMP text every column of this repository holds. */
-    private static function fecha(?int $ahora = null): string
-    {
-        return date('Y-m-d H:i:s', $ahora ?? time());
     }
 }

@@ -17,7 +17,7 @@ use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\MonedaRepository;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\DevolucionesEnReportes;
 use App\Repositories\PagoRepository;
 use App\Vista\View;
 
@@ -41,7 +41,7 @@ final class PagosController
             'tasas' => MonedaRepository::estadoDeLasTasas(),
             'cobrosPorMes' => $ingresosRepo->cobrosPorMes($desde, $hasta),
             'porMetodo' => $ingresosRepo->porMetodo($desde, $hasta),
-            'devoluciones' => (new NotaCreditoRepository())->totalEnRangoUsd($desde, $hasta),
+            'devoluciones' => (new DevolucionesEnReportes())->totalEnRangoUsd($desde, $hasta),
             'pagos' => $listado['filas'],
             'totalPagos' => $listado['total'],
             'totalPaginas' => $listado['totalPaginas'],
