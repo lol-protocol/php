@@ -314,7 +314,11 @@ final class Wikidata
      */
     private static function fecha(array $e, string $propiedad): ?string
     {
-        foreach (self::declaraciones($e, $propiedad) as $d) {
+        // Wikidata vale la declaración de mejor rango: si alguna es «preferred», solo esas (una fecha en disputa
+        // trae dos y la buena va marcada), y si no, las normales en su orden.
+        $declaraciones = self::declaraciones($e, $propiedad);
+        $preferidas = array_values(array_filter($declaraciones, static fn (array $d): bool => Json::texto($d, 'rank') === 'preferred'));
+        foreach ($preferidas !== [] ? $preferidas : $declaraciones as $d) {
             $hora = Json::texto($d, 'mainsnak', 'datavalue', 'value', 'time');
             if ($hora === null || preg_match('/^([+-])(\d{1,})-(\d{2})-(\d{2})T/', $hora, $m) !== 1) {
                 continue;
