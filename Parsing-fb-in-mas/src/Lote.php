@@ -53,7 +53,8 @@ final class Lote
      * @var array<string, list<string>>
      */
     private const RASTREO_POR_SITIO = [
-        'facebook.com' => ['ref'],
+        'facebook.com' => ['ref', 'locale', 'locale2'],
+        'tiktok.com' => ['lang'],
         'twitter.com' => ['s', 't'],
         'linkedin.com' => ['trk', 'trkemail', 'originalsubdomain'],
         'instagram.com' => ['hl', 'igsh'],
@@ -78,6 +79,16 @@ final class Lote
         $url = (string) preg_replace('#^https?://(?:(?:www|m|mobile|web|touch)\.)?#i', '', $url);
         // Los nombres cortos del mismo sitio: x.com es twitter.com (el cambio de nombre) y fb.com es facebook.com.
         $url = (string) preg_replace(['#^x\.com(?=/|$|\?)#i', '#^fb\.com(?=/|$|\?)#i'], ['twitter.com', 'facebook.com'], $url);
+        // Para excluir (no para detectar repetidas: ahí cada pestaña es una página distinta) la pestaña de un perfil es el perfil.
+        if (!$distinguirMayusculas) {
+            $url = (string) preg_replace(
+                ['#^(facebook\.com/(?!(?:groups|pages|people|events|watch|marketplace|profile\.php)(?:/|$|\?))[^/?]+)/(?:about|photos|friends|videos|posts|followers|following|reels)(?=/|$|\?)#i',
+                    '#^(twitter\.com/[^/?]+)/(?:with_replies|media|likes|highlights)(?=/|$|\?)#i',
+                    '#^(github\.com/[^/?]+)\?tab=[a-z]+$#i'],
+                '$1',
+                $url,
+            );
+        }
         // Facebook y LinkedIn sirven la misma página en subdominios de idioma o país («es-la.facebook.com», «cl.linkedin.com»):
         // es el mismo perfil, y una persona excluida no puede escaparse por haber guardado esa copia.
         $url = (string) preg_replace('#^[a-z]{2,3}(?:-[a-z]{2})?\.(?=(?:facebook|linkedin)\.com(?:/|$|\?))#i', '', $url);

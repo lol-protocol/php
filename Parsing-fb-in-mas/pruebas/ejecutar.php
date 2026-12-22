@@ -340,6 +340,19 @@ foreach ([
 ] as $entrada => $clave) {
     igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
 }
+// Pestañas y parámetros de idioma del mismo perfil: valen para excluir, no para detectar repetidas
+foreach ([
+    'https://www.facebook.com/juan.soto/about' => 'facebook.com/juan.soto',
+    'https://www.facebook.com/Juan.Soto/photos/?locale=es_LA' => 'facebook.com/juan.soto',
+    'https://twitter.com/ana/with_replies' => 'twitter.com/ana',
+    'https://www.tiktok.com/@ana?lang=es' => 'tiktok.com/@ana',
+    'https://github.com/ana?tab=repositories' => 'github.com/ana',
+    'https://www.facebook.com/groups/about' => 'facebook.com/groups/about',
+    'https://twitter.com/ana/status/1' => 'twitter.com/ana/status/1',
+] as $entrada => $clave) {
+    igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
+}
+igual('claveUrl: en repetidas, la pestaña «/about» no se confunde con el perfil', 'facebook.com/juan.soto/about', Lote::claveUrl('https://www.facebook.com/juan.soto/about', true));
 igual('claveUrl: «/in/juan-soto/details» (otra página) no se confunde con el perfil', 'linkedin.com/in/juan-soto/details', Lote::claveUrl('https://www.linkedin.com/in/juan-soto/details'));
 $exCuentas = Exclusiones::desdeTexto("https://twitter.com/ana\nyoutube:@canalx\n");
 igual('exclusiones: x.com excluido por la URL de twitter.com', true, $exCuentas->contiene(['red' => 'twitter', 'usuario' => 'ana', 'url' => 'https://x.com/ana']));
