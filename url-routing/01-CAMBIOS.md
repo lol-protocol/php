@@ -115,3 +115,8 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `SupresionRepositoryTest` (382) → tres, y `PersonasVivasYPrivadasTest` (380) → cinco, sobre `PruebaDePersonasOcultas` (los datos que ninguna página puede nombrar y la marca de «viva» de Carlos).
 - ♻️ `RetiroRepositoryTest` (346) → cuatro, sobre `PruebaDeRetiroRepository`; `AccesoDelPropietarioTest` (340) → cuatro; `PersonaCliTest` (334) → cuatro, sobre `PruebaDePersonaCli`.
 - 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores. Ninguna clase nueva pasa de 125 líneas (la mayoría, de 100).
+
+## 🧱 Las pruebas más largas, por tema (ronda 12)
+- ♻️ `PagesTest` (370) → cinco (páginas, direcciones, errores, marcas para buscadores y cabecera). Se quitó su comentario «people who may be alive», que hablaba de pruebas que ya viven en `PersonasVivas*Test`.
+- ♻️ `AccessPolicyTest` (296) → cuatro, sobre `PruebaDeAccessPolicy`; `RateLimiterTest` (268) → cuatro, sobre `PruebaDeRateLimiter`; `CarritoTest` (290) → cuatro.
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
