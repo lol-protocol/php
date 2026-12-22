@@ -52,7 +52,7 @@ final class EdadesDeMuerte
         }
         [$perfil, $base] = $encontrado;
 
-        return $base <= 0 ? null : 1 - Lectura::supervivenciaEn($perfil[0], $edad) / $base;
+        return 1 - Lectura::supervivenciaEn($perfil[0], $edad) / $base;
     }
 
     /** Ver Mortalidad::edadDeMuertePercentil(). */
@@ -67,7 +67,7 @@ final class EdadesDeMuerte
         }
         [$perfil, $base] = $encontrado;
 
-        return $base <= 0 ? null : Lectura::edadDeSupervivencia($perfil[0], $base * (1 - $p));
+        return Lectura::edadDeSupervivencia($perfil[0], $base * (1 - $p));
     }
 
     /**

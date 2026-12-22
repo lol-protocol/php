@@ -1,6 +1,7 @@
 <?php
 
 use App\Nucleo\Config;
+use App\Repositories\AtrasoHabitual;
 use App\Repositories\FlujoDeCajaRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */
@@ -22,7 +23,7 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
 
 <h1>Flujo de caja esperado</h1>
 <?php if ($conAtraso): ?>
-    <p class="subtitulo">Lo que falta cobrar de las boletas abiertas, por el mes en que se espera cobrarlo, en USD a la tasa de hoy. Suma lo mismo que la cartera pendiente del Dashboard. Cada boleta por vencer se corre según cuánto se atrasa su cliente en pagar (el promedio de sus boletas ya pagadas, desde la <?= FlujoDeCajaRepository::BOLETAS_MINIMAS_DE_HISTORIAL ?>.ª); sin ese historial se espera el día del vencimiento. Es una estimación, no una promesa de pago. Lo que ya venció va aparte.</p>
+    <p class="subtitulo">Lo que falta cobrar de las boletas abiertas, por el mes en que se espera cobrarlo, en USD a la tasa de hoy. Suma lo mismo que la cartera pendiente del Dashboard. Cada boleta por vencer se corre según cuánto se atrasa su cliente en pagar (el promedio de sus boletas ya pagadas, desde la <?= AtrasoHabitual::BOLETAS_MINIMAS_DE_HISTORIAL ?>.ª); sin ese historial se espera el día del vencimiento. Es una estimación, no una promesa de pago. Lo que ya venció va aparte.</p>
 <?php else: ?>
     <p class="subtitulo">Lo que falta cobrar de las boletas abiertas, por el mes en que vence cada una, en USD a la tasa de hoy. Suma lo mismo que la cartera pendiente del Dashboard. Supone que cada cliente paga el día del vencimiento: no es una predicción de cuándo van a pagar; lo que ya venció va aparte.</p>
 <?php endif; ?>
@@ -95,7 +96,7 @@ $conAtraso = $supuesto === FlujoDeCajaRepository::SUPUESTO_ATRASO;
         </table>
     </div>
     <?php if ($conAtraso && $totales['por_vencer_usd'] > 0): ?>
-        <p class="subtitulo" style="margin-top:14px;">De los <?= Config::dinero($totales['por_vencer_usd']) ?> que todavía no vencen, <?= Config::dinero($totales['con_historial_usd']) ?> (<?= number_format($totales['con_historial_usd'] / $totales['por_vencer_usd'] * 100, 0) ?>&nbsp;%) son de clientes con historial de pagos y se movieron según su atraso habitual; el resto, de clientes con menos de <?= FlujoDeCajaRepository::BOLETAS_MINIMAS_DE_HISTORIAL ?> boletas pagadas, se espera el día del vencimiento.</p>
+        <p class="subtitulo" style="margin-top:14px;">De los <?= Config::dinero($totales['por_vencer_usd']) ?> que todavía no vencen, <?= Config::dinero($totales['con_historial_usd']) ?> (<?= number_format($totales['con_historial_usd'] / $totales['por_vencer_usd'] * 100, 0) ?>&nbsp;%) son de clientes con historial de pagos y se movieron según su atraso habitual; el resto, de clientes con menos de <?= AtrasoHabitual::BOLETAS_MINIMAS_DE_HISTORIAL ?> boletas pagadas, se espera el día del vencimiento.</p>
     <?php endif; ?>
     <p class="subtitulo" style="margin-top:14px;">Los clientes de cada fila son los distintos de esa fila: uno con boletas en dos meses aparece en las dos.</p>
     <p class="subtitulo"><a href="<?= e(url_con_parametro('page', 'flujo-csv')) ?>">Exportar CSV</a> · las mismas filas, con el horizonte y el supuesto elegidos</p>

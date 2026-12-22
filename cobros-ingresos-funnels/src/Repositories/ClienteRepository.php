@@ -21,7 +21,7 @@ use PDO;
 final class ClienteRepository
 {
     /** Cuantos clientes caben en los desplegables de los formularios de alta (ver paraSelector()). */
-    public const LIMITE_SELECTOR = 500;
+    public const LIMITE_SELECTOR = SelectoresDeCliente::LIMITE;
 
     /** Valores que ofrece el formulario de alta. Los valida ReglasDeCliente y los restringe la migracion 004 (ValoresCerradosTest compara las listas). */
     public const GENEROS = ['Femenino', 'Masculino', 'No especifica'];
@@ -68,44 +68,25 @@ final class ClienteRepository
         );
     }
 
-    /**
-     * Lista plana (sin paginar) para poblar el <select> de los formularios de
-     * alta: los primeros LIMITE_SELECTOR por nombre, mas $incluir (el cliente ya
-     * elegido, ej. el de ?cliente_id=) si quedo afuera, para que el formulario
-     * pueda mostrarlo seleccionado. Si hay mas clientes que el limite, el resto
-     * no aparece: superaElLimiteDelSelector() lo dice para avisarlo.
-     */
+    /** Lista plana para los desplegables de alta: ver SelectoresDeCliente::clientes(). */
     public function paraSelector(?int $incluir = null): array
     {
-        $stmt = $this->db->prepare(
-            'SELECT id, nombre, email FROM clientes
-             WHERE id IN (SELECT id FROM clientes WHERE anonimizado_en IS NULL ORDER BY nombre, id LIMIT :limite) OR id = :incluir
-             ORDER BY nombre, id'
-        );
-        $stmt->bindValue(':limite', self::LIMITE_SELECTOR, PDO::PARAM_INT);
-        $stmt->bindValue(':incluir', $incluir ?? 0, PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchAll();
+        return (new SelectoresDeCliente())->clientes($incluir);
     }
 
     /**
-     * Los idiomas que ya tienen clientes, del mas usado al menos: el formulario
-     * de alta los sugiere. El idioma es un conjunto abierto (cualquier texto
-     * vale), pero el dashboard agrupa por el texto exacto, y sin sugerencias
-     * "Ingles", "ingles" e "Inglés" terminaban como tres filas.
+     * Los idiomas que ya tienen clientes, del mas usado al menos: ver SelectoresDeCliente::idiomas().
      * @return list<string>
      */
     public function idiomasEnUso(): array
     {
-        return array_values(array_map('strval', $this->db->query(
-            'SELECT idioma FROM clientes GROUP BY idioma ORDER BY COUNT(*) DESC, idioma'
-        )->fetchAll(PDO::FETCH_COLUMN)));
+        return (new SelectoresDeCliente())->idiomas();
     }
 
     /** true si hay mas clientes de los que entran en el desplegable de los formularios de alta. */
     public function superaElLimiteDelSelector(): bool
     {
-        return (int) $this->db->query('SELECT COUNT(*) FROM clientes')->fetchColumn() > self::LIMITE_SELECTOR;
+        return (new SelectoresDeCliente())->superaElLimite();
     }
 
     /**

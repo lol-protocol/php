@@ -16,11 +16,9 @@ function frasesParaGenerar(array $ejemplos, array $citas, array $idiomas, array 
 {
     $frases = [];
     foreach ($ejemplos['ejemplos'] as $grupoDeEjemplos) {
-        if (!esLangValido((string) $grupoDeEjemplos['html'])) {
-            throw new RuntimeException('datos/estaticos/ejemplos.json: «' . $grupoDeEjemplos['html'] . '» no es un valor válido para lang (por ejemplo es, o zh-Hans).');
-        }
+        $lang = langDelGrupoDeEjemplos($grupoDeEjemplos);
         foreach ($grupoDeEjemplos['frases'] as $frase) {
-            $frases[] = ['carpeta' => 'ejemplos', 'id' => $frase['id'], 'lang' => $grupoDeEjemplos['html'], 'texto' => $frase['texto'], 'palabras' => $frase['palabras'], 'pie' => null];
+            $frases[] = ['carpeta' => 'ejemplos', 'id' => $frase['id'], 'lang' => $lang, 'texto' => $frase['texto'], 'palabras' => $frase['palabras'], 'pie' => null];
         }
     }
     $codigosDeDosLetras = array_column($idiomas['idiomas'], 'codigo2', 'codigo');
