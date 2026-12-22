@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/Interruptores.php';
 
+use LolProtocol\Interruptores\Archivos;
 use LolProtocol\Interruptores\Interruptores;
 
 $raiz = dirname(__DIR__);
@@ -41,9 +42,9 @@ if ($salida === null) {
     echo $json;
     exit(0);
 }
-$temp = $salida . '.' . bin2hex(random_bytes(4)) . '.tmp';
-if (file_put_contents($temp, $json) === false || !rename($temp, $salida)) {
-    @unlink($temp);
+try {
+    Archivos::escribirAtomico($salida, $json, 0644); // la aplicación que lo lee puede ser de otro usuario
+} catch (Throwable $e) {
     fwrite(STDERR, "Error: no se pudo escribir $salida\n");
     exit(1);
 }

@@ -22,3 +22,10 @@ Todo es de la carpeta `interruptores/`.
 - ✅ B2 · `bin/programados.php` · `agendar` con una fecha sin zona usaba la zona horaria del servidor (con America/Bogota, `…T03:00:00` quedaba a las 08:00 UTC). Ahora cuenta como UTC; con zona explícita se respeta. Tres pruebas nuevas (164).
 - ➖ Sin cambios, a propósito: un cambio programado muy vencido se ejecuta igual, y un estado ya inconsistente rechaza cualquier escena.
 - 🧪 164 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
+
+## 🧹 DRY: archivos de `var/`
+- ✅ D1 · `src/Archivos.php` (nuevo, 65 líneas) · una sola copia de crear la carpeta (`mkdir 0770`), escribir de forma atómica (temporal, `chmod`, `rename`), serializar el JSON y trabajar con el archivo bloqueado (`conBloqueo`). Lo usan `Interruptores`, `Escenas`, `Programados`, `Usuarios`, `RegistroJsonl` y `bin/estado.php`; cada uno llevaba su propia copia (14 puntos con `flock`/`rename`/`LOCK_EX`).
+- ✅ Los permisos no cambian (`0660`; `0600` en usuarios; `0644` en la salida de `bin/estado.php`). Los mensajes de error, tampoco.
+- ➕ `Interruptores::cambiar()` y `aplicar()` dejan de abrir y soltar el bloqueo a mano: corren dentro de `conBloqueo`, que lo suelta siempre.
+- ➕ `escribirAtomico` ya no imprime un aviso de PHP cuando no puede escribir: lanza la excepción.
+- 🧪 170 pruebas (6 nuevas para `Archivos`) con `umask` 022, 000 y 077; 50 del panel; PHPStan nivel 6 limpio; los consumidores (`marketing/`, `citas-pos/`, `sistema-nuevo/`) siguen igual.
