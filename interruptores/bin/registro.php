@@ -6,8 +6,7 @@ declare(strict_types=1);
 //   php bin/registro.php cambios [n]    cambios de interruptores (por defecto 20)
 //   php bin/registro.php accesos [n]    entradas, salidas, bloqueos y caducidades
 
-require_once __DIR__ . '/../src/Interruptores.php';
-require_once __DIR__ . '/../src/RegistroJsonl.php';
+require_once __DIR__ . '/../src/todo.php';
 
 use LolProtocol\Interruptores\RegistroJsonl;
 

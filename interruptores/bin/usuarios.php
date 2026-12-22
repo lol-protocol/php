@@ -13,11 +13,11 @@ declare(strict_types=1);
 //   printf '%s' "$CLAVE" | php bin/usuarios.php crear ana editor
 // Nunca se imprime una clave ni un hash.
 
-require_once __DIR__ . '/../src/Usuarios.php';
+require_once __DIR__ . '/../src/todo.php';
 
 use LolProtocol\Interruptores\Usuarios;
 
-$ruta = (getenv('INTERRUPTORES_VAR') ?: dirname(__DIR__) . '/var') . '/usuarios.json';
+$ruta = \LolProtocol\Interruptores\Archivos::carpetaVar() . '/usuarios.json';
 $u = new Usuarios($ruta);
 
 function uso(): never

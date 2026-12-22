@@ -39,7 +39,7 @@ jobs:
 
       - name: Los scripts compilan
         run: |
-          for f in interruptores/src/*.php interruptores/bin/*.php interruptores/panel/*.php interruptores/pruebas/*.php; do php -l "$f"; done
+          for f in $(find interruptores/src interruptores/bin interruptores/panel interruptores/pruebas -name '*.php'); do php -l "$f"; done
 
       - name: Pruebas del catálogo, de las dependencias y del estado
         run: php interruptores/pruebas/ejecutar.php

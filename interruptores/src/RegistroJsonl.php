@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores;
 
 require_once __DIR__ . '/Archivos.php';
+require_once __DIR__ . '/LectorJsonl.php';
 
 /**
  * Registro de eventos en JSON Lines: una línea por evento, sólo se añade.
@@ -18,7 +19,6 @@ require_once __DIR__ . '/Archivos.php';
 final class RegistroJsonl
 {
     public const LIMITE_BYTES = 5_000_000;
-    private const BLOQUE = 8192;
 
     public function __construct(
         private readonly string $ruta,
@@ -55,46 +55,7 @@ final class RegistroJsonl
      */
     public function ultimas(int $n): array
     {
-        // PHP guarda en caché el tamaño que vio al último stat(): sin esto, un anotar() previo
-        // en el mismo proceso hace que se pierda la última línea.
-        clearstatcache(true, $this->ruta);
-        if ($n <= 0 || !is_file($this->ruta)) {
-            return [];
-        }
-        $fh = fopen($this->ruta, 'rb');
-        if ($fh === false) {
-            return [];
-        }
-        $pos = (int) filesize($this->ruta);
-        $buf = '';
-        $lineas = [];
-        try {
-            while ($pos > 0 && count($lineas) <= $n + 1) {
-                $leer = min(self::BLOQUE, $pos);
-                $pos -= $leer;
-                fseek($fh, $pos);
-                $buf = (string) fread($fh, $leer) . $buf;
-                $lineas = explode("\n", $buf);
-            }
-        } finally {
-            fclose($fh);
-        }
-        if ($pos > 0) {
-            array_shift($lineas); // el primer trozo puede empezar a mitad de una línea
-        }
-
-        $salida = [];
-        for ($k = count($lineas) - 1; $k >= 0 && count($salida) < $n; $k--) {
-            $linea = trim($lineas[$k]);
-            if ($linea === '') {
-                continue;
-            }
-            $evento = json_decode($linea, true);
-            if (is_array($evento)) {
-                $salida[] = $evento;
-            }
-        }
-        return $salida;
+        return LectorJsonl::ultimas($this->ruta, $n);
     }
 
     private function apartado(): string
