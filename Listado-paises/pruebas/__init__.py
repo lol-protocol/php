@@ -6,7 +6,7 @@ parte; este archivo los reúne para que `python3 -m unittest pruebas` los corra 
 `pruebas/navegador/` (Chromium con Playwright) no se importa aquí: lo corre pruebas_navegador.py.
 """
 from pruebas.comun import AyudantesComunes
-from pruebas.descarga import Descarga
+from pruebas.descarga import Descarga, Reintentos
 from pruebas.exportes import Exportes
 from pruebas.generador import GeneradorDeTablas
 from pruebas.mapa import Geometria
@@ -20,6 +20,6 @@ from pruebas.sugerencias import Sugerencias
 from pruebas.validacion import OrdenYTextos, ValidacionDeFilas
 
 __all__ = [
-    "AyudantesComunes", "Descarga", "Geometria", "Exportes", "GeneradorDeTablas", "CargaYCalculo",
+    "AyudantesComunes", "Descarga", "Reintentos", "Geometria", "Exportes", "GeneradorDeTablas", "CargaYCalculo",
     "InterpolacionYNacimientos", "NatalidadRegional", "ColumnasPreparadas", "SeriesDePoblacion", "PrepararDatosDePuntaAPunta",
     "PrepararLenguasDePuntaAPunta", "Sugerencias", "OrdenYTextos", "ValidacionDeFilas"]
