@@ -37,8 +37,8 @@ final class RespaldoDeLaBase
 {
     public const DIAS_POR_DEFECTO = 14;
 
-    /** Un respaldo que pesa menos de esta parte del anterior pide atencion. */
-    public const FRACCION_MINIMA = 0.5;
+    /** Un respaldo que pesa menos de esta parte del anterior pide atencion (ver TamanoDeRespaldo). */
+    public const FRACCION_MINIMA = TamanoDeRespaldo::FRACCION_MINIMA;
 
     private readonly string $nombreDeLaBase;
     private readonly ClienteDePostgres $postgres;
@@ -132,15 +132,8 @@ final class RespaldoDeLaBase
         @chmod($definitivo, 0600);
         $bytes = (int) filesize($definitivo);
 
-        $advertencias = [];
-        if ($anterior !== null && $bytes < self::FRACCION_MINIMA * $anterior['bytes']) {
-            $advertencias[] = sprintf(
-                'Este respaldo pesa %s y el anterior (%s) pesaba %s: menos de la mitad. Revisá que la base no esté vacía o dañada.',
-                self::tamanio($bytes),
-                $anterior['nombre'],
-                self::tamanio($anterior['bytes'])
-            );
-        }
+        $aviso = TamanoDeRespaldo::advertencia($bytes, $anterior);
+        $advertencias = $aviso === null ? [] : [$aviso];
 
         return [
             'archivo' => $definitivo,
@@ -156,12 +149,9 @@ final class RespaldoDeLaBase
         return $base . '-' . $cuando->setTimezone(new DateTimeZone('UTC'))->format('Ymd-His') . '.dump';
     }
 
+    /** Un tamaño legible (ver TamanoDeRespaldo::legible()). */
     public static function tamanio(int $bytes): string
     {
-        return match (true) {
-            $bytes >= 1_048_576 => sprintf('%.1f MB', $bytes / 1_048_576),
-            $bytes >= 1024 => sprintf('%.1f KB', $bytes / 1024),
-            default => "{$bytes} bytes",
-        };
+        return TamanoDeRespaldo::legible($bytes);
     }
 }

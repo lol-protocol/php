@@ -172,3 +172,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	`AtrasoHabitual`, y completar las cubetas (siempre todas y en orden, una sin boletas en cero) a `ArmadoDeCubetas`. Se queda la consulta
 	principal, los supuestos, los horizontes y `totales()`, que usan las pantallas. La misma SQL y las mismas cifras; solo cambia el nombre
 	de una constante en el README.
+
+## Decimocuarta pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `RespaldoDeLaBase` (167 → 157): cómo se escribe el peso de un respaldo y el aviso de «pesa menos de la mitad del anterior» pasan a
+	`TamanoDeRespaldo` (44). `RespaldoDeLaBase` conserva `tamanio()` y `FRACCION_MINIMA`, delegando; mismo texto del aviso. Prueba nueva
+	de los límites de unidad y del umbral (`TamanoDeRespaldoTest`).
