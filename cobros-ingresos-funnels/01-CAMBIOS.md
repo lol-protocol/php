@@ -131,3 +131,7 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `NotaCreditoRepository` (238 → 174): el listado de la pantalla y su exportación pasan a `ListadoDeNotas` (88), que arma la
 	consulta una sola vez para los dos. Mismas consultas y mismas cifras; cambian los nombres de clase en `NotasCreditoController` y
 	las pruebas.
+
+## Partir RespaldoDeLaBaseTest
+- ♻️ `tests/Integration/RespaldoDeLaBaseTest.php` (390 líneas, 19 pruebas) se parte por tema en tres clases: `RespaldoDeLaBaseTest` (hacer el respaldo y sus rechazos), `RespaldoRetencionTest` (qué se borra, qué no y el aviso de un respaldo muy chico) y `RespaldoComandoTest` (`bin/respaldar.php` en otro proceso). Lo que compartían (la carpeta temporal, la conexión y los ayudantes) va a `RespaldoTestCase`.
+- 🧪 Las mismas 19 pruebas del archivo antes y después; 1015 en toda la suite y PHPStan sin errores.
