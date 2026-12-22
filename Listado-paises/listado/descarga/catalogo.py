@@ -34,6 +34,10 @@ def gapminder(base, indicador, por):
     return f"{base}/ddf--datapoints--{indicador}--by--{por}--time.csv"
 
 
+# Se bajan, pero su SHA-256 no se guarda ni se compara: la API del Banco Mundial se actualiza sin aviso
+# y no tiene versión fija. Si su cambio altera los datos, lo avisa el git diff de `--rehacer`.
+SIN_HASH = {"natalidad-bm.json"}
+
 # archivo local -> URL
 FIJAS = {
     "owid-co2-data.csv": f"{CO2}/owid-co2-data.csv",
