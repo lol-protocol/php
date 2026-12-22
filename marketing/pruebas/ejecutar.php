@@ -155,5 +155,13 @@ file_put_contents("$copia/idiomas/frases.en.md", "# Roto\n\n## Una\n\n## Dos\n")
 [$codigo, $texto] = correr("$copia/render.php", ["--out=$copia/dist", '--interruptores=' . interruptores(['gen.marketing:redes' => false])]);
 comprobar('un archivo con otra estructura es un error claro, no una suposición', $codigo === 1 && str_contains($texto, 'frases.en.md') && str_contains($texto, 'no se sabe qué quitar'), $texto);
 
+// La carpeta de salida: no puede ser la de los textos de origen, ni puede faltar (un archivo estorba donde va una carpeta).
+[$codigo, $texto] = correr($render, ['--out=' . RAIZ]);
+comprobar('la carpeta de salida no puede ser la de los textos de origen', $codigo === 1 && str_contains($texto, 'no puede ser la de los textos de origen'), $texto);
+$estorbo = temporal() . '/estorbo';
+file_put_contents($estorbo, 'archivo');
+[$codigo, $texto] = correr($render, ["--out=$estorbo/dist"]);
+comprobar('si no se puede crear la carpeta de salida, lo dice y sale con 1', $codigo === 1 && str_contains($texto, 'No se pudo crear la carpeta de salida'), $texto);
+
 echo "$pasadas pruebas pasaron, $fallos fallaron.\n";
 exit($fallos === 0 ? 0 : 1);
