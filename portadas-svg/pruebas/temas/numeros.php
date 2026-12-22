@@ -39,4 +39,9 @@ return [
         igual('0', Numeros::sinCeros(-0.0001, 3));
         igual('135', Numeros::sinCeros(135.0, 3));
     },
+    'Numeros::coma da un decimal con coma' => function (): void {
+        igual('4,5', Numeros::coma(4.5));
+        igual('0,0', Numeros::coma(0.0));
+        igual('12,3', Numeros::coma(12.34));
+    },
 ];

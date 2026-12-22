@@ -35,7 +35,7 @@ final class AvisosDeDiseno
         foreach ([$libro->colores['fondo'], ...($libro->degradado === null ? [] : $libro->degradado->colores)] as $fondo) {
             $contraste = Color::contraste($texto, $fondo);
             if ($contraste < Avisos::CONTRASTE_MINIMO) {
-                return ["El texto ($texto) casi no se lee sobre el fondo $fondo (contraste " . number_format($contraste, 1, ',', '') . ':1, mínimo 4,5:1).'];
+                return ["El texto ($texto) casi no se lee sobre el fondo $fondo (contraste " . Numeros::coma($contraste) . ':1, mínimo 4,5:1).'];
             }
         }
 
