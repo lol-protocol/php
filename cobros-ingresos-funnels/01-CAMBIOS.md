@@ -150,3 +150,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	«Otros», `ETAPAS_SQL` y `PAISES_EN_LA_TABLA`) pasan a `ConversionPorDimension`. El resumen, la serie mensual, el tiempo promedio y
 	el recorrido de un cliente se quedan, y `resumenEtapas` sigue contando con las mismas columnas (`ConversionPorDimension::ETAPAS_SQL`).
 	Mismas consultas; cambian `FunnelController` y tres pruebas.
+
+## Undécima pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `AuditoriaRepository` (188 → 63): el historial paginado por cursor (`pagina`, `cursorDe` y la lectura del cursor) pasa a
+	`HistorialDeAuditoria`. `AuditoriaRepository` se queda con escribir (`auditar` y `registrar`), que es lo que usan todos los
+	flujos. Mismas consultas; cambian `AuditoriaController` y las pruebas.

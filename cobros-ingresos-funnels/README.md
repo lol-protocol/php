@@ -730,9 +730,10 @@ src/
                       LTV por cohorte; su `cobradoNetoPorClienteSql()` es la única definición
                       de «cobrado» de un cliente, que usan el LTV y los ingresos por canal)
                       para el reporting, que no es CRUD y crecía
-                      por separado. AuditoriaRepository también concentra el
+                      por separado. AuditoriaRepository concentra el
                       `auditar()` que usan todos los controllers
-                      en vez de repetirlo cada uno. El trait `ConsultasEnRango`
+                      en vez de repetirlo cada uno, y HistorialDeAuditoria lee la pantalla
+                      de Auditoria (paginada por cursor). El trait `ConsultasEnRango`
                       es el prepare + execute con `:desde`/`:hasta` + fetch que
                       comparten las consultas de reporting por periodo.
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
@@ -1012,7 +1013,7 @@ phpstan.neon            configuracion del analisis estatico
   primer envío registra su token junto con el cambio; un reenvío del mismo
   formulario lo encuentra y recibe la misma redirección, sin crear nada. Se
   purgan a los 7 días.
-- `usuarios_sistema` e `intentos_login`: lo que quedó del login que se retiró (ver `_Garbage/README.md`). Siguen en el esquema (la migración `001`), vacías y sin uso, salvo que `auditoria.usuario_id` apunta a `usuarios_sistema` (`NULL` en todo lo nuevo, porque nadie inicia sesión; las filas de antes de retirar el login conservan el suyo) y `AuditoriaRepository` la une para mostrar el nombre de esas filas. Se conservan, como todo lo de `_Garbage/`.
+- `usuarios_sistema` e `intentos_login`: lo que quedó del login que se retiró (ver `_Garbage/README.md`). Siguen en el esquema (la migración `001`), vacías y sin uso, salvo que `auditoria.usuario_id` apunta a `usuarios_sistema` (`NULL` en todo lo nuevo, porque nadie inicia sesión; las filas de antes de retirar el login conservan el suyo) y `HistorialDeAuditoria` la une para mostrar el nombre de esas filas. Se conservan, como todo lo de `_Garbage/`.
 - `migraciones_aplicadas`: qué migraciones de `datos/estaticos/migraciones/` ya corrieron
   en esta base.
 
