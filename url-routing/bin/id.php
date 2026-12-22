@@ -11,6 +11,7 @@ declare(strict_types=1);
  * It needs no database and ignores IDS_DIGITO_VERIFICADOR: it is the tool, not the switch.
  */
 
+use App\Cli\Consola;
 use App\Support\Dominio\DigitoVerificador;
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -21,8 +22,7 @@ $uso = "Uso: php bin/id.php completar <numero> [<ancho del id>]\n     php bin/id
 
 if (!ctype_digit((string)$valor) || !in_array($orden, ['completar', 'verificar'], true)
     || ($ancho !== null && (!ctype_digit($ancho) || (int)$ancho < 2 || $orden !== 'completar'))) {
-    fwrite(STDERR, $uso);
-    exit(2);
+    Consola::salir($uso, Consola::USO);
 }
 
 if ($orden === 'verificar') {
@@ -33,8 +33,7 @@ if ($orden === 'verificar') {
 
 if ($ancho !== null) {
     if (strlen($valor) > (int)$ancho - 1) {
-        fwrite(STDERR, "{$valor} no cabe en un id de {$ancho} dígitos (queda sitio para " . ((int)$ancho - 1) . " y el dígito de verificación).\n");
-        exit(1);
+        Consola::salir("{$valor} no cabe en un id de {$ancho} dígitos (queda sitio para " . ((int)$ancho - 1) . " y el dígito de verificación).\n");
     }
     $valor = str_pad($valor, (int)$ancho - 1, '0', STR_PAD_LEFT);
 }

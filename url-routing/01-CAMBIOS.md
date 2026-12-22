@@ -149,3 +149,10 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `ResponseHeadersTest` (216) → tres, sobre `PruebaDeCabecerasDeRespuesta` (la huella de una respuesta); `SolicitudesPanelTest` (214) → tres, sobre `PruebaDelPanelDeSolicitudes`; `DatabaseTest` (209) → tres.
 - ♻️ `SolicitudRepositoryTest` (209) → tres, sobre `PruebaDeSolicitudRepository`; `EntregaRepositoryTest` (208) → tres, sobre `PruebaDeEntregaRepository`.
 - 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧰 Consola, aciertos de rutas y el marco de las páginas en partes (ronda 12)
+- ✨ `App\Cli\Consola` (`error()`, `salir()`, `oUso()`, `baseNoLista()`): lo que los scripts de `bin/` y las clases de `src/Cli/` decían a mano cuando algo salía mal (`fwrite(STDERR, …)` seguido de `return N` o `exit(N)`, 28 veces; el bloque «si `Argumentos::leer()` devolvió texto, escríbelo y sal con 2», 4 veces; el aviso «falta correr bin/migrate.php», 4 veces). Los códigos 1 (no se pudo) y 2 (uso o base no lista) tienen nombre: `Consola::FALLO` y `Consola::USO`.
+- ♻️ `Routing/ResolvesActions::acierto()`: las tres estrategias de rutas (`ByLength`, `Place`, `Reserved`) terminaban igual (resolver la acción, devolver null si no existe, armar controlador, método y parámetros); ahora es una línea cada una.
+- ♻️ `resources/views/_layout.php` (150 → 80 líneas) reparte lo que nunca cambia en `_partials/estilos.php`, `datos-estructurados.php` y `barra.php`. El HTML sale igual: se pidieron 82 direcciones de los dos sitios a `master` y a esta rama y los cuerpos coinciden byte a byte, salvo la ficha CSRF, que es aleatoria en cada petición.
+- 🧪 `ConsolaTest` (4 pruebas, en un proceso aparte). `bin/` se comparó con `master` en 71 invocaciones (más las de base no lista), con un control negativo que sí detectó una diferencia de código de salida.
+- ➖ No se tocaron los dos `fusionar()` (`FusionRepository`, `FusionGrupoRepository`): comparten la forma pero no el contenido, y un helper no habría quitado nada.

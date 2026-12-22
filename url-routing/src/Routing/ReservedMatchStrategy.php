@@ -44,17 +44,7 @@ class ReservedMatchStrategy implements MatchStrategy
         if (count($segments) > 2) {
             return null;
         }
-        $actionCode = $segments[1] ?? null;
-        $method = $this->resolveAction($entry['actions'] ?? [], $actionCode, $entry['method'] ?? 'index');
 
-        if ($method === null) {
-            return null;
-        }
-
-        return [
-            'controller' => $entry['controller'],
-            'method' => $method,
-            'params' => [],
-        ];
+        return $this->acierto($entry, $segments[1] ?? null, $entry['method'] ?? 'index', []);
     }
 }
