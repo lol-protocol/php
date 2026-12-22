@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Libro;
 
+use PortadasSvg\Apoyo\ArchivoJson;
 use PortadasSvg\Apoyo\Rutas;
 
 /**
@@ -66,9 +67,8 @@ final class Frases
         if (self::$datos !== null) {
             return self::$datos;
         }
-        $contenido = file_get_contents(Rutas::catalogo('frases'));
-        $datos = $contenido === false ? null : json_decode($contenido, true, 8, JSON_THROW_ON_ERROR);
-        if (!is_array($datos) || !is_array($datos[self::RESPALDO] ?? null)) {
+        $datos = ArchivoJson::leer(Rutas::catalogo('frases'), 8);
+        if ($datos === null || !is_array($datos[self::RESPALDO] ?? null)) {
             throw new \RuntimeException('datos/catalogos/frases.json no se puede leer o no trae el español.');
         }
         $idiomas = [];

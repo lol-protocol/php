@@ -9,6 +9,10 @@ use PortadasSvg\Apoyo\Numeros;
 /** Colores en formato #rrggbb: validación, mezcla y claridad. */
 final class Color
 {
+    /** Los dos colores que no son de ninguna paleta: el código de barras y los fondos en blanco. */
+    public const NEGRO = '#000000';
+    public const BLANCO = '#ffffff';
+
     public static function valido(string $hex): bool
     {
         return preg_match('/^#[0-9a-f]{6}$/iD', $hex) === 1;

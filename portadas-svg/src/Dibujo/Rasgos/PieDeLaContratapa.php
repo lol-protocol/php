@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Rasgos;
 
 use PortadasSvg\Apoyo\Partes;
+use PortadasSvg\Dibujo\Color;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
 
@@ -21,7 +22,7 @@ trait PieDeLaContratapa
         $anchoDelCodigo = $this->anchoDelCodigo($libro, self::CODIGO_ANCHO);
         $caja = new Rectangulo($panel->x + $panel->ancho - self::MARGEN - $anchoDelCodigo, $panel->y + $panel->alto - self::CODIGO_Y, $anchoDelCodigo, self::CODIGO_ALTO);
         $svg = $this->editorial($libro, $x, $panel->y + $panel->alto - self::PIE_Y, 'start', $ancho - $anchoDelCodigo - self::CODIGO_SEPARACION)
-            . $this->rectangulo($caja, ['fill' => '#ffffff'])
+            . $this->rectangulo($caja, ['fill' => Color::BLANCO])
             . $this->codigoDeBarras($libro, $caja);
         $numero = $libro->textos->isbn !== '' ? 'ISBN ' . $libro->textos->isbn : ($libro->textos->issn !== '' ? 'ISSN ' . $libro->textos->issn : '');
         if ($numero !== '') {
