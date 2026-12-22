@@ -70,13 +70,13 @@ final class PartidorDeLineas
     {
         $letras = mb_str_split($palabra);
         $n = 1;
-        while ($n < count($letras) && $cabe(implode('', array_slice($letras, 0, $n + 1)))) {
+        while ($n < count($letras) && $cabe(Letras::trozo($letras, 0, $n + 1))) {
             $n++;
         }
         while ($n > 1 && preg_match(self::NO_EMPIEZA_LINEA, $letras[$n]) === 1) {
             $n--;
         }
 
-        return [implode('', array_slice($letras, 0, $n)), implode('', array_slice($letras, $n))];
+        return [Letras::trozo($letras, 0, $n), Letras::trozo($letras, $n)];
     }
 }
