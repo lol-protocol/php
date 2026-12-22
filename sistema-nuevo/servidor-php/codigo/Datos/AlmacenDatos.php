@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace SistemaNuevo\Datos;
 
-use PDO;
-
 /**
  * Acceso de solo lectura a usuarios/países/grupos — PostgreSQL, no JSON (los
  * JSON en datos/ quedan como artefacto legible + insumo del CSV para Java).
@@ -20,30 +18,19 @@ final class AlmacenDatos extends Almacen
     /** @return array{items: list<array<string,mixed>>, total: int} */
     public function usersPage(int $pagina, int $porPagina, string $busqueda): array
     {
-        $pdo = $this->pdo;
         // Un % o un _ de lo que se tipea es un carácter como cualquier otro, no un comodín de ILIKE: con «%» se listaba a
         // todos. La barra invertida es el escape por omisión de LIKE e ILIKE en PostgreSQL.
         $patron = '%' . addcslashes($busqueda, '\\%_') . '%';
+        $desde = 'FROM usuarios u JOIN paises p ON p.codigo = u.pais_codigo WHERE u.nombre ILIKE :patron OR p.nombre ILIKE :patron';
 
-        $stmtTotal = $pdo->prepare(
-            'SELECT COUNT(*) FROM usuarios u JOIN paises p ON p.codigo = u.pais_codigo
-             WHERE u.nombre ILIKE :patron OR p.nombre ILIKE :patron'
+        $pagina = $this->paginar(
+            "SELECT COUNT(*) $desde",
+            'SELECT ' . self::CAMPOS_USUARIO . " $desde ORDER BY u.nombre, u.id",
+            ['patron' => $patron],
+            $pagina,
+            $porPagina
         );
-        $stmtTotal->execute(['patron' => $patron]);
-
-        $stmt = $pdo->prepare(
-            'SELECT ' . self::CAMPOS_USUARIO . '
-             FROM usuarios u JOIN paises p ON p.codigo = u.pais_codigo
-             WHERE u.nombre ILIKE :patron OR p.nombre ILIKE :patron
-             ORDER BY u.nombre, u.id
-             LIMIT :limite OFFSET :offset'
-        );
-        $stmt->bindValue('patron', $patron);
-        $stmt->bindValue('limite', $porPagina, PDO::PARAM_INT);
-        $stmt->bindValue('offset', ($pagina - 1) * $porPagina, PDO::PARAM_INT);
-        $stmt->execute();
-
-        return ['items' => $stmt->fetchAll(), 'total' => (int) $stmtTotal->fetchColumn()];
+        return ['items' => $pagina['filas'], 'total' => $pagina['total']];
     }
 
     /** @return array<string,mixed>|null la fila del usuario, o null si no existe */
