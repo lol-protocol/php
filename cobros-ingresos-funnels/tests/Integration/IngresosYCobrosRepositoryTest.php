@@ -10,6 +10,7 @@ use App\Repositories\CarteraAbierta;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
 use App\Repositories\IngresosYCobrosRepository;
+use App\Repositories\DevolucionesEnReportes;
 use App\Repositories\NotaCreditoRepository;
 
 /**
@@ -192,7 +193,7 @@ final class IngresosYCobrosRepositoryTest extends IntegracionTestCase
         $repo = new IngresosYCobrosRepository();
         $totalPorMetodo = array_sum(array_column($repo->porMetodo('2000-01-01', '2100-01-01'), 'total'));
         $totalPorMes = array_sum(array_column($repo->cobrosPorMes('2000-01-01', '2100-01-01'), 'total'));
-        $devoluciones = (new NotaCreditoRepository())->totalEnRangoUsd('2000-01-01', '2100-01-01');
+        $devoluciones = (new DevolucionesEnReportes())->totalEnRangoUsd('2000-01-01', '2100-01-01');
 
         self::assertEqualsWithDelta($totalPorMes + $devoluciones, $totalPorMetodo, 0.05);
     }

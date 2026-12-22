@@ -51,7 +51,7 @@ final class IngresosYCobrosRepository
             $hasta
         );
 
-        $devoluciones = (new NotaCreditoRepository())->totalEnRangoUsd($desde, $hasta);
+        $devoluciones = (new DevolucionesEnReportes())->totalEnRangoUsd($desde, $hasta);
         $cobrado = $cobradoBruto - $devoluciones;
 
         return [
@@ -100,7 +100,7 @@ final class IngresosYCobrosRepository
         foreach ($filas as $fila) {
             $porMes[$fila['mes']] = (float) $fila['total'];
         }
-        foreach ((new NotaCreditoRepository())->porMesUsd($desde, $hasta) as $mes => $devuelto) {
+        foreach ((new DevolucionesEnReportes())->porMesUsd($desde, $hasta) as $mes => $devuelto) {
             $porMes[$mes] = ($porMes[$mes] ?? 0.0) - $devuelto;
         }
         ksort($porMes);

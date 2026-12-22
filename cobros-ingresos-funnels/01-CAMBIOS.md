@@ -177,3 +177,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `RespaldoDeLaBase` (167 → 157): cómo se escribe el peso de un respaldo y el aviso de «pesa menos de la mitad del anterior» pasan a
 	`TamanoDeRespaldo` (44). `RespaldoDeLaBase` conserva `tamanio()` y `FRACCION_MINIMA`, delegando; mismo texto del aviso. Prueba nueva
 	de los límites de unidad y del umbral (`TamanoDeRespaldoTest`).
+
+## Decimosexta pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `NotaCreditoRepository` (174 → 123): lo que las notas aportan a los reportes (`pendientes()`, `totalEnRangoUsd()` y `porMesUsd()`,
+	con el trait `ConsultasEnRango`) pasa a `DevolucionesEnReportes`. `NotaCreditoRepository` conserva emitir, leer y registrar la
+	devolución. Mismas consultas; cambian `DashboardController`, `PagosController`, `NotasCreditoController`, `IngresosYCobrosRepository`
+	y las pruebas.
