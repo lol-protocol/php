@@ -6,7 +6,6 @@ namespace App\Consulta;
 
 use App\Dominio\Validacion;
 use App\Vista\Avisos;
-use DateTimeImmutable;
 
 final class FiltroDePeriodo
 {

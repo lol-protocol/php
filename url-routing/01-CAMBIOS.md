@@ -102,7 +102,15 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `ConPeticiones::sembrar()` ya no es abstracto: vale vacío, y solo las pruebas que agregan datos la redefinen.
 - 🧪 La suite entera, 1.629 pruebas con 1 omitida como antes, y PHPStan 2.1 sin errores. Sin el `OWNER_TOKEN` en `entornoBase()`, `RetiroTest` falla.
 
-## 🧰 Helpers, menos repetición y archivos más cortos (ronda 10)
+## 🧱 Las pruebas largas de las exclusiones, por tema (ronda 10)
+- ♻️ `AccessPolicyRevisorTest` (272) → tres (credenciales, configuración del token y sesión), sobre `Tests\Support\PruebaDelRevisor` (los dos tokens, el entorno limpio y las cabeceras).
+- ♻️ `ExclusionPanelTest` (230) → tres (quién entra, acciones y registro/sesión), sobre `PruebaDelPanelDeExclusion`.
+- ♻️ `ExclusionSolicitudTest` (202) → dos (el formulario y sus límites), sobre `PruebaDelFormularioDeExclusion`.
+- ♻️ `ExclusionPrivacidadTest` (170) → dos (ocultar y lo que la base rechaza), sobre `PruebaDeExclusionPrivacidad`.
+- ♻️ `ConColaDeExclusion`: la cola vacía antes de cada prueba y `repo()`, que repetían los dos panel/formulario. `ConPeticiones` y `ConExclusiones` pasan sus métodos de `private` a `protected` para que las bases los vean.
+- 🧪 Mismas 1.629 pruebas y las mismas 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧰 Helpers, menos repetición y archivos más cortos (ronda 11)
 - ✨ `App\Support\Nucleo\Tiempo`: `marca()` (el texto de una columna TIMESTAMP), `dia()`, `haceMeses()`, `haceDias()`, `horasDesde()`, `diasDesde()` y los tres formatos en UTC (`utcIso`, `utcHttp`, `utcDia`). Sustituye 19 `date('Y-m-d H:i:s', $ahora ?? time())` escritos a mano, las dos copias privadas de `fecha()` (en `RetiroRepository` y `Exclusion/Validacion`), los tres cálculos de «hace N meses» (con `?: 0` en dos y una excepción en el tercero: ahora todos lanzan, que es lo único que no se puede ignorar) y las cuentas de horas y días de los listados.
 - ✨ `App\Cli\Opciones` (`entero()` y `valor()`): lee `--nombre=valor` en los cuatro `Argumentos` de `bin/` en vez de una expresión regular por opción. `Respaldo/Combinacion` recoge las reglas de qué opciones van juntas, que estaban dentro de `Argumentos` (113 → 81 líneas).
 - ✨ `App\Support\Web\SitioUrl::de()`: la dirección pública de un sitio, de su clave del `.env` o de la petición. Estaba escrita tres veces; la del panel de solicitudes además se fiaba de la cabecera `Host` tal cual, y ahora pasa por `HostParser::origen()`, que solo acepta un nombre de host.

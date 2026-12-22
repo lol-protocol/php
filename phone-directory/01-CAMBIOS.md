@@ -80,3 +80,7 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## 🔤 Un solo lugar para revisar UTF-8 (ronda 8)
 - ♻️ `Utf8::valid()` reemplaza 15 llamadas a `mb_check_encoding($x, 'UTF-8')` repetidas en el parser, `PersonName`, `GivenNames` y `TextFolding`; `Utf8::allValid()` reemplaza el mismo bucle («todo texto del registro es UTF-8») que tenían `RecordFinalizer` y `SingleLanguageStreaming`. Mismo comportamiento.
 - 🧪 `Utf8Test` (3 pruebas). phpunit 795 OK, PHPStan 2.1 nivel 8 sin errores.
+
+## 📂 Una sola comprobación de archivo (ronda 9)
+- ♻️ `LineReader::assertReadable()` reemplaza las cuatro comprobaciones «existe / se puede leer» copiadas en `LanguageParsing` y `SingleLanguageParsing` (`parseFile` y `parseFileInBatches` de cada uno). El parser multilingüe ahora también avisa al llamar, y no al leer la primera línea, si el archivo no se puede leer.
+- 🧪 `LineReaderTest` (2 pruebas).

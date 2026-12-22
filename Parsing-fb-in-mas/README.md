@@ -34,7 +34,9 @@ como `phone-directory/`).
   3. Una lista corta propia (`src/Sensibles.php`: salud, religión, política o sindical, vida sexual, origen étnico) en
      español, inglés, francés, portugués, italiano y alemán. Cubre lo que lo anterior no ve: los otros cuatro idiomas
      y las biografías sin verbo («Mapuche. Archivera», «Militante comunista»). Si el filtro ya marcó una categoría, la
-     de esta lista no se repite.
+     de esta lista no se repite. Entiende el texto con la tilde como carácter suelto (forma NFD, que guardan macOS y
+     algunos sitios): «cáncer» se marca igual escrito de una forma o de la otra, y en el cruce «José» compuesto y
+     descompuesto es el mismo nombre.
 
   **Es una ayuda, no una garantía:** las listas son cortas y de palabras sueltas, así que pueden marcar de más y,
   sobre todo, no marcar de menos. Que no salga ninguna marca no quiere decir que el texto esté limpio.

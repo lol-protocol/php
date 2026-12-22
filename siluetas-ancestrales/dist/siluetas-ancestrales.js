@@ -6825,10 +6825,112 @@ Object.assign(__e, { GENERACIONES_MIN, GENERACIONES_MAX, nombreDeRuta, generarFa
 return __e;
 })();
 
+__m['src/hoja/rejilla'] = (() => {
+const __e = {};
+// Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.
+
+const { renderizar } = __m['src/generador/generador'];
+const { escapar } = __m['src/nucleo/texto'];
+
+const ANCHO_CELDA = 150;
+const ANCHO_FIGURA = 130, ALTO_FIGURA = Math.round((ANCHO_FIGURA * 1000) / 600);
+const ALTO_PIE = 44, ALTO_TITULO = 44, MARGEN = 12;
+const MAX_ROTULO = 24;
+const TINTA = '#2b2620', LINEA = '#8a7f6e';
+/** Cómo se rotula a la persona al pie: niño o niña hasta los 12 años, anciano o anciana desde los 65. */
+function rotuloDe({ sexo, edad }) {
+  const f = sexo === 'f';
+  const quien = edad <= 12 ? (f ? 'Niña' : 'Niño') : edad >= 65 ? (f ? 'Anciana' : 'Anciano') : (f ? 'Mujer' : 'Hombre');
+  return `${quien}, ${edad} años`;
+}
+
+/** El <svg> de una persona como figura anidada en (x, y). */
+function figuraAnidada(persona, x, y, detalle) {
+  const svg = renderizar(persona, { detalle });
+  return svg.replace(/^<svg [^>]*>/, `<svg x="${x}" y="${y}" width="${ANCHO_FIGURA}" height="${ALTO_FIGURA}" viewBox="0 0 600 1000" role="img">`);
+}
+
+const acortar = (texto) => (texto.length > MAX_ROTULO ? `${texto.slice(0, MAX_ROTULO - 1)}…` : texto);
+
+function dibujarHoja(figuras, { columnas, filas, titulo, etiquetas, detalle }) {
+  const altoFila = ALTO_FIGURA + (etiquetas ? ALTO_PIE : 12);
+  const W = columnas * ANCHO_CELDA + MARGEN * 2;
+  const H = ALTO_TITULO + filas * altoFila + MARGEN;
+  let cuerpo = '';
+  for (const { indice, persona } of figuras) {
+    const col = (indice - 1) % columnas, fila = Math.floor((indice - 1) / columnas);
+    const x = MARGEN + col * ANCHO_CELDA + (ANCHO_CELDA - ANCHO_FIGURA) / 2, y = ALTO_TITULO + fila * altoFila;
+    cuerpo += figuraAnidada(persona, x, y, detalle);
+    if (etiquetas) {
+      const cx = MARGEN + col * ANCHO_CELDA + ANCHO_CELDA / 2, yTexto = y + ALTO_FIGURA + 14;
+      cuerpo += `<text x="${cx}" y="${yTexto}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${TINTA}">${escapar(acortar(persona.titulo))}</text>`
+        + `<text x="${cx}" y="${yTexto + 14}" text-anchor="middle" font-size="10.5" fill="${LINEA}">${escapar(rotuloDe(persona))}</text>`;
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" font-family="system-ui, -apple-system, sans-serif"><title>${escapar(titulo)}</title>`
+    + `<text x="${W / 2}" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="${TINTA}">${escapar(titulo)}</text>${cuerpo}</svg>`;
+}
+
+Object.assign(__e, { dibujarHoja });
+return __e;
+})();
+
+__m['src/hoja/hoja'] = (() => {
+const __e = {};
+// Hoja de contacto: varias siluetas en una rejilla dentro de un solo SVG, cada una con su atuendo, su sexo y su edad al pie.
+// Sirve para ver de un vistazo qué sale con unas mismas opciones (o con una lista de opciones distintas) y para comparar atuendos.
+
+const { generarPersona } = __m['src/generador/generador'];
+const { dibujarHoja } = __m['src/hoja/rejilla'];
+
+const PERSONAS_MIN = 1, PERSONAS_MAX = 60;
+const COLUMNAS_MIN = 1, COLUMNAS_MAX = 12;
+const PERSONAS_POR_DEFECTO = 12;
+
+/** Columnas por defecto: una rejilla algo más ancha que alta. */
+const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
+
+/**
+ * Construye la hoja de contacto.
+ * opc: { semilla (1 por defecto), personas (un entero de 1 a 60, por defecto 12: cada una con la semilla `${semilla}:${i}`; o una
+ * lista de objetos con las opciones de `generarPersona` de cada una), comun (opciones de `generarPersona` para todas, que cada
+ * objeto de la lista puede pisar), columnas (1 a 12; por defecto la rejilla sale algo más ancha que alta), titulo, etiquetas
+ * (true por defecto: atuendo, sexo y edad al pie de cada figura) y detalle ('minimo' por defecto, 'medio'|'alto') }.
+ * Devuelve { svg, personas: [{ indice, persona }], titulo, columnas, filas }.
+ */
+function generarHoja(opc = {}) {
+  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, detalle = 'minimo' } = opc;
+  if (!['minimo', 'medio', 'alto'].includes(detalle)) throw new Error(`detalle no válido: ${JSON.stringify(detalle)}. Valores posibles: minimo, medio, alto.`);
+  if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
+  if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
+  if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
+  const lista = Array.isArray(personas) ? personas : null;
+  const cantidad = lista ? lista.length : personas;
+  if (!Number.isInteger(cantidad) || cantidad < PERSONAS_MIN || cantidad > PERSONAS_MAX) {
+    throw new Error(`personas no válidas: ${lista ? `una lista de ${cantidad}` : JSON.stringify(personas)}. Debe ser un entero o una lista de ${PERSONAS_MIN} a ${PERSONAS_MAX}.`);
+  }
+  if (lista) lista.forEach((o, i) => { if (typeof o !== 'object' || o === null || Array.isArray(o)) throw new Error(`personas[${i}] debe ser un objeto con opciones de generarPersona.`); });
+  const cols = columnas ?? columnasDe(cantidad);
+  if (!Number.isInteger(cols) || cols < COLUMNAS_MIN || cols > COLUMNAS_MAX) throw new Error(`columnas no válidas: ${JSON.stringify(columnas)}. Debe ser un entero de ${COLUMNAS_MIN} a ${COLUMNAS_MAX}.`);
+
+  const figuras = Array.from({ length: cantidad }, (_, i) => {
+    const opciones = { semilla: `${semilla}:${i + 1}`, ...comun, ...(lista ? lista[i] : {}) };
+    try { return { indice: i + 1, persona: generarPersona(opciones) }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
+  });
+  const filas = Math.ceil(cantidad / cols);
+  const nombre = titulo ?? `Hoja de contacto de ${cantidad} ${cantidad === 1 ? 'silueta' : 'siluetas'}`;
+  return { svg: dibujarHoja(figuras, { columnas: cols, filas, titulo: nombre, etiquetas, detalle }), personas: figuras, titulo: nombre, columnas: cols, filas };
+}
+
+Object.assign(__e, { PERSONAS_MIN, COLUMNAS_MIN, generarHoja });
+return __e;
+})();
+
 __m['src/index'] = (() => {
 const __e = {};
 Object.assign(__e, __m['src/generador/generador']);
 Object.assign(__e, __m['src/familia/familia']);
+Object.assign(__e, __m['src/hoja/hoja']);
 return __e;
 })();
 
