@@ -53,10 +53,7 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
 
     public function insert(PhoneDirectoryEntry $entry): int
     {
-        $stmt = $this->connection()->prepare(PhoneDirectoryTable::INSERT);
-        $stmt->execute($this->insertParams($entry));
-
-        return $this->validateInsertId($this->connection()->lastInsertId());
+        return $this->insertRow(PhoneDirectoryTable::INSERT, $this->insertParams($entry));
     }
 
     /** @param array<PhoneDirectoryEntry> $entries */

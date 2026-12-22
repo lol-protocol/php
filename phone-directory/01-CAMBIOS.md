@@ -84,3 +84,6 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 ## 📂 Una sola comprobación de archivo (ronda 9)
 - ♻️ `LineReader::assertReadable()` reemplaza las cuatro comprobaciones «existe / se puede leer» copiadas en `LanguageParsing` y `SingleLanguageParsing` (`parseFile` y `parseFileInBatches` de cada uno). El parser multilingüe ahora también avisa al llamar, y no al leer la primera línea, si el archivo no se puede leer.
 - 🧪 `LineReaderTest` (2 pruebas).
+
+## 🗃️ Un solo `insert` (ronda 10)
+- ♻️ `BatchInserts::insertRow()` reemplaza el «preparar, ejecutar y validar el id» que copiaban `insert()` de `PhoneDirectoryPDODatabase` y de `JuridicalEntityPDODatabase`. Mismo comportamiento; las pruebas de las bases ya lo cubren.

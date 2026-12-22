@@ -722,9 +722,10 @@ src/
                       que se le cargó la saca y la devuelve AuditoriaAnonimizada),
                       RestauracionDeCliente (deshacerlo dentro del plazo) y PurgaDeAnonimizados
                       (borrar los originales vencidos y contarlos),
-                      FunnelRepository (conversión por etapa, canal, país, género y edad;
-                      sus ingresos por canal y sus cohortes los calculan IngresosPorCanal y
-                      CohortesDeConversion, que él expone) y
+                      FunnelRepository (resumen por etapa, serie mensual y recorrido de un
+                      cliente; sus ingresos por canal y sus cohortes los calculan
+                      IngresosPorCanal y CohortesDeConversion, que él expone),
+                      ConversionPorDimension (esa conversión por canal, país, género y edad) y
                       SegmentacionRepository (top país/ciudad/idioma/género/edad,
                       LTV por cohorte; su `cobradoNetoPorClienteSql()` es la única definición
                       de «cobrado» de un cliente, que usan el LTV y los ingresos por canal)

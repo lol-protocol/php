@@ -144,3 +144,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `FiltroDePeriodo` (196 → 142): la aritmética de fechas (`rango`, `restarMeses`, `rangoAnterior`, `rangoAnioAnterior`) pasa a
 	`RangosDeFechas`, que no lee la URL. `FiltroDePeriodo` se queda con lo que se pide por URL (meses, Desde/Hasta, avisos y
 	`rangoActivo`). Mismas cuentas; cambian `DashboardController` y `FiltroDePeriodoTest`.
+
+## Décima pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `FunnelRepository` (194 → 108): las tablas de conversión por dimensión (`porCanal`, `porPais`, `porGenero`, `porRangoEdad`, la fila
+	«Otros», `ETAPAS_SQL` y `PAISES_EN_LA_TABLA`) pasan a `ConversionPorDimension`. El resumen, la serie mensual, el tiempo promedio y
+	el recorrido de un cliente se quedan, y `resumenEtapas` sigue contando con las mismas columnas (`ConversionPorDimension::ETAPAS_SQL`).
+	Mismas consultas; cambian `FunnelController` y tres pruebas.

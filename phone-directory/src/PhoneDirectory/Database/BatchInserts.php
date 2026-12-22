@@ -11,6 +11,18 @@ use PhoneDirectory\Exception\DatabaseException;
 trait BatchInserts
 {
     /**
+     * Insert one row and return the id the database gave it.
+     *
+     * @param array<string, mixed> $params
+     */
+    protected function insertRow(string $sql, array $params): int
+    {
+        $this->connection()->prepare($sql)->execute($params);
+
+        return $this->validateInsertId($this->connection()->lastInsertId());
+    }
+
+    /**
      * Insert entities in a single transaction, preparing the statement once and reusing it for
      * every row instead of re-preparing per row. $typeGuard skips entities of the wrong type so
      * the returned count reflects rows actually inserted, not loop iterations.

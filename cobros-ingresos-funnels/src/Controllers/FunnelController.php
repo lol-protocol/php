@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\Http\Descarga;
 use App\Vista\Etiquetas;
 use App\Consulta\FiltroDePeriodo;
+use App\Repositories\ConversionPorDimension;
 use App\Repositories\FunnelRepository;
 use App\Repositories\MonedaRepository;
 use App\Vista\View;
@@ -19,16 +20,17 @@ final class FunnelController
         ['desde' => $desde, 'hasta' => $hasta] = $filtros;
 
         $funnelRepo = new FunnelRepository();
+        $conversion = new ConversionPorDimension();
 
         View::render('funnel/conversion', $filtros + [
             'resumen' => $funnelRepo->resumenEtapas($desde, $hasta),
-            'porCanal' => $funnelRepo->porCanal($desde, $hasta),
+            'porCanal' => $conversion->porCanal($desde, $hasta),
             'ingresosPorCanal' => $funnelRepo->ingresosPorCanal($desde, $hasta),
             'clientesSinRecorrido' => $funnelRepo->clientesSinRecorrido(),
             'tasas' => MonedaRepository::estadoDeLasTasas(),
-            'porPais' => $funnelRepo->porPais($desde, $hasta),
-            'porGenero' => $funnelRepo->porGenero($desde, $hasta),
-            'porRangoEdad' => $funnelRepo->porRangoEdad($desde, $hasta),
+            'porPais' => $conversion->porPais($desde, $hasta),
+            'porGenero' => $conversion->porGenero($desde, $hasta),
+            'porRangoEdad' => $conversion->porRangoEdad($desde, $hasta),
             'serieMensual' => $funnelRepo->serieMensual($desde, $hasta),
             'tiempoPromedioConversion' => $funnelRepo->tiempoPromedioConversionDias($desde, $hasta),
             'activePage' => 'funnel',
