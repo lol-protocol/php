@@ -6,6 +6,7 @@ namespace App\Controllers\Genealogy\Retiro;
 
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Support\Nucleo\Textos;
+use App\Support\Web\FormularioPublico;
 
 /**
  * The errors of the form (the 429 is ConLimites').
@@ -24,10 +25,10 @@ trait Avisos
         if (!isset(RetiroRepository::MOTIVOS[$valores['motivo']])) {
             $errores['motivo'] = Textos::t('retiro.err.motivo');
         }
-        if ($valores['detalle'] === '' || mb_strlen($valores['detalle']) > self::MAX_DETALLE || !mb_check_encoding($valores['detalle'], 'UTF-8')) {
-            $errores['detalle'] = Textos::t('retiro.err.detalle', ['max' => self::MAX_DETALLE]);
+        if (FormularioPublico::detalleInvalido($valores['detalle'])) {
+            $errores['detalle'] = Textos::t('retiro.err.detalle', ['max' => FormularioPublico::MAX_DETALLE]);
         }
-        if (strlen($valores['contacto']) > self::MAX_CONTACTO || filter_var($valores['contacto'], FILTER_VALIDATE_EMAIL) === false) {
+        if (FormularioPublico::contactoInvalido($valores['contacto'])) {
             $errores['contacto'] = Textos::t('retiro.err.contacto');
         }
 

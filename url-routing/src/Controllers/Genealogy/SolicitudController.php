@@ -10,6 +10,7 @@ use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
+use App\Support\Web\FormularioPublico;
 
 /**
  * /s/{id}/ — anyone, with an account or without one, can ask what the site holds about a persona, to correct it or to
@@ -24,14 +25,10 @@ class SolicitudController extends BaseController
 {
     use Avisos;
 
-    private const MAX_DETALLE = 2000;
-    private const MAX_CONTACTO = 254;
     /** A solicitud a visitor may send per hour (SOLICITUD_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA. */
     private const MAX_POR_HORA = 3;
     /** Solicitudes waiting about one persona before it stops taking more (SOLICITUD_MAX_PENDIENTES). */
     private const MAX_PENDIENTES = 5;
-    /** The form's decoy field: invisible to a person, filled by a bot that fills every field. */
-    private const CAMPO_TRAMPA = 'sitio_web';
 
     /**
      * @param array<string, mixed> $params
@@ -58,7 +55,7 @@ class SolicitudController extends BaseController
             return $this->handleForbidden();
         }
 
-        if ($this->postString(self::CAMPO_TRAMPA) !== '') {
+        if ($this->postString(FormularioPublico::CAMPO_TRAMPA) !== '') {
             // A bot: the same answer a person gets, without storing anything or saying why.
             log_info('solicitud de datos descartada: campo trampa', ['id' => (int)$id]);
             $this->flash('Recibimos tu solicitud. La revisa una persona.');

@@ -21,7 +21,7 @@ y te pedirá un dato que solo tú sabrías, para comprobar que eres quien dice.<
         <?= $error('derecho') ?>
     </fieldset>
     <div style="position:absolute;left:-10000px" aria-hidden="true">
-        <label>No rellenes este campo <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label>
+        <?= campo_trampa('No rellenes este campo') ?>
     </div>
     <p><label for="detalle">Qué datos y de qué persona</label><br>
         <textarea id="detalle" name="detalle" rows="6" cols="60" maxlength="2000" required<?= isset($errores['detalle']) ? ' aria-describedby="error-detalle"' : '' ?>><?= esc($valor('detalle')) ?></textarea></p>

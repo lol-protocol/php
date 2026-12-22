@@ -11,6 +11,7 @@ use App\Support\Dominio\FiltroPedidos;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Textos;
+use App\Support\Web\FormularioPublico;
 
 /**
  * /r/{id}/ — anyone, with an account or without one, can ask for a page to be withdrawn: the
@@ -23,14 +24,10 @@ class RetiroController extends BaseController
 {
     use Avisos;
 
-    private const MAX_DETALLE = 2000;
-    private const MAX_CONTACTO = 254;
     /** A pedido a visitor may send per hour (RETIRO_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA, the longest window it remembers. */
     private const MAX_POR_HORA = 3;
     /** Pedidos waiting on one page before it stops taking more (RETIRO_MAX_PENDIENTES). */
     private const MAX_PENDIENTES = 10;
-    /** The form's decoy field: invisible to a person, filled by a bot that fills every field. */
-    private const CAMPO_TRAMPA = 'sitio_web';
 
     /**
      * @param array<string, mixed> $params
@@ -57,7 +54,7 @@ class RetiroController extends BaseController
             return $this->handleForbidden();
         }
 
-        if ($this->postString(self::CAMPO_TRAMPA) !== '') {
+        if ($this->postString(FormularioPublico::CAMPO_TRAMPA) !== '') {
             // A bot: the same answer a person gets, without storing anything or saying why.
             log_info('pedido de retiro descartado: campo trampa', ['tipo' => $tipo, 'id' => (int)$id]);
             $this->flash(Textos::t('retiro.flash.trampa'));

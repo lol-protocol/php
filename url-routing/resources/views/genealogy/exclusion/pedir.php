@@ -29,7 +29,7 @@ include __DIR__ . '/../_partials/error-de-campo.php';
         <?= $error('motivo') ?>
     </fieldset>
     <div style="position:absolute;left:-10000px" aria-hidden="true">
-        <label>No llenes este campo <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label>
+        <?= campo_trampa('No llenes este campo') ?>
     </div>
     <button type="submit">Enviar la solicitud</button>
 </form>

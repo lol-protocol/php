@@ -15,7 +15,7 @@ final class AyudasDeVistaTest extends TestCase
     private const FUNCIONES = [
         'view', 'vista_con_error500', 'enlace', 'filtrado', 'accion', 'enlaceLugar', 'accionLugar', 'busqueda', 'cuenta',
         'esc', 't', 'et', 'fecha', 'vida', 'dinero', 'es_propietario', 'get_locale', 'get_csrf_token', 'campo_csrf',
-        'log_info', 'log_error',
+        'campo_trampa', 'log_info', 'log_error',
     ];
 
     public function testTheLoaderDefinesEveryHelperThatTheViewsUse(): void

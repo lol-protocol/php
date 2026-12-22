@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy\Solicitud;
 
 use App\Repositories\Genealogy\SolicitudRepository;
+use App\Support\Web\FormularioPublico;
 
 /**
  * The errors of the form (the 429 is ConLimites').
@@ -23,10 +24,10 @@ trait Avisos
         if (!isset(SolicitudRepository::DERECHOS[$valores['derecho']])) {
             $errores['derecho'] = 'Elige qué quieres pedir.';
         }
-        if ($valores['detalle'] === '' || mb_strlen($valores['detalle']) > self::MAX_DETALLE || !mb_check_encoding($valores['detalle'], 'UTF-8')) {
-            $errores['detalle'] = 'Cuéntanos qué datos y de qué persona, en hasta ' . self::MAX_DETALLE . ' caracteres.';
+        if (FormularioPublico::detalleInvalido($valores['detalle'])) {
+            $errores['detalle'] = 'Cuéntanos qué datos y de qué persona, en hasta ' . FormularioPublico::MAX_DETALLE . ' caracteres.';
         }
-        if (strlen($valores['contacto']) > self::MAX_CONTACTO || filter_var($valores['contacto'], FILTER_VALIDATE_EMAIL) === false) {
+        if (FormularioPublico::contactoInvalido($valores['contacto'])) {
             $errores['contacto'] = 'Escribe un correo donde podamos responderte.';
         }
 

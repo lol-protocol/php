@@ -17,7 +17,7 @@ include __DIR__ . '/../_partials/error-de-campo.php';
         <?= $error('motivo') ?>
     </fieldset>
     <div style="position:absolute;left:-10000px" aria-hidden="true">
-        <label><?= et('retiro.trampa') ?> <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label>
+        <?= campo_trampa(t('retiro.trampa')) ?>
     </div>
     <p><label for="detalle"><?= et('retiro.detalle') ?></label><br>
         <textarea id="detalle" name="detalle" rows="6" cols="60" maxlength="2000" required<?= isset($errores['detalle']) ? ' aria-describedby="error-detalle"' : '' ?>><?= esc($valor('detalle')) ?></textarea></p>
