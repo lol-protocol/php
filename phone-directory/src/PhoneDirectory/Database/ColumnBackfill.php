@@ -10,6 +10,8 @@ use PhoneDirectory\Exception\DatabaseException;
  */
 trait ColumnBackfill
 {
+    use Transactions;
+
     protected function executeWithBackfill(string $selectQuery, string $updateStmt, callable $backfillValuesFn): void
     {
         $result = $this->connection()->query($selectQuery);
@@ -27,19 +29,10 @@ trait ColumnBackfill
         }
 
         $stmt = $this->connection()->prepare($updateStmt);
-        $this->connection()->beginTransaction();
-        try {
+        $this->inTransaction(function () use ($rows, $stmt, $backfillValuesFn): void {
             foreach ($rows as $row) {
                 $stmt->execute($backfillValuesFn($row));
             }
-            $this->connection()->commit();
-        } catch (\Throwable $e) {
-            try {
-                $this->connection()->rollBack();
-            } catch (\Throwable $rollbackError) {
-                // Log but do not suppress original error
-            }
-            throw new DatabaseException(sprintf(DatabaseConstants::ERROR_BACKFILL_TRANSACTION_FAILED, $e->getMessage()), 0, $e);
-        }
+        }, DatabaseConstants::ERROR_BACKFILL_TRANSACTION_FAILED);
     }
 }

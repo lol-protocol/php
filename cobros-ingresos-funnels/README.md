@@ -715,6 +715,7 @@ src/
                       CarteraAbierta (la antigüedad de la cartera; su
                       `saldosAbiertosSql()` es la única definición de cartera),
                       ListadoDeNotas (el listado de notas de crédito por estado y su CSV, de la misma consulta),
+                      SelectoresDeCliente (los clientes e idiomas de los desplegables de alta, que ClienteRepository expone),
                       CobranzaRepository (esa cartera por cliente),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento; el atraso
                       habitual de cada cliente sale de AtrasoHabitual y las cubetas las completa

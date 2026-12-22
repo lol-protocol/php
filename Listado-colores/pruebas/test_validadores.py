@@ -188,12 +188,11 @@ class Lexico(PruebaConErrores):
         self.assertCadaValorRompe("lexico", "rasgos", ("Number=Plur",), "un lema no lleva rasgos", tipo="lema")
 
     def test_un_lema_solo_puede_llevar_el_rasgo_de_propuesta_de_ia(self):
-        filas = real("lexico")
-        i = primera(filas, idioma="es", concepto="white", tipo="lema")
-        filas[i]["rasgos"] = "origen=ia"
+        filas, fila = real_y_fila("lexico", idioma="es", concepto="white", tipo="lema")
+        fila["rasgos"] = "origen=ia"
         self.assertEqual(self.validar(filas), [], "la marca de propuesta sin revisar es válida en un lema")
         for rasgos in ("origen=nativo", "origen=IA", "region=GB"):
-            filas[i]["rasgos"] = rasgos
+            fila["rasgos"] = rasgos
             self.assertSoloError(self.validar(filas), "un lema no lleva rasgos (solo 'origen=ia'")
 
     def test_los_lemas_de_ia_reales_son_solo_los_de_los_huecos(self):
@@ -242,11 +241,10 @@ class Lexico(PruebaConErrores):
         self.assertCadaValorRompe("lexico", "forma", ("", " x", "x ", 'a"b', "a|b"), "forma vacía", tipo="sinonimo", solo=False)
 
     def test_etiqueta_de_sinonimo_o_variante(self):
-        filas = real("lexico")
-        i = primera(filas, tipo="sinonimo")
-        filas[i]["rasgos"] = "foo=bar"
+        filas, fila = real_y_fila("lexico", tipo="sinonimo")
+        fila["rasgos"] = "foo=bar"
         self.assertSoloError(self.validar(filas), "etiqueta no válida")
-        filas[i]["rasgos"] = "registro=coloquial"
+        fila["rasgos"] = "registro=coloquial"
         self.assertEqual(self.validar(filas), [])
 
     def test_orden_roto(self):
@@ -353,9 +351,8 @@ class Evidencia(PruebaConErrores):
         self.assertCadaValorRompe("evidencia", "referencias_mistico", ("no-existe",), "referencia desconocida 'no-existe'", base_mistico="tradicion", resultado=lambda r: r[0])
 
     def test_los_colores_con_estudios_son_exactamente_los_indicados(self):
-        filas = real("evidencia")
-        i = primera(filas, nombre_ingles="red")
-        filas[i]["base_psicologico"], filas[i]["referencias_psicologico"] = "derivado", ""
+        filas, fila = real_y_fila("evidencia", nombre_ingles="red")
+        fila["base_psicologico"], fila["referencias_psicologico"] = "derivado", ""
         self.assertSoloError(self.validar(filas)[0], "los colores con estudios deben ser exactamente")
 
 
