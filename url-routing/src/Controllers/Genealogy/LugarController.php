@@ -40,8 +40,8 @@ class LugarController extends BaseController
     private function render(array $params, string $view, callable $extra): string
     {
         [$ruta, $error] = $this->ruta($params);
-        if ($error !== null) {
-            return $error;
+        if ($error !== null || $ruta === null) {
+            return $error ?? $this->handleNotFound();
         }
 
         $repo = new LugarRepository($this->db(), $this->privacidad());

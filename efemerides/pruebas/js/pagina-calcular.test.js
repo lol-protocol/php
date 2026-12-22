@@ -88,8 +88,8 @@ test('calcular: estilo antiguo cambia la fecha calculada y lo dice; sin la casil
 
 test('calcular: lo inválido lanza con un mensaje para mostrar, no un error interno', () => {
   assert.throws(() => P.calcular(con({ anio: '1900', mes: '2', dia: '29' })), /no existe/);
-  assert.throws(() => P.calcular(con({ hora: '25' })), /hora debe estar/);
-  assert.throws(() => P.calcular(con({ zona: '20' })), /zona debe estar/);
+  assert.throws(() => P.calcular(con({ hora: '25' })), /Escribe la hora como un número/);
+  assert.throws(() => P.calcular(con({ zona: '20' })), /Escribe la diferencia con UT/);
   assert.throws(() => P.calcular(con({ anio: 'x' })), /número entero/);
 });
 
@@ -105,4 +105,13 @@ test('calcular: una fecha que no existe se nombra como la escribió la persona, 
   const bisiesto = { anio: '1699', mes: '2', dia: '29', calendario: 'juliano' };
   assert.match(mensaje(bisiesto), /no existe/);
   assert.equal(mensaje({ ...bisiesto, estiloAntiguo: true }), null);
+});
+
+test('calcular: una hora o una zona ilegibles lanzan; solo si están vacías se calcula sin hora y con UT 0', () => {
+  assert.throws(() => P.calcular(con({ hora: P.ILEGIBLE })), /Escribe la hora/);
+  assert.throws(() => P.calcular(con({ zona: P.ILEGIBLE })), /Escribe la diferencia con UT/);
+  assert.throws(() => P.calcular(con({ hora: '24' })), /Escribe la hora/);
+  assert.throws(() => P.calcular(con({ hora: '-1' })), /Escribe la hora/);
+  assert.equal(P.calcular(con({ hora: '', zona: '' })).resultado.preciso, false);
+  assert.equal(P.calcular(con({ hora: '0', zona: '-14' })).resultado.preciso, true);
 });

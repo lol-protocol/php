@@ -10,18 +10,41 @@ use InvalidArgumentException;
 /** Guard clauses repetidas en los controllers que buscan una entidad por id antes de operar sobre ella. */
 final class Peticion
 {
+    /** El mayor valor de una columna INTEGER de PostgreSQL, el tipo de todos los ids. */
+    private const MAXIMO_ID = 2147483647;
+
     /**
-     * Descarta los parametros de $_GET/$_POST que no sean escalares. Ninguna
-     * pantalla usa parametros repetidos, asi que un "?page[]=x" solo puede
-     * venir de una URL armada a mano; sin esto revienta la primera firma
-     * tipada que lo reciba y sale un 500 (Router::dispatch() lo hacia incluso
-     * sin sesion iniciada, y "?estado[]=x" en Cobros lo mismo). Descartado el
-     * parametro, cada pantalla cae en su valor por defecto.
+     * Deja $_GET/$_POST como las pantallas los esperan. Ninguna usa parametros repetidos, asi que un "?page[]=x"
+     * solo puede venir de una URL armada a mano: se descarta y cada pantalla cae en su valor por defecto. Lo mismo
+     * vale para lo que PostgreSQL rechaza (todo esto daba un 500): los bytes que no son UTF-8 se cambian por "?",
+     * los bytes nulos se quitan y un id que no cabe en un INTEGER pasa al mayor que cabe, que no existe. No pasa a
+     * "0": en el alta de un pago, boleta_id 0 quiere decir "anticipo", y un envio roto habria guardado uno.
      */
     public static function normalizarParametros(): void
     {
-        $_GET = array_filter($_GET, is_scalar(...));
-        $_POST = array_filter($_POST, is_scalar(...));
+        $_GET = self::limpiar($_GET);
+        $_POST = self::limpiar($_POST);
+    }
+
+    /**
+     * @param array<mixed> $parametros
+     * @return array<mixed>
+     */
+    private static function limpiar(array $parametros): array
+    {
+        $limpios = [];
+        foreach ($parametros as $nombre => $valor) {
+            if (!is_scalar($valor)) {
+                continue;
+            }
+            if (is_string($valor)) {
+                $valor = str_replace("\0", '', mb_scrub($valor, 'UTF-8'));
+            }
+            $esId = $nombre === 'id' || str_ends_with((string) $nombre, '_id');
+            $limpios[$nombre] = $esId && abs((float) $valor) > self::MAXIMO_ID ? (string) self::MAXIMO_ID : $valor;
+        }
+
+        return $limpios;
     }
 
     /**

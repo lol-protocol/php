@@ -22,52 +22,25 @@ trait SingleLanguageStreaming
      */
     private function streamLines(iterable $lines): \Generator
     {
-        $buffer = [];
-        $bufferStart = 0;
-        $lineNumber = 0;
-
-        foreach ($lines as $line) {
-            $lineNumber++;
-            $trimmed = trim($line);
-
-            $patterns = $this->getPatterns();
-            if ($trimmed === '' || preg_match($patterns['line_separator'], $trimmed)) {
-                if (!empty($buffer)) {
-                    $this->processBuffer($buffer, $bufferStart);
-                    $buffer = [];
-                    yield from $this->entriesSoFar();
-                }
-                continue;
-            }
-
+        $blocks = LineBlocks::split(
+            $lines,
+            fn (string $line): bool => preg_match($this->getPatterns()['line_separator'], $line) === 1,
             // Most historical directories print one full record per line rather than one field per
             // line; try that shape before falling back to the original multi-line block assumption.
             // Invalid UTF-8 would crash the splitter's /u regex; such lines fall through to the block
             // path, where finalizeEntry() reports the record as a parse error.
-            $single = Utf8::valid($trimmed)
-                ? SingleLineEntrySplitter::split($trimmed, fn($street) => StreetRules::hasStreetWord($street, 'en'), 1)
-                : null;
-            if ($single !== null) {
-                if (!empty($buffer)) {
-                    $this->processBuffer($buffer, $bufferStart);
-                    $buffer = [];
-                }
-                $this->finalizeEntry($single, $lineNumber);
-                yield from $this->entriesSoFar();
-                continue;
+            fn (string $line): ?array => Utf8::valid($line)
+                ? SingleLineEntrySplitter::split($line, fn ($street) => StreetRules::hasStreetWord($street, 'en'), 1)
+                : null
+        );
+        foreach ($blocks as $block) {
+            if (isset($block['single'])) {
+                $this->finalizeEntry($block['single'], $block['line']);
+            } else {
+                $this->processBuffer($block['block'], $block['start']);
             }
-
-            if ($buffer === []) {
-                $bufferStart = $lineNumber;
-            }
-            $buffer[] = $trimmed;
+            yield from $this->entriesSoFar();
         }
-
-        if (!empty($buffer)) {
-            $this->processBuffer($buffer, $bufferStart);
-        }
-
-        yield from $this->entriesSoFar();
     }
 
     /**

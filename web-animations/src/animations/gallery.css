@@ -1,6 +1,10 @@
 /* Estilos exclusivos de la galería (index.html): no los usa ninguna animacion-<id>.*. */
 
-:root { --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --accent: #667eea;
+    --accent-2: #764ba2;
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
@@ -109,7 +113,7 @@ h1 {
 
 .filter-btn.active {
     background: white;
-    color: #667eea;
+    color: var(--accent);
     border-color: white;
     font-weight: 600;
 }
@@ -146,7 +150,7 @@ h1 {
 .card:hover {
     transform: translateY(-10px);
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
-    border-color: #667eea;
+    border-color: var(--accent);
 }
 
 .card-header {
@@ -170,7 +174,7 @@ h1 {
 
 .category-tag {
     background: rgba(102, 126, 234, 0.1);
-    color: #667eea;
+    color: var(--accent);
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 0.8em;
@@ -179,7 +183,7 @@ h1 {
 
 .difficulty-tag {
     background: rgba(118, 75, 162, 0.1);
-    color: #764ba2;
+    color: var(--accent-2);
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 0.8em;
@@ -297,14 +301,14 @@ footer {
 }
 
 .copy-code-btn {
-    background: #667eea;
+    background: var(--accent);
     color: white;
     flex: 1;
     border: none;
 }
 
 .copy-code-btn:hover {
-    background: #764ba2;
+    background: var(--accent-2);
     transform: scale(1.05);
 }
 
@@ -392,7 +396,7 @@ footer {
 
 .modal-section h3 {
     margin: 0 0 12px 0;
-    color: #667eea;
+    color: var(--accent);
     font-size: 1em;
 }
 
@@ -414,7 +418,7 @@ footer {
 }
 
 .category-badge {
-    background: #667eea;
+    background: var(--accent);
 }
 
 .techniques-list {
@@ -429,7 +433,7 @@ footer {
     border-radius: 20px;
     font-size: 0.85em;
     color: #555;
-    border-left: 3px solid #667eea;
+    border-left: 3px solid var(--accent);
 }
 
 .code-block {
@@ -439,7 +443,7 @@ footer {
     font-family: 'Monaco', 'Courier New', monospace;
     font-size: 0.85em;
     color: #333;
-    border-left: 3px solid #667eea;
+    border-left: 3px solid var(--accent);
 }
 
 .code-textarea {
@@ -452,7 +456,7 @@ footer {
 .copy-btn {
     margin-top: 10px;
     padding: 8px 16px;
-    background: #667eea;
+    background: var(--accent);
     color: white;
     border: none;
     border-radius: 6px;
@@ -462,7 +466,7 @@ footer {
 }
 
 .copy-btn:hover {
-    background: #764ba2;
+    background: var(--accent-2);
 }
 
 .links-grid {
@@ -474,7 +478,7 @@ footer {
 .link-btn {
     display: inline-block;
     padding: 10px 16px;
-    background: #667eea;
+    background: var(--accent);
     color: white;
     text-decoration: none;
     border-radius: 6px;
@@ -484,7 +488,7 @@ footer {
 }
 
 .link-btn:hover {
-    background: #764ba2;
+    background: var(--accent-2);
 }
 
 @media (max-width: 768px) {
