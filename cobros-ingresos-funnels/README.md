@@ -855,6 +855,8 @@ src/
                         filtro de fechas: una sola lista de periodos, y lo que
                         se pidio por URL y no se pudo respetar (un periodo que
                         no existe, un rango al reves) se avisa, testeado
+  Consulta/RangosDeFechas.php     la aritmética de esos periodos: el rango de los últimos N meses,
+                        restar meses sin desbordar el día, el rango anterior y el del año anterior
 datos/
   estaticos/            (no cambia sola: va con el código y con git)
     datos-de-ejemplo.php  nombres, ciudades, idiomas y pesos que sortea bin/recrear_con_datos_de_ejemplo.php

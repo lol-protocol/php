@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace LolProtocol\Interruptores;
 
+require_once __DIR__ . '/Archivos.php';
+
 /**
  * Escenas: conjuntos de cambios con nombre (mantenimiento, apagado de emergencia, campaña…), definidos en escenas.json.
  *
@@ -171,15 +173,7 @@ final class Escenas
     /** @param array<string, mixed> $datos */
     private function guardarUltima(array $datos): void
     {
-        $dir = dirname($this->rutaUltima);
-        if (!is_dir($dir) && !mkdir($dir, 0770, true) && !is_dir($dir)) {
-            throw new \RuntimeException("No se puede crear {$dir}");
-        }
-        $temp = $this->rutaUltima . '.' . bin2hex(random_bytes(4)) . '.tmp';
-        $json = json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
-        if (file_put_contents($temp, $json) === false || !chmod($temp, 0660) || !rename($temp, $this->rutaUltima)) {
-            @unlink($temp);
-            throw new \RuntimeException("No se pudo guardar {$this->rutaUltima}");
-        }
+        Archivos::carpeta(dirname($this->rutaUltima));
+        Archivos::escribirAtomico($this->rutaUltima, Archivos::json($datos));
     }
 }
