@@ -23,3 +23,13 @@
 - 🐞 B1 · `servidor-php/codigo/Saneador/MarcaTemporal.php` · `createFromFormat` no falla con un mes 13, un 30 de febrero o las 25 h: las desborda al día siguiente («2026-02-30 25:61:00» pasaba a ser «2026-03-03 02:01:00», «0000-00-00» a un año −1). Ahora una fecha que se desbordó se rechaza (`null`, y la acción se descarta como cualquier fecha inválida).
 - 🐞 B2 · `servidor-php/codigo/Saneador/MarcaTemporal.php` · una fecha ISO con milisegundos (`2026-09-03T19:47:10.123Z`, lo que da `Date.toISOString()`) se descartaba entera; ahora se acepta, con `Z` o con huso.
 - 🐞 B3 · `servidor-php/codigo/Api/AlertasConfigValidacion.php` (nueva) · `POST /api/alerts-config` guardaba otra cosa con un tipo equivocado: `"umbral": [1,2]` valía 1, `"ip_pais": "false"` valía true y `"alertas": "x"` daba un aviso de PHP. Ahora es un 400 (`alertas_invalidas` o `umbral_invalido`), igual que `FiltroValidacion`. Un tipo de alerta desconocido se sigue ignorando y un umbral fuera de 0 a 100 se sigue acotando. Pruebas nuevas en `pruebas/php/`.
+
+## 🧹 DRY: paginar una consulta
+- ✅ D1 · `servidor-php/codigo/Datos/Almacen.php` · `paginar()`: el «COUNT(*) y luego LIMIT/OFFSET» que repetían `AlmacenDatos::usersPage` y `AlmacenAcciones::pagina`, cada uno con su `prepare`, sus `bindValue` y su `execute`. Ahora lo hace una sola función y los dos almacenes dicen solo su SQL.
+- ➕ `AlmacenAcciones` junta los parámetros del usuario y del tipo en `parametros()` y usa `ejecutar()` también en `resumenDiario()`; `vincularComunes()` y los `use PDO` que quedaron sin uso se van.
+- 🧪 Sin pruebas nuevas: las 211 de integración (que ya cubrían búsqueda con `%`, páginas y filtro por tipo) y las 385 de PHP pasan igual que antes; PHPStan limpio.
+
+## 🧹 DRY: leer una fila o un valor
+- ✅ D2 · `servidor-php/codigo/Datos/Almacen.php` · `fila()` (la primera fila o null) y `valor()` (la primera columna o null). Seis almacenes repetían `fetch()`/`fetchColumn()` con su `=== false ? null` o `?: null`: `AlmacenAdministradores`, `AlmacenConfiguracion`, `AlmacenDatos`, `AlmacenFiltros`, `AlmacenIntentosLogin` y `AlmacenNotas`; cada uno queda en una línea.
+- ➕ Una sola regla para «no hay fila»: `null`, nunca `false`. El código nuevo ya no tiene que recordar cuál de los dos devuelve PDO.
+- 🧪 211 de integración, 385 de PHP y PHPStan, igual que antes.

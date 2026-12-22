@@ -8,7 +8,7 @@ Trae un **catálogo grande de ropa** organizado por región, época, sexo y clas
 
 | | |
 |---|---|
-| Atuendos completos | 633, por región, época, sexo y clase social, **de la Antigüedad a 1985**: mundo antiguo, Europa medieval, moderna y del siglo XX, pueblos de todos los continentes y, para genealogía, la ropa de abuelos y bisabuelos (Chile, Latinoamérica, Estados Unidos y Europa de 1850 a 1980: jeans, overoles, ternos, vestidos de cada década, uniformes, oficios, novias y luto) |
+| Atuendos completos | 733, por región, época, sexo y clase social, **de la Antigüedad a 1985**: mundo antiguo, Europa medieval, moderna y del siglo XX, pueblos de todos los continentes y, para genealogía, la ropa de abuelos y bisabuelos (Chile, Latinoamérica, Estados Unidos y Europa de 1850 a 1980: jeans, overoles, ternos, vestidos de cada década, uniformes, oficios, novias y luto) |
 | Prendas | 486 (túnicas, mantos, faldas, pantalones, chaquetas, calzado, joyas…) sobre 16 plantillas paramétricas con decenas de variantes (escotes, mangas, formas, bolsillos, capuchas, pieles…), cada una con su **catálogo de colores y la probabilidad de cada color** |
 | Tintes con nombre | 110, con época y costo aproximados (índigo, cochinilla, púrpura de Tiro, denim, anilinas…) y 70 perfiles de color reutilizables |
 | Etnias y culturas | 137, con los que se estiman región, atuendo, piel, cabello, peinado, barba, complexión y estatura |
@@ -80,6 +80,7 @@ Todo sale de `src/index.js` (y, empaquetado, de `window.SiluetasAncestrales` en 
 | `generarPaleta({ esquema, semilla, base })` | una paleta `{ A, B, C, D }` según un esquema de color |
 | `buscarAtuendos({ region, regiones, prefijos, anio, sexo, clase, edad })` | los atuendos que cumplen los filtros (con `edad`, solo los de esa edad) |
 | `generarFamilia(opciones)`, `nombreDeRuta(ruta)`, `GENERACIONES_MIN`, `GENERACIONES_MAX` | el árbol de ascendencia (ver «Árbol de ascendencia») y el nombre de cada lugar (`'pm'` es «Abuela paterna») |
+| `generarHoja(opciones)`, `PERSONAS_MIN`, `PERSONAS_MAX`, `COLUMNAS_MIN`, `COLUMNAS_MAX` | la hoja de contacto: varias siluetas en un SVG (ver «Hoja de contacto») |
 | `listarCatalogo()`, `listarRegiones()` | cuántas entradas tiene cada parte del catálogo y las regiones con su nombre |
 | `tintesDelAnio(ids, anio)` | los tintes de una lista que ya existían ese año; si ninguno, los más parecidos de su familia, con `sustituye` |
 | `edadesDe(atuendo)` | `[mínima, máxima]` de edades de un atuendo (las que declara, desde 16 si lleva una prenda de adulto, o 2 a 100) |
@@ -128,6 +129,25 @@ f.personas;  // [{ ruta: '', 'p', 'pm'…, rol, generacion, sexo, edad, anio, na
 `ruta` es la cadena de `p` (padre) y `m` (madre) desde la persona: `pm` es la abuela paterna. En `linaje` cada nodo admite `etnia`, `nombre`, `padre` y `madre`; el ancestro que falta hereda la etnia de su hijo. `saludo` y `detalle` valen para todos. Desde la línea de comandos: `node bin/generar.js --familia --generaciones 3 --anio 1985 --linaje linaje.json -o familia.svg`. Ejemplo: [`ejemplos/familia-mapuche-espanol-vasco.svg`](ejemplos/familia-mapuche-espanol-vasco.svg).
 
 Es una ilustración de un linaje **probable**: el pueblo, la ropa y los rasgos salen de las estimaciones del catálogo (con su confianza), no de datos de personas reales.
+
+## Hoja de contacto
+
+`generarHoja` junta varias siluetas en una rejilla dentro de un solo SVG, cada una con el nombre de su atuendo, y su sexo y edad al pie. Sirve para ver de un vistazo qué sale con unas mismas opciones o para comparar atuendos.
+
+```js
+import { generarHoja } from './src/index.js';
+
+// 12 personas de los Andes hacia 1500, cada una con su semilla ('7:1', '7:2'…)
+const h = generarHoja({ semilla: 7, personas: 12, comun: { region: 'andes', anio: 1500 } });
+h.svg;       // la hoja
+h.personas;  // [{ indice, persona }]: lo mismo que devuelve generarPersona
+h.columnas;  // 4 (la rejilla sale algo más ancha que alta si no pides `columnas`)
+
+// o con una lista: cada objeto pisa lo que traiga `comun`
+generarHoja({ columnas: 3, personas: [{ atuendo: 'huaso' }, { region: 'roma', anio: 100, edad: 8 }, { etnia: 'maori', sexo: 'f' }] });
+```
+
+Las opciones son `semilla`, `personas` (un entero de 1 a 60, o una lista de objetos con las opciones de `generarPersona`), `comun`, `columnas` (1 a 12), `titulo`, `etiquetas` (`false` quita los rótulos) y `detalle` (`'minimo'` por defecto, para que pese poco). Desde la línea de comandos: `node bin/generar.js --hoja --cantidad 12 --columnas 4 --region andes --anio 1500 -o hoja.svg`. Para un PNG o un PDF, `node bin/exportar.js hoja.svg hoja.png`. El ejemplo guardado es [`ejemplos/hoja-de-contacto.svg`](ejemplos/hoja-de-contacto.svg).
 
 ## Vista de espalda
 
@@ -275,7 +295,7 @@ Las pruebas revisan que cada tipo de ropa nuevo (escotes, mangas, formas, bolsil
 
 ## Ropa por edad
 
-Un atuendo puede declarar `edades: [mínima, máxima]`. Hay 46 atuendos infantiles (2 a 12 años: europeo campesino, medieval, moderno y del siglo XIX, Roma, Grecia, Egipto, Andes, Corea, Japón, África occidental, oriental y austral, Medio Oriente, sur de Asia, Mesoamérica, México regional, Polinesia, pueblos de Norteamérica, Norteamérica y Latinoamérica modernas, campo chileno, mapuche y Hispanoamérica colonial). Hasta los 12 años `buscarAtuendos({ edad })` y `generarPersona` prefieren el traje infantil de la región si existe; si no, sale uno de adulto **sin** prendas solo de adulto (armadura, toga, hábito, sotana, frac, traje de novia…), que valen desde los 16 años. Con una etnia el niño sigue vistiendo el traje de su pueblo. Son trajes genéricos de confianza baja. Desde los 65 años pasa lo mismo con los 46 atuendos de personas mayores (`datos/catalogo/atuendos/mayores.js`: ropa más cubierta y sobria, con chal, chaleco o manto, en las mismas regiones que los infantiles); un adulto de 64 o menos no los recibe.
+Un atuendo puede declarar `edades: [mínima, máxima]`. Hay 96 atuendos infantiles (2 a 12 años), un niño y una niña por cada una de 46 regiones (Asia oriental y el mundo germano tienen dos pares: coreano y japonés, vikingo y celta): del mundo antiguo, Egipto, Mesopotamia, Grecia, Roma y Bizancio a la Europa medieval, moderna y del siglo XIX, el mundo vikingo y eslavo, el Cáucaso, Asia central, el Himalaya, Corea, Japón, el Sudeste Asiático y el sur de Asia (con sus ramas regionales), Medio Oriente, el Magreb, el Sahel, el Nilo, el Cuerno de África, África occidental, oriental y austral, Oceanía, Polinesia, Rapa Nui, el Ártico, Siberia, Mesoamérica, México, el Caribe, la Amazonia, los Andes, el campo chileno, los mapuches, la Patagonia, el Río de la Plata, la Hispanoamérica colonial y Norteamérica y Latinoamérica modernas. Hasta los 12 años `buscarAtuendos({ edad })` y `generarPersona` prefieren el traje infantil de la región si existe; si no, sale uno de adulto **sin** prendas solo de adulto (armadura, toga, hábito, sotana, frac, traje de novia…), que valen desde los 16 años. Con una etnia el niño sigue vistiendo el traje de su pueblo. Son trajes genéricos de confianza baja. Desde los 65 años pasa lo mismo con los 96 atuendos de personas mayores (`datos/catalogo/atuendos/mayores.js`: ropa más cubierta y sobria, con chal, chaleco o manto, en las mismas regiones que los infantiles); un adulto de 64 o menos no los recibe.
 
 ## Confianza y revisión (para uso antropológico)
 
@@ -305,6 +325,6 @@ Por prioridad (de mayor a menor):
 1. **Referencias `fuente` reales** en atuendos y etnias: hoy no se inventa ninguna. Las pone una persona, cuando las tenga.
 2. **Vista lateral**: solo hay plan, sin código (ver [`docs/vista-lateral.md`](docs/vista-lateral.md)).
 3. **Más profundidad por país**: `node bin/cobertura.js --estado amarillo` lista dónde falta ropa propia.
-4. **Más poses y gestos**, y los atuendos infantiles y de personas mayores de las regiones que aún no los tienen (Mesopotamia, Bizancio, mundo germano y eslavo, Sudeste Asiático, Amazonia, Ártico, Oceanía…).
-5. **Hoja de contacto** con varias siluetas en un mismo SVG.
+4. **Más poses y gestos.** Todas las regiones ya tienen trajes infantiles y de personas mayores; falta afinarlos por época y por pueblo dentro de cada región.
+5. **Hoja de contacto por grupos**: agrupar las figuras por región o por época, con un rótulo para cada grupo.
 6. **`pruebas/` en subcarpetas**: pide cambiar antes el comando de `CLAUDE.md` de la raíz (`node --test 'pruebas/*.test.js'`), en un PR aparte.

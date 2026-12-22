@@ -23,6 +23,7 @@ final class BuscadorDePasajes {
     private final double umbral;
     private final int pasajesParaCapitulo;
     private final double pesoProximidad;
+    private final boolean bm25;
 
     /**
      * @param unidades lo que se busca: párrafos o ventanas de oraciones
@@ -30,20 +31,25 @@ final class BuscadorDePasajes {
      * @param umbral puntaje coseno mínimo para citar un pasaje
      * @param pasajesParaCapitulo en dos pasos: cuántos de los mejores votan por su capítulo
      * @param pesoProximidad en dos pasos: cuánto premia que las palabras de la pregunta estén juntas; 0 = no
+     * @param bm25 en dos pasos: los candidatos salen de BM25 (Indice.buscarBm25) y no del coseno
      */
-    BuscadorDePasajes(Indice indice, Indice indiceTexto, List<Pasaje> unidades, double umbral, int pasajesParaCapitulo, double pesoProximidad) {
+    BuscadorDePasajes(Indice indice, Indice indiceTexto, List<Pasaje> unidades, double umbral, int pasajesParaCapitulo, double pesoProximidad, boolean bm25) {
         this.indice = indice;
         this.indiceTexto = indiceTexto;
         this.unidades = unidades;
         this.umbral = umbral;
         this.pasajesParaCapitulo = pasajesParaCapitulo;
         this.pesoProximidad = pesoProximidad;
+        this.bm25 = bm25;
     }
 
     /** Los pasajes que más se parecen a los términos, del más parecido al menos, y solo los que pasan el umbral. */
     List<Conversador.Cita> buscar(List<String> terminos, int max) {
         if (indiceTexto != null) {
             return enDosPasos(terminos, max);
+        }
+        if (bm25) {
+            return porBm25(terminos, max);
         }
         List<Conversador.Cita> citas = new ArrayList<>();
         for (Indice.Resultado r : indice.buscar(terminos, max)) {
@@ -55,6 +61,25 @@ final class BuscadorDePasajes {
         return citas;
     }
 
+    /** Búsqueda por párrafos con BM25: ordena BM25 y cada pasaje tiene que pasar el umbral con su coseno (ver BuscadorDePasajes.php). */
+    private List<Conversador.Cita> porBm25(List<String> terminos, int max) {
+        Map<Integer, Double> coseno = new java.util.HashMap<>();
+        for (Indice.Resultado r : indice.buscar(terminos, unidades.size())) {
+            coseno.put(r.pasaje(), r.puntaje());
+        }
+        List<Conversador.Cita> citas = new ArrayList<>();
+        for (Indice.Resultado r : indice.buscarBm25(terminos, unidades.size())) {
+            if (citas.size() >= max) {
+                break;
+            }
+            double c = coseno.getOrDefault(r.pasaje(), 0.0);
+            if (c >= umbral) {
+                citas.add(resultado(r.pasaje(), c));
+            }
+        }
+        return citas;
+    }
+
     /** Búsqueda en dos pasos para un libro largo (ver BuscadorDePasajes.php). */
     private List<Conversador.Cita> enDosPasos(List<String> terminos, int max) {
         List<Indice.Resultado> mejores = indice.buscar(terminos, Math.max(pasajesParaCapitulo, CANDIDATOS));
@@ -62,16 +87,19 @@ final class BuscadorDePasajes {
         if (mejores.isEmpty() || mejores.get(0).puntaje() < umbral) {
             return List.of();
         }
+        if (bm25) {
+            mejores = indice.buscarBm25(terminos, Math.max(pasajesParaCapitulo, CANDIDATOS));
+        }
         List<Indice.Resultado> reordenados = indice.reordenarPorProximidad(indice.reordenarPorCobertura(mejores, terminos, PESO_COBERTURA), terminos, pesoProximidad);
         mejores = reordenados.subList(0, Math.min(pasajesParaCapitulo, reordenados.size()));
         Map<String, Double> porCapitulo = new LinkedHashMap<>();
         for (Indice.Resultado r : mejores) {
-            porCapitulo.merge(unidades.get(r.pasaje()).capitulo(), r.puntaje(), Double::sum);
+            porCapitulo.merge(unidades.get(r.pasaje()).capitulo(), r.puntaje(), Math::max);
         }
         List<Map.Entry<String, Double>> capitulos = new ArrayList<>(porCapitulo.entrySet());
         capitulos.sort((a, b) -> Double.compare(b.getValue(), a.getValue())); // estable: a igual puntaje, el primero que apareció
 
-        List<Indice.Resultado> porTexto = indiceTexto.buscar(terminos, unidades.size());
+        List<Indice.Resultado> porTexto = bm25 ? indiceTexto.buscarBm25(terminos, unidades.size()) : indiceTexto.buscar(terminos, unidades.size());
         int corte = Math.min(CANDIDATOS * 3, porTexto.size());
         List<Indice.Resultado> unidos = new ArrayList<>(indiceTexto.reordenarPorProximidad(
             indiceTexto.reordenarPorCobertura(porTexto.subList(0, corte), terminos, PESO_COBERTURA), terminos, pesoProximidad));

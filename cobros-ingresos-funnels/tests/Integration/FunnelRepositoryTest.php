@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\ConversionPorDimension;
 use App\Repositories\FunnelRepository;
 
 /**
@@ -126,7 +127,7 @@ final class FunnelRepositoryTest extends IntegracionTestCase
         $this->visitantes($pais, 2, 1, '65+');             // uno llega a cliente
         $this->visitantes($pais, 1, 0, 'Menor de 18');
 
-        $filas = (new FunnelRepository())->porRangoEdad('1950-01-01', '1950-12-31');
+        $filas = (new ConversionPorDimension())->porRangoEdad('1950-01-01', '1950-12-31');
         $porTramo = array_column($filas, null, 'etiqueta');
 
         self::assertSame(['35-44', '65+', 'Menor de 18'], array_keys($porTramo), 'de mas a menos visitantes');
@@ -144,9 +145,10 @@ final class FunnelRepositoryTest extends IntegracionTestCase
         }
 
         $repo = new FunnelRepository();
-        $filas = $repo->porPais('1950-01-01', '1950-12-31');
+        $conversion = new ConversionPorDimension();
+        $filas = $conversion->porPais('1950-01-01', '1950-12-31');
 
-        self::assertCount(FunnelRepository::PAISES_EN_LA_TABLA + 1, $filas);
+        self::assertCount(ConversionPorDimension::PAISES_EN_LA_TABLA + 1, $filas);
         self::assertSame(array_column(array_slice($paises, 0, 10), 'nombre'), array_column(array_slice($filas, 0, 10), 'etiqueta'));
         $otros = $filas[10];
         self::assertSame('Otros (3 países)', $otros['etiqueta']);
@@ -168,7 +170,7 @@ final class FunnelRepositoryTest extends IntegracionTestCase
             $this->visitantes($pais['codigo'], 11 - $i);
         }
 
-        $filas = (new FunnelRepository())->porPais('1950-01-01', '1950-12-31');
+        $filas = (new ConversionPorDimension())->porPais('1950-01-01', '1950-12-31');
 
         self::assertSame(array_column($paises, 'nombre'), array_column($filas, 'etiqueta'), 'los once con su nombre, sin fila «Otros»');
     }
@@ -188,7 +190,7 @@ final class FunnelRepositoryTest extends IntegracionTestCase
         // Con el plan por defecto la base agrupa ordenando por nombre y los empates salen alfabeticos
         // aunque la consulta no los desempate. Sin ordenar, agrupa con hash y los empates salen como caigan.
         Database::connection()->exec('SET LOCAL enable_sort = off');
-        $filas = (new FunnelRepository())->porPais('1950-01-01', '1950-12-31');
+        $filas = (new ConversionPorDimension())->porPais('1950-01-01', '1950-12-31');
 
         self::assertSame($paises[9]['nombre'], $filas[9]['etiqueta'], 'entre los empatados se nombra el de nombre menor');
         self::assertSame('Otros (2 países)', $filas[10]['etiqueta']);
@@ -196,18 +198,19 @@ final class FunnelRepositoryTest extends IntegracionTestCase
 
     /**
      * Las tablas «por canal / pais / genero / rango de edad» y el resumen comparten las columnas de
-     * etapa (FunnelRepository::ETAPAS_SQL): cada tabla tiene que repartir exactamente lo mismo que
+     * etapa (ConversionPorDimension::ETAPAS_SQL): cada tabla tiene que repartir exactamente lo mismo que
      * el resumen, etapa por etapa. «Otros» de la de paises cuenta como una fila mas.
      */
     public function testTodasLasTablasPorDimensionSumanLoMismoQueElResumen(): void
     {
         $repo = new FunnelRepository();
+        $conversion = new ConversionPorDimension();
         $resumen = $repo->resumenEtapas('2000-01-01', '2100-01-01');
         $tablas = [
-            'canal' => $repo->porCanal('2000-01-01', '2100-01-01'),
-            'pais' => $repo->porPais('2000-01-01', '2100-01-01'),
-            'genero' => $repo->porGenero('2000-01-01', '2100-01-01'),
-            'rango de edad' => $repo->porRangoEdad('2000-01-01', '2100-01-01'),
+            'canal' => $conversion->porCanal('2000-01-01', '2100-01-01'),
+            'pais' => $conversion->porPais('2000-01-01', '2100-01-01'),
+            'genero' => $conversion->porGenero('2000-01-01', '2100-01-01'),
+            'rango de edad' => $conversion->porRangoEdad('2000-01-01', '2100-01-01'),
         ];
 
         foreach ($tablas as $nombre => $filas) {
@@ -229,7 +232,7 @@ final class FunnelRepositoryTest extends IntegracionTestCase
     {
         $funnelRepo = new FunnelRepository();
         $resumen = $funnelRepo->resumenEtapas('2000-01-01', '2100-01-01');
-        $porCanal = $funnelRepo->porCanal('2000-01-01', '2100-01-01');
+        $porCanal = (new ConversionPorDimension())->porCanal('2000-01-01', '2100-01-01');
 
         self::assertSame($resumen['visitantes'], array_sum(array_column($porCanal, 'visitantes')));
         self::assertSame($resumen['clientes'], array_sum(array_column($porCanal, 'clientes')));

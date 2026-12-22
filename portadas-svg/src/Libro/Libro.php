@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Libro;
 
-use PortadasSvg\Apoyo\Archivos;
 use PortadasSvg\Dibujo\Degradado;
+use PortadasSvg\Libro\Lectura\ArchivoDeLibro;
 use PortadasSvg\Libro\Lectura\LectorDeColores;
 use PortadasSvg\Libro\Lectura\LectorDeFormato;
 use PortadasSvg\Libro\Lectura\LectorDeTextos;
@@ -60,36 +60,7 @@ final class Libro
 
     public static function desdeArchivo(string $ruta): self
     {
-        $contenido = Archivos::leerONulo($ruta) ?? throw new \InvalidArgumentException("$ruta: no existe o no se puede leer.");
-        try {
-            $datos = json_decode($contenido, true, 512, JSON_THROW_ON_ERROR);
-        } catch (\JsonException $error) {
-            throw new \InvalidArgumentException("$ruta: el JSON no es válido (" . $error->getMessage() . '). Revisa comas, comillas y llaves.');
-        }
-        // Un objeto vacío ({}) también sale como [], así que solo se rechazan las listas con algo dentro.
-        if (!is_array($datos) || ($datos !== [] && array_is_list($datos))) {
-            throw new \InvalidArgumentException("$ruta: el JSON debe ser un objeto con los datos del libro, no una lista ni un valor suelto.");
-        }
-
-        return self::desdeArray(pathinfo($ruta, PATHINFO_FILENAME), self::rutasDesde(dirname($ruta), Campos::conClavesDeTexto($datos)));
-    }
-
-    /**
-     * Las rutas de `imagen` y `logo` se escriben respecto a la carpeta del archivo del libro (o de la lista): aquí se
-     * convierten en rutas que valen desde cualquier carpeta.
-     *
-     * @param array<string, mixed> $datos
-     * @return array<string, mixed>
-     */
-    public static function rutasDesde(string $carpeta, array $datos): array
-    {
-        foreach (['imagen', 'logo'] as $campo) {
-            if (isset($datos[$campo]) && is_string($datos[$campo]) && trim($datos[$campo]) !== '' && !str_starts_with(trim($datos[$campo]), '/')) {
-                $datos[$campo] = $carpeta . '/' . trim($datos[$campo]);
-            }
-        }
-
-        return $datos;
+        return self::desdeArray(pathinfo($ruta, PATHINFO_FILENAME), ArchivoDeLibro::datos($ruta));
     }
 
     /** @param array<string, mixed> $datos */
@@ -106,14 +77,7 @@ final class Libro
         $tradicion = LectorDeTextos::clasificacion($campos, 'tradicion', Catalogo::tradicion(...));
         $categoria = LectorDeTextos::clasificacion($campos, 'categoria', Catalogo::categoria(...));
         $colores = LectorDeColores::leer($campos, $plantilla, $categoria);
-        $idioma = LectorDeTextos::texto($campos, 'idioma', 'es');
-        if (preg_match('/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/D', $idioma) !== 1) {
-            throw $campos->error("'idioma' debe ser un código como es, en o pt-BR.");
-        }
-        $direccion = LectorDeTextos::texto($campos, 'lomo_direccion', 'arriba-abajo');
-        if (!in_array($direccion, self::LOMO_DIRECCIONES, true)) {
-            throw $campos->error("'lomo_direccion' debe ser " . implode(' o ', self::LOMO_DIRECCIONES) . '.');
-        }
+        $idioma = LectorDeTextos::idioma($campos);
 
         return new self(
             id: $id,
@@ -122,7 +86,7 @@ final class Libro
             plantilla: $plantilla,
             colores: $colores,
             degradado: $campos->tiene('degradado') ? $campos->conId(static fn (): Degradado => Degradado::desdeArray($campos->objeto('degradado'), $colores['fondo'], $colores['texto'])) : null,
-            lomoDireccion: $direccion,
+            lomoDireccion: LectorDeFormato::lomoDireccion($campos),
             idioma: $idioma,
             tradicion: $tradicion['slug'] ?? null,
             categoria: $categoria['slug'] ?? null,
@@ -131,11 +95,4 @@ final class Libro
             imagenOpacidad: $campos->numero('imagen_opacidad', self::IMAGEN_OPACIDAD, 0.0, 1.0),
         );
     }
-
-
-
-
-
-
-
 }

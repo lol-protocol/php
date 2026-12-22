@@ -111,7 +111,8 @@
     V.ficha.marcarElegido(lista, id);
     // Las texturas se generan la primera vez; mientras tanto se muestra la ficha.
     V.ficha.mostrarFicha(ficha, canvas, a, DATOS.astros);
-    if (contexto.gl) {
+    // Con el contexto perdido no se genera nada: al recuperarlo se prepara el astro elegido.
+    if (contexto.gl && !contexto.perdido) {
       astrosEnGpu.preparar(a);
       dibujante.dibujar();
       estado.sucio = false;

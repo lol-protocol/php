@@ -27,7 +27,7 @@ final class ResumenDeMedidas
             '',
             'Tamaño de cada archivo, con sangrado (ancho × alto):',
         ];
-        foreach (Generador::piezas($libro) as $archivo => [$vista]) {
+        foreach (Piezas::de($libro) as $archivo => [$vista]) {
             $zona = $medidas->vista($vista);
             $lineas[] = "  $archivo: " . Numeros::mm($zona->ancho) . ' × ' . Numeros::mm($zona->alto) . ' mm';
         }

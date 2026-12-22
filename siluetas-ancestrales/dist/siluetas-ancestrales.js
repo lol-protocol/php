@@ -1663,6 +1663,56 @@ const ATUENDOS_INFANTILES = [
   A('colonial-nina', 'Niña de la Hispanoamérica colonial', 'hispanoamerica-colonial', [1550, 1820], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco zapatos-cuero', { A: 'azul-andino rojo-granza verde-musgo', B: BL, C: BL, D: 'cobre' }, { ...base, peinados: 'trenzas-dos recogido', pieles: 'oliva oliva-clara canela bronce' }),
   A('europa-moderna-nino', 'Niño de la Europa moderna', 'europa-moderna', [1450, 1750], 'm', 'baja', 'camisa-medieval chaleco-corto calzones-rodilla calzas-largas zapatos-cuero', { A: 'lana-parda nogal verde-musgo', B: 'crudo', C: 'lana-negra', D: 'cobre' }, { ...base, peinados: 'corto flequillo', pieles: 'porcelana clara clara-calida' }),
   A('europa-moderna-nina', 'Niña de la Europa moderna', 'europa-moderna', [1450, 1750], 'f', 'baja', 'blusa-campesina corpino falda-larga delantal-blanco zuecos', { A: 'rojo-granza indigo verde-musgo', B: 'crudo', C: 'crudo', D: 'cobre' }, { ...base, peinados: 'trenza-una recogido', pieles: 'porcelana clara clara-calida' }),
+  A('mesopotamia-nino', 'Niño mesopotámico', 'mesopotamia', [-3000, -500], 'm', 'baja', 'tunica-sumeria sandalias-cuero', { A: 'lana-clara crudo', B: 'lana-parda', C: 'rojo-ocre', D: 'bronce' }, { ...base, peinados: 'corto rizos', pieles: 'oliva oliva-clara canela' }),
+  A('mesopotamia-nina', 'Niña mesopotámica', 'mesopotamia', [-3000, -500], 'f', 'baja', 'tunica-sumeria sandalias-cuero', { A: 'lana-clara crudo azafran', B: 'indigo-claro', C: 'rojo-ocre indigo', D: 'bronce' }, { ...base, peinados: 'recogido', pieles: 'oliva oliva-clara canela' }),
+  A('bizancio-nino', 'Niño bizantino', 'bizancio', [330, 1453], 'm', 'baja', 'tunica-bizantina zapatos-hebilla', { A: 'azul-ultramar borravino', B: 'lana-parda', C: 'borravino', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'oliva-clara oliva' }),
+  A('bizancio-nina', 'Niña bizantina', 'bizancio', [330, 1453], 'f', 'baja', 'tunica-bizantina zapatos-hebilla', { A: 'azul-ultramar borravino', B: 'lana-parda', C: 'borravino', D: 'plata' }, { ...base, peinados: 'recogido', pieles: 'oliva-clara oliva' }),
+  A('germano-nino', 'Niño vikingo', 'germano', [750, 1100], 'm', 'baja', 'tunica-vikinga bragas-holgadas botas-cuero', { A: 'indigo verde-musgo lana-parda', B: 'lana-parda', C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto trenza-una', pieles: 'porcelana clara' }),
+  A('germano-nina', 'Niña vikinga', 'germano', [750, 1100], 'f', 'baja', 'tunica-vikinga vestido-delantal-vikingo zapatos-cuero', { A: 'indigo-claro crudo rojo-granza', B: 'verde-musgo', C: 'azul-celeste', D: 'bronce' }, { ...base, peinados: 'trenza-una recogido', pieles: 'porcelana clara' }),
+  A('eslavo-nino', 'Niño eslavo', 'eslavo', [900, 1920], 'm', 'baja', 'rubakha bragas-holgadas botas-cuero', { A: 'crudo blanco-lino rojo-ocre', B: 'rojo-granza', C: 'rojo-granza', D: 'rojo-granza' }, { ...base, peinados: 'bob corto', pieles: 'porcelana clara' }),
+  A('eslavo-nina', 'Niña eslava', 'eslavo', [900, 1920], 'f', 'baja', 'rubakha-larga sarafan botas-cuero', { A: 'rojo-granza indigo verde-hoja', B: 'blanco-lino', C: 'azafran', D: 'oro' }, { ...base, peinados: 'trenza-una coletas', pieles: 'porcelana clara' }),
+  A('judio-nino', 'Niño askenazí', 'judio', [1600, 1940], 'm', 'baja', 'camisa-blanca pantalon-recto botas-cuero', { A: 'lana-negra gris-pizarra', B: 'marfil', C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('judio-nina', 'Niña askenazí', 'judio', [1600, 1940], 'f', 'baja', 'vestido-sencillo chal-lana botas-cuero', { A: 'indigo-claro rojo-granza crudo', B: 'crudo', C: 'indigo', D: 'cobre' }, { ...base, peinados: 'trenzas-dos recogido', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('sudeste-asiatico-nino', 'Niño del Sudeste Asiático', 'sudeste-asiatico', [1400, 1980], 'm', 'baja', 'baju-kurung sarong sandalias-cuero', { A: 'indigo verde-hoja rojo-granza', B: 'rojo-granza azafran', C: 'oro', D: 'oro' }, { ...base, peinados: 'corto', pieles: 'oliva canela bronce' }),
+  A('sudeste-asiatico-nina', 'Niña del Sudeste Asiático', 'sudeste-asiatico', [1400, 1980], 'f', 'baja', 'kebaya sarong sandalias-cuero', { A: 'verde-jade rojo-cartamo azul-celeste', B: 'indigo-profundo rojo-granza', C: 'oro', D: 'oro' }, { ...base, peinados: 'recogido', pieles: 'oliva canela bronce' }),
+  A('africa-norte-nino', 'Niño del Magreb', 'africa-norte', [700, 1950], 'm', 'baja', 'djellaba sirwal zapatillas', { A: 'crudo lana-parda indigo-claro gris-ceniza', B: 'crudo', C: 'indigo rojo-granza', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'oliva canela bronce' }),
+  A('africa-norte-nina', 'Niña del Magreb', 'africa-norte', [700, 1950], 'f', 'baja', 'chilaba zapatillas', { A: 'indigo rojo-granza verde-hoja azafran', B: 'blanco-lino', C: 'plata', D: 'plata' }, { ...base, peinados: 'trenzas-dos recogido', pieles: 'oliva canela bronce' }),
+  A('asia-central-nino', 'Niño de Asia central', 'asia-central', [1200, 1950], 'm', 'baja', 'del-mongol faja-del botas-mongolas', { A: 'indigo rojo-granza verde-botella', B: 'azafran', C: 'azafran', D: 'plata' }, { ...base, peinados: 'corto trenza-una', pieles: 'clara-calida oliva-clara oliva' }),
+  A('asia-central-nina', 'Niña de Asia central', 'asia-central', [1200, 1950], 'f', 'baja', 'del-mongol faja-del botas-mongolas', { A: 'indigo rojo-cochinilla verde-botella', B: 'azafran', C: 'azafran', D: 'plata' }, { ...base, peinados: 'trenzas-dos', pieles: 'clara-calida oliva-clara oliva' }),
+  A('africa-sahel-nino', 'Niño del Sahel', 'africa-sahel', [1000, 1950], 'm', 'baja', 'boubou sokoto sandalias-cuero', { A: 'azul-celeste blanco-lino indigo', B: 'blanco-lino', C: 'azafran', D: 'plata' }, { ...base, peinados: 'rapado', pieles: 'canela bronce cobre castana ebano-claro' }),
+  A('africa-sahel-nina', 'Niña del Sahel', 'africa-sahel', [1000, 1950], 'f', 'baja', 'wrap-top kanga sandalias-cuero', { A: 'rojo-cartamo azafran indigo verde-hoja', B: 'azafran', C: 'oro', D: 'oro' }, { ...base, peinados: 'trenzas-dos', pieles: 'canela bronce cobre castana ebano-claro' }),
+  A('asia-himalaya-nino', 'Niño del Himalaya', 'asia-himalaya', [1000, 1950], 'm', 'baja', 'chuba-tibetana faja-del botas-tibetanas', { A: 'rojo-cochinilla lana-parda borravino', B: 'azafran', C: 'azafran', D: 'plata' }, { ...base, peinados: 'corto trenza-una', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('asia-himalaya-nina', 'Niña del Himalaya', 'asia-himalaya', [1000, 1950], 'f', 'baja', 'chuba-tibetana pangden botas-tibetanas', { A: 'lana-negra indigo-profundo borravino', B: 'rojo-cochinilla azul-celeste azafran', C: 'azafran', D: 'turquesa' }, { ...base, peinados: 'trenzas-dos', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('caribe-nino', 'Niño taíno', 'caribe', [1000, 1550], 'm', 'baja', 'maxtlatl descalzo', { A: 'algodon-crudo crudo', B: 'rojo-ocre', C: 'rojo-ocre', D: 'oro' }, { ...base, peinados: 'flequillo largo-liso', pieles: 'canela bronce cobre' }),
+  A('caribe-nina', 'Niña taína', 'caribe', [1000, 1550], 'f', 'baja', 'nagua descalzo', { A: 'algodon-crudo rojo-ocre azul-celeste', B: 'rojo-ocre', C: 'rojo-ocre', D: 'oro' }, { ...base, peinados: 'largo-liso trenzas-dos', pieles: 'canela bronce cobre' }),
+  A('rio-de-la-plata-nino', 'Niño rioplatense', 'rio-de-la-plata', [1750, 1950], 'm', 'baja', 'camisa-rotos chiripa faja-huasa botas-cuero', { A: 'lana-parda rojo-tierra azul-plomo alpaca-cafe', B: 'rojo-granza crudo', C: 'rojo-granza', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('rio-de-la-plata-nina', 'Niña rioplatense', 'rio-de-la-plata', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-larga delantal-blanco zapatos-cuero', { A: 'azul-plomo rojo-granza lana-parda verde-musgo', B: 'blanco-lino crudo', C: 'blanco-lino crudo', D: 'cobre' }, { ...base, peinados: 'trenzas-dos recogido', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('africa-nilo-nino', 'Niño del Nilo', 'africa-nilo', [1500, 1950], 'm', 'baja', 'jalabiya-algodon sandalias-cuero', { A: 'blanco-lino crudo marfil', B: 'blanco-lino crudo', C: 'indigo', D: 'plata' }, { ...base, peinados: 'rapado corto', pieles: 'castana ebano-claro ebano' }),
+  A('africa-nilo-nina', 'Niña del Nilo', 'africa-nilo', [1500, 1950], 'f', 'baja', 'tob-sudanes sandalias-cuero', { A: 'rojo-cartamo azul-ultramar verde-esmeralda azafran', B: 'azafran', C: 'oro', D: 'oro' }, { ...base, peinados: 'trenzas-pegadas trenzas-dos', pieles: 'castana ebano-claro ebano' }),
+  A('africa-cuerno-nino', 'Niño del Cuerno de África', 'africa-cuerno', [1000, 1950], 'm', 'baja', 'shamma sandalias-cuero', { A: 'algodon-crudo blanco-lino', B: 'rojo-cartamo', C: 'rojo-cartamo azafran verde-hoja', D: 'oro' }, { ...base, peinados: 'rapado corto', pieles: 'canela bronce cobre castana' }),
+  A('africa-cuerno-nina', 'Niña del Cuerno de África', 'africa-cuerno', [1000, 1950], 'f', 'baja', 'habesha-kemis sandalias-cuero', { A: 'algodon-crudo blanco-lino', B: 'rojo-cartamo', C: 'rojo-cartamo azafran verde-hoja', D: 'oro' }, { ...base, peinados: 'trenzas-dos', pieles: 'canela bronce cobre castana' }),
+  A('amazonia-nino', 'Niño amazónico', 'amazonia', [1500, 1950], 'm', 'baja', 'cushma descalzo', { A: 'algodon-crudo tabaco rojo-ocre', B: 'nogal', C: 'rojo-ocre', D: 'turquesa' }, { ...base, peinados: 'flequillo largo-liso', pieles: 'canela bronce cobre' }),
+  A('amazonia-nina', 'Niña amazónica', 'amazonia', [1500, 1950], 'f', 'baja', 'cushma descalzo', { A: 'algodon-crudo tabaco rojo-ocre', B: 'nogal', C: 'rojo-ocre', D: 'turquesa' }, { ...base, peinados: 'largo-liso trenzas-dos', pieles: 'canela bronce cobre' }),
+  A('oceania-nino', 'Niño maorí', 'oceania', [1200, 1900], 'm', 'baja', 'piupiu korowai descalzo', { A: 'lana-negra crudo piel-guanaco', B: 'rojo-ocre', C: 'rojo-ocre', D: 'verde-jade' }, { ...base, peinados: 'largo-liso', pieles: 'canela bronce cobre' }),
+  A('oceania-nina', 'Niña maorí', 'oceania', [1200, 1900], 'f', 'baja', 'piupiu korowai descalzo', { A: 'lana-negra crudo piel-guanaco', B: 'rojo-ocre', C: 'rojo-ocre', D: 'verde-jade' }, { ...base, peinados: 'largo-liso trenza-una', pieles: 'canela bronce cobre' }),
+  A('artico-nino', 'Niño sami', 'artico', [1700, 1950], 'm', 'baja', 'tunica-corta-lana pantalon-recto botas-piel', { A: 'azul-ultramar azul-marino', B: 'rojo-cartamo', C: 'gualda', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'porcelana clara clara-calida' }),
+  A('artico-nina', 'Niña sami', 'artico', [1700, 1950], 'f', 'baja', 'vestido-sencillo-corto chal-lana botas-piel', { A: 'azul-ultramar azul-marino', B: 'rojo-cartamo', C: 'gualda', D: 'plata' }, { ...base, peinados: 'trenza-una', pieles: 'porcelana clara clara-calida' }),
+  A('siberia-nino', 'Niño siberiano', 'siberia', [1000, 1950], 'm', 'baja', 'parka-siberiana pantalon-piel botas-piel', { A: 'piel-guanaco cuero lana-parda', B: 'piel-nutria', C: 'rojo-ocre', D: 'crudo' }, { ...base, peinados: 'corto', pieles: 'clara clara-calida oliva-clara' }),
+  A('siberia-nina', 'Niña siberiana', 'siberia', [1000, 1950], 'f', 'baja', 'parka-siberiana pantalon-piel botas-piel', { A: 'piel-guanaco cuero lana-parda', B: 'piel-nutria', C: 'rojo-cochinilla', D: 'plata' }, { ...base, peinados: 'trenzas-dos', pieles: 'clara clara-calida oliva-clara' }),
+  A('caucaso-nino', 'Niño del Cáucaso', 'caucaso', [1700, 1950], 'm', 'baja', 'camisa-blanca pantalon-recto faja-del botas-altas', { A: 'lana-negra gris-ceniza tabaco borravino', B: 'blanco-lino crudo', C: 'plata', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('caucaso-nina', 'Niña del Cáucaso', 'caucaso', [1700, 1950], 'f', 'baja', 'vestido-caucasico zapatillas', { A: 'borravino azul-ultramar verde-botella lana-negra', B: 'blanco-lino crudo', C: 'plata', D: 'oro' }, { ...base, peinados: 'trenzas-dos', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('patagonia-nino', 'Niño tehuelche', 'patagonia-fueguina', [1500, 1930], 'm', 'baja', 'quillango botas-piel', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { ...base, peinados: 'largo-liso', pieles: 'canela bronce cobre' }),
+  A('patagonia-nina', 'Niña tehuelche', 'patagonia-fueguina', [1500, 1930], 'f', 'baja', 'quillango botas-piel', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { ...base, peinados: 'trenzas-dos largo-liso', pieles: 'canela bronce cobre' }),
+  A('rapa-nui-nino', 'Niño rapanui', 'rapa-nui', [800, 1900], 'm', 'baja', 'maro descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'corto', pieles: 'canela bronce cobre' }),
+  A('rapa-nui-nina', 'Niña rapanui', 'rapa-nui', [800, 1900], 'f', 'baja', 'top-fibra tapa-pareo descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'largo-ondulado trenza-una', pieles: 'canela bronce cobre' }),
+  A('asia-sur-regional-nino', 'Niño del subcontinente indio', 'asia-sur-regional', [1500, 1950], 'm', 'baja', 'kurta salwar zapatillas', { A: 'blanco-lino azul-celeste azafran', B: 'blanco-lino crudo', C: 'azul-ultramar', D: 'plata' }, { ...base, peinados: 'corto', pieles: 'oliva oliva-clara canela bronce' }),
+  A('asia-sur-regional-nina', 'Niña del subcontinente indio', 'asia-sur-regional', [1500, 1950], 'f', 'baja', 'kameez salwar sandalias-cuero', { A: 'rojo-cartamo verde-esmeralda azul-ultramar', B: 'blanco-lino crudo', C: 'oro', D: 'oro' }, { ...base, peinados: 'trenza-una', pieles: 'oliva oliva-clara canela bronce' }),
+  A('sudeste-regional-nino', 'Niño del Sudeste Asiático continental e insular', 'sudeste-regional', [1700, 1950], 'm', 'baja', 'chaqueta-mao pantalon-chino sandalias-cuero', { A: 'indigo lana-negra crudo', B: 'blanco-lino crudo', C: 'indigo', D: 'cobre' }, { ...base, peinados: 'corto rapado', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('sudeste-regional-nina', 'Niña del Sudeste Asiático continental e insular', 'sudeste-regional', [1700, 1950], 'f', 'baja', 'blusa-campesina falda-larga descalzo', { A: 'indigo rojo-granza azafran', B: 'crudo', C: 'rojo-granza', D: 'plata' }, { ...base, peinados: 'trenza-una recogido', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('mundo-antiguo-nino', 'Niño del mundo antiguo', 'mundo-antiguo', [-1200, -100], 'm', 'baja', 'tunica-sumeria cinturon-cuero sandalias-cuero', { A: 'lana-clara crudo azafran', B: 'lana-parda', C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto rizos', pieles: 'clara-calida oliva-clara oliva' }),
+  A('mundo-antiguo-nina', 'Niña del mundo antiguo', 'mundo-antiguo', [-1200, -100], 'f', 'baja', 'tunica-fenicia sandalias-cuero', { A: 'blanco-lino rojo-granza azafran azul-celeste', B: 'azafran', C: 'azafran', D: 'bronce' }, { ...base, peinados: 'trenzas-dos recogido', pieles: 'clara-calida oliva-clara oliva' }),
+  A('celta-nino', 'Niño celta', 'germano', [-500, 600], 'm', 'baja', 'tunica-plebeya pantalones-celtas botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'corto largo-liso', pieles: 'porcelana clara' }),
+  A('celta-nina', 'Niña celta', 'germano', [-500, 600], 'f', 'baja', 'tunica-plebeya bratt-celta botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'trenza-una recogido', pieles: 'porcelana clara' }),
 ];
 
 Object.assign(__e, { ATUENDOS_INFANTILES });
@@ -1730,6 +1780,56 @@ const ATUENDOS_MAYORES = [
   A('mesoamerica-mayora', 'Anciana de Mesoamérica', 'mesoamerica', [1000, 1950], 'f', 'baja', 'huipil enagua-maya collar-cuentas descalzo', { A: 'blanco-lino algodon-crudo rojo-cochinilla', B: 'rojo-cochinilla', C: 'rojo-cochinilla', D: 'verde-jade' }, { ...base, peinados: 'trenzas-dos', barbas: SIN_BARBA, pieles: 'canela bronce cobre' }),
   A('polinesia-mayor', 'Anciano de Polinesia', 'polinesia', [1200, 1900], 'm', 'baja', 'lava-lava tapa-manto descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre lana-negra', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'corto', barbas: 'barba-corta ninguna', pieles: 'canela bronce cobre' }),
   A('polinesia-mayora', 'Anciana de Polinesia', 'polinesia', [1200, 1900], 'f', 'baja', 'top-fibra tapa-pareo tapa-manto descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre lana-negra', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'largo-ondulado trenza-una', barbas: SIN_BARBA, pieles: 'canela bronce cobre' }),
+  A('mesopotamia-mayor', 'Anciano mesopotámico', 'mesopotamia', [-3000, -500], 'm', 'baja', 'kaunakes sandalias-cuero', { A: 'lana-clara crudo', B: 'lana-parda', C: 'rojo-ocre', D: 'bronce' }, { ...base, peinados: 'rizos corto', barbas: 'barba-larga barba-completa', tocados: 'diadema ninguno', pieles: 'oliva oliva-clara canela' }),
+  A('mesopotamia-mayora', 'Anciana mesopotámica', 'mesopotamia', [-3000, -500], 'f', 'baja', 'tunica-sumeria collar-cuentas sandalias-cuero', { A: 'lana-clara crudo azafran', B: 'indigo-claro', C: 'rojo-ocre indigo', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'oliva oliva-clara canela' }),
+  A('bizancio-mayor', 'Anciano bizantino', 'bizancio', [330, 1453], 'm', 'baja', 'tunica-bizantina clamide-bizantina zapatos-hebilla', { A: 'azul-ultramar borravino', B: 'lana-parda', C: 'borravino', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'barba-corta candado', tocados: 'ninguno', pieles: 'oliva-clara oliva' }),
+  A('bizancio-mayora', 'Anciana bizantina', 'bizancio', [330, 1453], 'f', 'baja', 'tunica-bizantina dalmatica zapatos-hebilla', { A: 'azul-ultramar borravino', B: 'lana-parda', C: 'borravino', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'oliva-clara oliva' }),
+  A('germano-mayor', 'Anciano vikingo', 'germano', [750, 1100], 'm', 'baja', 'tunica-vikinga bragas-holgadas cinturon-cuero capa-medieval botas-cuero', { A: 'indigo verde-musgo lana-parda', B: 'lana-parda', C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto', barbas: 'barba-larga barba-completa', tocados: 'ninguno', pieles: 'porcelana clara' }),
+  A('germano-mayora', 'Anciana vikinga', 'germano', [750, 1100], 'f', 'baja', 'tunica-vikinga vestido-delantal-vikingo broche-ovalado zapatos-cuero', { A: 'indigo-claro crudo rojo-granza', B: 'verde-musgo', C: 'azul-celeste', D: 'bronce' }, { ...base, peinados: 'recogido largo-liso', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'porcelana clara' }),
+  A('eslavo-mayor', 'Anciano eslavo', 'eslavo', [900, 1920], 'm', 'baja', 'rubakha bragas-holgadas faja-huasa botas-cuero', { A: 'crudo blanco-lino rojo-ocre', B: 'rojo-granza', C: 'rojo-granza', D: 'rojo-granza' }, { ...base, peinados: 'corto bob', barbas: 'barba-completa barba-corta', tocados: 'panuelo', pieles: 'porcelana clara' }),
+  A('eslavo-mayora', 'Anciana eslava', 'eslavo', [900, 1920], 'f', 'baja', 'rubakha-larga sarafan botas-cuero', { A: 'rojo-granza indigo verde-hoja', B: 'blanco-lino', C: 'azafran', D: 'oro' }, { ...base, peinados: 'trenza-una', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'porcelana clara' }),
+  A('judio-mayor', 'Anciano askenazí', 'judio', [1600, 1940], 'm', 'baja', 'camisa-blanca caftan-askenazi pantalon-recto botas-cuero', { A: 'lana-negra gris-pizarra', B: 'marfil', C: 'lana-negra', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'barba-larga barba-completa patillas', tocados: 'panuelo velo', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('judio-mayora', 'Anciana askenazí', 'judio', [1600, 1940], 'f', 'baja', 'vestido-sencillo chal-lana delantal-blanco botas-cuero', { A: 'indigo-claro rojo-granza crudo', B: 'crudo', C: 'indigo', D: 'cobre' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('sudeste-asiatico-mayor', 'Anciano del Sudeste Asiático', 'sudeste-asiatico', [1400, 1980], 'm', 'baja', 'baju-kurung sarong sandalias-cuero', { A: 'indigo verde-hoja rojo-granza', B: 'rojo-granza azafran', C: 'oro', D: 'oro' }, { ...base, peinados: 'corto', barbas: 'bigote ninguna', tocados: 'ninguno', pieles: 'oliva canela bronce' }),
+  A('sudeste-asiatico-mayora', 'Anciana del Sudeste Asiático', 'sudeste-asiatico', [1400, 1980], 'f', 'baja', 'kebaya sarong sandalias-cuero', { A: 'verde-jade rojo-cartamo azul-celeste', B: 'indigo-profundo rojo-granza', C: 'oro', D: 'oro' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'oliva canela bronce' }),
+  A('africa-norte-mayor', 'Anciano del Magreb', 'africa-norte', [700, 1950], 'm', 'baja', 'djellaba sirwal zapatillas', { A: 'crudo lana-parda indigo-claro gris-ceniza', B: 'crudo', C: 'indigo rojo-granza', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'barba-corta bigote', tocados: 'velo panuelo', pieles: 'oliva canela bronce' }),
+  A('africa-norte-mayora', 'Anciana del Magreb', 'africa-norte', [700, 1950], 'f', 'baja', 'chilaba zapatillas', { A: 'indigo rojo-granza verde-hoja azafran', B: 'blanco-lino', C: 'plata', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'oliva canela bronce' }),
+  A('asia-central-mayor', 'Anciano de Asia central', 'asia-central', [1200, 1950], 'm', 'baja', 'del-mongol faja-del botas-mongolas', { A: 'indigo rojo-granza verde-botella', B: 'azafran', C: 'azafran', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'bigote ninguna', tocados: 'gorro-mongol velo', pieles: 'clara-calida oliva-clara oliva' }),
+  A('asia-central-mayora', 'Anciana de Asia central', 'asia-central', [1200, 1950], 'f', 'baja', 'del-mongol faja-del botas-mongolas', { A: 'indigo rojo-cochinilla verde-botella', B: 'azafran', C: 'azafran', D: 'plata' }, { ...base, peinados: 'trenzas-dos recogido', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  A('africa-sahel-mayor', 'Anciano del Sahel', 'africa-sahel', [1000, 1950], 'm', 'baja', 'boubou sokoto sandalias-cuero', { A: 'azul-celeste blanco-lino indigo', B: 'blanco-lino', C: 'azafran', D: 'plata' }, { ...base, peinados: 'rapado', barbas: 'bigote barba-corta ninguna', tocados: 'sombrero-conico ninguno', pieles: 'canela bronce cobre castana ebano-claro' }),
+  A('africa-sahel-mayora', 'Anciana del Sahel', 'africa-sahel', [1000, 1950], 'f', 'baja', 'wrap-top kanga sandalias-cuero', { A: 'rojo-cartamo azafran indigo verde-hoja', B: 'azafran', C: 'oro', D: 'oro' }, { ...base, peinados: 'trenzas-dos', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'canela bronce cobre castana ebano-claro' }),
+  A('asia-himalaya-mayor', 'Anciano del Himalaya', 'asia-himalaya', [1000, 1950], 'm', 'baja', 'chuba-tibetana manto-lana-ancho botas-tibetanas', { A: 'rojo-cochinilla lana-parda borravino', B: 'azafran', C: 'azafran', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'bigote ninguna', tocados: 'ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('asia-himalaya-mayora', 'Anciana del Himalaya', 'asia-himalaya', [1000, 1950], 'f', 'baja', 'chuba-tibetana pangden botas-tibetanas', { A: 'lana-negra indigo-profundo borravino', B: 'rojo-cochinilla azul-celeste azafran', C: 'azafran', D: 'turquesa' }, { ...base, peinados: 'trenzas-dos', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('caribe-mayor', 'Anciano taíno', 'caribe', [1000, 1550], 'm', 'baja', 'maxtlatl faja-fibra collar-cemi descalzo', { A: 'algodon-crudo crudo', B: 'rojo-ocre', C: 'rojo-ocre', D: 'oro' }, { ...base, peinados: 'largo-liso', barbas: 'ninguna', tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('caribe-mayora', 'Anciana taína', 'caribe', [1000, 1550], 'f', 'baja', 'nagua collar-cemi descalzo', { A: 'algodon-crudo rojo-ocre azul-celeste', B: 'rojo-ocre', C: 'rojo-ocre', D: 'oro' }, { ...base, peinados: 'largo-liso trenzas-dos', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('rio-de-la-plata-mayor', 'Anciano rioplatense', 'rio-de-la-plata', [1750, 1950], 'm', 'baja', 'camisa-rotos chiripa poncho-liso faja-huasa botas-cuero', { A: 'lana-parda rojo-tierra azul-plomo alpaca-cafe', B: 'rojo-granza crudo', C: 'rojo-granza', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'bigote barba-corta ninguna', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('rio-de-la-plata-mayora', 'Anciana rioplatense', 'rio-de-la-plata', [1750, 1950], 'f', 'baja', 'blusa-campesina falda-larga chal-lana delantal-blanco zapatos-cuero', { A: 'azul-plomo rojo-granza lana-parda verde-musgo', B: 'blanco-lino crudo', C: 'blanco-lino crudo', D: 'cobre' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('africa-nilo-mayor', 'Anciano del Nilo', 'africa-nilo', [1500, 1950], 'm', 'baja', 'jalabiya-algodon faja-del sandalias-cuero', { A: 'blanco-lino crudo marfil', B: 'blanco-lino crudo', C: 'indigo', D: 'plata' }, { ...base, peinados: 'rapado', barbas: 'bigote barba-corta ninguna', tocados: 'ninguno', pieles: 'castana ebano-claro ebano' }),
+  A('africa-nilo-mayora', 'Anciana del Nilo', 'africa-nilo', [1500, 1950], 'f', 'baja', 'tob-sudanes sandalias-cuero', { A: 'rojo-cartamo azul-ultramar verde-esmeralda azafran', B: 'azafran', C: 'oro', D: 'oro' }, { ...base, peinados: 'trenzas-dos', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'castana ebano-claro ebano' }),
+  A('africa-cuerno-mayor', 'Anciano del Cuerno de África', 'africa-cuerno', [1000, 1950], 'm', 'baja', 'shamma sandalias-cuero', { A: 'algodon-crudo blanco-lino', B: 'rojo-cartamo', C: 'rojo-cartamo azafran verde-hoja', D: 'oro' }, { ...base, peinados: 'rapado', barbas: 'bigote barba-corta ninguna', tocados: 'ninguno', pieles: 'canela bronce cobre castana' }),
+  A('africa-cuerno-mayora', 'Anciana del Cuerno de África', 'africa-cuerno', [1000, 1950], 'f', 'baja', 'habesha-kemis shamma sandalias-cuero', { A: 'algodon-crudo blanco-lino', B: 'rojo-cartamo', C: 'rojo-cartamo azafran verde-hoja', D: 'oro' }, { ...base, peinados: 'trenzas-dos', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'canela bronce cobre castana' }),
+  A('amazonia-mayor', 'Anciano amazónico', 'amazonia', [1500, 1950], 'm', 'baja', 'cushma collar-ancho-cuentas descalzo', { A: 'algodon-crudo tabaco rojo-ocre', B: 'nogal', C: 'rojo-ocre', D: 'turquesa' }, { ...base, peinados: 'largo-liso', barbas: 'ninguna', tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('amazonia-mayora', 'Anciana amazónica', 'amazonia', [1500, 1950], 'f', 'baja', 'cushma collar-ancho-cuentas descalzo', { A: 'algodon-crudo tabaco rojo-ocre', B: 'nogal', C: 'rojo-ocre', D: 'turquesa' }, { ...base, peinados: 'largo-liso', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('oceania-mayor', 'Anciano maorí', 'oceania', [1200, 1900], 'm', 'baja', 'piupiu korowai collar-colgante descalzo', { A: 'lana-negra crudo piel-guanaco', B: 'rojo-ocre', C: 'rojo-ocre', D: 'verde-jade' }, { ...base, peinados: 'largo-liso', barbas: 'ninguna', tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('oceania-mayora', 'Anciana maorí', 'oceania', [1200, 1900], 'f', 'baja', 'piupiu korowai descalzo', { A: 'lana-negra crudo piel-guanaco', B: 'rojo-ocre', C: 'rojo-ocre', D: 'verde-jade' }, { ...base, peinados: 'largo-liso trenza-una', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('artico-mayor', 'Anciano sami', 'artico', [1700, 1950], 'm', 'baja', 'tunica-corta-lana pantalon-recto cinturon-cuero botas-piel', { A: 'azul-ultramar azul-marino', B: 'rojo-cartamo', C: 'gualda', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'bigote ninguna', tocados: 'panuelo ninguno', pieles: 'porcelana clara clara-calida' }),
+  A('artico-mayora', 'Anciana sami', 'artico', [1700, 1950], 'f', 'baja', 'vestido-sencillo-corto chal-lana cinturon-cuero botas-piel', { A: 'azul-ultramar azul-marino', B: 'rojo-cartamo', C: 'gualda', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'porcelana clara clara-calida' }),
+  A('siberia-mayor', 'Anciano siberiano', 'siberia', [1000, 1950], 'm', 'baja', 'parka-siberiana pantalon-piel botas-piel', { A: 'piel-guanaco cuero lana-parda', B: 'piel-nutria', C: 'rojo-ocre', D: 'crudo' }, { ...base, peinados: 'corto', barbas: 'bigote ninguna', tocados: 'ushanka', pieles: 'clara clara-calida oliva-clara' }),
+  A('siberia-mayora', 'Anciana siberiana', 'siberia', [1000, 1950], 'f', 'baja', 'parka-siberiana pantalon-piel botas-piel', { A: 'piel-guanaco cuero lana-parda', B: 'piel-nutria', C: 'rojo-cochinilla', D: 'plata' }, { ...base, peinados: 'trenzas-dos', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'clara clara-calida oliva-clara' }),
+  A('caucaso-mayor', 'Anciano del Cáucaso', 'caucaso', [1700, 1950], 'm', 'baja', 'camisa-blanca chokha pantalon-recto faja-del botas-altas', { A: 'lana-negra gris-ceniza tabaco borravino', B: 'blanco-lino crudo', C: 'plata', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'bigote barba-corta', tocados: 'velo ninguno', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('caucaso-mayora', 'Anciana del Cáucaso', 'caucaso', [1700, 1950], 'f', 'baja', 'vestido-caucasico zapatillas', { A: 'borravino azul-ultramar verde-botella lana-negra', B: 'blanco-lino crudo', C: 'plata', D: 'oro' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'porcelana clara clara-calida oliva-clara' }),
+  A('patagonia-mayor', 'Anciano tehuelche', 'patagonia-fueguina', [1500, 1930], 'm', 'baja', 'quillango pantalon-piel botas-piel', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { ...base, peinados: 'largo-liso', barbas: 'ninguna', tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('patagonia-mayora', 'Anciana tehuelche', 'patagonia-fueguina', [1500, 1930], 'f', 'baja', 'quillango botas-piel cuentas-largas', { A: 'piel-guanaco cuero-claro', B: 'cuero-oscuro', C: 'rojo-ocre', D: 'rojo-ocre' }, { ...base, peinados: 'trenzas-dos largo-liso', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('rapa-nui-mayor', 'Anciano rapanui', 'rapa-nui', [800, 1900], 'm', 'baja', 'maro tapa-manto descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'corto', barbas: 'barba-corta ninguna', tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('rapa-nui-mayora', 'Anciana rapanui', 'rapa-nui', [800, 1900], 'f', 'baja', 'top-fibra tapa-pareo tapa-manto descalzo', { A: 'crudo barro rojo-ocre', B: 'rojo-ocre', C: 'rojo-ocre', D: 'rojo-cartamo' }, { ...base, peinados: 'largo-ondulado', barbas: SIN_BARBA, tocados: 'ninguno', pieles: 'canela bronce cobre' }),
+  A('asia-sur-regional-mayor', 'Anciano del subcontinente indio', 'asia-sur-regional', [1500, 1950], 'm', 'baja', 'kurta salwar zapatillas', { A: 'blanco-lino azul-celeste azafran', B: 'blanco-lino crudo', C: 'azul-ultramar', D: 'plata' }, { ...base, peinados: 'corto', barbas: 'barba-completa barba-corta bigote', tocados: 'turbante', pieles: 'oliva oliva-clara canela bronce' }),
+  A('asia-sur-regional-mayora', 'Anciana del subcontinente indio', 'asia-sur-regional', [1500, 1950], 'f', 'baja', 'kameez salwar dupatta sandalias-cuero', { A: 'rojo-cartamo verde-esmeralda azul-ultramar', B: 'blanco-lino crudo', C: 'oro', D: 'oro' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'velo ninguno', pieles: 'oliva oliva-clara canela bronce' }),
+  A('sudeste-regional-mayor', 'Anciano del Sudeste Asiático continental e insular', 'sudeste-regional', [1700, 1950], 'm', 'baja', 'chaqueta-mao pantalon-chino sandalias-cuero', { A: 'indigo lana-negra crudo', B: 'blanco-lino crudo', C: 'indigo', D: 'cobre' }, { ...base, peinados: 'corto rapado', barbas: 'bigote ninguna', tocados: 'sombrero-conico ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('sudeste-regional-mayora', 'Anciana del Sudeste Asiático continental e insular', 'sudeste-regional', [1700, 1950], 'f', 'baja', 'ao-dai pantalon-seda zapatos-tela', { A: 'indigo rojo-granza azafran', B: 'crudo', C: 'rojo-granza', D: 'plata' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva canela' }),
+  A('mundo-antiguo-mayor', 'Anciano del mundo antiguo', 'mundo-antiguo', [-1200, -100], 'm', 'baja', 'tunica-etrusca himation-corto sandalias-cuero', { A: 'lana-clara crudo azafran', B: 'lana-parda', C: 'rojo-granza', D: 'bronce' }, { ...base, peinados: 'corto', barbas: 'barba-corta ninguna', tocados: 'ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  A('mundo-antiguo-mayora', 'Anciana del mundo antiguo', 'mundo-antiguo', [-1200, -100], 'f', 'baja', 'tunica-fenicia chal-lana sandalias-cuero', { A: 'blanco-lino rojo-granza azafran azul-celeste', B: 'azafran', C: 'azafran', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'velo ninguno', pieles: 'clara-calida oliva-clara oliva' }),
+  A('celta-mayor', 'Anciano celta', 'germano', [-500, 600], 'm', 'baja', 'tunica-plebeya pantalones-celtas bratt-celta botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'largo-liso corto', barbas: 'bigote barba-corta', tocados: 'ninguno', pieles: 'porcelana clara' }),
+  A('celta-mayora', 'Anciana celta', 'germano', [-500, 600], 'f', 'baja', 'tunica-plebeya bratt-celta botas-cuero', { A: 'verde-hoja rojo-granza lana-parda indigo', B: 'rojo-granza', C: 'bronce', D: 'bronce' }, { ...base, peinados: 'recogido', barbas: SIN_BARBA, tocados: 'panuelo ninguno', pieles: 'porcelana clara' }),
 ];
 
 Object.assign(__e, { ATUENDOS_MAYORES });
@@ -6725,10 +6825,112 @@ Object.assign(__e, { GENERACIONES_MIN, GENERACIONES_MAX, nombreDeRuta, generarFa
 return __e;
 })();
 
+__m['src/hoja/rejilla'] = (() => {
+const __e = {};
+// Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.
+
+const { renderizar } = __m['src/generador/generador'];
+const { escapar } = __m['src/nucleo/texto'];
+
+const ANCHO_CELDA = 150;
+const ANCHO_FIGURA = 130, ALTO_FIGURA = Math.round((ANCHO_FIGURA * 1000) / 600);
+const ALTO_PIE = 44, ALTO_TITULO = 44, MARGEN = 12;
+const MAX_ROTULO = 24;
+const TINTA = '#2b2620', LINEA = '#8a7f6e';
+/** Cómo se rotula a la persona al pie: niño o niña hasta los 12 años, anciano o anciana desde los 65. */
+function rotuloDe({ sexo, edad }) {
+  const f = sexo === 'f';
+  const quien = edad <= 12 ? (f ? 'Niña' : 'Niño') : edad >= 65 ? (f ? 'Anciana' : 'Anciano') : (f ? 'Mujer' : 'Hombre');
+  return `${quien}, ${edad} años`;
+}
+
+/** El <svg> de una persona como figura anidada en (x, y). */
+function figuraAnidada(persona, x, y, detalle) {
+  const svg = renderizar(persona, { detalle });
+  return svg.replace(/^<svg [^>]*>/, `<svg x="${x}" y="${y}" width="${ANCHO_FIGURA}" height="${ALTO_FIGURA}" viewBox="0 0 600 1000" role="img">`);
+}
+
+const acortar = (texto) => (texto.length > MAX_ROTULO ? `${texto.slice(0, MAX_ROTULO - 1)}…` : texto);
+
+function dibujarHoja(figuras, { columnas, filas, titulo, etiquetas, detalle }) {
+  const altoFila = ALTO_FIGURA + (etiquetas ? ALTO_PIE : 12);
+  const W = columnas * ANCHO_CELDA + MARGEN * 2;
+  const H = ALTO_TITULO + filas * altoFila + MARGEN;
+  let cuerpo = '';
+  for (const { indice, persona } of figuras) {
+    const col = (indice - 1) % columnas, fila = Math.floor((indice - 1) / columnas);
+    const x = MARGEN + col * ANCHO_CELDA + (ANCHO_CELDA - ANCHO_FIGURA) / 2, y = ALTO_TITULO + fila * altoFila;
+    cuerpo += figuraAnidada(persona, x, y, detalle);
+    if (etiquetas) {
+      const cx = MARGEN + col * ANCHO_CELDA + ANCHO_CELDA / 2, yTexto = y + ALTO_FIGURA + 14;
+      cuerpo += `<text x="${cx}" y="${yTexto}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${TINTA}">${escapar(acortar(persona.titulo))}</text>`
+        + `<text x="${cx}" y="${yTexto + 14}" text-anchor="middle" font-size="10.5" fill="${LINEA}">${escapar(rotuloDe(persona))}</text>`;
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" font-family="system-ui, -apple-system, sans-serif"><title>${escapar(titulo)}</title>`
+    + `<text x="${W / 2}" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="${TINTA}">${escapar(titulo)}</text>${cuerpo}</svg>`;
+}
+
+Object.assign(__e, { dibujarHoja });
+return __e;
+})();
+
+__m['src/hoja/hoja'] = (() => {
+const __e = {};
+// Hoja de contacto: varias siluetas en una rejilla dentro de un solo SVG, cada una con su atuendo, su sexo y su edad al pie.
+// Sirve para ver de un vistazo qué sale con unas mismas opciones (o con una lista de opciones distintas) y para comparar atuendos.
+
+const { generarPersona } = __m['src/generador/generador'];
+const { dibujarHoja } = __m['src/hoja/rejilla'];
+
+const PERSONAS_MIN = 1, PERSONAS_MAX = 60;
+const COLUMNAS_MIN = 1, COLUMNAS_MAX = 12;
+const PERSONAS_POR_DEFECTO = 12;
+
+/** Columnas por defecto: una rejilla algo más ancha que alta. */
+const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
+
+/**
+ * Construye la hoja de contacto.
+ * opc: { semilla (1 por defecto), personas (un entero de 1 a 60, por defecto 12: cada una con la semilla `${semilla}:${i}`; o una
+ * lista de objetos con las opciones de `generarPersona` de cada una), comun (opciones de `generarPersona` para todas, que cada
+ * objeto de la lista puede pisar), columnas (1 a 12; por defecto la rejilla sale algo más ancha que alta), titulo, etiquetas
+ * (true por defecto: atuendo, sexo y edad al pie de cada figura) y detalle ('minimo' por defecto, 'medio'|'alto') }.
+ * Devuelve { svg, personas: [{ indice, persona }], titulo, columnas, filas }.
+ */
+function generarHoja(opc = {}) {
+  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, detalle = 'minimo' } = opc;
+  if (!['minimo', 'medio', 'alto'].includes(detalle)) throw new Error(`detalle no válido: ${JSON.stringify(detalle)}. Valores posibles: minimo, medio, alto.`);
+  if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
+  if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
+  if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
+  const lista = Array.isArray(personas) ? personas : null;
+  const cantidad = lista ? lista.length : personas;
+  if (!Number.isInteger(cantidad) || cantidad < PERSONAS_MIN || cantidad > PERSONAS_MAX) {
+    throw new Error(`personas no válidas: ${lista ? `una lista de ${cantidad}` : JSON.stringify(personas)}. Debe ser un entero o una lista de ${PERSONAS_MIN} a ${PERSONAS_MAX}.`);
+  }
+  if (lista) lista.forEach((o, i) => { if (typeof o !== 'object' || o === null || Array.isArray(o)) throw new Error(`personas[${i}] debe ser un objeto con opciones de generarPersona.`); });
+  const cols = columnas ?? columnasDe(cantidad);
+  if (!Number.isInteger(cols) || cols < COLUMNAS_MIN || cols > COLUMNAS_MAX) throw new Error(`columnas no válidas: ${JSON.stringify(columnas)}. Debe ser un entero de ${COLUMNAS_MIN} a ${COLUMNAS_MAX}.`);
+
+  const figuras = Array.from({ length: cantidad }, (_, i) => {
+    const opciones = { semilla: `${semilla}:${i + 1}`, ...comun, ...(lista ? lista[i] : {}) };
+    try { return { indice: i + 1, persona: generarPersona(opciones) }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
+  });
+  const filas = Math.ceil(cantidad / cols);
+  const nombre = titulo ?? `Hoja de contacto de ${cantidad} ${cantidad === 1 ? 'silueta' : 'siluetas'}`;
+  return { svg: dibujarHoja(figuras, { columnas: cols, filas, titulo: nombre, etiquetas, detalle }), personas: figuras, titulo: nombre, columnas: cols, filas };
+}
+
+Object.assign(__e, { PERSONAS_MIN, COLUMNAS_MIN, generarHoja });
+return __e;
+})();
+
 __m['src/index'] = (() => {
 const __e = {};
 Object.assign(__e, __m['src/generador/generador']);
 Object.assign(__e, __m['src/familia/familia']);
+Object.assign(__e, __m['src/hoja/hoja']);
 return __e;
 })();
 

@@ -53,7 +53,7 @@ final class SurnameKeys
     /** The word a surname is indexed by: "de la Cruz" → "Cruz", "García López" → "García". */
     public static function root(string $surname): ?string
     {
-        foreach (preg_split('/\s+/u', trim($surname), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $word) {
+        foreach (Words::split($surname) as $word) {
             if (!in_array(mb_strtolower($word, 'UTF-8'), PersonName::PARTICLES, true)) {
                 return $word;
             }

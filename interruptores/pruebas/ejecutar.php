@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 // Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php
 
+require_once __DIR__ . '/../src/Archivos.php';
 require_once __DIR__ . '/../src/Interruptores.php';
 require_once __DIR__ . '/../src/Usuarios.php';
 require_once __DIR__ . '/../src/RegistroJsonl.php';
@@ -11,6 +12,7 @@ require_once __DIR__ . '/../src/Ip.php';
 require_once __DIR__ . '/../src/Escenas.php';
 require_once __DIR__ . '/../src/Programados.php';
 
+use LolProtocol\Interruptores\Archivos;
 use LolProtocol\Interruptores\DependenciaRota;
 use LolProtocol\Interruptores\Interruptores;
 use LolProtocol\Interruptores\Escenas;
@@ -577,6 +579,60 @@ comprobar('un cambio que ya no es válido queda en error, con el motivo, y no ca
 comprobar('un cancelado no se ejecuta ni se puede cancelar de nuevo', $i->activo('gen.exportar') && lanza(fn () => $prog->cancelar($idCancelado), \RuntimeException::class));
 comprobar('cancelar un cambio que no existe lanza error', lanza(fn () => $prog->cancelar('zzzz'), \RuntimeException::class));
 comprobar('lo ya hecho no se cancela', lanza(fn () => $prog->cancelar($idEscena), \RuntimeException::class));
+
+// bin/programados.php: una fecha sin zona cuenta como UTC aunque el servidor use otra zona.
+$varProg = $tmp . '/prog-cli';
+$diaProg = gmdate('Y-m-d', time() + 30 * 86400);
+mkdir($varProg);
+$cli = 'INTERRUPTORES_VAR=' . escapeshellarg($varProg) . ' ' . escapeshellarg(PHP_BINARY) . ' -d date.timezone=America/Bogota '
+    . escapeshellarg($raiz . '/bin/programados.php');
+exec($cli . ' agendar ' . $diaProg . 'T03:00:00 ref gen.pagos off 2>&1', $salidaCli, $codigoCli);
+comprobar('agendar sin zona programa esa hora en UTC, no en la zona del servidor',
+    $codigoCli === 0 && str_contains(implode("\n", $salidaCli), 'para ' . $diaProg . 'T03:00:00Z'), implode(' ', $salidaCli));
+exec($cli . ' agendar ' . $diaProg . 'T03:00:00-05:00 ref gen.pagos off 2>&1', $salidaCli2, $codigoCli2);
+comprobar('agendar con zona explícita la respeta', $codigoCli2 === 0 && str_contains(implode("\n", $salidaCli2), 'para ' . $diaProg . 'T08:00:00Z'), implode(' ', $salidaCli2));
+exec($cli . ' agendar mañana-no ref gen.pagos off 2>&1', $salidaCli3, $codigoCli3);
+comprobar('agendar con una fecha ilegible sale con el uso (2)', $codigoCli3 === 2);
+foreach (glob($varProg . '/*') ?: [] as $archivo) {
+    @unlink($archivo);
+}
+@rmdir($varProg);
+
+// Archivos: lo que comparten todos los archivos de var/.
+$dirArch = $tmp . '/archivos/anidada';
+Archivos::carpeta($dirArch);
+comprobar('Archivos::carpeta crea carpetas anidadas y no falla si ya existen', is_dir($dirArch) && (function () use ($dirArch) { Archivos::carpeta($dirArch); return true; })());
+$rutaArch = $dirArch . '/datos.json';
+Archivos::escribirAtomico($rutaArch, Archivos::json(['a' => 1]), 0640);
+comprobar('escribirAtomico guarda el contenido con los permisos pedidos y sin temporales',
+    json_decode((string) file_get_contents($rutaArch), true) === ['a' => 1] && (fileperms($rutaArch) & 0777) === 0640 && glob($rutaArch . '.*.tmp') === []);
+comprobar('Archivos::json termina en salto de línea y no escapa el unicode', Archivos::json(['n' => 'ñ']) === "{\n    \"n\": \"ñ\"\n}\n");
+comprobar('escribirAtomico en una carpeta que no existe lanza error y no deja temporales',
+    lanza(fn () => Archivos::escribirAtomico($tmp . '/no-existe/x.json', '{}'), \RuntimeException::class) && glob($tmp . '/no-existe*') === []);
+comprobar('conBloqueo devuelve lo que devuelve la acción', Archivos::conBloqueo($rutaArch, 'prueba', fn () => 42) === 42);
+comprobar('conBloqueo suelta el bloqueo aunque la acción lance', (function () use ($rutaArch) {
+    try {
+        Archivos::conBloqueo($rutaArch, 'prueba', function (): void { throw new \LogicException('boom'); });
+    } catch (\LogicException) {
+    }
+    $otro = fopen($rutaArch . '.lock', 'c');
+    $libre = $otro !== false && flock($otro, LOCK_EX | LOCK_NB);
+    if ($otro !== false) {
+        fclose($otro);
+    }
+    return $libre;
+})());
+foreach (glob($dirArch . '/*') ?: [] as $archivo) {
+    @unlink($archivo);
+}
+@rmdir($dirArch);
+@rmdir($tmp . '/archivos');
+
+comprobar('Archivos::texto quita los caracteres de control y corta al largo pedido', Archivos::texto("ana\n\x00bel", 64) === 'anabel' && Archivos::texto('abcdef', 3) === 'abc');
+file_put_contents($tmp . '/roto.json', '{no es json');
+comprobar('Archivos::leerJson: sin archivo da [], con JSON roto lanza y nombra el archivo',
+    Archivos::leerJson($tmp . '/no-hay.json', 'x') === [] && lanza(fn () => Archivos::leerJson($tmp . '/roto.json', 'cosas'), \RuntimeException::class));
+@unlink($tmp . '/roto.json');
 
 // Limpieza de la carpeta temporal.
 foreach (glob($tmp . '/*') ?: [] as $archivo) {

@@ -64,3 +64,30 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - ♻️ `PhoneDirectoryPDODatabase` y `JuridicalEntityPDODatabase` pasan de la raíz de `src/PhoneDirectory/` a `src/PhoneDirectory/Database/` (espacio de nombres `PhoneDirectory\Database`), junto a `EntityPDODatabase` y sus traits.
 - 🔁 Los nombres viejos (`PhoneDirectory\PhoneDirectoryPDODatabase` y `PhoneDirectory\JuridicalEntityPDODatabase`) siguen funcionando como alias `@deprecated` (dos archivos de una línea con `class_alias`): no se rompe a quien los use. Con `composer dump-autoload --classmap-authoritative` los alias no se cargan.
 - 🧪 `MovedDatabaseNamesTest` (2 pruebas): el alias da una instancia de la clase nueva y las clases nuevas viven en `Database`. Se actualizaron los `use` de `src/`, `tests/`, `bin/`, `examples/` y el README.
+
+## 🧩 Módulos y helpers de hasta 100 líneas (ronda 6)
+- ♻️ Ningún archivo de `src/`, `bin/` ni `examples/` pasa de 100 líneas de código (sin vacías ni comentarios): se modulariza en cosas con un solo propósito, sin cambiar la API pública.
+- 🧰 Helpers nuevos: `ReadyDatabase` (conecta y crea la tabla una vez), `LinkText` (normalización de texto del enlazador), `ColumnTypes`, `NameWords` y `GivenNameLists` (datos), `AbbreviationStreets`, las tablas SQL en `Database/Tables/`.
+- 🧰 Traits nuevos: `FileImport`, `NaturalPeopleOperations`, `JuridicalEntitiesOperations` (manager); `LanguageParsing`, `RecordStreaming`, `SingleLanguageParsing`, `SingleLanguageStreaming` (parsers); `RowQueries`, `BatchInserts`, `EvidenceMarks`, `EntryFinders`, `BusinessFinders` (bases); `DirectoryRecord`, `NameTitles`, `NameAccessors`, `EntryNameDelegates`, `EntryAddressDelegates` (entidades); `PrivacyCatalog`, `PrivacyFilters`.
+- ♻️ DRY: `AbstractPDODatabase::connection()` y `dialect()` reemplazan `ensureConnection()`; `SearchCriteria::queryContaining()` reemplaza cuatro búsquedas casi iguales; `examples/_ayudas_multilingue.php` saca la salida repetida del ejemplo.
+- 🧪 `FileSizeLimitTest` vigila el límite; phpunit 697 OK, PHPStan 2.1 nivel 8 sin errores.
+
+## 🧪 Tests de hasta 100 líneas (ronda 7)
+- ♻️ Los 17 archivos de test que pasaban de 100 líneas se parten por tema (`PhoneDirectoryDatabaseTest` → `…CrudTest`, `…ChangesTest`, `…FindersTest`, `…CriteriaTest`, etc.): mismas 697 pruebas de antes (el total sube por los casos de `FileSizeLimitTest`).
+- 🧰 Lo que comparten los archivos de cada grupo (el `setUp`, las propiedades, las constantes y los ayudantes) va a una clase abstracta `…Case` (`PhoneDirectoryDatabaseCase`, `CliCase`, `PrivacyDatabaseCase`, `CrossDatabaseCase`…); lo que usa un solo archivo se queda en él. `CrossDatabaseCase::databases()` sigue siendo el proveedor de datos que usan `PaginationTest`, `PublishableMarkTest` y los `PrivacyDatabase*Test`.
+- 🧪 `FileSizeLimitTest` ahora vigila también `tests/`.
+
+## 🔤 Un solo lugar para revisar UTF-8 (ronda 8)
+- ♻️ `Utf8::valid()` reemplaza 15 llamadas a `mb_check_encoding($x, 'UTF-8')` repetidas en el parser, `PersonName`, `GivenNames` y `TextFolding`; `Utf8::allValid()` reemplaza el mismo bucle («todo texto del registro es UTF-8») que tenían `RecordFinalizer` y `SingleLanguageStreaming`. Mismo comportamiento.
+- 🧪 `Utf8Test` (3 pruebas). phpunit 795 OK, PHPStan 2.1 nivel 8 sin errores.
+
+## 📂 Una sola comprobación de archivo (ronda 9)
+- ♻️ `LineReader::assertReadable()` reemplaza las cuatro comprobaciones «existe / se puede leer» copiadas en `LanguageParsing` y `SingleLanguageParsing` (`parseFile` y `parseFileInBatches` de cada uno). El parser multilingüe ahora también avisa al llamar, y no al leer la primera línea, si el archivo no se puede leer.
+- 🧪 `LineReaderTest` (2 pruebas).
+
+## 🗃️ Un solo `insert` (ronda 10)
+- ♻️ `BatchInserts::insertRow()` reemplaza el «preparar, ejecutar y validar el id» que copiaban `insert()` de `PhoneDirectoryPDODatabase` y de `JuridicalEntityPDODatabase`. Mismo comportamiento; las pruebas de las bases ya lo cubren.
+
+## 🔠 Palabras en un solo lugar (ronda 11)
+- ♻️ `Words::split()` reemplaza cuatro `preg_split('/\s+/u', …)` copiados (`PersonName::splitWords`, `SingleLineEntrySplitter`, `SurnameKeys`); `Words::title()`, las dos copias de `mb_convert_case(mb_strtolower(…), MB_CASE_TITLE)` (`PersonName`, `NameTitles`). Mismo comportamiento.
+- 🧪 `WordsTest` (3 pruebas).

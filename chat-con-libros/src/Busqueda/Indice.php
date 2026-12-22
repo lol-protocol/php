@@ -24,6 +24,13 @@ final class Indice
     /** @var list<list<string>> */
     private array $terminosDe = [];
 
+    /** @var array<string,list<array{0:int,1:int}>>|null término → [pasaje, veces] de cada pasaje que lo tiene; se arma al primer uso de buscarBm25 */
+    private ?array $posteo = null;
+
+    /** Parámetros de BM25: saturación de la frecuencia del término y peso de la longitud del pasaje. */
+    public const BM25_K1 = 1.2;
+    public const BM25_B = 0.75;
+
     /**
      * @param list<list<string>> $pasajes términos normalizados de cada pasaje
      */
@@ -99,11 +106,48 @@ final class Indice
             }
             $resultados[] = ['pasaje' => $i, 'puntaje' => $puntaje];
         }
-        usort(
-            $resultados,
-            static fn (array $a, array $b): int => ($b['puntaje'] <=> $a['puntaje'])
-                ?: ($a['pasaje'] <=> $b['pasaje']),
-        );
+        $resultados = self::ordenados($resultados);
+        return array_slice($resultados, 0, max(0, $k));
+    }
+
+    /**
+     * Pasajes más parecidos a la consulta por BM25, del mejor al peor, solo los que tienen alguna de sus palabras. Mismo formato
+     * que buscar(), pero su puntaje no es un coseno (no sirve para el umbral). Se suma por término, en orden de aparición, como
+     * la versión en Java.
+     *
+     * @param list<string> $terminos términos ya normalizados
+     * @return list<array{pasaje:int, puntaje:float}>
+     */
+    public function buscarBm25(array $terminos, int $k = 3): array
+    {
+        $n = count($this->terminosDe);
+        if ($this->posteo === null) {
+            $this->posteo = [];
+            foreach ($this->terminosDe as $i => $ts) {
+                foreach (array_count_values($ts) as $t => $veces) {
+                    $this->posteo[(string) $t][] = [$i, $veces];
+                }
+            }
+        }
+        $media = $n > 0 ? array_sum(array_map('count', $this->terminosDe)) / $n : 0.0;
+        $puntajes = [];
+        foreach (array_unique($terminos) as $t) {
+            $lista = $this->posteo[$t] ?? null;
+            if ($lista === null) {
+                continue;
+            }
+            $idf = log(1.0 + ($n - count($lista) + 0.5) / (count($lista) + 0.5));
+            foreach ($lista as [$i, $veces]) {
+                $largo = count($this->terminosDe[$i]);
+                $puntajes[$i] = ($puntajes[$i] ?? 0.0)
+                    + $idf * $veces * (self::BM25_K1 + 1.0) / ($veces + self::BM25_K1 * (1.0 - self::BM25_B + self::BM25_B * $largo / $media));
+            }
+        }
+        $resultados = [];
+        foreach ($puntajes as $i => $puntaje) {
+            $resultados[] = ['pasaje' => $i, 'puntaje' => $puntaje];
+        }
+        $resultados = self::ordenados($resultados);
         return array_slice($resultados, 0, max(0, $k));
     }
 
@@ -137,10 +181,7 @@ final class Indice
             }
             $resultados[$i]['puntaje'] = $r['puntaje'] * (1.0 + $peso * $dentro / $total);
         }
-        usort(
-            $resultados,
-            static fn (array $a, array $b): int => ($b['puntaje'] <=> $a['puntaje']) ?: ($a['pasaje'] <=> $b['pasaje']),
-        );
+        $resultados = self::ordenados($resultados);
         return $resultados;
     }
 
@@ -190,6 +231,18 @@ final class Indice
             }
             $resultados[$i]['puntaje'] = $r['puntaje'] * (1.0 + $peso * $k / $mejor);
         }
+        $resultados = self::ordenados($resultados);
+        return $resultados;
+    }
+
+    /**
+     * Del puntaje más alto al más bajo; a igual puntaje, el pasaje de número menor (el primero gana). Lo comparten todas las búsquedas.
+     *
+     * @param list<array{pasaje:int, puntaje:float}> $resultados
+     * @return list<array{pasaje:int, puntaje:float}>
+     */
+    private static function ordenados(array $resultados): array
+    {
         usort(
             $resultados,
             static fn (array $a, array $b): int => ($b['puntaje'] <=> $a['puntaje']) ?: ($a['pasaje'] <=> $b['pasaje']),

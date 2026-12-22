@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace MortalidadHistorica;
 
-require_once __DIR__ . '/Catalogos.php';
+require_once __DIR__ . '/Causas.php';
+require_once __DIR__ . '/EdadesDeMuerte.php';
+require_once __DIR__ . '/Epidemias.php';
 require_once __DIR__ . '/Esperanza.php';
+require_once __DIR__ . '/Inglaterra.php';
+require_once __DIR__ . '/Londres.php';
 require_once __DIR__ . '/Perfiles.php';
-require_once __DIR__ . '/Series.php';
 require_once __DIR__ . '/Tablas.php';
 
 use RuntimeException;
@@ -24,24 +27,28 @@ use RuntimeException;
  * una vez y lo guarda; como las consultas de Python, lanza InvalidArgumentException ante una entrada no válida
  * (TypeError si el tipo es otro, con strict_types).
  *
- * Es la fachada: cada consulta la hace una clase interna, una por módulo de consultas*.py (Catalogos,
- * Esperanza, Perfiles y Series), que comparten la caché de CSV de Tablas.
+ * Es la fachada: cada consulta la hace una clase interna por tema (Causas, Epidemias, Esperanza, EdadesDeMuerte, Londres e
+ * Inglaterra, que siguen a los módulos consultas_*.py), y todas comparten la caché de CSV de Tablas.
  */
 final class Mortalidad
 {
-    public const IDIOMAS = Catalogos::IDIOMAS;
+    public const IDIOMAS = Causas::IDIOMAS;
 
-    public const REGIONES = Catalogos::REGIONES;
+    public const REGIONES = Epidemias::REGIONES;
 
     public const SEXOS = Esperanza::SEXOS;
 
-    private Catalogos $catalogos;
+    private Causas $causas;
+
+    private Epidemias $epidemias;
 
     private Esperanza $esperanza;
 
-    private Perfiles $perfiles;
+    private EdadesDeMuerte $edades;
 
-    private Series $series;
+    private Londres $londres;
+
+    private Inglaterra $inglaterra;
 
     /** @param string|null $carpetaDeDatos Carpeta con los CSV; por omisión, la datos/ del proyecto. */
     public function __construct(?string $carpetaDeDatos = null)
@@ -50,10 +57,12 @@ final class Mortalidad
         if (!extension_loaded('intl') || !extension_loaded('mbstring')) {
             throw new RuntimeException('Mortalidad necesita las extensiones intl y mbstring.');
         }
-        $this->catalogos = new Catalogos($tablas);
+        $this->causas = new Causas($tablas);
+        $this->epidemias = new Epidemias($tablas);
         $this->esperanza = new Esperanza($tablas);
-        $this->perfiles = new Perfiles($tablas);
-        $this->series = new Series($tablas);
+        $this->edades = new EdadesDeMuerte(new Perfiles($tablas));
+        $this->londres = new Londres($tablas);
+        $this->inglaterra = new Inglaterra($tablas);
     }
 
     /**
@@ -62,7 +71,7 @@ final class Mortalidad
      */
     public static function normalizar(string $texto): string
     {
-        return Catalogos::normalizar($texto);
+        return Causas::normalizar($texto);
     }
 
     /**
@@ -73,13 +82,13 @@ final class Mortalidad
      */
     public function causaModerna(string $termino, string $idioma): array
     {
-        return $this->catalogos->causaModerna($termino, $idioma);
+        return $this->causas->causaModerna($termino, $idioma);
     }
 
     /** Región (África, América, Asia, Europa u Oceanía) de un país por su ISO alfa-2, o null si no está. */
     public function regionDe(string $pais): ?string
     {
-        return $this->catalogos->regionDe($pais);
+        return $this->epidemias->regionDe($pais);
     }
 
     /**
@@ -91,7 +100,7 @@ final class Mortalidad
      */
     public function epidemiasEn(int $anio, ?string $region = null, ?string $pais = null): array
     {
-        return $this->catalogos->epidemiasEn($anio, $region, $pais);
+        return $this->epidemias->epidemiasEn($anio, $region, $pais);
     }
 
     /**
@@ -101,7 +110,7 @@ final class Mortalidad
      */
     public function hitosDe(string $codigo): array
     {
-        return $this->catalogos->hitosDe($codigo);
+        return $this->epidemias->hitosDe($codigo);
     }
 
     /**
@@ -142,7 +151,7 @@ final class Mortalidad
      */
     public function muertesLondres(int $anio): ?array
     {
-        return $this->series->muertesLondres($anio);
+        return $this->londres->muertesLondres($anio);
     }
 
     /**
@@ -151,7 +160,7 @@ final class Mortalidad
      */
     public function excesoDeMuertesLondres(int $anio, int $ventana = 5): ?float
     {
-        return $this->series->excesoDeMuertesLondres($anio, $ventana);
+        return $this->londres->excesoDeMuertesLondres($anio, $ventana);
     }
 
     /**
@@ -163,7 +172,7 @@ final class Mortalidad
      */
     public function tasasInglaterra(int $anio): ?array
     {
-        return $this->series->tasasInglaterra($anio);
+        return $this->inglaterra->tasasInglaterra($anio);
     }
 
     /**
@@ -172,7 +181,7 @@ final class Mortalidad
      */
     public function excesoDeMortalidadInglaterra(int $anio, int $vecinos = 2): ?float
     {
-        return $this->series->excesoDeMortalidadInglaterra($anio, $vecinos);
+        return $this->inglaterra->excesoDeMortalidadInglaterra($anio, $vecinos);
     }
 
     /**
@@ -183,7 +192,7 @@ final class Mortalidad
      */
     public function aniosDeMortalidadAnormalInglaterra(float $umbral = 1.15): array
     {
-        return $this->series->aniosDeMortalidadAnormalInglaterra($umbral);
+        return $this->inglaterra->aniosDeMortalidadAnormalInglaterra($umbral);
     }
 
     /**
@@ -193,25 +202,25 @@ final class Mortalidad
      */
     public function probabilidadDeLlegarA(string $codigo, int $anio, float $edad, string $sexo = 'T'): ?float
     {
-        return $this->perfiles->probabilidadDeLlegarA($codigo, $anio, $edad, $sexo);
+        return $this->edades->probabilidadDeLlegarA($codigo, $anio, $edad, $sexo);
     }
 
     /** Cuántos de `$nacidos` niños llegaban en promedio a `$edad`: un valor esperado de la población, no lo que pasó en una familia. */
     public function supervivientesEsperados(string $codigo, int $anio, int $nacidos, float $edad, string $sexo = 'T'): ?float
     {
-        return $this->perfiles->supervivientesEsperados($codigo, $anio, $nacidos, $edad, $sexo);
+        return $this->edades->supervivientesEsperados($codigo, $anio, $nacidos, $edad, $sexo);
     }
 
     /** De quienes llegaban a `$desdeEdad`, la fracción (0 a 1) que moría antes de cumplir `$edad` en esa década. */
     public function fraccionDeMuertesAntesDe(string $codigo, int $anio, float $edad, float $desdeEdad = 0, string $sexo = 'T'): ?float
     {
-        return $this->perfiles->fraccionDeMuertesAntesDe($codigo, $anio, $edad, $desdeEdad, $sexo);
+        return $this->edades->fraccionDeMuertesAntesDe($codigo, $anio, $edad, $desdeEdad, $sexo);
     }
 
     /** La edad por debajo de la cual había muerto la fracción `$p` (0 < p < 1) de quienes llegaban a `$desdeEdad`; como mucho 110. */
     public function edadDeMuertePercentil(string $codigo, int $anio, float $p, float $desdeEdad = 0, string $sexo = 'T'): ?float
     {
-        return $this->perfiles->edadDeMuertePercentil($codigo, $anio, $p, $desdeEdad, $sexo);
+        return $this->edades->edadDeMuertePercentil($codigo, $anio, $p, $desdeEdad, $sexo);
     }
 
     /**
@@ -222,6 +231,6 @@ final class Mortalidad
      */
     public function edadesDeMuerteComunes(string $codigo, int $anio, float $desdeEdad = 0, string $sexo = 'T'): ?array
     {
-        return $this->perfiles->edadesDeMuerteComunes($codigo, $anio, $desdeEdad, $sexo);
+        return $this->edades->edadesDeMuerteComunes($codigo, $anio, $desdeEdad, $sexo);
     }
 }

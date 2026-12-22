@@ -200,7 +200,10 @@ final class Cruce
     private static function plegar(string $texto, string $idioma): array
     {
         $palabras = [];
-        foreach (preg_split('/[\s,.\-]+/u', mb_strtolower($texto)) ?: [] as $palabra) {
+        // Las tildes sueltas de un nombre en forma NFD («e» + U+0301) se quitan, solo tras una letra latina: la misma
+        // persona en dos fuentes, una compuesta y otra descompuesta, no se cruzaba («José» y «José»).
+        $minusculas = preg_replace('/(?<=\p{Latin})\p{Mn}+/u', '', mb_strtolower($texto)) ?? mb_strtolower($texto);
+        foreach (preg_split('/[\s,.\-]+/u', $minusculas) ?: [] as $palabra) {
             if (mb_strlen($palabra) >= 2 && !in_array($palabra, self::PARTICULAS, true)) {
                 $palabras[] = PhoneticFolderRegistry::fold($idioma, $palabra);
             }

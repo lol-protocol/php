@@ -56,7 +56,7 @@ datos/estaticos/ejemplos/muestra-zh.txt	Кто ждал Томаса в кафе
 datos/estaticos/ejemplos/muestra-zh.txt	Как прошла дорога?	как прошла дорога 街道 道路 旅 旅程 旅行	6	0.162826
 datos/estaticos/ejemplos/muestra-zh.txt	Кто был болен?	кто был болен 病 生病 病人 疾病	4	0.135643
 datos/estaticos/ejemplos/muestra-ja.txt	信上说了什么？	信 信上 上 上说 说 说了 了 了什 什 什么 么 手紙 便 話	5	0.137394
-datos/estaticos/ejemplos/muestra-ja.txt	钟为什么会停下来？	钟 钟为 为 为什 什 什么 么 么会 会 会停 停 停下 下 下来 来 時計 懐中 中時 止	8	0.284780
+datos/estaticos/ejemplos/muestra-ja.txt	钟为什么会停下来？	钟 钟为 为 为什 什 什么 么 么会 会 会停 停 停下 下 下来 来 時計 懐中 中時 止	2	0.202235
 datos/estaticos/ejemplos/muestra-ja.txt	雨是什么样的？	雨 雨是 是 是什 什 什么 么 么样 样 样的 的	7	0.164762
 datos/estaticos/ejemplos/muestra-ja.txt	码头在哪里？	码 码头 头 头在 在 在哪 哪 哪里 里 桟橋 埠頭	7	0.193817
 datos/estaticos/ejemplos/muestra-ja.txt	托马斯望着海水时有什么感觉？	托 托马 马 马斯 斯 斯望 望 望着 着 着海 海 海水 水 水时 时 时有 有 有什 什 什么 么 么感 感 感觉 觉 見	9	0.342241

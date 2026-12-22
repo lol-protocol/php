@@ -5,18 +5,13 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Vista\Avisos;
-use App\Vista\CeldaNumerica;
 use App\Exportaciones\CsvDePagos;
 use App\Http\Descarga;
 use App\Http\EnvioUnico;
-use App\Vista\Etiquetas;
 use App\Consulta\FiltroDePeriodo;
 use App\Consulta\Filtros;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
-use App\Dominio\ReglasDePago;
-use App\Operaciones\AnulacionDePago;
-use App\Operaciones\EdicionDePago;
 use App\Operaciones\RegistroDePago;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
@@ -25,13 +20,10 @@ use App\Repositories\MonedaRepository;
 use App\Repositories\NotaCreditoRepository;
 use App\Repositories\PagoRepository;
 use App\Vista\View;
-use Generator;
 
+/** Los pagos: la lista, su CSV y el alta. Editar y anular uno que ya existe estan en CorreccionesDePagoController. */
 final class PagosController
 {
-    /** Por que no se anula un pago cuya boleta ya se anulo: la nota de credito ya devolvio lo cobrado. */
-    private const NO_SE_ANULA_UN_PAGO_DE_BOLETA_ANULADA = 'La boleta de este pago está anulada y ya tiene su nota de crédito: anularlo descontaría la plata dos veces.';
-
     public function index(): void
     {
         $filtros = FiltroDePeriodo::rangoActivo();
@@ -120,80 +112,4 @@ final class PagosController
             'titulo' => 'Nuevo pago',
         ]);
     }
-
-    public function editar(): void
-    {
-        $id = Peticion::id();
-        $pagoRepo = new PagoRepository();
-        $pago = $pagoRepo->porId($id);
-        if (Peticion::abortarSiNoExiste($pago, 'Pago no encontrado.')) {
-            return;
-        }
-        if (Peticion::abortarSiConflicto($pago['anulada'], 'El pago está anulado y no se puede editar.')) {
-            return;
-        }
-
-        $boleta = $pago['boleta_id'] ? (new BoletaRepository())->porId($pago['boleta_id']) : null;
-        if (Peticion::abortarSiConflicto(
-            ReglasDePago::boletaAnuladaCongelaElPago($boleta),
-            'La boleta de este pago está anulada y ya tiene su nota de crédito: editarlo descuadraría la devolución.'
-        )) {
-            return;
-        }
-
-        $error = null;
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $monto = Peticion::monto('monto', MonedaRepository::decimales($pago['moneda_codigo']));
-            $fechaPago = (string) ($_POST['fecha_pago'] ?? '');
-            $metodo = (string) ($_POST['metodo'] ?? '');
-
-            $resultado = EdicionDePago::editar($id, $monto, $fechaPago, $metodo);
-
-            if ($resultado === null) {
-                Peticion::redirigir('?page=pagos&editado=' . $id);
-            }
-            $error = $resultado;
-            $pago = array_merge($pago, ['monto' => $monto, 'fecha_pago' => $fechaPago, 'metodo' => $metodo]);
-        }
-
-        View::render('pagos/edicion', [
-            'pago' => $pago,
-            'error' => $error,
-            'activePage' => 'pagos',
-            'titulo' => 'Editar pago',
-        ]);
-    }
-
-    public function anular(): void
-    {
-        $id = Peticion::id();
-        $pagoRepo = new PagoRepository();
-        $pago = $pagoRepo->porId($id);
-        if (Peticion::abortarSiNoExiste($pago, 'Pago no encontrado.')) {
-            return;
-        }
-
-        $boleta = $pago['boleta_id'] ? (new BoletaRepository())->porId($pago['boleta_id']) : null;
-        if (Peticion::abortarSiConflicto(
-            ReglasDePago::boletaAnuladaCongelaElPago($boleta),
-            self::NO_SE_ANULA_UN_PAGO_DE_BOLETA_ANULADA
-        )) {
-            return;
-        }
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $congelado = AnulacionDePago::anular($id, $pago);
-            if (Peticion::abortarSiConflicto($congelado, self::NO_SE_ANULA_UN_PAGO_DE_BOLETA_ANULADA)) {
-                return;
-            }
-            Peticion::redirigir('?page=pagos&anulado=' . $id);
-        }
-
-        View::render('pagos/anulacion', [
-            'pago' => $pago,
-            'activePage' => 'pagos',
-            'titulo' => 'Anular pago',
-        ]);
-    }
-
 }

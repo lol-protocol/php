@@ -26,6 +26,7 @@
  *   nonEmptyField              columna que se avisa si queda vacía en la validación
  *   extraValidation            función opcional (PDO, callable $log): lo que valida solo ese módulo
  */
+require_once __DIR__ . '/csv.php';
 require_once __DIR__ . '/importer/Messages.php';
 require_once __DIR__ . '/importer/Dates.php';
 require_once __DIR__ . '/importer/Commands.php';

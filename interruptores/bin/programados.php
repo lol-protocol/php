@@ -5,7 +5,7 @@ declare(strict_types=1);
 // Cambios programados de interruptores (las horas son UTC).
 //   php bin/programados.php ejecutar                                  aplica lo vencido: va en un cron, cada minuto
 //   php bin/programados.php listar
-//   php bin/programados.php agendar <fecha UTC> escena <id>           p. ej. 2026-12-01T03:00:00Z escena mantenimiento
+//   php bin/programados.php agendar <fecha UTC> escena <id>           p. ej. 2026-12-01T03:00:00Z escena mantenimiento (sin zona, cuenta como UTC)
 //   php bin/programados.php agendar <fecha UTC> ref <ref> <on|off>    p. ej. 2026-12-01T03:00:00Z ref gen.pagos off
 //   php bin/programados.php cancelar <id>
 //
@@ -55,8 +55,13 @@ try {
             break;
 
         case 'agendar':
-            $cuando = strtotime((string) ($args[0] ?? ''));
-            if ($cuando === false || count($args) < 3) {
+            // Sin zona en el texto (p. ej. 2026-12-01T03:00:00) cuenta como UTC, no como la zona del servidor.
+            try {
+                $cuando = (new DateTimeImmutable((string) ($args[0] ?? ''), new DateTimeZone('UTC')))->getTimestamp();
+            } catch (\Throwable) {
+                uso();
+            }
+            if (count($args) < 3) {
                 uso();
             }
             if ($args[1] === 'escena' && count($args) === 3) {

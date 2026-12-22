@@ -1,0 +1,80 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\App\Integration;
+
+use Tests\Support\PruebaDelPanelDeExclusion;
+
+/** /x/ end to end: verify, reject and revoke, and what changes nothing. */
+final class ExclusionPanelAccionesTest extends PruebaDelPanelDeExclusion
+{
+    public function testVerifyingHidesThePersonAndRevokingShowsHerAgainAndTheHistoryNamesWhoActed(): void
+    {
+        $this->pedirUna('s-ciclo');
+        $this->assertStringContainsString('Rosa', $this->paginaDeLaPersona());
+        [$sid, $token] = $this->formulario(self::PANEL, self::REVISOR);
+
+        $this->pedirUna('s-vigor', self::PERSONA + 1); // another persona: only one request may be open for each
+        $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'verificar', 'exclusion' => 's-vigor', 'prueba' => 'Cédula.'], $sid, secreto: self::REVISOR);
+        $enVigor = $this->pedir(self::PANEL, secreto: self::REVISOR)[1];
+        $this->assertStringContainsString('<h2>En vigor (1)</h2>', $enVigor);
+        $this->assertSame(1, substr_count($enVigor, 'name="accion" value="revocar"'), 'one revoke form for the one in force');
+        $this->assertSame(1, substr_count($enVigor, 'value="s-vigor"'));
+        $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'revocar', 'exclusion' => 's-vigor'], $sid, secreto: self::REVISOR);
+
+        $verificar = $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'verificar', 'exclusion' => 's-ciclo', 'prueba' => "Cédula vista.\nCoincide."], $sid, secreto: self::REVISOR);
+        $this->assertSame(303, $verificar[0]);
+        $this->assertSame('activa', $this->repo()->find('s-ciclo')['estado']);
+        $this->assertStringNotContainsString('Rosa', $this->paginaDeLaPersona(), 'verified: a visitor no longer reads her name');
+
+        $revocar = $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'revocar', 'exclusion' => 's-ciclo'], $sid, secreto: self::OWNER);
+        $this->assertSame(303, $revocar[0]);
+        $this->assertStringContainsString('Rosa', $this->paginaDeLaPersona(), 'revoked: she shows again');
+
+        // Once verified it is in the «En vigor» list, with its revoke form; once revoked it is on no list.
+        $this->assertStringNotContainsString('s-ciclo', $this->pedir(self::PANEL, secreto: self::REVISOR)[1]);
+        $this->assertSame(
+            [['solicitada', 'quien-pide'], ['verificada', 'revisor'], ['revocada', 'propietario']],
+            array_map(static fn(array $e): array => [$e['tipo'], $e['actor']], $this->repo()->eventos('s-ciclo'))
+        );
+    }
+
+    public function testRejectingKeepsTheReasonOfTheListAndHidesNobody(): void
+    {
+        $this->pedirUna('s-rechazo');
+        [$sid, $token] = $this->formulario(self::PANEL, self::REVISOR);
+
+        $r = $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'rechazar', 'exclusion' => 's-rechazo', 'razon' => 'sin_prueba_suficiente'], $sid, secreto: self::REVISOR);
+
+        $this->assertSame(303, $r[0]);
+        $fila = $this->repo()->find('s-rechazo');
+        $this->assertSame(['rechazada', 'sin_prueba_suficiente'], [$fila['estado'], $fila['razon']]);
+    }
+
+    public function testWhatIsNotValidOrNotInTheRightStateChangesNothing(): void
+    {
+        $this->pedirUna('s-mal');
+        [$sid, $token] = $this->formulario(self::PANEL, self::REVISOR);
+        $antes = [$this->repo()->find('s-mal'), $this->repo()->eventos('s-mal')];
+
+        $this->assertSame(403, $this->pedir(self::PANEL, 'POST', ['csrf_token' => 'x', 'accion' => 'verificar', 'exclusion' => 's-mal', 'prueba' => 'ok'], $sid, secreto: self::REVISOR)[0], 'wrong CSRF token');
+        $this->assertSame(403, $this->pedir(self::PANEL, 'POST', ['accion' => 'verificar', 'exclusion' => 's-mal', 'prueba' => 'ok'], $sid, secreto: self::REVISOR)[0], 'no CSRF token');
+        foreach ([
+            ['accion' => 'borrar_todo', 'exclusion' => 's-mal'],
+            ['accion' => '', 'exclusion' => 's-mal'],
+            ['accion' => 'verificar', 'exclusion' => ''],
+            ['accion' => 'verificar', 'exclusion' => str_repeat('x', 65), 'prueba' => 'ok'],
+            ['accion' => 'verificar', 'exclusion' => 's-mal', 'prueba' => '   '],
+            ['accion' => 'verificar', 'exclusion' => 's-mal', 'prueba' => str_repeat('x', 1001)],
+            ['accion' => 'rechazar', 'exclusion' => 's-mal', 'razon' => 'No es de esa religión'],
+            ['accion' => 'rechazar', 'exclusion' => 's-mal', 'razon' => ''],
+        ] as $mal) {
+            $this->assertSame(400, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token] + $mal, $sid, secreto: self::REVISOR)[0], json_encode($mal, JSON_THROW_ON_ERROR));
+        }
+        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'verificar', 'exclusion' => 'no-existe', 'prueba' => 'ok'], $sid, secreto: self::REVISOR)[0]);
+        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'revocar', 'exclusion' => 's-mal'], $sid, secreto: self::REVISOR)[0], 'revoking one that is not in force');
+
+        $this->assertSame($antes, [$this->repo()->find('s-mal'), $this->repo()->eventos('s-mal')], 'none of the above changed it');
+    }
+}

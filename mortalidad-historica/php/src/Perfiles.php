@@ -5,17 +5,19 @@ declare(strict_types=1);
 namespace MortalidadHistorica;
 
 require_once __DIR__ . '/Esperanza.php';
+require_once __DIR__ . '/Ajuste.php';
+require_once __DIR__ . '/Lectura.php';
 require_once __DIR__ . '/Modelo.php';
 require_once __DIR__ . '/Tablas.php';
 
 use InvalidArgumentException;
 
 /**
- * Perfil de supervivencia de una década (el modelo log-cuadrático desde e0 y 5q0): probabilidades, supervivientes esperados y edades de muerte.
+ * El perfil de supervivencia de una década (el modelo log-cuadrático desde e0 y 5q0) y la supervivencia desde una edad.
  */
 final class Perfiles
 {
-    private ?Modelo $modelo = null;
+    private ?Ajuste $ajuste = null;
 
     /** @var array<string, array{list<float>, list<float>}|null> */
     private array $perfiles = [];
@@ -25,89 +27,19 @@ final class Perfiles
     }
 
     /**
-     * Ver Mortalidad::probabilidadDeLlegarA().
-     */
-    public function probabilidadDeLlegarA(string $codigo, int $anio, float $edad, string $sexo = 'T'): ?float
-    {
-        $perfil = $this->perfil($codigo, $anio, $sexo);
-
-        return $perfil === null ? null : Modelo::supervivenciaEn($perfil[0], $edad);
-    }
-
-    /** Ver Mortalidad::supervivientesEsperados(). */
-    public function supervivientesEsperados(string $codigo, int $anio, int $nacidos, float $edad, string $sexo = 'T'): ?float
-    {
-        if ($nacidos < 0) {
-            throw new InvalidArgumentException("nacidos no puede ser negativo: $nacidos");
-        }
-        $probabilidad = $this->probabilidadDeLlegarA($codigo, $anio, $edad, $sexo);
-
-        return $probabilidad === null ? null : $nacidos * $probabilidad;
-    }
-
-    /** Ver Mortalidad::fraccionDeMuertesAntesDe(). */
-    public function fraccionDeMuertesAntesDe(string $codigo, int $anio, float $edad, float $desdeEdad = 0, string $sexo = 'T'): ?float
-    {
-        if ($edad < $desdeEdad) {
-            throw new InvalidArgumentException("edad ($edad) menor que desdeEdad ($desdeEdad)");
-        }
-        $encontrado = $this->perfilDesde($codigo, $anio, $desdeEdad, $sexo);
-        if ($encontrado === null) {
-            return null;
-        }
-        [$perfil, $base] = $encontrado;
-
-        return $base <= 0 ? null : 1 - Modelo::supervivenciaEn($perfil[0], $edad) / $base;
-    }
-
-    /** Ver Mortalidad::edadDeMuertePercentil(). */
-    public function edadDeMuertePercentil(string $codigo, int $anio, float $p, float $desdeEdad = 0, string $sexo = 'T'): ?float
-    {
-        if (!($p > 0 && $p < 1)) {
-            throw new InvalidArgumentException("p fuera de (0, 1): $p");
-        }
-        $encontrado = $this->perfilDesde($codigo, $anio, $desdeEdad, $sexo);
-        if ($encontrado === null) {
-            return null;
-        }
-        [$perfil, $base] = $encontrado;
-
-        return $base <= 0 ? null : Modelo::edadDeSupervivencia($perfil[0], $base * (1 - $p));
-    }
-
-    /**
-     * Ver Mortalidad::edadesDeMuerteComunes().
-     *
-     * @return array<string, float>|null
-     */
-    public function edadesDeMuerteComunes(string $codigo, int $anio, float $desdeEdad = 0, string $sexo = 'T'): ?array
-    {
-        $edades = [];
-        foreach ([10, 25, 50, 75, 90] as $n) {
-            $edad = $this->edadDeMuertePercentil($codigo, $anio, $n / 100, $desdeEdad, $sexo);
-            if ($edad === null) {
-                return null;
-            }
-            $edades["p$n"] = $edad;
-        }
-
-        return $edades;
-    }
-
-    /**
      * El perfil de esa década y la supervivencia a `$desdeEdad`, o null si no hay datos.
      *
      * @return array{array{list<float>, list<float>}, float}|null
      */
-    private function perfilDesde(string $codigo, int $anio, float $desdeEdad, string $sexo): ?array
+    public function perfilDesde(string $codigo, int $anio, float $desdeEdad, string $sexo): ?array
     {
         $perfil = $this->perfil($codigo, $anio, $sexo);
 
-        return $perfil === null ? null : [$perfil, Modelo::supervivenciaEn($perfil[0], $desdeEdad)];
+        return $perfil === null ? null : [$perfil, Lectura::supervivenciaEn($perfil[0], $desdeEdad)];
     }
 
     /** @return array{list<float>, list<float>}|null */
-    private function perfil(string $codigo, int $anio, string $sexo): ?array
+    public function perfil(string $codigo, int $anio, string $sexo): ?array
     {
         Esperanza::comprobarSexo($sexo);
         $periodos = $this->tablas->periodosDeEsperanza();
@@ -132,8 +64,8 @@ final class Perfiles
                     break;
                 }
             }
-            $this->modelo ??= new Modelo($this->tablas->carpetaDeDatos);
-            $this->perfiles[$clave] = $l5 === null ? null : $this->modelo->perfil((1 - $l5) * 1000, $e0, $sexo);
+            $this->ajuste ??= new Ajuste(new Modelo($this->tablas->carpetaDeDatos));
+            $this->perfiles[$clave] = $l5 === null ? null : $this->ajuste->perfil((1 - $l5) * 1000, $e0, $sexo);
         }
 
         return $this->perfiles[$clave];

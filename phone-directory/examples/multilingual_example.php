@@ -9,6 +9,8 @@ use PhoneDirectory\Database\JuridicalEntityPDODatabase;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
 use PhoneDirectory\Entity\JuridicalEntity;
 
+require_once __DIR__ . '/_ayudas_multilingue.php';
+
 // Crear instancias de base de datos
 $dbPath = sys_get_temp_dir() . '/genealogy_multilingual.db';
 $dsn = 'sqlite:' . $dbPath;
@@ -28,90 +30,37 @@ echo "PHONE DIRECTORY PARSER - MULTILINGUAL\n";
 echo "========================================\n\n";
 
 // Crear archivos de ejemplo en diferentes idiomas
-$spanishExample = <<<'TXT'
-GARCÍA, Juan José
-Calle Principal 123
-555-1234567
-
-MARTÍNEZ COMERCIAL S.L.
-Avenida Central 456
-555-2345678
-TXT;
-
-$englishExample = <<<'TXT'
-SMITH, John Robert
-123 Main Street
-555-001-2345
-
-ABC CORPORATION INC.
-456 Oak Avenue
-555-002-3456
-TXT;
-
 // Guardar ejemplos en archivos temporales
 $spanishFile = tempnam(sys_get_temp_dir(), 'es_');
 $englishFile = tempnam(sys_get_temp_dir(), 'en_');
 
-file_put_contents($spanishFile, $spanishExample);
-file_put_contents($englishFile, $englishExample);
+file_put_contents($spanishFile, _ejemplo_es());
+file_put_contents($englishFile, _ejemplo_en());
 
-echo "1. Processing Spanish Directory\n";
-echo "================================\n";
+_titulo("1. Processing Spanish Directory", 32);
 $result = $manager->processFile($spanishFile, language: 'es', clearExisting: true);
 
-echo "   Detected Language: {$result['language']}\n";
-echo "   Total Parsed: {$result['totalParsed']}\n";
-echo "   Natural People: {$result['naturalPeople']}\n";
-echo "   Juridical Entities: {$result['juridicalEntities']}\n";
-echo "   Successfully Inserted: {$result['totalInserted']}\n\n";
+_resultado($result);
 
-echo "2. Processing English Directory\n";
-echo "================================\n";
+_titulo("2. Processing English Directory", 32);
 $result = $manager->processFile($englishFile, language: 'en', clearExisting: false);
 
-echo "   Detected Language: {$result['language']}\n";
-echo "   Total Parsed: {$result['totalParsed']}\n";
-echo "   Natural People: {$result['naturalPeople']}\n";
-echo "   Juridical Entities: {$result['juridicalEntities']}\n";
-echo "   Successfully Inserted: {$result['totalInserted']}\n\n";
+_resultado($result);
 
-echo "3. Database Statistics\n";
-echo "======================\n";
+_titulo("3. Database Statistics", 22);
 $stats = $manager->getStatistics();
-echo "   Total Records: {$stats['total']}\n";
-echo "   Natural People: {$stats['natural_people']}\n";
-echo "   Juridical Entities: {$stats['juridical_entities']}\n";
+_totales($stats);
 echo "   Ratio: {$stats['ratio_natural_to_juridical']}\n\n";
 
-echo "4. Natural People\n";
-echo "=================\n";
+_titulo("4. Natural People", 17);
 $allNatural = $manager->getAllNaturalPeople();
-foreach ($allNatural as $person) {
-    echo "   - {$person->getFullName()}\n";
-    echo "     Address: {$person->getStreet()}\n";
-    if ($person->getPhoneNumber()) {
-        echo "     Phone: {$person->getPhoneNumber()}\n";
-    }
-    echo "\n";
-}
+_personas($allNatural);
 
-echo "5. Juridical Entities\n";
-echo "====================\n";
+_titulo("5. Juridical Entities", 20);
 $allEntities = $manager->getAllJuridicalEntities();
-foreach ($allEntities as $entity) {
-    echo "   - {$entity->getBusinessName()}\n";
-    echo "     Address: {$entity->getStreet()}\n";
-    if ($entity->getBusinessType()) {
-        echo "     Type: {$entity->getBusinessType()}\n";
-    }
-    if ($entity->getPhoneNumber()) {
-        echo "     Phone: {$entity->getPhoneNumber()}\n";
-    }
-    echo "\n";
-}
+_entidades($allEntities);
 
-echo "6. Search Examples\n";
-echo "==================\n";
+_titulo("6. Search Examples", 18);
 
 echo "   Search for 'GARCÍA' (natural people):\n";
 $results = $manager->searchNaturalPeople(['name' => 'GARCÍA']);
@@ -159,12 +108,10 @@ $newEntity = new JuridicalEntity(
 $entityId = $manager->addJuridicalEntity($newEntity);
 echo "   Added juridical entity with ID: {$entityId}\n\n";
 
-echo "8. Final Statistics\n";
-echo "===================\n";
+_titulo("8. Final Statistics", 19);
 $finalStats = $manager->getStatistics();
-echo "   Total Records: {$finalStats['total']}\n";
-echo "   Natural People: {$finalStats['natural_people']}\n";
-echo "   Juridical Entities: {$finalStats['juridical_entities']}\n\n";
+_totales($finalStats);
+echo "\n";
 
 // Cleanup
 unlink($spanishFile);

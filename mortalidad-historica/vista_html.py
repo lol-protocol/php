@@ -10,7 +10,13 @@ VISTA_PLANTILLA = RAIZ / "vista_plantilla.html"
 MODULO_JS = RAIZ / "js" / "mortalidad.js"
 
 
+MODULOS_JS = RAIZ / "js" / "mortalidad"  # un módulo por tema; el orden está en modulos.json
+
+
 VISTA_JS = RAIZ / "js" / "vista.js"
+
+
+SECCIONES_JS = RAIZ / "js" / "vista"  # un módulo por sección; el orden está en modulos.json
 
 
 def _numero_o_nulo(texto):
@@ -43,6 +49,12 @@ def _js_para_incrustar(ruta):
     return codigo.rstrip("\n")
 
 
+def _con_modulos(carpeta, principal):
+    """El JS de los módulos de `carpeta` (en el orden de su modulos.json) y, al final, el de `principal`, listo para incrustar."""
+    orden = json.loads((carpeta / "modulos.json").read_text(encoding="utf-8"))
+    return "\n".join([_js_para_incrustar(carpeta / f"{nombre}.js") for nombre in orden] + [_js_para_incrustar(principal)])
+
+
 def vista(datos):
     """vista.html: la plantilla con el módulo JS y los datos incrustados (un solo archivo, sin servidor)."""
     def incrustar(valor):
@@ -53,7 +65,7 @@ def vista(datos):
     for marca in ("/*MODULO*/", "/*VISTA*/", "/*TABLAS*/", "/*IDIOMAS*/"):
         if html.count(marca) != 1:
             raise SystemExit(f"vista_plantilla.html debe tener exactamente una marca {marca}")
-    return (html.replace("/*MODULO*/", _js_para_incrustar(MODULO_JS))
-            .replace("/*VISTA*/", _js_para_incrustar(VISTA_JS))
+    return (html.replace("/*MODULO*/", _con_modulos(MODULOS_JS, MODULO_JS))
+            .replace("/*VISTA*/", _con_modulos(SECCIONES_JS, VISTA_JS))
             .replace("/*TABLAS*/", incrustar(tablas_para_la_vista(datos)))
             .replace("/*IDIOMAS*/", incrustar(idiomas)))

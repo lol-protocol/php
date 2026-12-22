@@ -4,6 +4,7 @@
 // What differs between the two projects, their own ./lib/dataset.js and the name of the URL column, is passed in.
 
 import { isHttpUrl, isPrivateHost } from "./dataset.js";
+import { cliArgs } from "./cli-args.js";
 
 /** Replaces `from` by `to` in the URL column of the master and in the url column of the field sources. */
 export function replaceUrl({ dataset, urlField, from, to, write = true }) {
@@ -38,13 +39,13 @@ export function replaceUrl({ dataset, urlField, from, to, write = true }) {
 /** main() bound to one project: `replace-url <old> <new>`. */
 export function createReplaceUrl({ dataset, urlField }) {
   function main(argv = process.argv.slice(2)) {
-    const [from, to] = argv.filter((a) => !a.startsWith("--"));
-    if (!from || !to || argv.includes("--help")) {
+    const { positional: [from, to], has } = cliArgs(argv);
+    if (!from || !to || has("help")) {
       console.log("Usage: npm run replace-url -- <old URL> <new URL> [--dry]");
       console.log("Swaps the URL in the master CSV and in field_sources.csv; then run `npm run build` and `npm run changes`.");
       return from && to ? 0 : 2;
     }
-    const dry = argv.includes("--dry");
+    const dry = has("dry");
     const { master, sources } = replaceUrl({ dataset, urlField, from, to, write: !dry });
     console.log(`${dry ? "Would replace" : "Replaced"} ${master} row(s) of the master CSV (${urlField}) and ${sources} field source(s).`);
     if (!master && !sources) {

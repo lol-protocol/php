@@ -5,7 +5,9 @@ namespace PhoneDirectory\Database;
 use PhoneDirectory\DatabaseConstants;
 
 /**
- * The WHERE clause of a search by criteria, for EntityPDODatabase.
+ * The WHERE clause of a search by criteria, and the search by one column's text, for EntityPDODatabase.
+ *
+ * @template TEntity of object
  */
 trait SearchCriteria
 {
@@ -59,5 +61,22 @@ trait SearchCriteria
         }
 
         return [$where, $params];
+    }
+
+    /**
+     * Las entidades visibles cuyo $column contiene $text (con $fold, comparado ya plegado: sin tildes ni mayúsculas).
+     * Lo común de findByName, findByStreet, findByBusinessName y findByBusinessType.
+     *
+     * @return list<TEntity>
+     */
+    protected function queryContaining(string $column, string $text, string $orderBy, ?int $limit, int $offset, bool $fold = true): array
+    {
+        return $this->queryShown(
+            $this->dialect()->containsCondition($column, ':text'),
+            [':text' => $this->dialect()->containsValue($fold ? $this->fold($text) : $text)],
+            $orderBy,
+            $limit,
+            $offset
+        );
     }
 }

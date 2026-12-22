@@ -62,6 +62,23 @@ export async function newPage(browser, options = {}) {
 }
 
 /** Shown/total from "12 of 102 laws · …" (English UI). */
+/** Opens `target` and waits until the app has finished loading its data. */
+export const settle = (page, target) => page.goto(target, { waitUntil: "networkidle" });
+
+/** The text of one row ("Data status", "Completeness"…) of the country card, trimmed. */
+export const cardField = async (page, label) =>
+  (await page.locator("#countryCard .card-grid > div", { hasText: label }).first().locator("dd").textContent()).trim();
+
+/** Opens the news section and reads it: whether it shows, how many items, their dates and the first country link. */
+export async function readNews(page) {
+  const news = page.locator("#newsSection");
+  const visible = await news.isVisible();
+  await news.locator("summary").click();
+  const items = await news.locator("#newsList li").count();
+  const dates = await news.locator("#newsList li > time:first-of-type").evaluateAll((els) => els.map((el) => el.getAttribute("datetime")));
+  return { visible, items, dates, first: news.locator("#newsList [data-news-country]").first() };
+}
+
 export const shownCount = (summary) => Number(summary.match(/^(\d+)/)[1]);
 
 let axeSource;

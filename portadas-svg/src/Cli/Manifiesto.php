@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Cli;
 
+use PortadasSvg\Apoyo\Numeros;
+
 use PortadasSvg\Libro\Libro;
 
 /**
@@ -68,7 +70,7 @@ final class Manifiesto
         $total = count($this->libros);
         $segundos = round(microtime(true) - $this->inicio, 2);
 
-        return sprintf("%d libros (%d escritos, %d sin cambios), %d avisos, %s MB, %s s\n", $total, $this->escritos, $total - $this->escritos, $this->avisos, number_format($this->bytes / self::MEGABYTE, 1, ',', ''), number_format($segundos, 1, ',', ''));
+        return sprintf("%d libros (%d escritos, %d sin cambios), %d avisos, %s MB, %s s\n", $total, $this->escritos, $total - $this->escritos, $this->avisos, Numeros::coma($this->bytes / self::MEGABYTE), Numeros::coma($segundos));
     }
 
     public function cuantos(): int

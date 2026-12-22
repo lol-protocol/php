@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Parser;
 
+use PhoneDirectory\Utf8;
 use PhoneDirectory\Exception\InvalidLanguageException;
 
 /**
@@ -55,7 +56,7 @@ final class StreetRules
     /** Whether the line has a street word (a strong street). */
     public static function hasStreetWord(string $line, string $language): bool
     {
-        if (!mb_check_encoding($line, 'UTF-8')) {
+        if (!Utf8::valid($line)) {
             return false;
         }
 
@@ -68,19 +69,7 @@ final class StreetRules
             return false;
         }
 
-        if (preg_match('/\d/', $line) === 1) {
-            return true;
-        }
-
-        foreach ($matches[0] as [, $offset]) {
-            $before = substr($line, 0, $offset);
-            // Not first, and not inside a bracket either: "John (Dr.)" is a title after a name, not a street.
-            if (trim($before) !== '' && preg_match('/[(\[]$/', $before) !== 1) {
-                return true;
-            }
-        }
-
-        return false;
+        return AbbreviationStreets::counts($line, $matches[0]);
     }
 
     /** The line, when it is a street with a street word or a house number first; null otherwise. */
@@ -90,7 +79,7 @@ final class StreetRules
             return $line;
         }
 
-        if (!mb_check_encoding($line, 'UTF-8') || PhonePattern::isOnlyAPhoneNumber($line, $language)) {
+        if (!Utf8::valid($line) || PhonePattern::isOnlyAPhoneNumber($line, $language)) {
             return null;
         }
 

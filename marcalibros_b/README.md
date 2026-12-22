@@ -13,7 +13,7 @@ Cuatro tipos de cosas, cada una en su carpeta:
 | `datos/estaticos/` | Lo que escribe una persona y manda sobre todo lo demás: `catalogo/` (los YAML), `esquemas/` (JSON Schema), `ejemplos/`, `fuentes/` (tipografías) y `revision/` (la lista para verificar ids de Gutenberg) | sí |
 | `datos/generados/` | Lo que produce el generador y se versiona: `manifest.json`, `muestras/`, `hashes_referencia.json` y `editor-datos.js` (los datos que carga el editor) | sí |
 | `salida/` | El catálogo completo: `svg/`, `jpg/`, `jpg2x/`, `revision/` y `.cache/` | no (lo publica la CI) |
-| `generator/`, `editor/`, `tests/` | El código: el generador, la página del editor (`editor/index.html`, que necesita `datos/generados/editor-datos.js` en su sitio; `editor_datos.py --empaquetar` hace una copia de un solo archivo) y las pruebas | sí |
+| `generator/`, `editor/`, `tests/` | El código: el generador, la página del editor (`editor/index.html`, que necesita `datos/generados/editor-datos.js` en su sitio; `editor_datos.py --empaquetar` hace una copia de un solo archivo; el estilo y la lógica están en `editor.css` y `editor.js`) y las pruebas | sí |
 
 - `datos/estaticos/catalogo/taxonomia.yaml`: movimientos, autores y obras. Es la fuente de verdad. Ver también `motivos.yaml` (biblioteca de motivos) y `animos.yaml` (ánimo → paletas), en la misma carpeta.
 - `datos/generados/manifest.json`: índice generado de todos los marcalibros, con zona y lengua de cada autor (`regiones.yaml`).

@@ -7,6 +7,7 @@ namespace App\Tests\Integration;
 use App\Nucleo\Database;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
+use App\Repositories\ConversionPorDimension;
 use App\Repositories\FunnelRepository;
 use App\Repositories\SegmentacionRepository;
 
@@ -173,7 +174,7 @@ final class IngresosPorCanalTest extends IntegracionTestCase
         $this->escenario();
         $repo = new FunnelRepository();
         foreach ([[self::DESDE, self::HASTA], ['2000-01-01', '2100-12-31']] as [$desde, $hasta]) {
-            $conversion = array_map(static fn (array $f): array => [$f['etiqueta'], (int) $f['visitantes'], (int) $f['clientes']], $repo->porCanal($desde, $hasta));
+            $conversion = array_map(static fn (array $f): array => [$f['etiqueta'], (int) $f['visitantes'], (int) $f['clientes']], (new ConversionPorDimension())->porCanal($desde, $hasta));
             $ingresos = array_map(static fn (array $f): array => [$f['etiqueta'], $f['visitantes'], $f['clientes']], $repo->ingresosPorCanal($desde, $hasta)['filas']);
 
             self::assertSame($conversion, $ingresos, "{$desde}..{$hasta}: las dos tablas hablan de los mismos usuarios, en el mismo orden");

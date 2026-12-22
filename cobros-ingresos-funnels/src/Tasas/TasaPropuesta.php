@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tasas;
 
 use App\Nucleo\Database;
-use PDO;
 
 /**
  * La tasa que propone la fuente para una moneda (ver ActualizadorDeTasas): si cabe en la columna y como se compara con la

@@ -5,36 +5,18 @@ declare(strict_types=1);
 namespace Tests;
 
 use DomainException;
-use InvalidArgumentException;
-use PDOException;
-use PersonasEspeciales\Auditoria;
-use PersonasEspeciales\AuditoriaEnMemoria;
-use PersonasEspeciales\AuditoriaPdo;
 use PersonasEspeciales\Estado;
 use PersonasEspeciales\Evento;
-use PersonasEspeciales\Gestion;
-use PersonasEspeciales\RegistroEnMemoria;
-use PersonasEspeciales\RegistroPdo;
 use PersonasEspeciales\Motivo;
 use PersonasEspeciales\RazonRechazo;
 use PersonasEspeciales\Solicitante;
 use PersonasEspeciales\TipoEvento;
 use PHPUnit\Framework\TestCase;
 
+/** Gestión de solicitudes: el camino completo y los errores, sobre registro y auditoría en memoria. */
 final class GestionTest extends TestCase
 {
-    use PostgresDePrueba;
-    use ConSolicitudes;
-
-
-
-    private function enMemoria(): array
-    {
-        $registro = new RegistroEnMemoria();
-        $auditoria = new AuditoriaEnMemoria();
-
-        return [new Gestion($registro, $auditoria), $registro, $auditoria];
-    }
+    use ConGestionEnMemoria;
 
     public function testElCaminoCompletoDejaUnEventoPorPaso(): void
     {
@@ -96,119 +78,5 @@ final class GestionTest extends TestCase
         }
 
         self::assertSame(4, $registro->porId('s-4')?->personaId());
-    }
-
-    public function testElActorNoPuedeEstarVacio(): void
-    {
-        [$gestion] = $this->enMemoria();
-
-        $this->expectException(InvalidArgumentException::class);
-        $gestion->solicitar('s-5', 5, Solicitante::Persona, Motivo::PrivacidadPersonal, '  ', $this->t0);
-    }
-
-    public function testConPostgresLaAuditoriaQuedaEnLaBase(): void
-    {
-        $pdo = $this->conectar();
-        $auditoria = new AuditoriaPdo($pdo);
-        $gestion = new Gestion(new RegistroPdo($pdo), $auditoria, $pdo);
-
-        $gestion->solicitar('s-1', 1, Solicitante::FamiliarFallecido, Motivo::PrivacidadPersonal, 'solicitante-1', $this->t0);
-        $gestion->verificar('s-1', 'Acta.', 'revisor-9', $this->t0->modify('+1 day'));
-
-        $eventos = $auditoria->eventosDe('s-1');
-        self::assertCount(2, $eventos);
-        self::assertSame(TipoEvento::Verificada, $eventos[1]->tipo);
-        self::assertEquals($this->t0->modify('+1 day'), $eventos[1]->ocurridoEn);
-        self::assertSame(Estado::Activa, (new RegistroPdo($pdo))->porId('s-1')?->estado());
-    }
-
-    public function testSiFallaLaAuditoriaNoQuedaElCambio(): void
-    {
-        $pdo = $this->conectar();
-        $gestion = new Gestion(new RegistroPdo($pdo), new AuditoriaPdo($pdo), $pdo);
-        $gestion->solicitar('s-1', 1, Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
-
-        $rota = new class implements Auditoria {
-            public function registrar(Evento $evento): void
-            {
-                throw new \RuntimeException('auditoría caída');
-            }
-
-            public function eventosDe(string $exclusionId): array
-            {
-                return [];
-            }
-        };
-        try {
-            (new Gestion(new RegistroPdo($pdo), $rota, $pdo))->verificar('s-1', 'Cédula.', 'revisor-1', $this->t0);
-            self::fail('Debía fallar.');
-        } catch (\RuntimeException) {
-            // esperado
-        }
-
-        // Sin evento no hay cambio: sigue pendiente, y la persona sigue visible.
-        self::assertSame(Estado::Pendiente, (new RegistroPdo($pdo))->porId('s-1')?->estado());
-        self::assertFalse($pdo->inTransaction());
-    }
-
-    /** @dataProvider modificaciones */
-    public function testLaBaseNoDejaEditarNiBorrarLaAuditoria(string $sql): void
-    {
-        $pdo = $this->conectar();
-        (new Gestion(new RegistroPdo($pdo), new AuditoriaPdo($pdo), $pdo))
-            ->solicitar('s-1', 1, Solicitante::Persona, Motivo::PrivacidadPersonal, 'a', $this->t0);
-
-        $this->expectException(PDOException::class);
-        $this->expectExceptionMessage('solo admite INSERT');
-        $pdo->exec($sql);
-    }
-
-    /** @return iterable<string, array{string}> */
-    public static function modificaciones(): iterable
-    {
-        yield 'UPDATE' => ["UPDATE exclusion_evento SET actor = 'otro'"];
-        yield 'DELETE' => ['DELETE FROM exclusion_evento'];
-        yield 'TRUNCATE' => ['TRUNCATE exclusion_evento'];
-    }
-
-    public function testNoHayEventoDeUnaSolicitudQueNoExiste(): void
-    {
-        $pdo = $this->conectar();
-
-        $this->expectException(PDOException::class);
-        (new AuditoriaPdo($pdo))->registrar(new Evento('fantasma', TipoEvento::Solicitada, 'a', $this->t0));
-    }
-
-    public function testUnActorInvalidoNoDejaUnaSolicitudSinSuEventoNiAunSinPdo(): void
-    {
-        [$gestion, $registro, $auditoria] = $this->enMemoria();
-
-        try {
-            $gestion->solicitar('s-1', 1, Solicitante::Persona, Motivo::Otro, "  ", $this->t0);
-            self::fail('Debía fallar.');
-        } catch (InvalidArgumentException) {
-            // esperado
-        }
-
-        self::assertNull($registro->porId('s-1'));
-        self::assertSame([], $auditoria->eventosDe('s-1'));
-    }
-
-    public function testUnActorInvalidoNoCambiaElEstadoSinSuEventoNiAunSinPdo(): void
-    {
-        [$gestion, $registro, $auditoria] = $this->enMemoria();
-        $gestion->solicitar('s-1', 1, Solicitante::Persona, Motivo::Otro, 'a', $this->t0);
-
-        foreach (["", "dos\nlíneas", "con\0nul"] as $actorMalo) {
-            try {
-                $gestion->verificar('s-1', 'Cédula.', $actorMalo, $this->t0);
-                self::fail('Debía fallar.');
-            } catch (InvalidArgumentException) {
-                // esperado
-            }
-        }
-
-        self::assertSame(Estado::Pendiente, $registro->porId('s-1')?->estado());
-        self::assertCount(1, $auditoria->eventosDe('s-1')); // solo el de «solicitada»
     }
 }

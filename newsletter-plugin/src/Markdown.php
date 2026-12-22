@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace LolProtocol\NewsletterPlugin\Docs;
 
-/** Helpers para leer la estructura de un .md: secciones, listas numeradas, tablas y números de línea. */
+/** Helpers para leer el texto de un .md: secciones, listas numeradas, coincidencias y números de línea. */
 final class Markdown
 {
     /**
@@ -13,22 +13,28 @@ final class Markdown
      */
     public static function seccion(string $texto, string $prefijo): string
     {
-        $lineas = explode("\n", $texto);
         $dentro = false;
         $salida = [];
-        foreach ($lineas as $linea) {
+        foreach (self::lineas($texto) as $linea) {
             if (str_starts_with($linea, '## ')) {
                 if ($dentro) {
                     break;
                 }
                 $dentro = str_starts_with($linea, '## ' . $prefijo);
-                continue;
-            }
-            if ($dentro) {
+            } elseif ($dentro) {
                 $salida[] = $linea;
             }
         }
         return implode("\n", $salida);
+    }
+
+    /**
+     * Las líneas del texto, numeradas desde 1.
+     * @return array<int,string> número de línea => línea
+     */
+    public static function lineas(string $texto): array
+    {
+        return array_combine(range(1, substr_count($texto, "\n") + 1), explode("\n", $texto));
     }
 
     /**
@@ -37,43 +43,7 @@ final class Markdown
      */
     public static function itemsNumerados(string $texto): array
     {
-        preg_match_all('/^(\d+)\. \*\*/m', $texto, $m);
-        return array_map('intval', $m[1]);
-    }
-
-    /**
-     * Las filas de una tabla cuya primera celda es un número (`| 12 | …`), con el texto de la fila.
-     * @return array<int,string> número => fila completa
-     */
-    public static function filasNumeradas(string $texto): array
-    {
-        preg_match_all('/^\| (\d+) \|.*$/m', $texto, $m, PREG_SET_ORDER);
-        $filas = [];
-        foreach ($m as $coincidencia) {
-            $filas[(int) $coincidencia[1]] = $coincidencia[0];
-        }
-        return $filas;
-    }
-
-    /**
-     * Las celdas de una fila de tabla, sin los bordes.
-     * @return list<string>
-     */
-    public static function celdas(string $fila): array
-    {
-        $fila = trim($fila);
-        $fila = trim($fila, '|');
-        return array_map('trim', explode('|', $fila));
-    }
-
-    /**
-     * Los nombres entre comillas invertidas con forma de tabla (`sensitive_event`, `send_log`).
-     * @return list<string>
-     */
-    public static function nombresDeTabla(string $texto): array
-    {
-        preg_match_all('/`([a-z]+(?:_[a-z]+)+|subscriptions)`/', $texto, $m);
-        return array_values(array_unique($m[1]));
+        return array_map(static fn (array $c): int => (int) $c[0], self::coincidencias('/^(\d+)\. \*\*/m', $texto, 1));
     }
 
     /**
@@ -94,7 +64,7 @@ final class Markdown
         return substr_count(substr($texto, 0, $posicion), "\n") + 1;
     }
 
-    /** ¿El texto cercano (hasta $margen bytes antes) nombra este fragmento? Sirve para distinguir a qué documento apunta una referencia. */
+    /** ¿El texto cercano (hasta $margen bytes antes) nombra este fragmento? Distingue a qué documento apunta una referencia. */
     public static function antesMenciona(string $texto, int $posicion, string $fragmento, int $margen = 80): bool
     {
         $desde = max(0, $posicion - $margen);

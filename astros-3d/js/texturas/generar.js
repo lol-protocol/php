@@ -30,6 +30,7 @@
       paleta: (tx.colores || []).map(hexARgb),
       oceano: (tx.oceano || []).map(hexARgb),
       tierraFirme: (tx.tierra || []).map(hexARgb),
+      fijos: TIPOS.coloresFijos(astro),
       relieve: mapaCrateres(astro, ancho, alto),
       marcas: new Float32Array(ancho * alto),
       u: 0, v: 0, lat: 0, i: 0

@@ -19,7 +19,8 @@ sobre todo a las esperanzas de vida de los primeros años; sobre las de 15 años
 pruebas comprueban el resultado contra el ejemplo publicado de DemoTools (5q0 = 0,05 y e0 = 65, ambos sexos):
 coincide a menos de 0,01 años hasta los 75.
 
-Solo biblioteca estándar.
+Solo biblioteca estándar. Ajustarlo a una e0 y una 5q0 está en modelo_ajuste.py, y leer una tabla ya armada (supervivencia
+a una edad, edad de un nivel de supervivencia), en modelo_lectura.py.
 """
 import math
 from functools import lru_cache
@@ -67,74 +68,3 @@ def tabla(q5, k, sexo="T"):
         acumulado += personas_anio[i]
         e[i] = acumulado / l[i] if l[i] > 0 else 0.0
     return l, e
-
-
-def resolver_k(q5, e0, sexo="T"):
-    """El k para el que la tabla del modelo tiene esperanza de vida al nacer `e0`, o None si no existe en
-    (-10, 10): una e0 y una 5q0 que el modelo no puede cuadrar a la vez."""
-    def f(k):
-        return tabla(q5, k, sexo)[1][0] - e0
-
-    bajo, alto = RAIZ_K
-    if not f(bajo) > 0 > f(alto):
-        return None
-    for _ in range(50):
-        medio = (bajo + alto) / 2
-        if f(medio) > 0:
-            bajo = medio
-        else:
-            alto = medio
-    return (bajo + alto) / 2
-
-
-def esperanzas_por_edad(q5_por_mil, e0, edades, sexo="T"):
-    """{edad: (esperanza restante, probabilidad de llegar a esa edad)} del modelo para esa mortalidad de 0 a 5
-    años (por mil) y esa esperanza al nacer; None si el modelo no las puede cuadrar. `edades` son grupos de edad
-    del modelo (5, 10, 15 … 105). `sexo` elige los coeficientes (T, F o M)."""
-    q5 = q5_por_mil / 1000.0
-    if not 0 < q5 < 1:
-        return None
-    k = resolver_k(q5, e0, sexo)
-    if k is None:
-        return None
-    l, e = tabla(q5, k, sexo)
-    return {edad: (e[EDADES.index(edad)], l[EDADES.index(edad)]) for edad in edades}
-
-
-EDAD_MAXIMA = 110  # el último grupo de edad del modelo es 110+; más allá de ahí no se interpola
-
-
-def perfil(q5_por_mil, e0, sexo="T"):
-    """(l, e): proporción de sobrevivientes y esperanza restante en los 24 grupos de edad (l(0) = 1) para esa mortalidad
-    de 0 a 5 años (por mil) y esa esperanza al nacer, o None si el modelo no puede cuadrarlas."""
-    q5 = q5_por_mil / 1000.0
-    if not 0 < q5 < 1:
-        return None
-    k = resolver_k(q5, e0, sexo)
-    return None if k is None else tabla(q5, k, sexo)
-
-
-def supervivencia_en(l, edad):
-    """Proporción de los recién nacidos que llega con vida a `edad` (0 a 110), por interpolación lineal entre los
-    grupos de edad del modelo (se supone que las muertes se reparten parejo dentro de cada grupo)."""
-    if not 0 <= edad <= EDAD_MAXIMA:
-        raise ValueError(f"edad fuera de 0 a {EDAD_MAXIMA}: {edad}")
-    for i in range(len(EDADES) - 1):
-        if edad <= EDADES[i + 1]:
-            fraccion = (edad - EDADES[i]) / (EDADES[i + 1] - EDADES[i])
-            return l[i] + fraccion * (l[i + 1] - l[i])
-    return l[-1]
-
-
-def edad_de_supervivencia(l, objetivo):
-    """La edad a la que la proporción de sobrevivientes baja a `objetivo` (0 < objetivo <= 1): inversa de
-    `supervivencia_en`. Si el modelo no llega tan abajo, devuelve 110."""
-    if not 0 < objetivo <= 1:
-        raise ValueError(f"proporción fuera de (0, 1]: {objetivo}")
-    for i in range(len(EDADES) - 1):
-        if l[i + 1] <= objetivo <= l[i]:
-            if l[i] == l[i + 1]:
-                return float(EDADES[i])
-            return EDADES[i] + (l[i] - objetivo) / (l[i] - l[i + 1]) * (EDADES[i + 1] - EDADES[i])
-    return float(EDAD_MAXIMA)
-

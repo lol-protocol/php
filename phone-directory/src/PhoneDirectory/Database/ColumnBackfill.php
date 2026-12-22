@@ -12,8 +12,6 @@ trait ColumnBackfill
 {
     protected function executeWithBackfill(string $selectQuery, string $updateStmt, callable $backfillValuesFn): void
     {
-        $this->ensureConnection();
-
         $result = $this->connection()->query($selectQuery);
         if ($result === false) {
             throw new DatabaseException(sprintf(

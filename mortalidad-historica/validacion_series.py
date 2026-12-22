@@ -1,6 +1,7 @@
 """Validación de las series: Londres, Inglaterra y la esperanza de vida."""
 from comun import CALIDADES, REGIONES, SEXOS
-from validacion_base import _anios, _entero, _estado_y_fuente, _leer, _numero, _sin_repetir, _uno_de
+from validacion_base import _entero, _leer, _numero
+from validacion_campos import _anios, _estado_y_fuente, _numero_entre, _sin_repetir, _uno_de
 
 
 def validar_londres(error):
@@ -37,9 +38,8 @@ def validar_inglaterra(error):
         if anio is not None:
             anterior = anio
         for columna in ("natalidad", "mortalidad"):
-            valor = _numero(f[columna])
-            if valor is None or valor != valor or not 0 < valor < 100:
-                error("inglaterra_tasas", i, f"{columna} «{f[columna]}» no es una tasa por mil razonable (entre 0 y 100)")
+            _numero_entre("inglaterra_tasas", i, error, f"{columna} «{f[columna]}» no es una tasa por mil razonable (entre 0 y 100)",
+                          f[columna], 0, 100, exclusivo=True)
         _estado_y_fuente("inglaterra_tasas", i, f, error)
     return filas
 
@@ -59,13 +59,11 @@ def validar_esperanza_vida(error, paises):
         _uno_de("esperanza_vida", i, error, "sexo", f["sexo"], SEXOS)
         if _entero(f["edad"], 0, 110) is None:
             error("esperanza_vida", i, f"edad «{f['edad']}» debe ser un entero de 0 a 110")
-        esperanza = _numero(f["esperanza_restante"])
-        if esperanza is None or esperanza < 0 or esperanza > 120:
-            error("esperanza_vida", i, f"esperanza_restante «{f['esperanza_restante']}» debe ser un número de 0 a 120")
+        esperanza = _numero_entre("esperanza_vida", i, error, f"esperanza_restante «{f['esperanza_restante']}» debe ser un número de 0 a 120",
+                                  f["esperanza_restante"], 0, 120)
         if f["supervivencia_hasta_edad"]:
-            s = _numero(f["supervivencia_hasta_edad"])
-            if s is None or not 0 <= s <= 1:
-                error("esperanza_vida", i, "supervivencia_hasta_edad debe ser un número de 0 a 1")
+            _numero_entre("esperanza_vida", i, error, "supervivencia_hasta_edad debe ser un número de 0 a 1",
+                          f["supervivencia_hasta_edad"], 0, 1)
         baja, alta = _numero(f["incertidumbre_baja"]), _numero(f["incertidumbre_alta"])
         if (f["incertidumbre_baja"] == "") != (f["incertidumbre_alta"] == ""):
             error("esperanza_vida", i, "incertidumbre_baja e incertidumbre_alta van juntas o ninguna")

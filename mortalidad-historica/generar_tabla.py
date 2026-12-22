@@ -11,7 +11,8 @@ en el README.
 import json
 import sys
 from comun import DATOS, IDIOMAS, POR_IDIOMA, RAIZ
-from paginas_md import indice_idiomas, pagina_idioma, tabla_epidemias
+from epidemias_md import tabla_epidemias
+from paginas_md import indice_idiomas, pagina_idioma
 from resumen_readme import con_resumen
 from revisiones_md import informe_revisiones
 from validacion import validar

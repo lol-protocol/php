@@ -1,13 +1,13 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { newPage, shownCount } from "./browser.js";
+import { newPage, shownCount, settle, cardField } from "./browser.js";
 import { app, skip, rows, N, J, YEARS, OTHER, BARS, PTYPES, count, url } from "./env.js";
 
 after(() => app.close());
 
 test("initial view: every law, one chart bar per term, data-driven facets", { skip }, async () => {
   const { page, summary, problems } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   assert.equal(await summary(), `${N} of ${N} laws · ${J} jurisdictions`);
   assert.equal(await page.locator("#lawsTableBody tr").count(), N);
   assert.equal(await page.locator(".viz-col").count(), BARS);
@@ -25,7 +25,7 @@ test("initial view: every law, one chart bar per term, data-driven facets", { sk
 
 test("a single jurisdiction shows its card with treaty badges", { skip }, async () => {
   const { page } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.fill("#q", "gb");
   await page.waitForTimeout(250);
   const gb = rows.find((r) => r.country_code === "GB");
@@ -38,21 +38,21 @@ test("a single jurisdiction shows its card with treaty badges", { skip }, async 
 
 test("the card separates confirmed memberships, confirmed non-memberships and unknowns", { skip }, async () => {
   const { page } = await newPage(app.browser);
-  await page.goto(url("country=tw"), { waitUntil: "networkidle" });
-  const rowOf = async (label) => page.locator("#countryCard .card-grid > div", { hasText: label }).locator("dd").textContent();
+  await settle(page, url("country=tw"));
+  const rowOf = (label) => cardField(page, label);
   assert.equal((await rowOf("Party to")).trim(), "TRIPS");
   assert.match(await rowOf("Not a party"), /Berne/);
   const tw = rows.find((r) => r.country_code === "TW");
   assert.equal((await rowOf("Not confirmed")).trim(), tw.treatiesUnconfirmed.join(", ") || "—");
 
-  await page.goto(url("country=eu"), { waitUntil: "networkidle" });
+  await settle(page, url("country=eu"));
   assert.match(await page.locator("#countryCard .card-notes").textContent(), /not a party to the Berne Convention/);
   await page.context().close();
 });
 
 test("treaties combine with AND, terms with OR, and the chart axis stays put", { skip }, async () => {
   const { page, summary } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.check('input[name="treaty"][value="WCT"]');
   assert.ok((await summary()).startsWith(`${count((r) => r.treaties.includes("WCT"))} of ${N}`), await summary());
   await page.check('input[name="treaty"][value="TRIPS"]');
@@ -78,7 +78,7 @@ test("treaties combine with AND, terms with OR, and the chart axis stays put", {
 
 test("search scope narrows where the query is looked for", { skip }, async () => {
   const { page, summary } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.selectOption("#scope", "rights");
   await page.fill("#q", "orphan");
   await page.waitForTimeout(250);
