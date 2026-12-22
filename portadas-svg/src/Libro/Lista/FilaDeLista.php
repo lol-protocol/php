@@ -45,24 +45,11 @@ final class FilaDeLista
             } elseif ($columna === 'paginas') {
                 $datos['paginas'] = ctype_digit($valor) ? (int) $valor : throw new \InvalidArgumentException("'paginas' debe ser un número entero, no «{$valor}».");
             } else {
-                $datos['id'] = preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/D', $valor) === 1 && strlen($valor) <= IdDeLibro::MAXIMO
-                    ? $valor
-                    : throw new \InvalidArgumentException("'id' debe llevar solo letras minúsculas sin tilde, cifras y guiones (hasta " . IdDeLibro::MAXIMO . " caracteres), no «{$valor}».");
+                $datos['id'] = IdDeLibro::valido($valor);
             }
         }
 
-        if ($colores !== []) {
-            $datos['colores'] = $colores;
-        }
-        if ($formato !== []) {
-            if (isset($datos['formato'])) {
-                throw new \InvalidArgumentException("usa 'formato' (un nombre) o 'ancho_mm' y 'alto_mm', no los dos.");
-            }
-            $datos['formato'] = $formato;
-        }
-        if ($degradado !== []) {
-            $datos['degradado'] = DegradadoDeFila::de($degradado);
-        }
+        $datos = GruposDeFila::unir($datos, $colores, $formato, $degradado);
 
         return $datos === [] ? null : $datos;
     }
