@@ -99,6 +99,7 @@ java/src/chatlibros/RespuestasDeReglas.java	☕	codigo	RespuestasDeReglas.java	P
 java/src/chatlibros/Sinonimos.java	☕	codigo	Sinonimos.java	Port de Sinonimos.php: grupos de sinónimos para ampliar la pregunta.	Java	11	96	74	12	3493	A	100	si	no	no	no	no	si	no	0	121	🏆💬🧪
 java/src/chatlibros/TextoPlano.java	☕	codigo	TextoPlano.java	Port de src/Libros/TextoPlano.php: lee un libro en texto plano.	Java	16	149	129	6	5876	A	100	si	no	no	no	no	si	no	0	132	🏆💬🧪
 java/src/chatlibros/Ventanas.java	☕	codigo	Ventanas.java	Port de src/Libros/Ventanas.php: parte los párrafos de un libro largo en ventanas de unas pocas oraciones que se solapan.	Java	7	78	64	8	2983	A	92	si	no	no	no	no	si	no	0	164	🏆💬🧪
+phpstan.neon.dist	⚙️	configuracion	phpstan.neon.dist	Configuración de PHPStan (nivel 6 sobre src/ y bin/): la corre el job phpstan de la CI; ignora las clases del SDK de Anthropic, que es opcional.	texto	-	21	21	0	1023	A	100	-	-	-	-	-	-	no	-	109	🏆
 pruebas/	📁	carpeta	pruebas	Pruebas en PHP, consultas y vectores compartidos con Java, y evaluaciones por idioma.	JSON+PHP+TSV+texto	-	2556	2270	147	221338	B	87	-	-	-	-	-	-	-	-	462	
 pruebas/datos/	📁	carpeta	datos	Los datos de las pruebas: vectores de paridad con Java, evaluaciones, consultas y libros reales.	JSON+TSV+texto	-	671	643	28	63850	-	-	-	-	-	-	-	-	-	-	368	
 pruebas/datos/consultas.txt	🗂️	dato	consultas.txt	Preguntas de las que salen los vectores de prueba.	texto	-	12	12	0	230	A	100	-	-	-	-	-	-	no	-	24	🏆
