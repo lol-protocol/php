@@ -6,8 +6,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Regla del proyecto: ningún archivo de lógica de src/, bin/ ni examples/ supera 100 líneas de código,
- * sin contar las vacías ni las de comentario. Los tests quedan fuera por ahora (ver 02-PENDIENTES.md).
+ * Regla del proyecto: ningún archivo de PHP de src/, tests/, bin/ ni examples/ supera 100 líneas de código,
+ * sin contar las vacías ni las de comentario.
  */
 class FileSizeLimitTest extends TestCase
 {
@@ -18,7 +18,7 @@ class FileSizeLimitTest extends TestCase
     {
         $root = dirname(__DIR__, 2);
         $cases = [];
-        foreach (['src', 'bin', 'examples'] as $dir) {
+        foreach (['src', 'tests', 'bin', 'examples'] as $dir) {
             $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("{$root}/{$dir}", \FilesystemIterator::SKIP_DOTS));
             foreach ($files as $file) {
                 if ($file->getExtension() === 'php') {

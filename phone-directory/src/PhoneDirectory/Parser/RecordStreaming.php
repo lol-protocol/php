@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Parser;
 
+use PhoneDirectory\Utf8;
 use PhoneDirectory\Entity\PersonName;
 
 /**
@@ -100,7 +101,7 @@ trait RecordStreaming
         // line; this is tried before falling back to the original multi-line block assumption.
         // Invalid UTF-8 would crash the splitter's /u regex; such lines fall through to the block
         // path, where finalizeEntry() reports the record as a parse error.
-        if (!mb_check_encoding($trimmed, 'UTF-8')) {
+        if (!Utf8::valid($trimmed)) {
             return null;
         }
 

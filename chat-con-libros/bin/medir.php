@@ -35,7 +35,10 @@ use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
 
 
-/** @return array{0:list<string>, 1:string, 2:bool} los pares libro/preguntas, el modo y si se pide el detalle */
+/**
+ * @param list<string> $argv los argumentos de la línea de comandos
+ * @return array{0:list<string>, 1:string, 2:bool} los pares libro/preguntas, el modo y si se pide el detalle
+ */
 function leerArgumentos(array $argv): array
 {
     $archivos = [];

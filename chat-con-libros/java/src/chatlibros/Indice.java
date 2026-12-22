@@ -58,10 +58,7 @@ public final class Indice {
             }
             resultados.add(new Resultado(i, puntaje));
         }
-        resultados.sort((a, b) -> {
-            int porPuntaje = Double.compare(b.puntaje(), a.puntaje());
-            return porPuntaje != 0 ? porPuntaje : Integer.compare(a.pasaje(), b.pasaje());
-        });
+        resultados.sort(Indice::compararPorPuntaje);
         return List.copyOf(resultados.subList(0, Math.min(Math.max(0, k), resultados.size())));
     }
 
@@ -125,10 +122,7 @@ public final class Indice {
         for (Map.Entry<Integer, Double> e : puntajes.entrySet()) {
             resultados.add(new Resultado(e.getKey(), e.getValue()));
         }
-        resultados.sort((a, b) -> {
-            int c = Double.compare(b.puntaje(), a.puntaje());
-            return c != 0 ? c : Integer.compare(a.pasaje(), b.pasaje());
-        });
+        resultados.sort(Indice::compararPorPuntaje);
         return List.copyOf(resultados.subList(0, Math.min(Math.max(0, k), resultados.size())));
     }
 
@@ -160,10 +154,7 @@ public final class Indice {
             }
             salida.add(new Resultado(r.pasaje(), r.puntaje() * (1.0 + peso * dentro / total)));
         }
-        salida.sort((a, b) -> {
-            int porPuntaje = Double.compare(b.puntaje(), a.puntaje());
-            return porPuntaje != 0 ? porPuntaje : Integer.compare(a.pasaje(), b.pasaje());
-        });
+        salida.sort(Indice::compararPorPuntaje);
         return salida;
     }
 
@@ -210,11 +201,14 @@ public final class Indice {
             }
             salida.add(new Resultado(r.pasaje(), r.puntaje() * (1.0 + peso * k / mejor)));
         }
-        salida.sort((a, b) -> {
-            int porPuntaje = Double.compare(b.puntaje(), a.puntaje());
-            return porPuntaje != 0 ? porPuntaje : Integer.compare(a.pasaje(), b.pasaje());
-        });
+        salida.sort(Indice::compararPorPuntaje);
         return salida;
+    }
+
+    /** Del puntaje más alto al más bajo; a igual puntaje, el pasaje de número menor (el primero gana). */
+    private static int compararPorPuntaje(Resultado a, Resultado b) {
+        int porPuntaje = Double.compare(b.puntaje(), a.puntaje());
+        return porPuntaje != 0 ? porPuntaje : Integer.compare(a.pasaje(), b.pasaje());
     }
 
     private Map<String, Double> vector(List<String> terminos) {

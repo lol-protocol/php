@@ -2,8 +2,8 @@
 import re
 import modelo
 from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, REGIONES
-from validacion_base import _entero, _leer, _numero
-from validacion_campos import _anios, _estado_y_fuente, _ids_unicos, _uno_de
+from validacion_base import _entero, _leer
+from validacion_campos import _anios, _estado_y_fuente, _ids_unicos, _numero_entre, _uno_de
 
 
 def validar_epidemias(error, causas, paises):
@@ -74,7 +74,5 @@ def validar_modelo(error):
         error("modelo_logcuadratico", None, f"debe haber una fila por sexo {modelo.SEXOS} y grupo de edad {modelo.EDADES}, en ese orden")
     for i, f in enumerate(filas, start=2):
         for columna in ("ax", "bx", "cx", "vx"):
-            valor = _numero(f[columna])
-            if valor is None or valor != valor or abs(valor) > 100:
-                error("modelo_logcuadratico", i, f"{columna} «{f[columna]}» no es un número razonable")
+            _numero_entre("modelo_logcuadratico", i, error, f"{columna} «{f[columna]}» no es un número razonable", f[columna], -100, 100)
     return filas

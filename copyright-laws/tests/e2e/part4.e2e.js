@@ -1,14 +1,14 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { newPage } from "./browser.js";
+import { newPage, settle } from "./browser.js";
 import { app, skip, url } from "./env.js";
 
 after(() => app.close());
 
 test("the comparison links each value to its source, and the export can include sources and history", { skip }, async () => {
   const { page } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.locator('#lawsTableBody input[aria-label^="Select: Uganda"]').check();
   await page.locator('#lawsTableBody input[aria-label^="Select: Kenya"]').check();
   await page.click("#compareBtn");

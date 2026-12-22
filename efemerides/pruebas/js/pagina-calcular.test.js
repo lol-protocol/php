@@ -92,3 +92,17 @@ test('calcular: lo inválido lanza con un mensaje para mostrar, no un error inte
   assert.throws(() => P.calcular(con({ zona: '20' })), /zona debe estar/);
   assert.throws(() => P.calcular(con({ anio: 'x' })), /número entero/);
 });
+
+test('calcular: una fecha que no existe se nombra como la escribió la persona, no con el año astronómico', () => {
+  const mensaje = (cambios) => {
+    try { P.calcular(con(cambios)); } catch (e) { return e.message; }
+    return null;
+  };
+  assert.equal(mensaje({ anio: '44', era: 'aC', mes: '2', dia: '30', calendario: 'juliano' }),
+    'El 30 de febrero de 44 a. C. no existe en el calendario juliano.');
+  assert.equal(mensaje({ anio: '1900', mes: '2', dia: '29' }), 'El 29 de febrero de 1900 d. C. no existe en el calendario gregoriano.');
+  // En estilo antiguo, el 29 de febrero de «1699» es el de 1700, bisiesto en el juliano: existe solo con la casilla marcada.
+  const bisiesto = { anio: '1699', mes: '2', dia: '29', calendario: 'juliano' };
+  assert.match(mensaje(bisiesto), /no existe/);
+  assert.equal(mensaje({ ...bisiesto, estiloAntiguo: true }), null);
+});

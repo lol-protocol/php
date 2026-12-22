@@ -10,12 +10,6 @@ namespace LolProtocol\NewsletterPlugin\Docs;
  */
 final class Indice
 {
-    public const D00 = 'docs/00-inconsistencias.md';
-    public const D01 = 'docs/01-politicas.md';
-    public const D02 = 'docs/02-diseno-funcional.md';
-    public const D05 = 'docs/05-riesgos-y-pendientes.md';
-    public const D06 = 'docs/06-ley-21719.md';
-
     public function __construct(private readonly Documentos $docs)
     {
     }
@@ -23,31 +17,31 @@ final class Indice
     /** @return list<int> */
     public function filasDe00(): array
     {
-        return array_keys(Tabla::filasNumeradas($this->docs->texto(self::D00)));
+        return array_keys(Tabla::filasNumeradas($this->docs->texto(Rutas::D00)));
     }
 
     /** @return list<int> */
     public function decisiones(): array
     {
-        return $this->items(self::D05, 'Decisiones tomadas');
+        return $this->items(Rutas::D05, 'Decisiones tomadas');
     }
 
     /** @return list<int> */
     public function pendientes(): array
     {
-        return $this->items(self::D05, 'Decisiones pendientes');
+        return $this->items(Rutas::D05, 'Decisiones pendientes');
     }
 
     /** @return list<int> */
     public function puntos(): array
     {
-        return $this->items(self::D06, '3.');
+        return $this->items(Rutas::D06, '3.');
     }
 
     /** @return list<int> */
     public function preguntas(): array
     {
-        return $this->items(self::D06, '4.');
+        return $this->items(Rutas::D06, '4.');
     }
 
     /**
@@ -65,7 +59,10 @@ final class Indice
         ];
     }
 
-    /** Lo que cita cada palabra («decisión 12», «pendiente 3», «punto 5», «pregunta 9»). @return array<string,list<int>> */
+    /**
+     * Lo que cita cada palabra («decisión 12», «pendiente 3», «punto 5», «pregunta 9»).
+     * @return array<string,list<int>>
+     */
     public function porTipoDeCita(): array
     {
         return [

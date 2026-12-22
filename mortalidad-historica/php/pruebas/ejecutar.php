@@ -20,7 +20,7 @@ require __DIR__ . '/apoyo.php';
 $m = new Mortalidad();
 $vectores = json_decode(file_get_contents(__DIR__ . '/../../datos/vectores.json'), true, 512, JSON_THROW_ON_ERROR);
 
-foreach (['catalogos', 'esperanza', 'series', 'edades', 'generales'] as $caso) {
+foreach (['catalogos', 'esperanza', 'series', 'vecinos', 'edades', 'generales'] as $caso) {
     require __DIR__ . "/casos/$caso.php";
 }
 

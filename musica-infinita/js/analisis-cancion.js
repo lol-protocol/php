@@ -1,0 +1,124 @@
+/*
+ * Análisis: el análisis de una canción: tonalidad, melodía en grados, frases y acordes.
+ *
+ * Navegador y Node. analisis.js junta todas las piezas y expone la API pública.
+ */
+(function (raiz) {
+  'use strict';
+
+  const enNode = typeof module !== 'undefined' && module.exports;
+  const T = enNode ? require('./teoria.js') : raiz.Teoria;
+  const { cuantizarDuracion, cuantizarInicio, redondear, puntajeMelodia, lineaSuperior } = enNode ? require('./analisis-notas.js') : raiz.AnalisisNotas;
+  const { TODAS, notasTonales, agrupar } = enNode ? require('./analisis-pistas.js') : raiz.AnalisisPistas;
+  const { bajoEn, segmentarFrases, extraerAcordes } = enNode ? require('./analisis-frases.js') : raiz.AnalisisFrases;
+
+  /**
+   * Analiza una canción ya leída con MidiArchivo.leer(). Devuelve null si no hay melodía.
+   * opciones.melodia es la clave de la pista que la persona eligió (una de `candidatas`, o
+   * `todas`): si no existe o no da una melodía de al menos 4 notas, se usa la automática y el
+   * resultado lleva melodiaPedidaInvalida: true.
+   */
+  function analizar(midi, nombre, opciones) {
+    const pedida = opciones && opciones.melodia ? String(opciones.melodia) : null;
+    if (pedida) {
+      const a = analizarCon(midi, nombre, pedida);
+      if (a) return a;
+      const auto = analizarCon(midi, nombre, null);
+      if (auto) auto.melodiaPedidaInvalida = true;
+      return auto;
+    }
+    return analizarCon(midi, nombre, null);
+  }
+
+  function analizarCon(midi, nombre, pedida) {
+    const tonales = notasTonales(midi);
+    if (tonales.length < 6) return null;
+
+    const ton = T.detectarTonalidad(tonales.map(function (n) {
+      return { nota: n.nota, dur: n.durPulsos };
+    }), { final: bajoEn(tonales, 'ultimo'), inicial: bajoEn(tonales, 'primero') });
+    const compas = midi.compases[0] || { num: 4, den: 4 };
+    let pulsosCompas = (compas.num * 4) / compas.den;
+    if (!(pulsosCompas >= 0.5 && pulsosCompas <= 16)) pulsosCompas = 4; // por si llega un análisis con un compás absurdo
+    const bpm = Math.round(60e6 / midi.tempos[0].uspq);
+
+    // Grupos por pista y canal; el más melódico da la melodía, salvo que la persona haya elegido otro.
+    const grupos = agrupar(tonales);
+    let elegido = null;
+    let automatica = true;
+    if (pedida === TODAS) {
+      elegido = { clave: TODAS, notas: tonales };
+      automatica = false;
+    } else if (pedida && grupos.has(pedida) && grupos.get(pedida).notas.length >= 4) {
+      elegido = grupos.get(pedida);
+      automatica = false;
+    } else if (pedida) {
+      return null; // la pista pedida no existe o no tiene melodía: analizar() cae a la automática
+    }
+    if (!elegido) {
+      let mejor = -Infinity;
+      grupos.forEach(function (g) {
+        const nombrePista = midi.pistas[g.pista] ? midi.pistas[g.pista].nombre : '';
+        const p = puntajeMelodia(g, nombrePista);
+        if (p > mejor) {
+          mejor = p;
+          elegido = g;
+        }
+      });
+    }
+    if (!elegido) elegido = { clave: TODAS, notas: tonales };
+
+    const linea = lineaSuperior(elegido.notas);
+    const melodia = [];
+    for (let i = 0; i < linea.length; i++) {
+      const n = linea[i];
+      const ini = cuantizarInicio(n.inicioPulso);
+      const g = T.gradoDe(n.nota, ton.tonica, ton.modo);
+      melodia.push({ g: g.grado, alt: g.alt, inicio: ini, durReal: n.durPulsos, vel: n.vel });
+    }
+    // Quita duplicados de inicio que dejó la cuantización.
+    for (let i = melodia.length - 1; i > 0; i--) {
+      if (melodia[i].inicio <= melodia[i - 1].inicio) melodia.splice(i, 1);
+    }
+    if (melodia.length < 4) return null;
+    for (let i = 0; i < melodia.length; i++) {
+      const m = melodia[i];
+      const sig = melodia[i + 1];
+      const ioi = sig ? sig.inicio - m.inicio : cuantizarDuracion(m.durReal);
+      m.ioi = ioi > 8 ? 8 : cuantizarDuracion(ioi);
+      m.dur = Math.min(m.ioi, cuantizarDuracion(Math.max(0.2, m.durReal)));
+      m.inicio = redondear(m.inicio);
+      delete m.durReal;
+    }
+
+    const frases = segmentarFrases(melodia, pulsosCompas);
+    const acordes = extraerAcordes(tonales, ton.tonica, pulsosCompas);
+
+    return {
+      nombre: nombre || 'Sin nombre',
+      tonica: ton.tonica,
+      modo: ton.modo,
+      confianzaTonalidad: redondear(ton.correlacion),
+      bpm: bpm,
+      compas: [compas.num, compas.den],
+      pulsosCompas: pulsosCompas,
+      programaMelodia: elegido.notas[0] ? elegido.notas[0].programa : 0,
+      melodiaClave: elegido.clave || TODAS,
+      melodiaAutomatica: automatica,
+      melodia: melodia,
+      frases: frases,
+      acordes: acordes,
+      duracionPulsos: redondear(Math.max.apply(null, tonales.map(function (n) { return n.inicioPulso + n.durPulsos; }))),
+    };
+  }
+
+  const API = {
+    analizar: analizar,
+  };
+
+  if (enNode) {
+    module.exports = API;
+  } else {
+    raiz.AnalisisCancion = API;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
