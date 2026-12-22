@@ -14,12 +14,12 @@ use PDO;
  * estas notas para mostrar el neto, el dia en que se emitieron. Cuando la
  * plata se le devuelve al cliente de verdad, la nota guarda ese dia
  * (fecha_devolucion, migracion 012): mientras sea NULL, la devolucion esta
- * pendiente. El listado de la pantalla y su exportacion estan en ListadoDeNotas.
+ * pendiente. El listado de la pantalla y su exportacion estan en ListadoDeNotas, y
+ * lo que sale de las notas para los reportes (lo que falta devolver y los totales
+ * por rango y por mes) en DevolucionesEnReportes.
  */
 final class NotaCreditoRepository
 {
-    use ConsultasEnRango;
-
     /** Los filtros de la pantalla de notas; el primero es el que se ve si no se pide otro. */
     public const ESTADOS = ['pendientes' => 'Pendientes de devolver', 'devueltas' => 'Ya devueltas', 'todas' => 'Todas'];
 
@@ -119,56 +119,5 @@ final class NotaCreditoRepository
         $stmt->execute([':id' => $id, ':fecha' => $fecha]);
 
         return $stmt->fetchColumn() !== false;
-    }
-
-    /**
-     * Cuanta plata falta devolverle a los clientes: la cantidad de notas
-     * pendientes y su total en USD. Se valua a la tasa de hoy, igual que la cartera
-     * pendiente: es plata por pagar hoy en moneda extranjera, no un dato historico.
-     * Por eso no usa la tasa grabada en la nota (esa sirve para anular el cobro
-     * original en los reportes, ver crear()).
-     *
-     * @return array{cantidad: int, total_usd: float}
-     */
-    public function pendientes(): array
-    {
-        $fila = $this->db->query(
-            'SELECT COUNT(*) AS cantidad, COALESCE(SUM(n.monto * m.tasa_a_usd), 0) AS total_usd
-             FROM notas_credito n JOIN monedas m ON m.codigo = n.moneda_codigo
-             WHERE n.fecha_devolucion IS NULL'
-        )->fetch();
-
-        return ['cantidad' => (int) $fila['cantidad'], 'total_usd' => (float) $fila['total_usd']];
-    }
-
-    /** Total devuelto en el rango, en USD a la tasa de cada nota (para netear los cobros del periodo). */
-    public function totalEnRangoUsd(string $desde, string $hasta): float
-    {
-        return (float) $this->valorEnRango(
-            'SELECT COALESCE(SUM(n.monto * n.tasa_a_usd), 0)
-             FROM notas_credito n
-             WHERE n.fecha BETWEEN :desde AND :hasta',
-            $desde,
-            $hasta
-        );
-    }
-
-    /** Total devuelto por mes en el rango, en USD a la tasa de cada nota. @return array<string, float> mes => total */
-    public function porMesUsd(string $desde, string $hasta): array
-    {
-        $filas = $this->filasEnRango(
-            "SELECT to_char(n.fecha, 'YYYY-MM') AS mes, SUM(n.monto * n.tasa_a_usd) AS total
-             FROM notas_credito n
-             WHERE n.fecha BETWEEN :desde AND :hasta
-             GROUP BY mes",
-            $desde,
-            $hasta
-        );
-
-        $porMes = [];
-        foreach ($filas as $fila) {
-            $porMes[$fila['mes']] = (float) $fila['total'];
-        }
-        return $porMes;
     }
 }

@@ -172,3 +172,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	`AtrasoHabitual`, y completar las cubetas (siempre todas y en orden, una sin boletas en cero) a `ArmadoDeCubetas`. Se queda la consulta
 	principal, los supuestos, los horizontes y `totales()`, que usan las pantallas. La misma SQL y las mismas cifras; solo cambia el nombre
 	de una constante en el README.
+
+## Decimoquinta pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `NotaCreditoRepository` (174 → 123): lo que las notas aportan a los reportes (`pendientes()`, `totalEnRangoUsd()` y `porMesUsd()`,
+	con el trait `ConsultasEnRango`) pasa a `DevolucionesEnReportes`. `NotaCreditoRepository` conserva emitir, leer y registrar la
+	devolución. Mismas consultas; cambian `DashboardController`, `PagosController`, `NotasCreditoController`, `IngresosYCobrosRepository`
+	y las pruebas.

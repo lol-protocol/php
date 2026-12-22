@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\DevolucionesEnReportes;
 use App\Repositories\ListadoDeNotas;
 use App\Repositories\NotaCreditoRepository;
 use DateTimeImmutable;
@@ -52,8 +53,8 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
      */
     public function testTotalEnRangoSoloCuentaLasNotasDeEseRango(): void
     {
-        $repo = new NotaCreditoRepository();
-        $total = static fn (string $mes): float => $repo->totalEnRangoUsd("{$mes}-01", (new DateTimeImmutable("{$mes}-01"))->format('Y-m-t'));
+        $reportes = new DevolucionesEnReportes();
+        $total = static fn (string $mes): float => $reportes->totalEnRangoUsd("{$mes}-01", (new DateTimeImmutable("{$mes}-01"))->format('Y-m-t'));
         [$eneroAntes, $marzoAntes, $julioAntes] = [$total('2026-01'), $total('2026-03'), $total('2026-07')];
 
         $this->crearNota(100.0, '2026-03-15');
@@ -71,7 +72,7 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
     {
         $this->crearNota(100.0, '2026-03-15');
 
-        $porMes = (new NotaCreditoRepository())->porMesUsd('2026-03-01', '2026-03-31');
+        $porMes = (new DevolucionesEnReportes())->porMesUsd('2026-03-01', '2026-03-31');
 
         self::assertArrayHasKey('2026-03', $porMes);
         self::assertGreaterThan(0.0, $porMes['2026-03']);
@@ -200,19 +201,20 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
     public function testPendientesSumaLoQueFaltaDevolverYSeVaciaAlDevolver(): void
     {
         $repo = new NotaCreditoRepository();
-        $antes = $repo->pendientes();
+        $reportes = new DevolucionesEnReportes();
+        $antes = $reportes->pendientes();
 
         $id = $this->crearNota(100.0, '2026-03-15');
         $tasaDeHoy = (float) Database::connection()->query(
             "SELECT m.tasa_a_usd FROM notas_credito n JOIN monedas m ON m.codigo = n.moneda_codigo WHERE n.id = {$id}"
         )->fetchColumn();
-        $despues = $repo->pendientes();
+        $despues = $reportes->pendientes();
 
         self::assertSame($antes['cantidad'] + 1, $despues['cantidad']);
         self::assertEqualsWithDelta($antes['total_usd'] + 100.0 * $tasaDeHoy, $despues['total_usd'], 0.0001);
 
         $repo->registrarDevolucionSiEstabaPendiente($id, '2026-03-16');
-        $final = $repo->pendientes();
+        $final = $reportes->pendientes();
 
         self::assertSame($antes['cantidad'], $final['cantidad']);
         self::assertEqualsWithDelta($antes['total_usd'], $final['total_usd'], 0.0001);
@@ -225,12 +227,12 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
      */
     public function testLoPendienteSeValuaALaTasaDeHoyYNoALaDeLaNota(): void
     {
-        $repo = new NotaCreditoRepository();
+        $reportes = new DevolucionesEnReportes();
         $id = $this->crearNota(100.0, '2026-03-15');
-        $antes = $repo->pendientes()['total_usd'];
+        $antes = $reportes->pendientes()['total_usd'];
 
         Database::connection()->exec("UPDATE notas_credito SET tasa_a_usd = tasa_a_usd * 7 WHERE id = {$id}");
 
-        self::assertEqualsWithDelta($antes, $repo->pendientes()['total_usd'], 0.0001);
+        self::assertEqualsWithDelta($antes, $reportes->pendientes()['total_usd'], 0.0001);
     }
 }

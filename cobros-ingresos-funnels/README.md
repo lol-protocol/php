@@ -768,10 +768,12 @@ src/
                         (chequear antes en PHP dejaba pasar dos anulaciones
                         simultaneas), testeado
   Repositories/NotaCreditoRepository.php  devoluciones emitidas al anular
-                        una boleta ya cobrada, y su total por rango/mes en
-                        USD para netear los cobros de los reportes; el registro de la
+                        una boleta ya cobrada (lo que sale de ellas para los reportes, su total por
+                        rango/mes en USD para netear los cobros y lo que falta devolver, está en
+                        DevolucionesEnReportes);
+                        el registro de la
                         devolución (un UPDATE que solo pasa si seguía pendiente,
-                        como la anulación) y lo que falta devolver
+                        como la anulación)
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
