@@ -100,7 +100,9 @@ final class Sensibles
     /** Minúsculas, sin tildes ni signos: lo único que compara `buscar()`. */
     private static function normalizar(string $texto): string
     {
-        $t = mb_strtolower($texto, 'UTF-8');
+        // Los acentos sueltos (texto en forma NFD: «a» + U+0301, como lo guardan macOS y algunos sitios) se quitan
+        // primero; si no, «cáncer» se partía en «ca ncer» y no se marcaba.
+        $t = (string) preg_replace('/\p{Mn}+/u', '', mb_strtolower($texto, 'UTF-8'));
         $t = strtr($t, [
             'á' => 'a', 'à' => 'a', 'â' => 'a', 'ä' => 'a', 'ã' => 'a', 'å' => 'a',
             'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e',
