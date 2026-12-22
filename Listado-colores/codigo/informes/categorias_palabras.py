@@ -1,4 +1,5 @@
 """Lo que comparten la validación y el informe de categorías: columnas, categorías UPOS y cómo hallar la palabra de cada concepto."""
+from md import exportables
 
 
 COLUMNAS = ["idioma", "concepto", "forma", "categoria", "ocurrencia", "ejemplo"]
@@ -44,5 +45,4 @@ def clave_concepto(concepto, anotada, conceptos):
     return 1000 + conceptos.index(concepto)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

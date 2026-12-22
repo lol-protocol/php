@@ -3,7 +3,8 @@ from comun import (
     CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, RE_CIE10, RE_MONDO, RE_PAIS, REGIONES,
 )
 from textos import escritura_coherente
-from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer, _nombres_es_en, _sin_repetir, _uno_de
+from validacion_base import _entero, _leer
+from validacion_campos import _anios, _estado_y_fuente, _ids_unicos, _nombres_es_en, _sin_repetir, _uno_de
 
 
 def validar_paises(error):

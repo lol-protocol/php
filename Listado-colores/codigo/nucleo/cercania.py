@@ -6,6 +6,7 @@ import io
 
 import colorimetria
 from constantes import BANDAS_CERCANIA, COLUMNAS_COMPLETA
+from md import exportables
 
 
 
@@ -75,4 +76,4 @@ def texto_completa(completa, cercanias):
 
 
 # Lo que reexporta generar-tabla.py con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

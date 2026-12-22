@@ -10,8 +10,8 @@ datos/catalogo/atuendos/base.js	Atuendos base: Egipto, Mesopotamia, el mundo cl�
 datos/catalogo/atuendos/cobertura.js	Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al	26	21	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/epocas.js	Atuendos de épocas que le faltaban a pueblos que ya tenían trajes de los siglos XIX y XX (bávaros, estadounidenses,	17	11	JavaScript	Node >=22	65	sí	no		no	💬📏
 datos/catalogo/atuendos/index.js	Atuendos completos: una combinación de prendas del catálogo (prendas/base.js) típica de una región, una época,	31	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
-datos/catalogo/atuendos/infantiles.js	Atuendos de niños y niñas (hasta 12 años) de las regiones y épocas más usadas. Sin ellos un niño se vestía como un adulto	58	52	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-datos/catalogo/atuendos/mayores.js	Atuendos de personas mayores (65 años o más). Para quien tiene esa edad, `buscarAtuendos` prefiere estos si la región	60	54	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+datos/catalogo/atuendos/infantiles.js	Atuendos de niños y niñas (hasta 12 años) de las regiones y épocas más usadas. Sin ellos un niño se vestía como un adulto	108	102	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+datos/catalogo/atuendos/mayores.js	Atuendos de personas mayores (65 años o más). Para quien tiene esa edad, `buscarAtuendos` prefiere estos si la región	110	104	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/moda.js	Atuendos que usan los tipos de ropa nuevos (tirantes, halter, sirena, trapecio, capuchas, pieles, pantalones y faldas	66	57	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/pueblos.js	Atuendos de los pueblos de etnias-pueblos.js (un hombre y una mujer de cada uno). Todos con confianza baja y nota: son	35	30	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/atuendos/regiones.js	Regiones de los atuendos: id → nombre para mostrar.	14	12	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -34,7 +34,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	88	76	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		679	679	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6736	5514	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6836	5614	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	97	75	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄

@@ -111,7 +111,11 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | Archivo | Qué es |
 |---|---|
 | `index.html`, `css/estilo.css` | La aplicación. |
-| `js/midi.js` | Lee MIDI estándar (formatos 0, 1 y 2, running status, mapa de tempos, RMID) y lo escribe. |
+| `js/midi.js` | Lectura y escritura de archivos MIDI estándar (SMF): la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/midi-bytes.js` | Lectura de bytes y cabeceras, y el tempo por omisión. |
+| `js/midi-pista.js` | Lectura de una pista y el reloj de ticks a segundos. |
+| `js/midi-lectura.js` | Lectura de un archivo completo: notas emparejadas, tempos y compases. |
+| `js/midi-escritura.js` | Escritura de un SMF de formato 1. |
 | `js/teoria.js` | Escalas, grados, tonalidad, acordes y cifrado romano. |
 | `js/analisis.js` | Melodía, frases y acordes de una canción. |
 | `js/ejemplos.js` | Las siete melodías de dominio público y su conversión a MIDI. |
@@ -143,7 +147,11 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/flac-subtrama.js` | Escritura de una subtrama y utilidades de cabecera. |
 | `js/flac-codificador.js` | El codificador FLAC: bloques, estéreo, cabeceras y STREAMINFO. |
 | `js/flac-wav.js` | Escritor WAV PCM. |
-| `js/dsp.js` | Los instrumentos propios: filtros, síntesis aditiva, Karplus-Strong, recetas de cada instrumento y de la batería, y la respuesta al impulso de la reverberación. |
+| `js/dsp.js` | Procesamiento de señal de los instrumentos propios: la API pública, que junta las piezas de abajo. Navegador y Node. |
+| `js/dsp-recetas.js` | Frecuencia de una nota y receta de cada programa GM. |
+| `js/dsp-sintesis.js` | Filtros, ruido, síntesis aditiva y Karplus-Strong. |
+| `js/dsp-instrumentos.js` | Recetas pre-renderizadas de cada instrumento y de la batería. |
+| `js/dsp-impulso.js` | Respuesta al impulso de la reverberación. |
 | `js/sintetizador.js` | Motor de Web Audio: el constructor (cadena de mezcla, reverberación, eco, nivelador y limitador) y la API; junta los módulos de abajo. Solo navegador. |
 | `js/sintetizador-config.js` | Configuración de cada canal y ajustes del nivelador. |
 | `js/sintetizador-canales.js` | Canales, volumen, tempo y el paso de cada evento a su voz. |

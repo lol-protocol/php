@@ -43,6 +43,8 @@ final class BuscadorDePasajes
         private readonly int $pasajesParaCapitulo,
         /** @param float $pesoProximidad en dos pasos: cuánto premia que las palabras de la pregunta estén juntas; 0 = no */
         private readonly float $pesoProximidad = 0.0,
+        /** @param bool $bm25 en dos pasos: los candidatos salen de BM25 (Indice::buscarBm25) y no del coseno */
+        private readonly bool $bm25 = false,
     ) {
     }
 
@@ -68,8 +70,9 @@ final class BuscadorDePasajes
     }
 
     /**
-     * Búsqueda en dos pasos para un libro largo: (1) los capítulos con más puntaje entre los 5
-     * mejores pasajes (con el título sumado); (2) en cada uno de los $max primeros, el pasaje que
+     * Búsqueda en dos pasos para un libro largo: (1) los capítulos de los 5
+     * mejores pasajes (con el título sumado), cada uno con el puntaje de su mejor pasaje (sumarlos favorecía al capítulo con
+     * muchos pasajes mediocres sobre el del único pasaje bueno); (2) en cada uno de los $max primeros, el pasaje que
      * más se parece a la pregunta por su texto solo. Los títulos de capítulo suelen resumirlo,
      * así que sirven para elegirlo, pero no para elegir una frase dentro de él.
      *
@@ -83,16 +86,21 @@ final class BuscadorDePasajes
         if ($mejores === [] || $mejores[0]['puntaje'] < $this->umbral) {
             return [];
         }
+        if ($this->bm25) {
+            $mejores = $this->indice->buscarBm25($terminos, max($this->pasajesParaCapitulo, self::CANDIDATOS));
+        }
         $mejores = $this->indice->reordenarPorCobertura($mejores, $terminos, self::PESO_COBERTURA);
         $mejores = array_slice($this->indice->reordenarPorProximidad($mejores, $terminos, $this->pesoProximidad), 0, $this->pasajesParaCapitulo);
         $porCapitulo = [];
         foreach ($mejores as $r) {
             $capitulo = $this->unidades[$r['pasaje']]['capitulo'];
-            $porCapitulo[$capitulo] = ($porCapitulo[$capitulo] ?? 0.0) + $r['puntaje'];
+            $porCapitulo[$capitulo] = max($porCapitulo[$capitulo] ?? 0.0, $r['puntaje']);
         }
         arsort($porCapitulo);
 
-        $porTexto = $this->indiceTexto?->buscar($terminos, count($this->unidades)) ?? [];
+        $porTexto = $this->bm25
+            ? ($this->indiceTexto?->buscarBm25($terminos, count($this->unidades)) ?? [])
+            : ($this->indiceTexto?->buscar($terminos, count($this->unidades)) ?? []);
         if ($this->indiceTexto !== null) {
             $corte = self::CANDIDATOS * 3;
             $porTexto = array_merge(

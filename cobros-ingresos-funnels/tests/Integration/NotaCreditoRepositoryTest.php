@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
+use App\Repositories\ListadoDeNotas;
 use App\Repositories\NotaCreditoRepository;
 use DateTimeImmutable;
 use PDOException;
@@ -83,7 +84,7 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
     {
         return array_values(array_map(
             static fn (array $nota): int => (int) $nota['id'],
-            (new NotaCreditoRepository())->listado($estado, 1)['filas']
+            (new ListadoDeNotas())->listado($estado, 1)['filas']
         ));
     }
 
@@ -167,7 +168,7 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
     {
         $this->crearNota(10.0, '2026-03-15');
 
-        $pagina = (new NotaCreditoRepository())->listado('todas', 1);
+        $pagina = (new ListadoDeNotas())->listado('todas', 1);
 
         self::assertSame(1, $pagina['pagina']);
         self::assertGreaterThanOrEqual(1, $pagina['total']);

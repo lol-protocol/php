@@ -73,6 +73,14 @@ final class PruebasNucleo {
         comprobar("fraccionConocida: una palabra cuenta si el libro tiene algún sinónimo suyo",
                 indice.fraccionConocida(List.of(List.of("zeta", "mar"), List.of("eta"))) == 0.5);
         comprobar("fraccionConocida: sin palabras es 1", indice.fraccionConocida(List.of()) == 1.0);
+        Indice bm = new Indice(List.of(
+                List.of("alfa", "alfa", "alfa", "alfa", "alfa", "x", "y"), List.of("alfa", "beta", "x", "y"), List.of("otro", "distinto"),
+                List.of("alfa", "beta", "x", "y", "z", "w", "u", "v", "q", "r", "s", "t")));
+        List<Indice.Resultado> r = bm.buscarBm25(List.of("alfa", "beta"), 10);
+        comprobar("BM25 deja solo los pasajes con alguna palabra de la consulta", r.size() == 3 && r.stream().noneMatch(x -> x.pasaje() == 2));
+        comprobar("BM25 satura la frecuencia: el pasaje corto con las dos palabras le gana al que repite una cinco veces", r.get(0).pasaje() == 1);
+        comprobar("BM25 sin palabras conocidas no da nada, y repetir la consulta no suma dos veces",
+                bm.buscarBm25(List.of("nada"), 5).isEmpty() && bm.buscarBm25(List.of("alfa", "alfa"), 5).equals(bm.buscarBm25(List.of("alfa"), 5)));
     }
 
     static void conversador() throws Exception {

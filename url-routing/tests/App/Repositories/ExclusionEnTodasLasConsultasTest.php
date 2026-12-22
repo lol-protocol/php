@@ -17,6 +17,7 @@ use App\Support\Dominio\GedcomExporter;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ConExclusiones;
 use Tests\Support\TestDatabases;
 
 /**
@@ -30,6 +31,8 @@ use Tests\Support\TestDatabases;
  */
 class ExclusionEnTodasLasConsultasTest extends TestCase
 {
+    use ConExclusiones;
+
     private const JOSE = 6128473101;
 
     public static function drivers(): array
@@ -88,11 +91,7 @@ class ExclusionEnTodasLasConsultasTest extends TestCase
         $porMarca->execute('UPDATE personas SET viva = TRUE WHERE id = ?', [self::JOSE]);
 
         $excluida = TestDatabases::fresh($driver, 'genealogy', seed: true);
-        $excluida->execute(
-            "INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)
-             VALUES ('e-1', ?, 'persona', 'otro', 'Cédula vista.', NULL, 'activa', '2026-01-10 10:00:00', '2026-01-10 10:00:00')",
-            [self::JOSE]
-        );
+        $this->excluir($excluida, self::JOSE);
 
         $conMarca = $this->foto($porMarca);
         $conExclusion = self::sinElDisfraz($this->foto($excluida));
@@ -113,13 +112,9 @@ class ExclusionEnTodasLasConsultasTest extends TestCase
     {
         $antes = $this->foto(TestDatabases::fresh($driver, 'genealogy', seed: true));
 
-        foreach (['pendiente' => [null, null], 'rechazada' => [null, 'otra'], 'revocada' => ['Cédula vista.', null]] as $estado => [$prueba, $razon]) {
+        foreach (['pendiente', 'rechazada', 'revocada'] as $estado) {
             $db = TestDatabases::fresh($driver, 'genealogy', seed: true);
-            $db->execute(
-                "INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)
-                 VALUES ('e-1', ?, 'persona', 'otro', ?, ?, ?, '2026-01-10 10:00:00', '2026-01-10 10:00:00')",
-                [self::JOSE, $prueba, $razon, $estado]
-            );
+            $this->excluir($db, self::JOSE, $estado);
 
             $this->assertSame($antes, $this->foto($db), "una exclusión {$estado} no oculta a nadie");
         }

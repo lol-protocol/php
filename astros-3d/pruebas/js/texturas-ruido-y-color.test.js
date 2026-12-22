@@ -53,3 +53,38 @@ test('temperaturaARgb sujeta valores fuera de rango, sin NaN', () => {
     }
   }
 });
+
+// ruido3 está escrito sin bucles para que sea rápido. Esta es la versión directa: las dos deben dar el mismo número exacto.
+function ruido3DeReferencia(x, y, z, semilla) {
+  const base = [x, y, z].map(Math.floor);
+  const f = [x, y, z].map((c, i) => { const t = c - base[i]; return t * t * (3 - 2 * t); });
+  let r = 0;
+  for (let dz = 0; dz < 2; dz++) {
+    for (let dy = 0; dy < 2; dy++) {
+      for (let dx = 0; dx < 2; dx++) {
+        let h = Math.imul(base[0] + dx, 374761393) + Math.imul(base[1] + dy, 668265263) +
+          Math.imul(base[2] + dz, 2147483647) + Math.imul(semilla, 1274126177);
+        h = Math.imul(h ^ (h >>> 13), 1103515245);
+        h ^= h >>> 16;
+        r += (dx ? f[0] : 1 - f[0]) * (dy ? f[1] : 1 - f[1]) * (dz ? f[2] : 1 - f[2]) * ((h >>> 0) / 4294967296);
+      }
+    }
+  }
+  return r;
+}
+
+test('ruido3 da exactamente lo mismo que la versión directa, también con coordenadas negativas', () => {
+  const rng = T.crearRng(7);
+  for (let i = 0; i < 20000; i++) {
+    const [x, y, z] = [0, 0, 0].map(() => (rng() - 0.5) * 200);
+    const semilla = Math.floor(rng() * 4294967296);
+    assert.equal(T.ruido3(x, y, z, semilla), ruido3DeReferencia(x, y, z, semilla));
+  }
+});
+
+test('muestraEsfera no depende de lo que se pidió antes (recuerda la última fila y columna)', () => {
+  const primera = T.muestraEsfera(0.3, 0.6, 3, 5, 4);
+  T.muestraEsfera(0.3, 0.1, 3, 5, 4);
+  T.muestraEsfera(0.8, 0.6, 3, 5, 4);
+  assert.equal(T.muestraEsfera(0.3, 0.6, 3, 5, 4), primera);
+});

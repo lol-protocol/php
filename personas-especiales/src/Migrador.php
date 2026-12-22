@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace PersonasEspeciales;
 
-use InvalidArgumentException;
 use PDO;
 use RuntimeException;
 
@@ -26,8 +25,11 @@ final class Migrador
     /** Clave del candado asesor. Cualquier número fijo sirve; otro módulo debe usar otra. */
     public const CLAVE_CANDADO = 7314201;
 
-    public function __construct(private PDO $pdo, private string $carpeta)
+    private CarpetaDeMigraciones $carpeta;
+
+    public function __construct(private PDO $pdo, string $carpeta)
     {
+        $this->carpeta = new CarpetaDeMigraciones($carpeta);
         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     }
 
@@ -46,7 +48,7 @@ final class Migrador
             // Una base creada antes de la suma no tiene la columna.
             $this->pdo->exec('ALTER TABLE schema_migraciones ADD COLUMN IF NOT EXISTS suma TEXT');
 
-            $archivos = $this->archivos();
+            $archivos = $this->carpeta->archivos();
             $hechas = $this->aplicadas();
             $this->exigirQueNoHayanCambiado($archivos, $hechas);
 
@@ -55,11 +57,11 @@ final class Migrador
                 if (array_key_exists($nombre, $hechas)) {
                     continue;
                 }
-                $sql = $this->leer($ruta);
+                $sql = $this->carpeta->leer($ruta);
                 Transaccion::en($this->pdo, function () use ($sql, $nombre): void {
                     $this->pdo->exec($sql);
                     $insertar = $this->pdo->prepare('INSERT INTO schema_migraciones (nombre, suma) VALUES (:nombre, :suma)');
-                    $insertar->execute(['nombre' => $nombre, 'suma' => self::suma($sql)]);
+                    $insertar->execute(['nombre' => $nombre, 'suma' => CarpetaDeMigraciones::suma($sql)]);
                 });
                 $nuevas[] = $nombre;
             }
@@ -100,7 +102,7 @@ final class Migrador
             if (!array_key_exists($nombre, $hechas)) {
                 continue;
             }
-            $actual = self::suma($this->leer($ruta));
+            $actual = CarpetaDeMigraciones::suma($this->carpeta->leer($ruta));
             if ($hechas[$nombre] === null) {
                 $adoptar = $this->pdo->prepare('UPDATE schema_migraciones SET suma = :suma WHERE nombre = :nombre');
                 $adoptar->execute(['suma' => $actual, 'nombre' => $nombre]);
@@ -114,46 +116,5 @@ final class Migrador
                 . '. Una migración aplicada no se edita: agrega otra con el número siguiente.'
             );
         }
-    }
-
-    private function leer(string $ruta): string
-    {
-        $contenido = file_get_contents($ruta);
-        if ($contenido === false) {
-            throw new InvalidArgumentException("No se pudo leer {$ruta}.");
-        }
-
-        return $contenido;
-    }
-
-    /** SHA-256 del contenido, sin que importe si el archivo salió de un sistema con fines de línea de Windows. */
-    private static function suma(string $contenido): string
-    {
-        return hash('sha256', str_replace("\r\n", "\n", $contenido));
-    }
-
-    /**
-     * Los archivos de la carpeta, por nombre y en orden. Un nombre que no sea NNN_algo.sql es un error:
-     * una migración con un nombre raro se saltaría el orden sin avisar.
-     *
-     * @return array<string, string>
-     */
-    private function archivos(): array
-    {
-        $rutas = glob(rtrim($this->carpeta, '/') . '/*.sql');
-        if ($rutas === false) {
-            return [];
-        }
-        sort($rutas, SORT_STRING);
-        $archivos = [];
-        foreach ($rutas as $ruta) {
-            $nombre = basename($ruta);
-            if (preg_match('/^\d{3}_[a-z0-9_]+\.sql$/', $nombre) !== 1) {
-                throw new InvalidArgumentException("Nombre de migración inválido: {$nombre} (debe ser NNN_nombre.sql).");
-            }
-            $archivos[$nombre] = $ruta;
-        }
-
-        return $archivos;
     }
 }

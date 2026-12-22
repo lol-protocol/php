@@ -6,11 +6,9 @@ namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
 use App\Controllers\Genealogy\ExclusionSolicitud\Avisos;
+use App\Controllers\Genealogy\ExclusionSolicitud\Cupo;
 use App\Repositories\Genealogy\ExclusionRepository;
-use App\Support\Nucleo\Config;
-use App\Support\Nucleo\Logger;
 use App\Support\Nucleo\ServiceLocator;
-use App\Support\Seguridad\RateLimiter;
 
 /**
  * /q/{id}/ — anyone can ask for a persona not to be shown: the person, a direct relative if they died, or a proxy.
@@ -29,6 +27,7 @@ use App\Support\Seguridad\RateLimiter;
 class ExclusionSolicitudController extends BaseController
 {
     use Avisos;
+    use Cupo;
 
     /** A request a visitor may send per hour (EXCLUSION_MAX_POR_HORA). One hour is RateLimiter::VENTANA_MAXIMA. */
     private const MAX_POR_HORA = 3;
@@ -80,16 +79,10 @@ class ExclusionSolicitudController extends BaseController
             return view('genealogy/exclusion/pedir', ['errores' => $errores, 'valores' => $valores] + $datos);
         }
 
-        $limitador = RateLimiter::getInstance();
-        if (!$limitador->isAllowed('exclusion:' . $limitador->getClientIp(), Config::getInt('EXCLUSION_MAX_POR_HORA', self::MAX_POR_HORA), RateLimiter::VENTANA_MAXIMA)) {
-            return $this->demasiados('Enviaste varias solicitudes en esta hora. Prueba más tarde.', $limitador->retryAfter());
-        }
         $repo = new ExclusionRepository($this->db());
-        $tope = Config::getInt('EXCLUSION_MAX_PENDIENTES', self::MAX_PENDIENTES);
-        if ($repo->pendientesEnTotal() >= $tope) {
-            // Without this line nobody would know the form closed: the people it turns away only see a 429.
-            Logger::getInstance()->warning('Formulario de exclusión cerrado: la cola llegó a su tope', ['tope' => $tope]);
-            return $this->demasiados('Hay muchas solicitudes por revisar. Prueba más tarde.', 3600);
+        $negado = $this->sinCupo($repo, self::MAX_POR_HORA, self::MAX_PENDIENTES);
+        if ($negado !== null) {
+            return $negado;
         }
 
         $persona = (int)$id;

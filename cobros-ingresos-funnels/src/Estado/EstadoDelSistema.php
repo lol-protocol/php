@@ -7,7 +7,7 @@ namespace App\Estado;
 use App\Nucleo\Config;
 use App\Nucleo\Database;
 use App\Nucleo\Migrador;
-use App\Repositories\AnonimizacionRepository;
+use App\Repositories\PurgaDeAnonimizados;
 use App\Repositories\MonedaRepository;
 use App\Respaldo\RespaldoDeLaBase;
 use DateTimeImmutable;
@@ -162,7 +162,7 @@ final class EstadoDelSistema
      */
     private function anonimizados(): array
     {
-        $vencidos = (new AnonimizacionRepository())->pendientesDePurga();
+        $vencidos = (new PurgaDeAnonimizados())->pendientesDePurga();
         if ($vencidos > 0) {
             return [
                 'tema' => 'Anonimizados',

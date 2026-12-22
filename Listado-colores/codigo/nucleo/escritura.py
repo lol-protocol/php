@@ -1,4 +1,5 @@
 """Escribir los archivos generados, o comprobar que los del disco están al día."""
+from md import relativa
 
 
 def comprobar_o_escribir(base, archivos, comprobar, sobrantes=()):
@@ -11,9 +12,9 @@ def comprobar_o_escribir(base, archivos, comprobar, sobrantes=()):
     """
     archivos = list(archivos)
     if comprobar:
-        desfasados = [ruta.relative_to(base).as_posix() for ruta, contenido in archivos
+        desfasados = [relativa(ruta, base) for ruta, contenido in archivos
                       if not ruta.exists() or ruta.read_text(encoding="utf-8") != contenido]
-        desfasados += [f"{ruta.relative_to(base).as_posix()} (sobra)" for ruta in sobrantes]
+        desfasados += [f"{relativa(ruta, base)} (sobra)" for ruta in sobrantes]
         return desfasados
     for ruta, contenido in archivos:
         ruta.parent.mkdir(parents=True, exist_ok=True)

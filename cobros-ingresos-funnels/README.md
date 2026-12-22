@@ -714,11 +714,14 @@ src/
                       IngresosYCobrosRepository (kpis, ingresos y cobros por mes, por método de pago),
                       CarteraAbierta (la antigüedad de la cartera; su
                       `saldosAbiertosSql()` es la única definición de cartera),
+                      ListadoDeNotas (el listado de notas de crédito por estado y su CSV, de la misma consulta),
                       CobranzaRepository (esa cartera por cliente),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento),
                       HistorialDeTasasRepository (el historial de las tasas de cambio) y
-                      AnonimizacionRepository (anonimizar a un cliente y deshacerlo; la auditoría de lo
+                      AnonimizacionRepository (anonimizar a un cliente y anotarlo; la auditoría de lo
                       que se le cargó la saca y la devuelve AuditoriaAnonimizada),
+                      RestauracionDeCliente (deshacerlo dentro del plazo) y PurgaDeAnonimizados
+                      (borrar los originales vencidos y contarlos),
                       FunnelRepository (conversión por etapa, canal, país, género y edad;
                       sus ingresos por canal y sus cohortes los calculan IngresosPorCanal y
                       CohortesDeConversion, que él expone) y
@@ -760,8 +763,7 @@ src/
                         simultaneas), testeado
   Repositories/NotaCreditoRepository.php  devoluciones emitidas al anular
                         una boleta ya cobrada, y su total por rango/mes en
-                        USD para netear los cobros de los reportes; el listado
-                        por estado (pendientes/devueltas), el registro de la
+                        USD para netear los cobros de los reportes; el registro de la
                         devolución (un UPDATE que solo pasa si seguía pendiente,
                         como la anulación) y lo que falta devolver
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona

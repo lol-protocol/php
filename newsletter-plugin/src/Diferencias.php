@@ -20,4 +20,18 @@ final class Diferencias
             array_values(array_diff($deLaPrimera, $deLaSegunda)),
         );
     }
+
+    /**
+     * Los dos sentidos de la comparación juntos: lo que solo tiene la primera y lo que solo tiene la segunda.
+     * @param list<int|string> $primera
+     * @param list<int|string> $segunda
+     * @return list<string>
+     */
+    public static function entre(array $primera, array $segunda, string $soloEnPrimera, string $soloEnSegunda): array
+    {
+        return [
+            ...self::faltantes($primera, $segunda, $soloEnPrimera),
+            ...self::faltantes($segunda, $primera, $soloEnSegunda),
+        ];
+    }
 }

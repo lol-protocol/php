@@ -1,6 +1,7 @@
 """Validación de las series: Londres, Inglaterra y la esperanza de vida."""
 from comun import CALIDADES, REGIONES, SEXOS
-from validacion_base import _anios, _entero, _estado_y_fuente, _leer, _numero, _sin_repetir, _uno_de
+from validacion_base import _entero, _leer, _numero
+from validacion_campos import _anios, _estado_y_fuente, _sin_repetir, _uno_de
 
 
 def validar_londres(error):

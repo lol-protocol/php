@@ -1,41 +1,42 @@
 """Validación de revisiones.csv y qué dice cada fila ante el dato de hoy. @deprecated desde el 2026-11-12 (la revisión por hablantes nativos no se mantiene; ver revision.py)."""
 import datetime
 import re
-from md import texto_valido
+from avisos import Avisos
+from md import exportables, texto_valido
 from revision_datos import ALCANCES, COLUMNAS, VEREDICTOS
 
 
 def validar(filas, codigos, errores):
+    av = Avisos("revisiones.csv", errores)
     vistos = set()
     for n, fila in enumerate(filas, start=2):
         idioma, alcance, elemento, veredicto, revisor, fecha, huella_revisada, nota = (fila[c] for c in COLUMNAS)
-        donde = f"revisiones.csv línea {n}"
         if idioma not in codigos:
-            errores.append(f"{donde}: idioma desconocido {idioma!r}")
+            av.linea(n, f"idioma desconocido {idioma!r}")
         elif alcance not in ALCANCES:
-            errores.append(f"{donde}: alcance desconocido {alcance!r} (debe ser {', '.join(ALCANCES)})")
+            av.linea(n, f"alcance desconocido {alcance!r} (debe ser {', '.join(ALCANCES)})")
         # Un elemento que ya no existe (se renombró o se quitó) no es un error: la revisión queda como «huérfana» en
         # revisiones.md. Romper la generación por eso obligaría a borrar un registro que sigue siendo historia.
         if veredicto not in VEREDICTOS:
-            errores.append(f"{donde}: veredicto desconocido {veredicto!r} (debe ser {', '.join(VEREDICTOS)})")
+            av.linea(n, f"veredicto desconocido {veredicto!r} (debe ser {', '.join(VEREDICTOS)})")
         if not texto_valido(revisor, "\n", sin_espacios_sobrantes=True):
-            errores.append(f"{donde}: revisor vacío, con espacios sobrantes o con saltos de línea")
+            av.linea(n, "revisor vacío, con espacios sobrantes o con saltos de línea")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fecha):
-            errores.append(f"{donde}: la fecha debe ser AAAA-MM-DD: {fecha!r}")
+            av.linea(n, f"la fecha debe ser AAAA-MM-DD: {fecha!r}")
         else:
             try:
                 datetime.date.fromisoformat(fecha)
             except ValueError:
-                errores.append(f"{donde}: fecha que no existe: {fecha!r}")
+                av.linea(n, f"fecha que no existe: {fecha!r}")
         if not re.fullmatch(r"[0-9a-f]{8}", huella_revisada):
-            errores.append(f"{donde}: la huella debe ser de 8 cifras hexadecimales en minúscula (la da el visor): {huella_revisada!r}")
+            av.linea(n, f"la huella debe ser de 8 cifras hexadecimales en minúscula (la da el visor): {huella_revisada!r}")
         if nota != nota.strip() or (nota and not texto_valido(nota, "\n")):
-            errores.append(f"{donde}: nota con espacios sobrantes o con saltos de línea")
+            av.linea(n, "nota con espacios sobrantes o con saltos de línea")
         if veredicto in ("corregir", "dudoso") and not nota:
-            errores.append(f"{donde}: un veredicto {veredicto!r} necesita una nota que diga qué corregir o de qué se duda")
+            av.linea(n, f"un veredicto {veredicto!r} necesita una nota que diga qué corregir o de qué se duda")
         clave = (idioma, alcance, elemento, revisor)
         if clave in vistos:
-            errores.append(f"{donde}: {revisor} ya revisó {alcance}/{elemento} en {idioma}: edita esa fila en vez de repetirla")
+            av.linea(n, f"{revisor} ya revisó {alcance}/{elemento} en {idioma}: edita esa fila en vez de repetirla")
         vistos.add(clave)
 
 
@@ -83,5 +84,4 @@ def situacion(filas, huellas_actuales):
     return atencion, validados, con_dudas
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado
