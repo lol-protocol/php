@@ -2,7 +2,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Ignora /node_modules/	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: web-animations/	60	53	Markdown			no	no		n/a	📄
 00-LEEME.md	🎬 Web animations: guía corta	50	34	Markdown			no	no	🎬💻🚀⚠️🧪📚	n/a	📄🔣
-01-CAMBIOS.md	Cambios de este pulido	10	9	Markdown			no	no	✅	n/a	📄🔣
+01-CAMBIOS.md	Cambios de este pulido	12	11	Markdown			no	no	✅🐛📝🎨	n/a	📄🔣
 02-PENDIENTES.md	Pendientes de web-animations/	20	16	Markdown			no	no	🔴🟡🟢	n/a	📄🔣
 README.md	Animaciones Web	186	163	Markdown			no	no		n/a	📄
 bin/build-common-css.js	Arma src/helpers/common.css (y --comprobar lo valida) a partir de los módulos de src/helpers/common/	48	30	JavaScript	Node >=22	75	sí	no		no	💬
@@ -121,8 +121,8 @@ src/animations/animacion-z.css	Estilos y @keyframes de «Zoom Infinito»	61	54	C
 src/animations/animacion-z.html	Página de la animación Z) Zoom Infinito: Efecto de zoom infinito con capas anidadas	28	26	HTML		65	no	no		no	📏
 src/animations/animacion-z.js	AnimationToggle para `.zoom-layer` (animación 100% CSS)	1	1	JavaScript	Node >=22	65	no	no		no	📏
 src/animations/dashboard-interactive.js	Copiar código y modal de detalles	187	156	JavaScript	Node >=22	70	sí	no	✅❌📝📊🏷️⚙📋💻🔗	sí	💬🧪📏🔣
-src/animations/gallery-controller.js	Busca/filtra las 36 animaciones y arma las tarjetas de la galería; separado de dashboard-interactive.js (el modal de detalles)	107	88	JavaScript	Node >=22	65	sí	no	📋️	no	💬🔣
-src/animations/gallery.css	Estilos exclusivos de la galería (index.html): no los usa ninguna animacion-<id>.*.	501	427	CSS		55	sí	no		no	💬📏
+src/animations/gallery-controller.js	Busca/filtra las 36 animaciones y arma las tarjetas de la galería; separado de dashboard-interactive.js (el modal de detalles)	112	92	JavaScript	Node >=22	65	sí	no	📋️	no	💬🔣
+src/animations/gallery.css	Estilos exclusivos de la galería (index.html): no los usa ninguna animacion-<id>.*.	505	431	CSS		55	sí	no		no	💬📏
 src/animations/index.html	Galería interactiva de las 36 animaciones: búsqueda, filtros por grupo/categoría, tarjetas con 'Copiar iframe' y modal de detalles	84	74	HTML		90	sí	no	🎬📁🎯⚙️✅🔍🚀⚡🎨📚📦📖	sí	💬🧪🔣
 src/helpers/animation-templates.js	Plantillas para generar animaciones nuevas	137	105	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/helpers/common.css	Variables, clases base y keyframes compartidos	218	174	CSS		80	sí	no		sí	💬🧪📏
