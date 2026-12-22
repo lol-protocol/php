@@ -1,0 +1,82 @@
+<?php
+
+namespace PhoneDirectory\Database;
+
+use PhoneDirectory\DatabaseConstants;
+use PhoneDirectory\Exception\DatabaseException;
+
+/**
+ * Las consultas de una fila o de todas, para EntityPDODatabase: buscar por id o teléfono, listar, borrar, contar y vaciar.
+ *
+ * @phpstan-import-type Row from EntityPDODatabase
+ * @phpstan-import-type SqlParams from EntityPDODatabase
+ * @template TEntity of object
+ */
+trait RowQueries
+{
+    /** @return Row|null */
+    protected function findOneById(int $id): ?array
+    {
+        $sql = sprintf(DatabaseConstants::QUERY_LIMIT_ONE_BY_ID, $this->getTableName());
+        $stmt = $this->connection()->prepare($sql);
+        $stmt->execute([':id' => $id]);
+
+        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+    }
+
+    /** @return Row|null */
+    protected function findOneByPhone(string $phone): ?array
+    {
+        $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE phone_number = :phone LIMIT 1';
+        $stmt = $this->connection()->prepare($sql);
+        $stmt->execute([':phone' => $phone]);
+
+        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+    }
+
+    /**
+     * @param SqlParams $params
+     * @return list<TEntity>
+     */
+    protected function findMany(string $condition, array $params, string $orderBy = 'id'): array
+    {
+        $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE ' . $condition . ' ORDER BY ' . $orderBy;
+        $stmt = $this->connection()->prepare($sql);
+        $stmt->execute($params);
+
+        return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
+    }
+
+    /** @return list<TEntity> */
+    protected function getAllOrdered(string $orderBy = 'id'): array
+    {
+        $sql = sprintf(DatabaseConstants::QUERY_GET_ALL, $this->getTableName(), $orderBy);
+        $stmt = $this->connection()->query($sql) ?: throw new DatabaseException('Could not read the rows of ' . $this->getTableName());
+
+        return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
+    }
+
+    protected function deleteById(int $id): bool
+    {
+        $sql = sprintf(DatabaseConstants::QUERY_DELETE_BY_ID, $this->getTableName());
+        $stmt = $this->connection()->prepare($sql);
+        $stmt->execute([':id' => $id]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    protected function countAll(): int
+    {
+        $sql = sprintf(DatabaseConstants::QUERY_COUNT, $this->getTableName());
+        $stmt = $this->connection()->query($sql) ?: throw new DatabaseException('Could not count the rows of ' . $this->getTableName());
+        $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+        return (int) ($row['count'] ?? 0);
+    }
+
+    protected function clearTable(): bool
+    {
+        $this->connection()->exec('DELETE FROM ' . $this->getTableName());
+        return true;
+    }
+}

@@ -2,9 +2,7 @@
 
 namespace PhoneDirectory;
 
-use DefamatoryContentReview\Normalization\AccentFolding;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
-use PhoneDirectory\Exception\InvalidEncodingException;
 
 /**
  * Proposes which entries in different directories are probably the same person.
@@ -21,11 +19,6 @@ final class RecordLinker
     private const WEIGHT_MATCHING_INITIAL = 0.15;
     private const WEIGHT_SAME_STREET = 0.25;
     private const WEIGHT_SAME_PHONE = 0.15;
-
-    private const STREET_ABBREVIATIONS = [
-        'street' => 'st', 'avenue' => 'ave', 'road' => 'rd', 'drive' => 'dr', 'lane' => 'ln',
-        'boulevard' => 'blvd', 'circle' => 'cir', 'avenida' => 'av', 'calle' => 'c',
-    ];
 
     private PhoneDirectoryCatalog $catalog;
     private float $minimumScore;
@@ -53,7 +46,7 @@ final class RecordLinker
         $blocks = [];
         foreach ($this->privacy->filter($entries) as $entry) {
             $surnameKey = SurnameKeys::soundex($entry->getPersonName()->getSurnameRoot());
-            $givenName = $this->normalize($entry->getFirstName());
+            $givenName = LinkText::normalize($entry->getFirstName());
             if ($surnameKey === null || $givenName === '' || $entry->getSourceDirectoryId() === null) {
                 continue;
             }
@@ -89,8 +82,8 @@ final class RecordLinker
             return null;
         }
 
-        $givenA = $this->normalize($a->getFirstName());
-        $givenB = $this->normalize($b->getFirstName());
+        $givenA = LinkText::normalize($a->getFirstName());
+        $givenB = LinkText::normalize($b->getFirstName());
         if ($givenA === '' || $givenB === '') {
             return null;
         }
@@ -108,7 +101,7 @@ final class RecordLinker
             return null;
         }
 
-        if ($this->normalize($a->getPersonName()->getSurnameRoot()) === $this->normalize($b->getPersonName()->getSurnameRoot())) {
+        if (LinkText::normalize($a->getPersonName()->getSurnameRoot()) === LinkText::normalize($b->getPersonName()->getSurnameRoot())) {
             $score += self::WEIGHT_SAME_SURNAME;
             $evidence[] = 'same surname';
         } else {
@@ -116,7 +109,7 @@ final class RecordLinker
             $evidence[] = 'similar-sounding surname';
         }
 
-        if ($this->normalizeStreet($a->getStreet()) === $this->normalizeStreet($b->getStreet())) {
+        if (LinkText::street($a->getStreet()) === LinkText::street($b->getStreet())) {
             $score += self::WEIGHT_SAME_STREET;
             $evidence[] = 'same address';
         }
@@ -137,17 +130,5 @@ final class RecordLinker
         // Genuinely unknown: fall back to whichever entry was given to link() first, rather than
         // claiming a chronology we don't have.
         return $this->catalog->yearOfDirectory($entry->getSourceDirectoryId()) ?? PHP_INT_MAX;
-    }
-
-    private function normalize(?string $text): string
-    {
-        return preg_replace('/[^a-z0-9]/', '', TextFolding::fold($text ?? ''));
-    }
-
-    private function normalizeStreet(string $street): string
-    {
-        $words = preg_split('/[^a-z0-9]+/', AccentFolding::fold(mb_strtolower($street, 'UTF-8')), -1, PREG_SPLIT_NO_EMPTY);
-
-        return implode(' ', array_map(fn($w) => self::STREET_ABBREVIATIONS[$w] ?? $w, $words));
     }
 }

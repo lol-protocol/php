@@ -675,5 +675,56 @@
         "zapatos-vestir"
       ]
     }
+  },
+  {
+    "archivo": "hoja-de-contacto",
+    "tipo": "hoja",
+    "opciones": {
+      "semilla": 2,
+      "titulo": "Hoja de contacto: ocho pueblos y edades",
+      "columnas": 4,
+      "personas": [
+        {
+          "atuendo": "roma-nino",
+          "sexo": "m",
+          "edad": 8
+        },
+        {
+          "atuendo": "huaso",
+          "sexo": "m",
+          "edad": 55
+        },
+        {
+          "atuendo": "inca-mujer",
+          "sexo": "f",
+          "edad": 30
+        },
+        {
+          "atuendo": "japon-mayora",
+          "sexo": "f",
+          "edad": 72
+        },
+        {
+          "atuendo": "ashanti-rey",
+          "sexo": "m",
+          "edad": 40
+        },
+        {
+          "atuendo": "vikingo-hombre",
+          "sexo": "m",
+          "edad": 35
+        },
+        {
+          "atuendo": "corea-nina",
+          "sexo": "f",
+          "edad": 9
+        },
+        {
+          "atuendo": "maori-mujer",
+          "sexo": "f",
+          "edad": 27
+        }
+      ]
+    }
   }
 ]

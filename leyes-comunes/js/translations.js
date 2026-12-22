@@ -3,6 +3,7 @@
 // of finished translations. Options and usage are documented in each project's script, which is the one that
 // runs. What differs between the two projects, their own ./lib/dataset.js, is passed in via createTranslations().
 import { readFileSync } from "node:fs";
+import { cliArgs } from "./cli-args.js";
 
 const lines = (path) => readFileSync(path, "utf-8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 
@@ -55,12 +56,12 @@ export function createTranslations({ dataset }) {
   }
 
   function main(argv = process.argv.slice(2)) {
-    const arg = (name) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+    const { option: arg, has } = cliArgs(argv);
     const { records } = loadMaster();
     const side = loadSide(MASTER_CSV, TRANSLATIONS_FILE, TRANSLATION_COLUMNS);
     const wanted = arg("missing");
     const importLang = arg("import");
-    if (argv.includes("--prune")) {
+    if (has("prune")) {
       const rows = pruned(records, side.rows);
       writeCsv(side.path, TRANSLATION_COLUMNS, rows);
       console.log(`✔ ${side.rows.length - rows.length} translation(s) of edited values removed (${rows.length} kept)`);

@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Parser;
 
+use PhoneDirectory\Utf8;
 /**
  * Splits a single "NAME ... STREET ... PHONE" line, the layout most historical directories actually use
  * (one printed line per person), as opposed to this project's original one-field-per-physical-line
@@ -55,7 +56,7 @@ final class SingleLineEntrySplitter
     ): ?array
     {
         // Text that is not UTF-8 cannot be split into fields; the unicode patterns below would fail on it.
-        if (!mb_check_encoding($line, 'UTF-8')) {
+        if (!Utf8::valid($line)) {
             return null;
         }
 
@@ -86,7 +87,7 @@ final class SingleLineEntrySplitter
             return $name;
         }
 
-        $words = preg_split('/\s+/u', $name, -1, PREG_SPLIT_NO_EMPTY);
+        $words = preg_split('/\s+/u', $name, -1, PREG_SPLIT_NO_EMPTY) ?: [];
         if (count($words) <= $surnameWordCount) {
             return $name;
         }

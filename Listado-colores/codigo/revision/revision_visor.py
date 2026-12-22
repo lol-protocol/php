@@ -1,7 +1,7 @@
 """El visor HTML para revisar en el navegador. @deprecated desde el 2026-11-12 (la revisión por hablantes nativos no se mantiene; ver revision.py)."""
 import json
 from revision_datos import ALCANCES, MARCA_DATOS, VEREDICTOS, huellas
-from md import codigos_de
+from md import codigos_de, exportables
 
 
 def datos_visor(d):
@@ -44,5 +44,4 @@ def visor_html(d, plantilla):
     return plantilla.replace(MARCA_DATOS, texto)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

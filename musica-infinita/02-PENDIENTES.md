@@ -3,16 +3,12 @@
 Prioridad: 🔴 alta · 🟡 media · 🟢 baja.
 
 ## 🟡 Terminar de partir archivos grandes (solo por dentro)
-Medidas con la rama `master`. Hay que partirlos donde tenga sentido, sin mover ni renombrar lo existente, y con las pruebas en verde antes y después.
+Los doce archivos que superaban las 300 líneas (`generador.js`, `visualizador.js`, `app.js`, `sesiones.js`, `panel-sesiones.js`, `flac.js`, `sf2.js`, `sintetizador.js`, `visual-puro.js`, `midi.js`, `dsp.js` y `analisis.js`) ya se partieron en módulos por tema, sin mover ni renombrar lo existente y con las pruebas en verde antes y después.
 
-| Archivo | Líneas |
-|---|---|
-| `js/midi.js` | 408 |
-| `js/dsp.js` | 368 |
-| `js/analisis.js` | 362 |
+Siguen sobre 100 líneas, con las medidas de `master`: `sintetizador-interno.js` (283), `visualizador.js` (263), `app-sonido.js` (254), `teoria.js` (239), `app-biblioteca.js` (236), `exportar.js` (231), `flac-codificador.js` (228), `sf2-lectura.js` (219), `sintetizador-sf.js` (200), `sesiones-archivo.js` (200), `app-interfaz.js` (199), `ejemplos.js` (188), `sesiones-saneado.js` (177), `estilos.js` (172), `visual-puro-ajustes.js` (170), `dsp-instrumentos.js` (170), `sf2-moduladores.js` (168), `patrones.js` (162), `panel-visual.js` (162), `generador.js` (160), `dsp-sintesis.js` (160), `midi-lectura.js` (159), `sf2-regiones.js` (155), `frases.js` (154), `arreglo.js` (151), `panel-sesiones-listas.js` (147), `visual-milkdrop-gl.js` (146), `secciones.js` (144), `melodia.js` (144), `visual-analizador.js` (137), `flac-hash.js` (136), `almacen.js` (133), `visual-notas.js` (131), `flac-lpc.js` (131), `app-ajustes.js` (130), `sintetizador.js` (126), `analisis-cancion.js` (124), `sesiones-listas.js` (123), `visual-radial.js` (122), `voces.js` (121), `analisis-frases.js` (121), `midi-escritura.js` (119), `visual-milkdrop.js` (112), `visual-3d.js` (111), `flac-subtrama.js` (109), `sintetizador-canales.js` (108), `sf2-generadores.js` (108), `sesiones-historial.js` (107), `panel-sesiones.js` (106), `panel-sesiones-reproductor.js` (106), `visual-puro-forma3d.js` (104), `flac-rice.js` (104), `app-pantalla.js` (101).
 
-- 🟢 `visualizador.js` (#950), `app.js` (#953), `sesiones.js` (#1050), `panel-sesiones.js` (#1086) `flac.js`, `sf2.js`, `sintetizador.js` y `visual-puro.js` ya se partieron en módulos. Siguen sobre 100 líneas `sintetizador-interno.js` (283; `tocarInterno` sola tiene unas 205), `sintetizador-sf.js` (200), `sf2-lectura.js` (220), `flac-codificador.js` (228), `sesiones-archivo.js` (200), `sesiones-saneado.js` (177), `panel-sesiones-listas.js` (147) y otros de los nuevos. Los módulos nuevos que siguen sobre 100 líneas: `app-sonido.js` (254), `app-biblioteca.js` (236), `app-interfaz.js` (199, con `iniciarInterfaz` de unas 170), `app-ajustes.js` (130) y seis de `visual-*.js` (110 a 150).
-- 🟢 La clase `Generador` ya se repartió en módulos de métodos (#932), pero `secciones.js`, `frases.js`, `melodia.js` y `arreglo.js` (144 a 154 líneas) siguen sobre 100: partirlos exige tocar la lógica de métodos largos.
+- 🟢 Los más grandes son métodos sueltos muy largos (`tocarInterno`, `leerBytes`, `iniciarInterfaz`, `tocarSf`, `CodificadorFlac`): partirlos exige tocar su lógica, no solo moverla.
+- 🟢 Los de `generador` (`secciones`, `frases`, `melodia`, `arreglo`, `variacion`) y `visual-*` quedan por la misma razón.
 
 ## 🟡 Despliegue
 - 🟡 `despliegue/desplegar-vps.sh` no se probó contra un VPS real: no sé el servidor ni la ruta. Prueba primero la simulación (sin argumentos) en el servidor.

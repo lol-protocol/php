@@ -88,3 +88,24 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 | C4 | Una sola solicitud abierta por persona: índice único parcial (migración 018) y `solicitarSiLibre()`; el equivalente de `personas-especiales/` (su 005) va en otro PR | #1152 |
 | C5 | Una línea cuando llega una credencial que no coincide (aviso, no límite) | #1152 |
 | D4 | `02-PENDIENTES.md` recoge lo abierto: enlazar el formulario y la pregunta 34 | #1144 |
+
+## 🧱 Ayudantes y módulos del código de exclusiones (ronda 8)
+- ♻️ `tests/Support/ConPeticiones.php`: la base propia por prueba y el pedido por proceso que `ExclusionPanelTest` y `ExclusionSolicitudTest` escribían cada uno (unos 60 líneas repetidas). Queda listo para `RetiroTest`, `SolicitudTest`, `SolicitudesPanelTest` y `EntregaTest`, que tienen la misma forma con otra firma (`bool $propietario`).
+- ♻️ `tests/Support/ConExclusiones.php`: `excluir()`, que estaba copiada en `ExclusionPrivacidadTest` y `FusionRepositoryTest` y escrita a mano dos veces en `ExclusionEnTodasLasConsultasTest`.
+- ♻️ `ExclusionRepositoryTest` (322 líneas) → `ExclusionRepositoryTest` (transiciones), `…ValidacionTest` y `…ListasTest`, sobre `Tests\Support\PruebaDeExclusionRepository` (la persona, la hora y los dos motores).
+- ♻️ `ExclusionSolicitudController` (105) saca los dos topes a `ExclusionSolicitud/Cupo`; `Exclusion/Decisiones` (107) saca el cambio de estado con su evento a `Exclusion/Historial`.
+- ♻️ `_partials/exclusion-etiquetas.php`: las palabras de las listas cerradas, que el panel y el formulario escribían cada uno; `ExclusionEtiquetasTest` comprueba que tienen justo las claves del repositorio.
+- 🧪 La suite entera, 1.629 pruebas con 1 omitida como antes (la nueva es la de las etiquetas), y PHPStan 2.1 sin errores.
+
+## 🧱 Las pruebas de extremo a extremo comparten `ConPeticiones` (ronda 9)
+- ♻️ `RetiroTest`, `SolicitudTest`, `SolicitudesPanelTest` y `EntregaTest` usan `Tests\Support\ConPeticiones` en lugar de su propio `pedir()`, `formulario()`, `db()` y la base temporal (unas 60 líneas repetidas en cada una: -179 líneas en total). La credencial del propietario pasa de `propietario: true` a `secreto: self::TOKEN`, y el `OWNER_TOKEN` va en `entornoBase()`.
+- ♻️ `ConPeticiones::sembrar()` ya no es abstracto: vale vacío, y solo las pruebas que agregan datos la redefinen.
+- 🧪 La suite entera, 1.629 pruebas con 1 omitida como antes, y PHPStan 2.1 sin errores. Sin el `OWNER_TOKEN` en `entornoBase()`, `RetiroTest` falla.
+
+## 🧱 Las pruebas largas de las exclusiones, por tema (ronda 10)
+- ♻️ `AccessPolicyRevisorTest` (272) → tres (credenciales, configuración del token y sesión), sobre `Tests\Support\PruebaDelRevisor` (los dos tokens, el entorno limpio y las cabeceras).
+- ♻️ `ExclusionPanelTest` (230) → tres (quién entra, acciones y registro/sesión), sobre `PruebaDelPanelDeExclusion`.
+- ♻️ `ExclusionSolicitudTest` (202) → dos (el formulario y sus límites), sobre `PruebaDelFormularioDeExclusion`.
+- ♻️ `ExclusionPrivacidadTest` (170) → dos (ocultar y lo que la base rechaza), sobre `PruebaDeExclusionPrivacidad`.
+- ♻️ `ConColaDeExclusion`: la cola vacía antes de cada prueba y `repo()`, que repetían los dos panel/formulario. `ConPeticiones` y `ConExclusiones` pasan sus métodos de `private` a `protected` para que las bases los vean.
+- 🧪 Mismas 1.629 pruebas y las mismas 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.

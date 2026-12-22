@@ -2,6 +2,7 @@
 
 namespace PhoneDirectory\Entity;
 
+use PhoneDirectory\Utf8;
 use PhoneDirectory\Exception\InvalidEncodingException;
 
 /**
@@ -18,35 +19,11 @@ use PhoneDirectory\Exception\InvalidEncodingException;
  */
 class PersonName
 {
-    public const PARTICLES = ['de', 'del', 'della', 'di', 'da', 'das', 'do', 'dos', 'du', 'van', 'von', 'der', 'den', 'le', 'la', 'los', 'las'];
+    use NameTitles;
+    use NameAccessors;
 
-    // Single-letter connectors collide with middle initials ("John E Smith"), so they only count when the language uses them.
-    private const LANGUAGE_CONNECTORS = [
-        'es' => ['y'],
-        'pt' => ['e'],
-        'it' => ['e'],
-    ];
-
-    public const LANGUAGE_SURNAME_COUNT = [
-        'es' => 2,
-        'pt' => 2,
-    ];
-
-    // Honorifics stripped from the front of the given name so they don't get parsed as part of it.
-    // Bare "M" (French Monsieur) is deliberately excluded: it is indistinguishable from a middle initial.
-    private const TITLES = ['mr', 'mrs', 'ms', 'miss', 'dr', 'dra', 'rev', 'capt', 'sr', 'sra', 'srta', 'sta', 'mme', 'mlle', 'herr', 'frau', 'wwe', 'witwe', 'sig', 'sigra'];
-
-    // Two-word "widow of [husband]" markers. The words after the phrase are the husband's name, not the
-    // woman's given name; this project doesn't attempt to parse that further, but records that the entry
-    // is a widow's rather than silently reading "Vda." itself as a first name.
-    private const WIDOW_PHRASES = [
-        ['wid', 'of'], ['widow', 'of'],
-        ['vda', 'de'], ['viuda', 'de'],
-        ['vve', 'de'], ['veuve', 'de'],
-        ['ved', 'di'], ['vedova', 'di'],
-        ['vva', 'de'], ['viuva', 'de'],
-    ];
-
+    public const PARTICLES = NameWords::PARTICLES;
+    public const LANGUAGE_SURNAME_COUNT = NameWords::LANGUAGE_SURNAME_COUNT;
     /** @var list<string> */
     private array $firstNames;
     /** @var list<string> */
@@ -71,7 +48,7 @@ class PersonName
         }
 
         // The /u regexes used while parsing return false on invalid UTF-8, which would surface as a TypeError.
-        if (!mb_check_encoding($fullName, 'UTF-8')) {
+        if (!Utf8::valid($fullName)) {
             throw new InvalidEncodingException('Full name is not valid UTF-8');
         }
 
@@ -86,7 +63,7 @@ class PersonName
         $lower = mb_strtolower($word, 'UTF-8');
 
         return in_array($lower, self::PARTICLES, true)
-            || in_array($lower, self::LANGUAGE_CONNECTORS[$this->language] ?? [], true);
+            || in_array($lower, NameWords::LANGUAGE_CONNECTORS[$this->language] ?? [], true);
     }
 
     private function normalizeCase(string $word, bool $isLeadingToken = false): string
@@ -101,52 +78,7 @@ class PersonName
     /** @return list<string> */
     private function splitWords(string $text): array
     {
-        return preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY);
-    }
-
-    private function normalizeTitleToken(string $word): string
-    {
-        return mb_strtolower(rtrim($word, '.'), 'UTF-8');
-    }
-
-    /**
-     * Removes a recognized honorific or widow phrase from the front of $words, recording it as the title.
-     *
-     * @param list<string> $words
-     * @return list<string>
-     */
-    private function extractTitle(array $words): array
-    {
-        if (count($words) >= 2 && in_array(
-            [$this->normalizeTitleToken($words[0]), $this->normalizeTitleToken($words[1])],
-            self::WIDOW_PHRASES,
-            true
-        )) {
-            $this->title = $this->formatTitle(array_slice($words, 0, 2));
-            return array_slice($words, 2);
-        }
-
-        if ($words !== [] && in_array($this->normalizeTitleToken($words[0]), self::TITLES, true)) {
-            $this->title = $this->formatTitle([$words[0]]);
-            return array_slice($words, 1);
-        }
-
-        return $words;
-    }
-
-    /**
-     * Title Case for the first word, lowercase for the rest ("Vda. de", not "Vda. De").
-     *
-     * @param list<string> $words
-     */
-    private function formatTitle(array $words): string
-    {
-        $formatted = [mb_convert_case(mb_strtolower($words[0], 'UTF-8'), MB_CASE_TITLE, 'UTF-8')];
-        for ($i = 1; $i < count($words); $i++) {
-            $formatted[] = mb_strtolower($words[$i], 'UTF-8');
-        }
-
-        return implode(' ', $formatted);
+        return preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY) ?: [];
     }
 
     private function parse(string $fullName): void
@@ -191,87 +123,4 @@ class PersonName
         $this->lastNames = $lastNames;
     }
 
-    public function getLanguage(): ?string
-    {
-        return $this->language;
-    }
-
-    /** The honorific or widow phrase stripped from the given name ("Mrs.", "Vda. de"); null when none was found. */
-    public function getTitle(): ?string
-    {
-        return $this->title;
-    }
-
-    /** @return list<string> */
-    public function getFirstNames(): array
-    {
-        return $this->firstNames;
-    }
-
-    public function getFirstName(): string
-    {
-        return $this->firstNames[0] ?? '';
-    }
-
-    /** @return list<string> */
-    public function getMiddleNames(): array
-    {
-        return array_slice($this->firstNames, 1);
-    }
-
-    /** @return list<string> */
-    public function getLastNames(): array
-    {
-        return $this->lastNames;
-    }
-
-    /** First surname word that is not a particle ("de la Cruz" → "Cruz"); null when there is no surname. */
-    public function getSurnameRoot(): ?string
-    {
-        foreach ($this->lastNames as $word) {
-            if (!$this->isParticle($word)) {
-                return $word;
-            }
-        }
-
-        return null;
-    }
-
-    public function getPrimaryLastName(): string
-    {
-        return $this->lastNames[0] ?? '';
-    }
-
-    public function getFullName(): string
-    {
-        $all = array_merge($this->firstNames, $this->lastNames);
-        return implode(' ', $all);
-    }
-
-    public function getFormattedName(): string
-    {
-        $lastNameStr = implode(' ', $this->lastNames);
-        $firstNameStr = implode(' ', $this->firstNames);
-
-        if (empty($lastNameStr)) {
-            return $firstNameStr;
-        }
-
-        return "{$lastNameStr}, {$firstNameStr}";
-    }
-
-    /** @return PersonNameData */
-    public function toArray(): array
-    {
-        return [
-            'fullName' => $this->getFullName(),
-            'formattedName' => $this->getFormattedName(),
-            'firstName' => $this->getFirstName(),
-            'firstNames' => $this->firstNames,
-            'middleNames' => $this->getMiddleNames(),
-            'lastNames' => $this->lastNames,
-            'primaryLastName' => $this->getPrimaryLastName(),
-            'title' => $this->title,
-        ];
-    }
 }

@@ -51,7 +51,7 @@ public final class Conversador {
         this.indice = new Indice(preparado.indice());
         Indice indiceTexto = a.dosPasos() ? new Indice(preparado.texto()) : null;
         this.buscador = new BuscadorDePasajes(indice, indiceTexto, unidades, UMBRAL, PASAJES_PARA_CAPITULO,
-            a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0);
+            a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0, a.bm25());
     }
 
     public Libro libro() {

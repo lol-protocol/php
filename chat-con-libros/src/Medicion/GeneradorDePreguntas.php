@@ -184,7 +184,7 @@ final class GeneradorDePreguntas
             $j = $this->siguiente($i + 1);
             [$lista[$i], $lista[$j]] = [$lista[$j], $lista[$i]];
         }
-        return $lista;
+        return array_values($lista);
     }
 
     /** Un entero de 0 a $tope - 1 (xorshift de 32 bits: igual en toda versión de PHP de 64 bits). */

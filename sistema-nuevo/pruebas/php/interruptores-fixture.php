@@ -35,8 +35,9 @@ $interruptores = function (string $nombre, array $estado, ?callable $catalogo = 
         $crudo = json_encode($catalogo($datos), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     }
     file_put_contents("$dir/catalogo.json", $crudo);
-    foreach (['Interruptores.php', 'Excepciones.php', 'RegistroJsonl.php'] as $archivo) {
-        copy("$repo/src/$archivo", "$dir/src/$archivo");
+    // Todo el código de interruptores: la clase carga sus módulos hermanos, así que no se listan a mano.
+    foreach (glob("$repo/src/*.php") ?: [] as $archivo) {
+        copy($archivo, "$dir/src/" . basename($archivo));
     }
     file_put_contents("$dir/var/estado.json", json_encode($estado, JSON_THROW_ON_ERROR));
     return $dir;

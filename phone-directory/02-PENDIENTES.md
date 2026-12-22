@@ -32,3 +32,4 @@ y decidir qué base se usa allá (SQLite, MySQL o PostgreSQL).
 teléfono o dirección exacta.
 - `manifiesto.tsv` de la raíz no va en la CI de los PR, a propósito.
 - Código sin uso se marca `@deprecated` y se deja donde está (regla del repositorio).
+

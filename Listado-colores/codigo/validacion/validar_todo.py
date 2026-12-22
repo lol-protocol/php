@@ -6,6 +6,7 @@ import colorimetria
 import manifiesto
 import revision
 from constantes import CONCEPTOS, IDIOMAS
+from md import codigos_de
 from validadores import (alias_de, validar_alias, validar_anotada, validar_colisiones, validar_completa, validar_culturales,
                          validar_evidencia, validar_lexico, validar_referencias, validar_significados)
 
@@ -17,7 +18,7 @@ def validar_todo(leidos, texto_changelog):
         sys.exit(f"colorimetria.py: CIEDE2000 no coincide con {len(fallos)} vectores de Sharma et al.: {fallos[:2]}")
     anotada, completa, traducidos, lexico = leidos["anotada"], leidos["completa"], leidos["traducidos"], leidos["lexico"]
     referencias, culturales, gramaticales = leidos["referencias"], leidos["culturales"], leidos["gramaticales"]
-    codigos = [c for c, _ in IDIOMAS]
+    codigos = codigos_de(IDIOMAS)
     errores = []
     validar_anotada(anotada, errores)
     validar_completa(completa, errores)

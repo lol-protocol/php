@@ -19,8 +19,9 @@ $interruptoresTemporales = function (string $destino, array $estado): string {
     mkdir("$destino/src", 0775, true);
     mkdir("$destino/var", 0775, true);
     copy("$origen/catalogo.json", "$destino/catalogo.json");
-    foreach (['Interruptores.php', 'Excepciones.php', 'RegistroJsonl.php'] as $archivo) {
-        copy("$origen/src/$archivo", "$destino/src/$archivo");
+    // Todo el código de interruptores: la clase carga sus módulos hermanos, así que no se listan a mano.
+    foreach (glob("$origen/src/*.php") ?: [] as $archivo) {
+        copy($archivo, "$destino/src/" . basename($archivo));
     }
     file_put_contents("$destino/var/estado.json", json_encode($estado, JSON_PRETTY_PRINT));
     return $destino;

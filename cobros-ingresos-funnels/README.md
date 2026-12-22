@@ -701,7 +701,7 @@ src/
                       login (ver `_Garbage/README.md`).
   Operaciones/        lo que un controlador hace bajo candado y en una transacción:
                       registrar, editar y anular un pago (`RegistroDePago`, `EdicionDePago`,
-                      `AnulacionDePago`), editar y anular una boleta (`EdicionDeBoleta`,
+                      `AnulacionDePago`), dar de alta, editar y anular una boleta (`AltaDeBoleta`, `EdicionDeBoleta`,
                       `AnulacionDeBoleta`, con su nota de crédito), dar de alta a un cliente y corregir su rango
                       (`AltaDeCliente`, `CorreccionDeRango`). El controlador lee la
                       petición y muestra el resultado; cada operación devuelve el mensaje
@@ -714,11 +714,14 @@ src/
                       IngresosYCobrosRepository (kpis, ingresos y cobros por mes, por método de pago),
                       CarteraAbierta (la antigüedad de la cartera; su
                       `saldosAbiertosSql()` es la única definición de cartera),
+                      ListadoDeNotas (el listado de notas de crédito por estado y su CSV, de la misma consulta),
                       CobranzaRepository (esa cartera por cliente),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento),
                       HistorialDeTasasRepository (el historial de las tasas de cambio) y
-                      AnonimizacionRepository (anonimizar a un cliente y deshacerlo; la auditoría de lo
+                      AnonimizacionRepository (anonimizar a un cliente y anotarlo; la auditoría de lo
                       que se le cargó la saca y la devuelve AuditoriaAnonimizada),
+                      RestauracionDeCliente (deshacerlo dentro del plazo) y PurgaDeAnonimizados
+                      (borrar los originales vencidos y contarlos),
                       FunnelRepository (conversión por etapa, canal, país, género y edad;
                       sus ingresos por canal y sus cohortes los calculan IngresosPorCanal y
                       CohortesDeConversion, que él expone) y
@@ -760,8 +763,7 @@ src/
                         simultaneas), testeado
   Repositories/NotaCreditoRepository.php  devoluciones emitidas al anular
                         una boleta ya cobrada, y su total por rango/mes en
-                        USD para netear los cobros de los reportes; el listado
-                        por estado (pendientes/devueltas), el registro de la
+                        USD para netear los cobros de los reportes; el registro de la
                         devolución (un UPDATE que solo pasa si seguía pendiente,
                         como la anulación) y lo que falta devolver
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
@@ -853,6 +855,8 @@ src/
                         filtro de fechas: una sola lista de periodos, y lo que
                         se pidio por URL y no se pudo respetar (un periodo que
                         no existe, un rango al reves) se avisa, testeado
+  Consulta/RangosDeFechas.php     la aritmética de esos periodos: el rango de los últimos N meses,
+                        restar meses sin desbordar el día, el rango anterior y el del año anterior
 datos/
   estaticos/            (no cambia sola: va con el código y con git)
     datos-de-ejemplo.php  nombres, ciudades, idiomas y pesos que sortea bin/recrear_con_datos_de_ejemplo.php

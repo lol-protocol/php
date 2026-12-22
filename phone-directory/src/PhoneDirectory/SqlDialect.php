@@ -14,37 +14,13 @@ use PhoneDirectory\Exception\DatabaseException;
  */
 final class SqlDialect
 {
-    private const TYPES = [
-        'sqlite' => [
-            'id' => 'INTEGER PRIMARY KEY AUTOINCREMENT',
-            'datetime' => 'DATETIME',
-        ],
-        'mysql' => [
-            'id' => 'INT AUTO_INCREMENT PRIMARY KEY',
-            // TIMESTAMP only spans 1970-2038; historical directories go back to the 1870s.
-            'datetime' => 'DATETIME',
-        ],
-        'pgsql' => [
-            'id' => 'SERIAL PRIMARY KEY',
-            'datetime' => 'TIMESTAMP',
-        ],
-    ];
-
-    private const COMMON_TYPES = [
-        // MySQL cannot index TEXT without a prefix length, so indexed text columns are VARCHAR.
-        'string' => 'VARCHAR(255)',
-        'text' => 'TEXT',
-        'int' => 'INTEGER',
-        'country' => 'VARCHAR(2)',
-    ];
-
     private \PDO $pdo;
     private string $driver;
 
     public function __construct(\PDO $pdo)
     {
         $driver = $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME);
-        if (!isset(self::TYPES[$driver])) {
+        if (!ColumnTypes::supports($driver)) {
             throw new \InvalidArgumentException("Unsupported database driver: {$driver}");
         }
 
@@ -117,19 +93,21 @@ final class SqlDialect
     private function columnDefinition(array $spec): string
     {
         [$type, $modifiers] = $spec + [1 => ''];
-        $sqlType = self::TYPES[$this->driver][$type] ?? self::COMMON_TYPES[$type]
-            ?? throw new \InvalidArgumentException("Unknown column type: {$type}");
 
-        return trim("{$sqlType} {$modifiers}");
+        return trim(ColumnTypes::sql($this->driver, $type) . " {$modifiers}");
     }
 
     /** @return list<string> */
     private function existingColumns(string $table): array
     {
-        $stmt = $this->pdo->query("SELECT * FROM {$table} LIMIT 0");
+        $stmt = $this->pdo->query("SELECT * FROM {$table} LIMIT 0")
+            ?: throw new \RuntimeException("Could not read the columns of {$table}");
         $columns = [];
         for ($i = 0; $i < $stmt->columnCount(); $i++) {
-            $columns[] = strtolower($stmt->getColumnMeta($i)['name']);
+            $meta = $stmt->getColumnMeta($i);
+            if ($meta !== false) {
+                $columns[] = strtolower($meta['name']);
+            }
         }
 
         return $columns;

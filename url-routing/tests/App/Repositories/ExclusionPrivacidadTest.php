@@ -6,11 +6,9 @@ namespace Tests\App\Repositories;
 
 use App\Repositories\Genealogy\PersonaRepository;
 use App\Repositories\Genealogy\SitemapRepository;
-use App\Support\Datos\Database;
 use App\Support\Privacidad;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
-use Tests\Support\TestDatabases;
+use Tests\Support\PruebaDeExclusionPrivacidad;
 
 /**
  * Una persona con una exclusión ACTIVA se oculta como cualquier otra oculta (mismo disfraz, y sigue en el árbol por
@@ -19,45 +17,8 @@ use Tests\Support\TestDatabases;
  * Todas nacieron en 1850 y no están en ninguna colección: sin exclusión son visibles, así que lo que las
  * oculta aquí es solo la exclusión.
  */
-class ExclusionPrivacidadTest extends TestCase
+final class ExclusionPrivacidadTest extends PruebaDeExclusionPrivacidad
 {
-    private const PADRE = 1_000_000_001;
-    private const HIJA = 1_000_000_002;
-    private const SIN_EXCLUSION = 1_000_000_003;
-
-    public static function drivers(): array
-    {
-        return TestDatabases::drivers();
-    }
-
-    private static function hoy(): \DateTimeImmutable
-    {
-        return new \DateTimeImmutable('2026-10-09');
-    }
-
-    private function catalogo(string $driver): Database
-    {
-        $db = TestDatabases::fresh($driver, 'genealogy');
-        foreach ([self::PADRE => 'Padre', self::HIJA => 'Hija', self::SIN_EXCLUSION => 'Libre'] as $id => $nombre) {
-            $db->execute('INSERT INTO personas (id, nombres, apellidos, padre_id) VALUES (?, ?, ?, ?)', [$id, $nombre, 'Excluible', $id === self::HIJA ? self::PADRE : null]);
-            $db->execute("INSERT INTO sucesos (id, tipo, fecha) VALUES (?, 'nacimiento', '1850-05-05')", [$id - 900_000_000]);
-            $db->execute("INSERT INTO suceso_participantes (suceso_id, persona_id, rol) VALUES (?, ?, 'principal')", [$id - 900_000_000, $id]);
-        }
-
-        return $db;
-    }
-
-    private function excluir(Database $db, int $persona, string $estado = 'activa'): void
-    {
-        $prueba = in_array($estado, ['activa', 'revocada'], true) ? 'Cédula vista.' : null;
-        $razon = $estado === 'rechazada' ? 'otra' : null;
-        $db->execute(
-            'INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)'
-            . " VALUES (?, ?, 'persona', 'otro', ?, ?, ?, '2026-01-10 10:00:00', '2026-01-10 10:00:00')",
-            ["e-{$persona}-{$estado}", $persona, $prueba, $razon, $estado]
-        );
-    }
-
     #[DataProvider('drivers')]
     public function testUnaExcluidaActivaSeEnmascaraComoCualquierOcultaYConservaSuLugarEnElArbol(string $driver): void
     {
@@ -131,48 +92,5 @@ class ExclusionPrivacidadTest extends TestCase
 
         $this->assertNotNull($repo->find(self::PADRE));
         $this->assertNull($repo->find(1_999_999_999));
-    }
-
-    #[DataProvider('drivers')]
-    public function testLaBaseRechazaLoQueElEsquemaProhibe(string $driver): void
-    {
-        $db = $this->catalogo($driver);
-        $insertar = static fn(string $persona, string $motivo, ?string $prueba, ?string $razon, string $estado): int => $db->execute(
-            'INSERT INTO exclusion (id, persona_id, solicitante, motivo, prueba, razon, estado, creada_en, cambiada_en)'
-            . " VALUES ('x', {$persona}, 'persona', ?, ?, ?, ?, '2026-01-10 10:00:00', '2026-01-10 10:00:00')",
-            [$motivo, $prueba, $razon, $estado]
-        );
-
-        // Cada rechazo, con su control positivo: la misma fila corregida solo en lo que se prueba, entra.
-        $casos = [
-            'una activa sin prueba' => [['1', 'otro', null, null, 'activa'], ['1', 'otro', 'prueba', null, 'activa']],
-            'un motivo de texto libre' => [['1', 'es judío', null, null, 'pendiente'], ['1', 'seguridad', null, null, 'pendiente']],
-            'una razón de texto libre' => [['1', 'otro', null, 'No es de esa religión', 'rechazada'], ['1', 'otro', null, 'duplicada', 'rechazada']],
-            'una rechazada con prueba' => [['1', 'otro', 'prueba', 'otra', 'rechazada'], ['1', 'otro', null, 'otra', 'rechazada']],
-            'una pendiente con razón' => [['1', 'otro', null, 'otra', 'pendiente'], ['1', 'otro', null, null, 'pendiente']],
-            'una persona que no es positiva' => [['0', 'otro', null, null, 'pendiente'], ['1', 'otro', null, null, 'pendiente']],
-        ];
-        foreach ($casos as $caso => [$malo, $bueno]) {
-            try {
-                $insertar(...$malo);
-                $this->fail("{$caso}: la base la aceptó");
-            } catch (\PDOException) {
-                // esperado
-            }
-            $insertar(...$bueno);
-            $this->assertSame(1, (int)$db->fetchValue("SELECT COUNT(*) FROM exclusion WHERE id = 'x'"), "{$caso}: con el control positivo entra");
-            $db->execute("DELETE FROM exclusion WHERE id = 'x'");
-        }
-    }
-
-    public function testLaExpresionDeExcluidaSoloMiraElEstadoActivaYRechazaAliasInvalidos(): void
-    {
-        $sql = Privacidad::sqlExcluida('x');
-
-        $this->assertSame("EXISTS (SELECT 1 FROM exclusion x_ex WHERE x_ex.persona_id = x.id AND x_ex.estado = 'activa')", $sql);
-        $this->assertStringNotContainsString('motivo', $sql);
-        $this->assertStringNotContainsString('prueba', $sql);
-        $this->expectException(\InvalidArgumentException::class);
-        Privacidad::sqlExcluida('x; DROP TABLE personas');
     }
 }

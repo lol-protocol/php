@@ -11,6 +11,7 @@ import revision
 from cercania import texto_completa
 from construccion_exportes import entradas_del_manifiesto, exportes_de_maquina
 from constantes import CONCEPTOS, IDIOMAS
+from md import codigos_de
 from paginas import indice_idiomas, pagina_idioma, referencias_md, tabla_readme
 from validadores import hex_cotidiano_de_concepto, hex_de_concepto
 
@@ -75,7 +76,7 @@ def archivos_generados(rutas, leidos, datos, revisable, huellas_actuales, versio
         carpeta_exportes / "colores.jsonl": maquina["jsonl"],
         carpeta_exportes / "gazetteer.tsv": maquina["tsv"],
         carpeta_exportes / "lexico-ud.tsv": maquina["lexico_ud"],
-        carpeta_exportes / "manifiesto.json": manifiesto.manifiesto(version, [c for c, _ in IDIOMAS], entradas, exportados),
+        carpeta_exportes / "manifiesto.json": manifiesto.manifiesto(version, codigos_de(IDIOMAS), entradas, exportados),
     }
     for codigo, texto in maquina["patrones"].items():
         generados[carpeta_exportes / "spacy" / f"{codigo}.jsonl"] = texto

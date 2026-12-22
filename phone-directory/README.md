@@ -495,7 +495,7 @@ Las columnas `raw_name`/`surname_soundex`/`full_name_folded`/`deceased_year` (y 
 ./vendor/bin/phpunit
 ```
 
-Las pruebas cruzadas contra MySQL/MariaDB y PostgreSQL (`CrossDatabaseTest`) se saltan si no hay servidor configurado; para incluirlas:
+Las pruebas cruzadas contra MySQL/MariaDB y PostgreSQL (`CrossDatabase*Test`) se saltan si no hay servidor configurado; para incluirlas:
 
 ```bash
 PHONEDIR_PGSQL_DSN="pgsql:host=127.0.0.1;dbname=phonedir_test;user=postgres" \
@@ -504,7 +504,7 @@ PHONEDIR_MYSQL_USER=usuario PHONEDIR_MYSQL_PASSWORD=contraseña \
 ./vendor/bin/phpunit
 ```
 
-El análisis estático (PHPStan, nivel 6; configuración en `phpstan.neon.dist`) también lo corre la CI, en PHP 8.1 a 8.4:
+El análisis estático (PHPStan, nivel 8; configuración en `phpstan.neon.dist`) también lo corre la CI, en PHP 8.1 a 8.4:
 
 ```bash
 phpstan analyse

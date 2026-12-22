@@ -17,13 +17,13 @@ final class TextFolding
      */
     public static function fold(string $text): string
     {
-        if (!mb_check_encoding($text, 'UTF-8')) {
+        if (!Utf8::valid($text)) {
             throw new InvalidEncodingException('Invalid UTF-8 encoding in text');
         }
 
         $folded = AccentFolding::fold(mb_strtolower($text, 'UTF-8'));
 
-        if (!mb_check_encoding($folded, 'UTF-8')) {
+        if (!Utf8::valid($folded)) {
             throw new InvalidEncodingException('Invalid UTF-8 encoding in text after accent folding');
         }
 

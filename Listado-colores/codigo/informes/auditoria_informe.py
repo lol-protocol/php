@@ -1,6 +1,6 @@
 """El informe auditoria-nombres.md con los nombres sospechosos de la lista completa."""
 import unicodedata
-from md import celda
+from md import celda, exportables
 from auditoria_analisis import COMPROBACIONES, DEFECTOS, EJEMPLOS, MAXIMO_LISTA, analizar
 
 
@@ -79,5 +79,4 @@ def informe(completa):
     return "\n".join(partes)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/csv.php';
 require_once __DIR__ . '/html-to-text/Input.php';
 require_once __DIR__ . '/html-to-text/Document.php';
 require_once __DIR__ . '/html-to-text/Blocks.php';

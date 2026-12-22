@@ -126,6 +126,12 @@ $fallecido = static fn (string $nombre, string $nac, ?string $lugar = null): arr
     'red' => 'x', 'url' => 'u-' . $nombre, 'nombre' => $nombre, 'nacimiento' => $nac, 'muerte' => '1920',
     'lugar_nacimiento' => $lugar, 'posiblemente_vivo' => false,
 ];
+$compuesto = 'José Núñez Pérez';
+$descompuesto = \Normalizer::normalize($compuesto, \Normalizer::FORM_D);
+igual('cruce: el mismo nombre compuesto y en NFD (tilde suelta) se cruza', [1, 1], [
+    count(Cruce::candidatos([$fallecido($compuesto, '1850')], [$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')])['candidatos']),
+    count(Cruce::candidatos([$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')], [$fallecido(is_string($descompuesto) ? $descompuesto : '', '1850')])['candidatos']),
+]);
 igual('cruce: «María de la Cruz» no es «José de la Cruz»', 0,
     count(Cruce::candidatos([$fallecido('María de la Cruz', '1850')], [$fallecido('José de la Cruz', '1850')])['candidatos']));
 igual('cruce: «María de la Cruz Soto» sí es «Maria Cruz Soto»', 1,
@@ -201,6 +207,11 @@ igual('sensibles: una biografía normal no marca nada', [], Sensibles::buscar('G
 igual('sensibles: salud y religión, con tilde y mayúscula', ['salud', 'religión'], Sensibles::buscar('Tengo CÁNCER y soy testigo de Jehová'));
 igual('sensibles: política y origen étnico', ['política o sindical', 'origen étnico'], Sensibles::buscar('Militante del partido comunista, mapuche'));
 igual('sensibles: palabras ambiguas no dan falsas alarmas', [], Sensibles::buscar('Barrio Iglesia Vieja, Roma, Italia'));
+// Texto en forma NFD (la tilde como carácter aparte): debe marcar igual que el mismo texto compuesto.
+foreach (['Tengo cáncer' => ['salud'], 'Soy católica' => ['religión'], 'Témoin de Jéhovah' => ['religión'], 'Diagnóstico médico' => ['salud'], 'lésbica' => ['vida sexual']] as $frase => $categorias) {
+    $descompuesta = \Normalizer::normalize($frase, \Normalizer::FORM_D);
+    igual("sensibles: «{$frase}» en NFD marca igual", [$categorias, $categorias], [Sensibles::buscar($frase), Sensibles::buscar(is_string($descompuesta) ? $descompuesta : '')]);
+}
 igual('sensibles: una raíz no marca a media palabra', [], Sensibles::buscar('Mi profesión es la tecnología'));
 // El reparto que documenta el README: filtro normal (de un tercero), modo biografía (de uno mismo, spa y eng)
 // y Sensibles (lo que lo anterior no ve), sin repetir la misma categoría.

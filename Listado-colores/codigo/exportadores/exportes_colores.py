@@ -1,5 +1,5 @@
 """El gazetteer de colores (forma, idioma, concepto y hex), en filas y como TSV."""
-from md import orden_idiomas, tsv
+from md import exportables, orden_idiomas, tsv
 from normalizacion import normalizar
 
 
@@ -48,5 +48,4 @@ def gazetteer_tsv(d, filas=None):
     return tsv(COLUMNAS_GAZETTEER, filas_gazetteer(d) if filas is None else filas)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

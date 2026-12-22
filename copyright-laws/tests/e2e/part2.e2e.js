@@ -2,26 +2,26 @@ import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
-import { focused, newPage, shownCount } from "./browser.js";
+import { focused, newPage, shownCount, settle } from "./browser.js";
 import { app, skip, rows, N, J, PTYPES, url } from "./env.js";
 
 after(() => app.close());
 
 test("state is restored from the URL and junk parameters are ignored", { skip }, async () => {
   const { page, summary } = await newPage(app.browser);
-  await page.goto(url("treaty=Berne,WCT&term=life-70&region=europe&in=name&q=ger"), { waitUntil: "networkidle" });
+  await settle(page, url("treaty=Berne,WCT&term=life-70&region=europe&in=name&q=ger"));
   assert.equal(await page.locator('input[name="treaty"]:checked').count(), 2);
   assert.equal(await page.inputValue("#scope"), "name");
   assert.equal(await page.inputValue("#q"), "ger");
   assert.ok(!(await summary()).startsWith(`${N} of`));
-  await page.goto(url("treaty=Bogus&term=life-9&region=mars"), { waitUntil: "networkidle" });
+  await settle(page, url("treaty=Bogus&term=life-9&region=mars"));
   assert.ok((await summary()).startsWith(`${N} of ${N}`), await summary());
   await page.context().close();
 });
 
 test("comparison, focus return and export of the filtered rows", { skip }, async () => {
   const { page, summary } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.locator('#lawsTableBody input[type="checkbox"]').nth(1).check();
   await page.locator('#lawsTableBody input[type="checkbox"]').nth(2).check();
   await page.click("#compareBtn");
@@ -50,7 +50,7 @@ test("comparison, focus return and export of the filtered rows", { skip }, async
 
 test("chips and the country card keep keyboard focus", { skip }, async () => {
   const { page } = await newPage(app.browser);
-  await page.goto(url("region=europe&term=life-70"), { waitUntil: "networkidle" });
+  await settle(page, url("region=europe&term=life-70"));
   await page.locator('#chips [data-chip="0"]').focus();
   await page.keyboard.press("Enter");
   assert.equal(await focused(page), "BUTTON[chip 0]");
@@ -66,7 +66,7 @@ test("chips and the country card keep keyboard focus", { skip }, async () => {
 
 test("languages: Portuguese plurals and German labels", { skip }, async () => {
   const { page, summary, problems } = await newPage(app.browser);
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   await page.selectOption("#languageSelect", "por");
   await page.waitForTimeout(150);
   assert.equal(await page.locator(".viz-title").textContent(), "Leis por prazo de proteção");
@@ -82,7 +82,7 @@ test("languages: Portuguese plurals and German labels", { skip }, async () => {
 
 test("on small screens secondary columns give way and the treaties column stays", { skip }, async () => {
   const { page } = await newPage(app.browser, { viewport: { width: 600, height: 900 } });
-  await page.goto(url(), { waitUntil: "networkidle" });
+  await settle(page, url());
   const headers = await page.locator("#lawsTable thead th").evaluateAll((ths) =>
     ths.filter((th) => getComputedStyle(th).display !== "none").map((th) => th.textContent.trim())
   );

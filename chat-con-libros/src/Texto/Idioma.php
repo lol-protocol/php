@@ -25,6 +25,9 @@ final class Idioma
     public const PREDETERMINADO = 'es';
 
     /** Orden en que se prueban los idiomas al detectar; el primero gana los empates. */
+    /** Cuántas formas escritas se recuerdan como máximo (un libro tiene unas decenas de miles distintas). */
+    private const MAX_NORMALIZADAS = 200000;
+
     public const CODIGOS = ['es', 'en', 'fr', 'pt', 'it', 'de', 'ru', 'zh', 'ja'];
 
     /** @var array<string,self> */
@@ -32,6 +35,12 @@ final class Idioma
 
     /** @var array<string,true> */
     private array $vacias = [];
+
+    /** @var array<string,string> forma escrita → normalizada (ver formas) */
+    private array $normalizadas = [];
+
+    /** @var array<string,string> palabra normalizada → su raíz (ver raiz) */
+    private array $raices = [];
 
     /** Cómo se saca la raíz de una palabra (no se usa en chino ni japonés). */
     private Raiz $raiz;
@@ -137,10 +146,14 @@ final class Idioma
      */
     public function formas(string $s): array
     {
+        // Las palabras se repiten mucho: cada forma escrita se normaliza una sola vez (con tope, por si llega texto de todo tipo).
+        if (count($this->normalizadas) > self::MAX_NORMALIZADAS || count($this->raices) > self::MAX_NORMALIZADAS) {
+            $this->normalizadas = $this->raices = [];
+        }
         preg_match_all('/[\p{L}\p{M}\p{N}]+/u', mb_strtolower($s, 'UTF-8'), $m);
         $formas = [];
         foreach ($m[0] as $escrita) {
-            $corrida = $this->normalizar($escrita);
+            $corrida = $this->normalizadas[$escrita] ??= $this->normalizar($escrita);
             if ($this->escritura === 'cjk') {
                 foreach (Cjk::partirPorEscritura($corrida) as [$esCjk, $trozo]) {
                     if ($esCjk) {
@@ -175,7 +188,7 @@ final class Idioma
      */
     public function raiz(string $palabra): string
     {
-        return $this->escritura === 'cjk' ? $palabra : $this->raiz->de($palabra);
+        return $this->escritura === 'cjk' ? $palabra : ($this->raices[$palabra] ??= $this->raiz->de($palabra));
     }
 
     // ---- preguntas y respuestas ---------------------------------------------------------------

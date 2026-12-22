@@ -1,5 +1,6 @@
 """El informe cobertura.md: la cobertura de cada idioma."""
 from cobertura_datos import ORIGEN_IA, colisiones_nombres, huecos_lexico, lemas_compartidos, propuestas_ia
+from md import codigos_de, exportables
 
 
 
@@ -14,7 +15,7 @@ def informe(idiomas, anotada, lexico, categorias, conceptos, hex_concepto):
     colisiones = colisiones_nombres(idiomas, anotada)
     compartidos = lemas_compartidos(idiomas, lexico, hex_concepto)
     propuestas = propuestas_ia(lexico)
-    con_categorias = sorted({f["idioma"] for f in categorias}, key=[c for c, _ in idiomas].index)
+    con_categorias = sorted({f["idioma"] for f in categorias}, key=codigos_de(idiomas).index)
     sin_categorias = [c for c, _ in idiomas if c not in con_categorias]
     partes = [
         "# Cobertura y ambigüedades de los datos",
@@ -84,5 +85,4 @@ def informe(idiomas, anotada, lexico, categorias, conceptos, hex_concepto):
     return "\n".join(partes)
 
 
-# Lo que reexporta la fachada con `import *`: lo definido aquí, no lo importado.
-__all__ = [n for n, v in list(globals().items()) if not n.startswith("_") and (n.isupper() or getattr(v, "__module__", None) == __name__)]
+__all__ = exportables(globals(), __name__)  # lo definido aquí, no lo importado

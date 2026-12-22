@@ -3,7 +3,6 @@
 namespace PhoneDirectory\Database;
 
 use PhoneDirectory\DatabaseConstants;
-use PhoneDirectory\Exception\DatabaseException;
 use PhoneDirectory\Privacy;
 
 /**
@@ -16,7 +15,12 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
     /** @use PagedQueries<TEntity> */
     use PagedQueries;
     use ColumnBackfill;
+    /** @use SearchCriteria<TEntity> */
     use SearchCriteria;
+    /** @use RowQueries<TEntity> */
+    use RowQueries;
+    use BatchInserts;
+    use EvidenceMarks;
 
     /** Longest evidence text for a mark (a death, a publishable business): where it is, not a copy of it. */
     protected const MAX_EVIDENCE_LENGTH = 1000;
@@ -38,6 +42,14 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         return $this->privacy;
     }
 
+    /**
+     * The entities matching $where that this reader may see; with $limit, one page of them.
+     *
+     * @param SqlParams $params
+     * @return list<TEntity>
+     */
+    abstract protected function queryShown(string $where, array $params, string $orderBy, ?int $limit = null, int $offset = 0): array;
+
     /** @return list<TEntity> */
     abstract public function getAll(?int $limit = null, int $offset = 0): array;
 
@@ -55,57 +67,6 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
         return $this->clearTable();
     }
 
-    /** @throws \LogicException If this database was opened for visitors */
-    protected function requireOwner(string $action): void
-    {
-        if ($this->privacy->hidesLiving()) {
-            throw new \LogicException("A database opened for visitors cannot {$action}: open it with Privacy::forOwner()");
-        }
-    }
-
-    /**
-     * The evidence of a mark, trimmed.
-     *
-     * @throws \InvalidArgumentException If it is empty (with $whenEmpty as the message) or too long
-     */
-    protected function checkedEvidence(string $evidence, string $whenEmpty): string
-    {
-        $evidence = trim($evidence);
-        if ($evidence === '') {
-            throw new \InvalidArgumentException($whenEmpty);
-        }
-        if (mb_strlen($evidence) > self::MAX_EVIDENCE_LENGTH) {
-            throw new \InvalidArgumentException('The evidence is longer than ' . self::MAX_EVIDENCE_LENGTH . ' characters: say where it is, do not copy it');
-        }
-
-        return $evidence;
-    }
-
-    /**
-     * Sets columns of one row, and updated_at. $set maps column => parameter value (null writes NULL).
-     *
-     * @param array<string, string|int|null> $set
-     * @return bool false when there is no such row
-     */
-    protected function updateColumns(int $id, array $set): bool
-    {
-        if ($this->findOneById($id) === null) {
-            return false;
-        }
-
-        $assignments = [];
-        $params = [':id' => $id];
-        foreach ($set as $column => $value) {
-            $assignments[] = "{$column} = :{$column}";
-            $params[":{$column}"] = $value;
-        }
-
-        $stmt = $this->pdo->prepare('UPDATE ' . $this->getTableName() . ' SET ' . implode(', ', $assignments) . ', updated_at = CURRENT_TIMESTAMP WHERE id = :id');
-        $stmt->execute($params);
-
-        return true;
-    }
-
     abstract protected function getTableName(): string;
 
     /**
@@ -120,12 +81,10 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
 
     public function createTable(): void
     {
-        $this->ensureConnection();
-
         [$baseColumns, $addedColumns, $indexedColumns] = $this->tableColumns();
-        $this->dialect->ensureTable($this->getTableName(), $baseColumns, $addedColumns, $indexedColumns);
+        $this->dialect()->ensureTable($this->getTableName(), $baseColumns, $addedColumns, $indexedColumns);
 
-        $this->pdo->exec(sprintf(DatabaseConstants::MIGRATION_NULL_COUNTRY_CODE, $this->getTableName(), $this->getDefaultCountryCode()));
+        $this->connection()->exec(sprintf(DatabaseConstants::MIGRATION_NULL_COUNTRY_CODE, $this->getTableName(), $this->getDefaultCountryCode()));
         $this->backfillColumns();
     }
 
@@ -134,138 +93,6 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
      * @return TEntity
      */
     abstract protected function rowToEntity(array $row);
-
-    protected function ensureConnection(): void
-    {
-        if (!$this->isConnected()) {
-            $this->connect();
-        }
-    }
-
-    /**
-     * Insert entities in a single transaction, preparing the statement once and reusing it for
-     * every row instead of re-preparing per row. $typeGuard skips entities of the wrong type so
-     * the returned count reflects rows actually inserted, not loop iterations.
-     *
-     * @param array<mixed> $entities
-     */
-    protected function insertManyWithTransaction(array $entities, string $sql, callable $typeGuard, callable $paramMapperFn): int
-    {
-        $this->ensureConnection();
-
-        $count = 0;
-        $stmt = $this->pdo->prepare($sql);
-        $this->pdo->beginTransaction();
-
-        try {
-            foreach ($entities as $entity) {
-                if (!$typeGuard($entity)) {
-                    continue;
-                }
-                $stmt->execute($paramMapperFn($entity));
-                $count++;
-            }
-            $this->pdo->commit();
-        } catch (\Throwable $e) {
-            try {
-                $this->pdo->rollBack();
-            } catch (\Throwable $rollbackError) {
-                // Log but do not suppress original error
-            }
-            throw new DatabaseException(sprintf(DatabaseConstants::ERROR_BATCH_INSERT_FAILED, $e->getMessage()), 0, $e);
-        }
-
-        return $count;
-    }
-
-    /** @return Row|null */
-    protected function findOneById(int $id): ?array
-    {
-        $this->ensureConnection();
-
-        $sql = sprintf(DatabaseConstants::QUERY_LIMIT_ONE_BY_ID, $this->getTableName());
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([':id' => $id]);
-
-        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
-    }
-
-    /** @return Row|null */
-    protected function findOneByPhone(string $phone): ?array
-    {
-        $this->ensureConnection();
-
-        $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE phone_number = :phone LIMIT 1';
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([':phone' => $phone]);
-
-        return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
-    }
-
-    /**
-     * @param SqlParams $params
-     * @return list<TEntity>
-     */
-    protected function findMany(string $condition, array $params, string $orderBy = 'id'): array
-    {
-        $this->ensureConnection();
-
-        $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE ' . $condition . ' ORDER BY ' . $orderBy;
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute($params);
-
-        return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
-    }
-
-    /** @return list<TEntity> */
-    protected function getAllOrdered(string $orderBy = 'id'): array
-    {
-        $this->ensureConnection();
-
-        $sql = sprintf(DatabaseConstants::QUERY_GET_ALL, $this->getTableName(), $orderBy);
-        $stmt = $this->pdo->query($sql);
-
-        return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
-    }
-
-    protected function deleteById(int $id): bool
-    {
-        $this->ensureConnection();
-
-        $sql = sprintf(DatabaseConstants::QUERY_DELETE_BY_ID, $this->getTableName());
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([':id' => $id]);
-
-        return $stmt->rowCount() > 0;
-    }
-
-    protected function countAll(): int
-    {
-        $this->ensureConnection();
-
-        $sql = sprintf(DatabaseConstants::QUERY_COUNT, $this->getTableName());
-        $stmt = $this->pdo->query($sql);
-        $row = $stmt->fetch(\PDO::FETCH_ASSOC);
-
-        return (int) ($row['count'] ?? 0);
-    }
-
-    protected function clearTable(): bool
-    {
-        $this->ensureConnection();
-
-        $this->pdo->exec('DELETE FROM ' . $this->getTableName());
-        return true;
-    }
-
-    /** @param string|false $id What PDO::lastInsertId() returned; false, '' and '0' all mean "no id". */
-    protected function validateInsertId($id): int
-    {
-        if (!$id) {
-            throw new DatabaseException(DatabaseConstants::ERROR_NO_LAST_INSERT_ID);
-        }
-        return (int) $id;
-    }
 
     /** @param int $id */
     protected function validateEntityId($id): void

@@ -35,18 +35,20 @@ final class AjustesDeBusqueda
         public readonly bool $dosPasos = false,
         /** Si se premia que las palabras de la pregunta estén juntas en el pasaje (no en chino ni japonés). */
         public readonly bool $proximidad = false,
+        /** Si los pasajes se ordenan por BM25 en vez de por coseno (el umbral para callar sigue mirando el coseno). */
+        public readonly bool $bm25 = false,
     ) {
     }
 
     public static function parrafos(): self
     {
-        return new self();
+        return new self(bm25: true);
     }
 
     /** @param bool $cjk en chino y japonés un párrafo «corto» tiene menos caracteres que en una lengua con espacios */
     public static function largo(bool $cjk = false): self
     {
-        return new self(ventana: 3, solape: 1, corto: $cjk ? 50 : 150, titulo: true, dosPasos: true, proximidad: !$cjk);
+        return new self(ventana: 3, solape: 1, corto: $cjk ? 50 : 150, titulo: true, dosPasos: true, proximidad: !$cjk, bm25: true);
     }
 
     public static function paraLibro(Libro $libro): self

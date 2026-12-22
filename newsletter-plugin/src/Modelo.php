@@ -17,8 +17,8 @@ final class Modelo
      */
     public function tablasDelModelo(): array
     {
-        preg_match_all('/^- `([a-z_]+)\(/m', Markdown::seccion($this->docs->texto(Indice::D02), '3.'), $m);
-        return array_values(array_unique($m[1]));
+        $seccion = Markdown::seccion($this->docs->texto(Rutas::D02), '3.');
+        return array_values(array_unique(array_column(Markdown::coincidencias('/^- `([a-z_]+)\(/m', $seccion, 1), 0)));
     }
 
     /**
@@ -27,13 +27,7 @@ final class Modelo
      */
     public function tablasConPlazo(): array
     {
-        $nombres = [];
-        foreach (explode("\n", Markdown::seccion($this->docs->texto(Indice::D01), '10.')) as $linea) {
-            if (str_starts_with($linea, '| `')) {
-                array_push($nombres, ...Markdown::nombresDeTabla(Markdown::celdas($linea)[0]));
-            }
-        }
-        return array_values(array_unique($nombres));
+        return Tabla::nombres(implode(' ', Tabla::primerasCeldasConCodigo(Markdown::seccion($this->docs->texto(Rutas::D01), '10.'))));
     }
 
     /**
@@ -42,6 +36,6 @@ final class Modelo
      */
     public function tablasEnRegistro(): array
     {
-        return Markdown::nombresDeTabla(Markdown::seccion($this->docs->texto(Indice::D06), '1.'));
+        return Tabla::nombres(Markdown::seccion($this->docs->texto(Rutas::D06), '1.'));
     }
 }
