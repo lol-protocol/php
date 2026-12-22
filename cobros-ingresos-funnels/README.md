@@ -696,7 +696,7 @@ las tres suites, contra un Postgres 16, en PHP 8.3 (el mínimo), 8.4 y 8.5.
 public/            front controller (index.php) + CSS
 src/
   Controllers/       un controlador por sección (dashboard, boletas —la pantalla
-                      «Cobros e ingresos», `?page=cobros`—, cobranza, flujo de caja, pagos,
+                      «Cobros e ingresos», `?page=cobros`— y sus correcciones —editar, anular—, cobranza, flujo de caja, pagos,
                       notas de crédito, funnel, cohortes, clientes y sus correcciones —anonimizar, rango de edad—, tasas de cambio, auditoria). Todas las páginas son públicas, no hay
                       login (ver `_Garbage/README.md`).
   Operaciones/        lo que un controlador hace bajo candado y en una transacción:
