@@ -76,7 +76,7 @@ corriendo contra el script de su propio proyecto.
 No se pueden compartir, pero sí vigilar: `comprobar-copias.js` falla en CI si una de esas copias (`app/lib/chart.js`,
 `filters.js`, `util.js`, `view.js`, las hojas `app/styles/base.css`, `comparison.css` y `search.css`,
 `api/routes.php` (el despacho de acciones de la API; los nombres salen de `BUNDLE_KEY` y `UNIT` de cada `api.php`),
-`tests/fixtures/law-page.html`, `tests/fixtures/router.php`, `tests/fixtures/links-router.php`, `tests/e2e/browser.js`, los envoltorios de pruebas que son idénticos y `scripts/verify.js`) deja de ser igual en los dos módulos.
+`tests/fixtures/law-page.html`, `tests/fixtures/router.php`, `tests/fixtures/links-router.php`, `tests/e2e/browser.js`, `tests/e2e/page-helpers.js`, los envoltorios de pruebas que son idénticos y `scripts/verify.js`) deja de ser igual en los dos módulos.
 
 ## Sitios que rechazan a los runners
 
