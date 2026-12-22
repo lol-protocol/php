@@ -42,3 +42,9 @@ Todo es de la carpeta `interruptores/`.
 - ✅ `pruebas/` · `ejecutar.php` y `panel.php` cargan un archivo por tema (`pruebas/casos/`, `pruebas/panel/`). Mismas 172 y 50 pruebas.
 - ➖ Sin cambios de comportamiento: `FUNCIONES.md` sale idéntico y los cinco consumidores (sistema-nuevo, citas-pos, marketing, marcalibros app, portadas-svg) pasan con el código nuevo.
 - 🧪 172 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
+
+## 🖥️ Ayudas para los scripts de `bin/`
+- ✅ `src/Consola.php` (nuevo, 23 líneas) · `Consola::uso()` y `Consola::fallar()` reemplazan los 8 bloques `fwrite(STDERR…)` + `exit` de `bin/estado.php`, `registro.php`, `usuarios.php` y `programados.php`.
+- ✅ `bin/registro.php` · seguía resolviendo `INTERRUPTORES_VAR` a mano: ahora usa `Archivos::carpetaVar()` (se había escapado del cambio anterior).
+- ✅ `bin/estado.php` · usa `Archivos::json()` en vez de repetir las banderas de `json_encode`; los demás scripts importan `Archivos` en vez de escribir el nombre completo.
+- 🧪 172 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.
