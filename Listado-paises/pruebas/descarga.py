@@ -1,4 +1,6 @@
 """Pruebas de la descarga de fuentes (listado/descarga/): bajar, SHA-256 y comparación con el manifiesto."""
+import http.server
+import threading
 import unittest
 from unittest import mock
 
@@ -39,3 +41,38 @@ class Descarga(unittest.TestCase):
             with self.assertRaises(SystemExit) as error:
                 manifiesto.comprobar({"uno.txt": "0" * 64})
         self.assertIn("uno.txt", str(error.exception))
+
+
+class _Respuesta(http.server.BaseHTTPRequestHandler):
+    """Un servidor mínimo que responde siempre con el código de la clase."""
+    codigo = 404
+    pedidos = 0
+
+    def do_GET(self):
+        type(self).pedidos += 1
+        self.send_response(type(self).codigo)
+        self.end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+class Reintentos(unittest.TestCase):
+    def _servidor(self, codigo):
+        manejador = type("M", (_Respuesta,), {"codigo": codigo, "pedidos": 0})
+        servidor = http.server.HTTPServer(("127.0.0.1", 0), manejador)
+        hilo = threading.Thread(target=servidor.serve_forever, daemon=True)
+        hilo.start()
+        self.addCleanup(servidor.server_close)
+        self.addCleanup(servidor.shutdown)
+        return manejador, f"http://127.0.0.1:{servidor.server_port}/x"
+
+    def test_un_404_no_se_reintenta_y_un_503_si(self):
+        carpeta = rutas_temporales(self).raiz
+        with mock.patch("listado.descarga.red.time.sleep") as dormir:
+            for codigo, pedidos in ((404, 1), (503, 3)):
+                manejador, url = self._servidor(codigo)
+                with self.assertRaises(SystemExit):
+                    bajar(url, carpeta / "a.txt", intentos=3)
+                self.assertEqual(manejador.pedidos, pedidos, codigo)
+        self.assertEqual(dormir.call_count, 2)  # solo los dos reintentos del 503
