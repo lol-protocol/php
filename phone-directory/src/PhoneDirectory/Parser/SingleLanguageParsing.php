@@ -12,13 +12,7 @@ trait SingleLanguageParsing
     /** @return list<PhoneDirectoryEntry> */
     public function parseFile(string $filePath): array
     {
-        if (!file_exists($filePath)) {
-            throw new \RuntimeException("File not found: {$filePath}");
-        }
-
-        if (!is_readable($filePath)) {
-            throw new \RuntimeException("File is not readable: {$filePath}");
-        }
+        LineReader::assertReadable($filePath);
 
         $this->entries = [];
         $this->parseErrors = [];
@@ -40,12 +34,7 @@ trait SingleLanguageParsing
     public function parseFileInBatches(string $filePath, int $batchSize = 1000): \Generator
     {
         self::assertBatchSize($batchSize);
-        if (!file_exists($filePath)) {
-            throw new \RuntimeException("File not found: {$filePath}");
-        }
-        if (!is_readable($filePath)) {
-            throw new \RuntimeException("File is not readable: {$filePath}");
-        }
+        LineReader::assertReadable($filePath);
 
         return self::inBatches($this->streamLines(LineReader::read($filePath)), $batchSize);
     }
