@@ -11,6 +11,21 @@ function esLangValido(string $lang): bool
     return preg_match('/^[a-z]{2,3}(-[A-Z][a-z]{3})?\z/', $lang) === 1;
 }
 
+/**
+ * El valor de lang= de un grupo de ejemplos.json (su campo «html»), ya comprobado.
+ *
+ * @param array<string, mixed> $grupoDeEjemplos
+ * @throws RuntimeException si no es un valor válido para lang
+ */
+function langDelGrupoDeEjemplos(array $grupoDeEjemplos): string
+{
+    $lang = (string) $grupoDeEjemplos['html'];
+    if (!esLangValido($lang)) {
+        throw new RuntimeException("datos/estaticos/ejemplos.json: «{$lang}» no es un valor válido para lang (por ejemplo es, o zh-Hans).");
+    }
+    return $lang;
+}
+
 /** Una escritura ISO 15924: cuatro letras, la primera en mayúscula (Hans, Latn). */
 function esEscrituraValida(mixed $escritura): bool
 {
