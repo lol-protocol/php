@@ -45,49 +45,25 @@ trait RecordStreaming
         $this->detectedLanguage = $language;
         $phoneRegex = PhonePattern::regexFor($language);
 
-        $buffer = [];
-        $bufferStart = 0;
-        $lineNumber = 0;
-
-        foreach ($lines as $line) {
-            $lineNumber++;
-            $trimmed = trim($line);
-
-            if ($trimmed === '' || preg_match('/^(?:[-=_*]\s*){2,}$/', $trimmed)) {
-                if (!empty($buffer)) {
-                    $this->processBuffer($buffer, $bufferStart, $language, $phoneRegex);
-                    $buffer = [];
-                    yield from $this->entriesSoFar();
-                }
-                continue;
+        $blocks = LineBlocks::split(
+            $lines,
+            static fn (string $line): bool => preg_match('/^(?:[-=_*]\s*){2,}$/', $line) === 1,
+            function (string $line) use ($language): ?array {
+                $single = $this->singleLineRecord($line, $language);
+                return $single === null ? null : [
+                    'name' => $single['name'], 'phone' => $single['phone'], 'street' => $single['street'],
+                    'type' => $this->businessTypes->ofName($single['name'], $language),
+                ];
             }
-
-            $single = $this->singleLineRecord($trimmed, $language);
-            if ($single !== null) {
-                if (!empty($buffer)) {
-                    $this->processBuffer($buffer, $bufferStart, $language, $phoneRegex);
-                    $buffer = [];
-                }
-                $this->finalizeEntry(
-                    ['name' => $single['name'], 'phone' => $single['phone'], 'street' => $single['street'], 'type' => $this->businessTypes->ofName($single['name'], $language)],
-                    $lineNumber,
-                    $language
-                );
-                yield from $this->entriesSoFar();
-                continue;
+        );
+        foreach ($blocks as $block) {
+            if (isset($block['single'])) {
+                $this->finalizeEntry($block['single'], $block['line'], $language);
+            } else {
+                $this->processBuffer($block['block'], $block['start'], $language, $phoneRegex);
             }
-
-            if ($buffer === []) {
-                $bufferStart = $lineNumber;
-            }
-            $buffer[] = $trimmed;
+            yield from $this->entriesSoFar();
         }
-
-        if (!empty($buffer)) {
-            $this->processBuffer($buffer, $bufferStart, $language, $phoneRegex);
-        }
-
-        yield from $this->entriesSoFar();
     }
 
     /**
