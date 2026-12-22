@@ -35,7 +35,7 @@ return [
                 $mal[] = sprintf('%s/%s/%d «%s»: tabla %.3f, navegador %.3f', $familia, $estilo, $peso, mb_substr($texto, 0, 30), $tabla, $navegador);
             }
         }
-        verdadero($mal === [], "la tabla se aleja del navegador:\n  " . implode("\n  ", $mal));
+        sinHallazgos($mal, 'la tabla se aleja del navegador');
     },
 
     'Anchos rechaza una cara que no está en la tabla y avisa de las letras que la fuente no tiene' => function (): void {
