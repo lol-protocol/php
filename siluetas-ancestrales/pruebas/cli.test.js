@@ -33,6 +33,10 @@ test('un argumento suelto falla, y un número negativo sí vale como valor', () 
 test('las opciones buenas siguen funcionando: SVG, familia, listados y ayuda', () => {
   assert.match(correr('--semilla', '3', '--compacto', '--vista', 'espalda', '--pose', 'infantil', '--edad', '8').stdout, /data-vista="espalda"/);
   assert.match(correr('--familia', '--generaciones', '2', '--detalle', 'minimo').stdout, /Árbol de ascendencia de 2 generaciones/);
+  const hoja = correr('--hoja', '--cantidad', '3', '--columnas', '3', '--region', 'roma', '--anio', '100');
+  assert.equal(hoja.status, 0, hoja.stderr);
+  assert.match(hoja.stdout, /Hoja de contacto de 3 siluetas/);
+  assert.match(correr('--hoja', '--cantidad', '99').stderr, /personas no válidas/);
   assert.match(correr('--listar', 'resumen').stdout, /^perfilesDeColor\t/);
   const ayuda = correr('--ayuda');
   assert.equal(ayuda.status, 0);
