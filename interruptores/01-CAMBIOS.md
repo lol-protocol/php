@@ -29,3 +29,8 @@ Todo es de la carpeta `interruptores/`.
 - ➕ `Interruptores::cambiar()` y `aplicar()` dejan de abrir y soltar el bloqueo a mano: corren dentro de `conBloqueo`, que lo suelta siempre.
 - ➕ `escribirAtomico` ya no imprime un aviso de PHP cuando no puede escribir: lanza la excepción.
 - 🧪 170 pruebas (6 nuevas para `Archivos`) con `umask` 022, 000 y 077; 50 del panel; PHPStan nivel 6 limpio; los consumidores (`marketing/`, `citas-pos/`, `sistema-nuevo/`) siguen igual.
+
+## 🧹 DRY: lectura de JSON y textos del registro
+- ✅ E1 · `src/Archivos.php` · `leerJson()` (si no hay archivo, `[]`; si está roto, lanza con su nombre) y `texto()` (sin caracteres de control y con largo máximo). `Interruptores`, `Programados` y `Usuarios` leían el JSON cada uno a su manera, y el mismo `preg_replace('/[[:cntrl:]]/')` estaba en tres sitios.
+- ➕ El mensaje de un estado roto pasa de «El estado está dañado» a «El archivo de estado está dañado», como los otros dos.
+- 🧪 172 pruebas (2 nuevas), 50 del panel, PHPStan nivel 6, `generar.php --comprobar`; `marketing/` y `sistema-nuevo/` siguen igual.

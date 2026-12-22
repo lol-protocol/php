@@ -345,7 +345,7 @@ final class Interruptores
     /** Añade un cambio al registro (el estado ya está bloqueado por cambiar()). */
     private function anotar(string $ref, bool $antes, bool $despues, string $quien, string $motivo = ''): void
     {
-        $quien = substr((string) preg_replace('/[[:cntrl:]]/', '', $quien), 0, 64);
+        $quien = Archivos::texto($quien, 64);
         $evento = [
             'ts' => gmdate('Y-m-d\TH:i:s\Z'),
             'quien' => $quien,
@@ -354,7 +354,7 @@ final class Interruptores
             'despues' => $despues,
         ];
         if ($motivo !== '') {
-            $evento['motivo'] = substr((string) preg_replace('/[[:cntrl:]]/', '', $motivo), 0, 80);
+            $evento['motivo'] = Archivos::texto($motivo, 80);
         }
         $this->registroCambios()->anotar($evento);
     }
@@ -565,14 +565,7 @@ final class Interruptores
     /** @return array<string, bool> */
     private function leerEstadoDelArchivo(): array
     {
-        if (!is_file($this->rutaEstado)) {
-            return [];
-        }
-        $crudo = (string) file_get_contents($this->rutaEstado);
-        $datos = json_decode($crudo, true);
-        if (!is_array($datos)) {
-            throw new \RuntimeException("El estado está dañado: {$this->rutaEstado}");
-        }
+        $datos = Archivos::leerJson($this->rutaEstado, 'estado');
         $validas = array_flip($this->todasLasRefs());
         $salida = [];
         foreach ($datos as $ref => $valor) {

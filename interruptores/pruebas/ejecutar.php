@@ -628,6 +628,12 @@ foreach (glob($dirArch . '/*') ?: [] as $archivo) {
 @rmdir($dirArch);
 @rmdir($tmp . '/archivos');
 
+comprobar('Archivos::texto quita los caracteres de control y corta al largo pedido', Archivos::texto("ana\n\x00bel", 64) === 'anabel' && Archivos::texto('abcdef', 3) === 'abc');
+file_put_contents($tmp . '/roto.json', '{no es json');
+comprobar('Archivos::leerJson: sin archivo da [], con JSON roto lanza y nombra el archivo',
+    Archivos::leerJson($tmp . '/no-hay.json', 'x') === [] && lanza(fn () => Archivos::leerJson($tmp . '/roto.json', 'cosas'), \RuntimeException::class));
+@unlink($tmp . '/roto.json');
+
 // Limpieza de la carpeta temporal.
 foreach (glob($tmp . '/*') ?: [] as $archivo) {
     @unlink($archivo);

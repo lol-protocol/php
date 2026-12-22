@@ -48,7 +48,7 @@ final class Programados
             throw new \InvalidArgumentException('No se programa con más de un año de adelanto.');
         }
         $id = bin2hex(random_bytes(4));
-        $quien = substr((string) preg_replace('/[[:cntrl:]]/', '', $quien), 0, 64);
+        $quien = Archivos::texto($quien, 64);
         $this->modificar(function (array $lista) use ($id, $cuando, $accion, $quien, $ahora): array {
             $pendientes = count(array_filter($lista, static fn (array $p): bool => $p['estado'] === 'pendiente'));
             if ($pendientes >= self::MAX_PENDIENTES) {
@@ -165,14 +165,7 @@ final class Programados
     /** @return list<array<string, mixed>> */
     private function leer(): array
     {
-        if (!is_file($this->ruta)) {
-            return [];
-        }
-        $datos = json_decode((string) file_get_contents($this->ruta), true);
-        if (!is_array($datos)) {
-            throw new \RuntimeException("El archivo de cambios programados está dañado: {$this->ruta}");
-        }
-        return array_values($datos);
+        return array_values(Archivos::leerJson($this->ruta, 'cambios programados'));
     }
 
     /** @param callable(list<array<string, mixed>>): list<array<string, mixed>> $cambio */

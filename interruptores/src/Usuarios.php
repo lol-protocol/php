@@ -257,14 +257,7 @@ final class Usuarios
     /** @return array<string, array<string, mixed>> */
     private function leer(): array
     {
-        if (!is_file($this->ruta)) {
-            return [];
-        }
-        $datos = json_decode((string) file_get_contents($this->ruta), true);
-        if (!is_array($datos)) {
-            throw new \RuntimeException("El archivo de usuarios está dañado: {$this->ruta}");
-        }
-        return $datos;
+        return Archivos::leerJson($this->ruta, 'usuarios');
     }
 
     /**
