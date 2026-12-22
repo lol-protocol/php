@@ -60,3 +60,19 @@ comprobar('buscar con k justo en el límite de los que tienen la palabra no agre
     array_column($indiceCeros->buscar(['luna'], 3), 'pasaje') === [2, 4, 0] && $indiceCeros->buscar(['luna'], 0) === []);
 comprobar('buscar con una palabra que ningún pasaje tiene da los primeros por orden, con puntaje 0',
     array_column($indiceCeros->buscar(['zzz'], 2), 'pasaje') === [0, 1] && $indiceCeros->buscar(['zzz'], 2)[0]['puntaje'] === 0.0);
+
+echo "Indice::buscar con pocos resultados pedidos da lo mismo que ordenar todo y cortar\n";
+// Muchos pasajes con la palabra y con puntajes repetidos (los empates en el corte tienen que quedar ordenados por pasaje).
+$pasajesVarios = [];
+for ($i = 0; $i < 60; $i++) {
+    $pasajesVarios[] = array_merge(['luna'], $i % 3 === 0 ? ['mar'] : [], $i % 5 === 0 ? ['sol', 'sol'] : [], $i % 7 === 0 ? ['rio'] : [], ['relleno' . ($i % 4)]);
+}
+$indiceVarios = new Indice($pasajesVarios);
+$igual = true;
+foreach ([['luna'], ['luna', 'mar'], ['sol', 'rio', 'luna'], ['relleno1', 'mar'], ['zzz']] as $consultaVarios) {
+    $completo = $indiceVarios->buscar($consultaVarios, 60);
+    foreach ([1, 2, 3, 5, 10, 14, 15, 16, 30, 59, 60, 100] as $kVarios) {
+        $igual = $igual && $indiceVarios->buscar($consultaVarios, $kVarios) === array_slice($completo, 0, $kVarios);
+    }
+}
+comprobar('buscar(k) es siempre el comienzo de buscar(todos), con empates en el corte y con k de 1 a más que los pasajes', $igual);
