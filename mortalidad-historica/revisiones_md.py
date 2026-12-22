@@ -1,6 +1,7 @@
 """El informe revisiones.md y el estado de revisión de cada idioma."""
 from collections import Counter
-from comun import ENCABEZADO_GENERADO, IDIOMAS
+from comun import IDIOMAS
+from md import cabecera, documento, tabla
 from textos import huella
 
 
@@ -62,11 +63,14 @@ def informe_revisiones(datos):
     contadores, abiertas, caducadas, desacuerdos, huerfanas = estado_de_revision(datos)
     total = sum(c["total"] for c in contadores.values())
     revisados = sum(c["revisado"] for c in contadores.values())
-    lineas = [
-        "# Revisión del glosario",
-        "",
-        ENCABEZADO_GENERADO,
-        "",
+    filas = []
+    for codigo, (nombre, _, _) in IDIOMAS.items():
+        c = contadores[codigo]
+        sin = c["total"] - c["revisado"] - c["abierto"] - c["caducado"]
+        filas.append([f"{nombre} (`{codigo}`)", c["total"], c["revisado"], c["abierto"], c["caducado"], sin])
+    atencion = _atencion(abiertas, caducadas, desacuerdos, huerfanas)
+    return documento([
+        *cabecera("Revisión del glosario"),
         "Los términos del glosario los escribió un asistente de IA y **ninguna persona los ha revisado** salvo lo que diga"
         " este informe. **No se prevé una revisión por hablantes nativos** (decisión de la persona a cargo, 18 de noviembre"
         " de 2026): el glosario se queda como borrador. `datos/revisiones.csv` es el registro por si alguna vez alguien"
@@ -74,13 +78,6 @@ def informe_revisiones(datos):
         "",
         f"**{revisados} de {total} términos revisados** ({100 * revisados // total if total else 0} %).",
         "",
-        "| Idioma | Términos | Revisados | Con dudas abiertas | Caducados | Sin revisar |",
-        "|---|---|---|---|---|---|",
-    ]
-    for codigo, (nombre, _, _) in IDIOMAS.items():
-        c = contadores[codigo]
-        sin = c["total"] - c["revisado"] - c["abierto"] - c["caducado"]
-        lineas.append(f"| {nombre} (`{codigo}`) | {c['total']} | {c['revisado']} | {c['abierto']} | {c['caducado']} | {sin} |")
-    atencion = _atencion(abiertas, caducadas, desacuerdos, huerfanas)
-    lineas += ["", "## Atención", ""] + (atencion or ["Nada por ahora."])
-    return "\n".join(lineas) + "\n"
+        *tabla(["Idioma", "Términos", "Revisados", "Con dudas abiertas", "Caducados", "Sin revisar"], filas),
+        "", "## Atención", "", *(atencion or ["Nada por ahora."]),
+    ])

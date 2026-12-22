@@ -1,35 +1,8 @@
 """Construcción de las filas de esperanza_vida.csv."""
 from preparar_bandas import banda_a_los_5, modelo_con_bandas
 from preparar_constantes import DECADA_MINIMA_ANTES_DE_1800, FUENTE_E0, FUENTE_E5, FUENTE_MODELO, FUENTE_MODELO_SEXO, FUENTE_RILEY, FUENTE_SEXO, PRIMERA_DECADA_POR_SEXO
+from preparar_filas import Filas
 from preparar_series import banda_de, esperanza_a_los_5, promedios_con_datos, promedios_por_decada
-
-
-_ORDEN_SEXO = {"T": 0, "F": 1, "M": 2}
-_FUENTES_MODELADAS = (FUENTE_MODELO, FUENTE_MODELO_SEXO, FUENTE_RILEY)
-
-
-class _Filas:
-    """Las filas de esperanza_vida.csv que se van armando, y las décadas en que el modelo no pudo cuadrar e0 con 5q0."""
-
-    def __init__(self):
-        self.filas = []
-        self.sin_modelo = []  # (sexo, país, década)
-
-    def agregar(self, codigo, decada, sexo, edad, esperanza, supervivencia, fuente, banda=None):
-        calidad = "C" if fuente in _FUENTES_MODELADAS or decada < 1950 else "B"
-        bajo, alto = ("", "") if not banda else (f"{banda[0]:.1f}", f"{banda[1]:.1f}")
-        self.filas.append([
-            codigo, decada, decada + 9, sexo, edad, f"{esperanza:.1f}",
-            "" if supervivencia is None else f"{supervivencia:.3f}", bajo, alto, calidad, "verificado", fuente,
-        ])
-
-    def al_nacer(self, codigo, decada, sexo, e0, fuente, ancho):
-        """La fila de edad 0, con la banda de ±`ancho` años."""
-        self.agregar(codigo, decada, sexo, 0, e0, None, fuente, (e0 - ancho, e0 + ancho))
-
-    def ordenadas(self):
-        """El orden final es estable: país, sexo (T, F, M), edad, década."""
-        return sorted(self.filas, key=lambda f: (f[0], _ORDEN_SEXO[f[3]], f[4], f[1]))
 
 
 def _ambos_sexos(acc, e0_total, q5, edades_modelo):
@@ -96,7 +69,7 @@ def construir(e0_total, q5, e0_mujeres, e0_hombres, edades_modelo=(), riley=None
     1800 y de mujeres y hombres desde 1950 (con la mortalidad de 0 a 5 años de ambos sexos, que no hay por sexo).
     `riley` ({país: {año: e0}}) agrega las décadas anteriores a 1800 de los pocos países que las tienen (edad 0);
     `riley_regiones` ({«R:Región»: {año: e0}}), el valor previo a la transición sanitaria de cada región."""
-    acc = _Filas()
+    acc = Filas()
     _ambos_sexos(acc, e0_total, q5, edades_modelo)
     _por_sexo(acc, e0_mujeres, e0_hombres, q5, edades_modelo)
     _antes_de_1800(acc, riley, riley_regiones)

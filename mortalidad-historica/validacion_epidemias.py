@@ -2,7 +2,8 @@
 import re
 import modelo
 from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, REGIONES
-from validacion_base import _anios, _entero, _estado_y_fuente, _ids_unicos, _leer, _numero, _uno_de
+from validacion_base import _entero, _leer, _numero
+from validacion_campos import _anios, _estado_y_fuente, _ids_unicos, _uno_de
 
 
 def validar_epidemias(error, causas, paises):

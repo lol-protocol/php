@@ -5,7 +5,7 @@
  * Cada función recibe el mismo contexto `c` y devuelve el color [r, g, b] sin redondear:
  *   u, v, lat   la posición en la textura (lat: 0 en el ecuador, 1 en los polos) · i  el índice del píxel
  *   astro, tx   el astro y su bloque de textura · semilla  la del astro
- *   paleta, oceano, tierraFirme   los colores ya pasados a RGB
+ *   paleta, oceano, tierraFirme, fijos   los colores ya pasados a RGB (fijos: los de un solo color, ver coloresFijos)
  *   relieve, marcas   los mapas de cráteres y de volcanes, del tamaño de la textura
  */
 (function (raiz) {
@@ -37,6 +37,22 @@
     return [base[0] * factor, base[1] * factor, base[2] * factor];
   }
 
+  // Los colores sueltos de un astro, pasados a RGB una sola vez por textura y no en cada píxel. El que falta queda en null.
+  function coloresFijos(astro) {
+    const tx = astro.textura;
+    const rgb = hex => (hex ? hexARgb(hex) : null);
+    return {
+      dicotomia: rgb(tx.dicotomia),
+      casquetes: rgb(tx.casquetes),
+      mancha: rgb(tx.mancha && tx.mancha.color),
+      hielo: rgb(tx.hielo),
+      nubes: rgb(tx.nubes),
+      lineas: rgb(tx.lineas),
+      // Color propio de la estrella si lo trae (ilustrativo, para distinguirlas); si no, el de su temperatura.
+      estrella: tx.tipo === 'estrella' ? rgb(tx.color) || temperaturaARgb(astro.temperatura_superficial_k) : null
+    };
+  }
+
   function colorRocoso(c) {
     const { u, v, lat, tx, semilla, paleta } = c;
     const h = muestraEsfera(u, v, tx.escala || 3, semilla, OCTAVAS_TERRENO) + c.relieve[c.i];
@@ -48,10 +64,10 @@
     if (tx.dicotomia) {
       // Un hemisferio oscuro y otro claro, como Jápeto: el oscuro está centrado en u = 0 y el claro en u = 0,5.
       const oscuridad = 0.5 + 0.5 * Math.cos(u * 2 * Math.PI);
-      color = mezclar(color, hexARgb(tx.dicotomia), suavizar(clamp((oscuridad - 0.35) / 0.3, 0, 1)) * 0.92);
+      color = mezclar(color, c.fijos.dicotomia, suavizar(clamp((oscuridad - 0.35) / 0.3, 0, 1)) * 0.92);
     }
     if (tx.casquetes && lat > 0.8) {
-      color = mezclar(color, hexARgb(tx.casquetes), 0.9 * suavizar((lat - 0.8) / 0.12));
+      color = mezclar(color, c.fijos.casquetes, 0.9 * suavizar((lat - 0.8) / 0.12));
     }
     return color;
   }
@@ -64,7 +80,7 @@
     const grano = (muestraEsfera(u, v, 8, semilla + 3, 3) - 0.5) * (tx.grano == null ? 0.12 : tx.grano);
     let color = rampa(paleta, clamp(0.5 + 0.5 * tx.contraste * onda + grano, 0, 1));
     if (tx.mancha) {
-      color = mezclar(color, hexARgb(tx.mancha.color), mezclaMancha(u, v, tx.mancha));
+      color = mezclar(color, c.fijos.mancha, mezclaMancha(u, v, tx.mancha));
     }
     return color;
   }
@@ -89,13 +105,13 @@
       color = rampa(c.oceano, profundidad);
     }
     if (lat > 0.82) {
-      color = mezclar(color, hexARgb(tx.hielo), suavizar((lat - 0.82) / 0.1));
+      color = mezclar(color, c.fijos.hielo, suavizar((lat - 0.82) / 0.1));
     }
     if (!tx.capa_nubes) {
       // Sin capa propia, las nubes van pintadas en el color base.
       const nube = muestraEsfera(u, v, 3.2, semilla + 11, 5);
       const cobertura = suavizar(clamp((nube - 0.52) / 0.12, 0, 1)) * 0.85;
-      color = mezclar(color, hexARgb(tx.nubes), cobertura);
+      color = mezclar(color, c.fijos.nubes, cobertura);
     }
     return color;
   }
@@ -120,17 +136,14 @@
       // Pocas octavas y un umbral fino dan curvas largas, no puntos.
       const grieta = Math.abs(muestraEsfera(u, v, (tx.escala || 4) * 1.2, semilla + 9, 2) - 0.5);
       if (grieta < 0.02) {
-        color = mezclar(color, hexARgb(tx.lineas), 0.75 * (1 - grieta / 0.02));
+        color = mezclar(color, c.fijos.lineas, 0.75 * (1 - grieta / 0.02));
       }
     }
     return color;
   }
 
   function colorEstrella(c) {
-    const { tx } = c;
-    // Color propio de la estrella si lo trae (ilustrativo, para distinguirlas); si no, el de su temperatura.
-    const base = tx.color ? hexARgb(tx.color) : temperaturaARgb(c.astro.temperatura_superficial_k);
-    return pixelEstrella(c.u, c.v, base, tx, c.semilla);
+    return pixelEstrella(c.u, c.v, c.fijos.estrella, c.tx, c.semilla);
   }
 
   const COLOR_POR_TIPO = {
@@ -143,7 +156,7 @@
     estrella: colorEstrella
   };
 
-  const API = { COLOR_POR_TIPO: COLOR_POR_TIPO };
+  const API = { COLOR_POR_TIPO: COLOR_POR_TIPO, coloresFijos: coloresFijos };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = API;

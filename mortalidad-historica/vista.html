@@ -144,22 +144,10 @@ section[hidden] { display: none; }
 
 <script>
 /*
- * Port a JavaScript de consultas.py: las mismas consultas sobre los datos de mortalidad-historica, para la
- * vista web (vista.html) y para quien las quiera en el navegador o en Node. Sin dependencias.
- *
- * Devuelve las mismas respuestas que Python: lo comprueba pruebas/mortalidad.test.js con datos/vectores.json,
- * que genera generar_tabla.py con consultas.py. Ninguna función recibe una persona, una ficha ni un origen.
- *
- * Los datos entran como tablas en columnas: { nombre: { columnas: [...], filas: [[...], ...] } }, que es como
- * generar_tabla.py las incrusta en la página. `crear(tablas)` devuelve un objeto con las consultas.
+ * Lo que comparten los demás módulos: las listas de valores permitidos (las mismas que comun.py y Mortalidad.php), el
+ * error de entrada no válida y los valores por omisión.
  */
-(function (raiz, fabrica) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = fabrica();
-  } else {
-    raiz.Mortalidad = fabrica();
-  }
-})(typeof self !== 'undefined' ? self : this, function () {
+(function (M) {
   'use strict';
 
   var IDIOMAS = ['spa', 'eng', 'por', 'fra', 'ita', 'deu', 'lat', 'nld', 'swe', 'dan',
@@ -168,11 +156,41 @@ section[hidden] { display: none; }
   var SEXOS = ['M', 'F', 'T'];
   var ORDEN_CONFIANZA = { alta: 0, media: 1, baja: 2 };
 
-  /*
-   * Forma para comparar términos: sin tildes ni diacríticos, en minúsculas y con espacios simples; la misma que
-   * `normalizar` de textos.py. JavaScript no tiene el plegado completo de Unicode: aquí se cubren las diferencias
-   * que importan a los datos (ß → ss, la sigma final ς → σ).
-   */
+  function lanzar(mensaje) {
+    throw new RangeError(mensaje);
+  }
+
+  function comprobarSexo(sexo) {
+    if (SEXOS.indexOf(sexo) < 0) lanzar('sexo «' + sexo + '»: debe ser uno de ' + SEXOS.join(', '));
+  }
+
+  // `valor`, o `porDefecto` si no se pasó (undefined): los argumentos opcionales de las consultas.
+  function porOmision(valor, porDefecto) {
+    return valor === undefined ? porDefecto : valor;
+  }
+
+  // `valor` entre la mediana de `vecinos`, o null si hay menos de 4 con dato.
+  function excesoSobreVecinos(valor, vecinos) {
+    if (vecinos.length < 4) return null;
+    vecinos = vecinos.slice().sort(function (x, y) { return x - y; });
+    var mitad = Math.floor(vecinos.length / 2);
+    var mediana = vecinos.length % 2 === 1 ? vecinos[mitad] : (vecinos[mitad - 1] + vecinos[mitad]) / 2;
+    return valor / mediana;
+  }
+
+  M.base = {
+    IDIOMAS: IDIOMAS, REGIONES: REGIONES, SEXOS: SEXOS, ORDEN_CONFIANZA: ORDEN_CONFIANZA,
+    lanzar: lanzar, comprobarSexo: comprobarSexo, porOmision: porOmision, excesoSobreVecinos: excesoSobreVecinos,
+  };
+})(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));
+/*
+ * El texto del glosario: las mismas funciones que textos.py. JavaScript no tiene el plegado completo de Unicode: aquí
+ * se cubren las diferencias que importan a los datos (ß → ss, la sigma final ς → σ).
+ */
+(function (M) {
+  'use strict';
+
+  // Forma para comparar términos: sin tildes ni diacríticos, en minúsculas y con espacios simples.
   function normalizar(texto) {
     var s = texto.toLowerCase().replace(/ß/g, 'ss').replace(/ς/g, 'σ');
     s = s.normalize('NFD').replace(/\p{Mn}/gu, '').normalize('NFC');
@@ -190,15 +208,56 @@ section[hidden] { display: none; }
     return ('00000000' + h.toString(16)).slice(-8);
   }
 
-  /*
-   * El modelo log-cuadrático (Wilmoth et al., 2012): los mismos cálculos que modelo.py, paso por paso. Los coeficientes
-   * salen de la tabla `modelo_logcuadratico` (columnas sexo, edad, ax, bx, cx, vx).
-   */
+  M.texto = { normalizar: normalizar, huella: huella };
+})(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));
+/*
+ * Las tablas en columnas { columnas: [...], filas: [[...], ...] }, como las incrusta generar_tabla.py en la página, y
+ * unos lectores de sus campos.
+ */
+(function (M) {
+  'use strict';
+
+  function objetos(tabla) {
+    return tabla.filas.map(function (fila) {
+      var o = {};
+      tabla.columnas.forEach(function (c, i) { o[c] = fila[i]; });
+      return o;
+    });
+  }
+
+  // {nombre de columna: posición} de una tabla {columnas, filas}.
+  function columnasDe(tabla) {
+    var c = {};
+    tabla.columnas.forEach(function (n, i) { c[n] = i; });
+    return c;
+  }
+
+  // El número de un campo, o null si está vacío.
+  function numeroOpcional(valor) {
+    return valor === '' || valor === null || valor === undefined ? null : Number(valor);
+  }
+
+  // `filas(nombre)`: la tabla `nombre` de `tablas` leída como objetos, una vez cada una.
+  function lectorDe(tablas) {
+    var objetosDe = {};
+    return function (nombre) { return objetosDe[nombre] || (objetosDe[nombre] = objetos(tablas[nombre])); };
+  }
+
+  M.tablas = { objetos: objetos, columnasDe: columnasDe, numeroOpcional: numeroOpcional, lectorDe: lectorDe };
+})(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));
+/*
+ * El modelo log-cuadrático (Wilmoth et al., 2012): los mismos cálculos que modelo.py, modelo_ajuste.py y modelo_lectura.py,
+ * paso por paso. Los coeficientes salen de la tabla `modelo_logcuadratico` (columnas sexo, edad, ax, bx, cx, vx).
+ */
+(function (M) {
+  'use strict';
+
+  var lanzar = M.base.lanzar, comprobarSexo = M.base.comprobarSexo, columnasDe = M.tablas.columnasDe;
   var EDADES_MODELO = [0, 1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110];
   var EDAD_MAXIMA = 110;
   var AMPLITUD = [1, 4].concat(new Array(21).fill(5));
 
-  function crearModelo(tabla) {
+  function crear(tabla) {
     var cache = {};
     function coeficientes(sexo) {
       comprobarSexo(sexo);
@@ -272,53 +331,24 @@ section[hidden] { display: none; }
     return EDAD_MAXIMA;
   }
 
-  function objetos(tabla) {
-    return tabla.filas.map(function (fila) {
-      var o = {};
-      tabla.columnas.forEach(function (c, i) { o[c] = fila[i]; });
-      return o;
-    });
+  M.modelo = { crear: crear, supervivenciaEn: supervivenciaEn, edadDeSupervivencia: edadDeSupervivencia };
+})(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));
+/*
+ * Los catálogos: causas de defunción, regiones, epidemias y registro civil (consultas_causas.py).
+ * `crear(filas)` recibe el lector de tablas de `tablas.lectorDe` y devuelve las consultas.
+ */
+(function (M) {
+  'use strict';
+
+  var B = M.base, normalizar = M.texto.normalizar, lanzar = B.lanzar;
+
+  function porTexto(a, b) {
+    return a < b ? -1 : a > b ? 1 : 0;
   }
 
-  // {nombre de columna: posición} de una tabla {columnas, filas}.
-  function columnasDe(tabla) {
-    var c = {};
-    tabla.columnas.forEach(function (n, i) { c[n] = i; });
-    return c;
-  }
-
-  // El número de un campo, o null si está vacío.
-  function numeroOpcional(valor) {
-    return valor === '' || valor === null || valor === undefined ? null : Number(valor);
-  }
-
-  // `valor` entre la mediana de `vecinos`, o null si hay menos de 4 con dato.
-  function excesoSobreVecinos(valor, vecinos) {
-    if (vecinos.length < 4) return null;
-    vecinos = vecinos.slice().sort(function (x, y) { return x - y; });
-    var mitad = Math.floor(vecinos.length / 2);
-    var mediana = vecinos.length % 2 === 1 ? vecinos[mitad] : (vecinos[mitad - 1] + vecinos[mitad]) / 2;
-    return valor / mediana;
-  }
-
-  function comprobarSexo(sexo) {
-    if (SEXOS.indexOf(sexo) < 0) lanzar('sexo «' + sexo + '»: debe ser uno de ' + SEXOS.join(', '));
-  }
-
-  function lanzar(mensaje) {
-    throw new RangeError(mensaje);
-  }
-
-  function crear(tablas) {
-    var objetosDe = {};   // las tablas leídas como objetos, una vez cada una
-    var periodos = null;
-    var londres = null;
-    var inglaterra = null;
-
-    function filas(nombre) { return objetosDe[nombre] || (objetosDe[nombre] = objetos(tablas[nombre])); }
-
+  function crear(filas) {
     function causaModerna(termino, idioma) {
-      if (IDIOMAS.indexOf(idioma) < 0) lanzar('idioma «' + idioma + '»: debe ser un código ISO 639-3');
+      if (B.IDIOMAS.indexOf(idioma) < 0) lanzar('idioma «' + idioma + '»: debe ser un código ISO 639-3');
       var porId = {};
       filas('causas_modernas').forEach(function (c) { porId[c.id] = c; });
       var clave = normalizar(termino);
@@ -329,8 +359,7 @@ section[hidden] { display: none; }
           return { causa_id: f.causa_id, nombre: m.nombre_spa, cie10: m.cie10.split(';'), confianza: f.confianza, nota: f.nota };
         });
       return encontradas.sort(function (a, b) {
-        return ORDEN_CONFIANZA[a.confianza] - ORDEN_CONFIANZA[b.confianza] ||
-          (a.nombre < b.nombre ? -1 : a.nombre > b.nombre ? 1 : 0);
+        return B.ORDEN_CONFIANZA[a.confianza] - B.ORDEN_CONFIANZA[b.confianza] || porTexto(a.nombre, b.nombre);
       });
     }
 
@@ -343,9 +372,9 @@ section[hidden] { display: none; }
     }
 
     function epidemiasEn(anio, region, pais) {
-      if (region === undefined) region = null;
-      if (pais === undefined) pais = null;
-      if (region !== null && REGIONES.indexOf(region) < 0) lanzar('región «' + region + '»: no es una de ' + REGIONES.join(', '));
+      region = B.porOmision(region, null);
+      pais = B.porOmision(pais, null);
+      if (region !== null && B.REGIONES.indexOf(region) < 0) lanzar('región «' + region + '»: no es una de ' + B.REGIONES.join(', '));
       var regionDelPais = null;
       if (pais !== null) {
         regionDelPais = regionDe(pais);
@@ -363,7 +392,7 @@ section[hidden] { display: none; }
         resultado.push(Object.assign({}, f, { regiones: regiones, paises: lista }));
       });
       return resultado.sort(function (a, b) {
-        return (parseInt(a.desde, 10) - parseInt(b.desde, 10)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        return (parseInt(a.desde, 10) - parseInt(b.desde, 10)) || porTexto(a.id, b.id);
       });
     }
 
@@ -372,59 +401,98 @@ section[hidden] { display: none; }
         .sort(function (a, b) { return parseInt(a.desde, 10) - parseInt(b.desde, 10); });
     }
 
-    // El período [desde, hasta, …] de `lista` que contiene `anio`, o null.
-    function periodoQueContiene(lista, anio) {
-      for (var i = 0; i < lista.length; i++) {
-        if (lista[i][0] <= anio && anio <= lista[i][1]) return lista[i];
-      }
-      return null;
-    }
+    return { causaModerna: causaModerna, regionDe: regionDe, epidemiasEn: epidemiasEn, hitosDe: hitosDe };
+  }
 
-    function periodoQueCubre(codigo, anio, edad, sexo) {
-      comprobarSexo(sexo);
-      if (periodos === null) {
-        periodos = {};
+  M.catalogos = { crear: crear };
+})(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));
+/*
+ * La esperanza de vida restante, su banda y la supervivencia por país, año, edad y sexo (consultas_esperanza.py), de
+ * los períodos de la tabla `esperanza_vida`. `crear(tablas)` devuelve las consultas y `periodos(clave)`, que usa perfiles.js.
+ */
+(function (M) {
+  'use strict';
+
+  var B = M.base, T = M.tablas;
+
+  // El período [desde, hasta, …] de `lista` que contiene `anio`, o null.
+  function periodoQueContiene(lista, anio) {
+    for (var i = 0; i < lista.length; i++) {
+      if (lista[i][0] <= anio && anio <= lista[i][1]) return lista[i];
+    }
+    return null;
+  }
+
+  function crear(tablas) {
+    var indice = null;
+
+    // Los períodos de «código|sexo|edad», armados la primera vez que se piden.
+    function periodos(clave) {
+      if (indice === null) {
+        indice = {};
         var t = tablas.esperanza_vida;
-        var c = columnasDe(t);
+        var c = T.columnasDe(t);
         t.filas.forEach(function (f) {
-          var clave = f[c.codigo] + '|' + f[c.sexo] + '|' + Number(f[c.edad]);
-          var bajo = numeroOpcional(f[c.incertidumbre_baja]);
-          (periodos[clave] = periodos[clave] || []).push([
+          var k = f[c.codigo] + '|' + f[c.sexo] + '|' + Number(f[c.edad]);
+          var bajo = T.numeroOpcional(f[c.incertidumbre_baja]);
+          (indice[k] = indice[k] || []).push([
             Number(f[c.desde]), Number(f[c.hasta]), Number(f[c.esperanza_restante]),
-            numeroOpcional(f[c.supervivencia_hasta_edad]),
+            T.numeroOpcional(f[c.supervivencia_hasta_edad]),
             bajo === null ? null : [bajo, Number(f[c.incertidumbre_alta])]]);
         });
       }
-      return periodoQueContiene(periodos[codigo + '|' + sexo + '|' + edad] || [], anio);
+      return indice[clave] || [];
     }
 
-    function esperanzaRestante(codigo, anio, edad, sexo) {
-      var p = periodoQueCubre(codigo, anio, edad === undefined ? 0 : edad, sexo === undefined ? 'T' : sexo);
-      return p === null ? null : p[2];
+    function periodoQueCubre(codigo, anio, edad, sexo) {
+      B.comprobarSexo(sexo);
+      return periodoQueContiene(periodos(codigo + '|' + sexo + '|' + edad), anio);
     }
 
-    // (bajo, alto) de esperanzaRestante, o null: desde 1950 es la discrepancia entre fuentes; antes, un supuesto.
-    function bandaEsperanza(codigo, anio, edad, sexo) {
-      var p = periodoQueCubre(codigo, anio, edad === undefined ? 0 : edad, sexo === undefined ? 'T' : sexo);
-      return p === null ? null : p[4];
+    // Una cifra del período que cubre el año: `posicion` 2 es la esperanza, 3 la supervivencia y 4 la banda.
+    function dePeriodo(posicion, edadPorOmision) {
+      return function (codigo, anio, edad, sexo) {
+        var p = periodoQueCubre(codigo, anio, B.porOmision(edad, edadPorOmision), B.porOmision(sexo, 'T'));
+        return p === null ? null : p[posicion];
+      };
     }
 
-    // --- Edades de muerte y supervivencia: estadística de población, por país y década (modelada). Solo reciben país, año,
-    // sexo y edades: nada de una persona ni de una familia. No hay datos (null) sin la esperanza al nacer y la mortalidad
-    // de 0 a 5 años de la década.
+    return {
+      periodos: periodos,
+      esperanzaRestante: dePeriodo(2, 0),
+      // (bajo, alto) de esperanzaRestante, o null: desde 1950 es la discrepancia entre fuentes; antes, un supuesto.
+      bandaEsperanza: dePeriodo(4, 0),
+      supervivencia: dePeriodo(3, 5),
+    };
+  }
+
+  M.esperanza = { crear: crear, periodoQueContiene: periodoQueContiene };
+})(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));
+/*
+ * Edades de muerte y supervivencia: estadística de población, por país y década (modelada; consultas_perfil.py). Solo
+ * reciben país, año, sexo y edades: nada de una persona ni de una familia. No hay datos (null) sin la esperanza al nacer
+ * y la mortalidad de 0 a 5 años de la década. `crear(tablas, esperanza)` usa los períodos de esperanza.js.
+ */
+(function (M) {
+  'use strict';
+
+  var B = M.base, lanzar = B.lanzar, porOmision = B.porOmision;
+  var supervivenciaEn = M.modelo.supervivenciaEn, edadDeSupervivencia = M.modelo.edadDeSupervivencia;
+
+  function crear(tablas, esperanza) {
     var modeloLc = null;
     var perfiles = {};
+
     function perfilDe(codigo, anio, sexo) {
-      comprobarSexo(sexo);
-      periodoQueCubre(codigo, anio, 0, sexo);   // arma el índice de períodos
-      var alNacer = periodoQueContiene(periodos[codigo + '|' + sexo + '|0'] || [], anio);
+      B.comprobarSexo(sexo);
+      var alNacer = M.esperanza.periodoQueContiene(esperanza.periodos(codigo + '|' + sexo + '|0'), anio);
       if (alNacer === null) return null;
       var desde = alNacer[0], e0 = alNacer[2];
       var clave = codigo + '|' + sexo + '|' + desde;
       if (!(clave in perfiles)) {
-        var l5 = null, cinco = periodos[codigo + '|T|5'] || [];
+        var l5 = null, cinco = esperanza.periodos(codigo + '|T|5');
         for (var j = 0; j < cinco.length; j++) { if (cinco[j][0] === desde) { l5 = cinco[j][3]; break; } }
-        if (modeloLc === null) modeloLc = crearModelo(tablas.modelo_logcuadratico);
+        if (modeloLc === null) modeloLc = M.modelo.crear(tablas.modelo_logcuadratico);
         perfiles[clave] = l5 === null ? null : modeloLc.perfil((1 - l5) * 1000, e0, sexo);
       }
       return perfiles[clave];
@@ -432,12 +500,12 @@ section[hidden] { display: none; }
 
     // [perfil, supervivencia a desdeEdad] de esa década, o null si no hay datos.
     function perfilDesde(codigo, anio, desdeEdad, sexo) {
-      var perfil = perfilDe(codigo, anio, sexo === undefined ? 'T' : sexo);
+      var perfil = perfilDe(codigo, anio, porOmision(sexo, 'T'));
       return perfil === null ? null : [perfil, supervivenciaEn(perfil[0], desdeEdad)];
     }
 
     function probabilidadDeLlegarA(codigo, anio, edad, sexo) {
-      var perfil = perfilDe(codigo, anio, sexo === undefined ? 'T' : sexo);
+      var perfil = perfilDe(codigo, anio, porOmision(sexo, 'T'));
       return perfil === null ? null : supervivenciaEn(perfil[0], edad);
     }
 
@@ -448,7 +516,7 @@ section[hidden] { display: none; }
     }
 
     function fraccionDeMuertesAntesDe(codigo, anio, edad, desdeEdad, sexo) {
-      if (desdeEdad === undefined) desdeEdad = 0;
+      desdeEdad = porOmision(desdeEdad, 0);
       if (edad < desdeEdad) lanzar('edad (' + edad + ') menor que desdeEdad (' + desdeEdad + ')');
       var encontrado = perfilDesde(codigo, anio, desdeEdad, sexo);
       if (encontrado === null) return null;
@@ -457,7 +525,7 @@ section[hidden] { display: none; }
     }
 
     function edadDeMuertePercentil(codigo, anio, p, desdeEdad, sexo) {
-      if (desdeEdad === undefined) desdeEdad = 0;
+      desdeEdad = porOmision(desdeEdad, 0);
       if (!(p > 0 && p < 1)) lanzar('p fuera de (0, 1): ' + p);
       var encontrado = perfilDesde(codigo, anio, desdeEdad, sexo);
       if (encontrado === null) return null;
@@ -476,16 +544,33 @@ section[hidden] { display: none; }
       return resultado;
     }
 
-    function supervivencia(codigo, anio, edad, sexo) {
-      var p = periodoQueCubre(codigo, anio, edad === undefined ? 5 : edad, sexo === undefined ? 'T' : sexo);
-      return p === null ? null : p[3];
-    }
+    return {
+      probabilidadDeLlegarA: probabilidadDeLlegarA, supervivientesEsperados: supervivientesEsperados,
+      fraccionDeMuertesAntesDe: fraccionDeMuertesAntesDe, edadDeMuertePercentil: edadDeMuertePercentil,
+      edadesDeMuerteComunes: edadesDeMuerteComunes,
+    };
+  }
+
+  M.perfiles = { crear: crear };
+})(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));
+/*
+ * Las series de Londres (muertes por año, 1629-1902) y de Inglaterra y Gales (tasas, 1541-2015): consultas_londres.py.
+ * `crear(tablas)` devuelve las consultas.
+ */
+(function (M) {
+  'use strict';
+
+  var T = M.tablas, porOmision = M.base.porOmision, excesoSobreVecinos = M.base.excesoSobreVecinos;
+
+  function crear(tablas) {
+    var londres = null;
+    var inglaterra = null;
 
     function serieDeLondres() {
       if (londres === null) {
         londres = {};
         var t = tablas.londres_muertes;
-        var c = columnasDe(t);
+        var c = T.columnasDe(t);
         t.filas.forEach(function (f) {
           londres[Number(f[c.anio])] = [Number(f[c.muertes_totales]), Number(f[c.muertes_viruela])];
         });
@@ -499,7 +584,7 @@ section[hidden] { display: none; }
     }
 
     function excesoDeMuertesLondres(anio, ventana) {
-      if (ventana === undefined) ventana = 5;
+      ventana = porOmision(ventana, 5);
       var serie = serieDeLondres();
       if (serie[anio] === undefined) return null;
       var vecinos = [];
@@ -512,7 +597,7 @@ section[hidden] { display: none; }
     function serieDeInglaterra() {
       if (inglaterra === null) {
         var t = tablas.inglaterra_tasas;
-        var c = columnasDe(t);
+        var c = T.columnasDe(t);
         inglaterra = t.filas.map(function (f) {
           return [Number(f[c.anio]), Number(f[c.natalidad]), Number(f[c.mortalidad])];
         });
@@ -520,21 +605,24 @@ section[hidden] { display: none; }
       return inglaterra;
     }
 
-    function tasasInglaterra(anio) {
+    // La posición de `anio` en la serie de Inglaterra, o -1.
+    function posicionDe(anio) {
       var serie = serieDeInglaterra();
       for (var i = 0; i < serie.length; i++) {
-        if (serie[i][0] === anio) return { natalidad: serie[i][1], mortalidad: serie[i][2] };
+        if (serie[i][0] === anio) return i;
       }
-      return null;
+      return -1;
+    }
+
+    function tasasInglaterra(anio) {
+      var i = posicionDe(anio);
+      return i < 0 ? null : { natalidad: serieDeInglaterra()[i][1], mortalidad: serieDeInglaterra()[i][2] };
     }
 
     function excesoDeMortalidadInglaterra(anio, vecinos) {
-      if (vecinos === undefined) vecinos = 2;
+      vecinos = porOmision(vecinos, 2);
       var serie = serieDeInglaterra();
-      var indice = -1;
-      for (var i = 0; i < serie.length; i++) {
-        if (serie[i][0] === anio) { indice = i; break; }
-      }
+      var indice = posicionDe(anio);
       if (indice < 0) return null;
       var valores = [];
       for (var j = indice - vecinos; j <= indice + vecinos; j++) {
@@ -544,7 +632,7 @@ section[hidden] { display: none; }
     }
 
     function aniosDeMortalidadAnormalInglaterra(umbral) {
-      if (umbral === undefined) umbral = 1.15;
+      umbral = porOmision(umbral, 1.15);
       var resultado = [];
       serieDeInglaterra().forEach(function (f) {
         var exceso = excesoDeMortalidadInglaterra(f[0]);
@@ -554,121 +642,528 @@ section[hidden] { display: none; }
     }
 
     return {
-      causaModerna: causaModerna,
-      regionDe: regionDe,
-      epidemiasEn: epidemiasEn,
-      hitosDe: hitosDe,
-      esperanzaRestante: esperanzaRestante,
-      bandaEsperanza: bandaEsperanza,
-      supervivencia: supervivencia,
-      probabilidadDeLlegarA: probabilidadDeLlegarA,
-      supervivientesEsperados: supervivientesEsperados,
-      fraccionDeMuertesAntesDe: fraccionDeMuertesAntesDe,
-      edadDeMuertePercentil: edadDeMuertePercentil,
-      edadesDeMuerteComunes: edadesDeMuerteComunes,
-      muertesLondres: muertesLondres,
-      excesoDeMuertesLondres: excesoDeMuertesLondres,
-      tasasInglaterra: tasasInglaterra,
-      excesoDeMortalidadInglaterra: excesoDeMortalidadInglaterra,
+      muertesLondres: muertesLondres, excesoDeMuertesLondres: excesoDeMuertesLondres,
+      tasasInglaterra: tasasInglaterra, excesoDeMortalidadInglaterra: excesoDeMortalidadInglaterra,
       aniosDeMortalidadAnormalInglaterra: aniosDeMortalidadAnormalInglaterra,
     };
   }
 
-  return { IDIOMAS: IDIOMAS, REGIONES: REGIONES, SEXOS: SEXOS, normalizar: normalizar, huella: huella, objetos: objetos, crear: crear };
+  M.series = { crear: crear };
+})(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));
+/*
+ * Port a JavaScript de consultas.py: las mismas consultas sobre los datos de mortalidad-historica, para la
+ * vista web (vista.html) y para quien las quiera en el navegador o en Node. Sin dependencias.
+ *
+ * Devuelve las mismas respuestas que Python: lo comprueban js/*.test.js con datos/vectores.json,
+ * que genera generar_tabla.py con consultas.py. Ninguna función recibe una persona, una ficha ni un origen.
+ *
+ * Los datos entran como tablas en columnas: { nombre: { columnas: [...], filas: [[...], ...] } }, que es como
+ * generar_tabla.py las incrusta en la página. `crear(tablas)` devuelve un objeto con las consultas.
+ *
+ * El código está en js/mortalidad/, un módulo por tema (la lista y su orden, en js/mortalidad/modulos.json). En Node este
+ * archivo los carga; en vista.html se incrustan todos antes de él, en un solo <script>.
+ */
+(function (raiz, fabrica) {
+  if (typeof module === 'object' && module.exports) {
+    require('./mortalidad/modulos.json').forEach(function (nombre) { require('./mortalidad/' + nombre + '.js'); });
+    module.exports = fabrica(require('./mortalidad/registro.js'));
+  } else {
+    raiz.Mortalidad = fabrica(raiz.MortalidadModulos);
+  }
+})(typeof self !== 'undefined' ? self : this, function (M) {
+  'use strict';
+
+  function crear(tablas) {
+    var catalogos = M.catalogos.crear(M.tablas.lectorDe(tablas));
+    var esperanza = M.esperanza.crear(tablas);
+    var perfiles = M.perfiles.crear(tablas, esperanza);
+    var series = M.series.crear(tablas);
+    return {
+      causaModerna: catalogos.causaModerna,
+      regionDe: catalogos.regionDe,
+      epidemiasEn: catalogos.epidemiasEn,
+      hitosDe: catalogos.hitosDe,
+      esperanzaRestante: esperanza.esperanzaRestante,
+      bandaEsperanza: esperanza.bandaEsperanza,
+      supervivencia: esperanza.supervivencia,
+      probabilidadDeLlegarA: perfiles.probabilidadDeLlegarA,
+      supervivientesEsperados: perfiles.supervivientesEsperados,
+      fraccionDeMuertesAntesDe: perfiles.fraccionDeMuertesAntesDe,
+      edadDeMuertePercentil: perfiles.edadDeMuertePercentil,
+      edadesDeMuerteComunes: perfiles.edadesDeMuerteComunes,
+      muertesLondres: series.muertesLondres,
+      excesoDeMuertesLondres: series.excesoDeMuertesLondres,
+      tasasInglaterra: series.tasasInglaterra,
+      excesoDeMortalidadInglaterra: series.excesoDeMortalidadInglaterra,
+      aniosDeMortalidadAnormalInglaterra: series.aniosDeMortalidadAnormalInglaterra,
+    };
+  }
+
+  return {
+    IDIOMAS: M.base.IDIOMAS, REGIONES: M.base.REGIONES, SEXOS: M.base.SEXOS,
+    normalizar: M.texto.normalizar, huella: M.texto.huella, objetos: M.tablas.objetos, crear: crear,
+  };
 });
 </script>
 <script>
+// Ayudantes del DOM de vista.html: crear elementos (HTML y SVG), tablas, selects, números y eventos. Sin dependencias.
+(function (M) {
+  'use strict';
+
+  M.vistaDom = {
+    // Los ayudantes del DOM; `IDIOMAS` es la lista [código, nombre, nombre propio, rtl] de la vista.
+    crear: function (IDIOMAS) {
+      var $ = function (id) { return document.getElementById(id); };
+      var NS = 'http://www.w3.org/2000/svg';
+      function conAtributos(e, atributos) {
+        Object.keys(atributos || {}).forEach(function (k) { e.setAttribute(k, atributos[k]); });
+        return e;
+      }
+      function h(tag, atributos) {
+        var e = conAtributos(document.createElement(tag), atributos);
+        var agregar = function (c) {
+          if (Array.isArray(c)) c.forEach(agregar);
+          else if (c !== null && c !== undefined && c !== false) e.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
+        };
+        for (var i = 2; i < arguments.length; i++) agregar(arguments[i]);
+        return e;
+      }
+      function s(tag, atributos, texto) {
+        var e = conAtributos(document.createElementNS(NS, tag), atributos);
+        if (texto !== undefined) e.textContent = texto;
+        return e;
+      }
+      function limpiar(e) { while (e.firstChild) e.removeChild(e.firstChild); return e; }
+      function miles(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
+      function coma(n, decimales) { return n.toFixed(decimales).replace('.', ','); }
+      function opcion(valor, texto) { return h('option', { value: valor }, texto); }
+      // Agrega las opciones [valor, texto] a un <select> (por su id) o a un <optgroup>.
+      function llenar(destino, opciones) {
+        var e = typeof destino === 'string' ? $(destino) : destino;
+        opciones.forEach(function (o) { e.appendChild(opcion(o[0], o[1])); });
+      }
+      function escuchar(ids, evento, funcion) { ids.forEach(function (id) { $(id).addEventListener(evento, funcion); }); }
+      function vacio(texto, extra) { return h('p', Object.assign({ 'class': 'vacio' }, extra), texto); }
+      // Una tabla con su cabecera: cada cabecera es un texto o [texto, clase]; `titulo` es un <caption> solo para lectores de pantalla.
+      function tablaDe(cabeceras, cuerpo, atributos, titulo) {
+        var ths = cabeceras.map(function (c) { return Array.isArray(c) ? h('th', { 'class': c[1] }, c[0]) : h('th', {}, c); });
+        return h('table', atributos, titulo ? h('caption', { 'class': 'sr' }, titulo) : null, h('thead', {}, h('tr', {}, ths)), cuerpo);
+      }
+      function idiomaDe(codigo) { return IDIOMAS.filter(function (i) { return i[0] === codigo; })[0]; }
+
+      return { $: $, conAtributos: conAtributos, h: h, s: s, limpiar: limpiar, miles: miles, coma: coma, opcion: opcion, llenar: llenar, escuchar: escuchar, vacio: vacio, tablaDe: tablaDe, idiomaDe: idiomaDe };
+    },
+  };
+
+})(globalThis.MortalidadModulos = globalThis.MortalidadModulos || {});
+// El gráfico de líneas de vista.html (SVG a mano): los ejes, las series y la leyenda.
+(function (M) {
+  'use strict';
+
+  M.vistaGrafico = {
+    // El gráfico de líneas en SVG y su leyenda; `dom` son los ayudantes de dom.js.
+    crear: function (dom) {
+      var h = dom.h, s = dom.s, miles = dom.miles;
+      // series: [{nombre, color, trazo, puntos: [[x, y], ...]}]
+      function grafico(series, xmin, xmax, ymax) {
+        var W = 640, H = 300, ml = 40, mr = 12, mt = 12, mb = 28;
+        var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, focusable: 'false' });
+        var X = function (x) { return ml + (x - xmin) / (xmax - xmin) * (W - ml - mr); };
+        var Y = function (y) { return H - mb - y / ymax * (H - mt - mb); };
+        for (var i = 0; i <= 4; i++) {
+          var v = ymax * i / 4;
+          svg.appendChild(s('line', { 'class': 'eje', x1: ml, x2: W - mr, y1: Y(v), y2: Y(v) }));
+          svg.appendChild(s('text', { x: ml - 4, y: Y(v) + 4, 'text-anchor': 'end' }, miles(v)));
+        }
+        var paso = (xmax - xmin) > 150 ? 50 : 25;
+        for (var x = Math.ceil(xmin / paso) * paso; x <= xmax; x += paso) {
+          svg.appendChild(s('text', { x: X(x), y: H - 8, 'text-anchor': 'middle' }, String(x)));
+        }
+        series.forEach(function (serie) {
+          if (serie.banda && serie.banda.length > 1) {
+            var arriba = serie.banda.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(Math.min(p[2], ymax)).toFixed(1); });
+            var abajo = serie.banda.slice().reverse().map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(Math.max(p[1], 0)).toFixed(1); });
+            svg.appendChild(s('polygon', { points: arriba.concat(abajo).join(' '), style: 'fill:' + serie.color + ';fill-opacity:.18;stroke:none' }));
+          }
+          var trozos = [], actual = [];
+          serie.puntos.forEach(function (p) { if (p === null) { if (actual.length) trozos.push(actual); actual = []; } else actual.push(X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)); });
+          if (actual.length) trozos.push(actual);
+          trozos.forEach(function (t) { svg.appendChild(s('polyline', { points: t.join(' '), fill: 'none', style: 'stroke:' + serie.color, 'stroke-width': 2, 'stroke-dasharray': serie.trazo || 'none' })); });
+        });
+        return svg;
+      }
+
+      function leyenda(series) {
+        var ul = h('ul', { 'class': 'leyenda' });
+        series.forEach(function (serie) {
+          var muestra = s('svg', { viewBox: '0 0 32 10', width: 32, height: 10, 'aria-hidden': 'true', style: 'width:2rem;height:.65rem;flex:none' });
+          muestra.appendChild(s('line', { x1: 1, x2: 31, y1: 5, y2: 5, 'stroke-width': 2, 'stroke-dasharray': serie.trazo || 'none', style: 'stroke:' + serie.color }));
+          ul.appendChild(h('li', {}, muestra, serie.nombre));
+        });
+        return ul;
+      }
+      return { grafico: grafico, leyenda: leyenda };
+    },
+  };
+
+})(globalThis.MortalidadModulos = globalThis.MortalidadModulos || {});
+// La sección «Causas de defunción» de vista.html: el glosario por idioma, con las causas delicadas detrás de un aviso.
+(function (M) {
+  'use strict';
+
+  M.vistaCausas = function (ctx) {
+    var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, llenar = ctx.llenar, vacio = ctx.vacio,
+        tablaDe = ctx.tablaDe, idiomaDe = ctx.idiomaDe, opcionesDeIdioma = ctx.opcionesDeIdioma,
+        DELICADAS = ctx.DELICADAS;
+    // Las series de 4 o más códigos consecutivos («X60, …, X84») se acortan a «X60–X84»; igual que cie10_compacto de textos.py.
+    function cie10Compacto(codigos) {
+      var salida = [], i = 0;
+      while (i < codigos.length) {
+        var j = i;
+        while (j + 1 < codigos.length && codigos[j].indexOf('.') < 0 && codigos[j + 1].indexOf('.') < 0 &&
+               codigos[j + 1].charAt(0) === codigos[j].charAt(0) && parseInt(codigos[j + 1].slice(1), 10) === parseInt(codigos[j].slice(1), 10) + 1) j++;
+        if (j - i + 1 >= 4) salida.push(codigos[i] + '–' + codigos[j]);
+        else for (var k = i; k <= j; k++) salida.push(codigos[k]);
+        i = j + 1;
+      }
+      return salida.join(', ');
+    }
+    function seccionCausas() {
+      var reveladoPara = '';
+      llenar('causa-idioma', opcionesDeIdioma);
+      function causas() {
+        var termino = $('causa-termino').value.trim();
+        var idioma = $('causa-idioma').value;
+        var salida = limpiar($('causa-resultado'));
+        salida.dir = idiomaDe(idioma)[3] ? 'rtl' : 'ltr';
+        if (!termino) { salida.appendChild(vacio('Escribe un término tal como aparece en el registro.')); return; }
+        var r = m.causaModerna(termino, idioma);
+        if (!r.length) {
+          salida.appendChild(vacio('No está en el glosario de ese idioma (eso no quiere decir que no exista: el glosario es un borrador pequeño).', { dir: 'ltr' }));
+          return;
+        }
+        var clave = idioma + '|' + termino;
+        if (reveladoPara !== clave && r.some(function (x) { return DELICADAS[x.causa_id] === 1; })) {
+          var boton = h('button', { type: 'button', id: 'causa-mostrar' }, 'Mostrar de todos modos');
+          boton.addEventListener('click', function () { reveladoPara = clave; causas(); });
+          salida.appendChild(h('div', { 'class': 'aviso', role: 'note', dir: 'ltr' },
+            h('p', {}, h('strong', {}, 'Este término puede referirse a una causa delicada'), ' (suicidio, enfermedad mental, sífilis, lepra o muerte en el parto). Es vocabulario de los registros antiguos, no un diagnóstico, y no dice nada de ninguna persona: aparece en el glosario porque los registros lo usaban.'),
+            boton));
+          return;
+        }
+        var cuerpo = h('tbody');
+        r.forEach(function (x) {
+          cuerpo.appendChild(h('tr', {}, h('td', {}, x.nombre), h('td', {}, cie10Compacto(x.cie10)), h('td', {}, h('span', { 'class': 'etiqueta' }, x.confianza)), h('td', {}, x.nota)));
+        });
+        salida.appendChild(tablaDe(['Causa moderna posible', 'CIE-10', 'Confianza', 'Nota'], cuerpo, { dir: 'ltr' }));
+      }
+      $('causa-termino').addEventListener('input', causas);
+      $('causa-idioma').addEventListener('change', causas);
+      causas();
+    }
+
+    seccionCausas();
+  };
+
+})(globalThis.MortalidadModulos = globalThis.MortalidadModulos || {});
+// La sección «Epidemias» de vista.html: epidemias por año, región y país.
+(function (M) {
+  'use strict';
+
+  M.vistaEpidemias = function (ctx) {
+    var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, miles = ctx.miles, llenar = ctx.llenar,
+        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, paises = ctx.paises;
+    function seccionEpidemias() {
+      llenar('epi-pais', [['', '(todos)']].concat(paises));
+      llenar('epi-region', [['', '(todas)']].concat(Mortalidad.REGIONES.map(function (r) { return [r, r]; })));
+      function epidemias() {
+        var anio = parseInt($('epi-anio').value, 10);
+        var salida = limpiar($('epi-resultado'));
+        if (isNaN(anio)) { salida.appendChild(vacio('Escribe un año.')); return; }
+        var r = m.epidemiasEn(anio, $('epi-region').value || null, $('epi-pais').value || null);
+        if (!r.length) { salida.appendChild(vacio('Ninguna epidemia de la lista cubre ese año y ese lugar.')); return; }
+        var cuerpo = h('tbody');
+        r.forEach(function (e) {
+          var anios = e.hasta === '' ? e.desde + '–…' : (e.desde === e.hasta ? e.desde : e.desde + '–' + e.hasta);
+          var muertes = e.muertes_min ? (e.muertes_min === e.muertes_max ? miles(e.muertes_min) : miles(e.muertes_min) + '–' + miles(e.muertes_max)) : '';
+          var texto = [muertes, e.mortalidad].filter(Boolean).join(': ');
+          cuerpo.appendChild(h('tr', {}, h('td', {}, anios), h('td', {}, e.nombre), h('td', {}, e.paises.length ? e.paises.join(', ') : e.regiones.join(', ')), h('td', {}, texto), h('td', {}, h('span', { 'class': 'etiqueta' }, e.confianza), h('span', { 'class': 'etiqueta' }, e.estado))));
+        });
+        salida.appendChild(tablaDe(['Años', 'Epidemia', 'Dónde', 'Muertes', 'Confianza · estado'], cuerpo));
+      }
+      escuchar(['epi-anio', 'epi-pais', 'epi-region'], 'input', epidemias);
+      epidemias();
+    }
+
+    seccionEpidemias();
+  };
+
+})(globalThis.MortalidadModulos = globalThis.MortalidadModulos || {});
+// La sección «Esperanza de vida» de vista.html: esperanza restante, su banda y la supervivencia por país y década.
+(function (M) {
+  'use strict';
+
+  M.vistaEsperanza = function (ctx) {
+    var m = ctx.m, T = ctx.T, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, llenar = ctx.llenar,
+        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, paises = ctx.paises, grafico = ctx.grafico,
+        leyenda = ctx.leyenda;
+    function seccionEsperanza() {
+      llenar('esp-pais', [['', '(elige un país)']].concat(paises));
+      var regionesRiley = h('optgroup', { label: 'Regiones (solo el valor previo a la transición, 1770)' });
+      llenar(regionesRiley, Mortalidad.REGIONES.map(function (r) { return ['R:' + r, r]; }));
+      $('esp-pais').appendChild(regionesRiley);
+      $('esp-pais').value = 'SE';
+      function esperanza() {
+        var codigo = $('esp-pais').value, sexo = $('esp-sexo').value, bandas = $('esp-bandas').checked;
+        var tabla = limpiar($('esp-tabla')), graf = limpiar($('esp-grafico'));
+        if (!codigo) return;
+        var EDADES = [5, 15, 30, 45, 60];
+        var filas = [], nacer = [], banda0 = [], porEdad = {};
+        EDADES.forEach(function (x) { porEdad[x] = []; });
+        for (var d = 1500; d <= 2000; d += 10) {
+          var e0 = m.esperanzaRestante(codigo, d, 0, sexo);
+          if (e0 === null) continue;
+          var b0 = m.bandaEsperanza(codigo, d, 0, sexo);
+          nacer.push([d + 5, e0]);
+          if (b0) banda0.push([d + 5, b0[0], b0[1]]);
+          var fila = { decada: d, e0: e0, b0: b0, e: {}, b: {}, l5: sexo === 'T' ? m.supervivencia(codigo, d, 5, 'T') : null };
+          EDADES.forEach(function (x) {
+            var e = m.esperanzaRestante(codigo, d, x, sexo);
+            fila.e[x] = e;
+            fila.b[x] = e === null ? null : m.bandaEsperanza(codigo, d, x, sexo);
+            porEdad[x].push(e === null ? null : [d + 5, x + e]);
+          });
+          filas.push(fila);
+        }
+        if (!filas.length) { tabla.appendChild(vacio('No hay datos de este país' + (sexo === 'T' ? '.' : ' para ese sexo (hay desde 1950).'))); return; }
+        var xmin = Math.floor(filas[0].decada / 50) * 50;
+        var series = [{ nombre: 'Al nacer', color: 'var(--linea1)', puntos: nacer, banda: bandas ? banda0 : null }];
+        var estilos = [['var(--linea2)', '5 4'], ['var(--linea3)', '2 3'], ['var(--linea4)', '8 3 2 3'], ['var(--linea5)', '1 4']];
+        [[5, 0], [15, 1], [45, 2], [60, 3]].forEach(function (p) {
+          if (porEdad[p[0]].some(function (v) { return v !== null; })) {
+            series.push({ nombre: 'Edad media de muerte de quien cumplía ' + p[0], color: estilos[p[1]][0], trazo: estilos[p[1]][1], puntos: porEdad[p[0]] });
+          }
+        });
+        graf.appendChild(grafico(series, xmin, 2010, 100));
+        graf.appendChild(leyenda(series));
+        var cuerpo = h('tbody');
+        var num = function (v, b) {
+          var texto = v === null ? '' : v.toFixed(1) + (bandas && b ? ' (' + b[0].toFixed(1) + '–' + b[1].toFixed(1) + ')' : '');
+          return h('td', { 'class': 'num' }, texto);
+        };
+        filas.forEach(function (f) {
+          var calidad = f.decada < 1950 ? 'estimación (C)' : (sexo === 'T' ? 'ONU (B); desde los 15, modelo (C)' : 'ONU (B); desde los 5, modelo (C)');
+          cuerpo.appendChild(h('tr', {}, h('td', {}, f.decada + '–' + (f.decada + 9)), num(f.e0, f.b0), num(f.e[5], f.b[5]), num(f.e[15], f.b[15]), num(f.e[30], f.b[30]), num(f.e[45], f.b[45]), num(f.e[60], f.b[60]),
+            h('td', { 'class': 'num' }, f.l5 === null ? '' : Math.round(f.l5 * 100) + ' %'), h('td', {}, calidad)));
+        });
+        tabla.appendChild(tablaDe(['Década', ['Al nacer', 'num'], ['Restante a los 5', 'num'], ['a los 15', 'num'], ['a los 30', 'num'], ['a los 45', 'num'], ['a los 60', 'num'], ['Llega a los 5', 'num'], 'Calidad'],
+          cuerpo, {}, 'Esperanza de vida restante por década y edad'));
+      }
+      escuchar(['esp-pais', 'esp-sexo', 'esp-bandas'], 'change', esperanza);
+      esperanza();
+    }
+
+    seccionEsperanza();
+  };
+
+})(globalThis.MortalidadModulos = globalThis.MortalidadModulos || {});
+// La sección «Edades de muerte» de vista.html: estadística de población por país y década (nunca de una persona).
+(function (M) {
+  'use strict';
+
+  M.vistaMuertes = function (ctx) {
+    var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, coma = ctx.coma, llenar = ctx.llenar,
+        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, paises = ctx.paises;
+    function seccionMuertes() {
+      llenar('mue-pais', [['', '(elige un país)']].concat(paises));
+      $('mue-pais').value = 'CL';
+      function muertes() {
+        var codigo = $('mue-pais').value, anio = parseInt($('mue-anio').value, 10), sexo = $('mue-sexo').value;
+        var desde = parseInt($('mue-desde').value, 10);
+        var salida = limpiar($('mue-resultado'));
+        if (!codigo || isNaN(anio)) { salida.appendChild(vacio('Elige un país y un año.')); return; }
+        var comunes = m.edadesDeMuerteComunes(codigo, anio, desde, sexo);
+        if (comunes === null) {
+          salida.appendChild(vacio('No hay datos para ese país, año y sexo (hay de 1800 a 2009 para ambos sexos, y desde 1950 por sexo, y hace falta la mortalidad infantil del país).'));
+          return;
+        }
+        var decada = Math.floor(anio / 10) * 10;
+        var etiqueta = function (n) { return n === 'p50' ? 'la mitad' : n.slice(1) + ' %'; };
+        var cuerpo = h('tbody');
+        ['p10', 'p25', 'p50', 'p75', 'p90'].forEach(function (n) {
+          cuerpo.appendChild(h('tr', {}, h('td', {}, 'Había muerto ' + etiqueta(n) + ' antes de los…'), h('td', { 'class': 'num' }, comunes[n].toFixed(1) + ' años')));
+        });
+        salida.appendChild(h('p', {}, 'Década ' + decada + '–' + (decada + 9) + ', ' + (desde ? 'de quienes llegaban a los ' + desde + ' años' : 'de todos los nacidos') + ':'));
+        salida.appendChild(tablaDe(['Parte de las muertes', ['Edad', 'num']], cuerpo));
+        if (desde === 0) {
+          var filas = h('tbody');
+          [1, 5, 15, 40, 60].forEach(function (e) {
+            var p = m.probabilidadDeLlegarA(codigo, anio, e, sexo);
+            filas.appendChild(h('tr', {}, h('td', {}, 'Llegaban a ' + (e === 1 ? 'el año' : 'los ' + e + ' años')), h('td', { 'class': 'num' }, (p * 100).toFixed(0) + ' %'), h('td', { 'class': 'num' }, coma(p * 10, 1) + ' de cada 10 nacidos')));
+          });
+          salida.appendChild(tablaDe(['Supervivencia', ['Proporción', 'num'], ['De 10 niños', 'num']], filas));
+        }
+      }
+      escuchar(['mue-pais', 'mue-anio', 'mue-sexo', 'mue-desde'], 'input', muertes);
+      muertes();
+    }
+
+    seccionMuertes();
+  };
+
+})(globalThis.MortalidadModulos = globalThis.MortalidadModulos || {});
+// Las secciones «Londres» e «Inglaterra» de vista.html: las muertes por año y las tasas de natalidad y mortalidad.
+(function (M) {
+  'use strict';
+
+  M.vistaSeries = function (ctx) {
+    var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, miles = ctx.miles, coma = ctx.coma, vacio = ctx.vacio,
+        grafico = ctx.grafico;
+    function seccionLondres() {
+      var londres = [];
+      for (var a = 1629; a <= 1902; a++) { var mm = m.muertesLondres(a); londres.push(mm === null ? null : [a, mm.totales]); }
+      $('lon-grafico').appendChild(grafico([{ nombre: 'Muertes por año (todas las causas)', color: 'var(--linea1)', puntos: londres }], 1629, 1902, 100000));
+      function londresAnio() {
+        var anio = parseInt($('lon-anio').value, 10);
+        var salida = limpiar($('lon-resultado'));
+        var r = isNaN(anio) ? null : m.muertesLondres(anio);
+        if (!r) { salida.appendChild(vacio('No hay dato de ese año (la serie va de 1629 a 1902 y tiene huecos).')); return; }
+        var x = m.excesoDeMuertesLondres(anio);
+        salida.appendChild(h('p', {}, h('strong', {}, miles(r.totales)), ' muertes en total, ', h('strong', {}, miles(r.viruela)), ' por viruela' + (x === null ? '.' : '; ' + coma(x, 2) + ' veces las de los años vecinos.')));
+      }
+      $('lon-anio').addEventListener('input', londresAnio);
+      londresAnio();
+    }
+
+    function seccionInglaterra() {
+      var inglaterra = [];
+      for (var ai = 1541; ai <= 2015; ai++) { var ti = m.tasasInglaterra(ai); if (ti !== null) inglaterra.push([ai, ti.mortalidad]); }
+      $('ing-grafico').appendChild(grafico([{ nombre: 'Muertes por mil habitantes', color: 'var(--linea1)', puntos: inglaterra }], 1541, 2015, 40));
+      function inglaterraAnio() {
+        var anio = parseInt($('ing-anio').value, 10);
+        var salida = limpiar($('ing-resultado'));
+        var t = isNaN(anio) ? null : m.tasasInglaterra(anio);
+        if (!t) { salida.appendChild(vacio('Ese año no tiene punto (hasta 1861 solo hay uno cada cinco años: 1541, 1546, 1551…; la serie termina en 2015).')); return; }
+        var x = m.excesoDeMortalidadInglaterra(anio);
+        salida.appendChild(h('p', {}, h('strong', {}, coma(t.mortalidad, 1)), ' muertes por mil habitantes y ', h('strong', {}, coma(t.natalidad, 1)), ' nacimientos por mil' + (x === null ? '.' : '; ' + coma(x, 2) + ' veces la mortalidad de los puntos vecinos.')));
+      }
+      function inglaterraAnormales() {
+        var umbral = parseFloat($('ing-umbral').value);
+        var salida = limpiar($('ing-anormales'));
+        if (isNaN(umbral)) return;
+        var r = m.aniosDeMortalidadAnormalInglaterra(umbral);
+        if (!r.length) { salida.appendChild(vacio('Ningún punto llega a ese exceso.')); return; }
+        salida.appendChild(h('p', {}, 'Puntos con mortalidad anormal: ' + r.map(function (e) { return e.anio + ' (' + coma(e.exceso, 2) + ' ×)'; }).join(', ') + '.'));
+      }
+      $('ing-anio').addEventListener('input', inglaterraAnio);
+      $('ing-umbral').addEventListener('input', inglaterraAnormales);
+      inglaterraAnio();
+      inglaterraAnormales();
+    }
+
+    seccionLondres();
+    seccionInglaterra();
+  };
+
+})(globalThis.MortalidadModulos = globalThis.MortalidadModulos || {});
+// La sección «Revisión del glosario» de vista.html: marcar términos y copiar las filas para datos/revisiones.csv.
+(function (M) {
+  'use strict';
+
+  M.vistaRevision = function (ctx) {
+    var T = ctx.T, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, llenar = ctx.llenar, escuchar = ctx.escuchar,
+        vacio = ctx.vacio, tablaDe = ctx.tablaDe, idiomaDe = ctx.idiomaDe, opcionesDeIdioma = ctx.opcionesDeIdioma,
+        DELICADAS = ctx.DELICADAS;
+    function seccionRevision() {
+      var terminos = Mortalidad.objetos(T.causas_historicas);
+      var revisiones = Mortalidad.objetos(T.revisiones);
+      var modernas = {};
+      Mortalidad.objetos(T.causas_modernas).forEach(function (c) { modernas[c.id] = c.nombre_spa; });
+      llenar('rev-idioma', opcionesDeIdioma);
+      $('rev-fecha').value = new Date().toISOString().slice(0, 10);
+      var marcas = {};   // clave -> { resultado, nota }
+      function clave(t) { return t.idioma + '|' + t.termino + '|' + t.causa_id; }
+      function yaRevisado(t) {
+        var huella = Mortalidad.huella(t.termino, t.idioma, t.causa_id, t.confianza);
+        return revisiones.some(function (r) {
+          return r.idioma === t.idioma && r.termino.toLowerCase() === t.termino.toLowerCase() && r.causa_id === t.causa_id &&
+            r.huella === huella && (r.resultado === 'correcto' || r.resultado === 'corregido');
+        });
+      }
+      function campoCsv(v) { return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+      function salidaRevision() {
+        var revisor = $('rev-revisor').value.trim(), fecha = $('rev-fecha').value, avisos = [], filas = [];
+        terminos.forEach(function (t) {
+          var marca = marcas[clave(t)];
+          if (!marca || !marca.resultado) return;
+          if (marca.resultado !== 'correcto' && !(marca.nota || '').trim()) avisos.push('«' + t.termino + '» (' + marca.resultado + ') necesita una nota.');
+          filas.push([t.idioma, t.termino, t.causa_id, Mortalidad.huella(t.termino, t.idioma, t.causa_id, t.confianza), marca.resultado, revisor, fecha, (marca.nota || '').trim()].map(campoCsv).join(','));
+        });
+        if (filas.length && !revisor) avisos.push('Escribe tu nombre.');
+        if (filas.length && !fecha) avisos.push('Elige la fecha.');
+        $('rev-avisos').textContent = avisos.length ? avisos.join(' ') : (filas.length ? filas.length + ' filas listas para copiar.' : 'Marca algún término.');
+        $('rev-salida').value = filas.join('\n');
+      }
+      function revision() {
+        var idioma = $('rev-idioma').value, ocultar = $('rev-ocultar').checked;
+        var tabla = limpiar($('rev-tabla'));
+        var delicadas = $('rev-delicadas').checked;
+        var lista = terminos.filter(function (t) { return t.idioma === idioma && !(ocultar && yaRevisado(t)) && (delicadas || DELICADAS[t.causa_id] !== 1); });
+        var ocultas = terminos.filter(function (t) { return t.idioma === idioma && !delicadas && DELICADAS[t.causa_id] === 1 && !(ocultar && yaRevisado(t)); }).length;
+        if (ocultas) tabla.appendChild(h('p', { 'class': 'nota' }, ocultas + ' términos de causas delicadas están ocultos: marca «Mostrar también las causas delicadas» para revisarlos.'));
+        var info = idiomaDe(idioma);
+        if (!lista.length) { tabla.appendChild(vacio('No hay términos por revisar en este idioma.')); salidaRevision(); return; }
+        var cuerpo = h('tbody');
+        lista.forEach(function (t) {
+          var k = clave(t), nombre = 'r-' + k;
+          var radios = [['', '—'], ['correcto', 'correcto'], ['corregir', 'corregir'], ['dudoso', 'dudoso']].map(function (o) {
+            var r = h('input', { type: 'radio', name: nombre, value: o[0] });
+            if ((marcas[k] ? marcas[k].resultado : '') === o[0]) r.checked = true;
+            r.addEventListener('change', function () { marcas[k] = { resultado: o[0], nota: marcas[k] ? marcas[k].nota : '' }; salidaRevision(); });
+            return h('label', { style: 'margin-right:.6rem;white-space:nowrap' }, r, ' ' + o[1]);
+          });
+          var nota = h('input', { type: 'text', 'aria-label': 'Nota sobre ' + t.termino, style: 'width:100%', value: marcas[k] ? marcas[k].nota || '' : '' });
+          nota.addEventListener('input', function () { marcas[k] = { resultado: marcas[k] ? marcas[k].resultado : '', nota: nota.value }; salidaRevision(); });
+          cuerpo.appendChild(h('tr', {}, h('td', { dir: info[3] ? 'rtl' : 'ltr', lang: idioma }, h('strong', {}, t.termino)), h('td', {}, modernas[t.causa_id] || t.causa_id), h('td', {}, h('span', { 'class': 'etiqueta' }, t.confianza)), h('td', {}, radios), h('td', {}, nota)));
+        });
+        tabla.appendChild(tablaDe(['Término', 'Causa moderna que se le asigna', 'Confianza', '¿Es correcto?', 'Nota'], cuerpo));
+        salidaRevision();
+      }
+      escuchar(['rev-idioma', 'rev-ocultar', 'rev-delicadas'], 'change', revision);
+      escuchar(['rev-revisor', 'rev-fecha'], 'input', salidaRevision);
+      $('rev-copiar').addEventListener('click', function () {
+        var texto = $('rev-salida').value;
+        if (!texto) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(texto).catch(function () { $('rev-salida').select(); });
+        else { $('rev-salida').select(); document.execCommand('copy'); }
+      });
+      revision();
+    }
+
+    seccionRevision();
+  };
+
+})(globalThis.MortalidadModulos = globalThis.MortalidadModulos || {});
 // La página vista.html: cada sección lee de Mortalidad (js/mortalidad.js) y pinta con el DOM, sin dependencias.
+// Las secciones y los ayudantes están en js/vista/ (el orden, en js/vista/modulos.json); este archivo las arma y las llama.
 // vista_html.py incrusta este archivo en vista_plantilla.html y llama a iniciarVista con las tablas y los idiomas.
 // Como va dentro de un <script>, no puede llevar la etiqueta que lo cierra ni las marcas de la plantilla.
 function iniciarVista(T, IDIOMAS) {
   'use strict';
-  var m = Mortalidad.crear(T);
-  var $ = function (id) { return document.getElementById(id); };
-  var NS = 'http://www.w3.org/2000/svg';
-  // Causas que se muestran detrás de un aviso (los datos y las consultas no cambian; es solo la vista). Ver PRIVACIDAD.md, §3.7.
-  var DELICADAS = { suicidio: 1, locura: 1, sifilis: 1, lepra: 1, muerte_de_parto: 1, fiebre_puerperal: 1 };
-  var paises = T.paises.filas.map(function (f) { return [f[0], f[1]]; }).sort(function (a, b) { return a[1].localeCompare(b[1], 'es'); });
-  var opcionesDeIdioma = IDIOMAS.map(function (i) { return [i[0], i[1] + ' (' + i[2] + ')']; });
+  var V = globalThis.MortalidadModulos;
+  var dom = V.vistaDom.crear(IDIOMAS);
+  // Lo que comparten las secciones (js/vista/): las consultas, los datos, los ayudantes del DOM y los gráficos.
+  var ctx = Object.assign({
+    m: Mortalidad.crear(T),
+    T: T,
+    IDIOMAS: IDIOMAS,
+    // Causas que se muestran detrás de un aviso (los datos y las consultas no cambian; es solo la vista). Ver PRIVACIDAD.md, §3.7.
+    DELICADAS: { suicidio: 1, locura: 1, sifilis: 1, lepra: 1, muerte_de_parto: 1, fiebre_puerperal: 1 },
+    paises: T.paises.filas.map(function (f) { return [f[0], f[1]]; }).sort(function (a, b) { return a[1].localeCompare(b[1], 'es'); }),
+    opcionesDeIdioma: IDIOMAS.map(function (i) { return [i[0], i[1] + ' (' + i[2] + ')']; }),
+  }, dom, V.vistaGrafico.crear(dom));
+  var $ = dom.$;
 
-  // ---- Ayudantes del DOM
-  function conAtributos(e, atributos) {
-    Object.keys(atributos || {}).forEach(function (k) { e.setAttribute(k, atributos[k]); });
-    return e;
-  }
-  function h(tag, atributos) {
-    var e = conAtributos(document.createElement(tag), atributos);
-    var agregar = function (c) {
-      if (Array.isArray(c)) c.forEach(agregar);
-      else if (c !== null && c !== undefined && c !== false) e.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
-    };
-    for (var i = 2; i < arguments.length; i++) agregar(arguments[i]);
-    return e;
-  }
-  function s(tag, atributos, texto) {
-    var e = conAtributos(document.createElementNS(NS, tag), atributos);
-    if (texto !== undefined) e.textContent = texto;
-    return e;
-  }
-  function limpiar(e) { while (e.firstChild) e.removeChild(e.firstChild); return e; }
-  function miles(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
-  function coma(n, decimales) { return n.toFixed(decimales).replace('.', ','); }
-  function opcion(valor, texto) { return h('option', { value: valor }, texto); }
-  // Agrega las opciones [valor, texto] a un <select> (por su id) o a un <optgroup>.
-  function llenar(destino, opciones) {
-    var e = typeof destino === 'string' ? $(destino) : destino;
-    opciones.forEach(function (o) { e.appendChild(opcion(o[0], o[1])); });
-  }
-  function escuchar(ids, evento, funcion) { ids.forEach(function (id) { $(id).addEventListener(evento, funcion); }); }
-  function vacio(texto, extra) { return h('p', Object.assign({ 'class': 'vacio' }, extra), texto); }
-  // Una tabla con su cabecera: cada cabecera es un texto o [texto, clase]; `titulo` es un <caption> solo para lectores de pantalla.
-  function tablaDe(cabeceras, cuerpo, atributos, titulo) {
-    var ths = cabeceras.map(function (c) { return Array.isArray(c) ? h('th', { 'class': c[1] }, c[0]) : h('th', {}, c); });
-    return h('table', atributos, titulo ? h('caption', { 'class': 'sr' }, titulo) : null, h('thead', {}, h('tr', {}, ths)), cuerpo);
-  }
-  function idiomaDe(codigo) { return IDIOMAS.filter(function (i) { return i[0] === codigo; })[0]; }
-
-  // ---- Gráficos (SVG a mano)
-  // series: [{nombre, color, trazo, puntos: [[x, y], ...]}]
-  function grafico(series, xmin, xmax, ymax) {
-    var W = 640, H = 300, ml = 40, mr = 12, mt = 12, mb = 28;
-    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, focusable: 'false' });
-    var X = function (x) { return ml + (x - xmin) / (xmax - xmin) * (W - ml - mr); };
-    var Y = function (y) { return H - mb - y / ymax * (H - mt - mb); };
-    for (var i = 0; i <= 4; i++) {
-      var v = ymax * i / 4;
-      svg.appendChild(s('line', { 'class': 'eje', x1: ml, x2: W - mr, y1: Y(v), y2: Y(v) }));
-      svg.appendChild(s('text', { x: ml - 4, y: Y(v) + 4, 'text-anchor': 'end' }, miles(v)));
-    }
-    var paso = (xmax - xmin) > 150 ? 50 : 25;
-    for (var x = Math.ceil(xmin / paso) * paso; x <= xmax; x += paso) {
-      svg.appendChild(s('text', { x: X(x), y: H - 8, 'text-anchor': 'middle' }, String(x)));
-    }
-    series.forEach(function (serie) {
-      if (serie.banda && serie.banda.length > 1) {
-        var arriba = serie.banda.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(Math.min(p[2], ymax)).toFixed(1); });
-        var abajo = serie.banda.slice().reverse().map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(Math.max(p[1], 0)).toFixed(1); });
-        svg.appendChild(s('polygon', { points: arriba.concat(abajo).join(' '), style: 'fill:' + serie.color + ';fill-opacity:.18;stroke:none' }));
-      }
-      var trozos = [], actual = [];
-      serie.puntos.forEach(function (p) { if (p === null) { if (actual.length) trozos.push(actual); actual = []; } else actual.push(X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)); });
-      if (actual.length) trozos.push(actual);
-      trozos.forEach(function (t) { svg.appendChild(s('polyline', { points: t.join(' '), fill: 'none', style: 'stroke:' + serie.color, 'stroke-width': 2, 'stroke-dasharray': serie.trazo || 'none' })); });
-    });
-    return svg;
-  }
-
-  function leyenda(series) {
-    var ul = h('ul', { 'class': 'leyenda' });
-    series.forEach(function (serie) {
-      var muestra = s('svg', { viewBox: '0 0 32 10', width: 32, height: 10, 'aria-hidden': 'true', style: 'width:2rem;height:.65rem;flex:none' });
-      muestra.appendChild(s('line', { x1: 1, x2: 31, y1: 5, y2: 5, 'stroke-width': 2, 'stroke-dasharray': serie.trazo || 'none', style: 'stroke:' + serie.color }));
-      ul.appendChild(h('li', {}, muestra, serie.nombre));
-    });
-    return ul;
-  }
-
-  // ---- Secciones
   var secciones = ['causas', 'epidemias', 'esperanza', 'muertes', 'londres', 'inglaterra', 'revision'];
   function mostrar(nombre) {
     secciones.forEach(function (x) { $(x).hidden = x !== nombre; });
@@ -683,288 +1178,13 @@ function iniciarVista(T, IDIOMAS) {
     });
   }
 
-  // ---- Causas de defunción
-  // Las series de 4 o más códigos consecutivos («X60, …, X84») se acortan a «X60–X84»; igual que cie10_compacto de textos.py.
-  function cie10Compacto(codigos) {
-    var salida = [], i = 0;
-    while (i < codigos.length) {
-      var j = i;
-      while (j + 1 < codigos.length && codigos[j].indexOf('.') < 0 && codigos[j + 1].indexOf('.') < 0 &&
-             codigos[j + 1].charAt(0) === codigos[j].charAt(0) && parseInt(codigos[j + 1].slice(1), 10) === parseInt(codigos[j].slice(1), 10) + 1) j++;
-      if (j - i + 1 >= 4) salida.push(codigos[i] + '–' + codigos[j]);
-      else for (var k = i; k <= j; k++) salida.push(codigos[k]);
-      i = j + 1;
-    }
-    return salida.join(', ');
-  }
-  function seccionCausas() {
-    var reveladoPara = '';
-    llenar('causa-idioma', opcionesDeIdioma);
-    function causas() {
-      var termino = $('causa-termino').value.trim();
-      var idioma = $('causa-idioma').value;
-      var salida = limpiar($('causa-resultado'));
-      salida.dir = idiomaDe(idioma)[3] ? 'rtl' : 'ltr';
-      if (!termino) { salida.appendChild(vacio('Escribe un término tal como aparece en el registro.')); return; }
-      var r = m.causaModerna(termino, idioma);
-      if (!r.length) {
-        salida.appendChild(vacio('No está en el glosario de ese idioma (eso no quiere decir que no exista: el glosario es un borrador pequeño).', { dir: 'ltr' }));
-        return;
-      }
-      var clave = idioma + '|' + termino;
-      if (reveladoPara !== clave && r.some(function (x) { return DELICADAS[x.causa_id] === 1; })) {
-        var boton = h('button', { type: 'button', id: 'causa-mostrar' }, 'Mostrar de todos modos');
-        boton.addEventListener('click', function () { reveladoPara = clave; causas(); });
-        salida.appendChild(h('div', { 'class': 'aviso', role: 'note', dir: 'ltr' },
-          h('p', {}, h('strong', {}, 'Este término puede referirse a una causa delicada'), ' (suicidio, enfermedad mental, sífilis, lepra o muerte en el parto). Es vocabulario de los registros antiguos, no un diagnóstico, y no dice nada de ninguna persona: aparece en el glosario porque los registros lo usaban.'),
-          boton));
-        return;
-      }
-      var cuerpo = h('tbody');
-      r.forEach(function (x) {
-        cuerpo.appendChild(h('tr', {}, h('td', {}, x.nombre), h('td', {}, cie10Compacto(x.cie10)), h('td', {}, h('span', { 'class': 'etiqueta' }, x.confianza)), h('td', {}, x.nota)));
-      });
-      salida.appendChild(tablaDe(['Causa moderna posible', 'CIE-10', 'Confianza', 'Nota'], cuerpo, { dir: 'ltr' }));
-    }
-    $('causa-termino').addEventListener('input', causas);
-    $('causa-idioma').addEventListener('change', causas);
-    causas();
-  }
-
-  // ---- Epidemias
-  function seccionEpidemias() {
-    llenar('epi-pais', [['', '(todos)']].concat(paises));
-    llenar('epi-region', [['', '(todas)']].concat(Mortalidad.REGIONES.map(function (r) { return [r, r]; })));
-    function epidemias() {
-      var anio = parseInt($('epi-anio').value, 10);
-      var salida = limpiar($('epi-resultado'));
-      if (isNaN(anio)) { salida.appendChild(vacio('Escribe un año.')); return; }
-      var r = m.epidemiasEn(anio, $('epi-region').value || null, $('epi-pais').value || null);
-      if (!r.length) { salida.appendChild(vacio('Ninguna epidemia de la lista cubre ese año y ese lugar.')); return; }
-      var cuerpo = h('tbody');
-      r.forEach(function (e) {
-        var anios = e.hasta === '' ? e.desde + '–…' : (e.desde === e.hasta ? e.desde : e.desde + '–' + e.hasta);
-        var muertes = e.muertes_min ? (e.muertes_min === e.muertes_max ? miles(e.muertes_min) : miles(e.muertes_min) + '–' + miles(e.muertes_max)) : '';
-        var texto = [muertes, e.mortalidad].filter(Boolean).join(': ');
-        cuerpo.appendChild(h('tr', {}, h('td', {}, anios), h('td', {}, e.nombre), h('td', {}, e.paises.length ? e.paises.join(', ') : e.regiones.join(', ')), h('td', {}, texto), h('td', {}, h('span', { 'class': 'etiqueta' }, e.confianza), h('span', { 'class': 'etiqueta' }, e.estado))));
-      });
-      salida.appendChild(tablaDe(['Años', 'Epidemia', 'Dónde', 'Muertes', 'Confianza · estado'], cuerpo));
-    }
-    escuchar(['epi-anio', 'epi-pais', 'epi-region'], 'input', epidemias);
-    epidemias();
-  }
-
-  // ---- Esperanza de vida
-  function seccionEsperanza() {
-    llenar('esp-pais', [['', '(elige un país)']].concat(paises));
-    var regionesRiley = h('optgroup', { label: 'Regiones (solo el valor previo a la transición, 1770)' });
-    llenar(regionesRiley, Mortalidad.REGIONES.map(function (r) { return ['R:' + r, r]; }));
-    $('esp-pais').appendChild(regionesRiley);
-    $('esp-pais').value = 'SE';
-    function esperanza() {
-      var codigo = $('esp-pais').value, sexo = $('esp-sexo').value, bandas = $('esp-bandas').checked;
-      var tabla = limpiar($('esp-tabla')), graf = limpiar($('esp-grafico'));
-      if (!codigo) return;
-      var EDADES = [5, 15, 30, 45, 60];
-      var filas = [], nacer = [], banda0 = [], porEdad = {};
-      EDADES.forEach(function (x) { porEdad[x] = []; });
-      for (var d = 1500; d <= 2000; d += 10) {
-        var e0 = m.esperanzaRestante(codigo, d, 0, sexo);
-        if (e0 === null) continue;
-        var b0 = m.bandaEsperanza(codigo, d, 0, sexo);
-        nacer.push([d + 5, e0]);
-        if (b0) banda0.push([d + 5, b0[0], b0[1]]);
-        var fila = { decada: d, e0: e0, b0: b0, e: {}, b: {}, l5: sexo === 'T' ? m.supervivencia(codigo, d, 5, 'T') : null };
-        EDADES.forEach(function (x) {
-          var e = m.esperanzaRestante(codigo, d, x, sexo);
-          fila.e[x] = e;
-          fila.b[x] = e === null ? null : m.bandaEsperanza(codigo, d, x, sexo);
-          porEdad[x].push(e === null ? null : [d + 5, x + e]);
-        });
-        filas.push(fila);
-      }
-      if (!filas.length) { tabla.appendChild(vacio('No hay datos de este país' + (sexo === 'T' ? '.' : ' para ese sexo (hay desde 1950).'))); return; }
-      var xmin = Math.floor(filas[0].decada / 50) * 50;
-      var series = [{ nombre: 'Al nacer', color: 'var(--linea1)', puntos: nacer, banda: bandas ? banda0 : null }];
-      var estilos = [['var(--linea2)', '5 4'], ['var(--linea3)', '2 3'], ['var(--linea4)', '8 3 2 3'], ['var(--linea5)', '1 4']];
-      [[5, 0], [15, 1], [45, 2], [60, 3]].forEach(function (p) {
-        if (porEdad[p[0]].some(function (v) { return v !== null; })) {
-          series.push({ nombre: 'Edad media de muerte de quien cumplía ' + p[0], color: estilos[p[1]][0], trazo: estilos[p[1]][1], puntos: porEdad[p[0]] });
-        }
-      });
-      graf.appendChild(grafico(series, xmin, 2010, 100));
-      graf.appendChild(leyenda(series));
-      var cuerpo = h('tbody');
-      var num = function (v, b) {
-        var texto = v === null ? '' : v.toFixed(1) + (bandas && b ? ' (' + b[0].toFixed(1) + '–' + b[1].toFixed(1) + ')' : '');
-        return h('td', { 'class': 'num' }, texto);
-      };
-      filas.forEach(function (f) {
-        var calidad = f.decada < 1950 ? 'estimación (C)' : (sexo === 'T' ? 'ONU (B); desde los 15, modelo (C)' : 'ONU (B); desde los 5, modelo (C)');
-        cuerpo.appendChild(h('tr', {}, h('td', {}, f.decada + '–' + (f.decada + 9)), num(f.e0, f.b0), num(f.e[5], f.b[5]), num(f.e[15], f.b[15]), num(f.e[30], f.b[30]), num(f.e[45], f.b[45]), num(f.e[60], f.b[60]),
-          h('td', { 'class': 'num' }, f.l5 === null ? '' : Math.round(f.l5 * 100) + ' %'), h('td', {}, calidad)));
-      });
-      tabla.appendChild(tablaDe(['Década', ['Al nacer', 'num'], ['Restante a los 5', 'num'], ['a los 15', 'num'], ['a los 30', 'num'], ['a los 45', 'num'], ['a los 60', 'num'], ['Llega a los 5', 'num'], 'Calidad'],
-        cuerpo, {}, 'Esperanza de vida restante por década y edad'));
-    }
-    escuchar(['esp-pais', 'esp-sexo', 'esp-bandas'], 'change', esperanza);
-    esperanza();
-  }
-
-  // ---- Edades de muerte
-  function seccionMuertes() {
-    llenar('mue-pais', [['', '(elige un país)']].concat(paises));
-    $('mue-pais').value = 'CL';
-    function muertes() {
-      var codigo = $('mue-pais').value, anio = parseInt($('mue-anio').value, 10), sexo = $('mue-sexo').value;
-      var desde = parseInt($('mue-desde').value, 10);
-      var salida = limpiar($('mue-resultado'));
-      if (!codigo || isNaN(anio)) { salida.appendChild(vacio('Elige un país y un año.')); return; }
-      var comunes = m.edadesDeMuerteComunes(codigo, anio, desde, sexo);
-      if (comunes === null) {
-        salida.appendChild(vacio('No hay datos para ese país, año y sexo (hay de 1800 a 2009 para ambos sexos, y desde 1950 por sexo, y hace falta la mortalidad infantil del país).'));
-        return;
-      }
-      var decada = Math.floor(anio / 10) * 10;
-      var etiqueta = function (n) { return n === 'p50' ? 'la mitad' : n.slice(1) + ' %'; };
-      var cuerpo = h('tbody');
-      ['p10', 'p25', 'p50', 'p75', 'p90'].forEach(function (n) {
-        cuerpo.appendChild(h('tr', {}, h('td', {}, 'Había muerto ' + etiqueta(n) + ' antes de los…'), h('td', { 'class': 'num' }, comunes[n].toFixed(1) + ' años')));
-      });
-      salida.appendChild(h('p', {}, 'Década ' + decada + '–' + (decada + 9) + ', ' + (desde ? 'de quienes llegaban a los ' + desde + ' años' : 'de todos los nacidos') + ':'));
-      salida.appendChild(tablaDe(['Parte de las muertes', ['Edad', 'num']], cuerpo));
-      if (desde === 0) {
-        var filas = h('tbody');
-        [1, 5, 15, 40, 60].forEach(function (e) {
-          var p = m.probabilidadDeLlegarA(codigo, anio, e, sexo);
-          filas.appendChild(h('tr', {}, h('td', {}, 'Llegaban a ' + (e === 1 ? 'el año' : 'los ' + e + ' años')), h('td', { 'class': 'num' }, (p * 100).toFixed(0) + ' %'), h('td', { 'class': 'num' }, coma(p * 10, 1) + ' de cada 10 nacidos')));
-        });
-        salida.appendChild(tablaDe(['Supervivencia', ['Proporción', 'num'], ['De 10 niños', 'num']], filas));
-      }
-    }
-    escuchar(['mue-pais', 'mue-anio', 'mue-sexo', 'mue-desde'], 'input', muertes);
-    muertes();
-  }
-
-  // ---- Londres
-  function seccionLondres() {
-    var londres = [];
-    for (var a = 1629; a <= 1902; a++) { var mm = m.muertesLondres(a); londres.push(mm === null ? null : [a, mm.totales]); }
-    $('lon-grafico').appendChild(grafico([{ nombre: 'Muertes por año (todas las causas)', color: 'var(--linea1)', puntos: londres }], 1629, 1902, 100000));
-    function londresAnio() {
-      var anio = parseInt($('lon-anio').value, 10);
-      var salida = limpiar($('lon-resultado'));
-      var r = isNaN(anio) ? null : m.muertesLondres(anio);
-      if (!r) { salida.appendChild(vacio('No hay dato de ese año (la serie va de 1629 a 1902 y tiene huecos).')); return; }
-      var x = m.excesoDeMuertesLondres(anio);
-      salida.appendChild(h('p', {}, h('strong', {}, miles(r.totales)), ' muertes en total, ', h('strong', {}, miles(r.viruela)), ' por viruela' + (x === null ? '.' : '; ' + coma(x, 2) + ' veces las de los años vecinos.')));
-    }
-    $('lon-anio').addEventListener('input', londresAnio);
-    londresAnio();
-  }
-
-  // ---- Inglaterra
-  function seccionInglaterra() {
-    var inglaterra = [];
-    for (var ai = 1541; ai <= 2015; ai++) { var ti = m.tasasInglaterra(ai); if (ti !== null) inglaterra.push([ai, ti.mortalidad]); }
-    $('ing-grafico').appendChild(grafico([{ nombre: 'Muertes por mil habitantes', color: 'var(--linea1)', puntos: inglaterra }], 1541, 2015, 40));
-    function inglaterraAnio() {
-      var anio = parseInt($('ing-anio').value, 10);
-      var salida = limpiar($('ing-resultado'));
-      var t = isNaN(anio) ? null : m.tasasInglaterra(anio);
-      if (!t) { salida.appendChild(vacio('Ese año no tiene punto (hasta 1861 solo hay uno cada cinco años: 1541, 1546, 1551…; la serie termina en 2015).')); return; }
-      var x = m.excesoDeMortalidadInglaterra(anio);
-      salida.appendChild(h('p', {}, h('strong', {}, coma(t.mortalidad, 1)), ' muertes por mil habitantes y ', h('strong', {}, coma(t.natalidad, 1)), ' nacimientos por mil' + (x === null ? '.' : '; ' + coma(x, 2) + ' veces la mortalidad de los puntos vecinos.')));
-    }
-    function inglaterraAnormales() {
-      var umbral = parseFloat($('ing-umbral').value);
-      var salida = limpiar($('ing-anormales'));
-      if (isNaN(umbral)) return;
-      var r = m.aniosDeMortalidadAnormalInglaterra(umbral);
-      if (!r.length) { salida.appendChild(vacio('Ningún punto llega a ese exceso.')); return; }
-      salida.appendChild(h('p', {}, 'Puntos con mortalidad anormal: ' + r.map(function (e) { return e.anio + ' (' + coma(e.exceso, 2) + ' ×)'; }).join(', ') + '.'));
-    }
-    $('ing-anio').addEventListener('input', inglaterraAnio);
-    $('ing-umbral').addEventListener('input', inglaterraAnormales);
-    inglaterraAnio();
-    inglaterraAnormales();
-  }
-
-  // ---- Revisión del glosario
-  function seccionRevision() {
-    var terminos = Mortalidad.objetos(T.causas_historicas);
-    var revisiones = Mortalidad.objetos(T.revisiones);
-    var modernas = {};
-    Mortalidad.objetos(T.causas_modernas).forEach(function (c) { modernas[c.id] = c.nombre_spa; });
-    llenar('rev-idioma', opcionesDeIdioma);
-    $('rev-fecha').value = new Date().toISOString().slice(0, 10);
-    var marcas = {};   // clave -> { resultado, nota }
-    function clave(t) { return t.idioma + '|' + t.termino + '|' + t.causa_id; }
-    function yaRevisado(t) {
-      var huella = Mortalidad.huella(t.termino, t.idioma, t.causa_id, t.confianza);
-      return revisiones.some(function (r) {
-        return r.idioma === t.idioma && r.termino.toLowerCase() === t.termino.toLowerCase() && r.causa_id === t.causa_id &&
-          r.huella === huella && (r.resultado === 'correcto' || r.resultado === 'corregido');
-      });
-    }
-    function campoCsv(v) { return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-    function salidaRevision() {
-      var revisor = $('rev-revisor').value.trim(), fecha = $('rev-fecha').value, avisos = [], filas = [];
-      terminos.forEach(function (t) {
-        var marca = marcas[clave(t)];
-        if (!marca || !marca.resultado) return;
-        if (marca.resultado !== 'correcto' && !(marca.nota || '').trim()) avisos.push('«' + t.termino + '» (' + marca.resultado + ') necesita una nota.');
-        filas.push([t.idioma, t.termino, t.causa_id, Mortalidad.huella(t.termino, t.idioma, t.causa_id, t.confianza), marca.resultado, revisor, fecha, (marca.nota || '').trim()].map(campoCsv).join(','));
-      });
-      if (filas.length && !revisor) avisos.push('Escribe tu nombre.');
-      if (filas.length && !fecha) avisos.push('Elige la fecha.');
-      $('rev-avisos').textContent = avisos.length ? avisos.join(' ') : (filas.length ? filas.length + ' filas listas para copiar.' : 'Marca algún término.');
-      $('rev-salida').value = filas.join('\n');
-    }
-    function revision() {
-      var idioma = $('rev-idioma').value, ocultar = $('rev-ocultar').checked;
-      var tabla = limpiar($('rev-tabla'));
-      var delicadas = $('rev-delicadas').checked;
-      var lista = terminos.filter(function (t) { return t.idioma === idioma && !(ocultar && yaRevisado(t)) && (delicadas || DELICADAS[t.causa_id] !== 1); });
-      var ocultas = terminos.filter(function (t) { return t.idioma === idioma && !delicadas && DELICADAS[t.causa_id] === 1 && !(ocultar && yaRevisado(t)); }).length;
-      if (ocultas) tabla.appendChild(h('p', { 'class': 'nota' }, ocultas + ' términos de causas delicadas están ocultos: marca «Mostrar también las causas delicadas» para revisarlos.'));
-      var info = idiomaDe(idioma);
-      if (!lista.length) { tabla.appendChild(vacio('No hay términos por revisar en este idioma.')); salidaRevision(); return; }
-      var cuerpo = h('tbody');
-      lista.forEach(function (t) {
-        var k = clave(t), nombre = 'r-' + k;
-        var radios = [['', '—'], ['correcto', 'correcto'], ['corregir', 'corregir'], ['dudoso', 'dudoso']].map(function (o) {
-          var r = h('input', { type: 'radio', name: nombre, value: o[0] });
-          if ((marcas[k] ? marcas[k].resultado : '') === o[0]) r.checked = true;
-          r.addEventListener('change', function () { marcas[k] = { resultado: o[0], nota: marcas[k] ? marcas[k].nota : '' }; salidaRevision(); });
-          return h('label', { style: 'margin-right:.6rem;white-space:nowrap' }, r, ' ' + o[1]);
-        });
-        var nota = h('input', { type: 'text', 'aria-label': 'Nota sobre ' + t.termino, style: 'width:100%', value: marcas[k] ? marcas[k].nota || '' : '' });
-        nota.addEventListener('input', function () { marcas[k] = { resultado: marcas[k] ? marcas[k].resultado : '', nota: nota.value }; salidaRevision(); });
-        cuerpo.appendChild(h('tr', {}, h('td', { dir: info[3] ? 'rtl' : 'ltr', lang: idioma }, h('strong', {}, t.termino)), h('td', {}, modernas[t.causa_id] || t.causa_id), h('td', {}, h('span', { 'class': 'etiqueta' }, t.confianza)), h('td', {}, radios), h('td', {}, nota)));
-      });
-      tabla.appendChild(tablaDe(['Término', 'Causa moderna que se le asigna', 'Confianza', '¿Es correcto?', 'Nota'], cuerpo));
-      salidaRevision();
-    }
-    escuchar(['rev-idioma', 'rev-ocultar', 'rev-delicadas'], 'change', revision);
-    escuchar(['rev-revisor', 'rev-fecha'], 'input', salidaRevision);
-    $('rev-copiar').addEventListener('click', function () {
-      var texto = $('rev-salida').value;
-      if (!texto) return;
-      if (navigator.clipboard) navigator.clipboard.writeText(texto).catch(function () { $('rev-salida').select(); });
-      else { $('rev-salida').select(); document.execCommand('copy'); }
-    });
-    revision();
-  }
-
   navegacion();
-  seccionCausas();
-  seccionEpidemias();
-  seccionEsperanza();
-  seccionMuertes();
-  seccionLondres();
-  seccionInglaterra();
-  seccionRevision();
+  V.vistaCausas(ctx);
+  V.vistaEpidemias(ctx);
+  V.vistaEsperanza(ctx);
+  V.vistaMuertes(ctx);
+  V.vistaSeries(ctx);
+  V.vistaRevision(ctx);
   var inicial = location.hash.slice(1);
   if (secciones.indexOf(inicial) >= 0) mostrar(inicial);
 }

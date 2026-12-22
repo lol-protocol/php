@@ -19,10 +19,18 @@
       return Math.hypot(dos[0].x - dos[1].x, dos[0].y - dos[1].y);
     }
 
+    // Con dos punteros empieza un pellizco desde la distancia actual; con uno o con tres, no hay pellizco.
+    function empezarPellizco() {
+      pellizco = punteros.size === 2 ? { separacion: separacionEntrePunteros(), distancia: estado.distancia } : null;
+    }
+
     canvas.addEventListener('pointerdown', function (e) {
+      // El botón derecho abre el menú del navegador, que puede quedarse con el «pointerup»: el puntero quedaría
+      // apretado para siempre y la vista seguiría al ratón sin ningún botón pulsado.
+      if (e.button !== 0) return;
       punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
       canvas.setPointerCapture(e.pointerId);
-      if (punteros.size === 2) pellizco = { separacion: separacionEntrePunteros(), distancia: estado.distancia };
+      empezarPellizco();
     });
     canvas.addEventListener('pointermove', function (e) {
       const p = punteros.get(e.pointerId);
@@ -42,7 +50,7 @@
     });
     function soltar(e) {
       punteros.delete(e.pointerId);
-      pellizco = null;   // si queda un dedo, sigue girando desde donde está: su posición ya está guardada
+      empezarPellizco();   // si de tres dedos quedan dos, siguen acercando; si queda uno, gira desde donde está
       pedirDibujo();
     }
     canvas.addEventListener('pointerup', soltar);

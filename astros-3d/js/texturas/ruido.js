@@ -35,28 +35,29 @@
     return h >>> 0;
   }
 
-  function hashCelda(ix, iy, iz, semilla) {
-    let h = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) +
-      Math.imul(iz, 2147483647) + Math.imul(semilla, 1274126177);
-    h = Math.imul(h ^ (h >>> 13), 1103515245);
+  // Valor pseudoaleatorio de una esquina de la rejilla, en [0, 1), desde su mezcla de coordenadas y semilla.
+  function valorDeEsquina(mezcla) {
+    let h = Math.imul(mezcla ^ (mezcla >>> 13), 1103515245);
     h ^= h >>> 16;
     return (h >>> 0) / 4294967296;
   }
 
-  // Ruido de valor en 3D, en [0, 1).
+  const PRIMO_X = 374761393, PRIMO_Y = 668265263, PRIMO_Z = 2147483647, PRIMO_SEMILLA = 1274126177;
+
+  // Ruido de valor en 3D, en [0, 1): interpola las 8 esquinas de la celda. Se llama decenas de millones de veces por
+  // textura, así que las esquinas van escritas una a una, sin bucles, y cada producto se calcula una sola vez. El
+  // orden de las sumas importa: con otro, el redondeo cambia y las texturas dejan de ser las mismas.
   function ruido3(x, y, z, semilla) {
     const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
     const fx = suavizar(x - ix), fy = suavizar(y - iy), fz = suavizar(z - iz);
-    let r = 0;
-    for (let dz = 0; dz < 2; dz++) {
-      for (let dy = 0; dy < 2; dy++) {
-        for (let dx = 0; dx < 2; dx++) {
-          const w = (dx ? fx : 1 - fx) * (dy ? fy : 1 - fy) * (dz ? fz : 1 - fz);
-          r += w * hashCelda(ix + dx, iy + dy, iz + dz, semilla);
-        }
-      }
-    }
-    return r;
+    const gx = 1 - fx, gy = 1 - fy, gz = 1 - fz;
+    const p00 = gx * gy, p10 = fx * gy, p01 = gx * fy, p11 = fx * fy;
+    const h00 = (Math.imul(ix, PRIMO_X) + Math.imul(iy, PRIMO_Y) + Math.imul(iz, PRIMO_Z) + Math.imul(semilla, PRIMO_SEMILLA)) | 0;
+    const h10 = (h00 + PRIMO_X) | 0, h01 = (h00 + PRIMO_Y) | 0, h11 = (h10 + PRIMO_Y) | 0;
+    return p00 * gz * valorDeEsquina(h00) + p10 * gz * valorDeEsquina(h10) +
+      p01 * gz * valorDeEsquina(h01) + p11 * gz * valorDeEsquina(h11) +
+      p00 * fz * valorDeEsquina((h00 + PRIMO_Z) | 0) + p10 * fz * valorDeEsquina((h10 + PRIMO_Z) | 0) +
+      p01 * fz * valorDeEsquina((h01 + PRIMO_Z) | 0) + p11 * fz * valorDeEsquina((h11 + PRIMO_Z) | 0);
   }
 
   // Suma de octavas de ruido, normalizada a [0, 1).
@@ -71,15 +72,29 @@
     return suma / norma;
   }
 
+  // Las texturas se recorren fila a fila y piden varios ruidos por píxel: se recuerdan el seno y el coseno de la
+  // última longitud y de la última latitud para no repetirlos. NaN no es igual a nada, así que la primera vez se calculan.
+  let ultimaU = NaN, cosLon = 0, senLon = 0;
+  let ultimaV = NaN, cosLat = 0, senLat = 0;
+
   // Ruido fbm muestreado en la esfera a partir de (u, v) de la textura equirectangular.
   function muestraEsfera(u, v, escala, semilla, octavas) {
-    const lon = u * 2 * Math.PI;
-    const lat = (v - 0.5) * Math.PI;
-    const cl = Math.cos(lat);
+    if (u !== ultimaU) {
+      const lon = u * 2 * Math.PI;
+      cosLon = Math.cos(lon);
+      senLon = Math.sin(lon);
+      ultimaU = u;
+    }
+    if (v !== ultimaV) {
+      const lat = (v - 0.5) * Math.PI;
+      cosLat = Math.cos(lat);
+      senLat = Math.sin(lat);
+      ultimaV = v;
+    }
     return fbm(
-      Math.cos(lon) * cl * escala,
-      Math.sin(lon) * cl * escala,
-      Math.sin(lat) * escala,
+      cosLon * cosLat * escala,
+      senLon * cosLat * escala,
+      senLat * escala,
       octavas,
       semilla
     );
