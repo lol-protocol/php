@@ -8,17 +8,6 @@ use PortadasSvg\Texto\OrdenVisual;
 
 /** Pruebas del orden de lectura del texto de derecha a izquierda: alineado, números, espacios y paréntesis. Las funciones auxiliares están en ../ayudas/. */
 
-/**
- * El orden de lectura de estos trozos, con dos palabras de derecha a izquierda («אב» y «גד») entre las conocidas.
- *
- * @param list<string> $trozos
- * @return list<string>
- */
-function ordenVisualDe(array $trozos): array
-{
-    return OrdenVisual::ordenar($trozos, ['אב' => [1, true, []], 'גד' => [1, true, []]]);
-}
-
 return [
     'Un párrafo que se lee de derecha a izquierda se alinea al borde derecho de su caja' => function (): void {
         conCarpeta(static function (string $dir): void {

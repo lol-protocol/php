@@ -2,30 +2,9 @@
 
 declare(strict_types=1);
 
-use PortadasSvg\Apoyo\Archivos;
-use PortadasSvg\Apoyo\Numeros;
 use PortadasSvg\Cli\Opciones;
-use PortadasSvg\Cli\UsoIncorrecto;
-use PortadasSvg\Salida\Generador;
 
-/** Pruebas de la lectura de las opciones del CLI y de los ayudantes de archivos y números. Las funciones auxiliares están en ../ayudas/. */
-
-
-/**
- * El mensaje con que Opciones rechaza estos argumentos, o '' si los acepta.
- *
- * @param list<string> $argumentos
- */
-function mensajeDeUso(array $argumentos): string
-{
-    try {
-        Opciones::desdeArgumentos($argumentos, '/raiz');
-    } catch (UsoIncorrecto $error) {
-        return $error->getMessage();
-    }
-
-    return '';
-}
+/** Pruebas de la lectura de las opciones del CLI. */
 
 return [
     'Opciones lee libros, listas, banderas y valores, con la salida por defecto' => function (): void {
@@ -56,48 +35,6 @@ return [
         lanza(InvalidArgumentException::class, static fn () => Opciones::desdeArgumentos([], '/raiz'));
     },
 
-    'Numeros::mm y Numeros::sinCeros quitan los ceros sobrantes' => function (): void {
-        igual('461,6', Numeros::mm(461.6));
-        igual('135', Numeros::mm(135.0));
-        igual('0', Numeros::mm(0.0));
-        igual('4.8', Numeros::sinCeros(4.8, 3));
-        igual('100', Numeros::sinCeros(100.0, 3));
-        igual('0.333333', Numeros::sinCeros(1 / 3, 6));
-    },
-
-    'Archivos crea carpetas, escribe, lee y borra, y dice en español lo que falla' => function (): void {
-        conCarpeta(static function (string $dir): void {
-            Archivos::crearCarpeta("$dir/a/b");
-            Archivos::guardar("$dir/a/b/x.txt", 'hola');
-            igual('hola', Archivos::leerONulo("$dir/a/b/x.txt"));
-            igual(null, Archivos::leerONulo("$dir/a/b/no-existe.txt"));
-            Archivos::borrar("$dir/a/b/x.txt");
-            verdadero(!is_file("$dir/a/b/x.txt"), 'borrado');
-            Archivos::borrar("$dir/a/b/x.txt"); // borrar lo que no existe no es un error
-            escribirArchivo("$dir/archivo", 'x');
-            lanza(RuntimeException::class, static fn () => Archivos::crearCarpeta("$dir/archivo/dentro"));
-            lanza(RuntimeException::class, static fn () => Archivos::guardar("$dir/no-existe/x.txt", 'x'));
-        });
-    },
-
-    'Generador no crea la carpeta ni toca la que hay si algo falla al dibujar' => function (): void {
-        conCarpeta(static function (string $dir): void {
-            $imagen = "$dir/foto.svg";
-            escribirArchivo($imagen, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
-            $libro = libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => $imagen]);
-            $archivos = Generador::escribir($libro, "$dir/escrito");
-            verdadero(in_array(Generador::RESUMEN, $archivos, true) && is_file("$dir/escrito/" . Generador::RESUMEN), 'el resumen va con las piezas');
-            $antes = (string) file_get_contents("$dir/escrito/portada.svg");
-
-            // Con la imagen borrada, el libro ya no se puede dibujar: la carpeta nueva no aparece y la vieja no cambia.
-            unlink($imagen);
-            lanza(RuntimeException::class, static fn () => Generador::escribir($libro, "$dir/nuevo"));
-            verdadero(!is_dir("$dir/nuevo"), 'no se creó la carpeta');
-            lanza(RuntimeException::class, static fn () => Generador::escribir($libro, "$dir/escrito"));
-            igual($antes, (string) file_get_contents("$dir/escrito/portada.svg"));
-        });
-    },
-
     'Libro rechaza un formato que no es objeto ni nombre, y todo error dice de qué libro habla' => function (): void {
         foreach ([[1, 2], 5, true] as $malo) {
             rechazaLibro(['formato' => $malo]);
@@ -112,51 +49,5 @@ return [
         }
         // Un objeto vacío de formato sigue valiendo: son las medidas por defecto.
         aproximado(135.0, libroDeEjemplo(['formato' => []])->formato->ancho);
-    },
-
-    'Un SVG no se incrusta si carga algo de fuera o trae scripts, de cualquier forma' => function (): void {
-        conCarpeta(static function (string $dir): void {
-            $svg = static fn (string $dentro): string => '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10">' . $dentro . '</svg>';
-            $malos = [
-                'script' => '<script>alert(1)</script>',
-                'manejador' => '<rect width="1" height="1" onload="alert(1)"/>',
-                'enlace' => '<image xlink:href="http://example.com/x.png"/>',
-                'url en el estilo' => '<rect width="1" height="1" style="fill:url(http://example.com/x.svg#a)"/>',
-                'import' => '<style>@import "http://example.com/x.css";</style>',
-                'entidad' => '<!ENTITY x SYSTEM "file:///etc/passwd">',
-                'javascript' => '<a xlink:href="javascript:alert(1)"><rect width="1" height="1"/></a>',
-            ];
-            foreach ($malos as $nombre => $dentro) {
-                escribirArchivo("$dir/$nombre.svg", $svg($dentro));
-                rechazaLibro(['imagen' => "$dir/$nombre.svg"]);
-            }
-            // Lo que no carga nada de fuera sí vale: referencias internas y datos incrustados.
-            escribirArchivo("$dir/bien.svg", $svg('<defs><linearGradient id="g"><stop offset="0"/></linearGradient></defs><rect width="10" height="10" fill="url(#g)"/><use xlink:href="#g"/>'));
-            verdadero(libroDeEjemplo(['imagen' => "$dir/bien.svg"])->imagen !== null, 'un SVG con referencias internas vale');
-        });
-    },
-
-    'Numeros lee decimales con punto o coma y rechaza todo lo demás' => function (): void {
-        igual(5.6, Numeros::decimal('5,6'));
-        igual(5.6, Numeros::decimal('5.6'));
-        igual(0.0, Numeros::decimal('0'));
-        igual(null, Numeros::decimal('-5')); // sin signo, salvo que se pida
-        igual(-45.5, Numeros::decimal('-45,5', true));
-        foreach (['', 'abc', '1.000,5', '1e3', ' 5', '5 ', '5,', ',5', '--5'] as $malo) {
-            igual(null, Numeros::decimal($malo, true));
-        }
-    },
-
-    'Numeros::redondear redondea la mitad hacia afuera con las 15 cifras de siempre, en cualquier versión de PHP' => function (): void {
-        // Estos son los casos en que round() y number_format() de PHP 8.4 dan otra cosa que los de 8.3.
-        aproximado(1.001, Numeros::redondear(1.0005, 3));
-        aproximado(5.06, Numeros::redondear(5.055, 2));
-        aproximado(-5.06, Numeros::redondear(-5.055, 2));
-        aproximado(2.0, Numeros::redondear(1.5, 0));
-        aproximado(0.0, Numeros::redondear(-0.0001, 3));
-        igual('1.001', Numeros::sinCeros(1.0005, 3));
-        igual('5,06', Numeros::sinCeros(5.055, 2, ','));
-        igual('0', Numeros::sinCeros(-0.0001, 3));
-        igual('135', Numeros::sinCeros(135.0, 3));
     },
 ];
