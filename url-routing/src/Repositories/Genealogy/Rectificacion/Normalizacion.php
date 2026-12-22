@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Rectificacion;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * The value a correction is written as, and the warning when a surname leaves its grupo.
  *
@@ -52,7 +54,7 @@ trait Normalizacion
                 return $valor;
             case 'sucesos.fecha':
                 $fecha = \DateTimeImmutable::createFromFormat('!Y-m-d', $valor);
-                if ($fecha === false || $fecha->format('Y-m-d') !== $valor || $valor > date('Y-m-d') || $valor < '1000-01-01') {
+                if ($fecha === false || $fecha->format('Y-m-d') !== $valor || $valor > Tiempo::dia() || $valor < '1000-01-01') {
                     throw new \DomainException('sucesos.fecha es una fecha AAAA-MM-DD, entre el año 1000 y hoy.');
                 }
 

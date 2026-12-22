@@ -7,6 +7,7 @@ namespace App\Cli\Persona;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SupresionRepository;
 use App\Support\Datos\Database;
+use App\Support\Nucleo\Tiempo;
 
 /** Las órdenes de bin/persona.php que borran: `suprimir` (sin --confirmar solo muestra qué se quitaría) y `reaplicar`. */
 final class Suprimir
@@ -41,7 +42,7 @@ final class Suprimir
             echo "  {$que}: {$cuantas}\n";
         }
         if ($a->pedido !== null) {
-            $nota = 'Datos de la persona suprimidos el ' . date('Y-m-d') . '.';
+            $nota = 'Datos de la persona suprimidos el ' . Tiempo::dia() . '.';
             echo (new RetiroRepository($db))->decidir($a->pedido, 'retirar', $nota)
                 ? "El pedido {$a->pedido} quedó como «retirado» con esa nota.\n"
                 : "No se pudo anotar el pedido {$a->pedido}: anótalo en /0/3/.\n";

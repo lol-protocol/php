@@ -28,7 +28,7 @@ la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
         </ul></dd>
     </dl>
     <form action="/x/" method="post">
-        <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+        <?= campo_csrf() ?>
         <input type="hidden" name="exclusion" value="<?= esc($s['id']) ?>">
         <input type="hidden" name="accion" value="verificar">
         <p><label>Prueba que viste (hasta 1000 caracteres: qué documento y qué comprobaste, no una copia)<br>
@@ -36,7 +36,7 @@ la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
         <p><button type="submit">Verificar: ocultar a la persona</button></p>
     </form>
     <form action="/x/" method="post">
-        <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+        <?= campo_csrf() ?>
         <input type="hidden" name="exclusion" value="<?= esc($s['id']) ?>">
         <input type="hidden" name="accion" value="rechazar">
         <p><label>Razón del rechazo
@@ -68,7 +68,7 @@ la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
         </ul></dd>
     </dl>
     <form action="/x/" method="post">
-        <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+        <?= campo_csrf() ?>
         <input type="hidden" name="exclusion" value="<?= esc($s['id']) ?>">
         <input type="hidden" name="accion" value="revocar">
         <p><button type="submit">Revocar: la persona se vuelve a mostrar</button></p>

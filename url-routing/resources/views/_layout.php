@@ -114,24 +114,24 @@ foreach ($jsonLd as $objeto): ?>
     <div class="barra">
         <a class="marca" href="/"><?= esc($sitio) ?></a>
         <form action="/" method="get" role="search">
-            <select name="t" aria-label="<?= esc(t('layout.tipo')) ?>">
+            <select name="t" aria-label="<?= et('layout.tipo') ?>">
 <?php foreach ($tiposBusqueda as $digitos => $etiqueta): ?>
                 <option value="<?= esc($digitos) ?>"<?= (string)$digitos === $tActual ? ' selected' : '' ?>><?= esc($etiqueta) ?></option>
 <?php endforeach; ?>
             </select>
-            <input type="search" name="q" value="<?= esc($qActual) ?>" placeholder="<?= esc(t('layout.buscar_ph')) ?>" aria-label="<?= esc(t('layout.buscar')) ?>">
-            <button type="submit"><?= esc(t('layout.buscar')) ?></button>
+            <input type="search" name="q" value="<?= esc($qActual) ?>" placeholder="<?= et('layout.buscar_ph') ?>" aria-label="<?= et('layout.buscar') ?>">
+            <button type="submit"><?= et('layout.buscar') ?></button>
         </form>
 <?php foreach ($navExtra ?? [] as $enlace): ?>
         <a href="<?= esc($enlace['href']) ?>"><?= esc($enlace['label']) ?></a>
 <?php endforeach; ?>
-        <a href="<?= esc(cuenta()) ?>"><?= esc(t('layout.mi_cuenta')) ?></a>
+        <a href="<?= esc(cuenta()) ?>"><?= et('layout.mi_cuenta') ?></a>
     </div>
 </header>
 <main>
 <?php if (!empty($migas)): ?>
-<nav class="meta" aria-label="<?= esc(t('layout.migas')) ?>"<?= $atributoMarco ?>>
-    <a href="/"><?= esc(t('layout.inicio')) ?></a><?php foreach ($migas as [$nombre, $url]): ?> › <?php if ($url === null): ?><span aria-current="page"<?= $atributoPagina ?>><?= esc($nombre) ?></span><?php else: ?><a href="<?= esc($url) ?>"<?= $atributoPagina ?>><?= esc($nombre) ?></a><?php endif; ?><?php endforeach; ?>
+<nav class="meta" aria-label="<?= et('layout.migas') ?>"<?= $atributoMarco ?>>
+    <a href="/"><?= et('layout.inicio') ?></a><?php foreach ($migas as [$nombre, $url]): ?> › <?php if ($url === null): ?><span aria-current="page"<?= $atributoPagina ?>><?= esc($nombre) ?></span><?php else: ?><a href="<?= esc($url) ?>"<?= $atributoPagina ?>><?= esc($nombre) ?></a><?php endif; ?><?php endforeach; ?>
 
 </nav>
 <?php endif; ?>
@@ -144,7 +144,7 @@ foreach ($jsonLd as $objeto): ?>
 <script src="<?= esc($script) ?>"></script>
 <?php endforeach; ?>
 <?php if (!empty($pedirRetiro)): ?>
-<footer class="pie meta"<?= $atributoMarco ?>><a href="<?= esc($pedirRetiro) ?>" rel="nofollow"><?= esc(t('layout.pedir_retiro')) ?></a><?php if (!empty($pedirDatos)): ?> · <a href="<?= esc($pedirDatos) ?>" rel="nofollow"><?= esc(t('layout.pedir_datos')) ?></a><?php endif; ?></footer>
+<footer class="pie meta"<?= $atributoMarco ?>><a href="<?= esc($pedirRetiro) ?>" rel="nofollow"><?= et('layout.pedir_retiro') ?></a><?php if (!empty($pedirDatos)): ?> · <a href="<?= esc($pedirDatos) ?>" rel="nofollow"><?= et('layout.pedir_datos') ?></a><?php endif; ?></footer>
 <?php endif; ?>
 </body>
 </html>

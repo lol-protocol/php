@@ -9,6 +9,7 @@ use App\Repositories\Genealogy\Retiro\Decisiones;
 use App\Repositories\Genealogy\Retiro\Listados;
 use App\Repositories\Genealogy\Retiro\Mantenimiento;
 use App\Repositories\Repository;
+use App\Support\Nucleo\Tiempo;
 
 /**
  * Pedidos de retiro (/r/{id}/) and what the owner decided about each one (/0/3/). A page with a
@@ -78,11 +79,5 @@ final class RetiroRepository extends Repository
         }
 
         return mb_substr($correo, 0, 1) . '***' . substr($correo, $arroba);
-    }
-
-    /** A unix time ($ahora, else now) as the TIMESTAMP text every column of this repository holds. */
-    private static function fecha(?int $ahora = null): string
-    {
-        return date('Y-m-d H:i:s', $ahora ?? time());
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\Respaldo;
 
+use App\Cli\Opciones;
 use App\Support\Nucleo\Config;
 
 /**
@@ -47,67 +48,34 @@ final class Argumentos
         $verificar = $identidad = '';
         $haciendoCopia = false; // una opción que solo tiene sentido al hacer la copia
         foreach (array_slice($argv, 1) as $argumento) {
-            if (preg_match('/^--destino=(.+)$/s', $argumento, $m) === 1) {
-                $destino = $m[1];
-            } elseif (preg_match('/^--dias=(\d+)$/', $argumento, $m) === 1) {
-                $dias = (int)$m[1];
+            if (($texto = Opciones::valor($argumento, 'destino')) !== null) {
+                $destino = $texto;
+            } elseif (($numero = Opciones::entero($argumento, 'dias')) !== null) {
+                $dias = $numero;
                 $haciendoCopia = true;
             } elseif (preg_match('/^--vigilar(?:=(\d+))?$/', $argumento, $m) === 1) {
                 $vigilar = (int)($m[1] ?? 2);
-            } elseif (preg_match('/^--verificar=(.+)$/s', $argumento, $m) === 1) {
-                $verificar = $m[1];
-            } elseif (preg_match('/^--identidad=(.+)$/s', $argumento, $m) === 1) {
-                $identidad = $m[1];
-            } elseif (preg_match('/^--enviar=(.+)$/s', $argumento, $m) === 1) {
-                $enviar = $m[1];
+            } elseif (($texto = Opciones::valor($argumento, 'verificar')) !== null) {
+                $verificar = $texto;
+            } elseif (($texto = Opciones::valor($argumento, 'identidad')) !== null) {
+                $identidad = $texto;
+            } elseif (($texto = Opciones::valor($argumento, 'enviar')) !== null) {
+                $enviar = $texto;
                 $haciendoCopia = true;
-            } elseif (preg_match('/^--cifrar-para=(.+)$/s', $argumento, $m) === 1) {
-                $cifrarPara = $m[1];
+            } elseif (($texto = Opciones::valor($argumento, 'cifrar-para')) !== null) {
+                $cifrarPara = $texto;
                 $haciendoCopia = true;
-            } elseif (preg_match('/^--sitios=([a-z0-9_,]+)$/', $argumento, $m) === 1) {
-                $sitios = array_values(array_filter(explode(',', $m[1]), static fn(string $s): bool => $s !== ''));
+            } elseif (($texto = Opciones::valor($argumento, 'sitios', '[a-z0-9_,]+')) !== null) {
+                $sitios = array_values(array_filter(explode(',', $texto), static fn(string $s): bool => $s !== ''));
             } else {
                 return self::USO;
             }
         }
 
-        $error = self::comprobar($destino, $dias, $enviar, $sitios, $vigilar, $verificar, $identidad, $haciendoCopia);
+        $error = Combinacion::error($destino, $dias, $enviar, $sitios, $vigilar, $verificar, $identidad, $haciendoCopia);
 
         return $error !== null
             ? self::USO . $error
             : new self($destino, $dias, $enviar, $cifrarPara, $sitios, $vigilar, $verificar, $identidad);
-    }
-
-    /**
-     * @param list<string> $sitios
-     * @return string|null el motivo por el que la combinación no vale, o null si vale
-     */
-    private static function comprobar(string $destino, int $dias, string $enviar, array $sitios, ?int $vigilar, string $verificar, string $identidad, bool $haciendoCopia): ?string
-    {
-        $sinDestino = "Falta la carpeta de destino (--destino o COPIAS_DESTINO).\n";
-        if ($vigilar !== null || $verificar !== '') {
-            if ($vigilar !== null && $verificar !== '') {
-                return "--vigilar y --verificar van cada uno solo.\n";
-            }
-            if ($haciendoCopia) {
-                return "--dias, --enviar y --cifrar-para son de hacer la copia: no van con --vigilar ni --verificar.\n";
-            }
-            if ($identidad !== '' && $verificar === '') {
-                return "--identidad es de --verificar.\n";
-            }
-
-            return $verificar === '' && ($destino === '' || $sitios === []) ? $sinDestino : null;
-        }
-        if ($destino === '' || $sitios === []) {
-            return $sinDestino;
-        }
-        if ($dias < 1 || $dias > 3650) {
-            return "La conservación es un número de días de 1 a 3650.\n";
-        }
-        if ($enviar !== '' && !str_contains($enviar, '{archivo}')) {
-            return "El comando de --enviar tiene que llevar {archivo}.\n";
-        }
-
-        return null;
     }
 }

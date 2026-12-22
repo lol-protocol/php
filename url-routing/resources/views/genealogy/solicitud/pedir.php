@@ -12,7 +12,7 @@ alguno o que se borren. No necesitas una cuenta. Lo revisa una persona.</p>
 y te pedirá un dato que solo tú sabrías, para comprobar que eres quien dice.</p>
 <p><a href="<?= esc('/r/' . $id . '/') ?>">¿Lo que quieres es que se oculte una página? Pide su retiro</a></p>
 <form action="<?= esc('/s/' . $id . '/') ?>" method="post">
-    <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+    <?= campo_csrf() ?>
     <fieldset>
         <legend>Qué quieres pedir</legend>
 <?php foreach ($derechos as $clave => $etiqueta): ?>

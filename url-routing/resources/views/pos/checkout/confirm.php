@@ -7,7 +7,7 @@
     <dt>Pago</dt><dd>Pendiente: te contactamos para coordinarlo</dd>
 </dl>
 <form action="/p/3/" method="post">
-    <input type="hidden" name="csrf_token" value="<?= esc(get_csrf_token()) ?>">
+    <?= campo_csrf() ?>
     <p><button type="submit">Confirmar compra</button></p>
 </form>
 <?php $content = ob_get_clean(); $title = 'Confirmar'; include __DIR__ . '/../_layout.php';
