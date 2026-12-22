@@ -14,7 +14,7 @@ COLUMNAS = ("archivo", "emoji", "que_es", "lenguaje", "version_probada", "versio
             "bytes", "definiciones", "lineas_de_comentario", "tiene_comentarios", "datos_en_duro", "contiene_emojis",
             "generado", "se_edita_a_mano", "calidad", "nota_de_calidad")
 LENGUAJES = {".py": "Python", ".yaml": "YAML", ".json": "JSON", ".md": "Markdown", ".svg": "SVG", ".csv": "CSV",
-             ".html": "HTML", ".js": "JavaScript", ".txt": "Texto", ".ini": "INI", ".tsv": "TSV", ".ttf": "Fuente", ".otf": "Fuente",
+             ".html": "HTML", ".js": "JavaScript", ".css": "CSS", ".txt": "Texto", ".ini": "INI", ".tsv": "TSV", ".ttf": "Fuente", ".otf": "Fuente",
              ".png": "PNG", ".jpg": "JPG", ".gitignore": "Texto"}
 BINARIOS = (".ttf", ".otf", ".png", ".jpg")
 GENERADOS = ("datos/generados/", "marca/", "manifiesto.tsv")

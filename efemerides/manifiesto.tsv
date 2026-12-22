@@ -36,7 +36,7 @@ js/nucleo/validacion.js	Las comprobaciones de entrada del núcleo. Todas lanzan 
 js/nucleo/zodiaco.js	El zodiaco: el signo de una longitud (tropical, o sideral con la ayanamsa de Lahiri), qué tan cerca está del límite de su signo	83	57	JavaScript		100	sí	no		sí	💬🧪
 js/pagina.js	La lógica de index.html sin DOM: lee y valida lo que escribió la persona, calcula y redacta títulos, avisos de cúspide y de calendario, y la casilla del estilo antiguo; se prueba en Node.	36	26	JavaScript		90	sí	no		sí	💬🧪📏
 js/pagina/avisos-de-calendario.js	Lo que la página avisa sobre el calendario elegido: la nota de la reforma de 1582 y cuándo ofrecer el estilo antiguo.	49	35	JavaScript		75	sí	no		no	💬
-js/pagina/calcular.js	Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna.	90	76	JavaScript		100	sí	no		sí	💬🧪
+js/pagina/calcular.js	Calcula las posiciones para lo que escribió la persona y redacta el resultado: título, equivalencias, una fila por astro y la Luna.	103	84	JavaScript		100	sí	no		sí	💬🧪
 js/pagina/formato.js	Cómo se escriben los grados, los signos y las fechas en la página.	35	21	JavaScript		55	sí	no	♑♒	no	💬📏🔣
 js/pagina/leer-fecha.js	Lee la fecha como la entrega el formulario (texto) y la valida. Los mensajes de error están escritos para mostrarse a la	41	30	JavaScript		75	sí	no		no	💬
 js/pagina/textos.js	Los nombres que muestra la página: meses, signos (con su símbolo), astros y fases de la Luna.	27	25	JavaScript		55	sí	no	♈♉♊♋♌♍♎♏♐♑♒♓	no	💬📏🔣
@@ -71,7 +71,7 @@ pruebas/js/generar.test.js	herramientas/generar.js: que lo generado esté al dí
 pruebas/js/horizons.test.js	La exactitud medida contra JPL Horizons: solo el modelo (TT), de punta a punta (con ΔT) y el cambio de tabla.	79	68	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/incertidumbre-y-readme.test.js	La incertidumbre declarada por tramo y las tablas de exactitud del README, que tienen que ser las que mide el código.	71	62	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/modelo.test.js	El modelo (datos/estatico/modelo.json) está completo y es coherente.	35	29	JavaScript		90	sí	no		es prueba	💬🧪📏
-pruebas/js/pagina-calcular.test.js	La lógica de index.html (js/pagina.js) sin navegador, la salida: calcular y redactar título, filas, avisos de cúspide y Luna.	94	78	JavaScript		90	sí	no	♒♈♓♑♍♎	es prueba	💬🧪🔣
+pruebas/js/pagina-calcular.test.js	La lógica de index.html (js/pagina.js) sin navegador, la salida: calcular y redactar título, filas, avisos de cúspide y Luna.	108	90	JavaScript		90	sí	no	♒♈♓♑♍♎	es prueba	💬🧪🔣
 pruebas/js/pagina-fecha.test.js	La lógica de index.html (js/pagina.js) sin navegador, la entrada: leer y validar la fecha, la nota del calendario, la casilla del estilo antiguo y cómo se escri	82	70	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/posiciones-de-una-fecha.test.js	Posiciones de una fecha de calendario: con y sin hora, zona horaria, signos del día y entradas inválidas.	77	66	JavaScript		100	sí	no		es prueba	💬🧪
 pruebas/js/validacion.test.js	Validación de entradas: lo que no es un número finito, el 360 exacto y los argumentos de bajo nivel.	42	37	JavaScript		100	sí	no		es prueba	💬🧪

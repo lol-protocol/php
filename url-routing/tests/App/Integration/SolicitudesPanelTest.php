@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Tests\App\Integration;
 
 use App\Repositories\Genealogy\SolicitudRepository;
-use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ConPeticiones;
 
 /**
  * /0/4/ end to end: the owner reads the solicitudes of data that anyone made at /s/{id}/ and closes each one. Nobody else
@@ -15,64 +14,21 @@ use PHPUnit\Framework\TestCase;
  */
 class SolicitudesPanelTest extends TestCase
 {
+    use ConPeticiones;
+
+    private const PREFIJO_DE_LA_BASE = 'url-routing-panel-solicitudes';
     private const HOST = 'tudominio.local';
     private const TOKEN = 'token-de-prueba-0123456789';
     private const PANEL = '/0/4/';
 
-    private static string $dir;
-
-    public static function setUpBeforeClass(): void
+    protected function entornoBase(): array
     {
-        self::$dir = sys_get_temp_dir() . '/url-routing-panel-solicitudes-' . getmypid();
-        @mkdir(self::$dir, 0777, true);
-        $migrator = Migrator::forSite(new Database('sqlite:' . self::$dir . '/genealogy.sqlite'), 'genealogy');
-        $migrator->migrate();
-        $migrator->seed();
-    }
-
-    public static function tearDownAfterClass(): void
-    {
-        exec('rm -rf ' . escapeshellarg(self::$dir));
-    }
-
-    /** @return array{int, string, string} [status, body, sessionId] */
-    private function pedir(string $uri, string $metodo = 'GET', array $post = [], ?string $sid = null, bool $propietario = false): array
-    {
-        $autorizacion = $propietario ? 'Basic ' . base64_encode('propietario:' . self::TOKEN) : '';
-        $cmd = [PHP_BINARY, '-d', 'display_errors=stderr', dirname(__DIR__, 2) . '/Support/request.php',
-            self::HOST, $uri, $metodo, http_build_query($post), $sid ?? '', $autorizacion];
-        $env = [
-            'DB_DSN_GENEALOGY' => 'sqlite:' . self::$dir . '/genealogy.sqlite',
-            'LOG_FILE' => self::$dir . '/app.log',
-            'OWNER_TOKEN' => self::TOKEN,
-            'PATH' => (string)getenv('PATH'),
-        ];
-        $proc = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env);
-        $body = (string)stream_get_contents($pipes[1]);
-        $stderr = (string)stream_get_contents($pipes[2]);
-        proc_close($proc);
-
-        $this->assertMatchesRegularExpression('/STATUS:\d{3}$/', $stderr, "No status for {$uri}; stderr: {$stderr}");
-        $this->assertStringNotContainsString('Warning', $stderr, $stderr);
-        preg_match('/^SESSION:(.*)$/m', $stderr, $ms);
-
-        return [(int)substr($stderr, -3), $body, $ms[1] ?? ''];
+        return ['OWNER_TOKEN' => self::TOKEN];
     }
 
     private function repo(): SolicitudRepository
     {
-        return new SolicitudRepository(new Database('sqlite:' . self::$dir . '/genealogy.sqlite'));
-    }
-
-    /** @return array{string, string} [sessionId, csrfToken] from the panel, as the owner */
-    private function formulario(): array
-    {
-        [$codigo, $body, $sid] = $this->pedir(self::PANEL, propietario: true);
-        $this->assertSame(200, $codigo);
-        preg_match('/name="csrf_token" value="([^"]+)"/', $body, $m);
-        $this->assertNotEmpty($m, 'no CSRF token: is there anything pending?');
-
-        return [$sid, $m[1]];
+        return new SolicitudRepository($this->db());
     }
 
     public function testNobodyButTheOwnerSeesItNorClosesAnything(): void
@@ -85,7 +41,7 @@ class SolicitudesPanelTest extends TestCase
         $this->assertStringNotContainsString('Texto privado', $cuerpo);
         $this->assertSame(401, $this->pedir(self::PANEL, 'POST', ['solicitud' => (string)$n, 'decision' => 'atender'])[0]);
         $this->assertSame('pendiente', $this->repo()->ver($n)['estado']);
-        $this->assertSame(405, $this->pedir(self::PANEL, 'PUT', propietario: true)[0]);
+        $this->assertSame(405, $this->pedir(self::PANEL, 'PUT', secreto: self::TOKEN)[0]);
     }
 
     public function testTheOwnerReadsEverySolicitudWithTheEmailMaskedAndOneClickAway(): void
@@ -97,7 +53,7 @@ class SolicitudesPanelTest extends TestCase
         $this->repo()->cerrar($depurada, 'rechazar', 'No respondió', time() - 500 * 86400);
         $this->repo()->depurar(12);
 
-        [$codigo, $body] = $this->pedir(self::PANEL, propietario: true);
+        [$codigo, $body] = $this->pedir(self::PANEL, secreto: self::TOKEN);
 
         $this->assertSame(200, $codigo);
         $this->assertStringContainsString("Solicitud n.º {$abierta} · Pendiente", $body);
@@ -118,34 +74,34 @@ class SolicitudesPanelTest extends TestCase
     public function testClosingRecordsTheNoteLeavesNothingElseChangedAndNamesNobodyInTheLog(): void
     {
         $n = $this->repo()->crear(6128473105, 'acceso', 'Mi dirección es Calle Falsa 123', 'privado@example.com');
-        $personas = (int)(new Database('sqlite:' . self::$dir . '/genealogy.sqlite'))->fetchValue('SELECT COUNT(*) FROM personas');
-        [$sid, $token] = $this->formulario();
+        $personas = (int)($this->db())->fetchValue('SELECT COUNT(*) FROM personas');
+        [$sid, $token] = $this->formulario(self::PANEL, self::TOKEN);
 
-        $this->assertSame(403, $this->pedir(self::PANEL, 'POST', ['csrf_token' => 'x', 'solicitud' => (string)$n, 'decision' => 'atender'], $sid, true)[0], 'wrong token');
+        $this->assertSame(403, $this->pedir(self::PANEL, 'POST', ['csrf_token' => 'x', 'solicitud' => (string)$n, 'decision' => 'atender'], $sid, self::TOKEN)[0], 'wrong token');
         foreach ([['solicitud' => 'abc', 'decision' => 'atender'], ['solicitud' => (string)$n, 'decision' => 'borrar_todo'], ['solicitud' => (string)$n, 'decision' => ''], ['solicitud' => (string)$n, 'decision' => 'atender', 'nota' => str_repeat('a', 2001)]] as $mal) {
-            $this->assertSame(400, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token] + $mal, $sid, true)[0], json_encode($mal, JSON_THROW_ON_ERROR));
+            $this->assertSame(400, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token] + $mal, $sid, self::TOKEN)[0], json_encode($mal, JSON_THROW_ON_ERROR));
         }
-        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'solicitud' => '999999', 'decision' => 'atender'], $sid, true)[0], 'there is none');
+        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'solicitud' => '999999', 'decision' => 'atender'], $sid, self::TOKEN)[0], 'there is none');
         $this->assertSame('pendiente', $this->repo()->ver($n)['estado'], 'none of the above closed it');
 
-        $this->assertSame(303, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'solicitud' => (string)$n, 'decision' => 'rechazar', 'nota' => 'No se pudo comprobar quién pide'], $sid, true)[0]);
+        $this->assertSame(303, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'solicitud' => (string)$n, 'decision' => 'rechazar', 'nota' => 'No se pudo comprobar quién pide'], $sid, self::TOKEN)[0]);
 
         $fila = $this->repo()->ver($n);
         $this->assertSame(['rechazada', 'No se pudo comprobar quién pide'], [$fila['estado'], $fila['nota']]);
         $this->assertNotNull($fila['cerrada_en']);
-        $this->assertSame($personas, (int)(new Database('sqlite:' . self::$dir . '/genealogy.sqlite'))->fetchValue('SELECT COUNT(*) FROM personas'), 'closing erased nobody');
-        $log = (string)@file_get_contents(self::$dir . '/app.log');
+        $this->assertSame($personas, (int)($this->db())->fetchValue('SELECT COUNT(*) FROM personas'), 'closing erased nobody');
+        $log = $this->registro();
         $this->assertStringContainsString('solicitud de datos cerrada', $log);
         $this->assertStringNotContainsString('privado@example.com', $log);
         $this->assertStringNotContainsString('Calle Falsa', $log);
-        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'solicitud' => (string)$n, 'decision' => 'atender'], $sid, true)[0], 'a closed one is never re-closed: the first answer stays');
+        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'solicitud' => (string)$n, 'decision' => 'atender'], $sid, self::TOKEN)[0], 'a closed one is never re-closed: the first answer stays');
         $this->assertSame('rechazada', $this->repo()->ver($n)['estado']);
     }
 
     /** @return array{int, string} an existing persona and her surnames */
     private function persona(): array
     {
-        $fila = (new Database('sqlite:' . self::$dir . '/genealogy.sqlite'))->fetchOne('SELECT id, apellidos FROM personas ORDER BY id LIMIT 1');
+        $fila = ($this->db())->fetchOne('SELECT id, apellidos FROM personas ORDER BY id LIMIT 1');
         $this->assertNotNull($fila);
 
         return [(int)$fila['id'], (string)$fila['apellidos']];
@@ -153,26 +109,26 @@ class SolicitudesPanelTest extends TestCase
 
     private function entregas(): int
     {
-        return (int)(new Database('sqlite:' . self::$dir . '/genealogy.sqlite'))->fetchValue('SELECT COUNT(*) FROM entregas_persona');
+        return (int)($this->db())->fetchValue('SELECT COUNT(*) FROM entregas_persona');
     }
 
     public function testADeliveryIsMadeForThePersonaOfThePendingSolicitudAndShownOnlyOnce(): void
     {
         [$persona] = $this->persona();
         $n = $this->repo()->crear($persona, 'acceso', 'x', 'pide@example.com');
-        [$sid, $token] = $this->formulario();
+        [$sid, $token] = $this->formulario(self::PANEL, self::TOKEN);
         $antes = $this->entregas();
         $post = ['csrf_token' => $token, 'accion' => 'entrega', 'solicitud' => (string)$n];
 
         $this->assertSame(401, $this->pedir(self::PANEL, 'POST', $post)[0], 'a visitor cannot');
-        $this->assertSame(403, $this->pedir(self::PANEL, 'POST', ['csrf_token' => 'x'] + $post, $sid, true)[0], 'wrong CSRF token');
-        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['solicitud' => '999999'] + $post, $sid, true)[0], 'no such solicitud');
+        $this->assertSame(403, $this->pedir(self::PANEL, 'POST', ['csrf_token' => 'x'] + $post, $sid, self::TOKEN)[0], 'wrong CSRF token');
+        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['solicitud' => '999999'] + $post, $sid, self::TOKEN)[0], 'no such solicitud');
         foreach (['0', '91', '-1', 'x', '7.5'] as $dias) {
-            $this->assertSame(422, $this->pedir(self::PANEL, 'POST', ['dias' => $dias] + $post, $sid, true)[0], "dias={$dias}");
+            $this->assertSame(422, $this->pedir(self::PANEL, 'POST', ['dias' => $dias] + $post, $sid, self::TOKEN)[0], "dias={$dias}");
         }
         $this->assertSame($antes, $this->entregas(), 'none of the above made a delivery');
 
-        [$codigo, $cuerpo] = $this->pedir(self::PANEL, 'POST', ['dias' => '5', 'persona' => '1'] + $post, $sid, true);
+        [$codigo, $cuerpo] = $this->pedir(self::PANEL, 'POST', ['dias' => '5', 'persona' => '1'] + $post, $sid, self::TOKEN);
 
         $this->assertSame(200, $codigo);
         $this->assertSame($antes + 1, $this->entregas());
@@ -183,13 +139,13 @@ class SolicitudesPanelTest extends TestCase
         $this->assertStringContainsString('única vez que se muestran', $cuerpo);
         $this->assertStringContainsString("php bin/persona.php entrega {$persona} --revocar", $cuerpo, 'what to do when it goes to the wrong place');
 
-        $repo = new \App\Repositories\Genealogy\EntregaRepository(new Database('sqlite:' . self::$dir . '/genealogy.sqlite'));
+        $repo = new \App\Repositories\Genealogy\EntregaRepository($this->db());
         $this->assertSame($persona, $repo->abrir($enlace[1], $clave[1]), 'it opens, and it is for the persona of the solicitud, not the one typed in the form');
-        $log = (string)@file_get_contents(self::$dir . '/app.log');
+        $log = $this->registro();
         $this->assertStringContainsString('entrega con clave creada desde el panel', $log);
         $this->assertStringNotContainsString($enlace[1], $log, 'the token is never logged');
         $this->assertStringNotContainsString($clave[1], $log, 'nor the key');
-        $this->assertStringNotContainsString($enlace[1], $this->pedir(self::PANEL, propietario: true)[1], 'the panel does not show it again');
+        $this->assertStringNotContainsString($enlace[1], $this->pedir(self::PANEL, secreto: self::TOKEN)[1], 'the panel does not show it again');
     }
 
     public function testADeliveryCannotBeMadeForAClosedSolicitudOrForAPersonaWhoIsGone(): void
@@ -198,11 +154,11 @@ class SolicitudesPanelTest extends TestCase
         $cerrada = $this->repo()->crear($persona, 'acceso', 'x', 'a@example.com');
         $this->repo()->cerrar($cerrada, 'atender', null);
         $fantasma = $this->repo()->crear(6128479999, 'acceso', 'x', 'b@example.com');
-        [$sid, $token] = $this->formulario();
+        [$sid, $token] = $this->formulario(self::PANEL, self::TOKEN);
         $antes = $this->entregas();
 
-        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'entrega', 'solicitud' => (string)$cerrada], $sid, true)[0]);
-        [$codigo, $cuerpo] = $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'entrega', 'solicitud' => (string)$fantasma], $sid, true);
+        $this->assertSame(404, $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'entrega', 'solicitud' => (string)$cerrada], $sid, self::TOKEN)[0]);
+        [$codigo, $cuerpo] = $this->pedir(self::PANEL, 'POST', ['csrf_token' => $token, 'accion' => 'entrega', 'solicitud' => (string)$fantasma], $sid, self::TOKEN);
 
         $this->assertSame(422, $codigo);
         $this->assertStringContainsString('No existe la persona', $cuerpo);
@@ -214,14 +170,14 @@ class SolicitudesPanelTest extends TestCase
     {
         [$persona, $apellidos] = $this->persona();
         $n = $this->repo()->crear($persona, 'rectificacion', 'x', 'pide@example.com');
-        [$sid, $token] = $this->formulario();
-        $db = new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
+        [$sid, $token] = $this->formulario(self::PANEL, self::TOKEN);
+        $db = $this->db();
         $correcciones = (int)$db->fetchValue('SELECT COUNT(*) FROM rectificaciones_persona');
         $post = ['csrf_token' => $token, 'accion' => 'simular', 'solicitud' => (string)$n, 'campo' => 'personas.apellidos', 'valor' => 'Apellido Nuevo Simulado'];
 
         $this->assertSame(401, $this->pedir(self::PANEL, 'POST', $post)[0]);
-        $this->assertSame(403, $this->pedir(self::PANEL, 'POST', ['csrf_token' => 'x'] + $post, $sid, true)[0]);
-        [$codigo, $cuerpo] = $this->pedir(self::PANEL, 'POST', $post, $sid, true);
+        $this->assertSame(403, $this->pedir(self::PANEL, 'POST', ['csrf_token' => 'x'] + $post, $sid, self::TOKEN)[0]);
+        [$codigo, $cuerpo] = $this->pedir(self::PANEL, 'POST', $post, $sid, self::TOKEN);
 
         $this->assertSame(200, $codigo);
         $this->assertStringContainsString("Se corregiría <code>personas.apellidos</code> de la persona {$persona}", $cuerpo);
@@ -237,7 +193,7 @@ class SolicitudesPanelTest extends TestCase
     {
         [$persona, $apellidos] = $this->persona();
         $n = $this->repo()->crear($persona, 'rectificacion', 'x', 'pide@example.com');
-        [$sid, $token] = $this->formulario();
+        [$sid, $token] = $this->formulario(self::PANEL, self::TOKEN);
         $post = ['csrf_token' => $token, 'accion' => 'simular', 'solicitud' => (string)$n, 'campo' => 'personas.apellidos', 'valor' => 'x'];
 
         $casos = [
@@ -248,11 +204,11 @@ class SolicitudesPanelTest extends TestCase
             [['suceso' => 'abc'], 'El suceso es un número'],
         ];
         foreach ($casos as [$cambio, $dice]) {
-            [$codigo, $cuerpo] = $this->pedir(self::PANEL, 'POST', $cambio + $post, $sid, true);
+            [$codigo, $cuerpo] = $this->pedir(self::PANEL, 'POST', $cambio + $post, $sid, self::TOKEN);
             $this->assertSame(422, $codigo, json_encode($cambio, JSON_THROW_ON_ERROR));
             $this->assertStringContainsString($dice, $cuerpo);
             $this->assertStringNotContainsString('<script>alert(1)</script>', $cuerpo, 'what was typed is escaped');
         }
-        $this->assertSame($apellidos, (string)(new Database('sqlite:' . self::$dir . '/genealogy.sqlite'))->fetchValue('SELECT apellidos FROM personas WHERE id = ?', [$persona]));
+        $this->assertSame($apellidos, (string)($this->db())->fetchValue('SELECT apellidos FROM personas WHERE id = ?', [$persona]));
     }
 }

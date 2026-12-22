@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { isolatedCache } from "./helpers/isolated-cache.js";
 
 /** ctx: what is each module's own (index, index_of, php, run, skip, live, P). */
 export function defineCacheTextsRegressions({ index, index_of, php, run, skip, live, P }) {
@@ -50,15 +50,16 @@ export function defineCacheTextsRegressions({ index, index_of, php, run, skip, l
   });
 
   test("private and loopback addresses are refused unless explicitly allowed", { skip }, () => {
-    const isolated = mkdtempSync(join(tmpdir(), "laws-ssrf-"));
+    const iso = isolatedCache("laws-ssrf-");
+    const isolated = iso.dir;
     try {
       const bundle = { [P.bundleKey]: [{ code: "XC", tld: "xc", name: "C", region: "europe", lawCount: 3, laws: [
         { law_name: "Internal", [P.urlField]: `${live.server.url}/law.html` },
         { law_name: "Metadata", [P.urlField]: "http://169.254.169.254/latest/meta-data/" },
         { law_name: "Other scheme", [P.urlField]: "file:///etc/passwd" },
       ] }] };
-      writeFileSync(join(isolated, "index.json"), JSON.stringify(bundle));
-      const result = php(["--delay=0", "--timeout=5"], { env: { LAWS_DATA_DIR: isolated } });
+      iso.writeIndex(bundle);
+      const result = php(["--delay=0", "--timeout=5"], { env: iso.env });
       assert.equal(result.status, 0, result.stderr);
       assert.match(result.stdout, /\[fail\] xc\/internal {2}refusing to fetch a private address \(127\.0\.0\.1\)/);
       assert.match(result.stdout, /\[fail\] xc\/metadata {2}refusing to fetch a private address \(169\.254\.169\.254\)/);
@@ -66,7 +67,7 @@ export function defineCacheTextsRegressions({ index, index_of, php, run, skip, l
       assert.deepEqual(index_of(isolated, "xc").map((e) => e.status), ["error", "error"]);
       assert.ok(!existsSync(join(isolated, "xc", "texts", "internal.md")));
     } finally {
-      rmSync(isolated, { recursive: true, force: true });
+      iso.remove();
     }
   });
 }

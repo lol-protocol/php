@@ -35,7 +35,7 @@ Estado que usa el sitio:
 ## Probar
 
 ```bash
-php pruebas/ejecutar.php            # 164 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
+php pruebas/ejecutar.php            # 172 pruebas: catálogo, dependencias, mínimos, estado, registros, usuarios, bloqueo, escenas y programados
 php pruebas/panel.php               # 50 pruebas: el panel en vivo, con php -S
 php bin/generar.php --comprobar     # FUNCIONES.md al día
 ```
@@ -55,6 +55,7 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
 - `src/Programados.php`: cambios a una hora dada.
 - `src/RegistroJsonl.php`: los registros de cambios y de accesos (una línea JSON por evento; se apartan al pasar de 5 MB).
 - `src/Ip.php`: enmascara la IP antes de guardarla.
+- `src/Archivos.php`: lo que comparten los archivos de `var/`: crear la carpeta, escribir de forma atómica, leer el JSON, limpiar los textos del registro y trabajar con el archivo bloqueado.
 - `panel/index.php`: el panel interno.
 - `bin/generar.php`: genera `FUNCIONES.md`.
 - `bin/estado.php`: vuelca el estado efectivo en JSON para aplicaciones que no son PHP. El contrato para quien lo consume está en [`CONTRATO.md`](CONTRATO.md).

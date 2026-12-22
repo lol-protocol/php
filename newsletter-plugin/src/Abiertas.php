@@ -19,7 +19,7 @@ final class Abiertas
     public function filas(): array
     {
         $abiertas = [];
-        foreach (Tabla::filasNumeradas($this->docs->texto(Indice::D00)) as $numero => $fila) {
+        foreach (Tabla::filasNumeradas($this->docs->texto(Rutas::D00)) as $numero => $fila) {
             $estado = Tabla::ultimaCelda($fila);
             if (!str_starts_with($estado, 'Reemplazada')
                 && preg_match('/Propuesta|Pendiente|Diferido|Ampliada|Revisada|falta/iu', $estado) === 1) {
@@ -35,7 +35,7 @@ final class Abiertas
      */
     public function citadas(): ?array
     {
-        $nota = Markdown::coincidencias('/^- Quedan abiertas: (.+)$/m', $this->docs->texto(Indice::D00), 1);
+        $nota = Markdown::coincidencias('/^- Quedan abiertas: (.+)$/m', $this->docs->texto(Rutas::D00), 1);
         if ($nota === []) {
             return null;
         }

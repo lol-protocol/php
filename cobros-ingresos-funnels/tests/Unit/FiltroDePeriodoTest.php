@@ -6,6 +6,7 @@ namespace App\Tests\Unit;
 
 use App\Vista\Avisos;
 use App\Consulta\FiltroDePeriodo;
+use App\Consulta\RangosDeFechas;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
@@ -35,18 +36,18 @@ final class FiltroDePeriodoTest extends TestCase
 
     public function testRangoTerminaHoyYEmpiezaNMesesAntes(): void
     {
-        [$desde, $hasta] = FiltroDePeriodo::rango(3);
+        [$desde, $hasta] = RangosDeFechas::rango(3);
 
         self::assertSame(date('Y-m-d'), $hasta);
         self::assertSame(
-            FiltroDePeriodo::restarMeses(new DateTimeImmutable('today'), 3)->format('Y-m-d'),
+            RangosDeFechas::restarMeses(new DateTimeImmutable('today'), 3)->format('Y-m-d'),
             $desde
         );
     }
 
     public function testRangoAnteriorEsInmediatamenteAnteriorYDelMismoLargo(): void
     {
-        [$desdeAnterior, $hastaAnterior] = FiltroDePeriodo::rangoAnterior('2026-06-01', '2026-09-01');
+        [$desdeAnterior, $hastaAnterior] = RangosDeFechas::rangoAnterior('2026-06-01', '2026-09-01');
 
         self::assertSame('2026-05-31', $hastaAnterior, 'termina el dia justo antes de que empiece el periodo actual');
         self::assertSame('2026-02-28', $desdeAnterior, 'mismo largo (92 dias) que el periodo actual');
@@ -54,15 +55,15 @@ final class FiltroDePeriodoTest extends TestCase
 
     public function testRangoAnteriorNoSuperponeConElRangoActual(): void
     {
-        [$desde, $hasta] = FiltroDePeriodo::rango(6);
-        [, $hastaAnterior] = FiltroDePeriodo::rangoAnterior($desde, $hasta);
+        [$desde, $hasta] = RangosDeFechas::rango(6);
+        [, $hastaAnterior] = RangosDeFechas::rangoAnterior($desde, $hasta);
 
         self::assertLessThan($desde, $hastaAnterior);
     }
 
     public function testRangoAnioAnteriorRestaExactamenteUnAnioCalendario(): void
     {
-        [$desde, $hasta] = FiltroDePeriodo::rangoAnioAnterior('2026-06-01', '2026-09-01');
+        [$desde, $hasta] = RangosDeFechas::rangoAnioAnterior('2026-06-01', '2026-09-01');
 
         self::assertSame('2025-06-01', $desde);
         self::assertSame('2025-09-01', $hasta);
@@ -76,7 +77,7 @@ final class FiltroDePeriodoTest extends TestCase
      */
     public function testRangoAnioAnteriorManeja29DeFebreroEnAnioBisiesto(): void
     {
-        [$desde] = FiltroDePeriodo::rangoAnioAnterior('2024-02-29', '2024-03-01');
+        [$desde] = RangosDeFechas::rangoAnioAnterior('2024-02-29', '2024-03-01');
 
         self::assertSame('2023-02-28', $desde);
     }
@@ -135,7 +136,7 @@ final class FiltroDePeriodoTest extends TestCase
         $contexto = FiltroDePeriodo::rangoActivo();
 
         self::assertSame(3, $contexto['meses']);
-        self::assertSame(FiltroDePeriodo::rango(3), [$contexto['desde'], $contexto['hasta']]);
+        self::assertSame(RangosDeFechas::rango(3), [$contexto['desde'], $contexto['hasta']]);
         self::assertFalse($contexto['personalizado']);
 
         unset($_GET['meses']);
@@ -159,7 +160,7 @@ final class FiltroDePeriodoTest extends TestCase
         foreach ($casos as [$hoy, $meses, $esperado]) {
             self::assertSame(
                 $esperado,
-                FiltroDePeriodo::restarMeses(new DateTimeImmutable($hoy), $meses)->format('Y-m-d'),
+                RangosDeFechas::restarMeses(new DateTimeImmutable($hoy), $meses)->format('Y-m-d'),
                 "{$hoy} menos {$meses} meses"
             );
         }
@@ -167,15 +168,15 @@ final class FiltroDePeriodoTest extends TestCase
 
     public function testRestarMesesDejaIntactaUnaFechaQueSiExisteEnElMesDestino(): void
     {
-        self::assertSame('2026-03-20', FiltroDePeriodo::restarMeses(new DateTimeImmutable('2026-09-20'), 6)->format('Y-m-d'));
-        self::assertSame('2025-09-20', FiltroDePeriodo::restarMeses(new DateTimeImmutable('2026-09-20'), 12)->format('Y-m-d'));
+        self::assertSame('2026-03-20', RangosDeFechas::restarMeses(new DateTimeImmutable('2026-09-20'), 6)->format('Y-m-d'));
+        self::assertSame('2025-09-20', RangosDeFechas::restarMeses(new DateTimeImmutable('2026-09-20'), 12)->format('Y-m-d'));
     }
 
     /** El desde de rango() nunca puede caer en un mes posterior al que corresponde. */
     public function testRangoNoAdelantaElMesDeInicio(): void
     {
         foreach ([3, 6, 12] as $meses) {
-            [$desde, $hasta] = FiltroDePeriodo::rango($meses);
+            [$desde, $hasta] = RangosDeFechas::rango($meses);
 
             $mesesDeDiferencia = (((int) substr($hasta, 0, 4) * 12) + (int) substr($hasta, 5, 2))
                 - (((int) substr($desde, 0, 4) * 12) + (int) substr($desde, 5, 2));

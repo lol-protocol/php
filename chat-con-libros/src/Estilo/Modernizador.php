@@ -49,7 +49,11 @@ final class Modernizador
         return is_file($tabla) ? new self($tabla) : null;
     }
 
-    /** Las palabras que la modernización puede haber agregado (para la garantía de Parafraseador). */
+    /**
+     * Las palabras que la modernización puede haber agregado (para la garantía de Parafraseador).
+     *
+     * @return array<string,true>
+     */
     public function permitidas(): array
     {
         return $this->permitidas;
