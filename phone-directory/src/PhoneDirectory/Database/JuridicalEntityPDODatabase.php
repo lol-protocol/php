@@ -49,10 +49,7 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
 
     public function insert(JuridicalEntity $entity): int
     {
-        $stmt = $this->connection()->prepare(JuridicalEntitiesTable::INSERT);
-        $stmt->execute($this->insertParams($entity));
-
-        return $this->validateInsertId($this->connection()->lastInsertId());
+        return $this->insertRow(JuridicalEntitiesTable::INSERT, $this->insertParams($entity));
     }
 
     /** @param array<JuridicalEntity> $entities */
