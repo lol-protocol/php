@@ -193,7 +193,9 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/panel-sesiones-archivo.js` | Exportar e importar la sesión desde el panel. |
 | `js/planificador.js` | Cuánto se programa por delante, los tramos de la exportación y los nombres de archivo. |
 | `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
-| `js/exportar.js` | Grabación en vivo a FLAC y exportación a FLAC, WAV o MIDI. Solo navegador. |
+| `js/exportar.js` | Grabación en vivo y exportación de N minutos: junta las acciones de los dos módulos de abajo. Solo navegador. |
+| `js/exportar-grabacion.js` | Grabación en vivo a FLAC (AudioWorklet, o ScriptProcessor si no hay). |
+| `js/exportar-archivo.js` | Exportación de N minutos a FLAC, WAV o MIDI. |
 | `js/app.js` | Arranca la aplicación: expone `window.MusicaInfinita` (para las pruebas) y llama a `iniciarInterfaz` al cargar la página. Solo navegador. |
 | `js/app-estado.js` | El estado de la aplicación, los ajustes guardados y el espacio compartido `AppMusica`, donde cada `app-*.js` deja sus funciones. |
 | `js/app-biblioteca.js` | La biblioteca (ejemplos y MIDI propios), la lista del panel y la pista de melodía. |
