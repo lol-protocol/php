@@ -197,3 +197,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `Paginacion` (161 → 112): el recorrido de una consulta entera con un cursor de PostgreSQL (el lote de mil filas, el contador de cursores
 	y el cierre del cursor) pasa a `RecorridoDeFilas` (81). `Paginacion::recorrer()` se queda y delega, así que las 18 llamadas de las
 	exportaciones no cambian; la página, el offset, `acotar()` y `consultar()` siguen en `Paginacion`.
+
+## Decimosexta pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `PagoRepository` (157 → 121): el listado de la pantalla de Pagos, su exportación y la consulta que comparten (`listado`, `exportar`,
+	`consultaDelListado`) pasan a `ListadoDePagos` (83), como ya hicieron `ListadoDeBoletas` y `ListadoDeNotas`. `PagoRepository` conserva
+	`listado()` y `exportar()`, delegando; se queda con guardar, bloquear, leer, editar y el historial de un cliente. Mismas consultas.
