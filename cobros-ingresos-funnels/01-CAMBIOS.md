@@ -126,3 +126,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 ## BoletasController cede el alta de boletas
 - ♻️ `BoletasController` (208 → 186 líneas): lo que hacía `nueva()` al recibir el formulario (validar token, cliente y campos, y crear la boleta con su auditoría una sola vez por formulario) pasa a `Operaciones/AltaDeBoleta`, con la misma forma que `AltaDeCliente` y `RegistroDePago`: devuelve la redirección o el mensaje del formulario.
 - 🧪 Dos pruebas nuevas en `AltasEnviosRepetidosTest`: el alta de una boleta sin token de envío, y con un cliente que no existe. Antes saltarse cualquiera de esas dos comprobaciones no hacía fallar nada. 1015 pruebas en toda la suite y PHPStan sin errores.
+
+## Octava pasada (21-dic-2026): archivos de más de 100 líneas
+- ♻️ `NotaCreditoRepository` (238 → 174): el listado de la pantalla y su exportación pasan a `ListadoDeNotas` (88), que arma la
+	consulta una sola vez para los dos. Mismas consultas y mismas cifras; cambian los nombres de clase en `NotasCreditoController` y
+	las pruebas.
