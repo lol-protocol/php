@@ -2,15 +2,21 @@
 
 declare(strict_types=1);
 
-// Casos de los helpers de texto: Markdown, Tabla y Citas.
+// Casos de los helpers de texto: Patron, Markdown, Tabla y Citas.
 
 use LolProtocol\NewsletterPlugin\Docs\Citas;
 use LolProtocol\NewsletterPlugin\Docs\Markdown;
+use LolProtocol\NewsletterPlugin\Docs\Patron;
 use LolProtocol\NewsletterPlugin\Docs\Tabla;
 
-// Markdown
-igual('coincidencias con grupo', [['1', 2], ['2', 6]], Markdown::coincidencias('/x(\\d)/', 'ax1 bx2', 1));
-igual('coincidencias sin resultados', [], Markdown::coincidencias('/z/', 'a'));
+// Patron
+igual('primera', ['1', null], [Patron::primera('/x(\d)/', 'x1 x2'), Patron::primera('/z(\d)/', 'x1')]);
+igual('números, con repetidos', [1, 1], Patron::numeros('/x(\d)/', 'x1 x1'));
+igual('únicos', ['1', '2'], Patron::unicos('/x(\d)/', 'x1 x2 x1'));
+
+// Markdown y coincidencias
+igual('coincidencias con grupo', [['1', 2], ['2', 6]], Patron::coincidencias('/x(\\d)/', 'ax1 bx2', 1));
+igual('coincidencias sin resultados', [], Patron::coincidencias('/z/', 'a'));
 igual('línea de una posición', 3, Markdown::lineaDe("a\nb\nc", 4));
 igual('lineas numeradas', [1 => 'a', 2 => 'b'], Markdown::lineas("a\nb"));
 igual('lineas de un texto vacío', [1 => ''], Markdown::lineas(''));

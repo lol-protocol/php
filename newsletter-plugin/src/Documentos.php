@@ -38,7 +38,7 @@ final class Documentos
     }
 
     /** «ruta:línea» de una posición de byte, para encabezar un mensaje de error. */
-    public function ubicacion(string $ruta, string $texto, int $posicion): string
+    public static function ubicacion(string $ruta, string $texto, int $posicion): string
     {
         return self::enLinea($ruta, Markdown::lineaDe($texto, $posicion));
     }
@@ -49,7 +49,10 @@ final class Documentos
         return $ruta . ':' . $linea;
     }
 
-    /** @return list<string> */
+    /**
+     * @deprecated desde dic-2026: nada la usa; `todos()` ya da las rutas como claves.
+     * @return list<string>
+     */
     public function rutas(): array
     {
         return array_keys($this->textos);

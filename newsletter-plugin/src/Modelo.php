@@ -18,7 +18,7 @@ final class Modelo
     public function tablasDelModelo(): array
     {
         $seccion = Markdown::seccion($this->docs->texto(Rutas::D02), '3.');
-        return array_values(array_unique(array_column(Markdown::coincidencias('/^- `([a-z_]+)\(/m', $seccion, 1), 0)));
+        return Patron::unicos('/^- `([a-z_]+)\(/m', $seccion);
     }
 
     /**
