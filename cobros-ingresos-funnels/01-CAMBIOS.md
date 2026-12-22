@@ -192,3 +192,10 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `BoletasController` (182 → 119): editar y anular una boleta que ya existe pasan a `CorreccionesDeBoletaController` (78), como se hizo con
 	los pagos y los clientes. `BoletasController` conserva la lista, su CSV y el alta. Las rutas (`boleta-editar`, `boleta-anular`) no
 	cambian; solo `public/index.php` apunta al controlador nuevo.
+
+## Decimoquinta pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `Paginacion` (161 → 121): recorrer todas las filas de una consulta con un cursor (`recorrer`, el cierre del cursor y `POR_LOTE`) pasa
+	a `RecorridoPorCursor` (85). `Paginacion` conserva `recorrer()` y `POR_LOTE`, delegando, y se queda con la página, el offset, el acotado
+	y `consultar()`. Mismas consultas; las llamadas no cambian.
+	Cuatro pruebas nuevas en `PaginacionRecorrerTest`: el lote por FETCH (pedido y por defecto), el cierre del cursor en una transacción de
+	afuera y dos recorridos a la vez.
