@@ -68,6 +68,12 @@ final class Documentos
         return $this->textos[$ruta] ?? throw new RuntimeException("No hay un documento $ruta");
     }
 
+    /** La sección `## <prefijo>…` de un documento, o cadena vacía si no existe. */
+    public function seccion(string $ruta, string $prefijo): string
+    {
+        return Markdown::seccion($this->texto($ruta), $prefijo);
+    }
+
     /**
      * Cada documento con su texto, para recorrerlos todos.
      * @return array<string,string> ruta => texto

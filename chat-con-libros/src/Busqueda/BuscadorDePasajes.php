@@ -109,7 +109,8 @@ final class BuscadorDePasajes
      */
     private function enDosPasos(array $terminos, int $max): array
     {
-        $mejores = $this->indice->buscar($terminos, max($this->pasajesParaCapitulo, self::CANDIDATOS));
+        // Con BM25 los candidatos salen de buscarBm25 y del coseno solo se mira el mejor, para el umbral de abajo.
+        $mejores = $this->indice->buscar($terminos, $this->bm25 ? 1 : max($this->pasajesParaCapitulo, self::CANDIDATOS));
         // El umbral para callar mira el coseno puro, antes de reordenar.
         if ($mejores === [] || $mejores[0]['puntaje'] < $this->umbral) {
             return [];

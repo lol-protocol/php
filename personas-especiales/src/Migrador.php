@@ -26,10 +26,12 @@ final class Migrador
     public const CLAVE_CANDADO = 7314201;
 
     private CarpetaDeMigraciones $carpeta;
+    private RegistroDeMigraciones $registro;
 
     public function __construct(private PDO $pdo, string $carpeta)
     {
         $this->carpeta = new CarpetaDeMigraciones($carpeta);
+        $this->registro = new RegistroDeMigraciones($pdo);
         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     }
 
@@ -38,18 +40,10 @@ final class Migrador
     {
         $this->pdo->query('SELECT pg_advisory_lock(' . self::CLAVE_CANDADO . ')');
         try {
-            $this->pdo->exec(
-                'CREATE TABLE IF NOT EXISTS schema_migraciones (
-                    nombre      TEXT PRIMARY KEY,
-                    aplicada_en TIMESTAMPTZ NOT NULL DEFAULT now(),
-                    suma        TEXT
-                )'
-            );
-            // Una base creada antes de la suma no tiene la columna.
-            $this->pdo->exec('ALTER TABLE schema_migraciones ADD COLUMN IF NOT EXISTS suma TEXT');
+            $this->registro->asegurar();
 
             $archivos = $this->carpeta->archivos();
-            $hechas = $this->aplicadas();
+            $hechas = $this->registro->aplicadas();
             $this->exigirQueNoHayanCambiado($archivos, $hechas);
 
             $nuevas = [];
@@ -60,8 +54,7 @@ final class Migrador
                 $sql = $this->carpeta->leer($ruta);
                 Transaccion::en($this->pdo, function () use ($sql, $nombre): void {
                     $this->pdo->exec($sql);
-                    $insertar = $this->pdo->prepare('INSERT INTO schema_migraciones (nombre, suma) VALUES (:nombre, :suma)');
-                    $insertar->execute(['nombre' => $nombre, 'suma' => CarpetaDeMigraciones::suma($sql)]);
+                    $this->registro->anotar($nombre, CarpetaDeMigraciones::suma($sql));
                 });
                 $nuevas[] = $nombre;
             }
@@ -70,21 +63,6 @@ final class Migrador
         } finally {
             $this->pdo->query('SELECT pg_advisory_unlock(' . self::CLAVE_CANDADO . ')');
         }
-    }
-
-    /**
-     * Las migraciones ya aplicadas, con su suma (null si se aplicaron antes de que existiera la suma).
-     *
-     * @return array<string, string|null>
-     */
-    private function aplicadas(): array
-    {
-        $hechas = [];
-        foreach (Fila::todas($this->pdo, 'SELECT nombre, suma FROM schema_migraciones') as $fila) {
-            $hechas[Fila::texto($fila, 'nombre')] = Fila::textoONulo($fila, 'suma');
-        }
-
-        return $hechas;
     }
 
     /**
@@ -104,8 +82,7 @@ final class Migrador
             }
             $actual = CarpetaDeMigraciones::suma($this->carpeta->leer($ruta));
             if ($hechas[$nombre] === null) {
-                $adoptar = $this->pdo->prepare('UPDATE schema_migraciones SET suma = :suma WHERE nombre = :nombre');
-                $adoptar->execute(['suma' => $actual, 'nombre' => $nombre]);
+                $this->registro->adoptar($nombre, $actual);
             } elseif (!hash_equals($hechas[$nombre], $actual)) {
                 $cambiadas[] = $nombre;
             }
