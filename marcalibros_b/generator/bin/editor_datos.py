@@ -8,7 +8,7 @@ de texto, tonos, contraste mínimo, velos y límites de subida), para que la vis
     python generator/bin/editor_datos.py --empaquetar # salida/editor/index.html: la página con todo dentro (un solo archivo)
 
 La página carga los datos con `<script src="../datos/generados/editor-datos.js">` (define `window.DATOS_EDITOR`), su
-estilo de `editor.css` y su lógica de `editor.js`. `--empaquetar` los incrusta en una copia para publicarla donde
+estilo de `editor.css` y su lógica de los módulos de `editor/js/`. `--empaquetar` los incrusta en una copia para publicarla donde
 solo cabe un HTML (como un Artifact).
 
 Por cada movimiento, `--sprites` escribe un sprite JPG (miniaturas 80×560 de cada plantilla, para la rejilla) y un

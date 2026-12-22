@@ -42,6 +42,9 @@ final class Idioma
     /** @var array<string,string> palabra normalizada → su raíz (ver raiz) */
     private array $raices = [];
 
+    /** @var array<string,list<string>> corrida escrita (chino o japonés) → sus términos (ver formas) */
+    private array $cjk = [];
+
     /** Cómo se saca la raíz de una palabra (no se usa en chino ni japonés). */
     private Raiz $raiz;
 
@@ -147,28 +150,44 @@ final class Idioma
     public function formas(string $s): array
     {
         // Las palabras se repiten mucho: cada forma escrita se normaliza una sola vez (con tope, por si llega texto de todo tipo).
-        if (count($this->normalizadas) > self::MAX_NORMALIZADAS || count($this->raices) > self::MAX_NORMALIZADAS) {
-            $this->normalizadas = $this->raices = [];
+        if (count($this->normalizadas) > self::MAX_NORMALIZADAS || count($this->raices) > self::MAX_NORMALIZADAS || count($this->cjk) > self::MAX_NORMALIZADAS) {
+            $this->normalizadas = $this->raices = $this->cjk = [];
         }
         preg_match_all('/[\p{L}\p{M}\p{N}]+/u', mb_strtolower($s, 'UTF-8'), $m);
         $formas = [];
         foreach ($m[0] as $escrita) {
-            $corrida = $this->normalizadas[$escrita] ??= $this->normalizar($escrita);
             if ($this->escritura === 'cjk') {
-                foreach (Cjk::partirPorEscritura($corrida) as [$esCjk, $trozo]) {
-                    if ($esCjk) {
-                        foreach (Cjk::terminos($trozo, fn (string $c): bool => $this->corta($c)) as $t) {
-                            $formas[] = [$t, $t];
-                        }
-                    } elseif (mb_strlen($trozo) >= 2 && !isset($this->vacias[$trozo])) {
-                        $formas[] = [$trozo, $trozo];
-                    }
+                // Las ventanas de un libro largo se solapan: la misma corrida de caracteres sale varias veces, y se parte una sola.
+                foreach ($this->cjk[$escrita] ??= $this->terminosCjk($this->normalizadas[$escrita] ??= $this->normalizar($escrita)) as $t) {
+                    $formas[] = [$t, $t];
                 }
-            } elseif (mb_strlen($corrida) >= 2 && !isset($this->vacias[$corrida])) {
-                $formas[] = [$corrida, $escrita];
+            } else {
+                $corrida = $this->normalizadas[$escrita] ??= $this->normalizar($escrita);
+                if (mb_strlen($corrida) >= 2 && !isset($this->vacias[$corrida])) {
+                    $formas[] = [$corrida, $escrita];
+                }
             }
         }
         return $formas;
+    }
+
+    /**
+     * Los términos de una corrida de letras en chino o japonés: los caracteres y pares de caracteres de lo que es CJK, y las
+     * palabras de otra escritura que vengan mezcladas (de dos letras o más, y que no sean vacías).
+     *
+     * @return list<string>
+     */
+    private function terminosCjk(string $corrida): array
+    {
+        $terminos = [];
+        foreach (Cjk::partirPorEscritura($corrida) as [$esCjk, $trozo]) {
+            if ($esCjk) {
+                array_push($terminos, ...Cjk::terminos($trozo, fn (string $c): bool => $this->corta($c)));
+            } elseif (mb_strlen($trozo) >= 2 && !isset($this->vacias[$trozo])) {
+                $terminos[] = $trozo;
+            }
+        }
+        return $terminos;
     }
 
     /**

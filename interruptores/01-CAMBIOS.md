@@ -34,3 +34,11 @@ Todo es de la carpeta `interruptores/`.
 - ✅ E1 · `src/Archivos.php` · `leerJson()` (si no hay archivo, `[]`; si está roto, lanza con su nombre) y `texto()` (sin caracteres de control y con largo máximo). `Interruptores`, `Programados` y `Usuarios` leían el JSON cada uno a su manera, y el mismo `preg_replace('/[[:cntrl:]]/')` estaba en tres sitios.
 - ➕ El mensaje de un estado roto pasa de «El estado está dañado» a «El archivo de estado está dañado», como los otros dos.
 - 🧪 172 pruebas (2 nuevas), 50 del panel, PHPStan nivel 6, `generar.php --comprobar`; `marketing/` y `sistema-nuevo/` siguen igual.
+
+## 🧩 Módulos de unas 100 líneas
+- ✅ `src/` · `Interruptores.php` (587 líneas) se reparte en traits por tema (`InterruptoresCatalogo`, `Refs`, `Estado`, `Dependencias`, `Validacion`, `Cambios`, `Registro`) y dos clases (`CargadorCatalogo`, `NormalizadorFuncion`); `Usuarios`, `Escenas`, `Programados` y `RegistroJsonl` también (`Intentos`, `AccionProgramada`, `CargadorEscenas`, `LectorJsonl`…). La API pública no cambia.
+- ✅ `src/Archivos.php` · `carpetaVar()` (la resolución de `INTERRUPTORES_VAR` estaba repetida en cinco scripts) y `ConReloj` (el reloj de `Usuarios` y `Programados`). `src/todo.php` carga todo, y `bin/`, el panel y las pruebas dejan de listar `require_once` a mano.
+- ✅ `panel/index.php` (470 líneas) queda en un arranque; el código está en `src/panel/` (contexto, sesión, acciones y una vista por sección). `bin/generar.php` pasa su Markdown a `GeneradorFunciones`.
+- ✅ `pruebas/` · `ejecutar.php` y `panel.php` cargan un archivo por tema (`pruebas/casos/`, `pruebas/panel/`). Mismas 172 y 50 pruebas.
+- ➖ Sin cambios de comportamiento: `FUNCIONES.md` sale idéntico y los cinco consumidores (sistema-nuevo, citas-pos, marketing, marcalibros app, portadas-svg) pasan con el código nuevo.
+- 🧪 172 pruebas y 50 del panel OK, `generar.php --comprobar` OK, PHPStan 2.1 nivel 6 sin errores.

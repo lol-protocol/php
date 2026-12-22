@@ -225,7 +225,7 @@ igual(Zodiaco::tramosDeEspiritus('piscis'), Zodiaco::tramosDeEspiritus('piscis',
 igual([[[2, 19], [2, 28]], [[3, 1], [3, 10]], [[3, 11], [3, 20]]], Zodiaco::tramosDeDecanatos($piscis), 'tramos de Piscis');
 
 // Una clave que no está en ningún glosario lanza una excepción clara (antes se descartaba en silencio).
-$frase = new ReflectionMethod(Zodiaco::class, 'frase');
+$frase = new ReflectionMethod(SignosZodiacales\Nucleo\Frases::class, 'frase');
 lanza(fn () => $frase->invoke(null, ['inventada'], 'es', [[]], ['es' => ', ']), 'frase con una clave sin glosario');
 igual('Uno, dos', $frase->invoke(null, ['x', 'y'], 'es', [['x' => ['es' => 'uno']], ['y' => ['es' => 'dos']]], ['es' => ', ']), 'frase busca en varios glosarios');
 

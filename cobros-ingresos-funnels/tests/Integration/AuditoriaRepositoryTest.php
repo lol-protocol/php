@@ -7,6 +7,7 @@ namespace App\Tests\Integration;
 use App\Nucleo\Database;
 use App\Vista\Paginacion;
 use App\Repositories\AuditoriaRepository;
+use App\Repositories\HistorialDeAuditoria;
 use PDO;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -21,11 +22,12 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
     public function testRegistrarQuedaPrimeroEnElHistorialPorSerElMasReciente(): void
     {
         $repo = new AuditoriaRepository();
+        $historial = new HistorialDeAuditoria();
         $detalle = 'Registro de prueba ' . uniqid();
 
         $repo->registrar(null, 'crear', 'boleta', 999999, $detalle);
 
-        $filas = $repo->pagina()['filas'];
+        $filas = $historial->pagina()['filas'];
 
         self::assertNotEmpty($filas);
         self::assertSame($detalle, $filas[0]['detalle']);
@@ -57,7 +59,7 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
         Database::connection()->exec('DELETE FROM auditoria');
         $this->insertar(3, static fn (int $i): string => '2026-01-01 10:00:00');
 
-        $pagina = (new AuditoriaRepository())->pagina();
+        $pagina = (new HistorialDeAuditoria())->pagina();
 
         self::assertCount(3, $pagina['filas']);
         self::assertNull($pagina['masAntiguas']);
@@ -69,7 +71,7 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
         Database::connection()->exec('DELETE FROM auditoria');
         $this->insertar(Paginacion::POR_PAGINA + 1, static fn (int $i): string => '2026-01-01 10:00:00');
 
-        $pagina = (new AuditoriaRepository())->pagina();
+        $pagina = (new HistorialDeAuditoria())->pagina();
 
         self::assertCount(Paginacion::POR_PAGINA, $pagina['filas']);
         self::assertNotNull($pagina['masAntiguas']);
@@ -94,15 +96,15 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
         $this->insertar($total, static fn (int $i): string => $i < 30
             ? '2026-01-01 10:00:00'
             : sprintf('2026-01-01 09:%02d:00', 59 - ($i - 30)));
-        $repo = new AuditoriaRepository();
+        $historial = new HistorialDeAuditoria();
 
         $esperado = array_map('intval', $db->query('SELECT entidad_id FROM auditoria ORDER BY creado_en DESC, id DESC')->fetchAll(PDO::FETCH_COLUMN));
         self::assertCount($total, $esperado);
 
-        $pagina = $repo->pagina();
+        $pagina = $historial->pagina();
         $paginas = [self::ids($pagina)];
         while ($pagina['masAntiguas'] !== null) {
-            $pagina = $repo->pagina($pagina['masAntiguas']);
+            $pagina = $historial->pagina($pagina['masAntiguas']);
             $paginas[] = self::ids($pagina);
         }
         self::assertSame([Paginacion::POR_PAGINA, Paginacion::POR_PAGINA, 7], array_map('count', $paginas));
@@ -111,7 +113,7 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
 
         $vueltas = [self::ids($pagina)];
         while ($pagina['masRecientes'] !== null) {
-            $pagina = $repo->pagina(null, $pagina['masRecientes']);
+            $pagina = $historial->pagina(null, $pagina['masRecientes']);
             array_unshift($vueltas, self::ids($pagina));
         }
         self::assertSame($paginas, $vueltas, 'al volver hacia las mas recientes se ven las mismas paginas');
@@ -121,13 +123,13 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
     {
         Database::connection()->exec('DELETE FROM auditoria');
         $this->insertar(Paginacion::POR_PAGINA + 10, static fn (int $i): string => sprintf('2026-01-01 08:%02d:00', $i));
-        $repo = new AuditoriaRepository();
+        $historial = new HistorialDeAuditoria();
 
-        $primera = $repo->pagina();
+        $primera = $historial->pagina();
         $tercera = $primera['filas'][2];
 
         // Solo hay dos filas mas recientes que la tercera: no se muestra una pagina de dos.
-        $subida = $repo->pagina(null, AuditoriaRepository::cursorDe($tercera));
+        $subida = $historial->pagina(null, HistorialDeAuditoria::cursorDe($tercera));
 
         self::assertSame($primera['filas'], $subida['filas']);
         self::assertNull($subida['masRecientes']);
@@ -137,12 +139,12 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
     {
         Database::connection()->exec('DELETE FROM auditoria');
         $this->insertar(3, static fn (int $i): string => '2026-01-01 10:00:00.00000' . (3 - $i));
-        $repo = new AuditoriaRepository();
+        $historial = new HistorialDeAuditoria();
 
-        $primera = $repo->pagina();
+        $primera = $historial->pagina();
         self::assertSame([0, 1, 2], self::ids($primera), 'del microsegundo mas nuevo al mas viejo');
 
-        $despuesDeLaPrimera = $repo->pagina(AuditoriaRepository::cursorDe($primera['filas'][0]));
+        $despuesDeLaPrimera = $historial->pagina(HistorialDeAuditoria::cursorDe($primera['filas'][0]));
         self::assertSame([1, 2], self::ids($despuesDeLaPrimera), 'el cursor no se salta ni repite filas del mismo segundo');
     }
 
@@ -150,7 +152,7 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
     {
         $fila = ['creado_en' => '2026-10-07 00:12:34.567891', 'id' => 123];
 
-        self::assertSame('2026-10-07 00:12:34.567891,123', AuditoriaRepository::cursorDe($fila));
+        self::assertSame('2026-10-07 00:12:34.567891,123', HistorialDeAuditoria::cursorDe($fila));
     }
 
     /** @return iterable<string, array{string}> */
@@ -173,32 +175,32 @@ final class AuditoriaRepositoryTest extends IntegracionTestCase
     {
         Database::connection()->exec('DELETE FROM auditoria');
         $this->insertar(Paginacion::POR_PAGINA + 5, static fn (int $i): string => sprintf('2026-01-01 08:%02d:00', $i));
-        $repo = new AuditoriaRepository();
+        $historial = new HistorialDeAuditoria();
 
-        $primera = $repo->pagina();
+        $primera = $historial->pagina();
 
-        self::assertSame($primera, $repo->pagina($cursor, null));
-        self::assertSame($primera, $repo->pagina(null, $cursor));
+        self::assertSame($primera, $historial->pagina($cursor, null));
+        self::assertSame($primera, $historial->pagina(null, $cursor));
     }
 
     public function testUnCursorMasAntiguoQueTodoMuestraLaPrimeraPagina(): void
     {
         Database::connection()->exec('DELETE FROM auditoria');
         $this->insertar(5, static fn (int $i): string => '2026-01-01 10:00:00');
-        $repo = new AuditoriaRepository();
+        $historial = new HistorialDeAuditoria();
 
-        self::assertSame($repo->pagina(), $repo->pagina('2000-01-01 00:00:00,1'), 'no hay nada mas antiguo: se muestra el principio');
+        self::assertSame($historial->pagina(), $historial->pagina('2000-01-01 00:00:00,1'), 'no hay nada mas antiguo: se muestra el principio');
     }
 
     public function testSiVienenLosDosCursoresMandaAntes(): void
     {
         Database::connection()->exec('DELETE FROM auditoria');
         $this->insertar(Paginacion::POR_PAGINA + 10, static fn (int $i): string => sprintf('2026-01-01 08:%02d:00', $i));
-        $repo = new AuditoriaRepository();
-        $primera = $repo->pagina();
+        $historial = new HistorialDeAuditoria();
+        $primera = $historial->pagina();
         $cursor = (string) $primera['masAntiguas'];
 
-        self::assertSame($repo->pagina($cursor), $repo->pagina($cursor, AuditoriaRepository::cursorDe($primera['filas'][5])));
+        self::assertSame($historial->pagina($cursor), $historial->pagina($cursor, HistorialDeAuditoria::cursorDe($primera['filas'][5])));
     }
 
     public function testAuditarDentroDeUnaTransaccionRegistraLaFila(): void

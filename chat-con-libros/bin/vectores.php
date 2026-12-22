@@ -21,7 +21,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
+use ChatLibros\Consola\Consola;
 use ChatLibros\Vectores\GeneradorDeVectores;
+
+foreach (array_slice($argv, 1) as $argumento) {
+    if ($argumento !== '--comprobar' && $argumento !== '--escribir') {
+        Consola::fallar("Argumento desconocido: $argumento\nuso: php bin/vectores.php [--escribir | --comprobar]", 2);
+    }
+}
 
 $raiz = __DIR__ . '/..';
 $archivos = GeneradorDeVectores::archivos($raiz);

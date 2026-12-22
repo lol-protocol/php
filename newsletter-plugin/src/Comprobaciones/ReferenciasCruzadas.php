@@ -29,13 +29,15 @@ final class ReferenciasCruzadas implements Comprobacion
     {
         $indice = new Indice($docs);
         $filas00 = $indice->filasDe00();
+        $existen = $indice->porTipoDeCita();
+        $citaFila = '/' . preg_quote(Rutas::D00, '/') . ', fila (\d+)/';
         $problemas = [];
         foreach ($docs->todos() as $ruta => $texto) {
             array_push(
                 $problemas,
-                ...$this->numerosInexistentes($docs, $ruta, $texto, $indice->porTipoDeCita()),
+                ...$this->numerosInexistentes($docs, $ruta, $texto, $existen),
                 ...Referencias::inexistentes(
-                    $docs, $ruta, $texto, '/docs\/00-inconsistencias\.md, fila (\d+)/', 1,
+                    $docs, $ruta, $texto, $citaFila, 1,
                     static fn (string $fila): bool => in_array((int) $fila, $filas00, true),
                     'cita la fila %s de docs/00, que no existe',
                 ),

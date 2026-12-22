@@ -10,6 +10,7 @@ POR_CARPETA = (
     ("marca/estados-vacios/", "Ilustración de estado vacío de Plataforma POS, generada por marca.py."),
     ("marca/cabeceras/", "Cabecera de pantalla de Plataforma POS, generada por marca.py."),
     ("datos/estaticos/fuentes/", "Fuente tipográfica que se hornea en las piezas."),
+    ("editor/js/", "Módulo del editor web: script clásico que comparte el ámbito global con los demás de editor/js/."),
     ("datos/estaticos/ejemplos/", "Ejemplo de diseño o marca que valida el esquema JSON."),
 )
 
@@ -20,9 +21,8 @@ POR_ARCHIVO = {
     "datos/estaticos/catalogo/motivos.yaml": "Biblioteca de motivos: qué dibuja cada uno y en qué movimientos aparece.",
     "datos/estaticos/esquemas/diseno.schema.json": "Esquema JSON de un diseño del editor.",
     "datos/estaticos/esquemas/marca.schema.json": "Esquema JSON de una marca (identidad) del editor.",
-    "editor/index.html": "El editor web de marcalibros: el HTML de una página estática que carga editor.css, editor.js y datos/generados/editor-datos.js.",
+    "editor/index.html": "El editor web de marcalibros: el HTML de una página estática que carga editor.css, los módulos de editor/js/ y datos/generados/editor-datos.js.",
     "editor/editor.css": "Estilo del editor web (tokens de la marca de Plataforma POS).",
-    "editor/editor.js": "Lógica del editor web: vista previa, plantillas del catálogo, imagen propia, texto y receta.",
     "datos/generados/editor-datos.js": "Los datos del generador que usa el editor (franja, tonos, paletas, límites y catálogo), generados por editor_datos.py.",
     "generator/requirements-dev.txt": "Dependencias de desarrollo y de las pruebas del generador.",
     "generator/bin/revision_web.html": "Página de revisión del catálogo generada por revision_web.py.",

@@ -14,7 +14,7 @@ Datos y consultas sobre los 12 signos occidentales y los 12 animales chinos en 3
 - `datos/*.json` es la **fuente de verdad**: `signos`, `anio-nuevo-lunar`, `espiritus`, `arboles` y `numerologia`.
 - `zodiaco.py` son las consultas (signo de una fecha, animal de un año, decanatos, los 72, árboles, Luna y numerología).
 - `generar.py` es la fachada de 14 módulos `generar_*.py`: valida los datos y escribe `constelaciones/`, `constelaciones-sin-fondo/`, `por-idioma/`, `revision/`, `galeria.html` y `datos/vectores.json`.
-- `datos/vectores.json` son las respuestas de `zodiaco.py` a entradas fijas: **Python manda** y el port `php/src/Zodiaco.php` se prueba contra ellas.
+- `datos/vectores.json` son las respuestas de `zodiaco.py` a entradas fijas: **Python manda** y el port `php/src/Zodiaco.php` (la API) y `php/src/Nucleo/` (una clase por tema: `Occidental`, `Chino`, `Espiritus`, `Arboles`, `Luna`, `Numerologia`…) se prueba contra ellas.
 - `manifiesto.tsv` lo escribe el script común del repo (`.github/scripts/manifiesto.py`) y no entra en la CI.
 
 ## Decisiones (no las cambies sin preguntar)
