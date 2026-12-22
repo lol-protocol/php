@@ -96,3 +96,8 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `ExclusionSolicitudController` (105) saca los dos topes a `ExclusionSolicitud/Cupo`; `Exclusion/Decisiones` (107) saca el cambio de estado con su evento a `Exclusion/Historial`.
 - ♻️ `_partials/exclusion-etiquetas.php`: las palabras de las listas cerradas, que el panel y el formulario escribían cada uno; `ExclusionEtiquetasTest` comprueba que tienen justo las claves del repositorio.
 - 🧪 La suite entera, 1.629 pruebas con 1 omitida como antes (la nueva es la de las etiquetas), y PHPStan 2.1 sin errores.
+
+## 🧱 Las pruebas de extremo a extremo comparten `ConPeticiones` (ronda 9)
+- ♻️ `RetiroTest`, `SolicitudTest`, `SolicitudesPanelTest` y `EntregaTest` usan `Tests\Support\ConPeticiones` en lugar de su propio `pedir()`, `formulario()`, `db()` y la base temporal (unas 60 líneas repetidas en cada una: -179 líneas en total). La credencial del propietario pasa de `propietario: true` a `secreto: self::TOKEN`, y el `OWNER_TOKEN` va en `entornoBase()`.
+- ♻️ `ConPeticiones::sembrar()` ya no es abstracto: vale vacío, y solo las pruebas que agregan datos la redefinen.
+- 🧪 La suite entera, 1.629 pruebas con 1 omitida como antes, y PHPStan 2.1 sin errores. Sin el `OWNER_TOKEN` en `entornoBase()`, `RetiroTest` falla.

@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Tests\App\Integration;
 
 use App\Repositories\Genealogy\EntregaRepository;
-use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\ConPeticiones;
 
 /**
  * /e/{token}/ end to end: a persona opens, with a key, what the site holds about her, including what it hides from a
@@ -15,50 +14,15 @@ use PHPUnit\Framework\TestCase;
  */
 class EntregaTest extends TestCase
 {
+    use ConPeticiones;
+
+    private const PREFIJO_DE_LA_BASE = 'url-routing-entrega';
     private const HOST = 'tudominio.local';
     private const JUAN = 6128473105;
 
-    private static string $dir;
-
-    public static function setUpBeforeClass(): void
-    {
-        self::$dir = sys_get_temp_dir() . '/url-routing-entrega-' . getmypid();
-        @mkdir(self::$dir, 0777, true);
-        $migrator = Migrator::forSite(new Database('sqlite:' . self::$dir . '/genealogy.sqlite'), 'genealogy');
-        $migrator->migrate();
-        $migrator->seed();
-    }
-
-    public static function tearDownAfterClass(): void
-    {
-        exec('rm -rf ' . escapeshellarg(self::$dir));
-    }
-
-    /** @return array{int, string, string} [status, body, sessionId] */
-    private function pedir(string $uri, string $metodo = 'GET', array $post = [], ?string $sid = null, array $entorno = []): array
-    {
-        $cmd = [PHP_BINARY, '-d', 'display_errors=stderr', dirname(__DIR__, 2) . '/Support/request.php',
-            self::HOST, $uri, $metodo, http_build_query($post), $sid ?? '', ''];
-        $env = $entorno + [
-            'DB_DSN_GENEALOGY' => 'sqlite:' . self::$dir . '/genealogy.sqlite',
-            'LOG_FILE' => self::$dir . '/app.log',
-            'PATH' => (string)getenv('PATH'),
-        ];
-        $proc = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env);
-        $body = (string)stream_get_contents($pipes[1]);
-        $stderr = (string)stream_get_contents($pipes[2]);
-        proc_close($proc);
-
-        $this->assertMatchesRegularExpression('/STATUS:\d{3}$/', $stderr, "No status for {$uri}; stderr: {$stderr}");
-        $this->assertStringNotContainsString('Warning', $stderr, $stderr);
-        preg_match('/^SESSION:(.*)$/m', $stderr, $ms);
-
-        return [(int)substr($stderr, -3), $body, $ms[1] ?? ''];
-    }
-
     private function repo(): EntregaRepository
     {
-        return new EntregaRepository(new Database('sqlite:' . self::$dir . '/genealogy.sqlite'));
+        return new EntregaRepository($this->db());
     }
 
     /** @return array{string, string, string, string} [uri, sessionId, csrfToken, key] of a fresh delivery */
@@ -100,8 +64,8 @@ class EntregaTest extends TestCase
         $this->assertStringNotContainsString('Fernández', $body);
         $this->assertStringNotContainsString('aportado_por', $body);
         $this->assertStringNotContainsString($clave, $body);
-        $this->assertStringNotContainsString('García', (string)@file_get_contents(self::$dir . '/app.log'), 'the log says it was opened, never what it showed');
-        $this->assertStringNotContainsString($clave, (string)@file_get_contents(self::$dir . '/app.log'));
+        $this->assertStringNotContainsString('García', $this->registro(), 'the log says it was opened, never what it showed');
+        $this->assertStringNotContainsString($clave, $this->registro());
     }
 
     public function testAWrongKeyIsRefusedAndShowsNothing(): void
@@ -122,7 +86,7 @@ class EntregaTest extends TestCase
     {
         [$bloqueada, $sid, $token] = $this->nueva();
         for ($i = 0; $i < EntregaRepository::MAX_INTENTOS; $i++) {
-            $this->pedir($bloqueada, 'POST', ['csrf_token' => $token, 'clave' => 'AAAA-AAAA-AAA' . $i], $sid, ['TEST_REMOTE_ADDR' => '198.51.100.' . $i . '-' . bin2hex(random_bytes(3))]);
+            $this->pedir($bloqueada, 'POST', ['csrf_token' => $token, 'clave' => 'AAAA-AAAA-AAA' . $i], $sid, env: ['TEST_REMOTE_ADDR' => '198.51.100.' . $i . '-' . bin2hex(random_bytes(3))]);
         }
         $revocada = $this->repo()->crear(self::JUAN);
         $this->repo()->revocar(self::JUAN);
@@ -162,14 +126,14 @@ class EntregaTest extends TestCase
         [$uno, $sidUno, $tokenUno] = $this->nueva();
         [$dos, $sidDos, $tokenDos] = $this->nueva();
 
-        $this->assertSame(422, $this->pedir($uno, 'POST', ['csrf_token' => $tokenUno, 'clave' => 'AAAA-AAAA-AAAA'], $sidUno, $entorno)[0]);
-        $this->assertSame(422, $this->pedir($dos, 'POST', ['csrf_token' => $tokenDos, 'clave' => 'AAAA-AAAA-AAAA'], $sidDos, $entorno)[0]);
-        $this->assertSame(429, $this->pedir($uno, 'POST', ['csrf_token' => $tokenUno, 'clave' => 'AAAA-AAAA-AAAA'], $sidUno, $entorno)[0], 'the third in the hour, on another link too');
+        $this->assertSame(422, $this->pedir($uno, 'POST', ['csrf_token' => $tokenUno, 'clave' => 'AAAA-AAAA-AAAA'], $sidUno, env: $entorno)[0]);
+        $this->assertSame(422, $this->pedir($dos, 'POST', ['csrf_token' => $tokenDos, 'clave' => 'AAAA-AAAA-AAAA'], $sidDos, env: $entorno)[0]);
+        $this->assertSame(429, $this->pedir($uno, 'POST', ['csrf_token' => $tokenUno, 'clave' => 'AAAA-AAAA-AAAA'], $sidUno, env: $entorno)[0], 'the third in the hour, on another link too');
     }
 
     public function testAnErasedPersonaLeavesALinkThatShowsNothing(): void
     {
-        $db = new Database('sqlite:' . self::$dir . '/genealogy.sqlite');
+        $db = $this->db();
         $db->execute("INSERT INTO personas (id, nombres, apellidos) VALUES (6128479999, 'Efímera', 'Persona')");
         [$uri, $sid, $token, $clave] = $this->nueva(6128479999);
         $db->execute('DELETE FROM personas WHERE id = 6128479999');
