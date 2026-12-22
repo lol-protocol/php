@@ -161,7 +161,7 @@ docs/                         la documentación por temas
 pruebas/
   ejecutar.php                corre las pruebas, sin dependencias
   temas/                      las pruebas, un archivo por tema
-  ayudas/                     aserciones, libros de ejemplo, geometría y huellas que comparten
+  ayudas/                     aserciones, libros y salidas de ejemplo, cajas y paneles, archivos y huellas que comparten
   referencias/                lo que se compara en las pruebas: huellas (dibujos.json) y PNG de la regresión visual
 ```
 

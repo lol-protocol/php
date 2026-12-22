@@ -11,6 +11,8 @@ namespace PortadasSvg\Texto;
  */
 final class MedidorConFuente implements MedidorDeTexto
 {
+    use LetrasSinFuente;
+
     /**
      * @param array<int, int> $anchos código Unicode => ancho en milésimas de em
      * @param array<int, int> $extras lo mismo, para las letras que la fuente no tiene pero sí las fuentes extra (ver Fuentes::usarExtras)
@@ -68,40 +70,5 @@ final class MedidorConFuente implements MedidorDeTexto
     public function ajuste(string $a, string $b): int
     {
         return $a === '' || $this->pares === [] ? 0 : $this->pares[($this->primero[$a] ?? $a) . ($this->segundo[$b] ?? $b)] ?? 0;
-    }
-
-    /**
-     * Las letras de `texto` que ni las fuentes extra tienen: con `--trazos` no se pueden dibujar. Las que sí
-     * tiene alguna fuente extra (y esta no) se dibujan solo con `--trazos`.
-     */
-    public function sinContorno(string $texto): string
-    {
-        $faltan = [];
-        foreach (Fuentes::trozos($texto, $this->formas) as $trozo) {
-            if (isset($this->formas[$trozo])) {
-                continue;
-            }
-            foreach (mb_str_split($this->noCubiertas($trozo)) as $letra) {
-                if (!isset($this->extras[mb_ord($letra)])) {
-                    $faltan[$letra] = true;
-                }
-            }
-        }
-
-        return implode('', array_keys($faltan));
-    }
-
-    /** Las letras de `texto` que la fuente no tiene, sin repetir y en el orden en que salen. */
-    public function noCubiertas(string $texto): string
-    {
-        $faltan = [];
-        foreach (mb_str_split($texto) as $letra) {
-            $codigo = mb_ord($letra);
-            if ($codigo >= 0x20 && !isset($this->anchos[$codigo])) {
-                $faltan[$letra] = true;
-            }
-        }
-
-        return implode('', array_keys($faltan));
     }
 }

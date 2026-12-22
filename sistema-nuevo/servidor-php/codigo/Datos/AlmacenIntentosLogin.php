@@ -21,9 +21,7 @@ final class AlmacenIntentosLogin extends Almacen
 
     public function bloqueadaHasta(string $ip): ?string
     {
-        $stmt = $this->ejecutar('SELECT bloqueado_hasta FROM intentos_login WHERE ip = ? AND bloqueado_hasta > NOW()', [$ip]);
-        $valor = $stmt->fetchColumn();
-        return $valor === false ? null : $valor;
+        return $this->valor('SELECT bloqueado_hasta FROM intentos_login WHERE ip = ? AND bloqueado_hasta > NOW()', [$ip]);
     }
 
     /**

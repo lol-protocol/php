@@ -24,15 +24,14 @@ No se tiene en cuenta el kerning (el ajuste entre pares de letras) al medir: cas
 uno o dos por ciento, así que la medida sale igual o algo mayor que la de un navegador, no menor.
 """
 
-import gzip
-import json
 import sys
 from pathlib import Path
 
-from comun import FUENTES_CONTORNOS, FUENTES_WOFF2, TABLAS, UNIDADES, contorno_svg
-from fontTools.subset import Options, Subsetter
+from comun import FUENTES_WOFF2, UNIDADES
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
+from salida_de_fuentes import escribir_tablas, guardar, preparar_carpetas, recortar
+from trozos_de_fuente import FAMILIAS, TROZOS, contornos, letras_del_trozo, rangos
 
 
 # familia -> prefijo de los archivos de origen, y las caras (estilo, peso) que usan las plantillas
@@ -42,61 +41,12 @@ FAMILIAS = {
 }
 
 # Trozos, en orden de prioridad: una letra va solo en el primero que la tiene. «latin» se parte en dos.
-TROZOS = [
-    ("basico", "latin"),
-    ("latin", "latin"),
-    ("latin-ext", "latin-ext"),
-    ("vietnamita", "vietnamese"),
-    ("griego", "greek"),
-    ("griego-ext", "greek-ext"),
-    ("cirilico", "cyrillic"),
-    ("cirilico-ext", "cyrillic-ext"),
-]
-
-BASICO = range(0x20, 0x7F)
-
-
-def rangos(codigos: list[int]) -> str:
-    """Códigos como un `unicode-range` de CSS: U+20-7E,U+A0."""
-    partes = []
-    ordenados = sorted(codigos)
-    inicio = anterior = ordenados[0]
-    for codigo in ordenados[1:] + [None]:
-        if codigo is not None and codigo == anterior + 1:
-            anterior = codigo
-            continue
-        partes.append(f"U+{inicio:X}" if inicio == anterior else f"U+{inicio:X}-{anterior:X}")
-        if codigo is not None:
-            inicio = anterior = codigo
-    return ",".join(partes)
-
-
-def contornos(fuente: TTFont, codigos: list[int], cmap: dict[int, str], por_em: int) -> dict[str, list]:
-    """Por código Unicode: [avance, contorno SVG], en milésimas de em, con la y hacia abajo y la línea base en 0.
-
-    Los números van redondeados a enteros: a 20 mm de tamaño de letra, una milésima son 0,02 mm.
-    """
-    glifos = fuente.getGlyphSet()
-    hmtx = fuente["hmtx"]
-    escala = UNIDADES / por_em
-    resultado: dict[str, list] = {}
-    for codigo in codigos:
-        if codigo not in cmap:
-            continue
-        nombre = cmap[codigo]
-        resultado[str(codigo)] = [round(hmtx[nombre][0] * escala), contorno_svg(glifos, nombre, escala)]
-    return resultado
-
-
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__, file=sys.stderr)
         return 2
     origen = Path(sys.argv[1])
-    for carpeta in (FUENTES_WOFF2, FUENTES_CONTORNOS, TABLAS):
-        carpeta.mkdir(parents=True, exist_ok=True)
-    for viejo in [*FUENTES_WOFF2.glob("*.woff2"), *FUENTES_CONTORNOS.glob("*.json.gz")]:
-        viejo.unlink()
+    preparar_carpetas()
 
     indice: dict = {}
     anchos: dict = {"unidades": UNIDADES, "caras": {}}
@@ -114,33 +64,16 @@ def main() -> int:
                     continue
                 fuente = TTFont(ruta, recalcTimestamp=False)
                 fija = instantiateVariableFont(fuente, {"wght": peso}, inplace=False)
-                disponibles = {c for c in fija.getBestCmap() if c >= 0x20 and c not in usados}
-                if trozo == "basico":
-                    disponibles &= set(BASICO)
-                elif trozo == "latin":
-                    disponibles -= set(BASICO)
+                disponibles = letras_del_trozo(fija, trozo, usados)
                 if not disponibles:
                     continue
 
-                opciones = Options()
-                opciones.flavor = "woff2"
-                opciones.hinting = False
-                opciones.desubroutinize = True
-                opciones.notdef_outline = False
-                opciones.name_IDs = [1, 2]
-                opciones.layout_features = ["kern", "liga", "ccmp", "locl", "mark", "mkmk"]
-                subsetter = Subsetter(opciones)
-                subsetter.populate(unicodes=sorted(disponibles))
-                subsetter.subset(fija)
+                recortar(fija, disponibles)
                 nombre = f"{familia}-{estilo}-{peso}-{trozo}.woff2"
                 cmap = fija.getBestCmap()
                 hmtx = fija["hmtx"]
                 por_em = fija["head"].unitsPerEm
-                # mtime=0: el mismo contenido da siempre los mismos bytes
-                with gzip.GzipFile(FUENTES_CONTORNOS / nombre.replace(".woff2", ".json.gz"), "wb", compresslevel=9, mtime=0) as destino:
-                    destino.write(json.dumps(contornos(fija, sorted(disponibles), cmap, por_em), separators=(",", ":")).encode("utf-8"))
-                fija.flavor = "woff2"
-                fija.save(FUENTES_WOFF2 / nombre)
+                guardar(fija, disponibles, nombre, cmap, por_em)
 
                 for codigo in sorted(disponibles):
                     if codigo in cmap:
@@ -157,8 +90,7 @@ def main() -> int:
                 "anchos": tabla,
             }
 
-    (TABLAS / "indice-de-fuentes.json").write_text(json.dumps({"caras": indice}, separators=(",", ":")) + "\n", encoding="utf-8")
-    (TABLAS / "anchos.json").write_text(json.dumps(anchos, separators=(",", ":")) + "\n", encoding="utf-8")
+    escribir_tablas(indice, anchos)
     total = sum(f.stat().st_size for f in FUENTES_WOFF2.glob("*.woff2"))
     print(f"fuentes/woff2/: {total} bytes en total", file=sys.stderr)
     return 0

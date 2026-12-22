@@ -3,7 +3,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	.class	1	1	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto para otra IA: sistema-nuevo	36	30	Markdown			no	no		n/a	📄
 00-LEEME.md	🧭 sistema-nuevo · guía corta	20	16	Markdown			no	no	🧭🐘☕🖥️📦🔑🚀🌐🪟🧪✅🔁⚠🗑🔐📚	n/a	📄🔣
-01-CAMBIOS.md	🧾 Cambios del pulido	30	26	Markdown			no	no	🧾⚠️🐞🧹✅➕🧪	n/a	📄🔣
+01-CAMBIOS.md	🧾 Cambios del pulido	35	30	Markdown			no	no	🧾⚠️🐞🧹✅➕🧪	n/a	📄🔣
 02-PENDIENTES.md	📝 Pendientes de sistema-nuevo	15	11	Markdown			no	no	📝🧑🔴🟡🪟🟢🔎	n/a	📄🔣
 README.md	Backoffice de actividad de usuarios	828	724	Markdown			no	no	✓⚠👁⚙	n/a	📄🔣
 datos/catalogos/grupos-de-paises.json		254	254	JSON			no	no		n/a	📄
@@ -198,15 +198,15 @@ servidor-php/codigo/Api/Rutas.php	Tabla de rutas de la API: la única lista de q
 servidor-php/codigo/Auth/Credenciales.php	Verificar usuario y contraseña contra la tabla de administradores.	27	13	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Auth/Csrf.php	El token CSRF de la sesión: pedirlo y validarlo.	31	23	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Auth/Sesion.php	Autenticación simple por sesión (un único usuario admin, sin roles ni registro).	48	33	PHP		75	sí	no		no	💬
-servidor-php/codigo/Datos/Almacen.php	Base de los almacenes de PostgreSQL: guarda la conexión y ofrece los dos gestos que todos repetían,	58	32	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/Almacen.php	Base de los almacenes de PostgreSQL: guarda la conexión y ofrece los dos gestos que todos repetían,	82	42	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Datos/AlmacenAcciones.php	Acceso de solo lectura a las acciones de un usuario: paginado, filtrable por tipo.	88	65	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Datos/AlmacenAdministradores.php	Credenciales de los administradores del panel (login).	18	11	PHP		90	sí	no		sí	💬🧪📏
-servidor-php/codigo/Datos/AlmacenConfiguracion.php	(auto) define AlmacenConfiguracion	48	36	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Datos/AlmacenDatos.php	Acceso de solo lectura a usuarios/países/grupos — PostgreSQL, no JSON (los	71	48	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Datos/AlmacenFiltros.php	(auto) define AlmacenFiltros	41	31	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Datos/AlmacenIntentosLogin.php	Rate limiting simple de /api/login por IP: N intentos fallidos → bloqueo temporal.	90	51	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenAdministradores.php	Credenciales de los administradores del panel (login).	16	9	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Datos/AlmacenConfiguracion.php	(auto) define AlmacenConfiguracion	46	34	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenDatos.php	Acceso de solo lectura a usuarios/países/grupos — PostgreSQL, no JSON (los	69	46	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Datos/AlmacenFiltros.php	(auto) define AlmacenFiltros	39	29	PHP		90	sí	no		sí	💬🧪📏
+servidor-php/codigo/Datos/AlmacenIntentosLogin.php	Rate limiting simple de /api/login por IP: N intentos fallidos → bloqueo temporal.	88	49	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Datos/AlmacenKpis.php	Métricas agregadas para el dashboard inicial, antes de elegir un usuario puntual.	72	48	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Datos/AlmacenNotas.php	(auto) define AlmacenNotas	35	27	PHP		90	no	no		sí	🧪📏
+servidor-php/codigo/Datos/AlmacenNotas.php	(auto) define AlmacenNotas	34	26	PHP		90	no	no		sí	🧪📏
 servidor-php/codigo/Datos/AlmacenRegistroNotas.php	Registro de cada guardado de una nota: quién, cuándo, sobre qué acción y qué decidió el	44	25	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Datos/ConexionBd.php	Conexión PDO a PostgreSQL, compartida por el backend en vivo (AlmacenDatos)	39	24	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Estadisticas/ClienteEstadisticas.php	Cliente HTTP hacia el microservicio de estadísticas en Java (servicio-estadisticas-java).	85	44	PHP		100	sí	no		sí	💬🧪

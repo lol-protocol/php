@@ -79,4 +79,15 @@ final class LectorDeTextos
             throw $campos->error("'$campo': " . $error->getMessage());
         }
     }
+
+    /** El idioma del libro como código BCP 47 (`es`, `en`, `pt-BR`); `es` si no se da. */
+    public static function idioma(Campos $campos): string
+    {
+        $idioma = self::texto($campos, 'idioma', 'es');
+        if (preg_match('/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/D', $idioma) !== 1) {
+            throw $campos->error("'idioma' debe ser un código como es, en o pt-BR.");
+        }
+
+        return $idioma;
+    }
 }

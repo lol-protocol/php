@@ -9,7 +9,8 @@ use PDOStatement;
 
 /**
  * Base de los almacenes de PostgreSQL: guarda la conexión y ofrece los gestos que todos repetían:
- * abrir el almacén con la conexión de la aplicación, preparar-y-ejecutar una sentencia y paginar una consulta.
+ * abrir el almacén con la conexión de la aplicación, preparar-y-ejecutar una sentencia, leer una fila o un valor
+ * y paginar una consulta.
  */
 abstract class Almacen
 {
@@ -33,6 +34,29 @@ abstract class Almacen
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($parametros);
         return $stmt;
+    }
+
+    /**
+     * La primera fila de una consulta, o null si no devuelve ninguna.
+     *
+     * @param array<int|string,mixed> $parametros posicionales (?) o con nombre (:nombre)
+     * @return array<string,mixed>|null
+     */
+    protected function fila(string $sql, array $parametros = []): ?array
+    {
+        $fila = $this->ejecutar($sql, $parametros)->fetch();
+        return $fila === false ? null : $fila;
+    }
+
+    /**
+     * El valor de la primera columna de la primera fila, o null si no devuelve ninguna fila.
+     *
+     * @param array<int|string,mixed> $parametros posicionales (?) o con nombre (:nombre)
+     */
+    protected function valor(string $sql, array $parametros = []): mixed
+    {
+        $valor = $this->ejecutar($sql, $parametros)->fetchColumn();
+        return $valor === false ? null : $valor;
     }
 
     /**

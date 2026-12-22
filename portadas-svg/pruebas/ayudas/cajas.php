@@ -2,48 +2,9 @@
 
 declare(strict_types=1);
 
-use PortadasSvg\Dibujo\Disposicion;
 use PortadasSvg\Dibujo\Plantilla;
-use PortadasSvg\Dibujo\Rectangulo;
-use PortadasSvg\Libro\Libro;
 
-/** La geometría de la maqueta: cajas de texto, paneles y adornos, para comprobar que nada se sale ni se pisa. */
-
-/** Texto de la primera etiqueta de ese nombre en un documento XML, o vacío si no hay. */
-function textoDe(DOMDocument $doc, string $etiqueta): string
-{
-    $nodo = $doc->getElementsByTagName($etiqueta)->item(0);
-
-    return $nodo === null ? '' : $nodo->textContent;
-}
-
-/**
- * Ancho estimado de una línea con la tabla de anchos de la cara con que se pinta, la misma que usan
- * las plantillas. `$extra` son los atributos font-style y font-weight del texto.
- *
- * @param array<string, float|int|string> $extra
- */
-function anchoEstimado(string $texto, float $tamano, float $espaciado, Plantilla $plantilla, array $extra = []): float
-{
-    return $plantilla->medidaDe($extra)->em($texto) * $tamano + $espaciado * mb_strlen($texto);
-}
-
-/**
- * Los atributos de cara tipográfica de un `<text>`, en la forma que entiende `Plantilla::medidaDe`.
- *
- * @return array<string, string>
- */
-function caraDe(DOMElement $elemento): array
-{
-    $cara = [];
-    foreach (['font-style', 'font-weight'] as $atributo) {
-        if ($elemento->getAttribute($atributo) !== '') {
-            $cara[$atributo] = $elemento->getAttribute($atributo);
-        }
-    }
-
-    return $cara;
-}
+/** Las cajas de todo el texto de una pieza, con su posición y su tamaño. */
 
 /**
  * Caja estimada de cada bloque de texto del dibujo. Un bloque es un `<text>`: sus líneas son los `tspan`.
@@ -116,38 +77,3 @@ function cajasDeTexto(string $cuerpo, Plantilla $plantilla): array
 
     return $cajas;
 }
-
-/**
- * Panel de corte donde cae el centro horizontal de una caja, o null si no cae en ninguno.
- *
- * @param array{x0: float, x1: float, y0: float, y1: float} $caja
- */
-function panelDe(Disposicion $medidas, array $caja, Libro $libro): ?Rectangulo
-{
-    $centro = ($caja['x0'] + $caja['x1']) / 2;
-    $nombres = ['contratapa', 'lomo', 'portada'];
-    if ($libro->formato->solapas > 0) {
-        $nombres[] = 'solapa-contratapa';
-        $nombres[] = 'solapa-portada';
-    }
-    foreach ($nombres as $nombre) {
-        $panel = $medidas->pieza($nombre);
-        if ($centro >= $panel->x && $centro <= $panel->x + $panel->ancho) {
-            return $panel;
-        }
-    }
-
-    return null;
-}
-
-/**
- * Si la caja cabe entera dentro del panel de corte.
- *
- * @param array{x0: float, x1: float, y0: float, y1: float} $caja
- */
-function dentro(array $caja, Rectangulo $panel): bool
-{
-    return $caja['x0'] >= $panel->x - 1e-6 && $caja['x1'] <= $panel->x + $panel->ancho + 1e-6
-        && $caja['y0'] >= $panel->y - 1e-6 && $caja['y1'] <= $panel->y + $panel->alto + 1e-6;
-}
-

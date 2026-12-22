@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Rasgos;
 
 use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\Degradado;
+use PortadasSvg\Libro\Libro;
 
 /**
  * Los colores de una plantilla: los de un libro sin categoría, los de uno con ella (la saturación y la luminosidad de cada color, teñidos del tono de la categoría) y los de los temas claro y oscuro.
@@ -75,5 +77,24 @@ trait Paletas
             'oscuro' => self::tintar(self::TEMA_OSCURO, $tono),
             default => $this->paleta($tono),
         };
+    }
+
+    /**
+     * Relleno del fondo: el color sólido, o una referencia al degradado de la cubierta. El lomo lo
+     * comparte, así que el degradado no se corta en el lomo.
+     */
+    protected function relleno(Libro $libro): string
+    {
+        return $libro->degradado === null ? $libro->colores['fondo'] : 'url(#' . Degradado::ID . ')';
+    }
+
+    /**
+     * Relleno y color del texto del lomo.
+     *
+     * @return array{fondo: string, texto: string}
+     */
+    protected function coloresLomo(Libro $libro): array
+    {
+        return ['fondo' => $this->relleno($libro), 'texto' => $libro->colores['texto']];
     }
 }
