@@ -2,7 +2,7 @@ import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
-import { focused, newPage, shownCount, settle } from "./browser.js";
+import { focused, newPage, shownCount, settle, readComparison, visibleColumns } from "./browser.js";
 import { app, skip, rows, N, J, PTYPES, url } from "./env.js";
 
 after(() => app.close());
@@ -25,11 +25,10 @@ test("comparison, focus return and export of the filtered rows", { skip }, async
   await page.locator('#lawsTableBody input[type="checkbox"]').nth(1).check();
   await page.locator('#lawsTableBody input[type="checkbox"]').nth(2).check();
   await page.click("#compareBtn");
-  assert.equal(await page.locator("#comparisonResults thead th").count(), 3);
+  const { columns, rows: rowsShown, differing } = await readComparison(page);
+  assert.equal(columns, 3);
   // Criteria where every selected law is empty are left out; the rest are marked as differing or not.
-  const rowsShown = await page.locator("#comparisonResults tbody tr").count();
   assert.ok(rowsShown >= 3 && rowsShown <= COMPARE_CRITERIA.length, `${rowsShown} rows`);
-  const differing = await page.locator("#comparisonResults tbody tr.is-diff").count();
   assert.ok(differing > 0);
   await page.check("#onlyDiff");
   assert.equal(await page.locator("#comparisonResults tbody tr:visible").count(), differing, "only the rows that differ stay visible");
@@ -83,11 +82,8 @@ test("languages: Portuguese plurals and German labels", { skip }, async () => {
 test("on small screens secondary columns give way and the treaties column stays", { skip }, async () => {
   const { page } = await newPage(app.browser, { viewport: { width: 600, height: 900 } });
   await settle(page, url());
-  const headers = await page.locator("#lawsTable thead th").evaluateAll((ths) =>
-    ths.filter((th) => getComputedStyle(th).display !== "none").map((th) => th.textContent.trim())
-  );
+  const { headers, cells } = await visibleColumns(page);
   assert.ok(!headers.includes("Author rights") && headers.includes("Treaties"), headers.join(" | "));
-  const cells = await page.locator("#lawsTableBody tr").first().locator("td").evaluateAll((tds) => tds.filter((td) => getComputedStyle(td).display !== "none").length);
   assert.equal(cells, headers.length);
   await page.context().close();
 });

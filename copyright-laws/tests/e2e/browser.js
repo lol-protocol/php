@@ -79,6 +79,21 @@ export async function readNews(page) {
   return { visible, items, dates, first: news.locator("#newsList [data-news-country]").first() };
 }
 
+/** The columns of the laws table that are not hidden at this width: their headers and how many cells the first row shows. */
+export async function visibleColumns(page) {
+  const headers = await page.locator("#lawsTable thead th").evaluateAll((ths) =>
+    ths.filter((th) => getComputedStyle(th).display !== "none").map((th) => th.textContent.trim())
+  );
+  const cells = await page.locator("#lawsTableBody tr").first().locator("td").evaluateAll((tds) => tds.filter((td) => getComputedStyle(td).display !== "none").length);
+  return { headers, cells };
+}
+
+/** The open comparison: its columns, the criteria rows it shows and how many of them differ. */
+export async function readComparison(page) {
+  const count = (selector) => page.locator(`#comparisonResults ${selector}`).count();
+  return { columns: await count("thead th"), rows: await count("tbody tr"), differing: await count("tbody tr.is-diff") };
+}
+
 export const shownCount = (summary) => Number(summary.match(/^(\d+)/)[1]);
 
 let axeSource;
