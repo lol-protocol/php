@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Adornos;
 
-use PortadasSvg\Dibujo\Adornos\Motivos\MotivosDeTexto;
-use PortadasSvg\Dibujo\Adornos\Motivos\MotivosLiterarios;
+use PortadasSvg\Dibujo\Adornos\Motivos\AyudasDeMotivo;
+use PortadasSvg\Dibujo\Adornos\Motivos\MotivosCelestes;
+use PortadasSvg\Dibujo\Adornos\Motivos\MotivosDeEscuelas;
+use PortadasSvg\Dibujo\Adornos\Motivos\MotivosDeEstilos;
+use PortadasSvg\Dibujo\Adornos\Motivos\MotivosDeOficios;
+use PortadasSvg\Dibujo\Adornos\Motivos\MotivosDePapel;
 
 /**
  * Un dibujo pequeño por categoría de Marcalibros (ver datos/catalogos/categorias.json), de líneas finas en el color de
@@ -16,8 +20,7 @@ use PortadasSvg\Dibujo\Adornos\Motivos\MotivosLiterarios;
  */
 final class Motivo extends Trazos
 {
-    use MotivosDeTexto;
-    use MotivosLiterarios;
+    use AyudasDeMotivo, MotivosCelestes, MotivosDeEscuelas, MotivosDeEstilos, MotivosDeOficios, MotivosDePapel;
 
     /** Categorías que tienen dibujo: las 27 de datos/catalogos/categorias.json. */
     public const CATEGORIAS = [
@@ -71,36 +74,5 @@ final class Motivo extends Trazos
             'discursos' => $motivo->megafono(),
             default => '',
         };
-    }
-
-    /**
-     * Línea por puntos del cuadrado de -1 a 1.
-     *
-     * @param list<array{float, float}> $puntos
-     */
-    private function lineaPor(array $puntos, bool $cerrada = false): string
-    {
-        return self::linea(array_map(fn (array $p): array => [$this->cx + $p[0] * $this->r, $this->cy + $p[1] * $this->r], $puntos), $this->color, $this->grosor, $cerrada);
-    }
-
-    private function circuloEn(float $x, float $y, float $radio, bool $lleno = false): string
-    {
-        return self::circulo($this->cx + $x * $this->r, $this->cy + $y * $this->r, $radio * $this->r, $this->color, $this->grosor, $lleno);
-    }
-
-    /** Arco de circunferencia (ángulos en grados, 0° a la derecha, crecen hacia abajo). */
-    private function arcoEn(float $x, float $y, float $radio, float $desde, float $hasta): string
-    {
-        return self::linea(self::arco($this->cx + $x * $this->r, $this->cy + $y * $this->r, $radio * $this->r, $desde, $hasta), $this->color, $this->grosor);
-    }
-
-    private function elipseEn(float $x, float $y, float $rx, float $ry, float $giro = 0.0): string
-    {
-        return self::linea(self::elipse($this->cx + $x * $this->r, $this->cy + $y * $this->r, $rx * $this->r, $ry * $this->r, $giro), $this->color, $this->grosor, true);
-    }
-
-    private function hojaEn(float $x, float $y, float $largo, float $ancho, float $giro): string
-    {
-        return self::linea(self::hoja($this->cx + $x * $this->r, $this->cy + $y * $this->r, $largo * $this->r, $ancho * $this->r, $giro), $this->color, $this->grosor, true);
     }
 }
