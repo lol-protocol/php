@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\Solicitudes;
 
+use App\Cli\Opciones;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Nucleo\Config;
 
@@ -39,10 +40,10 @@ final class Argumentos
                 $accion = 'depurar';
             } elseif ($argumento === '--solo-nuevas' && $accion === null) {
                 $accion = 'nuevas';
-            } elseif (preg_match('/^--nota=(.+)$/s', $argumento, $m) === 1) {
-                $nota = trim($m[1]);
-            } elseif (preg_match('/^--meses=(\d+)$/', $argumento, $m) === 1) {
-                $meses = (int)$m[1];
+            } elseif (($texto = Opciones::valor($argumento, 'nota')) !== null) {
+                $nota = trim($texto);
+            } elseif (($numero = Opciones::entero($argumento, 'meses')) !== null) {
+                $meses = $numero;
             } else {
                 return self::USO;
             }

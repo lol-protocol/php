@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support\Privacidad;
 
+use App\Support\Datos\Identificador;
+
 /**
  * Why a persona is hidden from a visitor, as SQL booleans: she may be alive, is only private, was withdrawn or has an active exclusion.
  *
@@ -24,7 +26,7 @@ trait Causas
      */
     public function sqlViva(string $q): string
     {
-        self::alias($q);
+        Identificador::alias($q);
 
         return "COALESCE({$q}.viva, (("
             . $this->existePersona($q, 'dp', 'suceso_participantes',
@@ -43,7 +45,7 @@ trait Causas
      */
     public function sqlPrivada(string $q): string
     {
-        self::alias($q);
+        Identificador::alias($q);
 
         return '(' . $this->existePersona($q, 'mp', 'coleccion_personas')
             . ' AND ' . $this->existePersona($q, 'pp', 'coleccion_personas',
@@ -69,7 +71,7 @@ trait Causas
      */
     public static function sqlExcluida(string $q): string
     {
-        self::alias($q);
+        Identificador::alias($q);
 
         return "EXISTS (SELECT 1 FROM exclusion {$q}_ex WHERE {$q}_ex.persona_id = {$q}.id AND {$q}_ex.estado = 'activa')";
     }
@@ -77,7 +79,7 @@ trait Causas
     /** SQL boolean: the persona aliased $q has a pedido de retiro that hides or withdraws her. */
     public static function sqlRetirada(string $q): string
     {
-        self::alias($q);
+        Identificador::alias($q);
 
         return \App\Repositories\Genealogy\RetiroRepository::sqlRetirado('persona', "{$q}.id");
     }

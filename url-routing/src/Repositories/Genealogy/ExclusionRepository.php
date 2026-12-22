@@ -9,6 +9,7 @@ use App\Repositories\Genealogy\Exclusion\Decisiones;
 use App\Repositories\Genealogy\Exclusion\Historial;
 use App\Repositories\Genealogy\Exclusion\Validacion;
 use App\Repositories\Repository;
+use App\Support\Nucleo\Tiempo;
 
 /**
  * The exclusions (table `exclusion`, migration 016) and their history (`exclusion_evento`, migration 017): a person
@@ -70,7 +71,7 @@ final class ExclusionRepository extends Repository
         }
         self::deLaLista($solicitante, self::SOLICITANTES, 'solicitante');
         self::deLaLista($motivo, self::MOTIVOS, 'motivo');
-        $cuando = self::fecha($ahora);
+        $cuando = Tiempo::marca($ahora);
 
         $this->db->transaction(function () use ($id, $persona, $solicitante, $motivo, $actor, $cuando): void {
             $this->db->execute(

@@ -9,6 +9,7 @@ use App\Controllers\Genealogy\ExclusionSolicitud\Avisos;
 use App\Controllers\Genealogy\ExclusionSolicitud\Cupo;
 use App\Repositories\Genealogy\ExclusionRepository;
 use App\Support\Nucleo\ServiceLocator;
+use App\Support\Web\FormularioPublico;
 
 /**
  * /q/{id}/ — anyone can ask for a persona not to be shown: the person, a direct relative if they died, or a proxy.
@@ -33,8 +34,6 @@ class ExclusionSolicitudController extends BaseController
     private const MAX_POR_HORA = 3;
     /** Requests waiting for a decision before the form stops taking more (EXCLUSION_MAX_PENDIENTES). */
     private const MAX_PENDIENTES = 200;
-    /** The form's decoy field: invisible to a person, filled by a bot that fills every field. */
-    private const CAMPO_TRAMPA = 'sitio_web';
     /** Who is on the event: this one is nobody the site knows. */
     private const ACTOR = 'formulario';
 
@@ -62,7 +61,7 @@ class ExclusionSolicitudController extends BaseController
             return $this->handleForbidden();
         }
 
-        if ($this->postString(self::CAMPO_TRAMPA) !== '') {
+        if ($this->postString(FormularioPublico::CAMPO_TRAMPA) !== '') {
             // A bot: the same answer a person gets, without storing anything.
             return $this->confirmar($id);
         }

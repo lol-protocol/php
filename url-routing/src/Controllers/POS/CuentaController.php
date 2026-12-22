@@ -17,14 +17,6 @@ use App\Repositories\UsuarioRepository;
 class CuentaController extends BaseController
 {
     /**
-     * @return array<string, mixed>|null
-     */
-    private function usuario(): ?array
-    {
-        return (new UsuarioRepository($this->db()))->find(self::DEFAULT_USER_ID);
-    }
-
-    /**
      * @param array<string, mixed> $params
      */
     public function index(array $params = []): string
@@ -76,16 +68,5 @@ class CuentaController extends BaseController
     public function preferencias(array $params = []): string
     {
         return $this->pedirPropietario(fn() => view('pos/cuenta/preferencias'));
-    }
-
-    /** A page that shows the account's user, or a 404 when that user doesn't exist. */
-    private function conUsuario(string $view): string
-    {
-        $usuario = $this->usuario();
-        if ($usuario === null) {
-            return $this->handleNotFound($this->sinUsuario());
-        }
-
-        return view($view, ['usuario' => $usuario]);
     }
 }

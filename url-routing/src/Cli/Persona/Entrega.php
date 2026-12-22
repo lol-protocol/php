@@ -6,7 +6,7 @@ namespace App\Cli\Persona;
 
 use App\Repositories\Genealogy\EntregaRepository;
 use App\Support\Datos\Database;
-use App\Support\Nucleo\Config;
+use App\Support\Web\SitioUrl;
 
 /** La orden `entrega` de bin/persona.php: un enlace y una clave para leer lo guardado, o `--revocar` para terminarlas. */
 final class Entrega
@@ -24,7 +24,7 @@ final class Entrega
             return 0;
         }
         $e = $entregas->crear($id, $a->dias ?? EntregaRepository::VIGENCIA_DIAS);
-        $base = rtrim((string)Config::get('SITE_URL_GENEALOGY', ''), '/') ?: 'https://TU-DOMINIO';
+        $base = SitioUrl::de('SITE_URL_GENEALOGY', 'https://TU-DOMINIO');
         echo "Entrega {$e['id']} para la persona {$id}: vigente hasta el {$e['vence_en']}, se abre hasta " . EntregaRepository::MAX_VISTAS
             . ' veces y se bloquea con ' . EntregaRepository::MAX_INTENTOS . " claves malas.\n\n"
             . "Enlace (mándalo por un medio):\n  {$base}/e/{$e['token']}/\n\n"

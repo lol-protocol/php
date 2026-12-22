@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Controllers\Concerns\ConBusqueda;
+use App\Controllers\Concerns\ConLimites;
 use App\Controllers\Concerns\ConListado;
 use App\Controllers\Concerns\ConPeticion;
 use App\Controllers\Concerns\ConPropietario;
@@ -15,7 +16,7 @@ use App\Support\Nucleo\ServiceLocator;
 /**
  * What every controller shares. The behaviour is in the traits of Controllers/Concerns/, one per job: who is asking
  * (ConPropietario), what the request carries (ConPeticion), the answers (ConRespuestas), and the search and its
- * listing (ConBusqueda, ConListado).
+ * listing (ConBusqueda, ConListado), and the hourly limits of the public forms (ConLimites).
  */
 class BaseController
 {
@@ -24,6 +25,7 @@ class BaseController
     use ConRespuestas;
     use ConBusqueda;
     use ConListado;
+    use ConLimites;
 
     /**
      * This app has no user accounts: it's a single-tenant addon, not a

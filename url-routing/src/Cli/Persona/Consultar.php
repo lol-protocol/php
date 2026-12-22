@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Cli\Persona;
 
 use App\Repositories\Genealogy\SupresionRepository;
+use App\Support\Nucleo\Tiempo;
 
 /** Las órdenes de bin/persona.php que solo leen: `acceso` (todo lo guardado, en JSON) y `resumen` (el borrador para ella). */
 final class Consultar
@@ -17,7 +18,7 @@ final class Consultar
 
             return 1;
         }
-        $acceso['generado_en'] = date('Y-m-d H:i:s');
+        $acceso['generado_en'] = Tiempo::marca();
         echo json_encode($acceso, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n";
 
         return 0;

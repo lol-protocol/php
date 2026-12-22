@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Entrega;
 
+use App\Support\Nucleo\Tiempo;
+
 /**
  * Whether a delivery is still valid and opening it with its key.
  *
@@ -16,7 +18,7 @@ trait Acceso
     {
         return $this->db->fetchValue(
             'SELECT 1 FROM entregas_persona WHERE token_hash = ? AND vence_en > ? AND vistas < ? AND intentos < ?',
-            [hash('sha256', $token), date('Y-m-d H:i:s', $ahora ?? time()), self::MAX_VISTAS, self::MAX_INTENTOS]
+            [hash('sha256', $token), Tiempo::marca($ahora), self::MAX_VISTAS, self::MAX_INTENTOS]
         ) !== null;
     }
 
@@ -30,7 +32,7 @@ trait Acceso
     public function abrir(string $token, string $clave, ?int $ahora = null): int|string|null
     {
         $hash = hash('sha256', $token);
-        $cuando = date('Y-m-d H:i:s', $ahora ?? time());
+        $cuando = Tiempo::marca($ahora);
 
         // One guarded UPDATE reserves the attempt: it only changes a row that is still alive, so a burst of guesses at the
         // same moment gets at most MAX_INTENTOS of them through, however many arrive.
