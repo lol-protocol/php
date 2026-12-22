@@ -74,6 +74,10 @@ class EsperanzaDeVidaTest(Plantilla):
     def test_esperanza_fuera_de_la_banda(self):
         self.assertTrue(any("entre incertidumbre" in e for e in self.probar(esperanza_restante="50")))
 
+    def test_esperanza_que_no_es_un_numero_no_vale(self):
+        for malo in ("nan", "inf", "-1", "121", "mucho"):
+            self.assertTrue(any("esperanza_restante" in e and "0 a 120" in e for e in self.probar(esperanza_restante=malo)), malo)
+
     def test_supervivencia_es_una_probabilidad(self):
         self.assertTrue(any("0 a 1" in e for e in self.probar(supervivencia_hasta_edad="62")))
 
