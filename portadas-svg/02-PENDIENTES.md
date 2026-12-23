@@ -3,8 +3,8 @@
 Solo lo que consta en el repositorio o en lo trabajado. Prioridad: **Media** = falta información o una decisión tuya; **Baja** = mejora o comprobación extra.
 
 ## Media
-1. **Decir si el proyecto se instala en un VPS.** Hoy no consta ningún despliegue: es un generador de línea de comandos, sin servidor. Si hace falta un `despliegue/desplegar-vps.sh`, hay que saber dónde corre y cómo llegan los cambios. **Faltante**: no se inventó.
-2. **Pasos de Windows al VPS** de `00-LEEME.md`. **Faltante**: no consta cómo se copian los cambios desde Windows.
+1. **Decidir si el proyecto se instala en un VPS.** Todavía no hay servidor, y no hace falta para usarlo: es un generador de línea de comandos. Los cambios llegan con `git pull` (`00-LEEME.md`). Si algún día se instala, faltaría un `despliegue/desplegar-vps.sh`.
+2. **Probar en un Windows real los pasos de `00-LEEME.md`:** la CI solo corre en Linux.
 
 ## Baja
 3. **Pruebas de Python en un servidor real:** `herramientas/pruebas/visual.py` y las de `herramientas/pruebas/` se corrieron con las versiones fijas de `herramientas/requirements.txt` (regresión visual sin diferencias) y las corre la CI; falta solo probarlas en el servidor donde se vayan a usar.
