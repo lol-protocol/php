@@ -22,6 +22,7 @@ etiqueta.titulo	titre
 etiqueta.autor	auteur|auteure|autrice
 etiqueta.idioma	langue
 etiqueta.capitulo	chapitre
+abreviaturas	MM|Mme|Mmes|Mlle|Mlles|Dr|Mgr|Ste
 intencion.saludo.inicio	bonjour|salut|bonsoir|coucou|allo
 intencion.ayuda.contiene	aide|que puis je demander|que puis je poser
 intencion.autor.contiene	qui a ecrit|qui est l auteur|qui est l autrice|qui est l auteure|auteur du livre|qui l a ecrit|qui a redige

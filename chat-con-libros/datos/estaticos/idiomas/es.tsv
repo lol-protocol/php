@@ -23,6 +23,7 @@ etiqueta.titulo	titulo
 etiqueta.autor	autor|autora
 etiqueta.idioma	idioma|lengua
 etiqueta.capitulo	capitulo|cap.
+abreviaturas	Sr|Sra|Srta|Sres|Dr|Dra|Dña|Fr|Sto|Sta|Ud|Uds|Vd|Vds|VV|Cpn|Cap|Gral|Lic|Prof
 intencion.saludo.inicio	hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hey
 intencion.ayuda.contiene	ayuda|que puedo preguntar
 intencion.autor.contiene	quien escribio|quien lo escribio|quien escribio esto|quien lo ha escrito|quien es el autor|quien es la autora|quien es su autor|quien es su autora|quienes escribieron|autor del libro|autora del libro

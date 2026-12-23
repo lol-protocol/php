@@ -3,7 +3,7 @@ ruta	emoji	tipo	nombre	descripcion	lenguaje	version_minima	lineas	loc	comentario
 .gitignore	⚙️	configuracion	.gitignore	Ignora mis-libros/ (tus libros, casi siempre con derechos de autor) y los archivos locales.	texto	-	6	3	2	256	A	100	-	-	-	-	-	-	no	-	116	🏆
 00-CONTEXTO_IA.md	📝	documento	00-CONTEXTO_IA.md	Contexto para otra IA · chat-con-libros.	Markdown	-	30	25	0	2958	A	100	-	-	-	-	-	-	no	-	447	🏆
 00-LEEME.md	📝	documento	00-LEEME.md	📚 chat-con-libros · guía rápida.	Markdown	-	21	16	0	1492	A	100	-	-	-	-	-	-	si	-	324	🏆😀
-01-CAMBIOS.md	📝	documento	01-CAMBIOS.md	Cambios del pulido.	Markdown	-	96	80	0	11355	A	100	-	-	-	-	-	-	si	-	541	🏆😀
+01-CAMBIOS.md	📝	documento	01-CAMBIOS.md	Cambios del pulido.	Markdown	-	100	83	0	11894	A	100	-	-	-	-	-	-	si	-	541	🏆😀
 02-PENDIENTES.md	📝	documento	02-PENDIENTES.md	Pendientes · chat-con-libros.	Markdown	-	12	11	0	1278	A	100	-	-	-	-	-	-	si	-	275	🏆😀
 README.md	📝	documento	README.md	Guía del proyecto: qué es, formato del libro, uso en terminal y web, modo con IA, pruebas y convenciones.	Markdown	-	526	428	0	38881	A	100	-	-	-	-	-	-	si	-	772	🏆😀
 _Garbage/	🚧	carpeta	_Garbage	Material guardado como referencia (regla del repo: no se borra ni se limpia).	JSON+Markdown+PHP+TSV	-	485	435	28	22851	A	92	-	-	-	-	-	-	-	-	475	
@@ -22,9 +22,9 @@ bin/preparar-gutenberg.php	🛠️	codigo	preparar-gutenberg.php	Convierte el «
 bin/probar-ia.php	🛠️	codigo	probar-ia.php	Hace UNA pregunta de prueba al modo con IA contra la API real de Anthropic (necesita clave).	PHP	8.1	50	31	12	1786	A	100	si	no	no	no	no	-	no	0	133	🏆💬
 bin/vectores.php	🛠️	codigo	vectores.php	Genera o comprueba los pruebas/vectores*.tsv que comparten las pruebas de PHP y de Java.	PHP	8.1	54	31	17	2611	A	92	si	no	no	no	si	-	no	0	146	🏆💬📂
 composer.json	🗂️	dato	composer.json	Declara solo lo opcional: SDK de Anthropic y Guzzle (modo con IA), zip y dom (EPUB); scripts test/web.	JSON	-	25	25	0	1026	A	100	-	-	-	-	-	-	no	-	176	🏆
-datos/	📁	carpeta	datos	Datos de los idiomas, el plegado de letras, las equivalencias y los sinónimos.	Markdown+TSV+texto	-	1694	1392	163	117186	-	-	-	-	-	-	-	-	-	-	702	
+datos/	📁	carpeta	datos	Datos de los idiomas, el plegado de letras, las equivalencias y los sinónimos.	Markdown+TSV+texto	-	1701	1399	163	117600	-	-	-	-	-	-	-	-	-	-	702	
 datos/README.md	📝	documento	README.md	datos/.	Markdown	-	14	10	0	1028	A	100	-	-	-	-	-	-	no	-	316	🏆
-datos/estaticos/	📁	carpeta	estaticos	Lo que hace falta para que funcione: perfiles de idioma, sinónimos, plegado, equivalencias y libros de ejemplo.	TSV+texto	-	1680	1382	163	116158	-	-	-	-	-	-	-	-	-	-	702	
+datos/estaticos/	📁	carpeta	estaticos	Lo que hace falta para que funcione: perfiles de idioma, sinónimos, plegado, equivalencias y libros de ejemplo.	TSV+texto	-	1687	1389	163	116572	-	-	-	-	-	-	-	-	-	-	702	
 datos/estaticos/ejemplos/	📁	carpeta	ejemplos	Libros de ejemplo, inventados, uno por idioma y una colección.	texto	-	295	160	0	22236	-	-	-	-	-	-	-	-	-	-	268	
 datos/estaticos/ejemplos/Obra de Elena Varela/	📁	carpeta	Obra de Elena Varela	Una carpeta con libros de la misma autora: se carga como una colección.	texto	-	40	22	0	2651	-	-	-	-	-	-	-	-	-	-	225	
 datos/estaticos/ejemplos/Obra de Elena Varela/el-jardin-de-la-senora-ibarra.txt	📖	ejemplo	el-jardin-de-la-senora-ibarra.txt	Cuento inventado de la colección.	texto	-	20	11	0	1404	A	100	-	-	-	-	-	-	no	-	225	🏆
@@ -39,15 +39,15 @@ datos/estaticos/ejemplos/muestra-ru.txt	📖	ejemplo	muestra-ru.txt	El cuento de
 datos/estaticos/ejemplos/muestra-zh.txt	📖	ejemplo	muestra-zh.txt	El cuento de muestra en chino.	texto	-	28	15	0	1803	A	100	-	-	-	-	-	-	no	-	73	🏆
 datos/estaticos/ejemplos/muestra.txt	📖	ejemplo	muestra.txt	Cuento inventado en español para probar (el libro predeterminado).	texto	-	28	15	0	1922	A	100	-	-	-	-	-	-	no	-	230	🏆
 datos/estaticos/equivalencias.tsv	🗂️	dato	equivalencias.tsv	Diccionario pequeño de términos comunes entre idiomas, para preguntar en un idioma distinto al del libro.	TSV	-	104	96	8	14981	A	100	-	-	-	-	-	-	no	-	280	🏆
-datos/estaticos/idiomas/	📁	carpeta	idiomas	Un perfil por idioma: palabras vacías, plural, terminaciones, mensajes y etiquetas.	TSV	-	964	824	140	74554	-	-	-	-	-	-	-	-	-	-	702	
-datos/estaticos/idiomas/de.tsv	🗂️	dato	de.tsv	Perfil del alemán.	TSV	-	97	83	14	7582	A	100	-	-	-	-	-	-	no	-	643	🏆
-datos/estaticos/idiomas/en.tsv	🗂️	dato	en.tsv	Perfil del inglés.	TSV	-	97	83	14	7128	A	100	-	-	-	-	-	-	no	-	450	🏆
-datos/estaticos/idiomas/es.tsv	🗂️	dato	es.tsv	Perfil del español (el predeterminado).	TSV	-	97	83	14	7438	A	100	-	-	-	-	-	-	no	-	689	🏆
-datos/estaticos/idiomas/fr.tsv	🗂️	dato	fr.tsv	Perfil del francés.	TSV	-	96	82	14	7512	A	100	-	-	-	-	-	-	no	-	486	🏆
-datos/estaticos/idiomas/it.tsv	🗂️	dato	it.tsv	Perfil del italiano.	TSV	-	96	82	14	7167	A	100	-	-	-	-	-	-	no	-	383	🏆
+datos/estaticos/idiomas/	📁	carpeta	idiomas	Un perfil por idioma: palabras vacías, plural, terminaciones, mensajes y etiquetas.	TSV	-	971	831	140	74968	-	-	-	-	-	-	-	-	-	-	702	
+datos/estaticos/idiomas/de.tsv	🗂️	dato	de.tsv	Perfil del alemán.	TSV	-	98	84	14	7632	A	100	-	-	-	-	-	-	no	-	643	🏆
+datos/estaticos/idiomas/en.tsv	🗂️	dato	en.tsv	Perfil del inglés.	TSV	-	98	84	14	7203	A	100	-	-	-	-	-	-	no	-	450	🏆
+datos/estaticos/idiomas/es.tsv	🗂️	dato	es.tsv	Perfil del español (el predeterminado).	TSV	-	98	84	14	7530	A	100	-	-	-	-	-	-	no	-	689	🏆
+datos/estaticos/idiomas/fr.tsv	🗂️	dato	fr.tsv	Perfil del francés.	TSV	-	97	83	14	7559	A	100	-	-	-	-	-	-	no	-	486	🏆
+datos/estaticos/idiomas/it.tsv	🗂️	dato	it.tsv	Perfil del italiano.	TSV	-	97	83	14	7212	A	100	-	-	-	-	-	-	no	-	383	🏆
 datos/estaticos/idiomas/ja.tsv	🗂️	dato	ja.tsv	Perfil del japonés.	TSV	-	97	83	14	7466	A	100	-	-	-	-	-	-	no	-	129	🏆
-datos/estaticos/idiomas/pt.tsv	🗂️	dato	pt.tsv	Perfil del portugués.	TSV	-	96	82	14	7282	A	100	-	-	-	-	-	-	no	-	421	🏆
-datos/estaticos/idiomas/ru.tsv	🗂️	dato	ru.tsv	Perfil del ruso.	TSV	-	97	83	14	10152	A	100	-	-	-	-	-	-	no	-	702	🏆
+datos/estaticos/idiomas/pt.tsv	🗂️	dato	pt.tsv	Perfil del portugués.	TSV	-	97	83	14	7336	A	100	-	-	-	-	-	-	no	-	421	🏆
+datos/estaticos/idiomas/ru.tsv	🗂️	dato	ru.tsv	Perfil del ruso.	TSV	-	98	84	14	10203	A	100	-	-	-	-	-	-	no	-	702	🏆
 datos/estaticos/idiomas/und.tsv	🗂️	dato	und.tsv	Perfil de respaldo para un idioma no detectado (und).	TSV	-	95	81	14	6052	A	90	-	-	-	-	-	-	no	-	162	🏆
 datos/estaticos/idiomas/zh.tsv	🗂️	dato	zh.tsv	Perfil del chino.	TSV	-	96	82	14	6775	A	100	-	-	-	-	-	-	no	-	126	🏆
 datos/estaticos/plegado.tsv	🗂️	dato	plegado.tsv	Cada letra con su forma sin marcas (é → e, ñ → n, ß → ss, ё → е); lo leen PHP y Java.	TSV	-	269	264	5	2056	A	100	-	-	-	-	-	-	no	-	153	🏆
@@ -65,18 +65,18 @@ docs/flujo-carga-e-indexado.mmd	🧭	diagrama	flujo-carga-e-indexado.mmd	Cómo s
 docs/flujo-pregunta.mmd	🧭	diagrama	flujo-pregunta.mmd	El camino de una pregunta hasta su respuesta con citas.	Mermaid	-	50	47	1	2003	A	100	-	-	-	-	-	-	no	-	117	🏆
 docs/medicion.md	🧭	diagrama	medicion.md	Medición con libros reales.	Markdown	-	250	184	0	25947	A	100	-	-	-	-	-	-	no	-	750	🏆
 docs/pruebas-y-ci.mmd	🧭	diagrama	pruebas-y-ci.mmd	Pruebas, vectores compartidos y workflow de CI.	Mermaid	-	28	23	1	923	A	100	-	-	-	-	-	-	no	-	120	🏆
-java/	📁	carpeta	java	Port a Java de la búsqueda, con su terminal y sus pruebas (solo la biblioteca estándar).	Java	-	2966	2412	284	148849	A	96	-	-	-	-	-	-	-	-	235	
-java/pruebas/	📁	carpeta	pruebas	Pruebas del port a Java.	Java	-	895	807	24	62903	A	91	-	-	-	-	-	-	-	-	235	
-java/pruebas/chatlibros/	📁	carpeta	chatlibros	Paquete de las pruebas del port a Java.	Java	-	895	807	24	62903	A	91	-	-	-	-	-	-	-	-	235	
+java/	📁	carpeta	java	Port a Java de la búsqueda, con su terminal y sus pruebas (solo la biblioteca estándar).	Java	-	2991	2434	285	150070	A	96	-	-	-	-	-	-	-	-	235	
+java/pruebas/	📁	carpeta	pruebas	Pruebas del port a Java.	Java	-	897	809	24	63181	A	91	-	-	-	-	-	-	-	-	235	
+java/pruebas/chatlibros/	📁	carpeta	chatlibros	Paquete de las pruebas del port a Java.	Java	-	897	809	24	63181	A	91	-	-	-	-	-	-	-	-	235	
 java/pruebas/chatlibros/EjecutarPruebas.java	🧪	prueba	EjecutarPruebas.java	Corre las pruebas del port a Java: contadores, ayudantes y secciones que atrapan excepciones como FALLA.	Java	16	134	110	10	5814	A	92	si	no	no	no	no	-	no	0	146	🏆💬
 java/pruebas/chatlibros/PruebasBusqueda.java	🧪	prueba	PruebasBusqueda.java	Pruebas de los vectores, la codificación de los archivos y la evaluación de la búsqueda en Java.	Java	16	86	79	1	5768	A	92	si	no	no	no	no	-	no	0	181	🏆💬
-java/pruebas/chatlibros/PruebasIdiomas.java	🧪	prueba	PruebasIdiomas.java	Pruebas de idiomas, libros y respuestas por idioma y preguntas en otro idioma en Java.	Java	16	295	282	2	26151	B	85	si	no	no	no	si	-	si	0	235	💬📂😀
+java/pruebas/chatlibros/PruebasIdiomas.java	🧪	prueba	PruebasIdiomas.java	Pruebas de idiomas, libros y respuestas por idioma y preguntas en otro idioma en Java.	Java	16	297	284	2	26429	B	85	si	no	no	no	si	-	si	0	235	💬📂😀
 java/pruebas/chatlibros/PruebasLargo.java	🧪	prueba	PruebasLargo.java	Parte de EjecutarPruebas: la búsqueda de libro largo (ventanas, título del capítulo, dos pasos y cobertura) contra pruebas/datos/vectores-largo.tsv.	Java	16	98	88	3	5724	A	92	si	no	no	no	no	-	no	0	179	🏆💬
 java/pruebas/chatlibros/PruebasModulos.java	🧪	prueba	PruebasModulos.java	Parte de EjecutarPruebas: las clases que salieron de Idioma, Libro y Conversador, probadas una por una.	Java	9	52	42	1	3729	A	92	si	no	no	no	no	-	no	0	185	🏆💬
 java/pruebas/chatlibros/PruebasNucleo.java	🧪	prueba	PruebasNucleo.java	Pruebas de normalización, libro, sinónimos, índice y conversador en Java.	Java	11	126	117	1	10090	A	92	si	no	no	no	no	-	no	0	163	🏆💬
 java/pruebas/chatlibros/PruebasTerminal.java	🧪	prueba	PruebasTerminal.java	Prueba Chat (en otro proceso, por su System.exit) y Datos: argumentos, errores, acentos y una conversación.	Java	16	104	89	6	5627	A	92	si	no	no	no	si	-	no	0	153	🏆💬📂
-java/src/	📁	carpeta	src	Fuentes del port a Java.	Java	-	2071	1605	260	85946	A	98	-	-	-	-	-	-	-	-	164	
-java/src/chatlibros/	📁	carpeta	chatlibros	Paquete chatlibros del port a Java.	Java	-	2071	1605	260	85946	A	98	-	-	-	-	-	-	-	-	164	
+java/src/	📁	carpeta	src	Fuentes del port a Java.	Java	-	2094	1625	261	86889	A	98	-	-	-	-	-	-	-	-	164	
+java/src/chatlibros/	📁	carpeta	chatlibros	Paquete chatlibros del port a Java.	Java	-	2094	1625	261	86889	A	98	-	-	-	-	-	-	-	-	164	
 java/src/chatlibros/AjustesDeBusqueda.java	☕	codigo	AjustesDeBusqueda.java	Port de src/Busqueda/AjustesDeBusqueda.php: cómo se busca en un libro.	Java	16	48	27	16	2383	A	100	si	no	no	no	no	si	no	0	137	🏆💬🧪
 java/src/chatlibros/BuscadorDePasajes.java	☕	codigo	BuscadorDePasajes.java	Port de src/Busqueda/BuscadorDePasajes.php (la parte simple): qué pasajes del libro se parecen a una pregunta, con sus sinónimos y las equivalencias entre idiomas.	Java	9	143	105	24	7067	A	92	si	no	no	no	no	si	no	0	158	🏆💬🧪
 java/src/chatlibros/Chat.java	☕	codigo	Chat.java	Chat en la terminal con un libro (equivale a bin/chat.php, sin IA).	Java	11	82	66	10	3905	A	100	si	no	no	no	no	si	no	0	136	🏆💬🧪
@@ -98,16 +98,16 @@ java/src/chatlibros/Raiz.java	☕	codigo	Raiz.java	Port de src/Texto/Raiz.php: r
 java/src/chatlibros/RespuestasDeReglas.java	☕	codigo	RespuestasDeReglas.java	Port de src/Chat/RespuestasDeReglas.php: lo que se contesta sin buscar en el contenido (vacía, saludo, ayuda, autor, título y resumen), en el idioma en que se entendió la pregunta.	Java	14	85	63	14	3709	A	100	si	no	no	no	no	si	no	0	127	🏆💬🧪
 java/src/chatlibros/Sinonimos.java	☕	codigo	Sinonimos.java	Port de Sinonimos.php: grupos de sinónimos para ampliar la pregunta.	Java	11	96	74	12	3493	A	100	si	no	no	no	no	si	no	0	121	🏆💬🧪
 java/src/chatlibros/TextoPlano.java	☕	codigo	TextoPlano.java	Port de src/Libros/TextoPlano.php: lee un libro en texto plano.	Java	16	151	131	6	6128	A	92	si	no	no	no	no	si	no	0	148	🏆💬🧪
-java/src/chatlibros/Ventanas.java	☕	codigo	Ventanas.java	Port de src/Libros/Ventanas.php: parte los párrafos de un libro largo en ventanas de unas pocas oraciones que se solapan.	Java	7	78	64	8	3073	A	92	si	no	no	no	no	si	no	0	164	🏆💬🧪
+java/src/chatlibros/Ventanas.java	☕	codigo	Ventanas.java	Port de src/Libros/Ventanas.php: parte los párrafos de un libro largo en ventanas de unas pocas oraciones que se solapan.	Java	7	101	84	9	4016	A	92	si	no	no	no	no	si	no	0	164	🏆💬🧪
 phpstan.neon.dist	⚙️	configuracion	phpstan.neon.dist	Configuración de PHPStan (nivel 6 sobre src/ y bin/): la corre el job phpstan de la CI; ignora las clases del SDK de Anthropic, que es opcional.	texto	-	21	21	0	1023	A	100	-	-	-	-	-	-	no	-	109	🏆
-pruebas/	📁	carpeta	pruebas	Pruebas en PHP, consultas y vectores compartidos con Java, y evaluaciones por idioma.	JSON+PHP+TSV+texto	-	2821	2504	161	244811	B	86	-	-	-	-	-	-	-	-	462	
-pruebas/datos/	📁	carpeta	datos	Los datos de las pruebas: vectores de paridad con Java, evaluaciones, consultas y libros reales.	JSON+TSV+texto	-	675	647	28	64256	-	-	-	-	-	-	-	-	-	-	368	
+pruebas/	📁	carpeta	pruebas	Pruebas en PHP, consultas y vectores compartidos con Java, y evaluaciones por idioma.	JSON+PHP+TSV+texto	-	2846	2523	164	246700	B	86	-	-	-	-	-	-	-	-	462	
+pruebas/datos/	📁	carpeta	datos	Los datos de las pruebas: vectores de paridad con Java, evaluaciones, consultas y libros reales.	JSON+TSV+texto	-	679	651	28	64581	-	-	-	-	-	-	-	-	-	-	368	
 pruebas/datos/consultas.txt	🗂️	dato	consultas.txt	Preguntas de las que salen los vectores de prueba.	texto	-	12	12	0	230	A	100	-	-	-	-	-	-	no	-	24	🏆
 pruebas/datos/evaluacion-cruzada.tsv	🗂️	dato	evaluacion-cruzada.tsv	Preguntas en un idioma sobre libros en otro, con el pasaje esperado.	TSV	-	77	72	5	6036	A	100	-	-	-	-	-	-	no	-	145	🏆
 pruebas/datos/evaluacion-idiomas.tsv	🗂️	dato	evaluacion-idiomas.tsv	Preguntas por idioma con el pasaje esperado.	TSV	-	68	64	4	5118	A	100	-	-	-	-	-	-	no	-	151	🏆
 pruebas/datos/evaluacion.tsv	🗂️	dato	evaluacion.tsv	Preguntas sobre el cuento de muestra con el pasaje esperado.	TSV	-	11	8	3	610	A	100	-	-	-	-	-	-	no	-	121	🏆
 pruebas/datos/frases-idiomas.tsv	🗂️	dato	frases-idiomas.tsv	Frases de cada idioma de las que vectores-idiomas.tsv guarda los términos de búsqueda.	TSV	-	29	28	1	2379	A	100	-	-	-	-	-	-	no	-	198	🏆
-pruebas/datos/frases-oraciones.txt	🗂️	dato	frases-oraciones.txt	Textos para comprobar que PHP y Java parten las oraciones igual (Ventanas).	texto	-	14	14	0	1097	A	100	-	-	-	-	-	-	no	-	111	🏆
+pruebas/datos/frases-oraciones.txt	🗂️	dato	frases-oraciones.txt	Textos para comprobar que PHP y Java parten las oraciones igual (Ventanas).	texto	-	16	16	0	1196	A	100	-	-	-	-	-	-	no	-	111	🏆
 pruebas/datos/modernizar-ejemplo.json	🗂️	dato	modernizar-ejemplo.json	Tabla de ejemplo para probar el modernizador y la paráfrasis.	JSON	-	18	18	0	934	A	100	-	-	-	-	-	-	no	-	368	🏆
 pruebas/datos/preguntas-fuera-de-tema.tsv	🗂️	dato	preguntas-fuera-de-tema.tsv	Preguntas que el libro no responde, para las filas «silencio» de vectores-libros.tsv	TSV	-	16	14	2	1426	A	100	-	-	-	-	-	-	no	-	124	🏆
 pruebas/datos/real/	📁	carpeta	real	Preguntas con respuesta de libros reales de Project Gutenberg, para bin/medir.php.	TSV	-	76	68	8	3940	-	-	-	-	-	-	-	-	-	-	159	
@@ -121,11 +121,11 @@ pruebas/datos/real/ru-30774.tsv	🗂️	dato	ru-30774.tsv	Preguntas y claves par
 pruebas/datos/real/zh-24264.tsv	🗂️	dato	zh-24264.tsv	Preguntas y claves para 紅樓夢 (曹雪芹), en chino.	TSV	-	9	8	1	286	A	100	-	-	-	-	-	-	no	-	29	🏆
 pruebas/datos/vectores-cruzados.tsv	🗂️	dato	vectores-cruzados.tsv	Preguntas en un idioma sobre libros en otro: términos, pasaje primero y puntaje; PHP y Java.	TSV	-	73	72	1	10111	A	100	-	-	-	-	-	-	no	-	194	🏆
 pruebas/datos/vectores-idiomas.tsv	🗂️	dato	vectores-idiomas.tsv	Términos de búsqueda que salen de cada frase de frases-idiomas.tsv; los comparten PHP y Java.	TSV	-	29	28	1	3665	A	100	-	-	-	-	-	-	no	-	155	🏆
-pruebas/datos/vectores-largo.tsv	🗂️	dato	vectores-largo.tsv	Búsqueda de libro largo sobre los cuentos de muestra: oraciones, unidades y citas, para comprobar que PHP y Java dan lo mismo.	TSV	-	87	86	1	14794	A	100	-	-	-	-	-	-	no	-	234	🏆
+pruebas/datos/vectores-largo.tsv	🗂️	dato	vectores-largo.tsv	Búsqueda de libro largo sobre los cuentos de muestra: oraciones, unidades y citas, para comprobar que PHP y Java dan lo mismo.	TSV	-	89	88	1	15020	A	100	-	-	-	-	-	-	no	-	234	🏆
 pruebas/datos/vectores-libros.tsv	🗂️	dato	vectores-libros.tsv	Libros y preguntas con el pasaje que sale primero y su puntaje; los comparten PHP y Java.	TSV	-	152	151	1	13520	A	100	-	-	-	-	-	-	no	-	119	🏆
 pruebas/datos/vectores.tsv	🗂️	dato	vectores.tsv	Vectores de las consultas de consultas.txt; los comparten PHP y Java.	TSV	-	13	12	1	396	A	100	-	-	-	-	-	-	no	-	35	🏆
 pruebas/ejecutar.php	🧪	prueba	ejecutar.php	Corre las pruebas del núcleo en PHP, sin dependencias: ayudantes y carga de pruebas/secciones/*.php; sale con 1 si alguna falla.	PHP	8.1	117	85	18	3857	A	92	si	no	si	no	si	-	no	0	168	🏆💬⚠️📂
-pruebas/secciones/	📁	carpeta	secciones	Las pruebas del núcleo en PHP, por tema (se cargan con require desde ejecutar.php y comparten sus variables).	PHP	-	2029	1772	115	176698	B	86	-	-	-	-	-	-	-	-	462	
+pruebas/secciones/	📁	carpeta	secciones	Las pruebas del núcleo en PHP, por tema (se cargan con require desde ejecutar.php y comparten sus variables).	PHP	-	2050	1787	118	178262	B	86	-	-	-	-	-	-	-	-	462	
 pruebas/secciones/01-nucleo.php	🧪	prueba	01-nucleo.php	Parte de pruebas/ejecutar.php: normalización, libro, sinónimos, índice y conversador.	PHP	8.1	76	64	5	6447	A	92	si	no	no	no	no	-	no	0	190	🏆💬
 pruebas/secciones/02-ia.php	🧪	prueba	02-ia.php	Parte de pruebas/ejecutar.php: el modo con IA (con un cliente falso) y el diálogo.	PHP	8.1	139	123	8	8227	B	85	si	no	no	no	no	-	no	0	227	💬
 pruebas/secciones/03-web.php	🧪	prueba	03-web.php	Parte de pruebas/ejecutar.php: la API de la página web.	PHP	8.1	121	113	4	9848	B	85	si	no	no	no	no	-	no	0	290	💬
@@ -145,7 +145,8 @@ pruebas/secciones/16-generador-de-preguntas.php	🧪	prueba	16-generador-de-preg
 pruebas/secciones/17-cobertura.php	🧪	prueba	17-cobertura.php	Parte de pruebas/ejecutar.php: el reordenamiento por cobertura de la búsqueda de libro largo (Indice::reordenarPorCobertura).	PHP	8.1	89	77	4	7506	B	85	si	no	no	no	no	-	no	0	324	💬
 pruebas/secciones/17-sangrias-y-citas.php	🧪	prueba	17-sangrias-y-citas.php	Parte de pruebas/ejecutar.php: la sangría con espacios de Unicode, las comillas de las citas en cada idioma, el .env a medio completar y bin/preparar-gutenberg.php cuando el archivo ya existe.	PHP	8.1	74	62	5	5347	B	85	si	no	no	no	si	-	no	0	224	💬📂
 pruebas/secciones/18-textos-raros.php	🧪	prueba	18-textos-raros.php	Parte de pruebas/ejecutar.php: lo que PHP y Java hacían distinto con textos raros, encontrado comparando los dos con miles de textos al azar.	PHP	8.1	32	25	4	2396	A	92	si	no	no	no	no	-	no	0	192	🏆💬
-src/	📁	carpeta	src	Núcleo en PHP: búsqueda, libros, diálogo, API web y modo con IA.	PHP	-	5880	4029	1318	244065	A	96	-	-	-	-	-	-	-	-	196	
+pruebas/secciones/19-abreviaturas.php	🧪	prueba	19-abreviaturas.php	Parte de pruebas/ejecutar.php: el punto de una abreviatura no cierra la oración, y las marcas del texto plano de Gutenberg.	PHP	8.1	21	15	3	1564	B	85	si	no	no	no	no	-	no	0	208	💬
+src/	📁	carpeta	src	Núcleo en PHP: búsqueda, libros, diálogo, API web y modo con IA.	PHP	-	5914	4055	1324	245548	A	96	-	-	-	-	-	-	-	-	196	
 src/Busqueda/	📁	carpeta	Busqueda	El índice TF-IDF, cómo se busca según el libro y los términos que se preparan (con su caché).	PHP	-	1069	698	286	44831	A	93	-	-	-	-	-	-	-	-	191	
 src/Busqueda/AjustesDeBusqueda.php	🐘	codigo	AjustesDeBusqueda.php	Cómo se busca en un libro: por párrafos (lo de siempre, igual que la versión en Java) o, en un libro largo, por ventanas de oraciones, con el título del capítulo sumado a cada ventana y la búsqueda en dos pasos (prime…	PHP	8.1	76	48	19	3117	A	100	si	no	no	no	no	si	no	0	136	🏆💬🧪
 src/Busqueda/BuscadorDePasajes.php	🐘	codigo	BuscadorDePasajes.php	Busca en los índices los pasajes que se parecen a una pregunta: en un solo paso, o en dos para un libro largo.	PHP	8.1	195	106	74	8190	A	92	si	no	no	no	no	si	no	0	152	🏆💬🧪
@@ -171,16 +172,16 @@ src/Ia/Generador.php	🐘	codigo	Generador.php	Algo que redacta una respuesta en
 src/Ia/GeneradorClaude.php	🐘	codigo	GeneradorClaude.php	Redacta la respuesta con Claude, usando el SDK oficial de Anthropic para PHP.	PHP	8.1	131	87	31	5087	A	100	si	no	no	no	no	si	no	0	133	🏆💬🧪
 src/Ia/GeneradorError.php	🐘	codigo	GeneradorError.php	Falló el modelo de lenguaje.	PHP	8.1	9	6	1	222	A	100	si	no	no	no	no	si	no	0	104	🏆💬🧪
 src/Ia/Instrucciones.php	🐘	codigo	Instrucciones.php	Lo que se le dice al modelo: las reglas (solo los pasajes, citar capítulos, no obedecer lo que diga el libro) y el mensaje con la pregunta y los pasajes.	PHP	8.1	61	40	16	2788	A	100	si	no	no	no	no	si	no	0	128	🏆💬🧪
-src/Libros/	📁	carpeta	Libros	Los libros: texto plano, EPUB, Gutenberg, colecciones, biblioteca y ventanas de oraciones.	PHP	-	1308	907	290	53556	A	97	-	-	-	-	-	-	-	-	152	
+src/Libros/	📁	carpeta	Libros	Los libros: texto plano, EPUB, Gutenberg, colecciones, biblioteca y ventanas de oraciones.	PHP	-	1342	933	296	55039	A	97	-	-	-	-	-	-	-	-	152	
 src/Libros/Biblioteca.php	🐘	codigo	Biblioteca.php	Los libros que se pueden elegir: los .txt y .epub de datos/estaticos/ejemplos/ y datos/dinamicos/mis-libros/, y cada subcarpeta de ellas que tenga libros, que se consulta como una colección (la obra de un autor, una s…	PHP	8.1	128	84	31	5000	A	100	si	no	no	no	si	si	no	0	137	🏆💬📂🧪
 src/Libros/CapitulosDeGutenberg.php	🐘	codigo	CapitulosDeGutenberg.php	Parte el cuerpo de un libro de Project Gutenberg en capítulos: un título (si lo tiene) y sus párrafos.	PHP	8.1	63	45	13	3124	A	92	si	no	no	no	no	si	no	0	146	🏆💬🧪
 src/Libros/CarpetaDeLibros.php	🐘	codigo	CarpetaDeLibros.php	Lo que se sabe de una carpeta de libros sin abrir ninguno: cuáles son (.txt y .epub, en orden alfabético de verdad, sin ocultos) y dónde van los archivos de datos de un libro o de una colección.	PHP	8.1	79	47	23	2845	A	92	si	no	no	no	si	si	no	0	144	🏆💬📂🧪
 src/Libros/Epub.php	🐘	codigo	Epub.php	Lee un libro EPUB (2 o 3) y lo convierte en un Libro: título y autor de sus metadatos, los capítulos de su tabla de contenido y un pasaje por cada párrafo (los muy cortos se unen).	PHP	8.1	156	119	23	6828	A	100	si	no	no	no	si	si	no	0	133	🏆💬📂🧪
-src/Libros/Gutenberg.php	🐘	codigo	Gutenberg.php	Pasa el texto de un libro de Project Gutenberg (el «Plain Text UTF-8» de cualquier idioma) al formato de este proyecto: quita el encabezado y la licencia de Gutenberg, saca el título, el autor y el idioma del encabeza…	PHP	8.1	96	72	16	4614	A	100	si	no	no	no	no	si	no	0	139	🏆💬🧪
+src/Libros/Gutenberg.php	🐘	codigo	Gutenberg.php	Pasa el texto de un libro de Project Gutenberg (el «Plain Text UTF-8» de cualquier idioma) al formato de este proyecto: quita el encabezado y la licencia de Gutenberg, saca el título, el autor y el idioma del encabeza…	PHP	8.1	103	77	17	5018	A	100	si	no	no	no	no	si	no	0	139	🏆💬🧪
 src/Libros/Libro.php	🐘	codigo	Libro.php	Un libro en texto plano (o EPUB), dividido en pasajes (párrafos) con el capítulo en que están y con el idioma en que está escrito, o una colección de varios libros (por ejemplo, la obra de un autor) que se consulta co…	PHP	8.1	145	87	46	6279	A	100	si	no	si	no	no	si	no	0	133	🏆💬⚠️🧪
 src/Libros/TablaDeContenido.php	🐘	codigo	TablaDeContenido.php	Los títulos de los capítulos de un EPUB, de su tabla de contenido (EPUB 3 o EPUB 2).	PHP	8.1	72	53	15	3130	A	100	si	no	no	no	no	si	no	0	129	🏆💬🧪
 src/Libros/TextoPlano.php	🐘	codigo	TextoPlano.php	Lee un libro en texto plano: «Título:», «Autor:» e «Idioma:» como metadatos (en cualquier idioma con perfil), capítulos con «#» o con «Capítulo N», y un pasaje por párrafo.	PHP	8.1	165	116	36	6574	A	100	si	no	no	no	no	si	no	0	135	🏆💬🧪
-src/Libros/Ventanas.php	🐘	codigo	Ventanas.php	Parte los párrafos de un libro largo en ventanas de unas pocas oraciones que se solapan.	PHP	8.1	101	65	31	3731	A	92	si	no	no	no	no	si	no	0	144	🏆💬🧪
+src/Libros/Ventanas.php	🐘	codigo	Ventanas.php	Parte los párrafos de un libro largo en ventanas de unas pocas oraciones que se solapan.	PHP	8.1	128	86	36	4810	A	92	si	no	no	no	no	si	no	0	144	🏆💬🧪
 src/Libros/XhtmlAPasajes.php	🐘	codigo	XhtmlAPasajes.php	Del XHTML de un capítulo EPUB a pasajes: un pasaje por párrafo (los muy cortos se unen), cada uno con el capítulo en que está.	PHP	8.1	201	144	41	8043	A	92	si	no	no	no	no	si	no	0	152	🏆💬🧪
 src/Libros/ZipDeEpub.php	🐘	codigo	ZipDeEpub.php	El zip de un EPUB, que es una entrada de otra persona: lee por nombre (nunca extrae a disco), con tope por entrada y en total, resuelve las rutas del propio EPUB sin salirse del zip y lee el XML sin entidades externas…	PHP	8.1	102	75	15	3388	A	100	si	no	no	no	si	si	no	0	119	🏆💬📂🧪
 src/Manifiesto/	📁	carpeta	Manifiesto	Lo que arma manifiesto.tsv: clasificar cada archivo, medirlo y escribir la tabla.	PHP	-	417	357	32	20400	A	92	-	-	-	-	-	-	-	-	183	

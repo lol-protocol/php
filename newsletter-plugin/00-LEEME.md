@@ -1,6 +1,6 @@
 # 📬 Plugin de newsletter (Conce y Plataforma POS)
 
-Hoy esta carpeta es **casi solo diseño**: del plugin solo existen unos cálculos: el perfil y la ventana de envío de Conce y de POS (`plugin/`). También hay un revisor que comprueba que los documentos no se contradigan entre sí.
+Hoy esta carpeta es **casi solo diseño**: del plugin solo existen unos cálculos: el perfil y la ventana de envío de Conce y de POS, y la agrupación de novedades (`plugin/`). También hay un revisor que comprueba que los documentos no se contradigan entre sí.
 
 ## 🚀 Qué hacer
 

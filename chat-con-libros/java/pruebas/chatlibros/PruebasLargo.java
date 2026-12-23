@@ -66,7 +66,7 @@ final class PruebasLargo {
                 }
             }
         }
-        comprobar("las " + oraciones + " frases se parten en las mismas oraciones", oraciones == 13, String.valueOf(oraciones));
+        comprobar("las " + oraciones + " frases se parten en las mismas oraciones", oraciones == 15, String.valueOf(oraciones));
         comprobar("las " + preguntas + " preguntas de libro largo dan las mismas citas, capítulos y puntajes", preguntas == 64, String.valueOf(preguntas));
     }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Plantillas;
 
 use PortadasSvg\Dibujo\Color;
+use PortadasSvg\Dibujo\EstiloDelAutor;
 use PortadasSvg\Dibujo\EstiloDelSubtitulo;
 use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
@@ -42,7 +43,9 @@ final class Geometrica extends Plantilla
     private const SUBTITULO_TAMANO_MAX = 4.8;
     /** Autor: distancia de su línea base al margen inferior, tamaño y espaciado entre letras. */
     private const AUTOR_ARRIBA_DEL_MARGEN = 10.0;
-    private const AUTOR = [5.0, 3.4, 1.4];
+    private const AUTOR_TAMANO_MAX = 5.0;
+    private const AUTOR_TAMANO_MIN = 3.4;
+    private const AUTOR_ESPACIADO = 1.4;
     /** Traductor: separación bajo el autor y tamaño. */
     private const TRADUCTOR_SEPARACION = 6.5;
 
@@ -75,14 +78,14 @@ final class Geometrica extends Plantilla
         $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
         $tituloY = $panel->y + $panel->alto * self::TITULO_Y;
         // El título cabe en su fracción del alto y, en formatos bajos, en lo que queda entre él y el autor, con el subtítulo.
-        $tituloAlto = min($panel->alto * self::TITULO_ALTO, $autorY - self::AUTOR[0] * self::ASCENDENTE - self::SUBTITULO_ALTO - $tituloY);
+        $tituloAlto = min($panel->alto * self::TITULO_ALTO, $autorY - self::AUTOR_TAMANO_MAX * self::ASCENDENTE - self::SUBTITULO_ALTO - $tituloY);
         $svg .= $this->tituloYSubtitulo(
             $libro, $x, $ancho, 'start', $tituloY, $tituloAlto, false,
             new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto'], estilo: ['font-weight' => 'bold']),
             new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['acento']),
         );
 
-        $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, self::AUTOR, 'start', self::TRADUCTOR_SEPARACION, $colores['texto']);
+        $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, 'start', self::TRADUCTOR_SEPARACION, new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto']));
         $svg .= $this->pieDeLaPortada($libro, $panel, $x, 'start', $ancho);
 
         return $svg;
