@@ -10,4 +10,3 @@
 | 🟢 Baja | Preparar a mano *紅樓夢* | Su edición de Gutenberg parte encabezados a mitad de oración |
 | 🟢 Baja | Borrar las ramas auxiliares ya fusionadas (`ccr-chat-con-libros-*`) | Que lo decidas tú |
 | 🟢 Baja | Nombres de variables cortos en las pruebas (`$r`, `$s`, `$i`…) | Ya se renombraron los que cambiaban de sentido (`$c`, `$cv`, `$pf`, `$pm`, `$pp`, `$bm`); los demás son locales de pocas líneas. Solo estilo; sin urgencia |
-| 🟢 Baja | Capítulo sin título en el idioma del libro | En un libro en otro idioma, lo que no tiene capítulo se cita como «Inicio» (`.txt`) o «Sección N» (EPUB), en español. Cambiarlo toca los perfiles, el port a Java y los vectores |

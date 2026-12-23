@@ -65,6 +65,9 @@ final class PruebasIdiomas {
         comprobar("sin título ni autor, los valores por defecto son del idioma del libro",
                 Libro.desdeTexto("The old man walked slowly to the harbour and the children laughed at him.").titulo().equals("Untitled book")
                 && Libro.desdeTexto("Der alte Uhrmacher öffnete seinen Laden jeden Morgen und die Kinder lachten über ihn.").autor().equals("unbekannter Autor"));
+        comprobar("lo que va antes del primer capítulo se cita en el idioma del libro",
+                Libro.desdeTexto("The old man walked slowly to the harbour and the children laughed at him.").pasajes().get(0).capitulo().equals("Beginning")
+                && Libro.desdeTexto("Idioma: ja\n\n老人は港へ歩いた。").pasajes().get(0).capitulo().equals("冒頭"));
         comprobar("una frase que empieza como «Capítulo.» o «Chapters» no abre un capítulo",
                 Libro.desdeTexto("Capítulo. Y así se hizo.\n\nChapters of the old book were lost in the village for years and years.").pasajes().size() == 2
                 && Libro.desdeTexto("Capítulo. Y así se hizo.").pasajes().get(0).capitulo().equals("Inicio"));

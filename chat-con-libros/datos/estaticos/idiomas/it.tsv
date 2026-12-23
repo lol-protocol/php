@@ -58,6 +58,8 @@ mensaje.estilo.moderno	Stile moderno: lo racconto in linguaggio attuale, con il 
 mensaje.estilo.no-disponible	Questo libro non ha una tabella di modernizzazione (<libro>.modernizar.json), quindi viene mostrato sempre così com’è.
 mensaje.sin-titulo	Libro senza titolo
 mensaje.sin-autor	autore sconosciuto
+mensaje.sin-capitulo	Inizio
+mensaje.seccion	Sezione {n}
 mensaje.web.titulo	Chat con i libri
 mensaje.web.sub	Fai una domanda a un libro. Risponde con i suoi stessi passi.
 mensaje.web.libro	Libro

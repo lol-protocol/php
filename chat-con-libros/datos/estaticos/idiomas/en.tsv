@@ -59,6 +59,8 @@ mensaje.estilo.moderno	Modern style: I tell it in today’s language, with the o
 mensaje.estilo.no-disponible	This book has no modernization table (<book>.modernizar.json), so it is always shown as it is.
 mensaje.sin-titulo	Untitled book
 mensaje.sin-autor	unknown author
+mensaje.sin-capitulo	Beginning
+mensaje.seccion	Section {n}
 mensaje.web.titulo	Chat with books
 mensaje.web.sub	Ask a book. It answers with its own passages.
 mensaje.web.libro	Book

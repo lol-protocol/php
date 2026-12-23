@@ -59,6 +59,8 @@ mensaje.estilo.moderno	Moderner Stil: Ich erzähle es in heutiger Sprache, mit d
 mensaje.estilo.no-disponible	Dieses Buch hat keine Modernisierungstabelle (<Buch>.modernizar.json), deshalb wird es immer so gezeigt, wie es ist.
 mensaje.sin-titulo	Buch ohne Titel
 mensaje.sin-autor	unbekannter Autor
+mensaje.sin-capitulo	Anfang
+mensaje.seccion	Abschnitt {n}
 mensaje.web.titulo	Chat mit Büchern
 mensaje.web.sub	Frag ein Buch. Es antwortet mit seinen eigenen Textstellen.
 mensaje.web.libro	Buch
