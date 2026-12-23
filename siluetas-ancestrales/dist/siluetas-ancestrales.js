@@ -2725,8 +2725,8 @@ const __e = {};
 
 const { lerp } = __m['src/nucleo/numeros'];
 
-/** Crea los gestos de brazo para un cuerpo. `ladoLibre`: el lado que lleva la pose especial (cintura, bolsillo). */
-function crearGestos({ w, y, H, pose, ladoLibre }) {
+/** Crea los gestos de brazo para un cuerpo. El `lado` (1 o -1) que piden algunos es el del brazo que hace el gesto. */
+function crearGestos({ w, y, H, pose }) {
   const brazoY0 = y.hombro + H * 0.02;
   const S0 = [w.hombro - w.brazoSup * 0.95, brazoY0];
   const anchosBrazo = [w.brazoSup * 1.08, w.brazoSup, w.codo, ((w.codo + w.muneca) / 2) * 1.04, w.muneca];
@@ -2746,7 +2746,7 @@ function crearGestos({ w, y, H, pose, ladoLibre }) {
     return { tipo: 'caido', linea, anchos: anchosBrazo, u: uBrazo, mano: { ang: grados + bend + flex } };
   };
   // Mano en la cintura: codo hacia afuera y muñeca sobre la cadera.
-  const brazoCintura = (lado = ladoLibre) => {
+  const brazoCintura = (lado) => {
     const codo = [S0[0] + H * 0.064 * pose.cinturaCodo, lerp(y.axila, y.cintura, 0.5)];
     const mun = [w.cadera * 0.98 + H * 0.004, y.cintura + (y.cadera - y.cintura) * 0.72];
     const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
@@ -2754,12 +2754,12 @@ function crearGestos({ w, y, H, pose, ladoLibre }) {
     return { tipo: 'cintura', linea: [S0, [m1[0] + H * 0.006, m1[1]], codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: pose.munecas[lado] ?? 0 };
   };
   // Mano sobre el pecho (como al jurar o saludar con respeto): el codo sale un poco y la muñeca llega al centro del pecho.
-  const brazoPecho = () => {
+  const brazoPecho = (lado) => {
     const codo = [S0[0] + H * 0.045, lerp(y.axila, y.cintura, 0.45)];
     const mun = [w.pecho * 0.3, y.pecho + H * 0.022];
     const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
     const dir = unit([mun[0] - m2[0], mun[1] - m2[1]]);
-    return { tipo: 'pecho', linea: [S0, [m1[0] + H * 0.004, m1[1]], codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: pose.munecas[ladoLibre] ?? 0 };
+    return { tipo: 'pecho', linea: [S0, [m1[0] + H * 0.004, m1[1]], codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: pose.munecas[lado] ?? 0 };
   };
   // Manos juntas al frente (a la cintura o, en plegaria, al pecho), brazos cruzados sobre el pecho y manos en jarras: afectan a los dos brazos.
   const brazoJuntas = (alto = false) => {
@@ -2776,6 +2776,63 @@ function crearGestos({ w, y, H, pose, ladoLibre }) {
     const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
     const dir = unit([mun[0] - m2[0], mun[1] - m2[1]]);
     return { tipo: 'cruzado', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: 0 };
+  };
+  // Una mano sujeta la muñeca de la otra, delante del vientre (`orden` 1: la que sujeta, un poco más arriba y afuera).
+  const brazoMuneca = (orden) => {
+    const codo = [S0[0] + H * 0.018, lerp(y.axila, y.cintura, 0.88)];
+    const mun = [w.cintura * (orden ? 0.42 : 0.2), y.cadera - H * (orden ? 0.022 : 0.012)];
+    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
+    const dir = unit([mun[0] - m2[0], (mun[1] - m2[1]) * 0.8]);
+    return { tipo: 'juntas', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: 0 };
+  };
+  // Las dos manos sobre el pecho, una encima de la otra (`orden` 1: la de encima).
+  const brazoPechoCruzado = (orden) => {
+    const codo = [S0[0] + H * 0.034, lerp(y.axila, y.cintura, 0.6)];
+    const mun = [w.pecho * 0.26, y.pecho + H * (orden ? 0.014 : 0.03)];
+    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
+    const dir = unit([mun[0] - m2[0], mun[1] - m2[1]]);
+    return { tipo: 'pecho', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: 0 };
+  };
+  // El antebrazo cruzado bajo el pecho que sostiene el codo del otro brazo (la pose pensativa).
+  const brazoSosten = () => {
+    const codo = [S0[0] + H * 0.022, lerp(y.pecho, y.cintura, 0.86)];
+    const mun = [-w.pecho * 0.5, y.cintura - H * 0.002];
+    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
+    return { tipo: 'cruzado', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: unit([mun[0] - m2[0], mun[1] - m2[1]]), manoFlex: 0 };
+  };
+
+  // Gestos que llevan la mano a la cabeza: el punto se da en unidades de la cabeza (x en semianchos, `yy` en alturas desde la
+  // coronilla), y gira con ella.
+  const alto = y.menton - y.cabeza;
+  const enCabeza = (x, yy, lado) => {
+    const a = rad(pose.cabeza ?? 0) * lado, dx = x * alto * 0.38, dy = y.cabeza + yy * alto - y.hombro;
+    return [dx * Math.cos(a) - dy * Math.sin(a), y.hombro + dx * Math.sin(a) + dy * Math.cos(a)];
+  };
+  /** Codo de la visera, hacia afuera: a `L1` del hombro y a `L2` de la muñeca. */
+  const codoHaciaAfuera = (mun, L1, L2) => {
+    const v = [mun[0] - S0[0], mun[1] - S0[1]], d = Math.hypot(v[0], v[1]) || 1;
+    const k = Math.max(1, (d / (L1 + L2)) * 1.02); // si no alcanza (la cabeza grande de la infancia), el brazo se estira
+    const a = (d * d + (L1 * k) ** 2 - (L2 * k) ** 2) / (2 * d), h = Math.sqrt(Math.max(0, (L1 * k) ** 2 - a * a));
+    const u = [v[0] / d, v[1] / d], n = u[1] <= 0 ? 1 : -1; // de las dos soluciones, la de más afuera
+    return [S0[0] + u[0] * a - u[1] * h * n, S0[1] + u[1] * a + u[0] * h * n];
+  };
+  const brazoACabeza = (tipo, mun, codo, dir) => ({ tipo, linea: [S0, mitad(S0, codo), codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, manoDir: unit(dir), manoFlex: 0 });
+  const LSup = y.codo - brazoY0, LInf = y.muneca - y.codo;
+  // Mano en el mentón: el codo pegado al costado y el puño bajo la barbilla.
+  const brazoMenton = (lado) => {
+    const mun = enCabeza(0.42, 1.2, lado), punta = enCabeza(0.12, 0.96, lado);
+    return brazoACabeza('menton', mun, [S0[0] + H * 0.014, lerp(y.axila, y.cintura, 0.42)], [punta[0] - mun[0], punta[1] - mun[1]]);
+  };
+  // Mano de visera sobre la frente, como quien mira a lo lejos.
+  const brazoVisera = (lado) => {
+    const mun = enCabeza(1.14, 0.36, lado), punta = enCabeza(0.1, 0.25, lado);
+    return brazoACabeza('visera', mun, codoHaciaAfuera(mun, LSup * 0.95, LInf * 1.1), [punta[0] - mun[0], punta[1] - mun[1]]);
+  };
+  // Brazo extendido a un lado con la palma abierta: ofrecer, mostrar o dar la bienvenida.
+  const brazoExtendido = () => {
+    const codo = [S0[0] + H * 0.052, lerp(y.axila, y.cintura, 0.72)];
+    const mun = [codo[0] + LInf * 0.9, codo[1] + LInf * 0.12];
+    return { tipo: 'extendido', linea: [S0, mitad(S0, codo), codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, manoRot: 10, dedos: (pose.dedos ?? 1) * 0.6 };
   };
   // Mano en el bolsillo: el antebrazo baja hacia la cadera y la mano no se ve.
   const brazoBolsillo = () => {
@@ -2798,7 +2855,7 @@ function crearGestos({ w, y, H, pose, ladoLibre }) {
     const mun = [codo[0] + Lf * Math.sin(rad(pose.saludo.antebrazo)), codo[1] - Lf * Math.cos(rad(pose.saludo.antebrazo))];
     return { tipo: 'saludo', linea: [S0, mitad(S0, codo), codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, manoRot: pose.saludo.mano, dedos: pose.dedos };
   };
-  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoEspalda, brazoSaludo };
+  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoMuneca, brazoPechoCruzado, brazoSosten, brazoMenton, brazoVisera, brazoExtendido, brazoBolsillo, brazoEspalda, brazoSaludo };
 }
 
 Object.assign(__e, { crearGestos });
@@ -2807,39 +2864,74 @@ return __e;
 
 __m['src/figura/cuerpo/brazos'] = (() => {
 const __e = {};
-// Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados, en jarras y a la espalda.
+// Brazos del cuerpo: qué gesto hace cada uno (caído, en saludo o uno de los de `pose.brazoLibre` y `pose.manos`).
 // Las coordenadas son relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
 
 const { crearGestos } = __m['src/figura/cuerpo/gestos-brazo'];
 
+/** Lo que puede hacer el brazo libre (`pose.brazoLibre`); 'abajo' lo deja caído. Recibe los gestos y el lado. */
+const GESTOS_BRAZO_LIBRE = {
+  abajo: null,
+  cintura: (g, s) => g.brazoCintura(s),
+  bolsillo: (g) => g.brazoBolsillo(),
+  pecho: (g, s) => g.brazoPecho(s),
+  espalda: (g) => g.brazoEspalda(),
+  menton: (g, s) => g.brazoMenton(s),
+  visera: (g, s) => g.brazoVisera(s),
+  extendido: (g) => g.brazoExtendido(),
+};
+
+/** Lo que pueden hacer los dos brazos a la vez (`pose.manos`), solo sin saludo. `ladoLibre`: el que lleva la voz cantante. */
+const GESTOS_MANOS = {
+  juntas: (g) => g.brazoJuntas(),
+  plegaria: (g) => g.brazoJuntas(true),
+  cruzados: (g, s) => g.brazoCruzado(s > 0 ? 0 : 1),
+  jarras: (g, s) => g.brazoCintura(s),
+  espalda: (g) => g.brazoEspalda(),
+  muneca: (g, s, ladoLibre) => g.brazoMuneca(s === ladoLibre ? 1 : 0),
+  pecho: (g, s, ladoLibre) => g.brazoPechoCruzado(s === ladoLibre ? 1 : 0),
+  abiertas: (g) => g.brazoExtendido(),
+  pensativo: (g, s, ladoLibre) => (s === ladoLibre ? g.brazoMenton(s) : g.brazoSosten()),
+};
+
+/** Valores de `pose.brazoLibre` y `pose.manos` (los comprueba `generador/validacion.js`). */
+const BRAZOS_LIBRES = Object.keys(GESTOS_BRAZO_LIBRE);
+const MANOS = Object.keys(GESTOS_MANOS);
+
+/** Gestos que quedan delante del cuerpo: por detrás no se ven ni el antebrazo ni la mano. */
+const TAPADOS_POR_EL_CUERPO = ['pecho', 'juntas', 'cruzado', 'menton'];
+
+/** El mismo gesto visto por detrás: lo que está delante del cuerpo se esconde y las manos a la espalda se ven. */
+function brazoDeEspalda(brazo, g, orden) {
+  if (TAPADOS_POR_EL_CUERPO.includes(brazo.tipo)) return g.brazoEspalda();
+  if (brazo.tipo === 'espalda') return g.brazoMuneca(orden);
+  return brazo;
+}
+
 /**
  * Devuelve { 1: brazo, '-1': brazo } con la línea central, los anchos y el gesto de la mano de cada uno.
- * `grados0`: ángulo del brazo caído; `saludoLado`/`saludoLados`: quién saluda (ver `medidas`).
+ * `grados0`: ángulo del brazo caído; `saludoLado`/`saludoLados`: quién saluda (ver `medidas`); `deEspalda`: se ve por detrás.
  */
-function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
+function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados, deEspalda = false }) {
   const ladoLibre = saludoLado ? -saludoLado : 1; // el brazo que lleva la pose especial (cintura, bolsillo)
-  const { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoEspalda, brazoSaludo } = crearGestos({ w, y, H, pose, ladoLibre });
+  const g = crearGestos({ w, y, H, pose });
   const anguloDe = (s) => (pose.angulos ? pose.angulos[s] : grados0);
   const brazos = {};
-  // `pose.manos` ('juntas' o 'cruzados') ocupa los dos brazos, así que solo vale sin saludo.
-  const manos = saludoLados.length === 0 ? pose.manos : undefined;
+  // `pose.manos` ocupa los dos brazos, así que solo vale sin saludo.
+  const gestoManos = saludoLados.length === 0 ? GESTOS_MANOS[pose.manos] : undefined;
   for (const s of [1, -1]) {
-    if (saludoLados.includes(s)) brazos[s] = brazoSaludo();
-    else if (manos === 'juntas') brazos[s] = brazoJuntas();
-    else if (manos === 'plegaria') brazos[s] = brazoJuntas(true);
-    else if (manos === 'jarras') brazos[s] = brazoCintura(s);
-    else if (manos === 'espalda') brazos[s] = brazoEspalda();
-    else if (manos === 'cruzados') brazos[s] = brazoCruzado(s > 0 ? 0 : 1);
-    else if (s === ladoLibre && pose.brazoLibre === 'pecho') brazos[s] = brazoPecho();
-    else if (s === ladoLibre && pose.brazoLibre === 'cintura') brazos[s] = brazoCintura();
-    else if (s === ladoLibre && pose.brazoLibre === 'bolsillo') brazos[s] = brazoBolsillo();
-    else if (s === ladoLibre && pose.brazoLibre === 'espalda') brazos[s] = brazoEspalda();
-    else brazos[s] = brazoCaido(anguloDe(s), pose.codos[s] ?? 0, pose.munecas[s] ?? 0);
+    const gestoLibre = s === ladoLibre ? GESTOS_BRAZO_LIBRE[pose.brazoLibre] : undefined;
+    let brazo;
+    if (saludoLados.includes(s)) brazo = g.brazoSaludo();
+    else if (gestoManos) brazo = gestoManos(g, s, ladoLibre);
+    else if (gestoLibre) brazo = gestoLibre(g, s);
+    else brazo = g.brazoCaido(anguloDe(s), pose.codos[s] ?? 0, pose.munecas[s] ?? 0);
+    brazos[s] = deEspalda ? brazoDeEspalda(brazo, g, s === ladoLibre ? 1 : 0) : brazo;
   }
   return brazos;
 }
 
-Object.assign(__e, { armarBrazos });
+Object.assign(__e, { BRAZOS_LIBRES, MANOS, armarBrazos });
 return __e;
 })();
 
@@ -3103,9 +3195,10 @@ const { brazoEnU, brazoLado } = __m['src/figura/cuerpo/miembros'];
 /** Piezas (rutas) de la mano; vacío si el brazo está en el bolsillo (la mano no se ve). */
 function trazoMano(M, s) {
   const b = M.brazos[s];
-  if (b.tipo === 'saludo') return manoSaludo(M, s);
+  if (b.tipo === 'saludo' || b.tipo === 'extendido') return manoSaludo(M, s);
   if (b.tipo === 'bolsillo' || b.tipo === 'espalda') return [];
-  if (['cintura', 'pecho', 'juntas', 'cruzado'].includes(b.tipo)) return [manoCerrada(M, s)];
+  if (b.tipo === 'visera') return [manoCerrada(M, s, 1.05)];
+  if (['cintura', 'pecho', 'juntas', 'cruzado', 'menton'].includes(b.tipo)) return [manoCerrada(M, s)];
   return manoCaida(M, s);
 }
 
@@ -3149,15 +3242,15 @@ function trazoAntebrazo(M, s, uDesde) {
   return suavizar(tubo(linea, anchos, 'plana'));
 }
 
-/** Mano cerrada apoyada en la cintura. */
-function manoCerrada(M, s) {
+/** Mano cerrada o de canto, apoyada en el cuerpo; `largoMano` es su largo respecto de la mano abierta. */
+function manoCerrada(M, s, largoMano = 0.62) {
   const b = brazoLado(M, s);
   const W = b.linea[b.linea.length - 1];
   const fx = ((b.manoFlex ?? 0) * Math.PI) / 180 * s;
   const d0 = [b.manoDir[0] * s, b.manoDir[1]];
   const d = [d0[0] * Math.cos(fx) - d0[1] * Math.sin(fx), d0[0] * Math.sin(fx) + d0[1] * Math.cos(fx)];
   const v = [-d[1], d[0]];
-  const wm = M.w.muneca, largo = (M.y.puntaMano - M.y.muneca) * 0.62;
+  const wm = M.w.muneca, largo = (M.y.puntaMano - M.y.muneca) * largoMano;
   const loc = (a, c) => [W[0] + d[0] * a + v[0] * c, W[1] + d[1] * a + v[1] * c];
   return suavizar([loc(-2, -wm), loc(largo * 0.35, -wm * 1.45), loc(largo * 0.8, -wm * 1.2), loc(largo, 0), loc(largo * 0.8, wm * 1.2), loc(largo * 0.35, wm * 1.45), loc(-2, wm)], true);
 }
@@ -3198,9 +3291,10 @@ const { armarPiernas } = __m['src/figura/cuerpo/piernas'];
 
 
 
+
 /**
  * Calcula todas las medidas del cuerpo.
- * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura }
+ * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura, vista ('espalda': los brazos como se ven por detrás) }
  */
 function medidas(opc = {}) {
   if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${JSON.stringify(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
@@ -3232,7 +3326,7 @@ function medidas(opc = {}) {
   const ambas = opc.saludo === 'ambas' || opc.saludo === 'ambos';
   const saludoLado = opc.saludo === 'derecha' ? -1 : opc.saludo === 'izquierda' ? 1 : 0;
   const saludoLados = ambas ? [-1, 1] : saludoLado ? [saludoLado] : [];
-  const brazos = armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados });
+  const brazos = armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados, deEspalda: opc.vista === 'espalda' });
   const piernas = armarPiernas({ w, y, H, suelo, pose });
 
   return { sexo, edad, corpulencia: corp, cm, H, cx, top, suelo, y, w, grados: grados0, pose, brazos, saludoLado, saludoLados, piernas, cabezas, u, hombroX: w.hombro };
@@ -3254,6 +3348,8 @@ __e.POSE_FIRME = __m['src/figura/cuerpo/pose'].POSE_FIRME;
 __e.SALUDOS_ESTILO = __m['src/figura/cuerpo/pose'].SALUDOS_ESTILO;
 __e.normalizarPose = __m['src/figura/cuerpo/pose'].normalizarPose;
 __e.poseAleatoria = __m['src/figura/cuerpo/pose'].poseAleatoria;
+__e.BRAZOS_LIBRES = __m['src/figura/cuerpo/brazos'].BRAZOS_LIBRES;
+__e.MANOS = __m['src/figura/cuerpo/brazos'].MANOS;
 __e.brazoEnU = __m['src/figura/cuerpo/miembros'].brazoEnU;
 __e.brazoLado = __m['src/figura/cuerpo/miembros'].brazoLado;
 __e.deformar = __m['src/figura/cuerpo/miembros'].deformar;
@@ -5532,23 +5628,32 @@ function capaSaludo(E) {
   return cuerpo;
 }
 
-/** Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía. */
-function capaBrazosAlFrente(E) {
+/** Antebrazos (desde donde acaban las mangas) y manos de los brazos cuyo gesto está en `tipos`, para ponerlos encima de la ropa. */
+function brazosEncima(E, tipos) {
   const { M, prendas, capa, sp } = E;
-  let cuerpo = '';
-  // 3c. Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía.
-  const alFrente = [1, -1].filter((s) => ['pecho', 'juntas', 'cruzado'].includes(M.brazos[s].tipo));
-  if (alFrente.length) {
-    const finMangas = prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga));
-    const piezas = [];
-    for (const s of alFrente) {
-      const desde = finMangas.length ? Math.max(M.y.codo, ...finMangas) : M.brazos[s].u[0];
-      if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
-      for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
-    }
-    cuerpo += `<g data-brazos-frente="true">${capa(piezas, 'piel')}</g>`;
+  const lados = [1, -1].filter((s) => tipos.includes(M.brazos[s].tipo));
+  if (!lados.length) return '';
+  const finMangas = prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga));
+  const piezas = [];
+  for (const s of lados) {
+    const desde = finMangas.length ? Math.max(M.y.codo, ...finMangas) : M.brazos[s].u[0];
+    if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
+    for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
   }
-  return cuerpo;
+  return capa(piezas, 'piel');
+}
+
+/** Brazos al frente (mano en el pecho, manos juntas, brazos cruzados, palma extendida): van encima de la ropa, que si no los taparía. */
+function capaBrazosAlFrente(E) {
+  // 3c. De espalda, la mano de visera queda detrás de la cabeza, así que se dibuja aquí, antes que ella.
+  const brazos = brazosEncima(E, ['pecho', 'juntas', 'cruzado', 'extendido', ...(E.espalda ? ['visera'] : [])]);
+  return brazos && `<g data-brazos-frente="true">${brazos}</g>`;
+}
+
+/** Mano en el mentón o de visera: encima de la cabeza, la barba y el tocado. */
+function capaManoEnCabeza(E) {
+  const brazos = E.espalda ? '' : brazosEncima(E, ['menton', 'visera']);
+  return brazos && `<g data-mano-cabeza="true">${brazos}</g>`;
 }
 
 /** Cabeza: orejas, cabeza, rasgos, barba, peinado y tocado. */
@@ -5573,7 +5678,7 @@ function capasCabeza(E) {
   return cuerpo;
 }
 
-Object.assign(__e, { capaBrazosAlFrente, capaSaludo, capasCabeza, capasDetras, capasPiel, capasRopa });
+Object.assign(__e, { capaBrazosAlFrente, capaManoEnCabeza, capaSaludo, capasCabeza, capasDetras, capasPiel, capasRopa });
 return __e;
 })();
 
@@ -5642,7 +5747,7 @@ const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
 const { PRENDAS } = __m['datos/catalogo/prendas/index'];
 const { REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
-const { CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
+const { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
 const { esHex } = __m['src/nucleo/color'];
 const { sugerencia } = __m['src/nucleo/texto'];
 const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
@@ -5668,8 +5773,6 @@ const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor, DETAL
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
-const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho', 'espalda'];
-const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras', 'espalda'];
 
 /** Sexo, edad, medidas, postura, saludo y pose. */
 function validarCuerpo(opc) {
@@ -5900,7 +6003,7 @@ const { geometriaCabeza, PEINADOS, BARBAS, TOCADOS } = __m['src/figura/cabeza/ca
 const { PLANTILLAS } = __m['src/ropa/plantillas/index'];
 const { prendasDeEspalda } = __m['src/figura/espalda'];
 const { crearPintor } = __m['src/dibujo/pintor'];
-const { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza } = __m['src/dibujo/capas'];
+const { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza, capaManoEnCabeza } = __m['src/dibujo/capas'];
 const { ensamblarSvg } = __m['src/dibujo/ensamblar'];
 const { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto } = __m['src/dibujo/elementos-svg'];
 const { validarPersona } = __m['src/dibujo/validar-persona'];
@@ -5914,7 +6017,7 @@ function renderizar(persona, opciones = {}) {
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
   const vista = opciones.vista ?? persona.vista ?? 'frente';
   validarPersona(persona, { detalle: nivel, contorno, vista });
-  const M = medidas(persona.cuerpo);
+  const M = medidas({ ...persona.cuerpo, vista });
   const G = geometriaCabeza(M, persona.rostro);
   const piel = persona.piel;
   const { cx } = M;
@@ -5947,7 +6050,7 @@ function renderizar(persona, opciones = {}) {
 
   const sp = { fill: piel };
   const E = { M, G, persona, piel, espalda, prendas, peinado, barba, toc, girar, giraLista, sp, capa, detalles, figuras, colorPelo };
-  const cuerpo = capasDetras(E) + capasPiel(E) + capasRopa(E) + capaSaludo(E) + capaBrazosAlFrente(E) + capasCabeza(E);
+  const cuerpo = capasDetras(E) + capasPiel(E) + capasRopa(E) + capaSaludo(E) + capaBrazosAlFrente(E) + capasCabeza(E) + capaManoEnCabeza(E);
 
   const svg = ensamblarSvg({ persona, M, cuerpo, pref, espalda, plano, fondo, ctx, degradados, caminos, idsSilueta });
   return opciones.compacto ? compactar(svg) : svg;

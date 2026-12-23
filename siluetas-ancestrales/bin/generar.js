@@ -18,8 +18,8 @@ const AYUDA = `Uso: node bin/generar.js [opciones]
   --avisos           imprime en la salida de error lo que se estimó y los filtros que hubo que aflojar
   --sexo f|m  --edad N  --corpulencia delgada|media|robusta|corpulenta  --altura CM
   --pose casual|firme|infantil|mayor|segun-edad   casual (por defecto): cabeza inclinada, peso en una pierna, brazo libre en la cintura o el bolsillo… distinto con cada semilla; firme: simétrica; infantil, mayor o segun-edad: poses propias de cada edad
-  --manos juntas|plegaria|cruzados|jarras|espalda   ambas manos al frente, en plegaria, brazos cruzados, manos en las caderas o a la espalda (con --saludo ninguno)
-  --brazo-libre abajo|cintura|bolsillo|pecho|espalda   --saludo-estilo alto|medio|bajo|inclinado   cómo levanta la mano el saludo
+  --manos juntas|plegaria|cruzados|jarras|espalda|muneca|pecho|abiertas|pensativo   los dos brazos: manos al frente, en plegaria, brazos cruzados, en las caderas, a la espalda, una mano sujetando la otra muñeca, las dos en el pecho, brazos abiertos o pensativo (con --saludo ninguno)
+  --brazo-libre abajo|cintura|bolsillo|pecho|espalda|menton|visera|extendido   --saludo-estilo alto|medio|bajo|inclinado   cómo levanta la mano el saludo
   --contorno suave   por defecto no hay bordes; 'suave' añade un borde fino y tenue
   --postura firme|relajada|abierta  --piel ID|#hex  --cabello ID|#hex
   --vista frente|espalda   de espalda la figura sale reflejada, sin rostro ni barba y sin lo que solo se ve por delante (botones, collares, delantales…)

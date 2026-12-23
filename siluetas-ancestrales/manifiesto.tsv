@@ -34,9 +34,9 @@ datos/catalogo/prendas/index.js	Catálogo de prendas. Cada una es una plantilla 
 datos/catalogo/prendas/moda.js	Prendas con los tipos de ropa nuevos: escotes de tirantes, halter, asimétrico y corazón; mangas farol, pagoda, cap y	87	74	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura de país (ver etnias/pueblos.js). Misma forma que prendas/base.js; su color	8	4	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	87	75	JavaScript	Node >=22	75	sí	no		no	💬
-datos/ejemplos.json		792	792	JSON			no	no		n/a	📄
+datos/ejemplos.json		845	845	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7152	5828	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7255	5906	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	98	76	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -52,6 +52,7 @@ ejemplos/color-vaquero-jeans.svg	Vaquero del oeste. Hombre de 34 años; Vaquero 
 ejemplos/detalle-alto-rasgos.svg	Mujer mapuche. Mujer de 36 años; Mujer mapuche (Pueblo mapuche, 1500 a 1950).	1	1	SVG			no	no		n/a	📄
 ejemplos/egipto-noble.svg	Dama egipcia. Mujer de 28 años; Dama egipcia (Egipto antiguo, 2600 a. C. a 300 a. C.).	1	1	SVG			no	no		n/a	📄
 ejemplos/espalda-huaso.svg	Huaso chileno. Mujer de 45 años; Huaso chileno (Chile (campo, ciudad y colonia), 1750 a 1990). Vista de espalda.	1	1	SVG			no	no		n/a	📄
+ejemplos/espalda-manos-a-la-espalda.svg		1	1	SVG			no	no		n/a	📄
 ejemplos/espalda-mapuche-trenzas.svg	Mujer mapuche. Hombre de 30 años; Mujer mapuche (Pueblo mapuche, 1500 a 1950). Vista de espalda.	1	1	SVG			no	no		n/a	📄
 ejemplos/etnia-aymara-hombre.svg	Minero boliviano. Hombre de 48 años; Minero boliviano (Andes, 1900 a 1985).	1	1	SVG			no	no		n/a	📄
 ejemplos/etnia-europeo-norte-vikingo.svg	Vikingo. Hombre de 35 años; Vikingo (Pueblos celtas y germanos, 750 a 1100).	1	1	SVG			no	no		n/a	📄
@@ -59,7 +60,10 @@ ejemplos/etnia-mapuche-1850.svg	Mujer mapuche con küpam. Mujer de 34 años; Muj
 ejemplos/etnia-mezcla-mapuche-espanol.svg	Hombre mapuche. Hombre de 29 años; Hombre mapuche (Pueblo mapuche, 1500 a 1950).	1	1	SVG			no	no		n/a	📄
 ejemplos/etnia-selknam-1890.svg	Cazador selk&#39;nam. Hombre de 38 años; Cazador selk&#39;nam (Patagonia y Tierra del Fuego, 6000 a. C. a 1930).	1	1	SVG			no	no		n/a	📄
 ejemplos/familia-mapuche-espanol-vasco.svg	Árbol de ascendencia de 3 generaciones. Mujer de 30 años; Mujer mapuche (Pueblo mapuche, 1500 a 1950).	1	1	SVG			no	no		n/a	📄
+ejemplos/gesto-brazos-abiertos.svg		1	1	SVG			no	no		n/a	📄
+ejemplos/gesto-mano-de-visera.svg		1	1	SVG			no	no		n/a	📄
 ejemplos/gesto-manos-en-las-caderas.svg	Vestuario a medida. Mujer de 34 años con vestuario a medida (Camiseta de manga corta ajustada, Falda midi, Zapatos de vestir).	1	1	SVG			no	no		n/a	📄
+ejemplos/gesto-pensativo.svg		1	1	SVG			no	no		n/a	📄
 ejemplos/gesto-saludo-en-alto.svg	Vestuario a medida. Hombre de 34 años con vestuario a medida (Camisa de manga corta, Pantalón de vestir, Zapatos de vestir).	1	1	SVG			no	no		n/a	📄
 ejemplos/hoja-de-contacto.svg		1	1	SVG			no	no		n/a	📄
 ejemplos/hoja-por-epoca.svg		1	1	SVG			no	no		n/a	📄
@@ -105,7 +109,7 @@ ejemplos/tipo-abrigo-piel.svg	Dama con abrigo de piel y vestido de 1950. Hombre 
 ejemplos/tipo-halter-palazzo.svg	Joven con top halter y pantalón palazzo. Mujer de 27 años; Joven con top halter y pantalón palazzo (Estados Unidos y Canadá, 1840 a 1980, 1965 a 1985).	1	1	SVG			no	no		n/a	📄
 ejemplos/vikinga.svg	Mujer vikinga. Hombre de 31 años; Mujer vikinga (Pueblos celtas y germanos, 750 a 1100).	1	1	SVG			no	no		n/a	📄
 ejemplos/xix-victoriana.svg	Dama victoriana. Hombre de 41 años; Dama victoriana (Europa, siglos XIX y XX, 1840 a 1900).	1	1	SVG			no	no		n/a	📄
-galeria.html	Galería interactiva: elige región, atuendo y rasgos, genera ropa nueva y descarga el SVG (usa dist/)	272	271	HTML		65	no	no		sí	🧪📏
+galeria.html	Galería interactiva: elige región, atuendo y rasgos, genera ropa nueva y descarga el SVG (usa dist/)	275	274	HTML		65	no	no		sí	🧪📏
 package.json	Metadatos del paquete (ES modules, Node ≥22, sin dependencias) y atajos de npm	16	16	JSON			no	no		n/a	📄
 prendas.html	Muestra cada prenda del catálogo sola y sobre un niño, un adulto y un anciano corpulento	105	100	HTML		85	no	no		sí	🧪
 pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glob 'pruebas/*.test.js' no lo ejecuta).	42	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
@@ -127,7 +131,7 @@ pruebas/generador.test.js	Pruebas del generador: semillas, filtros de región, a
 pruebas/hoja.test.js	Hoja de contacto: la rejilla, las semillas de cada figura, las opciones comunes y las de cada una, los rótulos y los errores.	136	119	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/paginas.test.js	Las páginas HTML (galeria.html, prendas.html) se abren desde el disco con dist/: aquí se comprueba, sin navegador,	71	59	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos naturales y simetría	115	103	JavaScript	Node >=22	65	no	no		es prueba	🧪📏
-pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	132	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	185	162	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un niño, un adulto y un anciano corpulento, de mujer y de hombre: la misma	31	27	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/propiedades.test.js	Pruebas de propiedades: en vez de casos escogidos, se barren muchas combinaciones de opciones con un generador	61	53	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/pueblos.test.js	Los pueblos agregados por cobertura de país (sami, finés, romaní, bálticos, afrikáner, malayo del Cabo, francocanadiense,	44	38	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
@@ -139,7 +143,7 @@ pruebas/tipos.test.js	Los tipos de src/index.d.ts se escriben a mano: esta prueb
 pruebas/validacion.test.js	Un error de uso (valor mal escrito, fuera de rango o peso inválido) debe fallar con un mensaje claro,	97	83	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	43	36	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 src/cobertura.js	Cobertura del catálogo por país: cruza la prioridad genealógica de cada país (Listado-paises/priorizacion.csv) con las	97	72	JavaScript	Node >=22	90	sí	no	🟢🟡🔴✔	sí	💬🧪🔣
-src/dibujo/capas.js	Las capas de la figura, de atrás hacia adelante. Cada función recibe la escena `E` que arma `renderizar`	114	91	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/dibujo/capas.js	Las capas de la figura, de atrás hacia adelante. Cada función recibe la escena `E` que arma `renderizar`	123	96	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/dibujo/definiciones.js	Definiciones fijas de cada figura: degradados de volumen, sombra del suelo y filtros de desenfoque.	12	9	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/dibujo/elementos-svg.js	Piezas del SVG: el contexto de patrones, el prefijo de ids, los atributos y la versión liviana.	54	41	JavaScript	Node >=22	75	sí	no		no	💬
 src/dibujo/ensamblar.js	Ensamblado final del SVG: sombra en el suelo, definiciones, fondo, título, inclinación y reflejo de la vista de espalda.	29	23	JavaScript	Node >=22	65	sí	no		no	💬📏
@@ -155,10 +159,10 @@ src/figura/cabeza/cabeza.js	Cabeza de frente, orejas, rostro opcional, peinados,
 src/figura/cabeza/peinados.js	Peinados y barbas.	155	145	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/figura/cabeza/tocados.js	Tocados.	183	179	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/figura/cuerpo/anchos.js	Anchos del cuerpo en cada punto de referencia (cuello, hombro, pecho, cintura, cadera…), según la edad, el sexo y la corpulencia.	31	26	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/figura/cuerpo/brazos.js	Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.	31	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
-src/figura/cuerpo/cuerpo.js	Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.	55	38	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/figura/cuerpo/gestos-brazo.js	Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son	80	66	JavaScript	Node >=22	75	sí	no		no	💬
-src/figura/cuerpo/manos.js	Manos y antebrazo.	82	69	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/figura/cuerpo/brazos.js	Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados y en jarras.	66	47	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/figura/cuerpo/cuerpo.js	Cuerpo de frente: proporciones según edad, sexo y corpulencia, y las piezas de piel.	56	39	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/figura/cuerpo/gestos-brazo.js	Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son	137	113	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/figura/cuerpo/manos.js	Manos y antebrazo.	83	70	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/figura/cuerpo/medidas-base.js	Constantes y tablas del cuerpo: el lienzo, la altura por edad, las proporciones y los rangos que se aceptan.	52	34	JavaScript	Node >=22	75	sí	no		no	💬
 src/figura/cuerpo/miembros.js	Torso, brazos, piernas, pie, cuello y deformación.	143	106	JavaScript	Node >=22	55	sí	no		no	💬📏
 src/figura/cuerpo/piernas.js	Piernas del cuerpo: la que no carga el peso se abre un poco más y gira más el pie; `abre` ensancha la postura.	24	20	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -174,7 +178,7 @@ src/generador/paleta.js	Paletas y colores de las prendas.	70	52	JavaScript	Node 
 src/generador/rasgos-persona.js	Rasgos de la persona: sexo, edad, piel y cabello.	53	43	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/ropa-nueva.js	Ropa nueva elegida al azar.	103	80	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/seleccion-atuendo.js	Elige el atuendo de una persona: el pedido por id, o uno del catálogo que cumpla los filtros. Si no hay ninguno	67	53	JavaScript	Node >=22	75	sí	no		no	💬
-src/generador/validacion.js	Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,	122	95	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/generador/validacion.js	Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,	120	93	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/generador/vestuario.js	Viste a la persona: la paleta del atuendo, las prendas con sus colores y los conjuntos. Con `vestir` las prendas	46	39	JavaScript	Node >=22	75	sí	no		no	💬
 src/hoja/grupos.js	Grupos de la hoja de contacto: en qué grupo cae cada figura, en qué orden van y qué lugar ocupa cada una en la rejilla.	53	40	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/hoja/hoja.js	Hoja de contacto: varias siluetas en una rejilla dentro de un solo SVG, cada una con su atuendo, su sexo y su edad al pie.	54	37	JavaScript	Node >=22	100	sí	no		sí	💬🧪
