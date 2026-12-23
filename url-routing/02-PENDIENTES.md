@@ -16,7 +16,7 @@ Lo que queda, por prioridad. Lo que no depende de código está marcado 🧑 (lo
 - 🧑 **Pregunta 34 de `PREGUNTAS-PARA-ABOGADO.md`**: si el sitio guarda un contacto de quien pide una exclusión y cómo se le responde. Hoy no se guarda nada y no hay respuesta; el formulario lo dice.
 - 🧑 Ensayo con datos reales (`docs/ENSAYO-SOLICITUDES.md`).
 - 🧑 Cifrar la base en reposo (infraestructura). Las copias van sin cifrar por ahora, decisión de la persona.
-- 🔎 Ningún archivo activo de `src/` pasa de 100 líneas: solo `QueryCache`, que está `@deprecated` y se conserva como está. Un archivo nuevo que pase de 100 se parte por su división natural.
+- 🔎 Ningún archivo activo de `src/` pasa de 100 líneas: `QueryCache` y `PersonaCli`, que estaban `@deprecated`, ahora están en `_Garbage/`. Un archivo nuevo que pase de 100 se parte por su división natural.
 
 ## 🟢 Baja
 - 🔎 Revisar nombres que mezclan español e inglés (por ejemplo `Support/Rutas/Router.php`). Renombrar es riesgoso: se hace por carpeta, con la CI en verde.
