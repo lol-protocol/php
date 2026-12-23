@@ -6,13 +6,15 @@
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { generarSVG, generarFamilia, generarHoja } from '../src/index.js';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { leerArgumentos } from './argumentos.js';
+import { svgDeEjemplo } from './ejemplos.js';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Se empaquetan el código (src/) y el catálogo (datos/catalogo/); cada módulo se nombra por su ruta desde la raíz.
 const CARPETAS_DE_MODULOS = [join(RAIZ, 'src'), join(RAIZ, 'datos', 'catalogo')];
-const comprobar = process.argv.includes('--comprobar');
+let comprobar = false;
+try { comprobar = leerArgumentos(process.argv.slice(2), { booleanas: ['comprobar'] }).flag('comprobar'); } catch (e) { console.error(`Error: ${e.message}`); process.exit(2); } // `--comprobr` no debe escribir
 
 // ---------- Empaquetado ----------
 
@@ -26,31 +28,38 @@ function listarModulos(dir) {
 }
 const clave = (ruta) => relative(RAIZ, ruta).replace(/\\/g, '/').replace(/\.js$/, '');
 
-function transformar(ruta) {
+/** Los nombres que exporta un módulo. */
+const nombresDe = async (ruta) => Object.keys(await import(pathToFileURL(ruta).href));
+
+async function transformar(ruta) {
   let src = readFileSync(ruta, 'utf8');
   const deps = [];
   const resolver = (rel) => { const k = clave(resolve(dirname(ruta), rel)); deps.push(k); return k; };
-  const exportados = [];
+  const reexportados = new Set();
   const extra = [];
+  const reexportar = (nombres) => nombres.forEach((n) => reexportados.add(n));
+  const partir = (nombres) => nombres.split(',').map((s) => s.trim()).filter(Boolean);
   src = src.replace(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';?$/gm, (_, nombres, rel) => `const {${nombres.replace(/\s+as\s+/g, ': ')}} = __m['${resolver(rel)}'];`);
+  for (const [, rel] of src.matchAll(/^export\s*\*\s*from\s*'([^']+)';?$/gm)) reexportar(await nombresDe(resolve(dirname(ruta), rel)));
   src = src.replace(/^export\s*\*\s*from\s*'([^']+)';?$/gm, (_, rel) => { extra.push(`Object.assign(__e, __m['${resolver(rel)}']);`); return ''; });
   src = src.replace(/^export\s*\{([^}]*)\}\s*from\s*'([^']+)';?$/gm, (_, nombres, rel) => {
     const k = resolver(rel);
-    for (const n of nombres.split(',').map((s) => s.trim()).filter(Boolean)) extra.push(`__e.${n} = __m['${k}'].${n};`);
+    reexportar(partir(nombres));
+    for (const n of partir(nombres)) extra.push(`__e.${n} = __m['${k}'].${n};`);
     return '';
   });
-  src = src.replace(/^export\s*\{([^}]*)\};?$/gm, (_, nombres) => {
-    for (const n of nombres.split(',').map((s) => s.trim()).filter(Boolean)) exportados.push(n);
-    return '';
-  });
-  src = src.replace(/^export\s+(const|let|function|class)\s+(\w+)/gm, (_, tipo, nombre) => { exportados.push(nombre); return `${tipo} ${nombre}`; });
+  src = src.replace(/^export\s*\{([^}]*)\};?$/gm, '');
+  src = src.replace(/^export\s+(const|let|function|class)\s+(\w+)/gm, '$1 $2');
   if (/^\s*(import|export)\s/m.test(src)) throw new Error(`${ruta}: forma de import/export que el empaquetador no entiende`);
-  const cuerpo = `${src}\n${exportados.length ? `Object.assign(__e, { ${[...new Set(exportados)].join(', ')} });\n` : ''}${extra.join('\n')}`;
+  // Los nombres los da el propio módulo: leerlos del texto perdía los de `export const A = 1, B = 2` a partir del segundo.
+  const exportados = (await nombresDe(ruta)).filter((n) => !reexportados.has(n));
+  const cuerpo = `${src}\n${exportados.length ? `Object.assign(__e, { ${exportados.join(', ')} });\n` : ''}${extra.join('\n')}`;
   return { clave: clave(ruta), deps: [...new Set(deps)], cuerpo };
 }
 
-export function empaquetar() {
-  const mods = Object.fromEntries(CARPETAS_DE_MODULOS.flatMap(listarModulos).sort().map(transformar).map((m) => [m.clave, m]));
+async function empaquetar() {
+  const modulos = await Promise.all(CARPETAS_DE_MODULOS.flatMap(listarModulos).sort().map(transformar));
+  const mods = Object.fromEntries(modulos.map((m) => [m.clave, m]));
   const orden = [], visto = new Set();
   const visitar = (k) => {
     if (visto.has(k)) return;
@@ -66,19 +75,13 @@ export function empaquetar() {
 
 // ---------- Ejemplos ----------
 
-/** El SVG de un ejemplo de datos/ejemplos.json: una persona, un árbol de familia (`tipo: 'familia'`) o una hoja de contacto (`tipo: 'hoja'`). */
-function svgDeEjemplo(e) {
-  if (e.tipo === 'familia') return generarFamilia(e.opciones).svg;
-  if (e.tipo === 'hoja') return generarHoja(e.opciones).svg;
-  return generarSVG(e.opciones);
-}
-
 function ejemplos() {
   const lista = JSON.parse(readFileSync(join(RAIZ, 'datos', 'ejemplos.json'), 'utf8'));
   return lista.map((e) => [`${e.archivo}.svg`, `${svgDeEjemplo(e)}\n`]);
 }
 
-const salidas = [[join('dist', 'siluetas-ancestrales.js'), empaquetar()], ...ejemplos().map(([n, s]) => [join('ejemplos', n), s])];
+const svgs = ejemplos();
+const salidas = [[join('dist', 'siluetas-ancestrales.js'), await empaquetar()], ...svgs.map(([n, s]) => [join('ejemplos', n), s])];
 let mal = 0;
 for (const [rel, contenido] of salidas) {
   const ruta = join(RAIZ, rel);
@@ -93,7 +96,7 @@ for (const [rel, contenido] of salidas) {
 }
 if (comprobar) {
   // Sin SVG sueltos en ejemplos/ que la lista no mencione.
-  const esperados = new Set(ejemplos().map(([n]) => n));
+  const esperados = new Set(svgs.map(([n]) => n));
   for (const f of readdirSync(join(RAIZ, 'ejemplos'))) if (f.endsWith('.svg') && !esperados.has(f)) { console.error(`Sobra ejemplos/${f}: no está en datos/ejemplos.json`); mal++; }
   if (mal) process.exit(1);
   console.log(`Al día: ${salidas.length} archivo(s).`);
