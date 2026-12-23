@@ -5,6 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { bundleOf } from "./isolated-cache.js";
 import { hasPhp, startPhpServer } from "./php-server.js";
 
 /**
@@ -47,23 +48,19 @@ export function createCacheTextsEnv(root, P) {
   return env;
 }
 
-function fixtureBundle(baseUrl, P) {
-  const law = (law_name, path) => ({ law_name, [P.urlField]: `${baseUrl}${path}` });
-  return {
-    [P.bundleKey]: [
-      { code: "XA", tld: "xa", name: "A", region: "europe", lawCount: 5, laws: [
-        law("Ley Orgánica Uno", "/law.html"),
-        law("Law Redirect", "/redirect"),
-        law("Law Plain", "/plain.txt"),
-        law("Law Latin1 Ñandú", "/latin1.html"),
-        law("Ley Orgánica Uno", "/law.html"),
-      ] },
-      { code: "XB", tld: "xb", name: "B", region: "europe", lawCount: 4, laws: [
-        law("Law PDF", "/doc.pdf"),
-        law("Law Empty", "/empty.html"),
-        law("Law Forbidden", "/forbidden"),
-        { law_name: "Law Down", [P.urlField]: "http://127.0.0.1:9/nothing" },
-      ] },
+const fixtureBundle = (baseUrl, P) =>
+  bundleOf(P, {
+    xa: [
+      ["Ley Orgánica Uno", `${baseUrl}/law.html`],
+      ["Law Redirect", `${baseUrl}/redirect`],
+      ["Law Plain", `${baseUrl}/plain.txt`],
+      ["Law Latin1 Ñandú", `${baseUrl}/latin1.html`],
+      ["Ley Orgánica Uno", `${baseUrl}/law.html`],
     ],
-  };
-}
+    xb: [
+      ["Law PDF", `${baseUrl}/doc.pdf`],
+      ["Law Empty", `${baseUrl}/empty.html`],
+      ["Law Forbidden", `${baseUrl}/forbidden`],
+      ["Law Down", "http://127.0.0.1:9/nothing"],
+    ],
+  });

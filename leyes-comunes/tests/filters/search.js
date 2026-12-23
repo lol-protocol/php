@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-export function defineFiltersSearchTests({ filters, util, env }) {
+export function defineFiltersSearchTests({ filters, env }) {
   const { tokenize } = filters;
-  const { ids, rows, data, facet } = env;
+  const { ids } = env;
 
   test("tokenize keeps quoted phrases together, drops stray quotes and normalises", () => {
     assert.deepEqual(tokenize('Data "subject  rights" Perú "oops'), ["data", "subject rights", "peru", "oops"]);

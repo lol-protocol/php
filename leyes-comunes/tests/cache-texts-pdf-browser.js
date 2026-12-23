@@ -5,24 +5,18 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isolatedCache } from "./helpers/isolated-cache.js";
 
-/** ctx: what is each module's own (index, php, root, script, skip, live, P). */
-export function defineCacheTextsPdfBrowser({ index, php, root, script, skip, live, P }) {
+/** ctx: what is each module's own (php, skip, live, P). */
+export function defineCacheTextsPdfBrowser({ php, skip, live, P }) {
   const hasPdftotext = spawnSync("pdftotext", ["-v"]).error === undefined;
 
   test("a PDF is converted to text with pdftotext; a broken one is skipped", { skip: skip || (hasPdftotext ? false : "pdftotext is not installed") }, () => {
-    const iso = isolatedCache("laws-pdf-");
-    const isolated = iso.dir;
+    const iso = isolatedCache("laws-pdf-", P, { xp: [["Law PDF real", `${live.server.url}/law.pdf`], ["Law PDF broken", `${live.server.url}/doc.pdf`]] });
     try {
-      const bundle = { [P.bundleKey]: [{ code: "XP", tld: "xp", name: "P", region: "europe", lawCount: 2, laws: [
-        { law_name: "Law PDF real", [P.urlField]: `${live.server.url}/law.pdf` },
-        { law_name: "Law PDF broken", [P.urlField]: `${live.server.url}/doc.pdf` },
-      ] }] };
-      iso.writeIndex(bundle);
       const { stdout, status } = php(["--delay=0", "--timeout=5", "--allow-private-hosts"], { env: iso.env });
       assert.equal(status, 0);
       assert.match(stdout, /\[ok\] xp\/law-pdf-real/);
       assert.match(stdout, /\[skip\] xp\/law-pdf-broken {2}PDF documents are not converted/);
-      const md = readFileSync(join(isolated, "xp", "texts", "law-pdf-real.md"), "utf-8");
+      const md = readFileSync(iso.textPath("xp", "law-pdf-real.md"), "utf-8");
       assert.match(md, /Article 6\. The term of protection is the life of the author plus seventy years after death\./);
       assert.ok(!md.includes("%PDF"), "no raw PDF bytes are stored");
     } finally {
@@ -30,18 +24,14 @@ export function defineCacheTextsPdfBrowser({ index, php, root, script, skip, liv
     }
   });
 
+  // The same search as findBrowser() in leyes-comunes/php/cache-texts/browser.php; with none installed the test is skipped.
   const shells = ["/opt/pw-browsers"].flatMap((root) => (existsSync(root) ? readdirSync(root).filter((name) => name.startsWith("chromium_headless_shell-")).map((name) => join(root, name, "chrome-headless-shell-linux64", "chrome-headless-shell")) : []));
   const browserCandidates = [process.env.CHROMIUM, ...shells, "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/opt/pw-browsers/chromium"].filter(Boolean);
   const hasBrowser = browserCandidates.some((path) => existsSync(path));
 
   test("--browser renders a page that needs JavaScript; without it the page is skipped", { skip: skip || (hasBrowser ? false : "no Chrome/Chromium found") }, () => {
-    const iso = isolatedCache("laws-browser-");
-    const isolated = iso.dir;
+    const iso = isolatedCache("laws-browser-", P, { xj: [["Ley con JS", `${live.server.url}/js.html`]] });
     try {
-      const bundle = { [P.bundleKey]: [{ code: "XJ", tld: "xj", name: "J", region: "europe", lawCount: 1, laws: [
-        { law_name: "Ley con JS", [P.urlField]: `${live.server.url}/js.html` },
-      ] }] };
-      iso.writeIndex(bundle);
       const env = { ...iso.env, CHROMIUM: browserCandidates.find((path) => existsSync(path)) };
       const common = ["--delay=0", "--timeout=10", "--allow-private-hosts"];
 
@@ -50,7 +40,7 @@ export function defineCacheTextsPdfBrowser({ index, php, root, script, skip, liv
 
       const rendered = php([...common, "--browser", "--force"], { env });
       assert.match(rendered.stdout, /\[ok\] xj\/ley-con-js/, rendered.stdout);
-      const md = readFileSync(join(isolated, "xj", "texts", "ley-con-js.md"), "utf-8");
+      const md = readFileSync(iso.textPath("xj", "ley-con-js.md"), "utf-8");
       assert.match(md, /# Articulo 1/);
       assert.match(md, /El plazo de proteccion dura toda la vida del autor y setenta anos mas\./);
       assert.ok(!md.includes("<script"), "no script is stored");
