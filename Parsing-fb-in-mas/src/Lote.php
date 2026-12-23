@@ -16,6 +16,12 @@ final class Lote
         return is_file($ruta) ? file_get_contents($ruta) : false;
     }
 
+    /** El texto sin la marca BOM con la que algunos programas de Windows empiezan los archivos UTF-8. */
+    public static function sinBom(string $texto): string
+    {
+        return str_starts_with($texto, "\xEF\xBB\xBF") ? substr($texto, 3) : $texto;
+    }
+
     /** Si el argumento es una dirección (`https://…`): los programas de `bin/` no descargan nada. */
     public static function esUrl(string $texto): bool
     {

@@ -255,4 +255,17 @@ final class FuncionesDeVistaTest extends TestCase
         self::assertSame('2026-12-23 10:15', cotizacion_de_tasa('2026-12-23 10:15:59.123456'));
         self::assertStringContainsString('de ejemplo', cotizacion_de_tasa(null));
     }
+
+    public function testLasOpcionesMarcanLaElegidaYEscapan(): void
+    {
+        $html = opciones([3 => 'Tres <meses>', 'a"b' => 'B'], '3');
+
+        self::assertSame("<option value=\"3\" selected>Tres &lt;meses&gt;</option>\n<option value=\"a&quot;b\" >B</option>\n", $html);
+        self::assertStringNotContainsString('selected', opciones(['x' => 'X']));
+    }
+
+    public function testLasOpcionesDeClientesLlevanNombreYEmail(): void
+    {
+        self::assertSame([7 => 'Ana (ana@x.com)'], opciones_de_clientes([['id' => '7', 'nombre' => 'Ana', 'email' => 'ana@x.com']]));
+    }
 }

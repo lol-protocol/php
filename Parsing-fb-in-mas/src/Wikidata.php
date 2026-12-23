@@ -19,13 +19,15 @@ final class Wikidata
     private const PARENTESCOS = ['P22' => 'padre', 'P25' => 'madre', 'P26' => 'cónyuge', 'P40' => 'hijo'];
 
     /**
-     * @param callable(Perfil): void $cada
-     * @param ?string $pais identificador del país de ciudadanía (`Q298` es Chile), o null para todos
+     * Primer paso: lee el volcado línea por línea y entrega a `$cada` cada persona fallecida.
+     *
      * `lineas` son todas las líneas del archivo que se leyeron; `leidas`, las que tienen fecha de muerte;
      * `decodificadas`, las que pasaron el prefiltro de texto (humano y, si se pidió, país) y costaron un
      * `json_decode`; `corruptas`, las decodificadas que no eran JSON (se saltan, no detienen la corrida);
      * `aceptadas`, las personas entregadas.
      *
+     * @param callable(Perfil): void $cada
+     * @param ?string $pais identificador del país de ciudadanía (`Q298` es Chile), o null para todos
      * @param ?callable(int, int): void $progreso se llama cada `$cadaLineas` líneas con (líneas leídas, personas aceptadas)
      * @return array{lineas: int, leidas: int, decodificadas: int, corruptas: int, aceptadas: int}
      */

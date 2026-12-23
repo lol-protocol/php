@@ -7,7 +7,7 @@
 
   var lanzar = M.base.lanzar, comprobarSexo = M.base.comprobarSexo, columnasDe = M.tablas.columnasDe;
   var EDADES_MODELO = [0, 1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110];
-  var EDAD_MAXIMA = 110;
+  var EDAD_MAXIMA = EDADES_MODELO[EDADES_MODELO.length - 1];   // 110
   var AMPLITUD = [1, 4].concat(new Array(21).fill(5));
 
   function crear(tabla) {
@@ -84,5 +84,8 @@
     return EDAD_MAXIMA;
   }
 
-  M.modelo = { crear: crear, supervivenciaEn: supervivenciaEn, edadDeSupervivencia: edadDeSupervivencia };
+  M.modelo = {
+    crear: crear, supervivenciaEn: supervivenciaEn, edadDeSupervivencia: edadDeSupervivencia,
+    EDADES: EDADES_MODELO, EDAD_MAXIMA: EDAD_MAXIMA,
+  };
 })(typeof module === 'object' && module.exports ? require('./registro.js') : (globalThis.MortalidadModulos = globalThis.MortalidadModulos || {}));
