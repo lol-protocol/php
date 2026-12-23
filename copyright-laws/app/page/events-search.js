@@ -3,14 +3,8 @@ import { CONFIG } from "../lib/domain.js";
 import { clearFilters, emptyState, removeFilter } from "../lib/filters.js";
 import { debounce } from "../lib/util.js";
 import { $, app } from "../lib/view.js";
+import { readFacetControl } from "./facets.js";
 import { update } from "./update.js";
-
-function onFacetChange(event) {
-  const { name } = event.target;
-  if (!app.state.facets[name]) return;
-  app.state.facets[name] = [...$("facets").querySelectorAll(`input[name="${name}"]:checked`)].map((input) => input.value);
-  update();
-}
 
 function onChipClick(event) {
   const remove = event.target.closest("[data-chip]");
@@ -41,7 +35,10 @@ export function bindSearchEvents() {
     app.state.scope = $("scope").value;
     update();
   });
-  $("facets").addEventListener("change", onFacetChange);
+  $("facets").addEventListener("change", (event) => {
+    readFacetControl(event.target);
+    update();
+  });
   $("chips").addEventListener("click", onChipClick);
   $("clearBtn").addEventListener("click", () => {
     app.state = emptyState(CONFIG);

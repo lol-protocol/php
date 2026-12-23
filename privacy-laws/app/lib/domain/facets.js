@@ -1,5 +1,6 @@
 // The filters offered, and the config the filtering engine takes.
-import { FLAG_ORDER, FRAMEWORK_ORDER, SOURCE_ORDER, byRegionOrder, rank } from "./orders.js";
+import { FRAMEWORK_ORDER } from "./module.js";
+import { FLAG_ORDER, SOURCE_ORDER, byRegionOrder, rank } from "./orders.js";
 import { SEARCH_SCOPES } from "./search.js";
 
 export const FACETS = [
