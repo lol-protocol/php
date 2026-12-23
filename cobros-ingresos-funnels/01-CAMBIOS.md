@@ -255,3 +255,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 🐛 `postgresql://u:c@[::1]/base` y `postgresql://u:c@%2Fvar%2Frun%2Fpostgresql/base` fallaban con «could not translate host
 	name»: `UrlDeLaBase` entrega ahora el host sin corchetes y decodificado.
 
+## Dos errores 500 más (23-dic-2026)
+- 🐛 Una fecha del año 0000 (`?desde=0000-01-01`, o en un formulario) daba 500: PHP la acepta y PostgreSQL no.
+  `Validacion::fechaEsValida()` la rechaza.
+- 🐛 Cargar una boleta o un pago a un cliente anonimizado (entrando con `?cliente_id=`) daba 500 al guardar: el trigger de la
+  base lo rechazaba. Ahora el formulario vuelve con el mensaje, el desplegable no lo ofrece y no cuenta para el aviso de «hay
+  más clientes de los que se muestran».
