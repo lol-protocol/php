@@ -47,7 +47,7 @@ trait Listados
     public function retiros(array $params = []): string
     {
         $repo = new RetiroRepository($this->db());
-        $respuesta = $this->exigirMetodo('GET', 'HEAD', 'POST')
+        $respuesta = $this->exigirMetodoDeFormulario()
             ?? $this->exigirPropietario(ocultar: false)
             ?? $this->paginaSinEnviar(static fn(): string => view('genealogy/cuenta/retiros', ['pedidos' => $repo->todos()]));
         if ($respuesta !== null) {
@@ -64,8 +64,6 @@ trait Listados
         }
 
         log_info('pedido de retiro decidido', ['pedido' => $numero, 'decision' => $decision]);
-        $this->flash("Pedido n.º {$numero}: " . RetiroRepository::DECISIONES[$decision] . '.');
-
-        return $this->redirect(cuenta(3));
+        return $this->redirectConAviso("Pedido n.º {$numero}: " . RetiroRepository::DECISIONES[$decision] . '.', cuenta(3));
     }
 }

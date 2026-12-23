@@ -36,7 +36,7 @@ class RetiroController extends BaseController
      */
     public function pedir(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST');
+        $denegado = $this->exigirMetodoDeFormulario();
         if ($denegado !== null) {
             return $denegado;
         }
@@ -48,11 +48,7 @@ class RetiroController extends BaseController
             return $this->handleNotFound();
         }
 
-        $valores = [
-            'motivo' => $this->postString('motivo'),
-            'detalle' => trim($this->postString('detalle')),
-            'contacto' => trim($this->postString('contacto')),
-        ];
+        $valores = ['motivo' => $this->postString('motivo')] + $this->detalleYContacto();
 
         return $this->responderFormulario(
             'genealogy/retiro/pedir',
@@ -61,9 +57,7 @@ class RetiroController extends BaseController
             self::errores(...),
             descartar: function () use ($tipo, $id): string {
                 log_info('pedido de retiro descartado: campo trampa', ['tipo' => $tipo, 'id' => (int)$id]);
-                $this->flash(Textos::t('retiro.flash.trampa'));
-
-                return $this->redirect(enlace($tipo, $id));
+                return $this->redirectConAviso(Textos::t('retiro.flash.trampa'), enlace($tipo, $id));
             },
             recibir: fn(): string => $this->recibir($repo, $tipo, $id, $valores),
         );
@@ -84,8 +78,6 @@ class RetiroController extends BaseController
         $numero = $repo->crear($tipo, (int)$id, $valores['motivo'], $valores['detalle'], $valores['contacto'], FiltroPedidos::marcas($valores['detalle']));
         // The number and the page only: never who asked nor what they wrote.
         log_info('pedido de retiro recibido', ['pedido' => $numero, 'tipo' => $tipo, 'id' => (int)$id]);
-        $this->flash(Textos::t('retiro.flash.ok', ['numero' => $numero, 'correo' => $valores['contacto']]));
-
-        return $this->redirect(enlace($tipo, $id));
+        return $this->redirectConAviso(Textos::t('retiro.flash.ok', ['numero' => $numero, 'correo' => $valores['contacto']]), enlace($tipo, $id));
     }
 }

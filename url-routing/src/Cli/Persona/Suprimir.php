@@ -60,7 +60,7 @@ final class Suprimir
 
             return 0;
         }
-        echo count($volvieron) . ' ' . (count($volvieron) === 1 ? 'persona suprimida volvió' : 'personas suprimidas volvieron')
+        echo Consola::cuantos(count($volvieron), '%d persona suprimida volvió', '%d personas suprimidas volvieron')
             . ' con la copia de seguridad: ' . implode(', ', $volvieron) . ".\n";
         if (!$a->confirmar) {
             echo "Nada cambió. Para quitarlas otra vez, repetir con --confirmar.\n";

@@ -37,7 +37,7 @@ class SolicitudController extends BaseController
      */
     public function pedir(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST');
+        $denegado = $this->exigirMetodoDeFormulario();
         if ($denegado !== null) {
             return $denegado;
         }
@@ -47,11 +47,7 @@ class SolicitudController extends BaseController
             return $this->handleNotFound();
         }
 
-        $valores = [
-            'derecho' => $this->postString('derecho'),
-            'detalle' => trim($this->postString('detalle')),
-            'contacto' => trim($this->postString('contacto')),
-        ];
+        $valores = ['derecho' => $this->postString('derecho')] + $this->detalleYContacto();
 
         return $this->responderFormulario(
             'genealogy/solicitud/pedir',
@@ -60,9 +56,7 @@ class SolicitudController extends BaseController
             self::errores(...),
             descartar: function () use ($id): string {
                 log_info('solicitud de datos descartada: campo trampa', ['id' => (int)$id]);
-                $this->flash('Recibimos tu solicitud. La revisa una persona.');
-
-                return $this->redirect(enlace('persona', $id));
+                return $this->redirectConAviso('Recibimos tu solicitud. La revisa una persona.', enlace('persona', $id));
             },
             recibir: fn(): string => $this->recibir($id, $valores),
         );
@@ -83,8 +77,6 @@ class SolicitudController extends BaseController
         $numero = $repo->crear((int)$id, $valores['derecho'], $valores['detalle'], $valores['contacto']);
         // The number and the persona only: never who asked nor what they wrote.
         log_info('solicitud de datos recibida', ['solicitud' => $numero, 'id' => (int)$id]);
-        $this->flash("Recibimos tu solicitud n.º {$numero}. La revisa una persona y te escribe a {$valores['contacto']}; antes de entregar o cambiar nada te pedirá un dato para comprobar que eres quien dice.");
-
-        return $this->redirect(enlace('persona', $id));
+        return $this->redirectConAviso("Recibimos tu solicitud n.º {$numero}. La revisa una persona y te escribe a {$valores['contacto']}; antes de entregar o cambiar nada te pedirá un dato para comprobar que eres quien dice.", enlace('persona', $id));
     }
 }

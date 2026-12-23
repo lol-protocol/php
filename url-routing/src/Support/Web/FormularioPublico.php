@@ -28,4 +28,16 @@ final class FormularioPublico
     {
         return strlen($contacto) > self::MAX_CONTACTO || filter_var($contacto, FILTER_VALIDATE_EMAIL) === false;
     }
+
+    /**
+     * Los errores del texto libre y del correo, con la frase de cada formulario.
+     *
+     * @param array{detalle: string, contacto: string, ...} $valores
+     * @return array<string, string> campo => mensaje
+     */
+    public static function errores(array $valores, string $siElDetalle, string $siElContacto): array
+    {
+        return (self::detalleInvalido($valores['detalle']) ? ['detalle' => $siElDetalle] : [])
+            + (self::contactoInvalido($valores['contacto']) ? ['contacto' => $siElContacto] : []);
+    }
 }

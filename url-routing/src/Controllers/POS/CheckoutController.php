@@ -42,12 +42,10 @@ class CheckoutController extends BaseController
         );
 
         if ($lineas === []) {
-            $this->flash('Tu carrito está vacío.');
-            return $this->redirect('/c/');
+            return $this->redirectConAviso('Tu carrito está vacío.', '/c/');
         }
         if (count($totales) > 1) {
-            $this->flash('Tu carrito tiene productos en distintas monedas: paga cada moneda por separado.');
-            return $this->redirect('/c/');
+            return $this->redirectConAviso('Tu carrito tiene productos en distintas monedas: paga cada moneda por separado.', '/c/');
         }
 
         return [$lineas, (string)array_key_first($totales), (int)reset($totales)];

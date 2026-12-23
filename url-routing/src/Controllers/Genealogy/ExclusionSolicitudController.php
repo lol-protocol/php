@@ -45,7 +45,7 @@ class ExclusionSolicitudController extends BaseController
      */
     public function pedir(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST');
+        $denegado = $this->exigirMetodoDeFormulario();
         if ($denegado !== null) {
             return $denegado;
         }

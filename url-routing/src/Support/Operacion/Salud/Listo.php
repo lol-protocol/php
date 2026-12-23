@@ -31,29 +31,17 @@ trait Listo
         try {
             $db->fetchOne('SELECT 1 AS ok');
         } catch (\Throwable $e) {
-            return [
-                'status' => 503,
-                'body' => ['status' => 'error', 'db' => 'down', 'migrations' => 'unknown'],
-                'detail' => 'database: ' . $e->getMessage(),
-            ];
+            return self::noListo('down', 'unknown', 'database: ' . $e->getMessage());
         }
 
         try {
             $pending = $migrator->pending();
         } catch (\Throwable $e) {
-            return [
-                'status' => 503,
-                'body' => ['status' => 'error', 'db' => 'ok', 'migrations' => 'unknown'],
-                'detail' => 'migrations: ' . $e->getMessage(),
-            ];
+            return self::noListo('ok', 'unknown', 'migrations: ' . $e->getMessage());
         }
 
         if ($pending !== []) {
-            return [
-                'status' => 503,
-                'body' => ['status' => 'error', 'db' => 'ok', 'migrations' => 'pending'],
-                'detail' => 'migrations pending: ' . implode(', ', $pending),
-            ];
+            return self::noListo('ok', 'pending', 'migrations pending: ' . implode(', ', $pending));
         }
 
         return [
@@ -61,6 +49,12 @@ trait Listo
             'body' => ['status' => 'ok', 'db' => 'ok', 'migrations' => 'applied'],
             'detail' => null,
         ];
+    }
+
+    /** @return array{status: int, body: array{status: string, db: string, migrations: string}, detail: string} */
+    private static function noListo(string $db, string $migrations, string $detail): array
+    {
+        return ['status' => 503, 'body' => ['status' => 'error', 'db' => $db, 'migrations' => $migrations], 'detail' => $detail];
     }
 
     public static function handleReady(Database $db, Migrator $migrator, Logger $logger): void
