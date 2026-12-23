@@ -86,3 +86,10 @@ $pruebas['prototipo --comprobar falla si el HTML guardado no está al día'] = f
 };
 
 // Generador, sobre una copia.
+
+$pruebas['la paleta rechaza un color con salto de línea al final'] = function (): void {
+    $paleta = leerJson(RAIZ . '/datos/estaticos/paleta.json');
+    $paleta['categorias'][0]['claro'] .= "\n";
+    $errores = erroresDeEstructuraDePaleta($paleta, categoriasPorCodigo($paleta));
+    verdadero(count(array_filter($errores, static fn (string $e): bool => str_contains($e, 'no es #rrggbb'))) === 1, implode(' | ', $errores));
+};
