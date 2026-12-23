@@ -7,12 +7,27 @@ from generar_constantes import IDIOMAS
 from generar_vectores_casos import CASOS_DE_ERROR, FECHAS_NUMEROLOGICAS, INSTANTES, INSTANTES_LUNARES, MUESTRA_DE_CUALIDADES, _claves_de_arboles, _consultas_por_nombre, _dias_del_anio_bisiesto
 
 
+def _signos_de(datos, tipo):
+    """Los signos de un tipo («occidental» o «chino») en el orden de los datos."""
+    return [s for s in datos["signos"] if s["tipo"] == tipo]
+
+
+def _compacto(valor):
+    """El JSON de un valor en una línea, sin espacios y con los caracteres tal cual."""
+    return json.dumps(valor, ensure_ascii=False, separators=(",", ":"))
+
+
 def vectores_de(datos):
     """datos/vectores.json: las respuestas de zodiaco.py a un conjunto fijo de entradas.
 
     Es la referencia que comparten todos los ports (php/ hoy): cada uno los lee y comprueba que da lo
     mismo. Lo genera esta función con zodiaco.py, así que Python manda y --comprobar avisa si cambia.
     """
+    return _formatear(_armar_cuerpo(datos))
+
+
+def _armar_cuerpo(datos):
+    """Los vectores como un dict, antes de darles forma de texto."""
     dias = _dias_del_anio_bisiesto()
     ids = lambda signos: None if signos is None else [s["id"] for s in signos]
     cuerpo = {
@@ -35,19 +50,19 @@ def vectores_de(datos):
             for sistema in zodiaco.SISTEMAS
         },
         "regentes_de_decanatos": {
-            s["id"]: zodiaco.regentes_de_decanatos(s["id"], datos) for s in datos["signos"] if s["tipo"] == "occidental"
+            s["id"]: zodiaco.regentes_de_decanatos(s["id"], datos) for s in _signos_de(datos, "occidental")
         },
         "tramos_de_decanatos": {
-            sistema: {s["id"]: zodiaco.tramos_de_decanatos(s, sistema) for s in datos["signos"] if s["tipo"] == "occidental"}
+            sistema: {s["id"]: zodiaco.tramos_de_decanatos(s, sistema) for s in _signos_de(datos, "occidental")}
             for sistema in zodiaco.SISTEMAS
         },
         "anios_del_animal": {
-            s["id"]: zodiaco.anios_del_animal(s["id"], 1900, 2099, datos) for s in datos["signos"] if s["tipo"] == "chino"
+            s["id"]: zodiaco.anios_del_animal(s["id"], 1900, 2099, datos) for s in _signos_de(datos, "chino")
         },
         "revision": {c: datos["revision"][c] for c in IDIOMAS},
         "espiritu_de_fecha": [],
         "tramos_de_espiritus": {
-            s["id"]: zodiaco.tramos_de_espiritus(s["id"], datos=datos) for s in datos["signos"] if s["tipo"] == "occidental"
+            s["id"]: zodiaco.tramos_de_espiritus(s["id"], datos=datos) for s in _signos_de(datos, "occidental")
         },
         "cualidades_de": {
             codigo: [[t, n, zodiaco.cualidades_de(t, n, codigo)]
@@ -105,11 +120,16 @@ def vectores_de(datos):
     for codigo in IDIOMAS:
         cuerpo["nombre_del_anio"][codigo] = [zodiaco.nombre_del_anio(a, codigo, datos) for a in range(2020, 2036)]
     for tipo in ("occidental", "chino"):
-        del_tipo = [s["id"] for s in datos["signos"] if s["tipo"] == tipo]
+        del_tipo = [s["id"] for s in _signos_de(datos, tipo)]
         for a in del_tipo:
             for b in del_tipo:
                 c = zodiaco.compatibilidad(a, b, datos)
                 cuerpo["compatibilidad"].append([a, b, c["relaciones"], c["afinidad"]])
+    return cuerpo
+
+
+def _formatear(cuerpo):
+    """El texto de datos/vectores.json: una línea por entrada de primer nivel y cada vector en una línea."""
     # Una línea por entrada de primer nivel y cada vector en una línea: se lee y el diff es corto.
     lineas = []
     for clave, valor in cuerpo.items():
@@ -117,15 +137,15 @@ def vectores_de(datos):
             sub = []
             for k, v in valor.items():
                 if isinstance(v, list) and len(v) > 40:  # una línea por entrada, como las listas de primer nivel
-                    v = "[\n" + ",\n".join("      " + json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in v) + "\n    ]"
+                    v = "[\n" + ",\n".join("      " + _compacto(x) for x in v) + "\n    ]"
                 else:
-                    v = json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+                    v = _compacto(v)
                 sub.append(f"    {json.dumps(k, ensure_ascii=False)}: {v}")
             texto = "{\n" + ",\n".join(sub) + "\n  }"
         elif isinstance(valor, list):
-            texto = "[\n" + ",\n".join("    " + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for v in valor) + "\n  ]"
+            texto = "[\n" + ",\n".join("    " + _compacto(v) for v in valor) + "\n  ]"
         else:
-            texto = json.dumps(valor, ensure_ascii=False, separators=(",", ":"))
+            texto = _compacto(valor)
         lineas.append(f"  {json.dumps(clave)}: {texto}")
     return "{\n" + ",\n".join(lineas) + "\n}\n"
 
