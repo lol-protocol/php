@@ -296,3 +296,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	escrituras. La nota se vuelve a leer dentro de la transacción: si el cliente se anonimizó mientras el formulario se enviaba, la
 	auditoría no lleva su nombre.
 - 🧪 Dos devoluciones simultáneas de la misma nota se auditan una sola vez (`ConcurrenciaTest`), y la operación tiene sus pruebas.
+
+
+## ClienteRepository cede la corrección del rango de edad (23-dic-2026)
+- ♻️ `ClienteRepository` (153 → 129): la corrección a mano del rango de edad (`corregirRango()`, un UPDATE con el candado de la fila) pasa a
+	`RangoDeEdadDeCliente::corregir()` (43). `ClienteRepository` conserva leer, buscar y el alta, y sigue delegando en
+	`SelectoresDeCliente` para los desplegables. Misma consulta y mismas respuestas; cambian `CorreccionDeRango` y su prueba.

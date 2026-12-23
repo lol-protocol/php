@@ -718,6 +718,7 @@ src/
                       ListadoDeNotas (el listado de notas de crédito por estado y su CSV, de la misma consulta),
                       ListadoDePagos (el listado de pagos por período y cliente y su CSV, de la misma consulta),
                       SelectoresDeCliente (los clientes e idiomas de los desplegables de alta, que ClienteRepository expone),
+                      RangoDeEdadDeCliente (la corrección a mano del rango de edad de un cliente),
                       CobranzaRepository (esa cartera por cliente, con los totales y los alcances y órdenes que se piden),
                       ListadoDeCobranza (el listado de esa cartera por cliente y su CSV, de la misma consulta),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento; el atraso
