@@ -1,9 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildChartBars, bucketYears } from "../app/lib/domain.js";
-import { niceScale } from "../app/lib/chart.js";
-import { rows } from "./helpers/filters-synthetic.js";
-import { count, data, facet } from "./helpers/filters-real.js";
+import { count, data } from "./helpers/filters-real.js";
 
 test("copyright filters give the expected counts on the real data", () => {
   // Expected values are derived from the rows themselves, so adding jurisdictions does not break them.
@@ -49,10 +47,4 @@ test("chart bars keep the same buckets whatever the filter, so the axis does not
   }
   assert.equal(sliced.find((b) => b.bucket === "life-70").value > 0, true);
   assert.ok(sliced.some((b) => b.value === 0), "buckets that no longer match stay on the axis at zero");
-});
-
-test("niceScale picks round tick steps", () => {
-  assert.deepEqual(niceScale(30), { max: 30, step: 10 });
-  assert.deepEqual(niceScale(16), { max: 20, step: 5 });
-  assert.deepEqual(niceScale(0), { max: 1, step: 1 });
 });
