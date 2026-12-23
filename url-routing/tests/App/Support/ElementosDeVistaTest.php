@@ -60,4 +60,15 @@ final class ElementosDeVistaTest extends TestCase
         $this->assertSame('<p class="vacio">Nada &lt;aquí&gt;.</p>', trim($vacia));
         $this->assertStringContainsString('<thead><tr><th>Qué</th></tr></thead>', $sinFrase, 'with nothing to say, the empty table');
     }
+
+    public function testOnlyAColorWithAValidCodeHasASwatch(): void
+    {
+        [$color, $talla, $sinCodigo, $malo] = $this->evaluar("array_map('muestra_de_color', [
+            ['tipo' => 'color', 'valor' => '#1F2A44'], ['tipo' => 'talla', 'valor' => '#1F2A44'], ['tipo' => 'color', 'valor' => null],
+            ['tipo' => 'color', 'valor' => 'red;background:url(x)'],
+        ])");
+
+        $this->assertSame('<span class="muestra" style="background: #1F2A44"></span> ', $color);
+        $this->assertSame(['', '', ''], [$talla, $sinCodigo, $malo]);
+    }
 }
