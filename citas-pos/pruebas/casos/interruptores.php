@@ -114,6 +114,15 @@ $pruebas['render: --interruptores= o --destino= sin carpeta se rechazan con el u
     }
 };
 
+$pruebas['render rechaza un argumento desconocido en vez de escribir las piezas'] = function (): void {
+    $dir = proyecto();
+    borrar($dir . '/generado/piezas');
+    [$codigo, $texto] = correr($dir . '/bin/render.php', ['--comprobr']);
+    igual(2, $codigo);
+    verdadero(str_contains($texto, 'ERROR  Argumento desconocido o inválido: --comprobr'), $texto);
+    verdadero(!is_dir($dir . '/generado/piezas'), 'escribió las piezas aunque el argumento no valía');
+};
+
 $pruebas['render --interruptores: un interruptor que no se puede leer corta antes de escribir'] = function (): void {
     $out = temporal() . '/generado/piezas';
     [$codigo, $texto] = correr(RAIZ . '/bin/render.php', ['--interruptores=/no/existe', '--destino=' . $out]);

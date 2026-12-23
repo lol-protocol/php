@@ -33,7 +33,7 @@ function leerArgumentos(array $argv): array
         } elseif (($valor = valorDeOpcion($argumento, 'python')) !== null && $valor !== '') {
             $opciones['python'] = $valor;
         } else {
-            throw new InvalidArgumentException("Argumento desconocido o inválido: $argumento");
+            throw argumentoDesconocido($argumento);
         }
     }
     return $opciones;
