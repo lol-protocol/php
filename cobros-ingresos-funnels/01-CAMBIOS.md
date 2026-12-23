@@ -224,3 +224,11 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	compartida, así que las 42 llamadas no cambian; la conexión, la zona horaria y el reintento de la persistente siguen en `Database`.
 	Prueba nueva `TransaccionTest` (7 casos): quién abre y cierra la transacción, el relanzado de la misma excepción, el anidado con
 	`SAVEPOINT` (se libera al terminar bien y al fallar) y el nombre de cada savepoint.
+
+## Vigesimoprimera pasada (23-dic-2026): archivos de más de 100 líneas
+- ♻️ `CobranzaRepository` (151 → 99): el listado por cliente, su exportación y la consulta que comparten (`listado`, `exportar`,
+	`consultaDelListado`, `porClienteSql`) pasan a `ListadoDeCobranza` (102), como ya hicieron los de boletas, notas y pagos.
+	`CobranzaRepository` conserva `listado()` y `exportar()`, delegando, y se queda con `ALCANCES`, `ORDENES`, `resumen()` y la
+	función obsoleta `opcionPedida()`. Mismas consultas.
+	Dos pruebas nuevas en `CobranzaRepositoryTest`: el desempate por cliente cuando dos clientes empatan, y que la página pedida llegue a la
+	consulta (y que `exportar()` traiga todas las filas, no solo una página).
