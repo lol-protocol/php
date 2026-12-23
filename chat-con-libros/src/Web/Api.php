@@ -101,7 +101,7 @@ final class Api
             return self::error(404, self::idiomaDe($datos['pregunta'] ?? null)->mensaje('error.libro'));
         }
         $pregunta = $datos['pregunta'] ?? null;
-        if (!is_string($pregunta) || trim($pregunta) === '') {
+        if (!is_string($pregunta) || preg_match('/[^\s\0]/u', $pregunta) !== 1) {
             return self::error(400, Idioma::predeterminado()->mensaje('vacia'));
         }
         if (mb_strlen($pregunta) > self::MAX_PREGUNTA) {

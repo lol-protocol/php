@@ -70,6 +70,8 @@ comprobar('Gutenberg: en español («CAPÍTULO PRIMERO») y con «Language: Span
 $gutDe = "Title: Eine Geschichte\nAuthor: Hans Müller\nLanguage: German\n\n*** START OF THE PROJECT GUTENBERG EBOOK EINE GESCHICHTE ***\n\nKapitel 1\n\nDer alte Uhrmacher öffnete seinen Laden jeden Morgen.\n\nKapitel 2\n\nEin Brief kam aus dem Hafen.\n\nKapitel 3\n\nEr nahm den Zug.\n\n*** END OF THE PROJECT GUTENBERG EBOOK EINE GESCHICHTE ***\n";
 comprobar('Gutenberg: en alemán («Kapitel 1»)', Gutenberg::convertir($gutDe)['capitulos'] === 3);
 comprobar('Gutenberg: un archivo en Windows-1252 se lee bien', str_contains(Gutenberg::convertir(mb_convert_encoding($gutEs, 'Windows-1252', 'UTF-8'))['texto'], 'Ana Pérez'));
+$titulado = Gutenberg::convertir("Title: The Life\n       of Robinson\n\nAuthor: Daniel\n    Release date: 1999\nLanguage: English, Spanish\n\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\nHi.\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n")['texto'];
+comprobar('Gutenberg: un título de varias líneas queda entero, y de varios idiomas vale el primero', str_starts_with($titulado, "Title: The Life of Robinson\nAuthor: Daniel\nLanguage: en\n"), $titulado);
 $sinMarcas = Gutenberg::convertir("Una línea suelta.\n\nOtra línea.\n");
 comprobar('Gutenberg: sin las marcas de Gutenberg avisa y deja el texto; sin capítulos, avisa', count($sinMarcas['avisos']) >= 1 && $sinMarcas['capitulos'] === 0 && str_contains($sinMarcas['texto'], 'Otra línea.'));
 comprobar('Gutenberg: una línea del cuerpo que parece un encabezado se avisa', count(Gutenberg::convertir("Title: T\n\n*** START OF THE PROJECT GUTENBERG EBOOK T ***\n\nCapítulo 1\n\nHola.\n\n# esto parece un título\n\nAdiós.\n\n*** END OF THE PROJECT GUTENBERG EBOOK T ***\n")['avisos']) >= 1);

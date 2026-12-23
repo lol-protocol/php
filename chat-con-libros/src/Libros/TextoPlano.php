@@ -22,6 +22,7 @@ final class TextoPlano
             $texto = substr($texto, 3);
         }
 
+        $texto = self::sinFurigana($texto);
         $etiquetas = self::etiquetasDeTodosLosIdiomas();
         $titulo = '';
         $autor = '';
@@ -58,6 +59,20 @@ final class TextoPlano
         self::cerrarParrafo($parrafo, $pasajes, $capitulo);
 
         return Libro::armar($titulo, $autor, $pasajes, $codigo);
+    }
+
+    /**
+     * Quita las marcas de Aozora Bunko, de donde salen casi todos los libros libres en japonés: la lectura de los ideogramas
+     * («漢字《かんじ》», «｜山田《やまだ》») y las notas de composición («［＃７字下げ］»), que partirían las palabras. Solo si lo
+     * que va entre 《》 es kana y sigue a un ideograma, o si ｜ marca dónde empieza: en chino 《》 encierra títulos.
+     */
+    private static function sinFurigana(string $texto): string
+    {
+        return (string) preg_replace(
+            ['/［＃[^］\n]*］/u', '/｜([^《》｜\n]+)《[^》\n]+》/u', '/(?<=\p{Han})《[ぁ-ゟァ-ヿ]+》/u'],
+            ['', '$1', ''],
+            $texto,
+        );
     }
 
     /**

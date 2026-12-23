@@ -58,6 +58,26 @@ comprobar('XhtmlAPasajes: el encabezado abre capítulo y cada párrafo es un pas
 $unidos = XhtmlAPasajes::unirCortos([['capitulo' => 'A', 'texto' => 'Uno.'], ['capitulo' => 'A', 'texto' => 'Dos.'], ['capitulo' => 'B', 'texto' => 'Tres.']]);
 comprobar('XhtmlAPasajes: los pasajes cortos de un capítulo se unen, y no con los de otro', count($unidos) === 2 && $unidos[0]['texto'] === 'Uno. Dos.');
 
+$delXhtml = static fn (string $cuerpo, ?string $tituloToc = null): array => array_map(
+    static fn (array $p): string => $p['capitulo'] . '|' . $p['texto'],
+    XhtmlAPasajes::pasajes('<html><body>' . $cuerpo . '</body></html>', $tituloToc),
+);
+comprobar('XhtmlAPasajes: la lectura de un ideograma (ruby) no parte la palabra', $delXhtml('<p><ruby>漢字<rp>(</rp><rt>かんじ</rt><rp>)</rp></ruby>を読む。</p>') === ['|漢字を読む。']);
+comprobar('XhtmlAPasajes: la llamada de una nota y el número de página no se pegan a la palabra', $delXhtml('<p>uno<a epub:type="noteref" href="#n">1</a> dos<sup><a href="#n">12</a></sup> tres<a href="#n"><sup>*</sup></a> cuatro<a href="#n">[4]</a> cin<span epub:type="pagebreak">9</span>co</p>') === ['|uno dos tres cuatro cinco']);
+comprobar('XhtmlAPasajes: un superíndice y un enlace que no son llamadas se quedan', $delXhtml('<p>10 m<sup>2</sup> en <a href="#x">1999</a></p>') === ['|10 m2 en 1999']);
+comprobar('XhtmlAPasajes: <center>, <a> o <span> que envuelven bloques no juntan párrafos ni pierden el capítulo',
+    $delXhtml('<center><h2>Dos</h2><p>Uno.</p><p>Otro.</p></center>') === ['Dos|Uno.', 'Dos|Otro.'] && $delXhtml('<a id="x"><h2>Dos</h2></a><span><p>Uno.</p></span>') === ['Dos|Uno.']);
+comprobar('XhtmlAPasajes: un encabezado que es solo una imagen no hace perder el título de la tabla de contenido', $delXhtml('<h1><img src="a.png"/></h1><h2>Capítulo 1</h2><p>Uno.</p>', 'Capítulo 1: El relojero') === ['Capítulo 1: El relojero|Uno.']);
+comprobar('XhtmlAPasajes: el encabezado y la licencia de Project Gutenberg no son texto del libro', $delXhtml('<section class="pg-boilerplate pgheader"><h2>The eBook</h2><p>License</p></section><h2>I</h2><p>Uno.</p>') === ['I|Uno.']);
+comprobar('XhtmlAPasajes: la llamada de una nota se reconoce por su enlace', $delXhtml('<p>uno<a href="n.html#linknote-42">42</a></p>') === ['|uno']);
+comprobar('XhtmlAPasajes: un h5 «I» abre capítulo (y no es parte de «PRIMERA PARTE»), y otro h5 es texto', $delXhtml('<h2>PRIMERA PARTE</h2><h5>I</h5><p>Uno.</p><h5>Nota</h5>', 'PRIMERA PARTE') === ['I|Uno.', 'I|Nota']
+    && $delXhtml('<h5>I</h5><p>Uno.</p>', 'PRIMERA PARTE') === ['I|Uno.']);
+comprobar('XhtmlAPasajes: un título de capítulo de 200 caracteres también abre capítulo', $delXhtml('<h2>' . str_repeat('Título ', 28) . '</h2><p>Uno.</p>') === [trim(str_repeat('Título ', 28)) . '|Uno.']);
+comprobar('XhtmlAPasajes: una línea del índice impreso no es un pasaje; un párrafo con un enlace, sí', $delXhtml('<ul><li><a href="#c1">I. La carta</a></li></ul><p>Ve a <a href="#c1">la carta</a>.</p><p><a href="https://ejemplo.org">ejemplo</a></p>') === ['|Ve a la carta.', '|ejemplo']);
+comprobar('XhtmlAPasajes: sin guiones opcionales ni lo oculto', $delXhtml('<p hidden="hidden">no</p><p>caza&shy;dor</p>') === ['|cazador']);
+comprobar('TextoPlano: sin la furigana ni las notas de Aozora Bunko, y los títulos chinos entre 《》 se quedan',
+    array_column(TextoPlano::leer("漢字《かんじ》を、｜山田《やまだ》さん［＃７字下げ］が。\n\n他读《红楼梦》。")->pasajes, 'texto') === ['漢字を、山田さんが。', '他读《红楼梦》。']);
+
 // Búsqueda y conversación: PreparadorDeTerminos, BuscadorDePasajes, RespuestasDeReglas
 $libroDePrueba = TextoPlano::leer("Título: Prueba\nAutor: Ana\n\n# Uno\n\nEl relojero abrió la tienda.\n\n# Dos\n\nLa carta llegó por la noche.");
 $preparado = PreparadorDeTerminos::preparar($libroDePrueba, $libroDePrueba->pasajes, $es, \ChatLibros\Busqueda\AjustesDeBusqueda::paraLibro($libroDePrueba), null);
@@ -101,17 +121,19 @@ if (\ChatLibros\Libros\Epub::disponible()) {
     $zip = new \ZipArchive();
     $zip->open($archivoZip, \ZipArchive::CREATE);
     $zip->addFromString('OEBPS/nav.xhtml', '<html xmlns:epub="http://www.idpf.org/2007/ops"><body><nav><ol><li><a href="uno.xhtml#a">Capítulo uno</a></li></ol></nav></body></html>');
+    $zip->addFromString('OEBPS/toc.ncx', '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/"><navMap><navPoint><navLabel><text>Uno</text></navLabel><content src="uno.xhtml"/></navPoint></navMap></ncx>');
     $zip->addFromString('OEBPS/uno.xhtml', '<html><body><p>Hola.</p></body></html>');
     $zip->close();
     $abierto = new \ZipArchive();
     $abierto->open($archivoZip, \ZipArchive::RDONLY);
     $contenedor = new \ChatLibros\Libros\ZipDeEpub($abierto);
-    comprobar('ZipDeEpub: cuenta y lee las entradas por nombre, y lo que no existe es null', $contenedor->cantidad() === 2 && str_contains((string) $contenedor->entrada('OEBPS/uno.xhtml'), 'Hola') && $contenedor->entrada('no-esta') === null);
+    comprobar('ZipDeEpub: cuenta y lee las entradas por nombre, y lo que no existe es null', $contenedor->cantidad() === 3 && str_contains((string) $contenedor->entrada('OEBPS/uno.xhtml'), 'Hola') && $contenedor->entrada('no-esta') === null);
     comprobar('ZipDeEpub: las rutas no se salen del zip', \ChatLibros\Libros\ZipDeEpub::resolver('OEBPS', '../../x') === null && \ChatLibros\Libros\ZipDeEpub::resolver('OEBPS', 'uno.xhtml#a') === 'OEBPS/uno.xhtml'
         && \ChatLibros\Libros\ZipDeEpub::carpetaDe('OEBPS/uno.xhtml') === 'OEBPS' && \ChatLibros\Libros\ZipDeEpub::carpetaDe('uno.xhtml') === '');
     $manifiestoMini = ['nav' => ['ruta' => 'OEBPS/nav.xhtml', 'tipo' => 'application/xhtml+xml', 'propiedades' => ' nav ']];
     $opfMini = new \DOMXPath(new \DOMDocument());
     comprobar('TablaDeContenido: el título de cada archivo sale de la tabla de contenido (EPUB 3)', \ChatLibros\Libros\TablaDeContenido::leer($contenedor, $opfMini, $manifiestoMini) === ['OEBPS/uno.xhtml' => 'Capítulo uno']);
+    comprobar('TablaDeContenido: la NCX se encuentra por su tipo si el spine no dice cuál es', \ChatLibros\Libros\TablaDeContenido::leer($contenedor, $opfMini, ['x' => ['ruta' => 'OEBPS/toc.ncx', 'tipo' => 'application/x-dtbncx+xml', 'propiedades' => '  ']]) === ['OEBPS/uno.xhtml' => 'Uno']);
     $abierto->close();
 }
 

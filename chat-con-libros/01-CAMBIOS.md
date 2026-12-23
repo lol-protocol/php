@@ -124,3 +124,12 @@
 ## Una sola forma de buscar
 - ✅ `BuscadorDePasajes` y `AjustesDeBusqueda` (PHP y Java) · fuera la búsqueda ordenada solo por coseno, que la aplicación nunca activaba, y su interruptor `bm25`. BM25 ordena y el coseno decide si se cita o se calla, como hasta ahora. `Indice::buscar` se queda: con él se calculan los vectores.
 - ✅ `pruebas/secciones/17-cobertura.php` y `PruebasNucleo.java` · adaptadas: ya no hay que pedir BM25. Las de `15-modulos.php`, que pasaban por la búsqueda vieja, prueban ahora la que usa la aplicación.
+
+## EPUB probados con libros reales
+Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en el repo.
+- ✅ `src/Libros/XhtmlAPasajes.php` · la licencia de Project Gutenberg ya no se cita como texto del libro, ni su índice impreso; las llamadas de nota, los números de página y la furigana no se pegan a las palabras; un título de más de 120 caracteres ya no deja su texto en el capítulo anterior (pasaba en el *Quijote*); «I» en un `h4`–`h6` abre capítulo; `<center>`, `<a>` o `<span>` con párrafos dentro no los juntan.
+- ✅ `src/Libros/Epub.php` · si cada parte reinicia sus capítulos, se numeran («I · 2») en vez de fundirse: *War and Peace* pasa de 42 a 366.
+- ✅ `src/Libros/TablaDeContenido.php` · la NCX se encuentra por su tipo si el spine no dice cuál es.
+- ✅ `src/Libros/Gutenberg.php` · un título de varias líneas queda entero, y con varios idiomas vale el primero.
+- ✅ `src/Libros/TextoPlano.php` y su port · sin la furigana ni las notas de Aozora Bunko.
+- ✅ `src/Web/Api.php` · una pregunta que es solo el espacio ancho japonés cuenta como vacía.

@@ -15,6 +15,11 @@ final class TextoPlano {
     private static final Pattern METADATO = Pattern.compile("^([^:：]{1,30}?)\\s*[:：]\\s*(.*)\\z", Pattern.UNICODE_CHARACTER_CLASS | Pattern.DOTALL);
     private static final Pattern CARACTER_DESPUES_DE_CAPITULO = Pattern.compile("^[\\s\\d:：]$", Pattern.UNICODE_CHARACTER_CLASS);
 
+    /** Las marcas de Aozora Bunko (ver TextoPlano::sinFurigana). */
+    private static final Pattern NOTA_DE_AOZORA = Pattern.compile("［＃[^］\\n]*］");
+    private static final Pattern FURIGANA_MARCADA = Pattern.compile("｜([^《》｜\\n]+)《[^》\\n]+》");
+    private static final Pattern FURIGANA = Pattern.compile("(?<=\\p{IsHan})《[ぁ-ゟァ-ヿ]+》");
+
     private TextoPlano() {
     }
 
@@ -51,6 +56,7 @@ final class TextoPlano {
             texto = texto.substring(1);
         }
 
+        texto = sinFurigana(texto);
         Etiquetas et = etiquetas();
         String titulo = "";
         String autor = "";
@@ -110,6 +116,12 @@ final class TextoPlano {
                 autor.isEmpty() ? idioma.mensaje("sin-autor") : autor,
                 pasajes,
                 idioma.codigo());
+    }
+
+    /** Port de TextoPlano::sinFurigana: sin la lectura de los ideogramas ni las notas de composición. */
+    private static String sinFurigana(String texto) {
+        String sinNotas = NOTA_DE_AOZORA.matcher(texto).replaceAll("");
+        return FURIGANA.matcher(FURIGANA_MARCADA.matcher(sinNotas).replaceAll("$1")).replaceAll("");
     }
 
     private static boolean esMetadato(String etiqueta, Etiquetas et) {
