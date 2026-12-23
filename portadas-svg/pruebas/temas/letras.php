@@ -18,4 +18,10 @@ return [
         igual('ab1', Letras::sinRepetir(['a', 'b', 'a', '1', 'b']));
         igual('', Letras::sinRepetir([]));
     },
+    'Letras::acortar deja el texto que cabe y corta con «…» el que no, contando los puntos' => function (): void {
+        igual('Corto', Letras::acortar('Corto', 5));
+        igual('Cort…', Letras::acortar('Cortado', 5));
+        igual('Un…', Letras::acortar('Un título', 4));
+        igual('ñandú…', Letras::acortar('ñandú largo', 6));
+    },
 ];

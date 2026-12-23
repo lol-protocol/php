@@ -17,12 +17,20 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Nucleo\Argumentos;
 use App\Nucleo\Migrador;
+
+$opciones = Argumentos::oSalir(<<<'TEXTO'
+Uso:
+  php bin/migrar.php              aplica las migraciones pendientes
+  php bin/migrar.php --baseline   la primera vez, en una base creada con el viejo database/schema.sql
+  php bin/migrar.php --ayuda
+TEXTO, ['--baseline']);
 
 try {
     $migrador = new Migrador();
 
-    if (in_array('--baseline', $_SERVER['argv'] ?? [], true)) {
+    if (isset($opciones['--baseline'])) {
         $migrador->marcarComoAplicada(Migrador::INICIAL);
         echo 'Marcada como aplicada (sin ejecutarla): ' . Migrador::INICIAL . "\n";
     }

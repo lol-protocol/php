@@ -41,6 +41,7 @@ declare(strict_types=1);
  * check or a restoration failed (what failed goes to stderr, and the other sites are still copied), 2 usage error.
  */
 
+use App\Cli\Consola;
 use App\Cli\Respaldo\Argumentos;
 use App\Cli\Respaldo\Hacer;
 use App\Cli\Respaldo\Verificar;
@@ -51,11 +52,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 Config::load();
 
-$argumentos = Argumentos::leer($argv);
-if (is_string($argumentos)) {
-    fwrite(STDERR, $argumentos);
-    exit(2);
-}
+$argumentos = Consola::oUso(Argumentos::leer($argv));
 
 exit(match (true) {
     $argumentos->verificar !== '' => Verificar::ejecutar($argumentos),

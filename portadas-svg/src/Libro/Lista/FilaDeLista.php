@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Libro\Lista;
 
 use PortadasSvg\Apoyo\Numeros;
+use PortadasSvg\Texto\Letras;
 
 /**
  * Una fila de la lista de libros: sus celdas pasadas a los datos que espera `Libro::desdeArray` (con el formato, los
@@ -71,7 +72,7 @@ final class FilaDeLista
         $posicion = array_search('titulo', $encabezados, true);
         $titulo = $posicion === false ? '' : trim((string) ($celdas[$posicion] ?? ''));
 
-        return $titulo === '' ? '' : ' («' . (mb_strlen($titulo) > 40 ? mb_substr($titulo, 0, 39) . '…' : $titulo) . '»)';
+        return $titulo === '' ? '' : ' («' . Letras::acortar($titulo, 40) . '»)';
     }
 
     /**

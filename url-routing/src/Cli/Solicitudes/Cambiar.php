@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\Solicitudes;
 
+use App\Cli\Consola;
 use App\Repositories\Genealogy\EntregaRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Datos\Database;
@@ -14,9 +15,7 @@ final class Cambiar
     public static function cerrar(SolicitudRepository $repo, Argumentos $a): int
     {
         if (!$repo->cerrar((int)$a->numero, (string)$a->accion, $a->nota)) {
-            fwrite(STDERR, "No hay una solicitud pendiente {$a->numero}: no existe o ya estaba cerrada.\n");
-
-            return 1;
+            return Consola::error("No hay una solicitud pendiente {$a->numero}: no existe o ya estaba cerrada.\n");
         }
         echo "La solicitud {$a->numero} quedó como «" . SolicitudRepository::CIERRES[(string)$a->accion] . "».\n";
 

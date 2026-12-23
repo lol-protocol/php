@@ -129,7 +129,7 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `RetiroRepositoryTest` (346) → cuatro, sobre `PruebaDeRetiroRepository`; `AccesoDelPropietarioTest` (340) → cuatro; `PersonaCliTest` (334) → cuatro, sobre `PruebaDePersonaCli`.
 - 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan. Ninguna clase nueva pasa de 125 líneas (la mayoría, de 100).
 
-## 🧱 Las pruebas más largas, por tema (ronda 12)
+## 🧱 Las pruebas más largas, por tema (ronda 17)
 - ♻️ `PagesTest` (370) → cinco (páginas, direcciones, errores, marcas para buscadores y cabecera). Se quitó su comentario «people who may be alive», que hablaba de pruebas que ya viven en `PersonasVivas*Test`.
 - ♻️ `AccessPolicyTest` (296) → cuatro, sobre `PruebaDeAccessPolicy`; `RateLimiterTest` (268) → cuatro, sobre `PruebaDeRateLimiter`; `CarritoTest` (290) → cuatro.
 - 🧪 Las cinco conservan sus 72 pruebas y 961 aserciones; la suite completa (1.652 sobre el `master` de ahora) y PHPStan 2.1 pasan.
@@ -165,3 +165,12 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 👤 `Controllers/Genealogy/Cuenta/Solicitudes.php` (109 → 63) cede la entrega con clave y la simulación de una corrección a `AccionesDeSolicitud` (63).
 - 🗑️ `Repositories/Genealogy/Retiro/Mantenimiento.php` (108 → 75) cede `avisarNuevos()` al trait nuevo `Avisos` (48).
 - 🧪 Sin cambio de comportamiento: la única prueba que se toca es `PrivacidadSinAtajosTest`, cuya lista de sitios que leen las tablas reales ahora nombra `VistasDeSucesos.php` (4 lecturas) en vez de contarlas en `Vistas.php`. Las mismas 1655 pruebas (14058 aserciones: dos más, por la fila nueva de esa lista).
+
+- 🧪 Mismas 1.629 pruebas y 13.948 aserciones (1 omitida como antes); PHPStan 2.1 sin errores.
+
+## 🧰 Consola, aciertos de rutas y el marco de las páginas en partes (ronda 17)
+- ✨ `App\Cli\Consola` (`error()`, `salir()`, `oUso()`, `baseNoLista()`): lo que los scripts de `bin/` y las clases de `src/Cli/` decían a mano cuando algo salía mal (`fwrite(STDERR, …)` seguido de `return N` o `exit(N)`, 28 veces; el bloque «si `Argumentos::leer()` devolvió texto, escríbelo y sal con 2», 4 veces; el aviso «falta correr bin/migrate.php», 4 veces). Los códigos 1 (no se pudo) y 2 (uso o base no lista) tienen nombre: `Consola::FALLO` y `Consola::USO`.
+- ♻️ `Routing/ResolvesActions::acierto()`: las tres estrategias de rutas (`ByLength`, `Place`, `Reserved`) terminaban igual (resolver la acción, devolver null si no existe, armar controlador, método y parámetros); ahora es una línea cada una.
+- ♻️ `resources/views/_layout.php` (150 → 80 líneas) reparte lo que nunca cambia en `_partials/estilos.php`, `datos-estructurados.php` y `barra.php`. El HTML sale igual: se pidieron 82 direcciones de los dos sitios a `master` y a esta rama y los cuerpos coinciden byte a byte, salvo la ficha CSRF, que es aleatoria en cada petición.
+- 🧪 `ConsolaTest` (4 pruebas, en un proceso aparte). `bin/` se comparó con `master` en 71 invocaciones (más las de base no lista), con un control negativo que sí detectó una diferencia de código de salida.
+- ➖ No se tocaron los dos `fusionar()` (`FusionRepository`, `FusionGrupoRepository`): comparten la forma pero no el contenido, y un helper no habría quitado nada.

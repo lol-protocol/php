@@ -29,13 +29,11 @@ foreach (array_slice($argv, 1) as $arg) {
     }
 }
 if ($entrada === null || $exclusiones === null || Lote::esUrl($entrada)) {
-    fwrite(STDERR, $uso);
-    exit(2);
+    Cli::usoIncorrecto($uso);
 }
 $origen = is_file($entrada) ? @fopen($entrada, 'rb') : false;
 if ($origen === false) {
-    fwrite(STDERR, "$entrada: no se pudo leer\n");
-    exit(1);
+    Cli::noSePudoLeer($entrada);
 }
 
 $temporal = $enSitio ? $entrada . '.purga-' . getmypid() . '.tmp' : null;
