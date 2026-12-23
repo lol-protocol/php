@@ -146,7 +146,7 @@ Decidido por la persona a cargo el 2026-12-09.
 - Conectar la coincidencia con el registro: hoy `Exclusion` guarda el id de la persona, no su
   apellido, y el apellido lo tiene la plataforma. Quien consulte pasa los apellidos de las excluidas.
 - ~~Integrar la exclusión en la privacidad de `url-routing`.~~ **Hecho** (#858 y #872, ver
-  [`docs/INTEGRACION.md`](docs/INTEGRACION.md)). El repositorio del sitio (#1039), el rol de revisor (#1062) y el panel en `/x/` (#1073) y el formulario público en `/q/{id}/` (#1079) también están hechos; falta enlazar el formulario desde alguna página.
+  [`docs/INTEGRACION.md`](docs/INTEGRACION.md)). El repositorio del sitio (#1039), el rol de revisor (#1062) y el panel en `/x/` (#1073) y el formulario público en `/q/{id}/` (#1079) también están hechos, y el formulario se enlaza desde el pie de toda página de persona (#1300); falta la pregunta 34.
 - El esquema de `exclusion` y `exclusion_evento` está también en `url-routing/database/genealogy/migrations/016_exclusion.sql`, `017_exclusion_evento.sql` y `018_exclusion_una_abierta.sql` (la 005 de aquí: una sola solicitud abierta, pendiente o activa, por persona), en su
   versión portable. Si cambias una columna o un valor permitido aquí, cámbialo allí: `tests/EsquemaDelSitioTest.php` aplica la 016, la 017 y la 018 en un esquema aparte y comprueba que las tablas tengan las mismas columnas (del historial, las que comparten), las mismas listas cerradas (las de los `enum`) y acepten y rechacen las mismas filas. El workflow del módulo corre también cuando cambian la 016 o la 017.
 - Quién puede pedir la exclusión: **decidido por la persona a cargo (2026-12-09)**, la persona viva, un
