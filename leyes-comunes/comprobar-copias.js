@@ -36,6 +36,7 @@ export const COPIAS = [
   "tests/fixtures/router.php",
   "tests/fixtures/links-router.php",
   "tests/e2e/browser.js",
+  "tests/e2e/page-helpers.js",
   "api/send.php",
   "app/page/events-table.js",
   "app/translations/languages.js",
