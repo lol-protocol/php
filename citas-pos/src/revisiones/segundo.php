@@ -108,6 +108,27 @@ function palabrasDelEtiquetador(string $id, string $texto, array $oraciones): ar
 }
 
 /**
+ * Etiqueta cada frase con el etiquetador externo.
+ *
+ * @param array<string, string> $frases id => texto
+ * @return array{etiquetas: array<string, list<array{string, string}>>, contracciones: array<string, list<string>>}
+ * @throws RuntimeException si el etiquetador falla o devuelve algo que no cuadra con el texto
+ */
+function etiquetarFrases(array $frases, string $python, string $carpeta): array
+{
+    $etiquetas = [];
+    $contracciones = [];
+    foreach ($frases as $id => $texto) {
+        $resultado = palabrasDelEtiquetador($id, $texto, correrEtiquetador($python, $carpeta, $texto));
+        $etiquetas[$id] = $resultado['palabras'];
+        if ($resultado['contracciones'] !== []) {
+            $contracciones[$id] = $resultado['contracciones'];
+        }
+    }
+    return ['etiquetas' => $etiquetas, 'contracciones' => $contracciones];
+}
+
+/**
  * El contenido de segundo-etiquetador.json: una frase por línea, para que los cambios se lean bien en git.
  *
  * @param array<string, list<array{string, string}>> $etiquetas

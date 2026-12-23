@@ -88,7 +88,7 @@ $pruebas['bajar-fuente: rechaza una url que no es https, un destino que falta y 
     rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['http://example.org/x', '--destino=/tmp/x']), 'debe ser https');
     rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x']), 'Uso:');
     rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x', '--destino=/tmp/x', '--intentos=0']), '--intentos debe ser');
-    rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x', '--destino=/tmp/x', '--otra=1']), 'Argumento desconocido');
+    rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x', '--destino=/tmp/x', '--otra=1']), 'ERROR  Argumento desconocido');
 };
 
 

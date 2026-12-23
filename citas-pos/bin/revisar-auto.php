@@ -66,7 +66,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $error) {
-        fwrite(STDERR, $error->getMessage() . "\n");
+        avisarError($error->getMessage());
         return 1;
     }
     $modo = $opciones['modo'];
@@ -75,7 +75,7 @@ function main(array $argv): int
     try {
         [$citas, $segundo, $registro] = leerEntradas($opciones['segundo']);
     } catch (RuntimeException | JsonException $error) {
-        fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
+        avisarError($error->getMessage());
         return 1;
     }
 
@@ -94,7 +94,7 @@ function main(array $argv): int
         try {
             escribirRevisiones(ARCHIVO_REVISIONES, $registro['cabecera'], $plan['filas']);
         } catch (RuntimeException $error) {
-            fwrite(STDERR, 'ERROR  ' . $error->getMessage() . "\n");
+            avisarError($error->getMessage());
             return 1;
         }
         echo "$pendientes fila(s) escrita(s) en datos/dinamicos/revisiones.csv.\n";
