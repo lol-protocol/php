@@ -75,6 +75,9 @@ if (!Epub::disponible()) {
     $epubEnIdioma('lengua-rara', 'tlh');
     comprobar('EPUB: el idioma sale de dc:language («en-GB» → en)', Epub::desdeArchivo("$tmp/en-gb.epub")->idioma === 'en');
     comprobar('EPUB: sin dc:language, o con un idioma sin perfil, se detecta por el texto', Epub::desdeArchivo("$tmp/sin-lengua.epub")->idioma === 'en' && Epub::desdeArchivo("$tmp/lengua-rara.epub")->idioma === 'en');
+    $armar("$tmp/sin-capitulos.epub", ['OEBPS/content.opf' => $opfIdioma(''), 'OEBPS/c1.xhtml' => str_replace('<h1>Chapter 1</h1>', '', $capEn)]);
+    comprobar('EPUB: una sección sin título se numera en el idioma del libro, aunque haya que detectarlo',
+        array_column(Epub::desdeArchivo("$tmp/sin-capitulos.epub")->pasajes, 'capitulo') === ['Section 1']);
     comprobar('EPUB: sin autor ni título, los valores por defecto son del idioma', Epub::desdeArchivo("$tmp/en-gb.epub")->titulo === 'The Clockmaker'
         && Libro::armar('', '', [['capitulo' => 'x', 'texto' => 'The old man walked slowly to the harbour and the children laughed at him.']])->autor === 'unknown author');
     comprobar('un EPUB en inglés se contesta en inglés', str_starts_with((new Conversador(Epub::desdeArchivo("$tmp/en-gb.epub")))->responder('Who wrote this book?'), '“The Clockmaker” was written by Jane Doe'));
@@ -268,7 +271,7 @@ comprobar('dos libros a la vez es un error claro, no se ignora el segundo', str_
 $s = $correr("-- $muestra");
 comprobar('«--» deja pasar una ruta que empieza con «-» y los libros normales siguen funcionando', str_contains($s, 'Las horas de Tomás') && str_contains($s, 'codigo=0'));
 
-$textos = static fn (string $html): array => array_column(XhtmlAPasajes::pasajes("<html><body>$html</body></html>", null, 1), 'texto');
+$textos = static fn (string $html): array => array_column(XhtmlAPasajes::pasajes("<html><body>$html</body></html>", null), 'texto');
 comprobar('XHTML: un <br> separa las palabras en vez de pegarlas (verso uno<br/>verso dos)',
     $textos('<p>verso uno<br/>verso dos<br />verso tres</p>') === ['verso uno verso dos verso tres']
     && $textos('<div>línea<br/>otra</div><p><span>a<br/>b</span></p>') === ['línea otra', 'a b']);

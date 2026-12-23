@@ -31,11 +31,12 @@ final class XhtmlAPasajes
     /**
      * Los párrafos de un archivo XHTML, cada uno con el capítulo en que está. Un encabezado h1–h3 abre
      * capítulo (y no es un pasaje); el título de la tabla de contenido manda sobre el primer
-     * encabezado si lo incluye («Capítulo 1: El relojero» sobre «Capítulo 1»).
+     * encabezado si lo incluye («Capítulo 1: El relojero» sobre «Capítulo 1»). Lo que no tiene ni uno ni otro
+     * queda con el capítulo vacío.
      *
      * @return list<Pasaje>
      */
-    public static function pasajes(string $html, ?string $tituloToc, int $numeroDeSeccion): array
+    public static function pasajes(string $html, ?string $tituloToc): array
     {
         $cuerpo = self::htmlADom($html)->getElementsByTagName('body')->item(0);
         if ($cuerpo === null) {
@@ -45,7 +46,7 @@ final class XhtmlAPasajes
         self::recorrer($cuerpo, $bloques);
 
         $tituloToc = $tituloToc !== null ? self::sinPieDeIlustracion($tituloToc) : null;
-        $capitulo = $tituloToc ?? 'Sección ' . $numeroDeSeccion;
+        $capitulo = $tituloToc ?? '';
         $vistoEncabezado = false;
         $pasajes = [];
         foreach ($bloques as [$tipo, $texto]) {

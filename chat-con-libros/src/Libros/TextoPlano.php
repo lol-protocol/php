@@ -27,7 +27,7 @@ final class TextoPlano
         $autor = '';
         $codigo = '';
         $pasajes = [];
-        $capitulo = 'Inicio';
+        $capitulo = ''; // Libro::armar le pone nombre en el idioma del libro
         $parrafo = [];
         $vistos = [];
 

@@ -53,7 +53,7 @@ comprobar('Intenciones: qué se pregunta (por qué, quién, dónde)', Intencione
 $texto = TextoPlano::leer("Título: Un cuento\nAutor: Ana\n\nCapítulo 1\n\nHabía una vez un reloj.\n\n# Fin\n\nY ya.");
 comprobar('TextoPlano: título, autor y capítulos', $texto->titulo === 'Un cuento' && $texto->autor === 'Ana' && $texto->pasajes[0]['capitulo'] === 'Capítulo 1' && $texto->pasajes[1]['capitulo'] === 'Fin');
 comprobar('TextoPlano: una línea que abre capítulo, en cualquier idioma', TextoPlano::abreCapituloEnCualquierIdioma('Chapter 3') && TextoPlano::abreCapituloEnCualquierIdioma('第一章') && !TextoPlano::abreCapituloEnCualquierIdioma('Una frase.'));
-$pasajes = XhtmlAPasajes::pasajes('<html><body><h2>Uno</h2><p>Hola.</p><p>Adiós.</p></body></html>', null, 1);
+$pasajes = XhtmlAPasajes::pasajes('<html><body><h2>Uno</h2><p>Hola.</p><p>Adiós.</p></body></html>', null);
 comprobar('XhtmlAPasajes: el encabezado abre capítulo y cada párrafo es un pasaje', count($pasajes) === 2 && $pasajes[0]['capitulo'] === 'Uno' && $pasajes[1]['texto'] === 'Adiós.');
 $unidos = XhtmlAPasajes::unirCortos([['capitulo' => 'A', 'texto' => 'Uno.'], ['capitulo' => 'A', 'texto' => 'Dos.'], ['capitulo' => 'B', 'texto' => 'Tres.']]);
 comprobar('XhtmlAPasajes: los pasajes cortos de un capítulo se unen, y no con los de otro', count($unidos) === 2 && $unidos[0]['texto'] === 'Uno. Dos.');

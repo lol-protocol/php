@@ -115,7 +115,7 @@ repositorio, porque la mayoría tiene derechos de autor.
 
 `php bin/chat.php datos/dinamicos/mis-libros/mi.epub` (o elígelo en la web). `src/Libros/Epub.php` lee EPUB 2 y 3: el
 título y el autor salen de sus metadatos, los capítulos de su tabla de contenido (si no la tiene,
-del primer encabezado, y si no, «Sección N»), y cada párrafo es un pasaje; los muy cortos (un
+del primer encabezado, y si no, «Sección N» en el idioma del libro), y cada párrafo es un pasaje; los muy cortos (un
 diálogo de frases de tres palabras) se unen con el siguiente para poder buscarlos. Necesita las
 extensiones `zip` y `dom` de PHP.
 
