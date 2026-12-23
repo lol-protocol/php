@@ -38,8 +38,8 @@ comprobar('un idioma sin perfil (und) tokeniza letras Unicode y no quita nada m�
 comprobar('tokeniza el cirílico y el griego (letras Unicode), no solo a-z', Idioma::generico()->palabras('Привет, мир! Γεια σου') === ['привет', 'мир', 'γεια', 'σου']);
 $detectar = static fn (string $f): string => DetectorDeIdioma::detectar((string) file_get_contents("$raiz/datos/estaticos/ejemplos/$f"))->codigo;
 $detectados = [];
-foreach (Idioma::CODIGOS as $c) {
-    $detectados[$c] = $detectar($c === 'es' ? 'muestra.txt' : "muestra-$c.txt");
+foreach (Idioma::CODIGOS as $codigo) {
+    $detectados[$codigo] = $detectar($codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt");
 }
 comprobar('detecta el idioma de cada cuento de ejemplo', $detectados === array_combine(Idioma::CODIGOS, Idioma::CODIGOS), json_encode($detectados) ?: '');
 comprobar('un texto en un idioma sin perfil, o vacío, es «und»', DetectorDeIdioma::detectar('Ukkoset kävelivät hiljaa satamaan, ja lapset nauroivat kelloseppä Tomásille.')->codigo === 'und'
@@ -63,17 +63,17 @@ comprobar('sin título ni autor, los valores por defecto son del idioma del libr
 comprobar('una frase que empieza como «Capítulo.» o «Chapters» no abre un capítulo', count(Libro::desdeTexto("Capítulo. Y así se hizo.\n\nChapters of the old book were lost in the village for years and years.")->pasajes) === 2
     && Libro::desdeTexto("Capítulo. Y así se hizo.")->pasajes[0]['capitulo'] === 'Inicio');
 $muestras = [];
-foreach (Idioma::CODIGOS as $c) {
-    $muestras[$c] = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt"));
+foreach (Idioma::CODIGOS as $codigo) {
+    $muestras[$codigo] = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/" . ($codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt"));
 }
-comprobar('cada cuento tiene 10 pasajes en 3 capítulos y su idioma', count(array_filter($muestras, static fn (Libro $l, string $c): bool => count($l->pasajes) === 10
-    && count(array_unique(array_column($l->pasajes, 'capitulo'))) === 3 && $l->idioma === $c, ARRAY_FILTER_USE_BOTH)) === 9);
+comprobar('cada cuento tiene 10 pasajes en 3 capítulos y su idioma', count(array_filter($muestras, static fn (Libro $l, string $codigo): bool => count($l->pasajes) === 10
+    && count(array_unique(array_column($l->pasajes, 'capitulo'))) === 3 && $l->idioma === $codigo, ARRAY_FILTER_USE_BOTH)) === 9);
 comprobar('cada cuento tiene su título y su autor (fictícia en todos)', count(array_filter($muestras, static fn (Libro $l): bool => $l->titulo !== '' && !str_starts_with($l->titulo, 'Libro sin') && mb_strlen($l->autor) > 10)) === 9);
 
 echo "Preguntas y respuestas en cada idioma\n";
 $conversadores = [];
-foreach (array_keys($muestras) as $c) {
-    $conversadores[$c] = Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/" . ($c === 'es' ? 'muestra.txt' : "muestra-$c.txt"));
+foreach (array_keys($muestras) as $codigo) {
+    $conversadores[$codigo] = Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/" . ($codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt"));
 }
 $reglas = [
     'es' => ['hola', '¿Quién escribió este libro?', '¿Cómo se llama el libro?', '¿De qué trata?'],
@@ -88,21 +88,21 @@ $reglas = [
 ];
 $bien = 0;
 $detalle = [];
-foreach ($reglas as $c => [$saludo, $autor, $titulo, $resumen]) {
-    $libro = $muestras[$c];
-    $r = [$conversadores[$c]->responder($saludo), $conversadores[$c]->responder($autor), $conversadores[$c]->responder($titulo), $conversadores[$c]->responder($resumen)];
+foreach ($reglas as $codigo => [$saludo, $autor, $titulo, $resumen]) {
+    $libro = $muestras[$codigo];
+    $r = [$conversadores[$codigo]->responder($saludo), $conversadores[$codigo]->responder($autor), $conversadores[$codigo]->responder($titulo), $conversadores[$codigo]->responder($resumen)];
     $ok = str_contains($r[0], $libro->titulo) && str_contains($r[1], $libro->autor) && str_contains($r[1], $libro->titulo)
         && str_contains($r[2], $libro->titulo) && !str_contains($r[2], $libro->autor)
         && str_contains($r[3], $libro->titulo) && str_contains($r[3], $libro->autor) && !str_contains($r[3], '{');
     $bien += (int) $ok;
     if (!$ok) {
-        $detalle[] = "$c: " . json_encode($r, JSON_UNESCAPED_UNICODE);
+        $detalle[] = "$codigo: " . json_encode($r, JSON_UNESCAPED_UNICODE);
     }
 }
 comprobar('el saludo, el autor, el título y el resumen se entienden y se responden en cada uno de los 9 idiomas', $bien === 9, implode(' | ', $detalle));
 $sinEncontrar = [];
-foreach (['es' => 'dragones', 'en' => 'dragons', 'fr' => 'dragons', 'pt' => 'dragões', 'it' => 'draghi', 'de' => 'Drachen', 'ru' => 'драконы', 'zh' => '龙', 'ja' => '龍'] as $c => $q) {
-    $sinEncontrar[$c] = $conversadores[$c]->responder($q) === Idioma::cargar($c)->mensaje('no-encuentro', ['titulo' => $muestras[$c]->titulo]);
+foreach (['es' => 'dragones', 'en' => 'dragons', 'fr' => 'dragons', 'pt' => 'dragões', 'it' => 'draghi', 'de' => 'Drachen', 'ru' => 'драконы', 'zh' => '龙', 'ja' => '龍'] as $codigo => $q) {
+    $sinEncontrar[$codigo] = $conversadores[$codigo]->responder($q) === Idioma::cargar($codigo)->mensaje('no-encuentro', ['titulo' => $muestras[$codigo]->titulo]);
 }
 comprobar('lo que el libro no dice se contesta «no encuentro», en el idioma del libro', !in_array(false, $sinEncontrar, true), json_encode($sinEncontrar) ?: '');
 comprobar('la respuesta que cita lleva la cabecera en el idioma del libro', str_starts_with($conversadores['de']->responder('Was stand in dem Brief?'), 'Das sagt das Buch:')
@@ -120,12 +120,12 @@ foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-idiomas.tsv") a
 $resumenEval = [];
 $peor = 8;
 foreach ($porLibro as $ruta => $preguntas) {
-    $c = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
-    $libro = $c->libro();
+    $conversador = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+    $libro = $conversador->libro();
     $textos = array_column($libro->pasajes, 'texto');
     $aciertos = 0;
     foreach ($preguntas as [$pregunta, $aceptables]) {
-        foreach ($c->pasajesPara($pregunta, Conversador::MAX_CITAS) as $r) {
+        foreach ($conversador->pasajesPara($pregunta, Conversador::MAX_CITAS) as $r) {
             if (in_array((string) array_search($r['texto'], $textos, true), $aceptables, true)) {
                 $aciertos++;
                 break;
@@ -135,7 +135,7 @@ foreach ($porLibro as $ruta => $preguntas) {
     $resumenEval[$libro->idioma] = "$aciertos/" . count($preguntas);
     $peor = min($peor, $aciertos);
 }
-echo '  ' . implode(', ', array_map(static fn (string $c, string $v): string => "$c $v", array_keys($resumenEval), $resumenEval)) . "\n";
+echo '  ' . implode(', ', array_map(static fn (string $codigo, string $v): string => "$codigo $v", array_keys($resumenEval), $resumenEval)) . "\n";
 comprobar('la evaluación acierta al menos 7 de 8 preguntas en cada uno de los 8 idiomas', count($resumenEval) === 8 && $peor >= 7, json_encode($resumenEval) ?: '');
 
 echo "Vectores entre idiomas (pruebas/datos/vectores-idiomas.tsv y vectores-libros.tsv)\n";
