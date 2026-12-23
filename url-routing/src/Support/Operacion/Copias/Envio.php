@@ -18,9 +18,6 @@ final class Envio
         if (!str_contains($comando, '{archivo}')) {
             throw new \InvalidArgumentException('El comando para enviar tiene que llevar «{archivo}».');
         }
-        [$codigo, $error] = Procesos::correr(str_replace('{archivo}', escapeshellarg($archivo), $comando), null);
-        if ($codigo !== 0) {
-            throw new \RuntimeException('El comando para enviar la copia falló' . ($error !== '' ? ": {$error}" : '.'));
-        }
+        Procesos::exigir(str_replace('{archivo}', escapeshellarg($archivo), $comando), null, 'El comando para enviar la copia falló');
     }
 }
