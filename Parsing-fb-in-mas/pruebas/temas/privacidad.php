@@ -3,11 +3,22 @@
 declare(strict_types=1);
 
 use ParsingFbInMas\Detector;
+use ParsingFbInMas\Fechas;
 use ParsingFbInMas\Metadatos;
 use ParsingFbInMas\Perfil;
 
 /** Lo que no se debe llevar de una página, sobre todo de una persona que puede estar viva. */
 return [
+    'una fecha de muerte de relleno no hace fallecida a la persona' => static function (): void {
+        foreach (['0000', '0000-00-00', '1850-13-45', 'desconocida'] as $relleno) {
+            $html = '<script type="application/ld+json">{"@type":"Person","name":"Ana Ejemplo","birthDate":"1800-01-01","birthPlace":"Valparaíso","deathDate":"' . $relleno . '"}</script>';
+            $p = Detector::analizar($html, '2026-01-01', false)->aArreglo();
+            igual("muerte «{$relleno}»: sigue posiblemente viva, sin fechas ni lugares", [true, null, null, null], [$p['posiblemente_vivo'], $p['muerte'], $p['nacimiento'], $p['lugar_nacimiento']]);
+        }
+        igual('Fechas::normalizar', ['1850-03-02', '1850-03', '1850', '1850', null, null, null, null, '1850-03-02'], array_map(Fechas::normalizar(...),
+            ['1850-03-02', '1850-03-00', '1850-00-00', '1850', '0000-00-00', '1850-13-01', 'hoy', null, ' 1850-03-02T10:00 ']));
+    },
+
     'correo, teléfono y nacimiento no salen' => static function (): void {
         $g = Detector::analizar(muestra('generico'))->aArreglo();
         $json = (string) json_encode($g, JSON_UNESCAPED_UNICODE);

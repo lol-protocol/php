@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // Sin Composer: el proyecto no tiene dependencias propias.
 foreach ([
-    'Json', 'Sensibles', 'Revision', 'Perfil', 'Metadatos', 'Analizador',
+    'Json', 'Fechas', 'Sensibles', 'Revision', 'Perfil', 'Metadatos', 'Analizador',
     'Facebook', 'LinkedIn', 'Twitter', 'Instagram', 'TikTok', 'YouTube', 'GitHub', 'Pinterest', 'Bluesky', 'Threads',
     'WikiTree', 'FindAGrave', 'BillionGraves', 'Mastodon', 'Generico', 'Detector', 'Diagnostico', 'WikiTreeApi', 'Lote', 'Exclusiones', 'Cli', 'Purga', 'Wikidata', 'OpcionesCruce', 'IndiceCruce', 'Cruce',
 ] as $clase) {
