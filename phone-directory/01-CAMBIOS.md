@@ -149,3 +149,8 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🐞 El recálculo de `createTable()` no leía el idioma de la fila y borraba su clave por idioma (la que une Valdez y Baldez).
 - 📝 `README.md`: cómo poner al día las claves de una base ya creada.
 - 🧪 7 pruebas nuevas, que fallan sin el arreglo. phpunit 824 → 831 OK, PHPStan nivel 9 limpio.
+
+## 📄 Archivos guardados con editores de Windows (ronda 24)
+- 🐞 La marca BOM de un archivo «UTF-8 con BOM» quedaba pegada al primer apellido, y buscarlo por nombre no lo encontraba. `LineReader` la quita, y el puerto de Python también (el de Java recibe el texto, no el archivo).
+- 🐞 Un archivo UTF-16 («Unicode» en el Bloc de notas) se importaba como basura con nulos y el programa decía que había insertado personas. Ahora se rechaza y dice que se guarde como UTF-8.
+- 🧪 3 pruebas nuevas de PHP y 1 de Python, que fallan sin el arreglo. phpunit 831 → 834 OK, PHPStan nivel 9 limpio.

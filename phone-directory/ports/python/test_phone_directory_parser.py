@@ -208,6 +208,16 @@ class ManagerTest(unittest.TestCase):
         finally:
             manager.close()
 
+    def test_the_byte_order_mark_of_the_file_is_not_part_of_the_first_surname(self):
+        path = os.path.join(tempfile.mkdtemp(), 'bom.txt')
+        with open(path, 'w', encoding='utf-8-sig') as f:
+            f.write('SMITH, John, 12 Oak Street, 555-1234\n')
+
+        entries = MultiLanguagePhoneDirectoryParser('US').parse_file(path, 'en')
+
+        self.assertNotIn('\ufeff', repr(entries))
+        self.assertNotIn('\\ufeff', repr(entries))
+
 
 if __name__ == '__main__':
     unittest.main()
