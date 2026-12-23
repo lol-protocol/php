@@ -5,6 +5,7 @@ namespace ChatLibros\Libros;
 
 use ChatLibros\Texto\DetectorDeIdioma;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Mayusculas;
 use ChatLibros\Texto\Normalizador;
 
 /**
@@ -108,7 +109,7 @@ final class Libro
     public static function nombreLegible(string $nombre, string $porDefecto): string
     {
         $nombre = trim(str_replace(['-', '_'], ' ', $nombre));
-        return $nombre === '' ? $porDefecto : mb_strtoupper(mb_substr($nombre, 0, 1)) . mb_substr($nombre, 1);
+        return $nombre === '' ? $porDefecto : Mayusculas::inicial($nombre);
     }
 
     /** Un .epub se lee con Epub; todo lo demás, como texto plano. */

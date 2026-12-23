@@ -93,7 +93,7 @@ final class Epub
         $titulos = TablaDeContenido::leer($this->zip, $opf, $manifiesto);
 
         $pasajes = [];
-        $n = 0;
+        $numeroDeSeccion = 0;
         foreach ($opf->query("//*[local-name()='spine']/*[local-name()='itemref']") ?: [] as $ref) {
             /** @var \DOMElement $ref */
             $item = $manifiesto[$ref->getAttribute('idref')] ?? null;
@@ -106,8 +106,8 @@ final class Epub
             if ($html === null) {
                 continue;
             }
-            $n++;
-            array_push($pasajes, ...XhtmlAPasajes::pasajes($html, $titulos[$item['ruta']] ?? null, $n));
+            $numeroDeSeccion++;
+            array_push($pasajes, ...XhtmlAPasajes::pasajes($html, $titulos[$item['ruta']] ?? null, $numeroDeSeccion));
         }
 
         // El idioma que dice el EPUB (dc:language, «es» o «en-GB»); si no hay un perfil de él, se detecta por el texto.

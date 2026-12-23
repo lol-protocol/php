@@ -25,6 +25,7 @@ use ChatLibros\Rutas;
 use ChatLibros\Texto\Cjk;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Intenciones;
+use ChatLibros\Texto\Mayusculas;
 use ChatLibros\Texto\Raiz;
 use ChatLibros\Medicion\Aciertos;
 use ChatLibros\Vectores\GeneradorDeVectores;
@@ -134,3 +135,5 @@ comprobar('GeneradorDeVectores: los cinco archivos de vectores, con su encabezad
 comprobar('Aciertos: busca palabras enteras en el texto plano', Aciertos::contiene(Aciertos::plano('El Relojero abrió.', $es), 'relojero', $es) && !Aciertos::contiene(Aciertos::plano('El relojeros abrió.', $es), 'relojer', $es));
 $capCorrectos = Aciertos::capitulosCorrectos($libroDePrueba, ['relojero'], $es);
 comprobar('Aciertos: los capítulos que traen la respuesta', $capCorrectos === ['Uno']);
+comprobar('Mayusculas::inicial pone en mayúscula solo la primera letra (con acentos), y el vacío sigue vacío',
+    Mayusculas::inicial('élan vital') === 'Élan vital' && Mayusculas::inicial('ñandú') === 'Ñandú' && Mayusculas::inicial('ya Está') === 'Ya Está' && Mayusculas::inicial('') === '');

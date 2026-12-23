@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace ChatLibros\Estilo;
 
+use ChatLibros\Texto\Mayusculas;
+
 /** El diálogo con rayas del español antiguo, a la forma de hoy: quien habla, el verbo y lo dicho entre comillas. */
 final class RayasDeDialogo
 {
@@ -29,12 +31,7 @@ final class RayasDeDialogo
             $habla .= ($m['sep'] === '.' ? '. ' : ', ') . $resto;
             $resto = '';
         }
-        $salida = self::mayuscula($m['quien']) . " {$m['verbo']}: «{$habla}»";
+        $salida = Mayusculas::inicial($m['quien']) . " {$m['verbo']}: «{$habla}»";
         return $resto === '' ? $salida : "$salida $resto";
-    }
-
-    private static function mayuscula(string $s): string
-    {
-        return mb_strtoupper(mb_substr($s, 0, 1)) . mb_substr($s, 1);
     }
 }

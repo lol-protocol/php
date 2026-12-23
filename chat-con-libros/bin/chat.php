@@ -23,6 +23,7 @@ use ChatLibros\Consola\Consola;
 use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Ia\GeneradorClaude;
 use ChatLibros\Libros\Biblioteca;
+use ChatLibros\Rutas;
 use ChatLibros\Texto\Idioma;
 
 function uso(): string
@@ -71,7 +72,7 @@ foreach (array_slice($argv, 1) as $argumento) {
         Consola::fallar("Solo se acepta un libro o una carpeta de libros (llegó también: $argumento).");
     }
 }
-$ruta ??= __DIR__ . '/../datos/estaticos/ejemplos/muestra.txt';
+$ruta ??= Rutas::raiz() . '/' . Rutas::LIBRO_DE_MUESTRA;
 
 if (!is_file($ruta) && !is_dir($ruta)) {
     Consola::fallar("No encuentro el libro ni la carpeta de libros: $ruta");

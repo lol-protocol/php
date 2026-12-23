@@ -64,20 +64,20 @@ final class Parafraseador
      */
     public function responder(array $terminos, string $pregunta, string $capitulo, string $pasaje, string $estilo = self::MODERNO, ?Idioma $deLaPregunta = null): array
     {
-        $i = $deLaPregunta ?? $this->idioma;
+        $idiomaDeLaPregunta = $deLaPregunta ?? $this->idioma;
         $elegido = $this->elector->elegir($pasaje, $terminos);
-        $intro = $this->presentacion($pregunta, $capitulo, $i);
-        $tal = "$intro " . $this->idioma->citar($elegido);
+        $intro = $this->presentacion($pregunta, $capitulo, $idiomaDeLaPregunta);
+        $sinModernizar = "$intro " . $this->idioma->citar($elegido);
 
         if ($this->modernizador === null || $estilo === self::ORIGINAL) {
-            return ['texto' => $tal, 'parafraseado' => false];
+            return ['texto' => $sinModernizar, 'parafraseado' => false];
         }
         $nuevo = $this->modernizador->aplicar($elegido);
         if (!$this->comprobar("$intro $nuevo", "$pasaje $intro")) {
-            return ['texto' => $tal, 'parafraseado' => false];
+            return ['texto' => $sinModernizar, 'parafraseado' => false];
         }
         return [
-            'texto' => "$intro $nuevo" . ($nuevo === $elegido ? '' : "\n   " . $i->mensaje('texto-original') . ' ' . $this->idioma->citar($elegido)),
+            'texto' => "$intro $nuevo" . ($nuevo === $elegido ? '' : "\n   " . $idiomaDeLaPregunta->mensaje('texto-original') . ' ' . $this->idioma->citar($elegido)),
             'parafraseado' => $nuevo !== $elegido,
         ];
     }
@@ -94,12 +94,12 @@ final class Parafraseador
 
     // ---- (2) presentar --------------------------------------------------------------------
 
-    /** «Según «Chapter 2»:», «La razón está en «Capítulo 3»:»…, según qué se pregunta, en el idioma $i. */
-    public function presentacion(string $pregunta, string $capitulo, Idioma $i): string
+    /** «Según «Chapter 2»:», «La razón está en «Capítulo 3»:»…, según qué se pregunta, en el idioma $idiomaDeLaPregunta. */
+    public function presentacion(string $pregunta, string $capitulo, Idioma $idiomaDeLaPregunta): string
     {
-        $intro = $i->mensaje('presentacion.' . $i->tipoDePregunta($pregunta), ['donde' => $this->idioma->citar(self::etiqueta($capitulo))]);
-        foreach (preg_split('/[^\p{L}\p{M}\p{N}]+/u', mb_strtolower($intro), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $w) {
-            $this->permitidas[$w] = true;
+        $intro = $idiomaDeLaPregunta->mensaje('presentacion.' . $idiomaDeLaPregunta->tipoDePregunta($pregunta), ['donde' => $this->idioma->citar(self::etiqueta($capitulo))]);
+        foreach (preg_split('/[^\p{L}\p{M}\p{N}]+/u', mb_strtolower($intro), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $palabra) {
+            $this->permitidas[$palabra] = true;
         }
         return $intro;
     }
@@ -122,8 +122,8 @@ final class Parafraseador
             return false;
         }
         $base = array_fill_keys(self::palabrasDe($origen), true) + $this->permitidas + ($this->modernizador?->permitidas() ?? []);
-        foreach (self::palabrasDe($resultado) as $w) {
-            if (!isset($base[$w])) {
+        foreach (self::palabrasDe($resultado) as $palabra) {
+            if (!isset($base[$palabra])) {
                 return false;
             }
         }
@@ -131,9 +131,9 @@ final class Parafraseador
     }
 
     /** @return list<string> */
-    private static function palabrasDe(string $s): array
+    private static function palabrasDe(string $texto): array
     {
-        preg_match_all('/\p{L}+/u', mb_strtolower($s), $m);
+        preg_match_all('/\p{L}+/u', mb_strtolower($texto), $m);
         return $m[0];
     }
 }

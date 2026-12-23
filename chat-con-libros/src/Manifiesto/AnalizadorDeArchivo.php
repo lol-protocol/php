@@ -156,20 +156,20 @@ final class AnalizadorDeArchivo
         return $puntaje >= 90 ? 'A' : ($puntaje >= 75 ? 'B' : ($puntaje >= 60 ? 'C' : 'D'));
     }
 
-    /** @param array<string,mixed> $f */
-    public static function marcas(array $f): string
+    /** @param array<string,mixed> $fila */
+    public static function marcas(array $fila): string
     {
-        $m = '';
-        $m .= $f['calidad'] === 'A' ? '🏆' : ($f['calidad'] === 'D' ? '🩹' : '');
-        $m .= $f['tiene_comentarios'] === 'si' ? '💬' : ($f['tiene_comentarios'] === 'no' ? '🔇' : '');
-        $m .= $f['datos_en_duro'] === 'si' ? '🗃️' : '';
-        $m .= $f['deprecated'] === 'si' ? '⚠️' : '';
-        $m .= $f['usa_red'] === 'si' ? '🔌' : '';
-        $m .= $f['lee_archivos'] === 'si' ? '📂' : '';
-        $m .= $f['probado'] === 'si' ? '🧪' : ($f['probado'] === 'no' ? '🚫' : '');
-        $m .= $f['contiene_emoji'] === 'si' ? '😀' : '';
-        $m .= $f['pendientes'] !== '-' && $f['pendientes'] !== '0' ? '📌' : '';
-        return $m;
+        $marcas = '';
+        $marcas .= $fila['calidad'] === 'A' ? '🏆' : ($fila['calidad'] === 'D' ? '🩹' : '');
+        $marcas .= $fila['tiene_comentarios'] === 'si' ? '💬' : ($fila['tiene_comentarios'] === 'no' ? '🔇' : '');
+        $marcas .= $fila['datos_en_duro'] === 'si' ? '🗃️' : '';
+        $marcas .= $fila['deprecated'] === 'si' ? '⚠️' : '';
+        $marcas .= $fila['usa_red'] === 'si' ? '🔌' : '';
+        $marcas .= $fila['lee_archivos'] === 'si' ? '📂' : '';
+        $marcas .= $fila['probado'] === 'si' ? '🧪' : ($fila['probado'] === 'no' ? '🚫' : '');
+        $marcas .= $fila['contiene_emoji'] === 'si' ? '😀' : '';
+        $marcas .= $fila['pendientes'] !== '-' && $fila['pendientes'] !== '0' ? '📌' : '';
+        return $marcas;
     }
 
     /** La primera frase del comentario de cabecera del archivo (o de su clase), o un aviso si no hay. */
