@@ -5314,7 +5314,7 @@ function trazoDe(s) {
 }
 
 // Campos que solo describen a la persona en texto: no cambian el dibujo, así que no entran en el prefijo de ids.
-const CAMPOS_DESCRIPTIVOS = new Set(['titulo', 'descripcion', 'estimaciones', 'avisos', 'notas', 'coloresPrendas', 'nombresPaleta', 'confianza', 'fuentes', 'fondo', 'colorInfo', 'nombre']);
+const CAMPOS_DESCRIPTIVOS = new Set(['titulo', 'descripcion', 'estimaciones', 'avisos', 'notas', 'coloresPrendas', 'nombresPaleta', 'confianza', 'fuentes', 'anioRopa', 'fondo', 'colorInfo', 'nombre']);
 
 /**
  * Versión más liviana (unos 7 % menos): las coordenadas de las formas pasan de 2 a 1 decimal (0,1 unidad de un lienzo
@@ -6340,7 +6340,7 @@ const { PRENDAS_POR_ID } = __m['datos/catalogo/prendas/index'];
 const { coloresDePrenda, distinguirCapas, enlazarConjuntos, variarParams } = __m['src/generador/colores-de-prenda'];
 const { paletaDeAtuendo } = __m['src/generador/paleta'];
 
-/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, avisos }. `anio` es el año pedido y `epoca` la habitual de la etnia (pueden faltar). */
+/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, anioRopa, avisos }. `anio` es el año pedido y `epoca` la habitual de la etnia (pueden faltar). */
 function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const avisos = [];
   // Sin año, los tintes son los de mediados del traje (o de la parte del traje que cae en la época habitual).
@@ -6377,7 +6377,7 @@ function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
     return { id, nombre: pr.nombre, ranura: pr.ranura, plantilla: pr.plantilla, params: variarParams(pr.params, az, variacion), colores: k, colorInfo: info };
   });
   if (!opc.prendas) { enlazarConjuntos(prendas, az.hijo('conjuntos')); if (!vestirReal) distinguirCapas(prendas, pal); }
-  return { prendas, ids, vestirReal, pal, nombresPaleta, avisos };
+  return { prendas, ids, vestirReal, pal, nombresPaleta, anioRopa: anioPaleta, avisos };
 }
 
 Object.assign(__e, { armarVestuario });
@@ -6712,7 +6712,7 @@ function generarPersona(opc = {}) {
     descripcion: aMedida
       ? `${quienEs(sexo, edad)} con vestuario a medida (${prendas.map((p) => p.nombre ?? p.id ?? p.plantilla).join(', ')}).`
       : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeAnio(atuendo.epoca[0])} a ${textoDeAnio(atuendo.epoca[1])}).`,
-    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase,
+    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase, anioRopa: vestuario.anioRopa,
     cuerpo, rostro, piel,
     cabello: { estilo, color: colorPelo }, barba: { estilo: barbaId, color: colorPelo }, tocado,
     prendas, paleta: pal, nombresPaleta,
@@ -6959,34 +6959,111 @@ Object.assign(__e, { GENERACIONES_MAX, GENERACIONES_MIN, generarFamilia, nombreD
 return __e;
 })();
 
+__m['src/hoja/grupos'] = (() => {
+const __e = {};
+// Grupos de la hoja de contacto: en qué grupo cae cada figura, en qué orden van y qué lugar ocupa cada una en la rejilla.
+
+const { REGIONES } = __m['datos/catalogo/atuendos/regiones'];
+
+/** Épocas en que se reparten las figuras: cada una llega hasta el año anterior a `hasta`. Es un corte por siglos, solo para rotular. */
+const EPOCAS = [
+  { titulo: 'Antigüedad (hasta el 499)', hasta: 500 },
+  { titulo: 'Años 500 a 1499', hasta: 1500 },
+  { titulo: 'Siglos XVI y XVII', hasta: 1700 },
+  { titulo: 'Siglo XVIII', hasta: 1800 },
+  { titulo: 'Siglo XIX', hasta: 1900 },
+  { titulo: 'Siglo XX en adelante', hasta: Infinity },
+];
+const REGIONES_ID = Object.keys(REGIONES);
+const A_MEDIDA = { orden: Infinity, titulo: 'Vestuario a medida' };
+
+/** Cada criterio dice, de una figura, el rótulo de su grupo y el orden de ese grupo en la hoja. */
+const CRITERIOS = {
+  region: ({ persona, aMedida }) => (aMedida ? A_MEDIDA : { orden: REGIONES_ID.indexOf(persona.region), titulo: REGIONES[persona.region] }),
+  epoca: ({ persona, aMedida, conAnio }) => {
+    if (aMedida && !conAnio) return A_MEDIDA;
+    const orden = EPOCAS.findIndex((e) => persona.anioRopa < e.hasta);
+    return { orden, titulo: EPOCAS[orden].titulo };
+  },
+};
+const AGRUPAR_ID = Object.keys(CRITERIOS);
+
+/** Reparte las figuras ({ indice, persona, aMedida, conAnio }) en [{ titulo, figuras }]; dentro de cada grupo siguen en su orden. */
+function agruparFiguras(figuras, criterio) {
+  const grupos = new Map();
+  for (const f of figuras) {
+    const { orden, titulo } = CRITERIOS[criterio](f);
+    if (!grupos.has(titulo)) grupos.set(titulo, { orden, titulo, figuras: [] });
+    grupos.get(titulo).figuras.push(f);
+  }
+  return [...grupos.values()].sort((a, b) => a.orden - b.orden).map(({ titulo, figuras: suyas }) => ({ titulo, figuras: suyas }));
+}
+
+/**
+ * Coloca los grupos en la rejilla: uno que cabe en lo que queda de la fila va al lado del anterior; si no, empieza fila.
+ * Devuelve { filas, grupos: [{ titulo, figuras, columna, fila, ancho }] }, con `ancho` en columnas.
+ */
+function colocarGrupos(grupos, columnas) {
+  let fila = 0, columna = 0;
+  const puestos = grupos.map((g) => {
+    if (columna && g.figuras.length > columnas - columna) { fila++; columna = 0; }
+    const puesto = { ...g, columna, fila, ancho: Math.min(g.figuras.length, columnas) };
+    fila += Math.ceil(g.figuras.length / columnas) - 1;
+    columna = g.figuras.length > columnas ? columnas : columna + g.figuras.length;
+    return puesto;
+  });
+  return { filas: fila + 1, grupos: puestos };
+}
+
+Object.assign(__e, { AGRUPAR_ID, agruparFiguras, colocarGrupos });
+return __e;
+})();
+
 __m['src/hoja/rejilla'] = (() => {
 const __e = {};
-// Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.
+// Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie
+// y, si la hoja va por grupos, el nombre de cada grupo encima de sus figuras.
 
-const { ALTO_FIGURA, ALTO_TITULO, ANCHO_FIGURA, armarLamina, crearAnidador, pieDeFigura } = __m['src/dibujo/lamina'];
+const { ALTO_FIGURA, ALTO_TITULO, ANCHO_FIGURA, armarLamina, crearAnidador, LINEA, pieDeFigura, TINTA } = __m['src/dibujo/lamina'];
+const { escapar } = __m['src/nucleo/texto'];
 const { etapaDeEdad } = __m['src/nucleo/edades'];
 
 const ANCHO_CELDA = 150;
 const ALTO_PIE = 44, MARGEN = 12;
+const ALTO_GRUPO = 30; // el rótulo de un grupo
 const MAX_ROTULO = 24;
 const QUIEN = { infantil: { f: 'Niña', m: 'Niño' }, adulta: { f: 'Mujer', m: 'Hombre' }, mayor: { f: 'Anciana', m: 'Anciano' } };
 
 /** Cómo se rotula a la persona al pie: niño o niña hasta los 12 años, anciano o anciana desde los 65. */
 const rotuloDe = ({ sexo, edad }) => `${QUIEN[etapaDeEdad(edad)][sexo]}, ${edad} años`;
 
-const acortar = (texto) => (texto.length > MAX_ROTULO ? `${texto.slice(0, MAX_ROTULO - 1)}…` : texto);
+const acortar = (texto, max = MAX_ROTULO) => (texto.length > max ? `${texto.slice(0, max - 1)}…` : texto);
 
-function dibujarHoja(figuras, { columnas, filas, titulo, etiquetas, detalle, compacto }) {
+/** El nombre del grupo con una línea debajo, a lo ancho de sus columnas. Si no cabe se acorta, y el nombre entero queda en su <title>. */
+function rotuloDeGrupo({ titulo, ancho }, x, y) {
+  const fin = x + ancho * ANCHO_CELDA - 12;
+  return `<g><title>${escapar(titulo)}</title><text x="${x + 6}" y="${y + 14}" font-size="12.5" font-weight="700" fill="${TINTA}">${escapar(acortar(titulo, ancho * 22 - 4))}</text>`
+    + `<path d="M${x + 6} ${y + 20}H${fin}" stroke="${LINEA}" stroke-width="1" fill="none"/></g>`;
+}
+
+/** `grupos`: los de `colocarGrupos`. Sin `conGrupos` hay uno solo y no se rotula. */
+function dibujarHoja(grupos, { columnas, filas, titulo, etiquetas, conGrupos, detalle, compacto }) {
   const anidar = crearAnidador({ detalle, compacto });
   const altoFila = ALTO_FIGURA + (etiquetas ? ALTO_PIE : 12);
   const W = columnas * ANCHO_CELDA + MARGEN * 2;
-  const H = ALTO_TITULO + filas * altoFila + MARGEN;
+  // Las filas donde empieza algún grupo llevan encima el lugar de su rótulo.
+  const conRotulo = new Set(conGrupos ? grupos.map((g) => g.fila) : []);
+  const yDeFila = (fila) => ALTO_TITULO + fila * altoFila + [...conRotulo].filter((f) => f <= fila).length * ALTO_GRUPO;
+  const H = yDeFila(filas - 1) + altoFila + MARGEN;
   let cuerpo = '';
-  for (const { indice, persona } of figuras) {
-    const col = (indice - 1) % columnas, fila = Math.floor((indice - 1) / columnas);
-    const x = MARGEN + col * ANCHO_CELDA + (ANCHO_CELDA - ANCHO_FIGURA) / 2, y = ALTO_TITULO + fila * altoFila;
-    cuerpo += anidar(persona, x, y);
-    if (etiquetas) cuerpo += pieDeFigura({ x: x + ANCHO_FIGURA / 2, y: y + ALTO_FIGURA + 14, principal: acortar(persona.titulo), detalle: rotuloDe(persona), cuerpoLetra: 11.5 });
+  for (const g of grupos) {
+    if (conGrupos) cuerpo += rotuloDeGrupo(g, MARGEN + g.columna * ANCHO_CELDA, yDeFila(g.fila) - ALTO_GRUPO);
+    g.figuras.forEach(({ persona }, i) => {
+      const col = g.columna + (i % columnas), fila = g.fila + Math.floor(i / columnas);
+      const x = MARGEN + col * ANCHO_CELDA + (ANCHO_CELDA - ANCHO_FIGURA) / 2, y = yDeFila(fila);
+      cuerpo += anidar(persona, x, y);
+      if (etiquetas) cuerpo += pieDeFigura({ x: x + ANCHO_FIGURA / 2, y: y + ALTO_FIGURA + 14, principal: acortar(persona.titulo), detalle: rotuloDe(persona), cuerpoLetra: 11.5 });
+    });
   }
   return armarLamina({ ancho: W, alto: H, titulo, cuerpo });
 }
@@ -7002,6 +7079,8 @@ const __e = {};
 
 const { generarPersona } = __m['src/generador/generador'];
 const { validarDetalle } = __m['src/generador/validacion'];
+const { sugerencia } = __m['src/nucleo/texto'];
+const { AGRUPAR_ID, agruparFiguras, colocarGrupos } = __m['src/hoja/grupos'];
 const { dibujarHoja } = __m['src/hoja/rejilla'];
 
 const PERSONAS_MIN = 1, PERSONAS_MAX = 60;
@@ -7016,15 +7095,17 @@ const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
  * opc: { semilla (1 por defecto), personas (un entero de 1 a 60, por defecto 12: cada una con la semilla `${semilla}:${i}`; o una
  * lista de objetos con las opciones de `generarPersona` de cada una), comun (opciones de `generarPersona` para todas, que cada
  * objeto de la lista puede pisar), columnas (1 a 12; por defecto la rejilla sale algo más ancha que alta), titulo, etiquetas
- * (true por defecto: atuendo, sexo y edad al pie de cada figura), detalle ('minimo' por defecto, 'medio'|'alto') y compacto (true: SVG más liviano) }.
- * Devuelve { svg, personas: [{ indice, persona }], titulo, columnas, filas }.
+ * (true por defecto: atuendo, sexo y edad al pie de cada figura), agrupar ('region' o 'epoca': junta las figuras y rotula cada grupo;
+ * la época es la del año pedido o, sin año, la de mediados del traje), detalle ('minimo' por defecto, 'medio'|'alto') y compacto (true: SVG más liviano) }.
+ * Devuelve { svg, personas: [{ indice, persona }], grupos: [{ titulo, indices }] (vacío sin `agrupar`), titulo, columnas, filas }.
  */
 function generarHoja(opc = {}) {
-  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, detalle = 'minimo', compacto } = opc;
+  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
   validarDetalle(detalle);
   if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
   if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
   if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
+  if (agrupar !== undefined && !AGRUPAR_ID.includes(agrupar)) throw new Error(`agrupar no válido: ${JSON.stringify(agrupar)}${sugerencia(agrupar, AGRUPAR_ID)}. Valores posibles: ${AGRUPAR_ID.join(', ')}.`);
   const lista = Array.isArray(personas) ? personas : null;
   const cantidad = lista ? lista.length : personas;
   if (!Number.isInteger(cantidad) || cantidad < PERSONAS_MIN || cantidad > PERSONAS_MAX) {
@@ -7036,11 +7117,16 @@ function generarHoja(opc = {}) {
 
   const figuras = Array.from({ length: cantidad }, (_, i) => {
     const opciones = { semilla: `${semilla}:${i + 1}`, ...comun, ...(lista ? lista[i] : {}) };
-    try { return { indice: i + 1, persona: generarPersona(opciones) }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
+    try { return { indice: i + 1, persona: generarPersona(opciones), aMedida: !!(opciones.vestir || opciones.prendas), conAnio: opciones.anio !== undefined }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
   });
-  const filas = Math.ceil(cantidad / cols);
+  const { filas, grupos } = colocarGrupos(agrupar ? agruparFiguras(figuras, agrupar) : [{ titulo: null, figuras }], cols);
   const nombre = titulo ?? `Hoja de contacto de ${cantidad} ${cantidad === 1 ? 'silueta' : 'siluetas'}`;
-  return { svg: dibujarHoja(figuras, { columnas: cols, filas, titulo: nombre, etiquetas, detalle, compacto }), personas: figuras, titulo: nombre, columnas: cols, filas };
+  return {
+    svg: dibujarHoja(grupos, { columnas: cols, filas, titulo: nombre, etiquetas, conGrupos: !!agrupar, detalle, compacto }),
+    personas: figuras.map(({ indice, persona }) => ({ indice, persona })),
+    grupos: agrupar ? grupos.map((g) => ({ titulo: g.titulo, indices: g.figuras.map((f) => f.indice) })) : [],
+    titulo: nombre, columnas: cols, filas,
+  };
 }
 
 Object.assign(__e, { COLUMNAS_MAX, COLUMNAS_MIN, PERSONAS_MAX, PERSONAS_MIN, generarHoja });

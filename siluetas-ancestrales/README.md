@@ -148,7 +148,16 @@ h.columnas;  // 5 (la rejilla sale algo más ancha que alta si no pides `columna
 generarHoja({ columnas: 3, personas: [{ atuendo: 'huaso' }, { region: 'roma', anio: 100, edad: 8 }, { etnia: 'maori', sexo: 'f' }] });
 ```
 
-Las opciones son `semilla`, `personas` (un entero de 1 a 60, o una lista de objetos con las opciones de `generarPersona`), `comun`, `columnas` (1 a 12), `titulo`, `etiquetas` (`false` quita los rótulos) `detalle` (`'minimo'` por defecto, para que pese poco) y `compacto` (`true`: un SVG algo más liviano). Desde la línea de comandos: `node bin/generar.js --hoja --cantidad 12 --columnas 4 --region andes --anio 1500 -o hoja.svg`. Para un PNG o un PDF, `node bin/exportar.js hoja.svg hoja.png`. El ejemplo guardado es [`ejemplos/hoja-de-contacto.svg`](ejemplos/hoja-de-contacto.svg).
+Con `agrupar` las figuras se juntan por región o por época, con el nombre de cada grupo encima. Los grupos chicos comparten fila:
+
+```js
+const g = generarHoja({ personas: 20, agrupar: 'region' });   // o 'epoca'
+g.grupos;    // [{ titulo: 'Roma', indices: [3, 11] }, …]: qué figuras cayeron en cada grupo
+```
+
+La época es la del `anio` que pidas; sin año, la de mediados del traje (`persona.anioRopa`), así que un traje que se usó durante muchos siglos cae en uno intermedio. Los cortes (hasta el 499, 500 a 1499, XVI y XVII, XVIII, XIX, XX en adelante) solo sirven para rotular. Lo vestido prenda por prenda va al final, en «Vestuario a medida».
+
+Las opciones son `semilla`, `personas` (un entero de 1 a 60, o una lista de objetos con las opciones de `generarPersona`), `comun`, `columnas` (1 a 12), `titulo`, `etiquetas` (`false` quita los rótulos de las figuras), `agrupar` (`'region'` o `'epoca'`), `detalle` (`'minimo'` por defecto, para que pese poco) y `compacto` (`true`: un SVG algo más liviano). Desde la línea de comandos: `node bin/generar.js --hoja --cantidad 12 --columnas 4 --region andes --anio 1500 -o hoja.svg` (y `--agrupar region|epoca`). Para un PNG o un PDF, `node bin/exportar.js hoja.svg hoja.png`. Los ejemplos guardados son [`ejemplos/hoja-de-contacto.svg`](ejemplos/hoja-de-contacto.svg) y [`ejemplos/hoja-por-epoca.svg`](ejemplos/hoja-por-epoca.svg).
 
 ## Vista de espalda
 
@@ -327,5 +336,4 @@ Por prioridad (de mayor a menor):
 2. **Vista lateral**: solo hay plan, sin código (ver [`docs/vista-lateral.md`](docs/vista-lateral.md)).
 3. **Más profundidad por país**: `node bin/cobertura.js --estado amarillo` lista dónde falta ropa propia.
 4. **Más poses y gestos.** Todas las regiones ya tienen trajes infantiles y de personas mayores; falta afinarlos por época y por pueblo dentro de cada región.
-5. **Hoja de contacto por grupos**: agrupar las figuras por región o por época, con un rótulo para cada grupo.
-6. **`pruebas/` en subcarpetas**: pide cambiar antes el comando de `CLAUDE.md` de la raíz (`node --test 'pruebas/*.test.js'`), en un PR aparte.
+5. **`pruebas/` en subcarpetas**: pide cambiar antes el comando de `CLAUDE.md` de la raíz (`node --test 'pruebas/*.test.js'`), en un PR aparte.

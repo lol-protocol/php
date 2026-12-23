@@ -92,3 +92,45 @@ test('los errores dicen qué opción falla y cuál es el rango válido', () => {
   assert.throws(() => generarHoja({ etiquetas: 'si' }), /etiquetas debe ser true o false/);
   assert.throws(() => generarHoja({ personas: [{}, { atuendo: 'no-existe' }] }), /Figura 2: /);
 });
+
+const MEZCLA = [{ atuendo: 'huaso' }, { atuendo: 'roma-mujer-comun' }, { atuendo: 'huaso' }, { atuendo: 'egipto-mujer-comun' }, { vestir: ['polo', 'pantalon-recto', 'zapatillas'] }];
+
+test('agrupar por región junta las figuras, ordena los grupos y los rotula sin perder ninguna', () => {
+  const h = generarHoja({ personas: MEZCLA, columnas: 4, agrupar: 'region' });
+  assert.deepEqual(h.grupos, [
+    { titulo: 'Egipto antiguo', indices: [4] }, { titulo: 'Roma', indices: [2] },
+    { titulo: 'Chile (campo, ciudad y colonia)', indices: [1, 3] }, { titulo: 'Vestuario a medida', indices: [5] },
+  ]);
+  for (const g of h.grupos) assert.ok(h.svg.includes(`<title>${g.titulo}</title>`), g.titulo);
+  assert.deepEqual(h.personas.map((p) => p.indice), [1, 2, 3, 4, 5]);
+  assert.equal(h.svg.match(/<svg x=/g).length, 5);
+  assert.equal(h.filas, 2); // 1 + 1 + 2 caben en la primera fila; la figura a medida empieza otra
+});
+
+test('agrupar por época usa el año pedido y, sin él, el de mediados del traje', () => {
+  const h = generarHoja({ personas: [{ atuendo: 'cubana-1950' }, { atuendo: 'roma-mujer-comun' }, { etnia: 'mapuche', anio: 1750 }, { atuendo: 'vikingo-hombre' }], agrupar: 'epoca' });
+  assert.deepEqual(h.grupos.map((g) => g.indices), [[2], [4], [3], [1]]);
+  assert.deepEqual(h.grupos.map((g) => g.titulo), ['Antigüedad (hasta el 499)', 'Años 500 a 1499', 'Siglo XVIII', 'Siglo XX en adelante']);
+  // Los bordes: el primer año de un grupo no se queda en el anterior.
+  const en = (anio) => generarHoja({ personas: [{ atuendo: 'huaso', anio }], agrupar: 'epoca' }).grupos[0].titulo;
+  assert.deepEqual([499, 500, 1499, 1500, 1799, 1800, 1899, 1900].map(en), ['Antigüedad (hasta el 499)', 'Años 500 a 1499', 'Años 500 a 1499', 'Siglos XVI y XVII', 'Siglo XVIII', 'Siglo XIX', 'Siglo XIX', 'Siglo XX en adelante']);
+});
+
+test('las figuras de una hoja agrupada no se pisan ni se salen, con cualquier número de columnas', () => {
+  for (const agrupar of ['region', 'epoca']) for (const columnas of [1, 2, 3, 5, 12]) {
+    const h = generarHoja({ semilla: 4, personas: 14, columnas, agrupar });
+    const [, W, H] = /viewBox="0 0 (\d+) (\d+)"/.exec(h.svg).map(Number);
+    const lugares = [...h.svg.matchAll(/<svg x="([\d.]+)" y="([\d.]+)" width="(\d+)" height="(\d+)"/g)].map((m) => m.slice(1).map(Number));
+    assert.equal(lugares.length, 14);
+    lugares.forEach(([x, y, w, a], i) => {
+      assert.ok(x + w <= W && y + a <= H, `${agrupar}/${columnas}: figura fuera de la hoja`);
+      for (const [x2, y2] of lugares.slice(i + 1)) assert.ok(Math.abs(x - x2) >= w || Math.abs(y - y2) >= a, `${agrupar}/${columnas}: dos figuras se pisan`);
+    });
+    assert.deepEqual(h.grupos.flatMap((g) => g.indices).sort((p, q) => p - q), Array.from({ length: 14 }, (_, i) => i + 1));
+  }
+});
+
+test('sin agrupar no hay grupos, y un criterio que no existe es un error', () => {
+  assert.deepEqual(generarHoja({ personas: 2 }).grupos, []);
+  assert.throws(() => generarHoja({ personas: 2, agrupar: 'regoin' }), /agrupar no válido: "regoin" \(¿quisiste decir «region»\?\)/);
+});

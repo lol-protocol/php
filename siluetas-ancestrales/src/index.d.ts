@@ -71,6 +71,8 @@ export interface Persona {
   atuendo: string | null;
   region: string;
   epoca: [number, number];
+  /** El año de la ropa: el pedido o, sin él, el de mediados del traje. */
+  anioRopa: number;
   clase: string;
   cuerpo: unknown;
   rostro: unknown;
@@ -144,10 +146,11 @@ export interface OpcionesHoja {
   columnas?: number;
   titulo?: string;
   etiquetas?: boolean;
+  agrupar?: 'region' | 'epoca';
   detalle?: Detalle;
   compacto?: boolean;
 }
-export interface Hoja { svg: string; titulo: string; columnas: number; filas: number; personas: Array<{ indice: number; persona: Persona }> }
+export interface Hoja { svg: string; titulo: string; columnas: number; filas: number; personas: Array<{ indice: number; persona: Persona }>; grupos: Array<{ titulo: string; indices: number[] }> }
 export const PERSONAS_MIN: number;
 export const PERSONAS_MAX: number;
 export const COLUMNAS_MIN: number;
