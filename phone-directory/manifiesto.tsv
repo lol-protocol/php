@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	136	110	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	141	114	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	35	28	Markdown			no	no	📋🔴🟠🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	607	457	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -84,7 +84,7 @@ src/PhoneDirectory/Database/JuridicalEntityPDODatabase.php	(auto) define Juridic
 src/PhoneDirectory/Database/PagedQueries.php	One page of a query, for EntityPDODatabase: paging that never leaves a page short because of rows a reader may not see.	73	37	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/PhoneDirectoryPDODatabase.php	(auto) define PhoneDirectoryPDODatabase	99	70	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/PublishableMarks.php	Marking a business publishable and taking the mark back (owner only), for JuridicalEntityPDODatabase.	60	23	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/PhoneDirectory/Database/RowQueries.php	Las consultas de una fila o de todas, para EntityPDODatabase: buscar por id o teléfono, listar, borrar, contar y vaciar.	99	60	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Database/RowQueries.php	Las consultas de una fila o de todas, para EntityPDODatabase: buscar por id o teléfono, listar, borrar, contar y vaciar.	107	60	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/RowValues.php	Typed reads of the values of a database row, which PDO hands over as mixed.	68	37	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/SearchCriteria.php	The WHERE clause of a search by criteria, and the search by one column's text, for EntityPDODatabase.	98	51	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/Tables/JuridicalEntitiesTable.php	La tabla de empresas (juridical_entities): su nombre, sus columnas y el SQL que no cambia. Sin lógica.	56	44	PHP	PHP >=8.1	75	sí	no		no	💬
