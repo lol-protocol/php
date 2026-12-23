@@ -2,7 +2,7 @@
 
 Plugin reutilizable que envía el boletín de cada plataforma. Se integra a una plataforma a la vez, de forma independiente, y tiene un core común con dos estrategias de programación: ventana por usuario en Conce y fecha fija (día 15 de cada mes) en Plataforma POS.
 
-> **Estado: borrador de diseño v0.1.** Del plugin solo hay cálculos puros, en `plugin/`: el perfil y la ventana de envío de Conce y de POS, y la agrupación de novedades. Hay además un comprobador de coherencia de los documentos (ver «Comprobar los documentos»). El stack es PHP 8.3 plano con PDO y un PostgreSQL propio del plugin. Lo demás no se implementa hasta resolver las decisiones pendientes de [`docs/05-riesgos-y-pendientes.md`](docs/05-riesgos-y-pendientes.md).
+> **Estado: borrador de diseño v0.1.** Del plugin solo hay cálculos puros, en `plugin/` (ver la tabla). Hay además un comprobador de coherencia de los documentos (ver «Comprobar los documentos»). El stack es PHP 8.3 plano con PDO y un PostgreSQL propio del plugin. Lo demás no se implementa hasta resolver las decisiones pendientes de [`docs/05-riesgos-y-pendientes.md`](docs/05-riesgos-y-pendientes.md).
 
 ## Qué hay aquí
 
