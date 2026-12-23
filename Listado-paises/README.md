@@ -232,7 +232,7 @@ coincide con ellas en general: la corrupción mediana sube con IO (ver «Resumen
 IO 5 solo Singapur no es «libre» (es «parcial»).
 **Ajustes hechos al contrastar** (decididos): bajaron de IO 4 a IO 3 las cinco monarquías del
 Golfo (Arabia Saudita, Baréin, Catar, Emiratos Árabes Unidos y Omán), por el control estatal de
-internet, y Paraguay, Filipinas e Indonesia, por su corrupción alta (índice por debajo de 35). El
+internet, y Paraguay, Filipinas e Indonesia, por su corrupción alta (índices de 24, 33 y 37). El
 comentario de cada uno nombra el factor.
 
 **Prioridad** = IG × IO (1 a 25). Ordena la tabla; no es un tercer índice.
@@ -459,10 +459,10 @@ comparar países entre sí, no como conteo exacto.**
   contra 5,8). No es un error del cálculo, y la cifra de esos dos países no sirve como «nacidos en
   su territorio».
 - **Un salto de la fuente entre 1790 y 1800.** La serie de Our World in Data empalma HYDE (hasta 1790)
-  con Gapminder (desde 1800), y en diez países las dos no coinciden: Benín baja de 3,0 a 0,6
-  millones, Etiopía sube de 2,8 a 12,0, Sierra Leona de 21 mil a 794 mil, y también Bután, Brunéi,
-  Catar, Gambia, Macao, Mauricio y Samoa. Se dejó como viene, porque no se puede saber cuál de los
-  dos lados es el correcto. Pesa poco: esos diez años suman unos 3 millones de nacidos de los
+  con Gapminder (desde 1800), y en nueve países una es más de tres veces la otra: Benín baja de 3,0 a
+  0,6 millones, Etiopía sube de 2,8 a 12,0, Sierra Leona de 21 mil a 794 mil, y también Bután, Brunéi,
+  Catar, Gambia, Mauricio y Samoa. En otros trece, entre dos y tres veces. Se dejó como viene, porque no se puede saber cuál de los
+  dos lados es el correcto. Pesa poco: en esos nueve países, esos diez años suman unos 3 millones de nacidos de los
   88 600 millones del total.
 - Antes de 1500, casi todo viene de las estimaciones de HYDE por país, que son gruesas.
 - **América precolombina, ajustada a Denevan** (`ajustar_america`). HYDE da unos 60 millones para

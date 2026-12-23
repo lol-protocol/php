@@ -6,11 +6,18 @@ from comun import filas_csv, exportados
 _MIN_VECINOS = 4
 
 
-def _exceso_sobre_vecinos(valor, vecinos):
-    """`valor` entre la mediana de `vecinos`, o None si hay menos de _MIN_VECINOS con dato."""
+def _exceso_en_ventana(valor_de, clave, ventana):
+    """`valor_de(clave)` entre la mediana de los valores de las claves a ±`ventana` de ella (sin la propia).
+
+    `valor_de(k)` devuelve el número de la clave `k`, o None si esa clave no está en la serie. El resultado es None
+    si `clave` no está o si hay menos de _MIN_VECINOS vecinos con dato (los extremos de la serie).
+    """
+    valor = valor_de(clave)
+    if valor is None:
+        return None
+    vecinos = sorted(v for k in range(clave - ventana, clave + ventana + 1) if k != clave and (v := valor_de(k)) is not None)
     if len(vecinos) < _MIN_VECINOS:
         return None
-    vecinos = sorted(vecinos)
     mitad = len(vecinos) // 2
     mediana = vecinos[mitad] if len(vecinos) % 2 else (vecinos[mitad - 1] + vecinos[mitad]) / 2
     return valor / mediana
@@ -39,10 +46,7 @@ def exceso_de_muertes_londres(anio, ventana=5):
     promedio de toda la serie. Devuelve None si el año falta o hay menos de 4 vecinos con dato.
     """
     serie = _muertes_de_londres()
-    if anio not in serie:
-        return None
-    vecinos = [serie[a][0] for a in range(anio - ventana, anio + ventana + 1) if a != anio and a in serie]
-    return _exceso_sobre_vecinos(serie[anio][0], vecinos)
+    return _exceso_en_ventana(lambda a: serie[a][0] if a in serie else None, anio, ventana)
 
 
 @functools.cache
@@ -75,9 +79,7 @@ def exceso_de_mortalidad_inglaterra(anio, vecinos=2):
     posicion = next((i for i, punto in enumerate(serie) if punto[0] == anio), None)
     if posicion is None:
         return None
-    mortalidades_vecinas = [serie[j][2] for j in range(posicion - vecinos, posicion + vecinos + 1)
-                            if j != posicion and 0 <= j < len(serie)]
-    return _exceso_sobre_vecinos(serie[posicion][2], mortalidades_vecinas)
+    return _exceso_en_ventana(lambda j: serie[j][2] if 0 <= j < len(serie) else None, posicion, vecinos)
 
 
 def anios_de_mortalidad_anormal_inglaterra(umbral=1.15):

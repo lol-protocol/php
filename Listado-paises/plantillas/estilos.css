@@ -1,7 +1,7 @@
 /* Una columna de atlas: cabecera con el índice elegido, mapa coroplético a todo el ancho con su
    leyenda, filtros en una fila y la tabla ordenable que hace de vista de datos. */
 :root {
-  --bg: #f9f9f7; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e; --tenue: #898781;
+  --bg: #f9f9f7; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e; --tenue: #6b6963;
   --linea: #e1e0d9; --borde: rgba(11, 11, 11, 0.10); --acento: #256abf; --acento-tinta: #fcfcfb;
   --q1: #86b6ef; --q2: #5598e7; --q3: #2a78d6; --q4: #1c5cab; --q5: #0d366b;
   --excluido: #d6d4cc; --rayado: #8f8d86; --fuera: #ecebe6; --resalte: #0b0b0b;
@@ -35,6 +35,7 @@ body {
 }
 .pagina { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
 h1 { font: 600 2rem/1.1 var(--f-titulo); letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+main { display: grid; gap: 20px; min-width: 0; }
 .cabecera { display: grid; gap: 10px; }
 .bajada { color: var(--tinta-2); margin: 0; max-width: 68ch; }
 .selector { display: inline-flex; border: 1px solid var(--borde); border-radius: 8px; padding: 3px; gap: 3px;
@@ -97,6 +98,7 @@ tbody tr:hover { background: var(--bg); }
 .rayado { background: repeating-linear-gradient(45deg, var(--excluido) 0 3px, var(--rayado) 3px 4.5px); }
 .vacio { color: var(--tenue); }
 .ficha.aviso { border-color: var(--q4); color: var(--tinta); cursor: help; margin-left: 4px; }
+#sin-resultados { margin: 0; color: var(--tinta-2); }
 .pie { color: var(--tenue); font-size: 0.82rem; margin: 0; max-width: 90ch; }
 @media (max-width: 560px) { h1 { font-size: 1.6rem; } .filtros .cuenta { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .pais { transition: none; } }

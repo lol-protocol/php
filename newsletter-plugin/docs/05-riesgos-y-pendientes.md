@@ -58,9 +58,12 @@ Registradas también en docs/00-inconsistencias.md.
 52. **Límite de enlaces nuevos** (10-dic-2026): máximo 3 solicitudes por correo al día, con la misma respuesta y sin guardar el correo en claro.
 53. **Canal de la alerta** (10-dic-2026): correo a una dirección de la plataforma que define cada integración.
 54. **Respaldo del PostgreSQL** (10-dic-2026): lo cubre el respaldo del VPS del host (pendiente 9).
-55. **Excepción para cálculos puros** (23-dic-2026): se pueden implementar antes de cumplir la decisión 40 las funciones que solo calculan, sin base de datos, sin correo y sin datos de personas. La primera es el perfil de frecuencia de Conce (`plugin/Perfil/PerfilConce.php`), y la segunda, su ventana de envío (`plugin/Ventana/VentanaConce.php`). Todo lo demás sigue esperando.
+55. **Excepción para cálculos puros** (23-dic-2026): se pueden implementar antes de cumplir la decisión 40 las funciones que solo calculan, sin base de datos, sin correo y sin datos de personas. La primera es el perfil de frecuencia de Conce (`plugin/Perfil/PerfilConce.php`), y la segunda, su ventana de envío (`plugin/Ventana/VentanaConce.php`). Les siguen el perfil de contenido y la ventana mensual de POS (`PerfilPos.php` y `VentanaPos.php`), y la agrupación de novedades (`plugin/Cola/Agrupacion.php`). Todo lo demás sigue esperando.
 56. **Quien nunca inició sesión** (23-dic-2026): en Conce tiene el perfil latente, un correo cada 30 días.
 57. **Hora del boletín en Conce** (23-dic-2026): la ventana cuenta desde el último envío o, si no hubo ninguno, desde la confirmación del alta, y vence a las 09:00 en la zona de la persona. Nada sale entre las 00:00 y las 09:00: una novedad de madrugada espera.
+58. **Perfiles de POS, casos sin definir** (23-dic-2026): quien tiene entre 1 y 39 títulos es explorador; quien no tiene colección ni actividad no tiene perfil y recibe solo el contenido general.
+59. **Reintentos de POS** (23-dic-2026): hasta que termine el día 15 en Santiago. Quien no lo reciba ese día espera al mes siguiente.
+60. **Novedades repetidas** (23-dic-2026): si la misma novedad está en la cola más de una vez, sale una sola vez en el correo y las demás se retiran.
 
 ## Decisiones pendientes
 

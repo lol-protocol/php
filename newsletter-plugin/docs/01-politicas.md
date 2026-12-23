@@ -44,7 +44,8 @@ Señales de contenido que **no** cambian la frecuencia: cantidad de apellidos di
 El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 18-nov-2026).
 
 - **Coleccionista:** tiene colección propia con al menos M títulos guardados. **[SUPUESTO]** Valor inicial: M = 40 (decidido el 2-dic-2026), a calibrar con datos de uso. Recibe bloque de estadísticas de su colección.
-- **Explorador:** sin colección propia, con etiquetados o lecturas. Recibe recomendaciones de autores similares.
+- **Explorador:** con menos de M títulos guardados, o sin colección propia pero con etiquetados o lecturas. Recibe recomendaciones de autores similares.
+- **Sin perfil:** sin colección ni actividad. Recibe solo el contenido general, sin bloque de perfil (decidido el 23-dic-2026; docs/05, decisión 58).
 
 ---
 
@@ -53,6 +54,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 - Cada contenido nuevo se encola con su ventana objetivo.
 - Al vencer la ventana del usuario sale un solo correo con todo lo pendiente.
 - Si no hay contenido, no se envía nada.
+- Si la misma novedad está encolada más de una vez, sale una sola vez y las repetidas se retiran de la cola (decidido el 23-dic-2026).
 - No existe vía urgente en el newsletter.
 - Si un contenido deja de ser válido antes del envío (por ejemplo, el apellido se elimina del árbol), se retira de la cola.
 - Un cambio de perfil no altera los ítems ya encolados. Aplica desde la siguiente ventana.
@@ -99,7 +101,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 - Las ventanas se calculan en la zona horaria de su suscripción (`subscriptions.zona_horaria`, docs/02, §3).
 - Conce: la ventana cuenta desde el último envío o, si no hubo ninguno, desde la confirmación del alta. Vence a las 09:00, hora de la persona, del día que toca según su intervalo, contado en días de calendario. Si venció sin novedades, la primera que llegue sale enseguida, salvo entre las 00:00 y las 09:00 de la persona, que espera a las 09:00 (decidido el 23-dic-2026; docs/05, decisión 57).
 - El cron corre cada hora en UTC y evalúa qué ventanas vencieron.
-- POS: envío el día 15 a las 09:00, hora de Santiago. **[SUPUESTO]** No hay fecha firme para el primer envío (decidido el 18-nov-2026).
+- POS: envío el día 15 a las 09:00, hora de Santiago. Se reintenta hasta que termina ese día; quien no lo recibe espera al mes siguiente (decidido el 23-dic-2026; docs/05, decisión 59). **[SUPUESTO]** No hay fecha firme para el primer envío (decidido el 18-nov-2026).
 
 ---
 

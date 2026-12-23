@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Plantillas;
 
+use PortadasSvg\Dibujo\EstiloDelAutor;
 use PortadasSvg\Dibujo\EstiloDelSubtitulo;
 use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
@@ -22,7 +23,9 @@ final class Tipografica extends Plantilla
     private const BARRA_ALTO = 1.2;
     /** Autor: distancia de su línea base al borde superior, tamaño y espaciado entre letras. */
     private const AUTOR_Y = 28.0;
-    private const AUTOR = [4.4, 3.2, 1.0];
+    private const AUTOR_TAMANO_MAX = 4.4;
+    private const AUTOR_TAMANO_MIN = 3.2;
+    private const AUTOR_ESPACIADO = 1.0;
     /** Título: distancia al borde superior del corte, alto disponible (fracción del alto) y tamaño. */
     private const TITULO_Y = 36.0;
     private const TITULO_ALTO = 0.28;
@@ -51,7 +54,7 @@ final class Tipografica extends Plantilla
         $ancho = $panel->ancho - 2 * self::MARGEN;
 
         $svg = $this->rectangulo(new Rectangulo($x, $panel->y + self::BARRA_Y, self::BARRA_ANCHO, self::BARRA_ALTO), ['fill' => $colores['acento']]);
-        $svg .= $this->rotuloDelAutor($libro, $x, $panel->y + self::AUTOR_Y, $ancho, self::AUTOR, 'start', $colores['acento']);
+        $svg .= $this->rotuloDelAutor($libro, $x, $panel->y + self::AUTOR_Y, $ancho, 'start', new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['acento']));
 
         $svg .= $this->tituloYSubtitulo(
             $libro, $x, $ancho, 'start', $panel->y + self::TITULO_Y, $panel->alto * self::TITULO_ALTO, false,

@@ -54,7 +54,7 @@ flowchart LR
 ```mermaid
 flowchart TD
   A["Cron horario: ¿es el día 15 a las 09:00 hora Santiago?"] --> B["Leer suscriptores activos de POS"]
-  B --> C["Segmentar: coleccionista o explorador"]
+  B --> C["Segmentar: coleccionista, explorador o sin perfil"]
   C --> D["ContentProvider POS arma fragmentos del mes"]
   D --> E{"¿Hay contenido?"}
   E -- No --> F["No enviar"]
