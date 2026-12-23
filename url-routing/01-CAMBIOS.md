@@ -198,3 +198,9 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ⏱️ `Support/Seguridad/RateLimiter.php` (102 → 100): solo se acorta el comentario de `VENTANA_MAXIMA`.
 - 🔐 `Controllers/Concerns/ConPropietario.php` (102 → 72): el usuario fijo de la cuenta (`usuario()`, `conUsuario()`, `sinUsuario()`) pasa al trait `ConUsuarioFijo`, que `ConPropietario` usa; los controladores no cambian.
 - ✅ Con esto, ningún archivo activo de `src/` pasa de 100 líneas (`QueryCache` y `PersonaCli` están `@deprecated`). Sin cambio de comportamiento ni de pruebas.
+
+## 🔚 Un salto de línea final ya no pasa por válido
+- 🐞 En PHP, el `$` del final de una expresión regular también acepta un salto de línea final. `Constancias::rectificar()` anotaba `"personas.apellidos\n"` tal cual en el registro de correcciones; ahora lo rechaza (`\z`).
+- 🛡️ El mismo cambio en las guardas que usan el texto entero: `Identificador` (alias, palabra y columna), `Sentencias`, el nombre de sitio de `Respaldo` y la clave pública de `Cifrado`.
+- 🔍 Las rutas no estaban afectadas: el router no decodifica la dirección, así que un `%0A` nunca llega como salto de línea.
+- 🧪 2 pruebas nuevas y 3 casos más en pruebas que ya estaban.
