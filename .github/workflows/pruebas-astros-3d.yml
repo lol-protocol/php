@@ -9,10 +9,12 @@ on:
     paths:
       - "astros-3d/**"
       - ".github/workflows/pruebas-astros-3d.yml"
+      - ".github/actions/instalar-chromium/**"
   pull_request:
     paths:
       - "astros-3d/**"
       - ".github/workflows/pruebas-astros-3d.yml"
+      - ".github/actions/instalar-chromium/**"
   workflow_dispatch:
 
 permissions:
@@ -66,15 +68,13 @@ jobs:
           node-version: '22'
 
       # El proyecto no tiene dependencias: Playwright y axe-core solo hacen falta para esta prueba.
-      - name: Instalar Playwright, axe-core y Chromium
-        run: |
-          npm install --no-save --no-package-lock playwright@1.65.0 axe-core@4.14.1
-          # Hasta tres intentos de 5 minutos: el espejo de apt a veces no resuelve o se cuelga (fallo de red del runner).
-          for intento in 1 2 3; do
-            timeout 300 npx playwright install --with-deps chromium && break
-            [ "$intento" = 3 ] && exit 1
-            sleep 20
-          done
+      - name: Instalar Playwright y axe-core
+        run: npm install --no-save --no-package-lock playwright@1.65.0 axe-core@4.14.1
+
+      - name: Instalar Chromium
+        uses: ./.github/actions/instalar-chromium
+        with:
+          working-directory: astros-3d
 
       # index.html en Chromium con WebGL por software: carga sin errores ni avisos, dibuja los 52 astros, los gestos,
       # el teclado y el giro funcionan, se recupera de una pérdida del contexto y axe-core (claro y oscuro, a 1200 y

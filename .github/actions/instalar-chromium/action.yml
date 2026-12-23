@@ -1,0 +1,18 @@
+name: Instalar Chromium para Playwright
+description: >-
+  Instala el Chromium de Playwright y las bibliotecas del sistema que necesita, con hasta tres intentos. Lo usan los
+  workflows con pruebas de navegador, que repetían el bucle tal cual. Hace falta antes un checkout (una acción local se lee
+  del repositorio) y Playwright ya instalado, en la carpeta o global: así la versión la sigue eligiendo cada proyecto.
+
+inputs:
+  working-directory:
+    description: Carpeta con el node_modules que trae Playwright (`defaults.run` no se aplica a una acción)
+    default: '.'
+
+runs:
+  using: composite
+  steps:
+    - name: Instalar Chromium
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: bash "$GITHUB_ACTION_PATH/instalar.sh"
