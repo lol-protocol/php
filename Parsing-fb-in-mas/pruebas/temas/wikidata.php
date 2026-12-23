@@ -42,7 +42,7 @@ return [
     },
 
     'identificadores: «Q42» sí; una palabra que empieza por Q, un número solo o texto de más, no' => static function (): void {
-        igual('wikidata: esId', [true, false, false, false, false], array_map([Wikidata::class, 'esId'], ['Q42', 'Quito', '42', 'Q42 ', 'P31']));
+        igual('wikidata: esId', [true, false, false, false, false, false], array_map([Wikidata::class, 'esId'], ['Q42', 'Quito', '42', 'Q42 ', "Q42\n", 'P31']));
     },
 
     'prefiltro' => static function (): void {

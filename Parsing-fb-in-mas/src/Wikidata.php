@@ -361,7 +361,7 @@ final class Wikidata
     /** Si el texto es un identificador de entidad de Wikidata completo («Q42»), no una palabra que empieza por Q. */
     public static function esId(string $texto): bool
     {
-        return preg_match('/^Q\d+$/', $texto) === 1;
+        return preg_match('/^Q\d+\z/', $texto) === 1;
     }
 
     /**
