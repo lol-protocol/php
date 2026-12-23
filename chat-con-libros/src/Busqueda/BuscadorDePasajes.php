@@ -81,10 +81,7 @@ final class BuscadorDePasajes
      */
     private function porBm25(array $terminos, int $max): array
     {
-        $coseno = [];
-        foreach ($this->indice->buscar($terminos, count($this->unidades)) as $r) {
-            $coseno[$r['pasaje']] = $r['puntaje'];
-        }
+        $coseno = $this->indice->cosenos($terminos);
         $pasajes = [];
         foreach ($this->indice->buscarBm25($terminos, count($this->unidades)) as $r) {
             if (count($pasajes) >= $max) {
