@@ -22,32 +22,58 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/cargar.php';
 
+/**
+ * @param list<string> $argv
+ * @return array{modo: string, segundo: string, minimo: float} modo: «ver», «escribir» o «comprobar»
+ * @throws InvalidArgumentException con el mensaje para mostrar si un argumento no se conoce o no vale
+ */
+function leerArgumentos(array $argv): array
+{
+    $opciones = ['modo' => 'ver', 'segundo' => DATOS_DINAMICOS . '/segundo-etiquetador.json', 'minimo' => MIN_ACUERDO_POR_DEFECTO];
+    foreach (array_slice($argv, 1) as $argumento) {
+        if ($argumento === '--escribir' || $argumento === '--comprobar') {
+            $opciones['modo'] = substr($argumento, 2);
+        } elseif (str_starts_with($argumento, '--segundo=')) {
+            $opciones['segundo'] = substr($argumento, 10);
+        } elseif (preg_match('/^--min-acuerdo=(\d+(?:\.\d+)?)\z/', $argumento, $coincidencia) === 1 && (float) $coincidencia[1] <= 100) {
+            $opciones['minimo'] = (float) $coincidencia[1];
+        } else {
+            throw new InvalidArgumentException("Argumento desconocido o inválido: $argumento");
+        }
+    }
+    return $opciones;
+}
+
+/**
+ * Lo que lee el revisor: las citas, el segundo etiquetador (o null si no hay archivo) y el registro de revisiones.
+ *
+ * @return array{array<int, mixed>, array<string, mixed>|null, array{cabecera: string, filas: list<array{int, array<string, string>}>}}
+ * @throws RuntimeException|JsonException si un archivo no se puede leer o no tiene la forma esperada
+ */
+function leerEntradas(string $rutaSegundo): array
+{
+    $citas = leerJson(DATOS_DINAMICOS . '/citas.json')['citas'] ?? [];
+    $segundo = is_file($rutaSegundo) ? leerJson($rutaSegundo) : null;
+    if ($segundo !== null && (!esTextoNoVacio($segundo['herramienta'] ?? null) || !is_array($segundo['etiquetas'] ?? null))) {
+        throw new RuntimeException("$rutaSegundo debe tener «herramienta» y «etiquetas».");
+    }
+    return [$citas, $segundo, leerRevisiones(ARCHIVO_REVISIONES)];
+}
+
 /** @param list<string> $argv */
 function main(array $argv): int
 {
-    $modo = 'ver';
-    $rutaSegundo = DATOS_DINAMICOS . '/segundo-etiquetador.json';
-    $minimo = MIN_ACUERDO_POR_DEFECTO;
-    foreach (array_slice($argv, 1) as $argumento) {
-        if ($argumento === '--escribir' || $argumento === '--comprobar') {
-            $modo = substr($argumento, 2);
-        } elseif (str_starts_with($argumento, '--segundo=')) {
-            $rutaSegundo = substr($argumento, 10);
-        } elseif (preg_match('/^--min-acuerdo=(\d+(?:\.\d+)?)\z/', $argumento, $coincidencia) === 1 && (float) $coincidencia[1] <= 100) {
-            $minimo = (float) $coincidencia[1];
-        } else {
-            fwrite(STDERR, "Argumento desconocido o inválido: $argumento\n");
-            return 1;
-        }
+    try {
+        $opciones = leerArgumentos($argv);
+    } catch (InvalidArgumentException $error) {
+        fwrite(STDERR, $error->getMessage() . "\n");
+        return 1;
     }
+    $modo = $opciones['modo'];
+    $minimo = $opciones['minimo'];
 
     try {
-        $citas = leerJson(DATOS_DINAMICOS . '/citas.json')['citas'] ?? [];
-        $segundo = is_file($rutaSegundo) ? leerJson($rutaSegundo) : null;
-        if ($segundo !== null && (!esTextoNoVacio($segundo['herramienta'] ?? null) || !is_array($segundo['etiquetas'] ?? null))) {
-            throw new RuntimeException("$rutaSegundo debe tener «herramienta» y «etiquetas».");
-        }
-        $registro = leerRevisiones(ARCHIVO_REVISIONES);
+        [$citas, $segundo, $registro] = leerEntradas($opciones['segundo']);
     } catch (RuntimeException | JsonException $error) {
         fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
         return 1;

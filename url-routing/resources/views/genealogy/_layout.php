@@ -17,6 +17,9 @@ if (ctype_digit($primero) && (http_response_code() ?: 200) === 200 && !\App\Supp
     // And a persona's page, to ask for her data (SolicitudController): only for a persona, which is a 10-digit id.
     if (\App\Support\Nucleo\ServiceLocator::getInstance()->getRouter()->typeForLength(strlen($primero)) === 'persona') {
         $pedirDatos = '/s/' . $primero . '/';
+        // And to ask for her not to be shown (ExclusionSolicitudController). The same link on every persona page: a
+        // masked one, a withdrawn one and an excluded one all answer 200, so its presence tells nothing about her.
+        $pedirExclusion = '/q/' . $primero . '/';
     }
 }
 include __DIR__ . '/../_layout.php';
