@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { openApp, root } from "./browser.js";
 
 export const app = await openApp();
-export const { skip } = app;
 
 export const bundle = JSON.parse(readFileSync(join(root, "countries", "built", "index.json"), "utf-8"));
 export const laws = bundle.countries.flatMap((c) => c.laws.map((law) => ({ ...law, tld: c.tld, region: c.region })));

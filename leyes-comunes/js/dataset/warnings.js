@@ -2,28 +2,27 @@
 import { isRealDate } from "./checks.js";
 import { findLaw } from "./find-law.js";
 
-export function newerSourceWarnings(sources, records) {
-  const warnings = [];
-  for (const s of sources) {
-    const law = findLaw(records, s.country_code, s.law_name);
-    if (law?.last_checked && isRealDate(s.checked) && s.checked > law.last_checked) {
-      warnings.push(`${law.country_code} "${law.law_name}" ${s.field}: its source was checked on ${s.checked}, after the row's last_checked (${law.last_checked}); bring last_checked up to date`);
-    }
-  }
-  return warnings;
-}
+/** What `about(law, source)` says, if anything, of each source whose law is known and whose date is a real one. */
+const warningsOf = (sources, records, about) =>
+  sources
+    .filter((s) => isRealDate(s.checked))
+    .flatMap((s) => {
+      const law = findLaw(records, s.country_code, s.law_name);
+      const warning = law && about(law, s);
+      return warning ? [`${law.country_code} "${law.law_name}" ${s.field}: ${warning}`] : [];
+    });
 
-export function staleSourceWarnings(sources, records, changes) {
-  const warnings = [];
-  for (const s of sources) {
-    const law = findLaw(records, s.country_code, s.law_name);
-    if (!law || !isRealDate(s.checked)) continue;
+export const newerSourceWarnings = (sources, records) =>
+  warningsOf(sources, records, ({ last_checked: row }, { checked }) =>
+    row && checked > row && `its source was checked on ${checked}, after the row's last_checked (${row}); bring last_checked up to date`
+  );
+
+export const staleSourceWarnings = (sources, records, changes) =>
+  warningsOf(sources, records, (law, { field, checked }) => {
     const later = changes
-      .filter((c) => c.country_code === law.country_code && c.law_name === law.law_name && c.field === s.field && c.date > s.checked)
+      .filter((c) => c.country_code === law.country_code && c.law_name === law.law_name && c.field === field && c.date > checked)
       .map((c) => c.date)
       .sort()
       .pop();
-    if (later) warnings.push(`${law.country_code} "${law.law_name}" ${s.field}: changed on ${later}, but its source was last checked on ${s.checked}`);
-  }
-  return warnings;
-}
+    return later && `changed on ${later}, but its source was last checked on ${checked}`;
+  });
