@@ -74,6 +74,21 @@ trait ConPeticion
         return ErrorPage::page(405, Textos::t('error.405'));
     }
 
+    /**
+     * For a URL that shows a form on GET and receives it on POST: null when it was sent with a valid CSRF token;
+     * otherwise the answer, which is the page ($pagina draws it) or the 403 that refuses it.
+     *
+     * @param callable(): string $pagina
+     */
+    protected function paginaSinEnviar(callable $pagina): ?string
+    {
+        if (!$this->esPost()) {
+            return $pagina();
+        }
+
+        return $this->validateCsrfToken() ? null : $this->handleForbidden();
+    }
+
     /** Null when this request is a POST with a valid CSRF token; otherwise the 405 or 403 that refuses it. */
     protected function exigirPost(): ?string
     {

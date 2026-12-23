@@ -56,6 +56,6 @@ final class VentanaConce
      */
     public function puedeEnviar(DateTimeImmutable $ahora): bool
     {
-        return $this->vencida($ahora) && (int) $ahora->setTimezone($this->zona)->format('G') >= self::HORA_DE_ENVIO;
+        return $this->vencida($ahora) && HoraLocal::llego($ahora, $this->zona, self::HORA_DE_ENVIO);
     }
 }

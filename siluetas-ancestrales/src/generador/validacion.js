@@ -6,7 +6,7 @@ import { PIELES, CABELLOS } from '../../datos/catalogo/colores/pieles-cabellos.j
 import { PRENDAS } from '../../datos/catalogo/prendas/index.js';
 import { REGIONES } from '../../datos/catalogo/atuendos/index.js';
 import { PEINADOS_ID, TOCADOS_ID } from '../figura/cabeza/cabeza.js';
-import { CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
+import { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } from '../figura/cuerpo/cuerpo.js';
 import { esHex } from '../nucleo/color.js';
 import { sugerencia } from '../nucleo/texto.js';
 import { BARBAS_ID } from '../figura/cabeza/barbas.js';
@@ -32,8 +32,6 @@ export const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
-const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho', 'espalda'];
-const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras', 'espalda'];
 
 /** Sexo, edad, medidas, postura, saludo y pose. */
 function validarCuerpo(opc) {

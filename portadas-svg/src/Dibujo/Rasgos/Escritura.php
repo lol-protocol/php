@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Rasgos;
 
 use PortadasSvg\Texto\Anchos;
+use PortadasSvg\Texto\LetraDeTrazos;
 use PortadasSvg\Texto\MedidorConFuente;
 use PortadasSvg\Texto\TextoATrazos;
 
@@ -46,6 +47,14 @@ trait Escritura
     public function medidaDe(array $extra = []): MedidorConFuente
     {
         return Anchos::de($this->familia(), self::estiloDe($extra), self::pesoDe($extra));
+    }
+
+    /**
+     * @param array<string, float|int|string> $extra atributos del texto: `font-style` y `font-weight` eligen la cara
+     */
+    protected function letraDe(array $extra = []): LetraDeTrazos
+    {
+        return new LetraDeTrazos($this->familia(), self::estiloDe($extra), self::pesoDe($extra), $this->medidaDe($extra));
     }
 
     /** @param array<string, float|int|string> $extra */

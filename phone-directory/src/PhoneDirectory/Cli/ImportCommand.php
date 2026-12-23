@@ -25,7 +25,7 @@ final class ImportCommand
         $result = $manager->processFile($file, $options->get('language'), $options->has('clear'), $batchSize);
 
         echo "Idioma detectado: {$result['language']}\n";
-        echo "Líneas parseadas: {$result['totalParsed']}\n";
+        echo "Registros leídos: {$result['totalParsed']}\n";
         echo "Personas insertadas: {$result['naturalInserted']}\n";
         echo "Empresas insertadas: {$result['juridicalInserted']}\n";
         echo "Errores: {$result['errorCount']}\n";

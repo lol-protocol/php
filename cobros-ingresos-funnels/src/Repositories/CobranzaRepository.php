@@ -71,7 +71,7 @@ final class CobranzaRepository
      */
     public function exportar(string $alcance, string $orden): Generator
     {
-        return (new ListadoDeCobranza())->todos($alcance, $orden);
+        return (new ListadoDeCobranza())->exportar($alcance, $orden);
     }
 
     /**

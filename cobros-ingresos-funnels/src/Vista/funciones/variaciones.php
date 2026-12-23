@@ -41,3 +41,18 @@ function insignia_de_variacion(?float $pct, bool $subirEsBueno = true, string $e
     $signo = $pct >= 0 ? '+' : '';
     return '<span class="delta ' . $clase . '">' . $signo . number_format($pct, 1) . $unidad . ' ' . e($etiqueta) . '</span>';
 }
+
+/**
+ * Un porcentaje listo para mostrar: el numero con los decimales pedidos y el signo, pegado ('62.5%'). $valor ya viene en porcentaje
+ * (0 a 100), no como fraccion. Es la forma unica de escribir un porcentaje en las pantallas.
+ */
+function porcentaje(float $valor, int $decimales = 1): string
+{
+    return number_format($valor, $decimales) . '%';
+}
+
+/** $parte como porcentaje de $total, o '0%' si no hay total (una division entre cero no es un error: es "ninguno"). */
+function porcentaje_de(float $parte, float $total, int $decimales = 1): string
+{
+    return $total > 0 ? porcentaje($parte / $total * 100, $decimales) : '0%';
+}

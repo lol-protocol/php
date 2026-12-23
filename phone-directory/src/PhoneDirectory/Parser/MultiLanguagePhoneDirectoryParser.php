@@ -2,9 +2,9 @@
 
 namespace PhoneDirectory\Parser;
 
-use PhoneDirectory\Validation\InputValidator;
 use PhoneDirectory\Entity\JuridicalEntity;
 use PhoneDirectory\Entity\PhoneDirectoryEntry;
+use PhoneDirectory\Validation\InputValidator;
 
 /**
  * @phpstan-type RawEntry array{name: string|null, phone: string|null, street: string|null, type: string|null}
@@ -18,18 +18,19 @@ class MultiLanguagePhoneDirectoryParser
     use InputValidator;
     use ParserSource;
     use BatchedEntries;
-    use LanguageParsing;
-    use RecordStreaming;
+    /** @use ParseResults<ParsedEntry, ParseError> */
+    use ParseResults {
+        reset as private clearResults;
+    }
+    use MultiLanguageParsing;
+    use MultiLanguageStreaming;
+
     private const SUPPORTED_LANGUAGES = StreetRules::SUPPORTED_LANGUAGES;
 
     private LanguageDetector $languages;
     private BusinessTypeDetector $businessTypes;
     private RecordFinalizer $records;
     private string $detectedLanguage = 'en';
-    /** @var list<ParsedEntry> */
-    private array $entries = [];
-    /** @var list<ParseError> */
-    private array $parseErrors = [];
 
     /**
      * @param string $countryCode Two-letter ISO 3166-1 alpha-2 country code
@@ -46,18 +47,6 @@ class MultiLanguagePhoneDirectoryParser
         $this->languages = new LanguageDetector();
         $this->businessTypes = new BusinessTypeDetector();
         $this->records = new RecordFinalizer($this->countryCode, $this->sourceDirectoryId, $this->businessTypes);
-    }
-
-    /** @return list<ParsedEntry> */
-    public function getEntries(): array
-    {
-        return $this->entries;
-    }
-
-    /** @return list<ParseError> */
-    public function getErrors(): array
-    {
-        return $this->parseErrors;
     }
 
     public function getDetectedLanguage(): string
@@ -79,8 +68,7 @@ class MultiLanguagePhoneDirectoryParser
 
     public function reset(): void
     {
-        $this->entries = [];
-        $this->parseErrors = [];
+        $this->clearResults();
         $this->detectedLanguage = 'en';
     }
 }

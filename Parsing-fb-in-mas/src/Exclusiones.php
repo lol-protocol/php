@@ -40,7 +40,7 @@ final class Exclusiones
     /** @throws RuntimeException si el archivo no se puede leer o una línea no es una URL ni «red:usuario» */
     public static function desdeArchivo(string $ruta): self
     {
-        $texto = is_file($ruta) ? file_get_contents($ruta) : false;
+        $texto = Lote::leer($ruta);
         if ($texto === false) {
             throw new RuntimeException("No se pudo leer la lista de exclusión $ruta");
         }

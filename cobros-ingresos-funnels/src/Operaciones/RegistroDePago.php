@@ -53,7 +53,8 @@ final class RegistroDePago
                 return ['error' => ReglasDeCliente::MENSAJE_ANONIMIZADO];
             } elseif (($errorDeCampos = ReglasDePago::errorDeLosCampos($fechaPago, $metodo, $monto, $moneda)) !== null) {
                 return ['error' => $errorDeCampos];
-            } elseif ($boletaId > 0 && !ReglasDePago::boletaEsValidaParaCliente($boleta, $clienteId)) {
+            } elseif ($boletaId !== 0 && !ReglasDePago::boletaEsValidaParaCliente($boleta, $clienteId)) {
+                // 0 es un anticipo; un id negativo no es ninguna boleta y terminaba en un 500 de la base.
                 return ['error' => 'La boleta elegida no es válida para este cliente.'];
             } elseif ($boleta !== null && ($errorContraLaBoleta = ReglasDePago::errorContraLaBoleta($fechaPago, $monto, $boleta)) !== null) {
                 return ['error' => $errorContraLaBoleta];

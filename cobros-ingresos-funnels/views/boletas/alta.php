@@ -40,7 +40,7 @@ $vencimientoDefault = date('Y-m-d', strtotime('+30 days'));
         <input type="text" name="concepto" id="concepto" required maxlength="<?= Validacion::MAX_CONCEPTO ?>" value="<?= e($valores['concepto'] ?? '') ?>" placeholder="Ej: Suscripción mensual">
 
         <label for="monto">Monto (en la moneda del país del cliente)</label>
-        <?= campo_monto($valores['monto'] ?? '') ?>
+        <?= campo_monto($valores['monto'] ?? '', null, \App\Dominio\Dinero::UN_CENTAVO) ?>
 
         <label for="fecha_emision">Fecha de emisión</label>
         <input type="date" name="fecha_emision" id="fecha_emision" required value="<?= e($valores['fecha_emision'] ?? $hoy) ?>">

@@ -5,13 +5,14 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
+const { cargar: cargarModulos } = require('./ayudas/modulos.js');
 
-function leer(nombre) {
-  return fs.readFileSync(path.join(__dirname, '..', 'js', nombre + '.js'), 'utf8');
-}
+// en el orden de index.html
+const ORDEN = [
+  'comun', 'visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro',
+  'sesiones-saneado', 'sesiones-favoritos', 'sesiones-historial', 'sesiones-listas', 'sesiones-archivo', 'sesiones',
+  'panel-sesiones-ayudas', 'panel-sesiones-favoritos', 'panel-sesiones-historial', 'panel-sesiones-listas', 'panel-sesiones-reproductor', 'panel-sesiones-archivo', 'panel-sesiones',
+];
 
 function elementoFalso() {
   const el = { oyentes: {}, textContent: '', value: '', checked: false, disabled: false, open: false, className: '', title: '' };
@@ -36,17 +37,7 @@ function montar(tocarMidi) {
     Planificador: {},
     Generador: { ESTILOS: {}, VERSION: 1 },
   };
-  ventana.window = ventana;
-  const ctx = vm.createContext(ventana);
-  for (const modulo of ['visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro']) vm.runInContext(leer(modulo), ctx);
-  // sesiones.js se parte en módulos: se cargan en el orden de index.html
-  for (const modulo of ['sesiones-saneado', 'sesiones-favoritos', 'sesiones-historial', 'sesiones-listas', 'sesiones-archivo', 'sesiones']) {
-    vm.runInContext(leer(modulo), ctx);
-  }
-  // el panel se parte en módulos: se cargan en el orden de index.html
-  for (const modulo of ['panel-sesiones-ayudas', 'panel-sesiones-favoritos', 'panel-sesiones-historial', 'panel-sesiones-listas', 'panel-sesiones-reproductor', 'panel-sesiones-archivo', 'panel-sesiones']) {
-    vm.runInContext(leer(modulo), ctx);
-  }
+  cargarModulos(ventana, ORDEN);
   const avisos = [];
   const estado = {
     canciones: [{ id: 'm1', nombre: 'Uno', midi: {} }, { id: 'm2', nombre: 'Dos', midi: {} }],

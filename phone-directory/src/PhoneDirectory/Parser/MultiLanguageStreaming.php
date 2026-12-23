@@ -12,23 +12,8 @@ use PhoneDirectory\Entity\PersonName;
  * @phpstan-import-type RawEntry from MultiLanguagePhoneDirectoryParser
  * @phpstan-import-type ParsedEntry from MultiLanguagePhoneDirectoryParser
  */
-trait RecordStreaming
+trait MultiLanguageStreaming
 {
-    /**
-     * The entries finalizeEntry() has produced since the last call, handed over: this parser no longer keeps them.
-     *
-     * @return \Generator<int, ParsedEntry>
-     */
-    private function entriesSoFar(): \Generator
-    {
-        $taken = $this->entries;
-        $this->entries = [];
-
-        foreach ($taken as $entry) {
-            yield $entry;
-        }
-    }
-
     /**
      * Reads the lines and yields each entry as soon as its record is complete.
      *
@@ -47,7 +32,7 @@ trait RecordStreaming
 
         $blocks = LineBlocks::split(
             $lines,
-            static fn (string $line): bool => preg_match('/^(?:[-=_*]\s*){2,}$/', $line) === 1,
+            LineBlocks::isSeparator(...),
             function (string $line) use ($language): ?array {
                 $single = $this->singleLineRecord($line, $language);
                 return $single === null ? null : [
@@ -58,11 +43,13 @@ trait RecordStreaming
         );
         foreach ($blocks as $block) {
             if (isset($block['single'])) {
-                $this->finalizeEntry($block['single'], $block['line'], $language);
+                $entry = $this->finalizeEntry($block['single'], $block['line'], $language);
+                if ($entry !== null) {
+                    yield $entry;
+                }
             } else {
-                $this->processBuffer($block['block'], $block['start'], $language, $phoneRegex);
+                yield from $this->blockEntries($block['block'], $block['start'], $language, $phoneRegex);
             }
-            yield from $this->entriesSoFar();
         }
     }
 
@@ -92,8 +79,11 @@ trait RecordStreaming
         );
     }
 
-    /** @param list<string> $lines */
-    private function processBuffer(array $lines, int $startLine, string $language, string $phoneRegex): void
+    /**
+     * @param list<string> $lines
+     * @return \Generator<int, ParsedEntry>
+     */
+    private function blockEntries(array $lines, int $startLine, string $language, string $phoneRegex): \Generator
     {
         $records = BlockReader::read($lines, fn($line) => LineFacts::of($line, $language, $phoneRegex));
         foreach ($records as $record) {
@@ -104,23 +94,32 @@ trait RecordStreaming
                 $type ??= $this->businessTypes->extract($note, $language);
             }
 
-            $this->finalizeEntry(
+            $entry = $this->finalizeEntry(
                 ['name' => $record['name'], 'phone' => $record['phone'], 'street' => $record['street'], 'type' => $type],
                 $startLine + $record['offset'],
                 $language
             );
+            if ($entry !== null) {
+                yield $entry;
+            }
         }
     }
 
-    /** @param RawEntry $data */
-    private function finalizeEntry(array $data, int $startLine, string $language): void
+    /**
+     * The record as an entry; null when it is not one, and then why is in getErrors().
+     *
+     * @param RawEntry $data
+     * @return ParsedEntry|null
+     */
+    private function finalizeEntry(array $data, int $startLine, string $language): ?array
     {
         $result = $this->records->finalize($data, $startLine, $language);
-
         if (isset($result['entry'])) {
-            $this->entries[] = $result['entry'];
-        } else {
-            $this->parseErrors[] = $result['error'];
+            return $result['entry'];
         }
+
+        $this->parseErrors[] = $result['error'];
+
+        return null;
     }
 }

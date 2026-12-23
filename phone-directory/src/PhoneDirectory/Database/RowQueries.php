@@ -44,7 +44,7 @@ trait RowQueries
     /** @return Row|null */
     protected function findOneByPhone(string $phone): ?array
     {
-        $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE phone_number = :phone LIMIT 1';
+        $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE phone_number = :phone ORDER BY id LIMIT 1';
         $stmt = $this->connection()->prepare($sql);
         $stmt->execute([':phone' => $phone]);
 
@@ -83,9 +83,18 @@ trait RowQueries
 
     protected function deleteById(int $id): bool
     {
-        $sql = sprintf(DatabaseConstants::QUERY_DELETE_BY_ID, $this->getTableName());
+        return $this->changeRow(sprintf(DatabaseConstants::QUERY_DELETE_BY_ID, $this->getTableName()), [':id' => $id]);
+    }
+
+    /**
+     * Runs an UPDATE or a DELETE of one row; false when there is no such row.
+     *
+     * @param SqlParams $params
+     */
+    protected function changeRow(string $sql, array $params): bool
+    {
         $stmt = $this->connection()->prepare($sql);
-        $stmt->execute([':id' => $id]);
+        $stmt->execute($params);
 
         return $stmt->rowCount() > 0;
     }

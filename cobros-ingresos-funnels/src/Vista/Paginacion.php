@@ -9,6 +9,7 @@ use PDO;
 
 /**
  * @phpstan-type Pagina array{filas: array, total: int, totalPaginas: int, pagina: int}
+ * @phpstan-type ConsultaDeListado array{columnas: string, desde: string, orden: string, params?: array<string, string>, desdeDelConteo?: string|null}
  */
 final class Paginacion
 {
@@ -88,6 +89,38 @@ final class Paginacion
             'totalPaginas' => self::totalPaginas($total),
             'pagina' => $pagina,
         ];
+    }
+
+    /**
+     * consultar() con las piezas ya armadas en un arreglo: lo que hace cada listado (boletas, pagos, notas, cobranza) con la
+     * consulta que arma una sola vez para su pagina y su exportacion. Sin 'params' no hay marcadores; sin 'desdeDelConteo' se cuenta
+     * sobre 'desde'.
+     *
+     * @param ConsultaDeListado $consulta
+     * @return Pagina
+     */
+    public static function consultarArmada(PDO $db, array $consulta, int $pagina): array
+    {
+        return self::consultar(
+            $db,
+            columnas: $consulta['columnas'],
+            desde: $consulta['desde'],
+            orden: $consulta['orden'],
+            params: $consulta['params'] ?? [],
+            pagina: $pagina,
+            desdeDelConteo: $consulta['desdeDelConteo'] ?? null,
+        );
+    }
+
+    /**
+     * recorrer() con las mismas piezas que consultarArmada(): todas las filas de la consulta, para exportar.
+     *
+     * @param ConsultaDeListado $consulta
+     * @return Generator<int, array<string, mixed>>
+     */
+    public static function recorrerArmada(PDO $db, array $consulta): Generator
+    {
+        return self::recorrer($db, $consulta['columnas'], $consulta['desde'], $consulta['orden'], $consulta['params'] ?? []);
     }
 
     /**

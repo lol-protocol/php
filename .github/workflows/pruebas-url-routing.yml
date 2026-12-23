@@ -12,6 +12,7 @@ on:
       - "defamatory-content-review/src/**"
       - "defamatory-content-review/config/**"
       - ".github/workflows/pruebas-url-routing.yml"
+      - ".github/actions/instalar-chromium/**"
   pull_request:
     paths:
       - "url-routing/**"
@@ -19,6 +20,7 @@ on:
       - "defamatory-content-review/src/**"
       - "defamatory-content-review/config/**"
       - ".github/workflows/pruebas-url-routing.yml"
+      - ".github/actions/instalar-chromium/**"
   workflow_dispatch:
 
 permissions:
@@ -154,14 +156,9 @@ jobs:
         run: npm ci
 
       - name: Instalar Chromium
-        working-directory: url-routing/tests/navegador
-        run: |
-          # Hasta tres intentos de 5 minutos: el espejo de apt a veces no resuelve o se cuelga (fallo de red del runner).
-          for intento in 1 2 3; do
-            timeout 300 npx playwright install --with-deps chromium && break
-            [ "$intento" = 3 ] && exit 1
-            sleep 20
-          done
+        uses: ./.github/actions/instalar-chromium
+        with:
+          working-directory: url-routing/tests/navegador
 
       - name: Pruebas en el navegador
         working-directory: url-routing/tests/navegador

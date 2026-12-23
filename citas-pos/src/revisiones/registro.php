@@ -96,9 +96,10 @@ function elementosAprobados(string $ruta): array
             continue;
         }
         $clave = claveDeFila($fila);
-        if (in_array(veredictoDeFila($fila), VEREDICTOS_QUE_APRUEBAN, true)) {
+        $veredicto = veredictoDeFila($fila);
+        if (in_array($veredicto, VEREDICTOS_QUE_APRUEBAN, true)) {
             $aprobados[$clave] = true;
-        } elseif (in_array(veredictoDeFila($fila), VEREDICTOS_QUE_BLOQUEAN, true)) {
+        } elseif (in_array($veredicto, VEREDICTOS_QUE_BLOQUEAN, true)) {
             $bloqueados[$clave] = true;
         }
     }

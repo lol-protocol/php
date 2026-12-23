@@ -86,12 +86,7 @@ final class Tablas
     /** @return list<array<string, string>> Las filas de datos/<nombre>.csv, como arrays asociativos. */
     public function filas(string $nombre): array
     {
-        if (isset($this->csv[$nombre])) {
-            return $this->csv[$nombre];
-        }
-        $filas = Csv::filas("{$this->carpetaDeDatos}/$nombre.csv");
-
-        return $this->csv[$nombre] = $filas;
+        return $this->csv[$nombre] ??= Csv::filas("{$this->carpetaDeDatos}/$nombre.csv");
     }
 
     /** Arma $armar() la primera vez que se pide $nombre y devuelve siempre lo mismo. */

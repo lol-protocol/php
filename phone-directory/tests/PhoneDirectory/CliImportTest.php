@@ -74,7 +74,7 @@ class CliImportTest extends CliCase
         unlink($file);
     }
 
-    public function testImportFromCatalogSetsCountryAndLanguage(): void
+    public function testImportFromCatalogSetsTheCountryAndDetectsTheLanguage(): void
     {
         $file = $this->writeSampleFile("GARCÍA LÓPEZ, José\nCalle Mayor 12\n555-123-4567");
 
@@ -96,6 +96,20 @@ class CliImportTest extends CliCase
 
         $this->assertSame(1, $exitCode);
         $this->assertStringContainsString('directorio desconocido', $stderr);
+
+        unlink($file);
+    }
+
+    public function testAnImportThatCannotStartDoesNotClearTheTables(): void
+    {
+        $file = $this->writeSampleFile("SMITH, John\n123 Main Street");
+        $this->runCli("import {$file} --dsn=sqlite:{$this->dbFile}");
+
+        [$exitCode] = $this->runCli("import {$file} --language=xx --clear --dsn=sqlite:{$this->dbFile}");
+        [, $stats] = $this->runCli("stats --dsn=sqlite:{$this->dbFile}");
+
+        $this->assertSame(1, $exitCode);
+        $this->assertStringContainsString('Total: 1', $stats);
 
         unlink($file);
     }

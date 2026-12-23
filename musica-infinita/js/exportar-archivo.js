@@ -6,6 +6,7 @@
 (function (raiz) {
   'use strict';
 
+  const { CANAL_BATERIA, acotar } = raiz.Comun;
   const M = raiz.MidiArchivo;
   const F = raiz.Flac;
   const S = raiz.Sintetizador;
@@ -20,7 +21,7 @@
     const descargar = app.descargar;
 
     async function exportar() {
-      const minutos = Math.max(1, Math.min(120, Number($('minutos').value) || 10));
+      const minutos = acotar(Number($('minutos').value) || 10, 1, 120);
       const formato = $('formato').value;
       const semilla = estado.ajustes.semilla.trim() || estado.semillaSesion || semillaActual();
       const boton = $('exportar');
@@ -52,8 +53,8 @@
       for (const ev of evs) {
         if (ev.tipo === 'info') continue;
         const k = ev.voz;
-        if (!pistas.has(k)) pistas.set(k, { nombre: k.charAt(0).toUpperCase() + k.slice(1), canal: ev.canal, programa: ev.canal === 9 ? null : ev.programa, notas: [] });
-        pistas.get(k).notas.push({ nota: ev.nota, inicio: ev.t * 2, dur: ev.dur * 2, vel: ev.vel, programa: ev.canal === 9 ? null : ev.programa });
+        if (!pistas.has(k)) pistas.set(k, { nombre: k.charAt(0).toUpperCase() + k.slice(1), canal: ev.canal, programa: ev.canal === CANAL_BATERIA ? null : ev.programa, notas: [] });
+        pistas.get(k).notas.push({ nota: ev.nota, inicio: ev.t * 2, dur: ev.dur * 2, vel: ev.vel, programa: ev.canal === CANAL_BATERIA ? null : ev.programa });
       }
       const bytes = M.escribir({ ppq: 480, bpm: 120, pistas: Array.from(pistas.values()) });
       descargar(new Blob([bytes], { type: 'audio/midi' }), P.nombreArchivo('mid', semilla));

@@ -20,15 +20,16 @@ export function poncho(M, p, k, ctx) {
   ];
   const partes = [parte(suavizar(espejo(half, cx)), F, k)];
   const detalles = [];
-  const prof = half.slice(1).map(([x, yy]) => [x, yy]);
+  const prof = half.slice(3);
   if (p.listas) {
     for (let i = 1; i <= p.listas; i++) {
       const yy = lerp(y.hombro + H * 0.08, yH, i / (p.listas + 1));
-      const xx = anchoEn(prof.slice(2), yy);
+      const xx = anchoEn(prof, yy);
       detalles.push(linea(`M${cx - xx} ${yy}L${cx + xx} ${yy + H * 0.012}`, i % 2 ? k.secundario : k.ribete, Math.max(3, H * 0.007), 1, { cap: 'butt' }));
     }
   }
   detalles.push(linea(`M${cx - w.cuello * 1.3} ${y.hombro - H * 0.014}Q${cx} ${y.hombro + H * 0.052} ${cx + w.cuello * 1.3} ${y.hombro - H * 0.014}`, k.ribete ?? sombraDe(k.principal), Math.max(3, H * 0.008), 1, { cap: 'butt' }));
+  // Sin efecto (revisado en 2026-12): `.slice(0, 0)` descarta los flecos, así que `flecos` no cambia el dibujo de un poncho. Quitarlo pondría flecos a todos.
   if (p.flecos !== false) detalles.push(...flecos(M, yH + H * 0.004, xe * 0.97, k.ribete ?? k.detalle).slice(0, 0));
   return { atras: [], partes, detalles };
 }

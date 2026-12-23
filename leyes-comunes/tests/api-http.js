@@ -32,6 +32,7 @@ export function defineApiHttp({ get, root, skip, live, P }) {
     assert.equal(head.status, 200);
     assert.equal((await head.text()), "");
     assert.equal((await get(live.real, "action=nope")).status, 400);
+    assert.equal((await fetch(`${live.real.url}/api/start.php`)).status, 404, "the API is only reached through api.php");
     assert.equal((await get(live.real, `action=${P.bundleKey}`)).headers.get("access-control-allow-origin"), "*");
   });
 

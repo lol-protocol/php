@@ -61,6 +61,12 @@
       const amp = 0.5 + (this.energia || 0) * 0.8;
       let n = 0;
       const brillo = 0.55 + this.pulso * 0.6;
+      function punto(x, y, luz) {
+        d[n * 3] = x;
+        d[n * 3 + 1] = y;
+        d[n * 3 + 2] = luz;
+        n++;
+      }
       if (forma === 0) {
         // círculo que respira
         const N = 512;
@@ -69,26 +75,17 @@
           const k = i % N;
           const a = (k / N) * Math.PI * 2 + t * 0.2;
           const rr = r + L[k * 2] * 0.35 * amp;
-          d[n * 3] = (Math.cos(a) * rr) / aspecto;
-          d[n * 3 + 1] = Math.sin(a) * rr;
-          d[n * 3 + 2] = brillo;
-          n++;
+          punto((Math.cos(a) * rr) / aspecto, Math.sin(a) * rr, brillo);
         }
       } else if (forma === 1) {
         // línea horizontal ondulante
         for (let i = 0; i < 1024; i += 2) {
-          d[n * 3] = (i / 1023) * 2 - 1;
-          d[n * 3 + 1] = L[i] * 0.8 * amp + Math.sin(t * 0.5) * 0.2;
-          d[n * 3 + 2] = brillo;
-          n++;
+          punto((i / 1023) * 2 - 1, L[i] * 0.8 * amp + Math.sin(t * 0.5) * 0.2, brillo);
         }
       } else if (forma === 2) {
         // Lissajous estéreo
         for (let i = 0; i < 1024; i++) {
-          d[n * 3] = ((L[i] - R[i]) * 1.2 * amp) / aspecto;
-          d[n * 3 + 1] = (L[i] + R[i]) * 1.2 * amp;
-          d[n * 3 + 2] = brillo;
-          n++;
+          punto(((L[i] - R[i]) * 1.2 * amp) / aspecto, (L[i] + R[i]) * 1.2 * amp, brillo);
         }
       } else {
         // espiral con el espectro
@@ -98,10 +95,7 @@
           const a = (i / N) * Math.PI * 6 + t * 0.4;
           const v = this.frec[Math.floor((i / N) * binMax)] / 255;
           const rr = 0.05 + (i / N) * 0.6 + v * 0.12;
-          d[n * 3] = (Math.cos(a) * rr) / aspecto;
-          d[n * 3 + 1] = Math.sin(a) * rr;
-          d[n * 3 + 2] = brillo * (0.4 + v);
-          n++;
+          punto((Math.cos(a) * rr) / aspecto, Math.sin(a) * rr, brillo * (0.4 + v));
         }
       }
       return n;

@@ -24,12 +24,11 @@
             </thead>
             <tbody>
             <?php foreach ($filas as $f): ?>
-                <?php $cambio = $f['tasa_anterior'] === null ? null : variacion_pct((float) $f['tasa_a_usd'], (float) $f['tasa_anterior']); ?>
                 <tr>
-                    <td><?= $f['cotizada_en'] === null ? '<span class="atenuado">de ejemplo</span>' : e(substr($f['cotizada_en'], 0, 16)) ?></td>
+                    <td><?= cotizacion_de_tasa($f['cotizada_en']) ?></td>
                     <td class="num"><?= e(unidades_por_usd($f['tasa_a_usd'])) ?></td>
                     <td class="num"><?= e(tasa_en_usd($f['tasa_a_usd'])) ?></td>
-                    <td class="num"><?= $cambio === null ? '—' : e(($cambio >= 0 ? '+' : '') . number_format($cambio, 2) . '%') ?></td>
+                    <td class="num"><?= e(cambio_de_tasa($f['tasa_a_usd'], $f['tasa_anterior'])) ?></td>
                     <td><?= $f['fuente'] === null ? '—' : e($f['fuente']) ?></td>
                     <td><?= e(substr($f['registrada_en'], 0, 16)) ?></td>
                 </tr>

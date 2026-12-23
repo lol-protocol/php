@@ -14,6 +14,8 @@ use App\Repositories\MonedaRepository;
  */
 final class ReglasDeBoleta
 {
+    public const MENSAJE_MONTO_MINIMO = 'El monto de una boleta tiene que ser mayor que 0.01.';
+
     /**
      * Al editar una boleta, el monto no puede bajar de lo que ya se cobro
      * (dejaria un saldo negativo y la boleta se seguiria mostrando como
@@ -60,6 +62,10 @@ final class ReglasDeBoleta
         }
         if ($moneda !== null && !Validacion::montoCabeEnLosDecimales($monto, MonedaRepository::decimales($moneda))) {
             return sprintf('En %s los montos van sin decimales.', $moneda);
+        }
+        // Un centavo o menos cuenta como cero (Dinero): una boleta asi naceria «pagada» sin ningun pago.
+        if (Dinero::cuentaComoCero($monto)) {
+            return self::MENSAJE_MONTO_MINIMO;
         }
         if (($largo = Validacion::primerTextoLargo([['El concepto', $concepto, Validacion::MAX_CONCEPTO]])) !== null) {
             return $largo;

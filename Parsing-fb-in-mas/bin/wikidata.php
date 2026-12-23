@@ -42,9 +42,10 @@ foreach (array_slice($argv, 1) as $arg) {
         $ruta = $arg;
     }
 }
-if ($ruta === null || Lote::esUrl($ruta)) {
+if ($ruta === null) {
     Cli::usoIncorrecto($uso);
 }
+Cli::sinUrls([$ruta]);
 
 try {
     $excluidos = 0;

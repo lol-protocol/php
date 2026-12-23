@@ -1,6 +1,6 @@
 // Poses del cuerpo: la rígida, la casual (distinta con cada semilla), las infantiles y de mayores, y su normalización.
 
-import { limitar } from '../../nucleo/numeros.js';
+import { limitar, redondear } from '../../nucleo/numeros.js';
 
 /** Estilos de saludo: cuánto baja el codo bajo la horizontal (menos grados = el codo más arriba), cuánto se inclina el antebrazo hacia afuera y cuánto gira la mano (grados). */
 export const SALUDOS_ESTILO = Object.freeze({
@@ -18,7 +18,24 @@ export const POSE_FIRME = Object.freeze({
   hombros: 0, columna: 0, codos: { 1: 0, '-1': 0 }, munecas: { 1: 0, '-1': 0 }, cinturaCodo: 1, dedos: 1,
 });
 
-const redondear = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d + 0; // + 0 evita el -0
+/**
+ * Lo que varía igual en todas las poses. El orden de las llamadas al azar es parte del resultado: si cambia, cambian todas
+ * las figuras. `v(a, b, d)`: un valor al azar escalado por la intensidad `k`; `codos` y `hombros`: su rango en grados.
+ */
+function articulaciones(azar, k, v, { hombros, codos }) {
+  const entre = ([a, b]) => v(a, b);
+  return {
+    saludo: { codo: redondear(azar.entre(40, 62)), antebrazo: v(2, 24), mano: v(-16, 16) },
+    hombros: entre(hombros),
+    columna: v(-0.008, 0.008, 4),
+    codos: { 1: entre(codos), '-1': entre(codos) },
+    munecas: { 1: v(-14, 14), '-1': v(-14, 14) },
+    cinturaCodo: redondear(1 + (azar.entre(0.85, 1.2) - 1) * k, 2),
+    dedos: redondear(1 + (azar.entre(0.8, 1.25) - 1) * k, 2),
+  };
+}
+/** Un ángulo de brazo caído para cada lado. */
+const angulosDe = (azar, a, b) => ({ 1: redondear(azar.entre(a, b)), '-1': redondear(azar.entre(a, b)) });
 
 /**
  * Pose casual y distinta cada vez: la cabeza inclinada, el cuerpo apoyado en una pierna, los pies más o menos abiertos,
@@ -39,14 +56,8 @@ export function poseAleatoria(azar, intensidad = 1, perfil) {
     abre: redondear(1 + (azar.entre(0.85, 1.5) - 1) * k, 2),
     giro: redondear(azar.entre(6, 20)),
     brazoLibre: azar.ponderado([['abajo', 58], ['cintura', 27], ['bolsillo', 15]]),
-    angulos: { 1: redondear(azar.entre(5, 17)), '-1': redondear(azar.entre(5, 17)) },
-    saludo: { codo: redondear(azar.entre(40, 62)), antebrazo: v(2, 24), mano: v(-16, 16) },
-    hombros: v(-2.8, 2.8),
-    columna: v(-0.008, 0.008, 4),
-    codos: { 1: v(-4, 12), '-1': v(-4, 12) },
-    munecas: { 1: v(-14, 14), '-1': v(-14, 14) },
-    cinturaCodo: redondear(1 + (azar.entre(0.85, 1.2) - 1) * k, 2),
-    dedos: redondear(1 + (azar.entre(0.8, 1.25) - 1) * k, 2),
+    angulos: angulosDe(azar, 5, 17),
+    ...articulaciones(azar, k, v, { hombros: [-2.8, 2.8], codos: [-4, 12] }),
   };
 }
 
@@ -66,14 +77,8 @@ function poseSegunEdad(azar, k, perfil) {
     abre: redondear(nino ? azar.entre(1.15, 1.7) : azar.entre(0.9, 1.15), 2),
     giro: redondear(azar.entre(nino ? 8 : 5, nino ? 24 : 14)),
     brazoLibre: nino ? azar.ponderado([['abajo', 90], ['cintura', 10]]) : azar.ponderado([['abajo', 50], ['pecho', 20], ['bolsillo', 10], ['cintura', 20]]),
-    angulos: nino ? { 1: redondear(azar.entre(10, 24)), '-1': redondear(azar.entre(10, 24)) } : { 1: redondear(azar.entre(3, 10)), '-1': redondear(azar.entre(3, 10)) },
-    saludo: { codo: redondear(azar.entre(40, 62)), antebrazo: v(2, 24), mano: v(-16, 16) },
-    hombros: v(nino ? -3.5 : -2, nino ? 3.5 : 2),
-    columna: v(-0.008, 0.008, 4),
-    codos: { 1: v(nino ? 0 : 4, nino ? 18 : 16), '-1': v(nino ? 0 : 4, nino ? 18 : 16) },
-    munecas: { 1: v(-14, 14), '-1': v(-14, 14) },
-    cinturaCodo: redondear(1 + (azar.entre(0.85, 1.2) - 1) * k, 2),
-    dedos: redondear(1 + (azar.entre(0.8, 1.25) - 1) * k, 2),
+    angulos: nino ? angulosDe(azar, 10, 24) : angulosDe(azar, 3, 10),
+    ...articulaciones(azar, k, v, nino ? { hombros: [-3.5, 3.5], codos: [0, 18] } : { hombros: [-2, 2], codos: [4, 16] }),
   };
 }
 

@@ -148,8 +148,7 @@ final class Wikidata
                     $quiero[$v] = true;
                 }
             }
-            $parientes = $p['parientes'] ?? null;
-            foreach (is_array($parientes) ? $parientes : [] as $pariente) {
+            foreach (Json::lista($p, 'parientes') as $pariente) {
                 $id = Json::texto($pariente, 'id');
                 if ($id !== null && self::esId($id)) {
                     $quiero[$id] = true;
@@ -224,7 +223,7 @@ final class Wikidata
         $parientes = $p['parientes'] ?? null;
         foreach (is_array($parientes) ? $parientes : [] as $pariente) {
             $id = Json::texto($pariente, 'id');
-            if ($id !== null && $excluidos !== null && $excluidos->contiene(['red' => 'wikidata', 'usuario' => $id, 'url' => 'https://www.wikidata.org/wiki/' . $id])) {
+            if ($id !== null && $excluidos !== null && $excluidos->contiene(self::referencia($id))) {
                 continue;
             }
             $nombre = $id !== null && ($datos[$id]['fallecido'] ?? false) ? ($datos[$id]['nombre'] ?? null) : null;
@@ -356,6 +355,17 @@ final class Wikidata
             }
         }
         return $salida;
+    }
+
+    /**
+     * Lo mínimo de una entidad para preguntarle a la lista de exclusión si está excluida: su red, su identificador y su
+     * dirección.
+     *
+     * @return array{red: string, usuario: string, url: string}
+     */
+    public static function referencia(string $id): array
+    {
+        return ['red' => 'wikidata', 'usuario' => $id, 'url' => 'https://www.wikidata.org/wiki/' . $id];
     }
 
     /** Si el texto es un identificador de entidad de Wikidata completo («Q42»), no una palabra que empieza por Q. */

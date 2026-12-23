@@ -25,19 +25,10 @@ class ExclusionController extends BaseController
      */
     public function index(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST') ?? $this->exigirRevisor();
-        if ($denegado !== null) {
-            return $denegado;
-        }
-
-        if (!$this->esPost()) {
-            return view('genealogy/exclusion/panel', (new ExclusionPanel($this->db()))->cola());
-        }
-        if (!$this->validateCsrfToken()) {
-            return $this->handleForbidden();
-        }
-
-        return $this->decidir(new ExclusionRepository($this->db()));
+        return $this->exigirMetodo('GET', 'HEAD', 'POST')
+            ?? $this->exigirRevisor()
+            ?? $this->paginaSinEnviar(fn(): string => view('genealogy/exclusion/panel', (new ExclusionPanel($this->db()))->cola()))
+            ?? $this->decidir(new ExclusionRepository($this->db()));
     }
 
     private function decidir(ExclusionRepository $repo): string

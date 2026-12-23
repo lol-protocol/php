@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
+use App\Controllers\Concerns\ConFormularioPublico;
 use App\Controllers\Genealogy\Solicitud\ErroresDelFormulario;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Tiempo;
-use App\Support\Web\FormularioPublico;
 
 /**
  * /s/{id}/ — anyone, with an account or without one, can ask what the site holds about a persona, to correct it or to
@@ -24,6 +24,7 @@ use App\Support\Web\FormularioPublico;
  */
 class SolicitudController extends BaseController
 {
+    use ConFormularioPublico;
     use ErroresDelFormulario;
 
     /** A solicitud a visitor may send per hour (SOLICITUD_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA. */
@@ -42,26 +43,8 @@ class SolicitudController extends BaseController
         }
 
         $id = (string)($params['ruta'][0] ?? '');
-        $tipo = ctype_digit($id) ? ServiceLocator::getInstance()->getRouter()->typeForLength(strlen($id)) : null;
-        if ($tipo !== 'persona' || !(new RetiroRepository($this->db()))->existe('persona', (int)$id)) {
+        if (ServiceLocator::getInstance()->getRouter()->typeForId($id) !== 'persona' || !(new RetiroRepository($this->db()))->existe('persona', (int)$id)) {
             return $this->handleNotFound();
-        }
-        $repo = new SolicitudRepository($this->db());
-
-        $datos = ['id' => $id, 'derechos' => SolicitudRepository::DERECHOS, 'errores' => [], 'valores' => []];
-        if (!$this->esPost()) {
-            return view('genealogy/solicitud/pedir', $datos);
-        }
-        if (!$this->validateCsrfToken()) {
-            return $this->handleForbidden();
-        }
-
-        if ($this->postString(FormularioPublico::CAMPO_TRAMPA) !== '') {
-            // A bot: the same answer a person gets, without storing anything or saying why.
-            log_info('solicitud de datos descartada: campo trampa', ['id' => (int)$id]);
-            $this->flash('Recibimos tu solicitud. La revisa una persona.');
-
-            return $this->redirect(enlace($tipo, $id));
         }
 
         $valores = [
@@ -69,12 +52,26 @@ class SolicitudController extends BaseController
             'detalle' => trim($this->postString('detalle')),
             'contacto' => trim($this->postString('contacto')),
         ];
-        $errores = self::errores($valores);
-        if ($errores !== []) {
-            http_response_code(422);
-            return view('genealogy/solicitud/pedir', ['errores' => $errores, 'valores' => $valores] + $datos);
-        }
 
+        return $this->responderFormulario(
+            'genealogy/solicitud/pedir',
+            ['id' => $id, 'derechos' => SolicitudRepository::DERECHOS],
+            $valores,
+            self::errores(...),
+            descartar: function () use ($id): string {
+                log_info('solicitud de datos descartada: campo trampa', ['id' => (int)$id]);
+                $this->flash('Recibimos tu solicitud. La revisa una persona.');
+
+                return $this->redirect(enlace('persona', $id));
+            },
+            recibir: fn(): string => $this->recibir($id, $valores),
+        );
+    }
+
+    /** @param array{derecho: string, detalle: string, contacto: string} $valores */
+    private function recibir(string $id, array $valores): string
+    {
+        $repo = new SolicitudRepository($this->db());
         $sinCupo = $this->sinCupoPorHora('solicitud', 'SOLICITUD_MAX_POR_HORA', self::MAX_POR_HORA, 'Enviaste varias solicitudes seguidas. Vuelve a intentarlo más tarde.');
         if ($sinCupo !== null) {
             return $sinCupo;
@@ -88,6 +85,6 @@ class SolicitudController extends BaseController
         log_info('solicitud de datos recibida', ['solicitud' => $numero, 'id' => (int)$id]);
         $this->flash("Recibimos tu solicitud n.º {$numero}. La revisa una persona y te escribe a {$valores['contacto']}; antes de entregar o cambiar nada te pedirá un dato para comprobar que eres quien dice.");
 
-        return $this->redirect(enlace($tipo, $id));
+        return $this->redirect(enlace('persona', $id));
     }
 }

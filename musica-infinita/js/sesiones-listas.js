@@ -8,12 +8,13 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { MAX, acotar, texto, nuevoId } = enNode ? require('./sesiones-saneado.js') : raiz.SesionesSaneado;
+  const { MAX, limpiarTexto, nuevoId } = enNode ? require('./sesiones-saneado.js') : raiz.SesionesSaneado;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Una lista saneada, o null. Un elemento es {tipo: 'favorito', ref, minutos} o {tipo: 'midi', ref}. */
   function validarLista(l) {
     if (!l || typeof l !== 'object') return null;
-    const id = texto(l.id, 80);
+    const id = limpiarTexto(l.id, 80);
     if (!id) return null;
     const items = [];
     for (const it of Array.isArray(l.items) ? l.items : []) {
@@ -22,7 +23,7 @@
       else if (it.tipo === 'midi') items.push({ tipo: 'midi', ref: it.ref });
       if (items.length >= MAX.itemsLista) break;
     }
-    return { id: id, nombre: texto(l.nombre, MAX.nombre, 'Sin nombre'), modo: l.modo === 'aleatorio' ? 'aleatorio' : 'orden', repetir: l.repetir === true, items: items };
+    return { id: id, nombre: limpiarTexto(l.nombre, MAX.nombre, 'Sin nombre'), modo: l.modo === 'aleatorio' ? 'aleatorio' : 'orden', repetir: l.repetir === true, items: items };
   }
 
   function crearLista(nombre, existentes, ahora) {
