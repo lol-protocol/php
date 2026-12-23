@@ -71,8 +71,7 @@ final class RespuestasDeReglas {
 
     /** El idioma en que parece estar escrita la pregunta; el del libro si no se reconoce, o si es dudoso. */
     Idioma idiomaDeLaPregunta(String pregunta) {
-        Idioma detectado = DetectorDeIdioma.detectar(pregunta, idioma);
-        return detectado.codigo().equals(Idioma.GENERICO) ? idioma : detectado;
+        return DetectorDeIdioma.deLaPregunta(pregunta, idioma);
     }
 
     private String resumen(Idioma idioma) {

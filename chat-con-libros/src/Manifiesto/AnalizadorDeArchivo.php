@@ -8,6 +8,9 @@ use ChatLibros\Texto\Lineas;
 /** Lo que se mide de un archivo (líneas, banderas, nota de calidad) para una fila del manifiesto. */
 final class AnalizadorDeArchivo
 {
+    /** Lo que se pone en la columna «descripcion» cuando falta: con esto, --comprobar falla. */
+    public const SIN_DESCRIPCION = '(sin descripción)';
+
     /** Todo el código de las pruebas (PHP y Java) junto, para ver qué clases nombran. */
     public static function textoDePruebas(string $raiz): string
     {
@@ -189,7 +192,7 @@ final class AnalizadorDeArchivo
             $bloque = $m[1];
         }
         if ($bloque === null) {
-            return '(sin descripción)';
+            return self::SIN_DESCRIPCION;
         }
         $limpio = trim((string) preg_replace('/\s+/', ' ', (string) preg_replace('/^\s*\*\s?/m', '', $bloque)));
         if (preg_match('/^(.+?\.)(?:\s|$)/u', $limpio, $m) === 1) {

@@ -108,3 +108,10 @@
 - ✅ `src/Texto/DetectorDeIdioma.php` (`porEscritura`) y su port · los umbrales de kana, ideogramas y cirílico, que estaban dos veces.
 - ✅ `src/Chat/Conversador.php` (`traducciones`, `cita`) y su port · la traducción de la pregunta y la forma de citar; sin sinónimos se usa una lista vacía en vez de preguntar cada vez si la hay.
 - ✅ `src/Medicion/Aciertos.php` (`contieneAlguna`), `src/Manifiesto/ClasificadorDeArchivos.php` (`extensionDe`, `esCodigo`), `src/Libros/ZipDeEpub.php` (`sinAvisosDeXml`), `java/src/chatlibros/Indice.java` (`idf`) y `web/app.js` (`ponerTextos`, `mostrarMensaje`) · lo mismo, en su módulo.
+
+## Menos repetición, segunda pasada (sin cambiar resultados)
+- ✅ `src/Texto/DetectorDeIdioma.php` (`deLaPregunta`) y su port · en qué idioma se contesta: estaba en `Conversador` y en la web.
+- ✅ `src/Libros/TextoPlano.php` y su port · las etiquetas («título», «autor»…) de todos los idiomas se juntan de una sola vez.
+- ✅ `src/Vectores/GeneradorDeVectores.php` (`primero`) · la misma búsqueda para los vectores en español y los de cada idioma; `lineas` queda `@deprecated`.
+- ✅ `bin/chat.php`, `bin/medir.php` y `src/Manifiesto/` (`SIN_DESCRIPCION`) · condiciones, totales y textos que se repetían.
+- ✅ Pruebas · `acierta_pasaje` en PHP; `conversadorDe`, `numeroDePasaje` y `aciertaPasaje` en Java.
