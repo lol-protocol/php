@@ -8,7 +8,7 @@ El estado detallado y los pendientes están en `README.md`; la paleta y las medi
 
 | Carpeta | Qué es |
 |---|---|
-| `generator/` | Python (Pillow y numpy). Genera `catalog/` y `images/`. Determinista: dos ejecuciones dan los mismos archivos |
+| `generator/` | Python (Pillow y numpy). Genera `catalog/` y `images/`. Los motivos están en `generator/motivos/`, un archivo por categoría; las categorías y la paleta, en `generator/catalogo.py`. Determinista: dos ejecuciones dan los mismos archivos |
 | `catalog/` | 1350 marcalibros (27 categorías × 50): SVG, vistas previas JPG 700×100, `manifest.json`. Los PNG van en `catalog/png/`, que git ignora: se generan con `generator/exportar_png.py` |
 | `php/` | Módulo `Marcalibros\`: valida imágenes subidas, recorta a 7:1, lee el catálogo |
 | `app/` | Aplicación web `MarcalibrosApp\`, sin cuentas ni login, que usa el módulo |
