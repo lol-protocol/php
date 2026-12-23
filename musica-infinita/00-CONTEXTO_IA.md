@@ -13,6 +13,7 @@ Aplicación web estática que compone música infinita a partir de MIDI analizad
 - Sin dependencias propias. ffmpeg es opcional (prueba del FLAC y de SoundFont 3).
 
 ## Arquitectura (`js/`)
+- Común: `comun.js` (`acotar`, `aBytes`, `leerArchivo` y `CANAL_BATERIA`; va primero en `index.html`). Errores de entrada: los puntos públicos lanzan `TypeError` con mensaje claro.
 - Música: `teoria.js` (notas, escalas), `analisis.js` (MIDI a frases, acordes y tonalidad), `midi.js` (leer y escribir MIDI).
 - Compositor: `generador.js` (clase `Generador`: estado, configuración, avance en el tiempo y API pública). Sus métodos están en `generador-secciones.js`, `generador-frases.js`, `generador-melodia.js`, `generador-variacion.js` y `generador-arreglo.js` (cada uno exporta `{ metodos }`, que `generador.js` enchufa al prototipo), y las cadenas de Markov en `generador-modelo.js`. Datos y piezas: `azar.js` (semilla), `estilos.js`, `baterias.js`, `progresiones.js`, `patrones.js` y `voces.js`. `VERSION` sube cuando una misma semilla pasa a sonar distinta.
 - Sonido: `sintetizador.js`, `sf2.js` (SoundFont), `dsp.js` (mezcla, reverb, nivelador), `planificador.js`, `flac.js`, `exportar.js`.
