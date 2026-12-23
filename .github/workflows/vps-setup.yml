@@ -5,8 +5,14 @@ on:
     branches: ['**']
     paths:
       - 'vps-setup/**'
-      # Las pruebas leen estas carpetas hermanas (05 copia landing-page/; 06_E copia la app y su filtro).
+      # Las pruebas leen estas carpetas hermanas (05 copia landing-page/; 05_B, las paginas de astros; 06_E copia la app y su filtro).
       - 'landing-page/**'
+      - 'astros-3d/index.html'
+      - 'astros-3d/css/**'
+      - 'astros-3d/js/**'
+      - 'efemerides/index.html'
+      - 'efemerides/css/**'
+      - 'efemerides/js/**'
       - 'marcalibros-plataforma-pos-brand-identity/**'
       - 'defamatory-content-review/**'
       - '.github/workflows/vps-setup.yml'
@@ -15,6 +21,12 @@ on:
     paths:
       - 'vps-setup/**'
       - 'landing-page/**'
+      - 'astros-3d/index.html'
+      - 'astros-3d/css/**'
+      - 'astros-3d/js/**'
+      - 'efemerides/index.html'
+      - 'efemerides/css/**'
+      - 'efemerides/js/**'
       - 'marcalibros-plataforma-pos-brand-identity/**'
       - 'defamatory-content-review/**'
       - '.github/workflows/vps-setup.yml'

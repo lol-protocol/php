@@ -11,7 +11,7 @@ setup() {
 }
 
 @test "los scripts que configuran un dominio exigen el argumento (no usan initech.fun por defecto)" {
-    for s in 03-configure-nginx-site 04-setup-ssl 05-deploy-landing-page 06_A-setup-php-app \
+    for s in 03-configure-nginx-site 04-setup-ssl 05-deploy-landing-page 05_B-deploy-paginas-astros 06_A-setup-php-app \
              06_B-setup-python-app 06_C-setup-dns-server 06_D-setup-tomcat-app install-all; do
         run bash "$VPS_DIR/$s.sh" < /dev/null
         [ "$status" -eq 2 ] || { echo "$s -> $status: $output"; return 1; }

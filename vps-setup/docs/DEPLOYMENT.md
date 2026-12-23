@@ -200,6 +200,7 @@ caducidad del certificado y los headers de seguridad. Sale con código 1 si algo
 
 - Reinicio cuando un parche lo pida: `ls /var/run/reboot-required` (si existe, reinicia en un momento tranquilo).
 - Actualizar la landing tras cambiar `landing-page/`: `./remote-run.sh 05-deploy-landing-page.sh tudominio.com`.
+- Publicar o actualizar las páginas de astros (`/astros-3d/` y `/efemerides/`): `./remote-run.sh 05_B-deploy-paginas-astros.sh tudominio.com`.
 - Quitar un dominio: `10_B-remove-domain.sh` (archiva, no borra; ver [DOMAINS.md](DOMAINS.md)).
 
 ## 10. Si algo falla

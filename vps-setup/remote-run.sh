@@ -2,7 +2,8 @@
 # Ejecuta un script de vps-setup/ en el VPS desde TU equipo, por SSH (solo llave).
 # Sube vps-setup/ y landing-page/ (con tar, sin necesitar rsync en el VPS) y corre
 # el script con ssh -t, asi los prompts interactivos funcionan. Para Marcalibros (06_E, o 10_A con
-# --type marcalibros) sube ademas el codigo de la app y de defamatory-content-review.
+# --type marcalibros) sube ademas el codigo de la app y de defamatory-content-review; para 05_B,
+# astros-3d/ y efemerides/.
 #
 # Uso:  ./remote-run.sh [--dry-run] <script.sh> [argumentos...]
 # Ej.:  ./remote-run.sh install-all.sh initech.fun admin@initech.fun --yes
@@ -13,7 +14,7 @@ set -o pipefail   # que un fallo de tar (lado local) no pase inadvertido en "tar
 
 DRY_RUN=0
 if [ "$1" = "--dry-run" ]; then DRY_RUN=1; shift; fi
-if [ -z "$1" ]; then sed -n '2,9p' "$0"; exit 2; fi
+if [ -z "$1" ]; then sed -n '2,10p' "$0"; exit 2; fi
 SCRIPT=$1; shift
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -57,6 +58,10 @@ if [[ "$SCRIPT" == 06_E-* ]] || { [[ "$SCRIPT" == 10_A-* ]] && [[ " $* " == *" m
     SUBIR+=(marcalibros-plataforma-pos-brand-identity defamatory-content-review)
     EXCLUIR+=(--exclude='*/vendor' --exclude='*/node_modules' --exclude='*/.phpunit.cache' --exclude='*/catalog/png'
               --exclude='*/tests' --exclude='*/e2e' --exclude='defamatory-content-review/_Garbage' --exclude='*/.git')
+fi
+if [[ "$SCRIPT" == 05_B-* ]]; then
+    SUBIR+=(astros-3d efemerides)
+    EXCLUIR+=(--exclude='*/pruebas' --exclude='astros-3d/_Garbage' --exclude='efemerides/_Garbage' --exclude='*/node_modules')
 fi
 
 if [ "$DRY_RUN" -eq 1 ]; then
