@@ -302,3 +302,10 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `ClienteRepository` (153 → 129): la corrección a mano del rango de edad (`corregirRango()`, un UPDATE con el candado de la fila) pasa a
 	`RangoDeEdadDeCliente::corregir()` (43). `ClienteRepository` conserva leer, buscar y el alta, y sigue delegando en
 	`SelectoresDeCliente` para los desplegables. Misma consulta y mismas respuestas; cambian `CorreccionDeRango` y su prueba.
+
+## Repositories agrupado por entidad (23-dic-2026)
+- 🗂️ Las 31 clases sueltas de `src/Repositories/` pasan a nueve carpetas: `Boletas/`, `Pagos/`, `Notas/`, `Clientes/`, `Cartera/`,
+	`Funnel/`, `Reportes/`, `Catalogos/` y `Auditoria/`. En la raíz quedan los traits `Anulable` y `ConsultasEnRango`. Cambian los
+	namespaces y los `use`; ninguna clase cambia de nombre ni de contenido.
+- 🧪 `TextoVisibleTest` y `ReadmeNombraLoQueHayTest` miran también las carpetas nuevas, y otra prueba exige que el README nombre cada clase
+	bajo la suya.

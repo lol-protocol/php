@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dominio;
 
-use App\Repositories\MonedaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 use App\Vista\Etiquetas;
 
 /**

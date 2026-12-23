@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\DevolucionesEnReportes;
-use App\Repositories\ListadoDeNotas;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Reportes\DevolucionesEnReportes;
+use App\Repositories\Notas\ListadoDeNotas;
+use App\Repositories\Notas\NotaCreditoRepository;
 use DateTimeImmutable;
 use PDOException;
 

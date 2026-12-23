@@ -38,13 +38,13 @@ def _perfil(codigo, anio, sexo):
     return None
 
 
-def _supervivencia_desde(codigo, anio, desde_edad, sexo):
-    """(perfil, base): el perfil de esa década y la supervivencia a `desde_edad`; None si no hay datos o nadie llegaba a esa edad."""
+def _desde_la_edad(codigo, anio, desde_edad, sexo, calcular):
+    """`calcular(lx, base)`, con la tabla de vida de esa década y la supervivencia a `desde_edad`; None si no hay datos o nadie llegaba a esa edad."""
     perfil = _perfil(codigo, anio, sexo)
     if perfil is None:
         return None
     base = modelo_lectura.supervivencia_en(perfil[0], desde_edad)
-    return (perfil, base) if base > 0 else None
+    return calcular(perfil[0], base) if base > 0 else None
 
 
 def probabilidad_de_llegar_a(codigo, anio, edad, sexo="T"):
@@ -69,11 +69,7 @@ def fraccion_de_muertes_antes_de(codigo, anio, edad, desde_edad=0, sexo="T"):
     Con `desde_edad=0`, la fracción de todos los nacidos. Pide `edad >= desde_edad`."""
     if edad < desde_edad:
         raise ValueError(f"edad ({edad}) menor que desde_edad ({desde_edad})")
-    encontrado = _supervivencia_desde(codigo, anio, desde_edad, sexo)
-    if encontrado is None:
-        return None
-    perfil, base = encontrado
-    return 1 - modelo_lectura.supervivencia_en(perfil[0], edad) / base
+    return _desde_la_edad(codigo, anio, desde_edad, sexo, lambda lx, base: 1 - modelo_lectura.supervivencia_en(lx, edad) / base)
 
 
 def edad_de_muerte_percentil(codigo, anio, p, desde_edad=0, sexo="T"):
@@ -81,11 +77,7 @@ def edad_de_muerte_percentil(codigo, anio, p, desde_edad=0, sexo="T"):
     p = 0,5, la mediana de la edad de muerte. Devuelve como mucho 110. None si no hay datos."""
     if not 0 < p < 1:
         raise ValueError(f"p fuera de (0, 1): {p}")
-    encontrado = _supervivencia_desde(codigo, anio, desde_edad, sexo)
-    if encontrado is None:
-        return None
-    perfil, base = encontrado
-    return modelo_lectura.edad_de_supervivencia(perfil[0], base * (1 - p))
+    return _desde_la_edad(codigo, anio, desde_edad, sexo, lambda lx, base: modelo_lectura.edad_de_supervivencia(lx, base * (1 - p)))
 
 
 def edades_de_muerte_comunes(codigo, anio, desde_edad=0, sexo="T"):

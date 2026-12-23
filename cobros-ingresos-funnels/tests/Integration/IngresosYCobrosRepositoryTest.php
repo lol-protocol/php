@@ -6,12 +6,12 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Dominio\EstadoBoleta;
-use App\Repositories\CarteraAbierta;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\IngresosYCobrosRepository;
-use App\Repositories\DevolucionesEnReportes;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Cartera\CarteraAbierta;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Reportes\IngresosYCobrosRepository;
+use App\Repositories\Reportes\DevolucionesEnReportes;
+use App\Repositories\Notas\NotaCreditoRepository;
 
 /**
  * Corre contra la base configurada por las env vars DB_*. Requiere haber

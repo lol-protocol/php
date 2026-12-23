@@ -7,8 +7,8 @@ namespace App\Controllers;
 use App\Http\Peticion;
 use App\Operaciones\AnulacionDeBoleta;
 use App\Operaciones\EdicionDeBoleta;
-use App\Repositories\BoletaRepository;
-use App\Repositories\MonedaRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Catalogos\MonedaRepository;
 use App\Vista\View;
 
 /** Corregir una boleta que ya existe: editarla y anularla. La lista, el CSV y el alta estan en BoletasController. */

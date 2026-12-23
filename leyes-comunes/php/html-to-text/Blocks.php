@@ -32,35 +32,10 @@ trait Blocks
             }
             if ($name === 'br') {
                 $inline .= "\n";
-            } elseif (isset(self::HEADINGS[$name])) {
+            } elseif (($block = $this->ownBlock($child, $name)) !== null) {
                 $flush();
-                $text = self::tidy($this->inlineText($child));
-                if ($text !== '') {
-                    $blocks[] = str_repeat('#', self::HEADINGS[$name]) . ' ' . str_replace("\n", ' ', $text);
-                }
-            } elseif ($name === 'ul' || $name === 'ol') {
-                $flush();
-                $list = $this->listBlock($child, $name === 'ol');
-                if ($list !== '') {
-                    $blocks[] = $list;
-                }
-            } elseif ($name === 'table') {
-                $flush();
-                $table = $this->tableBlock($child);
-                if ($table !== '') {
-                    $blocks[] = $table;
-                }
-            } elseif ($name === 'pre') {
-                $flush();
-                $code = trim($child->textContent ?? '', "\r\n");
-                if (trim($code) !== '') {
-                    $blocks[] = "```\n" . $code . "\n```";
-                }
-            } elseif ($name === 'blockquote') {
-                $flush();
-                $inner = implode("\n\n", $this->blocks($child));
-                if ($inner !== '') {
-                    $blocks[] = '> ' . str_replace("\n", "\n> ", $inner);
+                if ($block !== '') {
+                    $blocks[] = $block;
                 }
             } elseif (in_array($name, self::BLOCK_TAGS, true)) {
                 $flush();
@@ -71,6 +46,20 @@ trait Blocks
         }
         $flush();
         return $blocks;
+    }
+
+    /** The Markdown of an element that is a block of its own kind ('' when it has no text); null when it is not one. */
+    private function ownBlock(DOMElement $child, string $name): ?string
+    {
+        $prefixed = static fn(string $prefix, string $text): string => $text === '' ? '' : $prefix . $text;
+        return match (true) {
+            isset(self::HEADINGS[$name]) => $prefixed(str_repeat('#', self::HEADINGS[$name]) . ' ', str_replace("\n", ' ', self::tidy($this->inlineText($child)))),
+            $name === 'ul', $name === 'ol' => $this->listBlock($child, $name === 'ol'),
+            $name === 'table' => $this->tableBlock($child),
+            $name === 'pre' => trim($child->textContent ?? '') === '' ? '' : "```\n" . trim($child->textContent, "\r\n") . "\n```",
+            $name === 'blockquote' => $prefixed('> ', str_replace("\n", "\n> ", implode("\n\n", $this->blocks($child)))),
+            default => null,
+        };
     }
 
     private function inlineText(DOMNode $node): string

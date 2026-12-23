@@ -59,7 +59,7 @@ trait Rotulos
     /** El pie de la portada: la editorial y la colección en una línea, bajo el margen inferior de `$panel`. */
     protected function pieDeLaPortada(Libro $libro, Rectangulo $panel, float $x, string $anclaje, float $ancho): string
     {
-        return $this->editorial($libro, $x, $panel->y + $panel->alto - self::MARGEN + self::PIE_BAJO_EL_MARGEN, $anclaje, $ancho);
+        return $this->editorial($libro, $x, $panel->abajo() - self::MARGEN + self::PIE_BAJO_EL_MARGEN, $anclaje, $ancho);
     }
 
     /**

@@ -27,13 +27,9 @@ final class Nordica extends Adorno
     {
         $grosor = self::trazoDe($radio, $trazo);
         $r = $radio - $grosor / 2;
-        $svg = self::circulo($cx, $cy, $r, $color, $grosor);
-        // Seis círculos de radio mitad, cada uno por el centro del anterior: la flor trazada con compás.
-        for ($i = 0; $i < 6; $i++) {
-            $angulo = deg2rad(60 * $i);
-            $svg .= self::circulo($cx + $r / 2 * cos($angulo), $cy + $r / 2 * sin($angulo), $r / 2, $color, $grosor);
-        }
 
-        return $svg;
+        // Seis círculos de radio mitad, cada uno por el centro del anterior: la flor trazada con compás.
+        return self::circulo($cx, $cy, $r, $color, $grosor)
+            . self::alrededor(6, static fn (float $grados): string => self::circulo(...[...self::puntoEn($cx, $cy, $r / 2, $grados), $r / 2, $color, $grosor]));
     }
 }

@@ -6,8 +6,8 @@ namespace App\Tests\Http;
 
 use App\Nucleo\Database;
 use App\Http\EnvioUnico;
-use App\Repositories\AnonimizacionRepository;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\AnonimizacionRepository;
+use App\Repositories\Clientes\ClienteRepository;
 
 /**
  * Anonimizar tiene que sacar el NOMBRE del cliente tambien de la auditoria de lo que se le cargo: la de las boletas («Boleta #5 para

@@ -8,8 +8,8 @@ use App\Nucleo\Database;
 use App\Dominio\RangoEdad;
 use App\Http\Peticion;
 use App\Operaciones\CorreccionDeRango;
-use App\Repositories\AnonimizacionRepository;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\AnonimizacionRepository;
+use App\Repositories\Clientes\ClienteRepository;
 use App\Vista\View;
 use PDOException;
 

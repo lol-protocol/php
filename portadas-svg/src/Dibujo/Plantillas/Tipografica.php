@@ -64,10 +64,10 @@ final class Tipografica extends Plantilla
 
         // Abajo, el emblema de la tradición en grande y de línea fina, centrado.
         $radio = min(self::EMBLEMA_RADIO, $ancho / 2);
-        $svg .= $this->adorno($libro)->emblema($panel->x + $panel->ancho / 2, $panel->y + $panel->alto * self::EMBLEMA_Y, $radio, $colores['acento'], self::EMBLEMA_TRAZO);
+        $svg .= $this->adorno($libro)->emblema($panel->centroX(), $panel->y + $panel->alto * self::EMBLEMA_Y, $radio, $colores['acento'], self::EMBLEMA_TRAZO);
 
-        $svg .= $this->rotuloDelTraductor($libro, $x, $panel->y + $panel->alto - self::PIE_ABAJO - 6.0, $ancho, 'start', ['font-style' => 'italic']);
-        $svg .= $this->editorial($libro, $x, $panel->y + $panel->alto - self::PIE_ABAJO, 'start', $ancho);
+        $svg .= $this->rotuloDelTraductor($libro, $x, $panel->abajo() - self::PIE_ABAJO - 6.0, $ancho, 'start', ['font-style' => 'italic']);
+        $svg .= $this->editorial($libro, $x, $panel->abajo() - self::PIE_ABAJO, 'start', $ancho);
 
         return $svg;
     }

@@ -6,8 +6,8 @@ namespace App\Operaciones;
 
 use App\Dominio\ReglasDeBoleta;
 use App\Nucleo\Database;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\BoletaRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Boletas\BoletaRepository;
 
 /**
  * Editar una boleta (CorreccionesDeBoletaController::editar), bajo candado: pagado, primer_pago y anulada pueden haber cambiado

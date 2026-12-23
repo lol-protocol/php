@@ -6,9 +6,9 @@ namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
 use App\Dominio\RangoEdad;
-use App\Repositories\AnonimizacionRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\RangoDeEdadDeCliente;
+use App\Repositories\Clientes\AnonimizacionRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Clientes\RangoDeEdadDeCliente;
 
 /** Corregir a mano el rango de edad de un cliente: solo tramos de adulto, anota que es de hoy, devuelve el de antes. */
 final class CorregirRangoDeEdadTest extends IntegracionTestCase

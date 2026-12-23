@@ -1,8 +1,26 @@
 // Page-level helpers shared by the browser tests: they read the app the way a visitor sees it.
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 /** Opens `target` and waits until the app has finished loading its data. */
 export const settle = (page, target) => page.goto(target, { waitUntil: "networkidle" });
+
+/** Types in the search box and waits for the results. */
+export async function search(page, text) {
+  await page.fill("#q", text);
+  await page.waitForTimeout(300);
+}
+
+/** Opens the advanced filters, unless they already are. */
+export async function openFilters(page) {
+  if (await page.locator("#advanced").evaluate((e) => !e.open)) await page.click("#advanced > summary");
+}
+
+/** The summary says "<shown> of <total> laws…". */
+export async function assertShown(page, shown, total) {
+  const summary = await page.locator("#resultsSummary").textContent();
+  assert.ok(summary.startsWith(`${shown} of ${total} `), `expected ${shown} of ${total}: ${summary}`);
+}
 
 /** The text of one row ("Data status", "Completeness"…) of the country card, trimmed. */
 export const cardField = async (page, label) =>

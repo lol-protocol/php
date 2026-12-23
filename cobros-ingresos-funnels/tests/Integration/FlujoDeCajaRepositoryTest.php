@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\CarteraAbierta;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\FlujoDeCajaRepository;
-use App\Repositories\PagoRepository;
+use App\Repositories\Cartera\CarteraAbierta;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Cartera\FlujoDeCajaRepository;
+use App\Repositories\Pagos\PagoRepository;
 use DateTimeImmutable;
 
 /**

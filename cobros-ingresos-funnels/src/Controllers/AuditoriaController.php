@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Repositories\HistorialDeAuditoria;
+use App\Repositories\Auditoria\HistorialDeAuditoria;
 use App\Vista\View;
 
 final class AuditoriaController

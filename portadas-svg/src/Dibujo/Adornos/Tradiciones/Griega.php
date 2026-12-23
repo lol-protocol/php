@@ -14,7 +14,7 @@ final class Griega extends Adorno
     {
         $celda = $zona->alto / 6;
         $y = $zona->y;
-        $abajo = $y + $zona->alto;
+        $abajo = $zona->abajo();
 
         // Cada módulo es una espiral cuadrada de 6 celdas de lado; entre una y otra corre la línea de base.
         return self::repetir($zona, $celda * 7, static function (float $x, float $ancho) use ($celda, $y, $abajo, $color, $grosor): string {

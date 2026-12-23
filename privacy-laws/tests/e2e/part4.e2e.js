@@ -1,15 +1,11 @@
-import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { defineStatus } from "../../../leyes-comunes/tests/e2e-status.js";
-import { newPage, settle } from "./browser.js";
-import { app, skip, laws, url } from "./env.js";
-
-after(() => app.close());
+import { pageTest, settle } from "./browser.js";
+import { app, laws, url } from "./env.js";
 
 defineStatus({ app, laws, url });
 
-test("the card lists every field with its source, upcoming changes and the change history", { skip }, async () => {
-  const { page, problems } = await newPage(app.browser);
+pageTest(app, "the card lists every field with its source, upcoming changes and the change history", async ({ page }) => {
   // A row whose pending date is still ahead (a fixed row would flip to "needs updating" the day its date passes).
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = laws.find((l) => l.pending_change && l.pending_date > today);
@@ -38,6 +34,4 @@ test("the card lists every field with its source, upcoming changes and the chang
   assert.equal(await card.locator("details.law-details[open]").count(), 0);
   await card.locator("details.law-details summary").first().click();
   assert.ok((await card.locator("details.law-details[open] .detail-grid > div").count()) >= 8);
-  assert.deepEqual(problems, []);
-  await page.context().close();
 });

@@ -1,8 +1,8 @@
 <?php
 
 use App\Nucleo\Config;
-use App\Repositories\AtrasoHabitual;
-use App\Repositories\FlujoDeCajaRepository;
+use App\Repositories\Cartera\AtrasoHabitual;
+use App\Repositories\Cartera\FlujoDeCajaRepository;
 
 /** @var list<array{tipo: string, texto: string}> $avisos */
 /** @var int $meses */
