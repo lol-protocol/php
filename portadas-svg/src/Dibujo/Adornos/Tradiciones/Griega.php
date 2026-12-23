@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición griega: el meandro, la greca de espirales cuadradas que rodeaba los vasos y los templos. */
 final class Griega extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $celda = $zona->alto / 6;
         $y = $zona->y;
         $abajo = $y + $zona->alto;
