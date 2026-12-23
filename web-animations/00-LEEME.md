@@ -45,6 +45,6 @@ contenedores en la nube, `CHROMIUM=/ruta/al/chromium npm test`). El detalle est�
 ## 📚 Más
 
 - `README.md`: estructura, cómo agregar una animación nueva y el detalle de cada chequeo.
-- `docs/guides/dry-guide.md` y `docs/guides/modulos.md`: la arquitectura compartida.
-- `docs/testing/`: guías de pruebas de accesibilidad y performance (manuales, no corren en CI).
+- `docs/guides/dry-guide.md` y `docs/guides/modules.md`: la arquitectura compartida.
+- `docs/testing/`: guías de las suites manuales, de accesibilidad y de rendimiento.
 - `02-PENDIENTES.md`: lo que queda por hacer.

@@ -104,6 +104,15 @@ public final class Indice {
         return (double) conocidas / palabras.size();
     }
 
+    /** En qué parte de los pasajes está la palabra de la consulta que más aparece en el libro, con sus sinónimos (ver Indice.php). */
+    public double presenciaMaxima(List<List<String>> palabras) {
+        int max = 0;
+        for (List<String> terminos : palabras) {
+            max = Math.max(max, posteoDeIdea(terminos).size());
+        }
+        return (double) max / Math.max(1, terminosDe.size());
+    }
+
     /**
      * Pasajes más parecidos a la consulta por BM25, del mejor al peor, solo los que tienen alguna de sus palabras. Su puntaje no
      * es un coseno (no sirve para el umbral). Una palabra y sus sinónimos son una sola idea: cuentan como la misma palabra.

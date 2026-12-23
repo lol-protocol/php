@@ -4,7 +4,7 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node bin/build-common.js --comprobar && node bin/build-common-css.js --comprobar && node tests/gallery-metadata.mjs && node tests/smoke.mjs && node tests/particles-in-bounds.mjs && node tests/matrix-rain.mjs && node tests/physics-object.mjs && node tests/toggles-y-red.mjs && node tests/dashboard-modal.mjs && node tests/gallery-controls.mjs && node tests/pause-freezes.mjs"
+    "test": "node bin/build-common.js --comprobar && node bin/build-common-css.js --comprobar && node tests/gallery-metadata.mjs && node tests/smoke.mjs && node tests/particles-in-bounds.mjs && node tests/matrix-rain.mjs && node tests/physics-object.mjs && node tests/common-helpers.mjs && node tests/gallery-modal.mjs && node tests/gallery-controls.mjs && node tests/animation-motion.mjs && node tests/manual-suites.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1"

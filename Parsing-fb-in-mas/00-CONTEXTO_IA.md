@@ -36,3 +36,4 @@ API de WikiTree y de volcados de Wikidata, para un proyecto de genealogía. Nada
 - `php bin/wikidata.php volcado.json.gz --pais=Q298 --capturado=AAAA-MM-DD`, `php bin/wikidata-nombres.php …`
 - `php bin/diagnostico.php [--esqueleto] pagina.html` (para páginas reales que no se leen bien)
 - Comprobar: `php pruebas/ejecutar.php` y `php -d memory_limit=1G phpstan.phar analyse`.
+- Desplegar a un VPS Ubuntu: `bash despliegue/desplegar-vps.sh` (simula) y `--aplicar` (copia; ver `00-LEEME.md`).

@@ -1,21 +1,20 @@
-// Dashboard Interactivo para Animaciones
-class InteractiveDashboard {
+// Modal de detalles de la galería (index.html) y copia al portapapeles del código para insertar una animación.
+class GalleryModal {
   static SELECTORS = {
     CARD: '[data-anim-id]',
     COPY_BTN: '.copy-code-btn',
     DETAILS_BTN: '.view-details-btn',
     MODAL_CLOSE: '.modal-close',
     MODAL_OVERLAY: '.modal-overlay',
+    COPY_IFRAME_BTN: '.copy-iframe-btn',
   };
 
-  static CONFIG = {
-    DIFFICULTY_COLORS: {
-      'Fácil': '#4CAF50',
-      'Medio': '#ff9800',
-      'Alto': '#f44336',
-    },
-    FEEDBACK_DURATION: 2000,
+  static DIFFICULTY_COLORS = {
+    'Fácil': '#4CAF50',
+    'Medio': '#ff9800',
+    'Alto': '#f44336',
   };
+  static FEEDBACK_MS = 2000;
 
   constructor() {
     this.opener = null; // el botón que abrió el modal: el foco vuelve a él al cerrarlo
@@ -26,26 +25,26 @@ class InteractiveDashboard {
     document.addEventListener('click', (e) => {
       // El modal cuelga de <body>, fuera de las tarjetas: se cierra con la × o con un clic en el fondo
       // antes de buscar la tarjeta (con ella por delante, ni la × ni el fondo cerraban nada).
-      if (e.target.closest(InteractiveDashboard.SELECTORS.MODAL_CLOSE) ||
-          e.target.matches(InteractiveDashboard.SELECTORS.MODAL_OVERLAY)) {
+      if (e.target.closest(GalleryModal.SELECTORS.MODAL_CLOSE) ||
+          e.target.matches(GalleryModal.SELECTORS.MODAL_OVERLAY)) {
         this.closeModal();
         return;
       }
 
-      const card = e.target.closest(InteractiveDashboard.SELECTORS.CARD);
+      const card = e.target.closest(GalleryModal.SELECTORS.CARD);
       if (!card) return;
 
       const animId = card.dataset.animId;
-      if (e.target.closest(InteractiveDashboard.SELECTORS.COPY_BTN)) {
+      if (e.target.closest(GalleryModal.SELECTORS.COPY_BTN)) {
         this.copyAnimationCode(animId);
-      } else if (e.target.closest(InteractiveDashboard.SELECTORS.DETAILS_BTN)) {
+      } else if (e.target.closest(GalleryModal.SELECTORS.DETAILS_BTN)) {
         this.showDetailsModal(animId);
       }
     });
 
     // El botón «Copiar iframe» está dentro del modal, fuera de las tarjetas.
     document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.copy-iframe-btn');
+      const btn = e.target.closest(GalleryModal.SELECTORS.COPY_IFRAME_BTN);
       if (btn) this.copyText(btn.parentElement.querySelector('textarea').value, btn);
     });
 
@@ -57,7 +56,7 @@ class InteractiveDashboard {
 
   // Con el modal abierto, Tab y Mayús+Tab dan la vuelta dentro de él en vez de salir a la página de atrás.
   keepFocusInModal(e) {
-    const modal = document.querySelector('.modal-overlay');
+    const modal = document.querySelector(GalleryModal.SELECTORS.MODAL_OVERLAY);
     if (!modal) return;
     const focusables = [...modal.querySelectorAll('button, a[href], textarea, [tabindex]:not([tabindex="-1"])')];
     if (focusables.length === 0) return;
@@ -106,7 +105,7 @@ class InteractiveDashboard {
   }
 
   async copyAnimationCode(animId) {
-    const btn = document.querySelector(`[data-anim-id="${animId}"] ${InteractiveDashboard.SELECTORS.COPY_BTN}`);
+    const btn = document.querySelector(`[data-anim-id="${animId}"] ${GalleryModal.SELECTORS.COPY_BTN}`);
     await this.copyText(this.getIframeCode(animId), btn);
   }
 
@@ -117,7 +116,7 @@ class InteractiveDashboard {
     btn.feedbackTimer = setTimeout(() => {
       btn.textContent = btn.dataset.originalText;
       delete btn.dataset.originalText;
-    }, InteractiveDashboard.CONFIG.FEEDBACK_DURATION);
+    }, GalleryModal.FEEDBACK_MS);
   }
 
   createSection(title, content) {
@@ -126,7 +125,7 @@ class InteractiveDashboard {
 
   buildModalHtml(data, animId) {
     const htmlPath = `src/animations/animacion-${animId}.html`;
-    const diffColor = InteractiveDashboard.CONFIG.DIFFICULTY_COLORS[data.difficulty];
+    const diffColor = GalleryModal.DIFFICULTY_COLORS[data.difficulty];
     const iframeCode = this.getIframeCode(animId).replaceAll('<', '&lt;');
 
     return `
@@ -161,11 +160,11 @@ class InteractiveDashboard {
     this.opener = document.activeElement;
     document.body.appendChild(modal);
     setTimeout(() => modal.classList.add('active'), 10);
-    modal.querySelector(InteractiveDashboard.SELECTORS.MODAL_CLOSE).focus();
+    modal.querySelector(GalleryModal.SELECTORS.MODAL_CLOSE).focus();
   }
 
   closeModal() {
-    const modal = document.querySelector('.modal-overlay');
+    const modal = document.querySelector(GalleryModal.SELECTORS.MODAL_OVERLAY);
     if (modal) {
       modal.classList.remove('active');
       setTimeout(() => modal.remove(), 300);
@@ -178,4 +177,4 @@ class InteractiveDashboard {
 
 // Estilos del modal (.modal-*, .code-block, .link-btn, etc.) viven en
 // gallery.css, junto al resto del CSS de la galería.
-window.dashboard = new InteractiveDashboard();
+window.galleryModal = new GalleryModal();

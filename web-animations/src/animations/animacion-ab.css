@@ -14,7 +14,7 @@
     background: var(--color-3);
     border-radius: 50%;
     box-shadow: var(--shadow-lg);
-    animation: rotateGear 4s linear infinite;
+    animation: rotate 4s linear infinite;
 }
 
 .gear::before,
@@ -26,6 +26,9 @@
     background: var(--color-4);
     border-radius: 50%;
 }
+
+.gear::before { top: -6px; left: 44px; }
+.gear::after { bottom: -6px; left: 44px; }
 
 .gear-1 {
     left: 50px;
@@ -42,11 +45,6 @@
 .gear-3 {
     left: 50%;
     bottom: 50px;
-    transform: translateX(-50%);
+    margin-left: -50px;
     animation-direction: normal;
-}
-
-@keyframes rotateGear {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
 }

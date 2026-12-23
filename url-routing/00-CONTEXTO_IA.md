@@ -14,11 +14,11 @@ Una aplicación PHP que sirve dos sitios (genealogía y POS) según el `Host`. E
 - `src/Controllers`, `src/Repositories`, `src/Routing`, `src/Support` (por tema: `Datos`, `Dominio`, `Nucleo`, `Operacion`, `Rutas`, `Seguridad`, `Web`).
 - `resources/views` y `resources/lang`: datos estáticos. `var/`: datos dinámicos. `config/routes/`: tablas de rutas.
 - Las rutas del disco salen de una sola clase: `src/Support/Nucleo/Carpetas.php`.
-- Varias clases grandes se reparten en rasgos (`trait`) por responsabilidad (`Privacidad/`, `Retiro/`, `Persona/`, `Rectificacion/`, `Apm/`): la clase conserva constantes y estado, y su API pública no cambia.
+- Varias clases grandes se reparten en rasgos (`trait`) por responsabilidad (`Privacidad/`, `Retiro/`, `Persona/`, `Rectificacion/`): la clase conserva constantes y estado, y su API pública no cambia.
 
 ## Decisiones que no se cambian sin preguntar
 - La privacidad pasa por `Support/Privacidad`: ningún SQL lee `personas`, `sucesos` ni `registros` directo, salvo lo listado en `tests/App/Support/PrivacidadSinAtajosTest.php`.
-- El código sin uso no se borra: se marca `@deprecated` (por ejemplo `Support/Operacion/APM.php`) o, si la persona lo pide, se mueve a `_Garbage/`, que nada carga.
+- El código sin uso no se borra: se marca `@deprecated` (por ejemplo `Carpetas::publica()`) o, si la persona lo pide, se mueve a `_Garbage/`, que nada carga.
 - Exclusiones (tabla `exclusion`, migraciones 016 y 017, `ExclusionRepository`): una activa oculta a la persona como si fuera privada. Las pide el formulario público `/q/{id}/` (`ExclusionSolicitudController`) y las decide el revisor o el propietario en el panel `/x/` (`ExclusionController`); el revisor es un rol aparte (`REVISOR_TOKEN`) que no entra a `/0/` (`docs/ACCESO.md`).
 - Sin correo de contacto: se contacta por los formularios `/s/{id}/` y `/r/{id}/`.
 - Plazo de respuesta de 30 días corridos: **provisional**, pendiente de confirmar (ver `CUMPLIMIENTO-LEY-21719.md` en la raíz del repositorio).

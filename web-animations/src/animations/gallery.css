@@ -320,7 +320,7 @@ footer {
     transform: scale(1.05);
 }
 
-/* Modal (usado por dashboard-interactive.js) */
+/* Modal (usado por gallery-modal.js) */
 .modal-overlay {
     position: fixed;
     top: 0;
