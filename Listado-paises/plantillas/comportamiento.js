@@ -14,12 +14,14 @@ const TRAMOS = [[3, "--q1", "1–3"], [6, "--q2", "4–6"], [10, "--q3", "8–10
 // En otro escenario el puntaje puede pasar de 25 (IG² × IO llega a 125): se lleva a la escala 1–25.
 const tramo = (p) => TRAMOS.find(([max]) => p * 25 / maximo <= max);
 
+// formula, bajada y regla describen la regla vigente; en otro escenario se muestran los valores y su nombre.
 const MODOS = {
   gen: {
     prioridad: (d) => d.eg[escenario][0], excluido: (d) => d.eg[escenario][1], nota: (d) => d.cg,
     indices: { ig: "IG", io: "IO" },
     motivo: (d) => `IO ${d.io}`, formula: (d) => `IG ${d.ig} × IO ${d.io}`,
-    bajada: "Prioridad para operar un servicio de genealogía: interés en la genealogía (IG) por operabilidad (IO). Se excluye con IO ≤ 1.",
+    bajada: "Prioridad para operar un servicio de genealogía: interés en la genealogía (IG) por operabilidad (IO).",
+    regla: "Se excluye con IO ≤ 1.", valores: (d) => `IG ${d.ig}, IO ${d.io}`,
     columnas: [
       ["pais", "País", false], ["r", "Región", false], ["pob", `Población ${ANIOS.pob} (M)`, true, decimalesPob],
       ["nac", "Nacidos en la historia (M)", true, 0], ["idh", `IDH ${ANIOS.idh}`, true, 3], ["net", "Internet (%)", true, 1],
@@ -36,7 +38,9 @@ const MODOS = {
     prioridad: (d) => d.ep[escenario][0], excluido: (d) => d.ep[escenario][1], nota: (d) => d.cp,
     indices: { il: "IL" },
     motivo: (d) => `IP local ${d.ipl} e IO ${d.io}`, formula: (d) => `IL ${d.il} × IP local ${d.ipl}`,
-    bajada: "Prioridad para un etiquetador gramatical (POS): interés en la lectura (IL) por los recursos de la lengua local (IP local). Se excluye si la lengua local no tiene corpus anotado (IP local ≤ 1) y el país es inviable para operar (IO ≤ 1).",
+    bajada: "Prioridad para un etiquetador gramatical (POS): interés en la lectura (IL) por los recursos de la lengua local (IP local).",
+    regla: "Se excluye si la lengua local no tiene corpus anotado (IP local ≤ 1) y el país es inviable para operar (IO ≤ 1).",
+    valores: (d) => `IL ${d.il}, IP local ${d.ipl}, IP ${d.ip}`,
     columnas: [
       ["pais", "País", false], ["local", "Lengua local", false], ["alf", "Alfabetización (%)", true, 1],
       ["net", "Internet (%)", true, 1], ["pal", "Palabras anotadas", true, 0], ["web", "Texto web (%)", true, 4],
@@ -107,6 +111,7 @@ function dibujarMapa() {
     }
   }
   document.addEventListener("click", () => { fijo = null; ocultarTip(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { fijo = null; ocultarTip(); } });
 }
 
 function mostrarTip(codigo, e) {
@@ -114,7 +119,7 @@ function mostrarTip(codigo, e) {
   const d = porCodigo[codigo];
   const m = MODOS[modo];
   const filas = [...m.tip(d), ["Según los datos", desvios(d).join("; ")]].filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-  const estado = m.excluido(d) ? `Excluido (${m.motivo(d)})` : `Prioridad ${m.prioridad(d)} · ${m.formula(d)}`;
+  const estado = m.excluido(d) ? `Excluido (${m.motivo(d)})` : `Prioridad ${m.prioridad(d)} · ${escenario ? m.valores(d) : m.formula(d)}`;
   tip.innerHTML = `<h3>${esc(d.n)}</h3><dl><dt>Índice</dt><dd>${esc(estado)}</dd>${filas}</dl>` +
     (m.nota(d) ? `<p>${esc(m.nota(d))}</p>` : "");
   tip.hidden = false;
@@ -182,9 +187,12 @@ function dibujarTabla() {
     return (desc ? -c : c) || a.n.localeCompare(b.n, "es");
   });
   const thead = document.querySelector("#tabla thead");
+  const enFoco = thead.contains(document.activeElement) ? document.activeElement.dataset.clave : null;
   thead.innerHTML = "<tr>" + m.columnas.map(([k, titulo, num]) =>
     `<th class="${num ? "num" : ""}" aria-sort="${k === clave ? (desc ? "descending" : "ascending") : "none"}">` +
     `<button type="button" data-clave="${k}">${esc(titulo)}</button></th>`).join("") + "</tr>";
+  // Al rehacer el encabezado se pierde el botón enfocado: quien usa el teclado volvería al inicio de la página.
+  if (enFoco) thead.querySelector(`[data-clave="${enFoco}"]`)?.focus({ preventScroll: true });
   document.querySelector("#tabla tbody").innerHTML = lista.map((d) =>
     `<tr data-codigo="${d.c}">` + m.columnas.map((col) => celda(d, col)).join("") + "</tr>").join("");
   document.getElementById("cuenta").textContent = `${lista.length} de ${DATOS.length}`;
@@ -198,7 +206,7 @@ function dibujarResumen() {
   const m = MODOS[modo];
   const excluidos = DATOS.filter(m.excluido).length;
   const maximos = DATOS.filter((d) => !m.excluido(d) && m.prioridad(d) === maximo).length;
-  document.getElementById("bajada").textContent = m.bajada;
+  document.getElementById("bajada").textContent = `${m.bajada} ${escenario ? `Escenario elegido: ${ESCENARIOS[modo][escenario]}.` : m.regla}`;
   document.getElementById("resumen").innerHTML =
     `<span><b>${DATOS.length}</b> países y territorios</span><span><b>${DATOS.length - excluidos}</b> incluidos</span>` +
     `<span><b>${excluidos}</b> excluidos</span><span><b>${maximos}</b> con prioridad máxima (${maximo})</span>`;
