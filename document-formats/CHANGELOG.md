@@ -5,6 +5,10 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Fix: in `countries_200_complete.csv`, Qatar had the code of Antarctica (`AQ`) and Sri Lanka the one of Sierra Leone
+  (`SL`); they are `QA` and `LK`. Six currencies no longer in use are up to date: Bulgaria and Croatia (`EUR`), El Salvador
+  (`USD`), Curaçao and Sint Maarten (`XCG`) and Zimbabwe (`ZWG`). Importing again corrects the codes of a database
+  that was already filled.
 - Refactor: `app/demo.js` (791 lines) keeps the start of the page (102), and each tab or concern has its own file in
   `app/demo/`. The comparison table and the converter are classes of their own, no longer part of the Browser tab, and
   the rows of the format and paper cards are drawn by one function. The page looks and works the same.

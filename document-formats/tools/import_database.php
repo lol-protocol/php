@@ -143,10 +143,12 @@ function import(PDO $db): array
     $db->exec('DELETE FROM finish_types');
     $db->exec('DELETE FROM paper_weight_standards');
 
-    // Countries: upsert on the ISO code, so the schema's sample rows are updated, not duplicated.
+    // Countries: upsert on the ISO code or the name, both unique, so the schema's sample rows are updated, not
+    // duplicated, and a code corrected in the CSV reaches a database that was filled before.
     $upsertCountry = $db->prepare(
         'INSERT INTO countries (country_code, country_name, measurement_system) VALUES (?, ?, ?)
-         ON DUPLICATE KEY UPDATE country_name = VALUES(country_name), measurement_system = VALUES(measurement_system)'
+         ON DUPLICATE KEY UPDATE country_code = VALUES(country_code), country_name = VALUES(country_name),
+             measurement_system = VALUES(measurement_system)'
     );
     foreach (readCsv('countries/countries_200_complete.csv') as $country) {
         $upsertCountry->execute([$country['country_code'], $country['country_name'], $country['measurement_system']]);
