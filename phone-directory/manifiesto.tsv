@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	141	114	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	145	117	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	35	28	Markdown			no	no	📋🔴🟠🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	607	457	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -164,7 +164,7 @@ src/PhoneDirectory/Validation/InputValidator.php	(auto) define InputValidator	33
 src/PhoneDirectory/Words.php	Splitting a text into words and writing a word in Title Case, as the names and the surname keys need.	23	12	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 tests/PhoneDirectory/BlockReaderTest.php	(auto) define BlockReaderTest	103	84	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/BusinessPrivacyTest.php	Businesses named after a person are hidden from a visitor like a person who may be alive (issue #233).	96	73	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
-tests/PhoneDirectory/CliArgumentsTest.php	Numeric options that are not numbers.	38	25	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
+tests/PhoneDirectory/CliArgumentsTest.php	Numeric options that are not numbers.	39	26	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/CliCase.php	Runs bin/phonedir as a subprocess against a temporary database.	67	48	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliDeceasedTest.php	Recording and taking back a death from the command line.	85	64	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/CliEntornoTest.php	La conexión de bin/phonedir puede venir del entorno (PHONEDIR_DSN, PHONEDIR_USER y PHONEDIR_PASSWORD),	100	65	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
@@ -179,7 +179,7 @@ tests/PhoneDirectory/CrossDatabaseSearchTest.php	The searches give the same answ
 tests/PhoneDirectory/DirectoryDatabaseInterfaceTest.php	The calls the two databases have in common (DirectoryDatabaseInterface) behave the same on both, so	82	61	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/ExamplesRunTest.php	The examples are runnable documentation: if the API moves and one breaks, fail here.	31	23	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
 tests/PhoneDirectory/FileSizeLimitTest.php	Regla del proyecto: ningún archivo de PHP de src/, tests/, bin/ ni examples/ supera 100 líneas de código,	41	28	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
-tests/PhoneDirectory/GeoLocationCreationTest.php	Creating a location and validating the country code.	62	49	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
+tests/PhoneDirectory/GeoLocationCreationTest.php	Creating a location and validating the country code.	69	54	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/GeoLocationFormattingTest.php	Full address, array form and special characters.	91	72	PHP	PHP >=8.1	100	sí	no		es prueba	💬🧪
 tests/PhoneDirectory/GivenNamesTest.php	(auto) define GivenNamesTest	48	42	PHP	PHP >=8.1	85	sí	sí		es prueba	💬🗃️🧪
 tests/PhoneDirectory/JuridicalEntityDatabaseCase.php	Fixture of the JuridicalEntityPDODatabase tests: an in-memory database.	24	17	PHP	PHP >=8.1	90	sí	no		es prueba	💬🧪📏
