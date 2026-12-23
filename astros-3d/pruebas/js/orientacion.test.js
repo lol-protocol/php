@@ -5,12 +5,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 
-const RAIZ = path.join(__dirname, '..', '..');
 const O = require('../../js/nucleo/orientacion.js');
-const ASTROS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'estatico', 'astros.json'), 'utf8')).astros;
+const { ASTROS } = require('./ayudas-datos.js');
 
 test('sentidoDeGiro: los casos conocidos', () => {
   assert.equal(O.sentidoDeGiro(23.934, 23.44), 1, 'Tierra: directo');
