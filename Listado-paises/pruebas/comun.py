@@ -1,4 +1,4 @@
-"""Pruebas de los ayudantes comunes (listado/comun.py y listado/preparacion/columnas.py)."""
+"""Pruebas de los ayudantes comunes (listado/comun.py y listado/preparacion/valores_por_anio.py)."""
 import unittest
 
 from listado import comun
