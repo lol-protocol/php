@@ -98,7 +98,6 @@ final class Conversador
             self::UMBRAL,
             self::PASAJES_PARA_CAPITULO,
             $ajustes->proximidad ? BuscadorDePasajes::PESO_PROXIMIDAD : 0.0,
-            $ajustes->bm25,
             $this->idioma->esCjk() ? BuscadorDePasajes::PESO_COBERTURA_CJK : BuscadorDePasajes::PESO_COBERTURA,
         );
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
