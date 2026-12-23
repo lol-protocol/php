@@ -19,7 +19,7 @@ final class Arboles
      */
     public static function arbolCelta(DateTimeInterface $fecha): ?array
     {
-        $clave = [(int) $fecha->format('n'), (int) $fecha->format('j')];
+        $clave = Calendario::mesDia($fecha);
         $celta = Datos::cargarArboles()['calendario_celta'];
         if ($clave === $celta['dia_sin_arbol']) {
             return null;
@@ -39,7 +39,7 @@ final class Arboles
      */
     public static function arbolDeFecha(DateTimeInterface $fecha): array
     {
-        $clave = [(int) $fecha->format('n'), (int) $fecha->format('j')];
+        $clave = Calendario::mesDia($fecha);
         foreach (Datos::cargarArboles()['horoscopo'] as $entrada) {
             foreach ($entrada['tramos'] as [$desde, $hasta]) {
                 if (Calendario::enRango($clave, $desde, $hasta)) {
@@ -54,7 +54,7 @@ final class Arboles
     public static function rasgosDe(string $sistema, string $clave, string $idioma): string
     {
         if (!in_array($sistema, Zodiaco::SISTEMAS_DE_ARBOLES, true)) {
-            throw new InvalidArgumentException("sistema debe ser uno de celta, horoscopo, nakshatra, no '$sistema'");
+            throw new InvalidArgumentException('sistema debe ser uno de ' . implode(', ', Zodiaco::SISTEMAS_DE_ARBOLES) . ", no '$sistema'");
         }
         $arb = Datos::cargarArboles();
         $entradas = match ($sistema) {
