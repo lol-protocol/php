@@ -256,3 +256,12 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 📦 `PersonaCli`, `AssetOptimizer` (con `Assets/`), `Benchmark` (con `Medicion/`) y `RequestValidator` con su prueba: 745 líneas de código y 103 de pruebas que nada usaba. Lo pidió la persona. Qué era cada cosa y cómo reactivarla, en `_Garbage/README.md`.
 - 🧹 Con ellas salen sus dos variables de `.env.example`, su excepción de `phpstan.neon.dist` y sus menciones en la documentación. `Carpetas::publica()` queda `@deprecated`.
 - ➖ Se quedan en `src/` el monitoreo (`APM`) y `QueryCache`: podrían servir.
+
+## ♻️ Tercera pasada de código repetido: guardianes, topes y carrito
+- 🔐 `ConFormulario::conPost()` (las cuatro acciones del carrito) y `exigirFormularioDelPropietario()` (las colas `/0/3/` y `/0/4/` y la marca de persona viva) en vez de repetir la comprobación en cada una.
+- 🚦 `ConLimites::colaLlena()`: el 429 de «ya hay demasiados esperando», igual en retiro y en solicitud. El de exclusión se queda aparte porque además lo anota en el log.
+- 🧭 `ConPeticion::primerSegmento()` (4 usos) y `tipoDeId()` (3 usos).
+- 🛒 `Carrito\Cambios::ponerCantidad()` contesta ella misma; antes `agregar()` y `actualizar()` repetían el 400 y la vuelta al carrito.
+- 👥 `GrupoController::pagina()`: las tres páginas de un grupo, con su salto si se fusionó en otro.
+- ➖ Los `INSERT` de los historiales no se juntan: `ExclusionRepositoryTest` lee ese código para comprobar que un evento escrito no se toca.
+- 🧪 Sin pruebas nuevas ni cambios de comportamiento: las 1679 pasan en SQLite y PostgreSQL.
