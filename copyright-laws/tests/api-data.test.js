@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { get, real, skip } from "./helpers/api-env.js";
+import { env } from "./helpers/api-env.js";
+
+const { get, skip } = env;
 
 test("jurisdictions are listed from index.json with the dataset version", { skip }, async () => {
-  const response = await get(real, "action=jurisdictions");
+  const response = await get(env.real, "action=jurisdictions");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /^application\/json/);
   const { data, meta } = await response.json();
@@ -13,46 +15,46 @@ test("jurisdictions are listed from index.json with the dataset version", { skip
 });
 
 test("per-jurisdiction data is served as {data: …} with the requested format", { skip }, async () => {
-  const laws = await (await get(real, "action=jurisdiction&tld=gb")).json();
+  const laws = await (await get(env.real, "action=jurisdiction&tld=gb")).json();
   assert.equal(laws.data.length, 1);
   assert.equal(laws.data[0].law_name, "Copyright, Designs and Patents Act 1988");
 
-  const info = await (await get(real, "action=jurisdiction_info&tld=eu")).json();
+  const info = await (await get(env.real, "action=jurisdiction_info&tld=eu")).json();
   assert.deepEqual(info.data, { code: "EU", name: "European Union", tld: "eu", region: "europe", lawCount: 1 });
 
-  const csv = await get(real, "action=jurisdiction_csv&tld=eu");
+  const csv = await get(env.real, "action=jurisdiction_csv&tld=eu");
   assert.match(csv.headers.get("content-type"), /^text\/csv/);
   assert.match(await csv.text(), /^country_code,country_name,region,law_name/);
 
-  assert.equal((await get(real, "action=jurisdiction&tld=US")).status, 200); // upper case is accepted
-  assert.equal((await get(real, "action=bundle")).status, 200);
+  assert.equal((await get(env.real, "action=jurisdiction&tld=US")).status, 200); // upper case is accepted
+  assert.equal((await get(env.real, "action=bundle")).status, 200);
 });
 
 test("tld is validated: no path traversal, no other module's data", { skip }, async () => {
   for (const tld of ["../../privacy-laws/countries/us", "us/../gb", "%00us", "us%0A", "u", "usa", "u1", "", "..", "%2e%2e"]) {
-    const response = await get(real, `action=jurisdiction&tld=${tld}`);
+    const response = await get(env.real, `action=jurisdiction&tld=${tld}`);
     assert.equal(response.status, 400, `tld=${tld}`);
     assert.match((await response.json()).error, /2-letter/);
   }
-  assert.equal((await get(real, "action=jurisdiction&tld=zz")).status, 404);
+  assert.equal((await get(env.real, "action=jurisdiction&tld=zz")).status, 404);
 });
 
 test("responses are cacheable: ETag/Last-Modified answer 304", { skip }, async () => {
   for (const query of ["action=jurisdictions", "action=bundle", "action=jurisdiction&tld=gb"]) {
-    const first = await get(real, query);
+    const first = await get(env.real, query);
     const etag = first.headers.get("etag");
     const modified = first.headers.get("last-modified");
     assert.match(etag, /^W\/"/);
     assert.match(first.headers.get("cache-control"), /max-age=\d+/);
     await first.arrayBuffer();
 
-    const byEtag = await get(real, query, { headers: { "If-None-Match": etag } });
+    const byEtag = await get(env.real, query, { headers: { "If-None-Match": etag } });
     assert.equal(byEtag.status, 304, `${query} If-None-Match`);
-    const bySince = await get(real, query, { headers: { "If-Modified-Since": modified } });
+    const bySince = await get(env.real, query, { headers: { "If-Modified-Since": modified } });
     assert.equal(bySince.status, 304, `${query} If-Modified-Since`);
-    const any = await get(real, query, { headers: { "If-None-Match": "*" } });
+    const any = await get(env.real, query, { headers: { "If-None-Match": "*" } });
     assert.equal(any.status, 304, `${query} If-None-Match: *`);
-    const stale = await get(real, query, { headers: { "If-None-Match": 'W/"stale"' } });
+    const stale = await get(env.real, query, { headers: { "If-None-Match": 'W/"stale"' } });
     assert.equal(stale.status, 200, `${query} stale etag`);
     await stale.arrayBuffer();
   }

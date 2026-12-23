@@ -16,8 +16,14 @@ function readMasterCsv(string $path): array
     return ['headers' => $headers, 'expected' => $expected, 'codes' => $codes];
 }
 
+/** The folder of the master CSV and its side files. */
+function sideFolder(array $settings): string
+{
+    return MODULE_DIR . '/' . dirname($settings['csv']);
+}
+
 /** The rows of a side file (field_sources.csv…); a missing file is no rows. */
 function readSideCsv(array $settings, string $file): array
 {
-    return csvReadRows(MODULE_DIR . '/' . dirname($settings['csv']) . '/' . $file);
+    return csvReadRows(sideFolder($settings) . '/' . $file);
 }
