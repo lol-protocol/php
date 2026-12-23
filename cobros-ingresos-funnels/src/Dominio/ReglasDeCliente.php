@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dominio;
 
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 use DateTimeImmutable;
 
 /**

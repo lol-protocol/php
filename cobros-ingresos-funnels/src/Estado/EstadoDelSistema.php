@@ -6,7 +6,7 @@ namespace App\Estado;
 
 use App\Nucleo\Database;
 use App\Nucleo\Migrador;
-use App\Repositories\PurgaDeAnonimizados;
+use App\Repositories\Clientes\PurgaDeAnonimizados;
 use App\Respaldo\RespaldoDeLaBase;
 use DateTimeImmutable;
 use DateTimeZone;

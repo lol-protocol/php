@@ -2,7 +2,7 @@
 
 use App\Http\Csrf;
 use App\Http\EnvioUnico;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\ClienteRepository;
 use App\Dominio\Validacion;
 
 /** @var array $clientes */

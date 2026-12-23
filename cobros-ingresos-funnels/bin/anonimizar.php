@@ -16,8 +16,8 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Dominio\Validacion;
 use App\Nucleo\Argumentos;
-use App\Repositories\AnonimizacionRepository;
-use App\Repositories\ClienteRepository;
+use App\Repositories\Clientes\AnonimizacionRepository;
+use App\Repositories\Clientes\ClienteRepository;
 
 const USO = <<<'TEXTO'
 Uso:

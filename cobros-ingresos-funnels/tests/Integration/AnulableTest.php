@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Nucleo\Database;
-use App\Repositories\BoletaRepository;
+use App\Repositories\Boletas\BoletaRepository;
 use PDOException;
 use PHPUnit\Framework\TestCase;
 use Throwable;

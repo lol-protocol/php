@@ -6,9 +6,9 @@ namespace App\Operaciones;
 
 use App\Dominio\Dinero;
 use App\Nucleo\Database;
-use App\Repositories\AuditoriaRepository;
-use App\Repositories\BoletaRepository;
-use App\Repositories\NotaCreditoRepository;
+use App\Repositories\Auditoria\AuditoriaRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Notas\NotaCreditoRepository;
 use LogicException;
 
 /**

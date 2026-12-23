@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
-use App\Repositories\PaisRepository;
+use App\Repositories\Catalogos\PaisRepository;
 
 /** Corre contra la base configurada por las env vars DB_* (el seed carga el catalogo de paises). */
 final class PaisRepositoryTest extends IntegracionTestCase

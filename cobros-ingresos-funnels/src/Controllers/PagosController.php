@@ -13,12 +13,12 @@ use App\Consulta\Filtros;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
 use App\Operaciones\RegistroDePago;
-use App\Repositories\BoletaRepository;
-use App\Repositories\ClienteRepository;
-use App\Repositories\IngresosYCobrosRepository;
-use App\Repositories\MonedaRepository;
-use App\Repositories\DevolucionesEnReportes;
-use App\Repositories\PagoRepository;
+use App\Repositories\Boletas\BoletaRepository;
+use App\Repositories\Clientes\ClienteRepository;
+use App\Repositories\Reportes\IngresosYCobrosRepository;
+use App\Repositories\Catalogos\MonedaRepository;
+use App\Repositories\Reportes\DevolucionesEnReportes;
+use App\Repositories\Pagos\PagoRepository;
 use App\Vista\View;
 
 /** Los pagos: la lista, su CSV y el alta. Editar y anular uno que ya existe estan en CorreccionesDePagoController. */

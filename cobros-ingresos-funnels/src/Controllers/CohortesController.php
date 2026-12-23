@@ -7,9 +7,9 @@ namespace App\Controllers;
 use App\Exportaciones\CsvDeCohortes;
 use App\Http\Descarga;
 use App\Consulta\FiltroDePeriodo;
-use App\Repositories\FunnelRepository;
-use App\Repositories\MonedaRepository;
-use App\Repositories\SegmentacionRepository;
+use App\Repositories\Funnel\FunnelRepository;
+use App\Repositories\Catalogos\MonedaRepository;
+use App\Repositories\Reportes\SegmentacionRepository;
 use App\Vista\View;
 
 final class CohortesController

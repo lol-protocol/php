@@ -6,7 +6,7 @@ namespace App\Tests\Http;
 
 use App\Http\EnvioUnico;
 use App\Nucleo\Database;
-use App\Repositories\BoletaRepository;
+use App\Repositories\Boletas\BoletaRepository;
 
 /**
  * Cómo se leen, se limitan y se rechazan los montos de pagos y boletas; ver AltasTestCase.

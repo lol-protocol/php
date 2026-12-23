@@ -14,7 +14,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Nucleo\Argumentos;
-use App\Repositories\PurgaDeAnonimizados;
+use App\Repositories\Clientes\PurgaDeAnonimizados;
 
 Argumentos::oSalir(<<<'TEXTO'
 Uso:

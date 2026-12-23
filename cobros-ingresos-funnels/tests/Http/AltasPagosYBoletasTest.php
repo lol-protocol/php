@@ -6,7 +6,7 @@ namespace App\Tests\Http;
 
 use App\Http\EnvioUnico;
 use App\Nucleo\Database;
-use App\Repositories\PagoRepository;
+use App\Repositories\Pagos\PagoRepository;
 
 /**
  * Los errores del alta de pagos y boletas, los métodos de pago y las boletas anuladas; ver AltasTestCase.
