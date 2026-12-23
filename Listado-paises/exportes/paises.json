@@ -926,9 +926,9 @@
    "libertad_fh": "no libre",
    "democracia_eiu": null,
    "corrupcion_cpi": 60,
-   "indice_genealogia": 1,
+   "indice_genealogia": 2,
    "indice_operabilidad": 3,
-   "prioridad_genealogia": 3,
+   "prioridad_genealogia": 6,
    "excluido_genealogia": false,
    "comentarios": "Monarquía absoluta con código penal islámico desde 2019; registro civil centralizado y sin acceso abierto en línea (nacimientos desde 1932); mercado muy pequeño",
    "idiomas": [
