@@ -23,7 +23,7 @@ Lee primero `CLAUDE.md` de la raíz (reglas de PR, pruebas y qué no tocar).
 - La web no puede importar de `leyes-comunes/`: lo que `app/` y `api/` tienen igual se edita en `leyes-comunes/web/` y
   `node leyes-comunes/copiar-web.js` lo copia a los dos módulos. `comprobar-copias.js` vigila los envoltorios idénticos.
 - La API es la misma en los dos módulos: `api/` se copia desde `web/`; las acciones salen de `BUNDLE_KEY` y `UNIT`.
-- No se borra código sin uso: se marca `@deprecated`. Los PR se abren en borrador y fusiona la persona.
+- No se borra código sin uso: se marca `@deprecated`. Los PR se abren en borrador y cada sesión fusiona los suyos cuando están en verde (ver `CLAUDE.md`).
 
 ## Comandos (desde la carpeta del módulo, salvo los de la raíz)
 `npm ci && npm test` · `npm run validate` · `npm run build:check` · `npm run changes -- --check --since=origin/master`

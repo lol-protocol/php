@@ -37,12 +37,15 @@ export function defineConsistency({ app, root, axeViolations, engine, bundleKey,
         const { page } = await newPage(app.browser, { colorScheme, viewport: { width, height } });
         const found = [];
         const audit = async (state) => found.push(...(await axeViolations(page)).map((v) => `${state}: ${v}`));
+        const pickFirstFilter = async () => {
+          if (await page.locator("#advanced").evaluate((e) => !e.open)) await page.click("#advanced > summary");
+          await page.check('#facets input[type="checkbox"] >> nth=0');
+          await page.waitForTimeout(250);
+        };
 
         await settle(page, `${app.base}?lang=eng`);
         await audit("initial");
-        if (await page.locator("#advanced").evaluate((e) => !e.open)) await page.click("#advanced > summary");
-        await page.check('#facets input[type="checkbox"] >> nth=0');
-        await page.waitForTimeout(250);
+        await pickFirstFilter();
         await audit("filtered");
         await page.click(".viz-toggle");
         await audit("chart as table");
@@ -53,9 +56,7 @@ export function defineConsistency({ app, root, axeViolations, engine, bundleKey,
         await settle(page, `${app.base}?lang=eng&country=${cardWithNotes}`);
         await audit("card with memberships ruled out and notes");
         await settle(page, `${app.base}?lang=eng`);
-        if (await page.locator("#advanced").evaluate((e) => !e.open)) await page.click("#advanced > summary");
-        await page.check('#facets input[type="checkbox"] >> nth=0');
-        await page.waitForTimeout(250);
+        await pickFirstFilter();
         await page.click(".chip button");
         await page.locator('#lawsTableBody input[type="checkbox"]').nth(0).check();
         await page.locator('#lawsTableBody input[type="checkbox"]').nth(3).check();

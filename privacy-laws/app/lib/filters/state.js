@@ -1,12 +1,13 @@
 // The filter state: its empty form, the URL round trip, the chips and how to remove them.
 import { facetActive, facetOptions } from "./facets.js";
 
+/** The value of a filter with nothing chosen. */
+const emptyValue = (facet) => (facet.kind === "multi" ? [] : facet.kind === "range" ? { from: null, to: null } : "");
+
+const copyOf = (state) => ({ ...state, facets: { ...state.facets } });
+
 export function emptyState(config) {
-  const facets = {};
-  for (const f of config.facets) {
-    facets[f.id] =
-      f.kind === "multi" ? [] : f.kind === "range" ? { from: null, to: null } : "";
-  }
+  const facets = Object.fromEntries(config.facets.map((f) => [f.id, emptyValue(f)]));
   return { q: "", scope: config.searchScopes[0].id, country: "", facets };
 }
 
@@ -52,7 +53,7 @@ export function stateFromParams(params, config) {
 
 /** Drop selections that do not exist in the dataset (stale or hand-edited URLs). */
 export function pruneState(state, config, rows) {
-  const next = { ...state, facets: { ...state.facets } };
+  const next = copyOf(state);
   if (next.country && !rows.some((r) => r.tld === next.country)) next.country = "";
   for (const f of config.facets) {
     if (f.kind === "range") continue;
@@ -79,16 +80,14 @@ export function activeFilters(state, config) {
 }
 
 export function removeFilter(state, config, chip) {
-  const next = { ...state, facets: { ...state.facets } };
+  const next = copyOf(state);
   if (chip.facet === "country") {
     next.country = "";
     return next;
   }
   const facet = config.facets.find((f) => f.id === chip.facet);
   if (!facet) return next;
-  if (facet.kind === "multi") next.facets[facet.id] = next.facets[facet.id].filter((v) => v !== chip.value);
-  else if (facet.kind === "select") next.facets[facet.id] = "";
-  else next.facets[facet.id] = { from: null, to: null };
+  next.facets[facet.id] = facet.kind === "multi" ? next.facets[facet.id].filter((v) => v !== chip.value) : emptyValue(facet);
   return next;
 }
 
