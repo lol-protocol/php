@@ -140,4 +140,11 @@ final class ReglasDeBoletaTest extends TestCase
             'una fecha imposible gana sobre un vencimiento anterior'
         );
     }
+
+    /** Un centavo o menos cuenta como cero: una boleta asi naceria pagada. */
+    public function testElMontoTieneQueSerMayorQueUnCentavo(): void
+    {
+        self::assertSame(ReglasDeBoleta::MENSAJE_MONTO_MINIMO, ReglasDeBoleta::errorDeLosCampos('Cuota', 0.01, '2026-01-01', '2026-02-01'));
+        self::assertNull(ReglasDeBoleta::errorDeLosCampos('Cuota', 0.02, '2026-01-01', '2026-02-01'));
+    }
 }
