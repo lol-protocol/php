@@ -37,6 +37,29 @@ test('countries_200_complete.csv only uses the six regions the app knows about',
     });
 });
 
+test('countries_200_complete.csv: the two-letter code of every row is the code of that country', () => {
+    // Where the CSV and the names Node knows (Unicode CLDR) spell the same country differently.
+    const OTHER_SPELLINGS = {
+        TR: 'Turkey', CZ: 'Czech Republic', HK: 'Hong Kong', MM: 'Myanmar', CI: 'Ivory Coast', VI: 'Virgin Islands US',
+        CD: 'Democratic Republic of Congo', CG: 'Republic of Congo', MO: 'Macau', PS: 'Palestinian Territory',
+        VC: 'Saint Vincent and the Grenadines',
+    };
+    const names = new Intl.DisplayNames(['en'], { type: 'region' });
+    const plain = (name) => name.normalize('NFD').replace(/&/g, 'and').replace(/\bSt\./g, 'Saint').replace(/[^a-z]/gi, '').toLowerCase();
+    parseCSV(read('countries/countries_200_complete.csv')).forEach(({ country_code: code, country_name: name }, i) => {
+        const expected = OTHER_SPELLINGS[code] ?? names.of(code);
+        assert.equal(plain(name), plain(expected), `line ${i + 2}: ${code} is ${expected}, not ${name}`);
+    });
+});
+
+test('countries_200_complete.csv: no country keeps a currency that was withdrawn', () => {
+    const WITHDRAWN = { HRK: 'EUR', BGN: 'EUR', SVC: 'USD', ANG: 'XCG', ZWL: 'ZWG' };
+    parseCSV(read('countries/countries_200_complete.csv')).forEach(({ country_name: name, currency }, i) => {
+        assert.match(currency, /^[A-Z]{3}$/, `line ${i + 2} (${name})`);
+        assert.ok(!(currency in WITHDRAWN), `line ${i + 2} (${name}): ${currency} was replaced by ${WITHDRAWN[currency]}`);
+    });
+});
+
 test('there are data files to check', () => {
     assert.ok(csvFiles.length >= 30, `only found ${csvFiles.length} CSV files`);
 });
