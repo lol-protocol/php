@@ -18,7 +18,7 @@
     "deceased_data": "Covered: data subject is an identifiable natural person alive or deceased (s. 56); heirs reportedly may exercise rights for 10 years after death (s. 17(5)(d), unverified) (unconfirmed)",
     "research_exemption": "",
     "genetic_data": "Special category: genetic data included in special categories of personal data (s. 56), stricter processing conditions",
-    "website_url": "https://dpa.gov.lk/Background.php",
+    "website_url": "https://www.dpa.gov.lk/dataprotectionact",
     "language": "English",
     "frameworks": "",
     "frameworks_not": "GDPR/EU-Adequacy/CoE-108",
@@ -36,6 +36,12 @@
       }
     },
     "changes": [
+      {
+        "date": "2026-12-23",
+        "field": "website_url",
+        "from": "https://dpa.gov.lk/Background.php",
+        "to": "https://www.dpa.gov.lk/dataprotectionact"
+      },
       {
         "date": "2026-10-21",
         "field": "deceased_data",
