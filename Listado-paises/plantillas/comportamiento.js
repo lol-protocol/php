@@ -31,7 +31,7 @@ const MODOS = {
     columnas: [
       ["pais", "País", false], ["r", "Región", false], ["pob", `Población ${ANIOS.pob} (M)`, true, decimalesPob],
       ["nac", "Nacidos en la historia (M)", true, decimalesNac], ["idh", `IDH ${ANIOS.idh}`, true, 3], ["net", "Internet (%)", true, 1],
-      ["emi", "Emigrantes (%)", true, 1], ["fh", "Libertad (FH)", false], ["cpi", "Corrupción (CPI)", true, 0],
+      ["emi", "Emigrantes (%)", true, 1], ["fh", "Libertad (FH)", false], ["eiu", "Democracia (EIU)", true, 1], ["cpi", "Corrupción (CPI)", true, 0],
       ["ig", "IG", true, 0], ["io", "IO", true, 0], ["prio", "Prioridad", true, 0],
       ["excl", "Excluido", false],
     ],
@@ -205,6 +205,7 @@ function dibujarTabla() {
   if (enFoco) thead.querySelector(`[data-clave="${enFoco}"]`)?.focus({ preventScroll: true });
   document.querySelector("#tabla tbody").innerHTML = lista.map((d) =>
     `<tr data-codigo="${d.c}">` + m.columnas.map((col) => celda(d, col)).join("") + "</tr>").join("");
+  document.getElementById("sin-resultados").hidden = lista.length > 0;
   document.getElementById("cuenta").textContent = `${lista.length} de ${DATOS.length}`;
   for (const [c, fs] of Object.entries(formas)) for (const f of fs) {
     f.style.fill = relleno(porCodigo[c]);

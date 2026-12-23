@@ -1,6 +1,6 @@
 codigo,pais,tipo,region,poblacion_millones,poblacion_historica_acumulada,idh,pib_per_capita_usd,pib_per_capita_ppa_usd,alfabetizacion_adultos,usuarios_internet,emigrantes_pct,libertad_fh,democracia_eiu,corrupcion_cpi,indice_genealogia,indice_operabilidad,comentarios
 AF,Afganistán,estado,Asia,42.6,641.54,0.496,417,1984,37.3,16.1,17.7,no libre,28.5,17,1,1,Gobierno talibán desde 2021; sanciones internacionales; sin registros civiles accesibles en línea
-AL,Albania,estado,Europa,2.79,60.72,0.810,11374,17991,97.7,85.9,43.6,parcial,60.8,42,2,3,"Registros parroquiales dispersos; mercado pequeño; diáspora grande en Italia, Grecia y EE. UU; corrupción percibida alta (CPI 42)"
+AL,Albania,estado,Europa,2.79,60.72,0.810,11374,17991,97.7,85.9,43.6,parcial,60.8,42,2,3,"Registros parroquiales dispersos; mercado pequeño; diáspora grande en Italia, Grecia y EE. UU.; corrupción percibida alta (CPI 42)"
 DE,Alemania,estado,Europa,84.6,1059.40,0.959,56104,62687,,93.5,5.1,libre,86.7,75,4,5,Archivos y registros de muy buena calidad; RGPD muy exigente; alemán
 AD,Andorra,estado,Europa,0.082,0.38,0.913,49357,64631,,94.4,2.4,libre,,,2,4,Muy pequeño; catalán y español; mercado reducido
 AO,Angola,estado,África,37.9,175.49,0.616,2721,7250,66.2,40.7,1.6,no libre,36.6,32,2,3,Diáspora portuguesa histórica; registros civiles de acceso irregular; restricciones cambiarias
@@ -87,7 +87,7 @@ HN,Honduras,estado,América,10.8,112.93,0.645,3416,6468,88.2,58.6,12.9,parcial,5
 HK,Hong Kong,territorio,Asia,7.41,65.04,0.955,54275,64429,,95.8,16.7,,55.7,74,3,3,Región administrativa especial de China; ley de seguridad nacional desde 2020; chino e inglés; registros civiles británicos y chinos
 HU,Hungría,estado,Europa,9.68,185.13,0.870,23305,40369,,93.8,5.6,parcial,65.6,41,3,3,Diáspora grande en EE. UU. y Rumania; registros parroquiales de buena calidad; restricciones a ONG y medios en años recientes
 IN,India,estado,Asia,1450.9,24079.50,0.685,2592,9302,81.7,70.0,1.3,parcial,66.1,38,3,3,Gran interés por el linaje y población enorme; registros fragmentados entre estados y lenguas; licencias de inversión y reglas de localización de datos
-ID,Indonesia,estado,Asia,283.5,1289.34,0.728,4925,13890,96.0,72.8,1.3,parcial,63,37,2,3,Mercado enorme; registros civiles en proceso de digitalización; regulación de datos (UU PDP) y de plataformas; corrupción alta (índice de Transparencia Internacional por debajo de 35)
+ID,Indonesia,estado,Asia,283.5,1289.34,0.728,4925,13890,96.0,72.8,1.3,parcial,63,37,2,3,Mercado enorme; registros civiles en proceso de digitalización; regulación de datos (UU PDP) y de plataformas; corrupción percibida alta (CPI 37)
 IQ,Irak,estado,Asia,46.0,506.02,0.695,6074,13202,84.1,81.5,5.0,no libre,36.2,26,1,2,Conflictos recientes; control cambiario; registros civiles dispersos; árabe y kurdo
 IR,Irán,estado,Asia,91.6,1331.65,0.799,5190,15912,88.9,85.3,1.9,no libre,23.8,23,2,1,Sanciones amplias de EE. UU. y UE; cortes frecuentes de internet; pagos internacionales casi imposibles; persa
 IE,Irlanda,estado,Europa,5.26,128.37,0.949,112895,115505,,97.2,13.6,libre,90.5,77,5,5,Gran diáspora irlandesa; censos de 1901 y 1911 y registros civiles históricos gratuitos en línea; inglés; sede europea de muchas tecnológicas y de su autoridad de datos
