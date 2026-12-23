@@ -5,7 +5,7 @@
 
 Escribe iconos-genealogia/, iconos-biblioteca/ e iconos-pos/ (variantes color, lineas y gris, una carpeta
 por prefijo y, en la raíz de cada variante, un sprite.svg con todos los iconos como <symbol>) y
-galeria-iconos.html. Los SVG son salida generada: se editan en genealogia.py, biblioteca.py y pos.py.
+galeria-iconos.html. Los SVG son salida generada: se editan en genealogia/, biblioteca/ y pos.py.
 """
 import json
 import shutil
