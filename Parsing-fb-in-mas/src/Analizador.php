@@ -121,8 +121,8 @@ abstract class Analizador
         // De una publicación no se guarda ningún texto: ni la descripción ni el nombre ni el titular ni el lugar, porque el
         // título de la página suele ser el texto de la publicación («Ana on X: "mi número es…"»). Queda la URL y el usuario.
         $publicacion = $this->esPublicacion($url);
-        $nombre = $publicacion ? null : self::texto($c['nombre'] ?? null);
-        $descripcion = $publicacion ? null : self::texto($c['descripcion'] ?? null);
+        $nombre = $publicacion ? null : self::textoLimpio($c['nombre'] ?? null);
+        $descripcion = $publicacion ? null : self::textoLimpio($c['descripcion'] ?? null);
         if ($descripcion !== null && mb_strlen($descripcion) > self::LARGO_MAXIMO_DESCRIPCION) {
             $descripcion = rtrim(mb_substr($descripcion, 0, self::LARGO_MAXIMO_DESCRIPCION - 1)) . '…';
         }
@@ -145,7 +145,7 @@ abstract class Analizador
             $avisos[] = 'la dirección parece una publicación u otra página, no un perfil: sin usuario';
         }
 
-        $titular = $publicacion ? null : self::texto($c['titular'] ?? null);
+        $titular = $publicacion ? null : self::textoLimpio($c['titular'] ?? null);
         $marcas = [];
         // Sin texto no hay nada que revisar: ni se llama al filtro (que cuesta unos 5 ms por texto) ni se avisa de su falta.
         $texto = implode("\n", array_filter([$titular, $descripcion]));
@@ -162,17 +162,17 @@ abstract class Analizador
         return new Perfil(
             $this->red(),
             $url,
-            self::texto($c['usuario'] ?? null),
+            self::textoLimpio($c['usuario'] ?? null),
             $nombre,
             $titular,
-            $publicacion ? null : self::texto($c['lugar'] ?? null),
+            $publicacion ? null : self::textoLimpio($c['lugar'] ?? null),
             $descripcion,
             $capturado,
             $avisos,
-            self::texto($c['nacimiento'] ?? null),
-            self::texto($c['muerte'] ?? null),
-            self::texto($c['lugar_nacimiento'] ?? null),
-            self::texto($c['lugar_muerte'] ?? null),
+            self::textoLimpio($c['nacimiento'] ?? null),
+            self::textoLimpio($c['muerte'] ?? null),
+            self::textoLimpio($c['lugar_nacimiento'] ?? null),
+            self::textoLimpio($c['lugar_muerte'] ?? null),
             [],
             $marcas,
         );
@@ -259,7 +259,8 @@ abstract class Analizador
         return $segmento === '' ? null : rawurldecode($segmento);
     }
 
-    private static function texto(?string $valor): ?string
+    /** El texto sin espacios ni basura de maquetación (ver {@see Metadatos::limpiar()}), o null si no queda nada. */
+    private static function textoLimpio(?string $valor): ?string
     {
         if ($valor === null) {
             return null;

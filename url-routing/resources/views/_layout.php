@@ -21,6 +21,8 @@ use App\Support\Nucleo\Textos;
  * its canonical is the base-language address.
  * A view may set $scripts, local paths of scripts (public/) to load at the end of the body: the CSP only
  * allows scripts from this origin, so there are no inline ones.
+ * The pieces that never change are in _partials/: estilos.php (the CSS), datos-estructurados.php (the JSON-LD) and
+ * barra.php (the header with the search box). They share this file's variables.
  */
 // The language of what t() says (header, footer: this request's, or Spanish when it has no table) and of the page as a
 // whole: this request's when the page is written in it ($traducida), the base one otherwise, because the body of any
@@ -51,83 +53,11 @@ $tActual = isset($digitos) ? (string)$digitos : (string)array_key_first($tiposBu
     <link rel="alternate" hreflang="<?= esc($hreflang) ?>" href="<?= esc($url) ?>">
 <?php endforeach; ?>
 <?php endif; ?>
-<?php
-$jsonLd = isset($estructurado) && is_array($estructurado) ? [['@context' => 'https://schema.org'] + $estructurado] : [];
-if (!empty($migas)) {
-    $elementos = [];
-    foreach (array_merge([[t('layout.inicio'), '/']], $migas) as $i => [$nombre, $url]) {
-        $elementos[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $nombre, 'item' => HostParser::origen() . ($url ?? $ruta)];
-    }
-    $jsonLd[] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $elementos];
-}
-// JSON_HEX_TAG: a "</script>" inside a name can't close the tag.
-foreach ($jsonLd as $objeto): ?>
-    <script type="application/ld+json"><?= json_encode($objeto, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<?php endforeach; ?>
-    <style>
-        :root { --fg: #1c1c1e; --muted: #6b6b70; --bg: #fff; --line: #e3e3e6; --accent: #2457c5; --soft: #f5f6f8; }
-        @media (prefers-color-scheme: dark) {
-            :root { --fg: #ececef; --muted: #9a9aa2; --bg: #141416; --line: #2c2c31; --accent: #8fb0ff; --soft: #1d1d21; }
-        }
-        * { box-sizing: border-box; }
-        body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
-        /* Un enlace dentro de un texto no se distingue solo por el color (WCAG 1.4.1): va subrayado. Los de la barra no. */
-        a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
-        a:hover { text-decoration-thickness: 2px; }
-        header a, .marca, nav.acciones a { text-decoration: none; }
-        header a:hover, nav.acciones a:hover { text-decoration: underline; }
-        .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-        header { border-bottom: 1px solid var(--line); background: var(--soft); }
-        .barra { max-width: 60rem; margin: 0 auto; padding: .75rem 1rem; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
-        .marca { font-weight: 700; color: var(--fg); }
-        .barra form { display: flex; gap: .4rem; flex: 1 1 18rem; }
-        .barra input, .barra select, .barra button { font: inherit; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--bg); color: var(--fg); }
-        .barra input { flex: 1; min-width: 0; }
-        main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-        h1 { margin: 0 0 .25rem; font-size: 1.75rem; line-height: 1.2; }
-        h2 { margin: 2rem 0 .75rem; font-size: 1.15rem; }
-        .sub { color: var(--muted); margin: 0 0 1.25rem; }
-        nav.acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
-        nav.acciones a { padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; }
-        nav.acciones a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-        th { font-size: .85rem; color: var(--muted); font-weight: 600; }
-        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-        ul.lista { list-style: none; padding: 0; margin: 0; }
-        ul.lista li { padding: .4rem 0; border-bottom: 1px solid var(--line); }
-        .meta { color: var(--muted); font-size: .9rem; }
-        .vacio { color: var(--muted); font-style: italic; }
-        dl.ficha { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.25rem; margin: 0; }
-        dl.ficha dt { color: var(--muted); }
-        dl.ficha dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-        .aviso { padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--soft); }
-        .muestra { display: inline-block; width: 1em; height: 1em; border: 1px solid var(--line); border-radius: .2em; vertical-align: -.15em; }
-        ul.arbol, ul.arbol ul { list-style: none; margin: 0; padding-left: 1.25rem; border-left: 1px solid var(--line); }
-        ul.arbol { padding-left: 0; border: 0; }
-        ul.arbol li { padding: .2rem 0; }
-        footer.pie { max-width: 60rem; margin: 0 auto; padding: 0 1rem 2rem; }
-    </style>
+<?php include __DIR__ . '/_partials/datos-estructurados.php'; ?>
+<?php include __DIR__ . '/_partials/estilos.php'; ?>
 </head>
 <body>
-<header<?= $atributoMarco ?>>
-    <div class="barra">
-        <a class="marca" href="/"><?= esc($sitio) ?></a>
-        <form action="/" method="get" role="search">
-            <select name="t" aria-label="<?= et('layout.tipo') ?>">
-<?php foreach ($tiposBusqueda as $digitos => $etiqueta): ?>
-                <option value="<?= esc($digitos) ?>"<?= (string)$digitos === $tActual ? ' selected' : '' ?>><?= esc($etiqueta) ?></option>
-<?php endforeach; ?>
-            </select>
-            <input type="search" name="q" value="<?= esc($qActual) ?>" placeholder="<?= et('layout.buscar_ph') ?>" aria-label="<?= et('layout.buscar') ?>">
-            <button type="submit"><?= et('layout.buscar') ?></button>
-        </form>
-<?php foreach ($navExtra ?? [] as $enlace): ?>
-        <a href="<?= esc($enlace['href']) ?>"><?= esc($enlace['label']) ?></a>
-<?php endforeach; ?>
-        <a href="<?= esc(cuenta()) ?>"><?= et('layout.mi_cuenta') ?></a>
-    </div>
-</header>
+<?php include __DIR__ . '/_partials/barra.php'; ?>
 <main>
 <?php if (!empty($migas)): ?>
 <nav class="meta" aria-label="<?= et('layout.migas') ?>"<?= $atributoMarco ?>>

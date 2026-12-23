@@ -13,6 +13,7 @@ declare(strict_types=1);
  * The database comes from DB_DSN_GENEALOGY (or .env), as for the web app.
  */
 
+use App\Cli\Consola;
 use App\Repositories\Genealogy\FusionGrupoRepository;
 use App\Repositories\Genealogy\FusionRepository;
 use App\Repositories\Genealogy\GrupoRepository;
@@ -32,8 +33,7 @@ if (in_array($argumentos[0] ?? '', ['persona', 'grupo'], true)) {
 }
 [$duplicado, $vigente] = $argumentos + ['', ''];
 if (!ctype_digit($duplicado) || !ctype_digit($vigente) || count($argumentos) !== 2) {
-    fwrite(STDERR, "Uso: php bin/fusionar.php [persona|grupo] <id duplicado> <id que queda> [--confirmar]\n");
-    exit(2);
+    Consola::salir("Uso: php bin/fusionar.php [persona|grupo] <id duplicado> <id que queda> [--confirmar]\n", Consola::USO);
 }
 
 $db = Database::forSite('genealogy');
@@ -51,8 +51,7 @@ $etiqueta = static function (int $id) use ($tipo, $db, $privacidad): ?string {
 foreach (['Duplicado (desaparece)' => $duplicado, 'Queda' => $vigente] as $que => $id) {
     $nombre = $etiqueta((int)$id);
     if ($nombre === null) {
-        fwrite(STDERR, 'No existe ' . ($tipo === 'grupo' ? 'el grupo' : 'la persona') . " {$id}.\n");
-        exit(1);
+        Consola::salir('No existe ' . ($tipo === 'grupo' ? 'el grupo' : 'la persona') . " {$id}.\n");
     }
     echo "{$que}: {$id} {$nombre}\n";
 }
@@ -71,8 +70,7 @@ if (!in_array('--confirmar', $argv, true)) {
 try {
     $fusion->fusionar((int)$duplicado, (int)$vigente);
 } catch (\DomainException $e) {
-    fwrite(STDERR, $e->getMessage() . "\n");
-    exit(1);
+    Consola::salir($e->getMessage() . "\n");
 }
 
 echo "Fusionadas: /{$duplicado}/ redirige ahora a /{$vigente}/.\n";

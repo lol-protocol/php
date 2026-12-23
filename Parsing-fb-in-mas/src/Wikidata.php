@@ -144,14 +144,14 @@ final class Wikidata
         foreach ($perfiles as $p) {
             foreach (['lugar_nacimiento', 'lugar_muerte'] as $campo) {
                 $v = $p[$campo] ?? null;
-                if (is_string($v) && preg_match('/^Q\d+$/', $v) === 1) {
+                if (is_string($v) && self::esId($v)) {
                     $quiero[$v] = true;
                 }
             }
             $parientes = $p['parientes'] ?? null;
             foreach (is_array($parientes) ? $parientes : [] as $pariente) {
                 $id = Json::texto($pariente, 'id');
-                if ($id !== null && preg_match('/^Q\d+$/', $id) === 1) {
+                if ($id !== null && self::esId($id)) {
                     $quiero[$id] = true;
                 }
             }
@@ -215,7 +215,7 @@ final class Wikidata
     {
         foreach (['lugar_nacimiento' => 'lugar_nacimiento_nombre', 'lugar_muerte' => 'lugar_muerte_nombre'] as $campo => $destino) {
             $v = $p[$campo] ?? null;
-            if (is_string($v) && preg_match('/^Q\d+$/', $v) === 1) {
+            if (is_string($v) && self::esId($v)) {
                 $p[$destino] = $datos[$v]['nombre'] ?? null;
             }
         }
@@ -351,6 +351,12 @@ final class Wikidata
             }
         }
         return $salida;
+    }
+
+    /** Si el texto es un identificador de entidad de Wikidata completo («Q42»), no una palabra que empieza por Q. */
+    public static function esId(string $texto): bool
+    {
+        return preg_match('/^Q\d+$/', $texto) === 1;
     }
 
     /**

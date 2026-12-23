@@ -8,7 +8,7 @@ import generar_tabla
 from listado.tablas import vista
 from listado.tablas.columnas import COLUMNAS_PAISES, ESCALAS_PAISES, NUMERICAS_PAISES, RANGOS
 from listado.tablas.formato import clave_nombre, si_no, tabla_md
-from listado.tablas.lectura import errores_de
+from listado.tablas.validacion_fila import errores_de_fila
 from pruebas.ayudas import RUTAS, leer_csv, rutas_temporales
 
 
@@ -20,7 +20,7 @@ class ValidacionDeFilas(unittest.TestCase):
         return {**leer_csv(RUTAS.paises)[0], **cambios}
 
     def errores(self, fila):
-        return errores_de("x", 2, fila, ESCALAS_PAISES, NUMERICAS_PAISES)
+        return errores_de_fila("x", 2, fila, ESCALAS_PAISES, NUMERICAS_PAISES)
 
     def proyecto_con(self, **cambios):
         """Rutas de un proyecto temporal con los CSV de verdad y la primera fila de paises.csv cambiada."""
@@ -100,9 +100,9 @@ class OrdenYTextos(unittest.TestCase):
         plantilla = rutas.plantilla_vista
         plantilla.write_text('<script>const D = /*DATOS*/null; const M = /*MAPA*/null;</script>\n<div class="pagina"></div>',
                              encoding="utf-8")
-        with mock.patch.object(vista, "PLANTILLA_VISTA", plantilla):
-            with self.assertRaises(SystemExit) as error:
-                vista.vista_html([], {})
+        shutil.copy(RUTAS.mapa, rutas.mapa)
+        with self.assertRaises(SystemExit) as error:
+            vista.vista_html([], {}, rutas=rutas)
         mensaje = str(error.exception)
         self.assertIn("vista_plantilla.html no tiene las marcas", mensaje)
         self.assertIn("/*ANIOS*/null", mensaje)
@@ -111,7 +111,7 @@ class OrdenYTextos(unittest.TestCase):
 
     def test_si_no(self):
         self.assertEqual([si_no(True), si_no(False)], ["sí", "no"])
-        self.assertEqual(si_no(True, ascii=True), "si")
+        self.assertEqual(si_no(True, sin_acento=True), "si")
 
     def test_la_vista_busca_sin_acentos(self):
         for nombre, texto in (("plantilla", vista.leer_plantilla(RUTAS.plantilla_vista)),

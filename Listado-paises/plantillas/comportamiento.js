@@ -3,6 +3,7 @@ const MAPA = /*MAPA*/null;
 const ANIOS = /*ANIOS*/null;
 // Nombre de cada escenario de ranking por modo; el primero es la regla vigente. El puntaje y la
 // exclusión de cada uno vienen calculados en cada país (d.eg, d.ep), desde generar_tabla.py.
+// ESCENARIOS.umbral: los IO e IP local con los que excluye la regla vigente.
 const ESCENARIOS = /*ESCENARIOS*/null;
 
 const nf = (d) => new Intl.NumberFormat("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -21,7 +22,7 @@ const MODOS = {
     indices: { ig: "IG", io: "IO" },
     motivo: (d) => `IO ${d.io}`, formula: (d) => `IG ${d.ig} × IO ${d.io}`,
     bajada: "Prioridad para operar un servicio de genealogía: interés en la genealogía (IG) por operabilidad (IO).",
-    regla: "Se excluye con IO ≤ 1.", valores: (d) => `IG ${d.ig}, IO ${d.io}`,
+    regla: `Se excluye con IO ≤ ${ESCENARIOS.umbral.io}.`, valores: (d) => `IG ${d.ig}, IO ${d.io}`,
     columnas: [
       ["pais", "País", false], ["r", "Región", false], ["pob", `Población ${ANIOS.pob} (M)`, true, decimalesPob],
       ["nac", "Nacidos en la historia (M)", true, 0], ["idh", `IDH ${ANIOS.idh}`, true, 3], ["net", "Internet (%)", true, 1],
@@ -39,7 +40,7 @@ const MODOS = {
     indices: { il: "IL" },
     motivo: (d) => `IP local ${d.ipl} e IO ${d.io}`, formula: (d) => `IL ${d.il} × IP local ${d.ipl}`,
     bajada: "Prioridad para un etiquetador gramatical (POS): interés en la lectura (IL) por los recursos de la lengua local (IP local).",
-    regla: "Se excluye si la lengua local no tiene corpus anotado (IP local ≤ 1) y el país es inviable para operar (IO ≤ 1).",
+    regla: `Se excluye si la lengua local no tiene corpus anotado (IP local ≤ ${ESCENARIOS.umbral.ipl}) y el país es inviable para operar (IO ≤ ${ESCENARIOS.umbral.io}).`,
     valores: (d) => `IL ${d.il}, IP local ${d.ipl}, IP ${d.ip}`,
     columnas: [
       ["pais", "País", false], ["local", "Lengua local", false], ["alf", "Alfabetización (%)", true, 1],

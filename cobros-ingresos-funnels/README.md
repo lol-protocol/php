@@ -778,6 +778,8 @@ src/
                         el registro de la
                         devolución (un UPDATE que solo pasa si seguía pendiente,
                         como la anulación)
+  Nucleo/Argumentos.php       los argumentos de los comandos de bin/ que borran o cambian datos (migrar,
+                        purgar, recrear, tasas): lo que no se entiende termina con error sin hacer nada
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
   Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
