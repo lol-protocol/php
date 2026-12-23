@@ -70,8 +70,14 @@ trait Sql
         return "(CASE WHEN octet_length({$expresion}) = length({$expresion}) THEN LOWER({$expresion}) ELSE {$traducida} END)";
     }
 
+    /** SQL: whether $expresion contains the text bound as patron(), whatever its case and accents. */
+    protected static function contiene(string $expresion): string
+    {
+        return self::sinAcentos($expresion) . self::LIKE_ESCAPED;
+    }
+
     /**
-     * Case- and accent-insensitive substring pattern for
+     * Case- and accent-insensitive substring pattern for contiene(), that is
      * `sinAcentos(col) LIKE ? ESCAPE '!'` (see LIKE_ESCAPED). %, _ and the
      * escape char itself are escaped, so a user typing "%" searches for a
      * percent sign instead of matching every row.

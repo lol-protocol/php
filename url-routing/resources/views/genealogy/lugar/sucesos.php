@@ -1,4 +1,4 @@
-<?php use App\Support\Dominio\Etiquetas; ob_start(); $activa = 2; include __DIR__ . '/_cabecera.php'; ?>
+<?php ob_start(); $activa = 2; include __DIR__ . '/_cabecera.php'; ?>
 <?php if ($sucesos === []): ?>
 <p class="vacio">No hay sucesos registrados en este lugar.</p>
 <?php else: ?>
@@ -8,7 +8,7 @@
 <?php foreach ($sucesos as $s): ?>
         <tr>
             <td><?= esc(fecha($s['fecha'])) ?></td>
-            <td><a href="<?= esc(enlace('suceso', $s['id'])) ?>"><?= esc(Etiquetas::suceso($s['tipo'])) ?></a></td>
+            <td><?= ancla_suceso($s) ?></td>
             <td><?= esc($s['lugar_nombre']) ?></td>
         </tr>
 <?php endforeach; ?>

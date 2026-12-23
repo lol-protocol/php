@@ -10,12 +10,17 @@ use App\Repositories\Genealogy\RegistroRepository;
 /** Registro (documentary record) — 8-digit id. */
 class RegistroController extends BaseController
 {
+    private function repo(): RegistroRepository
+    {
+        return new RegistroRepository($this->db(), $this->privacidad());
+    }
+
     /**
      * @param array<string, mixed> $params
      */
     public function show(array $params = []): string
     {
-        $repo = new RegistroRepository($this->db(), $this->privacidad());
+        $repo = $this->repo();
         return $this->renderFound($params, $repo->find(...), 'genealogy/registro/show', 'registro',
             fn(int $id) => ['sucesos' => $repo->sucesos($id)]);
     }
@@ -25,7 +30,7 @@ class RegistroController extends BaseController
      */
     public function fuente(array $params = []): string
     {
-        $repo = new RegistroRepository($this->db(), $this->privacidad());
+        $repo = $this->repo();
         return $this->renderFound($params, $repo->find(...), 'genealogy/registro/fuente', 'registro');
     }
 }

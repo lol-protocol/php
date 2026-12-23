@@ -3,7 +3,7 @@
 <p><?= esc($producto['descripcion']) ?></p>
 <?php endif; ?>
 <?php if ($etiquetas !== []): ?>
-<p><?php foreach ($etiquetas as $i => $e): ?><?= $i > 0 ? ' · ' : '' ?><a href="<?= esc(enlace('etiqueta', $e['id'])) ?>"><?= esc($e['nombre']) ?></a><?php endforeach; ?></p>
+<p><?php foreach ($etiquetas as $i => $e): ?><?= $i > 0 ? ' · ' : '' ?><?= ancla(enlace('etiqueta', $e['id']), $e['nombre']) ?><?php endforeach; ?></p>
 <?php endif; ?>
 <h2>Variantes</h2>
 <?php include __DIR__ . '/_variantes.php'; ?>

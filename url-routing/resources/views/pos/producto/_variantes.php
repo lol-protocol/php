@@ -15,7 +15,7 @@
 <?php if ($producto['activo'] && (int)$v['stock'] > 0): ?>
                 <form action="/c/1/" method="post">
                     <?= campo_csrf() ?>
-                    <input type="hidden" name="sku" value="<?= esc($v['sku']) ?>">
+                    <?= campo_oculto('sku', $v['sku']) ?>
                     <input type="number" name="cantidad" value="1" aria-label="Cantidad de <?= esc($v['nombre']) ?>" min="1" max="<?= (int)$v['stock'] ?>" style="width: 4em">
                     <button type="submit">Agregar al carrito</button>
                 </form>

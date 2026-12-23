@@ -34,4 +34,4 @@ puedes corregirlo cuando las fechas no lo dicen.</p>
     <p class="meta">Una persona que solo figura en colecciones privadas se oculta de todos modos, sea cual sea la marca.</p>
     <button type="submit">Guardar</button>
 </form>
-<?php $content = ob_get_clean(); $title = 'Privacidad · ' . $persona['nombres'] . ' ' . $persona['apellidos']; include __DIR__ . '/../_layout.php';
+<?php $content = ob_get_clean(); $title = 'Privacidad · ' . $nombreCompleto; include __DIR__ . '/../_layout.php';
