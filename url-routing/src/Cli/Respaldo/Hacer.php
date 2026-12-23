@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\Respaldo;
 
+use App\Cli\Consola;
 use App\Support\Nucleo\Carpetas;
 use App\Support\Operacion\Copias;
 
@@ -15,9 +16,7 @@ final class Hacer
         try {
             $copias = new Copias($a->destino, $a->dias, array_values(array_filter(array_map('trim', explode(',', $a->cifrarPara)), static fn(string $d): bool => $d !== '')));
         } catch (\InvalidArgumentException $e) {
-            fwrite(STDERR, Argumentos::USO . $e->getMessage() . "\n");
-
-            return 2;
+            return Consola::error(Argumentos::USO . $e->getMessage() . "\n", Consola::USO);
         }
         $fallos = 0;
         foreach ($a->sitios as $sitio) {

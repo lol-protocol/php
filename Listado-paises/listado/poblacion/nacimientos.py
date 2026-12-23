@@ -16,7 +16,7 @@ def natalidad_por_epoca(t):
 
 
 def poblacion_en(anios, pobs, t):
-    """P(t) según la regla de la cabecera del módulo."""
+    """P(t) según la regla de la cabecera de historia_poblacion.py."""
     if t < anios[0]:
         return 0.0
     if t >= anios[-1]:

@@ -28,6 +28,7 @@ import argparse
 from listado.comun import escribir_dicts, leer_csv
 from listado.lenguas.medicion import medir_lenguas, poner_ip
 from listado.lenguas.recursos import CRAWL, leer_codigos_ud, paginas_web, palabras_masakhapos, palabras_ud
+from listado.niveles import reparto_por_nivel
 from listado.rutas import RUTAS
 
 
@@ -56,8 +57,7 @@ def main(argv=None, rutas=RUTAS):
     poner_ip(paises, niveles)
     escribir_dicts(rutas.paises_pos, columnas, paises)
 
-    print(f"{len(lenguas)} lenguas; por nivel: "
-          + ", ".join(f"{n}: {sum(1 for v in niveles.values() if v == n)}" for n in range(5, 0, -1)))
+    print(f"{len(lenguas)} lenguas; por nivel: {reparto_por_nivel(niveles.values())}")
 
 
 if __name__ == "__main__":

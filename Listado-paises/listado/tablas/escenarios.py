@@ -1,25 +1,35 @@
 """Escenarios de ranking: el puesto de cada país con la regla vigente y con alternativas."""
+from listado.tablas.columnas import UMBRAL_GENEALOGIA, UMBRAL_POS
 from listado.tablas.formato import clave_nombre
+
+
+def _inviable(d):
+    return d["io"] <= UMBRAL_GENEALOGIA
+
+
+def _sin_corpus(d):
+    return d["ipl"] <= UMBRAL_POS
+
+
+def _sin_corpus_e_inviable(d):
+    return _sin_corpus(d) and _inviable(d)
+
 
 # Escenarios de ranking: (nombre, puntaje, excluido). El primero de cada grupo es la regla vigente.
 ESCENARIOS_GEN = [
-    ("Vigente: IG × IO, excluye IO ≤ 1", lambda d: d["ig"] * d["io"], lambda d: d["io"] <= 1),
-    ("Excluye IO ≤ 2", lambda d: d["ig"] * d["io"], lambda d: d["io"] <= 2),
-    ("Más peso al interés: IG² × IO", lambda d: d["ig"] ** 2 * d["io"], lambda d: d["io"] <= 1),
-    ("Más peso a operar: IG × IO²", lambda d: d["ig"] * d["io"] ** 2, lambda d: d["io"] <= 1),
+    (f"Vigente: IG × IO, excluye IO ≤ {UMBRAL_GENEALOGIA}", lambda d: d["ig"] * d["io"], _inviable),
+    (f"Excluye IO ≤ {UMBRAL_GENEALOGIA + 1}", lambda d: d["ig"] * d["io"], lambda d: d["io"] <= UMBRAL_GENEALOGIA + 1),
+    ("Más peso al interés: IG² × IO", lambda d: d["ig"] ** 2 * d["io"], _inviable),
+    ("Más peso a operar: IG × IO²", lambda d: d["ig"] * d["io"] ** 2, _inviable),
 ]
-
 ESCENARIOS_POS = [
-    ("Vigente: IL × IP local, excluye IP local ≤ 1 con IO ≤ 1", lambda d: d["il"] * d["ipl"],
-     lambda d: d["ipl"] <= 1 and d["io"] <= 1),
-    ("Excluye IP local ≤ 1 (la regla anterior)", lambda d: d["il"] * d["ipl"], lambda d: d["ipl"] <= 1),
-    ("IL × IP de la mejor lengua", lambda d: d["il"] * d["ip"], lambda d: d["ipl"] <= 1 and d["io"] <= 1),
-    ("Más peso a la lectura: IL² × IP local", lambda d: d["il"] ** 2 * d["ipl"],
-     lambda d: d["ipl"] <= 1 and d["io"] <= 1),
+    (f"Vigente: IL × IP local, excluye IP local ≤ {UMBRAL_POS} con IO ≤ {UMBRAL_GENEALOGIA}",
+     lambda d: d["il"] * d["ipl"], _sin_corpus_e_inviable),
+    (f"Excluye IP local ≤ {UMBRAL_POS} (la regla anterior)", lambda d: d["il"] * d["ipl"], _sin_corpus),
+    ("IL × IP de la mejor lengua", lambda d: d["il"] * d["ip"], _sin_corpus_e_inviable),
+    ("Más peso a la lectura: IL² × IP local", lambda d: d["il"] ** 2 * d["ipl"], _sin_corpus_e_inviable),
 ]
-
 PUESTOS_MOSTRADOS = 25
-
 
 
 def puestos(registros, puntaje, excluido):

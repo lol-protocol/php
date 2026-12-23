@@ -5,14 +5,14 @@ from collections import Counter
 from listado.niveles import TOPE_IO_INTERNET, nivel_por_palabras, tope_il
 from listado.tablas.columnas import ESCALA, ESCALAS_PAISES, LIBERTADES, NUMERICAS_PAISES, RANGOS, REGIONES, TIPOS
 from listado.tablas.formato import numero
-from listado.tablas.lectura import error_de_columnas, errores_de
+from listado.tablas.validacion_fila import error_de_columnas, errores_de_fila
 from listado.tablas.validacion_pos import errores_de_pos
 
 
 def errores_de_paises(paises):
     errores = []
     for linea, f in paises:
-        errores += errores_de("paises.csv", linea, f, ESCALAS_PAISES, NUMERICAS_PAISES)
+        errores += errores_de_fila("paises.csv", linea, f, ESCALAS_PAISES, NUMERICAS_PAISES)
         if f.get("tipo") not in TIPOS:
             errores.append(f"paises.csv línea {linea} ({f.get('codigo')}): tipo '{f.get('tipo')}' no válido")
         if f.get("region") not in REGIONES:
@@ -25,7 +25,7 @@ def errores_de_paises(paises):
             try:
                 fuera = valor and not minimo <= float(valor) <= maximo
             except ValueError:
-                fuera = False  # ya lo informa errores_de
+                fuera = False  # ya lo informa errores_de_fila
             if fuera:
                 errores.append(f"paises.csv línea {linea} ({f['codigo']}): {campo} fuera de "
                                f"{minimo}–{maximo}: {valor}")
