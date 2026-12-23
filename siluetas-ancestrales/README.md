@@ -81,6 +81,7 @@ Todo sale de `src/index.js` (y, empaquetado, de `window.SiluetasAncestrales` en 
 | `buscarAtuendos({ region, regiones, prefijos, anio, sexo, clase, edad })` | los atuendos que cumplen los filtros (con `edad`, solo los de esa edad) |
 | `generarFamilia(opciones)`, `nombreDeRuta(ruta)`, `GENERACIONES_MIN`, `GENERACIONES_MAX` | el árbol de ascendencia (ver «Árbol de ascendencia») y el nombre de cada lugar (`'pm'` es «Abuela paterna») |
 | `generarHoja(opciones)`, `PERSONAS_MIN`, `PERSONAS_MAX`, `COLUMNAS_MIN`, `COLUMNAS_MAX` | la hoja de contacto: varias siluetas en un SVG (ver «Hoja de contacto») |
+| `textoDeAnio(anio)` | el año como se lee: `-300` es «300 a. C.» |
 | `listarCatalogo()`, `listarRegiones()` | cuántas entradas tiene cada parte del catálogo y las regiones con su nombre |
 | `tintesDelAnio(ids, anio)` | los tintes de una lista que ya existían ese año; si ninguno, los más parecidos de su familia, con `sustituye` |
 | `edadesDe(atuendo)` | `[mínima, máxima]` de edades de un atuendo (las que declara, desde 16 si lleva una prenda de adulto, o 2 a 100) |
@@ -186,7 +187,7 @@ Cada prenda es una plantilla con parámetros; estas son las variantes que se com
 
 ## Validación y errores
 
-Las opciones se comprueban antes de generar (`src/generador/validacion.js`): un valor mal escrito o fuera de rango lanza un `Error` que dice qué valores hay, en vez de caer en silencio en uno por defecto. Cubre `sexo`, `edad` (2 a 100), `altura` (70 a 190 cm), `corpulencia`, `postura`, `saludo`, `pose`, `detalle`, `contorno`, `clase`, `anio`, `region`, `piel`, `cabello`, `peinado`, `barba`, `tocado`, `calzado`, `colores`, `variacion`, `estilo`, `esquema`, `paleta` y `vestir`. En `etnia`, un peso 0 excluye a ese pueblo; un peso negativo o no numérico, o todos en 0, es un error.
+Las opciones se comprueban antes de generar (`src/generador/validacion.js`): un valor mal escrito o fuera de rango lanza un `Error` que dice qué valores hay, en vez de caer en silencio en uno por defecto. Un nombre de opción mal escrito (`sexoo`) también es un error, con una sugerencia. Cubre `sexo`, `edad` (2 a 100), `altura` (70 a 190 cm), `corpulencia`, `postura`, `saludo`, `pose`, `detalle`, `contorno`, `clase`, `anio`, `region`, `piel`, `cabello`, `peinado`, `barba`, `tocado`, `calzado`, `colores`, `variacion`, `estilo`, `esquema`, `paleta` y `vestir`. En `etnia`, un peso 0 excluye a ese pueblo; un peso negativo o no numérico, o todos en 0, es un error.
 
 Al dibujar, `renderizar` también revisa cada prenda contra `src/ropa/tipos.js` (qué parámetros lee cada plantilla y qué valores admite cada uno): `manga: 'larg0'` falla con «¿quisiste decir «larga»?». Si agregas una variante a una plantilla, agrégala en ese archivo; el generador de ropa nueva usa las mismas listas. La CLI imprime `Error: …` y sale con código 2.
 
@@ -195,7 +196,7 @@ Al dibujar, `renderizar` también revisa cada prenda contra `src/ropa/tipos.js` 
 El inventario archivo por archivo (qué hace cada uno, lenguaje y versión, líneas, calidad y marcas) vive en [`manifiesto.tsv`](manifiesto.tsv); abajo quedan las ideas de diseño.
 
 - **El cuerpo se dibuja con curvas suaves** a partir de puntos de referencia (hombro, cintura, cadera, rodilla…), con proporciones por edad, sexo y complexión.
-- **Cada prenda se ancla a las medidas del cuerpo**, así que la misma túnica sirve para un niño y para un anciano corpulento. Las plantillas están en `src/ropa/plantillas/`, una por archivo, con lo que comparten en `comun.js`.
+- **Cada prenda se ancla a las medidas del cuerpo**, así que la misma túnica sirve para un niño y para un anciano corpulento. Las plantillas están en `src/ropa/plantillas/`, una por archivo, con lo que comparten en `formas.js` y `medidas.js`.
 - **Los datos están aparte del código** (`datos/catalogo/`): prendas, atuendos por región y época con su paleta de tintes, etnias y colores, repartidos en varios archivos por tema; los ayudantes `A`, `E` y `P` y las paletas compartidas están en `constructores.js`.
 - **Las opciones y las prendas se validan** antes de dibujar (`src/generador/validacion.js` y `src/ropa/tipos.js`) y lanzan un error claro si algo no vale.
 - **El SVG reutiliza cada forma con `<use>`** y todos los `id` de una figura llevan un prefijo propio, así que se pueden poner varias figuras en una misma página sin que choquen. No lleva scripts, imágenes ni enlaces externos.

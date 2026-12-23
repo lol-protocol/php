@@ -11,7 +11,7 @@ const correr = (...args) => spawnSync('node', [CLI, ...args], { encoding: 'utf8'
 test('una opción desconocida falla con una sugerencia', () => {
   const r = correr('--sexoo', 'f');
   assert.equal(r.status, 2);
-  assert.match(r.stderr, /Opción desconocida: --sexoo \(¿quisiste decir --sexo\?\)/);
+  assert.match(r.stderr, /Opción desconocida: --sexoo \(¿quisiste decir «--sexo»\?\)/);
   assert.equal(r.stdout, '');
   assert.match(correr('--zzzzzzzz').stderr, /Opción desconocida: --zzzzzzzz\. Usa --ayuda/);
 });
