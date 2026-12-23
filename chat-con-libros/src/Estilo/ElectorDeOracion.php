@@ -31,7 +31,7 @@ final class ElectorDeOracion
     /** En chino y japonés una oración es mucho más corta en caracteres que en una lengua con espacios. */
     private function escala(): int
     {
-        return $this->idioma->escritura === 'cjk' ? 3 : 1;
+        return $this->idioma->esCjk() ? 3 : 1;
     }
 
     /**
@@ -53,7 +53,7 @@ final class ElectorDeOracion
         ));
         $texto = $this->recortar($oraciones[$mejor], $terminos);
         if ((mb_strlen($texto) < intdiv(self::ORACION_CORTA, $this->escala()) || self::esPregunta($oraciones[$mejor])) && isset($oraciones[$mejor + 1])) {
-            $texto .= ($this->idioma->escritura === 'cjk' ? '' : ' ') . $this->recortar($oraciones[$mejor + 1], $terminos);
+            $texto .= ($this->idioma->esCjk() ? '' : ' ') . $this->recortar($oraciones[$mejor + 1], $terminos);
         }
         return $texto;
     }

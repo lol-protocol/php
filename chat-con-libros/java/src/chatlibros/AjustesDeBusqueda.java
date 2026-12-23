@@ -28,7 +28,7 @@ public record AjustesDeBusqueda(int ventana, int solape, int corto, boolean titu
     }
 
     public static AjustesDeBusqueda paraLibro(Libro libro) {
-        return esLargo(libro) ? largo(Idioma.cargar(libro.idioma()).escritura().equals("cjk")) : parrafos();
+        return esLargo(libro) ? largo(Idioma.cargar(libro.idioma()).esCjk()) : parrafos();
     }
 
     /** Largo por número de pasajes o por tamaño. */

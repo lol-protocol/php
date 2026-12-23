@@ -46,7 +46,7 @@ final class PruebasLargo {
                 comprobar("oraciones de «" + c[1].substring(0, Math.min(25, c[1].length())) + "…»", obtenidas.equals(c[2]), "obtuve «" + obtenidas + "»");
             } else if (c[0].equals("@libro")) {
                 Libro l = unirPorCapitulo(Libro.desdeArchivo(raiz.resolve(c[1])));
-                AjustesDeBusqueda ajustes = AjustesDeBusqueda.largo(Idioma.cargar(l.idioma()).escritura().equals("cjk"));
+                AjustesDeBusqueda ajustes = AjustesDeBusqueda.largo(Idioma.cargar(l.idioma()).esCjk());
                 List<Pasaje> unidades = Ventanas.partir(l.pasajes(), ajustes.ventana(), ajustes.solape(), ajustes.corto());
                 String huella = huella(String.join("\n", unidades.stream().map(Pasaje::texto).toList()));
                 comprobar(c[1] + ": " + c[2] + " unidades, con la misma huella", unidades.size() == Integer.parseInt(c[2]) && huella.equals(c[3]), unidades.size() + " " + huella);

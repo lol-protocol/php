@@ -29,7 +29,7 @@ final class AnalizadorDeArchivo
         $texto = $bytes;
         $ext = strtolower(pathinfo($ruta, PATHINFO_EXTENSION));
         $tipo = ClasificadorDeArchivos::tipoDe($ruta);
-        $esCodigo = in_array($ext, ['php', 'java', 'js'], true);
+        $esCodigo = ClasificadorDeArchivos::esCodigo($ext);
         $lineas = $texto === '' ? [] : Lineas::de(str_ends_with($texto, "\n") ? substr($texto, 0, -1) : $texto);
         $total = count($lineas);
         $comentarios = 0;
@@ -113,7 +113,7 @@ final class AnalizadorDeArchivo
      */
     public static function calidad(string $ruta, string $ext, string $tipo, string $bytes, string $texto, array $lineas, int $loc, int $larga, int $pendientes, string $probado): array
     {
-        if (in_array($ext, ['php', 'java', 'js'], true)) {
+        if (ClasificadorDeArchivos::esCodigo($ext)) {
             $p = 0;
             $cabecera = implode("\n", array_slice($lineas, 0, 25));
             $p += preg_match('~/\*|^\s*//~m', $cabecera) === 1
@@ -181,7 +181,7 @@ final class AnalizadorDeArchivo
     public static function primeraFrase(string $ext, string $texto): string
     {
         $bloque = null;
-        if (in_array($ext, ['php', 'java', 'js'], true)) {
+        if (ClasificadorDeArchivos::esCodigo($ext)) {
             if (preg_match('~/\*\*?\s*(.*?)\*/~s', $texto, $m) === 1) {
                 $bloque = $m[1];
             }

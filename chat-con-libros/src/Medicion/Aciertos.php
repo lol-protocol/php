@@ -16,7 +16,7 @@ final class Aciertos
     public static function plano(string $texto, Idioma $idioma): string
     {
         $plegado = Normalizador::texto($texto);
-        return $idioma->escritura === 'cjk'
+        return $idioma->esCjk()
             ? (string) preg_replace('/\s+/u', '', $plegado)
             : ' ' . trim((string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', $plegado)) . ' ';
     }

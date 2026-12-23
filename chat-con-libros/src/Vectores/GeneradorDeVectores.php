@@ -146,7 +146,7 @@ final class GeneradorDeVectores
         $conversadores = [];
         foreach (self::cuentosDeMuestra($raiz) as $ruta => $archivo) {
             $libro = self::unirPorCapitulo(Libro::desdeArchivo($archivo));
-            $ajustes = AjustesDeBusqueda::largo(Idioma::cargar($libro->idioma)->escritura === 'cjk');
+            $ajustes = AjustesDeBusqueda::largo(Idioma::cargar($libro->idioma)->esCjk());
             $unidades = Ventanas::partir($libro->pasajes, $ajustes->ventana, $ajustes->solape, $ajustes->corto);
             $conversadores[$ruta] = new Conversador($libro, Biblioteca::sinonimosDeRuta($raiz, $archivo, $libro), $ajustes);
             $salida[] = "@libro\t$ruta\t" . count($unidades) . "\t" . md5(implode("\n", array_column($unidades, 'texto')));

@@ -76,7 +76,7 @@ final class RespuestasDeReglas {
     }
 
     private String resumen(Idioma idioma) {
-        String separador = idioma.mensaje("separador") + (idioma.escritura().equals("cjk") ? "" : " ");
+        String separador = idioma.mensaje("separador") + (idioma.esCjk() ? "" : " ");
         String lista = temas.isEmpty() ? idioma.mensaje("resumen.sin-temas") : String.join(separador, temas);
         String primero = libro.pasajes().isEmpty() ? "" : libro.pasajes().get(0).texto();
         String inicio = primero.isEmpty() ? "" : idioma.mensaje("resumen.inicio", "texto", Conversador.extracto(primero, 300));

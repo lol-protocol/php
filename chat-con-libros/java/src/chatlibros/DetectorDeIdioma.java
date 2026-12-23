@@ -67,6 +67,17 @@ public final class DetectorDeIdioma {
         return new Puntajes(aciertos, terminos.size());
     }
 
+    /** El idioma que delata la escritura (ja, zh o ru), o null si es alfabeto latino u otro. Solo ideogramas: zh, aunque puede ser ja. */
+    private static String porEscritura(Analisis a) {
+        if (a.kana * 20 >= a.letras) {
+            return "ja";
+        }
+        if (a.han * 5 >= a.letras) {
+            return "zh";
+        }
+        return a.cirilico * 5 >= a.letras * 2 ? "ru" : null;
+    }
+
     /** El idioma de un texto: por la escritura y, en alfabeto latino, por cuál tiene más palabras vacías (mín. 12 %). */
     public static Idioma detectar(String texto) {
         return detectar(texto, null);
@@ -78,14 +89,12 @@ public final class DetectorDeIdioma {
         if (a.letras == 0) {
             return Idioma.generico();
         }
-        if (a.kana * 20 >= a.letras) {
-            return Idioma.cargar("ja");
+        String porEscritura = porEscritura(a);
+        if ("zh".equals(porEscritura) && preferido != null && preferido.esCjk()) {
+            return preferido;
         }
-        if (a.han * 5 >= a.letras) {
-            return preferido != null && preferido.escritura().equals("cjk") ? preferido : Idioma.cargar("zh");
-        }
-        if (a.cirilico * 5 >= a.letras * 2) {
-            return Idioma.cargar("ru");
+        if (porEscritura != null) {
+            return Idioma.cargar(porEscritura);
         }
         Puntajes p = puntajesLatinos(a.muestra);
         Idioma mejor = null;
@@ -114,20 +123,10 @@ public final class DetectorDeIdioma {
         if (a.letras == 0) {
             return List.of();
         }
-        if (a.kana * 20 >= a.letras) {
-            return libro.codigo().equals("ja") ? List.of() : List.of(Idioma.cargar("ja"));
-        }
-        if (a.han * 5 >= a.letras) {
-            List<Idioma> cjk = new ArrayList<>();
-            for (String c : List.of("zh", "ja")) {
-                if (!c.equals(libro.codigo())) {
-                    cjk.add(Idioma.cargar(c));
-                }
-            }
-            return cjk;
-        }
-        if (a.cirilico * 5 >= a.letras * 2) {
-            return libro.codigo().equals("ru") ? List.of() : List.of(Idioma.cargar("ru"));
+        String porEscritura = porEscritura(a);
+        if (porEscritura != null) {
+            List<String> posibles = porEscritura.equals("zh") ? List.of("zh", "ja") : List.of(porEscritura);
+            return posibles.stream().filter(c -> !c.equals(libro.codigo())).map(Idioma::cargar).toList();
         }
         Puntajes p = puntajesLatinos(a.muestra);
         int delLibro = p.aciertos.getOrDefault(libro.codigo(), 0);

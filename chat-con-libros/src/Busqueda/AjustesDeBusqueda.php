@@ -54,7 +54,7 @@ final class AjustesDeBusqueda
     public static function paraLibro(Libro $libro): self
     {
         return self::esLargo($libro)
-            ? self::largo(Idioma::cargar($libro->idioma)->escritura === 'cjk')
+            ? self::largo(Idioma::cargar($libro->idioma)->esCjk())
             : self::parrafos();
     }
 

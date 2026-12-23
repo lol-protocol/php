@@ -156,7 +156,7 @@ final class Idioma
         preg_match_all('/[\p{L}\p{M}\p{N}]+/u', mb_strtolower($texto, 'UTF-8'), $m);
         $formas = [];
         foreach ($m[0] as $escrita) {
-            if ($this->escritura === 'cjk') {
+            if ($this->esCjk()) {
                 // Las ventanas de un libro largo se solapan: la misma corrida de caracteres sale varias veces, y se parte una sola.
                 // Se recuerda como una sola cadena: en arrays, los de un libro largo ocupaban decenas de MB.
                 $juntos = $this->cjk[$escrita] ??= implode("\t", $this->terminosCjk($this->normalizar($escrita)));
@@ -171,6 +171,12 @@ final class Idioma
             }
         }
         return $formas;
+    }
+
+    /** Si se escribe en chino o japonés: sin espacios entre palabras, se busca por caracteres y pares de caracteres. */
+    public function esCjk(): bool
+    {
+        return $this->escritura === 'cjk';
     }
 
     /**
@@ -209,7 +215,7 @@ final class Idioma
      */
     public function raiz(string $palabra): string
     {
-        return $this->escritura === 'cjk' ? $palabra : ($this->raices[$palabra] ??= $this->raiz->de($palabra));
+        return $this->esCjk() ? $palabra : ($this->raices[$palabra] ??= $this->raiz->de($palabra));
     }
 
     // ---- preguntas y respuestas ---------------------------------------------------------------
@@ -265,7 +271,7 @@ final class Idioma
     /** Lo que separa los elementos de una lista en este idioma: «, » (sin espacio en chino y japonés). */
     public function coma(): string
     {
-        return $this->mensaje('separador') . ($this->escritura === 'cjk' ? '' : ' ');
+        return $this->mensaje('separador') . ($this->esCjk() ? '' : ' ');
     }
 
     /**
@@ -279,7 +285,7 @@ final class Idioma
         if ($elementos === []) {
             return $ultimo ?? '';
         }
-        $espacio = $this->escritura === 'cjk' ? '' : ' ';
+        $espacio = $this->esCjk() ? '' : ' ';
         return implode($this->coma(), $elementos) . $espacio . $this->mensaje('y') . $espacio . $ultimo;
     }
 

@@ -15,7 +15,7 @@ final class Intenciones {
         if (q.isEmpty()) {
             return null;
         }
-        boolean cjk = idioma.escritura().equals("cjk");
+        boolean cjk = idioma.esCjk();
         String texto = cjk ? q.replace(" ", "") : " " + q + " ";
         if (coincide(idioma, "intencion.saludo.inicio", true, texto, cjk)) {
             return "saludo";

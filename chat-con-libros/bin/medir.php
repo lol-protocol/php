@@ -70,7 +70,7 @@ for ($i = 0; $i < count($archivos); $i += 2) {
     $idioma = Idioma::cargar($libro->idioma);
     $ajustes = match ($modo) {
         'parrafos' => AjustesDeBusqueda::parrafos(),
-        'largo' => AjustesDeBusqueda::largo($idioma->escritura === 'cjk'),
+        'largo' => AjustesDeBusqueda::largo($idioma->esCjk()),
         default => AjustesDeBusqueda::paraLibro($libro),
     };
     $textoPreguntas = Normalizador::leer($archivos[$i + 1]);

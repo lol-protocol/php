@@ -174,7 +174,7 @@ final class GeneradorDePreguntas
     /** Desde cuántas letras sirve una palabra para una pregunta: en chino y japonés las «palabras» son pares de caracteres. */
     private static function minimoDeLetras(Idioma $idioma): int
     {
-        return $idioma->escritura === 'cjk' ? 2 : 4;
+        return $idioma->esCjk() ? 2 : 4;
     }
 
     /**

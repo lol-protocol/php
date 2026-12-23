@@ -81,6 +81,9 @@
 - ✅ `src/Estilo/ElectorDeOracion.php`, `src/Libros/TablaDeContenido.php` y `src/Manifiesto/` · cada regla repetida, en un solo método.
 - ✅ `java/src/chatlibros/BuscadorDePasajes.java` · los mismos pasos con nombre que en PHP (`candidatos`, `reordenar`, `capitulosDe`).
 - ✅ `pruebas/` · `cuento_de` y `$pedirObra`. Nada cambia en las respuestas.
+- ✅ `Idioma` (PHP y Java) · `esCjk`, en vez de comparar la escritura a mano en más de veinte sitios.
+- ✅ `DetectorDeIdioma` (PHP y Java) · `porEscritura`: los umbrales de japonés, chino y ruso, una sola vez.
+- ✅ `src/Manifiesto/ClasificadorDeArchivos.php` · `esCodigo`: las extensiones de programa, una sola vez.
 
 ## Sangrías, comillas de las citas y despliegue
 - ✅ `src/Texto/Lineas.php` y `java/src/chatlibros/Lineas.java` · `recortar` quita también los espacios de Unicode: un `.txt` chino o japonés sangrado con «　» perdía el título, los capítulos y los párrafos.

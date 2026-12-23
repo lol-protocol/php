@@ -29,15 +29,12 @@ final class DetectorDeIdioma
         if ($a['letras'] === 0) {
             return Idioma::generico();
         }
-        if ($a['kana'] * 20 >= $a['letras']) {
-            return Idioma::cargar('ja');
+        $porEscritura = self::porEscritura($a);
+        if ($porEscritura === 'zh' && $preferido !== null && $preferido->esCjk()) {
+            return $preferido; // Un texto de solo ideogramas es igual de chino que de japonés: gana el preferido si es uno de los dos.
         }
-        if ($a['han'] * 5 >= $a['letras']) {
-            // Un texto de solo ideogramas es igual de chino que de japonés: gana el idioma preferido si es uno de los dos.
-            return $preferido !== null && $preferido->escritura === 'cjk' ? $preferido : Idioma::cargar('zh');
-        }
-        if ($a['cirilico'] * 5 >= $a['letras'] * 2) {
-            return Idioma::cargar('ru');
+        if ($porEscritura !== null) {
+            return Idioma::cargar($porEscritura);
         }
 
         $puntajes = self::puntajesLatinos($a['muestra']);
@@ -72,17 +69,10 @@ final class DetectorDeIdioma
         if ($a['letras'] === 0) {
             return [];
         }
-        if ($a['kana'] * 20 >= $a['letras']) {
-            return $libro->codigo === 'ja' ? [] : [Idioma::cargar('ja')];
-        }
-        if ($a['han'] * 5 >= $a['letras']) {
-            return array_values(array_filter(
-                [Idioma::cargar('zh'), Idioma::cargar('ja')],
-                static fn (Idioma $i): bool => $i->codigo !== $libro->codigo,
-            ));
-        }
-        if ($a['cirilico'] * 5 >= $a['letras'] * 2) {
-            return $libro->codigo === 'ru' ? [] : [Idioma::cargar('ru')];
+        $porEscritura = self::porEscritura($a);
+        if ($porEscritura !== null) {
+            $posibles = array_diff($porEscritura === 'zh' ? ['zh', 'ja'] : [$porEscritura], [$libro->codigo]);
+            return array_values(array_map([Idioma::class, 'cargar'], $posibles));
         }
 
         $puntajes = self::puntajesLatinos($a['muestra']);
@@ -122,6 +112,21 @@ final class DetectorDeIdioma
             }
         }
         return ['letras' => $letras, 'kana' => $kana, 'han' => $han, 'cirilico' => $cirilico, 'muestra' => $muestra];
+    }
+
+    /**
+     * El idioma que delata la escritura (ja, zh o ru), o null si es alfabeto latino u otro. Solo ideogramas: zh, aunque puede ser ja.
+     *
+     * @param array{letras:int, kana:int, han:int, cirilico:int, muestra:string} $a
+     */
+    private static function porEscritura(array $a): ?string
+    {
+        return match (true) {
+            $a['kana'] * 20 >= $a['letras'] => 'ja',
+            $a['han'] * 5 >= $a['letras'] => 'zh',
+            $a['cirilico'] * 5 >= $a['letras'] * 2 => 'ru',
+            default => null,
+        };
     }
 
     /**

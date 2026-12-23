@@ -23,9 +23,15 @@ final class ClasificadorDeArchivos
             str_starts_with($ruta, 'web/') => 'web',
             $ext === 'md' => 'documento',
             in_array($ext, ['tsv', 'json', 'txt'], true) => 'dato',
-            in_array($ext, ['php', 'java', 'js'], true) => 'codigo',
+            self::esCodigo($ext) => 'codigo',
             default => 'configuracion',
         };
+    }
+
+    /** Si la extensión es la de un programa (los estilos y las páginas no cuentan). */
+    public static function esCodigo(string $extension): bool
+    {
+        return in_array($extension, ['php', 'java', 'js'], true);
     }
 
     public static function lenguajeDe(string $ruta): string

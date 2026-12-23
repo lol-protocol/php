@@ -142,7 +142,7 @@ public final class Idioma {
         while (m.find()) {
             String escrita = m.group();
             String corrida = normalizar(escrita);
-            if (escritura.equals("cjk")) {
+            if (esCjk()) {
                 for (Cjk.Trozo trozo : Cjk.partirPorEscritura(corrida)) {
                     if (trozo.esCjk()) {
                         for (String t : Cjk.terminos(trozo.texto(), this::corta)) {
@@ -196,7 +196,7 @@ public final class Idioma {
 
     /** Raíz muy simple de una palabra (ver Raiz). En chino y japonés no hay raíz. */
     public String raiz(String palabra) {
-        return escritura.equals("cjk") ? palabra : raiz.de(palabra);
+        return esCjk() ? palabra : raiz.de(palabra);
     }
 
     /** «saludo», «ayuda», «autor», «titulo» o «resumen» si la pregunta se contesta con reglas; si no, null (ver Intenciones). */
@@ -207,6 +207,11 @@ public final class Idioma {
     /** Las frases de una clave del perfil («intencion.saludo.inicio»…). */
     public List<String> frases(String clave) {
         return lista(datos.getOrDefault(clave, ""));
+    }
+
+    /** Si se escribe en chino o japonés: sin espacios entre palabras, se busca por caracteres y pares de caracteres. */
+    public boolean esCjk() {
+        return escritura.equals("cjk");
     }
 
     public boolean esVacia(String palabra) {
