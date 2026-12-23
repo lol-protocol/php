@@ -6,18 +6,18 @@
 //       sets the source of one value (replaces the one it had; --law is needed when the country has several laws)
 //   fix  rewrites both files in their canonical form: ids recomputed from the URLs (so a URL edited by hand in
 //        source_urls.csv keeps its sources), URLs sorted, URLs nobody uses dropped
-import { isHttpUrl, isPrivateHost } from "./dataset.js";
+import { SOURCE_FILE_COLUMNS, SOURCE_URL_COLUMNS, isContentColumn, isPublicUrl } from "./dataset.js";
 import { cliArgs } from "./cli-args.js";
 
 /** The `add` command: returns the stored source. Throws on anything the validation would reject. */
 export function addSource({ dataset, code, field, url, confidence = "medium", law = "", checked, write = true }) {
-  const { COLUMNS, CONFIDENCE_LEVELS, COUNTRY_FIELDS, META_FIELDS, MASTER_CSV, findLaw, loadMaster, loadSources, todayIso, writeSources } = dataset;
+  const { COLUMNS, CONFIDENCE_LEVELS, META_FIELDS, MASTER_CSV, findLaw, loadMaster, loadSources, todayIso, writeSources } = dataset;
   const { records } = loadMaster(MASTER_CSV);
   const upper = String(code ?? "").toUpperCase();
   const target = findLaw(records, upper, law);
   if (!target) throw new Error(`no law for ${upper}${law ? ` named "${law}"` : " (the country has none, or several: pass --law)"}`);
-  if (!COLUMNS.includes(field) || META_FIELDS.includes(field) || COUNTRY_FIELDS.includes(field)) throw new Error(`field must be a content column, got ${JSON.stringify(field)}`);
-  if (!isHttpUrl(url) || isPrivateHost(url)) throw new Error(`the URL must be a public http(s) URL, got ${JSON.stringify(url)}`);
+  if (!isContentColumn(field, { columns: COLUMNS, metaFields: META_FIELDS })) throw new Error(`field must be a content column, got ${JSON.stringify(field)}`);
+  if (!isPublicUrl(url)) throw new Error(`the URL must be a public http(s) URL, got ${JSON.stringify(url)}`);
   if (!CONFIDENCE_LEVELS.includes(confidence)) throw new Error(`confidence must be one of ${CONFIDENCE_LEVELS.join("|")}`);
   const side = loadSources(MASTER_CSV);
   const several = records.filter((r) => r.country_code === upper).length > 1;
@@ -32,8 +32,8 @@ export function addSource({ dataset, code, field, url, confidence = "medium", la
 /** The `fix` command: rewrites the files canonically, resolving each source by the id it has in the file. */
 export function fixSources({ dataset, write = true }) {
   const { MASTER_CSV, SOURCES_FILE, SOURCE_URLS_FILE, loadSide, writeSources } = dataset;
-  const urls = new Map(loadSide(MASTER_CSV, SOURCE_URLS_FILE, ["source_id", "url"]).rows.map((r) => [r.source_id, r.url]));
-  const raw = loadSide(MASTER_CSV, SOURCES_FILE, ["country_code", "law_name", "field", "source_id", "confidence", "checked"]).rows;
+  const urls = new Map(loadSide(MASTER_CSV, SOURCE_URLS_FILE, SOURCE_URL_COLUMNS).rows.map((r) => [r.source_id, r.url]));
+  const raw = loadSide(MASTER_CSV, SOURCES_FILE, SOURCE_FILE_COLUMNS).rows;
   const rows = raw.map(({ source_id: id, ...rest }) => {
     if (!urls.has(id)) throw new Error(`${SOURCES_FILE}: source_id ${JSON.stringify(id)} is not in ${SOURCE_URLS_FILE}`);
     return { ...rest, url: urls.get(id) };

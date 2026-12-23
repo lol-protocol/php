@@ -19,6 +19,10 @@ test("facts below --min and UNKNOWN values are ignored; the strongest fact for a
   assert.equal(grouped.get("ZZ").facts.get("retention_period").value, "strong");
 });
 
+test("a mistyped --min is an error, not a run that accepts every confidence", () => {
+  assert.throws(() => groupFacts([], { min: "hihg" }), /min must be one of high\|medium\|low/);
+});
+
 test("a bad new row is skipped, and a patch that would break validation writes nothing", () => {
   const { master, run } = sandbox();
   const before = real.loadMaster(master).records.length;

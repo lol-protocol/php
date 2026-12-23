@@ -49,6 +49,15 @@ export function defineCacheTextsRun(env) {
     assert.equal(readFileSync(join(env.dataDir, "xa", "texts", "ley-organica-uno.md"), "utf-8"), before);
   });
 
+  test("a 304 clears the error of an earlier failed run", { skip }, () => {
+    const file = join(env.dataDir, "xa", "texts", "index.json");
+    const entries = index("xa").map((e) => ({ ...e, lastError: "HTTP 503" }));
+    writeFileSync(file, JSON.stringify(entries));
+    const { stdout } = run(["--only=xa"]);
+    assert.match(stdout, /ley-organica-uno {2}\(304 not modified\)/);
+    assert.deepEqual(index("xa").filter((e) => "lastError" in e), []);
+  });
+
   test("a changed page is updated; --only limits the run; --format=txt writes plain text", { skip }, () => {
     const page = join(env.pageDir, "law-page.html");
     writeFileSync(page, readFileSync(page, "utf-8").replace("Neutralidad de Internet", "Neutralidad de la red"));

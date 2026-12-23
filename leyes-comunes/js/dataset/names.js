@@ -50,4 +50,7 @@ export const ROW_CHANGE = "row";
 
 export const COUNTRY_FIELDS = ["country_code", "country_name", "region"];
 
+/** A column whose value may carry a source: not a control column nor one that identifies the country. */
+export const isContentColumn = (field, { columns, metaFields }) => columns.includes(field) && !metaFields.includes(field) && !COUNTRY_FIELDS.includes(field);
+
 export const tldOf = (code) => code.toLowerCase();

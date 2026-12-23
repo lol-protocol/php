@@ -1,4 +1,5 @@
 // The translated values (value_translations.csv): which ones are live, whether the rows are valid, the dictionaries.
+import { isNotSpecified } from "./checks.js";
 import { TRANSLATIONS_FILE, TRANSLATION_COLUMNS, TRANSLATION_LANGS } from "./names.js";
 
 export function makeTranslations({ translatedFields }) {
@@ -8,7 +9,7 @@ export function makeTranslations({ translatedFields }) {
     for (const record of records) {
       for (const field of translatedFields) {
         const value = (record[field] ?? "").trim();
-        if (value && !/^not specified$/i.test(value)) values.add(value);
+        if (!isNotSpecified(value)) values.add(value);
       }
     }
     return values;

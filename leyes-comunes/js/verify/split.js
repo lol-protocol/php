@@ -1,5 +1,6 @@
 // One findings CSV may hold several laws of the same country.
-/** Splits the rows of one findings CSV into one block per law: each \`law_name\` row starts a new block. */
+
+/** Splits the rows of one findings CSV into one block per law: each `law_name` row starts a new block. */
 export function splitByLaw(rows) {
   const blocks = [];
   let current = null;

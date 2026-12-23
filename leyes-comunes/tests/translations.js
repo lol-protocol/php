@@ -76,6 +76,12 @@ export function defineTranslations({ BUILT_DIR, TRANSLATED_FIELDS, TRANSLATION_L
     assert.match(bad.stderr, /language must be one of/);
   });
 
+  test("--import without --todo or --done says what is missing", () => {
+    const bad = spawnSync(process.execPath, [join(BUILT_DIR, "..", "..", "scripts", "translations.js"), "--import=spa"], { encoding: "utf-8" });
+    assert.notEqual(bad.status, 0);
+    assert.match(bad.stderr, /--import needs --todo=.* and --done=/);
+  });
+
   test("prune drops the translations of values that were edited since, and keeps the live ones", () => {
     const rows = [
       { lang: "spa", source: sample, text: "vigente" },
