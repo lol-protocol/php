@@ -164,6 +164,6 @@
   if (enNode) {
     module.exports = API;
   } else {
-    raiz.Arreglo = API;
+    raiz.GeneradorArreglo = API;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

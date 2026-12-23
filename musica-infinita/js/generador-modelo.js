@@ -73,6 +73,6 @@
   if (enNode) {
     module.exports = API;
   } else {
-    raiz.Modelo = API;
+    raiz.GeneradorModelo = API;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

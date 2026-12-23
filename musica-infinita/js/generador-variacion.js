@@ -85,6 +85,6 @@
   if (enNode) {
     module.exports = API;
   } else {
-    raiz.Variacion = API;
+    raiz.GeneradorVariacion = API;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

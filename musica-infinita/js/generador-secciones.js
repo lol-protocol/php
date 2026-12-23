@@ -1,8 +1,8 @@
 /*
  * Secciones y bloques del generador.
  * Decide la forma de cada sección (tonalidad, tempo, estilo, compás), de qué canción se ancla
- * y qué material va en cada bloque; el material lo piden a frases.js, melodia.js y variacion.js
- * y lo pasa a arreglo.js.
+ * y qué material va en cada bloque; el material lo piden a generador-frases.js, generador-melodia.js y generador-variacion.js
+ * y lo pasa a generador-arreglo.js.
  */
 (function (raiz) {
   'use strict';
@@ -140,6 +140,6 @@
   if (enNode) {
     module.exports = API;
   } else {
-    raiz.Secciones = API;
+    raiz.GeneradorSecciones = API;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
