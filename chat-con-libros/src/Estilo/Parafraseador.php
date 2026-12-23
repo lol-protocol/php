@@ -69,7 +69,7 @@ final class Parafraseador
         $idiomaDeLaPregunta = $deLaPregunta ?? $this->idioma;
         $elegido = $this->elector->elegir($pasaje, $terminos);
         $intro = $this->presentacion($pregunta, $capitulo, $idiomaDeLaPregunta);
-        $sinModernizar = "$intro " . $this->idioma->citar($elegido);
+        $sinModernizar = "$intro " . $this->idioma->citarPasaje($elegido);
 
         if ($this->modernizador === null || $estilo === self::ORIGINAL) {
             return ['texto' => $sinModernizar, 'parafraseado' => false];
@@ -79,7 +79,7 @@ final class Parafraseador
             return ['texto' => $sinModernizar, 'parafraseado' => false];
         }
         return [
-            'texto' => "$intro $nuevo" . ($nuevo === $elegido ? '' : "\n   " . $idiomaDeLaPregunta->mensaje('texto-original') . ' ' . $this->idioma->citar($elegido)),
+            'texto' => "$intro $nuevo" . ($nuevo === $elegido ? '' : "\n   " . $idiomaDeLaPregunta->mensaje('texto-original') . ' ' . $this->idioma->citarPasaje($elegido)),
             'parafraseado' => $nuevo !== $elegido,
         ];
     }

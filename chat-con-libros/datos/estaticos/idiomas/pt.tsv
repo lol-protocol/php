@@ -63,6 +63,8 @@ mensaje.seccion	Parte {n}
 mensaje.web.titulo	Conversa com livros
 mensaje.web.sub	Pergunte a um livro. Ele responde com as suas próprias passagens.
 mensaje.web.libro	Livro
+mensaje.web.opciones	Opções
+mensaje.web.conversacion	Conversa
 mensaje.web.estilo-original	Mostrar o texto como o autor o escreveu
 mensaje.web.usar-ia	Redigir a resposta com IA (Claude)
 mensaje.web.ia-nota	Ao usá-la, a sua pergunta, as últimas trocas e as passagens encontradas são enviadas à API da Anthropic (não o livro inteiro).

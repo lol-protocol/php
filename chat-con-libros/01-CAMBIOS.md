@@ -81,3 +81,10 @@
 - ✅ `src/Estilo/ElectorDeOracion.php`, `src/Libros/TablaDeContenido.php` y `src/Manifiesto/` · cada regla repetida, en un solo método.
 - ✅ `java/src/chatlibros/BuscadorDePasajes.java` · los mismos pasos con nombre que en PHP (`candidatos`, `reordenar`, `capitulosDe`).
 - ✅ `pruebas/` · `cuento_de` y `$pedirObra`. Nada cambia en las respuestas.
+
+## Sangrías, comillas de las citas y despliegue
+- ✅ `src/Texto/Lineas.php` y `java/src/chatlibros/Lineas.java` · `recortar` quita también los espacios de Unicode: un `.txt` chino o japonés sangrado con «　» perdía el título, los capítulos y los párrafos.
+- ✅ `datos/estaticos/idiomas/` · «第２章» (cifras anchas) abre capítulo; `mensaje.comillas-de-cita` en chino y japonés, y las etiquetas de la web para lectores de pantalla en cada idioma.
+- ✅ `src/Chat/Conversador.php` y `java/src/chatlibros/Conversador.java` · un libro corto se cita con las comillas de su idioma, como ya hacía uno largo.
+- ✅ `despliegue/desplegar-vps.sh` · lee `.env` como datos: con un `<<COMPLETAR_…>>` sin completar fallaba con un error de sintaxis.
+- ✅ `bin/preparar-gutenberg.php` · no pisa un libro corregido a mano, acorta los títulos larguísimos y avisa si sobra un argumento.

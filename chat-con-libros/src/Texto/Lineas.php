@@ -12,6 +12,15 @@ final class Lineas
         return preg_split('/\r\n|\n|\r/', $texto) ?: [];
     }
 
+    /**
+     * El texto sin los espacios de los lados, también los que trim() no conoce: el espacio ancho «　» con que se sangra
+     * en chino y japonés, el que no se parte y los demás de Unicode. Java: Lineas.recortar.
+     */
+    public static function recortar(string $texto): string
+    {
+        return preg_replace('/^[\p{Z}\p{Cc}]+|[\p{Z}\p{Cc}]+$/Du', '', $texto) ?? trim($texto);
+    }
+
     /** @return list<string> las líneas que no están vacías ni empiezan con «#» (sin recortarlas) */
     public static function utiles(string $texto): array
     {

@@ -10,11 +10,20 @@ _aplicar=0
 # Lee los datos del VPS desde .env (ver .env.ejemplo).
 _cargar_env() {
 	[ -f "$_aqui/.env" ] || { echo "Falta $_aqui/.env (copia .env.ejemplo y complétalo)." >&2; exit 1; }
-	set -a
+	# Se lee como datos y no con «source»: bash tomaría un <<COMPLETAR_…>> sin completar (el de la clave, por ejemplo) por un
+	# «here-document», y fallaría sin decir qué falta. Se aceptan comillas y un comentario detrás del valor.
 	# Un .env hecho en Windows trae \r\n: se quitan los \r para que no queden pegados a los valores.
-	# shellcheck disable=SC1090
-	. <(tr -d '\r' < "$_aqui/.env")
-	set +a
+	while IFS= read -r _linea || [ -n "$_linea" ]; do
+		[[ "$_linea" =~ ^[[:space:]]*(export[[:space:]]+)?(VPS_USUARIO|VPS_HOST|VPS_PUERTO|VPS_RUTA)=(.*)$ ]] || continue
+		_nombre="${BASH_REMATCH[2]}"
+		_valor="${BASH_REMATCH[3]}"
+		if [[ "$_valor" =~ ^\"([^\"]*)\" || "$_valor" =~ ^\'([^\']*)\' ]]; then
+			_valor="${BASH_REMATCH[1]}"
+		else
+			_valor="${_valor%%[[:space:]]*}"
+		fi
+		printf -v "$_nombre" '%s' "$_valor"
+	done < <(tr -d '\r' < "$_aqui/.env")
 	for _v in VPS_USUARIO VPS_HOST VPS_PUERTO VPS_RUTA; do
 		case "${!_v:-}" in
 			""|"<<COMPLETAR_"*) echo "Completa $_v en .env." >&2; exit 1 ;;
@@ -25,6 +34,8 @@ _cargar_env() {
 _cargar_env
 # Sin la barra final: con ella, el respaldo caería dentro de la propia carpeta y cada uno copiaría los anteriores.
 VPS_RUTA="${VPS_RUTA%/}"
+# «~/chat» es la carpeta personal del VPS; una ruta sin «/» delante parte de ahí, y entre comillas «~» no se expandiría.
+VPS_RUTA="${VPS_RUTA#\~/}"
 _destino="$VPS_USUARIO@$VPS_HOST"
 _ssh="ssh -p $VPS_PUERTO"
 # Los libros propios y los secretos no se suben nunca.

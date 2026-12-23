@@ -279,14 +279,14 @@ final class Conversador
             $r = $this->parafrasea->responder($this->terminosParaBuscar($pregunta), $pregunta, $pasajes[0]['capitulo'], $pasajes[0]['texto'], $this->estilo, $iq);
             $lineas = [$r['texto']];
             if (isset($pasajes[1])) {
-                $lineas[] = $iq->mensaje('tambien') . ' [' . $pasajes[1]['capitulo'] . '] ' . $this->idioma->citar(self::extracto($pasajes[1]['texto']));
+                $lineas[] = $iq->mensaje('tambien') . ' [' . $pasajes[1]['capitulo'] . '] ' . $this->idioma->citarPasaje(self::extracto($pasajes[1]['texto']));
             }
             return implode("\n\n", $lineas);
         }
 
         $lineas = [$this->idiomaDeLaPregunta($pregunta)->mensaje('cita.cabecera')];
         foreach ($pasajes as $pasaje) {
-            $lineas[] = '— [' . $pasaje['capitulo'] . '] «' . self::extracto($pasaje['texto']) . '»';
+            $lineas[] = '— [' . $pasaje['capitulo'] . '] ' . $this->idioma->citarPasaje(self::extracto($pasaje['texto']));
         }
         return implode("\n\n", $lineas);
     }

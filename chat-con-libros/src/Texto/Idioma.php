@@ -250,10 +250,16 @@ final class Idioma
         return $texto;
     }
 
-    /** Un texto entre las comillas de este idioma («…», “…”, 「…」). */
+    /** Un título entre las comillas de este idioma («…», “…”, 《…》). */
     public function citar(string $texto): string
     {
         return $this->mensaje('comillas', ['texto' => $texto]);
+    }
+
+    /** Lo que dice el libro, entre comillas: en chino y japonés no son las de los títulos (“…” y 「…」, no 《…》 ni 『…』). */
+    public function citarPasaje(string $texto): string
+    {
+        return $this->mensaje(isset($this->datos['mensaje.comillas-de-cita']) ? 'comillas-de-cita' : 'comillas', ['texto' => $texto]);
     }
 
     /** Lo que separa los elementos de una lista en este idioma: «, » (sin espacio en chino y japonés). */
