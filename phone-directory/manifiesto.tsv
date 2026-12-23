@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	117	95	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	122	99	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	35	28	Markdown			no	no	📋🔴🟠🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	607	457	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -18,7 +18,7 @@ data/directorios.php	"Historical telephone directories the project knows about, 
 data/palabras.json		34	34	JSON			no	no		n/a	📄
 despliegue/desplegar-vps.sh	Copia phone-directory/ y defamatory-content-review/ (las dos juntas: composer enlaza la hermana) a un VPS Ubuntu.	78	55	Shell	bash	75	sí	no		no	💬
 docs/ARCHITECTURE.md	Arquitectura del Módulo Phone Directory Parser	454	354	Markdown			no	no		n/a	📄
-docs/ERRORES_ENCONTRADOS.md	Lista de errores encontrados y su estado	115	96	Markdown			no	no	🔴✅🟠🟡	n/a	📄🔣
+docs/ERRORES_ENCONTRADOS.md	Lista de errores encontrados y su estado	116	97	Markdown			no	no	🔴✅🟠🟡	n/a	📄🔣
 docs/ESTIMATES_AND_SCALABILITY.md	Phone Directory Parser — estimaciones y escalabilidad	104	80	Markdown			no	no		n/a	📄
 docs/PROJECT_COMPLETION_REPORT.md	Phone Directory Parser — estado del proyecto	66	50	Markdown			no	no		n/a	📄
 examples/_ayudas_multilingue.php	Ayudas del ejemplo multilingüe (el prefijo _ marca lo que no es parte del ejemplo en sí).	100	65	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -58,7 +58,7 @@ src/PhoneDirectory/Cli/CatalogCommand.php	phonedir catalog list|show: el catálo
 src/PhoneDirectory/Cli/CliError.php	Un error que el usuario del CLI puede corregir: se muestra como «Error: …» y sale con código 1.	8	4	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Cli/Databases.php	Arma las bases y el orquestador con la conexión que dan las opciones.	38	28	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Cli/DeceasedCommand.php	phonedir deceased: anota, o quita, que la persona de una entrada murió. Marcarla deja que un visitante la vea,	47	32	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Cli/EntryId.php	Lo que comparten `deceased` y `publishable`: el id de la entrada y las reglas de quién puede marcar.	25	15	PHP	PHP >=8.1	65	sí	no		no	💬📏
+src/PhoneDirectory/Cli/EntityId.php	Lo que comparten `deceased` y `publishable`: el id de la persona o empresa y las reglas de quién puede marcar.	25	15	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Cli/Formatter.php	Cómo se imprime lo que encuentra el CLI.	38	27	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Cli/Help.php	El texto de `phonedir help`.	78	66	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Cli/ImportCommand.php	phonedir import <archivo>: lee una guía de texto y la guarda.	56	42	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -71,19 +71,19 @@ src/PhoneDirectory/ColumnTypes.php	Los tipos lógicos de columna (id, string, te
 src/PhoneDirectory/Config/ParserConfig.php	describe viven como constantes donde se aplican (por ejemplo `SurnameKeys::MAX_SURNAME_LENGTH`).	49	35	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/AbstractPDODatabase.php	(auto) define AbstractPDODatabase	68	49	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/BatchInserts.php	Insertar varias filas en una transacción, y comprobar el id que devuelve la base, para EntityPDODatabase.	60	34	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Database/BusinessFinders.php	Las búsquedas de empresas en JuridicalEntityPDODatabase: por nombre, calle, teléfono, tipo, todas y por criterios.	61	38	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Database/BusinessFinders.php	Las búsquedas de empresas en JuridicalEntityPDODatabase: por nombre, calle, teléfono, tipo, todas y por criterios.	50	30	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/BusinessRows.php	Mapping between a JuridicalEntity and its row and SQL parameters, for JuridicalEntityPDODatabase.	57	41	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/ColumnBackfill.php	Filling a column that a migration added as NOT NULL, row by row in one transaction, for EntityPDODatabase.	38	28	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Database/DeathMarks.php	Recording and taking back a death on an entry (owner only), for PhoneDirectoryPDODatabase.	87	40	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/EntityPDODatabase.php	(auto) define EntityPDODatabase	115	58	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/PhoneDirectory/Database/EntryFinders.php	Las búsquedas de personas en PhoneDirectoryPDODatabase: por nombre, calle, teléfono, sonido del apellido, directorio	85	55	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Database/EntryFinders.php	Las búsquedas de personas en PhoneDirectoryPDODatabase: por nombre, calle, teléfono, sonido del apellido, directorio	73	47	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/EntryRows.php	Mapping between a PhoneDirectoryEntry and its row and SQL parameters, for PhoneDirectoryPDODatabase.	74	54	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/EvidenceMarks.php	Lo que comparten las marcas con evidencia (fallecido, publicable): solo el dueño las pone, la evidencia es breve	62	36	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/JuridicalEntityPDODatabase.php	(auto) define JuridicalEntityPDODatabase	108	72	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/PagedQueries.php	One page of a query, for EntityPDODatabase: paging that never leaves a page short because of rows a reader may not see.	73	37	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/PhoneDirectoryPDODatabase.php	(auto) define PhoneDirectoryPDODatabase	99	70	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/PublishableMarks.php	Marking a business publishable and taking the mark back (owner only), for JuridicalEntityPDODatabase.	60	23	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/PhoneDirectory/Database/RowQueries.php	Las consultas de una fila o de todas, para EntityPDODatabase: buscar por id o teléfono, listar, borrar, contar y vaciar.	82	52	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Database/RowQueries.php	Las consultas de una fila o de todas, para EntityPDODatabase: buscar por id o teléfono, listar, borrar, contar y vaciar.	99	60	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/RowValues.php	Typed reads of the values of a database row, which PDO hands over as mixed.	68	37	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/SearchCriteria.php	The WHERE clause of a search by criteria, and the search by one column's text, for EntityPDODatabase.	98	51	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/Tables/JuridicalEntitiesTable.php	La tabla de empresas (juridical_entities): su nombre, sus columnas y el SQL que no cambia. Sin lógica.	56	44	PHP	PHP >=8.1	75	sí	no		no	💬
