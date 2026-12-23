@@ -10,13 +10,12 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición europea moderna: un filete con rombos en el friso, y una estrella de cuatro puntas en el emblema. */
 final class Moderna extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $cy = $zona->y + $zona->alto / 2;
         $r = $zona->alto * 0.28;
 
-        return self::linea([[$zona->x, $cy], [$zona->x + $zona->ancho, $cy]], $color, $grosor)
+        return self::horizontal($zona, $cy, $color, $grosor)
             . self::repetir($zona, $zona->alto * 3, static function (float $x, float $ancho) use ($cy, $r, $color, $grosor): string {
                 return self::linea(self::poligono($x + $ancho / 2, $cy, $r, 4, 0), $color, $grosor, true);
             });

@@ -10,9 +10,8 @@ use PortadasSvg\Dibujo\Rectangulo;
 /** Tradición japonesa: círculos enlazados (shippo) en el friso, y un crisantemo sencillo en el emblema. */
 final class Japonesa extends Adorno
 {
-    public function friso(Rectangulo $zona, string $color): string
+    protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $grosor = self::grosor($zona->alto);
         $r = min($zona->alto / 2, $zona->ancho / 2);
         $cy = $zona->y + $zona->alto / 2;
         // Tantos círculos como caben con un solape de la cuarta parte, repartidos de borde a borde.
