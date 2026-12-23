@@ -15,7 +15,8 @@ final class Cart
 {
     use Consulta;
 
-    private const MAX_CANTIDAD = 99;
+    /** Units of one SKU; actualizar() keeps this many when asked for more. */
+    public const MAX_CANTIDAD = 99;
 
     /** Distinct SKU lines; a cart with lots of different products stops growing instead of becoming unusable. */
     public const MAX_LINEAS = 20;

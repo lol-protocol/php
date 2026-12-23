@@ -57,4 +57,29 @@ final class CarritoCompraTest extends PruebaDeCarrito
         [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
         $this->assertStringContainsString('no hay suficiente stock', $body);
     }
+
+    public function testActualizarSaysWhenTheQuantityIsClampedToStock(): void
+    {
+        [$sid, $token] = $this->primeSession();
+        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '1'], $sid, $token);
+        $this->post(self::POS, '/c/2/', ['sku' => 'CAM-AZ-M', 'cantidad' => '999'], $sid, $token);
+
+        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $this->assertStringContainsString('no hay suficiente stock', $body);
+    }
+
+    public function testAskingForMoreThanTheMaximumPerProductSaysSo(): void
+    {
+        [$sid, $token] = $this->primeSession();
+        $this->conCambioEnPos(
+            "UPDATE variantes SET stock = 500 WHERE sku = 'CAM-AZ-M'",
+            "UPDATE variantes SET stock = 30 WHERE sku = 'CAM-AZ-M'",
+            function () use ($sid, $token): void {
+                $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '150'], $sid, $token);
+
+                [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+                $this->assertStringContainsString('el máximo por producto es 99', $body);
+            }
+        );
+    }
 }

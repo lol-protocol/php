@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support\Operacion\Assets;
 
+use App\Support\Nucleo\Carpetas;
+
 /**
  * The hash and version of an asset and the critical CSS of a view.
  *
@@ -22,7 +24,7 @@ trait Versionado
 
     public function getVersionedAssetPath(string $assetPath): string
     {
-        $publicPath = __DIR__ . '/../../public' . $assetPath;
+        $publicPath = Carpetas::publica() . $assetPath;
 
         if (!file_exists($publicPath)) {
             return $assetPath;
@@ -45,7 +47,7 @@ trait Versionado
 
     public function getCriticalCss(string $viewName): string
     {
-        $criticalCssPath = __DIR__ . '/../../public/css/critical-' . $viewName . '.css';
+        $criticalCssPath = Carpetas::publica() . '/css/critical-' . $viewName . '.css';
 
         if (!file_exists($criticalCssPath)) {
             return '';

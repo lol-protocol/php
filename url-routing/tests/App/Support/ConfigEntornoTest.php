@@ -66,4 +66,35 @@ final class ConfigEntornoTest extends PruebaDeConfig
             date_default_timezone_set($antes);
         }
     }
+
+    public function testAnEmptyItemOfAListIsNotAnItem(): void
+    {
+        $this->assertSame(['a', 'b'], Config::lista(' a,, b ,'));
+        $this->assertSame([], Config::lista(''));
+    }
+
+    public function testDotEnvOnlyDropsAPairOfQuotesThatWrapsTheValue(): void
+    {
+        $valores = [
+            'comando' => ['rsync {archivo} "host:/mis copias/"', 'rsync {archivo} "host:/mis copias/"'],
+            'dobles' => ['"con espacios "', 'con espacios '],
+            'simples' => ["'uno'", 'uno'],
+            'suelta' => ["O'Higgins'", "O'Higgins'"],
+        ];
+        $lineas = ['  # comentario con sangría=1', '=sin nombre', 'no es una variable=1'];
+        foreach ($valores as $nombre => [$escrito]) {
+            $clave = $this->uniqueKey("comillas_{$nombre}");
+            $claves[$nombre] = $clave;
+            $lineas[] = "{$clave}={$escrito}";
+        }
+        $archivo = (string)tempnam(sys_get_temp_dir(), 'env');
+        file_put_contents($archivo, implode("\n", $lineas) . "\n");
+        Config::load([], $archivo);
+        unlink($archivo);
+
+        foreach ($valores as $nombre => [, $esperado]) {
+            $this->assertSame($esperado, getenv($claves[$nombre]), $nombre);
+        }
+        $this->assertFalse(getenv('no es una variable'));
+    }
 }

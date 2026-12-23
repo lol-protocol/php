@@ -27,20 +27,29 @@ class Config
                 throw new \RuntimeException('No se pudo leer el archivo de configuración ' . basename($envFile) . ': revisa que sea un archivo y que PHP pueda leerlo.');
             }
             foreach ($lines as $line) {
-                if (strpos($line, '=') === false || strpos($line, '#') === 0) {
+                // A comment, a line without «=» or one whose name is not a variable's («=x») is not a setting.
+                if (preg_match('/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/', $line, $m) !== 1) {
                     continue;
                 }
-                [$key, $value] = explode('=', $line, 2);
-                $key = trim($key);
+                [, $key, $value] = $m;
                 // The real environment wins: .env only fills in what's unset.
                 if (getenv($key) !== false) {
                     continue;
                 }
-                putenv($key . '=' . trim(trim($value), '"\''));
+                putenv($key . '=' . self::sinComillas(trim($value)));
             }
         }
 
         self::fijarZonaHoraria();
+    }
+
+    /**
+     * A value of the .env without the quotes that wrap it. Only a pair that opens and closes it: a command that ends in
+     * a quoted argument (COPIAS_ENVIAR=rsync {archivo} "host:/mis copias/") keeps its last quote.
+     */
+    private static function sinComillas(string $valor): string
+    {
+        return preg_match('/^(["\'])(.*)\1$/', $valor, $m) === 1 ? $m[2] : $valor;
     }
 
     /** The zone every date() and strtotime() of a process uses when none is configured. */
@@ -95,6 +104,16 @@ class Config
         if (is_array($value)) {
             return $value;
         }
-        return array_map('trim', explode(',', (string)$value));
+        return self::lista((string)$value);
+    }
+
+    /**
+     * «a, b ,,c» → ['a', 'b', 'c']: the items of a comma-separated setting or option. An empty one («a,») is not an item.
+     *
+     * @return list<string>
+     */
+    public static function lista(string $texto): array
+    {
+        return array_values(array_filter(array_map('trim', explode(',', $texto)), static fn(string $parte): bool => $parte !== ''));
     }
 }

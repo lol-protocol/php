@@ -112,4 +112,13 @@ class LoggerTest extends TestCase
 
         $this->assertMatchesRegularExpression('/\[WARNING\] Algo raro \| \{"id":7\}$/m', (string)file_get_contents($this->archivo));
     }
+
+    public function testAContextWithABadByteIsStillWritten(): void
+    {
+        $logger = $this->nuevo(null);
+        $logger->warning('Aviso', ['nombre' => "a\xFFb", 'id' => 7]);
+        $logger->flush();
+
+        $this->assertStringContainsString('"id":7', (string)file_get_contents($this->archivo));
+    }
 }

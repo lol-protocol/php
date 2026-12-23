@@ -28,13 +28,20 @@ trait Archivo
         }
         // Written aside and renamed, so a request that reads at the same time never sees half a file.
         $temporal = @tempnam($this->dir, 'tmp');
-        if ($temporal === false || @file_put_contents($temporal, json_encode($estado)) === false) {
+        if ($temporal === false) {
             return $this->fallo('no se pudo escribir el archivo de estado');
         }
-
-        if (!@rename($temporal, $this->ruta($archivo))) {
+        $fallo = match (true) {
+            @file_put_contents($temporal, json_encode($estado)) === false => 'no se pudo escribir el archivo de estado',
+            !@rename($temporal, $this->ruta($archivo)) => 'no se pudo reemplazar el archivo de estado',
+            default => null,
+        };
+        if ($fallo !== null) {
+            // fallo() first: it reports PHP's last message, and unlink() could leave its own.
+            $this->fallo($fallo);
             @unlink($temporal);
-            return $this->fallo('no se pudo reemplazar el archivo de estado');
+
+            return false;
         }
 
         return true;

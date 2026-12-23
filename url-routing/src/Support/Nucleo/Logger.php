@@ -51,7 +51,7 @@ class Logger
         }
 
         $timestamp = Tiempo::marca();
-        $contextStr = !empty($context) ? ' | ' . json_encode($context) : '';
+        $contextStr = !empty($context) ? ' | ' . json_encode($context, JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR) : '';
         $logMessage = "[{$timestamp}] [{$level}] {$message}{$contextStr}\n";
 
         $this->batch[] = $logMessage;
