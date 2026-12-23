@@ -6,6 +6,7 @@ namespace App\Controllers\Concerns;
 
 use App\Support\Web\ErrorPage;
 use App\Support\Web\Flash;
+use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Textos;
 
 /** What a request carries: ids, POST fields, the HTTP method, flash messages (the forms are ConFormulario's). */
@@ -18,6 +19,22 @@ trait ConPeticion
             return null;
         }
         return (string)$id;
+    }
+
+    /**
+     * The first segment after the letter of a reserved URL (/r/{id}/, /e/{token}/...), '' when there is none.
+     *
+     * @param array<string, mixed> $params
+     */
+    protected static function primerSegmento(array $params): string
+    {
+        return (string)($params['ruta'][0] ?? '');
+    }
+
+    /** The type an id belongs to by its shape (persona, suceso...), null when no type has it. It does not say that it exists. */
+    protected static function tipoDeId(string $id): ?string
+    {
+        return ServiceLocator::getInstance()->getRouter()->typeForId($id);
     }
 
     /** A POST field as a string; '' (or $default) when missing or sent as an array ("sku[]=x"). */
