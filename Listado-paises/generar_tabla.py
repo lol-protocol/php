@@ -15,13 +15,14 @@ de internet (TOPE_IO_INTERNET).
 """
 import sys
 
+from listado.comun import texto_csv
 from listado.rutas import RUTAS
 from listado.sugerencias.desvios import desvios_por_pais
 from listado.sugerencias.informe import sugerencias_md
 from listado.tablas import exportes
 from listado.tablas.columnas import COLUMNAS_FINAL, COLUMNAS_NIVELES, COLUMNAS_PAISES, COLUMNAS_POS
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS, escenarios_md
-from listado.tablas.formato import comprobar_o_escribir, texto_csv
+from listado.tablas.formato import comprobar_o_escribir
 from listado.tablas.lectura import anios_tipicos, leer, leer_banda
 from listado.tablas.registros import (fila_genealogia, fila_pos, fila_priorizacion, paises_con_indices,
                                       registro_de_la_vista)

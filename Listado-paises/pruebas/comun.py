@@ -3,6 +3,7 @@ import unittest
 
 from listado import comun
 from listado.preparacion.valores_por_anio import en_anio, poner_dato
+from pruebas.ayudas import rutas_temporales
 
 
 class AyudantesComunes(unittest.TestCase):
@@ -29,3 +30,12 @@ class AyudantesComunes(unittest.TestCase):
         self.assertEqual((fila["idh"], faltan, len(detalle)), ("", ["AA"], 1))
         self.assertEqual(en_anio({2020: 1.0}, 2020), (2020, 1.0))
         self.assertIsNone(en_anio({2020: 1.0}, 2021))
+
+    def test_una_fila_con_columnas_de_mas_no_trunca_el_archivo(self):
+        ruta = rutas_temporales(self).paises
+        comun.escribir_dicts(ruta, ["a"], [{"a": "1"}, {"a": "2"}])
+        antes = ruta.read_bytes()
+        with self.assertRaises(ValueError):
+            comun.escribir_dicts(ruta, ["a"], [{"a": "1"}, {"a": "2", None: ["sobra"]}])
+        self.assertEqual(antes, b"a\r\n1\r\n2\r\n")
+        self.assertEqual(ruta.read_bytes(), antes)
