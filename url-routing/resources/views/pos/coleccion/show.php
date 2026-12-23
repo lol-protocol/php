@@ -5,8 +5,6 @@
     Del <?= esc(fecha($coleccion['inicio'])) ?> al <?= esc(fecha($coleccion['fin'])) ?>
 <?php endif; ?>
 </p>
-<?php if ($coleccion['descripcion'] !== null): ?>
-<p><?= esc($coleccion['descripcion']) ?></p>
-<?php endif; ?>
+<?= parrafo($coleccion['descripcion']) ?>
 <?php $lista = $productos; include __DIR__ . '/../_partials/productos.php'; ?>
 <?php $content = ob_get_clean(); $title = $coleccion['nombre']; include __DIR__ . '/../_layout.php';

@@ -1,8 +1,7 @@
 <?php ob_start(); ?>
 <h1>Envío</h1>
 <?php $paso = 1; include __DIR__ . '/_pasos.php'; ?>
-<form action="/p/1/" method="post">
-    <?= campo_csrf() ?>
+<?= abrir_formulario('/p/1/') ?>
     <p><label for="direccion">¿A dónde enviamos tu compra?</label><br>
         <textarea id="direccion" name="direccion" rows="4" cols="50" minlength="10" maxlength="500" required
             placeholder="Calle y número, colonia, ciudad, código postal, país"><?= esc($direccion) ?></textarea></p>

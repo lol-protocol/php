@@ -33,7 +33,7 @@ class PrivacidadSinAtajosTest extends TestCase
         'src/Repositories/Genealogy/Supresion/Requisitos.php' => [1, 'asks whether the persona exists before the owner\'s tool erases or corrects her or makes her a delivery (bin/persona.php): it only answers yes or no and never serves a page'],
         'src/Repositories/Genealogy/Exclusion/Consultas.php' => [1, 'personaExiste() only decides whether the public exclusion form writes a request: the form answers the same whether she exists or not, so it never reaches a page'],
         'src/Repositories/Genealogy/FusionGrupoRepository.php' => [1, 'the owner\'s grupo merge tool (bin/fusionar.php grupo): it counts personas to say what would move and never serves a page'],
-        'src/Repositories/Genealogy/FusionRepository.php' => [6, 'the owner\'s merge tool (bin/fusionar.php): it never serves a page'],
+        'src/Repositories/Genealogy/FusionRepository.php' => [1, 'the owner\'s merge tool (bin/fusionar.php): it never serves a page'],
         'src/Repositories/Genealogy/Fusion/Validacion.php' => [1, 'the owner\'s merge tool (bin/fusionar.php): it never serves a page'],
     ];
 

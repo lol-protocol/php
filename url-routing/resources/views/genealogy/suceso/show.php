@@ -3,9 +3,7 @@
 <p class="sub"><?= esc(fecha($suceso['fecha'])) ?>
 <?= $suceso['lugar_ruta'] !== null ? ' · ' . ancla_lugar($suceso['lugar_ruta'], $suceso['lugar_nombre']) : '' ?>
 </p>
-<?php if ($suceso['descripcion'] !== null): ?>
-<p><?= esc($suceso['descripcion']) ?></p>
-<?php endif; ?>
+<?= parrafo($suceso['descripcion']) ?>
 
 <h2>Participantes</h2>
 <?php if ($participantes === []): ?>

@@ -9,8 +9,7 @@ include __DIR__ . '/../_partials/exclusion-etiquetas.php';
     directo si falleció, o su apoderado. <strong>Enviarla no oculta nada por sí sola:</strong> una persona la revisa y,
     solo si la verifica, la persona deja de mostrarse.</p>
 <p class="meta">No pedimos tu nombre ni un contacto, y tampoco guardamos nada sobre ti. Por eso no habrá una respuesta por este medio.</p>
-<form action="<?= esc('/q/' . $id . '/') ?>" method="post">
-    <?= campo_csrf() ?>
+<?= abrir_formulario('/q/' . $id . '/') ?>
     <?= campo_opciones('solicitante', 'Quién pide', $solicitantes, $valores, $errores) ?>
     <?= campo_opciones('motivo', 'Motivo', $etiquetas['motivos'], $valores, $errores) ?>
     <?= campo_trampa('No llenes este campo') ?>

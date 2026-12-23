@@ -20,8 +20,7 @@ puedes corregirlo cuando las fechas no lo dicen.</p>
         Su ficha completa.
     <?php endif; ?></dd>
 </dl>
-<form action="<?= esc(accion('persona', $persona['id'], 5)) ?>" method="post">
-    <?= campo_csrf() ?>
+<?= abrir_formulario(accion('persona', $persona['id'], 5)) ?>
     <fieldset>
         <legend>¿Vive esta persona?</legend>
         <p><label><input type="radio" name="viva" value="si"<?= $seleccion === 'si' ? ' checked' : '' ?>>

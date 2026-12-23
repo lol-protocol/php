@@ -40,8 +40,8 @@ trait Consultas
     /** How many pedidos on this page are waiting for a decision: a page with many is not asked about again (see RetiroController). */
     public function pendientesDe(string $tipo, int $id): int
     {
-        return (int)$this->db->fetchValue(
-            "SELECT COUNT(*) FROM pedidos_retiro WHERE tipo = ? AND recurso_id = ? AND estado = 'pendiente'",
+        return $this->contar(
+            "FROM pedidos_retiro WHERE tipo = ? AND recurso_id = ? AND estado = 'pendiente'",
             [$tipo, $id]
         );
     }
