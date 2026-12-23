@@ -271,3 +271,9 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 👥 `GrupoController::pagina()`: las tres páginas de un grupo, con su salto si se fusionó en otro.
 - ➖ Los `INSERT` de los historiales no se juntan: `ExclusionRepositoryTest` lee ese código para comprobar que un evento escrito no se toca.
 - 🧪 Sin pruebas nuevas ni cambios de comportamiento: las 1679 pasan en SQLite y PostgreSQL.
+
+## 🏷️ Nombres en español en `Support/Web/` (ronda 16)
+- ♻️ `HostParser`: `parse()` → `analizar()` (y sus claves `host_without_port`/`parts` → `host_sin_puerto`/`partes`), `matchesDomain()` → `dominioQueCoincide()` y `getLocale()` → `idiomaDe()`; las variables internas también.
+- ♻️ `ErrorPage`: `page()` → `pagina()`, `body()` → `cuerpo()` y `NOT_FOUND` → `NO_ENCONTRADA`; `Flash::set()` → `guardar()` y `UrlHelper::escape()` → `escapar()`.
+- ➖ No se renombran `ServiceLocator::getLocale()` ni la función `get_locale()` (otra clase y otro nombre), ni `UrlHelper::esc()`, que repite el de la función `esc()` de las vistas.
+- 🧪 Mismas pruebas antes y después; PHPStan sin errores. Los llamadores (código, vistas, pruebas y documentos) cambian con el nombre.

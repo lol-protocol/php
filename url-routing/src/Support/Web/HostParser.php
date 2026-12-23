@@ -36,21 +36,21 @@ class HostParser
     private const DOMINIOS_POS_POR_OMISION = ['contrastocolor.local', 'contrastocolor.test', 'contrastocolor.app'];
 
     /**
-     * @return array{host_without_port: string, parts: list<string>}
+     * @return array{host_sin_puerto: string, partes: list<string>}
      */
-    public static function parse(string $host): array
+    public static function analizar(string $host): array
     {
         // A host name has no case and may end in the dot of a fully qualified name ("POS.Example.com." is
         // "pos.example.com"), so the site and the language of a request do not depend on how its client wrote it.
         $host = strtolower(trim($host));
         // An IPv6 literal ("[::1]:8080") has colons of its own: the port is what follows its closing bracket.
-        $closing = str_starts_with($host, '[') ? strpos($host, ']') : false;
-        $hostWithoutPort = rtrim($closing !== false ? substr($host, 0, $closing + 1) : explode(':', $host)[0], '.');
-        $parts = explode('.', $hostWithoutPort);
+        $corchete = str_starts_with($host, '[') ? strpos($host, ']') : false;
+        $hostSinPuerto = rtrim($corchete !== false ? substr($host, 0, $corchete + 1) : explode(':', $host)[0], '.');
+        $partes = explode('.', $hostSinPuerto);
 
         return [
-            'host_without_port' => $hostWithoutPort,
-            'parts' => $parts,
+            'host_sin_puerto' => $hostSinPuerto,
+            'partes' => $partes,
         ];
     }
 
@@ -62,21 +62,21 @@ class HostParser
     {
         $dominios = Config::lista((string)Config::get('POS_DOMAINS', '')) ?: self::DOMINIOS_POS_POR_OMISION;
 
-        return self::matchesDomain($host, $dominios) !== null ? 'pos' : 'genealogy';
+        return self::dominioQueCoincide($host, $dominios) !== null ? 'pos' : 'genealogy';
     }
 
     /**
-     * @param list<string> $domains
+     * @param list<string> $dominios
      */
-    public static function matchesDomain(string $host, array $domains): string|null
+    public static function dominioQueCoincide(string $host, array $dominios): string|null
     {
-        $parsed = self::parse($host);
-        $hostWithoutPort = $parsed['host_without_port'];
+        $analizado = self::analizar($host);
+        $hostSinPuerto = $analizado['host_sin_puerto'];
 
-        foreach ($domains as $domain) {
-            $lower = strtolower($domain);
-            if ($hostWithoutPort === $lower || str_ends_with($hostWithoutPort, '.' . $lower)) {
-                return $domain;
+        foreach ($dominios as $dominio) {
+            $minusculas = strtolower($dominio);
+            if ($hostSinPuerto === $minusculas || str_ends_with($hostSinPuerto, '.' . $minusculas)) {
+                return $dominio;
             }
         }
 

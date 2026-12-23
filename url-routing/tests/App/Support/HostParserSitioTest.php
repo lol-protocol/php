@@ -29,16 +29,16 @@ class HostParserSitioTest extends PruebaDeHostParser
 
     public function testElHostNoDistingueMayusculasNiElPuntoFinal(): void
     {
-        $this->assertSame('pos.example.com', HostParser::parse('POS.Example.COM')['host_without_port']);
-        $this->assertSame('pos.example.com', HostParser::parse('pos.example.com.')['host_without_port'], 'FQDN');
-        $this->assertSame('pos.example.com', HostParser::parse(' pos.example.com:8080 ')['host_without_port']);
-        $this->assertSame(['pos', 'example', 'com'], HostParser::parse('POS.example.com.:443')['parts']);
+        $this->assertSame('pos.example.com', HostParser::analizar('POS.Example.COM')['host_sin_puerto']);
+        $this->assertSame('pos.example.com', HostParser::analizar('pos.example.com.')['host_sin_puerto'], 'FQDN');
+        $this->assertSame('pos.example.com', HostParser::analizar(' pos.example.com:8080 ')['host_sin_puerto']);
+        $this->assertSame(['pos', 'example', 'com'], HostParser::analizar('POS.example.com.:443')['partes']);
     }
 
     public function testUnaDireccionIPv6SeCortaEnElCorcheteNoEnLosDosPuntos(): void
     {
-        $this->assertSame('[::1]', HostParser::parse('[::1]:8080')['host_without_port']);
-        $this->assertSame('[2001:db8::1]', HostParser::parse('[2001:DB8::1]')['host_without_port']);
+        $this->assertSame('[::1]', HostParser::analizar('[::1]:8080')['host_sin_puerto']);
+        $this->assertSame('[2001:db8::1]', HostParser::analizar('[2001:DB8::1]')['host_sin_puerto']);
     }
 
     public function testElSitioYElIdiomaNoDependenDeComoEscribeElHostElCliente(): void
@@ -46,8 +46,8 @@ class HostParserSitioTest extends PruebaDeHostParser
         $this->assertSame('pos', HostParser::sitio('CONTRASTOCOLOR.APP'));
         $this->assertSame('pos', HostParser::sitio('contrastocolor.app.'), 'a fully qualified host name');
         $this->assertSame('genealogy', HostParser::sitio('[::1]:8080'));
-        $this->assertSame('eng', HostParser::getLocale('ENG.example.com.', ['spa', 'eng']));
-        $this->assertSame('spa', HostParser::getLocale('example.com.', ['spa', 'eng']), 'the bare domain with a trailing dot');
+        $this->assertSame('eng', HostParser::idiomaDe('ENG.example.com.', ['spa', 'eng']));
+        $this->assertSame('spa', HostParser::idiomaDe('example.com.', ['spa', 'eng']), 'the bare domain with a trailing dot');
     }
 
     public function testUnaComaDeMasEnPosDomainsNoAgregaUnDominioVacio(): void

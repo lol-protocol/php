@@ -38,5 +38,5 @@ function view(string $name, array $data = []): string
 /** La página 500 con su código de estado: lo que devuelve view() cuando no puede dibujar. */
 function vista_con_error500(): string
 {
-    return ErrorPage::page(500, Textos::t('error.500'));
+    return ErrorPage::pagina(500, Textos::t('error.500'));
 }

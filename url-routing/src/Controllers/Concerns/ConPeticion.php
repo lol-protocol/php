@@ -47,7 +47,7 @@ trait ConPeticion
     /** A one-shot message shown on the next page the user lands on (e.g. after a redirect). */
     protected function flash(string $mensaje): void
     {
-        (new Flash())->set($mensaje);
+        (new Flash())->guardar($mensaje);
     }
 
     /** Whether this request is a POST (a form being sent, not a page being asked for). */
@@ -70,6 +70,6 @@ trait ConPeticion
         }
 
         header('Allow: ' . implode(', ', $permitidos));
-        return ErrorPage::page(405, Textos::t('error.405'));
+        return ErrorPage::pagina(405, Textos::t('error.405'));
     }
 }
