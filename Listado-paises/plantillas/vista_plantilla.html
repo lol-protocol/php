@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
-<!-- Plantilla de vista.html: generar_tabla.py reemplaza los datos (/*DATOS*/ y /*MAPA*/). -->
+<!-- Plantilla de vista.html: generar_tabla.py reemplaza las marcas /*…*/. -->
 <style>
 /*ARCHIVO estilos.css*/
 </style>
@@ -19,7 +19,7 @@
     <div class="resumen" id="resumen"></div>
   </header>
 
-  <figure class="mapa" style="margin:0">
+  <figure class="mapa">
     <svg id="svg" viewBox="0 -245 1000 440" role="img" aria-label="Mapa de prioridad por país">
       <defs>
         <pattern id="rayas" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -38,7 +38,7 @@
     <input type="search" id="buscar" placeholder="Buscar país, lengua o comentario" aria-label="Buscar">
     <select id="region" aria-label="Región"><option value="">Todas las regiones</option></select>
     <label><input type="checkbox" id="ver-excluidos" checked> Mostrar excluidos</label>
-    <label title="Países cuyo índice se aparta de lo que predicen sus datos (sugerencias_indices.md)"><input type="checkbox" id="solo-desvios"> Solo ≠ datos</label>
+    <label title="Países cuyo índice se aparta de lo que predicen sus datos (informes/sugerencias_indices.md)"><input type="checkbox" id="solo-desvios"> Solo ≠ datos</label>
     <select id="escenario" aria-label="Escenario de ranking"></select>
     <span class="cuenta" id="cuenta"></span>
   </div>

@@ -17,8 +17,9 @@ Uso (desde esta carpeta; las rutas apuntan a copias locales de las fuentes, ver 
 Escribe:
     poblacion_larga.csv  serie larga de población por país (codigo, anio, poblacion)
     natalidad.csv        natalidad por país desde 1800 (codigo, anio, tasa_por_mil)
+    ajuste_america.csv   factor de Denevan de cada país de América (codigo, hasta, factor)
     datos_detalle.csv    año y fuente de cada dato de paises.csv (codigo, columna, anio, fuente)
-    paises.csv           población 2024, IDH 2023, PIB per cápita nominal y PPA de 2023,
+    paises.csv           población 2024, IDH 2023, PIB per cápita nominal (2024) y PPA (2023),
                          alfabetización de adultos, usuarios de internet, emigrantes,
                          libertad (Freedom House), democracia (EIU) y corrupción (CPI)
 
