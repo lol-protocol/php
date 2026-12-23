@@ -56,7 +56,7 @@ final class Gutenberg
         if ($conTexto === []) {
             $avisos[] = 'el archivo no tiene texto que leer.';
         } elseif (count($conTexto) === 1 && $conTexto[0]['titulo'] === '') {
-            $avisos[] = 'no encontré capítulos: el libro queda sin ellos (los pasajes irán a «Inicio»).';
+            $avisos[] = 'no encontré capítulos: el libro queda sin ellos (todo se citará como «Inicio», en el idioma del libro).';
         }
 
         $salida = [];
