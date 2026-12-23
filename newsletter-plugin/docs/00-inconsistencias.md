@@ -68,7 +68,8 @@ Registro de contradicciones encontradas durante el diseño, con la resolución p
 | 62 | Estimación de LOC y Gantt de implementación | Se recalcularon con el alcance actual: Conce 1.770–2.460 y POS 1.150–1.600 (docs/02, §5); producción de Conce a mediados de agosto de 2027 (docs/gantt/conce-implementacion.md). Siguen siendo cifras orientativas. | Decidido (16-dic-2026) |
 | 63 | Empezar el código sin cumplir la fila 47 | Excepción solo para cálculos puros: sin base de datos, sin correo y sin datos de personas (docs/05, decisión 55). | Decidido (23-dic-2026) |
 | 64 | Perfil de quien nunca inició sesión | Latente (docs/01, §2.1). | Decidido (23-dic-2026) |
+| 65 | Inicio y hora de la ventana en Conce sin definir | Cuenta desde el último envío o el alta, y vence a las 09:00 de la persona (docs/01, §7). | Propuesta (23-dic-2026) |
 
 ## Notas
-- Quedan abiertas: la 5 (falta su base legal), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 54 (idioma, se decide al implementar), la 21 (falta el nombre del proveedor de correo y el país de sus servidores), la 31 (falta el país del VPS del host) y la 61 (falta confirmar el respaldo del VPS del host).
+- Quedan abiertas: la 5 (falta su base legal), la 8 y la 15 (las valida Conce con el contrato), la 16 (cotejar con el texto oficial), la 54 (idioma, se decide al implementar), la 21 (falta el nombre del proveedor de correo y el país de sus servidores), la 31 (falta el país del VPS del host), la 61 (falta confirmar el respaldo del VPS del host) y la 65 (inicio y hora de la ventana en Conce).
 - Un supuesto no validado no es una decisión. Ver docs/05-riesgos-y-pendientes.md.
