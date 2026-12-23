@@ -14,10 +14,10 @@
     function serieDeLondres() {
       if (londres === null) {
         londres = {};
-        var t = tablas.londres_muertes;
-        var c = T.columnasDe(t);
-        t.filas.forEach(function (f) {
-          londres[Number(f[c.anio])] = [Number(f[c.muertes_totales]), Number(f[c.muertes_viruela])];
+        var tabla = tablas.londres_muertes;
+        var columnas = T.columnasDe(tabla);
+        tabla.filas.forEach(function (fila) {
+          londres[Number(fila[columnas.anio])] = [Number(fila[columnas.muertes_totales]), Number(fila[columnas.muertes_viruela])];
         });
       }
       return londres;
@@ -41,10 +41,10 @@
 
     function serieDeInglaterra() {
       if (inglaterra === null) {
-        var t = tablas.inglaterra_tasas;
-        var c = T.columnasDe(t);
-        inglaterra = t.filas.map(function (f) {
-          return [Number(f[c.anio]), Number(f[c.natalidad]), Number(f[c.mortalidad])];
+        var tabla = tablas.inglaterra_tasas;
+        var columnas = T.columnasDe(tabla);
+        inglaterra = tabla.filas.map(function (fila) {
+          return [Number(fila[columnas.anio]), Number(fila[columnas.natalidad]), Number(fila[columnas.mortalidad])];
         });
       }
       return inglaterra;

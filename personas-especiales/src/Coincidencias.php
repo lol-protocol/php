@@ -19,16 +19,6 @@ final class Coincidencias
 {
     public const MINIMO = 3;
 
-    /** Tildes, diéresis y eñes del español y de lenguas cercanas, a su letra base. */
-    private const LETRAS = [
-        'á' => 'a', 'à' => 'a', 'â' => 'a', 'ä' => 'a', 'ã' => 'a', 'å' => 'a',
-        'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e',
-        'í' => 'i', 'ì' => 'i', 'î' => 'i', 'ï' => 'i',
-        'ó' => 'o', 'ò' => 'o', 'ô' => 'o', 'ö' => 'o', 'õ' => 'o',
-        'ú' => 'u', 'ù' => 'u', 'û' => 'u', 'ü' => 'u',
-        'ñ' => 'n', 'ç' => 'c', 'ß' => 'ss',
-    ];
-
     /** Las formas del apóstrofo: ', ’, ‘, `, ´, ʼ (modificador) y ʻ (okina). */
     private const APOSTROFOS = ["'", "\u{2019}", "\u{2018}", '`', "\u{B4}", "\u{2BC}", "\u{2BB}"];
 
@@ -36,7 +26,7 @@ final class Coincidencias
     public static function normalizar(string $apellido): string
     {
         $texto = mb_strtolower(trim($apellido), 'UTF-8');
-        $texto = strtr($texto, self::LETRAS);
+        $texto = str_replace('ß', 'ss', LetrasLatinas::sinMarcas($texto));
         // Una tilde descompuesta («e» + U+0301, como la dan algunos teclados y sistemas) se quita igual que
         // la precompuesta («é»). Solo detrás de una letra latina: en otros alfabetos las marcas son parte de
         // la palabra, y quitarlas juntaría apellidos distintos.

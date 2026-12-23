@@ -15,9 +15,9 @@
 
   // {nombre de columna: posición} de una tabla {columnas, filas}.
   function columnasDe(tabla) {
-    var c = {};
-    tabla.columnas.forEach(function (n, i) { c[n] = i; });
-    return c;
+    var indices = {};
+    tabla.columnas.forEach(function (nombre, i) { indices[nombre] = i; });
+    return indices;
   }
 
   // El número de un campo, o null si está vacío.
