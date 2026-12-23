@@ -12,34 +12,20 @@ final class Medieval extends Adorno
 {
     protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $cy = $zona->y + $zona->alto / 2;
+        $cy = $zona->centroY();
         $amplitud = $zona->alto / 2 - $grosor;
 
         // Dos ondas en oposición de fase que se cruzan, como una trenza.
-        return self::repetir($zona, $zona->alto * 2, function (float $x, float $ancho) use ($cy, $amplitud, $color, $grosor): string {
-            $onda = static function (float $signo) use ($x, $ancho, $cy, $amplitud): array {
-                $puntos = [];
-                for ($i = 0; $i <= self::SEGMENTOS; $i++) {
-                    $t = $i / self::SEGMENTOS;
-                    $puntos[] = [$x + $ancho * $t, $cy + $signo * $amplitud * sin(2 * M_PI * $t)];
-                }
-
-                return $puntos;
-            };
-
-            return self::linea($onda(1.0), $color, $grosor) . self::linea($onda(-1.0), $color, $grosor);
-        });
+        return self::repetir($zona, $zona->alto * 2, static fn (float $x, float $ancho): string => self::linea(self::onda($x, $ancho, $cy, $amplitud), $color, $grosor)
+            . self::linea(self::onda($x, $ancho, $cy, -$amplitud), $color, $grosor));
     }
 
     public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string
     {
         $grosor = self::trazoDe($radio, $trazo);
         $lobulo = ($radio - $grosor / 2) / 2; // cada lóbulo mide la mitad del radio, con su trazo dentro
-        $svg = '';
-        foreach ([0, 90, 180, 270] as $angulo) {
-            $svg .= self::circulo($cx + $lobulo * cos(deg2rad($angulo)), $cy + $lobulo * sin(deg2rad($angulo)), $lobulo, $color, $grosor);
-        }
 
-        return $svg . self::circulo($cx, $cy, $lobulo * 0.25, $color, $grosor, true);
+        return self::alrededor(4, static fn (float $grados): string => self::circulo(...[...self::puntoEn($cx, $cy, $lobulo, $grados), $lobulo, $color, $grosor]))
+            . self::circulo($cx, $cy, $lobulo * 0.25, $color, $grosor, true);
     }
 }

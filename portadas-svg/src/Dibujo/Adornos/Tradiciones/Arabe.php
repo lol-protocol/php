@@ -12,24 +12,19 @@ final class Arabe extends Adorno
 {
     protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $cy = $zona->y + $zona->alto / 2;
+        $cy = $zona->centroY();
         $r = $zona->alto / 2;
 
         // Estrellas unidas por rombos pequeños, entre dos filetes.
         $svg = self::horizontal($zona, $zona->y, $color, $grosor)
-            . self::horizontal($zona, $zona->y + $zona->alto, $color, $grosor);
+            . self::horizontal($zona, $zona->abajo(), $color, $grosor);
 
-        $fin = $zona->x + $zona->ancho;
-
-        return $svg . self::repetir($zona, $r * 3, function (float $x, float $ancho) use ($r, $cy, $fin, $color, $grosor): string {
+        return $svg . self::repetir($zona, $r * 3, static function (float $x, float $ancho) use ($r, $cy, $color, $grosor): string {
             $cx = $x + $ancho / 2;
-            $estrella = self::linea(self::poligono($cx, $cy, $r * 0.85, 4, 0), $color, $grosor, true)
-                . self::linea(self::poligono($cx, $cy, $r * 0.85, 4, 45), $color, $grosor, true);
-            // El rombo que une cada estrella con la siguiente no se pone en el borde de la zona.
-            $union = $x + $ancho < $fin - 1e-6 ? self::linea(self::poligono($x + $ancho, $cy, $r * 0.3, 4, 0), $color, $grosor, true) : '';
 
-            return $estrella . $union;
-        });
+            return self::linea(self::poligono($cx, $cy, $r * 0.85, 4, 0), $color, $grosor, true)
+                . self::linea(self::poligono($cx, $cy, $r * 0.85, 4, 45), $color, $grosor, true);
+        }, static fn (float $x): string => self::linea(self::poligono($x, $cy, $r * 0.3, 4, 0), $color, $grosor, true));
     }
 
     public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string

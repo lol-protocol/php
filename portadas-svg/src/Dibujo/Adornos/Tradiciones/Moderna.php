@@ -12,7 +12,7 @@ final class Moderna extends Adorno
 {
     protected function trazarFriso(Rectangulo $zona, string $color, float $grosor): string
     {
-        $cy = $zona->y + $zona->alto / 2;
+        $cy = $zona->centroY();
         $r = $zona->alto * 0.28;
 
         return self::horizontal($zona, $cy, $color, $grosor)
@@ -24,13 +24,7 @@ final class Moderna extends Adorno
     public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string
     {
         [$grosor, $r] = self::trazoYRadio($radio, $trazo);
-        $puntas = [];
-        for ($i = 0; $i < 8; $i++) {
-            $angulo = deg2rad(45 * $i - 90);
-            $largo = $i % 2 === 0 ? $r : $r * 0.22;
-            $puntas[] = [$cx + $largo * cos($angulo), $cy + $largo * sin($angulo)];
-        }
 
-        return self::linea($puntas, $color, $grosor, true) . self::circulo($cx, $cy, $r * 0.55, $color, $grosor);
+        return self::linea(self::estrella($cx, $cy, $r, $r * 0.22, 4, -90), $color, $grosor, true) . self::circulo($cx, $cy, $r * 0.55, $color, $grosor);
     }
 }
