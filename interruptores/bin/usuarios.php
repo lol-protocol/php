@@ -13,14 +13,14 @@ declare(strict_types=1);
 //   printf '%s' "$CLAVE" | php bin/usuarios.php crear ana editor
 // Nunca se imprime una clave ni un hash.
 
-require_once __DIR__ . '/../src/todo.php';
+require_once __DIR__ . '/../src/cargar-todo.php';
 
 use LolProtocol\Interruptores\Archivos;
 use LolProtocol\Interruptores\Consola;
 use LolProtocol\Interruptores\Usuarios;
 
 $ruta = Archivos::carpetaVar() . '/usuarios.json';
-$u = new Usuarios($ruta);
+$usuarios = new Usuarios($ruta);
 
 function uso(): never
 {
@@ -49,7 +49,7 @@ $args = array_slice($argv, 2);
 try {
     switch ($orden) {
         case 'listar':
-            $lista = $u->listar();
+            $lista = $usuarios->listar();
             if ($lista === []) {
                 echo "No hay usuarios. Crea uno con: php bin/usuarios.php crear <nombre> editor\n";
                 break;
@@ -63,7 +63,7 @@ try {
             if (count($args) !== 2) {
                 uso();
             }
-            $u->crear($args[0], $args[1], leerClave('Clave nueva: '));
+            $usuarios->crear($args[0], $args[1], leerClave('Clave nueva: '));
             echo "Creado «{$args[0]}» ({$args[1]}).\n";
             break;
 
@@ -71,7 +71,7 @@ try {
             if (count($args) !== 2) {
                 uso();
             }
-            $u->cambiarRol($args[0], $args[1]);
+            $usuarios->cambiarRol($args[0], $args[1]);
             echo "«{$args[0]}» ahora es {$args[1]}.\n";
             break;
 
@@ -79,7 +79,7 @@ try {
             if (count($args) !== 1) {
                 uso();
             }
-            $u->cambiarClave($args[0], leerClave('Clave nueva: '));
+            $usuarios->cambiarClave($args[0], leerClave('Clave nueva: '));
             echo "Clave cambiada para «{$args[0]}».\n";
             break;
 
@@ -87,7 +87,7 @@ try {
             if (count($args) !== 1) {
                 uso();
             }
-            $u->borrar($args[0]);
+            $usuarios->borrar($args[0]);
             echo "Borrado «{$args[0]}».\n";
             break;
 

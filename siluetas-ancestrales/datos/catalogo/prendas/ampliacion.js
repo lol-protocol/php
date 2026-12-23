@@ -1,9 +1,8 @@
 // Prendas de la ampliación: Asia central y el Himalaya, Europa regional, el mundo antiguo, África, la India y el
 // sudeste asiático, las Américas indígenas y mestizas, y Oceanía. Misma forma que prendas/base.js.
 
-import { P } from '../constructores.js';
+import { P, pat } from '../constructores.js';
 
-const pat = (tipo, escala = 1, rol = 'secundario') => ({ tipo, escala, rol });
 
 export const PRENDAS_AMPLIADAS = [
   // ===== Asia central, Siberia, Cáucaso, Himalaya =====

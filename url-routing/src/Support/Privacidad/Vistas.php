@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Support\Privacidad;
 
-use App\Support\Datos\Identificador;
-
 /**
  * The tables a visitor reads instead of the real ones: personas, sucesos and registros without what is hidden (the
  * last two are in VistasDeSucesos).

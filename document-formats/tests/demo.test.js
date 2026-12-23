@@ -7,7 +7,9 @@ const { parseCSV, paperTypeName, formatMessage, LocalizationManager, FORMAT_CATA
 
 const APP = path.join(__dirname, '..', 'app');
 const page = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
-const script = fs.readFileSync(path.join(APP, 'demo.js'), 'utf8');
+const pageScripts = [...page.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
+const demoScripts = pageScripts.filter(file => file === 'demo.js' || file.startsWith('demo/'));
+const script = demoScripts.map(file => fs.readFileSync(path.join(APP, file), 'utf8')).join('\n');
 const html = `${page}\n${script}`;   // the markup and the script that fills it, read together
 const english = JSON.parse(fs.readFileSync(path.join(APP, 'translations', 'en.json'), 'utf8'));
 const csv = (file) => parseCSV(fs.readFileSync(path.join(__dirname, '..', 'specs', file), 'utf8'));
@@ -15,7 +17,7 @@ const csv = (file) => parseCSV(fs.readFileSync(path.join(__dirname, '..', 'specs
 const lookup = (tree, key) => key.split('.').reduce((node, part) => node?.[part], tree);
 const LANGUAGES = Object.keys(LocalizationManager.LANGUAGE_NAMES);
 
-// These tests read index.html and demo.js as text. They don't replace opening the demo in a browser,
+// These tests read index.html, demo.js and demo/*.js as text. They don't replace opening the demo in a browser,
 // but they stop the easy regressions: a label unplugged from its field, a tab without its
 // panel, a translation key that doesn't exist.
 
@@ -138,10 +140,15 @@ test('Localization.md states the real translation coverage', () => {
     }
 });
 
-test('the page loads the tabs and URL-state scripts it uses, after the library', () => {
-    const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
-    assert.deepEqual(scripts, ['document-formats.js', 'tabs.js', 'url-state.js', 'demo.js']);
-    for (const file of scripts) assert.ok(fs.existsSync(path.join(APP, file)), `${file} is missing`);
+test('the page loads the tabs and URL-state scripts it uses, after the library, and demo.js last', () => {
+    assert.deepEqual(pageScripts.filter(file => !file.startsWith('demo/')), ['document-formats.js', 'tabs.js', 'url-state.js', 'demo.js']);
+    assert.equal(pageScripts.at(-1), 'demo.js');
+    for (const file of pageScripts) assert.ok(fs.existsSync(path.join(APP, file)), `${file} is missing`);
+});
+
+test('the page loads every script of demo/, once', () => {
+    const files = fs.readdirSync(path.join(APP, 'demo')).map(file => `demo/${file}`);
+    assert.deepEqual(demoScripts.filter(file => file !== 'demo.js').sort(), files.sort());
 });
 
 test('every field kept in the URL is a field of the page', () => {
@@ -149,7 +156,7 @@ test('every field kept in the URL is a field of the page', () => {
     const fields = Object.fromEntries([...html.matchAll(/\b(\w+): '([\w-]+-(?:input|filter|search|format|select))'/g)].map(m => [m[1], m[2]]));
     const fromPage = Object.keys(fields);
     const kept = URL_STATE_KEYS.filter(key => !['lang', 'tab', 'desc'].includes(key));   // desc is the reverse-order button
-    assert.deepEqual(fromPage.sort(), [...kept].sort(), 'STATE_FIELDS in demo.js and URL_STATE_KEYS must list the same keys');
+    assert.deepEqual(fromPage.sort(), [...kept].sort(), 'STATE_FIELDS in demo/page-state.js and URL_STATE_KEYS must list the same keys');
     for (const id of Object.values(fields)) assert.match(html, new RegExp(`id="${id}"`), `#${id} is not in the page`);
 });
 

@@ -13,34 +13,34 @@ foreach (['Contexto', 'http', 'acceso', 'acciones', 'vista-estilos', 'vista-entr
 function atender(): void
 {
     cabeceras();
-    $c = new Contexto();
-    if (!$c->usuarios->hay()) {
+    $contexto = new Contexto();
+    if (!$contexto->usuarios->hay()) {
         http_response_code(503);
         echo 'Panel sin usuarios. Crea uno con: php interruptores/bin/usuarios.php crear <nombre> editor';
         return;
     }
     iniciarSesion();
-    sesionVigente($c);
+    sesionVigente($contexto);
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        procesarPost($c, (string) ($_POST['accion'] ?? ''));
+        procesarPost($contexto, (string) ($_POST['accion'] ?? ''));
     }
     $aviso = (string) ($_SESSION['aviso'] ?? '');
     unset($_SESSION['aviso']);
-    empty($_SESSION['usuario']) ? vistaEntrar($aviso) : vistaPagina($c, $aviso);
+    empty($_SESSION['usuario']) ? vistaEntrar($aviso) : vistaPagina($contexto, $aviso);
 }
 
-function procesarPost(Contexto $c, string $accion): never
+function procesarPost(Contexto $contexto, string $accion): never
 {
     if ($accion === 'entrar') {
-        accionEntrar($c);
+        accionEntrar($contexto);
     }
     if ($accion === 'salir') {
-        accionSalir($c);
+        accionSalir($contexto);
     }
     exigirPost(in_array($accion, ['cambiar', 'escena', 'deshacer', 'agendar', 'cancelar_programado'], true));
     match (true) {
-        $accion === 'cambiar' => accionCambiar($c),
-        in_array($accion, ['escena', 'deshacer', 'agendar', 'cancelar_programado'], true) => accionEscenas($c, $accion),
+        $accion === 'cambiar' => accionCambiar($contexto),
+        in_array($accion, ['escena', 'deshacer', 'agendar', 'cancelar_programado'], true) => accionEscenas($contexto, $accion),
         default => volver('Acción desconocida.'),
     };
 }

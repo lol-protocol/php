@@ -13,7 +13,7 @@ export function armarVestuario(opc, atuendo, azar, anio) {
   const pal = opc.paleta ?? paletaAtuendo.colores;
   const nombresPaleta = opc.paleta ? null : paletaAtuendo.nombres;
   const paletaIds = paletaAtuendo.ids;
-  if (!opc.paleta) avisos.push(...paletaAtuendo.avisos);
+  if (!opc.paleta && !opc.prendas) avisos.push(...paletaAtuendo.avisos);
   const az = azar.hijo('prendas');
   const variacion = opc.variacion ?? 0.5;
   // `vestir`: prendas elegidas una por una (lista de ids o { ranura: id }); los colores salen del catálogo de cada prenda.

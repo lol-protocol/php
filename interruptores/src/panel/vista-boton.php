@@ -11,17 +11,17 @@ use LolProtocol\Interruptores\Interruptores;
  *
  * @param array<string, bool> $propios el interruptor propio de cada ref (Interruptores::interruptores())
  */
-function boton(Interruptores $cat, array $propios, string $ref, string $csrf, bool $puedeCambiar): string
+function boton(Interruptores $interruptores, array $propios, string $ref, string $csrf, bool $puedeCambiar): string
 {
     $on = $propios[$ref];
     $motivo = '';
     if (!$puedeCambiar) {
         $motivo = 'Solo lectura: tu rol no cambia interruptores.';
     } elseif (!$on) {
-        $faltan = $cat->faltanParaEncender($ref);
+        $faltan = $interruptores->faltanParaEncender($ref);
         $motivo = $faltan !== [] ? 'Necesita encendido: ' . implode(', ', $faltan) : '';
     } elseif ($on) {
-        $dep = $cat->dependientesActivos($ref);
+        $dep = $interruptores->dependientesActivos($ref);
         $motivo = $dep !== [] ? 'Otras la necesitan: ' . implode(', ', $dep) : '';
     }
 

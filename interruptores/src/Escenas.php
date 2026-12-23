@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores;
 
 require_once __DIR__ . '/Archivos.php';
+require_once __DIR__ . '/Tiempo.php';
 require_once __DIR__ . '/CargadorEscenas.php';
 require_once __DIR__ . '/EscenasUltima.php';
 
@@ -84,7 +85,7 @@ final class Escenas
         if ($antes !== []) {
             // `despues` es lo que la escena dejó: deshacer solo toca lo que sigue así.
             $despues = array_intersect_key($cambios, $antes);
-            $this->guardarUltima(['escena' => $id, 'quien' => $quien, 'ts' => gmdate('Y-m-d\TH:i:s\Z'), 'antes' => $antes, 'despues' => $despues]);
+            $this->guardarUltima(['escena' => $id, 'quien' => $quien, 'ts' => Tiempo::iso(), 'antes' => $antes, 'despues' => $despues]);
         }
         return $antes;
     }

@@ -5,7 +5,7 @@
 import { PRENDAS_BASE } from './base.js';
 import { PRENDAS_AMPLIADAS } from './ampliacion.js';
 import { PRENDAS_SIGLO20 } from './siglo20.js';
-import { PRENDAS_REGIONALES_2 } from './asia-africa-oceania.js';
+import { PRENDAS_ASIA_AFRICA_OCEANIA } from './asia-africa-oceania.js';
 import { PRENDAS_MODA } from './moda.js';
 import { PRENDAS_PUEBLOS } from './pueblos.js';
 
@@ -13,7 +13,7 @@ export const PRENDAS = [
   ...PRENDAS_BASE,
   ...PRENDAS_AMPLIADAS,
   ...PRENDAS_SIGLO20,
-  ...PRENDAS_REGIONALES_2,
+  ...PRENDAS_ASIA_AFRICA_OCEANIA,
   ...PRENDAS_MODA,
   ...PRENDAS_PUEBLOS,
 ];

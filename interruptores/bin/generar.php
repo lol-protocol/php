@@ -6,7 +6,7 @@ declare(strict_types=1);
 //   php bin/generar.php              escribe FUNCIONES.md
 //   php bin/generar.php --comprobar  falla (código 1) si FUNCIONES.md no está al día
 
-require_once __DIR__ . '/../src/todo.php';
+require_once __DIR__ . '/../src/cargar-todo.php';
 
 use LolProtocol\Interruptores\GeneradorFunciones;
 use LolProtocol\Interruptores\Interruptores;

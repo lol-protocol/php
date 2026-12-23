@@ -9,8 +9,6 @@ use App\Support\Datos\Conexion\Lecturas;
 use App\Support\Datos\Conexion\Transacciones;
 use App\Support\Datos\Database\Conexion;
 use App\Support\Datos\Database\FuncionesSqlite;
-use App\Support\Datos\Database\Reintento;
-use App\Support\Datos\Database\Sentencias;
 use App\Support\Datos\Database\Transaccion;
 use App\Support\Nucleo\Carpetas;
 
@@ -25,6 +23,9 @@ use App\Support\Nucleo\Carpetas;
  */
 final class Database
 {
+    /** How many times a repository asks for a new number (siguienteNumero()) when someone else took the one it read. */
+    public const INTENTOS_DE_NUMERO = 5;
+
     use Lecturas;
     use Escrituras;
     use Transacciones;

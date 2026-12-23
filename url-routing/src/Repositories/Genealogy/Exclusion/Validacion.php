@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Repositories\Genealogy\Exclusion;
 
-use App\Support\Nucleo\Tiempo;
-
 /**
  * The checks on what a request brings, and the date it is stamped with.
  *

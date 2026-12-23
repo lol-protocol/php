@@ -14,11 +14,7 @@ final class CargadorEscenas
     public static function cargar(string $ruta, Interruptores $interruptores): array
     {
         $escenas = [];
-        $crudo = @file_get_contents($ruta);
-        if ($crudo === false) {
-            throw new \RuntimeException("No se puede leer las escenas: {$ruta}");
-        }
-        $datos = json_decode($crudo, true, 512, JSON_THROW_ON_ERROR);
+        $datos = Archivos::leerJsonExigido($ruta, 'las escenas');
         if (!is_array($datos) || !isset($datos['escenas']) || !is_array($datos['escenas'])) {
             throw new \RuntimeException('escenas.json no tiene la lista «escenas».');
         }
@@ -26,7 +22,7 @@ final class CargadorEscenas
         $refs = array_flip(array_keys($interruptores->interruptores()));
         foreach ($datos['escenas'] as $e) {
             $id = (string) ($e['id'] ?? '');
-            if (preg_match('/^[a-z0-9-]{2,32}$/', $id) !== 1 || isset($escenas[$id])) {
+            if (preg_match('/^[a-z0-9-]{2,32}\z/', $id) !== 1 || isset($escenas[$id])) {
                 throw new \RuntimeException("Escena sin id válido o repetida: «{$id}».");
             }
             $e['nombre'] = (string) ($e['nombre'] ?? $id);

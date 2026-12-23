@@ -8,7 +8,7 @@ const AnimationTemplate = {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Animación ${id} - ${title}</title>
-    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="../helpers/common.css">
     <link rel="stylesheet" href="animacion-${id}.css">
 </head>
 <body class="fullscreen-container">
@@ -20,7 +20,7 @@ const AnimationTemplate = {
     ${contentHTML}
 
     <button class="control-btn" onclick="toggle.toggle()">Pausar/Reanudar</button>
-    <script src="common.js"></script>
+    <script src="../helpers/common.js"></script>
     <script src="animacion-${id}.js"></script>
 </body>
 </html>`,
@@ -115,12 +115,7 @@ for (let i = 0; i < ${objectCount}; i++) {
 }
 
 const manager = new AnimationManager(objects);
-const toggle = new AnimationToggle();
-const origToggle = toggle.toggle.bind(toggle);
-toggle.toggle = function() {
-    origToggle();
-    this.isAnimating ? manager.resume() : manager.pause();
-};
+const toggle = new ManagerToggle(manager);
 manager.start();`,
 
     // Patrón JS para red radial SVG

@@ -8,7 +8,7 @@ require_once __DIR__ . '/../csv.php';
 /** Product token sent in the User-Agent and matched against robots.txt groups. */
 function robotsToken(): string
 {
-    return strtolower(strtok(USER_AGENT, '/'));
+    return strtolower((string) strtok(USER_AGENT, '/'));
 }
 
 /**

@@ -72,7 +72,7 @@ trait NameAccessors
         $lastNameStr = implode(' ', $this->lastNames);
         $firstNameStr = implode(' ', $this->firstNames);
 
-        if (empty($lastNameStr)) {
+        if ($lastNameStr === '') {
             return $firstNameStr;
         }
 

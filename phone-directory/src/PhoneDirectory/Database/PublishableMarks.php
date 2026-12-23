@@ -4,9 +4,6 @@ namespace PhoneDirectory\Database;
 
 /**
  * Marking a business publishable and taking the mark back (owner only), for JuridicalEntityPDODatabase.
- *
- * @phpstan-import-type Row from EntityPDODatabase
- * @phpstan-import-type SqlParams from EntityPDODatabase
  */
 trait PublishableMarks
 {
@@ -58,6 +55,6 @@ trait PublishableMarks
 
         $row = $this->findOneById($id);
 
-        return isset($row['publishable_evidence']) ? (string) $row['publishable_evidence'] : null;
+        return $row === null ? null : RowValues::nullableString($row, 'publishable_evidence');
     }
 }

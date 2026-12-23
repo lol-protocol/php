@@ -11,9 +11,10 @@ declare(strict_types=1);
 //
 // Cron de ejemplo:  * * * * * cd /ruta/interruptores && php bin/programados.php ejecutar >> var/programados.log 2>&1
 
-require_once __DIR__ . '/../src/todo.php';
+require_once __DIR__ . '/../src/cargar-todo.php';
 
 use LolProtocol\Interruptores\Archivos;
+use LolProtocol\Interruptores\Tiempo;
 use LolProtocol\Interruptores\Consola;
 use LolProtocol\Interruptores\Escenas;
 use LolProtocol\Interruptores\Interruptores;
@@ -28,28 +29,28 @@ function uso(): never
 }
 
 try {
-    $int = new Interruptores($raiz . '/catalogo.json', $var . '/estado.json');
-    $escenas = new Escenas($raiz . '/escenas.json', $int, $var . '/ultima-escena.json');
-    $prog = new Programados($var . '/programados.json');
+    $interruptores = new Interruptores($raiz . '/catalogo.json', $var . '/estado.json');
+    $escenas = new Escenas($raiz . '/escenas.json', $interruptores, $var . '/ultima-escena.json');
+    $programados = new Programados($var . '/programados.json');
     $orden = $argv[1] ?? '';
     $args = array_slice($argv, 2);
 
     switch ($orden) {
         case 'ejecutar':
-            $hechos = $prog->ejecutarVencidos($int, $escenas);
+            $hechos = $programados->ejecutarVencidos($interruptores, $escenas);
             foreach ($hechos as $h) {
-                echo gmdate('Y-m-d\TH:i:s\Z') . "  {$h['id']}  {$h['estado']}  {$h['resultado']}\n";
+                echo Tiempo::iso() . "  {$h['id']}  {$h['estado']}  {$h['resultado']}\n";
             }
             exit(in_array('error', array_column($hechos, 'estado'), true) ? 1 : 0);
 
         case 'listar':
-            $lista = $prog->listar();
+            $lista = $programados->listar();
             if ($lista === []) {
                 echo "No hay cambios programados.\n";
             }
             foreach ($lista as $p) {
                 $que = isset($p['accion']['escena']) ? 'escena ' . $p['accion']['escena'] : $p['accion']['ref'] . ' → ' . ($p['accion']['valor'] ? 'on' : 'off');
-                printf("%s  %s  %-10s %-34s %s %s\n", $p['id'], gmdate('Y-m-d\TH:i:s\Z', (int) $p['cuando']), $p['estado'], $que, $p['creado_por'], $p['resultado']);
+                printf("%s  %s  %-10s %-34s %s %s\n", $p['id'], Tiempo::iso((int) $p['cuando']), $p['estado'], $que, $p['creado_por'], $p['resultado']);
             }
             break;
 
@@ -67,19 +68,19 @@ try {
                 $escenas->cambios($args[2]); // falla si la escena no existe
                 $accion = ['escena' => $args[2]];
             } elseif ($args[1] === 'ref' && count($args) === 4 && in_array($args[3], ['on', 'off'], true)) {
-                $int->activo($args[2]); // falla si la ref no existe
+                $interruptores->activo($args[2]); // falla si la ref no existe
                 $accion = ['ref' => $args[2], 'valor' => $args[3] === 'on'];
             } else {
                 uso();
             }
-            echo 'Programado ' . $prog->agendar($cuando, $accion, 'terminal') . ' para ' . gmdate('Y-m-d\TH:i:s\Z', $cuando) . ".\n";
+            echo 'Programado ' . $programados->agendar($cuando, $accion, 'terminal') . ' para ' . Tiempo::iso($cuando) . ".\n";
             break;
 
         case 'cancelar':
             if (count($args) !== 1) {
                 uso();
             }
-            $prog->cancelar($args[0]);
+            $programados->cancelar($args[0]);
             echo "Cancelado {$args[0]}.\n";
             break;
 

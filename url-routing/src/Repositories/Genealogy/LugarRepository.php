@@ -6,7 +6,6 @@ namespace App\Repositories\Genealogy;
 
 use App\Repositories\Genealogy\Lugar\Listas;
 use App\Repositories\Repository;
-use App\Support\Privacidad;
 
 /**
  * Places are addressed by their code path ("mx/jal/gdl"). Queries about a

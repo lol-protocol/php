@@ -7,6 +7,7 @@ use PhoneDirectory\Privacy;
 
 /**
  * @template TEntity of object
+ * @phpstan-import-type ColumnSpec from \PhoneDirectory\SqlDialect
  * @phpstan-type Row array<string, mixed>
  * @phpstan-type SqlParams array<string, string|int|null>
  */
@@ -72,7 +73,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
     /**
      * Columns of the table, as the three lists SqlDialect::ensureTable() takes.
      *
-     * @return array{0: array<string, mixed>, 1: array<string, mixed>, 2: list<string>}
+     * @return array{0: array<string, ColumnSpec>, 1: array<string, ColumnSpec>, 2: list<string>}
      */
     abstract protected function tableColumns(): array;
 
