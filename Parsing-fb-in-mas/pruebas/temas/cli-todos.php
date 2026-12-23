@@ -60,10 +60,10 @@ return [
         [$codigo, $stdout] = ejecutar('wikidata', [...$programas['wikidata'], '--max=1', '--capturado=2026-11-20']);
         igual('wikidata.php: --max=1 y una fecha real sí funcionan (1 persona, con su fecha de captura)', [0, 1, true], [$codigo, substr_count($stdout, "\n"), str_contains($stdout, '"capturado":"2026-11-20"')]);
         [$codigo, $stdout, $stderr] = ejecutar('cruzar', ['https://example.org/a.jsonl', "$tmp/b.jsonl"]);
-        igual('cruzar.php: una URL en vez de un archivo sale con 2 y lo explica, como los demás', [2, true, ''], [$codigo, str_contains($stderr, 'esto no descarga archivos'), $stdout]);
+        igual('cruzar.php: una URL en vez de un archivo sale con 2 y lo explica, como los demás', [2, true, ''], [$codigo, str_contains($stderr, 'esto no descarga nada'), $stdout]);
         foreach (['analizar' => 'https://x.com/ana', 'diagnostico' => 'https://x.com/ana', 'purgar' => 'https://x.com/a.jsonl', 'wikidata' => 'https://dumps.example.org/x.json'] as $programa => $url) {
-            [$codigo, $stdout] = ejecutar($programa, [$url, ...($programa === 'purgar' ? ["--excluir=$tmp/purga.txt"] : [])]);
-            igual("$programa.php: una URL en vez de un archivo no escribe nada", [true, ''], [$codigo !== 0, $stdout]);
+            [$codigo, $stdout, $stderr] = ejecutar($programa, [$url, ...($programa === 'purgar' ? ["--excluir=$tmp/purga.txt"] : [])]);
+            igual("$programa.php: una URL en vez de un archivo sale con 2, lo explica y no escribe nada", [2, true, ''], [$codigo, str_contains($stderr, 'esto no descarga nada'), $stdout]);
         }
         [$codigo, $stdout] = ejecutar('cruzar', [...$programas['cruzar'], '--anios=0', '--palabras=1', '--umbral=0.5']);
         igual('cruzar.php: valores válidos de --anios, --palabras y --umbral se aceptan', 0, $codigo);
