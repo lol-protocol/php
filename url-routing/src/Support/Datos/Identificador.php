@@ -14,7 +14,7 @@ final class Identificador
     /** Un alias de tabla: `p`, `personas_x`. */
     public static function alias(string $alias): void
     {
-        if (preg_match('/^[a-z][a-z0-9_]*$/i', $alias) !== 1) {
+        if (preg_match('/^[a-z][a-z0-9_]*\z/i', $alias) !== 1) {
             throw new \InvalidArgumentException("Alias SQL inválido: {$alias}");
         }
     }
@@ -22,7 +22,7 @@ final class Identificador
     /** Una palabra en minúsculas (un tipo, un estado); `$que` dice qué era, para el mensaje. */
     public static function palabra(string $valor, string $que): void
     {
-        if (preg_match('/^[a-z][a-z0-9_]*$/', $valor) !== 1) {
+        if (preg_match('/^[a-z][a-z0-9_]*\z/', $valor) !== 1) {
             throw new \InvalidArgumentException("Valor SQL inválido para {$que}: {$valor}");
         }
     }
@@ -30,7 +30,7 @@ final class Identificador
     /** Una columna, con o sin el alias de su tabla: `id`, `p.id`. */
     public static function columna(string $columna): void
     {
-        if (preg_match('/^(?:[a-z][a-z0-9_]*\.)?[a-z][a-z0-9_]*$/i', $columna) !== 1) {
+        if (preg_match('/^(?:[a-z][a-z0-9_]*\.)?[a-z][a-z0-9_]*\z/i', $columna) !== 1) {
             throw new \InvalidArgumentException("Columna SQL inválida: {$columna}");
         }
     }

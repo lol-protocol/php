@@ -14,4 +14,4 @@ def minima_python(texto):
             minima = max(minima, (3, 11))
         elif isinstance(n, ast.TypeAlias) or getattr(n, "type_params", None):
             minima = max(minima, (3, 12))
-    return "%d.%d" % minima
+    return "{}.{}".format(*minima)

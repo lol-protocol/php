@@ -9,7 +9,7 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const { MAX, limpiarTexto, nuevoId } = enNode ? require('./sesiones-saneado.js') : raiz.SesionesSaneado;
-  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Una lista saneada, o null. Un elemento es {tipo: 'favorito', ref, minutos} o {tipo: 'midi', ref}. */
   function validarLista(l) {

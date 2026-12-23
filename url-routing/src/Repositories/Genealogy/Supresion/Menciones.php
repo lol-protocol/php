@@ -44,7 +44,7 @@ final class Menciones extends Repository
 
         $hallazgos = [];
         foreach (self::LUGARES as [$tabla, $columna, $condicionExtra]) {
-            $coincide = implode(' OR ', array_fill(0, count($patrones), self::sinAcentos("COALESCE({$columna}, '')") . self::LIKE_ESCAPED));
+            $coincide = implode(' OR ', array_fill(0, count($patrones), self::contiene("COALESCE({$columna}, '')")));
             $filas = $this->db->fetchAll("SELECT id FROM {$tabla} WHERE ({$coincide}){$condicionExtra} ORDER BY id", $patrones);
             if ($filas !== []) {
                 $hallazgos["{$tabla}.{$columna}"] = [

@@ -95,8 +95,7 @@ abstract class EntityPDODatabase extends AbstractPDODatabase
      */
     abstract protected function rowToEntity(array $row);
 
-    /** @param int $id */
-    protected function validateEntityId($id): void
+    protected function validateEntityId(int $id): void
     {
         if ($id === 0) {
             throw new \InvalidArgumentException(DatabaseConstants::ERROR_UPDATE_WITHOUT_ID);

@@ -36,12 +36,8 @@ if ($archivo === null || $archivo === '' || !$numerosBien || ($fuera > 0 && $opc
     Consola::fallar('uso: php bin/generar-preguntas.php libro.txt [--n=300] [--semilla=1] [--ruido=2] [--fuera=100 --de=otro-libro.txt] [--salida=preguntas.tsv]', 2);
 }
 
-try {
-    $libro = Libro::desdeArchivo($archivo);
-    $otro = $fuera > 0 ? Libro::desdeArchivo($opciones['de']) : null;
-} catch (\RuntimeException $e) {
-    Consola::fallar($e->getMessage());
-}
+$libro = Consola::intentar(static fn (): Libro => Libro::desdeArchivo($archivo));
+$otro = $fuera > 0 ? Consola::intentar(static fn (): Libro => Libro::desdeArchivo($opciones['de'])) : null;
 $generador = new GeneradorDePreguntas($libro, (int) $opciones['semilla']);
 $lineas = ['# Preguntas generadas de ' . basename($archivo) . ' (semilla ' . (int) $opciones['semilla'] . '): ver docs/medicion.md'];
 $conRespuesta = $generador->conRespuesta($n, max(0, (int) $opciones['ruido']));
@@ -54,7 +50,7 @@ foreach ($sin as $pregunta) {
 }
 $texto = implode("\n", $lineas) . "\n";
 if ($opciones['salida'] !== '') {
-    file_put_contents($opciones['salida'], $texto);
+    Consola::escribir($opciones['salida'], $texto);
     fwrite(STDERR, 'Escribí ' . $opciones['salida'] . ': ' . count($conRespuesta) . ' con respuesta y ' . count($sin) . " sin ella.\n");
 } else {
     echo $texto;

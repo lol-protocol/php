@@ -7,7 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
 
   // Duraciones permitidas, en pulsos (negras): de semicorchea a redonda con puntillo, y tresillos.

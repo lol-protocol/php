@@ -29,7 +29,7 @@
 
   /** Lanza si la hora local dada no está entre 0 (incluida) y 24 (excluida). Sin hora (null), no hay nada que mirar. */
   function comprobarHora(hora) {
-    if (hora !== null && (typeof hora !== 'number' || !isFinite(hora) || hora < 0 || hora >= 24)) {
+    if (hora !== null && (!V.esFinito(hora) || hora < 0 || hora >= 24)) {
       throw new RangeError('hora debe estar entre 0 (incluida) y 24');
     }
   }
@@ -40,6 +40,13 @@
     V.comprobarCalendario(calendario);
     if (calendario !== 'juliano') throw new RangeError("anioDesdeMarzo solo vale con el calendario 'juliano'");
     return EstiloAntiguo.anioDeEstiloAntiguo(anio, mes, dia);
+  }
+
+  /** Con la hora exacta cada cuerpo está en un solo signo: la misma forma que signosDelDia(), con listas de uno. */
+  function signosDelInstante(cuerpos) {
+    var signos = {};
+    C.CUERPOS.forEach(function (cuerpo) { signos[cuerpo] = [cuerpos[cuerpo].signo]; });
+    return signos;
   }
 
   /**
@@ -56,21 +63,13 @@
     var o = leerOpciones(opciones);
     var anioCalculo = anioDeCalculo(anio, mes, dia, calendario, o.anioDesdeMarzo);
     var jdMedianoche = Cal.validarFecha(anioCalculo, mes, dia, calendario) - o.zona / 24;
-    var fechaCalculada = { anio: anioCalculo, mes: mes, dia: dia, calendario: calendario };
     comprobarHora(o.hora);
-    if (o.hora !== null) {
-      var exacta = P.posiciones(jdMedianoche + o.hora / 24, o.sistema);
-      exacta.preciso = true;
-      exacta.signos = {};
-      C.CUERPOS.forEach(function (cuerpo) { exacta.signos[cuerpo] = [exacta.cuerpos[cuerpo].signo]; });
-      exacta.fecha_calculada = fechaCalculada;
-      return exacta;
-    }
-    var alMediodia = P.posiciones(jdMedianoche + 0.5, o.sistema);
-    alMediodia.preciso = false;
-    alMediodia.signos = P.signosDelDia(jdMedianoche, o.sistema);
-    alMediodia.fecha_calculada = fechaCalculada;
-    return alMediodia;
+    var preciso = o.hora !== null;
+    var resultado = P.posiciones(jdMedianoche + (preciso ? o.hora : 12) / 24, o.sistema);
+    resultado.preciso = preciso;
+    resultado.signos = preciso ? signosDelInstante(resultado.cuerpos) : P.signosDelDia(jdMedianoche, o.sistema);
+    resultado.fecha_calculada = { anio: anioCalculo, mes: mes, dia: dia, calendario: calendario };
+    return resultado;
   }
 
   return { posicionesDeUnaFecha: posicionesDeUnaFecha };

@@ -33,8 +33,7 @@ trait Idiomas
         }
 
         $activos = [self::IDIOMA_BASE => self::IDIOMAS_CONOCIDOS[self::IDIOMA_BASE]];
-        foreach (explode(',', $valor) as $codigo) {
-            $codigo = trim($codigo);
+        foreach (Config::lista($valor) as $codigo) {
             if (isset(self::IDIOMAS_CONOCIDOS[$codigo])) {
                 $activos[$codigo] = self::IDIOMAS_CONOCIDOS[$codigo];
             }
@@ -70,12 +69,7 @@ trait Idiomas
      */
     public static function alternos(string $ruta, bool $soloTraducidos = false): array
     {
-        [$esquema, $host] = explode('://', self::origen(), 2);
-        $parts = explode('.', $host);
-        if (count($parts) > 2 && isset(self::idiomas()[$parts[0]])) {
-            array_shift($parts);
-        }
-        $base = implode('.', $parts);
+        [$esquema, $base] = self::origenSinIdioma();
 
         $urls = [];
         foreach (self::idiomas() as $subdominio => $hreflang) {

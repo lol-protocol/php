@@ -141,7 +141,7 @@ $pruebas['revisar-auto: etiquetas que no reconstruyen el texto dan «dudoso» au
 };
 
 $pruebas['revisar-auto: rechaza argumentos desconocidos y un acuerdo mínimo fuera de 0 a 100'] = function (): void {
-    rechaza(correr(RAIZ . '/bin/revisar-auto.php', ['--nada']), 'Argumento desconocido');
+    rechaza(correr(RAIZ . '/bin/revisar-auto.php', ['--nada']), 'ERROR  Argumento desconocido');
     rechaza(correr(RAIZ . '/bin/revisar-auto.php', ['--min-acuerdo=101']), 'inválido');
 };
 
@@ -176,4 +176,3 @@ $pruebas['revisar-auto: una ficha con fuentes mal formadas no rompe el script, d
         verdadero(!preg_match('/Warning|Notice|Deprecated|Fatal/', $r[1]), 'avisos de PHP: ' . $r[1]);
     }
 };
-

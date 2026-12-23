@@ -25,6 +25,15 @@ test('excesoSobreVecinos: con menos de cuatro vecinos no hay dato y la lista no 
   assert.deepEqual(vecinos, [30, 10, 20, 40]);
 });
 
+test('excesoEnVentana: compara con las claves de ±ventana que existan, sin la propia, y sin dato si falta la clave o hay pocos vecinos', () => {
+  const serie = { 1: 10, 2: 10, 3: 30, 4: 10, 5: 10, 9: 99 };
+  const valorDe = (k) => serie[k];
+  assert.equal(base.excesoEnVentana(valorDe, 3, 2), 3);        // vecinos 1, 2, 4 y 5: mediana 10
+  assert.equal(base.excesoEnVentana(valorDe, 3, 1), null);     // solo dos vecinos
+  assert.equal(base.excesoEnVentana(valorDe, 7, 5), null);     // la clave no está
+  assert.equal(base.excesoEnVentana(valorDe, 1, 3), null);     // en el extremo faltan vecinos
+});
+
 test('comprobarSexo acepta M, F y T y lanza RangeError con otra cosa', () => {
   ['M', 'F', 'T'].forEach((s) => assert.doesNotThrow(() => base.comprobarSexo(s)));
   assert.throws(() => base.comprobarSexo('X'), RangeError);

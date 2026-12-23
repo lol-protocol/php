@@ -22,6 +22,7 @@ etiqueta.titulo	titre
 etiqueta.autor	auteur|auteure|autrice
 etiqueta.idioma	langue
 etiqueta.capitulo	chapitre
+abreviaturas	MM|Mme|Mmes|Mlle|Mlles|Dr|Mgr|Ste
 intencion.saludo.inicio	bonjour|salut|bonsoir|coucou|allo
 intencion.ayuda.contiene	aide|que puis je demander|que puis je poser
 intencion.autor.contiene	qui a ecrit|qui est l auteur|qui est l autrice|qui est l auteure|auteur du livre|qui l a ecrit|qui a redige
@@ -63,6 +64,8 @@ mensaje.seccion	Section {n}
 mensaje.web.titulo	Discuter avec des livres
 mensaje.web.sub	Posez une question à un livre. Il répond avec ses propres passages.
 mensaje.web.libro	Livre
+mensaje.web.opciones	Options
+mensaje.web.conversacion	Conversation
 mensaje.web.estilo-original	Afficher le texte tel que l’auteur l’a écrit
 mensaje.web.usar-ia	Rédiger la réponse avec l’IA (Claude)
 mensaje.web.ia-nota	Si vous l’activez, votre question, les derniers échanges et les passages trouvés sont envoyés à l’API d’Anthropic (pas le livre entier).
@@ -84,6 +87,7 @@ mensaje.web.etiqueta.ia	Rédigée avec l’IA à partir de passages du livre
 mensaje.error.libro	Ce livre n’est pas disponible.
 mensaje.error.larga	La question est trop longue ({max} caractères au maximum).
 mensaje.error.ia	Le mode IA n’est pas disponible. {motivo}
+mensaje.error.ia-fallo	Je n’ai pas pu consulter Claude : {motivo} Voici ce que dit le livre.
 mensaje.error.ilegible	Impossible de lire ce livre : {motivo}
 mensaje.error.sin-texto	Ce livre ne contient aucun texte à lire.
 mensaje.cli.cabecera	« {titulo} », {autor} — {n} passages ({idioma}).

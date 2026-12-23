@@ -187,3 +187,53 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 💳 `Controllers/POS/Checkout/Pasos.php` (112 → 64): `confirm()` pasa al trait `Checkout\Confirmacion` (63).
 - ✉️ `Repositories/Genealogy/Supresion/ResumenLegible.php` (108 → 63): las frases que solo cuentan (sucesos, familiares, colecciones y los ayudantes `cantidad()` y `contarPor()`) pasan al trait `Supresion\Frases` (61).
 - 🧪 Sin cambio de comportamiento ni de pruebas.
+
+## ✂️ Los últimos ocho archivos de `src/` bajan de 100 líneas
+- 💾 `Support/Operacion/Copias.php` (107 → 98): el cuerpo de `rotar()` pasa a `Copias\Archivos::rotar()`, junto a `copias()`; `Copias::rotar()` solo delega.
+- 🗑️ `Repositories/Genealogy/Supresion/Borrado.php` (107 → 90): `marcarCambiadas()` pasa al trait `MarcaDePaginas`.
+- 👤 `Controllers/Genealogy/Persona/Pestanas.php` (107 → 57): lo que comparten las pestañas (`pestana()`, `salvoOculta()`, `codigoDe()`) pasa al trait `ConPestana`; en `Pestanas` quedan las cuatro pestañas.
+- 🛒 `Repositories/POS/OrdenRepository.php` (105 → 58): `insertar()` pasa al trait `Orden\Alta`.
+- 🧭 `Support/Rutas/TablaDeRutas.php` (103 → 42): la sección de un sitio y sus ayudantes pasan al trait `Tabla\SeccionDeSitio`.
+- 🌳 `Support/Dominio/GedcomExporter.php` (103 → 76): armar las familias pasa al trait `Gedcom\Familias`.
+- ⏱️ `Support/Seguridad/RateLimiter.php` (102 → 100): solo se acorta el comentario de `VENTANA_MAXIMA`.
+- 🔐 `Controllers/Concerns/ConPropietario.php` (102 → 72): el usuario fijo de la cuenta (`usuario()`, `conUsuario()`, `sinUsuario()`) pasa al trait `ConUsuarioFijo`, que `ConPropietario` usa; los controladores no cambian.
+- ✅ Con esto, ningún archivo activo de `src/` pasa de 100 líneas (`QueryCache` y `PersonaCli` están `@deprecated`). Sin cambio de comportamiento ni de pruebas.
+
+## 🔚 Un salto de línea final ya no pasa por válido
+- 🐞 En PHP, el `$` del final de una expresión regular también acepta un salto de línea final. `Constancias::rectificar()` anotaba `"personas.apellidos\n"` tal cual en el registro de correcciones; ahora lo rechaza (`\z`).
+- 🛡️ El mismo cambio en las guardas que usan el texto entero: `Identificador` (alias, palabra y columna), `Sentencias`, el nombre de sitio de `Respaldo` y la clave pública de `Cifrado`.
+- 🔍 Las rutas no estaban afectadas: el router no decodifica la dirección, así que un `%0A` nunca llega como salto de línea.
+- 🧪 2 pruebas nuevas y 3 casos más en pruebas que ya estaban.
+
+## 🔤 La búsqueda encuentra más apellidos europeos sin escribir sus marcas
+- 🐞 «serban» no encontraba «Șerban» si la coma de la `Ș` venía como marca aparte (texto pegado desde macOS): `U+0326` faltaba en `Repository::MARCAS_COMBINANTES`.
+- 🐞 Faltaban en `Repository::ACENTOS` letras del letón (`ģ ķ ļ ņ`), el eslovaco (`ĺ ľ ŕ`), el lituano (`į`) y el maltés (`ċ ġ`): 20 entradas, contando mayúsculas. El costo por fila con acentos pasa de 10 a 11 µs; el de las demás no cambia.
+- 📝 Las vietnamitas siguen fuera, y `docs/DATABASE.md` dice por qué.
+- 🧪 6 búsquedas más en `BusquedaSinAcentosTest`.
+
+## 📈 PHPStan nivel 8 (#1252)
+- ✅ `phpstan.neon.dist` sube del nivel 7 al 8: 13 avisos de `string|null` donde se pedía `string`, sin `@phpstan-ignore` ni casts para callarlos.
+- 🧭 `LugarController::render()` responde el error en vez de pasar una ruta `null` al repositorio; `Minificacion::minifyCss()` y `minifyJs()` conservan el texto anterior si `preg_replace` falla (`?? $css`) en vez de borrarlo; `Credenciales::coincide()` y `Recuerdo::valido()`/`recordar()` comprueban `$token !== null` antes de `hash_equals` y de `marca()`.
+
+## 🔤 Dos errores de UTF-8 y menos `$_SERVER` repetido (#1381)
+- 🐞 `UrlHelper::escape()` devolvía **texto vacío** si el texto traía un solo byte que no es UTF-8 (sin `ENT_SUBSTITUTE`), en los 276 sitios donde se usa: un nombre con un byte malo desaparecía de la página. Ahora ese byte sale como U+FFFD y el resto se conserva.
+- 🐞 `RequestValidator::validateString()` cortaba con `substr` y podía dejar media «ñ» al final; ahora usa `mb_strcut`, que mantiene el tope en bytes sin partir caracteres.
+- ♻️ `ConPeticion::esPost()` sustituye `$_SERVER['REQUEST_METHOD'] === / !== 'POST'` en 10 archivos (varios lo leían sin el `?? 'GET'`), y `ConPeticion::rutaPedida()` el `strtok($_SERVER['REQUEST_URI'] ?? '/', '?')` repetido en `GrupoController` y `ConBusqueda`. `Cache/Mantenimiento`: `$now` pasa a `$ahora`.
+- 🧪 2 casos más en `UrlHelperTest` y 2 aserciones en `RequestValidatorTest`.
+
+## 📜 El log conserva el contexto y `Tiempo::HORA` y `Tiempo::DIA` (#1387)
+- 🐞 `Logger::log()` hacía `json_encode($context)` sin flags: con un solo byte que no es UTF-8 en el contexto devolvía `false` y la línea quedaba en ` | ` sin nada. Ahora usa `JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR`.
+- ♻️ `Tiempo::HORA` (3600) y `Tiempo::DIA` (86400) en vez de números sueltos en `Registro/Resumen`, `Registro/Archivos`, `EntregaRepository`, `RetiroController`, `SolicitudController` y `Sesion/Ciclo`. El valor no cambia.
+- 🧪 Una prueba nueva en `LoggerTest`.
+- ➖ `Apm/Envio.php` tiene el mismo patrón de `json_encode` sin flags, pero es código `@deprecated`: se deja.
+
+## ♻️ Menos código repetido: vistas, formularios públicos y avisos
+- 🧰 `src/ayudas/elementos.php` (`ancla()`, `ancla_persona()`, `ancla_suceso()`, `ancla_lugar()`, `nombre_completo()`, `lista_de_enlaces()`), `secciones.php` (`secciones()` y de dónde salen sus direcciones) y `formularios.php` (`campo_oculto()`, `campo_opciones()`, `error_de_campo()`, `error_descrito_en()`; `campo_csrf()` y `campo_trampa()` se mudan ahí desde `peticion.php`). Todas escapan lo que reciben.
+- 🧭 Las diez barras de secciones (persona, lugar, apellido, orden, cuenta…) usan `secciones()`; las listas de enlaces, `lista_de_enlaces()`.
+- 📄 `_partials/listado.php` y `_partials/error.php` sirven a los dos sitios; `personas-agrupadas.php`, a ascendencia, descendencia y vínculos; `detalle-y-contacto.php`, a los formularios de retiro y de datos; `cuenta/_contacto.php` y `_decision.php`, a las dos colas de la cuenta; `exclusion/_historial.php`, a las dos listas de su panel.
+- 📨 `Concerns\ConFormularioPublico::responderFormulario()`: el recorrido que repetían retiro, solicitud y exclusión (mostrar, CSRF, trampa, 422, recibir). `ConPeticion::paginaSinEnviar()` lo hace para los demás formularios, y `Cuenta\DecisionEnviada` lee la decisión de las dos colas.
+- 📣 `Repositories\Base\AvisoUnico`: anunciar cada fila una sola vez, que tenían igual los pedidos y las solicitudes. `resumen()` (uno por repositorio) da los tipos de cada fila.
+- 🔎 `Sql::contiene()` (= `sinAcentos()` + `LIKE_ESCAPED`, 9 usos), `Router::typeForId()` y un `repo()` en seis controladores.
+- 🗄️ `_partials/error-de-campo.php` queda `@deprecated`: ya nadie lo incluye.
+- ℹ️ Único cambio de contenido posible: un enlace sin nombre en la base muestra su dirección en vez de quedar vacío.
+- 🧪 Se pidieron 167 páginas a `master` y a esta rama (visitante, propietaria, revisor, formularios con errores y la compra): mismo texto, enlaces, estado y cabeceras; en 72 cambian solo los espacios del HTML. Pruebas nuevas: `ElementosDeVistaTest` y `ActionCodeTest::testTheDigitsOfAnIdSayItsType`.

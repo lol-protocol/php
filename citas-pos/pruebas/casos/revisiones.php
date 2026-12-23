@@ -107,3 +107,24 @@ $pruebas['CRITERIOS.md: el año de corte de los derechos es el que calcula el va
     verdadero(str_contains($doc, 'año de hoy menos 101'), 'CRITERIOS.md no explica que el límite es el año de hoy menos 101');
 };
 
+// elementosAprobados(): lo que cuenta como revisado para el generador.
+$pruebas['aprobadas: correcto y corregido aprueban'] = function (): void {
+    $archivo = temporal() . '/r.csv';
+    file_put_contents($archivo, "idioma,alcance,elemento,veredicto,revisor,fecha,nota\nspa,cita,spa-1,correcto,Ana,2026-10-26,\nspa,cita,spa-2,corregido,Ana,2026-10-26,\n");
+    igual(['spa|cita|spa-1' => true, 'spa|cita|spa-2' => true], elementosAprobados($archivo));
+};
+$pruebas['aprobadas: un «corregir» o «dudoso» de otro revisor bloquea aunque haya un «correcto»'] = function (): void {
+    $archivo = temporal() . '/r.csv';
+    file_put_contents($archivo, "idioma,alcance,elemento,veredicto,revisor,fecha,nota\n"
+        . "spa,cita,spa-1,correcto,Ana,2026-10-26,\nspa,cita,spa-1,corregir,Bob,2026-10-26,cambia una coma\n"
+        . "spa,cita,spa-2,dudoso,Bob,2026-10-26,no sé\nspa,cita,spa-2,correcto,Ana,2026-10-26,\n"
+        . "spa,cita,spa-3,correcto,Ana,2026-10-26,\n");
+    igual(['spa|cita|spa-3' => true], elementosAprobados($archivo));
+};
+
+$pruebas['las filas de revisión: columnas completas y clave del elemento'] = function (): void {
+    verdadero(esFilaDeRevisionCompleta(['spa', 'cita', 'spa-c1', 'correcto', 'x', '2026-01-01', '']), 'siete columnas');
+    verdadero(!esFilaDeRevisionCompleta(['spa', 'cita', 'spa-c1']), 'tres columnas');
+    igual('spa|etiquetas|spa-c1', claveDeElemento('spa', 'etiquetas', 'spa-c1'));
+    igual('spa|cita|spa-c1', claveDeFila(['spa', 'cita', 'spa-c1', 'correcto', 'x', '2026-01-01', '']));
+};

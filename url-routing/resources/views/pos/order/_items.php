@@ -4,7 +4,7 @@
     <tbody>
 <?php foreach ($items as $i): ?>
         <tr>
-            <td><a href="<?= esc(enlace('producto', $i['producto_id'])) ?>"><?= esc($i['nombre']) ?></a> <span class="meta"><?= esc($i['sku']) ?></span></td>
+            <td><?= ancla(enlace('producto', $i['producto_id']), $i['nombre']) ?> <span class="meta"><?= esc($i['sku']) ?></span></td>
             <td class="num"><?= (int)$i['cantidad'] ?></td>
             <td class="num"><?= esc(dinero($i['precio_unitario_centavos'], $orden['moneda'])) ?></td>
             <td class="num"><?= esc(dinero($i['subtotal_centavos'], $orden['moneda'])) ?></td>

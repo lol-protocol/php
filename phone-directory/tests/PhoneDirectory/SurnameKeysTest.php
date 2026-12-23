@@ -20,6 +20,31 @@ class SurnameKeysTest extends TestCase
         $this->assertSame(SurnameKeys::soundex('GONZÁLEZ'), SurnameKeys::soundex('gonzales'));
     }
 
+    /** Antes estas letras se perdían: «Șerban» quedaba como «erban», E615, y no sonaba igual que «Serban». */
+    #[\PHPUnit\Framework\Attributes\DataProvider('surnamesWithLettersOfOtherAlphabets')]
+    public function testSoundexKeepsTheMarkedLettersOfEveryLatinAlphabet(string $written, string $plain): void
+    {
+        $this->assertSame(soundex($plain), SurnameKeys::soundex($written));
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function surnamesWithLettersOfOtherAlphabets(): array
+    {
+        return [
+            'rumano, ș' => ["\u{218}erban", 'Serban'],
+            'rumano, ț' => ["\u{21A}urcanu", 'Turcanu'],
+            'letón' => ["\u{136}\u{113}ni\u{146}\u{161}", 'Kenins'],
+            'galés' => ["\u{174}yn", 'Wyn'],
+        ];
+    }
+
+    public function testSoundexKeepsEveryLatinLetterThatIsABaseWithMarks(): void
+    {
+        foreach (["\u{109}" => 'c', "\u{1E7}" => 'g', "\u{1B0}" => 'u', "\u{233}" => 'y'] as $letter => $base) {
+            $this->assertSame(soundex($base . 'ara'), SurnameKeys::soundex($letter . 'ara'));
+        }
+    }
+
     public function testSoundexOfEmptyIsNull(): void
     {
         $this->assertNull(SurnameKeys::soundex(null));

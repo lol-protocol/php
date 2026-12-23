@@ -2,6 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
@@ -67,5 +69,31 @@ test('la salida por una tubería llega entera, aunque pase de 64 KB', () => {
     const r = spawnSync('sh', ['-c', 'node "$@" | cat', 'sh', CLI, ...args], { encoding: 'utf8', maxBuffer: 1e8 });
     assert.ok(r.stdout.length > 65536, `${args[0]}: ${r.stdout.length}`);
     assert.ok(r.stdout.endsWith('</svg>\n'), `${args[0]} salió cortada en ${r.stdout.length}`);
+  }
+});
+
+test('un linaje que no se puede leer, o que no es un objeto, dice qué archivo es y qué falla', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'linaje-'));
+  try {
+    const casos = [['{mal', /no es JSON válido/], ['null', /debe ser un objeto/], ['[]', /debe ser un objeto/]];
+    for (const [contenido, mensaje] of casos) {
+      const archivo = join(dir, 'linaje.json');
+      writeFileSync(archivo, contenido);
+      const r = correr('--familia', '--linaje', archivo);
+      assert.equal(r.status, 2, contenido);
+      assert.match(r.stderr, mensaje);
+      assert.ok(r.stderr.includes(archivo));
+    }
+    const falta = correr('--familia', '--linaje', join(dir, 'no-existe.json'));
+    assert.equal(falta.status, 2);
+    assert.match(falta.stderr, /No se pudo leer/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('una lista vacía es un error: antes se ignoraba y salía otra figura', () => {
+  for (const args of [['--vestir', ','], ['--vestir', ''], ['--listar', ''], ['--colores', '']]) {
+    const r = correr(...args);
+    assert.equal(r.status, 2, args.join(' '));
+    assert.equal(r.stdout, '');
   }
 });

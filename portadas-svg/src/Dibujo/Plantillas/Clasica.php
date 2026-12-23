@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Plantillas;
 
+use PortadasSvg\Dibujo\EstiloDelAutor;
+use PortadasSvg\Dibujo\EstiloDelSubtitulo;
+use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
@@ -38,7 +41,9 @@ final class Clasica extends Plantilla
     private const TRADUCTOR_SEPARACION = 9.0;
     /** Autor: altura (fracción del alto), tamaño y espaciado entre letras. */
     private const AUTOR_Y = 0.8;
-    private const AUTOR = [5.6, 3.6, 0.9];
+    private const AUTOR_TAMANO_MAX = 5.6;
+    private const AUTOR_TAMANO_MIN = 3.6;
+    private const AUTOR_ESPACIADO = 0.9;
     /** Pie con la editorial: distancia de su línea base al borde inferior del corte. */
     private const PIE_ABAJO = 18.0;
 
@@ -63,8 +68,8 @@ final class Clasica extends Plantilla
 
         $svg .= $this->tituloYSubtitulo(
             $libro, $cx, $ancho, 'middle', $panel->y + $panel->alto * self::TITULO_Y, $panel->alto * self::TITULO_ALTO, true,
-            ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => [], 'color' => $colores['texto']],
-            ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => ['font-style' => 'italic'], 'color' => $colores['texto']],
+            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['texto'], estilo: ['font-style' => 'italic']),
         );
 
         $ornamento = $panel->y + $panel->alto * self::ORNAMENTO_Y;
@@ -74,7 +79,7 @@ final class Clasica extends Plantilla
         $svg .= $adorno->emblema($cx, $ornamento, self::EMBLEMA_RADIO, $colores['acento']);
 
         $svg .= $this->rotuloDelTraductor($libro, $cx, $ornamento + self::TRADUCTOR_SEPARACION, $ancho, 'middle', ['font-style' => 'italic']);
-        $svg .= $this->rotuloDelAutor($libro, $cx, $panel->y + $panel->alto * self::AUTOR_Y, $ancho, self::AUTOR, 'middle', $colores['texto']);
+        $svg .= $this->rotuloDelAutor($libro, $cx, $panel->y + $panel->alto * self::AUTOR_Y, $ancho, 'middle', new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto']));
         $svg .= $this->editorial($libro, $cx, $panel->y + $panel->alto - self::PIE_ABAJO, 'middle', $ancho);
 
         return $svg;

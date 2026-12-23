@@ -6,12 +6,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
+const { cargar: cargarModulos } = require('./ayudas/modulos.js');
 
 const ORDEN = [
-  'utilidades', 'visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro', 'visual-analizador', 'visual-notas', 'visual-radial', 'visual-3d',
+  'comun', 'visual-puro-ajustes', 'visual-puro-particulas', 'visual-puro-notas', 'visual-puro-forma3d', 'visual-puro-espectro', 'visual-puro', 'visual-analizador', 'visual-notas', 'visual-radial', 'visual-3d',
   'visual-milkdrop', 'visual-shaders', 'visual-milkdrop-gl', 'visualizador',
 ];
 
@@ -27,13 +25,7 @@ const METODOS = {
 function cargar() {
   const raiz = { performance: { now: () => 0 } };
   raiz.globalThis = raiz;
-  const contexto = vm.createContext(raiz);
-  for (const nombre of ORDEN) {
-    const archivo = path.join(__dirname, '..', 'js', nombre + '.js');
-    // sin filename a propósito: así la cobertura no cuenta estos archivos de navegador
-    vm.runInContext(fs.readFileSync(archivo, 'utf8'), contexto);
-  }
-  return raiz;
+  return cargarModulos(raiz, ORDEN);
 }
 
 test('cada módulo del visualizador trae los métodos de su tema', () => {
@@ -49,7 +41,7 @@ test('Visualizador conserva todos los métodos de dibujo y los modos siguen dibu
   for (const nombres of Object.values(METODOS)) {
     for (const n of nombres) assert.equal(typeof proto[n], 'function', n);
   }
-  for (const n of ['dibujar', 'ponerModo', 'siguientePreset', 'leerAudio', 'iniciar', 'detener']) {
+  for (const n of ['dibujar', 'ponerModo', 'siguientePreset', 'leerAudio', 'pasoDeTiempo', 'desvanecer', 'iniciar', 'detener']) {
     assert.equal(typeof proto[n], 'function', n);
   }
 });

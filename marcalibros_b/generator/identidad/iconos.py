@@ -21,11 +21,14 @@ ICONOS = {
 }
 
 
+TRAZO = 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"'
+
+
 def icono(nombre):
-    return documento_svg(24, 24, f'<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONOS[nombre]}</g>', nombre)
+    return documento_svg(24, 24, f'<g {TRAZO}>{ICONOS[nombre]}</g>', nombre)
 
 
 def sprite():
-    s = "".join(f'<symbol id="{n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{c}</symbol>'
+    s = "".join(f'<symbol id="{n}" viewBox="0 0 24 24" {TRAZO}>{c}</symbol>'
                 for n, c in ICONOS.items())
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="display:none">{s}</svg>\n'

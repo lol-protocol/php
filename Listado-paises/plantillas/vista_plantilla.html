@@ -19,6 +19,7 @@
     <div class="resumen" id="resumen"></div>
   </header>
 
+  <main>
   <figure class="mapa">
     <svg id="svg" viewBox="0 -245 1000 440" role="img" aria-label="Mapa de prioridad por país">
       <defs>
@@ -40,12 +41,14 @@
     <label><input type="checkbox" id="ver-excluidos" checked> Mostrar excluidos</label>
     <label title="Países cuyo índice se aparta de lo que predicen sus datos (informes/sugerencias_indices.md)"><input type="checkbox" id="solo-desvios"> Solo ≠ datos</label>
     <select id="escenario" aria-label="Escenario de ranking"></select>
-    <span class="cuenta" id="cuenta"></span>
+    <span class="cuenta" id="cuenta" role="status"></span>
   </div>
 
   <div class="tabla"><table id="tabla"><thead></thead><tbody></tbody></table></div>
+  <p id="sin-resultados" hidden>Ningún país coincide con la búsqueda y los filtros.</p>
+  </main>
 
-  <p class="pie" id="pie"></p>
+  <footer class="pie" id="pie"></footer>
 </div>
 
 <script>

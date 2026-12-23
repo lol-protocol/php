@@ -56,7 +56,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Registros parroquiales dispersos; mercado pequeño; diáspora grande en Italia, Grecia y EE. UU; corrupción percibida alta (CPI 42)",
+   "comentarios": "Registros parroquiales dispersos; mercado pequeño; diáspora grande en Italia, Grecia y EE. UU.; corrupción percibida alta (CPI 42)",
    "idiomas": [
     "albanés"
    ],
@@ -65,7 +65,7 @@
    "indice_pos_local": 3,
    "prioridad_pos": 9,
    "excluido_pos": false,
-   "comentarios_pos": "Alfabetización alta"
+   "comentarios_pos": "Alfabetización casi universal"
   },
   {
    "codigo": "DE",
@@ -2757,7 +2757,7 @@
    "indice_operabilidad": 2,
    "prioridad_genealogia": 2,
    "excluido_genealogia": false,
-   "comentarios": "Inestabilidad política recurrente; portugués; registros poco digitalizados",
+   "comentarios": "Gobierno militar desde el golpe de noviembre de 2025; inestabilidad política recurrente; portugués; registros poco digitalizados",
    "idiomas": [
     "portugués",
     "criollo guineense"
@@ -2994,7 +2994,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Mercado enorme; registros civiles en proceso de digitalización; regulación de datos (UU PDP) y de plataformas; corrupción alta (índice de Transparencia Internacional por debajo de 35)",
+   "comentarios": "Mercado enorme; registros civiles en proceso de digitalización; regulación de datos (UU PDP) y de plataformas; corrupción percibida alta (CPI 37)",
    "idiomas": [
     "indonesio"
    ],
@@ -3871,7 +3871,7 @@
    "indice_operabilidad": 1,
    "prioridad_genealogia": 1,
    "excluido_genealogia": true,
-   "comentarios": "Gobierno dividido y conflicto armado; sanciones de la ONU en el pasado; registros civiles dañados",
+   "comentarios": "Gobierno dividido y conflicto armado; sanciones de la ONU vigentes (embargo de armas y congelación de activos); registros civiles dañados",
    "idiomas": [
     "árabe"
    ],
@@ -4074,7 +4074,7 @@
    "indice_operabilidad": 2,
    "prioridad_genealogia": 2,
    "excluido_genealogia": false,
-   "comentarios": "Inestabilidad política reciente; registros civiles limitados; malgache y francés",
+   "comentarios": "Gobierno de transición encabezado por un militar desde octubre de 2025; registros civiles limitados; malgache y francés",
    "idiomas": [
     "malgache",
     "francés",
@@ -5369,7 +5369,7 @@
    "indice_operabilidad": 1,
    "prioridad_genealogia": 1,
    "excluido_genealogia": true,
-   "comentarios": "Conflicto armado y Estado frágil; embargo de armas de la ONU",
+   "comentarios": "Conflicto armado y Estado frágil; sanciones y embargo de armas de la ONU a los grupos armados (al Gobierno se le levantó en 2024)",
    "idiomas": [
     "sango",
     "francés"
@@ -5981,7 +5981,7 @@
    "indice_operabilidad": 1,
    "prioridad_genealogia": 1,
    "excluido_genealogia": true,
-   "comentarios": "Caída del régimen en 2024; transición en curso; sanciones y registros destruidos o inaccesibles",
+   "comentarios": "Caída del régimen en 2024; transición en curso; sanciones de EE. UU. y UE levantadas en su mayor parte desde 2025; registros destruidos o inaccesibles",
    "idiomas": [
     "árabe",
     "árabe sirio"
@@ -6165,7 +6165,7 @@
    "indice_pos_local": 1,
    "prioridad_pos": 1,
    "excluido_pos": true,
-   "comentarios_pos": "IP por inglés (mejor recurso listado). Alfabetización muy baja"
+   "comentarios_pos": "IP por inglés (mejor recurso listado)."
   },
   {
    "codigo": "SE",
@@ -6871,7 +6871,7 @@
    "indice_operabilidad": 1,
    "prioridad_genealogia": 2,
    "excluido_genealogia": true,
-   "comentarios": "Sanciones de EE. UU.; crisis económica y control cambiario; pagos casi inviables; español",
+   "comentarios": "Sanciones de EE. UU. aliviadas en 2026 mediante licencias; crisis económica y control cambiario; pagos solo con algunos bancos autorizados; español",
    "idiomas": [
     "español"
    ],

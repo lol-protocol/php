@@ -29,15 +29,15 @@ def tablas_para_la_vista(datos):
     tablas = {}
     for nombre in ("paises", "causas_modernas", "causas_historicas", "epidemias", "hitos_registro", "londres_muertes", "inglaterra_tasas", "revisiones", "modelo_logcuadratico"):
         columnas = COLUMNAS[nombre]
-        tablas[nombre] = {"columnas": columnas, "filas": [[f[c] for c in columnas] for f in datos[nombre]]}
+        tablas[nombre] = {"columnas": columnas, "filas": [[fila[c] for c in columnas] for fila in datos[nombre]]}
     # La esperanza de vida es la tabla grande: solo las columnas que usan las consultas, y con números.
     columnas = ["codigo", "desde", "hasta", "sexo", "edad", "esperanza_restante", "supervivencia_hasta_edad",
                 "incertidumbre_baja", "incertidumbre_alta"]
     tablas["esperanza_vida"] = {"columnas": columnas, "filas": [
-        [f["codigo"], int(f["desde"]), int(f["hasta"]), f["sexo"], int(f["edad"]), float(f["esperanza_restante"]),
-         _numero_o_nulo(f["supervivencia_hasta_edad"]), _numero_o_nulo(f["incertidumbre_baja"]),
-         _numero_o_nulo(f["incertidumbre_alta"])]
-        for f in datos["esperanza_vida"]]}
+        [fila["codigo"], int(fila["desde"]), int(fila["hasta"]), fila["sexo"], int(fila["edad"]), float(fila["esperanza_restante"]),
+         _numero_o_nulo(fila["supervivencia_hasta_edad"]), _numero_o_nulo(fila["incertidumbre_baja"]),
+         _numero_o_nulo(fila["incertidumbre_alta"])]
+        for fila in datos["esperanza_vida"]]}
     return tablas
 
 

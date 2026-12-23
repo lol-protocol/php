@@ -7,7 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   /**
    * Las n barras del espectro, de 0 a 1, repartidas en escala logarítmica entre fMin y fMax.

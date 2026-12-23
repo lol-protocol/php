@@ -35,7 +35,7 @@ final class Help
           --hoy=<AAAA-MM-DD>   Fecha de referencia de --publico (por defecto: hoy)
 
         import:
-          --catalog=<id>       Toma país e idioma de un directorio del catálogo (ver 'catalog list')
+          --catalog=<id>       Toma el país y el id de origen de un directorio del catálogo (ver 'catalog list')
           --country=<XX>       Código de país ISO 3166-1 (por defecto: US; ignorado si se usa --catalog)
           --source=<id>        Id de directorio de origen (ignorado si se usa --catalog)
           --language=<es|en|fr|pt|de|it>  Fuerza el idioma en vez de detectarlo automáticamente

@@ -12,7 +12,11 @@ final class CatalogCommand
         $catalog = new PhoneDirectoryCatalog();
         $sub = $options->args[0] ?? 'list';
 
-        return $sub === 'show' ? self::show($catalog, $options) : self::list($catalog, $options);
+        return match ($sub) {
+            'list' => self::list($catalog, $options),
+            'show' => self::show($catalog, $options),
+            default => throw new CliError('uso: phonedir catalog list | phonedir catalog show <id>'),
+        };
     }
 
     private static function show(PhoneDirectoryCatalog $catalog, Options $options): int
@@ -37,7 +41,7 @@ final class CatalogCommand
         $from = $options->integer('year-from');
         $to = $options->integer('year-to');
         if ($from !== null || $to !== null) {
-            $directories = $catalog->getByYearRange($from ?? 1800, $to ?? 2100);
+            $directories = array_intersect_key($directories, $catalog->getByYearRange($from ?? 1800, $to ?? 2100));
         }
 
         foreach ($directories as $id => $directory) {

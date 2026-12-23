@@ -21,6 +21,8 @@ echo "Ventanas (libros largos)\n";
 $o = Ventanas::oraciones('Llegó. «¿Quién es?», dijo él. — Yo —respondió. Y se fue... luego volvió.');
 comprobar('oraciones corta en punto, signos y raya', $o === ['Llegó.', '«¿Quién es?», dijo él.', '— Yo —respondió.', 'Y se fue... luego volvió.'], json_encode($o, JSON_UNESCAPED_UNICODE) ?: '');
 comprobar('oraciones no corta antes de una minúscula ni dentro de un nombre con título', Ventanas::oraciones('Fue a la venta, y don Pedro lo siguió. era tarde. Nadie dijo nada.') === ['Fue a la venta, y don Pedro lo siguió. era tarde.', 'Nadie dijo nada.']);
+comprobar('la comilla o el paréntesis de cierre se queda con su oración', Ventanas::oraciones('Dijo: «Ya voy.» Luego salió. (Era tarde.) Nadie lo vio.') === ['Dijo: «Ya voy.»', 'Luego salió.', '(Era tarde.)', 'Nadie lo vio.']);
+comprobar('oraciones corta también con comillas tipográficas', Ventanas::oraciones('“Come here.” “I will not.” She left. ‘Why?’ He sat.') === ['“Come here.”', '“I will not.”', 'She left.', '‘Why?’', 'He sat.']);
 $parrafos = [
     ['capitulo' => 'A', 'texto' => 'Y dijo:'],
     ['capitulo' => 'A', 'texto' => 'Esto es lo que dijo, y es largo.'],
@@ -165,7 +167,7 @@ comprobar('dialogo deja la narración fuera de las comillas y no toca lo que no 
 comprobar('una tabla que no existe da null, y una que sí, un Modernizador', Modernizador::paraRuta("$raiz/datos/estaticos/ejemplos/muestra.txt") === null
     && Modernizador::paraRuta("$raiz/pruebas/datos/modernizar-ejemplo.txt") instanceof Modernizador === false);
 
-$parafraseadorModerno = new Parafraseador($es, [], $mod);
+$parafraseadorModerno = new Parafraseador($es, null, $mod);
 comprobar('comprobar acepta lo que sale del pasaje y de la tabla', $parafraseadorModerno->comprobar('ahora usted', 'agora vuestra merced') === true || $parafraseadorModerno->comprobar('Ahora usted lo vio.', 'Agora vuestra merced lo vido.') === false);
 comprobar('comprobar rechaza una palabra que no sale de ningún lado', $parafraseadorModerno->comprobar('Pedro se fue volando', 'Pedro se fue') === false);
 comprobar('comprobar rechaza un texto que no es UTF-8 válido', $parafraseadorModerno->comprobar("Pedro \xC3", 'Pedro') === false);

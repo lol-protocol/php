@@ -68,6 +68,25 @@ final class PruebasIdiomas {
         comprobar("lo que va antes del primer capítulo se cita en el idioma del libro",
                 Libro.desdeTexto("The old man walked slowly to the harbour and the children laughed at him.").pasajes().get(0).capitulo().equals("Beginning")
                 && Libro.desdeTexto("Idioma: ja\n\n老人は港へ歩いた。").pasajes().get(0).capitulo().equals("冒頭"));
+        Libro sangrado = Libro.desdeTexto("　标题：红楼梦\n语言：zh\n\n　第一章 开始\n\n　　钟表匠来了。\n　\n　　他走了。\n\n第２章 海港\n\n　　托马斯坐火车。\n");
+        comprobar("un .txt en chino sangrado con «　» conserva título, capítulos y párrafos", sangrado.titulo().equals("红楼梦")
+                && sangrado.pasajes().equals(java.util.List.of(new Pasaje("第一章 开始", "钟表匠来了。"), new Pasaje("第一章 开始", "他走了。"), new Pasaje("第２章 海港", "托马斯坐火车。"))));
+        comprobar("los pasajes se citan con las comillas de cada idioma", Idioma.cargar("zh").citarPasaje("x").equals("“x”")
+                && Idioma.cargar("ja").citarPasaje("x").equals("「x」") && Idioma.cargar("en").citarPasaje("x").equals("“x”"));
+        // Lo mismo que pruebas/secciones/18-textos-raros.php: antes PHP y Java daban cosas distintas.
+        comprobar("un separador de línea de Unicode dentro del título no lo pierde", Libro.desdeTexto("Título: Uno\u2028Dos\n\nHola.").titulo().equals("Uno\u2028Dos"));
+        comprobar("oraciones y tablas de datos: los espacios de Unicode de los lados no cuentan", Ventanas.oraciones("　Uno. 　Dos.\u00a0\f").equals(java.util.List.of("Uno.", "Dos."))
+                && Lineas.utiles("　# nota\n　\na\tb").equals(java.util.List.of("a\tb")));
+        comprobar("la sigma final griega se pliega como las demás", Plegado.plegar("ΟΔΟΣ").equals("οδοσ") && Plegado.plegar("οδος").equals("οδοσ"));
+        comprobar("a igual uso, los temas van por orden de bytes, también con ideogramas raros",
+                new Conversador(Libro.desdeTexto("Idioma: es\n\nｶﾞ 𠮷野")).responder("resumen").contains("ｶﾞ, 𠮷野"));
+        Conversador raro = new Conversador(Libro.desdeTexto("Idioma: es\n\nHola."));
+        comprobar("una pregunta con solo espacios de Unicode está vacía, y una orden entre ellos es una orden", raro.responder("　\u00a0").equals(Idioma.cargar("es").mensaje("vacia"))
+                && raro.responder("　/original　").equals(Idioma.cargar("es").mensaje("estilo.no-disponible")));
+        comprobar("el punto de una abreviatura o de una inicial no corta la oración", Ventanas.oraciones("She saw Mr. Darcy. E. Gardiner came. It was I. He left.")
+                .equals(java.util.List.of("She saw Mr. Darcy.", "E. Gardiner came.", "It was I.", "He left.")));
+        comprobar("extracto cuenta caracteres como PHP y no parte un emoji", Conversador.extracto("😀".repeat(5), 5).equals("😀".repeat(5))
+                && Conversador.extracto("😀".repeat(6), 5).equals("😀".repeat(5) + "…"));
         comprobar("una frase que empieza como «Capítulo.» o «Chapters» no abre un capítulo",
                 Libro.desdeTexto("Capítulo. Y así se hizo.\n\nChapters of the old book were lost in the village for years and years.").pasajes().size() == 2
                 && Libro.desdeTexto("Capítulo. Y así se hizo.").pasajes().get(0).capitulo().equals("Inicio"));

@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const { acotar } = window.Utilidades;
+  const { acotar } = window.Comun;
   const AppMusica = window.AppMusica;
   const { $, estado, guardarAjustes } = AppMusica;
 

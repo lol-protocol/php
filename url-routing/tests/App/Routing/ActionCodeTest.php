@@ -56,4 +56,15 @@ class ActionCodeTest extends TestCase
         $this->assertNull($router->actionCode('suceso', 'ascendencia'), 'a type with no actions');
         $this->assertNull($this->router('pos')->actionCode('persona', 'ascendencia'), 'the other site has no personas');
     }
+
+    public function testTheDigitsOfAnIdSayItsType(): void
+    {
+        $router = $this->router('genealogy');
+
+        $this->assertSame('persona', $router->typeForId('6128473101'));
+        $this->assertSame('grupo', $router->typeForId('582317'));
+        foreach (['', 'abcdefghij', '612847310a', '-128473101', ' 128473101', '123456789012'] as $noEsUnId) {
+            $this->assertNull($router->typeForId($noEsUnId), var_export($noEsUnId, true));
+        }
+    }
 }

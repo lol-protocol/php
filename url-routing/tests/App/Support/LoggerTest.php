@@ -112,4 +112,14 @@ class LoggerTest extends TestCase
 
         $this->assertMatchesRegularExpression('/\[WARNING\] Algo raro \| \{"id":7\}$/m', (string)file_get_contents($this->archivo));
     }
+
+    public function testAByteThatIsNotUtf8DoesNotEraseTheRestOfTheContext(): void
+    {
+        $logger = $this->nuevo('INFO');
+
+        $logger->warning('Texto raro', ['id' => 7, 'texto' => "a\xFFb"]);
+        $logger->flush();
+
+        $this->assertStringContainsString('{"id":7,"texto":"a\ufffdb"}', (string)file_get_contents($this->archivo));
+    }
 }

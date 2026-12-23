@@ -6,7 +6,7 @@
 (function (raiz) {
   'use strict';
 
-  const { CANAL_BATERIA, acotar } = raiz.Utilidades;
+  const { CANAL_BATERIA, acotar } = raiz.Comun;
   const M = raiz.MidiArchivo;
   const F = raiz.Flac;
   const S = raiz.Sintetizador;

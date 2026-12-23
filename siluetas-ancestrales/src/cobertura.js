@@ -8,8 +8,9 @@ import { ETNIAS_POR_ID } from '../datos/catalogo/etnias/index.js';
 
 export const DESDE = 1700, HASTA = 1950; // las décadas que importan para la genealogía
 
-/** Filas de un CSV con comillas ("a, b" y "" dentro de un campo). Devuelve objetos con los nombres de la primera fila. */
-export function leerCsv(texto) {
+/** Filas de un CSV con comillas ("a, b" y "" dentro de un campo), con o sin la marca BOM que añade Excel. Devuelve objetos con los nombres de la primera fila. */
+export function leerCsv(textoConBom) {
+  const texto = textoConBom.replace(/^\uFEFF/, '');
   const filas = [];
   let fila = [], campo = '', comillas = false;
   for (let i = 0; i < texto.length; i++) {
@@ -26,9 +27,18 @@ export function leerCsv(texto) {
   return resto.map((f) => Object.fromEntries(cab.map((n, i) => [n, f[i] ?? ''])));
 }
 
-/** Países con su prioridad genealógica (mayor = más prioritario), a partir del texto de priorizacion.csv. */
+const COLUMNAS = ['codigo', 'pais', 'region', 'prioridad_genealogia', 'excluido_genealogia', 'motivo_exclusion_genealogia'];
+
+/** Países con su prioridad genealógica (mayor = más prioritario), a partir del texto de priorizacion.csv. Falla si no es ese archivo. */
 export function leerPrioridades(textoCsv) {
-  return leerCsv(textoCsv).map((r) => ({
+  const filas = leerCsv(textoCsv);
+  if (!filas.length) throw new Error('El CSV de prioridades está vacío.');
+  const faltan = COLUMNAS.filter((c) => !(c in filas[0]));
+  if (faltan.length) {
+    const pista = Object.keys(filas[0])[0].includes(';') ? ' Parece separado por punto y coma: debe ir con comas.' : '';
+    throw new Error(`Al CSV de prioridades le faltan las columnas ${faltan.join(', ')}.${pista}`);
+  }
+  return filas.map((r) => ({
     codigo: r.codigo, pais: r.pais, continente: r.region,
     prioridad: Number(r.prioridad_genealogia), excluido: r.excluido_genealogia === 'si', motivo: r.motivo_exclusion_genealogia,
   }));

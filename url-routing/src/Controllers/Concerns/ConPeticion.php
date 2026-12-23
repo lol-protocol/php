@@ -51,6 +51,18 @@ trait ConPeticion
         (new Flash())->set($mensaje);
     }
 
+    /** Whether this request is a POST (a form being sent, not a page being asked for). */
+    protected function esPost(): bool
+    {
+        return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+    }
+
+    /** The path this request asked for, without the query string. */
+    protected function rutaPedida(): string
+    {
+        return (string)strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    }
+
     /** Null when this request's method is one of $permitidos; otherwise a 405 that names them (Allow). */
     protected function exigirMetodo(string ...$permitidos): ?string
     {
@@ -59,8 +71,22 @@ trait ConPeticion
         }
 
         header('Allow: ' . implode(', ', $permitidos));
-        http_response_code(405);
         return ErrorPage::page(405, Textos::t('error.405'));
+    }
+
+    /**
+     * For a URL that shows a form on GET and receives it on POST: null when it was sent with a valid CSRF token;
+     * otherwise the answer, which is the page ($pagina draws it) or the 403 that refuses it.
+     *
+     * @param callable(): string $pagina
+     */
+    protected function paginaSinEnviar(callable $pagina): ?string
+    {
+        if (!$this->esPost()) {
+            return $pagina();
+        }
+
+        return $this->validateCsrfToken() ? null : $this->handleForbidden();
     }
 
     /** Null when this request is a POST with a valid CSRF token; otherwise the 405 or 403 that refuses it. */

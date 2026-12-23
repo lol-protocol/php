@@ -6,7 +6,7 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const T = enNode ? require('./teoria.js') : raiz.Teoria;
-  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   function claveToken(dg, ioi) {
     return dg + '|' + Math.round(ioi * 1000) / 1000;

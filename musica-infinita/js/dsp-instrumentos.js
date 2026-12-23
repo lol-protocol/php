@@ -9,7 +9,7 @@
   const enNode = typeof module !== 'undefined' && module.exports;
   const { frecuencia } = enNode ? require('./dsp-recetas.js') : raiz.DspRecetas;
   const { biquad, normalizar, ruido, aditivo, karplus } = enNode ? require('./dsp-sintesis.js') : raiz.DspSintesis;
-  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   // Cada receta calcula la nota sin normalizar: recibe la nota MIDI, su frecuencia y la tasa de muestreo.
   const RECETAS = {

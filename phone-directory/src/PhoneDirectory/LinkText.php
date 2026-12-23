@@ -2,8 +2,6 @@
 
 namespace PhoneDirectory;
 
-use DefamatoryContentReview\Normalization\AccentFolding;
-
 /** El texto como lo compara RecordLinker: sin tildes, mayúsculas ni signos, y la calle con sus abreviaturas. */
 final class LinkText
 {
@@ -17,10 +15,9 @@ final class LinkText
         return preg_replace('/[^a-z0-9]/', '', TextFolding::fold($text ?? '')) ?? '';
     }
 
-
     public static function street(string $street): string
     {
-        $words = preg_split('/[^a-z0-9]+/', AccentFolding::fold(mb_strtolower($street, 'UTF-8')), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $words = preg_split('/[^a-z0-9]+/', TextFolding::lowerWithoutMarks($street), -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
         return implode(' ', array_map(fn($w) => self::STREET_ABBREVIATIONS[$w] ?? $w, $words));
     }

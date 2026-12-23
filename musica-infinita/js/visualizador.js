@@ -199,6 +199,22 @@
     this.activo = false;
   };
 
+  /** Segundos desde el cuadro anterior; 0,1 como mucho, por si la pestaña estuvo parada. */
+  Visualizador.prototype.pasoDeTiempo = function () {
+    const ya = performance.now();
+    const dt = Math.min(0.1, (ya - this.ultimoCuadro) / 1000);
+    this.ultimoCuadro = ya;
+    return dt;
+  };
+
+  /** Deja una estela: borra una parte (`alfa`) de lo ya dibujado, hacia transparente. */
+  Visualizador.prototype.desvanecer = function (alfa) {
+    const c = this.c2d;
+    c.globalCompositeOperation = 'destination-out';
+    c.fillStyle = 'rgba(0,0,0,' + alfa + ')';
+    c.fillRect(0, 0, this.canvas.width, this.canvas.height);
+  };
+
   Visualizador.prototype.leerAudio = function () {
     this.analizador.getByteFrequencyData(this.frec);
     this.anI.getFloatTimeDomainData(this.ondaI);

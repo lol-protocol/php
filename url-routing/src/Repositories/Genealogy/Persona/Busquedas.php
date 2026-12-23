@@ -47,11 +47,11 @@ trait Busquedas
         // and the ones that are have the same names the real table has.
         $privacidad = $this->privacidad->porFila();
 
-        return array_map(self::normalizar(...), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
             'SELECT ' . $this->resumen() . "
                FROM {$privacidad->personas()} p
               WHERE p.id IN (SELECT q.id FROM personas q
-                              WHERE " . self::sinAcentos("q.nombres || ' ' || q.apellidos") . self::LIKE_ESCAPED . '
+                              WHERE " . self::contiene("q.nombres || ' ' || q.apellidos") . '
                                 AND ' . $privacidad->sqlVisible('q') . $this->sinRetiradas('persona', 'q.id') . '
                               ORDER BY q.apellidos, q.nombres, q.id' . self::page($limit, $offset) . ')
               ORDER BY p.apellidos, p.nombres, p.id',
@@ -62,7 +62,7 @@ trait Busquedas
     /** @return list<array> personas contributed by a user */
     public function aportadasPor(int $usuarioId): array
     {
-        return array_map(self::normalizar(...), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
             'SELECT ' . $this->resumen() . "
                FROM {$this->privacidad->personas()} p
               WHERE p.aportado_por = ? ORDER BY p.creado_en DESC, p.id",

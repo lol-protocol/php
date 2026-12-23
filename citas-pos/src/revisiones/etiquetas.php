@@ -39,8 +39,11 @@ function revisarEtiquetas(array $cita, ?array $segundo, float $minimo): ?array
     } catch (RuntimeException $error) {
         return ['dudoso', 'Las etiquetas no reconstruyen el texto: ' . $error->getMessage()];
     }
+    if ($segundo === null) {
+        return null;
+    }
     $deLaOtra = $segundo['etiquetas'][$cita['id']] ?? null;
-    if ($segundo === null || $deLaOtra === null) {
+    if ($deLaOtra === null) {
         return null;
     }
     $propias = posicionesDePalabras($cita['etiquetas']);

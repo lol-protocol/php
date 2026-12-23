@@ -1,61 +1,13 @@
 // What both modules share lives in leyes-comunes/js/dataset.js; here it is given this module's columns and checks.
 import { parse } from "csv-parse/sync";
-import { createDataset } from "../../../../leyes-comunes/js/dataset.js";
-import { COLUMNS, BUILT_DIR, MASTER_CSV, META_FIELDS, TRANSLATED_FIELDS } from "./constants.js";
+import { createDataset, createParseMaster } from "../../../../leyes-comunes/js/dataset.js";
+import { BUILT_DIR, COLUMNS, MASTER_CSV, META_FIELDS, TRANSLATED_FIELDS } from "./constants.js";
 import { validateRecords } from "./validate-records.js";
 import { validateSources } from "./validate-sources.js";
 
-export {
-  BUNDLE_FILE,
-  CHANGES_FILE,
-  CHANGE_COLUMNS,
-  CONFIDENCE_LEVELS,
-  COUNTRY_FIELDS,
-  DATA_STATUSES,
-  ROW_CHANGE,
-  SCHEMA_VERSION,
-  SOURCES_FILE,
-  SOURCE_COLUMNS,
-  SOURCE_FILE_COLUMNS,
-  SOURCE_URLS_FILE,
-  SOURCE_URL_COLUMNS,
-  STALE_AFTER_DAYS,
-  TRANSLATIONS_FILE,
-  TRANSLATION_COLUMNS,
-  TRANSLATION_LANGS,
-  findLaw,
-  newerSourceWarnings,
-  sourceId,
-  staleSourceWarnings,
-  tldOf,
-  toCsv,
-  todayIso,
-  translationFile,
-  withSideData,
-  writeCsv,
-} from "../../../../leyes-comunes/js/dataset.js";
+export * from "../../../../leyes-comunes/js/dataset.js";
+export const parseMaster = createParseMaster(parse);
 
-export function parseMaster(text) {
-  const records = parse(text, {
-    columns: true,
-    skip_empty_lines: true,
-    bom: true,
-  });
-  const header = records.length ? Object.keys(records[0]) : [];
-  return { records, header };
-}
-
-// Lo que es igual en los dos módulos vive en leyes-comunes/js/dataset.js; aquí se le da lo de este módulo.
-const dataset = createDataset({
-  masterCsv: MASTER_CSV,
-  builtDir: BUILT_DIR,
-  columns: COLUMNS,
-  metaFields: META_FIELDS,
-  translatedFields: TRANSLATED_FIELDS,
-  parseMaster,
-  validateRecords,
-  validateSources,
-});
 export const {
   loadMaster,
   loadSide,
@@ -68,4 +20,13 @@ export const {
   loadAndValidate,
   diffRecords,
   applyWrites,
-} = dataset;
+} = createDataset({
+  masterCsv: MASTER_CSV,
+  builtDir: BUILT_DIR,
+  columns: COLUMNS,
+  metaFields: META_FIELDS,
+  translatedFields: TRANSLATED_FIELDS,
+  parseMaster,
+  validateRecords,
+  validateSources,
+});

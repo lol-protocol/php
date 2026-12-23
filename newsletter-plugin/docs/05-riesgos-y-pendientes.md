@@ -43,7 +43,7 @@ Registradas también en docs/00-inconsistencias.md.
 37. **Caso del abuelo** (9-dic-2026): dentro del alcance. Aviso neutro a familiares con cuenta en el árbol del titular, automático desde que el titular lo activa, y cada familiar puede apagarlo. El evento suma `familiares`; `sensitive_event_destinatario` y `preferencias_aviso.avisar_familia` son propuestas.
 38. **Versión de PHP** (9-dic-2026): 8.3, igual que `cobros-ingresos-funnels/`.
 39. **Resumen para Conce** (9-dic-2026): se versiona como docs/07; no es fuente de verdad.
-40. **Requisito para empezar a implementar** (9-dic-2026): Conce valida el contrato y la lista sensible, y `docs/06` se coteja con el texto oficial. El resto no bloquea el inicio.
+40. **Requisito para empezar a implementar** (9-dic-2026): Conce valida el contrato y la lista sensible, y `docs/06` se coteja con el texto oficial. El resto no bloquea el inicio. Excepción: los cálculos puros (decisión 55).
 41. **Aceptación del familiar** (9-dic-2026): cada familiar acepta una vez, tras una invitación, antes de recibir avisos; puede retirar su aceptación. Base: su consentimiento. La tabla `familiares_aceptados` y que la invitación salga por el adaptador de notificaciones son propuestas.
 42. **Un aviso por persona** (9-dic-2026): quien ya es titular o persona afectada del mismo evento no recibe además el aviso de familiar.
 43. **Independencia del boletín** (9-dic-2026): la baja del boletín no apaga los avisos sensibles; solo el apagado desde Preferencias lo hace.
@@ -58,10 +58,18 @@ Registradas también en docs/00-inconsistencias.md.
 52. **Límite de enlaces nuevos** (10-dic-2026): máximo 3 solicitudes por correo al día, con la misma respuesta y sin guardar el correo en claro.
 53. **Canal de la alerta** (10-dic-2026): correo a una dirección de la plataforma que define cada integración.
 54. **Respaldo del PostgreSQL** (10-dic-2026): lo cubre el respaldo del VPS del host (pendiente 9).
+55. **Excepción para cálculos puros** (23-dic-2026): se pueden implementar antes de cumplir la decisión 40 las funciones que solo calculan, sin base de datos, sin correo y sin datos de personas. La primera es el perfil de frecuencia de Conce (`plugin/Perfil/PerfilConce.php`), y la segunda, su ventana de envío (`plugin/Ventana/VentanaConce.php`). Les siguen el perfil de contenido y la ventana mensual de POS (`PerfilPos.php` y `VentanaPos.php`), y la agrupación de novedades (`plugin/Cola/Agrupacion.php`). Todo lo demás sigue esperando.
+56. **Quien nunca inició sesión** (23-dic-2026): en Conce tiene el perfil latente, un correo cada 30 días.
+57. **Hora del boletín en Conce** (23-dic-2026): la ventana cuenta desde el último envío o, si no hubo ninguno, desde la confirmación del alta, y vence a las 09:00 en la zona de la persona. Nada sale entre las 00:00 y las 09:00: una novedad de madrugada espera.
+58. **Perfiles de POS, casos sin definir** (23-dic-2026): quien tiene entre 1 y 39 títulos es explorador; quien no tiene colección ni actividad no tiene perfil y recibe solo el contenido general.
+59. **Reintentos de POS** (23-dic-2026): hasta que termine el día 15 en Santiago. Quien no lo reciba ese día espera al mes siguiente.
+60. **Novedades repetidas** (23-dic-2026): si la misma novedad está en la cola más de una vez, sale una sola vez en el correo y las demás se retiran.
+61. **Respuesta del adaptador por persona** (23-dic-2026): `emit` y `estado` responden por persona (docs/02, §2). Con una sola respuesta por evento, el reintento repetía el aviso a quien ya lo tenía o dejaba sin él a quien falló. Va en el contrato que valida Conce (pendiente 2).
+62. **Campos cuyo nombre ya revela el dato** (23-dic-2026): el aviso no nombra `filiacion`, `adopcion` ni `marcado_sensible`, ni ningún campo si falta la clasificación. Amplía la decisión 16.
 
 ## Decisiones pendientes
 
-Necesarias antes de implementar.
+Necesarias antes de implementar, salvo los cálculos puros (decisión 55).
 
 1. **Base legal del aviso a familiares** (decisión 41): consentimiento del familiar, decidido; falta confirmar con el texto oficial que baste (docs/06, pregunta 12).
 2. **Contrato del carril de notificaciones:** propuesta de firmas en docs/02, pendiente de validación con Conce (decisión 11). Incluye `clasificacion` en el evento (decisión 9).

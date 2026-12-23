@@ -35,6 +35,21 @@ final class Cli
         exit(2);
     }
 
+    /**
+     * Los programas no descargan nada: si una de las rutas es una URL, lo dice y termina con código 2 (error de uso).
+     *
+     * @param list<string> $rutas
+     */
+    public static function sinUrls(array $rutas): void
+    {
+        foreach ($rutas as $ruta) {
+            if (Lote::esUrl($ruta)) {
+                fwrite(STDERR, "$ruta: esto no descarga nada; guarda el archivo y pásame la ruta.\n");
+                exit(2);
+            }
+        }
+    }
+
     /** Un archivo de entrada que no existe o no se pudo abrir: lo dice y termina con código 1. */
     public static function noSePudoLeer(string $ruta): never
     {
@@ -98,7 +113,7 @@ final class Cli
     /** Un entero de `$minimo` en adelante; si el valor no lo es, lo dice y termina con código 2. */
     public static function entero(string $opcion, string $valor, int $minimo): int
     {
-        if (preg_match('/^\d+$/', $valor) !== 1 || (int) $valor < $minimo) {
+        if (preg_match('/^\d+\z/', $valor) !== 1 || (int) $valor < $minimo) {
             fwrite(STDERR, "$opcion pide un número entero de $minimo en adelante (llegó «{$valor}»)\n");
             exit(2);
         }
@@ -118,7 +133,7 @@ final class Cli
     /** Una fecha AAAA-MM-DD que existe; si el valor no lo es, lo dice y termina con código 2. */
     public static function fecha(string $opcion, string $valor): string
     {
-        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $valor, $m) !== 1 || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})\z/', $valor, $m) !== 1 || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
             fwrite(STDERR, "$opcion pide una fecha real AAAA-MM-DD (llegó «{$valor}»)\n");
             exit(2);
         }

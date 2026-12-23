@@ -1,7 +1,6 @@
 // spa — compare strings of the interface.
 export default {
   "compare.title": "Comparación de leyes",
-  "compare.criterion": "Criterio",
   "compare.scope": "Ámbito",
   "compare.applies_to": "Se aplica a",
   "compare.key_requirements": "Requisitos clave",
@@ -15,7 +14,6 @@ export default {
   "compare.frameworks": "Participa en",
   "compare.frameworks_not": "No participa en",
   "compare.needTwo": "Selecciona leyes de al menos 2 países distintos para compararlas.",
-  "compare.onlyDiff": "Mostrar solo las filas que difieren ({count})",
   "compare.enactment_date": "Promulgada",
   "compare.effective_date": "En vigor",
   "compare.jurisdiction": "Jurisdicción",

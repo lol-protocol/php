@@ -42,12 +42,16 @@ def renderizar_receta(receta, manifiesto, *, usuario, almacen=None, densidad=1):
             raise ErrorEditor("la frase es demasiado larga para el marcalibros")
         tono, ratio, velo = tono_legible(caja, t.get("tono"))
         if velo:
-            contrario = TONOS_TEXTO["oscuro" if tono == "claro" else "claro"]
-            base.paste(Image.blend(caja, Image.new("RGB", caja.size, contrario), velo), (x0 * densidad, y0 * densidad))
+            base.paste(Image.blend(caja, Image.new("RGB", caja.size, color_contrario(tono)), velo), (x0 * densidad, y0 * densidad))
         lienzo = pintar_texto(base.convert("RGBA"), {"bloques": bloques, "color": TONOS_TEXTO[tono]}, densidad / ESCALA)
         base = lienzo.convert("RGB")
         info = {"tono": tono, "contraste": round(ratio, 2), "velo": velo}
     return base, info
+
+
+def color_contrario(tono):
+    """El color del velo: el del otro tono de texto."""
+    return TONOS_TEXTO["oscuro" if tono == "claro" else "claro"]
 
 
 def tono_legible(caja, pedido):
@@ -57,11 +61,11 @@ def tono_legible(caja, pedido):
     orden = [pedido] if pedido else []
     orden += [t for t in (mejor_texto(caja)[0], "claro", "oscuro") if t not in orden]
     for tono in orden:
-        if contraste_texto(caja, tono) >= MIN_CONTRASTE_TEXTO:
-            return tono, contraste_texto(caja, tono), 0.0
-        contrario = TONOS_TEXTO["oscuro" if tono == "claro" else "claro"]
+        r = contraste_texto(caja, tono)
+        if r >= MIN_CONTRASTE_TEXTO:
+            return tono, r, 0.0
         for op in OPACIDADES_VELO:
-            r = contraste_texto(Image.blend(caja, Image.new("RGB", caja.size, contrario), op), tono)
+            r = contraste_texto(Image.blend(caja, Image.new("RGB", caja.size, color_contrario(tono)), op), tono)
             if r >= MIN_CONTRASTE_TEXTO:
                 return tono, r, op
     raise ErrorEditor("el texto no se puede leer sobre esta imagen; prueba con otra o sin texto")

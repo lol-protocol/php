@@ -10,18 +10,8 @@ trait Connection
         if ($this->pdo !== null) {
             return $this->pdo;
         }
-        $host = getenv('DB_HOST') ?: 'localhost';
-        $port = getenv('DB_PORT') ?: '3306';
         try {
-            $this->pdo = new PDO(
-                "mysql:host=$host;port=$port;charset=utf8mb4",
-                getenv('DB_USER') ?: 'root',
-                getenv('DB_PASSWORD') ?: '',
-                [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                ]
-            );
+            $this->pdo = connectDatabase();
         } catch (PDOException $e) {
             $this->error('Database connection failed: ' . $e->getMessage());
         }

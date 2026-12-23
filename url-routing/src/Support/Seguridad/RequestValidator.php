@@ -46,6 +46,7 @@ class RequestValidator
         return array_values($codes);
     }
 
+    /** Trims and caps at $maxLength BYTES; mb_strcut never leaves half of a multi-byte character at the end. */
     public static function validateString(mixed $value, int $maxLength = 1000): string|null
     {
         if (!is_string($value)) {
@@ -53,7 +54,7 @@ class RequestValidator
         }
         $value = trim($value);
         if (strlen($value) > $maxLength) {
-            $value = substr($value, 0, $maxLength);
+            $value = mb_strcut($value, 0, $maxLength, 'UTF-8');
         }
         return $value;
     }

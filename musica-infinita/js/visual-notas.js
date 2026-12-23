@@ -7,7 +7,7 @@
 (function (raiz) {
   'use strict';
 
-  const { CANAL_BATERIA } = raiz.Utilidades;
+  const { CANAL_BATERIA } = raiz.Comun;
   const VP = raiz.VisualPuro;
 
   const COLOR_VOZ = { melodia: [255, 214, 92], acordes: [120, 170, 255], bajo: [255, 96, 140], arpegio: [120, 255, 200], contra: [200, 140, 255], bateria: [200, 200, 200], midi: [255, 180, 120] };
@@ -57,9 +57,7 @@
       const W = this.canvas.width;
       const H = this.canvas.height;
       const ahora = this.motor.ctx.currentTime;
-      const ya = performance.now();
-      const dt = Math.min(0.1, (ya - this.ultimoCuadro) / 1000);
-      this.ultimoCuadro = ya;
+      const dt = this.pasoDeTiempo();
       const s = this.particulas;
       const az = Math.random;
       const calma = this.movimientoReducido ? 0.4 : 1; // menos partículas y más lentas
@@ -106,9 +104,7 @@
 
       // la estela se desvanece hacia transparente (con un fondo oscuro encima se quedaban restos
       // por el redondeo a 8 bits); la página pone el fondo
-      c.globalCompositeOperation = 'destination-out';
-      c.fillStyle = 'rgba(0,0,0,0.2)';
-      c.fillRect(0, 0, W, H);
+      this.desvanecer(0.2);
       c.globalCompositeOperation = 'lighter';
       const escala = W / 1280;
       for (let i = 0; i < s.max; i++) {

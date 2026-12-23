@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Dominio\Dinero;
 use App\Nucleo\Database;
 use PDO;
 
@@ -54,7 +55,7 @@ final class NotaCreditoRepository
         $stmt->execute([
             ':boleta_id' => $datos['boleta_id'],
             ':cliente_id' => $datos['cliente_id'],
-            ':monto' => $datos['monto'],
+            ':monto' => Dinero::paraLaBase($datos['monto']),
             ':moneda_codigo' => $datos['moneda_codigo'],
             ':fecha' => $datos['fecha'],
             ':motivo' => $datos['motivo'],

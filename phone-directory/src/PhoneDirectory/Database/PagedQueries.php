@@ -2,7 +2,6 @@
 
 namespace PhoneDirectory\Database;
 
-
 /**
  * One page of a query, for EntityPDODatabase: paging that never leaves a page short because of rows a reader may not see.
  *

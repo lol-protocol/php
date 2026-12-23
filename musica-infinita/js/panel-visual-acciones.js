@@ -20,11 +20,10 @@
     $('preset-guardar').addEventListener('click', function () {
       const nombre = (raiz.prompt('Nombre del ajuste:', vis.presetEnUso().nombre) || '').trim();
       if (!nombre) return;
-      const p = VP.validar(Object.assign(vis.presetEnUso(), { nombre: nombre }));
-      if (!p) return;
-      // si ya hay uno propio con ese nombre, se reemplaza; los de fábrica no se pisan
-      if (VP.PRESETS.some(function (x) { return x.nombre === p.nombre; })) p.nombre += ' (mío)';
-      vis.presetsUsuario = vis.presetsUsuario.filter(function (x) { return x.nombre !== p.nombre; }).concat([p]);
+      const valido = VP.validar(Object.assign(vis.presetEnUso(), { nombre: nombre }));
+      if (!valido) return;
+      const p = VP.comoPropio(valido);
+      vis.presetsUsuario = VP.agregarPropio(vis.presetsUsuario, p);
       guardarPropios();
       vis.ponerPreset(p, vis.fijo);
       llenarLista();
@@ -37,7 +36,7 @@
         app.avisar('Los ajustes de fábrica no se borran.');
         return;
       }
-      vis.presetsUsuario = vis.presetsUsuario.filter(function (x) { return x.nombre !== p.nombre; });
+      vis.presetsUsuario = VP.sinPropio(vis.presetsUsuario, p.nombre);
       guardarPropios();
       vis.ponerPreset(VP.PRESETS[0], vis.fijo);
       llenarLista();
@@ -54,10 +53,7 @@
       if (!f) return;
       try {
         const r = VP.importar(await f.text());
-        for (const p of r.presets) {
-          if (VP.PRESETS.some(function (x) { return x.nombre === p.nombre; })) p.nombre += ' (mío)';
-          vis.presetsUsuario = vis.presetsUsuario.filter(function (x) { return x.nombre !== p.nombre; }).concat([p]);
-        }
+        for (const p of r.presets) vis.presetsUsuario = VP.agregarPropio(vis.presetsUsuario, p);
         guardarPropios();
         llenarLista();
         app.avisar(r.presets.length + ' ajustes importados' + (r.rechazados ? ', ' + r.rechazados + ' descartados por inválidos' : '') + '.');

@@ -32,7 +32,7 @@ class VistaTest(unittest.TestCase):
 
     def test_las_causas_delicadas_de_la_vista_son_causas_que_existen(self):
         import re as _re
-        bloque = _re.search(r"DELICADAS: \{([^}]*)\}", self.html).group(1)
+        bloque = _re.search(r"DELICADAS = \{([^}]*)\}", self.html).group(1)
         ids = set(_re.findall(r"(\w+): 1", bloque))
         self.assertEqual(ids, set(comun.CAUSAS_DELICADAS))
         self.assertLessEqual(ids, {c["id"] for c in self.datos["causas_modernas"]})

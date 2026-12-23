@@ -6,19 +6,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
+const { cargar: cargarModulos } = require('./ayudas/modulos.js');
 
 function cargar() {
-  const ventana = {};
-  ventana.window = ventana;
-  const contexto = vm.createContext(ventana);
-  for (const nombre of ['panel-visual-controles', 'panel-visual-acciones', 'panel-visual']) {
-    // sin filename a propósito: así la cobertura no cuenta estos archivos de navegador
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', nombre + '.js'), 'utf8'), contexto);
-  }
-  return ventana;
+  return cargarModulos({}, ['panel-visual-controles', 'panel-visual-acciones', 'panel-visual']);
 }
 
 test('cada módulo del panel trae su montaje y PanelVisual expone crear', () => {

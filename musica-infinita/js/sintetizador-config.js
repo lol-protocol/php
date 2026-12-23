@@ -6,7 +6,7 @@
 (function (raiz) {
   'use strict';
 
-  const { CANAL_BATERIA } = raiz.Utilidades;
+  const { CANAL_BATERIA } = raiz.Comun;
 
   // Configuración de cada canal (por voz del generador).
   const CANALES = {

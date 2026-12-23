@@ -12,16 +12,15 @@
     return String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]);
   }
 
-  function nombre20(b, i) {
+  /** Texto de hasta `largo` bytes, que termina en el primer cero. */
+  function nombre20Largo(b, i, largo) {
     let s = '';
-    for (let k = 0; k < 20 && b[i + k]; k++) s += String.fromCharCode(b[i + k]);
+    for (let k = 0; k < largo && b[i + k]; k++) s += String.fromCharCode(b[i + k]);
     return s.trim();
   }
 
-  function nombre20Largo(b, p, l) {
-    let s = '';
-    for (let k = 0; k < l && b[p + k]; k++) s += String.fromCharCode(b[p + k]);
-    return s.trim();
+  function nombre20(b, i) {
+    return nombre20Largo(b, i, 20);
   }
 
   function interseccion(a, c) {

@@ -9,8 +9,6 @@ from nucleo.rutas import del_catalogo
 from .subidas import ErrorEditor
 
 
-
-
 @lru_cache(maxsize=1)
 def motivos_validos():
     datos = del_catalogo("motivos.yaml")

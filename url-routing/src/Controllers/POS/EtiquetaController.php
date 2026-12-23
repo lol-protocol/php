@@ -10,12 +10,17 @@ use App\Repositories\POS\CatalogoRepository;
 /** Etiqueta (tag) — 6-digit id. */
 class EtiquetaController extends BaseController
 {
+    private function repo(): CatalogoRepository
+    {
+        return new CatalogoRepository($this->db());
+    }
+
     /**
      * @param array<string, mixed> $params
      */
     public function show(array $params = []): string
     {
-        $repo = new CatalogoRepository($this->db());
+        $repo = $this->repo();
         return $this->renderFound($params, $repo->etiqueta(...), 'pos/etiqueta/show', 'etiqueta');
     }
 
@@ -24,7 +29,7 @@ class EtiquetaController extends BaseController
      */
     public function productos(array $params = []): string
     {
-        $repo = new CatalogoRepository($this->db());
+        $repo = $this->repo();
         return $this->renderFound($params, $repo->etiqueta(...), 'pos/etiqueta/productos', 'etiqueta',
             fn(int $id) => ['productos' => $repo->productosConEtiqueta($id)]);
     }

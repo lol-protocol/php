@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
-use App\Controllers\Genealogy\ExclusionSolicitud\Avisos;
+use App\Controllers\Concerns\ConFormularioPublico;
+use App\Controllers\Genealogy\ExclusionSolicitud\Confirmacion;
 use App\Controllers\Genealogy\ExclusionSolicitud\Cupo;
+use App\Controllers\Genealogy\ExclusionSolicitud\ErroresDelFormulario;
 use App\Repositories\Genealogy\ExclusionRepository;
 use App\Support\Nucleo\ServiceLocator;
-use App\Support\Web\FormularioPublico;
 
 /**
  * /q/{id}/ — anyone can ask for a persona not to be shown: the person, a direct relative if they died, or a proxy.
@@ -27,8 +28,10 @@ use App\Support\Web\FormularioPublico;
  */
 class ExclusionSolicitudController extends BaseController
 {
-    use Avisos;
+    use ConFormularioPublico;
+    use Confirmacion;
     use Cupo;
+    use ErroresDelFormulario;
 
     /** A request a visitor may send per hour (EXCLUSION_MAX_POR_HORA). One hour is RateLimiter::VENTANA_MAXIMA. */
     private const MAX_POR_HORA = 3;
@@ -49,35 +52,25 @@ class ExclusionSolicitudController extends BaseController
 
         // The shape of the id, never whether it exists.
         $id = (string)($params['ruta'][0] ?? '');
-        if (!ctype_digit($id) || $id[0] === '0' || ServiceLocator::getInstance()->getRouter()->typeForLength(strlen($id)) !== 'persona') {
+        if (ServiceLocator::getInstance()->getRouter()->typeForId($id) !== 'persona' || $id[0] === '0') {
             return $this->handleNotFound();
         }
 
-        $datos = ['id' => $id, 'errores' => [], 'valores' => []];
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            return view('genealogy/exclusion/pedir', $datos);
-        }
-        if (!$this->validateCsrfToken()) {
-            return $this->handleForbidden();
-        }
-
-        if ($this->postString(FormularioPublico::CAMPO_TRAMPA) !== '') {
-            // A bot: the same answer a person gets, without storing anything.
-            return $this->confirmar($id);
-        }
-
         $valores = ['solicitante' => $this->postString('solicitante'), 'motivo' => $this->postString('motivo')];
-        $errores = [];
-        foreach (['solicitante' => ExclusionRepository::SOLICITANTES, 'motivo' => ExclusionRepository::MOTIVOS] as $campo => $lista) {
-            if (!in_array($valores[$campo], $lista, true)) {
-                $errores[$campo] = 'Elige una de las opciones.';
-            }
-        }
-        if ($errores !== []) {
-            http_response_code(422);
-            return view('genealogy/exclusion/pedir', ['errores' => $errores, 'valores' => $valores] + $datos);
-        }
 
+        return $this->responderFormulario(
+            'genealogy/exclusion/pedir',
+            ['id' => $id],
+            $valores,
+            self::errores(...),
+            descartar: fn(): string => $this->confirmar($id),
+            recibir: fn(): string => $this->recibir($id, $valores),
+        );
+    }
+
+    /** @param array{solicitante: string, motivo: string} $valores */
+    private function recibir(string $id, array $valores): string
+    {
         $repo = new ExclusionRepository($this->db());
         $negado = $this->sinCupo($repo, self::MAX_POR_HORA, self::MAX_PENDIENTES);
         if ($negado !== null) {

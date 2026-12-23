@@ -43,11 +43,11 @@ final class Epidemias
             }
         }
         $resultado = [];
-        foreach ($this->tablas->filas('epidemias') as $f) {
-            $desde = (int) $f['desde'];
-            $hasta = $f['hasta'] === '' ? null : (int) $f['hasta'];
-            $regiones = explode(';', $f['regiones']);
-            $paises = array_values(array_filter(explode(';', $f['paises']), fn (string $c): bool => $c !== ''));
+        foreach ($this->tablas->filas('epidemias') as $fila) {
+            $desde = (int) $fila['desde'];
+            $hasta = $fila['hasta'] === '' ? null : (int) $fila['hasta'];
+            $regiones = explode(';', $fila['regiones']);
+            $paises = array_values(array_filter(explode(';', $fila['paises']), fn (string $codigo): bool => $codigo !== ''));
             if (!($desde <= $anio && ($hasta === null || $anio <= $hasta))) {
                 continue;
             }
@@ -57,7 +57,7 @@ final class Epidemias
             if ($pais !== null && !(in_array($pais, $paises, true) || ($paises === [] && in_array($regionDelPais, $regiones, true)))) {
                 continue;
             }
-            $resultado[] = ['regiones' => $regiones, 'paises' => $paises] + $f;
+            $resultado[] = ['regiones' => $regiones, 'paises' => $paises] + $fila;
         }
         usort($resultado, fn (array $a, array $b): int => [(int) $a['desde'], $a['id']] <=> [(int) $b['desde'], $b['id']]);
 
@@ -71,7 +71,7 @@ final class Epidemias
      */
     public function hitosDe(string $codigo): array
     {
-        $hitos = array_values(array_filter($this->tablas->filas('hitos_registro'), fn (array $f): bool => $f['codigo'] === $codigo));
+        $hitos = array_values(array_filter($this->tablas->filas('hitos_registro'), fn (array $fila): bool => $fila['codigo'] === $codigo));
         usort($hitos, fn (array $a, array $b): int => (int) $a['desde'] <=> (int) $b['desde']);
 
         return $hitos;

@@ -3,11 +3,9 @@ import csv
 
 from csv_gutenberg.lista import CAMPOS, filas as filas_de_lista
 from modelo import anios_de_vida, autor_del_libro, obra_base, obras_del_libro
+from qa import MUERTE_MAXIMA  # un autor muerto después sigue con derechos: no está en Gutenberg salvo excepciones
 
 from .consulta import consultar
-
-
-MUERTE_CON_DERECHOS = 1955  # como en qa.MUERTE_MAXIMA: un autor muerto después no está en Gutenberg salvo excepciones
 
 
 def elegir_candidato(candidatos):
@@ -37,7 +35,7 @@ def prellenar(config, buscar=consultar, movimiento=None):
                     if coincide and not autor["obras"][v - 1].get("de"):
                         por_obra.setdefault(v, []).append(libro)
             ids_base = {}
-            for v, obra in enumerate(autor["obras"], 1):
+            for v in range(1, len(autor["obras"]) + 1):
                 fila = filas[f"{mov['id']}-{autor['id']}-{v:02d}"]
                 if v in por_obra:
                     elegido = elegir_candidato(por_obra[v])
@@ -54,7 +52,7 @@ def prellenar(config, buscar=consultar, movimiento=None):
                     filas[f"{mov['id']}-{autor['id']}-{v:02d}"].update(
                         estado="verificado", id=base["id"], nota=f"tema de «{obra['de']}» (id de la obra)")
             anios = anios_de_vida(autor.get("epoca"))
-            if not libros and anios and anios[1] > MUERTE_CON_DERECHOS:
+            if not libros and anios and anios[1] > MUERTE_MAXIMA:
                 filas[f"{mov['id']}/{autor['id']}"].update(estado="no_disponible", nota=f"sin libros en Gutendex; murió en {anios[1]}")
     return list(filas.values())
 

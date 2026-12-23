@@ -26,7 +26,8 @@ Desde la carpeta del módulo (`privacy-laws/` o `copyright-laws/`):
 
 Desde la raíz del repositorio:
 
-- `node leyes-comunes/comprobar-copias.js` (las 49 copias iguales en los dos módulos)
+- `node leyes-comunes/copiar-web.js` (después de editar algo en `leyes-comunes/web/`: lo copia a los dos módulos)
+- `node leyes-comunes/comprobar-copias.js` (los envoltorios idénticos en los dos módulos)
 - `node --test 'leyes-comunes/*.test.js'`
 
 ## 🪟 Si trabajas desde Windows

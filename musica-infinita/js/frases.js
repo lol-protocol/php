@@ -11,7 +11,7 @@
   const { PROGRESIONES_MODALES, CADENCIAS, PROGRESIONES } = enNode ? require('./progresiones.js') : raiz.Progresiones;
   const { cercaDeTonica, centrar } = enNode ? require('./voces.js') : raiz.Voces;
   const { simplificarTipo } = enNode ? require('./modelo.js') : raiz.Modelo;
-  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Pone la cadencia en los últimos acordes de una lista de {raizRel, tipo}. */
   function aplicarCadencia(acordes, modo, cadencia) {

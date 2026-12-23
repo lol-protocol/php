@@ -9,7 +9,7 @@
   const enNode = typeof module !== 'undefined' && module.exports;
   const T = enNode ? require('./teoria.js') : raiz.Teoria;
   const { GRADO_MIN, GRADO_MAX } = enNode ? require('./progresiones.js') : raiz.Progresiones;
-  const { CANAL_BATERIA, acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { CANAL_BATERIA, acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   function esTiempoFuerte(p, pc) {
     if (Math.abs(p - Math.round(p)) > 1e-6) return false;

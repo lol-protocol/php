@@ -58,8 +58,8 @@
     window.Almacen.cargarAjustes(estado.ajustes);
     const a = estado.ajustes;
     // lo guardado puede estar editado o dañado: cada valor vuelve a su rango
-    const rango = { volumen: [0, 1], fidelidad: [0, 1], variacion: [0, 1], colorModal: [0, 1], contra: [0, 1], cambiosCompas: [0, 1], tempo: [0.6, 1.4], reverb: [0, 1.2] };
-    for (const k of Object.keys(rango)) a[k] = Math.min(rango[k][1], Math.max(rango[k][0], a[k]));
+    const { RANGOS, enRango } = window.SesionesSaneado;
+    for (const k of Object.keys(RANGOS)) a[k] = enRango(k, a[k]);
     if (a.estilo !== 'auto' && !Object.prototype.hasOwnProperty.call(G.ESTILOS, a.estilo)) a.estilo = 'auto';
     if (V.MODOS.indexOf(a.modoVisual) < 0) a.modoVisual = AJUSTES_POR_OMISION.modoVisual;
     if (a.bits !== '16' && a.bits !== '24') a.bits = '16';

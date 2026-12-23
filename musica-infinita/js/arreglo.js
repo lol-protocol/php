@@ -12,7 +12,7 @@
   const { ROTULO_MODO } = enNode ? require('./progresiones.js') : raiz.Progresiones;
   const { patronAcordes, patronBajo, patronArpegio } = enNode ? require('./patrones.js') : raiz.Patrones;
   const { esTiempoFuerte, conducir } = enNode ? require('./voces.js') : raiz.Voces;
-  const { CANAL_BATERIA, acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { CANAL_BATERIA, acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   const CANAL = { melodia: 0, acordes: 1, bajo: 2, arpegio: 3, contra: 4, bateria: CANAL_BATERIA };
 

@@ -32,12 +32,12 @@ final class Tablas
         /** @var array<string, list<array{int, int, float, float|null, array{float, float}|null}>> */
         return $this->memorizar('periodosDeEsperanza', function (): array {
             $periodos = [];
-            foreach ($this->filas('esperanza_vida') as $f) {
-                $clave = $f['codigo'] . '|' . $f['sexo'] . '|' . (int) $f['edad'];
+            foreach ($this->filas('esperanza_vida') as $fila) {
+                $clave = $fila['codigo'] . '|' . $fila['sexo'] . '|' . (int) $fila['edad'];
                 $periodos[$clave][] = [
-                    (int) $f['desde'], (int) $f['hasta'], (float) $f['esperanza_restante'],
-                    $f['supervivencia_hasta_edad'] === '' ? null : (float) $f['supervivencia_hasta_edad'],
-                    $f['incertidumbre_baja'] === '' ? null : [(float) $f['incertidumbre_baja'], (float) $f['incertidumbre_alta']],
+                    (int) $fila['desde'], (int) $fila['hasta'], (float) $fila['esperanza_restante'],
+                    $fila['supervivencia_hasta_edad'] === '' ? null : (float) $fila['supervivencia_hasta_edad'],
+                    $fila['incertidumbre_baja'] === '' ? null : [(float) $fila['incertidumbre_baja'], (float) $fila['incertidumbre_alta']],
                 ];
             }
 
@@ -51,8 +51,8 @@ final class Tablas
         /** @var array<int, array{0: int, 1: int}> */
         return $this->memorizar('londres', function (): array {
             $muertes = [];
-            foreach ($this->filas('londres_muertes') as $f) {
-                $muertes[(int) $f['anio']] = [(int) $f['muertes_totales'], (int) $f['muertes_viruela']];
+            foreach ($this->filas('londres_muertes') as $fila) {
+                $muertes[(int) $fila['anio']] = [(int) $fila['muertes_totales'], (int) $fila['muertes_viruela']];
             }
 
             return $muertes;
@@ -64,7 +64,7 @@ final class Tablas
     {
         /** @var list<array{int, float, float}> */
         return $this->memorizar('inglaterra', fn (): array => array_map(
-            fn (array $f): array => [(int) $f['anio'], (float) $f['natalidad'], (float) $f['mortalidad']],
+            fn (array $fila): array => [(int) $fila['anio'], (float) $fila['natalidad'], (float) $fila['mortalidad']],
             $this->filas('inglaterra_tasas'),
         ));
     }

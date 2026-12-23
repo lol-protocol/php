@@ -23,6 +23,7 @@ etiqueta.titulo	titel
 etiqueta.autor	autor|autorin|verfasser
 etiqueta.idioma	sprache
 etiqueta.capitulo	kapitel
+abreviaturas	Hr|Fr|Frl|Dr|Prof|St|Mr|Mrs|Mme|Mlle
 intencion.saludo.inicio	hallo|guten morgen|guten tag|guten abend|servus|gruss gott|hi
 intencion.ayuda.contiene	hilfe|was kann ich fragen
 intencion.autor.contiene	wer hat das buch geschrieben|wer hat geschrieben|wer schrieb|wer ist der autor|wer ist die autorin|autor des buches|wer hat es geschrieben
@@ -64,6 +65,8 @@ mensaje.seccion	Abschnitt {n}
 mensaje.web.titulo	Chat mit Büchern
 mensaje.web.sub	Frag ein Buch. Es antwortet mit seinen eigenen Textstellen.
 mensaje.web.libro	Buch
+mensaje.web.opciones	Optionen
+mensaje.web.conversacion	Gespräch
 mensaje.web.estilo-original	Den Text so zeigen, wie ihn der Autor geschrieben hat
 mensaje.web.usar-ia	Antwort mit KI (Claude) formulieren
 mensaje.web.ia-nota	Wenn aktiv, werden deine Frage, die letzten Runden und die gefundenen Stellen an die Anthropic-API gesendet (nicht das ganze Buch).
@@ -85,6 +88,7 @@ mensaje.web.etiqueta.ia	Mit KI aus Stellen des Buchs formuliert
 mensaje.error.libro	Dieses Buch ist nicht verfügbar.
 mensaje.error.larga	Die Frage ist zu lang (höchstens {max} Zeichen).
 mensaje.error.ia	Der KI-Modus ist nicht verfügbar. {motivo}
+mensaje.error.ia-fallo	Claude war nicht erreichbar: {motivo} Das steht im Buch.
 mensaje.error.ilegible	Dieses Buch konnte nicht gelesen werden: {motivo}
 mensaje.error.sin-texto	Dieses Buch enthält keinen lesbaren Text.
 mensaje.cli.cabecera	„{titulo}“, {autor} — {n} Textstellen ({idioma}).

@@ -92,12 +92,15 @@ final class Validacion
         return null;
     }
 
-    /** true si $fecha es una fecha real en formato Y-m-d (rechaza "2026-02-30", texto suelto, etc.). */
+    /**
+     * true si $fecha es una fecha real en formato Y-m-d (rechaza "2026-02-30", texto suelto, etc.). El anio 0000
+     * tambien se rechaza: PHP lo da por bueno, pero PostgreSQL no lo tiene y la consulta terminaba en un 500.
+     */
     public static function fechaEsValida(string $fecha): bool
     {
         $leida = \DateTimeImmutable::createFromFormat('Y-m-d', $fecha);
 
-        return $leida !== false && $leida->format('Y-m-d') === $fecha;
+        return $leida !== false && $leida->format('Y-m-d') === $fecha && $fecha >= '0001-01-01';
     }
 
     /**

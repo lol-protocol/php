@@ -178,8 +178,7 @@
     }
     let presets = actual.presets.slice();
     for (const p of importado.presets) {
-      const q = VP.PRESETS.some(function (x) { return x.nombre === p.nombre; }) ? Object.assign({}, p, { nombre: p.nombre + ' (mío)' }) : p;
-      presets = presets.filter(function (x) { return x.nombre !== q.nombre; }).concat([q]);
+      presets = VP.agregarPropio(presets, p);
       resumen.presetsNuevos++;
     }
     return { favoritos: favoritos, listas: listas, presets: presets, resumen: resumen };

@@ -32,7 +32,9 @@ trait MedidasDeLaIlustrada
     private const SUBTITULO_TAMANO_MAX = 4.2;
     /** Autor: distancia de su línea base al margen inferior, tamaño y espaciado entre letras. */
     private const AUTOR_ARRIBA_DEL_MARGEN = 4.0;
-    private const AUTOR = [4.4, 3.0, 0.9];
+    private const AUTOR_TAMANO_MAX = 4.4;
+    private const AUTOR_TAMANO_MIN = 3.0;
+    private const AUTOR_ESPACIADO = 0.9;
     /** Línea de acento entre la imagen y el título: grosor. */
     private const FILETE_ALTO = 1.2;
 }

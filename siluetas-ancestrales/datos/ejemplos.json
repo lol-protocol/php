@@ -662,6 +662,59 @@
     }
   },
   {
+    "archivo": "gesto-pensativo",
+    "opciones": {
+      "atuendo": "europa-xix-mayor",
+      "semilla": 2,
+      "sexo": "m",
+      "edad": 70,
+      "saludo": "ninguno",
+      "pose": {
+        "manos": "pensativo"
+      }
+    }
+  },
+  {
+    "archivo": "gesto-mano-de-visera",
+    "opciones": {
+      "atuendo": "tamil-hombre",
+      "semilla": 4,
+      "sexo": "m",
+      "edad": 30,
+      "saludo": "ninguno",
+      "pose": {
+        "brazoLibre": "visera"
+      }
+    }
+  },
+  {
+    "archivo": "gesto-brazos-abiertos",
+    "opciones": {
+      "atuendo": "celta-mujer",
+      "semilla": 3,
+      "sexo": "f",
+      "edad": 35,
+      "saludo": "ninguno",
+      "pose": {
+        "manos": "abiertas"
+      }
+    }
+  },
+  {
+    "archivo": "espalda-manos-a-la-espalda",
+    "opciones": {
+      "atuendo": "tamil-hombre",
+      "semilla": 4,
+      "sexo": "m",
+      "edad": 30,
+      "saludo": "ninguno",
+      "vista": "espalda",
+      "pose": {
+        "manos": "espalda"
+      }
+    }
+  },
+  {
     "archivo": "saludo-ambas-manos",
     "opciones": {
       "atuendo": "kushita-mujer",
@@ -723,6 +776,68 @@
           "atuendo": "maori-mujer",
           "sexo": "f",
           "edad": 27
+        }
+      ]
+    }
+  },
+  {
+    "archivo": "hoja-por-epoca",
+    "tipo": "hoja",
+    "opciones": {
+      "semilla": 2,
+      "titulo": "Hoja de contacto por época",
+      "columnas": 5,
+      "agrupar": "epoca",
+      "personas": [
+        {
+          "atuendo": "egipto-mujer-comun",
+          "sexo": "f",
+          "edad": 30
+        },
+        {
+          "atuendo": "roma-mujer-comun",
+          "sexo": "f",
+          "edad": 40
+        },
+        {
+          "atuendo": "vikingo-hombre",
+          "sexo": "m",
+          "edad": 35
+        },
+        {
+          "atuendo": "inca-mujer",
+          "sexo": "f",
+          "edad": 30
+        },
+        {
+          "atuendo": "colonial-mestizo",
+          "sexo": "m",
+          "edad": 45
+        },
+        {
+          "atuendo": "bavaro-antiguo-hombre",
+          "sexo": "m",
+          "edad": 50
+        },
+        {
+          "atuendo": "eeuu-pionera",
+          "sexo": "f",
+          "edad": 33
+        },
+        {
+          "atuendo": "vasco-pastor-1930",
+          "sexo": "m",
+          "edad": 60
+        },
+        {
+          "atuendo": "cubana-1950",
+          "sexo": "f",
+          "edad": 28
+        },
+        {
+          "atuendo": "huaso",
+          "sexo": "m",
+          "edad": 55
         }
       ]
     }

@@ -22,20 +22,20 @@ function archivosExistentes(string $carpeta = CARPETA_PIEZAS): array
 }
 
 /**
- * Qué falta o sobra en CARPETA_PIEZAS respecto de lo que se generaría.
+ * Qué falta o sobra en la carpeta (por defecto CARPETA_PIEZAS) respecto de lo que se generaría.
  *
  * @param array<string, string> $archivos
  * @return list<string>
  */
-function diferenciasConLoGuardado(array $archivos): array
+function diferenciasConLoGuardado(array $archivos, string $carpeta = CARPETA_PIEZAS): array
 {
     $diferencias = [];
     foreach ($archivos as $ruta => $contenido) {
-        if (!is_file(CARPETA_PIEZAS . '/' . $ruta) || file_get_contents(CARPETA_PIEZAS . '/' . $ruta) !== $contenido) {
+        if (!is_file($carpeta . '/' . $ruta) || file_get_contents($carpeta . '/' . $ruta) !== $contenido) {
             $diferencias[] = "$ruta no está al día";
         }
     }
-    foreach (array_diff(archivosExistentes(), array_keys($archivos)) as $sobra) {
+    foreach (array_diff(archivosExistentes($carpeta), array_keys($archivos)) as $sobra) {
         $diferencias[] = "$sobra sobra (ya no se genera)";
     }
     return $diferencias;

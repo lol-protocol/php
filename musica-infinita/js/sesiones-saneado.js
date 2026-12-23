@@ -8,7 +8,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   const VERSION_FORMATO = 1;
   const FORMATO = 'musica-infinita-sesion';
@@ -40,6 +40,16 @@
     return t || porOmision || '';
   }
 
+  function enRango(clave, v) {
+    return acotar(v, RANGOS[clave][0], RANGOS[clave][1]);
+  }
+
+  /** Copia a[k] en out[k], dentro de su rango; si falta o no es un número, no copia nada. */
+  function copiarNumero(a, k, out) {
+    const v = Number(a[k]);
+    if (a[k] != null && a[k] !== '' && Number.isFinite(v)) out[k] = enRango(k, v);
+  }
+
   /**
    * Los ajustes que cambian la música, saneados: solo claves conocidas, los números dentro de
    * sus rangos y el estilo entre los permitidos (opciones.estilos) o «auto». Lo que falta o
@@ -54,8 +64,7 @@
         if (typeof a.estilo === 'string' && (a.estilo === 'auto' || !o.estilos || o.estilos.indexOf(a.estilo) >= 0)) out.estilo = a.estilo;
         continue;
       }
-      const v = Number(a[k]);
-      if (a[k] != null && a[k] !== '' && Number.isFinite(v)) out[k] = acotar(v, RANGOS[k][0], RANGOS[k][1]);
+      copiarNumero(a, k, out);
     }
     return out;
   }
@@ -65,10 +74,7 @@
     const o = opciones || {};
     const out = sanearAjustes(a, o);
     if (!a || typeof a !== 'object') return out;
-    for (const k of ['volumen', 'reverb']) {
-      const v = Number(a[k]);
-      if (a[k] != null && a[k] !== '' && Number.isFinite(v)) out[k] = acotar(v, RANGOS[k][0], RANGOS[k][1]);
-    }
+    for (const k of ['volumen', 'reverb']) copiarNumero(a, k, out);
     if (typeof a.modoVisual === 'string' && (!o.modos || o.modos.indexOf(a.modoVisual) >= 0)) out.modoVisual = a.modoVisual;
     if (typeof a.autoVisual === 'boolean') out.autoVisual = a.autoVisual;
     if (a.bits === '16' || a.bits === '24' || a.bits === 16 || a.bits === 24) out.bits = String(a.bits);
@@ -152,6 +158,7 @@
     VERSION_FORMATO: VERSION_FORMATO,
     FORMATO: FORMATO,
     GENERACION: GENERACION,
+    RANGOS: RANGOS,
     MAX: MAX,
     sanearAjustes: sanearAjustes,
     sanearAjustesApp: sanearAjustesApp,
@@ -163,6 +170,8 @@
     mismosAjustes: mismosAjustes,
     mismasCanciones: mismasCanciones,
     mismasPistas: mismasPistas,
+    acotar: acotar,
+    enRango: enRango,
   };
 
   if (enNode) {

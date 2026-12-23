@@ -9,7 +9,7 @@ import { geometriaCabeza, PEINADOS, BARBAS, TOCADOS } from '../figura/cabeza/cab
 import { PLANTILLAS } from '../ropa/plantillas/index.js';
 import { prendasDeEspalda } from '../figura/espalda.js';
 import { crearPintor } from './pintor.js';
-import { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza } from './capas.js';
+import { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza, capaManoEnCabeza } from './capas.js';
 import { ensamblarSvg } from './ensamblar.js';
 import { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto } from './elementos-svg.js';
 import { validarPersona } from './validar-persona.js';
@@ -23,7 +23,7 @@ export function renderizar(persona, opciones = {}) {
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
   const vista = opciones.vista ?? persona.vista ?? 'frente';
   validarPersona(persona, { detalle: nivel, contorno, vista });
-  const M = medidas(persona.cuerpo);
+  const M = medidas({ ...persona.cuerpo, vista });
   const G = geometriaCabeza(M, persona.rostro);
   const piel = persona.piel;
   const { cx } = M;
@@ -56,7 +56,7 @@ export function renderizar(persona, opciones = {}) {
 
   const sp = { fill: piel };
   const E = { M, G, persona, piel, espalda, prendas, peinado, barba, toc, girar, giraLista, sp, capa, detalles, figuras, colorPelo };
-  const cuerpo = capasDetras(E) + capasPiel(E) + capasRopa(E) + capaSaludo(E) + capaBrazosAlFrente(E) + capasCabeza(E);
+  const cuerpo = capasDetras(E) + capasPiel(E) + capasRopa(E) + capaSaludo(E) + capaBrazosAlFrente(E) + capasCabeza(E) + capaManoEnCabeza(E);
 
   const svg = ensamblarSvg({ persona, M, cuerpo, pref, espalda, plano, fondo, ctx, degradados, caminos, idsSilueta });
   return opciones.compacto ? compactar(svg) : svg;

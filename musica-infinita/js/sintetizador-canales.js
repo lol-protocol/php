@@ -6,7 +6,7 @@
 (function (raiz) {
   'use strict';
 
-  const { CANAL_BATERIA } = raiz.Utilidades;
+  const { CANAL_BATERIA } = raiz.Comun;
   const { CANALES, CANAL_GENERICO } = raiz.SintetizadorConfig;
 
   const metodos = {

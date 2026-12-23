@@ -85,4 +85,19 @@ class PhoneDirectoryDatabaseSurnameSoundTest extends PhoneDirectoryDatabaseCase
         $this->assertSame([], $this->database->findBySurnameSound('Smith'));
         $this->assertCount(1, $this->database->findBySurnameSound('Jones'));
     }
+
+    public function testARomanianSurnameIsFoundWithoutItsMarks(): void
+    {
+        $this->database->insert(new PhoneDirectoryEntry("\u{218}ERBAN, Ion", 'RO', "Strada Bucure\u{219}ti 1"));
+
+        $this->assertCount(1, $this->database->findBySurnameSound('Serban'));
+        $this->assertCount(1, $this->database->findByName('serban'));
+    }
+
+    public function testTheLanguageCodeMayComeInCapitals(): void
+    {
+        $this->database->insert(new PhoneDirectoryEntry(fullName: 'Ana Baldez Soto', countryCode: 'MX', street: 'Calle Juárez 9', language: 'ES'));
+
+        $this->assertCount(1, $this->database->findBySurnameSound('Valdez', 'ES'));
+    }
 }

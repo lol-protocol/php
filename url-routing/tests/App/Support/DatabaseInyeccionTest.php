@@ -18,6 +18,13 @@ final class DatabaseInyeccionTest extends PruebaDeDatabase
         $this->db()->insert('personas', ['nombre) VALUES (1); DROP TABLE personas; --' => 'x']);
     }
 
+    public function testInsertRejectsAColumnNameWithATrailingNewline(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->db()->insert('personas', ["nombre\n" => 'x']);
+    }
+
     public function testInsertRejectsInjectedTableName(): void
     {
         $this->expectException(\InvalidArgumentException::class);

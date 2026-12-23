@@ -10,7 +10,7 @@ export function makeMain({ dataset, recordChanges, writeRecorded }) {
     const options = parseArgs(argv);
     const gitShow = (rev, path) => execFileSync("git", ["show", `${rev}:./${path}`], { cwd: ROOT, encoding: "utf-8", maxBuffer: 64 * 1024 * 1024 });
     const recorded = recordChanges({ ...options, gitShow });
-    const { entries, all, changes, addedSince } = recorded;
+    const { entries, addedSince } = recorded;
     if (options.check) {
       const missing = unrecorded(entries, addedSince);
       if (!missing.length) {

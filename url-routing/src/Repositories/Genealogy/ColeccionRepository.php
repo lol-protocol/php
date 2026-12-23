@@ -24,12 +24,7 @@ final class ColeccionRepository extends Repository
             [$id]
         );
 
-        if ($row !== null) {
-            // SQLite returns 0/1 where PostgreSQL returns a real boolean.
-            $row['publica'] = (bool)$row['publica'];
-        }
-
-        return $row;
+        return $row === null ? null : self::conBooleano('publica')($row);
     }
 
     /**
@@ -41,7 +36,7 @@ final class ColeccionRepository extends Repository
     public function buscar(string $texto, int $limit = 50, int $offset = 0, bool $incluirPrivadas = false): array
     {
         return $this->db->fetchAll(
-            'SELECT id, nombre FROM colecciones WHERE ' . self::sinAcentos('nombre') . self::LIKE_ESCAPED
+            'SELECT id, nombre FROM colecciones WHERE ' . self::contiene('nombre')
                 . ($incluirPrivadas ? '' : ' AND publica') . $this->sinRetiradas('coleccion', 'colecciones.id') . ' ORDER BY nombre, id'
                 . self::page($limit, $offset),
             [self::patron($texto)]

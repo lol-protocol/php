@@ -30,6 +30,10 @@ function aplicarIdioma() {
     const texto = t(e.dataset.tPlaceholder);
     if (texto) e.placeholder = texto;
   }
+  for (const e of document.querySelectorAll('[data-t-aria]')) {
+    const texto = t(e.dataset.tAria);
+    if (texto) e.setAttribute('aria-label', texto);
+  }
   // La casilla del estilo solo tiene sentido en un libro con tabla de modernización.
   const conEstilos = !!opcion && opcion.dataset.estilos === '1';
   campoEstilo.hidden = !conEstilos;

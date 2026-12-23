@@ -9,6 +9,7 @@ from pruebas.calculo import CalculoPorPais
 from pruebas.catalogo import Catalogo
 from pruebas.comun import AyudantesComunes
 from pruebas.descarga import Descarga, Reintentos
+from pruebas.despliegue import ArgumentosDelDespliegue
 from pruebas.documentos import Documentos
 from pruebas.exportes import Exportes
 from pruebas.generador import GeneradorDeTablas
@@ -23,7 +24,7 @@ from pruebas.punta_a_punta_datos import PrepararDatosDePuntaAPunta
 from pruebas.punta_a_punta_lenguas import PrepararLenguasDePuntaAPunta
 from pruebas.resumen import ResumenDelReadme
 from pruebas.sugerencias import Sugerencias
-from pruebas.validacion import ErroresDeEdicion, OrdenYTextos, ValidacionDeFilas
+from pruebas.validacion import ErroresDeEdicion, OrdenYTextos, ReglasEntreArchivos, ValidacionDeFilas
 
 __all__ = [
     "CalculoPorPais",
@@ -31,6 +32,7 @@ __all__ = [
     "AyudantesComunes",
     "Descarga",
     "Reintentos",
+    "ArgumentosDelDespliegue",
     "Documentos",
     "Exportes",
     "GeneradorDeTablas",
@@ -51,5 +53,6 @@ __all__ = [
     "Sugerencias",
     "ErroresDeEdicion",
     "OrdenYTextos",
+    "ReglasEntreArchivos",
     "ValidacionDeFilas",
 ]

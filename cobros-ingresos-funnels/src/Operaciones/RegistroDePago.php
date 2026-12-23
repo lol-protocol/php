@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Operaciones;
 
+use App\Dominio\ReglasDeCliente;
 use App\Dominio\ReglasDePago;
 use App\Http\EnvioUnico;
 use App\Nucleo\Database;
@@ -48,9 +49,12 @@ final class RegistroDePago
 
             if ($clienteElegido === null) {
                 return ['error' => 'Elegí un cliente válido.'];
+            } elseif ($clienteElegido['anonimizado_en'] !== null) {
+                return ['error' => ReglasDeCliente::MENSAJE_ANONIMIZADO];
             } elseif (($errorDeCampos = ReglasDePago::errorDeLosCampos($fechaPago, $metodo, $monto, $moneda)) !== null) {
                 return ['error' => $errorDeCampos];
-            } elseif ($boletaId > 0 && !ReglasDePago::boletaEsValidaParaCliente($boleta, $clienteId)) {
+            } elseif ($boletaId !== 0 && !ReglasDePago::boletaEsValidaParaCliente($boleta, $clienteId)) {
+                // 0 es un anticipo; un id negativo no es ninguna boleta y terminaba en un 500 de la base.
                 return ['error' => 'La boleta elegida no es válida para este cliente.'];
             } elseif ($boleta !== null && ($errorContraLaBoleta = ReglasDePago::errorContraLaBoleta($fechaPago, $monto, $boleta)) !== null) {
                 return ['error' => $errorContraLaBoleta];

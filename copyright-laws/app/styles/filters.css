@@ -291,7 +291,8 @@ label.check .count {
   margin: 0 0 var(--spacing-md);
 }
 
-.card-grid dt {
+.card-grid dt,
+.detail-grid dt {
   color: var(--color-text-muted);
   font-size: 0.75rem;
   font-weight: 600;
@@ -311,7 +312,7 @@ label.check .count {
   margin: 0;
 }
 
-/* "Not a party" badges: outlined so they never read as a membership. */
+/* "Does not take part" badges: outlined so they never read as a membership. */
 .badge.badge-outline {
   background-color: transparent;
   color: var(--color-text);
@@ -358,14 +359,6 @@ label.check .count {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--spacing-md);
   margin: var(--spacing-md) 0;
-}
-
-.detail-grid dt {
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
 
 .detail-grid dd {

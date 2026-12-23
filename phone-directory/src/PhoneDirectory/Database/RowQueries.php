@@ -44,7 +44,7 @@ trait RowQueries
     /** @return Row|null */
     protected function findOneByPhone(string $phone): ?array
     {
-        $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE phone_number = :phone LIMIT 1';
+        $sql = 'SELECT * FROM ' . $this->getTableName() . ' WHERE phone_number = :phone ORDER BY id LIMIT 1';
         $stmt = $this->connection()->prepare($sql);
         $stmt->execute([':phone' => $phone]);
 
@@ -52,6 +52,9 @@ trait RowQueries
     }
 
     /**
+     * @deprecated since 2026-12: nothing calls it; the finders go through queryShown(), and this one returns every
+     * row without the privacy filter, so a new reader should not use it.
+     *
      * @param SqlParams $params
      * @return list<TEntity>
      */
@@ -64,7 +67,12 @@ trait RowQueries
         return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
     }
 
-    /** @return list<TEntity> */
+    /**
+     * @deprecated since 2026-12: nothing calls it; getAll() goes through queryShown(), and this one returns every
+     * row without the privacy filter, so a new reader should not use it.
+     *
+     * @return list<TEntity>
+     */
     protected function getAllOrdered(string $orderBy = 'id'): array
     {
         $sql = sprintf(DatabaseConstants::QUERY_GET_ALL, $this->getTableName(), $orderBy);
@@ -75,9 +83,18 @@ trait RowQueries
 
     protected function deleteById(int $id): bool
     {
-        $sql = sprintf(DatabaseConstants::QUERY_DELETE_BY_ID, $this->getTableName());
+        return $this->changeRow(sprintf(DatabaseConstants::QUERY_DELETE_BY_ID, $this->getTableName()), [':id' => $id]);
+    }
+
+    /**
+     * Runs an UPDATE or a DELETE of one row; false when there is no such row.
+     *
+     * @param SqlParams $params
+     */
+    protected function changeRow(string $sql, array $params): bool
+    {
         $stmt = $this->connection()->prepare($sql);
-        $stmt->execute([':id' => $id]);
+        $stmt->execute($params);
 
         return $stmt->rowCount() > 0;
     }

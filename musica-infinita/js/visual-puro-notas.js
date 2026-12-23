@@ -8,7 +8,7 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const { MATIZ_ESTILO } = enNode ? require('./visual-puro-ajustes.js') : raiz.VisualPuroAjustes;
-  const { CANAL_BATERIA, acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { CANAL_BATERIA, acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Posición horizontal (0..1) de una nota en la pantalla de partículas: grave a la izquierda. */
   function xDeNota(nota, notaMin, notaMax) {

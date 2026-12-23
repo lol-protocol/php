@@ -9,18 +9,11 @@
   const enNode = typeof module !== 'undefined' && module.exports;
   const { TEMPO_POR_OMISION, leerAscii, textoMeta, buscarTexto, u16, u32 } = enNode ? require('./midi-bytes.js') : raiz.MidiBytes;
   const { leerPista, crearReloj } = enNode ? require('./midi-pista.js') : raiz.MidiPista;
-  const { aBytes } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { leerArchivo } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Lee un MIDI. Lanza un Error con un mensaje claro si el archivo no es un MIDI o está dañado. */
   function leer(datos) {
-    const b = aBytes(datos);
-    try {
-      return leerBytes(b);
-    } catch (e) {
-      // un archivo dañado puede hacer que el lector se salga de sus límites: se dice como lo que es
-      if (e instanceof RangeError || e instanceof TypeError) throw new Error('El archivo MIDI está dañado o incompleto', { cause: e });
-      throw e;
-    }
+    return leerArchivo(datos, leerBytes, 'El archivo MIDI está dañado o incompleto');
   }
 
   /** La cabecera MThd: formato, número de pistas, división de tiempo y dónde empiezan las pistas. */

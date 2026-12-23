@@ -31,11 +31,10 @@ final class Ventana
                 return null;
             }
 
-            $datos = stream_get_contents($handle);
-            $peticiones = array_filter(
-                $datos !== false ? (json_decode($datos, true) ?: []) : [],
-                fn($marca) => $marca > $inicio
-            );
+            // A file that is not a list of times (a disk that filled up half way) counts as empty: read as anything else
+            // it would be a 500 for this client until the sweep takes it.
+            $guardadas = json_decode((string)stream_get_contents($handle), true);
+            $peticiones = array_filter(is_array($guardadas) ? $guardadas : [], static fn(mixed $marca): bool => is_int($marca) && $marca > $inicio);
 
             if (count($peticiones) >= $maxPeticiones) {
                 // The window frees a place when its oldest request falls out of it. With a limit of 0 (or less) there is no

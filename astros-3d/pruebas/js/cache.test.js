@@ -27,11 +27,17 @@ test('nunca pasa del tope: expulsa el menos usado y avisa con su clave y su valo
   assert.deepEqual(c.claves(), ['b', 'c']);
 });
 
-test('leer una entrada la salva: la menos usada pasa a ser otra', () => {
+/** Una caché con tope 2, ya llena con 'a' y 'b', y la lista de lo que va expulsando. */
+function cacheConDos() {
   const expulsados = [];
   const c = crearCacheLru(2, (k) => expulsados.push(k));
   c.poner('a', 1);
   c.poner('b', 2);
+  return { c, expulsados };
+}
+
+test('leer una entrada la salva: la menos usada pasa a ser otra', () => {
+  const { c, expulsados } = cacheConDos();
   c.obtener('a');        // 'a' pasa a ser la más reciente
   c.poner('c', 3);       // debe salir 'b'
   assert.deepEqual(expulsados, ['b']);
@@ -39,10 +45,7 @@ test('leer una entrada la salva: la menos usada pasa a ser otra', () => {
 });
 
 test('volver a poner una clave existente no la duplica ni expulsa nada', () => {
-  const expulsados = [];
-  const c = crearCacheLru(2, (k) => expulsados.push(k));
-  c.poner('a', 1);
-  c.poner('b', 2);
+  const { c, expulsados } = cacheConDos();
   c.poner('a', 10);
   assert.equal(c.tamano, 2);
   assert.equal(c.obtener('a'), 10);

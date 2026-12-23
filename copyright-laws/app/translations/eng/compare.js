@@ -1,7 +1,6 @@
 // eng — compare strings of the interface.
 export default {
   "compare.title": "Copyright protection comparison",
-  "compare.criterion": "Criterion",
   "compare.protection_type": "Protection type",
   "compare.term_of_protection": "Term of protection",
   "compare.author_rights": "Author rights",
@@ -15,5 +14,4 @@ export default {
   "compare.notes": "Notes",
   "compare.needTwo": "Select laws from at least 2 different jurisdictions to compare.",
   "compare.enforcement_body": "Enforcement body",
-  "compare.onlyDiff": "Show only rows that differ ({count})",
 };

@@ -11,7 +11,7 @@
   const T = enNode ? require('./teoria.js') : raiz.Teoria;
   const { ESTILOS } = enNode ? require('./estilos.js') : raiz.Estilos;
   const { MODOS_COLOR } = enNode ? require('./progresiones.js') : raiz.Progresiones;
-  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Métodos que generador.js añade al prototipo de Generador. */
   const metodos = {

@@ -128,3 +128,13 @@ test('desde los 65 años se prefiere el traje de persona mayor de la región; a 
   for (const a of buscarAtuendos({ edad: 40 })) assert.ok(!(a.edades && a.edades[0] >= 65), `adulto con ${a.id}`);
   for (const a of buscarAtuendos({ edad: 8 })) assert.ok(!(a.edades && a.edades[0] >= 65), `niño con ${a.id}`);
 });
+
+test('el tocado de una anciana ya lo lleva una mujer adulta de su región y de su época', () => {
+  const ancianas = mayores.filter((a) => a.sexo === 'f');
+  const cubiertas = ancianas.filter((a) => a.tocados.some((t) => t !== 'ninguno'));
+  assert.ok(cubiertas.length >= 29, `ancianas con tocado: ${cubiertas.length}`);
+  for (const a of cubiertas) for (const t of a.tocados.filter((x) => x !== 'ninguno')) {
+    assert.ok(ATUENDOS.some((b) => !b.edades && b.sexo !== 'm' && b.region === a.region && b.tocados.includes(t)
+      && b.epoca[0] <= a.epoca[1] && b.epoca[1] >= a.epoca[0]), `${a.id}: ninguna adulta de ${a.region} lleva ${t}`);
+  }
+});

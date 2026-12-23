@@ -40,6 +40,7 @@ final class SupresionCorreccionesRepositoryTest extends PruebaDeSupresionReposit
             [6128479777, 'personas.apellidos', null, 'No existe la persona'],
             [self::ELLA, 'apellidos', null, 'no es una tabla.columna'],
             [self::ELLA, "personas.apellidos'; DROP TABLE personas", null, 'no es una tabla.columna'],
+            [self::ELLA, "personas.apellidos\n", null, 'no es una tabla.columna'],
             [self::ELLA, 'personas.apellidos', 99, 'No existe el pedido de retiro 99'],
             [self::ELLA, 'personas.apellidos', 2, 'no es sobre la persona'],
         ] as [$id, $que, $pedido, $mensaje]) {

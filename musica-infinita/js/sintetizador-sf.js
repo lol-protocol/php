@@ -6,7 +6,7 @@
 (function (raiz) {
   'use strict';
 
-  const { CANAL_BATERIA, acotar } = raiz.Utilidades;
+  const { CANAL_BATERIA, acotar } = raiz.Comun;
   const SF = raiz.SoundFont;
   const { receta, PRERENDER } = raiz.Dsp;
 
