@@ -68,7 +68,7 @@ No necesita Composer ni base de datos. El estado se guarda en `var/estado.json`,
 - `bin/usuarios.php`: alta, baja, cambio de rol y de clave.
 - `bin/programados.php`: agendar, listar, cancelar y `ejecutar` (el del cron).
 - `pruebas/ejecutar.php` y `pruebas/panel.php`: las pruebas; cada tema está en `pruebas/casos/` y `pruebas/panel/`.
-- `phpstan.neon.dist`: PHPStan nivel 6 sobre `src`, `bin` y `panel` (lo corre la CI).
+- `phpstan.neon.dist`: PHPStan nivel 8 sobre `src`, `bin` y `panel` (lo corre la CI).
 - `00-CONTEXTO_IA.md`, `02-PENDIENTES.md` y `01-CAMBIOS.md`: el contexto para otra IA, lo que queda por hacer y el registro de los pulidos.
 - `var/`: estado (`estado.json`), registros (`cambios.jsonl` y `accesos.jsonl`), usuarios, la última escena y los cambios programados. Fuera de git.
 

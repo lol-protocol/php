@@ -18,9 +18,7 @@ class RespuestaFalsa:
 
 class BajarTest(unittest.TestCase):
     def setUp(self):
-        self._tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self._tmp.cleanup)
-        self.ruta = Path(self._tmp.name) / "sub" / "a.csv"
+        self.ruta = carpeta_temporal(self) / "sub" / "a.csv"
         parche = mock.patch.object(descargar_fuentes.time, "sleep")
         self.dormir = parche.start()
         self.addCleanup(parche.stop)

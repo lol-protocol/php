@@ -78,7 +78,8 @@ final class Gutenberg
                 $salida[] = '';
             }
             foreach ($c['parrafos'] as $parrafo) {
-                if (preg_match('/^#|^(?:title|author|language|idioma|titulo|autor)\s*:/iu', $parrafo) === 1 || Libro::esEncabezadoDeCapitulo($parrafo)) {
+                $parrafo = self::sinMarcas($parrafo);
+                if (TextoPlano::seLeeComoEncabezado($parrafo)) {
                     $avisos[] = 'una línea del cuerpo parece un encabezado y se leerá como tal: ' . mb_substr($parrafo, 0, 60);
                 }
                 $salida[] = $parrafo;
@@ -86,6 +87,12 @@ final class Gutenberg
             }
         }
         return ['texto' => rtrim(implode("\n", $salida)) . "\n", 'capitulos' => $n, 'avisos' => $avisos];
+    }
+
+    /** Las marcas del texto plano de Gutenberg: «_cursiva_» queda sin guiones bajos, y «--» pasa a la raya «—» que representa. */
+    private static function sinMarcas(string $parrafo): string
+    {
+        return (string) preg_replace(['/(?<![\p{L}\p{N}_])_([^_]+)_(?![\p{L}\p{N}_])/u', '/(?<!-)--(?!-)/'], ['$1', '—'], $parrafo);
     }
 
     /** El valor de «Campo: valor» en el encabezado de Gutenberg, o vacío. */

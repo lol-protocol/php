@@ -1,7 +1,6 @@
 // fra — compare strings of the interface.
 export default {
   "compare.title": "Comparaison de la protection du droit d'auteur",
-  "compare.criterion": "Critère",
   "compare.protection_type": "Type de protection",
   "compare.term_of_protection": "Durée de protection",
   "compare.author_rights": "Droits de l'auteur",
@@ -15,5 +14,4 @@ export default {
   "compare.notes": "Remarques",
   "compare.needTwo": "Sélectionnez des lois d'au moins 2 juridictions différentes pour les comparer.",
   "compare.enforcement_body": "Organisme compétent",
-  "compare.onlyDiff": "Afficher seulement les lignes qui diffèrent ({count})",
 };

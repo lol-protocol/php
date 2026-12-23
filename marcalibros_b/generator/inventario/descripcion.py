@@ -20,7 +20,7 @@ POR_ARCHIVO = {
     "datos/generados/manifest.json": "Índice generado de todas las piezas del catálogo (id, archivo, paleta, región, lengua…).",
     "datos/estaticos/catalogo/motivos.yaml": "Biblioteca de motivos: qué dibuja cada uno y en qué movimientos aparece.",
     "datos/estaticos/esquemas/diseno.schema.json": "Esquema JSON de un diseño del editor.",
-    "datos/estaticos/esquemas/marca.schema.json": "Esquema JSON de una marca (identidad) del editor.",
+    "datos/estaticos/esquemas/marca.schema.json": "Esquema JSON de una marca guardada en un texto (posición, etiqueta e id del diseño).",
     "editor/index.html": "El editor web de marcalibros: el HTML de una página estática que carga editor.css, los módulos de editor/js/ y datos/generados/editor-datos.js.",
     "editor/editor.css": "Estilo del editor web (tokens de la marca de Plataforma POS).",
     "datos/generados/editor-datos.js": "Los datos del generador que usa el editor (franja, tonos, paletas, límites y catálogo), generados por editor_datos.py.",
@@ -48,14 +48,16 @@ def de_python(texto):
 
 
 def de_texto(ruta, texto):
-    """Cabecera de un Markdown, YAML, INI o CSV; vacío si no hay."""
+    """Cabecera de un Markdown, YAML, INI o módulo del editor; vacío si no hay."""
     if ruta.endswith(".md"):
         m = re.match(r"\s*#+\s*(.+)", texto)
         return m.group(1).strip() if m else ""
     if ruta.endswith((".yaml", ".ini", ".gitignore", ".txt")):
-        for l in texto.split("\n")[:6]:
-            if l.startswith("#"):
-                return l.lstrip("# ").strip()
+        for linea in texto.split("\n")[:6]:
+            if linea.startswith("#"):
+                return linea.lstrip("# ").strip()
+    if ruta.startswith("editor/") and ruta.endswith(".js") and texto.startswith("//"):
+        return primera_linea(texto).lstrip("/ ")
     return ""
 
 

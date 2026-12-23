@@ -82,9 +82,9 @@ trait Listados
 
         $eventos = [];
         foreach (array_chunk(array_column($pedidos, 'id'), 500) as $ids) {
-            $marcas = implode(', ', array_fill(0, count($ids), '?'));
+            $interrogantes = self::interrogantes(count($ids));
             foreach ($this->db->fetchAll(
-                "SELECT pedido_id, ocurrido_en, estado, nota FROM pedido_retiro_eventos WHERE pedido_id IN ({$marcas}) ORDER BY pedido_id, orden",
+                "SELECT pedido_id, ocurrido_en, estado, nota FROM pedido_retiro_eventos WHERE pedido_id IN ({$interrogantes}) ORDER BY pedido_id, orden",
                 $ids
             ) as $e) {
                 $eventos[$e['pedido_id']][] = ['ocurrido_en' => $e['ocurrido_en'], 'estado' => $e['estado'], 'nota' => $e['nota']];

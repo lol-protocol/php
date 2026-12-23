@@ -26,7 +26,7 @@ trait Archivos
     /** Removes this class's day files older than DIAS_QUE_SE_GUARDAN, and nothing else. */
     private function depurar(): void
     {
-        $limite = Tiempo::utcDia($this->hoy() - self::DIAS_QUE_SE_GUARDAN * 86400);
+        $limite = Tiempo::utcDia($this->hoy() - self::DIAS_QUE_SE_GUARDAN * Tiempo::DIA);
         foreach (glob($this->dir . '/' . self::PREFIJO . '*.tsv') ?: [] as $archivo) {
             if (preg_match('/^' . self::PREFIJO . '(\d{4}-\d{2}-\d{2})\.tsv$/', basename($archivo), $m) === 1 && $m[1] < $limite) {
                 @unlink($archivo);

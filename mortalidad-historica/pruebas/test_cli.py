@@ -7,9 +7,7 @@ from .apoyo import *  # noqa: F401,F403
 
 class CliTest(unittest.TestCase):
     def setUp(self):
-        self._tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self._tmp.cleanup)
-        self.carpeta = Path(self._tmp.name)
+        self.carpeta = carpeta_temporal(self)
         self.por_idioma = self.carpeta / "por-idioma"
         self.por_idioma.mkdir()
         self.esperada = {self.por_idioma / "spa.md": "hola\n"}

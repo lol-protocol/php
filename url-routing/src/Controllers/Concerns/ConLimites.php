@@ -31,7 +31,6 @@ trait ConLimites
     /** Una 429 con el motivo en una frase y cuándo volver a intentar (Retry-After, al menos un segundo). */
     protected function demasiados(string $mensaje, int $segundos, string $titulo = 'Demasiadas solicitudes'): string
     {
-        http_response_code(429);
         header('Retry-After: ' . max(1, $segundos));
 
         return ErrorPage::page(429, $titulo, htmlspecialchars($mensaje));

@@ -1,39 +1,87 @@
-> Resumen derivado de docs/02 para enviar a Conce. No es fuente de verdad: si difiere de docs/02, gana docs/02. Hay que regenerarlo cuando cambie el contrato.
+# Avisos de cambios sensibles en Conce: propuesta para validar
 
-# Propuesta de contrato: carril de notificaciones del newsletter
+**Fecha:** 23-dic-2026. **Qué necesitamos:** que Conce confirme o corrija este contrato y responda las 10 preguntas del final. Hasta entonces no empezamos a programar estos avisos.
 
-**Qué es.** Un plugin de boletín reutilizable para Conce y Plataforma POS. Además del boletín periódico de novedades del árbol, avisa en tiempo real cuando cambia un campo sensible de una persona del árbol. Este resumen cubre la parte que Conce tiene que validar.
+## Qué es
 
-**Lo que proponemos (interfaz del adaptador de notificaciones).**
+Un plugin que hace dos cosas para Conce:
 
-- `NotificationAdapter.emit(evento: EventoSensible) -> ack | error`: entrega el aviso.
-- `NotificationAdapter.estado(evento_id) -> pendiente | entregado | error`: dice si un aviso ya salió, para no duplicarlo al reintentar.
-- `EventoSensible = { id, arbol_id, ref_registro, campo, tipo_cambio, clasificacion: [categoria], titulares: [user_id], afectada_id | null, familiares: [{user_id, titular_id}], detectado_at }`. Un árbol puede tener varios titulares. `afectada_id` en `null` significa que no hay persona afectada con cuenta o que apagó los avisos; el plugin quita de `titulares` a quien los apagó.
-- `familiares` son los familiares candidatos con cuenta de los titulares que activaron «avisar a mi familia», cada uno con el `titular_id` de quien lo avisa. La arma el host (conoce el árbol): todos los familiares con cuenta menos los que ese titular excluyó; queda vacía si ningún titular lo activó. El plugin quita de la lista a quien no aceptó la invitación de ese titular, a quien apagó los avisos y a quien ya es titular o afectada del mismo evento (un aviso por persona).
-- `campo` es el identificador del campo que cambió, nunca su valor. Identificadores propuestos: `nombre_legal`, `fecha_nacimiento`, `fecha_defuncion`, `filiacion`, `adopcion`, `notas_biograficas` y `marcado_sensible` (cualquier otro campo que el host marque).
-- `clasificacion` es la lista de categorías sensibles que el revisor del host detectó en el cambio; queda vacía si no detectó ninguna. Identificadores propuestos: `salud`, `origen_etnico`, `creencias`, `vida_sexual` y `opinion_politica`. El revisor etiqueta cada coincidencia como «dato sensible (…)»; el host las traduce, y el suicidio se informa como `salud`.
+- **Boletín:** un correo cada 7, 14 o 30 días con las novedades del árbol.
+- **Avisos en tiempo real:** cuando cambia un dato sensible de una persona del árbol, avisa a quienes corresponde. **Este documento trata de esta parte.**
 
-**Reglas que el adaptador debe respetar.**
+El aviso dice que hubo un cambio y enlaza a la ficha. Nunca lleva el valor del dato.
 
-1. El aviso no lleva el valor del dato. Tampoco nombra el campo cuando `clasificacion` trae alguna categoría sensible (salud, origen étnico o racial, creencias o religión, vida sexual u orientación, u opiniones políticas).
-2. `id` es la clave de idempotencia: un reintento no duplica el aviso.
-3. Destinatarios: los titulares del árbol y la persona afectada si tiene cuenta. Cada uno puede apagar los avisos desde sus Preferencias, y el plugin no se los envía. Los familiares solo reciben avisos si aceptaron una invitación, y pueden apagarlos o retirar su aceptación. Si no queda ningún destinatario, registra el evento y no llama al adaptador.
-4. Freno de ráfagas: si el mismo campo de la misma ficha cambia varias veces, el plugin llama al adaptador una vez cada 10 minutos por destinatario; las demás ediciones se registran y no llegan al adaptador.
-5. Reintentos: si `emit` falla, el plugin lo reintenta en el siguiente ciclo horario, hasta 3 intentos por destinatario; al tercer fallo el estado de ese destinatario queda `error`.
-6. Si la clasificación no llega o viene incompleta, el evento se trata como sensible (fail-closed).
-7. La clasificación la produce la plataforma con su revisor de textos (`defamatory-content-review/`). El plugin no la calcula ni ve el valor del dato.
+## Quién hace qué
 
-**Lo que necesitamos de Conce.**
+| Conce | Plugin |
+|---|---|
+| Detecta el cambio y revisa el texto con `defamatory-content-review` | Recibe el evento, sin el valor del dato |
+| Manda el evento con las categorías sensibles encontradas | Decide si se avisa y a quién |
+| Entrega el aviso por su canal de notificaciones | Reintenta si la entrega falla y guarda el registro |
 
-1. Confirmar o corregir las firmas y los nombres de arriba, incluidos los identificadores de `campo` y de `clasificacion`.
-2. Confirmar el canal de entrega, los reintentos (3 intentos) y si ya existe un registro de avisos que podamos reutilizar.
-3. Validar la lista de campos sensibles: nombre legal, fechas de nacimiento y defunción, filiación, adopción, notas biográficas, salud, origen étnico o racial, creencias o religión, vida sexual u orientación, opiniones políticas, y cualquier campo marcado como sensible.
-4. Confirmar qué datos recibe el revisor, quién lo llama y si puede informar las categorías con los identificadores propuestos.
-5. Decir en qué país está el servidor del host y quién envía el correo. Ya decidimos que el correo sale por `MailSender` del host a través de un proveedor externo; falta su nombre y el país de sus servidores. Esto afecta a la Ley 21.719.
-6. Decir si la preferencia de avisos sensibles (apagar o encender) vive en Conce o en el plugin. El plugin guarda sus tablas en un PostgreSQL propio, que corre en el VPS del host, incluida `preferencias_aviso`; avisen si Conce prefiere guardar esa preferencia en su plataforma.
-7. Los enlaces de baja y de Preferencias de los correos llevan un token aleatorio que caduca a los 30 días; el plugin guarda solo su hash. Avisen si Conce ya tiene un mecanismo equivalente que prefieran reutilizar.
-8. Confirmar que el host puede entregar la lista `familiares` y decir dónde vive la activación de «avisar a mi familia» (en Conce o en el plugin, igual que la preferencia del punto 6). Proponemos que la invitación al familiar salga por el mismo adaptador de notificaciones, como otro tipo de mensaje: confirmen si es posible.
+## El contrato
 
-**Caso del abuelo (decidido el 9-dic-2026).** Cada titular que activa «avisar a mi familia» avisa a sus familiares: cada familiar con cuenta recibe una invitación (que no caduca) y, solo si acepta, el mismo aviso neutro; puede apagarlo o retirar su aceptación desde sus Preferencias. Base: el consentimiento del familiar; falta confirmarla con el texto oficial (Ley 21.719). Los avisos sensibles no dependen de estar suscrito al boletín.
+El evento que manda Conce:
 
-Referencias: carpeta `newsletter-plugin/` del repositorio `lol-protocol/php`, docs/02 (propuesta de contrato) y docs/06 (Ley 21.719). Fecha: 21-nov-2026, actualizado el 10-dic-2026 (segunda ronda).
+| Campo | Contenido |
+|---|---|
+| `id` | Identificador único del evento |
+| `arbol_id`, `ref_registro` | El árbol y la ficha que cambió |
+| `campo` | Qué cambió, nunca su valor: `nombre_legal`, `fecha_nacimiento`, `fecha_defuncion`, `filiacion`, `adopcion`, `notas_biograficas` o `marcado_sensible` (cualquier otro campo que Conce marque) |
+| `tipo_cambio` | El tipo de cambio |
+| `clasificacion` | Las categorías que encontró el revisor: `salud`, `origen_etnico`, `creencias`, `vida_sexual`, `opinion_politica`. Lista vacía si no encontró ninguna. Un suicidio se informa como `salud` |
+| `titulares` | Los `user_id` de los titulares del árbol: puede haber varios |
+| `afectada_id` | El `user_id` de la persona afectada, o `null` si no tiene cuenta |
+| `familiares` | Pares `{user_id, titular_id}`: los familiares con cuenta de cada titular que activó «avisar a mi familia», menos los que ese titular excluyó |
+| `detectado_at` | Cuándo se detectó el cambio |
+
+Las dos funciones que Conce implementa para entregar el aviso:
+
+```
+emit(evento) -> [{ user_id, ack | error }]
+estado(evento_id, user_id) -> pendiente | entregado | error
+```
+
+El plugin llama a `emit` con el mismo evento, dejando solo a las personas que deben recibir el aviso. La respuesta es por persona: si falla una de tres, el reintento lleva solo a esa y las otras dos no reciben el aviso repetido.
+
+## Reglas
+
+1. **Qué dice el aviso.** No nombra el campo que cambió si hay alguna categoría en `clasificacion`, si la clasificación falta o viene incompleta, o si el campo es `filiacion`, `adopcion` o `marcado_sensible`. «Cambió la adopción de esta persona» ya revela el dato.
+2. **Sin repetidos.** La misma pareja de evento y persona nunca genera dos avisos.
+3. **Titulares y persona afectada.** Reciben el aviso, y cada uno puede apagarlo.
+4. **Familiares.** Solo lo reciben si aceptaron antes una invitación del titular. Pueden apagarlo o retirarse cuando quieran.
+5. **Un aviso por persona.** Quien tiene más de un rol en el evento recibe uno solo.
+6. **Ráfagas.** Si el mismo campo de la misma ficha cambia varias veces, cada persona recibe como máximo un aviso cada 10 minutos.
+7. **Fallos.** Hasta 3 intentos por persona, uno en cada ciclo horario. Al tercer fallo, el plugin alerta a quien administra la plataforma.
+8. **Independiente del boletín.** Darse de baja del boletín no apaga estos avisos.
+
+## Preguntas para Conce
+
+Para responder basta con el número y un «sí», o con lo que haya que cambiar.
+
+**Sobre los avisos**
+
+1. ¿Están de acuerdo con el evento, las dos funciones y los nombres de `campo` y `clasificacion`?
+2. ¿Está completa la lista de datos sensibles? Es: nombre legal, fechas de nacimiento y defunción, filiación, adopción, notas biográficas, salud, origen étnico o racial, creencias o religión, vida sexual u orientación, opiniones políticas y cualquier campo que Conce marque como sensible.
+3. ¿Quién llama hoy al revisor de textos, qué datos recibe, y puede entregar las categorías con esos nombres?
+4. ¿Por qué canal se entregan los avisos? ¿Hay ya un registro de avisos que podamos reutilizar?
+5. ¿Pueden entregar la lista `familiares`, y puede salir por el mismo canal la invitación que cada familiar debe aceptar?
+6. ¿Dónde se guardan las preferencias, es decir, apagar los avisos y activar «avisar a mi familia»? Proponemos que en el plugin.
+
+**Sobre los servidores y el correo**
+
+7. ¿En qué país está el servidor de Conce, y tiene PHP 8.3? ¿Qué respaldo se hace, cada cuánto y va cifrado? Ahí correrá el plugin, con su propia base PostgreSQL.
+8. ¿Qué proveedor envía el correo de Conce y en qué país están sus servidores?
+9. ¿Tienen ya un mecanismo de enlaces de baja con token? El nuestro es aleatorio, caduca a los 30 días y solo guarda su hash.
+
+**Sobre el boletín**
+
+10. ¿Pueden entregar al plugin el último inicio de sesión de cada persona, sus novedades y si cada novedad sigue vigente?
+
+## Lo que todavía se está revisando
+
+La base legal: interés legítimo para los titulares y la persona afectada, y consentimiento para los familiares. Falta cotejarla con el texto oficial de la Ley 21.719, así que podría cambiar.
+
+---
+
+Este resumen sale de la [propuesta completa](https://github.com/lol-protocol/php/blob/master/newsletter-plugin/docs/02-diseno-funcional.md) (sección 2). Si difieren, vale la propuesta completa.

@@ -107,7 +107,7 @@ final class MontosSinDecimalesTest extends IntegracionTestCase
         $conDecimales = campo_monto('15.00', 'USD');
         self::assertStringContainsString('min="0.01"', $conDecimales);
         self::assertStringContainsString('step="0.01"', $conDecimales);
-        self::assertSame(campo_monto('15.00'), $conDecimales, 'sin moneda (o con una de dos decimales) es el campo de siempre');
+        self::assertStringContainsString('step="0.001"', campo_monto('15.00'), 'sin moneda deja escribir las milesimas de la mas fina');
     }
 
     public function testUnaBoletaEnYenesNoAdmiteCentavos(): void

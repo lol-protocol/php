@@ -5,6 +5,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { T, ASTROS, ANCHO, ALTO, mediaCanal } = require('./ayudas-texturas.js');
+const { transicion, hexARgb } = require('../../js/texturas/ruido.js');
 
 test('hexARgb convierte #rrggbb a tres canales', () => {
   assert.deepEqual(T.hexARgb('#ff8000'), [255, 128, 0]);
@@ -87,4 +88,25 @@ test('muestraEsfera no depende de lo que se pidió antes (recuerda la última fi
   T.muestraEsfera(0.3, 0.1, 3, 5, 4);
   T.muestraEsfera(0.8, 0.6, 3, 5, 4);
   assert.equal(T.muestraEsfera(0.3, 0.6, 3, 5, 4), primera);
+});
+
+test('transicion: 0 antes, 1 después y nunca fuera de [0, 1]', () => {
+  assert.equal(transicion(0.5, 0.8, 0.12), 0);
+  assert.equal(transicion(0.86, 0.8, 0.12).toFixed(6), '0.500000');
+  assert.equal(transicion(1, 0.8, 0.12), 1);
+});
+
+test('los casquetes cubren el polo entero con su color (antes la mezcla se invertía y el polo de la Tierra salía negro)', () => {
+  for (const [id, clave, peso] of [['tierra', 'hielo', 1], ['marte', 'casquetes', 0.9], ['caronte', 'casquetes', 0.9]]) {
+    const astro = ASTROS.find(a => a.id === id);
+    const t = T.generarTextura(astro, ANCHO, ALTO);
+    const color = hexARgb(astro.textura[clave]);
+    for (const fila of [0, ALTO - 1]) {
+      for (let canal = 0; canal < 3; canal++) {
+        const obtenido = t[fila * ANCHO * 4 + canal];
+        const lejos = Math.abs(obtenido - color[canal]);
+        assert.ok(lejos <= 255 * (1 - peso) + 1, `${id}, fila ${fila}, canal ${canal}: ${obtenido}, esperado cerca de ${color[canal]}`);
+      }
+    }
+  }
 });

@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { SOURCES_FILE, SOURCE_COLUMNS, SOURCE_FILE_COLUMNS, SOURCE_URLS_FILE, SOURCE_URL_COLUMNS, sourceId } from "./names.js";
+import { headerProblem } from "./checks.js";
 import { writeCsv } from "./csv.js";
 
 export function makeSources({ masterCsv, parseMaster }) {
@@ -14,10 +15,14 @@ export function makeSources({ masterCsv, parseMaster }) {
     const path = join(dirname(masterPath), SOURCES_FILE);
     const urlsPath = join(dirname(masterPath), SOURCE_URLS_FILE);
     const problems = [];
+    const checkHeader = (records, header, columns, file) => {
+      const problem = records.length ? headerProblem(header, columns, file) : null;
+      if (problem) problems.push(problem);
+    };
     const urls = new Map(); // id -> url
     if (existsSync(urlsPath)) {
       const { records, header } = parseMaster(readFileSync(urlsPath, "utf-8"));
-      if (records.length && header.join(",") !== SOURCE_URL_COLUMNS.join(",")) problems.push(`${SOURCE_URLS_FILE}: header must be exactly: ${SOURCE_URL_COLUMNS.join(",")}`);
+      checkHeader(records, header, SOURCE_URL_COLUMNS, SOURCE_URLS_FILE);
       const seenUrls = new Set();
       records.forEach((r, i) => {
         const where = `${SOURCE_URLS_FILE} line ${i + 2}`;
@@ -30,7 +35,7 @@ export function makeSources({ masterCsv, parseMaster }) {
     }
     if (!existsSync(path)) return { rows: [], header: SOURCE_COLUMNS, path, urlsPath, problems };
     const { records, header } = parseMaster(readFileSync(path, "utf-8"));
-    if (records.length && header.join(",") !== SOURCE_FILE_COLUMNS.join(",")) problems.push(`${SOURCES_FILE}: header must be exactly: ${SOURCE_FILE_COLUMNS.join(",")}`);
+    checkHeader(records, header, SOURCE_FILE_COLUMNS, SOURCES_FILE);
     const used = new Set();
     const rows = records.map(({ source_id: id, ...rest }, i) => {
       used.add(id);

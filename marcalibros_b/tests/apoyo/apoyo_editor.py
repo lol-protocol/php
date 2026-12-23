@@ -4,9 +4,6 @@ import io
 from PIL import Image
 
 
-from nucleo.rutas import RAIZ  # noqa: E402, F401
-
-
 from apoyo_comun import MANIFIESTO, PIEZAS  # noqa: E402, F401
 
 

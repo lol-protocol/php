@@ -6,7 +6,7 @@ from nucleo.rutas import RAIZ
 
 from .calidad import evaluar
 from .descripcion import describir
-from .medidas import (EMOJI, comentarios_almohadilla, comentarios_marcado, comentarios_python, datos_python,
+from .medidas import (EMOJI, GUION, MARCADO, comentarios_almohadilla, comentarios_en_bloque, comentarios_python, datos_python,
                       definiciones_python, lineas_de_codigo)
 from .version import VERSION_PROBADA, minima_python
 
@@ -63,12 +63,15 @@ def fila(ruta):
         base["definiciones"] = str(definiciones_python(texto))
         dato = datos_python(texto)
     elif ruta.endswith((".svg", ".html")):
-        con, solo = comentarios_marcado(texto)
+        con, solo = comentarios_en_bloque(texto, MARCADO)
+        base["definiciones"], dato = NO_APLICA, 0
+    elif ext in (".js", ".css"):
+        con, solo = comentarios_en_bloque(texto, GUION)
         base["definiciones"], dato = NO_APLICA, 0
     else:
         con, solo = comentarios_almohadilla(texto) if ext in (".yaml", ".ini", ".gitignore") else (0, 0)
         base["definiciones"], dato = NO_APLICA, 0
-    admite = ext in (".py", ".yaml", ".ini", ".gitignore", ".svg", ".html")  # lenguajes con comentarios
+    admite = ext in (".py", ".yaml", ".ini", ".gitignore", ".svg", ".html", ".js", ".css")  # lenguajes con comentarios
     es_dato = ext in (".json", ".yaml", ".csv", ".tsv") or dato > 0 or ruta.startswith(("datos/generados/", "marca/"))
     loc = lineas_de_codigo(texto, solo)
     pendientes = bool(re.search(r"(#|//|<!--)\s*(TODO|FIXME|XXX)\b", texto))

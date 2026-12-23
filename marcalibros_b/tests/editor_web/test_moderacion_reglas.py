@@ -16,6 +16,10 @@ from apoyo_moderacion import PIEZAS, diseno_de_prueba, almacen  # noqa: F401  (f
     ("Plataforma  POS oficial", ["suplantacion"]),
     ("HOLA A TODOS LOS AMIGOS", ["mayusculas"]),
     ("holaaaaaaaaaaa", ["repeticion"]),
+    ("García Lorca (1898-1936)", []),  # ni un periodo
+    ("Cervantes, 1547 – 1616", []),
+    ("tel. 1234-5678", ["telefono"]),
+    ("+34 1912-1936", ["telefono"]),
     ("Año 1984, página 12 y 15", []),  # números sueltos no son un teléfono
 ])
 def test_reglas_de_texto(texto, esperado):
@@ -55,3 +59,25 @@ def test_publicacion_automatica_y_rechazo_automatico(almacen):
         mod.pedir_publicacion(almacen, "usr:" + "11" * 16, "u1")
     with pytest.raises(mod.ErrorModeracion, match="desconocido"):
         mod.pedir_publicacion(almacen, "usr:" + "11" * 16, "otra")  # no es suyo
+
+
+def test_guardar_no_sirve_para_saltarse_la_moderacion(almacen):
+    doc = diseno_de_prueba("33" * 16)
+    for ya_moderado in ({"moderacion": "aprobado", "visibilidad": "compartido"}, {"moderacion": "pendiente"}):
+        with pytest.raises(mod.ErrorModeracion, match="nace privado"):
+            almacen.guardar({**doc, **ya_moderado})
+    almacen.guardar(doc)
+    mod.pedir_publicacion(almacen, doc["id"], "u1")
+    with pytest.raises(mod.ErrorModeracion, match="ya existe"):
+        almacen.guardar(diseno_de_prueba("33" * 16, frase="www.x.com", usuario="u2"))
+    assert almacen.obtener(doc["id"])["receta"] == doc["receta"]
+
+
+def test_aprobar_tras_un_rechazo_quita_el_motivo_viejo(almacen, monkeypatch):
+    from moderacion import disenos
+    almacen.guardar(diseno_de_prueba("44" * 16))
+    ident = "usr:" + "44" * 16
+    monkeypatch.setattr(disenos, "evaluar", lambda *_: {"veredicto": "rechazar", "motivos": ["enlace"]})
+    assert mod.pedir_publicacion(almacen, ident, "u1")[0]["moderacion_motivo"] == "enlace"
+    monkeypatch.setattr(disenos, "evaluar", lambda *_: {"veredicto": "aprobar", "motivos": []})
+    assert "moderacion_motivo" not in mod.pedir_publicacion(almacen, ident, "u1")[0]

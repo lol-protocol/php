@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * La página del prototipo: el marco HTML con sus estilos y su script, con los huecos que llena generarPrototipo().
  *
- * @param array<string, string> $partes fondoClaro, fondoOscuro, aviso, variablesClaro, variablesOscuro, colores,
+ * @param array<string, string> $partes fondoClaro, fondoOscuro, tintaClara, tintaSuaveClara, tintaOscura, tintaSuaveOscura, aviso, variablesClaro, variablesOscuro, colores,
  *        marcas, filtros, leyenda y frases (todo ya escapado)
  */
 function plantillaDelPrototipo(array $partes): string
@@ -21,15 +21,15 @@ function plantillaDelPrototipo(array $partes): string
 <!-- Generado por citas-pos/bin/prototipo.php desde datos/estaticos/paleta.json y datos/estaticos/ejemplos.json. No editar a mano. -->
 <style>
   :root {
-    --fondo: {$partes['fondoClaro']}; --tinta: #1d1d22; --suave: #55555e; --borde: #d9d6cf; --panel: #f3f1ec;
+    --fondo: {$partes['fondoClaro']}; --tinta: {$partes['tintaClara']}; --suave: {$partes['tintaSuaveClara']}; --borde: #d9d6cf; --panel: #f3f1ec;
 {$partes['variablesClaro']}  }
   @media (prefers-color-scheme: dark) {
     :root:not([data-tema="claro"]) {
-      --fondo: {$partes['fondoOscuro']}; --tinta: #ececf1; --suave: #a4a4b0; --borde: #34353f; --panel: #1d1e25;
+      --fondo: {$partes['fondoOscuro']}; --tinta: {$partes['tintaOscura']}; --suave: {$partes['tintaSuaveOscura']}; --borde: #34353f; --panel: #1d1e25;
 {$partes['variablesOscuro']}    }
   }
   :root[data-tema="oscuro"] {
-    --fondo: {$partes['fondoOscuro']}; --tinta: #ececf1; --suave: #a4a4b0; --borde: #34353f; --panel: #1d1e25;
+    --fondo: {$partes['fondoOscuro']}; --tinta: {$partes['tintaOscura']}; --suave: {$partes['tintaSuaveOscura']}; --borde: #34353f; --panel: #1d1e25;
 {$partes['variablesOscuro']}  }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }

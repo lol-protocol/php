@@ -20,6 +20,16 @@ final class ArgumentosTest extends TestCase
         self::assertSame([], Argumentos::leer([], ['--simular']));
     }
 
+    public function testElSueltoSoloSeAdmiteSiSePideYUnaSolaVez(): void
+    {
+        self::assertSame(['' => '7', '--simular' => ''], Argumentos::leer(['7', '--simular'], ['--simular'], [], true));
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Argumento desconocido: 8');
+
+        Argumentos::leer(['7', '8'], ['--simular'], [], true);
+    }
+
     /** @return iterable<string, array{string, string}> */
     public static function errores(): iterable
     {

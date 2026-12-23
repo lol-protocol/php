@@ -14,6 +14,9 @@ MAX_PIXELES = 24_000_000             # ancho × alto, comprobado antes de decodi
 MAX_LADO = 8000
 
 
+MIN_ANCHO, MIN_ALTO = 50, 350         # el recorte 1:7 más pequeño (diseno.schema.json)
+
+
 LADO_MAXIMO_GUARDADO = 4000          # se reduce al recodificar
 
 
@@ -55,8 +58,8 @@ def recodificar(datos):
         ancho, alto = im.size
         if ancho * alto > MAX_PIXELES or max(ancho, alto) > MAX_LADO:
             raise ErrorEditor("la imagen es demasiado grande")
-        if ancho < 50 or alto < 350:
-            raise ErrorEditor("la imagen es demasiado pequeña (mínimo 50×350)")
+        if ancho < MIN_ANCHO or alto < MIN_ALTO:
+            raise ErrorEditor(f"la imagen es demasiado pequeña (mínimo {MIN_ANCHO}×{MIN_ALTO})")
         if im.format != "MPO" and getattr(im, "n_frames", 1) > 1:
             raise ErrorEditor("no se aceptan imágenes animadas")
         im.load()

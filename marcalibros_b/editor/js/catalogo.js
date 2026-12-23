@@ -31,23 +31,23 @@ function mostrarElegida() {
   e.innerHTML = ""; if (!d) { e.textContent = "Elige una plantilla."; return; }
   var au = CAT.autores[d[1]]; e.appendChild(document.createTextNode(d[2] + " ")); var s2 = document.createElement("small"); s2.textContent = "· " + au.nombre + " · " + CAT.generos[d[6]].nombre + " · " + d[0]; e.appendChild(s2);
 }
-CAT.movs.forEach(function (m) { var o = document.createElement("option"); o.value = m.id; o.textContent = m.nombre; $("f-mov").appendChild(o); });
+function opcion(select, valor, texto) { var o = document.createElement("option"); o.value = valor; o.textContent = texto; select.appendChild(o); }
+function filtrar() { visibles = MOSTRAR; listarPiezas(); }  // un filtro nuevo vuelve a la primera página
+function filtrarAutores() { llenarAutores(); filtrar(); }  // los que además cambian qué autores hay
 function llenarAutores() {
   var m = $("f-mov").value, z = $("f-zona").value, l = $("f-len").value, sel = $("f-autor"), antes = sel.value;
   sel.innerHTML = '<option value="">Todos</option>';
   CAT.autores.forEach(function (a) {
-    if ((!m || a.m === m) && (z === "" || String(a.z) === z) && (l === "" || String(a.l) === l)) { var o = document.createElement("option"); o.value = a.m + "/" + a.id; o.textContent = a.nombre; sel.appendChild(o); }
+    if ((!m || a.m === m) && (z === "" || String(a.z) === z) && (l === "" || String(a.l) === l)) opcion(sel, a.m + "/" + a.id, a.nombre);
   });
   if (antes && Array.prototype.some.call(sel.options, function (o) { return o.value === antes; })) sel.value = antes;
 }
-$("f-mov").onchange = function () { llenarAutores(); visibles = MOSTRAR; listarPiezas(); };
-CAT.generos.forEach(function (g, i) { var o = document.createElement("option"); o.value = String(i); o.textContent = g.nombre; $("f-gen").appendChild(o); });
-$("f-gen").onchange = function () { visibles = MOSTRAR; listarPiezas(); };
-CAT.zonas.forEach(function (z, i) { var o = document.createElement("option"); o.value = String(i); o.textContent = z.nombre; $("f-zona").appendChild(o); });
-CAT.lenguas.forEach(function (l, i) { var o = document.createElement("option"); o.value = String(i); o.textContent = l.nombre; $("f-len").appendChild(o); });
-$("f-zona").onchange = function () { llenarAutores(); visibles = MOSTRAR; listarPiezas(); };
-$("f-len").onchange = function () { llenarAutores(); visibles = MOSTRAR; listarPiezas(); };
-$("f-autor").onchange = function () { visibles = MOSTRAR; listarPiezas(); };
+CAT.movs.forEach(function (m) { opcion($("f-mov"), m.id, m.nombre); });
+[["f-gen", CAT.generos], ["f-zona", CAT.zonas], ["f-len", CAT.lenguas]].forEach(function (par) {
+  par[1].forEach(function (x, i) { opcion($(par[0]), String(i), x.nombre); });
+});
+["f-mov", "f-zona", "f-len"].forEach(function (id) { $(id).onchange = filtrarAutores; });
+["f-gen", "f-autor"].forEach(function (id) { $(id).onchange = filtrar; });
+$("f-buscar").oninput = filtrar;
 llenarAutores();  // sin movimiento elegido, el filtro ya ofrece todos los autores (antes quedaba vacío hasta elegir uno)
-$("f-buscar").oninput = function () { visibles = MOSTRAR; listarPiezas(); };
 $("mas").onclick = function () { visibles += MOSTRAR; listarPiezas(); };

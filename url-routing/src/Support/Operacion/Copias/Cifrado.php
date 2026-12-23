@@ -8,7 +8,7 @@ namespace App\Support\Operacion\Copias;
 final class Cifrado
 {
     /** An age public key (X25519): «age1» and 58 characters of the bech32 alphabet. */
-    private const DESTINATARIO = '/^age1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{58}$/';
+    private const DESTINATARIO = '/^age1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{58}\z/';
 
     /** The first line of every file age writes: what is checked on an encrypted copy, which cannot be opened without the private key. */
     private const CABECERA_AGE = 'age-encryption.org/v1';

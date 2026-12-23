@@ -1,20 +1,21 @@
 // Everything that redraws the page: the static parts (per language) and the dynamic ones (per state change).
 import { formatDate, plural, t } from "../translations/i18n.js";
-import { CONFIG } from "../lib/domain.js";
+import { CONFIG, UNIT } from "../lib/domain.js";
 import { filterRows } from "../lib/filters.js";
 import {
   $, app, renderChips, renderCompareButton, renderComparison, renderNews, renderScopeSelect, renderTable, writeUrl,
 } from "../lib/view.js";
+import { renderChart } from "./chart.js";
 import { renderCountryCard } from "./country-card.js";
 import { renderFacets, syncFacetControls } from "./facets.js";
-import { renderChart, renderSummary } from "./summary.js";
+import { renderSummary } from "./summary.js";
 
 function renderFooter() {
   $("footerData").textContent = t("footer.data", {
     date: formatDate(app.data.meta.generatedAt),
     version: app.data.meta.version,
     laws: app.data.rows.length,
-    countries: plural("unit.country", app.data.countries.length),
+    countries: plural(UNIT.label, app.data.units.length),
   });
 }
 

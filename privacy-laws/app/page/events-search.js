@@ -3,28 +3,8 @@ import { CONFIG } from "../lib/domain.js";
 import { clearFilters, emptyState, removeFilter } from "../lib/filters.js";
 import { debounce } from "../lib/util.js";
 import { $, app } from "../lib/view.js";
+import { readFacetControl } from "./facets.js";
 import { update } from "./update.js";
-
-function readYear(name) {
-  const value = $("facets").querySelector(`[name="${name}"]`).value.trim();
-  return /^\d{4}$/.test(value) ? Number(value) : null;
-}
-
-function onFacetChange(event) {
-  const { name, value } = event.target;
-  const { facets } = app.state;
-  if (name === "region" || name === "framework" || name === "source" || name === "flag") {
-    facets[name] = [...$("facets").querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
-  } else if (name === "year-from" || name === "year-to") {
-    let from = readYear("year-from");
-    let to = readYear("year-to");
-    if (from != null && to != null && from > to) [from, to] = [to, from];
-    facets.year = { from, to };
-  } else if (name === "language") {
-    facets.language = value;
-  }
-  update();
-}
 
 function onChipClick(event) {
   const remove = event.target.closest("[data-chip]");
@@ -55,7 +35,10 @@ export function bindSearchEvents() {
     app.state.scope = $("scope").value;
     update();
   });
-  $("facets").addEventListener("change", onFacetChange);
+  $("facets").addEventListener("change", (event) => {
+    readFacetControl(event.target);
+    update();
+  });
   $("chips").addEventListener("click", onChipClick);
   $("clearBtn").addEventListener("click", () => {
     app.state = emptyState(CONFIG);

@@ -21,7 +21,7 @@ trait LawRows
         $imported = 0;
         $parents = [];
         $lawIds = []; // código => [nombre de la ley => id], para los archivos laterales
-        while (($row = fgetcsv($file)) !== false) {
+        while (($row = fgetcsv($file, null, ',', '"', '')) !== false) {
             $line++;
             if ($row === [null]) {
                 continue; // línea en blanco (las herramientas de Node también las saltan)

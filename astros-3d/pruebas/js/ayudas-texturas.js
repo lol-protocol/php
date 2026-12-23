@@ -2,13 +2,8 @@
 
 // Lo que comparten las pruebas de texturas: el catálogo y un tamaño pequeño de textura.
 
-const path = require('node:path');
-const fs = require('node:fs');
-
-const RAIZ = path.join(__dirname, '..', '..');
 const T = require('../../js/texturas.js');
-const DATOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'estatico', 'astros.json'), 'utf8'));
-const ASTROS = DATOS.astros;
+const { ASTROS } = require('./ayudas-datos.js');
 
 const ANCHO = 128;
 const ALTO = 64;

@@ -18,7 +18,7 @@ $pruebas['fuentes: un 403 de Cloudflare es un bloqueo y no se reintenta; un 429,
     igual(20, esperaAntesDeReintentar(0, [], 1, 4, 20));
     igual(40, esperaAntesDeReintentar(429, [], 2, 4, 20));
     igual(45, esperaAntesDeReintentar(503, ['retry-after' => '45'], 1, 4, 20));
-    igual(ESPERA_MAXIMA, esperaAntesDeReintentar(429, ['retry-after' => '9999'], 1, 4, 20));
+    igual(ESPERA_MAXIMA_ENTRE_INTENTOS, esperaAntesDeReintentar(429, ['retry-after' => '9999'], 1, 4, 20));
     igual(null, esperaAntesDeReintentar(429, [], 4, 4, 20));
 };
 
@@ -88,7 +88,55 @@ $pruebas['bajar-fuente: rechaza una url que no es https, un destino que falta y 
     rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['http://example.org/x', '--destino=/tmp/x']), 'debe ser https');
     rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x']), 'Uso:');
     rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x', '--destino=/tmp/x', '--intentos=0']), '--intentos debe ser');
-    rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x', '--destino=/tmp/x', '--otra=1']), 'Argumento desconocido');
+    rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x', '--destino=/tmp/x', '--otra=1']), 'ERROR  Argumento desconocido');
 };
 
 
+
+$pruebas['fuentes: lineasConTexto con lo buscado vacío no devuelve nada, igual que contieneTexto'] = function (): void {
+    igual([], lineasConTexto("a\nb\nc", ''));
+    igual([], lineasConTexto("a\nb\nc", "  \n "));
+    igual([[2, 'b']], lineasConTexto("a\nb\nc", 'b'));
+};
+
+$pruebas['fuentes: dominioPrincipal deja entera una dirección IP y sigue recortando los subdominios'] = function (): void {
+    igual('10.0.0.1', dominioPrincipal('https://10.0.0.1/x'));
+    verdadero(dominioPrincipal('https://10.0.0.1/x') !== dominioPrincipal('https://192.168.0.1/y'), 'dos IP distintas no son el mismo sitio');
+    igual('wikisource.org', dominioPrincipal('https://es.wikisource.org/wiki/x'));
+    igual('example.co.uk', dominioPrincipal('https://www.example.co.uk/'));
+};
+
+// Las fuentes: «sitios distintos» se mide por el dominio principal.
+$pruebas['dominioPrincipal: sin mayúsculas, sin www. ni subdominios, y con los sufijos de dos niveles'] = function (): void {
+    $casos = [
+        'https://es.wikisource.org/wiki/X' => 'wikisource.org',
+        'https://EN.Wikisource.ORG/x' => 'wikisource.org',
+        'https://www.gutenberg.org:443/ebooks/1' => 'gutenberg.org',
+        'https://gutenberg.org./x' => 'gutenberg.org',
+        'https://www.cervantesvirtual.com/obra' => 'cervantesvirtual.com',
+        'https://archivo.example.co.uk/x' => 'example.co.uk',
+        'https://a.b.example.com.mx/x' => 'example.com.mx',
+        'https://localhost/x' => 'localhost',
+    ];
+    $obtenidos = [];
+    foreach (array_keys($casos) as $url) {
+        $obtenidos[$url] = dominioPrincipal($url);
+    }
+    igual($casos, $obtenidos);
+};
+foreach ([
+    'a.org y A.ORG' => ['a.org', 'A.ORG'],
+    'es.wikisource.org y www.es.wikisource.org' => ['es.wikisource.org', 'www.es.wikisource.org'],
+    'es.wikisource.org y en.wikisource.org' => ['es.wikisource.org', 'en.wikisource.org'],
+    'gutenberg.org y www.gutenberg.org' => ['gutenberg.org', 'www.gutenberg.org'],
+] as $nombre => [$a, $b]) {
+    $pruebas["comprobar-citas rechaza dos fuentes que son del mismo sitio: $nombre"] = function () use ($a, $b): void {
+        rechaza(correrComprobarCitas([verificada('spa-m1', ['fuentes' => [fuente($a), fuente($b)]])]), 'al menos dos fuentes de sitios distintos');
+    };
+}
+$pruebas['comprobar-citas acepta dos fuentes de sitios distintos'] = function (): void {
+    pasa(correrComprobarCitas([verificada('spa-m1', ['fuentes' => [fuente('www.gutenberg.org'), fuente('www.cervantesvirtual.com')]])]), 'Citas correctas');
+};
+$pruebas['comprobar-citas rechaza una fuente cuya url no tiene dominio'] = function (): void {
+    rechaza(correrComprobarCitas([verificada('spa-m1', ['fuentes' => [array_merge(fuente('a.org'), ['url' => 'https:///x']), fuente('b.org')]])]), 'necesita una url con dominio');
+};

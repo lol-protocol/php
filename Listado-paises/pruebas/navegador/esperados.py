@@ -33,6 +33,7 @@ def esperados():
     marcas = desvios_por_pais(registros)
     return {
         "total": len(registros),
+        "poblacion": {c: f["poblacion_millones"] for c, f in paises.items()},
         "regiones": sorted({d["r"] for d in registros}),
         "excluidos_gen": [sum(1 for d in registros if x(d)) for _, _, x in ESCENARIOS_GEN],
         "excluidos_pos": [sum(1 for d in registros if x(d)) for _, _, x in ESCENARIOS_POS],

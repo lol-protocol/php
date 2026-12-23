@@ -18,6 +18,7 @@ require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Gutenberg;
+use ChatLibros\Rutas;
 
 const USO = 'uso: php bin/preparar-gutenberg.php libro-de-gutenberg.txt [salida.txt | -]';
 
@@ -26,6 +27,9 @@ if ($entrada === null || in_array($entrada, ['-h', '--help', '--ayuda'], true)) 
     // Sin argumento o pidiendo ayuda: el uso (por la salida de errores, como siempre), y no es un error.
     fwrite(STDERR, USO . "\n");
     exit(0);
+}
+if (count($argv) > 3) {
+    Consola::fallar("Sobra un argumento: {$argv[3]}\n" . USO, 2);
 }
 $bytes = is_file($entrada) ? @file_get_contents($entrada) : false;
 if ($bytes === false) {
@@ -46,12 +50,15 @@ if ($salida === '-') {
 if ($salida === null) {
     $nombre = preg_match('/^(?:Title|Título):\s*(.+)$/mu', $resultado['texto'], $m) === 1 ? $m[1] : pathinfo($entrada, PATHINFO_FILENAME);
     $nombre = trim((string) preg_replace('/[^\p{L}\p{N}]+/u', '-', $nombre), '-');
-    $salida = __DIR__ . '/../datos/dinamicos/mis-libros/' . ($nombre !== '' ? $nombre : 'libro') . '.txt';
+    // Un nombre de archivo no puede pasar de 255 bytes, y hay títulos más largos.
+    $nombre = rtrim(mb_strcut($nombre, 0, 200), '-');
+    $salida = Rutas::raiz() . '/' . Rutas::MIS_LIBROS . '/' . ($nombre !== '' ? $nombre : 'libro') . '.txt';
+    if (is_file($salida) && file_get_contents($salida) !== $resultado['texto']) {
+        Consola::fallar("Ya existe $salida y es distinto (¿lo corregiste a mano?). Para reemplazarlo, escribe su ruta como segundo argumento.");
+    }
 }
 if (!is_dir(dirname($salida)) && !@mkdir(dirname($salida), 0777, true) && !is_dir(dirname($salida))) {
     Consola::fallar('No pude crear la carpeta ' . dirname($salida));
 }
-if (@file_put_contents($salida, $resultado['texto']) === false) {
-    Consola::fallar("No pude escribir $salida");
-}
+Consola::escribir($salida, $resultado['texto']);
 echo "Escribí $salida: {$resultado['capitulos']} capítulos, " . number_format(strlen($resultado['texto']), 0, ',', '.') . " bytes.\n";

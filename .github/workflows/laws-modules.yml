@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 jobs:
-  # Las copias que los dos módulos mantienen idénticas a propósito (la web es estática, sin build).
+  # Lo que los dos módulos tienen idéntico: los envoltorios y las copias de leyes-comunes/web/ (la web es estática, sin build).
   copias:
     name: copias idénticas (privacy-laws / copyright-laws)
     runs-on: ubuntu-24.04
@@ -42,6 +42,8 @@ jobs:
           node-version: '22'
       - name: Comprobar que no se separaron
         run: node leyes-comunes/comprobar-copias.js
+      - name: La web y la API copiadas están al día con leyes-comunes/web/
+        run: node leyes-comunes/copiar-web.js --comprobar
       - name: Pruebas de la guarda
         run: node --test 'leyes-comunes/*.test.js'
 
@@ -119,6 +121,10 @@ jobs:
           for intento in 1 2 3; do
             timeout 300 npx playwright install --with-deps chromium && break
             [ "$intento" = 3 ] && exit 1
+            # timeout no puede matar al apt-get que Playwright lanza con sudo: sin esto sigue vivo, con el candado de
+            # dpkg, y los intentos que quedan fallan al momento.
+            sudo pkill -9 -x 'apt-get|dpkg' || true
+            sudo dpkg --configure -a || true
             sleep 20
           done
           npm run test:e2e

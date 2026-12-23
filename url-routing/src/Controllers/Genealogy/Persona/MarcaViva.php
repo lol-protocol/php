@@ -41,7 +41,7 @@ trait MarcaViva
             return $destino === null ? $this->handleNotFound() : $this->redirect($destino, 301);
         }
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if ($this->esPost()) {
             return $this->guardarMarcaViva($repo, (int)$id);
         }
 

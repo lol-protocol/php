@@ -1,12 +1,13 @@
 // The filter panel: built when the language changes, kept in step with the state on every update.
 import { FACETS } from "../lib/domain.js";
-import { $, app, checkboxFacet, esc, flagLabel, regionLabel, sourceLabel } from "../lib/view.js";
-import { termLabel, treatyName } from "./names.js";
+import { $, app, checkboxFacet, flagLabel, regionLabel, sourceLabel } from "../lib/view.js";
+import { termLabel } from "./names.js";
+import { memberName } from "./unit.js";
 
-export function renderJurisdictionList() {
-  $("countryList").innerHTML = app.data.jurisdictions
-    .map((jurisdiction) => `<option value="${esc(jurisdiction.name)}"></option>`)
-    .join("");
+/** Puts what a control of the panel says into the state. */
+export function readFacetControl({ name }) {
+  if (!app.state.facets[name]) return;
+  app.state.facets[name] = [...$("facets").querySelectorAll(`input[name="${name}"]:checked`)].map((input) => input.value);
 }
 
 export function syncFacetControls() {
@@ -24,7 +25,7 @@ export function renderFacets() {
     checkboxFacet("region", "filters.region", app.options.region, regionLabel),
     checkboxFacet("treaty", "filters.treaty", app.options.treaty, (v) => v, {
       hintKey: "filters.treatyHint",
-      titleFor: treatyName,
+      titleFor: memberName,
     }),
     checkboxFacet("term", "filters.term", app.options.term, termLabel),
     checkboxFacet("source", "filters.source", app.options.source, sourceLabel, { hintKey: "filters.sourceHint" }),

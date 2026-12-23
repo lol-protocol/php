@@ -73,11 +73,10 @@
       palabras.forEach(function (p) { p.setAttribute('tabindex', p === palabra ? '0' : '-1'); });
     }
 
-    function mover(desde, destino) {
+    function mover(destino) {
       var palabra = palabras[Math.max(0, Math.min(total - 1, destino))];
       activar(palabra);
       palabra.focus();
-      return desde !== palabra;
     }
 
     palabras.forEach(function (palabra, i) {
@@ -92,16 +91,16 @@
           alternar(palabra);
         } else if (k === 'ArrowRight' || k === 'ArrowDown') {
           evento.preventDefault();
-          mover(palabra, i + 1);
+          mover(i + 1);
         } else if (k === 'ArrowLeft' || k === 'ArrowUp') {
           evento.preventDefault();
-          mover(palabra, i - 1);
+          mover(i - 1);
         } else if (k === 'Home') {
           evento.preventDefault();
-          mover(palabra, 0);
+          mover(0);
         } else if (k === 'End') {
           evento.preventDefault();
-          mover(palabra, total - 1);
+          mover(total - 1);
         }
       });
     });

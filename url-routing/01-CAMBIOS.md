@@ -187,3 +187,26 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 💳 `Controllers/POS/Checkout/Pasos.php` (112 → 64): `confirm()` pasa al trait `Checkout\Confirmacion` (63).
 - ✉️ `Repositories/Genealogy/Supresion/ResumenLegible.php` (108 → 63): las frases que solo cuentan (sucesos, familiares, colecciones y los ayudantes `cantidad()` y `contarPor()`) pasan al trait `Supresion\Frases` (61).
 - 🧪 Sin cambio de comportamiento ni de pruebas.
+
+## ✂️ Los últimos ocho archivos de `src/` bajan de 100 líneas
+- 💾 `Support/Operacion/Copias.php` (107 → 98): el cuerpo de `rotar()` pasa a `Copias\Archivos::rotar()`, junto a `copias()`; `Copias::rotar()` solo delega.
+- 🗑️ `Repositories/Genealogy/Supresion/Borrado.php` (107 → 90): `marcarCambiadas()` pasa al trait `MarcaDePaginas`.
+- 👤 `Controllers/Genealogy/Persona/Pestanas.php` (107 → 57): lo que comparten las pestañas (`pestana()`, `salvoOculta()`, `codigoDe()`) pasa al trait `ConPestana`; en `Pestanas` quedan las cuatro pestañas.
+- 🛒 `Repositories/POS/OrdenRepository.php` (105 → 58): `insertar()` pasa al trait `Orden\Alta`.
+- 🧭 `Support/Rutas/TablaDeRutas.php` (103 → 42): la sección de un sitio y sus ayudantes pasan al trait `Tabla\SeccionDeSitio`.
+- 🌳 `Support/Dominio/GedcomExporter.php` (103 → 76): armar las familias pasa al trait `Gedcom\Familias`.
+- ⏱️ `Support/Seguridad/RateLimiter.php` (102 → 100): solo se acorta el comentario de `VENTANA_MAXIMA`.
+- 🔐 `Controllers/Concerns/ConPropietario.php` (102 → 72): el usuario fijo de la cuenta (`usuario()`, `conUsuario()`, `sinUsuario()`) pasa al trait `ConUsuarioFijo`, que `ConPropietario` usa; los controladores no cambian.
+- ✅ Con esto, ningún archivo activo de `src/` pasa de 100 líneas (`QueryCache` y `PersonaCli` están `@deprecated`). Sin cambio de comportamiento ni de pruebas.
+
+## 🔚 Un salto de línea final ya no pasa por válido
+- 🐞 En PHP, el `$` del final de una expresión regular también acepta un salto de línea final. `Constancias::rectificar()` anotaba `"personas.apellidos\n"` tal cual en el registro de correcciones; ahora lo rechaza (`\z`).
+- 🛡️ El mismo cambio en las guardas que usan el texto entero: `Identificador` (alias, palabra y columna), `Sentencias`, el nombre de sitio de `Respaldo` y la clave pública de `Cifrado`.
+- 🔍 Las rutas no estaban afectadas: el router no decodifica la dirección, así que un `%0A` nunca llega como salto de línea.
+- 🧪 2 pruebas nuevas y 3 casos más en pruebas que ya estaban.
+
+## 🔤 La búsqueda encuentra más apellidos europeos sin escribir sus marcas
+- 🐞 «serban» no encontraba «Șerban» si la coma de la `Ș` venía como marca aparte (texto pegado desde macOS): `U+0326` faltaba en `Repository::MARCAS_COMBINANTES`.
+- 🐞 Faltaban en `Repository::ACENTOS` letras del letón (`ģ ķ ļ ņ`), el eslovaco (`ĺ ľ ŕ`), el lituano (`į`) y el maltés (`ċ ġ`): 20 entradas, contando mayúsculas. El costo por fila con acentos pasa de 10 a 11 µs; el de las demás no cambia.
+- 📝 Las vietnamitas siguen fuera, y `docs/DATABASE.md` dice por qué.
+- 🧪 6 búsquedas más en `BusquedaSinAcentosTest`.

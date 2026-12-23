@@ -30,5 +30,13 @@ class LeerRdaTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ruta = Path(tmp) / "b.rda"
             ruta.write_bytes(malo)
-            with self.assertRaises(Exception):
+            with self.assertRaisesRegex(ValueError, "tipo no soportado 3"):
                 leer_rda.cargar(ruta)
+
+    def test_un_archivo_que_no_es_rda_o_no_es_xdr_falla_con_un_error_claro(self):
+        for contenido, mensaje in ((b"no es de R", "no es un .rda"), (b"RDX3\nA\n", "no está en formato XDR")):
+            with self.subTest(contenido), tempfile.TemporaryDirectory() as tmp:
+                ruta = Path(tmp) / "c.rda"
+                ruta.write_bytes(contenido)
+                with self.assertRaisesRegex(ValueError, mensaje):
+                    leer_rda.cargar(ruta)

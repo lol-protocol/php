@@ -4,6 +4,7 @@
 import { A, BL, CLAROS } from '../constructores.js';
 
 const NOTA = 'Traje genérico de trabajo y de diario con prendas del catálogo; revisar con fuentes antes de publicar.';
+const NOTA_MALDIVAS = 'Libaas y feyli son prendas maldivas conocidas, pero sus formas anteriores al siglo XX están poco documentadas; revisar con fuentes antes de publicar.';
 const OSCURA = 'castana ebano-claro ebano ebano-profundo';
 const dos = (id, nombre, region, sexo, prendas, colores, extra) => A(id, nombre, region, [1700, 1960], sexo, 'baja', prendas, colores, { conf: 'baja', nota: NOTA, ...extra });
 
@@ -23,4 +24,6 @@ export const ATUENDOS_COBERTURA = [
   dos('maltesa-mujer', 'Campesina maltesa', 'europa-campesina', 'f', 'blusa-campesina falda-larga delantal-blanco chal-lana zapatos-cuero', { A: 'azul-plomo lana-parda rojo-granza', B: BL, C: 'lana-negra', D: 'cobre' }, { peinados: 'recogido', tocados: 'panuelo ninguno', pieles: 'clara-calida oliva-clara oliva' }),
   dos('indochino-hombre', 'Campesino de Camboya o Laos', 'sudeste-regional', 'm', 'camisa-lino-larga pantalon-pescador descalzo', { A: 'indigo crudo algodon-crudo', B: 'indigo', C: 'rojo-granza', D: 'plata' }, { peinados: 'corto', barbas: 'ninguna', tocados: 'sombrero-ala-ancha ninguno', pieles: 'oliva canela bronce' }),
   dos('indochino-mujer', 'Campesina de Camboya o Laos', 'sudeste-regional', 'f', 'blusa-campesina falda-larga panuelo-cuello descalzo', { A: 'indigo rojo-granza azafran', B: 'crudo', C: 'rojo-granza', D: 'plata' }, { peinados: 'recogido trenza-una', tocados: 'panuelo ninguno', pieles: 'oliva canela bronce' }),
+  dos('maldivo-hombre', 'Hombre de Maldivas', 'asia-sur-regional', 'm', 'camisa-blanca feyli descalzo', { A: 'blanco-lino', B: 'indigo-profundo lana-negra', C: 'blanco-lino', D: 'plata' }, { peinados: 'corto', barbas: 'ninguna bigote barba-corta', pieles: 'canela bronce cobre castana', nota: NOTA_MALDIVAS }),
+  dos('maldiva-mujer', 'Mujer de Maldivas', 'asia-sur-regional', 'f', 'feyli libaas cuello-kasabu descalzo', { A: 'rojo-granza rojo-cochinilla', B: 'lana-negra', C: 'blanco-lino', D: 'oro plata' }, { peinados: 'recogido', pieles: 'canela bronce cobre castana', nota: NOTA_MALDIVAS }),
 ];

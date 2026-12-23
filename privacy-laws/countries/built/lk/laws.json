@@ -11,31 +11,87 @@
     "applies_to": "Public & private controllers and processors",
     "key_requirements": "Lawful & transparent processing, data protection officers, breach reporting, impact assessments",
     "data_categories": "Personal data; special categories",
-    "retention_period": "s.9 limit on retention period: identifiable data kept only as long as necessary for purposes; archiving/research exceptions (Part I not yet in force)",
+    "retention_period": "s.9 limit on retention period: identifiable data kept only as long as necessary for purposes; archiving/research exceptions (Part I in force from 2027-01-01)",
     "enforcement_authority": "Data Protection Authority of Sri Lanka",
-    "penalties_range": "Up to LKR 10M per non-compliance (doubled for repeats)",
+    "penalties_range": "Up to LKR 10M per non-compliance; repeat offenders pay an additional penalty of twice the amount (s. 38)",
     "exemptions": "Personal or household use; national security",
-    "deceased_data": "Covered: data subject is an identifiable natural person alive or deceased (s. 56); heirs reportedly may exercise rights for 10 years after death (s. 17(5)(d), unverified) (unconfirmed)",
-    "research_exemption": "",
+    "deceased_data": "Covered: data subject is an identifiable natural person alive or deceased (s. 56); an heir may exercise the deceased's rights for 10 years after death (s. 17(5)(d); Part II has no commencement date yet)",
+    "research_exemption": "Further processing for archiving, scientific/historical research or statistics is compatible (s. 6(2)); longer storage allowed (s. 9); basis for special categories, with safeguards (Sch. II(h)); notice may be waived (Sch. V item 6(b)); no exemption from data subject rights found",
     "genetic_data": "Special category: genetic data included in special categories of personal data (s. 56), stricter processing conditions",
-    "website_url": "https://dpa.gov.lk/Background.php",
+    "website_url": "https://www.dpa.gov.lk/dataprotectionact",
     "language": "English",
     "frameworks": "",
     "frameworks_not": "GDPR/EU-Adequacy/CoE-108",
-    "notes": "Phased: DPA set up 2023; Parts I & III start 2027-01-01; penalties (Part VII) not yet in force",
+    "notes": "Phased: DPA set up 2023; ss. 2-3 and Parts I & III start 2027-01-01; Parts II (rights), IV and VII (penalties) have no commencement date yet; amended by Act No. 22 of 2025",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-10-21",
+    "last_checked": "2026-12-23",
     "sources": {
       "genetic_data": {
         "url": "https://www.dlapiperdataprotection.com/?c=LK&t=law",
         "confidence": "medium",
         "checked": "2026-10-21"
+      },
+      "deceased_data": {
+        "url": "https://www.parliament.lk/uploads/acts/gbills/english/6242.pdf",
+        "confidence": "high",
+        "checked": "2026-12-23"
+      },
+      "retention_period": {
+        "url": "https://www.parliament.lk/uploads/acts/gbills/english/6242.pdf",
+        "confidence": "high",
+        "checked": "2026-12-23"
+      },
+      "penalties_range": {
+        "url": "https://www.parliament.lk/uploads/acts/gbills/english/6242.pdf",
+        "confidence": "high",
+        "checked": "2026-12-23"
+      },
+      "research_exemption": {
+        "url": "https://www.parliament.lk/uploads/acts/gbills/english/6242.pdf",
+        "confidence": "high",
+        "checked": "2026-12-23"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-23",
+        "field": "research_exemption",
+        "from": "",
+        "to": "Further processing for archiving, scientific/historical research or statistics is compatible (s. 6(2)); longer storage allowed (s. 9); basis for special categories, with safeguards (Sch. II(h)); notice may be waived (Sch. V item 6(b)); no exemption from data subject rights found"
+      },
+      {
+        "date": "2026-12-23",
+        "field": "notes",
+        "from": "Phased: DPA set up 2023; Parts I & III start 2027-01-01; penalties (Part VII) not yet in force",
+        "to": "Phased: DPA set up 2023; ss. 2-3 and Parts I & III start 2027-01-01; Parts II (rights), IV and VII (penalties) have no commencement date yet; amended by Act No. 22 of 2025"
+      },
+      {
+        "date": "2026-12-23",
+        "field": "deceased_data",
+        "from": "Covered: data subject is an identifiable natural person alive or deceased (s. 56); heirs reportedly may exercise rights for 10 years after death (s. 17(5)(d), unverified) (unconfirmed)",
+        "to": "Covered: data subject is an identifiable natural person alive or deceased (s. 56); an heir may exercise the deceased's rights for 10 years after death (s. 17(5)(d); Part II has no commencement date yet)"
+      },
+      {
+        "date": "2026-12-23",
+        "field": "penalties_range",
+        "from": "Up to LKR 10M per non-compliance (doubled for repeats)",
+        "to": "Up to LKR 10M per non-compliance; repeat offenders pay an additional penalty of twice the amount (s. 38)"
+      },
+      {
+        "date": "2026-12-23",
+        "field": "retention_period",
+        "from": "s.9 limit on retention period: identifiable data kept only as long as necessary for purposes; archiving/research exceptions (Part I not yet in force)",
+        "to": "s.9 limit on retention period: identifiable data kept only as long as necessary for purposes; archiving/research exceptions (Part I in force from 2027-01-01)"
+      },
+      {
+        "date": "2026-12-23",
+        "field": "website_url",
+        "from": "https://dpa.gov.lk/Background.php",
+        "to": "https://www.dpa.gov.lk/dataprotectionact"
+      },
       {
         "date": "2026-10-21",
         "field": "deceased_data",

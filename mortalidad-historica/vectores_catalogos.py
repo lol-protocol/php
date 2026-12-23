@@ -5,8 +5,8 @@ from textos import huella
 
 def causa_moderna(historicas):
     # Cada término como está, en mayúsculas, y unos casos con tildes, ß y vocales árabes.
-    entradas = [(f["termino"], f["idioma"]) for f in historicas]
-    entradas += [(f["termino"].upper(), f["idioma"]) for f in historicas]
+    entradas = [(fila["termino"], fila["idioma"]) for fila in historicas]
+    entradas += [(fila["termino"].upper(), fila["idioma"]) for fila in historicas]
     entradas += [("APOPLEJÍA", "spa"), ("apoplejia", "spa"), ("  Cólera   morbo ", "spa"), ("Schlagfluß", "deu"),
                  ("سُلّ", "ara"), ("mal de ojo", "spa"), ("tisis", "eng"), ("", "spa")]
     return [[termino, idioma, [[r["causa_id"], r["confianza"], r["cie10"]] for r in consultas.causa_moderna(termino, idioma)]]
@@ -25,5 +25,5 @@ def epidemias_en():
 def huellas(historicas):
     def con_huella(termino, idioma, causa_id, confianza):
         return [termino, idioma, causa_id, confianza, huella(termino, idioma, causa_id, confianza)]
-    return ([con_huella(f["termino"], f["idioma"], f["causa_id"], f["confianza"]) for f in historicas[::25]]
+    return ([con_huella(fila["termino"], fila["idioma"], fila["causa_id"], fila["confianza"]) for fila in historicas[::25]]
             + [con_huella("", "", "", ""), con_huella("Schlagfluß", "deu", "ictus", "alta")])

@@ -49,4 +49,16 @@ class HostParserSitioTest extends PruebaDeHostParser
         $this->assertSame('eng', HostParser::getLocale('ENG.example.com.', ['spa', 'eng']));
         $this->assertSame('spa', HostParser::getLocale('example.com.', ['spa', 'eng']), 'the bare domain with a trailing dot');
     }
+
+    public function testUnaComaDeMasEnPosDomainsNoAgregaUnDominioVacio(): void
+    {
+        $antes = getenv('POS_DOMAINS');
+        putenv('POS_DOMAINS=tienda.test,');
+        try {
+            $this->assertSame('pos', HostParser::sitio('www.tienda.test'));
+            $this->assertSame('genealogy', HostParser::sitio(''));
+        } finally {
+            putenv($antes === false ? 'POS_DOMAINS' : "POS_DOMAINS={$antes}");
+        }
+    }
 }

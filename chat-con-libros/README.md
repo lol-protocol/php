@@ -93,7 +93,7 @@ repositorio, porque la mayoría tiene derechos de autor.
   para la raíz, cómo se escriben «Título», «Autor» y «Capítulo», las frases con que se pregunta
   por el saludo, la ayuda, el autor, el título o el resumen, y los mensajes de respuesta. PHP y
   Java leen los mismos archivos.
-- **Letras:** `datos/estaticos/plegado.tsv` dice cómo se pliega cada letra (é → e, ñ → n, ß → ss, ё → е, y ѣ → е, ѳ → ф, ѵ e і → и de la ortografía rusa anterior a 1918), sin
+- **Letras:** `datos/estaticos/plegado.tsv` dice cómo se pliega cada letra (é → e, ñ → n, ß → ss, ё → е, ς → σ, y ѣ → е, ѳ → ф, ѵ e і → и de la ortografía rusa anterior a 1918), sin
   depender de la extensión `intl` de PHP. Todo lo que sea letra o cifra Unicode se indexa, así que
   el cirílico, el griego o el hangul también (sin perfil, pero con sus palabras enteras).
 - **Detección:** por la escritura (kana → japonés, ideogramas → chino, cirílico → ruso) y, en
@@ -204,9 +204,11 @@ Si necesitas abrirla desde otra máquina, ponle delante un proxy con autenticaci
 tal cual.
 
 **Libros largos y velocidad.** El servidor de PHP arranca un proceso por pedido, así que sin ayuda cada pregunta volvía a
-normalizar todo el libro (en uno de unos 2.500 pasajes, 0,6 s de los que 0,5 s eran eso). `src/Busqueda/CacheDeTerminos.php` guarda
-en la carpeta temporal del sistema (`chat-con-libros-<resumen de la ruta>/`, con permisos `0700`) los términos de los libros de
-500 unidades o más, como JSON y nunca como objetos serializados: la pregunta baja a 0,1 s. La copia se identifica por un
+normalizar todo el libro y a armar su índice. `src/Busqueda/CacheDeTerminos.php` guarda en la carpeta temporal del sistema
+(`chat-con-libros-<resumen de la ruta>/`, con permisos `0700`) los índices ya armados de los libros de 500 unidades o más, como
+datos y nunca como objetos serializados: abrir una novela tarda unas centésimas de segundo, y un libro muy largo en chino (5.697
+ventanas), 0,13 s en vez de 2,5 s o más. Esa copia pesa 39 MB; la de una novela, unos pocos. Todo cabe en los 128 MB que PHP da de
+fábrica. La copia se identifica por un
 resumen del texto, de los ajustes y del código y los datos que lo normalizan, así que cambiar el libro, un perfil de idioma o la
 tabla de plegado la deja sin uso; si la carpeta no es tuya, si otras cuentas pueden escribir en ella o si la copia está dañada,
 se ignora y todo se calcula como siempre. Guarda 16 copias como máximo. Se borra sin miedo (`rm -r /tmp/chat-con-libros-*`), y

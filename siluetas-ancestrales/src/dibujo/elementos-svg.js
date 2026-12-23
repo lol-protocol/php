@@ -43,7 +43,7 @@ export function trazoDe(s) {
 }
 
 // Campos que solo describen a la persona en texto: no cambian el dibujo, así que no entran en el prefijo de ids.
-export const CAMPOS_DESCRIPTIVOS = new Set(['titulo', 'descripcion', 'estimaciones', 'avisos', 'notas', 'coloresPrendas', 'nombresPaleta', 'confianza', 'fuentes', 'fondo', 'colorInfo', 'nombre']);
+export const CAMPOS_DESCRIPTIVOS = new Set(['titulo', 'descripcion', 'estimaciones', 'avisos', 'notas', 'coloresPrendas', 'nombresPaleta', 'confianza', 'fuentes', 'anioRopa', 'fondo', 'colorInfo', 'nombre']);
 
 /**
  * Versión más liviana (unos 7 % menos): las coordenadas de las formas pasan de 2 a 1 decimal (0,1 unidad de un lienzo

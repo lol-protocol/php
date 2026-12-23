@@ -18,7 +18,11 @@ class AlmacenDisenos:
             raise ErrorModeracion("diseño no válido: " + "; ".join(errores))
         if doc["origen"] != "usuario":
             raise ErrorModeracion("solo se guardan diseños de usuario (los del catálogo vienen del manifest)")
+        if "moderacion" in doc or doc.get("visibilidad") == "compartido":  # si no, quien lo manda se aprobaría solo
+            raise ErrorModeracion("un diseño nuevo nace privado y sin moderar: para compartirlo, pedir_publicacion")
         with self._docs.editar() as docs:
+            if doc["id"] in docs:  # si no, se cambiaría el contenido de uno ya aprobado (o el de otra persona)
+                raise ErrorModeracion("ya existe un diseño con ese id")
             docs[doc["id"]] = doc
 
     def obtener(self, ident):
@@ -35,7 +39,7 @@ class AlmacenDisenos:
         with self._docs.editar() as docs:
             if ident not in docs:
                 raise ErrorModeracion("diseño desconocido")
-            nuevo = {**docs[ident], **cambios}
+            nuevo = {k: v for k, v in {**docs[ident], **cambios}.items() if v is not None}  # None quita el campo
             errores = modelo.validar_diseno(nuevo, self.piezas)
             if errores:
                 raise ErrorModeracion("el cambio deja el diseño no válido: " + "; ".join(errores))
@@ -56,7 +60,8 @@ def pedir_publicacion(almacen, ident, usuario, clasificador=None):
         nuevo = almacen._cambiar(ident, {"moderacion": "rechazado", "visibilidad": "privado", "revisado": ahora_utc(),
                                          "moderacion_motivo": ", ".join(veredicto["motivos"])})
     elif veredicto["veredicto"] == "aprobar":
-        nuevo = almacen._cambiar(ident, {"moderacion": "aprobado", "visibilidad": "compartido", "revisado": ahora_utc()})
+        nuevo = almacen._cambiar(ident, {"moderacion": "aprobado", "visibilidad": "compartido", "revisado": ahora_utc(),
+                                         "moderacion_motivo": None})  # sin el motivo de un rechazo anterior
     else:
         nuevo = almacen._cambiar(ident, {"moderacion": "pendiente", "visibilidad": "privado",
                                          "moderacion_motivo": ", ".join(veredicto["motivos"])})
@@ -68,17 +73,19 @@ def cola(almacen):
     return sorted((d for d in almacen.todos() if d.get("moderacion") == "pendiente"), key=lambda d: d["creado"])
 
 
-def aprobar(almacen, ident):
+def _exigir_pendiente(almacen, ident, accion):
     doc = almacen.obtener(ident)
     if doc is None or doc.get("moderacion") != "pendiente":
-        raise ErrorModeracion("solo se aprueba un diseño pendiente de revisión")
+        raise ErrorModeracion(f"solo se {accion} un diseño pendiente de revisión")
+
+
+def aprobar(almacen, ident):
+    _exigir_pendiente(almacen, ident, "aprueba")
     return almacen._cambiar(ident, {"moderacion": "aprobado", "visibilidad": "compartido", "revisado": ahora_utc()})
 
 
 def rechazar(almacen, ident, motivo):
-    doc = almacen.obtener(ident)
-    if doc is None or doc.get("moderacion") != "pendiente":
-        raise ErrorModeracion("solo se rechaza un diseño pendiente de revisión")
+    _exigir_pendiente(almacen, ident, "rechaza")
     if not motivo.strip():
         raise ErrorModeracion("hace falta un motivo para rechazar")
     return almacen._cambiar(ident, {"moderacion": "rechazado", "visibilidad": "privado", "revisado": ahora_utc(),

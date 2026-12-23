@@ -1,9 +1,10 @@
 """Línea de marca: SVG bien formados, sin referencias externas, iconos 24×24, tokens con contraste."""
 import xml.etree.ElementTree as ET
 
-import marca  # noqa: E402
-from nucleo.rutas import RAIZ, taxonomia  # noqa: E402
-from plantillas import contraste  # noqa: E402
+import marca
+from identidad import MIN_ACENTO
+from nucleo.rutas import RAIZ, taxonomia
+from plantillas import contraste
 
 PIEZAS = marca.todo()
 SVGS = {r: c for r, c in PIEZAS.items() if r.endswith(".svg")}
@@ -33,7 +34,7 @@ def test_tokens_con_contraste():
     t = marca.tokens()
     assert contraste(t["base"]["tinta"], t["base"]["papel"]) >= 7
     for mov, d in t["movimientos"].items():
-        assert contraste(d["acento"], t["base"]["papel"]) >= marca.MIN_ACENTO, mov
+        assert contraste(d["acento"], t["base"]["papel"]) >= MIN_ACENTO, mov
         assert contraste(d["acento"], d["sobre_acento"]) >= 4.5, mov
 
 

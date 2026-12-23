@@ -14,7 +14,7 @@ final class DeceasedCommand
 
     public static function run(Options $options): int
     {
-        $id = EntryId::fromOptions($options, 'deceased', self::USAGE, 'una defunción');
+        $id = EntityId::fromOptions($options, 'deceased', self::USAGE, 'una defunción');
 
         $database = Databases::natural($options, Privacy::forOwner());
         $entry = $database->findById($id) ?? throw new CliError("no hay ninguna entrada con id {$id}");

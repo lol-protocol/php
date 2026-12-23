@@ -23,6 +23,7 @@ etiqueta.titulo	titulo
 etiqueta.autor	autor|autora
 etiqueta.idioma	idioma|lengua
 etiqueta.capitulo	capitulo|cap.
+abreviaturas	Sr|Sra|Srta|Sres|Dr|Dra|Dña|Fr|Sto|Sta|Ud|Uds|Vd|Vds|VV|Cpn|Cap|Gral|Lic|Prof
 intencion.saludo.inicio	hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hey
 intencion.ayuda.contiene	ayuda|que puedo preguntar
 intencion.autor.contiene	quien escribio|quien lo escribio|quien escribio esto|quien lo ha escrito|quien es el autor|quien es la autora|quien es su autor|quien es su autora|quienes escribieron|autor del libro|autora del libro
@@ -64,6 +65,8 @@ mensaje.seccion	Sección {n}
 mensaje.web.titulo	Chat con libros
 mensaje.web.sub	Pregúntale a un libro. Te responde con sus propios pasajes.
 mensaje.web.libro	Libro
+mensaje.web.opciones	Opciones
+mensaje.web.conversacion	Conversación
 mensaje.web.estilo-original	Mostrar el texto como lo escribió el autor
 mensaje.web.usar-ia	Redactar la respuesta con IA (Claude)
 mensaje.web.ia-nota	Al usarla se envían tu pregunta, los últimos turnos y los pasajes encontrados a la API de Anthropic (no el libro entero).
@@ -85,6 +88,7 @@ mensaje.web.etiqueta.ia	Redactada con IA a partir de pasajes del libro
 mensaje.error.libro	Ese libro no está disponible.
 mensaje.error.larga	La pregunta es demasiado larga (máximo {max} caracteres).
 mensaje.error.ia	El modo con IA no está disponible. {motivo}
+mensaje.error.ia-fallo	No pude consultar a Claude: {motivo} Te muestro lo que dice el libro.
 mensaje.error.ilegible	No se pudo leer ese libro: {motivo}
 mensaje.error.sin-texto	Ese libro no tiene texto que leer.
 mensaje.cli.cabecera	«{titulo}», {autor} — {n} pasajes ({idioma}).

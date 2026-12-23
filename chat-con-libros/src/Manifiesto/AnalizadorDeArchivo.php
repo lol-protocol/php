@@ -62,7 +62,6 @@ final class AnalizadorDeArchivo
             '/\b(?:file_get_contents|fopen|is_file|file|glob|scandir)\(|ZipArchive|Files\.(?:read|lines|newBuffered)|DirectoryIterator/',
             $sinCadenas,
         ) === 1;
-        $conComentarios = $esCodigo ? $comentarios > 0 : null;
 
         $probado = '-';
         if (($tipo === 'codigo') && !str_starts_with($ruta, 'bin/') && !str_starts_with($ruta, '_Garbage/') && !str_starts_with($ruta, 'web/')) {
@@ -91,13 +90,13 @@ final class AnalizadorDeArchivo
             'bytes' => strlen($bytes),
             'calidad' => $calidad,
             'puntaje' => $puntaje,
-            'tiene_comentarios' => $conComentarios === null ? '-' : ($conComentarios ? 'si' : 'no'),
-            'datos_en_duro' => $esCodigo ? ($datos >= 8 ? 'si' : 'no') : '-',
-            'deprecated' => $esCodigo ? ($deprecated ? 'si' : 'no') : '-',
-            'usa_red' => $esCodigo ? ($usaRed ? 'si' : 'no') : '-',
-            'lee_archivos' => $esCodigo ? ($leeArchivos ? 'si' : 'no') : '-',
+            'tiene_comentarios' => self::siNo($esCodigo ? $comentarios > 0 : null),
+            'datos_en_duro' => self::siNo($esCodigo ? $datos >= 8 : null),
+            'deprecated' => self::siNo($esCodigo ? $deprecated : null),
+            'usa_red' => self::siNo($esCodigo ? $usaRed : null),
+            'lee_archivos' => self::siNo($esCodigo ? $leeArchivos : null),
             'probado' => $probado,
-            'contiene_emoji' => $emojiEnTexto ? 'si' : 'no',
+            'contiene_emoji' => self::siNo($emojiEnTexto),
             'pendientes' => $esCodigo ? (string) $pendientes : '-',
             'linea_mas_larga' => $larga,
         ];
@@ -149,6 +148,12 @@ final class AnalizadorDeArchivo
         }
         $p = max(0, $p);
         return [self::letra($p), $p];
+    }
+
+    /** «si», «no» o, si la columna no vale para ese archivo, «-». */
+    private static function siNo(?bool $valor): string
+    {
+        return $valor === null ? '-' : ($valor ? 'si' : 'no');
     }
 
     public static function letra(int $puntaje): string

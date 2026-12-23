@@ -2,7 +2,7 @@
 
 import pytest
 
-from nucleo.rutas import FUENTES, RAIZ, del_catalogo  # noqa: E402, F401
+from nucleo.rutas import FUENTES, del_catalogo  # noqa: E402, F401
 
 import subconjuntos  # noqa: E402
 import texto as tx  # noqa: E402

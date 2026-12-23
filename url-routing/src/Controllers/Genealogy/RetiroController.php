@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
-use App\Controllers\Genealogy\Retiro\Avisos;
+use App\Controllers\Genealogy\Retiro\ErroresDelFormulario;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Support\Dominio\FiltroPedidos;
 use App\Support\Nucleo\Config;
 use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Textos;
+use App\Support\Nucleo\Tiempo;
 use App\Support\Web\FormularioPublico;
 
 /**
@@ -22,7 +23,7 @@ use App\Support\Web\FormularioPublico;
  */
 class RetiroController extends BaseController
 {
-    use Avisos;
+    use ErroresDelFormulario;
 
     /** A pedido a visitor may send per hour (RETIRO_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA, the longest window it remembers. */
     private const MAX_POR_HORA = 3;
@@ -47,7 +48,7 @@ class RetiroController extends BaseController
         }
 
         $datos = ['tipo' => $tipo, 'id' => $id, 'motivos' => RetiroRepository::MOTIVOS, 'errores' => [], 'valores' => []];
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('genealogy/retiro/pedir', $datos);
         }
         if (!$this->validateCsrfToken()) {
@@ -79,7 +80,7 @@ class RetiroController extends BaseController
             return $sinCupo;
         }
         if ($repo->pendientesDe($tipo, (int)$id) >= Config::getInt('RETIRO_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
-            return $this->demasiados(Textos::t('retiro.limite.pagina'), 3600, $titulo429);
+            return $this->demasiados(Textos::t('retiro.limite.pagina'), Tiempo::HORA, $titulo429);
         }
 
         $numero = $repo->crear($tipo, (int)$id, $valores['motivo'], $valores['detalle'], $valores['contacto'], FiltroPedidos::marcas($valores['detalle']));

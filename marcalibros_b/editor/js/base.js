@@ -10,7 +10,8 @@ if (!D) { document.body.innerHTML = '<p style="padding:2rem;font:16px sans-serif
 var W = D.ancho, H = D.alto;
 var FRANJA = D.franja;
 var MIN_CONTRASTE = D.minContraste, VELOS = D.velos, TONOS = D.tonos;
-var MAX_BYTES = D.maxBytes, MAX_PIXELES = D.maxPixeles, LADO_GUARDADO = D.ladoGuardado;
+var MAX_BYTES = D.maxBytes, MAX_PIXELES = D.maxPixeles, MAX_LADO = D.maxLado, LADO_GUARDADO = D.ladoGuardado;
+var MIN_ANCHO = D.minAncho, MIN_ALTO = D.minAlto;
 var PALETAS = D.paletas;
 
 var $ = function (id) { return document.getElementById(id); };

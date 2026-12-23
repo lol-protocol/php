@@ -12,7 +12,7 @@ declare(strict_types=1);
  * Criterios (son una aproximación, no una norma):
  *  - Contraste: WCAG 2.x, mínimo 4,5:1 contra el fondo, en modo claro y en modo oscuro.
  *  - Distancia entre colores: ΔE de CIE76 en CIELAB (la fórmula simple). Con visión normal
- *    todos los pares deben pasar de UMBRAL_NORMAL.
+ *    todos los pares deben pasar de UMBRAL_DELTA_E_NORMAL.
  *  - Daltonismo: se simula con las matrices de Machado, Oliveira y Fernandes (2009), al 100 %
  *    de severidad, en RGB lineal. Un par de grupos distintos que se confunda no es un error,
  *    porque cada grupo lleva además su propia marca (el estilo del subrayado). Un par del
@@ -24,7 +24,13 @@ require_once __DIR__ . '/../src/cargar.php';
 /** @param list<string> $argv */
 function main(array $argv): int
 {
-    $paleta = leerJson(DATOS_ESTATICOS . '/paleta.json');
+    try {
+        exigirSoloBanderas($argv, ['--lista']);
+        $paleta = leerJson(DATOS_ESTATICOS . '/paleta.json');
+    } catch (RuntimeException | InvalidArgumentException $error) {
+        avisarError($error->getMessage());
+        return 1;
+    }
     $mostrarLista = in_array('--lista', $argv, true);
     $categorias = categoriasPorCodigo($paleta);
     $errores = erroresDeEstructuraDePaleta($paleta, $categorias);

@@ -325,6 +325,11 @@ final class Wikidata
             }
             $p = Json::en($d, 'mainsnak', 'datavalue', 'value', 'precision');
             $precision = is_int($p) ? $p : 9;
+            if ($precision < 9) {
+                // Una década, un siglo o un milenio (precisión 8, 7, 6…) no es un año: «1800» para «siglo XIX» sería inventar
+                // una fecha, y el cruce la compararía como si fuera exacta.
+                continue;
+            }
             $anio = ($m[1] === '-' ? '-' : '') . str_pad(ltrim($m[2], '0') === '' ? '0' : ltrim($m[2], '0'), 4, '0', STR_PAD_LEFT);
             return match (true) {
                 $precision >= 11 && $m[3] !== '00' && $m[4] !== '00' => "$anio-$m[3]-$m[4]",
@@ -356,7 +361,7 @@ final class Wikidata
     /** Si el texto es un identificador de entidad de Wikidata completo («Q42»), no una palabra que empieza por Q. */
     public static function esId(string $texto): bool
     {
-        return preg_match('/^Q\d+$/', $texto) === 1;
+        return preg_match('/^Q\d+\z/', $texto) === 1;
     }
 
     /**

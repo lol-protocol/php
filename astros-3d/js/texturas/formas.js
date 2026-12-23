@@ -1,5 +1,5 @@
 /*
- * Texturas procedurales de los astros: cráteres y volcanes estampados sobre un mapa de alturas.
+ * Texturas procedurales de los astros: cráteres y volcanes estampados sobre un mapa de alturas, y dónde hay nubes.
  * Funciones puras (sin DOM ni WebGL): corren en el navegador (<script>) y en Node (require).
  */
 (function (raiz) {
@@ -7,7 +7,7 @@
 
   const RUIDO = typeof module !== 'undefined' && module.exports
     ? require('./ruido.js') : raiz.AstrosTexturasRuido;
-  const { crearRng, semillaDe } = RUIDO;
+  const { crearRng, semillaDe, transicion, muestraEsfera } = RUIDO;
 
   // Estampa un cráter o una marca circular en un mapa, con wrap horizontal (la textura da la vuelta).
   function estampar(mapa, ancho, alto, cx, cy, r, valorDe) {
@@ -26,6 +26,15 @@
         const xw = ((x % ancho) + ancho) % ancho;
         mapa[y * ancho + xw] += valorDe(d);
       }
+    }
+  }
+
+  // Estampa `cantidad` marcas en sitios al azar. El orden de los tres sorteos (x, y, radio) importa: con otro, el mapa cambia.
+  function estamparVarias(mapa, ancho, alto, cantidad, rng, sortearRadio, valorDe) {
+    for (let i = 0; i < cantidad; i++) {
+      const cx = rng() * ancho;
+      const cy = rng() * alto;
+      estampar(mapa, ancho, alto, cx, cy, sortearRadio(), valorDe);
     }
   }
 
@@ -58,12 +67,7 @@
   function estamparCrateres(mapa, ancho, alto, cantidad, rng, perfil) {
     const n = Math.round(cantidad * DENSIDAD_CRATERES);
     const rMin = ancho * RADIO_MINIMO_CRATER;
-    for (let i = 0; i < n; i++) {
-      const cx = rng() * ancho;
-      const cy = rng() * alto;
-      const r = rMin + (ancho / 36) * Math.pow(rng(), 3);
-      estampar(mapa, ancho, alto, cx, cy, r, perfil || valorCrater);
-    }
+    estamparVarias(mapa, ancho, alto, n, rng, () => rMin + (ancho / 36) * Math.pow(rng(), 3), perfil || valorCrater);
   }
 
   // Mapa de alturas de los cráteres de un astro (negativo dentro del cuenco, positivo en el borde).
@@ -93,12 +97,13 @@
   function estamparVolcanes(mapa, ancho, alto, cantidad, rng) {
     const n = Math.round(cantidad * DENSIDAD_VOLCANES);
     const rMin = ancho * RADIO_MINIMO_VOLCAN;
-    for (let i = 0; i < n; i++) {
-      const cx = rng() * ancho;
-      const cy = rng() * alto;
-      const r = rMin + (ancho / 60) * rng();
-      estampar(mapa, ancho, alto, cx, cy, r, perfilVolcan);
-    }
+    estamparVarias(mapa, ancho, alto, n, rng, () => rMin + (ancho / 60) * rng(), perfilVolcan);
+  }
+
+  // Cuánto tapan las nubes en (u, v), de 0 a 0,85. Con el `umbral` más alto hay menos. Lo comparten la capa de nubes
+  // aparte y las nubes pintadas en el color base.
+  function coberturaDeNubes(u, v, semilla, umbral = 0.52) {
+    return transicion(muestraEsfera(u, v, 3.2, semilla + 11, 5), umbral, 0.12) * 0.85;
   }
 
   const API = {
@@ -111,7 +116,8 @@
     DENSIDAD_VOLCANES: DENSIDAD_VOLCANES,
     INTENSIDAD_VOLCANES: INTENSIDAD_VOLCANES,
     perfilVolcan: perfilVolcan,
-    estamparVolcanes: estamparVolcanes
+    estamparVolcanes: estamparVolcanes,
+    coberturaDeNubes: coberturaDeNubes
   };
 
   if (typeof module !== 'undefined' && module.exports) {

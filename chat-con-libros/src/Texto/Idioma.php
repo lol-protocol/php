@@ -42,7 +42,7 @@ final class Idioma
     /** @var array<string,string> palabra normalizada → su raíz (ver raiz) */
     private array $raices = [];
 
-    /** @var array<string,list<string>> corrida escrita (chino o japonés) → sus términos (ver formas) */
+    /** @var array<string,string> corrida escrita (chino o japonés) → sus términos, separados por tabuladores (ver formas) */
     private array $cjk = [];
 
     /** Cómo se saca la raíz de una palabra (no se usa en chino ni japonés). */
@@ -56,7 +56,7 @@ final class Idioma
         private readonly bool $cortarHiragana,
         private readonly array $datos,
     ) {
-        foreach (self::lista($datos['vacias'] ?? '') as $v) {
+        foreach (Lineas::opciones($datos['vacias'] ?? '') as $v) {
             $this->vacias[$v] = true;
         }
         $this->raiz = Raiz::desdePerfil(
@@ -158,7 +158,9 @@ final class Idioma
         foreach ($m[0] as $escrita) {
             if ($this->escritura === 'cjk') {
                 // Las ventanas de un libro largo se solapan: la misma corrida de caracteres sale varias veces, y se parte una sola.
-                foreach ($this->cjk[$escrita] ??= $this->terminosCjk($this->normalizadas[$escrita] ??= $this->normalizar($escrita)) as $t) {
+                // Se recuerda como una sola cadena: en arrays, los de un libro largo ocupaban decenas de MB.
+                $juntos = $this->cjk[$escrita] ??= implode("\t", $this->terminosCjk($this->normalizar($escrita)));
+                foreach ($juntos === '' ? [] : explode("\t", $juntos) as $t) {
                     $formas[] = [$t, $t];
                 }
             } else {
@@ -231,7 +233,7 @@ final class Idioma
      */
     public function frases(string $clave): array
     {
-        return self::lista($this->datos[$clave] ?? '');
+        return Lineas::opciones($this->datos[$clave] ?? '');
     }
 
     /**
@@ -248,10 +250,16 @@ final class Idioma
         return $texto;
     }
 
-    /** Un texto entre las comillas de este idioma («…», “…”, 「…」). */
+    /** Un título entre las comillas de este idioma («…», “…”, 《…》). */
     public function citar(string $texto): string
     {
         return $this->mensaje('comillas', ['texto' => $texto]);
+    }
+
+    /** Lo que dice el libro, entre comillas: en chino y japonés no son las de los títulos (“…” y 「…」, no 《…》 ni 『…』). */
+    public function citarPasaje(string $texto): string
+    {
+        return $this->mensaje(isset($this->datos['mensaje.comillas-de-cita']) ? 'comillas-de-cita' : 'comillas', ['texto' => $texto]);
     }
 
     /** Lo que separa los elementos de una lista en este idioma: «, » (sin espacio en chino y japonés). */
@@ -298,7 +306,7 @@ final class Idioma
      */
     public function etiquetas(string $nombre): array
     {
-        return self::lista($this->datos["etiqueta.$nombre"] ?? '');
+        return Lineas::opciones($this->datos["etiqueta.$nombre"] ?? '');
     }
 
     public function capituloRegex(): ?string
@@ -316,11 +324,5 @@ final class Idioma
     private function corta(string $caracter): bool
     {
         return isset($this->vacias[$caracter]) || ($this->cortarHiragana && Cjk::esHiragana(mb_ord($caracter)));
-    }
-
-    /** @return list<string> */
-    private static function lista(string $valor): array
-    {
-        return $valor === '' ? [] : explode('|', $valor);
     }
 }

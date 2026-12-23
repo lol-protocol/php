@@ -62,6 +62,7 @@ test('el árbol de una sola generación lo dice en singular', () => {
 test('generar.js no ignora opciones que no tendrían efecto', () => {
   for (const [args, error] of [
     [['--cantidad', '5'], /--cantidad solo sirve con --hoja/],
+    [['--agrupar', 'region'], /--agrupar solo sirve con --hoja/],
     [['--linaje', 'x.json'], /--linaje solo sirve con --familia/],
     [['--esquema', 'triada'], /--esquema solo sirve con --nueva o --estilo/],
     [['--hoja', '--avisos'], /--avisos no funciona con --hoja/],

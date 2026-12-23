@@ -412,3 +412,11 @@ Antes, `catalog/` mezclaba tres cosas: los YAML que escribe una persona, lo que 
 - `tests/apoyo/apoyo_comun.py` suma `raiz_temporal()`: la raíz de proyecto mínima que repetían tres pruebas (incremental, caché del hash y paralelo).
 - `marca/` se queda donde estaba: es un entregable versionado (la línea de marca), no un dato de entrada.
 - La clave de caché de la CI y el artefacto `marcalibros-catalogo` usan las rutas nuevas; la primera ejecución rehace todo, porque la clave cambia.
+
+### Revisión de errores (diciembre, segunda)
+Con una prueba por cada error corregido, salvo el límite de lado, las subidas seguidas y `subconjuntos.py --comprobar`. No se tocó ningún módulo de `MODULOS_DE_RENDER`, así que las 2000 piezas y la caché de la CI no cambian.
+- **Editor web:** «Composición» y «Motivo» no cambiaban la vista previa (una variable pisaba al parámetro en `fondos.js`). El recorte de una imagen podía salirse un píxel, o no ser el que se veía con mucho zoom. La página rechaza ya los lados de más de 8000 px y las imágenes tan alargadas que no dejan un recorte, y si se eligen dos imágenes seguidas gana la última. La autoría inicial era «Marcalibros», un nombre protegido que la moderación rechaza: ahora empieza vacía.
+- **Moderación:** «(1898-1936)» ya no se toma por un teléfono. `AlmacenDisenos.guardar` rechaza un id que ya existe y un diseño que llega ya moderado o compartido: antes se podía cambiar uno aprobado sin volver a revisarlo.
+- **CSV de Gutenberg:** el error dice la fila real del CSV y se acepta el BOM con el que guarda Excel.
+- **`manifiesto.tsv`:** `loc` restaba una línea de más por archivo, y las vacías de cada docstring dos veces. Los módulos de `editor/js/` traen su propia descripción, y los `.js` y `.css` cuentan comentarios.
+- **DRY y nombres:** los mínimos 50×350 y el lado máximo viajan en `editor-datos.js`; `MUERTE_MAXIMA` se define solo en `qa`; las pruebas importan de `datos_editor`, no del script `editor_datos.py`.

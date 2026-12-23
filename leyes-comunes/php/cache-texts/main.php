@@ -45,7 +45,7 @@ function runCountry(array $country, array $options, array $fieldSources, array &
             $entries[$slug] = $entry;
         }
     }
-    if (!$options['dryRun'] && $entries) {
+    if (!$options['dryRun'] && ($entries || $previous)) { // with nothing left to fetch, the old texts still go
         writeIndexAndPrune($dir, $tld, $entries);
     }
 }

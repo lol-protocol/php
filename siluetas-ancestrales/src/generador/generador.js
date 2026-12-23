@@ -55,7 +55,7 @@ export function generarPersona(opc = {}) {
 
   const seleccion = elegirAtuendo(opc, azar, { sexo, edad, anio, etnia });
   const { atuendo } = seleccion;
-  const vestuario = armarVestuario(opc, atuendo, azar, anio);
+  const vestuario = armarVestuario(opc, atuendo, azar, { anio, epoca: seleccion.epoca });
   const { prendas, vestirReal, pal, nombresPaleta } = vestuario;
   // Con prendas elegidas a mano o inventadas, el atuendo solo aporta peinados y tocados: no se describe como si lo llevara puesto.
   const aMedida = vestirReal || !!opc.prendas;
@@ -71,7 +71,7 @@ export function generarPersona(opc = {}) {
     descripcion: aMedida
       ? `${quienEs(sexo, edad)} con vestuario a medida (${prendas.map((p) => p.nombre ?? p.id ?? p.plantilla).join(', ')}).`
       : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeAnio(atuendo.epoca[0])} a ${textoDeAnio(atuendo.epoca[1])}).`,
-    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase,
+    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase, anioRopa: vestuario.anioRopa,
     cuerpo, rostro, piel,
     cabello: { estilo, color: colorPelo }, barba: { estilo: barbaId, color: colorPelo }, tocado,
     prendas, paleta: pal, nombresPaleta,
