@@ -9,9 +9,7 @@ class OmimTest(unittest.TestCase):
            "[Term]\nid: MONDO:0009861\nname: phenylketonuria\nxref: OMIM:261600\n")
 
     def con_obo(self):
-        d = tempfile.TemporaryDirectory()
-        self.addCleanup(d.cleanup)
-        ruta = Path(d.name) / "m.obo"
+        ruta = carpeta_temporal(self) / "m.obo"
         ruta.write_text(self.OBO, encoding="utf-8")
         return ruta
 

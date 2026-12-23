@@ -7,13 +7,15 @@ function iniciarVista(T, IDIOMAS) {
   var V = globalThis.MortalidadModulos;
   var dom = V.vistaDom.crear(IDIOMAS);
   // Lo que comparten las secciones (js/vista/): las consultas, los datos, los ayudantes del DOM y los gráficos.
+  var paises = T.paises.filas.map(function (f) { return [f[0], f[1]]; }).sort(function (a, b) { return a[1].localeCompare(b[1], 'es'); });
   var ctx = Object.assign({
     m: Mortalidad.crear(T),
     T: T,
     IDIOMAS: IDIOMAS,
     // Causas que se muestran detrás de un aviso (los datos y las consultas no cambian; es solo la vista). Ver PRIVACIDAD.md, §3.7.
     DELICADAS: { suicidio: 1, locura: 1, sifilis: 1, lepra: 1, muerte_de_parto: 1, fiebre_puerperal: 1 },
-    paises: T.paises.filas.map(function (f) { return [f[0], f[1]]; }).sort(function (a, b) { return a[1].localeCompare(b[1], 'es'); }),
+    // Llena el <select> `id` con la opción `primera` (sin valor) y los países por nombre.
+    llenarPaises: function (id, primera) { dom.llenar(id, [['', primera]].concat(paises)); },
     opcionesDeIdioma: IDIOMAS.map(function (i) { return [i[0], i[1] + ' (' + i[2] + ')']; }),
   }, dom, V.vistaGrafico.crear(dom));
   var $ = dom.$;

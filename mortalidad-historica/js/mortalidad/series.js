@@ -5,7 +5,7 @@
 (function (M) {
   'use strict';
 
-  var T = M.tablas, porOmision = M.base.porOmision, excesoSobreVecinos = M.base.excesoSobreVecinos;
+  var T = M.tablas, porOmision = M.base.porOmision, excesoEnVentana = M.base.excesoEnVentana;
 
   function crear(tablas) {
     var londres = null;
@@ -31,12 +31,7 @@
     function excesoDeMuertesLondres(anio, ventana) {
       ventana = porOmision(ventana, 5);
       var serie = serieDeLondres();
-      if (serie[anio] === undefined) return null;
-      var vecinos = [];
-      for (var a = anio - ventana; a <= anio + ventana; a++) {
-        if (a !== anio && serie[a] !== undefined) vecinos.push(serie[a][0]);
-      }
-      return excesoSobreVecinos(serie[anio][0], vecinos);
+      return excesoEnVentana(function (a) { return serie[a] === undefined ? undefined : serie[a][0]; }, anio, ventana);
     }
 
     function serieDeInglaterra() {
@@ -69,11 +64,7 @@
       var serie = serieDeInglaterra();
       var indice = posicionDe(anio);
       if (indice < 0) return null;
-      var valores = [];
-      for (var j = indice - vecinos; j <= indice + vecinos; j++) {
-        if (j !== indice && j >= 0 && j < serie.length) valores.push(serie[j][2]);
-      }
-      return excesoSobreVecinos(serie[indice][2], valores);
+      return excesoEnVentana(function (j) { return serie[j] === undefined ? undefined : serie[j][2]; }, indice, vecinos);
     }
 
     function aniosDeMortalidadAnormalInglaterra(umbral) {
