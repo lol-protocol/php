@@ -62,7 +62,7 @@ See [README.md](README.md) for the columns, the API and the web app.
 
 ## Research files
 
-Findings collected by searching go in as a CSV with the header `code,field,value,conf,source` (`conf` is `high`, `medium` or `low`; one URL you saw per row; `UNKNOWN` for what was not found; `CODE,status,NOLAW,conf,url` when there is no law). `npm run apply-research -- findings.csv --batch=batch.txt` turns it into new rows (the batch file has lines `CODE | name | region`) and patched cells with their field sources, marks low-confidence values `(unconfirmed)` and refuses anything the validation would reject; use `--dry` to see what it would do. Then run `npm run build` and `npm run changes`.
+Findings collected by searching go in as a CSV with the header `code,field,value,conf,source` (`conf` is `high`, `medium` or `low`; one URL you saw per row; `UNKNOWN` for what was not found; `CODE,status,NOLAW,conf,url` when there is no law). `npm run apply-research -- findings.csv --batch=batch.txt` turns it into new rows (the batch file has lines `CODE | name | region`) and patched cells with their field sources, marks low-confidence values `(unconfirmed)`, never replaces a firm value with a low-confidence one (it only reports it) and refuses anything the validation would reject; use `--dry` to see what it would do. Then run `npm run build` and `npm run changes`.
 
 ## Check unconfirmed values against their sources
 

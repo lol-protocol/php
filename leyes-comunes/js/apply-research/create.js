@@ -15,8 +15,8 @@ export function createApplyResearch({ dataset, parse }) {
   function applyResearch({ research, batch = {}, min = "low", today = todayIso(), write = true }) {
     const { records } = loadMaster(MASTER_CSV);
     const side = loadSources(MASTER_CSV);
-    const report = { added: [], patched: [], skipped: [], nolaw: [] };
-    const ctx = { COLUMNS, REQUIRED_FIELDS, validateRecords, mark, upsertSource: makeUpsertSource({ records, side, today, COLUMNS, META_FIELDS }), records, batch, report, today };
+    const report = { added: [], patched: [], skipped: [], nolaw: [], kept: [] };
+    const ctx = { COLUMNS, REQUIRED_FIELDS, validateRecords, mark, upsertSource: makeUpsertSource({ records, side, today, COLUMNS, META_FIELDS }), records, side, batch, report, today };
 
     for (const place of groupFacts(research, { min }).values()) {
       const laws = records.filter((r) => r.country_code === place.code);

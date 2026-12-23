@@ -76,6 +76,21 @@ export function defineVerify({ parse, real, sandbox, MARK, csv }) {
     assert.deepEqual(verify.apply({ dir: work }).patched, [], "the second time there is nothing new");
   });
 
+  test("a weak source that disagrees with a confirmed value is only reported; a doubtful value is still replaced", () => {
+    const { master, work, verify } = sandbox();
+    const { records } = real.loadMaster(master);
+    const { code, field, value } = confirmedValue(records);
+    writeFileSync(join(work, "out", `${code}.csv`), csv([[code, field, "Another term, 99 years", "low", "https://example.org/weak"]]));
+    const report = verify.apply({ dir: work, min: "low" });
+    assert.deepEqual(report.patched, []);
+    assert.deepEqual(report.kept.map(({ code: c, field: f, current, proposed }) => [c, f, current, proposed]), [[code, field, value, "Another term, 99 years"]]);
+    const saved = () => real.loadMaster(master).records.find((r) => r.country_code === code)[field];
+    assert.equal(saved(), value);
+    real.writeCsv(master, real.COLUMNS, records.map((r) => (r.country_code === code ? { ...r, [field]: `${value} (unconfirmed)` } : r)));
+    assert.equal(verify.apply({ dir: work, min: "low" }).patched.length, 1);
+    assert.equal(saved(), "Another term, 99 years (unconfirmed)");
+  });
+
   test("a weak source that agrees with a confirmed value does not mark it (unconfirmed)", () => {
     const { master, work, verify } = sandbox();
     const { code, field, value } = confirmedValue(real.loadMaster(master).records);

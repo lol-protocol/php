@@ -8,7 +8,7 @@ export function makeApply({ applier, parse }) {
   /** Applies every out/*.csv under `dir`, one law at a time. Returns what was patched and what was skipped. */
   function apply({ dir, min = "medium", write = true, today }) {
     const outDir = join(dir, "out");
-    const report = { files: 0, patched: [], skipped: [], empty: [] };
+    const report = { files: 0, patched: [], skipped: [], kept: [], empty: [] };
     if (!existsSync(outDir)) return report;
     for (const file of readdirSync(outDir).filter((f) => f.endsWith(".csv")).sort()) {
       report.files++;
@@ -21,6 +21,7 @@ export function makeApply({ applier, parse }) {
         const result = applier.applyResearch({ research: block, min, write, ...(today ? { today } : {}) });
         report.patched.push(...result.patched);
         report.skipped.push(...result.skipped);
+        report.kept.push(...result.kept);
       }
     }
     return report;

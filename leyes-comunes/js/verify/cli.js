@@ -1,6 +1,7 @@
 // The command line of verify: plan and apply.
 import { planVerification } from "./plan.js";
 import { cliArgs } from "../cli-args.js";
+import { keptLines } from "../apply-research/read.js";
 import { writePlan } from "./prompt.js";
 
 export function makeMain({ dataset, apply }) {
@@ -17,9 +18,10 @@ export function makeMain({ dataset, apply }) {
     }
     if (command === "apply" && dir) {
       const report = apply({ dir, min: option("min") ?? "medium", write: !dry });
-      console.log(`${dry ? "Would patch" : "Patched"} ${report.patched.length} law(s) from ${report.files} file(s); ${report.empty.length} without findings, ${report.skipped.length} skipped`);
+      console.log(`${dry ? "Would patch" : "Patched"} ${report.patched.length} law(s) from ${report.files} file(s); ${report.empty.length} without findings, ${report.skipped.length} skipped, ${report.kept.length} weak value(s) not applied`);
       for (const p of report.patched) console.log(`  ~ ${p.code} ${p.law}: ${p.fields.join(", ")}`);
       for (const s of report.skipped) console.log(`  ! ${s.code} skipped: ${s.why}`);
+      for (const line of keptLines(report.kept)) console.log(line);
       if (report.patched.length && !dry) console.log("Now run: npm run translations -- --missing=spa (and the other languages), npm run build, npm run changes");
       return 0;
     }
