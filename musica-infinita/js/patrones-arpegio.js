@@ -7,17 +7,18 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
+  const { cadaPaso } = enNode ? require('./patrones-ritmo.js') : raiz.PatronesRitmo;
 
   function patronArpegio(conf, v, a, pc, emitir) {
     const p = conf.programa;
     const notas = v.concat(v.map(function (n) { return n + 12; }));
     switch (conf.patron) {
       case 'corcheas':
-        for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 0.5, i++) emitir('arpegio', p, notas[i % notas.length], a.inicio + b, 0.45, 54);
+        cadaPaso(a.pulsos, 0.5, function (b, i) { emitir('arpegio', p, notas[i % notas.length], a.inicio + b, 0.45, 54); });
         break;
       case 'arpa': {
         const sube = notas.concat(notas.slice(1, -1).reverse());
-        for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 0.5, i++) emitir('arpegio', p, sube[i % sube.length], a.inicio + b, 1.2, 56);
+        cadaPaso(a.pulsos, 0.5, function (b, i) { emitir('arpegio', p, sube[i % sube.length], a.inicio + b, 1.2, 56); });
         break;
       }
       case 'alberti': {
@@ -26,14 +27,14 @@
         const hi = v[v.length - 1];
         const md = v[Math.floor(v.length / 2)];
         const seq = [lo, hi, md, hi];
-        for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 0.5, i++) emitir('arpegio', p, seq[i % 4], a.inicio + b, 0.45, i % 4 === 0 ? 56 : 46);
+        cadaPaso(a.pulsos, 0.5, function (b, i) { emitir('arpegio', p, seq[i % 4], a.inicio + b, 0.45, i % 4 === 0 ? 56 : 46); });
         break;
       }
       case 'pulsos-arpegio':
-        for (let b = 0; b < a.pulsos; b += 1) emitir('arpegio', p, notas[(b * 2) % notas.length], a.inicio + b, 0.5, 50);
+        cadaPaso(a.pulsos, 1, function (b) { emitir('arpegio', p, notas[(b * 2) % notas.length], a.inicio + b, 0.5, 50); });
         break;
       default: // lento
-        for (let b = 0, i = 0; b < a.pulsos - 1e-6; b += 1, i++) emitir('arpegio', p, notas[(i * 2 + 1) % notas.length] + 12, a.inicio + b, 1.8, 44);
+        cadaPaso(a.pulsos, 1, function (b, i) { emitir('arpegio', p, notas[(i * 2 + 1) % notas.length] + 12, a.inicio + b, 1.8, 44); });
     }
   }
 

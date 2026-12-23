@@ -7,6 +7,7 @@
 (function (raiz) {
   'use strict';
 
+  const { acotar } = raiz.Comun;
   const VP = raiz.VisualPuro;
 
   const metodos = {
@@ -14,9 +15,7 @@
       const c = this.c2d;
       const W = this.canvas.width;
       const H = this.canvas.height;
-      c.globalCompositeOperation = 'destination-out';
-      c.fillStyle = 'rgba(0,0,0,0.22)';
-      c.fillRect(0, 0, W, H);
+      this.desvanecer(0.22);
       // gira despacio, y más con la energía de los graves
       this.angulo.y += (0.006 + (this.energia || 0) * 0.03 + this.pulso * 0.02) * (this.movimientoReducido ? 0.3 : 1);
       this.angulo.x = 0.5 + Math.sin(this.angulo.y * 0.37) * 0.35;
@@ -39,7 +38,7 @@
       const paso = 16;
       for (let i = 0; i + paso < n; i += paso - 1) {
         const z = this.puntos3d[(i + paso / 2) * 3 + 2];
-        const prof = Math.max(0, Math.min(1, 0.5 - z * 0.5));
+        const prof = acotar(0.5 - z * 0.5, 0, 1);
         c.strokeStyle = 'hsla(' + ((this.matiz + this.deriva + z * 60 + 360) % 360).toFixed(1) + ',90%,' + (45 + prof * 30).toFixed(1) + '%,' + (0.35 + prof * 0.5).toFixed(2) + ')';
         c.beginPath();
         for (let k = 0; k <= paso; k++) {
@@ -68,15 +67,11 @@
       const c = this.c2d;
       const W = this.canvas.width;
       const H = this.canvas.height;
-      const ya = performance.now();
-      const dt = Math.min(0.1, (ya - this.ultimoCuadro) / 1000);
-      this.ultimoCuadro = ya;
+      const dt = this.pasoDeTiempo();
       const calma = this.movimientoReducido ? 0.3 : 1;
       // los graves aceleran el túnel; el bombo lo empuja un poco
       VP.pasoTunel(this.tunel, dt, (0.14 + (this.energia || 0) * 0.45 + this.pulso * 0.25) * calma);
-      c.globalCompositeOperation = 'destination-out';
-      c.fillStyle = 'rgba(0,0,0,0.35)';
-      c.fillRect(0, 0, W, H);
+      this.desvanecer(0.35);
       const lados = 8;
       const v = this.barrasSuaves('barrasTunel', lados, 40, 12000);
       const Rmax = Math.hypot(W, H) * 0.55;

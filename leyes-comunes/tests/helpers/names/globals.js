@@ -1,6 +1,6 @@
 
 // What a browser module can use without importing it, beyond what Node already has in globalThis.
-export const BROWSER_GLOBALS = new Set([
+const BROWSER_GLOBALS = new Set([
   "document", "window", "location", "navigator", "history", "matchMedia", "alert", "confirm", "localStorage",
   "sessionStorage", "requestAnimationFrame", "cancelAnimationFrame", "getComputedStyle", "HTMLElement",
   "Element", "Node", "DOMParser", "CSS", "ResizeObserver", "IntersectionObserver", "MutationObserver",

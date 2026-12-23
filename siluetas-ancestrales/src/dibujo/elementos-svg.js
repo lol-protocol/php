@@ -1,6 +1,6 @@
 // Piezas del SVG: el contexto de patrones, el prefijo de ids, los atributos y la versión liviana.
 import { PATRONES } from '../nucleo/patrones.js';
-import { num } from '../nucleo/numeros.js';
+import { num, redondear } from '../nucleo/numeros.js';
 import { escapar } from '../nucleo/texto.js';
 
 export function contexto(pref) {
@@ -9,7 +9,7 @@ export function contexto(pref) {
     defs,
     patron(tipo, a, b, escala = 1) {
       const f = PATRONES[tipo] ?? PATRONES.rayas;
-      const e = Math.round(escala * 100) / 100;
+      const e = redondear(escala, 2);
       const id = `${pref}-p-${tipo}-${a.slice(1)}-${b.slice(1)}-${String(e).replace('.', '_')}`;
       if (!defs.has(id)) {
         const [w, h, cuerpo] = f(a, b, e);
@@ -50,5 +50,5 @@ export const CAMPOS_DESCRIPTIVOS = new Set(['titulo', 'descripcion', 'estimacion
  * de 600 de ancho). Solo toca el atributo `d`; colores, opacidades y degradados quedan igual.
  */
 export function compactar(svg) {
-  return svg.replace(/ d="([^"]*)"/g, (_, d) => ` d="${d.replace(/-?\d+\.\d\d+/g, (m) => String(Math.round(Number(m) * 10) / 10))}"`);
+  return svg.replace(/ d="([^"]*)"/g, (_, d) => ` d="${d.replace(/-?\d+\.\d\d+/g, (m) => String(redondear(Number(m))))}"`);
 }

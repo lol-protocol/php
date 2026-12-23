@@ -28,8 +28,7 @@ function main(array $argv): int
         exigirSoloBanderas($argv, ['--lista']);
         $paleta = leerJson(DATOS_ESTATICOS . '/paleta.json');
     } catch (RuntimeException | InvalidArgumentException $error) {
-        avisarError($error->getMessage());
-        return 1;
+        return salirConError($error);
     }
     $mostrarLista = in_array('--lista', $argv, true);
     $categorias = categoriasPorCodigo($paleta);

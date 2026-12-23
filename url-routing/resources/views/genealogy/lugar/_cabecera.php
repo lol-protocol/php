@@ -11,8 +11,4 @@ if ($activa === 0) {
 ?>
 <h1><?= esc($lugar['nombre']) ?></h1>
 <p class="sub"><?= esc(['', 'País', 'Región', 'Ciudad'][(int)$lugar['nivel']] ?? '') ?></p>
-<nav class="acciones" aria-label="Secciones del lugar">
-    <a href="<?= esc(enlaceLugar($codigos)) ?>"<?= $activa === 0 ? ' aria-current="page"' : '' ?>>Ficha</a>
-    <a href="<?= esc(accionLugar($codigos, 1)) ?>"<?= $activa === 1 ? ' aria-current="page"' : '' ?>>Personas nacidas aquí</a>
-    <a href="<?= esc(accionLugar($codigos, 2)) ?>"<?= $activa === 2 ? ' aria-current="page"' : '' ?>>Sucesos</a>
-</nav>
+<?= secciones('Secciones del lugar', [0 => 'Ficha'] + $secciones, $activa, static fn(int $codigo): string => $codigo === 0 ? enlaceLugar($codigos) : accionLugar($codigos, $codigo)) ?>

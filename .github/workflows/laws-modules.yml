@@ -12,6 +12,8 @@ on:
       - 'leyes-comunes/**'
       - '.github/workflows/laws-modules.yml'
       - '.github/actions/node-npm-ci/**'
+      - '.github/actions/instalar-chromium/**'
+      - '.github/scripts/pruebas-instalar-chromium.sh'
   pull_request:
     paths:
       - 'privacy-laws/**'
@@ -19,6 +21,8 @@ on:
       - 'leyes-comunes/**'
       - '.github/workflows/laws-modules.yml'
       - '.github/actions/node-npm-ci/**'
+      - '.github/actions/instalar-chromium/**'
+      - '.github/scripts/pruebas-instalar-chromium.sh'
 
 permissions:
   contents: read
@@ -28,7 +32,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 jobs:
-  # Las copias que los dos módulos mantienen idénticas a propósito (la web es estática, sin build).
+  # Lo que los dos módulos tienen idéntico: los envoltorios y las copias de leyes-comunes/web/ (la web es estática, sin build).
   copias:
     name: copias idénticas (privacy-laws / copyright-laws)
     runs-on: ubuntu-24.04
@@ -42,8 +46,13 @@ jobs:
           node-version: '22'
       - name: Comprobar que no se separaron
         run: node leyes-comunes/comprobar-copias.js
+      - name: La web y la API copiadas están al día con leyes-comunes/web/
+        run: node leyes-comunes/copiar-web.js --comprobar
       - name: Pruebas de la guarda
         run: node --test 'leyes-comunes/*.test.js'
+      # Va aquí porque este workflow es de los que lo usan y corre si cambia.
+      - name: Pruebas del instalador de Chromium (.github/actions/instalar-chromium)
+        run: bash .github/scripts/pruebas-instalar-chromium.sh
 
   test:
     name: ${{ matrix.module }} / PHP ${{ matrix.php-version }}
@@ -110,18 +119,17 @@ jobs:
       - name: Unit, API and text-cache tests
         run: npm test
 
+      - name: Install Chromium
+        if: matrix.php-version == '8.4'
+        uses: ./.github/actions/instalar-chromium
+        with:
+          working-directory: ${{ matrix.module }}
+
       - name: Browser and accessibility tests
         if: matrix.php-version == '8.4'
         env:
           E2E_REQUIRED: '1'
-        run: |
-          # Hasta tres intentos de 5 minutos: el espejo de apt a veces no resuelve o se cuelga (fallo de red del runner).
-          for intento in 1 2 3; do
-            timeout 300 npx playwright install --with-deps chromium && break
-            [ "$intento" = 3 ] && exit 1
-            sleep 20
-          done
-          npm run test:e2e
+        run: npm run test:e2e
 
   # import_database.php had never run against a database: its first real run (MariaDB 10.11, October
   # 2026) found a schema too narrow for the data ("Data too long for column"), and a failed import

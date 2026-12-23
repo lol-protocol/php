@@ -21,7 +21,9 @@ import re
 import sys
 from pathlib import Path
 
-from generar_marcalibros import CATEGORIAS, rasterizar, figuras_variante
+from catalogo import CATEGORIAS
+from dibujo import rasterizar
+from generar_marcalibros import figuras_variante
 
 TAMANOS = {"": 1400, "@2x": 2800}
 SUPERSAMPLE_PNG = 2   # basta para bordes suaves a este tamaño y es bastante más rápido que 4

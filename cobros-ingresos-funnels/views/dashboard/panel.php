@@ -62,7 +62,7 @@ $coloresSegmento = [
     </div>
     <div class="panel stat-tile">
         <span class="label">Tasa de cobranza</span>
-        <span class="value"><?= number_format($kpis['tasa_cobranza'] * 100, 1) ?>%</span>
+        <span class="value"><?= porcentaje($kpis['tasa_cobranza'] * 100) ?></span>
         <?= insignia_de_variacion(($kpis['tasa_cobranza'] - $kpisAnterior['tasa_cobranza']) * 100, unidad: ' pp') ?>
         <?= insignia_de_variacion(($kpis['tasa_cobranza'] - $kpisAnioAnterior['tasa_cobranza']) * 100, etiqueta: 'vs. año anterior', unidad: ' pp') ?>
     </div>

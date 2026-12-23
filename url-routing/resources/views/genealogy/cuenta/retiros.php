@@ -22,7 +22,7 @@ if ($resueltos >= RetiroRepository::RESUELTOS_VISIBLES): ?>
 <section>
     <h2>Pedido n.º <?= esc($p['id']) ?> · <?= esc($estados[$p['estado']] ?? $p['estado']) ?><?php if ($p['estado'] === 'pendiente'): $creadoEn = $p['creado_en']; include __DIR__ . '/../_partials/espera.php'; endif; ?></h2>
     <dl class="ficha">
-        <dt>Página</dt><dd><a href="<?= esc(enlace($p['tipo'], $p['recurso_id'])) ?>"><?= esc(enlace($p['tipo'], $p['recurso_id'])) ?></a></dd>
+        <dt>Página</dt><dd><?= ancla(enlace($p['tipo'], $p['recurso_id'])) ?></dd>
         <dt>Motivo</dt><dd><?= esc(RetiroRepository::MOTIVOS[$p['motivo']] ?? $p['motivo']) ?></dd>
 <?php if (!empty($p['depurado_en'])): ?>
         <dt>Datos personales</dt><dd>Borrados el <?= esc(substr((string)$p['depurado_en'], 0, 10)) ?> (el correo y lo que escribió quien pidió).</dd>
@@ -31,8 +31,7 @@ if ($resueltos >= RetiroRepository::RESUELTOS_VISIBLES): ?>
 <?php if (!empty($p['marcas'])): ?>
         <dt>El filtro encontró</dt><dd>⚠ <?= esc($p['marcas']) ?></dd>
 <?php endif; ?>
-        <dt>Responder a</dt><dd><?= esc(RetiroRepository::enmascarar($p['contacto'])) ?>
-            <details><summary>Mostrar el correo completo</summary><?= esc($p['contacto']) ?></details></dd>
+<?php $contacto = $p['contacto']; include __DIR__ . '/_contacto.php'; ?>
 <?php endif; ?>
         <dt>Historial</dt><dd><ul class="lista">
 <?php foreach ($p['eventos'] as $e): ?>
@@ -40,16 +39,13 @@ if ($resueltos >= RetiroRepository::RESUELTOS_VISIBLES): ?>
 <?php endforeach; ?>
         </ul></dd>
     </dl>
-    <form action="<?= esc(cuenta(3)) ?>" method="post">
-        <?= campo_csrf() ?>
-        <input type="hidden" name="pedido" value="<?= esc($p['id']) ?>">
-        <p><label>Nota (queda en el historial)<br><textarea name="nota" rows="2" cols="60" maxlength="2000"></textarea></label></p>
-        <p>
-<?php foreach ($decisiones as $clave => $etiqueta): ?>
-            <button type="submit" name="decision" value="<?= esc($clave) ?>"><?= esc($etiqueta) ?></button>
-<?php endforeach; ?>
-        </p>
-    </form>
+<?php
+$seccion = 3;
+$campo = 'pedido';
+$numero = $p['id'];
+$notaHtml = 'Nota (queda en el historial)';
+include __DIR__ . '/_decision.php';
+?>
 </section>
 <?php endforeach; ?>
 <?php $content = ob_get_clean(); $title = 'Pedidos de retiro'; include __DIR__ . '/../_layout.php';

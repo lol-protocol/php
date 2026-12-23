@@ -1,11 +1,9 @@
 """La configuración de la API web: qué idiomas se ofrecen, el tamaño máximo y los orígenes CORS."""
 import os
-from pathlib import Path
 
+from .etiquetador import ruta_modelo_de
 from .idiomas import IDIOMAS
 from .peticion import MAX_BYTES
-
-CARPETA = Path(__file__).resolve().parent.parent
 
 
 def _lista(valor):
@@ -14,7 +12,7 @@ def _lista(valor):
 
 class Configuracion:
     def __init__(self, idiomas=None, max_bytes=MAX_BYTES, origenes=()):
-        disponibles = [c for c in IDIOMAS if (CARPETA / "modelo" / IDIOMAS[c].modelo).is_file()]
+        disponibles = [c for c in IDIOMAS if ruta_modelo_de(c).is_file()]
         if idiomas is None:
             idiomas = disponibles
         desconocidos = [c for c in idiomas if c not in disponibles]

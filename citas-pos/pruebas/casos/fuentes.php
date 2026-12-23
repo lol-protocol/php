@@ -84,6 +84,43 @@ $pruebas['bajar-fuente: baja el texto, muestra su SHA-256, reintenta un 429 y bu
     }
 };
 
+$pruebas['resolverRedireccion y redireccionPermitida: Location absoluta, //host, /ruta y relativa; sin bajar de https a http'] = function (): void {
+    foreach ([
+        ['https://a.org/x/y.txt', 'https://b.org/z', 'https://b.org/z'],
+        ['https://a.org/x/y.txt', '//b.org/z', 'https://b.org/z'],
+        ['https://a.org:8443/x/y.txt', '/z', 'https://a.org:8443/z'],
+        ['https://a.org/x/y.txt', 'z', 'https://a.org/x/z'],
+        ['https://a.org', 'z', 'https://a.org/z'],
+    ] as [$actual, $location, $esperada]) {
+        igual($esperada, resolverRedireccion($actual, $location));
+    }
+    verdadero(redireccionPermitida('https://a.org/x', 'https://b.org/y'), 'https a https debía pasar');
+    verdadero(!redireccionPermitida('https://a.org/x', 'http://127.0.0.1/y'), 'https a http (ni a localhost) no debía pasar');
+    verdadero(redireccionPermitida('http://127.0.0.1/x', 'http://localhost/y'), 'entre los hosts locales de las pruebas debía pasar');
+    verdadero(!redireccionPermitida('http://127.0.0.1/x', 'http://127.0.0.2/y'), 'a otro host http no debía pasar');
+    verdadero(!redireccionPermitida('https://a.org/x', 'ftp://b.org/y'), 'otro esquema no debía pasar');
+};
+
+$pruebas['bajar-fuente: sigue una redirección permitida, y rechaza la que sale a otro host o no termina'] = function (): void {
+    [$base, $parar] = servidorLocal('<?php
+        $u = $_SERVER["REQUEST_URI"];
+        if ($u === "/ir") { header("Location: /destino", true, 302); exit; }
+        if ($u === "/fuera") { header("Location: http://127.0.0.2:1/x", true, 302); exit; }
+        if ($u === "/bucle") { header("Location: /bucle", true, 301); exit; }
+        header("Content-Type: text/plain; charset=utf-8"); echo "llegó\n";');
+    try {
+        $destino = temporal() . '/fuente.txt';
+        pasa(correr(RAIZ . '/bin/bajar-fuente.php', [$base . '/ir', "--destino=$destino"]), 'estado 200');
+        igual("llegó\n", file_get_contents($destino));
+        $otro = temporal() . '/no.txt';
+        rechaza(correr(RAIZ . '/bin/bajar-fuente.php', [$base . '/fuera', "--destino=$otro"]), 'redirige a una url no permitida');
+        rechaza(correr(RAIZ . '/bin/bajar-fuente.php', [$base . '/bucle', "--destino=$otro"]), 'más de 5 redirecciones');
+        verdadero(!is_file($otro), 'escribió un destino aunque la redirección no valía');
+    } finally {
+        $parar();
+    }
+};
+
 $pruebas['bajar-fuente: rechaza una url que no es https, un destino que falta y argumentos inválidos'] = function (): void {
     rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['http://example.org/x', '--destino=/tmp/x']), 'debe ser https');
     rechaza(correr(RAIZ . '/bin/bajar-fuente.php', ['https://example.org/x']), 'Uso:');

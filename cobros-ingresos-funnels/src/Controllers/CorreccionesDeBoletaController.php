@@ -17,8 +17,7 @@ final class CorreccionesDeBoletaController
     public function editar(): void
     {
         $id = Peticion::id();
-        $boletaRepo = new BoletaRepository();
-        $boleta = $boletaRepo->porId($id);
+        $boleta = (new BoletaRepository())->porId($id);
         if (Peticion::abortarSiNoExiste($boleta, 'Boleta no encontrada.')) {
             return;
         }
@@ -58,8 +57,7 @@ final class CorreccionesDeBoletaController
     public function anular(): void
     {
         $id = Peticion::id();
-        $boletaRepo = new BoletaRepository();
-        $boleta = $boletaRepo->porId($id);
+        $boleta = (new BoletaRepository())->porId($id);
         if (Peticion::abortarSiNoExiste($boleta, 'Boleta no encontrada.')) {
             return;
         }

@@ -57,7 +57,7 @@ final class OrganizacionRepository extends Repository
     public function buscar(string $texto, int $limit = 50, int $offset = 0): array
     {
         return $this->db->fetchAll(
-            'SELECT id, nombre, tipo FROM organizaciones WHERE ' . self::sinAcentos('nombre') . self::LIKE_ESCAPED
+            'SELECT id, nombre, tipo FROM organizaciones WHERE ' . self::contiene('nombre')
                 . $this->sinRetiradas('organizacion', 'organizaciones.id') . ' ORDER BY nombre, id'
                 . self::page($limit, $offset),
             [self::patron($texto)]

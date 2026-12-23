@@ -26,9 +26,10 @@ foreach (array_slice($argv, 1) as $arg) {
         $archivos[] = $arg;
     }
 }
-if (count($archivos) !== 2 || Lote::esUrl($archivos[0]) || Lote::esUrl($archivos[1])) {
+if (count($archivos) !== 2) {
     Cli::usoIncorrecto($uso);
 }
+Cli::sinUrls($archivos);
 
 $entrada = Cli::abrirLectura($archivos[1]);
 

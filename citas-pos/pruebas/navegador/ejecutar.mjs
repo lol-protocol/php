@@ -34,4 +34,3 @@ if (errores.length > 0) {
 await navegador.close();
 console.log(`${pruebas.length + 1 - fallidas} de ${pruebas.length + 1} pruebas pasan.`);
 process.exit(fallidas === 0 ? 0 : 1);
-

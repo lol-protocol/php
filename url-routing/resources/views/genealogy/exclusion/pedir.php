@@ -1,10 +1,7 @@
 <?php
 /* Expects $id, $errores (field => message) and $valores (what was sent, to fill the form again). Says nothing of who the persona is. */
-$valor = static fn(string $campo): string => (string)($valores[$campo] ?? '');
 $solicitantes = ['persona' => 'Soy la propia persona', 'familiar_fallecido' => 'Soy un familiar directo (la persona falleció)', 'apoderado' => 'Soy su apoderado'];
 include __DIR__ . '/../_partials/exclusion-etiquetas.php';
-$motivos = $etiquetas['motivos'];
-include __DIR__ . '/../_partials/error-de-campo.php';
 ?>
 <?php ob_start(); ?>
 <h1>Pedir no ser mostrada</h1>
@@ -14,23 +11,9 @@ include __DIR__ . '/../_partials/error-de-campo.php';
 <p class="meta">No pedimos tu nombre ni un contacto, y tampoco guardamos nada sobre ti. Por eso no habrá una respuesta por este medio.</p>
 <form action="<?= esc('/q/' . $id . '/') ?>" method="post">
     <?= campo_csrf() ?>
-    <fieldset>
-        <legend>Quién pide</legend>
-<?php foreach ($solicitantes as $clave => $etiqueta): ?>
-        <p><label><input type="radio" name="solicitante" value="<?= esc($clave) ?>"<?= $valor('solicitante') === $clave ? ' checked' : '' ?> required> <?= esc($etiqueta) ?></label></p>
-<?php endforeach; ?>
-        <?= $error('solicitante') ?>
-    </fieldset>
-    <fieldset>
-        <legend>Motivo</legend>
-<?php foreach ($motivos as $clave => $etiqueta): ?>
-        <p><label><input type="radio" name="motivo" value="<?= esc($clave) ?>"<?= $valor('motivo') === $clave ? ' checked' : '' ?> required> <?= esc($etiqueta) ?></label></p>
-<?php endforeach; ?>
-        <?= $error('motivo') ?>
-    </fieldset>
-    <div style="position:absolute;left:-10000px" aria-hidden="true">
-        <?= campo_trampa('No llenes este campo') ?>
-    </div>
+    <?= campo_opciones('solicitante', 'Quién pide', $solicitantes, $valores, $errores) ?>
+    <?= campo_opciones('motivo', 'Motivo', $etiquetas['motivos'], $valores, $errores) ?>
+    <?= campo_trampa('No llenes este campo') ?>
     <button type="submit">Enviar la solicitud</button>
 </form>
 <?php $content = ob_get_clean(); $title = 'Pedir no ser mostrada'; $noindex = true; include __DIR__ . '/../_layout.php';

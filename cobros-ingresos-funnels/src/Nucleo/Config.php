@@ -17,9 +17,9 @@ final class Config
      * estan). El signo va antes del simbolo ("-$58.00", no "$-58.00"): los
      * cobros netos pueden dar negativo cuando hay devoluciones.
      */
-    public static function dinero(float $amount): string
+    public static function dinero(float $monto): string
     {
-        return ($amount < 0 ? '-' : '') . self::MONEDA . number_format(abs($amount), 2);
+        return ($monto < 0 ? '-' : '') . self::MONEDA . number_format(abs($monto), 2);
     }
 
     /**

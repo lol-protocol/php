@@ -39,6 +39,12 @@ trait ConsultasEnRango
         return $valor === false ? null : $valor;
     }
 
+    /** Los totales de una consulta con las columnas mes ('YYYY-MM') y total. @return array<string, float> mes => total */
+    private function totalesPorMes(string $sql, string $desde, string $hasta): array
+    {
+        return array_map('floatval', array_column($this->filasEnRango($sql, $desde, $hasta), 'total', 'mes'));
+    }
+
     private function consultarEnRango(string $sql, string $desde, string $hasta): PDOStatement
     {
         $stmt = $this->db->prepare($sql);

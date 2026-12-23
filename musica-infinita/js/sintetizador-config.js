@@ -6,6 +6,8 @@
 (function (raiz) {
   'use strict';
 
+  const { CANAL_BATERIA } = raiz.Comun;
+
   // Configuración de cada canal (por voz del generador).
   const CANALES = {
     0: { vol: 0.8, pan: 0, rev: 0.3, eco: 0.14 }, // melodía
@@ -13,7 +15,7 @@
     2: { vol: 0.72, pan: 0, rev: 0.08, eco: 0 }, // bajo
     3: { vol: 0.36, pan: 0.28, rev: 0.36, eco: 0.16 }, // arpegio
     4: { vol: 0.42, pan: 0.18, rev: 0.34, eco: 0.1 }, // contramelodía
-    9: { vol: 0.62, pan: 0, rev: 0.1, eco: 0 }, // batería
+    [CANAL_BATERIA]: { vol: 0.62, pan: 0, rev: 0.1, eco: 0 }, // batería
   };
   // Ajustes del nivelador de sonoridad (ver el constructor del motor).
   const NIVELADOR = { umbral: -42, rodilla: 24, razon: 8, ataque: 0.25, liberacion: 2, compensacionDb: -3 };

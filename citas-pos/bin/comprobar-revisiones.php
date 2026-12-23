@@ -24,8 +24,7 @@ function main(array $argv): int
         $elementos = elementosRevisables();
         $registro = leerRevisiones($argv[1] ?? ARCHIVO_REVISIONES);
     } catch (RuntimeException $error) {
-        avisarError($error->getMessage());
-        return 1;
+        return salirConError($error);
     }
     if ($registro['cabecera'] !== COLUMNAS_DE_REVISION) {
         avisarError('Cabecera incorrecta; debe ser: ' . implode(',', COLUMNAS_DE_REVISION));

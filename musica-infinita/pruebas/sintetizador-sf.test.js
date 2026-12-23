@@ -14,27 +14,14 @@ const audio = require('./ayudas/audio-falso.js');
 const minima = require('./ayudas/sf2-minimo.js');
 
 globalThis.SoundFont = require('../js/sf2.js');
+globalThis.Comun = require('../js/comun.js');
 globalThis.Dsp = require('../js/dsp.js');
 require('../js/sintetizador-interno.js');
 require('../js/sintetizador-sf.js');
 
 function motor(registro, ctx, sf) {
-  const m = {
-    ctx: ctx,
-    sf: sf,
-    buffers: new Map(),
-    buffersSf: new Map(),
-    ondas: {},
-    voces: [],
-    registrar: function (v) {
-      registro.push('registrar(inicio=' + v.inicio + ',fin=' + v.fin + ',canal=' + v.canal + ',clase=' + v.clase + ',gain=' + v.gain._id + ',fuentes=' + v.fuentes.map((f) => f._id).join('|') + ')');
-      this.voces.push(v);
-    },
-    apagar: function (v, t, d) {
-      registro.push('apagar(' + v.clase + ',' + t + ',' + d + ')');
-    },
-  };
-  return Object.assign(m, globalThis.SintetizadorInterno.metodos, globalThis.SintetizadorSf.metodos);
+  const metodos = Object.assign({}, globalThis.SintetizadorInterno.metodos, globalThis.SintetizadorSf.metodos);
+  return audio.motor(registro, ctx, ['inicio', 'fin', 'canal', 'clase'], Object.assign({ sf: sf, buffersSf: new Map() }, metodos));
 }
 
 function trazar() {

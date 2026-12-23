@@ -4,7 +4,7 @@ import { suavizar, espejo, poligono, tubo } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
 import { oscurecer, aclarar } from '../../nucleo/color.js';
 import { anchoEn } from './medidas.js';
-import { parte, linea, sombraDe } from './formas.js';
+import { bordeDeEscote, franja, linea, parte, sombraDe } from './formas.js';
 
 /** Franja de piel (puntitos mullidos) a lo largo de una ruta. */
 export const pielRuta = (d, color, ancho = 7) => linea(d, color, ancho, 0.95, { dash: '0.1 5.2', cap: 'round' });
@@ -58,20 +58,18 @@ function adornoPieles({ M, p, per, fins, piel }, detalles) {
   if (p.pieles) {
     const todo = p.pieles === 'todo';
     if (todo || p.pieles === 'cuello') {
-      const E = per.escote;
-      const ruta = suavizar([...E.slice().reverse().map(([x, yy, c]) => [cx - x, yy, c]).slice(0, -1), ...E.map(([x, yy, c]) => [cx + x, yy, c])], false);
-      detalles.push(pielRuta(ruta, piel, 9));
+      detalles.push(pielRuta(bordeDeEscote(per.escote, cx), piel, 9));
     }
     if (todo || p.pieles === 'puños') for (const f of fins) detalles.push(pielRuta(`M${f.x - f.w} ${f.y - 2}L${f.x + f.w} ${f.y - 2}`, piel, 8));
     if (todo || p.pieles === 'bajo') detalles.push(pielRuta(`M${cx - per.xBajo} ${per.yBajo - 3}L${cx + per.xBajo} ${per.yBajo - 3}`, piel, 8));
   }
 }
 
-function adornoCinturon({ M, p, k, prof, sombra, rect }, partes, detalles) {
+function adornoCinturon({ M, p, k, prof, sombra }, partes, detalles) {
   const { H, y, cx } = M;
   if (p.cinturon) {
     const yc = y.cintura, xa = anchoEn(prof, yc) + 1;
-    partes.push({ d: rect(cx - xa, yc - H * 0.008, cx + xa, yc + H * 0.008), fill: k.secundario ?? sombra, plano: false, volumen: false, op: 0.95 });
+    partes.push({ d: franja(cx, xa, yc - H * 0.008, xa, yc + H * 0.008), fill: k.secundario ?? sombra, plano: false, volumen: false, op: 0.95 });
     detalles.push({ d: suavizar([[cx - 5, yc - 5], [cx + 5, yc - 5], [cx + 5, yc + 5], [cx - 5, yc + 5]], true, 0.2), fill: k.detalle,
       stroke: oscurecer(k.detalle, 0.4), sw: 0.8 });
   }
@@ -81,11 +79,10 @@ function adornoCordones({ M, p, k }, detalles) {
   const { H, y, cx } = M;
   if (p.cordones) {
     const y0 = y.pecho - H * 0.005, y1 = y.cadera - H * 0.01, n = 7;
-    let ruta = '';
-    for (let i = 0; i < n; i++) { const yy = lerp(y0, y1, i / (n - 1)); ruta += `${i ? 'L' : 'M'}${cx + (i % 2 ? 7 : -7)} ${yy}`; }
-    detalles.push(linea(ruta, k.detalle, 1.4, 0.95, { cap: 'round' }));
-    for (let i = 0; i < n; i++) { const yy = lerp(y0, y1, i / (n - 1)); detalles.push({ d: suavizar([[cx - 8, yy], [cx - 6, yy + 1.5], [cx - 4, yy], [cx - 6,
-      yy - 1.5]], true, 0.4), fill: k.detalle }); detalles.push({ d: suavizar([[cx + 8, yy], [cx + 6, yy + 1.5], [cx + 4, yy], [cx + 6, yy - 1.5]], true, 0.4), fill: k.detalle }); }
+    const alturas = Array.from({ length: n }, (_, i) => lerp(y0, y1, i / (n - 1)));
+    detalles.push(linea(alturas.map((yy, i) => `${i ? 'L' : 'M'}${cx + (i % 2 ? 7 : -7)} ${yy}`).join(''), k.detalle, 1.4, 0.95, { cap: 'round' }));
+    // Los ojales, a los dos lados.
+    for (const yy of alturas) for (const s of [-1, 1]) detalles.push({ d: suavizar([[cx + s * 8, yy], [cx + s * 6, yy + 1.5], [cx + s * 4, yy], [cx + s * 6, yy - 1.5]], true, 0.4), fill: k.detalle });
   }
 }
 
@@ -96,8 +93,7 @@ function adornoCordones({ M, p, k }, detalles) {
 export function adornosTorso(M, p, k, per, fins = []) {
   const atras = [], detalles = [], partes = [];
   const sombra = sombraDe(k.principal);
-  const c = { M, p, k, per, fins, prof: per.perfil, sombra, luz: aclarar(k.principal, 0.3), piel: k.ribete ?? aclarar(k.principal, 0.35),
-    rect: (x0, y0, x1, y1, ahusa = 0) => poligono([[x0, y0], [x1, y0], [x1 - ahusa, y1], [x0 + ahusa, y1]]) };
+  const c = { M, p, k, per, fins, prof: per.perfil, sombra, luz: aclarar(k.principal, 0.3), piel: k.ribete ?? aclarar(k.principal, 0.35) };
   adornoCapucha(c, atras, detalles);
   adornoCuelloCamisa(c, partes);
   adornoBolsillos(c, detalles);

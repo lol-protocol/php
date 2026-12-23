@@ -150,7 +150,25 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 📝 `README.md`: cómo poner al día las claves de una base ya creada.
 - 🧪 7 pruebas nuevas, que fallan sin el arreglo. phpunit 824 → 831 OK, PHPStan nivel 9 limpio.
 
-## 📄 Archivos guardados con editores de Windows (ronda 24)
+## 🩹 Fallos que cambiaban o borraban datos sin avisar (ronda 24)
+- 🐞 `processFile(clearExisting: true)` y `phonedir import --clear` vaciaban las tablas antes de comprobar el archivo, el idioma y el lote: `--language=xx --clear` daba error y dejaba la base vacía. Ahora se comprueba primero.
+- 🐞 El recálculo de claves de `createTable()` leía `full_name` en vez de `raw_name`: sin idioma, «GARCÍA LÓPEZ, Juan» pasaba a indexarse por «López». El `README.md` dice cómo volver a recalcular.
+- 🐞 `findByPhone()` del propietario no tenía `ORDER BY`: con un número repetido, PostgreSQL podía dar otra entrada que la que ve el visitante.
+- 🐞 `findBySurnameSound('Valdez', 'ES')` perdía la clave del idioma por venir en mayúsculas. `GeoLocation` omitía una ciudad o zona «0».
+- 🐞 CLI: `catalog list` ignoraba `--country` si había años; `link` repetía los enlaces de un id repetido; `deceased` y `publishable` daban un error de SQL en una base nueva.
+- 🚨 CLI: una opción desconocida, `--clear` o `--publico` con valor, un `--type` que no existe y un subcomando de `catalog` desconocido ahora fallan con un aviso. Antes `--publco` mostraba la vista del propietario y `--clear=no` vaciaba las tablas.
+- 🏷️ `LanguageParsing` → `MultiLanguageParsing` y `RecordStreaming` → `MultiLanguageStreaming`, simétricos a `SingleLanguage…`; `processBuffer()` → `blockEntries()`; `SQL_BACKFILL_NOT_NULL_ERROR` → `ERROR_BACKFILL_QUERY_FAILED` (el viejo sigue como `@deprecated`). El CLI dice «Registros leídos» donde decía «Líneas parseadas», que no eran líneas.
+- ♻️ `RowQueries::changeRow()` reemplaza el «preparar, ejecutar, ¿cambió alguna fila?» de los dos `update()` y de `deleteById()`; el recálculo usa `rowToEntity()`; `LineBlocks::isSeparator()` reúne la expresión que copiaban los dos parsers; `finalizeEntry()` devuelve la entrada y desaparecen los dos `entriesSoFar()` y `$pending`.
+- 🧪 Pruebas nuevas para cada fallo, que fallan sin el arreglo. PHPStan nivel 9 limpio.
+
+## 🧩 Menos código repetido (ronda 22)
+- ♻️ `Parser/ParseResults` (trait genérico) reúne lo que `PhoneDirectoryParser` y `MultiLanguagePhoneDirectoryParser` copiaban: las propiedades `entries` y `parseErrors`, `getEntries()`, `getErrors()`, los dos contadores y `reset()`. Cada parser dice sus tipos con `@use ParseResults<Entrada, Error>` (los errores de uno llevan `language` y los del otro no). El multilingüe amplía `reset()` con `detectedLanguage` mediante `reset as private clearResults`.
+- ♻️ `Database/Tables/TimestampColumns` guarda las tres columnas de fecha (`record_date`, `created_at`, `updated_at`) que repetían `PhoneDirectoryTable` y `JuridicalEntitiesTable`; ambas las incluyen con `...TimestampColumns::COLUMNS` y el orden de las columnas no cambia.
+- ♻️ `LineBlocks::split()` cerraba el bloque abierto en dos sitios idénticos (línea en blanco o separador, y registro de una línea); ahora lo hace en uno.
+- 🔍 Tras fusionar #1460 comprobé que la otra sesión ya había unificado los `update()` de las dos bases (`changeRow`), así que no repetí esa mejora.
+- 🧪 Sin pruebas nuevas: las 848 existentes cubren los dos parsers, las tablas y el corte de bloques. PHPStan nivel 9 limpio, evaluación del parser 103 de 103.
+
+## 📄 Archivos guardados con editores de Windows (ronda 25)
 - 🐞 La marca BOM de un archivo «UTF-8 con BOM» quedaba pegada al primer apellido, y buscarlo por nombre no lo encontraba. `LineReader` la quita, y el puerto de Python también (el de Java recibe el texto, no el archivo).
 - 🐞 Un archivo UTF-16 («Unicode» en el Bloc de notas) se importaba como basura con nulos y el programa decía que había insertado personas. Ahora se rechaza y dice que se guarde como UTF-8.
-- 🧪 3 pruebas nuevas de PHP y 1 de Python, que fallan sin el arreglo. phpunit 831 → 834 OK, PHPStan nivel 9 limpio.
+- 🧪 3 pruebas nuevas de PHP y 1 de Python, que fallan sin el arreglo. PHPStan nivel 9 limpio.

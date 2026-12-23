@@ -24,7 +24,6 @@ test('analisis.js re-exporta lo mismo que define cada módulo', () => {
 
 test('los módulos internos exportan lo que otros necesitan', () => {
   for (const k of ['redondear', 'puntajeMelodia']) assert.equal(typeof Notas[k], 'function', k);
-  assert.equal(Notas.CANAL_BATERIA, 9);
   for (const k of ['notasTonales', 'agrupar']) assert.equal(typeof Pistas[k], 'function', k);
   assert.equal(typeof Frases.bajoEn, 'function');
 });

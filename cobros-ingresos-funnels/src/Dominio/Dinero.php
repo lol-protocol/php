@@ -80,6 +80,16 @@ final class Dinero
     }
 
     /**
+     * El monto como texto para guardarlo, con sus tres decimales: 999999999999.999 -> "999999999999.999". Un float pasado
+     * tal cual a PDO se escribe con 14 cifras: ese mismo monto llegaba como "1.0E+12" y desbordaba la columna (un 500), y
+     * 123456789012.345 se guardaba como 123456789012.35.
+     */
+    public static function paraLaBase(float|int|string $monto): string
+    {
+        return number_format((float) $monto, 3, '.', '');
+    }
+
+    /**
      * El monto en centavos enteros: 602.85 -> 60285. Redondea al centavo mas
      * cercano (no trunca: 0.57 * 100 da 56.99999999999999), asi que tambien
      * absorbe el ruido de una suma o resta de floats. Acepta el texto que

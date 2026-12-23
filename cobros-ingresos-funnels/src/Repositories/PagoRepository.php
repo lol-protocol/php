@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Dominio\Dinero;
 use App\Nucleo\Database;
 use App\Vista\Paginacion;
 use Generator;
@@ -37,7 +38,7 @@ final class PagoRepository
         $stmt->execute([
             ':boleta_id' => $datos['boleta_id'] ?: null,
             ':cliente_id' => $datos['cliente_id'],
-            ':monto' => $datos['monto'],
+            ':monto' => Dinero::paraLaBase($datos['monto']),
             ':moneda_codigo' => $datos['moneda_codigo'],
             ':fecha_pago' => $datos['fecha_pago'],
             ':metodo' => $datos['metodo'],
@@ -66,8 +67,8 @@ final class PagoRepository
              WHERE p.id = :id'
         );
         $stmt->execute([':id' => $id]);
-        $row = $stmt->fetch();
-        return $row ?: null;
+        $fila = $stmt->fetch();
+        return $fila ?: null;
     }
 
     /** Edita monto/fecha/metodo. No se puede reasignar el cliente, la boleta ni la moneda. */
@@ -78,7 +79,7 @@ final class PagoRepository
         );
         $stmt->execute([
             ':id' => $id,
-            ':monto' => $datos['monto'],
+            ':monto' => Dinero::paraLaBase($datos['monto']),
             ':fecha_pago' => $datos['fecha_pago'],
             ':metodo' => $datos['metodo'],
         ]);
@@ -101,7 +102,7 @@ final class PagoRepository
      */
     public function exportar(string $desde, string $hasta, ?string $cliente = null): Generator
     {
-        return (new ListadoDePagos())->todos($desde, $hasta, $cliente);
+        return (new ListadoDePagos())->exportar($desde, $hasta, $cliente);
     }
 
     /**

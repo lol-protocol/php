@@ -9,11 +9,12 @@
   const enNode = typeof module !== 'undefined' && module.exports;
   const { frecuencia } = enNode ? require('./dsp-recetas.js') : raiz.DspRecetas;
   const { biquad, normalizar, ruido, aditivo, karplus } = enNode ? require('./dsp-sintesis.js') : raiz.DspSintesis;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   // Cada receta calcula la nota sin normalizar: recibe la nota MIDI, su frecuencia y la tasa de muestreo.
   const RECETAS = {
     piano: function (nota, f, sr) {
-      const dur = Math.max(1.6, Math.min(6, 6.5 - (nota - 36) * 0.07));
+      const dur = acotar(6.5 - (nota - 36) * 0.07, 1.6, 6);
       const B = 0.00008 * Math.pow(2, (nota - 60) / 18); // inarmonicidad de la cuerda
       const ps = [];
       for (let k = 1; k <= 24; k++) {

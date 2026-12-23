@@ -22,13 +22,12 @@
             </thead>
             <tbody>
             <?php foreach ($filas as $f): ?>
-                <?php $cambio = $f['tasa_antes'] === null ? null : variacion_pct((float) $f['tasa_a_usd'], (float) $f['tasa_antes']); ?>
                 <tr>
                     <td><a href="<?= e(url_con_parametro('moneda', $f['codigo'])) ?>"><?= e($f['codigo']) ?></a> <span class="atenuado"><?= e($f['nombre']) ?></span></td>
                     <td class="num"><?= e(unidades_por_usd($f['tasa_a_usd'])) ?></td>
                     <td class="num"><?= e(tasa_en_usd($f['tasa_a_usd'])) ?></td>
-                    <td class="num"><?= $cambio === null ? '—' : e(($cambio >= 0 ? '+' : '') . number_format($cambio, 2) . '%') ?></td>
-                    <td><?= $f['cotizada_en'] === null ? '<span class="atenuado">de ejemplo</span>' : e(substr($f['cotizada_en'], 0, 16)) ?></td>
+                    <td class="num"><?= e(cambio_de_tasa($f['tasa_a_usd'], $f['tasa_antes'])) ?></td>
+                    <td><?= cotizacion_de_tasa($f['cotizada_en']) ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>

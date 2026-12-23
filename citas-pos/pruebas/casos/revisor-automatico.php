@@ -176,4 +176,3 @@ $pruebas['revisar-auto: una ficha con fuentes mal formadas no rompe el script, d
         verdadero(!preg_match('/Warning|Notice|Deprecated|Fatal/', $r[1]), 'avisos de PHP: ' . $r[1]);
     }
 };
-

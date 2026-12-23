@@ -36,12 +36,12 @@ trait Confirmacion
         }
         [$lineas, $moneda, $total] = $resumen;
 
-        if (!$this->esPost()) {
-            return view('pos/checkout/confirm', ['lineas' => $lineas, 'moneda' => $moneda, 'total' => $total, 'direccion' => $direccion]);
-        }
-
-        if (!$this->validateCsrfToken()) {
-            return $this->handleForbidden();
+        $sinEnviar = $this->paginaSinEnviar(static fn(): string => view(
+            'pos/checkout/confirm',
+            ['lineas' => $lineas, 'moneda' => $moneda, 'total' => $total, 'direccion' => $direccion]
+        ));
+        if ($sinEnviar !== null) {
+            return $sinEnviar;
         }
 
         $carrito = new Cart();

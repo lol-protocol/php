@@ -39,3 +39,10 @@ function avisarError(string $mensaje): void
 {
     fwrite(STDERR, "ERROR  $mensaje\n");
 }
+
+/** Avisa del error de una excepción y devuelve el código de salida del script: «catch (…) { return salirConError($error); }». */
+function salirConError(Throwable $error, int $codigo = 1): int
+{
+    avisarError($error->getMessage());
+    return $codigo;
+}

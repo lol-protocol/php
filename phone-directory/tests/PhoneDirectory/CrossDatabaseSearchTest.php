@@ -88,4 +88,19 @@ class CrossDatabaseSearchTest extends CrossDatabaseCase
         $this->assertCount(1, $database->findByStreet('sanchez'));
         $database->disconnect();
     }
+
+    /** PostgreSQL mueve al final la fila que se actualiza: sin ORDER BY, el dueño recibía otra entrada que el visitante. */
+    #[DataProvider('databases')]
+    public function testAReusedPhoneGivesTheFirstEntryAlsoAfterUpdatingIt(string $dsn, ?string $user, ?string $password): void
+    {
+        $this->rawConnection($dsn, $user, $password);
+        $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
+        $database->createTable();
+        $first = $database->insert(new PhoneDirectoryEntry('SMITH, John', 'US', '1 Oak Avenue', '555-0100'));
+        $database->insert(new PhoneDirectoryEntry('JONES, Ann', 'US', '2 Oak Avenue', '555-0100'));
+        $database->update(new PhoneDirectoryEntry('SMITH, John', 'US', '3 Oak Avenue', '555-0100', id: $first));
+
+        $this->assertSame($first, $database->findByPhone('555-0100')?->getId());
+        $database->disconnect();
+    }
 }

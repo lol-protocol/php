@@ -14,9 +14,7 @@ final class JuridicalEntitiesTable
         'street' => ['string', 'NOT NULL'],
         'phone_number' => ['string'],
         'business_type' => ['string'],
-        'record_date' => ['datetime', 'DEFAULT CURRENT_TIMESTAMP'],
-        'created_at' => ['datetime', 'DEFAULT CURRENT_TIMESTAMP'],
-        'updated_at' => ['datetime', 'DEFAULT CURRENT_TIMESTAMP'],
+        ...TimestampColumns::COLUMNS,
     ];
 
     public const ADDED_COLUMNS = [

@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 export function defineI18nCatalog({ env, real, app, ownKeys }) {
   const { DEFAULT_LANGUAGE, LANGUAGES, TRANSLATIONS, appCode, english, placeholders, read } = env;
   const { CONFIDENCE_LEVELS, DATA_STATUSES, REGIONS } = real;
-  const { COMPARE_CRITERIA, FLAG_ORDER, SEARCH_SCOPES } = app;
+  const { COMPARE_CRITERIA, FLAG_ORDER, MEMBERSHIP, SEARCH_SCOPES } = app;
 
   test("languages use three-letter ISO 639-2 codes", () => {
     assert.deepEqual(Object.keys(LANGUAGES), ["eng", "spa", "fra", "deu", "por"]);
@@ -54,7 +54,10 @@ export function defineI18nCatalog({ env, real, app, ownKeys }) {
     // Keys can also be handed to helpers ("filters.region", hintKey: "filters.treatyHint"…)
     const PREFIXES = "page|lang|search|scope|btn|filters|chip|region|treaty|term|results|table|compare|chart|unit|card|footer|status";
     for (const m of js.matchAll(new RegExp(`["'\`]((?:${PREFIXES})\\.[\\w.]+)["'\`]`, "g"))) {
-      if (!(m[1] in english) && `${m[1]}.one` in english) continue; // a plural base such as "unit.law"
+      if (!(m[1] in english) && `${m[1]}.one` in english) {
+        used.add(`${m[1]}.one`).add(`${m[1]}.other`); // a plural base such as "unit.law"
+        continue;
+      }
       used.add(m[1]);
     }
     const pluralBases = [...js.matchAll(/\bplural\(\s*["'`]([\w.]+)["'`]/g)].map((m) => m[1]);
@@ -62,7 +65,9 @@ export function defineI18nCatalog({ env, real, app, ownKeys }) {
       used.add(`${base}.one`);
       used.add(`${base}.other`);
     }
-    // Keys built at runtime: region.<id>, scope.<id>, compare.<criterion>
+    // Keys built at runtime: region.<id>, scope.<id>, compare.<criterion>, chip.<framework|treaty>…
+    for (const key of [`chip.${MEMBERSHIP.id}`, `filters.${MEMBERSHIP.id}`, `filters.${MEMBERSHIP.id}Hint`]) used.add(key);
+    for (const id of ["region", "source", "flag"]) used.add(`filters.${id}`);
     for (const region of REGIONS) used.add(`region.${region}`);
     for (const scope of SEARCH_SCOPES) used.add(`scope.${scope.id}`);
     for (const criterion of COMPARE_CRITERIA) used.add(`compare.${criterion}`);

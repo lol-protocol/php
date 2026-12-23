@@ -25,9 +25,7 @@
       const W = this.canvas.width;
       const H = this.canvas.height;
       const calma = this.movimientoReducido ? 0.3 : 1;
-      c.globalCompositeOperation = 'destination-out';
-      c.fillStyle = 'rgba(0,0,0,0.28)';
-      c.fillRect(0, 0, W, H);
+      this.desvanecer(0.28);
       this.giroNuevo += (0.003 + (this.energia || 0) * 0.012) * calma;
       const m = Math.min(W, H);
       const R0 = m * (0.2 + this.pulso * 0.02);
@@ -70,9 +68,7 @@
       const W = this.canvas.width;
       const H = this.canvas.height;
       const calma = this.movimientoReducido ? 0.3 : 1;
-      c.globalCompositeOperation = 'destination-out';
-      c.fillStyle = 'rgba(0,0,0,0.2)';
-      c.fillRect(0, 0, W, H);
+      this.desvanecer(0.2);
       this.giroNuevo += (0.004 + (this.energia || 0) * 0.014) * calma;
       const gan = VP.gananciaAuto(this.ondaI, this.ondaD);
       const m = Math.min(W, H);

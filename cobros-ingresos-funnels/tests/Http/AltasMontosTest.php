@@ -295,8 +295,9 @@ final class AltasMontosTest extends AltasTestCase
 
         // Lo que ve el navegador: el campo tiene que dejar escribir milesimas, en las dos altas (un paso de 0.01
         // rechaza 1.505 antes de enviar nada).
-        foreach (['page=boleta-nueva', "page=pago-nuevo&cliente_id={$clienteId}"] as $pantalla) {
-            self::assertStringContainsString('min="0.001" max="999999999999.999" step="0.001"', $this->get($pantalla)['cuerpo'], $pantalla);
+        // La boleta pide ademas mas de un centavo (min 0.011).
+        foreach (['page=boleta-nueva' => '0.011', "page=pago-nuevo&cliente_id={$clienteId}" => '0.001'] as $pantalla => $min) {
+            self::assertStringContainsString("min=\"{$min}\" max=\"999999999999.999\" step=\"0.001\"", $this->get($pantalla)['cuerpo'], $pantalla);
         }
 
         $alta = $this->post('page=boleta-nueva', $datosDeLaBoleta('1.505'));
@@ -317,8 +318,8 @@ final class AltasMontosTest extends AltasTestCase
     }
 
     /**
-     * El campo del monto lleva en el HTML los limites que aplica el servidor (de la unidad menor de la moneda a
-     * Validacion::MONTO_MAXIMO) en las cuatro pantallas que lo tienen; en el alta de una boleta la moneda aun no se
+     * El campo del monto lleva en el HTML los limites que aplica el servidor (de la unidad menor de la moneda, o mas de
+     * un centavo en las boletas, a Validacion::MONTO_MAXIMO) en las cuatro pantallas que lo tienen; en el alta de una boleta la moneda aun no se
      * sabe y deja hasta milesimas, que el servidor revisa segun la del cliente. El navegador
      * rechaza un monto fuera de rango antes de enviarlo, como ya hace maxlength con los textos. Sin
      * max, un 1e20 solo se rechazaba despues del envio.
@@ -339,8 +340,9 @@ final class AltasMontosTest extends AltasTestCase
 
             $this->assertStatus(200, $respuesta, $nombre);
             [$paso, $tope] = $nombre === 'alta de boleta' ? ['0\.001', '999999999999\.999'] : ['0\.01', '999999999999\.99'];
+            $min = ['alta de boleta' => '0\.011', 'edicion de boleta' => '0\.02'][$nombre] ?? $paso;
             self::assertMatchesRegularExpression(
-                "/<input type=\"number\" name=\"monto\" id=\"monto\" required min=\"{$paso}\" max=\"{$tope}\" step=\"{$paso}\" value=\"[^\"]*\">/",
+                "/<input type=\"number\" name=\"monto\" id=\"monto\" required min=\"{$min}\" max=\"{$tope}\" step=\"{$paso}\" value=\"[^\"]*\">/",
                 $respuesta['cuerpo'],
                 $nombre
             );

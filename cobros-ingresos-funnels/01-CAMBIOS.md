@@ -261,3 +261,29 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 🐛 Cargar una boleta o un pago a un cliente anonimizado (entrando con `?cliente_id=`) daba 500 al guardar: el trigger de la
   base lo rechazaba. Ahora el formulario vuelve con el mensaje, el desplegable no lo ofrece y no cuenta para el aviso de «hay
   más clientes de los que se muestran».
+
+## Una boleta no puede nacer pagada (23-dic-2026)
+- 🐛 Se admitía una boleta de `0,01` o menos (en dinares, desde `0,001`), que por la regla del centavo quedaba «pagada» sin
+  ningún pago. Ahora tiene que ser mayor que `0,01`, en el servidor y en el `min` del formulario. Decisión de la persona.
+
+## Montos grandes y boleta negativa (23-dic-2026)
+- 🐛 Un monto de 15 cifras se escribía en la base con 14: `123456789012.345` se guardaba como `123456789012.35` sin avisar, y
+  el máximo (`999999999999.999`) daba 500. `Dinero::paraLaBase()` manda los montos como texto con sus tres decimales.
+- 🐛 Un `boleta_id` negativo en el alta de un pago daba 500 (clave foránea). Ahora responde «La boleta elegida no es válida».
+
+## Variables de entorno documentadas (23-dic-2026)
+- 📝 La tabla del README no traía `RESPALDOS_CARPETA`, y `.env.ejemplo` omitía `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`
+  y `TASAS_FUENTE`. Una prueba compara ahora los dos con `ArchivoDeEntorno::VARIABLES`.
+
+## Barrido de errores, nombres y repeticiones (23-dic-2026)
+- 🐛 Deshacer una anonimización contaba cualquier error de la base como «el email original ya lo usa otro cliente». Ahora solo un valor
+	repetido da ese aviso; lo demás es un error 500 y queda en el log.
+- 🐛 Un email repetido se reconocía buscando «unique» en el mensaje de PostgreSQL, que cambia con el idioma del servidor. Ahora se mira el
+	código `23505`, en un solo lugar: `Database::esValorRepetido()`.
+- 🐛 Si la base rechaza el alta de un cliente, queda en el log el código del error (sin el mensaje, que trae datos del cliente).
+- ♻️ Menos repetición: `Paginacion::consultarArmada()` y `recorrerArmada()` (los cuatro `ListadoDe…`), `Http/PedidoHttp` (`DescargaDeTasas`
+	y `PedidoSinCredenciales`), `totalesPorMes()` en `ConsultasEnRango`, una sola rama en `HistorialDeAuditoria::pagina()`,
+	`clienteCorregible()` y `suBoletaEstaAnulada()` en los controladores de correcciones, y `porcentaje()`, `porcentaje_de()`,
+	`cambio_de_tasa()` y `cotizacion_de_tasa()` en las vistas.
+- 🏷️ Nombres: los cuatro `ListadoDe…` usan `pagina()` y `exportar()` (antes también `listado()`, `todas()` y `todos()`); `$amount`, `$row` y
+	`$rows` pasan a `$monto`, `$fila` y `$filas`.

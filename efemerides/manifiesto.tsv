@@ -18,7 +18,6 @@ herramientas/generar/vectores/incertidumbres.js	Incertidumbre declarada por cuer
 herramientas/generar/vectores/index.js	Junta los vectores de cada tema en el orden con que se escribe datos/generado/vectores.json.	30	23	JavaScript		90	sí	no		sí	💬🧪📏
 herramientas/generar/vectores/posiciones.js	Los vectores de posiciones en 18 instantes y los dos zodiacos, con los números redondeados.	43	37	JavaScript		100	sí	no		sí	💬🧪
 herramientas/horizontes.py	Baja de JPL Horizons la referencia de exactitud, en TT y en UT; las fechas salen de una semilla fija.	77	60	Python		75	sí	no		no	💬
-herramientas/manifiesto.js	@deprecated: el manifiesto anterior de este módulo (15 columnas), reemplazado por .github/scripts/manifiesto.py; se conserva como referencia y no se corre.	195	155	JavaScript		55	sí	no		no	💬📏
 herramientas/tablas-jpl.py	Saca las Tablas 1, 2a y 2b de la página del JPL y reescribe tabla1 y tabla2 de datos/estatico/modelo.json (o con --comprobar, dice si coinciden).	123	99	Python		100	sí	no		sí	💬🧪
 index.html	Página de demostración: fecha, calendario, estilo antiguo, hora y zodiaco; muestra signo, grado, aviso de cúspide y fase de cada astro, todo en el navegador y sin red. Solo pinta: la lógica está en js/pagina.js.	93	89	HTML		85	no	no		sí	🧪
 js/efemerides.js	La fachada del cálculo: junta en el objeto Efemerides lo que calculan los módulos de js/nucleo/.	74	48	JavaScript		100	sí	no		sí	💬🧪

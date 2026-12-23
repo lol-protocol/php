@@ -8,19 +8,13 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const { G, N_GEN, MUESTRA_ROM, MUESTRA_OGG, porOmision, NO_ADITIVOS } = enNode ? require('./sf2-generadores.js') : raiz.Sf2Generadores;
-  const { aBytes, id4, nombre20, nombre20Largo, interseccion } = enNode ? require('./sf2-bytes.js') : raiz.Sf2Bytes;
+  const { id4, nombre20, nombre20Largo, interseccion } = enNode ? require('./sf2-bytes.js') : raiz.Sf2Bytes;
   const { mezclarMods } = enNode ? require('./sf2-moduladores.js') : raiz.Sf2Moduladores;
+  const { leerArchivo } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Lee una SoundFont. Lanza un Error con un mensaje claro si el archivo no lo es, está incompleto o está dañado. */
   function leer(datos) {
-    const b = aBytes(datos);
-    try {
-      return leerBytes(b);
-    } catch (e) {
-      // un archivo dañado puede hacer que el lector se salga de sus límites: se dice como lo que es
-      if (e instanceof RangeError || e instanceof TypeError) throw new Error('La SoundFont está dañada o incompleta', { cause: e });
-      throw e;
-    }
+    return leerArchivo(datos, leerBytes, 'La SoundFont está dañada o incompleta');
   }
 
   const TROZOS_OBLIGATORIOS = ['smpl', 'phdr', 'pbag', 'pgen', 'inst', 'ibag', 'igen', 'shdr'];

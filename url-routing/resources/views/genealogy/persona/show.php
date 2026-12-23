@@ -4,7 +4,7 @@
     <dd>
         <?= esc(fecha($persona['nacimiento'])) ?>
 <?php if ($persona['lugar_nacimiento'] !== null): ?>
-        · <a href="<?= esc(enlaceLugar(explode('/', $persona['lugar_nacimiento']))) ?>"><?= esc($persona['lugar_nacimiento']) ?></a>
+        · <?= ancla_lugar($persona['lugar_nacimiento']) ?>
 <?php endif; ?>
     </dd>
 <?php if ($persona['defuncion'] !== null): ?>
@@ -23,7 +23,7 @@
 <?php foreach ($vinculos as $v): ?>
     <tr>
         <th scope="row"><?= esc(Etiquetas::relacion($v['relacion'])) ?></th>
-        <td><a href="<?= esc(enlace('persona', $v['id'])) ?>"><?= esc($v['nombres'] . ' ' . $v['apellidos']) ?></a>
+        <td><?= ancla_persona($v) ?>
             <span class="meta"><?= esc(vida($v['nacimiento'], $v['defuncion'])) ?></span></td>
     </tr>
 <?php endforeach; ?>
@@ -31,14 +31,8 @@
 <?php endif; ?>
 
 <h2>Sucesos</h2>
-<?php if ($cronologia === []): ?>
-<p class="vacio">Sin sucesos registrados.</p>
-<?php else: ?>
-<ul class="lista">
-<?php foreach ($cronologia as $e): ?>
-    <li><a href="<?= esc(enlace('suceso', $e['id'])) ?>"><?= esc(Etiquetas::suceso($e['tipo'])) ?></a>
-        <span class="meta"><?= esc(fecha($e['fecha'])) ?><?= $e['lugar_nombre'] !== null ? ' · ' . esc($e['lugar_nombre']) : '' ?></span></li>
-<?php endforeach; ?>
-</ul>
-<?php endif; ?>
-<?php $content = ob_get_clean(); $title = $persona['nombres'] . ' ' . $persona['apellidos']; include __DIR__ . '/../_layout.php';
+<?= lista_de_enlaces($cronologia, 'Sin sucesos registrados.', static fn(array $e): array => [
+    ancla_suceso($e),
+    fecha($e['fecha']) . ($e['lugar_nombre'] !== null ? ' · ' . $e['lugar_nombre'] : ''),
+]) ?>
+<?php $content = ob_get_clean(); $title = $nombreCompleto; include __DIR__ . '/../_layout.php';
