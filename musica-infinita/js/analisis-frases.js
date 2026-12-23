@@ -90,7 +90,11 @@
     return out;
   }
 
-  /** Acorde de la canción que suena en un pulso dado (o null). */
+  /**
+   * Acorde de la canción que suena en un pulso dado (o null).
+   * @deprecated Sin uso en la aplicación (visto en diciembre de 2026): el generador busca el acorde con
+   * acordeEnLista(), de voces.js. Se conserva como referencia.
+   */
   function acordeEn(analisis, pulso) {
     const ac = analisis.acordes;
     let lo = 0;

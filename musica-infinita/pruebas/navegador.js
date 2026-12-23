@@ -595,7 +595,7 @@ async function principal() {
   assert.ok(trasRecargar.valorSelect !== '');
   // volver a «automática»
   await pagina.mouse.move(320, 300);
-  await pagina.locator('#lista li', { hasText: 'dos-pistas' }).locator('select.pista').selectOption({ index: 0 });
+  await filaDos.locator('select.pista').selectOption({ index: 0 });
   await pagina.waitForTimeout(300);
   assert.equal(await pagina.evaluate(function () { return window.MusicaInfinita.estado.canciones.find(function (x) { return x.nombre === 'dos-pistas'; }).analisis.melodia.length; }), 64);
   assert.deepEqual(await pagina.evaluate(function () { return JSON.parse(localStorage.getItem('musica-infinita:pistas')); }), {});
@@ -606,7 +606,7 @@ async function principal() {
   await pagina.evaluate(function () { document.getElementById('ajustes').hidden = false; for (const d of document.querySelectorAll('details')) d.open = true; });
   const claveCello = await pagina.evaluate(function () { return window.MusicaInfinita.estado.canciones.find(function (x) { return x.nombre === 'dos-pistas'; }).candidatas.find(function (x) { return x.nombre === 'Cello'; }).clave; });
   await pagina.mouse.move(330, 300);
-  await pagina.locator('#lista li', { hasText: 'dos-pistas' }).locator('select.pista').selectOption(claveCello);
+  await filaDos.locator('select.pista').selectOption(claveCello);
   await pagina.waitForTimeout(300);
   await pagina.evaluate(function () { window.MusicaInfinita.estado.panelFijo = true; });
   await pagina.mouse.move(340, 300);
@@ -619,7 +619,7 @@ async function principal() {
   });
   assert.equal(favCello.pista, claveCello, 'el favorito no guardó la pista elegida');
   // otro favorito de la misma música pero con la melodía automática
-  await pagina.locator('#lista li', { hasText: 'dos-pistas' }).locator('select.pista').selectOption({ index: 0 });
+  await filaDos.locator('select.pista').selectOption({ index: 0 });
   await pagina.waitForTimeout(300);
   await pagina.mouse.move(350, 300);
   await pagina.click('#fav-guardar');

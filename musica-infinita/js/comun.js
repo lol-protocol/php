@@ -1,6 +1,6 @@
 /*
- * Lo que usan varios módulos sin relación entre sí: acotar un número, el canal de la batería, pasar a bytes y leer un archivo
- * que puede venir dañado.
+ * Lo que usan varios módulos sin relación entre sí: acotar un número, limpiar un texto, el canal de la
+ * batería, pasar a bytes y leer un archivo que puede venir dañado.
  *
  * Navegador y Node, sin dependencias. En index.html va antes que todos los demás.
  */
@@ -13,6 +13,16 @@
   /** x dentro de [lo, hi]. */
   function acotar(x, lo, hi) {
     return x < lo ? lo : x > hi ? hi : x;
+  }
+
+  /**
+   * Un texto que viene de fuera, listo para mostrar en la interfaz: sin caracteres de control ni < >,
+   * recortado a `max` letras; si queda vacío, `porOmision`.
+   */
+  function limpiarTexto(s, max, porOmision) {
+    // eslint-disable-next-line no-control-regex
+    const t = String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
+    return t || porOmision || '';
   }
 
   /** Los bytes de un ArrayBuffer o de cualquier vista suya, sin copiarlos. */
@@ -40,6 +50,7 @@
   const API = {
     CANAL_BATERIA: CANAL_BATERIA,
     acotar: acotar,
+    limpiarTexto: limpiarTexto,
     aBytes: aBytes,
     leerArchivo: leerArchivo,
   };
