@@ -7,6 +7,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 globalThis.SoundFont = require('../js/sf2.js');
+globalThis.Comun = require('../js/comun.js');
 globalThis.Dsp = require('../js/dsp.js');
 for (const m of ['config', 'canales', 'interno', 'sf']) require('../js/sintetizador-' + m + '.js');
 require('../js/sintetizador.js');

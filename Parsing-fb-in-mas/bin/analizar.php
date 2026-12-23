@@ -67,12 +67,7 @@ $emitir = static function (array $datos) use ($exclusiones, $jsonl, &$salida, &$
 };
 
 // Una URL en la línea de comandos es un error de uso (como en los demás programas), no una página que no se pudo leer.
-foreach ($rutas as $ruta) {
-    if (Lote::esUrl($ruta)) {
-        fwrite(STDERR, "$ruta: esto no descarga páginas; guarda el HTML y pásame el archivo.\n");
-        exit(2);
-    }
-}
+Cli::sinUrls($rutas);
 
 // Una carpeta sin páginas es casi siempre una ruta equivocada: se avisa y cuenta como fallo, en vez de terminar en silencio con «[]».
 $archivos = [];
@@ -86,7 +81,7 @@ foreach ($rutas as $ruta) {
 }
 
 foreach ($archivos as $archivo) {
-    $html = is_file($archivo) ? file_get_contents($archivo) : false;
+    $html = Lote::leer($archivo);
     if ($html === false) {
         fwrite(STDERR, "$archivo: no se pudo leer\n");
         $fallos++;

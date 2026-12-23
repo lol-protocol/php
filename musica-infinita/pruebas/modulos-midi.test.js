@@ -21,6 +21,6 @@ test('midi.js re-exporta lo que definen sus módulos', () => {
 
 test('los módulos internos exportan lo que otros necesitan', () => {
   assert.equal(typeof Bytes.Lector, 'function');
-  for (const k of ['aBytes', 'texto', 'textoMeta', 'buscarTexto', 'u16', 'u32']) assert.equal(typeof Bytes[k], 'function', k);
+  for (const k of ['leerAscii', 'textoMeta', 'buscarTexto', 'u16', 'u32']) assert.equal(typeof Bytes[k], 'function', k);
   for (const k of ['leerPista', 'crearReloj']) assert.equal(typeof Pista[k], 'function', k);
 });

@@ -17,7 +17,7 @@ trait ColumnBackfill
         $result = $this->connection()->query($selectQuery);
         if ($result === false) {
             throw new DatabaseException(sprintf(
-                DatabaseConstants::SQL_BACKFILL_NOT_NULL_ERROR,
+                DatabaseConstants::ERROR_BACKFILL_QUERY_FAILED,
                 $this->getTableName(),
                 implode(', ', $this->connection()->errorInfo())
             ));

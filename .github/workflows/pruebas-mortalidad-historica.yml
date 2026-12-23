@@ -25,13 +25,24 @@ concurrency:
 
 jobs:
   mortalidad-historica:
-    name: "mortalidad-historica: CSV válidos, glosario al día y pruebas"
+    name: "mortalidad-historica: CSV válidos, glosario al día y pruebas (Python ${{ matrix.python-version }})"
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    # El README promete Python 3.10 o más: se prueba la más vieja y la más nueva. Lo generado sale igual en las dos
+    # (los promedios por década usan math.fsum: con sum() la 3.10 y la 3.11 daban otro resultado en una fila).
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.14"]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
 
       # Valida los once CSV de datos/ (columnas, valores permitidos, causas que existen, idiomas ISO 639-3,
       # que un dato «verificado» traiga su fuente) y falla si por-idioma/ o el «Resumen» del README no

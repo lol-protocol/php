@@ -21,7 +21,7 @@ import json
 import sys
 
 from etiquetador.etiquetador import Etiquetador, a_conllu, a_json
-from etiquetador.idiomas import IDIOMAS, PREDETERMINADO
+from etiquetador.linea_de_comandos import agregar_idioma
 
 
 def main(argv=None):
@@ -29,8 +29,7 @@ def main(argv=None):
     ap.add_argument("texto", nargs="*", help="texto a etiquetar (si falta, se lee de la entrada estándar)")
     ap.add_argument("--formato", choices=("tabla", "json", "conllu"), default="tabla")
     ap.add_argument("--sin-lexico", action="store_true", help="no usa el léxico de colores")
-    ap.add_argument("--idioma", default=PREDETERMINADO, choices=sorted(IDIOMAS),
-                    help="código ISO 639-3 del texto (spa por omisión)")
+    agregar_idioma(ap)
     args = ap.parse_args(argv)
     texto = " ".join(args.texto) if args.texto else sys.stdin.read()
     et = Etiquetador.cargar(usar_lexico=not args.sin_lexico, idioma=args.idioma)

@@ -44,7 +44,7 @@ use App\Vista\Etiquetas;
 <div class="grid grid-kpis">
     <?= tarjeta_kpi('Facturado (período)', Config::dinero($kpis['facturado'])) ?>
     <?= tarjeta_kpi('Cobrado (período)', Config::dinero($kpis['cobrado'])) ?>
-    <?= tarjeta_kpi('Tasa de cobranza', number_format($kpis['tasa_cobranza'] * 100, 1) . '%') ?>
+    <?= tarjeta_kpi('Tasa de cobranza', porcentaje($kpis['tasa_cobranza'] * 100)) ?>
     <?= tarjeta_kpi('Cartera pendiente (a hoy)', Config::dinero($carteraPendiente)) ?>
 </div>
 

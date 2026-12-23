@@ -8,6 +8,7 @@ use PortadasSvg\Apoyo\Partes;
 use PortadasSvg\Dibujo\Color;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
+use PortadasSvg\Texto\TamanoDeLetra;
 
 /**
  * El pie de la contratapa: la editorial con su colección y volumen, y el hueco del código de barras con su ISBN o ISSN.
@@ -26,7 +27,7 @@ trait PieDeLaContratapa
             . $this->codigoDeBarras($libro, $caja);
         $numero = $libro->textos->isbn !== '' ? 'ISBN ' . $libro->textos->isbn : ($libro->textos->issn !== '' ? 'ISSN ' . $libro->textos->issn : '');
         if ($numero !== '') {
-            $svg .= $this->rotulo($numero, $caja->x + $anchoDelCodigo, $caja->y - self::ISBN_SEPARACION, $anchoDelCodigo, self::ISBN_TAMANO_MAX, self::ISBN_TAMANO_MIN, 'end', $libro->colores['texto']);
+            $svg .= $this->rotulo($numero, $caja->x + $anchoDelCodigo, $caja->y - self::ISBN_SEPARACION, $anchoDelCodigo, new TamanoDeLetra(self::ISBN_TAMANO_MAX, self::ISBN_TAMANO_MIN), 'end', $libro->colores['texto']);
         }
 
         return $svg;
@@ -37,6 +38,6 @@ trait PieDeLaContratapa
     {
         $pie = Partes::unir([$libro->textos->editorial, $libro->textos->coleccion, $this->rotuloDeVolumen($libro)]);
 
-        return $pie === '' ? '' : $this->rotulo($pie, $x, $y, $ancho, self::PIE_TAMANO_MAX, self::PIE_TAMANO_MIN, $anclaje, $libro->colores['texto']);
+        return $pie === '' ? '' : $this->rotulo($pie, $x, $y, $ancho, new TamanoDeLetra(self::PIE_TAMANO_MAX, self::PIE_TAMANO_MIN), $anclaje, $libro->colores['texto']);
     }
 }

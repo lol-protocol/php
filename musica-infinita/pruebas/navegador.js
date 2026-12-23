@@ -9,36 +9,25 @@
 // Necesita el paquete playwright (en la CI se instala; en las sesiones en la nube ya está)
 // y Chromium. Si la variable CHROMIUM apunta a un ejecutable, se usa ese.
 
-const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const assert = require('node:assert/strict');
 const M = require('../js/midi.js');
 const D = require('./ayudas/flac-decodificador.js');
 const minima = require('./ayudas/sf2-minimo.js');
+const N = require('./ayudas/navegador.js');
 
-let playwright;
-try {
-  playwright = require('playwright');
-} catch (e) {
-  console.error('Falta el paquete playwright: npm i --no-save playwright');
-  process.exit(2);
-}
+const { paso } = N;
 
 async function principal() {
-  const opciones = { args: ['--autoplay-policy=no-user-gesture-required'] };
-  if (process.env.CHROMIUM) opciones.executablePath = process.env.CHROMIUM;
-  const navegador = await playwright.chromium.launch(opciones);
+  const navegador = await N.abrir(true);
   const pagina = await navegador.newPage({ viewport: { width: 1100, height: 700 }, acceptDownloads: true });
-  const errores = [];
-  pagina.on('pageerror', function (e) { errores.push(e.message); });
-  pagina.on('console', function (m) {
-    if (m.type() === 'error') errores.push(m.text());
+  const errores = N.juntarErrores(pagina, function (m) {
     // WebGL avisa de errores de uso (INVALID_OPERATION...) como "warning"
-    if (m.type() === 'warning' && /INVALID_|WebGL: /.test(m.text())) errores.push(m.text());
+    const deWebgl = m.type() === 'warning' && /INVALID_|WebGL: /.test(m.text());
+    return m.type() === 'error' || deWebgl ? m.text() : null;
   });
-  const paso = function (t) { console.log('· ' + t); };
 
-  await pagina.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+  await pagina.goto(N.URL_APP);
   await pagina.click('#empezar');
   await pagina.waitForTimeout(4000);
   const e1 = await pagina.evaluate(function () {
@@ -657,7 +646,4 @@ async function principal() {
   console.log('Todo bien.');
 }
 
-principal().catch(function (e) {
-  console.error(e);
-  process.exit(1);
-});
+N.correr(principal);

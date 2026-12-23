@@ -89,4 +89,3 @@ prueba('juego sin JavaScript: la leyenda sale completa, la ayuda y los controles
   igual(0, await f.locator('.jsr').count(), 'la frase aparte solo la crea el script:');
   verdadero((await f.locator('.jw').first().evaluate((e) => getComputedStyle(e).textDecorationLine)) !== 'none', 'las palabras salen con su marca');
 }));
-

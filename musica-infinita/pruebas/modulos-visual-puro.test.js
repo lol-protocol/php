@@ -30,6 +30,5 @@ test('visual-puro.js re-exporta lo mismo que cada módulo define', () => {
 });
 
 test('los módulos exportan lo que otros módulos necesitan', () => {
-  assert.equal(typeof Ajustes.acotar, 'function');
   assert.ok(Ajustes.MATIZ_ESTILO && typeof Ajustes.MATIZ_ESTILO === 'object');
 });

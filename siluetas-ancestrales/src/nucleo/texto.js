@@ -7,6 +7,9 @@ export function escapar(texto) {
 /** Un año como se lee: -300 es «300 a. C.». */
 export const textoDeAnio = (anio) => { const n = Math.round(anio); return n < 0 ? `${-n} a. C.` : `${n}`; };
 
+/** Un rango de años como se lee: «300 a. C. a 200». */
+export const textoDeEpoca = ([desde, hasta]) => `${textoDeAnio(desde)} a ${textoDeAnio(hasta)}`;
+
 /** Une una lista como en una frase: «a, b y c». */
 export const enumerar = (lista) => (lista.length > 1 ? `${lista.slice(0, -1).join(', ')} y ${lista[lista.length - 1]}` : lista.join(''));
 

@@ -2,7 +2,6 @@
 
 namespace PhoneDirectory\Entity;
 
-
 /**
  * Lo que PersonName cuenta de un nombre ya leído: idioma, título, nombres, apellidos, raíz del apellido y el arreglo completo.
  *

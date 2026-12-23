@@ -21,8 +21,7 @@ function main(array $argv): int
         exigirSoloBanderas($argv, ['--comprobar']);
         $html = generarPrototipo();
     } catch (RuntimeException | InvalidArgumentException $error) {
-        avisarError($error->getMessage());
-        return 1;
+        return salirConError($error);
     }
     if (in_array('--comprobar', $argv, true)) {
         if (!is_file(ARCHIVO_PROTOTIPO) || file_get_contents(ARCHIVO_PROTOTIPO) !== $html) {

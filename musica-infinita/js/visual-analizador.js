@@ -7,6 +7,7 @@
 (function (raiz) {
   'use strict';
 
+  const { acotar } = raiz.Comun;
   const VP = raiz.VisualPuro;
 
   const metodos = {
@@ -106,9 +107,7 @@
       const c = this.c2d;
       const W = this.canvas.width;
       const H = this.canvas.height;
-      const ya = performance.now();
-      const dt = Math.min(0.1, (ya - this.ultimoCuadro) / 1000);
-      this.ultimoCuadro = ya;
+      const dt = this.pasoDeTiempo();
       const calma = this.movimientoReducido ? 0.5 : 1;
       if (this.limpiarCascada !== this.canvas) {
         c.globalCompositeOperation = 'source-over';
@@ -122,7 +121,7 @@
       if (paso < 1) return;
       this.restoCascada -= paso;
       c.drawImage(this.canvas, -paso, 0);
-      const filas = Math.max(32, Math.min(160, Math.floor(H / 4)));
+      const filas = acotar(Math.floor(H / 4), 32, 160);
       const v = VP.barrasEspectro(this.frec, this.motor.ctx.sampleRate, this.analizador.fftSize, filas, 30, 16000, this.filasCascada && this.filasCascada.length === filas ? this.filasCascada : (this.filasCascada = new Float32Array(filas)));
       const alto = H / filas;
       for (let i = 0; i < filas; i++) {

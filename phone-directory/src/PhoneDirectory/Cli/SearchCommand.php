@@ -7,8 +7,11 @@ final class SearchCommand
 {
     public static function run(Options $options): int
     {
-        $manager = Databases::manager($options);
         $type = $options->get('type', 'all');
+        if (!in_array($type, ['natural', 'juridical', 'all'], true)) {
+            throw new CliError("--type debe ser natural, juridical o all, no \"{$type}\"");
+        }
+        $manager = Databases::manager($options);
 
         // Por tipo: con --type=all, --limite=10 da hasta 10 personas y hasta 10 empresas.
         $limit = $options->integer('limite');

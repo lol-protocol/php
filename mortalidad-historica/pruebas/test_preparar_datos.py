@@ -7,6 +7,11 @@ class PrepararDatosTest(unittest.TestCase):
         serie = {a: float(a - 1800) for a in range(1800, 1810)}
         self.assertEqual(preparar_series.promedios_por_decada(serie), {1800: 4.5})
 
+    def test_el_promedio_no_depende_de_la_version_de_python(self):
+        # sum([0.1] * 10) da 0.9999999999999999 hasta Python 3.11 y 1.0 desde la 3.12; el promedio usa fsum, exacto en todas.
+        self.assertEqual(preparar_series.promedios_por_decada({a: 0.1 for a in range(1800, 1810)}), {1800: 0.1})
+        self.assertEqual(preparar_series.promedios_con_datos({a: 0.1 for a in range(1800, 1810)}, 1800, 1809), {1800: 0.1})
+
     def test_decada_con_un_anio_faltante_se_omite(self):
         serie = {a: 30.0 for a in range(1800, 1820) if a != 1805}
         self.assertEqual(preparar_series.promedios_por_decada(serie), {1810: 30.0})

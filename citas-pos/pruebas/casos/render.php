@@ -99,7 +99,7 @@ $pruebas['juego: el JavaScript es válido (si hay node)'] = function (): void {
     if ($codigo !== 0) {
         return;
     }
-    $r = correr_node(RAIZ . '/web/juego.js');
+    $r = correrNode(RAIZ . '/web/juego.js');
     verdadero($r[0] === 0, 'node --check falló: ' . $r[1]);
 };
 $pruebas['render rechaza un juego.js que cierre el script del demo'] = function (): void {
@@ -159,4 +159,3 @@ $pruebas['render no genera una cita sin verificar aunque tenga todas las revisio
     verdadero(!is_file($dir . '/generado/piezas/citas/spa-s9.sitio.html'), 'generó una cita que no está verificada');
     verdadero(!is_file($dir . '/generado/piezas/citas/spa-s9.juego.html'), 'generó el juego de una cita que no está verificada');
 };
-

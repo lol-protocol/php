@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Support;
 
+use App\Cli\Consola;
 use PHPUnit\Framework\TestCase;
 
 /** `Consola` escribe en STDERR y termina el proceso: se prueba en un proceso aparte, con su salida y su código. */
@@ -55,5 +56,12 @@ final class ConsolaTest extends TestCase
         fclose($pipes[2]);
 
         return [proc_close($proceso), $salida, $error];
+    }
+
+    public function testUnoYVariosTienenSuFrase(): void
+    {
+        $this->assertSame('Llegó 1 pedido', Consola::cuantos(1, 'Llegó %d pedido', 'Llegaron %d pedidos'));
+        $this->assertSame('Llegaron 2 pedidos', Consola::cuantos(2, 'Llegó %d pedido', 'Llegaron %d pedidos'));
+        $this->assertSame('Llegaron 0 pedidos', Consola::cuantos(0, 'Llegó %d pedido', 'Llegaron %d pedidos'));
     }
 }

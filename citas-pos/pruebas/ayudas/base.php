@@ -103,7 +103,7 @@ function correr(string $script, array $argumentos = [], ?string $hoy = null): ar
 }
 
 /** @return array{int, string} */
-function correr_node(string $archivo): array
+function correrNode(string $archivo): array
 {
     exec('node --check ' . escapeshellarg($archivo) . ' 2>&1', $lineas, $codigo);
     return [$codigo, implode("\n", $lineas)];
@@ -142,4 +142,3 @@ function escribirJson(string $ruta, mixed $datos): void
 {
     file_put_contents($ruta, json_encode($datos, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n");
 }
-

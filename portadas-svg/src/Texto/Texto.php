@@ -42,8 +42,10 @@ final class Texto
      *
      * @return array{tamano: float, lineas: list<string>}
      */
-    public static function ajustar(string $texto, float $ancho, float $alto, float $tamanoMax, float $tamanoMin, MedidorDeTexto $medida, float $interlineado, bool $equilibrar = false): array
+    public static function ajustar(string $texto, float $ancho, float $alto, TamanoDeLetra $letra, MedidorDeTexto $medida, float $interlineado, bool $equilibrar = false): array
     {
+        $tamanoMax = $letra->max;
+        $tamanoMin = $letra->min;
         if (trim($texto) === '') {
             return ['tamano' => $tamanoMax, 'lineas' => []];
         }
@@ -73,8 +75,10 @@ final class Texto
      *
      * @return array{tamano: float, texto: string}
      */
-    public static function unaLinea(string $texto, float $ancho, float $tamanoMax, float $tamanoMin, MedidorDeTexto $medida, float $espaciado = 0.0): array
+    public static function unaLinea(string $texto, float $ancho, TamanoDeLetra $letra, MedidorDeTexto $medida, float $espaciado = 0.0): array
     {
+        $tamanoMax = $letra->max;
+        $tamanoMin = $letra->min;
         $letras = max(1, mb_strlen($texto));
         $em = $medida->em($texto);
         $tamano = $em > 0 ? min($tamanoMax, ($ancho - $espaciado * $letras) / $em) : $tamanoMax;

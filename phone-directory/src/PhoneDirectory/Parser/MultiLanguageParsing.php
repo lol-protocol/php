@@ -10,7 +10,7 @@ use PhoneDirectory\Exception\InvalidLanguageException;
  *
  * @phpstan-import-type ParsedEntry from MultiLanguagePhoneDirectoryParser
  */
-trait LanguageParsing
+trait MultiLanguageParsing
 {
     /** @return list<ParsedEntry> */
     public function parseFile(string $filePath, ?string $language = null): array

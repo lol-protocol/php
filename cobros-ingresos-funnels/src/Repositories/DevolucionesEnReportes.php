@@ -58,7 +58,7 @@ final class DevolucionesEnReportes
     /** Total devuelto por mes en el rango, en USD a la tasa de cada nota. @return array<string, float> mes => total */
     public function porMesUsd(string $desde, string $hasta): array
     {
-        $filas = $this->filasEnRango(
+        return $this->totalesPorMes(
             "SELECT to_char(n.fecha, 'YYYY-MM') AS mes, SUM(n.monto * n.tasa_a_usd) AS total
              FROM notas_credito n
              WHERE n.fecha BETWEEN :desde AND :hasta
@@ -66,11 +66,5 @@ final class DevolucionesEnReportes
             $desde,
             $hasta
         );
-
-        $porMes = [];
-        foreach ($filas as $fila) {
-            $porMes[$fila['mes']] = (float) $fila['total'];
-        }
-        return $porMes;
     }
 }

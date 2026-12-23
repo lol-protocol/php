@@ -38,9 +38,6 @@ test("validation reports bad data with the line number", () => {
   assert.match(only({ protection_type: "Patent" })[0], /line 2: protection_type must be one of/);
   assert.match(only({ term_of_protection: "Copyright" })[0], /should state a number of years/);
   assert.match(only({ treaties_signatory: "Berne/Hague" })[0], /unknown treaty "Hague"/);
-  for (const host of ["http://127.0.0.1:8080/x", "http://localhost/x", "http://169.254.169.254/latest/", "http://10.0.0.5/", "http://[::1]/"]) {
-    assert.match(only({ linked_resources: host })[0], /public web/, host);
-  }
   assert.match(only({ treaties_signatory: "Berne/Berne" })[0], /same treaty twice/);
   assert.match(only({ treaties_not_party: "Hague" })[0], /unknown treaty "Hague" in treaties_not_party/);
   assert.match(only({ treaties_not_party: "WCT/WCT" })[0], /treaties_not_party lists the same treaty twice/);

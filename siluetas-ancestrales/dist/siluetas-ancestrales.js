@@ -45,6 +45,10 @@ function crearAzar(semilla = 1) {
       for (const [v, w] of pares) { if ((r -= w) <= 0) return v; }
       return pares[pares.length - 1][0];
     },
+    /**
+     * La lista en otro orden.
+     * @deprecated Sin uso (revisado en 2026-12): ningún generador baraja listas; se conserva como referencia.
+     */
     mezclar(lista) {
       const a = lista.slice();
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -2507,10 +2511,22 @@ return __e;
 
 __m['src/nucleo/numeros'] = (() => {
 const __e = {};
-// Números: límites, interpolación y redondeo seguro de coordenadas.
+// Números: límites, interpolación, ángulos, giros y redondeo.
 
 const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+
+/** Redondea a `d` decimales, sin dejar -0. */
+const redondear = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d + 0;
+
+/** Grados a radianes. */
+const radianes = (grados) => (grados * Math.PI) / 180;
+
+/** Gira el vector [x, y] `a` radianes. */
+const girarVector = ([x, y], a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+
+/** El vector [x, y] con largo 1 (el nulo queda igual). */
+const unitario = ([x, y]) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
 
 /** Redondea a 2 decimales y falla si no es finito: un NaN en un trazo no debe llegar al SVG. */
 function num(v) {
@@ -2518,7 +2534,7 @@ function num(v) {
   return Math.round(v * 100) / 100;
 }
 
-Object.assign(__e, { lerp, limitar, num });
+Object.assign(__e, { girarVector, lerp, limitar, num, radianes, redondear, unitario });
 return __e;
 })();
 
@@ -2585,7 +2601,7 @@ __m['src/figura/cuerpo/pose'] = (() => {
 const __e = {};
 // Poses del cuerpo: la rígida, la casual (distinta con cada semilla), las infantiles y de mayores, y su normalización.
 
-const { limitar } = __m['src/nucleo/numeros'];
+const { limitar, redondear } = __m['src/nucleo/numeros'];
 
 /** Estilos de saludo: cuánto baja el codo bajo la horizontal (menos grados = el codo más arriba), cuánto se inclina el antebrazo hacia afuera y cuánto gira la mano (grados). */
 const SALUDOS_ESTILO = Object.freeze({
@@ -2603,7 +2619,24 @@ const POSE_FIRME = Object.freeze({
   hombros: 0, columna: 0, codos: { 1: 0, '-1': 0 }, munecas: { 1: 0, '-1': 0 }, cinturaCodo: 1, dedos: 1,
 });
 
-const redondear = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d + 0; // + 0 evita el -0
+/**
+ * Lo que varía igual en todas las poses. El orden de las llamadas al azar es parte del resultado: si cambia, cambian todas
+ * las figuras. `v(a, b, d)`: un valor al azar escalado por la intensidad `k`; `codos` y `hombros`: su rango en grados.
+ */
+function articulaciones(azar, k, v, { hombros, codos }) {
+  const entre = ([a, b]) => v(a, b);
+  return {
+    saludo: { codo: redondear(azar.entre(40, 62)), antebrazo: v(2, 24), mano: v(-16, 16) },
+    hombros: entre(hombros),
+    columna: v(-0.008, 0.008, 4),
+    codos: { 1: entre(codos), '-1': entre(codos) },
+    munecas: { 1: v(-14, 14), '-1': v(-14, 14) },
+    cinturaCodo: redondear(1 + (azar.entre(0.85, 1.2) - 1) * k, 2),
+    dedos: redondear(1 + (azar.entre(0.8, 1.25) - 1) * k, 2),
+  };
+}
+/** Un ángulo de brazo caído para cada lado. */
+const angulosDe = (azar, a, b) => ({ 1: redondear(azar.entre(a, b)), '-1': redondear(azar.entre(a, b)) });
 
 /**
  * Pose casual y distinta cada vez: la cabeza inclinada, el cuerpo apoyado en una pierna, los pies más o menos abiertos,
@@ -2624,14 +2657,8 @@ function poseAleatoria(azar, intensidad = 1, perfil) {
     abre: redondear(1 + (azar.entre(0.85, 1.5) - 1) * k, 2),
     giro: redondear(azar.entre(6, 20)),
     brazoLibre: azar.ponderado([['abajo', 58], ['cintura', 27], ['bolsillo', 15]]),
-    angulos: { 1: redondear(azar.entre(5, 17)), '-1': redondear(azar.entre(5, 17)) },
-    saludo: { codo: redondear(azar.entre(40, 62)), antebrazo: v(2, 24), mano: v(-16, 16) },
-    hombros: v(-2.8, 2.8),
-    columna: v(-0.008, 0.008, 4),
-    codos: { 1: v(-4, 12), '-1': v(-4, 12) },
-    munecas: { 1: v(-14, 14), '-1': v(-14, 14) },
-    cinturaCodo: redondear(1 + (azar.entre(0.85, 1.2) - 1) * k, 2),
-    dedos: redondear(1 + (azar.entre(0.8, 1.25) - 1) * k, 2),
+    angulos: angulosDe(azar, 5, 17),
+    ...articulaciones(azar, k, v, { hombros: [-2.8, 2.8], codos: [-4, 12] }),
   };
 }
 
@@ -2651,14 +2678,8 @@ function poseSegunEdad(azar, k, perfil) {
     abre: redondear(nino ? azar.entre(1.15, 1.7) : azar.entre(0.9, 1.15), 2),
     giro: redondear(azar.entre(nino ? 8 : 5, nino ? 24 : 14)),
     brazoLibre: nino ? azar.ponderado([['abajo', 90], ['cintura', 10]]) : azar.ponderado([['abajo', 50], ['pecho', 20], ['bolsillo', 10], ['cintura', 20]]),
-    angulos: nino ? { 1: redondear(azar.entre(10, 24)), '-1': redondear(azar.entre(10, 24)) } : { 1: redondear(azar.entre(3, 10)), '-1': redondear(azar.entre(3, 10)) },
-    saludo: { codo: redondear(azar.entre(40, 62)), antebrazo: v(2, 24), mano: v(-16, 16) },
-    hombros: v(nino ? -3.5 : -2, nino ? 3.5 : 2),
-    columna: v(-0.008, 0.008, 4),
-    codos: { 1: v(nino ? 0 : 4, nino ? 18 : 16), '-1': v(nino ? 0 : 4, nino ? 18 : 16) },
-    munecas: { 1: v(-14, 14), '-1': v(-14, 14) },
-    cinturaCodo: redondear(1 + (azar.entre(0.85, 1.2) - 1) * k, 2),
-    dedos: redondear(1 + (azar.entre(0.8, 1.25) - 1) * k, 2),
+    angulos: nino ? angulosDe(azar, 10, 24) : angulosDe(azar, 3, 10),
+    ...articulaciones(azar, k, v, nino ? { hombros: [-3.5, 3.5], codos: [0, 18] } : { hombros: [-2, 2], codos: [4, 16] }),
   };
 }
 
@@ -2723,19 +2744,27 @@ const __e = {};
 // Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son
 // relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
 
-const { lerp } = __m['src/nucleo/numeros'];
+const { girarVector, lerp, radianes: rad, unitario } = __m['src/nucleo/numeros'];
 
-/** Crea los gestos de brazo para un cuerpo. `ladoLibre`: el lado que lleva la pose especial (cintura, bolsillo). */
-function crearGestos({ w, y, H, pose, ladoLibre }) {
+/** Crea los gestos de brazo para un cuerpo. El `lado` (1 o -1) que piden algunos es el del brazo que hace el gesto. */
+function crearGestos({ w, y, H, pose }) {
   const brazoY0 = y.hombro + H * 0.02;
   const S0 = [w.hombro - w.brazoSup * 0.95, brazoY0];
   const anchosBrazo = [w.brazoSup * 1.08, w.brazoSup, w.codo, ((w.codo + w.muneca) / 2) * 1.04, w.muneca];
   const uBrazo = [brazoY0, (brazoY0 + y.codo) / 2, y.codo, (y.codo + y.muneca) / 2, y.muneca];
-  const unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
   const mitad = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  /** Arma un brazo que pasa por `codo` y `mun` (la muñeca). `bulto`: cuánto sale el brazo entre el hombro y el codo; `extra`: cómo va la mano. */
+  const armar = (tipo, codo, mun, extra = {}, bulto = 0) => {
+    const m1 = mitad(S0, codo);
+    return { tipo, linea: [S0, [m1[0] + bulto, m1[1]], codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, ...extra };
+  };
+  /** Como `armar`, con la mano cerrada que sigue al antebrazo; `flex` la gira (grados) y `caida` aplana su inclinación. */
+  const conMano = (tipo, codo, mun, { flex = 0, bulto = 0, caida = 1 } = {}) => {
+    const m2 = mitad(codo, mun);
+    return armar(tipo, codo, mun, { manoDir: unitario([mun[0] - m2[0], (mun[1] - m2[1]) * caida]), manoFlex: flex }, bulto);
+  };
 
   // Brazo caído: el codo puede doblarse hacia afuera (`bend`, grados) y la muñeca flexionarse (`flex`).
-  const rad = (g) => (g * Math.PI) / 180;
   const brazoCaido = (grados, bend = 0, flex = 0) => {
     const a1 = rad(grados), a2 = rad(grados + bend);
     const codo = [S0[0] + (y.codo - brazoY0) * Math.tan(a1), y.codo];
@@ -2746,59 +2775,102 @@ function crearGestos({ w, y, H, pose, ladoLibre }) {
     return { tipo: 'caido', linea, anchos: anchosBrazo, u: uBrazo, mano: { ang: grados + bend + flex } };
   };
   // Mano en la cintura: codo hacia afuera y muñeca sobre la cadera.
-  const brazoCintura = (lado = ladoLibre) => {
+  const brazoCintura = (lado) => {
     const codo = [S0[0] + H * 0.064 * pose.cinturaCodo, lerp(y.axila, y.cintura, 0.5)];
     const mun = [w.cadera * 0.98 + H * 0.004, y.cintura + (y.cadera - y.cintura) * 0.72];
-    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
-    const dir = unit([mun[0] - m2[0], mun[1] - m2[1]]);
-    return { tipo: 'cintura', linea: [S0, [m1[0] + H * 0.006, m1[1]], codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: pose.munecas[lado] ?? 0 };
+    return conMano('cintura', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.006 });
   };
   // Mano sobre el pecho (como al jurar o saludar con respeto): el codo sale un poco y la muñeca llega al centro del pecho.
-  const brazoPecho = () => {
+  const brazoPecho = (lado) => {
     const codo = [S0[0] + H * 0.045, lerp(y.axila, y.cintura, 0.45)];
     const mun = [w.pecho * 0.3, y.pecho + H * 0.022];
-    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
-    const dir = unit([mun[0] - m2[0], mun[1] - m2[1]]);
-    return { tipo: 'pecho', linea: [S0, [m1[0] + H * 0.004, m1[1]], codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: pose.munecas[ladoLibre] ?? 0 };
+    return conMano('pecho', codo, mun, { flex: pose.munecas[lado] ?? 0, bulto: H * 0.004 });
   };
   // Manos juntas al frente (a la cintura o, en plegaria, al pecho), brazos cruzados sobre el pecho y manos en jarras: afectan a los dos brazos.
   const brazoJuntas = (alto = false) => {
     // `alto`: las manos juntas a la altura del pecho (plegaria); si no, a la de la cintura.
     const codo = [S0[0] + H * (alto ? 0.04 : 0.024), lerp(y.axila, y.cintura, alto ? 0.55 : 0.8)];
     const mun = alto ? [w.pecho * 0.1, y.pecho + H * 0.03] : [w.cintura * 0.12, y.cintura + (y.cadera - y.cintura) * 0.45];
-    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
-    const dir = unit([mun[0] - m2[0], mun[1] - m2[1]]);
-    return { tipo: 'juntas', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: 0 };
+    return conMano('juntas', codo, mun);
   };
   const brazoCruzado = (orden) => {
     const codo = [S0[0] + H * 0.036, lerp(y.pecho, y.cintura, 0.55) + orden * H * 0.006];
     const mun = [-w.pecho * (0.62 - orden * 0.08), y.pecho + H * (0.03 + orden * 0.012)];
-    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
-    const dir = unit([mun[0] - m2[0], mun[1] - m2[1]]);
-    return { tipo: 'cruzado', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo, manoDir: dir, manoFlex: 0 };
+    return conMano('cruzado', codo, mun);
+  };
+  // Una mano sujeta la muñeca de la otra, delante del vientre (`orden` 1: la que sujeta, un poco más arriba y afuera).
+  const brazoMuneca = (orden) => {
+    const codo = [S0[0] + H * 0.018, lerp(y.axila, y.cintura, 0.88)];
+    const mun = [w.cintura * (orden ? 0.42 : 0.2), y.cadera - H * (orden ? 0.022 : 0.012)];
+    return conMano('juntas', codo, mun, { caida: 0.8 });
+  };
+  // Las dos manos sobre el pecho, una encima de la otra (`orden` 1: la de encima).
+  const brazoPechoCruzado = (orden) => {
+    const codo = [S0[0] + H * 0.034, lerp(y.axila, y.cintura, 0.6)];
+    const mun = [w.pecho * 0.26, y.pecho + H * (orden ? 0.014 : 0.03)];
+    return conMano('pecho', codo, mun);
+  };
+  // El antebrazo cruzado bajo el pecho que sostiene el codo del otro brazo (la pose pensativa).
+  const brazoSosten = () => {
+    const codo = [S0[0] + H * 0.022, lerp(y.pecho, y.cintura, 0.86)];
+    const mun = [-w.pecho * 0.5, y.cintura - H * 0.002];
+    return conMano('cruzado', codo, mun);
+  };
+
+  // Gestos que llevan la mano a la cabeza: el punto se da en unidades de la cabeza (x en semianchos, `yy` en alturas desde la
+  // coronilla), y gira con ella.
+  const alto = y.menton - y.cabeza;
+  const enCabeza = (x, yy, lado) => {
+    const [dx, dy] = girarVector([x * alto * 0.38, y.cabeza + yy * alto - y.hombro], rad(pose.cabeza ?? 0) * lado);
+    return [dx, y.hombro + dy];
+  };
+  /** Codo de la visera, hacia afuera: a `L1` del hombro y a `L2` de la muñeca. */
+  const codoHaciaAfuera = (mun, L1, L2) => {
+    const v = [mun[0] - S0[0], mun[1] - S0[1]], d = Math.hypot(v[0], v[1]) || 1;
+    const k = Math.max(1, (d / (L1 + L2)) * 1.02); // si no alcanza (la cabeza grande de la infancia), el brazo se estira
+    const a = (d * d + (L1 * k) ** 2 - (L2 * k) ** 2) / (2 * d), h = Math.sqrt(Math.max(0, (L1 * k) ** 2 - a * a));
+    const u = [v[0] / d, v[1] / d], n = u[1] <= 0 ? 1 : -1; // de las dos soluciones, la de más afuera
+    return [S0[0] + u[0] * a - u[1] * h * n, S0[1] + u[1] * a + u[0] * h * n];
+  };
+  /** La mano va de la muñeca `mun` hacia `punta`. */
+  const brazoACabeza = (tipo, mun, codo, punta) => armar(tipo, codo, mun, { manoDir: unitario([punta[0] - mun[0], punta[1] - mun[1]]), manoFlex: 0 });
+  const LSup = y.codo - brazoY0, LInf = y.muneca - y.codo;
+  // Mano en el mentón: el codo pegado al costado y el puño bajo la barbilla.
+  const brazoMenton = (lado) => {
+    const mun = enCabeza(0.42, 1.2, lado), punta = enCabeza(0.12, 0.96, lado);
+    return brazoACabeza('menton', mun, [S0[0] + H * 0.014, lerp(y.axila, y.cintura, 0.42)], punta);
+  };
+  // Mano de visera sobre la frente, como quien mira a lo lejos.
+  const brazoVisera = (lado) => {
+    const mun = enCabeza(1.14, 0.36, lado), punta = enCabeza(0.1, 0.25, lado);
+    return brazoACabeza('visera', mun, codoHaciaAfuera(mun, LSup * 0.95, LInf * 1.1), punta);
+  };
+  // Brazo extendido a un lado con la palma abierta: ofrecer, mostrar o dar la bienvenida.
+  const brazoExtendido = () => {
+    const codo = [S0[0] + H * 0.052, lerp(y.axila, y.cintura, 0.72)];
+    const mun = [codo[0] + LInf * 0.9, codo[1] + LInf * 0.12];
+    return armar('extendido', codo, mun, { manoRot: 10, dedos: (pose.dedos ?? 1) * 0.6 });
   };
   // Mano en el bolsillo: el antebrazo baja hacia la cadera y la mano no se ve.
   const brazoBolsillo = () => {
     const codo = [S0[0] + H * 0.03, lerp(y.axila, y.cintura, 0.75)];
     const mun = [w.cadera * 0.92, y.cadera + H * 0.012];
-    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
-    return { tipo: 'bolsillo', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo };
+    return armar('bolsillo', codo, mun);
   };
   // Manos a la espalda: el brazo baja pegado al cuerpo y el antebrazo se mete hacia atrás, así que la mano no se ve.
   const brazoEspalda = () => {
     const codo = [S0[0] + H * 0.012, lerp(y.axila, y.cintura, 0.85)];
     const mun = [w.cintura * 0.7, y.cadera - H * 0.02];
-    const m1 = mitad(S0, codo), m2 = mitad(codo, mun);
-    return { tipo: 'espalda', linea: [S0, m1, codo, m2, mun], anchos: anchosBrazo, u: uBrazo };
+    return armar('espalda', codo, mun);
   };
   // Saludo: el codo baja `codo` grados bajo la horizontal y el antebrazo sube inclinado `antebrazo` grados hacia afuera.
   const brazoSaludo = () => {
     const Lu = H * 0.16, Lf = H * 0.105;
     const codo = [S0[0] + Lu * Math.cos(rad(pose.saludo.codo)), S0[1] + Lu * Math.sin(rad(pose.saludo.codo))];
     const mun = [codo[0] + Lf * Math.sin(rad(pose.saludo.antebrazo)), codo[1] - Lf * Math.cos(rad(pose.saludo.antebrazo))];
-    return { tipo: 'saludo', linea: [S0, mitad(S0, codo), codo, mitad(codo, mun), mun], anchos: anchosBrazo, u: uBrazo, manoRot: pose.saludo.mano, dedos: pose.dedos };
+    return armar('saludo', codo, mun, { manoRot: pose.saludo.mano, dedos: pose.dedos });
   };
-  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoEspalda, brazoSaludo };
+  return { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoMuneca, brazoPechoCruzado, brazoSosten, brazoMenton, brazoVisera, brazoExtendido, brazoBolsillo, brazoEspalda, brazoSaludo };
 }
 
 Object.assign(__e, { crearGestos });
@@ -2807,39 +2879,74 @@ return __e;
 
 __m['src/figura/cuerpo/brazos'] = (() => {
 const __e = {};
-// Brazos del cuerpo: caído, con la mano en la cintura, el pecho o el bolsillo, en saludo, juntos, cruzados, en jarras y a la espalda.
+// Brazos del cuerpo: qué gesto hace cada uno (caído, en saludo o uno de los de `pose.brazoLibre` y `pose.manos`).
 // Las coordenadas son relativas al eje (x positiva hacia afuera); `lado()` de miembros.js las espeja según el lado.
 
 const { crearGestos } = __m['src/figura/cuerpo/gestos-brazo'];
 
+/** Lo que puede hacer el brazo libre (`pose.brazoLibre`); 'abajo' lo deja caído. Recibe los gestos y el lado. */
+const GESTOS_BRAZO_LIBRE = {
+  abajo: null,
+  cintura: (g, s) => g.brazoCintura(s),
+  bolsillo: (g) => g.brazoBolsillo(),
+  pecho: (g, s) => g.brazoPecho(s),
+  espalda: (g) => g.brazoEspalda(),
+  menton: (g, s) => g.brazoMenton(s),
+  visera: (g, s) => g.brazoVisera(s),
+  extendido: (g) => g.brazoExtendido(),
+};
+
+/** Lo que pueden hacer los dos brazos a la vez (`pose.manos`), solo sin saludo. `ladoLibre`: el que lleva la voz cantante. */
+const GESTOS_MANOS = {
+  juntas: (g) => g.brazoJuntas(),
+  plegaria: (g) => g.brazoJuntas(true),
+  cruzados: (g, s) => g.brazoCruzado(s > 0 ? 0 : 1),
+  jarras: (g, s) => g.brazoCintura(s),
+  espalda: (g) => g.brazoEspalda(),
+  muneca: (g, s, ladoLibre) => g.brazoMuneca(s === ladoLibre ? 1 : 0),
+  pecho: (g, s, ladoLibre) => g.brazoPechoCruzado(s === ladoLibre ? 1 : 0),
+  abiertas: (g) => g.brazoExtendido(),
+  pensativo: (g, s, ladoLibre) => (s === ladoLibre ? g.brazoMenton(s) : g.brazoSosten()),
+};
+
+/** Valores de `pose.brazoLibre` y `pose.manos` (los comprueba `generador/validacion.js`). */
+const BRAZOS_LIBRES = Object.keys(GESTOS_BRAZO_LIBRE);
+const MANOS = Object.keys(GESTOS_MANOS);
+
+/** Gestos que quedan delante del cuerpo: por detrás no se ven ni el antebrazo ni la mano. */
+const TAPADOS_POR_EL_CUERPO = ['pecho', 'juntas', 'cruzado', 'menton'];
+
+/** El mismo gesto visto por detrás: lo que está delante del cuerpo se esconde y las manos a la espalda se ven. */
+function brazoDeEspalda(brazo, g, orden) {
+  if (TAPADOS_POR_EL_CUERPO.includes(brazo.tipo)) return g.brazoEspalda();
+  if (brazo.tipo === 'espalda') return g.brazoMuneca(orden);
+  return brazo;
+}
+
 /**
  * Devuelve { 1: brazo, '-1': brazo } con la línea central, los anchos y el gesto de la mano de cada uno.
- * `grados0`: ángulo del brazo caído; `saludoLado`/`saludoLados`: quién saluda (ver `medidas`).
+ * `grados0`: ángulo del brazo caído; `saludoLado`/`saludoLados`: quién saluda (ver `medidas`); `deEspalda`: se ve por detrás.
  */
-function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados }) {
+function armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados, deEspalda = false }) {
   const ladoLibre = saludoLado ? -saludoLado : 1; // el brazo que lleva la pose especial (cintura, bolsillo)
-  const { brazoCaido, brazoCintura, brazoPecho, brazoJuntas, brazoCruzado, brazoBolsillo, brazoEspalda, brazoSaludo } = crearGestos({ w, y, H, pose, ladoLibre });
+  const g = crearGestos({ w, y, H, pose });
   const anguloDe = (s) => (pose.angulos ? pose.angulos[s] : grados0);
   const brazos = {};
-  // `pose.manos` ('juntas' o 'cruzados') ocupa los dos brazos, así que solo vale sin saludo.
-  const manos = saludoLados.length === 0 ? pose.manos : undefined;
+  // `pose.manos` ocupa los dos brazos, así que solo vale sin saludo.
+  const gestoManos = saludoLados.length === 0 ? GESTOS_MANOS[pose.manos] : undefined;
   for (const s of [1, -1]) {
-    if (saludoLados.includes(s)) brazos[s] = brazoSaludo();
-    else if (manos === 'juntas') brazos[s] = brazoJuntas();
-    else if (manos === 'plegaria') brazos[s] = brazoJuntas(true);
-    else if (manos === 'jarras') brazos[s] = brazoCintura(s);
-    else if (manos === 'espalda') brazos[s] = brazoEspalda();
-    else if (manos === 'cruzados') brazos[s] = brazoCruzado(s > 0 ? 0 : 1);
-    else if (s === ladoLibre && pose.brazoLibre === 'pecho') brazos[s] = brazoPecho();
-    else if (s === ladoLibre && pose.brazoLibre === 'cintura') brazos[s] = brazoCintura();
-    else if (s === ladoLibre && pose.brazoLibre === 'bolsillo') brazos[s] = brazoBolsillo();
-    else if (s === ladoLibre && pose.brazoLibre === 'espalda') brazos[s] = brazoEspalda();
-    else brazos[s] = brazoCaido(anguloDe(s), pose.codos[s] ?? 0, pose.munecas[s] ?? 0);
+    const gestoLibre = s === ladoLibre ? GESTOS_BRAZO_LIBRE[pose.brazoLibre] : undefined;
+    let brazo;
+    if (saludoLados.includes(s)) brazo = g.brazoSaludo();
+    else if (gestoManos) brazo = gestoManos(g, s, ladoLibre);
+    else if (gestoLibre) brazo = gestoLibre(g, s);
+    else brazo = g.brazoCaido(anguloDe(s), pose.codos[s] ?? 0, pose.munecas[s] ?? 0);
+    brazos[s] = deEspalda ? brazoDeEspalda(brazo, g, s === ladoLibre ? 1 : 0) : brazo;
   }
   return brazos;
 }
 
-Object.assign(__e, { armarBrazos });
+Object.assign(__e, { BRAZOS_LIBRES, MANOS, armarBrazos });
 return __e;
 })();
 
@@ -2947,7 +3054,7 @@ __m['src/figura/cuerpo/miembros'] = (() => {
 const __e = {};
 // Torso, brazos, piernas, pie, cuello y deformación.
 const { espejo, suavizar, tubo } = __m['src/nucleo/trazos'];
-const { lerp, limitar } = __m['src/nucleo/numeros'];
+const { girarVector, lerp, limitar, radianes } = __m['src/nucleo/numeros'];
 
 /**
  * Mitad derecha del contorno del torso (de la base del cuello a la entrepierna), desplazada `d` hacia afuera.
@@ -3039,7 +3146,7 @@ function trazoPierna(M, s, holgura = 0) {
 /** Pie visto de frente; `giro` abre la punta hacia afuera. */
 function trazoPie(M, s) {
   const { x: xx, y0, y1, ancho, largo, giro } = piernaLado(M, s).pie;
-  const punta = s * largo * Math.tan(((giro ?? 10) * Math.PI) / 180);
+  const punta = s * largo * Math.tan(radianes(giro ?? 10));
   const pts = [
     [xx - ancho * 0.78, y0 - 4],
     [xx - ancho * 0.9, y0 + (y1 - y0) * 0.55],
@@ -3056,10 +3163,10 @@ function trazoCuello(M) {
   const { cx, y, w, H } = M;
   const top = y.menton - H * 0.025;
   // El cuello se inclina con la cabeza: la parte de arriba gira alrededor del arranque en los hombros.
-  const ang = ((M.pose.cabeza ?? 0) * Math.PI) / 180;
+  const ang = radianes(M.pose.cabeza ?? 0);
   const girar = (p, peso) => {
-    const a = ang * peso, c = Math.cos(a), n = Math.sin(a), dx = p[0] - cx, dy = p[1] - y.hombro;
-    return [cx + dx * c - dy * n, y.hombro + dx * n + dy * c, p[2]];
+    const [dx, dy] = girarVector([p[0] - cx, p[1] - y.hombro], ang * peso);
+    return [cx + dx, y.hombro + dy, p[2]];
   };
   const pts = [
     girar([cx - w.cuello, top], 1), girar([cx + w.cuello, top, true], 1),
@@ -3078,7 +3185,7 @@ function trazoCuello(M) {
  */
 function deformar(M) {
   const { cx, y, H } = M;
-  const tilt = Math.tan(((M.pose.hombros ?? 0) * Math.PI) / 180);
+  const tilt = Math.tan(radianes(M.pose.hombros ?? 0));
   const sway = (M.pose.columna ?? 0) * H;
   if (Math.abs(tilt) < 1e-6 && Math.abs(sway) < 1e-6) return null;
   const paso = (t) => { const c = limitar(t, 0, 1); return c * c * (3 - 2 * c); };
@@ -3096,16 +3203,17 @@ return __e;
 __m['src/figura/cuerpo/manos'] = (() => {
 const __e = {};
 // Manos y antebrazo.
-const { lerp } = __m['src/nucleo/numeros'];
+const { girarVector, lerp, radianes, unitario } = __m['src/nucleo/numeros'];
 const { suavizar, tubo } = __m['src/nucleo/trazos'];
 const { brazoEnU, brazoLado } = __m['src/figura/cuerpo/miembros'];
 
 /** Piezas (rutas) de la mano; vacío si el brazo está en el bolsillo (la mano no se ve). */
 function trazoMano(M, s) {
   const b = M.brazos[s];
-  if (b.tipo === 'saludo') return manoSaludo(M, s);
+  if (b.tipo === 'saludo' || b.tipo === 'extendido') return manoSaludo(M, s);
   if (b.tipo === 'bolsillo' || b.tipo === 'espalda') return [];
-  if (['cintura', 'pecho', 'juntas', 'cruzado'].includes(b.tipo)) return [manoCerrada(M, s)];
+  if (b.tipo === 'visera') return [manoCerrada(M, s, 1.05)];
+  if (['cintura', 'pecho', 'juntas', 'cruzado', 'menton'].includes(b.tipo)) return [manoCerrada(M, s)];
   return manoCaida(M, s);
 }
 
@@ -3114,11 +3222,8 @@ function manoSaludo(M, s) {
   const b = brazoLado(M, s);
   const L = b.linea;
   const W = L[L.length - 1], P = L[L.length - 2];
-  const l = Math.hypot(W[0] - P[0], W[1] - P[1]) || 1;
-  let u = [(W[0] - P[0]) / l, (W[1] - P[1]) / l];
   // La mano puede ir girada respecto del antebrazo: positivo la inclina hacia afuera.
-  const rot = ((b.manoRot ?? 0) * Math.PI) / 180 * (s > 0 ? -1 : 1);
-  u = [u[0] * Math.cos(rot) - u[1] * Math.sin(rot), u[0] * Math.sin(rot) + u[1] * Math.cos(rot)];
+  const u = girarVector(unitario([W[0] - P[0], W[1] - P[1]]), radianes(b.manoRot ?? 0) * -s);
   const v = [-u[1], u[0]];
   const wm = M.w.muneca, largo = M.y.puntaMano - M.y.muneca, palma = largo * 0.5, pw = wm * 1.45;
   const ts = -s; // el pulgar queda del lado del cuerpo
@@ -3149,15 +3254,13 @@ function trazoAntebrazo(M, s, uDesde) {
   return suavizar(tubo(linea, anchos, 'plana'));
 }
 
-/** Mano cerrada apoyada en la cintura. */
-function manoCerrada(M, s) {
+/** Mano cerrada o de canto, apoyada en el cuerpo; `largoMano` es su largo respecto de la mano abierta. */
+function manoCerrada(M, s, largoMano = 0.62) {
   const b = brazoLado(M, s);
   const W = b.linea[b.linea.length - 1];
-  const fx = ((b.manoFlex ?? 0) * Math.PI) / 180 * s;
-  const d0 = [b.manoDir[0] * s, b.manoDir[1]];
-  const d = [d0[0] * Math.cos(fx) - d0[1] * Math.sin(fx), d0[0] * Math.sin(fx) + d0[1] * Math.cos(fx)];
+  const d = girarVector([b.manoDir[0] * s, b.manoDir[1]], radianes(b.manoFlex ?? 0) * s);
   const v = [-d[1], d[0]];
-  const wm = M.w.muneca, largo = (M.y.puntaMano - M.y.muneca) * 0.62;
+  const wm = M.w.muneca, largo = (M.y.puntaMano - M.y.muneca) * largoMano;
   const loc = (a, c) => [W[0] + d[0] * a + v[0] * c, W[1] + d[1] * a + v[1] * c];
   return suavizar([loc(-2, -wm), loc(largo * 0.35, -wm * 1.45), loc(largo * 0.8, -wm * 1.2), loc(largo, 0), loc(largo * 0.8, wm * 1.2), loc(largo * 0.35, wm * 1.45), loc(-2, wm)], true);
 }
@@ -3166,7 +3269,7 @@ function manoCerrada(M, s) {
 function manoCaida(M, s) {
   const b = brazoLado(M, s);
   const W = b.linea[b.linea.length - 1];
-  const a = (b.mano.ang * Math.PI) / 180;
+  const a = radianes(b.mano.ang);
   const d = [s * Math.sin(a), Math.cos(a)]; // hacia abajo, abierta hacia afuera
   const v = [-d[1], d[0]];
   const wm = M.w.muneca, largo = M.y.puntaMano - M.y.muneca;
@@ -3198,9 +3301,10 @@ const { armarPiernas } = __m['src/figura/cuerpo/piernas'];
 
 
 
+
 /**
  * Calcula todas las medidas del cuerpo.
- * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura }
+ * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura, vista ('espalda': los brazos como se ven por detrás) }
  */
 function medidas(opc = {}) {
   if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${JSON.stringify(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
@@ -3232,7 +3336,7 @@ function medidas(opc = {}) {
   const ambas = opc.saludo === 'ambas' || opc.saludo === 'ambos';
   const saludoLado = opc.saludo === 'derecha' ? -1 : opc.saludo === 'izquierda' ? 1 : 0;
   const saludoLados = ambas ? [-1, 1] : saludoLado ? [saludoLado] : [];
-  const brazos = armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados });
+  const brazos = armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados, deEspalda: opc.vista === 'espalda' });
   const piernas = armarPiernas({ w, y, H, suelo, pose });
 
   return { sexo, edad, corpulencia: corp, cm, H, cx, top, suelo, y, w, grados: grados0, pose, brazos, saludoLado, saludoLados, piernas, cabezas, u, hombroX: w.hombro };
@@ -3254,6 +3358,8 @@ __e.POSE_FIRME = __m['src/figura/cuerpo/pose'].POSE_FIRME;
 __e.SALUDOS_ESTILO = __m['src/figura/cuerpo/pose'].SALUDOS_ESTILO;
 __e.normalizarPose = __m['src/figura/cuerpo/pose'].normalizarPose;
 __e.poseAleatoria = __m['src/figura/cuerpo/pose'].poseAleatoria;
+__e.BRAZOS_LIBRES = __m['src/figura/cuerpo/brazos'].BRAZOS_LIBRES;
+__e.MANOS = __m['src/figura/cuerpo/brazos'].MANOS;
 __e.brazoEnU = __m['src/figura/cuerpo/miembros'].brazoEnU;
 __e.brazoLado = __m['src/figura/cuerpo/miembros'].brazoLado;
 __e.deformar = __m['src/figura/cuerpo/miembros'].deformar;
@@ -3330,14 +3436,20 @@ Object.assign(__e, { aclarar, esHex, hexAHsl, hexARgb, hslAHex, hslARgb, luminan
 return __e;
 })();
 
-__m['src/figura/cabeza/peinados'] = (() => {
+__m['src/figura/cabeza/formas'] = (() => {
 const __e = {};
-// Peinados y barbas.
+// Formas básicas que comparten los peinados, las barbas y los tocados.
 
-const { oscurecer } = __m['src/nucleo/color'];
 const { suavizar } = __m['src/nucleo/trazos'];
 
+/** Una forma: su ruta, su relleno y lo demás (`stroke`, `op`…). */
 const S = (d, fill, extra = {}) => ({ d, fill, ...extra });
+
+/** Línea suave y abierta por los puntos, en unidades de la cabeza; `trazo` lleva `stroke`, `sw`, `op`… */
+const raya = (G, puntos, trazo) => S(suavizar(puntos.map(([x, y]) => G.P(x, y)), false), 'none', trazo);
+
+/** Un peinado o tocado que no tiene nada detrás de la cabeza. */
+const soloFrente = (formas) => (G, color) => ({ atras: [], frente: formas(G, color) });
 
 /** Casquete que cubre el cráneo; `lat` es hasta dónde baja por los lados y `frente` dónde queda la línea del pelo. */
 function casquete(G, { vol = 0.06, frente = 0.17, lat = 0.34, ancho = 0 } = {}) {
@@ -3348,6 +3460,46 @@ function casquete(G, { vol = 0.06, frente = 0.17, lat = 0.34, ancho = 0 } = {}) 
   ]);
 }
 
+Object.assign(__e, { S, casquete, raya, soloFrente });
+return __e;
+})();
+
+__m['src/figura/cabeza/barbas'] = (() => {
+const __e = {};
+// Barbas y bigotes: funciones (geometría de la cabeza, color) → formas.
+
+const { oscurecer } = __m['src/nucleo/color'];
+const { suavizar } = __m['src/nucleo/trazos'];
+const { S, raya } = __m['src/figura/cabeza/formas'];
+
+const perilla = (G, c) => S(G.E([[0, 0.83], [0.2, 0.84], [0.28, 0.93], [0.15, 1.04], [0, 1.08]]), c);
+
+const BARBAS = {
+  ninguna: () => [],
+  bigote: (G, c) => [S(suavizar([G.P(-0.42, 0.74), G.P(-0.15, 0.7), G.P(0, 0.72), G.P(0.15, 0.7), G.P(0.42, 0.74), G.P(0.2, 0.775), G.P(0, 0.755), G.P(-0.2, 0.775)]), c)],
+  perilla: (G, c) => [perilla(G, c)],
+  candado: (G, c) => [S(suavizar([G.P(-0.4, 0.74), G.P(0, 0.71), G.P(0.4, 0.74), G.P(0.3, 0.8), G.P(0, 0.77), G.P(-0.3, 0.8)]), c), perilla(G, c)],
+  patillas: (G, c) => [1, -1].map((s) => S(suavizar([G.P(s * 0.97, 0.25), G.P(s * 0.9, 0.5), G.P(s * 0.8, 0.7), G.P(s * 0.7, 0.68), G.P(s * 0.86, 0.45), G.P(s * 0.88, 0.25)]), c)),
+  'barba-corta': (G, c) => [S(G.E([[0, 0.7], [0.55, 0.66], [0.9, 0.52], [0.97, 0.55], [0.9, 0.7], [0.72, 0.86], [0.42, 1.0], [0, 1.03]]), c),
+    raya(G, [[-0.35, 0.745], [0, 0.72], [0.35, 0.745]], { stroke: oscurecer(c, 0.2), sw: 1.5, op: 0.5, cap: 'round' })],
+  'barba-larga': (G, c) => [S(G.E([[0, 0.66], [0.5, 0.62], [0.92, 0.5], [1.0, 0.6], [0.95, 0.85], [0.8, 1.2], [0.5, 1.65], [0, 1.9]]), c)],
+  'barba-completa': (G, c) => [S(G.E([[0, 0.68], [0.55, 0.64], [0.92, 0.5], [1.0, 0.6], [0.94, 0.85], [0.7, 1.12], [0.35, 1.3], [0, 1.35]]), c)],
+};
+
+const BARBAS_ID = Object.keys(BARBAS);
+
+Object.assign(__e, { BARBAS, BARBAS_ID });
+return __e;
+})();
+
+__m['src/figura/cabeza/peinados'] = (() => {
+const __e = {};
+// Peinados: funciones (geometría de la cabeza, color) → formas de detrás y de delante de la cabeza.
+
+const { oscurecer } = __m['src/nucleo/color'];
+const { suavizar } = __m['src/nucleo/trazos'];
+const { S, casquete, raya, soloFrente } = __m['src/figura/cabeza/formas'];
+
 function mechonesLado(G, s, { largo = 1.9, ancho = 0.32, salida = 1.08, onda = 0.04 } = {}) {
   const pts = [
     G.P(s * (0.96), 0.14), G.P(s * (salida + 0.05), 0.45), G.P(s * (salida + onda), 0.9),
@@ -3356,6 +3508,9 @@ function mechonesLado(G, s, { largo = 1.9, ancho = 0.32, salida = 1.08, onda = 0
   ];
   return suavizar(pts, true);
 }
+
+/** Un mechón a cada lado de la cara. */
+const mechones = (G, color, forma) => [1, -1].map((s) => S(mechonesLado(G, s, forma), color));
 
 function rastas(G, color, { n = 9, largo = 1.7 } = {}) {
   const out = [];
@@ -3369,44 +3524,43 @@ function rastas(G, color, { n = 9, largo = 1.7 } = {}) {
   return out;
 }
 
+/** Por dónde pasa la trenza que rodea la cabeza. */
+const TRENZA = [[-1.0, 0.2], [-0.6, 0.03], [0, -0.02], [0.6, 0.03], [1.0, 0.2]];
+
 const PEINADOS = {
   calvo: () => ({ atras: [], frente: [] }),
-  rapado: (G, c) => ({ atras: [], frente: [S(casquete(G, { vol: 0.012, frente: 0.15, lat: 0.3 }), c, { op: 0.42 })] }),
-  corto: (G, c) => ({ atras: [], frente: [S(casquete(G, { vol: 0.05 }), c)] }),
-  'corto-raya': (G, c) => ({
-    atras: [], frente: [S(casquete(G, { vol: 0.07, frente: 0.19 }), c),
-      S(suavizar([G.P(-0.5, 0.02), G.P(-0.35, 0.1), G.P(-0.2, 0.19)], false), 'none', { stroke: oscurecer(c, 0.45), sw: 1.8, op: 0.8, cap: 'round' })],
-  }),
+  rapado: soloFrente((G, c) => [S(casquete(G, { vol: 0.012, frente: 0.15, lat: 0.3 }), c, { op: 0.42 })]),
+  corto: soloFrente((G, c) => [S(casquete(G, { vol: 0.05 }), c)]),
+  'corto-raya': soloFrente((G, c) => [S(casquete(G, { vol: 0.07, frente: 0.19 }), c),
+      raya(G, [[-0.5, 0.02], [-0.35, 0.1], [-0.2, 0.19]], { stroke: oscurecer(c, 0.45), sw: 1.8, op: 0.8, cap: 'round' })]),
   flequillo: (G, c) => ({
     atras: [S(G.E([[0, -0.08], [0.9, 0.0], [1.12, 0.3], [1.1, 0.5], [0.9, 0.6], [0, 0.6]]), c)],
     frente: [S(G.E([[0, -0.08], [0.6, -0.06], [1.0, 0.08], [1.08, 0.3], [1.05, 0.44], [0.85, 0.36], [0.6, 0.26], [0, 0.25]]), c)],
   }),
-  romano: (G, c) => ({
-    atras: [], frente: [S(G.E([[0, -0.07], [0.6, -0.05], [1.0, 0.1], [1.05, 0.3], [0.95, 0.36], [0.8, 0.22], [0.5, 0.2], [0.2, 0.17], [0, 0.2]]), c)],
-  }),
+  romano: soloFrente((G, c) => [S(G.E([[0, -0.07], [0.6, -0.05], [1.0, 0.1], [1.05, 0.3], [0.95, 0.36], [0.8, 0.22], [0.5, 0.2], [0.2, 0.17], [0, 0.2]]), c)]),
   'melena-media': (G, c) => ({
-    atras: [S(mechonesLado(G, 1, { largo: 1.15, ancho: 0.3 }), c), S(mechonesLado(G, -1, { largo: 1.15, ancho: 0.3 }), c), S(G.E([[0, 0], [1, 0.4], [0.9, 1.0], [0, 1.05]]), c)],
+    atras: [...mechones(G, c, { largo: 1.15, ancho: 0.3 }), S(G.E([[0, 0], [1, 0.4], [0.9, 1.0], [0, 1.05]]), c)],
     frente: [S(casquete(G, { vol: 0.08, frente: 0.2, lat: 0.4 }), c)],
   }),
   'largo-liso': (G, c) => ({
     atras: [S(G.E([[0, -0.05], [0.95, 0.0], [1.15, 0.5], [1.22, 1.3], [1.2, 2.0], [0, 2.05]]), c)],
     frente: [S(casquete(G, { vol: 0.07, frente: 0.2, lat: 0.42 }), c),
-      S(mechonesLado(G, 1, { largo: 2.0, ancho: 0.42, salida: 1.03 }), c), S(mechonesLado(G, -1, { largo: 2.0, ancho: 0.42, salida: 1.03 }), c)],
+      ...mechones(G, c, { largo: 2.0, ancho: 0.42, salida: 1.03 })],
   }),
   'largo-ondulado': (G, c) => ({
     atras: [S(G.E([[0, -0.05], [0.95, 0.0], [1.2, 0.5], [1.33, 1.3], [1.28, 2.1], [0.6, 2.28], [0, 2.2]]), c)],
     frente: [S(casquete(G, { vol: 0.09, frente: 0.2, lat: 0.42 }), c),
-      S(mechonesLado(G, 1, { largo: 2.05, ancho: 0.5, salida: 1.1, onda: 0.12 }), c), S(mechonesLado(G, -1, { largo: 2.05, ancho: 0.5, salida: 1.1, onda: 0.12 }), c)],
+      ...mechones(G, c, { largo: 2.05, ancho: 0.5, salida: 1.1, onda: 0.12 })],
   }),
   bob: (G, c) => ({
     atras: [S(G.E([[0, -0.05], [0.95, 0.0], [1.15, 0.4], [1.17, 0.9], [0.9, 1.08], [0, 1.1]]), c)],
     frente: [S(casquete(G, { vol: 0.07, frente: 0.2, lat: 0.45 }), c),
-      S(mechonesLado(G, 1, { largo: 1.02, ancho: 0.35, salida: 1.06 }), c), S(mechonesLado(G, -1, { largo: 1.02, ancho: 0.35, salida: 1.06 }), c)],
+      ...mechones(G, c, { largo: 1.02, ancho: 0.35, salida: 1.06 })],
   }),
   'trenza-una': (G, c) => {
     const [x, y] = G.P(0.95, 0.9);
     const seg = [];
-    for (let i = 0; i < 9; i++) seg.push(S(suavizar([[x + G.hw * 0.0, y + i * G.headH * 0.2 + G.headH * 0.55], [x + G.hw * 0.16, y + i * G.headH * 0.2 + G.headH * 0.65], [x, y + i * G.headH * 0.2 + G.headH * 0.75], [x - G.hw * 0.16, y + i * G.headH * 0.2 + G.headH * 0.65]]), c, { stroke: oscurecer(c, 0.35), sw: 1 }));
+    for (let i = 0; i < 9; i++) seg.push(S(suavizar([[x, y + i * G.headH * 0.2 + G.headH * 0.55], [x + G.hw * 0.16, y + i * G.headH * 0.2 + G.headH * 0.65], [x, y + i * G.headH * 0.2 + G.headH * 0.75], [x - G.hw * 0.16, y + i * G.headH * 0.2 + G.headH * 0.65]]), c, { stroke: oscurecer(c, 0.35), sw: 1 }));
     return { atras: [], frente: [S(casquete(G, { vol: 0.06, frente: 0.2, lat: 0.45 }), c), ...seg] };
   },
   'trenzas-dos': (G, c) => {
@@ -3418,7 +3572,7 @@ const PEINADOS = {
         seg.push(S(suavizar([[x, yy], [x + G.hw * 0.16, yy + G.headH * 0.1], [x, yy + G.headH * 0.22], [x - G.hw * 0.16, yy + G.headH * 0.1]]), c, { stroke: oscurecer(c, 0.35), sw: 1 }));
       }
     }
-    return { atras: [], frente: [S(casquete(G, { vol: 0.07, frente: 0.2, lat: 0.5 }), c), S(mechonesLado(G, 1, { largo: 0.85, ancho: 0.2, salida: 1.05 }), c), S(mechonesLado(G, -1, { largo: 0.85, ancho: 0.2, salida: 1.05 }), c), ...seg] };
+    return { atras: [], frente: [S(casquete(G, { vol: 0.07, frente: 0.2, lat: 0.5 }), c), ...mechones(G, c, { largo: 0.85, ancho: 0.2, salida: 1.05 }), ...seg] };
   },
   'mono-alto': (G, c) => ({
     atras: [S(G.C(0, -0.2, 0.34, 0.2), c)],
@@ -3442,25 +3596,19 @@ const PEINADOS = {
     for (const [x, y, r] of pos) bolas.push(S(G.C(x, y, r * 0.55, r * 0.5), c));
     return { atras: [S(casquete(G, { vol: 0.12, frente: 0.14, lat: 0.45, ancho: 0.1 }), c)], frente: bolas };
   },
-  rastas: (G, c) => ({ atras: [], frente: [S(casquete(G, { vol: 0.06, frente: 0.15, lat: 0.35 }), c), ...rastas(G, c)] }),
-  'corona-trenzas': (G, c) => ({
-    atras: [],
-    frente: [S(casquete(G, { vol: 0.05, frente: 0.19, lat: 0.35 }), c),
-      S(suavizar([G.P(-1.0, 0.2), G.P(-0.6, 0.03), G.P(0, -0.02), G.P(0.6, 0.03), G.P(1.0, 0.2)], false), 'none', { stroke: c, sw: G.headH * 0.14, cap: 'round' }),
-      S(suavizar([G.P(-1.0, 0.2), G.P(-0.6, 0.03), G.P(0, -0.02), G.P(0.6, 0.03), G.P(1.0, 0.2)], false), 'none', { stroke: oscurecer(c, 0.3), sw: 1, dash: '3 5', cap: 'round' })],
-  }),
+  rastas: soloFrente((G, c) => [S(casquete(G, { vol: 0.06, frente: 0.15, lat: 0.35 }), c), ...rastas(G, c)]),
+  'corona-trenzas': soloFrente((G, c) => [S(casquete(G, { vol: 0.05, frente: 0.19, lat: 0.35 }), c),
+      raya(G, TRENZA, { stroke: c, sw: G.headH * 0.14, cap: 'round' }),
+      raya(G, TRENZA, { stroke: oscurecer(c, 0.3), sw: 1, dash: '3 5', cap: 'round' })]),
   coletas: (G, c) => {
     const bolsa = (s) => { const [x, y] = G.P(s * 1.3, 0.55); return S(suavizar([[x, y - G.headH * 0.12], [x + s * G.hw * 0.3, y + G.headH * 0.35], [x + s * G.hw * 0.12, y + G.headH * 1.05], [x - s * G.hw * 0.2, y + G.headH * 0.5]]), c); };
     return { atras: [], frente: [S(casquete(G, { vol: 0.06, frente: 0.19, lat: 0.4 }), c), bolsa(1), bolsa(-1)] };
   },
-  tonsura: (G, c) => ({
-    atras: [],
-    frente: [S(G.E([[0, 0.12], [0.8, 0.11], [1.04, 0.3], [1.0, 0.4], [0.82, 0.3], [0.6, 0.16], [0.0, 0.14]]), c)],
-  }),
+  tonsura: soloFrente((G, c) => [S(G.E([[0, 0.12], [0.8, 0.11], [1.04, 0.3], [1.0, 0.4], [0.82, 0.3], [0.6, 0.16], [0.0, 0.14]]), c)]),
   'peluca-egipcia': (G, c) => ({
     atras: [S(G.E([[0, -0.06], [0.95, 0.0], [1.22, 0.4], [1.28, 1.2], [1.3, 1.5], [0, 1.55]]), c)],
     frente: [S(casquete(G, { vol: 0.08, frente: 0.2, lat: 0.4 }), c),
-      S(mechonesLado(G, 1, { largo: 1.5, ancho: 0.45, salida: 1.12 }), c), S(mechonesLado(G, -1, { largo: 1.5, ancho: 0.45, salida: 1.12 }), c)],
+      ...mechones(G, c, { largo: 1.5, ancho: 0.45, salida: 1.12 })],
   }),
   'peluca-barroca': (G, c) => {
     const rizos = [];
@@ -3469,7 +3617,7 @@ const PEINADOS = {
   },
   'trenzas-pegadas': (G, c) => {
     const rayas = [];
-    for (let i = -3; i <= 3; i++) rayas.push(S(suavizar([G.P(i * 0.26, 0.17 - Math.abs(i) * 0.015), G.P(i * 0.3, -0.02), G.P(i * 0.42, -0.1)], false), 'none', { stroke: oscurecer(c, 0.5), sw: 1.6, op: 0.85, cap: 'round' }));
+    for (let i = -3; i <= 3; i++) rayas.push(raya(G, [[i * 0.26, 0.17 - Math.abs(i) * 0.015], [i * 0.3, -0.02], [i * 0.42, -0.1]], { stroke: oscurecer(c, 0.5), sw: 1.6, op: 0.85, cap: 'round' }));
     return { atras: [], frente: [S(casquete(G, { vol: 0.07, frente: 0.15, lat: 0.4 }), c), ...rayas] };
   },
   'monos-laterales': (G, c) => ({
@@ -3479,42 +3627,16 @@ const PEINADOS = {
   ondas: (G, c) => {
     const o = [];
     // Ondas solo sobre el pelo: en los lados (fuera de la cara) y arriba.
-    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) o.push(S(suavizar([G.P(s * 1.02, 0.34 + i * 0.17), G.P(s * 1.15, 0.42 + i * 0.17), G.P(s * 1.04, 0.5 + i * 0.17)], false), 'none', { stroke: oscurecer(c, 0.35), sw: 1.5, op: 0.8, cap: 'round' }));
-    o.push(S(suavizar([G.P(-0.7, 0.03), G.P(-0.4, 0.1), G.P(-0.1, 0.05)], false), 'none', { stroke: oscurecer(c, 0.35), sw: 1.4, op: 0.7, cap: 'round' }));
-    o.push(S(suavizar([G.P(0.1, 0.05), G.P(0.4, 0.1), G.P(0.7, 0.03)], false), 'none', { stroke: oscurecer(c, 0.35), sw: 1.4, op: 0.7, cap: 'round' }));
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) o.push(raya(G, [[s * 1.02, 0.34 + i * 0.17], [s * 1.15, 0.42 + i * 0.17], [s * 1.04, 0.5 + i * 0.17]], { stroke: oscurecer(c, 0.35), sw: 1.5, op: 0.8, cap: 'round' }));
+    o.push(raya(G, [[-0.7, 0.03], [-0.4, 0.1], [-0.1, 0.05]], { stroke: oscurecer(c, 0.35), sw: 1.4, op: 0.7, cap: 'round' }));
+    o.push(raya(G, [[0.1, 0.05], [0.4, 0.1], [0.7, 0.03]], { stroke: oscurecer(c, 0.35), sw: 1.4, op: 0.7, cap: 'round' }));
     return { atras: [S(G.E([[0, -0.05], [0.95, 0.0], [1.14, 0.4], [1.16, 0.85], [0.8, 0.95], [0, 0.95]]), c)], frente: [S(casquete(G, { vol: 0.08, frente: 0.17, lat: 0.5, ancho: 0.04 }), c), ...o] };
   },
 };
 
 const PEINADOS_ID = Object.keys(PEINADOS);
 
-Object.assign(__e, { PEINADOS, PEINADOS_ID, S, casquete });
-return __e;
-})();
-
-__m['src/figura/cabeza/barbas'] = (() => {
-const __e = {};
-// Barbas y bigotes: funciones (geometría de la cabeza, color) → formas.
-
-const { oscurecer } = __m['src/nucleo/color'];
-const { suavizar } = __m['src/nucleo/trazos'];
-const { S } = __m['src/figura/cabeza/peinados'];
-
-const BARBAS = {
-  ninguna: () => [],
-  bigote: (G, c) => [S(suavizar([G.P(-0.42, 0.74), G.P(-0.15, 0.7), G.P(0, 0.72), G.P(0.15, 0.7), G.P(0.42, 0.74), G.P(0.2, 0.775), G.P(0, 0.755), G.P(-0.2, 0.775)]), c)],
-  perilla: (G, c) => [S(G.E([[0, 0.83], [0.2, 0.84], [0.28, 0.93], [0.15, 1.04], [0, 1.08]]), c)],
-  candado: (G, c) => [S(suavizar([G.P(-0.4, 0.74), G.P(0, 0.71), G.P(0.4, 0.74), G.P(0.3, 0.8), G.P(0, 0.77), G.P(-0.3, 0.8)]), c), S(G.E([[0, 0.83], [0.2, 0.84], [0.28, 0.93], [0.15, 1.04], [0, 1.08]]), c)],
-  patillas: (G, c) => [1, -1].map((s) => S(suavizar([G.P(s * 0.97, 0.25), G.P(s * 0.9, 0.5), G.P(s * 0.8, 0.7), G.P(s * 0.7, 0.68), G.P(s * 0.86, 0.45), G.P(s * 0.88, 0.25)]), c)),
-  'barba-corta': (G, c) => [S(G.E([[0, 0.7], [0.55, 0.66], [0.9, 0.52], [0.97, 0.55], [0.9, 0.7], [0.72, 0.86], [0.42, 1.0], [0, 1.03]]).replace(/^/, ''), c),
-    S(suavizar([G.P(-0.35, 0.745), G.P(0, 0.72), G.P(0.35, 0.745)], false), 'none', { stroke: oscurecer(c, 0.2), sw: 1.5, op: 0.5, cap: 'round' })],
-  'barba-larga': (G, c) => [S(G.E([[0, 0.66], [0.5, 0.62], [0.92, 0.5], [1.0, 0.6], [0.95, 0.85], [0.8, 1.2], [0.5, 1.65], [0, 1.9]]), c)],
-  'barba-completa': (G, c) => [S(G.E([[0, 0.68], [0.55, 0.64], [0.92, 0.5], [1.0, 0.6], [0.94, 0.85], [0.7, 1.12], [0.35, 1.3], [0, 1.35]]), c)],
-};
-
-const BARBAS_ID = Object.keys(BARBAS);
-
-Object.assign(__e, { BARBAS, BARBAS_ID });
+Object.assign(__e, { PEINADOS, PEINADOS_ID });
 return __e;
 })();
 
@@ -3523,40 +3645,40 @@ const __e = {};
 // Tocados.
 const { oscurecer } = __m['src/nucleo/color'];
 const { suavizar } = __m['src/nucleo/trazos'];
-const { S, casquete } = __m['src/figura/cabeza/peinados'];
+const { S, casquete, raya, soloFrente } = __m['src/figura/cabeza/formas'];
 
 const ala = (G, rx, y, ry = 0.08) => G.C(0, y, rx, ry);
 
 const TOCADOS = {
   ninguno: () => ({ atras: [], frente: [] }),
-  'sombrero-ala-ancha': (G, k) => ({ atras: [], frente: [
+  'sombrero-ala-ancha': soloFrente((G, k) => [
     S(ala(G, 1.9, 0.14, 0.13), k.principal), S(G.E([[0, -0.46], [0.7, -0.44], [0.95, 0.04], [0.97, 0.14], [0, 0.17]]), k.principal),
-    S(G.E([[0, 0.05], [0.96, 0.03], [0.98, 0.14], [0, 0.16]]), k.secundario) ] }),
-  'sombrero-copa': (G, k) => ({ atras: [], frente: [
+    S(G.E([[0, 0.05], [0.96, 0.03], [0.98, 0.14], [0, 0.16]]), k.secundario) ]),
+  'sombrero-copa': soloFrente((G, k) => [
     S(ala(G, 1.35, 0.1, 0.07), k.principal), S(G.E([[0, -0.85], [0.78, -0.85], [0.84, 0.1], [0, 0.12]]), k.principal),
-    S(G.E([[0, -0.06], [0.84, -0.04], [0.86, 0.08], [0, 0.1]]), k.secundario) ] }),
-  bombin: (G, k) => ({ atras: [], frente: [
+    S(G.E([[0, -0.06], [0.84, -0.04], [0.86, 0.08], [0, 0.1]]), k.secundario) ]),
+  bombin: soloFrente((G, k) => [
     S(ala(G, 1.25, 0.1, 0.08), k.principal), S(G.E([[0, -0.46], [0.7, -0.4], [0.9, -0.1], [0.92, 0.09], [0, 0.11]]), k.principal),
-    S(G.E([[0, 0.0], [0.91, 0.0], [0.92, 0.09], [0, 0.11]]), k.secundario) ] }),
-  boina: (G, k) => ({ atras: [], frente: [
+    S(G.E([[0, 0.0], [0.91, 0.0], [0.92, 0.09], [0, 0.11]]), k.secundario) ]),
+  boina: soloFrente((G, k) => [
     S(G.E([[0, -0.3], [0.8, -0.28], [1.3, -0.05], [1.2, 0.17], [0.7, 0.17], [0, 0.15]]), k.principal),
-    S(G.C(0, -0.3, 0.08, 0.03), k.secundario)] }),
-  'gorra-plana': (G, k) => ({ atras: [], frente: [
+    S(G.C(0, -0.3, 0.08, 0.03), k.secundario)]),
+  'gorra-plana': soloFrente((G, k) => [
     S(G.E([[0, -0.2], [0.8, -0.2], [1.25, 0.0], [1.2, 0.18], [0, 0.14]]), k.principal),
-    S(G.E([[0, 0.1], [0.9, 0.12], [0.95, 0.2], [0, 0.18]]), k.secundario)] }),
+    S(G.E([[0, 0.1], [0.9, 0.12], [0.95, 0.2], [0, 0.18]]), k.secundario)]),
   turbante: (G, k) => {
     const caps = [];
     for (let i = 0; i < 5; i++) caps.push(S(suavizar([G.P(-1.15 + i * 0.02, 0.28 - i * 0.12), G.P(-0.5, 0.08 - i * 0.13), G.P(0.5, 0.08 - i * 0.13), G.P(1.15 - i * 0.02, 0.28 - i * 0.12), G.P(0.5, 0.22 - i * 0.12), G.P(-0.5, 0.22 - i * 0.12)]), i % 2 ? k.secundario : k.principal, { stroke: oscurecer(k.principal, 0.3), sw: 1 }));
     return { atras: [], frente: [S(G.E([[0, -0.6], [0.9, -0.5], [1.3, -0.1], [1.25, 0.3], [0, 0.3]]), k.principal), ...caps.reverse()] };
   },
-  fez: (G, k) => ({ atras: [], frente: [S(G.E([[0, -0.5], [0.62, -0.48], [0.78, 0.15], [0, 0.17]]), k.principal), S(suavizar([G.P(0, -0.5), G.P(0.3, -0.35), G.P(0.5, 0.0)], false), 'none', { stroke: k.detalle, sw: 3, cap: 'round' })] }),
-  kufi: (G, k) => ({ atras: [], frente: [S(G.E([[0, -0.15], [0.7, -0.1], [1.0, 0.1], [0.96, 0.2], [0, 0.17]]), k.principal)] }),
-  'gorro-lana': (G, k) => ({ atras: [], frente: [
+  fez: soloFrente((G, k) => [S(G.E([[0, -0.5], [0.62, -0.48], [0.78, 0.15], [0, 0.17]]), k.principal), raya(G, [[0, -0.5], [0.3, -0.35], [0.5, 0.0]], { stroke: k.detalle, sw: 3, cap: 'round' })]),
+  kufi: soloFrente((G, k) => [S(G.E([[0, -0.15], [0.7, -0.1], [1.0, 0.1], [0.96, 0.2], [0, 0.17]]), k.principal)]),
+  'gorro-lana': soloFrente((G, k) => [
     S(G.E([[0, -0.45], [0.5, -0.4], [1.0, -0.05], [1.1, 0.22], [0, 0.22]]), k.principal),
     ...[1, -1].map((s) => S(suavizar([G.P(s * 1.0, 0.25), G.P(s * 1.1, 0.55), G.P(s * 1.0, 0.95), G.P(s * 0.88, 0.58)]), k.principal)),
     S(G.E([[0, 0.1], [1.06, 0.1], [1.1, 0.24], [0, 0.26]]), k.secundario),
-    S(G.C(0, -0.48, 0.08, 0.06), k.detalle)] }),
-  'gorro-frigio': (G, k) => ({ atras: [], frente: [S(suavizar([G.P(-1.05, 0.25), G.P(-0.9, -0.15), G.P(-0.2, -0.45), G.P(0.5, -0.6), G.P(0.7, -0.45), G.P(0.35, -0.3), G.P(0.95, -0.1), G.P(1.05, 0.25), G.P(0, 0.2)]), k.principal)] }),
+    S(G.C(0, -0.48, 0.08, 0.06), k.detalle)]),
+  'gorro-frigio': soloFrente((G, k) => [S(suavizar([G.P(-1.05, 0.25), G.P(-0.9, -0.15), G.P(-0.2, -0.45), G.P(0.5, -0.6), G.P(0.7, -0.45), G.P(0.35, -0.3), G.P(0.95, -0.1), G.P(1.05, 0.25), G.P(0, 0.2)]), k.principal)]),
   capucha: (G, k) => ({
     atras: [S(G.E([[0, -0.4], [0.9, -0.3], [1.5, 0.3], [1.55, 1.1], [1.7, 1.6], [0, 1.7]]), k.principal)],
     frente: [S(suavizar([G.P(-1.55, 1.3), G.P(-1.4, 0.2), G.P(-0.9, -0.3), G.P(0, -0.42), G.P(0.9, -0.3), G.P(1.4, 0.2), G.P(1.55, 1.3), G.P(1.2, 0.6), G.P(1.1, 0.2), G.P(0.6, 0.0), G.P(0, -0.02), G.P(-0.6, 0.0), G.P(-1.1, 0.2), G.P(-1.2, 0.6)]), k.principal)],
@@ -3564,18 +3686,18 @@ const TOCADOS = {
   velo: (G, k) => ({
     atras: [S(G.E([[0, -0.2], [0.9, -0.1], [1.4, 0.4], [1.6, 1.6], [1.8, 2.6], [0, 2.7]]), k.principal, { op: 0.96 })],
     frente: [S(suavizar([G.P(-1.2, 0.5), G.P(-1.05, 0.0), G.P(-0.5, -0.17), G.P(0, -0.2), G.P(0.5, -0.17), G.P(1.05, 0.0), G.P(1.2, 0.5), G.P(1.0, 0.25), G.P(0.6, 0.12), G.P(0, 0.1), G.P(-0.6, 0.12), G.P(-1.0, 0.25)]), k.principal),
-      S(suavizar([G.P(-1.4, 2.5), G.P(-1.1, 1.0), G.P(-1.05, 0.6)], false), 'none', { stroke: k.secundario, sw: 2, op: 0.6 })],
+      raya(G, [[-1.4, 2.5], [-1.1, 1.0], [-1.05, 0.6]], { stroke: k.secundario, sw: 2, op: 0.6 })],
   }),
-  panuelo: (G, k) => ({ atras: [], frente: [
+  panuelo: soloFrente((G, k) => [
     S(G.E([[0, -0.15], [0.9, -0.08], [1.15, 0.3], [1.1, 0.6], [0.95, 0.5], [0.8, 0.25], [0.45, 0.14], [0, 0.12]]), k.principal),
-    S(suavizar([G.P(-1.0, 0.18), G.P(-0.4, 0.04), G.P(0.4, 0.04), G.P(1.0, 0.18)], false), 'none', { stroke: k.secundario, sw: 3, op: 0.6 })] }),
+    raya(G, [[-1.0, 0.18], [-0.4, 0.04], [0.4, 0.04], [1.0, 0.18]], { stroke: k.secundario, sw: 3, op: 0.6 })]),
   corona: (G, k) => {
     const pts = [];
     for (let i = 0; i < 5; i++) { const x = -0.8 + i * 0.4; pts.push(G.P(x, -0.3), G.P(x + 0.2, -0.05)); }
     return { atras: [], frente: [S(suavizar([G.P(-0.9, 0.12), ...pts, G.P(0.9, 0.12), G.P(0.9, 0.12), G.P(0.6, 0.15), G.P(0, 0.16), G.P(-0.6, 0.15)].map((p, i, a) => (i > 0 && i < a.length - 4 ? [p[0], p[1], true] : p))), k.principal, { stroke: oscurecer(k.principal, 0.35), sw: 1 }),
       S(G.C(0, -0.02, 0.07, 0.05), k.detalle)] };
   },
-  diadema: (G, k) => ({ atras: [], frente: [S(suavizar([G.P(-1.0, 0.24), G.P(-0.5, 0.1), G.P(0, 0.07), G.P(0.5, 0.1), G.P(1.0, 0.24)], false), 'none', { stroke: k.principal, sw: G.headH * 0.06, cap: 'round' }), S(G.C(0, 0.07, 0.07, 0.04), k.detalle)] }),
+  diadema: soloFrente((G, k) => [raya(G, [[-1.0, 0.24], [-0.5, 0.1], [0, 0.07], [0.5, 0.1], [1.0, 0.24]], { stroke: k.principal, sw: G.headH * 0.06, cap: 'round' }), S(G.C(0, 0.07, 0.07, 0.04), k.detalle)]),
   'tocado-plumas': (G, k) => {
     const f = [];
     for (let i = 0; i < 13; i++) {
@@ -3592,68 +3714,69 @@ const TOCADOS = {
     frente: [S(G.E([[0, -0.22], [0.6, -0.2], [1.0, 0.0], [1.12, 0.4], [1.05, 0.7], [0.95, 0.55], [0.85, 0.2], [0, 0.18]]), k.principal),
       S(G.E([[0, 0.1], [0.95, 0.1], [0.97, 0.18], [0, 0.2]]), k.detalle)],
   }),
-  'casco-nasal': (G, k) => ({ atras: [], frente: [
+  'casco-nasal': soloFrente((G, k) => [
     S(G.E([[0, -0.3], [0.6, -0.26], [1.0, 0.0], [1.06, 0.3], [0.98, 0.4], [0.82, 0.22], [0, 0.2]]), k.principal),
-    S(G.E([[0, 0.12], [0.06, 0.12], [0.1, 0.6], [0, 0.66]]), k.principal)] }),
-  'sombrero-conico': (G, k) => ({ atras: [], frente: [
+    S(G.E([[0, 0.12], [0.06, 0.12], [0.1, 0.6], [0, 0.66]]), k.principal)]),
+  'sombrero-conico': soloFrente((G, k) => [
     S(suavizar([G.P(-1.9, 0.25), G.P(-0.5, -0.1), G.P(0, -0.85), G.P(0.5, -0.1), G.P(1.9, 0.25), G.P(0, 0.1)]), k.principal, { stroke: oscurecer(k.principal, 0.3), sw: 1 }),
-    S(suavizar([G.P(-0.7, 0.03), G.P(0, 0.12), G.P(0.7, 0.03)], false), 'none', { stroke: k.secundario, sw: 2 })] }),
-  tricornio: (G, k) => ({ atras: [], frente: [
+    raya(G, [[-0.7, 0.03], [0, 0.12], [0.7, 0.03]], { stroke: k.secundario, sw: 2 })]),
+  tricornio: soloFrente((G, k) => [
     S(suavizar([G.P(-1.8, 0.05), G.P(-0.9, -0.35), G.P(0, -0.1), G.P(0.9, -0.35), G.P(1.8, 0.05), G.P(1.0, 0.15), G.P(0, 0.16), G.P(-1.0, 0.15)].map((p, i) => (i === 0 || i === 4 || i === 2 ? [p[0], p[1], true] : p))), k.principal),
-    S(suavizar([G.P(-1.7, 0.06), G.P(-0.9, -0.34), G.P(0, -0.09), G.P(0.9, -0.34), G.P(1.7, 0.06)], false), 'none', { stroke: k.detalle, sw: 2 })] }),
-  bicornio: (G, k) => ({ atras: [], frente: [
+    raya(G, [[-1.7, 0.06], [-0.9, -0.34], [0, -0.09], [0.9, -0.34], [1.7, 0.06]], { stroke: k.detalle, sw: 2 })]),
+  bicornio: soloFrente((G, k) => [
     S(suavizar([[...G.P(-2.0, 0.0), true], G.P(-1.0, -0.6), G.P(0, -0.7), G.P(1.0, -0.6), [...G.P(2.0, 0.0), true], G.P(1.0, 0.1), G.P(0, 0.14), G.P(-1.0, 0.1)]), k.principal),
-    S(suavizar([G.P(-1.85, 0.0), G.P(-1.0, -0.55), G.P(0, -0.64), G.P(1.0, -0.55), G.P(1.85, 0.0)], false), 'none', { stroke: k.detalle, sw: 2.5 })] }),
-  chupalla: (G, k) => ({ atras: [], frente: [
+    raya(G, [[-1.85, 0.0], [-1.0, -0.55], [0, -0.64], [1.0, -0.55], [1.85, 0.0]], { stroke: k.detalle, sw: 2.5 })]),
+  chupalla: soloFrente((G, k) => [
     S(ala(G, 1.8, 0.14, 0.12), k.principal, { stroke: oscurecer(k.principal, 0.25), sw: 1 }),
     S(G.E([[0, -0.38], [0.68, -0.36], [0.82, 0.04], [0.85, 0.14], [0, 0.17]]), k.principal),
-    S(G.E([[0, 0.02], [0.84, 0.03], [0.86, 0.13], [0, 0.16]]), k.secundario)] }),
-  'sombrero-bombin-andino': (G, k) => ({ atras: [], frente: [
+    S(G.E([[0, 0.02], [0.84, 0.03], [0.86, 0.13], [0, 0.16]]), k.secundario)]),
+  'sombrero-bombin-andino': soloFrente((G, k) => [
     S(suavizar([G.P(-0.82, 0.1), G.P(-0.78, -0.2), G.P(0, -0.34), G.P(0.78, -0.2), G.P(0.82, 0.1), G.P(0, 0.14)]), k.principal),
-    S(G.E([[0, 0.02], [0.82, 0.02], [0.82, 0.1], [0, 0.14]]), k.secundario)] }),
-  birrete: (G, k) => ({ atras: [], frente: [
+    S(G.E([[0, 0.02], [0.82, 0.02], [0.82, 0.1], [0, 0.14]]), k.secundario)]),
+  birrete: soloFrente((G, k) => [
     S(G.E([[0, -0.15], [0.86, -0.1], [0.98, 0.15], [0, 0.18]]), k.principal),
-    S(G.C(0, -0.17, 0.07, 0.05), k.detalle)] }),
-  kokoshnik: (G, k) => ({ atras: [], frente: [
+    S(G.C(0, -0.17, 0.07, 0.05), k.detalle)]),
+  kokoshnik: soloFrente((G, k) => [
     S(suavizar([G.P(-1.0, 0.25), G.P(-0.8, -0.1), G.P(-0.35, -0.38), G.P(0, -0.42), G.P(0.35, -0.38), G.P(0.8, -0.1), G.P(1.0, 0.25), G.P(0.5, 0.2), G.P(0, 0.18), G.P(-0.5, 0.2)]), k.principal, { stroke: k.detalle, sw: 2 }),
-    ...[-0.5, 0, 0.5].map((x) => S(G.C(x, x ? -0.12 : -0.2, 0.07, 0.05), k.detalle))] }),
+    ...[-0.5, 0, 0.5].map((x) => S(G.C(x, x ? -0.12 : -0.2, 0.07, 0.05), k.detalle))]),
   nemes: (G, k) => ({
     atras: [S(G.E([[0, -0.1], [0.95, 0.0], [1.1, 0.6], [1.0, 1.5], [0.72, 1.5], [0, 1.45]]), k.principal)],
     frente: [S(casquete(G, { vol: 0.1, frente: 0.14, lat: 0.5, ancho: 0.1 }), k.principal),
-      ...[0.15, 0.05, -0.05].map((o, i) => S(suavizar([G.P(-1.05, 0.05 + i * 0.1), G.P(0, -0.1 + i * 0.1 + o * 0), G.P(1.05, 0.05 + i * 0.1)], false), 'none', { stroke: k.secundario, sw: 3, op: 0.9 }))],
+      ...[0, 1, 2].map((i) => raya(G, [[-1.05, 0.05 + i * 0.1], [0, -0.1 + i * 0.1], [1.05, 0.05 + i * 0.1]], { stroke: k.secundario, sw: 3, op: 0.9 }))],
   }),
-  trarilonko: (G, k) => ({ atras: [], frente: [
-    S(suavizar([G.P(-1.02, 0.28), G.P(-0.5, 0.08), G.P(0, 0.05), G.P(0.5, 0.08), G.P(1.02, 0.28)], false), 'none', { stroke: k.principal, sw: G.headH * 0.08, cap: 'round' }),
-    ...[-0.8, -0.4, 0, 0.4, 0.8].map((x) => S(G.C(x, 0.15 + Math.abs(x) * 0.12, 0.07, 0.07), k.secundario, { stroke: oscurecer(k.secundario, 0.3), sw: 0.8 }))] }),
-  ushanka: (G, k) => ({ atras: [], frente: [
-    S(G.E([[0, -0.4], [0.7, -0.35], [1.2, 0.0], [1.28, 0.3], [1.1, 0.55], [1.0, 0.1], [0.9, 0.2], [0, 0.2]]), k.principal),
-    S(G.E([[0, -0.4], [0.7, -0.35], [1.2, 0.0], [1.28, 0.3], [1.1, 0.55], [1.0, 0.1], [0.9, 0.2], [0, 0.2]]), k.secundario, { op: 0.55 })] }),
+  trarilonko: soloFrente((G, k) => [
+    raya(G, [[-1.02, 0.28], [-0.5, 0.08], [0, 0.05], [0.5, 0.08], [1.02, 0.28]], { stroke: k.principal, sw: G.headH * 0.08, cap: 'round' }),
+    ...[-0.8, -0.4, 0, 0.4, 0.8].map((x) => S(G.C(x, 0.15 + Math.abs(x) * 0.12, 0.07, 0.07), k.secundario, { stroke: oscurecer(k.secundario, 0.3), sw: 0.8 }))]),
+  ushanka: (G, k) => {
+    const gorro = G.E([[0, -0.4], [0.7, -0.35], [1.2, 0.0], [1.28, 0.3], [1.1, 0.55], [1.0, 0.1], [0.9, 0.2], [0, 0.2]]);
+    return { atras: [], frente: [S(gorro, k.principal), S(gorro, k.secundario, { op: 0.55 })] };
+  },
   kufiya: (G, k) => ({
     atras: [S(G.E([[0, -0.3], [0.95, -0.2], [1.35, 0.5], [1.42, 1.35], [0, 1.45]]), k.principal)],
     frente: [S(G.E([[0, -0.34], [0.9, -0.26], [1.25, 0.1], [1.12, 0.32], [0.85, 0.2], [0, 0.2]]), k.principal),
-      S(suavizar([G.P(-1.12, 0.22), G.P(-0.5, 0.06), G.P(0.5, 0.06), G.P(1.12, 0.22)], false), 'none', { stroke: k.detalle, sw: G.headH * 0.06, cap: 'round' }),
-      S(suavizar([G.P(-1.2, 0.5), G.P(-1.3, 1.2)], false), 'none', { stroke: k.secundario, sw: 2, op: 0.8 })],
+      raya(G, [[-1.12, 0.22], [-0.5, 0.06], [0.5, 0.06], [1.12, 0.22]], { stroke: k.detalle, sw: G.headH * 0.06, cap: 'round' }),
+      raya(G, [[-1.2, 0.5], [-1.3, 1.2]], { stroke: k.secundario, sw: 2, op: 0.8 })],
   }),
-  'gorro-mongol': (G, k) => ({ atras: [], frente: [
+  'gorro-mongol': soloFrente((G, k) => [
     S(G.E([[0, -0.52], [0.6, -0.46], [0.96, -0.04], [0, 0.04]]), k.principal),
     S(G.E([[0, -0.05], [1.2, 0.0], [1.38, 0.26], [0.95, 0.22], [0, 0.18]]), k.secundario),
-    S(G.C(0, -0.55, 0.08, 0.06), k.detalle)] }),
-  kalpak: (G, k) => ({ atras: [], frente: [
+    S(G.C(0, -0.55, 0.08, 0.06), k.detalle)]),
+  kalpak: soloFrente((G, k) => [
     S(G.E([[0, -0.82], [0.8, -0.8], [0.9, 0.1], [0, 0.14]]), k.principal),
     S(G.E([[0, -0.84], [0.82, -0.82], [0.8, -0.6], [0, -0.58]]), k.secundario),
-    S(G.E([[0, 0.0], [0.92, 0.0], [0.93, 0.13], [0, 0.15]]), k.secundario, { op: 0.8 })] }),
+    S(G.E([[0, 0.0], [0.92, 0.0], [0.93, 0.13], [0, 0.15]]), k.secundario, { op: 0.8 })]),
   'corona-flores': (G, k) => {
     const f = [];
     for (let i = 0; i < 9; i++) {
       const a = Math.PI * (0.05 + (i / 8) * 0.9), x = -Math.cos(a) * 1.0, y = 0.2 - Math.sin(a) * 0.3;
       f.push(S(G.C(x, y, 0.13, 0.1), i % 2 ? k.secundario : k.detalle, { stroke: oscurecer(k.principal, 0.2), sw: 0.8 }));
     }
-    return { atras: [], frente: [S(suavizar([G.P(-1.02, 0.28), G.P(-0.6, -0.02), G.P(0, -0.12), G.P(0.6, -0.02), G.P(1.02, 0.28)], false), 'none', { stroke: k.principal, sw: 4, cap: 'round' }), ...f] };
+    return { atras: [], frente: [raya(G, [[-1.02, 0.28], [-0.6, -0.02], [0, -0.12], [0.6, -0.02], [1.02, 0.28]], { stroke: k.principal, sw: 4, cap: 'round' }), ...f] };
   },
-  gele: (G, k) => ({ atras: [], frente: [
+  gele: soloFrente((G, k) => [
     S(G.E([[0, -0.85], [0.9, -0.78], [1.55, -0.3], [1.6, 0.15], [1.1, 0.24], [0, 0.22]]), k.principal),
-    S(suavizar([G.P(-1.2, 0.0), G.P(-0.3, -0.5), G.P(0.5, -0.65), G.P(1.2, -0.2)], false), 'none', { stroke: oscurecer(k.principal, 0.3), sw: 1.6, op: 0.7 }),
-    S(suavizar([G.P(-1.3, 0.1), G.P(-0.2, -0.3), G.P(0.9, -0.4)], false), 'none', { stroke: oscurecer(k.principal, 0.3), sw: 1.6, op: 0.7 })] }),
+    raya(G, [[-1.2, 0.0], [-0.3, -0.5], [0.5, -0.65], [1.2, -0.2]], { stroke: oscurecer(k.principal, 0.3), sw: 1.6, op: 0.7 }),
+    raya(G, [[-1.3, 0.1], [-0.2, -0.3], [0.9, -0.4]], { stroke: oscurecer(k.principal, 0.3), sw: 1.6, op: 0.7 })]),
   resplandor: (G, k) => {
     const pts = [];
     const n = 26;
@@ -3664,42 +3787,42 @@ const TOCADOS = {
     pts.push(G.P(1.45, 0.9), G.P(-1.45, 0.9));
     return { atras: [S(suavizar(pts, true, 0.6), k.principal, { stroke: oscurecer(k.principal, 0.25), sw: 1 })], frente: [] };
   },
-  fedora: (G, k) => ({ atras: [], frente: [
+  fedora: soloFrente((G, k) => [
     S(ala(G, 1.35, 0.1, 0.075), k.principal), S(G.E([[0, -0.52], [0.72, -0.48], [0.86, 0.0], [0.9, 0.09], [0, 0.11]]), k.principal),
-    S(suavizar([G.P(-0.2, -0.5), G.P(0, -0.42), G.P(0.2, -0.5)], false), 'none', { stroke: oscurecer(k.principal, 0.4), sw: 2 }),
-    S(G.E([[0, 0.0], [0.89, 0.0], [0.9, 0.09], [0, 0.11]]), k.secundario)] }),
-  cloche: (G, k) => ({ atras: [], frente: [
+    raya(G, [[-0.2, -0.5], [0, -0.42], [0.2, -0.5]], { stroke: oscurecer(k.principal, 0.4), sw: 2 }),
+    S(G.E([[0, 0.0], [0.89, 0.0], [0.9, 0.09], [0, 0.11]]), k.secundario)]),
+  cloche: soloFrente((G, k) => [
     S(G.E([[0, -0.42], [0.7, -0.36], [1.1, 0.05], [1.12, 0.3], [0.75, 0.38], [0, 0.34]]), k.principal),
-    S(suavizar([G.P(-1.05, 0.22), G.P(0, 0.3), G.P(1.05, 0.22)], false), 'none', { stroke: k.secundario, sw: 4, cap: 'round' })] }),
-  'gorra-visera': (G, k) => ({ atras: [], frente: [
+    raya(G, [[-1.05, 0.22], [0, 0.3], [1.05, 0.22]], { stroke: k.secundario, sw: 4, cap: 'round' })]),
+  'gorra-visera': soloFrente((G, k) => [
     S(G.E([[0, -0.3], [0.8, -0.28], [1.12, 0.0], [1.08, 0.17], [0, 0.14]]), k.principal),
     S(G.E([[0, 0.1], [0.95, 0.1], [1.0, 0.3], [0, 0.34]]), k.secundario),
-    S(G.C(0, -0.3, 0.07, 0.04), k.detalle)] }),
-  'casco-obra': (G, k) => ({ atras: [], frente: [
+    S(G.C(0, -0.3, 0.07, 0.04), k.detalle)]),
+  'casco-obra': soloFrente((G, k) => [
     S(G.E([[0, -0.38], [0.7, -0.33], [1.05, 0.0], [1.1, 0.14], [0, 0.14]]), k.principal),
     S(G.E([[0, 0.06], [1.3, 0.1], [1.32, 0.2], [0, 0.2]]), k.principal),
-    S(suavizar([G.P(0, -0.38), G.P(0.02, 0.1)], false), 'none', { stroke: oscurecer(k.principal, 0.35), sw: 2 })] }),
-  kepi: (G, k) => ({ atras: [], frente: [
+    raya(G, [[0, -0.38], [0.02, 0.1]], { stroke: oscurecer(k.principal, 0.35), sw: 2 })]),
+  kepi: soloFrente((G, k) => [
     S(G.E([[0, -0.5], [0.75, -0.46], [0.95, 0.1], [0, 0.12]]), k.principal),
     S(G.E([[0, 0.05], [0.95, 0.05], [1.0, 0.2], [0, 0.22]]), k.secundario),
     S(G.E([[0, 0.14], [0.95, 0.16], [1.05, 0.32], [0, 0.3]]), k.detalle),
-    S(G.C(0, -0.1, 0.07, 0.05), k.detalle)] }),
-  canotier: (G, k) => ({ atras: [], frente: [
+    S(G.C(0, -0.1, 0.07, 0.05), k.detalle)]),
+  canotier: soloFrente((G, k) => [
     S(ala(G, 1.25, 0.1, 0.07), k.principal),
     S(G.E([[0, -0.34], [0.78, -0.33], [0.82, 0.04], [0.85, 0.1], [0, 0.12]]), k.principal),
-    S(G.E([[0, 0.0], [0.84, 0.0], [0.85, 0.09], [0, 0.11]]), k.secundario)] }),
-  pamela: (G, k) => ({ atras: [], frente: [
+    S(G.E([[0, 0.0], [0.84, 0.0], [0.85, 0.09], [0, 0.11]]), k.secundario)]),
+  pamela: soloFrente((G, k) => [
     S(G.E([[0, -0.1], [1.0, -0.06], [2.1, 0.12], [2.2, 0.26], [1.2, 0.2], [0, 0.17]]), k.principal),
     S(G.E([[0, -0.4], [0.62, -0.36], [0.8, 0.0], [0.82, 0.14], [0, 0.15]]), k.principal),
-    S(G.E([[0, 0.03], [0.8, 0.04], [0.82, 0.14], [0, 0.15]]), k.secundario)] }),
-  bucket: (G, k) => ({ atras: [], frente: [
+    S(G.E([[0, 0.03], [0.8, 0.04], [0.82, 0.14], [0, 0.15]]), k.secundario)]),
+  bucket: soloFrente((G, k) => [
     S(G.E([[0, -0.46], [0.74, -0.42], [0.92, 0.04], [1.0, 0.12], [0, 0.14]]), k.principal),
     S(G.E([[0, 0.06], [1.15, 0.1], [1.45, 0.24], [0, 0.22]]), k.principal),
-    S(suavizar([G.P(-0.95, 0.04), G.P(0, 0.1), G.P(0.95, 0.04)], false), 'none', { stroke: oscurecer(k.principal, 0.25), sw: 1.4, op: 0.7 })] }),
-  beanie: (G, k) => ({ atras: [], frente: [
+    raya(G, [[-0.95, 0.04], [0, 0.1], [0.95, 0.04]], { stroke: oscurecer(k.principal, 0.25), sw: 1.4, op: 0.7 })]),
+  beanie: soloFrente((G, k) => [
     S(G.E([[0, -0.46], [0.6, -0.4], [1.04, -0.02], [1.08, 0.2], [0, 0.22]]), k.principal),
     S(G.E([[0, 0.08], [1.08, 0.1], [1.1, 0.24], [0, 0.26]]), k.secundario),
-    S(G.C(0, -0.5, 0.1, 0.07), k.detalle)] }),
+    S(G.C(0, -0.5, 0.1, 0.07), k.detalle)]),
 };
 
 const TOCADOS_ID = Object.keys(TOCADOS);
@@ -3716,7 +3839,7 @@ const __e = {};
 const { suavizar, espejo } = __m['src/nucleo/trazos'];
 const { oscurecer, aclarar, mezclar } = __m['src/nucleo/color'];
 const { limitar, lerp } = __m['src/nucleo/numeros'];
-const { S } = __m['src/figura/cabeza/peinados'];
+const { S, raya } = __m['src/figura/cabeza/formas'];
 
 
 
@@ -3766,10 +3889,10 @@ function rasgosRostro(G, piel) {
   const f = [];
   for (const s of [-1, 1]) {
     f.push(S(G.C(s * 0.42, 0.43, 0.15, 0.028), osc, { op: 0.8 }));
-    f.push(S(suavizar([G.P(s * 0.62, 0.36), G.P(s * 0.4, 0.34), G.P(s * 0.2, 0.355)], false), 'none', { stroke: oscurecer(piel, 0.5), sw: 1.6, op: 0.55, cap: 'round' }));
+    f.push(raya(G, [[s * 0.62, 0.36], [s * 0.4, 0.34], [s * 0.2, 0.355]], { stroke: oscurecer(piel, 0.5), sw: 1.6, op: 0.55, cap: 'round' }));
   }
-  f.push(S(suavizar([G.P(-0.06, 0.45), G.P(-0.1, 0.62), G.P(0, 0.67), G.P(0.1, 0.62), G.P(0.06, 0.45)], false), 'none', { stroke: suave, sw: 1.6, op: 0.7, cap: 'round' }));
-  f.push(S(suavizar([G.P(-0.2, 0.79), G.P(0, 0.815), G.P(0.2, 0.79)], false), 'none', { stroke: oscurecer(piel, 0.45), sw: 1.8, op: 0.75, cap: 'round' }));
+  f.push(raya(G, [[-0.06, 0.45], [-0.1, 0.62], [0, 0.67], [0.1, 0.62], [0.06, 0.45]], { stroke: suave, sw: 1.6, op: 0.7, cap: 'round' }));
+  f.push(raya(G, [[-0.2, 0.79], [0, 0.815], [0.2, 0.79]], { stroke: oscurecer(piel, 0.45), sw: 1.8, op: 0.75, cap: 'round' }));
   return f;
 }
 
@@ -3781,6 +3904,7 @@ function rasgosRostro(G, piel) {
  */
 const brilloCabello = (c) => aclarar(c, 0.18);
 
+/** @deprecated Sin uso desde aquí (revisado en 2026-12): se importan de nucleo/color.js y nucleo/numeros.js. */
 
 
 Object.assign(__e, { MANDIBULAS_ID, brilloCabello, geometriaCabeza, lerp, mezclar, rasgosRostro, trazoCabeza, trazoOrejas });
@@ -3838,6 +3962,8 @@ const __e = {};
 // Formas básicas que comparten las plantillas: relleno, partes y líneas del dibujo, sombras y pliegues.
 
 const { oscurecer, aclarar } = __m['src/nucleo/color'];
+const { lerp } = __m['src/nucleo/numeros'];
+const { poligono, suavizar } = __m['src/nucleo/trazos'];
 const { anchoEn } = __m['src/ropa/plantillas/medidas'];
 
 const relleno = (p, k, ctx) =>
@@ -3846,6 +3972,32 @@ const relleno = (p, k, ctx) =>
 const parte = (d, fill, k, extra = {}) => ({ d, fill, contorno: oscurecer(k.principal, 0.5), volumen: true, ...extra });
 const linea = (d, stroke, sw, op = 1, extra = {}) => ({ d, fill: 'none', stroke, sw, op, cap: 'round', ...extra });
 const sombraDe = (c) => oscurecer(c, 0.32);
+
+/** Franja centrada en `cx`: de semiancho `xa` a la altura `ya` a semiancho `xb` a la altura `yb`. */
+const franja = (cx, xa, ya, xb, yb) => poligono([[cx - xa, ya], [cx + xa, ya], [cx + xb, yb], [cx - xb, yb]]);
+
+/** Botón en forma de rombo redondeado, de radio `r`. */
+const boton = (cx, yy, r, color) => ({ d: suavizar([[cx - r, yy], [cx, yy + r], [cx + r, yy], [cx, yy - r]]), fill: color, stroke: oscurecer(color, 0.4), sw: 0.8 });
+
+/** Línea central del borde del escote, de un hombro al otro. `escote`: la mitad derecha, desde el centro. */
+const bordeDeEscote = (escote, cx) => suavizar([...escote.slice(1).reverse().map(([x, yy, c]) => [cx - x, yy, c]), ...escote.map(([x, yy, c]) => [cx + x, yy, c])], false);
+
+/** Banda del bajo de una túnica o falda, lisa o con el patrón de `bandaPatron`. `alto`: el de `ribeteBajo: true` (fracción de la altura). */
+function bandaDelBajo(M, p, k, ctx, { perfil, xBajo, yBajo, alto }) {
+  if (!p.ribeteBajo) return [];
+  const y0 = yBajo - M.H * (p.ribeteBajo === true ? alto : p.ribeteBajo);
+  const fill = p.bandaPatron ? ctx.patron(p.bandaPatron, k.ribete, k.detalle, 0.8) : k.ribete;
+  return [{ d: franja(M.cx, anchoEn(perfil, y0), y0, xBajo, yBajo), fill }];
+}
+
+/** Volantes de una túnica o falda, repartidos entre la cadera y el bajo. `caida`: cuánto se curva cada uno (fracción de la altura). */
+function volantes(M, p, k, { perfil, yBajo, caida }) {
+  const { H, y, cx } = M, n = p.volantes ?? 0;
+  return Array.from({ length: n }, (_, i) => {
+    const yy = lerp(y.cadera, yBajo, (i + 1) / (n + 1)), xx = anchoEn(perfil, yy);
+    return linea(`M${cx - xx} ${yy}Q${cx} ${yy + H * caida} ${cx + xx} ${yy}`, k.ribete ?? sombraDe(k.principal), Math.max(2, H * 0.006), 0.95);
+  });
+}
 
 /** Pliegues verticales entre dos alturas: una línea de sombra y, al lado, otra de luz, ambas suaves, para dar relieve sin dibujar bordes. */
 function pliegues(M, perfil, yA, yB, n, color, amp = 0.012) {
@@ -3862,7 +4014,7 @@ function pliegues(M, perfil, yA, yB, n, color, amp = 0.012) {
   return out;
 }
 
-Object.assign(__e, { linea, parte, pliegues, relleno, sombraDe });
+Object.assign(__e, { bandaDelBajo, bordeDeEscote, boton, franja, linea, parte, pliegues, relleno, sombraDe, volantes });
 return __e;
 })();
 
@@ -4050,7 +4202,7 @@ const { suavizar, espejo, poligono, tubo } = __m['src/nucleo/trazos'];
 const { lerp } = __m['src/nucleo/numeros'];
 const { oscurecer, aclarar } = __m['src/nucleo/color'];
 const { anchoEn } = __m['src/ropa/plantillas/medidas'];
-const { parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { bordeDeEscote, franja, linea, parte, sombraDe } = __m['src/ropa/plantillas/formas'];
 
 /** Franja de piel (puntitos mullidos) a lo largo de una ruta. */
 const pielRuta = (d, color, ancho = 7) => linea(d, color, ancho, 0.95, { dash: '0.1 5.2', cap: 'round' });
@@ -4104,20 +4256,18 @@ function adornoPieles({ M, p, per, fins, piel }, detalles) {
   if (p.pieles) {
     const todo = p.pieles === 'todo';
     if (todo || p.pieles === 'cuello') {
-      const E = per.escote;
-      const ruta = suavizar([...E.slice().reverse().map(([x, yy, c]) => [cx - x, yy, c]).slice(0, -1), ...E.map(([x, yy, c]) => [cx + x, yy, c])], false);
-      detalles.push(pielRuta(ruta, piel, 9));
+      detalles.push(pielRuta(bordeDeEscote(per.escote, cx), piel, 9));
     }
     if (todo || p.pieles === 'puños') for (const f of fins) detalles.push(pielRuta(`M${f.x - f.w} ${f.y - 2}L${f.x + f.w} ${f.y - 2}`, piel, 8));
     if (todo || p.pieles === 'bajo') detalles.push(pielRuta(`M${cx - per.xBajo} ${per.yBajo - 3}L${cx + per.xBajo} ${per.yBajo - 3}`, piel, 8));
   }
 }
 
-function adornoCinturon({ M, p, k, prof, sombra, rect }, partes, detalles) {
+function adornoCinturon({ M, p, k, prof, sombra }, partes, detalles) {
   const { H, y, cx } = M;
   if (p.cinturon) {
     const yc = y.cintura, xa = anchoEn(prof, yc) + 1;
-    partes.push({ d: rect(cx - xa, yc - H * 0.008, cx + xa, yc + H * 0.008), fill: k.secundario ?? sombra, plano: false, volumen: false, op: 0.95 });
+    partes.push({ d: franja(cx, xa, yc - H * 0.008, xa, yc + H * 0.008), fill: k.secundario ?? sombra, plano: false, volumen: false, op: 0.95 });
     detalles.push({ d: suavizar([[cx - 5, yc - 5], [cx + 5, yc - 5], [cx + 5, yc + 5], [cx - 5, yc + 5]], true, 0.2), fill: k.detalle,
       stroke: oscurecer(k.detalle, 0.4), sw: 0.8 });
   }
@@ -4127,11 +4277,10 @@ function adornoCordones({ M, p, k }, detalles) {
   const { H, y, cx } = M;
   if (p.cordones) {
     const y0 = y.pecho - H * 0.005, y1 = y.cadera - H * 0.01, n = 7;
-    let ruta = '';
-    for (let i = 0; i < n; i++) { const yy = lerp(y0, y1, i / (n - 1)); ruta += `${i ? 'L' : 'M'}${cx + (i % 2 ? 7 : -7)} ${yy}`; }
-    detalles.push(linea(ruta, k.detalle, 1.4, 0.95, { cap: 'round' }));
-    for (let i = 0; i < n; i++) { const yy = lerp(y0, y1, i / (n - 1)); detalles.push({ d: suavizar([[cx - 8, yy], [cx - 6, yy + 1.5], [cx - 4, yy], [cx - 6,
-      yy - 1.5]], true, 0.4), fill: k.detalle }); detalles.push({ d: suavizar([[cx + 8, yy], [cx + 6, yy + 1.5], [cx + 4, yy], [cx + 6, yy - 1.5]], true, 0.4), fill: k.detalle }); }
+    const alturas = Array.from({ length: n }, (_, i) => lerp(y0, y1, i / (n - 1)));
+    detalles.push(linea(alturas.map((yy, i) => `${i ? 'L' : 'M'}${cx + (i % 2 ? 7 : -7)} ${yy}`).join(''), k.detalle, 1.4, 0.95, { cap: 'round' }));
+    // Los ojales, a los dos lados.
+    for (const yy of alturas) for (const s of [-1, 1]) detalles.push({ d: suavizar([[cx + s * 8, yy], [cx + s * 6, yy + 1.5], [cx + s * 4, yy], [cx + s * 6, yy - 1.5]], true, 0.4), fill: k.detalle });
   }
 }
 
@@ -4142,8 +4291,7 @@ function adornoCordones({ M, p, k }, detalles) {
 function adornosTorso(M, p, k, per, fins = []) {
   const atras = [], detalles = [], partes = [];
   const sombra = sombraDe(k.principal);
-  const c = { M, p, k, per, fins, prof: per.perfil, sombra, luz: aclarar(k.principal, 0.3), piel: k.ribete ?? aclarar(k.principal, 0.35),
-    rect: (x0, y0, x1, y1, ahusa = 0) => poligono([[x0, y0], [x1, y0], [x1 - ahusa, y1], [x0 + ahusa, y1]]) };
+  const c = { M, p, k, per, fins, prof: per.perfil, sombra, luz: aclarar(k.principal, 0.3), piel: k.ribete ?? aclarar(k.principal, 0.35) };
   adornoCapucha(c, atras, detalles);
   adornoCuelloCamisa(c, partes);
   adornoBolsillos(c, detalles);
@@ -4186,41 +4334,18 @@ const __e = {};
 // Plantilla `tunica`: túnicas, camisas y vestidos de torso. Es la que más parámetros lee: `forma`, `escote`, `manga`,
 // `largo`, `cintura`, `holgura`, `vuelo`, `pliegues`, `bandas`, `botones`, `cruzada`, `flecos` y los ribetes y
 // bordados.
-const { suavizar, espejo, poligono } = __m['src/nucleo/trazos'];
+const { suavizar, espejo } = __m['src/nucleo/trazos'];
 const { lerp } = __m['src/nucleo/numeros'];
-const { oscurecer } = __m['src/nucleo/color'];
 const { yLargo, anchoEn } = __m['src/ropa/plantillas/medidas'];
-const { relleno, parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { bandaDelBajo, bordeDeEscote, boton, franja, linea, parte, pliegues, relleno, sombraDe, volantes } = __m['src/ropa/plantillas/formas'];
 const { ESCOTES_SIN_HOMBRO, perfilVestido } = __m['src/ropa/plantillas/torso'];
 const { mangas } = __m['src/ropa/plantillas/mangas'];
-const { adornosTorso } = __m['src/ropa/plantillas/adornos'];
-const { tirantesDe, flecos } = __m['src/ropa/plantillas/adornos'];
-const { pliegues } = __m['src/ropa/plantillas/formas'];
+const { adornosTorso, tirantesDe, flecos } = __m['src/ropa/plantillas/adornos'];
 
 /** Ribete del escote. */
 function ribeteEscote(M, p, k, per) {
-  const det = [];
-  const { H, cx } = M;
-  if (p.ribete !== false && k.ribete) {
-    const E = per.escote.map((q) => [q[0], q[1], q[2]]);
-    const neck = suavizar([...E.slice().reverse().map(([x, yy, c]) => [cx - x, yy, c]).slice(0, -1), ...E.map(([x, yy, c]) => [cx + x, yy, c])], false);
-    det.push(linea(neck, k.ribete, Math.max(3, H * 0.008), 1, { cap: 'butt' }));
-  }
-  return det;
-}
-
-/** Ribete del bajo. */
-function ribeteBajo(M, p, k, ctx, per) {
-  const det = [];
-  const { H, cx } = M;
-  const prof = per.perfil;
-  if (p.ribeteBajo) {
-    const bh = H * (p.ribeteBajo === true ? 0.025 : p.ribeteBajo);
-    const xa = anchoEn(prof, per.yBajo - bh), xb = per.xBajo;
-    const pat = p.bandaPatron ? ctx.patron(p.bandaPatron, k.ribete, k.detalle, 0.8) : k.ribete;
-    det.push({ d: poligono([[cx - xa, per.yBajo - bh], [cx + xa, per.yBajo - bh], [cx + xb, per.yBajo], [cx - xb, per.yBajo]]), fill: pat, op: 1 });
-  }
-  return det;
+  if (p.ribete === false || !k.ribete) return [];
+  return [linea(bordeDeEscote(per.escote, M.cx), k.ribete, Math.max(3, M.H * 0.008), 1, { cap: 'butt' })];
 }
 
 /** Bandas verticales (clavus, rayas de túnica). */
@@ -4262,7 +4387,7 @@ function botonesCentrales(M, p, k, per) {
     det.push(linea(`M${cx} ${y1}L${cx} ${per.yBajo - 2}`, sombraDe(k.principal), 1.3, 0.6));
     for (let i = 0; i < n; i++) {
       const yy = lerp(y1 + H * 0.02, Math.min(per.yBajo - H * 0.03, y.entrepierna), i / Math.max(1, n - 1));
-      det.push({ d: suavizar([[cx - 3, yy], [cx, yy + 3], [cx + 3, yy], [cx, yy - 3]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 0.8 });
+      det.push(boton(cx, yy, 3, k.detalle));
     }
   }
   return det;
@@ -4272,17 +4397,12 @@ function detallesDeBajo(M, p, k, ctx, per) {
   const det = [];
   const { H, y, cx } = M;
   const prof = per.perfil;
-  if (p.pliegues) det.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.02, per.yBajo, p.pliegues, k.principal));
+  if (p.pliegues) det.push(...pliegues(M, prof, y.cintura + H * 0.02, per.yBajo, p.pliegues, k.principal));
   if (p.flecos) det.push(...flecos(M, per.yBajo, per.xBajo, k.ribete));
-  for (let i = 1; i <= (p.volantes ?? 0); i++) {
-    const yy = lerp(y.cadera, per.yBajo, i / (p.volantes + 1));
-    const xx = anchoEn(prof, yy);
-    det.push(linea(`M${cx - xx} ${yy}Q${cx} ${yy + H * 0.02} ${cx + xx} ${yy}`, k.ribete ?? sombraDe(k.principal), Math.max(2, H * 0.006), 0.95));
-  }
+  det.push(...volantes(M, p, k, { perfil: prof, yBajo: per.yBajo, caida: 0.02 }));
   if (p.bordadoPecho) {
-    const yy = y.pecho + H * 0.02;
-    det.push({ d: poligono([[cx - M.w.pecho * 0.6, yy], [cx + M.w.pecho * 0.6, yy], [cx + M.w.pecho * 0.6, yy + H * 0.03], [cx - M.w.pecho * 0.6,
-      yy + H * 0.03]]), fill: ctx.patron(p.bordadoPecho, k.ribete, k.detalle, 0.7) });
+    const yy = y.pecho + H * 0.02, x = M.w.pecho * 0.6;
+    det.push({ d: franja(cx, x, yy, x, yy + H * 0.03), fill: ctx.patron(p.bordadoPecho, k.ribete, k.detalle, 0.7) });
   }
   return det;
 }
@@ -4306,7 +4426,7 @@ function tunica(M, p, k, ctx) {
   partes.push(...ad.partes); detalles.push(...ad.detalles);
   for (const f of [
     ribeteEscote(M, p, k, per),
-    ribeteBajo(M, p, k, ctx, per),
+    bandaDelBajo(M, p, k, ctx, { perfil: per.perfil, xBajo: per.xBajo, yBajo: per.yBajo, alto: 0.025 }),
     bandasVerticales(M, p, k, per),
     cruzada(M, p, k, per),
     botonesCentrales(M, p, k, per),
@@ -4408,13 +4528,12 @@ __m['src/ropa/plantillas/falda'] = (() => {
 const __e = {};
 // Plantilla `falda`: faldas de toda forma (`forma`: campana, sirena, globo, lápiz…). Lee `largo`, `cintura`,
 // `holgura`, `vuelo`, `pliegues`, `volantes`, `abertura`, `flecos` y el ribete del bajo.
-const { suavizar, espejo, poligono } = __m['src/nucleo/trazos'];
+const { suavizar, espejo } = __m['src/nucleo/trazos'];
 const { lerp, limitar } = __m['src/nucleo/numeros'];
 const { aclarar } = __m['src/nucleo/color'];
 const { yLargo, anchoEn } = __m['src/ropa/plantillas/medidas'];
-const { relleno, parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { bandaDelBajo, linea, parte, pliegues, relleno, sombraDe, volantes } = __m['src/ropa/plantillas/formas'];
 const { puntosBajo, vueloSegunForma } = __m['src/ropa/plantillas/torso'];
-const { pliegues } = __m['src/ropa/plantillas/formas'];
 const { flecos } = __m['src/ropa/plantillas/adornos'];
 
 function falda(M, p, k, ctx) {
@@ -4430,25 +4549,14 @@ function falda(M, p, k, ctx) {
   for (const t of [0.3, 0.6, 0.85, 1]) pts.push([w.cadera + d * 1.3 + vuelo * vueloSegunForma(p.forma ?? 'campana', t), lerp(y.cadera, yHem, t)]);
   const ult = pts[pts.length - 1];
   const half = pts.slice(0, -1).concat(puntosBajo(p.bajo ?? 'curvo', ult[0], ult[1], H));
-  const prof = pts.map(([x, yy]) => [x, yy]);
   const partes = [parte(suavizar(espejo(half, cx)), F, k)];
   const detalles = [linea(`M${cx - wA - d} ${alto + 2}L${cx + wA + d} ${alto + 2}`, k.ribete ?? sombraDe(k.principal), Math.max(3, H * 0.009), 1, { cap: 'butt' })];
-  detalles.push(...pliegues(M, prof, y.cadera - H * 0.01, yHem, p.pliegues ?? 5, k.principal, 0.008));
-  const nv = p.volantes ?? 0;
-  for (let i = 1; i <= nv; i++) {
-    const yy = lerp(y.cadera, yHem, i / (nv + 1));
-    const xx = anchoEn(prof, yy);
-    detalles.push(linea(`M${cx - xx} ${yy}Q${cx} ${yy + H * 0.018} ${cx + xx} ${yy}`, k.ribete ?? sombraDe(k.principal), Math.max(2, H * 0.006), 0.95));
-  }
-  if (p.ribeteBajo) {
-    const bh = H * (p.ribeteBajo === true ? 0.03 : p.ribeteBajo);
-    const xa = anchoEn(prof, yHem - bh), xb = ult[0];
-    const pat = p.bandaPatron ? ctx.patron(p.bandaPatron, k.ribete, k.detalle, 0.8) : k.ribete;
-    detalles.push({ d: poligono([[cx - xa, yHem - bh], [cx + xa, yHem - bh], [cx + xb, yHem], [cx - xb, yHem]]), fill: pat });
-  }
+  detalles.push(...pliegues(M, pts, y.cadera - H * 0.01, yHem, p.pliegues ?? 5, k.principal, 0.008));
+  detalles.push(...volantes(M, p, k, { perfil: pts, yBajo: yHem, caida: 0.018 }));
+  detalles.push(...bandaDelBajo(M, p, k, ctx, { perfil: pts, xBajo: ult[0], yBajo: yHem, alto: 0.03 }));
   if (p.flecos) detalles.push(...flecos(M, ult[1], ult[0], k.ribete ?? k.detalle));
   if (p.abertura) {
-    const largoAb = (yHem - y.cadera) * 0.38, xAb = p.abertura === 'lado' ? anchoEn(prof, yHem - largoAb) * 0.55 : 0;
+    const largoAb = (yHem - y.cadera) * 0.38, xAb = p.abertura === 'lado' ? anchoEn(pts, yHem - largoAb) * 0.55 : 0;
     detalles.push(linea(`M${cx + xAb} ${yHem - 1}L${cx + xAb + (p.abertura === 'lado' ? 2 : 0)} ${yHem - largoAb}`, sombraDe(k.principal), 2.6, 0.55, { suave: true }));
     detalles.push(linea(`M${cx + xAb + 3} ${yHem - 1}L${cx + xAb + 4} ${yHem - largoAb + 4}`, aclarar(k.principal, 0.3), 1.6, 0.4, { suave: true }));
   }
@@ -4488,11 +4596,11 @@ __m['src/ropa/plantillas/capa'] = (() => {
 const __e = {};
 // Plantilla `capa`: capas y mantos que caen desde los hombros. Lee `largo`, `ancho`, `bajo`, `cierre` y los ribetes
 // (`ribete`, `ribeteBajo`).
-const { suavizar, espejo, poligono } = __m['src/nucleo/trazos'];
+const { suavizar, espejo } = __m['src/nucleo/trazos'];
 const { lerp } = __m['src/nucleo/numeros'];
 const { oscurecer } = __m['src/nucleo/color'];
 const { yLargo, anchoEn } = __m['src/ropa/plantillas/medidas'];
-const { relleno, parte, linea, pliegues } = __m['src/ropa/plantillas/formas'];
+const { franja, linea, parte, pliegues, relleno } = __m['src/ropa/plantillas/formas'];
 const { puntosBajo } = __m['src/ropa/plantillas/torso'];
 
 function capa(M, p, k, ctx) {
@@ -4508,12 +4616,12 @@ function capa(M, p, k, ctx) {
     [w.hombro + H * 0.035 + 0.03 * ancho, lerp(y.axila, yH, 0.35)],
     [w.hombro + H * 0.04 + 0.05 * ancho, lerp(y.axila, yH, 0.7)],
     [w.hombro + H * 0.04 + 0.07 * ancho, yH],
-    ...puntosBajo(p.bajo ?? 'curvo', 0, yH, H).slice(1).map((q, i, a) => (i === a.length - 1 ? [0, yH + H * 0.012, true] : q)),
+    ...puntosBajo(p.bajo ?? 'curvo', 0, yH, H).slice(1, -1),
+    [0, yH + H * 0.012, true],
   ];
-  half[half.length - 1] = [0, yH + H * 0.012, true];
   const atras = [parte(suavizar(espejo(half, cx)), F, k, { volumen: true })];
   const detalles = [];
-  const prof = half.slice(1, -1).map(([x, yy]) => [x, yy]);
+  const prof = half.slice(1, -1);
   const partes = [];
   // Piezas delanteras: solapas sobre los hombros y cierre.
   if (p.cierre !== 'abierta') {
@@ -4531,7 +4639,7 @@ function capa(M, p, k, ctx) {
   const det2 = pliegues(M, prof, y.axila + H * 0.04, yH, 4, k.principal, 0.012);
   if (p.ribeteBajo) {
     const bh = H * 0.025, xa = anchoEn(prof, yH - bh), xb = anchoEn(prof, yH);
-    det2.push({ d: poligono([[cx - xa, yH - bh], [cx + xa, yH - bh], [cx + xb, yH], [cx - xb, yH]]), fill: k.ribete });
+    det2.push({ d: franja(cx, xa, yH - bh, xb, yH), fill: k.ribete });
   }
   return { atras: [...atras, ...det2.map((x) => ({ ...x, atras: true }))], partes, detalles };
 }
@@ -4564,15 +4672,16 @@ function poncho(M, p, k, ctx) {
   ];
   const partes = [parte(suavizar(espejo(half, cx)), F, k)];
   const detalles = [];
-  const prof = half.slice(1).map(([x, yy]) => [x, yy]);
+  const prof = half.slice(3);
   if (p.listas) {
     for (let i = 1; i <= p.listas; i++) {
       const yy = lerp(y.hombro + H * 0.08, yH, i / (p.listas + 1));
-      const xx = anchoEn(prof.slice(2), yy);
+      const xx = anchoEn(prof, yy);
       detalles.push(linea(`M${cx - xx} ${yy}L${cx + xx} ${yy + H * 0.012}`, i % 2 ? k.secundario : k.ribete, Math.max(3, H * 0.007), 1, { cap: 'butt' }));
     }
   }
   detalles.push(linea(`M${cx - w.cuello * 1.3} ${y.hombro - H * 0.014}Q${cx} ${y.hombro + H * 0.052} ${cx + w.cuello * 1.3} ${y.hombro - H * 0.014}`, k.ribete ?? sombraDe(k.principal), Math.max(3, H * 0.008), 1, { cap: 'butt' }));
+  // Sin efecto (revisado en 2026-12): `.slice(0, 0)` descarta los flecos, así que `flecos` no cambia el dibujo de un poncho. Quitarlo pondría flecos a todos.
   if (p.flecos !== false) detalles.push(...flecos(M, yH + H * 0.004, xe * 0.97, k.ribete ?? k.detalle).slice(0, 0));
   return { atras: [], partes, detalles };
 }
@@ -4636,11 +4745,10 @@ const { suavizar, poligono } = __m['src/nucleo/trazos'];
 const { lerp } = __m['src/nucleo/numeros'];
 const { oscurecer, aclarar } = __m['src/nucleo/color'];
 const { yLargo } = __m['src/ropa/plantillas/medidas'];
-const { relleno, parte, linea } = __m['src/ropa/plantillas/formas'];
+const { boton, linea, parte, pliegues, relleno } = __m['src/ropa/plantillas/formas'];
 const { perfilVestido } = __m['src/ropa/plantillas/torso'];
 const { mangas } = __m['src/ropa/plantillas/mangas'];
 const { adornosTorso } = __m['src/ropa/plantillas/adornos'];
-const { pliegues } = __m['src/ropa/plantillas/formas'];
 
 /** Ribete del frente, botones, pliegues y bordado del borde. `gapA`/`gapB`: separación del frente arriba y abajo. */
 function detallesDeFrente(M, p, k, per, gapA, gapB) {
@@ -4653,11 +4761,10 @@ function detallesDeFrente(M, p, k, per, gapA, gapB) {
   if (p.botones) {
     for (let i = 0; i < p.botones; i++) {
       const yy = lerp(y.pecho + H * 0.06, Math.min(per.yBajo - H * 0.03, y.cintura + H * 0.08), i / Math.max(1, p.botones - 1));
-      det.push({ d: suavizar([[cx - 3.2, yy], [cx, yy + 3.2], [cx + 3.2, yy], [cx, yy - 3.2]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4),
-        sw: 0.8 });
+      det.push(boton(cx, yy, 3.2, k.detalle));
     }
   }
-  if (p.pliegues) det.push(...pliegues(M, prof.map(([x, yy]) => [x, yy]), y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
+  if (p.pliegues) det.push(...pliegues(M, prof, y.cintura + H * 0.03, per.yBajo, p.pliegues, k.principal));
   if (p.bordadoBorde) {
     for (const s of [1, -1]) det.push(linea(`M${cx + s * (gapA + 4)} ${y.hombro + H * 0.03}L${cx + s * (gapB + 4)} ${per.yBajo - 3}`, k.detalle, 1.3, 0.9, { dash: '2 3' }));
   }
@@ -4705,8 +4812,7 @@ const __e = {};
 // Plantilla `delantal`: delantales con o sin peto. Lee `largo`, `peto` y `vuelo`.
 const { suavizar, espejo } = __m['src/nucleo/trazos'];
 const { yLargo } = __m['src/ropa/plantillas/medidas'];
-const { relleno, parte, linea } = __m['src/ropa/plantillas/formas'];
-const { pliegues } = __m['src/ropa/plantillas/formas'];
+const { linea, parte, pliegues, relleno } = __m['src/ropa/plantillas/formas'];
 
 function delantal(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -4720,7 +4826,7 @@ function delantal(M, p, k, ctx) {
   const partes = [parte(suavizar(espejo(pts, cx)), F, k)];
   const detalles = [linea(`M${cx - w.cintura - 2} ${y.cintura + 1}L${cx + w.cintura + 2} ${y.cintura + 1}`, k.ribete ?? k.detalle, Math.max(3, H * 0.008), 1, { cap: 'butt' })];
   if (bib) for (const s of [1, -1]) detalles.push(linea(`M${cx + s * w.pecho * 0.55} ${top}L${cx + s * w.cuello * 1.2} ${y.hombro - H * 0.008}`, k.ribete ?? k.detalle, Math.max(2, H * 0.006), 1));
-  detalles.push(...pliegues(M, pts.slice(1, -1).map(([x, yy]) => [x, yy]), y.cintura, yH, 3, k.principal, 0.006));
+  detalles.push(...pliegues(M, pts.slice(1, -1), y.cintura, yH, 3, k.principal, 0.006));
   return { atras: [], partes, detalles };
 }
 
@@ -4732,27 +4838,25 @@ __m['src/ropa/plantillas/faja'] = (() => {
 const __e = {};
 // Plantilla `faja`: fajas y cinturones (`y` dice a qué altura), con `ancho`, `doble` vuelta, `hebilla` y la parte que
 // `cuelga`.
-const { poligono } = __m['src/nucleo/trazos'];
 const { oscurecer } = __m['src/nucleo/color'];
 const { perfilTorso } = __m['src/figura/cuerpo/cuerpo'];
 const { anchoEn } = __m['src/ropa/plantillas/medidas'];
-const { relleno, parte, linea } = __m['src/ropa/plantillas/formas'];
+const { franja, linea, parte, relleno } = __m['src/ropa/plantillas/formas'];
 const { flecos } = __m['src/ropa/plantillas/adornos'];
 
 function faja(M, p, k, ctx) {
   const { H, y, cx } = M;
   const yy = p.y === 'cadera' ? y.cadera - H * 0.03 : p.y === 'pecho' ? y.pecho + H * 0.03 : y.cintura - H * 0.002;
   const bh = (p.ancho ?? 0.02) * H;
-  const T = perfilTorso(M, 0).map(([x, q]) => [x, q]);
+  const T = perfilTorso(M, 0);
   const xa = anchoEn(T, yy - bh / 2) + H * 0.014, xb = anchoEn(T, yy + bh / 2) + H * 0.014;
   const F = relleno(p, k, ctx);
-  const partes = [parte(poligono([[cx - xa, yy - bh / 2], [cx + xa, yy - bh / 2], [cx + xb, yy + bh / 2], [cx - xb, yy + bh / 2]]), F, k, { volumen: false })];
+  const partes = [parte(franja(cx, xa, yy - bh / 2, xb, yy + bh / 2), F, k, { volumen: false })];
   const detalles = [];
-  if (p.hebilla) detalles.push({ d: poligono([[cx - bh * 0.6, yy - bh * 0.5], [cx + bh * 0.6, yy - bh * 0.5], [cx + bh * 0.6, yy + bh * 0.5], [cx - bh * 0.6,
-    yy + bh * 0.5]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.45), sw: 1.2 });
+  if (p.hebilla) detalles.push({ d: franja(cx, bh * 0.6, yy - bh * 0.5, bh * 0.6, yy + bh * 0.5), fill: k.detalle, stroke: oscurecer(k.detalle, 0.45), sw: 1.2 });
   if (p.cuelga) {
     const lx = cx + (p.cuelga === 'izq' ? -1 : 1) * (p.hebilla ? bh * 1.1 : xa * 0.3);
-    detalles.push({ d: poligono([[lx - 4, yy], [lx + 4, yy], [lx + 3, yy + H * 0.14], [lx - 3, yy + H * 0.14]]), fill: k.ribete ?? k.principal,
+    detalles.push({ d: franja(lx, 4, yy, 3, yy + H * 0.14), fill: k.ribete ?? k.principal,
       stroke: oscurecer(k.ribete ?? k.principal, 0.4), sw: 1 });
     detalles.push(...flecos({ ...M, cx: lx }, yy + H * 0.14, 3.5, k.detalle).slice(0, 4));
   }
@@ -4792,9 +4896,8 @@ const __e = {};
 const { suavizar, espejo } = __m['src/nucleo/trazos'];
 const { lerp } = __m['src/nucleo/numeros'];
 const { yLargo } = __m['src/ropa/plantillas/medidas'];
-const { relleno, parte } = __m['src/ropa/plantillas/formas'];
+const { parte, pliegues, relleno } = __m['src/ropa/plantillas/formas'];
 const { flecos } = __m['src/ropa/plantillas/adornos'];
-const { pliegues } = __m['src/ropa/plantillas/formas'];
 
 function chal(M, p, k, ctx) {
   const { H, y, cx, w } = M;
@@ -4811,7 +4914,7 @@ function chal(M, p, k, ctx) {
     for (const s of [1, -1]) detalles.push(...flecos({ ...M, cx: cx + s * (w.hombro + w.pecho * 0.8) / 2 }, yH + H * 0.006,
       (w.hombro - w.pecho * 0.8) / 2 + 10, k.ribete).slice(0, 6));
   }
-  detalles.push(...pliegues(M, half.slice(2, 9).map(([x, yy]) => [x, yy]), y.hombro + H * 0.04, yH, 3, k.principal, 0.008).map((q) => q));
+  detalles.push(...pliegues(M, half.slice(2, 9), y.hombro + H * 0.04, yH, 3, k.principal, 0.008));
   return { atras: [], partes, detalles };
 }
 
@@ -4826,9 +4929,8 @@ const __e = {};
 const { suavizar, espejo, poligono } = __m['src/nucleo/trazos'];
 const { lerp } = __m['src/nucleo/numeros'];
 const { oscurecer, aclarar } = __m['src/nucleo/color'];
-const { parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { franja, linea, parte, sombraDe } = __m['src/ropa/plantillas/formas'];
 const { flecos } = __m['src/ropa/plantillas/adornos'];
-
 
 function cuelloGorguera({ k, H, cx, w, yn }, partes, det) {
   const pts = [];
@@ -4861,7 +4963,7 @@ function cuelloBufanda({ k, H, cx, w, yn }, partes, det) {
 // collar ancho egipcio
 function cuelloPectoral({ k, H, y, w, arc }, partes, det) {
   for (let i = 0; i < 4; i++) {
-    const yy = y.hombro - H * 0.005 + i * H * 0.0, aw = w.cuello * (1.5 + i * 0.55), pr = H * (0.045 + i * 0.026);
+    const yy = y.hombro - H * 0.005, aw = w.cuello * (1.5 + i * 0.55), pr = H * (0.045 + i * 0.026);
     det.push(linea(arc(yy, aw, pr), [k.principal, k.secundario, k.detalle, k.ribete ?? k.principal][i], H * 0.0125, 1, { cap: 'butt',
       dash: i % 2 ? '1 4' : undefined, contorno: oscurecer(k.principal, 0.5) }));
   }
@@ -4924,7 +5026,7 @@ function cuelloBabero({ k, H, y, cx, w }, partes, det) {
 
 function cuelloCorbata({ p, k, H, y, cx }, partes, det) {
   const yk = y.hombro + H * 0.035;
-  partes.push(parte(poligono([[cx - 5, yk - 3], [cx + 5, yk - 3], [cx + 3.5, yk + 5], [cx - 3.5, yk + 5]]), k.principal, k, { volumen: false }));
+  partes.push(parte(franja(cx, 5, yk - 3, 3.5, yk + 5), k.principal, k, { volumen: false }));
   partes.push(parte(poligono([[cx - 3.5, yk + 4], [cx + 3.5, yk + 4], [cx + 7, yk + H * 0.12], [cx, yk + H * 0.135], [cx - 7, yk + H * 0.12]]),
     k.principal, k, { volumen: false }));
   if (p.rayas !== false) det.push(linea(`M${cx - 4} ${yk + H * 0.06}L${cx + 4} ${yk + H * 0.05}M${cx - 5} ${yk + H * 0.085}L${cx + 5} ${yk + H * 0.075}`, k.secundario, 1.6, 0.9));
@@ -4935,10 +5037,7 @@ function cuelloGargantilla({ k, H, w, yn, arc }, partes, det) {
 }
 
 function cuelloLazo({ k, H, cx, yn }, partes, det) {
-  det.push({ d: suavizar([[cx, yn + H * 0.04], [cx - 18, yn + H * 0.02], [cx - 17, yn + H * 0.06]]), fill: k.principal, stroke: oscurecer(k.principal,
-    0.4), sw: 1 });
-  det.push({ d: suavizar([[cx, yn + H * 0.04], [cx + 18, yn + H * 0.02], [cx + 17, yn + H * 0.06]]), fill: k.principal, stroke: oscurecer(k.principal,
-    0.4), sw: 1 });
+  for (const s of [-1, 1]) det.push({ d: suavizar([[cx, yn + H * 0.04], [cx + s * 18, yn + H * 0.02], [cx + s * 17, yn + H * 0.06]]), fill: k.principal, stroke: oscurecer(k.principal, 0.4), sw: 1 });
   det.push({ d: suavizar([[cx - 3, yn + H * 0.032], [cx + 3, yn + H * 0.032], [cx + 3, yn + H * 0.05], [cx - 3, yn + H * 0.05]]), fill: k.secundario });
 }
 
@@ -4949,20 +5048,20 @@ function cuelloPorDefecto({ p, k, H, y, cx, w, arc }, partes, det) {
 }
 
 const ADORNOS_CUELLO = {
-  'gorguera': cuelloGorguera,
-  'alto': cuelloAlto,
-  'bufanda': cuelloBufanda,
-  'pectoral': cuelloPectoral,
-  'trapelacucha': cuelloTrapelacucha,
+  gorguera: cuelloGorguera,
+  alto: cuelloAlto,
+  bufanda: cuelloBufanda,
+  pectoral: cuelloPectoral,
+  trapelacucha: cuelloTrapelacucha,
   'cuentas-largas': cuelloCuentasLargas,
-  'piel': cuelloPiel,
-  'esclavina': cuelloEsclavina,
-  'chalina': cuelloChalina,
-  'triangulo': cuelloTriangulo,
-  'babero': cuelloBabero,
-  'corbata': cuelloCorbata,
-  'gargantilla': cuelloGargantilla,
-  'lazo': cuelloLazo,
+  piel: cuelloPiel,
+  esclavina: cuelloEsclavina,
+  chalina: cuelloChalina,
+  triangulo: cuelloTriangulo,
+  babero: cuelloBabero,
+  corbata: cuelloCorbata,
+  gargantilla: cuelloGargantilla,
+  lazo: cuelloLazo,
 };
 
 /** Plantilla `cuello`: arma las partes y detalles del adorno que elige `p.tipo` (por defecto, un collar). */
@@ -4983,11 +5082,11 @@ __m['src/ropa/plantillas/calzado'] = (() => {
 const __e = {};
 // Plantilla `calzado`: de los pies descalzos a las botas altas y las polainas (`tipo`, con `hebilla` opcional). Se
 // ancla al largo y al ancho del pie del cuerpo.
-const { suavizar, poligono, tubo } = __m['src/nucleo/trazos'];
-const { lerp } = __m['src/nucleo/numeros'];
+const { suavizar, tubo } = __m['src/nucleo/trazos'];
+const { lerp, radianes } = __m['src/nucleo/numeros'];
 const { oscurecer } = __m['src/nucleo/color'];
 const { piernaLado, lineaEnY } = __m['src/figura/cuerpo/cuerpo'];
-const { parte, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { franja, linea, parte, sombraDe } = __m['src/ropa/plantillas/formas'];
 
 function calzadoChancletas({ H, k, x, aw, suelaY, zap }, partes, detalles) {
   partes.push(parte(suavizar(zap(suelaY - H * 0.012), true), k.principal, k, { plano: true, volumen: false }));
@@ -5007,8 +5106,7 @@ function calzadoCerrado({ H, y, k, p, tipo, x, aw, yT, suelaY, zap }, partes, de
   if (tipo === 'oxford') for (let i = 0; i < 3; i++) detalles.push(linea(`M${x - aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}L${x + aw * 0.38} ${suelaY - H * (0.026 + i * 0.01)}`, k.detalle ?? sombraDe(k.principal), 1.4, 0.8));
   if (tipo === 'tacones') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.005}L${x + aw * 0.5} ${suelaY - H * 0.005}`, k.ribete ?? oscurecer(k.principal, 0.3), 3, 0.9, { cap: 'butt' }));
   if (tipo === 'zapatos') detalles.push(linea(`M${x - aw * 0.5} ${suelaY - H * 0.026}Q${x} ${suelaY - H * 0.034} ${x + aw * 0.5} ${suelaY - H * 0.026}`, sombraDe(k.principal), 1.3, 0.7));
-  if (p.hebilla) detalles.push({ d: poligono([[x - 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.03], [x + 4, suelaY - H * 0.018], [x - 4,
-    suelaY - H * 0.018]]), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 0.9 });
+  if (p.hebilla) detalles.push({ d: franja(x, 4, suelaY - H * 0.03, 4, suelaY - H * 0.018), fill: k.detalle, stroke: oscurecer(k.detalle, 0.4), sw: 0.9 });
 }
 
 function calzadoBotas({ H, y, k, tipo, x, zap, PL }, partes, detalles) {
@@ -5027,6 +5125,13 @@ function calzadoBotas({ H, y, k, tipo, x, zap, PL }, partes, detalles) {
   if (tipo === 'polainas') for (let i = 1; i < 5; i++) detalles.push(linea(`M${x - ws[i] * 0.95} ${lerp(yTop, y.tobillo, i / 5)}L${x + ws[i] * 0.95} ${lerp(yTop, y.tobillo, i / 5) + 3}`, k.secundario ?? sombraDe(k.principal), 1.6, 0.8));
 }
 
+const CALZADOS = {
+  chancletas: calzadoChancletas,
+  sandalias: calzadoSandalias, 'sandalia-romana': calzadoSandalias,
+  mocasines: calzadoCerrado, zapatos: calzadoCerrado, zuecos: calzadoCerrado, zapatillas: calzadoCerrado, tacones: calzadoCerrado, oxford: calzadoCerrado,
+  botas: calzadoBotas, 'botas-altas': calzadoBotas, polainas: calzadoBotas, botines: calzadoBotas,
+};
+
 function calzado(M, p, k, ctx) {
   const { H, y } = M;
   const tipo = p.tipo ?? 'zapatos';
@@ -5035,7 +5140,7 @@ function calzado(M, p, k, ctx) {
     const PL = piernaLado(M, s);
     const pie = PL.pie;
     const x = pie.x;
-    const giro = s * pie.largo * Math.tan(((pie.giro ?? 10) * Math.PI) / 180);
+    const giro = s * pie.largo * Math.tan(radianes(pie.giro ?? 10));
     const aw = pie.ancho, yT = y.tobillo - H * 0.01;
     const suelaY = M.suelo;
     const zap = (altoY) => [
@@ -5043,22 +5148,7 @@ function calzado(M, p, k, ctx) {
       [x + giro * 1.3, suelaY + 1], [x + aw * 1.36 + giro, suelaY - pie.largo * 0.2], [x + aw * 1.0, lerp(altoY, suelaY, 0.6)], [x + aw * 0.92, altoY],
     ];
     const c = { H, y, k, p, tipo, x, aw, yT, suelaY, zap, PL };
-    switch (tipo) {
-      case 'descalzo': break;
-      case 'chancletas':
-        calzadoChancletas(c, partes, detalles);
-        break;
-      case 'sandalias': case 'sandalia-romana':
-        calzadoSandalias(c, partes, detalles);
-        break;
-      case 'mocasines': case 'zapatos': case 'zuecos': case 'zapatillas': case 'tacones': case 'oxford':
-        calzadoCerrado(c, partes, detalles);
-        break;
-      case 'botas': case 'botas-altas': case 'polainas': case 'botines':
-        calzadoBotas(c, partes, detalles);
-        break;
-      default: break;
-    }
+    CALZADOS[tipo]?.(c, partes, detalles); // 'descalzo' no dibuja nada
   }
   return { atras: [], partes, detalles };
 }
@@ -5071,9 +5161,8 @@ __m['src/ropa/plantillas/accesorio'] = (() => {
 const __e = {};
 // Plantilla `accesorio`: brazaletes, bolso, tirantes y cinta en la frente. `tipo` elige cuál; `lado` y `alto` lo
 // colocan.
-const { poligono } = __m['src/nucleo/trazos'];
 const { oscurecer } = __m['src/nucleo/color'];
-const { linea, sombraDe } = __m['src/ropa/plantillas/formas'];
+const { franja, linea, sombraDe } = __m['src/ropa/plantillas/formas'];
 const { brazoEnY } = __m['src/ropa/plantillas/mangas'];
 
 function accesorio(M, p, k) {
@@ -5088,16 +5177,15 @@ function accesorio(M, p, k) {
       }
     }
   } else if (tipo === 'bolso') {
-    const bx = cx + (p.lado === 'der' ? 1 : -1) * (M.w.cadera + H * 0.035), by = y.cadera + H * 0.02;
-    det.push(linea(`M${cx - (p.lado === 'der' ? 1 : -1) * M.w.cuello * 1.3} ${y.hombro}L${bx} ${by}`, k.secundario ?? k.principal, 2.5, 1));
-    det.push({ d: poligono([[bx - 14, by], [bx + 14, by], [bx + 16, by + H * 0.08], [bx - 16, by + H * 0.08]]), fill: k.principal,
+    const sg = p.lado === 'der' ? 1 : -1;
+    const bx = cx + sg * (M.w.cadera + H * 0.035), by = y.cadera + H * 0.02;
+    det.push(linea(`M${cx - sg * M.w.cuello * 1.3} ${y.hombro}L${bx} ${by}`, k.secundario ?? k.principal, 2.5, 1));
+    det.push({ d: franja(bx, 14, by, 16, by + H * 0.08), fill: k.principal,
       stroke: oscurecer(k.principal, 0.45), sw: 1.3 });
   } else if (tipo === 'tirantes') {
     for (const sg of [-1, 1]) {
       det.push(linea(`M${cx + sg * M.w.pecho * 0.55} ${y.cintura - H * 0.004}L${cx + sg * M.w.cuello * 1.6} ${y.hombro - H * 0.01}`, k.principal, Math.max(4, H * 0.011), 1, { cap: 'butt' }));
-      det.push({ d: poligono([[cx + sg * M.w.pecho * 0.55 - 5, y.cintura - 5], [cx + sg * M.w.pecho * 0.55 + 5, y.cintura - 5],
-        [cx + sg * M.w.pecho * 0.55 + 5, y.cintura + 5], [cx + sg * M.w.pecho * 0.55 - 5,
-        y.cintura + 5]]), fill: k.detalle ?? sombraDe(k.principal), stroke: oscurecer(k.detalle ?? k.principal, 0.4), sw: 0.8 });
+      det.push({ d: franja(cx + sg * M.w.pecho * 0.55, 5, y.cintura - 5, 5, y.cintura + 5), fill: k.detalle ?? sombraDe(k.principal), stroke: oscurecer(k.detalle ?? k.principal, 0.4), sw: 0.8 });
     }
   } else if (tipo === 'cinta-frente') {
     det.push(linea(`M${cx - M.hombroX * 0.5} ${y.menton - H * 0.04}L${cx + M.hombroX * 0.5} ${y.menton - H * 0.04}`, k.principal, 3, 1));
@@ -5253,6 +5341,9 @@ function escapar(texto) {
 /** Un año como se lee: -300 es «300 a. C.». */
 const textoDeAnio = (anio) => { const n = Math.round(anio); return n < 0 ? `${-n} a. C.` : `${n}`; };
 
+/** Un rango de años como se lee: «300 a. C. a 200». */
+const textoDeEpoca = ([desde, hasta]) => `${textoDeAnio(desde)} a ${textoDeAnio(hasta)}`;
+
 /** Une una lista como en una frase: «a, b y c». */
 const enumerar = (lista) => (lista.length > 1 ? `${lista.slice(0, -1).join(', ')} y ${lista[lista.length - 1]}` : lista.join(''));
 
@@ -5270,7 +5361,7 @@ function sugerencia(texto, lista) {
   return cerca && cerca.d <= 2 ? ` (¿quisiste decir «${cerca.valor}»?)` : '';
 }
 
-Object.assign(__e, { enumerar, escapar, sugerencia, textoDeAnio });
+Object.assign(__e, { enumerar, escapar, sugerencia, textoDeAnio, textoDeEpoca });
 return __e;
 })();
 
@@ -5278,7 +5369,7 @@ __m['src/dibujo/elementos-svg'] = (() => {
 const __e = {};
 // Piezas del SVG: el contexto de patrones, el prefijo de ids, los atributos y la versión liviana.
 const { PATRONES } = __m['src/nucleo/patrones'];
-const { num } = __m['src/nucleo/numeros'];
+const { num, redondear } = __m['src/nucleo/numeros'];
 const { escapar } = __m['src/nucleo/texto'];
 
 function contexto(pref) {
@@ -5287,7 +5378,7 @@ function contexto(pref) {
     defs,
     patron(tipo, a, b, escala = 1) {
       const f = PATRONES[tipo] ?? PATRONES.rayas;
-      const e = Math.round(escala * 100) / 100;
+      const e = redondear(escala, 2);
       const id = `${pref}-p-${tipo}-${a.slice(1)}-${b.slice(1)}-${String(e).replace('.', '_')}`;
       if (!defs.has(id)) {
         const [w, h, cuerpo] = f(a, b, e);
@@ -5328,7 +5419,7 @@ const CAMPOS_DESCRIPTIVOS = new Set(['titulo', 'descripcion', 'estimaciones', 'a
  * de 600 de ancho). Solo toca el atributo `d`; colores, opacidades y degradados quedan igual.
  */
 function compactar(svg) {
-  return svg.replace(/ d="([^"]*)"/g, (_, d) => ` d="${d.replace(/-?\d+\.\d\d+/g, (m) => String(Math.round(Number(m) * 10) / 10))}"`);
+  return svg.replace(/ d="([^"]*)"/g, (_, d) => ` d="${d.replace(/-?\d+\.\d\d+/g, (m) => String(redondear(Number(m))))}"`);
 }
 
 Object.assign(__e, { CAMPOS_DESCRIPTIVOS, attr, compactar, contexto, hashCorto, trazoDe });
@@ -5339,7 +5430,7 @@ __m['src/nucleo/rutas'] = (() => {
 const __e = {};
 // Transformaciones de rutas SVG de comandos absolutos (M, L, C, Z).
 
-const { num } = __m['src/nucleo/numeros'];
+const { girarVector, num, radianes } = __m['src/nucleo/numeros'];
 
 /** Aplica una deformación (x, y) → [x', y'] a todos los puntos de una ruta. */
 function deformarRuta(d, f) {
@@ -5348,11 +5439,8 @@ function deformarRuta(d, f) {
 
 /** Gira una ruta `ang` grados alrededor de (cx, cy). */
 function rotarRuta(d, ang, cx, cy) {
-  const r = (ang * Math.PI) / 180, co = Math.cos(r), si = Math.sin(r);
-  return deformarRuta(d, (a, b) => {
-    const x = a - cx, y = b - cy;
-    return [cx + x * co - y * si, cy + x * si + y * co];
-  });
+  const r = radianes(ang);
+  return deformarRuta(d, (a, b) => { const [x, y] = girarVector([a - cx, b - cy], r); return [cx + x, cy + y]; });
 }
 
 Object.assign(__e, { deformarRuta, rotarRuta });
@@ -5532,23 +5620,32 @@ function capaSaludo(E) {
   return cuerpo;
 }
 
-/** Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía. */
-function capaBrazosAlFrente(E) {
+/** Antebrazos (desde donde acaban las mangas) y manos de los brazos cuyo gesto está en `tipos`, para ponerlos encima de la ropa. */
+function brazosEncima(E, tipos) {
   const { M, prendas, capa, sp } = E;
-  let cuerpo = '';
-  // 3c. Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía.
-  const alFrente = [1, -1].filter((s) => ['pecho', 'juntas', 'cruzado'].includes(M.brazos[s].tipo));
-  if (alFrente.length) {
-    const finMangas = prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga));
-    const piezas = [];
-    for (const s of alFrente) {
-      const desde = finMangas.length ? Math.max(M.y.codo, ...finMangas) : M.brazos[s].u[0];
-      if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
-      for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
-    }
-    cuerpo += `<g data-brazos-frente="true">${capa(piezas, 'piel')}</g>`;
+  const lados = [1, -1].filter((s) => tipos.includes(M.brazos[s].tipo));
+  if (!lados.length) return '';
+  const finMangas = prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga));
+  const piezas = [];
+  for (const s of lados) {
+    const desde = finMangas.length ? Math.max(M.y.codo, ...finMangas) : M.brazos[s].u[0];
+    if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
+    for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
   }
-  return cuerpo;
+  return capa(piezas, 'piel');
+}
+
+/** Brazos al frente (mano en el pecho, manos juntas, brazos cruzados, palma extendida): van encima de la ropa, que si no los taparía. */
+function capaBrazosAlFrente(E) {
+  // 3c. De espalda, la mano de visera queda detrás de la cabeza, así que se dibuja aquí, antes que ella.
+  const brazos = brazosEncima(E, ['pecho', 'juntas', 'cruzado', 'extendido', ...(E.espalda ? ['visera'] : [])]);
+  return brazos && `<g data-brazos-frente="true">${brazos}</g>`;
+}
+
+/** Mano en el mentón o de visera: encima de la cabeza, la barba y el tocado. */
+function capaManoEnCabeza(E) {
+  const brazos = E.espalda ? '' : brazosEncima(E, ['menton', 'visera']);
+  return brazos && `<g data-mano-cabeza="true">${brazos}</g>`;
 }
 
 /** Cabeza: orejas, cabeza, rasgos, barba, peinado y tocado. */
@@ -5573,7 +5670,7 @@ function capasCabeza(E) {
   return cuerpo;
 }
 
-Object.assign(__e, { capaBrazosAlFrente, capaSaludo, capasCabeza, capasDetras, capasPiel, capasRopa });
+Object.assign(__e, { capaBrazosAlFrente, capaManoEnCabeza, capaSaludo, capasCabeza, capasDetras, capasPiel, capasRopa });
 return __e;
 })();
 
@@ -5642,7 +5739,7 @@ const { PIELES, CABELLOS } = __m['datos/catalogo/colores/pieles-cabellos'];
 const { PRENDAS } = __m['datos/catalogo/prendas/index'];
 const { REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { PEINADOS_ID, TOCADOS_ID } = __m['src/figura/cabeza/cabeza'];
-const { CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
+const { BRAZOS_LIBRES, MANOS, CORPULENCIAS, POSTURAS, SALUDOS_ESTILO, EDAD_MIN, EDAD_MAX, ALTURA_MIN, ALTURA_MAX, CORPULENCIA_MIN, CORPULENCIA_MAX } = __m['src/figura/cuerpo/cuerpo'];
 const { esHex } = __m['src/nucleo/color'];
 const { sugerencia } = __m['src/nucleo/texto'];
 const { BARBAS_ID } = __m['src/figura/cabeza/barbas'];
@@ -5668,8 +5765,6 @@ const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor, DETAL
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
-const BRAZOS_LIBRES = ['abajo', 'cintura', 'bolsillo', 'pecho', 'espalda'];
-const MANOS = ['juntas', 'plegaria', 'cruzados', 'jarras', 'espalda'];
 
 /** Sexo, edad, medidas, postura, saludo y pose. */
 function validarCuerpo(opc) {
@@ -5900,7 +5995,7 @@ const { geometriaCabeza, PEINADOS, BARBAS, TOCADOS } = __m['src/figura/cabeza/ca
 const { PLANTILLAS } = __m['src/ropa/plantillas/index'];
 const { prendasDeEspalda } = __m['src/figura/espalda'];
 const { crearPintor } = __m['src/dibujo/pintor'];
-const { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza } = __m['src/dibujo/capas'];
+const { capasDetras, capasPiel, capasRopa, capaSaludo, capaBrazosAlFrente, capasCabeza, capaManoEnCabeza } = __m['src/dibujo/capas'];
 const { ensamblarSvg } = __m['src/dibujo/ensamblar'];
 const { CAMPOS_DESCRIPTIVOS, compactar, contexto, hashCorto } = __m['src/dibujo/elementos-svg'];
 const { validarPersona } = __m['src/dibujo/validar-persona'];
@@ -5914,7 +6009,7 @@ function renderizar(persona, opciones = {}) {
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
   const vista = opciones.vista ?? persona.vista ?? 'frente';
   validarPersona(persona, { detalle: nivel, contorno, vista });
-  const M = medidas(persona.cuerpo);
+  const M = medidas({ ...persona.cuerpo, vista });
   const G = geometriaCabeza(M, persona.rostro);
   const piel = persona.piel;
   const { cx } = M;
@@ -5947,7 +6042,7 @@ function renderizar(persona, opciones = {}) {
 
   const sp = { fill: piel };
   const E = { M, G, persona, piel, espalda, prendas, peinado, barba, toc, girar, giraLista, sp, capa, detalles, figuras, colorPelo };
-  const cuerpo = capasDetras(E) + capasPiel(E) + capasRopa(E) + capaSaludo(E) + capaBrazosAlFrente(E) + capasCabeza(E);
+  const cuerpo = capasDetras(E) + capasPiel(E) + capasRopa(E) + capaSaludo(E) + capaBrazosAlFrente(E) + capasCabeza(E) + capaManoEnCabeza(E);
 
   const svg = ensamblarSvg({ persona, M, cuerpo, pref, espalda, plano, fondo, ctx, degradados, caminos, idsSilueta });
   return opciones.compacto ? compactar(svg) : svg;
@@ -6109,7 +6204,7 @@ const __e = {};
 const { ATUENDOS_POR_ID, REGIONES } = __m['datos/catalogo/atuendos/index'];
 const { buscarAtuendos } = __m['src/generador/consulta-catalogo'];
 const { prefijosAjenos } = __m['src/generador/etnia-persona'];
-const { enumerar, textoDeAnio } = __m['src/nucleo/texto'];
+const { enumerar, textoDeEpoca } = __m['src/nucleo/texto'];
 
 /** Filtros de búsqueda de más estricto a más laxo, con lo que se afloja en cada uno (null en el primero). Sin repetidos seguidos. */
 function intentosDeBusqueda(opc, { sexo, edad, anio, epoca, etnia }) {
@@ -6161,13 +6256,13 @@ function elegirAtuendo(opc, azar, { sexo, edad, anio, etnia }) {
         if (relajado && anio !== undefined && filtro.anio === undefined) r = masCercanosAlAnio(r, anio);
         atuendo = azar.elegir(r);
         if (epoca && !filtro.epoca) epoca = null; // no había nada de esa época
-        if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${textoDeAnio(atuendo.epoca[0])} a ${textoDeAnio(atuendo.epoca[1])}).`);
+        if (relajado) avisos.push(`No hay atuendo que cumpla ${relajado}${etnia ? ` para ${etnia[0].e.nombre}` : ''}: se eligió «${atuendo.nombre}» (${textoDeEpoca(atuendo.epoca)}).`);
         break;
       }
     }
     if (etnia && !opc.region) estimaciones.push(`Atuendo: «${atuendo.nombre}» (${REGIONES[atuendo.region]}), elegido por ser ${enumerar(etnia.map((x) => x.e.nombre))}.`);
   }
-  if (epoca) estimaciones.push(`Época: ${textoDeAnio(epoca[0])} a ${textoDeAnio(epoca[1])}, la que usa el catálogo para ${etnia[0].e.nombre} si no se pide un año.`);
+  if (epoca) estimaciones.push(`Época: ${textoDeEpoca(epoca)}, la que usa el catálogo para ${etnia[0].e.nombre} si no se pide un año.`);
   return { atuendo, epoca, estimaciones, avisos };
 }
 
@@ -6490,9 +6585,17 @@ function edadAleatoria(azar) {
   return Math.round(azar.ponderado([[azar.entre(3, 12), 1.2], [azar.entre(13, 19), 1], [azar.entre(20, 39), 3.4], [azar.entre(40, 59), 2.4], [azar.entre(60, 88), 1.2]]));
 }
 
+const PIEL_POR_DEFECTO = PIELES[4].hex;
+
+/** El color de un tono pedido: un #rrggbb tal cual, o el de la lista con ese id. */
+const hexDeTono = (tonos, pedido, porDefecto = tonos[0].hex) => (esHex(pedido) ? pedido : (tonos.find((t) => t.id === pedido)?.hex ?? porDefecto));
+
+/** La variación individual de una piel o un cabello. */
+const matizar = (hex, azar, luz = 0.025) => variar(hex, azar, { tono: 3, sat: 0.03, luz });
+
 function elegirPiel(azar, atuendo, opc, etnia) {
-  if (opc.piel) return esHex(opc.piel) ? opc.piel : (PIELES.find((x) => x.id === opc.piel)?.hex ?? PIELES[4].hex);
-  const hexDe = (ids) => (PIELES.find((p) => p.id === azar.elegir(ids)) ?? PIELES[4]).hex;
+  if (opc.piel) return hexDeTono(PIELES, opc.piel, PIEL_POR_DEFECTO);
+  const hexDe = (ids) => hexDeTono(PIELES, azar.elegir(ids), PIEL_POR_DEFECTO);
   if (etnia) {
     // Una mezcla promedia un tono de cada pueblo, según su peso.
     let acum = null, peso = 0;
@@ -6501,10 +6604,10 @@ function elegirPiel(azar, atuendo, opc, etnia) {
       acum = acum === null ? h : mezclar(acum, h, x.peso / (peso + x.peso));
       peso += x.peso;
     }
-    return variar(acum, azar, { tono: 3, sat: 0.03, luz: 0.025 });
+    return matizar(acum, azar);
   }
   const base = hexDe(atuendo.pieles ?? PIELES.map((p) => p.id));
-  return variar(base, azar, { tono: 3, sat: 0.03, luz: 0.025 });
+  return matizar(base, azar);
 }
 
 function indicePiel(hex) {
@@ -6515,7 +6618,7 @@ function indicePiel(hex) {
 }
 
 function elegirCabello(azar, piel, edad, opc, etnia) {
-  if (opc.cabello) return esHex(opc.cabello) ? opc.cabello : (CABELLOS.find((c) => c.id === opc.cabello)?.hex ?? CABELLOS[0].hex);
+  if (opc.cabello) return hexDeTono(CABELLOS, opc.cabello);
   const ip = indicePiel(piel);
   let pesos;
   if (etnia) pesos = sumaPesos(etnia, (e) => e.cabellos);
@@ -6526,8 +6629,7 @@ function elegirCabello(azar, piel, edad, opc, etnia) {
   // Canas.
   const probCanas = limitar((edad - 42) / 38, 0, 1);
   if (azar.n() < probCanas) id = azar.elegir(edad > 68 ? ['gris', 'blanco', 'blanco', 'canoso'] : ['canoso', 'gris']);
-  const base = CABELLOS.find((c) => c.id === id).hex;
-  return variar(base, azar, { tono: 3, sat: 0.03, luz: 0.03 });
+  return matizar(hexDeTono(CABELLOS, id), azar, 0.03);
 }
 
 Object.assign(__e, { edadAleatoria, elegirCabello, elegirPiel, quienEs });
@@ -6539,6 +6641,7 @@ const __e = {};
 // Ropa nueva elegida al azar.
 const { crearAzar } = __m['src/nucleo/azar'];
 const { oscurecer } = __m['src/nucleo/color'];
+const { redondear } = __m['src/nucleo/numeros'];
 const { PATRONES_ID } = __m['src/nucleo/patrones'];
 const { validarOpciones } = __m['src/generador/validacion'];
 const { TIPOS } = __m['src/ropa/tipos'];
@@ -6555,7 +6658,7 @@ const CALZADOS = TIPOS.calzado, CUELLOS = sinEspecificos(TIPOS.cuello);
 const ROLES_PATRON = PATRONES_ID.filter((p) => !['piel', 'jaspe', 'malla', 'escamas'].includes(p));
 
 function patronAzar(azar, prob) {
-  return azar.bool(prob) ? { tipo: azar.elegir(ROLES_PATRON), escala: Math.round(azar.entre(0.7, 1.4) * 10) / 10, rol: 'secundario' } : undefined;
+  return azar.bool(prob) ? { tipo: azar.elegir(ROLES_PATRON), escala: redondear(azar.entre(0.7, 1.4)), rol: 'secundario' } : undefined;
 }
 
 /** Parámetros de la túnica o vestido. El azar de `extra` es propio: no altera los valores de arriba. */
@@ -6563,12 +6666,12 @@ function paramsTorso(azar, { sexo, estilo, vestido, festivo, ornato }) {
   const torso = {
     largo: vestido ? azar.elegir(['pantorrilla', 'tobillo', 'suelo']) : azar.elegir(['cadera', 'muslo-alto', 'muslo', 'rodilla']),
     manga: estilo === 'trabajo' ? azar.elegir(['corta', 'tres-cuartos', 'larga']) : azar.elegir(MANGAS.filter((m) => m !== 'sin' || azar.bool(0.5))),
-    escote: azar.elegir(ESCOTES), prof: Math.round(azar.entre(0.5, 1.4) * 10) / 10,
+    escote: azar.elegir(ESCOTES), prof: redondear(azar.entre(0.5, 1.4)),
     cintura: vestido ? azar.elegir([0, 0.3, 0.6, 1]) : azar.elegir([0.7, 0.9, 1]),
-    holgura: Math.round(azar.entre(0.006, 0.03) * 1000) / 1000, vuelo: vestido ? Math.round(azar.entre(0.02, 0.18) * 100) / 100 : 0.02,
+    holgura: redondear(azar.entre(0.006, 0.03), 3), vuelo: vestido ? redondear(azar.entre(0.02, 0.18), 2) : 0.02,
     bajo: azar.elegir(BAJOS), ribete: azar.bool(0.6), puños: azar.bool(ornato),
     pliegues: azar.bool(0.5) ? azar.int(2, 8) : 0,
-    ribeteBajo: azar.bool(ornato) ? Math.round(azar.entre(0.015, 0.035) * 1000) / 1000 : false,
+    ribeteBajo: azar.bool(ornato) ? redondear(azar.entre(0.015, 0.035), 3) : false,
     bandas: azar.bool(ornato * 0.5) ? azar.elegir(['central', 'lateral']) : undefined,
     botones: azar.bool(0.3) ? azar.int(3, 8) : 0,
     cruzada: azar.bool(0.12) ? azar.elegir(['izq', 'der']) : undefined,
@@ -6590,8 +6693,8 @@ function paramsTorso(azar, { sexo, estilo, vestido, festivo, ornato }) {
 /** Parámetros de un manto: capa, poncho, drapeado o chal (el tipo se elige primero, igual que antes). */
 function paramsManto(azar, ornato) {
   const tipo = azar.elegir(['capa', 'poncho', 'drapeado', 'chal']);
-  const params = { capa: { largo: azar.elegir(['cadera', 'muslo', 'pantorrilla', 'tobillo', 'suelo']), ancho: Math.round(azar.entre(0.6, 1.3) * 10) / 10, cierre: 'broche', ribete: azar.bool(0.6), ribeteBajo: azar.bool(ornato) },
-      poncho: { largo: azar.elegir(['cadera', 'muslo-alto', 'muslo']), ancho: Math.round(azar.entre(0.8, 1.2) * 10) / 10, listas: azar.int(0, 4), punta: Math.round(azar.entre(0.02, 0.09) * 100) / 100, patron: patronAzar(azar, 0.35) },
+  const params = { capa: { largo: azar.elegir(['cadera', 'muslo', 'pantorrilla', 'tobillo', 'suelo']), ancho: redondear(azar.entre(0.6, 1.3)), cierre: 'broche', ribete: azar.bool(0.6), ribeteBajo: azar.bool(ornato) },
+      poncho: { largo: azar.elegir(['cadera', 'muslo-alto', 'muslo']), ancho: redondear(azar.entre(0.8, 1.2)), listas: azar.int(0, 4), punta: redondear(azar.entre(0.02, 0.09), 2), patron: patronAzar(azar, 0.35) },
       drapeado: { largo: azar.elegir(['pantorrilla', 'tobillo', 'suelo']), lado: azar.elegir(['izq', 'der']), pliegues: azar.int(3, 7), orla: azar.bool(0.6), patron: patronAzar(azar, 0.25) },
       chal: { largo: azar.elegir(['pecho', 'cintura', 'cadera']), flecos: azar.bool(0.5), patron: patronAzar(azar, 0.3) } }[tipo];
   return { tipo, params };
@@ -6618,7 +6721,7 @@ function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', esquema,
 
   if (!vestido) {
     if (sexo === 'f' && azar.bool(0.55)) {
-      add('inferior', 'falda', { largo: azar.elegir(['rodilla', 'pantorrilla', 'tobillo', 'suelo']), vuelo: Math.round(azar.entre(0.03, 0.16) * 100) / 100, cintura: azar.elegir(['natural', 'alta', 'baja']), pliegues: azar.int(2, 8), volantes: azar.bool(0.2) ? azar.int(1, 3) : 0, bajo: azar.elegir(['recto', 'curvo', 'ondulado']), ribeteBajo: azar.bool(ornato) ? 0.02 : false, patron: patronAzar(azar, 0.2) }, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Falda nueva');
+      add('inferior', 'falda', { largo: azar.elegir(['rodilla', 'pantorrilla', 'tobillo', 'suelo']), vuelo: redondear(azar.entre(0.03, 0.16), 2), cintura: azar.elegir(['natural', 'alta', 'baja']), pliegues: azar.int(2, 8), volantes: azar.bool(0.2) ? azar.int(1, 3) : 0, bajo: azar.elegir(['recto', 'curvo', 'ondulado']), ribeteBajo: azar.bool(ornato) ? 0.02 : false, patron: patronAzar(azar, 0.2) }, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Falda nueva');
     } else {
       add('inferior', 'pantalon', { largo: azar.elegir(['bajo-rodilla', 'pantorrilla', 'tobillo']), ancho: azar.elegir(ANCHOS_PANTALON), cintura: azar.elegir(['natural', 'baja']), cordon: azar.bool(0.3), puños: azar.bool(0.3), patron: patronAzar(azar, 0.1) }, col({ principal: pal.C ?? pal.A, ribete: pal.A }), 'Pantalón nuevo');
     }
@@ -6633,7 +6736,7 @@ function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', esquema,
     add('capa', tipo, params, col({ principal: pal.B ?? pal.A, secundario: pal.A }), 'Manto nuevo');
   }
   // Faja, cuello, calzado, accesorios
-  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: Math.round(azar.entre(0.008, 0.05) * 1000) / 1000, hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(['izq', 'der']) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
+  if (azar.bool(vestido ? 0.45 : 0.55)) add('faja', 'faja', { y: azar.elegir(['cintura', 'cintura', 'cadera', 'pecho']), ancho: redondear(azar.entre(0.008, 0.05), 3), hebilla: azar.bool(0.4), cuelga: azar.bool(0.3) ? azar.elegir(['izq', 'der']) : undefined, doble: azar.bool(0.2), patron: patronAzar(azar, 0.2) }, col({ principal: pal.C ?? pal.A, ribete: pal.D }), 'Faja nueva');
   if (azar.bool(festivo ? 0.8 : 0.4)) add('cuello', 'cuello', { tipo: azar.elegir(CUELLOS), colgante: azar.bool(0.4) }, col({ principal: pal.D ?? pal.B, secundario: pal.B }), 'Adorno de cuello nuevo');
   add('calzado', 'calzado', { tipo: azar.elegir(CALZADOS), hebilla: azar.bool(0.2) }, col({ principal: oscurecer(pal.C ?? pal.A, 0.35), secundario: pal.B }), 'Calzado nuevo');
   if (azar.bool(ornato * 0.7)) add('accesorio', 'accesorio', { tipo: azar.elegir(['brazaletes', 'bolso']), alto: azar.bool(0.3), lado: azar.elegir(['izq', 'der']) }, col({ principal: pal.D }), 'Accesorio nuevo');
@@ -6659,7 +6762,8 @@ const { distribucionColor, catalogoColores, muestrearColor, muestrearColorLibre 
 const { perfilDe, PERFILES } = __m['datos/catalogo/colores/perfiles'];
 const { CORPULENCIAS, POSTURAS, POSE_FIRME, poseAleatoria, medidas } = __m['src/figura/cuerpo/cuerpo'];
 const { renderizar } = __m['src/dibujo/renderizar'];
-const { enumerar, textoDeAnio } = __m['src/nucleo/texto'];
+const { redondear } = __m['src/nucleo/numeros'];
+const { enumerar, textoDeAnio, textoDeEpoca } = __m['src/nucleo/texto'];
 const { validarOpciones } = __m['src/generador/validacion'];
 const { elegirAtuendo } = __m['src/generador/seleccion-atuendo'];
 const { armarVestuario } = __m['src/generador/vestuario'];
@@ -6713,22 +6817,23 @@ function generarPersona(opc = {}) {
   const { estilo, barbaId, tocado, rostro } = armarCabeza(opc, atuendo, azar, { etnia, sexo, edad, pal });
   const cuerpo = armarCuerpo(opc, azar, { etnia, sexo, edad, anio });
 
+  const deEtnias = (campo) => (etnia ?? []).map((x) => x.e[campo]);
   estimarPorEtnia({ opc, etnia, sexo, edad, anio, cuerpo, barbaId }, estimaciones);
   return {
     semilla, titulo: aMedida ? 'Vestuario a medida' : atuendo.nombre,
     descripcion: aMedida
       ? `${quienEs(sexo, edad)} con vestuario a medida (${prendas.map((p) => p.nombre ?? p.id ?? p.plantilla).join(', ')}).`
-      : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeAnio(atuendo.epoca[0])} a ${textoDeAnio(atuendo.epoca[1])}).`,
+      : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeEpoca(atuendo.epoca)}).`,
     sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase, anioRopa: vestuario.anioRopa,
     cuerpo, rostro, piel,
     cabello: { estilo, color: colorPelo }, barba: { estilo: barbaId, color: colorPelo }, tocado,
     prendas, paleta: pal, nombresPaleta,
     coloresPrendas: prendas.filter((p) => p.colorInfo).map((p) => ({ prenda: p.id, nombre: p.nombre, roles: p.colorInfo })),
-    etnia: etnia ? etnia.map((x) => ({ id: x.e.id, nombre: x.e.nombre, peso: Math.round(x.peso * 100) / 100 })) : null,
+    etnia: etnia ? etnia.map((x) => ({ id: x.e.id, nombre: x.e.nombre, peso: redondear(x.peso, 2) })) : null,
     estimaciones, avisos,
-    confianza: menorConfianza([atuendo.confianza, ...(etnia ? etnia.map((x) => x.e.confianza) : [])]),
-    notas: [aMedida ? '' : atuendo.nota, ...(etnia ? etnia.map((x) => x.e.nota) : [])].filter(Boolean),
-    fuentes: [...new Set([aMedida ? '' : atuendo.fuente, ...(etnia ? etnia.map((x) => x.e.fuente) : [])].filter(Boolean))],
+    confianza: menorConfianza([atuendo.confianza, ...deEtnias('confianza')]),
+    notas: [aMedida ? '' : atuendo.nota, ...deEtnias('nota')].filter(Boolean),
+    fuentes: [...new Set([aMedida ? '' : atuendo.fuente, ...deEtnias('fuente')].filter(Boolean))],
     detalle: opc.detalle ?? 'medio', contorno: opc.contorno ?? 'ninguno', fondo: opc.fondo ?? 'ninguno',
     ...(opc.vista === 'espalda' ? { vista: 'espalda' } : {}),
   };

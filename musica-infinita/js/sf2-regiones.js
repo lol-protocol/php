@@ -8,8 +8,8 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const { G, MUESTRA_DERECHA, MUESTRA_IZQUIERDA, MUESTRA_OGG } = enNode ? require('./sf2-generadores.js') : raiz.Sf2Generadores;
-  const { acotar } = enNode ? require('./sf2-bytes.js') : raiz.Sf2Bytes;
   const { concava, controlesCon, MODS_POR_OMISION, repiteMod, aplicarMods, sobreescribeVelocidad } = enNode ? require('./sf2-moduladores.js') : raiz.Sf2Moduladores;
+  const { acotar } = enNode ? require('./comun.js') : raiz.Comun;
 
   function buscarPreset(sf, banco, programa) {
     return sf.presets.get(banco + ':' + programa) || (banco === 128 ? sf.presets.get('128:0') : null) || sf.presets.get('0:' + programa) || sf.presets.get('0:0') || sf.presets.values().next().value || null;
@@ -22,7 +22,12 @@
   }
 
   function hzLfo(cents) {
-    return 8.176 * Math.pow(2, Math.max(-16000, Math.min(4500, cents)) / 1200);
+    return 8.176 * Math.pow(2, acotar(cents, -16000, 4500) / 1200);
+  }
+
+  /** Lo que un par de generadores mueve una dirección: el fino en muestras y el grueso en bloques de 32768. */
+  function desplazamiento(g, direccion) {
+    return g[G[direccion + 'Offset']] + 32768 * g[G[direccion + 'CoarseOffset']];
   }
 
   /**
@@ -63,28 +68,17 @@
       g[G.modLfoToVolume] = acotar(g[G.modLfoToVolume], -960, 960);
       const comprimida = (m.tipo & MUESTRA_OGG) !== 0;
       const raizNota = g[G.overridingRootKey] >= 0 ? g[G.overridingRootKey] : m.tono === 255 ? 60 : m.tono;
-      let inicio;
-      let fin;
-      let loopIni;
-      let loopFin;
-      if (comprimida) {
-        // SoundFont 3: inicio y fin son bytes del bloque; los bucles, muestras desde el inicio
-        // de la propia muestra ya decodificada.
-        inicio = 0;
-        fin = 0;
-        loopIni = m.loopIni + g[G.startloopAddrsOffset] + 32768 * g[G.startloopAddrsCoarseOffset];
-        loopFin = m.loopFin + g[G.endloopAddrsOffset] + 32768 * g[G.endloopAddrsCoarseOffset];
-      } else {
-        inicio = m.inicio + g[G.startAddrsOffset] + 32768 * g[G.startAddrsCoarseOffset];
-        fin = m.fin + g[G.endAddrsOffset] + 32768 * g[G.endAddrsCoarseOffset];
-        loopIni = m.loopIni + g[G.startloopAddrsOffset] + 32768 * g[G.startloopAddrsCoarseOffset];
-        loopFin = m.loopFin + g[G.endloopAddrsOffset] + 32768 * g[G.endloopAddrsCoarseOffset];
-      }
+      // SoundFont 3: inicio y fin son bytes del bloque (no se desplazan) y los bucles, muestras desde el
+      // inicio de la propia muestra ya decodificada.
+      const inicio = comprimida ? 0 : m.inicio + desplazamiento(g, 'startAddrs');
+      const fin = comprimida ? 0 : m.fin + desplazamiento(g, 'endAddrs');
+      const loopIni = m.loopIni + desplazamiento(g, 'startloopAddrs');
+      const loopFin = m.loopFin + desplazamiento(g, 'endloopAddrs');
       const teclaEfectiva = g[G.keynum] >= 0 ? g[G.keynum] : nota;
       const cents = acotar((teclaEfectiva - raizNota) * g[G.scaleTuning] + g[G.coarseTune] * 100 + g[G.fineTune] + m.correccion, -14400, 14400);
       const decaimiento = g[G.decayVolEnv] + (60 - teclaEfectiva) * g[G.keynumToVolEnvDecay];
       const sostenido = g[G.holdVolEnv] + (60 - teclaEfectiva) * g[G.keynumToVolEnvHold];
-      const sustainCb = Math.max(0, Math.min(1440, g[G.sustainVolEnv]));
+      const sustainCb = acotar(g[G.sustainVolEnv], 0, 1440);
       // muestras enlazadas: la izquierda a la izquierda y la derecha a la derecha, si la zona no dice otra cosa
       let pan = g[G.pan];
       if (pan === 0 && (m.tipo & MUESTRA_IZQUIERDA)) pan = -500;
@@ -94,7 +88,7 @@
       const modLfo = { centsPitch: g[G.modLfoToPitch], centsFiltro: g[G.modLfoToFilterFc], cbVolumen: g[G.modLfoToVolume] };
       const modEnvPitch = g[G.modEnvToPitch];
       const modEnvFiltro = g[G.modEnvToFilterFc];
-      const sustainMod = Math.max(0, Math.min(1000, g[G.sustainModEnv]));
+      const sustainMod = acotar(g[G.sustainModEnv], 0, 1000);
 
       out.push({
         muestra: r.muestra,
@@ -108,7 +102,7 @@
         relacion: Math.pow(2, cents / 1200), // playbackRate sobre la muestra a su propia frecuencia
         semitonos: cents / 100,
         ganancia: Math.pow(10, -Math.max(0, g[G.initialAttenuation]) / 200),
-        pan: Math.max(-1, Math.min(1, pan / 500)),
+        pan: acotar(pan / 500, -1, 1),
         env: {
           retardo: seg(g[G.delayVolEnv]),
           ataque: seg(g[G.attackVolEnv]),
@@ -136,7 +130,7 @@
             centsFiltro: modEnvFiltro,
           }
           : null,
-        reverb: Math.max(0, Math.min(1000, g[G.reverbEffectsSend])) / 1000,
+        reverb: acotar(g[G.reverbEffectsSend], 0, 1000) / 1000,
         claseExclusiva: g[G.exclusiveClass],
       });
     }

@@ -12,9 +12,7 @@ final class PhoneDirectoryTable
         'full_name' => ['string', 'NOT NULL'],
         'street' => ['string', 'NOT NULL'],
         'phone_number' => ['string'],
-        'record_date' => ['datetime', 'DEFAULT CURRENT_TIMESTAMP'],
-        'created_at' => ['datetime', 'DEFAULT CURRENT_TIMESTAMP'],
-        'updated_at' => ['datetime', 'DEFAULT CURRENT_TIMESTAMP'],
+        ...TimestampColumns::COLUMNS,
     ];
 
     public const ADDED_COLUMNS = [
@@ -38,7 +36,8 @@ final class PhoneDirectoryTable
         'surname_soundex', 'surname_phonetic', 'full_name_folded', 'street_folded',
     ];
 
-    public const BACKFILL_SELECT = 'SELECT id, full_name, street, language FROM phone_directory WHERE surname_soundex IS NULL OR full_name_folded IS NULL';
+    // raw_name: full_name ("Juan García López") ya no dice cuál es el primer apellido.
+    public const BACKFILL_SELECT = 'SELECT id, raw_name, full_name, street, language FROM phone_directory WHERE surname_soundex IS NULL OR full_name_folded IS NULL';
 
     public const BACKFILL_UPDATE = <<<'SQL'
         UPDATE phone_directory

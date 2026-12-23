@@ -71,7 +71,13 @@
     return out;
   }
 
+  /** Comprueba que haya al menos un canal de audio: sin él, los errores de más adentro no dicen nada. */
+  function exigirCanales(canales) {
+    if (!Array.isArray(canales) || !canales.length) throw new TypeError('Se esperaba al menos un canal de audio');
+  }
+
   const API = {
+    exigirCanales: exigirCanales,
     unir: unir,
     Bits: Bits,
   };

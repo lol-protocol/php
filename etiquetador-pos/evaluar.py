@@ -26,10 +26,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from descargar_corpus import comprobar_idioma
+from descargar_corpus import exigir_corpus
 from etiquetador.conllu import leer
 from etiquetador.etiquetador import UPOS, Etiquetador
 from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
+from etiquetador.linea_de_comandos import agregar_idioma, agregar_informe, entregar_informe
 from etiquetador.markdown import miles, porcentaje, tabla, tabla_confusiones
 from etiquetador.perceptron import normalizar
 
@@ -169,31 +170,17 @@ def informe(r, por_etiqueta, confusiones, metadatos, idioma=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--corpus", required=True, help="carpeta con los .conllu de descargar_corpus.py")
-    ap.add_argument("--idioma", default="spa", choices=sorted(IDIOMAS), help="código ISO 639-3 (spa por omisión)")
-    ap.add_argument("--escribir", action="store_true", help="guarda el informe (evaluacion.md, o evaluacion-<idioma>.md)")
-    ap.add_argument("--comprobar", action="store_true", help="falla si el informe guardado no coincide")
+    agregar_idioma(ap)
+    agregar_informe(ap)
     ap.add_argument("--minimo", type=float, help="falla si el porcentaje de UPOS correctas baja de este valor")
     args = ap.parse_args(argv)
     idioma = buscar_idioma(args.idioma)
-    errores = comprobar_idioma(args.corpus, idioma)
-    if errores:
-        sys.exit("El corpus no es el fijado en fuentes.sha256:\n" + "\n".join(errores))
+    exigir_corpus(args.corpus, idioma)
     et = Etiquetador.cargar(idioma=idioma.codigo)
     r, por_etiqueta, confusiones = evaluar(args.corpus, et, Etiquetador.cargar(usar_lexico=False, idioma=idioma.codigo), idioma)
     texto = informe(r, por_etiqueta, confusiones, et.metadatos, idioma)
-    ruta = CARPETA / idioma.informe
-    codigo = 0
-    if args.escribir:
-        ruta.write_text(texto, encoding="utf-8")
-        print(f"Escrito {ruta.name}.")
-    elif args.comprobar:
-        if not ruta.is_file() or ruta.read_text(encoding="utf-8") != texto:
-            print(f"ERROR: {ruta.name} no está al día; corre python3 evaluar.py --idioma {idioma.codigo} --corpus … --escribir", file=sys.stderr)
-            codigo = 1
-        else:
-            print(f"{ruta.name} al día.")
-    else:
-        print(texto)
+    codigo = entregar_informe(CARPETA / idioma.informe, texto, args,
+                              f"python3 evaluar.py --idioma {idioma.codigo} --corpus … --escribir")
     acierto = porcentaje(r["bien"], r["palabras"])
     if args.minimo is not None and acierto < args.minimo:
         print(f"ERROR: {acierto:.2f} % de UPOS correctas, menos que el mínimo de {args.minimo} %.", file=sys.stderr)

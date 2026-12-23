@@ -9,6 +9,7 @@ use PortadasSvg\Dibujo\EstiloDelAutor;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Frases;
 use PortadasSvg\Libro\Libro;
+use PortadasSvg\Texto\TamanoDeLetra;
 
 /**
  * Los rótulos de una portada: el autor, el traductor, el volumen, la cita y el pie con la editorial (el texto en sí lo escribe `Parrafos`).
@@ -45,7 +46,7 @@ trait Rotulos
     /** El autor en mayúsculas de su idioma, espaciado, en una línea que cabe en `ancho`. */
     protected function rotuloDelAutor(Libro $libro, float $x, float $y, float $ancho, string $anclaje, EstiloDelAutor $autor): string
     {
-        return $this->rotulo(Mayusculas::de($libro->textos->autor, $libro->idioma), $x, $y, $ancho, $autor->max, $autor->min, $anclaje, $autor->color, ['letter-spacing' => $autor->espaciado] + $autor->estilo);
+        return $this->rotulo(Mayusculas::de($libro->textos->autor, $libro->idioma), $x, $y, $ancho, new TamanoDeLetra($autor->max, $autor->min), $anclaje, $autor->color, ['letter-spacing' => $autor->espaciado] + $autor->estilo);
     }
 
     /** El autor en mayúsculas espaciadas y, justo debajo, «Traducción de …» (a `$separacion` de su línea base). */
@@ -72,6 +73,6 @@ trait Rotulos
             return '';
         }
 
-        return $this->rotulo(Frases::texto($libro->idioma, 'traduccion_rotulo', ['traductor' => $libro->textos->traductor]), $x, $y, $ancho, self::TRADUCTOR_TAMANO_MAX, self::TRADUCTOR_TAMANO_MIN, $anclaje, $libro->colores['texto'], $extra);
+        return $this->rotulo(Frases::texto($libro->idioma, 'traduccion_rotulo', ['traductor' => $libro->textos->traductor]), $x, $y, $ancho, new TamanoDeLetra(self::TRADUCTOR_TAMANO_MAX, self::TRADUCTOR_TAMANO_MIN), $anclaje, $libro->colores['texto'], $extra);
     }
 }

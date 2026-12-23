@@ -7,6 +7,7 @@ namespace PortadasSvg\Dibujo\Rasgos;
 use PortadasSvg\Dibujo\Svg;
 use PortadasSvg\Texto\Fuentes;
 use PortadasSvg\Texto\OrdenVisual;
+use PortadasSvg\Texto\TamanoDeLetra;
 use PortadasSvg\Texto\Texto;
 
 /**
@@ -31,10 +32,10 @@ trait Parrafos
      *
      * @param array<string, float|int|string> $extra atributos extra, como letter-spacing o font-style
      */
-    protected function rotulo(string $texto, float $x, float $y, float $ancho, float $tamanoMax, float $tamanoMin, string $anclaje, string $color, array $extra = []): string
+    protected function rotulo(string $texto, float $x, float $y, float $ancho, TamanoDeLetra $tamano, string $anclaje, string $color, array $extra = []): string
     {
         $espaciado = (float) ($extra['letter-spacing'] ?? 0.0);
-        $ajuste = Texto::unaLinea($texto, $ancho, $tamanoMax, $tamanoMin, $this->medidaDe($extra), $espaciado);
+        $ajuste = Texto::unaLinea($texto, $ancho, $tamano, $this->medidaDe($extra), $espaciado);
 
         return $this->parrafo([$ajuste['texto']], $x, $y, $ajuste['tamano'], $anclaje, $color, $extra, $ancho);
     }

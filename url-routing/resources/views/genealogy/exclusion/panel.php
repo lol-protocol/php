@@ -17,28 +17,24 @@ la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
 <?php endif; ?>
 <?php foreach ($pendientes as $s): ?>
 <section>
-    <h3>Persona <a href="<?= esc(enlace('persona', $s['persona_id'])) ?>"><?= esc($s['persona_id']) ?></a><?php $creadoEn = $s['creada_en']; include __DIR__ . '/../_partials/espera.php'; ?></h3>
+    <h3>Persona <?= ancla(enlace('persona', $s['persona_id']), $s['persona_id']) ?><?php $creadoEn = $s['creada_en']; include __DIR__ . '/../_partials/espera.php'; ?></h3>
     <dl class="ficha">
         <dt>Pide</dt><dd><?= esc($solicitantes[$s['solicitante']] ?? $s['solicitante']) ?></dd>
         <dt>Motivo</dt><dd><?= esc($motivos[$s['motivo']] ?? $s['motivo']) ?></dd>
-        <dt>Historial</dt><dd><ul class="lista">
-<?php foreach ($s['eventos'] as $e): ?>
-            <li><?= esc($e['ocurrido_en']) ?> · <?= esc($hechos[$e['tipo']] ?? $e['tipo']) ?> · <?= esc($e['actor']) ?></li>
-<?php endforeach; ?>
-        </ul></dd>
+<?php $eventos = $s['eventos']; include __DIR__ . '/_historial.php'; ?>
     </dl>
     <form action="/x/" method="post">
         <?= campo_csrf() ?>
-        <input type="hidden" name="exclusion" value="<?= esc($s['id']) ?>">
-        <input type="hidden" name="accion" value="verificar">
+        <?= campo_oculto('exclusion', $s['id']) ?>
+        <?= campo_oculto('accion', 'verificar') ?>
         <p><label>Prueba que viste (hasta 1000 caracteres: qué documento y qué comprobaste, no una copia)<br>
         <textarea name="prueba" rows="3" cols="60" maxlength="1000" required></textarea></label></p>
         <p><button type="submit">Verificar: ocultar a la persona</button></p>
     </form>
     <form action="/x/" method="post">
         <?= campo_csrf() ?>
-        <input type="hidden" name="exclusion" value="<?= esc($s['id']) ?>">
-        <input type="hidden" name="accion" value="rechazar">
+        <?= campo_oculto('exclusion', $s['id']) ?>
+        <?= campo_oculto('accion', 'rechazar') ?>
         <p><label>Razón del rechazo
         <select name="razon" required>
 <?php foreach ($razones as $clave => $etiqueta): ?>
@@ -58,19 +54,15 @@ la escribes tú, no la ve nadie más aquí, y no entra al historial.</p>
 <?php endif; ?>
 <?php foreach ($activas as $s): ?>
 <section>
-    <h3>Persona <a href="<?= esc(enlace('persona', $s['persona_id'])) ?>"><?= esc($s['persona_id']) ?></a></h3>
+    <h3>Persona <?= ancla(enlace('persona', $s['persona_id']), $s['persona_id']) ?></h3>
     <dl class="ficha">
         <dt>Pidió</dt><dd><?= esc($solicitantes[$s['solicitante']] ?? $s['solicitante']) ?> · <?= esc($motivos[$s['motivo']] ?? $s['motivo']) ?></dd>
-        <dt>Historial</dt><dd><ul class="lista">
-<?php foreach ($s['eventos'] as $e): ?>
-            <li><?= esc($e['ocurrido_en']) ?> · <?= esc($hechos[$e['tipo']] ?? $e['tipo']) ?> · <?= esc($e['actor']) ?></li>
-<?php endforeach; ?>
-        </ul></dd>
+<?php $eventos = $s['eventos']; include __DIR__ . '/_historial.php'; ?>
     </dl>
     <form action="/x/" method="post">
         <?= campo_csrf() ?>
-        <input type="hidden" name="exclusion" value="<?= esc($s['id']) ?>">
-        <input type="hidden" name="accion" value="revocar">
+        <?= campo_oculto('exclusion', $s['id']) ?>
+        <?= campo_oculto('accion', 'revocar') ?>
         <p><button type="submit">Revocar: la persona se vuelve a mostrar</button></p>
     </form>
 </section>

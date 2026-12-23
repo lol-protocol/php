@@ -10,6 +10,7 @@ use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
 use PortadasSvg\Libro\Libro;
 use PortadasSvg\Texto\Fuentes;
+use PortadasSvg\Texto\TamanoDeLetra;
 use PortadasSvg\Texto\Texto;
 
 /**
@@ -75,10 +76,9 @@ trait Lomo
         // Si el volumen va en la insignia, no se repite en el texto girado.
         $volumen = $conInsignia ? '' : $this->rotuloDeVolumen($libro);
         $completo = Partes::unir([$libro->textos->titulo, $libro->textos->autor, $volumen]);
-        $texto = Texto::unaLinea($completo, $largo, min(self::LOMO_TAMANO_MAX, $panel->ancho * self::LOMO_TAMANO_ANCHO), self::LOMO_TAMANO_MIN, $this->medidaDe());
+        $texto = Texto::unaLinea($completo, $largo, new TamanoDeLetra(min(self::LOMO_TAMANO_MAX, $panel->ancho * self::LOMO_TAMANO_ANCHO), self::LOMO_TAMANO_MIN), $this->medidaDe());
 
-        // El texto va girado 90°. Al girarlo, la línea base queda en x y las letras crecen hacia un lado
-        // u otro según el sentido; se corre x para que el texto quede centrado en el lomo.
+        // Girado 90°, la línea base queda en x y las letras crecen hacia un lado u otro según el sentido: se corre x para centrarlo.
         $sentido = $libro->lomoDireccion === 'abajo-arriba' ? -1 : 1;
         $x = $panel->x + $panel->ancho / 2 - $sentido * self::LOMO_CENTRADO * $texto['tamano'];
         $y = $panel->y + $panel->alto / 2;

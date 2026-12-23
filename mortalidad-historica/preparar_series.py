@@ -1,4 +1,5 @@
 """Series por década: promedios, bandas y la esperanza a los 5 años derivada."""
+import math
 from preparar_constantes import BANDAS, DECADAS, EDAD_MEDIA_MUERTE_ANTES_DE_5
 
 
@@ -26,7 +27,7 @@ def promedios_por_decada(serie, desde=DECADAS[0], hasta=DECADAS[-1] + 9):
     for anio, valor in serie.items():
         if desde <= anio <= hasta:
             por_decada.setdefault(decada_de(anio), {})[anio] = valor
-    return {d: sum(v.values()) / 10 for d, v in sorted(por_decada.items()) if len(v) == 10}
+    return {d: math.fsum(v.values()) / 10 for d, v in sorted(por_decada.items()) if len(v) == 10}
 
 
 def banda_de(decada):
@@ -43,4 +44,4 @@ def promedios_con_datos(serie, desde, hasta):
     for anio, valor in serie.items():
         if desde <= anio <= hasta:
             por_decada.setdefault(decada_de(anio), []).append(valor)
-    return {d: sum(v) / len(v) for d, v in sorted(por_decada.items())}
+    return {d: math.fsum(v) / len(v) for d, v in sorted(por_decada.items())}

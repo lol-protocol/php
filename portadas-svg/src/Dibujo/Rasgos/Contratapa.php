@@ -8,6 +8,7 @@ use PortadasSvg\Dibujo\Adornos\Motivo;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
 use PortadasSvg\Libro\Libro;
+use PortadasSvg\Texto\TamanoDeLetra;
 use PortadasSvg\Texto\Texto;
 
 /**
@@ -52,17 +53,17 @@ trait Contratapa
         $alto = $panel->alto * self::CONTRATAPA_TEXTO_ALTO;
         if ($libro->textos->cita !== '') {
             $estilo = $this->estiloDeCita();
-            $cita = Texto::ajustar('«' . $libro->textos->cita . '»', $ancho, self::CITA_ALTO, self::CITA_TAMANO_MAX, self::CITA_TAMANO_MIN, $this->medidaDe($estilo), self::INTERLINEADO, true);
+            $cita = Texto::ajustar('«' . $libro->textos->cita . '»', $ancho, self::CITA_ALTO, new TamanoDeLetra(self::CITA_TAMANO_MAX, self::CITA_TAMANO_MIN), $this->medidaDe($estilo), self::INTERLINEADO, true);
             $svg .= $this->parrafo($cita['lineas'], $x, $y + $cita['tamano'] * self::ASCENDENTE, $cita['tamano'], 'start', $colores['texto'], $estilo);
             $firma = $y + $cita['tamano'] * self::ASCENDENTE + (count($cita['lineas']) - 1) * $cita['tamano'] * self::INTERLINEADO + $cita['tamano'] * self::DESCENDENTE + self::CITA_AUTOR_SEPARACION + self::CITA_AUTOR_TAMANO * self::ASCENDENTE;
-            $svg .= $this->rotulo('— ' . $libro->textos->autor, $x, $firma, $ancho, self::CITA_AUTOR_TAMANO, self::CONTRATAPA_TAMANO_MIN, 'start', $colores['acento']);
+            $svg .= $this->rotulo('— ' . $libro->textos->autor, $x, $firma, $ancho, new TamanoDeLetra(self::CITA_AUTOR_TAMANO, self::CONTRATAPA_TAMANO_MIN), 'start', $colores['acento']);
             $gastado = $firma + self::CITA_AUTOR_TAMANO * self::DESCENDENTE + self::CITA_SEPARACION - $y;
             $y += $gastado;
             $alto -= $gastado;
         }
         $fin = $y;
         if ($libro->textos->contratapa !== '') {
-            $texto = Texto::ajustar($libro->textos->contratapa, $ancho, $alto, self::CONTRATAPA_TAMANO_MAX, self::CONTRATAPA_TAMANO_MIN, $this->medidaDe(), self::INTERLINEADO);
+            $texto = Texto::ajustar($libro->textos->contratapa, $ancho, $alto, new TamanoDeLetra(self::CONTRATAPA_TAMANO_MAX, self::CONTRATAPA_TAMANO_MIN), $this->medidaDe(), self::INTERLINEADO);
             $svg .= $this->parrafo($texto['lineas'], $x, $y + $texto['tamano'] * self::ASCENDENTE, $texto['tamano'], 'start', $colores['texto'], [], $ancho);
             $fin = $y + count($texto['lineas']) * $texto['tamano'] * self::INTERLINEADO;
         }

@@ -21,7 +21,7 @@ trait Confirmacion
      */
     public function confirm(array $params = []): string
     {
-        $denegado = $this->exigirMetodo('GET', 'HEAD', 'POST');
+        $denegado = $this->exigirMetodoDeFormulario();
         if ($denegado !== null) {
             return $denegado;
         }
@@ -31,33 +31,29 @@ trait Confirmacion
         }
         $direccion = self::direccion();
         if ($direccion === null) {
-            $this->flash('Primero indica a dónde enviamos tu compra.');
-            return $this->redirect('/p/1/');
+            return $this->redirectConAviso('Primero indica a dónde enviamos tu compra.', '/p/1/');
         }
         [$lineas, $moneda, $total] = $resumen;
 
-        if (!$this->esPost()) {
-            return view('pos/checkout/confirm', ['lineas' => $lineas, 'moneda' => $moneda, 'total' => $total, 'direccion' => $direccion]);
-        }
-
-        if (!$this->validateCsrfToken()) {
-            return $this->handleForbidden();
+        $sinEnviar = $this->paginaSinEnviar(static fn(): string => view(
+            'pos/checkout/confirm',
+            ['lineas' => $lineas, 'moneda' => $moneda, 'total' => $total, 'direccion' => $direccion]
+        ));
+        if ($sinEnviar !== null) {
+            return $sinEnviar;
         }
 
         $carrito = new Cart();
         try {
             $orden = (new OrdenRepository($this->db()))->crear($carrito->items(), $direccion, self::DEFAULT_USER_ID);
         } catch (SinStock $e) {
-            $this->flash("Ya no queda stock suficiente de {$e->nombre}: revisa tu carrito.");
-            return $this->redirect('/c/');
+            return $this->redirectConAviso("Ya no queda stock suficiente de {$e->nombre}: revisa tu carrito.", '/c/');
         }
 
         $carrito->vaciar();
         SessionManager::getInstance()->ensureStarted();
         unset($_SESSION['envio']);
         $_SESSION[self::SESION_ORDENES][] = $orden['codigo'];
-        $this->flash('¡Gracias! Recibimos tu orden. Guarda este enlace para seguirla.');
-
-        return $this->redirect(enlace('orden', $orden['codigo']));
+        return $this->redirectConAviso('¡Gracias! Recibimos tu orden. Guarda este enlace para seguirla.', enlace('orden', $orden['codigo']));
     }
 }

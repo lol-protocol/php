@@ -12,8 +12,8 @@ export type Confianza = 'alta' | 'media' | 'baja';
 export interface Paleta { A: string; B: string; C: string; D: string }
 
 export interface Pose {
-  brazoLibre?: unknown;
-  manos?: 'juntas' | 'plegaria' | 'cruzados' | 'jarras' | 'espalda';
+  brazoLibre?: 'abajo' | 'cintura' | 'bolsillo' | 'pecho' | 'espalda' | 'menton' | 'visera' | 'extendido';
+  manos?: 'juntas' | 'plegaria' | 'cruzados' | 'jarras' | 'espalda' | 'muneca' | 'pecho' | 'abiertas' | 'pensativo';
   carga?: unknown;
   cabeza?: unknown;
   saludoEstilo?: 'alto' | 'medio' | 'bajo' | 'inclinado';

@@ -23,7 +23,7 @@ trait SingleLanguageStreaming
     {
         $blocks = LineBlocks::split(
             $lines,
-            fn (string $line): bool => preg_match($this->getPatterns()['line_separator'], $line) === 1,
+            LineBlocks::isSeparator(...),
             // Most historical directories print one full record per line rather than one field per
             // line; try that shape before falling back to the original multi-line block assumption.
             // Invalid UTF-8 would crash the splitter's /u regex; such lines fall through to the block
@@ -34,79 +34,70 @@ trait SingleLanguageStreaming
         );
         foreach ($blocks as $block) {
             if (isset($block['single'])) {
-                $this->finalizeEntry($block['single'], $block['line']);
+                $entry = $this->finalizeEntry($block['single'], $block['line']);
+                if ($entry !== null) {
+                    yield $entry;
+                }
             } else {
-                $this->processBuffer($block['block'], $block['start']);
+                yield from $this->blockEntries($block['block'], $block['start']);
             }
-            yield from $this->entriesSoFar();
         }
     }
 
     /**
-     * The entries finalizeEntry() has produced since the last call, handed over.
-     *
+     * @param list<string> $lines
      * @return \Generator<int, PhoneDirectoryEntry>
      */
-    private function entriesSoFar(): \Generator
+    private function blockEntries(array $lines, int $startLine): \Generator
     {
-        $taken = $this->pending;
-        $this->pending = [];
-
-        foreach ($taken as $entry) {
-            yield $entry;
-        }
-    }
-
-    /** @param list<string> $lines */
-    private function processBuffer(array $lines, int $startLine): void
-    {
-        foreach (BlockReader::read($lines, fn($line) => LineFacts::of($line, 'en', $this->getPatterns()['phone_pattern'])) as $record) {
-            $this->finalizeEntry(
+        $phoneRegex = PhonePattern::getValidatedRegex();
+        foreach (BlockReader::read($lines, fn($line) => LineFacts::of($line, 'en', $phoneRegex)) as $record) {
+            $entry = $this->finalizeEntry(
                 ['name' => $record['name'], 'phone' => $record['phone'], 'street' => $record['street']],
                 $startLine + $record['offset']
             );
+            if ($entry !== null) {
+                yield $entry;
+            }
         }
     }
 
-    /** @param RawEntry $data */
-    private function finalizeEntry(array $data, int $startLine): void
+    /**
+     * The record as an entry; null when it is not one, and then why is in getErrors().
+     *
+     * @param RawEntry $data
+     */
+    private function finalizeEntry(array $data, int $startLine): ?PhoneDirectoryEntry
     {
         // validateEntry() ya rechaza el null; las dos comparaciones le dicen a PHPStan que name y street son texto.
         if (!$this->validateEntry($data) || $data['name'] === null || $data['street'] === null) {
-            $this->parseErrors[] = [
-                'line' => $startLine,
-                'reason' => 'Missing required fields (name and street)',
-                'data' => $data,
-            ];
-            return;
+            return $this->rejected($data, $startLine, 'Missing required fields (name and street)');
         }
 
         // Rejected here so one badly-encoded line becomes a parse error instead of aborting a whole batch insert.
         if (!Utf8::allValid($data)) {
-            $this->parseErrors[] = [
-                'line' => $startLine,
-                'reason' => 'Invalid UTF-8 encoding',
-                'data' => $data,
-            ];
-            return;
+            return $this->rejected($data, $startLine, 'Invalid UTF-8 encoding');
         }
 
         try {
-            $entry = new PhoneDirectoryEntry(
+            return new PhoneDirectoryEntry(
                 fullName: $data['name'],
                 countryCode: $this->countryCode,
                 street: $data['street'],
-                phoneNumber: $data['phone'] ?? null,
+                phoneNumber: $data['phone'],
                 sourceDirectoryId: $this->sourceDirectoryId,
                 sourceLine: $startLine
             );
-            $this->pending[] = $entry;
         } catch (\Throwable $e) {
-            $this->parseErrors[] = [
-                'line' => $startLine,
-                'reason' => $e->getMessage(),
-                'data' => $data,
-            ];
+            return $this->rejected($data, $startLine, $e->getMessage());
         }
+    }
+
+    /** @param RawEntry $data */
+    private function rejected(array $data, int $startLine, string $reason): ?PhoneDirectoryEntry
+    {
+        $this->parseErrors[] = ['line' => $startLine, 'reason' => $reason, 'data' => $data];
+
+        return null;
     }
 }

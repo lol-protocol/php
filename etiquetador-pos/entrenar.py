@@ -37,10 +37,11 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from descargar_corpus import carpeta_extra, comprobar_idioma, sha256
-from etiquetador.conllu import leer
+from descargar_corpus import carpeta_extra, exigir_corpus, sha256
+from etiquetador.conllu import comparar, leer, separar
 from etiquetador.etiquetador import ruta_modelo_de
 from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
+from etiquetador.linea_de_comandos import agregar_idioma
 from etiquetador.perceptron import RASGOS_AMPLIADOS, Perceptron
 from etiquetador import porttinari
 from etiquetador.segunda_persona import generar as formas_segunda_persona, generar_otro
@@ -93,24 +94,17 @@ def datos_tokenizador_otro_idioma(oraciones):
 
 
 def precision(modelo, oraciones):
-    bien = total = 0
-    for o in oraciones:
-        palabras = [p for p, _ in o["palabras"]]
-        for (_, verdad), (adivinada, _) in zip(o["palabras"], modelo.etiquetar(palabras)):
-            bien += verdad == adivinada
-            total += 1
-    return bien / total
+    aciertos = [verdad == salio for _, pares in comparar(modelo.etiquetar, oraciones) for verdad, salio in pares]
+    return sum(aciertos) / len(aciertos)
 
 
 def entrenar(corpus, informar=print, idioma=None):
     idioma = idioma or IDIOMAS["spa"]
     corpus = Path(corpus)
-    errores = comprobar_idioma(corpus, idioma)
-    if errores:
-        sys.exit("El corpus no es el fijado en fuentes.sha256:\n" + "\n".join(errores))
+    exigir_corpus(corpus, idioma)
     train = leer(corpus / idioma.archivo("train"))
     informar(f"train: {len(train)} oraciones, {sum(len(o['palabras']) for o in train)} palabras")
-    oraciones = [([p for p, _ in o["palabras"]], [e for _, e in o["palabras"]]) for o in train]
+    oraciones = [separar(o) for o in train]
     espanol = idioma.codigo == "spa"
     extra = [t for t in idioma.extra if t.entrenar]
     for t in extra:
@@ -118,7 +112,7 @@ def entrenar(corpus, informar=print, idioma=None):
         if t.convenciones == "porttinari":
             nuevas = porttinari.a_bosque(ruta)
         else:
-            nuevas = [([p for p, _ in o["palabras"]], [e for _, e in o["palabras"]]) for o in leer(ruta)]
+            nuevas = [separar(o) for o in leer(ruta)]
         informar(f"train extra {t.corpus}: {len(nuevas)} oraciones, {sum(len(p) for p, _ in nuevas)} palabras")
         oraciones += nuevas
     # las formas de segunda persona salen del corpus principal (el extra, si lo hay, ya es literario)
@@ -151,7 +145,7 @@ def entrenar(corpus, informar=print, idioma=None):
         },
         "perceptron": modelo.a_dict(),
     }
-    if idioma.codigo == "spa":
+    if espanol:
         datos["contracciones"], datos["verbos"] = datos_tokenizador(train)
     else:
         datos["contracciones"], datos["abreviaturas"] = datos_tokenizador_otro_idioma(train)
@@ -172,7 +166,7 @@ def serializar(datos):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--corpus", required=True, help="carpeta con los .conllu de descargar_corpus.py")
-    ap.add_argument("--idioma", default="spa", choices=sorted(IDIOMAS), help="código ISO 639-3 (spa por omisión)")
+    agregar_idioma(ap)
     ap.add_argument("--salida", help="dónde escribir el modelo (por omisión, modelo/<idioma>.json.gz)")
     ap.add_argument("--comprobar", action="store_true", help="no escribe: falla si el modelo guardado difiere")
     args = ap.parse_args(argv)

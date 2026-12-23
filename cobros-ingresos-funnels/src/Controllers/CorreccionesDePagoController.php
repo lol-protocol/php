@@ -22,8 +22,7 @@ final class CorreccionesDePagoController
     public function editar(): void
     {
         $id = Peticion::id();
-        $pagoRepo = new PagoRepository();
-        $pago = $pagoRepo->porId($id);
+        $pago = (new PagoRepository())->porId($id);
         if (Peticion::abortarSiNoExiste($pago, 'Pago no encontrado.')) {
             return;
         }
@@ -31,9 +30,8 @@ final class CorreccionesDePagoController
             return;
         }
 
-        $boleta = $pago['boleta_id'] ? (new BoletaRepository())->porId($pago['boleta_id']) : null;
         if (Peticion::abortarSiConflicto(
-            ReglasDePago::boletaAnuladaCongelaElPago($boleta),
+            self::suBoletaEstaAnulada($pago),
             'La boleta de este pago está anulada y ya tiene su nota de crédito: editarlo descuadraría la devolución.'
         )) {
             return;
@@ -65,15 +63,13 @@ final class CorreccionesDePagoController
     public function anular(): void
     {
         $id = Peticion::id();
-        $pagoRepo = new PagoRepository();
-        $pago = $pagoRepo->porId($id);
+        $pago = (new PagoRepository())->porId($id);
         if (Peticion::abortarSiNoExiste($pago, 'Pago no encontrado.')) {
             return;
         }
 
-        $boleta = $pago['boleta_id'] ? (new BoletaRepository())->porId($pago['boleta_id']) : null;
         if (Peticion::abortarSiConflicto(
-            ReglasDePago::boletaAnuladaCongelaElPago($boleta),
+            self::suBoletaEstaAnulada($pago),
             self::NO_SE_ANULA_UN_PAGO_DE_BOLETA_ANULADA
         )) {
             return;
@@ -92,5 +88,13 @@ final class CorreccionesDePagoController
             'activePage' => 'pagos',
             'titulo' => 'Anular pago',
         ]);
+    }
+
+    /** @param array<string, mixed> $pago */
+    private static function suBoletaEstaAnulada(array $pago): bool
+    {
+        $boleta = $pago['boleta_id'] ? (new BoletaRepository())->porId($pago['boleta_id']) : null;
+
+        return ReglasDePago::boletaAnuladaCongelaElPago($boleta);
     }
 }

@@ -1,9 +1,6 @@
 <?php
-/* Expects $estado (the HTTP status), $titulo (plain text) and $detalleHtml (HTML already escaped, or ''). See ErrorPage::page(). */
-ob_start(); ?>
-<h1><?= esc($estado) ?> - <?= esc($titulo) ?></h1>
-<?php if ($detalleHtml !== ''): ?>
-<p><?= $detalleHtml ?></p>
-<?php endif; ?>
-<p><a href="/"><?= et('error.volver_inicio') ?></a> · <a href="/b/8/"><?= et('error.ver_catalogo') ?></a></p>
-<?php $content = ob_get_clean(); $title = $titulo; $noindex = true; $sinCanonica = true; $traducida = true; include __DIR__ . '/_layout.php';
+/* Expects $estado, $titulo and $detalleHtml: see _partials/error.php and ErrorPage::page(). */
+ob_start();
+$buscar = ['/b/8/', t('error.ver_catalogo')];
+include __DIR__ . '/../_partials/error.php';
+$content = ob_get_clean(); include __DIR__ . '/_layout.php';

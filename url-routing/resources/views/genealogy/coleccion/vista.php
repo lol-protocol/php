@@ -28,7 +28,7 @@ $pintar = static function (array $ids, int $profundidad) use (&$pintar, $enArbol
     echo '<ul' . ($profundidad === 0 ? ' class="arbol"' : '') . '>';
     foreach ($ids as $id) {
         $p = $enArbol[$id];
-        echo '<li><a href="' . esc(enlace('persona', $id)) . '">' . esc($p['nombres'] . ' ' . $p['apellidos']) . '</a>';
+        echo '<li><a href="' . esc(enlace('persona', $id)) . '">' . esc(nombre_completo($p)) . '</a>';
         $pintar($hijosDe[$id] ?? [], $profundidad + 1);
         echo '</li>';
     }

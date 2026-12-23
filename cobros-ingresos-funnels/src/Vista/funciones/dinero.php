@@ -41,20 +41,22 @@ function dinero_en_moneda(float $monto, string $codigoMoneda): string
  * (yen, won) pida enteros. Sin ella (el alta de una boleta, donde el cliente se elige en el mismo formulario) acepta
  * hasta milesimas, la moneda mas fina: con pasos de 0.01 el navegador no dejaba escribir 1.505 dinares. El servidor
  * sigue revisando los decimales de cada moneda.
+ * Con $mayorQue (las boletas: Dinero::UN_CENTAVO) el minimo es el primer monto de la moneda que lo supera.
  */
-function campo_monto(string|int|float|null $valor = null, ?string $codigoMoneda = null): string
+function campo_monto(string|int|float|null $valor = null, ?string $codigoMoneda = null, float $mayorQue = 0.0): string
 {
     $decimales = $codigoMoneda !== null ? \App\Repositories\MonedaRepository::decimales($codigoMoneda) : 3;
     $sinDecimales = $decimales === 0;
     // El paso es la unidad menor de la moneda: 1 (yen), 0.01 o 0.001 (dinar kuwaiti).
-    $minimo = $sinDecimales ? '1' : number_format(1 / (10 ** $decimales), $decimales, '.', '');
+    $paso = $sinDecimales ? '1' : number_format(1 / (10 ** $decimales), $decimales, '.', '');
+    $minimo = $sinDecimales || $mayorQue <= 0.0 ? $paso : number_format($mayorQue + (float) $paso, $decimales, '.', '');
 
     return sprintf(
         '<input type="number" name="monto" id="monto" required min="%s" max="%s" step="%s" value="%s">',
         $minimo,
         // El tope se corta (no se redondea) a los decimales de la moneda: 999999999999.999 en dos decimales es ...99, no 1e12.
         substr(number_format(\App\Dominio\Validacion::MONTO_MAXIMO, 3, '.', ''), 0, 12 + ($decimales > 0 ? 1 + $decimales : 0)),
-        $minimo,
+        $paso,
         e($valor)
     );
 }
@@ -82,4 +84,18 @@ function unidades_por_usd(string $tasa): string
     $unidades = 1 / $valor;
 
     return number_format($unidades, $unidades >= 100 ? 2 : 4);
+}
+
+/** El cambio de una tasa frente a la anterior, con signo y dos decimales ('+1.25%'), o '—' si no hay con que comparar. */
+function cambio_de_tasa(string $tasa, ?string $anterior): string
+{
+    $cambio = $anterior === null ? null : variacion_pct((float) $tasa, (float) $anterior);
+
+    return $cambio === null ? '—' : ($cambio >= 0 ? '+' : '') . porcentaje($cambio, 2);
+}
+
+/** La fecha de una cotizacion hasta el minuto, o «de ejemplo» si nadie actualizo todavia esa tasa. Devuelve HTML. */
+function cotizacion_de_tasa(?string $cotizadaEn): string
+{
+    return $cotizadaEn === null ? '<span class="atenuado">de ejemplo</span>' : e(substr($cotizadaEn, 0, 16));
 }

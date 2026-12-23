@@ -282,6 +282,25 @@ abstract class Analizador
     }
 
     /**
+     * Lo que comparten las páginas de personas fallecidas (Find a Grave, BillionGraves, WikiTree): los campos de
+     * schema.org; el nombre del título si schema.org no lo trae; y como «usuario», el identificador que lleva la dirección.
+     *
+     * @param array{meta: array<string, string>, canonica: ?string, titulo: ?string, persona: ?array<string, string>} $d
+     * @param string $patronId expresión de la dirección, con delimitadores y un solo grupo: el identificador
+     * @param string $colaDelTitulo expresión (sin delimitadores) de lo que el título agrega tras el nombre
+     * @return array{usuario: ?string, nombre: ?string, titular: ?string, lugar: ?string, descripcion: ?string, nacimiento: ?string, muerte: ?string, lugar_nacimiento: ?string, lugar_muerte: ?string}
+     */
+    protected static function personaConIdDeRuta(array $d, ?string $url, string $patronId, string $colaDelTitulo): array
+    {
+        $campos = self::camposDePersona($d['persona']);
+        if ($campos['nombre'] === null && isset($d['meta']['og:title'])) {
+            $campos['nombre'] = trim((string) preg_replace('/\s*(' . $colaDelTitulo . ')$/u', '', $d['meta']['og:title']));
+        }
+        $id = $url !== null && preg_match($patronId, $url, $m) === 1 ? rawurldecode($m[1]) : null;
+        return ['usuario' => $id] + $campos;
+    }
+
+    /**
      * Los campos de una persona de schema.org (JSON-LD o microdatos) tal como los pide `extraer()`.
      * Agregar un campo a `Metadatos` pide cambiarlo aquí y en ningún otro sitio.
      *

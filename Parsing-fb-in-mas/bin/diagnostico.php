@@ -26,10 +26,11 @@ foreach (array_slice($argv, 1) as $arg) {
         $archivo = $arg;
     }
 }
-if ($archivo === null || Lote::esUrl($archivo)) {
+if ($archivo === null) {
     Cli::usoIncorrecto($uso);
 }
-$html = is_file($archivo) ? file_get_contents($archivo) : false;
+Cli::sinUrls([$archivo]);
+$html = Lote::leer($archivo);
 if ($html === false) {
     Cli::noSePudoLeer($archivo);
 }

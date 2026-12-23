@@ -7,6 +7,7 @@ namespace PortadasSvg\Dibujo\Rasgos;
 use PortadasSvg\Dibujo\EstiloDelSubtitulo;
 use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Libro\Libro;
+use PortadasSvg\Texto\TamanoDeLetra;
 use PortadasSvg\Texto\Texto;
 
 /**
@@ -31,7 +32,7 @@ trait Titulos
      */
     protected function tituloYSubtitulo(Libro $libro, float $x, float $ancho, string $anclaje, float $arriba, float $alto, bool $centrar, EstiloDelTitulo $titulo, EstiloDelSubtitulo $subtitulo): string
     {
-        $ajuste = Texto::ajustar($libro->textos->titulo, $ancho, $alto, $titulo->max, $titulo->min, $this->medidaDe($titulo->estilo), self::INTERLINEADO, true);
+        $ajuste = Texto::ajustar($libro->textos->titulo, $ancho, $alto, new TamanoDeLetra($titulo->max, $titulo->min), $this->medidaDe($titulo->estilo), self::INTERLINEADO, true);
         $y = $centrar ? $this->baseline($arriba, $alto, count($ajuste['lineas']), $ajuste['tamano']) : $arriba + $ajuste['tamano'] * self::ASCENDENTE;
         $svg = $this->parrafo($ajuste['lineas'], $x, $y, $ajuste['tamano'], $anclaje, $titulo->color, $titulo->estilo);
         if ($libro->textos->subtitulo === '') {
@@ -39,7 +40,7 @@ trait Titulos
         }
 
         $fin = $y + (count($ajuste['lineas']) - 1) * $ajuste['tamano'] * self::INTERLINEADO;
-        $menor = Texto::ajustar($libro->textos->subtitulo, $ancho, $subtitulo->alto, $subtitulo->max, self::SUBTITULO_TAMANO_MIN, $this->medidaDe($subtitulo->estilo), self::INTERLINEADO, true);
+        $menor = Texto::ajustar($libro->textos->subtitulo, $ancho, $subtitulo->alto, new TamanoDeLetra($subtitulo->max, self::SUBTITULO_TAMANO_MIN), $this->medidaDe($subtitulo->estilo), self::INTERLINEADO, true);
 
         return $svg . $this->parrafo($menor['lineas'], $x, $this->bajoElTitulo($fin, $ajuste['tamano'], $menor['tamano']), $menor['tamano'], $anclaje, $subtitulo->color, $subtitulo->estilo);
     }

@@ -9,12 +9,13 @@ import { armarBrazos } from './brazos.js';
 import { armarPiernas } from './piernas.js';
 export { ALTURA_MAX, ALTURA_MIN, CORPULENCIAS, CORPULENCIA_MAX, CORPULENCIA_MIN, EDAD_MAX, EDAD_MIN, LIENZO, POSTURAS } from './medidas-base.js';
 export { POSE_FIRME, SALUDOS_ESTILO, normalizarPose, poseAleatoria } from './pose.js';
+export { BRAZOS_LIBRES, MANOS } from './brazos.js';
 export { brazoEnU, brazoLado, deformar, lineaEnY, perfilTorso, piernaLado, trazoBrazo, trazoCuello, trazoPie, trazoPierna, trazoTorso } from './miembros.js';
 export { trazoAntebrazo, trazoMano } from './manos.js';
 
 /**
  * Calcula todas las medidas del cuerpo.
- * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura }
+ * opc: { sexo: 'f'|'m', edad (años), corpulencia (nombre o número), altura (cm, opcional), postura, vista ('espalda': los brazos como se ven por detrás) }
  */
 export function medidas(opc = {}) {
   if (opc.sexo !== undefined && opc.sexo !== 'f' && opc.sexo !== 'm') throw new Error(`Sexo no válido: ${JSON.stringify(opc.sexo)}. Valores posibles: 'f' o 'm'.`);
@@ -46,7 +47,7 @@ export function medidas(opc = {}) {
   const ambas = opc.saludo === 'ambas' || opc.saludo === 'ambos';
   const saludoLado = opc.saludo === 'derecha' ? -1 : opc.saludo === 'izquierda' ? 1 : 0;
   const saludoLados = ambas ? [-1, 1] : saludoLado ? [saludoLado] : [];
-  const brazos = armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados });
+  const brazos = armarBrazos({ w, y, H, pose, grados0, saludoLado, saludoLados, deEspalda: opc.vista === 'espalda' });
   const piernas = armarPiernas({ w, y, H, suelo, pose });
 
   return { sexo, edad, corpulencia: corp, cm, H, cx, top, suelo, y, w, grados: grados0, pose, brazos, saludoLado, saludoLados, piernas, cabezas, u, hombroX: w.hombro };

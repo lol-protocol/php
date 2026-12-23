@@ -106,7 +106,8 @@ Si cambias el código del modelo o del tokenizador, vuelve a entrenar y a evalua
 | `etiquetador/idiomas.py` | Los idiomas y el corpus fijado de cada uno (ver [`idiomas.md`](idiomas.md)). |
 | `etiquetador/lexico.py` | Carga el léxico de colores de `Listado-colores/exportes/lexico-ud.tsv` (solo español) como restricción: para «rosa» el modelo elige entre ADJ y NOUN. Solo por forma exacta, así que «Rosa» con mayúscula puede seguir siendo un nombre. |
 | `etiquetador/etiquetador.py` | Junta tokenizador, modelo y léxico; salidas JSON y CoNLL-U. |
-| `etiquetador/conllu.py` | Lee archivos CoNLL-U. |
+| `etiquetador/conllu.py` | El único lector de archivos CoNLL-U (lo usan el corpus, `oro/` y Porttinari), y comparar las etiquetas de un corpus con las que salen. |
+| `etiquetador/linea_de_comandos.py` | Lo que comparten los scripts: la opción `--idioma`, y guardar, comprobar o imprimir un informe. |
 | `etiquetador/markdown.py` | Lo que comparten los dos informes de evaluación: porcentajes, miles y tablas Markdown (también la de confusiones y la de fuentes). |
 | `modelo/spa.json.gz` | El modelo de español (los demás, `modelo/<código>.json.gz`), con lo que el tokenizador aprendió del corpus. Generado por `entrenar.py`. |
 | `evaluacion.md` | La precisión medida en español (la de cada idioma, `evaluacion-<código>.md`). Generado por `evaluar.py`. |

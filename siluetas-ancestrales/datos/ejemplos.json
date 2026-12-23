@@ -662,6 +662,59 @@
     }
   },
   {
+    "archivo": "gesto-pensativo",
+    "opciones": {
+      "atuendo": "europa-xix-mayor",
+      "semilla": 2,
+      "sexo": "m",
+      "edad": 70,
+      "saludo": "ninguno",
+      "pose": {
+        "manos": "pensativo"
+      }
+    }
+  },
+  {
+    "archivo": "gesto-mano-de-visera",
+    "opciones": {
+      "atuendo": "tamil-hombre",
+      "semilla": 4,
+      "sexo": "m",
+      "edad": 30,
+      "saludo": "ninguno",
+      "pose": {
+        "brazoLibre": "visera"
+      }
+    }
+  },
+  {
+    "archivo": "gesto-brazos-abiertos",
+    "opciones": {
+      "atuendo": "celta-mujer",
+      "semilla": 3,
+      "sexo": "f",
+      "edad": 35,
+      "saludo": "ninguno",
+      "pose": {
+        "manos": "abiertas"
+      }
+    }
+  },
+  {
+    "archivo": "espalda-manos-a-la-espalda",
+    "opciones": {
+      "atuendo": "tamil-hombre",
+      "semilla": 4,
+      "sexo": "m",
+      "edad": 30,
+      "saludo": "ninguno",
+      "vista": "espalda",
+      "pose": {
+        "manos": "espalda"
+      }
+    }
+  },
+  {
     "archivo": "saludo-ambas-manos",
     "opciones": {
       "atuendo": "kushita-mujer",

@@ -92,8 +92,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $error) {
-        avisarError($error->getMessage());
-        return 2;
+        return salirConError($error, 2);
     }
     $destino = $opciones['destino'];
     // Los canales se leen antes de generar o escribir nada: un interruptor ilegible no deja el destino a medias.
@@ -114,8 +113,7 @@ function main(array $argv): int
             $archivos = filtrarPorCanales($archivos, $canales);
         }
     } catch (RuntimeException $error) {
-        avisarError($error->getMessage());
-        return 1;
+        return salirConError($error);
     }
     if ($pendientes !== []) {
         echo 'Sin generar, falta su revisión en datos/dinamicos/revisiones.csv: ' . implode(', ', $pendientes) . ".\n";

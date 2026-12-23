@@ -47,7 +47,7 @@ use App\Nucleo\Config;
                         [$fondo, $texto] = color_celda_cohorte($pct);
                         ?>
                         <td class="num cohorte-celda" style="background: <?= $fondo ?>; color: <?= $texto ?>;"<?= $definitivo ? '' : ' title="Todavía no pasó el tiempo de esta columna: el dato puede seguir subiendo."' ?>>
-                            <?= $valor ?> (<?= number_format($pct, 0) ?>%)<?= $definitivo ? '' : ' *' ?>
+                            <?= $valor ?> (<?= porcentaje($pct, 0) ?>)<?= $definitivo ? '' : ' *' ?>
                         </td>
                     <?php endforeach; ?>
                 </tr>

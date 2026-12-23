@@ -8,24 +8,16 @@ use PhoneDirectory\Validation\InputValidator;
 /**
  * @phpstan-type RawEntry array{name: string|null, phone: string|null, street: string|null}
  * @phpstan-type ParseError array{line: int, reason: string, data: RawEntry}
- * @phpstan-type Patterns array{line_separator: string, phone_pattern: string}
  */
 class PhoneDirectoryParser
 {
     use InputValidator;
     use ParserSource;
     use BatchedEntries;
+    /** @use ParseResults<PhoneDirectoryEntry, ParseError> */
+    use ParseResults;
     use SingleLanguageParsing;
     use SingleLanguageStreaming;
-
-    /** @var list<PhoneDirectoryEntry> */
-    private array $entries = [];
-    /** @var list<ParseError> */
-    private array $parseErrors = [];
-    /** @var list<PhoneDirectoryEntry> Entries finalizeEntry() has produced and the reader has not taken yet */
-    private array $pending = [];
-    /** @var Patterns|null */
-    private ?array $patterns = null;
 
     public function __construct(string $countryCode = 'US', ?string $sourceDirectoryId = null)
     {
@@ -33,50 +25,6 @@ class PhoneDirectoryParser
 
         $this->countryCode = strtoupper($countryCode);
         $this->sourceDirectoryId = $sourceDirectoryId;
-    }
-
-    /** @return Patterns */
-    private function getPatterns(): array
-    {
-        if ($this->patterns !== null) {
-            return $this->patterns;
-        }
-
-        $this->patterns = [
-            'line_separator' => '/^(?:[-=_*]\s*){2,}$/',
-            'phone_pattern' => PhonePattern::getValidatedRegex(),
-        ];
-
-        return $this->patterns;
-    }
-
-    /** @return list<PhoneDirectoryEntry> */
-    public function getEntries(): array
-    {
-        return $this->entries;
-    }
-
-    /** @return list<ParseError> */
-    public function getErrors(): array
-    {
-        return $this->parseErrors;
-    }
-
-    public function getEntriesCount(): int
-    {
-        return count($this->entries);
-    }
-
-    public function getErrorsCount(): int
-    {
-        return count($this->parseErrors);
-    }
-
-    public function reset(): void
-    {
-        $this->pending = [];
-        $this->entries = [];
-        $this->parseErrors = [];
     }
 
     /**

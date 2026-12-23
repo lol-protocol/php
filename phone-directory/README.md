@@ -186,7 +186,7 @@ El cuarto parámetro del constructor es quién pregunta (`Privacy`; ver más aba
 
 `createTable()` es segura de llamar repetidamente: en una base ya creada con una versión anterior de este módulo, agrega las columnas que falten (país, zona, ciudad, claves de búsqueda fonética, columnas de búsqueda sin acentos...) y recalcula esos valores para las filas existentes.
 
-Una base creada antes de que las claves reconocieran las letras `ș`, `ț`, `ķ`, `ŵ` y parecidas (ver `TextFolding`) guarda las claves de antes. Para ponerlas al día, vacía la columna que marca lo pendiente y vuelve a llamar a `createTable()` de cada base:
+Una base creada antes de que las claves reconocieran las letras `ș`, `ț`, `ķ`, `ŵ` y parecidas (ver `TextFolding`) guarda las claves de antes. También conviene recalcular si ya se hizo antes de la ronda 24 de `01-CAMBIOS.md`: ese recálculo indexaba «GARCÍA LÓPEZ, Juan» por «López» cuando la entrada no tenía idioma. Para ponerlas al día, vacía la columna que marca lo pendiente y vuelve a llamar a `createTable()` de cada base:
 
 ```sql
 UPDATE phone_directory SET full_name_folded = NULL;
@@ -425,7 +425,7 @@ php bin/phonedir catalog show es_1930_madrid
 php bin/phonedir help
 ```
 
-`--catalog=<id>` toma el país y ayuda a fijar el idioma de un directorio ya listado en el catálogo; para un archivo propio, se usan `--country` y `--source` en su lugar. Ver `php bin/phonedir help` para todas las opciones.
+`--catalog=<id>` toma el país y el id de origen de un directorio ya listado en el catálogo (el idioma se detecta, o se fija con `--language`); para un archivo propio, se usan `--country` y `--source` en su lugar. Ver `php bin/phonedir help` para todas las opciones.
 
 `search` muestra el id de cada persona (`[persona #42]`), que es el que usa `deceased`. `search` y `link` muestran todo lo guardado. Con `--publico` muestran solo lo que vería un visitante (sin las guías que pueden incluir personas vivas) y lo dicen al final:
 
