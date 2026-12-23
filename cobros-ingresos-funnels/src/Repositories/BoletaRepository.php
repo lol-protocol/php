@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Dominio\Dinero;
 use App\Nucleo\Database;
 use App\Dominio\EstadoBoleta;
 use App\Vista\Paginacion;
@@ -41,7 +42,7 @@ final class BoletaRepository
         $stmt->execute([
             ':cliente_id' => $datos['cliente_id'],
             ':concepto' => $datos['concepto'],
-            ':monto' => $datos['monto'],
+            ':monto' => Dinero::paraLaBase($datos['monto']),
             ':moneda_codigo' => $datos['moneda_codigo'],
             ':fecha_emision' => $datos['fecha_emision'],
             ':fecha_vencimiento' => $datos['fecha_vencimiento'],
@@ -95,7 +96,7 @@ final class BoletaRepository
         $stmt->execute([
             ':id' => $id,
             ':concepto' => $datos['concepto'],
-            ':monto' => $datos['monto'],
+            ':monto' => Dinero::paraLaBase($datos['monto']),
             ':fecha_emision' => $datos['fecha_emision'],
             ':fecha_vencimiento' => $datos['fecha_vencimiento'],
         ]);
