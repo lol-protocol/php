@@ -1074,7 +1074,8 @@ de 0,01 USD o menos, y anular una boleta con 0,01 o menos cobrado no emite nota 
 Ese 0,01 está escrito en un solo lugar, `Dinero::UN_CENTAVO` (y `Dinero::cuentaComoCero()` para
 compararlo): lo leen el PHP, las consultas SQL y las vistas.
 
-El monto mínimo que acepta `Validacion::montoEnRango()` es la unidad menor de la moneda (un
+Una **boleta** tiene que ser mayor que `0,01` (`ReglasDeBoleta`, al darla de alta y al editarla): con un centavo o menos
+nacería pagada. En los pagos vale la regla general: el monto mínimo que acepta `Validacion::montoEnRango()` es la unidad menor de la moneda (un
 centavo, o una milésima en las de tres decimales). El HTML de los cuatro formularios de monto
 (alta y edición de boletas y de pagos) sale de `campo_monto()`, que le pone `min`, `max` y `step`
 desde los decimales de la moneda (`MonedaRepository::decimales()`) y `Validacion::MONTO_MAXIMO`. En
