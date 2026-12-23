@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
+use App\Operaciones\RegistroDePago;
+use App\Dominio\Validacion;
 use App\Nucleo\Database;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
@@ -338,5 +340,29 @@ final class BoletaRepositoryTest extends IntegracionTestCase
 
         self::assertCount(4, $ids);
         self::assertSame($esperado, $ids, 'a igual fecha, el de mayor id primero');
+    }
+
+    public function testElMontoMaximoSeGuardaExacto(): void
+    {
+        $repo = new BoletaRepository();
+        $clienteId = (int) Database::connection()->query('SELECT MIN(id) FROM clientes WHERE anonimizado_en IS NULL')->fetchColumn();
+
+        $id = $repo->crear([
+            'cliente_id' => $clienteId, 'concepto' => 'Grande', 'monto' => Validacion::MONTO_MAXIMO, 'moneda_codigo' => 'KWD',
+            'fecha_emision' => date('Y-m-d'), 'fecha_vencimiento' => date('Y-m-d'),
+        ]);
+
+        self::assertSame('999999999999.999', $repo->porId($id)['monto'] ?? null);
+    }
+
+    /** Un id negativo no es un anticipo ni una boleta: llegaba a la base y volvia como un 500. */
+    public function testUnPagoContraUnaBoletaNegativaVuelveConSuMensaje(): void
+    {
+        $clienteId = (int) Database::connection()->query('SELECT MIN(id) FROM clientes WHERE anonimizado_en IS NULL')->fetchColumn();
+        $cliente = (new ClienteRepository())->porId($clienteId);
+
+        $resultado = RegistroDePago::registrar(str_repeat('c', 64), $cliente, $clienteId, -1, 10.0, date('Y-m-d'), 'transferencia');
+
+        self::assertSame(['error' => 'La boleta elegida no es válida para este cliente.'], $resultado);
     }
 }
