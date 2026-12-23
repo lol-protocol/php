@@ -147,8 +147,8 @@ src/helpers/common/toggles.js	AnimationToggle y sus tres variantes: SequenceTogg
 src/helpers/common/tokens.css	Variables CSS compartidas: paleta de colores, sombras, radio, transición y tiempos/easing estándar	29	24	CSS		65	sí	no		no	💬📏
 src/helpers/common/visuals.js	Paleta de colores compartida (Colors), generadores de transform CSS (Transform) y azar para efectos (Effects)	38	30	JavaScript	Node >=22	75	sí	no		no	💬
 tests/README.md	🧪 Test Suite - Animaciones Web	266	195	Markdown			no	no	🧪📂🚀️📄📋📊✅⚠📈❌🔍❏🛠🚨🔄💡📞	n/a	📄🔣
-tests/accessibility-tests.js	Test Suite para Validación de Accesibilidad	216	164	JavaScript	Node >=22	70	sí	🎯	✅❌⚠️🎯📈	es prueba	💬🧪📏🔣
-tests/animation-validation.js	Test Suite para Validación de Animaciones	202	160	JavaScript	Node >=22	70	sí	🧪📊	✅❌⚠️🧪📊📈🎯✨🎉	es prueba	💬🧪📏🔣
+tests/accessibility-tests.js	Test Suite para Validación de Accesibilidad	216	164	JavaScript	Node >=22	70	sí	no	🎯	es prueba	💬🧪📏🔣
+tests/animation-validation.js	Test Suite para Validación de Animaciones	202	160	JavaScript	Node >=22	70	sí	no	🧪📊	es prueba	💬🧪📏🔣
 tests/dashboard-modal.mjs	Test automático: el modal de detalles de la galería cierra con ×, fondo y Escape; diálogo accesible (foco, Tab); 'Copiar iframe' avisa	94	71	JavaScript	Node >=22	90	sí	no	✅✗✓	es prueba	💬🧪🔣
 tests/gallery-controls.mjs	Controles de la galería: filtros, categorías, búsqueda sin tildes, enlaces del modal y código copiado	76	62	JavaScript	Node >=22	90	sí	no	📋✗✓	es prueba	💬🧪🔣
 tests/gallery-metadata.mjs	Test automático: la galería, las páginas y esta tabla cuentan lo mismo	85	66	JavaScript	Node >=22	90	sí	no	✗	es prueba	💬🧪🔣
@@ -158,5 +158,5 @@ tests/pause-freezes.mjs	«Pausar» congela por completo las 36 animaciones y «R
 tests/performance-tests.js	Performance Test Suite para Animaciones Web	445	346	JavaScript	Node >=22	70	sí	no	🚀📊⚡📈✅⚠️❌🧠⚙	es prueba	💬🧪📏🔣
 tests/physics-object.mjs	Test automático: PhysicsObject (ceros, modos clamp y reflect, bordes de la ventana)	83	57	JavaScript	Node >=22	90	sí	no	✗✓	es prueba	💬🧪🔣
 tests/smoke.mjs	Test automático (corre en CI)	53	39	JavaScript	Node >=22	90	sí	no	✗✓	es prueba	💬🧪🔣
-tests/suite-base.js	Lo que comparten AnimationTestSuite y AccessibilityTestSuite: conteo, resumen en consola y exportes	163	140	JavaScript	Node >=22	70	sí	✅❌⚠️📈🎯✨	✅❌⚠️🧪📊📈🎯✨🎉	es prueba	💬🧪📏🔣
+tests/suite-base.js	Lo que comparten AnimationTestSuite y AccessibilityTestSuite: conteo, resumen en consola y exportes	163	140	JavaScript	Node >=22	70	sí	no	✅❌⚠️📈🎯✨	es prueba	💬🧪📏🔣
 tests/toggles-y-red.mjs	Test automático: alternadores (un solo callback al reanudar), red radial con los anillos cerrados, la plantilla de secuencias y AnimationManager en pausa	132	107	JavaScript	Node >=22	70	sí	no	✗✓	es prueba	💬🧪📏🔣
