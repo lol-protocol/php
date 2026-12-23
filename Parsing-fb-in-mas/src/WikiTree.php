@@ -19,15 +19,7 @@ final class WikiTree extends Analizador
 
     protected function extraer(array $d, ?string $url): array
     {
-        $campos = self::camposDePersona($d['persona']);
-        if ($campos['nombre'] === null && isset($d['meta']['og:title'])) {
-            $campos['nombre'] = trim((string) preg_replace('/\s*(\(.*|\|.*)$/u', '', $d['meta']['og:title']));
-        }
         // /wiki/Ejemplo-12 → «Ejemplo-12», el identificador del perfil en WikiTree
-        $id = null;
-        if ($url !== null && preg_match('#/wiki/([^/?\#]+)#i', $url, $m) === 1) {
-            $id = rawurldecode($m[1]);
-        }
-        return ['usuario' => $id] + $campos;
+        return self::personaConIdDeRuta($d, $url, '#/wiki/([^/?\#]+)#i', '\(.*|\|.*');
     }
 }
