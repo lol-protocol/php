@@ -9,10 +9,7 @@ use App\Controllers\Concerns\ConFormularioPublico;
 use App\Controllers\Genealogy\Retiro\ErroresDelFormulario;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Support\Dominio\FiltroPedidos;
-use App\Support\Nucleo\Config;
-use App\Support\Nucleo\ServiceLocator;
 use App\Support\Nucleo\Textos;
-use App\Support\Nucleo\Tiempo;
 
 /**
  * /r/{id}/ — anyone, with an account or without one, can ask for a page to be withdrawn: the
@@ -41,8 +38,8 @@ class RetiroController extends BaseController
             return $denegado;
         }
 
-        $id = (string)($params['ruta'][0] ?? '');
-        $tipo = ServiceLocator::getInstance()->getRouter()->typeForId($id);
+        $id = self::primerSegmento($params);
+        $tipo = self::tipoDeId($id);
         $repo = new RetiroRepository($this->db());
         if ($tipo === null || !$repo->existe($tipo, (int)$id)) {
             return $this->handleNotFound();
@@ -67,12 +64,10 @@ class RetiroController extends BaseController
     private function recibir(RetiroRepository $repo, string $tipo, string $id, array $valores): string
     {
         $titulo429 = Textos::t('error.429_pedidos');
-        $sinCupo = $this->sinCupoPorHora('retiro', 'RETIRO_MAX_POR_HORA', self::MAX_POR_HORA, Textos::t('retiro.limite.hora'), $titulo429);
-        if ($sinCupo !== null) {
-            return $sinCupo;
-        }
-        if ($repo->pendientesDe($tipo, (int)$id) >= Config::getInt('RETIRO_MAX_PENDIENTES', self::MAX_PENDIENTES)) {
-            return $this->demasiados(Textos::t('retiro.limite.pagina'), Tiempo::HORA, $titulo429);
+        $negado = $this->sinCupoPorHora('retiro', 'RETIRO_MAX_POR_HORA', self::MAX_POR_HORA, Textos::t('retiro.limite.hora'), $titulo429)
+            ?? $this->colaLlena($repo->pendientesDe($tipo, (int)$id), 'RETIRO_MAX_PENDIENTES', self::MAX_PENDIENTES, Textos::t('retiro.limite.pagina'), $titulo429);
+        if ($negado !== null) {
+            return $negado;
         }
 
         $numero = $repo->crear($tipo, (int)$id, $valores['motivo'], $valores['detalle'], $valores['contacto'], FiltroPedidos::marcas($valores['detalle']));

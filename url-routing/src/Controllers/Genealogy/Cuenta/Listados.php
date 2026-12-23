@@ -47,8 +47,7 @@ trait Listados
     public function retiros(array $params = []): string
     {
         $repo = new RetiroRepository($this->db());
-        $respuesta = $this->exigirMetodoDeFormulario()
-            ?? $this->exigirPropietario(ocultar: false)
+        $respuesta = $this->exigirFormularioDelPropietario()
             ?? $this->paginaSinEnviar(static fn(): string => view('genealogy/cuenta/retiros', ['pedidos' => $repo->todos()]));
         if ($respuesta !== null) {
             return $respuesta;
