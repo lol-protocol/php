@@ -51,16 +51,6 @@ class PlaceMatchStrategy implements MatchStrategy
             }
         }
 
-        $method = $this->resolveAction($entry['actions'] ?? [], $actionCode, 'show');
-
-        if ($method === null) {
-            return null;
-        }
-
-        return [
-            'controller' => $entry['controller'],
-            'method' => $method,
-            'params' => ['codes' => $codes],
-        ];
+        return $this->acierto($entry, $actionCode, 'show', ['codes' => $codes]);
     }
 }

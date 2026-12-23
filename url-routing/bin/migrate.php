@@ -13,6 +13,7 @@ declare(strict_types=1);
  * deliberately no shared DB_DSN — see docs/DATABASE.md.
  */
 
+use App\Cli\Consola;
 use App\Support\Nucleo\Config;
 use App\Support\Datos\Database;
 use App\Support\Datos\Migrator;
@@ -23,8 +24,7 @@ Config::load();
 
 $site = $argv[1] ?? '';
 if (!in_array($site, ['genealogy', 'pos'], true)) {
-    fwrite(STDERR, "Uso: php bin/migrate.php <genealogy|pos> [--seed]\n");
-    exit(2);
+    Consola::salir("Uso: php bin/migrate.php <genealogy|pos> [--seed]\n", Consola::USO);
 }
 
 $db = Database::forSite($site);
