@@ -23,7 +23,7 @@ from pruebas.punta_a_punta_datos import PrepararDatosDePuntaAPunta
 from pruebas.punta_a_punta_lenguas import PrepararLenguasDePuntaAPunta
 from pruebas.resumen import ResumenDelReadme
 from pruebas.sugerencias import Sugerencias
-from pruebas.validacion import ErroresDeEdicion, OrdenYTextos, ValidacionDeFilas
+from pruebas.validacion import ErroresDeEdicion, OrdenYTextos, ReglasEntreArchivos, ValidacionDeFilas
 
 __all__ = [
     "CalculoPorPais",
@@ -51,5 +51,6 @@ __all__ = [
     "Sugerencias",
     "ErroresDeEdicion",
     "OrdenYTextos",
+    "ReglasEntreArchivos",
     "ValidacionDeFilas",
 ]
