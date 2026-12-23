@@ -64,6 +64,14 @@ foreach ($rechazan as $nombre => [$citas, $mensaje]) {
 }
 
 // El largo del texto: un signo suelto no es una palabra, y en singular se dice «palabra».
+$pruebas['comprobar-citas: un id, idioma, estado o fuentes de otro tipo se rechazan con un mensaje, sin traza'] = function (): void {
+    foreach ([['id', ['x'], 'el id debe ser'], ['idioma', ['spa'], 'idioma desconocido «["spa"]»'], ['estado', ['verificada'], 'estado desconocido «["verificada"]»'], ['fuentes', ['a' => fuente('a.org')], 'fuentes debe ser una lista']] as [$campo, $valor, $mensaje]) {
+        $r = correrComprobarCitas([verificada('spa-v1', [$campo => $valor])]);
+        rechaza($r, $mensaje);
+        verdadero(!preg_match('/Warning|Notice|Deprecated|Fatal|Stack trace/', $r[1]), "$campo: avisos de PHP: " . $r[1]);
+    }
+};
+
 $pruebas['comprobar-citas: un signo suelto («—») no cuenta como palabra'] = function (): void {
     rechaza(correrComprobarCitas([verificada('spa-p1', ['texto' => 'Una — frase — de — prueba — con'])]), 'el texto tiene 5 palabras');
     pasa(correrComprobarCitas([verificada('spa-p2', ['texto' => 'Una — frase — de — prueba con seis'])]), 'Citas correctas');

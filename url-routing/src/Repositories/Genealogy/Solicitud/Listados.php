@@ -32,8 +32,8 @@ trait Listados
     /** How many solicitudes about this persona are waiting for the owner: one with many is not asked about again. */
     public function pendientesDe(int $personaId): int
     {
-        return (int)$this->db->fetchValue(
-            "SELECT COUNT(*) FROM solicitudes_persona WHERE persona_id = ? AND estado = 'pendiente'",
+        return $this->contar(
+            "FROM solicitudes_persona WHERE persona_id = ? AND estado = 'pendiente'",
             [$personaId]
         );
     }

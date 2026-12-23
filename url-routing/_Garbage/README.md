@@ -20,7 +20,7 @@ estructura de carpetas: para reactivar algo, se devuelve a la misma ruta fuera d
 | Ajustes del registro | `src/Support/Nucleo/Registro/Ajustes.php` | 28 | `setBatchSize()`, `setFlushInterval()` y `getLogFile()` de `Logger`: nadie los llamaba. |
 | `setLocale()` y `getContainer()` | `src/Support/Nucleo/ServiceLocator.php` | 9 | Igual. |
 | `isValid()` y `destroy()` | `src/Support/Seguridad/Sesion/Ciclo.php` | 40 | Solo los llamaba su prueba. El vencimiento de la sesión lo decide `AccessPolicy::sesionValida()`. |
-| `CUERPO_404` | `src/Support/Seguridad/AccessPolicy.php` | 5 | El 404 se dibuja con `ErrorPage::page()`. |
+| `CUERPO_404` | `src/Support/Seguridad/AccessPolicy.php` | 5 | El 404 se dibuja con `ErrorPage::pagina()`. |
 | `error-de-campo.php` | `resources/views/genealogy/_partials/error-de-campo.php` | 4 | Las vistas llaman a `error_de_campo()`. |
 | Sus pruebas | `tests/App/Support/RetiradosTest.php` | 26 | Solo probaban `isValid()` y `CUERPO_404`. |
 

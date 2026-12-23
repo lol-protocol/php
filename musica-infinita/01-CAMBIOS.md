@@ -17,3 +17,12 @@ Solo se agregaron archivos nuevos; no se tocó ningún archivo existente.
 - 🐞 B4 · `js/panel-sesiones.js` · `avanzar()` seguía con la reproducción de otra llamada si, mientras arrancaba un elemento, se pulsaba Parar y Tocar (o Tocar dos veces): le ponía los minutos del elemento viejo y le bajaba `ocupado`. Ahora cada llamada atiende su propia reproducción y se suelta si ya no es la actual.
 - 🐞 B5 · `js/panel-sesiones.js` · si un elemento no arrancaba (`aplicarConfiguracion` o `tocarMidi` fallaban), la lista quedaba parada en él con un rechazo sin capturar; ahora se salta al siguiente.
 - 🐞 B6 · `js/panel-sesiones.js` · borrar la lista que sonaba dejaba escrito su «elemento N de M · quedan…» para siempre. Tres pruebas nuevas en `pruebas/panel-sesiones.test.js`, con un DOM falso.
+
+## Auditoría (#1475, #1495, #1557)
+
+- 🧩 D · `js/comun.js` · `acotar` (estaba en 3 archivos), `aBytes` (en 2) y `CANAL_BATERIA` (el 9 suelto en 9 archivos) en un solo módulo; 19 recortes `Math.max(lo, Math.min(hi, x))` pasan a `acotar`.
+- 🏷️ N · `js/midi-*.js`, `js/sesiones-*.js` · `texto` pasa a `leerAscii` y `limpiarTexto`: eran funciones distintas con el mismo nombre.
+- 🛡️ E · `sf2.leer`, `flac.codificar`, `flac.wav`, `analizar`, `importarSesion` · errores con mensaje claro (`TypeError`) en vez de fallos internos.
+- 🏷️ N · `js/generador-{modelo,secciones,frases,melodia,variacion,arreglo}.js` · prefijo `generador-` como las demás familias; sus globales pasan a `Generador…`.
+- 🐞 T · `pruebas/navegador.js` · la prueba del panel de la MilkDrop fallaba a ratos: con `vis.fijo = false` el visualizador cambiaba solo de ajuste entre elegir y borrar. Ahora lo fija durante el bloque.
+

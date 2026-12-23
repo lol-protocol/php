@@ -145,7 +145,7 @@ function erroresDeEtiquetas(array $cita, string $donde): array
 function erroresDeCita(array $cita, string $donde, array $idioma): array
 {
     $errores = erroresDeDatosBasicos($cita, $donde);
-    if (!is_array($cita['fuentes'] ?? null)) {
+    if (!is_array($cita['fuentes'] ?? null) || !array_is_list($cita['fuentes'])) {
         return [...$errores, "$donde: fuentes debe ser una lista."];
     }
     array_push($errores, ...erroresDeEstadoPendiente($cita, $donde));

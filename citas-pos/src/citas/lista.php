@@ -23,17 +23,19 @@ function erroresDeCitaEnLista(mixed $cita, int $indice, array $idiomas, array &$
         return ["$donde: faltan campos: " . implode(', ', $faltan) . '.'];
     }
     if (!is_string($cita['idioma']) || !isset($idiomas[$cita['idioma']])) {
-        return ["$donde: idioma desconocido «{$cita['idioma']}» (código de 3 letras, ver datos/estaticos/idiomas.json)."];
+        return ["$donde: idioma desconocido «" . valorEnMensaje($cita['idioma']) . "» (código de 3 letras, ver datos/estaticos/idiomas.json)."];
     }
     $errores = [];
     if (!is_string($cita['id']) || !preg_match('/^[a-z]{3}-[a-z0-9]+\z/', $cita['id']) || !str_starts_with($cita['id'], $cita['idioma'] . '-')) {
-        $errores[] = "$donde: el id debe ser «{$cita['idioma']}-» seguido de letras o números.";
+        $errores[] = "$donde: el id debe ser «" . valorEnMensaje($cita['idioma']) . "-» seguido de letras o números.";
     } elseif (isset($idsVistos[$cita['id']])) {
-        $errores[] = "$donde: el id {$cita['id']} está repetido.";
+        $errores[] = "$donde: el id " . valorEnMensaje($cita['id']) . " está repetido.";
     }
-    $idsVistos[(string) $cita['id']] = true;
+    if (is_string($cita['id'])) {
+        $idsVistos[$cita['id']] = true;
+    }
     if (!in_array($cita['estado'], ESTADOS_DE_CITA, true)) {
-        return [...$errores, "$donde: estado desconocido «{$cita['estado']}» (debe ser " . implode(', ', ESTADOS_DE_CITA) . ').'];
+        return [...$errores, "$donde: estado desconocido «" . valorEnMensaje($cita['estado']) . "» (debe ser " . implode(', ', ESTADOS_DE_CITA) . ').'];
     }
     $porEstado[$cita['estado']]++;
     return [...$errores, ...erroresDeCita($cita, $donde, $idiomas[$cita['idioma']])];

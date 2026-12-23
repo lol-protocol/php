@@ -2,7 +2,14 @@
 
 declare(strict_types=1);
 
-// Sin Composer: el proyecto no tiene dependencias propias.
+// Sin Composer: el proyecto no tiene dependencias propias, pero PHP necesita estas extensiones (en Ubuntu:
+// `apt install php8.3-cli php8.3-mbstring php8.3-xml`). Sin ellas el error sería un «undefined function» poco claro.
+$faltan = array_filter(['mbstring', 'dom', 'libxml'], static fn (string $e): bool => !extension_loaded($e));
+if ($faltan !== []) {
+    fwrite(STDERR, 'Falta la extensión de PHP: ' . implode(', ', $faltan) . " (ver «Requisitos» en README.md).\n");
+    exit(2);
+}
+
 foreach ([
     'Json', 'Fechas', 'Sensibles', 'Revision', 'Perfil', 'Metadatos', 'Analizador',
     'Facebook', 'LinkedIn', 'Twitter', 'Instagram', 'TikTok', 'YouTube', 'GitHub', 'Pinterest', 'Bluesky', 'Threads',

@@ -45,6 +45,6 @@ trait ConLimites
     {
         header('Retry-After: ' . max(1, $segundos));
 
-        return ErrorPage::page(429, $titulo, htmlspecialchars($mensaje));
+        return ErrorPage::pagina(429, $titulo, htmlspecialchars($mensaje));
     }
 }

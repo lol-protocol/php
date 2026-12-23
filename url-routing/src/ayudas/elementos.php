@@ -12,6 +12,12 @@ function ancla(string $url, mixed $texto = null): string
     return '<a href="' . esc($url) . '">' . esc($texto ?? $url) . '</a>';
 }
 
+/** Un párrafo con el texto escapado, o '' si no hay texto (la descripción de casi todo es opcional). */
+function parrafo(?string $texto): string
+{
+    return $texto === null ? '' : '<p>' . esc($texto) . "</p>\n";
+}
+
 /**
  * El nombre de una persona, tal como se lee: nombres y apellidos.
  *

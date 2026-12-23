@@ -287,7 +287,7 @@ const pruebas = {
     });
   },
 
-  // Los errores son páginas del sitio (ErrorPage::page): cada sitio tiene su vista, y una sin etiqueta o sin contraste
+  // Los errores son páginas del sitio (ErrorPage::pagina): cada sitio tiene su vista, y una sin etiqueta o sin contraste
   // no la vería nadie hasta que alguien tropezara con ella.
   async 'un 404 de genealogía'() {
     return con({ esperados: [404] }, async (p) => {

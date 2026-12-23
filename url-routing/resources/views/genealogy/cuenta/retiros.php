@@ -20,19 +20,11 @@ if ($resueltos >= RetiroRepository::RESUELTOS_VISIBLES): ?>
 <?php endif; ?>
 <?php foreach ($pedidos as $p): ?>
 <section>
-    <h2>Pedido n.º <?= esc($p['id']) ?> · <?= esc($estados[$p['estado']] ?? $p['estado']) ?><?php if ($p['estado'] === 'pendiente'): $creadoEn = $p['creado_en']; include __DIR__ . '/../_partials/espera.php'; endif; ?></h2>
+<?php $que = 'Pedido'; $fila = $p; include __DIR__ . '/_encabezado.php'; ?>
     <dl class="ficha">
         <dt>Página</dt><dd><?= ancla(enlace($p['tipo'], $p['recurso_id'])) ?></dd>
         <dt>Motivo</dt><dd><?= esc(RetiroRepository::MOTIVOS[$p['motivo']] ?? $p['motivo']) ?></dd>
-<?php if (!empty($p['depurado_en'])): ?>
-        <dt>Datos personales</dt><dd>Borrados el <?= esc(substr((string)$p['depurado_en'], 0, 10)) ?> (el correo y lo que escribió quien pidió).</dd>
-<?php else: ?>
-        <dt>Detalle</dt><dd><?= nl2br(esc($p['detalle'])) ?></dd>
-<?php if (!empty($p['marcas'])): ?>
-        <dt>El filtro encontró</dt><dd>⚠ <?= esc($p['marcas']) ?></dd>
-<?php endif; ?>
-<?php $contacto = $p['contacto']; include __DIR__ . '/_contacto.php'; ?>
-<?php endif; ?>
+<?php $seBorro = 'el correo y lo que escribió quien pidió'; include __DIR__ . '/_lo-enviado.php'; ?>
         <dt>Historial</dt><dd><ul class="lista">
 <?php foreach ($p['eventos'] as $e): ?>
             <li><?= esc($e['ocurrido_en']) ?> · <?= esc($e['estado']) ?><?= $e['nota'] !== null && $e['nota'] !== '' ? ' · ' . esc($e['nota']) : '' ?></li>
