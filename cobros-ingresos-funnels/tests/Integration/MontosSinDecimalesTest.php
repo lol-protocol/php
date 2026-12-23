@@ -54,7 +54,7 @@ final class MontosSinDecimalesTest extends IntegracionTestCase
         self::assertTrue(\App\Dominio\ReglasDeBoleta::montoCubreLoYaCobrado(1.005, $boleta));
         self::assertFalse(\App\Dominio\ReglasDeBoleta::montoCubreLoYaCobrado(1.004, $boleta), 'una milesima por debajo de lo cobrado');
         self::assertNull(ReglasDeBoleta::errorDeLosCampos('Cuota', 1.505, '2026-01-01', '2026-02-01', 'KWD'));
-        self::assertNull(ReglasDeBoleta::errorDeLosCampos('Cuota', 0.001, '2026-01-01', '2026-02-01', 'KWD'), 'la unidad menor del dinar es la milesima');
+        self::assertNull(ReglasDeBoleta::errorDeLosCampos('Cuota', 0.011, '2026-01-01', '2026-02-01', 'KWD'), 'una milesima mas que el centavo');
         self::assertSame(
             'Completá todos los campos con un monto válido.',
             ReglasDeBoleta::errorDeLosCampos('Cuota', 0.001, '2026-01-01', '2026-02-01', 'USD'),

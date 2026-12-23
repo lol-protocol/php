@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit;
 
+use App\Dominio\Dinero;
 use PHPUnit\Framework\TestCase;
 
 final class FuncionesDeVistaTest extends TestCase
@@ -232,5 +233,13 @@ final class FuncionesDeVistaTest extends TestCase
     {
         self::assertStringContainsString('<span class="value">42</span>', tarjeta_kpi('Clientes', 42));
         self::assertStringContainsString('<span class="value">1.5</span>', tarjeta_kpi('Promedio', 1.5));
+    }
+
+    public function testElCampoDeUnaBoletaPideMasDeUnCentavo(): void
+    {
+        $html = campo_monto(null, null, Dinero::UN_CENTAVO);
+
+        self::assertStringContainsString('min="0.011"', $html);
+        self::assertStringContainsString('step="0.001"', $html);
     }
 }
