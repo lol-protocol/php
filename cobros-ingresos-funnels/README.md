@@ -714,7 +714,9 @@ src/
                         Boletas/    BoletaRepository (guardar, leer, anular) y ListadoDeBoletas (el listado de
                                     Cobros y su CSV)
                         Pagos/      PagoRepository y ListadoDePagos (el listado por período y cliente y su CSV)
-                        Notas/      NotaCreditoRepository y ListadoDeNotas (el listado por estado y su CSV)
+                        Notas/      NotaCreditoRepository (las devoluciones que se emiten al anular una boleta ya
+                                    cobrada; anotar que se devolvió es un UPDATE que solo pasa si seguía
+                                    pendiente) y ListadoDeNotas (el listado por estado y su CSV)
                         Clientes/   ClienteRepository, SelectoresDeCliente (los desplegables de alta),
                                     RangoDeEdadDeCliente (corregirlo a mano), AnonimizacionRepository
                                     (anonimizar y anotarlo), AuditoriaAnonimizada (saca y devuelve el nombre en la
@@ -735,8 +737,10 @@ src/
                         Catalogos/  MonedaRepository, PaisRepository y HistorialDeTasasRepository
                         Auditoria/  AuditoriaRepository (el `auditar()` que usan todos) e HistorialDeAuditoria (la
                                     pantalla, paginada por cursor)
-                      Sueltos quedan los dos traits que comparten varias: Anulable y ConsultasEnRango (prepare +
-                      execute con `:desde`/`:hasta` + fetch de las consultas por período).
+                      Sueltos quedan los dos traits que comparten varias: ConsultasEnRango (prepare + execute con
+                      `:desde`/`:hasta` + fetch de las consultas por período) y Anulable (el soft-delete de boletas y
+                      pagos: un único UPDATE ... WHERE NOT anulada que devuelve si fue esa llamada la que anuló;
+                      chequear antes en PHP dejaba pasar dos anulaciones simultáneas), testeado
   Respaldo/             RespaldoDeLaBase: el pg_dump con comprobación y rotación
                         (bin/respaldar.php), testeado con pg_dump de verdad; la parte de
                         los programas (ClienteDePostgres: pg_dump y pg_restore --list, con
@@ -761,21 +765,8 @@ src/
                         ReexpresionDeTasas, que vuelve a expresar con la primera tasa real las
                         filas grabadas con la de ejemplo);
                         todo testeado sin salir a la red
-  Repositories/Anulable.php  trait con el soft-delete que comparten
-                        BoletaRepository y PagoRepository: un unico
-                        UPDATE ... SET anulada = TRUE WHERE id = :id AND NOT
-                        anulada, que devuelve si fue esa llamada la que anulo
-                        (chequear antes en PHP dejaba pasar dos anulaciones
-                        simultaneas), testeado
-  Repositories/Notas/NotaCreditoRepository.php  devoluciones emitidas al anular
-                        una boleta ya cobrada (lo que sale de ellas para los reportes, su total por
-                        rango/mes en USD para netear los cobros y lo que falta devolver, está en
-                        DevolucionesEnReportes);
-                        el registro de la
-                        devolución (un UPDATE que solo pasa si seguía pendiente,
-                        como la anulación)
-  Nucleo/Argumentos.php       los argumentos de los comandos de bin/ que borran o cambian datos (migrar,
-                        purgar, recrear, tasas): lo que no se entiende termina con error sin hacer nada
+  Nucleo/Argumentos.php       los argumentos de los comandos de bin/: lo que no se entiende termina con error
+                        sin hacer nada
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
   Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
@@ -913,7 +904,7 @@ views/                  plantillas PHP: una carpeta por sección o entidad (dash
                         boletas, cobranza, flujo, pagos, notas, clientes, funnel, cohortes, tasas, auditoria) y en
                         ella una por pantalla, con el mismo nombre para lo mismo:
                         listado, alta, edicion y anulacion (boletas y pagos; los
-                        clientes tienen listado, alta y ficha; las notas, listado
+                        clientes tienen listado, alta, ficha, anonimizar y rango; las notas, listado
                         y devolucion). Con partials
                         compartidos: _filtro_fechas.php (el período y el rango
                         Desde/Hasta de las cinco pantallas con filtro),
