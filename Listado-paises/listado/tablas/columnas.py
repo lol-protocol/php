@@ -27,6 +27,7 @@ NUMERICAS_PAISES = ["poblacion_millones", "poblacion_historica_acumulada", "idh"
 
 ESCALA = {"1", "2", "3", "4", "5"}  # los valores de los índices IG, IO, IL, IP e IP local
 
+REGIONES = {"África", "América", "Asia", "Europa", "Oceanía"}
 LIBERTADES = {"", "libre", "parcial", "no libre"}
 
 RANGOS = {"idh": (0, 1), "alfabetizacion_adultos": (0, 100), "usuarios_internet": (0, 100),

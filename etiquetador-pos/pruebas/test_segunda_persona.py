@@ -1,6 +1,8 @@
 import unittest
 
-from etiquetador.segunda_persona import generar, generar_otro
+from collections import Counter
+
+from etiquetador.segunda_persona import _contar_formas, _etiqueta_verbal, generar, generar_otro
 
 CORPUS = [
     (["él", "quiere", "llegar"], ["PRON", "VERB", "VERB"]),
@@ -67,6 +69,18 @@ class SegundaPersonaOtrosIdiomas(unittest.TestCase):
         formas = generar_otro("deu", corpus)
         self.assertNotIn("du", formas)
         self.assertNotIn("machst", formas)
+
+    def test_contar_formas_junta_mayusculas_y_cuenta_etiquetas(self):
+        cuentas = _contar_formas([(["Está", "esta"], ["AUX", "DET"]), (["está"], ["AUX"])])
+        self.assertEqual(cuentas["está"], Counter({"AUX": 2}))
+        self.assertEqual(cuentas["esta"], Counter({"DET": 1}))
+
+    def test_etiqueta_verbal_pide_el_60_por_ciento_y_prefiere_aux_solo_si_gana(self):
+        self.assertEqual(_etiqueta_verbal(Counter(VERB=3, NOUN=2)), "VERB")
+        self.assertIsNone(_etiqueta_verbal(Counter(VERB=2, NOUN=3)))
+        self.assertEqual(_etiqueta_verbal(Counter(AUX=3, VERB=1)), "AUX")
+        self.assertEqual(_etiqueta_verbal(Counter(AUX=2, VERB=2)), "VERB")
+        self.assertIsNone(_etiqueta_verbal(Counter(NOUN=4)))
 
 
 if __name__ == "__main__":

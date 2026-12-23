@@ -1,6 +1,6 @@
 # Diseño: formulario, panel de revisión y revisor
 
-**Estado (18 de diciembre de 2026): hecho todo: el repositorio, el revisor, el panel y el formulario (`/q/{id}/`, #1079). Falta enlazarlo y la pregunta 34.** Es lo que
+**Estado (23 de diciembre de 2026): hecho todo: el repositorio, el revisor, el panel y el formulario (`/q/{id}/`, #1079). Se enlaza desde el pie de toda página de persona (#1300). Falta la pregunta 34.** Es lo que
 falta para que una exclusión se pueda pedir y resolver sin cargar filas a mano (ver «Lo que falta» en
 [`INTEGRACION.md`](INTEGRACION.md)). Va en `url-routing/`. El texto de abajo conserva el diseño del 16 de diciembre,
 con lo ya construido marcado como hecho; lo que se vio al leer `url-routing/` ese día está dicho como tal.
@@ -103,7 +103,7 @@ comprueba que tengan las mismas columnas, que las listas cerradas sean los `enum
 4. ~~El panel.~~ Hecho (#1073), en `/x/`.
 5. ~~El formulario~~ (hecho, #1079).
 
-Los cinco pasos están hechos. Falta enlazar el formulario desde alguna página.
+Los cinco pasos están hechos, y el formulario está enlazado (#1300).
 
 ## Decisiones que faltan
 
@@ -113,4 +113,4 @@ Los cinco pasos están hechos. Falta enlazar el formulario desde alguna página.
 - ~~Un secreto compartido o uno por revisor.~~ Decidido: uno compartido.
 - ~~La auditoría en SQLite.~~ Decidido: por código y prueba, sin disparador.
 - ~~La ruta del formulario.~~ Decidido: `/q/{id}/`.
-- Dónde enlazar el formulario y con qué texto: en todas las páginas de persona por igual (para no delatar quién está excluida) o solo en una página de ayuda.
+- ~~Dónde enlazar el formulario y con qué texto.~~ Decidido: en el pie de todas las páginas de persona por igual, con «Pedir que no se muestre esta persona» (#1300); el enlace sale igual en una persona libre y en una excluida, y no sale en un 404, en la portada ni para el propietario.

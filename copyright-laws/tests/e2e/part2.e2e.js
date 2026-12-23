@@ -1,8 +1,7 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { COMPARE_CRITERIA } from "../../app/lib/domain.js";
-import { focused, newPage, shownCount, settle, readComparison, visibleColumns } from "./browser.js";
+import { focused, newPage, shownCount, settle, readComparison, visibleColumns, downloadExport } from "./browser.js";
 import { app, skip, rows, N, J, PTYPES, url } from "./env.js";
 
 after(() => app.close());
@@ -39,8 +38,7 @@ test("comparison, focus return and export of the filtered rows", { skip }, async
 
   await page.check('input[name="treaty"][value="Berne"]');
   await page.check('input[name="term"][value="life-100"]');
-  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#exportBtn")]);
-  const lines = readFileSync(await download.path(), "utf-8").replace(/^﻿/, "").trim().split("\n");
+  const lines = (await downloadExport(page)).text.trim().split("\n");
   assert.ok(lines[0].startsWith("country_code,country_name,region,law_name"));
   assert.equal(lines.length - 1, shownCount(await summary()));
   assert.ok(lines.slice(1).every((l) => /life \+ 100 years/i.test(l)));

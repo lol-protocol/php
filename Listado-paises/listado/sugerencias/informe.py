@@ -11,7 +11,7 @@ def _dato(valor, decimales):
 def sugerencias_md(registros):
     """El informe sugerencias_indices.md."""
     partes = ["# Sugerencias de índices desde los datos", "",
-              "> Generado por `generar_tabla.py` (`sugerencias.py`). No editar a mano. Para cada índice, "
+              "> Generado por `generar_tabla.py` (`listado/sugerencias/`). No editar a mano. Para cada índice, "
               "una regresión lineal sobre los datos con los puntajes actuales como objetivo. Se listan "
               f"los países cuyo puntaje se aparta {str(DESVIO_MINIMO).replace('.', ',')} puntos o más de lo "
               "que predicen sus datos: no son errores, son los casos que conviene revisar. Un dato "

@@ -12,4 +12,10 @@ final class Rutas
     public const D02 = 'docs/02-diseno-funcional.md';
     public const D05 = 'docs/05-riesgos-y-pendientes.md';
     public const D06 = 'docs/06-ley-21719.md';
+
+    /** El número de un documento de `docs/` («docs/06-ley-21719.md» → «06»), o cadena vacía si no lleva. */
+    public static function numero(string $ruta): string
+    {
+        return Patron::primera('/^docs\/(\d\d)-/', $ruta) ?? '';
+    }
 }

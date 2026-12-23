@@ -13,7 +13,7 @@ use App\Support\Nucleo\Textos;
  * breadcrumbs, and $estructurado, a schema.org object (Person, Product...)
  * for search engines. Both go out as JSON-LD too. A site layout may set
  * $pedirRetiro, the URL to ask for the page to be withdrawn, shown at the foot, and $pedirDatos, the URL to ask for the
- * data of the persona the page is about.
+ * data of the persona the page is about, and $pedirExclusion, the URL to ask for her not to be shown.
  * A view may set $sinCanonica to leave out the canonical and hreflang links: an error page has no address of its own.
  * A view whose whole body goes through t() sets $traducida: only then does the page announce its other languages
  * (hreflang, for the languages that have a lang/ table), take its own subdomain as canonical (when this request's
@@ -74,7 +74,7 @@ $tActual = isset($digitos) ? (string)$digitos : (string)array_key_first($tiposBu
 <script src="<?= esc($script) ?>"></script>
 <?php endforeach; ?>
 <?php if (!empty($pedirRetiro)): ?>
-<footer class="pie meta"<?= $atributoMarco ?>><a href="<?= esc($pedirRetiro) ?>" rel="nofollow"><?= et('layout.pedir_retiro') ?></a><?php if (!empty($pedirDatos)): ?> · <a href="<?= esc($pedirDatos) ?>" rel="nofollow"><?= et('layout.pedir_datos') ?></a><?php endif; ?></footer>
+<footer class="pie meta"<?= $atributoMarco ?>><a href="<?= esc($pedirRetiro) ?>" rel="nofollow"><?= et('layout.pedir_retiro') ?></a><?php if (!empty($pedirDatos)): ?> · <a href="<?= esc($pedirDatos) ?>" rel="nofollow"><?= et('layout.pedir_datos') ?></a><?php endif; ?><?php if (!empty($pedirExclusion)): ?> · <a href="<?= esc($pedirExclusion) ?>" rel="nofollow"><?= et('layout.pedir_exclusion') ?></a><?php endif; ?></footer>
 <?php endif; ?>
 </body>
 </html>

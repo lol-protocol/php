@@ -10,7 +10,7 @@ use App\Repositories\AuditoriaRepository;
 use App\Repositories\BoletaRepository;
 
 /**
- * Editar una boleta (BoletasController::editar), bajo candado: pagado, primer_pago y anulada pueden haber cambiado
+ * Editar una boleta (CorreccionesDeBoletaController::editar), bajo candado: pagado, primer_pago y anulada pueden haber cambiado
  * desde la lectura del controlador (un pago nuevo haria que el monto quede por debajo de lo cobrado sin que la
  * validacion lo vea).
  */

@@ -26,24 +26,8 @@ final class ComprobarEjemplos
     public static function ejecutar(string $raiz, callable $salida, callable $errores): int
     {
         $temporal = sys_get_temp_dir() . '/portadas-svg-' . bin2hex(random_bytes(4));
-        $diferencias = [];
-
         try {
-            foreach (glob(Rutas::ejemplos($raiz) . '/*.json') ?: [] as $ruta) {
-                $libro = Libro::desdeArchivo($ruta);
-                foreach (self::MODOS as $guardada => $trazos) {
-                    $esperada = Rutas::salidaDeEjemplos($raiz, $guardada) . "/{$libro->id}";
-                    // Cada ejemplo con la fuente incrustada, y con el texto a trazos solo si hay carpeta guardada de ese modo.
-                    if ($trazos && !is_dir($esperada)) {
-                        continue;
-                    }
-                    $generada = "$temporal/$guardada/{$libro->id}";
-                    $generados = Generador::escribir($libro, $generada, $trazos);
-                    foreach (self::diferencias($guardada, $libro->id, $esperada, $generada, $generados) as $diferencia) {
-                        $diferencias[] = $diferencia;
-                    }
-                }
-            }
+            $diferencias = self::comparar($raiz, $temporal);
         } finally {
             if (is_dir($temporal)) {
                 Archivos::borrarDirectorio($temporal);
@@ -61,6 +45,33 @@ final class ComprobarEjemplos
         $salida("ejemplos/salidas al día.\n");
 
         return 0;
+    }
+
+    /**
+     * Genera cada ejemplo en `$temporal` y lo compara con lo guardado, en cada modo.
+     *
+     * @return list<string>
+     */
+    private static function comparar(string $raiz, string $temporal): array
+    {
+        $diferencias = [];
+        foreach (glob(Rutas::ejemplos($raiz) . '/*.json') ?: [] as $ruta) {
+            $libro = Libro::desdeArchivo($ruta);
+            foreach (self::MODOS as $guardada => $trazos) {
+                $esperada = Rutas::salidaDeEjemplos($raiz, $guardada) . "/{$libro->id}";
+                // Cada ejemplo con la fuente incrustada, y con el texto a trazos solo si hay carpeta guardada de ese modo.
+                if ($trazos && !is_dir($esperada)) {
+                    continue;
+                }
+                $generada = "$temporal/$guardada/{$libro->id}";
+                $generados = Generador::escribir($libro, $generada, $trazos);
+                foreach (self::diferencias($guardada, $libro->id, $esperada, $generada, $generados) as $diferencia) {
+                    $diferencias[] = $diferencia;
+                }
+            }
+        }
+
+        return $diferencias;
     }
 
     /**

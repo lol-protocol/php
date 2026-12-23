@@ -25,6 +25,16 @@ function verdadero(bool $condicion, string $mensaje): void
     }
 }
 
+/**
+ * Falla si hay hallazgos, y los lista bajo `$titulo` (solo los `$maximo` primeros, si se da).
+ *
+ * @param list<string> $hallazgos
+ */
+function sinHallazgos(array $hallazgos, string $titulo, ?int $maximo = null): void
+{
+    verdadero($hallazgos === [], "$titulo:\n  " . implode("\n  ", array_slice($hallazgos, 0, $maximo)));
+}
+
 function lanza(string $clase, callable $cuerpo): void
 {
     try {

@@ -32,7 +32,7 @@ final class LectorDeDegradado
 
         $colores = $datos['colores'] ?? 'auto';
         if ($colores === 'auto') {
-            $hacia = Color::esClaro($texto) ? '#000000' : '#ffffff';
+            $hacia = Color::esClaro($texto) ? Color::NEGRO : Color::BLANCO;
             $colores = [$fondo, Color::mezclar($fondo, $hacia, self::DESPLAZAMIENTO_AUTO)];
         } elseif (!is_array($colores) || count($colores) < 2 || count($colores) > 6) {
             throw new \InvalidArgumentException('degradado.colores debe ser «auto» o una lista de 2 a 6 colores.');
