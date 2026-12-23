@@ -7,19 +7,19 @@ from textos import cie10_compacto
 
 def _tabla_de_causas(grupo, modernas):
     """Las líneas Markdown de una tabla de términos históricos; `modernas` es {id: fila de causas_modernas}."""
-    def fila(f):
-        m = modernas[f["causa_id"]]
-        rango = f" ({f['desde'] or '…'}–{f['hasta'] or '…'})" if f["desde"] or f["hasta"] else ""
-        return [f["termino"], m["nombre_spa"], cie10_compacto(m["cie10"].split(";")), f["confianza"],
-                (f["nota"] + rango).strip(), f["estado"]]
-    return tabla(["Término", "Causa moderna", "CIE-10", "Confianza", "Nota", "Estado"], [fila(f) for f in grupo])
+    def fila_de(termino):
+        moderna = modernas[termino["causa_id"]]
+        rango = f" ({termino['desde'] or '…'}–{termino['hasta'] or '…'})" if termino["desde"] or termino["hasta"] else ""
+        return [termino["termino"], moderna["nombre_spa"], cie10_compacto(moderna["cie10"].split(";")), termino["confianza"],
+                (termino["nota"] + rango).strip(), termino["estado"]]
+    return tabla(["Término", "Causa moderna", "CIE-10", "Confianza", "Nota", "Estado"], [fila_de(termino) for termino in grupo])
 
 
 def pagina_idioma(codigo, datos):
     nombre, propio, rtl = IDIOMAS[codigo]
     modernas = {c["id"]: c for c in datos["causas_modernas"]}
-    filas = sorted((f for f in datos["causas_historicas"] if f["idioma"] == codigo),
-                   key=lambda f: (f["termino"].casefold(), f["causa_id"]))
+    filas = sorted((fila for fila in datos["causas_historicas"] if fila["idioma"] == codigo),
+                   key=lambda fila: (fila["termino"].casefold(), fila["causa_id"]))
     lineas = [
         *cabecera(f"Causas de defunción históricas: {nombre} ({propio}, `{codigo}`)"),
         "> **Borrador.** Lo escribió un asistente de IA y **no ha pasado por una revisión humana ni se prevé una revisión"
@@ -32,8 +32,8 @@ def pagina_idioma(codigo, datos):
         "",
     ]
     if filas:
-        corrientes = [f for f in filas if f["causa_id"] not in CAUSAS_DELICADAS]
-        delicadas = [f for f in filas if f["causa_id"] in CAUSAS_DELICADAS]
+        corrientes = [fila for fila in filas if fila["causa_id"] not in CAUSAS_DELICADAS]
+        delicadas = [fila for fila in filas if fila["causa_id"] in CAUSAS_DELICADAS]
         if rtl:
             lineas += ['<div dir="rtl">', ""]
         lineas += _tabla_de_causas(corrientes, modernas)
@@ -57,7 +57,7 @@ def pagina_idioma(codigo, datos):
 
 
 def indice_idiomas(datos):
-    cuenta = Counter(f["idioma"] for f in datos["causas_historicas"])
+    cuenta = Counter(fila["idioma"] for fila in datos["causas_historicas"])
     return documento([
         *cabecera("Glosario de causas de defunción por idioma"),
         "Una página por idioma, con el código ISO 639-3. Los términos son un **borrador de IA sin revisión humana, y no se prevé una revisión nativa**.",

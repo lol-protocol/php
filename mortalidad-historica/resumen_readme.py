@@ -17,22 +17,22 @@ def _rango(filas):
 
 def resumen(datos):
     hist = datos["causas_historicas"]
-    por_conf = Counter(f["confianza"] for f in hist)
-    estados = Counter(f["estado"] for tabla in ("causas_historicas", "epidemias", "hereditarias", "hitos_registro",
-                                                 "londres_muertes", "inglaterra_tasas", "esperanza_vida") for f in datos[tabla])
-    sin_terminos = sorted(set(IDIOMAS) - {f["idioma"] for f in hist})
-    usadas = {f["causa_id"] for f in hist}
+    por_conf = Counter(fila["confianza"] for fila in hist)
+    estados = Counter(fila["estado"] for tabla in ("causas_historicas", "epidemias", "hereditarias", "hitos_registro",
+                                                 "londres_muertes", "inglaterra_tasas", "esperanza_vida") for fila in datos[tabla])
+    sin_terminos = sorted(set(IDIOMAS) - {fila["idioma"] for fila in hist})
+    usadas = {fila["causa_id"] for fila in hist}
     sin_uso = sorted(c["id"] for c in datos["causas_modernas"] if c["id"] not in usadas)
     ev = datos["esperanza_vida"]
     return "\n".join([
         INICIO_RESUMEN,
         f"- **Causas modernas:** {len(datos['causas_modernas'])}; **términos históricos:** {len(hist)} en "
-        f"{len({f['idioma'] for f in hist})} de {len(IDIOMAS)} idiomas "
+        f"{len({fila['idioma'] for fila in hist})} de {len(IDIOMAS)} idiomas "
         f"(confianza alta: {por_conf['alta']}, media: {por_conf['media']}, baja: {por_conf['baja']}).",
         f"- **Términos revisados por una persona:** {sum(c['revisado'] for c in estado_de_revision(datos)[0].values())} de {len(hist)} (no se prevé revisión).",
         f"- **Idiomas sin términos:** {', '.join(sin_terminos) if sin_terminos else 'ninguno'}.",
         f"- **Causas modernas sin ningún término histórico:** {', '.join(sin_uso) if sin_uso else 'ninguna'}.",
-        f"- **Epidemias:** {len(datos['epidemias'])} ({sum(f['estado'] == 'verificado' for f in datos['epidemias'])} verificadas). "
+        f"- **Epidemias:** {len(datos['epidemias'])} ({sum(fila['estado'] == 'verificado' for fila in datos['epidemias'])} verificadas). "
         f"**Enfermedades hereditarias:** {len(datos['hereditarias'])}. "
         f"**Hitos de registro civil:** {len(datos['hitos_registro'])}. "
         f"**Países:** {len(datos['paises'])}.",
@@ -41,7 +41,7 @@ def resumen(datos):
         f"- **Tasas de Inglaterra y Gales:** {len(datos['inglaterra_tasas'])} registros"
         + _rango(datos["inglaterra_tasas"]),
         f"- **Esperanza de vida:** {len(ev)} filas"
-        + (f" ({len({f['codigo'] for f in ev})} países o regiones)." if ev else " (todavía sin datos)."),
+        + (f" ({len({fila['codigo'] for fila in ev})} países o regiones)." if ev else " (todavía sin datos)."),
         f"- **Filas verificadas contra su fuente:** {estados['verificado']} de {sum(estados.values())}.",
         FIN_RESUMEN,
     ])

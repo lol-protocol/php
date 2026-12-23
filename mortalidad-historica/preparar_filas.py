@@ -27,4 +27,4 @@ class Filas:
 
     def ordenadas(self):
         """El orden final es estable: país, sexo (T, F, M), edad, década."""
-        return sorted(self.filas, key=lambda f: (f[0], _ORDEN_SEXO[f[3]], f[4], f[1]))
+        return sorted(self.filas, key=lambda fila: (fila[0], _ORDEN_SEXO[fila[3]], fila[4], fila[1]))

@@ -65,19 +65,19 @@ class ConsultasEsperanzaTest(unittest.TestCase):
 
 class PerfilDelModeloTest(unittest.TestCase):
     def test_interpolacion_y_su_inversa(self):
-        l, _ = modelo_ajuste.perfil(100.0, 55.0)
+        lx, _ = modelo_ajuste.perfil(100.0, 55.0)
         for edad in (0, 0.5, 1, 3, 5, 17, 42.5, 80, 110):
-            s = modelo_lectura.supervivencia_en(l, edad)
+            s = modelo_lectura.supervivencia_en(lx, edad)
             if 0 < s <= 1 and edad < 100:
-                self.assertAlmostEqual(modelo_lectura.edad_de_supervivencia(l, s), edad, places=6, msg=edad)
+                self.assertAlmostEqual(modelo_lectura.edad_de_supervivencia(lx, s), edad, places=6, msg=edad)
 
     def test_limites(self):
-        l, _ = modelo_ajuste.perfil(100.0, 55.0)
-        self.assertEqual(modelo_lectura.supervivencia_en(l, 0), 1.0)
+        lx, _ = modelo_ajuste.perfil(100.0, 55.0)
+        self.assertEqual(modelo_lectura.supervivencia_en(lx, 0), 1.0)
         with self.assertRaises(ValueError):
-            modelo_lectura.supervivencia_en(l, 111)
+            modelo_lectura.supervivencia_en(lx, 111)
         with self.assertRaises(ValueError):
-            modelo_lectura.edad_de_supervivencia(l, 0)
-        self.assertEqual(modelo_lectura.edad_de_supervivencia(l, 1.0), 0.0)
+            modelo_lectura.edad_de_supervivencia(lx, 0)
+        self.assertEqual(modelo_lectura.edad_de_supervivencia(lx, 1.0), 0.0)
         self.assertIsNone(modelo_ajuste.perfil(0.0, 55.0))
         self.assertIsNone(modelo_ajuste.perfil(400.0, 90.0))

@@ -39,7 +39,7 @@ class Errores:
         return partial(self, archivo, fila)
 
 
-def _entero(valor, minimo=None, maximo=None):
+def como_entero(valor, minimo=None, maximo=None):
     """int del texto, o None si no es un entero (o sale del rango)."""
     try:
         n = int(valor)
@@ -50,20 +50,20 @@ def _entero(valor, minimo=None, maximo=None):
     return n
 
 
-def _numero(valor):
+def como_numero(valor):
     try:
         return float(valor)
     except (TypeError, ValueError):
         return None
 
 
-def _filas(nombre, filas, error):
+def recorrer_filas(nombre, filas, error):
     """(número de fila, fila, aviso) de cada fila del CSV `nombre`; la fila 1 es el encabezado, así que se cuenta desde 2."""
-    for i, f in enumerate(filas, start=2):
-        yield i, f, error.en(nombre, i)
+    for i, fila in enumerate(filas, start=2):
+        yield i, fila, error.en(nombre, i)
 
 
-def _leer(nombre, error):
+def leer_tabla(nombre, error):
     """Filas del CSV, o None si faltan columnas o sobran (el error ya quedó anotado)."""
     columnas, filas = leer_csv(DATOS / f"{nombre}.csv")
     if columnas != COLUMNAS[nombre]:
