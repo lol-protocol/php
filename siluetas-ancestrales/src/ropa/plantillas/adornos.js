@@ -117,12 +117,13 @@ export function tirantesDe(M, escote, p, F, k, ladoUno = 1) {
   return out;
 }
 
-export function flecos(M, yH, xH, color) {
+/** Flecos de un bajo de semiancho `xH`. `yDe(dx)`: altura del borde a `dx` del centro, si el bajo no es recto (por defecto, `yH`). */
+export function flecos(M, yH, xH, color, yDe = () => yH) {
   const out = [];
   const n = Math.max(6, Math.round((xH * 2) / 7));
   for (let i = 0; i < n; i++) {
-    const x = M.cx - xH + (i / (n - 1)) * xH * 2;
-    out.push(linea(`M${x} ${yH - 1}L${x + (i % 2 ? 1.5 : -1.5)} ${yH + M.H * 0.022}`, color, 1.6, 0.95));
+    const x = M.cx - xH + (i / (n - 1)) * xH * 2, y0 = yDe(Math.abs(x - M.cx));
+    out.push(linea(`M${x} ${y0 - 1}L${x + (i % 2 ? 1.5 : -1.5)} ${y0 + M.H * 0.022}`, color, 1.6, 0.95));
   }
   return out;
 }
