@@ -21,7 +21,7 @@ Lee primero `CLAUDE.md` de la raíz (reglas de PR, pruebas y qué no tocar).
 ## Decisiones tomadas
 - Archivos de código de unas 100 líneas o menos; nombres de JS y PHP en inglés y kebab-case.
 - La web no puede importar de `leyes-comunes/`: lo que sirve el navegador queda **copiado** en cada módulo y
-  `comprobar-copias.js` (48 copias) falla si dejan de ser idénticas.
+  `comprobar-copias.js` (49 copias) falla si dejan de ser idénticas.
 - La API es la misma en los dos módulos: `api/routes.php` es una copia; las acciones salen de `BUNDLE_KEY` y `UNIT`.
 - No se borra código sin uso: se marca `@deprecated`. Los PR se abren en borrador y fusiona la persona.
 

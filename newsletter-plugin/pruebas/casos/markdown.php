@@ -2,15 +2,21 @@
 
 declare(strict_types=1);
 
-// Casos de los helpers de texto: Markdown, Tabla y Citas.
+// Casos de los helpers de texto: Patron, Markdown, Tabla y Citas.
 
 use LolProtocol\NewsletterPlugin\Docs\Citas;
 use LolProtocol\NewsletterPlugin\Docs\Markdown;
+use LolProtocol\NewsletterPlugin\Docs\Patron;
 use LolProtocol\NewsletterPlugin\Docs\Tabla;
 
-// Markdown
-igual('coincidencias con grupo', [['1', 2], ['2', 6]], Markdown::coincidencias('/x(\\d)/', 'ax1 bx2', 1));
-igual('coincidencias sin resultados', [], Markdown::coincidencias('/z/', 'a'));
+// Patron
+igual('primera', ['1', null], [Patron::primera('/x(\d)/', 'x1 x2'), Patron::primera('/z(\d)/', 'x1')]);
+igual('números, con repetidos', [1, 1], Patron::numeros('/x(\d)/', 'x1 x1'));
+igual('únicos', ['1', '2'], Patron::unicos('/x(\d)/', 'x1 x2 x1'));
+
+// Markdown y coincidencias
+igual('coincidencias con grupo', [['1', 2], ['2', 6]], Patron::coincidencias('/x(\\d)/', 'ax1 bx2', 1));
+igual('coincidencias sin resultados', [], Patron::coincidencias('/z/', 'a'));
 igual('línea de una posición', 3, Markdown::lineaDe("a\nb\nc", 4));
 igual('lineas numeradas', [1 => 'a', 2 => 'b'], Markdown::lineas("a\nb"));
 igual('lineas de un texto vacío', [1 => ''], Markdown::lineas(''));
@@ -24,6 +30,7 @@ prueba('antesMenciona fuera del margen', !Markdown::antesMenciona(str_repeat('x'
 igual('celdas', ['a', '`b`', 'c'], Tabla::celdas('| a | `b` | c |'));
 igual('última celda', 'c', Tabla::ultimaCelda('| a | b | c |'));
 igual('filas numeradas', [1 => '| 1 | a |', 12 => '| 12 | b |'], Tabla::filasNumeradas("| # | x |\n| 1 | a |\n| 12 | b |"));
+igual('números de fila, con repetidos', [1, 1, 2], Tabla::numerosDeFila("| 1 | a |\n| 1 | b |\n| 2 | c |"));
 igual('primeras celdas con código', ['`a_b`'], Tabla::primerasCeldasConCodigo("| Dato | x |\n| `a_b` | 1 |\n| otro | 2 |"));
 igual('nombres de tabla', ['send_log', 'subscriptions'], Tabla::nombres('`send_log` y `subscriptions` y `x` y `send_log`'));
 
@@ -31,4 +38,10 @@ igual('nombres de tabla', ['send_log', 'subscriptions'], Tabla::nombres('`send_l
 igual('citas simples', [['decisión', 12, 4]], Citas::deNumeros('ver decisión 12.'));
 igual('citas con dos números', [['decisión', 21, 4], ['decisión', 22, 4]], Citas::deNumeros('ver decisiones 21 y 22.'));
 igual('citas en plural', [['pendiente', 2, 0], ['pendiente', 3, 0]], Citas::deNumeros('pendientes 2 y 3'));
+igual('citas: lista de tres', [1, 2, 9], array_column(Citas::deNumeros('decisiones 1, 2 y 9'), 1));
+igual('citas en mayúscula', [['pregunta', 6, 0]], Citas::deNumeros('Pregunta 6'));
+igual('citas: las de CUMPLIMIENTO no cuentan', [], Citas::deNumeros('Pregunta 12 de `CUMPLIMIENTO-LEY-21719.md`'));
+igual('documento justo antes', '06', Citas::documentoAntesDe('ver docs/06, filas 12', 13));
+igual('documento con nombre de archivo', '00', Citas::documentoAntesDe('docs/00-inconsistencias.md, fila 1', 28));
+igual('sin documento justo antes', null, Citas::documentoAntesDe('docs/06 y la fila 1', 13));
 igual('sin citas', [], Citas::deNumeros('nada que ver'));

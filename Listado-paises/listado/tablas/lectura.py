@@ -27,9 +27,17 @@ def anios_tipicos(ruta=RUTAS.datos_detalle):
     return {columna: int(cuenta.most_common(1)[0][0]) for columna, cuenta in por_columna.items()}
 
 
-def errores_de(nombre, linea, fila, escalas, numericas):
+def error_de_columnas(nombre, linea, fila):
+    """El error de una fila con columnas de más o de menos (una coma suelta), o None si está bien."""
     if None in fila or any(v is None for v in fila.values()):
-        return [f"{nombre} línea {linea}: número de columnas distinto del encabezado"]
+        return f"{nombre} línea {linea}: número de columnas distinto del encabezado"
+    return None
+
+
+def errores_de(nombre, linea, fila, escalas, numericas):
+    mal_formada = error_de_columnas(nombre, linea, fila)
+    if mal_formada:
+        return [mal_formada]
     errs = []
     if len(fila["codigo"]) != 2:
         errs.append("codigo debe tener 2 letras (ISO 3166-1 alfa-2)")

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Rasgos;
 
+use PortadasSvg\Dibujo\Color;
 use PortadasSvg\Dibujo\Complemento;
 use PortadasSvg\Dibujo\Ean13;
 use PortadasSvg\Dibujo\FranjasDeBarras;
@@ -43,10 +44,10 @@ trait CodigoDeBarras
             // El complemento va a la derecha, con sus barras más bajas y sus dígitos encima.
             $inicio = $x0 + (Ean13::MODULOS + self::CODIGO_COMPLEMENTO_ESPACIO) * $modulo;
             $trazado .= $this->barras(Complemento::modulos($complemento), $inicio, $y, $modulo, false);
-            $complementoSvg = $this->parrafo([$complemento], $inicio + strlen(Complemento::modulos($complemento)) * $modulo / 2, $y + self::CODIGO_COMPLEMENTO_BAJADA - 0.9, self::CODIGO_DIGITOS_TAMANO, 'middle', '#000000', ['letter-spacing' => 0.9]);
+            $complementoSvg = $this->parrafo([$complemento], $inicio + strlen(Complemento::modulos($complemento)) * $modulo / 2, $y + self::CODIGO_COMPLEMENTO_BAJADA - 0.9, self::CODIGO_DIGITOS_TAMANO, 'middle', Color::NEGRO, ['letter-spacing' => 0.9]);
         }
 
-        return Svg::elemento('path', ['d' => $trazado, 'fill' => '#000000']) . $complementoSvg . $this->digitos($ean, $x0, $y, $modulo);
+        return Svg::elemento('path', ['d' => $trazado, 'fill' => Color::NEGRO]) . $complementoSvg . $this->digitos($ean, $x0, $y, $modulo);
     }
 
     /** Las barras de unos módulos como trazado: las del EAN-13 llevan guardas más largas y las del complemento empiezan más abajo. */
@@ -67,9 +68,9 @@ trait CodigoDeBarras
     {
         $linea = $y + self::CODIGO_BARRAS_ALTO + self::CODIGO_GUARDA_EXTRA + self::CODIGO_DIGITOS_TAMANO * 0.85;
 
-        return $this->parrafo([$ean[0]], $x0 - 2.5 * $modulo, $linea, self::CODIGO_DIGITOS_TAMANO, 'middle', '#000000')
-            . $this->parrafo([substr($ean, 1, 6)], $x0 + (3 + 21) * $modulo, $linea, self::CODIGO_DIGITOS_TAMANO, 'middle', '#000000', ['letter-spacing' => 0.9])
-            . $this->parrafo([substr($ean, 7, 6)], $x0 + (50 + 21) * $modulo, $linea, self::CODIGO_DIGITOS_TAMANO, 'middle', '#000000', ['letter-spacing' => 0.9]);
+        return $this->parrafo([$ean[0]], $x0 - 2.5 * $modulo, $linea, self::CODIGO_DIGITOS_TAMANO, 'middle', Color::NEGRO)
+            . $this->parrafo([substr($ean, 1, 6)], $x0 + (3 + 21) * $modulo, $linea, self::CODIGO_DIGITOS_TAMANO, 'middle', Color::NEGRO, ['letter-spacing' => 0.9])
+            . $this->parrafo([substr($ean, 7, 6)], $x0 + (50 + 21) * $modulo, $linea, self::CODIGO_DIGITOS_TAMANO, 'middle', Color::NEGRO, ['letter-spacing' => 0.9]);
     }
 
     /** Una barra negra como trazado: desde (x, y), de `$ancho` por `$alto`. */

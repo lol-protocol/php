@@ -7,6 +7,7 @@ namespace App\Repositories\Genealogy;
 use App\Repositories\Genealogy\Retiro\Consultas;
 use App\Repositories\Genealogy\Retiro\Decisiones;
 use App\Repositories\Genealogy\Retiro\Listados;
+use App\Repositories\Genealogy\Retiro\Avisos;
 use App\Repositories\Genealogy\Retiro\Mantenimiento;
 use App\Repositories\Repository;
 use App\Support\Datos\Identificador;
@@ -23,6 +24,7 @@ final class RetiroRepository extends Repository
     use Decisiones;
     use Listados;
     use Mantenimiento;
+    use Avisos;
 
     /** Each type that can be reported, and the table its id lives in. */
     public const TABLAS = [

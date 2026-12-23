@@ -14,12 +14,12 @@ MASAKHAPOS = f"{RAW}/masakhane-io/masakhane-pos/376f4161f0425584d4bd7664122b56fa
 MASAKHAPOS_LENGUAS = ["bam", "bbj", "ewe", "fon", "hau", "ibo", "kin", "lug", "luo", "mos",
                       "nya", "pcm", "sna", "swa", "tsn", "twi", "wol", "xho", "yor", "zul"]
 COMMON_CRAWL = f"{RAW}/commoncrawl/cc-crawl-statistics/ea9a79ea09b492cd2a0afcafbe93daf8fee45564/plots/languages.csv"
-# El grapher de Our World in Data y la API del Banco Mundial no tienen versiones fijas: fuentes.sha256 guarda la que se usó.
+# El grapher de Our World in Data no tiene versiones fijas: fuentes.sha256 guarda la que se usó.
 POBLACION_OWID = ("https://ourworldindata.org/grapher/population.csv"
                   "?v=1&csvType=full&useColumnShortNames=true")
 CORRUPCION_OWID = ("https://ourworldindata.org/grapher/ti-corruption-perception-index.csv"
                    "?v=1&csvType=full&useColumnShortNames=true")
-# La API del Banco Mundial tampoco tiene versiones fijas.
+# La API del Banco Mundial tampoco, y su SHA-256 no se guarda (ver SIN_HASH).
 NATALIDAD_BM = ("https://api.worldbank.org/v2/country/all/indicator/SP.DYN.CBRT.IN"
                 "?format=json&per_page=20000&date=1960:2025")
 NATURAL_EARTH = (f"{RAW}/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19"
@@ -33,6 +33,10 @@ def owid(nombre):
 def gapminder(base, indicador, por):
     return f"{base}/ddf--datapoints--{indicador}--by--{por}--time.csv"
 
+
+# Se bajan, pero su SHA-256 no se guarda ni se compara: la API del Banco Mundial se actualiza sin aviso
+# y no tiene versión fija. Si su cambio altera los datos, lo avisa el git diff de `--rehacer`.
+SIN_HASH = {"natalidad-bm.json"}
 
 # archivo local -> URL
 FIJAS = {

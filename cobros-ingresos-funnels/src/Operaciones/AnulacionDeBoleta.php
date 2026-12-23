@@ -12,7 +12,7 @@ use App\Repositories\NotaCreditoRepository;
 use LogicException;
 
 /**
- * Anular una boleta (BoletasController::anular). Atomico: la boleta no puede quedar anulada sin su nota de credito,
+ * Anular una boleta (CorreccionesDeBoletaController::anular). Atomico: la boleta no puede quedar anulada sin su nota de credito,
  * porque la guarda de idempotencia impediria reintentar. Y el "todavia estaba activa" se resuelve en la propia
  * sentencia de anulacion, no con la boleta que leyo el controlador: dos anulaciones simultaneas pasaban las dos y
  * emitian dos notas de credito.

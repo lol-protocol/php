@@ -10,17 +10,17 @@ declare(strict_types=1);
 require_once __DIR__ . '/../src/todo.php';
 
 use LolProtocol\Interruptores\Archivos;
+use LolProtocol\Interruptores\Consola;
 use LolProtocol\Interruptores\Interruptores;
 
 $raiz = dirname(__DIR__);
-$var = \LolProtocol\Interruptores\Archivos::carpetaVar();
+$var = Archivos::carpetaVar();
 $salida = null;
 foreach (array_slice($argv, 1) as $argumento) {
     if (str_starts_with($argumento, '--salida=')) {
         $salida = substr($argumento, strlen('--salida='));
     } else {
-        fwrite(STDERR, "Uso: php bin/estado.php [--salida=ruta.json]\n");
-        exit(2);
+        Consola::uso('php bin/estado.php [--salida=ruta.json]');
     }
 }
 
@@ -31,11 +31,9 @@ try {
     foreach (array_keys($cat->interruptores()) as $ref) {
         $refs[$ref] = ['activo' => $cat->activo($ref), 'al_apagar' => $cat->alApagar($ref)];
     }
-    $json = json_encode(['version' => 1, 'generado' => gmdate('Y-m-d\TH:i:s\Z'), 'interruptores' => $refs],
-        JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
+    $json = Archivos::json(['version' => 1, 'generado' => gmdate('Y-m-d\TH:i:s\Z'), 'interruptores' => $refs]);
 } catch (Throwable $e) {
-    fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");
-    exit(1);
+    Consola::fallar($e);
 }
 
 if ($salida === null) {
@@ -44,8 +42,7 @@ if ($salida === null) {
 }
 try {
     Archivos::escribirAtomico($salida, $json, 0644); // la aplicación que lo lee puede ser de otro usuario
-} catch (Throwable $e) {
-    fwrite(STDERR, "Error: no se pudo escribir $salida\n");
-    exit(1);
+} catch (Throwable) {
+    Consola::fallar("no se pudo escribir $salida");
 }
 echo "Escrito $salida (" . count($refs) . " interruptores).\n";

@@ -1,7 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { newPage, settle, cardField, readNews } from "./browser.js";
+import { newPage, settle, cardField, readNews, downloadExport } from "./browser.js";
 import { app, skip, url } from "./env.js";
 
 after(() => app.close());
@@ -35,8 +34,7 @@ test("the comparison links each value to its source, and the export can include 
 
   await page.check('input[name="region"][value="americas"]');
   await page.check("#exportExtra");
-  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#exportBtn")]);
-  const text = readFileSync(await download.path(), "utf-8").replace(/^﻿/, "");
+  const { text } = await downloadExport(page);
   const header = text.split("\n")[0];
   assert.match(header, /,field_sources,change_history$/);
   assert.match(text, /penalties_range: https?:\/\//);

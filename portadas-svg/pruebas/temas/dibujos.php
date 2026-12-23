@@ -33,7 +33,7 @@ return [
                 }
             }
         }
-        verdadero($pisan === [], "textos que se pisan:\n  " . implode("\n  ", array_slice($pisan, 0, 8)));
+        sinHallazgos($pisan, 'textos que se pisan', 8);
     },
 
     'Los adornos caben en la zona que se les da, sea cual sea' => function (): void {
@@ -61,7 +61,7 @@ return [
                 }
             }
         }
-        verdadero($fuera === [], "adornos fuera de su zona:\n  " . implode("\n  ", $fuera));
+        sinHallazgos($fuera, 'adornos fuera de su zona');
     },
 
     'Sin adorno propio, la plantilla conserva su rombo y su raya' => function (): void {

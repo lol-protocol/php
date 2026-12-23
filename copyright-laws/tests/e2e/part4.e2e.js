@@ -1,7 +1,6 @@
 import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { newPage, settle } from "./browser.js";
+import { newPage, settle, downloadExport } from "./browser.js";
 import { app, skip, url } from "./env.js";
 
 after(() => app.close());
@@ -17,8 +16,7 @@ test("the comparison links each value to its source, and the export can include 
 
   await page.check('input[name="region"][value="middle_east_africa"]');
   await page.check("#exportExtra");
-  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#exportBtn")]);
-  const text = readFileSync(await download.path(), "utf-8").replace(/^﻿/, "");
+  const { text } = await downloadExport(page);
   assert.match(text.split("\n")[0], /,field_sources,change_history$/);
   assert.match(text, /: https?:\/\//);
   await page.context().close();

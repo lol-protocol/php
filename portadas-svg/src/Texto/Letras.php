@@ -31,4 +31,12 @@ final class Letras
 
         return implode('', array_keys($vistas));
     }
+
+    /**
+     * El texto, o sus primeras letras con «…» al final si pasa de `$maximo` letras (los puntos cuentan en el máximo).
+     */
+    public static function acortar(string $texto, int $maximo): string
+    {
+        return mb_strlen($texto) > $maximo ? rtrim(mb_substr($texto, 0, $maximo - 1)) . '…' : $texto;
+    }
 }

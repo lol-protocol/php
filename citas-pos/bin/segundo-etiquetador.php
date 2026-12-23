@@ -17,47 +17,39 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/cargar.php';
 
-/** @param list<string> $argv */
-function main(array $argv): int
+/**
+ * @param list<string> $argv
+ * @return array{comprobar: bool, carpeta: string, python: string}
+ * @throws InvalidArgumentException con el mensaje para mostrar si un argumento no se conoce o viene vacío
+ */
+function leerArgumentos(array $argv): array
 {
-    $comprobar = false;
-    $carpeta = CARPETA_ETIQUETADOR_POR_DEFECTO;
-    $python = 'python3';
+    $opciones = ['comprobar' => false, 'carpeta' => CARPETA_ETIQUETADOR_POR_DEFECTO, 'python' => 'python3'];
     foreach (array_slice($argv, 1) as $argumento) {
         if ($argumento === '--comprobar') {
-            $comprobar = true;
+            $opciones['comprobar'] = true;
         } elseif (str_starts_with($argumento, '--etiquetador=') && strlen($argumento) > 14) {
-            $carpeta = substr($argumento, 14);
+            $opciones['carpeta'] = substr($argumento, 14);
         } elseif (str_starts_with($argumento, '--python=') && strlen($argumento) > 9) {
-            $python = substr($argumento, 9);
+            $opciones['python'] = substr($argumento, 9);
         } else {
-            fwrite(STDERR, "Argumento desconocido o inválido: $argumento\n");
-            return 1;
+            throw new InvalidArgumentException("Argumento desconocido o inválido: $argumento");
         }
     }
+    return $opciones;
+}
 
-    try {
-        $citas = leerJson(DATOS_DINAMICOS . '/citas.json')['citas'] ?? [];
-        $ejemplos = leerJson(DATOS_ESTATICOS . '/ejemplos.json')['ejemplos'] ?? [];
-        $herramienta = herramientaDelEtiquetador($carpeta);
-        $etiquetas = [];
-        $contracciones = [];
-        $frases = frasesParaElSegundoEtiquetador($citas, $ejemplos);
-        foreach ($frases as $id => $texto) {
-            $resultado = palabrasDelEtiquetador($id, $texto, correrEtiquetador($python, $carpeta, $texto));
-            $etiquetas[$id] = $resultado['palabras'];
-            if ($resultado['contracciones'] !== []) {
-                $contracciones[$id] = $resultado['contracciones'];
-            }
-        }
-    } catch (RuntimeException | JsonException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
-        return 1;
-    }
-
-    $segundo = ['herramienta' => $herramienta, 'etiquetas' => $etiquetas];
+/**
+ * Muestra, de las frases con etiquetas a mano, cuánto coinciden con las de la máquina, y las contracciones que se separaron.
+ *
+ * @param array<string, mixed> $segundo
+ * @param array<string, string> $frases
+ * @param array<string, list<string>> $contracciones
+ */
+function mostrarAcuerdos(array $citas, array $ejemplos, array $segundo, array $frases, array $contracciones): void
+{
     foreach (etiquetasAManoPorId($citas, $ejemplos) as $id => $aMano) {
-        if (!isset($etiquetas[$id])) {
+        if (!isset($segundo['etiquetas'][$id])) {
             continue;
         }
         $comparacion = revisarEtiquetas(['id' => $id, 'texto' => $frases[$id], 'etiquetas' => $aMano], $segundo, MIN_ACUERDO_POR_DEFECTO);
@@ -68,11 +60,43 @@ function main(array $argv): int
             echo "CONTRACCIÓN  $id: $contraccion\n";
         }
     }
+}
+
+/** @param list<string> $argv */
+function main(array $argv): int
+{
+    try {
+        $opciones = leerArgumentos($argv);
+    } catch (InvalidArgumentException $error) {
+        fwrite(STDERR, $error->getMessage() . "\n");
+        return 1;
+    }
+
+    try {
+        $citas = leerJson(DATOS_DINAMICOS . '/citas.json')['citas'] ?? [];
+        $ejemplos = leerJson(DATOS_ESTATICOS . '/ejemplos.json')['ejemplos'] ?? [];
+        $herramienta = herramientaDelEtiquetador($opciones['carpeta']);
+        $etiquetas = [];
+        $contracciones = [];
+        $frases = frasesParaElSegundoEtiquetador($citas, $ejemplos);
+        foreach ($frases as $id => $texto) {
+            $resultado = palabrasDelEtiquetador($id, $texto, correrEtiquetador($opciones['python'], $opciones['carpeta'], $texto));
+            $etiquetas[$id] = $resultado['palabras'];
+            if ($resultado['contracciones'] !== []) {
+                $contracciones[$id] = $resultado['contracciones'];
+            }
+        }
+    } catch (RuntimeException | JsonException $error) {
+        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
+        return 1;
+    }
+
+    mostrarAcuerdos($citas, $ejemplos, ['herramienta' => $herramienta, 'etiquetas' => $etiquetas], $frases, $contracciones);
 
     $nuevo = jsonDelSegundoEtiquetador($herramienta, $etiquetas, $contracciones);
     $guardado = is_file(ARCHIVO_SEGUNDO_ETIQUETADOR) ? (string) file_get_contents(ARCHIVO_SEGUNDO_ETIQUETADOR) : null;
     $cuantas = conPlural(count($etiquetas), 'frase', 'frases');
-    if ($comprobar) {
+    if ($opciones['comprobar']) {
         if ($guardado === $nuevo) {
             echo "datos/dinamicos/segundo-etiquetador.json está al día ($cuantas).\n";
             return 0;

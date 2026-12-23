@@ -58,6 +58,33 @@ class ValidacionDeFilas(unittest.TestCase):
         self.assertIn("IO 3 supera el tope 2", str(error.exception))
 
 
+class ErroresDeEdicion(unittest.TestCase):
+    """Descuidos al editar los CSV a mano: generar_tabla debe decir cuál es, no caerse ni dejarlo pasar."""
+
+    def error_al_agregar(self, nombre, cambiar):
+        rutas = rutas_temporales(self)
+        for ruta in ("paises", "paises_pos", "niveles_lenguas"):
+            shutil.copy(getattr(RUTAS, ruta), getattr(rutas, ruta))
+        ruta = getattr(rutas, nombre)
+        lineas = ruta.read_text(encoding="utf-8").splitlines()
+        ruta.write_text("\n".join(cambiar(lineas)) + "\n", encoding="utf-8")
+        with self.assertRaises(SystemExit) as error:
+            generar_tabla.main(comprobar=True, rutas=rutas)
+        return str(error.exception)
+
+    def test_una_lengua_repetida(self):
+        self.assertIn("lengua repetida", self.error_al_agregar("niveles_lenguas", lambda l: l + [l[1]]))
+
+    def test_una_fila_a_la_que_le_faltan_columnas(self):
+        self.assertIn("número de columnas", self.error_al_agregar("niveles_lenguas", lambda l: l + ["Rara,xxx"]))
+        self.assertIn("número de columnas", self.error_al_agregar(
+            "paises_pos", lambda l: [l[0], ",".join(l[1].split(",")[:5]), *l[2:]]))
+
+    def test_una_region_mal_escrita(self):
+        self.assertIn("región 'Azia' no válida", self.error_al_agregar(
+            "paises", lambda l: [x.replace(",Asia,", ",Azia,") for x in l]))
+
+
 class OrdenYTextos(unittest.TestCase):
     def test_el_nombre_se_ordena_sin_acentos_como_en_la_vista(self):
         nombres = ["Libia", "Liberia", "Líbano", "México", "Moldavia", "Mónaco"]
