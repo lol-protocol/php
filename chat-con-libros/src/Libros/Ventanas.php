@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace ChatLibros\Libros;
 
+use ChatLibros\Texto\Lineas;
+
 /**
  * Parte los párrafos de un libro largo en ventanas de unas pocas oraciones que se solapan.
  *
@@ -25,12 +27,12 @@ final class Ventanas
     {
         $partes = preg_split(
             '/(?<=[.?!…])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])|(?<=[.?!…][»"”’)\]])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])|(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\S)/u',
-            trim($texto),
+            Lineas::recortar($texto),
             -1,
             PREG_SPLIT_NO_EMPTY,
         ) ?: [];
         return array_values(array_filter(
-            array_map('trim', $partes),
+            array_map(Lineas::recortar(...), $partes),
             static fn (string $s): bool => $s !== '',
         ));
     }
