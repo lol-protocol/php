@@ -26,7 +26,7 @@ Cli::validar(array_slice($argv, 1), ['--pais=', '--max=', '--capturado=', '--pro
 foreach (array_slice($argv, 1) as $arg) {
     if (str_starts_with($arg, '--pais=')) {
         $pais = substr($arg, 7);
-        if (preg_match('/^Q\d+$/', $pais) !== 1) {
+        if (!Wikidata::esId($pais)) {
             fwrite(STDERR, "--pais pide un identificador de Wikidata, como Q298 (Chile)\n");
             exit(2);
         }
@@ -43,8 +43,7 @@ foreach (array_slice($argv, 1) as $arg) {
     }
 }
 if ($ruta === null || Lote::esUrl($ruta)) {
-    fwrite(STDERR, $uso);
-    exit(2);
+    Cli::usoIncorrecto($uso);
 }
 
 try {

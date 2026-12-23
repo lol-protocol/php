@@ -197,7 +197,9 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/panel-sesiones-reproductor.js` | El reproductor de listas: arrancar, parar, siguiente y texto de estado. |
 | `js/panel-sesiones-archivo.js` | Exportar e importar la sesión desde el panel. |
 | `js/planificador.js` | Cuánto se programa por delante, los tramos de la exportación y los nombres de archivo. |
-| `js/almacen.js` | IndexedDB (MIDI y SoundFont) y localStorage (ajustes, ajustes de la MilkDrop, favoritos, listas e historial). Solo navegador. |
+| `js/almacen.js` | Almacenamiento en el navegador: la API de siempre, que junta los dos módulos de abajo. Solo navegador. |
+| `js/almacen-bd.js` | IndexedDB: los MIDI y la SoundFont del usuario. |
+| `js/almacen-local.js` | localStorage: ajustes, ajustes de la MilkDrop, pistas, canciones apagadas y sesiones. |
 | `js/exportar.js` | Grabación en vivo y exportación de N minutos: junta las acciones de los dos módulos de abajo. Solo navegador. |
 | `js/exportar-grabacion.js` | Grabación en vivo a FLAC (AudioWorklet, o ScriptProcessor si no hay). |
 | `js/exportar-archivo.js` | Exportación de N minutos a FLAC, WAV o MIDI. |

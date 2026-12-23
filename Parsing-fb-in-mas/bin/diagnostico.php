@@ -27,13 +27,11 @@ foreach (array_slice($argv, 1) as $arg) {
     }
 }
 if ($archivo === null || Lote::esUrl($archivo)) {
-    fwrite(STDERR, $uso);
-    exit(2);
+    Cli::usoIncorrecto($uso);
 }
 $html = is_file($archivo) ? file_get_contents($archivo) : false;
 if ($html === false) {
-    fwrite(STDERR, "$archivo: no se pudo leer\n");
-    exit(1);
+    Cli::noSePudoLeer($archivo);
 }
 
 if ($esqueleto) {

@@ -185,7 +185,7 @@ final class Cruce
     private static function lugarEspecifico(string $lugar, string $idioma): array
     {
         $lugar = trim($lugar);
-        if (preg_match('/^Q\d+$/', $lugar) === 1) {
+        if (Wikidata::esId($lugar)) {
             return [$lugar];
         }
         $partes = array_map('trim', explode(',', $lugar));

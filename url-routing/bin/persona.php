@@ -29,6 +29,7 @@ declare(strict_types=1);
  * The database comes from DB_DSN_GENEALOGY (or .env), as for the web app.
  */
 
+use App\Cli\Consola;
 use App\Cli\Persona\Argumentos;
 use App\Cli\Persona\Consultar;
 use App\Cli\Persona\Corregir;
@@ -42,11 +43,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 Config::load();
 
-$argumentos = Argumentos::leer($argv);
-if (is_string($argumentos)) {
-    fwrite(STDERR, $argumentos);
-    exit(2);
-}
+$argumentos = Consola::oUso(Argumentos::leer($argv));
 
 try {
     $db = Database::forSite('genealogy');
@@ -62,9 +59,7 @@ try {
         default => Entrega::ejecutar($db, $argumentos),
     });
 } catch (\DomainException $e) {
-    fwrite(STDERR, $e->getMessage() . "\n");
-    exit(1);
+    Consola::salir($e->getMessage() . "\n");
 } catch (\PDOException) {
-    fwrite(STDERR, "No se pudo leer la base (¿falta correr bin/migrate.php genealogy?).\n");
-    exit(2);
+    Consola::baseNoLista('la base');
 }
