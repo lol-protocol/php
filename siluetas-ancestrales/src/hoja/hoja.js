@@ -1,8 +1,8 @@
 // Hoja de contacto: varias siluetas en una rejilla dentro de un solo SVG, cada una con su atuendo, su sexo y su edad al pie.
 // Sirve para ver de un vistazo qué sale con unas mismas opciones (o con una lista de opciones distintas) y para comparar atuendos.
 
-import { generarPersona } from '../generador/generador.js';
-import { validarDetalle } from '../generador/validacion.js';
+import { generarPersona, generarPersonaConRopaNueva } from '../generador/generador.js';
+import { validarDetalle, validarNombres } from '../generador/validacion.js';
 import { sugerencia } from '../nucleo/texto.js';
 import { AGRUPAR_ID, agruparFiguras, colocarGrupos } from './grupos.js';
 import { dibujarHoja } from './rejilla.js';
@@ -10,6 +10,7 @@ import { dibujarHoja } from './rejilla.js';
 export const PERSONAS_MIN = 1, PERSONAS_MAX = 60;
 export const COLUMNAS_MIN = 1, COLUMNAS_MAX = 12;
 const PERSONAS_POR_DEFECTO = 12;
+const OPCIONES_HOJA = ['semilla', 'personas', 'comun', 'columnas', 'titulo', 'etiquetas', 'agrupar', 'detalle', 'compacto'];
 
 /** Columnas por defecto: una rejilla algo más ancha que alta. */
 const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
@@ -25,6 +26,7 @@ const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
  */
 export function generarHoja(opc = {}) {
   const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, agrupar, detalle = 'minimo', compacto } = opc;
+  validarNombres(opc, OPCIONES_HOJA);
   validarDetalle(detalle);
   if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
   if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
@@ -41,7 +43,8 @@ export function generarHoja(opc = {}) {
 
   const figuras = Array.from({ length: cantidad }, (_, i) => {
     const opciones = { semilla: `${semilla}:${i + 1}`, ...comun, ...(lista ? lista[i] : {}) };
-    try { return { indice: i + 1, persona: generarPersona(opciones), aMedida: !!(opciones.vestir || opciones.prendas), conAnio: opciones.anio !== undefined }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
+    const inventada = !!(opciones.ropaNueva || opciones.estilo);
+    try { return { indice: i + 1, persona: inventada ? generarPersonaConRopaNueva(opciones) : generarPersona(opciones), aMedida: !!(inventada || opciones.vestir || opciones.prendas), conAnio: opciones.anio !== undefined }; } catch (err) { throw new Error(`Figura ${i + 1}: ${err.message}`, { cause: err }); }
   });
   const { filas, grupos } = colocarGrupos(agrupar ? agruparFiguras(figuras, agrupar) : [{ titulo: null, figuras }], cols);
   const nombre = titulo ?? `Hoja de contacto de ${cantidad} ${cantidad === 1 ? 'silueta' : 'siluetas'}`;
