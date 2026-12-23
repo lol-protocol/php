@@ -53,7 +53,7 @@ final class WikiTreeApi
         $nombre = $partes === [] ? null : trim(implode(' ', $partes));
 
         $vivo = in_array(Json::en($p, 'IsLiving'), [1, '1', true], true);
-        $muerte = $vivo ? null : self::fecha(Json::texto($p, 'DeathDate'));
+        $muerte = $vivo ? null : Fechas::normalizar(Json::texto($p, 'DeathDate'));
 
         $parientes = [];
         foreach (['Father' => 'padre', 'Mother' => 'madre'] as $campo => $relacion) {
@@ -81,24 +81,11 @@ final class WikiTreeApi
             null,
             $capturado,
             $avisos,
-            self::fecha(Json::texto($p, 'BirthDate')),
+            Fechas::normalizar(Json::texto($p, 'BirthDate')),
             $muerte,
             Json::texto($p, 'BirthLocation'),
             Json::texto($p, 'DeathLocation'),
             $parientes,
         );
-    }
-
-    /** «1850-03-02» tal cual; «1850-03-00» da «1850-03»; «1850-00-00» da «1850»; «0000-00-00» o vacío, null. */
-    private static function fecha(?string $texto): ?string
-    {
-        if ($texto === null || preg_match('/^(\d{4})-(\d{2})-(\d{2})/', trim($texto), $m) !== 1 || $m[1] === '0000') {
-            return null;
-        }
-        return match (true) {
-            $m[2] !== '00' && $m[3] !== '00' => "$m[1]-$m[2]-$m[3]",
-            $m[2] !== '00' => "$m[1]-$m[2]",
-            default => $m[1],
-        };
     }
 }
