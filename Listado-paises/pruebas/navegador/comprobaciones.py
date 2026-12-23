@@ -27,6 +27,11 @@ def comprobar_orden(pagina, v, e, exigir):
     exigir(nombres == sorted(nombres, key=plano), f"orden por país: {nombres[:5]}…")
     pagina.click('#tabla thead button[data-clave="pais"]')
     exigir(v.nombres() == list(reversed(nombres)), "el segundo clic en «País» no invierte el orden")
+    # Con teclado: al ordenar se rehace el encabezado, y el foco debe seguir en el mismo botón.
+    pagina.focus('#tabla thead button[data-clave="idh"]')
+    pagina.keyboard.press("Enter")
+    foco = pagina.evaluate("document.activeElement.dataset.clave || document.activeElement.tagName")
+    exigir(foco == "idh", f"tras ordenar con el teclado, el foco queda en {foco}")
 
 
 def comprobar_busqueda_y_region(pagina, v, e, exigir):
@@ -74,6 +79,22 @@ def comprobar_escenarios(pagina, v, e, exigir):
     exigir("Lengua local" in titulos, f"el modo POS no muestra la lengua local: {titulos}")
 
 
+def comprobar_textos_del_escenario(pagina, v, e, exigir):
+    """La fórmula del tooltip y la regla de la bajada solo se muestran en el escenario al que corresponden."""
+    v.restablecer()
+    for modo in ("gen", "pos"):
+        v.modo(modo)
+        for i, nombre in enumerate(pagina.locator("#escenario option").all_text_contents()):
+            v.escenario(i)
+            bajada = pagina.inner_text("#bajada")
+            exigir(("Se excluye" in bajada) == (i == 0), f"[{modo}] escenario {i}: regla de la bajada: {bajada!r}")
+            exigir(i == 0 or nombre in bajada, f"[{modo}] escenario {i}: la bajada no lo nombra: {bajada!r}")
+            pagina.locator('svg [data-codigo="ES"]').first.dispatch_event("click")
+            indice = pagina.locator("#tip dd").first.text_content()
+            exigir(("×" in indice) == (i == 0), f"[{modo}] escenario {i}: fórmula del tooltip: {indice!r}")
+            pagina.click("h1")
+
+
 def comprobar_tooltip(pagina, v, e, exigir):
     """El tooltip del mapa y que la página no se desplace a lo ancho."""
     # Tooltip: al tocar un país en el mapa se fija y muestra la banda de nacidos; un clic afuera lo cierra.
@@ -84,6 +105,9 @@ def comprobar_tooltip(pagina, v, e, exigir):
     exigir("Nacidos en la historia" in texto and "–" in texto, f"el tooltip no muestra la banda: {texto!r}")
     pagina.click("h1")
     exigir(not pagina.is_visible("#tip"), "el tooltip no se cierra con un clic afuera")
+    pagina.locator('svg [data-codigo="MX"]').first.dispatch_event("click")
+    pagina.keyboard.press("Escape")
+    exigir(not pagina.is_visible("#tip"), "el tooltip no se cierra con Escape")
 
     # Sin desplazamiento horizontal de la página (la tabla se desplaza dentro de su caja).
     ancho = pagina.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")

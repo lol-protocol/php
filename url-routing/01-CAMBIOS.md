@@ -159,3 +159,9 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🔗 El pie de toda página de persona que existe (visible, enmascarada, retirada o excluida: todas dan 200) lleva «Pedir que no se muestre esta persona» → `/q/{id}/`. Es el mismo enlace en todas, así que su presencia no delata cuáles están excluidas. No sale en una página que no existe, en la portada ni para el propietario (decide desde `/x/`). Decidido por la persona a cargo: pie de las páginas de persona, no una página de ayuda aparte.
 - 🌐 Texto nuevo `layout.pedir_exclusion` en `spa` y `eng`; la plantilla (`genealogy/_layout.php` y `_layout.php`) lo pinta tras «Pedir ver, corregir o borrar mis datos».
 - 🧪 `ExclusionEnlaceTest` (3 pruebas): el enlace sale igual en una persona libre y en una excluida (200 las dos, y de la excluida no sale su nombre), y no sale en un 404, en la portada ni para el propietario. Quitar el enlace o la condición del propietario hace fallar la prueba.
+
+## ✂️ Cuatro archivos de `src/` bajan de 100 líneas
+- 🔒 `Support/Privacidad.php` (124 → 100): la regla de lo que ve cada quien pasa al docblock de `Vistas`, y la explicación de `porFila()` al de `Causas::existePersona()`, donde se usa. `Causas` (116 → 80) cede «oculta / visible / retirada / excluida» al trait nuevo `Ocultas` (60). `Vistas` (103 → 69) deja `sucesos()` y `registros()` en `VistasDeSucesos` (72).
+- 👤 `Controllers/Genealogy/Cuenta/Solicitudes.php` (109 → 63) cede la entrega con clave y la simulación de una corrección a `AccionesDeSolicitud` (63).
+- 🗑️ `Repositories/Genealogy/Retiro/Mantenimiento.php` (108 → 75) cede `avisarNuevos()` al trait nuevo `Avisos` (48).
+- 🧪 Sin cambio de comportamiento: la única prueba que se toca es `PrivacidadSinAtajosTest`, cuya lista de sitios que leen las tablas reales ahora nombra `VistasDeSucesos.php` (4 lecturas) en vez de contarlas en `Vistas.php`. Las mismas 1655 pruebas (14058 aserciones: dos más, por la fila nueva de esa lista).

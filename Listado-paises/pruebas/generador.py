@@ -1,4 +1,6 @@
 """Pruebas del generador de tablas (generar_tabla.py y listado/tablas/)."""
+import subprocess
+import sys
 import unittest
 
 import generar_tabla
@@ -9,6 +11,12 @@ from pruebas.ayudas import RUTAS, leer_csv
 class GeneradorDeTablas(unittest.TestCase):
     def test_los_datos_del_proyecto_son_validos_y_las_tablas_estan_al_dia(self):
         generar_tabla.main(comprobar=True)
+
+    def test_un_argumento_mal_escrito_se_rechaza_en_vez_de_reescribir_las_salidas(self):
+        for script in ("generar_tabla.py", "historia_poblacion.py"):
+            corrida = subprocess.run([sys.executable, script, "--comprobr"], cwd=RUTAS.raiz, capture_output=True, text=True)
+            self.assertEqual(corrida.returncode, 2, script)
+            self.assertIn("--comprobr", corrida.stderr)
 
     def test_puestos_comparten_el_puesto_en_empate_y_saltan_al_siguiente(self):
         registros = [{"c": "A", "p": 9}, {"c": "B", "p": 9}, {"c": "C", "p": 4}, {"c": "D", "p": 1}]
