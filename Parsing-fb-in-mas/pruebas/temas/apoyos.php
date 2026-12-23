@@ -24,6 +24,9 @@ return [
     },
 
     'Lote: archivos de una carpeta, y perfiles repetidos' => static function (): void {
+        igual('Lote::leer: el contenido de un archivo; false si no existe o es una carpeta', [true, false, false], [
+            Lote::leer(MUESTRAS . '/wikidata-muestra.json') !== false, Lote::leer(MUESTRAS . '/no-existe.html'), Lote::leer(MUESTRAS),
+        ]);
         $archivos = Lote::archivos([MUESTRAS]);
         $esperados = glob(MUESTRAS . '/*.html') ?: [];
         sort($esperados, SORT_STRING);
