@@ -8,7 +8,7 @@ Proyecto dentro del monorepo `lol-protocol/php` (leé `../CLAUDE.md` antes de to
 - Servidor: PHP-FPM + nginx (o Caddy/Apache). Sin login a propósito (el código viejo vive en `_Garbage/`).
 
 ## Arquitectura
-- `public/index.php`: front controller; `src/Http/Router.php` despacha `?page=...` a `src/Controllers/` (12).
+- `public/index.php`: front controller; `src/Http/Router.php` despacha `?page=...` a `src/Controllers/`.
 - `src/Exportaciones/`: el formato de cada CSV (nombre, encabezados y filas); el controlador solo lee los filtros.
 - `src/Operaciones/`: lo que un controlador hace bajo candado y en transacción (registrar/editar/anular pago, editar/anular boleta).
 - `src/` por tema: `Nucleo/` (Config, Database, Migrador, errores), `Http/` (Router, Peticion, Csrf, EnvioUnico, Descarga, CSV),
