@@ -9,24 +9,24 @@ magnitud, no compromisos.
 ## 1. Rendimiento medido
 
 Medido con `php bin/benchmark.php 100000` y `php bin/benchmark.php 300000`: directorio sintético en inglés
-(nombre, calle y teléfono en bloques de 3 líneas), un solo proceso, SQLite en archivo, PHP 8.4, máquina de 4 núcleos.
+(nombre, calle y teléfono en bloques de 3 líneas), un solo proceso, SQLite en archivo, PHP 8.3, máquina de 4 núcleos. Cifras rehechas el 23 dic 2026; varían de una corrida a otra y de una máquina a otra.
 
 | Operación | 100 000 entradas (4 MB) | 300 000 entradas (12 MB) |
 |-----------|-------------------------|--------------------------|
-| Parseo | ~39 000 entradas/s | ~29 000 entradas/s |
-| Memoria pico tras parsear | 180 MB | 546 MB |
-| Inserción por lotes (`insertBatch`) | ~34 000 filas/s | ~24 000 filas/s |
-| Tamaño en base de datos, con índices | ~336 bytes/fila | ~337 bytes/fila |
+| Parseo | ~30 500 entradas/s | ~25 100 entradas/s |
+| Memoria pico tras parsear | 182 MB | 544 MB |
+| Inserción por lotes (`insertBatch`) | ~38 200 filas/s | ~36 400 filas/s |
+| Tamaño en base de datos, con índices | ~337 bytes/fila | ~339 bytes/fila |
 
 Consultas sobre 100 000 filas:
 
 | Consulta | Tiempo | Resultado |
 |----------|--------|-----------|
-| `findById` | ~0,3 ms | 1 fila |
-| `findByPhone` | ~0,1 ms | 1 fila |
-| `findBySurnameSound` | ~155 ms | 12 500 filas |
-| `findByStreet` (subcadena) | ~330 ms | 20 000 filas |
-| `findByName` (subcadena) | ~430 ms | 12 500 filas |
+| `findById` | ~0,5 ms | 1 fila |
+| `findByPhone` | ~0,2 ms | 1 fila |
+| `findBySurnameSound` | ~140 ms | 12 500 filas |
+| `findByStreet` (subcadena) | ~265 ms | 20 000 filas |
+| `findByName` (subcadena) | ~265 ms | 12 500 filas |
 
 **Cómo leerlo:**
 - Las búsquedas por ID y teléfono usan índices y no dependen del tamaño de la tabla. Las búsquedas por subcadena
@@ -54,7 +54,7 @@ Consultas sobre 100 000 filas:
 
 ## 3. Escenarios
 
-Tiempos para un solo proceso con los rendimientos medidos (~16 000 entradas/s de extremo a extremo: parseo +
+Tiempos para un solo proceso con los rendimientos medidos (~17 000 entradas/s de extremo a extremo: parseo +
 inserción). RAM = memoria para parsear el archivo más grande del escenario de una vez.
 
 | Escenario | Entradas | Texto | Base de datos | Tiempo (1 proceso) | RAM para parsear |
