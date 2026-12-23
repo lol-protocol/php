@@ -104,6 +104,10 @@ final class MontosSinDecimalesTest extends IntegracionTestCase
         self::assertStringContainsString('step="1"', $html);
         self::assertStringContainsString('max="999999999999"', $html);
 
+        $boleta = campo_monto(null, null, \App\Dominio\Dinero::UN_CENTAVO);
+        self::assertStringContainsString('min="0.011"', $boleta, 'una boleta pide mas de un centavo');
+        self::assertStringContainsString('step="0.001"', $boleta);
+
         $conDecimales = campo_monto('15.00', 'USD');
         self::assertStringContainsString('min="0.01"', $conDecimales);
         self::assertStringContainsString('step="0.01"', $conDecimales);
