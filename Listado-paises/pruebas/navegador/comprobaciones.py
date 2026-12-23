@@ -5,7 +5,6 @@ from pruebas.navegador.esperados import plano
 def comprobar_carga(pagina, v, e, exigir):
     """La tabla completa, el mapa dibujado, el resumen y las regiones."""
     total = e["total"]
-    # Carga: tabla completa, mapa dibujado, resumen y regiones.
     exigir(v.filas() == total, f"la tabla tiene {v.filas()} filas, se esperaban {total}")
     exigir(pagina.inner_text("#cuenta") == f"{total} de {total}", f"cuenta: {pagina.inner_text('#cuenta')!r}")
     formas = pagina.eval_on_selector_all("[data-codigo]", "els => new Set(els.filter(e => e.closest('svg'))"
@@ -45,7 +44,6 @@ def comprobar_busqueda_y_region(pagina, v, e, exigir):
     exigir(v.filas() == 0, "una búsqueda sin resultados deja filas")
     v.escribir("#buscar", "")
 
-    # Región.
     v.region("Europa")
     regiones_filas = v.columna(1)
     exigir(regiones_filas and set(regiones_filas) == {"Europa"}, f"filtro de región: {set(regiones_filas)}")
@@ -55,7 +53,6 @@ def comprobar_busqueda_y_region(pagina, v, e, exigir):
 def comprobar_escenarios(pagina, v, e, exigir):
     """Excluidos y escenarios, en los dos modos."""
     total = e["total"]
-    # Excluidos y escenarios, en los dos modos.
     for modo, excluidos, desvios in (("gen", e["excluidos_gen"], e["desvios_gen"]),
                                      ("pos", e["excluidos_pos"], e["desvios_pos"])):
         v.modo(modo)

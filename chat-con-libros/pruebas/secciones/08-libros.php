@@ -59,6 +59,12 @@ if (!Epub::disponible()) {
     comprobar('EPUB 3: no se cuela el script ni el estilo', !str_contains(implode(' ', $textos3), 'alert') && !str_contains(implode(' ', $textos3), 'color'));
     comprobar('EPUB 3: los párrafos cortos se unen con el que sigue, dentro de su capítulo', str_contains($textos3[0] ?? '', 'Corto. Otro corto.')
         && str_ends_with($textos3[1] ?? '', 'Tercera.'));
+    $navConPaginas = str_replace('</body>', '<nav epub:type="page-list"><a href="cap1.xhtml#p1">1</a><a href="texto/cap2.xhtml#p2">27</a></nav></body>',
+        '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><body><nav epub:type="toc"><a href="cap1.xhtml">Capítulo 1: El relojero</a></nav></body></html>');
+    $armar("$tmp/paginas.epub", ['OEBPS/content.opf' => $opf3, 'OEBPS/nav.xhtml' => $navConPaginas, 'OEBPS/cap1.xhtml' => $cap1, 'OEBPS/texto/cap2.xhtml' => $xhtml('<p>Sin encabezado.</p>')]);
+    comprobar('EPUB 3: un número de la lista de páginas no se toma como título de capítulo',
+        array_values(array_unique(array_column(Epub::desdeArchivo("$tmp/paginas.epub")->pasajes, 'capitulo'))) === ['Capítulo 1: El relojero', 'Sección 2']);
+    comprobar('resolver: un enlace que es solo un #fragmento no apunta a ningún archivo', Epub::resolver('OEBPS', '#nota') === null);
     // El idioma de un EPUB: el que dice dc:language, o el que se detecta por el texto.
     $opfIdioma = static fn (string $lengua): string => '<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>The Clockmaker</dc:title><dc:creator>Jane Doe</dc:creator>'
         . ($lengua !== '' ? "<dc:language>$lengua</dc:language>" : '') . '</metadata><manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="c1"/></spine></package>';

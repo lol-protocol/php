@@ -28,10 +28,10 @@ final class CacheDeTerminos
 
     private const VERSION = 1;
 
-    /** Lo que decide cómo se normaliza un texto: si cambia, la copia ya no vale. */
-    private const FUENTES = [
-        'src/Texto/Idioma.php', 'src/Texto/Plegado.php', 'src/Texto/Normalizador.php', 'src/Libros/Ventanas.php', 'src/Chat/Conversador.php',
-        'datos/estaticos/plegado.tsv', 'datos/estaticos/equivalencias.tsv',
+    /** Lo que decide cómo se lleva un texto a términos: si cambia, la copia ya no vale (el texto ya partido va aparte en la clave). */
+    public const FUENTES = [
+        'src/Texto/Idioma.php', 'src/Texto/Plegado.php', 'src/Texto/Raiz.php', 'src/Texto/Cjk.php', 'src/Texto/Lineas.php',
+        'src/Texto/Normalizador.php', 'src/Busqueda/PreparadorDeTerminos.php', 'datos/estaticos/plegado.tsv',
     ];
 
     public function __construct(string $carpeta)

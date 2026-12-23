@@ -114,7 +114,7 @@ final class Epub
         $idioma = strtolower((string) preg_replace('/[-_].*$/', '', XhtmlAPasajes::limpiar(
             (string) $opf->evaluate("string(//*[local-name()='metadata']/*[local-name()='language'][1])"),
         )));
-        $sinTitulo = Libro::nombreLegible((string) preg_replace('/\.epub$/i', '', $nombreDeArchivo), '');
+        $sinTitulo = Libro::nombreLegible(CarpetaDeLibros::sinExtension($nombreDeArchivo), '');
         return Libro::armar(
             $titulo !== '' ? $titulo : $sinTitulo,
             implode(', ', $autores),

@@ -53,7 +53,7 @@ foreach (array_slice($argv, 1) as $argumento) {
     if (!$soloRutas && $argumento === '--') {
         $soloRutas = true;
     } elseif (!$soloRutas && in_array($argumento, ['-h', '--help', '--ayuda'], true)) {
-        echo uso();
+        echo uso(), "\n";
         exit(0);
     } elseif (!$soloRutas && $argumento === '--ia') {
         $usarIa = true;
@@ -84,7 +84,7 @@ if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
 try {
     // Un .txt, un .epub o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
     // los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
-    $conversador = Biblioteca::conversadorDeRuta(dirname(__DIR__), $ruta);
+    $conversador = Biblioteca::conversadorDeRuta(Rutas::raiz(), $ruta);
 } catch (\RuntimeException $e) {
     Consola::fallar($e->getMessage());
 }

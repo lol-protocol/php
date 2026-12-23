@@ -20,7 +20,13 @@ final class TablaDeContenido
             if ($item['ruta'] !== null && str_contains($item['propiedades'], ' nav ')) {
                 $doc = XhtmlAPasajes::htmlADom($zip->entrada($item['ruta']) ?? '');
                 $carpeta = ZipDeEpub::carpetaDe($item['ruta']);
-                foreach ((new \DOMXPath($doc))->query('//nav//a[@href]') ?: [] as $a) {
+                $xpath = new \DOMXPath($doc);
+                // Un nav puede traer además la lista de páginas y los «landmarks»: sus enlaces («27») no son títulos.
+                $enlaces = $xpath->query("//nav[contains(concat(' ', @*[name()='epub:type'], ' '), ' toc ')]//a[@href]") ?: null;
+                if ($enlaces === null || $enlaces->length === 0) {
+                    $enlaces = $xpath->query('//nav//a[@href]') ?: [];
+                }
+                foreach ($enlaces as $a) {
                     /** @var \DOMElement $a */
                     $ruta = ZipDeEpub::resolver($carpeta, $a->getAttribute('href'));
                     $texto = XhtmlAPasajes::limpiar($a->textContent);
