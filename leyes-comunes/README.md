@@ -110,7 +110,7 @@ Los archivos de código se mantienen en unas 100 líneas o menos. La carpeta se 
   traits). Mismo patrón: `php/<nombre>.php` reúne lo de `php/<nombre>/`.
 - `data/`: datos estáticos (`hosts-that-refuse-runners.txt`).
 - `tests/`: las pruebas compartidas y sus ayudas (`tests/helpers/`).
-- En la raíz quedan `comprobar-copias.js` (y su prueba), `cli-args.test.js`, `csv-php.test.js` y `robots-parse.test.js`, para que el glob
+- En la raíz quedan `comprobar-copias.js` (y su prueba), `cli-args.test.js`, `csv-php.test.js`, `unconfirmed.test.js` y `robots-parse.test.js`, para que el glob
   `leyes-comunes/*.test.js` de la CI los encuentre.
 
 Los archivos que deben ser idénticos en los dos módulos están en la lista de `comprobar-copias.js`.

@@ -1,7 +1,7 @@
 // Checks of field_sources.csv against the master CSV. The columns and the unit's name ("country" | "jurisdiction")
 // are the module's own and are passed in.
 import { CONFIDENCE_LEVELS, COUNTRY_FIELDS, SOURCES_FILE, SOURCE_COLUMNS } from "./names.js";
-import { isHttpUrl, isPrivateHost, isRealDate, todayIso } from "./checks.js";
+import { isHttpUrl, isUnconfirmed, isPrivateHost, isRealDate, todayIso } from "./checks.js";
 import { findLaw } from "./warnings.js";
 
 export function createValidateSources({ columns: COLUMNS, metaFields: META_FIELDS, unit }) {
@@ -19,7 +19,7 @@ export function createValidateSources({ columns: COLUMNS, metaFields: META_FIELD
       if (!isRealDate(s.checked)) fail(`checked must be a real YYYY-MM-DD date, got ${JSON.stringify(s.checked)}`);
       else if (s.checked > todayIso()) fail(`checked is in the future (${s.checked})`);
       // The "(unconfirmed)" mark in the text and the source's confidence say the same thing: they cannot disagree.
-      if (law && COLUMNS.includes(s.field) && /\(unconfirmed\)\s*$/i.test(law[s.field] ?? "") && (s.confidence === "medium" || s.confidence === "high")) {
+      if (law && COLUMNS.includes(s.field) && isUnconfirmed(law[s.field]) && (s.confidence === "medium" || s.confidence === "high")) {
         fail(`${s.country_code} ${s.field} ends in "(unconfirmed)" but its source says confidence ${s.confidence}: fix the text or the confidence`);
       }
       const key = `${s.country_code}|${law?.law_name ?? s.law_name}|${s.field}`;
