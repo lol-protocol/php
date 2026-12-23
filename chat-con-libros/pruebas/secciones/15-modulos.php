@@ -61,8 +61,8 @@ comprobar('XhtmlAPasajes: los pasajes cortos de un capítulo se unen, y no con l
 // Búsqueda y conversación: PreparadorDeTerminos, BuscadorDePasajes, RespuestasDeReglas
 $libroDePrueba = TextoPlano::leer("Título: Prueba\nAutor: Ana\n\n# Uno\n\nEl relojero abrió la tienda.\n\n# Dos\n\nLa carta llegó por la noche.");
 $preparado = PreparadorDeTerminos::preparar($libroDePrueba, $libroDePrueba->pasajes, $es, \ChatLibros\Busqueda\AjustesDeBusqueda::paraLibro($libroDePrueba), null);
-comprobar('PreparadorDeTerminos: términos por unidad y temas', count($preparado['texto']) === 2 && $preparado['temas'] !== []);
-$buscador = new BuscadorDePasajes(new Indice($preparado['indice']), null, $libroDePrueba->pasajes, 0.10, 5);
+comprobar('PreparadorDeTerminos: términos por unidad y temas', $preparado['indice']->datos()->pasajes() === 2 && $preparado['temas'] !== []);
+$buscador = new BuscadorDePasajes($preparado['indice'], null, $libroDePrueba->pasajes, 0.10, 5);
 $citas = $buscador->buscar($es->terminos('relojero'), 2);
 comprobar('BuscadorDePasajes: devuelve el pasaje que más se parece, con su capítulo', $citas !== [] && $citas[0]['capitulo'] === 'Uno');
 comprobar('BuscadorDePasajes: no devuelve lo que no pasa el umbral', $buscador->buscar($es->terminos('submarino'), 2) === []);
@@ -128,7 +128,7 @@ $copias->guardar('a', '{"x":1}');
 comprobar('CarpetaDeCopias: lo que se guarda se lee, y lo que no está es null', $copias->leer('a') === '{"x":1}' && $copias->leer('b') === null);
 $copias->guardar('b', '{}');
 $copias->guardar('c', '{}');
-comprobar('CarpetaDeCopias: se queda con las más nuevas y nunca borra la que acaba de guardar', $copias->leer('c') === '{}' && count(glob("$carpetaCopias/c/*.json") ?: []) <= 2);
+comprobar('CarpetaDeCopias: se queda con las más nuevas y nunca borra la que acaba de guardar', $copias->leer('c') === '{}' && count(glob("$carpetaCopias/c/*.copia") ?: []) <= 2);
 $vectores = GeneradorDeVectores::archivos(Rutas::raiz());
 comprobar('GeneradorDeVectores: los cinco archivos de vectores, con su encabezado', array_keys($vectores) === ['pruebas/datos/vectores.tsv', 'pruebas/datos/vectores-idiomas.tsv', 'pruebas/datos/vectores-libros.tsv', 'pruebas/datos/vectores-cruzados.tsv', 'pruebas/datos/vectores-largo.tsv']
     && str_starts_with($vectores['pruebas/datos/vectores.tsv'], '# consulta'));

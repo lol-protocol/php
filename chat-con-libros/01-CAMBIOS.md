@@ -67,3 +67,10 @@
 - ✅ `src/Busqueda/BuscadorDePasajes.php` y `src/Chat/Conversador.php` · la búsqueda en dos pasos, en métodos con nombre (`candidatos`, `reordenar`, `capitulosDe`); fuera tres propiedades que solo usaba el constructor.
 - ✅ `src/Libros/Ventanas.php` y `java/src/chatlibros/Ventanas.java` · la comilla o el paréntesis de cierre se queda con su oración (antes se perdía: `«Ya voy.`), y también se corta con comillas tipográficas (“ ” ‘ ’ „).
 - ✅ `src/Chat/Dialogo.php` · si la IA falla, una pregunta corta se responde completada con la anterior, y el aviso (`mensaje.error.ia-fallo`) va en el idioma de la pregunta.
+
+## Libros muy largos: el índice se guarda armado
+- ✅ `src/Busqueda/IndiceCompacto.php` · los datos del índice en unas pocas cadenas de bytes, de las que cada pregunta lee solo sus palabras; `Indice` trabaja sobre él.
+- ✅ `src/Busqueda/CacheDeTerminos.php` · guarda los índices armados (antes, solo los términos), con suma de comprobación. El libro largo en chino se abre en 0,13 s (antes 1,8 s) y con 87 MB (antes 632).
+- ✅ `src/Busqueda/PreparadorDeTerminos.php` y `src/Texto/Idioma.php` · la primera vez ya cabe en los 128 MB que PHP da de fábrica (103 MB; antes 472, y la web fallaba).
+- ✅ `src/Estilo/Parafraseador.php` y `ElectorDeOracion.php` · piden al índice el peso de cada palabra en vez de recibir el de todo el libro.
+- ✅ Mismas citas y puntajes en 2.940 preguntas de 8 libros.
