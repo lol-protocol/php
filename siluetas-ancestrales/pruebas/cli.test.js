@@ -6,12 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
 const CLI = join(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'generar.js');
-const correr = (...args) => spawnSync('node', [CLI, ...args], { encoding: 'utf8' });
+const correr = (...args) => spawnSync('node', [CLI, ...args], { encoding: 'utf8', maxBuffer: 1e8 });
 
 test('una opción desconocida falla con una sugerencia', () => {
   const r = correr('--sexoo', 'f');
   assert.equal(r.status, 2);
-  assert.match(r.stderr, /Opción desconocida: --sexoo \(¿quisiste decir --sexo\?\)/);
+  assert.match(r.stderr, /Opción desconocida: --sexoo \(¿quisiste decir «--sexo»\?\)/);
   assert.equal(r.stdout, '');
   assert.match(correr('--zzzzzzzz').stderr, /Opción desconocida: --zzzzzzzz\. Usa --ayuda/);
 });
@@ -37,6 +37,9 @@ test('las opciones buenas siguen funcionando: SVG, familia, listados y ayuda', (
   assert.equal(hoja.status, 0, hoja.stderr);
   assert.match(hoja.stdout, /Hoja de contacto de 3 siluetas/);
   assert.match(correr('--hoja', '--cantidad', '99').stderr, /personas no válidas/);
+  assert.match(correr('--hoja', '--nueva').stderr, /--nueva no funciona con --hoja/);
+  assert.match(correr('--hoja', '--familia').stderr, /no van juntas/);
+  for (const modo of ['--hoja', '--familia']) assert.ok(correr(modo, '--compacto').stdout.length < correr(modo).stdout.length, `${modo} ignora --compacto`);
   assert.match(correr('--listar', 'resumen').stdout, /^perfilesDeColor\t/);
   const ayuda = correr('--ayuda');
   assert.equal(ayuda.status, 0);
@@ -57,4 +60,12 @@ test('un valor de opción inválido muestra el error del validador y sale con c�
   const r = correr('--edad', '150');
   assert.equal(r.status, 2);
   assert.match(r.stderr, /^Error: Edad no válida: 150/);
+});
+
+test('la salida por una tubería llega entera, aunque pase de 64 KB', () => {
+  for (const args of [['--hoja', '--cantidad', '20'], ['--familia']]) {
+    const r = spawnSync('sh', ['-c', 'node "$@" | cat', 'sh', CLI, ...args], { encoding: 'utf8', maxBuffer: 1e8 });
+    assert.ok(r.stdout.length > 65536, `${args[0]}: ${r.stdout.length}`);
+    assert.ok(r.stdout.endsWith('</svg>\n'), `${args[0]} salió cortada en ${r.stdout.length}`);
+  }
 });
