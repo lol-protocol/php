@@ -5,6 +5,7 @@ import unittest
 from unittest import mock
 
 from listado.descarga import manifiesto
+from listado.descarga.catalogo import SIN_HASH
 from listado.descarga.red import bajar
 from pruebas.ayudas import rutas_temporales
 
@@ -41,6 +42,12 @@ class Descarga(unittest.TestCase):
             with self.assertRaises(SystemExit) as error:
                 manifiesto.comprobar({"uno.txt": "0" * 64})
         self.assertIn("uno.txt", str(error.exception))
+
+    def test_los_archivos_sin_hash_no_entran_en_las_sumas(self):
+        self.assertEqual(SIN_HASH, {"natalidad-bm.json"})
+        (self.carpeta / "natalidad-bm.json").write_text("[]", encoding="utf-8")
+        (self.carpeta / "otro.csv").write_text("x", encoding="utf-8")
+        self.assertEqual(list(manifiesto.sumas_de(self.carpeta)), ["otro.csv"])
 
 
 class _Respuesta(http.server.BaseHTTPRequestHandler):

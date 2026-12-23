@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Texto\Fuentes;
 
+use PortadasSvg\Apoyo\ArchivoJson;
 use PortadasSvg\Apoyo\Rutas;
 
 /**
@@ -52,9 +53,8 @@ final class IndiceDeFuentes
         if (self::$indice !== null) {
             return self::$indice;
         }
-        $contenido = file_get_contents(Rutas::tabla('indice-de-fuentes.json'));
-        $datos = $contenido === false ? null : json_decode($contenido, true, 16);
-        if (!is_array($datos) || !is_array($datos['caras'] ?? null)) {
+        $datos = ArchivoJson::leer(Rutas::tabla('indice-de-fuentes.json'), 16);
+        if ($datos === null || !is_array($datos['caras'] ?? null)) {
             throw new \RuntimeException('datos/tablas/indice-de-fuentes.json no se puede leer o no trae las caras. Se genera con herramientas/preparar-fuentes.py.');
         }
 
