@@ -5,7 +5,7 @@ import { PRENDAS_POR_ID } from '../../datos/catalogo/prendas/index.js';
 import { coloresDePrenda, distinguirCapas, enlazarConjuntos, variarParams } from './colores-de-prenda.js';
 import { paletaDeAtuendo } from './paleta.js';
 
-/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, avisos }. `anio` es el año pedido y `epoca` la habitual de la etnia (pueden faltar). */
+/** Devuelve { prendas, ids, vestirReal, pal, nombresPaleta, anioRopa, avisos }. `anio` es el año pedido y `epoca` la habitual de la etnia (pueden faltar). */
 export function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
   const avisos = [];
   // Sin año, los tintes son los de mediados del traje (o de la parte del traje que cae en la época habitual).
@@ -42,5 +42,5 @@ export function armarVestuario(opc, atuendo, azar, { anio, epoca }) {
     return { id, nombre: pr.nombre, ranura: pr.ranura, plantilla: pr.plantilla, params: variarParams(pr.params, az, variacion), colores: k, colorInfo: info };
   });
   if (!opc.prendas) { enlazarConjuntos(prendas, az.hijo('conjuntos')); if (!vestirReal) distinguirCapas(prendas, pal); }
-  return { prendas, ids, vestirReal, pal, nombresPaleta, avisos };
+  return { prendas, ids, vestirReal, pal, nombresPaleta, anioRopa: anioPaleta, avisos };
 }

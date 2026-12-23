@@ -71,7 +71,7 @@ export function generarPersona(opc = {}) {
     descripcion: aMedida
       ? `${quienEs(sexo, edad)} con vestuario a medida (${prendas.map((p) => p.nombre ?? p.id ?? p.plantilla).join(', ')}).`
       : `${quienEs(sexo, edad)}; ${atuendo.nombre} (${REGIONES[atuendo.region]}, ${textoDeAnio(atuendo.epoca[0])} a ${textoDeAnio(atuendo.epoca[1])}).`,
-    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase,
+    sexo, edad, atuendo: atuendo.id, region: atuendo.region, epoca: atuendo.epoca, clase: atuendo.clase, anioRopa: vestuario.anioRopa,
     cuerpo, rostro, piel,
     cabello: { estilo, color: colorPelo }, barba: { estilo: barbaId, color: colorPelo }, tocado,
     prendas, paleta: pal, nombresPaleta,
