@@ -5,6 +5,7 @@ declare(strict_types=1);
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Libro\Libro;
 use PortadasSvg\Libro\Lista;
+use PortadasSvg\Libro\RutaDeImagen;
 use PortadasSvg\Salida\Generador;
 
 /** Pruebas de la imagen y el logo: incrustación, rutas, huella y plantillas sin imagen. */
@@ -69,5 +70,12 @@ return [
             $otro = libroDeEjemplo(['plantilla' => 'cartel', 'imagen' => $png]);
             igual(1, count(array_filter(Generador::avisos($otro), static fn (string $a): bool => str_contains($a, 'la imagen no se usa'))));
         });
+    },
+    'El tipo de una imagen sale de su extensión, sin importar las mayúsculas, y lo que no se incrusta no tiene tipo' => static function (): void {
+        igual('image/png', RutaDeImagen::tipoDe('/x/foto.PNG'));
+        igual('image/jpeg', RutaDeImagen::tipoDe('foto.jpeg'));
+        igual('image/svg+xml', RutaDeImagen::tipoDe('logo.Svg'));
+        igual(null, RutaDeImagen::tipoDe('foto.bmp'));
+        igual(null, RutaDeImagen::tipoDe('sin-extension'));
     },
 ];

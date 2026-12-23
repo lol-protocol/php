@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Rasgos;
 
+use PortadasSvg\Apoyo\Archivos;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
 use PortadasSvg\Libro\Libro;
@@ -52,15 +53,15 @@ trait Imagenes
      */
     protected function imagen(string $ruta, Rectangulo $zona, string $ajuste): string
     {
-        $contenido = is_file($ruta) ? file_get_contents($ruta) : false;
-        if ($contenido === false) {
+        $contenido = Archivos::leerONulo($ruta);
+        if ($contenido === null) {
             throw new \RuntimeException("No se pudo leer la imagen $ruta.");
         }
 
         return Svg::elemento('image', [
             'x' => $zona->x, 'y' => $zona->y, 'width' => $zona->ancho, 'height' => $zona->alto,
             'preserveAspectRatio' => $ajuste,
-            'xlink:href' => 'data:' . (RutaDeImagen::TIPOS[strtolower(pathinfo($ruta, PATHINFO_EXTENSION))] ?? 'application/octet-stream') . ';base64,' . base64_encode($contenido),
+            'xlink:href' => 'data:' . (RutaDeImagen::tipoDe($ruta) ?? 'application/octet-stream') . ';base64,' . base64_encode($contenido),
         ]);
     }
 }
