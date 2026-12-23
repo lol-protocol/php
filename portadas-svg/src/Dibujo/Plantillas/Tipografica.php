@@ -59,14 +59,14 @@ final class Tipografica extends Plantilla
         $svg .= $this->tituloYSubtitulo(
             $libro, $x, $ancho, 'start', $panel->y + self::TITULO_Y, $panel->alto * self::TITULO_ALTO, false,
             new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto']),
-            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['texto'], estilo: ['font-style' => 'italic']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['texto'], estilo: self::CURSIVA),
         );
 
         // Abajo, el emblema de la tradición en grande y de línea fina, centrado.
         $radio = min(self::EMBLEMA_RADIO, $ancho / 2);
         $svg .= $this->adorno($libro)->emblema($panel->x + $panel->ancho / 2, $panel->y + $panel->alto * self::EMBLEMA_Y, $radio, $colores['acento'], self::EMBLEMA_TRAZO);
 
-        $svg .= $this->rotuloDelTraductor($libro, $x, $panel->y + $panel->alto - self::PIE_ABAJO - 6.0, $ancho, 'start', ['font-style' => 'italic']);
+        $svg .= $this->rotuloDelTraductor($libro, $x, $panel->y + $panel->alto - self::PIE_ABAJO - 6.0, $ancho, 'start', self::CURSIVA);
         $svg .= $this->editorial($libro, $x, $panel->y + $panel->alto - self::PIE_ABAJO, 'start', $ancho);
 
         return $svg;

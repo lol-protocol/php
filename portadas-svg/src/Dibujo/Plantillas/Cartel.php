@@ -51,7 +51,7 @@ final class Cartel extends Plantilla
         $banda = new Rectangulo($panel->x, $panel->y + $panel->alto * self::BANDA_Y, $panel->ancho + $sangrado, $panel->alto * self::BANDA_ALTO);
         $svg .= $this->rectangulo($banda, ['fill' => $colores['acento']]);
         $colorDelTitulo = Color::contraste($colores['acento'], $colores['fondo']) >= Color::contraste($colores['acento'], $colores['texto']) ? $colores['fondo'] : $colores['texto'];
-        $estilo = ['font-weight' => 'bold'];
+        $estilo = self::NEGRITA;
         $alto = $banda->alto - 2 * self::TITULO_MARGEN;
         $titulo = Texto::ajustar($libro->textos->titulo, $ancho, $alto, new TamanoDeLetra(self::TITULO_TAMANO_MAX, self::TITULO_TAMANO_MIN), $this->medidaDe($estilo), self::INTERLINEADO, true);
         $svg .= $this->parrafo($titulo->lineas, $x, $this->baseline($banda->y + self::TITULO_MARGEN, $alto, count($titulo->lineas), $titulo->tamano), $titulo->tamano, 'start', $colorDelTitulo, $estilo);
@@ -90,7 +90,7 @@ final class Cartel extends Plantilla
             $svg .= $this->rotulo($libro->textos->subtitulo, $x, $arriba + self::SUBTITULO_TAMANO_MAX * self::ASCENDENTE, $ancho, new TamanoDeLetra(self::SUBTITULO_TAMANO_MAX, self::SUBTITULO_TAMANO_MIN), 'start', $colores['texto']);
         }
         $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
-        $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, 'start', self::TRADUCTOR_SEPARACION, new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto'], estilo: ['font-weight' => 'bold']));
+        $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, 'start', self::TRADUCTOR_SEPARACION, new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto'], estilo: self::NEGRITA));
 
         // La colección y el volumen ya van arriba: el pie solo lleva la editorial.
         return $libro->textos->editorial === '' ? $svg : $svg . $this->rotulo($libro->textos->editorial, $x, $panel->y + $panel->alto - self::MARGEN / 2 + 2.0, $ancho, new TamanoDeLetra(self::PIE_TAMANO_MAX, self::PIE_TAMANO_MIN), 'start', $colores['texto']);

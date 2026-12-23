@@ -81,7 +81,7 @@ final class Geometrica extends Plantilla
         $tituloAlto = min($panel->alto * self::TITULO_ALTO, $autorY - self::AUTOR_TAMANO_MAX * self::ASCENDENTE - self::SUBTITULO_ALTO - $tituloY);
         $svg .= $this->tituloYSubtitulo(
             $libro, $x, $ancho, 'start', $tituloY, $tituloAlto, false,
-            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto'], estilo: ['font-weight' => 'bold']),
+            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto'], estilo: self::NEGRITA),
             new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['acento']),
         );
 

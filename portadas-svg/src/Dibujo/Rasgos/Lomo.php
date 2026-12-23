@@ -60,7 +60,7 @@ trait Lomo
             $svg .= Motivo::dibujar($libro->categoria ?? '', $centro, $fondoDelLomo - $radio, $radio, $color);
         }
         if ($insignia > 0.0) {
-            $svg .= $this->parrafo([$libro->textos->volumen], $centro, $panel->y + self::MARGEN + $insignia * self::ASCENDENTE, $insignia, 'middle', $color, $this->familia() === 'sans' ? ['font-weight' => 'bold'] : []);
+            $svg .= $this->parrafo([$libro->textos->volumen], $centro, $panel->y + self::MARGEN + $insignia * self::ASCENDENTE, $insignia, 'middle', $color, $this->familia() === 'sans' ? self::NEGRITA : []);
         }
         // El texto deja el mismo espacio arriba que abajo (el mayor de los dos), para seguir centrado.
         $abajo = ($radio > 0.0 ? 2 * $radio + self::LOMO_MOTIVO_SEPARACION : 0.0) + ($logo > 0.0 ? $logo + self::LOMO_MOTIVO_SEPARACION : 0.0);

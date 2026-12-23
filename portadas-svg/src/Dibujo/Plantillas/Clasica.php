@@ -69,7 +69,7 @@ final class Clasica extends Plantilla
         $svg .= $this->tituloYSubtitulo(
             $libro, $cx, $ancho, 'middle', $panel->y + $panel->alto * self::TITULO_Y, $panel->alto * self::TITULO_ALTO, true,
             new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto']),
-            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['texto'], estilo: ['font-style' => 'italic']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['texto'], estilo: self::CURSIVA),
         );
 
         $ornamento = $panel->y + $panel->alto * self::ORNAMENTO_Y;
@@ -78,7 +78,7 @@ final class Clasica extends Plantilla
         $svg .= $this->linea($cx + $desde, $ornamento, $cx + self::ORNAMENTO_LINEA_HASTA, $ornamento, $colores['acento'], self::ORNAMENTO_LINEA_GROSOR);
         $svg .= $adorno->emblema($cx, $ornamento, self::EMBLEMA_RADIO, $colores['acento']);
 
-        $svg .= $this->rotuloDelTraductor($libro, $cx, $ornamento + self::TRADUCTOR_SEPARACION, $ancho, 'middle', ['font-style' => 'italic']);
+        $svg .= $this->rotuloDelTraductor($libro, $cx, $ornamento + self::TRADUCTOR_SEPARACION, $ancho, 'middle', self::CURSIVA);
         $svg .= $this->rotuloDelAutor($libro, $cx, $panel->y + $panel->alto * self::AUTOR_Y, $ancho, 'middle', new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto']));
         $svg .= $this->editorial($libro, $cx, $panel->y + $panel->alto - self::PIE_ABAJO, 'middle', $ancho);
 

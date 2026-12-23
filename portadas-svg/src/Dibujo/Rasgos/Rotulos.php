@@ -18,6 +18,11 @@ use PortadasSvg\Texto\TamanoDeLetra;
  */
 trait Rotulos
 {
+    /** Atributos de letra que se repiten en las plantillas: `Escritura` solo reconoce estos valores exactos. */
+    protected const CURSIVA = ['font-style' => 'italic'];
+
+    protected const NEGRITA = ['font-weight' => 'bold'];
+
     /** Rótulo del traductor: tamaño máximo y mínimo, el mismo en todas las plantillas. */
     protected const TRADUCTOR_TAMANO_MAX = 3.4;
 
@@ -34,7 +39,7 @@ trait Rotulos
      */
     protected function estiloDeCita(): array
     {
-        return $this->familia() === 'serif' ? ['font-style' => 'italic'] : [];
+        return $this->familia() === 'serif' ? self::CURSIVA : [];
     }
 
     /** «Vol. 3» en el idioma del libro, o vacío si no es de una serie. */
