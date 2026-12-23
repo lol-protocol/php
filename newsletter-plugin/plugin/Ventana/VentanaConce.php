@@ -15,7 +15,7 @@ use LolProtocol\NewsletterPlugin\Perfil\PerfilConce;
  */
 final class VentanaConce
 {
-    /** [PROPUESTA] La hora local a la que vence la ventana (docs/05, pendiente 10). */
+    /** La hora local a la que vence la ventana, y antes de la cual no se envía nada (docs/05, decisión 57). */
     public const HORA_DE_ENVIO = 9;
 
     /**
@@ -44,9 +44,18 @@ final class VentanaConce
             ->setTime(self::HORA_DE_ENVIO, 0);
     }
 
-    /** ¿Ya se puede enviar? Que haya contenido y que la suscripción esté activa se mira aparte. */
+    /** ¿Ya pasó el plazo? */
     public function vencida(DateTimeImmutable $ahora): bool
     {
         return $ahora >= $this->vence();
+    }
+
+    /**
+     * ¿Se puede enviar en este momento? Venció, y para la persona no es de madrugada: una novedad que llega
+     * a las 3 espera a la hora de envío. Que haya contenido y que la suscripción esté activa se mira aparte.
+     */
+    public function puedeEnviar(DateTimeImmutable $ahora): bool
+    {
+        return $this->vencida($ahora) && (int) $ahora->setTimezone($this->zona)->format('G') >= self::HORA_DE_ENVIO;
     }
 }
