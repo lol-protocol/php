@@ -1,0 +1,3 @@
+# Git no cambia los finales de línea al descargar, tampoco en Windows (core.autocrlf): los CSV llevan CRLF y
+# lo demás LF, y `generar_tabla.py --comprobar` compara byte a byte.
+* -text

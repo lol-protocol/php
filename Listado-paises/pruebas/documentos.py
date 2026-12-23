@@ -1,4 +1,5 @@
-"""Lo que está escrito a mano en dos sitios (README y código, paleta clara y oscura) coincide."""
+"""Lo que está escrito a mano en dos sitios (README y código, las dos paletas oscuras, los datos de la vista y su script) coincide."""
+import json
 import re
 import unittest
 
@@ -21,3 +22,13 @@ class Documentos(unittest.TestCase):
         segun_sistema, elegida = (re.search(re.escape(selector) + r" \{(.*?)\}", css, re.S).group(1).split()
                                   for selector in (':root:not([data-theme="light"])', ':root[data-theme="dark"]'))
         self.assertEqual(segun_sistema, elegida)
+
+    def test_la_vista_no_carga_datos_que_su_script_no_lee(self):
+        script = (RUTAS.plantilla_vista.parent / "comportamiento.js").read_text(encoding="utf-8")
+        datos = re.search(r"const DATOS = (\[.*\]);\n", RUTAS.vista.read_text(encoding="utf-8")).group(1)
+        for clave in json.loads(datos)[0]:
+            self.assertRegex(script, rf'\bd\.{clave}\b|\["{clave}",', clave)
+
+    def test_git_no_cambia_los_finales_de_linea_en_windows(self):
+        # Con core.autocrlf, sin esto --comprobar falla en una copia recién descargada.
+        self.assertIn("* -text", (RAIZ / ".gitattributes").read_text(encoding="utf-8").splitlines())
