@@ -12,9 +12,7 @@ final class PhoneDirectoryTable
         'full_name' => ['string', 'NOT NULL'],
         'street' => ['string', 'NOT NULL'],
         'phone_number' => ['string'],
-        'record_date' => ['datetime', 'DEFAULT CURRENT_TIMESTAMP'],
-        'created_at' => ['datetime', 'DEFAULT CURRENT_TIMESTAMP'],
-        'updated_at' => ['datetime', 'DEFAULT CURRENT_TIMESTAMP'],
+        ...TimestampColumns::COLUMNS,
     ];
 
     public const ADDED_COLUMNS = [

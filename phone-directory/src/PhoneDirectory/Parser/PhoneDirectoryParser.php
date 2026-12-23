@@ -14,13 +14,10 @@ class PhoneDirectoryParser
     use InputValidator;
     use ParserSource;
     use BatchedEntries;
+    /** @use ParseResults<PhoneDirectoryEntry, ParseError> */
+    use ParseResults;
     use SingleLanguageParsing;
     use SingleLanguageStreaming;
-
-    /** @var list<PhoneDirectoryEntry> */
-    private array $entries = [];
-    /** @var list<ParseError> */
-    private array $parseErrors = [];
 
     public function __construct(string $countryCode = 'US', ?string $sourceDirectoryId = null)
     {
@@ -28,34 +25,6 @@ class PhoneDirectoryParser
 
         $this->countryCode = strtoupper($countryCode);
         $this->sourceDirectoryId = $sourceDirectoryId;
-    }
-
-    /** @return list<PhoneDirectoryEntry> */
-    public function getEntries(): array
-    {
-        return $this->entries;
-    }
-
-    /** @return list<ParseError> */
-    public function getErrors(): array
-    {
-        return $this->parseErrors;
-    }
-
-    public function getEntriesCount(): int
-    {
-        return count($this->entries);
-    }
-
-    public function getErrorsCount(): int
-    {
-        return count($this->parseErrors);
-    }
-
-    public function reset(): void
-    {
-        $this->entries = [];
-        $this->parseErrors = [];
     }
 
     /**

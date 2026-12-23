@@ -4,7 +4,7 @@ archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	da
 .gitignore	Bases de datos locales: guardan datos de personas y no se suben nunca.	9	8	Otro			no	no		n/a	📄
 00-CONTEXTO_IA.md	Contexto de phone-directory para otra IA	54	48	Markdown			no	no		n/a	📄
 00-LEEME.md	📞 phone-directory · léeme rápido	43	37	Markdown			no	no	📞🔒🪟📁💻🧾👀🚀🖥️🎼🗄🔑✅⚠🐧📋	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	162	132	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido de phone-directory	169	138	Markdown			no	no	🧽🐞✅📝🧪❓🧱♻️➖🔁🧩🧰🔤📂🗃🔠✂🔬⚙🧹🏷🔎🧭🗂🔍☕🔚🩹🚨	n/a	📄🔣
 02-PENDIENTES.md	📋 Pendientes de phone-directory	35	28	Markdown			no	no	📋🔴🟠🟡✅	n/a	📄🔣
 README.md	Phone Directory Parser for Genealogical Records	614	462	Markdown			no	no		n/a	📄
 bin/benchmark.php	Measures parsing, batch insert and search speed on a synthetic directory.	97	75	PHP	PHP >=8.1	75	sí	no		no	💬
@@ -87,8 +87,9 @@ src/PhoneDirectory/Database/PublishableMarks.php	Marking a business publishable 
 src/PhoneDirectory/Database/RowQueries.php	Las consultas de una fila o de todas, para EntityPDODatabase: buscar por id o teléfono, listar, borrar, contar y vaciar.	116	63	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Database/RowValues.php	Typed reads of the values of a database row, which PDO hands over as mixed.	68	37	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Database/SearchCriteria.php	The WHERE clause of a search by criteria, and the search by one column's text, for EntityPDODatabase.	98	51	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Database/Tables/JuridicalEntitiesTable.php	La tabla de empresas (juridical_entities): su nombre, sus columnas y el SQL que no cambia. Sin lógica.	56	44	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Database/Tables/PhoneDirectoryTable.php	La tabla de personas (phone_directory): su nombre, sus columnas y el SQL que no cambia. Sin lógica.	66	54	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Database/Tables/JuridicalEntitiesTable.php	La tabla de empresas (juridical_entities): su nombre, sus columnas y el SQL que no cambia. Sin lógica.	54	42	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Database/Tables/PhoneDirectoryTable.php	La tabla de personas (phone_directory): su nombre, sus columnas y el SQL que no cambia. Sin lógica.	64	52	PHP	PHP >=8.1	75	sí	no		no	💬
+src/PhoneDirectory/Database/Tables/TimestampColumns.php	Las tres columnas de fecha que llevan las dos tablas (personas y empresas), con el mismo valor por omisión. Sin lógica.	13	9	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Database/Transactions.php	Running work in one transaction: commit when it ends, roll back and say why when it throws.	37	20	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Database/VisibleEntries.php	Reading entries as the reader may see them (Privacy), for PhoneDirectoryPDODatabase.	94	48	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/DatabaseConstants.php	(auto) define DatabaseConstants	25	18	PHP	PHP >=8.1	65	sí	no		no	💬📏
@@ -126,17 +127,18 @@ src/PhoneDirectory/Parser/DigitBoundarySplitter.php	The second strategy of Singl
 src/PhoneDirectory/Parser/FieldSplitter.php	The first strategy of SingleLineEntrySplitter: the line has strong delimiters, so its fields are the name	137	75	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/JavaWordLists.php	The text of the generated word-list regions in the Java parser, from the lists of data/palabras.json	59	39	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/LanguageDetector.php	Guesses the language of a directory from its street words: the one whose markers (and the street suffixes	89	56	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
-src/PhoneDirectory/Parser/LineBlocks.php	Parte las líneas de un directorio en bloques y registros de una sola línea. Los dos parsers (el de un idioma y el	70	41	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Parser/LineBlocks.php	Parte las líneas de un directorio en bloques y registros de una sola línea. Los dos parsers (el de un idioma y el	67	37	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/LineFacts.php	What one line of a block says, worked out once: its phone, its street (with or without the record's name	53	34	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/LineReader.php	(auto) define LineReader	43	27	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Parser/LineText.php	Small text checks the line splitters share.	26	14	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Parser/MultiLanguageParsing.php	Las puertas de entrada de MultiLanguagePhoneDirectoryParser: de un archivo, de un archivo por lotes o de un texto,	107	53	PHP	PHP >=8.1	75	sí	no		no	💬
-src/PhoneDirectory/Parser/MultiLanguagePhoneDirectoryParser.php	(auto) define MultiLanguagePhoneDirectoryParser	87	55	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Parser/MultiLanguagePhoneDirectoryParser.php	(auto) define MultiLanguagePhoneDirectoryParser	74	47	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/MultiLanguageStreaming.php	Leer las líneas y entregar cada entrada en cuanto su registro está completo, para MultiLanguagePhoneDirectoryParser:	125	75	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/ParityCorpus.php	The inputs on which the PHP parser and its Python and Java ports must give the same result: a hand-written	78	44	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Parser/ParseResults.php	Lo que los dos parsers guardan de lo que leyeron: las entradas, los errores y cómo se piden y se borran.	46	27	PHP	PHP >=8.1	65	sí	no		no	💬📏
 src/PhoneDirectory/Parser/ParserEvaluation.php	Runs MultiLanguagePhoneDirectoryParser over a fixed set of hand-checked cases	125	81	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/ParserSource.php	Lo que comparten los dos parsers: el país y el directorio de origen, la fábrica desde el catálogo y	41	27	PHP	PHP >=8.1	65	sí	no		no	💬📏
-src/PhoneDirectory/Parser/PhoneDirectoryParser.php	(auto) define PhoneDirectoryParser	72	44	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
+src/PhoneDirectory/Parser/PhoneDirectoryParser.php	(auto) define PhoneDirectoryParser	41	22	PHP	PHP >=8.1	90	sí	no		sí	💬🧪📏
 src/PhoneDirectory/Parser/PhonePattern.php	Phone formats recognized across both parsers: standard digit groups (555-123-4567, 5551234567) and the	147	83	PHP	PHP >=8.1	100	sí	no		sí	💬🧪
 src/PhoneDirectory/Parser/PhpWordLists.php	The text of the generated word-list regions in the PHP parser, from the lists of data/palabras.json	56	37	PHP	PHP >=8.1	75	sí	no		no	💬
 src/PhoneDirectory/Parser/PythonWordLists.php	The text of the generated word-list regions in the Python parser, from the lists of data/palabras.json	55	36	PHP	PHP >=8.1	75	sí	no		no	💬
