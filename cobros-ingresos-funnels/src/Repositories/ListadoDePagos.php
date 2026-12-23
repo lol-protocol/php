@@ -36,14 +36,7 @@ final class ListadoDePagos
     {
         $consulta = $this->consultaDelListado($desde, $hasta, $cliente);
 
-        return Paginacion::consultar(
-            $this->db,
-            columnas: $consulta['columnas'],
-            desde: $consulta['desde'],
-            orden: $consulta['orden'],
-            params: $consulta['params'],
-            pagina: $pagina,
-        );
+        return Paginacion::consultarArmada($this->db, $consulta, $pagina);
     }
 
     /**
@@ -52,11 +45,11 @@ final class ListadoDePagos
      *
      * @return Generator<int, array<string, mixed>>
      */
-    public function todos(string $desde, string $hasta, ?string $cliente = null): Generator
+    public function exportar(string $desde, string $hasta, ?string $cliente = null): Generator
     {
         $consulta = $this->consultaDelListado($desde, $hasta, $cliente);
 
-        return Paginacion::recorrer($this->db, $consulta['columnas'], $consulta['desde'], $consulta['orden'], $consulta['params']);
+        return Paginacion::recorrerArmada($this->db, $consulta);
     }
 
     /**

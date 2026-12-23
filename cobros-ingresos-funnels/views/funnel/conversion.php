@@ -46,7 +46,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
     <?= tarjeta_kpi('Clientes nuevos', $resumen['clientes']) ?>
     <div class="panel stat-tile">
         <span class="label">Conversión global</span>
-        <span class="value"><?= number_format($tasaGlobal, 1) ?>%</span>
+        <span class="value"><?= porcentaje($tasaGlobal) ?></span>
         <span class="delta">Visitante &rarr; cliente</span>
     </div>
     <?= tarjeta_kpi('Tiempo promedio de conversión (período)', number_format($tiempoPromedioConversion, 1) . ' días') ?>
@@ -57,8 +57,8 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
     <div class="chart">
         <?php $i = 0; foreach ($etapas as $etapa => $valor): ?>
             <div class="grupo">
-                <?php $pct = $resumen['visitantes'] > 0 ? number_format($valor / $resumen['visitantes'] * 100, 1) : 0; ?>
-                <?= barra_svg('bar', 'height:' . altura_en_pct((float) $valor, $maxEtapa) . '%', $rampaFunnel[$i], "{$etapa}: {$valor} ({$pct}% de visitantes)") ?>
+                <?php $pct = porcentaje_de($valor, $resumen['visitantes']); ?>
+                <?= barra_svg('bar', 'height:' . altura_en_pct((float) $valor, $maxEtapa) . '%', $rampaFunnel[$i], "{$etapa}: {$valor} ({$pct} de visitantes)") ?>
             </div>
             <?php $i++; ?>
         <?php endforeach; ?>
@@ -68,7 +68,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
             <span class="grupo-label">
                 <?= $etapa ?><br>
                 <strong><?= $valor ?></strong><br>
-                <?= $resumen['visitantes'] > 0 ? number_format($valor / $resumen['visitantes'] * 100, 1) : 0 ?>%
+                <?= porcentaje_de($valor, $resumen['visitantes']) ?>
             </span>
         <?php endforeach; ?>
     </div>
@@ -107,7 +107,7 @@ $tasaGlobal = $resumen['visitantes'] > 0 ? $resumen['clientes'] / $resumen['visi
                         <td class="num"><?= $c['registrados'] ?></td>
                         <td class="num"><?= $c['leads'] ?></td>
                         <td class="num"><?= $c['clientes'] ?></td>
-                        <td class="num"><?= number_format($tasa, 1) ?>%</td>
+                        <td class="num"><?= porcentaje($tasa) ?></td>
                     </tr>
                 <?php endforeach; ?>
                 <?php if (!$porCanal): ?>

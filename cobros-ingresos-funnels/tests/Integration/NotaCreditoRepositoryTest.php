@@ -85,7 +85,7 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
     {
         return array_values(array_map(
             static fn (array $nota): int => (int) $nota['id'],
-            (new ListadoDeNotas())->listado($estado, 1)['filas']
+            (new ListadoDeNotas())->pagina($estado, 1)['filas']
         ));
     }
 
@@ -169,7 +169,7 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
     {
         $this->crearNota(10.0, '2026-03-15');
 
-        $pagina = (new ListadoDeNotas())->listado('todas', 1);
+        $pagina = (new ListadoDeNotas())->pagina('todas', 1);
 
         self::assertSame(1, $pagina['pagina']);
         self::assertGreaterThanOrEqual(1, $pagina['total']);

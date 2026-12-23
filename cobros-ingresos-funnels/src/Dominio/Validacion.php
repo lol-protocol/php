@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dominio;
 
+use App\Nucleo\Database;
 use PDOException;
 
 /** Chequeos repetidos entre los distintos formularios de alta/edicion. */
@@ -113,7 +114,7 @@ final class Validacion
      */
     public static function mensajeDeConflicto(PDOException $e, string $entidad): string
     {
-        if (str_contains($e->getMessage(), 'unique')) {
+        if (Database::esValorRepetido($e)) {
             return "Ya existe un {$entidad} con ese email.";
         }
         if (str_contains($e->getMessage(), 'mayores de edad')) {

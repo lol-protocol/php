@@ -57,29 +57,23 @@ final class HistorialDeAuditoria
             return ['filas' => $filas, 'masAntiguas' => self::cursorDe($filas[$limite - 1]), 'masRecientes' => self::cursorDe($filas[0])];
         }
 
-        if ($cursorAntes !== null) {
-            $filas = $this->filas('WHERE (a.creado_en, a.id) < (:creado_en::timestamp, :id::bigint)', 'a.creado_en DESC, a.id DESC', $cursorAntes, $limite + 1);
-            if ($filas === []) {
-                return $this->pagina();
-            }
-            $hayMasAntiguas = count($filas) > $limite;
-            $filas = array_slice($filas, 0, $limite);
-
-            return [
-                'filas' => $filas,
-                'masAntiguas' => $hayMasAntiguas ? self::cursorDe($filas[$limite - 1]) : null,
-                'masRecientes' => self::cursorDe($filas[0]),
-            ];
+        // Hacia abajo: desde $antes o, sin cursor, desde la mas reciente.
+        $filas = $this->filas(
+            $cursorAntes === null ? '' : 'WHERE (a.creado_en, a.id) < (:creado_en::timestamp, :id::bigint)',
+            'a.creado_en DESC, a.id DESC',
+            $cursorAntes,
+            $limite + 1
+        );
+        if ($cursorAntes !== null && $filas === []) {
+            return $this->pagina();
         }
-
-        $filas = $this->filas('', 'a.creado_en DESC, a.id DESC', null, $limite + 1);
         $hayMasAntiguas = count($filas) > $limite;
         $filas = array_slice($filas, 0, $limite);
 
         return [
             'filas' => $filas,
             'masAntiguas' => $hayMasAntiguas ? self::cursorDe($filas[$limite - 1]) : null,
-            'masRecientes' => null,
+            'masRecientes' => $cursorAntes === null ? null : self::cursorDe($filas[0]),
         ];
     }
 

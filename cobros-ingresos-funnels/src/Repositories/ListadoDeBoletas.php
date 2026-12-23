@@ -58,15 +58,7 @@ final class ListadoDeBoletas
     {
         $consulta = $this->consultaDelListado($desde, $hasta, $estado, $cliente);
 
-        $resultado = Paginacion::consultar(
-            $this->db,
-            columnas: $consulta['columnas'],
-            desde: $consulta['desde'],
-            orden: $consulta['orden'],
-            params: $consulta['params'],
-            pagina: $pagina,
-            desdeDelConteo: $consulta['desdeDelConteo'],
-        );
+        $resultado = Paginacion::consultarArmada($this->db, $consulta, $pagina);
         $resultado['filas'] = EstadoBoleta::enFilas($resultado['filas']);
 
         return $resultado;
@@ -78,11 +70,11 @@ final class ListadoDeBoletas
      *
      * @return Generator<int, array<string, mixed>>
      */
-    public function todas(string $desde, string $hasta, ?string $estado = null, ?string $cliente = null): Generator
+    public function exportar(string $desde, string $hasta, ?string $estado = null, ?string $cliente = null): Generator
     {
         $consulta = $this->consultaDelListado($desde, $hasta, $estado, $cliente);
 
-        foreach (Paginacion::recorrer($this->db, $consulta['columnas'], $consulta['desde'], $consulta['orden'], $consulta['params']) as $fila) {
+        foreach (Paginacion::recorrerArmada($this->db, $consulta) as $fila) {
             yield EstadoBoleta::enFilas([$fila])[0];
         }
     }

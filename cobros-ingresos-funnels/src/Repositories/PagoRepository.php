@@ -66,8 +66,8 @@ final class PagoRepository
              WHERE p.id = :id'
         );
         $stmt->execute([':id' => $id]);
-        $row = $stmt->fetch();
-        return $row ?: null;
+        $fila = $stmt->fetch();
+        return $fila ?: null;
     }
 
     /** Edita monto/fecha/metodo. No se puede reasignar el cliente, la boleta ni la moneda. */
@@ -101,7 +101,7 @@ final class PagoRepository
      */
     public function exportar(string $desde, string $hasta, ?string $cliente = null): Generator
     {
-        return (new ListadoDePagos())->todos($desde, $hasta, $cliente);
+        return (new ListadoDePagos())->exportar($desde, $hasta, $cliente);
     }
 
     /**

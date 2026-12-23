@@ -116,6 +116,50 @@ final class AnonimizarClientePantallaTest extends HttpTestCase
         self::assertStringContainsString('No se pudo deshacer la anonimización', $this->get("page=cliente&id={$this->id}&sin_restaurar={$this->id}")['cuerpo']);
     }
 
+    /**
+     * Lo anonimiza y pide deshacerlo; $antes corre entre una cosa y la otra.
+     *
+     * @return array{status: int, location: string|null, cuerpo: string, cabeceras: string}
+     */
+    private function anonimizarYDeshacer(callable $antes): array
+    {
+        $this->post("page=cliente-anonimizar&id={$this->id}", [
+            'csrf_token' => $this->token("page=cliente-anonimizar&id={$this->id}"), 'confirmar_email' => $this->email,
+        ]);
+        self::assertTrue($this->estaAnonimizado());
+        $antes(Database::connection());
+
+        return $this->post("page=cliente-deshacer-anonimizacion&id={$this->id}", ['csrf_token' => $this->token('page=cliente-nuevo')]);
+    }
+
+    public function testDeshacerConElEmailYaTomadoAvisa(): void
+    {
+        $respuesta = $this->anonimizarYDeshacer(function (): void {
+            $otro = (new ClienteRepository())->crear([
+                'nombre' => 'Otra Persona', 'email' => $this->email, 'segmento' => 'general', 'fecha_alta' => date('Y-m-d'), 'pais_codigo' => 'AR',
+                'ciudad' => 'Rosario', 'idioma' => 'Espanol', 'genero' => 'No especifica', 'fecha_nacimiento' => date('Y-m-d', strtotime('-33 years')),
+            ]);
+            $this->alTerminar(static fn () => Database::connection()->exec("DELETE FROM clientes WHERE id = {$otro}"));
+        });
+
+        $this->assertStatus(302, $respuesta);
+        self::assertStringContainsString("sin_restaurar={$this->id}", $respuesta['cabeceras']);
+        self::assertTrue($this->estaAnonimizado());
+    }
+
+    /** Antes cualquier error de la base se contaba como "el email lo usa otro cliente", y no quedaba en ningun log. */
+    public function testDeshacerConOtroErrorDeLaBaseNoCulpaAlEmail(): void
+    {
+        $this->alTerminar(static fn () => Database::connection()->exec('ALTER TABLE clientes DROP CONSTRAINT IF EXISTS prueba_no_deshacer'));
+        $respuesta = $this->anonimizarYDeshacer(fn (\PDO $db) => $db->exec(
+            "ALTER TABLE clientes ADD CONSTRAINT prueba_no_deshacer CHECK (id <> {$this->id} OR anonimizado_en IS NOT NULL) NOT VALID"
+        ));
+
+        $this->assertStatus(500, $respuesta);
+        self::assertStringNotContainsString('sin_restaurar', $respuesta['cabeceras']);
+        self::assertTrue($this->estaAnonimizado(), 'no se cambio nada');
+    }
+
     public function testElComandoDePurgaBorraLosVencidos(): void
     {
         $this->post("page=cliente-anonimizar&id={$this->id}", [

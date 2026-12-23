@@ -91,7 +91,7 @@ final class EnvioUnico
                 return $redireccion;
             });
         } catch (PDOException $e) {
-            $previa = $e->getCode() === '23505' ? self::redireccionPrevia($token) : null;
+            $previa = Database::esValorRepetido($e) ? self::redireccionPrevia($token) : null;
             if ($previa === null) {
                 throw $e;
             }

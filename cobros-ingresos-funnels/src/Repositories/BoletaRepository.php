@@ -76,12 +76,12 @@ final class BoletaRepository
              WHERE b.id = :id"
         );
         $stmt->execute([':id' => $id]);
-        $row = $stmt->fetch();
-        if ($row === false) {
+        $fila = $stmt->fetch();
+        if ($fila === false) {
             return null;
         }
-        $row['saldo'] = round((float) $row['saldo'], 3);
-        return $row;
+        $fila['saldo'] = round((float) $fila['saldo'], 3);
+        return $fila;
     }
 
     /** Edita concepto/monto/fechas. No se puede reasignar el cliente ni la moneda. */
@@ -137,6 +137,6 @@ final class BoletaRepository
      */
     public function exportar(string $desde, string $hasta, ?string $estado = null, ?string $cliente = null): Generator
     {
-        return (new ListadoDeBoletas())->todas($desde, $hasta, $estado, $cliente);
+        return (new ListadoDeBoletas())->exportar($desde, $hasta, $estado, $cliente);
     }
 }

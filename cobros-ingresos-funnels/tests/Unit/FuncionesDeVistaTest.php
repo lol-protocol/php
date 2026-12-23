@@ -233,4 +233,26 @@ final class FuncionesDeVistaTest extends TestCase
         self::assertStringContainsString('<span class="value">42</span>', tarjeta_kpi('Clientes', 42));
         self::assertStringContainsString('<span class="value">1.5</span>', tarjeta_kpi('Promedio', 1.5));
     }
+
+    public function testPorcentajeLlevaSusDecimalesYElSigno(): void
+    {
+        self::assertSame('62.5%', porcentaje(62.5));
+        self::assertSame('63%', porcentaje(62.5, 0));
+        self::assertSame('25.0%', porcentaje_de(1, 4));
+        self::assertSame('0%', porcentaje_de(3, 0), 'sin total no hay division entre cero');
+    }
+
+    public function testElCambioDeUnaTasaLlevaSignoYSinAnteriorEsUnaRaya(): void
+    {
+        self::assertSame('+10.00%', cambio_de_tasa('1.10', '1.00'));
+        self::assertSame('-50.00%', cambio_de_tasa('0.5', '1'));
+        self::assertSame('+0.00%', cambio_de_tasa('1', '1'));
+        self::assertSame('—', cambio_de_tasa('1', null));
+    }
+
+    public function testLaCotizacionSeVeHastaElMinutoODeEjemplo(): void
+    {
+        self::assertSame('2026-12-23 10:15', cotizacion_de_tasa('2026-12-23 10:15:59.123456'));
+        self::assertStringContainsString('de ejemplo', cotizacion_de_tasa(null));
+    }
 }

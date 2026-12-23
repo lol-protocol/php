@@ -102,4 +102,13 @@ final class Database
     {
         return Transaccion::correr(self::connection(), $operacion);
     }
+
+    /**
+     * true si $e es un valor repetido en una columna unica. Se mira el codigo (SQLSTATE 23505) y no el texto, que cambia con el
+     * idioma del servidor (lc_messages).
+     */
+    public static function esValorRepetido(PDOException $e): bool
+    {
+        return $e->getCode() === '23505';
+    }
 }

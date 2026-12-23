@@ -17,7 +17,7 @@
                     <td class="num"><?= $f['registrados'] ?></td>
                     <td class="num"><?= $f['leads'] ?></td>
                     <td class="num"><?= $f['clientes'] ?></td>
-                    <td class="num"><?= number_format($tasa, 1) ?>%</td>
+                    <td class="num"><?= porcentaje($tasa) ?></td>
                 </tr>
             <?php endforeach; ?>
             <?php if (!$filas): ?>

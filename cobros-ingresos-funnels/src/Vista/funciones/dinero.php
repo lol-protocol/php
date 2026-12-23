@@ -81,3 +81,17 @@ function unidades_por_usd(string $tasa): string
 
     return number_format($unidades, $unidades >= 100 ? 2 : 4);
 }
+
+/** El cambio de una tasa frente a la anterior, con signo y dos decimales ('+1.25%'), o '—' si no hay con que comparar. */
+function cambio_de_tasa(string $tasa, ?string $anterior): string
+{
+    $cambio = $anterior === null ? null : variacion_pct((float) $tasa, (float) $anterior);
+
+    return $cambio === null ? '—' : ($cambio >= 0 ? '+' : '') . porcentaje($cambio, 2);
+}
+
+/** La fecha de una cotizacion hasta el minuto, o «de ejemplo» si nadie actualizo todavia esa tasa. Devuelve HTML. */
+function cotizacion_de_tasa(?string $cotizadaEn): string
+{
+    return $cotizadaEn === null ? '<span class="atenuado">de ejemplo</span>' : e(substr($cotizadaEn, 0, 16));
+}
