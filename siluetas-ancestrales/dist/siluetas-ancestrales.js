@@ -1976,7 +1976,7 @@ const ETNIAS_AMPLIADAS = [
   E('irlandes', 'Irlandés', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'irland', pieles: 'porcelana clara', cabellos: [['pelirrojo', 2.5], ['castano', 3], ['castano-claro', 2], ['castano-oscuro', 2], ['negro', 1.5]], peinados: 'corto trenza-una recogido', barba: 0.4, altura: [162, 174] }),
   E('godo-anglosajon', 'Visigodo y anglosajón', { grupo: 'Europa', regiones: 'germano', prefijos: 'visigod anglosaj', pieles: 'porcelana clara', cabellos: CLARO, peinados: 'largo-liso corto trenza-una', barba: 0.7, altura: [158, 171], conf: 'baja' }),
   // ----- Caucaso, Asia central, Siberia, Himalaya -----
-  E('caucasico', 'Georgiano, armenio y circasiano', { grupo: 'Cáucaso', regiones: 'caucaso', prefijos: 'caucasic', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto trenzas-dos recogido', barba: 0.6, altura: [158, 171] }),
+  E('caucasico', 'Georgiano, armenio y circasiano', { grupo: 'Cáucaso', regiones: 'caucaso', prefijos: 'caucasic caucaso-', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto trenzas-dos recogido', barba: 0.6, altura: [158, 171] }),
   E('mongol', 'Mongol', { grupo: 'Asia central', regiones: 'asia-central', prefijos: 'mongol', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'trenza-una trenzas-dos monos-laterales corto', barba: 0.2, altura: [155, 167] }),
   E('kazajo-turquico', 'Kazajo y pueblos túrquicos de Asia central', { grupo: 'Asia central', regiones: 'asia-central', prefijos: 'kazaj', pieles: 'clara-calida oliva-clara oliva', cabellos: OSC, peinados: 'corto trenzas-dos recogido', barba: 0.35, altura: [157, 169] }),
   E('siberiano-yakuto', 'Pueblos de Siberia (yakutos, evenkos, nenets)', { grupo: 'Siberia', regiones: 'siberia', pieles: 'clara clara-calida oliva-clara', cabellos: OSC, peinados: 'trenzas-dos largo-liso corto', barba: 0.15, altura: [152, 164], corpulencia: [['media', 3], ['robusta', 3]] }),
@@ -2020,7 +2020,7 @@ const ETNIAS_AMPLIADAS = [
   E('swahili', 'Suajili', { grupo: 'África subsahariana', regiones: 'africa-este-sur', prefijos: 'swahili', pieles: 'castana ebano-claro ebano', cabellos: NEG, peinados: 'rapado corto trenzas-pegadas', barba: 0.4, altura: [157, 170] }),
   E('malgache', 'Malgache', { grupo: 'África subsahariana', regiones: 'africa-este-sur', prefijos: 'malgache', pieles: 'canela bronce cobre castana', cabellos: NEG, peinados: 'corto trenzas-pegadas trenzas-dos', barba: 0.2, altura: [152, 164], conf: 'baja' }),
   // ----- Américas -----
-  E('amazonico-shipibo', 'Pueblos amazónicos (shipibo y afines)', { grupo: 'Pueblos de las tierras bajas', regiones: 'amazonia', prefijos: 'amazonic', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-liso flequillo trenzas-dos', barba: 0.03, altura: [148, 159], conf: 'baja' }),
+  E('amazonico-shipibo', 'Pueblos amazónicos (shipibo y afines)', { grupo: 'Pueblos de las tierras bajas', regiones: 'amazonia', prefijos: 'amazonic amazonia-', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-liso flequillo trenzas-dos', barba: 0.03, altura: [148, 159], conf: 'baja' }),
   E('tupi-guarani', 'Guaraní y pueblos tupí', { grupo: 'Pueblos de las tierras bajas', regiones: 'amazonia', prefijos: 'guarani', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-liso flequillo trenzas-dos', barba: 0.04, altura: [150, 161], conf: 'baja' }),
   E('yanomami', 'Yanomami', { grupo: 'Pueblos de las tierras bajas', regiones: 'amazonia', prefijos: 'yanomami', pieles: PIEL_OSC, cabellos: OSC, peinados: 'flequillo largo-liso', barba: 0.03, altura: [145, 155], conf: 'baja' }),
   E('taino', 'Taíno', { grupo: 'Caribe', regiones: 'caribe', pieles: PIEL_OSC, cabellos: OSC, peinados: 'flequillo largo-liso trenzas-dos', barba: 0.03, altura: [150, 162], conf: 'baja', nota: 'Pueblo desaparecido como sociedad en el siglo XVI; las fuentes son escasas y de segunda mano.' }),
@@ -2035,9 +2035,9 @@ const ETNIAS_AMPLIADAS = [
   E('wixarika', 'Wixárika (huichol)', { grupo: 'Pueblos de México', regiones: 'mexico-regional', prefijos: 'wixarika', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-liso trenzas-dos', barba: 0.05, altura: [147, 159] }),
   E('mexicano-mestizo', 'Mestizo mexicano', { grupo: 'México', regiones: 'mexico-regional', prefijos: 'charro mexican', pieles: 'clara-calida oliva-clara oliva canela', cabellos: MESTIZO, peinados: 'corto trenzas-dos recogido', barba: 0.45, altura: [152, 165] }),
   E('moche-chimu', 'Moche y chimú', { grupo: 'Pueblos andinos', regiones: 'andes', prefijos: 'moche chimu', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-liso flequillo trenzas-dos', barba: 0.03, altura: [150, 160], conf: 'baja' }),
-  E('tehuelche', 'Tehuelche (aonikenk)', { grupo: 'Pueblos de la Patagonia y Tierra del Fuego', regiones: 'patagonia-fueguina', prefijos: 'tehuelche', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-liso trenzas-dos', barba: 0.05, altura: [163, 176], corpulencia: [['media', 4], ['robusta', 2]], nota: 'Los viajeros del siglo XIX los describieron como muy altos; se usa un promedio más conservador.' }),
+  E('tehuelche', 'Tehuelche (aonikenk)', { grupo: 'Pueblos de la Patagonia y Tierra del Fuego', regiones: 'patagonia-fueguina', prefijos: 'tehuelche patagonia-', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-liso trenzas-dos', barba: 0.05, altura: [163, 176], corpulencia: [['media', 4], ['robusta', 2]], nota: 'Los viajeros del siglo XIX los describieron como muy altos; se usa un promedio más conservador.' }),
   // ----- Oceanía -----
-  E('maori', 'Maorí', { grupo: 'Oceanía', regiones: 'oceania', prefijos: 'maori', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-liso mono-alto trenza-una', barba: 0.3, altura: [160, 173], corpulencia: [['media', 3], ['robusta', 3]] }),
+  E('maori', 'Maorí', { grupo: 'Oceanía', regiones: 'oceania', prefijos: 'maori oceania-', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-liso mono-alto trenza-una', barba: 0.3, altura: [160, 173], corpulencia: [['media', 3], ['robusta', 3]] }),
   E('aborigen-australiano', 'Aborigen australiano', { grupo: 'Oceanía', regiones: 'oceania', prefijos: 'aborigen', pieles: 'castana ebano-claro ebano', cabellos: [['negro', 6], ['castano-oscuro', 2], ['castano-claro', 1], ['rubio', 0.5]], peinados: 'rizos largo-ondulado', barba: 0.6, altura: [155, 169], conf: 'baja', nota: 'Cientos de pueblos distintos: el promedio es solo una referencia.' }),
   E('melanesio-papu', 'Melanesio y papú', { grupo: 'Oceanía', regiones: 'oceania', prefijos: 'papu', pieles: 'ebano-claro ebano ebano-profundo', cabellos: NEG, peinados: 'rizos rapado', barba: 0.4, altura: [146, 160], conf: 'baja' }),
   E('hawaiano', 'Hawaiano', { grupo: 'Polinesia', regiones: 'polinesia', prefijos: 'hawaian', pieles: PIEL_OSC, cabellos: OSC, peinados: 'largo-ondulado corto rizos', barba: 0.3, altura: [160, 172], corpulencia: [['media', 3], ['robusta', 3]] }),
@@ -2064,7 +2064,7 @@ const __e = {};
 const { E, OSC, MED, CLARO } = __m['datos/catalogo/constructores'];
 
 const ETNIAS_PUEBLOS = [
-  E('sami', 'Sami', { grupo: 'Pueblos del Ártico', regiones: 'artico', prefijos: 'sami', pieles: 'porcelana clara clara-calida', cabellos: [['castano-oscuro', 4], ['castano', 3], ['rubio-oscuro', 2], ['negro', 1]], peinados: 'corto largo-liso trenza-una', barba: 0.3, altura: [155, 168], conf: 'baja', nota: 'Representación genérica del gákti: los colores, bordados y cintas identifican la familia y la región (Sápmi se extiende por Noruega, Suecia, Finlandia y Rusia) y no se reproducen.' }),
+  E('sami', 'Sami', { grupo: 'Pueblos del Ártico', regiones: 'artico', prefijos: 'sami artico-', pieles: 'porcelana clara clara-calida', cabellos: [['castano-oscuro', 4], ['castano', 3], ['rubio-oscuro', 2], ['negro', 1]], peinados: 'corto largo-liso trenza-una', barba: 0.3, altura: [155, 168], conf: 'baja', nota: 'Representación genérica del gákti: los colores, bordados y cintas identifican la familia y la región (Sápmi se extiende por Noruega, Suecia, Finlandia y Rusia) y no se reproducen.' }),
   E('fines', 'Finés', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'fines', pieles: 'porcelana clara', cabellos: CLARO, peinados: 'corto recogido trenza-una', barba: 0.35, altura: [164, 177], conf: 'baja', nota: 'Traje campesino genérico del siglo XIX y comienzos del XX; los trajes regionales (karelianos, de Savo, de Åland…) difieren mucho.' }),
   E('romani', 'Romaní (rom, sinti, calé y otros)', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'romani', pieles: 'clara-calida oliva-clara oliva canela', cabellos: MED, peinados: 'corto recogido largo-ondulado', barba: 0.4, altura: [158, 171], conf: 'baja', nota: 'No hay un traje único: son comunidades muy distintas entre sí (rom, sinti, calé, romanichal…) y por país. Es una imagen genérica; conviene revisarla con miembros de cada comunidad.' }),
   E('baltico', 'Báltico (estonio, letón, lituano)', { grupo: 'Europa', regiones: 'europa-campesina', prefijos: 'baltico', pieles: 'porcelana clara', cabellos: CLARO, peinados: 'corto trenza-una recogido', barba: 0.35, altura: [166, 179], conf: 'baja', nota: 'Traje campesino genérico; los trajes regionales bálticos se distinguen por bordados y colores que aquí no se reproducen.' }),
@@ -2150,7 +2150,7 @@ const ETNIAS = [
   E('celta', 'Celta (Irlanda, Escocia, Gales)', { grupo: 'Europa', regiones: 'germano', pieles: 'porcelana clara', cabellos: [['pelirrojo', 2.5], ['castano', 3], ['castano-claro', 2], ['castano-oscuro', 2], ['negro', 1], ['rubio-oscuro', 1]], peinados: 'largo-liso corto largo-ondulado', barba: 0.45, altura: [160, 172] }),
   E('eslavo', 'Eslavo', { grupo: 'Europa', regiones: 'eslavo', pieles: 'porcelana clara clara', cabellos: [['rubio-oscuro', 3], ['castano-claro', 3], ['rubio', 2], ['castano', 2], ['rubio-ceniza', 1]], peinados: 'trenza-una coletas bob corto', barba: 0.55, altura: [162, 174] }),
   E('judio-askenazi', 'Judío askenazi', { grupo: 'Comunidades judías', regiones: 'judio', pieles: 'porcelana clara clara-calida oliva-clara', cabellos: MED, peinados: 'corto', barba: 0.7, altura: [157, 168] }),
-  E('hebreo-antiguo', 'Hebreo antiguo', { grupo: 'Comunidades judías', regiones: 'judio', pieles: 'oliva-clara oliva canela', cabellos: [['negro', 6], ['castano-oscuro', 3]], peinados: 'corto largo-ondulado trenzas-dos', barba: 0.75, altura: [152, 164] }),
+  E('hebreo-antiguo', 'Hebreo antiguo', { grupo: 'Comunidades judías', regiones: 'judio', prefijos: 'hebre', pieles: 'oliva-clara oliva canela', cabellos: [['negro', 6], ['castano-oscuro', 3]], peinados: 'corto largo-ondulado trenzas-dos', barba: 0.75, altura: [152, 164] }),
   E('egipcio-antiguo', 'Egipcio antiguo', { grupo: 'Mundo antiguo', regiones: 'egipto', pieles: 'oliva canela bronce', cabellos: [['negro', 8], ['castano-oscuro', 1]], peinados: 'peluca-egipcia bob rapado', barba: 0.05, altura: [152, 165] }),
   E('mesopotamico', 'Sumerio, acadio y asirio', { grupo: 'Mundo antiguo', regiones: 'mesopotamia', pieles: 'oliva-clara oliva canela', cabellos: [['negro', 7], ['castano-oscuro', 2]], peinados: 'rizos recogido corto', barba: 0.85, altura: [152, 165] }),
   E('griego-antiguo', 'Griego antiguo', { grupo: 'Mundo antiguo', regiones: 'grecia', pieles: 'clara-calida oliva-clara oliva', cabellos: MED, peinados: 'corto rizos recogido corona-trenzas', barba: 0.6, altura: [153, 167] }),
@@ -5727,7 +5727,6 @@ function renderizar(persona, opciones = {}) {
   validarPersona(persona);
   const nivel = opciones.detalle ?? persona.detalle ?? 'medio';
   const contorno = opciones.contorno ?? persona.contorno ?? 'ninguno'; // 'ninguno' | 'suave'
-  validarPersona(persona);
   const fondo = opciones.fondo ?? persona.fondo ?? 'ninguno';
   const M = medidas(persona.cuerpo);
   const G = geometriaCabeza(M, persona.rostro);
@@ -5803,6 +5802,10 @@ const numero = (campo, valor, min, max, unidad = '') => {
 };
 const hexOId = (campo, valor, ids) => { if (!esHex(valor) && !ids.includes(valor)) falla(campo, valor, [...ids, '#rrggbb']); };
 
+const DETALLES = ['minimo', 'medio', 'alto'];
+/** Comprueba el nivel de detalle; `campo` es el nombre con el que sale en el error. */
+const validarDetalle = (valor, campo = 'detalle') => enLista(campo, valor, DETALLES);
+
 const ESTILOS_ROPA_NUEVA = ['sobrio', 'trabajo', 'festivo', 'ceremonial'];
 const ESQUEMAS = ['analogo', 'complementario', 'triada', 'monocromo', 'tierra', 'festivo'];
 const SALUDOS = ['derecha', 'izquierda', 'ambas', 'ambos', 'ninguno', 'ninguna'];
@@ -5831,7 +5834,7 @@ function validarCuerpo(opc) {
 
 /** Detalle, vista, contorno, clase, año y región. */
 function validarEscena(opc) {
-  if (opc.detalle !== undefined) enLista('Detalle', opc.detalle, ['minimo', 'medio', 'alto']);
+  if (opc.detalle !== undefined) validarDetalle(opc.detalle, 'Detalle');
   if (opc.vista !== undefined) enLista('Vista', opc.vista, ['frente', 'espalda']);
   if (opc.contorno !== undefined) enLista('Contorno', opc.contorno, ['ninguno', 'suave']);
   if (opc.clase !== undefined) enLista('Clase', opc.clase, ['baja', 'media', 'alta']);
@@ -5881,7 +5884,7 @@ function validarOpciones(opc = {}) {
   validarVestir(opc);
 }
 
-Object.assign(__e, { noValido, ESTILOS_ROPA_NUEVA, ESQUEMAS, SALUDOS, validarOpciones });
+Object.assign(__e, { noValido, DETALLES, validarDetalle, ESTILOS_ROPA_NUEVA, ESQUEMAS, SALUDOS, validarOpciones });
 return __e;
 })();
 
@@ -5909,32 +5912,32 @@ function edadesDe(a) {
   return a.prendas.some((id) => SOLO_ADULTO.has(id)) ? [16, 100] : [2, 100];
 }
 
-const INFANTIL_MAX = 12;
+const INFANTIL_MAX = 12, MAYOR_MIN = 65;
 
-const esInfantil = (a) => a.edades && a.edades[1] <= INFANTIL_MAX;
-
-const MAYOR_MIN = 65;
-
-const esMayor = (a) => a.edades && a.edades[0] >= MAYOR_MIN;
+const esInfantil = (a) => !!a.edades && a.edades[1] <= INFANTIL_MAX;
+const esMayor = (a) => !!a.edades && a.edades[0] >= MAYOR_MIN;
 
 /**
- * Atuendos que cumplen los filtros: { region, anio, sexo, clase, edad }. `excluirPrefijos` quita los atuendos cuyo id empieza con alguno de esos prefijos. Con `edad`: no salen los de adulto para un niño
- * ni los infantiles ni los de mayores para un adulto; hasta los 12 años se prefieren los infantiles si los hay, y desde los 65 los de personas mayores.
+ * Atuendos que cumplen los filtros: { region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad }.
+ * `prefijos` deja los atuendos cuyo id empieza con alguno de ellos y `excluirPrefijos` los quita. Con `edad` no salen los de
+ * adulto para un niño, ni los infantiles o los de mayores para un adulto; hasta los 12 años se prefieren los infantiles, y
+ * desde los 65 los de personas mayores, si los hay.
  */
 function buscarAtuendos({ region, regiones, prefijos, excluirPrefijos, anio, sexo, clase, edad } = {}) {
-  const rs = regiones ?? (region ? [region] : null);
-  const r = ATUENDOS.filter((a) =>
-    (!rs || rs.includes(a.region)) && (!prefijos || prefijos.some((p) => a.id.startsWith(p))) && (!excluirPrefijos || !excluirPrefijos.some((p) => a.id.startsWith(p))) && contiene(a.epoca, anio) && (!sexo || a.sexo === sexo) && (!clase || a.clase === clase)
-    && (edad === undefined || edad === null || (edad >= edadesDe(a)[0] && edad <= edadesDe(a)[1])));
-  if (edad !== undefined && edad !== null && edad <= INFANTIL_MAX) {
-    const ninos = r.filter(esInfantil);
-    if (ninos.length) return ninos;
-  }
-  if (edad !== undefined && edad !== null && edad >= MAYOR_MIN) {
-    const mayores = r.filter(esMayor);
-    if (mayores.length) return mayores;
-  }
-  return r;
+  const enRegiones = regiones ?? (region ? [region] : null);
+  const conEdad = edad !== undefined && edad !== null;
+  const empieza = (a, lista) => lista.some((p) => a.id.startsWith(p));
+  const enEdad = (a) => { const [minima, maxima] = edadesDe(a); return edad >= minima && edad <= maxima; };
+  const hallados = ATUENDOS.filter((a) => (!enRegiones || enRegiones.includes(a.region))
+    && (!prefijos || empieza(a, prefijos))
+    && (!excluirPrefijos || !empieza(a, excluirPrefijos))
+    && contiene(a.epoca, anio)
+    && (!sexo || a.sexo === sexo)
+    && (!clase || a.clase === clase)
+    && (!conEdad || enEdad(a)));
+  if (!conEdad) return hallados;
+  const deSuEdad = hallados.filter(edad <= INFANTIL_MAX ? esInfantil : esMayor);
+  return deSuEdad.length ? deSuEdad : hallados;
 }
 
 function listarRegiones() { return { ...REGIONES }; }
@@ -5948,7 +5951,7 @@ function listarCatalogo() {
 
 const disponible = (t, anio) => anio === undefined || (anio >= t.desde && anio <= t.hasta);
 
-Object.assign(__e, { edadesDe, buscarAtuendos, listarRegiones, listarCatalogo, disponible });
+Object.assign(__e, { edadesDe, esInfantil, esMayor, buscarAtuendos, listarRegiones, listarCatalogo, disponible });
 return __e;
 })();
 
@@ -6703,26 +6706,49 @@ Object.assign(__e, { GENERACIONES_MIN, nombreDeRuta, validarLinaje });
 return __e;
 })();
 
+__m['src/dibujo/anidar'] = (() => {
+const __e = {};
+// Figuras dentro de otro SVG: lo usan el árbol de familia y la hoja de contacto.
+
+const { compactar, renderizar } = __m['src/dibujo/renderizar'];
+
+const ANCHO_FIGURA = 130, ALTO_FIGURA = Math.round((ANCHO_FIGURA * 1000) / 600);
+const TINTA = '#2b2620', LINEA = '#8a7f6e';
+
+/**
+ * Devuelve una función (persona, x, y) → `<svg>` anidado en ese lugar. Dos personas idénticas tienen el mismo prefijo de
+ * ids; desde la segunda se le agrega un número, para que ningún id se repita en el documento.
+ */
+function crearAnidador({ detalle, compacto = false }) {
+  const vistos = new Map();
+  return (persona, x, y) => {
+    let svg = renderizar(persona, { detalle });
+    const pref = /<defs><\w+ id="(x[0-9a-z]+)/.exec(svg)[1];
+    const veces = vistos.get(pref) ?? 0;
+    vistos.set(pref, veces + 1);
+    if (veces) svg = svg.replace(new RegExp(`(id="|#)${pref}`, 'g'), `$1${pref}r${veces}`);
+    if (compacto) svg = compactar(svg);
+    return svg.replace(/^<svg [^>]*>/, `<svg x="${x}" y="${y}" width="${ANCHO_FIGURA}" height="${ALTO_FIGURA}" viewBox="0 0 600 1000" role="img">`);
+  };
+}
+
+Object.assign(__e, { ANCHO_FIGURA, TINTA, crearAnidador });
+return __e;
+})();
+
 __m['src/familia/arbol'] = (() => {
 const __e = {};
 // Dibujo del árbol de ascendencia: una figura por persona, con su rol y su generación, en un solo SVG.
 
-const { renderizar } = __m['src/generador/generador'];
+const { ALTO_FIGURA, ANCHO_FIGURA, crearAnidador, LINEA, TINTA } = __m['src/dibujo/anidar'];
 const { escapar } = __m['src/nucleo/texto'];
 
 const GENERACION = ['Persona', 'Padres', 'Abuelos', 'Bisabuelos'];
 const ANCHO_HUECO = 150; // ancho de cada lugar de la última generación
-const ANCHO_FIGURA = 130, ALTO_FIGURA = Math.round((ANCHO_FIGURA * 1000) / 600);
 const ALTO_PIE = 40, ALTO_ESPACIO = 34, ALTO_TITULO = 44;
-const TINTA = '#2b2620', LINEA = '#8a7f6e';
 
-/** El <svg> de una persona como figura anidada en (x, y). */
-function figuraAnidada(persona, x, y, detalle) {
-  const svg = renderizar(persona, { detalle });
-  return svg.replace(/^<svg [^>]*>/, `<svg x="${x}" y="${y}" width="${ANCHO_FIGURA}" height="${ALTO_FIGURA}" viewBox="0 0 600 1000" role="img">`);
-}
-
-function dibujarArbol(personas, generaciones, detalle) {
+function dibujarArbol(personas, generaciones, { detalle, compacto }) {
+  const anidar = crearAnidador({ detalle, compacto });
   const W = 2 ** (generaciones - 1) * ANCHO_HUECO;
   const altoFila = ALTO_FIGURA + ALTO_PIE + ALTO_ESPACIO;
   const H = ALTO_TITULO + generaciones * altoFila;
@@ -6733,7 +6759,7 @@ function dibujarArbol(personas, generaciones, detalle) {
 
   for (const p of personas) {
     const { x, y } = lugar[p.ruta];
-    figuras += figuraAnidada(p.persona, x - ANCHO_FIGURA / 2, y, detalle);
+    figuras += anidar(p.persona, x - ANCHO_FIGURA / 2, y);
     const yTexto = y + ALTO_FIGURA + 14;
     const etnia = p.etnia ? p.etnia.map((e) => e.nombre).join(' y ') : '';
     const lema = `${etnia}${etnia ? ' · ' : ''}${p.anio < 0 ? `${-Math.round(p.anio)} a. C.` : Math.round(p.anio)}`;
@@ -6766,6 +6792,7 @@ const __e = {};
 // que el hijo y la madre unos 26, con variación) y cada ancestro se retrata a los 35 años, en su propio año.
 
 const { generarPersona } = __m['src/generador/generador'];
+const { validarDetalle } = __m['src/generador/validacion'];
 const { GENERACIONES_MAX, GENERACIONES_MIN, nombreDeRuta, validarLinaje } = __m['src/familia/linaje'];
 const { dibujarArbol } = __m['src/familia/arbol'];
 const { crearAzar } = __m['src/nucleo/azar'];
@@ -6781,12 +6808,12 @@ const NACE_PADRE = 30, NACE_MADRE = 26; // años de diferencia con el hijo, en p
  * opc: { semilla, generaciones (1 a 4, por defecto 3), anio (año en que se retrata a la persona), edad (de la persona, por
  * defecto 30), sexo ('f'|'m'), etnia (de todos, salvo lo que diga el linaje), linaje ({ etnia, nombre, padre: {...}, madre: {...} }
  * con la etnia de cada ancestro; el que falta hereda la de su hijo) y las demás opciones de `generarPersona` para la persona
- * (piel…), `saludo` para todos y `detalle` ('minimo'|'medio'|'alto') }.
+ * (piel…), `saludo` para todos y `detalle` ('minimo'|'medio'|'alto') y `compacto` (true: SVG más liviano) }.
  * Devuelve { svg, personas: [{ ruta, rol, generacion, sexo, edad, anio, nacimiento, etnia, nombre, persona }], titulo }.
  */
 function generarFamilia(opc = {}) {
-  const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', ...resto } = opc;
-  if (!['minimo', 'medio', 'alto'].includes(detalle)) throw new Error(`detalle no válido: ${JSON.stringify(detalle)}. Valores posibles: minimo, medio, alto.`);
+  const { semilla = 1, generaciones = 3, anio = 1950, edad = 30, sexo, etnia, linaje, saludo, detalle = 'medio', compacto, ...resto } = opc;
+  validarDetalle(detalle);
   if (!Number.isInteger(generaciones) || generaciones < GENERACIONES_MIN || generaciones > GENERACIONES_MAX) {
     throw new Error(`generaciones no válidas: ${JSON.stringify(generaciones)}. Debe ser un entero de ${GENERACIONES_MIN} a ${GENERACIONES_MAX}.`);
   }
@@ -6818,7 +6845,7 @@ function generarFamilia(opc = {}) {
   };
   recorrer('', linaje, etnia, anio - edad, 0);
 
-  return { svg: dibujarArbol(personas, generaciones, detalle), personas, titulo: `Árbol de ascendencia de ${generaciones} generaciones` };
+  return { svg: dibujarArbol(personas, generaciones, { detalle, compacto }), personas, titulo: `Árbol de ascendencia de ${generaciones} generaciones` };
 }
 
 Object.assign(__e, { GENERACIONES_MIN, GENERACIONES_MAX, nombreDeRuta, generarFamilia });
@@ -6829,14 +6856,12 @@ __m['src/hoja/rejilla'] = (() => {
 const __e = {};
 // Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.
 
-const { renderizar } = __m['src/generador/generador'];
+const { ALTO_FIGURA, ANCHO_FIGURA, crearAnidador, LINEA, TINTA } = __m['src/dibujo/anidar'];
 const { escapar } = __m['src/nucleo/texto'];
 
 const ANCHO_CELDA = 150;
-const ANCHO_FIGURA = 130, ALTO_FIGURA = Math.round((ANCHO_FIGURA * 1000) / 600);
 const ALTO_PIE = 44, ALTO_TITULO = 44, MARGEN = 12;
 const MAX_ROTULO = 24;
-const TINTA = '#2b2620', LINEA = '#8a7f6e';
 /** Cómo se rotula a la persona al pie: niño o niña hasta los 12 años, anciano o anciana desde los 65. */
 function rotuloDe({ sexo, edad }) {
   const f = sexo === 'f';
@@ -6844,15 +6869,10 @@ function rotuloDe({ sexo, edad }) {
   return `${quien}, ${edad} años`;
 }
 
-/** El <svg> de una persona como figura anidada en (x, y). */
-function figuraAnidada(persona, x, y, detalle) {
-  const svg = renderizar(persona, { detalle });
-  return svg.replace(/^<svg [^>]*>/, `<svg x="${x}" y="${y}" width="${ANCHO_FIGURA}" height="${ALTO_FIGURA}" viewBox="0 0 600 1000" role="img">`);
-}
-
 const acortar = (texto) => (texto.length > MAX_ROTULO ? `${texto.slice(0, MAX_ROTULO - 1)}…` : texto);
 
-function dibujarHoja(figuras, { columnas, filas, titulo, etiquetas, detalle }) {
+function dibujarHoja(figuras, { columnas, filas, titulo, etiquetas, detalle, compacto }) {
+  const anidar = crearAnidador({ detalle, compacto });
   const altoFila = ALTO_FIGURA + (etiquetas ? ALTO_PIE : 12);
   const W = columnas * ANCHO_CELDA + MARGEN * 2;
   const H = ALTO_TITULO + filas * altoFila + MARGEN;
@@ -6860,7 +6880,7 @@ function dibujarHoja(figuras, { columnas, filas, titulo, etiquetas, detalle }) {
   for (const { indice, persona } of figuras) {
     const col = (indice - 1) % columnas, fila = Math.floor((indice - 1) / columnas);
     const x = MARGEN + col * ANCHO_CELDA + (ANCHO_CELDA - ANCHO_FIGURA) / 2, y = ALTO_TITULO + fila * altoFila;
-    cuerpo += figuraAnidada(persona, x, y, detalle);
+    cuerpo += anidar(persona, x, y);
     if (etiquetas) {
       const cx = MARGEN + col * ANCHO_CELDA + ANCHO_CELDA / 2, yTexto = y + ALTO_FIGURA + 14;
       cuerpo += `<text x="${cx}" y="${yTexto}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${TINTA}">${escapar(acortar(persona.titulo))}</text>`
@@ -6881,6 +6901,7 @@ const __e = {};
 // Sirve para ver de un vistazo qué sale con unas mismas opciones (o con una lista de opciones distintas) y para comparar atuendos.
 
 const { generarPersona } = __m['src/generador/generador'];
+const { validarDetalle } = __m['src/generador/validacion'];
 const { dibujarHoja } = __m['src/hoja/rejilla'];
 
 const PERSONAS_MIN = 1, PERSONAS_MAX = 60;
@@ -6895,12 +6916,12 @@ const columnasDe = (n) => Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
  * opc: { semilla (1 por defecto), personas (un entero de 1 a 60, por defecto 12: cada una con la semilla `${semilla}:${i}`; o una
  * lista de objetos con las opciones de `generarPersona` de cada una), comun (opciones de `generarPersona` para todas, que cada
  * objeto de la lista puede pisar), columnas (1 a 12; por defecto la rejilla sale algo más ancha que alta), titulo, etiquetas
- * (true por defecto: atuendo, sexo y edad al pie de cada figura) y detalle ('minimo' por defecto, 'medio'|'alto') }.
+ * (true por defecto: atuendo, sexo y edad al pie de cada figura), detalle ('minimo' por defecto, 'medio'|'alto') y compacto (true: SVG más liviano) }.
  * Devuelve { svg, personas: [{ indice, persona }], titulo, columnas, filas }.
  */
 function generarHoja(opc = {}) {
-  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, detalle = 'minimo' } = opc;
-  if (!['minimo', 'medio', 'alto'].includes(detalle)) throw new Error(`detalle no válido: ${JSON.stringify(detalle)}. Valores posibles: minimo, medio, alto.`);
+  const { semilla = 1, personas = PERSONAS_POR_DEFECTO, comun = {}, columnas, titulo, etiquetas = true, detalle = 'minimo', compacto } = opc;
+  validarDetalle(detalle);
   if (typeof comun !== 'object' || comun === null || Array.isArray(comun)) throw new Error('comun debe ser un objeto con opciones de generarPersona.');
   if (titulo !== undefined && typeof titulo !== 'string') throw new Error(`titulo debe ser un texto, no ${JSON.stringify(titulo)}.`);
   if (typeof etiquetas !== 'boolean') throw new Error(`etiquetas debe ser true o false, no ${JSON.stringify(etiquetas)}.`);
@@ -6919,7 +6940,7 @@ function generarHoja(opc = {}) {
   });
   const filas = Math.ceil(cantidad / cols);
   const nombre = titulo ?? `Hoja de contacto de ${cantidad} ${cantidad === 1 ? 'silueta' : 'siluetas'}`;
-  return { svg: dibujarHoja(figuras, { columnas: cols, filas, titulo: nombre, etiquetas, detalle }), personas: figuras, titulo: nombre, columnas: cols, filas };
+  return { svg: dibujarHoja(figuras, { columnas: cols, filas, titulo: nombre, etiquetas, detalle, compacto }), personas: figuras, titulo: nombre, columnas: cols, filas };
 }
 
 Object.assign(__e, { PERSONAS_MIN, COLUMNAS_MIN, generarHoja });

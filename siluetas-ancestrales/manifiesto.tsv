@@ -3,7 +3,7 @@ README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cober
 bin/cobertura.js	Informe de cobertura del catálogo por país, ordenado por la prioridad genealógica de Listado-paises/priorizacion.csv.	36	26	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 bin/construir.js	Genera dist/ y ejemplos/ (derivados del código) o los comprueba con --comprobar	100	80	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 bin/exportar.js	Convierte un SVG de siluetas-ancestrales a PNG o PDF con Chromium sin interfaz (sin dependencias de npm).	77	61	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-bin/generar.js	CLI: genera una silueta y la escribe en un archivo SVG o la imprime.	137	125	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+bin/generar.js	CLI: genera una silueta y la escribe en un archivo SVG o la imprime.	161	138	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/abrigo-gala-oficios.js	Más atuendos: invierno y abrigo, gala, viaje, oficios y ceremonias, de la Antigüedad a 1985. Misma forma que atuendos/base.js.	64	56	JavaScript	Node >=22	75	sí	no		no	💬
 datos/catalogo/atuendos/ampliacion.js	Atuendos de la ampliación. Misma forma que atuendos/base.js. El campo `conf` marca cuán específica y respaldada es la	171	151	JavaScript	Node >=22	55	sí	no		no	💬📏
 datos/catalogo/atuendos/base.js	Atuendos base: Egipto, Mesopotamia, el mundo clásico, la Edad Media y los pueblos de América, Asia y África.	152	126	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
@@ -34,7 +34,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	88	76	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		730	730	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6938	5688	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	6959	5701	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	97	75	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -108,7 +108,7 @@ prendas.html	Muestra cada prenda del catálogo sola y sobre un niño, un adulto 
 pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glob 'pruebas/*.test.js' no lo ejecuta).	42	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/catalogo-integridad.test.js	Revisiones del catálogo que no se ven al dibujar: que un traje no use un tinte de otra época sin avisar	101	87	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/catalogo.test.js	Pruebas del catálogo: ids únicos y en ASCII, colores hex válidos, plantillas y ranuras que existen	96	84	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	60	51	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	71	61	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	111	100	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/colores-prendas.test.js	Pruebas de los perfiles de color: tintes que existen, pesos positivos y catálogos que suman 100 %	152	134	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/documentacion.test.js	El README de la carpeta no debe quedarse atrás del código: las cifras del catálogo y los archivos que describe.	40	34	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
@@ -119,7 +119,7 @@ pruebas/etnia.test.js	Pruebas de las etnias: datos válidos y estimación de reg
 pruebas/exportar.test.js	bin/exportar.js: PNG y PDF con Chromium sin interfaz. Las pruebas que lo necesitan se omiten si no hay navegador.	46	41	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/familia.test.js	Árbol de ascendencia: estructura, coherencia de fechas y etnias, dibujo y errores.	103	91	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/generador.test.js	Pruebas del generador: semillas, filtros de región, año, sexo y clase, y qué pasa si no hay coincidencia	125	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/hoja.test.js	Hoja de contacto: la rejilla, las semillas de cada figura, las opciones comunes y las de cada una, los rótulos y los errores.	83	74	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/hoja.test.js	Hoja de contacto: la rejilla, las semillas de cada figura, las opciones comunes y las de cada una, los rótulos y los errores.	94	83	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/paginas.test.js	Las páginas HTML (galeria.html, prendas.html) se abren desde el disco con dist/: aquí se comprueba, sin navegador,	71	59	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/pose.test.js	Pruebas de la pose casual y la firme: variantes, rangos naturales y simetría	115	103	JavaScript	Node >=22	65	no	no		es prueba	🧪📏
 pruebas/poses-nuevas.test.js	Poses nuevas: mano sobre el pecho, manos juntas, brazos cruzados y las poses por edad.	132	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
@@ -127,21 +127,22 @@ pruebas/prendas-sobre-cuerpos.test.js	Cada prenda del catálogo, sola, sobre un 
 pruebas/propiedades.test.js	Pruebas de propiedades: en vez de casos escogidos, se barren muchas combinaciones de opciones con un generador	61	53	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/pueblos.test.js	Los pueblos agregados por cobertura de país (sami, finés, romaní, bálticos, afrikáner, malayo del Cabo, francocanadiense,	44	38	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/ropa-nueva.test.js	Pruebas de la ropa nueva: escotes, mangas, formas de falda y demás variantes de las plantillas	158	142	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
-pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	111	96	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/ropa-por-edad.test.js	La ropa depende de la edad: un niño no se viste con la armadura de un legionario ni un adulto con un traje infantil.	130	113	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/saludo.test.js	Pruebas del saludo: mano derecha o izquierda, altura de la mano y sin saludo	72	63	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y complexiones; niveles de detalle, fondo y título	130	115	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/tipos.test.js	Los tipos de src/index.d.ts se escriben a mano: esta prueba evita que se queden atrás del código.	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/validacion.test.js	Un error de uso (valor mal escrito, fuera de rango o peso inválido) debe fallar con un mensaje claro,	97	83	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	43	36	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-src/cobertura.js	Cobertura del catálogo por país: cruza la prioridad genealógica de cada país (Listado-paises/priorizacion.csv) con las	96	72	JavaScript	Node >=22	90	sí	no	🟢🟡🔴✔	sí	💬🧪🔣
+src/cobertura.js	Cobertura del catálogo por país: cruza la prioridad genealógica de cada país (Listado-paises/priorizacion.csv) con las	100	74	JavaScript	Node >=22	90	sí	no	🟢🟡🔴✔	sí	💬🧪🔣
+src/dibujo/anidar.js	Figuras dentro de otro SVG: lo usan el árbol de familia y la hoja de contacto.	23	15	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/dibujo/ayudas.js	Ayudas del dibujo: contexto, hash, rutas y validación.	79	60	JavaScript	Node >=22	75	sí	no		no	💬
 src/dibujo/capas.js	Las capas de la figura, de atrás hacia adelante. Cada función recibe la escena `E` que arma `renderizar`	114	91	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/dibujo/definiciones.js	Definiciones fijas de cada figura: degradados de volumen, sombra del suelo y filtros de desenfoque.	12	9	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/dibujo/ensamblar.js	Ensamblado final del SVG: sombra en el suelo, definiciones, fondo, título, inclinación y reflejo de la vista de espalda.	29	23	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/dibujo/pintor.js	Pintor de una figura: registra las formas (<path>) una sola vez, les da degradados y sombras propias y entrega	89	67	JavaScript	Node >=22	75	sí	no		no	💬
-src/dibujo/renderizar.js	Dibuja una persona descrita por `generarPersona` como SVG.	63	42	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/familia/arbol.js	Dibujo del árbol de ascendencia: una figura por persona, con su rol y su generación, en un solo SVG.	49	41	JavaScript	Node >=22	75	sí	no		no	💬
-src/familia/familia.js	Árbol de ascendencia en un solo SVG: la persona abajo y, encima, sus padres, abuelos y bisabuelos, cada uno con la ropa	59	41	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/dibujo/renderizar.js	Dibuja una persona descrita por `generarPersona` como SVG.	62	41	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/familia/arbol.js	Dibujo del árbol de ascendencia: una figura por persona, con su rol y su generación, en un solo SVG.	42	36	JavaScript	Node >=22	75	sí	no		no	💬
+src/familia/familia.js	Árbol de ascendencia en un solo SVG: la persona abajo y, encima, sus padres, abuelos y bisabuelos, cada uno con la ropa	60	42	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/familia/linaje.js	Linaje de la familia: nombres de cada lugar del árbol (padre, madre, abuelos…) y validación de la forma del linaje.	30	22	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/figura/cabeza/barbas.js	Barbas y bigotes: funciones (geometría de la cabeza, color) → formas.	19	15	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/figura/cabeza/cabeza.js	Cabeza de frente, orejas, rostro opcional, peinados, barbas y tocados.	69	53	JavaScript	Node >=22	100	sí	no		sí	💬🧪
@@ -167,11 +168,11 @@ src/generador/paleta.js	Paletas y colores de las prendas.	66	48	JavaScript	Node 
 src/generador/rasgos-persona.js	Rasgos de la persona: sexo, edad, piel y cabello.	56	45	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/ropa-nueva.js	Ropa nueva elegida al azar.	103	80	JavaScript	Node >=22	75	sí	no		no	💬
 src/generador/seleccion-atuendo.js	Elige el atuendo de una persona: el pedido por id, o uno del catálogo que cumpla los filtros. Si no hay ninguno	58	46	JavaScript	Node >=22	75	sí	no		no	💬
-src/generador/validacion.js	Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,	103	83	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/generador/validacion.js	Validación de las opciones que recibe el generador. Un valor mal escrito (`sexo: 'z'`, `peinado: 'corot'`,	107	85	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/generador/vestuario.js	Viste a la persona: la paleta del atuendo, las prendas con sus colores y los conjuntos. Con `vestir` las prendas	44	38	JavaScript	Node >=22	75	sí	no		no	💬
-src/hoja/hoja.js	Hoja de contacto: varias siluetas en una rejilla dentro de un solo SVG, cada una con su atuendo, su sexo y su edad al pie.	44	28	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
-src/hoja/rejilla.js	Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.	43	35	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-src/index.d.ts	"Tipos del paquete (a mano: el código es JavaScript puro y no se compila). Los exporta `package.json` con ""types""."	188	166	TypeScript	Node >=22	80	sí	no		sí	💬🧪📏
+src/hoja/hoja.js	Hoja de contacto: varias siluetas en una rejilla dentro de un solo SVG, cada una con su atuendo, su sexo y su edad al pie.	45	29	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+src/hoja/rejilla.js	Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.	36	30	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/index.d.ts	"Tipos del paquete (a mano: el código es JavaScript puro y no se compila). Los exporta `package.json` con ""types""."	190	168	TypeScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/index.js	Punto de entrada de la biblioteca: reexporta el generador, el árbol de ascendencia y el resto de la API	3	3	JavaScript	Node >=22	90	no	no		sí	🧪📏
 src/nucleo/azar.js	Azar con semilla: misma semilla, mismos resultados (nada de Math.random).	51	44	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/nucleo/color.js	Color: conversiones hex, RGB y HSL, mezclas, luminancia y variaciones.	53	48	JavaScript	Node >=22	100	sí	no		sí	💬🧪
