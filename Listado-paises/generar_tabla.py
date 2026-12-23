@@ -48,8 +48,9 @@ def registros_de_la_vista(registros):
 def main(comprobar=False, rutas=RUTAS):
     paises = leer(rutas.paises, COLUMNAS_PAISES)
     pos = leer(rutas.paises_pos, COLUMNAS_POS)
-    lenguas = {f["lengua"]: f for _, f in leer(rutas.niveles_lenguas, COLUMNAS_NIVELES)}
-    niveles = validar(paises, pos, lenguas)
+    filas_lenguas = leer(rutas.niveles_lenguas, COLUMNAS_NIVELES)
+    niveles = validar(paises, pos, filas_lenguas)
+    lenguas = {f["lengua"]: f for _, f in filas_lenguas}
 
     pos_por_codigo = {f["codigo"]: f for _, f in pos}
     banda = leer_banda(rutas.banda_nacidos)
