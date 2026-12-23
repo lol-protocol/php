@@ -40,6 +40,7 @@ final class Privacy
 {
     use PrivacyFilters;
     use PrivacyCatalog;
+
     /** Someone born less than this many years ago may still be alive. */
     public const LIVING_YEARS = 110;
 
@@ -131,5 +132,4 @@ final class Privacy
 
         return $this->tooRecent($business->getSourceDirectoryId(), $latest);
     }
-
 }

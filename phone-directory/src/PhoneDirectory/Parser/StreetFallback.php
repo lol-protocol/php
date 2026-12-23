@@ -3,6 +3,7 @@
 namespace PhoneDirectory\Parser;
 
 use PhoneDirectory\Utf8;
+
 /**
  * Recognizes a street that has no street-type word ("9 Wexford Close", "8 Clos Saint-Éloi"): the whole line
  * must be a house number followed only by words. Both parsers use it after their street-word check fails.
