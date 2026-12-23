@@ -68,9 +68,7 @@
    */
   function validarFecha(anio, mes, dia, calendario) {
     V.comprobarCalendario(calendario);
-    V.comprobarEntero(anio, 'anio');
-    V.comprobarEntero(mes, 'mes');
-    V.comprobarEntero(dia, 'dia');
+    V.comprobarFechaEntera(anio, mes, dia);
     if (anio < C.ANIO_MINIMO || anio > C.ANIO_MAXIMO) {
       throw new RangeError('anio debe estar entre ' + C.ANIO_MINIMO + ' y ' + C.ANIO_MAXIMO + ' (año astronómico), no ' + anio);
     }
@@ -100,7 +98,7 @@
 
   /** Lanza si el día juliano no es un número o cae fuera del rango que cubren las tablas. */
   function comprobarDiaJulianoEnRango(jd) {
-    if (typeof jd !== 'number' || !isFinite(jd)) throw new TypeError('jd debe ser un número');
+    V.comprobarNumero(jd, 'jd');
     if (jd < JD_MINIMO || jd > JD_MAXIMO) {
       throw new RangeError('la fecha debe estar entre los años ' + C.ANIO_MINIMO + ' y ' + C.ANIO_MAXIMO);
     }
