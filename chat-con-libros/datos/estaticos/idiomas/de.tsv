@@ -64,6 +64,8 @@ mensaje.seccion	Abschnitt {n}
 mensaje.web.titulo	Chat mit Büchern
 mensaje.web.sub	Frag ein Buch. Es antwortet mit seinen eigenen Textstellen.
 mensaje.web.libro	Buch
+mensaje.web.opciones	Optionen
+mensaje.web.conversacion	Gespräch
 mensaje.web.estilo-original	Den Text so zeigen, wie ihn der Autor geschrieben hat
 mensaje.web.usar-ia	Antwort mit KI (Claude) formulieren
 mensaje.web.ia-nota	Wenn aktiv, werden deine Frage, die letzten Runden und die gefundenen Stellen an die Anthropic-API gesendet (nicht das ganze Buch).

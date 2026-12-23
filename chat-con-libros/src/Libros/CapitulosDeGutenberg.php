@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace ChatLibros\Libros;
 
+use ChatLibros\Texto\Lineas;
+
 /** Parte el cuerpo de un libro de Project Gutenberg en capítulos: un título (si lo tiene) y sus párrafos. */
 final class CapitulosDeGutenberg
 {
@@ -31,12 +33,12 @@ final class CapitulosDeGutenberg
         };
         $n = count($lineas);
         for ($i = 0; $i < $n; $i++) {
-            $l = trim($lineas[$i]);
+            $l = Lineas::recortar($lineas[$i]);
             if ($l === '') {
                 $cerrar();
                 continue;
             }
-            $anteriorVacia = $i === 0 || trim($lineas[$i - 1]) === '';
+            $anteriorVacia = $i === 0 || Lineas::recortar($lineas[$i - 1]) === '';
             $esNumero = $anteriorVacia && preg_match('/^(?:[IVXLCDM]+|\d{1,3})\.?$/', $l) === 1;
             // En chino, «第三回» puede venir pegado a la línea de arriba, sin línea en blanco.
             $etiquetaHan = preg_match('/\p{Han}/u', $l) === 1 && mb_strlen($l) <= self::LARGO_ENCABEZADO_HAN && Libro::esEncabezadoDeCapitulo($l);
@@ -47,8 +49,8 @@ final class CapitulosDeGutenberg
                 // sigue es ya el texto: solo se pegan líneas si el encabezado es solo la etiqueta («第一回»).
                 $titulo = $l;
                 $yaTieneTitulo = preg_match('/\p{Han}/u', $l) === 1 && mb_strlen($l) > self::LARGO_ENCABEZADO_HAN;
-                for ($k = 0; !$yaTieneTitulo && $k < self::LINEAS_DE_TITULO && $i + 1 < $n && trim($lineas[$i + 1]) !== ''; $k++) {
-                    $titulo .= ' ' . trim($lineas[++$i]);
+                for ($k = 0; !$yaTieneTitulo && $k < self::LINEAS_DE_TITULO && $i + 1 < $n && Lineas::recortar($lineas[$i + 1]) !== ''; $k++) {
+                    $titulo .= ' ' . Lineas::recortar($lineas[++$i]);
                 }
                 $capitulos[] = ['titulo' => $titulo, 'parrafos' => []];
                 continue;

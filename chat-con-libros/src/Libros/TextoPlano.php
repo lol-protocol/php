@@ -32,7 +32,7 @@ final class TextoPlano
         $vistos = [];
 
         foreach (Lineas::de($texto) as $linea) {
-            $l = trim($linea);
+            $l = Lineas::recortar($linea);
 
             if ($l === '') {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
@@ -45,7 +45,7 @@ final class TextoPlano
                 };
             } elseif (str_starts_with($l, '#') || self::abreCapitulo($l, $etiquetas)) {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
-                $capitulo = trim(ltrim($l, '# '));
+                $capitulo = Lineas::recortar(ltrim($l, '# '));
                 // Si cada parte reinicia «Capítulo I», las etiquetas repetidas se numeran para no fundir capítulos.
                 $vistos[$capitulo] = ($vistos[$capitulo] ?? 0) + 1;
                 if ($vistos[$capitulo] > 1) {
@@ -90,7 +90,7 @@ final class TextoPlano
         $etiqueta = Plegado::plegar($m[1]);
         foreach (['titulo', 'autor', 'idioma'] as $clave) {
             if (in_array($etiqueta, $etiquetas[$clave], true)) {
-                return [$clave, trim($m[2])];
+                return [$clave, Lineas::recortar($m[2])];
             }
         }
         return null;
@@ -99,7 +99,7 @@ final class TextoPlano
     /** Si, dentro de un libro, la línea se leería como metadato («Titre: …») o como encabezado y no como texto. */
     public static function seLeeComoEncabezado(string $linea): bool
     {
-        $linea = trim($linea);
+        $linea = Lineas::recortar($linea);
         return str_starts_with($linea, '#') || self::metadato($linea, self::etiquetasDeTodosLosIdiomas()) !== null
             || self::abreCapituloEnCualquierIdioma($linea);
     }
@@ -107,7 +107,7 @@ final class TextoPlano
     /** Si una línea abre un capítulo según las palabras de todos los idiomas con perfil («Chapter 3», «Kapitel 3», «第一章»…). */
     public static function abreCapituloEnCualquierIdioma(string $linea): bool
     {
-        return self::abreCapitulo(trim($linea), self::etiquetasDeTodosLosIdiomas());
+        return self::abreCapitulo(Lineas::recortar($linea), self::etiquetasDeTodosLosIdiomas());
     }
 
     /**

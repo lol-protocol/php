@@ -179,6 +179,11 @@ public final class Idioma {
         return texto;
     }
 
+    /** Lo que dice el libro, entre comillas: en chino y japonés no son las de los títulos (ver Idioma.php). */
+    public String citarPasaje(String texto) {
+        return mensaje(datos.containsKey("mensaje.comillas-de-cita") ? "comillas-de-cita" : "comillas", "texto", texto);
+    }
+
     /** Las etiquetas de «Título:», «Autor:», «Idioma:» y «Capítulo» de este idioma. */
     public List<String> etiquetas(String nombre) {
         return lista(datos.getOrDefault("etiqueta." + nombre, ""));

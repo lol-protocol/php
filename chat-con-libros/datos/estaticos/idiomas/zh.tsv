@@ -20,7 +20,7 @@ etiqueta.titulo	标题|书名|題目|標題
 etiqueta.autor	作者
 etiqueta.idioma	语言|語言
 etiqueta.capitulo	chapter
-capitulo-regex	^第[0-9零〇一二三四五六七八九十百千两兩]+[章节節回幕](?![\x{4E00}-\x{9FFF}])
+capitulo-regex	^第[0-9０-９零〇一二三四五六七八九十百千两兩]+[章节節回幕](?![\x{4E00}-\x{9FFF}])
 intencion.saludo.inicio	你好|您好|嗨|哈喽|早上好|晚上好
 intencion.ayuda.contiene	帮助|怎么用|可以问什么|能问什么
 intencion.autor.contiene	谁写|谁是作者|作者是谁|作者是|谁的作品|誰寫|作者是誰
@@ -43,6 +43,7 @@ mensaje.varios-autores	多位作者
 mensaje.coleccion.titulo	这个合集叫《{titulo}》，包括：{obras}。
 mensaje.coleccion.resumen	《{titulo}》（作者：{autor}）合集共 {n} 本书：{obras}。出现最多的是：{temas}。
 mensaje.comillas	《{texto}》
+mensaje.comillas-de-cita	“{texto}”
 intencion.por-que.contiene	为什么|为何
 intencion.quien.contiene	谁
 intencion.donde.contiene	哪里|在哪|哪儿
@@ -62,6 +63,8 @@ mensaje.seccion	第{n}节
 mensaje.web.titulo	与书对话
 mensaje.web.sub	向一本书提问，它会用自己的段落回答。
 mensaje.web.libro	书
+mensaje.web.opciones	选项
+mensaje.web.conversacion	对话
 mensaje.web.estilo-original	按作者原文显示
 mensaje.web.usar-ia	用 AI（Claude）撰写回答
 mensaje.web.ia-nota	启用后，你的问题、最近几轮对话和找到的段落会发送到 Anthropic 的 API（不是整本书）。
