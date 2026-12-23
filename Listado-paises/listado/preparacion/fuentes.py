@@ -6,6 +6,7 @@ from listado.preparacion.constantes import ANIO_MAXIMO_GAPMINDER, ESTATUS_LIBERT
 from listado.preparacion.historicas import leer_co2, leer_series_por_nombre
 from listado.preparacion.lectores import codigo_bm, leer_bm, leer_bm_api, leer_gapminder, leer_owid
 
+
 @dataclass
 class Fuentes:
     """Cada fuente, ya leída: población, series históricas y los indicadores de cada país (por código OWID)."""

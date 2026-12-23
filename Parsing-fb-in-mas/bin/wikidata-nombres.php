@@ -10,6 +10,7 @@ declare(strict_types=1);
 require __DIR__ . '/../src/cargar.php';
 
 use ParsingFbInMas\Cli;
+use ParsingFbInMas\Json;
 use ParsingFbInMas\Lote;
 use ParsingFbInMas\Wikidata;
 
@@ -33,13 +34,24 @@ if (!is_file($archivos[1]) || ($entrada = fopen($archivos[1], 'rb')) === false) 
     Cli::noSePudoLeer($archivos[1]);
 }
 
-/** Lee los perfiles de uno en uno: en memoria solo hay un perfil y los identificadores pedidos. */
-$perfiles = static function () use ($entrada): Generator {
+/**
+ * Las líneas del archivo de perfiles, de una en una: el texto y su perfil (null si la línea no es un objeto JSON).
+ * En memoria solo hay una línea.
+ */
+$lineas = static function () use ($entrada): Generator {
     rewind($entrada);
     while (($linea = fgets($entrada)) !== false) {
-        $p = json_decode($linea, true);
-        if (is_array($p)) {
-            yield array_filter($p, 'is_string', ARRAY_FILTER_USE_KEY);
+        $texto = rtrim($linea, "\r\n");
+        if ($texto !== '') {
+            yield [$texto, Json::objeto($texto)];
+        }
+    }
+};
+/** Solo los perfiles legibles, para pedir identificadores. */
+$perfiles = static function () use ($lineas): Generator {
+    foreach ($lineas() as [, $p]) {
+        if ($p !== null) {
+            yield $p;
         }
     }
 };
@@ -52,10 +64,18 @@ try {
     exit(1);
 }
 $total = 0;
-foreach ($perfiles() as $p) {
+$ilegibles = 0;
+foreach ($lineas() as [$texto, $p]) {
+    if ($p === null) {
+        // No se puede completar, pero tampoco se pierde: sale tal cual (como en purgar.php) y se cuenta.
+        echo $texto, "\n";
+        $ilegibles++;
+        continue;
+    }
     echo json_encode(Wikidata::completarNombres($p, $datos, $exclusiones), Lote::JSON), "\n";
     $total++;
 }
 fclose($entrada);
 $pendientes = count(array_diff(array_keys($quiero), array_keys($datos)));
-fwrite(STDERR, $total . ' perfiles, ' . Wikidata::contarResueltos($datos) . " nombres resueltos, {$pendientes} identificadores no están en el volcado\n");
+fwrite(STDERR, $total . ' perfiles, ' . Wikidata::contarResueltos($datos) . " nombres resueltos, {$pendientes} identificadores no están en el volcado"
+    . ($ilegibles > 0 ? ", $ilegibles líneas que no son un objeto JSON conservadas sin completar" : '') . "\n");

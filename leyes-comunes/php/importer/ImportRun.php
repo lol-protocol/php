@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // La importación del CSV maestro: todo o nada, y repetible.
 
 trait ImportRun

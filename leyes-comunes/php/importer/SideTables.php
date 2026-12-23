@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // Los archivos junto al CSV maestro: fuentes por campo, historial y traducciones.
 
 trait SideTables

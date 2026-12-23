@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // Router for the PHP built-in server used by tests/cache-texts.test.js.
 // FIXTURE_DIR points at a folder holding law-page.html (so tests can edit it between runs).
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);

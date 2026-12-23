@@ -60,11 +60,11 @@ $porPar = [];
 $preguntasCruzadas = $aciertosCruzados = 0;
 $fallosCruzados = [];
 foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-cruzada.tsv") as [$deIdioma, $ruta, $pregunta, $aceptables]) {
-    $cv = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
-    $libroC = $cv->libro();
+    $conversador = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+    $libroC = $conversador->libro();
     $textosC = array_column($libroC->pasajes, 'texto');
     $acierto = false;
-    foreach ($cv->pasajesPara($pregunta, Conversador::MAX_CITAS) as $r) {
+    foreach ($conversador->pasajesPara($pregunta, Conversador::MAX_CITAS) as $r) {
         if (in_array((string) array_search($r['texto'], $textosC, true), explode(',', $aceptables), true)) {
             $acierto = true;
             break;
@@ -84,13 +84,13 @@ comprobar('y al menos 6 de 8 en cada pareja de idiomas', count($porPar) === 9 &&
 
 $filasCruzadas = 0;
 foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/vectores-cruzados.tsv") as [$ruta, $pregunta, $terminosEsperados, $pasajeEsperado, $puntajeEsperado]) {
-    $cv = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
-    $libroC = $cv->libro();
-    $primero = $cv->pasajesPara($pregunta, 1)[0] ?? null;
+    $conversador = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
+    $libroC = $conversador->libro();
+    $primero = $conversador->pasajesPara($pregunta, 1)[0] ?? null;
     $pasaje = $primero === null ? -1 : (int) array_search($primero['texto'], array_column($libroC->pasajes, 'texto'), true);
     $filasCruzadas++;
-    if (implode(' ', $cv->terminosParaBuscar($pregunta)) !== $terminosEsperados || $pasaje !== (int) $pasajeEsperado || sprintf('%.6f', $primero['puntaje'] ?? 0.0) !== $puntajeEsperado) {
-        comprobar("$ruta «{$pregunta}»: términos, pasaje y puntaje", false, "obtuve «" . implode(' ', $cv->terminosParaBuscar($pregunta)) . "», pasaje $pasaje");
+    if (implode(' ', $conversador->terminosParaBuscar($pregunta)) !== $terminosEsperados || $pasaje !== (int) $pasajeEsperado || sprintf('%.6f', $primero['puntaje'] ?? 0.0) !== $puntajeEsperado) {
+        comprobar("$ruta «{$pregunta}»: términos, pasaje y puntaje", false, "obtuve «" . implode(' ', $conversador->terminosParaBuscar($pregunta)) . "», pasaje $pasaje");
     }
 }
 comprobar("las $filasCruzadas preguntas de pruebas/datos/vectores-cruzados.tsv dan los mismos términos, pasaje y puntaje", $filasCruzadas === 72, (string) $filasCruzadas);

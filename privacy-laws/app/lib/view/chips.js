@@ -1,7 +1,7 @@
 // The active-filter chips and the results table.
 import { plural, t } from "../../translations/i18n.js";
 import { CONFIG } from "../domain.js";
-import { activeFilters, emptyState } from "../filters.js";
+import { activeFilters } from "../filters.js";
 import { syncSelectAll } from "./selection.js";
 import { $, app, esc, hooks } from "./state.js";
 

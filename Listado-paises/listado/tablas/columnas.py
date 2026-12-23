@@ -1,6 +1,6 @@
 """Las columnas de cada CSV y las reglas de sus valores (escalas, rangos, umbrales de exclusión)."""
 
-COLUMNAS_FINAL = [
+COLUMNAS_PRIORIZACION = [
     "codigo", "pais", "tipo", "region",
     "indice_genealogia", "indice_operabilidad", "prioridad_genealogia", "excluido_genealogia",
     "motivo_exclusion_genealogia",

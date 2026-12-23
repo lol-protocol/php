@@ -43,7 +43,7 @@ final class RegistroJsonl
                 throw new \RuntimeException('No se pudo anotar en el registro.');
             }
             if ($nuevo) {
-                @chmod($this->ruta, 0660);
+                @chmod($this->ruta, Archivos::MODO_ARCHIVO);
             }
         });
     }

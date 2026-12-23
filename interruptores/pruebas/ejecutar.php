@@ -5,7 +5,7 @@ declare(strict_types=1);
 // Pruebas de interruptores/. Sin framework: php pruebas/ejecutar.php
 // Cada tema vive en pruebas/casos/ y se carga aquí, en este orden: todos comparten estas variables y funciones.
 
-require_once __DIR__ . '/../src/todo.php';
+require_once __DIR__ . '/../src/cargar-todo.php';
 
 use LolProtocol\Interruptores\Interruptores;
 
