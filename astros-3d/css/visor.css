@@ -102,6 +102,7 @@ nav button:focus-visible, .controles button:focus-visible {
   cursor: grab;
 }
 #escena:active { cursor: grabbing; }
+#escena[aria-busy="true"] { opacity: .4; }   /* se está generando el astro elegido: el que se ve es el anterior */
 #escena:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 .controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
 .velocidad {
