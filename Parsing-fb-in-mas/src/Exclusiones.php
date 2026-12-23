@@ -51,9 +51,7 @@ final class Exclusiones
     public static function desdeTexto(string $texto): self
     {
         $claves = [];
-        // Un archivo guardado desde Windows puede empezar con la marca BOM de UTF-8: sin quitarla, la primera línea no se entiende.
-        $texto = (string) preg_replace('/^\xEF\xBB\xBF/', '', $texto);
-        foreach (preg_split('/\R/', $texto) ?: [] as $n => $linea) {
+        foreach (preg_split('/\R/', Lote::sinBom($texto)) ?: [] as $n => $linea) {
             $linea = trim($linea);
             if ($linea === '' || str_starts_with($linea, '#')) {
                 continue;

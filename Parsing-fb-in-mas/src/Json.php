@@ -36,12 +36,13 @@ final class Json
     /**
      * Una línea de JSONL como perfil: el objeto con solo sus claves de texto (las numéricas no son de un perfil), o null
      * si la línea no es JSON o es otra cosa (un número, una lista, texto). Un `{}` cuenta como objeto vacío.
+     * La marca BOM no estorba: con ella, la primera persona del archivo sería ilegible y una purga no la quitaría.
      *
      * @return ?array<string, mixed>
      */
     public static function objeto(string $linea): ?array
     {
-        $datos = json_decode($linea, true);
+        $datos = json_decode(Lote::sinBom($linea), true);
         if (!is_array($datos) || ($datos !== [] && array_is_list($datos))) {
             return null;
         }
