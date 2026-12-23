@@ -93,13 +93,11 @@ final class Libro
             }
         }
         arsort($idiomas);
-        $codigo = (string) (array_key_first($idiomas) ?? 'und');
+        $codigo = (string) (array_key_first($idiomas) ?? Idioma::GENERICO);
         $perfil = Idioma::cargar($codigo);
         $autor = match (true) {
             $autores === [] => $perfil->mensaje('sin-autor'),
-            count($autores) === 1 => $autores[0],
-            count($autores) <= 3 => implode(', ', array_slice($autores, 0, -1))
-                . ' ' . $perfil->mensaje('y') . ' ' . $autores[count($autores) - 1],
+            count($autores) <= 3 => $perfil->enumerar($autores),
             default => $perfil->mensaje('varios-autores'),
         };
         return new self($titulo, $autor, $pasajes, $obras, $codigo);
