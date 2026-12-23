@@ -9,7 +9,7 @@ Identidad visual de Marcalibros, los marcadores de lectura que usan el lector y 
 | `svg/`       | Iconos de 24×24 y estados vacíos de 64×64, en SVG                     |
 | `images/`    | Paisajes en JPG: 1920×1080 para cabeceras y 1200×630 para vistas previas |
 | `catalog/`   | 1350 marcalibros predefinidos: SVG, vistas previas JPG de 700×100, manifiesto y taxonomía. Los PNG se generan aparte y no se guardan en git |
-| `generator/` | Scripts que generan el catálogo, los paisajes y los PNG. `motivos.py`, `motivos_texto.py` y `motivos_ampliacion.py` definen los 108 motivos visuales (4 por categoría) |
+| `generator/` | Scripts que generan el catálogo, los paisajes y los PNG. `motivos/` define los 108 motivos visuales, un archivo por categoría con los 4 suyos; `catalogo.py`, la paleta y las categorías |
 | `php/`       | Módulo PHP para que cada usuario cree su marcalibro con una imagen de la biblioteca o subiendo la suya. Ver `php/README.md` |
 | `app/`       | Aplicación web independiente, sin cuentas: catálogo para explorar y descargar, y creación de marcalibros propios con recorte 7:1. Ver `app/README.md` |
 
