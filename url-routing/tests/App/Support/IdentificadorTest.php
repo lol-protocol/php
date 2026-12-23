@@ -31,6 +31,7 @@ final class IdentificadorTest extends TestCase
             'empieza con número' => ['1p'],
             'espacio' => ['p q'],
             'comentario' => ['p--'],
+            'salto de línea final' => ["p\n"],
         ];
     }
 
