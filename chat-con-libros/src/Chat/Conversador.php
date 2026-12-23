@@ -95,6 +95,7 @@ final class Conversador
             self::PASAJES_PARA_CAPITULO,
             $ajustes->proximidad ? BuscadorDePasajes::PESO_PROXIMIDAD : 0.0,
             $ajustes->bm25,
+            $this->idioma->escritura === 'cjk' ? BuscadorDePasajes::PESO_COBERTURA_CJK : BuscadorDePasajes::PESO_COBERTURA,
         );
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
         // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
@@ -208,7 +209,7 @@ final class Conversador
         if ($this->ignoraLoQueSePregunta($pregunta)) {
             return [];
         }
-        return $this->buscador->buscar($this->terminosParaBuscar($pregunta), $max);
+        return $this->buscador->buscar($this->ideasParaBuscar($pregunta), $max, $this->terminosParaBuscar($pregunta));
     }
 
     /**
@@ -247,6 +248,39 @@ final class Conversador
             }
         }
         return $this->sinonimos !== null ? $this->sinonimos->expandir($terminos) : $terminos;
+    }
+
+    /**
+     * Los mismos términos que terminosParaBuscar, agrupados por idea: cada palabra de la pregunta con sus sinónimos y, si está
+     * en otro idioma, con sus traducciones. Un término va solo en la primera idea en que sale.
+     *
+     * @return list<list<string>>
+     */
+    public function ideasParaBuscar(string $pregunta): array
+    {
+        $ideas = array_map(static fn (string $t): array => [$t], $this->idioma->terminos($pregunta));
+        foreach (DetectorDeIdioma::candidatas($pregunta, $this->idioma) as $de) {
+            foreach ($de->terminos($pregunta) as $t) {
+                $traducida = Equivalencias::estandar()->traducir([$t], $de->codigo, $this->idioma->codigo);
+                // En chino y japonés una traducción son varios pares de caracteres seguidos: hacen falta todos, no uno cualquiera.
+                array_push($ideas, ...($this->idioma->escritura === 'cjk' ? array_map(static fn (string $x): array => [$x], $traducida) : [$traducida]));
+            }
+        }
+        $vistos = [];
+        $salida = [];
+        foreach ($ideas as $idea) {
+            $nuevos = [];
+            foreach ($this->sinonimos !== null ? $this->sinonimos->expandir($idea) : $idea as $t) {
+                if (!isset($vistos[$t])) {
+                    $vistos[$t] = true;
+                    $nuevos[] = $t;
+                }
+            }
+            if ($nuevos !== []) {
+                $salida[] = $nuevos;
+            }
+        }
+        return $salida;
     }
 
     /** Cuántos términos de búsqueda tiene una pregunta (una muy corta se completa con la anterior: ver Dialogo). */

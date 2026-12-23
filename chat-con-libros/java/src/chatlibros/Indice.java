@@ -101,14 +101,15 @@ public final class Indice {
 
     /**
      * Pasajes más parecidos a la consulta por BM25, del mejor al peor, solo los que tienen alguna de sus palabras. Su puntaje no
-     * es un coseno (no sirve para el umbral). Suma por término, en orden de aparición, como la versión en PHP.
+     * es un coseno (no sirve para el umbral). Una palabra y sus sinónimos son una sola idea: cuentan como la misma palabra.
+     * Suma por idea, en orden de aparición, como la versión en PHP.
      */
-    public List<Resultado> buscarBm25(List<String> terminos, int k) {
+    public List<Resultado> buscarBm25(List<List<String>> ideas, int k) {
         int n = terminosDe.size();
         Map<Integer, Double> puntajes = new HashMap<>();
-        for (String t : new java.util.LinkedHashSet<>(terminos)) {
-            List<int[]> lista = posteo.get(t);
-            if (lista == null) {
+        for (List<String> idea : new java.util.LinkedHashSet<>(ideas)) {
+            List<int[]> lista = posteoDeIdea(idea);
+            if (lista.isEmpty()) {
                 continue;
             }
             double idfBm = Math.log(1.0 + (n - lista.size() + 0.5) / (lista.size() + 0.5));
@@ -127,18 +128,23 @@ public final class Indice {
 
     /**
      * Reordena resultados por cobertura: el puntaje de cada pasaje se multiplica por 1 + peso × (la parte del idf de los
-     * términos de la consulta que el pasaje contiene). Solo lo usa la búsqueda de libro largo.
+     * ideas de la consulta que el pasaje contiene, con la palabra o con un sinónimo). Solo lo usa la búsqueda de libro largo.
      */
-    public List<Resultado> reordenarPorCobertura(List<Resultado> resultados, List<String> terminos, double peso) {
-        Map<String, Double> idfConsulta = new LinkedHashMap<>();
-        for (String t : terminos) {
-            if (idf.containsKey(t)) {
-                idfConsulta.putIfAbsent(t, idf.get(t));
-            }
-        }
+    public List<Resultado> reordenarPorCobertura(List<Resultado> resultados, List<List<String>> ideas, double peso) {
+        List<java.util.Set<Integer>> donde = new ArrayList<>();
+        List<Double> idfConsulta = new ArrayList<>();
         double total = 0.0;
-        for (double valor : idfConsulta.values()) {
-            total += valor;
+        for (List<String> idea : new java.util.LinkedHashSet<>(ideas)) {
+            java.util.Set<Integer> pasajes = new java.util.HashSet<>();
+            for (int[] par : posteoDeIdea(idea)) {
+                pasajes.add(par[0]);
+            }
+            if (!pasajes.isEmpty()) {
+                double valor = Math.log((double) (terminosDe.size() + 1) / (pasajes.size() + 1)) + 1.0;
+                donde.add(pasajes);
+                idfConsulta.add(valor);
+                total += valor;
+            }
         }
         if (total <= 0.0 || peso <= 0.0) {
             return resultados;
@@ -146,9 +152,9 @@ public final class Indice {
         List<Resultado> salida = new ArrayList<>();
         for (Resultado r : resultados) {
             double dentro = 0.0;
-            for (Map.Entry<String, Double> e : idfConsulta.entrySet()) {
-                if (estaEn(e.getKey(), r.pasaje())) {
-                    dentro += e.getValue();
+            for (int n = 0; n < donde.size(); n++) {
+                if (donde.get(n).contains(r.pasaje())) {
+                    dentro += idfConsulta.get(n);
                 }
             }
             salida.add(new Resultado(r.pasaje(), r.puntaje() * (1.0 + peso * dentro / total)));
@@ -158,49 +164,55 @@ public final class Indice {
     }
 
     /**
-     * Reordena por proximidad: multiplica el puntaje por 1 + peso × k / tramo, con k los términos distintos de la consulta que el
+     * Reordena por proximidad: multiplica el puntaje por 1 + peso × k / tramo, con k las ideas distintas de la consulta que el
      * pasaje tiene (al menos 2) y tramo la menor cantidad de términos seguidos que los contiene a todos. Solo la usa el libro largo.
      */
-    public List<Resultado> reordenarPorProximidad(List<Resultado> resultados, List<String> terminos, double peso) {
+    public List<Resultado> reordenarPorProximidad(List<Resultado> resultados, List<List<String>> ideas, double peso) {
         if (peso <= 0.0) {
             return resultados;
         }
-        java.util.Set<String> buscados = new java.util.HashSet<>(terminos);
+        Map<String, Integer> buscados = new HashMap<>(); // término → su idea
+        for (int n = 0; n < ideas.size(); n++) {
+            for (String t : ideas.get(n)) {
+                buscados.putIfAbsent(t, n);
+            }
+        }
         List<Resultado> salida = new ArrayList<>();
         for (Resultado r : resultados) {
             List<Integer> posiciones = new ArrayList<>();
-            List<String> palabras = new ArrayList<>();
+            List<Integer> deIdea = new ArrayList<>();
             List<String> delPasaje = terminosDe.get(r.pasaje());
             for (int pos = 0; pos < delPasaje.size(); pos++) {
-                if (buscados.contains(delPasaje.get(pos))) {
+                Integer idea = buscados.get(delPasaje.get(pos));
+                if (idea != null) {
                     posiciones.add(pos);
-                    palabras.add(delPasaje.get(pos));
+                    deIdea.add(idea);
                 }
             }
-            int k = new java.util.HashSet<>(palabras).size();
+            int k = new java.util.HashSet<>(deIdea).size();
             if (k < 2) {
                 salida.add(r);
                 continue;
             }
-            salida.add(new Resultado(r.pasaje(), r.puntaje() * (1.0 + peso * k / tramoMinimo(posiciones, palabras, k))));
+            salida.add(new Resultado(r.pasaje(), r.puntaje() * (1.0 + peso * k / tramoMinimo(posiciones, deIdea, k))));
         }
         salida.sort(Indice::compararPorPuntaje);
         return salida;
     }
 
-    /** La menor cantidad de términos seguidos que contiene las k palabras distintas (ver Indice.php). */
-    private static int tramoMinimo(List<Integer> posiciones, List<String> palabras, int k) {
-        Map<String, Integer> cuenta = new HashMap<>();
+    /** La menor cantidad de términos seguidos que contiene las k ideas distintas (ver Indice.php). */
+    private static int tramoMinimo(List<Integer> posiciones, List<Integer> deIdea, int k) {
+        Map<Integer, Integer> cuenta = new HashMap<>();
         int distintas = 0;
         int minimo = Integer.MAX_VALUE;
         int izquierda = 0;
         for (int derecha = 0; derecha < posiciones.size(); derecha++) {
-            if (cuenta.merge(palabras.get(derecha), 1, Integer::sum) == 1) {
+            if (cuenta.merge(deIdea.get(derecha), 1, Integer::sum) == 1) {
                 distintas++;
             }
             while (distintas == k) {
                 minimo = Math.min(minimo, posiciones.get(derecha) - posiciones.get(izquierda) + 1);
-                if (cuenta.merge(palabras.get(izquierda), -1, Integer::sum) == 0) {
+                if (cuenta.merge(deIdea.get(izquierda), -1, Integer::sum) == 0) {
                     distintas--;
                 }
                 izquierda++;
@@ -209,10 +221,20 @@ public final class Indice {
         return minimo;
     }
 
-    /** Si el pasaje tiene el término: el posteo está por orden de pasaje, así que se busca por mitades. */
-    private boolean estaEn(String termino, int pasaje) {
-        List<int[]> lista = posteo.get(termino);
-        return java.util.Collections.binarySearch(lista, new int[] {pasaje, 0}, (a, b) -> Integer.compare(a[0], b[0])) >= 0;
+    /** En qué pasajes está una idea (una palabra o cualquiera de sus sinónimos) y cuántas veces: [pasaje, veces]. */
+    private List<int[]> posteoDeIdea(List<String> idea) {
+        if (idea.size() == 1) {
+            return posteo.getOrDefault(idea.get(0), List.of());
+        }
+        Map<Integer, Integer> junto = new LinkedHashMap<>();
+        for (String t : new java.util.LinkedHashSet<>(idea)) {
+            for (int[] par : posteo.getOrDefault(t, List.of())) {
+                junto.merge(par[0], par[1], Integer::sum);
+            }
+        }
+        List<int[]> lista = new ArrayList<>();
+        junto.forEach((pasaje, veces) -> lista.add(new int[] {pasaje, veces}));
+        return lista;
     }
 
     /** Los k mejores, ya ordenados. */

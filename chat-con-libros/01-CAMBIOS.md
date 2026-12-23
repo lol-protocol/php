@@ -98,3 +98,7 @@
 ## Citas cortadas en «Mr.»
 - ✅ `src/Libros/Ventanas.php`, `java/src/chatlibros/Ventanas.java` y `abreviaturas` en `datos/estaticos/idiomas/` · el punto de una abreviatura o de una inicial ya no cierra la oración: en *Pride and Prejudice*, 22 de 300 respuestas terminaban en «Mr.» o parecido. La búsqueda acierta lo mismo (1.200 preguntas: capítulo 1° 986 → 982, 3° 1.140 → 1.144).
 - ✅ `src/Libros/Gutenberg.php` · «_cursiva_» y «--» se limpian al preparar un libro (los ya preparados hay que prepararlos otra vez).
+
+## Una idea, un voto: elección del pasaje
+- ✅ `src/Busqueda/Indice.php`, `src/Busqueda/BuscadorDePasajes.php`, `src/Chat/Conversador.php` (`ideasParaBuscar`) y sus ports a Java · una palabra y sus sinónimos o traducciones cuentan como una sola idea, y pesa más que el pasaje las traiga todas (cobertura de 4 a 12, salvo en chino y japonés). Capítulo a la primera, con 2.400 preguntas generadas: 2.097 → 2.133.
+- ✅ `docs/medicion.md` («Una idea, un voto») · lo medido, y lo que se probó y no ayudó.

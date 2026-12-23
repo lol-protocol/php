@@ -51,7 +51,8 @@ public final class Conversador {
         this.indice = new Indice(preparado.indice());
         Indice indiceTexto = a.dosPasos() ? new Indice(preparado.texto()) : null;
         this.buscador = new BuscadorDePasajes(indice, indiceTexto, unidades, UMBRAL, PASAJES_PARA_CAPITULO,
-            a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0, a.bm25());
+            a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0, a.bm25(),
+                idioma.escritura().equals("cjk") ? BuscadorDePasajes.PESO_COBERTURA_CJK : BuscadorDePasajes.PESO_COBERTURA);
     }
 
     public Libro libro() {
@@ -79,7 +80,7 @@ public final class Conversador {
         if (ignoraLoQueSePregunta(pregunta)) {
             return List.of();
         }
-        return buscador.buscar(terminosParaBuscar(pregunta), max);
+        return buscador.buscar(ideasParaBuscar(pregunta), max, terminosParaBuscar(pregunta));
     }
 
     /**
@@ -111,6 +112,38 @@ public final class Conversador {
             }
         }
         return sinonimos != null ? sinonimos.expandir(terminos) : terminos;
+    }
+
+    /** Los mismos términos agrupados por idea: cada palabra con sus sinónimos y traducciones (ver Conversador.php). */
+    public List<List<String>> ideasParaBuscar(String pregunta) {
+        List<List<String>> ideas = new ArrayList<>();
+        for (String t : idioma.terminos(pregunta)) {
+            ideas.add(List.of(t));
+        }
+        for (Idioma de : DetectorDeIdioma.candidatas(pregunta, idioma)) {
+            for (String t : de.terminos(pregunta)) {
+                List<String> traducida = Equivalencias.estandar().traducir(List.of(t), de.codigo(), idioma.codigo());
+                if (idioma.escritura().equals("cjk")) {
+                    traducida.forEach(x -> ideas.add(List.of(x)));
+                } else {
+                    ideas.add(traducida);
+                }
+            }
+        }
+        java.util.Set<String> vistos = new java.util.HashSet<>();
+        List<List<String>> salida = new ArrayList<>();
+        for (List<String> idea : ideas) {
+            List<String> nuevos = new ArrayList<>();
+            for (String t : sinonimos != null ? sinonimos.expandir(idea) : idea) {
+                if (vistos.add(t)) {
+                    nuevos.add(t);
+                }
+            }
+            if (!nuevos.isEmpty()) {
+                salida.add(nuevos);
+            }
+        }
+        return salida;
     }
 
     /** Cuántos términos de búsqueda tiene una pregunta. */

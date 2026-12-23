@@ -87,3 +87,23 @@ comprobar('por párrafos, con BM25 el puntaje que se cita es el coseno, y solo p
     && count((new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.1, 5, 0.0, true))->buscar(['alfa', 'beta'], 1)) === 1
     && count((new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.5, 5, 0.0, true))->buscar(['alfa', 'beta'], 2)) === 1);
 comprobar('por párrafos, con BM25 una pregunta sin palabras del libro no cita nada', (new ChatLibros\Busqueda\BuscadorDePasajes($indicePar, null, $unidadesPar, 0.1, 5, 0.0, true))->buscar(['zzz'], 2) === []);
+
+echo "Una idea, un voto (sinónimos)\n";
+$indiceIdeas = new Indice([['boda', 'enlace', 'x', 'y'], ['boda', 'carta', 'x', 'y'], ['carta', 'x', 'y', 'z'], ['otro', 'x', 'y', 'z']]);
+$ideas = [['boda', 'enlace'], ['carta']];
+comprobar('una palabra y su sinónimo son una sola idea: gana el pasaje con las dos ideas, no el que trae los dos sinónimos',
+    $indiceIdeas->reordenarPorCobertura($indiceIdeas->buscarBm25($ideas, 4), $ideas, 4.0)[0]['pasaje'] === 1
+    && $indiceIdeas->reordenarPorProximidad([['pasaje' => 0, 'puntaje' => 1.0]], $ideas, 3.0)[0]['puntaje'] === 1.0);
+comprobar('un sinónimo basta para cubrir su idea', $indiceIdeas->reordenarPorCobertura([['pasaje' => 0, 'puntaje' => 1.0]], [['enlace', 'boda']], 4.0)[0]['puntaje'] === 5.0);
+$indiceNumeros = new Indice([['10', 'x'], ['1e1', 'x'], ['y', 'z']]);
+comprobar('dos números que PHP cree iguales («10» y «1e1») son ideas distintas', count($indiceNumeros->buscarBm25(['10', '1e1'], 3)) === 2);
+comprobar('ideasParaBuscar agrupa cada palabra con sus sinónimos, con los mismos términos que terminosParaBuscar',
+    (static function () use ($raiz): bool {
+        $c = ChatLibros\Libros\Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/muestra.txt");
+        $ideas = $c->ideasParaBuscar('¿Qué decía el mensaje del puerto?');
+        $terminos = $c->terminosParaBuscar('¿Qué decía el mensaje del puerto?');
+        $juntos = array_merge(...$ideas);
+        sort($juntos);
+        sort($terminos);
+        return $juntos === $terminos && array_filter($ideas, static fn (array $i): bool => in_array('carta', $i, true) && in_array('mensaje', $i, true)) !== [];
+    })());
