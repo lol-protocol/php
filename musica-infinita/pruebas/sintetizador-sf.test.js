@@ -14,6 +14,7 @@ const audio = require('./ayudas/audio-falso.js');
 const minima = require('./ayudas/sf2-minimo.js');
 
 globalThis.SoundFont = require('../js/sf2.js');
+globalThis.Comun = require('../js/comun.js');
 globalThis.Dsp = require('../js/dsp.js');
 require('../js/sintetizador-interno.js');
 require('../js/sintetizador-sf.js');

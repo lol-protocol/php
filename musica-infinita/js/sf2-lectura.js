@@ -7,10 +7,10 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { leerArchivo } = enNode ? require('./comun.js') : raiz.Comun;
   const { G, N_GEN, MUESTRA_ROM, MUESTRA_OGG, porOmision, NO_ADITIVOS } = enNode ? require('./sf2-generadores.js') : raiz.Sf2Generadores;
   const { id4, nombre20, nombre20Largo, interseccion } = enNode ? require('./sf2-bytes.js') : raiz.Sf2Bytes;
   const { mezclarMods } = enNode ? require('./sf2-moduladores.js') : raiz.Sf2Moduladores;
+  const { leerArchivo } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Lee una SoundFont. Lanza un Error con un mensaje claro si el archivo no lo es, está incompleto o está dañado. */
   function leer(datos) {

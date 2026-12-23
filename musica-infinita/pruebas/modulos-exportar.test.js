@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const { cargar: cargarModulos } = require('./ayudas/modulos.js');
 
 function cargar() {
-  return cargarModulos({}, ['exportar-grabacion', 'exportar-archivo', 'exportar']);
+  return cargarModulos({}, ['comun', 'exportar-grabacion', 'exportar-archivo', 'exportar']);
 }
 
 const app = { estado: {}, $() {}, avisar() {}, alternar() {}, iniciarAudio() {}, crearGenerador() {}, semillaActual() {}, descargar() {} };

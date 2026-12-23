@@ -33,7 +33,7 @@
     minutos: 120,
   };
 
-  function texto(s, max, porOmision) {
+  function limpiarTexto(s, max, porOmision) {
     // sin caracteres de control ni < > (los nombres se muestran en la interfaz)
     // eslint-disable-next-line no-control-regex
     const t = String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
@@ -78,7 +78,7 @@
     if (typeof a.modoVisual === 'string' && (!o.modos || o.modos.indexOf(a.modoVisual) >= 0)) out.modoVisual = a.modoVisual;
     if (typeof a.autoVisual === 'boolean') out.autoVisual = a.autoVisual;
     if (a.bits === '16' || a.bits === '24' || a.bits === 16 || a.bits === 24) out.bits = String(a.bits);
-    if (typeof a.semilla === 'string') out.semilla = texto(a.semilla, MAX.semilla);
+    if (typeof a.semilla === 'string') out.semilla = limpiarTexto(a.semilla, MAX.semilla);
     return out;
   }
 
@@ -165,7 +165,7 @@
     mismaConfiguracion: mismaConfiguracion,
     sanearPistas: sanearPistas,
     nuevoId: nuevoId,
-    texto: texto,
+    limpiarTexto: limpiarTexto,
     sanearCanciones: sanearCanciones,
     mismosAjustes: mismosAjustes,
     mismasCanciones: mismasCanciones,

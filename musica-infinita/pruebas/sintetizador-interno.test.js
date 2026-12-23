@@ -11,6 +11,7 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const audio = require('./ayudas/audio-falso.js');
 
+globalThis.Comun = require('../js/comun.js');
 globalThis.Dsp = require('../js/dsp.js');
 require('../js/sintetizador-interno.js');
 const { receta } = globalThis.Dsp;

@@ -1,11 +1,14 @@
 /*
- * Lo que usan varios módulos sin relación entre sí: acotar un número, pasar a bytes y leer un archivo
+ * Lo que usan varios módulos sin relación entre sí: acotar un número, el canal de la batería, pasar a bytes y leer un archivo
  * que puede venir dañado.
  *
  * Navegador y Node, sin dependencias. En index.html va antes que todos los demás.
  */
 (function (raiz) {
   'use strict';
+
+  /** Canal MIDI de la batería: el 10 de General MIDI, contado desde 0. */
+  const CANAL_BATERIA = 9;
 
   /** x dentro de [lo, hi]. */
   function acotar(x, lo, hi) {
@@ -35,6 +38,7 @@
   }
 
   const API = {
+    CANAL_BATERIA: CANAL_BATERIA,
     acotar: acotar,
     aBytes: aBytes,
     leerArchivo: leerArchivo,

@@ -176,7 +176,6 @@
     agregarPropio: agregarPropio,
     serializar: serializar,
     importar: importar,
-    acotar: acotar,
   };
 
   if (enNode) {

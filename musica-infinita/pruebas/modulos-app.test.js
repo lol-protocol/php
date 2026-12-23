@@ -10,7 +10,7 @@ const assert = require('node:assert/strict');
 const { cargar: cargarModulos } = require('./ayudas/modulos.js');
 const Saneado = require('../js/sesiones-saneado.js');
 
-const ORDEN = ['app-estado', 'app-biblioteca', 'app-sonido', 'app-ajustes', 'app-pantalla', 'app-interfaz', 'app'];
+const ORDEN = ['comun', 'app-estado', 'app-biblioteca', 'app-sonido', 'app-ajustes', 'app-pantalla', 'app-interfaz', 'app'];
 
 const ESPERADO = {
   'app-estado': ['$', 'AJUSTES_POR_OMISION', 'cargarAjustes', 'estado', 'guardarAjustes'],

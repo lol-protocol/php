@@ -24,3 +24,7 @@ test('leerArchivo traduce los fallos internos y deja pasar los errores con mensa
   assert.throws(() => leer((b) => new DataView(b.buffer).getUint32(0)), (e) => e.message === 'El archivo está dañado' && e.cause instanceof RangeError);
   assert.throws(() => leer(() => { throw new Error('No es un MIDI'); }), /^Error: No es un MIDI$/);
 });
+
+test('el canal de la batería es el 10 de General MIDI, contado desde 0', () => {
+  assert.equal(C.CANAL_BATERIA, 9);
+});

@@ -7,7 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { unir } = enNode ? require('./flac-bits.js') : raiz.FlacBits;
+  const { exigirCanales, unir } = enNode ? require('./flac-bits.js') : raiz.FlacBits;
 
   /** Cabecera WAV PCM para nMuestras por canal (se puede escribir antes que los datos). */
   function cabeceraWav(nc, frecuencia, bits, nMuestras) {
@@ -54,6 +54,7 @@
 
   /** WAV PCM de 16 o 24 bits, de una vez. */
   function wav(canales, frecuencia, bits) {
+    exigirCanales(canales);
     bits = bits === 24 ? 24 : 16;
     return unir([cabeceraWav(canales.length, frecuencia, bits, canales[0].length), pcm(canales, bits)]);
   }

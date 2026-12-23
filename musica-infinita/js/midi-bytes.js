@@ -7,11 +7,10 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { aBytes } = enNode ? require('./comun.js') : raiz.Comun;
 
   const TEMPO_POR_OMISION = 500000; // microsegundos por negra: 120 bpm
 
-  function texto(b, desde, largo) {
+  function leerAscii(b, desde, largo) {
     let s = '';
     for (let i = 0; i < largo; i++) s += String.fromCharCode(b[desde + i]);
     return s;
@@ -78,8 +77,7 @@
   const API = {
     TEMPO_POR_OMISION: TEMPO_POR_OMISION,
     Lector: Lector,
-    aBytes: aBytes,
-    texto: texto,
+    leerAscii: leerAscii,
     textoMeta: textoMeta,
     buscarTexto: buscarTexto,
     u16: u16,

@@ -1,5 +1,5 @@
 /*
- * SoundFont: Ayudas de bajo nivel: bytes, nombres, intersección de rangos y acotar un valor.
+ * SoundFont: lectura de nombres e identificadores, e intersección de rangos.
  *
  * Navegador y Node. sf2.js junta todas las piezas y expone la API pública.
  */
@@ -7,7 +7,6 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { acotar, aBytes } = enNode ? require('./comun.js') : raiz.Comun;
 
   function id4(b, i) {
     return String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]);
@@ -32,8 +31,6 @@
   }
 
   const API = {
-    acotar: acotar,
-    aBytes: aBytes,
     id4: id4,
     nombre20: nombre20,
     nombre20Largo: nombre20Largo,
