@@ -51,14 +51,17 @@ class Descarga(unittest.TestCase):
 
 
 class _Respuesta(http.server.BaseHTTPRequestHandler):
-    """Un servidor mínimo que responde siempre con el código de la clase."""
+    """Un servidor mínimo que responde siempre con el código de la clase; con 200, corta la descarga."""
     codigo = 404
     pedidos = 0
 
     def do_GET(self):
         type(self).pedidos += 1
         self.send_response(type(self).codigo)
+        if type(self).codigo == 200:  # promete 100 bytes y manda 1: una descarga cortada
+            self.send_header("Content-Length", "100")
         self.end_headers()
+        self.wfile.write(b"x")
 
     def log_message(self, *args):
         pass
@@ -74,12 +77,12 @@ class Reintentos(unittest.TestCase):
         self.addCleanup(servidor.shutdown)
         return manejador, f"http://127.0.0.1:{servidor.server_port}/x"
 
-    def test_un_404_no_se_reintenta_y_un_503_si(self):
+    def test_un_404_no_se_reintenta_y_un_503_o_un_corte_si(self):
         carpeta = rutas_temporales(self).raiz
         with mock.patch("listado.descarga.red.time.sleep") as dormir:
-            for codigo, pedidos in ((404, 1), (503, 3)):
+            for codigo, pedidos in ((404, 1), (503, 3), (200, 3)):
                 manejador, url = self._servidor(codigo)
                 with self.assertRaises(SystemExit):
                     bajar(url, carpeta / "a.txt", intentos=3)
                 self.assertEqual(manejador.pedidos, pedidos, codigo)
-        self.assertEqual(dormir.call_count, 2)  # solo los dos reintentos del 503
+        self.assertEqual(dormir.call_count, 4)  # dos reintentos del 503 y dos del corte
