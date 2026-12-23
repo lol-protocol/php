@@ -15,6 +15,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Nucleo\Argumentos;
 use App\Nucleo\Config;
 use App\Nucleo\Database;
 use App\Desarrollo\Azar;
@@ -22,6 +23,12 @@ use App\Desarrollo\Formato;
 use App\Desarrollo\Perfiles;
 use App\Dominio\Dinero;
 use App\Nucleo\Migrador;
+
+Argumentos::oSalir(<<<'TEXTO'
+Uso:
+  php bin/recrear_con_datos_de_ejemplo.php           BORRA toda la base y la regenera con datos de ejemplo (solo APP_ENV=dev)
+  php bin/recrear_con_datos_de_ejemplo.php --ayuda
+TEXTO);
 
 // Borra todo lo que haya en la base: que no pueda correr por accidente contra
 // produccion por haberse olvidado de una variable.

@@ -13,7 +13,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Nucleo\Argumentos;
 use App\Repositories\PurgaDeAnonimizados;
+
+Argumentos::oSalir(<<<'TEXTO'
+Uso:
+  php bin/purgar_anonimizados.php           borra para siempre los originales cuyo plazo para deshacer vencio
+  php bin/purgar_anonimizados.php --ayuda
+TEXTO);
 
 $cuantos = (new PurgaDeAnonimizados())->purgarVencidos();
 echo $cuantos === 0
