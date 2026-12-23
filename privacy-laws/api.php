@@ -19,20 +19,6 @@ declare(strict_types=1);
 const BUILT_DIR = __DIR__ . '/countries/built';
 const CACHE_DIR = __DIR__ . '/countries/cache'; // the downloaded texts (not in git)
 const BUNDLE_KEY = 'countries';
-const CACHE_MAX_AGE = 300;
-const JSON_FLAGS = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
 const UNIT = 'country'; // what one entry of the dataset is called in error messages
 
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, HEAD, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, If-None-Match, If-Modified-Since');
-header('X-Content-Type-Options: nosniff');
-
-require __DIR__ . '/api/params.php';
-require __DIR__ . '/api/cache.php';
-require __DIR__ . '/api/send.php';
-require __DIR__ . '/api/listing.php';
-require __DIR__ . '/api/routes.php';
-
-checkMethod();
-route((string) ($_GET['action'] ?? ''));
+require __DIR__ . '/api/start.php';
