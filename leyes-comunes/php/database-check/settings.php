@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // Which database and files belong to the module being checked, and the connection to it.
 
 function checkSettings(string $module): array

@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * Copyright Laws Database Importer
  * Imports the master CSV into a normalized MySQL / MariaDB database.

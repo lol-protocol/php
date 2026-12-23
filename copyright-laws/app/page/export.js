@@ -1,4 +1,5 @@
 // The "Export CSV" button.
+import { todayIso } from "../lib/domain.js";
 import { toCsv } from "../lib/util.js";
 import { $, app, exportExtras } from "../lib/view.js";
 
@@ -10,7 +11,7 @@ export function handleExport() {
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = `copyright-laws-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.download = `copyright-laws-${todayIso()}.csv`;
   document.body.append(link);
   link.click();
   link.remove();

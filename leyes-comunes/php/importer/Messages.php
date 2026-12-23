@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // Los mensajes de la consola: normal, aviso y error (que sale).
 
 trait Messages

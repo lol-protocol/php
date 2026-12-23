@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // The side files (field sources, changes, translations), row by row: the key of a row is all its columns joined.
 
 function compareKeys(string $label, array $csvKeys, array $dbKeys, callable $fail): void
