@@ -49,7 +49,7 @@ return [
 
     'El logo va abajo del lomo ancho, y el motivo sube sobre él' => function (): void {
         conCarpeta(static function (string $dir): void {
-            escribirArchivo("$dir/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
+            escribirArchivo("$dir/logo.svg", svgMinimo());
             escribirDeEjemplo(['logo' => "$dir/logo.svg", 'categoria' => 'filosofia'], "$dir/ancho");
             escribirDeEjemplo(['logo' => "$dir/logo.svg", 'lomo_mm' => 4], "$dir/estrecho");
             escribirDeEjemplo(['categoria' => 'filosofia'], "$dir/sin");

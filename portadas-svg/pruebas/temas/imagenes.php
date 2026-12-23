@@ -16,7 +16,7 @@ return [
             $png = pngDePrueba("$dir/foto.png");
             escribirArchivo("$dir/malo.svg", '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
             escribirArchivo("$dir/enlace.svg", '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><image xlink:href="http://example.com/x.png"/></svg>');
-            escribirArchivo("$dir/bien.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
+            escribirArchivo("$dir/bien.svg", svgMinimo());
             escribirArchivo("$dir/texto.txt", 'no es una imagen');
 
             $libro = libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => $png, 'logo' => "$dir/bien.svg"]);

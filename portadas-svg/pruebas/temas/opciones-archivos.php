@@ -26,7 +26,7 @@ return [
     'Generador no crea la carpeta ni toca la que hay si algo falla al dibujar' => function (): void {
         conCarpeta(static function (string $dir): void {
             $imagen = "$dir/foto.svg";
-            escribirArchivo($imagen, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
+            escribirArchivo($imagen, svgMinimo());
             $libro = libroDeEjemplo(['plantilla' => 'ilustrada', 'imagen' => $imagen]);
             $archivos = Generador::escribir($libro, "$dir/escrito");
             verdadero(in_array(Generador::RESUMEN, $archivos, true) && is_file("$dir/escrito/" . Generador::RESUMEN), 'el resumen va con las piezas');

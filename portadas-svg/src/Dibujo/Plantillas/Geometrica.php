@@ -32,7 +32,7 @@ final class Geometrica extends Plantilla
     private const TENUE = 0.32;
     /** Título: arranque (fracción del alto), alto disponible (fracción del alto) y tamaño. */
     private const TITULO_Y = 0.6;
-    private const TITULO_ALTO = 0.22;
+    private const TITULO_ALTO = 0.20;
     private const TITULO_TAMANO_MAX = 15.0;
     private const TITULO_TAMANO_MIN = 8.0;
     /** Subtítulo: alto disponible y tamaño. */
@@ -47,7 +47,7 @@ final class Geometrica extends Plantilla
     protected const COLORES = ['fondo' => '#f1eee8', 'texto' => '#1d2227', 'acento' => '#c8452a'];
 
     /** Saturación y luminosidad de cada color de un libro con categoría; el tono lo da la categoría. */
-    protected const PALETA = ['fondo' => [0.30, 0.93], 'texto' => [0.25, 0.12], 'acento' => [0.60, 0.42]];
+    protected const PALETA = ['fondo' => [0.30, 0.93], 'texto' => [0.25, 0.12], 'acento' => [0.60, 0.35]];
 
     public function familia(): string
     {

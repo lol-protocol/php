@@ -30,7 +30,7 @@ return [
 
     'El subtítulo deja bajo el título un espacio proporcional a su tamaño' => function (): void {
         $apretados = [];
-        foreach (plantillasConAdornos() as $plantilla) {
+        foreach (todasLasPlantillas() as $plantilla) {
             foreach (['Hola', 'Apología de Sócrates', 'Diálogos de Platón sobre la justicia, el alma, el amor y la ciudad ideal, con notas'] as $titulo) {
                 $libro = libroDeEjemplo(['plantilla' => $plantilla, 'titulo' => $titulo, 'subtitulo' => 'SUBTITULO-PRUEBA']);
                 $plantillaObjeto = Plantilla::crear($plantilla);
