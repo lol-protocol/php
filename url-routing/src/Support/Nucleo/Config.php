@@ -18,38 +18,10 @@ class Config
 
         $envFile ??= Carpetas::env();
         if (file_exists($envFile)) {
-            // An unreadable .env must stop the request: running without it silently drops OWNER_TOKEN and falls back
-            // to an empty SQLite file under var/, which looks like a working site with no data.
-            $lines = is_file($envFile) && is_readable($envFile)
-                ? file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)
-                : false;
-            if ($lines === false) {
-                throw new \RuntimeException('No se pudo leer el archivo de configuración ' . basename($envFile) . ': revisa que sea un archivo y que PHP pueda leerlo.');
-            }
-            foreach ($lines as $line) {
-                // A comment, a line without «=» or one whose name is not a variable's («=x») is not a setting.
-                if (preg_match('/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/', $line, $m) !== 1) {
-                    continue;
-                }
-                [, $key, $value] = $m;
-                // The real environment wins: .env only fills in what's unset.
-                if (getenv($key) !== false) {
-                    continue;
-                }
-                putenv($key . '=' . self::sinComillas(trim($value)));
-            }
+            ArchivoEnv::aplicar($envFile);
         }
 
         self::fijarZonaHoraria();
-    }
-
-    /**
-     * A value of the .env without the quotes that wrap it. Only a pair that opens and closes it: a command that ends in
-     * a quoted argument (COPIAS_ENVIAR=rsync {archivo} "host:/mis copias/") keeps its last quote.
-     */
-    private static function sinComillas(string $valor): string
-    {
-        return preg_match('/^(["\'])(.*)\1$/', $valor, $m) === 1 ? $m[2] : $valor;
     }
 
     /** The zone every date() and strtotime() of a process uses when none is configured. */

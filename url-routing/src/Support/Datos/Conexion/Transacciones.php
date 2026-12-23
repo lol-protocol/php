@@ -61,7 +61,7 @@ trait Transacciones
      * @param callable(self): T $work
      * @return T
      */
-    public function transaccionConReintento(callable $work, int $intentos = 3): mixed
+    public function transaccionConReintento(callable $work, int $intentos = self::INTENTOS_DE_NUMERO): mixed
     {
         return Reintento::conReintento(fn() => $this->transaction($work), $intentos);
     }

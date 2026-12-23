@@ -66,6 +66,12 @@ final class Tiempo
         return self::transcurrido($marca, 86400, $ahora);
     }
 
+    /** Unas horas como se leen: «5 h», y desde un día «2 d 12 h». */
+    public static function duracion(int $horas): string
+    {
+        return $horas < 24 ? "{$horas} h" : intdiv($horas, 24) . ' d ' . ($horas % 24) . ' h';
+    }
+
     private static function atras(string $desplazamiento, string $error, ?int $ahora): int
     {
         // Con un entero strtotime() no devuelve false; la comprobación es para que nadie reciba un false como instante.

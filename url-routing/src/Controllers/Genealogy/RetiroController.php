@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
-use App\Controllers\Genealogy\Retiro\Avisos;
+use App\Controllers\Genealogy\Retiro\ErroresDelFormulario;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Support\Dominio\FiltroPedidos;
 use App\Support\Nucleo\Config;
@@ -22,7 +22,7 @@ use App\Support\Web\FormularioPublico;
  */
 class RetiroController extends BaseController
 {
-    use Avisos;
+    use ErroresDelFormulario;
 
     /** A pedido a visitor may send per hour (RETIRO_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA, the longest window it remembers. */
     private const MAX_POR_HORA = 3;

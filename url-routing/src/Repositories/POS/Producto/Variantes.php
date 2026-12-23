@@ -18,25 +18,11 @@ trait Variantes
      */
     public function variantePorSku(string $sku): ?array
     {
-        $row = $this->db->fetchOne(
-            'SELECT v.sku, v.nombre AS variante_nombre, v.stock,
-                    COALESCE(v.precio_centavos, p.precio_centavos) AS precio_centavos, p.moneda,
-                    p.id AS producto_id, p.nombre AS producto_nombre, p.activo
-               FROM variantes v JOIN productos p ON p.id = v.producto_id
-              WHERE v.sku = ?',
-            [$sku]
-        );
-
-        if ($row !== null) {
-            $row['activo'] = (bool)$row['activo'];
-        }
-
-        return $row;
+        return $this->variantesPorSkus([$sku])[$sku] ?? null;
     }
 
     /**
-     * Batched variantePorSku(), for pages that look up several SKUs at once
-     * (the cart) instead of one query per line.
+     * The same for several SKUs in one query, for the pages that look them all up at once (the cart).
      *
      * @param list<string> $skus
      * @return array<string, array<string, mixed>> sku => row, only for SKUs that exist
@@ -47,19 +33,17 @@ trait Variantes
             return [];
         }
 
-        $placeholders = implode(',', array_fill(0, count($skus), '?'));
         $rows = $this->db->fetchAll(
-            "SELECT v.sku, v.nombre AS variante_nombre, v.stock,
+            'SELECT v.sku, v.nombre AS variante_nombre, v.stock,
                     COALESCE(v.precio_centavos, p.precio_centavos) AS precio_centavos, p.moneda,
                     p.id AS producto_id, p.nombre AS producto_nombre, p.activo
                FROM variantes v JOIN productos p ON p.id = v.producto_id
-              WHERE v.sku IN ({$placeholders})",
+              WHERE v.sku IN (' . self::interrogantes(count($skus)) . ')',
             $skus
         );
 
         $porSku = [];
-        foreach ($rows as $row) {
-            $row['activo'] = (bool)$row['activo'];
+        foreach (array_map(self::conBooleano('activo'), $rows) as $row) {
             $porSku[$row['sku']] = $row;
         }
 

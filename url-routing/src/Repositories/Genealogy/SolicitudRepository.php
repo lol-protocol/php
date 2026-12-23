@@ -7,7 +7,6 @@ namespace App\Repositories\Genealogy;
 use App\Repositories\Genealogy\Solicitud\Gestion;
 use App\Repositories\Genealogy\Solicitud\Listados;
 use App\Repositories\Repository;
-use App\Support\Datos\Database;
 use App\Support\Nucleo\Tiempo;
 
 /**
@@ -58,6 +57,6 @@ final class SolicitudRepository extends Repository
             );
 
             return $numero;
-        }, Database::INTENTOS_DE_NUMERO);
+        });
     }
 }
