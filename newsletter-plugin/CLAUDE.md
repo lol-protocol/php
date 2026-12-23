@@ -4,7 +4,7 @@ Plugin reutilizable. Se integra a una plataforma a la vez, de forma independient
 Core común, con estrategias de programación distintas por plataforma.
 
 ## Estado
-Documentación v0.1 (borrador). Del plugin solo están permitidos los cálculos puros (docs/05, decisión 55), en `plugin/`: hoy, el perfil de frecuencia y la ventana de envío de Conce. En `src/` está el código que comprueba los documentos. Antes de empujar, `php bin/comprobar-docs.php` y `php pruebas/ejecutar.php` desde esta carpeta.
+Documentación v0.1 (borrador). Del plugin solo están permitidos los cálculos puros (docs/05, decisión 55), en `plugin/`: hoy, el perfil y la ventana de envío de Conce y de POS. En `src/` está el código que comprueba los documentos. Antes de empujar, `php bin/comprobar-docs.php` y `php pruebas/ejecutar.php` desde esta carpeta.
 Hay decisiones pendientes (ver docs/05-riesgos-y-pendientes.md, sección "Decisiones pendientes").
 Resumen de lo que falta, por prioridad: 02-PENDIENTES.md. Contexto corto para otra IA: 00-CONTEXTO_IA.md.
 
