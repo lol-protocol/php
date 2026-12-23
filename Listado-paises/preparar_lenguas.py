@@ -8,7 +8,7 @@ Uso (desde esta carpeta; las rutas apuntan a copias locales de las fuentes, ver 
 
 Lee niveles_lenguas.csv (lengua y códigos ISO 639-3) y escribe en él:
     palabras_anotadas  palabras con etiqueta gramatical en Universal Dependencies (la
-                       versión que fija descargar_fuentes) más las de MasakhaPOS, sumando todos
+                       versión de listado/descarga/catalogo.py) más las de MasakhaPOS, sumando todos
                        los códigos de la lengua
     treebanks_ud       número de treebanks de UD
     paginas_web_pct    porcentaje de páginas en la lengua en el rastreo CRAWL de Common Crawl

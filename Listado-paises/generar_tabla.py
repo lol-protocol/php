@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Valida paises.csv y paises_pos.csv y genera dos tablas ordenadas por prioridad.
+"""Valida los CSV y genera las tablas, priorizacion.csv, la vista, los informes, los exportes y el resumen del README.
 
-Uso: python3 generar_tabla.py               valida y escribe las dos tablas y priorizacion.csv
+Uso: python3 generar_tabla.py               valida y escribe todas las salidas
      python3 generar_tabla.py --comprobar   valida y falla si las salidas no están al día (no escribe)
      (solo biblioteca estándar de Python 3)
 
@@ -21,7 +21,7 @@ from listado.rutas import RUTAS
 from listado.sugerencias.desvios import desvios_por_pais
 from listado.sugerencias.informe import sugerencias_md
 from listado.tablas import exportes
-from listado.tablas.columnas import COLUMNAS_FINAL, COLUMNAS_NIVELES, COLUMNAS_PAISES, COLUMNAS_POS
+from listado.tablas.columnas import COLUMNAS_PRIORIZACION, COLUMNAS_NIVELES, COLUMNAS_PAISES, COLUMNAS_POS
 from listado.tablas.escenarios import ESCENARIOS_GEN, ESCENARIOS_POS, escenarios_md
 from listado.tablas.formato import comprobar_o_escribir
 from listado.tablas.lectura import anios_tipicos, leer, leer_banda
@@ -57,15 +57,15 @@ def main(comprobar=False, rutas=RUTAS):
     banda = leer_banda(rutas.banda_nacidos)
     cuentas = paises_con_indices(paises, pos_por_codigo, lenguas)
     registros = [registro_de_la_vista(c, banda) for c in cuentas]
-    filas_final = [fila_priorizacion(c) for c in cuentas]
+    filas_priorizacion = [fila_priorizacion(c) for c in cuentas]
 
     anios = anios_tipicos(rutas.datos_detalle)
     anios_vista = {"pob": anios["poblacion_millones"], "idh": anios["idh"]}
-    exportadas = exportes.filas([f for _, f in paises], pos_por_codigo, {f["codigo"]: f for f in filas_final}, banda)
+    exportadas = exportes.filas([f for _, f in paises], pos_por_codigo, {f["codigo"]: f for f in filas_priorizacion}, banda)
     salidas = [
         (rutas.tabla_genealogia, tabla_genealogia(anios, ordenadas([fila_genealogia(c) for c in cuentas]))),
         (rutas.tabla_pos, tabla_pos(ordenadas([fila_pos(c) for c in cuentas]))),
-        (rutas.priorizacion, texto_csv(COLUMNAS_FINAL, filas_final)),
+        (rutas.priorizacion, texto_csv(COLUMNAS_PRIORIZACION, filas_priorizacion)),
         (rutas.vista, vista_html(registros_de_la_vista(registros), anios_vista, rutas=rutas)),
         (rutas.escenarios, escenarios_md(registros)),
         (rutas.sugerencias, sugerencias_md(registros)),

@@ -11,17 +11,17 @@
           natalidad.csv si tiene el país y el año (desde 1800); si no, la de su época
           (natalidad_por_epoca).
 
-Banda de incertidumbre: N se calcula también en cada escenario de ESCENARIOS (natalidad x0,9 y
+Banda de incertidumbre: N se calcula también en cada escenario de ESCENARIOS_BANDA (natalidad x0,9 y
 x1,1, 40 por mil fijo antes de 1800, una natalidad por región antes de 1800 que es un supuesto
 propio (NATALIDAD_REGIONAL), y América sin el ajuste a Denevan de preparar_datos.py), y la banda va
 del menor al mayor de todos.
 
-Entradas (en esta carpeta; las genera preparar_datos.py, ver README.md):
+Entradas (en datos/generados/; las genera preparar_datos.py, ver README.md):
     poblacion_larga.csv   codigo,anio,poblacion      puntos de una serie larga
     natalidad.csv         codigo,anio,tasa_por_mil   nacimientos por mil habitantes (opcional)
     ajuste_america.csv    codigo,hasta,factor        factor de Denevan aplicado hasta ese año (opcional)
 
-Salidas: paises.csv (columna poblacion_historica_acumulada, en millones) y
+Salidas: paises.csv (columna poblacion_historica_acumulada, en millones) y datos/generados/
 poblacion_historica_detalle.csv (central, cada escenario y la banda).
 Si falta poblacion_larga.csv, no hace nada.
 """

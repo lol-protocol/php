@@ -1,10 +1,10 @@
 """La banda de incertidumbre de los nacidos: el mismo cálculo en otros escenarios."""
-from listado.poblacion.nacimientos import B_DESDE_1750, nacimientos
+from listado.poblacion.nacimientos import NATALIDAD_DESDE_1750, nacimientos
 
 
 def natalidad_fija_antes_de_1800(t):
     """Escenario bajo: 40 por mil también antes de 1800, en vez de las épocas del PRB."""
-    return B_DESDE_1750
+    return NATALIDAD_DESDE_1750
 
 
 # SUPUESTO PROPIO, no una fuente citable: natalidad antes de 1800 por región, por mil. Son órdenes de
@@ -16,7 +16,7 @@ NATALIDAD_REGIONAL = {"Europa": 0.035, "Asia": 0.040, "África": 0.048, "Améric
 
 def natalidad_regional_antes_de_1800(region):
     """La función de natalidad de época del escenario regional: la tasa de la región antes de 1800."""
-    return lambda t: NATALIDAD_REGIONAL[region] if t < 1800 else B_DESDE_1750
+    return lambda t: NATALIDAD_REGIONAL[region] if t < 1800 else NATALIDAD_DESDE_1750
 
 
 def sin_ajuste(puntos, ajuste):
@@ -29,7 +29,7 @@ def sin_ajuste(puntos, ajuste):
 
 # (columna de poblacion_historica_detalle.csv, cálculo). Cada cálculo recibe puntos, natalidad del
 # país, ajuste de América y región, y devuelve N.
-ESCENARIOS = [
+ESCENARIOS_BANDA = [
     ("natalidad_baja", lambda pts, nat, aj, reg: 0.9 * nacimientos(pts, nat)),
     ("natalidad_alta", lambda pts, nat, aj, reg: 1.1 * nacimientos(pts, nat)),
     ("fija_40_antes_1800", lambda pts, nat, aj, reg: nacimientos(pts, nat, natalidad_fija_antes_de_1800)),
