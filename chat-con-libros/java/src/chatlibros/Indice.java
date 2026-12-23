@@ -44,13 +44,18 @@ public final class Indice {
             }
         }
         for (Map.Entry<String, List<int[]>> e : posteo.entrySet()) {
-            idf.put(e.getKey(), Math.log((double) (n + 1) / (e.getValue().size() + 1)) + 1.0);
+            idf.put(e.getKey(), idf(n, e.getValue().size()));
         }
         normas = new double[n];
         for (int i = 0; i < n; i++) {
             normas[i] = norma(veces.get(i));
         }
         largoMedio = n > 0 ? (double) suma / n : 0.0;
+    }
+
+    /** Cuánto pesa una palabra que está en tantos pasajes de n: más cuanto más rara. */
+    private static double idf(int n, int enCuantos) {
+        return Math.log((double) (n + 1) / (enCuantos + 1)) + 1.0;
     }
 
     /** Pasajes más parecidos a la consulta, del más parecido al menos parecido. */
@@ -140,7 +145,7 @@ public final class Indice {
                 pasajes.add(par[0]);
             }
             if (!pasajes.isEmpty()) {
-                double valor = Math.log((double) (terminosDe.size() + 1) / (pasajes.size() + 1)) + 1.0;
+                double valor = idf(terminosDe.size(), pasajes.size());
                 donde.add(pasajes);
                 idfConsulta.add(valor);
                 total += valor;

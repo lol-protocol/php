@@ -74,7 +74,7 @@ final class Equivalencias
     private static function terminosDe(Idioma $idioma, string $palabra): array
     {
         $terminos = $idioma->terminos($palabra);
-        if ($idioma->escritura === 'cjk') {
+        if ($idioma->esCjk()) {
             $largos = array_values(array_filter($terminos, static fn (string $t): bool => mb_strlen($t) >= 2));
             return $largos !== [] ? $largos : $terminos;
         }

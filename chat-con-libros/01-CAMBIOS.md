@@ -102,3 +102,9 @@
 ## Una idea, un voto: elección del pasaje
 - ✅ `src/Busqueda/Indice.php`, `src/Busqueda/BuscadorDePasajes.php`, `src/Chat/Conversador.php` (`ideasParaBuscar`) y sus ports a Java · una palabra y sus sinónimos o traducciones cuentan como una sola idea, y pesa más que el pasaje las traiga todas (cobertura de 4 a 12, salvo en chino y japonés). Capítulo a la primera, con 2.400 preguntas generadas: 2.097 → 2.133.
 - ✅ `docs/medicion.md` («Una idea, un voto») · lo medido, y lo que se probó y no ayudó.
+
+## Menos repetición de reglas (sin cambiar resultados)
+- ✅ `src/Texto/Idioma.php` (`esCjk`, `espacio`) y `src/Libros/Libro.php` (`perfil`) · «¿es chino o japonés?», «¿espacio o nada?» y «el idioma de este libro» se preguntan en un solo sitio; en Java, `Idioma.esCjk` y `espacio`.
+- ✅ `src/Texto/DetectorDeIdioma.php` (`porEscritura`) y su port · los umbrales de kana, ideogramas y cirílico, que estaban dos veces.
+- ✅ `src/Chat/Conversador.php` (`traducciones`, `cita`) y su port · la traducción de la pregunta y la forma de citar; sin sinónimos se usa una lista vacía en vez de preguntar cada vez si la hay.
+- ✅ `src/Medicion/Aciertos.php` (`contieneAlguna`), `src/Manifiesto/ClasificadorDeArchivos.php` (`extensionDe`, `esCodigo`), `src/Libros/ZipDeEpub.php` (`sinAvisosDeXml`), `java/src/chatlibros/Indice.java` (`idf`) y `web/app.js` (`ponerTextos`, `mostrarMensaje`) · lo mismo, en su módulo.

@@ -16,7 +16,7 @@ final class Aciertos
     public static function plano(string $texto, Idioma $idioma): string
     {
         $plegado = Normalizador::texto($texto);
-        return $idioma->escritura === 'cjk'
+        return $idioma->esCjk()
             ? (string) preg_replace('/\s+/u', '', $plegado)
             : ' ' . trim((string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', $plegado)) . ' ';
     }
@@ -28,6 +28,22 @@ final class Aciertos
     }
 
     /**
+     * Si un texto, tal como está en el libro, trae alguna de las claves.
+     *
+     * @param list<string> $claves
+     */
+    public static function contieneAlguna(string $texto, array $claves, Idioma $idioma): bool
+    {
+        $plano = self::plano($texto, $idioma);
+        foreach ($claves as $clave) {
+            if (self::contiene($plano, $clave, $idioma)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * @param list<string> $claves
      * @return list<string> los capítulos del libro en que aparece alguna de las claves
      */
@@ -35,12 +51,8 @@ final class Aciertos
     {
         $capitulos = [];
         foreach ($libro->pasajes as $pasaje) {
-            $t = self::plano($pasaje['texto'], $idioma);
-            foreach ($claves as $clave) {
-                if (self::contiene($t, $clave, $idioma)) {
-                    $capitulos[$pasaje['capitulo']] = true;
-                    break;
-                }
+            if (self::contieneAlguna($pasaje['texto'], $claves, $idioma)) {
+                $capitulos[$pasaje['capitulo']] = true;
             }
         }
         // Un capítulo titulado «12» vuelve de la clave del arreglo como número, y no coincidiría con su título.

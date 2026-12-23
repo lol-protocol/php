@@ -39,8 +39,8 @@ public final class Conversador {
     /** @param ajustes cómo se busca; null = por párrafos o, si el libro es largo, por ventanas y en dos pasos */
     public Conversador(Libro libro, Sinonimos sinonimos, AjustesDeBusqueda ajustes) {
         this.libro = libro;
-        this.sinonimos = sinonimos;
         this.idioma = Idioma.cargar(libro.idioma());
+        this.sinonimos = sinonimos != null ? sinonimos : new Sinonimos(idioma);
         AjustesDeBusqueda a = ajustes != null ? ajustes : AjustesDeBusqueda.paraLibro(libro);
         List<Pasaje> unidades = a.ventana() > 0
                 ? Ventanas.partir(libro.pasajes(), a.ventana(), a.solape(), a.corto())
@@ -52,7 +52,7 @@ public final class Conversador {
         Indice indiceTexto = a.dosPasos() ? new Indice(preparado.texto()) : null;
         this.buscador = new BuscadorDePasajes(indice, indiceTexto, unidades, UMBRAL, PASAJES_PARA_CAPITULO,
             a.proximidad() ? BuscadorDePasajes.PESO_PROXIMIDAD : 0.0, a.bm25(),
-                idioma.escritura().equals("cjk") ? BuscadorDePasajes.PESO_COBERTURA_CJK : BuscadorDePasajes.PESO_COBERTURA);
+                idioma.esCjk() ? BuscadorDePasajes.PESO_COBERTURA_CJK : BuscadorDePasajes.PESO_COBERTURA);
     }
 
     public Libro libro() {
@@ -93,7 +93,7 @@ public final class Conversador {
         }
         List<List<String>> palabras = new ArrayList<>();
         for (String t : new java.util.LinkedHashSet<>(idioma.terminos(pregunta))) {
-            palabras.add(sinonimos != null ? sinonimos.expandir(List.of(t)) : List.of(t));
+            palabras.add(sinonimos.expandir(List.of(t)));
         }
         return indice.fraccionConocida(palabras) < MIN_CONOCIDOS;
     }
@@ -104,14 +104,14 @@ public final class Conversador {
      */
     public List<String> terminosParaBuscar(String pregunta) {
         List<String> terminos = new ArrayList<>(idioma.terminos(pregunta));
-        for (Idioma de : DetectorDeIdioma.candidatas(pregunta, idioma)) {
-            for (String t : Equivalencias.estandar().traducir(de.terminos(pregunta), de.codigo(), idioma.codigo())) {
+        for (List<String> traducida : traducciones(pregunta)) {
+            for (String t : traducida) {
                 if (!terminos.contains(t)) {
                     terminos.add(t);
                 }
             }
         }
-        return sinonimos != null ? sinonimos.expandir(terminos) : terminos;
+        return sinonimos.expandir(terminos);
     }
 
     /** Los mismos términos agrupados por idea: cada palabra con sus sinónimos y traducciones (ver Conversador.php). */
@@ -120,21 +120,18 @@ public final class Conversador {
         for (String t : idioma.terminos(pregunta)) {
             ideas.add(List.of(t));
         }
-        for (Idioma de : DetectorDeIdioma.candidatas(pregunta, idioma)) {
-            for (String t : de.terminos(pregunta)) {
-                List<String> traducida = Equivalencias.estandar().traducir(List.of(t), de.codigo(), idioma.codigo());
-                if (idioma.escritura().equals("cjk")) {
-                    traducida.forEach(x -> ideas.add(List.of(x)));
-                } else {
-                    ideas.add(traducida);
-                }
+        for (List<String> traducida : traducciones(pregunta)) {
+            if (idioma.esCjk()) {
+                traducida.forEach(x -> ideas.add(List.of(x)));
+            } else {
+                ideas.add(traducida);
             }
         }
         java.util.Set<String> vistos = new java.util.HashSet<>();
         List<List<String>> salida = new ArrayList<>();
         for (List<String> idea : ideas) {
             List<String> nuevos = new ArrayList<>();
-            for (String t : sinonimos != null ? sinonimos.expandir(idea) : idea) {
+            for (String t : sinonimos.expandir(idea)) {
                 if (vistos.add(t)) {
                     nuevos.add(t);
                 }
@@ -144,6 +141,17 @@ public final class Conversador {
             }
         }
         return salida;
+    }
+
+    /** Si la pregunta puede estar en otro idioma, lo que el diccionario de equivalencias da para cada una de sus palabras. */
+    private List<List<String>> traducciones(String pregunta) {
+        List<List<String>> traducciones = new ArrayList<>();
+        for (Idioma de : DetectorDeIdioma.candidatas(pregunta, idioma)) {
+            for (String t : de.terminos(pregunta)) {
+                traducciones.add(Equivalencias.estandar().traducir(List.of(t), de.codigo(), idioma.codigo()));
+            }
+        }
+        return traducciones;
     }
 
     /** Cuántos términos de búsqueda tiene una pregunta. */
