@@ -4,12 +4,12 @@
   --color-primary-dark: #0052a3;
   --color-on-primary: #ffffff;
   --color-secondary: #6c757d;
-  --color-success: #28a745;
+  --color-success: #28a745; /* @deprecated since 2026-12-23: unused, no rule reads it. */
   --color-info: #117a8b;
   --color-warning: #ffc107;
-  --color-danger: #dc3545;
+  --color-danger: #dc3545; /* @deprecated since 2026-12-23: unused, no rule reads it. */
   --color-light: #f8f9fa;
-  --color-dark: #212529;
+  --color-dark: #212529; /* @deprecated since 2026-12-23: unused, no rule reads it. */
   --color-border: #dee2e6;
   --color-text: #212529;
   --color-text-muted: #5a6268;
@@ -31,10 +31,10 @@
 
   --border-radius: 0.375rem;
   --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-  --box-shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.16);
+  --box-shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.16); /* @deprecated since 2026-12-23: unused, no rule reads it. */
 
   --transition-fast: 150ms ease-in-out;
-  --transition-base: 250ms ease-in-out;
+  --transition-base: 250ms ease-in-out; /* @deprecated since 2026-12-23: unused, no rule reads it. */
 }
 
 /* Dark Mode */
@@ -47,7 +47,7 @@
     --color-text: #e9ecef;
     --color-text-muted: #adb5bd;
     --color-light: #2d3436;
-    --color-dark: #f1f3f5;
+    --color-dark: #f1f3f5; /* @deprecated since 2026-12-23: unused, no rule reads it. */
     --color-border: #495057;
   }
 }
@@ -303,7 +303,8 @@ label {
   margin-bottom: var(--spacing-sm);
 }
 
-/* Utilities */
+/* Utilities
+   @deprecated since 2026-12-23: all five unused, and the page hides with the `hidden` attribute. Kept as a reference. */
 .hidden {
   display: none !important;
 }
