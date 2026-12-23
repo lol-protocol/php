@@ -14,9 +14,7 @@
 
   /** El año de «estilo antiguo» solo existe desde el año 1 d. C.; el mes y el día, como en validarFecha (que no mira si existe). */
   function comprobarFechaDeEstiloAntiguo(anio, mes, dia) {
-    V.comprobarEntero(anio, 'anio');
-    V.comprobarEntero(mes, 'mes');
-    V.comprobarEntero(dia, 'dia');
+    V.comprobarFechaEntera(anio, mes, dia);
     if (anio < 1) throw new RangeError('el año de estilo antiguo solo existe desde el año 1 d. C., no ' + anio);
     V.comprobarMes(mes);
     V.comprobarDiaDelMes(dia);
