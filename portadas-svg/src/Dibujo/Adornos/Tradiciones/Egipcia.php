@@ -14,21 +14,15 @@ final class Egipcia extends Adorno
     {
         $h = $zona->alto;
         $abajo = $zona->y + $h;
-        $fin = $zona->x + $zona->ancho;
         $base = self::horizontal($zona, $abajo, $color, $grosor);
 
-        return $base . self::repetir($zona, $h * 2.2, function (float $x, float $ancho) use ($h, $abajo, $fin, $color, $grosor): string {
+        return $base . self::repetir($zona, $h * 2.2, static function (float $x, float $ancho) use ($h, $abajo, $color, $grosor): string {
             $cx = $x + $ancho / 2;
             // Tres pétalos de loto: el del centro derecho y los dos de los lados abiertos.
-            $svg = self::linea(self::hoja($cx, $abajo - $h * 0.5, $h * 0.9, $h * 0.32, 90), $color, $grosor, true)
+            return self::linea(self::hoja($cx, $abajo - $h * 0.5, $h * 0.9, $h * 0.32, 90), $color, $grosor, true)
                 . self::linea(self::hoja($cx - $h * 0.3, $abajo - $h * 0.42, $h * 0.76, $h * 0.28, 90 - 25), $color, $grosor, true)
                 . self::linea(self::hoja($cx + $h * 0.3, $abajo - $h * 0.42, $h * 0.76, $h * 0.28, 90 + 25), $color, $grosor, true);
-            if ($x + $ancho < $fin - 1e-6) {
-                $svg .= self::circulo($x + $ancho, $abajo - $h * 0.5, $h * 0.07, $color, $grosor, true);
-            }
-
-            return $svg;
-        });
+        }, static fn (float $x): string => self::circulo($x, $abajo - $h * 0.5, $h * 0.07, $color, $grosor, true));
     }
 
     public function emblema(float $cx, float $cy, float $radio, string $color, ?float $trazo = null): string

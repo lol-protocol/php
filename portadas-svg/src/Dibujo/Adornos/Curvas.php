@@ -5,12 +5,41 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Adornos;
 
 /**
- * Los puntos de las curvas de los adornos: arcos, elipses y espirales, aproximados con segmentos.
+ * Los puntos de las curvas de los adornos: arcos, elipses, espirales y ondas, aproximados con segmentos.
  *
  * Es parte de `Trazos` (se usa desde ella) y usa su constante `SEGMENTOS`.
  */
 trait Curvas
 {
+    /**
+     * El punto que está a `$radio` de (cx, cy) en la dirección `$grados` (0° a la derecha, y crecen hacia abajo).
+     *
+     * @return array{float, float}
+     */
+    protected static function puntoEn(float $cx, float $cy, float $radio, float $grados): array
+    {
+        $angulo = deg2rad($grados);
+
+        return [$cx + $radio * cos($angulo), $cy + $radio * sin($angulo)];
+    }
+
+    /**
+     * Onda que va de `$x` a `$x + $ancho` a la altura `$cy`, con `$ciclos` vueltas completas. Empieza bajando; con la
+     * amplitud negativa, empieza subiendo.
+     *
+     * @return list<array{float, float}>
+     */
+    protected static function onda(float $x, float $ancho, float $cy, float $amplitud, float $ciclos = 1.0): array
+    {
+        $puntos = [];
+        for ($i = 0; $i <= self::SEGMENTOS; $i++) {
+            $t = $i / self::SEGMENTOS;
+            $puntos[] = [$x + $ancho * $t, $cy + $amplitud * sin(2 * M_PI * $ciclos * $t)];
+        }
+
+        return $puntos;
+    }
+
     /**
      * Puntos de un arco de circunferencia, desde `$desde` hasta `$hasta` grados (0° a la derecha, y los
      * grados crecen hacia abajo, como el eje y del SVG).
@@ -21,8 +50,7 @@ trait Curvas
     {
         $puntos = [];
         for ($i = 0; $i <= self::SEGMENTOS; $i++) {
-            $angulo = deg2rad($desde + ($hasta - $desde) * $i / self::SEGMENTOS);
-            $puntos[] = [$cx + $radio * cos($angulo), $cy + $radio * sin($angulo)];
+            $puntos[] = self::puntoEn($cx, $cy, $radio, $desde + ($hasta - $desde) * $i / self::SEGMENTOS);
         }
 
         return $puntos;
