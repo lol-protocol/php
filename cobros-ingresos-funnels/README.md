@@ -717,7 +717,8 @@ src/
                       ListadoDeNotas (el listado de notas de crédito por estado y su CSV, de la misma consulta),
                       ListadoDePagos (el listado de pagos por período y cliente y su CSV, de la misma consulta),
                       SelectoresDeCliente (los clientes e idiomas de los desplegables de alta, que ClienteRepository expone),
-                      CobranzaRepository (esa cartera por cliente),
+                      CobranzaRepository (esa cartera por cliente, con los totales y los alcances y órdenes que se piden),
+                      ListadoDeCobranza (el listado de esa cartera por cliente y su CSV, de la misma consulta),
                       FlujoDeCajaRepository (esa cartera por mes de vencimiento; el atraso
                       habitual de cada cliente sale de AtrasoHabitual y las cubetas las completa
                       ArmadoDeCubetas),
@@ -779,6 +780,8 @@ src/
                         como la anulación)
   Nucleo/Database.php         conexión PDO a PostgreSQL (config por env vars, misma zona
                         horaria para PHP y Postgres) y transaccion(), anidable
+  Nucleo/Transaccion.php      correr una operación en una transacción o, si ya hay una abierta, en un
+                        SAVEPOINT: lo que transaccion() de Database hace por dentro
   Nucleo/Config.php           variables de entorno: obligatorias fuera de desarrollo,
                         zona horaria IANA validada, testeado
   Nucleo/ArchivoDeEntorno.php   el .env del servidor: solo las variables de una lista cerrada

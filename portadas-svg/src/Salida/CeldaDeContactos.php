@@ -7,6 +7,7 @@ namespace PortadasSvg\Salida;
 use PortadasSvg\Dibujo\Disposicion;
 use PortadasSvg\Dibujo\Svg;
 use PortadasSvg\Libro\Libro;
+use PortadasSvg\Texto\Letras;
 
 /** Una celda de la hoja de contactos: la portada de un libro con su título y su autor debajo. */
 final class CeldaDeContactos
@@ -49,7 +50,7 @@ final class CeldaDeContactos
 
     private static function texto(string $texto, float $x, float $y, float $tamano, string $color, string $peso): string
     {
-        $corto = mb_strlen($texto) > self::TITULO_MAXIMO ? rtrim(mb_substr($texto, 0, self::TITULO_MAXIMO - 1)) . '…' : $texto;
+        $corto = Letras::acortar($texto, self::TITULO_MAXIMO);
 
         return Svg::elemento('text', ['x' => $x, 'y' => $y, 'font-family' => 'sans-serif', 'font-size' => $tamano, 'font-weight' => $peso, 'fill' => $color], Svg::e($corto));
     }

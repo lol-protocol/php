@@ -36,46 +36,67 @@ final class Compatibilidad
         $i = (int) array_search($idA, $delTipo, true);
         $j = (int) array_search($idB, $delTipo, true);
         $distancia = min(Calendario::modulo($i - $j, 12), Calendario::modulo($j - $i, 12));
-        $relaciones = [];
-        if ($distancia === 0) {
-            $relaciones[] = 'mismo_signo';
-        }
+        $relaciones = $distancia === 0 ? ['mismo_signo'] : [];
         if ($a['tipo'] === 'occidental') {
-            if ($a['elemento'] === $b['elemento']) {
-                $relaciones[] = 'mismo_elemento';
-            }
-            if (self::sonComplementarios($a['elemento'], $b['elemento'])) {
-                $relaciones[] = 'elementos_complementarios';
-            }
-            if ($distancia === 6) {
-                $relaciones[] = 'opuestos';
-            }
-            if ($distancia === 3) {
-                $relaciones[] = 'cuadratura';
-            }
-            $afinidad = match (true) {
-                in_array('opuestos', $relaciones, true) => 'media',
-                in_array('cuadratura', $relaciones, true) => 'baja',
-                (bool) array_intersect(['mismo_elemento', 'elementos_complementarios'], $relaciones) => 'alta',
-                default => 'neutra',
-            };
+            [$relaciones, $afinidad] = self::occidental($relaciones, $a['elemento'], $b['elemento'], $distancia);
         } else {
-            if ($i % 4 === $j % 4) {
-                $relaciones[] = 'trino';
-            }
-            if (($i + $j) % 12 === 1) {
-                $relaciones[] = 'amigos_secretos';
-            }
-            if ($distancia === 6) {
-                $relaciones[] = 'choque';
-            }
-            $afinidad = match (true) {
-                in_array('choque', $relaciones, true) => 'baja',
-                (bool) array_intersect(['trino', 'amigos_secretos'], $relaciones) => 'alta',
-                default => 'neutra',
-            };
+            [$relaciones, $afinidad] = self::chino($relaciones, $i, $j, $distancia);
         }
         return ['relaciones' => $relaciones, 'afinidad' => $afinidad];
+    }
+
+    /**
+     * Las relaciones del zodiaco occidental: elementos y aspectos (oposición a 6 signos, cuadratura a 3).
+     *
+     * @param list<string> $relaciones las que ya hay
+     * @return array{list<string>, string} las relaciones y la afinidad
+     */
+    private static function occidental(array $relaciones, string $elementoA, string $elementoB, int $distancia): array
+    {
+        if ($elementoA === $elementoB) {
+            $relaciones[] = 'mismo_elemento';
+        }
+        if (self::sonComplementarios($elementoA, $elementoB)) {
+            $relaciones[] = 'elementos_complementarios';
+        }
+        if ($distancia === 6) {
+            $relaciones[] = 'opuestos';
+        }
+        if ($distancia === 3) {
+            $relaciones[] = 'cuadratura';
+        }
+        $afinidad = match (true) {
+            in_array('opuestos', $relaciones, true) => 'media',
+            in_array('cuadratura', $relaciones, true) => 'baja',
+            (bool) array_intersect(['mismo_elemento', 'elementos_complementarios'], $relaciones) => 'alta',
+            default => 'neutra',
+        };
+        return [$relaciones, $afinidad];
+    }
+
+    /**
+     * Las relaciones del zodiaco chino: trinos, amigos secretos y choque, según la posición $i y $j en el ciclo.
+     *
+     * @param list<string> $relaciones las que ya hay
+     * @return array{list<string>, string} las relaciones y la afinidad
+     */
+    private static function chino(array $relaciones, int $i, int $j, int $distancia): array
+    {
+        if ($i % 4 === $j % 4) {
+            $relaciones[] = 'trino';
+        }
+        if (($i + $j) % 12 === 1) {
+            $relaciones[] = 'amigos_secretos';
+        }
+        if ($distancia === 6) {
+            $relaciones[] = 'choque';
+        }
+        $afinidad = match (true) {
+            in_array('choque', $relaciones, true) => 'baja',
+            (bool) array_intersect(['trino', 'amigos_secretos'], $relaciones) => 'alta',
+            default => 'neutra',
+        };
+        return [$relaciones, $afinidad];
     }
 
     /** Fuego con aire y tierra con agua: dos elementos distintos de un mismo par. */
