@@ -73,13 +73,13 @@ corriendo contra el script de su propio proyecto.
   Lo que cambia entre los dos (el campo de la URL, la clave del bundle, la palabra «country»/«jurisdiction», un
   código de ejemplo, los presupuestos de tamaño) está en el perfil `tests/helpers/profile.js` de cada módulo (`P`).
   Las que dependen de datos propios (reglas de sus campos, tarjetas) se quedan en cada módulo.
-  Los helpers que no dependen del módulo (`tests/helpers/php-server.js`, `names/`, `sandbox.js`) y los entornos que cada módulo crea con lo suyo (`cache-texts-env.js`, `api-env.js`, `i18n-env.js`) están en `leyes-comunes/tests/helpers/`.
+  Los helpers que no dependen del módulo (`tests/helpers/php-server.js`, `names/`, `sandbox.js`) y los entornos que cada módulo crea con lo suyo (`cache-texts-env.js`, `api-env.js`, `i18n-env.js`, `data-env.js`, `apply-research-env.js`, `browser.js`) están en `leyes-comunes/tests/helpers/`.
   Los scripts terminan con `runMain(import.meta.url, main)` (`js/run-main.js`).
 
 No se pueden compartir, pero sí vigilar: `comprobar-copias.js` falla en CI si una de esas copias (`app/lib/chart.js`,
 `filters.js`, `util.js`, `view.js`, las hojas `app/styles/base.css`, `comparison.css` y `search.css`,
 `api/routes.php` (el despacho de acciones de la API; los nombres salen de `BUNDLE_KEY` y `UNIT` de cada `api.php`),
-`tests/fixtures/law-page.html`, `tests/fixtures/router.php`, `tests/fixtures/links-router.php`, `tests/e2e/browser.js`, `tests/e2e/page-helpers.js`, los envoltorios de pruebas que son idénticos y `scripts/verify.js`) deja de ser igual en los dos módulos.
+`tests/e2e/browser.js`, los envoltorios de pruebas que son idénticos y `scripts/verify.js`) deja de ser igual en los dos módulos.
 
 ## Sitios que rechazan a los runners
 
@@ -111,7 +111,7 @@ Los archivos de código se mantienen en unas 100 líneas o menos. La carpeta se 
 - `php/`: los núcleos de PHP (`cache-texts/`, `html-to-text/`, `database-check/` e `importer/`, esta última con
   traits). Mismo patrón: `php/<nombre>.php` reúne lo de `php/<nombre>/`.
 - `data/`: datos estáticos (`hosts-that-refuse-runners.txt`).
-- `tests/`: las pruebas compartidas y sus ayudas (`tests/helpers/`).
+- `tests/`: las pruebas compartidas, sus ayudas (`tests/helpers/`) y las páginas de mentira que usan (`tests/fixtures/`).
 - En la raíz quedan `comprobar-copias.js` (y su prueba), `cli-args.test.js`, `csv-php.test.js`, `check-memberships.test.js`, `unconfirmed.test.js` y `robots-parse.test.js`, para que el glob
   `leyes-comunes/*.test.js` de la CI los encuentre.
 
