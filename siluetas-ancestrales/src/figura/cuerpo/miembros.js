@@ -2,11 +2,8 @@
 import { espejo, suavizar, tubo } from '../../nucleo/trazos.js';
 import { girarVector, lerp, limitar, radianes } from '../../nucleo/numeros.js';
 
-/**
- * Mitad derecha del contorno del torso (de la base del cuello a la entrepierna), desplazada `d` hacia afuera.
- * @deprecated `desde` y `hasta` (desde 2026-11, PR de limpieza) no se usan: ninguna llamada los pasa y la función siempre devuelve el torso completo. Se conservan como referencia.
- */
-export function perfilTorso(M, d = 0, { desde = 'cuello', hasta = 'entrepierna' } = {}) {
+/** Mitad derecha del contorno del torso (de la base del cuello a la entrepierna), desplazada `d` hacia afuera. */
+export function perfilTorso(M, d = 0) {
   const { y, w, H } = M;
   const f = M.sexo === 'f' && M.u > 0.6 ? 1 : 0;
   const pts = [

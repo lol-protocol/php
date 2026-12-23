@@ -1,7 +1,7 @@
 'use strict';
 
 // El visor en Chromium (Playwright): que cargue sin errores ni avisos, que dibuje cada uno de los astros, que los gestos,
-// el teclado y el giro funcionen, que se recupere de una pérdida del contexto WebGL y que axe-core no encuentre
+// el teclado y el giro funcionen, que se recupere de una pérdida del contexto WebGL, que los enlaces abran el astro que nombran y que axe-core no encuentre
 // violaciones (claro y oscuro). Usa WebGL por software y no compara píxeles exactos: mide que el lienzo tenga un astro y que
 // cada acción cambie la imagen. Cada escenario está en escenarios/; este archivo los corre en orden, sobre la misma página.
 //
@@ -23,6 +23,7 @@ try {
 const ayudas = require('./ayudas.js');
 const cargaYRecorrido = require('./escenarios/carga-y-recorrido.js');
 const gestosYTeclado = require('./escenarios/gestos-y-teclado.js');
+const enlaces = require('./escenarios/enlaces.js');
 const contextoPerdido = require('./escenarios/contexto-perdido.js');
 const accesibilidad = require('./escenarios/accesibilidad.js');
 
@@ -40,6 +41,7 @@ async function principal() {
   await cargaYRecorrido(c);
   await gestosYTeclado(c);
   await contextoPerdido(c);
+  await enlaces({ ...c, contexto });
   await contexto.close();
 
   await accesibilidad({ ...ayudas, navegador, ARGUMENTOS_CONTEXTO, axe });

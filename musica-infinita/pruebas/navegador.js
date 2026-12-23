@@ -107,7 +107,11 @@ async function principal() {
   paso('el color y los ajustes siguen al estilo de la música');
   await pagina.evaluate(function () { window.MusicaInfinita.estado.vis.fijo = false; });
 
-  // el panel de ajustes de la MilkDrop: elegir, editar, guardar, exportar, importar y borrar
+  // el panel de ajustes de la MilkDrop: elegir, editar, guardar, exportar, importar y borrar.
+  // Con los ajustes sueltos, al empezar una sección el visualizador cambia solo de ajuste: si eso
+  // pasa entre elegir uno y pulsar «borrar», se borraría (o no) otro. Fijos, la prueba no depende
+  // de cuándo cae la siguiente sección (en una CI lenta fallaba a veces).
+  await pagina.evaluate(function () { window.MusicaInfinita.estado.vis.fijo = true; });
   await pagina.mouse.move(300, 300);
   await pagina.evaluate(function () { document.getElementById('ajustes').hidden = false; });
   assert.ok(await pagina.locator('#panel-visual').isVisible(), 'el panel de la MilkDrop no aparece');
@@ -166,6 +170,7 @@ async function principal() {
   await pagina.click('#preset-borrar');
   assert.ok(await pagina.evaluate(function () { return window.MusicaInfinita.estado.vis.listaPresets().some(function (p) { return p.nombre === 'Túnel'; }); }));
   paso('el panel de ajustes: elige, edita, guarda, exporta, importa (con recorte y descartes) y borra');
+  await pagina.evaluate(function () { window.MusicaInfinita.estado.vis.fijo = false; });
 
   // cargar un MIDI y la SoundFont mínima como si se arrastraran
   const midi = M.escribir({
@@ -595,7 +600,7 @@ async function principal() {
   assert.ok(trasRecargar.valorSelect !== '');
   // volver a «automática»
   await pagina.mouse.move(320, 300);
-  await pagina.locator('#lista li', { hasText: 'dos-pistas' }).locator('select.pista').selectOption({ index: 0 });
+  await filaDos.locator('select.pista').selectOption({ index: 0 });
   await pagina.waitForTimeout(300);
   assert.equal(await pagina.evaluate(function () { return window.MusicaInfinita.estado.canciones.find(function (x) { return x.nombre === 'dos-pistas'; }).analisis.melodia.length; }), 64);
   assert.deepEqual(await pagina.evaluate(function () { return JSON.parse(localStorage.getItem('musica-infinita:pistas')); }), {});
@@ -606,7 +611,7 @@ async function principal() {
   await pagina.evaluate(function () { document.getElementById('ajustes').hidden = false; for (const d of document.querySelectorAll('details')) d.open = true; });
   const claveCello = await pagina.evaluate(function () { return window.MusicaInfinita.estado.canciones.find(function (x) { return x.nombre === 'dos-pistas'; }).candidatas.find(function (x) { return x.nombre === 'Cello'; }).clave; });
   await pagina.mouse.move(330, 300);
-  await pagina.locator('#lista li', { hasText: 'dos-pistas' }).locator('select.pista').selectOption(claveCello);
+  await filaDos.locator('select.pista').selectOption(claveCello);
   await pagina.waitForTimeout(300);
   await pagina.evaluate(function () { window.MusicaInfinita.estado.panelFijo = true; });
   await pagina.mouse.move(340, 300);
@@ -619,7 +624,7 @@ async function principal() {
   });
   assert.equal(favCello.pista, claveCello, 'el favorito no guardó la pista elegida');
   // otro favorito de la misma música pero con la melodía automática
-  await pagina.locator('#lista li', { hasText: 'dos-pistas' }).locator('select.pista').selectOption({ index: 0 });
+  await filaDos.locator('select.pista').selectOption({ index: 0 });
   await pagina.waitForTimeout(300);
   await pagina.mouse.move(350, 300);
   await pagina.click('#fav-guardar');

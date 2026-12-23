@@ -35,19 +35,19 @@ trait Validacion
         // no existe), y la que se queda la perdería o la heredaría sin que nadie lo haya decidido. Se
         // resuelve primero, en la exclusión. Una rechazada o una revocada ya no aplica a nadie: se conserva
         // y pasa a la que se queda (ver fusionar()).
-        $exclusiones = $this->db->fetchValue(
-            "SELECT COUNT(*) FROM exclusion WHERE persona_id IN (?, ?) AND estado IN ('pendiente', 'activa')",
+        $exclusiones = $this->contar(
+            "FROM exclusion WHERE persona_id IN (?, ?) AND estado IN ('pendiente', 'activa')",
             [$duplicado, $vigente]
         );
-        if ((int)$exclusiones > 0) {
+        if ($exclusiones > 0) {
             throw new \DomainException('Una de las dos tiene una exclusión pendiente o activa: resuélvela antes de fusionar.');
         }
 
-        $vinculadas = $this->db->fetchValue(
-            'SELECT COUNT(*) FROM vinculos WHERE (persona_a = ? AND persona_b = ?) OR (persona_a = ? AND persona_b = ?)',
+        $vinculadas = $this->contar(
+            'FROM vinculos WHERE (persona_a = ? AND persona_b = ?) OR (persona_a = ? AND persona_b = ?)',
             [$duplicado, $vigente, $vigente, $duplicado]
         );
-        if ((int)$vinculadas > 0) {
+        if ($vinculadas > 0) {
             throw new \DomainException('Tienen un vínculo entre sí: no pueden ser la misma persona.');
         }
     }

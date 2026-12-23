@@ -66,8 +66,8 @@ abstract class Analizador
     /** Si la dirección es de una publicación: su texto no es la biografía de nadie, así que no se guarda. */
     private function esPublicacion(?string $url): bool
     {
-        $ruta = $url === null ? null : parse_url($url, PHP_URL_PATH);
-        if (!is_string($ruta)) {
+        $ruta = self::rutaDe($url);
+        if ($ruta === null) {
             return false;
         }
         if (in_array(self::host($url), $this->dominiosDePublicacion(), true) && trim($ruta, '/') !== '') {
@@ -321,11 +321,18 @@ abstract class Analizador
         ];
     }
 
+    /** La parte de ruta de una dirección, o null si no hay dirección o no tiene ruta. */
+    private static function rutaDe(?string $url): ?string
+    {
+        $ruta = $url === null ? null : parse_url($url, PHP_URL_PATH);
+        return is_string($ruta) ? $ruta : null;
+    }
+
     /** Primer segmento de la ruta de una dirección: `/ana.ejemplo/about` da `ana.ejemplo`. */
     protected static function primerSegmento(?string $url): ?string
     {
-        $ruta = $url === null ? null : parse_url($url, PHP_URL_PATH);
-        if (!is_string($ruta)) {
+        $ruta = self::rutaDe($url);
+        if ($ruta === null) {
             return null;
         }
         $segmento = explode('/', trim($ruta, '/'))[0];

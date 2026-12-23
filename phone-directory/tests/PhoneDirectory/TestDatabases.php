@@ -2,6 +2,10 @@
 
 namespace Tests\PhoneDirectory;
 
+use PhoneDirectory\Database\JuridicalEntityPDODatabase;
+use PhoneDirectory\Database\PhoneDirectoryPDODatabase;
+use PhoneDirectory\Privacy;
+
 /** The databases several tests start from: one with no tables, on any engine, and one of the first version of the module. */
 trait TestDatabases
 {
@@ -13,6 +17,26 @@ trait TestDatabases
         $pdo->exec('DROP TABLE IF EXISTS juridical_entities');
 
         return $pdo;
+    }
+
+    /** An owner's database of people, emptied and with its table created. */
+    protected static function freshPeopleDatabase(string $dsn, ?string $user, ?string $password): PhoneDirectoryPDODatabase
+    {
+        self::emptyDatabase($dsn, $user, $password);
+        $database = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
+        $database->createTable();
+
+        return $database;
+    }
+
+    /** A database of businesses (as a visitor reads it), emptied and with its table created. */
+    protected static function freshBusinessDatabase(string $dsn, ?string $user, ?string $password): JuridicalEntityPDODatabase
+    {
+        self::emptyDatabase($dsn, $user, $password);
+        $database = new JuridicalEntityPDODatabase($dsn, $user, $password);
+        $database->createTable();
+
+        return $database;
     }
 
     /** Creates in the SQLite $file the table of people as the first version made it, with one person in it. */

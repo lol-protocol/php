@@ -13,6 +13,12 @@ function htmlConSaltos(string $texto): string
     return nl2br(escaparHtml($texto), false);
 }
 
+/** Un valor cualquiera de un JSON para citarlo en un mensaje de error: los textos tal cual, lo demás como JSON. */
+function valorEnMensaje(mixed $valor): string
+{
+    return is_string($valor) ? $valor : (json_encode($valor, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: gettype($valor));
+}
+
 function esTextoNoVacio(mixed $valor): bool
 {
     return is_string($valor) && trim($valor) !== '';

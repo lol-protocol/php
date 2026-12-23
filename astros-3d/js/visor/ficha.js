@@ -28,6 +28,15 @@
     ficha.appendChild(h);
     ficha.appendChild(p);
     ficha.appendChild(dl);
+    const enlace = raiz.AstrosVisor.enlaces.enlaceAEfemerides(a);
+    if (enlace) {
+      const parrafo = document.createElement('p');
+      const vinculo = document.createElement('a');
+      vinculo.href = enlace.href;
+      vinculo.textContent = enlace.texto;
+      parrafo.appendChild(vinculo);
+      ficha.appendChild(parrafo);
+    }
   }
 
   // Un botón por astro, en tres grupos. `alElegir(id)` se llama al pulsar uno.

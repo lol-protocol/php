@@ -36,7 +36,7 @@ datos/catalogo/prendas/pueblos.js	Prendas de los pueblos agregados por cobertura
 datos/catalogo/prendas/siglo20.js	Prendas de 1850 a 1980 (ropa de trabajo, de ciudad y de fiesta, uniformes) y prendas de Latinoamérica,	87	75	JavaScript	Node >=22	75	sí	no		no	💬
 datos/ejemplos.json		845	845	JSON			no	no		n/a	📄
 datos/paises-regiones.json	Mapa aproximado país → regiones y etnias del catálogo, para el informe de cobertura	213	213	JSON			no	no		n/a	📄
-dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7244	5854	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+dist/siluetas-ancestrales.js	Paquete único para el navegador (window.SiluetasAncestrales), generado por bin/construir.js desde src/	7229	5847	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 docs/agregar-datos.md	Cómo agregar atuendos, etnias y prendas al catálogo	98	76	Markdown			no	no		n/a	📄
 docs/vista-lateral.md	Plan (sin implementar) para dibujar la vista lateral	66	48	Markdown			no	no		n/a	📄
 ejemplos/abuelo-gaucho.svg	Gaucho. Hombre de 74 años; Gaucho (Río de la Plata, 1750 a 1950).	1	1	SVG			no	no		n/a	📄
@@ -167,7 +167,7 @@ src/figura/cuerpo/cuerpo.js	Cuerpo de frente: proporciones según edad, sexo y c
 src/figura/cuerpo/gestos-brazo.js	Gestos del brazo: cada función arma la línea central, los anchos y el gesto de la mano de un brazo. Las coordenadas son	131	104	JavaScript	Node >=22	55	sí	no		no	💬📏
 src/figura/cuerpo/manos.js	Manos y antebrazo.	78	65	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/figura/cuerpo/medidas-base.js	Constantes y tablas del cuerpo: el lienzo, la altura por edad, las proporciones y los rangos que se aceptan.	52	34	JavaScript	Node >=22	75	sí	no		no	💬
-src/figura/cuerpo/miembros.js	Torso, brazos, piernas, pie, cuello y deformación.	143	106	JavaScript	Node >=22	55	sí	no		no	💬📏
+src/figura/cuerpo/miembros.js	Torso, brazos, piernas, pie, cuello y deformación.	140	106	JavaScript	Node >=22	55	sí	no		no	💬📏
 src/figura/cuerpo/piernas.js	Piernas del cuerpo: la que no carga el peso se abre un poco más y gira más el pie; `abre` ensancha la postura.	24	20	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/figura/cuerpo/pose.js	Poses del cuerpo: la rígida, la casual (distinta con cada semilla), las infantiles y de mayores, y su normalización.	97	68	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/figura/espalda.js	Vista de espalda. La silueta de un cuerpo visto por detrás es la del frente reflejada, así que la figura se dibuja igual y se	30	18	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -188,7 +188,7 @@ src/hoja/hoja.js	Hoja de contacto: varias siluetas en una rejilla dentro de un s
 src/hoja/rejilla.js	Dibujo de la hoja de contacto: una figura por celda, en filas de izquierda a derecha, con su rótulo al pie.	46	34	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/index.d.ts	"Tipos del paquete (a mano: el código es JavaScript puro y no se compila). Los exporta `package.json` con ""types""."	198	172	TypeScript	Node >=22	80	sí	no		sí	💬🧪📏
 src/index.js	Punto de entrada de la biblioteca: reexporta el generador, el árbol de ascendencia y el resto de la API	3	3	JavaScript	Node >=22	90	no	no		sí	🧪📏
-src/nucleo/azar.js	Azar con semilla: misma semilla, mismos resultados (nada de Math.random).	55	44	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/nucleo/azar.js	Azar con semilla: misma semilla, mismos resultados (nada de Math.random).	46	39	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/nucleo/color.js	Color: conversiones hex, RGB y HSL, mezclas, luminancia y variaciones.	53	48	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/nucleo/edades.js	Etapas de la vida: los límites de edad que comparten el catálogo, las poses y los rótulos.	6	2	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/nucleo/numeros.js	Números: límites, interpolación y redondeo seguro de coordenadas.	22	10	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
@@ -210,12 +210,12 @@ src/ropa/plantillas/faja.js	Plantilla `faja`: fajas y cinturones (`y` dice a qu�
 src/ropa/plantillas/falda.js	Plantilla `falda`: faldas de toda forma (`forma`: campana, sirena, globo, lápiz…). Lee `largo`, `cintura`,	36	33	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/formas.js	Formas básicas que comparten las plantillas: relleno, partes y líneas del dibujo, sombras y pliegues.	54	38	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/index.js	Plantillas de prendas. Cada una recibe las medidas del cuerpo (M), sus parámetros (p), los colores ya	32	23	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
-src/ropa/plantillas/mangas.js	Mangas: dónde terminan, cómo se ensanchan según el tipo y las piezas que se dibujan.	62	55	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/ropa/plantillas/mangas.js	Mangas: dónde terminan, cómo se ensanchan según el tipo y las piezas que se dibujan.	60	54	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/medidas.js	Medidas del cuerpo vestido: a qué altura llega cada largo y qué ancho tiene un perfil a cierta altura.	33	28	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/ropa/plantillas/mono.js	Plantilla `mono`: monos y ropa de trabajo de una pieza. Dibuja un torso con `tunica` y un pantalón con `pantalon`	11	7	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 src/ropa/plantillas/pantalon.js	Plantilla `pantalon`: pantalones, calzones y bermudas. Lee `largo`, `ancho`, `holgura`, `cintura`, `bolsillos` y	78	71	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/poncho.js	Plantilla `poncho`: ponchos y mantas de una pieza sobre los hombros; lee `largo`, `ancho`, `punta`, `listas` y	35	31	JavaScript	Node >=22	75	sí	no		no	💬
 src/ropa/plantillas/taparrabo.js	Plantilla `taparrabo`: paños de cintura y taparrabos, con `largo`, `ancho`, `punta` y `ribeteBajo`.	18	16	JavaScript	Node >=22	65	sí	no		no	💬📏
-src/ropa/plantillas/torso.js	Contorno de las prendas de torso: escotes, bajos y el perfil del cuerpo vestido (vestidos, túnicas, chaquetas).	100	88	JavaScript	Node >=22	100	sí	no		sí	💬🧪
+src/ropa/plantillas/torso.js	Contorno de las prendas de torso: escotes, bajos y el perfil del cuerpo vestido (vestidos, túnicas, chaquetas).	99	87	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/plantillas/tunica.js	Plantilla `tunica`: túnicas, camisas y vestidos de torso. Es la que más parámetros lee: `forma`, `escote`, `manga`,	103	90	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/ropa/tipos.js	Fuente única de los tipos de ropa que entienden las plantillas (src/ropa/plantillas/index.js): qué parámetros acepta cada una y	94	73	JavaScript	Node >=22	100	sí	no		sí	💬🧪

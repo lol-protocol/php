@@ -121,13 +121,9 @@ final class Epub
                 if ($pasaje['capitulo'] === '') {
                     $pasaje['capitulo'] = $idioma->mensaje('seccion', ['n' => (string) ($i + 1)]);
                 }
-                // Si cada parte reinicia «Capítulo I», se numeran para no fundir capítulos (como en TextoPlano).
                 if ($pasaje['capitulo'] !== $anterior) {
-                    $anterior = $etiqueta = $pasaje['capitulo'];
-                    $vistos[$anterior] = ($vistos[$anterior] ?? 0) + 1;
-                    if ($vistos[$anterior] > 1) {
-                        $etiqueta .= ' · ' . $vistos[$anterior];
-                    }
+                    $anterior = $pasaje['capitulo'];
+                    $etiqueta = Libro::numerarRepetido($anterior, $vistos);
                 }
                 $pasajes[] = ['capitulo' => $etiqueta, 'texto' => $pasaje['texto']];
             }

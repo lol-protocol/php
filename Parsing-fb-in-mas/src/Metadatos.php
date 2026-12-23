@@ -142,17 +142,6 @@ final class Metadatos
         return null;
     }
 
-    /**
-     * Fecha de schema.org reducida a año, año-mes o año-mes-día; lo demás se descarta.
-     */
-    private static function fecha(mixed $valor): ?string
-    {
-        if (is_string($valor) && preg_match('/^(\d{4}(?:-\d{2}(?:-\d{2})?)?)/', trim($valor), $m) === 1) {
-            return $m[1];
-        }
-        return null;
-    }
-
     private static function lugar(mixed $valor): string
     {
         if (is_string($valor)) {
@@ -193,11 +182,11 @@ final class Metadatos
         }
 
         // Fechas y lugares de vida y muerte: solo si la fuente da fecha de muerte.
-        $muerte = self::fecha($p['deathDate'] ?? null);
+        $muerte = Fechas::normalizar(is_string($p['deathDate'] ?? null) ? $p['deathDate'] : null);
         if ($muerte !== null) {
             $salida['muerte'] = $muerte;
             foreach (['birthDate' => 'nacimiento'] as $origen => $destino) {
-                $f = self::fecha($p[$origen] ?? null);
+                $f = Fechas::normalizar(is_string($p[$origen] ?? null) ? $p[$origen] : null);
                 if ($f !== null) {
                     $salida[$destino] = $f;
                 }

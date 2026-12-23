@@ -4,7 +4,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { DATOS, ASTROS, HEX, TIPOS_TEXTURA } = require('./ayudas-datos.js');
+const { DATOS, ASTROS } = require('./ayudas-datos.js');
 
 test('hay 12 planetas (con 4 enanos), 21 lunas y 19 soles, con id único', () => {
   const ids = ASTROS.map(a => a.id);

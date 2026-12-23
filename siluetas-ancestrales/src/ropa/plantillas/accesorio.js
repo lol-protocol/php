@@ -2,7 +2,7 @@
 // colocan.
 import { oscurecer } from '../../nucleo/color.js';
 import { franja, linea, sombraDe } from './formas.js';
-import { brazoEnY } from './mangas.js';
+import { brazoEnU } from '../../figura/cuerpo/cuerpo.js';
 
 export function accesorio(M, p, k) {
   const { H, y, cx } = M;
@@ -11,7 +11,7 @@ export function accesorio(M, p, k) {
   if (tipo === 'brazaletes') {
     for (const s of [1, -1]) {
       for (const yy of p.alto ? [y.codo - H * 0.07] : [y.muneca - H * 0.008]) {
-        const q = brazoEnY(M, s, yy);
+        const q = brazoEnU(M, s, yy);
         det.push(linea(`M${q.x - q.w * 1.05} ${q.y}L${q.x + q.w * 1.05} ${q.y + 1}`, k.principal, Math.max(3, H * 0.008), 1, { cap: 'butt', contorno: oscurecer(k.principal, 0.5) }));
       }
     }

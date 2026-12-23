@@ -22,6 +22,16 @@ final class Lote
         return str_starts_with($texto, "\xEF\xBB\xBF") ? substr($texto, 3) : $texto;
     }
 
+    /**
+     * Abre un archivo para leerlo, o false si no existe, no es un archivo o no se pudo abrir.
+     *
+     * @return resource|false
+     */
+    public static function abrir(string $ruta)
+    {
+        return is_file($ruta) ? @fopen($ruta, 'rb') : false;
+    }
+
     /** Si el argumento es una dirección (`https://…`): los programas de `bin/` no descargan nada. */
     public static function esUrl(string $texto): bool
     {

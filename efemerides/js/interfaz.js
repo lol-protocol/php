@@ -45,6 +45,18 @@
     return td;
   }
 
+  /** El nombre del astro, con el enlace a su ficha en 3D. Se abre en otra pestaña para no perder la fecha escrita. */
+  function celdaDelAstro(f) {
+    var th = celda('th', '');
+    var a = document.createElement('a');
+    a.href = f.enlace;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = f.astro;
+    th.appendChild(a);
+    return th;
+  }
+
   function mostrar() {
     $('error').hidden = true;
     var r = P.calcular(valores());
@@ -54,7 +66,7 @@
     cuerpos.textContent = '';
     r.filas.forEach(function (f) {
       var fila = document.createElement('tr');
-      fila.appendChild(celda('th', f.astro));
+      fila.appendChild(celdaDelAstro(f));
       var signo = celda('td', f.signos);
       if (f.aviso) {
         var aviso = document.createElement('span');

@@ -22,7 +22,7 @@ function patronAzar(azar, prob) {
 }
 
 /** Parámetros de la túnica o vestido. El azar de `extra` es propio: no altera los valores de arriba. */
-function paramsTorso(azar, { sexo, estilo, vestido, festivo, ornato }) {
+function paramsTorso(azar, { estilo, vestido, festivo, ornato }) {
   const torso = {
     largo: vestido ? azar.elegir(['pantorrilla', 'tobillo', 'suelo']) : azar.elegir(['cadera', 'muslo-alto', 'muslo', 'rodilla']),
     manga: estilo === 'trabajo' ? azar.elegir(['corta', 'tres-cuartos', 'larga']) : azar.elegir(MANGAS.filter((m) => m !== 'sin' || azar.bool(0.5))),
@@ -76,7 +76,7 @@ export function generarRopaNueva({ semilla = 1, sexo = 'f', estilo = 'sobrio', e
   const ornato = festivo ? 0.8 : estilo === 'trabajo' ? 0.1 : 0.4;
 
   const vestido = largoLargo && azar.bool(0.55);
-  const torso = paramsTorso(azar, { sexo, estilo, vestido, festivo, ornato });
+  const torso = paramsTorso(azar, { estilo, vestido, festivo, ornato });
   add('torso', 'tunica', torso, col(), vestido ? 'Vestido nuevo' : 'Túnica nueva');
 
   if (!vestido) {

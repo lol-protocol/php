@@ -7,7 +7,7 @@ namespace Tests\App\Support;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\EvaluaAyudasDeVista;
 
-/** Los trozos de HTML de src/ayudas/ (elementos, secciones y formularios): qué escriben y que escapan lo que reciben. */
+/** Los trozos de HTML de src/ayudas/ (elementos, secciones y tablas): qué escriben y que escapan lo que reciben. */
 final class ElementosDeVistaTest extends TestCase
 {
     use EvaluaAyudasDeVista;
@@ -44,20 +44,6 @@ final class ElementosDeVistaTest extends TestCase
         $this->assertStringContainsString('<a href="/x/2/" aria-current="page">Editar</a>', $paginas);
         $this->assertSame(1, substr_count($pasos, 'aria-current'));
         $this->assertStringContainsString('aria-current="step">Uno', $pasos);
-    }
-
-    public function testASingleChoiceKeepsWhatWasSentAndShowsItsError(): void
-    {
-        [$enviado, $nuevo] = $this->evaluar("[
-            campo_opciones('motivo', '¿Por qué?', ['a' => 'Uno', 'b' => 'Dos <2>'], ['motivo' => 'b'], ['motivo' => 'Elige otra.']),
-            campo_opciones('motivo', '¿Por qué?', ['a' => 'Uno'], [], []),
-        ]");
-
-        $this->assertStringContainsString('value="b" checked required> Dos &lt;2&gt;', $enviado);
-        $this->assertStringContainsString('value="a" required> Uno', $enviado);
-        $this->assertStringContainsString('id="error-motivo"', $enviado);
-        $this->assertStringNotContainsString('checked', $nuevo);
-        $this->assertStringNotContainsString('role="alert"', $nuevo);
     }
 
     public function testATableTakesTheClassOfEachColumnAndSaysWhenThereIsNothing(): void

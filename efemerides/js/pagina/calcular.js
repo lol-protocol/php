@@ -67,11 +67,14 @@
       F.grados(astro.incertidumbre_grados) + '): podría ser ' + vecino + '.';
   }
 
+  /** La ficha del astro en el visor de astros-3d/. No lleva la fecha: la dirección acaba en el historial y en los registros. */
+  function enlaceAlVisor(id) { return '../astros-3d/index.html#' + id; }
+
   function filasDe(resultado) {
     return E.CUERPOS.map(function (id) {
       var astro = resultado.cuerpos[id];
       return {
-        id: id, astro: TEXTOS.ASTROS[id], signos: F.nombresDeSignos(resultado.signos[id]),
+        id: id, astro: TEXTOS.ASTROS[id], enlace: enlaceAlVisor(id), signos: F.nombresDeSignos(resultado.signos[id]),
         grado: F.gradosHasta(astro.grado, 30), longitud: F.gradosHasta(astro.longitud, 360), aviso: avisoDeCuspide(astro, resultado.signos[id])
       };
     });

@@ -5,6 +5,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { E, P, base, con } = require('./ayudas-pagina.js');
+const VISOR = require('../../../astros-3d/js/visor/enlaces.js');
+const ASTROS = require('../../../astros-3d/datos/estatico/astros.json').astros;
 
 test('calcular: una fila por astro, con signos, grado y longitud ya redactados', () => {
   const r = P.calcular(base);
@@ -17,6 +19,13 @@ test('calcular: una fila por astro, con signos, grado y longitud ya redactados',
   assert.match(sol.grado, /^\d{1,2},\d{2}°$/);
   assert.match(r.luna, /^Luna: .+, iluminada al \d+ %\. Sin hora/);
   assert.equal(r.estiloAntiguo, false);
+});
+
+test('calcular: cada fila enlaza a la ficha de su astro en astros-3d/, sin la fecha', () => {
+  for (const f of P.calcular(base).filas) {
+    assert.equal(f.enlace, '../astros-3d/index.html#' + f.id);
+    assert.equal(VISOR.astroDelFragmento('#' + f.id, ASTROS), f.id, 'el visor no tiene ' + f.id);
+  }
 });
 
 test('calcular: con hora, el título dice la hora y la Luna ya no dice «sin hora»', () => {

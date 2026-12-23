@@ -28,3 +28,10 @@ test('leerArchivo traduce los fallos internos y deja pasar los errores con mensa
 test('el canal de la batería es el 10 de General MIDI, contado desde 0', () => {
   assert.equal(C.CANAL_BATERIA, 9);
 });
+
+test('limpiarTexto quita lo que no se debe mostrar, recorta y usa el texto por omisión si no queda nada', () => {
+  assert.equal(C.limpiarTexto('  <b>Mi\u0000 lista</b>\n ', 60), 'bMi lista/b');
+  assert.equal(C.limpiarTexto('abcdef', 3), 'abc');
+  assert.deepEqual([null, undefined, '', ' <> '].map((x) => C.limpiarTexto(x, 9, 'Sin nombre')), Array(4).fill('Sin nombre'));
+  assert.equal(C.limpiarTexto(null, 9), '');
+});
