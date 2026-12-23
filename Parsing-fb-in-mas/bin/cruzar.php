@@ -20,6 +20,7 @@ use DefamatoryContentReview\Phonetic\PhoneticFolderRegistry;
 use ParsingFbInMas\Cli;
 use ParsingFbInMas\Cruce;
 use ParsingFbInMas\Exclusiones;
+use ParsingFbInMas\Json;
 use ParsingFbInMas\Lote;
 use ParsingFbInMas\OpcionesCruce;
 
@@ -39,13 +40,11 @@ function leerPerfiles(string $ruta, Exclusiones $exclusiones, array &$cuenta): G
     try {
         while (($linea = fgets($f)) !== false) {
             $texto = rtrim($linea, "\r\n");
-            $p = json_decode($texto, true);
-            if (!is_array($p) || ($p !== [] && array_is_list($p))) {
+            $perfil = Json::objeto($texto);
+            if ($perfil === null) {
                 $cuenta['ilegibles'] += $texto === '' ? 0 : 1;
                 continue;
             }
-            // Un objeto JSON: se descartan las claves numéricas, que no son de un perfil.
-            $perfil = array_filter($p, 'is_string', ARRAY_FILTER_USE_KEY);
             if ($exclusiones->contiene($perfil)) {
                 $cuenta['quitados']++;
                 continue;
