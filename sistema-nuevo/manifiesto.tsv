@@ -191,7 +191,7 @@ servidor-php/codigo/Api/Endpoints/SesionEndpoint.php	Endpoints de sesión: /api/
 servidor-php/codigo/Api/Endpoints/UsuariosEndpoint.php	Endpoints de catálogo: /api/users (paginado, buscable), /api/groups, /api/action-types.	39	29	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Api/FiltroValidacion.php	Valida el cuerpo de POST /api/filtros.	55	41	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/InterruptoresApi.php	Qué partes de la API puede apagar el equipo con los interruptores del repositorio (`interruptores/`).	107	70	PHP		100	sí	no		sí	💬🧪
-servidor-php/codigo/Api/LineaTiempoCohortes.php	Comparación de cada acción de una página contra el universo elegido (cohorte, deltas e IP fuera del país).	69	42	PHP		100	sí	no		sí	💬🧪
+servidor-php/codigo/Api/LineaTiempoCohortes.php	Comparación de cada acción de una página contra el universo elegido (cohorte, deltas e IP fuera del país).	54	29	PHP		90	sí	no		sí	💬🧪📏
 servidor-php/codigo/Api/Paginacion.php	La página y el tamaño de página que pide la query.	24	16	PHP		65	sí	no		no	💬📏
 servidor-php/codigo/Api/Peticion.php	Lo que la API exige del pedido que recibe: método HTTP, token CSRF y cuerpo JSON.	72	44	PHP		100	sí	no		sí	💬🧪
 servidor-php/codigo/Api/Respuestas.php	Cómo responde la API: JSON, errores, método, CSRF y cuerpo del pedido.	47	26	PHP		90	sí	no		sí	💬🧪📏
