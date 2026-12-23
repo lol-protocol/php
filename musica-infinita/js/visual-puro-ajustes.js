@@ -116,6 +116,23 @@
     return candidatos[Math.floor(azar() * candidatos.length)];
   }
 
+  /** El ajuste con el nombre que llevará como propio: los de fábrica no se pisan. */
+  function comoPropio(p) {
+    const deFabrica = PRESETS.some(function (x) { return x.nombre === p.nombre; });
+    return deFabrica ? Object.assign({}, p, { nombre: p.nombre + ' (mío)' }) : p;
+  }
+
+  /** La lista de ajustes propios sin el que se llame `nombre`. */
+  function sinPropio(propios, nombre) {
+    return propios.filter(function (x) { return x.nombre !== nombre; });
+  }
+
+  /** La lista de ajustes propios con `p` al final; si ya había uno con ese nombre, lo reemplaza. */
+  function agregarPropio(propios, p) {
+    const propio = comoPropio(p);
+    return sinPropio(propios, propio.nombre).concat([propio]);
+  }
+
   const MAX_IMPORTADOS = 50;
 
   function serializar(lista) {
@@ -157,6 +174,9 @@
     mezclar: mezclar,
     suavizarPreset: suavizarPreset,
     paraEstilo: paraEstilo,
+    comoPropio: comoPropio,
+    sinPropio: sinPropio,
+    agregarPropio: agregarPropio,
     serializar: serializar,
     importar: importar,
     acotar: acotar,

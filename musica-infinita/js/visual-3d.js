@@ -14,9 +14,7 @@
       const c = this.c2d;
       const W = this.canvas.width;
       const H = this.canvas.height;
-      c.globalCompositeOperation = 'destination-out';
-      c.fillStyle = 'rgba(0,0,0,0.22)';
-      c.fillRect(0, 0, W, H);
+      this.desvanecer(0.22);
       // gira despacio, y más con la energía de los graves
       this.angulo.y += (0.006 + (this.energia || 0) * 0.03 + this.pulso * 0.02) * (this.movimientoReducido ? 0.3 : 1);
       this.angulo.x = 0.5 + Math.sin(this.angulo.y * 0.37) * 0.35;
@@ -68,15 +66,11 @@
       const c = this.c2d;
       const W = this.canvas.width;
       const H = this.canvas.height;
-      const ya = performance.now();
-      const dt = Math.min(0.1, (ya - this.ultimoCuadro) / 1000);
-      this.ultimoCuadro = ya;
+      const dt = this.pasoDeTiempo();
       const calma = this.movimientoReducido ? 0.3 : 1;
       // los graves aceleran el túnel; el bombo lo empuja un poco
       VP.pasoTunel(this.tunel, dt, (0.14 + (this.energia || 0) * 0.45 + this.pulso * 0.25) * calma);
-      c.globalCompositeOperation = 'destination-out';
-      c.fillStyle = 'rgba(0,0,0,0.35)';
-      c.fillRect(0, 0, W, H);
+      this.desvanecer(0.35);
       const lados = 8;
       const v = this.barrasSuaves('barrasTunel', lados, 40, 12000);
       const Rmax = Math.hypot(W, H) * 0.55;

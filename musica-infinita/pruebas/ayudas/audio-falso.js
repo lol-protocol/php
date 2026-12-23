@@ -105,4 +105,26 @@ function crear(opciones) {
   return { ctx: ctx, registro: registro };
 }
 
-module.exports = { crear: crear };
+/**
+ * El mínimo de un Sintetizador para probar sus métodos por separado: `piezas` son los métodos y lo
+ * que cada prueba agregue. Anota cada voz registrada (con los `campos` pedidos) y cada una apagada.
+ */
+function motor(registro, ctx, campos, piezas) {
+  const m = {
+    ctx: ctx,
+    buffers: new Map(),
+    ondas: {},
+    voces: [],
+    registrar: function (v) {
+      const datos = campos.map(function (k) { return k + '=' + v[k]; }).join(',');
+      registro.push('registrar(' + datos + ',gain=' + v.gain._id + ',fuentes=' + v.fuentes.map(function (f) { return f._id; }).join('|') + ')');
+      this.voces.push(v);
+    },
+    apagar: function (v, t, d) {
+      registro.push('apagar(' + v.clase + ',' + t + ',' + d + ')');
+    },
+  };
+  return Object.assign(m, piezas);
+}
+
+module.exports = { crear: crear, motor: motor };

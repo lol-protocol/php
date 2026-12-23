@@ -211,7 +211,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | `js/app-pantalla.js` | Aviso, deslizadores, volumen, silencio, panel, descarga y pantalla completa. |
 | `js/app-interfaz.js` | Engancha los controles, el teclado y el arrastre de archivos; arranca la grabación y la exportación. |
 | `docs/` | La [guía de MIDI](docs/GUIA-MIDI.md), la guía para [probarla y ajustar el sonido](docs/AJUSTAR-EL-SONIDO.md), las capturas y el GIF de este README. |
-| `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba y las mutaciones con las que se dañan archivos a propósito. |
+| `pruebas/` | Pruebas en Node (`*.test.js`) y en Chromium (`navegador.js`, `navegador-danado.js`). `ayudas/` arma una SoundFont mínima (con variante `.sf3`), trae un decodificador FLAC de prueba, las mutaciones con las que se dañan archivos a propósito, un AudioContext falso, y lo que comparten las pruebas para abrir Chromium (`navegador.js`) y para cargar módulos de navegador en Node (`modulos.js`). |
 | `eslint.config.cjs` | La configuración de ESLint (errores reales, no estilo). |
 
 Los módulos de lógica (`midi`, `teoria`, `analisis`, `ejemplos`, `generador`, `sf2`, `flac`, `dsp`, `visual-puro`, `planificador` y `sesiones`) son funciones puras. Corren igual en el navegador, cargados como `<script>`, y en Node, con `require`. El resto toca el navegador (audio, canvas, WebGL, almacenamiento).

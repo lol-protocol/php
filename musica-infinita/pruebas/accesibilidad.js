@@ -24,20 +24,11 @@
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const D = require('./ayudas/destellos.js');
+const N = require('./ayudas/navegador.js');
 
-let playwright;
-let axeRuta;
-try {
-  playwright = require('playwright');
-  axeRuta = require.resolve('axe-core/axe.min.js');
-} catch (e) {
-  console.error('Faltan los paquetes playwright y axe-core: npm i --no-save playwright axe-core');
-  process.exit(2);
-}
-
-const URL_APP = 'file://' + path.resolve(__dirname, '..', 'index.html');
+const { paso, URL_APP } = N;
+const axeRuta = N.exigir('axe-core/axe.min.js', true);
 const ETIQUETAS_AXE = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
-const paso = function (t) { console.log('· ' + t); };
 
 /** Mide cuadro a cuadro lo que se ve en el lienzo: una rejilla de 16 x 9 de luminancias relativas. */
 function muestrear(pagina, segundos) {
@@ -97,19 +88,19 @@ async function axe(pagina, nombre) {
 }
 
 async function principal() {
-  const opciones = { args: ['--autoplay-policy=no-user-gesture-required'] };
-  if (process.env.CHROMIUM) opciones.executablePath = process.env.CHROMIUM;
-  const navegador = await playwright.chromium.launch(opciones);
-  const errores = [];
+  const navegador = await N.abrir(true);
   const inicial = "localStorage.setItem('musica-infinita:ajustes', JSON.stringify({ semilla: 'quieta', fidelidad: 0.7, estilo: 'pop', autoVisual: false }));";
 
   // ================================================================ contexto normal
   const ctx = await navegador.newContext({ viewport: { width: 1280, height: 720 } });
   await ctx.addInitScript(inicial);
   const pagina = await ctx.newPage();
-  pagina.on('pageerror', function (e) { errores.push(e.message); });
   // axe intenta leer las hojas de estilo por XHR y bajo file:// Chromium lo bloquea (CORS): es ruido de axe, no de la aplicación
-  pagina.on('console', function (m) { if (m.type() === 'error' && m.text().indexOf('estilo.css') < 0 && m.location().url.indexOf('estilo.css') < 0) errores.push(m.text() + ' @ ' + m.location().url); });
+  const errores = N.juntarErrores(pagina, function (m) {
+    const url = m.location().url;
+    const deAxe = m.text().indexOf('estilo.css') >= 0 || url.indexOf('estilo.css') >= 0;
+    return m.type() === 'error' && !deAxe ? m.text() + ' @ ' + url : null;
+  });
   await pagina.goto(URL_APP);
   await pagina.addScriptTag({ path: axeRuta });
   await pagina.addScriptTag({ path: path.resolve(__dirname, 'ayudas', 'destellos.js') });
@@ -198,7 +189,7 @@ async function principal() {
   const ctxR = await navegador.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
   await ctxR.addInitScript(inicial);
   const pr = await ctxR.newPage();
-  pr.on('pageerror', function (e) { errores.push(e.message); });
+  N.juntarErrores(pr, null, errores);
   await pr.goto(URL_APP);
   await pr.addScriptTag({ path: path.resolve(__dirname, 'ayudas', 'destellos.js') });
   assert.equal(await pr.evaluate(function () { return document.getElementById('movimiento-reducido').checked; }), true, 'con la preferencia del sistema, «menos movimiento» debe venir encendido');
@@ -231,7 +222,4 @@ async function principal() {
   console.log('Todo bien.');
 }
 
-principal().catch(function (e) {
-  console.error(e);
-  process.exit(1);
-});
+N.correr(principal);
