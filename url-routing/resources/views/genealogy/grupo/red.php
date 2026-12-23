@@ -1,25 +1,12 @@
 <?php ob_start(); $activa = 1; include __DIR__ . '/_cabecera.php'; ?>
 <?php
-$porId = [];
-foreach ($personas as $p) {
-    $porId[(int)$p['id']] = $p;
-}
+$porId = array_column($personas, null, 'id');
+$progenitor = static fn(?int $id): string => $id === null
+    ? '—' : ancla(enlace('persona', $id), $porId[$id]['nombres'] ?? 'otro apellido');
 ?>
-<?php if ($personas === []): ?>
-<p class="vacio">Nadie lleva este apellido todavía.</p>
-<?php else: ?>
-<table>
-    <thead><tr><th>Persona</th><th>Padre</th><th>Madre</th></tr></thead>
-    <tbody>
-<?php foreach ($personas as $p): ?>
-        <tr>
-            <td><?= ancla_persona($p) ?></td>
-<?php foreach (['padre_id', 'madre_id'] as $campo): ?>
-            <td><?php if ($p[$campo] !== null): ?><a href="<?= esc(enlace('persona', $p[$campo])) ?>"><?= esc(isset($porId[(int)$p[$campo]]) ? $porId[(int)$p[$campo]]['nombres'] : 'otro apellido') ?></a><?php else: ?>—<?php endif; ?></td>
-<?php endforeach; ?>
-        </tr>
-<?php endforeach; ?>
-    </tbody>
-</table>
-<?php endif; ?>
+<?= tabla(['Persona', 'Padre', 'Madre'], $personas, static fn(array $p): array => [
+    ancla_persona($p),
+    $progenitor($p['padre_id']),
+    $progenitor($p['madre_id']),
+], 'Nadie lleva este apellido todavía.') ?>
 <?php $content = ob_get_clean(); $title = 'Red · ' . $grupo['apellido']; include __DIR__ . '/../_layout.php';

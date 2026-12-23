@@ -14,8 +14,6 @@ trait Confirmacion
     /** The one answer to a request, the same for every id: the form again, with a notice. */
     private function confirmar(string $id): string
     {
-        $this->flash('Recibimos la solicitud y una persona la revisará. No guardamos un contacto, así que no habrá respuesta por este medio.');
-
-        return $this->redirect('/q/' . $id . '/');
+        return $this->redirectConAviso('Recibimos la solicitud y una persona la revisará. No guardamos un contacto, así que no habrá respuesta por este medio.', '/q/' . $id . '/');
     }
 }

@@ -28,7 +28,7 @@ class MultiLanguagePhoneDirectoryParserNaturalOrJuridicalTest extends MultiLangu
      */
     public function testSurnameThatIsABusinessWordFollowedByAGivenNameIsNatural(): void
     {
-        $cases = [
+        $this->assertEachIsOne('natural', [
             ['en', "BANK, Henry\n12 Main Street\n555-123-4567"],
             ['en', 'STORE, Mary, 12 Main Street, 555-123-4568'],
             ['es', "HOSPITAL, Joan\nCalle Mayor 12\n555-123-4569"],
@@ -36,37 +36,23 @@ class MultiLanguagePhoneDirectoryParserNaturalOrJuridicalTest extends MultiLangu
             ['it', "ALBERGO, Giovanni\nVia Roma 12\n555-123-4571"],
             ['de', "BANK, Hans\nHauptstrasse 12\n555-123-4572"],
             ['pt', "LOJA, Manuel\nRua Nova 12\n555-123-4573"],
-        ];
-
-        foreach ($cases as [$language, $content]) {
-            $entries = $this->parser->parseContent($content, $language);
-
-            $this->assertCount(1, $entries, $content);
-            $this->assertSame('natural', $entries[0]['type'], $content);
-        }
+        ]);
     }
 
     public function testBusinessNamesWithACommaAreStillBusinesses(): void
     {
-        $cases = [
+        $this->assertEachIsOne('juridical', [
             ['en', "BANK OF AMERICA, N.A.\n12 Main Street\n555-123-4574"],
             ['en', "Hotel Reina, Ltd\n12 Main Street\n555-123-4575"],
             ['es', "Banco Inca, S.A.\nCalle Mayor 14\n555-123-4576"],
             ['es', "Hotel Sanchez\nCalle Sol 5\n555-123-4577"],
-        ];
-
-        foreach ($cases as [$language, $content]) {
-            $entries = $this->parser->parseContent($content, $language);
-
-            $this->assertCount(1, $entries, $content);
-            $this->assertSame('juridical', $entries[0]['type'], $content);
-        }
+        ]);
     }
 
     /** Family firms and trades without a legal form ("Smith & Sons", "Hnos. García") are businesses, not persons. */
     public function testFamilyFirmsAndTradesWithoutALegalFormAreBusinesses(): void
     {
-        $cases = [
+        $this->assertEachIsOne('juridical', [
             ['en', "Smith & Sons\n12 Main Street\n555-123-4580"],
             ['en', "Jones Bros\n12 Main Street\n555-123-4581"],
             ['en', "Allen Plumbing\n12 Main Street\n555-123-4582"],
@@ -77,31 +63,17 @@ class MultiLanguagePhoneDirectoryParserNaturalOrJuridicalTest extends MultiLangu
             ['pt', "Silva & Filhos\nRua Nova 12\n555-123-4587"],
             ['de', "Müller Söhne\nHauptstrasse 12\n555-123-4588"],
             ['it', "Rossi Fratelli\nVia Roma 12\n555-123-4589"],
-        ];
-
-        foreach ($cases as [$language, $content]) {
-            $entries = $this->parser->parseContent($content, $language);
-
-            $this->assertCount(1, $entries, $content);
-            $this->assertSame('juridical', $entries[0]['type'], $content);
-        }
+        ]);
     }
 
     /** The new words do not turn ordinary surnames into businesses. */
     public function testCommonSurnamesAreStillPersons(): void
     {
-        $cases = [
+        $this->assertEachIsOne('natural', [
             ['en', "BAKER, John\n12 Main Street\n555-123-4590"],
             ['en', "Mary Miller\n12 Main Street\n555-123-4591"],
             ['es', "Sara Herrero\nCalle Luna 3\n555-123-4592"],
             ['es', "SERVICIO, Luis\nCalle Mayor 12\n555-123-4593"],
-        ];
-
-        foreach ($cases as [$language, $content]) {
-            $entries = $this->parser->parseContent($content, $language);
-
-            $this->assertCount(1, $entries, $content);
-            $this->assertSame('natural', $entries[0]['type'], $content);
-        }
+        ]);
     }
 }

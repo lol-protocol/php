@@ -46,6 +46,12 @@ function falla(Comprobacion $comprobacion, Documentos $docs, string $fragmento):
     return !$r->esOk() && str_contains(implode("\n", $r->detalle), $fragmento);
 }
 
+/** Lo contrario de `falla()`: la comprobación no encuentra ningún problema. */
+function pasa(Comprobacion $comprobacion, Documentos $docs): bool
+{
+    return $comprobacion->ejecutar($docs)->esOk();
+}
+
 /** Los documentos de ejemplo con un texto cambiado en uno de ellos: `buscar` pasa a `poner`. */
 function editado(string $ruta, string $buscar, string $poner): Documentos
 {

@@ -21,17 +21,10 @@ trait ErroresDelFormulario
      */
     private static function errores(array $valores): array
     {
-        $errores = [];
-        if (!isset(RetiroRepository::MOTIVOS[$valores['motivo']])) {
-            $errores['motivo'] = Textos::t('retiro.err.motivo');
-        }
-        if (FormularioPublico::detalleInvalido($valores['detalle'])) {
-            $errores['detalle'] = Textos::t('retiro.err.detalle', ['max' => FormularioPublico::MAX_DETALLE]);
-        }
-        if (FormularioPublico::contactoInvalido($valores['contacto'])) {
-            $errores['contacto'] = Textos::t('retiro.err.contacto');
-        }
-
-        return $errores;
+        return (isset(RetiroRepository::MOTIVOS[$valores['motivo']]) ? [] : ['motivo' => Textos::t('retiro.err.motivo')]) + FormularioPublico::errores(
+            $valores,
+            Textos::t('retiro.err.detalle', ['max' => FormularioPublico::MAX_DETALLE]),
+            Textos::t('retiro.err.contacto')
+        );
     }
 }

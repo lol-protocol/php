@@ -27,7 +27,7 @@ trait Solicitudes
     public function solicitudes(array $params = []): string
     {
         $repo = new SolicitudRepository($this->db());
-        $respuesta = $this->exigirMetodo('GET', 'HEAD', 'POST')
+        $respuesta = $this->exigirMetodoDeFormulario()
             ?? $this->exigirPropietario(ocultar: false)
             ?? $this->paginaSinEnviar(static fn(): string => view('genealogy/cuenta/solicitudes', ['solicitudes' => $repo->todas()]));
         if ($respuesta !== null) {
@@ -50,8 +50,6 @@ trait Solicitudes
 
         // The number and the decision only: never who asked nor what they wrote.
         log_info('solicitud de datos cerrada', ['solicitud' => $numero, 'decision' => $decision]);
-        $this->flash("Solicitud n.º {$numero}: " . SolicitudRepository::CIERRES[$decision] . '.');
-
-        return $this->redirect(cuenta(4));
+        return $this->redirectConAviso("Solicitud n.º {$numero}: " . SolicitudRepository::CIERRES[$decision] . '.', cuenta(4));
     }
 }

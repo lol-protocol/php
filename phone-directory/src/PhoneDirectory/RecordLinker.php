@@ -114,8 +114,8 @@ final class RecordLinker
             $evidence[] = 'same address';
         }
 
-        $phoneA = preg_replace('/\D/', '', $a->getPhoneNumber() ?? '');
-        if ($phoneA !== '' && $phoneA === preg_replace('/\D/', '', $b->getPhoneNumber() ?? '')) {
+        $phoneA = LinkText::phone($a->getPhoneNumber());
+        if ($phoneA !== '' && $phoneA === LinkText::phone($b->getPhoneNumber())) {
             $score += self::WEIGHT_SAME_PHONE;
             $evidence[] = 'same phone number';
         }

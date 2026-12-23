@@ -168,7 +168,13 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🔍 Tras fusionar #1460 comprobé que la otra sesión ya había unificado los `update()` de las dos bases (`changeRow`), así que no repetí esa mejora.
 - 🧪 Sin pruebas nuevas: las 848 existentes cubren los dos parsers, las tablas y el corte de bloques. PHPStan nivel 9 limpio, evaluación del parser 103 de 103.
 
-## 📄 Archivos guardados con editores de Windows (ronda 25)
+## 🧬 Repeticiones de estructura, no solo de texto (ronda 25)
+- ♻️ Un solo ayudante para lo que se repetía con otros nombres: `PrivacyFilters::keep()` (filtrar personas y empresas), `VisibleEntries::placeholders()` (las dos listas `NOT IN`), `StreetFallback::matching()` (las tres formas de calle), `RegexAlternation::wholeWords()` (palabra completa), `PhoneDirectoryCatalog::where()`, `LinkText::phone()`, `Formatter::optional()` y `DirectoryRecord::recordDateText()`.
+- ♻️ `delete()` sube a `EntityPDODatabase`; `getStatistics()` del catálogo usa sus propias listas de países y años; `PhonePattern` y `RecordFinalizer` usan `LineText::hasLetter()`.
+- ♻️ `BatchedEntries` declara su tipo con `@use` y desaparece `parsedBatches()`, la copia de `inBatches()` que solo existía para PHPStan.
+- 🧪 `TestDatabases` reúne la base vacía (4 copias) y la tabla de la primera versión (3), y `assertEachIsOne()`, el bucle de «persona o empresa» (5). Una prueba nueva para `wholeWords()`. Mismo comportamiento.
+
+## 📄 Archivos guardados con editores de Windows (ronda 26)
 - 🐞 La marca BOM de un archivo «UTF-8 con BOM» quedaba pegada al primer apellido, y buscarlo por nombre no lo encontraba. `LineReader` la quita, y el puerto de Python también (el de Java recibe el texto, no el archivo).
 - 🐞 Un archivo UTF-16 («Unicode» en el Bloc de notas) se importaba como basura con nulos y el programa decía que había insertado personas. Ahora se rechaza y dice que se guarde como UTF-8.
 - 🧪 3 pruebas nuevas de PHP y 1 de Python, que fallan sin el arreglo. PHPStan nivel 9 limpio.

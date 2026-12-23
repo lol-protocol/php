@@ -134,7 +134,7 @@ final class PhonePattern
 
         $rest = trim(substr($line, 0, $offset) . ' ' . substr($line, $offset + strlen($phone)), " \t.,:;-\u{2013}\u{2014}");
 
-        return preg_match('/\p{L}/u', $rest) === 1 && preg_match('/\d/', $rest) !== 1 ? $rest : null;
+        return LineText::hasLetter($rest) && preg_match('/\d/', $rest) !== 1 ? $rest : null;
     }
 
     /** True when $text, trimmed, is nothing but a single phone match (so it should not also be read as a street). */

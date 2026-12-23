@@ -24,9 +24,7 @@ final class StreetFallback
 
     public static function numberFirst(string $line): ?string
     {
-        $trimmed = trim($line);
-
-        return Utf8::valid($trimmed) && preg_match(self::NUMBER_FIRST, $trimmed) === 1 ? $trimmed : null;
+        return self::matching(self::NUMBER_FIRST, $line);
     }
 
     /**
@@ -36,9 +34,7 @@ final class StreetFallback
      */
     public static function numberLast(string $line): ?string
     {
-        $trimmed = trim($line);
-
-        return Utf8::valid($trimmed) && preg_match(self::NUMBER_LAST, $trimmed) === 1 ? $trimmed : null;
+        return self::matching(self::NUMBER_LAST, $line);
     }
 
     /**
@@ -48,8 +44,14 @@ final class StreetFallback
      */
     public static function dwelling(string $line): ?string
     {
+        return self::matching(self::DWELLING, $line);
+    }
+
+    /** The line, trimmed, when the whole of it has the shape of $pattern; null otherwise. */
+    private static function matching(string $pattern, string $line): ?string
+    {
         $trimmed = trim($line);
 
-        return Utf8::valid($trimmed) && preg_match(self::DWELLING, $trimmed) === 1 ? $trimmed : null;
+        return Utf8::valid($trimmed) && preg_match($pattern, $trimmed) === 1 ? $trimmed : null;
     }
 }

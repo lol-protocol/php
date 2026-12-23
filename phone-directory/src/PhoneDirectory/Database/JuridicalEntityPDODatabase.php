@@ -74,11 +74,6 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
         return $this->changeRow(JuridicalEntitiesTable::UPDATE, $this->businessParams($entity) + [':id' => $entity->getId()]);
     }
 
-    public function delete(int $id): bool
-    {
-        return $this->deleteById($id);
-    }
-
     /**
      * The businesses matching $where that this reader may see; with $limit, one page of them, counted over what the
      * reader may see (a visitor does not see the businesses that carry a living person's name).

@@ -20,17 +20,10 @@ trait ErroresDelFormulario
      */
     private static function errores(array $valores): array
     {
-        $errores = [];
-        if (!isset(SolicitudRepository::DERECHOS[$valores['derecho']])) {
-            $errores['derecho'] = 'Elige qué quieres pedir.';
-        }
-        if (FormularioPublico::detalleInvalido($valores['detalle'])) {
-            $errores['detalle'] = 'Cuéntanos qué datos y de qué persona, en hasta ' . FormularioPublico::MAX_DETALLE . ' caracteres.';
-        }
-        if (FormularioPublico::contactoInvalido($valores['contacto'])) {
-            $errores['contacto'] = 'Escribe un correo donde podamos responderte.';
-        }
-
-        return $errores;
+        return (isset(SolicitudRepository::DERECHOS[$valores['derecho']]) ? [] : ['derecho' => 'Elige qué quieres pedir.']) + FormularioPublico::errores(
+            $valores,
+            'Cuéntanos qué datos y de qué persona, en hasta ' . FormularioPublico::MAX_DETALLE . ' caracteres.',
+            'Escribe un correo donde podamos responderte.'
+        );
     }
 }

@@ -1,18 +1,7 @@
 <?php ob_start(); $activa = 2; include __DIR__ . '/_cabecera.php'; ?>
-<?php if ($sucesos === []): ?>
-<p class="vacio">No hay sucesos registrados en este lugar.</p>
-<?php else: ?>
-<table>
-    <thead><tr><th>Fecha</th><th>Suceso</th><th>Lugar</th></tr></thead>
-    <tbody>
-<?php foreach ($sucesos as $s): ?>
-        <tr>
-            <td><?= esc(fecha($s['fecha'])) ?></td>
-            <td><?= ancla_suceso($s) ?></td>
-            <td><?= esc($s['lugar_nombre']) ?></td>
-        </tr>
-<?php endforeach; ?>
-    </tbody>
-</table>
-<?php endif; ?>
+<?= tabla(['Fecha', 'Suceso', 'Lugar'], $sucesos, static fn(array $s): array => [
+    esc(fecha($s['fecha'])),
+    ancla_suceso($s),
+    esc($s['lugar_nombre']),
+], 'No hay sucesos registrados en este lugar.') ?>
 <?php $content = ob_get_clean(); $title = 'Sucesos · ' . $lugar['nombre']; include __DIR__ . '/../_layout.php';

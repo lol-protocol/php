@@ -48,6 +48,7 @@ suite.runAll().then(results => {
 Aunque actualmente los tests están diseñados para el navegador, pueden adaptarse para Node.js:
 
 ```javascript
+// animation-validation.js extiende SuiteBase (suite-base.js), que en el navegador es global.
 const AnimationTestSuite = require('./animation-validation.js');
 const suite = new AnimationTestSuite();
 suite.runAll();

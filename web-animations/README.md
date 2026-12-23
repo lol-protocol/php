@@ -37,6 +37,7 @@ web-animations/
 │       │                              gradients.css, animations.css (common.css)
 │       └── animation-templates.js     Plantillas para generar animaciones nuevas
 ├── bin/
+│   ├── armar-comun.js                 Lo que comparten los dos build-common (unir módulos, --comprobar)
 │   ├── build-common.js                Arma common.js desde src/helpers/common/*.js (--comprobar valida)
 │   └── build-common-css.js            Arma common.css desde src/helpers/common/*.css (--comprobar valida)
 ├── tests/

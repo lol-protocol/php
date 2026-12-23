@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Cli\PedidosRetiro;
 
+use App\Cli\Consola;
 use App\Repositories\Genealogy\RetiroRepository;
 
 /**
@@ -16,7 +17,7 @@ final class AvisoDeNuevos
     {
         $nuevos = $repo->avisarNuevos();
         if ($nuevos !== []) {
-            echo count($nuevos) === 1 ? "Llegó 1 pedido de retiro:\n" : 'Llegaron ' . count($nuevos) . " pedidos de retiro:\n";
+            echo Consola::cuantos(count($nuevos), "Llegó %d pedido de retiro:\n", "Llegaron %d pedidos de retiro:\n");
             foreach ($nuevos as $n) {
                 printf("  n.º %d  %s %d  «%s»\n", $n['id'], $n['tipo'], $n['recurso_id'], RetiroRepository::MOTIVOS[$n['motivo']] ?? $n['motivo']);
             }

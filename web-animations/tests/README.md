@@ -7,6 +7,7 @@ Suite completa de tests automáticos para validación de calidad del proyecto.
 ```
 tests/
 ├── index.html                  # Interfaz web para ejecutar las suites manuales
+├── suite-base.js               # Lo que comparten las dos suites de abajo (conteo, resumen y exportes)
 ├── animation-validation.js     # Suite manual de validación de animaciones
 ├── accessibility-tests.js      # Suite manual de tests de accesibilidad
 ├── performance-tests.js        # Suite manual de rendimiento
@@ -196,7 +197,8 @@ console.log(suite.exportJSON());
 
 **Solución**:
 ```html
-<!-- Verifica que animation-validation.js está cargado -->
+<!-- Verifica que suite-base.js está cargado, y antes que animation-validation.js -->
+<script src="suite-base.js"></script>
 <script src="animation-validation.js"></script>
 ```
 

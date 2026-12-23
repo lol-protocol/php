@@ -76,31 +76,31 @@ class PhoneDirectoryCatalog
         return null;
     }
 
+    /**
+     * @param callable(Directory): bool $test
+     * @return array<string, Directory>
+     */
+    private function where(callable $test): array
+    {
+        return array_filter($this->directories, $test);
+    }
+
     /** @return array<string, Directory> */
     public function getByCountry(string $countryCode): array
     {
-        return array_filter(
-            $this->directories,
-            fn($dir) => $dir['country'] === strtoupper($countryCode)
-        );
+        return $this->where(fn($dir) => $dir['country'] === strtoupper($countryCode));
     }
 
     /** @return array<string, Directory> */
     public function getByYear(int $year): array
     {
-        return array_filter(
-            $this->directories,
-            fn($dir) => $dir['year'] === $year
-        );
+        return $this->where(fn($dir) => $dir['year'] === $year);
     }
 
     /** @return array<string, Directory> */
     public function getByYearRange(int $startYear, int $endYear): array
     {
-        return array_filter(
-            $this->directories,
-            fn($dir) => $dir['year'] >= $startYear && $dir['year'] <= $endYear
-        );
+        return $this->where(fn($dir) => $dir['year'] >= $startYear && $dir['year'] <= $endYear);
     }
 
     /**
@@ -119,8 +119,8 @@ class PhoneDirectoryCatalog
     {
         $totalPages = array_sum(array_column($this->directories, 'estimatedPages'));
         $totalEntries = array_sum(array_column($this->directories, 'estimatedEntries'));
-        $countries = array_unique(array_column($this->directories, 'country'));
-        $years = array_unique(array_column($this->directories, 'year'));
+        $countries = $this->getCountriesList();
+        $years = $this->getYearsList();
 
         return [
             'totalDirectories' => count($this->directories),
