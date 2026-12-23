@@ -106,6 +106,11 @@ class Perceptron:
             inicio = [i == 0 for i in range(len(palabras))]
         return norm, inicio
 
+    def _con_marcas(self, palabras):
+        """Lo de `preparar`, más las formas normalizadas y las originales con las marcas de inicio y fin."""
+        norm, inicio = self.preparar(palabras)
+        return norm, inicio, [*INICIO, *norm, *FIN], [*INICIO, *palabras, *FIN]
+
     def _sin_tilde(self, palabra):
         if palabra in self.vocabulario:
             return palabra
@@ -182,9 +187,7 @@ class Perceptron:
         """
         restricciones = restricciones or {}
         ant, ant2 = INICIO
-        norm, inicio = self.preparar(palabras)
-        contexto = list(INICIO) + norm + list(FIN)
-        originales = list(INICIO) + list(palabras) + list(FIN)
+        norm, inicio, contexto, originales = self._con_marcas(palabras)
         salida = []
         for i, palabra in enumerate(norm):
             permitidas = restricciones.get(i)
@@ -268,9 +271,7 @@ class Perceptron:
             aciertos = total = 0
             for palabras, etiquetas in oraciones:
                 ant, ant2 = INICIO
-                norm, inicio = self.preparar(palabras)
-                contexto = list(INICIO) + norm + list(FIN)
-                originales = list(INICIO) + list(palabras) + list(FIN)
+                norm, inicio, contexto, originales = self._con_marcas(palabras)
                 for i, palabra in enumerate(norm):
                     adivinada = self.fija(palabra, palabras[i])
                     if adivinada is None:
