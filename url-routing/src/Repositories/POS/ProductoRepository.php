@@ -30,11 +30,7 @@ final class ProductoRepository extends Repository
             [$id]
         );
 
-        if ($row !== null) {
-            $row['activo'] = (bool)$row['activo'];
-        }
-
-        return $row;
+        return $row === null ? null : self::conBooleano('activo')($row);
     }
 
     /** @return list<array> active products whose name matches */

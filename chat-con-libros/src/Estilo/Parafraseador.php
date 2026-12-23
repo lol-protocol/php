@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ChatLibros\Estilo;
 
+use ChatLibros\Busqueda\Indice;
 use ChatLibros\Texto\Idioma;
 
 /**
@@ -39,16 +40,16 @@ final class Parafraseador
 
     /**
      * @param Idioma $idioma el idioma del libro (sus comillas y su escritura)
-     * @param array<string,float> $pesos peso de cada término de búsqueda (su idf en el libro); uno sin peso vale 1
+     * @param Indice|null $indice de él sale el peso de cada término de búsqueda (su idf en el libro); sin él, todos valen 1
      * @param float $castigoPregunta por cuánto se multiplica el puntaje de una oración que es una pregunta
      */
     public function __construct(
         private readonly Idioma $idioma,
-        array $pesos = [],
+        ?Indice $indice = null,
         private readonly ?Modernizador $modernizador = null,
         float $castigoPregunta = 0.5,
     ) {
-        $this->elector = new ElectorDeOracion($idioma, $pesos, $castigoPregunta);
+        $this->elector = new ElectorDeOracion($idioma, $indice, $castigoPregunta);
     }
 
     /** Si el libro tiene tabla de modernización, y por tanto dos estilos. */

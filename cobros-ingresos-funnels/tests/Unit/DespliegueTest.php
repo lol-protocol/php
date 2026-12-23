@@ -129,4 +129,36 @@ final class DespliegueTest extends TestCase
         self::assertFileExists($this->destino . '/datos/dinamicos/respaldos/base-20251201-030000.dump');
         self::assertFileDoesNotExist($this->destino . '/datos/dinamicos/respaldos/base-20260101-000000.dump', 'los volcados locales no se copian al servidor');
     }
+
+    /** Carpetas que se pisan entre si: copiar el proyecto dentro de si mismo, o dejar el respaldo (que trae el .env) en la carpeta desplegada. */
+    public function testSeNiegaSiLasCarpetasEstanUnaDentroDeOtra(): void
+    {
+        $this->destinoConLoQueYaHabia();
+        $casos = [
+            'destino dentro del origen' => ["--destino={$this->origen}/copia", "--respaldos={$this->respaldos}"],
+            'destino igual al origen' => ["--destino={$this->origen}/", "--respaldos={$this->respaldos}"],
+            'respaldos dentro del destino' => ["--destino={$this->destino}", "--respaldos={$this->destino}/public/copias"],
+            'respaldos igual al destino' => ["--destino={$this->destino}", "--respaldos={$this->destino}"],
+            'respaldos dentro del origen' => ["--destino={$this->destino}", "--respaldos={$this->origen}/copias"],
+        ];
+        foreach ($casos as $caso => $argumentos) {
+            $resultado = $this->desplegar('--aplicar', ...$argumentos);
+
+            self::assertSame(1, $resultado['codigo'], "{$caso}: {$resultado['salida']}");
+            self::assertStringContainsString('dentro', $resultado['salida'], $caso);
+        }
+        self::assertDirectoryDoesNotExist($this->origen . '/copia');
+        self::assertDirectoryDoesNotExist($this->destino . '/public/copias');
+        self::assertStringEqualsFile($this->destino . '/public/index.php', '<?php // viejo', 'no se copio nada');
+    }
+
+    /** Un nombre que solo empieza igual ("destino-respaldos") no esta dentro de "destino". */
+    public function testUnaCarpetaHermanaConNombreParecidoSeAcepta(): void
+    {
+        $this->destinoConLoQueYaHabia();
+
+        $resultado = $this->desplegar('--aplicar', "--destino={$this->destino}", "--respaldos={$this->destino}-respaldos");
+
+        self::assertSame(0, $resultado['codigo'], $resultado['salida']);
+    }
 }

@@ -66,7 +66,7 @@ final class Argumentos
                 $cifrarPara = $texto;
                 $haciendoCopia = true;
             } elseif (($texto = Opciones::valor($argumento, 'sitios', '[a-z0-9_,]+')) !== null) {
-                $sitios = array_values(array_filter(explode(',', $texto), static fn(string $s): bool => $s !== ''));
+                $sitios = Config::lista($texto);
             } else {
                 return self::USO;
             }

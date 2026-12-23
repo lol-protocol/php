@@ -20,12 +20,12 @@ function main(array $argv): int
     try {
         $html = generarPrototipo();
     } catch (RuntimeException $error) {
-        fwrite(STDERR, 'ERROR ' . $error->getMessage() . "\n");
+        avisarError($error->getMessage());
         return 1;
     }
     if (in_array('--comprobar', $argv, true)) {
         if (!is_file(ARCHIVO_PROTOTIPO) || file_get_contents(ARCHIVO_PROTOTIPO) !== $html) {
-            fwrite(STDERR, "generado/prototipo.html no está al día: corre php citas-pos/bin/prototipo.php\n");
+            avisarError('generado/prototipo.html no está al día: corre php citas-pos/bin/prototipo.php');
             return 1;
         }
         echo "generado/prototipo.html está al día.\n";

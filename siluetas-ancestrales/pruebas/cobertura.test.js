@@ -12,6 +12,8 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CSV = join(RAIZ, '..', 'Listado-paises', 'priorizacion.csv');
 const mapa = JSON.parse(readFileSync(join(RAIZ, 'datos', 'paises-regiones.json'), 'utf8')).paises;
 const hayCsv = existsSync(CSV);
+// Un país inventado que solo tiene ropa genérica: así la prueba no depende de qué países siguen en amarillo.
+const mapaConGenerico = { ...mapa, QQ: { regiones: ['asia-sur'], etnias: ['indio-subcontinente'] } };
 
 test('leerCsv entiende comillas, comas dentro de un campo, comillas dobles y saltos de línea de Windows', () => {
   const filas = leerCsv('a,b,c\r\n1,"x, y",3\r\n"con ""comillas""",,z\n');
@@ -43,11 +45,11 @@ test('el semáforo distingue ropa propia del pueblo de ropa genérica de la regi
   const corea = coberturaDePais('KR', mapa);
   assert.ok(corea.propios.mujeres > 0 && corea.propios.hombres > 0);
   assert.equal(corea.estado, 'verde');
-  const noruega = coberturaDePais('MV', mapa); // Maldivas: solo «Europa» genérica
-  assert.deepEqual(noruega.propios, { mujeres: 0, hombres: 0 });
-  assert.ok(noruega.genericos.mujeres > 0 && noruega.genericos.hombres > 0);
-  assert.equal(noruega.estado, 'amarillo');
-  assert.equal(noruega.decadas, 0);
+  const generico = coberturaDePais('QQ', mapaConGenerico);
+  assert.deepEqual(generico.propios, { mujeres: 0, hombres: 0 });
+  assert.ok(generico.genericos.mujeres > 0 && generico.genericos.hombres > 0);
+  assert.equal(generico.estado, 'amarillo');
+  assert.equal(generico.decadas, 0);
   const sin = coberturaDePais('ZZ', mapa);
   assert.equal(sin.estado, 'rojo');
   assert.ok(sin.sinMapeo);
@@ -63,18 +65,18 @@ test('las décadas cubiertas se miden con la ropa propia, de mujer y de hombre a
 
 test('el informe ordena por prioridad, excluye los países excluidos y filtra por estado', () => {
   const paises = [
-    { codigo: 'MV', pais: 'Maldivas', prioridad: 25, excluido: false },
+    { codigo: 'QQ', pais: 'País genérico', prioridad: 25, excluido: false },
     { codigo: 'KR', pais: 'Corea del Sur', prioridad: 25, excluido: false },
     { codigo: 'FI', pais: 'Finlandia', prioridad: 20, excluido: false },
     { codigo: 'AF', pais: 'Afganistán', prioridad: 99, excluido: true },
   ];
-  const md = informeDeCobertura(paises, mapa);
+  const md = informeDeCobertura(paises, mapaConGenerico);
   assert.match(md, /3 países no excluidos/);
   assert.ok(!md.includes('Afganistán'));
-  assert.ok(md.indexOf('Corea del Sur') < md.indexOf('Maldivas') && md.indexOf('Maldivas') < md.indexOf('Finlandia'));
-  assert.match(informeDeCobertura(paises, mapa, { todos: true }), /Afganistán \(excluido\)/);
-  const rojos = informeDeCobertura(paises, mapa, { estado: 'amarillo' });
-  assert.ok(rojos.includes('Maldivas') && !rojos.includes('Corea del Sur'));
+  assert.ok(md.indexOf('Corea del Sur') < md.indexOf('País genérico') && md.indexOf('País genérico') < md.indexOf('Finlandia'));
+  assert.match(informeDeCobertura(paises, mapaConGenerico, { todos: true }), /Afganistán \(excluido\)/);
+  const rojos = informeDeCobertura(paises, mapaConGenerico, { estado: 'amarillo' });
+  assert.ok(rojos.includes('País genérico') && !rojos.includes('Corea del Sur'));
 });
 
 test('bin/cobertura.js imprime el informe y falla con un mensaje claro si algo está mal', { skip: !hayCsv && 'no está Listado-paises/' }, () => {
@@ -107,5 +109,17 @@ test('las etnias a las que se les dio prefijos siguen vistiendo a hombres y muje
       assert.ok(etnia.prefijos.some((x) => p.atuendo.startsWith(x)), `${id} (semilla ${semilla}) se vistió con ${p.atuendo}, que no es de su pueblo`);
     }
     assert.deepEqual([...sexos].sort(), ['f', 'm'], `${id} debería salir en los dos sexos`);
+  }
+});
+
+test('ningún país no excluido queda sin ropa propia de mujer y de hombre', { skip: !hayCsv && 'no está Listado-paises/' }, () => {
+  const faltan = leerPrioridades(readFileSync(CSV, 'utf8')).filter((p) => !p.excluido && coberturaDePais(p.codigo, mapa).estado !== 'verde');
+  assert.deepEqual(faltan.map((p) => p.pais), []);
+});
+
+test('una persona maldiva se viste con ropa de su pueblo, y la del subcontinente no usa la suya', () => {
+  for (let semilla = 1; semilla <= 10; semilla++) for (const sexo of ['f', 'm']) {
+    assert.match(generarPersona({ semilla, etnia: 'maldivo', sexo, edad: 35 }).atuendo, /^maldiv/);
+    assert.doesNotMatch(generarPersona({ semilla, etnia: 'indio-subcontinente', sexo, edad: 35 }).atuendo, /^maldiv/);
   }
 });

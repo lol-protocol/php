@@ -6,6 +6,7 @@ namespace App\Cli\Solicitudes;
 
 use App\Cli\Consola;
 use App\Repositories\Genealogy\SolicitudRepository;
+use App\Support\Nucleo\Tiempo;
 
 /** Lo que solo lee: una solicitud (`--ver`), las que llegaron (`--solo-nuevas`) y las que esperan (sin opciones). */
 final class Consultar
@@ -51,13 +52,12 @@ final class Consultar
         }
         echo count($pendientes) === 1 ? "1 solicitud de datos espera respuesta:\n" : count($pendientes) . " solicitudes de datos esperan respuesta:\n";
         foreach ($pendientes as $p) {
-            $horas = $p['horas'];
             printf(
                 "  n.º %d  %s  persona %d  lleva %s\n",
                 $p['id'],
                 $p['derecho'],
                 $p['persona_id'],
-                $horas < 24 ? "{$horas} h" : intdiv($horas, 24) . ' d ' . ($horas % 24) . ' h'
+                Tiempo::duracion($p['horas'])
             );
         }
         echo "\nLéelas con: php bin/solicitudes.php --ver=N (y recuerda comprobar quién pide: docs/SOLICITUDES.md).\n";

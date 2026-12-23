@@ -63,16 +63,13 @@ final class BuscadorDePasajes {
 
     /** Búsqueda por párrafos con BM25: ordena BM25 y cada pasaje tiene que pasar el umbral con su coseno (ver BuscadorDePasajes.php). */
     private List<Conversador.Cita> porBm25(List<String> terminos, int max) {
-        Map<Integer, Double> coseno = new java.util.HashMap<>();
-        for (Indice.Resultado r : indice.buscar(terminos, unidades.size())) {
-            coseno.put(r.pasaje(), r.puntaje());
-        }
+        double[] coseno = indice.cosenos(terminos);
         List<Conversador.Cita> citas = new ArrayList<>();
         for (Indice.Resultado r : indice.buscarBm25(terminos, unidades.size())) {
             if (citas.size() >= max) {
                 break;
             }
-            double c = coseno.getOrDefault(r.pasaje(), 0.0);
+            double c = coseno[r.pasaje()];
             if (c >= umbral) {
                 citas.add(resultado(r.pasaje(), c));
             }

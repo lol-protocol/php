@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+use ParsingFbInMas\Lote;
+
+/** Lote: cuándo dos direcciones son la misma página. */
+return [
+    'esUrl' => static function (): void {
+        igual('esUrl: https', true, Lote::esUrl('https://www.facebook.com/ana'));
+        igual('esUrl: ftp', true, Lote::esUrl('ftp://x/y'));
+        igual('esUrl: una ruta', false, Lote::esUrl('muestras/facebook.html'));
+        igual('esUrl: una ruta de Windows', false, Lote::esUrl('C:\\datos\\a.html'));
+    },
+
+    'subdominios de idioma o país' => static function (): void {
+        // Subdominios de idioma o país: el mismo perfil, y la exclusión debe alcanzarlo
+        foreach (['https://es-la.facebook.com/juan.soto', 'https://pt-br.facebook.com/Juan.Soto/', 'https://cl.linkedin.com/in/juan-soto'] as $copia) {
+            $esperada = str_contains($copia, 'linkedin') ? 'linkedin.com/in/juan-soto' : 'facebook.com/juan.soto';
+            igual("claveUrl: {$copia} es el mismo perfil que sin subdominio", $esperada, Lote::claveUrl($copia));
+        }
+        igual('claveUrl: un subdominio corto de otro sitio no se toca', 'ca.mastodon.social/@ana', Lote::claveUrl('https://ca.mastodon.social/@ana'));
+        igual('claveUrl: «mi.facebook.com.evil.example» no se confunde con Facebook', 'mi.facebook.com.evil.example/x', Lote::claveUrl('https://mi.facebook.com.evil.example/x'));
+    },
+
+    'el mismo perfil con otra forma' => static function (): void {
+        foreach ([
+            'https://x.com/Ana?s=20' => 'twitter.com/ana',
+            'https://fb.com/profile.php?id=123&ref=x' => 'facebook.com/profile.php?id=123',
+            'https://www.linkedin.com/in/Juan-Soto/?trk=public_profile' => 'linkedin.com/in/juan-soto',
+            'https://cl.linkedin.com/in/juan-soto/es' => 'linkedin.com/in/juan-soto',
+            'https://www.instagram.com/ana.p/?hl=es&igsh=abc' => 'instagram.com/ana.p',
+        ] as $entrada => $clave) {
+            igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
+        }
+    },
+
+    'Wikidata: las tres formas de la misma entidad y el parámetro de idioma' => static function (): void {
+        foreach (['https://www.wikidata.org/entity/Q42', 'http://www.wikidata.org/wiki/Special:EntityData/Q42', 'https://www.wikidata.org/wiki/Special:EntityData/Q42.json', 'https://m.wikidata.org/wiki/Q42?uselang=es'] as $forma) {
+            igual("claveUrl: {$forma} es Q42", 'wikidata.org/wiki/q42', Lote::claveUrl($forma));
+        }
+        igual('claveUrl: Q4 no es Q42', 'wikidata.org/wiki/q4', Lote::claveUrl('https://www.wikidata.org/entity/Q4'));
+    },
+
+    'pestañas y parámetros de idioma: valen para excluir, no para detectar repetidas' => static function (): void {
+        foreach ([
+            'https://www.facebook.com/juan.soto/about' => 'facebook.com/juan.soto',
+            'https://www.facebook.com/Juan.Soto/photos/?locale=es_LA' => 'facebook.com/juan.soto',
+            'https://twitter.com/ana/with_replies' => 'twitter.com/ana',
+            'https://www.tiktok.com/@ana?lang=es' => 'tiktok.com/@ana',
+            'https://github.com/ana?tab=repositories' => 'github.com/ana',
+            'https://www.facebook.com/groups/about' => 'facebook.com/groups/about',
+            'https://twitter.com/ana/status/1' => 'twitter.com/ana/status/1',
+        ] as $entrada => $clave) {
+            igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
+        }
+        igual('claveUrl: en repetidas, la pestaña «/about» no se confunde con el perfil', 'facebook.com/juan.soto/about', Lote::claveUrl('https://www.facebook.com/juan.soto/about', true));
+        igual('claveUrl: «/in/juan-soto/details» (otra página) no se confunde con el perfil', 'linkedin.com/in/juan-soto/details', Lote::claveUrl('https://www.linkedin.com/in/juan-soto/details'));
+    },
+
+    'páginas y personas distintas no se confunden' => static function (): void {
+        igual('claveUrl: profile.php?id=1 y ?id=2 son personas distintas', true, Lote::claveUrl('https://www.facebook.com/profile.php?id=1') !== Lote::claveUrl('https://www.facebook.com/profile.php?id=2'));
+        igual('claveUrl: el id de profile.php se conserva aunque haya rastreo', Lote::claveUrl('https://facebook.com/profile.php?id=7'), Lote::claveUrl('https://m.facebook.com/profile.php?utm_source=x&id=7&fbclid=Z'));
+        igual('claveUrl: dos páginas distintas no se confunden', true, Lote::claveUrl('https://x.com/ana') !== Lote::claveUrl('https://x.com/ana2'));
+    },
+
+    'enlaces antiguos con #!/: cada perfil con su clave' => static function (): void {
+        igual('claveUrl: dos perfiles con #!/ no se confunden con el dominio', true, Lote::claveUrl('https://twitter.com/#!/ana') !== Lote::claveUrl('https://twitter.com/#!/beto') && Lote::claveUrl('https://twitter.com/#!/ana') !== 'twitter.com');
+        igual('claveUrl: un fragmento normal sigue ignorándose', Lote::claveUrl('https://x.com/ana'), Lote::claveUrl('https://x.com/ana#about'));
+        $vistosHash = [];
+        igual('repetida: dos perfiles con #!/ distintos no son repetidos', [false, false, true], [Lote::repetida('https://twitter.com/#!/ana', $vistosHash), Lote::repetida('https://twitter.com/#!/beto', $vistosHash), Lote::repetida('https://twitter.com/#!/ana', $vistosHash)]);
+    },
+
+    'los parámetros de rastreo se descartan solo donde lo son' => static function (): void {
+        igual('claveUrl: ?t= o ?s= en otro sitio elige la página: no se descarta', true, Lote::claveUrl('https://example.org/perfil?t=ana') !== Lote::claveUrl('https://example.org/perfil?t=beto'));
+        igual('claveUrl: en X, ?s= y ?t= sí son de rastreo', Lote::claveUrl('https://x.com/ana'), Lote::claveUrl('https://x.com/ana?s=20&t=AbCdEf'));
+        igual('claveUrl: en Facebook, ?ref= es de rastreo; en otro sitio no', [true, false], [
+            Lote::claveUrl('https://www.facebook.com/ana?ref=bookmarks') === Lote::claveUrl('https://facebook.com/ana'),
+            Lote::claveUrl('https://example.org/ana?ref=1') === Lote::claveUrl('https://example.org/ana'),
+        ]);
+        igual('claveUrl: en YouTube, ?si= es de rastreo', Lote::claveUrl('https://youtube.com/@ana'), Lote::claveUrl('https://youtube.com/@ana?si=XYZ'));
+    },
+
+    'páginas repetidas' => static function (): void {
+        $vistos = [];
+        igual('repetida: la primera vez no, la segunda (con otra forma de la URL) sí', [false, true, true], [
+            Lote::repetida('https://www.instagram.com/ana/', $vistos),
+            Lote::repetida('https://instagram.com/ana?igshid=XYZ', $vistos),
+            Lote::repetida('https://m.instagram.com/Ana#x', $vistos),
+        ]);
+        igual('repetida: una URL nula nunca es repetida', [false, false], [Lote::repetida(null, $vistos), Lote::repetida(null, $vistos)]);
+        // Los identificadores que distinguen mayúsculas no se confunden al deduplicar; la exclusión sigue siendo de más
+        $vistosYt = [];
+        igual('repetida: dos videos cuyo id solo difiere en mayúsculas no son repetidos', [false, false], [Lote::repetida('https://youtube.com/watch?v=aBcDeFgHiJk', $vistosYt), Lote::repetida('https://youtube.com/watch?v=ABCDEFGHIJK', $vistosYt)]);
+        igual('repetida: el usuario (primer tramo) sí ignora mayúsculas', [false, true], [Lote::repetida('https://www.instagram.com/Ana/p/AbC/', $vistosYt), Lote::repetida('https://instagram.com/ana/p/AbC', $vistosYt)]);
+    },
+];

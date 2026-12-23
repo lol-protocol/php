@@ -77,22 +77,14 @@ final class PosicionesDeUnaFecha
         $o = self::leerOpciones($opciones);
         $anioCalculo = self::anioDeCalculo($anio, $mes, $dia, $calendario, $o['anioDesdeMarzo']);
         $jdMedianoche = Calendario::validarFecha($anioCalculo, $mes, $dia, $calendario) - $o['zona'] / 24;
-        $fechaCalculada = ['anio' => $anioCalculo, 'mes' => $mes, 'dia' => $dia, 'calendario' => $calendario];
         $hora = self::leerHora($opciones['hora'] ?? null);
-        if ($hora !== null) {
-            $exacta = Posiciones::posiciones($jdMedianoche + $hora / 24, $o['sistema']);
-            $exacta['preciso'] = true;
-            $exacta['signos'] = [];
-            foreach (Modelo::cuerpos() as $cuerpo) {
-                $exacta['signos'][$cuerpo] = [$exacta['cuerpos'][$cuerpo]['signo']];
-            }
-            $exacta['fecha_calculada'] = $fechaCalculada;
-            return $exacta;
-        }
-        $alMediodia = Posiciones::posiciones($jdMedianoche + 0.5, $o['sistema']);
-        $alMediodia['preciso'] = false;
-        $alMediodia['signos'] = Posiciones::signosDelDia($jdMedianoche, $o['sistema']);
-        $alMediodia['fecha_calculada'] = $fechaCalculada;
-        return $alMediodia;
+        $resultado = Posiciones::posiciones($jdMedianoche + ($hora ?? 12) / 24, $o['sistema']);
+        $resultado['preciso'] = $hora !== null;
+        // Con la hora exacta cada cuerpo está en un solo signo: la misma forma que signosDelDia(), con listas de uno.
+        $resultado['signos'] = $hora !== null
+            ? array_map(static fn (array $cuerpo): array => [$cuerpo['signo']], $resultado['cuerpos'])
+            : Posiciones::signosDelDia($jdMedianoche, $o['sistema']);
+        $resultado['fecha_calculada'] = ['anio' => $anioCalculo, 'mes' => $mes, 'dia' => $dia, 'calendario' => $calendario];
+        return $resultado;
     }
 }

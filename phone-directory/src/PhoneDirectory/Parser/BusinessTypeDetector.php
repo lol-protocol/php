@@ -74,7 +74,7 @@ final class BusinessTypeDetector
             if (empty($markers)) {
                 $this->patternCache[$language] = null;
             } else {
-                $pattern = '\\b(' . implode('|', array_map(fn($m) => preg_quote($m, '/'), $markers)) . ')\\b';
+                $pattern = '\\b(' . RegexAlternation::of($markers) . ')\\b';
                 $this->patternCache[$language] = '/' . $pattern . '/iu';
             }
         }

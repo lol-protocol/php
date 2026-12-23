@@ -1,6 +1,6 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 00-CONTEXTO_IA.md	🤖 Contexto para otra IA: `interruptores/`	42	35	Markdown			no	no	🤖	n/a	📄🔣
-01-CAMBIOS.md	🧽 Cambios del pulido	59	50	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎	n/a	📄🔣
+01-CAMBIOS.md	🧽 Cambios del pulido	64	54	Markdown			no	no	🧽✅➖🧪🔍🧹➕🧩🖥️🔎📈	n/a	📄🔣
 02-PENDIENTES.md	📌 Pendientes de `interruptores/`	15	12	Markdown			no	no	📌🔴🟡🟢	n/a	📄🔣
 CONTRATO.md	Contrato para quien consume los interruptores	45	32	Markdown			no	no		n/a	📄
 FUNCIONES.md	Listado de funciones por plataforma	951	699	Markdown			no	no		n/a	📄
@@ -23,7 +23,7 @@ pruebas/casos/catalogo.php	Catálogo (la carga pruebas/ejecutar.php: comparte su
 pruebas/casos/congelar.php	Instantánea del estado (congelar) y rendimiento (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	34	26	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/dependencia-de-opcion.php	Dependencias de una opción: la tarjeta depende de Stripe (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	23	16	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/dependencias.php	Dependencias (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	48	34	PHP		100	sí	no		es prueba	💬🧪
-pruebas/casos/escenas.php	Escenas (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	56	43	PHP		100	sí	no		es prueba	💬🧪
+pruebas/casos/escenas.php	Escenas (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	65	50	PHP		100	sí	no		es prueba	💬🧪
 pruebas/casos/funciones-md.php	FUNCIONES.md (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	9	3	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/ip.php	Ip: lo que se guarda en el registro (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	12	5	PHP		90	sí	no		es prueba	💬🧪📏
 pruebas/casos/opciones.php	Opciones (la carga pruebas/ejecutar.php: comparte sus variables y funciones).	36	27	PHP		90	sí	no		es prueba	💬🧪📏
@@ -52,7 +52,7 @@ src/CargadorEscenas.php	Lee escenas.json y comprueba que cada escena nombre refs
 src/ConReloj.php	La hora de la clase, que las pruebas pueden fijar: sin reloj propio se usa `time()`.	17	10	PHP		65	sí	no		no	💬📏
 src/Consola.php	Lo que repiten los scripts de bin/: avisar del uso y salir con el código que corresponde (2 = mal uso, 1 = falló).	23	15	PHP		65	sí	no		no	💬📏
 src/Escenas.php	Escenas: conjuntos de cambios con nombre (mantenimiento, apagado de emergencia, campaña…), definidos en escenas.json.	101	59	PHP		100	sí	no		sí	💬🧪
-src/EscenasUltima.php	La última escena aplicada (var/ultima-escena.json) y cómo se deshace.	58	39	PHP		75	sí	no		no	💬
+src/EscenasUltima.php	La última escena aplicada (var/ultima-escena.json) y cómo se deshace.	88	67	PHP		75	sí	no		no	💬
 src/Excepciones.php	El id pedido no existe en catalogo.json.	15	8	PHP		65	sí	no		no	💬📏
 src/GeneradorFunciones.php	Escribe FUNCIONES.md (el listado de funciones por plataforma) a partir de catalogo.json.	91	74	PHP		75	sí	no		no	💬
 src/Intentos.php	Los intentos fallidos de entrada de un usuario, por origen: quién está bloqueado y cuándo caducan los fallos.	34	21	PHP		65	sí	no		no	💬📏

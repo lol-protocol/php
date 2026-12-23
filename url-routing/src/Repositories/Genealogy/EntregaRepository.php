@@ -7,8 +7,8 @@ namespace App\Repositories\Genealogy;
 use App\Repositories\Genealogy\Entrega\Acceso;
 use App\Repositories\Genealogy\Entrega\Clave;
 use App\Repositories\Genealogy\Entrega\Gestion;
+use App\Repositories\Genealogy\Supresion\Requisitos;
 use App\Repositories\Repository;
-use App\Support\Datos\Database;
 use App\Support\Nucleo\Tiempo;
 
 /**
@@ -60,12 +60,10 @@ final class EntregaRepository extends Repository
         $token = bin2hex(random_bytes(32));
         $clave = self::claveNueva();
         $hash = password_hash(self::normalizar($clave), PASSWORD_DEFAULT);
-        $vence = Tiempo::marca($ahora + $dias * 86400);
+        $vence = Tiempo::marca($ahora + $dias * Tiempo::DIA);
 
         $numero = $this->db->transaccionConReintento(function () use ($personaId, $token, $hash, $ahora, $vence): int {
-            if ($this->db->fetchValue('SELECT 1 FROM personas WHERE id = ?', [$personaId]) === null) {
-                throw new \DomainException("No existe la persona {$personaId}.");
-            }
+            (new Requisitos($this->db, $this->privacidad))->exigirPersona($personaId);
             $numero = $this->db->siguienteNumero('entregas_persona', 'id');
             $this->db->execute(
                 'INSERT INTO entregas_persona (id, persona_id, token_hash, clave_hash, creada_en, vence_en) VALUES (?, ?, ?, ?, ?, ?)',
@@ -73,7 +71,7 @@ final class EntregaRepository extends Repository
             );
 
             return $numero;
-        }, Database::INTENTOS_DE_NUMERO);
+        });
 
         return ['id' => $numero, 'token' => $token, 'clave' => $clave, 'vence_en' => $vence];
     }

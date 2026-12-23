@@ -36,7 +36,7 @@ trait Confirmacion
         }
         [$lineas, $moneda, $total] = $resumen;
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        if (!$this->esPost()) {
             return view('pos/checkout/confirm', ['lineas' => $lineas, 'moneda' => $moneda, 'total' => $total, 'direccion' => $direccion]);
         }
 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support\Seguridad\RateLimiter;
 
+use App\Support\Nucleo\Config;
+
 /**
  * La IP del cliente. Client-supplied headers (X-Forwarded-For) are only honored
  * when the direct peer is a proxy listed in TRUSTED_PROXIES; otherwise any
@@ -36,7 +38,6 @@ final class IpCliente
     /** @return string[] */
     private static function proxiesDeConfianza(): array
     {
-        $raw = (string)getenv('TRUSTED_PROXIES');
-        return array_values(array_filter(array_map('trim', explode(',', $raw)), fn($ip) => $ip !== ''));
+        return Config::lista((string)Config::get('TRUSTED_PROXIES', ''));
     }
 }

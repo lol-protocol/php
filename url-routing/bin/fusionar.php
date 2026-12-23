@@ -48,18 +48,23 @@ $etiqueta = static function (int $id) use ($tipo, $db, $privacidad): ?string {
 
     return $persona === null ? null : "{$persona['nombres']} {$persona['apellidos']}";
 };
-foreach (['Duplicado (desaparece)' => $duplicado, 'Queda' => $vigente] as $que => $id) {
-    $nombre = $etiqueta((int)$id);
-    if ($nombre === null) {
-        Consola::salir('No existe ' . ($tipo === 'grupo' ? 'el grupo' : 'la persona') . " {$id}.\n");
+try {
+    foreach (['Duplicado (desaparece)' => $duplicado, 'Queda' => $vigente] as $que => $id) {
+        $nombre = $etiqueta((int)$id);
+        if ($nombre === null) {
+            Consola::salir('No existe ' . ($tipo === 'grupo' ? 'el grupo' : 'la persona') . " {$id}.\n");
+        }
+        echo "{$que}: {$id} {$nombre}\n";
     }
-    echo "{$que}: {$id} {$nombre}\n";
-}
 
-$fusion = $tipo === 'grupo' ? new FusionGrupoRepository($db) : new FusionRepository($db);
-echo "Se mueve a {$vigente}:\n";
-foreach ($fusion->resumen((int)$duplicado) as $que => $cuantas) {
-    echo "  {$que}: {$cuantas}\n";
+    $fusion = $tipo === 'grupo' ? new FusionGrupoRepository($db) : new FusionRepository($db);
+    echo "Se mueve a {$vigente}:\n";
+    foreach ($fusion->resumen((int)$duplicado) as $que => $cuantas) {
+        echo "  {$que}: {$cuantas}\n";
+    }
+} catch (\PDOException) {
+    // Only what is read: an error of the merge itself must show what it is.
+    Consola::baseNoLista($tipo === 'grupo' ? 'los grupos' : 'las personas');
 }
 
 if (!in_array('--confirmar', $argv, true)) {
@@ -73,4 +78,4 @@ try {
     Consola::salir($e->getMessage() . "\n");
 }
 
-echo "Fusionadas: /{$duplicado}/ redirige ahora a /{$vigente}/.\n";
+echo ($tipo === 'grupo' ? 'Fusionados' : 'Fusionadas') . ": /{$duplicado}/ redirige ahora a /{$vigente}/.\n";

@@ -59,7 +59,8 @@ final class Dialogo
         }
 
         $historial = array_slice($historial, -self::MAX_HISTORIAL);
-        $pasajes = $this->conversador->pasajesPara($this->consulta($pregunta, $historial), self::MAX_PASAJES_IA);
+        $consulta = $this->consulta($pregunta, $historial);
+        $pasajes = $this->conversador->pasajesPara($consulta, self::MAX_PASAJES_IA);
         if ($pasajes === []) {
             return self::respuesta($this->conversador->noEncuentro($pregunta), 'busqueda');
         }
@@ -72,11 +73,12 @@ final class Dialogo
             $libro = $this->conversador->libro();
             $texto = $this->generador->generar($libro->titulo, $libro->autor, $pregunta, $citas, $historial);
         } catch (GeneradorError $e) {
+            // Con la misma consulta que encontró los pasajes: una pregunta corta, sola, no encontraría nada.
             return self::respuesta(
-                $this->conversador->responder($pregunta),
+                $this->conversador->citar($consulta),
                 'busqueda',
                 [],
-                'No pude consultar a Claude: ' . $e->getMessage() . ' Te muestro lo que dice el libro.',
+                $this->conversador->avisoDeFalloIa($pregunta, $e->getMessage()),
             );
         }
         return self::respuesta($texto, 'ia', $citas);

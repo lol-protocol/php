@@ -66,16 +66,16 @@ $uso = "Uso: php bin/cruzar.php a.jsonl b.jsonl [--idioma=spa] [--excluir=lista.
 Cli::validar(array_slice($argv, 1), ['--idioma=', '--umbral=', '--anios=', '--palabras=', '--excluir='], $uso);
 
 foreach (array_slice($argv, 1) as $arg) {
-    if (str_starts_with($arg, '--idioma=')) {
-        $idioma = substr($arg, 9);
-    } elseif (str_starts_with($arg, '--umbral=')) {
-        $umbral = Cli::decimal('--umbral', substr($arg, 9));
-    } elseif (str_starts_with($arg, '--anios=')) {
-        $anios = Cli::entero('--anios', substr($arg, 8), 0);
-    } elseif (str_starts_with($arg, '--palabras=')) {
-        $palabras = Cli::entero('--palabras', substr($arg, 11), 1);
-    } elseif (str_starts_with($arg, '--excluir=')) {
-        $exclusiones = Cli::exclusiones(substr($arg, 10));
+    if (($valor = Cli::valor($arg, '--idioma')) !== null) {
+        $idioma = $valor;
+    } elseif (($valor = Cli::valor($arg, '--umbral')) !== null) {
+        $umbral = Cli::decimal('--umbral', $valor);
+    } elseif (($valor = Cli::valor($arg, '--anios')) !== null) {
+        $anios = Cli::entero('--anios', $valor, 0);
+    } elseif (($valor = Cli::valor($arg, '--palabras')) !== null) {
+        $palabras = Cli::entero('--palabras', $valor, 1);
+    } elseif (($valor = Cli::valor($arg, '--excluir')) !== null) {
+        $exclusiones = Cli::exclusiones($valor);
     } else {
         $archivos[] = $arg;
     }

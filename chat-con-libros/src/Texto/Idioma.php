@@ -42,7 +42,7 @@ final class Idioma
     /** @var array<string,string> palabra normalizada → su raíz (ver raiz) */
     private array $raices = [];
 
-    /** @var array<string,list<string>> corrida escrita (chino o japonés) → sus términos (ver formas) */
+    /** @var array<string,string> corrida escrita (chino o japonés) → sus términos, separados por tabuladores (ver formas) */
     private array $cjk = [];
 
     /** Cómo se saca la raíz de una palabra (no se usa en chino ni japonés). */
@@ -158,7 +158,9 @@ final class Idioma
         foreach ($m[0] as $escrita) {
             if ($this->escritura === 'cjk') {
                 // Las ventanas de un libro largo se solapan: la misma corrida de caracteres sale varias veces, y se parte una sola.
-                foreach ($this->cjk[$escrita] ??= $this->terminosCjk($this->normalizadas[$escrita] ??= $this->normalizar($escrita)) as $t) {
+                // Se recuerda como una sola cadena: en arrays, los de un libro largo ocupaban decenas de MB.
+                $juntos = $this->cjk[$escrita] ??= implode("\t", $this->terminosCjk($this->normalizar($escrita)));
+                foreach ($juntos === '' ? [] : explode("\t", $juntos) as $t) {
                     $formas[] = [$t, $t];
                 }
             } else {

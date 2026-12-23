@@ -11,41 +11,37 @@
 
   const esNode = typeof module !== 'undefined' && module.exports;
   const RUIDO = esNode ? require('./texturas/ruido.js') : raiz.AstrosTexturasRuido;
-  const { crearRng, semillaDe, ruido3, fbm, muestraEsfera, hexARgb, rampa, temperaturaARgb } = RUIDO;
   const FORMAS = esNode ? require('./texturas/formas.js') : raiz.AstrosTexturasFormas;
-  const { formaCrater, valorCrater, DENSIDAD_CRATERES, estamparCrateres, DENSIDAD_VOLCANES, INTENSIDAD_VOLCANES, perfilVolcan, estamparVolcanes } = FORMAS;
   const RELIEVE = esNode ? require('./texturas/relieve.js') : raiz.AstrosTexturasRelieve;
-  const { generarRelieve, TOPE_INCLINACION, normalesDeAltura, generarNormales, generarCapaNubes, generarAnillo } = RELIEVE;
   const GENERAR = esNode ? require('./texturas/generar.js') : raiz.AstrosTexturasGenerar;
-  const { generarTextura } = GENERAR;
 
   const API = {
-    crearRng: crearRng,
-    semillaDe: semillaDe,
-    ruido3: ruido3,
-    fbm: fbm,
-    muestraEsfera: muestraEsfera,
-    hexARgb: hexARgb,
-    rampa: rampa,
-    temperaturaARgb: temperaturaARgb,
-    generarTextura: generarTextura,
-    formaCrater: formaCrater,
-    perfilVolcan: perfilVolcan,
-    estamparVolcanes: estamparVolcanes,
-    DENSIDAD_VOLCANES: DENSIDAD_VOLCANES,
-    INTENSIDAD_VOLCANES: INTENSIDAD_VOLCANES,
-    valorCrater: valorCrater,
-    estamparCrateres: estamparCrateres,
-    DENSIDAD_CRATERES: DENSIDAD_CRATERES,
-    TOPE_INCLINACION: TOPE_INCLINACION,
-    generarRelieve: generarRelieve,
-    normalesDeAltura: normalesDeAltura,
-    generarNormales: generarNormales,
-    generarCapaNubes: generarCapaNubes,
-    generarAnillo: generarAnillo
+    crearRng: RUIDO.crearRng,
+    semillaDe: RUIDO.semillaDe,
+    ruido3: RUIDO.ruido3,
+    fbm: RUIDO.fbm,
+    muestraEsfera: RUIDO.muestraEsfera,
+    hexARgb: RUIDO.hexARgb,
+    rampa: RUIDO.rampa,
+    temperaturaARgb: RUIDO.temperaturaARgb,
+    generarTextura: GENERAR.generarTextura,
+    formaCrater: FORMAS.formaCrater,
+    perfilVolcan: FORMAS.perfilVolcan,
+    estamparVolcanes: FORMAS.estamparVolcanes,
+    DENSIDAD_VOLCANES: FORMAS.DENSIDAD_VOLCANES,
+    INTENSIDAD_VOLCANES: FORMAS.INTENSIDAD_VOLCANES,
+    valorCrater: FORMAS.valorCrater,
+    estamparCrateres: FORMAS.estamparCrateres,
+    DENSIDAD_CRATERES: FORMAS.DENSIDAD_CRATERES,
+    TOPE_INCLINACION: RELIEVE.TOPE_INCLINACION,
+    generarRelieve: RELIEVE.generarRelieve,
+    normalesDeAltura: RELIEVE.normalesDeAltura,
+    generarNormales: RELIEVE.generarNormales,
+    generarCapaNubes: RELIEVE.generarCapaNubes,
+    generarAnillo: RELIEVE.generarAnillo
   };
 
-  if (typeof module !== 'undefined' && module.exports) {
+  if (esNode) {
     module.exports = API;
   } else {
     raiz.AstrosTexturas = API;

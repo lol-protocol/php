@@ -8,10 +8,10 @@ declare(strict_types=1);
  */
 
 /** Cómo se identifica el cliente: dice lo que es, sin imitar un navegador. */
-const AGENTE = 'citas-pos-verificacion/1.0 (comprobacion de citas; repositorio lol-protocol/php)';
+const AGENTE_DE_DESCARGA = 'citas-pos-verificacion/1.0 (comprobacion de citas; repositorio lol-protocol/php)';
 
 /** Más que esto no se espera entre dos intentos, aunque el sitio pida más en Retry-After. */
-const ESPERA_MAXIMA = 120;
+const ESPERA_MAXIMA_ENTRE_INTENTOS = 120;
 
 /** El sitio respondió con el desafío de un servicio anti-bots (Cloudflare): no se reintenta ni se esquiva. */
 final class BloqueoAntibotsException extends RuntimeException
@@ -63,7 +63,7 @@ function esperaAntesDeReintentar(int $estado, array $cabeceras, int $intento, in
     }
     if ($estado === 0 || $estado === 429 || $estado === 503) {
         $pedida = isset($cabeceras['retry-after']) && ctype_digit($cabeceras['retry-after']) ? (int) $cabeceras['retry-after'] : 0;
-        return min(ESPERA_MAXIMA, max($base * $intento, $pedida));
+        return min(ESPERA_MAXIMA_ENTRE_INTENTOS, max($base * $intento, $pedida));
     }
     return null;
 }
@@ -81,7 +81,7 @@ function esUrlPermitida(string $url): bool
 function pedirUrl(string $url): array
 {
     $contexto = stream_context_create(['http' => [
-        'method' => 'GET', 'header' => "User-Agent: " . AGENTE . "\r\nAccept: text/plain, text/html, application/json\r\n",
+        'method' => 'GET', 'header' => "User-Agent: " . AGENTE_DE_DESCARGA . "\r\nAccept: text/plain, text/html, application/json\r\n",
         'timeout' => 60, 'ignore_errors' => true, 'follow_location' => 1, 'max_redirects' => 5,
     ]]);
     $cuerpo = @file_get_contents($url, false, $contexto);

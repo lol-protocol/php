@@ -5,8 +5,8 @@ declare(strict_types=1);
 /** Las comprobaciones de datos/estaticos/paleta.json: estructura, contraste y pares de colores confundibles. */
 
 const UMBRAL_CONTRASTE = 4.5;
-const UMBRAL_NORMAL = 18.0;
-const UMBRAL_DALTONISMO = 10.0;
+const UMBRAL_DELTA_E_NORMAL = 18.0;
+const UMBRAL_DELTA_E_DALTONISMO = 10.0;
 const MODOS_DE_COLOR = ['claro', 'oscuro'];
 
 /**
@@ -34,7 +34,7 @@ function erroresDeEstructuraDePaleta(array $paleta, array $categorias): array
             $errores[] = "$codigo: grupo desconocido {$categoria['grupo']}.";
         }
         foreach (MODOS_DE_COLOR as $modo) {
-            if (!preg_match('/^#[0-9a-f]{6}$/', $categoria[$modo] ?? '')) {
+            if (!preg_match('/^#[0-9a-f]{6}\z/', $categoria[$modo] ?? '')) {
                 $errores[] = "$codigo: el color $modo no es #rrggbb en minúsculas.";
             }
         }
@@ -105,9 +105,9 @@ function compararPares(array $categorias, string $modo, string $nombreDeVision, 
                 $minimo = [$distancia, $codigoA, $codigoB];
             }
             $mismoGrupo = $categorias[$codigoA]['grupo'] === $categorias[$codigoB]['grupo'];
-            if ($matriz === null && $distancia < UMBRAL_NORMAL) {
-                $errores[] = sprintf('%s y %s en modo %s se parecen demasiado a simple vista (ΔE %.1f, mínimo %.0f).', $codigoA, $codigoB, $modo, $distancia, UMBRAL_NORMAL);
-            } elseif ($matriz !== null && $distancia < UMBRAL_DALTONISMO) {
+            if ($matriz === null && $distancia < UMBRAL_DELTA_E_NORMAL) {
+                $errores[] = sprintf('%s y %s en modo %s se parecen demasiado a simple vista (ΔE %.1f, mínimo %.0f).', $codigoA, $codigoB, $modo, $distancia, UMBRAL_DELTA_E_NORMAL);
+            } elseif ($matriz !== null && $distancia < UMBRAL_DELTA_E_DALTONISMO) {
                 $confundidos[] = [$codigoA, $codigoB, $distancia, $mismoGrupo];
                 if ($mismoGrupo) {
                     $avisos[] = sprintf('%s y %s (mismo grupo) se confunden con %s en modo %s (ΔE %.1f): se distinguen por la etiqueta, no por el color.', $codigoA, $codigoB, $nombreDeVision, $modo, $distancia);
