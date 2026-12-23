@@ -6,8 +6,6 @@ from validacion_campos import anios_de_fila, estado_y_fuente, numero_entre, sin_
 
 def validar_londres(error):
     filas = leer_tabla("londres_muertes", error)
-    if filas is None:
-        return []
     vistos = {}
     for i, fila, aviso in recorrer_filas("londres_muertes", filas, error):
         anio = como_entero(fila["anio"], 1600, 1950)
@@ -26,8 +24,6 @@ def validar_londres(error):
 
 def validar_inglaterra(error):
     filas = leer_tabla("inglaterra_tasas", error)
-    if filas is None:
-        return []
     anterior = None
     for _, fila, aviso in recorrer_filas("inglaterra_tasas", filas, error):
         anio = como_entero(fila["anio"], 1500, 2100)
@@ -46,8 +42,6 @@ def validar_inglaterra(error):
 
 def validar_esperanza_vida(error, paises):
     filas = leer_tabla("esperanza_vida", error)
-    if filas is None:
-        return []
     vistos = {}
     for i, fila, aviso in recorrer_filas("esperanza_vida", filas, error):
         cod = fila["codigo"]

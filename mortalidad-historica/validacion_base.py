@@ -63,10 +63,16 @@ def recorrer_filas(nombre, filas, error):
         yield i, fila, error.en(nombre, i)
 
 
-def leer_tabla(nombre, error):
+def leer_tabla_o_nada(nombre, error):
     """Filas del CSV, o None si faltan columnas o sobran (el error ya quedó anotado)."""
     columnas, filas = leer_csv(DATOS / f"{nombre}.csv")
     if columnas != COLUMNAS[nombre]:
         error(nombre, None, f"las columnas deberían ser {COLUMNAS[nombre]} y son {columnas}")
         return None
     return filas
+
+
+def leer_tabla(nombre, error):
+    """Filas del CSV; ninguna si faltan columnas o sobran (el error ya quedó anotado, y no hay nada más que revisar)."""
+    filas = leer_tabla_o_nada(nombre, error)
+    return [] if filas is None else filas

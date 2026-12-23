@@ -5,7 +5,7 @@
   M.vistaCausas = function (ctx) {
     var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, llenar = ctx.llenar, vacio = ctx.vacio,
         tablaDe = ctx.tablaDe, idiomaDe = ctx.idiomaDe, opcionesDeIdioma = ctx.opcionesDeIdioma,
-        DELICADAS = ctx.DELICADAS;
+        esDelicada = ctx.esDelicada;
     // Las series de 4 o más códigos consecutivos («X60, …, X84») se acortan a «X60–X84»; igual que cie10_compacto de textos.py.
     function cie10Compacto(codigos) {
       var salida = [], i = 0;
@@ -34,7 +34,7 @@
           return;
         }
         var clave = idioma + '|' + termino;
-        if (reveladoPara !== clave && r.some(function (x) { return DELICADAS[x.causa_id] === 1; })) {
+        if (reveladoPara !== clave && r.some(function (x) { return esDelicada(x.causa_id); })) {
           var boton = h('button', { type: 'button', id: 'causa-mostrar' }, 'Mostrar de todos modos');
           boton.addEventListener('click', function () { reveladoPara = clave; causas(); });
           salida.appendChild(h('div', { 'class': 'aviso', role: 'note', dir: 'ltr' },

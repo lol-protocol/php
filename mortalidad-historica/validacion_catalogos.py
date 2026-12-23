@@ -10,8 +10,6 @@ from validacion_campos import anios_de_fila, estado_y_fuente, ids_unicos, nombre
 def validar_paises(error):
     """Valida paises.csv y devuelve {código: región}."""
     filas = leer_tabla("paises", error)
-    if filas is None:
-        return {}
     vistos = {}
     for i, fila, aviso in recorrer_filas("paises", filas, error):
         if not RE_PAIS.match(fila["codigo"]):
@@ -25,8 +23,6 @@ def validar_paises(error):
 
 def validar_causas_modernas(error):
     filas = leer_tabla("causas_modernas", error)
-    if filas is None:
-        return set()
     ids = ids_unicos("causas_modernas", filas, error)
     for _, fila, aviso in recorrer_filas("causas_modernas", filas, error):
         nombres_es_en(aviso, fila)
@@ -39,8 +35,6 @@ def validar_causas_modernas(error):
 
 def validar_causas_historicas(error, causas):
     filas = leer_tabla("causas_historicas", error)
-    if filas is None:
-        return []
     vistos = {}
     for i, fila, aviso in recorrer_filas("causas_historicas", filas, error):
         if not fila["termino"].strip():
@@ -63,8 +57,6 @@ def validar_causas_historicas(error, causas):
 
 def validar_hereditarias(error):
     filas = leer_tabla("hereditarias", error)
-    if filas is None:
-        return []
     ids_unicos("hereditarias", filas, error)
     for _, fila, aviso in recorrer_filas("hereditarias", filas, error):
         nombres_es_en(aviso, fila)
@@ -84,8 +76,6 @@ def validar_hereditarias(error):
 
 def validar_hitos(error, paises):
     filas = leer_tabla("hitos_registro", error)
-    if filas is None:
-        return []
     vistos = {}
     for i, fila, aviso in recorrer_filas("hitos_registro", filas, error):
         if fila["codigo"] not in paises:
