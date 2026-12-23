@@ -117,7 +117,7 @@ Qué hace cada cosa:
   (`psql -f exportes/paises.sql`). La CI lo carga dos veces en el job `postgresql`.
 - `pruebas_navegador.py`: abre `vista.html` en Chromium, en escritorio y en móvil, y prueba el
   mapa, la tabla, los filtros, el orden, la búsqueda sin acentos, los escenarios, las marcas
-  «≠ datos» y el tooltip. Las cifras esperadas salen de los CSV. Necesita
+  «≠ datos», el tooltip y volver con «atrás». Las cifras esperadas salen de los CSV. Necesita
   `pip install playwright==1.55.0` y Chromium (variable `CHROMIUM` o `/opt/pw-browsers/chromium`);
   la CI lo corre en el job `navegador`.
 - `pruebas/`: pruebas del proyecto. La CI las corre junto con `generar_tabla.py --comprobar`

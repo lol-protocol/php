@@ -214,6 +214,9 @@ const MODOS = {
   },
 };
 
+// De menos a más: ordenar por Libertad sigue esta escala, no el alfabeto («no libre» no va entre las otras dos).
+const LIBERTADES = ["no libre", "parcial", "libre"];
+
 let modo = "gen";
 let orden = { clave: "prio", desc: true };
 let fijo = null;
@@ -233,6 +236,7 @@ function valor(d, clave) {
   if (clave === "pais") return d.n;
   if (clave === "prio") return m.excluido(d) ? -1 : m.prioridad(d);
   if (clave === "excl") return m.excluido(d) ? 1 : 0;
+  if (clave === "fh") return d.fh ? LIBERTADES.indexOf(d.fh) : null;
   return d[clave];
 }
 
@@ -418,6 +422,16 @@ document.getElementById("pie").textContent = "Datos: Our World in Data, Gapminde
   "Freedom House, EIU, Transparencia Internacional, " +
   "Universal Dependencies, MasakhaPOS, Common Crawl y Natural Earth (mapa). IG, IO e IL son juicio propio. " +
   "Ver el README del proyecto Listado-paises.";
+// Al volver con «atrás», el navegador repone los controles después de dibujar: sin esto quedaba marcado un
+// índice y se veían los datos del otro.
+window.addEventListener("pageshow", () => {
+  const selector = document.getElementById("escenario");
+  const marcado = document.querySelector('input[name="modo"]:checked').value;
+  const elegido = Number(selector.value);
+  if (marcado !== modo) { modo = marcado; llenarEscenarios(); }
+  escenario = elegido; selector.value = String(elegido);
+  todo();
+});
 dibujarMapa();
 llenarEscenarios();
 todo();

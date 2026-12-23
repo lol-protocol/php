@@ -1,4 +1,5 @@
 """Lo que se comprueba en vista.html, por tema. Cada función recibe la página, el manejador y lo esperado."""
+from listado.sugerencias.modelos import PUNTAJE_LIBERTAD
 from pruebas.navegador.esperados import plano
 
 
@@ -31,6 +32,12 @@ def comprobar_orden(pagina, v, e, exigir):
     pagina.keyboard.press("Enter")
     foco = pagina.evaluate("document.activeElement.dataset.clave || document.activeElement.tagName")
     exigir(foco == "idh", f"tras ordenar con el teclado, el foco queda en {foco}")
+    # Libertad: por su escala, no por el alfabeto; los países sin dato, al final.
+    pagina.click('#tabla thead button[data-clave="fh"]')
+    columna = pagina.locator("#tabla thead button").all_text_contents().index("Libertad (FH)")
+    estatus = list(dict.fromkeys(v.columna(columna)))
+    escala = sorted(PUNTAJE_LIBERTAD, key=PUNTAJE_LIBERTAD.get, reverse=True)
+    exigir(estatus == [*escala, "—"], f"orden por libertad: {estatus}")
 
 
 def comprobar_busqueda_y_region(pagina, v, e, exigir):
@@ -109,3 +116,17 @@ def comprobar_tooltip(pagina, v, e, exigir):
     # Sin desplazamiento horizontal de la página (la tabla se desplaza dentro de su caja).
     ancho = pagina.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     exigir(ancho <= 0, f"la página se desplaza {ancho} px a lo ancho")
+
+
+def comprobar_volver_atras(pagina, v, e, exigir):
+    """Al volver con «atrás», los datos son los de los controles que repone el navegador."""
+    v.restablecer()
+    v.modo("pos")
+    v.escenario(1)
+    v.escribir("#buscar", "PERU")
+    antes = (v.resumen(), v.codigos())
+    pagina.goto("about:blank")
+    pagina.go_back()
+    marcado = pagina.eval_on_selector('input[name="modo"]:checked', "e => e.value")
+    exigir(marcado == "pos", f"el navegador no repuso el índice elegido, así que esto no prueba nada: {marcado}")
+    exigir((v.resumen(), v.codigos()) == antes, f"al volver atrás se ve {v.resumen()!r}, y antes {antes[0]!r}")
