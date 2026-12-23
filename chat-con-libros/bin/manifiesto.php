@@ -17,10 +17,11 @@ require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Consola\Consola;
 use ChatLibros\Manifiesto\TablaDelManifiesto;
+use ChatLibros\Rutas;
 
 Consola::soloOpciones($argv, ['--comprobar'], 'uso: php bin/manifiesto.php [--comprobar]');
 
-$raiz = dirname(__DIR__);
+$raiz = Rutas::raiz();
 $guardado = $raiz . '/manifiesto.tsv';
 $nuevo = TablaDelManifiesto::tabla($raiz, $guardado);
 $filas = substr_count($nuevo, "\n") - 1;
@@ -39,5 +40,5 @@ if (in_array('--comprobar', $argv, true)) {
     exit(0);
 }
 
-file_put_contents($guardado, $nuevo);
+Consola::escribir($guardado, $nuevo);
 echo "manifiesto.tsv escrito ($filas filas).\n";

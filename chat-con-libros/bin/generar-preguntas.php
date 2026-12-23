@@ -50,7 +50,7 @@ foreach ($sin as $pregunta) {
 }
 $texto = implode("\n", $lineas) . "\n";
 if ($opciones['salida'] !== '') {
-    file_put_contents($opciones['salida'], $texto);
+    Consola::escribir($opciones['salida'], $texto);
     fwrite(STDERR, 'Escribí ' . $opciones['salida'] . ': ' . count($conRespuesta) . ' con respuesta y ' . count($sin) . " sin ella.\n");
 } else {
     echo $texto;

@@ -15,18 +15,19 @@ declare(strict_types=1);
  *                                  pruebas/datos/evaluacion-idiomas.tsv, el pasaje que queda primero y su puntaje
  *
  *   php bin/vectores.php > pruebas/datos/vectores.tsv     # solo el primero, por la salida estándar
- *   php bin/vectores.php --escribir                 # regenera los cuatro
+ *   php bin/vectores.php --escribir                 # regenera los cinco
  *   php bin/vectores.php --comprobar                # sale con 1 si alguno no coincide
  */
 
 require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Consola\Consola;
+use ChatLibros\Rutas;
 use ChatLibros\Vectores\GeneradorDeVectores;
 
 Consola::soloOpciones($argv, ['--comprobar', '--escribir'], 'uso: php bin/vectores.php [--escribir | --comprobar]');
 
-$raiz = __DIR__ . '/..';
+$raiz = Rutas::raiz();
 $archivos = GeneradorDeVectores::archivos($raiz);
 
 if (in_array('--comprobar', $argv, true)) {
@@ -45,7 +46,7 @@ if (in_array('--comprobar', $argv, true)) {
 }
 if (in_array('--escribir', $argv, true)) {
     foreach ($archivos as $ruta => $contenido) {
-        file_put_contents("$raiz/$ruta", $contenido);
+        Consola::escribir("$raiz/$ruta", $contenido);
         echo "Escribí $ruta\n";
     }
     exit(0);

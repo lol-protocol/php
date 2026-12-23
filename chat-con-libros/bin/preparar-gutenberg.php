@@ -18,6 +18,7 @@ require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Consola\Consola;
 use ChatLibros\Libros\Gutenberg;
+use ChatLibros\Rutas;
 
 const USO = 'uso: php bin/preparar-gutenberg.php libro-de-gutenberg.txt [salida.txt | -]';
 
@@ -46,12 +47,10 @@ if ($salida === '-') {
 if ($salida === null) {
     $nombre = preg_match('/^(?:Title|Título):\s*(.+)$/mu', $resultado['texto'], $m) === 1 ? $m[1] : pathinfo($entrada, PATHINFO_FILENAME);
     $nombre = trim((string) preg_replace('/[^\p{L}\p{N}]+/u', '-', $nombre), '-');
-    $salida = __DIR__ . '/../datos/dinamicos/mis-libros/' . ($nombre !== '' ? $nombre : 'libro') . '.txt';
+    $salida = Rutas::raiz() . '/' . Rutas::MIS_LIBROS . '/' . ($nombre !== '' ? $nombre : 'libro') . '.txt';
 }
 if (!is_dir(dirname($salida)) && !@mkdir(dirname($salida), 0777, true) && !is_dir(dirname($salida))) {
     Consola::fallar('No pude crear la carpeta ' . dirname($salida));
 }
-if (@file_put_contents($salida, $resultado['texto']) === false) {
-    Consola::fallar("No pude escribir $salida");
-}
+Consola::escribir($salida, $resultado['texto']);
 echo "Escribí $salida: {$resultado['capitulos']} capítulos, " . number_format(strlen($resultado['texto']), 0, ',', '.') . " bytes.\n";

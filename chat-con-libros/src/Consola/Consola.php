@@ -13,6 +13,14 @@ final class Consola
         exit($codigo);
     }
 
+    /** Escribe un archivo entero, o falla diciendo cuál no se pudo escribir. */
+    public static function escribir(string $ruta, string $contenido): void
+    {
+        if (@file_put_contents($ruta, $contenido) === false) {
+            self::fallar("No pude escribir $ruta");
+        }
+    }
+
     /**
      * Lo que devuelve $accion; si no se puede (un libro que no existe o no se lee), dice por qué y termina.
      *
