@@ -141,3 +141,12 @@ Nueve EPUB de Project Gutenberg (en, es, fr, de, zh, ja), que no se guardan en e
 - ✅ `src/Libros/Gutenberg.php` · un título de varias líneas queda entero, y con varios idiomas vale el primero.
 - ✅ `src/Libros/TextoPlano.php` y su port · sin la furigana ni las notas de Aozora Bunko.
 - ✅ `src/Web/Api.php` · una pregunta que es solo el espacio ancho japonés cuenta como vacía.
+
+## Cuarto pulido
+- ✅ C1 · `src/Ia/GeneradorClaude.php` · una respuesta que llega al largo máximo dice que quedó cortada, en vez de parecer completa.
+- ✅ C2 · `src/Ia/GeneradorClaude.php` · cualquier otra falla del modo con IA (sin Guzzle, una página web en vez de la respuesta) muestra la búsqueda con un aviso; antes cortaba la terminal y daba un 500 vacío en la web.
+- ✅ C3 · `despliegue/desplegar-vps.sh` · rechaza `~`, `/` y `.` como `VPS_RUTA`: con `~` copiaba sobre la carpeta personal sin respaldo.
+- ✅ C4 y D4 · `02-PENDIENTES.md` · Ubuntu 24.04 y 26.04 ya probados; quitada una afirmación sin probar sobre el modo con IA.
+- ✅ D2 · `00-CONTEXTO_IA.md` · la regla para callar, qué pasa si falla la IA y las versiones probadas.
+- ✅ Pruebas · `pruebas/secciones/02-ia.php` (C1 y C2) y `17-sangrias-y-citas.php` (C3).
+- ➖ D1 y D3 · ya existían y estaban al día (D3 solo cambia por C3).
