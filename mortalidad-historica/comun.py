@@ -87,7 +87,7 @@ ENCABEZADO_GENERADO = "<!-- Generado por generar_tabla.py: no lo edites a mano. 
 def comprobar_sexo(sexo):
     """Lanza ValueError si `sexo` no es uno de SEXOS (M, F, T)."""
     if sexo not in SEXOS:
-        raise ValueError(f"sexo «{sexo}»: debe ser uno de {SEXOS}")
+        raise ValueError(f"sexo «{sexo}»: debe ser uno de {', '.join(SEXOS)}")
 
 
 def exportados(espacio, modulo):

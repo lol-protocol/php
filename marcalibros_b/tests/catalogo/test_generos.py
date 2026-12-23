@@ -3,7 +3,7 @@ import collections
 
 import pytest
 
-from nucleo.rutas import RAIZ, taxonomia  # noqa: E402, F401
+from nucleo.rutas import taxonomia  # noqa: E402, F401
 
 import modelo  # noqa: E402
 

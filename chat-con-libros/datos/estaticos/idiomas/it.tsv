@@ -63,6 +63,8 @@ mensaje.seccion	Sezione {n}
 mensaje.web.titulo	Chat con i libri
 mensaje.web.sub	Fai una domanda a un libro. Risponde con i suoi stessi passi.
 mensaje.web.libro	Libro
+mensaje.web.opciones	Opzioni
+mensaje.web.conversacion	Conversazione
 mensaje.web.estilo-original	Mostra il testo come lo scrisse l’autore
 mensaje.web.usar-ia	Scrivi la risposta con l’IA (Claude)
 mensaje.web.ia-nota	Se la usi, la tua domanda, gli ultimi scambi e i passi trovati vengono inviati all’API di Anthropic (non il libro intero).

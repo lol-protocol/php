@@ -32,3 +32,10 @@ igual(null, $m->bandaEsperanza('XX', 1900), 'banda de un país sin serie: null')
 igual(true, $m->bandaEsperanza('SE', 1805, 15) !== null, 'banda a los 15: hay');
 casiIgual(36.4, $m->esperanzaRestante('GB', 1545), 'README: Reino Unido antes de 1800');
 igual(true, $m->esperanzaRestante('CL', 1900, 15) !== null, 'edad 15: hay dato (modelado)');
+
+// Las listas que el port repite a mano son las de Python (vectores.json las trae de comun.py).
+igual($vectores['constantes']['idiomas'], Mortalidad::IDIOMAS, 'constantes: idiomas');
+igual($vectores['constantes']['regiones'], Mortalidad::REGIONES, 'constantes: regiones');
+igual($vectores['constantes']['sexos'], Mortalidad::SEXOS, 'constantes: sexos');
+$ordenDeConfianza = (new ReflectionClassConstant(MortalidadHistorica\Causas::class, 'ORDEN_CONFIANZA'))->getValue();
+igual($vectores['constantes']['confianzas'], array_keys($ordenDeConfianza), 'constantes: confianzas, de la más segura a la menos');

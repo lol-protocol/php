@@ -68,6 +68,11 @@ final class PruebasIdiomas {
         comprobar("lo que va antes del primer capítulo se cita en el idioma del libro",
                 Libro.desdeTexto("The old man walked slowly to the harbour and the children laughed at him.").pasajes().get(0).capitulo().equals("Beginning")
                 && Libro.desdeTexto("Idioma: ja\n\n老人は港へ歩いた。").pasajes().get(0).capitulo().equals("冒頭"));
+        Libro sangrado = Libro.desdeTexto("　标题：红楼梦\n语言：zh\n\n　第一章 开始\n\n　　钟表匠来了。\n　\n　　他走了。\n\n第２章 海港\n\n　　托马斯坐火车。\n");
+        comprobar("un .txt en chino sangrado con «　» conserva título, capítulos y párrafos", sangrado.titulo().equals("红楼梦")
+                && sangrado.pasajes().equals(java.util.List.of(new Pasaje("第一章 开始", "钟表匠来了。"), new Pasaje("第一章 开始", "他走了。"), new Pasaje("第２章 海港", "托马斯坐火车。"))));
+        comprobar("los pasajes se citan con las comillas de cada idioma", Idioma.cargar("zh").citarPasaje("x").equals("“x”")
+                && Idioma.cargar("ja").citarPasaje("x").equals("「x」") && Idioma.cargar("en").citarPasaje("x").equals("“x”"));
         comprobar("extracto cuenta caracteres como PHP y no parte un emoji", Conversador.extracto("😀".repeat(5), 5).equals("😀".repeat(5))
                 && Conversador.extracto("😀".repeat(6), 5).equals("😀".repeat(5) + "…"));
         comprobar("una frase que empieza como «Capítulo.» o «Chapters» no abre un capítulo",

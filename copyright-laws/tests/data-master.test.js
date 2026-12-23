@@ -42,7 +42,7 @@ test("validation reports bad data with the line number", () => {
   assert.match(only({ treaties_signatory: "Berne/Berne" })[0], /same treaty twice/);
   assert.match(only({ treaties_not_party: "Hague" })[0], /unknown treaty "Hague" in treaties_not_party/);
   assert.match(only({ treaties_not_party: "WCT/WCT" })[0], /treaties_not_party lists the same treaty twice/);
-  assert.match(only({ treaties_signatory: "Berne/TRIPS", treaties_not_party: "TRIPS" })[0], /TRIPS is listed both as party and as not a party/);
+  assert.match(only({ treaties_signatory: "Berne/TRIPS", treaties_not_party: "TRIPS" })[0], /TRIPS is listed both in treaties_signatory and in treaties_not_party/);
   assert.match(only({ registration_required: "Fair dealing exceptions" })[0], /registration_required must be/);
   assert.match(only({ linked_resources: "ftp://x" })[0], /http\(s\) URL/);
   assert.match(only({ region: "mars" })[0], /region must be one of/);

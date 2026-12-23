@@ -4,7 +4,7 @@ Plugin reutilizable. Se integra a una plataforma a la vez, de forma independient
 Core común, con estrategias de programación distintas por plataforma.
 
 ## Estado
-Documentación v0.1 (borrador). Del plugin solo están permitidos los cálculos puros (docs/05, decisión 55), en `plugin/`: hoy, el perfil de frecuencia de Conce. En `src/` está el código que comprueba los documentos. Antes de empujar, `php bin/comprobar-docs.php` y `php pruebas/ejecutar.php` desde esta carpeta.
+Documentación v0.1 (borrador). Del plugin solo están permitidos los cálculos puros (docs/05, decisión 55), en `plugin/`: hoy, el perfil de frecuencia y la ventana de envío de Conce. En `src/` está el código que comprueba los documentos. Antes de empujar, `php bin/comprobar-docs.php` y `php pruebas/ejecutar.php` desde esta carpeta.
 Hay decisiones pendientes (ver docs/05-riesgos-y-pendientes.md, sección "Decisiones pendientes").
 Resumen de lo que falta, por prioridad: 02-PENDIENTES.md. Contexto corto para otra IA: 00-CONTEXTO_IA.md.
 
@@ -50,7 +50,7 @@ Decididos (ver docs/05):
 - 10-dic-2026: varios titulares por árbol, tabla `sensitive_event_destinatario`, familia activada por cada titular, invitación que no caduca, alerta al administrador por un aviso en `error`; el idioma queda para la implementación.
 - 10-dic-2026 (segunda ronda): freno de 10 minutos contra ráfagas de avisos, máximo 3 enlaces nuevos por correo al día, alerta por correo y respaldo a cargo del VPS del host.
 - 3-dic-2026: identificadores de `campo`, plazo de `preferencias_aviso` (mientras exista la cuenta), página para pedir un enlace nuevo cuando caduca y token aleatorio con hash (`tokens_enlace`, propuesta).
-- 23-dic-2026: excepción para implementar cálculos puros antes de cumplir el requisito de inicio.
+- 23-dic-2026: excepción para implementar cálculos puros antes de cumplir el requisito de inicio, y perfil latente para quien nunca inició sesión.
 
 ## Stack
 Lenguaje: PHP 8.3 (decidido el 9-dic-2026), igual que el resto del repo, plano y con PDO, sin framework. Base de datos: un PostgreSQL propio del plugin, una base por integración, en el VPS del host (decidido el 26-nov-2026). Falta confirmar que los VPS tengan PHP 8.3.

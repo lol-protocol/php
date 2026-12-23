@@ -4,7 +4,6 @@ import { $, app, esc } from "./state.js";
 import { NOT_SPECIFIED, dateHtml, fieldLabel, shorten, valueHtml } from "./values.js";
 
 /** One recorded change as a list item; `who` prefixes it with the law it belongs to (the recent-changes list). */
-
 export function changeItem(change, who = "") {
   if (change.field === "row") return `<li>${dateHtml(change.date)} · ${who}${esc(t("card.historyAdded"))}</li>`;
   const isDate = /_date$/.test(change.field);
@@ -28,8 +27,8 @@ export function historyHtml(row) {
 }
 
 export const NEWS_SHOWN = 15;
-/** The latest recorded changes across the laws currently listed, newest first. */
 
+/** The latest recorded changes across the laws currently listed, newest first. */
 export function renderNews() {
   const section = $("newsSection");
   const entries = app.results

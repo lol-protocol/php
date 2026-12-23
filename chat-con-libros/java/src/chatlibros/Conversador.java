@@ -136,7 +136,7 @@ public final class Conversador {
         List<String> lineas = new ArrayList<>();
         lineas.add(reglas.idiomaDeLaPregunta(pregunta).mensaje("cita.cabecera"));
         for (Cita cita : citas) {
-            lineas.add("— [" + cita.capitulo() + "] «" + extracto(cita.texto(), 350) + "»");
+            lineas.add("— [" + cita.capitulo() + "] " + idioma.citarPasaje(extracto(cita.texto(), 350)));
         }
         return String.join("\n\n", lineas);
     }

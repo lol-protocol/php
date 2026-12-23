@@ -21,6 +21,11 @@ final class Modelo
     /** Grupos de edad del modelo: 0, 1-4, 5-9 … 105-109, 110+. */
     public const EDADES = [0, 1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110];
 
+    /**
+     * El orden de los sexos en modelo_logcuadratico.csv.
+     *
+     * @deprecated desde 2026-12-23: ya no valida nada (Coeficientes usa Esperanza::comprobarSexo); se conserva como referencia.
+     */
     public const SEXOS = ['T', 'F', 'M'];
 
     private const AMPLITUD = [1, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5];

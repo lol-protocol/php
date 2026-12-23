@@ -1,17 +1,12 @@
 """Lo que comparten las pruebas del modelo de datos: los ejemplos, el manifest y un libro de Gutendex de prueba."""
-import json
+from nucleo.rutas import EJEMPLOS, cargar_json
+
+from apoyo_comun import MANIFIESTO, PIEZAS  # noqa: F401  (las pruebas los toman de aquí)
 
 
-from nucleo.rutas import EJEMPLOS, RAIZ  # noqa: E402, F401
-
-
-EJ = EJEMPLOS
-
-
-cargar = lambda n: json.loads((EJ / f"{n}.json").read_text(encoding="utf-8"))
-
-
-from apoyo_comun import MANIFIESTO, PIEZAS  # noqa: E402, F401
+def cargar(nombre):
+    """Un ejemplo de datos/estaticos/ejemplos/."""
+    return cargar_json(EJEMPLOS / f"{nombre}.json")
 
 
 def libro_de_prueba(ident, titulo, autor, nac, mue, descargas=0):

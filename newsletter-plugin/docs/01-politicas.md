@@ -35,6 +35,8 @@ El umbral N es política de plataforma. No se configura por usuario.
 | Ocasional | Entre 15 y 90 días | 14 días |
 | Latente | Más de 90 días | 30 días |
 
+Quien nunca inició sesión es latente (decidido el 23-dic-2026).
+
 Señales de contenido que **no** cambian la frecuencia: cantidad de apellidos distintos, tamaño del árbol y ramas con novedades.
 
 ### 2.2 POS (contenido)
@@ -95,6 +97,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 ## 7. Zona horaria
 
 - Las ventanas se calculan en la zona horaria de su suscripción (`subscriptions.zona_horaria`, docs/02, §3).
+- Conce: la ventana cuenta desde el último envío o, si no hubo ninguno, desde la confirmación del alta. Vence a las 09:00, hora de la persona, del día que toca según su intervalo, contado en días de calendario **[PROPUESTA]** (docs/05, pendiente 10).
 - El cron corre cada hora en UTC y evalúa qué ventanas vencieron.
 - POS: envío el día 15 a las 09:00, hora de Santiago. **[SUPUESTO]** No hay fecha firme para el primer envío (decidido el 18-nov-2026).
 

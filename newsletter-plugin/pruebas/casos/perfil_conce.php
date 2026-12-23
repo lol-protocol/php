@@ -20,6 +20,7 @@ foreach ([
 ] as $antes => $esperado) {
     igual("perfil con último login $antes", $esperado, $perfil($antes));
 }
+igual('perfil de quien nunca inició sesión', PerfilConce::Latente, PerfilConce::segunUltimoLogin(null, $ahora));
 
 // Mismo instante en otra zona horaria, y un cambio de hora de por medio: solo cuenta el tiempo transcurrido.
 $santiago = new DateTimeZone('America/Santiago');

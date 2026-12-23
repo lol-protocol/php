@@ -227,9 +227,9 @@ section[hidden] { display: none; }
 
   // {nombre de columna: posición} de una tabla {columnas, filas}.
   function columnasDe(tabla) {
-    var c = {};
-    tabla.columnas.forEach(function (n, i) { c[n] = i; });
-    return c;
+    var indices = {};
+    tabla.columnas.forEach(function (nombre, i) { indices[nombre] = i; });
+    return indices;
   }
 
   // El número de un campo, o null si está vacío.
@@ -262,12 +262,12 @@ section[hidden] { display: none; }
     function coeficientes(sexo) {
       comprobarSexo(sexo);
       if (cache[sexo]) return cache[sexo];
-      var c = columnasDe(tabla);
-      var filas = tabla.filas.filter(function (f) { return f[c.sexo] === sexo; });
-      var r = { ax: [], bx: [], cx: [], vx: [] };
-      filas.forEach(function (f) { ['ax', 'bx', 'cx', 'vx'].forEach(function (k) { r[k].push(Number(f[c[k]])); }); });
+      var columnas = columnasDe(tabla);
+      var filas = tabla.filas.filter(function (fila) { return fila[columnas.sexo] === sexo; });
+      var resultado = { ax: [], bx: [], cx: [], vx: [] };
+      filas.forEach(function (fila) { ['ax', 'bx', 'cx', 'vx'].forEach(function (k) { resultado[k].push(Number(fila[columnas[k]])); }); });
       if (filas.length !== EDADES_MODELO.length) lanzar('modelo_logcuadratico no tiene los 24 grupos de edad para el sexo ' + sexo);
-      return (cache[sexo] = r);
+      return (cache[sexo] = resultado);
     }
     function tablaDeVida(q5, k, sexo) {
       if (!(q5 > 0 && q5 < 1)) lanzar('5q0 fuera de rango: ' + q5);
@@ -353,10 +353,10 @@ section[hidden] { display: none; }
       filas('causas_modernas').forEach(function (c) { porId[c.id] = c; });
       var clave = normalizar(termino);
       var encontradas = filas('causas_historicas')
-        .filter(function (f) { return f.idioma === idioma && normalizar(f.termino) === clave; })
-        .map(function (f) {
-          var m = porId[f.causa_id];
-          return { causa_id: f.causa_id, nombre: m.nombre_spa, cie10: m.cie10.split(';'), confianza: f.confianza, nota: f.nota };
+        .filter(function (fila) { return fila.idioma === idioma && normalizar(fila.termino) === clave; })
+        .map(function (fila) {
+          var moderna = porId[fila.causa_id];
+          return { causa_id: fila.causa_id, nombre: moderna.nombre_spa, cie10: moderna.cie10.split(';'), confianza: fila.confianza, nota: fila.nota };
         });
       return encontradas.sort(function (a, b) {
         return B.ORDEN_CONFIANZA[a.confianza] - B.ORDEN_CONFIANZA[b.confianza] || porTexto(a.nombre, b.nombre);
@@ -430,15 +430,15 @@ section[hidden] { display: none; }
     function periodos(clave) {
       if (indice === null) {
         indice = {};
-        var t = tablas.esperanza_vida;
-        var c = T.columnasDe(t);
-        t.filas.forEach(function (f) {
-          var k = f[c.codigo] + '|' + f[c.sexo] + '|' + Number(f[c.edad]);
-          var bajo = T.numeroOpcional(f[c.incertidumbre_baja]);
-          (indice[k] = indice[k] || []).push([
-            Number(f[c.desde]), Number(f[c.hasta]), Number(f[c.esperanza_restante]),
-            T.numeroOpcional(f[c.supervivencia_hasta_edad]),
-            bajo === null ? null : [bajo, Number(f[c.incertidumbre_alta])]]);
+        var tabla = tablas.esperanza_vida;
+        var columnas = T.columnasDe(tabla);
+        tabla.filas.forEach(function (fila) {
+          var claveDeFila = fila[columnas.codigo] + '|' + fila[columnas.sexo] + '|' + Number(fila[columnas.edad]);
+          var bajo = T.numeroOpcional(fila[columnas.incertidumbre_baja]);
+          (indice[claveDeFila] = indice[claveDeFila] || []).push([
+            Number(fila[columnas.desde]), Number(fila[columnas.hasta]), Number(fila[columnas.esperanza_restante]),
+            T.numeroOpcional(fila[columnas.supervivencia_hasta_edad]),
+            bajo === null ? null : [bajo, Number(fila[columnas.incertidumbre_alta])]]);
         });
       }
       return indice[clave] || [];
@@ -569,10 +569,10 @@ section[hidden] { display: none; }
     function serieDeLondres() {
       if (londres === null) {
         londres = {};
-        var t = tablas.londres_muertes;
-        var c = T.columnasDe(t);
-        t.filas.forEach(function (f) {
-          londres[Number(f[c.anio])] = [Number(f[c.muertes_totales]), Number(f[c.muertes_viruela])];
+        var tabla = tablas.londres_muertes;
+        var columnas = T.columnasDe(tabla);
+        tabla.filas.forEach(function (fila) {
+          londres[Number(fila[columnas.anio])] = [Number(fila[columnas.muertes_totales]), Number(fila[columnas.muertes_viruela])];
         });
       }
       return londres;
@@ -596,10 +596,10 @@ section[hidden] { display: none; }
 
     function serieDeInglaterra() {
       if (inglaterra === null) {
-        var t = tablas.inglaterra_tasas;
-        var c = T.columnasDe(t);
-        inglaterra = t.filas.map(function (f) {
-          return [Number(f[c.anio]), Number(f[c.natalidad]), Number(f[c.mortalidad])];
+        var tabla = tablas.inglaterra_tasas;
+        var columnas = T.columnasDe(tabla);
+        inglaterra = tabla.filas.map(function (fila) {
+          return [Number(fila[columnas.anio]), Number(fila[columnas.natalidad]), Number(fila[columnas.mortalidad])];
         });
       }
       return inglaterra;

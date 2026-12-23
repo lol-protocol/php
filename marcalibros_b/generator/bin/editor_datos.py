@@ -19,9 +19,8 @@ usa una vista aproximada.
 import _arranque  # noqa: F401
 import argparse
 import sys
-from nucleo.escena import CELDA_REVISION  # noqa: F401
-from datos_editor.contenido import CLAVES, COLUMNAS, PALETAS_EDITOR, RAIZ, manifiesto_del_editor, catalogo, datos  # noqa: F401
-from datos_editor.miniaturas import SPRITES, escena_compacta, sprites
+
+from datos_editor.miniaturas import SPRITES, sprites
 from datos_editor.pagina import comprobar, corta, empaquetar, escribir_datos
 
 

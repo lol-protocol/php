@@ -9,6 +9,7 @@ from pruebas.calculo import CalculoPorPais
 from pruebas.catalogo import Catalogo
 from pruebas.comun import AyudantesComunes
 from pruebas.descarga import Descarga, Reintentos
+from pruebas.despliegue import ArgumentosDelDespliegue
 from pruebas.documentos import Documentos
 from pruebas.exportes import Exportes
 from pruebas.generador import GeneradorDeTablas
@@ -31,6 +32,7 @@ __all__ = [
     "AyudantesComunes",
     "Descarga",
     "Reintentos",
+    "ArgumentosDelDespliegue",
     "Documentos",
     "Exportes",
     "GeneradorDeTablas",
