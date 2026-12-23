@@ -52,6 +52,9 @@ trait RowQueries
     }
 
     /**
+     * @deprecated since 2026-12: nothing calls it; the finders go through queryShown(), and this one returns every
+     * row without the privacy filter, so a new reader should not use it.
+     *
      * @param SqlParams $params
      * @return list<TEntity>
      */
@@ -64,7 +67,12 @@ trait RowQueries
         return array_map([$this, 'rowToEntity'], $stmt->fetchAll(\PDO::FETCH_ASSOC));
     }
 
-    /** @return list<TEntity> */
+    /**
+     * @deprecated since 2026-12: nothing calls it; getAll() goes through queryShown(), and this one returns every
+     * row without the privacy filter, so a new reader should not use it.
+     *
+     * @return list<TEntity>
+     */
     protected function getAllOrdered(string $orderBy = 'id'): array
     {
         $sql = sprintf(DatabaseConstants::QUERY_GET_ALL, $this->getTableName(), $orderBy);
