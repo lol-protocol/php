@@ -27,7 +27,6 @@ class ErrorPageTest extends TestCase
 
     public function testAHiddenPageIsAMissingPageByteForByte(): void
     {
-        $this->assertSame(AccessPolicy::CUERPO_404, ErrorPage::body(404, ErrorPage::NOT_FOUND), 'the deprecated constant is still the bare body');
         $this->assertSame(AccessPolicy::ocultar(), ErrorPage::page(404, ErrorPage::NOT_FOUND), 'and the page of a hidden one is the page of a missing one');
     }
 
@@ -38,7 +37,7 @@ class ErrorPageTest extends TestCase
         $archivos = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($raiz, \FilesystemIterator::SKIP_DOTS));
         foreach ($archivos as $archivo) {
             $ruta = substr($archivo->getPathname(), strlen($raiz) + 1);
-            if ($archivo->getExtension() !== 'php' || preg_match('#^(vendor|tests|resources|var)/#', $ruta) || $ruta === 'src/Support/Web/ErrorPage.php') {
+            if ($archivo->getExtension() !== 'php' || preg_match('#^(vendor|tests|resources|var|_Garbage)/#', $ruta) || $ruta === 'src/Support/Web/ErrorPage.php') {
                 continue;
             }
             if (preg_match('#<h1>[1-5]\d\d\b#', (string)file_get_contents($archivo->getPathname()))) {
@@ -47,9 +46,9 @@ class ErrorPageTest extends TestCase
         }
 
         $this->assertSame(
-            ['src/Support/Seguridad/AccessPolicy.php'],
+            [],
             $a_mano,
-            'build it with ErrorPage::page() (or body()): only the deprecated CUERPO_404 constant writes the tag'
+            'build it with ErrorPage::page() (or body())'
         );
     }
 

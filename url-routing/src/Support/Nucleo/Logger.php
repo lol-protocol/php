@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace App\Support\Nucleo;
 
-use App\Support\Nucleo\Registro\Ajustes;
 use App\Support\Nucleo\Registro\Niveles;
 
 class Logger
 {
     use Niveles;
-    use Ajustes;
 
     /** From the most to the least verbose: LOG_LEVEL keeps the entries at that level and above. */
     private const NIVELES = ['DEBUG' => 0, 'INFO' => 1, 'WARNING' => 2, 'ERROR' => 3, 'CRITICAL' => 4];
