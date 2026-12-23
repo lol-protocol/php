@@ -37,9 +37,6 @@ function resolveRedirect(string $base, string $location): string
     if (str_starts_with($location, '//')) {
         return ($parts['scheme'] ?? 'http') . ':' . $location;
     }
-    if (str_starts_with($location, '?')) {
-        return $origin . ($parts['path'] ?? '/') . $location; // same page, another query (RFC 3986)
-    }
     if (str_starts_with($location, '/')) {
         return $origin . $location;
     }

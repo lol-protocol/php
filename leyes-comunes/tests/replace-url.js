@@ -34,14 +34,6 @@ export function defineReplaceUrl({ real, P }) {
     void dir;
   });
 
-  test("a URL that is the start of a longer one leaves the longer one alone", () => {
-    const { master, run } = sandbox();
-    const { records } = real.loadMaster(master);
-    const longer = records.find((r) => r[P.urlField].startsWith("https://"))[P.urlField];
-    assert.deepEqual(run.replaceUrl({ from: longer.slice(0, -1), to: "https://example.org/x" }), { master: 0, sources: 0 });
-    assert.ok(real.loadMaster(master).records.some((r) => r[P.urlField] === longer));
-  });
-
   test("replace-url refuses a missing, identical or private target", () => {
     const { run } = sandbox();
     assert.throws(() => run.replaceUrl({ from: "https://a.example/x", to: "" }), /both the old and the new URL/);

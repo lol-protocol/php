@@ -14,3 +14,4 @@ export * from "./dataset/validate-sources.js";
 export * from "./dataset/check-identity.js";
 export * from "./dataset/check-reliability.js";
 export * from "./dataset/check-memberships.js";
+export * from "./dataset/parse-master.js";

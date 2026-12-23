@@ -1,7 +1,7 @@
 // Checks of field_sources.csv against the master CSV. The columns and the unit's name ("country" | "jurisdiction")
 // are the module's own and are passed in.
-import { CONFIDENCE_LEVELS, SOURCES_FILE, SOURCE_COLUMNS, isContentColumn } from "./names.js";
-import { isPublicUrl, isRealDate, isUnconfirmed, todayIso } from "./checks.js";
+import { CONFIDENCE_LEVELS, COUNTRY_FIELDS, SOURCES_FILE, SOURCE_COLUMNS } from "./names.js";
+import { isHttpUrl, isUnconfirmed, isPrivateHost, isRealDate, todayIso } from "./checks.js";
 import { findLaw } from "./warnings.js";
 
 export function createValidateSources({ columns: COLUMNS, metaFields: META_FIELDS, unit }) {
@@ -13,8 +13,8 @@ export function createValidateSources({ columns: COLUMNS, metaFields: META_FIELD
       const fail = (message) => errors.push(`${SOURCES_FILE} line ${index + 2}: ${message}`);
       const law = findLaw(records, s.country_code, s.law_name);
       if (!law) fail(`no law ${s.country_code} ${JSON.stringify(s.law_name)} in the master CSV${s.law_name ? "" : ` (law_name is required when the ${unit} has several laws)`}`);
-      if (!isContentColumn(s.field, { columns: COLUMNS, metaFields: META_FIELDS })) fail(`field must be a content column, got ${JSON.stringify(s.field)}`);
-      if (!isPublicUrl(s.url)) fail(`url must be a public http(s) URL, got ${JSON.stringify(s.url)}`);
+      if (!COLUMNS.includes(s.field) || META_FIELDS.includes(s.field) || COUNTRY_FIELDS.includes(s.field)) fail(`field must be a content column, got ${JSON.stringify(s.field)}`);
+      if (!isHttpUrl(s.url) || isPrivateHost(s.url)) fail(`url must be a public http(s) URL, got ${JSON.stringify(s.url)}`);
       if (s.confidence && !CONFIDENCE_LEVELS.includes(s.confidence)) fail(`confidence must be empty or one of ${CONFIDENCE_LEVELS.join("|")}`);
       if (!isRealDate(s.checked)) fail(`checked must be a real YYYY-MM-DD date, got ${JSON.stringify(s.checked)}`);
       else if (s.checked > todayIso()) fail(`checked is in the future (${s.checked})`);
