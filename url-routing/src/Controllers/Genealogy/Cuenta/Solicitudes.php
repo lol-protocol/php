@@ -27,8 +27,7 @@ trait Solicitudes
     public function solicitudes(array $params = []): string
     {
         $repo = new SolicitudRepository($this->db());
-        $respuesta = $this->exigirMetodoDeFormulario()
-            ?? $this->exigirPropietario(ocultar: false)
+        $respuesta = $this->exigirFormularioDelPropietario()
             ?? $this->paginaSinEnviar(static fn(): string => view('genealogy/cuenta/solicitudes', ['solicitudes' => $repo->todas()]));
         if ($respuesta !== null) {
             return $respuesta;
