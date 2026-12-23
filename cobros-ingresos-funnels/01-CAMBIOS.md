@@ -237,3 +237,12 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - 🐛 `migrar`, `purgar_anonimizados` y `recrear_con_datos_de_ejemplo` ignoraban cualquier argumento: `--ayuda`, `--simular` o una
 	errata migraban, purgaban o borraban la base igual. `actualizar_tasas` ignoraba `--archivo=` vacío y bajaba de la red.
 	Ahora los cuatro leen con `Nucleo/Argumentos`: ayuda con `--ayuda` y, ante lo desconocido, terminan con 2 sin hacer nada.
+
+## Arreglos y limpieza (23-dic-2026)
+- 🐛 El tablero daba error 500 con un periodo de varios siglos o del año 1: `RangosDeFechas` topa en `0001-01-01` los periodos de
+	comparación.
+- 🐛 El navegador no dejaba escribir milésimas (`1.505` dinares) en el alta de una boleta ni en la de un pago: `campo_monto()`.
+- ♻️ La regla «qué es un id» queda en `Validacion::idDesdeTexto()`, y `anonimizar`, `estado` y `respaldar` leen sus argumentos con
+	`Nucleo/Argumentos`. `RespaldoDeLaBase::tamanio()` queda `@deprecated`.
+- 📝 README: decimales y monto mínimo de los formularios al día.
+
