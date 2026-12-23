@@ -26,8 +26,8 @@ final class VentanaPos
      */
     public static function puedeEnviar(DateTimeImmutable $ahora): bool
     {
-        $local = self::enSantiago($ahora);
-        return (int) $local->format('j') === self::DIA_DE_ENVIO && (int) $local->format('G') >= self::HORA_DE_ENVIO;
+        return (int) self::enSantiago($ahora)->format('j') === self::DIA_DE_ENVIO
+            && HoraLocal::llego($ahora, new DateTimeZone(self::ZONA), self::HORA_DE_ENVIO);
     }
 
     private static function enSantiago(DateTimeImmutable $momento): DateTimeImmutable
