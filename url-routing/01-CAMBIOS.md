@@ -246,6 +246,12 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 📝 `Sesion/Ciclo::isValid()` decía que ni una prueba la llamaba: la llama `SessionManagerTest`.
 - 🧪 Las mismas 167 páginas que en la pasada anterior dicen lo mismo que en `master`, y los 48 usos de `bin/` comparados, también. Dos pruebas nuevas.
 
+## ♻️ Menos código repetido: copias y depuración (#1491)
+- 💾 `Copias\Archivos::conParcial()`: las copias de SQLite, de PostgreSQL y cifradas comparten el archivo «.parcial» (se escribe, se comprueba y toma su nombre, o se borra si falla).
+- 🛠️ `Copias\Procesos::exigir()`: ejecuta una herramienta externa y falla con lo que escribió en stderr. La usan `pg_dump`, `pg_restore`, `psql` y el comando de envío.
+- 🧹 `AvisoUnico::selladas()`: las dos `depurar()` (pedidos y solicitudes) sellan las filas igual que los avisos.
+- 🧪 `SelladasTest`: una fila que otra corrida ya selló no se cuenta otra vez. `CarritoTest` comprueba el aviso de que falta la dirección. Sin cambio de comportamiento.
+
 ## 🗄️ Lo prescindible pasa a `_Garbage/`
 - 📦 `PersonaCli`, `AssetOptimizer` (con `Assets/`), `Benchmark` (con `Medicion/`) y `RequestValidator` con su prueba: 745 líneas de código y 103 de pruebas que nada usaba. Lo pidió la persona. Qué era cada cosa y cómo reactivarla, en `_Garbage/README.md`.
 - 🧹 Con ellas salen sus dos variables de `.env.example`, su excepción de `phpstan.neon.dist` y sus menciones en la documentación. `Carpetas::publica()` queda `@deprecated`.

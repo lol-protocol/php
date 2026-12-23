@@ -115,6 +115,12 @@ public final class DetectorDeIdioma {
         return mejor;
     }
 
+    /** El idioma en que se le contesta a una pregunta: el suyo y, si no se distingue o empata, el que se da (el del libro). */
+    static Idioma deLaPregunta(String pregunta, Idioma porDefecto) {
+        Idioma detectado = detectar(pregunta, porDefecto);
+        return detectado.codigo().equals(Idioma.GENERICO) ? porDefecto : detectado;
+    }
+
     /**
      * Los idiomas, distintos del del libro, en que podría estar escrita una pregunta, para traducirla con el diccionario
      * de equivalencias desde cada uno (ver Idioma.php): vacía si parece estar en el idioma del libro.

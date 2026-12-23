@@ -195,8 +195,7 @@ final class Conversador
     private function idiomaDeLaPregunta(string $pregunta): Idioma
     {
         if ($this->ultimaPregunta !== $pregunta) {
-            $detectado = DetectorDeIdioma::detectar($pregunta, $this->idioma);
-            $this->idiomaUltimaPregunta = $detectado->codigo === Idioma::GENERICO ? $this->idioma : $detectado;
+            $this->idiomaUltimaPregunta = DetectorDeIdioma::deLaPregunta($pregunta, $this->idioma);
             $this->ultimaPregunta = $pregunta;
         }
         return $this->idiomaUltimaPregunta;

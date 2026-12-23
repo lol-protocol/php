@@ -26,31 +26,24 @@ final class TextoPlano {
 
     private static synchronized Etiquetas etiquetas() {
         if (etiquetas == null) {
-            Set<String> titulo = new LinkedHashSet<>();
-            Set<String> autor = new LinkedHashSet<>();
-            Set<String> idioma = new LinkedHashSet<>();
-            Set<String> capitulo = new LinkedHashSet<>();
             List<Pattern> regex = new ArrayList<>();
             for (Idioma i : Idioma.todos()) {
-                for (String e : i.etiquetas("titulo")) {
-                    titulo.add(Plegado.plegar(e));
-                }
-                for (String e : i.etiquetas("autor")) {
-                    autor.add(Plegado.plegar(e));
-                }
-                for (String e : i.etiquetas("idioma")) {
-                    idioma.add(Plegado.plegar(e));
-                }
-                for (String e : i.etiquetas("capitulo")) {
-                    capitulo.add(Plegado.plegar(e));
-                }
                 if (i.capituloRegex() != null) {
                     regex.add(Pattern.compile(i.capituloRegex()));
                 }
             }
-            etiquetas = new Etiquetas(titulo, autor, idioma, capitulo, regex);
+            etiquetas = new Etiquetas(plegadas("titulo"), plegadas("autor"), plegadas("idioma"), plegadas("capitulo"), regex);
         }
         return etiquetas;
+    }
+
+    /** Las palabras que cada idioma usa para una etiqueta («título», «title»…), plegadas y sin repetir. */
+    private static Set<String> plegadas(String clave) {
+        Set<String> palabras = new LinkedHashSet<>();
+        for (Idioma i : Idioma.todos()) {
+            i.etiquetas(clave).forEach(e -> palabras.add(Plegado.plegar(e)));
+        }
+        return palabras;
     }
 
     static Libro leer(String texto) {

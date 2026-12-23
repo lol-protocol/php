@@ -1,9 +1,19 @@
 """Validación de las epidemias, las revisiones y el modelo log-cuadrático."""
 import re
+from datetime import date
+
 import modelo
 from comun import CONFIANZAS, IDIOMAS, RE_FECHA, RESULTADOS_REVISION, REGIONES
 from validacion_base import como_entero, recorrer_filas, leer_tabla, leer_tabla_o_nada
 from validacion_campos import anios_de_fila, estado_y_fuente, ids_unicos, numero_entre, uno_de
+
+
+def es_fecha(texto):
+    """Si es AAAA-MM-DD y ese día existe. La forma se mira aparte: desde Python 3.11, fromisoformat acepta también «20261120»."""
+    try:
+        return RE_FECHA.fullmatch(texto) is not None and date.fromisoformat(texto) is not None
+    except ValueError:
+        return False
 
 
 def validar_epidemias(error, causas, paises):
@@ -45,13 +55,13 @@ def validar_revisiones(error):
             aviso(f"idioma «{fila['idioma']}»: no es uno de los {len(IDIOMAS)} (ISO 639-3)")
         if not fila["termino"].strip() or not fila["causa_id"].strip():
             aviso("faltan el término o la causa")
-        if not re.match(r"^[0-9a-f]{8}$", fila["huella"]):
+        if not re.fullmatch(r"[0-9a-f]{8}", fila["huella"]):
             aviso(f"huella «{fila['huella']}»: debe ser 8 dígitos hexadecimales")
         uno_de(aviso, "resultado", fila["resultado"], RESULTADOS_REVISION)
         if not fila["revisor"].strip():
             aviso("falta el revisor")
-        if not RE_FECHA.match(fila["fecha"]):
-            aviso(f"fecha «{fila['fecha']}»: debe ser AAAA-MM-DD")
+        if not es_fecha(fila["fecha"]):
+            aviso(f"fecha «{fila['fecha']}»: debe ser AAAA-MM-DD y existir en el calendario")
         if fila["resultado"] != "correcto" and not fila["nota"].strip():
             aviso(f"un resultado «{fila['resultado']}» necesita su nota")
         clave = (fila["revisor"].strip().casefold(), fila["idioma"], fila["termino"].casefold(), fila["causa_id"])

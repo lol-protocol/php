@@ -38,11 +38,6 @@ final class Dialogo
         return $this->generador !== null;
     }
 
-    public function libro(): Libro
-    {
-        return $this->conversador->libro();
-    }
-
     /**
      * @param list<Turno> $historial turnos anteriores, del más viejo al más nuevo
      * @return Respuesta

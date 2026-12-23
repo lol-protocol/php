@@ -6,7 +6,6 @@ declare(strict_types=1);
  * Se carga con require desde ejecutar.php, así que comparte sus variables y sus ayudantes (comprobar, carpeta_temporal, crear_arbol).
  */
 
-use ChatLibros\Chat\Conversador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Texto\Equivalencias;
 use ChatLibros\Texto\DetectorDeIdioma;
@@ -62,14 +61,7 @@ $fallosCruzados = [];
 foreach (Lineas::filasDelArchivo("$raiz/pruebas/datos/evaluacion-cruzada.tsv") as [$deIdioma, $ruta, $pregunta, $aceptables]) {
     $conversador = Biblioteca::conversadorDeRuta($raiz, "$raiz/$ruta");
     $libroC = $conversador->libro();
-    $textosC = array_column($libroC->pasajes, 'texto');
-    $acierto = false;
-    foreach ($conversador->pasajesPara($pregunta, Conversador::MAX_CITAS) as $r) {
-        if (in_array((string) array_search($r['texto'], $textosC, true), explode(',', $aceptables), true)) {
-            $acierto = true;
-            break;
-        }
-    }
+    $acierto = acierta_pasaje($conversador, $pregunta, $aceptables);
     $par = "{$deIdioma}→{$libroC->idioma}";
     $porPar[$par] = ($porPar[$par] ?? 0) + (int) $acierto;
     $preguntasCruzadas++;

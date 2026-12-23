@@ -16,6 +16,7 @@ declare(strict_types=1);
 require __DIR__ . '/../src/cargar.php';
 
 use ChatLibros\Consola\Consola;
+use ChatLibros\Manifiesto\AnalizadorDeArchivo;
 use ChatLibros\Manifiesto\TablaDelManifiesto;
 use ChatLibros\Rutas;
 
@@ -30,7 +31,7 @@ if (in_array('--comprobar', $argv, true)) {
     if (!is_file($guardado)) {
         Consola::fallar('Falta manifiesto.tsv: corre  php bin/manifiesto.php');
     }
-    if (str_contains($nuevo, '(sin descripción)')) {
+    if (str_contains($nuevo, AnalizadorDeArchivo::SIN_DESCRIPCION)) {
         Consola::fallar('Hay filas de manifiesto.tsv sin descripción: escríbela en la columna «descripcion» y corre  php bin/manifiesto.php');
     }
     if ($nuevo !== file_get_contents($guardado)) {
