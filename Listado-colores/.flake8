@@ -13,5 +13,6 @@ per-file-ignores =
     pruebas/proyecto.py: F401, F405, F811
     pruebas/casos.py: F401, F405, F811
     pruebas/caso_programa.py: F401, F405, F811
+    pruebas/bases.py: F401, F405, F811
     # generar-tabla.py reexporta constantes y validadores (gt.IDIOMAS, etc.).
     generar-tabla.py: F405, F811
