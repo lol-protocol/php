@@ -54,6 +54,7 @@ El perfil no cambia la fecha de envío: solo segmenta el contenido (decidido el 
 - Cada contenido nuevo se encola con su ventana objetivo.
 - Al vencer la ventana del usuario sale un solo correo con todo lo pendiente.
 - Si no hay contenido, no se envía nada.
+- Si la misma novedad está encolada más de una vez, sale una sola vez y las repetidas se retiran de la cola (decidido el 23-dic-2026).
 - No existe vía urgente en el newsletter.
 - Si un contenido deja de ser válido antes del envío (por ejemplo, el apellido se elimina del árbol), se retira de la cola.
 - Un cambio de perfil no altera los ítems ya encolados. Aplica desde la siguiente ventana.
