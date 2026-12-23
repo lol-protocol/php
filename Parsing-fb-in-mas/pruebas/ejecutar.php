@@ -377,6 +377,18 @@ igual('claveUrl: un subdominio corto de otro sitio no se toca', 'ca.mastodon.soc
 igual('claveUrl: «mi.facebook.com.evil.example» no se confunde con Facebook', 'mi.facebook.com.evil.example/x', Lote::claveUrl('https://mi.facebook.com.evil.example/x'));
 $exLocal = Exclusiones::desdeTexto("https://www.facebook.com/Juan.Soto/\n");
 igual('exclusiones: una copia en es-la.facebook.com también se excluye', true, $exLocal->contiene(['red' => 'facebook', 'usuario' => null, 'url' => 'https://es-la.facebook.com/juan.soto']));
+// Precisión menor que un año (década, siglo, milenio): no se escribe como si fuera un año exacto
+$conPrecision = static fn (int $precision): array => [
+    'id' => 'Q1', 'labels' => ['es' => ['value' => 'Fulana']],
+    'claims' => [
+        'P31' => [['mainsnak' => ['datavalue' => ['value' => ['id' => 'Q5']]]]],
+        'P569' => [['mainsnak' => ['datavalue' => ['value' => ['time' => '+1800-00-00T00:00:00Z', 'precision' => $precision]]]]],
+        'P570' => [['mainsnak' => ['datavalue' => ['value' => ['time' => '+1900-00-00T00:00:00Z', 'precision' => $precision]]]]],
+    ],
+];
+foreach ([[9, '1800'], [8, null], [7, null], [6, null]] as [$precision, $esperado]) {
+    igual("wikidata: precisión {$precision} da el nacimiento " . json_encode($esperado), $esperado, Wikidata::persona($conPrecision($precision))?->aArreglo()['nacimiento'] ?? null);
+}
 // Rango de las declaraciones: con dos fechas de muerte, vale la «preferred» aunque no sea la primera
 $conRango = static fn (string $rango1, string $rango2): array => [
     'id' => 'Q1', 'labels' => ['es' => ['value' => 'Fulana']],
