@@ -187,3 +187,33 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	con el trait `ConsultasEnRango`) pasa a `DevolucionesEnReportes`. `NotaCreditoRepository` conserva emitir, leer y registrar la
 	devolución. Mismas consultas; cambian `DashboardController`, `PagosController`, `NotasCreditoController`, `IngresosYCobrosRepository`
 	y las pruebas.
+
+## Decimoséptima pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `BoletasController` (182 → 119): editar y anular una boleta que ya existe pasan a `CorreccionesDeBoletaController` (78), como se hizo con
+	los pagos y los clientes. `BoletasController` conserva la lista, su CSV y el alta. Las rutas (`boleta-editar`, `boleta-anular`) no
+	cambian; solo `public/index.php` apunta al controlador nuevo.
+
+## Decimoctava pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `Paginacion` (161 → 112): el recorrido de una consulta entera con un cursor de PostgreSQL (el lote de mil filas, el contador de cursores
+	y el cierre del cursor) pasa a `RecorridoDeFilas` (81). `Paginacion::recorrer()` se queda y delega, así que las 18 llamadas de las
+	exportaciones no cambian; la página, el offset, `acotar()` y `consultar()` siguen en `Paginacion`.
+
+## Decimosexta pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `PagoRepository` (157 → 121): el listado de la pantalla de Pagos, su exportación y la consulta que comparten (`listado`, `exportar`,
+	`consultaDelListado`) pasan a `ListadoDePagos` (83), como ya hicieron `ListadoDeBoletas` y `ListadoDeNotas`. `PagoRepository` conserva
+	`listado()` y `exportar()`, delegando; se queda con guardar, bloquear, leer, editar y el historial de un cliente. Mismas consultas.
+
+## Pruebas del recorrido con cursor (22-dic-2026)
+- 🧪 `PaginacionRecorrerTest` (+4 pruebas): el lote por FETCH (el pedido y el de 1000 por defecto), el cierre del cursor cuando la transacción es de
+	afuera y dos recorridos a la vez sin pisarse. Cubren lo que dejaba sin vigilar la separación en `RecorridoDeFilas`: sin ellas, cambiar
+	el lote, quitar el `CLOSE` o repetir el nombre del cursor no hacía fallar nada.
+
+## Decimonovena pasada (22-dic-2026): archivos de más de 100 líneas
+- ♻️ `ComprobadorDeAcceso` (153 → 110): validar la dirección (`normalizar`) pasa a `DireccionDelPanel` (37) y el GET sin credenciales
+	(`pedirPorHttp`) a `PedidoSinCredenciales` (52). `ComprobadorDeAcceso` conserva `normalizar()` y `pedirPorHttp()`, delegando, y se
+	queda con las rutas, los veredictos y el resultado; `bin/comprobar_acceso.php` y las pruebas no cambian.
+
+## Decimonovena pasada (23-dic-2026): archivos de más de 100 líneas
+- ♻️ `HistorialDeTasasController` (142 → 80): el CSV de las tasas (el nombre del archivo, los encabezados y las filas del resumen y del
+	historial, con sus celdas numéricas) pasa a `Exportaciones/CsvDeTasas` (77), como los demás CSV. El controlador queda con leer los
+	filtros y llamar a `Descarga::csv`. Mismos encabezados, mismos nombres de archivo y mismas cifras.

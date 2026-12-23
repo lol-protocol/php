@@ -128,4 +128,71 @@ final class PaginacionRecorrerTest extends TestCase
 
         self::assertFalse($db->inTransaction(), 'la transaccion que abrio no queda colgada');
     }
+
+    public function testCadaFetchTraeUnLoteYNoMasDeLoPedido(): void
+    {
+        $db = Database::connection();
+        $db->exec('DROP SEQUENCE IF EXISTS pg_temp.lote_visto');
+        $db->exec('CREATE TEMP SEQUENCE lote_visto');
+
+        // nextval se evalua al leer cada fila del cursor: la secuencia dice cuantas filas se trajeron de la base.
+        $recorrido = Paginacion::recorrer($db, "g.n, nextval('pg_temp.lote_visto') AS visto", self::DESDE, 'g.n', [':minimo' => '0'], 3);
+        $recorrido->current();   // trae el primer lote y nada mas
+        $traidas = (int) $db->query('SELECT last_value FROM pg_temp.lote_visto')->fetchColumn();
+        unset($recorrido);
+
+        self::assertSame(3, $traidas, 'el primer FETCH trae exactamente el lote pedido');
+    }
+
+    public function testElLoteQueNoSePideEsElPorDefecto(): void
+    {
+        $db = Database::connection();
+        $db->exec('DROP SEQUENCE IF EXISTS pg_temp.lote_visto');
+        $db->exec('CREATE TEMP SEQUENCE lote_visto');
+
+        $recorrido = Paginacion::recorrer($db, "g.n, nextval('pg_temp.lote_visto') AS visto", 'generate_series(1, 2500) AS g(n) WHERE g.n > :minimo', 'g.n', [':minimo' => '0']);
+        $recorrido->current();
+        $traidas = (int) $db->query('SELECT last_value FROM pg_temp.lote_visto')->fetchColumn();
+        unset($recorrido);
+
+        self::assertSame(1000, $traidas, "mil filas por FETCH si no se pide otro lote");
+    }
+
+    public function testElCursorDeUnaTransaccionDeAfueraSeCierraAlCortarse(): void
+    {
+        $db = Database::connection();
+        $db->beginTransaction();
+
+        $recorrido = Paginacion::recorrer($db, 'g.n', self::DESDE, 'g.n', [':minimo' => '0'], 2);
+        foreach ($recorrido as $fila) {
+            break;
+        }
+        self::assertSame(1, (int) $db->query("SELECT COUNT(*) FROM pg_cursors WHERE name LIKE 'recorrido\\_%'")->fetchColumn());
+
+        unset($recorrido);
+        self::assertSame(0, (int) $db->query("SELECT COUNT(*) FROM pg_cursors WHERE name LIKE 'recorrido\\_%'")->fetchColumn(), 'el cursor no queda abierto en la transaccion de afuera');
+
+        $db->rollBack();
+    }
+
+    public function testDosRecorridosAlMismoTiempoNoSePisan(): void
+    {
+        $db = Database::connection();
+        $db->beginTransaction();
+
+        $arriba = Paginacion::recorrer($db, 'g.n', self::DESDE, 'g.n', [':minimo' => '0'], 2);
+        $abajo = Paginacion::recorrer($db, 'g.n', self::DESDE, 'g.n DESC', [':minimo' => '0'], 2);
+
+        $vistos = [];
+        for ($i = 0; $i < 3; $i++) {
+            $vistos[] = (int) $arriba->current()['n'];
+            $arriba->next();
+            $vistos[] = (int) $abajo->current()['n'];
+            $abajo->next();
+        }
+
+        self::assertSame([1, 10, 2, 9, 3, 8], $vistos, 'cada recorrido tiene su propio cursor');
+        unset($arriba, $abajo);
+        $db->rollBack();
+    }
 }

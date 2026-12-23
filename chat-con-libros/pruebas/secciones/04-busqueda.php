@@ -50,3 +50,29 @@ $acierta = static function (?Sinonimos $sinonimos) use ($indiceLibro): array {
 echo "  con sinónimos: $conSin de $n; sin sinónimos: $sinSin de $n\n";
 comprobar('con sinónimos acierta todas las preguntas de la evaluación', $n > 0 && $conSin === $n, "$conSin de $n");
 comprobar('los sinónimos mejoran la búsqueda', $conSin > $sinSin, "con $conSin, sin $sinSin");
+
+echo "Indice::buscar con más resultados pedidos que pasajes que comparten palabras\n";
+$indiceCeros = new Indice([['luna', 'mar'], ['sol'], ['luna'], ['rio'], ['luna', 'sol']]);
+$todos = $indiceCeros->buscar(['luna'], 10);
+comprobar('buscar da primero los pasajes con la palabra (por puntaje: el que solo la tiene, el que la comparte con una rara, y así) y después los demás, por orden, con puntaje 0',
+    array_column($todos, 'pasaje') === [2, 4, 0, 1, 3] && $todos[3]['puntaje'] === 0.0 && $todos[4]['puntaje'] === 0.0 && $todos[0]['puntaje'] > $todos[1]['puntaje'], json_encode($todos) ?: '');
+comprobar('buscar con k justo en el límite de los que tienen la palabra no agrega ceros, y con k = 0 no da nada',
+    array_column($indiceCeros->buscar(['luna'], 3), 'pasaje') === [2, 4, 0] && $indiceCeros->buscar(['luna'], 0) === []);
+comprobar('buscar con una palabra que ningún pasaje tiene da los primeros por orden, con puntaje 0',
+    array_column($indiceCeros->buscar(['zzz'], 2), 'pasaje') === [0, 1] && $indiceCeros->buscar(['zzz'], 2)[0]['puntaje'] === 0.0);
+
+echo "Indice::buscar con pocos resultados pedidos da lo mismo que ordenar todo y cortar\n";
+// Muchos pasajes con la palabra y con puntajes repetidos (los empates en el corte tienen que quedar ordenados por pasaje).
+$pasajesVarios = [];
+for ($i = 0; $i < 60; $i++) {
+    $pasajesVarios[] = array_merge(['luna'], $i % 3 === 0 ? ['mar'] : [], $i % 5 === 0 ? ['sol', 'sol'] : [], $i % 7 === 0 ? ['rio'] : [], ['relleno' . ($i % 4)]);
+}
+$indiceVarios = new Indice($pasajesVarios);
+$igual = true;
+foreach ([['luna'], ['luna', 'mar'], ['sol', 'rio', 'luna'], ['relleno1', 'mar'], ['zzz']] as $consultaVarios) {
+    $completo = $indiceVarios->buscar($consultaVarios, 60);
+    foreach ([1, 2, 3, 5, 10, 14, 15, 16, 30, 59, 60, 100] as $kVarios) {
+        $igual = $igual && $indiceVarios->buscar($consultaVarios, $kVarios) === array_slice($completo, 0, $kVarios);
+    }
+}
+comprobar('buscar(k) es siempre el comienzo de buscar(todos), con empates en el corte y con k de 1 a más que los pasajes', $igual);

@@ -235,6 +235,48 @@ function cargarConfig(string $ruta, array $idiomasValidos): array
     return [$marca, $validadas];
 }
 
+/** Crea la carpeta (con las intermedias) si no existe. */
+function asegurarCarpeta(string $carpeta, string $que = 'la carpeta'): void
+{
+    if (!is_dir($carpeta) && !mkdir($carpeta, 0775, true) && !is_dir($carpeta)) {
+        throw new ErrorDeConfiguracion("No se pudo crear $que: $carpeta");
+    }
+}
+
+/** Crea la carpeta de salida y comprueba que no sea la de los textos de origen: escribir ahí fijaría la marca en duro. */
+function prepararSalida(string $destino, string $base): void
+{
+    asegurarCarpeta($destino, 'la carpeta de salida');
+    $real = realpath($destino);
+    if ($real === realpath($base) || $real === realpath($base . '/idiomas')) {
+        throw new ErrorDeConfiguracion('La carpeta de salida no puede ser la de los textos de origen.');
+    }
+}
+
+/**
+ * Un texto de origen con sus secciones apagadas quitadas y la marca puesta; lo escribe en $salida salvo con --check.
+ *
+ * @param list<string> $apagadas
+ * @return array{string, string, string, int} archivo, idioma, marca usada y cuántas veces aparece el marcador
+ */
+function renderizar(string $relativa, string $codigo, string $marca, array $apagadas, string $base, ?string $salida): array
+{
+    $texto = file_get_contents($base . '/' . $relativa);
+    if ($texto === false) {
+        throw new ErrorDeConfiguracion("No se pudo leer $relativa");
+    }
+    $texto = quitarSecciones($texto, $apagadas, $relativa);
+    $cantidad = substr_count($texto, MARCADOR);
+    if ($salida !== null) {
+        $ruta = $salida . '/' . $relativa;
+        asegurarCarpeta(dirname($ruta));
+        if (file_put_contents($ruta, str_replace(MARCADOR, $marca, $texto), LOCK_EX) === false) {
+            throw new ErrorDeConfiguracion("No se pudo escribir $ruta");
+        }
+    }
+    return [$relativa, $codigo, $marca, $cantidad];
+}
+
 function main(array $argv): int
 {
     $opciones = leerOpciones($argv);
@@ -255,39 +297,14 @@ function main(array $argv): int
             $apagadas = $estado['apagadas'];
         }
 
-        if (!$opciones['check']) {
-            $destino = $opciones['out'];
-            if (!is_dir($destino) && !mkdir($destino, 0775, true) && !is_dir($destino)) {
-                throw new ErrorDeConfiguracion("No se pudo crear la carpeta de salida: $destino");
-            }
-            // Nunca escribir sobre los archivos de origen: eso fijaría la marca en duro.
-            $real = realpath($destino);
-            if ($real === realpath($base) || $real === realpath($base . '/idiomas')) {
-                throw new ErrorDeConfiguracion('La carpeta de salida no puede ser la de los textos de origen.');
-            }
+        $salida = $opciones['check'] ? null : $opciones['out'];
+        if ($salida !== null) {
+            prepararSalida($salida, $base);
         }
 
         $resumen = [];
         foreach ($archivos as $relativa => $codigo) {
-            $texto = file_get_contents($base . '/' . $relativa);
-            if ($texto === false) {
-                throw new ErrorDeConfiguracion("No se pudo leer $relativa");
-            }
-            $usada = $porIdioma[$codigo] ?? $marca;
-            $texto = quitarSecciones($texto, $apagadas, $relativa);
-            $cantidad = substr_count($texto, MARCADOR);
-            $resumen[] = [$relativa, $codigo, $usada, $cantidad];
-            if ($opciones['check']) {
-                continue;
-            }
-            $salida = str_replace(MARCADOR, $usada, $texto);
-            $ruta = $opciones['out'] . '/' . $relativa;
-            if (!is_dir(dirname($ruta)) && !mkdir(dirname($ruta), 0775, true) && !is_dir(dirname($ruta))) {
-                throw new ErrorDeConfiguracion('No se pudo crear la carpeta: ' . dirname($ruta));
-            }
-            if (file_put_contents($ruta, $salida, LOCK_EX) === false) {
-                throw new ErrorDeConfiguracion("No se pudo escribir $ruta");
-            }
+            $resumen[] = renderizar($relativa, $codigo, $porIdioma[$codigo] ?? $marca, $apagadas, $base, $salida);
         }
     } catch (ErrorDeConfiguracion $e) {
         fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");

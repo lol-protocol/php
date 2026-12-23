@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Texto;
 
+use PortadasSvg\Apoyo\ArchivoJson;
 use PortadasSvg\Apoyo\Rutas;
 
 /**
@@ -25,10 +26,7 @@ final class TablaDeKerning
     {
         $vacio = ['primero' => [], 'segundo' => [], 'pares' => []];
         if (self::$kerning === null) {
-            $comprimido = is_file(Rutas::tabla('kerning.json.gz')) ? file_get_contents(Rutas::tabla('kerning.json.gz')) : false;
-            $contenido = $comprimido === false ? false : gzdecode($comprimido);
-            $datos = $contenido === false ? null : json_decode($contenido, true, 16);
-            self::$kerning = is_array($datos) ? $datos : [];
+            self::$kerning = ArchivoJson::leer(Rutas::tabla('kerning.json.gz'), 16, true) ?? [];
         }
         $datos = self::$kerning;
         $caras = ($datos['unidades'] ?? null) === $unidades && is_array($datos['caras'] ?? null) ? $datos['caras'] : [];

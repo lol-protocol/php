@@ -54,9 +54,7 @@ final class Lista
                 $ids[$id] = $numero;
                 $libros[] = $libro;
             } catch (\InvalidArgumentException $error) {
-                // Los errores de Libro empiezan por el id, que aquí es un nombre inventado: no aporta.
-                $mensaje = $id !== null && str_starts_with($error->getMessage(), "$id: ") ? substr($error->getMessage(), strlen($id) + 2) : $error->getMessage();
-                $errores[] = "fila $numero" . FilaDeLista::nombreDe($celdas, $encabezados) . ': ' . $mensaje;
+                $errores[] = FilaDeLista::error($numero, $celdas, $encabezados, $id, $error->getMessage());
             }
         }
 

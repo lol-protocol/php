@@ -20,7 +20,7 @@ trait Paletas
      *
      * @var array{fondo: string, texto: string, acento: string}
      */
-    protected const COLORES = ['fondo' => '#ffffff', 'texto' => '#000000', 'acento' => '#000000'];
+    protected const COLORES = ['fondo' => Color::BLANCO, 'texto' => Color::NEGRO, 'acento' => Color::NEGRO];
 
     /**
      * Saturación y luminosidad de cada color para un libro con categoría (el tono lo da la categoría). Cada plantilla da la suya.

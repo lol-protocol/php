@@ -1,6 +1,6 @@
 # Sugerencias de índices desde los datos
 
-> Generado por `generar_tabla.py` (`sugerencias.py`). No editar a mano. Para cada índice, una regresión lineal sobre los datos con los puntajes actuales como objetivo. Se listan los países cuyo puntaje se aparta 1,5 puntos o más de lo que predicen sus datos: no son errores, son los casos que conviene revisar. Un dato faltante cuenta como la media de los demás países; los países a los que les falta más de 1 dato del modelo quedan fuera.
+> Generado por `generar_tabla.py` (`listado/sugerencias/`). No editar a mano. Para cada índice, una regresión lineal sobre los datos con los puntajes actuales como objetivo. Se listan los países cuyo puntaje se aparta 1,5 puntos o más de lo que predicen sus datos: no son errores, son los casos que conviene revisar. Un dato faltante cuenta como la media de los demás países; los países a los que les falta más de 1 dato del modelo quedan fuera.
 
 ## IG
 

@@ -49,12 +49,26 @@ def _desde_infinitivo(raiz, vocal):
     return formas
 
 
-def generar(oraciones):
-    """{forma en minúsculas: "VERB" o "AUX"} para `oraciones` = [(palabras, etiquetas)]."""
+def _contar_formas(oraciones):
+    """{forma en minúsculas: Counter de etiquetas} para `oraciones` = [(palabras, etiquetas)]."""
     cuentas = defaultdict(Counter)
     for palabras, etiquetas in oraciones:
         for p, e in zip(palabras, etiquetas):
             cuentas[p.lower()][e] += 1
+    return cuentas
+
+
+def _etiqueta_verbal(por_etiqueta):
+    """"VERB" o "AUX" si la forma es verbo (o auxiliar) en al menos el 60 % de sus apariciones; si no, None."""
+    verbal = por_etiqueta["VERB"] + por_etiqueta["AUX"]
+    if verbal / sum(por_etiqueta.values()) < 0.6:
+        return None
+    return "AUX" if por_etiqueta["AUX"] > por_etiqueta["VERB"] else "VERB"
+
+
+def generar(oraciones):
+    """{forma en minúsculas: "VERB" o "AUX"} para `oraciones` = [(palabras, etiquetas)]."""
+    cuentas = _contar_formas(oraciones)
 
     def rara(forma):
         return sum(cuentas[forma].values()) < FRECUENCIA_PROPIA
@@ -66,10 +80,9 @@ def generar(oraciones):
             nuevas[forma] = etiqueta
 
     for forma, por_etiqueta in sorted(cuentas.items()):
-        verbal = por_etiqueta["VERB"] + por_etiqueta["AUX"]
-        if verbal / sum(por_etiqueta.values()) < 0.6:
+        etiqueta = _etiqueta_verbal(por_etiqueta)
+        if etiqueta is None:
             continue
-        etiqueta = "AUX" if por_etiqueta["AUX"] > por_etiqueta["VERB"] else "VERB"
         forma = forma.replace("ír", "ir")   # oír → oir, para la regla del infinitivo
         if forma[-1:] in ("a", "e", "á") and not forma.endswith(("ar", "er", "ir")):
             poner(forma + "s", etiqueta)
@@ -148,20 +161,16 @@ def _formas_otro(codigo, forma):
 
 def generar_otro(codigo, oraciones):
     """Como `generar`, para portugués, francés o alemán ({forma: "VERB" o "AUX"} y pronombres)."""
-    cuentas = defaultdict(Counter)
-    for palabras, etiquetas in oraciones:
-        for p, e in zip(palabras, etiquetas):
-            cuentas[p.lower()][e] += 1
+    cuentas = _contar_formas(oraciones)
 
     def rara(forma):
         return sum(cuentas[forma].values()) < FRECUENCIA_PROPIA
 
     nuevas = {}
     for forma, por_etiqueta in sorted(cuentas.items()):
-        verbal = por_etiqueta["VERB"] + por_etiqueta["AUX"]
-        if not verbal or verbal / sum(por_etiqueta.values()) < 0.6:
+        etiqueta = _etiqueta_verbal(por_etiqueta)
+        if etiqueta is None:
             continue
-        etiqueta = "AUX" if por_etiqueta["AUX"] > por_etiqueta["VERB"] else "VERB"
         for nueva in _formas_otro(codigo, forma):
             if nueva not in nuevas and rara(nueva):
                 nuevas[nueva] = etiqueta

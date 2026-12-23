@@ -35,10 +35,7 @@ final class Abiertas
      */
     public function citadas(): ?array
     {
-        $nota = Markdown::coincidencias('/^- Quedan abiertas: (.+)$/m', $this->docs->texto(Rutas::D00), 1);
-        if ($nota === []) {
-            return null;
-        }
-        return array_map(static fn (array $c): int => (int) $c[0], Markdown::coincidencias('/\bla (\d+)\b/', $nota[0][0], 1));
+        $nota = Patron::primera('/^- Quedan abiertas: (.+)$/m', $this->docs->texto(Rutas::D00));
+        return $nota === null ? null : Patron::numeros('/\bla (\d+)\b/', $nota);
     }
 }

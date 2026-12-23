@@ -3,9 +3,9 @@ import sys
 from collections import Counter
 
 from listado.niveles import TOPE_IO_INTERNET, nivel_por_palabras, tope_il
-from listado.tablas.columnas import ESCALA, ESCALAS_PAISES, LIBERTADES, NUMERICAS_PAISES, RANGOS, TIPOS
+from listado.tablas.columnas import ESCALA, ESCALAS_PAISES, LIBERTADES, NUMERICAS_PAISES, RANGOS, REGIONES, TIPOS
 from listado.tablas.formato import numero
-from listado.tablas.lectura import errores_de
+from listado.tablas.lectura import error_de_columnas, errores_de
 from listado.tablas.validacion_pos import errores_de_pos
 
 
@@ -15,6 +15,8 @@ def errores_de_paises(paises):
         errores += errores_de("paises.csv", linea, f, ESCALAS_PAISES, NUMERICAS_PAISES)
         if f.get("tipo") not in TIPOS:
             errores.append(f"paises.csv línea {linea} ({f.get('codigo')}): tipo '{f.get('tipo')}' no válido")
+        if f.get("region") not in REGIONES:
+            errores.append(f"paises.csv línea {linea} ({f.get('codigo')}): región '{f.get('region')}' no válida")
         if f.get("libertad_fh") not in LIBERTADES:
             errores.append(f"paises.csv línea {linea} ({f.get('codigo')}): libertad_fh "
                            f"'{f.get('libertad_fh')}' no válida")
@@ -31,8 +33,13 @@ def errores_de_paises(paises):
 
 
 def errores_de_lenguas(lenguas):
-    errores = []
-    for lengua, f in lenguas.items():
+    errores = [f"niveles_lenguas.csv: lengua repetida «{lengua}»"
+               for lengua, n in Counter(f["lengua"] for _, f in lenguas).items() if n > 1]
+    for linea, f in lenguas:
+        lengua, mal_formada = f["lengua"], error_de_columnas("niveles_lenguas.csv", linea, f)
+        if mal_formada:
+            errores.append(mal_formada)
+            continue
         try:
             palabras, _ = int(f["palabras_anotadas"]), int(f["treebanks_ud"])
             float(f["paginas_web_pct"] or 0)
@@ -74,8 +81,9 @@ def errores_entre_archivos(paises, pos):
 
 
 def validar(paises, pos, lenguas):
-    """Se detiene con todos los errores juntos; si no hay, devuelve lengua -> nivel."""
-    niveles = {l: int(f["nivel"]) for l, f in lenguas.items() if f["nivel"] in ESCALA}
+    """Se detiene con todos los errores juntos; si no hay, devuelve lengua -> nivel. Los tres son lo que da
+    leer(): pares (línea, fila)."""
+    niveles = {f["lengua"]: int(f["nivel"]) for _, f in lenguas if f["nivel"] in ESCALA}
     errores = (errores_de_paises(paises) + errores_de_lenguas(lenguas) + errores_de_pos(pos, niveles)
                + errores_entre_archivos(paises, pos))
     if errores:

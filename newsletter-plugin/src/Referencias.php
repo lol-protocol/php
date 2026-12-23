@@ -14,7 +14,6 @@ final class Referencias
      * @return list<string> «ruta:línea: aviso» por cada cita que no existe
      */
     public static function inexistentes(
-        Documentos $docs,
         string $ruta,
         string $texto,
         string $patron,
@@ -23,9 +22,9 @@ final class Referencias
         string $plantilla,
     ): array {
         $problemas = [];
-        foreach (Markdown::coincidencias($patron, $texto, $grupo) as [$citado, $posicion]) {
+        foreach (Patron::coincidencias($patron, $texto, $grupo) as [$citado, $posicion]) {
             if (!$existe($citado)) {
-                $problemas[] = $docs->ubicacion($ruta, $texto, $posicion) . ': ' . sprintf($plantilla, $citado);
+                $problemas[] = Documentos::ubicacion($ruta, $texto, $posicion) . ': ' . sprintf($plantilla, $citado);
             }
         }
         return $problemas;

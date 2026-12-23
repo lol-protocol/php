@@ -14,8 +14,6 @@ use App\Consulta\Filtros;
 use App\Vista\Paginacion;
 use App\Http\Peticion;
 use App\Operaciones\AltaDeBoleta;
-use App\Operaciones\AnulacionDeBoleta;
-use App\Operaciones\EdicionDeBoleta;
 use App\Repositories\CarteraAbierta;
 use App\Repositories\BoletaRepository;
 use App\Repositories\ClienteRepository;
@@ -23,6 +21,7 @@ use App\Repositories\IngresosYCobrosRepository;
 use App\Repositories\MonedaRepository;
 use App\Vista\View;
 
+/** Las boletas: la lista, su CSV y el alta. Editar y anular una que ya existe estan en CorreccionesDeBoletaController. */
 final class BoletasController
 {
     public function index(): void
@@ -115,68 +114,6 @@ final class BoletasController
             'valores' => $_POST + ['cliente_id' => $clienteElegido],
             'activePage' => 'cobros',
             'titulo' => 'Nueva boleta',
-        ]);
-    }
-
-    public function editar(): void
-    {
-        $id = Peticion::id();
-        $boletaRepo = new BoletaRepository();
-        $boleta = $boletaRepo->porId($id);
-        if (Peticion::abortarSiNoExiste($boleta, 'Boleta no encontrada.')) {
-            return;
-        }
-        if (Peticion::abortarSiConflicto($boleta['anulada'], 'La boleta está anulada y no se puede editar.')) {
-            return;
-        }
-
-        $error = null;
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $concepto = trim((string) ($_POST['concepto'] ?? ''));
-            $monto = Peticion::monto('monto', MonedaRepository::decimales($boleta['moneda_codigo']));
-            $fechaEmision = (string) ($_POST['fecha_emision'] ?? '');
-            $fechaVencimiento = (string) ($_POST['fecha_vencimiento'] ?? '');
-
-            $resultado = EdicionDeBoleta::editar($id, $concepto, $monto, $fechaEmision, $fechaVencimiento);
-
-            if ($resultado === null) {
-                Peticion::redirigir('?page=cobros&editada=' . $id);
-            }
-            $error = $resultado;
-            $boleta = array_merge($boleta, [
-                'concepto' => $concepto,
-                'monto' => $monto,
-                'fecha_emision' => $fechaEmision,
-                'fecha_vencimiento' => $fechaVencimiento,
-            ]);
-        }
-
-        View::render('boletas/edicion', [
-            'boleta' => $boleta,
-            'error' => $error,
-            'activePage' => 'cobros',
-            'titulo' => 'Editar boleta',
-        ]);
-    }
-
-    public function anular(): void
-    {
-        $id = Peticion::id();
-        $boletaRepo = new BoletaRepository();
-        $boleta = $boletaRepo->porId($id);
-        if (Peticion::abortarSiNoExiste($boleta, 'Boleta no encontrada.')) {
-            return;
-        }
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            AnulacionDeBoleta::anular($id);
-            Peticion::redirigir('?page=cobros&anulada=' . $id);
-        }
-
-        View::render('boletas/anulacion', [
-            'boleta' => $boleta,
-            'activePage' => 'cobros',
-            'titulo' => 'Anular boleta',
         ]);
     }
 }

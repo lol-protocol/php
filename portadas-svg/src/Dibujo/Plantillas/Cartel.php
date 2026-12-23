@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Plantillas;
 
 use PortadasSvg\Apoyo\Mayusculas;
+use PortadasSvg\Apoyo\Partes;
 use PortadasSvg\Dibujo\Color;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
@@ -59,7 +60,7 @@ final class Cartel extends Plantilla
     /** La colección y el volumen, en mayúsculas espaciadas y subrayadas con una regla fina: equilibra la franja vacía de arriba. */
     private function cabecera(Libro $libro, float $x, float $ancho, float $base): string
     {
-        $texto = implode(' · ', array_filter([$libro->textos->coleccion, $this->rotuloDeVolumen($libro)], static fn (string $parte): bool => $parte !== ''));
+        $texto = Partes::unir([$libro->textos->coleccion, $this->rotuloDeVolumen($libro)]);
         if ($texto === '') {
             return '';
         }

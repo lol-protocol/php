@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Salida;
 
+use PortadasSvg\Dibujo\Color;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
 use PortadasSvg\Libro\Libro;
@@ -48,7 +49,7 @@ final class HojaDeContactos
         $vista = new Rectangulo(0.0, 0.0, $ancho, $y);
         $descripcion = self::descripcion($libros);
 
-        return Svg::documento($vista, 'Índice de portadas', $descripcion, 'es', Svg::elemento('rect', ['x' => 0.0, 'y' => 0.0, 'width' => $ancho, 'height' => $y, 'fill' => '#ffffff']) . $cuerpo);
+        return Svg::documento($vista, 'Índice de portadas', $descripcion, 'es', Svg::elemento('rect', ['x' => 0.0, 'y' => 0.0, 'width' => $ancho, 'height' => $y, 'fill' => Color::BLANCO]) . $cuerpo);
     }
 
     /** @param list<Libro> $libros */

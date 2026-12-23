@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Texto;
 
+use PortadasSvg\Apoyo\ArchivoJson;
 use PortadasSvg\Apoyo\Rutas;
 
 /**
@@ -36,13 +37,10 @@ final class Anchos
         if (self::$datos !== null) {
             return self::$datos;
         }
-        $contenido = file_get_contents(Rutas::tabla('anchos.json'));
-        if ($contenido === false) {
-            throw new \RuntimeException('No se pudo leer datos/tablas/anchos.json. Se genera con herramientas/preparar-fuentes.py.');
-        }
-        $datos = json_decode($contenido, true, 512, JSON_THROW_ON_ERROR);
+        $datos = ArchivoJson::leer(Rutas::tabla('anchos.json'), 512)
+            ?? throw new \RuntimeException('No se pudo leer datos/tablas/anchos.json. Se genera con herramientas/preparar-fuentes.py.');
 
-        return self::$datos = is_array($datos) ? $datos : [];
+        return self::$datos = $datos;
     }
 
     private static function cargar(string $familia, string $estilo, int $peso): MedidorConFuente
