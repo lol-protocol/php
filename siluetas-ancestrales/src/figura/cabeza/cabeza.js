@@ -2,8 +2,8 @@
 // Las formas se dibujan en unidades de la cabeza: x en semianchos (1 = sienes), y en alturas de cabeza desde la coronilla.
 
 import { suavizar, espejo } from '../../nucleo/trazos.js';
-import { oscurecer, aclarar, mezclar } from '../../nucleo/color.js';
-import { limitar, lerp } from '../../nucleo/numeros.js';
+import { oscurecer } from '../../nucleo/color.js';
+import { limitar } from '../../nucleo/numeros.js';
 import { S, raya } from './formas.js';
 export { BARBAS, BARBAS_ID } from './barbas.js';
 export { PEINADOS, PEINADOS_ID } from './peinados.js';
@@ -60,14 +60,3 @@ export function rasgosRostro(G, piel) {
   f.push(raya(G, [[-0.2, 0.79], [0, 0.815], [0.2, 0.79]], { stroke: oscurecer(piel, 0.45), sw: 1.8, op: 0.75, cap: 'round' }));
   return f;
 }
-
-// ---------- Cabello ----------
-
-/**
- * Color de brillo de un cabello.
- * @deprecated Sin uso desde 2026-12: el volumen del pelo sale de los degradados de dibujo/pintor.js.
- */
-export const brilloCabello = (c) => aclarar(c, 0.18);
-
-/** @deprecated Sin uso desde aquí (revisado en 2026-12): se importan de nucleo/color.js y nucleo/numeros.js. */
-export { mezclar, lerp };

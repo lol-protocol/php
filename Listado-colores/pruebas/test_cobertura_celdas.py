@@ -28,10 +28,6 @@ class CeldaMarkdown(unittest.TestCase):
         filas[0]["forma"] = " blanco"
         gt.validar_lexico(filas, real("anotada"), REAL["completa"], errores)
         self.assertTrue(any("forma vacía, con espacios sobrantes" in e for e in errores))
-        errores = []
-        revision.validar([{"idioma": "es", "alcance": "nombres", "elemento": "red", "veredicto": "correcto", "revisor": "A|na",
-                           "fecha": "2026-10-23", "huella": "0123abcd", "nota": "ok | si"}], ["es"], errores)
-        self.assertEqual(errores, [], "la barra vertical es válida en el revisor y en la nota")
 
     def test_orden_idiomas_acepta_codigos_y_pares(self):
         import md  # noqa: PLC0415
@@ -40,11 +36,11 @@ class CeldaMarkdown(unittest.TestCase):
         self.assertEqual(md.orden_idiomas(gt.IDIOMAS), {c: n for n, (c, _) in enumerate(gt.IDIOMAS)})
         self.assertEqual(md.orden_idiomas([]), {})
 
-    def test_los_cuatro_informes_usan_la_misma_funcion(self):
+    def test_los_informes_usan_la_misma_funcion(self):
         import md  # noqa: PLC0415
         import sys  # noqa: PLC0415
-        for base in (ambiguedad, auditoria, categorias, revision):
-            # Un informe puede estar repartido en varios módulos (revision.py, revision_informe.py…): se revisan todos.
+        for base in (ambiguedad, auditoria, categorias):
+            # Un informe puede estar repartido en varios módulos (categorias.py, categorias_informe.py…): se revisan todos.
             partes = [m for n, m in sys.modules.items() if n == base.__name__ or n.startswith(base.__name__ + "_")]
             con_celda = [m for m in partes if hasattr(m, "celda")]
             self.assertTrue(con_celda, f"{base.__name__}: ninguna de sus partes usa celda()")

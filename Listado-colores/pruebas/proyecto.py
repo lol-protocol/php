@@ -4,17 +4,16 @@ from .carga import *  # noqa: F401,F403
 # Lo que se copia al proyecto reducido, como rutas dentro de la carpeta del proyecto (nombres-completos.csv va aparte, reducido).
 ARCHIVOS_DE_ENTRADA = [Path("datos") / n for n in ("colores.csv", "significados-idiomas.csv", "lexico-basico.csv", "evidencia.csv",
                                                   "significados-culturales.csv", "categorias.csv", "referencias.csv",
-                                                  "revisiones.csv", "colisiones-revisadas.csv")] + [
-    Path("plantillas") / "visor-plantilla.html", Path("CHANGELOG.md"), Path("README.md")]
+                                                  "colisiones-revisadas.csv")] + [
+    Path("CHANGELOG.md"), Path("README.md")]
 # Las rutas de generar-tabla.py tal como son al cargarlo (antes de que una prueba las cambie).
 RUTAS_REALES = {n: v for n, v in vars(gt).items() if n.isupper() and isinstance(v, Path)}
 # Dónde vive cada archivo dentro de la carpeta del proyecto (la primera parte de su ruta).
 UBICACIONES = {**{n: "datos" for n in ("colores.csv", "significados-idiomas.csv", "significados-culturales.csv", "lexico-basico.csv",
-                                       "evidencia.csv", "categorias.csv", "referencias.csv", "revisiones.csv",
+                                       "evidencia.csv", "categorias.csv", "referencias.csv",
                                        "colisiones-revisadas.csv", "nombres-completos.csv")},
                **{n: "generado" for n in ("ambiguedad.md", "auditoria-nombres.md", "categorias.md", "cobertura.md", "referencias.md",
-                                          "revisiones.md", "colores-por-idioma.md", "por-idioma")},
-               "visor-plantilla.html": "plantillas"}
+                                          "colores-por-idioma.md", "por-idioma")}}
 
 
 def ubicar(ruta):

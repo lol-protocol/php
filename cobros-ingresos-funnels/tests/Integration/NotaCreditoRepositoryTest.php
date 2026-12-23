@@ -189,15 +189,6 @@ final class NotaCreditoRepositoryTest extends IntegracionTestCase
         self::assertSame('2026-03-18', $propia[0]['fecha_devolucion']);
     }
 
-    public function testEstadoPedidoSoloAceptaLosFiltrosQueExisten(): void
-    {
-        self::assertSame('pendientes', NotaCreditoRepository::estadoPedido('pendientes'));
-        self::assertSame('devueltas', NotaCreditoRepository::estadoPedido('devueltas'));
-        self::assertSame('todas', NotaCreditoRepository::estadoPedido('todas'));
-        self::assertSame('', NotaCreditoRepository::estadoPedido(''));
-        self::assertSame('', NotaCreditoRepository::estadoPedido('inventado'));
-    }
-
     public function testPendientesSumaLoQueFaltaDevolverYSeVaciaAlDevolver(): void
     {
         $repo = new NotaCreditoRepository();

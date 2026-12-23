@@ -26,9 +26,6 @@ from etiquetador.idiomas import IDIOMAS, idioma as buscar_idioma
 from etiquetador.linea_de_comandos import agregar_idioma
 
 # Los del español, que es el idioma por omisión.
-REPOSITORIO = IDIOMAS["spa"].repositorio
-VERSION = IDIOMAS["spa"].version
-COMMIT = IDIOMAS["spa"].commit
 ARCHIVOS = IDIOMAS["spa"].archivos
 MANIFIESTO = Path(__file__).resolve().parent / "fuentes.sha256"
 

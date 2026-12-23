@@ -1,9 +1,8 @@
-"""Lo que se construye solo a petición, con una bandera y una ruta (--sqlite, --conllu, --visor): no se guarda en el repositorio."""
+"""Lo que se construye solo a petición, con una bandera y una ruta (--sqlite, --conllu): no se guarda en el repositorio."""
 import sys
 from pathlib import Path
 
 import exportes
-import revision
 
 
 def ruta_de(bandera, que):
@@ -16,8 +15,8 @@ def ruta_de(bandera, que):
     return sys.argv[indice + 1]
 
 
-def construir_a_peticion(datos, ruta_plantilla_visor):
-    """Lo que se construye a petición (--sqlite, --conllu, --visor) no se guarda en el repositorio: se deriva sin pérdida de los CSV.
+def construir_a_peticion(datos):
+    """Lo que se construye a petición (--sqlite, --conllu) no se guarda en el repositorio: se deriva sin pérdida de los CSV.
 
     Devuelve el código de salida si se pidió algo, o None si no.
     """
@@ -30,9 +29,5 @@ def construir_a_peticion(datos, ruta_plantilla_visor):
     if ruta := ruta_de("--conllu", "del archivo CoNLL-U"):
         Path(ruta).write_text(exportes.ejemplos_conllu(datos), encoding="utf-8")
         print(f"{len(datos['categorias'])} frases de ejemplo en CoNLL-U en {ruta}.")
-        return 0
-    if ruta := ruta_de("--visor", "del archivo HTML"):
-        Path(ruta).write_text(revision.visor_html(datos, ruta_plantilla_visor.read_text(encoding="utf-8")), encoding="utf-8")
-        print(f"Visor de revisión en {ruta}: ábrelo en un navegador.")
         return 0
     return None

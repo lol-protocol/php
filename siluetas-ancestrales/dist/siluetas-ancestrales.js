@@ -3837,8 +3837,8 @@ const __e = {};
 // Las formas se dibujan en unidades de la cabeza: x en semianchos (1 = sienes), y en alturas de cabeza desde la coronilla.
 
 const { suavizar, espejo } = __m['src/nucleo/trazos'];
-const { oscurecer, aclarar, mezclar } = __m['src/nucleo/color'];
-const { limitar, lerp } = __m['src/nucleo/numeros'];
+const { oscurecer } = __m['src/nucleo/color'];
+const { limitar } = __m['src/nucleo/numeros'];
 const { S, raya } = __m['src/figura/cabeza/formas'];
 
 
@@ -3896,18 +3896,7 @@ function rasgosRostro(G, piel) {
   return f;
 }
 
-// ---------- Cabello ----------
-
-/**
- * Color de brillo de un cabello.
- * @deprecated Sin uso desde 2026-12: el volumen del pelo sale de los degradados de dibujo/pintor.js.
- */
-const brilloCabello = (c) => aclarar(c, 0.18);
-
-/** @deprecated Sin uso desde aquí (revisado en 2026-12): se importan de nucleo/color.js y nucleo/numeros.js. */
-
-
-Object.assign(__e, { MANDIBULAS_ID, brilloCabello, geometriaCabeza, lerp, mezclar, rasgosRostro, trazoCabeza, trazoOrejas });
+Object.assign(__e, { MANDIBULAS_ID, geometriaCabeza, rasgosRostro, trazoCabeza, trazoOrejas });
 __e.BARBAS = __m['src/figura/cabeza/barbas'].BARBAS;
 __e.BARBAS_ID = __m['src/figura/cabeza/barbas'].BARBAS_ID;
 __e.PEINADOS = __m['src/figura/cabeza/peinados'].PEINADOS;
@@ -5244,15 +5233,13 @@ const { mono } = __m['src/ropa/plantillas/mono'];
 
 
 const PLANTILLAS = { tunica, pantalon, falda, taparrabo, capa, poncho, drapeado, chaqueta, delantal, faja, bandolera, chal, cuello, calzado, accesorio, mono };
-/** @deprecated Sin uso desde 2026-12: las listas salen de PARAMS (ropa/tipos.js). */
-const PLANTILLAS_ID = Object.keys(PLANTILLAS);
 
 /** Orden de dibujo por ranura (menor = más al fondo). */
 const ORDEN_RANURAS = {
   capa_atras: 10, calzado: 20, inferior: 30, torso: 40, sobre: 50, faja: 60, capa: 70, cuello: 80, accesorio: 90,
 };
 
-Object.assign(__e, { ORDEN_RANURAS, PLANTILLAS, PLANTILLAS_ID });
+Object.assign(__e, { ORDEN_RANURAS, PLANTILLAS });
 __e.yLargo = __m['src/ropa/plantillas/medidas'].yLargo;
 __e.anchoEn = __m['src/ropa/plantillas/medidas'].anchoEn;
 __e.finManga = __m['src/ropa/plantillas/mangas'].finManga;

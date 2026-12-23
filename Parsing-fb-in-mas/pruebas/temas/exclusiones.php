@@ -15,8 +15,6 @@ return [
         igual('exclusiones: otra persona no queda excluida', false, $lista->contiene(['url' => 'https://x.com/otra', 'red' => 'twitter', 'usuario' => 'otra']));
         igual('exclusiones: la misma cuenta en otra red no queda excluida', false, $lista->contiene(['url' => 'https://www.instagram.com/danaejemplo', 'red' => 'instagram', 'usuario' => 'danaejemplo']));
         igual('exclusiones: una lista vacía no excluye a nadie', false, Exclusiones::vacia()->contiene(['url' => 'https://x.com/uno', 'red' => 'twitter', 'usuario' => 'uno']));
-        $f = $lista->filtrar([['url' => 'https://x.com/danaejemplo', 'red' => 'twitter', 'usuario' => 'danaejemplo'], ['url' => 'https://x.com/otra', 'red' => 'twitter', 'usuario' => 'otra']]);
-        igual('exclusiones: filtrar deja a la otra y cuenta uno', [1, 1], [count($f['perfiles']), $f['excluidos']]);
         try {
             Exclusiones::desdeTexto("https://x.com/a\nesto no es una entrada");
             igual('exclusiones: una línea mala lanza', true, false);

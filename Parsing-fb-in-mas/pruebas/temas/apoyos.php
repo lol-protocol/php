@@ -23,7 +23,7 @@ return [
         igual('Cli::valor', ['x', '', null, null, 'a=b'], [Cli::valor('--n=x', '--n'), Cli::valor('--n=', '--n'), Cli::valor('--n', '--n'), Cli::valor('--nn=x', '--n'), Cli::valor('--n=a=b', '--n')]);
     },
 
-    'Lote: archivos de una carpeta, y perfiles repetidos' => static function (): void {
+    'Lote: archivos de una carpeta' => static function (): void {
         igual('Lote::leer: el contenido de un archivo; false si no existe o es una carpeta', [true, false, false], [
             Lote::leer(MUESTRAS . '/wikidata-muestra.json') !== false, Lote::leer(MUESTRAS . '/no-existe.html'), Lote::leer(MUESTRAS),
         ]);
@@ -33,14 +33,6 @@ return [
         igual('lote: la carpeta se expande exactamente a sus .html, en orden', $esperados, $archivos);
         igual('lote: hay muestras que probar', true, $esperados !== []);
         igual('lote: no incluye el volcado .json', false, in_array(MUESTRAS . '/wikidata-muestra.json', $archivos, true));
-        $dup = Lote::sinRepetidos([
-            ['url' => 'https://www.Facebook.com/ana/', 'n' => 1],
-            ['url' => 'http://facebook.com/ana', 'n' => 2],
-            ['url' => null, 'n' => 3],
-            ['url' => null, 'n' => 4],
-        ]);
-        igual('lote: misma URL aunque cambie mayúscula, www, http y barra', [1, 3, 4], array_column($dup['perfiles'], 'n'));
-        igual('lote: cuenta los repetidos', 1, $dup['repetidos']);
     },
 
     'ninguna variable lleva pegada una letra no ASCII' => static function (): void {

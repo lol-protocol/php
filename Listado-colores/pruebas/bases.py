@@ -3,8 +3,6 @@ from .carga import *  # noqa: F401,F403
 from .casos import *  # noqa: F401,F403
 
 PURPURA, VIOLETA, LILA, VERDE, LIMA, GRIS = "#800080", "#EE82EE", "#CEA2FD", "#008000", "#00FF00", "#808080"
-FILA_REVISADA = {"idioma": "es", "alcance": "nombres", "elemento": "aliceblue", "veredicto": "correcto",
-                 "revisor": "Ana", "fecha": "2026-10-23", "nota": ""}
 
 
 def fila_gazetteer(forma, idioma, concepto, color, tipo="lema", fuente="lexico"):
@@ -27,15 +25,3 @@ class PruebaDeLexico(PruebaConErrores):
         errores = []
         gt.validar_lexico(filas, real("anotada"), REAL["completa"] if completa is None else completa, errores)
         return errores
-
-
-class PruebaDeRevision(PruebaConErrores):
-    def validar(self, filas, **cambios):
-        errores = []
-        revision.validar(filas, [c for c, _ in gt.IDIOMAS], errores)
-        return errores
-
-    def fila(self, **campos):
-        fila = {**FILA_REVISADA, **campos}
-        fila.setdefault("huella", huellas_reales().get((fila["idioma"], fila["alcance"]), {}).get(fila["elemento"], "0123abcd"))
-        return fila

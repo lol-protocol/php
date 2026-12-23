@@ -1,8 +1,7 @@
-"""Lee los diez CSV de datos juntos: si varios están mal, los cuenta todos de una vez."""
+"""Lee los nueve CSV de datos juntos: si varios están mal, los cuenta todos de una vez."""
 import csv
 import sys
 import categorias
-import revision
 from constantes import (COLUMNAS_ANOTADA, COLUMNAS_COLISIONES, COLUMNAS_COMPLETA, COLUMNAS_CULTURALES, COLUMNAS_EVIDENCIA,
                         COLUMNAS_FUENTE_COMPLETA, COLUMNAS_LEXICO, COLUMNAS_REFERENCIAS, COLUMNAS_SIGNIFICADOS)
 from lectura_csv import filas_de, leer
@@ -18,12 +17,12 @@ def leer_completa(ruta):
 
 
 def leer_todos(rutas):
-    """Lee los diez CSV de `rutas` (el diccionario de generar-tabla.py). Si varios fallan (cabecera inesperada, fila con
+    """Lee los nueve CSV de `rutas` (el diccionario de generar-tabla.py). Si varios fallan (cabecera inesperada, fila con
     campos de más o de menos), los cuenta todos en un solo mensaje."""
     pedidos = (("anotada", "ANOTADA", COLUMNAS_ANOTADA), ("traducidos", "SIGNIFICADOS", COLUMNAS_SIGNIFICADOS),
                ("lexico", "LEXICO", COLUMNAS_LEXICO), ("referencias", "REFERENCIAS", COLUMNAS_REFERENCIAS),
                ("evidencia", "EVIDENCIA", COLUMNAS_EVIDENCIA), ("culturales", "CULTURALES", COLUMNAS_CULTURALES),
-               ("gramaticales", "CATEGORIAS", categorias.COLUMNAS), ("revisiones", "REVISIONES", revision.COLUMNAS),
+               ("gramaticales", "CATEGORIAS", categorias.COLUMNAS),
                ("colisiones_revisadas", "COLISIONES_REVISADAS", COLUMNAS_COLISIONES))
     fallos, leidos = [], {}
     lecturas = [(nombre, leer, (rutas[ruta], columnas)) for nombre, ruta, columnas in pedidos]

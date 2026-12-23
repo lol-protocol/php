@@ -13,9 +13,16 @@ estructura de carpetas: para reactivar algo, se devuelve a la misma ruta fuera d
 | `Benchmark` | `src/Support/Operacion/Benchmark.php` y `Medicion/` | 133 | Medir el tiempo de un bloque de código. Nadie lo llamaba. |
 | `RequestValidator` | `src/Support/Seguridad/RequestValidator.php` | 84 | Validar ids, códigos, correos y URL. Los controladores validan por su cuenta (`ConPeticion`, `FormularioPublico`). |
 | Su prueba | `tests/App/Support/RequestValidatorTest.php` | 103 | Solo probaba `RequestValidator`. |
+| Ajustes del registro | `src/Support/Nucleo/Registro/Ajustes.php` | 28 | `setBatchSize()`, `setFlushInterval()` y `getLogFile()` de `Logger`: nadie los llamaba. |
+| `setLocale()` y `getContainer()` | `src/Support/Nucleo/ServiceLocator.php` | 9 | Igual. |
+| `isValid()` y `destroy()` | `src/Support/Seguridad/Sesion/Ciclo.php` | 40 | Solo los llamaba su prueba. El vencimiento de la sesión lo decide `AccessPolicy::sesionValida()`. |
+| `CUERPO_404` | `src/Support/Seguridad/AccessPolicy.php` | 5 | El 404 se dibuja con `ErrorPage::page()`. |
+| `error-de-campo.php` | `resources/views/genealogy/_partials/error-de-campo.php` | 4 | Las vistas llaman a `error_de_campo()`. |
+| Sus pruebas | `tests/App/Support/RetiradosTest.php` | 26 | Solo probaban `isValid()` y `CUERPO_404`. |
 
 ## Lo que se quitó del resto
 
 - `.env.example`: `ASSET_MINIFY=false` y `ASSET_LAZY_LOAD=true`, que solo leía `AssetOptimizer`.
 - `phpstan.neon.dist`: la excepción `property.onlyWritten` de `AssetOptimizer.php`.
 - `src/Support/Nucleo/Carpetas.php`: `publica()` se queda, marcada `@deprecated`, porque solo la llamaba `Assets/Versionado.php`.
+- `src/Support/Seguridad/Sesion/Ciclo.php`: `start()` ya no guarda `_session_started`, que solo leía `isValid()`.

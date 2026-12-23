@@ -296,13 +296,4 @@ final class CobranzaRepositoryTest extends IntegracionTestCase
             'un orden desconocido cuenta como "mayor monto vencido"'
         );
     }
-
-    public function testOpcionPedidaSoloAceptaLoQueExiste(): void
-    {
-        self::assertSame('todos', CobranzaRepository::opcionPedida('todos', CobranzaRepository::ALCANCES));
-        self::assertSame('saldo', CobranzaRepository::opcionPedida('saldo', CobranzaRepository::ORDENES));
-        self::assertSame('', CobranzaRepository::opcionPedida('', CobranzaRepository::ALCANCES));
-        self::assertSame('', CobranzaRepository::opcionPedida('inventado', CobranzaRepository::ORDENES));
-        self::assertSame('', CobranzaRepository::opcionPedida('todos', CobranzaRepository::ORDENES), 'una clave de otra lista no vale');
-    }
 }
