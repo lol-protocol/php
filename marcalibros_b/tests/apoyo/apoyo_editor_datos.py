@@ -1,11 +1,7 @@
 """Lo que comparten las pruebas de los datos del editor."""
-
-
-from nucleo.rutas import RAIZ  # noqa: E402, F401
-
+from nucleo.escena import Escena
 
 def escena_desde_compacta(compacta):
-    from nucleo.escena import Escena
     e = Escena(semilla=0)
     for p in compacta:
         if p[0] == "g":

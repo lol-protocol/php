@@ -15,9 +15,9 @@ def documento_svg(w, h, cuerpo, titulo, vb=None):
 
 
 def texto_svg(txt, x, y, tam, color, ancla="start"):
-    ancho = sum(tx.avance(c) for c in txt) * tam / 100
+    ancho = sum(tx.avance(c) for c in txt) * tam / tx.UNIDADES
     x0 = x - (ancho if ancla == "end" else ancho / 2 if ancla == "middle" else 0)
-    k, cur, partes = tam / 100, 0, []
+    k, cur, partes = tam / tx.UNIDADES, 0, []
     for c in txt:
         if c != " ":
             partes.append(f'<path transform="translate({numero_svg(cur)} 0)" d="{tx.trazo(c)}"/>')
@@ -26,7 +26,7 @@ def texto_svg(txt, x, y, tam, color, ancla="start"):
             + "".join(partes) + "</g>")
 
 
-def colinas_svg(rng, x0, x1, base, amp, color, paso=12):
+def colinas_svg(rng, x0, x1, base, amp, paso=12):
     f = [(rng.uniform(0.8, 1.6), rng.uniform(0, 6.28), rng.uniform(0.35, 1)) for _ in range(3)]
     pts = []
     x = x0

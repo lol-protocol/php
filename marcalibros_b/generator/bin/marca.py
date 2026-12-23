@@ -16,14 +16,12 @@ import argparse
 
 import yaml
 
-from identidad.colores import MIN_ACENTO, tokens  # noqa: E402, F401
-from identidad.iconos import ICONOS, icono, sprite  # noqa: E402
-from identidad.logos import logo_horizontal, logo_simbolo_marcalibros, logo_simbolo_plataforma  # noqa: E402
-from identidad.pantallas import CABECERAS, PREVIEWS, cabecera, estado, preview  # noqa: E402
-from construccion.navegador import rasterizar_svg  # noqa: E402
-from nucleo.rutas import RAIZ  # noqa: E402
-
-
+from identidad.colores import tokens
+from identidad.iconos import ICONOS, icono, sprite
+from identidad.logos import logo_horizontal, logo_simbolo_marcalibros, logo_simbolo_plataforma
+from identidad.pantallas import CABECERAS, PREVIEWS, cabecera, estado, preview
+from construccion.navegador import rasterizar_svg
+from nucleo.rutas import RAIZ
 
 CARPETA_MARCA = RAIZ / "marca"
 
@@ -33,9 +31,9 @@ def todo():
     out = {"brand-tokens.yaml": yaml.safe_dump(tokens(), allow_unicode=True, sort_keys=False)}
     out["logos/marcalibros-simbolo.svg"] = logo_simbolo_marcalibros()
     out["logos/plataforma-pos-simbolo.svg"] = logo_simbolo_plataforma()
-    for v in ("marcalibros", "plataforma-pos"):
-        out[f"logos/{v}-horizontal.svg"] = logo_horizontal("marcalibros" if v == "marcalibros" else "plataforma")
-        out[f"logos/{v}-horizontal-oscuro.svg"] = logo_horizontal("marcalibros" if v == "marcalibros" else "plataforma", claro=False)
+    for archivo, variante in (("marcalibros", "marcalibros"), ("plataforma-pos", "plataforma")):
+        out[f"logos/{archivo}-horizontal.svg"] = logo_horizontal(variante)
+        out[f"logos/{archivo}-horizontal-oscuro.svg"] = logo_horizontal(variante, claro=False)
     for n in ICONOS:
         out[f"iconos/{n}.svg"] = icono(n)
     out["iconos/sprite.svg"] = sprite()
