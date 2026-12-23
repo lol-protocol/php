@@ -115,30 +115,30 @@ public final class Idioma {
         return valor.isEmpty() ? List.of() : Arrays.asList(valor.split("\\|", -1));
     }
 
-    static int largo(String s) {
-        return s.codePointCount(0, s.length());
+    static int largo(String texto) {
+        return texto.codePointCount(0, texto.length());
     }
 
     // ---- texto ----------------------------------------------------------------------------------
 
     /** Minúsculas y sin marcas (ver Plegado). */
-    public String normalizar(String s) {
-        return Plegado.plegar(s);
+    public String normalizar(String texto) {
+        return Plegado.plegar(texto);
     }
 
     /** Las palabras de un texto, ya normalizadas, en orden y sin las vacías (en chino y japonés, caracteres y pares). */
-    public List<String> palabras(String s) {
+    public List<String> palabras(String texto) {
         List<String> palabras = new ArrayList<>();
-        for (String[] forma : formas(s)) {
+        for (String[] forma : formas(texto)) {
             palabras.add(forma[0]);
         }
         return palabras;
     }
 
     /** Lo mismo, pero cada palabra con la forma en que está escrita en el texto (minúsculas, con acentos). */
-    public List<String[]> formas(String s) {
+    public List<String[]> formas(String texto) {
         List<String[]> formas = new ArrayList<>();
-        Matcher m = LETRAS_Y_CIFRAS.matcher(s.toLowerCase(Locale.ROOT));
+        Matcher m = LETRAS_Y_CIFRAS.matcher(texto.toLowerCase(Locale.ROOT));
         while (m.find()) {
             String escrita = m.group();
             String corrida = normalizar(escrita);
@@ -160,9 +160,9 @@ public final class Idioma {
     }
 
     /** Los términos de búsqueda: las palabras con la raíz aplicada. */
-    public List<String> terminos(String s) {
+    public List<String> terminos(String texto) {
         List<String> terminos = new ArrayList<>();
-        for (String palabra : palabras(s)) {
+        for (String palabra : palabras(texto)) {
             terminos.add(raiz(palabra));
         }
         return terminos;
