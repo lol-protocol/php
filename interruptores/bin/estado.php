@@ -7,9 +7,10 @@ declare(strict_types=1);
 //   php bin/estado.php                      lo imprime
 //   php bin/estado.php --salida=ruta.json   lo escribe de forma atómica (p. ej. desde un cron o tras cada cambio)
 
-require_once __DIR__ . '/../src/todo.php';
+require_once __DIR__ . '/../src/cargar-todo.php';
 
 use LolProtocol\Interruptores\Archivos;
+use LolProtocol\Interruptores\Tiempo;
 use LolProtocol\Interruptores\Consola;
 use LolProtocol\Interruptores\Interruptores;
 
@@ -31,7 +32,7 @@ try {
     foreach (array_keys($cat->interruptores()) as $ref) {
         $refs[$ref] = ['activo' => $cat->activo($ref), 'al_apagar' => $cat->alApagar($ref)];
     }
-    $json = Archivos::json(['version' => 1, 'generado' => gmdate('Y-m-d\TH:i:s\Z'), 'interruptores' => $refs]);
+    $json = Archivos::aJson(['version' => 1, 'generado' => Tiempo::iso(), 'interruptores' => $refs]);
 } catch (Throwable $e) {
     Consola::fallar($e);
 }
@@ -41,7 +42,7 @@ if ($salida === null) {
     exit(0);
 }
 try {
-    Archivos::escribirAtomico($salida, $json, 0644); // la aplicación que lo lee puede ser de otro usuario
+    Archivos::escribirAtomico($salida, $json, Archivos::MODO_LEGIBLE); // la aplicación que lo lee puede ser de otro usuario
 } catch (Throwable) {
     Consola::fallar("no se pudo escribir $salida");
 }

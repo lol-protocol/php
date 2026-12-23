@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores\Panel;
 
 use LolProtocol\Interruptores\Archivos;
+use LolProtocol\Interruptores\Tiempo;
 use LolProtocol\Interruptores\Escenas;
 use LolProtocol\Interruptores\Interruptores;
 use LolProtocol\Interruptores\Ip;
@@ -56,9 +57,9 @@ final class Contexto
     public function registrarAcceso(string $evento, string $usuario = ''): void
     {
         $this->accesos->anotar([
-            'ts' => gmdate('Y-m-d\TH:i:s\Z'),
+            'ts' => Tiempo::iso(),
             'evento' => $evento,
-            'usuario' => preg_match('/^[a-z0-9][a-z0-9._-]{2,31}$/', $usuario) === 1 ? $usuario : '(no válido)',
+            'usuario' => preg_match(Usuarios::NOMBRE_VALIDO, $usuario) === 1 ? $usuario : '(no válido)',
             'origen' => $this->origen,
         ]);
     }

@@ -5,14 +5,15 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores\Panel;
 
 use LolProtocol\Interruptores\DependenciaRota;
+use LolProtocol\Interruptores\Tiempo;
 use LolProtocol\Interruptores\UnknownInterruptor;
 
-function accionCambiar(Contexto $c): never
+function accionCambiar(Contexto $contexto): never
 {
     $ref = (string) ($_POST['ref'] ?? '');
     $encender = ($_POST['valor'] ?? '') === '1';
     try {
-        $c->interruptores()->cambiar($ref, $encender, (string) $_SESSION['usuario']);
+        $contexto->interruptores()->cambiar($ref, $encender, (string) $_SESSION['usuario']);
         volver(($encender ? 'Encendido: ' : 'Apagado: ') . $ref . '.');
     } catch (DependenciaRota | UnknownInterruptor $e) {
         volver($e->getMessage());
@@ -23,16 +24,16 @@ function accionCambiar(Contexto $c): never
 }
 
 /** Escenas y cambios programados: aplicar, deshacer, agendar y cancelar. */
-function accionEscenas(Contexto $c, string $accion): never
+function accionEscenas(Contexto $contexto, string $accion): never
 {
     $quien = (string) $_SESSION['usuario'];
     try {
-        $escenas = $c->escenas($c->interruptores());
+        $escenas = $contexto->escenas($contexto->interruptores());
         volver(match ($accion) {
             'escena' => mensajeEscena($escenas, (string) ($_POST['escena'] ?? ''), $quien),
             'deshacer' => mensajeDeshacer($escenas->deshacer($quien)),
-            'agendar' => agendar($c, $escenas, $quien),
-            default => cancelar($c),
+            'agendar' => agendar($contexto, $escenas, $quien),
+            default => cancelar($contexto),
         });
     } catch (DependenciaRota | UnknownInterruptor | \InvalidArgumentException | \RuntimeException $e) {
         volver($e->getMessage());
@@ -56,20 +57,20 @@ function mensajeDeshacer(array $resultado): string
         . ($saltados > 0 ? ", y {$saltados} no se tocaron porque alguien los cambió después" : '') . '.';
 }
 
-function agendar(Contexto $c, \LolProtocol\Interruptores\Escenas $escenas, string $quien): string
+function agendar(Contexto $contexto, \LolProtocol\Interruptores\Escenas $escenas, string $quien): string
 {
     $cuando = (string) ($_POST['cuando'] ?? '');
-    if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $cuando) !== 1 || ($marca = strtotime($cuando . ':00 UTC')) === false) {
+    if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\z/', $cuando) !== 1 || ($marca = strtotime($cuando . ':00 UTC')) === false) {
         return 'La fecha no es válida (UTC).';
     }
     $escena = (string) ($_POST['escena'] ?? '');
     $escenas->cambios($escena); // falla si la escena no existe
-    $c->programados()->agendar($marca, ['escena' => $escena], $quien);
-    return 'Programada la escena «' . $escenas->escenas()[$escena]['nombre'] . '» para ' . gmdate('Y-m-d H:i', $marca) . ' UTC.';
+    $contexto->programados()->agendar($marca, ['escena' => $escena], $quien);
+    return 'Programada la escena «' . $escenas->escenas()[$escena]['nombre'] . '» para ' . Tiempo::corto($marca) . ' UTC.';
 }
 
-function cancelar(Contexto $c): string
+function cancelar(Contexto $contexto): string
 {
-    $c->programados()->cancelar((string) ($_POST['id'] ?? ''));
+    $contexto->programados()->cancelar((string) ($_POST['id'] ?? ''));
     return 'Cambio programado cancelado.';
 }

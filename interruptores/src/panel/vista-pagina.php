@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores\Panel;
 
 /** La página completa: cabecera, funciones, escenas, cambios programados e historial. */
-function vistaPagina(Contexto $c, string $aviso): void
+function vistaPagina(Contexto $contexto, string $aviso): void
 {
-    $cat = $c->interruptores();
-    $cat->congelar(); // el panel calcula las dependencias de cada botón: una sola lectura del estado
-    $propios = $cat->interruptores();
+    $interruptores = $contexto->interruptores();
+    $interruptores->congelar(); // el panel calcula las dependencias de cada botón: una sola lectura del estado
+    $propios = $interruptores->interruptores();
     $csrf = tokenCsrf();
     $puedeCambiar = ($_SESSION['rol'] ?? '') === 'editor';
     $encendidos = count(array_filter($propios));
@@ -37,11 +37,11 @@ function vistaPagina(Contexto $c, string $aviso): void
 <?php if ($aviso !== ''): ?><p class="aviso"><?= escapar($aviso) ?></p><?php endif; ?>
 
 <?php
-    vistaFunciones($cat, $propios, $csrf, $puedeCambiar);
-    $escenas = $c->escenas($cat);
+    vistaFunciones($interruptores, $propios, $csrf, $puedeCambiar);
+    $escenas = $contexto->escenas($interruptores);
     vistaEscenas($escenas, $csrf, $puedeCambiar);
-    vistaProgramados($c->programados()->listar(), $escenas, $csrf, $puedeCambiar);
-    vistaHistorial($cat->historial(20));
+    vistaProgramados($contexto->programados()->listar(), $escenas, $csrf, $puedeCambiar);
+    vistaHistorial($interruptores->historial(20));
 ?>
 </main>
 </body>

@@ -52,7 +52,7 @@ trait EscenasUltima
     /** @param array<string, mixed> $datos */
     private function guardarUltima(array $datos): void
     {
-        Archivos::carpeta(dirname($this->rutaUltima));
-        Archivos::escribirAtomico($this->rutaUltima, Archivos::json($datos));
+        Archivos::crearCarpeta(dirname($this->rutaUltima));
+        Archivos::escribirAtomico($this->rutaUltima, Archivos::aJson($datos));
     }
 }
