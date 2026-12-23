@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Comprueba que las copias que privacy-laws/ y copyright-laws/ mantienen a propósito idénticas lo siguen
-// siendo (ver «Lo que sigue duplicado» en leyes-comunes/README.md): la web se sirve como archivos
-// estáticos, sin paso de build, así que no se pueden compartir, y ya se desincronizaron una vez (#140).
+// Comprueba que los envoltorios que privacy-laws/ y copyright-laws/ tienen a propósito idénticos (casi todos de pruebas) lo
+// siguen siendo: ya se desincronizaron una vez (#140). La web y la API no están aquí: su fuente única es web/ y las copia
+// copiar-web.js.
 // Sin dependencias: solo Node. Uso, desde la raíz del repositorio:
 //
 //   node leyes-comunes/comprobar-copias.js
@@ -13,45 +13,9 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const MODULOS = ["privacy-laws", "copyright-laws"];
+export const MODULOS = ["privacy-laws", "copyright-laws"];
 export const COPIAS = [
-  "app/lib/chart.js",
-  "app/lib/chart/axis.js",
-  "app/lib/chart/columns.js",
-  "app/lib/chart/dom.js",
-  "app/lib/chart/keyboard.js",
-  "app/lib/chart/render.js",
-  "app/lib/chart/scale.js",
-  "app/lib/chart/table.js",
-  "app/lib/chart/tooltip.js",
-  "app/lib/filters/facets.js",
-  "app/lib/filters/search.js",
-  "app/lib/filters/state.js",
-  "app/lib/filters.js",
-  "app/lib/util.js",
-  "api/cache.php",
-  "api/listing.php",
-  "api/params.php",
-  "api/routes.php",
   "tests/e2e/browser.js",
-  "api/send.php",
-  "app/page/events-table.js",
-  "app/translations/languages.js",
-  "app/translations/core.js",
-  "app/translations/dom.js",
-  "app/translations/i18n.js",
-  "app/lib/view.js",
-  "app/lib/view/chips.js",
-  "app/lib/view/comparison.js",
-  "app/lib/view/details.js",
-  "app/lib/view/history.js",
-  "app/lib/view/selection.js",
-  "app/lib/view/source.js",
-  "app/lib/view/state.js",
-  "app/lib/view/values.js",
-  "app/styles/base.css",
-  "app/styles/comparison.css",
-  "app/styles/search.css",
   "tests/translations.test.js",
   "tests/app-names.test.js",
   "tests/importer.test.js",
