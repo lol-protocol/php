@@ -18,6 +18,8 @@ use DefamatoryContentReview\Normalization\AccentFolding;
  * sólo existe reduciendo dobles se marca `repeat => doubled` (ChatLineReviewer
  * lo rebaja a revisión), y cada idioma lista en `legit` las palabras que
  * nunca deben leerse reducidas. Colaborador interno de ChatTopics.
+ *
+ * @phpstan-import-type ScanEntry from \DefamatoryContentReview\Dictionary\WordListScanner
  */
 final class RepeatedLetters
 {
@@ -33,9 +35,9 @@ final class RepeatedLetters
      * frase tenía una racha de 3 o más, `doubled` si sólo hizo falta reducir dobles
      * (con `$doubles` en false, eso no se prueba: el idioma tiene dobles legítimas).
      *
-     * @param callable(string):?array<string,mixed> $search
+     * @param callable(string):?ScanEntry $search
      * @param array<string,true> $legit
-     * @return callable(string):?array<string,mixed>
+     * @return callable(string):?ScanEntry
      */
     public static function searcher(callable $search, array $legit, bool $doubles = true): callable
     {

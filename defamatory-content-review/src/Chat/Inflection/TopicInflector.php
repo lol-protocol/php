@@ -10,6 +10,8 @@ namespace DefamatoryContentReview\Chat\Inflection;
  * sus rasgos (`m.sg`, `f.pl`, `sg`, `pl`, `verb`) y `by` le da a cada uno su severidad (gana el más
  * específico: `f.pl` > `f` > `pl`; `none` la deja fuera). Lo escrito manda: una forma que ya es entrada
  * propia no se genera. Las generadas no heredan `nameCollision` («Cerda» es apellido, «cerdas» no).
+ *
+ * @phpstan-type TopicEntry array{word: string, riskType?: string, severity?: string, forms?: string, also?: list<string>, by?: array<string, string>, nameCollision?: bool, ambiguous?: bool, targeted?: bool|null, whenTargeted?: string|null, generated?: bool}
  */
 final class TopicInflector
 {
@@ -44,9 +46,9 @@ final class TopicInflector
     }
 
     /**
-     * @param array<string,array<int,array<string,mixed>>> $categories categoría => entradas
+     * @param array<string,array<int,TopicEntry>> $categories categoría => entradas
      * @param bool $capGenerated en los diccionarios: una forma generada sin `by` llega como mucho a `medium`
-     * @return array<string,array<int,array<string,mixed>>>
+     * @return array<string,array<int,TopicEntry>>
      */
     public static function expand(array $categories, string $language, bool $capGenerated = false): array
     {
@@ -59,7 +61,8 @@ final class TopicInflector
         $expanded = [];
         foreach ($categories as $category => $entries) {
             foreach ($entries as $entry) {
-                $base = array_diff_key($entry, ['forms' => 1, 'also' => 1, 'by' => 1]);
+                $base = $entry;
+                unset($base['forms'], $base['also'], $base['by']);
                 $dim = (bool) preg_grep('/^dim/', array_keys($entry['by'] ?? []));
                 $tagged = isset($entry['forms']) ? self::tagged($language, $entry['word'], $entry['forms'], $dim) : [];
                 foreach ($tagged ?: [$entry['word'] => ''] as $form => $tag) {

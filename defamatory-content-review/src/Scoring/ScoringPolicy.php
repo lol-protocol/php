@@ -66,7 +66,7 @@ final class ScoringPolicy
     private function withDecisions(DecisionTable $decisions): self { return new self($this->weights, $this->bands, $decisions, $this->aggregation); }
 
     // -- Cálculo: delega en los tres colaboradores -----------------------
-    /** @param array<string,mixed> $match */ public function scoreOf(array $match): float { return $this->weights->scoreOf($match); }
+    /** @param array{severity?: string|null, riskType?: string} $match */ public function scoreOf(array $match): float { return $this->weights->scoreOf($match); }
     /** Un puntaje <= 0 es siempre 'none', sin pasar por las bandas. */
     public function severityFromScore(float $score): string { return $score <= 0.0 ? 'none' : $this->bands->severityFromScore($score); }
     public function weightOf(string $severity): float { return $this->weights->weightOf($severity); }
