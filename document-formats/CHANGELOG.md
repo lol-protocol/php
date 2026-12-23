@@ -5,6 +5,9 @@ carries the details. Dates are those of the merge.
 
 ## Unreleased
 
+- Refactor: `app/demo.js` (791 lines) keeps the start of the page (102), and each tab or concern has its own file in
+  `app/demo/`. The comparison table and the converter are classes of their own, no longer part of the Browser tab, and
+  the rows of the format and paper cards are drawn by one function. The page looks and works the same.
 - Fix: `FormatSearcher` no longer breaks on the word "constructor": its word index was a plain `{}`, where `constructor` is
   the function `Object`, so searching it threw `forEach is not a function` and a catalog row with that word in its text
   made `DocumentFormats.load()` throw. The index has no prototype now. `exportAsCSV()` also quotes a value with a
