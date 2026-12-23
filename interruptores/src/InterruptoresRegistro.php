@@ -27,14 +27,14 @@ trait InterruptoresRegistro
     private function anotar(string $ref, bool $antes, bool $despues, string $quien, string $motivo = ''): void
     {
         $evento = [
-            'ts' => gmdate('Y-m-d\TH:i:s\Z'),
-            'quien' => Archivos::texto($quien, 64),
+            'ts' => Tiempo::iso(),
+            'quien' => Archivos::limpiarTexto($quien, Archivos::LARGO_QUIEN),
             'ref' => $ref,
             'antes' => $antes,
             'despues' => $despues,
         ];
         if ($motivo !== '') {
-            $evento['motivo'] = Archivos::texto($motivo, 80);
+            $evento['motivo'] = Archivos::limpiarTexto($motivo, Archivos::LARGO_MOTIVO);
         }
         $this->registroCambios()->anotar($evento);
     }

@@ -9,7 +9,7 @@ trait UsuariosValidacion
 {
     private function validarNombre(string $nombre): void
     {
-        if (preg_match('/^[a-z0-9][a-z0-9._-]{2,31}$/', $nombre) !== 1) {
+        if (preg_match(self::NOMBRE_VALIDO, $nombre) !== 1) {
             throw new \InvalidArgumentException('El nombre debe tener de 3 a 32 caracteres: minúsculas, números, punto, guion o guion bajo.');
         }
     }

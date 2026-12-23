@@ -6,7 +6,7 @@ declare(strict_types=1);
 // y recorre los casos por HTTP (login, roles, CSRF, bloqueo, cierre de sesión).
 //   php pruebas/panel.php
 
-require_once __DIR__ . '/../src/todo.php';
+require_once __DIR__ . '/../src/cargar-todo.php';
 require_once __DIR__ . '/panel/ayudas.php';
 
 use LolProtocol\Interruptores\Usuarios;

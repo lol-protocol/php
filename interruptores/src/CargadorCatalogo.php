@@ -16,11 +16,7 @@ final class CargadorCatalogo
      */
     public static function cargar(string $ruta): array
     {
-        $crudo = @file_get_contents($ruta);
-        if ($crudo === false) {
-            throw new \RuntimeException("No se puede leer el catálogo: {$ruta}");
-        }
-        $datos = json_decode($crudo, true, 512, JSON_THROW_ON_ERROR);
+        $datos = Archivos::leerJsonExigido($ruta, 'el catálogo');
         if (!is_array($datos) || !isset($datos['funciones'], $datos['plataformas'])) {
             throw new \RuntimeException('El catálogo no tiene «funciones» ni «plataformas».');
         }

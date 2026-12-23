@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LolProtocol\Interruptores\Panel;
 
 use LolProtocol\Interruptores\Escenas;
+use LolProtocol\Interruptores\Tiempo;
 
 /**
  * Los cambios programados y, para quien puede cambiar, el formulario para agendar una escena.
@@ -31,7 +32,7 @@ function vistaProgramados(array $programadosLista, Escenas $escenasLista, string
     <tbody>
     <?php foreach ($programadosLista as $p): ?>
       <tr>
-        <td><?= escapar(gmdate('Y-m-d H:i', (int) $p['cuando'])) ?></td>
+        <td><?= escapar(Tiempo::corto((int) $p['cuando'])) ?></td>
         <td><?= isset($p['accion']['escena']) ? 'escena ' . escapar((string) $p['accion']['escena']) : '<code>' . escapar((string) $p['accion']['ref']) . '</code> → ' . ($p['accion']['valor'] ? 'on' : 'off') ?></td>
         <td><?= escapar((string) $p['estado']) ?><?= $p['resultado'] !== '' ? ' · ' . escapar((string) $p['resultado']) : '' ?></td>
         <td><?= escapar((string) $p['creado_por']) ?></td>
