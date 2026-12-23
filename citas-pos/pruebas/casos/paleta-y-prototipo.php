@@ -85,6 +85,19 @@ $pruebas['prototipo --comprobar falla si el HTML guardado no está al día'] = f
     pasa(correr($dir . '/bin/prototipo.php', ['--comprobar']), 'al día');
 };
 
+$pruebas['comprobar-paleta rechaza un argumento desconocido y un paleta.json ilegible, sin traza'] = function (): void {
+    $dir = proyecto();
+    rechaza(correr($dir . '/bin/comprobar-paleta.php', ['--listaa']), 'ERROR  Argumento desconocido o inválido: --listaa');
+    file_put_contents($dir . '/datos/estaticos/paleta.json', '{');
+    rechaza(correr($dir . '/bin/comprobar-paleta.php'), 'ERROR  ' . $dir . '/src/../datos/estaticos/paleta.json no es JSON válido');
+};
+$pruebas['prototipo rechaza un argumento desconocido en vez de escribir'] = function (): void {
+    $dir = proyecto();
+    unlink($dir . '/generado/prototipo.html');
+    rechaza(correr($dir . '/bin/prototipo.php', ['--comprobr']), 'ERROR  Argumento desconocido o inválido: --comprobr');
+    verdadero(!is_file($dir . '/generado/prototipo.html'), 'escribió el prototipo aunque el argumento no valía');
+};
+
 // Generador, sobre una copia.
 
 $pruebas['la paleta rechaza un color con salto de línea al final'] = function (): void {

@@ -38,7 +38,7 @@ function leerArgumentos(array $argv): array
         } elseif (($valor = valorDeOpcion($argumento, 'min-acuerdo')) !== null && preg_match('/^\d+(?:\.\d+)?\z/', $valor) === 1 && (float) $valor <= 100) {
             $opciones['minimo'] = (float) $valor;
         } else {
-            throw new InvalidArgumentException("Argumento desconocido o inválido: $argumento");
+            throw argumentoDesconocido($argumento);
         }
     }
     return $opciones;

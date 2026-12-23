@@ -37,7 +37,7 @@ function leerArgumentos(array $argv): array
         } elseif ($url === null && !str_starts_with($argumento, '--')) {
             $url = $argumento;
         } else {
-            throw new InvalidArgumentException("Argumento desconocido: $argumento");
+            throw argumentoDesconocido($argumento);
         }
     }
     if ($url === null || !esTextoNoVacio($opciones['destino'])) {
