@@ -41,7 +41,10 @@ class Descarga(unittest.TestCase):
             manifiesto.comprobar(sumas)  # coincide: no falla
             with self.assertRaises(SystemExit) as error:
                 manifiesto.comprobar({"uno.txt": "0" * 64})
+            with self.assertRaises(SystemExit) as sobra:
+                manifiesto.comprobar({**sumas, "viejo.xml": "0" * 64})
         self.assertIn("uno.txt", str(error.exception))
+        self.assertIn("viejo.xml", str(sobra.exception))
 
     def test_los_archivos_sin_hash_no_entran_en_las_sumas(self):
         self.assertEqual(SIN_HASH, {"natalidad-bm.json"})
