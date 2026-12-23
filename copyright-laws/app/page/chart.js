@@ -1,39 +1,19 @@
 // The chart of laws by term of protection.
 import { plural, t } from "../translations/i18n.js";
-import { renderBarChart } from "../lib/chart.js";
 import { buildChartBars } from "../lib/domain.js";
-import { $, app } from "../lib/view.js";
+import { app } from "../lib/view.js";
+import { drawChart } from "./chart-host.js";
 import { termLabel } from "./names.js";
 
-const chartLabels = () => ({
-  showTable: t("chart.showTable"),
-  showChart: t("chart.showChart"),
-  category: t("chart.colTerm"),
-  value: t("chart.colLaws"),
-  details: t("chart.colDetails"),
-  more: (count) => t("chart.more", { count }),
-});
-
 export function renderChart() {
-  const host = $("chart");
-  if (!app.results.length) {
-    host.replaceChildren();
-    return;
-  }
-  const bars = buildChartBars(app.results, app.data.rows).map((bar) => ({
-    ...bar,
-    label: bar.bucket === "other" ? t("term.unspecified") : `+${bar.years}`,
-    name: termLabel(bar.bucket),
-  }));
-  renderBarChart(host, {
-    title: t("chart.title"),
-    subtitle: t("chart.subtitle", { laws: plural("unit.law", app.results.length) }),
-    bars,
-    formatValue: (n) => plural("unit.law", n),
-    labels: chartLabels(),
-    showTable: app.chartAsTable,
-    onToggle: (isTable) => {
-      app.chartAsTable = isTable;
-    },
-  });
+  // The bars come from the whole dataset, so with no results they would all be zero: better no chart.
+  const bars = app.results.length ? buildChartBars(app.results, app.data.rows) : [];
+  drawChart(
+    bars.map((bar) => ({
+      ...bar,
+      label: bar.bucket === "other" ? t("term.unspecified") : `+${bar.years}`,
+      name: termLabel(bar.bucket),
+    })),
+    { subtitle: t("chart.subtitle", { laws: plural("unit.law", app.results.length) }), category: t("chart.colTerm") }
+  );
 }
