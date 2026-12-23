@@ -26,6 +26,8 @@ use ChatLibros\Ia\GeneradorClaude;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Rutas;
 use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+use ChatLibros\Texto\Normalizador;
 
 function uso(): string
 {
@@ -113,7 +115,7 @@ while (true) {
         echo "\n";
         break;
     }
-    $pregunta = trim($linea);
+    $pregunta = Lineas::recortar(Normalizador::aUtf8($linea)); // una terminal vieja puede escribir en Windows-1252
     if (in_array(mb_strtolower($pregunta), ['salir', 'exit', 'chao'], true)) {
         break;
     }

@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
  * idioma de cualquier perfil), los capítulos se abren con «#» o con «Capítulo N», y cada párrafo es un pasaje.
  */
 final class TextoPlano {
-    private static final Pattern METADATO = Pattern.compile("^([^:：]{1,30}?)\\s*[:：]\\s*(.*)$", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern METADATO = Pattern.compile("^([^:：]{1,30}?)\\s*[:：]\\s*(.*)\\z", Pattern.UNICODE_CHARACTER_CLASS | Pattern.DOTALL);
     private static final Pattern CARACTER_DESPUES_DE_CAPITULO = Pattern.compile("^[\\s\\d:：]$", Pattern.UNICODE_CHARACTER_CLASS);
 
     private TextoPlano() {
