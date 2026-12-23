@@ -274,7 +274,7 @@ Qué semilla sale en cada pieza (parecido a otra, motivo visible en miniatura, t
 - Los colores muestreados coinciden con el raster (test: diferencia media < 4/255 y >97 % de los puntos a menos de 30); los umbrales no se tocaron. Resultado: 121 piezas con reintentos (antes 83), máximo 12 de 30, 0 problemas, 765 piezas con texto tal cual y 235 con cielo calmado (antes 767/233), 0 velos.
 - La selección de las 1000 piezas tarda unos 15 s (antes, minutos): los tests pasan de ~3 min a ~1 min.
 - Los hashes de referencia de los JPG ya no son de píxeles sino de la geometría de la escena (primitivas, semilla y grano): no dependen de Pillow. Con esto, Pillow y numpy solo afectan a los bytes de los JPG; fonttools sigue afectando a los SVG con texto.
-- `qa.pixeles_de_motivo` queda `@deprecated` (comparaba imágenes ya dibujadas).
+- `qa.pixeles_de_motivo` (comparaba imágenes ya dibujadas) quedó sin uso; está en `_Garbage/`.
 - Como cambia la elección, las 1000 piezas se regeneraron: mismas obras, paletas y composiciones asignadas, otras semillas en 46 piezas y las que dependen de ellas dentro de su movimiento.
 
 ## Pestaña de plantillas en el editor (hecha)
