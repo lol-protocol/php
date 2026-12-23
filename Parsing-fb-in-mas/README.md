@@ -57,7 +57,7 @@ como `phone-directory/`).
   antiguos `#!/usuario`, que cuenta), y `twitter:@ana` es lo mismo que `twitter:ana` (`twitter:@` sin usuario falla en
   voz alta); en la exclusión todo va en minúsculas (se excluye de más antes que de menos), mientras que al quitar
   páginas repetidas se respetan las mayúsculas de los identificadores (`watch?v=AbC` no es `watch?v=abc`); un archivo con BOM de
-  Windows se lee bien, y una lista sin ninguna entrada avisa. Sirve para que alguien que pidió retirarse no vuelva a salir al reprocesar
+  Windows se lee bien (la lista y también el JSONL), y una lista sin ninguna entrada avisa. Sirve para que alguien que pidió retirarse no vuelva a salir al reprocesar
   (ver `RECLAMOS.md`). **No está conectada a la cola de pedidos de retiro del sitio** (`url-routing/`): se
   mantiene a mano, y quien decide un retiro tiene que agregar la entrada. `--excluir` solo evita que alguien
   vuelva a salir al reprocesar; para quitarlo de un JSONL ya generado está `bin/purgar.php` (línea por línea; las

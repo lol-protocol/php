@@ -11,6 +11,16 @@ return [
         igual('cruzar.php: sale con 0 y una línea de candidato', [0, 1], [$codigo, count($salida)]);
     },
 
+    'archivos que empiezan con la marca BOM' => static function (): void {
+        $tmp = carpetaTemporal();
+        escribirPareja($tmp);
+        foreach (['a', 'b'] as $archivo) {
+            file_put_contents("$tmp/$archivo.jsonl", "\xEF\xBB\xBF" . file_get_contents("$tmp/$archivo.jsonl"));
+        }
+        [$codigo, $salida] = correr('cruzar', ["$tmp/a.jsonl", "$tmp/b.jsonl"]);
+        igual('cruzar.php: con BOM encuentra el mismo candidato', [0, 1], [$codigo, count($salida)]);
+    },
+
     'respeta la lista de exclusión' => static function (): void {
         $tmp = carpetaTemporal();
         escribirPareja($tmp);
