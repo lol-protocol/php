@@ -15,14 +15,8 @@ final class Tablas
     /** @var array<string, list<array<string, string>>> */
     private array $csv = [];
 
-    /** @var array<string, list<array{int, int, float, float|null, array{float, float}|null}>>|null [desde, hasta, esperanza, supervivencia, banda] por «país|sexo|edad» */
-    private ?array $periodosDeEsperanza = null;
-
-    /** @var array<int, array{int, int}>|null [totales, viruela] por año */
-    private ?array $muertesDeLondres = null;
-
-    /** @var list<array{int, float, float}>|null [año, natalidad, mortalidad] de Inglaterra, en orden */
-    private ?array $tasasDeInglaterra = null;
+    /** @var array<string, mixed> Lo que se arma una sola vez a partir de los CSV (ver memorizar()). */
+    private array $derivados = [];
 
     public function __construct(public readonly string $carpetaDeDatos)
     {
@@ -35,45 +29,58 @@ final class Tablas
      */
     public function periodosDeEsperanza(): array
     {
-        if ($this->periodosDeEsperanza === null) {
-            $this->periodosDeEsperanza = [];
+        /** @var array<string, list<array{int, int, float, float|null, array{float, float}|null}>> */
+        return $this->memorizar('periodosDeEsperanza', function (): array {
+            $periodos = [];
             foreach ($this->filas('esperanza_vida') as $f) {
                 $clave = $f['codigo'] . '|' . $f['sexo'] . '|' . (int) $f['edad'];
-                $this->periodosDeEsperanza[$clave][] = [
+                $periodos[$clave][] = [
                     (int) $f['desde'], (int) $f['hasta'], (float) $f['esperanza_restante'],
                     $f['supervivencia_hasta_edad'] === '' ? null : (float) $f['supervivencia_hasta_edad'],
                     $f['incertidumbre_baja'] === '' ? null : [(float) $f['incertidumbre_baja'], (float) $f['incertidumbre_alta']],
                 ];
             }
-        }
 
-        return $this->periodosDeEsperanza;
+            return $periodos;
+        });
     }
 
-    /** @return array<int, array{0: int, 1: int}> */
+    /** @return array<int, array{0: int, 1: int}> [totales, viruela] por año */
     public function londres(): array
     {
-        if ($this->muertesDeLondres === null) {
-            $this->muertesDeLondres = [];
+        /** @var array<int, array{0: int, 1: int}> */
+        return $this->memorizar('londres', function (): array {
+            $muertes = [];
             foreach ($this->filas('londres_muertes') as $f) {
-                $this->muertesDeLondres[(int) $f['anio']] = [(int) $f['muertes_totales'], (int) $f['muertes_viruela']];
+                $muertes[(int) $f['anio']] = [(int) $f['muertes_totales'], (int) $f['muertes_viruela']];
             }
-        }
 
-        return $this->muertesDeLondres;
+            return $muertes;
+        });
     }
 
-    /** @return list<array{int, float, float}> */
+    /** @return list<array{int, float, float}> [año, natalidad, mortalidad] de Inglaterra, en orden */
     public function inglaterra(): array
     {
-        if ($this->tasasDeInglaterra === null) {
-            $this->tasasDeInglaterra = [];
-            foreach ($this->filas('inglaterra_tasas') as $f) {
-                $this->tasasDeInglaterra[] = [(int) $f['anio'], (float) $f['natalidad'], (float) $f['mortalidad']];
-            }
-        }
+        /** @var list<array{int, float, float}> */
+        return $this->memorizar('inglaterra', fn (): array => array_map(
+            fn (array $f): array => [(int) $f['anio'], (float) $f['natalidad'], (float) $f['mortalidad']],
+            $this->filas('inglaterra_tasas'),
+        ));
+    }
 
-        return $this->tasasDeInglaterra;
+    /** @return array<string, string> La región de cada país de paises.csv, por su ISO alfa-2. */
+    public function regionesPorPais(): array
+    {
+        /** @var array<string, string> */
+        return $this->memorizar('regionesPorPais', fn (): array => array_column($this->filas('paises'), 'region', 'codigo'));
+    }
+
+    /** @return array<string, array<string, string>> Las filas de causas_modernas.csv, por su id. */
+    public function causasModernasPorId(): array
+    {
+        /** @var array<string, array<string, string>> */
+        return $this->memorizar('causasModernasPorId', fn (): array => array_column($this->filas('causas_modernas'), null, 'id'));
     }
 
     /** @return list<array<string, string>> Las filas de datos/<nombre>.csv, como arrays asociativos. */
@@ -85,5 +92,11 @@ final class Tablas
         $filas = Csv::filas("{$this->carpetaDeDatos}/$nombre.csv");
 
         return $this->csv[$nombre] = $filas;
+    }
+
+    /** Arma $armar() la primera vez que se pide $nombre y devuelve siempre lo mismo. */
+    private function memorizar(string $nombre, callable $armar): mixed
+    {
+        return $this->derivados[$nombre] ??= $armar();
     }
 }
