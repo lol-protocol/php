@@ -21,6 +21,7 @@ final class CapitulosDeGutenberg
         // Las líneas de solo guiones o signos de igual (el separador de algunas ediciones) no son texto.
         $lineas = array_values(array_filter($lineas, static fn (string $l): bool => preg_match('/^\s*[-=_*]{5,}\s*$/', $l) !== 1));
         $capitulos = [['titulo' => '', 'parrafos' => []]];
+        /** @var list<string> $parrafo */
         $parrafo = [];
         $cerrar = static function () use (&$parrafo, &$capitulos): void {
             if ($parrafo !== []) {

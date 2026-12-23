@@ -100,14 +100,13 @@ final class Conversador
         $this->temas = $preparado['temas'];
         $this->reglas = new RespuestasDeReglas($libro, $this->temas);
         $this->indice = new Indice($terminosIndice);
-        if ($this->ajustes->dosPasos) {
-            $this->indiceTexto = new Indice($terminosTexto);
-        }
+        $indiceTexto = $this->ajustes->dosPasos ? new Indice($terminosTexto) : null;
+        $this->indiceTexto = $indiceTexto;
         $this->buscador = new BuscadorDePasajes($this->indice, $this->indiceTexto, $this->unidades, self::UMBRAL, self::PASAJES_PARA_CAPITULO, $this->ajustes->proximidad ? BuscadorDePasajes::PESO_PROXIMIDAD : 0.0, $this->ajustes->bm25);
         // En un libro largo, en vez de citar el pasaje entero se presenta la oración que responde. La tabla de modernización
         // (<libro>.modernizar.json) es opcional y solo vale para español antiguo.
         $this->parafrasea = $parafrasea ?? ($this->ajustes->dosPasos
-            ? new Parafraseador($this->idioma, $this->indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
+            ? new Parafraseador($this->idioma, $indiceTexto?->pesos() ?? [], $this->idioma->codigo === 'es' ? $modernizador : null)
             : null);
     }
 
