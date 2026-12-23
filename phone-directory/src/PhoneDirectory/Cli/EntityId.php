@@ -2,8 +2,8 @@
 
 namespace PhoneDirectory\Cli;
 
-/** Lo que comparten `deceased` y `publishable`: el id de la entrada y las reglas de quién puede marcar. */
-final class EntryId
+/** Lo que comparten `deceased` y `publishable`: el id de la persona o empresa y las reglas de quién puede marcar. */
+final class EntityId
 {
     /**
      * El id que dio el usuario como primer argumento. Marcar una entrada publica datos de alguien, así que es

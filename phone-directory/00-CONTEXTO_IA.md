@@ -21,7 +21,7 @@ y los guarda como registros genealógicos. Escrito en español; responde y docum
 - Orquesta: `Manager/PhoneDirectoryManagerV2` (`processFile`, por lotes de 5000). Enlaza registros: `RecordLinker`.
 - Catálogo: `PhoneDirectoryCatalog` lee la tabla de directorios históricos de `data/directorios.php` (dato, no código).
 - Privacidad: `Privacy` (vista de visitante por omisión; `Privacy::forOwner()` ve todo).
-- CLI: `bin/phonedir` solo despacha; los comandos están en `Cli/` (`Application`, `Options`, `Databases`, `Formatter`, `Help`, `EntryId` y un
+- CLI: `bin/phonedir` solo despacha; los comandos están en `Cli/` (`Application`, `Options`, `Databases`, `Formatter`, `Help`, `EntityId` y un
 `*Command` por comando). Los errores del usuario se lanzan como `CliError`.
 
 ## Decisiones que no se cambian sin preguntar

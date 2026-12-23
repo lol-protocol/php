@@ -22,17 +22,6 @@ trait BusinessFinders
         return $this->queryContaining('street_folded', $street, 'street, business_name', $limit, $offset);
     }
 
-    public function findByPhone(string $phone): ?JuridicalEntity
-    {
-        if (!$this->privacy->hidesLiving()) {
-            $row = $this->findOneByPhone($phone);
-            return $row ? $this->rowToEntity($row) : null;
-        }
-
-        // A number is reused from one edition to the next: the first row may be hidden and a later one shown.
-        return $this->queryShown('phone_number = :phone', [':phone' => $phone], 'id')[0] ?? null;
-    }
-
     /** @return list<JuridicalEntity> */
     public function findByBusinessType(string $type, ?int $limit = null, int $offset = 0): array
     {

@@ -115,3 +115,8 @@ Todo es de la carpeta `phone-directory/`. Verificado en Ubuntu 24.04.5 con PHP 8
 - 🧽 Siete `@phpstan-import-type` que ya nadie usaba (`Row`, `SqlParams`, `ParseError`) fuera.
 - 🐞 `NameAccessors::getFormattedName()` y `RecordFinalizer::isJuridical()` usaban `empty()`, que trata `"0"` como vacío (el mismo problema que ya se corrigió en `RecordFinalizer` por los puertos); ahora comparan con `''`.
 - 🧪 Sin pruebas nuevas: las 817 existentes cubren la búsqueda, el teléfono y el nombre. PHPStan nivel 9 limpio.
+
+## 🔎 Un solo `findByPhone` y un nombre más justo (ronda 17)
+- ♻️ `RowQueries::findByPhone()` reemplaza los dos `findByPhone()` que copiaban `EntryFinders` y `BusinessFinders` (rama del dueño con `findOneByPhone()`, rama del visitante con `queryShown()` ordenado por `id`). Mismo comportamiento.
+- 🏷️ `Cli/EntryId` pasa a `Cli/EntityId`: lo usan `deceased` (personas) y `publishable` (empresas), así que «entrada» le quedaba corto.
+- 🧪 Sin pruebas nuevas: las de teléfono y las del CLI ya cubren los dos caminos. phpunit 817 OK, PHPStan nivel 9 limpio.
