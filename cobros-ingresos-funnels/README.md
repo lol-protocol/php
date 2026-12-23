@@ -707,7 +707,7 @@ src/
                       petición y muestra el resultado; cada operación devuelve el mensaje
                       del formulario o el destino de la redirección.
   Exportaciones/      cada CSV que se descarga (`CsvDePagos`, `CsvDeBoletas`, `CsvDeCobranza`,
-                      `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`): el nombre del archivo, los encabezados
+                      `CsvDeCohortes`, `CsvDeFlujoDeCaja`, `CsvDeNotasDeCredito`, `CsvDeTasas`): el nombre del archivo, los encabezados
                       y la fila de cada registro; el controlador solo lee los filtros y llama a `Descarga::csv`.
   Repositories/       un repo de CRUD por entidad (Boleta/Pago/Cliente/...; el listado de Cobros y su
                       exportación los arma ListadoDeBoletas, que BoletaRepository expone) más

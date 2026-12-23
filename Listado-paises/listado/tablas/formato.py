@@ -1,7 +1,7 @@
 """Formato de celdas, tablas y escritura/comprobación de archivos."""
-import csv
-import io
 import unicodedata
+
+from listado.comun import escribir_texto
 
 
 def si_no(valor, ascii=False):
@@ -26,14 +26,6 @@ def numero(valor):
 
 def celda(valor, vacio="—"):
     return valor if valor else vacio
-
-
-def texto_csv(columnas, filas):
-    salida = io.StringIO()
-    escritor = csv.DictWriter(salida, fieldnames=columnas)
-    escritor.writeheader()
-    escritor.writerows(filas)
-    return salida.getvalue()
 
 
 def celda_md(texto):
@@ -69,6 +61,5 @@ def comprobar_o_escribir(archivos, comprobar):
         return desactualizadas
     for ruta, texto in archivos:
         ruta.parent.mkdir(parents=True, exist_ok=True)
-        with ruta.open("w", encoding="utf-8", newline="") as f:
-            f.write(texto)
+        escribir_texto(ruta, texto)
     return []

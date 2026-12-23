@@ -213,6 +213,11 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	(`pedirPorHttp`) a `PedidoSinCredenciales` (52). `ComprobadorDeAcceso` conserva `normalizar()` y `pedirPorHttp()`, delegando, y se
 	queda con las rutas, los veredictos y el resultado; `bin/comprobar_acceso.php` y las pruebas no cambian.
 
+## Decimonovena pasada (23-dic-2026): archivos de más de 100 líneas
+- ♻️ `HistorialDeTasasController` (142 → 80): el CSV de las tasas (el nombre del archivo, los encabezados y las filas del resumen y del
+	historial, con sus celdas numéricas) pasa a `Exportaciones/CsvDeTasas` (77), como los demás CSV. El controlador queda con leer los
+	filtros y llamar a `Descarga::csv`. Mismos encabezados, mismos nombres de archivo y mismas cifras.
+
 ## Vigésima pasada (23-dic-2026): archivos de más de 100 líneas
 - ♻️ `Database` (154 → 105): correr una operación en una transacción, o en un `SAVEPOINT` si ya hay una abierta (`transaccion`,
 	`conSavepoint` y el contador de savepoints), pasa a `Transaccion` (75). `Database::transaccion()` se queda y delega con la conexión

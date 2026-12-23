@@ -91,7 +91,7 @@ def sql_texto(lista):
     nombres = ", ".join(nombre for nombre, _ in COLUMNAS)
     valores = ",\n".join("  (" + ", ".join(literal(f[nombre]) for nombre, _ in COLUMNAS) + ")" for f in lista)
     return (
-        "-- Generado por generar_tabla.py (exportes.py). No editar a mano. Para PostgreSQL.\n"
+        "-- Generado por generar_tabla.py (listado/tablas/exportes.py). No editar a mano. Para PostgreSQL.\n"
         "BEGIN;\n"
         "DROP TABLE IF EXISTS listado_paises;\n"
         f"CREATE TABLE listado_paises (\n{columnas}\n);\n"
