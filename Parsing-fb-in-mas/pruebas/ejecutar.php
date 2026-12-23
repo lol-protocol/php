@@ -355,6 +355,11 @@ foreach ([['twitter', 'ana'], ['facebook', 'Juan.Soto'], ['instagram', 'ana.p'],
     igual("exclusiones: «{$red}» por su nombre corto", true, $apodos->contiene(['red' => $red, 'usuario' => $usuario, 'url' => null]));
 }
 igual('exclusiones: un alias no excluye otra red', false, $apodos->contiene(['red' => 'tiktok', 'usuario' => 'ana', 'url' => null]));
+// Wikidata: las tres formas de la misma entidad y el parámetro de idioma
+foreach (['https://www.wikidata.org/entity/Q42', 'http://www.wikidata.org/wiki/Special:EntityData/Q42', 'https://www.wikidata.org/wiki/Special:EntityData/Q42.json', 'https://m.wikidata.org/wiki/Q42?uselang=es'] as $forma) {
+    igual("claveUrl: {$forma} es Q42", 'wikidata.org/wiki/q42', Lote::claveUrl($forma));
+}
+igual('claveUrl: Q4 no es Q42', 'wikidata.org/wiki/q4', Lote::claveUrl('https://www.wikidata.org/entity/Q4'));
 // Pestañas y parámetros de idioma del mismo perfil: valen para excluir, no para detectar repetidas
 foreach ([
     'https://www.facebook.com/juan.soto/about' => 'facebook.com/juan.soto',
