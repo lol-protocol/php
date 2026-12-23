@@ -2,9 +2,10 @@
 import unittest
 
 import preparar_lenguas
+from listado.comun import filas_csv
 from listado.lenguas.recursos import CRAWL, palabras_ud
 from listado.tablas.columnas import COLUMNAS_NIVELES, COLUMNAS_POS
-from pruebas.ayudas import escribir_serie, leer_csv, rutas_temporales
+from pruebas.ayudas import escribir_serie, rutas_temporales
 
 
 class PrepararLenguasDePuntaAPunta(unittest.TestCase):
@@ -36,13 +37,13 @@ class PrepararLenguasDePuntaAPunta(unittest.TestCase):
         preparar_lenguas.main(["--ud-stats", str(ud), "--ud-codigos", str(self.d / "codes.yaml"),
                  "--masakhapos", str(self.d / "masakha"), "--common-crawl", str(self.d / "cc.csv")], self.rutas)
 
-        lenguas = {f["lengua"]: f for f in leer_csv(self.rutas.niveles_lenguas)}
+        lenguas = {f["lengua"]: f for f in filas_csv(self.rutas.niveles_lenguas)}
         self.assertEqual((lenguas["alandés"]["palabras_anotadas"], lenguas["alandés"]["nivel"]), ("600000", "5"))
         self.assertEqual(lenguas["alandés"]["paginas_web_pct"], "1.5000")
         self.assertEqual((lenguas["bolo"]["palabras_anotadas"], lenguas["bolo"]["nivel"]), ("20000", "3"))
         self.assertEqual(lenguas["bolo"]["paginas_web_pct"], "")  # solo está en otro rastreo
         self.assertEqual(lenguas["nada"]["nivel"], "1")
-        pos = {f["codigo"]: f for f in leer_csv(self.rutas.paises_pos)}
+        pos = {f["codigo"]: f for f in filas_csv(self.rutas.paises_pos)}
         self.assertEqual((pos["BB"]["indice_pos"], pos["BB"]["indice_pos_local"]), ("5", "3"))
         self.assertEqual(pos["BB"]["comentarios_pos"], "IP por alandés (mejor recurso listado). Alfabetización baja")
         self.assertEqual(pos["AA"]["comentarios_pos"], "")

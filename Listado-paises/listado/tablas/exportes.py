@@ -13,9 +13,6 @@ import json
 from listado.niveles import lenguas_de
 from listado.tablas.columnas import NUMERICAS_PAISES
 
-ENTEROS = ["pib_per_capita_usd", "pib_per_capita_ppa_usd", "corrupcion_cpi", "indice_genealogia",
-           "indice_operabilidad", "indice_lectura", "indice_pos", "indice_pos_local",
-           "prioridad_genealogia", "prioridad_pos"]
 # (columna, tipo SQL), en el orden de las columnas del exporte.
 COLUMNAS = [
     ("codigo", "CHAR(2) PRIMARY KEY"), ("pais", "TEXT NOT NULL"),
@@ -37,6 +34,7 @@ COLUMNAS = [
     ("prioridad_pos", "SMALLINT NOT NULL"), ("excluido_pos", "BOOLEAN NOT NULL"),
     ("comentarios_pos", "TEXT NOT NULL"),
 ]
+ENTEROS = {nombre for nombre, tipo in COLUMNAS if tipo.startswith(("INTEGER", "SMALLINT"))}
 
 
 def _numero(texto, entero):

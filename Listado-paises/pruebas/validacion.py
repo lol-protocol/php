@@ -5,11 +5,12 @@ import unittest
 from unittest import mock
 
 import generar_tabla
+from listado.comun import filas_csv
 from listado.tablas import vista
 from listado.tablas.columnas import COLUMNAS_PAISES, ESCALAS_PAISES, NUMERICAS_PAISES, RANGOS
 from listado.tablas.formato import clave_nombre, si_no, tabla_md
 from listado.tablas.validacion_fila import errores_de_fila
-from pruebas.ayudas import RUTAS, leer_csv, rutas_temporales
+from pruebas.ayudas import RUTAS, rutas_temporales
 
 
 class ValidacionDeFilas(unittest.TestCase):
@@ -17,7 +18,7 @@ class ValidacionDeFilas(unittest.TestCase):
         self.rutas = rutas_temporales(self)
 
     def fila_de_ejemplo(self, **cambios):
-        return {**leer_csv(RUTAS.paises)[0], **cambios}
+        return {**filas_csv(RUTAS.paises)[0], **cambios}
 
     def errores(self, fila):
         return errores_de_fila("x", 2, fila, ESCALAS_PAISES, NUMERICAS_PAISES)
@@ -26,7 +27,7 @@ class ValidacionDeFilas(unittest.TestCase):
         """Rutas de un proyecto temporal con los CSV de verdad y la primera fila de paises.csv cambiada."""
         shutil.copy(RUTAS.paises_pos, self.rutas.paises_pos)
         shutil.copy(RUTAS.niveles_lenguas, self.rutas.niveles_lenguas)
-        filas = leer_csv(RUTAS.paises)
+        filas = filas_csv(RUTAS.paises)
         filas[0].update(cambios)
         with self.rutas.paises.open("w", encoding="utf-8", newline="") as f:
             escritor = csv.DictWriter(f, fieldnames=COLUMNAS_PAISES)

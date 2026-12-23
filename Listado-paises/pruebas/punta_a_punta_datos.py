@@ -2,8 +2,8 @@
 import unittest
 
 import preparar_datos
-from listado.comun import ANIO_PIB_NOMINAL
-from pruebas.ayudas import leer_csv, rutas_temporales
+from listado.comun import ANIO_PIB_NOMINAL, filas_csv
+from pruebas.ayudas import rutas_temporales
 from pruebas.fuentes_sinteticas import escribir_fuentes
 
 
@@ -20,7 +20,7 @@ class PrepararDatosDePuntaAPunta(unittest.TestCase):
         a = escribir_fuentes(self.d)
         preparar_datos.main([x for par in a.items() for x in par], self.rutas)
 
-        paises = {f["codigo"]: f for f in leer_csv(self.d / "paises.csv")}
+        paises = {f["codigo"]: f for f in filas_csv(self.d / "paises.csv")}
         aa, bb, cc = paises["AA"], paises["BB"], paises["CC"]
         self.assertEqual(aa["poblacion_millones"], "4.00")
         self.assertEqual(aa["idh"], "0.800")
@@ -40,7 +40,7 @@ class PrepararDatosDePuntaAPunta(unittest.TestCase):
         # Un 0 de la fuente es un dato, no un dato que falta.
         ff = paises["FF"]
         self.assertEqual((ff["idh"], ff["pib_per_capita_ppa_usd"], ff["emigrantes_pct"]), ("0.000", "0", "0.0"))
-        detalle = {(f["codigo"], f["columna"]): (f["anio"], f["fuente"]) for f in leer_csv(self.rutas.datos_detalle)}
+        detalle = {(f["codigo"], f["columna"]): (f["anio"], f["fuente"]) for f in filas_csv(self.rutas.datos_detalle)}
         self.assertEqual(detalle[("BB", "poblacion_millones")], ("2024", "Banco Mundial"))
         self.assertEqual(detalle[("BB", "pib_per_capita_usd")], (str(ANIO_PIB_NOMINAL - 2), "Banco Mundial"))
         self.assertEqual(detalle[("BB", "alfabetizacion_adultos")], ("2020", "UNESCO vía Gapminder"))
@@ -48,7 +48,7 @@ class PrepararDatosDePuntaAPunta(unittest.TestCase):
         self.assertEqual(detalle[("DD", "poblacion_millones")], ("2023", "Our World in Data (serie histórica)"))
 
         larga = {}
-        for f in leer_csv(self.rutas.poblacion_larga):
+        for f in filas_csv(self.rutas.poblacion_larga):
             larga.setdefault(f["codigo"], {})[int(f["anio"])] = int(f["poblacion"])
         # AA: Clio 1500 empalmado con Maddison 1700 (factor 800 000 / 640 000 = 1,25), y antes HYDE
         # con la cuota de 1500.
@@ -63,7 +63,7 @@ class PrepararDatosDePuntaAPunta(unittest.TestCase):
         self.assertEqual(min(larga["EE"]), -10000)  # empieza en 1800: HYDE completa hacia atrás
 
         natalidad = {(f["codigo"], int(f["anio"])): float(f["tasa_por_mil"])
-                     for f in leer_csv(self.rutas.natalidad)}
+                     for f in filas_csv(self.rutas.natalidad)}
         self.assertEqual(natalidad[("AA", 2015)], 30.0)
         self.assertEqual(natalidad[("AA", 2016)], 20.0)  # entre Gapminder 2015 (30) y Banco Mundial 2017 (10)
         self.assertEqual(natalidad[("AA", 2017)], 10.0)  # Banco Mundial
