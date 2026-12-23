@@ -18,15 +18,32 @@ trait Lineas
             return;
         }
         $l[] = "1 {$tag}";
-        if ($fecha !== null && preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $fecha, $m) === 1) {
-            $l[] = '2 DATE ' . (int)$m[3] . ' ' . self::MESES[(int)$m[2] - 1] . ' ' . $m[1];
-        } elseif ($fecha !== null && preg_match('/^\d{4}$/', $fecha) === 1) {
-            // Only the year is known, or may be shown: GEDCOM takes a date without day or month.
-            $l[] = '2 DATE ' . $fecha;
+        $fechaGedcom = self::fecha((string)$fecha);
+        if ($fechaGedcom !== null) {
+            $l[] = "2 DATE {$fechaGedcom}";
         }
         if ($lugar !== null && $lugar !== '') {
             $l[] = '2 PLAC ' . self::valor($lugar);
         }
+    }
+
+    /**
+     * A date as GEDCOM writes it («12 MAY 1868»), or null when it is not one. A partial date leaves out what is not known,
+     * which here is written 00 (see Format::fecha()): «1925-02-00» is «FEB 1925», and «1925-00-00» or «1925», «1925».
+     */
+    private static function fecha(string $fecha): ?string
+    {
+        if (preg_match('/^(\d{4})(?!\d)(?:-(\d{2})-(\d{2}))?/', $fecha, $m) !== 1) {
+            return null;
+        }
+        [$anio, $mes, $dia] = [$m[1], (int)($m[2] ?? 0), (int)($m[3] ?? 0)];
+
+        return match (true) {
+            $mes === 0 && $dia === 0 => $anio,
+            $mes >= 1 && $mes <= 12 && $dia === 0 => self::MESES[$mes - 1] . ' ' . $anio,
+            checkdate($mes, $dia, (int)$anio) => $dia . ' ' . self::MESES[$mes - 1] . ' ' . $anio,
+            default => null,
+        };
     }
 
     /** GEDCOM values are single-line, and a literal "@" must be doubled. */

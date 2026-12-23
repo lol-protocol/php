@@ -19,6 +19,9 @@ final class CatalogoRepository extends Repository
 
     private const PRODUCTO = 'SELECT ' . ProductoRepository::RESUMEN . ' FROM productos p ';
 
+    /** SQL: the active products of a category or of its subcategories. Parameters: true, the id, the id. */
+    private const DE_LA_CATEGORIA = 'p.activo = ? AND (p.grupo_id = ? OR p.grupo_id IN (SELECT id FROM grupos WHERE padre_id = ?))';
+
     /**
      * Name search for the listing page, by catalog type.
      *

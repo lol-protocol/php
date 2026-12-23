@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
-use App\Controllers\Genealogy\Solicitud\Avisos;
+use App\Controllers\Genealogy\Solicitud\ErroresDelFormulario;
 use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 use App\Support\Nucleo\Config;
@@ -24,7 +24,7 @@ use App\Support\Web\FormularioPublico;
  */
 class SolicitudController extends BaseController
 {
-    use Avisos;
+    use ErroresDelFormulario;
 
     /** A solicitud a visitor may send per hour (SOLICITUD_MAX_POR_HORA). One hour is \App\Support\Seguridad\RateLimiter::VENTANA_MAXIMA. */
     private const MAX_POR_HORA = 3;

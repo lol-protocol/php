@@ -60,4 +60,12 @@ final class UrlDeLaBaseTest extends TestCase
             self::assertStringNotContainsString('CLAVE-SECRETA-123', $e->getMessage(), 'la URL lleva la clave: no se muestra');
         }
     }
+
+    /** parse_url() deja los corchetes de una IPv6 y no decodifica la ruta de un socket: PDO no resolvia ninguna de las dos. */
+    public function testElHostDeUnaIPv6VaSinCorchetesYElDeUnSocketDecodificado(): void
+    {
+        self::assertSame('::1', UrlDeLaBase::componente('postgresql://u:p@[::1]:5432/db', 'DB_HOST'));
+        self::assertSame('5432', UrlDeLaBase::componente('postgresql://u:p@[::1]:5432/db', 'DB_PORT'));
+        self::assertSame('/var/run/postgresql', UrlDeLaBase::componente('postgresql://u:p@%2Fvar%2Frun%2Fpostgresql/db', 'DB_HOST'));
+    }
 }

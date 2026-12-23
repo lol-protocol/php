@@ -15,7 +15,7 @@ trait Parentesco
     public function ascendencia(int $id, int $maxGeneraciones = self::MAX_GENERACIONES): array
     {
         // The walk itself uses the real table: hidden ancestors keep their place in the tree.
-        return array_map(self::normalizar(...), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
             'WITH RECURSIVE ancestros (id, generacion) AS (
                  SELECT p.id, 1
                    FROM personas h JOIN personas p ON p.id IN (h.padre_id, h.madre_id)
@@ -38,7 +38,7 @@ trait Parentesco
     /** @return list<array> descendants with their generation (1 = children) */
     public function descendencia(int $id, int $maxGeneraciones = self::MAX_GENERACIONES): array
     {
-        return array_map(self::normalizar(...), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
             'WITH RECURSIVE descendientes (id, generacion) AS (
                  SELECT p.id, 1 FROM personas p WHERE ? IN (p.padre_id, p.madre_id)
                  UNION ALL
@@ -63,7 +63,7 @@ trait Parentesco
      */
     public function vinculos(int $id): array
     {
-        return array_map(self::normalizar(...), $this->db->fetchAll(
+        return array_map(self::conBooleano('oculta'), $this->db->fetchAll(
             'SELECT r.relacion, ' . $this->resumen() . "
                FROM (
                    SELECT 'padre' AS relacion, h.padre_id AS id FROM personas h WHERE h.id = ? AND h.padre_id IS NOT NULL

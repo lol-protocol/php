@@ -9,7 +9,7 @@ trait ResolvesActions
     /**
      * Maps an optional numeric action segment to a controller method name.
      * No segment -> $default; a segment that isn't a configured action -> null
-     * (a 404, never a silent fall-back to $default).
+     * (a 404, never a silent fall-back to $default). «01» is not the action 1: the page would have two addresses.
      *
      * @param array<int, string> $actions
      */
@@ -19,7 +19,7 @@ trait ResolvesActions
             return $default;
         }
 
-        if (!ctype_digit($code)) {
+        if (preg_match('/^(?:0|[1-9]\d*)$/', $code) !== 1) {
             return null;
         }
 
