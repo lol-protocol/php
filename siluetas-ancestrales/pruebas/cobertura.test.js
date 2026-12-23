@@ -22,6 +22,16 @@ test('leerCsv entiende comillas, comas dentro de un campo, comillas dobles y sal
   assert.deepEqual(leerCsv('a,b\n1,2'), [{ a: '1', b: '2' }]);
 });
 
+test('un CSV guardado desde Excel, con la marca BOM al principio, se lee igual', () => {
+  assert.deepEqual(leerCsv('\uFEFFcodigo,pais\nCL,Chile\n'), [{ codigo: 'CL', pais: 'Chile' }]);
+});
+
+test('un CSV que no es priorizacion.csv es un error, no un informe con todos los países en rojo', () => {
+  assert.throws(() => leerPrioridades('a,b\n1,2\n'), /le faltan las columnas codigo, pais, region/);
+  assert.throws(() => leerPrioridades(''), /está vacío/);
+  assert.throws(() => leerPrioridades('codigo;pais;region\nCL;Chile;América\n'), /separado por punto y coma/);
+});
+
 test('el mapeo apunta solo a regiones y etnias que existen y a códigos de dos letras', () => {
   const etnias = new Set(ETNIAS.map((e) => e.id));
   for (const [codigo, v] of Object.entries(mapa)) {
@@ -89,6 +99,9 @@ test('bin/cobertura.js imprime el informe y falla con un mensaje claro si algo e
   const sinCsv = spawnSync('node', [join(RAIZ, 'bin', 'cobertura.js'), '--csv', '/no/existe.csv'], { encoding: 'utf8' });
   assert.equal(sinCsv.status, 2);
   assert.match(sinCsv.stderr, /No se pudo leer/);
+  const conDecimales = spawnSync('node', [join(RAIZ, 'bin', 'cobertura.js'), '--desde', '1700.5'], { encoding: 'utf8' });
+  assert.equal(conDecimales.status, 2);
+  assert.match(conDecimales.stderr, /año entero/);
 });
 
 test('la cobertura no retrocede: estos países tienen ropa propia de mujer y de hombre en casi todas las décadas de 1700 a 1950', () => {

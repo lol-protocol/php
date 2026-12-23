@@ -23,6 +23,7 @@ ejecutar(() => {
   const estado = val('estado');
   if (estado !== undefined && !ESTADOS.includes(estado)) throw new Error(`Estado no válido: ${JSON.stringify(estado)}. Valores posibles: ${ESTADOS.join(', ')}.`);
   const desde = num('desde', DESDE), hasta = num('hasta', HASTA);
+  for (const [n, v] of [['desde', desde], ['hasta', hasta]]) if (!Number.isInteger(v)) throw new Error(`--${n} debe ser un año entero, no ${v}.`);
   if (desde > hasta) throw new Error(`--desde (${desde}) no puede ser mayor que --hasta (${hasta}).`);
   const csv = val('csv') ?? join(RAIZ, '..', 'Listado-paises', 'priorizacion.csv');
   let texto;
