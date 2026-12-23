@@ -10,13 +10,14 @@ use PhoneDirectory\Privacy;
 /** Loads the recent businesses the publishable-mark tests mark. */
 abstract class PublishableMarkCase extends TestCase
 {
+    use TestDatabases;
+
     protected const RECENT = 'es_1975_national';
 
     /** @return array{JuridicalEntityPDODatabase, JuridicalEntityPDODatabase, int} [visitor, owner, the id of Farmacia Rosa] */
     protected function loaded(string $dsn, ?string $user, ?string $password): array
     {
-        $pdo = new \PDO($dsn, $user, $password, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $pdo->exec('DROP TABLE IF EXISTS juridical_entities');
+        self::emptyDatabase($dsn, $user, $password);
 
         $owner = new JuridicalEntityPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $owner->createTable();

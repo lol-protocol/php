@@ -35,16 +35,29 @@ trait VisibleEntries
      */
     private function livingRelativeExists(array &$params): string
     {
-        $old = [];
-        foreach ($this->privacy->shownCatalogDirectories() as $i => $directory) {
-            $old[] = ":old{$i}";
-            $params[":old{$i}"] = $directory;
-        }
-        $notOld = $old === [] ? '' : ' AND (relative.source_directory_id IS NULL OR relative.source_directory_id NOT IN (' . implode(', ', $old) . '))';
+        $old = self::placeholders('old', $this->privacy->shownCatalogDirectories(), $params);
+        $notOld = $old === '' ? '' : " AND (relative.source_directory_id IS NULL OR relative.source_directory_id NOT IN ({$old}))";
 
         return 'EXISTS (SELECT 1 FROM phone_directory relative WHERE relative.id <> phone_directory.id AND relative.deceased_year IS NULL' . $notOld
             . ' AND ((phone_directory.phone_number IS NOT NULL AND relative.phone_number = phone_directory.phone_number)'
             . ' OR relative.street = phone_directory.street))';
+    }
+
+    /**
+     * Adds $values to $params as :name0, :name1... and gives that list for an IN (...); '' when there are none.
+     *
+     * @param list<string> $values
+     * @param SqlParams $params
+     */
+    private static function placeholders(string $name, array $values, array &$params): string
+    {
+        $placeholders = [];
+        foreach ($values as $i => $value) {
+            $placeholders[] = ":{$name}{$i}";
+            $params[":{$name}{$i}"] = $value;
+        }
+
+        return implode(', ', $placeholders);
     }
 
     /**
@@ -59,12 +72,8 @@ trait VisibleEntries
     protected function queryShown(string $where, array $params, string $orderBy, ?int $limit = null, int $offset = 0): array
     {
         if ($this->privacy->hidesLiving()) {
-            $hidden = [];
-            foreach ($this->privacy->hiddenCatalogDirectories() as $i => $id) {
-                $hidden[] = ":hidden{$i}";
-                $params[":hidden{$i}"] = $id;
-            }
-            $notHidden = $hidden === [] ? '' : ' AND source_directory_id NOT IN (' . implode(', ', $hidden) . ')';
+            $hidden = self::placeholders('hidden', $this->privacy->hiddenCatalogDirectories(), $params);
+            $notHidden = $hidden === '' ? '' : " AND source_directory_id NOT IN ({$hidden})";
             $living = $this->livingRelativeExists($params);
             $where = "({$where}) AND ((deceased_year IS NOT NULL AND NOT {$living}) OR (source_directory_id IS NOT NULL{$notHidden}))";
         }

@@ -4,7 +4,9 @@ namespace PhoneDirectory\Parser;
 
 /**
  * Lo que comparten los dos parsers para entregar las entradas por lotes: la comprobación del tamaño y el
- * corte del flujo de entradas en lotes de ese tamaño.
+ * corte del flujo de entradas en lotes de ese tamaño. Cada parser dice su tipo de entrada con `@use`.
+ *
+ * @template TEntry
  */
 trait BatchedEntries
 {
@@ -17,9 +19,8 @@ trait BatchedEntries
     }
 
     /**
-     * @template T
-     * @param iterable<T> $entries
-     * @return \Generator<int, list<T>> Batches of up to $batchSize entries, in order
+     * @param iterable<TEntry> $entries
+     * @return \Generator<int, list<TEntry>> Batches of up to $batchSize entries, in order
      */
     private static function inBatches(iterable $entries, int $batchSize): \Generator
     {

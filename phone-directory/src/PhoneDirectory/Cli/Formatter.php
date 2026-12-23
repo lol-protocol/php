@@ -11,8 +11,8 @@ final class Formatter
 {
     public static function natural(PhoneDirectoryEntry $entry): string
     {
-        $phone = $entry->getPhoneNumber() ? " | {$entry->getPhoneNumber()}" : '';
-        $source = $entry->getSourceDirectoryId() ? " | {$entry->getSourceDirectoryId()}" : '';
+        $phone = self::optional($entry->getPhoneNumber());
+        $source = self::optional($entry->getSourceDirectoryId());
         $died = $entry->getDeceasedYear() !== null ? " | † {$entry->getDeceasedYear()}" : '';
 
         return "  [persona #{$entry->getId()}] {$entry->getFormattedName()} | {$entry->getStreet()}, {$entry->getCountryCode()}{$phone}{$source}{$died}";
@@ -20,7 +20,7 @@ final class Formatter
 
     public static function juridical(JuridicalEntity $entity): string
     {
-        $phone = $entity->getPhoneNumber() ? " | {$entity->getPhoneNumber()}" : '';
+        $phone = self::optional($entity->getPhoneNumber());
         $publishable = $entity->isMarkedPublishable() ? ' | publicable' : '';
 
         return "  [empresa #{$entity->getId()}] {$entity->getBusinessName()} | {$entity->getStreet()}, {$entity->getCountryCode()}{$phone}{$publishable}";
@@ -34,5 +34,11 @@ final class Formatter
         }
 
         return "(Vista pública: solo guías hasta {$privacy->latestPublishableYear()}; las demás pueden incluir personas vivas.)\n";
+    }
+
+    /** El dato con su separador, o '' si no lo hay. */
+    private static function optional(?string $value): string
+    {
+        return $value === null || $value === '' ? '' : " | {$value}";
     }
 }

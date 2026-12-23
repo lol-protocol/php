@@ -27,11 +27,6 @@ final class BusinessTypeDetector
 
     public function extract(string $line, string $language): ?string
     {
-        $markers = self::ENTITY_TYPE_MARKERS[$language] ?? [];
-        if (empty($markers)) {
-            return null;
-        }
-
         // "S.L." and "G.m.b.H." are written with their dots: read them as "SL" and "GmbH", the words of the lists.
         $line = preg_replace('/\b(\p{L})\.(?=\p{L}\b)/u', '$1', $line) ?? $line;
 
@@ -66,17 +61,12 @@ final class BusinessTypeDetector
         return $isSurnameAndGivenName ? null : $type;
     }
 
+    /** The business words of $language as a regex; null when it has none. */
     private function pattern(string $language): ?string
     {
-        if (!isset($this->patternCache[$language])) {
+        if (!array_key_exists($language, $this->patternCache)) {
             $markers = self::ENTITY_TYPE_MARKERS[$language] ?? [];
-
-            if (empty($markers)) {
-                $this->patternCache[$language] = null;
-            } else {
-                $pattern = '\\b(' . RegexAlternation::of($markers) . ')\\b';
-                $this->patternCache[$language] = '/' . $pattern . '/iu';
-            }
+            $this->patternCache[$language] = $markers === [] ? null : '/\\b(' . RegexAlternation::of($markers) . ')\\b/iu';
         }
 
         return $this->patternCache[$language];

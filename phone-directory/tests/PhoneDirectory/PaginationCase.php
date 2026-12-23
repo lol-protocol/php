@@ -10,6 +10,8 @@ use PhoneDirectory\Privacy;
 /** Builds the directories and people the pagination tests page through, limit and offset on every finder, on every engine CrossDatabaseCase runs on. */
 abstract class PaginationCase extends TestCase
 {
+    use TestDatabases;
+
     protected const DIRECTORIES = ['es_1930_madrid', 'es_1975_national', 'custom_1920_pueblo', 'custom_1990_pueblo'];
 
     protected static function today(): \DateTimeImmutable
@@ -17,17 +19,10 @@ abstract class PaginationCase extends TestCase
         return new \DateTimeImmutable('2026-10-20');
     }
 
-    protected static function reset(string $dsn, ?string $user, ?string $password): void
-    {
-        $pdo = new \PDO($dsn, $user, $password, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $pdo->exec('DROP TABLE IF EXISTS phone_directory');
-        $pdo->exec('DROP TABLE IF EXISTS juridical_entities');
-    }
-
     /** @return array{PhoneDirectoryPDODatabase, PhoneDirectoryPDODatabase} [visitor, owner]: 40 people, 10 per directory */
     protected function people(string $dsn, ?string $user, ?string $password): array
     {
-        self::reset($dsn, $user, $password);
+        self::emptyDatabase($dsn, $user, $password);
         $owner = new PhoneDirectoryPDODatabase($dsn, $user, $password, Privacy::forOwner());
         $owner->createTable();
 

@@ -130,11 +130,9 @@ final class StreetRules
             }
 
             $markers = array_diff(self::MARKERS[$language], self::NAME_ABBREVIATIONS[$language] ?? []);
-            $words = RegexAlternation::of($markers);
             $suffixes = RegexAlternation::of(self::SUFFIXES[$language] ?? []);
 
-            // Not \b: "c/" ends in a slash, and \b only sees a word edge after a letter or digit.
-            $pattern = '(?<![\p{L}\d])(?:' . $words . ')(?![\p{L}\d])';
+            $pattern = RegexAlternation::wholeWords($markers);
             if ($suffixes !== '') {
                 $pattern .= '|(?:' . $suffixes . ')\b';
             }
@@ -151,7 +149,7 @@ final class StreetRules
             $abbreviations = self::NAME_ABBREVIATIONS[$language] ?? [];
             self::$abbreviationCache[$language] = $abbreviations === []
                 ? null
-                : '/(?<![\p{L}\d])(?:' . RegexAlternation::of($abbreviations) . ')(?![\p{L}\d])/iu';
+                : '/' . RegexAlternation::wholeWords($abbreviations) . '/iu';
         }
 
         return self::$abbreviationCache[$language];

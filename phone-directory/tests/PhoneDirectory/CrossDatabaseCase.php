@@ -7,6 +7,8 @@ use PHPUnit\Framework\TestCase;
 /** Every engine the tests run on (SQLite, and PostgreSQL, MySQL and MariaDB when the CI provides them), and what the tests of CrossDatabase share. */
 abstract class CrossDatabaseCase extends TestCase
 {
+    use TestDatabases;
+
     public static function databases(): array
     {
         $databases = [
@@ -22,14 +24,5 @@ abstract class CrossDatabaseCase extends TestCase
         }
 
         return $databases;
-    }
-
-    protected function rawConnection(string $dsn, ?string $user, ?string $password): \PDO
-    {
-        $pdo = new \PDO($dsn, $user, $password, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $pdo->exec('DROP TABLE IF EXISTS phone_directory');
-        $pdo->exec('DROP TABLE IF EXISTS juridical_entities');
-
-        return $pdo;
     }
 }

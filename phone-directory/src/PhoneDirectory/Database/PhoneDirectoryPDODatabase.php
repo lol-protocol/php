@@ -85,9 +85,4 @@ class PhoneDirectoryPDODatabase extends EntityPDODatabase implements PhoneDirect
 
         return $this->changeRow(PhoneDirectoryTable::UPDATE, $this->entryParams($entry) + [':id' => $entry->getId()]);
     }
-
-    public function delete(int $id): bool
-    {
-        return $this->deleteById($id);
-    }
 }
