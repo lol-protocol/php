@@ -17,6 +17,7 @@ return [
     'layout.carrito' => 'Carrito',
     'layout.pedir_retiro' => 'Pedir el retiro de esta página',
     'layout.pedir_datos' => 'Pedir ver, corregir o borrar mis datos',
+    'layout.pedir_exclusion' => 'Pedir que no se muestre esta persona',
     'tipo.persona' => 'Personas',
     'tipo.apellido' => 'Apellidos',
     'tipo.suceso' => 'Sucesos',

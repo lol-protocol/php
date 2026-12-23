@@ -1,7 +1,7 @@
 """Validar paises_pos.csv contra los niveles de las lenguas."""
 from listado.niveles import prefijo_ip
 from listado.tablas.columnas import ESCALA, ESCALAS_POS
-from listado.tablas.lectura import errores_de
+from listado.tablas.lectura import error_de_columnas, errores_de
 
 
 def errores_de_pos(pos, niveles):
@@ -10,6 +10,8 @@ def errores_de_pos(pos, niveles):
     errores = []
     for linea, f in pos:
         errores += errores_de("paises_pos.csv", linea, f, ESCALAS_POS, [])
+        if error_de_columnas("paises_pos.csv", linea, f):
+            continue  # ya está anotado, y le faltan columnas que se leen abajo
         langs = [l.strip() for l in f["idioma_principal"].split(";")]
         sin_nivel = [l for l in langs if l not in niveles]
         if sin_nivel:
