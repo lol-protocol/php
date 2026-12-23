@@ -74,8 +74,7 @@ function main(array $argv): int
     try {
         $opciones = leerArgumentos($argv);
     } catch (InvalidArgumentException $e) {
-        avisarError($e->getMessage());
-        return 1;
+        return salirConError($e);
     }
 
     try {
@@ -84,8 +83,7 @@ function main(array $argv): int
         fwrite(STDERR, 'BLOQUEO  ' . $e->getMessage() . "\n");
         return SALIDA_BLOQUEO;
     } catch (RuntimeException $e) {
-        avisarError($e->getMessage());
-        return 1;
+        return salirConError($e);
     }
 
     $destino = $opciones['destino'];
