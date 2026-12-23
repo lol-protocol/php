@@ -115,6 +115,7 @@ Los archivos de código se mantienen en unas 100 líneas o menos. La carpeta se 
 - `web/`: la fuente de lo que `app/` y `api/` tienen igual en los dos módulos (`copiar-web.js` lo copia).
 - `data/`: datos estáticos (`hosts-that-refuse-runners.txt`).
 - `tests/`: las pruebas compartidas, sus ayudas (`tests/helpers/`) y las páginas de mentira que usan (`tests/fixtures/`).
+- `_Garbage/`: lo que los tres proyectos tenían sin uso, guardado como referencia; nada lo carga (ver su `README.md`).
 - En la raíz quedan `comprobar-copias.js` y `copiar-web.js` (con sus pruebas), `cli-args.test.js`, `csv-php.test.js`, `check-memberships.test.js`, `unconfirmed.test.js` y `robots-parse.test.js`, para que el glob
   `leyes-comunes/*.test.js` de la CI los encuentre.
 
