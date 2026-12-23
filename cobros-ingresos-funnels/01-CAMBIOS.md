@@ -217,3 +217,10 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `HistorialDeTasasController` (142 → 80): el CSV de las tasas (el nombre del archivo, los encabezados y las filas del resumen y del
 	historial, con sus celdas numéricas) pasa a `Exportaciones/CsvDeTasas` (77), como los demás CSV. El controlador queda con leer los
 	filtros y llamar a `Descarga::csv`. Mismos encabezados, mismos nombres de archivo y mismas cifras.
+
+## Vigésima pasada (23-dic-2026): archivos de más de 100 líneas
+- ♻️ `Database` (154 → 105): correr una operación en una transacción, o en un `SAVEPOINT` si ya hay una abierta (`transaccion`,
+	`conSavepoint` y el contador de savepoints), pasa a `Transaccion` (75). `Database::transaccion()` se queda y delega con la conexión
+	compartida, así que las 42 llamadas no cambian; la conexión, la zona horaria y el reintento de la persistente siguen en `Database`.
+	Prueba nueva `TransaccionTest` (7 casos): quién abre y cierra la transacción, el relanzado de la misma excepción, el anidado con
+	`SAVEPOINT` (se libera al terminar bien y al fallar) y el nombre de cada savepoint.
