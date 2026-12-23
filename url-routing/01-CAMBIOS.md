@@ -281,7 +281,7 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 ## 🎨 Cada variante dice su color y su talla
 - ✨ La tabla de variantes de un producto (`/{id}/` y `/{id}/1/`) muestra el color, con su muestra, y la talla de cada una, con enlace a los demás productos que los tienen. El dato ya estaba en `variante_atributos` y nadie lo leía. `ProductoRepository::variantes()` lo trae en una sola consulta más.
 - ♻️ `muestra_de_color()` reúne el cuadrito que dibujaban dos vistas.
-- 🐞 En un teléfono, todas las páginas eran más anchas que la pantalla (502 px en una de 390) por el buscador del encabezado; también los cuadros de texto y dos tablas. Ahora caben a 360 px, y hay una prueba de navegador que lo vigila.
+- 🐞 En un teléfono, todas las páginas eran más anchas que la pantalla (502 px en una de 390) por el buscador del encabezado; también los cuadros de texto y dos tablas. Ahora caben a 360 px; una tabla que no quepa se desplaza sola en su caja (`.tabla`), y hay una prueba de navegador que lo vigila.
 
 ## 🏷️ Nombres en español en `Support/Web/` (ronda 16)
 - ♻️ `HostParser`: `parse()` → `analizar()` (y sus claves `host_without_port`/`parts` → `host_sin_puerto`/`partes`), `matchesDomain()` → `dominioQueCoincide()` y `getLocale()` → `idiomaDe()`; las variables internas también.

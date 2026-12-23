@@ -194,6 +194,8 @@ const pruebas = {
     return con({ viewport: { width: 360, height: 700 } }, async (p) => {
       for (const url of [`${base}/`, `${base}/6128473105/4/`, `${base}/r/6128473105/`, `${basePos}/81372048/`, `${basePos}/b/8/`]) {
         await p.goto(url);
+        // Cada teléfono tiene su letra: con más espacio entre letras se comprueba que no cabe solo por casualidad.
+        await p.addStyleTag({ content: 'body { letter-spacing: .06em; }' });
         const sobra = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         verdadero(sobra <= 0, `${url}: se sale ${sobra}px`);
       }

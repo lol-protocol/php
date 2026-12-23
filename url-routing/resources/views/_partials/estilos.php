@@ -24,6 +24,7 @@
         nav.acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
         nav.acciones a { padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; }
         nav.acciones a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+        .tabla { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
         th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
         th { font-size: .85rem; color: var(--muted); font-weight: 600; }

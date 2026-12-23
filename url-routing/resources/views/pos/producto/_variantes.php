@@ -2,7 +2,7 @@
 <?php if ($variantes === []): ?>
 <p class="vacio">Sin variantes registradas.</p>
 <?php else: ?>
-<table>
+<div class="tabla"><table>
     <thead><tr><th>Variante</th><th>SKU</th><th class="num">Precio</th><th class="num">Disponibles</th><th><span class="solo-lector">Acciones</span></th></tr></thead>
     <tbody>
 <?php foreach ($variantes as $v): ?>
@@ -27,5 +27,5 @@
         </tr>
 <?php endforeach; ?>
     </tbody>
-</table>
+</table></div>
 <?php endif; ?>

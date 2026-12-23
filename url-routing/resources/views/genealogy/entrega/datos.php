@@ -3,7 +3,7 @@
 $t = static fn(mixed $v): string => esc((string)$v);
 $vacio = static fn(): string => '<p class="meta">Ninguno.</p>';
 $tabla = static function (array $columnas, array $filas) use ($t): string {
-    $html = '<table><thead><tr>';
+    $html = '<div class="tabla"><table><thead><tr>';
     foreach ($columnas as $titulo) {
         $html .= '<th scope="col">' . esc($titulo) . '</th>';
     }
@@ -17,7 +17,7 @@ $tabla = static function (array $columnas, array $filas) use ($t): string {
         $html .= '</tr>';
     }
 
-    return $html . '</tbody></table>';
+    return $html . '</tbody></table></div>';
 };
 ?>
 <?php ob_start(); ?>
