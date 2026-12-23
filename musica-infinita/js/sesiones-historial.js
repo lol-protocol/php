@@ -8,7 +8,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { MAX, texto, sanearAjustes, mismosAjustes, mismasCanciones, sanearCanciones, sanearPistas, mismasPistas, nuevoId } = enNode ? require('./sesiones-saneado.js') : raiz.SesionesSaneado;
+  const { MAX, limpiarTexto, sanearAjustes, mismosAjustes, mismasCanciones, sanearCanciones, sanearPistas, mismasPistas, nuevoId } = enNode ? require('./sesiones-saneado.js') : raiz.SesionesSaneado;
 
   /**
    * Anota una sección que empezó a sonar. conf: {semilla, ajustes, canciones, generador};
@@ -65,10 +65,10 @@
   /** Una corrida del historial saneada (viene del almacenamiento del navegador), o null. */
   function validarCorrida(h, opciones) {
     if (!h || typeof h !== 'object') return null;
-    const semilla = texto(h.semilla, MAX.semilla);
-    const id = texto(h.id, 80);
+    const semilla = limpiarTexto(h.semilla, MAX.semilla);
+    const id = limpiarTexto(h.id, 80);
     if (!semilla || !id) return null;
-    const lista = function (l, max) { return Array.isArray(l) ? l.slice(0, max).map(function (x) { return texto(x, 120); }).filter(Boolean) : []; };
+    const lista = function (l, max) { return Array.isArray(l) ? l.slice(0, max).map(function (x) { return limpiarTexto(x, 120); }).filter(Boolean) : []; };
     return {
       id: id,
       semilla: semilla,

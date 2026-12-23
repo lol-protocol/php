@@ -269,7 +269,7 @@ test('importar: errores claros, versiones nuevas, archivos grandes y contenido a
   assert.throws(function () { S.importarSesion(JSON.stringify({ formato: S.FORMATO, version: 99 })); }, /versión más nueva/);
   assert.throws(function () { S.importarSesion(JSON.stringify({ formato: S.FORMATO })); }, /versión más nueva/);
   assert.throws(function () { S.importarSesion('x'.repeat(S.MAX.texto + 1)); }, /demasiado grande/);
-  assert.throws(function () { S.importarSesion(7); }, /demasiado grande/);
+  assert.throws(function () { S.importarSesion(7); }, /texto JSON/);
   const raro = JSON.stringify({
     formato: S.FORMATO,
     version: 1,

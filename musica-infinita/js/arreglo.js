@@ -12,8 +12,9 @@
   const { ROTULO_MODO } = enNode ? require('./progresiones.js') : raiz.Progresiones;
   const { patronAcordes, patronBajo, patronArpegio } = enNode ? require('./patrones.js') : raiz.Patrones;
   const { esTiempoFuerte, conducir } = enNode ? require('./voces.js') : raiz.Voces;
+  const { CANAL_BATERIA, acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
-  const CANAL = { melodia: 0, acordes: 1, bajo: 2, arpegio: 3, contra: 4, bateria: 9 };
+  const CANAL = { melodia: 0, acordes: 1, bajo: 2, arpegio: 3, contra: 4, bateria: CANAL_BATERIA };
 
   /**
    * Crea la función que pone una nota en la cola del generador: calcula su momento (con swing y
@@ -32,7 +33,7 @@
     }
     function velo(v) {
       v = gen.humanizar ? v + az.entre(-6, 6) : v;
-      return Math.max(1, Math.min(127, Math.round(v)));
+      return acotar(Math.round(v), 1, 127);
     }
     return function emitir(voz, programa, nota, p, durP, vel) {
       // una melodía de rango enorme (de un MIDI con un glissando, o dañado) puede salirse de las 88 teclas

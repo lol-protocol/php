@@ -111,6 +111,7 @@ Todo es determinista con la semilla: el mismo generador da la misma música en v
 | Archivo | Qué es |
 |---|---|
 | `index.html`, `css/estilo.css` | La aplicación. |
+| `js/utilidades.js` | Lo que comparten varios módulos: `acotar`, `aBytes` y `CANAL_BATERIA`. Navegador y Node. Se carga antes que los demás. |
 | `js/midi.js` | Lectura y escritura de archivos MIDI estándar (SMF): la API pública, que junta las piezas de abajo. Navegador y Node. |
 | `js/midi-bytes.js` | Lectura de bytes y cabeceras, y el tempo por omisión. |
 | `js/midi-pista.js` | Lectura de una pista y el reloj de ticks a segundos. |

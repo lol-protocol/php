@@ -14,7 +14,7 @@ function cargar() {
   const ventana = {};
   ventana.window = ventana;
   const contexto = vm.createContext(ventana);
-  for (const nombre of ['exportar-grabacion', 'exportar-archivo', 'exportar']) {
+  for (const nombre of ['utilidades', 'exportar-grabacion', 'exportar-archivo', 'exportar']) {
     // sin filename a propósito: así la cobertura no cuenta estos archivos de navegador
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', nombre + '.js'), 'utf8'), contexto);
   }

@@ -6,6 +6,7 @@
 (function (raiz) {
   'use strict';
 
+  const { CANAL_BATERIA, acotar } = raiz.Utilidades;
   const SF = raiz.SoundFont;
   const { receta, PRERENDER } = raiz.Dsp;
 
@@ -28,7 +29,7 @@
 
   /** La nota que la SoundFont no cubre la toca el sintetizador interno (o la batería interna, en el canal 10). */
   function tocarConElInterno(motor, ev, t, canal) {
-    if (ev.canal === 9) motor.tocarBateria(ev, t, canal);
+    if (ev.canal === CANAL_BATERIA) motor.tocarBateria(ev, t, canal);
     else motor.tocarInterno(ev, t, canal);
   }
 
@@ -82,7 +83,7 @@
     if (reg.filtroHz || filtraMod) {
       filtro = ctx.createBiquadFilter();
       filtro.type = 'lowpass';
-      filtro.frequency.value = Math.max(30, Math.min(20000, reg.filtroHz || 18000));
+      filtro.frequency.value = acotar(reg.filtroHz || 18000, 30, 20000);
       filtro.Q.value = Math.max(0.5, Math.pow(10, reg.filtroQ / 20) * 0.707);
       nodo.connect(filtro);
       nodo = filtro;
@@ -124,7 +125,7 @@
       let b = this.buffersSf.get(clave);
       if (!b) {
         const datos = SF.datosMuestra(this.sf, reg.muestra, reg.inicio, reg.fin);
-        const fr = Math.max(3000, Math.min(192000, reg.frecuencia || 44100));
+        const fr = acotar(reg.frecuencia || 44100, 3000, 192000);
         b = this.ctx.createBuffer(1, Math.max(1, datos.length), fr);
         b.getChannelData(0).set(datos);
         this.buffersSf.set(clave, b);
@@ -145,7 +146,7 @@
         const clave = ev.canal + ':' + ev.programa + ':' + ev.nota + ':' + ev.vel;
         if (vistos.has(clave)) continue;
         vistos.add(clave);
-        regs = regs.concat(SF.regiones(this.sf, ev.programa, ev.nota, ev.vel, ev.canal === 9));
+        regs = regs.concat(SF.regiones(this.sf, ev.programa, ev.nota, ev.vel, ev.canal === CANAL_BATERIA));
       }
       return SF.precargar(this.sf, regs, this.ctx).catch(function (e) {
         console.warn('No se pudo decodificar una muestra de la SoundFont:', e);
@@ -169,7 +170,7 @@
     },
 
     tocarSf: function (ev, t, canal) {
-      const regs = SF.regiones(this.sf, ev.programa, ev.nota, ev.vel, ev.canal === 9);
+      const regs = SF.regiones(this.sf, ev.programa, ev.nota, ev.vel, ev.canal === CANAL_BATERIA);
       if (!regs.length) {
         // la SoundFont no tiene ese instrumento: el interno lo cubre
         tocarConElInterno(this, ev, t, canal);
@@ -202,7 +203,7 @@
       if (this.sf) return this.precargarSf(eventos);
       for (const ev of eventos) {
         if (ev.tipo === 'info') continue;
-        if (ev.canal === 9) this.bufferInterno('bateria', { 35: 36, 44: 42, 40: 38 }[ev.nota] || ev.nota);
+        if (ev.canal === CANAL_BATERIA) this.bufferInterno('bateria', { 35: 36, 44: 42, 40: 38 }[ev.nota] || ev.nota);
         else {
           const tipo = receta(ev.programa);
           if (PRERENDER.has(tipo)) this.bufferInterno(tipo, ev.nota);

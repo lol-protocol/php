@@ -7,6 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
+  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   function vlqBytes(v) {
     const pila = [v & 0x7f];
@@ -83,7 +84,7 @@
           ev.push({ tick: ini, orden: 1, bytes: [0xc0 | canal, n.programa & 127] });
         }
         const fin = Math.max(ini + 1, Math.round((n.inicio + n.dur) * ppq));
-        const vel = Math.max(1, Math.min(127, Math.round(n.vel == null ? 90 : n.vel)));
+        const vel = acotar(Math.round(n.vel == null ? 90 : n.vel), 1, 127);
         ev.push({ tick: ini, orden: 3, bytes: [0x90 | canal, n.nota & 127, vel] });
         ev.push({ tick: fin, orden: 2, bytes: [0x80 | canal, n.nota & 127, 0] });
       }

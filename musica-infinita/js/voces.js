@@ -9,6 +9,7 @@
   const enNode = typeof module !== 'undefined' && module.exports;
   const T = enNode ? require('./teoria.js') : raiz.Teoria;
   const { GRADO_MIN, GRADO_MAX } = enNode ? require('./progresiones.js') : raiz.Progresiones;
+  const { CANAL_BATERIA, acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   function esTiempoFuerte(p, pc) {
     if (Math.abs(p - Math.round(p)) > 1e-6) return false;
@@ -25,7 +26,7 @@
   /** El grado más cercano a g cuya nota pertenece al acorde. */
   /** La tónica (grado 0 o 7) más cercana a g. */
   function cercaDeTonica(g) {
-    return Math.max(0, Math.min(7, Math.round(g / 7) * 7));
+    return acotar(Math.round(g / 7) * 7, 0, 7);
   }
 
   function notaDeAcordeCercana(g, ac, sec, modo) {
@@ -97,7 +98,7 @@
         nota: n.nota,
         vel: n.vel,
         canal: n.canal,
-        voz: n.canal === 9 ? 'bateria' : 'midi',
+        voz: n.canal === CANAL_BATERIA ? 'bateria' : 'midi',
         programa: n.programa,
       };
     });

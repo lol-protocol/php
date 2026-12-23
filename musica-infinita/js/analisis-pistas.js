@@ -8,7 +8,8 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const T = enNode ? require('./teoria.js') : raiz.Teoria;
-  const { CANAL_BATERIA, redondear, puntajeMelodia } = enNode ? require('./analisis-notas.js') : raiz.AnalisisNotas;
+  const { redondear, puntajeMelodia } = enNode ? require('./analisis-notas.js') : raiz.AnalisisNotas;
+  const { CANAL_BATERIA } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   const TODAS = 'todas'; // «todas las pistas juntas»: la línea superior del conjunto
 

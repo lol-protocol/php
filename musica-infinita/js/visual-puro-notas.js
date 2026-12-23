@@ -7,7 +7,8 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { MATIZ_ESTILO, acotar } = enNode ? require('./visual-puro-ajustes.js') : raiz.VisualPuroAjustes;
+  const { MATIZ_ESTILO } = enNode ? require('./visual-puro-ajustes.js') : raiz.VisualPuroAjustes;
+  const { CANAL_BATERIA, acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   /** Posición horizontal (0..1) de una nota en la pantalla de partículas: grave a la izquierda. */
   function xDeNota(nota, notaMin, notaMax) {
@@ -27,8 +28,8 @@
     const x0 = xAhora + (n.t - ahora) * px;
     const x1 = x0 + Math.max(2, n.dur * px);
     if (x1 < 0 || x0 > W) return null;
-    const y = n.canal === 9 ? H - alto * 3 - ((n.nota * 37) % 11) * alto * 0.6 : H - (acotar(n.nota, op.notaMin, op.notaMax) - op.notaMin) * alto;
-    const h = Math.max(3, alto * (n.canal === 9 ? 0.5 : 0.85));
+    const y = n.canal === CANAL_BATERIA ? H - alto * 3 - ((n.nota * 37) % 11) * alto * 0.6 : H - (acotar(n.nota, op.notaMin, op.notaMax) - op.notaMin) * alto;
+    const h = Math.max(3, alto * (n.canal === CANAL_BATERIA ? 0.5 : 0.85));
     const sonando = n.t <= ahora && n.t + n.dur >= ahora;
     return { x0: x0, x1: x1, y: y, h: h, sonando: sonando, alfa: sonando ? 1 : n.t > ahora ? 0.35 : 0.55 };
   }

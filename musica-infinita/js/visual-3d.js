@@ -7,6 +7,7 @@
 (function (raiz) {
   'use strict';
 
+  const { acotar } = raiz.Utilidades;
   const VP = raiz.VisualPuro;
 
   const metodos = {
@@ -39,7 +40,7 @@
       const paso = 16;
       for (let i = 0; i + paso < n; i += paso - 1) {
         const z = this.puntos3d[(i + paso / 2) * 3 + 2];
-        const prof = Math.max(0, Math.min(1, 0.5 - z * 0.5));
+        const prof = acotar(0.5 - z * 0.5, 0, 1);
         c.strokeStyle = 'hsla(' + ((this.matiz + this.deriva + z * 60 + 360) % 360).toFixed(1) + ',90%,' + (45 + prof * 30).toFixed(1) + '%,' + (0.35 + prof * 0.5).toFixed(2) + ')';
         c.beginPath();
         for (let k = 0; k <= paso; k++) {

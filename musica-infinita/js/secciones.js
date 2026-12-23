@@ -11,6 +11,7 @@
   const T = enNode ? require('./teoria.js') : raiz.Teoria;
   const { ESTILOS } = enNode ? require('./estilos.js') : raiz.Estilos;
   const { MODOS_COLOR } = enNode ? require('./progresiones.js') : raiz.Progresiones;
+  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   /** Métodos que generador.js añade al prototipo de Generador. */
   const metodos = {
@@ -56,7 +57,7 @@
       const E = ESTILOS[estilo] || ESTILOS.ambiente;
 
       const bpmBase = ancla ? ancla.bpm : 96;
-      let bpm = Math.max(56, Math.min(150, bpmBase * E.tempo * az.entre(0.94, 1.06)));
+      let bpm = acotar(bpmBase * E.tempo * az.entre(0.94, 1.06), 56, 150);
       if (previa) bpm = previa.bpm + (bpm - previa.bpm) * 0.5; // sin saltos bruscos
       bpm *= this.tempoFactor;
 

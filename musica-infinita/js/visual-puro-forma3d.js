@@ -7,7 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { acotar } = enNode ? require('./visual-puro-ajustes.js') : raiz.VisualPuroAjustes;
+  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   /**
    * Proyecta un punto 3D (x, y, z) girado angX alrededor de X y angY alrededor de Y, con

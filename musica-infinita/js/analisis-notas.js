@@ -7,8 +7,8 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
+  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
-  const CANAL_BATERIA = 9;
 
   // Duraciones permitidas, en pulsos (negras): de semicorchea a redonda con puntillo, y tresillos.
   const DURACIONES = [0.25, 1 / 3, 0.5, 2 / 3, 0.75, 1, 1.5, 2, 3, 4, 6, 8];
@@ -52,7 +52,7 @@
     const media = suma / ns.length;
     const polifonia = solapadas / ns.length;
     let p = 2 * (1 - polifonia);
-    p += 1.5 * Math.max(0, Math.min(1, (media - 50) / 22));
+    p += 1.5 * acotar((media - 50) / 22, 0, 1);
     p += Math.min(1, ns.length / 64);
     if (media < 48) p -= 2; // registro de bajo
     if (nombrePista && PALABRAS_MELODIA.test(nombrePista)) p += 2;
@@ -86,7 +86,6 @@
     cuantizarInicio: cuantizarInicio,
     lineaSuperior: lineaSuperior,
     DURACIONES: DURACIONES,
-    CANAL_BATERIA: CANAL_BATERIA,
     redondear: redondear,
     puntajeMelodia: puntajeMelodia,
   };

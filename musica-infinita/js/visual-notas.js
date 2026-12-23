@@ -7,6 +7,7 @@
 (function (raiz) {
   'use strict';
 
+  const { CANAL_BATERIA } = raiz.Utilidades;
   const VP = raiz.VisualPuro;
 
   const COLOR_VOZ = { melodia: [255, 214, 92], acordes: [120, 170, 255], bajo: [255, 96, 140], arpegio: [120, 255, 200], contra: [200, 140, 255], bateria: [200, 200, 200], midi: [255, 180, 120] };
@@ -72,7 +73,7 @@
         const fuerza = n.vel / 127;
         const base = MATIZ_VOZ[n.voz] == null ? MATIZ_VOZ.midi : MATIZ_VOZ[n.voz];
         const matiz = (base * 0.5 + this.matiz * 0.5 + 360) % 360;
-        if (n.canal === 9) {
+        if (n.canal === CANAL_BATERIA) {
           for (let k = 0; k < (6 + fuerza * 8) * calma; k++) {
             const a = Math.PI + az() * Math.PI;
             const v = 120 + az() * 380 * fuerza;

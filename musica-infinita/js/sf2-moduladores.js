@@ -8,7 +8,7 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const { G, N_GEN } = enNode ? require('./sf2-generadores.js') : raiz.Sf2Generadores;
-  const { acotar } = enNode ? require('./sf2-bytes.js') : raiz.Sf2Bytes;
+  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   function claveMod(m) {
     return m.src + ':' + m.dest + ':' + m.amtSrc + ':' + m.trans;

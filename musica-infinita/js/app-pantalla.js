@@ -6,6 +6,7 @@
 (function () {
   'use strict';
 
+  const { acotar } = window.Utilidades;
   const AppMusica = window.AppMusica;
   const { $, estado, guardarAjustes } = AppMusica;
 
@@ -52,7 +53,7 @@
   function cambiarVolumen(paso) {
     const c = controles.volumen;
     if (!c) return;
-    const nuevo = Math.max(0, Math.min(1, Math.round((Number(c.el.value) + paso) * 100) / 100));
+    const nuevo = acotar(Math.round((Number(c.el.value) + paso) * 100) / 100, 0, 1);
     c.el.value = nuevo;
     c.el.dispatchEvent(new Event('input'));
     avisar('Volumen ' + Math.round(nuevo * 100) + ' %');

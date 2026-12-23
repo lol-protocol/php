@@ -11,7 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const ORDEN = ['app-estado', 'app-biblioteca', 'app-sonido', 'app-ajustes', 'app-pantalla', 'app-interfaz', 'app'];
+const ORDEN = ['utilidades', 'app-estado', 'app-biblioteca', 'app-sonido', 'app-ajustes', 'app-pantalla', 'app-interfaz', 'app'];
 
 const ESPERADO = {
   'app-estado': ['$', 'AJUSTES_POR_OMISION', 'cargarAjustes', 'estado', 'guardarAjustes'],

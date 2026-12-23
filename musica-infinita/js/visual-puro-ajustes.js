@@ -7,6 +7,7 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
+  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   // Rangos permitidos de cada parámetro (lo que acepta la importación y los controles).
   const LIMITES = {
@@ -55,10 +56,6 @@
   };
 
   const MATIZ_ESTILO = { Ambiente: 190, Pop: 320, Orquestal: 40, Chiptune: 125, 'Lo-fi': 25, 'Cajita de música': 270, 'Bossa nova': 90, Blues: 215, Rock: 10, Barroco: 55, Tango: 350, Jazz: 245 };
-
-  function acotar(x, lo, hi) {
-    return x < lo ? lo : x > hi ? hi : x;
-  }
 
   /** Un ajuste saneado: los números dentro de sus rangos, la onda entre 0 y 3, el nombre acotado. */
   function validar(p) {
@@ -159,7 +156,6 @@
     paraEstilo: paraEstilo,
     serializar: serializar,
     importar: importar,
-    acotar: acotar,
   };
 
   if (enNode) {

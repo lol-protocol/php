@@ -27,8 +27,7 @@ test('sf2.js re-exporta las mismas piezas de cada módulo', () => {
 });
 
 test('los módulos internos exportan lo que otros necesitan', () => {
-  assert.equal(typeof Bytes.acotar, 'function');
-  assert.equal(typeof Bytes.aBytes, 'function');
+  for (const k of ['id4', 'nombre20', 'nombre20Largo', 'interseccion']) assert.equal(typeof Bytes[k], 'function', k);
   assert.equal(typeof Moduladores.mezclarMods, 'function');
   assert.equal(typeof Generadores.porOmision, 'function');
 });

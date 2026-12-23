@@ -6,6 +6,7 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const T = enNode ? require('./teoria.js') : raiz.Teoria;
+  const { acotar } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   function claveToken(dg, ioi) {
     return dg + '|' + Math.round(ioi * 1000) / 1000;
@@ -36,7 +37,7 @@
         const hist = ['^'];
         for (let i = f.desde; i < f.hasta; i++) {
           const m = c.melodia[i];
-          const dg = i === f.desde ? 0 : Math.max(-9, Math.min(9, m.g - c.melodia[i - 1].g));
+          const dg = i === f.desde ? 0 : acotar(m.g - c.melodia[i - 1].g, -9, 9);
           const tok = i === f.desde ? claveToken('i' + T.mod(m.g, 7), m.ioi) : claveToken(dg, m.ioi);
           for (let o = 1; o <= 3 && o <= hist.length; o++) {
             sumar(melodico, hist.slice(-o).join(','), tok, peso);

@@ -8,8 +8,9 @@
 
   const enNode = typeof module !== 'undefined' && module.exports;
   const { G, N_GEN, MUESTRA_ROM, MUESTRA_OGG, porOmision, NO_ADITIVOS } = enNode ? require('./sf2-generadores.js') : raiz.Sf2Generadores;
-  const { aBytes, id4, nombre20, nombre20Largo, interseccion } = enNode ? require('./sf2-bytes.js') : raiz.Sf2Bytes;
+  const { id4, nombre20, nombre20Largo, interseccion } = enNode ? require('./sf2-bytes.js') : raiz.Sf2Bytes;
   const { mezclarMods } = enNode ? require('./sf2-moduladores.js') : raiz.Sf2Moduladores;
+  const { aBytes } = enNode ? require('./utilidades.js') : raiz.Utilidades;
 
   /** Lee una SoundFont. Lanza un Error con un mensaje claro si el archivo no lo es, está incompleto o está dañado. */
   function leer(datos) {
