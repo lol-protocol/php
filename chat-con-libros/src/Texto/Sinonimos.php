@@ -12,7 +12,8 @@ namespace ChatLibros\Texto;
  * así que valen con o sin acento y en singular o plural.
  *
  * Las palabras que agrega son las de los demás miembros del grupo, después de las que
- * escribió la persona, y pesan igual que ellas. Java hace lo mismo (Sinonimos.java).
+ * escribió la persona, y al ordenar los pasajes cuentan
+ * como la misma palabra (ver Conversador::ideasParaBuscar). Java hace lo mismo (Sinonimos.java).
  */
 final class Sinonimos
 {

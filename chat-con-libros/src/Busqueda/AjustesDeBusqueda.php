@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace ChatLibros\Busqueda;
 
 use ChatLibros\Libros\Libro;
-use ChatLibros\Texto\Idioma;
 
 /**
  * Cómo se busca en un libro: por párrafos (lo de siempre) o, en un
@@ -54,7 +53,7 @@ final class AjustesDeBusqueda
     public static function paraLibro(Libro $libro): self
     {
         return self::esLargo($libro)
-            ? self::largo(Idioma::cargar($libro->idioma)->escritura === 'cjk')
+            ? self::largo($libro->perfil()->esCjk())
             : self::parrafos();
     }
 

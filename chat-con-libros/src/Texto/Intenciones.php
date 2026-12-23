@@ -60,6 +60,6 @@ final class Intenciones
     /** Con un espacio a cada lado, para no acertar a media palabra; en chino y japonés, sin espacios. */
     private static function comparable(Idioma $idioma, string $texto): string
     {
-        return $idioma->escritura === 'cjk' ? str_replace(' ', '', $texto) : " $texto ";
+        return $idioma->esCjk() ? str_replace(' ', '', $texto) : " $texto ";
     }
 }

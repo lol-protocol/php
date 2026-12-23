@@ -26,18 +26,12 @@ final class DetectorDeIdioma
     public static function detectar(string $texto, ?Idioma $preferido = null): Idioma
     {
         $a = self::analizar($texto);
-        if ($a['letras'] === 0) {
-            return Idioma::generico();
-        }
-        if ($a['kana'] * 20 >= $a['letras']) {
-            return Idioma::cargar('ja');
-        }
-        if ($a['han'] * 5 >= $a['letras']) {
+        $codigos = self::porEscritura($a);
+        if ($codigos !== null) {
             // Un texto de solo ideogramas es igual de chino que de japonés: gana el idioma preferido si es uno de los dos.
-            return $preferido !== null && $preferido->escritura === 'cjk' ? $preferido : Idioma::cargar('zh');
-        }
-        if ($a['cirilico'] * 5 >= $a['letras'] * 2) {
-            return Idioma::cargar('ru');
+            return $preferido !== null && in_array($preferido->codigo, $codigos, true)
+                ? $preferido
+                : Idioma::cargar($codigos[0] ?? Idioma::GENERICO);
         }
 
         $puntajes = self::puntajesLatinos($a['muestra']);
@@ -69,20 +63,9 @@ final class DetectorDeIdioma
     public static function candidatas(string $texto, Idioma $libro): array
     {
         $a = self::analizar($texto);
-        if ($a['letras'] === 0) {
-            return [];
-        }
-        if ($a['kana'] * 20 >= $a['letras']) {
-            return $libro->codigo === 'ja' ? [] : [Idioma::cargar('ja')];
-        }
-        if ($a['han'] * 5 >= $a['letras']) {
-            return array_values(array_filter(
-                [Idioma::cargar('zh'), Idioma::cargar('ja')],
-                static fn (Idioma $i): bool => $i->codigo !== $libro->codigo,
-            ));
-        }
-        if ($a['cirilico'] * 5 >= $a['letras'] * 2) {
-            return $libro->codigo === 'ru' ? [] : [Idioma::cargar('ru')];
+        $codigos = self::porEscritura($a);
+        if ($codigos !== null) {
+            return array_map(Idioma::cargar(...), array_values(array_diff($codigos, [$libro->codigo])));
         }
 
         $puntajes = self::puntajesLatinos($a['muestra']);
@@ -96,6 +79,24 @@ final class DetectorDeIdioma
         }
         arsort($candidatas); // estable: a igual puntaje, el orden de CODIGOS
         return array_map([Idioma::class, 'cargar'], array_slice(array_keys($candidatas), 0, self::CANDIDATAS));
+    }
+
+    /**
+     * Los idiomas que dice la escritura por sí sola, del más probable al menos; ninguno si el texto no tiene letras, y null si
+     * está en alfabeto latino y hay que mirar las palabras.
+     *
+     * @param array{letras:int, kana:int, han:int, cirilico:int, muestra:string} $a
+     * @return list<string>|null
+     */
+    private static function porEscritura(array $a): ?array
+    {
+        return match (true) {
+            $a['letras'] === 0 => [],
+            $a['kana'] * 20 >= $a['letras'] => ['ja'],
+            $a['han'] * 5 >= $a['letras'] => ['zh', 'ja'],
+            $a['cirilico'] * 5 >= $a['letras'] * 2 => ['ru'],
+            default => null,
+        };
     }
 
     /**
@@ -131,7 +132,7 @@ final class DetectorDeIdioma
      */
     private static function puntajesLatinos(string $muestra): array
     {
-        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', Idioma::generico()->normalizar($muestra), $m);
+        preg_match_all(Idioma::PALABRA, Idioma::generico()->normalizar($muestra), $m);
         $terminos = array_slice($m[0], 0, self::TERMINOS_PARA_DETECTAR);
         $aciertos = [];
         foreach (Idioma::todos() as $idioma) {

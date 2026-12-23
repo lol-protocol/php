@@ -33,7 +33,6 @@ use ChatLibros\Libros\CarpetaDeLibros;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Medicion\Aciertos;
 use ChatLibros\Rutas;
-use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
 
@@ -67,10 +66,10 @@ function leerArgumentos(array $argv): array
 $filas = [];
 for ($i = 0; $i < count($archivos); $i += 2) {
     $libro = Consola::intentar(static fn (): Libro => Libro::desdeArchivo($archivos[$i]));
-    $idioma = Idioma::cargar($libro->idioma);
+    $idioma = $libro->perfil();
     $ajustes = match ($modo) {
         'parrafos' => AjustesDeBusqueda::parrafos(),
-        'largo' => AjustesDeBusqueda::largo($idioma->escritura === 'cjk'),
+        'largo' => AjustesDeBusqueda::largo($idioma->esCjk()),
         default => AjustesDeBusqueda::paraLibro($libro),
     };
     $textoPreguntas = Normalizador::leer($archivos[$i + 1]);
@@ -107,13 +106,7 @@ for ($i = 0; $i < count($archivos); $i += 2) {
         $primero = $resultados[0] ?? null;
         $ok1 = $primero !== null && in_array($primero['capitulo'], $correctos, true);
         $ok3 = array_intersect(array_column($resultados, 'capitulo'), $correctos) !== [];
-        $okClave = false;
-        if ($primero !== null) {
-            $t = Aciertos::plano($primero['texto'], $idioma);
-            foreach ($claves as $clave) {
-                $okClave = $okClave || Aciertos::contiene($t, $clave, $idioma);
-            }
-        }
+        $okClave = $primero !== null && Aciertos::contieneAlguna($primero['texto'], $claves, $idioma);
         $cap1 += (int) $ok1;
         $cap3 += (int) $ok3;
         $conClave += (int) $okClave;

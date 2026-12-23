@@ -44,7 +44,7 @@ final class GeneradorDePreguntas
     public function __construct(private readonly Libro $libro, int $semilla = 1)
     {
         $this->estado = ($semilla & 0x7FFFFFFF) ?: 0x9E3779B9; // con estado 0, xorshift da siempre 0
-        $this->idioma = Idioma::cargar($libro->idioma);
+        $this->idioma = $libro->perfil();
         $capitulos = [];
         foreach ($libro->pasajes as $pasaje) {
             foreach ($this->idioma->formas($pasaje['texto']) as [$palabra]) {
@@ -98,7 +98,7 @@ final class GeneradorDePreguntas
      */
     public function sinRespuesta(Libro $otro, int $cantidad): array
     {
-        $idiomaOtro = Idioma::cargar($otro->idioma);
+        $idiomaOtro = $otro->perfil();
         $ajenas = [];
         foreach ($otro->pasajes as $pasaje) {
             foreach ($idiomaOtro->formas($pasaje['texto']) as [$palabra, $escrita]) {
@@ -174,7 +174,7 @@ final class GeneradorDePreguntas
     /** Desde cuántas letras sirve una palabra para una pregunta: en chino y japonés las «palabras» son pares de caracteres. */
     private static function minimoDeLetras(Idioma $idioma): int
     {
-        return $idioma->escritura === 'cjk' ? 2 : 4;
+        return $idioma->esCjk() ? 2 : 4;
     }
 
     /**

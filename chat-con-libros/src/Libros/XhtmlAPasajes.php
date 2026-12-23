@@ -186,10 +186,7 @@ final class XhtmlAPasajes
     public static function htmlADom(string $html): \DOMDocument
     {
         $doc = new \DOMDocument();
-        $anterior = libxml_use_internal_errors(true);
-        $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT);
-        libxml_clear_errors();
-        libxml_use_internal_errors($anterior);
+        ZipDeEpub::sinAvisosDeXml(static fn (): bool => $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT));
         return $doc;
     }
 

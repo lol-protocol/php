@@ -76,7 +76,7 @@ final class PruebasNucleo {
         Indice bm = new Indice(List.of(
                 List.of("alfa", "alfa", "alfa", "alfa", "alfa", "x", "y"), List.of("alfa", "beta", "x", "y"), List.of("otro", "distinto"),
                 List.of("alfa", "beta", "x", "y", "z", "w", "u", "v", "q", "r", "s", "t")));
-        List<Indice.Resultado> r = bm.buscarBm25(List.of("alfa", "beta"), 10);
+        List<Indice.Resultado> r = bm.buscarBm25(List.of(List.of("alfa"), List.of("beta")), 10);
         comprobar("BM25 deja solo los pasajes con alguna palabra de la consulta", r.size() == 3 && r.stream().noneMatch(x -> x.pasaje() == 2));
         comprobar("BM25 satura la frecuencia: el pasaje corto con las dos palabras le gana al que repite una cinco veces", r.get(0).pasaje() == 1);
         List<List<String>> parr = List.of(List.of("alfa", "x"), List.of("alfa", "beta", "p1", "p2", "p3", "p4"), List.of("otro", "tema"), List.of("mas", "cosas"));
@@ -85,12 +85,17 @@ final class PruebasNucleo {
             unidadesPar.add(new Pasaje("C" + i, String.join(" ", parr.get(i))));
         }
         Indice indicePar = new Indice(parr);
-        List<Conversador.Cita> porBm = new BuscadorDePasajes(indicePar, null, unidadesPar, 0.1, 5, 0.0, true).buscar(List.of("alfa", "beta"), 2);
+        List<Conversador.Cita> porBm = new BuscadorDePasajes(indicePar, null, unidadesPar, 0.1, 5, 0.0, true, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2);
         comprobar("por párrafos, con BM25 gana el pasaje que trae las dos palabras y se cita su coseno",
                 porBm.size() == 2 && porBm.get(0).capitulo().equals("C1") && porBm.get(1).capitulo().equals("C0")
-                        && new BuscadorDePasajes(indicePar, null, unidadesPar, 0.5, 5, 0.0, true).buscar(List.of("alfa", "beta"), 2).size() == 1);
+                        && new BuscadorDePasajes(indicePar, null, unidadesPar, 0.5, 5, 0.0, true, BuscadorDePasajes.PESO_COBERTURA).buscar(List.of(List.of("alfa"), List.of("beta")), 2).size() == 1);
+        Indice sin = new Indice(List.of(List.of("boda", "enlace", "x", "y"), List.of("boda", "carta", "x", "y"), List.of("carta", "x", "y", "z"), List.of("otro", "x", "y", "z")));
+        List<List<String>> ideas = List.of(List.of("boda", "enlace"), List.of("carta"));
+        List<Indice.Resultado> cubiertos = sin.reordenarPorCobertura(sin.buscarBm25(ideas, 4), ideas, 4.0);
+        comprobar("una palabra y su sinónimo son una sola idea: gana el pasaje con las dos ideas, no el que trae los dos sinónimos", cubiertos.get(0).pasaje() == 1);
+        comprobar("un sinónimo basta para cubrir su idea", sin.reordenarPorCobertura(List.of(new Indice.Resultado(0, 1.0)), List.of(List.of("enlace", "boda")), 4.0).get(0).puntaje() == 5.0);
         comprobar("BM25 sin palabras conocidas no da nada, y repetir la consulta no suma dos veces",
-                bm.buscarBm25(List.of("nada"), 5).isEmpty() && bm.buscarBm25(List.of("alfa", "alfa"), 5).equals(bm.buscarBm25(List.of("alfa"), 5)));
+                bm.buscarBm25(List.of(List.of("nada")), 5).isEmpty() && bm.buscarBm25(List.of(List.of("alfa"), List.of("alfa")), 5).equals(bm.buscarBm25(List.of(List.of("alfa")), 5)));
     }
 
     static void conversador() throws Exception {
