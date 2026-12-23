@@ -340,6 +340,8 @@ foreach ([
 ] as $entrada => $clave) {
     igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
 }
+// Identificador de Wikidata: «Q42» sí; una palabra que empieza por Q, un número solo o texto de más, no
+igual('wikidata: esId', [true, false, false, false, false], array_map([Wikidata::class, 'esId'], ['Q42', 'Quito', '42', 'Q42 ', 'P31']));
 // Nombres cortos de la red y espacio tras los dos puntos en la lista de exclusión
 $apodos = Exclusiones::desdeTexto("x: ana\nfb:juan.soto\nIG:@ana.p\nyt:@canalx\nbsky:ana.bsky.social\n");
 foreach ([['twitter', 'ana'], ['facebook', 'Juan.Soto'], ['instagram', 'ana.p'], ['youtube', '@CanalX'], ['bluesky', 'ana.bsky.social']] as [$red, $usuario]) {

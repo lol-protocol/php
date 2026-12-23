@@ -35,7 +35,7 @@ final class Purga
             $quedan = [];
             foreach ($parientes as $pariente) {
                 $id = Json::texto($pariente, 'id');
-                $excluido = $id !== null && preg_match('/^Q\d+$/', $id) === 1
+                $excluido = $id !== null && Wikidata::esId($id)
                     && $excluidos->contiene(['red' => 'wikidata', 'usuario' => $id, 'url' => 'https://www.wikidata.org/wiki/' . $id]);
                 if ($excluido) {
                     $quitados++;

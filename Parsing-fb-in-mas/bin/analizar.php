@@ -37,8 +37,7 @@ foreach (array_slice($argv, 1) as $arg) {
     }
 }
 if ($rutas === []) {
-    fwrite(STDERR, $uso);
-    exit(2);
+    Cli::usoIncorrecto($uso);
 }
 
 // Con --jsonl cada perfil se escribe en cuanto se lee la página, sin acumular: una carpeta de decenas de
