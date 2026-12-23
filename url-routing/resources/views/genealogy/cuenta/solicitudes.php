@@ -2,7 +2,6 @@
 /* Expects $solicitudes (SolicitudRepository::todas()). */
 use App\Repositories\Genealogy\EntregaRepository;
 use App\Repositories\Genealogy\RectificacionRepository;
-use App\Repositories\Genealogy\RetiroRepository;
 use App\Repositories\Genealogy\SolicitudRepository;
 
 $estados = ['pendiente' => 'Pendiente', 'atendida' => 'Atendida', 'rechazada' => 'Rechazada'];
@@ -26,14 +25,13 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
 <section>
     <h2>Solicitud n.º <?= esc($s['id']) ?> · <?= esc($estados[$s['estado']] ?? $s['estado']) ?><?php if ($s['estado'] === 'pendiente'): $creadoEn = $s['creado_en']; include __DIR__ . '/../_partials/espera.php'; endif; ?></h2>
     <dl class="ficha">
-        <dt>Persona</dt><dd><a href="<?= esc(enlace('persona', $s['persona_id'])) ?>"><?= esc(enlace('persona', $s['persona_id'])) ?></a></dd>
+        <dt>Persona</dt><dd><?= ancla(enlace('persona', $s['persona_id'])) ?></dd>
         <dt>Pide</dt><dd><?= esc(SolicitudRepository::DERECHOS[$s['derecho']] ?? $s['derecho']) ?></dd>
 <?php if (!empty($s['depurado_en'])): ?>
         <dt>Datos personales</dt><dd>Borrados el <?= esc(substr((string)$s['depurado_en'], 0, 10)) ?> (el correo, lo que escribió quien pidió y tu nota).</dd>
 <?php else: ?>
         <dt>Detalle</dt><dd><?= nl2br(esc($s['detalle'])) ?></dd>
-        <dt>Responder a</dt><dd><?= esc(RetiroRepository::enmascarar($s['contacto'])) ?>
-            <details><summary>Mostrar el correo completo</summary><?= esc($s['contacto']) ?></details></dd>
+<?php $contacto = $s['contacto']; include __DIR__ . '/_contacto.php'; ?>
 <?php endif; ?>
 <?php if ($s['estado'] === 'pendiente'): ?>
         <dt>Para contestar</dt><dd><code>php bin/persona.php resumen <?= esc($s['persona_id']) ?></code> (borrador del resumen) ·
@@ -47,8 +45,8 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
         <summary>Crear una entrega con clave (después de comprobar quién pide)</summary>
         <form action="<?= esc(cuenta(4)) ?>" method="post">
             <?= campo_csrf() ?>
-            <input type="hidden" name="accion" value="entrega">
-            <input type="hidden" name="solicitud" value="<?= esc($s['id']) ?>">
+            <?= campo_oculto('accion', 'entrega') ?>
+            <?= campo_oculto('solicitud', $s['id']) ?>
             <p><label>Vigencia en días (1 a 90)<br><input type="number" name="dias" value="<?= esc(EntregaRepository::VIGENCIA_DIAS) ?>" min="1" max="90" required></label></p>
             <p>El enlace y la clave se muestran <strong>una sola vez</strong>.</p>
             <p><button type="submit">Crear la entrega</button></p>
@@ -58,8 +56,8 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
         <summary>Simular una corrección (no cambia nada)</summary>
         <form action="<?= esc(cuenta(4)) ?>" method="post">
             <?= campo_csrf() ?>
-            <input type="hidden" name="accion" value="simular">
-            <input type="hidden" name="solicitud" value="<?= esc($s['id']) ?>">
+            <?= campo_oculto('accion', 'simular') ?>
+            <?= campo_oculto('solicitud', $s['id']) ?>
             <p><label>Campo<br><select name="campo">
 <?php foreach (array_keys(RectificacionRepository::CAMPOS) as $campo): ?>
                 <option value="<?= esc($campo) ?>"><?= esc($campo) ?></option>
@@ -70,16 +68,13 @@ if ($cerradas >= SolicitudRepository::CERRADAS_VISIBLES): ?>
             <p><button type="submit">Simular</button> Hacerla de verdad es <code>bin/persona.php rectificar … --confirmar</code>.</p>
         </form>
     </details>
-    <form action="<?= esc(cuenta(4)) ?>" method="post">
-        <?= campo_csrf() ?>
-        <input type="hidden" name="solicitud" value="<?= esc($s['id']) ?>">
-        <p><label>Nota (para tus registros: qué hiciste, <strong>no</strong> los datos)<br><textarea name="nota" rows="2" cols="60" maxlength="2000"></textarea></label></p>
-        <p>
-<?php foreach ($decisiones as $clave => $etiqueta): ?>
-            <button type="submit" name="decision" value="<?= esc($clave) ?>"><?= esc($etiqueta) ?></button>
-<?php endforeach; ?>
-        </p>
-    </form>
+<?php
+$seccion = 4;
+$campo = 'solicitud';
+$numero = $s['id'];
+$notaHtml = 'Nota (para tus registros: qué hiciste, <strong>no</strong> los datos)';
+include __DIR__ . '/_decision.php';
+?>
 <?php endif; ?>
 </section>
 <?php endforeach; ?>

@@ -11,11 +11,11 @@ $tiposBusqueda = [10 => t('tipo.persona'), 6 => t('tipo.apellido'), 9 => t('tipo
 // participant, a private colección) and the owner sees those pages, so her link would lead nowhere; she decides
 // from the queue at /0/3/.
 $primero = explode('/', trim((string)strtok($_SERVER['REQUEST_URI'] ?? '/', '?'), '/'))[0];
-if (ctype_digit($primero) && (http_response_code() ?: 200) === 200 && !\App\Support\Seguridad\AccessPolicy::esPropietario()
-    && \App\Support\Nucleo\ServiceLocator::getInstance()->getRouter()->typeForLength(strlen($primero)) !== null) {
+$tipoPedido = \App\Support\Nucleo\ServiceLocator::getInstance()->getRouter()->typeForId($primero);
+if ($tipoPedido !== null && (http_response_code() ?: 200) === 200 && !\App\Support\Seguridad\AccessPolicy::esPropietario()) {
     $pedirRetiro = '/r/' . $primero . '/';
     // And a persona's page, to ask for her data (SolicitudController): only for a persona, which is a 10-digit id.
-    if (\App\Support\Nucleo\ServiceLocator::getInstance()->getRouter()->typeForLength(strlen($primero)) === 'persona') {
+    if ($tipoPedido === 'persona') {
         $pedirDatos = '/s/' . $primero . '/';
         // And to ask for her not to be shown (ExclusionSolicitudController). The same link on every persona page: a
         // masked one, a withdrawn one and an excluded one all answer 200, so its presence tells nothing about her.

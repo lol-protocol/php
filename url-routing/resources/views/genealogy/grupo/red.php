@@ -13,7 +13,7 @@ foreach ($personas as $p) {
     <tbody>
 <?php foreach ($personas as $p): ?>
         <tr>
-            <td><a href="<?= esc(enlace('persona', $p['id'])) ?>"><?= esc($p['nombres'] . ' ' . $p['apellidos']) ?></a></td>
+            <td><?= ancla_persona($p) ?></td>
 <?php foreach (['padre_id', 'madre_id'] as $campo): ?>
             <td><?php if ($p[$campo] !== null): ?><a href="<?= esc(enlace('persona', $p[$campo])) ?>"><?= esc(isset($porId[(int)$p[$campo]]) ? $porId[(int)$p[$campo]]['nombres'] : 'otro apellido') ?></a><?php else: ?>—<?php endif; ?></td>
 <?php endforeach; ?>

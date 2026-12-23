@@ -210,3 +210,14 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 🐞 Faltaban en `Repository::ACENTOS` letras del letón (`ģ ķ ļ ņ`), el eslovaco (`ĺ ľ ŕ`), el lituano (`į`) y el maltés (`ċ ġ`): 20 entradas, contando mayúsculas. El costo por fila con acentos pasa de 10 a 11 µs; el de las demás no cambia.
 - 📝 Las vietnamitas siguen fuera, y `docs/DATABASE.md` dice por qué.
 - 🧪 6 búsquedas más en `BusquedaSinAcentosTest`.
+
+## ♻️ Menos código repetido: vistas, formularios públicos y avisos
+- 🧰 `src/ayudas/elementos.php` (`ancla()`, `ancla_persona()`, `ancla_suceso()`, `ancla_lugar()`, `nombre_completo()`, `lista_de_enlaces()`), `secciones.php` (`secciones()` y de dónde salen sus direcciones) y `formularios.php` (`campo_oculto()`, `campo_opciones()`, `error_de_campo()`, `error_descrito_en()`; `campo_csrf()` y `campo_trampa()` se mudan ahí desde `peticion.php`). Todas escapan lo que reciben.
+- 🧭 Las diez barras de secciones (persona, lugar, apellido, orden, cuenta…) usan `secciones()`; las listas de enlaces, `lista_de_enlaces()`.
+- 📄 `_partials/listado.php` y `_partials/error.php` sirven a los dos sitios; `personas-agrupadas.php`, a ascendencia, descendencia y vínculos; `detalle-y-contacto.php`, a los formularios de retiro y de datos; `cuenta/_contacto.php` y `_decision.php`, a las dos colas de la cuenta; `exclusion/_historial.php`, a las dos listas de su panel.
+- 📨 `Concerns\ConFormularioPublico::responderFormulario()`: el recorrido que repetían retiro, solicitud y exclusión (mostrar, CSRF, trampa, 422, recibir). `ConPeticion::paginaSinEnviar()` lo hace para los demás formularios, y `Cuenta\DecisionEnviada` lee la decisión de las dos colas.
+- 📣 `Repositories\Base\AvisoUnico`: anunciar cada fila una sola vez, que tenían igual los pedidos y las solicitudes. `resumen()` (uno por repositorio) da los tipos de cada fila.
+- 🔎 `Sql::contiene()` (= `sinAcentos()` + `LIKE_ESCAPED`, 9 usos), `Router::typeForId()` y un `repo()` en seis controladores.
+- 🗄️ `_partials/error-de-campo.php` queda `@deprecated`: ya nadie lo incluye.
+- ℹ️ Único cambio de contenido posible: un enlace sin nombre en la base muestra su dirección en vez de quedar vacío.
+- 🧪 Se pidieron 167 páginas a `master` y a esta rama (visitante, propietaria, revisor, formularios con errores y la compra): mismo texto, enlaces, estado y cabeceras; en 72 cambian solo los espacios del HTML. Pruebas nuevas: `ElementosDeVistaTest` y `ActionCodeTest::testTheDigitsOfAnIdSayItsType`.
