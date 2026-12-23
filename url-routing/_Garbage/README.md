@@ -12,6 +12,10 @@ estructura de carpetas: para reactivar algo, se devuelve a la misma ruta fuera d
 | `AssetOptimizer` | `src/Support/Operacion/AssetOptimizer.php` y `Assets/` | 262 | Minificar CSS y JS, etiquetas de imagen y versiones de archivo. El sitio sirve un solo `.js` y su CSS va en la página. |
 | `Benchmark` | `src/Support/Operacion/Benchmark.php` y `Medicion/` | 133 | Medir el tiempo de un bloque de código. Nadie lo llamaba. |
 | `RequestValidator` | `src/Support/Seguridad/RequestValidator.php` | 84 | Validar ids, códigos, correos y URL. Los controladores validan por su cuenta (`ConPeticion`, `FormularioPublico`). |
+| `QueryCache` | `src/Support/Datos/QueryCache.php` y `Cache/` | 227 | Caché de consultas con etiquetas. Ya estaba `@deprecated`: solo la llamaba su prueba. |
+| Su prueba | `tests/App/Support/QueryCacheTest.php` | 109 | Solo probaba `QueryCache`. |
+| `APM` | `src/Support/Operacion/APM.php` y `Apm/` | 270 | Monitoreo de transacciones, errores y métricas, con envío a un colector. Ya estaba `@deprecated`: nadie la llamaba. |
+| Su prueba | `tests/App/Support/APMTest.php` | 91 | Solo probaba `APM`. |
 | Su prueba | `tests/App/Support/RequestValidatorTest.php` | 103 | Solo probaba `RequestValidator`. |
 | Ajustes del registro | `src/Support/Nucleo/Registro/Ajustes.php` | 28 | `setBatchSize()`, `setFlushInterval()` y `getLogFile()` de `Logger`: nadie los llamaba. |
 | `setLocale()` y `getContainer()` | `src/Support/Nucleo/ServiceLocator.php` | 9 | Igual. |
@@ -22,7 +26,7 @@ estructura de carpetas: para reactivar algo, se devuelve a la misma ruta fuera d
 
 ## Lo que se quitó del resto
 
-- `.env.example`: `ASSET_MINIFY=false` y `ASSET_LAZY_LOAD=true`, que solo leía `AssetOptimizer`.
+- `.env.example`: `ASSET_MINIFY=false` y `ASSET_LAZY_LOAD=true`, que solo leía `AssetOptimizer`, y el bloque `APM_*`, que solo leía `APM`.
 - `phpstan.neon.dist`: la excepción `property.onlyWritten` de `AssetOptimizer.php`.
 - `src/Support/Nucleo/Carpetas.php`: `publica()` se queda, marcada `@deprecated`, porque solo la llamaba `Assets/Versionado.php`.
 - `src/Support/Seguridad/Sesion/Ciclo.php`: `start()` ya no guarda `_session_started`, que solo leía `isValid()`.

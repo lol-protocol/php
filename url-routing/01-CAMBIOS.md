@@ -277,3 +277,9 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `ErrorPage`: `page()` → `pagina()`, `body()` → `cuerpo()` y `NOT_FOUND` → `NO_ENCONTRADA`; `Flash::set()` → `guardar()` y `UrlHelper::escape()` → `escapar()`.
 - ➖ No se renombran `ServiceLocator::getLocale()` ni la función `get_locale()` (otra clase y otro nombre), ni `UrlHelper::esc()`, que repite el de la función `esc()` de las vistas.
 - 🧪 Mismas pruebas antes y después; PHPStan sin errores. Los llamadores (código, vistas, pruebas y documentos) cambian con el nombre.
+
+## 🗃️ `QueryCache` y APM a `_Garbage/` (ronda 17)
+
+- 📦 A pedido de la persona, lo que estaba `@deprecated` pasa a `_Garbage/` con la misma estructura de carpetas: `QueryCache` (`Datos/QueryCache.php` y `Cache/`, 227 LOC) y `APM` (`Operacion/APM.php` y `Apm/`, 270 LOC), con sus pruebas (109 y 91 LOC). Total 697 LOC en 11 archivos.
+- 🧹 Se quita el bloque `APM_*` de `.env.example` (nada lo lee) y se corrigen `README.md`, `00-CONTEXTO_IA.md` y `02-PENDIENTES.md`.
+- 🔙 Para reactivarlos, se devuelven a la misma ruta fuera de `_Garbage/`.
