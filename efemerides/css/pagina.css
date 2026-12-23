@@ -56,6 +56,7 @@ button { background: var(--acento); border-color: var(--acento); color: var(--ac
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--borde); }
 th { color: var(--texto-suave); font-weight: 600; font-size: .9rem; }
+th a { color: var(--acento); }
 td.num { font-variant-numeric: tabular-nums; }
 .tabla { overflow-x: auto; }
 @media (max-width: 480px) {
