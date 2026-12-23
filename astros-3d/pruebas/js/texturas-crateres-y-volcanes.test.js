@@ -28,6 +28,15 @@ test('valorCrater: el cráter oscurece poco (nada de agujeros negros) y el rebor
   assert.ok(rebordeMaximo <= 0.04, `reborde ${rebordeMaximo}`);
 });
 
+/** Cuántos píxeles ocupa una marca en el centro de la textura con el radio más pequeño posible. */
+function pixelesDeLaMasPequena(estampar, cantidad) {
+  const mapa = new Float32Array(512 * 256);
+  const sorteos = [0.5, 0.5, 0];   // x, y, radio
+  let k = 0;
+  estampar(mapa, 512, 256, cantidad, () => sorteos[k++ % 3]);
+  return mapa.filter(v => v !== 0).length;
+}
+
 test('estamparCrateres dibuja la mitad de los cráteres que pide el catálogo (pocos, no cientos de hoyitos)', () => {
   let llamadas = 0;
   const rng = () => { llamadas++; return 0.5; };
@@ -37,13 +46,8 @@ test('estamparCrateres dibuja la mitad de los cráteres que pide el catálogo (p
 });
 
 test('ningún cráter es un hoyito de uno o dos píxeles: el más pequeño ocupa varios', () => {
-  const mapa = new Float32Array(512 * 256);
-  const valores = [0.5, 0.5, 0];   // centro de la textura y el radio más pequeño posible
-  let k = 0;
-  T.estamparCrateres(mapa, 512, 256, 2, () => valores[k++ % 3]);
+  const tocados = pixelesDeLaMasPequena(T.estamparCrateres, 2);
   // El radio mínimo es 512/170 = 3 px; el cráter (con su reborde, 1,3 radios) ocupa unos 48 píxeles.
-  let tocados = 0;
-  for (const v of mapa) if (v !== 0) tocados++;
   assert.ok(tocados >= 30, `el cráter más pequeño ocupa solo ${tocados} píxeles`);
 });
 
@@ -84,13 +88,8 @@ test('estamparVolcanes dibuja menos de la mitad de las manchas que pide el catá
 });
 
 test('ninguna mancha volcánica es un punto de unos pocos píxeles', () => {
-  const mapa = new Float32Array(512 * 256);
-  const valores = [0.5, 0.5, 0];   // centro de la textura y el radio más pequeño posible
-  let k = 0;
-  T.estamparVolcanes(mapa, 512, 256, 3, () => valores[k++ % 3]);   // 3 pedidas = 1 dibujada
+  const tocados = pixelesDeLaMasPequena(T.estamparVolcanes, 3);   // 3 pedidas = 1 dibujada
   // Radio mínimo: 512/90 = 5,7 px, así que ocupa unos 100 píxeles (antes, el radio mínimo era 2: unos 12).
-  let tocados = 0;
-  for (const v of mapa) if (v > 0) tocados++;
   assert.ok(tocados >= 80, `la mancha más pequeña ocupa solo ${tocados} píxeles`);
 });
 

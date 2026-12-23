@@ -118,12 +118,12 @@ class API:
                                     [("Allow", permitido + (", HEAD" if permitido == "GET" else ""))])
             estado, cuerpo, tipo = accion(entorno)
         except ErrorPeticion as e:
-            estado, cuerpo, tipo = e.estado, _json({"error": e.mensaje}), "application/json"
+            estado, cuerpo, tipo = _respuesta_json({"error": e.mensaje}, e.estado)
             cabeceras_cors = cabeceras_cors + e.cabeceras
         except Exception:  # noqa: BLE001 -- nunca se devuelve la traza ni el texto recibido
             entorno["wsgi.errors"].write("etiquetador-pos: error interno al responder\n")
             traceback.print_exc(file=entorno["wsgi.errors"])
-            estado, cuerpo, tipo = HTTPStatus.INTERNAL_SERVER_ERROR, _json({"error": "error interno"}), "application/json"
+            estado, cuerpo, tipo = _respuesta_json({"error": "error interno"}, HTTPStatus.INTERNAL_SERVER_ERROR)
         return self._responder(responder, estado, cuerpo, tipo, cabeceras_cors)
 
     def _responder(self, responder, estado, cuerpo, tipo, extra, largo=None):
@@ -149,7 +149,7 @@ class API:
     # --- rutas ---
 
     def inicio(self, entorno):
-        return HTTPStatus.OK, _json({
+        return _respuesta_json({
             "nombre": "etiquetador-pos de Contrastocolor",
             "version_api": VERSION_API,
             "rutas": {
@@ -158,16 +158,16 @@ class API:
                 "POST /etiquetar": "etiqueta un texto: {\"texto\": \"…\", \"idioma\": \"spa\"}",
             },
             "documentacion": "etiquetador-pos/api.md en el repositorio",
-        }), "application/json"
+        })
 
     def salud(self, entorno):
-        return HTTPStatus.OK, _json({"estado": "ok"}), "application/json"
+        return _respuesta_json({"estado": "ok"})
 
     def idiomas(self, entorno):
-        return HTTPStatus.OK, _json({
+        return _respuesta_json({
             "predeterminado": self.predeterminado,
             "idiomas": [self.descripcion_idioma(c) for c in self.config.idiomas],
-        }), "application/json"
+        })
 
     @property
     def predeterminado(self):
@@ -182,7 +182,7 @@ class API:
         if peticion["formato"] == "conllu":
             return HTTPStatus.OK, a_conllu(oraciones, texto).encode("utf-8"), "text/plain"
         palabras = sum(len(t.palabras) for o in oraciones for t in o)
-        return HTTPStatus.OK, _json({
+        return _respuesta_json({
             "idioma": idioma,
             "modelo": {
                 "corpus": et.metadatos.get("corpus"),
@@ -192,7 +192,7 @@ class API:
             "lexico_colores": bool(et.lexico),
             "palabras": palabras,
             "oraciones": a_json(oraciones),
-        }), "application/json"
+        })
 
     # --- lectura de la petición ---
 
@@ -205,6 +205,11 @@ class API:
 
 def _json(datos):
     return json.dumps(datos, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
+def _respuesta_json(datos, estado=HTTPStatus.OK):
+    """(estado, cuerpo, tipo) de una respuesta JSON, como las que devuelven las rutas."""
+    return estado, _json(datos), "application/json"
 
 
 

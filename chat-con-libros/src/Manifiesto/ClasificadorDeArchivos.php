@@ -66,12 +66,8 @@ final class ClasificadorDeArchivos
                     . '|\(\s*(?:private|public|protected)\s+(?:readonly\s+)?[?\w\\\\]+\s+\$/',
                 '7.4' => '/\bfn\s*\(|\?\?=/',
             ];
-            foreach ($reglas as $version => $patron) {
-                if (preg_match($patron, $texto) === 1) {
-                    return version_compare((string) $version, self::PISO_PHP, '>') ? (string) $version : self::PISO_PHP;
-                }
-            }
-            return self::PISO_PHP;
+            $version = self::primeraQueCumple($reglas, $texto) ?? self::PISO_PHP;
+            return version_compare($version, self::PISO_PHP, '>') ? $version : self::PISO_PHP;
         }
         if ($ext === 'java') {
             $reglas = [
@@ -85,17 +81,23 @@ final class ClasificadorDeArchivos
                 '9' => '/\b(?:List|Map|Set)\.(?:of|ofEntries|copyOf)\(|\.takeWhile\(|\.dropWhile\(|\.readAllBytes\(\)|\.transferTo\(/',
                 '8' => '/->|::|\bOptional\b|\bStream\b|java\.time\./',
             ];
-            foreach ($reglas as $version => $patron) {
-                if (preg_match($patron, $texto) === 1) {
-                    return (string) $version;
-                }
-            }
-            return '7';
+            return self::primeraQueCumple($reglas, $texto) ?? '7';
         }
         if ($ext === 'js') {
             return preg_match('/\?\.|\?\?|\bimport\s|\bexport\s/', $texto) === 1 ? 'ES2020' : 'ES2015';
         }
         return '-';
+    }
+
+    /** @param array<int|string,string> $reglas versión → patrón, de la más nueva a la más vieja */
+    private static function primeraQueCumple(array $reglas, string $texto): ?string
+    {
+        foreach ($reglas as $version => $patron) {
+            if (preg_match($patron, $texto) === 1) {
+                return (string) $version;
+            }
+        }
+        return null;
     }
 
     /** Cuántas líneas son solo comentario, según el lenguaje. */

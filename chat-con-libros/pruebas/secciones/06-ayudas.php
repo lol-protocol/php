@@ -77,3 +77,10 @@ $tmpG = carpeta_temporal('gutenberg') . '/libro.txt';
 file_put_contents($tmpG, $gutEn);
 $salidaCli = shell_exec('php ' . escapeshellarg("$raiz/bin/preparar-gutenberg.php") . ' ' . escapeshellarg($tmpG) . ' - 2>&1') ?? '';
 comprobar('bin/preparar-gutenberg.php escribe el libro por la salida estándar con «-»', str_starts_with($salidaCli, "Title: A Small Story\nAuthor: Jane Doe\nLanguage: en\n") && str_contains($salidaCli, "# CHAPTER I. The Start\n"), mb_substr($salidaCli, 0, 200));
+comprobar('Lineas::opciones parte por «|», y un valor vacío no da ninguna', Lineas::opciones('a|b||c') === ['a', 'b', '', 'c'] && Lineas::opciones('') === []);
+comprobar('Normalizador::palabrasTalCual: en minúsculas, con acentos y sin quitar ninguna', Normalizador::palabrasTalCual('El Niño, y 3 ÁRBOLES.') === ['el', 'niño', 'y', 'árboles']);
+$codigosDeSalida = [];
+foreach (['vectores.php --mal', 'manifiesto.php --mal', 'medir.php no-existe.txt preguntas.tsv', 'generar-preguntas.php no-existe.txt'] as $orden) {
+    exec(escapeshellarg(PHP_BINARY) . " $raiz/bin/$orden 2>&1", $salidaDeOrden, $codigosDeSalida[$orden]);
+}
+comprobar('los scripts salen con 2 si un argumento está mal y con 1 si el libro no se puede leer', array_values($codigosDeSalida) === [2, 2, 1, 1], json_encode($codigosDeSalida) ?: '');

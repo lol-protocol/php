@@ -76,4 +76,11 @@ final class Normalizador
     {
         return ($idioma ?? Idioma::predeterminado())->raiz($palabra);
     }
+
+    /** @return list<string> las palabras de un texto (solo letras) en minúsculas, con sus acentos y sin quitar ninguna */
+    public static function palabrasTalCual(string $texto): array
+    {
+        preg_match_all('/\p{L}+/u', mb_strtolower($texto), $m);
+        return $m[0];
+    }
 }

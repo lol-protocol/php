@@ -47,19 +47,21 @@ final class ElectorDeOracion
         if ($oraciones === []) {
             return trim($pasaje);
         }
-        $mejor = 0;
-        $mejorPuntaje = -1.0;
-        foreach ($oraciones as $i => $o) {
-            $p = $this->coincidencias($o, $terminos) * (self::esPregunta($o) ? $this->castigoPregunta : 1.0);
-            if ($p > $mejorPuntaje) {
-                [$mejor, $mejorPuntaje] = [$i, $p];
-            }
-        }
+        $mejor = self::mejor(array_map(
+            fn (string $o): float => $this->coincidencias($o, $terminos) * (self::esPregunta($o) ? $this->castigoPregunta : 1.0),
+            $oraciones,
+        ));
         $texto = $this->recortar($oraciones[$mejor], $terminos);
         if ((mb_strlen($texto) < intdiv(self::ORACION_CORTA, $this->escala()) || self::esPregunta($oraciones[$mejor])) && isset($oraciones[$mejor + 1])) {
             $texto .= ($this->idioma->escritura === 'cjk' ? '' : ' ') . $this->recortar($oraciones[$mejor + 1], $terminos);
         }
         return $texto;
+    }
+
+    /** @param non-empty-list<float> $puntajes; da el lugar del más alto (a igual puntaje, el primero) */
+    private static function mejor(array $puntajes): int
+    {
+        return (int) array_search(max($puntajes), $puntajes, true);
     }
 
     private static function esPregunta(string $oracion): bool
@@ -92,14 +94,7 @@ final class ElectorDeOracion
         if (count($clausulas) < 2) {
             return $oracion;
         }
-        $mejor = 0;
-        $mejorPuntaje = -1.0;
-        foreach ($clausulas as $i => $c) {
-            $p = $this->coincidencias($c, $terminos);
-            if ($p > $mejorPuntaje) {
-                [$mejor, $mejorPuntaje] = [$i, $p];
-            }
-        }
+        $mejor = self::mejor(array_map(fn (string $c): float => $this->coincidencias($c, $terminos), $clausulas));
         $partes = $mejor === 0 ? [$clausulas[0]] : [$clausulas[0], '(…)', $clausulas[$mejor]];
         $texto = rtrim(implode(' ', $partes), ';:,；：， ');
         return $mejor < count($clausulas) - 1 ? "$texto (…)" : $texto;

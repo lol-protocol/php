@@ -24,12 +24,6 @@ final class TikTok extends Analizador
     protected function extraer(array $d, ?string $url): array
     {
         // «Ana Ejemplo (@ana.ejemplo) Official | TikTok»
-        [$nombre, $usuario] = self::nombreYUsuario($d['meta']['og:title'] ?? ($d['titulo'] ?? null), '[\w.]{1,24}');
-
-        return [
-            'usuario' => $usuario ?? self::usuarioConArroba($url),
-            'nombre' => $nombre,
-            'descripcion' => $d['meta']['og:description'] ?? null,
-        ];
+        return self::perfilDeTitulo(self::titulo($d), self::descripcion($d), self::usuarioConArroba($url), '[\w.]{1,24}');
     }
 }

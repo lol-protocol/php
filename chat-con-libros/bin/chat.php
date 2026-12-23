@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/cargar.php';
 
+use ChatLibros\Chat\Conversador;
 use ChatLibros\Chat\Dialogo;
 use ChatLibros\Consola\Consola;
 use ChatLibros\Estilo\Parafraseador;
@@ -81,13 +82,9 @@ if ($usarIa && ($motivo = GeneradorClaude::motivoNoDisponible()) !== null) {
     Consola::fallar("No se puede usar --ia. $motivo");
 }
 
-try {
-    // Un .txt, un .epub o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
-    // los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
-    $conversador = Biblioteca::conversadorDeRuta(Rutas::raiz(), $ruta);
-} catch (\RuntimeException $e) {
-    Consola::fallar($e->getMessage());
-}
+// Un .txt, un .epub o una carpeta con libros (se consulta como una colección), con los sinónimos del idioma y
+// los suyos («<libro>.sinonimos.tsv» o «sinonimos.tsv» en la carpeta) y su modernización, si la tiene.
+$conversador = Consola::intentar(static fn (): Conversador => Biblioteca::conversadorDeRuta(Rutas::raiz(), $ruta));
 $libro = $conversador->libro();
 if ($libro->pasajes === []) {
     Consola::fallar("No hay texto que leer en: $ruta");

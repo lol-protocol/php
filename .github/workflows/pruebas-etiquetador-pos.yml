@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   # Pruebas sin red: tokenizador, perceptrón, el modelo guardado, el léxico de colores y las
-  # salidas (JSON, CoNLL-U y la línea de comandos). Unos 2 s. En la versión más vieja y la más
+  # salidas (JSON, CoNLL-U y la línea de comandos). Unos 10 s. En la versión más vieja y la más
   # nueva de Python que se admiten.
   pruebas:
     name: "etiquetador-pos / Python ${{ matrix.python-version }}"

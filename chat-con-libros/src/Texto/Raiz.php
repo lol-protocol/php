@@ -26,12 +26,12 @@ final class Raiz
     public static function desdePerfil(array $datos, int $raizMinima, bool $dobleConsonante): self
     {
         $plural = [];
-        foreach (Idioma::lista($datos['plural'] ?? '') as $par) {
+        foreach (Lineas::opciones($datos['plural'] ?? '') as $par) {
             [$sufijo, $desde] = explode(':', $par, 2);
             $plural[] = [$sufijo, (int) $desde];
         }
         $sufijos = [];
-        foreach (Idioma::lista($datos['sufijos'] ?? '') as $s) {
+        foreach (Lineas::opciones($datos['sufijos'] ?? '') as $s) {
             $corte = strpos($s, '>');
             $sufijos[] = $corte === false ? [$s, ''] : [substr($s, 0, $corte), substr($s, $corte + 1)];
         }

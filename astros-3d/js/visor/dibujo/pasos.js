@@ -32,6 +32,18 @@
     gl.drawElements(gl.TRIANGLES, malla.cuenta, gl.UNSIGNED_INT, 0);
   }
 
+  // Lo que se dibuja encima del cuerpo se mezcla con lo que ya hay y, salvo que se diga, no escribe profundidad.
+  function empezarMezcla(gl, origen, destino) {
+    gl.enable(gl.BLEND);
+    gl.blendFunc(origen, destino);
+    gl.depthMask(false);
+  }
+
+  function terminarMezcla(gl) {
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+  }
+
   function pasoCuerpo(c) {
     const { gl, gpu, recursos, a, prep, M } = c;
     const ubic = gpu.ubic;
@@ -59,17 +71,14 @@
     const { gl, gpu, recursos, prep, inclinacion, sentido, giro } = c;
     const ubic = gpu.ubic;
     const prog = recursos.progNubes;
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.depthMask(false);
+    empezarMezcla(gl, gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(prog);
     const Mn = mult(mult(rotX(inclinacion), rotY(giro * sentido * prep.derivaNubes)), escalar(RADIO_NUBES));
     ponerMatrices(c, prog, Mn);
     gl.uniform3fv(ubic(prog, 'uLuz'), LUZ);
     ponerTextura(c, prog, 'uTex', 0, prep.texNubes);
     dibujarMalla(gl, recursos.esfera);
-    gl.depthMask(true);
-    gl.disable(gl.BLEND);
+    terminarMezcla(gl);
   }
 
   // Anillos (sin cara trasera: se ven por las dos caras)
@@ -78,8 +87,8 @@
     const ubic = gpu.ubic;
     const prog = recursos.progAnillo;
     gl.disable(gl.CULL_FACE);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    empezarMezcla(gl, gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(true);   // los anillos sí escriben profundidad
     gl.useProgram(prog);
     gl.uniform1f(ubic(prog, 'uBrillo'), prep.brilloAnillo);
     gl.uniform3fv(ubic(prog, 'uLuz'), LUZ);
@@ -88,7 +97,7 @@
     ponerMatrices(c, prog, rotX(inclinacion));
     dibujarMalla(gl, prep.geoAnillo);
     gl.enable(gl.CULL_FACE);
-    gl.disable(gl.BLEND);
+    terminarMezcla(gl);
   }
 
   // Halo o corona: aditivo, sin escribir profundidad
@@ -96,9 +105,7 @@
     const { gl, gpu, recursos, prep, P, V, R } = c;
     const ubic = gpu.ubic;
     const prog = recursos.progHalo;
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
-    gl.depthMask(false);
+    empezarMezcla(gl, gl.ONE, gl.ONE);
     gl.useProgram(prog);
     const Mh = escalar(prep.radioHalo);
     gl.uniformMatrix4fv(ubic(prog, 'uMVP'), false, mult(P, mult(V, Mh)));
@@ -107,8 +114,7 @@
     gl.uniform1f(ubic(prog, 'uPot'), prep.potHalo);
     gl.uniform1f(ubic(prog, 'uIntensidad'), prep.intensidadHalo);
     dibujarMalla(gl, recursos.esfera);
-    gl.depthMask(true);
-    gl.disable(gl.BLEND);
+    terminarMezcla(gl);
   }
 
   raiz.AstrosVisor.pasos = { pasoCuerpo: pasoCuerpo, pasoNubes: pasoNubes, pasoAnillos: pasoAnillos, pasoHalo: pasoHalo };

@@ -55,6 +55,12 @@ function lineas_de(string $ruta): array
     return Lineas::delArchivo($ruta);
 }
 
+/** El archivo del cuento de muestra en un idioma. */
+function cuento_de(string $codigo): string
+{
+    return $codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt";
+}
+
 /** @var list<string> las carpetas temporales de estas pruebas, que se borran solas al terminar */
 $carpetasTemporales = [];
 

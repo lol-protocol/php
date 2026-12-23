@@ -85,7 +85,7 @@ python3 descargar_corpus.py --destino /tmp/ancora
 python3 entrenar.py --corpus /tmp/ancora                  # reescribe modelo/spa.json.gz (un minuto y medio)
 python3 evaluar.py --corpus /tmp/ancora --escribir        # reescribe evaluacion.md (unos 5 s)
 python3 evaluar_literario.py --escribir                   # reescribe evaluacion-literario.md (sin corpus, unos 2 s)
-python3 -m unittest -v pruebas                            # sin red, unos 2 s
+python3 -m unittest -v pruebas                            # sin red, unos 10 s
 ```
 
 `entrenar.py --comprobar` y `evaluar.py --comprobar` no escriben: fallan si el modelo o el informe guardados no son los que salen. El entrenamiento es determinista (barajado con semilla fija, pesos enteros, gzip sin fecha), así que el mismo corpus y el mismo código dan el mismo archivo byte a byte. La CI ([`pruebas-etiquetador-pos.yml`](../.github/workflows/pruebas-etiquetador-pos.yml)) corre las pruebas en Python 3.10 y 3.14, y en otro job baja el corpus y corre las dos comprobaciones (`entrenar.py --corpus … --comprobar` y `evaluar.py --corpus … --comprobar --minimo 97.5`), que fallan si el modelo o el informe no están al día o si la precisión baja de 97,5 %. Las pruebas sin red comprueban también que `evaluacion-literario.md` esté al día y que no baje de 95 % en literario ni de 93 % en segunda persona. Corre cuando cambia esta carpeta o `Listado-colores/exportes/lexico-ud.tsv`, y esos mismos cambios disparan también el workflow de `citas-pos/` (ver arriba).
@@ -107,6 +107,7 @@ Si cambias el código del modelo o del tokenizador, vuelve a entrenar y a evalua
 | `etiquetador/lexico.py` | Carga el léxico de colores de `Listado-colores/exportes/lexico-ud.tsv` (solo español) como restricción: para «rosa» el modelo elige entre ADJ y NOUN. Solo por forma exacta, así que «Rosa» con mayúscula puede seguir siendo un nombre. |
 | `etiquetador/etiquetador.py` | Junta tokenizador, modelo y léxico; salidas JSON y CoNLL-U. |
 | `etiquetador/conllu.py` | Lee archivos CoNLL-U. |
+| `etiquetador/markdown.py` | Lo que comparten los dos informes de evaluación: porcentajes, miles y tablas Markdown (también la de confusiones y la de fuentes). |
 | `modelo/spa.json.gz` | El modelo de español (los demás, `modelo/<código>.json.gz`), con lo que el tokenizador aprendió del corpus. Generado por `entrenar.py`. |
 | `evaluacion.md` | La precisión medida en español (la de cada idioma, `evaluacion-<código>.md`). Generado por `evaluar.py`. |
 | `oro/`, `evaluar_literario.py`, `evaluacion-literario.md` | Oraciones de texto literario y de segunda persona anotadas a mano, el script que mide contra ellas y su informe. |

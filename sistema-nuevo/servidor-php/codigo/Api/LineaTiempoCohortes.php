@@ -17,36 +17,21 @@ final class LineaTiempoCohortes
      * Le agrega a cada acción de una página su "guía": comparación contra el universo elegido.
      *
      * @param list<array<string,mixed>> $acciones las de la página, ya saneadas (esquema canónico)
+     * @param bool $comparar false: no se llama al servicio de estadísticas y ninguna acción lleva cohorte ni deltas
      * @return array{timeline: list<array<string,mixed>>, stats_service_available: bool} timeline: las mismas acciones, con cohort,
      *         duration_delta_pct, amount_delta_pct e ip_mismatch; stats_service_available: false si el servicio no respondió para algún tipo
      */
     public static function armar(array $acciones, string $userCountry, Universo $universo, bool $comparar = true): array
     {
-        if (!$comparar) {
-            // Comparación apagada (interruptor gen.backoffice:comparacion): sin llamar al servicio de estadísticas, sin cohorte
-            // y con los deltas en null, que la interfaz ya muestra como «sin comparación».
-            $timeline = [];
-            foreach ($acciones as $action) {
-                $timeline[] = $action + [
-                    'cohort' => null,
-                    'duration_delta_pct' => null,
-                    'amount_delta_pct' => null,
-                    'ip_mismatch' => AlmacenAlertas::esIpFueraDelPais($action['ip_country'], $userCountry),
-                ];
-            }
-            return ['timeline' => $timeline, 'stats_service_available' => true];
-        }
-
-        $client = new ClienteEstadisticas();
-
-        // Un solo lote en paralelo por los tipos distintos de la página, en vez de
-        // una llamada secuencial por tipo (ver ClienteEstadisticas::statsVarios()).
+        // Un solo lote en paralelo por los tipos distintos de la página, en vez de una llamada secuencial por tipo (ver
+        // ClienteEstadisticas::statsVarios()). Con la comparación apagada (interruptor gen.backoffice:comparacion) no se
+        // llama al servicio: sin cohorte, los deltas quedan en null, que la interfaz ya muestra como «sin comparación».
         $tipos = array_values(array_unique(array_column($acciones, 'type')));
-        $statsCache = $client->statsVarios($tipos, $universo);
+        $statsCache = $comparar ? (new ClienteEstadisticas())->statsVarios($tipos, $universo) : [];
 
         $timeline = [];
         foreach ($acciones as $action) {
-            $cohort = $statsCache[$action['type']];
+            $cohort = $statsCache[$action['type']] ?? null;
 
             // amount_local/currency/comment/endpoint/http_status/file_size_kb/path/ip*
             // ya vienen en $action (esquema canónico saneado); se pasan tal cual.
