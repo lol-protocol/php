@@ -72,23 +72,32 @@ export function capaSaludo(E) {
   return cuerpo;
 }
 
-/** Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía. */
-export function capaBrazosAlFrente(E) {
+/** Antebrazos (desde donde acaban las mangas) y manos de los brazos cuyo gesto está en `tipos`, para ponerlos encima de la ropa. */
+function brazosEncima(E, tipos) {
   const { M, prendas, capa, sp } = E;
-  let cuerpo = '';
-  // 3c. Brazos al frente (mano en el pecho, manos juntas, brazos cruzados): van encima de la ropa, que si no los taparía.
-  const alFrente = [1, -1].filter((s) => ['pecho', 'juntas', 'cruzado'].includes(M.brazos[s].tipo));
-  if (alFrente.length) {
-    const finMangas = prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga));
-    const piezas = [];
-    for (const s of alFrente) {
-      const desde = finMangas.length ? Math.max(M.y.codo, ...finMangas) : M.brazos[s].u[0];
-      if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
-      for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
-    }
-    cuerpo += `<g data-brazos-frente="true">${capa(piezas, 'piel')}</g>`;
+  const lados = [1, -1].filter((s) => tipos.includes(M.brazos[s].tipo));
+  if (!lados.length) return '';
+  const finMangas = prendas.filter((p) => p.params?.manga && p.params.manga !== 'sin').map((p) => finManga(M, p.params.manga));
+  const piezas = [];
+  for (const s of lados) {
+    const desde = finMangas.length ? Math.max(M.y.codo, ...finMangas) : M.brazos[s].u[0];
+    if (desde < M.brazos[s].u[M.brazos[s].u.length - 1] - 2) piezas.push({ d: trazoAntebrazo(M, s, desde), ...sp });
+    for (const d of trazoMano(M, s)) piezas.push({ d, ...sp });
   }
-  return cuerpo;
+  return capa(piezas, 'piel');
+}
+
+/** Brazos al frente (mano en el pecho, manos juntas, brazos cruzados, palma extendida): van encima de la ropa, que si no los taparía. */
+export function capaBrazosAlFrente(E) {
+  // 3c. De espalda, la mano de visera queda detrás de la cabeza, así que se dibuja aquí, antes que ella.
+  const brazos = brazosEncima(E, ['pecho', 'juntas', 'cruzado', 'extendido', ...(E.espalda ? ['visera'] : [])]);
+  return brazos && `<g data-brazos-frente="true">${brazos}</g>`;
+}
+
+/** Mano en el mentón o de visera: encima de la cabeza, la barba y el tocado. */
+export function capaManoEnCabeza(E) {
+  const brazos = E.espalda ? '' : brazosEncima(E, ['menton', 'visera']);
+  return brazos && `<g data-mano-cabeza="true">${brazos}</g>`;
 }
 
 /** Cabeza: orejas, cabeza, rasgos, barba, peinado y tocado. */

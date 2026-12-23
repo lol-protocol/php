@@ -262,7 +262,15 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
   base lo rechazaba. Ahora el formulario vuelve con el mensaje, el desplegable no lo ofrece y no cuenta para el aviso de «hay
   más clientes de los que se muestran».
 
+## Una boleta no puede nacer pagada (23-dic-2026)
+- 🐛 Se admitía una boleta de `0,01` o menos (en dinares, desde `0,001`), que por la regla del centavo quedaba «pagada» sin
+  ningún pago. Ahora tiene que ser mayor que `0,01`, en el servidor y en el `min` del formulario. Decisión de la persona.
+
 ## Montos grandes y boleta negativa (23-dic-2026)
 - 🐛 Un monto de 15 cifras se escribía en la base con 14: `123456789012.345` se guardaba como `123456789012.35` sin avisar, y
   el máximo (`999999999999.999`) daba 500. `Dinero::paraLaBase()` manda los montos como texto con sus tres decimales.
 - 🐛 Un `boleta_id` negativo en el alta de un pago daba 500 (clave foránea). Ahora responde «La boleta elegida no es válida».
+
+## Variables de entorno documentadas (23-dic-2026)
+- 📝 La tabla del README no traía `RESPALDOS_CARPETA`, y `.env.ejemplo` omitía `DB_PERSISTENT`, `APP_TIMEZONE`, `TASAS_URL`
+  y `TASAS_FUENTE`. Una prueba compara ahora los dos con `ArchivoDeEntorno::VARIABLES`.

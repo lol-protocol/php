@@ -83,12 +83,7 @@ foreach (array_slice($argv, 1) as $arg) {
 if (count($archivos) !== 2 || !PhoneticFolderRegistry::isSupported($idioma)) {
     Cli::usoIncorrecto($uso);
 }
-foreach ($archivos as $archivo) {
-    if (Lote::esUrl($archivo)) {
-        fwrite(STDERR, "$archivo: esto no descarga archivos; guárdalo y pásame el archivo.\n");
-        exit(2);
-    }
-}
+Cli::sinUrls($archivos);
 try {
     $opciones = new OpcionesCruce($umbral, $anios, $palabras);
 } catch (InvalidArgumentException $e) {

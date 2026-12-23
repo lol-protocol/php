@@ -10,7 +10,6 @@ declare(strict_types=1);
 require __DIR__ . '/../src/cargar.php';
 
 use ParsingFbInMas\Cli;
-use ParsingFbInMas\Lote;
 use ParsingFbInMas\Purga;
 
 $entrada = null;
@@ -28,9 +27,10 @@ foreach (array_slice($argv, 1) as $arg) {
         $entrada = $arg;
     }
 }
-if ($entrada === null || $exclusiones === null || Lote::esUrl($entrada)) {
+if ($entrada === null || $exclusiones === null) {
     Cli::usoIncorrecto($uso);
 }
+Cli::sinUrls([$entrada]);
 $origen = Cli::abrirLectura($entrada);
 
 $temporal = $enSitio ? $entrada . '.purga-' . getmypid() . '.tmp' : null;

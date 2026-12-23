@@ -3,9 +3,8 @@
 import { suavizar, espejo, poligono } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
 import { oscurecer, aclarar } from '../../nucleo/color.js';
-import { parte, linea, sombraDe } from './formas.js';
+import { franja, linea, parte, sombraDe } from './formas.js';
 import { flecos } from './adornos.js';
-
 
 function cuelloGorguera({ k, H, cx, w, yn }, partes, det) {
   const pts = [];
@@ -38,7 +37,7 @@ function cuelloBufanda({ k, H, cx, w, yn }, partes, det) {
 // collar ancho egipcio
 function cuelloPectoral({ k, H, y, w, arc }, partes, det) {
   for (let i = 0; i < 4; i++) {
-    const yy = y.hombro - H * 0.005 + i * H * 0.0, aw = w.cuello * (1.5 + i * 0.55), pr = H * (0.045 + i * 0.026);
+    const yy = y.hombro - H * 0.005, aw = w.cuello * (1.5 + i * 0.55), pr = H * (0.045 + i * 0.026);
     det.push(linea(arc(yy, aw, pr), [k.principal, k.secundario, k.detalle, k.ribete ?? k.principal][i], H * 0.0125, 1, { cap: 'butt',
       dash: i % 2 ? '1 4' : undefined, contorno: oscurecer(k.principal, 0.5) }));
   }
@@ -101,7 +100,7 @@ function cuelloBabero({ k, H, y, cx, w }, partes, det) {
 
 function cuelloCorbata({ p, k, H, y, cx }, partes, det) {
   const yk = y.hombro + H * 0.035;
-  partes.push(parte(poligono([[cx - 5, yk - 3], [cx + 5, yk - 3], [cx + 3.5, yk + 5], [cx - 3.5, yk + 5]]), k.principal, k, { volumen: false }));
+  partes.push(parte(franja(cx, 5, yk - 3, 3.5, yk + 5), k.principal, k, { volumen: false }));
   partes.push(parte(poligono([[cx - 3.5, yk + 4], [cx + 3.5, yk + 4], [cx + 7, yk + H * 0.12], [cx, yk + H * 0.135], [cx - 7, yk + H * 0.12]]),
     k.principal, k, { volumen: false }));
   if (p.rayas !== false) det.push(linea(`M${cx - 4} ${yk + H * 0.06}L${cx + 4} ${yk + H * 0.05}M${cx - 5} ${yk + H * 0.085}L${cx + 5} ${yk + H * 0.075}`, k.secundario, 1.6, 0.9));
@@ -112,10 +111,7 @@ function cuelloGargantilla({ k, H, w, yn, arc }, partes, det) {
 }
 
 function cuelloLazo({ k, H, cx, yn }, partes, det) {
-  det.push({ d: suavizar([[cx, yn + H * 0.04], [cx - 18, yn + H * 0.02], [cx - 17, yn + H * 0.06]]), fill: k.principal, stroke: oscurecer(k.principal,
-    0.4), sw: 1 });
-  det.push({ d: suavizar([[cx, yn + H * 0.04], [cx + 18, yn + H * 0.02], [cx + 17, yn + H * 0.06]]), fill: k.principal, stroke: oscurecer(k.principal,
-    0.4), sw: 1 });
+  for (const s of [-1, 1]) det.push({ d: suavizar([[cx, yn + H * 0.04], [cx + s * 18, yn + H * 0.02], [cx + s * 17, yn + H * 0.06]]), fill: k.principal, stroke: oscurecer(k.principal, 0.4), sw: 1 });
   det.push({ d: suavizar([[cx - 3, yn + H * 0.032], [cx + 3, yn + H * 0.032], [cx + 3, yn + H * 0.05], [cx - 3, yn + H * 0.05]]), fill: k.secundario });
 }
 
@@ -126,20 +122,20 @@ function cuelloPorDefecto({ p, k, H, y, cx, w, arc }, partes, det) {
 }
 
 const ADORNOS_CUELLO = {
-  'gorguera': cuelloGorguera,
-  'alto': cuelloAlto,
-  'bufanda': cuelloBufanda,
-  'pectoral': cuelloPectoral,
-  'trapelacucha': cuelloTrapelacucha,
+  gorguera: cuelloGorguera,
+  alto: cuelloAlto,
+  bufanda: cuelloBufanda,
+  pectoral: cuelloPectoral,
+  trapelacucha: cuelloTrapelacucha,
   'cuentas-largas': cuelloCuentasLargas,
-  'piel': cuelloPiel,
-  'esclavina': cuelloEsclavina,
-  'chalina': cuelloChalina,
-  'triangulo': cuelloTriangulo,
-  'babero': cuelloBabero,
-  'corbata': cuelloCorbata,
-  'gargantilla': cuelloGargantilla,
-  'lazo': cuelloLazo,
+  piel: cuelloPiel,
+  esclavina: cuelloEsclavina,
+  chalina: cuelloChalina,
+  triangulo: cuelloTriangulo,
+  babero: cuelloBabero,
+  corbata: cuelloCorbata,
+  gargantilla: cuelloGargantilla,
+  lazo: cuelloLazo,
 };
 
 /** Plantilla `cuello`: arma las partes y detalles del adorno que elige `p.tipo` (por defecto, un collar). */

@@ -19,6 +19,7 @@
    * resultado lleva melodiaPedidaInvalida: true.
    */
   function analizar(midi, nombre, opciones) {
+    if (!midi || !Array.isArray(midi.notas)) throw new TypeError('analizar necesita un MIDI ya leído con MidiArchivo.leer');
     const pedida = opciones && opciones.melodia ? String(opciones.melodia) : null;
     if (pedida) {
       const a = analizarCon(midi, nombre, pedida);

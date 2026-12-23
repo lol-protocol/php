@@ -7,31 +7,25 @@
   'use strict';
 
   const enNode = typeof module !== 'undefined' && module.exports;
-  const { TEMPO_POR_OMISION, aBytes, texto, textoMeta, buscarTexto, u16, u32 } = enNode ? require('./midi-bytes.js') : raiz.MidiBytes;
+  const { TEMPO_POR_OMISION, leerAscii, textoMeta, buscarTexto, u16, u32 } = enNode ? require('./midi-bytes.js') : raiz.MidiBytes;
   const { leerPista, crearReloj } = enNode ? require('./midi-pista.js') : raiz.MidiPista;
+  const { leerArchivo } = enNode ? require('./comun.js') : raiz.Comun;
 
   /** Lee un MIDI. Lanza un Error con un mensaje claro si el archivo no es un MIDI o está dañado. */
   function leer(datos) {
-    const b = aBytes(datos);
-    try {
-      return leerBytes(b);
-    } catch (e) {
-      // un archivo dañado puede hacer que el lector se salga de sus límites: se dice como lo que es
-      if (e instanceof RangeError || e instanceof TypeError) throw new Error('El archivo MIDI está dañado o incompleto', { cause: e });
-      throw e;
-    }
+    return leerArchivo(datos, leerBytes, 'El archivo MIDI está dañado o incompleto');
   }
 
   /** La cabecera MThd: formato, número de pistas, división de tiempo y dónde empiezan las pistas. */
   function leerCabecera(b) {
     let pos = 0;
     // Algunos .mid vienen envueltos en RIFF (RMID): se busca el trozo MThd.
-    if (texto(b, 0, 4) === 'RIFF') {
+    if (leerAscii(b, 0, 4) === 'RIFF') {
       const i = buscarTexto(b, 'MThd');
       if (i < 0) throw new Error('Archivo RIFF sin datos MIDI');
       pos = i;
     }
-    if (texto(b, pos, 4) !== 'MThd') throw new Error('No es un archivo MIDI (falta la cabecera MThd)');
+    if (leerAscii(b, pos, 4) !== 'MThd') throw new Error('No es un archivo MIDI (falta la cabecera MThd)');
     const largoCab = u32(b, pos + 4);
     const formato = u16(b, pos + 8);
     const nPistas = u16(b, pos + 10);
@@ -47,7 +41,7 @@
     let pos = inicio;
     const pistasCrudas = [];
     while (pos + 8 <= b.length && pistasCrudas.length < nPistas) {
-      const id = texto(b, pos, 4);
+      const id = leerAscii(b, pos, 4);
       const largo = u32(b, pos + 4);
       const ini = pos + 8;
       const fin = Math.min(b.length, ini + largo);

@@ -46,7 +46,7 @@ Pensados para Plataforma POS: el etiquetado gramatical se hace sobre textos de m
 ## Dónde vive cada dato
 
 - La categoría, su familia y el motivo de cada marcalibro están en `catalog/manifest.json` (`categoria`, `categoria_slug`, `familia`, `motivo`). La lista de categorías y los nombres de los motivos están en `categorias` y `motivos`.
-- Los motivos se definen en `generator/motivos.py` (movimientos), `generator/motivos_texto.py` (tipos de texto) y `generator/motivos_ampliacion.py` (Modernismo anglosajón y los seis tipos agregados en octubre de 2026). Los identificadores son `mb-{categoría}-{NN}`, por ejemplo `mb-leyes-07`.
+- Los motivos se definen en `generator/motivos/`, un archivo por categoría (`generator/motivos/poesia.py`), junto con el nombre que ven las personas. El Modernismo anglosajón y los seis tipos de cuentos a discursos se agregaron en octubre de 2026. Los identificadores son `mb-{categoría}-{NN}`, por ejemplo `mb-leyes-07`.
 - El Modernismo hispanoamericano conserva el slug `modernismo`, así los enlaces de antes siguen funcionando.
 
 ## Reglas de uso de los autores

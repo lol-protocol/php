@@ -7,11 +7,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
+const { cargar: cargarModulos } = require('./ayudas/modulos.js');
+const Saneado = require('../js/sesiones-saneado.js');
 
-const ORDEN = ['app-estado', 'app-biblioteca', 'app-sonido', 'app-ajustes', 'app-pantalla', 'app-interfaz', 'app'];
+const ORDEN = ['comun', 'app-estado', 'app-biblioteca', 'app-sonido', 'app-ajustes', 'app-pantalla', 'app-interfaz', 'app'];
 
 const ESPERADO = {
   'app-estado': ['$', 'AJUSTES_POR_OMISION', 'cargarAjustes', 'estado', 'guardarAjustes'],
@@ -24,18 +23,13 @@ const ESPERADO = {
 
 function cargar() {
   const ventana = { Almacen: { BD: {} }, document: { addEventListener() {} } };
-  ventana.window = ventana;
-  const contexto = vm.createContext(ventana);
   const vistos = new Set();
   const nuevos = {};
-  for (const nombre of ORDEN) {
-    const archivo = path.join(__dirname, '..', 'js', nombre + '.js');
-    // sin filename a propósito: así la cobertura no cuenta estos archivos de navegador
-    vm.runInContext(fs.readFileSync(archivo, 'utf8'), contexto);
+  cargarModulos(ventana, ORDEN, (nombre) => {
     const actuales = Object.keys(ventana.AppMusica || {});
     nuevos[nombre] = actuales.filter((k) => !vistos.has(k)).sort();
     actuales.forEach((k) => vistos.add(k));
-  }
+  });
   return { ventana, nuevos };
 }
 
@@ -44,6 +38,23 @@ test('cada módulo de app deja en AppMusica lo que le toca', () => {
   for (const [nombre, claves] of Object.entries(ESPERADO)) {
     assert.deepEqual(nuevos[nombre], claves.slice().sort(), nombre);
   }
+});
+
+test('cargarAjustes devuelve cada valor guardado a los mismos rangos que usan las sesiones', () => {
+  const guardado = { volumen: 7, fidelidad: -1, tempo: 0.1, reverb: 9, contra: 0.25, estilo: 'no-existe', modoVisual: 'raro', bits: '32' };
+  const ventana = {
+    document: { addEventListener() {} },
+    Almacen: { cargarAjustes: (a) => Object.assign(a, guardado) },
+    Generador: { ESTILOS: { pop: {} } },
+    Visualizador: { MODOS: ['milkdrop', 'espectro'] },
+    SesionesSaneado: Saneado,
+  };
+  cargarModulos(ventana, ['app-estado']);
+  ventana.AppMusica.cargarAjustes();
+  const a = ventana.AppMusica.estado.ajustes;
+  assert.deepEqual([a.volumen, a.fidelidad, a.tempo, a.reverb, a.contra], [1, 0, 0.6, 1.2, 0.25]);
+  assert.deepEqual([a.estilo, a.modoVisual, a.bits], ['auto', 'milkdrop', '16']);
+  for (const k of Object.keys(Saneado.RANGOS)) assert.equal(typeof ventana.AppMusica.AJUSTES_POR_OMISION[k], 'number', k);
 });
 
 test('app.js expone MusicaInfinita para las pruebas del navegador', () => {

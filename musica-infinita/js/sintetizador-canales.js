@@ -6,6 +6,7 @@
 (function (raiz) {
   'use strict';
 
+  const { CANAL_BATERIA } = raiz.Comun;
   const { CANALES, CANAL_GENERICO } = raiz.SintetizadorConfig;
 
   const metodos = {
@@ -33,7 +34,7 @@
       for (let c = 0; c < 16; c++) {
         const conf = activo ? CANAL_GENERICO : CANALES[c] || CANAL_GENERICO;
         const k = this.canales[c];
-        k.entrada.gain.value = activo ? (c === 9 ? 0.6 : 0.5) : conf.vol;
+        k.entrada.gain.value = activo ? (c === CANAL_BATERIA ? 0.6 : 0.5) : conf.vol;
         k.pan.pan.value = activo ? 0 : conf.pan;
         k.rev.gain.value = conf.rev;
         k.eco.gain.value = activo ? 0 : conf.eco;
@@ -65,7 +66,7 @@
       if (ev.tipo === 'info') return;
       const canal = this.canales[ev.canal & 15];
       if (this.sf) this.tocarSf(ev, t, canal);
-      else if (ev.canal === 9) this.tocarBateria(ev, t, canal);
+      else if (ev.canal === CANAL_BATERIA) this.tocarBateria(ev, t, canal);
       else this.tocarInterno(ev, t, canal);
       if (this.alTocar) this.alTocar(ev, t);
       this.limpiar(t);

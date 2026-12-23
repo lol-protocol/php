@@ -13,6 +13,22 @@ use App\Support\Nucleo\Tiempo;
  */
 trait Listados
 {
+    /**
+     * What every notice says of a solicitud, typed: which one, about whom, what it asks for and since when.
+     *
+     * @param array<string, mixed> $fila
+     * @return array{id: int, persona_id: int, derecho: string, creado_en: string}
+     */
+    private static function resumen(array $fila): array
+    {
+        return [
+            'id' => (int)$fila['id'],
+            'persona_id' => (int)$fila['persona_id'],
+            'derecho' => (string)$fila['derecho'],
+            'creado_en' => (string)$fila['creado_en'],
+        ];
+    }
+
     /** How many solicitudes about this persona are waiting for the owner: one with many is not asked about again. */
     public function pendientesDe(int $personaId): int
     {
@@ -32,11 +48,7 @@ trait Listados
     {
         $ahora ??= time();
 
-        return array_map(static fn(array $f): array => [
-            'id' => (int)$f['id'],
-            'persona_id' => (int)$f['persona_id'],
-            'derecho' => (string)$f['derecho'],
-            'creado_en' => (string)$f['creado_en'],
+        return array_map(static fn(array $f): array => self::resumen($f) + [
             'horas' => Tiempo::horasDesde((string)$f['creado_en'], $ahora),
         ], $this->db->fetchAll("SELECT id, persona_id, derecho, creado_en FROM solicitudes_persona WHERE estado = 'pendiente' ORDER BY creado_en, id"));
     }

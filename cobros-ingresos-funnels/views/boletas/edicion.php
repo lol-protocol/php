@@ -20,7 +20,7 @@ use App\Dominio\Validacion;
         <input type="text" name="concepto" id="concepto" required maxlength="<?= Validacion::MAX_CONCEPTO ?>" value="<?= e($boleta['concepto']) ?>">
 
         <label for="monto">Monto (<?= e($boleta['moneda_codigo']) ?>)</label>
-        <?= campo_monto($boleta['monto'], $boleta['moneda_codigo']) ?>
+        <?= campo_monto($boleta['monto'], $boleta['moneda_codigo'], \App\Dominio\Dinero::UN_CENTAVO) ?>
 
         <label for="fecha_emision">Fecha de emisión</label>
         <input type="date" name="fecha_emision" id="fecha_emision" required value="<?= e($boleta['fecha_emision']) ?>">

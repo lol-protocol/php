@@ -7,7 +7,7 @@
     <tbody>
 <?php foreach ($personas as $p): ?>
         <tr>
-            <td><a href="<?= esc(enlace('persona', $p['id'])) ?>"><?= esc($p['nombres'] . ' ' . $p['apellidos']) ?></a></td>
+            <td><?= ancla_persona($p) ?></td>
             <td><?= esc(fecha($p['nacimiento'])) ?></td>
             <td><?= esc($p['lugar_nombre']) ?></td>
         </tr>

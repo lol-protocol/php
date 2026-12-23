@@ -9,34 +9,19 @@
 //
 // Necesita el paquete playwright y Chromium (variable CHROMIUM si hace falta).
 
-const path = require('node:path');
 const assert = require('node:assert/strict');
 const E = require('../js/ejemplos.js');
 const minima = require('./ayudas/sf2-minimo.js');
 const R = require('./ayudas/mutaciones.js');
+const N = require('./ayudas/navegador.js');
 
-let playwright;
-try {
-  playwright = require('playwright');
-} catch (e) {
-  console.error('Falta el paquete playwright: npm i --no-save playwright');
-  process.exit(2);
-}
-
-const URL = 'file://' + path.resolve(__dirname, '..', 'index.html');
+const { paso, URL_APP } = N;
 
 async function principal() {
-  const opciones = { args: ['--autoplay-policy=no-user-gesture-required'] };
-  if (process.env.CHROMIUM) opciones.executablePath = process.env.CHROMIUM;
-  const navegador = await playwright.chromium.launch(opciones);
+  const navegador = await N.abrir(true);
   const contexto = await navegador.newContext({ viewport: { width: 1100, height: 700 } });
   const pagina = await contexto.newPage();
-  const errores = [];
-  pagina.on('pageerror', function (e) { errores.push(e.message); });
-  pagina.on('console', function (m) {
-    if (m.type() === 'error') errores.push(m.text());
-  });
-  const paso = function (t) { console.log('· ' + t); };
+  const errores = N.juntarErrores(pagina, function (m) { return m.type() === 'error' ? m.text() : null; });
   const aviso = function () { return pagina.evaluate(function () { const a = document.getElementById('aviso'); return a.hidden ? '' : a.textContent; }); };
   const suena = async function (etiqueta) {
     const t0 = await pagina.evaluate(function () { return window.MusicaInfinita.estado.ctx.currentTime; });
@@ -48,7 +33,7 @@ async function principal() {
   };
 
   // ---- 1. Lo guardado en el navegador está dañado
-  await pagina.goto(URL);
+  await pagina.goto(URL_APP);
   await pagina.waitForTimeout(500);
   // IndexedDB: registros que no son lo que la aplicación guardó
   await pagina.evaluate(async function () {
@@ -155,7 +140,4 @@ async function principal() {
   console.log('Todo bien.');
 }
 
-principal().catch(function (e) {
-  console.error(e);
-  process.exit(1);
-});
+N.correr(principal);

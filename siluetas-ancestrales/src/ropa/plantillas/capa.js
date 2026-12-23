@@ -1,10 +1,10 @@
 // Plantilla `capa`: capas y mantos que caen desde los hombros. Lee `largo`, `ancho`, `bajo`, `cierre` y los ribetes
 // (`ribete`, `ribeteBajo`).
-import { suavizar, espejo, poligono } from '../../nucleo/trazos.js';
+import { suavizar, espejo } from '../../nucleo/trazos.js';
 import { lerp } from '../../nucleo/numeros.js';
 import { oscurecer } from '../../nucleo/color.js';
 import { yLargo, anchoEn } from './medidas.js';
-import { relleno, parte, linea, pliegues } from './formas.js';
+import { franja, linea, parte, pliegues, relleno } from './formas.js';
 import { puntosBajo } from './torso.js';
 
 export function capa(M, p, k, ctx) {
@@ -20,12 +20,12 @@ export function capa(M, p, k, ctx) {
     [w.hombro + H * 0.035 + 0.03 * ancho, lerp(y.axila, yH, 0.35)],
     [w.hombro + H * 0.04 + 0.05 * ancho, lerp(y.axila, yH, 0.7)],
     [w.hombro + H * 0.04 + 0.07 * ancho, yH],
-    ...puntosBajo(p.bajo ?? 'curvo', 0, yH, H).slice(1).map((q, i, a) => (i === a.length - 1 ? [0, yH + H * 0.012, true] : q)),
+    ...puntosBajo(p.bajo ?? 'curvo', 0, yH, H).slice(1, -1),
+    [0, yH + H * 0.012, true],
   ];
-  half[half.length - 1] = [0, yH + H * 0.012, true];
   const atras = [parte(suavizar(espejo(half, cx)), F, k, { volumen: true })];
   const detalles = [];
-  const prof = half.slice(1, -1).map(([x, yy]) => [x, yy]);
+  const prof = half.slice(1, -1);
   const partes = [];
   // Piezas delanteras: solapas sobre los hombros y cierre.
   if (p.cierre !== 'abierta') {
@@ -43,7 +43,7 @@ export function capa(M, p, k, ctx) {
   const det2 = pliegues(M, prof, y.axila + H * 0.04, yH, 4, k.principal, 0.012);
   if (p.ribeteBajo) {
     const bh = H * 0.025, xa = anchoEn(prof, yH - bh), xb = anchoEn(prof, yH);
-    det2.push({ d: poligono([[cx - xa, yH - bh], [cx + xa, yH - bh], [cx + xb, yH], [cx - xb, yH]]), fill: k.ribete });
+    det2.push({ d: franja(cx, xa, yH - bh, xb, yH), fill: k.ribete });
   }
   return { atras: [...atras, ...det2.map((x) => ({ ...x, atras: true }))], partes, detalles };
 }

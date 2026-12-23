@@ -35,6 +35,21 @@ final class Cli
         exit(2);
     }
 
+    /**
+     * Los programas no descargan nada: si una de las rutas es una URL, lo dice y termina con código 2 (error de uso).
+     *
+     * @param list<string> $rutas
+     */
+    public static function sinUrls(array $rutas): void
+    {
+        foreach ($rutas as $ruta) {
+            if (Lote::esUrl($ruta)) {
+                fwrite(STDERR, "$ruta: esto no descarga nada; guarda el archivo y pásame la ruta.\n");
+                exit(2);
+            }
+        }
+    }
+
     /** Un archivo de entrada que no existe o no se pudo abrir: lo dice y termina con código 1. */
     public static function noSePudoLeer(string $ruta): never
     {
