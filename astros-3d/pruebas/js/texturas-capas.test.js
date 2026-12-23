@@ -88,9 +88,10 @@ test('con capa de nubes propia, el color base de la Tierra ya no lleva nubes pin
   const tierra = ASTROS.find(a => a.id === 'tierra');
   const sinCapa = JSON.parse(JSON.stringify(tierra));
   delete sinCapa.textura.capa_nubes;
+  // Solo entre los casquetes (|latitud| < 0,8 de 0 a 1): el hielo de los polos también es blanco.
   const blancos = buf => {
     let n = 0;
-    for (let i = 0; i < buf.length; i += 4) if (buf[i] > 215 && buf[i + 1] > 215 && buf[i + 2] > 215) n++;
+    for (let i = 13 * 256 * 4; i < 115 * 256 * 4; i += 4) if (buf[i] > 215 && buf[i + 1] > 215 && buf[i + 2] > 215) n++;
     return n;
   };
   const conCapa = blancos(T.generarTextura(tierra, 256, 128));
