@@ -32,7 +32,7 @@ setup() {
     antes=$(cd "$SITIO" && find . -type f | sort)
     bash "$VPS_DIR/05_B-deploy-paginas-astros.sh" ejemplo.com > /dev/null
     [ "$antes" = "$(cd "$SITIO" && find . -type f | sort)" ]
-    ! echo "$antes" | grep -vE '^\./(astros-3d|efemerides)/(index\.html|css/.+\.css|js/.+\.js|datos/generado/(astros\.js|modelo\.js|caracteristicas\.md))$'
+    ! echo "$antes" | grep -vE '^\./(astros-3d|efemerides)/(index\.html|css/.+\.css|js/.+\.js|datos/generado/[a-z-]+\.(js|md))$'
 }
 
 @test "05_B sin el sitio creado, o sin las carpetas del repo, falla sin copiar nada" {

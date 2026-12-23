@@ -33,8 +33,8 @@ preparar() {   # preparar <proyecto> <ruta>...
     mkdir -p "$STAGING/$proyecto"
     (cd "$REPO_DIR/$proyecto" && cp -r --parents "$@" "$STAGING/$proyecto/")
 }
-preparar astros-3d index.html css js datos/generado/astros.js datos/generado/caracteristicas.md
-preparar efemerides index.html css js datos/generado/modelo.js
+preparar astros-3d index.html css js datos/generado   # todo lo generado lo usa la pagina
+preparar efemerides index.html css js datos/generado/modelo.js   # vectores.json es de las pruebas
 
 for proyecto in astros-3d efemerides; do
     sudo mkdir -p "$SITE_PATH/$proyecto"
