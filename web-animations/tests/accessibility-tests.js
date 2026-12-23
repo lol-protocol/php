@@ -1,13 +1,13 @@
 // Test Suite para Validación de Accesibilidad
-class AccessibilityTestSuite {
+class AccessibilityTestSuite extends SuiteBase {
   constructor() {
-    this.results = {
-      passed: 0,
-      failed: 0,
-      warnings: 0,
-      tests: []
-    };
-    this.animations = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'aa', 'ab', 'ac', 'ad', 'ae', 'af', 'ag', 'ah', 'ai', 'aj'];
+    super({
+      titulo: '🎯 RESULTADOS DE TESTS DE ACCESIBILIDAD',
+      tasa: 'Accesibilidad',
+      tituloHtml: 'Accessibility Test Results',
+      encabezado: '🎯 Resultados de Tests de Accesibilidad',
+      subtitulo: 'Accesibilidad de Animaciones Web'
+    });
   }
 
   // Test 1: Verificar prefers-reduced-motion
@@ -193,36 +193,6 @@ class AccessibilityTestSuite {
     return '@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }';
   }
 
-  passed(category, test) {
-    this.results.passed++;
-    this.results.tests.push({
-      status: 'PASS',
-      category,
-      test,
-      message: '✅'
-    });
-  }
-
-  failed(category, test, reason = '') {
-    this.results.failed++;
-    this.results.tests.push({
-      status: 'FAIL',
-      category,
-      test,
-      message: `❌ ${reason}`
-    });
-  }
-
-  warning(category, test, reason = '') {
-    this.results.warnings++;
-    this.results.tests.push({
-      status: 'WARN',
-      category,
-      test,
-      message: `⚠️ ${reason}`
-    });
-  }
-
   // Ejecutar todos los tests
   async runAll() {
     console.log('🎯 Iniciando Test Suite de Accesibilidad...\n');
@@ -238,102 +208,6 @@ class AccessibilityTestSuite {
 
     this.printResults();
     return this.results;
-  }
-
-  // Imprimir resultados
-  printResults() {
-    console.log('\n' + '='.repeat(70));
-    console.log('🎯 RESULTADOS DE TESTS DE ACCESIBILIDAD');
-    console.log('='.repeat(70));
-
-    console.log(`\n✅ Pasaron: ${this.results.passed}`);
-    console.log(`❌ Fallaron: ${this.results.failed}`);
-    console.log(`⚠️ Advertencias: ${this.results.warnings}`);
-    console.log(`📈 Total: ${this.results.tests.length} tests\n`);
-
-    console.log('DETALLES:');
-    console.log('-'.repeat(70));
-
-    this.results.tests.forEach(test => {
-      const status = test.status === 'PASS' ? '✅' : test.status === 'FAIL' ? '❌' : '⚠️';
-      console.log(`${status} ${test.test}`);
-      if (test.message && test.message !== '✅') {
-        console.log(`   ${test.message}`);
-      }
-    });
-
-    console.log('\n' + '='.repeat(70));
-
-    const successRate = ((this.results.passed / this.results.tests.length) * 100).toFixed(1);
-    console.log(`🎯 Accesibilidad: ${successRate}%\n`);
-  }
-
-  exportJSON() {
-    return JSON.stringify(this.results, null, 2);
-  }
-
-  exportHTML() {
-    const statusMap = { PASS: '✅', FAIL: '❌', WARN: '⚠️' };
-
-    let html = `
-    <!DOCTYPE html>
-    <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <title>Accessibility Test Results</title>
-        <style>
-            * { margin: 0; padding: 0; box-sizing: border-box; }
-            body { font-family: 'Segoe UI'; background: #f5f5f5; padding: 30px; }
-            .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 8px; padding: 30px; }
-            h1 { color: #333; margin-bottom: 10px; }
-            .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 30px 0; }
-            .stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; text-align: center; border-radius: 8px; }
-            .stat-value { font-size: 2em; font-weight: bold; }
-            .test-item { padding: 15px; margin-bottom: 10px; border-left: 4px solid #ddd; border-radius: 4px; }
-            .test-item.pass { background: #f0f9ff; border-left-color: #4CAF50; }
-            .test-item.fail { background: #fff0f0; border-left-color: #f44336; }
-            .test-item.warn { background: #fff9f0; border-left-color: #ff9800; }
-        </style>
-    </head>
-    <body>
-        <div class="container">
-            <h1>🎯 Resultados de Tests de Accesibilidad</h1>
-            <p>Generado: ${new Date().toLocaleString('es-ES')}</p>
-
-            <div class="stats">
-                <div class="stat-card" style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);">
-                    <div class="stat-value">${this.results.passed}</div>
-                    <div>Pasaron</div>
-                </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, #f44336 0%, #da190b 100%);">
-                    <div class="stat-value">${this.results.failed}</div>
-                    <div>Fallaron</div>
-                </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);">
-                    <div class="stat-value">${this.results.warnings}</div>
-                    <div>Advertencias</div>
-                </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, #2196F3 0%, #0b7dda 100%);">
-                    <div class="stat-value">${((this.results.passed / this.results.tests.length) * 100).toFixed(0)}%</div>
-                    <div>Éxito</div>
-                </div>
-            </div>
-
-            <h2>Detalles</h2>
-            ${this.results.tests.map(test => {
-                const statusClass = test.status === 'PASS' ? 'pass' : test.status === 'FAIL' ? 'fail' : 'warn';
-                return `
-                <div class="test-item ${statusClass}">
-                    <strong>${statusMap[test.status]} ${test.test}</strong>
-                    ${test.message !== '✅' ? `<div style="margin-top: 5px; color: #666;">${test.message}</div>` : ''}
-                </div>
-                `;
-            }).join('')}
-        </div>
-    </body>
-    </html>
-    `;
-    return html;
   }
 }
 
