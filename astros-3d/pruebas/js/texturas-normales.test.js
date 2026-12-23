@@ -12,6 +12,18 @@ function decodificar(buf, i) {
   return [buf[i * 4], buf[i * 4 + 1], buf[i * 4 + 2]].map(c => (c / 255) * 2 - 1);
 }
 
+/** Las normales de una loma redonda centrada en la fila 16; `distanciaX(x)` dice a cuántas columnas de su centro está x. */
+function normalesDeLoma(ancho, alto, distanciaX) {
+  const loma = new Float32Array(ancho * alto);
+  for (let y = 0; y < alto; y++) {
+    for (let x = 0; x < ancho; x++) {
+      const dx = distanciaX(x), dy = y - 16;
+      loma[y * ancho + x] = 0.5 + 0.3 * Math.exp(-(dx * dx + dy * dy) / 40);
+    }
+  }
+  return T.normalesDeAltura(loma, ancho, alto, 0.2);
+}
+
 test('normalesDeAltura: un terreno plano da la normal recta (0, 0, 1) en todas partes', () => {
   const ancho = 32, alto = 16;
   const plano = new Float32Array(ancho * alto).fill(0.5);
@@ -25,14 +37,7 @@ test('normalesDeAltura: un terreno plano da la normal recta (0, 0, 1) en todas p
 
 test('normalesDeAltura: en una loma, la normal apunta hacia fuera de ella (este a la derecha, norte arriba)', () => {
   const ancho = 64, alto = 32;
-  const loma = new Float32Array(ancho * alto);
-  for (let y = 0; y < alto; y++) {
-    for (let x = 0; x < ancho; x++) {
-      const dx = x - 32, dy = y - 16;
-      loma[y * ancho + x] = 0.5 + 0.3 * Math.exp(-(dx * dx + dy * dy) / 40);
-    }
-  }
-  const n = T.normalesDeAltura(loma, ancho, alto, 0.2);
+  const n = normalesDeLoma(ancho, alto, x => x - 32);
   const [ex] = decodificar(n, 16 * ancho + 38);   // al este del centro (x mayor)
   const [ox] = decodificar(n, 16 * ancho + 26);   // al oeste
   const [, nn] = decodificar(n, 22 * ancho + 32); // al norte (fila mayor: el norte está en las filas altas)
@@ -56,15 +61,8 @@ test('normalesDeAltura: las normales tienen longitud 1 (salvo el redondeo a 8 bi
 
 test('normalesDeAltura: sin costura en el meridiano; una loma sobre el borde de la textura da normales opuestas a cada lado', () => {
   const ancho = 64, alto = 32;
-  const loma = new Float32Array(ancho * alto);
-  for (let y = 0; y < alto; y++) {
-    for (let x = 0; x < ancho; x++) {
-      const dx = Math.min(x, ancho - x);   // la loma está centrada en x = 0, que es el mismo punto que x = 64
-      const dy = y - 16;
-      loma[y * ancho + x] = 0.5 + 0.3 * Math.exp(-(dx * dx + dy * dy) / 40);
-    }
-  }
-  const n = T.normalesDeAltura(loma, ancho, alto, 0.2);
+  // La loma está centrada en x = 0, que es el mismo punto que x = 64.
+  const n = normalesDeLoma(ancho, alto, x => Math.min(x, ancho - x));
   const [derecha] = decodificar(n, 16 * ancho + 4);
   const [izquierda] = decodificar(n, 16 * ancho + (ancho - 4));
   assert.ok(derecha > 0.02 && izquierda < -0.02, `a un lado ${derecha}, al otro ${izquierda}`);

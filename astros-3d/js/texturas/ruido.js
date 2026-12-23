@@ -13,6 +13,12 @@
     return t * t * (3 - 2 * t);
   }
 
+  // Paso suave de 0 a 1 cuando x va de `desde` a `desde + ancho`; fuera de ahí se queda en 0 o en 1. Hay que limitarlo
+  // siempre: suavizar() más allá de 1 baja y se vuelve negativo, y así los polos de la Tierra salían negros.
+  function transicion(x, desde, ancho) {
+    return suavizar(clamp((x - desde) / ancho, 0, 1));
+  }
+
   // Generador pseudoaleatorio con semilla (mulberry32): mismo número, mismo dibujo.
   function crearRng(semilla) {
     let s = semilla >>> 0;
@@ -109,19 +115,21 @@
     ];
   }
 
+  // Entre dos colores: t = 0 da el primero y t = 1, el segundo.
+  function mezclar(color, otro, t) {
+    return [
+      color[0] + (otro[0] - color[0]) * t,
+      color[1] + (otro[1] - color[1]) * t,
+      color[2] + (otro[2] - color[2]) * t
+    ];
+  }
+
   // Interpola una paleta (lista de colores RGB) con t en [0, 1].
   function rampa(paleta, t) {
     const n = paleta.length - 1;
     const p = clamp(t, 0, 0.999999) * n;
     const i = Math.floor(p);
-    const f = p - i;
-    const a = paleta[i];
-    const b = paleta[Math.min(i + 1, n)];
-    return [
-      a[0] + (b[0] - a[0]) * f,
-      a[1] + (b[1] - a[1]) * f,
-      a[2] + (b[2] - a[2]) * f
-    ];
+    return mezclar(paleta[i], paleta[Math.min(i + 1, n)], p - i);
   }
 
   // Color de un cuerpo negro a la temperatura dada en kelvin (aproximación de Tanner Helland).
@@ -145,14 +153,6 @@
     return [clamp(Math.round(r), 0, 255), clamp(Math.round(g), 0, 255), clamp(Math.round(b), 0, 255)];
   }
 
-  function mezclar(color, otro, t) {
-    return [
-      color[0] + (otro[0] - color[0]) * t,
-      color[1] + (otro[1] - color[1]) * t,
-      color[2] + (otro[2] - color[2]) * t
-    ];
-  }
-
   // Recorre los píxeles de una textura equirectangular y llama a alPixel(u, v, i): u y v (0 a 1) son el centro del píxel
   // e i, su número de orden.
   function recorrerPixeles(ancho, alto, alPixel) {
@@ -165,6 +165,7 @@
   const API = {
     clamp: clamp,
     suavizar: suavizar,
+    transicion: transicion,
     crearRng: crearRng,
     semillaDe: semillaDe,
     ruido3: ruido3,
