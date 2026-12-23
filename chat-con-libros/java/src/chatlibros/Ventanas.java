@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 final class Ventanas {
     /** Corta después de «. ? ! …» (y del cierre de comillas o paréntesis) si sigue una mayúscula o un signo de apertura; y en chino y japonés, después de «。！？». */
     private static final Pattern ORACIONES = Pattern.compile(
-            "(?<=[.?!…])[»\")\\]]?\\s+(?=[\\p{Lu}¿¡«\"(—–-])|(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\\S)",
+            "(?<=[.?!…])\\s+(?=[\\p{Lu}¿¡«\"“‘„(—–-])|(?<=[.?!…][»\"”’)\\]])\\s+(?=[\\p{Lu}¿¡«\"“‘„(—–-])|(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\\S)",
             Pattern.UNICODE_CHARACTER_CLASS);
 
     private Ventanas() {

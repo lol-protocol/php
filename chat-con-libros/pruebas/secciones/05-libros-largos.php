@@ -21,6 +21,8 @@ echo "Ventanas (libros largos)\n";
 $o = Ventanas::oraciones('Llegó. «¿Quién es?», dijo él. — Yo —respondió. Y se fue... luego volvió.');
 comprobar('oraciones corta en punto, signos y raya', $o === ['Llegó.', '«¿Quién es?», dijo él.', '— Yo —respondió.', 'Y se fue... luego volvió.'], json_encode($o, JSON_UNESCAPED_UNICODE) ?: '');
 comprobar('oraciones no corta antes de una minúscula ni dentro de un nombre con título', Ventanas::oraciones('Fue a la venta, y don Pedro lo siguió. era tarde. Nadie dijo nada.') === ['Fue a la venta, y don Pedro lo siguió. era tarde.', 'Nadie dijo nada.']);
+comprobar('la comilla o el paréntesis de cierre se queda con su oración', Ventanas::oraciones('Dijo: «Ya voy.» Luego salió. (Era tarde.) Nadie lo vio.') === ['Dijo: «Ya voy.»', 'Luego salió.', '(Era tarde.)', 'Nadie lo vio.']);
+comprobar('oraciones corta también con comillas tipográficas', Ventanas::oraciones('“Come here.” “I will not.” She left. ‘Why?’ He sat.') === ['“Come here.”', '“I will not.”', 'She left.', '‘Why?’', 'He sat.']);
 $parrafos = [
     ['capitulo' => 'A', 'texto' => 'Y dijo:'],
     ['capitulo' => 'A', 'texto' => 'Esto es lo que dijo, y es largo.'],
