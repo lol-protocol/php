@@ -116,13 +116,13 @@ pruebas/datos/real/en-1342.tsv	🗂️	dato	en-1342.tsv	Preguntas y claves para 
 pruebas/datos/real/es-47584.tsv	🗂️	dato	es-47584.tsv	Preguntas y claves para Noli me tángere (José Rizal), en español.	TSV	-	9	8	1	431	A	100	-	-	-	-	-	-	no	-	63	🏆
 pruebas/datos/real/fr-14155.tsv	🗂️	dato	fr-14155.tsv	Preguntas y claves para Madame Bovary (Flaubert), en francés.	TSV	-	11	10	1	519	A	100	-	-	-	-	-	-	no	-	57	🏆
 pruebas/datos/real/it-52484.tsv	🗂️	dato	it-52484.tsv	Preguntas y claves para Le avventure di Pinocchio (Collodi), en italiano.	TSV	-	10	9	1	554	A	100	-	-	-	-	-	-	no	-	75	🏆
-pruebas/datos/real/mas/	📁	carpeta	mas	(sin descripción)	TSV	-	97	97	0	5562	-	-	-	-	-	-	-	-	-	-	112	
-pruebas/datos/real/mas/de-34811.tsv	🗂️	dato	de-34811.tsv	(sin descripción)	TSV	-	15	15	0	752	A	100	-	-	-	-	-	-	no	-	89	🏆
-pruebas/datos/real/mas/en-1342.tsv	🗂️	dato	en-1342.tsv	(sin descripción)	TSV	-	20	20	0	1384	A	100	-	-	-	-	-	-	no	-	112	🏆
-pruebas/datos/real/mas/es-47584.tsv	🗂️	dato	es-47584.tsv	(sin descripción)	TSV	-	15	15	0	845	A	100	-	-	-	-	-	-	no	-	79	🏆
-pruebas/datos/real/mas/fr-14155.tsv	🗂️	dato	fr-14155.tsv	(sin descripción)	TSV	-	17	17	0	938	A	100	-	-	-	-	-	-	no	-	79	🏆
-pruebas/datos/real/mas/it-52484.tsv	🗂️	dato	it-52484.tsv	(sin descripción)	TSV	-	15	15	0	886	A	100	-	-	-	-	-	-	no	-	93	🏆
-pruebas/datos/real/mas/pt-55752.tsv	🗂️	dato	pt-55752.tsv	(sin descripción)	TSV	-	15	15	0	757	A	100	-	-	-	-	-	-	no	-	82	🏆
+pruebas/datos/real/mas/	📁	carpeta	mas	Más preguntas escritas a mano sobre los mismos libros, para medir la elección del pasaje.	TSV	-	97	97	0	5562	-	-	-	-	-	-	-	-	-	-	112	
+pruebas/datos/real/mas/de-34811.tsv	🗂️	dato	de-34811.tsv	Más preguntas y claves para Buddenbrooks (Thomas Mann), en alemán.	TSV	-	15	15	0	752	A	100	-	-	-	-	-	-	no	-	89	🏆
+pruebas/datos/real/mas/en-1342.tsv	🗂️	dato	en-1342.tsv	Más preguntas y claves para Pride and Prejudice (Jane Austen), en inglés.	TSV	-	20	20	0	1384	A	100	-	-	-	-	-	-	no	-	112	🏆
+pruebas/datos/real/mas/es-47584.tsv	🗂️	dato	es-47584.tsv	Más preguntas y claves para Noli me tángere (José Rizal), en español.	TSV	-	15	15	0	845	A	100	-	-	-	-	-	-	no	-	79	🏆
+pruebas/datos/real/mas/fr-14155.tsv	🗂️	dato	fr-14155.tsv	Más preguntas y claves para Madame Bovary (Flaubert), en francés.	TSV	-	17	17	0	938	A	100	-	-	-	-	-	-	no	-	79	🏆
+pruebas/datos/real/mas/it-52484.tsv	🗂️	dato	it-52484.tsv	Más preguntas y claves para Le avventure di Pinocchio (Collodi), en italiano.	TSV	-	15	15	0	886	A	100	-	-	-	-	-	-	no	-	93	🏆
+pruebas/datos/real/mas/pt-55752.tsv	🗂️	dato	pt-55752.tsv	Más preguntas y claves para Dom Casmurro (Machado de Assis), en portugués.	TSV	-	15	15	0	757	A	100	-	-	-	-	-	-	no	-	82	🏆
 pruebas/datos/real/pt-55752.tsv	🗂️	dato	pt-55752.tsv	Preguntas y claves para Dom Casmurro (Machado de Assis), en portugués.	TSV	-	9	8	1	345	A	100	-	-	-	-	-	-	no	-	74	🏆
 pruebas/datos/real/ru-30774.tsv	🗂️	dato	ru-30774.tsv	Preguntas y claves para Московия в представлении иностранцев (Апостол), en ruso.	TSV	-	5	4	1	530	A	100	-	-	-	-	-	-	no	-	159	🏆
 pruebas/datos/real/zh-24264.tsv	🗂️	dato	zh-24264.tsv	Preguntas y claves para 紅樓夢 (曹雪芹), en chino.	TSV	-	9	8	1	286	A	100	-	-	-	-	-	-	no	-	29	🏆
