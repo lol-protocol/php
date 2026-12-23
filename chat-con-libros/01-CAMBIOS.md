@@ -76,6 +76,8 @@
 - ✅ Mismas citas y puntajes en 2.940 preguntas de 8 libros.
 
 ## Menos repeticiones
+- ✅ `src/Chat/Dialogo.php` · `iaActiva` queda marcada `@deprecated`: no la usa la aplicación.
+- ✅ `pruebas/secciones/05-libros-largos.php` · la prueba de `Parafraseador::comprobar` pasaba aunque fallara la mitad; ahora comprueba las dos frases y una que debe rechazar.
 - ✅ `src/Libros/Libro.php` · `numerarRepetido`: la numeración de los capítulos repetidos, que estaba en `Epub` y en `TextoPlano`.
 - ✅ `pruebas/` · `correr_script`, `$rechaza` y `$codigoCon`, para no repetir cómo se corre un script o se pide algo a la web.
 - ✅ `src/Consola/Consola.php` · `intentar` (abrir un libro o decir por qué no) y `soloOpciones` (argumentos desconocidos), que repetían cinco scripts de `bin/`.

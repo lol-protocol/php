@@ -7,7 +7,6 @@ declare(strict_types=1);
  */
 
 use ChatLibros\Busqueda\BuscadorDePasajes;
-use ChatLibros\Busqueda\Indice;
 use ChatLibros\Busqueda\PreparadorDeTerminos;
 use ChatLibros\Chat\RespuestasDeReglas;
 use ChatLibros\Estilo\ElectorDeOracion;
