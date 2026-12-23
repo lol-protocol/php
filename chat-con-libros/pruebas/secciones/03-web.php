@@ -96,7 +96,7 @@ comprobar('solo se pueden elegir libros de la lista', $pedir($api, $buenas, ['li
     && $pedir($api, $buenas, ['libro' => '/etc/passwd'] + $valido)['codigo'] === 404
     && $pedir($api, $buenas, ['libro' => 'datos/estaticos/ejemplos/../composer.json'] + $valido)['codigo'] === 404
     && $pedir($api, $buenas, ['libro' => ['x']] + $valido)['codigo'] === 404);
-comprobar('pregunta vacía, no texto o demasiado larga es 400', $pedir($api, $buenas, ['pregunta' => '  '] + $valido)['codigo'] === 400
+comprobar('pregunta vacía, no texto o demasiado larga es 400', $pedir($api, $buenas, ['pregunta' => '  '] + $valido)['codigo'] === 400 && $pedir($api, $buenas, ['pregunta' => '　'] + $valido)['codigo'] === 400
     && $pedir($api, $buenas, ['pregunta' => 5] + $valido)['codigo'] === 400
     && $pedir($api, $buenas, ['pregunta' => str_repeat('a', Api::MAX_PREGUNTA + 1)] + $valido)['codigo'] === 400
     && $pedir($api, $buenas, ['pregunta' => str_repeat('a', Api::MAX_PREGUNTA)] + $valido)['codigo'] === 200);
