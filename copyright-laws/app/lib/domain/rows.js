@@ -6,6 +6,8 @@ import { parseLifeTerm, termBucket } from "./term.js";
 // A row whose last check is older than this is shown as due for review.
 export const STALE_AFTER_DAYS = 365;
 
+export const todayIso = () => new Date().toISOString().slice(0, 10);
+
 export const isReviewDue = (lastChecked, today) =>
   Boolean(lastChecked) && (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${lastChecked}T00:00:00Z`)) / 86_400_000 > STALE_AFTER_DAYS;
 
@@ -19,7 +21,7 @@ const splitList = (value) =>
 
 const isBlank = (value) => /^(not specified|—|-)?$/i.test(String(value ?? "").trim());
 
-export function enrichRow(row, today = new Date().toISOString().slice(0, 10)) {
+export function enrichRow(row, today = todayIso()) {
   row.treaties = splitList(row.treaties_signatory);
   row.treatiesNot = splitList(row.treaties_not_party);
   // Neither confirmed nor ruled out.

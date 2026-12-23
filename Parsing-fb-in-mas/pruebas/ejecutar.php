@@ -881,6 +881,15 @@ file_put_contents("$tmp/wd.jsonl", json_encode($base, Lote::JSON) . "\n");
 $salida = [];
 exec('php ' . escapeshellarg(__DIR__ . '/../bin/wikidata-nombres.php') . ' ' . escapeshellarg($volcadoNombres) . ' ' . escapeshellarg("$tmp/wd.jsonl") . ' 2>/dev/null', $salida, $codigo);
 igual('wikidata-nombres.php: sale con 0 y un perfil con el lugar nombrado', [0, 1, true], [$codigo, count($salida), str_contains($salida[0] ?? '', '"lugar_nacimiento_nombre":"Santiago de Chile"')]);
+// Una línea que no es un objeto JSON no se pierde ni se convierte en otra cosa: sale tal cual y se cuenta
+file_put_contents("$tmp/wd-mixto.jsonl", json_encode($base, Lote::JSON) . "\n[1,2]\nno es json\n\n");
+$salidaMixta = [];
+exec('php ' . escapeshellarg(__DIR__ . '/../bin/wikidata-nombres.php') . ' ' . escapeshellarg($volcadoNombres) . ' ' . escapeshellarg("$tmp/wd-mixto.jsonl") . ' 2>&1', $salidaMixta, $codigo);
+igual('wikidata-nombres.php: las líneas ilegibles salen tal cual y se avisa', [0, '[1,2]', 'no es json', true],
+    [$codigo, $salidaMixta[1] ?? null, $salidaMixta[2] ?? null, str_contains($salidaMixta[3] ?? '', '2 líneas que no son un objeto JSON')]);
+foreach ([['{"a":1}', ['a' => 1]], ['{}', []], ['[1,2]', null], ['no es json', null], ['"texto"', null], ['{"0":1,"a":2}', ['a' => 2]]] as [$linea, $objeto]) {
+    igual("Json::objeto({$linea})", $objeto, Json::objeto($linea));
+}
 exec('php ' . escapeshellarg(__DIR__ . '/../bin/wikidata-nombres.php') . ' https://dumps.wikimedia.org/x.json ' . escapeshellarg("$tmp/wd.jsonl") . ' 2>&1', $salida, $codigo);
 igual('wikidata-nombres.php: rechaza una URL', 2, $codigo);
 // Streaming: la salida del programa es la de resolverNombres(), y un archivo grande no sube la memoria.

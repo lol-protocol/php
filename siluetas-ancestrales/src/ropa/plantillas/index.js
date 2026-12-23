@@ -25,6 +25,7 @@ export { finManga } from './mangas.js';
 export { ESCOTES_SIN_HOMBRO } from './torso.js';
 
 export const PLANTILLAS = { tunica, pantalon, falda, taparrabo, capa, poncho, drapeado, chaqueta, delantal, faja, bandolera, chal, cuello, calzado, accesorio, mono };
+/** @deprecated Sin uso desde 2026-12: las listas salen de PARAMS (ropa/tipos.js). */
 export const PLANTILLAS_ID = Object.keys(PLANTILLAS);
 
 /** Orden de dibujo por ranura (menor = más al fondo). */

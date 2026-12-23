@@ -13,6 +13,9 @@ final class Rutas
     /** Los cuentos de ejemplo, versionados. */
     public const EJEMPLOS = 'datos/estaticos/ejemplos';
 
+    /** El cuento de ejemplo que se usa cuando no se elige libro, y en los vectores de paridad con Java. */
+    public const LIBRO_DE_MUESTRA = self::EJEMPLOS . '/muestra.txt';
+
     /** Los libros de la persona, fuera de git. */
     public const MIS_LIBROS = 'datos/dinamicos/mis-libros';
 

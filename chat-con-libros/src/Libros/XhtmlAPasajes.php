@@ -35,7 +35,7 @@ final class XhtmlAPasajes
      *
      * @return list<Pasaje>
      */
-    public static function pasajes(string $html, ?string $tituloToc, int $n): array
+    public static function pasajes(string $html, ?string $tituloToc, int $numeroDeSeccion): array
     {
         $cuerpo = self::htmlADom($html)->getElementsByTagName('body')->item(0);
         if ($cuerpo === null) {
@@ -45,7 +45,7 @@ final class XhtmlAPasajes
         self::recorrer($cuerpo, $bloques);
 
         $tituloToc = $tituloToc !== null ? self::sinPieDeIlustracion($tituloToc) : null;
-        $capitulo = $tituloToc ?? 'Sección ' . $n;
+        $capitulo = $tituloToc ?? 'Sección ' . $numeroDeSeccion;
         $vistoEncabezado = false;
         $pasajes = [];
         foreach ($bloques as [$tipo, $texto]) {

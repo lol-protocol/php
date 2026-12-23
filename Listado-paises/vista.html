@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
-<!-- Plantilla de vista.html: generar_tabla.py reemplaza los datos (/*DATOS*/ y /*MAPA*/). -->
+<!-- Plantilla de vista.html: generar_tabla.py reemplaza las marcas /*…*/. -->
 <style>
 /* Una columna de atlas: cabecera con el índice elegido, mapa coroplético a todo el ancho con su
    leyenda, filtros en una fila y la tabla ordenable que hace de vista de datos. */
@@ -20,6 +20,8 @@
   --f-titulo: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
   --f-texto: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+/* La paleta oscura va dos veces (según el sistema y elegida a mano): si cambia una, cambia la otra.
+   Lo comprueba pruebas/documentos.py. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --tenue: #898781;
@@ -56,7 +58,7 @@ h1 { font: 600 2rem/1.1 var(--f-titulo); letter-spacing: 0.01em; margin: 0; text
 .selector input:focus-visible + label { outline: 2px solid var(--acento); outline-offset: 2px; }
 .resumen { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .resumen b { color: var(--tinta); font: 600 1.15rem var(--f-titulo); }
-.mapa { position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px;
+.mapa { margin: 0; position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px;
   padding: 8px; }
 .mapa svg { display: block; width: 100%; height: auto; }
 .pais { stroke: var(--superficie); stroke-width: 0.4; cursor: pointer; transition: opacity 0.15s; }
@@ -125,7 +127,7 @@ tbody tr:hover { background: var(--bg); }
     <div class="resumen" id="resumen"></div>
   </header>
 
-  <figure class="mapa" style="margin:0">
+  <figure class="mapa">
     <svg id="svg" viewBox="0 -245 1000 440" role="img" aria-label="Mapa de prioridad por país">
       <defs>
         <pattern id="rayas" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -144,7 +146,7 @@ tbody tr:hover { background: var(--bg); }
     <input type="search" id="buscar" placeholder="Buscar país, lengua o comentario" aria-label="Buscar">
     <select id="region" aria-label="Región"><option value="">Todas las regiones</option></select>
     <label><input type="checkbox" id="ver-excluidos" checked> Mostrar excluidos</label>
-    <label title="Países cuyo índice se aparta de lo que predicen sus datos (sugerencias_indices.md)"><input type="checkbox" id="solo-desvios"> Solo ≠ datos</label>
+    <label title="Países cuyo índice se aparta de lo que predicen sus datos (informes/sugerencias_indices.md)"><input type="checkbox" id="solo-desvios"> Solo ≠ datos</label>
     <select id="escenario" aria-label="Escenario de ranking"></select>
     <span class="cuenta" id="cuenta"></span>
   </div>
@@ -160,10 +162,14 @@ const MAPA = [["","M897.0,-49.4 896.6,-50.0 896.9,-50.7 897.0,-50.0ZM417.9,185.5
 const ANIOS = {"pob":2024,"idh":2023};
 // Nombre de cada escenario de ranking por modo; el primero es la regla vigente. El puntaje y la
 // exclusión de cada uno vienen calculados en cada país (d.eg, d.ep), desde generar_tabla.py.
-const ESCENARIOS = {"gen":["Vigente: IG × IO, excluye IO ≤ 1","Excluye IO ≤ 2","Más peso al interés: IG² × IO","Más peso a operar: IG × IO²"],"pos":["Vigente: IL × IP local, excluye IP local ≤ 1 con IO ≤ 1","Excluye IP local ≤ 1 (la regla anterior)","IL × IP de la mejor lengua","Más peso a la lectura: IL² × IP local"]};
+// ESCENARIOS.umbral: los IO e IP local con los que excluye la regla vigente.
+const ESCENARIOS = {"gen":["Vigente: IG × IO, excluye IO ≤ 1","Excluye IO ≤ 2","Más peso al interés: IG² × IO","Más peso a operar: IG × IO²"],"pos":["Vigente: IL × IP local, excluye IP local ≤ 1 con IO ≤ 1","Excluye IP local ≤ 1 (la regla anterior)","IL × IP de la mejor lengua","Más peso a la lectura: IL² × IP local"],"umbral":{"io":1,"ipl":1}};
 
 const nf = (d) => new Intl.NumberFormat("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
-const fmt = (v, d = 0) => (v === null || v === undefined || v === "") ? null : nf(d).format(v);
+const sinDato = (v) => v === null || v === undefined || v === "";
+const fmt = (v, d = 0) => sinDato(v) ? null : nf(d).format(v);
+// Con su unidad («12,3 %»), o null si no hay dato: así el tooltip omite la fila.
+const conUnidad = (v, d, unidad) => sinDato(v) ? null : `${fmt(v, d)} ${unidad}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // Población en millones: 3 decimales por debajo de un millón (0,185), como en paises.csv; si no, 2.
 const decimalesPob = (v) => (v !== null && v < 1 ? 3 : 2);
@@ -178,7 +184,7 @@ const MODOS = {
     indices: { ig: "IG", io: "IO" },
     motivo: (d) => `IO ${d.io}`, formula: (d) => `IG ${d.ig} × IO ${d.io}`,
     bajada: "Prioridad para operar un servicio de genealogía: interés en la genealogía (IG) por operabilidad (IO).",
-    regla: "Se excluye con IO ≤ 1.", valores: (d) => `IG ${d.ig}, IO ${d.io}`,
+    regla: `Se excluye con IO ≤ ${ESCENARIOS.umbral.io}.`, valores: (d) => `IG ${d.ig}, IO ${d.io}`,
     columnas: [
       ["pais", "País", false], ["r", "Región", false], ["pob", `Población ${ANIOS.pob} (M)`, true, decimalesPob],
       ["nac", "Nacidos en la historia (M)", true, 0], ["idh", `IDH ${ANIOS.idh}`, true, 3], ["net", "Internet (%)", true, 1],
@@ -186,9 +192,9 @@ const MODOS = {
       ["ig", "IG", true, 0], ["io", "IO", true, 0], ["prio", "Prioridad", true, 0],
       ["excl", "Excluido", false],
     ],
-    tip: (d) => [[`Población ${ANIOS.pob}`, fmt(d.pob, decimalesPob(d.pob)) && fmt(d.pob, decimalesPob(d.pob)) + " M"], ["Nacidos en la historia", fmt(d.nac, 0) && fmt(d.nac, 0) + " M"
-        + (d.nmin != null ? ` (${fmt(d.nmin, 0)}–${fmt(d.nmax, 0)})` : "")],
-      [`IDH ${ANIOS.idh}`, fmt(d.idh, 3)], ["Internet", fmt(d.net, 1) && fmt(d.net, 1) + " %"], ["Emigrantes", fmt(d.emi, 1) && fmt(d.emi, 1) + " %"],
+    tip: (d) => [[`Población ${ANIOS.pob}`, conUnidad(d.pob, decimalesPob(d.pob), "M")],
+      ["Nacidos en la historia", conUnidad(d.nac, 0, "M" + (sinDato(d.nmin) ? "" : ` (${fmt(d.nmin, 0)}–${fmt(d.nmax, 0)})`))],
+      [`IDH ${ANIOS.idh}`, fmt(d.idh, 3)], ["Internet", conUnidad(d.net, 1, "%")], ["Emigrantes", conUnidad(d.emi, 1, "%")],
       ["Libertad (Freedom House)", d.fh], ["Democracia (EIU)", fmt(d.eiu, 1)], ["Corrupción (CPI, 100 = limpio)", fmt(d.cpi, 0)]],
   },
   pos: {
@@ -196,15 +202,15 @@ const MODOS = {
     indices: { il: "IL" },
     motivo: (d) => `IP local ${d.ipl} e IO ${d.io}`, formula: (d) => `IL ${d.il} × IP local ${d.ipl}`,
     bajada: "Prioridad para un etiquetador gramatical (POS): interés en la lectura (IL) por los recursos de la lengua local (IP local).",
-    regla: "Se excluye si la lengua local no tiene corpus anotado (IP local ≤ 1) y el país es inviable para operar (IO ≤ 1).",
+    regla: `Se excluye si la lengua local no tiene corpus anotado (IP local ≤ ${ESCENARIOS.umbral.ipl}) y el país es inviable para operar (IO ≤ ${ESCENARIOS.umbral.io}).`,
     valores: (d) => `IL ${d.il}, IP local ${d.ipl}, IP ${d.ip}`,
     columnas: [
       ["pais", "País", false], ["local", "Lengua local", false], ["alf", "Alfabetización (%)", true, 1],
       ["net", "Internet (%)", true, 1], ["pal", "Palabras anotadas", true, 0], ["web", "Texto web (%)", true, 4],
       ["il", "IL", true, 0], ["ipl", "IP local", true, 0], ["prio", "Prioridad", true, 0], ["excl", "Excluido", false],
     ],
-    tip: (d) => [["Lenguas", d.lenguas], ["Palabras anotadas (local)", fmt(d.pal, 0)], ["Texto web (local)", fmt(d.web, 4) && fmt(d.web, 4) + " %"],
-      ["Alfabetización", fmt(d.alf, 1) && fmt(d.alf, 1) + " %"], ["Internet", fmt(d.net, 1) && fmt(d.net, 1) + " %"]],
+    tip: (d) => [["Lenguas", d.lenguas], ["Palabras anotadas (local)", fmt(d.pal, 0)], ["Texto web (local)", conUnidad(d.web, 4, "%")],
+      ["Alfabetización", conUnidad(d.alf, 1, "%")], ["Internet", conUnidad(d.net, 1, "%")]],
   },
 };
 
@@ -213,7 +219,7 @@ let orden = { clave: "prio", desc: true };
 let fijo = null;
 let escenario = 0;
 let maximo = 25;  // puntaje más alto del escenario elegido, para la escala de colores
-// Índices de un país que se apartan de lo que predicen sus datos (sugerencias_indices.md), en el modo actual.
+// Índices de un país que se apartan de lo que predicen sus datos (informes/sugerencias_indices.md), en el modo actual.
 const desvios = (d) => Object.entries(MODOS[modo].indices).filter(([k]) => d.sg[k] !== undefined)
   .map(([k, nombre]) => `${nombre} ${d[k]}, los datos sugieren ${fmt(d.sg[k], 1)}`);
 const porCodigo = Object.fromEntries(DATOS.map((d) => [d.c, d]));
@@ -327,7 +333,7 @@ function celda(d, [clave, , num, dec]) {
       : `<td><span class="vacio">no</span></td>`;
   }
   const v = d[clave];
-  if (num) return v === null || v === undefined ? `<td class="num"><span class="vacio">—</span></td>` : `<td class="num">${fmt(v, typeof dec === "function" ? dec(v) : dec)}</td>`;
+  if (num) return sinDato(v) ? `<td class="num"><span class="vacio">—</span></td>` : `<td class="num">${fmt(v, typeof dec === "function" ? dec(v) : dec)}</td>`;
   return `<td>${esc(v || "—")}</td>`;
 }
 
@@ -338,8 +344,7 @@ function dibujarTabla() {
   const { clave, desc } = orden;
   lista.sort((a, b) => {
     const va = valor(a, clave), vb = valor(b, clave);
-    const vacioA = va === null || va === undefined || va === "", vacioB = vb === null || vb === undefined || vb === "";
-    if (vacioA !== vacioB) return vacioA ? 1 : -1;
+    if (sinDato(va) !== sinDato(vb)) return sinDato(va) ? 1 : -1;
     const c = typeof va === "string" ? va.localeCompare(vb, "es") : va - vb;
     return (desc ? -c : c) || a.n.localeCompare(b.n, "es");
   });
@@ -409,7 +414,8 @@ document.querySelector("#tabla thead").addEventListener("click", (e) => {
 const cuerpo = document.querySelector("#tabla tbody");
 cuerpo.addEventListener("pointerover", (e) => { const tr = e.target.closest("tr"); if (tr && !fijo) resaltar(tr.dataset.codigo); });
 cuerpo.addEventListener("pointerleave", () => { if (!fijo) resaltar(null); });
-document.getElementById("pie").textContent = "Datos: Our World in Data, Gapminder, Banco Mundial, PNUD, UNESCO, " +
+document.getElementById("pie").textContent = "Datos: Our World in Data, Gapminder, Banco Mundial, PNUD, UNESCO, ONU, " +
+  "Freedom House, EIU, Transparencia Internacional, " +
   "Universal Dependencies, MasakhaPOS, Common Crawl y Natural Earth (mapa). IG, IO e IL son juicio propio. " +
   "Ver el README del proyecto Listado-paises.";
 dibujarMapa();

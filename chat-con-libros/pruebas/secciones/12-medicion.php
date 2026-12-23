@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use ChatLibros\Libros\Gutenberg;
 use ChatLibros\Libros\Libro;
+use ChatLibros\Rutas;
 
 echo "Medición con libros reales (bin/medir.php) y capítulos con ordinal en alemán\n";
 $carpetaMedir = carpeta_temporal('medir');
@@ -48,3 +49,10 @@ $s = $correr('medir.php', escapeshellarg("$raiz/no-existe.txt") . ' ' . escapesh
 comprobar('medir.php con un libro que no existe lo dice sin volcar la traza', str_contains($s, 'No se pudo leer el libro') && !str_contains($s, 'Stack trace') && str_contains($s, 'codigo=1'), $s);
 $s = $correr('medir.php', $libroMuestra . ' ' . escapeshellarg("$raiz/no-existen-preguntas.tsv"));
 comprobar('medir.php con un archivo de preguntas que no existe lo dice y sale con 1 (antes seguía con un aviso de PHP y 0 preguntas)', str_contains($s, 'No se pudo leer el archivo de preguntas') && !str_contains($s, 'Warning') && str_contains($s, 'codigo=1'), $s);
+$s = $correr('preparar-gutenberg.php', escapeshellarg("$raiz/no-existe.txt"));
+comprobar('preparar-gutenberg.php con un archivo que no existe dice cuál y sale con 2', str_contains($s, 'No se pudo leer el libro') && str_contains($s, 'uso: php bin/preparar-gutenberg.php') && str_contains($s, 'codigo=2'), $s);
+$vacio = tempnam(sys_get_temp_dir(), 'gut');
+$s = $correr('preparar-gutenberg.php', escapeshellarg($vacio) . ' -');
+@unlink($vacio);
+comprobar('preparar-gutenberg.php con un archivo sin texto lo dice y sale con 1 (antes salía sin decir nada)', str_contains($s, 'No encontré texto') && str_contains($s, 'codigo=1'), $s);
+comprobar('la ruta del cuento de muestra de Rutas existe', is_file("$raiz/" . Rutas::LIBRO_DE_MUESTRA));

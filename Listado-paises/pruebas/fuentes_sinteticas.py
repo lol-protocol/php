@@ -21,8 +21,8 @@ def escribir_fuentes(carpeta):
         for codigo in ("AA", "BB", "CC", "DD", "EE", "FF"):
             w.writerow({**vacia, "codigo": codigo, "pais": codigo, "region": "Europa"})
     csv_en(carpeta, "codigos_iso.csv", ("codigo", "codigo_owid", "nombre_iso"),
-             [("AA", "AAA", "A"), ("BB", "BBB", "B"), ("CC", "CCC", "C"),
-              ("DD", "DDD", "D"), ("EE", "EEE", "E"), ("FF", "FFF", "F")])
+           [("AA", "AAA", "A"), ("BB", "BBB", "B"), ("CC", "CCC", "C"),
+            ("DD", "DDD", "D"), ("EE", "EEE", "E"), ("FF", "FFF", "F")])
     hyde = "Global Population by Region (HYDE (2016) and UN (2017))"
     a = {
         "--co2": csv_en(carpeta, "co2.csv", ("iso_code", "country", "year", "population"),

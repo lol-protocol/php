@@ -28,14 +28,13 @@ class GalleryController {
         this.attachFilterListeners('[data-filter]', (e) => {
             this.currentFilter = e.target.dataset.filter;
             this.currentCategoryFilter = null;
-            this.updateActiveButton('[data-filter]', e.target);
+            this.updateActiveButton(e.target);
         });
 
         this.attachFilterListeners('[data-filter-category]', (e) => {
             this.currentCategoryFilter = e.target.dataset.filterCategory;
             this.currentFilter = null;
-            this.updateActiveButton('[data-filter]', null);
-            this.updateActiveButton('[data-filter-category]', e.target);
+            this.updateActiveButton(e.target);
         });
     }
 
@@ -48,14 +47,17 @@ class GalleryController {
         });
     }
 
-    updateActiveButton(selector, target) {
-        document.querySelectorAll(selector).forEach(b => b.classList.remove('active'));
-        if (target) target.classList.add('active');
+    updateActiveButton(target) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === target));
+    }
+
+    // Sin mayúsculas ni tildes: «brujula» encuentra «Brújula».
+    normalize(text) {
+        return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
     }
 
     matchesFilters(anim) {
-        const matchesSearch = anim.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                             anim.description.toLowerCase().includes(this.searchTerm.toLowerCase());
+        const matchesSearch = this.normalize(`${anim.title}\n${anim.description}`).includes(this.normalize(this.searchTerm));
         const matchesCategory = !this.currentCategoryFilter || anim.category === this.currentCategoryFilter;
         return matchesSearch && matchesCategory;
     }

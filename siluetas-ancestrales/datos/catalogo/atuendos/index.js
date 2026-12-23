@@ -5,7 +5,7 @@
 import { ATUENDOS_BASE } from './base.js';
 import { ATUENDOS_AMPLIADOS } from './ampliacion.js';
 import { ATUENDOS_SIGLO20 } from './siglo20.js';
-import { ATUENDOS_MAS } from './abrigo-gala-oficios.js';
+import { ATUENDOS_ABRIGO_GALA_OFICIOS } from './abrigo-gala-oficios.js';
 import { ATUENDOS_MODA } from './moda.js';
 import { ATUENDOS_PUEBLOS } from './pueblos.js';
 import { ATUENDOS_INFANTILES } from './infantiles.js';
@@ -19,7 +19,7 @@ export const ATUENDOS = [
   ...ATUENDOS_BASE,
   ...ATUENDOS_AMPLIADOS,
   ...ATUENDOS_SIGLO20,
-  ...ATUENDOS_MAS,
+  ...ATUENDOS_ABRIGO_GALA_OFICIOS,
   ...ATUENDOS_MODA,
   ...ATUENDOS_PUEBLOS,
   ...ATUENDOS_INFANTILES,

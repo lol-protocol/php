@@ -1,4 +1,4 @@
-// Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias-cobertura.js`, más el hombre maya posterior al
+// Ropa de trabajo y de diario (1700–1960) de los pueblos de `etnias/cobertura.js`, más el hombre maya posterior al
 // periodo clásico. Todos de confianza baja y con nota: trajes genéricos con prendas del catálogo, sin fuente.
 
 import { A, BL, CLAROS } from '../constructores.js';

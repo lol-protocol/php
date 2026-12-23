@@ -53,7 +53,7 @@ final class Programados
             throw new \InvalidArgumentException('No se programa con más de un año de adelanto.');
         }
         $id = bin2hex(random_bytes(4));
-        $quien = Archivos::texto($quien, 64);
+        $quien = Archivos::limpiarTexto($quien, Archivos::LARGO_QUIEN);
         $this->modificar(function (array $lista) use ($id, $cuando, $accion, $quien, $ahora): array {
             $pendientes = count(array_filter($lista, static fn (array $p): bool => $p['estado'] === 'pendiente'));
             if ($pendientes >= self::MAX_PENDIENTES) {

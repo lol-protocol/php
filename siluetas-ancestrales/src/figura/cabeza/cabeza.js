@@ -63,7 +63,10 @@ export function rasgosRostro(G, piel) {
 
 // ---------- Cabello ----------
 
-/** Atributos de volumen de un cabello para el sombreado: devuelve un color de brillo. */
+/**
+ * Color de brillo de un cabello.
+ * @deprecated Sin uso desde 2026-12: el volumen del pelo sale de los degradados de dibujo/pintor.js.
+ */
 export const brilloCabello = (c) => aclarar(c, 0.18);
 
 export { mezclar, lerp };

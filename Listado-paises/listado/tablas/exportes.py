@@ -10,12 +10,9 @@ transacción, así que se puede cargar de nuevo sin dejar filas viejas. Solo bib
 """
 import json
 
-NUMERICAS = ["poblacion_millones", "poblacion_historica_acumulada", "idh", "pib_per_capita_usd",
-             "pib_per_capita_ppa_usd", "alfabetizacion_adultos", "usuarios_internet", "emigrantes_pct",
-             "democracia_eiu", "corrupcion_cpi"]
-ENTEROS = ["pib_per_capita_usd", "pib_per_capita_ppa_usd", "corrupcion_cpi", "indice_genealogia",
-           "indice_operabilidad", "indice_lectura", "indice_pos", "indice_pos_local",
-           "prioridad_genealogia", "prioridad_pos"]
+from listado.niveles import lenguas_de
+from listado.tablas.columnas import NUMERICAS_PAISES
+
 # (columna, tipo SQL), en el orden de las columnas del exporte.
 COLUMNAS = [
     ("codigo", "CHAR(2) PRIMARY KEY"), ("pais", "TEXT NOT NULL"),
@@ -37,6 +34,7 @@ COLUMNAS = [
     ("prioridad_pos", "SMALLINT NOT NULL"), ("excluido_pos", "BOOLEAN NOT NULL"),
     ("comentarios_pos", "TEXT NOT NULL"),
 ]
+ENTEROS = {nombre for nombre, tipo in COLUMNAS if tipo.startswith(("INTEGER", "SMALLINT"))}
 
 
 def _numero(texto, entero):
@@ -54,13 +52,13 @@ def filas(paises, pos, final, banda):
         minimo, maximo = banda.get(c, (None, None))
         fila = {
             "codigo": c, "pais": f["pais"], "tipo": f["tipo"], "region": f["region"],
-            **{k: _numero(f[k], k in ENTEROS) for k in NUMERICAS},
+            **{k: _numero(f[k], k in ENTEROS) for k in NUMERICAS_PAISES},
             "nacidos_minimo_millones": minimo, "nacidos_maximo_millones": maximo,
             "libertad_fh": f["libertad_fh"] or None,
             "indice_genealogia": int(f["indice_genealogia"]), "indice_operabilidad": int(f["indice_operabilidad"]),
             "prioridad_genealogia": int(v["prioridad_genealogia"]),
             "excluido_genealogia": v["excluido_genealogia"] == "si", "comentarios": f["comentarios"],
-            "idiomas": [i.strip() for i in p["idioma_principal"].split(";")],
+            "idiomas": lenguas_de(p),
             "indice_lectura": int(p["indice_lectura"]), "indice_pos": int(p["indice_pos"]),
             "indice_pos_local": int(p["indice_pos_local"]), "prioridad_pos": int(v["prioridad_pos"]),
             "excluido_pos": v["excluido_pos"] == "si", "comentarios_pos": p["comentarios_pos"],

@@ -1,4 +1,4 @@
-"""Ayudas comunes de las pruebas: rutas del proyecto, rutas temporales y lectura y escritura de CSV."""
+"""Ayudas comunes de las pruebas: rutas del proyecto, rutas temporales y escritura de CSV."""
 import csv
 import shutil
 import tempfile
@@ -17,9 +17,6 @@ def rutas_temporales(prueba):
     rutas.crear_carpetas()
     return rutas
 
-def leer_csv(ruta):
-    with ruta.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
 
 def escribir_serie(ruta, filas, columnas=("codigo", "anio", "poblacion")):
     with ruta.open("w", encoding="utf-8", newline="") as f:

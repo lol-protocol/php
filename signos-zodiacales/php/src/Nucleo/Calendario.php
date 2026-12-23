@@ -43,6 +43,16 @@ final class Calendario
         return (new DateTimeImmutable('today', new DateTimeZone('UTC')))->setDate($anio, $mes, $dia)->setTime(0, 0);
     }
 
+    /**
+     * El [mes, día] de una fecha, como lo comparan enRango() y diaDelAnio().
+     *
+     * @return array{0: int, 1: int}
+     */
+    public static function mesDia(DateTimeInterface $fecha): array
+    {
+        return [(int) $fecha->format('n'), (int) $fecha->format('j')];
+    }
+
     public static function dia(DateTimeInterface $fecha): DateTimeImmutable
     {
         return self::fecha((int) $fecha->format('Y'), (int) $fecha->format('n'), (int) $fecha->format('j'));

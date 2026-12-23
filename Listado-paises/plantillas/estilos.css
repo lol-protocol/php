@@ -8,6 +8,8 @@
   --f-titulo: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
   --f-texto: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+/* La paleta oscura va dos veces (según el sistema y elegida a mano): si cambia una, cambia la otra.
+   Lo comprueba pruebas/documentos.py. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --tenue: #898781;
@@ -44,7 +46,7 @@ h1 { font: 600 2rem/1.1 var(--f-titulo); letter-spacing: 0.01em; margin: 0; text
 .selector input:focus-visible + label { outline: 2px solid var(--acento); outline-offset: 2px; }
 .resumen { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .resumen b { color: var(--tinta); font: 600 1.15rem var(--f-titulo); }
-.mapa { position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px;
+.mapa { margin: 0; position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px;
   padding: 8px; }
 .mapa svg { display: block; width: 100%; height: auto; }
 .pais { stroke: var(--superficie); stroke-width: 0.4; cursor: pointer; transition: opacity 0.15s; }

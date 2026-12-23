@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App\Support\Web;
 
-use App\Support\Nucleo\Config;
-use App\Support\Nucleo\Textos;
-use App\Support\Seguridad\HttpSecurityHeaders;
 use App\Support\Web\Host\Idiomas;
 use App\Support\Web\Host\Origen;
 

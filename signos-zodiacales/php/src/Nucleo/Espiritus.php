@@ -107,7 +107,7 @@ final class Espiritus
         $signo = Occidental::signoOccidental($fecha, 'tropical');
         $tramos = Tramos::tramosDelSigno($signo, 'tropical', Tramos::largosDeTramos(...));
         $k = Tramos::tramoQueContiene($fecha, $tramos);
-        $posicion = (int) array_search($signo['id'], array_column(Signos::occidentales(), 'id'), true);
+        $posicion = (int) Signos::posicion('occidental', $signo['id']);
         return [$posicion * 6 + $k + 1, $signo, $tramos[$k]];
     }
 }

@@ -48,11 +48,30 @@ test('un niño de una región sin traje infantil usa uno de adulto sin prendas d
 });
 
 test('un niño con etnia sigue usando los trajes de su pueblo (no se le sale de la etnia)', () => {
-  for (const etnia of ['maori', 'vasco']) {
+  for (const etnia of ['vasco', 'inuit']) {
     const p = generarPersona({ semilla: 2, etnia, edad: 7 });
     assert.equal(p.etnia[0].id, etnia);
     assert.ok(!/nin[oa]$/.test(p.atuendo), `${etnia}: ${p.atuendo}`); // los trajes infantiles genéricos no son de ningún pueblo
     assert.ok(ATUENDOS.find((a) => a.id === p.atuendo).region === p.region);
+  }
+});
+
+test('los pueblos con trajes infantiles y de mayores propios los usan, sin aviso de que falten', () => {
+  const propios = { maori: 'oceania', sami: 'artico', tehuelche: 'patagonia', 'amazonico-shipibo': 'amazonia', caucasico: 'caucaso' };
+  for (const [etnia, id] of Object.entries(propios)) for (const [sexo, nino, mayor] of [['f', 'nina', 'mayora'], ['m', 'nino', 'mayor']]) {
+    for (const [edad, final] of [[7, nino], [75, mayor]]) {
+      const p = generarPersona({ semilla: 2, etnia, sexo, edad });
+      assert.equal(p.atuendo, `${id}-${final}`, `${etnia}/${sexo}/${edad}`);
+      assert.deepEqual(p.avisos, []);
+    }
+  }
+});
+
+test('un hebreo antiguo no se viste de askenazí a ninguna edad, y un askenazí no se viste de hebreo antiguo sin avisarlo', () => {
+  for (const sexo of ['f', 'm']) for (const edad of [7, 35, 75]) for (let semilla = 1; semilla <= 15; semilla++) {
+    assert.match(generarPersona({ semilla, etnia: 'hebreo-antiguo', sexo, edad }).atuendo, /^hebre/);
+    const p = generarPersona({ semilla, etnia: 'judio-askenazi', sexo, edad });
+    assert.ok(!p.atuendo.startsWith('hebre') || p.avisos.some((a) => /otro pueblo/.test(a)), `${sexo}/${edad}: ${p.atuendo}`);
   }
 });
 

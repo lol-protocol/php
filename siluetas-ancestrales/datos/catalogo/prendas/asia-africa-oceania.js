@@ -1,10 +1,9 @@
 // Más prendas regionales: Asia, África, Oceanía y Medio Oriente. Misma forma que prendas/base.js.
 
-import { P } from '../constructores.js';
+import { P, pat } from '../constructores.js';
 
-const pat = (tipo, escala = 1, rol = 'secundario') => ({ tipo, escala, rol });
 
-export const PRENDAS_REGIONALES_2 = [
+export const PRENDAS_ASIA_AFRICA_OCEANIA = [
   P('lehenga', 'Lehenga (falda bordada de gala)', 'inferior', 'falda', { largo: 'tobillo', vuelo: 0.18, pliegues: 9, volantes: 3, bandaPatron: 'flores', ribeteBajo: 0.05 }),
   P('chaqueta-nehru', 'Chaqueta de cuello alto (nehru)', 'sobre', 'chaqueta', { largo: 'muslo', manga: 'larga', botones: 7, cintura: 0.6, abertura: 0.008, aberturaBajo: 0.012, puños: false }),
   P('durumagi', 'Durumagi (abrigo coreano)', 'sobre', 'chaqueta', { largo: 'pantorrilla', manga: 'ancha', botones: 0, cintura: 0.8, abertura: 0.01, aberturaBajo: 0.03, holgura: 0.03, ribete: true }),

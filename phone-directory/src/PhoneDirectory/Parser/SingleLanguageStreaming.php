@@ -10,7 +10,6 @@ use PhoneDirectory\Entity\PhoneDirectoryEntry;
  * solo idioma): separa los bloques, los lee con BlockReader y guarda o descarta cada registro.
  *
  * @phpstan-import-type RawEntry from PhoneDirectoryParser
- * @phpstan-import-type ParseError from PhoneDirectoryParser
  */
 trait SingleLanguageStreaming
 {

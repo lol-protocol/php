@@ -8,7 +8,6 @@ use App\Controllers\BaseController;
 use App\Controllers\Genealogy\Persona\MarcaViva;
 use App\Controllers\Genealogy\Persona\Pestanas;
 use App\Repositories\Genealogy\PersonaRepository;
-use App\Support\Nucleo\ServiceLocator;
 use App\Support\Privacidad;
 
 /**

@@ -15,6 +15,13 @@ final class Signos
         return array_values(array_filter(Datos::cargarDatos()['signos'], fn (array $s): bool => $s['tipo'] === $tipo));
     }
 
+    /** La posición (desde 0) de un signo entre los de su tipo, o null si no hay ninguno con ese id. */
+    public static function posicion(string $tipo, string $id): ?int
+    {
+        $posicion = array_search($id, array_column(self::signosDeTipo($tipo), 'id'), true);
+        return $posicion === false ? null : $posicion;
+    }
+
     /** @return list<array<string, mixed>> */
     public static function occidentales(): array
     {

@@ -65,9 +65,9 @@ comprobar('con sinónimos, «mensaje» encuentra la carta', str_contains($conver
 comprobar('sin sinónimos, «mensaje» no está en el libro', str_starts_with((new Conversador($libro))->responder('¿qué decía el mensaje?'), 'No encuentro eso'));
 comprobar('intencion es null cuando hay que buscar en el libro', $conversador->intencion('¿qué pasa con la carta?') === null
     && $conversador->intencion('hola') !== null);
-$pp = $conversador->pasajesPara('el puerto y el café', 3);
-comprobar('pasajesPara devuelve capítulo, texto y puntaje, del mayor al menor', $pp !== [] && $pp[0]['capitulo'] === 'Capítulo 3: El puerto'
-    && isset($pp[0]['puntaje']) && ($pp[1]['puntaje'] ?? 0.0) <= $pp[0]['puntaje']);
+$citas = $conversador->pasajesPara('el puerto y el café', 3);
+comprobar('pasajesPara devuelve capítulo, texto y puntaje, del mayor al menor', $citas !== [] && $citas[0]['capitulo'] === 'Capítulo 3: El puerto'
+    && isset($citas[0]['puntaje']) && ($citas[1]['puntaje'] ?? 0.0) <= $citas[0]['puntaje']);
 comprobar('pasajesPara no devuelve nada bajo el umbral', $conversador->pasajesPara('dragones') === []);
 comprobar('"qué dice el autor sobre X" busca, no da el autor', str_contains($conversador->responder('qué dice el autor sobre la lluvia'), 'Esto dice el libro'));
 // 50 caracteres caen en mitad de la séptima palabra: se corta en el espacio anterior.

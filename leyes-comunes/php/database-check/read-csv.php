@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // The master CSV and the files next to it, as the check expects to find them in the database.
 
 /** @return array{headers: array, expected: array, codes: array} */

@@ -23,6 +23,13 @@
     animation: glow var(--duration-normal) var(--ease-in-out) infinite;
 }
 
+/* En pausa (AnimationToggle.pause): se congela todo lo que haya en la página */
+.animations-paused *,
+.animations-paused *::before,
+.animations-paused *::after {
+    animation-play-state: paused !important;
+}
+
 /* Animaciones Compartidas */
 @keyframes fadeInUp {
     from {

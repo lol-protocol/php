@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 // The checks of the master tables: the counts, the countries, every law and column.
 // Each takes `$fail`, a function that records a difference.
 

@@ -3,9 +3,10 @@ import shutil
 import unittest
 
 import historia_poblacion
+from listado.comun import filas_csv
 from listado.poblacion.entradas import cargar_puntos
 from listado.poblacion.nacimientos import nacimientos, natalidad_por_epoca, poblacion_en
-from pruebas.ayudas import RUTAS, escribir_serie, leer_csv, rutas_temporales
+from pruebas.ayudas import RUTAS, escribir_serie, rutas_temporales
 
 
 class InterpolacionYNacimientos(unittest.TestCase):
@@ -62,7 +63,7 @@ class CargaYCalculo(unittest.TestCase):
             ("CU", 1000, 100), ("CU", 2023, 100),  # Cuba: completa
         ])
         historia_poblacion.main(self.rutas)
-        filas = {f["codigo"]: f for f in leer_csv(self.rutas.paises)}
+        filas = {f["codigo"]: f for f in filas_csv(self.rutas.paises)}
         self.assertEqual(filas["BB"]["poblacion_historica_acumulada"], "")
         self.assertNotEqual(filas["CU"]["poblacion_historica_acumulada"], "")
 
@@ -75,7 +76,7 @@ class CargaYCalculo(unittest.TestCase):
         escribir_serie(self.rutas.ajuste_america, [("MX", 1500, 2.0)], ("codigo", "hasta", "factor"))
         historia_poblacion.main(self.rutas)
         detalle = {f["codigo"]: {k: float(v) for k, v in f.items() if k != "codigo"}
-                   for f in leer_csv(self.rutas.banda_nacidos)}
+                   for f in filas_csv(self.rutas.banda_nacidos)}
         mx, cu = detalle["MX"], detalle["CU"]
         escenarios = [v for k, v in mx.items() if k not in ("minimo_millones", "maximo_millones")]
         self.assertEqual((mx["minimo_millones"], mx["maximo_millones"]), (min(escenarios), max(escenarios)))

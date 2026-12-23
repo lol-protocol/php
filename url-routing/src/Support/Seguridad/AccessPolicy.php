@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\Support\Seguridad;
 
-use App\Support\Nucleo\Config;
 use App\Support\Seguridad\AccessPolicy\Credenciales;
 use App\Support\Seguridad\AccessPolicy\Negativas;
-use App\Support\Seguridad\AccessPolicy\Recuerdo;
-use App\Support\Seguridad\AccessPolicy\Revisor;
+use App\Support\Seguridad\AccessPolicy\ComoPropietario;
+use App\Support\Seguridad\AccessPolicy\ComoRevisor;
 use App\Support\Web\ErrorPage;
 
 /**
@@ -37,6 +36,9 @@ use App\Support\Web\ErrorPage;
  */
 final class AccessPolicy
 {
+    use ComoPropietario;
+    use ComoRevisor;
+
     /** A shorter secret is rejected as if it were not set: it would be guessable. */
     public const MIN_TOKEN_LENGTH = 20;
 
@@ -70,98 +72,6 @@ final class AccessPolicy
     public static function autoriza(?string $token, ?string $cabecera): bool
     {
         return Credenciales::coincide($token, Credenciales::credencial($cabecera));
-    }
-
-    /** What the session stores to remember the owner; derived from the token, so rotating it ends every session. */
-    public static function marcaDeSesion(string $token): string
-    {
-        return Recuerdo::marca($token);
-    }
-
-    /**
-     * Pure check of a session's contents, for the same reason as autoriza().
-     *
-     * @param array<string, mixed> $sesion
-     */
-    public static function sesionValida(array $sesion, ?string $token, int $ahora): bool
-    {
-        return Recuerdo::valido($sesion, $token, $ahora);
-    }
-
-    private static function token(): ?string
-    {
-        $token = Config::get('OWNER_TOKEN');
-
-        return is_string($token) ? $token : null;
-    }
-
-    /** Whether this request is the owner's: right credentials now, or a session they opened. */
-    public static function esPropietario(): bool
-    {
-        return Credenciales::delPedido(self::token()) || Recuerdo::valido($_SESSION ?? [], self::token(), time());
-    }
-
-    /**
-     * Whether this request is the reviewer's: the owner (who may act as reviewer too), or someone with REVISOR_TOKEN
-     * right now or in a session they opened. The reviewer is not the owner: esPropietario() is false for them.
-     */
-    public static function esRevisor(): bool
-    {
-        return self::esPropietario() || Revisor::esElRevisor();
-    }
-
-    /** Whether a reviewer could ever authenticate here: REVISOR_TOKEN is set, long enough and not the owner's. */
-    public static function configuradoRevisor(): bool
-    {
-        return Revisor::configurado();
-    }
-
-    /** Like renovar(), for the reviewer's session. */
-    public static function renovarRevisor(): bool
-    {
-        return Revisor::renovar();
-    }
-
-    /** Like recordar(), for a reviewer who just proved who they are (call it when esRevisor() was true by their token). */
-    public static function recordarRevisor(): void
-    {
-        Revisor::recordar();
-    }
-
-    /**
-     * 401 asking for the credentials of the reviewer's pages (the owner's also open them); the same 404 as ocultar()
-     * when neither secret is usable.
-     */
-    public static function pedirCredencialesRevisor(): string
-    {
-        return Negativas::pedirCredenciales(self::configurado() || self::configuradoRevisor());
-    }
-
-    /** Whether an owner could ever authenticate here, i.e. OWNER_TOKEN is set and long enough. */
-    public static function configurado(): bool
-    {
-        return Credenciales::tokenValido(self::token());
-    }
-
-    /**
-     * Counts this request as activity of the owner's session, when it holds a valid one: the hour
-     * without activity (INACTIVIDAD_MAXIMA) runs from the last request, not from the last private
-     * page. Returns whether it did. It never opens a session: that is recordar()'s job. Call it from
-     * any page that recognises the owner, public or not; without it, browsing only public pages let
-     * the session expire with no warning.
-     */
-    public static function renovar(): bool
-    {
-        return Recuerdo::renovar(self::token());
-    }
-
-    /**
-     * Remembers an owner who just proved who they are, and keeps an existing session alive (see
-     * renovar()). Call it when esPropietario() was true.
-     */
-    public static function recordar(): void
-    {
-        Recuerdo::recordar(self::token());
     }
 
     /** Owner-only responses must never be stored by a shared cache (Cache-Control: private, no-store). */

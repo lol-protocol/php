@@ -7,8 +7,6 @@ use PhoneDirectory\Entity\JuridicalEntity;
 /**
  * Las búsquedas de empresas en JuridicalEntityPDODatabase: por nombre, calle, teléfono, tipo, todas y por criterios.
  * Todas devuelven solo lo que quien lee puede ver (queryShown).
- *
- * @phpstan-import-type Row from EntityPDODatabase
  */
 trait BusinessFinders
 {
@@ -32,10 +30,7 @@ trait BusinessFinders
         }
 
         // A number is reused from one edition to the next: the first row may be hidden and a later one shown.
-        $stmt = $this->connection()->prepare('SELECT * FROM juridical_entities WHERE phone_number = :phone ORDER BY id');
-        $stmt->execute([':phone' => $phone]);
-
-        return $this->shown($stmt->fetchAll(\PDO::FETCH_ASSOC))[0] ?? null;
+        return $this->queryShown('phone_number = :phone', [':phone' => $phone], 'id')[0] ?? null;
     }
 
     /** @return list<JuridicalEntity> */
@@ -56,17 +51,11 @@ trait BusinessFinders
      */
     public function search(array $criteria, ?int $limit = null, int $offset = 0): array
     {
-        [$where, $params] = $this->buildSearchWhere($criteria, [
+        return $this->searchShown($criteria, [
             'businessName' => ['column' => 'business_name_folded', 'contains' => true, 'fold' => true],
             'street' => ['column' => 'street_folded', 'contains' => true, 'fold' => true],
             'phone' => ['column' => 'phone_number'],
             'businessType' => ['column' => 'business_type', 'contains' => true],
-        ]);
-
-        if (empty($where)) {
-            return $this->getAll($limit, $offset);
-        }
-
-        return $this->queryShown(implode(' AND ', $where), $params, 'business_name', $limit, $offset);
+        ], 'business_name', $limit, $offset);
     }
 }

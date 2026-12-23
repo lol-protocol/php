@@ -174,3 +174,8 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - ♻️ `resources/views/_layout.php` (150 → 80 líneas) reparte lo que nunca cambia en `_partials/estilos.php`, `datos-estructurados.php` y `barra.php`. El HTML sale igual: se pidieron 82 direcciones de los dos sitios a `master` y a esta rama y los cuerpos coinciden byte a byte, salvo la ficha CSRF, que es aleatoria en cada petición.
 - 🧪 `ConsolaTest` (4 pruebas, en un proceso aparte). `bin/` se comparó con `master` en 71 invocaciones (más las de base no lista), con un control negativo que sí detectó una diferencia de código de salida.
 - ➖ No se tocaron los dos `fusionar()` (`FusionRepository`, `FusionGrupoRepository`): comparten la forma pero no el contenido, y un helper no habría quitado nada.
+
+## ✂️ `AccessPolicy` y `Router` bajan de 100 líneas
+- 🔐 `Support/Seguridad/AccessPolicy.php` (184 → 94) sigue siendo la misma fachada estática, con las mismas constantes y métodos públicos. Lo del propietario (`esPropietario()`, `configurado()`, `renovar()`, `recordar()`, `marcaDeSesion()`, `sesionValida()`) pasa al trait `AccessPolicy\ComoPropietario` (71) y lo del revisor al trait `AccessPolicy\ComoRevisor` (50). Quedan en la clase las constantes, `tokenValido()`, `credencial()`, `autoriza()`, `marcarPrivada()`, `ocultar()` y `pedirCredenciales()`.
+- 🧭 `Support/Rutas/Router.php` (124 → 72) cede `dispatch()`, `resolve()`, `callController()`, `handleNotFound()` y `handleError()` al trait `Despacho` (70). Los métodos siguen siendo `protected`, así que las pruebas que extienden `Router` los reemplazan igual.
+- 🧪 Sin cambio de comportamiento ni de pruebas.

@@ -32,8 +32,8 @@ export function coloresDePrenda(pr, pal, ctx) {
       }
     }
   }
-  // Que el ribete y el detalle se distingan del color principal.
-  if (Math.abs(luminancia(k.ribete) - luminancia(k.principal)) < 0.04 && k.ribete === k.principal) {
+  // Que el ribete se distinga del color principal.
+  if (k.ribete === k.principal) {
     k.ribete = luminancia(k.principal) > 0.35 ? oscurecer(k.principal, 0.35) : aclarar(k.principal, 0.35);
   }
   return { k, info };

@@ -5,36 +5,31 @@ from collections import Counter
 from listado.niveles import TOPE_IO_INTERNET, nivel_por_palabras, tope_il
 from listado.tablas.columnas import ESCALA, ESCALAS_PAISES, LIBERTADES, NUMERICAS_PAISES, RANGOS, REGIONES, TIPOS
 from listado.tablas.formato import numero
-from listado.tablas.lectura import error_de_columnas, errores_de
+from listado.tablas.validacion_fila import donde, error_de_columnas, errores_de_fila
 from listado.tablas.validacion_pos import errores_de_pos
 
 
+def repetidos(valores):
+    return sorted(v for v, n in Counter(valores).items() if n > 1)
+
+
 def errores_de_paises(paises):
-    errores = []
+    errores = [f"paises.csv: país repetido «{pais}»" for pais in repetidos(f["pais"] for _, f in paises)]
     for linea, f in paises:
-        errores += errores_de("paises.csv", linea, f, ESCALAS_PAISES, NUMERICAS_PAISES)
-        if f.get("tipo") not in TIPOS:
-            errores.append(f"paises.csv línea {linea} ({f.get('codigo')}): tipo '{f.get('tipo')}' no válido")
-        if f.get("region") not in REGIONES:
-            errores.append(f"paises.csv línea {linea} ({f.get('codigo')}): región '{f.get('region')}' no válida")
-        if f.get("libertad_fh") not in LIBERTADES:
-            errores.append(f"paises.csv línea {linea} ({f.get('codigo')}): libertad_fh "
-                           f"'{f.get('libertad_fh')}' no válida")
+        errores += errores_de_fila("paises.csv", linea, f, ESCALAS_PAISES, NUMERICAS_PAISES)
+        aqui = donde("paises.csv", linea, f)
+        for campo, validos in (("tipo", TIPOS), ("region", REGIONES), ("libertad_fh", LIBERTADES)):
+            if f.get(campo) not in validos:
+                errores.append(f"{aqui}: {campo} '{f.get(campo)}' no es un valor válido")
         for campo, (minimo, maximo) in RANGOS.items():
-            valor = f.get(campo) or ""
-            try:
-                fuera = valor and not minimo <= float(valor) <= maximo
-            except ValueError:
-                fuera = False  # ya lo informa errores_de
-            if fuera:
-                errores.append(f"paises.csv línea {linea} ({f['codigo']}): {campo} fuera de "
-                               f"{minimo}–{maximo}: {valor}")
+            valor = numero(f.get(campo))  # None si no es un número: eso ya lo informa errores_de_fila
+            if valor is not None and not minimo <= valor <= maximo:
+                errores.append(f"{aqui}: {campo} fuera de {minimo}–{maximo}: {f[campo]}")
     return errores
 
 
 def errores_de_lenguas(lenguas):
-    errores = [f"niveles_lenguas.csv: lengua repetida «{lengua}»"
-               for lengua, n in Counter(f["lengua"] for _, f in lenguas).items() if n > 1]
+    errores = [f"niveles_lenguas.csv: lengua repetida «{lengua}»" for lengua in repetidos(f["lengua"] for _, f in lenguas)]
     for linea, f in lenguas:
         lengua, mal_formada = f["lengua"], error_de_columnas("niveles_lenguas.csv", linea, f)
         if mal_formada:
@@ -58,21 +53,20 @@ def errores_entre_archivos(paises, pos):
     codigos_paises = [f["codigo"] for _, f in paises]
     codigos_pos = [f["codigo"] for _, f in pos]
     for nombre, codigos in (("paises.csv", codigos_paises), ("paises_pos.csv", codigos_pos)):
-        repetidos = {c for c, n in Counter(codigos).items() if n > 1}
-        if repetidos:
-            errores.append(f"{nombre}: códigos repetidos {sorted(repetidos)}")
+        if repetidos(codigos):
+            errores.append(f"{nombre}: códigos repetidos {repetidos(codigos)}")
     alfabetizacion = {f["codigo"]: numero(f.get("alfabetizacion_adultos")) for _, f in paises}
     for linea, f in pos:
         dato = alfabetizacion.get(f["codigo"])
         if dato is not None and f["indice_lectura"] in ESCALA and int(f["indice_lectura"]) > tope_il(dato):
-            errores.append(f"paises_pos.csv línea {linea} ({f['codigo']}): IL {f['indice_lectura']} supera "
+            errores.append(f"{donde('paises_pos.csv', linea, f)}: IL {f['indice_lectura']} supera "
                            f"el tope {tope_il(dato)} de una alfabetización del {dato} %")
     minimo_internet, tope_io = TOPE_IO_INTERNET
     for linea, f in paises:
         internet = numero(f.get("usuarios_internet"))
         if internet is not None and internet < minimo_internet and f["indice_operabilidad"] in ESCALA \
                 and int(f["indice_operabilidad"]) > tope_io:
-            errores.append(f"paises.csv línea {linea} ({f['codigo']}): IO {f['indice_operabilidad']} supera "
+            errores.append(f"{donde('paises.csv', linea, f)}: IO {f['indice_operabilidad']} supera "
                            f"el tope {tope_io} de un {internet} % de usuarios de internet")
     faltan = set(codigos_paises) ^ set(codigos_pos)
     if faltan:

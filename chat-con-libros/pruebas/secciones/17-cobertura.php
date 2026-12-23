@@ -65,10 +65,10 @@ $indiceBm = new Indice([
     ['otro', 'distinto'],
     ['alfa', 'beta', 'x', 'y', 'z', 'w', 'u', 'v', 'q', 'r', 's', 't'],
 ]);
-$bm = $indiceBm->buscarBm25(['alfa', 'beta'], 10);
-comprobar('BM25 deja solo los pasajes con alguna palabra de la consulta', count($bm) === 3 && !in_array(2, array_column($bm, 'pasaje'), true), json_encode($bm) ?: '');
-comprobar('BM25 satura la frecuencia: el pasaje corto con las dos palabras le gana al que repite una cinco veces', $bm[0]['pasaje'] === 1, json_encode($bm) ?: '');
-comprobar('BM25 pesa la longitud: con las mismas palabras, el pasaje corto le gana al largo', array_search(1, array_column($bm, 'pasaje'), true) < array_search(3, array_column($bm, 'pasaje'), true));
+$porBm25 = $indiceBm->buscarBm25(['alfa', 'beta'], 10);
+comprobar('BM25 deja solo los pasajes con alguna palabra de la consulta', count($porBm25) === 3 && !in_array(2, array_column($porBm25, 'pasaje'), true), json_encode($porBm25) ?: '');
+comprobar('BM25 satura la frecuencia: el pasaje corto con las dos palabras le gana al que repite una cinco veces', $porBm25[0]['pasaje'] === 1, json_encode($porBm25) ?: '');
+comprobar('BM25 pesa la longitud: con las mismas palabras, el pasaje corto le gana al largo', array_search(1, array_column($porBm25, 'pasaje'), true) < array_search(3, array_column($porBm25, 'pasaje'), true));
 comprobar('BM25 sin palabras conocidas no da nada, y repetir la consulta no suma dos veces', $indiceBm->buscarBm25(['nada'], 5) === [] && $indiceBm->buscarBm25(['alfa', 'alfa'], 5) === $indiceBm->buscarBm25(['alfa'], 5));
 
 echo "Búsqueda por párrafos con BM25 (BuscadorDePasajes)\n";
