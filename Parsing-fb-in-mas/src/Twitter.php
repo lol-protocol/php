@@ -30,12 +30,11 @@ final class Twitter extends Analizador
     protected function extraer(array $d, ?string $url): array
     {
         // «Ana Ejemplo (@anaejemplo) / X», «Ana Ejemplo (@anaejemplo) on Twitter»
-        [$nombre, $usuario] = self::nombreYUsuario($d['meta']['og:title'] ?? ($d['meta']['twitter:title'] ?? ($d['titulo'] ?? null)), '\w{1,15}');
-
-        return [
-            'usuario' => $usuario ?? $this->usuarioDeRuta($url),
-            'nombre' => $nombre,
-            'descripcion' => $d['meta']['og:description'] ?? ($d['meta']['twitter:description'] ?? null),
-        ];
+        return self::perfilDeTitulo(
+            $d['meta']['og:title'] ?? ($d['meta']['twitter:title'] ?? ($d['titulo'] ?? null)),
+            $d['meta']['og:description'] ?? ($d['meta']['twitter:description'] ?? null),
+            $this->usuarioDeRuta($url),
+            '\w{1,15}',
+        );
     }
 }
