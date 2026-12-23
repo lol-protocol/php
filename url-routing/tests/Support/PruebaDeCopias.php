@@ -12,24 +12,11 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class PruebaDeCopias extends TestCase
 {
-    protected string $dir;
+    use ConCarpetaDeCopias;
 
     protected function setUp(): void
     {
-        $this->dir = sys_get_temp_dir() . '/copias_test_' . bin2hex(random_bytes(4));
-        mkdir($this->dir . '/origen', 0777, true);
-    }
-
-    protected function tearDown(): void
-    {
-        foreach (glob($this->dir . '/{,*/}{*,.parcial}', GLOB_BRACE) ?: [] as $f) {
-            if (is_file($f)) {
-                @unlink($f);
-            }
-        }
-        foreach (['/copias', '/origen', ''] as $sub) {
-            @rmdir($this->dir . $sub);
-        }
+        $this->crearCarpeta('copias_test_');
     }
 
     /** A SQLite database with one persona, still open (so its WAL has not been folded into the file). */
@@ -53,23 +40,6 @@ abstract class PruebaDeCopias extends TestCase
         }
 
         return [$dsn, (string)getenv('TEST_PG_USER'), (string)getenv('TEST_PG_PASSWORD')];
-    }
-
-    // --- encrypted, with the real age -----------------------------------------------------------
-
-    /** @return array{string, string} [public key, path of the file holding the private one]; skips the test without age */
-    protected function clavesAge(): array
-    {
-        if (trim((string)shell_exec('command -v age age-keygen 2>/dev/null')) === '') {
-            $this->markTestSkipped('needs age and age-keygen on the PATH');
-        }
-        @mkdir($this->dir . '/origen', 0777, true);
-        $privada = $this->dir . '/origen/clave.txt';
-        shell_exec('age-keygen -o ' . escapeshellarg($privada) . ' 2>/dev/null');
-        preg_match('/age1[a-z0-9]{58}/', (string)file_get_contents($privada), $m);
-        $this->assertNotEmpty($m);
-
-        return [$m[0], $privada];
     }
 
     // --- vigilar: what a cron that stopped running never says -----------------------------------

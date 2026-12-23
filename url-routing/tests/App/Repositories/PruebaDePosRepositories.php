@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\App\Repositories;
 
+use App\Repositories\POS\OrdenRepository;
 use App\Support\Datos\Database;
 use PHPUnit\Framework\TestCase;
 use Tests\Support\TestDatabases;
@@ -24,6 +25,15 @@ abstract class PruebaDePosRepositories extends TestCase
     protected function db(string $driver): Database
     {
         return TestDatabases::seeded($driver, 'pos');
+    }
+
+    /** @return array{Database, OrdenRepository, array{id: int, codigo: int|string}} una base propia, su repositorio y una orden recién creada */
+    protected function conUnaOrden(string $driver): array
+    {
+        $db = TestDatabases::fresh($driver, 'pos', seed: true);
+        $repo = new OrdenRepository($db);
+
+        return [$db, $repo, $repo->crear(['CAM-AZ-M' => 1], 'Calle Prueba 123, Ciudad', 1)];
     }
 
     /** @return list<int> */

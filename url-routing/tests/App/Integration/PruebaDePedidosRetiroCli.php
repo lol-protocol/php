@@ -5,40 +5,26 @@ declare(strict_types=1);
 namespace Tests\App\Integration;
 
 use App\Repositories\Genealogy\RetiroRepository;
-use App\Support\Datos\Database;
-use App\Support\Datos\Migrator;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\ComandoDePrueba;
+use Tests\Support\ComandoConBase;
 
 /** Lo común de las pruebas de bin/pedidos-retiro.php: una base SQLite migrada, el comando como subproceso y un pedido con su antigüedad. */
 abstract class PruebaDePedidosRetiroCli extends TestCase
 {
-    use ComandoDePrueba;
+    use ComandoConBase;
 
-    protected string $archivo;
-    protected Database $db;
     protected RetiroRepository $repo;
 
     protected function setUp(): void
     {
-        $this->archivo = tempnam(sys_get_temp_dir(), 'pedidos_cli_') . '.sqlite';
-        $this->db = new Database('sqlite:' . $this->archivo);
-        (new Migrator($this->db, dirname(__DIR__, 3) . '/database/genealogy', 'genealogy'))->migrate();
+        $this->crearBase('pedidos_cli_');
         $this->repo = new RetiroRepository($this->db);
-    }
-
-    protected function tearDown(): void
-    {
-        foreach ([$this->archivo, $this->archivo . '-wal', $this->archivo . '-shm'] as $f) {
-            @unlink($f);
-        }
-        @unlink(substr($this->archivo, 0, -7));
     }
 
     /** @param list<string> $php options for the php binary itself (-d ...) @return array{0: int, 1: string, 2: string} exit code, stdout, stderr */
     protected function correr(array $args = [], array $env = [], array $php = []): array
     {
-        return $this->ejecutarComando('pedidos-retiro', $args, $env + ['DB_DSN_GENEALOGY' => 'sqlite:' . $this->archivo], $php);
+        return $this->ejecutarConBase('pedidos-retiro', $args, $env, $php);
     }
 
     protected function pedido(int $horas, string $detalle = 'Es falso.', string $contacto = 'quien@example.com'): int

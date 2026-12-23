@@ -58,33 +58,18 @@ abstract class PruebaDeSitio extends TestCase
         ?string $autorizacion = null,
         array $entorno = []
     ): array {
-        $cmd = [PHP_BINARY, '-d', 'display_errors=stderr', __DIR__ . '/request.php',
-            $host, $uri, $method, $postBody, $sessionId ?? '', $autorizacion ?? ''];
-
         // $entorno first: what a test passes wins over the defaults (e.g. a database of its own).
         $env = $entorno + [
             'DB_DSN_GENEALOGY' => 'sqlite:' . self::$dir . '/genealogy.sqlite',
             'DB_DSN_POS' => 'sqlite:' . self::$dir . '/pos.sqlite',
             'LOG_FILE' => self::$dir . '/app.log',
             'SITEMAP_ESTADO_DIR' => self::$dir . '/sitemaps',
-            'PATH' => (string)getenv('PATH'),
         ];
         if ($tokenConfigurado !== null) {
             $env['OWNER_TOKEN'] = $tokenConfigurado;
         }
 
-        $proc = proc_open($cmd, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env);
-        $body = (string)stream_get_contents($pipes[1]);
-        $stderr = (string)stream_get_contents($pipes[2]);
-        proc_close($proc);
-
-        $this->assertMatchesRegularExpression('/STATUS:\d{3}$/', $stderr, "No status for {$uri}; stderr: {$stderr}");
-        $this->assertStringNotContainsString('Warning', $stderr, "PHP warning on {$uri}: {$stderr}");
-        $this->assertStringNotContainsString('Deprecated', $stderr, "PHP deprecation on {$uri}: {$stderr}");
-
-        preg_match('/^SESSION:(.*)$/m', $stderr, $ms);
-
-        return [(int)substr($stderr, -3), $body, $ms[1] ?? ''];
+        return Proceso::pedido([$host, $uri, $method, $postBody, $sessionId ?? '', $autorizacion ?? ''], $env);
     }
 
     /**

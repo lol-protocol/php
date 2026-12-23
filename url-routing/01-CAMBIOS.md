@@ -256,3 +256,9 @@ Diagnóstico de lectura y después lo aprobado. D1, D2, D3 y D4 ya existían (pr
 - 📦 `PersonaCli`, `AssetOptimizer` (con `Assets/`), `Benchmark` (con `Medicion/`) y `RequestValidator` con su prueba: 745 líneas de código y 103 de pruebas que nada usaba. Lo pidió la persona. Qué era cada cosa y cómo reactivarla, en `_Garbage/README.md`.
 - 🧹 Con ellas salen sus dos variables de `.env.example`, su excepción de `phpstan.neon.dist` y sus menciones en la documentación. `Carpetas::publica()` queda `@deprecated`.
 - ➖ Se quedan en `src/` el monitoreo (`APM`) y `QueryCache`: podrían servir.
+
+## ♻️ Menos código repetido en las pruebas
+- ⚙️ `Proceso` lanza los procesos de verdad (comandos de `bin/` y pedidos al sitio), que seis archivos abrían a mano. Los pedidos de `ConPeticiones` fallan ahora también con un aviso `Deprecated`, como ya hacían los de `PruebaDeSitio`.
+- 🗃️ `ComandoConBase` (cuatro comandos con su base SQLite propia), `ConCarpetaDeCopias`, `ConEntornoDeAcceso`, `ConMigracionPendiente` (qué pasa con lo ya guardado cuando llega una migración) y `CatalogoGrande`.
+- 🛒 `agregar()` y `verCarrito()` en las pruebas del carrito, y `conUnaOrden()` en las de órdenes.
+- 🧪 Las mismas 1679 pruebas que antes, con las mismas comprobaciones.

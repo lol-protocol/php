@@ -16,7 +16,7 @@ final class CarritoTest extends PruebaDeCarrito
         $db = new Database('sqlite:' . self::$dir . '/pos.sqlite');
         $direccion = 'Calle Prueba 123, Guadalajara, JAL 44100, MX';
         [$sid, $token] = $this->primeSession();
-        $this->post(self::POS, '/c/1/', ['sku' => 'SUD-RO-M', 'cantidad' => '2'], $sid, $token);
+        $this->agregar('SUD-RO-M', 2, $sid, $token);
 
         try {
             $this->assertSame(303, $this->post(self::POS, '/p/1/', ['direccion' => $direccion], $sid, $token)[0]);
@@ -38,7 +38,7 @@ final class CarritoTest extends PruebaDeCarrito
             $this->assertSame(200, $codigo, 'the session that placed it');
             $this->assertStringContainsString($direccion, $pagina);
             $this->assertStringContainsString('¡Gracias!', $pagina);
-            $this->assertStringContainsString('El carrito está vacío.', $this->get(self::POS, '/c/', 'GET', '', $sid)[1]);
+            $this->assertStringContainsString('El carrito está vacío.', $this->verCarrito($sid));
             $this->assertSame(404, $this->get(self::POS, "/{$orden['codigo']}/")[0], 'anyone else');
         } finally {
             $db->execute("UPDATE variantes SET stock = 8 WHERE sku = 'SUD-RO-M'");
@@ -52,7 +52,7 @@ final class CarritoTest extends PruebaDeCarrito
     public function testCheckoutStepsNeedAnAddressFirst(): void
     {
         [$sid, $token] = $this->primeSession();
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '1'], $sid, $token);
+        $this->agregar('CAM-AZ-M', 1, $sid, $token);
 
         $this->assertSame(303, $this->get(self::POS, '/p/2/', 'GET', '', $sid)[0]);
         $this->assertSame(303, $this->post(self::POS, '/p/3/', [], $sid, $token)[0], 'no order without an address');
@@ -73,10 +73,10 @@ final class CarritoTest extends PruebaDeCarrito
     {
         [$sid, $token] = $this->primeSession();
 
-        [$codigo] = $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '2'], $sid, $token);
+        $codigo = $this->agregar('CAM-AZ-M', 2, $sid, $token);
         $this->assertSame(303, $codigo); // redirects to /c/ (not observable here: see Support/request.php)
 
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $body = $this->verCarrito($sid);
         $this->assertStringContainsString('Camiseta básica', $body);
         $this->assertStringContainsString('CAM-AZ-M', $body);
         $this->assertStringContainsString('$398.00 MXN', $body); // 2 x $199.00, subtotal and total both
@@ -86,14 +86,14 @@ final class CarritoTest extends PruebaDeCarrito
     {
         [$sid, $token] = $this->primeSession();
 
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '2'], $sid, $token);
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '3'], $sid, $token);
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $this->agregar('CAM-AZ-M', 2, $sid, $token);
+        $this->agregar('CAM-AZ-M', 3, $sid, $token);
+        $body = $this->verCarrito($sid);
         $this->assertMatchesRegularExpression('/name="cantidad"[^>]*value="5"/', $body);
 
         // CAM-AZ-M has 30 in stock (see seed data); asking for far more clamps instead of erroring.
-        $this->post(self::POS, '/c/1/', ['sku' => 'CAM-AZ-M', 'cantidad' => '999'], $sid, $token);
-        [, $body] = $this->get(self::POS, '/c/', 'GET', '', $sid);
+        $this->agregar('CAM-AZ-M', 999, $sid, $token);
+        $body = $this->verCarrito($sid);
         $this->assertMatchesRegularExpression('/name="cantidad"[^>]*value="30"/', $body);
     }
 }
