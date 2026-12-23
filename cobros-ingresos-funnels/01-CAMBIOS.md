@@ -287,3 +287,9 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	`cambio_de_tasa()` y `cotizacion_de_tasa()` en las vistas.
 - 🏷️ Nombres: los cuatro `ListadoDe…` usan `pagina()` y `exportar()` (antes también `listado()`, `todas()` y `todos()`); `$amount`, `$row` y
 	`$rows` pasan a `$monto`, `$fila` y `$filas`.
+
+## La devolución de una nota pasa a Operaciones (23-dic-2026)
+- ♻️ `NotasCreditoController` (125 → 93): registrar la devolución y auditarla pasa a `Operaciones/DevolucionDeNota`, como las demás
+	escrituras. La nota se vuelve a leer dentro de la transacción: si el cliente se anonimizó mientras el formulario se enviaba, la
+	auditoría no lleva su nombre.
+- 🧪 Dos devoluciones simultáneas de la misma nota se auditan una sola vez (`ConcurrenciaTest`), y la operación tiene sus pruebas.
