@@ -217,3 +217,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 - ♻️ `HistorialDeTasasController` (142 → 80): el CSV de las tasas (el nombre del archivo, los encabezados y las filas del resumen y del
 	historial, con sus celdas numéricas) pasa a `Exportaciones/CsvDeTasas` (77), como los demás CSV. El controlador queda con leer los
 	filtros y llamar a `Descarga::csv`. Mismos encabezados, mismos nombres de archivo y mismas cifras.
+
+## Vigésima pasada (23-dic-2026): archivos de más de 100 líneas
+- ♻️ `ClienteRepository` (153 → 129): la corrección a mano del rango de edad (`corregirRango()`, un UPDATE con el candado de la fila) pasa a
+	`RangoDeEdadDeCliente::corregir()` (43). `ClienteRepository` conserva leer, buscar y el alta, y sigue delegando en
+	`SelectoresDeCliente` para los desplegables. Misma consulta y mismas respuestas; cambian `CorreccionDeRango` y su prueba.
