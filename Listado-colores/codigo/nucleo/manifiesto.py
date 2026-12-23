@@ -14,6 +14,8 @@ import hashlib
 import json
 import re
 
+from avisos import Avisos
+
 # Versión X.Y.Z sin ceros a la izquierda, como en el versionado semántico.
 RE_ENTRADA = re.compile(r"## (0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*) - (\d{4}-\d{2}-\d{2})")
 
@@ -24,39 +26,45 @@ def sha256(texto):
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
 
 
+def _texto(version):
+    """La versión (una tupla de números) como «1.2.3»."""
+    return ".".join(map(str, version))
+
+
 def leer_changelog(texto, errores):
     """La versión más reciente de CHANGELOG.md ("1.0.0") o None si no hay ninguna entrada válida; los problemas se añaden a `errores`.
 
     Cada entrada es un encabezado «## X.Y.Z - AAAA-MM-DD» con texto debajo. Van de la más reciente a la más antigua: las
     versiones bajan estrictamente y las fechas no suben.
     """
+    av = Avisos("CHANGELOG.md", errores)
     entradas = []  # (versión, fecha, línea del encabezado, hay texto debajo)
     for n, linea in enumerate(texto.splitlines(), start=1):
         if linea.startswith("## "):
             coincide = RE_ENTRADA.fullmatch(linea)
             if not coincide:
-                errores.append(f"CHANGELOG.md línea {n}: el encabezado debe ser «## X.Y.Z - AAAA-MM-DD»: {linea!r}")
+                av.linea(n, f"el encabezado debe ser «## X.Y.Z - AAAA-MM-DD»: {linea!r}")
                 continue
             try:
                 fecha = datetime.date.fromisoformat(coincide[4])
             except ValueError:
-                errores.append(f"CHANGELOG.md línea {n}: fecha que no existe: {coincide[4]!r}")
+                av.linea(n, f"fecha que no existe: {coincide[4]!r}")
                 continue
             entradas.append([tuple(int(coincide[i]) for i in (1, 2, 3)), fecha, n, False])
         elif entradas and linea.strip():
             entradas[-1][3] = True
     if not entradas:
-        errores.append("CHANGELOG.md: no hay ninguna entrada «## X.Y.Z - AAAA-MM-DD»")
+        av.general("no hay ninguna entrada «## X.Y.Z - AAAA-MM-DD»")
         return None
     for version, _fecha, n, con_texto in entradas:
         if not con_texto:
-            errores.append(f"CHANGELOG.md línea {n}: la entrada {'.'.join(map(str, version))} no dice qué cambió")
+            av.linea(n, f"la entrada {_texto(version)} no dice qué cambió")
     for (nueva, fecha_nueva, _n, _t), (vieja, fecha_vieja, n, _t2) in zip(entradas, entradas[1:]):
         if nueva <= vieja:
-            errores.append(f"CHANGELOG.md línea {n}: las versiones deben bajar de arriba abajo, y {'.'.join(map(str, vieja))} no es menor que {'.'.join(map(str, nueva))}")
+            av.linea(n, f"las versiones deben bajar de arriba abajo, y {_texto(vieja)} no es menor que {_texto(nueva)}")
         if fecha_nueva < fecha_vieja:
-            errores.append(f"CHANGELOG.md línea {n}: las fechas no pueden subir de arriba abajo ({fecha_vieja} va después de {fecha_nueva})")
-    return ".".join(map(str, entradas[0][0]))
+            av.linea(n, f"las fechas no pueden subir de arriba abajo ({fecha_vieja} va después de {fecha_nueva})")
+    return _texto(entradas[0][0])
 
 
 def manifiesto(version, codigos, entradas, exportes):

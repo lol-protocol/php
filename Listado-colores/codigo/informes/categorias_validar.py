@@ -6,6 +6,7 @@ from md import exportables, orden_idiomas, texto_valido
 
 
 def validar(filas, anotada, lexico, codigos, conceptos, errores):
+    """Reglas de categorias.csv: formas, categorías, frase de ejemplo, orden y cobertura de los idiomas presentes."""
     av = Avisos("categorias.csv", errores)
     lemas = lemas_de(lexico)
     css = {f["nombre_ingles"] for f in anotada}
