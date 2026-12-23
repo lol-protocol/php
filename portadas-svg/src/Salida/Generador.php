@@ -27,7 +27,7 @@ final class Generador
      * @param list<string> $ocultas
      * @return list<string> nombres de los archivos escritos
      */
-    public static function escribir(Libro $libro, string $directorio, bool $textoATrazos = false, array $ocultas = []): array
+    public static function escribir(Libro $libro, string $carpeta, bool $textoATrazos = false, array $ocultas = []): array
     {
         // Todo se calcula antes de tocar el disco: si algo falla al dibujar, ni la carpeta cambia ni se crea.
         $medidas = new Disposicion($libro);
@@ -46,16 +46,16 @@ final class Generador
         }
         $contenidos[self::RESUMEN] = ResumenDeMedidas::de($libro, $medidas, $textoATrazos);
 
-        Archivos::crearCarpeta($directorio);
+        Archivos::crearCarpeta($carpeta);
         // Se quitan las piezas de una escritura anterior: si el libro cambió de solapas, el sobrelomo viejo
         // no puede quedarse junto a la cubierta nueva.
         foreach ([...array_keys(Piezas::TODAS), self::RESUMEN] as $archivo) {
-            Archivos::borrar("$directorio/$archivo");
+            Archivos::borrar("$carpeta/$archivo");
         }
         foreach ($contenidos as $archivo => $contenido) {
-            Archivos::guardar("$directorio/$archivo", $contenido);
+            Archivos::guardar("$carpeta/$archivo", $contenido);
         }
-        Archivos::guardar("$directorio/" . Huella::ARCHIVO, Huella::de($libro, $textoATrazos, $ocultas));
+        Archivos::guardar("$carpeta/" . Huella::ARCHIVO, Huella::de($libro, $textoATrazos, $ocultas));
 
         return array_keys($contenidos);
     }
@@ -86,8 +86,8 @@ final class Generador
      *
      * @param list<string> $ocultas
      */
-    public static function sinCambios(Libro $libro, string $directorio, bool $textoATrazos, array $ocultas = []): bool
+    public static function sinCambios(Libro $libro, string $carpeta, bool $textoATrazos, array $ocultas = []): bool
     {
-        return Huella::vigente($libro, $directorio, $textoATrazos, $ocultas);
+        return Huella::vigente($libro, $carpeta, $textoATrazos, $ocultas);
     }
 }
