@@ -10,7 +10,6 @@ Uso:
   python3 generar-tabla.py --comprobar       valida y sale con error si los archivos generados no están al día
   python3 generar-tabla.py --sqlite ruta.db  valida los CSV y construye una base SQLite (no regenera nada más)
   python3 generar-tabla.py --conllu ruta.conllu  valida y escribe las frases de ejemplo en CoNLL-U (no regenera nada más)
-  python3 generar-tabla.py --visor ruta.html     valida y escribe el visor de revisión, un HTML sin dependencias (no regenera nada más)
 """
 import sys
 from pathlib import Path

@@ -19,7 +19,6 @@ class DatosReales(unittest.TestCase):
         gt.validar_evidencia(real("evidencia"), real("anotada"), ids, errores, usadas)
         gt.validar_culturales(real("culturales"), real("anotada"), ids, errores, usadas)
         categorias.validar(real("categorias"), real("anotada"), real("lexico"), [c for c, _ in gt.IDIOMAS], gt.CONCEPTOS, errores)
-        revision.validar(real("revisiones"), [c for c, _ in gt.IDIOMAS], errores)
         self.assertEqual(errores, [])
         self.assertEqual(usadas, ids, "ninguna referencia sin usar")
 

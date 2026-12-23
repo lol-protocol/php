@@ -32,7 +32,6 @@ import exportes  # noqa: E402
 import exportes_sqlite  # noqa: E402
 import manifiesto  # noqa: E402
 import normalizacion  # noqa: E402
-import revision  # noqa: E402
 
 # El generador se llama generar-tabla.py (con guion): no se puede importar con `import`.
 _especificacion = importlib.util.spec_from_file_location("generar_tabla", AQUI / "generar-tabla.py")
@@ -54,7 +53,6 @@ def preparar():
     REAL["evidencia"] = gt.leer(gt.EVIDENCIA, gt.COLUMNAS_EVIDENCIA)
     REAL["culturales"] = gt.leer(gt.CULTURALES, gt.COLUMNAS_CULTURALES)
     REAL["categorias"] = gt.leer(gt.CATEGORIAS, categorias.COLUMNAS)
-    REAL["revisiones"] = gt.leer(gt.REVISIONES, revision.COLUMNAS)
     REAL["colisiones_revisadas"] = gt.leer(gt.COLISIONES_REVISADAS, gt.COLUMNAS_COLISIONES)
 
 
