@@ -8,8 +8,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Un comando que borra o cambia datos no corre si no entiende sus argumentos: antes "--ayuda", "--simular" o una
- * errata se ignoraban y purgar, migrar o recrear corrian igual.
+ * Un comando no corre si no entiende sus argumentos: antes "--ayuda", "--simular" o una errata se ignoraban y purgar,
+ * migrar o recrear corrian igual (y pagos_futuros, que solo lee, contestaba como si nada).
  */
 final class ArgumentosDeLosComandosTest extends TestCase
 {
@@ -20,6 +20,7 @@ final class ArgumentosDeLosComandosTest extends TestCase
         yield 'migrar con una errata' => ['migrar', ['--basline']];
         yield 'migrar con la bandera repetida' => ['migrar', ['--baseline', '--baseline']];
         yield 'recrear con un argumento' => ['recrear_con_datos_de_ejemplo', ['--simular']];
+        yield 'pagos futuros con un argumento' => ['pagos_futuros', ['--corregir']];
         yield 'tasas con el archivo vacio' => ['actualizar_tasas', ['--archivo=']];
         yield 'tasas con un valor en una bandera' => ['actualizar_tasas', ['--forzar=no']];
     }
@@ -38,7 +39,7 @@ final class ArgumentosDeLosComandosTest extends TestCase
     /** @return iterable<string, array{string}> */
     public static function comandos(): iterable
     {
-        foreach (['purgar_anonimizados', 'migrar', 'recrear_con_datos_de_ejemplo'] as $comando) {
+        foreach (['purgar_anonimizados', 'migrar', 'recrear_con_datos_de_ejemplo', 'pagos_futuros'] as $comando) {
             yield $comando => [$comando];
         }
     }

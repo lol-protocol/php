@@ -309,3 +309,8 @@ Sobre `master` con la suite completa (unas 1000 pruebas) y PHPStan sin errores. 
 	namespaces y los `use`; ninguna clase cambia de nombre ni de contenido.
 - 🧪 `TextoVisibleTest` y `ReadmeNombraLoQueHayTest` miran también las carpetas nuevas, y otra prueba exige que el README nombre cada clase
 	bajo la suya.
+
+## Referencias que quedaron viejas (23-dic-2026)
+- 🐛 `bin/pagos_futuros.php` era el único comando que ignoraba `--ayuda` y los argumentos mal escritos.
+- 📝 El comando de `02-PENDIENTES.md` no veía `src/Repositories/*/`; `00-CONTEXTO_IA.md` decía que fusionar lo decide la
+  persona y le faltaban operaciones; el árbol del README repetía `Anulable` y `NotaCreditoRepository`.
