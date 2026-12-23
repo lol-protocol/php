@@ -486,9 +486,9 @@
    "libertad_fh": "no libre",
    "democracia_eiu": 24.9,
    "corrupcion_cpi": 53,
-   "indice_genealogia": 1,
+   "indice_genealogia": 2,
    "indice_operabilidad": 3,
-   "prioridad_genealogia": 3,
+   "prioridad_genealogia": 6,
    "excluido_genealogia": false,
    "comentarios": "Reino pequeño; árabe e inglés; registros poco públicos; control estatal de internet (no libre según Freedom House)",
    "idiomas": [
@@ -930,7 +930,7 @@
    "indice_operabilidad": 3,
    "prioridad_genealogia": 3,
    "excluido_genealogia": false,
-   "comentarios": "Monarquía absoluta con código penal islámico desde 2019; mercado muy pequeño",
+   "comentarios": "Monarquía absoluta con código penal islámico desde 2019; registro civil centralizado y sin acceso abierto en línea (nacimientos desde 1932); mercado muy pequeño",
    "idiomas": [
     "malayo",
     "inglés"
@@ -1198,9 +1198,9 @@
    "libertad_fh": "no libre",
    "democracia_eiu": 32.4,
    "corrupcion_cpi": 59,
-   "indice_genealogia": 1,
+   "indice_genealogia": 2,
    "indice_operabilidad": 3,
-   "prioridad_genealogia": 3,
+   "prioridad_genealogia": 6,
    "excluido_genealogia": false,
    "comentarios": "Muy rico y estable; registros poco públicos; árabe e inglés; control estatal de internet (no libre según Freedom House)",
    "idiomas": [
@@ -1333,9 +1333,9 @@
    "libertad_fh": "no libre",
    "democracia_eiu": 22.7,
    "corrupcion_cpi": 43,
-   "indice_genealogia": 5,
+   "indice_genealogia": 4,
    "indice_operabilidad": 2,
-   "prioridad_genealogia": 10,
+   "prioridad_genealogia": 8,
    "excluido_genealogia": false,
    "comentarios": "Gran tradición de jiapu, pero cortafuegos, licencias y localización obligatoria de datos; difícil de operar",
    "idiomas": [
@@ -1536,9 +1536,9 @@
    "libertad_fh": "libre",
    "democracia_eiu": 80.1,
    "corrupcion_cpi": 64,
-   "indice_genealogia": 5,
+   "indice_genealogia": 4,
    "indice_operabilidad": 5,
-   "prioridad_genealogia": 25,
+   "prioridad_genealogia": 20,
    "excluido_genealogia": false,
    "comentarios": "Tradición de jokbo muy fuerte; registros familiares parcialmente digitalizados; coreano; ley de datos (PIPA) estricta",
    "idiomas": [
@@ -3094,7 +3094,7 @@
    "indice_operabilidad": 5,
    "prioridad_genealogia": 25,
    "excluido_genealogia": false,
-   "comentarios": "Gran diáspora irlandesa; inglés; sede europea de muchas tecnológicas y de su autoridad de datos",
+   "comentarios": "Gran diáspora irlandesa; censos de 1901 y 1911 y registros civiles históricos gratuitos en línea; inglés; sede europea de muchas tecnológicas y de su autoridad de datos",
    "idiomas": [
     "inglés",
     "irlandés"
@@ -3665,9 +3665,9 @@
    "libertad_fh": "parcial",
    "democracia_eiu": 38.0,
    "corrupcion_cpi": 46,
-   "indice_genealogia": 1,
+   "indice_genealogia": 2,
    "indice_operabilidad": 4,
-   "prioridad_genealogia": 4,
+   "prioridad_genealogia": 8,
    "excluido_genealogia": false,
    "comentarios": "Estable y solvente; sin registros civiles públicos de acceso abierto; árabe e inglés",
    "idiomas": [
@@ -4924,11 +4924,11 @@
    "libertad_fh": "no libre",
    "democracia_eiu": 30.0,
    "corrupcion_cpi": 55,
-   "indice_genealogia": 1,
+   "indice_genealogia": 2,
    "indice_operabilidad": 3,
-   "prioridad_genealogia": 3,
+   "prioridad_genealogia": 6,
    "excluido_genealogia": false,
-   "comentarios": "Estable; restricciones a contenidos en línea; árabe e inglés; control estatal de internet (no libre según Freedom House)",
+   "comentarios": "Estable; sin registros civiles públicos de acceso abierto; restricciones a contenidos en línea; árabe e inglés; control estatal de internet (no libre según Freedom House)",
    "idiomas": [
     "árabe",
     "inglés"

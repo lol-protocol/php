@@ -6,10 +6,9 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Australia | estado | Oceanía | 26.7 | 315.07 | 0.958 | 64610 | 60461 | 96.1 | 1.6 | libre | 89.6 | 77 | 5 | 5 | 25 | no | Registros británicos muy buenos; inglés; regulación de privacidad madura |
 | Canadá | estado | América | 39.7 | 115.85 | 0.939 | 55016 | 57517 | 94.4 | 3.4 | libre | 92.4 | 75 | 5 | 5 | 25 | no | Registros civiles y de inmigración muy buenos; inglés y francés; leyes de privacidad fuertes (PIPEDA) |
-| Corea del Sur | estado | Asia | 51.7 | 318.82 | 0.937 | 36239 | 50414 | 97.9 | 3.9 | libre | 80.1 | 64 | 5 | 5 | 25 | no | Tradición de jokbo muy fuerte; registros familiares parcialmente digitalizados; coreano; ley de datos (PIPA) estricta |
 | Dinamarca | estado | Europa | 5.98 | 66.77 | 0.962 | 71026 | 71455 | 99.8 | 2.1 | libre | 91.5 | 90 | 5 | 5 | 25 | no | Registros de la iglesia y censos muy completos; danés e inglés muy extendido; RGPD |
 | Estados Unidos | estado | América | 345.4 | 1360.30 | 0.938 | 86170 | 74159 | 94.7 | 0.9 | libre | 79.2 | 65 | 5 | 5 | 25 | no | Mayor mercado y diáspora; registros censales y de inmigración accesibles; inglés; privacidad regulada por estado |
-| Irlanda | estado | Europa | 5.26 | 128.37 | 0.949 | 112895 | 115505 | 97.2 | 13.6 | libre | 90.5 | 77 | 5 | 5 | 25 | no | Gran diáspora irlandesa; inglés; sede europea de muchas tecnológicas y de su autoridad de datos |
+| Irlanda | estado | Europa | 5.26 | 128.37 | 0.949 | 112895 | 115505 | 97.2 | 13.6 | libre | 90.5 | 77 | 5 | 5 | 25 | no | Gran diáspora irlandesa; censos de 1901 y 1911 y registros civiles históricos gratuitos en línea; inglés; sede europea de muchas tecnológicas y de su autoridad de datos |
 | Noruega | estado | Europa | 5.58 | 42.91 | 0.970 | 89889 | 90086 | 99.0 | 2.2 | libre | 98.1 | 81 | 5 | 5 | 25 | no | Registros de la iglesia y censos muy completos; noruego e inglés; RGPD |
 | Países Bajos | estado | Europa | 18.2 | 118.91 | 0.955 | 67465 | 70674 | 97.0 | 3.5 | libre | 89.6 | 78 | 5 | 5 | 25 | no | Archivos de estado civil y de la Compañía de las Indias muy buenos; neerlandés e inglés; RGPD |
 | Portugal | estado | Europa | 10.4 | 194.96 | 0.890 | 29328 | 41571 | 88.5 | 17.3 | libre | 79 | 57 | 5 | 5 | 25 | no | Torre do Tombo y registros parroquiales muy completos; vínculo con la diáspora de Brasil; portugués; RGPD |
@@ -17,6 +16,7 @@
 | Suecia | estado | Europa | 10.6 | 89.51 | 0.959 | 57223 | 62845 | 95.8 | 2.1 | libre | 92.6 | 80 | 5 | 5 | 25 | no | Registros parroquiales y censales digitalizados; sueco e inglés; RGPD |
 | Alemania | estado | Europa | 84.6 | 1059.40 | 0.959 | 56104 | 62687 | 93.5 | 5.1 | libre | 86.7 | 75 | 4 | 5 | 20 | no | Archivos y registros de muy buena calidad; RGPD muy exigente; alemán |
 | Austria | estado | Europa | 9.12 | 166.67 | 0.930 | 58269 | 64394 | 91.9 | 4.7 | libre | 81.6 | 67 | 4 | 5 | 20 | no | Archivos eclesiásticos y civiles muy buenos; alemán; RGPD |
+| Corea del Sur | estado | Asia | 51.7 | 318.82 | 0.937 | 36239 | 50414 | 97.9 | 3.9 | libre | 80.1 | 64 | 4 | 5 | 20 | no | Tradición de jokbo muy fuerte; registros familiares parcialmente digitalizados; coreano; ley de datos (PIPA) estricta |
 | Finlandia | estado | Europa | 5.62 | 27.58 | 0.948 | 53156 | 56246 | 93.7 | 3.2 | libre | 92 | 88 | 4 | 5 | 20 | no | Registros parroquiales digitalizados muy completos; finlandés y sueco; RGPD |
 | Italia | estado | Europa | 59.3 | 1488.42 | 0.915 | 40430 | 52726 | 89.2 | 5.0 | libre | 77.4 | 54 | 5 | 4 | 20 | no | Portal Antenati con registros civiles digitalizados; diáspora gigantesca en América; italiano; burocracia lenta |
 | Nueva Zelanda | estado | Oceanía | 5.21 | 9.70 | 0.938 | 49432 | 49084 | 93.5 | 13.0 | libre | 92.5 | 83 | 4 | 5 | 20 | no | Registros británicos y maoríes; inglés; regulación de privacidad madura |
@@ -68,7 +68,6 @@
 | Taiwán | entidad disputada | Asia | 23.2 | 86.00 | — | — | 74420 | — | 3.6 | libre | 89.4 | 67 | 3 | 4 | 12 | no | Registros familiares tradicionales muy estructurados; chino tradicional; reconocimiento internacional limitado |
 | Trinidad y Tobago | estado | América | 1.51 | 3.00 | 0.807 | 18733 | 31194 | 82.2 | 21.5 | libre | 71.6 | 41 | 3 | 4 | 12 | no | Inglés; diáspora india y africana; registros coloniales británicos y franceses |
 | Uruguay | estado | América | 3.39 | 8.84 | 0.862 | 24308 | 31059 | 92.0 | 7.8 | libre | 86.1 | 76 | 3 | 4 | 12 | no | Registros civiles digitalizados; diáspora europea; español; estable |
-| China | estado | Asia | 1419.3 | 16062.47 | 0.797 | 13293 | 22687 | 91.6 | 0.8 | no libre | 22.7 | 43 | 5 | 2 | 10 | no | Gran tradición de jiapu, pero cortafuegos, licencias y localización obligatoria de datos; difícil de operar |
 | Liechtenstein | estado | Europa | 0.040 | 3.00 | 0.938 | 220167 | — | 98.3 | 0.9 | libre | — | — | 2 | 5 | 10 | no | Muy pequeño; alemán; sistema bancario muy regulado; RGPD |
 | Mónaco | estado | Europa | 0.039 | 0.48 | — | 288002 | 462639 | 99.0 | 94.9 | libre | — | — | 2 | 5 | 10 | no | Muy pequeño; francés; sistema bancario muy regulado |
 | Armenia | estado | Asia | 2.97 | 41.67 | 0.811 | 8556 | 19403 | 81.3 | 21.4 | parcial | 53.5 | 47 | 3 | 3 | 9 | no | Diáspora grande; registros dispersos; mercado pequeño; ruso e inglés muy usados; fronteras cerradas con Turquía y Azerbaiyán |
@@ -90,8 +89,10 @@
 | Tonga | estado | Oceanía | 0.104 | 0.79 | 0.769 | 6215 | 7076 | 67.4 | 51.1 | libre | — | — | 3 | 3 | 9 | no | Monarquía; muy pequeño y aislado; tongano e inglés; 51 % de la población emigrada (Nueva Zelanda, Australia, EE. UU.); el linaje ordena el rango social y hay fuerte presencia SUD |
 | Andorra | estado | Europa | 0.082 | 0.38 | 0.913 | 49357 | 64631 | 94.4 | 2.4 | libre | — | — | 2 | 4 | 8 | no | Muy pequeño; catalán y español; mercado reducido |
 | Antigua y Barbuda | estado | América | 0.094 | 1.02 | 0.851 | 23060 | 28474 | 72.7 | 14.0 | libre | — | — | 2 | 4 | 8 | no | Muy pequeño; inglés; sector financiero y de juego offshore con regulación propia |
+| China | estado | Asia | 1419.3 | 16062.47 | 0.797 | 13293 | 22687 | 91.6 | 0.8 | no libre | 22.7 | 43 | 4 | 2 | 8 | no | Gran tradición de jiapu, pero cortafuegos, licencias y localización obligatoria de datos; difícil de operar |
 | Dominica | estado | América | 0.066 | 0.36 | 0.761 | 10405 | 18278 | 82.0 | 32.3 | libre | — | 60 | 2 | 4 | 8 | no | Muy pequeño; inglés; economía de servicios y agricultura |
 | Granada | estado | América | 0.117 | 2.34 | 0.791 | 11529 | 17129 | 70.2 | 22.4 | libre | — | 56 | 2 | 4 | 8 | no | Muy pequeño; inglés; economía de servicios y turismo |
+| Kuwait | estado | Asia | 4.93 | 21.73 | 0.852 | 32856 | 47777 | 100.0 | 3.4 | parcial | 38 | 46 | 2 | 4 | 8 | no | Estable y solvente; sin registros civiles públicos de acceso abierto; árabe e inglés |
 | Montenegro | estado | Europa | 0.638 | 8.91 | 0.862 | 13270 | 27043 | 88.9 | 14.2 | parcial | 57.7 | 46 | 2 | 4 | 8 | no | Pequeño; registros parroquiales y civiles limitados; montenegrino y serbio; usa el euro |
 | San Cristóbal y Nieves | estado | América | 0.047 | 0.45 | 0.840 | 23961 | 30966 | 76.9 | 29.6 | libre | — | — | 2 | 4 | 8 | no | Muy pequeño; inglés; programas de ciudadanía por inversión con controles reforzados |
 | San Marino | estado | Europa | 0.034 | 0.33 | 0.915 | 59871 | 73507 | 97.4 | 5.9 | libre | — | — | 2 | 4 | 8 | no | Muy pequeño; italiano; registros italianos; mercado reducido |
@@ -101,8 +102,10 @@
 | Albania | estado | Europa | 2.79 | 60.72 | 0.810 | 11374 | 17991 | 85.9 | 43.6 | parcial | 60.8 | 42 | 2 | 3 | 6 | no | Registros parroquiales dispersos; mercado pequeño; diáspora grande en Italia, Grecia y EE. UU; corrupción percibida alta (CPI 42) |
 | Angola | estado | África | 37.9 | 175.49 | 0.616 | 2721 | 7250 | 40.7 | 1.6 | no libre | 36.6 | 32 | 2 | 3 | 6 | no | Diáspora portuguesa histórica; registros civiles de acceso irregular; restricciones cambiarias |
 | Arabia Saudita | estado | Asia | 34.0 | 445.83 | 0.900 | 35528 | 64482 | 100.0 | 0.7 | no libre | 20.8 | 59 | 2 | 3 | 6 | no | Sin registros civiles públicos de acceso abierto; control de contenido en línea; árabe; control estatal de internet (no libre según Freedom House) |
+| Baréin | estado | Asia | 1.61 | 3.86 | 0.899 | 29717 | 57820 | 100.0 | 3.6 | no libre | 24.9 | 53 | 2 | 3 | 6 | no | Reino pequeño; árabe e inglés; registros poco públicos; control estatal de internet (no libre según Freedom House) |
 | Bolivia | estado | América | 12.4 | 348.70 | 0.733 | 4421 | 9844 | 79.7 | 6.3 | parcial | 50.8 | 28 | 3 | 2 | 6 | no | Crisis de divisas y control del tipo de cambio; español y quechua |
 | Botsuana | estado | África | 2.52 | 13.99 | 0.731 | 7650 | 18932 | 57.5 | 0.7 | libre | 76.2 | 57 | 2 | 3 | 6 | no | Estable y en inglés; población pequeña; pocos registros digitalizados; conectividad limitada |
+| Catar | estado | Asia | 3.05 | 1.13 | 0.886 | 75685 | 116159 | 98.1 | 0.7 | no libre | 32.4 | 59 | 2 | 3 | 6 | no | Muy rico y estable; registros poco públicos; árabe e inglés; control estatal de internet (no libre según Freedom House) |
 | Comoras | estado | África | 0.867 | 2.78 | 0.603 | 1858 | 3516 | 32.5 | 42.4 | parcial | 30.9 | 21 | 2 | 3 | 6 | no | Pequeño archipiélago; registros civiles precarios; francés y árabe; infraestructura de pagos y conectividad limitadas; 42 % de la población emigrada, sobre todo a Francia |
 | Costa de Marfil | estado | África | 31.9 | 142.50 | 0.582 | 2728 | 6512 | 41.4 | 3.8 | parcial | 41.1 | 45 | 2 | 3 | 6 | no | Economía estable; francés; registros civiles con poca digitalización; infraestructura de pagos limitada (domina el dinero móvil) |
 | Ecuador | estado | América | 18.1 | 240.99 | 0.777 | 6827 | 14343 | 77.2 | 6.9 | libre | 61.3 | 32 | 2 | 3 | 6 | no | Dolarizado desde 2000; inseguridad creciente; registros civiles en digitalización; español |
@@ -128,6 +131,7 @@
 | Marruecos | estado | África | 38.1 | 444.62 | 0.710 | 4153 | 8869 | 91.2 | 9.5 | parcial | 50.4 | 37 | 2 | 3 | 6 | no | Francés y árabe; registros civiles en digitalización; restricciones a la prensa; conflicto del Sáhara Occidental |
 | Nauru | estado | Oceanía | 0.012 | 0.69 | 0.703 | 14048 | 12461 | 83.0 | 20.8 | libre | — | — | 2 | 3 | 6 | no | Muy pequeño; dependencia financiera exterior; inglés y nauruano; 21 % de la población emigrada; clanes matrilineales |
 | Nigeria | estado | África | 232.7 | 1243.89 | 0.560 | 1084 | 5593 | 41.2 | 0.9 | parcial | 41 | 26 | 2 | 3 | 6 | no | Gran mercado y diáspora; inseguridad y control cambiario inestable; inglés |
+| Omán | estado | Asia | 5.28 | 56.96 | 0.858 | 20285 | 37709 | 95.3 | 0.3 | no libre | 30 | 55 | 2 | 3 | 6 | no | Estable; sin registros civiles públicos de acceso abierto; restricciones a contenidos en línea; árabe e inglés; control estatal de internet (no libre según Freedom House) |
 | Palaos | estado | Oceanía | 0.018 | 1.45 | 0.786 | 18169 | 15797 | 83.9 | 15.1 | libre | — | — | 2 | 3 | 6 | no | Muy pequeño; dependencia de EE. UU.; inglés; registros sin digitalizar; 15 % de la población emigrada; clanes matrilineales |
 | Ruanda | estado | África | 14.3 | 64.49 | 0.578 | 1060 | 3063 | 31.7 | 3.8 | no libre | 31 | 57 | 2 | 3 | 6 | no | Estable pero con restricciones a la prensa; registros digitalizados con avance; inglés y francés |
 | Samoa | estado | Oceanía | 0.218 | 0.94 | 0.708 | 5393 | 6341 | — | 54.7 | libre | — | — | 2 | 3 | 6 | no | Pequeño; samoano e inglés; diáspora en Nueva Zelanda y EE. UU.; conectividad y pagos limitados por su aislamiento |
@@ -147,17 +151,14 @@
 | Camerún | estado | África | 29.1 | 170.78 | 0.588 | 1830 | 4871 | 46.3 | 1.4 | no libre | 27.7 | 26 | 2 | 2 | 4 | no | Crisis anglófona en el oeste; restricciones de internet en episodios de protesta; francés e inglés |
 | Etiopía | estado | África | 132.1 | 595.40 | 0.497 | 1134 | 2758 | 21.9 | 0.9 | no libre | 33.8 | 37 | 2 | 2 | 4 | no | Conflicto en Tigré y Amhara; control cambiario; restricciones de internet en episodios de crisis; amárico |
 | Honduras | estado | América | 10.8 | 112.93 | 0.645 | 3416 | 6468 | 58.6 | 12.9 | parcial | 53.6 | 22 | 2 | 2 | 4 | no | Violencia y crimen organizado; crisis política y fiscal; registros civiles en digitalización; español |
-| Kuwait | estado | Asia | 4.93 | 21.73 | 0.852 | 32856 | 47777 | 100.0 | 3.4 | parcial | 38 | 46 | 1 | 4 | 4 | no | Estable y solvente; sin registros civiles públicos de acceso abierto; árabe e inglés |
 | Nicaragua | estado | América | 6.92 | 129.64 | 0.706 | 2848 | 7497 | 61.4 | 13.1 | no libre | 36 | 14 | 2 | 2 | 4 | no | Represión de medios y ONG; sanciones de EE. UU.; control de internet; español |
 | Pakistán | estado | Asia | 251.3 | 1558.46 | 0.544 | 1479 | 5439 | 57.3 | 2.8 | parcial | 43.1 | 27 | 2 | 2 | 4 | no | Restricciones de internet y de medios; crisis de divisas; registros civiles limitados; urdu e inglés |
 | Túnez | estado | África | 12.3 | 246.58 | 0.746 | 4188 | 12623 | 76.5 | 5.8 | parcial | 65.9 | 39 | 2 | 2 | 4 | no | Deterioro de libertades desde 2021; restricciones a ONG y prensa; francés y árabe |
 | Zimbabue | estado | África | 16.6 | 60.05 | 0.598 | 2496 | 3442 | 41.6 | 9.1 | no libre | 31.6 | 21 | 2 | 2 | 4 | no | Inestabilidad monetaria y control cambiario; sanciones de EE. UU. selectivas; inglés |
 | Bangladés | estado | Asia | 173.6 | 1689.02 | 0.685 | 2593 | 8242 | 53.4 | 5.0 | parcial | 59.9 | 23 | 1 | 3 | 3 | no | Mercado enorme; registros civiles en papel; control de redes sociales en episodios de crisis; bengalí |
-| Baréin | estado | Asia | 1.61 | 3.86 | 0.899 | 29717 | 57820 | 100.0 | 3.6 | no libre | 24.9 | 53 | 1 | 3 | 3 | no | Reino pequeño; árabe e inglés; registros poco públicos; control estatal de internet (no libre según Freedom House) |
 | Benín | estado | África | 14.5 | 274.36 | 0.515 | 1485 | 3721 | 34.0 | 5.0 | parcial | 45.8 | 45 | 1 | 3 | 3 | no | Francés; registros civiles con baja digitalización; infraestructura de pagos limitada |
-| Brunéi | estado | Asia | 0.463 | 0.84 | 0.837 | 33153 | 76617 | 96.3 | 10.1 | no libre | — | 60 | 1 | 3 | 3 | no | Monarquía absoluta con código penal islámico desde 2019; mercado muy pequeño |
+| Brunéi | estado | Asia | 0.463 | 0.84 | 0.837 | 33153 | 76617 | 96.3 | 10.1 | no libre | — | 60 | 1 | 3 | 3 | no | Monarquía absoluta con código penal islámico desde 2019; registro civil centralizado y sin acceso abierto en línea (nacimientos desde 1932); mercado muy pequeño |
 | Bután | estado | Asia | 0.792 | 4.38 | 0.698 | 4228 | 14645 | 91.3 | 8.4 | parcial | 57.1 | 72 | 1 | 3 | 3 | no | Controles de turismo y de visados; mercado muy pequeño; dzongkha e inglés |
-| Catar | estado | Asia | 3.05 | 1.13 | 0.886 | 75685 | 116159 | 98.1 | 0.7 | no libre | 32.4 | 59 | 1 | 3 | 3 | no | Muy rico y estable; registros poco públicos; árabe e inglés; control estatal de internet (no libre según Freedom House) |
 | Gabón | estado | África | 2.54 | 17.24 | 0.733 | 8230 | 18703 | 68.7 | 2.4 | no libre | 35.4 | 27 | 1 | 3 | 3 | no | Petróleo; francés; registros civiles poco digitalizados; golpe militar en 2023 |
 | Islas Marshall | estado | Oceanía | 0.038 | 2.41 | 0.733 | 7590 | 6787 | 65.9 | 1.1 | libre | — | — | 1 | 3 | 3 | no | Estado asociado a EE. UU.; muy pequeño; inglés y marshalés; conectividad y pagos limitados por su aislamiento |
 | Islas Salomón | estado | Oceanía | 0.819 | 1.69 | 0.584 | 1934 | 2524 | 29.0 | 1.0 | libre | — | 43 | 1 | 3 | 3 | no | Pequeño y aislado; inglés; registros civiles escasos |
@@ -166,7 +167,6 @@
 | Mauritania | estado | África | 5.17 | 40.81 | 0.563 | 2105 | 6259 | 45.8 | 1.8 | parcial | 39.2 | 30 | 1 | 3 | 3 | no | Gobierno militar en el pasado; árabe y francés; registros civiles limitados |
 | Micronesia | estado | Oceanía | 0.113 | 6.23 | 0.615 | 4252 | 3814 | 39.5 | 12.0 | libre | — | — | 1 | 3 | 3 | no | Estado asociado a EE. UU.; muy pequeño; inglés; alta dependencia de ayuda |
 | Mongolia | estado | Asia | 3.48 | 135.76 | 0.747 | 6751 | 16223 | 85.1 | 5.1 | libre | 64.8 | 33 | 1 | 3 | 3 | no | Régimen parlamentario; registros civiles en digitalización; mongol y ruso |
-| Omán | estado | Asia | 5.28 | 56.96 | 0.858 | 20285 | 37709 | 95.3 | 0.3 | no libre | 30 | 55 | 1 | 3 | 3 | no | Estable; restricciones a contenidos en línea; árabe e inglés; control estatal de internet (no libre según Freedom House) |
 | Papúa Nueva Guinea | estado | Oceanía | 10.6 | 217.15 | 0.576 | 2912 | 4206 | 18.8 | 0.3 | parcial | 61 | 31 | 1 | 3 | 3 | no | Inglés y tok pisin; conectividad limitada; corrupción y violencia tribal |
 | Timor Oriental | estado | Asia | 1.40 | 10.17 | 0.634 | 1332 | 4330 | 35.0 | 7.8 | libre | 70.6 | 44 | 1 | 3 | 3 | no | Pequeño y en desarrollo; portugués y tetun; dependencia del petróleo |
 | Tuvalu | estado | Oceanía | 0.010 | 0.93 | 0.689 | 6345 | 5812 | — | 12.8 | libre | — | — | 1 | 3 | 3 | no | Muy pequeño; inglés y tuvaluano; conectividad limitada |

@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 /** `env` is the module's tests/helpers/cache-texts-env.js. */
 export function defineCacheTextsRun(env) {
-  const { index, index_of, run, skip } = env; // env.dataDir and env.pageDir are set once the files are ready: read them when used
+  const { index, run, skip } = env; // env.dataDir and env.pageDir are set once the files are ready: read them when used
   test("--dry-run lists the plan without touching the network or disk", { skip }, () => {
     const { stdout, status } = run(["--dry-run"]);
     assert.equal(status, 0);

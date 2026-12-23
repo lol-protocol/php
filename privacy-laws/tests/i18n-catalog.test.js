@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CONFIDENCE_LEVELS, DATA_STATUSES, FRAMEWORKS, REGIONS } from "../scripts/lib/dataset.js";
 import { COMPARE_CRITERIA, FLAG_ORDER, FRAMEWORK_ORDER, SEARCH_SCOPES } from "../app/lib/domain.js";
-import { DEFAULT_LANGUAGE, LANGUAGES, TRANSLATIONS, appCode, dataset, english, placeholders, plural, read } from "./helpers/i18n-env.js";
+import { DEFAULT_LANGUAGE, LANGUAGES, TRANSLATIONS, appCode, english, placeholders, read } from "./helpers/i18n-env.js";
 
 test("languages use three-letter ISO 639-2 codes", () => {
   assert.deepEqual(Object.keys(LANGUAGES), ["eng", "spa", "fra", "deu", "por"]);

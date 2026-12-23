@@ -13,7 +13,7 @@ export function defineReadme({ loadMaster, P, root }) {
 
   test("the README's counts are the master CSV's", () => {
     const m = readme.match(new RegExp(`\\((\\d+) laws, (\\d+) ${P.bundleKey}\\)`));
-    assert.ok(m, `missing the \"(N laws, M ${P.bundleKey})\" line`);
+    assert.ok(m, `missing the "(N laws, M ${P.bundleKey})" line`);
     assert.deepEqual([Number(m[1]), Number(m[2])], [records.length, new Set(records.map((r) => r.country_code)).size]);
   });
 
