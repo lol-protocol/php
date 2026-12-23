@@ -1,5 +1,5 @@
 // The change history (changes.csv): checking it, and working it out from two versions of the master CSV.
-import { CHANGES_FILE, CHANGE_COLUMNS, COUNTRY_FIELDS, ROW_CHANGE } from "./names.js";
+import { CHANGES_FILE, CHANGE_COLUMNS, ROW_CHANGE, isContentField } from "./names.js";
 import { isRealDate } from "./checks.js";
 
 export function makeChanges({ columns, metaFields }) {
@@ -43,7 +43,7 @@ export function makeChanges({ columns, metaFields }) {
         removed.splice(removed.indexOf(sameCountryRemoved[0]), 1);
       }
     }
-    const fields = columns.filter((c) => !metaFields.includes(c) && !COUNTRY_FIELDS.includes(c));
+    const fields = columns.filter((c) => isContentField(c, { columns, metaFields }));
     for (const [old, row] of pairs) {
       for (const field of fields) {
         if (!(field in old) || !(field in row) || old[field] === row[field]) continue;

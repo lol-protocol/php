@@ -6,7 +6,7 @@ import { groupFacts } from "./read.js";
 import { makeUpsertSource } from "./upsert-source.js";
 
 export function createApplyResearch({ dataset, parse }) {
-  const { COLUMNS, MASTER_CSV, REQUIRED_FIELDS, TRANSLATED_FIELDS, loadMaster, loadSources, todayIso, validateRecords, writeCsv, writeSources } = dataset;
+  const { COLUMNS, META_FIELDS, MASTER_CSV, REQUIRED_FIELDS, TRANSLATED_FIELDS, loadMaster, loadSources, todayIso, validateRecords, writeCsv, writeSources } = dataset;
 
   // Only the descriptive values carry the mark in their text; names, dates, URLs and the enumerated columns stay plain
   // (a mark there would break their format), and the confidence of their source says the same.
@@ -16,7 +16,7 @@ export function createApplyResearch({ dataset, parse }) {
     const { records } = loadMaster(MASTER_CSV);
     const side = loadSources(MASTER_CSV);
     const report = { added: [], patched: [], skipped: [], nolaw: [] };
-    const ctx = { COLUMNS, REQUIRED_FIELDS, validateRecords, mark, upsertSource: makeUpsertSource({ records, side, today }), records, batch, report, today };
+    const ctx = { COLUMNS, REQUIRED_FIELDS, validateRecords, mark, upsertSource: makeUpsertSource({ records, side, today, COLUMNS, META_FIELDS }), records, batch, report, today };
 
     for (const place of groupFacts(research, { min }).values()) {
       const laws = records.filter((r) => r.country_code === place.code);

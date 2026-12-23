@@ -1,5 +1,6 @@
 // The translated values (value_translations.csv): which ones are live, whether the rows are valid, the dictionaries.
 import { TRANSLATIONS_FILE, TRANSLATION_COLUMNS, TRANSLATION_LANGS } from "./names.js";
+import { isNotSpecified } from "./checks.js";
 
 export function makeTranslations({ translatedFields }) {
   /** The English values that can be translated: every non-empty descriptive value of every law. */
@@ -8,7 +9,7 @@ export function makeTranslations({ translatedFields }) {
     for (const record of records) {
       for (const field of translatedFields) {
         const value = (record[field] ?? "").trim();
-        if (value && !/^not specified$/i.test(value)) values.add(value);
+        if (value && !isNotSpecified(value)) values.add(value);
       }
     }
     return values;

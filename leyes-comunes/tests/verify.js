@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { isUnconfirmed } from "../js/dataset.js";
 
 /** ctx: what is each module's own (parse, real, sandbox, MARK, csv). */
 export function defineVerify({ parse, real, sandbox, MARK, csv }) {
@@ -55,5 +56,31 @@ export function defineVerify({ parse, real, sandbox, MARK, csv }) {
     assert.equal(source.url, "https://example.org/supports");
     assert.equal(source.confidence, "medium");
     assert.ok(!verify.plan({ only: [code.toLowerCase()] }).some((c) => c.values.some((v) => v.field === field)), "it no longer shows in the plan");
+  });
+
+  // A country with one law, and a confirmed descriptive value of it (only those can carry the mark).
+  const confirmedValue = (records) => {
+    const firm = (r) => real.TRANSLATED_FIELDS.find((f) => r[f] && r[f].trim() === r[f].replace(/\s+/g, " ") && !isUnconfirmed(r[f]));
+    const law = records.find((r) => r.last_checked && firm(r) && records.filter((x) => x.country_code === r.country_code).length === 1);
+    return { code: law.country_code, field: firm(law), value: law[firm(law)] };
+  };
+
+  test("a text that confirms a value as it is gets recorded: its source and the date", () => {
+    const { master, work, verify } = sandbox();
+    const { code, field, value } = confirmedValue(real.loadMaster(master).records);
+    const url = "https://example.org/confirms";
+    writeFileSync(join(work, "out", `${code}.csv`), csv([[code, field, value, "high", url]]));
+    assert.deepEqual(verify.apply({ dir: work }).patched.map((p) => p.fields), [[field]]);
+    assert.equal(real.loadMaster(master).records.find((r) => r.country_code === code)[field], value);
+    assert.equal(real.loadSources(master).rows.find((s) => s.country_code === code && s.field === field).url, url);
+    assert.deepEqual(verify.apply({ dir: work }).patched, [], "the second time there is nothing new");
+  });
+
+  test("a weak source that agrees with a confirmed value does not mark it (unconfirmed)", () => {
+    const { master, work, verify } = sandbox();
+    const { code, field, value } = confirmedValue(real.loadMaster(master).records);
+    writeFileSync(join(work, "out", `${code}.csv`), csv([[code, field, value, "low", "https://example.org/weak"]]));
+    verify.apply({ dir: work, min: "low" });
+    assert.equal(real.loadMaster(master).records.find((r) => r.country_code === code)[field], value);
   });
 }

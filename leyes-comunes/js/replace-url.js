@@ -18,8 +18,9 @@ export function replaceUrl({ dataset, urlField, from, to, write = true }) {
 
   let master = 0;
   for (const record of records) {
-    if ((record[urlField] ?? "").includes(from)) {
-      record[urlField] = record[urlField].split(from).join(to);
+    // The whole value: as a substring, "https://a.gov/" would also rewrite "https://a.gov/law".
+    if (record[urlField] === from) {
+      record[urlField] = to;
       master++;
     }
   }
@@ -39,13 +40,12 @@ export function replaceUrl({ dataset, urlField, from, to, write = true }) {
 /** main() bound to one project: `replace-url <old> <new>`. */
 export function createReplaceUrl({ dataset, urlField }) {
   function main(argv = process.argv.slice(2)) {
-    const { positional: [from, to], has } = cliArgs(argv);
+    const { positional: [from, to], has, dry } = cliArgs(argv);
     if (!from || !to || has("help")) {
       console.log("Usage: npm run replace-url -- <old URL> <new URL> [--dry]");
       console.log("Swaps the URL in the master CSV and in field_sources.csv; then run `npm run build` and `npm run changes`.");
       return from && to ? 0 : 2;
     }
-    const dry = has("dry");
     const { master, sources } = replaceUrl({ dataset, urlField, from, to, write: !dry });
     console.log(`${dry ? "Would replace" : "Replaced"} ${master} row(s) of the master CSV (${urlField}) and ${sources} field source(s).`);
     if (!master && !sources) {

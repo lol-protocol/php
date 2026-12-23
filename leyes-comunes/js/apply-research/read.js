@@ -23,6 +23,7 @@ export function readBatch(path) {
 
 /** Groups the facts of a research file by country: { facts: Map(field -> {value, conf, source}), nolaw }. */
 export function groupFacts(rows, { min = "low" } = {}) {
+  if (!(min in RANK)) throw new Error(`min must be one of ${Object.keys(RANK).join("|")}, got ${JSON.stringify(min)}`);
   const places = new Map();
   for (const r of rows) {
     const place = places.get(r.code) ?? { code: r.code, facts: new Map(), nolaw: null };

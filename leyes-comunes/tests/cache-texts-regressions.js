@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { isolatedCache } from "./helpers/isolated-cache.js";
 
@@ -47,6 +47,22 @@ export function defineCacheTextsRegressions({ index, readIndex, php, run, skip, 
     assert.match(stdout, /\[gone\] xa\/retired-law\.md/);
     assert.ok(!existsSync(join(dir, "retired-law.md")));
     assert.ok(existsSync(join(dir, "README-by-hand.docx")));
+  });
+
+  test("a country left with nothing to fetch loses its old texts too", { skip }, () => {
+    const iso = isolatedCache("laws-empty-");
+    try {
+      iso.writeIndex({ [P.bundleKey]: [{ code: "XD", tld: "xd", name: "D", region: "europe", lawCount: 1, laws: [{ law_name: "No link", [P.urlField]: "" }] }] });
+      const dir = join(iso.dir, "xd", "texts");
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, "old.md"), "old text");
+      writeFileSync(join(dir, "index.json"), JSON.stringify([{ slug: "old", file: "old.md", status: "ok" }]));
+      assert.equal(php(["--delay=0"], { env: iso.env }).status, 0);
+      assert.ok(!existsSync(join(dir, "old.md")));
+      assert.deepEqual(readIndex(iso.dir, "xd"), []);
+    } finally {
+      iso.remove();
+    }
   });
 
   test("private and loopback addresses are refused unless explicitly allowed", { skip }, () => {

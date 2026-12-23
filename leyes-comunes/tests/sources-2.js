@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { isUnconfirmed } from "../js/dataset.js";
 
 /** ctx: what is each module's own (real, sandbox, P). */
 export function defineSources2({ real, sandbox, P }) {
@@ -36,6 +37,20 @@ export function defineSources2({ real, sandbox, P }) {
     assert.throws(() => run.addSource({ code: P.sample, field: "data_status", url: "https://example.org/x" }), /content column/);
     assert.throws(() => run.addSource({ code: P.sample, field: "notes", url: "http://127.0.0.1/x" }), /public http/);
     assert.throws(() => run.addSource({ code: P.sample, field: "notes", url: "https://example.org/x", confidence: "sure" }), /confidence must be/);
+    for (const checked of ["yesterday", "2999-01-01"]) {
+      assert.throws(() => run.addSource({ code: P.sample, field: "notes", url: "https://example.org/x", checked }), /checked must be a real/);
+    }
+  });
+
+  test("sources add refuses a firm source for a value still marked (unconfirmed)", () => {
+    const { master, run } = sandbox();
+    const { records } = real.loadMaster(master);
+    const law = records.find((r) => records.filter((x) => x.country_code === r.country_code).length === 1 && real.TRANSLATED_FIELDS.some((f) => isUnconfirmed(r[f])));
+    const field = real.TRANSLATED_FIELDS.find((f) => isUnconfirmed(law[f]));
+    const source = { code: law.country_code, field, url: "https://example.org/x" };
+    assert.throws(() => run.addSource(source), /unconfirmed/);
+    run.addSource({ ...source, confidence: "low" });
+    assert.deepEqual(real.validateSources(real.loadSources(master).rows, records), []);
   });
 
   test("sources fix recomputes the id of a URL edited by hand and keeps its sources", () => {

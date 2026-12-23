@@ -14,6 +14,8 @@ export const daysBetween = (from, to) => (Date.parse(`${to}T00:00:00Z`) - Date.p
 export const isUnconfirmed = (value) => /\(unconfirmed\)\s*$/i.test(value ?? "");
 export const stripUnconfirmed = (value) => String(value ?? "").replace(/\s*\(unconfirmed\)\s*$/i, "");
 
+// A value that says nothing: it is neither translated nor checked.
+export const isNotSpecified = (value) => /^not specified$/i.test(String(value ?? "").trim());
 export const isHttpUrl = (value) => {
   // new URL() acepta espacios y barras invertidas (los navegadores los arreglan solos); en una fuente de datos son un error de tipeo.
   if (/[\s\\]/.test(value)) return false;
@@ -26,17 +28,19 @@ export const isHttpUrl = (value) => {
 };
 
 // Reference URLs are fetched by the text cache and shown as links: keep them pointing at the public web.
-export const PRIVATE_IPV4 = /^(0\.|10\.|127\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/;
+// Anchored to a whole address: "10.example.com" is a name, not a private address.
+export const PRIVATE_IPV4 = /^(?=\d+\.\d+\.\d+\.\d+$)(0\.|10\.|127\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/;
+// Loopback, unspecified, IPv4-mapped, link-local and unique-local. It needs the colon: "fcc.gov" and "fda.gov" are public.
+const PRIVATE_IPV6 = /^(::1?$|::ffff:|fe[89ab][0-9a-f]:|f[cd][0-9a-f]{2}:)/;
 
 export const isPrivateHost = (value) => {
   try {
-    const host = new URL(value).hostname.toLowerCase().replace(/^\[|\]$/g, "");
+    const host = new URL(value).hostname.toLowerCase().replace(/^\[|\]$|\.$/g, "");
     return (
       host === "localhost" ||
       /\.(localhost|local|internal|lan)$/.test(host) ||
       PRIVATE_IPV4.test(host) ||
-      host === "::1" ||
-      /^(fe80|fc|fd)/.test(host)
+      PRIVATE_IPV6.test(host)
     );
   } catch {
     return false;
