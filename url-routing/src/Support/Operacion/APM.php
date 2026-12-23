@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Support\Operacion;
 
-use App\Support\Nucleo\ServiceLocator;
 use App\Support\Operacion\Apm\Envio;
 use App\Support\Operacion\Apm\Registros;
 use App\Support\Operacion\Apm\Transacciones;

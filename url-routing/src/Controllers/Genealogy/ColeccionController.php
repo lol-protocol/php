@@ -6,7 +6,6 @@ namespace App\Controllers\Genealogy;
 
 use App\Controllers\BaseController;
 use App\Controllers\Genealogy\Coleccion\Acceso;
-use App\Repositories\Genealogy\ColeccionRepository;
 use App\Support\Dominio\GedcomExporter;
 
 /**
