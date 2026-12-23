@@ -70,11 +70,11 @@ class GeoLocation
     {
         $parts = [$this->street];
 
-        if ($this->city) {
+        if ($this->city !== null && $this->city !== '') {
             $parts[] = $this->city;
         }
 
-        if ($this->zone) {
+        if ($this->zone !== null && $this->zone !== '') {
             $parts[] = $this->zone;
         }
 

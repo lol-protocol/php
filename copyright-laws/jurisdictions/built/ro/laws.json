@@ -8,28 +8,50 @@
     "term_of_protection": "Author's life + 70 years",
     "author_rights": "Economic & moral rights",
     "moral_rights": "Paternity & integrity",
-    "orphan_works": "Collective administration required",
+    "orphan_works": "Libraries, schools, museums, archives and public broadcasters may use them for public-interest purposes after a diligent search (arts. 122-123)",
     "digital_protection": "Anti-circumvention rules (InfoSoc Directive 2001/29/EC, art. 6)",
     "fair_use_exceptions": "Educational exceptions",
     "registration_required": "No",
     "enforcement_body": "Romanian Copyright Office",
     "treaties_signatory": "Berne/TRIPS/WCT/WPPT",
     "treaties_not_party": "",
-    "linked_resources": "https://www.orda.ro/",
+    "linked_resources": "https://www.wipo.int/wipolex/en/legislation/details/22202",
     "notes": "",
     "pending_change": "",
     "pending_date": "",
     "data_status": "researched",
     "confidence": "medium",
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-23",
     "sources": {
       "term_of_protection": {
-        "url": "https://www.wipo.int/wipolex/es/text/129486",
-        "confidence": "medium",
-        "checked": "2026-12-06"
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/22202",
+        "confidence": "high",
+        "checked": "2026-12-23"
+      },
+      "orphan_works": {
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/22202",
+        "confidence": "high",
+        "checked": "2026-12-23"
+      },
+      "enforcement_body": {
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/22202",
+        "confidence": "high",
+        "checked": "2026-12-23"
       }
     },
     "changes": [
+      {
+        "date": "2026-12-23",
+        "field": "linked_resources",
+        "from": "https://www.orda.ro/",
+        "to": "https://www.wipo.int/wipolex/en/legislation/details/22202"
+      },
+      {
+        "date": "2026-12-23",
+        "field": "orphan_works",
+        "from": "Collective administration required",
+        "to": "Libraries, schools, museums, archives and public broadcasters may use them for public-interest purposes after a diligent search (arts. 122-123)"
+      },
       {
         "date": "2026-10-14",
         "field": "digital_protection",

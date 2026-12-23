@@ -30,11 +30,8 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
     protected function backfillColumns(): void
     {
         $this->executeWithBackfill(JuridicalEntitiesTable::BACKFILL_SELECT, JuridicalEntitiesTable::BACKFILL_UPDATE, function (array $row) {
-            $entity = new JuridicalEntity(
-                businessName: $row['business_name'],
-                street: $row['street'],
-                countryCode: $this->getDefaultCountryCode()
-            );
+            $entity = $this->rowToEntity($row);
+
             return $this->foldedSearchParams($entity) + [':id' => $row['id']];
         });
     }
@@ -74,10 +71,7 @@ class JuridicalEntityPDODatabase extends EntityPDODatabase implements JuridicalE
     {
         $this->validateEntityId($entity->getId());
 
-        $stmt = $this->connection()->prepare(JuridicalEntitiesTable::UPDATE);
-        $stmt->execute($this->businessParams($entity) + [':id' => $entity->getId()]);
-
-        return $stmt->rowCount() > 0;
+        return $this->changeRow(JuridicalEntitiesTable::UPDATE, $this->businessParams($entity) + [':id' => $entity->getId()]);
     }
 
     public function delete(int $id): bool

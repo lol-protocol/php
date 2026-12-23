@@ -31,4 +31,3 @@ for (const esquema of ['light', 'dark']) {
     await auditar(p);
   }));
 }
-

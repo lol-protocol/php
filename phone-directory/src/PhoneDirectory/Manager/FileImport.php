@@ -30,6 +30,10 @@ trait FileImport
         $natural = $this->natural();
         $juridical = $this->juridical();
 
+        // Antes de vaciar: aquí se comprueban el archivo, el idioma y el tamaño del lote, y una importación que no puede
+        // empezar no debe borrar lo que había.
+        $batches = $this->parser->parseFileInBatches($filePath, $batchSize, $language);
+
         if ($clearExisting) {
             $natural->clear();
             $juridical->clear();
@@ -40,7 +44,7 @@ trait FileImport
         $parsed = ['natural' => 0, 'juridical' => 0];
         $inserted = ['natural' => 0, 'juridical' => 0];
 
-        foreach ($this->parser->parseFileInBatches($filePath, $batchSize, $language) as $batch) {
+        foreach ($batches as $batch) {
             $naturalPeople = [];
             $juridicalEntities = [];
             foreach ($batch as $item) {
