@@ -7,7 +7,7 @@ namespace App\Controllers\POS\Carrito;
 use App\Repositories\POS\ProductoRepository;
 
 /**
- * Adding to, updating, removing from and emptying the cart.
+ * Adding to and updating the quantity of a line of the cart (Quitados removes and empties).
  *
  * Part of App\Controllers\POS\CartController (its constants and state): it only holds the methods.
  */
@@ -73,36 +73,6 @@ trait Cambios
         }
 
         $this->carrito()->actualizar($sku, min($cantidad, $variante['stock']));
-
-        return $this->redirect('/c/');
-    }
-
-    /**
-     * @param array<string, mixed> $params
-     */
-    public function quitar(array $params = []): string
-    {
-        $denegado = $this->exigirPost();
-        if ($denegado !== null) {
-            return $denegado;
-        }
-
-        $this->carrito()->quitar($this->postString('sku'));
-
-        return $this->redirect('/c/');
-    }
-
-    /**
-     * @param array<string, mixed> $params
-     */
-    public function vaciar(array $params = []): string
-    {
-        $denegado = $this->exigirPost();
-        if ($denegado !== null) {
-            return $denegado;
-        }
-
-        $this->carrito()->vaciar();
 
         return $this->redirect('/c/');
     }

@@ -12,6 +12,19 @@ use App\Support\Privacidad;
 /**
  * The two things the owner's tool writes down about a persona: that she was erased (supresiones_persona) and that a
  * field of her ficha was corrected (rectificaciones_persona). Never a name or a value. Part of SupresionRepository.
+ *
+ * Erasing a persona (suprimir()) removes, and leaves the rest of the data in the database untouched:
+ *
+ *  - her events where she is the only participant go, with their links to records; the ones shared with
+ *    other people stay (they are also the others' data) with her taken off;
+ *  - her family links, her place in colecciones and organizaciones and the ids that used to redirect to her go;
+ *  - her children keep their rows and lose the link to her as their padre or madre;
+ *  - her row goes.
+ *
+ *
+ * What stays is supresiones_persona: her id, when, the pedido that asked for it and a count of the rows removed
+ * (no name), enough to prove it was done and to do it again after restoring an old backup (reaplicar()).
+ *
  */
 final class Constancias extends Repository
 {
