@@ -46,12 +46,7 @@ final class TextoPlano
                 };
             } elseif (str_starts_with($l, '#') || self::abreCapitulo($l, $etiquetas)) {
                 self::cerrarParrafo($parrafo, $pasajes, $capitulo);
-                $capitulo = Lineas::recortar(ltrim($l, '# '));
-                // Si cada parte reinicia «Capítulo I», las etiquetas repetidas se numeran para no fundir capítulos.
-                $vistos[$capitulo] = ($vistos[$capitulo] ?? 0) + 1;
-                if ($vistos[$capitulo] > 1) {
-                    $capitulo .= ' · ' . $vistos[$capitulo];
-                }
+                $capitulo = Libro::numerarRepetido(Lineas::recortar(ltrim($l, '# ')), $vistos);
             } else {
                 $parrafo[] = $l;
             }

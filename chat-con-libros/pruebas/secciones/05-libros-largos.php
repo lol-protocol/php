@@ -13,6 +13,7 @@ use ChatLibros\Estilo\Parafraseador;
 use ChatLibros\Libros\Biblioteca;
 use ChatLibros\Libros\Libro;
 use ChatLibros\Libros\Ventanas;
+use ChatLibros\Medicion\Aciertos;
 use ChatLibros\Texto\Idioma;
 use ChatLibros\Texto\Lineas;
 use ChatLibros\Texto\Normalizador;
@@ -238,13 +239,7 @@ if ($rutaReal === '' || !is_file($rutaReal) || !is_file($rutaPreguntas)) {
             }
         }
         $respuesta = explode("\n\n", $cvReal->responder($pregunta))[0];
-        $plano = ' ' . trim((string) preg_replace('/[^a-z0-9]+/', ' ', Normalizador::texto($respuesta))) . ' ';
-        foreach (explode('|', $claves) as $clave) {
-            if (str_contains($plano, ' ' . trim((string) preg_replace('/[^a-z0-9]+/', ' ', Normalizador::texto($clave))) . ' ')) {
-                $claveBien++;
-                break;
-            }
-        }
+        $claveBien += (int) Aciertos::contieneAlguna($respuesta, explode('|', $claves), Idioma::cargar($real->idioma));
     }
     $nReal = count($preguntasReal);
     echo "  {$real->titulo}: {$nReal} preguntas; capítulo correcto {$capituloBien}, respuesta con la palabra clave {$claveBien}\n";

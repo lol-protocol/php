@@ -34,6 +34,13 @@ function cuento_de(string $codigo): string
     return $codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt";
 }
 
+/** Lo que escribe un script de bin/ (salida y errores juntos), con «codigo=N» al final. */
+function correr_script(string $script, string ...$argumentos): string
+{
+    $orden = implode(' ', array_map('escapeshellarg', [PHP_BINARY, __DIR__ . "/../bin/$script", ...$argumentos]));
+    return (string) shell_exec("$orden 2>&1; echo \"codigo=\$?\"");
+}
+
 /** @var list<string> las carpetas temporales de estas pruebas, que se borran solas al terminar */
 $carpetasTemporales = [];
 
