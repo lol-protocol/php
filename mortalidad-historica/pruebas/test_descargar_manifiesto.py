@@ -9,9 +9,7 @@ class MainTest(unittest.TestCase):
     CUERPOS = {"uno.csv": b"1", "dos.csv": b"2"}
 
     def setUp(self):
-        self._tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self._tmp.cleanup)
-        self.carpeta = Path(self._tmp.name)
+        self.carpeta = carpeta_temporal(self)
         self.manifiesto = self.carpeta / "fuentes.sha256"
         for parche in (mock.patch.object(descargar_fuentes, "FUENTES", {n: "https://x.invalido/" + n for n in self.CUERPOS}),
                        mock.patch.object(descargar_fuentes, "MANIFIESTO", self.manifiesto),

@@ -34,7 +34,7 @@ def bajar(url, ruta, intentos=4):
             return
         except OSError as error:
             if intento == intentos - 1:
-                raise SystemExit(f"No se pudo bajar {url}: {error}")
+                raise SystemExit(f"No se pudo bajar {url}: {error}") from error
             time.sleep(2 ** (intento + 1))
 
 

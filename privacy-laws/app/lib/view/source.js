@@ -5,6 +5,7 @@ import { safeUrl } from "../util.js";
 import { TODAY, esc } from "./state.js";
 import { hostOf, sourceLabel } from "./values.js";
 
+/** "Web research (secondary sources) · medium confidence · checked 8 Oct 2026" */
 export function sourceDetail(row) {
   const parts = [sourceLabel(row.data_status)];
   if (row.confidence) parts.push(t(`confidence.${row.confidence}`));
@@ -23,7 +24,6 @@ export function completenessText(row) {
 }
 
 /** A small link after a value: where that one value comes from. */
-
 export function fieldSourceHtml(source) {
   const url = source && safeUrl(source.url);
   if (!url) return "";
@@ -49,7 +49,6 @@ export function pendingHtml(row) {
 }
 
 /** One cell per law: where each value comes from, and what changed when. */
-
 export function exportExtras(row) {
   const sources = Object.entries(row.sources)
     .map(([field, source]) => `${field}: ${source.url}${source.checked ? ` (${source.checked})` : ""}`)

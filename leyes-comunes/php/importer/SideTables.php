@@ -30,10 +30,7 @@ trait SideTables
         };
 
         // field_sources.csv apunta a su URL con source_id; source_urls.csv guarda cada URL una vez.
-        $urls = [];
-        foreach ($this->readSideFile('source_urls.csv') as $u) {
-            $urls[$u['source_id']] = $u['url'];
-        }
+        $urls = csvReadSourceUrls(dirname($this->config['csv']));
         $insert = $pdo->prepare('INSERT INTO field_sources (law_id, field, url, confidence, checked) VALUES (?, ?, ?, ?, ?)');
         $sources = $this->readSideFile('field_sources.csv');
         foreach ($sources as $f) {

@@ -1,11 +1,11 @@
 archivo	descripcion	lineas	lineas_codigo	lenguaje	version	calidad	comentarios	datos_en_duro	emojis	pruebas	marcas
 README.md	Guía del proyecto: uso, opciones de la API, catálogo, colores, cobertura por país y cómo se prueba	339	249	Markdown			no	no	🟢🟡🔴	n/a	📄🔣
 bin/argumentos.js	Lectura de argumentos que comparten los programas de bin/. Una opción mal escrita, repetida o sin su valor es un error, no se ignora.	47	36	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-bin/cobertura.js	Informe de cobertura del catálogo por país, ordenado por la prioridad genealógica de Listado-paises/priorizacion.csv.	33	24	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
+bin/cobertura.js	Informe de cobertura del catálogo por país, ordenado por la prioridad genealógica de Listado-paises/priorizacion.csv.	34	25	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 bin/construir.js	Genera dist/ y ejemplos/ (derivados del código) o los comprueba con --comprobar	103	82	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 bin/ejemplos.js	Cómo se dibuja cada entrada de datos/ejemplos.json. Lo usan construir.js y la prueba que compara los SVG commiteados.	10	6	JavaScript	Node >=22	90	sí	no		sí	💬🧪📏
 bin/exportar.js	Convierte un SVG de siluetas-ancestrales a PNG o PDF con Chromium sin interfaz (sin dependencias de npm).	78	61	JavaScript	Node >=22	100	sí	no		sí	💬🧪
-bin/generar.js	CLI: genera una silueta y la escribe en un archivo SVG o la imprime.	142	117	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
+bin/generar.js	CLI: genera una silueta y la escribe en un archivo SVG o la imprime.	158	129	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
 datos/catalogo/atuendos/abrigo-gala-oficios.js	Más atuendos: invierno y abrigo, gala, viaje, oficios y ceremonias, de la Antigüedad a 1985. Misma forma que atuendos/base.js.	64	56	JavaScript	Node >=22	75	sí	no		no	💬
 datos/catalogo/atuendos/ampliacion.js	Atuendos de la ampliación. Misma forma que atuendos/base.js. El campo `conf` marca cuán específica y respaldada es la	171	151	JavaScript	Node >=22	55	sí	no		no	💬📏
 datos/catalogo/atuendos/base.js	Atuendos base: Egipto, Mesopotamia, el mundo clásico, la Edad Media y los pueblos de América, Asia y África.	154	128	JavaScript	Node >=22	80	sí	no		sí	💬🧪📏
@@ -115,8 +115,8 @@ prendas.html	Muestra cada prenda del catálogo sola y sobre un niño, un adulto 
 pruebas/ayuda.js	Ayudantes compartidos por las pruebas (no es una prueba: el glob 'pruebas/*.test.js' no lo ejecuta).	42	33	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/catalogo-integridad.test.js	Revisiones del catálogo que no se ven al dibujar: que un traje no use un tinte de otra época sin avisar	101	87	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/catalogo.test.js	Pruebas del catálogo: ids únicos y en ASCII, colores hex válidos, plantillas y ranuras que existen	96	84	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	71	61	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-pruebas/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	125	111	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
+pruebas/cli.test.js	La línea de comandos: una opción mal escrita o sin valor es un error claro (antes se ignoraba y salía otra persona).	99	87	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
+pruebas/cobertura.test.js	Informe de cobertura por país: lector de CSV, mapeo país→región→etnia y semáforo.	138	122	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/colores-prendas.test.js	Pruebas de los perfiles de color: tintes que existen, pesos positivos y catálogos que suman 100 %	152	134	JavaScript	Node >=22	80	sí	no		es prueba	💬🧪📏
 pruebas/consistencia.test.js	Lo que antes se ignoraba o se contaba mal en silencio: opciones mal escritas, textos de años negativos, ropa a medida y programas de bin/.	103	91	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/documentacion.test.js	El README de la carpeta no debe quedarse atrás del código: las cifras del catálogo y los archivos que describe.	40	34	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
@@ -142,7 +142,7 @@ pruebas/svg.test.js	Pruebas del SVG: cada atuendo se dibuja a varias edades y co
 pruebas/tipos.test.js	Los tipos de src/index.d.ts se escriben a mano: esta prueba evita que se queden atrás del código.	32	26	JavaScript	Node >=22	90	sí	no		es prueba	💬🧪📏
 pruebas/validacion.test.js	Un error de uso (valor mal escrito, fuera de rango o peso inválido) debe fallar con un mensaje claro,	97	83	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
 pruebas/xml.test.js	Un .svg suelto lo lee un analizador XML, más exigente que el HTML de una página: un atributo sin valor (`<g data-x>`) o un id	43	36	JavaScript	Node >=22	100	sí	no		es prueba	💬🧪
-src/cobertura.js	Cobertura del catálogo por país: cruza la prioridad genealógica de cada país (Listado-paises/priorizacion.csv) con las	97	72	JavaScript	Node >=22	90	sí	no	🟢🟡🔴✔	sí	💬🧪🔣
+src/cobertura.js	Cobertura del catálogo por país: cruza la prioridad genealógica de cada país (Listado-paises/priorizacion.csv) con las	107	81	JavaScript	Node >=22	90	sí	no	🟢🟡🔴✔	sí	💬🧪🔣
 src/dibujo/capas.js	Las capas de la figura, de atrás hacia adelante. Cada función recibe la escena `E` que arma `renderizar`	123	96	JavaScript	Node >=22	100	sí	no		sí	💬🧪
 src/dibujo/definiciones.js	Definiciones fijas de cada figura: degradados de volumen, sombra del suelo y filtros de desenfoque.	12	9	JavaScript	Node >=22	65	sí	no		no	💬📏
 src/dibujo/elementos-svg.js	Piezas del SVG: el contexto de patrones, el prefijo de ids, los atributos y la versión liviana.	54	41	JavaScript	Node >=22	75	sí	no		no	💬

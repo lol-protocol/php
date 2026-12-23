@@ -74,3 +74,27 @@
 - ✅ `src/Busqueda/PreparadorDeTerminos.php` y `src/Texto/Idioma.php` · la primera vez ya cabe en los 128 MB que PHP da de fábrica (103 MB; antes 472, y la web fallaba).
 - ✅ `src/Estilo/Parafraseador.php` y `ElectorDeOracion.php` · piden al índice el peso de cada palabra en vez de recibir el de todo el libro.
 - ✅ Mismas citas y puntajes en 2.940 preguntas de 8 libros.
+
+## Menos repeticiones
+- ✅ `src/Consola/Consola.php` · `intentar` (abrir un libro o decir por qué no) y `soloOpciones` (argumentos desconocidos), que repetían cinco scripts de `bin/`.
+- ✅ `src/Texto/Lineas.php` y `Normalizador.php` · `opciones` y `palabrasTalCual`, copiadas en dos clases cada una.
+- ✅ `src/Estilo/ElectorDeOracion.php`, `src/Libros/TablaDeContenido.php` y `src/Manifiesto/` · cada regla repetida, en un solo método.
+- ✅ `java/src/chatlibros/BuscadorDePasajes.java` · los mismos pasos con nombre que en PHP (`candidatos`, `reordenar`, `capitulosDe`).
+- ✅ `pruebas/` · `cuento_de` y `$pedirObra`. Nada cambia en las respuestas.
+
+## Sangrías, comillas de las citas y despliegue
+- ✅ `src/Texto/Lineas.php` y `java/src/chatlibros/Lineas.java` · `recortar` quita también los espacios de Unicode: un `.txt` chino o japonés sangrado con «　» perdía el título, los capítulos y los párrafos.
+- ✅ `datos/estaticos/idiomas/` · «第２章» (cifras anchas) abre capítulo; `mensaje.comillas-de-cita` en chino y japonés, y las etiquetas de la web para lectores de pantalla en cada idioma.
+- ✅ `src/Chat/Conversador.php` y `java/src/chatlibros/Conversador.java` · un libro corto se cita con las comillas de su idioma, como ya hacía uno largo.
+- ✅ `despliegue/desplegar-vps.sh` · lee `.env` como datos: con un `<<COMPLETAR_…>>` sin completar fallaba con un error de sintaxis.
+- ✅ `bin/preparar-gutenberg.php` · no pisa un libro corregido a mano, acorta los títulos larguísimos y avisa si sobra un argumento.
+
+## PHP y Java, comparados con textos al azar
+- ✅ `src/Libros/Ventanas.php`, `src/Texto/Lineas.php`, `src/Chat/Conversador.php` y sus ports a Java · los mismos espacios de los lados en los dos (`Lineas::recortar`).
+- ✅ `java/src/chatlibros/TextoPlano.java` y `PreparadorDeTerminos.java` · un título con un separador de línea de Unicode, y el orden de los temas, como en PHP.
+- ✅ `datos/estaticos/plegado.tsv` · `ς → σ`: una palabra griega se encuentra igual en mayúsculas y minúsculas, en cualquier versión de PHP.
+- ✅ `bin/chat.php` y `java/src/chatlibros/Chat.java` · se entiende una pregunta escrita en una terminal en Windows-1252.
+
+## Citas cortadas en «Mr.»
+- ✅ `src/Libros/Ventanas.php`, `java/src/chatlibros/Ventanas.java` y `abreviaturas` en `datos/estaticos/idiomas/` · el punto de una abreviatura o de una inicial ya no cierra la oración: en *Pride and Prejudice*, 22 de 300 respuestas terminaban en «Mr.» o parecido. La búsqueda acierta lo mismo (1.200 preguntas: capítulo 1° 986 → 982, 3° 1.140 → 1.144).
+- ✅ `src/Libros/Gutenberg.php` · «_cursiva_» y «--» se limpian al preparar un libro (los ya preparados hay que prepararlos otra vez).

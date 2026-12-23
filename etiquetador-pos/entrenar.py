@@ -50,57 +50,46 @@ SEMILLA = 1
 TERMINACIONES_VERBO = ("ar", "er", "ir", "ír", "ndo")
 
 
-def datos_tokenizador(oraciones):
-    """(contracciones, verbos) aprendidos del corpus.
+def _contracciones(oraciones):
+    """{forma: sus partes} de las formas que el corpus parte en más de la mitad de sus apariciones.
 
-    Una forma entra en las contracciones solo si el corpus la parte en más de la mitad de
-    sus apariciones: «del» sí, «da» no (AnCora la parte en «da Silva», en portugués, pero
-    casi siempre es el verbo «dar»).
+    «del» y «du» sí; «da» no (AnCora la parte en «da Silva», en portugués, pero casi siempre es el
+    verbo «dar») ni «des» (casi siempre es un artículo y no «de» + «les»).
     """
     partes_por_forma = defaultdict(Counter)
     entera = Counter()
-    verbos = set()
-    for o in oraciones:
-        for superficie, formas, _ in o["tokens"]:
-            if len(formas) > 1:
-                partes_por_forma[superficie.lower()][tuple(f.lower() for f in formas)] += 1
-            else:
-                entera[superficie.lower()] += 1
-        for forma, upos in o["palabras"]:
-            minus = forma.lower()
-            if upos in ("VERB", "AUX") and minus.endswith(TERMINACIONES_VERBO) and minus.isalpha():
-                verbos.add(minus)
-    contracciones = {
-        forma: list(c.most_common(1)[0][0])
-        for forma, c in sorted(partes_por_forma.items())
-        if sum(c.values()) > entera[forma]
-    }
-    return contracciones, sorted(verbos)
-
-
-def datos_tokenizador_otro_idioma(oraciones):
-    """(contracciones, abreviaturas) aprendidas del corpus, para los idiomas que no son el español.
-
-    Una forma entra en las contracciones solo si el corpus la parte en más de la mitad de
-    sus apariciones: «du» sí, «des» no (casi siempre es un artículo y no «de» + «les»).
-    """
-    partida = defaultdict(Counter)
-    entera = Counter()
-    abreviaturas = set()
     for o in oraciones:
         for superficie, formas, _ in o["tokens"]:
             minus = superficie.lower()
             if len(formas) > 1:
-                partida[minus][tuple(f.lower() for f in formas)] += 1
+                partes_por_forma[minus][tuple(f.lower() for f in formas)] += 1
             else:
                 entera[minus] += 1
-                if len(minus) > 1 and minus.endswith(".") and minus[:-1].replace(".", "").isalpha():
-                    abreviaturas.add(minus)
-    contracciones = {}
-    for forma, partes in sorted(partida.items()):
-        if sum(partes.values()) > entera[forma]:
-            contracciones[forma] = list(partes.most_common(1)[0][0])
-    return contracciones, sorted(abreviaturas)
+    return {forma: list(c.most_common(1)[0][0])
+            for forma, c in sorted(partes_por_forma.items())
+            if sum(c.values()) > entera[forma]}
+
+
+def datos_tokenizador(oraciones):
+    """(contracciones, verbos) aprendidos del corpus: los verbos, para partir los clíticos («hacerlo»)."""
+    verbos = set()
+    for o in oraciones:
+        for forma, upos in o["palabras"]:
+            minus = forma.lower()
+            if upos in ("VERB", "AUX") and minus.endswith(TERMINACIONES_VERBO) and minus.isalpha():
+                verbos.add(minus)
+    return _contracciones(oraciones), sorted(verbos)
+
+
+def datos_tokenizador_otro_idioma(oraciones):
+    """(contracciones, abreviaturas) aprendidas del corpus, para los idiomas que no son el español."""
+    abreviaturas = set()
+    for o in oraciones:
+        for superficie, formas, _ in o["tokens"]:
+            minus = superficie.lower()
+            if len(formas) == 1 and len(minus) > 1 and minus.endswith(".") and minus[:-1].replace(".", "").isalpha():
+                abreviaturas.add(minus)
+    return _contracciones(oraciones), sorted(abreviaturas)
 
 
 def precision(modelo, oraciones):

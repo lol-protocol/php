@@ -15,12 +15,12 @@
     function coeficientes(sexo) {
       comprobarSexo(sexo);
       if (cache[sexo]) return cache[sexo];
-      var c = columnasDe(tabla);
-      var filas = tabla.filas.filter(function (f) { return f[c.sexo] === sexo; });
-      var r = { ax: [], bx: [], cx: [], vx: [] };
-      filas.forEach(function (f) { ['ax', 'bx', 'cx', 'vx'].forEach(function (k) { r[k].push(Number(f[c[k]])); }); });
+      var columnas = columnasDe(tabla);
+      var filas = tabla.filas.filter(function (fila) { return fila[columnas.sexo] === sexo; });
+      var resultado = { ax: [], bx: [], cx: [], vx: [] };
+      filas.forEach(function (fila) { ['ax', 'bx', 'cx', 'vx'].forEach(function (k) { resultado[k].push(Number(fila[columnas[k]])); }); });
       if (filas.length !== EDADES_MODELO.length) lanzar('modelo_logcuadratico no tiene los 24 grupos de edad para el sexo ' + sexo);
-      return (cache[sexo] = r);
+      return (cache[sexo] = resultado);
     }
     function tablaDeVida(q5, k, sexo) {
       if (!(q5 > 0 && q5 < 1)) lanzar('5q0 fuera de rango: ' + q5);

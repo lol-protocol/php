@@ -7,11 +7,11 @@
 
   const RUIDO = typeof module !== 'undefined' && module.exports
     ? require('./ruido.js') : raiz.AstrosTexturasRuido;
-  const { clamp, suavizar, semillaDe, fbm, muestraEsfera, hexARgb, rampa, recorrerPixeles } = RUIDO;
+  const { clamp, semillaDe, fbm, muestraEsfera, hexARgb, rampa, recorrerPixeles } = RUIDO;
 
   const FORMAS = typeof module !== 'undefined' && module.exports
     ? require('./formas.js') : raiz.AstrosTexturasFormas;
-  const { formaCrater, mapaCrateres } = FORMAS;
+  const { formaCrater, mapaCrateres, coberturaDeNubes } = FORMAS;
 
   // Relieve: la misma forma que el color, con más ganancia para que se note al sombrearla con la luz.
   function perfilRelieve(d) {
@@ -87,15 +87,12 @@
     if (!tx.capa_nubes) return null;
     const semilla = semillaDe(astro.id);
     const color = hexARgb(tx.nubes || '#ffffff');
-    const umbral = tx.capa_nubes.umbral == null ? 0.52 : tx.capa_nubes.umbral;
     const salida = new Uint8Array(ancho * alto * 4);
     recorrerPixeles(ancho, alto, function (u, v, i) {
-      const nube = muestraEsfera(u, v, 3.2, semilla + 11, 5);
-      const alfa = suavizar(clamp((nube - umbral) / 0.12, 0, 1)) * 0.85;
       salida[i * 4] = color[0];
       salida[i * 4 + 1] = color[1];
       salida[i * 4 + 2] = color[2];
-      salida[i * 4 + 3] = Math.round(alfa * 255);
+      salida[i * 4 + 3] = Math.round(coberturaDeNubes(u, v, semilla, tx.capa_nubes.umbral) * 255);
     });
     return salida;
   }

@@ -1,15 +1,11 @@
 """El catálogo de plantillas en forma compacta y los datos del generador (paletas, franja, límites)."""
-
-
 import editor
 import modelo
 import plantillas
 import qa
 from nucleo import regiones as regiones_mod
 from nucleo.escena import ALTO, ANCHO, CELDA_REVISION, FRANJA_CENTRAL
-from nucleo.rutas import CATALOGO, RAIZ, cargar_json, cargar_yaml, entradas_del_manifest, taxonomia  # noqa: F401  (RAIZ lo importan sus vecinos)
-
-
+from nucleo.rutas import entradas_del_manifest, taxonomia
 
 
 COLUMNAS = 20  # piezas por fila en cada sprite
@@ -45,17 +41,17 @@ def catalogo():
     lista_zonas = [{"id": z["id"], "nombre": z["nombre"]} for z in regiones["zonas"]]
     indice_zona = {z["id"]: i for i, z in enumerate(lista_zonas)}
     lista_lenguas = [{"id": k, "nombre": v} for k, v in regiones["lenguas"].items()]
-    indice_lengua = {l["id"]: i for i, l in enumerate(lista_lenguas)}
+    indice_lengua = {lengua["id"]: i for i, lengua in enumerate(lista_lenguas)}
     obras = {(m["id"], a["id"], o["id"]): (a, o) for m in config["movimientos"] for a in m["autores"] for o in a["obras"]}
-    autores, piezas = [], []
+    autores, piezas, indice_autor = [], [], {}
     for e in manifiesto_del_editor():
         clave = (e["movimiento"], e["autor_id"])
-        if clave not in [(a["m"], a["id"]) for a in autores]:
+        if clave not in indice_autor:
+            indice_autor[clave] = len(autores)
             autores.append({"m": e["movimiento"], "id": e["autor_id"], "nombre": e["autor"],
                             "z": indice_zona[e["zona"]], "l": indice_lengua[e["lengua"]]})
-        autor = next(i for i, a in enumerate(autores) if (a["m"], a["id"]) == clave)
-        a, o = obras[(e["movimiento"], e["autor_id"], e["obra_id"])]
-        piezas.append([e["id"], autor, e["obra"], e["paleta"], e["arquetipo"], e["motivo"],
+        a, o = obras[(*clave, e["obra_id"])]
+        piezas.append([e["id"], indice_autor[clave], e["obra"], e["paleta"], e["arquetipo"], e["motivo"],
                        indice_genero[modelo.genero_de_obra(o, a, generos)]])
     return {"movs": movs, "autores": autores, "generos": lista_generos, "zonas": lista_zonas, "lenguas": lista_lenguas,
             "piezas": piezas}
@@ -80,5 +76,8 @@ def datos():
         "velos": list(qa.OPACIDADES_VELO),
         "maxBytes": editor.MAX_BYTES,
         "maxPixeles": editor.MAX_PIXELES,
+        "maxLado": editor.MAX_LADO,
+        "minAncho": editor.MIN_ANCHO,
+        "minAlto": editor.MIN_ALTO,
         "ladoGuardado": editor.LADO_MAXIMO_GUARDADO,
     }

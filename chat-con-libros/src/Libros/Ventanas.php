@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace ChatLibros\Libros;
 
+use ChatLibros\Texto\Idioma;
+use ChatLibros\Texto\Lineas;
+
 /**
  * Parte los párrafos de un libro largo en ventanas de unas pocas oraciones que se solapan.
  *
@@ -18,6 +21,7 @@ final class Ventanas
      * Las oraciones de un texto. Corta después de «. ? ! …» (y de las comillas o paréntesis de
      * cierre, que se quedan con su oración) cuando sigue un espacio y una mayúscula, un signo de apertura o una raya de diálogo; y
      * en chino y japonés, después de «。！？» (y de la comilla de cierre «」』”）»), que no llevan espacio.
+     * El punto de una abreviatura («Mr. Darcy») no corta.
      *
      * @return list<string>
      */
@@ -25,14 +29,39 @@ final class Ventanas
     {
         $partes = preg_split(
             '/(?<=[.?!…])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])|(?<=[.?!…][»"”’)\]])\s+(?=[\p{Lu}¿¡«"“‘„(—–-])|(?<=[。！？]|[。！？][」』”）])(?![」』”）。！？])(?=\S)/u',
-            trim($texto),
+            Lineas::recortar($texto),
             -1,
             PREG_SPLIT_NO_EMPTY,
         ) ?: [];
-        return array_values(array_filter(
-            array_map('trim', $partes),
-            static fn (string $s): bool => $s !== '',
-        ));
+        $oraciones = [];
+        $sigue = false;
+        foreach ($partes as $parte) {
+            $parte = Lineas::recortar($parte);
+            if ($parte === '') {
+                continue;
+            }
+            if ($sigue) {
+                $oraciones[count($oraciones) - 1] .= ' ' . $parte;
+            } else {
+                $oraciones[] = $parte;
+            }
+            $sigue = preg_match(self::abreviaturaAlFinal(), $parte) === 1;
+        }
+        return $oraciones;
+    }
+
+    /**
+     * Un texto que termina en una abreviatura («Mr.», «Sra.») de cualquier idioma con perfil o en una inicial («E. Gardiner»):
+     * su punto no cierra la oración. La «I» no cuenta: en inglés es una palabra («It was I. He left.»).
+     */
+    private static function abreviaturaAlFinal(): string
+    {
+        static $patron = null;
+        if ($patron === null) {
+            $todas = array_merge(...array_map(static fn (Idioma $i): array => $i->frases('abreviaturas'), Idioma::todos()));
+            $patron = '/(?<![\p{L}\p{M}\p{N}])(?:(?!I)\p{Lu}|' . implode('|', array_unique($todas)) . ')\.$/Du';
+        }
+        return $patron;
     }
 
     /**

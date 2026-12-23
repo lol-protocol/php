@@ -24,15 +24,8 @@ final class Bluesky extends Analizador
     protected function extraer(array $d, ?string $url): array
     {
         // «Ana Ejemplo (@ana.bsky.social)»; la dirección es bsky.app/profile/ana.bsky.social
-        [$nombre, $usuario] = self::nombreYUsuario($d['meta']['og:title'] ?? ($d['titulo'] ?? null), '[\w.-]+');
-        if ($usuario === null && $url !== null && preg_match('#/profile/([^/?\#]+)#', $url, $m) === 1) {
-            $usuario = rawurldecode($m[1]);
-        }
+        $deLaRuta = $url !== null && preg_match('#/profile/([^/?\#]+)#', $url, $m) === 1 ? rawurldecode($m[1]) : null;
 
-        return [
-            'usuario' => $usuario,
-            'nombre' => $nombre,
-            'descripcion' => $d['meta']['og:description'] ?? null,
-        ];
+        return self::perfilDeTitulo(self::titulo($d), self::descripcion($d), $deLaRuta, '[\w.-]+');
     }
 }

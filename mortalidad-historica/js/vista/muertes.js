@@ -3,14 +3,14 @@
   'use strict';
 
   M.vistaMuertes = function (ctx) {
-    var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, coma = ctx.coma, llenar = ctx.llenar,
-        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, paises = ctx.paises;
+    var m = ctx.m, $ = ctx.$, h = ctx.h, limpiar = ctx.limpiar, coma = ctx.coma, entero = ctx.entero,
+        escuchar = ctx.escuchar, vacio = ctx.vacio, tablaDe = ctx.tablaDe, llenarPaises = ctx.llenarPaises;
     function seccionMuertes() {
-      llenar('mue-pais', [['', '(elige un país)']].concat(paises));
+      llenarPaises('mue-pais', '(elige un país)');
       $('mue-pais').value = 'CL';
       function muertes() {
-        var codigo = $('mue-pais').value, anio = parseInt($('mue-anio').value, 10), sexo = $('mue-sexo').value;
-        var desde = parseInt($('mue-desde').value, 10);
+        var codigo = $('mue-pais').value, anio = entero('mue-anio'), sexo = $('mue-sexo').value;
+        var desde = entero('mue-desde');
         var salida = limpiar($('mue-resultado'));
         if (!codigo || isNaN(anio)) { salida.appendChild(vacio('Elige un país y un año.')); return; }
         var comunes = m.edadesDeMuerteComunes(codigo, anio, desde, sexo);

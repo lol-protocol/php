@@ -7,13 +7,15 @@ import yaml
 from .lista import ESTADOS, TAXONOMIA
 
 
-def validar_filas(rellenas, config):
-    """Errores de las filas rellenadas (las que tienen `estado`)."""
+def validar_filas(todas, config):
+    """Errores de las filas rellenadas (las que tienen `estado`), con su número de fila en el CSV."""
     piezas = {f"{m['id']}-{a['id']}-{v:02d}" for m in config["movimientos"] for a in m["autores"]
               for v in range(1, len(a.get("obras", [])) + 1)}
     autores = {f"{m['id']}/{a['id']}" for m in config["movimientos"] for a in m["autores"]}
     errores = []
-    for n, f in enumerate(rellenas, 2):
+    for n, f in enumerate(todas, 2):  # la fila 1 es la cabecera
+        if not f["estado"].strip():
+            continue
         est, ident = f["estado"].strip(), f["id"].strip()
         donde = f"fila {n} ({f['pieza'] or f['autor']})"
         if f["pieza"] and f["pieza"] not in piezas:
@@ -35,17 +37,17 @@ def aplicar_texto(texto, cambios):
     lineas, mov, autor, v, salida, i = texto.split("\n"), None, None, 0, [], 0
     hechos = set()
     while i < len(lineas):
-        l = lineas[i]
-        if (m := re.match(r"^- id: (\S+)", l)):
+        linea = lineas[i]
+        if (m := re.match(r"^- id: (\S+)", linea)):
             mov = m.group(1)
-        elif (m := re.match(r"^  - id: (\S+)", l)):
+        elif (m := re.match(r"^  - id: (\S+)", linea)):
             autor, v = m.group(1), 0
-        elif re.match(r"^    - id: ", l):
+        elif re.match(r"^    - id: ", linea):
             v += 1
-        sangria = "      " if l.startswith("    gutenberg_autor:") else "        " if l.startswith("      gutenberg:") else None
-        clave = f"{mov}/{autor}" if l.startswith("    gutenberg_autor:") else f"{mov}-{autor}-{v:02d}"
-        salida.append(l)
-        if sangria and clave in cambios and l.rstrip().endswith(":"):
+        sangria = "      " if linea.startswith("    gutenberg_autor:") else "        " if linea.startswith("      gutenberg:") else None
+        clave = f"{mov}/{autor}" if linea.startswith("    gutenberg_autor:") else f"{mov}-{autor}-{v:02d}"
+        salida.append(linea)
+        if sangria and clave in cambios and linea.rstrip().endswith(":"):
             estado, ident = cambios[clave]
             salida += [f"{sangria}id: {ident if ident else 'null'}", f"{sangria}estado: {estado}"]
             i += 2  # se descartan las dos líneas antiguas (id y estado)
@@ -59,10 +61,10 @@ def aplicar_texto(texto, cambios):
 
 def aplicar(ruta_csv, taxonomia=TAXONOMIA, escribir=True):
     config = yaml.safe_load(taxonomia.read_text(encoding="utf-8"))
-    with open(ruta_csv, newline="", encoding="utf-8") as f:
+    with open(ruta_csv, newline="", encoding="utf-8-sig") as f:  # Excel guarda el CSV con BOM
         todas = list(csv.DictReader(f))
     rellenas = [r for r in todas if r["estado"].strip()]
-    errores = validar_filas(rellenas, config)
+    errores = validar_filas(todas, config)
     if errores:
         return errores
     cambios = {(r["pieza"] or r["autor"]): (r["estado"].strip(), r["id"].strip()) for r in rellenas}

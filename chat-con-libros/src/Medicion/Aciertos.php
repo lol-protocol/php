@@ -43,6 +43,7 @@ final class Aciertos
                 }
             }
         }
-        return array_keys($capitulos);
+        // Un capítulo titulado «12» vuelve de la clave del arreglo como número, y no coincidiría con su título.
+        return array_map('strval', array_keys($capitulos));
     }
 }

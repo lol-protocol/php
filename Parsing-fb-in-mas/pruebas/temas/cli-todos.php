@@ -45,6 +45,10 @@ return [
             ['wikidata', ['--max=0'], '--max pide un número entero'],
             ['wikidata', ['--capturado=ayer'], '--capturado pide una fecha real'],
             ['wikidata', ['--capturado=2026-02-30'], '--capturado pide una fecha real'],
+            // Un salto de línea al final (un valor leído de un archivo): antes pasaba por bueno.
+            ['wikidata', ["--capturado=2026-11-20\n"], '--capturado pide una fecha real'],
+            ['wikidata', ["--max=1\n"], '--max pide un número entero'],
+            ['wikidata', ["--pais=Q298\n"], '--pais pide un identificador de Wikidata'],
             ['analizar', ['--capturado=2026-13-01'], '--capturado pide una fecha real'],
             ['cruzar', ['--anios=abc'], '--anios pide un número entero'],
             ['cruzar', ['--palabras=0'], '--palabras pide un número entero'],

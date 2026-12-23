@@ -1,5 +1,6 @@
 // The translated values (value_translations.csv): which ones are live, whether the rows are valid, the dictionaries.
 import { TRANSLATIONS_FILE, TRANSLATION_COLUMNS, TRANSLATION_LANGS } from "./names.js";
+import { byText, headerProblem, isNotSpecified } from "./checks.js";
 
 export function makeTranslations({ translatedFields }) {
   /** The English values that can be translated: every non-empty descriptive value of every law. */
@@ -8,7 +9,7 @@ export function makeTranslations({ translatedFields }) {
     for (const record of records) {
       for (const field of translatedFields) {
         const value = (record[field] ?? "").trim();
-        if (value && !/^not specified$/i.test(value)) values.add(value);
+        if (value && !isNotSpecified(value)) values.add(value);
       }
     }
     return values;
@@ -17,7 +18,8 @@ export function makeTranslations({ translatedFields }) {
   function validateTranslations(rows, records, header = TRANSLATION_COLUMNS) {
     const errors = [];
     const warnings = [];
-    if (header.join(",") !== TRANSLATION_COLUMNS.join(",")) return { errors: [`${TRANSLATIONS_FILE}: header must be exactly: ${TRANSLATION_COLUMNS.join(",")}`], warnings };
+    const problem = headerProblem(header, TRANSLATION_COLUMNS, TRANSLATIONS_FILE);
+    if (problem) return { errors: [problem], warnings };
     const live = translatableValues(records);
     const seen = new Set();
     let orphans = 0;
@@ -44,7 +46,7 @@ export function makeTranslations({ translatedFields }) {
       (dictionaries[row.lang] ??= {})[row.source] = row.text;
     }
     for (const lang of Object.keys(dictionaries)) {
-      dictionaries[lang] = Object.fromEntries(Object.entries(dictionaries[lang]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+      dictionaries[lang] = Object.fromEntries(Object.entries(dictionaries[lang]).sort(([a], [b]) => byText(a, b)));
     }
     return dictionaries;
   }

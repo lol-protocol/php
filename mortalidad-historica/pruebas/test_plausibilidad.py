@@ -67,8 +67,8 @@ class PlausibilidadTest(unittest.TestCase):
     def test_la_esperanza_por_trapecios_cuadra_con_la_guardada(self):
         edades = modelo.EDADES
         for codigo, anio in (("SE", 1805), ("CL", 1895), ("JP", 1985), ("NG", 1955)):
-            l = [consultas.probabilidad_de_llegar_a(codigo, anio, e) for e in edades]
-            area = sum((edades[i + 1] - edades[i]) * (l[i] + l[i + 1]) / 2 for i in range(len(edades) - 1))
+            lx = [consultas.probabilidad_de_llegar_a(codigo, anio, e) for e in edades]
+            area = sum((edades[i + 1] - edades[i]) * (lx[i] + lx[i + 1]) / 2 for i in range(len(edades) - 1))
             self.assertAlmostEqual(area, consultas.esperanza_restante(codigo, anio, 0), delta=0.5, msg=(codigo, anio))
 
     def test_las_mujeres_mueren_mas_tarde_que_los_hombres_casi_siempre(self):

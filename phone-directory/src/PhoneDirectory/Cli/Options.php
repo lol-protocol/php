@@ -69,7 +69,7 @@ final class Options
         if ($raw === null) {
             return $default;
         }
-        if (preg_match('/^-?\d+$/', $raw) !== 1) {
+        if (preg_match('/^-?\d+\z/', $raw) !== 1) {
             throw new CliError("--{$key} tiene que ser un número entero, no \"{$raw}\"");
         }
 

@@ -23,22 +23,21 @@ Solo biblioteca estándar. Ajustarlo a una e0 y una 5q0 está en modelo_ajuste.p
 a una edad, edad de un nivel de supervivencia), en modelo_lectura.py.
 """
 import math
-from functools import lru_cache
+from functools import cache
 
-from comun import filas_csv
+from comun import comprobar_sexo, filas_csv
 
 # Grupos de edad del modelo: 0, 1-4, 5-9, 10-14 … 105-109, 110+ (24 en total).
 EDADES = [0, 1] + list(range(5, 115, 5))
 AMPLITUD = [1, 4] + [5] * 21
 RAIZ_K = (-10.0, 10.0)  # intervalo en el que se busca k; e0 baja al subir k
-SEXOS = ("T", "F", "M")  # ambos sexos, mujeres y hombres: cada uno con sus propios coeficientes
+SEXOS = ("T", "F", "M")  # el orden de los sexos en modelo_logcuadratico.csv: ambos, mujeres y hombres, cada uno con sus coeficientes
 
 
-@lru_cache(maxsize=None)
+@cache
 def coeficientes(sexo="T"):
     """Los coeficientes a, b, c y v del modelo para un sexo (T, F o M), de datos/modelo_logcuadratico.csv."""
-    if sexo not in SEXOS:
-        raise ValueError(f"sexo «{sexo}»: debe ser uno de {SEXOS}")
+    comprobar_sexo(sexo)
     filas = [fila for fila in filas_csv("modelo_logcuadratico") if fila["sexo"] == sexo]
     if [int(fila["edad"]) for fila in filas] != EDADES:
         raise ValueError(f"modelo_logcuadratico.csv no tiene los 24 grupos de edad para el sexo {sexo}")
@@ -46,25 +45,25 @@ def coeficientes(sexo="T"):
 
 
 def tabla(q5, k, sexo="T"):
-    """Tabla de vida del modelo para una mortalidad 5q0 (0 < q5 < 1) y un k. Devuelve (l, e): la proporción de
-    sobrevivientes y la esperanza de vida restante en cada uno de los 24 grupos de edad (l(0) = 1)."""
+    """Tabla de vida del modelo para una mortalidad 5q0 (0 < q5 < 1) y un k. Devuelve (lx, e): la proporción de
+    sobrevivientes y la esperanza de vida restante en cada uno de los 24 grupos de edad (lx(0) = 1)."""
     if not 0 < q5 < 1:
         raise ValueError(f"5q0 fuera de rango: {q5}")
     ax, bx, cx, vx = coeficientes(sexo)
     h = math.log(q5)
-    m = [math.exp(a + b * h + c * h * h + v * k) for a, b, c, v in zip(ax, bx, cx, vx)]
+    m = [math.exp(a + b * h + c * h * h + v * k) for a, b, c, v in zip(ax, bx, cx, vx, strict=True)]
     # Edad media de muerte de quien muere antes de cumplir 1 año: fórmula simple de Andreev y Kingkade.
     a0 = 0.35 if m[0] >= 0.107 else 0.0425 + 2.875 * m[0]
     q0 = m[0] / (1 + (1 - a0) * m[0])
     # 4q1 se fuerza para que cuadre con 1q0 y 5q0.
     q = [q0, 1 - (1 - q5) / (1 - q0)] + [min(1.0, 5 * mx / (1 + 2.5 * mx)) for mx in m[2:-1]] + [1.0]
     a = [a0, 1.5] + [2.5] * (len(EDADES) - 3) + [1 / m[-1]]
-    l = [1.0]
+    lx = [1.0]
     for i in range(len(EDADES) - 1):
-        l.append(l[-1] * (1 - q[i]))
-    personas_anio = [AMPLITUD[i] * l[i + 1] + a[i] * l[i] * q[i] for i in range(len(EDADES) - 1)] + [l[-1] / m[-1]]
+        lx.append(lx[-1] * (1 - q[i]))
+    personas_anio = [AMPLITUD[i] * lx[i + 1] + a[i] * lx[i] * q[i] for i in range(len(EDADES) - 1)] + [lx[-1] / m[-1]]
     e, acumulado = [0.0] * len(EDADES), 0.0
     for i in range(len(EDADES) - 1, -1, -1):
         acumulado += personas_anio[i]
-        e[i] = acumulado / l[i] if l[i] > 0 else 0.0
-    return l, e
+        e[i] = acumulado / lx[i] if lx[i] > 0 else 0.0
+    return lx, e

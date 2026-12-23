@@ -14,6 +14,11 @@ test("cliArgs separa posicionales, opciones, listas y banderas", () => {
   assert.ok(!args.has("limit"));
 });
 
+test("--dry y --dry-run son lo mismo: ninguna de las dos se ignora", () => {
+  for (const flag of ["--dry", "--dry-run"]) assert.equal(cliArgs(["a", flag]).dry, true, flag);
+  assert.equal(cliArgs(["a"]).dry, false);
+});
+
 test("splitList acepta undefined", () => {
   assert.deepEqual(splitList(undefined), []);
 });

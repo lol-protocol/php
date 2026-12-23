@@ -16,22 +16,22 @@ final class Csv
      */
     public static function filas(string $ruta): array
     {
-        $f = @fopen($ruta, 'rb');
-        if ($f === false) {
+        $archivo = @fopen($ruta, 'rb');
+        if ($archivo === false) {
             throw new RuntimeException("No se pudo abrir $ruta");
         }
-        $columnas = fgetcsv($f, 0, ',', '"', '');
+        $columnas = fgetcsv($archivo, 0, ',', '"', '');
         if ($columnas === false || in_array(null, $columnas, true)) {
             throw new RuntimeException("$ruta no tiene una cabecera válida");
         }
         $filas = [];
-        while (($campos = fgetcsv($f, 0, ',', '"', '')) !== false) {
+        while (($campos = fgetcsv($archivo, 0, ',', '"', '')) !== false) {
             if ($campos === [null]) {
                 continue; // línea en blanco
             }
             $filas[] = array_combine($columnas, array_map(fn (?string $c): string => (string) $c, $campos));
         }
-        fclose($f);
+        fclose($archivo);
 
         return $filas;
     }

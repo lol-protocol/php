@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
  * idioma de cualquier perfil), los capítulos se abren con «#» o con «Capítulo N», y cada párrafo es un pasaje.
  */
 final class TextoPlano {
-    private static final Pattern METADATO = Pattern.compile("^([^:：]{1,30}?)\\s*[:：]\\s*(.*)$", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern METADATO = Pattern.compile("^([^:：]{1,30}?)\\s*[:：]\\s*(.*)\\z", Pattern.UNICODE_CHARACTER_CLASS | Pattern.DOTALL);
     private static final Pattern CARACTER_DESPUES_DE_CAPITULO = Pattern.compile("^[\\s\\d:：]$", Pattern.UNICODE_CHARACTER_CLASS);
 
     private TextoPlano() {
@@ -68,7 +68,7 @@ final class TextoPlano {
         List<String> parrafo = new ArrayList<>();
 
         for (String linea : Lineas.de(texto)) {
-            String l = linea.trim();
+            String l = Lineas.recortar(linea);
 
             if (l.isEmpty()) {
                 cerrarParrafo(parrafo, pasajes, capitulo);
@@ -77,7 +77,7 @@ final class TextoPlano {
             Matcher meta = METADATO.matcher(l);
             if (meta.find() && esMetadato(Plegado.plegar(meta.group(1)), et)) {
                 String etiqueta = Plegado.plegar(meta.group(1));
-                String valor = meta.group(2).trim();
+                String valor = Lineas.recortar(meta.group(2));
                 if (et.titulo().contains(etiqueta)) {
                     titulo = valor;
                 } else if (et.autor().contains(etiqueta)) {
@@ -87,7 +87,7 @@ final class TextoPlano {
                 }
             } else if (l.startsWith("#") || abreCapitulo(l, et)) {
                 cerrarParrafo(parrafo, pasajes, capitulo);
-                capitulo = l.replaceFirst("^[# ]+", "").trim();
+                capitulo = Lineas.recortar(l.replaceFirst("^[# ]+", ""));
                 // Si cada parte reinicia «Capítulo I», las etiquetas repetidas se numeran para no fundir capítulos.
                 int veces = vistos.merge(capitulo, 1, Integer::sum);
                 if (veces > 1) {

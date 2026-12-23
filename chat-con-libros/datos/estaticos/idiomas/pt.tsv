@@ -22,6 +22,7 @@ etiqueta.titulo	titulo
 etiqueta.autor	autor|autora
 etiqueta.idioma	idioma|lingua
 etiqueta.capitulo	capitulo|cap.
+abreviaturas	Sr|Sra|Srs|Dr|Dra|Exmo|Exma|Sto|Sta|Prof
 intencion.saludo.inicio	ola|oi|bom dia|boa tarde|boa noite|saudacoes
 intencion.ayuda.contiene	ajuda|o que posso perguntar
 intencion.autor.contiene	quem escreveu|quem e o autor|quem e a autora|quem foi o autor|autor do livro|autora do livro|quem o escreveu
@@ -63,6 +64,8 @@ mensaje.seccion	Parte {n}
 mensaje.web.titulo	Conversa com livros
 mensaje.web.sub	Pergunte a um livro. Ele responde com as suas próprias passagens.
 mensaje.web.libro	Livro
+mensaje.web.opciones	Opções
+mensaje.web.conversacion	Conversa
 mensaje.web.estilo-original	Mostrar o texto como o autor o escreveu
 mensaje.web.usar-ia	Redigir a resposta com IA (Claude)
 mensaje.web.ia-nota	Ao usá-la, a sua pergunta, as últimas trocas e as passagens encontradas são enviadas à API da Anthropic (não o livro inteiro).

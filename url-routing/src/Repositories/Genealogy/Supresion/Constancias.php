@@ -74,7 +74,7 @@ final class Constancias extends Repository
      */
     public function rectificar(int $id, string $que, ?int $pedido): int
     {
-        if (preg_match('/^[a-z_]+\.[a-z_]+$/', $que) !== 1) {
+        if (preg_match('/^[a-z_]+\.[a-z_]+\z/', $que) !== 1) {
             throw new \DomainException("«{$que}» no es una tabla.columna (por ejemplo personas.apellidos).");
         }
 

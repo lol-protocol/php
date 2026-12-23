@@ -36,6 +36,7 @@ su historial tiene tabla (`017_exclusion_evento.sql`); el sitio ya tiene el repo
 | `src/Motivo.php` | `privacidad_personal`, `seguridad`, `asociacion_con_familiar`, `otro`. Lista cerrada, **sin texto libre**: lo elige quien pide, y ninguno nombra una religión, un origen ni una organización. |
 | `src/Visibilidad.php` | La política: `esVisible`, `puedeConectar`, `puedeExportar` y `filtrar` (quita excluidas de una lista, sin cambiar el orden). Solo dice sí o no, sin decir por qué. |
 | `src/Coincidencias.php` | Compara apellidos normalizados para revisión humana. No oculta a nadie. |
+| `src/LetrasLatinas.php` | Las 251 letras latinas con marca, a su letra base; la usa `Coincidencias`, sin exigir la extensión intl. |
 | `src/RegistroExclusiones.php` | Interfaz del registro: `activasDe`, `conExclusionActiva` (por lote, para listas largas), `porId`, `insertar` (nunca reemplaza) y `actualizar` (solo lo que cambia una transición, y solo si el estado sigue siendo el leído). |
 | `src/RegistroPdo.php` | Implementación sobre la tabla `exclusion` (PostgreSQL). Dentro de una transacción, `porId` bloquea la fila (`FOR UPDATE`). |
 | `src/FilaDeExclusion.php` | Una solicitud como la guarda la tabla y al revés: columnas, lo que una transición cambia, valores y cómo se arma una a partir de una fila. De aquí sale el SQL del `RegistroPdo`. |
@@ -81,10 +82,11 @@ decisión queda en una persona.
   La normalización pasa a minúsculas, quita tildes y eñes (también las tildes **descompuestas**,
   «e» + una marca aparte, pero solo detrás de una letra latina), borra el apóstrofo en cualquiera de
   sus formas (`'`, `’`, `‘`, `ʼ`, `ʻ`…: «O'Brien» = «OBrien») y separa con espacio el guion y lo demás.
+  Vale para todas las letras latinas con marca, no solo las del español: «Šimić» = «Simic».
 - Conserva las letras de otros alfabetos, y sus marcas (un apellido en cirílico o en devanagari no se
   vacía ni se parte con un espacio).
 - **Límites conocidos**: no hay coincidencia fonética ni difusa, y «Müller» no es
-  «Mueller». Cada una agrega falsos positivos; se decide aparte.
+  «Mueller» ni «Sørensen» es «Sorensen» (ø, ł, đ y æ no son una letra con marca). Cada una agrega falsos positivos; se decide aparte.
 - No usa la librería de `defamatory-content-review` a propósito: depender de otra
   carpeta por composer acopla dos proyectos. Si se decide la fonética, se reusa entonces.
 

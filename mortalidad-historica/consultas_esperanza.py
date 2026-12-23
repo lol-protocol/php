@@ -7,11 +7,11 @@ from comun import comprobar_sexo, exportados, filas_csv
 def _periodos_de_esperanza():
     """{(código, sexo, edad): [(desde, hasta, esperanza, supervivencia o None, banda o None)]} de esperanza_vida.csv."""
     indice = {}
-    for f in filas_csv("esperanza_vida"):
-        supervivencia = float(f["supervivencia_hasta_edad"]) if f["supervivencia_hasta_edad"] else None
-        banda = (float(f["incertidumbre_baja"]), float(f["incertidumbre_alta"])) if f["incertidumbre_baja"] else None
-        indice.setdefault((f["codigo"], f["sexo"], int(f["edad"])), []).append(
-            (int(f["desde"]), int(f["hasta"]), float(f["esperanza_restante"]), supervivencia, banda))
+    for fila in filas_csv("esperanza_vida"):
+        supervivencia = float(fila["supervivencia_hasta_edad"]) if fila["supervivencia_hasta_edad"] else None
+        banda = (float(fila["incertidumbre_baja"]), float(fila["incertidumbre_alta"])) if fila["incertidumbre_baja"] else None
+        indice.setdefault((fila["codigo"], fila["sexo"], int(fila["edad"])), []).append(
+            (int(fila["desde"]), int(fila["hasta"]), float(fila["esperanza_restante"]), supervivencia, banda))
     return indice
 
 

@@ -196,13 +196,14 @@ $api2 = new Api($raiz);
 $lista2 = $api2->manejar('GET', 'libros', ['host' => 'localhost'], '')['cuerpo']['libros'];
 $entrada = array_values(array_filter($lista2, static fn (array $l): bool => $l['id'] === 'datos/estaticos/ejemplos/Obra de Elena Varela'))[0] ?? [];
 comprobar('la lista dice que la obra es una colección de 2 libros', ($entrada['libros'] ?? 0) === 2 && ($entrada['titulo'] ?? '') === 'Obra de Elena Varela' && ($entrada['pasajes'] ?? 0) === 12);
-$r = $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela', 'pregunta' => '¿Quién ayudó al pescador?']);
+$pedirObra = static fn (string $pregunta): array => $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela', 'pregunta' => $pregunta]);
+$r = $pedirObra('¿Quién ayudó al pescador?');
 comprobar('una pregunta a la colección cita el libro y el capítulo de donde sale', $r['codigo'] === 200 && str_contains($r['cuerpo']['texto'], '[La balsa — Capítulo 2: El pescador]'));
-$r = $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela', 'pregunta' => 'el naranjo']);
+$r = $pedirObra('el naranjo');
 comprobar('y distingue entre los libros de la colección', str_contains($r['cuerpo']['texto'], '[El jardín de la señora Ibarra — Capítulo') && !str_contains($r['cuerpo']['texto'], 'La balsa'));
-$r = $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué pasó con el naranjo?']);
+$r = $pedirObra('¿Qué pasó con el naranjo?');
 comprobar('«¿qué pasó con el naranjo?» va al jardín y no al pasaje que dice «pasó una hora»', str_contains($r['cuerpo']['texto'], '[El jardín de la señora Ibarra — Capítulo') && !str_contains($r['cuerpo']['texto'], 'La balsa'));
-$r = $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela', 'pregunta' => '¿Qué decía el mensaje?']);
+$r = $pedirObra('¿Qué decía el mensaje?');
 comprobar('lo que no está en ninguno de los libros se dice', str_starts_with($r['cuerpo']['texto'], 'No encuentro eso'));
 comprobar('un archivo de dentro de una colección no es un id válido', $pedir($api2, $buenas, ['libro' => 'datos/estaticos/ejemplos/Obra de Elena Varela/la-balsa.txt', 'pregunta' => 'x'])['codigo'] === 404);
 

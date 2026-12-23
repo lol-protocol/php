@@ -1,12 +1,26 @@
 // The filter panel: built when the language changes, kept in step with the state on every update.
 import { t } from "../translations/i18n.js";
 import { $, app, checkboxFacet, esc, flagLabel, regionLabel, sourceLabel } from "../lib/view.js";
-import { frameworkName } from "./names.js";
+import { memberName } from "./unit.js";
 
-export function renderCountryList() {
-  $("countryList").innerHTML = app.data.countries
-    .map((country) => `<option value="${esc(country.name)}"></option>`)
-    .join("");
+function readYear(name) {
+  const value = $("facets").querySelector(`[name="${name}"]`).value.trim();
+  return /^\d{4}$/.test(value) ? Number(value) : null;
+}
+
+/** Puts what a control of the panel says into the state. */
+export function readFacetControl({ name, value }) {
+  const { facets } = app.state;
+  if (name === "region" || name === "framework" || name === "source" || name === "flag") {
+    facets[name] = [...$("facets").querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
+  } else if (name === "year-from" || name === "year-to") {
+    let from = readYear("year-from");
+    let to = readYear("year-to");
+    if (from != null && to != null && from > to) [from, to] = [to, from];
+    facets.year = { from, to };
+  } else if (name === "language") {
+    facets.language = value;
+  }
 }
 
 export function syncFacetControls() {
@@ -45,7 +59,7 @@ export function renderFacets() {
   const frameworks = app.options.framework.length
     ? checkboxFacet("framework", "filters.framework", app.options.framework, (v) => v, {
         hintKey: "filters.frameworkHint",
-        titleFor: frameworkName,
+        titleFor: memberName,
       })
     : "";
   $("facets").innerHTML = `

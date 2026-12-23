@@ -118,8 +118,7 @@ final class Modernizador
 
     private function permitir(string $texto): void
     {
-        preg_match_all('/\p{L}+/u', mb_strtolower($texto), $m);
-        foreach ($m[0] as $palabra) {
+        foreach (Normalizador::palabrasTalCual($texto) as $palabra) {
             $this->permitidas[$palabra] = true;
         }
     }

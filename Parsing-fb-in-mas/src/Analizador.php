@@ -241,6 +241,39 @@ abstract class Analizador
         return [null, null];
     }
 
+    /**
+     * El título de la página: el de `og:title` o, si no lo trae, el de la etiqueta `<title>`.
+     *
+     * @param array{meta: array<string, string>, canonica: ?string, titulo: ?string, persona: ?array<string, string>} $d
+     */
+    protected static function titulo(array $d): ?string
+    {
+        return $d['meta']['og:title'] ?? ($d['titulo'] ?? null);
+    }
+
+    /**
+     * La descripción de `og:description`, o null.
+     *
+     * @param array{meta: array<string, string>, canonica: ?string, titulo: ?string, persona: ?array<string, string>} $d
+     */
+    protected static function descripcion(array $d): ?string
+    {
+        return $d['meta']['og:description'] ?? null;
+    }
+
+    /**
+     * Lo que comparten las redes cuyo título dice «Ana Ejemplo (@ana) …»: nombre y usuario del título, el usuario de la
+     * dirección si el título no lo trae, y la descripción tal cual.
+     *
+     * @param ?string $usuarioDeLaRuta el usuario que dice la dirección, para cuando el título no lo dice
+     * @return array{usuario: ?string, nombre: ?string, descripcion: ?string}
+     */
+    protected static function perfilDeTitulo(?string $titulo, ?string $descripcion, ?string $usuarioDeLaRuta, string $patronUsuario = '[\w.]{1,30}', bool $arroba = true): array
+    {
+        [$nombre, $usuario] = self::nombreYUsuario($titulo, $patronUsuario, $arroba);
+        return ['usuario' => $usuario ?? $usuarioDeLaRuta, 'nombre' => $nombre, 'descripcion' => $descripcion];
+    }
+
     /** El usuario de una ruta que lo lleva con arroba (`/@ana`), o null si la ruta no empieza por «@». */
     protected static function usuarioConArroba(?string $url): ?string
     {

@@ -13,9 +13,9 @@
 
   const esNode = typeof module !== 'undefined' && module.exports;
   const RUIDO = esNode ? require('./ruido.js') : raiz.AstrosTexturasRuido;
-  const { clamp, suavizar, muestraEsfera, hexARgb, rampa, temperaturaARgb, mezclar } = RUIDO;
+  const { clamp, suavizar, transicion, muestraEsfera, hexARgb, rampa, temperaturaARgb, mezclar } = RUIDO;
   const FORMAS = esNode ? require('./formas.js') : raiz.AstrosTexturasFormas;
-  const { OCTAVAS_TERRENO, INTENSIDAD_VOLCANES } = FORMAS;
+  const { OCTAVAS_TERRENO, INTENSIDAD_VOLCANES, coberturaDeNubes } = FORMAS;
 
   // Mancha elíptica (Gran Mancha Roja, Gran Mancha Oscura): devuelve la mezcla 0..1 en (u, v).
   function mezclaMancha(u, v, mancha) {
@@ -59,15 +59,15 @@
     let color = rampa(paleta, clamp(h, 0, 1));
     if (tx.maria) {
       const m = muestraEsfera(u, v, 1.6, semilla + 7, 3);
-      if (m > 0.55) color = mezclar(color, paleta[0], 0.45 * suavizar((m - 0.55) / 0.2));
+      if (m > 0.55) color = mezclar(color, paleta[0], 0.45 * transicion(m, 0.55, 0.2));
     }
     if (tx.dicotomia) {
       // Un hemisferio oscuro y otro claro, como Jápeto: el oscuro está centrado en u = 0 y el claro en u = 0,5.
       const oscuridad = 0.5 + 0.5 * Math.cos(u * 2 * Math.PI);
-      color = mezclar(color, c.fijos.dicotomia, suavizar(clamp((oscuridad - 0.35) / 0.3, 0, 1)) * 0.92);
+      color = mezclar(color, c.fijos.dicotomia, transicion(oscuridad, 0.35, 0.3) * 0.92);
     }
     if (tx.casquetes && lat > 0.8) {
-      color = mezclar(color, c.fijos.casquetes, 0.9 * suavizar((lat - 0.8) / 0.12));
+      color = mezclar(color, c.fijos.casquetes, 0.9 * transicion(lat, 0.8, 0.12));
     }
     return color;
   }
@@ -105,13 +105,11 @@
       color = rampa(c.oceano, profundidad);
     }
     if (lat > 0.82) {
-      color = mezclar(color, c.fijos.hielo, suavizar((lat - 0.82) / 0.1));
+      color = mezclar(color, c.fijos.hielo, transicion(lat, 0.82, 0.1));
     }
     if (!tx.capa_nubes) {
       // Sin capa propia, las nubes van pintadas en el color base.
-      const nube = muestraEsfera(u, v, 3.2, semilla + 11, 5);
-      const cobertura = suavizar(clamp((nube - 0.52) / 0.12, 0, 1)) * 0.85;
-      color = mezclar(color, c.fijos.nubes, cobertura);
+      color = mezclar(color, c.fijos.nubes, coberturaDeNubes(u, v, semilla));
     }
     return color;
   }

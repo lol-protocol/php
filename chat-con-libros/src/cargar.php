@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Cargador mínimo: ChatLibros\Libro -> src/Libros/Libro.php. El núcleo no necesita Composer.
+// Cargador mínimo: ChatLibros\Libros\Libro -> src/Libros/Libro.php. El núcleo no necesita Composer.
 // Solo si existe vendor/ (el modo con IA instala el SDK de Anthropic con Composer), se carga también.
 if (is_file(__DIR__ . '/../vendor/autoload.php')) {
     require_once __DIR__ . '/../vendor/autoload.php';

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PortadasSvg\Dibujo\Plantillas;
 
+use PortadasSvg\Dibujo\EstiloDelAutor;
+use PortadasSvg\Dibujo\EstiloDelSubtitulo;
+use PortadasSvg\Dibujo\EstiloDelTitulo;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Dibujo\Svg;
@@ -77,10 +80,10 @@ final class Ilustrada extends Plantilla
         $abajo = $panel->y + $alto + self::FILETE_ALTO + self::TITULO_ARRIBA;
         $svg .= $this->tituloYSubtitulo(
             $libro, $cx, $ancho, 'middle', $abajo, $panel->alto * self::TITULO_ALTO, false,
-            ['max' => self::TITULO_TAMANO_MAX, 'min' => self::TITULO_TAMANO_MIN, 'estilo' => [], 'color' => $colores['texto']],
-            ['alto' => self::SUBTITULO_ALTO, 'max' => self::SUBTITULO_TAMANO_MAX, 'estilo' => ['font-style' => 'italic'], 'color' => $colores['texto']],
+            new EstiloDelTitulo(max: self::TITULO_TAMANO_MAX, min: self::TITULO_TAMANO_MIN, color: $colores['texto']),
+            new EstiloDelSubtitulo(alto: self::SUBTITULO_ALTO, max: self::SUBTITULO_TAMANO_MAX, color: $colores['texto'], estilo: ['font-style' => 'italic']),
         );
-        $svg .= $this->rotuloDelAutor($libro, $cx, $panel->y + $panel->alto - self::AUTOR_ARRIBA_DEL_MARGEN - self::MARGEN / 2, $ancho, self::AUTOR, 'middle', $colores['acento']);
+        $svg .= $this->rotuloDelAutor($libro, $cx, $panel->y + $panel->alto - self::AUTOR_ARRIBA_DEL_MARGEN - self::MARGEN / 2, $ancho, 'middle', new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['acento']));
 
         return $svg;
     }

@@ -20,8 +20,23 @@ sumarla al entrenar (entrenar.py). Con la misma regla de licencias.
 from dataclasses import dataclass, field
 
 
+class _DeUnCorpus:
+    """Lo que comparten un idioma y un treebank extra: de dónde se baja el corpus y cómo se llaman sus archivos.
+
+    Pide los campos `corpus` y `prefijo` de la clase que lo use.
+    """
+
+    @property
+    def repositorio(self):
+        return f"https://github.com/UniversalDependencies/{self.corpus}"
+
+    def archivo(self, parte):
+        """Nombre del archivo de una parte del corpus: train, dev o test."""
+        return f"{self.prefijo}-ud-{parte}.conllu"
+
+
 @dataclass(frozen=True)
-class Treebank:
+class Treebank(_DeUnCorpus):
     """Un treebank de UD fijado por versión y commit, además del principal de un idioma."""
     corpus: str            # nombre en Universal Dependencies
     prefijo: str           # de los archivos: pt_alienista-ud-test.conllu
@@ -36,19 +51,12 @@ class Treebank:
     convenciones: str = ""                 # si anota distinto que el principal (ver etiquetador/porttinari.py)
 
     @property
-    def repositorio(self):
-        return f"https://github.com/UniversalDependencies/{self.corpus}"
-
-    def archivo(self, parte):
-        return f"{self.prefijo}-ud-{parte}.conllu"
-
-    @property
     def archivos(self):
         return tuple(self.archivo(p) for p in self.partes)
 
 
 @dataclass(frozen=True)
-class Idioma:
+class Idioma(_DeUnCorpus):
     codigo: str            # ISO 639-3
     nombre: str            # en español, para los informes
     corpus: str            # nombre del treebank en Universal Dependencies
@@ -69,14 +77,6 @@ class Idioma:
     no_partir_guion: tuple = ()                     # palabras con guion que no se parten («rendez-vous»)
     abreviaturas: frozenset = field(default_factory=frozenset)
     extra: tuple = ()                               # otros treebanks (Treebank): ficción, sobre todo
-
-    @property
-    def repositorio(self):
-        return f"https://github.com/UniversalDependencies/{self.corpus}"
-
-    def archivo(self, parte):
-        """Nombre del archivo de una parte del corpus: train, dev o test."""
-        return f"{self.prefijo}-ud-{parte}.conllu"
 
     @property
     def archivos(self):

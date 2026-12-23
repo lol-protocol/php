@@ -39,7 +39,7 @@ comprobar('tokeniza el cirílico y el griego (letras Unicode), no solo a-z', Idi
 $detectar = static fn (string $f): string => DetectorDeIdioma::detectar((string) file_get_contents("$raiz/datos/estaticos/ejemplos/$f"))->codigo;
 $detectados = [];
 foreach (Idioma::CODIGOS as $codigo) {
-    $detectados[$codigo] = $detectar($codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt");
+    $detectados[$codigo] = $detectar(cuento_de($codigo));
 }
 comprobar('detecta el idioma de cada cuento de ejemplo', $detectados === array_combine(Idioma::CODIGOS, Idioma::CODIGOS), json_encode($detectados) ?: '');
 comprobar('un texto en un idioma sin perfil, o vacío, es «und»', DetectorDeIdioma::detectar('Ukkoset kävelivät hiljaa satamaan, ja lapset nauroivat kelloseppä Tomásille.')->codigo === 'und'
@@ -68,7 +68,7 @@ comprobar('una frase que empieza como «Capítulo.» o «Chapters» no abre un c
     && Libro::desdeTexto("Capítulo. Y así se hizo.")->pasajes[0]['capitulo'] === 'Inicio');
 $muestras = [];
 foreach (Idioma::CODIGOS as $codigo) {
-    $muestras[$codigo] = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/" . ($codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt"));
+    $muestras[$codigo] = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/" . cuento_de($codigo));
 }
 comprobar('cada cuento tiene 10 pasajes en 3 capítulos y su idioma', count(array_filter($muestras, static fn (Libro $l, string $codigo): bool => count($l->pasajes) === 10
     && count(array_unique(array_column($l->pasajes, 'capitulo'))) === 3 && $l->idioma === $codigo, ARRAY_FILTER_USE_BOTH)) === 9);
@@ -77,7 +77,7 @@ comprobar('cada cuento tiene su título y su autor (fictícia en todos)', count(
 echo "Preguntas y respuestas en cada idioma\n";
 $conversadores = [];
 foreach (array_keys($muestras) as $codigo) {
-    $conversadores[$codigo] = Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/" . ($codigo === 'es' ? 'muestra.txt' : "muestra-$codigo.txt"));
+    $conversadores[$codigo] = Biblioteca::conversadorDeRuta($raiz, "$raiz/datos/estaticos/ejemplos/" . cuento_de($codigo));
 }
 $reglas = [
     'es' => ['hola', '¿Quién escribió este libro?', '¿Cómo se llama el libro?', '¿De qué trata?'],

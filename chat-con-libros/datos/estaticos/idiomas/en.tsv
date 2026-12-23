@@ -23,6 +23,7 @@ etiqueta.titulo	title
 etiqueta.autor	author
 etiqueta.idioma	language|lang
 etiqueta.capitulo	chapter
+abreviaturas	Mr|Mrs|Ms|Messrs|Dr|St|Rev|Hon|Capt|Col|Gen|Lieut|Lt|Sgt|Prof
 intencion.saludo.inicio	hello|hi|hey|good morning|good afternoon|good evening|greetings
 intencion.ayuda.contiene	help|what can i ask
 intencion.autor.contiene	who wrote|who is the author|who is its author|who authored|author of the book|who wrote this book
@@ -64,6 +65,8 @@ mensaje.seccion	Section {n}
 mensaje.web.titulo	Chat with books
 mensaje.web.sub	Ask a book. It answers with its own passages.
 mensaje.web.libro	Book
+mensaje.web.opciones	Options
+mensaje.web.conversacion	Conversation
 mensaje.web.estilo-original	Show the text as the author wrote it
 mensaje.web.usar-ia	Write the answer with AI (Claude)
 mensaje.web.ia-nota	When on, your question, the last turns and the passages found are sent to the Anthropic API (not the whole book).

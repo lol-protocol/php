@@ -158,14 +158,16 @@ TEST_PG_USER=routing_test TEST_PG_PASSWORD=routing_test \
   igual, así que «garcia» encuentra «García» y «ÁLVAREZ» encuentra «Álvarez».
   El mapa (`Repository::ACENTOS`) cubre las letras de los apellidos latinos, no
   solo las del español: «aberg» encuentra «Åberg», «lukasz» «Łukasz», «dvorak»
-  «Dvořák». Y borra las marcas combinantes (U+0300–U+0328): da igual si «í»
+  «Dvořák», «kirsons» «Ķirsons». Las vietnamitas («ễ») quedan fuera: son unas
+  cien, y el costo por fila con acentos subiría de 11 a unos 16 µs.
+  Y borra las marcas combinantes (U+0300–U+0328): da igual si «í»
   está guardada o escrita como un solo carácter o como la «i» más la marca del
   acento (así llega el texto pegado desde macOS), las dos formas se encuentran.
   Es una letra a una letra: `ß`, `æ` y `œ` (que serían «ss», «ae», «oe») quedan fuera.
   `TRANSLATE` es de PostgreSQL; en SQLite, `Database` registra una función
   equivalente al conectar, así que el SQL es el mismo en los dos motores.
   `TRANSLATE` es lo caro (PostgreSQL recorre toda la lista por cada carácter de
-  cada fila: 4 µs por fila con 48 entradas, 10 µs con las 137 de hoy), y ninguna
+  cada fila: 4 µs por fila con 48 entradas, 11 µs con las 158 de hoy), y ninguna
   entrada del mapa es ASCII, así que un texto que sea todo ASCII (el que tiene
   tantos bytes como caracteres) solo se pasa a minúsculas, sin `TRANSLATE`:
   0,4 µs por fila. Agregar una letra al mapa solo le cuesta a las filas con acentos.

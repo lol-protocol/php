@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Support\Operacion;
 
-use App\Support\Nucleo\Tiempo;
 use App\Support\Operacion\Copias\Archivos;
 use App\Support\Operacion\Copias\Cifrado;
 use App\Support\Operacion\Copias\Envio;
@@ -57,15 +56,7 @@ final class Copias
      */
     public function rotar(string $sitio): array
     {
-        $limite = Tiempo::dia(Tiempo::haceDias($this->dias));
-        $borrados = [];
-        foreach (Archivos::copias($this->destino) as $copia) {
-            if ($copia['sitio'] === $sitio && $copia['fecha'] < $limite && @unlink($this->destino . '/' . $copia['nombre'])) {
-                $borrados[] = $copia['nombre'];
-            }
-        }
-
-        return $borrados;
+        return Archivos::rotar($this->destino, $sitio, $this->dias);
     }
 
     /**

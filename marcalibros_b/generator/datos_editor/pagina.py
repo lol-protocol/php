@@ -3,9 +3,9 @@ import json
 import re
 import shutil
 
-from nucleo.rutas import GENERADOS, SALIDA
+from nucleo.rutas import GENERADOS, RAIZ, SALIDA
 
-from .contenido import RAIZ, datos
+from .contenido import datos
 from .miniaturas import SPRITES
 
 PAGINA = RAIZ / "editor" / "index.html"

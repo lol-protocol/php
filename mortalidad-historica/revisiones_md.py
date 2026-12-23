@@ -12,8 +12,8 @@ def estado_de_revision(datos):
     alguien dijo «corregir» o «dudoso» con la huella actual; *caducado* si su revisión es de un dato que cambió, y *en
     desacuerdo* si una persona dijo «correcto» y otra «corregir» o «dudoso». Una revisión de un término que ya no
     existe es *huérfana*."""
-    actuales = {(f["idioma"], f["termino"].casefold(), f["causa_id"]): huella(f["termino"], f["idioma"], f["causa_id"], f["confianza"])
-                for f in datos["causas_historicas"]}
+    actuales = {(fila["idioma"], fila["termino"].casefold(), fila["causa_id"]): huella(fila["termino"], fila["idioma"], fila["causa_id"], fila["confianza"])
+                for fila in datos["causas_historicas"]}
     por_termino = {}
     huerfanas = []
     for r in datos["revisiones"]:

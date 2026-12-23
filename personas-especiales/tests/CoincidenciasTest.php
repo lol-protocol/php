@@ -80,6 +80,35 @@ final class CoincidenciasTest extends TestCase
         self::assertTrue(Coincidencias::coincide("Mun\u{303}oz", "Mu\u{f1}oz")); // n + tilde, ñ
     }
 
+    /**
+     * El mismo apellido con la letra precompuesta, con la marca aparte y sin marca.
+     *
+     * @dataProvider apellidosDeOtrasLenguas
+     */
+    public function testLasLetrasDeOtrasLenguasLatinasPierdenLaMarcaEnSusDosFormas(string $precompuesto, string $descompuesto, string $base): void
+    {
+        self::assertNotSame($precompuesto, $descompuesto);
+        self::assertSame($base, Coincidencias::normalizar($precompuesto));
+        self::assertSame($base, Coincidencias::normalizar($descompuesto));
+        self::assertTrue(Coincidencias::coincide($precompuesto, $descompuesto));
+    }
+
+    /** @return iterable<string, array{string, string, string}> */
+    public static function apellidosDeOtrasLenguas(): iterable
+    {
+        yield 'croata' => ["\u{160}imi\u{107}", "S\u{30C}imic\u{301}", 'simic'];
+        yield 'checo' => ["Dvo\u{159}\u{E1}k", "Dvor\u{30C}a\u{301}k", 'dvorak'];
+        yield 'húngaro' => ["Erd\u{151}s", "Erdo\u{30B}s", 'erdos'];
+        yield 'turco' => ["\u{130}pek\u{E7}i", "I\u{307}pekc\u{327}i", 'ipekci'];
+        yield 'vietnamita' => ["Nguy\u{1EC5}n", "Nguye\u{302}\u{303}n", 'nguyen'];
+    }
+
+    public function testUnaLetraSinDescomposicionNoSeIgualaAOtra(): void
+    {
+        self::assertFalse(Coincidencias::coincide("S\u{F8}rensen", 'Sorensen'));
+        self::assertSame('gross', Coincidencias::normalizar("Gro\u{DF}"));
+    }
+
     public function testVariasMarcasSeguidasSeQuitanDetrasDeUnaLetraLatina(): void
     {
         // Vietnamita: «ệ» descompuesta lleva dos marcas seguidas.

@@ -22,6 +22,7 @@ etiqueta.titulo	titolo
 etiqueta.autor	autore|autrice
 etiqueta.idioma	lingua
 etiqueta.capitulo	capitolo|cap.
+abreviaturas	Sig|Sigg|Dott|Prof|Avv|Ing|Mons
 intencion.saludo.inicio	ciao|buongiorno|buonasera|salve|buonanotte
 intencion.ayuda.contiene	aiuto|cosa posso chiedere
 intencion.autor.contiene	chi ha scritto|chi e l autore|chi e l autrice|autore del libro|autrice del libro|chi l ha scritto
@@ -63,6 +64,8 @@ mensaje.seccion	Sezione {n}
 mensaje.web.titulo	Chat con i libri
 mensaje.web.sub	Fai una domanda a un libro. Risponde con i suoi stessi passi.
 mensaje.web.libro	Libro
+mensaje.web.opciones	Opzioni
+mensaje.web.conversacion	Conversazione
 mensaje.web.estilo-original	Mostra il testo come lo scrisse l’autore
 mensaje.web.usar-ia	Scrivi la risposta con l’IA (Claude)
 mensaje.web.ia-nota	Se la usi, la tua domanda, gli ultimi scambi e i passi trovati vengono inviati all’API di Anthropic (non il libro intero).

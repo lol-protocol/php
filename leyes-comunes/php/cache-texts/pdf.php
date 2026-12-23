@@ -17,37 +17,11 @@ function pdfToText(string $pdf): ?string
         if (file_put_contents($file, $pdf) === false) {
             return null;
         }
-        $process = @proc_open(['pdftotext', '-enc', 'UTF-8', '-nopgbrk', $file, '-'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
-        if (!is_resource($process)) {
+        $run = runProgram(['pdftotext', '-enc', 'UTF-8', '-nopgbrk', $file, '-'], 30);
+        if ($run === null || $run['exit'] !== 0) {
             return null;
         }
-        stream_set_blocking($pipes[1], false);
-        stream_set_blocking($pipes[2], false);
-        $out = '';
-        $deadline = microtime(true) + 30;
-        while (true) {
-            $out .= (string) stream_get_contents($pipes[1]);
-            stream_get_contents($pipes[2]);
-            $status = proc_get_status($process);
-            if (!$status['running']) {
-                $out .= (string) stream_get_contents($pipes[1]);
-                break;
-            }
-            if (microtime(true) > $deadline || strlen($out) > 4 * MAX_DOWNLOAD_BYTES) {
-                proc_terminate($process, 9);
-                proc_close($process);
-                return null;
-            }
-            usleep(20_000);
-        }
-        fclose($pipes[1]);
-        fclose($pipes[2]);
-        $exit = $status['exitcode'];
-        $closed = proc_close($process);
-        if (($exit >= 0 ? $exit : $closed) !== 0) {
-            return null;
-        }
-        $text = trim((string) preg_replace("/\n{3,}/", "\n\n", str_replace(["\r\n", "\f"], ["\n", "\n\n"], $out)));
+        $text = trim((string) preg_replace("/\n{3,}/", "\n\n", str_replace(["\r\n", "\f"], ["\n", "\n\n"], $run['output'])));
         return $text === '' ? null : $text;
     } finally {
         @unlink($file);

@@ -5,6 +5,8 @@ import re
 import tokenize
 
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⭕←-⇿⬀-⯿\U0001F000-\U0001F2FF]")
+MARCADO = re.compile(r"<!--.*?-->", re.S)
+GUION = re.compile(r"/\*.*?\*/|(?<!\S)//[^\n]*", re.S)  # con espacio delante: el // de una URL no cuenta
 MIN_NODOS_DATO = 25   # nodos de un literal de Python para llamarlo «dato en duro»
 MIN_LINEAS_TEXTO = 12  # líneas de un texto de Python (plantilla, HTML…) para llamarlo «dato en duro»
 
@@ -23,21 +25,25 @@ def comentarios_python(texto):
             doc = nodo.body[0] if nodo.body else None
             if isinstance(doc, ast.Expr) and isinstance(doc.value, ast.Constant) and isinstance(doc.value.value, str):
                 con.update(range(doc.lineno, doc.end_lineno + 1))
-                solo.update(range(doc.lineno, doc.end_lineno + 1))
+                solo.update(n for n in range(doc.lineno, doc.end_lineno + 1) if lineas[n - 1].strip())  # las vacías ya se descuentan
     return len(con), len(solo)
 
 
 def comentarios_almohadilla(texto):
     """Comentarios de YAML, INI y .gitignore: líneas que empiezan por # (o llevan ` #` al final)."""
-    solo = sum(1 for l in texto.split("\n") if l.lstrip().startswith("#"))
-    con = solo + sum(1 for l in texto.split("\n") if not l.lstrip().startswith("#") and re.search(r"\s#\s", l))
+    solo = sum(1 for linea in texto.split("\n") if linea.lstrip().startswith("#"))
+    con = solo + sum(1 for linea in texto.split("\n") if not linea.lstrip().startswith("#") and re.search(r"\s#\s", linea))
     return con, solo
 
 
-def comentarios_marcado(texto):
-    """Comentarios <!-- … --> de HTML y SVG."""
-    n = sum(b.group(0).count("\n") + 1 for b in re.finditer(r"<!--.*?-->", texto, flags=re.S))
-    return n, n
+def comentarios_en_bloque(texto, patron):
+    """Comentarios que casan con `patron`: <!-- … --> (MARCADO) o /* … */ y // … (GUION)."""
+    con = set()
+    for m in patron.finditer(texto):
+        primera = texto.count("\n", 0, m.start())
+        con.update(range(primera, primera + m.group(0).count("\n") + 1))
+    sin_comentarios = patron.sub(lambda m: "\n" * m.group(0).count("\n"), texto).split("\n")
+    return len(con), sum(1 for antes, queda in zip(texto.split("\n"), sin_comentarios, strict=True) if antes.strip() and not queda.strip())
 
 
 def datos_python(texto):
@@ -59,6 +65,4 @@ def definiciones_python(texto):
 
 def lineas_de_codigo(texto, solo_comentario):
     """Líneas no vacías que no son solo comentario."""
-    vacias = sum(1 for l in texto.split("\n") if not l.strip())
-    total = texto.count("\n") + (0 if texto.endswith("\n") or not texto else 1)
-    return total - vacias - solo_comentario
+    return sum(1 for linea in texto.split("\n") if linea.strip()) - solo_comentario

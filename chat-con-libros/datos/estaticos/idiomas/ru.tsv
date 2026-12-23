@@ -23,6 +23,7 @@ etiqueta.titulo	название|заглавие
 etiqueta.autor	автор
 etiqueta.idioma	язык
 etiqueta.capitulo	глава
+abreviaturas	Проф|проф|Св|св|Гр|гр
 intencion.saludo.inicio	привет|здравствуйте|добрый день|доброе утро|добрый вечер
 intencion.ayuda.contiene	помощь|помоги|что можно спросить|что я могу спросить
 intencion.autor.contiene	кто написал|кто автор|кто автор этой книги|автор книги|кто ее написал
@@ -64,6 +65,8 @@ mensaje.seccion	Раздел {n}
 mensaje.web.titulo	Чат с книгами
 mensaje.web.sub	Задайте вопрос книге. Она отвечает собственными отрывками.
 mensaje.web.libro	Книга
+mensaje.web.opciones	Параметры
+mensaje.web.conversacion	Беседа
 mensaje.web.estilo-original	Показывать текст так, как его написал автор
 mensaje.web.usar-ia	Составлять ответ с помощью ИИ (Claude)
 mensaje.web.ia-nota	Если включить, ваш вопрос, последние реплики и найденные отрывки отправляются в API Anthropic (не вся книга).

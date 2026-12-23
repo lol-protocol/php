@@ -35,6 +35,22 @@ return [
         }
     },
 
+    'Find a Grave, Pinterest y Threads: la misma página con otra dirección' => static function (): void {
+        foreach ([
+            'https://www.findagrave.com/memorial/123/ana-soto' => 'findagrave.com/memorial/123',
+            'https://es.findagrave.com/memorial/123' => 'findagrave.com/memorial/123',
+            'https://www.findagrave.com/memorial/123/ana-soto?page=2' => 'findagrave.com/memorial/123?page=2',
+            'https://es.pinterest.com/ana/' => 'pinterest.com/ana',
+            'https://www.threads.net/@ana' => 'threads.com/@ana',
+            'https://www.threads.com/@ana' => 'threads.com/@ana',
+            'https://www.findagrave.com/memorial/123/photo' => 'findagrave.com/memorial/123',
+        ] as $entrada => $clave) {
+            igual("claveUrl: {$entrada}", $clave, Lote::claveUrl($entrada));
+        }
+        igual('claveUrl: el memorial 12 no es el 123', 'findagrave.com/memorial/12', Lote::claveUrl('https://www.findagrave.com/memorial/12/x'));
+        igual('claveUrl: en repetidas, «/photo» no se confunde con el memorial', 'findagrave.com/memorial/123/photo', Lote::claveUrl('https://www.findagrave.com/memorial/123/photo', true));
+    },
+
     'Wikidata: las tres formas de la misma entidad y el parámetro de idioma' => static function (): void {
         foreach (['https://www.wikidata.org/entity/Q42', 'http://www.wikidata.org/wiki/Special:EntityData/Q42', 'https://www.wikidata.org/wiki/Special:EntityData/Q42.json', 'https://m.wikidata.org/wiki/Q42?uselang=es'] as $forma) {
             igual("claveUrl: {$forma} es Q42", 'wikidata.org/wiki/q42', Lote::claveUrl($forma));
