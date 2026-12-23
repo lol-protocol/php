@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PortadasSvg\Dibujo\Rasgos;
 
 use PortadasSvg\Apoyo\Mayusculas;
+use PortadasSvg\Dibujo\EstiloDelAutor;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Frases;
 use PortadasSvg\Libro\Libro;
@@ -41,26 +42,16 @@ trait Rotulos
         return $libro->textos->volumen === '' ? '' : Frases::texto($libro->idioma, 'volumen', ['n' => $libro->textos->volumen]);
     }
 
-    /**
-     * El autor en mayúsculas de su idioma, espaciado, en una línea que cabe en `ancho`.
-     *
-     * @param array{float, float, float} $tamano tamaño máximo, tamaño mínimo y espaciado entre letras (mm)
-     * @param array<string, float|int|string> $extra atributos extra, como font-weight
-     */
-    protected function rotuloDelAutor(Libro $libro, float $x, float $y, float $ancho, array $tamano, string $anclaje, string $color, array $extra = []): string
+    /** El autor en mayúsculas de su idioma, espaciado, en una línea que cabe en `ancho`. */
+    protected function rotuloDelAutor(Libro $libro, float $x, float $y, float $ancho, string $anclaje, EstiloDelAutor $autor): string
     {
-        return $this->rotulo(Mayusculas::de($libro->textos->autor, $libro->idioma), $x, $y, $ancho, $tamano[0], $tamano[1], $anclaje, $color, ['letter-spacing' => $tamano[2]] + $extra);
+        return $this->rotulo(Mayusculas::de($libro->textos->autor, $libro->idioma), $x, $y, $ancho, $autor->max, $autor->min, $anclaje, $autor->color, ['letter-spacing' => $autor->espaciado] + $autor->estilo);
     }
 
-    /**
-     * El autor en mayúsculas espaciadas y, justo debajo, «Traducción de …» (a `$separacion` de su línea base).
-     *
-     * @param array{float, float, float} $tamano tamaño máximo, tamaño mínimo y espaciado entre letras (mm) del autor
-     * @param array<string, float|int|string> $extra atributos extra del autor, como font-weight
-     */
-    protected function autorYTraductor(Libro $libro, float $x, float $y, float $ancho, array $tamano, string $anclaje, float $separacion, string $color, array $extra = []): string
+    /** El autor en mayúsculas espaciadas y, justo debajo, «Traducción de …» (a `$separacion` de su línea base). */
+    protected function autorYTraductor(Libro $libro, float $x, float $y, float $ancho, string $anclaje, float $separacion, EstiloDelAutor $autor): string
     {
-        return $this->rotuloDelAutor($libro, $x, $y, $ancho, $tamano, $anclaje, $color, $extra)
+        return $this->rotuloDelAutor($libro, $x, $y, $ancho, $anclaje, $autor)
             . $this->rotuloDelTraductor($libro, $x, $y + $separacion, $ancho, $anclaje);
     }
 
