@@ -23,18 +23,6 @@ trait EntryFinders
         return $this->queryContaining('street_folded', $street, 'street, full_name', $limit, $offset);
     }
 
-    public function findByPhone(string $phone): ?PhoneDirectoryEntry
-    {
-        if (!$this->privacy->hidesLiving()) {
-            $row = $this->findOneByPhone($phone);
-            return $row ? $this->rowToEntity($row) : null;
-        }
-
-        // A number is reused from one edition to the next: the first row may be a hidden 1960 entry
-        // and the next an old one that may be shown.
-        return $this->queryShown('phone_number = :phone', [':phone' => $phone], 'id')[0] ?? null;
-    }
-
     /** @return list<PhoneDirectoryEntry> */
     public function findBySurnameSound(string $surname, ?string $language = null, ?int $limit = null, int $offset = 0): array
     {
