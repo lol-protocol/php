@@ -30,14 +30,14 @@ efemerides/
 │   └── interfaz.js              lo único que toca el DOM
 ├── php/src/                     el port a PHP: Efemerides.php (fachada) y Nucleo/ (una clase por módulo de js/nucleo/)
 ├── php/pruebas/                 las pruebas del port: ejecutar.php, ayudas.php y casos/
-├── herramientas/                generar.js (con generar/), horizontes.py, tablas-jpl.py y manifiesto.js (@deprecated)
+├── herramientas/                generar.js (con generar/), horizontes.py y tablas-jpl.py
 └── pruebas/                     js/ (node --test), navegador/ (Chromium) y herramientas/ (Python)
 ```
 
 - `js/efemerides.js` junta lo que calcula cada módulo de `js/nucleo/`; `php/src/Efemerides.php` es su port, con una clase de `php/src/Nucleo/` por cada módulo.
 - `js/pagina.js` junta `js/pagina/`: la lógica de la página (leer, validar, calcular, redactar), sin tocar el DOM; `index.html` y `js/interfaz.js` solo pintan lo que sale de ahí. Se carga con una etiqueta `<script>` por archivo porque la página se abre desde el disco, sin servidor ni empaquetador.
 - `datos/estatico/modelo.json`: las tablas, constantes e incertidumbres que usa (la fuente de verdad); `datos/generado/modelo.js` y `datos/generado/vectores.json` se **generan** de él.
-- `herramientas/`: `horizontes.py` rehace la referencia de JPL Horizons y `tablas-jpl.py` saca las tablas del JPL (ver «Pruebas»); son un solo archivo cada uno porque se corren con `python3 -I`, que no deja importar los archivos de al lado. `herramientas/manifiesto.js` es el manifiesto anterior de este módulo: está `@deprecated` (ver su cabecera) y se deja como referencia.
+- `herramientas/`: `horizontes.py` rehace la referencia de JPL Horizons y `tablas-jpl.py` saca las tablas del JPL (ver «Pruebas»); son un solo archivo cada uno porque se corren con `python3 -I`, que no deja importar los archivos de al lado.
 
 ## Uso
 
