@@ -13,9 +13,9 @@ def uno_de(aviso, campo, valor, permitidos, femenino=False):
 
 def numero_entre(aviso, mensaje, valor, minimo, maximo, exclusivo=False):
     """El número de `valor` si está entre `minimo` y `maximo` (sin los extremos si `exclusivo`); si no, anota `mensaje` y
-    devuelve None. Un texto que no es número, o que es NaN, tampoco sirve."""
+    devuelve None. Un texto que no es número tampoco sirve."""
     n = como_numero(valor)
-    if n is not None and n == n and (minimo < n < maximo if exclusivo else minimo <= n <= maximo):
+    if n is not None and (minimo < n < maximo if exclusivo else minimo <= n <= maximo):
         return n
     aviso(mensaje)
     return None
@@ -63,7 +63,7 @@ def ids_unicos(nombre, filas, error, clave="id"):
     vistos = {}
     for i, fila, aviso in recorrer_filas(nombre, filas, error):
         valor = fila[clave]
-        if not RE_ID.match(valor):
+        if not RE_ID.fullmatch(valor):
             aviso(f"{clave} «{valor}» debe ser minúsculas, dígitos y guion bajo")
         sin_repetir(aviso, i, f"{clave} «{valor}»", vistos, valor)
     return set(vistos)

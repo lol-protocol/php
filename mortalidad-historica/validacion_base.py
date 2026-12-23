@@ -1,5 +1,6 @@
 """Base de la validación de los CSV de datos/: columnas, el acumulador de errores y los lectores de valores.
 Las reglas por campo (uno de, sin repetir, años, estado y fuente) están en validacion_campos.py."""
+import re
 from functools import partial
 
 from comun import DATOS, leer_csv
@@ -24,6 +25,11 @@ COLUMNAS = {
 }
 
 
+# Solo cifras normales: int() y float() también leen «1_629», « 1629» o cifras de otros alfabetos, que PHP y JavaScript no.
+RE_ENTERO = re.compile(r"-?[0-9]+")
+RE_NUMERO = re.compile(r"-?[0-9]+(\.[0-9]+)?(e[-+]?[0-9]+)?")
+
+
 class Errores:
     """Junta los errores con la fila en que ocurren, para decirlos todos de una vez."""
 
@@ -41,20 +47,17 @@ class Errores:
 
 def como_entero(valor, minimo=None, maximo=None):
     """int del texto, o None si no es un entero (o sale del rango)."""
-    try:
-        n = int(valor)
-    except (TypeError, ValueError):
+    if not RE_ENTERO.fullmatch(valor or ""):
         return None
+    n = int(valor)
     if (minimo is not None and n < minimo) or (maximo is not None and n > maximo):
         return None
     return n
 
 
 def como_numero(valor):
-    try:
-        return float(valor)
-    except (TypeError, ValueError):
-        return None
+    """float del texto, o None si no es un número."""
+    return float(valor) if RE_NUMERO.fullmatch(valor or "") else None
 
 
 def recorrer_filas(nombre, filas, error):
@@ -69,7 +72,19 @@ def leer_tabla_o_nada(nombre, error):
     if columnas != COLUMNAS[nombre]:
         error(nombre, None, f"las columnas deberían ser {COLUMNAS[nombre]} y son {columnas}")
         return None
+    for _, fila, aviso in recorrer_filas(nombre, filas, error):
+        completar_fila(aviso, fila, columnas)
     return filas
+
+
+def completar_fila(aviso, fila, columnas):
+    """Anota si la fila tiene campos de más o de menos, y la deja con los justos (vacíos los que falten) para poder seguir
+    revisándola. DictReader guarda los que sobran en la clave None y pone None en los que faltan."""
+    sobran = fila.pop(None, [])
+    faltan = [c for c in columnas if fila[c] is None]
+    if sobran or faltan:
+        aviso(f"tiene {len(columnas) + len(sobran) - len(faltan)} campos y deberían ser {len(columnas)} (¿una coma sin comillas?)")
+    fila.update(dict.fromkeys(faltan, ""))
 
 
 def leer_tabla(nombre, error):

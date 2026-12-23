@@ -62,6 +62,7 @@ RE_ID = re.compile(r"^[a-z0-9_]+$")
 RE_CIE10 = re.compile(r"^[A-Z][0-9]{2}(\.[0-9])?$")
 RE_PAIS = re.compile(r"^[A-Z]{2}$")
 RE_MONDO = re.compile(r"^MONDO:[0-9]{7}$")
+RE_OMIM = re.compile(r"^[0-9]{6}$")
 
 
 RESULTADOS_REVISION = ("correcto", "corregir", "dudoso", "corregido")
