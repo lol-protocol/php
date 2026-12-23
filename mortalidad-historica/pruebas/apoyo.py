@@ -81,6 +81,11 @@ class Plantilla(unittest.TestCase):
     def errores(self):
         return validacion.validar()[0]
 
+    def assertHayError(self, *fragmentos, errores=None, msg=None):
+        """Falla si ningún error contiene todos los `fragmentos`; por omisión mira los de `self.errores()`."""
+        errores = self.errores() if errores is None else errores
+        self.assertTrue(any(all(f in e for f in fragmentos) for e in errores), msg or errores)
+
     def cambiar(self, nombre, indice, columna, valor):
         columnas, filas = comun.leer_csv(self.datos / f"{nombre}.csv")
         filas[indice][columna] = valor

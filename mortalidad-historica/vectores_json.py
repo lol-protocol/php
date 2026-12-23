@@ -1,6 +1,8 @@
 """datos/vectores.json: los casos que prueban los ports a PHP y a JS contra consultas.py."""
 import comun
 import consultas
+import modelo
+import modelo_lectura
 import vectores_catalogos
 
 SEXOS_DE_PRUEBA = ("T", "F", "M")
@@ -18,7 +20,8 @@ def _esperanza():
 def _constantes():
     """Las listas que los ports repiten a mano: si una cambia aquí y no allá, sus pruebas lo avisan."""
     return {"idiomas": list(comun.IDIOMAS), "regiones": list(comun.REGIONES), "sexos": list(comun.SEXOS),
-            "confianzas": list(comun.CONFIANZAS)}
+            "confianzas": list(comun.CONFIANZAS), "edades_del_modelo": list(modelo.EDADES),
+            "edad_maxima": modelo_lectura.EDAD_MAXIMA}
 
 
 def _lista_o_nulo(valor):

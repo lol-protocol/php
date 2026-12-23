@@ -38,6 +38,14 @@ def estado_y_fuente(aviso, fila):
         aviso("un dato «verificado» necesita su fuente")
 
 
+def anio_valido(aviso, fila, campo, minimo, maximo):
+    """El año entero de `fila[campo]` entre `minimo` y `maximo`; si no lo es, lo anota y devuelve None."""
+    anio = como_entero(fila[campo], minimo, maximo)
+    if anio is None:
+        aviso(f"{campo} «{fila[campo]}» no es un año")
+    return anio
+
+
 def anios_de_fila(aviso, fila, desde_obligatorio=True):
     """Valida desde y hasta (años enteros; hasta puede quedar vacío) y devuelve (desde, hasta)."""
     desde = como_entero(fila["desde"], -5000, 2100)

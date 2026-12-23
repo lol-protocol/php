@@ -3,8 +3,8 @@ from comun import (
     CONFIANZAS, GRUPOS_CAUSA, HERENCIAS, IDIOMAS, INICIOS, RE_CIE10, RE_MONDO, RE_PAIS, REGIONES,
 )
 from textos import escritura_coherente
-from validacion_base import como_entero, recorrer_filas, leer_tabla
-from validacion_campos import anios_de_fila, estado_y_fuente, ids_unicos, nombres_es_en, sin_repetir, uno_de
+from validacion_base import recorrer_filas, leer_tabla
+from validacion_campos import anio_valido, anios_de_fila, estado_y_fuente, ids_unicos, nombres_es_en, sin_repetir, uno_de
 
 
 def validar_paises(error):
@@ -82,8 +82,7 @@ def validar_hitos(error, paises):
             aviso(f"codigo «{fila['codigo']}» no está en paises.csv")
         if fila["tipo"] not in ("civil", "parroquial"):
             aviso(f"tipo «{fila['tipo']}»: debe ser civil o parroquial")
-        if como_entero(fila["desde"], 0, 2100) is None:
-            aviso(f"desde «{fila['desde']}» no es un año")
+        anio_valido(aviso, fila, "desde", 0, 2100)
         estado_y_fuente(aviso, fila)
         clave = (fila["codigo"], fila["tipo"])
         sin_repetir(aviso, i, clave, vistos, clave)
