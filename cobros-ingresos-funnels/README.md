@@ -102,9 +102,9 @@ Pequeño sistema en PHP (sin framework) para analizar:
 
 ## Requisitos
 
-- PHP >= 8.3 con `pdo_pgsql` (la CI corre en 8.3, el mínimo, y en 8.4 y 8.5; PHP 8.2
+- PHP >= 8.3 con `pdo_pgsql`, `mbstring` y `ctype` (la CI corre en 8.3, el mínimo, y en 8.4 y 8.5; PHP 8.2
   deja de recibir parches de seguridad el 31 de diciembre de 2026)
-- PostgreSQL (cualquier versión reciente)
+- PostgreSQL (cualquier versión reciente); para los respaldos, también su cliente (`pg_dump` y `pg_restore`)
 - Composer
 
 ## Instalación
