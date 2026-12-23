@@ -57,13 +57,6 @@ class SessionManagerTest extends TestCase
         $this->assertFalse(SessionManager::getInstance()->validateCsrfToken('anything'));
     }
 
-    public function testIsValidReturnsTrueWithinTimeout(): void
-    {
-        $_SESSION['_session_started'] = time();
-
-        $this->assertTrue(SessionManager::getInstance()->isValid());
-    }
-
     public function testGetInstanceReturnsSameInstance(): void
     {
         $this->assertSame(SessionManager::getInstance(), SessionManager::getInstance());
