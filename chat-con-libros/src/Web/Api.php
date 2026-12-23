@@ -151,12 +151,7 @@ final class Api
     /** El idioma de los errores: el de la pregunta si se distingue (con $preferido, el del libro, en los empates); si no se distingue, $preferido o español. */
     private static function idiomaDe(mixed $pregunta, ?Idioma $preferido = null): Idioma
     {
-        $porDefecto = $preferido ?? Idioma::predeterminado();
-        if (!is_string($pregunta) || trim($pregunta) === '') {
-            return $porDefecto;
-        }
-        $detectado = DetectorDeIdioma::detectar($pregunta, $preferido);
-        return $detectado->codigo === Idioma::GENERICO ? $porDefecto : $detectado;
+        return DetectorDeIdioma::deLaPregunta(is_string($pregunta) ? $pregunta : '', $preferido ?? Idioma::predeterminado());
     }
 
     /** @return RespuestaHttp */

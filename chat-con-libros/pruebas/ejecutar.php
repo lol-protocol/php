@@ -104,6 +104,18 @@ function crear_arbol(string $base, array $archivos): void
     }
 }
 
+/** Si entre las citas de una pregunta está alguno de los pasajes aceptables («3,4»: sus números en el libro). */
+function acierta_pasaje(Conversador $conversador, string $pregunta, string $aceptables): bool
+{
+    $textos = array_column($conversador->libro()->pasajes, 'texto');
+    foreach ($conversador->pasajesPara($pregunta, Conversador::MAX_CITAS) as $cita) {
+        if (in_array((string) array_search($cita['texto'], $textos, true), explode(',', $aceptables), true)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 $libro = Libro::desdeArchivo("$raiz/datos/estaticos/ejemplos/muestra.txt");
 $sinonimos = Sinonimos::desdeArchivos("$raiz/datos/estaticos/sinonimos/es.tsv");
 $conversador = new Conversador($libro, $sinonimos);

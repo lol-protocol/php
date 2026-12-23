@@ -54,7 +54,7 @@ public final class Sinonimos {
      * (&lt;libro&gt;.sinonimos.tsv junto al .txt, si hay).
      */
     public static Sinonimos paraLibro(Libro libro, Path rutaLibro) throws IOException {
-        return desdeArchivos(Idioma.cargar(libro.idioma()),
+        return desdeArchivos(libro.perfil(),
                 Datos.carpeta().resolve("sinonimos").resolve(libro.idioma() + ".tsv"),
                 Path.of(rutaLibro.toString().replaceFirst("(?i)\\.txt$", "") + ".sinonimos.tsv"));
     }

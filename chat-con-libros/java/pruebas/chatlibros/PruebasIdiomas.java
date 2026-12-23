@@ -2,7 +2,6 @@ package chatlibros;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -96,10 +95,9 @@ final class PruebasIdiomas {
         muestras = new LinkedHashMap<>();
         conversadores = new LinkedHashMap<>();
         for (String c : Idioma.CODIGOS) {
-            Path ruta = raiz.resolve("datos/estaticos/ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt"));
-            Libro l = Libro.desdeArchivo(ruta);
-            muestras.put(c, l);
-            conversadores.put(c, new Conversador(l, Sinonimos.paraLibro(l, ruta)));
+            Conversador cv = conversadorDe("datos/estaticos/ejemplos/" + (c.equals("es") ? "muestra.txt" : "muestra-" + c + ".txt"));
+            muestras.put(c, cv.libro());
+            conversadores.put(c, cv);
     }
     String[][] reglas = {
         {"es", "hola", "¿Quién escribió este libro?", "¿Cómo se llama el libro?", "¿De qué trata?"},
@@ -147,21 +145,12 @@ final class PruebasIdiomas {
     int peor = 8;
     StringBuilder resumenEval = new StringBuilder();
     for (Map.Entry<String, List<String[]>> e : porLibro.entrySet()) {
-        Path ruta = raiz.resolve(e.getKey());
-        Libro l = Libro.desdeArchivo(ruta);
-        Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
-        List<String> textos = l.pasajes().stream().map(Pasaje::texto).toList();
+        Conversador cv = conversadorDe(e.getKey());
         int aciertos = 0;
         for (String[] q : e.getValue()) {
-            List<String> aceptables = List.of(q[1].split(","));
-            for (Conversador.Cita cita : cv.pasajesPara(q[0], Conversador.MAX_CITAS)) {
-                if (aceptables.contains(String.valueOf(textos.indexOf(cita.texto())))) {
-                    aciertos++;
-                    break;
-                }
-            }
+            aciertos += aciertaPasaje(cv, q[0], q[1]) ? 1 : 0;
         }
-        resumenEval.append(l.idioma()).append(' ').append(aciertos).append('/').append(e.getValue().size()).append(", ");
+        resumenEval.append(cv.libro().idioma()).append(' ').append(aciertos).append('/').append(e.getValue().size()).append(", ");
         peor = Math.min(peor, aciertos);
     }
     System.out.println("  " + resumenEval);
@@ -191,7 +180,7 @@ final class PruebasIdiomas {
         Libro l = librosVectores.get(c[1]);
         if (c[0].equals("silencio")) {
             if (!conversadoresSilencio.containsKey(c[1])) {
-                conversadoresSilencio.put(c[1], new Conversador(l, Sinonimos.paraLibro(l, raiz.resolve(c[1]))));
+                conversadoresSilencio.put(c[1], conversadorDe(c[1]));
             }
             Conversador conv = conversadoresSilencio.get(c[1]);
             filasSilencio++;
@@ -200,7 +189,7 @@ final class PruebasIdiomas {
             }
             continue;
         }
-        Idioma idioma = Idioma.cargar(l.idioma());
+        Idioma idioma = l.perfil();
         Indice indiceL = new Indice(l.pasajes().stream().map(p -> idioma.terminos(p.texto())).toList());
         Indice.Resultado mejor = indiceL.buscar(Sinonimos.paraLibro(l, raiz.resolve(c[1])).expandir(idioma.terminos(c[2])), 1).get(0);
         preguntasLibros++;
@@ -258,21 +247,11 @@ final class PruebasIdiomas {
         int aciertosCruzados = 0;
         Map<String, Integer> porPar = new LinkedHashMap<>();
         for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/evaluacion-cruzada.tsv"))) {
-            Path ruta = raiz.resolve(c[1]);
-            Libro l = Libro.desdeArchivo(ruta);
-            Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
-            List<String> textos = l.pasajes().stream().map(Pasaje::texto).toList();
-            List<String> aceptables = List.of(c[3].split(","));
-            boolean acierto = false;
-            for (Conversador.Cita cita : cv.pasajesPara(c[2], Conversador.MAX_CITAS)) {
-                if (aceptables.contains(String.valueOf(textos.indexOf(cita.texto())))) {
-                    acierto = true;
-                    break;
-                }
-            }
+            Conversador cv = conversadorDe(c[1]);
+            boolean acierto = aciertaPasaje(cv, c[2], c[3]);
             preguntasCruzadas++;
             aciertosCruzados += acierto ? 1 : 0;
-            porPar.merge(c[0] + "→" + l.idioma(), acierto ? 1 : 0, Integer::sum);
+            porPar.merge(c[0] + "→" + cv.libro().idioma(), acierto ? 1 : 0, Integer::sum);
     }
     System.out.println("  " + aciertosCruzados + " de " + preguntasCruzadas + "; por pareja: " + porPar);
     comprobar("la evaluación cruzada acierta al menos 66 de las 72 preguntas", preguntasCruzadas == 72 && aciertosCruzados >= 66, aciertosCruzados + " de " + preguntasCruzadas);
@@ -280,11 +259,9 @@ final class PruebasIdiomas {
 
     int filasCruzadas = 0;
     for (String[] c : Lineas.filasDelArchivo(raiz.resolve("pruebas/datos/vectores-cruzados.tsv"))) {
-        Path ruta = raiz.resolve(c[0]);
-        Libro l = Libro.desdeArchivo(ruta);
-        Conversador cv = new Conversador(l, Sinonimos.paraLibro(l, ruta));
+        Conversador cv = conversadorDe(c[0]);
         List<Conversador.Cita> citas = cv.pasajesPara(c[1], 1);
-        int pasaje = citas.isEmpty() ? -1 : l.pasajes().stream().map(Pasaje::texto).toList().indexOf(citas.get(0).texto());
+        int pasaje = citas.isEmpty() ? -1 : numeroDePasaje(cv, citas.get(0));
         String puntaje = String.format(Locale.ROOT, "%.6f", citas.isEmpty() ? 0.0 : citas.get(0).puntaje());
         filasCruzadas++;
         String terminos = String.join(" ", cv.terminosParaBuscar(c[1]));
