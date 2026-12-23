@@ -11,6 +11,7 @@ use PortadasSvg\Dibujo\EstiloDelAutor;
 use PortadasSvg\Dibujo\Plantilla;
 use PortadasSvg\Dibujo\Rectangulo;
 use PortadasSvg\Libro\Libro;
+use PortadasSvg\Texto\TamanoDeLetra;
 use PortadasSvg\Texto\Texto;
 
 /**
@@ -52,7 +53,7 @@ final class Cartel extends Plantilla
         $colorDelTitulo = Color::contraste($colores['acento'], $colores['fondo']) >= Color::contraste($colores['acento'], $colores['texto']) ? $colores['fondo'] : $colores['texto'];
         $estilo = ['font-weight' => 'bold'];
         $alto = $banda->alto - 2 * self::TITULO_MARGEN;
-        $titulo = Texto::ajustar($libro->textos->titulo, $ancho, $alto, self::TITULO_TAMANO_MAX, self::TITULO_TAMANO_MIN, $this->medidaDe($estilo), self::INTERLINEADO, true);
+        $titulo = Texto::ajustar($libro->textos->titulo, $ancho, $alto, new TamanoDeLetra(self::TITULO_TAMANO_MAX, self::TITULO_TAMANO_MIN), $this->medidaDe($estilo), self::INTERLINEADO, true);
         $svg .= $this->parrafo($titulo['lineas'], $x, $this->baseline($banda->y + self::TITULO_MARGEN, $alto, count($titulo['lineas']), $titulo['tamano']), $titulo['tamano'], 'start', $colorDelTitulo, $estilo);
 
         return $svg . $this->pie($libro, $panel, $x, $ancho, $banda);
@@ -66,7 +67,7 @@ final class Cartel extends Plantilla
             return '';
         }
 
-        return $this->rotulo(Mayusculas::de($texto, $libro->idioma), $x, $base, $ancho, self::CABECERA_TAMANO_MAX, self::CABECERA_TAMANO_MIN, 'start', $libro->colores['texto'], ['letter-spacing' => self::CABECERA_ESPACIADO])
+        return $this->rotulo(Mayusculas::de($texto, $libro->idioma), $x, $base, $ancho, new TamanoDeLetra(self::CABECERA_TAMANO_MAX, self::CABECERA_TAMANO_MIN), 'start', $libro->colores['texto'], ['letter-spacing' => self::CABECERA_ESPACIADO])
             . $this->linea($x, $base + self::CABECERA_REGLA, $x + $ancho, $base + self::CABECERA_REGLA, $libro->colores['acento'], self::CABECERA_REGLA_GROSOR);
     }
 
@@ -86,12 +87,12 @@ final class Cartel extends Plantilla
         $svg = '';
         if ($libro->textos->subtitulo !== '') {
             $arriba = $banda->y + $banda->alto + self::SUBTITULO_ARRIBA;
-            $svg .= $this->rotulo($libro->textos->subtitulo, $x, $arriba + self::SUBTITULO_TAMANO_MAX * self::ASCENDENTE, $ancho, self::SUBTITULO_TAMANO_MAX, 3.2, 'start', $colores['texto']);
+            $svg .= $this->rotulo($libro->textos->subtitulo, $x, $arriba + self::SUBTITULO_TAMANO_MAX * self::ASCENDENTE, $ancho, new TamanoDeLetra(self::SUBTITULO_TAMANO_MAX, self::SUBTITULO_TAMANO_MIN), 'start', $colores['texto']);
         }
         $autorY = $panel->y + $panel->alto - self::MARGEN - self::AUTOR_ARRIBA_DEL_MARGEN;
         $svg .= $this->autorYTraductor($libro, $x, $autorY, $ancho, 'start', self::TRADUCTOR_SEPARACION, new EstiloDelAutor(max: self::AUTOR_TAMANO_MAX, min: self::AUTOR_TAMANO_MIN, espaciado: self::AUTOR_ESPACIADO, color: $colores['texto'], estilo: ['font-weight' => 'bold']));
 
         // La colección y el volumen ya van arriba: el pie solo lleva la editorial.
-        return $libro->textos->editorial === '' ? $svg : $svg . $this->rotulo($libro->textos->editorial, $x, $panel->y + $panel->alto - self::MARGEN / 2 + 2.0, $ancho, self::PIE_TAMANO_MAX, self::PIE_TAMANO_MIN, 'start', $colores['texto']);
+        return $libro->textos->editorial === '' ? $svg : $svg . $this->rotulo($libro->textos->editorial, $x, $panel->y + $panel->alto - self::MARGEN / 2 + 2.0, $ancho, new TamanoDeLetra(self::PIE_TAMANO_MAX, self::PIE_TAMANO_MIN), 'start', $colores['texto']);
     }
 }
